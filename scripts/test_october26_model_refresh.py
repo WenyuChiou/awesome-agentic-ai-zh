@@ -39,14 +39,15 @@ def test_terra_exact_id_pricing_and_tool_boundary(locale: str) -> None:
 
 
 @pytest.mark.parametrize("locale", LOCALES)
-def test_kimi_api_is_not_a_completed_weights_release(locale: str) -> None:
+def test_kimi_direct_api_is_distinct_from_published_weights(locale: str) -> None:
     cells = family_cells(page(locale), "Kimi")
     assert "`kimi-k3.1-pro`" in cells[1]
     assert "`kimi-k3.1-pro-highspeed`" in cells[1]
     assert "`kimi-k3`" not in cells[1]
     assert "1,048,576" in cells[3]
-    assert "US$1" in cells[2] and "2026-11-04" in cells[2]
-    assert "預告" in cells[2] or "预告" in cells[2] or "announced" in cells[2]
+    assert "US$1" in cells[2]
+    assert "`kimi-k3.1-pro`" in cells[2]
+    assert "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/tree/main" in page(locale)
     assert "$2/$0.20/$2/$10" in cells[4]
     assert "$4/$0.20/$4/$20" in cells[4]
     assert "US$" in cells[4] and "CNY" not in cells[4]
