@@ -468,6 +468,8 @@ print(f"\n✅ 練習 3 通過（Anthropic）— 已計算本次成本；跨模�
 
 **成果：** 在自己的電腦上啟動 Ollama，並以 OpenAI-compatible API 呼叫本機模型。單次預算：Ollama $0（另有硬體電力成本）；Path B 雲端依實際 token 計費。階段預算：本機練習為 $0；若用 Anthropic 做一次品質對照，先限制為 1–3 次並記錄 usage。
 
+**進階選讀（官方動態，未實測）：** [Inkling 2 Mini](https://thinkingmachines.ai/model-card/inkling-2-mini/) 以 Apache 2.0 釋出權重，支援文字與圖片輸入、文字輸出。適合比較多模態模型的硬體與部署成本，不取代本節的 Ollama 入門模型。
+
 <details markdown="1">
 <summary>🦙 練習 6 詳細路徑（選做）</summary>
 
@@ -726,6 +728,8 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
 <details class="model-family" markdown="1">
 <summary>Kimi</summary>
 
+<p class="model-release-note">阿里雲 Model Studio 另提供低延遲託管選項 <code>kimi-k3.1-pro-prime</code>，不是 Moonshot 直連的 API 型號，也不是另一套權重。 <a href="https://help.aliyun.com/en/model-studio/newly-released-models">Alibaba Cloud Model Studio</a> · <small>2026-11-30 UTC</small></p>
+
 <table data-model-family="Kimi" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
   <tbody data-field="models">
@@ -733,7 +737,7 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
     <tr><td>Kimi K3.1 Pro Highspeed（<code>kimi-k3.1-pro-highspeed</code>）</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="row">狀態</th><td>正式可用 API；首次儲值至少 US$1 後解鎖。完整權重預告 2026-11-04 公布，目前不能當成已可下載。</td></tr>
+    <tr><th scope="row">狀態</th><td>正式可用 API；首次儲值至少 US$1 後解鎖。Moonshot 已提供<a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro/tree/main">官方權重分片</a>，採自訂 <code>kimi-k3.1-pro</code> 授權；硬體需求高，不適合入門本機練習。</td></tr>
   </tbody>
   <tbody data-field="context">
     <tr><th scope="row">Context</th><td>1,048,576 token。</td></tr>
@@ -821,7 +825,7 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
 <details class="model-family" markdown="1">
 <summary>Qwen</summary>
 
-<p class="model-release-note"><small>Qwen4-Max 查核：2026-11-25 UTC，僅核對官方文件，未實測 API。</small></p>
+<p class="model-release-note"><code>qwen4-max-preview</code> 已於 2026-11-25 退役；舊 ID 會轉到 <code>qwen4-max</code> 並按正式價格計費。 <a href="https://help.aliyun.com/en/model-studio/newly-released-models">Alibaba Cloud Model Studio</a> · <small>2026-11-30 UTC · 已核對官方文件，未實測 API。</small></p>
 
 <table data-model-family="Qwen" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
@@ -853,7 +857,7 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
 <details class="model-family" markdown="1">
 <summary>GLM</summary>
 
-<p class="model-release-note">Z.ai 於 2026-11-23 公布 GLM-5.4。Coding Plan、ZCode 和 Z.ai Chat 已提供。公開模型 API 仍待安全評估，發布時未釋出開放權重。下表為 GLM-5.3 的 API 規格。 <a href="https://z.ai/blog/glm-5.4">Z.ai 公告</a> · <a href="https://docs.z.ai/guides/llm/glm-5.4">開發者文件</a> · <small>2026-11-25 UTC 查核</small></p>
+<p class="model-release-note">Z.ai 於 2026-11-23 公布 GLM-5.4。Coding Plan、ZCode 和 Z.ai Chat 已提供。公開模型 API 仍待安全評估，發布時未釋出開放權重。下表為 GLM-5.3 的 API 規格。 <a href="https://z.ai/blog/glm-5.4">Z.ai 公告</a> · <a href="https://docs.z.ai/guides/llm/glm-5.4">開發者文件</a> · <small>2026-11-25 UTC 查核</small> <br>Coding Plan 的型號為 <code>glm-5.4</code>；Claude Code 的 1M 用法寫作 <code>glm-5.4[1m]</code>。這不代表公開模型 API 已開放。 <a href="https://zcode.z.ai/en/docs/qa">ZCode FAQ</a> · <small>2026-11-30 UTC · 已核對官方文件，未實測 API。</small></p>
 
 <table data-model-family="GLM" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
