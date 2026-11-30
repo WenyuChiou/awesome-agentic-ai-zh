@@ -72,6 +72,8 @@ The model returns data in a fixed shape, such as JSON that conforms to a schema.
 
 </div>
 
+**Optional: DeepSeek hosted tools (official documentation, not tested here).** The application APIs released on 2026-11-13 bring provider-run web search, URL reading, and file input to `deepseek-flash` conversations. This is not a new model or MCP. To have your own agent decide when to search or fetch, use the standalone Search & Fetch APIs. Since 2026-11-18, model-triggered searches and fetches have no separate call fee, but results count as model tokens. Standalone text Search and Fetch each cost US$0.75 per 1,000 successful requests; file parsing and OCR cost US$0.225 per 1,000 pages. Use public URLs or synthetic files for practice, not private data. [Release note](https://api-docs.deepseek.com/updates/?release=releasing-the-full-suite-of-application-apis) · [Web tools](https://api-docs.deepseek.com/guides/web_tools/) · [Pricing](https://api-docs.deepseek.com/quick_start/pricing/)
+
 ## ⚠️ Five Guardrails Before Writing Your First Agent
 
 1. Execute only tools in the allowlist; never use a model-generated name for arbitrary function calls.
