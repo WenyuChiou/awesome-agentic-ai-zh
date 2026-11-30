@@ -72,6 +72,8 @@ ReAct 會交替決定下一步、採取 action、查看 observation，再繼續�
 
 </div>
 
+**選讀：DeepSeek 託管工具（官方文件，未實測）。** 2026-11-13 開放的應用 API 讓 `deepseek-flash` 的對話可用供應商執行的網頁搜尋、網址讀取與檔案輸入，不是新模型，也不是 MCP。若要由自己的 Agent 決定何時搜尋或抓取網頁，用獨立的 Search & Fetch API。自 2026-11-18 起，模型觸發的網頁搜尋與抓取不另收呼叫費，但結果會計入模型 token；獨立文字 Search 與 Fetch 各為每 1,000 次成功請求 US$0.75，檔案解析與 OCR 為每 1,000 頁 US$0.225。練習只用公開網址或合成檔案，不上傳私密資料。 [發布公告](https://api-docs.deepseek.com/updates/?release=releasing-the-full-suite-of-application-apis) · [網頁工具](https://api-docs.deepseek.com/guides/web_tools/) · [計費](https://api-docs.deepseek.com/quick_start/pricing/)
+
 ## ⚠️ 寫第一個 Agent 前的五條底線
 
 1. 只執行 allowlist 裡的工具，不用模型輸出的名字做任意函式呼叫。
