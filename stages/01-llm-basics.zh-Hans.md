@@ -468,7 +468,7 @@ print("\n✅ 练习 3 通过（Anthropic）— 已计算本次成本；跨模型
 
 **成果：** 在自己的电脑上启动 Ollama，并通过 OpenAI-compatible API 调用本地模型。单次预算：Ollama $0（另有硬件电力成本）；Path B 按实际 token 计费。阶段预算：本地练习为 $0；若用 Anthropic 做一次质量对照，限制为 1–3 次并记录 usage。
 
-**进阶选读（官方动态，未实测）：** [Inkling 2 Mini](https://thinkingmachines.ai/model-card/inkling-2-mini/) 以 Apache 2.0 发布权重，支持文字和图片输入、文字输出。适合比较多模态模型的硬件与部署成本，不取代本节的 Ollama 入门模型。
+**进阶选读（官方动态，未实测）：** [Inkling 2 Mini](https://thinkingmachines.ai/model-card/inkling-2-mini/) 以 Apache 2.0 发布权重（许可核查：2026-12-01 UTC），支持文字和图片输入、文字输出。适合比较多模态模型的硬件与部署成本，不取代本节的 Ollama 入门模型。
 
 <details markdown="1">
 <summary>🦙 练习 6 详细路径（选做）</summary>

@@ -486,6 +486,24 @@ def test_stage01_open_weights_and_hosted_kimi_are_not_starter_defaults(page: Pat
     assert "kimi-k3.1-pro-prime" not in cells[1]
     assert "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/tree/main" in kimi
     assert "2026-11-04" not in cells[2]
-    local = text.split("### ", 1)[1]
-    assert "https://thinkingmachines.ai/model-card/inkling-2-mini/" in local
-    assert "ollama pull qwen2.5:3b" in local
+    local = re.search(
+        r"^### (?:Exercise|練習|练习) 6[:：][ \t]*Local LLM[^\n]*\n"
+        r"(?P<body>.*?)(?=^#{2,3} |\Z)",
+        text,
+        flags=re.M | re.S,
+    )
+    assert local is not None
+    body = local.group("body")
+    visible = body.split("<details", 1)[0]
+    note = next(
+        line for line in visible.splitlines()
+        if "https://thinkingmachines.ai/model-card/inkling-2-mini/" in line
+    )
+    assert "Apache 2.0" in note and "2026-12-01 UTC" in note
+    path_a = re.search(
+        r"^\*\*Path A[^\n]*\n(?P<body>.*?)(?=^\*\*Path B|</details>|\Z)",
+        body,
+        flags=re.M | re.S,
+    )
+    assert path_a is not None
+    assert "ollama pull qwen2.5:3b" in path_a.group("body")

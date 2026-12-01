@@ -468,7 +468,7 @@ The starter verifies retry logic without actually disconnecting the network. It 
 
 **Outcome:** Start Ollama locally and call a local model through an OpenAI-compatible API. Per-call budget: Ollama $0 (plus hardware electricity); Path B uses actual cloud token pricing. Stage budget: local is $0; if you make one Anthropic quality comparison, limit it to 1–3 calls and record `usage`.
 
-**Advanced optional reading (official release, not tested here):** [Inkling 2 Mini](https://thinkingmachines.ai/model-card/inkling-2-mini/) publishes Apache 2.0 weights and takes text and images as input, with text output. Use it to compare hardware and deployment costs for multimodal models, not as a replacement for the Ollama starter.
+**Advanced optional reading (official release, not tested here):** [Inkling 2 Mini](https://thinkingmachines.ai/model-card/inkling-2-mini/) publishes Apache 2.0 weights (license checked 2026-12-01 UTC) and takes text and images as input, with text output. Use it to compare hardware and deployment costs for multimodal models, not as a replacement for the Ollama starter.
 
 <details markdown="1">
 <summary>🦙 Exercise 6 details (optional)</summary>
