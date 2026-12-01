@@ -567,7 +567,7 @@ pages:
       en: 13722
       zh-Hans: 9023
     max_open_details: 0
-    required_details_count: 11
+    required_details_count: 12
     visible_section_order:
       - learning-goals
       - entry-conditions
