@@ -70,7 +70,10 @@ def test_stage01_qwen4_max_does_not_replace_local_models(page: Path) -> None:
     assert all(term in cells[4] for term in ("Virginia", "1.50", "4.50"))
     assert "https://www.alibabacloud.com/help/en/model-studio/qwen4-max" in cells[7]
     outside_reference = text.split("<summary>Qwen</summary>", 1)
-    assert "2026-11-25 UTC" in outside_reference[1].split("<table", 1)[0]
+    note = outside_reference[1].split("<table", 1)[0]
+    for item in ("qwen4-max-preview", "2026-11-25", "2026-11-30 UTC",
+                 "https://help.aliyun.com/en/model-studio/newly-released-models"):
+        assert item in note
     assert "qwen4-max" not in outside_reference[0]
     assert "qwen4-max" not in outside_reference[1].split("</details>", 1)[1]
     assert 'model="qwen2.5:3b"' in text
@@ -96,6 +99,8 @@ def test_stage01_glm54_announcement_keeps_glm53_api_reference(
         "https://docs.z.ai/guides/llm/glm-5.4", "2026-11-25 UTC", api_limit, weights_limit,
     ))
     cells = family_cells(text, "GLM")
+    assert "glm-5.4[1m]" in note
+    assert "https://zcode.z.ai/en/docs/qa" in note
     assert cells[1].strip() == "GLM-5.3"
     assert "GLM-5.4" not in "".join(cells)
     assert "https://docs.z.ai/guides/llm/glm-5.3" in cells[7]
@@ -470,3 +475,35 @@ def test_hydrogen_context_rejects_wrong_numbers_despite_other_models(
     assert "1,048,576" in cells[3] and "65,536" in cells[3]
     with pytest.raises(AssertionError):
         assert_hydrogen_context(changed)
+
+
+@pytest.mark.parametrize("page", [item[0] for item in PAGES])
+def test_stage01_open_weights_and_hosted_kimi_are_not_starter_defaults(page: Path) -> None:
+    text = page.read_text(encoding="utf-8")
+    kimi = text.split("<summary>Kimi</summary>", 1)[1].split("</details>", 1)[0]
+    cells = family_cells(text, "Kimi")
+    assert "kimi-k3.1-pro-prime" in kimi
+    assert "kimi-k3.1-pro-prime" not in cells[1]
+    assert "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/tree/main" in kimi
+    assert "2026-11-04" not in cells[2]
+    local = re.search(
+        r"^### (?:Exercise|練習|练习) 6[:：][ \t]*Local LLM[^\n]*\n"
+        r"(?P<body>.*?)(?=^#{2,3} |\Z)",
+        text,
+        flags=re.M | re.S,
+    )
+    assert local is not None
+    body = local.group("body")
+    visible = body.split("<details", 1)[0]
+    note = next(
+        line for line in visible.splitlines()
+        if "https://thinkingmachines.ai/model-card/inkling-2-mini/" in line
+    )
+    assert "Apache 2.0" in note and "2026-12-01 UTC" in note
+    path_a = re.search(
+        r"^\*\*Path A[^\n]*\n(?P<body>.*?)(?=^\*\*Path B|</details>|\Z)",
+        body,
+        flags=re.M | re.S,
+    )
+    assert path_a is not None
+    assert "ollama pull qwen2.5:3b" in path_a.group("body")

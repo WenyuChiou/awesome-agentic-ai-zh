@@ -149,6 +149,8 @@ stage03_fact_pack:
   canonical: 'stages/03-tool-use-and-hello-agent.md'
   verified_on: '2026-08-27'
   scope: ['models', 'pricing', 'tool-apis', 'security']
+  scoped_updates:
+    deepseek_hosted_tools: '2026-12-01'
   official_sources:
     openai_function_calling: 'https://developers.openai.com/api/docs/guides/function-calling'
     openai_structured_outputs: 'https://developers.openai.com/api/docs/guides/structured-outputs'
@@ -163,6 +165,11 @@ stage03_fact_pack:
     react_paper: 'https://arxiv.org/abs/2210.03629'
     openai_python_sdk: 'https://pypi.org/project/openai/'
     anthropic_python_sdk: 'https://pypi.org/project/anthropic/'
+    deepseek_application_apis: 'https://api-docs.deepseek.com/updates/?release=releasing-the-full-suite-of-application-apis'
+    deepseek_web_tools: 'https://api-docs.deepseek.com/guides/web_tools/'
+    deepseek_search_fetch: 'https://api-docs.deepseek.com/guides/search/'
+    deepseek_pricing: 'https://api-docs.deepseek.com/quick_start/pricing/'
+
 
 stage04_fact_pack:
   canonical: 'stages/04-agent-frameworks.md'
