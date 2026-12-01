@@ -72,7 +72,20 @@ ReAct 會交替決定下一步、採取 action、查看 observation，再繼續�
 
 </div>
 
-**選讀：DeepSeek 託管工具（官方文件，未實測）。** 2026-11-13 開放的應用 API 讓 `deepseek-flash` 的對話可用供應商執行的網頁搜尋、網址讀取與檔案輸入，不是新模型，也不是 MCP。若要由自己的 Agent 決定何時搜尋或抓取網頁，用獨立的 Search & Fetch API。自 2026-11-18 起，模型觸發的網頁搜尋與抓取不另收呼叫費，但結果會計入模型 token；獨立文字 Search 與 Fetch 各為每 1,000 次成功請求 US$0.75，檔案解析與 OCR 為每 1,000 頁 US$0.225。練習只用公開網址或合成檔案，不上傳私密資料。 [發布公告](https://api-docs.deepseek.com/updates/?release=releasing-the-full-suite-of-application-apis) · [網頁工具](https://api-docs.deepseek.com/guides/web_tools/) · [計費](https://api-docs.deepseek.com/quick_start/pricing/)
+**選讀：DeepSeek 託管工具（官方文件，2026-12-01 UTC 查核；未實測）。** DeepSeek 為 `deepseek-flash` 對話提供網頁搜尋、網址讀取和檔案輸入。這不是新模型，也不是 **MCP**（Model Context Protocol，連接應用程式與工具或資料的標準）。
+
+**隱私提醒：** 練習只用公開網址或合成檔案。不要上傳私密資料。
+
+<details markdown="1">
+<summary>DeepSeek API 選擇、費用與官方來源</summary>
+
+託管工具於 2026-11-13 公告。要讓 Agent 自己決定何時搜尋或讀取網頁，可用獨立的 Search & Fetch API。
+
+自 2026-11-18 起，模型觸發的搜尋和讀取不另收呼叫費。這類呼叫只計模型 token 費用。獨立文字搜尋與網頁讀取，各為每 1,000 次成功請求 US$0.75。檔案解析與 **OCR**（光學字元辨識）每 1,000 頁 US$0.225。
+
+[發布公告](https://api-docs.deepseek.com/updates/?release=releasing-the-full-suite-of-application-apis) · [網頁工具](https://api-docs.deepseek.com/guides/web_tools/) · [搜尋與讀取](https://api-docs.deepseek.com/guides/search/) · [計費](https://api-docs.deepseek.com/quick_start/pricing/)
+
+</details>
 
 ## ⚠️ 寫第一個 Agent 前的五條底線
 
