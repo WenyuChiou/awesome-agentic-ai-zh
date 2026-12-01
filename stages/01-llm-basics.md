@@ -737,7 +737,7 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
     <tr><td>Kimi K3.1 Pro Highspeed（<code>kimi-k3.1-pro-highspeed</code>）</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="row">狀態</th><td>正式可用 API；首次儲值至少 US$1 後解鎖。Moonshot 已提供<a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro/tree/main">官方權重分片</a>，採自訂 <code>kimi-k3.1-pro</code> 授權；硬體需求高，不適合入門本機練習。</td></tr>
+    <tr><th scope="row">狀態</th><td>API 正式可用。首次儲值至少 US$1 後解鎖。Moonshot 已提供<a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro/tree/main">官方權重分片</a>。採自訂 <code>kimi-k3.1-pro</code> 授權。硬體需求高，不適合入門本機練習。</td></tr>
   </tbody>
   <tbody data-field="context">
     <tr><th scope="row">Context</th><td>1,048,576 token。</td></tr>
@@ -825,7 +825,7 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
 <details class="model-family" markdown="1">
 <summary>Qwen</summary>
 
-<p class="model-release-note"><code>qwen4-max-preview</code> 已於 2026-11-25 退役；舊 ID 會轉到 <code>qwen4-max</code> 並按正式價格計費。 <a href="https://help.aliyun.com/en/model-studio/newly-released-models">Alibaba Cloud Model Studio</a> · <small>2026-11-30 UTC · 已核對官方文件，未實測 API。</small></p>
+<p class="model-release-note"><code>qwen4-max-preview</code> 已於 2026-11-25 退役。舊 ID 轉到 <code>qwen4-max</code>。按正式價格計費。 <a href="https://help.aliyun.com/en/model-studio/newly-released-models">Alibaba Cloud Model Studio</a> · <small>2026-11-30 UTC · 已核對官方文件，未實測 API。</small></p>
 
 <table data-model-family="Qwen" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
@@ -857,7 +857,7 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
 <details class="model-family" markdown="1">
 <summary>GLM</summary>
 
-<p class="model-release-note">Z.ai 於 2026-11-23 公布 GLM-5.4。Coding Plan、ZCode 和 Z.ai Chat 已提供。公開模型 API 仍待安全評估，發布時未釋出開放權重。下表為 GLM-5.3 的 API 規格。 <a href="https://z.ai/blog/glm-5.4">Z.ai 公告</a> · <a href="https://docs.z.ai/guides/llm/glm-5.4">開發者文件</a> · <small>2026-11-25 UTC 查核</small> <br>Coding Plan 的型號為 <code>glm-5.4</code>；Claude Code 的 1M 用法寫作 <code>glm-5.4[1m]</code>。這不代表公開模型 API 已開放。 <a href="https://zcode.z.ai/en/docs/qa">ZCode FAQ</a> · <small>2026-11-30 UTC · 已核對官方文件，未實測 API。</small></p>
+<p class="model-release-note">Z.ai 於 2026-11-23 公布 GLM-5.4。Coding Plan、ZCode 和 Z.ai Chat 已提供。公開模型 API 仍待安全評估，發布時未釋出開放權重。下表為 GLM-5.3 的 API 規格。 <a href="https://z.ai/blog/glm-5.4">Z.ai 公告</a> · <a href="https://docs.z.ai/guides/llm/glm-5.4">開發者文件</a> · <small>2026-11-25 UTC 查核</small> <br>Coding Plan 型號是 <code>glm-5.4</code>。Claude Code 的 1M 用法是 <code>glm-5.4[1m]</code>。這不代表公開模型 API 已開放。 <a href="https://zcode.z.ai/en/docs/qa">ZCode FAQ</a> · <small>2026-11-30 UTC · 已核對官方文件，未實測 API。</small></p>
 
 <table data-model-family="GLM" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
