@@ -6,6 +6,10 @@ Format: `YYYY-MM-DD · category · 1-line summary (commit-sha)`.
 
 ---
 
+## 2026-12-02
+
+- **links / Stage 1** · 修復 Mistral Medium 3.5 與 Small 4 的兩個官方文件連結。三語教材和查核清單同步改用附版本的官方網址。
+
 ## 2026-11-25
 
 - **content / MCP／Skills 目錄** · 三語新增 last30days 進階選讀。用公開查詢比較 Hacker News 和 GitHub 的結果排序，並回到原始連結查核。在無金鑰、無登入的容器跑過 v4.6.0。同時更新資源索引。

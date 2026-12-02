@@ -279,8 +279,7 @@ def test_october_preview_and_product_boundaries(page: Path) -> None:
     assert "$1.50/$7.50" not in mistral[4]
     note = text.split("<summary>Mistral</summary>", 1)[1].split("<table", 1)[0]
     assert "2026-11-25 UTC" in note
-    for suffix in ("models/mistral-large-4", "models/mistral-medium-3-5",
-                   "models/mistral-small-4", "resources/release-notes"):
+    for suffix in ("models/mistral-large-4", "resources/release-notes"):
         assert f"https://docs.mistral.ai/{suffix}" in mistral[7].split()
     assert "2026-10-29" in mistral[2]
     assert "US$0.70/$0.07/$2.10" in mistral[4]
@@ -297,6 +296,20 @@ def test_october_preview_and_product_boundaries(page: Path) -> None:
     decisions = re.search(r"<!-- decision-electives:start -->(.*?)<!-- decision-electives:end -->", text, re.S)
     assert decisions is not None and "gpt-6-luna" in decisions[1]
     assert "public beta" not in decisions[1].lower()
+
+
+@pytest.mark.parametrize("page", [item[0] for item in PAGES])
+def test_mistral_sources_use_versioned_model_pages(page: Path) -> None:
+    text = page.read_text(encoding="utf-8")
+    sources = family_cells(text, "Mistral")[7].split()
+    fact_pack = (ROOT / "scripts" / "freshness-models.yml").read_text(encoding="utf-8")
+    for key, slug in (
+        ("mistral_medium35", "mistral-medium-3-5-26-04"),
+        ("mistral_small4", "mistral-small-4-0-26-03"),
+    ):
+        url = f"https://docs.mistral.ai/models/{slug}"
+        assert url in sources
+        assert f"{key}: '{url}'" in fact_pack
 
 
 def test_october_model_rows_keep_identical_urls_and_numbers_across_locales() -> None:
