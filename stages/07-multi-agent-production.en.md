@@ -16,17 +16,6 @@ Remember this order:
 
 > **Say what success looks like → keep a record of the work → ask a person before risky actions → prove it can continue after a fall → only then give it to other people.**
 
-<div align="center" markdown="1">
-
-| Where you are stuck | Do this first | Evidence to produce |
-|:---|:---|:---|
-| You do not know whether the summary is good | Write fixed examples and success rules | A check you can run again |
-| You do not know which step failed | Record every step, error, time, and cost | One complete work record |
-| It can send mail, pay, delete, or write data | Stop before the action, ask a person, and save progress | Who approved it and where to continue |
-| The first three checks can rerun and pass | Give it to other people | Health, stop, continue-after-failure, and rollback instructions |
-
-</div>
-
 Make one AI helper reliable first. Add helpers only for separable work or independent checks.
 
 <details markdown="1">
@@ -37,6 +26,17 @@ Make one AI helper reliable first. Add helpers only for separable work or indepe
 - Run the tests that need no API key first. Set a small budget before calling a paid model.
 - A work record may contain prompts, tool inputs, and model answers. Do not send passwords, personal data, or customer data directly to a tracing service.
 - Another Agent usually adds another model call, more latency, and more debugging. Do not assume Multi-Agent is automatically faster or more accurate.
+
+<div align="center" markdown="1">
+
+| Where you are stuck | Do this first | Evidence to produce |
+|:---|:---|:---|
+| You do not know whether the summary is good | Write fixed examples and success rules | A check you can run again |
+| You do not know which step failed | Record every step, error, time, and cost | One complete work record |
+| It can send mail, pay, delete, or write data | Stop before the action, ask a person, and save progress | Who approved it and where to continue |
+| The first three checks can rerun and pass | Give it to other people | Health, stop, continue-after-failure, and rollback instructions |
+
+</div>
 
 </details>
 
@@ -53,8 +53,11 @@ After this stage, you can:
 <a id="-meet-the-core-terms-first"></a>
 ## 🧩 Meet Nineteen Core Terms First
 
+**Start with four ideas** Start with one summary task. The **Harness** holds the tools and rules, the **Loop** takes one step at a time, and the **Graph** chooses a route. Use an **Eval** to check the result and actions.
+
 Use “plain-language meaning” to get oriented, then read “how this chapter uses it / technical boundary” to see what the term means here. Related terms share one group, so you do not need to read the same definition twice.
 
+<div class="reader-core-terms">
 <table align="center">
 <thead><tr><th scope="col">What to solve first</th><th scope="col">Core term</th><th scope="col">Plain-language meaning</th><th scope="col">How this chapter uses it / technical boundary</th></tr></thead>
 <tbody>
@@ -83,6 +86,7 @@ Use “plain-language meaning” to get oriented, then read “how this chapter 
 <tr><td><strong>Idempotency</strong></td><td>Press twice, do it once</td><td>Retries with the same idempotency key do not duplicate external side effects</td></tr>
 </tbody>
 </table>
+</div>
 
 A **Prompt** is the instruction and material you give the model. **Context** is the information needed for this step. They still matter; this chapter adds execution, checking, and recovery around them.
 
@@ -215,10 +219,10 @@ Outside writing sometimes calls this engineering work **Graph Engineering**. The
 - Add Multi-Agent only when parts can truly work independently or distinct roles must check one another.
 - A Graph node can be an Agent, a tool, fixed code, or “wait for human approval.” Not every box needs an Agent.
 
-- **Optional official docs**: [OpenAI Responses Multi-agent](https://developers.openai.com/api/docs/guides/responses-multi-agent) is in Beta for GPT-6.1 Sol and all GPT-5.6 models. The model delegates to subagents with separate contexts. They share the request's model and tools; this is not SDK manager / handoff orchestration.
+- **Optional official docs**: [OpenAI Responses Multi-agent](https://developers.openai.com/api/docs/guides/responses-multi-agent) is in Beta for GPT-6.2 Astra and Sol, GPT-6.1 Sol, and all GPT-5.6 models. The model delegates to subagents with separate contexts. They share the request's model and tools; this is not SDK manager / handoff orchestration.
 - `max_concurrent_subagents` defaults to 3 active subagents across the tree and excludes the root. Concurrency settings, total agents, and tree depth have no fixed cap; delegation can add tokens. `max_tool_calls`, `reasoning.summary`, and `/responses/compact` are unsupported; server-side automatic compaction runs independently for each Agent.
 - The API executes hosted collaboration; your application executes custom function calls. Separate contexts do not isolate tool permissions: the application must still approve sensitive tools and enforce budgets and stop conditions.
-- [Google Managed Agents](https://ai.google.dev/gemini-api/docs/agents) offers Antigravity in Public Preview. `antigravity-preview-09-2026` defaults to Gemini 3.8 Flash. It provides a managed Linux sandbox, files preserved across interactions, code execution, custom functions, and remote MCP.
+- [Google Managed Agents](https://aistudio.google.com/docs/antigravity-agent#model-selection) offers Antigravity in Public Preview. `antigravity-preview-09-2026` defaults to Gemini 4 Hydrogen. It provides a managed Linux sandbox, files preserved across interactions, code execution, custom functions, and remote MCP.
 - Outbound network access is unrestricted by default; set an allowlist and minimal tool permissions. Search and URL fetching do not imply GUI browser control; `computer_use` is unsupported. A sandbox still needs this chapter's Evals, approval, and recovery.
 - Google's docs describe referencing secrets by managed credential ID: the egress proxy injects them without exposing them in the sandbox. An Agent can use the full scope of a supplied credential; grant only the minimum scope needed.
 
@@ -291,7 +295,7 @@ Save a Checkpoint before approval. After a restart, Resume uses the same task ID
 
 These four steps are not maturity badges; they are the check route for the same change:
 
-<div align="center" markdown="1">
+<div class="reader-reference-table" align="center" markdown="1">
 
 | Order | Question to answer | Minimum evidence to leave | What to do if it fails |
 |:---|:---|:---|:---|
@@ -453,7 +457,7 @@ Do not copy one SOTA score into the page as a permanent fact. Release decisions 
 
 ## 🎯 Featured Projects (Templates / SDKs / Tool Collections)
 
-Choose by purpose; ratings are not GitHub stars. Compare the two new three-star readings after a single-Agent baseline. Their ratings reflect documented teaching value; they haven't been run against live APIs.
+Choose by purpose. These ratings are separate from GitHub stars. Try OpenAI Responses Multi-agent and Google Antigravity after a single-Agent baseline. Their ratings reflect documented teaching value; they haven't been run against live APIs.
 
 <table align="center">
   <thead>
@@ -467,8 +471,9 @@ Choose by purpose; ratings are not GitHub stars. Compare the two new three-star 
     <tr><td><a href="https://github.com/langchain-ai/langgraph">LangGraph</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>State, checkpointing, and human-in-the-loop</td><td>More abstraction than a first Agent needs</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">Eval / Observability</th><td><a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests">Anthropic — Develop tests and evaluations</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Define success criteria and graders</td><td>You must supply cases that represent real work</td></tr>
+    <tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">Eval / Observability</th><td><a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests">Anthropic — Develop tests and evaluations</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Define success criteria and graders</td><td>You must supply cases that represent real work</td></tr>
     <tr><td><a href="https://github.com/promptfoo/promptfoo">promptfoo</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Put Evals in CI</td><td>A config file cannot replace a good rubric</td></tr>
+    <tr><td><a href="https://pypi.org/project/autoevals/">AutoEvals</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>Compare a rule that checks text with a model-based grader</td><td>MIT. Some graders call a model; check the cost.</td></tr>
     <tr><td><a href="https://github.com/open-telemetry/semantic-conventions-genai">OpenTelemetry GenAI conventions</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Learn portable trace fields</td><td>The conventions evolve and support varies</td></tr>
     <tr><td><a href="https://github.com/langfuse/langfuse">Langfuse</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Tracing, Eval, and prompt management</td><td>MIT excludes enterprise directories such as ee/; self-hosting needs operations and data governance</td></tr>
     <tr><td><a href="https://github.com/Arize-ai/phoenix">Arize Phoenix</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>OpenTelemetry and local analysis</td><td>ELv2 restricts hosted services for third parties; redact sensitive data</td></tr>
@@ -492,7 +497,7 @@ Choose by purpose; ratings are not GitHub stars. Compare the two new three-star 
   </tbody>
 </table>
 
-<small>Existing resources reviewed: 2026-09-13 UTC; new docs reviewed: 2026-10-02 UTC</small>
+<small>Existing resources reviewed: 2026-09-13 UTC; new docs reviewed: 2026-12-03 UTC</small>
 
 ## ✅ Self-Check After Stage 7
 

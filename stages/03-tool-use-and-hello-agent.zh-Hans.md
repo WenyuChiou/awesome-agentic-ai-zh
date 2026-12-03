@@ -508,6 +508,8 @@ python examples/stage-3/06-schema-design/test_anthropic.py
 
 ## 🎯 精选 Projects
 
+**本地比较选读。** [LFM2.5 8B](https://ollama.com/library/lfm2.5/tags) 的 `lfm2.5:8b` 下载约 5.2 GB，实际内存需求因环境而异。要比较，可以复用本章成功调用、错误参数和拒绝的案例。先看 [LFM 1.0 许可](https://huggingface.co/LiquidAI/LFM2.5-8B-A1B)。本课程的标准练习仍用原来的模型。
+
 先完成一条五星路线：官方文档 → 练习 1–3 → 一个从零实现。完整表格是工具箱，不是 21 条待办清单。
 
 <small>资源核查：2026-08-27 UTC</small>

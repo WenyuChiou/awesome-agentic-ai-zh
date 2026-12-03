@@ -33,11 +33,13 @@ An **AI Agent** is an AI system that can decide what to do next and take action 
 2. **Then build something**: let a model call tools, run an agent loop, read documents, remember things.
 3. **Then make it reliable**: add permissions, Eval, human approval, observability, and failure recovery.
 
-This repo is **a learning roadmap + curated resources + small runnable examples**. For chapter-length depth we point to the official docs, [Datawhale Hello-Agents](https://github.com/datawhalechina/hello-agents), or a cookbook rather than rewriting an encyclopedia. When a model connection is needed, each exercise explains the cloud or local path.
+**Roadmap, resources, and small runnable examples.** When a model connection is needed, choose local or cloud. For depth, see [Datawhale Hello-Agents](https://github.com/datawhalechina/hello-agents).
 
 Chapters explain important terms in plain language at first use. Forgot one? See the [glossary](resources/glossary.en.md).
 
 ## 🚀 Start now
+
+> **Your first exercise**　[Read public GitHub data](stages/00-foundations.en.md#first-local-exercise) and commit locally. Free, no sign-in.
 
 1. **Never written code**: start at [Stage 0: Foundations](stages/00-foundations.en.md). If APIs or CLI Agents are new, use the [zero-to-setup guide](resources/setup-guide.en.md) beside it.
 2. **Already know Python, Git, and APIs**: start at [Stage 1: LLM fundamentals](stages/01-llm-basics.en.md).

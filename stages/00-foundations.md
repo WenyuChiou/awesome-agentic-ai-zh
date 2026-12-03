@@ -164,11 +164,15 @@ git pull --ff-only
 
 </details>
 
+<a id="first-local-exercise"></a>
+
 ## 🛠 動手練習：做一個 GitHub 資料小工具
 
-**成果：** 讓 Python 從 GitHub 拿公開資料，把結果顯示在畫面上、寫進檔案，再用 Git 保存。這個主練習不需要帳號、API token 或付費服務。
+**成果。** 印出公開 GitHub 資料，存成 `result.txt`，再用 Git 留下一筆本機 **Commit（版本紀錄）**。不需帳號、金鑰或付費。
 
-先花五分鐘用瀏覽器觀察：[打開本專案](https://github.com/WenyuChiou/awesome-agentic-ai-zh)，找出 README、License 和 Issues，再打開 commit 歷史，選一筆查看作者、時間、說明、識別碼與 diff。公開顯示的作者 email 是紀錄中的標籤，不是登入憑證，也不能單憑它驗證作者身分。不需要建立 Issue 或 PR。
+先準備 Python 和 Git。還沒裝好時，打開[環境設定](../resources/setup-guide.md)。
+
+先[打開本專案](https://github.com/WenyuChiou/awesome-agentic-ai-zh)，找 README、License 和 Issues。再選一筆 commit，查看作者、時間、說明、編號和 diff。
 
 ### 1. 建立程式
 
@@ -214,7 +218,7 @@ git add github_profile.py result.txt
 git commit -m "Add GitHub profile checker"
 ```
 
-如果 Git 第一次要求姓名或 email，依畫面提示設定後，再執行一次 `git commit`。這些資料是版本的作者標籤，不是密碼。
+如果 Git 要求姓名和 email，可用 `git config --local` 只設定這個資料夾的 `user.name` 和 `user.email`，再執行一次 `git commit`。它們是作者標籤。
 
 ## ✅ 完成檢查
 

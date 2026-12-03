@@ -13,7 +13,7 @@ hide:
 <p class="aaz-tagline">From "what is an LLM and how are tokens counted" all the way to building your own multi-agent systems.</p>
 
 <div class="aaz-cta" markdown>
-[:material-rocket-launch: Start learning](stages/00-foundations.en.md){ .md-button .md-button--primary }
+[:material-rocket-launch: Try the first exercise](stages/00-foundations.en.md#first-local-exercise){ .md-button .md-button--primary }
 [:material-map-outline: Full roadmap](ROADMAP.en.md){ .md-button }
 </div>
 

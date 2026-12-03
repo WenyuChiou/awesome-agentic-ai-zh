@@ -59,7 +59,7 @@
 
 <a id="-7-layer-architecture-map先看這張圖再讀-51-57"></a>
 
-<div align="center" markdown="1">
+<div class="reader-table-picker" align="center" markdown="1">
 
 | 你的問題 | 先用什麼 | 先不要做什麼 |
 |:---|:---|:---|
@@ -466,6 +466,22 @@ my-plugin/
 Worktree 解決「不要改到同一份檔案」；Subagent／team 解決「誰做哪件事」。兩者可以一起用，但不是同一功能。Agent teams 不會自動替每個 teammate 建 Worktree，所以仍要切清楚檔案 ownership。
 
 </details>
+
+### 選讀：讓 AI 幫忙審查修改
+
+**Agent 輔助審查（Agent-assisted review）**：讓另一位 AI 幫手讀這次的修改，指出可能的問題和位置。像同學幫忙看作業。先用自己的小範例驗證建議，再由人決定採不採用。
+
+Anthropic 的 [Code Review](https://code.claude.com/docs/en/code-review) 可讀 GitHub PR 的差異和相關程式，留下意見。[REVIEW.md](https://code.claude.com/docs/en/code-review-customize) 可以寫清楚要檢查什麼。測試仍由 CI 或人執行。
+
+[Claude Ship（Beta）](https://claude.com/resources/articles/introducing-claude-ship) 把這幾件事接起來：
+
+- **Code Review** 找問題、留下證據。
+- **PR Steward（Beta）** 處理 CI 失敗、合併衝突或審查意見，可能推送修正。
+- **Claude Approvals（Beta）** 依團隊政策核准或轉交人。能否合併由儲存庫規則與權限決定。
+
+第一次先讓審查者唯讀，提出一個可驗證的問題，再由你檢查。正式服務需 GitHub 和適用的 Claude 方案，使用費見官方文件。
+
+<small>2026-12-03 UTC</small>
 
 ## 5.7 — Agent loop 解剖
 

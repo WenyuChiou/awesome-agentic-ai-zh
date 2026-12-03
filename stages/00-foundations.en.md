@@ -164,11 +164,15 @@ Find the numbered red boxes in our project screenshots. On a phone, open the ful
 
 </details>
 
+<a id="first-local-exercise"></a>
+
 ## 🛠 Hands-on Practice: Build a Small GitHub Data Tool
 
-**Outcome:** Have Python get public data from GitHub, show it on screen, write it to a file, and save the result with Git. This main practice needs no account, API token, or paid service.
+**Outcome.** Print public GitHub data, save `result.txt`, and make one local **commit**. No account, key, or payment is needed.
 
-First spend five minutes observing in a browser: [open this project](https://github.com/WenyuChiou/awesome-agentic-ai-zh), find its README, License, and Issues, then open its commit history. Choose a commit and inspect its author, time, message, identifier, and diff. A publicly displayed author email is a label in the record, not a login credential, and cannot alone verify the author’s identity. You do not need to create an Issue or PR.
+Install Python and Git first. See the [setup guide](../resources/setup-guide.en.md) if needed.
+
+First [open the project](https://github.com/WenyuChiou/awesome-agentic-ai-zh). Find README, License, and Issues. Pick a commit and check its author, time, message, ID, and diff.
 
 ### 1. Create the program
 
@@ -214,7 +218,7 @@ git add github_profile.py result.txt
 git commit -m "Add GitHub profile checker"
 ```
 
-If Git asks for your name or email the first time, follow the prompt and run `git commit` again. This information is an author label for the version, not a password.
+If Git asks for a name and email, set `user.name` and `user.email` with `git config --local` for this repository, then retry `git commit`. These are author labels.
 
 ## ✅ Completion Check
 

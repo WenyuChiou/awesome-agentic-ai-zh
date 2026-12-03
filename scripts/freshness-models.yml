@@ -20,6 +20,7 @@ stage01_fact_pack:
     gemini_hydrogen: '2026-11-15'
     gemini_carbon: '2026-11-19'
     gemini_neon: '2026-11-19'
+    gemini_deprecation_and_voice: '2026-12-03'
     anthropic: '2026-10-08'
     typesafe_jev: '2026-10-15'
     muse: '2026-10-15'
@@ -66,7 +67,9 @@ stage01_fact_pack:
     gemini_neon_pricing: 'https://aistudio.google.com/docs/pricing#gemini-4-neon'
     gemini_neon_announcement: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/'
     gemini_model_list: 'https://ai.google.dev/gemini-api/docs/models'
-    gemini_live: 'https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live'
+    gemini_live: 'https://aistudio.google.com/docs/models/gemini-4-live'
+    gemini_live_translate: 'https://aistudio.google.com/docs/models/gemini-4-live-translate'
+    gemini_argon_deprecation: 'https://aistudio.google.com/docs/changelog#12-01-2026'
     deepseek: 'https://api-docs.deepseek.com/quick_start/pricing/'
     deepseek_updates: 'https://api-docs.deepseek.com/updates/'
     deepseek_weights: 'https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017'
@@ -144,6 +147,10 @@ everyday_user_product_updates:
       access_and_limits: 'https://support.claude.com/en/articles/17631495-get-started-with-claude-duet'
     status: 'research preview; US Pro/Max; waitlist invitation; not Team/Enterprise'
     note: 'Document check, not hands-on testing; other products keep their earlier dates.'
+  openai_dots:
+    verified_on: '2026-12-03'
+    scope: ['availability', 'plan', 'age', 'region', 'workspace-settings']
+    official_source: 'https://learn.chatgpt.com/docs/dots#access'
 
 stage03_fact_pack:
   canonical: 'stages/03-tool-use-and-hello-agent.md'
@@ -304,8 +311,8 @@ stage07_fact_pack:
   canonical: 'stages/07-multi-agent-production.md'
   verified_on: '2026-09-13'
   resource_updates:
-    openai_responses_multi_agent: '2026-10-02'
-    google_managed_agents: '2026-10-02'
+    openai_responses_multi_agent: '2026-12-03'
+    google_managed_agents: '2026-12-03'
   scope: ['evals', 'observability', 'human-approval', 'persistence', 'recovery', 'orchestration', 'resources']
   official_sources:
     anthropic_evals: 'https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents'
@@ -319,7 +326,7 @@ stage07_fact_pack:
     openai_harness_engineering: 'https://openai.com/index/harness-engineering/'
     openai_responses_multi_agent: 'https://developers.openai.com/api/docs/guides/responses-multi-agent'
     google_managed_agents: 'https://ai.google.dev/gemini-api/docs/agents'
-    google_antigravity_agent: 'https://ai.google.dev/gemini-api/docs/antigravity-agent'
+    google_antigravity_agent: 'https://aistudio.google.com/docs/antigravity-agent#model-selection'
 
 walkthrough_fact_pack:
   canonical: 'walkthroughs/build-first-agent-in-7-steps.md'
@@ -469,10 +476,17 @@ courses_fact_pack:
   course_updates:
     hugging_face_context: '2026-10-15'
     langchain_deep_agents: '2026-10-15'
+    hugging_face_targeted_lessons: '2026-12-03'
   scope: ['course-availability', 'cost', 'certificate', 'assessment', 'repository-status']
   official_sources:
     hugging_face_agents: 'https://huggingface.co/learn/agents-course'
     hugging_face_context: 'https://huggingface.co/learn/context-course/unit0/introduction'
+    hugging_face_tools: 'https://huggingface.co/learn/agents-course/unit1/tools'
+    hugging_face_skills: 'https://huggingface.co/learn/context-course/en/unit1/introduction'
+    hugging_face_mcp: 'https://huggingface.co/learn/context-course/en/unit2/introduction'
+    hugging_face_hooks: 'https://huggingface.co/learn/context-course/en/unit5/introduction'
+    hugging_face_agentic_rag: 'https://huggingface.co/learn/agents-course/en/unit3/agentic-rag/agentic-rag'
+    hugging_face_agent_observability: 'https://huggingface.co/learn/agents-course/en/bonus-unit2/introduction'
     langchain_deep_agents: 'https://academy.langchain.com/courses/deep-agents-with-langgraph'
     microsoft_agents_for_beginners: 'https://github.com/microsoft/ai-agents-for-beginners'
     deeplearning_ai_agentic_ai: 'https://www.deeplearning.ai/courses/agentic-ai'
@@ -640,7 +654,6 @@ current_frontier_models:
     - "Gemini 4 Hydrogen"
     - "Gemini 4 Neon"
     - "Gemini 4 Carbon"
-    - "Gemini 4 Argon"
     - "Gemini 3.8 Flash"
     - "Gemini 3.1 Pro Preview"
   deepseek:

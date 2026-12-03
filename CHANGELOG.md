@@ -6,6 +6,12 @@ Format: `YYYY-MM-DD · category · 1-line summary (commit-sha)`.
 
 ---
 
+## 2026-12-03
+
+- **content / 三語教材** · 更正 Gemini 4 Argon 退場、Gemini 4 Live、Google 受管 Agent、OpenAI Responses Multi-agent 與 dots 可用性。Stage 5 加入 Claude Code Review 與 Claude Ship 選讀。
+- **content / 新手入口與免費課程** · 首頁直達第一份 GitHub 作業，Stage 0 明示完成本機 commit 即可，Stage 8 標清 Stage 7.5 選讀。加入 Hugging Face 六個免費單元、LFM2.5 本機比較與 AutoEvals 選讀。
+- **site / 手機閱讀** · Stage 5 選型表與 Stage 7 核心詞、上線四步改用窄螢幕逐列閱讀，桌面仍顯示表格。
+
 ## 2026-12-02
 
 - **links / Agent Memory** · 三語教材與查核清單同步改用 Hindsight 的新官方 repo。歷史紀錄保留 #115、#116 的編號與說明。

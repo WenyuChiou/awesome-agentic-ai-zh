@@ -23,7 +23,7 @@ After this stage, you can:
 
 ## 🚪 Entry requirements
 
-If you followed the main path, you can first revisit the [previous stage: Stage 7.5 Advanced Agentic Concepts](./07.5-advanced-agentic-concepts.en.md). You only need the Stage 03 loop: model proposes a tool call → code executes it → result returns to the model. Track A may stop after Exercise 1; Track B can continue to Exercise 2.
+Track A gets here from [A3](../tracks/cli/A3-cli-production.en.md). Track B gets here from [Stage 7](07-multi-agent-production.en.md). [Stage 7.5](./07.5-advanced-agentic-concepts.en.md) is optional. To try the exercise, all you need is the [Stage 3](03-tool-use-and-hello-agent.en.md) loop: the model requests a tool, your code runs it, and the result goes back to the model. Track A can stop after Exercise 1. Track B can continue to Exercise 2.
 
 ## 📚 Required reading
 

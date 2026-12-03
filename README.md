@@ -33,11 +33,13 @@
 2. **再做出東西**：讓模型呼叫工具、跑 Agent Loop、讀文件與記住事情。
 3. **最後做得可靠**：加入權限、Eval、人工批准、觀測與失敗復原。
 
-這裡的角色是**學習路線圖 + 精選資源 + 可直接執行的小練習**。需要完整章節時，我們會帶你去官方文件、[Datawhale Hello-Agents](https://github.com/datawhalechina/hello-agents) 或對應的 Cookbook，不重寫另一套百科全書。需要連模型時，每個練習會再說明雲端或本機路徑。
+這是**學習路線圖、精選資源和可直接執行的小練習**。需要連模型時，每題會說明本機與雲端選項。想深入可讀 [Datawhale Hello-Agents](https://github.com/datawhalechina/hello-agents)。
 
 章節中的重要技術詞第一次出現時會先用白話說明，再保留正式英文。忘記某個詞時，直接查[名詞表](resources/glossary.md)。
 
 ## 🚀 現在就開始
+
+> **第一份作業**　[用 Python 讀一筆公開 GitHub 資料](stages/00-foundations.md#first-local-exercise)，並留下一筆本機 commit。不用登入或付費。
 
 1. **完全沒寫過程式**：從 [Stage 0：基礎準備](stages/00-foundations.md)開始；API 或 CLI Agent 不熟時，搭配[零基礎設定指南](resources/setup-guide.md)。
 2. **已經會 Python、Git 與 API**：從 [Stage 1：LLM 基礎](stages/01-llm-basics.md)開始。

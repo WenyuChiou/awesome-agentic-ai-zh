@@ -68,7 +68,7 @@ def test_current_model_reference_keeps_public_api_ids(locale: str) -> None:
 
     page = rm.ROOT / f"stages/01-llm-basics{rm.LOCALE_SUFFIX[locale]}.md"
     source = page.read_text(encoding="utf-8")
-    for family, model_id in (("Claude", "claude-haiku-5-5"), ("Gemini", "gemini-4-argon")):
+    for family, model_id in (("Claude", "claude-haiku-5-5"), ("Gemini", "gemini-4-carbon")):
         assert model_id in family_cells(source, family)[1]
 
 
