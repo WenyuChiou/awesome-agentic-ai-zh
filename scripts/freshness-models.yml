@@ -292,7 +292,7 @@ agent_memory_fact_pack:
     graphiti: 'https://github.com/getzep/graphiti'
     zep: 'https://github.com/getzep/zep'
     deja_vu: 'https://github.com/vshulcz/deja-vu'
-    hindsight: 'https://github.com/vectorize-io/hindsight'
+    hindsight: 'https://github.com/hindsightai/hindsight'
     openviking: 'https://github.com/volcengine/OpenViking'
     openviking_license: 'https://github.com/volcengine/OpenViking/blob/main/LICENSE'
   research_sources:
