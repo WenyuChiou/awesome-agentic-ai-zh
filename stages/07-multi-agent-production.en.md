@@ -53,8 +53,6 @@ After this stage, you can:
 <a id="-meet-the-core-terms-first"></a>
 ## 🧩 Meet Nineteen Core Terms First
 
-**Start with four ideas** Start with one summary task. The **Harness** holds the tools and rules, the **Loop** takes one step at a time, and the **Graph** chooses a route. Use an **Eval** to check the result and actions.
-
 Use “plain-language meaning” to get oriented, then read “how this chapter uses it / technical boundary” to see what the term means here. Related terms share one group, so you do not need to read the same definition twice.
 
 <div class="reader-core-terms">

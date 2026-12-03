@@ -158,6 +158,7 @@ stage03_fact_pack:
   scope: ['models', 'pricing', 'tool-apis', 'security']
   scoped_updates:
     deepseek_hosted_tools: '2026-12-01'
+    lfm25_local_comparison: '2026-12-03'
   official_sources:
     openai_function_calling: 'https://developers.openai.com/api/docs/guides/function-calling'
     openai_structured_outputs: 'https://developers.openai.com/api/docs/guides/structured-outputs'
@@ -169,6 +170,8 @@ stage03_fact_pack:
     gemini_function_calling: 'https://ai.google.dev/gemini-api/docs/function-calling'
     ollama_tool_calling: 'https://docs.ollama.com/capabilities/tool-calling'
     ollama_openai_compatibility: 'https://docs.ollama.com/api/openai-compatibility'
+    lfm25_ollama_tag: 'https://ollama.com/library/lfm2.5/tags'
+    lfm25_model_card: 'https://huggingface.co/LiquidAI/LFM2.5-8B-A1B'
     react_paper: 'https://arxiv.org/abs/2210.03629'
     openai_python_sdk: 'https://pypi.org/project/openai/'
     anthropic_python_sdk: 'https://pypi.org/project/anthropic/'

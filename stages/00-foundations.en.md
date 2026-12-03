@@ -170,9 +170,9 @@ Find the numbered red boxes in our project screenshots. On a phone, open the ful
 
 **Outcome.** Print public GitHub data, save `result.txt`, and make one local **commit**. No account, key, or payment is needed.
 
-Install Python and Git first. See the [setup guide](../resources/setup-guide.en.md) if needed.
+Install [Python](https://www.python.org/downloads/) and [Git](https://git-scm.com/install/). Check `python --version` and `git --version`. If your computer only has `python3`, use it in place of `python` throughout this exercise.
 
-First [open the project](https://github.com/WenyuChiou/awesome-agentic-ai-zh). Find README, License, and Issues. Pick a commit and check its author, time, message, ID, and diff.
+Open [this project's history](https://github.com/WenyuChiou/awesome-agentic-ai-zh/commits/main/) and find the author, time, and diff of one commit.
 
 ### 1. Create the program
 
@@ -208,7 +208,7 @@ In a terminal, enter that folder and run:
 python github_profile.py
 ```
 
-The screen shows the account and follower count. The folder also gets `result.txt`. The count changes, so your screen does not need to match someone else's.
+The screen and `result.txt` show the account and follower count. The count can change.
 
 ### 3. Save the result with Git
 
@@ -218,13 +218,13 @@ git add github_profile.py result.txt
 git commit -m "Add GitHub profile checker"
 ```
 
-If Git asks for a name and email, set `user.name` and `user.email` with `git config --local` for this repository, then retry `git commit`. These are author labels.
+If Git asks for author details, use `git config --local` to set `user.name` and `user.email` for this project, then retry `git commit`.
 
 ## ✅ Completion Check
 
 - [ ] The terminal shows a GitHub account and follower count.
 - [ ] `result.txt` contains the same result.
-- [ ] `git log --oneline` shows the commit you just made, and you can find a change and its Diff in the project History.
+- [ ] `git log --oneline` shows the commit you just made.
 - [ ] The program and commit contain no password or API token.
 
 When all four are done, go to [Stage 1 — LLM Basics](01-llm-basics.en.md). If you are stuck, open the section below that matches the problem. You do not need to read everything.

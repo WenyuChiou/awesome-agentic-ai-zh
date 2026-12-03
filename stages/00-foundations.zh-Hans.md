@@ -170,9 +170,9 @@ git pull --ff-only
 
 **成果。** 打印公开 GitHub 数据，保存为 `result.txt`，再用 Git 留下一条本地 **Commit（版本记录）**。不用账号、密钥或付费。
 
-先准备 Python 和 Git。还没装好时，打开[环境设置](../resources/setup-guide.zh-Hans.md)。
+安装 [Python](https://www.python.org/downloads/) 和 [Git](https://git-scm.com/install/)。用 `python --version` 和 `git --version` 检查。若只找得到 `python3`，这道题就把 `python` 换成 `python3`。
 
-先[打开本项目](https://github.com/WenyuChiou/awesome-agentic-ai-zh)，找 README、License 和 Issues。再选一条 commit，查看作者、时间、说明、编号和 diff。
+在[项目历史](https://github.com/WenyuChiou/awesome-agentic-ai-zh/commits/main/)找一条 commit 的作者、时间和 diff。
 
 ### 1. 创建程序
 
@@ -208,7 +208,7 @@ API 是程序获取数据的入口。JSON 是这次收到的数据格式。
 python github_profile.py
 ```
 
-屏幕会显示账号和关注者数量。文件夹里也会多出 `result.txt`。关注者数量会变化。不需要和别人的屏幕一样。
+屏幕和 `result.txt` 会显示账号与关注者数。人数会变动。
 
 ### 3. 用 Git 保存成果
 
@@ -218,13 +218,13 @@ git add github_profile.py result.txt
 git commit -m "Add GitHub profile checker"
 ```
 
-如果 Git 要求姓名和 email，可用 `git config --local` 只为这个文件夹设置 `user.name` 和 `user.email`，再运行一次 `git commit`。它们是作者标签。
+若 Git 要求作者信息，用 `git config --local` 设置本项目的 `user.name` 和 `user.email`，再运行 `git commit`。
 
 ## ✅ 完成检查
 
 - [ ] 终端显示 GitHub 账号和关注者数量。
 - [ ] `result.txt` 中有相同结果。
-- [ ] `git log --oneline` 能看到刚才的 commit，也能在项目的 History 找到一笔修改及其 Diff。
+- [ ] `git log --oneline` 显示刚才的 commit。
 - [ ] 程序和 commit 中没有密码或 API token。
 
 四项都完成后，就可以前往 [Stage 1 — LLM 基础](01-llm-basics.zh-Hans.md)。如果卡住，展开下面最接近问题的部分。不必一次读完。
