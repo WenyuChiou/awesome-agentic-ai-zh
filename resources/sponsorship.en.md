@@ -4,18 +4,18 @@
 
 The learning materials are MIT licensed and will stay free and public. Sponsorship supports fact-checking, example updates, and maintenance in all three languages.
 
-## Support you can ask about
+## Support the learning materials
 
-- **Small voluntary contributions** help maintain the learning materials. No goods or services are offered in return.
+- **Small reader contributions** via [Buy Me a Coffee](https://buymeacoffee.com/wenyuchiou) are voluntary and help maintain the learning materials. They come with no goods, services, or other perks.
 - **Resources for testing** include API or cloud credits for testing examples, with nothing expected in return.
 - **Non-monetary contributions** such as corrections and suggestions for free materials or examples are welcome through [GitHub Issues](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues).
 
 The project currently does not accept paid promotion, paid recommendations, paid consulting, or custom development. The maintainer independently decides which materials to include and how to rate them.
 
-## How to get in touch
+## Corporate sponsorship or offers with conditions
 
-[Email Wenyu Chiou](mailto:wenyuchiou1234@gmail.com?subject=Sponsorship%20and%20collaboration) (wenyuchiou1234@gmail.com). Briefly describe what you would like to offer and any conditions.
+For corporate sponsorship or any offer with conditions, [email Wenyu Chiou](mailto:wenyuchiou1234@gmail.com?subject=Sponsorship%20and%20collaboration) (wenyuchiou1234@gmail.com) first. Briefly describe what you would like to offer and any conditions.
 
-The maintainer is currently studying in the U.S. Before sending money or resources with monetary value, please wait for a reply after the maintainer checks the applicable student and work rules.
+The maintainer is currently studying in the U.S. and will check the applicable student and work rules before deciding whether to accept the proposal.
 
 [Return to the learning map](../README.en.md)

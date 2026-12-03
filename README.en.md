@@ -234,7 +234,7 @@ Full roles and rules are in [CONTRIBUTORS.md](CONTRIBUTORS.md).
 
 MIT licensed, free, and public. Stars and Issues welcome.
 
-**Sponsorship and collaboration.** Wenyu Chiou · [wenyuchiou1234@gmail.com](mailto:wenyuchiou1234@gmail.com?subject=Sponsorship%20and%20collaboration) · [Sponsorship terms](resources/sponsorship.en.md)
+[Buy Me a Coffee](https://buymeacoffee.com/wenyuchiou) (voluntary, no perks) · [Corporate or conditional offers](mailto:wenyuchiou1234@gmail.com?subject=Sponsorship%20and%20collaboration) · [Terms](resources/sponsorship.en.md)
 
 [![Greptile: The War on Bugs](https://www.greptile.com/badge.svg)](https://www.greptile.com/?utm_source=oss_badge&utm_medium=readme&utm_campaign=greptile_for_open_source)
 
