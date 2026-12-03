@@ -14,7 +14,16 @@
 
 ## 企业赞助或有条件合作
 
-企业赞助或有附带条件的合作，请先[给 Wenyu Chiou 写信](mailto:wenyuchiou1234@gmail.com?subject=%E8%B5%9E%E5%8A%A9%E5%90%88%E4%BD%9C)（wenyuchiou1234@gmail.com），说明你想提供什么和有哪些条件。
+企业赞助或有附带条件的合作，请先[给 Wenyu Chiou 写信](mailto:wenyuchiou1234@gmail.com?subject=%E8%B5%9E%E5%8A%A9%E5%90%88%E4%BD%9C)（wenyuchiou1234@gmail.com）。可以复制下方模板，填好后发出。
+
+```text
+您好，我们想咨询企业赞助合作。
+
+支持形式 [经费、API／云服务额度，或两者]
+预算范围 [金额与币种，或额度范围]
+期限 [支持期间或额度有效期]
+曝光或交付要求 [列出要求，如无请填「无」]
+```
 
 维护者目前在美国就学，会先确认适用的就学和工作规定，再回复是否接受提议。
 

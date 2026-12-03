@@ -14,7 +14,16 @@ The project currently does not accept paid promotion, paid recommendations, paid
 
 ## Corporate sponsorship or offers with conditions
 
-For corporate sponsorship or any offer with conditions, [email Wenyu Chiou](mailto:wenyuchiou1234@gmail.com?subject=Sponsorship%20and%20collaboration) (wenyuchiou1234@gmail.com) first. Briefly describe what you would like to offer and any conditions.
+For corporate sponsorship or any offer with conditions, [email Wenyu Chiou](mailto:wenyuchiou1234@gmail.com?subject=Sponsorship%20and%20collaboration) (wenyuchiou1234@gmail.com) first. Copy the template below, fill it in, and send it.
+
+```text
+Hello, we'd like to ask about sponsorship.
+
+Support [funding, API/cloud credits, or both]
+Budget range [amount and currency, or credits]
+Dates [support period or credit expiry]
+Publicity or deliverables [details or none]
+```
 
 The maintainer is currently studying in the U.S. and will check the applicable student and work rules before deciding whether to accept the proposal.
 

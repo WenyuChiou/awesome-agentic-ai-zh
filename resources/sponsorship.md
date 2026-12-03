@@ -14,7 +14,16 @@
 
 ## 企業贊助或有條件合作
 
-企業贊助或有附帶條件的合作，請先[寫信給 Wenyu Chiou](mailto:wenyuchiou1234@gmail.com?subject=%E8%B4%8A%E5%8A%A9%E5%90%88%E4%BD%9C)（wenyuchiou1234@gmail.com），說明你想提供什麼和有哪些條件。
+企業贊助或有附帶條件的合作，請先[寫信給 Wenyu Chiou](mailto:wenyuchiou1234@gmail.com?subject=%E8%B4%8A%E5%8A%A9%E5%90%88%E4%BD%9C)（wenyuchiou1234@gmail.com）。可以複製下方範本，填好後寄出。
+
+```text
+您好，我們想洽詢企業贊助合作。
+
+支持形式 [經費、API／雲端額度，或兩者]
+預算範圍 [金額與幣別，或額度範圍]
+期限 [支持期間或額度有效期]
+曝光或交付要求 [列出要求，若無請填「無」]
+```
 
 維護者目前在美國就學，會先確認適用的就學和工作規定，再回覆是否接受提案。
 
