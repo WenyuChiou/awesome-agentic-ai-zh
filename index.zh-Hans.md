@@ -13,7 +13,7 @@ hide:
 <p class="aaz-tagline">从“LLM 是什么、token 怎么算”,一路走到自己打造多 agent 系统。</p>
 
 <div class="aaz-cta" markdown>
-[:material-rocket-launch: 开始学习](stages/00-foundations.zh-Hans.md){ .md-button .md-button--primary }
+[:material-rocket-launch: 做第一份作业](stages/00-foundations.zh-Hans.md#first-local-exercise){ .md-button .md-button--primary }
 [:material-map-outline: 完整路线图](ROADMAP.zh-Hans.md){ .md-button }
 </div>
 

@@ -59,7 +59,7 @@ It is a toolkit that lets your Python or TypeScript program control an agent. Th
 
 <a id="-7-layer-architecture-map-read-this-first-then-51-57"></a>
 
-<div align="center" markdown="1">
+<div class="reader-table-picker" align="center" markdown="1">
 
 | Your problem | Start with | Do not start by |
 |:---|:---|:---|
@@ -469,6 +469,22 @@ A Worktree solves “do not edit the same files”; a Subagent or team solves �
 **Dynamic workflows** put the plan in a readable JavaScript script, not in a particular Claude model; use `/workflows` to see progress. Current official documentation lists access through paid plans, the API, Bedrock, Google Cloud Agent Platform, and Foundry without stating one general minimum version. On Pro, enable them from their row in `/config`.
 
 </details>
+
+### Optional: Let AI review a change
+
+**Agent-assisted review** asks a separate AI helper to read a change and point to possible problems. Think of a classmate checking your work. Try the suggestion on a small example before a person decides whether to accept it.
+
+Anthropic's [Code Review](https://code.claude.com/docs/en/code-review) reads a GitHub PR diff and related code and leaves findings. [REVIEW.md](https://code.claude.com/docs/en/code-review-customize) states what to check. CI or a person still runs the tests.
+
+[Claude Ship (Beta)](https://claude.com/resources/articles/introducing-claude-ship) connects these jobs:
+
+- **Code Review** finds issues and leaves evidence.
+- **PR Steward (Beta)** responds to CI failures, merge conflicts, or review feedback and may push fixes.
+- **Claude Approvals (Beta)** approves or hands off to a person under team policy. Repository rules and permissions control merging.
+
+Start with read-only review. Ask for one verifiable finding and check it yourself. The hosted service requires GitHub and an eligible Claude plan. See the official docs for usage charges.
+
+<small>2026-12-03 UTC</small>
 
 ## 5.7 — Dissecting the agent loop
 

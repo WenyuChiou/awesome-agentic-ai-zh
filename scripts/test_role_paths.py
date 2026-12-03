@@ -1111,7 +1111,6 @@ def test_everyday_user_personal_agents_are_visible_products_with_scoped_verifica
         assert term in details, (locale, term)
     for url in (
         "https://learn.chatgpt.com/docs/dots",
-        "https://learn.chatgpt.com/docs/whats-new/devday-2026",
         "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/",
         "https://about.fb.com/news/2026/09/introducing-muse-small-business/",
         "https://docs.x.ai/grok-bot/overview",
@@ -1133,27 +1132,12 @@ def test_everyday_user_personal_agents_are_visible_products_with_scoped_verifica
 @pytest.mark.parametrize("locale", ("zh-TW", "en", "zh-Hans"))
 def test_everyday_user_dots_keeps_rollout_plan_age_region_and_admin_limits(locale: str) -> None:
     bullet = _personal_agent_bullet(locale, "https://learn.chatgpt.com/docs/dots")
-    for term in ("Pro 100", "Pro 200", "Pro 500", "Business Premium", "Enterprise"):
+    for term in ("Pro 100", "Pro 200", "Pro 500", "Plus", "18"):
         assert term in bullet, (locale, term)
     required = {
-        "zh-TW": (
-            "持續工作的雲端助手", "自己的雲端電腦與瀏覽器", "逐步開放",
-            "限超過 18 歲", "在歐洲經濟區、英國與瑞士以外",
-            "Business Premium、Enterprise 在全球逐步開放",
-            "Enterprise 須由管理員啟用", "符合方案不代表帳號已收到功能",
-        ),
-        "en": (
-            "always-on cloud assistant", "own cloud computer and browser", "gradual rollout",
-            "require users over 18 outside the European Economic Area, United Kingdom, and Switzerland",
-            "Business Premium and Enterprise are rolling out worldwide",
-            "Enterprise needs administrator enablement", "An eligible plan does not mean your account has access yet",
-        ),
-        "zh-Hans": (
-            "持续工作的云助手", "自己的云电脑与浏览器", "逐步开放",
-            "限超过 18 岁", "在欧洲经济区、英国与瑞士以外",
-            "Business Premium、Enterprise 在全球逐步开放",
-            "Enterprise 须由管理员启用", "符合方案不代表账号已经获得功能",
-        ),
+        "zh-TW": ("包含歐洲經濟區、英國與瑞士", "逐步開放", "管理員設定"),
+        "en": ("including the European Economic Area, UK, and Switzerland", "rolling out", "admin requirements"),
+        "zh-Hans": ("包括欧洲经济区、英国和瑞士", "逐步开放", "管理员设置"),
     }[locale]
     assert all(term in bullet for term in required), locale
 

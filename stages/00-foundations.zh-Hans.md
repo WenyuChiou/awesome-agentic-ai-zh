@@ -164,11 +164,15 @@ git pull --ff-only
 
 </details>
 
+<a id="first-local-exercise"></a>
+
 ## 🛠 动手练习：做一个 GitHub 数据小工具
 
-**成果：** 让 Python 从 GitHub 获取公开数据，把结果显示在屏幕上、写入文件，再用 Git 保存。这项主要练习不需要账号、API token 或付费服务。
+**成果。** 打印公开 GitHub 数据，保存为 `result.txt`，再用 Git 留下一条本地 **Commit（版本记录）**。不用账号、密钥或付费。
 
-先花五分钟用浏览器观察：[打开本项目](https://github.com/WenyuChiou/awesome-agentic-ai-zh)，找出 README、License 和 Issues，再打开 commit 历史，选一笔查看作者、时间、说明、识别码与 diff。公开显示的作者 email 是记录中的标签，不是登入凭证，也不能单凭它验证作者身份。不需要建立 Issue 或 PR。
+安装 [Python](https://www.python.org/downloads/) 和 [Git](https://git-scm.com/install/)。用 `python --version` 和 `git --version` 检查。若只找得到 `python3`，这道题就把 `python` 换成 `python3`。
+
+在[项目历史](https://github.com/WenyuChiou/awesome-agentic-ai-zh/commits/main/)找一条 commit 的作者、时间和 diff。
 
 ### 1. 创建程序
 
@@ -204,7 +208,7 @@ API 是程序获取数据的入口。JSON 是这次收到的数据格式。
 python github_profile.py
 ```
 
-屏幕会显示账号和关注者数量。文件夹里也会多出 `result.txt`。关注者数量会变化。不需要和别人的屏幕一样。
+屏幕和 `result.txt` 会显示账号与关注者数。人数会变动。
 
 ### 3. 用 Git 保存成果
 
@@ -214,13 +218,13 @@ git add github_profile.py result.txt
 git commit -m "Add GitHub profile checker"
 ```
 
-如果 Git 第一次要求姓名或 email，按屏幕提示设置后，再运行一次 `git commit`。这些信息是版本的作者标签，不是密码。
+若 Git 要求作者信息，用 `git config --local` 设置本项目的 `user.name` 和 `user.email`，再运行 `git commit`。
 
 ## ✅ 完成检查
 
 - [ ] 终端显示 GitHub 账号和关注者数量。
 - [ ] `result.txt` 中有相同结果。
-- [ ] `git log --oneline` 能看到刚才的 commit，也能在项目的 History 找到一笔修改及其 Diff。
+- [ ] `git log --oneline` 显示刚才的 commit。
 - [ ] 程序和 commit 中没有密码或 API token。
 
 四项都完成后，就可以前往 [Stage 1 — LLM 基础](01-llm-basics.zh-Hans.md)。如果卡住，展开下面最接近问题的部分。不必一次读完。

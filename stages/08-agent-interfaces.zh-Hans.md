@@ -21,7 +21,7 @@
 
 ## 🚪 进入条件
 
-沿主线读到这里，可以先回看[上一关：Stage 7.5 进阶 Agentic 概念](./07.5-advanced-agentic-concepts.zh-Hans.md)。你只要懂 [Stage 03](./03-tool-use-and-hello-agent.zh-Hans.md) 的“模型提出工具调用 → 程序执行 → 结果返回模型”就能开始。Track A 可以只做第一题；Track B 再做第二题。
+Track A 从 [A3](../tracks/cli/A3-cli-production.zh-Hans.md) 接到这里。Track B 从 [Stage 7](07-multi-agent-production.zh-Hans.md) 接到这里。[Stage 7.5](./07.5-advanced-agentic-concepts.zh-Hans.md) 是选读。先做小练习时，只要懂 [Stage 3](03-tool-use-and-hello-agent.zh-Hans.md) 的“模型提出工具调用 → 程序运行 → 结果返回模型”。Track A 做第一题即可，Track B 可接着做第二题。
 
 ## 📚 必读
 

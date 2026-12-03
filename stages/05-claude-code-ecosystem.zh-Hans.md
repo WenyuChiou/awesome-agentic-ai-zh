@@ -59,7 +59,7 @@
 
 <a id="-7-layer-architecture-map先看这张图再读-51-57"></a>
 
-<div align="center" markdown="1">
+<div class="reader-table-picker" align="center" markdown="1">
 
 | 你的问题 | 先用什么 | 先不要做什么 |
 |:---|:---|:---|
@@ -466,6 +466,22 @@ Worktree 解决“不要改同一份文件”；Subagent/team 解决“谁做哪
 **Dynamic workflows** 会把计划放进可读的 JavaScript 脚本，而不是绑定到某个特定 Claude 模型；用 `/workflows` 查看进度。现行官方文件列出付费方案、API、Bedrock、Google Cloud Agent Platform 与 Foundry，但没有声明一个通用最低版本；Pro 需从 `/config` 的对应项目开启。
 
 </details>
+
+### 选读：让 AI 帮忙审查修改
+
+**Agent 辅助审查（Agent-assisted review）**：让另一位 AI 帮手读这次的修改，指出可能的问题和位置。像同学帮忙看作业。先用自己的小示例验证建议，再由人决定是否采用。
+
+Anthropic 的 [Code Review](https://code.claude.com/docs/en/code-review) 可读 GitHub PR 的差异和相关代码，留下意见。[REVIEW.md](https://code.claude.com/docs/en/code-review-customize) 可以写清楚要检查什么。测试仍由 CI 或人运行。
+
+[Claude Ship（Beta）](https://claude.com/resources/articles/introducing-claude-ship) 把这几件事接起来：
+
+- **Code Review** 找问题、留下证据。
+- **PR Steward（Beta）** 处理 CI 失败、合并冲突或审查意见，可能推送修复。
+- **Claude Approvals（Beta）** 按团队政策批准或交给人。能否合并由仓库规则与权限决定。
+
+第一次先让审查者只读，提出一个可验证的问题，再由你检查。正式服务需 GitHub 和适用的 Claude 套餐，使用费见官方文档。
+
+<small>2026-12-03 UTC</small>
 
 ## 5.7 — 剖析 agent loop
 

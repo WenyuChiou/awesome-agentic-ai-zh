@@ -219,7 +219,7 @@ def test_stage01_has_eighteen_sourced_families_and_distinguishes_muse_products(p
     assert "mimo-v2.6-pro" in rows["MiMo"][1]
     assert "US$0.435/$0.0036/$0.87" in rows["MiMo"][4]
     assert "https://mimo.mi.com/models/en-US/mimo-v2.6-pro" in rows["MiMo"][7]
-    assert "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live" in text
+    assert "https://aistudio.google.com/docs/models/gemini-4-live" in text
     assert all(len(cells) == 8 and all(cells) for cells in rows.values())
 
 
@@ -240,19 +240,19 @@ def test_stage01_gpt62_has_exact_id_and_responses_tool_boundary(page: Path) -> N
 
 
 @pytest.mark.parametrize("page", [item[0] for item in PAGES])
-def test_stage01_argon_is_available_with_scoped_context_and_pricing(page: Path) -> None:
+def test_stage01_argon_deprecation_is_separate_from_current_models(page: Path) -> None:
     text = page.read_text(encoding="utf-8")
     cells = family_cells(text, "Gemini")
-    assert "Gemini 3.8 Flash" in cells[1] and "Gemini 4 Argon" in cells[1]
-    assert "`gemini-4-argon`" in cells[1]
-    assert "Fairwind" not in " ".join(cells)
-    assert any(label in cells[2] for label in ("正式可用", "generally available"))
+    assert "Gemini 3.8 Flash" in cells[1] and "gemini-4-carbon" in cells[1]
+    assert "gemini-4-argon" not in cells[1]
+    assert "gemini-4-argon" in cells[2]
+    deprecation = next(line for line in text.splitlines() if "gemini-4-argon" in line)
+    assert "2026-12-15" in deprecation and "Gemini 4 Carbon" in deprecation
+    assert "https://aistudio.google.com/docs/changelog#12-01-2026" in deprecation
     assert "1,048,576" in cells[3] and "65,536" in cells[3]
-    assert "long decode" in cells[6] and "1M" in cells[6]
-    assert "2026-11-30" in cells[4] and "2026-12-01" in cells[4]
-    assert "$2/$0.10/$10" in cells[4] and "$4/$0.20/$20" in cells[4]
-    assert any(label in cells[6] for label in ("無免費層", "无免费层", "no free tier"))
-    assert "https://ai.google.dev/gemini-api/docs/models/gemini-4-argon" in cells[7]
+    assert "2026-12-01" in cells[4] and "$4/$0.20/$20" in cells[4]
+    assert "https://aistudio.google.com/docs/models/gemini-4-live" in text
+    assert "https://aistudio.google.com/docs/models/gemini-4-live-translate" in text
     visible_selector = text.split("<details", maxsplit=1)[0]
     assert "Gemini 4 Hydrogen" in visible_selector
     assert "Gemini 4 Argon" not in visible_selector
