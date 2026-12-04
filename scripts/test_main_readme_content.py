@@ -312,14 +312,22 @@ def test_docs_landing_exposes_the_localized_first_steps(locale: str, page: Path)
     )
     actions = html.split('<div class="aaz-start-actions">', 1)[1].split("</div>", 1)[0]
     assert f'href="stages/00-foundations{suffix}.md#first-local-exercise"' in actions
-    assert f'href="ROADMAP{suffix}.md"' in actions
-    foundations = html.split('<div class="aaz-foundations">', 1)[1].split("</div>", 1)[0]
-    assert re.findall(r'href="([^"]+\.md)"', foundations) == [
-        f"stages/{name}{suffix}.md"
-        for name in ("00-foundations", "01-llm-basics", "02-prompt-engineering")
-    ]
-    assert html.index('class="aaz-foundations"') < html.index('class="aaz-route-list aaz-tracks"')
-    assert len(re.findall(r'<ul[^>]*role="list"', html)) == 4
+    assert 'href="#course-map"' in actions
+    assert '<a id="course-map"></a>' in html
+    for scope, route in (
+        ("aaz-map-foundation", (
+            "stages/00-foundations", "stages/01-llm-basics", "stages/02-prompt-engineering"
+        )),
+        ("aaz-map-lane-a", TRACK_A_LINKS),
+        ("aaz-map-lane-b", TRACK_B_LINKS),
+    ):
+        section = html.split(scope + '"', 1)[1].split("</ol>", 1)[0]
+        stops = section.split('<ol class="aaz-map-stops" role="list">', 1)[1]
+        assert re.findall(r'href="([^"]+\.md)"', stops) == [
+            f"{name}{suffix}.md" for name in route
+        ]
+    assert html.index('class="aaz-map-foundation"') < html.index('class="aaz-map-tracks"')
+    assert len(re.findall(r'<(?:ul|ol)[^>]*role="list"', html)) == 5
     assert not re.search(r'</span><span class="aaz-route-(?:title|result)"', html)
 
 

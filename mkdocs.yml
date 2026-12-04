@@ -18,6 +18,7 @@ extra_css:
 
 extra_javascript:
   - docs/javascripts/banner-motion.js
+  - docs/javascripts/header-controls.js
 
 exclude_docs: |
   *.py

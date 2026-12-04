@@ -414,8 +414,8 @@ def test_stage3_stage4_titles_match_across_reader_entry_points(
 
     assert stage3_topic in _rendered_link_titles(readme)
     assert stage4_topic in _rendered_link_titles(readme)
-    assert f"__{stage3_title}__" in index
-    assert f"__{stage4_title}__" in index
+    assert any(stage3_topic in title for title in _rendered_link_titles(index))
+    assert any(stage4_topic in title for title in _rendered_link_titles(index))
     assert f"**{stage3_title}**" in progress
     assert f"**{stage4_title}**" in progress
     assert f"[{stage3_title}]" in stage2
@@ -460,7 +460,10 @@ def test_stage7_umbrella_title_matches_all_direct_reader_routes(
 
     assert stage7.startswith(f"# {stage7_title}\n")
     assert stage7_topic in _rendered_link_titles(readme)
-    assert f"__{stage7_compact}__" in index
+    assert any(
+        stage7_compact.removeprefix("Stage 7 — ") in title
+        for title in _rendered_link_titles(index)
+    )
     assert f"**{stage7_title}**" in progress
     assert f"[{stage7_title}]" in stage6
     assert stage7_compact.removeprefix("Stage 7 — ") in examples_index
@@ -565,7 +568,6 @@ ENTRY_ROUTE = {
         "route_shape": "8 個主題 Stage + Stage 0 準備關 + Stage 7.5 進階閱讀站",
         "count": "10 個學習站",
         "summary": "⏱️ 查看時間估算（安排參考，不是截止日期）",
-        "stat": '<span class="aaz-num">10</span><span class="aaz-lbl">學習站</span>',
         "heading": "## 從 Stage 0 到 Stage 8，另有 Stage 7.5 閱讀站",
         "banner": "banner.png",
     },
@@ -576,7 +578,6 @@ ENTRY_ROUTE = {
         ),
         "count": "10 learning stops",
         "summary": "⏱️ View time estimates (planning aid, not a deadline)",
-        "stat": '<span class="aaz-num">10</span><span class="aaz-lbl">learning stops</span>',
         "heading": "## Stage 0 through Stage 8, plus the Stage 7.5 reading stop",
         "banner": "banner.en.png",
     },
@@ -585,7 +586,6 @@ ENTRY_ROUTE = {
         "route_shape": "8 个主题 Stage + Stage 0 准备关 + Stage 7.5 进阶阅读站",
         "count": "10 个学习站",
         "summary": "⏱️ 查看时间估算（安排参考，不是截止日期）",
-        "stat": '<span class="aaz-num">10</span><span class="aaz-lbl">学习站</span>',
         "heading": "## 从 Stage 0 到 Stage 8，另有 Stage 7.5 阅读站",
         "banner": "banner.zh-Hans.png",
     },
@@ -712,10 +712,9 @@ def test_landing_page_shows_all_ten_stops(
     locale: str, config: dict[str, str]
 ) -> None:
     text = read(locale_path("index", config["suffix"]))
-    assert config["stat"] in text
     assert config["heading"] in text
     route_cards = text[text.index(config["heading"]) :]
-    assert len(re.findall(r"__Stage (?:0|1|2|3|4|5|6|7|7\.5|8)\b", route_cards)) == 10
+    assert len(re.findall(r'<span class="aaz-route-label">Stage (?:0|1|2|3|4|5|6|7|7\.5|8)</span>', route_cards)) == 10
     assert_in_order(
         route_cards,
         tuple(
