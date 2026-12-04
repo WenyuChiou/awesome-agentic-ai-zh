@@ -75,14 +75,14 @@ body[data-md-color-scheme="slate"] {
   --aaz-shared-ink: #e1d6e6;
 }
 
-body:has(.aaz-landing) :is(.md-header, .md-tabs) {
+body :is(.md-header, .md-tabs) {
   --md-primary-fg-color: #f1ede3;
   --md-primary-fg-color--dark: #e6e1d5;
   --md-primary-bg-color: #303a36;
   --md-primary-bg-color--light: #51594f;
 }
 
-body[data-md-color-scheme="slate"]:has(.aaz-landing) :is(.md-header, .md-tabs) {
+body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
   --md-primary-fg-color: #292f2b;
   --md-primary-fg-color--dark: #353c35;
   --md-primary-bg-color: #ede9de;
@@ -562,6 +562,12 @@ body[data-md-color-scheme="slate"]:has(.aaz-landing) :is(.md-header, .md-tabs) {
 }
 
 /* ---- Teaching diagrams: fast to load, easy to enlarge on a phone ---- */
+.md-typeset.md-content__inner > h2 {
+  border-block-end: 1px solid var(--md-typeset-table-color);
+  overflow-wrap: anywhere;
+  padding-block-end: .25em;
+}
+
 .md-typeset .aaz-banner img {
   display: block;
   height: auto;
@@ -608,9 +614,11 @@ body[data-md-color-scheme="slate"]:has(.aaz-landing) :is(.md-header, .md-tabs) {
   width: 100%;
 }
 .md-typeset .aaz-diagram__image-link {
+  border: 1px solid var(--md-typeset-table-color);
   border-radius: 10px;
   display: block;
 }
+.md-typeset .aaz-diagram__image-link img { border-radius: inherit; }
 .md-typeset .aaz-diagram img {
   aspect-ratio: 16 / 9;
   display: block;
@@ -717,6 +725,19 @@ body[data-md-color-scheme="slate"]:has(.aaz-landing) :is(.md-header, .md-tabs) {
   }
 }
 
+/* Keep the return control below the line the reader just scrolled back to. */
+@media (max-width: 600px) {
+  [dir] .md-top {
+    inset-block-end: max(.65rem, env(safe-area-inset-bottom));
+    inset-inline: auto .65rem;
+    margin: 0;
+    min-block-size: 44px;
+    /* Material sets a top offset inline when the control becomes visible. */
+    top: auto !important;
+    transform: none;
+  }
+}
+
 /* ---- Grid-card polish (Material `.grid.cards`) ---- */
 .md-typeset .grid.cards > ul > li {
   border-radius: 12px;
@@ -765,6 +786,14 @@ body[data-md-color-scheme="slate"]:has(.aaz-landing) :is(.md-header, .md-tabs) {
   background: var(--md-default-fg-color--lightest);
 }
 
+@media (min-width: 901px) {
+  .md-typeset .md-typeset__scrollwrap table:not([class]) :is(th, td) {
+    min-inline-size: 0;
+    overflow-wrap: normal;
+    padding-inline: .75em;
+  }
+}
+
 /* Model references read down two columns, never across a wide catalog. */
 .md-typeset details.model-family table[data-model-family] {
   table-layout: fixed;
@@ -800,7 +829,7 @@ body[data-md-color-scheme="slate"]:has(.aaz-landing) :is(.md-header, .md-tabs) {
 .md-typeset :is(.reader-course-picker, .reader-model-picker) th,
 .md-typeset :is(.reader-course-picker, .reader-model-picker) td,
 .md-typeset :is(.reader-course-picker, .reader-model-picker) a {
-  overflow-wrap: normal;
+  overflow-wrap: anywhere;
   word-break: normal;
 }
 @media (max-width: 600px) {
@@ -831,7 +860,7 @@ body[data-md-color-scheme="slate"]:has(.aaz-landing) :is(.md-header, .md-tabs) {
     font-weight: 600;
     padding-block-start: .8em;
   }
-  .md-typeset :is(.reader-course-picker, .reader-model-picker) table:not([class]) td:nth-child(2) {
+  .md-typeset .reader-course-picker table:not([class]) td:nth-child(2) {
     font-weight: 600;
   }
   .md-typeset :is(.reader-course-picker, .reader-model-picker) td:nth-child(2) a {
@@ -944,6 +973,32 @@ body[data-md-color-scheme="slate"]:has(.aaz-landing) :is(.md-header, .md-tabs) {
   .md-typeset .reader-resource-catalog td:last-of-type { padding-bottom: .7em; }
   .md-typeset .reader-resource-catalog div[data-field="identity"] {
     font-size: inherit;
+  }
+  /* Keep each rating by its resource name and put the separator between resources. */
+  .md-typeset .reader-resource-catalog tr:has(> td:nth-of-type(2) > [data-field="rating"]) {
+    align-items: start;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .md-typeset .reader-resource-catalog tr:has(> td:nth-of-type(2) > [data-field="rating"]) + tr {
+    border-block-start: 1px solid var(--md-typeset-table-color);
+  }
+  .md-typeset .reader-resource-catalog tr:has(> td:nth-of-type(2) > [data-field="rating"]) > :is(th, td:nth-of-type(n+3)) {
+    grid-column: 1 / -1;
+  }
+  .md-typeset .reader-resource-catalog table:not([class]) tr:has(> td:nth-of-type(2) > [data-field="rating"]) > td {
+    border: 0;
+    min-inline-size: 0;
+    padding-block: .2em;
+  }
+  .md-typeset .reader-resource-catalog table:not([class]) tr:has(> td:nth-of-type(2) > [data-field="rating"]) > td:nth-of-type(-n+2) {
+    padding-block-start: .7em;
+  }
+  .md-typeset .reader-resource-catalog table:not([class]) tr:has(> td:nth-of-type(2) > [data-field="rating"]) > td:last-child {
+    padding-block-end: .7em;
+  }
+  .md-typeset .reader-resource-catalog table:not([class]) td:has(> [data-field="rating"]) {
+    text-align: end;
   }
 }
 
