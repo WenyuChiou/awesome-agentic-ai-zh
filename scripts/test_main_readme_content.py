@@ -302,6 +302,36 @@ def test_docs_landing_keeps_the_agent_definition_visible(locale: str, page: Path
     assert all(marker in section for marker in LANDING_AGENT_MARKERS[locale])
 
 
+@pytest.mark.parametrize("locale,page", LANDING_PAGES.items())
+def test_docs_landing_exposes_the_localized_first_steps(locale: str, page: Path) -> None:
+    import markdown
+
+    suffix = "" if locale == "zh-TW" else f".{locale}"
+    html = markdown.markdown(
+        _without_details(_text(page)), extensions=["extra", "meta"]
+    )
+    actions = html.split('<div class="aaz-start-actions">', 1)[1].split("</div>", 1)[0]
+    assert f'href="stages/00-foundations{suffix}.md#first-local-exercise"' in actions
+    assert f'href="ROADMAP{suffix}.md"' in actions
+    foundations = html.split('<div class="aaz-foundations">', 1)[1].split("</div>", 1)[0]
+    assert re.findall(r'href="([^"]+\.md)"', foundations) == [
+        f"stages/{name}{suffix}.md"
+        for name in ("00-foundations", "01-llm-basics", "02-prompt-engineering")
+    ]
+    assert html.index('class="aaz-foundations"') < html.index('class="aaz-route-list aaz-tracks"')
+    assert len(re.findall(r'<ul[^>]*role="list"', html)) == 4
+    assert not re.search(r'</span><span class="aaz-route-(?:title|result)"', html)
+
+
+@pytest.mark.parametrize("locale", LANDING_PAGES)
+def test_stage_zero_links_to_the_existing_exercise_from_its_opening(locale: str) -> None:
+    suffix = "" if locale == "zh-TW" else f".{locale}"
+    text = _without_details(_text(ROOT / "stages" / f"00-foundations{suffix}.md"))
+    opening = text.split("\n## ", 1)[0]
+    assert '<div class="aaz-stage-start" markdown="1">' in opening
+    assert '<a class="aaz-primary" href="#first-local-exercise">' in opening
+    assert text.count('id="first-local-exercise"') == 1
+
 @pytest.mark.parametrize("page", PAGES.values())
 def test_only_secondary_homepage_information_is_collapsed(page: Path) -> None:
     text = _text(page)

@@ -2,11 +2,18 @@
 
 > [繁體中文](./00-foundations.md) | **English** | [简体中文](./00-foundations.zh-Hans.md)
 
-This stage checks four tools that you will use later. If you already know them, skip ahead. If not, try the practice below once.
+<div class="aaz-stage-start" markdown="1">
+
+Use **Python** to read public data from **GitHub** and use **Git** to record your first change.
+
+<div class="aaz-start-actions">
+<a class="aaz-primary" href="#first-local-exercise">Jump to the exercise</a>
+</div>
+</div>
 
 ## When to skip this stage
 
-Check these four things. You do not need to memorize commands. You do need to find information and finish each task yourself:
+Check these four things. You can look up the commands as you go.
 
 - [ ] Use **Python** to get public data from an **API** (Application Programming Interface), then find a value in the **JSON** (JavaScript Object Notation).
 - [ ] Use **Git** to copy a project (`clone`), create a work line (**branch**), save a version (**commit**), and send it online (**push**). When two changes collide, know what a **merge conflict** is and what to keep.

@@ -6,6 +6,10 @@ Format: `YYYY-MM-DD · category · 1-line summary (commit-sha)`.
 
 ---
 
+## 2026-12-04
+
+- **site / 新手首頁** · 三語首頁先顯示第一份作業與共用基礎，再用可點擊的路線入口分組。Stage 0 章首補上練習成果與直達連結。
+
 ## 2026-12-03
 
 - **content / 三語教材** · 更正 Gemini 4 Argon 退場、Gemini 4 Live、Google 受管 Agent、OpenAI Responses Multi-agent 與 dots 可用性。Stage 5 加入 Claude Code Review 與 Claude Ship 選讀。

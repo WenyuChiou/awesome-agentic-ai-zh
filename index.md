@@ -1,144 +1,139 @@
 ---
 hide:
-
   - navigation
   - toc
 ---
 
-<div class="aaz-hero" markdown>
-<span class="aaz-repo">github.com / WenyuChiou / awesome-agentic-ai-zh</span>
+<div class="aaz-landing" markdown="1">
 
-# AI Agent 學習地圖
+<div class="aaz-start" markdown="1">
 
-<p class="aaz-tagline">從「LLM 是什麼、token 怎麼算」,一路走到自己打造多 agent 系統。</p>
+<div class="aaz-intro" markdown="1">
 
-<div class="aaz-cta" markdown>
-[:material-rocket-launch: 做第一份作業](stages/00-foundations.md#first-local-exercise){ .md-button .md-button--primary }
-[:material-map-outline: 完整路線圖](ROADMAP.md){ .md-button }
+# <span>AI Agent</span> <span>學習地圖</span>
+
+從零開始，做一個會用工具的 AI 幫手。
+
+<div class="aaz-start-actions" markdown="1">
+
+[做第一份作業](stages/00-foundations.md#first-local-exercise){ .aaz-primary }
+[看完整路線圖](ROADMAP.md)
+
+</div>
 </div>
 
-<div class="aaz-langs"><a href="/awesome-agentic-ai-zh/">繁體中文</a><a href="/awesome-agentic-ai-zh/zh-Hans/">简体中文</a><a href="/awesome-agentic-ai-zh/en/">English</a></div>
+<div class="aaz-foundations" markdown="1">
+
+## 共用基礎
+
+<ul class="aaz-route-list" role="list">
+<li><a href="stages/00-foundations.md" class="aaz-route-link">
+    <span class="aaz-route-label">Stage 0</span>
+    <span class="aaz-route-title">基礎準備</span>
+    <span class="aaz-route-result">用 Python 讀資料，再用 Git 存成果。</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
+<li><a href="stages/01-llm-basics.md" class="aaz-route-link">
+    <span class="aaz-route-label">Stage 1</span>
+    <span class="aaz-route-title">LLM 基礎</span>
+    <span class="aaz-route-result">理解文字模型，挑一個適合練習的模型。</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
+<li><a href="stages/02-prompt-engineering.md" class="aaz-route-link">
+    <span class="aaz-route-label">Stage 2</span>
+    <span class="aaz-route-title">Prompt 設計</span>
+    <span class="aaz-route-result">把需求講清楚，讓模型照著做。</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
+</ul>
+
+</div>
 </div>
 
-<div class="aaz-stats" markdown>
-<div class="aaz-stat"><span class="aaz-num">10</span><span class="aaz-lbl">學習站</span></div>
-<div class="aaz-stat"><span class="aaz-num">精選</span><span class="aaz-lbl">專案</span></div>
-<div class="aaz-stat"><span class="aaz-num">動手</span><span class="aaz-lbl">練習</span></div>
-<div class="aaz-stat"><span class="aaz-num">3</span><span class="aaz-lbl">語言</span></div>
-</div>
+## 選一條學習路線
+
+先看共用基礎，再選一條符合你想做的事的路線。
+
+<ul class="aaz-route-list aaz-tracks" role="list">
+<li><a href="tracks/cli/A1-cli-intro.md" class="aaz-route-link">
+    <span class="aaz-route-label">Track A</span>
+    <span class="aaz-route-title">用終端機裡的 AI 幫手</span>
+    <span class="aaz-route-result">用 Claude Code 等工具，做出能重複使用的工作流程。</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
+<li><a href="stages/03-tool-use-and-hello-agent.md" class="aaz-route-link">
+    <span class="aaz-route-label">Track B</span>
+    <span class="aaz-route-title">自己做一個 Agent</span>
+    <span class="aaz-route-result">從寫程式呼叫工具開始，做出能一步步完成任務的 AI 幫手。</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
+</ul>
 
 ## 🤖 先懂一件事：AI Agent 是什麼？
 
 **AI Agent**（AI 代理人）是能為了人的目標，自己判斷下一步並採取行動的 AI 系統。人給它目標後，它會看目前情況、必要時使用工具，再依結果繼續、修正、停止，或把控制權交還給人；它可以自動替人完成工作，但只能在規則與權限內行動。
 
-## 選一條學習路線
-
-<div class="grid cards" markdown>
-
--   :material-console:{ .lg .middle } __Track A — CLI 高手__
-
-    ---
-
-    把 Claude Code 這類 CLI agent 用到極致:工作流、production 化。
-
-    [:octicons-arrow-right-24: 從 A1 開始](tracks/cli/A1-cli-intro.md)
-
--   :material-robot:{ .lg .middle } __Track B — Agent 建構者__
-
-    ---
-
-    從工具呼叫,一路寫到多 agent 協作、寫自己的 MCP server。
-
-    [:octicons-arrow-right-24: 從 Stage 3 開始](stages/03-tool-use-and-hello-agent.md)
-
-</div>
-
 ## 從 Stage 0 到 Stage 8，另有 Stage 7.5 閱讀站
 
-<div class="grid cards" markdown>
+兩條路都會用到 Stage 5 和 8。Stage 7.5 是進階選讀。
 
--   :material-school-outline:{ .lg .middle } __Stage 0 — 基礎準備__
+<ul class="aaz-route-list aaz-catalog" role="list">
+<li><a href="stages/03-tool-use-and-hello-agent.md" class="aaz-route-link">
+    <span class="aaz-route-label">Stage 3</span>
+    <span class="aaz-route-title">工具使用與第一個 Agent</span>
+    <span class="aaz-route-result">寫一個會選工具、看結果的 AI 幫手。</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
+<li><a href="stages/04-agent-frameworks.md" class="aaz-route-link">
+    <span class="aaz-route-label">Stage 4</span>
+    <span class="aaz-route-title">有分支的流程與 Agent 框架</span>
+    <span class="aaz-route-result">讓程式遇到不同情況時走不同路。</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
+<li><a href="stages/05-claude-code-ecosystem.md" class="aaz-route-link">
+    <span class="aaz-route-label">Stage 5</span>
+    <span class="aaz-route-title">Claude Code 生態</span>
+    <span class="aaz-route-result">用工具、技能與分工組成工作流程。</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
+<li><a href="stages/06-memory-rag.md" class="aaz-route-link">
+    <span class="aaz-route-label">Stage 6</span>
+    <span class="aaz-route-title">記憶與文件檢索</span>
+    <span class="aaz-route-result">讓 Agent 查得到文件，也能記住日後有用的資訊。</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
+<li><a href="stages/07-multi-agent-production.md" class="aaz-route-link">
+    <span class="aaz-route-label">Stage 7</span>
+    <span class="aaz-route-title">Agent 上線工程</span>
+    <span class="aaz-route-result">測試 Agent，看懂錯誤，讓流程能安全停下或繼續。</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
+<li><a href="stages/07.5-advanced-agentic-concepts.md" class="aaz-route-link">
+    <span class="aaz-route-label">Stage 7.5</span>
+    <span class="aaz-route-title">進階概念（選讀）</span>
+    <span class="aaz-route-result">用實際需要判斷要不要加入進階設計。</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
+<li><a href="stages/08-agent-interfaces.md" class="aaz-route-link">
+    <span class="aaz-route-label">Stage 8</span>
+    <span class="aaz-route-title">Agent 介面</span>
+    <span class="aaz-route-result">選擇讓人使用 Agent 的方式。</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
+</ul>
 
-    ---
+## 依你的工作找入口
 
-    先確認 Python、Git、API 是否準備好；會了就跳過。
-
-    [:octicons-arrow-right-24: 進入](stages/00-foundations.md)
-
--   :material-message-text:{ .lg .middle } __Stage 1 — LLM 基礎__
-
-    ---
-
-    token、context、模型怎麼挑。
-
-    [:octicons-arrow-right-24: 進入](stages/01-llm-basics.md)
-
--   :material-pencil:{ .lg .middle } __Stage 2 — Prompt 設計__
-
-    ---
-
-    把需求講清楚,讓模型穩定產出。
-
-    [:octicons-arrow-right-24: 進入](stages/02-prompt-engineering.md)
-
--   :material-tools:{ .lg .middle } __Stage 3 — 工具使用與第一個 Agent Loop__
-
-    ---
-
-    讓 LLM 會用工具,寫出第一個 agent。
-
-    [:octicons-arrow-right-24: 進入](stages/03-tool-use-and-hello-agent.md)
-
--   :material-view-grid:{ .lg .middle } __Stage 4 — Workflow Graph 與 Agent 框架__
-
-    ---
-
-    LangGraph、AutoGen、Agents SDK 怎麼選。
-
-    [:octicons-arrow-right-24: 進入](stages/04-agent-frameworks.md)
-
--   :material-console:{ .lg .middle } __Stage 5 — Claude Code 生態__
-
-    ---
-
-    CLI agent、MCP、Skills、subagent。
-
-    [:octicons-arrow-right-24: 進入](stages/05-claude-code-ecosystem.md)
-
--   :material-database:{ .lg .middle } __Stage 6 — 記憶 / RAG__
-
-    ---
-
-    讓 agent 記得住、查得到。
-
-    [:octicons-arrow-right-24: 進入](stages/06-memory-rag.md)
-
--   :material-account-group:{ .lg .middle } __Stage 7 — Agent Production Engineering__
-
-    ---
-
-    把 loop、workflow graph、harness 與多 agent 協作做得穩定。
-
-    [:octicons-arrow-right-24: 進入](stages/07-multi-agent-production.md)
-
--   :material-book-open-page-variant:{ .lg .middle } __Stage 7.5 — 進階概念閱讀站__
-
-    ---
-
-    一次挑一個進階概念，判斷系統是否真的需要。
-
-    [:octicons-arrow-right-24: 進入](stages/07.5-advanced-agentic-concepts.md)
-
--   :material-power-plug:{ .lg .middle } __Stage 8 — Agent 介面__
-
-    ---
-
-    Computer Use、Browser Use、Sandbox。
-
-    [:octicons-arrow-right-24: 進入](stages/08-agent-interfaces.md)
-
+<div class="aaz-role-links">
+<ul role="list">
+<li><a href="branches/for-researcher.md">研究人員</a></li>
+<li><a href="branches/for-developer.md">開發者</a></li>
+<li><a href="branches/for-teacher.md">教師</a></li>
+<li><a href="branches/for-knowledge-worker.md">知識工作者</a></li>
+<li><a href="branches/for-everyday-users.md">日常使用者</a></li>
+</ul>
 </div>
 
----
+[專案說明](README.md)
 
-三語對照、每階段附動手練習。想看完整介紹與目錄 → [專案說明](README.md)。
+</div>
