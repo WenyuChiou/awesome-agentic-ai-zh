@@ -14,7 +14,7 @@ body[data-md-color-scheme="slate"] {
 }
 
 /* ---- Learning-map pilot: homepage and the Stage 0 entry ---- */
-.md-typeset:has(> :is(.aaz-landing, .aaz-stage-start)) {
+.md-typeset:has(> .aaz-stage-start) {
   --aaz-paper: #faf7ef;
   --aaz-card: #fffcf6;
   --aaz-ink: #172641;
@@ -23,14 +23,9 @@ body[data-md-color-scheme="slate"] {
   --aaz-button: #2353a5;
   --aaz-button-ink: #fff;
   --aaz-line: #d6dce3;
-  --aaz-track-a: #eaf0fa;
-  --aaz-track-b: #f7ecdc;
-  --aaz-track-b-ink: #864210;
-  --aaz-shared: #ede7fa;
-  --aaz-shared-ink: #50327b;
 }
 
-[data-md-color-scheme="slate"] .md-typeset:has(> :is(.aaz-landing, .aaz-stage-start)) {
+[data-md-color-scheme="slate"] .md-typeset:has(> .aaz-stage-start) {
   --aaz-paper: #182232;
   --aaz-card: #222f42;
   --aaz-ink: #e7edf8;
@@ -39,12 +34,83 @@ body[data-md-color-scheme="slate"] {
   --aaz-button: #afc7ff;
   --aaz-button-ink: #182232;
   --aaz-line: #53647c;
-  --aaz-track-a: #263651;
-  --aaz-track-b: #392e29;
-  --aaz-track-b-ink: #f5be8c;
-  --aaz-shared: #3f3458;
-  --aaz-shared-ink: #e9d8ff;
 }
+
+/* Warm paper and quiet pigments for the cover. The chapter palette stays independent. */
+.md-typeset > .aaz-landing {
+  --aaz-paper: #f5f1e8;
+  --aaz-card: #fffcf5;
+  --aaz-ink: #303a36;
+  --aaz-muted: #545b53;
+  --aaz-link: #40584f;
+  --aaz-button: #465c52;
+  --aaz-button-ink: #fffaf0;
+  --aaz-line: #cbc4b6;
+  --aaz-track-a: #e9eee6;
+  --aaz-track-b: #f0e9e1;
+  --aaz-track-b-ink: #6a5146;
+  --aaz-shared: #eae6ec;
+  --aaz-shared-ink: #5c5065;
+}
+
+[data-md-color-scheme="slate"] .md-typeset > .aaz-landing {
+  --aaz-paper: #272d29;
+  --aaz-card: #303632;
+  --aaz-ink: #ede9de;
+  --aaz-muted: #c9c7bc;
+  --aaz-link: #c4d3c6;
+  --aaz-button: #c9d5c7;
+  --aaz-button-ink: #27342d;
+  --aaz-line: #656b60;
+  --aaz-track-a: #333e36;
+  --aaz-track-b: #403732;
+  --aaz-track-b-ink: #e1c4b2;
+  --aaz-shared: #3f3846;
+  --aaz-shared-ink: #e1d6e6;
+}
+
+body:has(.aaz-landing) :is(.md-header, .md-tabs) {
+  --md-primary-fg-color: #f1ede3;
+  --md-primary-fg-color--dark: #e6e1d5;
+  --md-primary-bg-color: #303a36;
+  --md-primary-bg-color--light: #51594f;
+}
+
+body[data-md-color-scheme="slate"]:has(.aaz-landing) :is(.md-header, .md-tabs) {
+  --md-primary-fg-color: #292f2b;
+  --md-primary-fg-color--dark: #353c35;
+  --md-primary-bg-color: #ede9de;
+  --md-primary-bg-color--light: #c9c7bc;
+}
+
+.md-typeset .aaz-landing .aaz-glyph {
+  background: currentColor;
+  block-size: 1.05rem;
+  display: inline-block;
+  flex: none;
+  inline-size: 1.05rem;
+  /* The sheet has one 24-unit cell per glyph, arranged in 5 columns and 4 rows. */
+  mask: url("../../resources/ui/learning-icons.svg") var(--aaz-glyph-position) / 500% 400% no-repeat;
+}
+
+.aaz-glyph--setup { --aaz-glyph-position: 0% 0%; }
+.aaz-glyph--model { --aaz-glyph-position: 25% 0%; }
+.aaz-glyph--prompt { --aaz-glyph-position: 50% 0%; }
+.aaz-glyph--terminal { --aaz-glyph-position: 75% 0%; }
+.aaz-glyph--workflow { --aaz-glyph-position: 100% 0%; }
+.aaz-glyph--integrate { --aaz-glyph-position: 0% 33.333333%; }
+.aaz-glyph--tools { --aaz-glyph-position: 25% 33.333333%; }
+.aaz-glyph--branches { --aaz-glyph-position: 50% 33.333333%; }
+.aaz-glyph--ecosystem { --aaz-glyph-position: 75% 33.333333%; }
+.aaz-glyph--memory { --aaz-glyph-position: 100% 33.333333%; }
+.aaz-glyph--launch { --aaz-glyph-position: 0% 66.666667%; }
+.aaz-glyph--reading { --aaz-glyph-position: 25% 66.666667%; }
+.aaz-glyph--interface { --aaz-glyph-position: 50% 66.666667%; }
+.aaz-glyph--researcher { --aaz-glyph-position: 75% 66.666667%; }
+.aaz-glyph--developer { --aaz-glyph-position: 100% 66.666667%; }
+.aaz-glyph--teacher { --aaz-glyph-position: 0% 100%; }
+.aaz-glyph--knowledge-worker { --aaz-glyph-position: 25% 100%; }
+.aaz-glyph--everyday-users { --aaz-glyph-position: 50% 100%; }
 
 .md-content__inner:has(> .aaz-landing) {
   margin-top: .6rem;
@@ -197,6 +263,21 @@ body[data-md-color-scheme="slate"] {
   overflow-wrap: normal;
   word-break: keep-all;
 }
+
+.md-typeset .aaz-map-stops a {
+  flex-direction: column;
+  gap: .12rem;
+  min-block-size: 50px;
+}
+
+.md-typeset .aaz-map-stops a > span:last-child {
+  font-size: .68rem;
+}
+
+.aaz-map-lane-a .aaz-glyph,
+.aaz-map-foundation .aaz-glyph { color: var(--aaz-link); }
+.aaz-map-lane-b .aaz-glyph { color: var(--aaz-track-b-ink); }
+.aaz-map-shared .aaz-glyph { color: var(--aaz-shared-ink); }
 
 .md-typeset .aaz-map-stops a:hover {
   border-color: var(--aaz-link);
@@ -352,15 +433,34 @@ body[data-md-color-scheme="slate"] {
 .md-typeset .aaz-landing .aaz-catalog { gap: .6rem; }
 
 .md-typeset .aaz-role-links ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1rem;
+  display: grid;
+  gap: .45rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.7rem), 1fr));
   list-style: none;
   margin: 0 0 .4rem;
   padding: 0;
 }
 
-.md-typeset .aaz-landing .aaz-role-links li { margin: 0; }
+.md-typeset .aaz-landing .aaz-role-links li {
+  display: flex;
+  margin: 0;
+}
+
+.md-typeset .aaz-landing .aaz-role-links a {
+  background: var(--aaz-card);
+  border: 1px solid var(--aaz-line);
+  border-radius: .35rem;
+  flex: 1;
+  gap: .36rem;
+  line-height: 1.25;
+  padding: .32rem .45rem;
+  text-decoration: none;
+}
+
+.md-typeset .aaz-landing .aaz-role-links a:hover {
+  border-color: var(--aaz-link);
+  text-decoration: underline;
+}
 
 .md-typeset .aaz-stage-start {
   background: var(--aaz-paper);

@@ -31,9 +31,9 @@ hide:
 ### 共用基础
 
 <ol class="aaz-map-stops" role="list">
-<li><a href="stages/00-foundations.zh-Hans.md"><span class="aaz-map-number">0</span> 基础准备</a></li>
-<li><a href="stages/01-llm-basics.zh-Hans.md"><span class="aaz-map-number">1</span> LLM 基础</a></li>
-<li><a href="stages/02-prompt-engineering.zh-Hans.md"><span class="aaz-map-number">2</span> 提示设计</a></li>
+<li><a href="stages/00-foundations.zh-Hans.md"><span class="aaz-glyph aaz-glyph--setup" aria-hidden="true"></span><span><span class="aaz-map-number">0</span> 基础准备</span></a></li>
+<li><a href="stages/01-llm-basics.zh-Hans.md"><span class="aaz-glyph aaz-glyph--model" aria-hidden="true"></span><span><span class="aaz-map-number">1</span> LLM 基础</span></a></li>
+<li><a href="stages/02-prompt-engineering.zh-Hans.md"><span class="aaz-glyph aaz-glyph--prompt" aria-hidden="true"></span><span><span class="aaz-map-number">2</span> 提示设计</span></a></li>
 </ol>
 
 </div>
@@ -49,11 +49,11 @@ hide:
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
 <ol class="aaz-map-stops" role="list">
-<li><a href="tracks/cli/A1-cli-intro.zh-Hans.md" aria-label="A1 · 选一个 CLI 帮手">A1</a></li>
-<li><a href="tracks/cli/A2-cli-workflow.zh-Hans.md" aria-label="A2 · 做可重复的工作流程">A2</a></li>
-<li><a href="stages/05-claude-code-ecosystem.zh-Hans.md" class="aaz-map-shared" aria-label="5 · Claude Code 生态 · 两条路线共用的站">5</a></li>
-<li><a href="tracks/cli/A3-cli-production.zh-Hans.md" aria-label="A3 · 接进真实工作">A3</a></li>
-<li><a href="stages/08-agent-interfaces.zh-Hans.md" class="aaz-map-shared" aria-label="8 · Agent 界面 · 两条路线共用的站">8</a></li>
+<li><a href="tracks/cli/A1-cli-intro.zh-Hans.md" aria-label="A1 · 选一个 CLI 帮手"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span>A1</span></a></li>
+<li><a href="tracks/cli/A2-cli-workflow.zh-Hans.md" aria-label="A2 · 做可重复的工作流程"><span class="aaz-glyph aaz-glyph--workflow" aria-hidden="true"></span><span>A2</span></a></li>
+<li><a href="stages/05-claude-code-ecosystem.zh-Hans.md" class="aaz-map-shared" aria-label="5 · Claude Code 生态 · 两条路线共用的站"><span class="aaz-glyph aaz-glyph--ecosystem" aria-hidden="true"></span><span>5</span></a></li>
+<li><a href="tracks/cli/A3-cli-production.zh-Hans.md" aria-label="A3 · 接进真实工作"><span class="aaz-glyph aaz-glyph--integrate" aria-hidden="true"></span><span>A3</span></a></li>
+<li><a href="stages/08-agent-interfaces.zh-Hans.md" class="aaz-map-shared" aria-label="8 · Agent 界面 · 两条路线共用的站"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span>8</span></a></li>
 </ol>
 </div>
 <div class="aaz-map-lane aaz-map-lane-b">
@@ -63,13 +63,13 @@ hide:
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
 <ol class="aaz-map-stops" role="list">
-<li><a href="stages/03-tool-use-and-hello-agent.zh-Hans.md" aria-label="3 · 工具使用与第一个 Agent Loop">3</a></li>
-<li><a href="stages/04-agent-frameworks.zh-Hans.md" aria-label="4 · Workflow Graph 与 Agent 框架">4</a></li>
-<li><a href="stages/05-claude-code-ecosystem.zh-Hans.md" class="aaz-map-shared" aria-label="5 · Claude Code 生态 · 两条路线共用的站">5</a></li>
-<li><a href="stages/06-memory-rag.zh-Hans.md" aria-label="6 · 记忆与文档检索">6</a></li>
-<li><a href="stages/07-multi-agent-production.zh-Hans.md" aria-label="7 · Agent Production Engineering">7</a></li>
-<li><a href="stages/07.5-advanced-agentic-concepts.zh-Hans.md" class="aaz-map-reading" aria-label="7.5 · 进阶概念（选读） · 进阶选读">7.5</a></li>
-<li><a href="stages/08-agent-interfaces.zh-Hans.md" class="aaz-map-shared" aria-label="8 · Agent 界面 · 两条路线共用的站">8</a></li>
+<li><a href="stages/03-tool-use-and-hello-agent.zh-Hans.md" aria-label="3 · 工具使用与第一个 Agent Loop"><span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span>3</span></a></li>
+<li><a href="stages/04-agent-frameworks.zh-Hans.md" aria-label="4 · Workflow Graph 与 Agent 框架"><span class="aaz-glyph aaz-glyph--branches" aria-hidden="true"></span><span>4</span></a></li>
+<li><a href="stages/05-claude-code-ecosystem.zh-Hans.md" class="aaz-map-shared" aria-label="5 · Claude Code 生态 · 两条路线共用的站"><span class="aaz-glyph aaz-glyph--ecosystem" aria-hidden="true"></span><span>5</span></a></li>
+<li><a href="stages/06-memory-rag.zh-Hans.md" aria-label="6 · 记忆与文档检索"><span class="aaz-glyph aaz-glyph--memory" aria-hidden="true"></span><span>6</span></a></li>
+<li><a href="stages/07-multi-agent-production.zh-Hans.md" aria-label="7 · Agent Production Engineering"><span class="aaz-glyph aaz-glyph--launch" aria-hidden="true"></span><span>7</span></a></li>
+<li><a href="stages/07.5-advanced-agentic-concepts.zh-Hans.md" class="aaz-map-reading" aria-label="7.5 · 进阶概念（选读） · 进阶选读"><span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span><span>7.5</span></a></li>
+<li><a href="stages/08-agent-interfaces.zh-Hans.md" class="aaz-map-shared" aria-label="8 · Agent 界面 · 两条路线共用的站"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span>8</span></a></li>
 </ol>
 </div>
 
@@ -84,6 +84,28 @@ Stage 8 建议接在 A3 后，完成 A3 就可以开始 Track A 的结业项目�
 ## 🤖 先懂一件事：AI Agent 是什么？
 
 **AI Agent**（AI 智能体）是能为了人的目标，自己判断下一步并采取行动的 AI 系统。人给它目标后，它会读取当前情况、需要时使用工具，再根据结果继续、修正、停止，或把控制权交还给人；它可以自动替人完成工作，但只能在规则和权限内行动。
+
+## 按你的工作找入口
+
+<div class="aaz-role-links">
+<ul role="list">
+<li><a href="branches/for-researcher.zh-Hans.md">
+    <span class="aaz-glyph aaz-glyph--researcher" aria-hidden="true"></span> <span>研究人员</span>
+  </a></li>
+<li><a href="branches/for-developer.zh-Hans.md">
+    <span class="aaz-glyph aaz-glyph--developer" aria-hidden="true"></span> <span>开发者</span>
+  </a></li>
+<li><a href="branches/for-teacher.zh-Hans.md">
+    <span class="aaz-glyph aaz-glyph--teacher" aria-hidden="true"></span> <span>教师</span>
+  </a></li>
+<li><a href="branches/for-knowledge-worker.zh-Hans.md">
+    <span class="aaz-glyph aaz-glyph--knowledge-worker" aria-hidden="true"></span> <span>知识工作者</span>
+  </a></li>
+<li><a href="branches/for-everyday-users.zh-Hans.md">
+    <span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span> <span>日常用户</span>
+  </a></li>
+</ul>
+</div>
 
 ## 从 Stage 0 到 Stage 8，另有 Stage 7.5 阅读站
 
@@ -152,18 +174,6 @@ Stage 8 建议接在 A3 后，完成 A3 就可以开始 Track A 的结业项目�
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 </ul>
-
-## 按你的工作找入口
-
-<div class="aaz-role-links">
-<ul role="list">
-<li><a href="branches/for-researcher.zh-Hans.md">研究人员</a></li>
-<li><a href="branches/for-developer.zh-Hans.md">开发者</a></li>
-<li><a href="branches/for-teacher.zh-Hans.md">教师</a></li>
-<li><a href="branches/for-knowledge-worker.zh-Hans.md">知识工作者</a></li>
-<li><a href="branches/for-everyday-users.zh-Hans.md">日常用户</a></li>
-</ul>
-</div>
 
 [项目说明](README.zh-Hans.md)
 

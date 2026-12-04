@@ -31,9 +31,9 @@ hide:
 ### 共用基礎
 
 <ol class="aaz-map-stops" role="list">
-<li><a href="stages/00-foundations.md"><span class="aaz-map-number">0</span> 基礎準備</a></li>
-<li><a href="stages/01-llm-basics.md"><span class="aaz-map-number">1</span> LLM 基礎</a></li>
-<li><a href="stages/02-prompt-engineering.md"><span class="aaz-map-number">2</span> 提示設計</a></li>
+<li><a href="stages/00-foundations.md"><span class="aaz-glyph aaz-glyph--setup" aria-hidden="true"></span><span><span class="aaz-map-number">0</span> 基礎準備</span></a></li>
+<li><a href="stages/01-llm-basics.md"><span class="aaz-glyph aaz-glyph--model" aria-hidden="true"></span><span><span class="aaz-map-number">1</span> LLM 基礎</span></a></li>
+<li><a href="stages/02-prompt-engineering.md"><span class="aaz-glyph aaz-glyph--prompt" aria-hidden="true"></span><span><span class="aaz-map-number">2</span> 提示設計</span></a></li>
 </ol>
 
 </div>
@@ -49,11 +49,11 @@ hide:
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
 <ol class="aaz-map-stops" role="list">
-<li><a href="tracks/cli/A1-cli-intro.md" aria-label="A1 · 選一個 CLI 幫手">A1</a></li>
-<li><a href="tracks/cli/A2-cli-workflow.md" aria-label="A2 · 做可重複的工作流程">A2</a></li>
-<li><a href="stages/05-claude-code-ecosystem.md" class="aaz-map-shared" aria-label="5 · Claude Code 生態 · 兩條路共用的站">5</a></li>
-<li><a href="tracks/cli/A3-cli-production.md" aria-label="A3 · 接進真實工作">A3</a></li>
-<li><a href="stages/08-agent-interfaces.md" class="aaz-map-shared" aria-label="8 · Agent 介面 · 兩條路共用的站">8</a></li>
+<li><a href="tracks/cli/A1-cli-intro.md" aria-label="A1 · 選一個 CLI 幫手"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span>A1</span></a></li>
+<li><a href="tracks/cli/A2-cli-workflow.md" aria-label="A2 · 做可重複的工作流程"><span class="aaz-glyph aaz-glyph--workflow" aria-hidden="true"></span><span>A2</span></a></li>
+<li><a href="stages/05-claude-code-ecosystem.md" class="aaz-map-shared" aria-label="5 · Claude Code 生態 · 兩條路共用的站"><span class="aaz-glyph aaz-glyph--ecosystem" aria-hidden="true"></span><span>5</span></a></li>
+<li><a href="tracks/cli/A3-cli-production.md" aria-label="A3 · 接進真實工作"><span class="aaz-glyph aaz-glyph--integrate" aria-hidden="true"></span><span>A3</span></a></li>
+<li><a href="stages/08-agent-interfaces.md" class="aaz-map-shared" aria-label="8 · Agent 介面 · 兩條路共用的站"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span>8</span></a></li>
 </ol>
 </div>
 <div class="aaz-map-lane aaz-map-lane-b">
@@ -63,13 +63,13 @@ hide:
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
 <ol class="aaz-map-stops" role="list">
-<li><a href="stages/03-tool-use-and-hello-agent.md" aria-label="3 · 工具使用與第一個 Agent Loop">3</a></li>
-<li><a href="stages/04-agent-frameworks.md" aria-label="4 · Workflow Graph 與 Agent 框架">4</a></li>
-<li><a href="stages/05-claude-code-ecosystem.md" class="aaz-map-shared" aria-label="5 · Claude Code 生態 · 兩條路共用的站">5</a></li>
-<li><a href="stages/06-memory-rag.md" aria-label="6 · 記憶與文件檢索">6</a></li>
-<li><a href="stages/07-multi-agent-production.md" aria-label="7 · Agent Production Engineering">7</a></li>
-<li><a href="stages/07.5-advanced-agentic-concepts.md" class="aaz-map-reading" aria-label="7.5 · 進階概念（選讀） · 進階選讀">7.5</a></li>
-<li><a href="stages/08-agent-interfaces.md" class="aaz-map-shared" aria-label="8 · Agent 介面 · 兩條路共用的站">8</a></li>
+<li><a href="stages/03-tool-use-and-hello-agent.md" aria-label="3 · 工具使用與第一個 Agent Loop"><span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span>3</span></a></li>
+<li><a href="stages/04-agent-frameworks.md" aria-label="4 · Workflow Graph 與 Agent 框架"><span class="aaz-glyph aaz-glyph--branches" aria-hidden="true"></span><span>4</span></a></li>
+<li><a href="stages/05-claude-code-ecosystem.md" class="aaz-map-shared" aria-label="5 · Claude Code 生態 · 兩條路共用的站"><span class="aaz-glyph aaz-glyph--ecosystem" aria-hidden="true"></span><span>5</span></a></li>
+<li><a href="stages/06-memory-rag.md" aria-label="6 · 記憶與文件檢索"><span class="aaz-glyph aaz-glyph--memory" aria-hidden="true"></span><span>6</span></a></li>
+<li><a href="stages/07-multi-agent-production.md" aria-label="7 · Agent Production Engineering"><span class="aaz-glyph aaz-glyph--launch" aria-hidden="true"></span><span>7</span></a></li>
+<li><a href="stages/07.5-advanced-agentic-concepts.md" class="aaz-map-reading" aria-label="7.5 · 進階概念（選讀） · 進階選讀"><span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span><span>7.5</span></a></li>
+<li><a href="stages/08-agent-interfaces.md" class="aaz-map-shared" aria-label="8 · Agent 介面 · 兩條路共用的站"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span>8</span></a></li>
 </ol>
 </div>
 
@@ -84,6 +84,28 @@ Stage 8 建議接在 A3 後，完成 A3 即可開始 Track A 的結業專題。S
 ## 🤖 先懂一件事：AI Agent 是什麼？
 
 **AI Agent**（AI 代理人）是能為了人的目標，自己判斷下一步並採取行動的 AI 系統。人給它目標後，它會看目前情況、必要時使用工具，再依結果繼續、修正、停止，或把控制權交還給人；它可以自動替人完成工作，但只能在規則與權限內行動。
+
+## 依你的工作找入口
+
+<div class="aaz-role-links">
+<ul role="list">
+<li><a href="branches/for-researcher.md">
+    <span class="aaz-glyph aaz-glyph--researcher" aria-hidden="true"></span> <span>研究人員</span>
+  </a></li>
+<li><a href="branches/for-developer.md">
+    <span class="aaz-glyph aaz-glyph--developer" aria-hidden="true"></span> <span>開發者</span>
+  </a></li>
+<li><a href="branches/for-teacher.md">
+    <span class="aaz-glyph aaz-glyph--teacher" aria-hidden="true"></span> <span>教師</span>
+  </a></li>
+<li><a href="branches/for-knowledge-worker.md">
+    <span class="aaz-glyph aaz-glyph--knowledge-worker" aria-hidden="true"></span> <span>知識工作者</span>
+  </a></li>
+<li><a href="branches/for-everyday-users.md">
+    <span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span> <span>日常使用者</span>
+  </a></li>
+</ul>
+</div>
 
 ## 從 Stage 0 到 Stage 8，另有 Stage 7.5 閱讀站
 
@@ -152,18 +174,6 @@ Stage 8 建議接在 A3 後，完成 A3 即可開始 Track A 的結業專題。S
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 </ul>
-
-## 依你的工作找入口
-
-<div class="aaz-role-links">
-<ul role="list">
-<li><a href="branches/for-researcher.md">研究人員</a></li>
-<li><a href="branches/for-developer.md">開發者</a></li>
-<li><a href="branches/for-teacher.md">教師</a></li>
-<li><a href="branches/for-knowledge-worker.md">知識工作者</a></li>
-<li><a href="branches/for-everyday-users.md">日常使用者</a></li>
-</ul>
-</div>
 
 [專案說明](README.md)
 

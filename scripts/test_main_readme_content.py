@@ -331,6 +331,32 @@ def test_docs_landing_exposes_the_localized_first_steps(locale: str, page: Path)
     assert not re.search(r'</span><span class="aaz-route-(?:title|result)"', html)
 
 
+@pytest.mark.parametrize("page", LANDING_PAGES.values())
+def test_cover_uses_the_same_course_and_role_icons_in_each_locale(page: Path) -> None:
+    from xml.etree import ElementTree
+
+    sprite = ElementTree.parse(ROOT / "resources" / "ui" / "learning-icons.svg")
+    icon_ids = {element.attrib["id"] for element in sprite.iter() if "id" in element.attrib}
+    source = _without_details(_text(page))
+    route_icons = {
+        name: glyph
+        for name, glyph in re.findall(
+            r'<a href="(?:tracks/cli/|branches/for-)(A[123]|researcher|developer|teacher|'
+            r'knowledge-worker|everyday-users)[^"]*">\s*'
+            r'<span class="aaz-glyph aaz-glyph--([^"]+)" aria-hidden="true">',
+            re.sub(r' aria-label="[^"]+"', '', source),
+        )
+    }
+    roles = ("researcher", "developer", "teacher", "knowledge-worker", "everyday-users")
+    assert route_icons == {
+        "A1": "terminal", "A2": "workflow", "A3": "integrate",
+        **{role: role for role in roles},
+    }
+    glyphs = re.findall(r'aaz-glyph--([\w-]+)" aria-hidden="true"', source)
+    assert len(glyphs) == 20  # 15 course nodes (two shared repeats) and five roles.
+    assert set(glyphs) == icon_ids
+
+
 @pytest.mark.parametrize("locale", LANDING_PAGES)
 def test_stage_zero_links_to_the_existing_exercise_from_its_opening(locale: str) -> None:
     suffix = "" if locale == "zh-TW" else f".{locale}"

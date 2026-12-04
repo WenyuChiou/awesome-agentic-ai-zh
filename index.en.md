@@ -31,9 +31,9 @@ Start from zero and build an AI helper that can use tools.
 ### Shared foundations
 
 <ol class="aaz-map-stops" role="list">
-<li><a href="stages/00-foundations.en.md"><span class="aaz-map-number">0</span> Set up</a></li>
-<li><a href="stages/01-llm-basics.en.md"><span class="aaz-map-number">1</span> LLM basics</a></li>
-<li><a href="stages/02-prompt-engineering.en.md"><span class="aaz-map-number">2</span> Prompts</a></li>
+<li><a href="stages/00-foundations.en.md"><span class="aaz-glyph aaz-glyph--setup" aria-hidden="true"></span><span><span class="aaz-map-number">0</span> Set up</span></a></li>
+<li><a href="stages/01-llm-basics.en.md"><span class="aaz-glyph aaz-glyph--model" aria-hidden="true"></span><span><span class="aaz-map-number">1</span> LLM basics</span></a></li>
+<li><a href="stages/02-prompt-engineering.en.md"><span class="aaz-glyph aaz-glyph--prompt" aria-hidden="true"></span><span><span class="aaz-map-number">2</span> Prompts</span></a></li>
 </ol>
 
 </div>
@@ -49,11 +49,11 @@ Start from zero and build an AI helper that can use tools.
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
 <ol class="aaz-map-stops" role="list">
-<li><a href="tracks/cli/A1-cli-intro.en.md" aria-label="A1 · Pick a CLI helper">A1</a></li>
-<li><a href="tracks/cli/A2-cli-workflow.en.md" aria-label="A2 · Build a reusable workflow">A2</a></li>
-<li><a href="stages/05-claude-code-ecosystem.en.md" class="aaz-map-shared" aria-label="5 · Claude Code ecosystem · Shared stop">5</a></li>
-<li><a href="tracks/cli/A3-cli-production.en.md" aria-label="A3 · Connect it to real work">A3</a></li>
-<li><a href="stages/08-agent-interfaces.en.md" class="aaz-map-shared" aria-label="8 · Agent interfaces · Shared stop">8</a></li>
+<li><a href="tracks/cli/A1-cli-intro.en.md" aria-label="A1 · Pick a CLI helper"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span>A1</span></a></li>
+<li><a href="tracks/cli/A2-cli-workflow.en.md" aria-label="A2 · Build a reusable workflow"><span class="aaz-glyph aaz-glyph--workflow" aria-hidden="true"></span><span>A2</span></a></li>
+<li><a href="stages/05-claude-code-ecosystem.en.md" class="aaz-map-shared" aria-label="5 · Claude Code ecosystem · Shared stop"><span class="aaz-glyph aaz-glyph--ecosystem" aria-hidden="true"></span><span>5</span></a></li>
+<li><a href="tracks/cli/A3-cli-production.en.md" aria-label="A3 · Connect it to real work"><span class="aaz-glyph aaz-glyph--integrate" aria-hidden="true"></span><span>A3</span></a></li>
+<li><a href="stages/08-agent-interfaces.en.md" class="aaz-map-shared" aria-label="8 · Agent interfaces · Shared stop"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span>8</span></a></li>
 </ol>
 </div>
 <div class="aaz-map-lane aaz-map-lane-b">
@@ -63,13 +63,13 @@ Start from zero and build an AI helper that can use tools.
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
 <ol class="aaz-map-stops" role="list">
-<li><a href="stages/03-tool-use-and-hello-agent.en.md" aria-label="3 · Tool Use &amp; Your First Agent Loop">3</a></li>
-<li><a href="stages/04-agent-frameworks.en.md" aria-label="4 · Workflow Graphs &amp; Agent Frameworks">4</a></li>
-<li><a href="stages/05-claude-code-ecosystem.en.md" class="aaz-map-shared" aria-label="5 · Claude Code ecosystem · Shared stop">5</a></li>
-<li><a href="stages/06-memory-rag.en.md" aria-label="6 · Memory and document retrieval">6</a></li>
-<li><a href="stages/07-multi-agent-production.en.md" aria-label="7 · Agent Production Engineering">7</a></li>
-<li><a href="stages/07.5-advanced-agentic-concepts.en.md" class="aaz-map-reading" aria-label="7.5 · Advanced concepts (optional) · Advanced reading">7.5</a></li>
-<li><a href="stages/08-agent-interfaces.en.md" class="aaz-map-shared" aria-label="8 · Agent interfaces · Shared stop">8</a></li>
+<li><a href="stages/03-tool-use-and-hello-agent.en.md" aria-label="3 · Tool Use &amp; Your First Agent Loop"><span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span>3</span></a></li>
+<li><a href="stages/04-agent-frameworks.en.md" aria-label="4 · Workflow Graphs &amp; Agent Frameworks"><span class="aaz-glyph aaz-glyph--branches" aria-hidden="true"></span><span>4</span></a></li>
+<li><a href="stages/05-claude-code-ecosystem.en.md" class="aaz-map-shared" aria-label="5 · Claude Code ecosystem · Shared stop"><span class="aaz-glyph aaz-glyph--ecosystem" aria-hidden="true"></span><span>5</span></a></li>
+<li><a href="stages/06-memory-rag.en.md" aria-label="6 · Memory and document retrieval"><span class="aaz-glyph aaz-glyph--memory" aria-hidden="true"></span><span>6</span></a></li>
+<li><a href="stages/07-multi-agent-production.en.md" aria-label="7 · Agent Production Engineering"><span class="aaz-glyph aaz-glyph--launch" aria-hidden="true"></span><span>7</span></a></li>
+<li><a href="stages/07.5-advanced-agentic-concepts.en.md" class="aaz-map-reading" aria-label="7.5 · Advanced concepts (optional) · Advanced reading"><span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span><span>7.5</span></a></li>
+<li><a href="stages/08-agent-interfaces.en.md" class="aaz-map-shared" aria-label="8 · Agent interfaces · Shared stop"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span>8</span></a></li>
 </ol>
 </div>
 
@@ -84,6 +84,28 @@ Stage 8 is recommended after A3. You can start the Track A capstone after A3. St
 ## 🤖 First: what is an AI Agent?
 
 An **AI Agent** is an AI system that can decide what to do next and take action toward a person's goal. Once given a goal, it reads the current situation, uses tools when needed, then continues, corrects course, stops, or hands control back based on the result. It can do work automatically on a person's behalf, but only within clear rules and permissions.
+
+## Find a path that fits your work
+
+<div class="aaz-role-links">
+<ul role="list">
+<li><a href="branches/for-researcher.en.md">
+    <span class="aaz-glyph aaz-glyph--researcher" aria-hidden="true"></span> <span>Researchers</span>
+  </a></li>
+<li><a href="branches/for-developer.en.md">
+    <span class="aaz-glyph aaz-glyph--developer" aria-hidden="true"></span> <span>Developers</span>
+  </a></li>
+<li><a href="branches/for-teacher.en.md">
+    <span class="aaz-glyph aaz-glyph--teacher" aria-hidden="true"></span> <span>Teachers</span>
+  </a></li>
+<li><a href="branches/for-knowledge-worker.en.md">
+    <span class="aaz-glyph aaz-glyph--knowledge-worker" aria-hidden="true"></span> <span>Knowledge workers</span>
+  </a></li>
+<li><a href="branches/for-everyday-users.en.md">
+    <span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span> <span>Everyday users</span>
+  </a></li>
+</ul>
+</div>
 
 ## Stage 0 through Stage 8, plus the Stage 7.5 reading stop
 
@@ -152,18 +174,6 @@ Both tracks use Stages 5 and 8. Stage 7.5 is optional advanced reading.
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 </ul>
-
-## Find a path that fits your work
-
-<div class="aaz-role-links">
-<ul role="list">
-<li><a href="branches/for-researcher.en.md">Researchers</a></li>
-<li><a href="branches/for-developer.en.md">Developers</a></li>
-<li><a href="branches/for-teacher.en.md">Teachers</a></li>
-<li><a href="branches/for-knowledge-worker.en.md">Knowledge workers</a></li>
-<li><a href="branches/for-everyday-users.en.md">Everyday users</a></li>
-</ul>
-</div>
 
 [Project overview](README.en.md)
 
