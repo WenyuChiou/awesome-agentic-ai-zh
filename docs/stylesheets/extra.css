@@ -92,7 +92,7 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
 .md-main:has(.aaz-landing) { background-color: #f8f4eb; }
 [data-md-color-scheme="slate"] .md-main:has(.aaz-landing) { background-color: #222722; }
 
-.md-typeset .aaz-landing .aaz-glyph {
+.md-typeset .aaz-glyph {
   --aaz-glyph-size: clamp(1.45rem, 3.8vw, 2.2rem);
   block-size: var(--aaz-glyph-size);
   display: inline-block;
@@ -120,6 +120,20 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
 .aaz-glyph--teacher { --aaz-glyph-position: 0% 100%; }
 .aaz-glyph--knowledge-worker { --aaz-glyph-position: 25% 100%; }
 .aaz-glyph--everyday-users { --aaz-glyph-position: 50% 100%; }
+
+.md-typeset h1:has(> .aaz-title-glyph) {
+  --aaz-title-icon-size: clamp(1.65rem, 4.7vw, 2.2rem);
+  min-block-size: var(--aaz-title-icon-size);
+  padding-inline-start: calc(var(--aaz-title-icon-size) + .45rem);
+  position: relative;
+}
+
+.md-typeset h1 > .aaz-title-glyph {
+  --aaz-glyph-size: var(--aaz-title-icon-size);
+  inset-block-start: .04em;
+  inset-inline-start: 0;
+  position: absolute;
+}
 
 .md-main__inner:has(.aaz-landing),
 .md-content__inner:has(> .aaz-landing) {
@@ -651,6 +665,17 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
   min-height: 44px;
   min-width: 44px;
 }
+.md-header .md-header__button.md-logo {
+  display: inline-flex;
+  margin-inline: 0 .15rem;
+  padding: 0;
+}
+.md-header .md-header__button.md-logo img { height: 34px; width: 34px; }
+
+@media (max-width: 76.234375em) {
+  .md-header__title { margin-inline-start: .2rem; }
+}
+
 .md-header .md-header__button[hidden],
 .md-header #aaz-search-panel[hidden],
 .md-header .md-select[data-aaz-disclosure] .md-select__inner[hidden],
@@ -668,7 +693,7 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
   background: color-mix(in srgb, currentColor 12%, transparent);
 }
 
-.md-header :is(.aaz-icon-control, .md-select button, .md-select__link):focus-visible {
+.md-header :is(.aaz-icon-control, .md-logo, .md-select button, .md-select__link):focus-visible {
   outline: 2px solid currentColor;
   outline-offset: -3px;
 }

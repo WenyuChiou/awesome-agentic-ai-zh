@@ -68,6 +68,27 @@ _LANGUAGE_ALTERNATE_LINK = re.compile(
     r'(?=[^>]*\bhreflang=["\'][^"\']+["\'])[^>]*>\s*',
     re.IGNORECASE,
 )
+_PAGE_TITLE = re.compile(r"<h1\b[^>]*>")
+_PAGE_TITLE_ICONS = {
+    "stages/00-foundations": "setup",
+    "stages/01-llm-basics": "model",
+    "stages/02-prompt-engineering": "prompt",
+    "stages/03-tool-use-and-hello-agent": "tools",
+    "stages/04-agent-frameworks": "branches",
+    "stages/05-claude-code-ecosystem": "ecosystem",
+    "stages/06-memory-rag": "memory",
+    "stages/07-multi-agent-production": "launch",
+    "stages/07.5-advanced-agentic-concepts": "reading",
+    "stages/08-agent-interfaces": "interface",
+    "tracks/cli/A1-cli-intro": "terminal",
+    "tracks/cli/A2-cli-workflow": "workflow",
+    "tracks/cli/A3-cli-production": "integrate",
+    "branches/for-researcher": "researcher",
+    "branches/for-developer": "developer",
+    "branches/for-teacher": "teacher",
+    "branches/for-knowledge-worker": "knowledge-worker",
+    "branches/for-everyday-users": "everyday-users",
+}
 
 # Markdown renders a standalone image as ``<p><img ...></p>``.  Diagram text is
 # intentionally kept in the PNG so GitHub and the docs site show the same visual,
@@ -474,6 +495,12 @@ def on_page_content(html: str, *, page, config, files) -> str:
     src = (getattr(page.file, "src_path", "") or "").replace("\\", "/")
     del config, files
     html = rewrite_local_html_links(html, src_path=src, page_url=page.url)
+    if src.endswith(".md"):
+        stem, _ = _strip_locale_suffix(src)
+        icon = _PAGE_TITLE_ICONS.get(stem)
+        if icon:
+            badge = f'<span class="aaz-glyph aaz-title-glyph aaz-glyph--{icon}" aria-hidden="true"></span>'
+            html = _PAGE_TITLE.sub(lambda match: match[0] + badge, html, count=1)
     return enhance_diagram_html(html, locale=_locale_for_page(src, page.url))
 
 

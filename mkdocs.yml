@@ -27,6 +27,7 @@ exclude_docs: |
 theme:
   name: material
   language: zh-TW
+  logo: resources/ui/learning-map-mark.webp
   features:
     - navigation.tabs
     - navigation.top

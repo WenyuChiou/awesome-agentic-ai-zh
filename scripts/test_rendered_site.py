@@ -394,3 +394,28 @@ def test_diagram_caption_uses_rendered_fallback_locale(page_url: str, label: str
         files=None,
     )
     assert label in rendered
+
+
+@pytest.mark.parametrize("suffix", ("", ".en", ".zh-Hans"))
+@pytest.mark.parametrize(
+    ("stem", "icon"),
+    (
+        ("stages/06-memory-rag", "memory"),
+        ("stages/07.5-advanced-agentic-concepts", "reading"),
+        ("tracks/cli/A2-cli-workflow", "workflow"),
+        ("branches/for-researcher", "researcher"),
+        ("index", None),
+        ("examples/stage-6/README", None),
+    ),
+)
+def test_reader_title_icon_preserves_heading_and_fragment(stem, suffix, icon):
+    source = f"{stem}{suffix}.md"
+    page = SimpleNamespace(url=f"{stem}/", file=SimpleNamespace(src_path=source))
+    heading = '<h1 id="example">Title<a class="headerlink" href="#example">¶</a></h1>'
+    rendered = hooks.on_page_content(heading, page=page, config=None, files=None)
+    if icon is None:
+        assert rendered == heading
+    else:
+        badge = f'<span class="aaz-glyph aaz-title-glyph aaz-glyph--{icon}" aria-hidden="true"></span>'
+        assert rendered.replace(badge, "", 1) == heading
+        assert rendered.startswith(f'<h1 id="example">{badge}')
