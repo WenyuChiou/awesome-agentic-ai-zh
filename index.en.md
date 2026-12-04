@@ -10,6 +10,12 @@ hide:
 
 <div class="aaz-intro" markdown="1">
 
+<div class="aaz-project-id" markdown="1">
+
+[![](resources/ui/learning-map-mark.webp){ width="320" height="320" } awesome-agentic-ai-zh](https://github.com/WenyuChiou/awesome-agentic-ai-zh){ .aaz-project }
+
+</div>
+
 # The AI Agent learning map
 
 Start from zero and build an AI helper that can use tools.
@@ -81,7 +87,9 @@ Stage 8 is recommended after A3. You can start the Track A capstone after A3. St
 
 </div>
 
-## 🤖 First: what is an AI Agent?
+<div class="aaz-definition-anchor"><a id="-first-what-is-an-ai-agent"></a></div>
+
+## First: what is an AI Agent?
 
 An **AI Agent** is an AI system that can decide what to do next and take action toward a person's goal. Once given a goal, it reads the current situation, uses tools when needed, then continues, corrects course, stops, or hands control back based on the result. It can do work automatically on a person's behalf, but only within clear rules and permissions.
 

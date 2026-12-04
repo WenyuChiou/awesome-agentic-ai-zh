@@ -94,9 +94,9 @@ AGENT_DEFINITION_MARKERS = {
     ),
 }
 LANDING_AGENT_HEADINGS = {
-    "zh-TW": "## 🤖 先懂一件事：AI Agent 是什麼？",
-    "en": "## 🤖 First: what is an AI Agent?",
-    "zh-Hans": "## 🤖 先懂一件事：AI Agent 是什么？",
+    "zh-TW": "## 先懂一件事：AI Agent 是什麼？",
+    "en": "## First: what is an AI Agent?",
+    "zh-Hans": "## 先懂一件事：AI Agent 是什么？",
 }
 LANDING_AGENT_MARKERS = {
     "zh-TW": (
@@ -300,6 +300,22 @@ def test_docs_landing_keeps_the_agent_definition_visible(locale: str, page: Path
     section = _section(visible, heading, "## ")
     assert "**AI Agent**" in section
     assert all(marker in section for marker in LANDING_AGENT_MARKERS[locale])
+
+
+@pytest.mark.parametrize("locale,legacy_fragment", (
+    ("zh-TW", "-先懂一件事ai-agent-是什麼"),
+    ("en", "-first-what-is-an-ai-agent"),
+    ("zh-Hans", "-先懂一件事ai-agent-是什么"),
+))
+def test_landing_project_mark_and_definition_fragment(locale: str, legacy_fragment: str) -> None:
+    import markdown
+
+    source = _without_details(_text(LANDING_PAGES[locale]))
+    assert f'<a id="{legacy_fragment}"></a></div>\n\n{LANDING_AGENT_HEADINGS[locale]}' in source
+    rendered = markdown.markdown(source, extensions=["extra", "meta"])
+    assert '<a class="aaz-project" href="https://github.com/WenyuChiou/awesome-agentic-ai-zh">' in rendered
+    assert re.search(r'<img alt="" [^>]*src="resources/ui/learning-map-mark.webp"[^>]*> awesome-agentic-ai-zh</a>', rendered)
+    assert (ROOT / "resources/ui/learning-map-mark.webp").is_file()
 
 
 @pytest.mark.parametrize("locale,page", LANDING_PAGES.items())

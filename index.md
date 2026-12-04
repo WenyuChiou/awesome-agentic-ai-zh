@@ -10,6 +10,12 @@ hide:
 
 <div class="aaz-intro" markdown="1">
 
+<div class="aaz-project-id" markdown="1">
+
+[![](resources/ui/learning-map-mark.webp){ width="320" height="320" } awesome-agentic-ai-zh](https://github.com/WenyuChiou/awesome-agentic-ai-zh){ .aaz-project }
+
+</div>
+
 # AI Agent 學習地圖
 
 從零開始，做一個會用工具的 AI 幫手。
@@ -81,7 +87,9 @@ Stage 8 建議接在 A3 後，完成 A3 即可開始 Track A 的結業專題。S
 
 </div>
 
-## 🤖 先懂一件事：AI Agent 是什麼？
+<div class="aaz-definition-anchor"><a id="-先懂一件事ai-agent-是什麼"></a></div>
+
+## 先懂一件事：AI Agent 是什麼？
 
 **AI Agent**（AI 代理人）是能為了人的目標，自己判斷下一步並採取行動的 AI 系統。人給它目標後，它會看目前情況、必要時使用工具，再依結果繼續、修正、停止，或把控制權交還給人；它可以自動替人完成工作，但只能在規則與權限內行動。
 
