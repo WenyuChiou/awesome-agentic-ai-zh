@@ -38,7 +38,7 @@ body[data-md-color-scheme="slate"] {
 
 /* Warm paper and quiet pigments for the cover. The chapter palette stays independent. */
 .md-typeset > .aaz-landing {
-  --aaz-paper: #f5f1e8;
+  --aaz-paper: #eee8dc;
   --aaz-card: #fffcf5;
   --aaz-ink: #303a36;
   --aaz-muted: #545b53;
@@ -83,14 +83,17 @@ body[data-md-color-scheme="slate"]:has(.aaz-landing) :is(.md-header, .md-tabs) {
   --md-primary-bg-color--light: #c9c7bc;
 }
 
+.md-main:has(.aaz-landing) { background-color: #f8f4eb; }
+[data-md-color-scheme="slate"] .md-main:has(.aaz-landing) { background-color: #222722; }
+
 .md-typeset .aaz-landing .aaz-glyph {
-  background: currentColor;
-  block-size: 1.05rem;
+  --aaz-glyph-size: clamp(1.45rem, 3.8vw, 2.2rem);
+  block-size: var(--aaz-glyph-size);
   display: inline-block;
   flex: none;
-  inline-size: 1.05rem;
-  /* The sheet has one 24-unit cell per glyph, arranged in 5 columns and 4 rows. */
-  mask: url("../../resources/ui/learning-icons.svg") var(--aaz-glyph-position) / 500% 400% no-repeat;
+  inline-size: var(--aaz-glyph-size);
+  /* The illustrated sheet has 5 columns and 4 rows of square cells. */
+  background: url("../../resources/ui/learning-icons.svg") var(--aaz-glyph-position) / 500% 400% no-repeat;
 }
 
 .aaz-glyph--setup { --aaz-glyph-position: 0% 0%; }
@@ -112,8 +115,19 @@ body[data-md-color-scheme="slate"]:has(.aaz-landing) :is(.md-header, .md-tabs) {
 .aaz-glyph--knowledge-worker { --aaz-glyph-position: 25% 100%; }
 .aaz-glyph--everyday-users { --aaz-glyph-position: 50% 100%; }
 
+.md-main__inner:has(.aaz-landing),
 .md-content__inner:has(> .aaz-landing) {
-  margin-top: .6rem;
+  margin-block-start: 0;
+}
+
+.md-content__inner:has(> .aaz-landing)::before { display: none; }
+.md-content__inner:has(> .aaz-landing) { position: relative; }
+.md-content__inner:has(> .aaz-landing) > .md-content__button {
+  inset-block-start: .4rem;
+  inset-inline-end: 0;
+  margin: 0;
+  position: absolute;
+  z-index: 1;
 }
 
 .md-typeset .aaz-landing {
@@ -125,10 +139,21 @@ body[data-md-color-scheme="slate"]:has(.aaz-landing) :is(.md-header, .md-tabs) {
 
 /* The cover map is one flow: shared start, two routes, then the chapter index. */
 .md-typeset .aaz-start {
+  isolation: isolate;
+  padding-block: clamp(1.1rem, 3vw, 2.35rem) clamp(.8rem, 2vw, 1.5rem);
+  position: relative;
+}
+
+.md-typeset .aaz-start::before {
   background: var(--aaz-paper);
-  border: 1px solid var(--aaz-line);
-  border-radius: .6rem;
-  padding: clamp(.5rem, 2.5vw, 1.6rem);
+  border-block-end: 1px solid var(--aaz-line);
+  /* Carry the cover color into both gutters without widening the reading column. */
+  box-shadow: 0 0 0 100vmax var(--aaz-paper);
+  clip-path: inset(0 -100vmax);
+  content: "";
+  inset: 0;
+  position: absolute;
+  z-index: -1;
 }
 
 .md-typeset .aaz-intro h1 {
@@ -222,9 +247,10 @@ body[data-md-color-scheme="slate"]:has(.aaz-landing) :is(.md-header, .md-tabs) {
 .aaz-map-arrow { color: var(--aaz-muted); }
 
 .md-typeset .aaz-start .aaz-map-stops {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
   gap: .22rem;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -236,9 +262,13 @@ body[data-md-color-scheme="slate"]:has(.aaz-landing) :is(.md-header, .md-tabs) {
   min-inline-size: 0;
 }
 
-.md-typeset .aaz-map-foundation li { flex: 1; }
-.md-typeset .aaz-map-lane { padding-inline: .28rem; }
-.md-typeset .aaz-start .aaz-map-lane .aaz-map-stops { gap: .1rem; }
+/* Wrap the longest route evenly when seven touch targets cannot fit. */
+@media (width < 390px) {
+  .md-typeset .aaz-start .aaz-map-lane-b .aaz-map-stops {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
 
 .md-typeset .aaz-map-stops a {
   align-items: center;
@@ -248,14 +278,15 @@ body[data-md-color-scheme="slate"]:has(.aaz-landing) :is(.md-header, .md-tabs) {
   color: var(--aaz-ink);
   display: inline-flex;
   flex: 1;
+  flex-direction: column;
   font-size: .75rem;
   font-weight: 650;
-  gap: .15rem;
+  gap: .1rem;
   justify-content: center;
   line-height: 1.2;
-  min-block-size: 44px;
+  min-block-size: 58px;
   min-inline-size: 44px;
-  padding: .16rem .25rem;
+  padding: .2rem .1rem;
   text-align: center;
 }
 
@@ -264,20 +295,9 @@ body[data-md-color-scheme="slate"]:has(.aaz-landing) :is(.md-header, .md-tabs) {
   word-break: keep-all;
 }
 
-.md-typeset .aaz-map-stops a {
-  flex-direction: column;
-  gap: .12rem;
-  min-block-size: 50px;
-}
-
 .md-typeset .aaz-map-stops a > span:last-child {
-  font-size: .68rem;
+  font-size: .72rem;
 }
-
-.aaz-map-lane-a .aaz-glyph,
-.aaz-map-foundation .aaz-glyph { color: var(--aaz-link); }
-.aaz-map-lane-b .aaz-glyph { color: var(--aaz-track-b-ink); }
-.aaz-map-shared .aaz-glyph { color: var(--aaz-shared-ink); }
 
 .md-typeset .aaz-map-stops a:hover {
   border-color: var(--aaz-link);
@@ -316,7 +336,9 @@ body[data-md-color-scheme="slate"]:has(.aaz-landing) :is(.md-header, .md-tabs) {
     align-self: center;
     grid-area: 1 / 2 / 3 / 3;
   }
+}
 
+@media (min-width: 48rem) {
   .md-typeset .aaz-map-tracks {
     gap: .5rem .75rem;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -451,11 +473,16 @@ body[data-md-color-scheme="slate"]:has(.aaz-landing) :is(.md-header, .md-tabs) {
   border: 1px solid var(--aaz-line);
   border-radius: .35rem;
   flex: 1;
-  gap: .36rem;
+  font-weight: 650;
+  gap: .5rem;
   line-height: 1.25;
-  padding: .32rem .45rem;
+  min-block-size: 62px;
+  min-inline-size: 0;
+  padding: .4rem .55rem;
   text-decoration: none;
 }
+
+.md-typeset .aaz-role-links .aaz-glyph { --aaz-glyph-size: clamp(1.8rem, 5vw, 2.4rem); }
 
 .md-typeset .aaz-landing .aaz-role-links a:hover {
   border-color: var(--aaz-link);
