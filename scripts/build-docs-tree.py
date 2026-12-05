@@ -45,6 +45,7 @@ CONTENT_FILES = [
     "docs/HOW_TO_USE.md",
     "docs/stylesheets/extra.css",
     "docs/javascripts/banner-motion.js",
+    "docs/javascripts/header-controls.js",
 ]
 
 # Root-level pages (plus their .en.md / .zh-Hans.md siblings, auto-found)

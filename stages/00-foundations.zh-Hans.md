@@ -2,11 +2,18 @@
 
 > [繁體中文](./00-foundations.md) | [English](./00-foundations.en.md) | **简体中文**
 
-这一关先检查你是否会用后面一定会用到的四种工具。会的话就直接跳过。不会也没关系。照着下面的小练习做一次即可。
+<div class="aaz-stage-start" markdown="1">
+
+做完你会用 **Python** 读取 **GitHub** 的公开数据，并用 **Git** 留下第一条修改记录。
+
+<div class="aaz-start-actions">
+<a class="aaz-primary" href="#first-local-exercise">跳到练习</a>
+</div>
+</div>
 
 ## 何时可以跳过这个阶段
 
-看看下面四件事。你不需要背指令。但你要能自己查资料并完成：
+不用背命令。能查资料并完成下面四件事就行。
 
 - [ ] 用 **Python** 向 **API** (Application Programming Interface) 拿公开资料，再从 **JSON** (JavaScript Object Notation) 里找出一个值。
 - [ ] 用 **Git** 复制专案（clone）、开工作线（**branch**）、保存版本（**commit**），再把版本送到网络上（**push**）。两次修改撞在一起时，知道要留下什么（合并冲突）。

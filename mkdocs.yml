@@ -18,6 +18,7 @@ extra_css:
 
 extra_javascript:
   - docs/javascripts/banner-motion.js
+  - docs/javascripts/header-controls.js
 
 exclude_docs: |
   *.py
@@ -25,7 +26,9 @@ exclude_docs: |
 
 theme:
   name: material
+  custom_dir: docs/overrides
   language: zh-TW
+  logo: resources/ui/learning-map-mark.webp
   features:
     - navigation.tabs
     - navigation.top
