@@ -222,6 +222,138 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
   position: absolute;
 }
 
+/* Give the Skills chapter a recognizable cover within the reader layout. */
+.md-content__inner:has(> .aaz-stage-cover) {
+  position: relative;
+}
+
+.md-content__inner:has(> .aaz-stage-cover) > .md-content__button {
+  inset-block-start: 0;
+  transform: translateY(-25%);
+  inset-inline-end: .35rem;
+  margin: 0;
+  position: absolute;
+  z-index: 1;
+}
+
+.md-typeset .aaz-stage-cover {
+  align-items: center;
+  background: var(--aaz-nav-paper);
+  border: 1px solid var(--aaz-nav-border);
+  border-block-start: 3px solid var(--aaz-nav-accent);
+  border-radius: .5rem;
+  color: var(--aaz-nav-ink);
+  column-gap: clamp(.4rem, 2vw, 1rem);
+  display: grid;
+  grid-template: "title art" "lead art" "links art" / minmax(0, 1fr) minmax(5rem, 24%);
+  margin-block: 0 1.45rem;
+  padding: clamp(.8rem, 2.7vw, 1.55rem);
+  padding-inline-end: max(1.55rem, 2.7vw);
+  row-gap: .65rem;
+}
+
+.md-typeset .aaz-stage-cover > h1 {
+  color: inherit;
+  font-size: clamp(1.35rem, 3.6vw, 1.95rem);
+  font-weight: 720;
+  grid-area: title;
+  letter-spacing: normal;
+  line-height: 1.2;
+  margin: 0;
+  min-block-size: auto;
+  padding: 0;
+  word-break: keep-all;
+}
+
+.aaz-stage-cover > h1 > .aaz-title-glyph { display: none; }
+
+.aaz-stage-cover__number {
+  display: block;
+  font-size: .65rem;
+  font-weight: 750;
+  letter-spacing: .085em;
+  margin-block-end: .25rem;
+  text-transform: uppercase;
+}
+
+.aaz-stage-cover__rating {
+  display: inline-block;
+  font-size: .62rem;
+  margin-inline-start: .15rem;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+
+.aaz-stage-cover__sr-only {
+  block-size: 1px;
+  clip-path: inset(50%);
+  inline-size: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+}
+
+.md-typeset .aaz-stage-cover > p {
+  grid-area: lead;
+  margin: 0;
+}
+
+.md-typeset .aaz-stage-cover__art {
+  grid-area: art;
+  inline-size: 100%;
+  max-inline-size: 8rem;
+  justify-self: center;
+}
+
+.aaz-stage-cover__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  grid-area: links;
+}
+
+.md-typeset .aaz-stage-cover__links > a {
+  align-items: center;
+  background: var(--aaz-nav-active);
+  border: 1px solid var(--aaz-nav-accent);
+  border-radius: .28rem;
+  color: var(--aaz-nav-ink);
+  display: inline-flex;
+  font-size: .72rem;
+  font-weight: 680;
+  min-block-size: 44px;
+  padding: .24rem .65rem;
+}
+
+.md-typeset .aaz-stage-cover__links > a + a {
+  background: transparent;
+  border-color: var(--aaz-nav-border);
+}
+
+.md-typeset .aaz-stage-cover__links > a:is(:hover, :focus-visible) {
+  border-color: var(--aaz-nav-ink);
+  text-decoration: underline;
+}
+
+.md-typeset .aaz-stage-cover__links > a:focus-visible {
+  outline: 2px solid var(--aaz-nav-ink);
+  outline-offset: 2px;
+}
+
+.md-typeset:has(> .aaz-stage-cover) > h3:target {
+  border-inline-start: 3px solid var(--aaz-nav-accent);
+  padding-inline-start: .45rem;
+  scroll-margin-block-start: 5.5rem;
+}
+
+@media (max-width: 36rem) {
+  .md-typeset .aaz-stage-cover {
+    grid-template: "title art" "lead lead" "links links" / minmax(0, 1fr) clamp(3.2rem, 18vw, 4.5rem);
+    padding-inline-end: .8rem;
+    padding-block-start: 1rem;
+  }
+}
+
 .md-main__inner:has(.aaz-landing),
 .md-content__inner:has(> .aaz-landing) {
   margin-block-start: 0;
@@ -294,10 +426,13 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
 .md-typeset .aaz-project-id > p { margin: 0; }
 .md-typeset .aaz-project:hover { text-decoration: underline; }
 
-.md-typeset .aaz-project img {
-  block-size: auto;
+/* The wordless project mark is site branding shared across all locales. */
+.md-typeset .aaz-project::before {
+  background: url("../../resources/ui/learning-map-mark.webp") center / contain no-repeat;
+  block-size: 2.25rem;
+  content: "";
+  flex: none;
   inline-size: 2.25rem;
-  object-fit: contain;
 }
 
 .md-typeset .aaz-intro > p {

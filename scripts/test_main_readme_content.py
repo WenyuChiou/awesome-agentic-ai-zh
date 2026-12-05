@@ -313,8 +313,11 @@ def test_landing_project_mark_and_definition_fragment(locale: str, legacy_fragme
     source = _without_details(_text(LANDING_PAGES[locale]))
     assert f'<a id="{legacy_fragment}"></a></div>\n\n{LANDING_AGENT_HEADINGS[locale]}' in source
     rendered = markdown.markdown(source, extensions=["extra", "meta"])
-    assert '<a class="aaz-project" href="https://github.com/WenyuChiou/awesome-agentic-ai-zh">' in rendered
-    assert re.search(r'<img alt="" [^>]*src="resources/ui/learning-map-mark.webp"[^>]*> awesome-agentic-ai-zh</a>', rendered)
+    project_link = '<a class="aaz-project" href="https://github.com/WenyuChiou/awesome-agentic-ai-zh">'
+    assert project_link + "awesome-agentic-ai-zh</a>" in rendered
+    assert "learning-map-mark.webp" not in source
+    css = (ROOT / "docs" / "stylesheets" / "extra.css").read_text(encoding="utf-8")
+    assert '.aaz-project::before {\n  background: url("../../resources/ui/learning-map-mark.webp")' in css
     assert (ROOT / "resources/ui/learning-map-mark.webp").is_file()
 
 

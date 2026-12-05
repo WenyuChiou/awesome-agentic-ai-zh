@@ -419,3 +419,42 @@ def test_reader_title_icon_preserves_heading_and_fragment(stem, suffix, icon):
         badge = f'<span class="aaz-glyph aaz-title-glyph aaz-glyph--{icon}" aria-hidden="true"></span>'
         assert rendered.replace(badge, "", 1) == heading
         assert rendered.startswith(f'<h1 id="example">{badge}')
+
+
+@pytest.mark.parametrize(
+    ("locale", "suffix", "definition", "exercise", "labels"),
+    [
+        ("zh-TW", "", "skillskillmd", "練習-2把重複流程做成-skill", ("認識 Skill", "動手做 Skill")),
+        ("zh-Hans", ".zh-Hans", "skillskillmd", "练习-2把重复流程做成-skill", ("认识 Skill", "动手做 Skill")),
+        ("en", ".en", "skill-skillmd", "exercise-2-turn-a-repeated-workflow-into-a-skill",
+         ("Learn about Skills", "Build a Skill")),
+    ],
+)
+def test_stage_5_cover_reuses_heading_and_links_to_local_fragments(
+    locale, suffix, definition, exercise, labels
+):
+    stem = "stages/05-claude-code-ecosystem"
+    prefix = "" if locale == "zh-TW" else f"{locale}/"
+    page = SimpleNamespace(url=f"{prefix}{stem}/", file=SimpleNamespace(src_path=f"{stem}{suffix}.md"))
+    opening = (
+        '<h1 id="stage-5">Stage 5 — Claude Code ⭐⭐<a href="#stage-5">¶</a></h1>\n'
+        '<!-- freshness marker -->\n'
+    )
+    lead = "<p><strong>Claude Code</strong> uses files.</p>"
+    body = f'<h2>Goals</h2><h3 id="{definition}">Skill</h3><h3 id="{exercise}">Exercise</h3>'
+
+    rendered = hooks.on_page_content(opening + lead + body, page=page, config=None, files=None)
+
+    assert rendered.count("<h1 ") == 1
+    assert 'id="stage-5"' in rendered
+    assert 'class="aaz-stage-cover__number">Stage 5 <span class="aaz-stage-cover__rating">⭐⭐</span></span>' in rendered
+    assert rendered.count("⭐⭐") == 1
+    assert 'href="#stage-5">¶</a></h1>\n<!-- freshness marker -->\n' + lead in rendered
+    assert f'src="{"../" * (3 if prefix else 2)}resources/ui/stage-5-skill.webp" alt=""' in rendered
+    assert f'<a href="#{definition}">{labels[0]}</a>' in rendered
+    assert f'<a href="#{exercise}">{labels[1]}</a>' in rendered
+    assert rendered.endswith('</header>' + body)
+    without_exercise = hooks.on_page_content(
+        opening + lead + f'<h3 id="{definition}">Skill</h3>', page=page, config=None, files=None
+    )
+    assert 'class="aaz-stage-cover"' not in without_exercise

@@ -12,7 +12,7 @@ hide:
 
 <div class="aaz-project-id" markdown="1">
 
-[![](resources/ui/learning-map-mark.webp){ width="320" height="320" } awesome-agentic-ai-zh](https://github.com/WenyuChiou/awesome-agentic-ai-zh){ .aaz-project }
+[awesome-agentic-ai-zh](https://github.com/WenyuChiou/awesome-agentic-ai-zh){ .aaz-project }
 
 </div>
 
