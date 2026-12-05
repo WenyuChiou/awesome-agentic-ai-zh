@@ -70,7 +70,7 @@ def test_stage01_qwen4_max_does_not_replace_local_models(page: Path) -> None:
     assert all(term in cells[4] for term in ("Virginia", "1.50", "4.50"))
     assert "https://www.alibabacloud.com/help/en/model-studio/qwen4-max" in cells[7]
     outside_reference = re.split(r"<summary>[^\n]* Qwen</strong></summary>", text, maxsplit=1)
-    note = outside_reference[1].split("<table", 1)[0]
+    note = outside_reference[1].split("</table>", 1)[1].split("</details>", 1)[0]
     for item in ("qwen4-max-preview", "2026-11-25", "2026-11-30 UTC",
                  "https://help.aliyun.com/en/model-studio/newly-released-models"):
         assert item in note
@@ -92,7 +92,7 @@ def test_stage01_glm54_announcement_keeps_glm53_api_reference(
     page: Path, api_limit: str, weights_limit: str
 ) -> None:
     text = page.read_text(encoding="utf-8")
-    note = re.split(r"<summary>[^\n]* GLM</strong></summary>", text, maxsplit=1)[1].split("<table", 1)[0]
+    note = re.split(r"<summary>[^\n]* GLM</strong></summary>", text, maxsplit=1)[1].split("</table>", 1)[1].split("</details>", 1)[0]
     assert all(x in note for x in (
         "GLM-5.4", "2026-11-23", "Coding Plan", "ZCode", "Z.ai Chat",
         "https://z.ai/blog/glm-5.4", "GLM-5.3",
@@ -277,7 +277,7 @@ def test_october_preview_and_product_boundaries(page: Path) -> None:
     ))
     assert any(label in mistral[2] for label in ("已棄用", "已弃用", "deprecated"))
     assert "$1.50/$7.50" not in mistral[4]
-    note = re.split(r"<summary>[^\n]* Mistral</strong></summary>", text, maxsplit=1)[1].split("<table", 1)[0]
+    note = re.split(r"<summary>[^\n]* Mistral</strong></summary>", text, maxsplit=1)[1].split("</table>", 1)[1].split("</details>", 1)[0]
     assert "2026-11-25 UTC" in note
     for suffix in ("models/mistral-large-4", "resources/release-notes"):
         assert f"https://docs.mistral.ai/{suffix}" in mistral[7].split()
@@ -360,8 +360,8 @@ def test_model_reference_uses_closed_family_disclosures_and_two_columns(page: Pa
     text = page.read_text(encoding="utf-8")
     blocks = re.findall(
         r'<details class="model-family" markdown="1">\s*<summary>(.*?)</summary>\s*'
-        r'(?:<p class="model-release-note">[^\n]*</p>\s*)?'
-        r'(<table data-model-family=".*?</table>)\s*</details>', text, re.S,
+        r'<a id="model-family-[a-z]+"></a>\s*'
+        r'(<table data-model-family=".*?</table>)(?:(?!<details).)*?</details>', text, re.S,
     )
     assert len(blocks) == 18
     assert len(re.findall(r'<details\b[^>]*class="model-family"[^>]*>', text)) == 18
@@ -470,17 +470,13 @@ def test_hydrogen_freshness_does_not_revalidate_older_gemini_rows() -> None:
 
 
 @pytest.mark.parametrize("page", [item[0] for item in PAGES])
-def test_hydrogen_check_note_keeps_family_disclosure_structure(page: Path) -> None:
+def test_gemini_reference_keeps_review_dates_below_its_table(page: Path) -> None:
     text = page.read_text(encoding="utf-8")
-    note = re.search(r"<small>Hydrogen.*?</small>", text)
-    assert note is not None
-    assert "2026-11-15 UTC" in note.group()
-    after_note = text[note.end():]
-    assert re.match(
-        r'\s*<details class="model-family" markdown="1">\s*'
-        r'<summary>[^\n]* Gemini</strong></summary>\s*<table data-model-family="Gemini"',
-        after_note,
-    )
+    assert "<small>Hydrogen" not in text
+    section = text.split('<a id="model-family-gemini"></a>', 1)[1].split("</details>", 1)[0]
+    table, notes = section.split("</table>", 1)
+    assert "<small>" not in table
+    assert re.search(r"<small>[^\n]*2026-12-03 UTC</small>", notes)
 
 
 def assert_hydrogen_context(text: str) -> None:
@@ -576,3 +572,24 @@ def test_model_access_overview_and_family_groups(page: Path) -> None:
         "Gemma 4 E4B", "Gemini", "Qwen4-Max", "Qwen3-4B", "V4.1 Flash 1017",
     ))
     assert "https://huggingface.co/Qwen/Qwen3-4B" in groups[6]
+
+
+
+@pytest.mark.parametrize("page", [item[0] for item in PAGES])
+def test_model_index_links_point_inside_family_disclosures(page: Path) -> None:
+    text = page.read_text(encoding="utf-8")
+    visible = text.split("<details", 1)[0]
+    overview = re.search(r'<div class="reader-model-picker"[^>]*>(.*?)</div>', visible, re.S)
+    assert overview
+    destinations = re.findall(r"\]\(#(model-family-[a-z]+)\)", overview[1])
+    assert set(destinations) == {
+        "model-family-gemma", "model-family-llama", "model-family-phi",
+        "model-family-claude", "model-family-gpt", "model-family-gemini",
+        "model-family-kimi", "model-family-qwen", "model-family-deepseek",
+    }
+    assert len(destinations) == 12
+    for target in set(destinations):
+        assert text.count(f'<a id="{target}"></a>') == 1
+        before, after = text.split(f'<a id="{target}"></a>')
+        assert before.rsplit("<details", 1)[1].startswith(' class="model-family"')
+        assert after.lstrip().startswith("<table")

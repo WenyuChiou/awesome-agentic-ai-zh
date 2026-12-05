@@ -269,8 +269,6 @@ py -3.11 test.py
 
 第一個入口先看 [LangGraph](https://github.com/langchain-ai/langgraph) ⭐⭐⭐⭐⭐：你能直接看到 state、edge、checkpoint 與中斷點。其餘 18 筆已依用途分組放在下面；推薦度是本章學習順序，不是人氣排行榜。
 
-<small>既有框架資訊查核：2026-08-27 UTC；Bifrost：2026-09-03 UTC。AutoGen：2026-11-21 UTC（程式碼授權 MIT）</small>
-
 <table align="center">
   <thead>
     <tr>
@@ -311,6 +309,8 @@ py -3.11 test.py
     <tr><td><a href="https://github.com/BerriAI/litellm">LiteLLM</a></td><td>想用 Python SDK 或 OpenAI-compatible proxy 統一切換多家 provider。</td><td>維護中；根目錄 LICENSE 說明 enterprise 以外採 MIT，<code>enterprise/</code> 另有授權。它不是 Agent framework。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
   </tbody>
 </table>
+
+<small>既有框架資訊查核：2026-08-27 UTC；Bifrost：2026-09-03 UTC。AutoGen：2026-11-21 UTC（程式碼授權 MIT）</small>
 
 ## ✅ 進 Stage 5 前的自我檢查
 

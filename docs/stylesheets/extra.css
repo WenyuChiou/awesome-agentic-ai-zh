@@ -1196,6 +1196,10 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
   font-weight: 700;
 }
 
+.md-typeset .model-family [id^="model-family-"] {
+  scroll-margin-block-start: 4rem;
+}
+
 .md-typeset details.model-family {
   border-color: var(--aaz-nav-border);
   border-radius: .4rem;

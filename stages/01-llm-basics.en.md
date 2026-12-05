@@ -68,17 +68,20 @@ To compare Distillation (learning from another model) and Quantization (reducing
 
 ## Scene-Based Model Picker
 
-### First, see where the model runs
+### Where does the model run?
 
-When you send a question, first check which computer does the work.
+AI models can run on your own device or on a provider's computers.
 
 <div class="reader-model-picker" markdown="1">
 
-| How you use it | Examples to start with |
-| :--- | :--- |
-| **Local or self-hosted** | **Gemma 4 E4B** runs locally in this lesson. Llama and Phi also offer downloadable models. |
-| **Cloud API** | Send your question to the provider's server. Examples include **Claude**, **GPT-6.2 Sol**, and **Gemini 4 Hydrogen**. Try Astra for harder tasks. |
-| **Both options in one family** | **Qwen** offers Qwen4-Max in the cloud and downloadable Qwen3-4B weights. **DeepSeek** offers a cloud API and self-hostable V4.1 Flash 1017 weights. |
+| Category | Examples and links | What it means |
+| :--- | :--- | :--- |
+| **Local or self-hosted** | [**Gemma 4 E4B**](#model-family-gemma) · [**Llama 4**](#model-family-llama) · [**Phi-4**](#model-family-phi) | Download the model and run it on your own computer or server. |
+| **General cloud API** | [**Claude Haiku 5.5**](#model-family-claude) · [**GPT-6.2 Sol**](#model-family-gpt) · [**Gemini 4 Hydrogen**](#model-family-gemini) · [**Kimi K3.1 Pro**](#model-family-kimi) | Call the model over the internet for everyday tasks. |
+| **Frontier cloud models** | [**Claude Opus 5.5**](#model-family-claude) · [**GPT-6.2 Astra**](#model-family-gpt) · [**Gemini 4 Carbon**](#model-family-gemini) | Compare these for harder coding or reasoning tasks. |
+| **Both in one family** | [**Qwen**](#model-family-qwen) · [**DeepSeek**](#model-family-deepseek) | Use Qwen4-Max through the API or download Qwen3-4B. DeepSeek offers an API and V4.1 Flash 1017 weights. |
+
+A **frontier model** is in a provider's most capable tier. The label tells you what level of task it is designed for.
 
 Download the **open weights**, the files a model uses to work out an answer, and run them on your own computer or server. Check the license and hardware requirements for that version.
 
@@ -91,8 +94,6 @@ A **Typed Decision Model** returns a predefined choice, score, or probability. T
 </div>
 
 **Gemini 4 Carbon** and **Gemini 4 Neon** are available through the paid API. Try Neon for complex coding and Carbon for longer, harder tasks.
-
-**Haiku 5.5 (released 2026-10-07; checked 2026-10-08)** suits classification, summarization, and narrowly scoped subagents; evaluate Sonnet/Opus for complex coding agents. Its fixed API ID is `claude-haiku-5-5`, without a date suffix or separate alias. Exercises 1 and 3 use 5.5; the temperature exercise and cross-stage examples retain a Haiku 4.5 compatibility baseline. With adaptive thinking enabled by default, select text by block `type`, preserve thinking blocks, and recount tokens; an ID-only swap is insufficient. See the [announcement](https://www.anthropic.com/claude-haiku-5-5) and [Haiku 5.5 migration guide](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide).
 
 ## 🚪 Entry Conditions
 
@@ -522,14 +523,10 @@ Without Ollama, replace `base_url` with [LM Studio](https://lmstudio.ai) (`http:
 <details markdown="1">
 <summary>🌐 Complete 18-family table (official specification entries)</summary>
 
-<small>GPT-6.2, Neon and Carbon checked: 2026-11-19 UTC. Full table checked: 2026-09-22 UTC. Scoped GPT/Kimi update: 2026-10-26 UTC. Claude row updated: 2026-10-08 UTC. Gemini row updated: 2026-10-29 UTC. Muse/Jev and GPT electives updated: 2026-10-15 UTC. Mistral docs and availability checked: 2026-11-25 UTC. DeepSeek/Decisions/Clef electives updated: 2026-10-23 UTC.</small>
-
 If an official source gives no reliable public number, the table says “Not published by the official source.” Prices use USD per 1M tokens unless the provider uses another unit.
 **Cache** is like reusing a note you already read: reading old content and writing new content may have different prices.
 
 Open the family you need, then check its models, pricing, and limits.
-
-Verified 2026-11-09: Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation update, not a live API evaluation. Existing exercise defaults are unchanged. Before migrating, check thinking-block compatibility, prefix validation, computer-use tools, and advisor model pairing.
 
 These groups cover the versions described here. Large models may need a dedicated server.
 
@@ -537,6 +534,8 @@ These groups cover the versions described here. Large models may need a dedicate
 
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/gemma.svg" alt="" width="18" height="18" /> Gemma</strong></summary>
+
+<a id="model-family-gemma"></a>
 
 <table data-model-family="Gemma" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -568,6 +567,8 @@ These groups cover the versions described here. Large models may need a dedicate
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/llama.svg" alt="" width="18" height="18" /> Llama</strong></summary>
 
+<a id="model-family-llama"></a>
+
 <table data-model-family="Llama" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
   <tbody data-field="models">
@@ -598,6 +599,8 @@ These groups cover the versions described here. Large models may need a dedicate
 
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/phi.svg" alt="" width="18" height="18" /> Phi</strong></summary>
+
+<a id="model-family-phi"></a>
 
 <table data-model-family="Phi" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -632,6 +635,8 @@ These groups cover the versions described here. Large models may need a dedicate
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/claude.svg" alt="" width="18" height="18" /> Claude</strong></summary>
 
+<a id="model-family-claude"></a>
+
 <table data-model-family="Claude" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
   <tbody data-field="models">
@@ -661,10 +666,18 @@ These groups cover the versions described here. Large models may need a dedicate
   </tbody>
 </table>
 
+Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation update, not a live API evaluation. Existing exercise defaults are unchanged. Before migrating, check thinking-block compatibility, prefix validation, computer-use tools, and advisor model pairing.
+
+**Haiku 5.5 (released 2026-10-07)** suits classification, summarization, and narrowly scoped subagents; evaluate Sonnet/Opus for complex coding agents. Its fixed API ID is `claude-haiku-5-5`, without a date suffix or separate alias. Exercises 1 and 3 use 5.5; the temperature exercise and cross-stage examples retain a Haiku 4.5 compatibility baseline. With adaptive thinking enabled by default, select text by block `type`, preserve thinking blocks, and recount tokens; an ID-only swap is insufficient. See the [announcement](https://www.anthropic.com/claude-haiku-5-5) and [Haiku 5.5 migration guide](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide).
+
+<small>Checked · 2026-10-08 UTC · 2026-11-09 UTC</small>
+
 </details>
 
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/openai.svg" alt="" width="18" height="18" /></picture> GPT</strong></summary>
+
+<a id="model-family-gpt"></a>
 
 <table data-model-family="GPT" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -705,12 +718,14 @@ These groups cover the versions described here. Large models may need a dedicate
   </tbody>
 </table>
 
-</details>
+<small>Checked · 2026-10-26 UTC · 2026-11-19 UTC</small>
 
-<small>Hydrogen-only check: 2026-11-15 UTC; other Gemini entries retain their own check dates, not a full-table revalidation.</small>
+</details>
 
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/gemini.svg" alt="" width="18" height="18" /> Gemini</strong></summary>
+
+<a id="model-family-gemini"></a>
 
 <table data-model-family="Gemini" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -724,7 +739,7 @@ These groups cover the versions described here. Large models may need a dedicate
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Status</th><td>Hydrogen: stable; free and paid tiers in AI Studio / Gemini API. Quotas vary by project, model and tier; check account availability separately.</td></tr>
     <tr><td>Neon and Carbon: generally available on paid API tiers, with no free tier. Paid Carbon API access began on 2026-11-10.</td></tr>
     <tr><td>Flash: generally available.</td></tr>
-    <tr><td>Deprecation. Google has deprecated Gemini 4 Argon (<code>gemini-4-argon</code>). Starting 2026-12-15, AI Studio will remove it from its selector. API calls to the old ID will route to Gemini 4 Carbon and use Carbon pricing. <a href="https://aistudio.google.com/docs/changelog#12-01-2026">Official migration notice</a> <small>Gemini deprecation and voice model check · 2026-12-03 UTC</small></td></tr>
+    <tr><td>Deprecation. Google has deprecated Gemini 4 Argon (<code>gemini-4-argon</code>). Starting 2026-12-15, AI Studio will remove it from its selector. API calls to the old ID will route to Gemini 4 Carbon and use Carbon pricing. <a href="https://aistudio.google.com/docs/changelog#12-01-2026">Official migration notice</a></td></tr>
   </tbody>
   <tbody data-field="context">
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Context</th><td>Flash: 1,048,576 context / 65,536 max output.</td></tr>
@@ -760,10 +775,14 @@ These groups cover the versions described here. Large models may need a dedicate
   </tbody>
 </table>
 
+<small>Checked · 2026-10-29 UTC · 2026-11-15 UTC · 2026-11-19 UTC · 2026-12-03 UTC</small>
+
 </details>
 
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/grok.png" alt="" width="18" height="18" /> Grok</strong></summary>
+
+<a id="model-family-grok"></a>
 
 <table data-model-family="Grok" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -795,6 +814,8 @@ These groups cover the versions described here. Large models may need a dedicate
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><picture><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/jev-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/jev.svg" alt="" width="18" height="18" /></picture> Jev (TypeSafe AI)</strong></summary>
 
+<a id="model-family-jev"></a>
+
 <table data-model-family="Jev (TypeSafe AI)" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
   <tbody data-field="models">
@@ -822,6 +843,8 @@ These groups cover the versions described here. Large models may need a dedicate
   </tbody>
 </table>
 
+<small>Checked · 2026-10-15 UTC</small>
+
 </details>
 
 <h3 id="model-access-both">Both options in one family</h3>
@@ -829,7 +852,7 @@ These groups cover the versions described here. Large models may need a dedicate
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/qwen.svg" alt="" width="18" height="18" /> Qwen</strong></summary>
 
-<p class="model-release-note"><code>qwen4-max-preview</code> retired on 2026-11-25. Its old ID routes to <code>qwen4-max</code> and is billed at the standard rate. <a href="https://help.aliyun.com/en/model-studio/newly-released-models">Alibaba Cloud Model Studio</a> · <small>2026-11-30 UTC · Checked against official documentation; no live API test.</small></p>
+<a id="model-family-qwen"></a>
 
 <table data-model-family="Qwen" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -856,10 +879,16 @@ These groups cover the versions described here. Large models may need a dedicate
   </tbody>
 </table>
 
+<p class="model-release-note"><code>qwen4-max-preview</code> retired on 2026-11-25. Its old ID routes to <code>qwen4-max</code> and is billed at the standard rate. <a href="https://help.aliyun.com/en/model-studio/newly-released-models">Alibaba Cloud Model Studio</a></p>
+
+<small>Checked · 2026-11-30 UTC · official docs, no live API test</small>
+
 </details>
 
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/deepseek.svg" alt="" width="18" height="18" /> DeepSeek</strong></summary>
+
+<a id="model-family-deepseek"></a>
 
 <table data-model-family="DeepSeek" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -887,12 +916,14 @@ These groups cover the versions described here. Large models may need a dedicate
   </tbody>
 </table>
 
+<small>Checked · 2026-10-23 UTC</small>
+
 </details>
 
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><picture><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/kimi-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/kimi.svg" alt="" width="18" height="18" /></picture> Kimi</strong></summary>
 
-<p class="model-release-note">Alibaba Cloud Model Studio also offers <code>kimi-k3.1-pro-prime</code> as a low-latency hosted option. It is not a direct Moonshot API model ID or a separate set of weights. <a href="https://help.aliyun.com/en/model-studio/newly-released-models">Alibaba Cloud Model Studio</a> · <small>2026-11-30 UTC</small></p>
+<a id="model-family-kimi"></a>
 
 <table data-model-family="Kimi" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -924,10 +955,16 @@ These groups cover the versions described here. Large models may need a dedicate
   </tbody>
 </table>
 
+<p class="model-release-note">Alibaba Cloud Model Studio also offers <code>kimi-k3.1-pro-prime</code> as a low-latency hosted option. It is not a direct Moonshot API model ID or a separate set of weights. <a href="https://help.aliyun.com/en/model-studio/newly-released-models">Alibaba Cloud Model Studio</a></p>
+
+<small>Checked · 2026-10-26 UTC · 2026-11-30 UTC</small>
+
 </details>
 
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/minimax.svg" alt="" width="18" height="18" /> MiniMax</strong></summary>
+
+<a id="model-family-minimax"></a>
 
 <table data-model-family="MiniMax" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -959,6 +996,8 @@ These groups cover the versions described here. Large models may need a dedicate
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/muse.webp" alt="" width="18" height="18" /> Muse</strong></summary>
 
+<a id="model-family-muse"></a>
+
 <table data-model-family="Muse" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
   <tbody data-field="models">
@@ -986,12 +1025,14 @@ These groups cover the versions described here. Large models may need a dedicate
   </tbody>
 </table>
 
+<small>Checked · 2026-10-15 UTC</small>
+
 </details>
 
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/mistral.svg" alt="" width="18" height="18" /> Mistral</strong></summary>
 
-<p class="model-release-note"><small>Mistral model docs and availability checked on 2026-11-25 UTC.</small></p>
+<a id="model-family-mistral"></a>
 
 <table data-model-family="Mistral" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -1022,10 +1063,14 @@ These groups cover the versions described here. Large models may need a dedicate
   </tbody>
 </table>
 
+<small>Checked · 2026-11-25 UTC</small>
+
 </details>
 
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/hunyuan.svg" alt="" width="18" height="18" /> Hunyuan</strong></summary>
+
+<a id="model-family-hunyuan"></a>
 
 <table data-model-family="Hunyuan" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -1057,7 +1102,7 @@ These groups cover the versions described here. Large models may need a dedicate
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/glm.svg" alt="" width="18" height="18" /> GLM</strong></summary>
 
-<p class="model-release-note">Z.ai announced GLM-5.4 on 2026-11-23. It is available in Coding Plan, ZCode and Z.ai Chat. The public model API is pending a security assessment. Z.ai released no open weights at launch. The API details below apply to GLM-5.3. <a href="https://z.ai/blog/glm-5.4">Z.ai announcement</a> · <a href="https://docs.z.ai/guides/llm/glm-5.4">Developer docs</a> · <small>Checked 2026-11-25 UTC</small> <br>The Coding Plan model ID is <code>glm-5.4</code>; Claude Code uses <code>glm-5.4[1m]</code> for 1M context. This does not make the public model API available. <a href="https://zcode.z.ai/en/docs/qa">ZCode FAQ</a> · <small>2026-11-30 UTC · Checked against official documentation; no live API test.</small></p>
+<a id="model-family-glm"></a>
 
 <table data-model-family="GLM" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -1084,10 +1129,16 @@ These groups cover the versions described here. Large models may need a dedicate
   </tbody>
 </table>
 
+<p class="model-release-note">Z.ai announced GLM-5.4 on 2026-11-23. It is available in Coding Plan, ZCode and Z.ai Chat. The public model API is pending a security assessment. Z.ai released no open weights at launch. The API details above apply to GLM-5.3. <a href="https://z.ai/blog/glm-5.4">Z.ai announcement</a> · <a href="https://docs.z.ai/guides/llm/glm-5.4">Developer docs</a> <br>The Coding Plan model ID is <code>glm-5.4</code>; Claude Code uses <code>glm-5.4[1m]</code> for 1M context. This does not make the public model API available. <a href="https://zcode.z.ai/en/docs/qa">ZCode FAQ</a></p>
+
+<small>Checked · 2026-11-25 UTC · 2026-11-30 UTC · official docs, no live API test</small>
+
 </details>
 
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><picture><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/mimo-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/mimo.svg" alt="" width="18" height="18" /></picture> MiMo</strong></summary>
+
+<a id="model-family-mimo"></a>
 
 <table data-model-family="MiMo" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -1120,6 +1171,8 @@ These groups cover the versions described here. Large models may need a dedicate
 
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><picture><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/yi-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/yi.svg" alt="" width="18" height="18" /></picture> Yi</strong></summary>
+
+<a id="model-family-yi"></a>
 
 <table data-model-family="Yi" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -1178,6 +1231,12 @@ For an agent that listens and answers by voice in real time, start with [Gemini 
 
 Neither score is permission to act. Test errors with your own cases, then have code check permissions; hand uncertain or high-risk cases to a person.
 <!-- decision-electives:end -->
+
+<small>GPT electives checked · 2026-10-15 UTC</small>
+
+<small>Decisions and Clef references checked · 2026-10-23 UTC</small>
+
+<small>Full table checked · 2026-09-22 UTC</small>
 
 </details>
 

@@ -68,17 +68,20 @@ Temperature 是控制抽樣變化程度的參數。把模型想成每次都從�
 
 ## 場景式模型選擇器
 
-### 先看模型在哪裡跑
+### 模型在哪裡跑？
 
-送出一個問題時，先看是哪台電腦在算。
+AI 模型可以在你自己的裝置上執行，也可以在服務商的電腦上執行。
 
 <div class="reader-model-picker" markdown="1">
 
-| 怎麼使用 | 先看這些例子 |
-| :--- | :--- |
-| **本機或自架** | **Gemma 4 E4B** 是本章的本機練習。其他可下載家族包括 Llama 和 Phi。 |
-| **雲端 API** | 把問題送到供應商的伺服器。例如 **Claude**、**GPT-6.2 Sol** 和 **Gemini 4 Hydrogen**。難一點的任務可試 Astra。 |
-| **同一家族兩種都有** | **Qwen** 的 Qwen4-Max 走雲端，Qwen3-4B 可下載。**DeepSeek** 可呼叫雲端 API，也有可自架的 V4.1 Flash 1017 權重。 |
+| 分類 | 範例與連結 | 說明 |
+| :--- | :--- | :--- |
+| **本機或自架** | [**Gemma 4 E4B**](#model-family-gemma) · [**Llama 4**](#model-family-llama) · [**Phi-4**](#model-family-phi) | 下載後在自己的電腦或伺服器跑。 |
+| **一般雲端 API** | [**Claude Haiku 5.5**](#model-family-claude) · [**GPT-6.2 Sol**](#model-family-gpt) · [**Gemini 4 Hydrogen**](#model-family-gemini) · [**Kimi K3.1 Pro**](#model-family-kimi) | 透過網路呼叫，適合日常任務。 |
+| **雲端高階模型** | [**Claude Opus 5.5**](#model-family-claude) · [**GPT-6.2 Astra**](#model-family-gpt) · [**Gemini 4 Carbon**](#model-family-gemini) | 遇到較難的程式或推理任務再比較。 |
+| **同一家族兩種都有** | [**Qwen**](#model-family-qwen) · [**DeepSeek**](#model-family-deepseek) | Qwen4-Max 走 API，Qwen3-4B 可下載。DeepSeek 有 API，也提供 V4.1 Flash 1017 權重。 |
+
+**Frontier Model（前沿模型）** 指各家能力較高的一級。「前沿」說的是能處理多難的任務。
 
 下載**開放權重**（模型算答案要用的檔案），用自己的電腦或伺服器跑。先確認該版本的授權和硬體需求。
 
@@ -91,8 +94,6 @@ Temperature 是控制抽樣變化程度的參數。把模型想成每次都從�
 </div>
 
 **Gemini 4 Carbon** 和 **Gemini 4 Neon** 可透過付費 API 使用。複雜程式先試 Neon，長時間難題再試 Carbon。
-
-**Haiku 5.5（2026-10-07 發布，2026-10-08 查核）** 適合分類、摘要與範圍明確的子代理；複雜程式 Agent 仍先評估 Sonnet／Opus。API ID 是固定的 `claude-haiku-5-5`，沒有日期尾碼或另一個 alias。練習 1、3 改用 5.5；temperature 練習與跨章範例保留 Haiku 4.5 相容基線。5.5 預設 adaptive thinking，須依區塊 `type` 取文字、保留 thinking 區塊並重新計算 token；不能只換 ID。參考 [發布公告](https://www.anthropic.com/claude-haiku-5-5) 與 [Haiku 5.5 遷移指南](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide)。
 
 ## 🚪 進入條件
 
@@ -522,14 +523,10 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
 <details markdown="1">
 <summary>🌐 完整 18 家族資料表（官方規格入口）</summary>
 
-<small>GPT-6.2／Neon／Carbon 查核：2026-11-19 UTC。全表查核：2026-09-22 UTC。GPT／Kimi 局部更新：2026-10-26 UTC。Claude 一列更新：2026-10-08 UTC。Gemini 一列更新：2026-10-29 UTC。Muse／Jev 與 GPT 選讀更新：2026-10-15 UTC。Mistral 文件與狀態查核：2026-11-25 UTC。DeepSeek／Decisions／Clef 選讀更新：2026-10-23 UTC。</small>
-
 沒有可靠公開數字就寫「官方未公布」。價格通常是 USD／每 1M token；供應商若用別的單位，就照官方單位記錄。
 **快取（cache）** 像重用已讀過的便條：讀取舊內容與寫入新內容可能有不同價格。
 
 先展開你想查的家族，再看型號、價格與限制。
-
-核對日期 2026-11-09：Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真實 API 評測；既有練習預設模型不變。遷移前檢查 thinking block 相容性、prefix 驗證、computer-use 工具與 advisor 模型配對。
 
 這裡按本章介紹的版本分組。大模型可能要用專門的伺服器。
 
@@ -537,6 +534,8 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
 
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/gemma.svg" alt="" width="18" height="18" /> Gemma</strong></summary>
+
+<a id="model-family-gemma"></a>
 
 <table data-model-family="Gemma" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
@@ -568,6 +567,8 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/llama.svg" alt="" width="18" height="18" /> Llama</strong></summary>
 
+<a id="model-family-llama"></a>
+
 <table data-model-family="Llama" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
   <tbody data-field="models">
@@ -598,6 +599,8 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
 
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/phi.svg" alt="" width="18" height="18" /> Phi</strong></summary>
+
+<a id="model-family-phi"></a>
 
 <table data-model-family="Phi" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
@@ -632,6 +635,8 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/claude.svg" alt="" width="18" height="18" /> Claude</strong></summary>
 
+<a id="model-family-claude"></a>
+
 <table data-model-family="Claude" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
   <tbody data-field="models">
@@ -661,10 +666,18 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
   </tbody>
 </table>
 
+Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真實 API 評測；既有練習預設模型不變。遷移前檢查 thinking block 相容性、prefix 驗證、computer-use 工具與 advisor 模型配對。
+
+**Haiku 5.5（2026-10-07 發布）** 適合分類、摘要與範圍明確的子代理；複雜程式 Agent 仍先評估 Sonnet／Opus。API ID 是固定的 `claude-haiku-5-5`，沒有日期尾碼或另一個 alias。練習 1、3 改用 5.5；temperature 練習與跨章範例保留 Haiku 4.5 相容基線。5.5 預設 adaptive thinking，須依區塊 `type` 取文字、保留 thinking 區塊並重新計算 token；不能只換 ID。參考 [發布公告](https://www.anthropic.com/claude-haiku-5-5) 與 [Haiku 5.5 遷移指南](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide)。
+
+<small>查核日期 · 2026-10-08 UTC · 2026-11-09 UTC</small>
+
 </details>
 
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/openai.svg" alt="" width="18" height="18" /></picture> GPT</strong></summary>
+
+<a id="model-family-gpt"></a>
 
 <table data-model-family="GPT" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
@@ -705,12 +718,14 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
   </tbody>
 </table>
 
-</details>
+<small>查核日期 · 2026-10-26 UTC · 2026-11-19 UTC</small>
 
-<small>Hydrogen 單項查核：2026-11-15 UTC；其他 Gemini 項目保留各自查核日期，不表示全表重新驗證。</small>
+</details>
 
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/gemini.svg" alt="" width="18" height="18" /> Gemini</strong></summary>
+
+<a id="model-family-gemini"></a>
 
 <table data-model-family="Gemini" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
@@ -724,7 +739,7 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">狀態</th><td>Hydrogen：stable。AI Studio／Gemini API 有免費與付費層。配額依 project、model 與 tier 而異。帳號可用性須另查。</td></tr>
     <tr><td>Neon／Carbon：正式可用，無免費層。Carbon 自 2026-11-10 開放付費 API。</td></tr>
     <tr><td>Flash：正式可用。</td></tr>
-    <tr><td>退場提醒。 Google 已宣布棄用 Gemini 4 Argon（<code>gemini-4-argon</code>）。2026-12-15 起，AI Studio 不再提供該選項。舊 API 請求會轉到 Gemini 4 Carbon，並依 Carbon 收費。<a href="https://aistudio.google.com/docs/changelog#12-01-2026">官方遷移公告</a> <small>Gemini 退場與語音型號查核 · 2026-12-03 UTC</small></td></tr>
+    <tr><td>退場提醒。 Google 已宣布棄用 Gemini 4 Argon（<code>gemini-4-argon</code>）。2026-12-15 起，AI Studio 不再提供該選項。舊 API 請求會轉到 Gemini 4 Carbon，並依 Carbon 收費。<a href="https://aistudio.google.com/docs/changelog#12-01-2026">官方遷移公告</a></td></tr>
   </tbody>
   <tbody data-field="context">
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Context</th><td>Flash：1,048,576 context／65,536 最大輸出。</td></tr>
@@ -760,10 +775,14 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
   </tbody>
 </table>
 
+<small>查核日期 · 2026-10-29 UTC · 2026-11-15 UTC · 2026-11-19 UTC · 2026-12-03 UTC</small>
+
 </details>
 
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/grok.png" alt="" width="18" height="18" /> Grok</strong></summary>
+
+<a id="model-family-grok"></a>
 
 <table data-model-family="Grok" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
@@ -795,6 +814,8 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><picture><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/jev-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/jev.svg" alt="" width="18" height="18" /></picture> Jev（TypeSafe AI）</strong></summary>
 
+<a id="model-family-jev"></a>
+
 <table data-model-family="Jev（TypeSafe AI）" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
   <tbody data-field="models">
@@ -822,6 +843,8 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
   </tbody>
 </table>
 
+<small>查核日期 · 2026-10-15 UTC</small>
+
 </details>
 
 <h3 id="model-access-both">同一家族兩種都有</h3>
@@ -829,7 +852,7 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/qwen.svg" alt="" width="18" height="18" /> Qwen</strong></summary>
 
-<p class="model-release-note"><code>qwen4-max-preview</code> 已於 2026-11-25 退役。舊 ID 轉到 <code>qwen4-max</code>。按正式價格計費。 <a href="https://help.aliyun.com/en/model-studio/newly-released-models">Alibaba Cloud Model Studio</a> · <small>2026-11-30 UTC · 已核對官方文件，未實測 API。</small></p>
+<a id="model-family-qwen"></a>
 
 <table data-model-family="Qwen" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
@@ -856,10 +879,16 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
   </tbody>
 </table>
 
+<p class="model-release-note"><code>qwen4-max-preview</code> 已於 2026-11-25 退役。舊 ID 轉到 <code>qwen4-max</code>。按正式價格計費。 <a href="https://help.aliyun.com/en/model-studio/newly-released-models">Alibaba Cloud Model Studio</a></p>
+
+<small>查核日期 · 2026-11-30 UTC · 官方文件，未實測 API</small>
+
 </details>
 
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/deepseek.svg" alt="" width="18" height="18" /> DeepSeek</strong></summary>
+
+<a id="model-family-deepseek"></a>
 
 <table data-model-family="DeepSeek" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
@@ -887,12 +916,14 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
   </tbody>
 </table>
 
+<small>查核日期 · 2026-10-23 UTC</small>
+
 </details>
 
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><picture><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/kimi-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/kimi.svg" alt="" width="18" height="18" /></picture> Kimi</strong></summary>
 
-<p class="model-release-note">阿里雲 Model Studio 另提供低延遲託管選項 <code>kimi-k3.1-pro-prime</code>，不是 Moonshot 直連的 API 型號，也不是另一套權重。 <a href="https://help.aliyun.com/en/model-studio/newly-released-models">Alibaba Cloud Model Studio</a> · <small>2026-11-30 UTC</small></p>
+<a id="model-family-kimi"></a>
 
 <table data-model-family="Kimi" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
@@ -924,10 +955,16 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
   </tbody>
 </table>
 
+<p class="model-release-note">阿里雲 Model Studio 另提供低延遲託管選項 <code>kimi-k3.1-pro-prime</code>，不是 Moonshot 直連的 API 型號，也不是另一套權重。 <a href="https://help.aliyun.com/en/model-studio/newly-released-models">Alibaba Cloud Model Studio</a></p>
+
+<small>查核日期 · 2026-10-26 UTC · 2026-11-30 UTC</small>
+
 </details>
 
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/minimax.svg" alt="" width="18" height="18" /> MiniMax</strong></summary>
+
+<a id="model-family-minimax"></a>
 
 <table data-model-family="MiniMax" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
@@ -959,6 +996,8 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/muse.webp" alt="" width="18" height="18" /> Muse</strong></summary>
 
+<a id="model-family-muse"></a>
+
 <table data-model-family="Muse" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
   <tbody data-field="models">
@@ -986,12 +1025,14 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
   </tbody>
 </table>
 
+<small>查核日期 · 2026-10-15 UTC</small>
+
 </details>
 
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/mistral.svg" alt="" width="18" height="18" /> Mistral</strong></summary>
 
-<p class="model-release-note"><small>Mistral 模型文件與狀態查核：2026-11-25 UTC。</small></p>
+<a id="model-family-mistral"></a>
 
 <table data-model-family="Mistral" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
@@ -1022,10 +1063,14 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
   </tbody>
 </table>
 
+<small>查核日期 · 2026-11-25 UTC</small>
+
 </details>
 
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/hunyuan.svg" alt="" width="18" height="18" /> Hunyuan</strong></summary>
+
+<a id="model-family-hunyuan"></a>
 
 <table data-model-family="Hunyuan" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
@@ -1057,7 +1102,7 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/glm.svg" alt="" width="18" height="18" /> GLM</strong></summary>
 
-<p class="model-release-note">Z.ai 於 2026-11-23 公布 GLM-5.4。Coding Plan、ZCode 和 Z.ai Chat 已提供。公開模型 API 仍待安全評估，發布時未釋出開放權重。下表為 GLM-5.3 的 API 規格。 <a href="https://z.ai/blog/glm-5.4">Z.ai 公告</a> · <a href="https://docs.z.ai/guides/llm/glm-5.4">開發者文件</a> · <small>2026-11-25 UTC 查核</small> <br>Coding Plan 型號是 <code>glm-5.4</code>。Claude Code 的 1M 用法是 <code>glm-5.4[1m]</code>。這不代表公開模型 API 已開放。 <a href="https://zcode.z.ai/en/docs/qa">ZCode FAQ</a> · <small>2026-11-30 UTC · 已核對官方文件，未實測 API。</small></p>
+<a id="model-family-glm"></a>
 
 <table data-model-family="GLM" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
@@ -1084,10 +1129,16 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
   </tbody>
 </table>
 
+<p class="model-release-note">Z.ai 於 2026-11-23 公布 GLM-5.4。Coding Plan、ZCode 和 Z.ai Chat 已提供。公開模型 API 仍待安全評估，發布時未釋出開放權重。上表為 GLM-5.3 的 API 規格。 <a href="https://z.ai/blog/glm-5.4">Z.ai 公告</a> · <a href="https://docs.z.ai/guides/llm/glm-5.4">開發者文件</a> <br>Coding Plan 型號是 <code>glm-5.4</code>。Claude Code 的 1M 用法是 <code>glm-5.4[1m]</code>。這不代表公開模型 API 已開放。 <a href="https://zcode.z.ai/en/docs/qa">ZCode FAQ</a></p>
+
+<small>查核日期 · 2026-11-25 UTC · 2026-11-30 UTC · 官方文件，未實測 API</small>
+
 </details>
 
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><picture><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/mimo-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/mimo.svg" alt="" width="18" height="18" /></picture> MiMo</strong></summary>
+
+<a id="model-family-mimo"></a>
 
 <table data-model-family="MiMo" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
@@ -1120,6 +1171,8 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
 
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><picture><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/yi-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/yi.svg" alt="" width="18" height="18" /></picture> Yi</strong></summary>
+
+<a id="model-family-yi"></a>
 
 <table data-model-family="Yi" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
@@ -1178,6 +1231,12 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
 
 兩者的分數都不是行動許可。先用自己的案例檢查錯誤，再由程式檢查權限；不確定或高風險時交給人。
 <!-- decision-electives:end -->
+
+<small>GPT 選讀查核 · 2026-10-15 UTC</small>
+
+<small>Decisions 與 Clef 選讀查核 · 2026-10-23 UTC</small>
+
+<small>全表查核 · 2026-09-22 UTC</small>
 
 </details>
 

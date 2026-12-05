@@ -96,8 +96,10 @@ def test_new_model_choices_stay_visible_without_redating_other_facts(locale: str
     assert "**GPT-6.2 Sol**" in visible and "Astra" in visible
     assert "Kimi K3.1 Pro**" in visible
     assert "verified_on=2026-09-22" in text
-    dates = next(line for line in text.splitlines() if line.startswith("<small>") and "2026-09-22 UTC" in line)
-    assert all(value in dates for value in ("2026-10-26 UTC", "2026-10-08 UTC", "2026-10-15 UTC", "2026-10-23 UTC"))
+    dates = "\n".join(line for line in text.splitlines() if line.startswith("<small>"))
+    assert all(value in dates for value in (
+        "2026-09-22 UTC", "2026-10-26 UTC", "2026-10-08 UTC", "2026-10-15 UTC", "2026-10-23 UTC",
+    ))
     assert "gemma4:e4b" in text
 
 
