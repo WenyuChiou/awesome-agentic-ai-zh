@@ -1,39 +1,69 @@
 schema_version: 1
-release_version: v2026.11.25
+release_version: v2026.12.05
 changes:
-- id: qwen4-max-glm54
+- id: clickable-learning-map
+  category: website
+  zh-TW: 三語首頁換上可點擊的課程地圖。從第一份作業和共同基礎開始，再選 CLI 路線、開發路線或五種角色入口。暖色滿版版面搭配原創圖示，讓讀者一眼找到下一站。
+  zh-Hans: 三语首页换上可点击的课程地图。从第一份作业和共同基础开始，再选 CLI 路线、开发路线或五种角色入口。暖色满宽版面搭配原创图标，让读者一眼找到下一站。
+  en: All three homepages now have a clickable course map. Start with the first exercise and shared foundations, then choose the CLI track, the developer track, or one of five role paths. A full-width layout with a warm palette and original icons makes the next step easy to find.
+  links:
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/411
+- id: navigation-and-reading
+  category: website
+  zh-TW: 側欄與上方分頁標示目前章節和路線。改善手機與桌面表格，以及選單、搜尋、語言和深淺色切換的鍵盤操作。頁首的 GitHub 圖示與頭像分別連到專案和維護者個人頁。
+  zh-Hans: 侧栏与顶部标签标出当前章节和路线。改善手机与桌面表格，以及菜单、搜索、语言和明暗主题切换的键盘操作。页眉的 GitHub 图标与头像分别链接到项目和维护者个人主页。
+  en: The sidebar and top tabs show the current chapter and track. Tables are easier to read on phones and desktops, and the menu, search, language, and theme controls work better with a keyboard. The header links to the project through the GitHub mark and to the maintainer’s profile through the avatar.
+  links:
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/411
+- id: skills-cover-and-brand-marks
+  category: website
+  zh-TW: Stage 5 新增 Skills 章首，可直接跳到白話定義或練習 2。三語 README 和文件站首頁顯示 Claude Code、Google Antigravity、OpenAI、DeepSeek 與 Hermes Agent 的標誌。OpenAI 標誌以透明底配合深淺主題。
+  zh-Hans: Stage 5 新增 Skills 章首，可直接跳到基础定义或练习 2。三语 README 和文档站首页显示 Claude Code、Google Antigravity、OpenAI、DeepSeek 与 Hermes Agent 的标志。OpenAI 标志以透明背景适配明暗主题。
+  en: Stage 5 now opens with a Skills cover that links directly to the plain-language definition and Exercise 2. The three READMEs and documentation homepages show marks for Claude Code, Google Antigravity, OpenAI, DeepSeek, and Hermes Agent. The transparent OpenAI mark adapts to light and dark themes.
+  links:
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/411
+- id: first-exercise-and-free-lessons
+  category: curriculum
+  zh-TW: Stage 0 說明第一份 GitHub 作業做到本機 commit 就算完成。免費資源加入六個 Hugging Face 教學單元，Stage 5 加入 Claude Code Review 和 Claude Ship 選讀，Stage 8 標明 Stage 7.5 是選讀。
+  zh-Hans: Stage 0 说明第一份 GitHub 作业做到本地 commit 就算完成。免费资源加入六个 Hugging Face 教学单元，Stage 5 加入 Claude Code Review 和 Claude Ship 选读，Stage 8 标明 Stage 7.5 是选读。
+  en: Stage 0 explains that a local commit completes the first GitHub exercise. The free resources add six Hugging Face lessons, Stage 5 adds optional reading on Claude Code Review and Claude Ship, and Stage 8 marks Stage 7.5 as optional.
+  links:
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/409
+- id: model-and-tool-references
   category: model-reference
-  zh-TW: Stage 1 更新 Qwen4-Max 的託管 API、1M token 上下文和區域價格。GLM-5.4 已提供給 Coding Plan 使用者，公開模型 API 仍待安全評估。保留 GLM-5.3 API 資料和本機練習。修復四個 Mistral 官方連結，並標示 Medium 3.5 已棄用。
-  zh-Hans: Stage 1 更新 Qwen4-Max 的托管 API、1M token 上下文和地区价格。GLM-5.4 已提供给 Coding Plan 用户，公开模型 API 仍待安全评估。保留 GLM-5.3 API 资料和本地练习。修复四个 Mistral 官方链接，并标明 Medium 3.5 已弃用。
-  en: Stage 1 updates the Qwen4-Max hosted API, 1M-token context, and regional pricing. GLM-5.4 is available to Coding Plan users, and the public model API is pending a security assessment. The GLM-5.3 API reference and local exercises stay in place. Four official Mistral links were repaired and Medium 3.5 is marked deprecated.
+  zh-TW: 更新 Kimi、Qwen、GLM、Inkling 2 Mini 和 Gemini 等模型資料，並核對 Google 受管 Agent 與 OpenAI Responses Multi-agent 的可用性。Stage 3 說明 DeepSeek 代管工具與 Agent 自己呼叫的工具有何不同。
+  zh-Hans: 更新 Kimi、Qwen、GLM、Inkling 2 Mini 和 Gemini 等模型资料，并核对 Google 托管 Agent 与 OpenAI Responses Multi-agent 的可用性。Stage 3 说明 DeepSeek 托管工具与 Agent 自己调用的工具有何不同。
+  en: Model references for Kimi, Qwen, GLM, Inkling 2 Mini, and Gemini were updated, alongside availability notes for Google managed agents and OpenAI Responses Multi-agent. Stage 3 explains how DeepSeek-hosted tools differ from tools your agent calls itself.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/388
-- id: catalog-safety-mirrors
-  category: learning-safety
-  zh-TW: 英文與簡中 MCP／Skills 目錄補齊 15 類原有的使用與安全提醒，讀者展開項目前就能看到。同步修正 GLM-4.5 的來源說明。
-  zh-Hans: 英文与简中 MCP／Skills 目录补齐 15 类原有的使用与安全提醒，读者展开项目前就能看到。同步修正 GLM-4.5 的来源说明。
-  en: The English and Simplified Chinese MCP and Skills catalogs add 15 existing usage and safety notes above the expandable entries. The GLM-4.5 source note also matches the Traditional Chinese catalog.
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/399
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/398
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/409
+- id: resources-and-link-repairs
+  category: resources
+  zh-TW: >-
+    MCP／Skills 目錄加入 last30days 選讀，可用相同查詢比較 Hacker News 與 GitHub。修復 Mistral 官方文件連結，將 Hindsight 換成新官方儲存庫，並在保留 #115、#116 歷史紀錄的同時移除失效連結。
+  zh-Hans: >-
+    MCP／Skills 目录加入 last30days 选读，可用相同查询比较 Hacker News 与 GitHub。修复 Mistral 官方文档链接，将 Hindsight 换成新官方仓库，并在保留 #115、#116 历史记录的同时移除失效链接。
+  en: >-
+    The MCP and Skills catalog adds last30days as optional reading, with a shared query to compare Hacker News and GitHub. Mistral documentation links were repaired, Hindsight now points to its new official repository, and the history for #115 and #116 remains with broken links removed.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/387
-- id: pagekin-embedding-migration
-  category: learning-resources
-  zh-TW: 進階 RAG 新增 Pagekin 的選讀案例。換 Embedding 模型時，讀者可以看懂怎麼保留舊索引和全文搜尋，等新索引通過檢查再切換。可直接閱讀設計紀錄。
-  zh-Hans: 进阶 RAG 新增 Pagekin 的选读案例。换 Embedding 模型时，读者可以看懂怎么保留旧索引和全文搜索，等新索引通过检查再切换。可直接阅读设计记录。
-  en: Advanced RAG adds an optional Pagekin reading case. It shows how to preserve the old index and full-text search while changing the Embedding model, then switch after checking the new index. The design record is available to read directly.
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/390
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/407
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/408
+- id: voluntary-support-and-sponsorship
+  category: project
+  zh-TW: 三語贊助頁說明 Buy Me a Coffee 是自願支持，不附帶回饋。企業贊助或有條件的合作請先寄信，頁面附上可直接使用的來信範本。
+  zh-Hans: 三语赞助页说明 Buy Me a Coffee 是自愿支持，不附带回馈。企业赞助或有条件的合作请先寄信，页面附上可直接使用的来信模板。
+  en: The sponsorship pages in all three languages explain that Buy Me a Coffee is voluntary support without rewards. Companies and people proposing arrangements with conditions can use the provided email template to get in touch.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/389
-- id: dependency-review-action-501
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/410
+- id: docs-dependencies
   category: maintenance
-  zh-TW: PR 的相依套件檢查更新到 Dependency Review 5.0.1，採用官方發布的固定提交。
-  zh-Hans: PR 的依赖检查更新到 Dependency Review 5.0.1，采用官方发布的固定提交。
-  en: PR dependency checks now use Dependency Review 5.0.1, pinned to the official release commit.
+  zh-TW: 更新網站建置使用的四項相依套件（Markdown、MkDocs Material、PyMdown Extensions、PyYAML）。
+  zh-Hans: 更新网站构建使用的四项依赖（Markdown、MkDocs Material、PyMdown Extensions、PyYAML）。
+  en: Four documentation build dependencies were updated (Markdown, MkDocs Material, PyMdown Extensions, and PyYAML).
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/384
-
-- id: ui-tars-archive-status
-  category: reference-maintenance
-  zh-TW: Stage 8 將已封存的 UI-TARS-desktop 標為歷史設計參考。若要試跑，請使用隔離的測試環境。
-  zh-Hans: Stage 8 将已归档的 UI-TARS-desktop 标为历史设计参考。如果试跑，请使用隔离的测试环境。
-  en: Stage 8 marks the archived UI-TARS-desktop repository as a historical design reference. Use an isolated test environment if you try it.
-  links:
-  - https://github.com/bytedance/UI-TARS-desktop
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/400
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/401
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/402
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/403
