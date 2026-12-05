@@ -18,7 +18,7 @@ hide:
 
 # AI Agent 學習地圖
 
-**AI Agent**（AI 代理人）是會朝著你的目標，自己判斷下一步並動手做事的 AI 幫手。它會看結果再調整，而且只在你給的權限內行動。
+從零開始，做一個會用工具的 AI 幫手。
 
 <div class="aaz-start-actions" markdown="1">
 
@@ -91,33 +91,7 @@ Stage 8 建議接在 A3 後，完成 A3 即可開始 Track A 的結業專題。S
 
 ## 先懂一件事：AI Agent 是什麼？
 
-### 常見的 AI Agent 有哪些？
-
-先看它主要能幫你做哪種工作。下面是四種常見用途，同一個 Agent 可以做不只一種。
-
-<div class="reader-route-table aaz-agent-types" role="region" tabindex="0" aria-label="常見的 AI Agent 有哪些？" markdown="1">
-
-| 常見類型 | 能幫你做什麼？ |
-| :--- | :--- |
-| **個人 Agent（Personal Agent）** | 比對行事曆，找出大家都能開會的時間。 |
-| **程式開發 Agent（Coding Agent）** | 修改程式碼，再跑測試檢查結果。 |
-| **研究 Agent（Research Agent）** | 查找資料、核對來源，再整理重點。 |
-| **業務流程 Agent（Business Workflow Agent）** | 替客服案件分類，遇到特殊情況就提醒人。 |
-
-</div>
-
-### 請個人 Agent 幫你找開會時間
-
-1. 你說「幫我找大家都能開會的時間」，並允許它讀取相關行事曆。
-2. 如果有人週二下午有約，它就去找其他時段。
-3. 找到後，它把時間給你看，等你同意才寄出會議邀請。
-
-<details markdown="1">
-<summary>選讀 · 聊天機器人、固定流程和 Agent 有什麼差別？</summary>
-
-**聊天機器人（Chatbot）** 可以給你改檔建議。**固定工作流程（Workflow）** 照事先排好的步驟檢查。**AI Agent** 可以根據結果選下一步。聊天視窗也可以用來操作 Agent。
-
-</details>
+**AI Agent**（AI 代理人）是能為了人的目標，自己判斷下一步並採取行動的 AI 系統。人給它目標後，它會看目前情況、必要時使用工具，再依結果繼續、修正、停止，或把控制權交還給人；它可以自動替人完成工作，但只能在規則與權限內行動。
 
 ## 依你的工作找入口
 

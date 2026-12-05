@@ -18,7 +18,7 @@ hide:
 
 # The AI Agent learning map
 
-An **AI Agent** is an AI helper that works toward your goal by choosing what to do next and taking action. It adjusts based on what happens and stays within the permissions you give it.
+Start from zero and build an AI helper that can use tools.
 
 <div class="aaz-start-actions" markdown="1">
 
@@ -91,33 +91,7 @@ Stage 8 is recommended after A3. You can start the Track A capstone after A3. St
 
 ## First: what is an AI Agent?
 
-### What are some common types of AI agents?
-
-Start with the work you want done. Here are four common uses, and one agent can do more than one.
-
-<div class="reader-route-table aaz-agent-types" role="region" tabindex="0" aria-label="What are some common types of AI agents?" markdown="1">
-
-| Common type | What can it help you do? |
-| :--- | :--- |
-| **Personal Agent** | Compare calendars and find a time when everyone can meet. |
-| **Coding Agent** | Edit code and run tests to check the result. |
-| **Research Agent** | Find information, check the sources, and summarize the main points. |
-| **Business Workflow Agent** | Sort customer support requests and alert a person when something unusual comes up. |
-
-</div>
-
-### Ask a personal agent to find a meeting time
-
-1. You say “Find a time when everyone can meet” and give the agent permission to read the relevant calendars.
-2. If someone is busy on Tuesday afternoon, it looks for another time.
-3. It shows you the time it found and waits for your approval before sending the invitation.
-
-<details markdown="1">
-<summary>Optional · How do chatbots, fixed workflows, and agents differ?</summary>
-
-A **chatbot** can suggest edits. A **fixed workflow** checks things in steps set in advance. An **AI Agent** can choose the next step based on what happens. A chat window can also be the way you use an agent.
-
-</details>
+An **AI Agent** is an AI system that can decide what to do next and take action toward a person's goal. Once given a goal, it reads the current situation, uses tools when needed, then continues, corrects course, stops, or hands control back based on the result. It can do work automatically on a person's behalf, but only within clear rules and permissions.
 
 ## Find a path that fits your work
 

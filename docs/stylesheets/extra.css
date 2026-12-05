@@ -1498,17 +1498,6 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
   .md-typeset .reader-route-table td:first-child { font-weight: 600; }
 }
 
-/* Center the compact type comparison and keep its cells flush with the frame. */
-.md-typeset .reader-route-table.aaz-agent-types {
-  max-inline-size: min(100%, 52rem);
-  margin-inline: auto;
-}
-
-@media (min-width: 901px) {
-  .md-typeset .reader-route-table.aaz-agent-types table:not([class]) { display: table; }
-}
-
-
 /* Institutional document titles can need more room than short repository names. */
 @media (min-width: 901px) {
   .md-typeset .reader-resource-catalog table:has(thead th:nth-child(2)[width="300"]) thead th:nth-child(2) { width: 30%; }

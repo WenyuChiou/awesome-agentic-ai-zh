@@ -27,18 +27,7 @@
 
 ## 🎯 What does this map help you do?
 
-An **AI Agent** is an AI helper that works toward your goal by choosing what to do next and taking action. It adjusts based on what happens and stays within the permissions you give it.
-
-Start with the work you want done. Here are four common uses, and one agent can do more than one.
-
-| Common type | What can it help you do? |
-| :--- | :--- |
-| **Personal Agent** | Compare calendars and find a time when everyone can meet. |
-| **Coding Agent** | Edit code and run tests to check the result. |
-| **Research Agent** | Find information, check the sources, and summarize the main points. |
-| **Business Workflow Agent** | Sort customer support requests and alert a person when something unusual comes up. |
-
-You will learn three things in order.
+An **AI Agent** is an AI system that can decide what to do next and take action toward a person's goal. It reads the situation, chooses the next step, and uses tools when needed; based on the result, it continues, corrects course, stops, or hands control back. It can do work automatically, but only within a person's rules and permissions. A one-shot chatbot or fixed script is not necessarily an Agent. The map covers three things in order:
 
 1. **Get the basics**: what an LLM (Large Language Model, reads and writes language), a prompt, an API (Application Programming Interface, programs request a service), and a token are.
 2. **Then build something**: let a model call tools, run an agent loop, read documents, remember things.

@@ -30,24 +30,53 @@ function banner({ role = false } = {}) {
   return { element, image, button, original, imageLink };
 }
 
-function browser({ reduced = false, loading = false, instant = true } = {}) {
+function browser({ reduced = false, loading = false, instant = true, roadmap = false } = {}) {
   const listeners = {};
   const mediaListeners = [];
+  const themeListeners = [];
   const subscribers = [];
   const first = banner();
+  const roadmapLink = {
+    href: "resources/diagrams/banner.png",
+    dataset: {
+      aazLightHref: "resources/diagrams/banner.png",
+      aazDarkHref: "resources/ui/roadmaps/roadmap-dark.svg",
+    },
+    getAttribute(name) { return this[name]; },
+    setAttribute(name, value) { this[name] = value; },
+  };
+  if (roadmap) first.element.dataset.darkSrc = "../resources/ui/roadmaps/roadmap-dark.svg";
   const media = { matches: reduced, addEventListener: (event, callback) => mediaListeners.push(callback) };
   const document = {
     readyState: loading ? "loading" : "complete", banners: [first.element],
-    querySelectorAll() { return this.banners; },
+    body: { dataset: { mdColorScheme: "default" } },
+    querySelectorAll(selector) {
+      if (selector === ".aaz-banner") return this.banners;
+      if (selector === "a[data-aaz-dark-href]") return roadmap ? [roadmapLink] : [];
+      throw new Error(`Unexpected selector ${selector}`);
+    },
     addEventListener(event, callback) { (listeners[event] ??= []).push(callback); },
   };
-  const context = vm.createContext({ window: { matchMedia: () => media }, document });
+  class MutationObserver {
+    constructor(callback) { this.callback = callback; }
+    observe(target, options) {
+      assert.equal(target, document.body);
+      assert.equal(options.attributes, true);
+      assert.equal(options.attributeFilter.join(), "data-md-color-scheme");
+      themeListeners.push(this.callback);
+    }
+  }
+  const context = vm.createContext({ window: { matchMedia: () => media }, document, MutationObserver });
   if (instant) context.document$ = { subscribe: (callback) => { subscribers.push(callback); callback(); } };
   vm.runInContext(source, context);
   return {
-    ...first, context, document, listeners, mediaListeners, subscribers,
+    ...first, context, document, listeners, mediaListeners, subscribers, roadmapLink,
     click() { listeners.click.forEach((callback) => callback({ target: this.button })); },
     setReduced(value) { media.matches = value; mediaListeners.forEach((callback) => callback()); },
+    setTheme(scheme) {
+      document.body.dataset.mdColorScheme = scheme;
+      themeListeners.forEach((callback) => callback());
+    },
     navigate(next) { document.banners = [next.element]; subscribers.forEach((callback) => callback()); },
   };
 }
@@ -65,6 +94,29 @@ test("normal motion swaps one image and full-size target; stop and play stay acc
   assert.equal(page.button.textContent, "Play animation");
   page.click();
   assert.equal(page.image.getAttribute("src"), page.element.dataset.animatedSrc);
+});
+
+test("dark theme selects the roadmap and restores the light cover and its controls", () => {
+  const page = browser({ roadmap: true });
+  const role = banner({ role: true });
+  page.document.banners.push(role.element);
+  page.setTheme("slate");
+  const darkSrc = page.element.dataset.darkSrc;
+  assert.equal(page.image.getAttribute("src"), darkSrc);
+  assert.equal(page.original.href, darkSrc);
+  assert.equal(page.roadmapLink.href, page.roadmapLink.dataset.aazDarkHref);
+  assert.equal(page.button.hidden, true);
+  assert.equal(role.image.getAttribute("src"), role.element.dataset.animatedSrc);
+
+  page.setTheme("default");
+  assert.equal(page.image.getAttribute("src"), page.element.dataset.animatedSrc);
+  assert.equal(page.roadmapLink.href, page.roadmapLink.dataset.aazLightHref);
+  assert.equal(page.button.hidden, false);
+  page.click();
+  page.setTheme("slate");
+  page.setTheme("default");
+  assert.equal(page.image.getAttribute("src"), page.element.dataset.staticSrc);
+  assert.equal(page.button.textContent, "Play animation");
 });
 
 test("reduced motion starts static, explains disabled play, and follows system changes", () => {

@@ -18,7 +18,7 @@ hide:
 
 # AI Agent 学习地图
 
-**AI Agent**（AI 智能体）是会朝着你的目标，自己判断下一步并动手做事的 AI 帮手。它会看结果再调整，而且只在你给的权限内行动。
+从零开始，做一个会用工具的 AI 帮手。
 
 <div class="aaz-start-actions" markdown="1">
 
@@ -91,33 +91,7 @@ Stage 8 建议接在 A3 后，完成 A3 就可以开始 Track A 的结业项目�
 
 ## 先懂一件事：AI Agent 是什么？
 
-### 常见的 AI Agent 有哪些？
-
-先看它主要能帮你做哪种工作。下面是四种常见用途，同一个 Agent 可以做不只一种。
-
-<div class="reader-route-table aaz-agent-types" role="region" tabindex="0" aria-label="常见的 AI Agent 有哪些？" markdown="1">
-
-| 常见类型 | 能帮你做什么？ |
-| :--- | :--- |
-| **个人 Agent（Personal Agent）** | 比对日历，找出大家都能开会的时间。 |
-| **软件开发 Agent（Coding Agent）** | 修改代码，再运行测试检查结果。 |
-| **研究 Agent（Research Agent）** | 查找资料、核对来源，再整理重点。 |
-| **业务流程 Agent（Business Workflow Agent）** | 给客服工单分类，遇到特殊情况就提醒人。 |
-
-</div>
-
-### 请个人 Agent 帮你找开会时间
-
-1. 你说“帮我找大家都能开会的时间”，并允许它读取相关日历。
-2. 如果有人周二下午有安排，它就去找其他时段。
-3. 找到后，它把时间给你看，等你同意才发出会议邀请。
-
-<details markdown="1">
-<summary>选读 · 聊天机器人、固定流程和 Agent 有什么区别？</summary>
-
-**聊天机器人（Chatbot）** 可以给你修改文件的建议。**固定工作流程（Workflow）** 按事先排好的步骤检查。**AI Agent** 可以根据结果选下一步。聊天窗口也可以用来操作 Agent。
-
-</details>
+**AI Agent**（AI 智能体）是能为了人的目标，自己判断下一步并采取行动的 AI 系统。人给它目标后，它会读取当前情况、需要时使用工具，再根据结果继续、修正、停止，或把控制权交还给人；它可以自动替人完成工作，但只能在规则和权限内行动。
 
 ## 按你的工作找入口
 
