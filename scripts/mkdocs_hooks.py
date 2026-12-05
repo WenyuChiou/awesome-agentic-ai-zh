@@ -175,7 +175,7 @@ def _dark_roadmap_url(src: str) -> str:
     """Keep the same relative site prefix and locale as the cover artwork."""
     return re.sub(
         r"resources/diagrams/banner(\.en|\.zh-Hans)?\.(?:png|svg)$",
-        r"resources/ui/roadmaps/roadmap-dark\1.svg",
+        r"resources/ui/roadmaps/roadmap-dark\1.png",
         src,
     )
 

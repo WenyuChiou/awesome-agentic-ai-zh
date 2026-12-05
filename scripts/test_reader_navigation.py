@@ -76,10 +76,10 @@ def test_book_summary_preserves_existing_reference_chapters() -> None:
 def test_cover_and_home_link_keep_their_locale_for_dark_mode() -> None:
     original = '<p><img src="../resources/diagrams/banner.en.svg" alt="Roadmap"></p>'
     cover = enhance_diagram_html(original, locale="en")
-    assert 'data-dark-src="../resources/ui/roadmaps/roadmap-dark.en.svg"' in cover
+    assert 'data-dark-src="../resources/ui/roadmaps/roadmap-dark.en.png"' in cover
     assert 'data-static-src="../resources/diagrams/banner.en.png"' in cover
     assert 'loading="eager"' in cover
 
     link = _theme_roadmap_link('<a href="../resources/diagrams/banner.zh-Hans.png">View</a>')
     assert 'data-aaz-light-href="resources/diagrams/banner.png"' in link
-    assert 'data-aaz-dark-href="resources/ui/roadmaps/roadmap-dark.svg"' in link
+    assert 'data-aaz-dark-href="resources/ui/roadmaps/roadmap-dark.png"' in link

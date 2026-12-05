@@ -40,12 +40,12 @@ function browser({ reduced = false, loading = false, instant = true, roadmap = f
     href: "resources/diagrams/banner.png",
     dataset: {
       aazLightHref: "resources/diagrams/banner.png",
-      aazDarkHref: "resources/ui/roadmaps/roadmap-dark.svg",
+      aazDarkHref: "resources/ui/roadmaps/roadmap-dark.png",
     },
     getAttribute(name) { return this[name]; },
     setAttribute(name, value) { this[name] = value; },
   };
-  if (roadmap) first.element.dataset.darkSrc = "../resources/ui/roadmaps/roadmap-dark.svg";
+  if (roadmap) first.element.dataset.darkSrc = "../resources/ui/roadmaps/roadmap-dark.png";
   const media = { matches: reduced, addEventListener: (event, callback) => mediaListeners.push(callback) };
   const document = {
     readyState: loading ? "loading" : "complete", banners: [first.element],

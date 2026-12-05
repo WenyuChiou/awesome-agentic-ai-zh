@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the three static, dark-theme roadmap SVGs."""
+"""Generate the three dark-theme roadmap PNGs with Playwright and Chrome."""
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -147,7 +147,19 @@ def render(locale: str) -> str:
     return "\n".join(out) + "\n"
 
 
-if __name__ == "__main__":
+def main():
+    from playwright.sync_api import sync_playwright
+
     DEST.mkdir(parents=True, exist_ok=True)
-    for language, suffix in SUFFIX.items():
-        (DEST / f"roadmap-dark{suffix}.svg").write_text(render(language), encoding="utf-8")
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(channel="chrome")
+        page = browser.new_page(viewport={"width": 1600, "height": 870})
+        for language, suffix in SUFFIX.items():
+            page.set_content(render(language))
+            page.add_style_tag(content="body { margin: 0; }")
+            page.locator("svg").screenshot(path=DEST / f"roadmap-dark{suffix}.png", omit_background=True)
+        browser.close()
+
+
+if __name__ == "__main__":
+    main()
