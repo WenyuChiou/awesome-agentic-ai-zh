@@ -91,30 +91,33 @@ Stage 8 is recommended after A3. You can start the Track A capstone after A3. St
 
 ## First: what is an AI Agent?
 
-### How AI can help improve a README
+### What are some common types of AI agents?
 
-A **README** is a file that introduces a project. Say you want clearer installation instructions. Here are three ways AI can help.
+Start with the work you want done. Here are four common uses, and one agent can do more than one.
 
-<div class="reader-route-table" role="region" tabindex="0" aria-label="Three ways to improve the same README" markdown="1">
+<div class="reader-route-table aaz-agent-types" role="region" tabindex="0" aria-label="What are some common types of AI agents?" markdown="1">
 
-| Approach | How does it help? |
+| Common type | What can it help you do? |
 | :--- | :--- |
-| **Chatbot** | You paste the text and get suggestions in the chat. You then edit the file yourself. |
-| **Fixed workflow** | It follows steps set in advance to check headings and links. One step can ask AI to rewrite the text. |
-| **AI Agent** | You give it permission to read the project files. After looking at them, it decides what to check and what to edit. Your rules tell it to pause for approval before publishing. |
+| **Personal Agent** | Compare calendars and find a time when everyone can meet. |
+| **Coding Agent** | Edit code and run tests to check the result. |
+| **Research Agent** | Find information, check the sources, and summarize the main points. |
+| **Business Workflow Agent** | Sort customer support requests and alert a person when something unusual comes up. |
 
 </div>
 
-**Ask who decides what happens next.** A person can set the steps in advance or let the agent choose a next step based on what happens, within the rules. A chat window can also be how you use an agent.
+### Ask a personal agent to find a meeting time
 
-### What else can an agent help with?
+1. You say “Find a time when everyone can meet” and give the agent permission to read the relevant calendars.
+2. If someone is busy on Tuesday afternoon, it looks for another time.
+3. It shows you the time it found and waits for your approval before sending the invitation.
 
-- **Daily life**　Plan your schedule and set reminders.
-- **Software development**　Edit code and run tests.
-- **Research**　Find information and check the sources.
-- **Work**　Organize and sort customer support requests.
+<details markdown="1">
+<summary>Optional · How do chatbots, fixed workflows, and agents differ?</summary>
 
-One agent can help with different kinds of work.
+A **chatbot** can suggest edits. A **fixed workflow** checks things in steps set in advance. An **AI Agent** can choose the next step based on what happens. A chat window can also be the way you use an agent.
+
+</details>
 
 ## Find a path that fits your work
 

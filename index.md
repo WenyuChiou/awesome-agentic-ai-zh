@@ -91,30 +91,33 @@ Stage 8 建議接在 A3 後，完成 A3 即可開始 Track A 的結業專題。S
 
 ## 先懂一件事：AI Agent 是什麼？
 
-### 例如，請 AI 幫你改一份 README
+### 常見的 AI Agent 有哪些？
 
-**README** 是介紹專案的文件。假設你想把上面的安裝說明寫得更清楚。看看三種做法有什麼差別。
+先看它主要能幫你做哪種工作。下面是四種常見用途，同一個 Agent 可以做不只一種。
 
-<div class="reader-route-table" role="region" tabindex="0" aria-label="用同一份 README 比較三種做法" markdown="1">
+<div class="reader-route-table aaz-agent-types" role="region" tabindex="0" aria-label="常見的 AI Agent 有哪些？" markdown="1">
 
-| 做法 | 它會怎麼幫你？ |
+| 常見類型 | 能幫你做什麼？ |
 | :--- | :--- |
-| **聊天機器人（Chatbot）** | 你貼上文字，它在對話中給建議。你再自己修改檔案。 |
-| **固定工作流程（Workflow）** | 它照事先排好的步驟檢查標題和連結，也可以請 AI 改寫文字。 |
-| **AI Agent** | 你允許它讀專案檔案。它看過檔案後，自己決定要查什麼、改哪裡。照你的規則，發布前先停下來等你確認。 |
+| **個人 Agent（Personal Agent）** | 比對行事曆，找出大家都能開會的時間。 |
+| **程式開發 Agent（Coding Agent）** | 修改程式碼，再跑測試檢查結果。 |
+| **研究 Agent（Research Agent）** | 查找資料、核對來源，再整理重點。 |
+| **業務流程 Agent（Business Workflow Agent）** | 替客服案件分類，遇到特殊情況就提醒人。 |
 
 </div>
 
-**先看誰決定下一步。** 人可以先排好流程，也可以在規則內讓 Agent 看結果再選下一步。聊天視窗也可以是操作 Agent 的地方。
+### 請個人 Agent 幫你找開會時間
 
-### 還能用在哪些地方？
+1. 你說「幫我找大家都能開會的時間」，並允許它讀取相關行事曆。
+2. 如果有人週二下午有約，它就去找其他時段。
+3. 找到後，它把時間給你看，等你同意才寄出會議邀請。
 
-- **日常**　安排個人行程與提醒。
-- **程式開發**　修改程式碼，再跑測試。
-- **研究**　查資料，再核對來源。
-- **工作**　整理客服問題，將它們分類。
+<details markdown="1">
+<summary>選讀 · 聊天機器人、固定流程和 Agent 有什麼差別？</summary>
 
-同一個 Agent 可以幫你做不同種類的工作。
+**聊天機器人（Chatbot）** 可以給你改檔建議。**固定工作流程（Workflow）** 照事先排好的步驟檢查。**AI Agent** 可以根據結果選下一步。聊天視窗也可以用來操作 Agent。
+
+</details>
 
 ## 依你的工作找入口
 

@@ -29,7 +29,14 @@
 
 An **AI Agent** is an AI helper that works toward your goal by choosing what to do next and taking action. It adjusts based on what happens and stays within the permissions you give it.
 
-Want to improve a README, the file that introduces a project? A **chatbot** suggests edits to the text you paste, and you edit the file yourself. A **fixed workflow** checks it in steps set in advance and can ask AI to rewrite it. An **AI Agent** can read project files with your permission, choose what to edit, and follow your rule to pause for approval before publishing.
+Start with the work you want done. Here are four common uses, and one agent can do more than one.
+
+| Common type | What can it help you do? |
+| :--- | :--- |
+| **Personal Agent** | Compare calendars and find a time when everyone can meet. |
+| **Coding Agent** | Edit code and run tests to check the result. |
+| **Research Agent** | Find information, check the sources, and summarize the main points. |
+| **Business Workflow Agent** | Sort customer support requests and alert a person when something unusual comes up. |
 
 You will learn three things in order.
 
