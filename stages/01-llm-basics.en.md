@@ -66,6 +66,27 @@ The next three methods are advanced electives; beginners only need to recognize 
 
 To compare Distillation (learning from another model) and Quantization (reducing numerical precision), open the [optional model training and adaptation guide](../resources/model-training-guide.en.md). Beginners do not need to train a model in this stage.
 
+### What are some common types of AI agents?
+
+One agent can fill more than one role.
+
+<div class="reader-route-table" role="region" tabindex="0" aria-label="Four common uses for AI agents" markdown="1">
+
+| Common type | What can it help you do? |
+| :--- | :--- |
+| **Personal Agent** | Compare calendars and find a time when everyone can meet. |
+| **Coding Agent** | Edit code and run tests to check the result. |
+| **Research Agent** | Find information, check the sources, and summarize the main points. |
+| **Business Workflow Agent** | Sort customer support requests and alert a person when something unusual comes up. |
+
+</div>
+
+**Example · Ask a personal agent to find a meeting time**
+
+1. You give it a goal and permission to read the relevant calendars.
+2. When someone is busy on Tuesday afternoon, it looks for another time.
+3. It shows you the time it found and waits for your approval before sending the invitation.
+
 ## Scene-Based Model Picker
 
 A **Typed Decision Model** returns a predefined choice, score, or probability. TypeSafe AI's **Jev** is one; it cannot chat, summarize, or write code.
@@ -86,9 +107,14 @@ A **Typed Decision Model** returns a predefined choice, score, or probability. T
 
 </div>
 
+<details markdown="1">
+<summary>More model choices and migration notes</summary>
+
 **Gemini 4 Carbon** and **Gemini 4 Neon** are available through the paid API. Try Neon for complex coding and Carbon for longer, harder tasks.
 
 **Haiku 5.5 (released 2026-10-07; checked 2026-10-08)** suits classification, summarization, and narrowly scoped subagents; evaluate Sonnet/Opus for complex coding agents. Its fixed API ID is `claude-haiku-5-5`, without a date suffix or separate alias. Exercises 1 and 3 use 5.5; the temperature exercise and cross-stage examples retain a Haiku 4.5 compatibility baseline. With adaptive thinking enabled by default, select text by block `type`, preserve thinking blocks, and recount tokens; an ID-only swap is insufficient. See the [announcement](https://www.anthropic.com/claude-haiku-5-5) and [Haiku 5.5 migration guide](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide).
+
+</details>
 
 ## 🚪 Entry Conditions
 

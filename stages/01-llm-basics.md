@@ -66,6 +66,27 @@ Temperature 是控制抽樣變化程度的參數。把模型想成每次都從�
 
 想比較模型教模型的 Distillation（蒸餾），或降低數值精度的 Quantization（量化），請打開[模型訓練與調整選修指南](../resources/model-training-guide.md)。初學本章不用自己訓練模型。
 
+### 常見的 AI Agent 有哪些？
+
+這四種用途可以重疊。
+
+<div class="reader-route-table" role="region" tabindex="0" aria-label="四種常見的 Agent 用途" markdown="1">
+
+| 常見類型 | 能幫你做什麼？ |
+| :--- | :--- |
+| **個人 Agent（Personal Agent）** | 比對行事曆，找出大家都能開會的時間。 |
+| **程式開發 Agent（Coding Agent）** | 修改程式碼，再跑測試檢查結果。 |
+| **研究 Agent（Research Agent）** | 查找資料、核對來源，再整理重點。 |
+| **業務流程 Agent（Business Workflow Agent）** | 替客服案件分類，遇到特殊情況就提醒人。 |
+
+</div>
+
+**例子｜請個人 Agent 幫你找開會時間**
+
+1. 你交代目標，並允許它讀取相關行事曆。
+2. 有人週二下午沒空，它就去找別的時段。
+3. 它把找到的時間給你看，等你確認才寄出邀請。
+
 ## 場景式模型選擇器
 
 **Typed Decision Model（型別化決策模型）** 只從預設答案中選擇、評分或回傳機率。TypeSafe AI 的 **Jev** 屬於這類，不能用來聊天、摘要或寫程式。
@@ -86,9 +107,14 @@ Temperature 是控制抽樣變化程度的參數。把模型想成每次都從�
 
 </div>
 
+<details markdown="1">
+<summary>更多型號比較與升級細節</summary>
+
 **Gemini 4 Carbon** 和 **Gemini 4 Neon** 可透過付費 API 使用。複雜程式先試 Neon，長時間難題再試 Carbon。
 
 **Haiku 5.5（2026-10-07 發布，2026-10-08 查核）** 適合分類、摘要與範圍明確的子代理；複雜程式 Agent 仍先評估 Sonnet／Opus。API ID 是固定的 `claude-haiku-5-5`，沒有日期尾碼或另一個 alias。練習 1、3 改用 5.5；temperature 練習與跨章範例保留 Haiku 4.5 相容基線。5.5 預設 adaptive thinking，須依區塊 `type` 取文字、保留 thinking 區塊並重新計算 token；不能只換 ID。參考 [發布公告](https://www.anthropic.com/claude-haiku-5-5) 與 [Haiku 5.5 遷移指南](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide)。
+
+</details>
 
 ## 🚪 進入條件
 
