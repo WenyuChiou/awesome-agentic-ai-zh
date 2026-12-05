@@ -9,3 +9,7 @@
 .content :is(h1, h2, h3) { font-weight: 750; }
 .content img { height: auto; max-width: 100%; }
 .content :is(th, td) { overflow-wrap: anywhere; }
+
+.content .book-roadmap-dark,
+:is(.coal, .navy, .ayu) .content .book-roadmap-light { display: none; }
+:is(.coal, .navy, .ayu) .content .book-roadmap-dark { display: block; }

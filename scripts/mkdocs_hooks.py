@@ -171,6 +171,29 @@ def _set_attribute(tag: str, name: str, value: str) -> str:
     return _add_attribute(tag, name, value)
 
 
+def _dark_roadmap_url(src: str) -> str:
+    """Keep the same relative site prefix and locale as the cover artwork."""
+    return re.sub(
+        r"resources/diagrams/banner(\.en|\.zh-Hans)?\.(?:png|svg)$",
+        r"resources/ui/roadmaps/roadmap-dark\1.svg",
+        src,
+    )
+
+
+def _theme_roadmap_link(content: str) -> str:
+    def replace(match: re.Match[str]) -> str:
+        href = match["href"]
+        if _dark_roadmap_url(href) == href:
+            return match[0]
+        # Each rendered locale homepage has locally staged artwork with the
+        # same basename. Link there instead of sending readers to GitHub.
+        light = "resources/diagrams/banner.png"
+        dark = _dark_roadmap_url(light)
+        return f'href="{light}" data-aaz-light-href="{light}" data-aaz-dark-href="{dark}"'
+
+    return re.sub(r'(?<=<a )href="(?P<href>[^"]+)"', replace, content)
+
+
 def _banner_html(image: str, src: str, locale: str, *, role_diagram: bool = False) -> str:
     """Ship one static image; the site script progressively enables motion."""
 
@@ -188,6 +211,10 @@ def _banner_html(image: str, src: str, locale: str, *, role_diagram: bool = Fals
             ("play-label", play), ("stop-label", stop), ("reduced-label", reduced),
         )
     )
+    if not role_diagram:
+        dark = _dark_roadmap_url(animated)
+        if dark != animated:
+            attributes += f' data-dark-src="{html_lib.escape(dark, quote=True)}"'
     hints = _ROLE_ROUTE_HINTS if role_diagram else _BANNER_ROUTE_HINTS
     hint = (
         '<p class="aaz-banner__route-hint">'
@@ -593,6 +620,8 @@ def on_page_content(html: str, *, page, config, files) -> str:
         html = _quick_guide(html, locale=locale, page_url=page.url)
     if src.endswith(".md"):
         stem, _ = _strip_locale_suffix(src)
+        if stem == "index":
+            html = _theme_roadmap_link(html)
         if stem == _STAGE_5:
             html = _stage_5_cover(html, locale=locale, page_url=page.url)
         icon = _PAGE_TITLE_ICONS.get(stem)

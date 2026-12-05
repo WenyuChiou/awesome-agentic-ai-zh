@@ -9,6 +9,7 @@
 - **想自己寫 Agent**　[從 Stage 3 開始](stages/03-tool-use-and-hello-agent.md)，沿左欄讀下去。
 - **想在日常工作用 AI**　[直接看日常使用者路線](branches/for-everyday-users.md)。
 
-![學習路線圖，共用基礎分到 CLI 與 Agent 路線](resources/diagrams/banner.png)
+<img class="book-roadmap-light" src="resources/diagrams/banner.png" alt="學習路線圖，共用基礎分到 CLI 與 Agent 路線" width="1672" height="941">
+<img class="book-roadmap-dark" src="resources/ui/roadmaps/roadmap-dark.svg" alt="學習路線圖，共用基礎分到 CLI 與 Agent 路線" width="1600" height="870" loading="lazy">
 
 [回線上課程](https://wenyuchiou.github.io/awesome-agentic-ai-zh/) · [简体中文](https://wenyuchiou.github.io/awesome-agentic-ai-zh/zh-Hans/) · [English](https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/)

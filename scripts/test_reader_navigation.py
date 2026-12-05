@@ -3,7 +3,7 @@ from __future__ import annotations
 import importlib.util
 from pathlib import Path
 
-from mkdocs_hooks import _quick_guide, enhance_diagram_html
+from mkdocs_hooks import _quick_guide, _theme_roadmap_link, enhance_diagram_html
 
 
 SPEC = importlib.util.spec_from_file_location(
@@ -72,3 +72,14 @@ def test_role_diagram_starts_closed() -> None:
 def test_book_summary_preserves_existing_reference_chapters() -> None:
     script = Path(__file__).with_name("build-mdbook.sh").read_text(encoding="utf-8")
     assert {"CONTRIBUTING.md", "resources/style-guide.md"} <= set(book_links.CHAPTER_LINK.findall(script))
+
+def test_cover_and_home_link_keep_their_locale_for_dark_mode() -> None:
+    original = '<p><img src="../resources/diagrams/banner.en.svg" alt="Roadmap"></p>'
+    cover = enhance_diagram_html(original, locale="en")
+    assert 'data-dark-src="../resources/ui/roadmaps/roadmap-dark.en.svg"' in cover
+    assert 'data-static-src="../resources/diagrams/banner.en.png"' in cover
+    assert 'loading="eager"' in cover
+
+    link = _theme_roadmap_link('<a href="../resources/diagrams/banner.zh-Hans.png">View</a>')
+    assert 'data-aaz-light-href="resources/diagrams/banner.png"' in link
+    assert 'data-aaz-dark-href="resources/ui/roadmaps/roadmap-dark.svg"' in link
