@@ -107,10 +107,12 @@ Temperature 是控制采样变化程度的参数。把模型想成每次都从�
 
 </div>
 
+**Gemini 4 Carbon** 和 **Gemini 4 Neon** 可通过付费 API 使用。
+
 <details markdown="1">
 <summary>更多型号比较与升级细节</summary>
 
-**Gemini 4 Carbon** 和 **Gemini 4 Neon** 可通过付费 API 使用。复杂编程先试 Neon，长时间难题再试 Carbon。
+复杂编程先试 Neon，长时间难题再试 Carbon。
 
 **Haiku 5.5（2026-10-07 发布，2026-10-08 核查）** 适合分类、摘要和范围明确的子代理；复杂编程 Agent 仍先评估 Sonnet／Opus。API ID 是固定的 `claude-haiku-5-5`，没有日期后缀或另一个 alias。练习 1、3 改用 5.5；temperature 练习和跨章示例保留 Haiku 4.5 兼容基线。5.5 默认 adaptive thinking，须按区块 `type` 取文本、保留 thinking 区块并重新计算 token；不能只换 ID。参考 [发布公告](https://www.anthropic.com/claude-haiku-5-5) 和 [Haiku 5.5 迁移指南](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide)。
 

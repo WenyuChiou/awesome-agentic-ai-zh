@@ -107,10 +107,12 @@ A **Typed Decision Model** returns a predefined choice, score, or probability. T
 
 </div>
 
+**Gemini 4 Carbon** and **Gemini 4 Neon** are available through the paid API.
+
 <details markdown="1">
 <summary>More model choices and migration notes</summary>
 
-**Gemini 4 Carbon** and **Gemini 4 Neon** are available through the paid API. Try Neon for complex coding and Carbon for longer, harder tasks.
+Try Neon for complex coding and Carbon for longer, harder tasks.
 
 **Haiku 5.5 (released 2026-10-07; checked 2026-10-08)** suits classification, summarization, and narrowly scoped subagents; evaluate Sonnet/Opus for complex coding agents. Its fixed API ID is `claude-haiku-5-5`, without a date suffix or separate alias. Exercises 1 and 3 use 5.5; the temperature exercise and cross-stage examples retain a Haiku 4.5 compatibility baseline. With adaptive thinking enabled by default, select text by block `type`, preserve thinking blocks, and recount tokens; an ID-only swap is insufficient. See the [announcement](https://www.anthropic.com/claude-haiku-5-5) and [Haiku 5.5 migration guide](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide).
 
