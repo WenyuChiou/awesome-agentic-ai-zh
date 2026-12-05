@@ -394,7 +394,8 @@ def test_model_reference_uses_closed_family_disclosures_and_two_columns(page: Pa
         icons = title.findall(".//img")
         assert [icon.get("src") for icon in icons] == [f"../resources/ui/brands/{expected_asset}"]
         icon = icons[0]
-        assert [icon.get(key) for key in ("width", "height", "align", "alt")] == ["18", "18", "middle", ""]
+        assert [icon.get(key) for key in ("width", "height", "alt")] == ["18", "18", ""]
+        assert "align" not in icon.attrib
         assert title.find("strong") is not None
         for source in title.findall(".//source"):
             assert (ROOT / "stages" / source.attrib["srcset"]).is_file()

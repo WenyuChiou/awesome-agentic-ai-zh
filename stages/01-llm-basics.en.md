@@ -536,7 +536,7 @@ These groups cover the versions described here. Large models may need a dedicate
 <h3 id="model-access-local">Local or self-hosted</h3>
 
 <details class="model-family" markdown="1">
-<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/gemma.svg" alt="" width="18" height="18" align="middle" /> Gemma</strong></summary>
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/gemma.svg" alt="" width="18" height="18" /> Gemma</strong></summary>
 
 <table data-model-family="Gemma" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -566,7 +566,7 @@ These groups cover the versions described here. Large models may need a dedicate
 </details>
 
 <details class="model-family" markdown="1">
-<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/llama.svg" alt="" width="18" height="18" align="middle" /> Llama</strong></summary>
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/llama.svg" alt="" width="18" height="18" /> Llama</strong></summary>
 
 <table data-model-family="Llama" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -597,7 +597,7 @@ These groups cover the versions described here. Large models may need a dedicate
 </details>
 
 <details class="model-family" markdown="1">
-<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/phi.svg" alt="" width="18" height="18" align="middle" /> Phi</strong></summary>
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/phi.svg" alt="" width="18" height="18" /> Phi</strong></summary>
 
 <table data-model-family="Phi" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -630,7 +630,7 @@ These groups cover the versions described here. Large models may need a dedicate
 <h3 id="model-access-cloud">Cloud API</h3>
 
 <details class="model-family" markdown="1">
-<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/claude.svg" alt="" width="18" height="18" align="middle" /> Claude</strong></summary>
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/claude.svg" alt="" width="18" height="18" /> Claude</strong></summary>
 
 <table data-model-family="Claude" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -664,7 +664,7 @@ These groups cover the versions described here. Large models may need a dedicate
 </details>
 
 <details class="model-family" markdown="1">
-<summary><strong class="aaz-model-family-title"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/openai.svg" alt="" width="18" height="18" align="middle" /></picture> GPT</strong></summary>
+<summary><strong class="aaz-model-family-title"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/openai.svg" alt="" width="18" height="18" /></picture> GPT</strong></summary>
 
 <table data-model-family="GPT" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -710,7 +710,7 @@ These groups cover the versions described here. Large models may need a dedicate
 <small>Hydrogen-only check: 2026-11-15 UTC; other Gemini entries retain their own check dates, not a full-table revalidation.</small>
 
 <details class="model-family" markdown="1">
-<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/gemini.svg" alt="" width="18" height="18" align="middle" /> Gemini</strong></summary>
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/gemini.svg" alt="" width="18" height="18" /> Gemini</strong></summary>
 
 <table data-model-family="Gemini" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -763,7 +763,7 @@ These groups cover the versions described here. Large models may need a dedicate
 </details>
 
 <details class="model-family" markdown="1">
-<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/grok.png" alt="" width="18" height="18" align="middle" /> Grok</strong></summary>
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/grok.png" alt="" width="18" height="18" /> Grok</strong></summary>
 
 <table data-model-family="Grok" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -793,7 +793,7 @@ These groups cover the versions described here. Large models may need a dedicate
 </details>
 
 <details class="model-family" markdown="1">
-<summary><strong class="aaz-model-family-title"><picture><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/jev-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/jev.svg" alt="" width="18" height="18" align="middle" /></picture> Jev (TypeSafe AI)</strong></summary>
+<summary><strong class="aaz-model-family-title"><picture><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/jev-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/jev.svg" alt="" width="18" height="18" /></picture> Jev (TypeSafe AI)</strong></summary>
 
 <table data-model-family="Jev (TypeSafe AI)" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -827,7 +827,7 @@ These groups cover the versions described here. Large models may need a dedicate
 <h3 id="model-access-both">Both options in one family</h3>
 
 <details class="model-family" markdown="1">
-<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/qwen.svg" alt="" width="18" height="18" align="middle" /> Qwen</strong></summary>
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/qwen.svg" alt="" width="18" height="18" /> Qwen</strong></summary>
 
 <p class="model-release-note"><code>qwen4-max-preview</code> retired on 2026-11-25. Its old ID routes to <code>qwen4-max</code> and is billed at the standard rate. <a href="https://help.aliyun.com/en/model-studio/newly-released-models">Alibaba Cloud Model Studio</a> · <small>2026-11-30 UTC · Checked against official documentation; no live API test.</small></p>
 
@@ -859,7 +859,7 @@ These groups cover the versions described here. Large models may need a dedicate
 </details>
 
 <details class="model-family" markdown="1">
-<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/deepseek.svg" alt="" width="18" height="18" align="middle" /> DeepSeek</strong></summary>
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/deepseek.svg" alt="" width="18" height="18" /> DeepSeek</strong></summary>
 
 <table data-model-family="DeepSeek" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -890,7 +890,7 @@ These groups cover the versions described here. Large models may need a dedicate
 </details>
 
 <details class="model-family" markdown="1">
-<summary><strong class="aaz-model-family-title"><picture><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/kimi-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/kimi.svg" alt="" width="18" height="18" align="middle" /></picture> Kimi</strong></summary>
+<summary><strong class="aaz-model-family-title"><picture><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/kimi-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/kimi.svg" alt="" width="18" height="18" /></picture> Kimi</strong></summary>
 
 <p class="model-release-note">Alibaba Cloud Model Studio also offers <code>kimi-k3.1-pro-prime</code> as a low-latency hosted option. It is not a direct Moonshot API model ID or a separate set of weights. <a href="https://help.aliyun.com/en/model-studio/newly-released-models">Alibaba Cloud Model Studio</a> · <small>2026-11-30 UTC</small></p>
 
@@ -927,7 +927,7 @@ These groups cover the versions described here. Large models may need a dedicate
 </details>
 
 <details class="model-family" markdown="1">
-<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/minimax.svg" alt="" width="18" height="18" align="middle" /> MiniMax</strong></summary>
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/minimax.svg" alt="" width="18" height="18" /> MiniMax</strong></summary>
 
 <table data-model-family="MiniMax" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -957,7 +957,7 @@ These groups cover the versions described here. Large models may need a dedicate
 </details>
 
 <details class="model-family" markdown="1">
-<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/muse.webp" alt="" width="18" height="18" align="middle" /> Muse</strong></summary>
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/muse.webp" alt="" width="18" height="18" /> Muse</strong></summary>
 
 <table data-model-family="Muse" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -989,7 +989,7 @@ These groups cover the versions described here. Large models may need a dedicate
 </details>
 
 <details class="model-family" markdown="1">
-<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/mistral.svg" alt="" width="18" height="18" align="middle" /> Mistral</strong></summary>
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/mistral.svg" alt="" width="18" height="18" /> Mistral</strong></summary>
 
 <p class="model-release-note"><small>Mistral model docs and availability checked on 2026-11-25 UTC.</small></p>
 
@@ -1025,7 +1025,7 @@ These groups cover the versions described here. Large models may need a dedicate
 </details>
 
 <details class="model-family" markdown="1">
-<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/hunyuan.svg" alt="" width="18" height="18" align="middle" /> Hunyuan</strong></summary>
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/hunyuan.svg" alt="" width="18" height="18" /> Hunyuan</strong></summary>
 
 <table data-model-family="Hunyuan" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -1055,7 +1055,7 @@ These groups cover the versions described here. Large models may need a dedicate
 </details>
 
 <details class="model-family" markdown="1">
-<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/glm.svg" alt="" width="18" height="18" align="middle" /> GLM</strong></summary>
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/glm.svg" alt="" width="18" height="18" /> GLM</strong></summary>
 
 <p class="model-release-note">Z.ai announced GLM-5.4 on 2026-11-23. It is available in Coding Plan, ZCode and Z.ai Chat. The public model API is pending a security assessment. Z.ai released no open weights at launch. The API details below apply to GLM-5.3. <a href="https://z.ai/blog/glm-5.4">Z.ai announcement</a> · <a href="https://docs.z.ai/guides/llm/glm-5.4">Developer docs</a> · <small>Checked 2026-11-25 UTC</small> <br>The Coding Plan model ID is <code>glm-5.4</code>; Claude Code uses <code>glm-5.4[1m]</code> for 1M context. This does not make the public model API available. <a href="https://zcode.z.ai/en/docs/qa">ZCode FAQ</a> · <small>2026-11-30 UTC · Checked against official documentation; no live API test.</small></p>
 
@@ -1087,7 +1087,7 @@ These groups cover the versions described here. Large models may need a dedicate
 </details>
 
 <details class="model-family" markdown="1">
-<summary><strong class="aaz-model-family-title"><picture><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/mimo-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/mimo.svg" alt="" width="18" height="18" align="middle" /></picture> MiMo</strong></summary>
+<summary><strong class="aaz-model-family-title"><picture><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/mimo-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/mimo.svg" alt="" width="18" height="18" /></picture> MiMo</strong></summary>
 
 <table data-model-family="MiMo" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -1119,7 +1119,7 @@ These groups cover the versions described here. Large models may need a dedicate
 <h3 id="model-access-archive">Historical reference</h3>
 
 <details class="model-family" markdown="1">
-<summary><strong class="aaz-model-family-title"><picture><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/yi-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/yi.svg" alt="" width="18" height="18" align="middle" /></picture> Yi</strong></summary>
+<summary><strong class="aaz-model-family-title"><picture><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/yi-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/yi.svg" alt="" width="18" height="18" /></picture> Yi</strong></summary>
 
 <table data-model-family="Yi" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>

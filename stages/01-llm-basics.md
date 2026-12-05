@@ -536,7 +536,7 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
 <h3 id="model-access-local">本機或自架</h3>
 
 <details class="model-family" markdown="1">
-<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/gemma.svg" alt="" width="18" height="18" align="middle" /> Gemma</strong></summary>
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/gemma.svg" alt="" width="18" height="18" /> Gemma</strong></summary>
 
 <table data-model-family="Gemma" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
@@ -566,7 +566,7 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
 </details>
 
 <details class="model-family" markdown="1">
-<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/llama.svg" alt="" width="18" height="18" align="middle" /> Llama</strong></summary>
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/llama.svg" alt="" width="18" height="18" /> Llama</strong></summary>
 
 <table data-model-family="Llama" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
@@ -597,7 +597,7 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
 </details>
 
 <details class="model-family" markdown="1">
-<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/phi.svg" alt="" width="18" height="18" align="middle" /> Phi</strong></summary>
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/phi.svg" alt="" width="18" height="18" /> Phi</strong></summary>
 
 <table data-model-family="Phi" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
@@ -630,7 +630,7 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
 <h3 id="model-access-cloud">雲端 API</h3>
 
 <details class="model-family" markdown="1">
-<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/claude.svg" alt="" width="18" height="18" align="middle" /> Claude</strong></summary>
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/claude.svg" alt="" width="18" height="18" /> Claude</strong></summary>
 
 <table data-model-family="Claude" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
@@ -664,7 +664,7 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
 </details>
 
 <details class="model-family" markdown="1">
-<summary><strong class="aaz-model-family-title"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/openai.svg" alt="" width="18" height="18" align="middle" /></picture> GPT</strong></summary>
+<summary><strong class="aaz-model-family-title"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/openai.svg" alt="" width="18" height="18" /></picture> GPT</strong></summary>
 
 <table data-model-family="GPT" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
@@ -710,7 +710,7 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
 <small>Hydrogen 單項查核：2026-11-15 UTC；其他 Gemini 項目保留各自查核日期，不表示全表重新驗證。</small>
 
 <details class="model-family" markdown="1">
-<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/gemini.svg" alt="" width="18" height="18" align="middle" /> Gemini</strong></summary>
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/gemini.svg" alt="" width="18" height="18" /> Gemini</strong></summary>
 
 <table data-model-family="Gemini" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
@@ -763,7 +763,7 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
 </details>
 
 <details class="model-family" markdown="1">
-<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/grok.png" alt="" width="18" height="18" align="middle" /> Grok</strong></summary>
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/grok.png" alt="" width="18" height="18" /> Grok</strong></summary>
 
 <table data-model-family="Grok" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
@@ -793,7 +793,7 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
 </details>
 
 <details class="model-family" markdown="1">
-<summary><strong class="aaz-model-family-title"><picture><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/jev-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/jev.svg" alt="" width="18" height="18" align="middle" /></picture> Jev（TypeSafe AI）</strong></summary>
+<summary><strong class="aaz-model-family-title"><picture><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/jev-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/jev.svg" alt="" width="18" height="18" /></picture> Jev（TypeSafe AI）</strong></summary>
 
 <table data-model-family="Jev（TypeSafe AI）" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
@@ -827,7 +827,7 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
 <h3 id="model-access-both">同一家族兩種都有</h3>
 
 <details class="model-family" markdown="1">
-<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/qwen.svg" alt="" width="18" height="18" align="middle" /> Qwen</strong></summary>
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/qwen.svg" alt="" width="18" height="18" /> Qwen</strong></summary>
 
 <p class="model-release-note"><code>qwen4-max-preview</code> 已於 2026-11-25 退役。舊 ID 轉到 <code>qwen4-max</code>。按正式價格計費。 <a href="https://help.aliyun.com/en/model-studio/newly-released-models">Alibaba Cloud Model Studio</a> · <small>2026-11-30 UTC · 已核對官方文件，未實測 API。</small></p>
 
@@ -859,7 +859,7 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
 </details>
 
 <details class="model-family" markdown="1">
-<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/deepseek.svg" alt="" width="18" height="18" align="middle" /> DeepSeek</strong></summary>
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/deepseek.svg" alt="" width="18" height="18" /> DeepSeek</strong></summary>
 
 <table data-model-family="DeepSeek" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
@@ -890,7 +890,7 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
 </details>
 
 <details class="model-family" markdown="1">
-<summary><strong class="aaz-model-family-title"><picture><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/kimi-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/kimi.svg" alt="" width="18" height="18" align="middle" /></picture> Kimi</strong></summary>
+<summary><strong class="aaz-model-family-title"><picture><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/kimi-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/kimi.svg" alt="" width="18" height="18" /></picture> Kimi</strong></summary>
 
 <p class="model-release-note">阿里雲 Model Studio 另提供低延遲託管選項 <code>kimi-k3.1-pro-prime</code>，不是 Moonshot 直連的 API 型號，也不是另一套權重。 <a href="https://help.aliyun.com/en/model-studio/newly-released-models">Alibaba Cloud Model Studio</a> · <small>2026-11-30 UTC</small></p>
 
@@ -927,7 +927,7 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
 </details>
 
 <details class="model-family" markdown="1">
-<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/minimax.svg" alt="" width="18" height="18" align="middle" /> MiniMax</strong></summary>
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/minimax.svg" alt="" width="18" height="18" /> MiniMax</strong></summary>
 
 <table data-model-family="MiniMax" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
@@ -957,7 +957,7 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
 </details>
 
 <details class="model-family" markdown="1">
-<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/muse.webp" alt="" width="18" height="18" align="middle" /> Muse</strong></summary>
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/muse.webp" alt="" width="18" height="18" /> Muse</strong></summary>
 
 <table data-model-family="Muse" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
@@ -989,7 +989,7 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
 </details>
 
 <details class="model-family" markdown="1">
-<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/mistral.svg" alt="" width="18" height="18" align="middle" /> Mistral</strong></summary>
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/mistral.svg" alt="" width="18" height="18" /> Mistral</strong></summary>
 
 <p class="model-release-note"><small>Mistral 模型文件與狀態查核：2026-11-25 UTC。</small></p>
 
@@ -1025,7 +1025,7 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
 </details>
 
 <details class="model-family" markdown="1">
-<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/hunyuan.svg" alt="" width="18" height="18" align="middle" /> Hunyuan</strong></summary>
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/hunyuan.svg" alt="" width="18" height="18" /> Hunyuan</strong></summary>
 
 <table data-model-family="Hunyuan" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
@@ -1055,7 +1055,7 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
 </details>
 
 <details class="model-family" markdown="1">
-<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/glm.svg" alt="" width="18" height="18" align="middle" /> GLM</strong></summary>
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/glm.svg" alt="" width="18" height="18" /> GLM</strong></summary>
 
 <p class="model-release-note">Z.ai 於 2026-11-23 公布 GLM-5.4。Coding Plan、ZCode 和 Z.ai Chat 已提供。公開模型 API 仍待安全評估，發布時未釋出開放權重。下表為 GLM-5.3 的 API 規格。 <a href="https://z.ai/blog/glm-5.4">Z.ai 公告</a> · <a href="https://docs.z.ai/guides/llm/glm-5.4">開發者文件</a> · <small>2026-11-25 UTC 查核</small> <br>Coding Plan 型號是 <code>glm-5.4</code>。Claude Code 的 1M 用法是 <code>glm-5.4[1m]</code>。這不代表公開模型 API 已開放。 <a href="https://zcode.z.ai/en/docs/qa">ZCode FAQ</a> · <small>2026-11-30 UTC · 已核對官方文件，未實測 API。</small></p>
 
@@ -1087,7 +1087,7 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
 </details>
 
 <details class="model-family" markdown="1">
-<summary><strong class="aaz-model-family-title"><picture><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/mimo-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/mimo.svg" alt="" width="18" height="18" align="middle" /></picture> MiMo</strong></summary>
+<summary><strong class="aaz-model-family-title"><picture><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/mimo-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/mimo.svg" alt="" width="18" height="18" /></picture> MiMo</strong></summary>
 
 <table data-model-family="MiMo" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
@@ -1119,7 +1119,7 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
 <h3 id="model-access-archive">歷史資料</h3>
 
 <details class="model-family" markdown="1">
-<summary><strong class="aaz-model-family-title"><picture><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/yi-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/yi.svg" alt="" width="18" height="18" align="middle" /></picture> Yi</strong></summary>
+<summary><strong class="aaz-model-family-title"><picture><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/yi-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/yi.svg" alt="" width="18" height="18" /></picture> Yi</strong></summary>
 
 <table data-model-family="Yi" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
