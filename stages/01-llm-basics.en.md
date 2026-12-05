@@ -68,21 +68,25 @@ To compare Distillation (learning from another model) and Quantization (reducing
 
 ## Scene-Based Model Picker
 
+### First, see where the model runs
+
+When you send a question, first check which computer does the work.
+
+<div class="reader-model-picker" markdown="1">
+
+| How you use it | Examples to start with |
+| :--- | :--- |
+| **Local or self-hosted** | **Gemma 4 E4B** runs locally in this lesson. Llama and Phi also offer downloadable models. |
+| **Cloud API** | Send your question to the provider's server. Examples include **Claude**, **GPT-6.2 Sol**, and **Gemini 4 Hydrogen**. Try Astra for harder tasks. |
+| **Both options in one family** | **Qwen** offers Qwen4-Max in the cloud and downloadable Qwen3-4B weights. **DeepSeek** offers a cloud API and self-hostable V4.1 Flash 1017 weights. |
+
+Download the **open weights**, the files a model uses to work out an answer, and run them on your own computer or server. Check the license and hardware requirements for that version.
+
+For long documents, you can also try **Kimi K3.1 Pro**. To connect an app to a cloud model, you can use the provider's **SDK (Software Development Kit)**.
+
 A **Typed Decision Model** returns a predefined choice, score, or probability. TypeSafe AI's **Jev** is one; it cannot chat, summarize, or write code.
 
 **Deciding is not authorization**: code must check permissions; ask a person before sending mail, paying, or deleting files.
-
-<div class="reader-model-picker" align="center" markdown="1">
-
-| Your situation | Model and reason |
-| :--- | :--- |
-| Learning the API and iterating at zero cost | **Ollama + `gemma4:e4b`**<br>Runs locally, so each API call costs $0 and the example can be repeated freely. |
-| Compare cloud quality when data may be sent out | **Claude Haiku 5.5 / Sonnet 5.5**<br>The Anthropic SDK (Software Development Kit, a toolkit of developer tools and libraries) path is simple; pricing is based on input and output tokens. |
-| OpenAI Agent API | **GPT-6.2 Sol**<br>Start with Sol for coding and tool use. Try Astra for harder tasks. |
-| Long documents, images, or video | **Gemini 4 Hydrogen or Kimi K3.1 Pro**<br>Check input formats and limits, then test on your own material. |
-| Chinese text with usage control | **DeepSeek V4.1 Flash or GLM-5.3**<br>Compare official prices, output limits, and availability; do not choose by name alone. |
-| Classify, score, or route fixed choices in code | **Jev 1.13 (service in early access)**<br>Returns probabilities for Choice, Score, or Noul questions; send low-confidence or high-risk actions to a person or another model. |
-| Privacy, offline use, or self-hosting | **Llama 4, Qwen 3.8, Gemma 4, and other open weights**<br>Estimate hardware and license requirements, then measure real speed with Ollama or another runtime. |
 
 </div>
 
@@ -527,8 +531,106 @@ Open the family you need, then check its models, pricing, and limits.
 
 Verified 2026-11-09: Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation update, not a live API evaluation. Existing exercise defaults are unchanged. Before migrating, check thinking-block compatibility, prefix validation, computer-use tools, and advisor model pairing.
 
+These groups cover the versions described here. Large models may need a dedicated server.
+
+<h3 id="model-access-local">Local or self-hosted</h3>
+
 <details class="model-family" markdown="1">
-<summary><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt="" width="24" height="24" /> Claude</summary>
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/gemma.svg" alt="" width="18" height="18" align="middle" /> Gemma</strong></summary>
+
+<table data-model-family="Gemma" align="center">
+  <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
+  <tbody data-field="models">
+    <tr><th scope="row">Models</th><td>Gemma 4: E2B, E4B, 12B, 26B A4B, 31B</td></tr>
+  </tbody>
+  <tbody data-field="status">
+    <tr><th scope="row">Status</th><td>Open weights</td></tr>
+  </tbody>
+  <tbody data-field="context">
+    <tr><th scope="row">Context</th><td>128K for small models; 256K for medium models</td></tr>
+  </tbody>
+  <tbody data-field="pricing">
+    <tr><th scope="row">Price or license</th><td>Gemma 4 Terms/license; not Apache 2.0</td></tr>
+  </tbody>
+  <tbody data-field="use">
+    <tr><th scope="row">Good for</th><td>Edge, local use, constrained-hardware experiments</td></tr>
+  </tbody>
+  <tbody data-field="limits">
+    <tr><th scope="row">Limits</th><td>Read the license terms; hardware needs vary by model</td></tr>
+  </tbody>
+  <tbody data-field="sources">
+    <tr><th scope="row">Official source</th><td><a href="https://ai.google.dev/gemma/docs/core">Gemma core docs</a> · <a href="https://ai.google.dev/gemma/terms">Gemma Terms</a></td></tr>
+  </tbody>
+</table>
+
+</details>
+
+<details class="model-family" markdown="1">
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/llama.svg" alt="" width="18" height="18" align="middle" /> Llama</strong></summary>
+
+<table data-model-family="Llama" align="center">
+  <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
+  <tbody data-field="models">
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Models</th><td>Llama 4 Scout / Maverick</td></tr>
+    <tr><td>Llama 3.3 70B (more practical older baseline)</td></tr>
+  </tbody>
+  <tbody data-field="status">
+    <tr><th scope="row">Status</th><td>Open weights</td></tr>
+  </tbody>
+  <tbody data-field="context">
+    <tr><th scope="row">Context</th><td>Scout 10M</td></tr>
+  </tbody>
+  <tbody data-field="pricing">
+    <tr><th scope="row">Price or license</th><td>Llama Community License</td></tr>
+  </tbody>
+  <tbody data-field="use">
+    <tr><th scope="row">Good for</th><td>Self-hosting, fine-tuning, ecosystem integration</td></tr>
+  </tbody>
+  <tbody data-field="limits">
+    <tr><th scope="row">Limits</th><td>Scout needs H100-class hardware; license is not Apache/MIT</td></tr>
+  </tbody>
+  <tbody data-field="sources">
+    <tr><th scope="row">Official source</th><td><a href="https://dev.meta.ai/llama">Meta Llama docs</a></td></tr>
+  </tbody>
+</table>
+
+</details>
+
+<details class="model-family" markdown="1">
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/phi.svg" alt="" width="18" height="18" align="middle" /> Phi</strong></summary>
+
+<table data-model-family="Phi" align="center">
+  <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
+  <tbody data-field="models">
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Models</th><td>Phi-4 14B</td></tr>
+    <tr><td>Phi-4 mini / multimodal</td></tr>
+  </tbody>
+  <tbody data-field="status">
+    <tr><th scope="row">Status</th><td>Open weights</td></tr>
+  </tbody>
+  <tbody data-field="context">
+    <tr><th scope="row">Context</th><td>Phi-4 multimodal 128K</td></tr>
+  </tbody>
+  <tbody data-field="pricing">
+    <tr><th scope="row">Price or license</th><td>Phi-4 multimodal MIT; check each model's license</td></tr>
+  </tbody>
+  <tbody data-field="use">
+    <tr><th scope="row">Good for</th><td>Small-model reasoning, multimodal work, edge use</td></tr>
+  </tbody>
+  <tbody data-field="limits">
+    <tr><th scope="row">Limits</th><td>Do not assume fixed RAM; quantization changes hardware needs</td></tr>
+  </tbody>
+  <tbody data-field="sources">
+    <tr><th scope="row">Official source</th><td><a href="https://azure.microsoft.com/en-us/products/phi">Microsoft Phi</a> · <a href="https://huggingface.co/microsoft/Phi-4-multimodal-instruct">Phi-4 multimodal</a></td></tr>
+  </tbody>
+</table>
+
+</details>
+
+<h3 id="model-access-cloud">Cloud API</h3>
+
+<details class="model-family" markdown="1">
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/claude.svg" alt="" width="18" height="18" align="middle" /> Claude</strong></summary>
 
 <table data-model-family="Claude" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -562,7 +664,7 @@ Verified 2026-11-09: Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This 
 </details>
 
 <details class="model-family" markdown="1">
-<summary><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt="" width="24" height="24" /></picture> GPT</summary>
+<summary><strong class="aaz-model-family-title"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/openai.svg" alt="" width="18" height="18" align="middle" /></picture> GPT</strong></summary>
 
 <table data-model-family="GPT" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -605,42 +707,10 @@ Verified 2026-11-09: Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This 
 
 </details>
 
-<details class="model-family" markdown="1">
-<summary>Jev (TypeSafe AI)</summary>
-
-<table data-model-family="Jev (TypeSafe AI)" align="center">
-  <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
-  <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Models</th><td>TypeSafe direct: stable Jev 1.13 (<code>jev-1.13.0</code> / <code>jev-latest</code>)</td></tr>
-    <tr><td>Preview Jev 1.14 (<code>jev-1.14.0</code> / <code>jev-preview</code>)</td></tr>
-    <tr><td>Cloudflare route: <code>typesafe/jev</code></td></tr>
-  </tbody>
-  <tbody data-field="status">
-    <tr><th scope="row">Status</th><td>1.13: official model; 1.14: Preview. Service remains in early access</td></tr>
-  </tbody>
-  <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>TypeSafe direct: 64K per request, 32K for <code>state</code> plus the longest question. Cloudflare route: 32K</td></tr>
-  </tbody>
-  <tbody data-field="pricing">
-    <tr><th scope="row">Price or license</th><td>TypeSafe direct: US$0.042 per million input tokens, output is unmetered. Cloudflare route: see the Cloudflare dashboard</td></tr>
-  </tbody>
-  <tbody data-field="use">
-    <tr><th scope="row">Good for</th><td>Fixed-choice classification, routing, rubric scoring, and guardrail judgments</td></tr>
-  </tbody>
-  <tbody data-field="limits">
-    <tr><th scope="row">Limits</th><td>Does not generate free-form text; probability is not correctness. Your code and Eval set thresholds, permissions, and fallbacks. 262K long context and images require separate opt-in; experimental, not defaults</td></tr>
-  </tbody>
-  <tbody data-field="sources">
-    <tr><th scope="row">Official source</th><td><a href="https://docs.typesafe.ai/models">TypeSafe model specs</a> · <a href="https://docs.typesafe.ai/introduction">Jev introduction</a> · <a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev">Early-access announcement</a> · <a href="https://developers.cloudflare.com/ai/models/typesafe/jev/">Cloudflare route</a> · <a href="https://docs.typesafe.ai/images">Image limits</a></td></tr>
-  </tbody>
-</table>
-
-</details>
-
 <small>Hydrogen-only check: 2026-11-15 UTC; other Gemini entries retain their own check dates, not a full-table revalidation.</small>
 
 <details class="model-family" markdown="1">
-<summary>Gemini</summary>
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/gemini.svg" alt="" width="18" height="18" align="middle" /> Gemini</strong></summary>
 
 <table data-model-family="Gemini" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -693,7 +763,103 @@ Verified 2026-11-09: Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This 
 </details>
 
 <details class="model-family" markdown="1">
-<summary><img class="aaz-brand-icon" src="../resources/ui/brands/deepseek.svg" alt="" width="24" height="24" /> DeepSeek</summary>
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/grok.png" alt="" width="18" height="18" align="middle" /> Grok</strong></summary>
+
+<table data-model-family="Grok" align="center">
+  <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
+  <tbody data-field="models">
+    <tr><th scope="row">Models</th><td>Grok 4.7 (<code>grok-4.7</code>)</td></tr>
+  </tbody>
+  <tbody data-field="status">
+    <tr><th scope="row">Status</th><td>Generally available</td></tr>
+  </tbody>
+  <tbody data-field="context">
+    <tr><th scope="row">Context</th><td>500K</td></tr>
+  </tbody>
+  <tbody data-field="pricing">
+    <tr><th scope="row">Price or license</th><td>xAI API: US$2/$0.50/$6 per million input/cache-hit/output tokens; when the prompt reaches 200K, the entire request uses US$4/$1/$12</td></tr>
+  </tbody>
+  <tbody data-field="use">
+    <tr><th scope="row">Good for</th><td>Coding, tool calls, and multi-step agents</td></tr>
+  </tbody>
+  <tbody data-field="limits">
+    <tr><th scope="row">Limits</th><td>US regional endpoints add 10%; server-side tool calls may cost extra</td></tr>
+  </tbody>
+  <tbody data-field="sources">
+    <tr><th scope="row">Official source</th><td><a href="https://docs.x.ai/developers/models/grok-4.7">Grok 4.7 specs</a> · <a href="https://docs.x.ai/developers/pricing">xAI pricing</a></td></tr>
+  </tbody>
+</table>
+
+</details>
+
+<details class="model-family" markdown="1">
+<summary><strong class="aaz-model-family-title"><picture><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/jev-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/jev.svg" alt="" width="18" height="18" align="middle" /></picture> Jev (TypeSafe AI)</strong></summary>
+
+<table data-model-family="Jev (TypeSafe AI)" align="center">
+  <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
+  <tbody data-field="models">
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Models</th><td>TypeSafe direct: stable Jev 1.13 (<code>jev-1.13.0</code> / <code>jev-latest</code>)</td></tr>
+    <tr><td>Preview Jev 1.14 (<code>jev-1.14.0</code> / <code>jev-preview</code>)</td></tr>
+    <tr><td>Cloudflare route: <code>typesafe/jev</code></td></tr>
+  </tbody>
+  <tbody data-field="status">
+    <tr><th scope="row">Status</th><td>1.13: official model; 1.14: Preview. Service remains in early access</td></tr>
+  </tbody>
+  <tbody data-field="context">
+    <tr><th scope="row">Context</th><td>TypeSafe direct: 64K per request, 32K for <code>state</code> plus the longest question. Cloudflare route: 32K</td></tr>
+  </tbody>
+  <tbody data-field="pricing">
+    <tr><th scope="row">Price or license</th><td>TypeSafe direct: US$0.042 per million input tokens, output is unmetered. Cloudflare route: see the Cloudflare dashboard</td></tr>
+  </tbody>
+  <tbody data-field="use">
+    <tr><th scope="row">Good for</th><td>Fixed-choice classification, routing, rubric scoring, and guardrail judgments</td></tr>
+  </tbody>
+  <tbody data-field="limits">
+    <tr><th scope="row">Limits</th><td>Does not generate free-form text; probability is not correctness. Your code and Eval set thresholds, permissions, and fallbacks. 262K long context and images require separate opt-in; experimental, not defaults</td></tr>
+  </tbody>
+  <tbody data-field="sources">
+    <tr><th scope="row">Official source</th><td><a href="https://docs.typesafe.ai/models">TypeSafe model specs</a> · <a href="https://docs.typesafe.ai/introduction">Jev introduction</a> · <a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev">Early-access announcement</a> · <a href="https://developers.cloudflare.com/ai/models/typesafe/jev/">Cloudflare route</a> · <a href="https://docs.typesafe.ai/images">Image limits</a></td></tr>
+  </tbody>
+</table>
+
+</details>
+
+<h3 id="model-access-both">Both options in one family</h3>
+
+<details class="model-family" markdown="1">
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/qwen.svg" alt="" width="18" height="18" align="middle" /> Qwen</strong></summary>
+
+<p class="model-release-note"><code>qwen4-max-preview</code> retired on 2026-11-25. Its old ID routes to <code>qwen4-max</code> and is billed at the standard rate. <a href="https://help.aliyun.com/en/model-studio/newly-released-models">Alibaba Cloud Model Studio</a> · <small>2026-11-30 UTC · Checked against official documentation; no live API test.</small></p>
+
+<table data-model-family="Qwen" align="center">
+  <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
+  <tbody data-field="models">
+    <tr><th scope="row">Models</th><td>Qwen4-Max (<code>qwen4-max</code>)</td></tr>
+  </tbody>
+  <tbody data-field="status">
+    <tr><th scope="row">Status</th><td>Generally available as a hosted API on Alibaba Cloud Model Studio</td></tr>
+  </tbody>
+  <tbody data-field="context">
+    <tr><th scope="row">Context</th><td>1M tokens</td></tr>
+  </tbody>
+  <tbody data-field="pricing">
+    <tr><th scope="row">Price or license</th><td>API pricing varies by region and deployment scope. For example, in the US (Virginia) region with Virginia deployment scope, standard calls cost USD 1.50 for input and USD 4.50 for output per million tokens.</td></tr>
+  </tbody>
+  <tbody data-field="use">
+    <tr><th scope="row">Good for</th><td>Accepts text, images or video and returns text. Try it for workflows that need tool calls or structured outputs.</td></tr>
+  </tbody>
+  <tbody data-field="limits">
+    <tr><th scope="row">Limits</th><td>This entry covers the hosted API, not open weights or a replacement for the local exercise models. For self-hosting, check a separate open-weight model’s license and hardware needs. For hosted use, check region, endpoint and price.</td></tr>
+  </tbody>
+  <tbody data-field="sources">
+    <tr><th scope="row">Official source</th><td><a href="https://www.alibabacloud.com/help/en/model-studio/qwen4-max">Qwen4-Max · Alibaba Cloud Model Studio</a> · <a href="https://huggingface.co/Qwen/Qwen3-4B">Official Qwen3-4B model card</a></td></tr>
+  </tbody>
+</table>
+
+</details>
+
+<details class="model-family" markdown="1">
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/deepseek.svg" alt="" width="18" height="18" align="middle" /> DeepSeek</strong></summary>
 
 <table data-model-family="DeepSeek" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -724,7 +890,7 @@ Verified 2026-11-09: Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This 
 </details>
 
 <details class="model-family" markdown="1">
-<summary>Kimi</summary>
+<summary><strong class="aaz-model-family-title"><picture><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/kimi-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/kimi.svg" alt="" width="18" height="18" align="middle" /></picture> Kimi</strong></summary>
 
 <p class="model-release-note">Alibaba Cloud Model Studio also offers <code>kimi-k3.1-pro-prime</code> as a low-latency hosted option. It is not a direct Moonshot API model ID or a separate set of weights. <a href="https://help.aliyun.com/en/model-studio/newly-released-models">Alibaba Cloud Model Studio</a> · <small>2026-11-30 UTC</small></p>
 
@@ -761,37 +927,7 @@ Verified 2026-11-09: Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This 
 </details>
 
 <details class="model-family" markdown="1">
-<summary>Hunyuan</summary>
-
-<table data-model-family="Hunyuan" align="center">
-  <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
-  <tbody data-field="models">
-    <tr><th scope="row">Models</th><td><code>Hy3</code> (TokenHub)</td></tr>
-  </tbody>
-  <tbody data-field="status">
-    <tr><th scope="row">Status</th><td>Generally available</td></tr>
-  </tbody>
-  <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>256K</td></tr>
-  </tbody>
-  <tbody data-field="pricing">
-    <tr><th scope="row">Price or license</th><td>API: CNY 0.25/1/4 per million tokens for cache hit/input/output</td></tr>
-  </tbody>
-  <tbody data-field="use">
-    <tr><th scope="row">Good for</th><td>Chinese reasoning and Tencent Cloud integration</td></tr>
-  </tbody>
-  <tbody data-field="limits">
-    <tr><th scope="row">Limits</th><td><code>hy3-preview</code> shut down on 2026-08-31; Hy4 remains Preview</td></tr>
-  </tbody>
-  <tbody data-field="sources">
-    <tr><th scope="row">Official source</th><td><a href="https://cloud.tencent.com/document/product/1823/130051">TokenHub model list</a> · <a href="https://cloud.tencent.com/document/product/1823/130055">TokenHub pricing</a> · <a href="https://cloud.tencent.com/announce/detail/2391">Hy3 migration notice</a></td></tr>
-  </tbody>
-</table>
-
-</details>
-
-<details class="model-family" markdown="1">
-<summary>MiniMax</summary>
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/minimax.svg" alt="" width="18" height="18" align="middle" /> MiniMax</strong></summary>
 
 <table data-model-family="MiniMax" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -821,132 +957,7 @@ Verified 2026-11-09: Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This 
 </details>
 
 <details class="model-family" markdown="1">
-<summary>Qwen</summary>
-
-<p class="model-release-note"><code>qwen4-max-preview</code> retired on 2026-11-25. Its old ID routes to <code>qwen4-max</code> and is billed at the standard rate. <a href="https://help.aliyun.com/en/model-studio/newly-released-models">Alibaba Cloud Model Studio</a> · <small>2026-11-30 UTC · Checked against official documentation; no live API test.</small></p>
-
-<table data-model-family="Qwen" align="center">
-  <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
-  <tbody data-field="models">
-    <tr><th scope="row">Models</th><td>Qwen4-Max (<code>qwen4-max</code>)</td></tr>
-  </tbody>
-  <tbody data-field="status">
-    <tr><th scope="row">Status</th><td>Generally available as a hosted API on Alibaba Cloud Model Studio</td></tr>
-  </tbody>
-  <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>1M tokens</td></tr>
-  </tbody>
-  <tbody data-field="pricing">
-    <tr><th scope="row">Price or license</th><td>API pricing varies by region and deployment scope. For example, in the US (Virginia) region with Virginia deployment scope, standard calls cost USD 1.50 for input and USD 4.50 for output per million tokens.</td></tr>
-  </tbody>
-  <tbody data-field="use">
-    <tr><th scope="row">Good for</th><td>Accepts text, images or video and returns text. Try it for workflows that need tool calls or structured outputs.</td></tr>
-  </tbody>
-  <tbody data-field="limits">
-    <tr><th scope="row">Limits</th><td>This entry covers the hosted API, not open weights or a replacement for the local exercise models. For self-hosting, check a separate open-weight model’s license and hardware needs. For hosted use, check region, endpoint and price.</td></tr>
-  </tbody>
-  <tbody data-field="sources">
-    <tr><th scope="row">Official source</th><td><a href="https://www.alibabacloud.com/help/en/model-studio/qwen4-max">Qwen4-Max · Alibaba Cloud Model Studio</a></td></tr>
-  </tbody>
-</table>
-
-</details>
-
-<details class="model-family" markdown="1">
-<summary>GLM</summary>
-
-<p class="model-release-note">Z.ai announced GLM-5.4 on 2026-11-23. It is available in Coding Plan, ZCode and Z.ai Chat. The public model API is pending a security assessment. Z.ai released no open weights at launch. The API details below apply to GLM-5.3. <a href="https://z.ai/blog/glm-5.4">Z.ai announcement</a> · <a href="https://docs.z.ai/guides/llm/glm-5.4">Developer docs</a> · <small>Checked 2026-11-25 UTC</small> <br>The Coding Plan model ID is <code>glm-5.4</code>; Claude Code uses <code>glm-5.4[1m]</code> for 1M context. This does not make the public model API available. <a href="https://zcode.z.ai/en/docs/qa">ZCode FAQ</a> · <small>2026-11-30 UTC · Checked against official documentation; no live API test.</small></p>
-
-<table data-model-family="GLM" align="center">
-  <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
-  <tbody data-field="models">
-    <tr><th scope="row">Models</th><td>GLM-5.3</td></tr>
-  </tbody>
-  <tbody data-field="status">
-    <tr><th scope="row">Status</th><td>Generally available</td></tr>
-  </tbody>
-  <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>1M (128K output)</td></tr>
-  </tbody>
-  <tbody data-field="pricing">
-    <tr><th scope="row">Price or license</th><td>API: US$1.40/$0.26/$4.40 per million tokens for input/cache hit/output</td></tr>
-  </tbody>
-  <tbody data-field="use">
-    <tr><th scope="row">Good for</th><td>Chinese agents, tool use, reasoning</td></tr>
-  </tbody>
-  <tbody data-field="limits">
-    <tr><th scope="row">Limits</th><td>Text-only; reasoning is always enabled</td></tr>
-  </tbody>
-  <tbody data-field="sources">
-    <tr><th scope="row">Official source</th><td><a href="https://docs.z.ai/guides/llm/glm-5.3">GLM-5.3 docs</a> · <a href="https://docs.z.ai/guides/overview/pricing">GLM API pricing</a></td></tr>
-  </tbody>
-</table>
-
-</details>
-
-<details class="model-family" markdown="1">
-<summary>Yi</summary>
-
-<table data-model-family="Yi" align="center">
-  <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
-  <tbody data-field="models">
-    <tr><th scope="row">Models</th><td>Yi-34B / Yi-9B and 200K variants</td></tr>
-  </tbody>
-  <tbody data-field="status">
-    <tr><th scope="row">Status</th><td>Frozen / historical</td></tr>
-  </tbody>
-  <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>200K (some older models)</td></tr>
-  </tbody>
-  <tbody data-field="pricing">
-    <tr><th scope="row">Price or license</th><td>Repository license; current API price not published</td></tr>
-  </tbody>
-  <tbody data-field="use">
-    <tr><th scope="row">Good for</th><td>Reproducing existing Yi experiments and historical self-hosted baselines</td></tr>
-  </tbody>
-  <tbody data-field="limits">
-    <tr><th scope="row">Limits</th><td>Repository does not establish current maintenance or a frontier successor</td></tr>
-  </tbody>
-  <tbody data-field="sources">
-    <tr><th scope="row">Official source</th><td><a href="https://github.com/01-ai/Yi">01.AI Yi repository</a></td></tr>
-  </tbody>
-</table>
-
-</details>
-
-<details class="model-family" markdown="1">
-<summary>Llama</summary>
-
-<table data-model-family="Llama" align="center">
-  <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
-  <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Models</th><td>Llama 4 Scout / Maverick</td></tr>
-    <tr><td>Llama 3.3 70B (more practical older baseline)</td></tr>
-  </tbody>
-  <tbody data-field="status">
-    <tr><th scope="row">Status</th><td>Open weights</td></tr>
-  </tbody>
-  <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>Scout 10M</td></tr>
-  </tbody>
-  <tbody data-field="pricing">
-    <tr><th scope="row">Price or license</th><td>Llama Community License</td></tr>
-  </tbody>
-  <tbody data-field="use">
-    <tr><th scope="row">Good for</th><td>Self-hosting, fine-tuning, ecosystem integration</td></tr>
-  </tbody>
-  <tbody data-field="limits">
-    <tr><th scope="row">Limits</th><td>Scout needs H100-class hardware; license is not Apache/MIT</td></tr>
-  </tbody>
-  <tbody data-field="sources">
-    <tr><th scope="row">Official source</th><td><a href="https://dev.meta.ai/llama">Meta Llama docs</a></td></tr>
-  </tbody>
-</table>
-
-</details>
-
-<details class="model-family" markdown="1">
-<summary><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt="" width="24" height="24" /> Muse</summary>
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/muse.webp" alt="" width="18" height="18" align="middle" /> Muse</strong></summary>
 
 <table data-model-family="Muse" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -978,97 +989,7 @@ Verified 2026-11-09: Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This 
 </details>
 
 <details class="model-family" markdown="1">
-<summary><img class="aaz-brand-icon" src="../resources/ui/brands/grok.png" alt="" width="24" height="24" /> Grok</summary>
-
-<table data-model-family="Grok" align="center">
-  <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
-  <tbody data-field="models">
-    <tr><th scope="row">Models</th><td>Grok 4.7 (<code>grok-4.7</code>)</td></tr>
-  </tbody>
-  <tbody data-field="status">
-    <tr><th scope="row">Status</th><td>Generally available</td></tr>
-  </tbody>
-  <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>500K</td></tr>
-  </tbody>
-  <tbody data-field="pricing">
-    <tr><th scope="row">Price or license</th><td>xAI API: US$2/$0.50/$6 per million input/cache-hit/output tokens; when the prompt reaches 200K, the entire request uses US$4/$1/$12</td></tr>
-  </tbody>
-  <tbody data-field="use">
-    <tr><th scope="row">Good for</th><td>Coding, tool calls, and multi-step agents</td></tr>
-  </tbody>
-  <tbody data-field="limits">
-    <tr><th scope="row">Limits</th><td>US regional endpoints add 10%; server-side tool calls may cost extra</td></tr>
-  </tbody>
-  <tbody data-field="sources">
-    <tr><th scope="row">Official source</th><td><a href="https://docs.x.ai/developers/models/grok-4.7">Grok 4.7 specs</a> · <a href="https://docs.x.ai/developers/pricing">xAI pricing</a></td></tr>
-  </tbody>
-</table>
-
-</details>
-
-<details class="model-family" markdown="1">
-<summary>MiMo</summary>
-
-<table data-model-family="MiMo" align="center">
-  <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
-  <tbody data-field="models">
-    <tr><th scope="row">Models</th><td>MiMo V2.6 Pro (<code>mimo-v2.6-pro</code>)</td></tr>
-  </tbody>
-  <tbody data-field="status">
-    <tr><th scope="row">Status</th><td>Generally available API</td></tr>
-  </tbody>
-  <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>1M context / 128K max output</td></tr>
-  </tbody>
-  <tbody data-field="pricing">
-    <tr><th scope="row">Price or license</th><td>Xiaomi API: US$0.435/$0.0036/$0.87 per million input/cache-hit/output; also listed as CNY 3/0.025/6</td></tr>
-  </tbody>
-  <tbody data-field="use">
-    <tr><th scope="row">Good for</th><td>Long tasks, tool calls, and multimodal agent input</td></tr>
-  </tbody>
-  <tbody data-field="limits">
-    <tr><th scope="row">Limits</th><td>Confirm account region, quota, and billing; vendor benchmarks are not cross-model rankings</td></tr>
-  </tbody>
-  <tbody data-field="sources">
-    <tr><th scope="row">Official source</th><td><a href="https://mimo.mi.com/models/en-US/mimo-v2.6-pro">MiMo V2.6 Pro specs and pricing</a> · <a href="https://mimo.mi.com/docs/en-US/api/model/list-models">MiMo API models</a></td></tr>
-  </tbody>
-</table>
-
-</details>
-
-<details class="model-family" markdown="1">
-<summary>Gemma</summary>
-
-<table data-model-family="Gemma" align="center">
-  <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
-  <tbody data-field="models">
-    <tr><th scope="row">Models</th><td>Gemma 4: E2B, E4B, 12B, 26B A4B, 31B</td></tr>
-  </tbody>
-  <tbody data-field="status">
-    <tr><th scope="row">Status</th><td>Open weights</td></tr>
-  </tbody>
-  <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>128K for small models; 256K for medium models</td></tr>
-  </tbody>
-  <tbody data-field="pricing">
-    <tr><th scope="row">Price or license</th><td>Gemma 4 Terms/license; not Apache 2.0</td></tr>
-  </tbody>
-  <tbody data-field="use">
-    <tr><th scope="row">Good for</th><td>Edge, local use, constrained-hardware experiments</td></tr>
-  </tbody>
-  <tbody data-field="limits">
-    <tr><th scope="row">Limits</th><td>Read the license terms; hardware needs vary by model</td></tr>
-  </tbody>
-  <tbody data-field="sources">
-    <tr><th scope="row">Official source</th><td><a href="https://ai.google.dev/gemma/docs/core">Gemma core docs</a> · <a href="https://ai.google.dev/gemma/terms">Gemma Terms</a></td></tr>
-  </tbody>
-</table>
-
-</details>
-
-<details class="model-family" markdown="1">
-<summary>Mistral</summary>
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/mistral.svg" alt="" width="18" height="18" align="middle" /> Mistral</strong></summary>
 
 <p class="model-release-note"><small>Mistral model docs and availability checked on 2026-11-25 UTC.</small></p>
 
@@ -1104,33 +1025,145 @@ Verified 2026-11-09: Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This 
 </details>
 
 <details class="model-family" markdown="1">
-<summary>Phi</summary>
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/hunyuan.svg" alt="" width="18" height="18" align="middle" /> Hunyuan</strong></summary>
 
-<table data-model-family="Phi" align="center">
+<table data-model-family="Hunyuan" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Models</th><td>Phi-4 14B</td></tr>
-    <tr><td>Phi-4 mini / multimodal</td></tr>
+    <tr><th scope="row">Models</th><td><code>Hy3</code> (TokenHub)</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="row">Status</th><td>Open weights</td></tr>
+    <tr><th scope="row">Status</th><td>Generally available</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>Phi-4 multimodal 128K</td></tr>
+    <tr><th scope="row">Context</th><td>256K</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="row">Price or license</th><td>Phi-4 multimodal MIT; check each model's license</td></tr>
+    <tr><th scope="row">Price or license</th><td>API: CNY 0.25/1/4 per million tokens for cache hit/input/output</td></tr>
   </tbody>
   <tbody data-field="use">
-    <tr><th scope="row">Good for</th><td>Small-model reasoning, multimodal work, edge use</td></tr>
+    <tr><th scope="row">Good for</th><td>Chinese reasoning and Tencent Cloud integration</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="row">Limits</th><td>Do not assume fixed RAM; quantization changes hardware needs</td></tr>
+    <tr><th scope="row">Limits</th><td><code>hy3-preview</code> shut down on 2026-08-31; Hy4 remains Preview</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">Official source</th><td><a href="https://azure.microsoft.com/en-us/products/phi">Microsoft Phi</a> · <a href="https://huggingface.co/microsoft/Phi-4-multimodal-instruct">Phi-4 multimodal</a></td></tr>
+    <tr><th scope="row">Official source</th><td><a href="https://cloud.tencent.com/document/product/1823/130051">TokenHub model list</a> · <a href="https://cloud.tencent.com/document/product/1823/130055">TokenHub pricing</a> · <a href="https://cloud.tencent.com/announce/detail/2391">Hy3 migration notice</a> · <a href="https://huggingface.co/tencent/Hunyuan-A13B-Instruct">Hunyuan-A13B-Instruct (downloadable weights)</a></td></tr>
   </tbody>
 </table>
+
+</details>
+
+<details class="model-family" markdown="1">
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/glm.svg" alt="" width="18" height="18" align="middle" /> GLM</strong></summary>
+
+<p class="model-release-note">Z.ai announced GLM-5.4 on 2026-11-23. It is available in Coding Plan, ZCode and Z.ai Chat. The public model API is pending a security assessment. Z.ai released no open weights at launch. The API details below apply to GLM-5.3. <a href="https://z.ai/blog/glm-5.4">Z.ai announcement</a> · <a href="https://docs.z.ai/guides/llm/glm-5.4">Developer docs</a> · <small>Checked 2026-11-25 UTC</small> <br>The Coding Plan model ID is <code>glm-5.4</code>; Claude Code uses <code>glm-5.4[1m]</code> for 1M context. This does not make the public model API available. <a href="https://zcode.z.ai/en/docs/qa">ZCode FAQ</a> · <small>2026-11-30 UTC · Checked against official documentation; no live API test.</small></p>
+
+<table data-model-family="GLM" align="center">
+  <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
+  <tbody data-field="models">
+    <tr><th scope="row">Models</th><td>GLM-5.3</td></tr>
+  </tbody>
+  <tbody data-field="status">
+    <tr><th scope="row">Status</th><td>Generally available</td></tr>
+  </tbody>
+  <tbody data-field="context">
+    <tr><th scope="row">Context</th><td>1M (128K output)</td></tr>
+  </tbody>
+  <tbody data-field="pricing">
+    <tr><th scope="row">Price or license</th><td>API: US$1.40/$0.26/$4.40 per million tokens for input/cache hit/output</td></tr>
+  </tbody>
+  <tbody data-field="use">
+    <tr><th scope="row">Good for</th><td>Chinese agents, tool use, reasoning</td></tr>
+  </tbody>
+  <tbody data-field="limits">
+    <tr><th scope="row">Limits</th><td>Text-only; reasoning is always enabled</td></tr>
+  </tbody>
+  <tbody data-field="sources">
+    <tr><th scope="row">Official source</th><td><a href="https://docs.z.ai/guides/llm/glm-5.3">GLM-5.3 docs</a> · <a href="https://docs.z.ai/guides/overview/pricing">GLM API pricing</a> · <a href="https://huggingface.co/zai-org/GLM-5.3">GLM-5.3 (downloadable weights)</a></td></tr>
+  </tbody>
+</table>
+
+</details>
+
+<details class="model-family" markdown="1">
+<summary><strong class="aaz-model-family-title"><picture><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/mimo-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/mimo.svg" alt="" width="18" height="18" align="middle" /></picture> MiMo</strong></summary>
+
+<table data-model-family="MiMo" align="center">
+  <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
+  <tbody data-field="models">
+    <tr><th scope="row">Models</th><td>MiMo V2.6 Pro (<code>mimo-v2.6-pro</code>)</td></tr>
+  </tbody>
+  <tbody data-field="status">
+    <tr><th scope="row">Status</th><td>Generally available API</td></tr>
+  </tbody>
+  <tbody data-field="context">
+    <tr><th scope="row">Context</th><td>1M context / 128K max output</td></tr>
+  </tbody>
+  <tbody data-field="pricing">
+    <tr><th scope="row">Price or license</th><td>Xiaomi API: US$0.435/$0.0036/$0.87 per million input/cache-hit/output; also listed as CNY 3/0.025/6</td></tr>
+  </tbody>
+  <tbody data-field="use">
+    <tr><th scope="row">Good for</th><td>Long tasks, tool calls, and multimodal agent input</td></tr>
+  </tbody>
+  <tbody data-field="limits">
+    <tr><th scope="row">Limits</th><td>Confirm account region, quota, and billing; vendor benchmarks are not cross-model rankings</td></tr>
+  </tbody>
+  <tbody data-field="sources">
+    <tr><th scope="row">Official source</th><td><a href="https://mimo.mi.com/models/en-US/mimo-v2.6-pro">MiMo V2.6 Pro specs and pricing</a> · <a href="https://mimo.mi.com/docs/en-US/api/model/list-models">MiMo API models</a> · <a href="https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL">MiMo-V2.6-Pro-RL (downloadable weights)</a></td></tr>
+  </tbody>
+</table>
+
+</details>
+
+<h3 id="model-access-archive">Historical reference</h3>
+
+<details class="model-family" markdown="1">
+<summary><strong class="aaz-model-family-title"><picture><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/yi-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/yi.svg" alt="" width="18" height="18" align="middle" /></picture> Yi</strong></summary>
+
+<table data-model-family="Yi" align="center">
+  <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
+  <tbody data-field="models">
+    <tr><th scope="row">Models</th><td>Yi-34B / Yi-9B and 200K variants</td></tr>
+  </tbody>
+  <tbody data-field="status">
+    <tr><th scope="row">Status</th><td>Frozen / historical</td></tr>
+  </tbody>
+  <tbody data-field="context">
+    <tr><th scope="row">Context</th><td>200K (some older models)</td></tr>
+  </tbody>
+  <tbody data-field="pricing">
+    <tr><th scope="row">Price or license</th><td>Repository license; current API price not published</td></tr>
+  </tbody>
+  <tbody data-field="use">
+    <tr><th scope="row">Good for</th><td>Reproducing existing Yi experiments and historical self-hosted baselines</td></tr>
+  </tbody>
+  <tbody data-field="limits">
+    <tr><th scope="row">Limits</th><td>Repository does not establish current maintenance or a frontier successor</td></tr>
+  </tbody>
+  <tbody data-field="sources">
+    <tr><th scope="row">Official source</th><td><a href="https://github.com/01-ai/Yi">01.AI Yi repository</a></td></tr>
+  </tbody>
+</table>
+
+</details>
+
+<details markdown="1">
+<summary>Choose a model by task</summary>
+
+<div class="reader-model-picker" align="center" markdown="1">
+
+| Your situation | Model and reason |
+| :--- | :--- |
+| Learning the API and iterating at zero cost | **Ollama + `gemma4:e4b`**<br>Runs locally, so each API call costs $0 and the example can be repeated freely. |
+| Compare cloud quality when data may be sent out | **Claude Haiku 5.5 / Sonnet 5.5**<br>The Anthropic SDK (Software Development Kit, a toolkit of developer tools and libraries) path is simple; pricing is based on input and output tokens. |
+| OpenAI Agent API | **GPT-6.2 Sol**<br>Start with Sol for coding and tool use. Try Astra for harder tasks. |
+| Long documents, images, or video | **Gemini 4 Hydrogen or Kimi K3.1 Pro**<br>Check input formats and limits, then test on your own material. |
+| Chinese text with usage control | **DeepSeek V4.1 Flash or GLM-5.3**<br>Compare official prices, output limits, and availability; do not choose by name alone. |
+| Classify, score, or route fixed choices in code | **Jev 1.13 (service in early access)**<br>Returns probabilities for Choice, Score, or Noul questions; send low-confidence or high-risk actions to a person or another model. |
+| Privacy, offline use, or self-hosting | **Llama 4, Qwen3-4B, Gemma 4, and other open weights**<br>Estimate hardware and license requirements, then measure real speed with Ollama or another runtime. |
+
+</div>
 
 </details>
 

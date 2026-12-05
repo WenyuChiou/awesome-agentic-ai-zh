@@ -69,7 +69,7 @@ def test_stage01_qwen4_max_does_not_replace_local_models(page: Path) -> None:
     assert "1M tokens" in cells[3]
     assert all(term in cells[4] for term in ("Virginia", "1.50", "4.50"))
     assert "https://www.alibabacloud.com/help/en/model-studio/qwen4-max" in cells[7]
-    outside_reference = text.split("<summary>Qwen</summary>", 1)
+    outside_reference = re.split(r"<summary>[^\n]* Qwen</strong></summary>", text, maxsplit=1)
     note = outside_reference[1].split("<table", 1)[0]
     for item in ("qwen4-max-preview", "2026-11-25", "2026-11-30 UTC",
                  "https://help.aliyun.com/en/model-studio/newly-released-models"):
@@ -92,7 +92,7 @@ def test_stage01_glm54_announcement_keeps_glm53_api_reference(
     page: Path, api_limit: str, weights_limit: str
 ) -> None:
     text = page.read_text(encoding="utf-8")
-    note = text.split("<summary>GLM</summary>", 1)[1].split("<table", 1)[0]
+    note = re.split(r"<summary>[^\n]* GLM</strong></summary>", text, maxsplit=1)[1].split("<table", 1)[0]
     assert all(x in note for x in (
         "GLM-5.4", "2026-11-23", "Coding Plan", "ZCode", "Z.ai Chat",
         "https://z.ai/blog/glm-5.4", "GLM-5.3",
@@ -277,7 +277,7 @@ def test_october_preview_and_product_boundaries(page: Path) -> None:
     ))
     assert any(label in mistral[2] for label in ("已棄用", "已弃用", "deprecated"))
     assert "$1.50/$7.50" not in mistral[4]
-    note = text.split("<summary>Mistral</summary>", 1)[1].split("<table", 1)[0]
+    note = re.split(r"<summary>[^\n]* Mistral</strong></summary>", text, maxsplit=1)[1].split("<table", 1)[0]
     assert "2026-11-25 UTC" in note
     for suffix in ("models/mistral-large-4", "resources/release-notes"):
         assert f"https://docs.mistral.ai/{suffix}" in mistral[7].split()
@@ -372,15 +372,32 @@ def test_model_reference_uses_closed_family_disclosures_and_two_columns(page: Pa
         assert table.attrib["data-model-family"] == family
         expected_asset = {
             "Claude": "claude.svg",
+            "Gemini": "gemini.svg",
+            "Gemma": "gemma.svg",
+            "Kimi": "kimi.svg",
+            "Hunyuan": "hunyuan.svg",
+            "MiniMax": "minimax.svg",
+            "Qwen": "qwen.svg",
+            "GLM": "glm.svg",
+            "Yi": "yi.svg",
+            "Llama": "llama.svg",
+            "Mistral": "mistral.svg",
+            "Phi": "phi.svg",
+            "Jev (TypeSafe AI)": "jev.svg",
+            "Jev（TypeSafe AI）": "jev.svg",
+            "MiMo": "mimo.svg",
             "GPT": "openai.svg",
             "DeepSeek": "deepseek.svg",
             "Muse": "muse.webp",
             "Grok": "grok.png",
-        }.get(family)
+        }[family]
         icons = title.findall(".//img")
-        assert [icon.get("src") for icon in icons] == (
-            [f"../resources/ui/brands/{expected_asset}"] if expected_asset else []
-        )
+        assert [icon.get("src") for icon in icons] == [f"../resources/ui/brands/{expected_asset}"]
+        icon = icons[0]
+        assert [icon.get(key) for key in ("width", "height", "align", "alt")] == ["18", "18", "middle", ""]
+        assert title.find("strong") is not None
+        for source in title.findall(".//source"):
+            assert (ROOT / "stages" / source.attrib["srcset"]).is_file()
         assert all((ROOT / "stages" / icon.attrib["src"]).is_file() for icon in icons)
         assert len(table.findall("./thead/tr/th")) == 2
         groups = table.findall("tbody")
@@ -460,7 +477,7 @@ def test_hydrogen_check_note_keeps_family_disclosure_structure(page: Path) -> No
     after_note = text[note.end():]
     assert re.match(
         r'\s*<details class="model-family" markdown="1">\s*'
-        r'<summary>Gemini</summary>\s*<table data-model-family="Gemini"',
+        r'<summary>[^\n]* Gemini</strong></summary>\s*<table data-model-family="Gemini"',
         after_note,
     )
 
@@ -507,7 +524,7 @@ def test_hydrogen_context_rejects_wrong_numbers_despite_other_models(
 @pytest.mark.parametrize("page", [item[0] for item in PAGES])
 def test_stage01_open_weights_and_hosted_kimi_are_not_starter_defaults(page: Path) -> None:
     text = page.read_text(encoding="utf-8")
-    kimi = text.split("<summary>Kimi</summary>", 1)[1].split("</details>", 1)[0]
+    kimi = re.split(r"<summary>[^\n]* Kimi</strong></summary>", text, maxsplit=1)[1].split("</details>", 1)[0]
     cells = family_cells(text, "Kimi")
     assert "kimi-k3.1-pro-prime" in kimi
     assert "kimi-k3.1-pro-prime" not in cells[1]
@@ -534,3 +551,27 @@ def test_stage01_open_weights_and_hosted_kimi_are_not_starter_defaults(page: Pat
     )
     assert path_a is not None
     assert "ollama pull qwen2.5:3b" in path_a.group("body")
+
+
+
+@pytest.mark.parametrize("page", [item[0] for item in PAGES])
+def test_model_access_overview_and_family_groups(page: Path) -> None:
+    text = page.read_text(encoding="utf-8")
+    groups = re.split(r'<h3 id="model-access-([a-z]+)">.*?</h3>', text)
+    assert groups[1::2] == ["local", "cloud", "both", "archive"]
+    expected = [
+        {"Gemma", "Llama", "Phi"},
+        {"Claude", "GPT", "Gemini", "Grok", "Jev"},
+        {"Qwen", "DeepSeek", "Kimi", "MiniMax", "Muse", "Mistral", "Hunyuan", "GLM", "MiMo"},
+        {"Yi"},
+    ]
+    for body, families in zip(groups[2::2], expected, strict=True):
+        actual = re.findall(r'<table data-model-family="([^"]+)"', body)
+        assert set(name.split("（")[0].split(" (")[0] for name in actual) == families
+
+    overview = re.search(r'<div class="reader-model-picker"[^>]*>(.*?)</div>', text, re.S)
+    assert overview is not None
+    assert all(model in overview[1] for model in (
+        "Gemma 4 E4B", "Gemini", "Qwen4-Max", "Qwen3-4B", "V4.1 Flash 1017",
+    ))
+    assert "https://huggingface.co/Qwen/Qwen3-4B" in groups[6]

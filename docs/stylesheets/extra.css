@@ -1191,6 +1191,48 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
 }
 
 /* Model references read down two columns, never across a wide catalog. */
+
+.md-typeset h3[id^="model-access-"] {
+  font-weight: 700;
+}
+
+.md-typeset details.model-family {
+  border-color: var(--aaz-nav-border);
+  border-radius: .4rem;
+  margin-block: .35rem;
+}
+
+.md-typeset details.model-family > summary {
+  background: var(--aaz-nav-paper);
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding: .45rem 2rem .45rem .65rem;
+}
+
+.md-typeset details.model-family > summary::before {
+  display: none;
+}
+
+.md-typeset details.model-family > summary::after {
+  inset-block-start: calc(50% - .5rem);
+}
+
+.md-typeset .aaz-model-family-title {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+}
+
+.md-typeset .aaz-model-family-title :is(picture, .aaz-model-brand) {
+  inline-size: 18px;
+  block-size: 18px;
+  flex: none;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+
 .md-typeset details.model-family table[data-model-family] {
   table-layout: fixed;
   width: 100%;
