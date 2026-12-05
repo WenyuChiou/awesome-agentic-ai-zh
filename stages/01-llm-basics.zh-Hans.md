@@ -528,7 +528,7 @@ print("💡 本次调用为 $0（不含电费）")
 核对日期 2026-11-09：Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实时 API 评测；现有练习默认模型不变。迁移前检查 thinking block 兼容性、prefix 验证、computer-use 工具与 advisor 模型配对。
 
 <details class="model-family" markdown="1">
-<summary>Claude</summary>
+<summary><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt="" width="24" height="24" /> Claude</summary>
 
 <table data-model-family="Claude" align="center">
   <thead><tr><th scope="col">栏位</th><th scope="col">内容</th></tr></thead>
@@ -562,7 +562,7 @@ print("💡 本次调用为 $0（不含电费）")
 </details>
 
 <details class="model-family" markdown="1">
-<summary>GPT</summary>
+<summary><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt="" width="24" height="24" /></picture> GPT</summary>
 
 <table data-model-family="GPT" align="center">
   <thead><tr><th scope="col">栏位</th><th scope="col">内容</th></tr></thead>
@@ -693,7 +693,7 @@ print("💡 本次调用为 $0（不含电费）")
 </details>
 
 <details class="model-family" markdown="1">
-<summary>DeepSeek</summary>
+<summary><img class="aaz-brand-icon" src="../resources/ui/brands/deepseek.svg" alt="" width="24" height="24" /> DeepSeek</summary>
 
 <table data-model-family="DeepSeek" align="center">
   <thead><tr><th scope="col">栏位</th><th scope="col">内容</th></tr></thead>
@@ -946,7 +946,7 @@ print("💡 本次调用为 $0（不含电费）")
 </details>
 
 <details class="model-family" markdown="1">
-<summary>Muse</summary>
+<summary><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt="" width="24" height="24" /> Muse</summary>
 
 <table data-model-family="Muse" align="center">
   <thead><tr><th scope="col">栏位</th><th scope="col">内容</th></tr></thead>
@@ -978,7 +978,7 @@ print("💡 本次调用为 $0（不含电费）")
 </details>
 
 <details class="model-family" markdown="1">
-<summary>Grok</summary>
+<summary><img class="aaz-brand-icon" src="../resources/ui/brands/grok.png" alt="" width="24" height="24" /> Grok</summary>
 
 <table data-model-family="Grok" align="center">
   <thead><tr><th scope="col">栏位</th><th scope="col">内容</th></tr></thead>

@@ -365,9 +365,23 @@ def test_model_reference_uses_closed_family_disclosures_and_two_columns(page: Pa
     )
     assert len(blocks) == 18
     assert len(re.findall(r'<details\b[^>]*class="model-family"[^>]*>', text)) == 18
-    for family, markup in blocks:
+    for summary, markup in blocks:
+        title = ElementTree.fromstring(f"<summary>{summary}</summary>")
+        family = "".join(title.itertext()).strip()
         table = ElementTree.fromstring(markup)
         assert table.attrib["data-model-family"] == family
+        expected_asset = {
+            "Claude": "claude.svg",
+            "GPT": "openai.svg",
+            "DeepSeek": "deepseek.svg",
+            "Muse": "muse.webp",
+            "Grok": "grok.png",
+        }.get(family)
+        icons = title.findall(".//img")
+        assert [icon.get("src") for icon in icons] == (
+            [f"../resources/ui/brands/{expected_asset}"] if expected_asset else []
+        )
+        assert all((ROOT / "stages" / icon.attrib["src"]).is_file() for icon in icons)
         assert len(table.findall("./thead/tr/th")) == 2
         groups = table.findall("tbody")
         assert [group.attrib["data-field"] for group in groups] == list(FIELDS)

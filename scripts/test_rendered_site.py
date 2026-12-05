@@ -483,3 +483,23 @@ def test_local_brand_assets_follow_the_site_url(path, url, prefix):
     assert f'srcset="{prefix}resources/ui/brands/openai-dark.svg"' in result
     assert f'src="{prefix}resources/ui/brands/openai.svg"' in result
     assert 'href="https://openai.com/codex/"' in result
+
+
+@pytest.mark.parametrize(
+    ("path", "url", "asset", "relative_prefix"),
+    [
+        ("about.md", "about/", "muse.webp", "../"),
+        ("about.en.md", "en/about/", "grok-bot.png", "../../"),
+        ("branches/for-everyday-users.md", "branches/for-everyday-users/", "grok-bot.png", "../../"),
+        ("stages/01-llm-basics.zh-Hans.md", "zh-Hans/stages/01-llm-basics/", "grok.png", "../../../"),
+        ("stages/01-llm-basics.en.md", "en/stages/01-llm-basics/", "claude.svg", "../../../"),
+    ],
+)
+def test_brand_assets_in_body_follow_nested_site_urls(path, url, asset, relative_prefix):
+    page = SimpleNamespace(url=url, file=SimpleNamespace(src_path=path))
+    markdown_prefix = "../" if "/" in path else ""
+    raw = f'<p><img src="{markdown_prefix}resources/ui/brands/{asset}" alt=""></p>'
+
+    result = hooks.on_page_content(raw, page=page, config=None, files=None)
+
+    assert f'src="{relative_prefix}resources/ui/brands/{asset}"' in result

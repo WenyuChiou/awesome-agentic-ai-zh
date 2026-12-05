@@ -528,7 +528,7 @@ Open the family you need, then check its models, pricing, and limits.
 Verified 2026-11-09: Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation update, not a live API evaluation. Existing exercise defaults are unchanged. Before migrating, check thinking-block compatibility, prefix validation, computer-use tools, and advisor model pairing.
 
 <details class="model-family" markdown="1">
-<summary>Claude</summary>
+<summary><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt="" width="24" height="24" /> Claude</summary>
 
 <table data-model-family="Claude" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -562,7 +562,7 @@ Verified 2026-11-09: Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This 
 </details>
 
 <details class="model-family" markdown="1">
-<summary>GPT</summary>
+<summary><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt="" width="24" height="24" /></picture> GPT</summary>
 
 <table data-model-family="GPT" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -693,7 +693,7 @@ Verified 2026-11-09: Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This 
 </details>
 
 <details class="model-family" markdown="1">
-<summary>DeepSeek</summary>
+<summary><img class="aaz-brand-icon" src="../resources/ui/brands/deepseek.svg" alt="" width="24" height="24" /> DeepSeek</summary>
 
 <table data-model-family="DeepSeek" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -946,7 +946,7 @@ Verified 2026-11-09: Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This 
 </details>
 
 <details class="model-family" markdown="1">
-<summary>Muse</summary>
+<summary><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt="" width="24" height="24" /> Muse</summary>
 
 <table data-model-family="Muse" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -978,7 +978,7 @@ Verified 2026-11-09: Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This 
 </details>
 
 <details class="model-family" markdown="1">
-<summary>Grok</summary>
+<summary><img class="aaz-brand-icon" src="../resources/ui/brands/grok.png" alt="" width="24" height="24" /> Grok</summary>
 
 <table data-model-family="Grok" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
