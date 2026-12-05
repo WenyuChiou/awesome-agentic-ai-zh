@@ -27,7 +27,11 @@
 
 ## 🎯 What does this map help you do?
 
-An **AI Agent** is an AI system that can decide what to do next and take action toward a person's goal. It reads the situation, chooses the next step, and uses tools when needed; based on the result, it continues, corrects course, stops, or hands control back. It can do work automatically, but only within a person's rules and permissions. A one-shot chatbot or fixed script is not necessarily an Agent. The map covers three things in order:
+An **AI Agent** is an AI helper that works toward your goal by choosing what to do next and taking action. It adjusts based on what happens and stays within the permissions you give it.
+
+Want to improve a README, the file that introduces a project? A **chatbot** suggests edits to the text you paste, and you edit the file yourself. A **fixed workflow** checks it in steps set in advance and can ask AI to rewrite it. An **AI Agent** can read project files with your permission, choose what to edit, and follow your rule to pause for approval before publishing.
+
+You will learn three things in order.
 
 1. **Get the basics**: what an LLM (Large Language Model, reads and writes language), a prompt, an API (Application Programming Interface, programs request a service), and a token are.
 2. **Then build something**: let a model call tools, run an agent loop, read documents, remember things.

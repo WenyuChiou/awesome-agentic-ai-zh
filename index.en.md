@@ -18,7 +18,7 @@ hide:
 
 # The AI Agent learning map
 
-Start from zero and build an AI helper that can use tools.
+An **AI Agent** is an AI helper that works toward your goal by choosing what to do next and taking action. It adjusts based on what happens and stays within the permissions you give it.
 
 <div class="aaz-start-actions" markdown="1">
 
@@ -91,7 +91,30 @@ Stage 8 is recommended after A3. You can start the Track A capstone after A3. St
 
 ## First: what is an AI Agent?
 
-An **AI Agent** is an AI system that can decide what to do next and take action toward a person's goal. Once given a goal, it reads the current situation, uses tools when needed, then continues, corrects course, stops, or hands control back based on the result. It can do work automatically on a person's behalf, but only within clear rules and permissions.
+### How AI can help improve a README
+
+A **README** is a file that introduces a project. Say you want clearer installation instructions. Here are three ways AI can help.
+
+<div class="reader-route-table" role="region" tabindex="0" aria-label="Three ways to improve the same README" markdown="1">
+
+| Approach | How does it help? |
+| :--- | :--- |
+| **Chatbot** | You paste the text and get suggestions in the chat. You then edit the file yourself. |
+| **Fixed workflow** | It follows steps set in advance to check headings and links. One step can ask AI to rewrite the text. |
+| **AI Agent** | You give it permission to read the project files. After looking at them, it decides what to check and what to edit. Your rules tell it to pause for approval before publishing. |
+
+</div>
+
+**Ask who decides what happens next.** A person can set the steps in advance or let the agent choose a next step based on what happens, within the rules. A chat window can also be how you use an agent.
+
+### What else can an agent help with?
+
+- **Daily life**　Plan your schedule and set reminders.
+- **Software development**　Edit code and run tests.
+- **Research**　Find information and check the sources.
+- **Work**　Organize and sort customer support requests.
+
+One agent can help with different kinds of work.
 
 ## Find a path that fits your work
 
