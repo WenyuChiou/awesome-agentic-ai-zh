@@ -1,0 +1,11 @@
+{% set locale = config.theme.language %}
+{% set profile_labels = {"zh-TW": "Wenyu Chiou 的 GitHub 個人頁", "zh": "Wenyu Chiou 的 GitHub 个人主页", "en": "Wenyu Chiou’s GitHub profile"} %}
+{% set profile_label = profile_labels.get(locale, profile_labels.en) %}
+<div class="aaz-source-links">
+  <a class="aaz-source-link md-icon" href="{{ config.repo_url }}" aria-label="{{ lang.t('source') }}" title="{{ lang.t('source') }}">
+    <span aria-hidden="true">{% include ".icons/simple/github.svg" %}</span>
+  </a>
+  <a class="aaz-source-link aaz-profile-link" href="https://github.com/WenyuChiou" aria-label="{{ profile_label }}" title="{{ profile_label }}">
+    <img src="{{ 'resources/ui/wenyu-chiou.webp' | url }}" width="28" height="28" alt="">
+  </a>
+</div>

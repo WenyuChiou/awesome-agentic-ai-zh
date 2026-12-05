@@ -26,6 +26,7 @@ exclude_docs: |
 
 theme:
   name: material
+  custom_dir: docs/overrides
   language: zh-TW
   logo: resources/ui/learning-map-mark.webp
   features:

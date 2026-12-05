@@ -89,6 +89,93 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
   --md-primary-bg-color--light: #c9c7bc;
 }
 
+/* Give the current section and chapter a visible place in the navigation. */
+:root {
+  --aaz-nav-paper: #f7f4ec;
+  --aaz-nav-border: #d8d2c4;
+  --aaz-nav-ink: #3c4841;
+  --aaz-nav-active: #e7ece3;
+  --aaz-nav-accent: #647e69;
+}
+[data-md-color-scheme="slate"] {
+  --aaz-nav-paper: #262d29;
+  --aaz-nav-border: #4a554d;
+  --aaz-nav-ink: #edece2;
+  --aaz-nav-active: #3a483f;
+  --aaz-nav-accent: #a1bba5;
+}
+
+.md-tabs .md-tabs__link {
+  align-items: center;
+  border-block-end: 2px solid transparent;
+  margin-block-start: .25rem;
+  min-block-size: 1.85rem;
+  opacity: 1;
+  padding-inline: .32rem;
+}
+.md-tabs .md-tabs__item--active .md-tabs__link {
+  background: var(--aaz-nav-active);
+  border-block-end-color: var(--aaz-nav-accent);
+  border-radius: .26rem .26rem 0 0;
+  color: var(--aaz-nav-ink);
+  font-weight: 650;
+}
+
+.md-sidebar--primary .md-nav--primary .md-nav__link--active {
+  background: var(--aaz-nav-active);
+  border-inline-start: 2px solid var(--aaz-nav-accent);
+  border-radius: .32rem;
+  color: var(--aaz-nav-ink);
+  font-weight: 650;
+}
+.md-sidebar--primary .md-nav--primary .md-nav__link:focus-visible {
+  color: var(--aaz-nav-ink);
+  outline: 2px solid var(--aaz-nav-accent);
+  outline-offset: 1px;
+}
+
+@media (min-width: 76.25em) {
+  .md-sidebar--primary .md-nav--primary > .md-nav__list {
+    background: var(--aaz-nav-paper);
+    border: 1px solid var(--aaz-nav-border);
+    border-radius: .5rem;
+    padding: .4rem .46rem .55rem;
+  }
+  .md-sidebar--primary .md-nav--primary .md-nav__item--section > .md-nav__link {
+    background: var(--aaz-nav-paper);
+    border-block-end: 1px solid var(--aaz-nav-border);
+    box-shadow: none;
+    color: var(--aaz-nav-ink);
+    margin-block: 0 .25rem;
+    padding: .35rem .38rem .48rem;
+  }
+  .md-sidebar--primary .md-nav__item--section > .md-nav { margin-inline-start: 0; }
+  .md-sidebar--primary .md-nav__item--section .md-nav__link {
+    border-radius: .28rem;
+    line-height: 1.35;
+    margin-block-start: .1rem;
+    padding: .35rem .38rem;
+  }
+  .md-sidebar--primary .md-nav__item--section .md-nav__link:hover {
+    background: var(--aaz-nav-active);
+    color: var(--aaz-nav-ink);
+  }
+  .md-sidebar--primary [data-md-level="2"] > .md-nav__list {
+    border-inline-start: 1px solid var(--aaz-nav-border);
+    margin-inline-start: .46rem;
+    padding-inline-start: .32rem;
+  }
+}
+
+@media (max-width: 76.234375em) {
+  .md-sidebar--primary .md-nav__title,
+  .md-sidebar--primary .md-nav__source {
+    background: var(--aaz-nav-paper);
+    color: var(--aaz-nav-ink);
+  }
+  .md-sidebar--primary .md-nav__source { border-block-end: 1px solid var(--aaz-nav-border); }
+}
+
 .md-main:has(.aaz-landing) { background-color: #f8f4eb; }
 [data-md-color-scheme="slate"] .md-main:has(.aaz-landing) { background-color: #222722; }
 
@@ -672,8 +759,51 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
 }
 .md-header .md-header__button.md-logo img { height: 34px; width: 34px; }
 
+.md-header .md-header__source {
+  display: block;
+  flex: none;
+  margin-inline-start: .35rem;
+  max-inline-size: none;
+  width: auto;
+}
+.aaz-source-links {
+  align-items: center;
+  display: flex;
+}
+.aaz-source-link {
+  align-items: center;
+  border-radius: .35rem;
+  color: inherit;
+  display: inline-flex;
+  justify-content: center;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+}
+.aaz-source-link svg { display: block; height: 23px; width: 23px; }
+.aaz-profile-link img {
+  border: 1px solid var(--aaz-nav-border);
+  border-radius: 50%;
+  display: block;
+  height: 29px;
+  object-fit: cover;
+  width: 29px;
+}
+.aaz-source-link:hover { background: var(--aaz-nav-active); }
+.aaz-source-link:focus-visible {
+  outline: 2px solid var(--aaz-nav-accent);
+  outline-offset: -2px;
+}
+
 @media (max-width: 76.234375em) {
   .md-header__title { margin-inline-start: .2rem; }
+}
+@media (max-width: 440px) {
+  .md-header .md-header__inner { padding-inline: .15rem; }
+  .md-header .md-header__button,
+  .md-header .md-header__title,
+  .md-header .md-select,
+  .md-header .md-header__source { margin-inline: 0; }
+  .md-header .md-header__title { min-inline-size: 0; }
 }
 
 .md-header .md-header__button[hidden],
