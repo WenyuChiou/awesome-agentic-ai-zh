@@ -197,7 +197,9 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
 .aaz-glyph--integrate { --aaz-glyph-position: 0% 33.333333%; }
 .aaz-glyph--tools { --aaz-glyph-position: 25% 33.333333%; }
 .aaz-glyph--branches { --aaz-glyph-position: 50% 33.333333%; }
-.aaz-glyph--ecosystem { --aaz-glyph-position: 75% 33.333333%; }
+.md-typeset .aaz-glyph--ecosystem {
+  background: url("../../resources/ui/brands/claude.svg") center / contain no-repeat;
+}
 .aaz-glyph--memory { --aaz-glyph-position: 100% 33.333333%; }
 .aaz-glyph--launch { --aaz-glyph-position: 0% 66.666667%; }
 .aaz-glyph--reading { --aaz-glyph-position: 25% 66.666667%; }
@@ -386,16 +388,19 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
   vertical-align: middle;
 }
 
-.md-typeset .aaz-brand-links picture {
-  align-items: center;
-  background: #fff;
-  border-radius: .2rem;
-  display: inline-flex;
-  padding: 4px;
+/* GitHub uses the picture sources in Markdown. The site follows its own palette toggle. */
+.md-typeset .aaz-brand-openai {
+  background: url("../../resources/ui/brands/openai.svg") center / contain no-repeat;
+  block-size: 28px;
+  display: inline-block;
+  flex: none;
+  inline-size: 28px;
 }
 
-@media (prefers-color-scheme: dark) {
-  .md-typeset .aaz-brand-links picture { background: #222; }
+.md-typeset .aaz-brand-openai > img { visibility: hidden; }
+
+[data-md-color-scheme="slate"] .md-typeset .aaz-brand-openai {
+  background-image: url("../../resources/ui/brands/openai-dark.svg");
 }
 
 .md-main__inner:has(.aaz-landing),

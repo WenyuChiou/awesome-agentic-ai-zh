@@ -450,7 +450,7 @@ def test_stage_5_cover_reuses_heading_and_links_to_local_fragments(
     assert 'class="aaz-stage-cover__number">Stage 5 <span class="aaz-stage-cover__rating">⭐⭐</span></span>' in rendered
     assert rendered.count("⭐⭐") == 1
     assert 'href="#stage-5">¶</a></h1>\n<!-- freshness marker -->\n' + lead in rendered
-    assert f'src="{"../" * (3 if prefix else 2)}resources/ui/stage-5-skill.webp" alt=""' in rendered
+    assert f'src="{"../" * (3 if prefix else 2)}resources/ui/brands/claude.svg" alt=""' in rendered
     assert f'<a href="#{definition}">{labels[0]}</a>' in rendered
     assert f'<a href="#{exercise}">{labels[1]}</a>' in rendered
     assert rendered.endswith('</header>' + body)

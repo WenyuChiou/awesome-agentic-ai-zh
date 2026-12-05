@@ -6572,7 +6572,7 @@
         "tag": "v2026.11.25",
         "published_at": "2026-11-25T04:40:17Z"
       },
-      "reference_count": 133,
+      "reference_count": 136,
       "sources": [
         ".github/outreach/_send-day-packages.md",
         ".github/outreach/awesome-claude-code.md",
@@ -6613,6 +6613,9 @@
         "examples/stage-5/tool-calling-tutor/references/sdk-diff.zh-Hans.md",
         "examples/stage-5/tool-calling-tutor/translations/SKILL.en.md",
         "examples/stage-5/tool-calling-tutor/translations/SKILL.zh-Hans.md",
+        "index.en.md",
+        "index.md",
+        "index.zh-Hans.md",
         "resources/sponsorship.en.md",
         "resources/sponsorship.md",
         "resources/sponsorship.zh-Hans.md",

@@ -528,11 +528,11 @@ def _stage_5_cover(content: str, *, locale: str, page_url: str) -> str:
         '<span class="aaz-stage-cover__sr-only">（Claude Code Ecosystem）</span>',
         1,
     )
-    art = get_relative_url("resources/ui/stage-5-skill.webp", page_url)
+    art = get_relative_url("resources/ui/brands/claude.svg", page_url)
     return (
         '<header class="aaz-stage-cover">'
         f'{title}{match["metadata"]}{match["lead"]}'
-        f'<img class="aaz-stage-cover__art" src="{art}" alt="" width="384" height="384" decoding="async">'
+        f'<img class="aaz-stage-cover__art" src="{art}" alt="" width="94" height="94" decoding="async">'
         '<div class="aaz-stage-cover__links">'
         f'<a href="#{overview}">{overview_label}</a>'
         f'<a href="#{exercise}">{exercise_label}</a>'
