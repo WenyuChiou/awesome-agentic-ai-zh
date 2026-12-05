@@ -6,6 +6,10 @@ Format: `YYYY-MM-DD · category · 1-line summary (commit-sha)`.
 
 ---
 
+## 2026-12-05
+
+- **release / v2026.12.05** · [#411](https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/411) 三語網站改版。首頁可點選兩條課程路線與五個角色入口，頁首、側欄、手機表格及鍵盤操作一併改善。Stage 5 新增可直達核心詞與練習的 Skills 章首，README 和文件站首頁加入五個工具品牌標誌。三語發布說明也納入上一版後的教材、連結、贊助與建置更新。
+
 ## 2026-12-04
 
 - **site / 品牌標誌** · 三語 README 和文件站首頁補上 Claude、DeepSeek 和 Hermes Agent 標誌。Stage 5 章首及課程地圖採用相同的 Claude 標誌，OpenAI 標誌以透明底配合亮暗主題。

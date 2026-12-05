@@ -73,23 +73,36 @@ def test_current_model_reference_keeps_public_api_ids(locale: str) -> None:
 
 
 @pytest.mark.parametrize("locale", rm.LOCALES)
-def test_november_25_notes_cover_the_release_window(locale: str) -> None:
+def test_current_notes_cover_the_release_window(locale: str) -> None:
     notes = rm.validate_notes_manifest()
-    assert notes["release_version"] == "v2026.11.25"
-    changes = {change["id"]: change for change in notes["changes"]}
-    expected_changes = {
-        "qwen4-max-glm54": (388, ("Qwen4-Max", "1M", "GLM-5.4", "Coding Plan", "GLM-5.3", "Mistral", "Medium 3.5")),
-        "catalog-safety-mirrors": (387, ("MCP", "Skills", "15", "GLM-4.5")),
-        "pagekin-embedding-migration": (389, ("Pagekin", "RAG", "Embedding")),
-        "dependency-review-action-501": (384, ("Dependency Review", "5.0.1")),
-        "ui-tars-archive-status": (None, ("Stage 8", "UI-TARS-desktop")),
-    }
-    assert changes.keys() == expected_changes.keys()
-    for change_id, (pr, terms) in expected_changes.items():
-        assert all(term in changes[change_id][locale] for term in terms)
-        assert changes[change_id]["links"] == [
-            f"https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/{pr}"
-            if pr is not None else "https://github.com/bytedance/UI-TARS-desktop"
+    assert notes["release_version"] == "v2026.12.05"
+    expected_changes = [
+        ("clickable-learning-map", (411,), ("CLI",)),
+        ("navigation-and-reading", (411,), ("GitHub",)),
+        ("skills-cover-and-brand-marks", (411,), (
+            "Stage 5", "Skills", "2", "Claude Code", "Google Antigravity",
+            "OpenAI", "DeepSeek", "Hermes Agent",
+        )),
+        ("first-exercise-and-free-lessons", (409,), (
+            "Stage 0", "commit", "Hugging Face", "Claude Code Review", "Claude Ship", "Stage 7.5",
+        )),
+        ("model-and-tool-references", (399, 398, 409), (
+            "Kimi", "Qwen", "GLM", "Inkling 2 Mini", "Gemini", "DeepSeek",
+        )),
+        ("resources-and-link-repairs", (390, 407, 408), (
+            "last30days", "Hacker News", "Mistral", "Hindsight", "#115", "#116",
+        )),
+        ("voluntary-support-and-sponsorship", (410,), ("Buy Me a Coffee",)),
+        ("docs-dependencies", (400, 401, 402, 403), (
+            "Markdown", "MkDocs Material", "PyMdown Extensions", "PyYAML",
+        )),
+    ]
+    assert [change["id"] for change in notes["changes"]] == [row[0] for row in expected_changes]
+    for change, (_, prs, terms) in zip(notes["changes"], expected_changes, strict=True):
+        for term in terms:
+            assert term in change[locale], (locale, change["id"], term)
+        assert change["links"] == [
+            f"https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/{pr}" for pr in prs
         ]
 
 
