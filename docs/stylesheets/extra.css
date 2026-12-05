@@ -10,7 +10,18 @@
   --md-accent-fg-color:         #4f46e5;
 }
 body[data-md-color-scheme="slate"] {
+  --md-default-fg-color: #f5f5f4;
+  --md-default-fg-color--light: #e0e3e9;
+  --md-typeset-a-color: #aebfff;
   --md-accent-fg-color: #a5b4fc;
+}
+
+.md-content__inner h1 { font-weight: 750; }
+.md-content__inner > h2 { font-weight: 700; }
+.md-content__inner > h3 { font-weight: 650; }
+
+[data-md-color-scheme="slate"] .md-content__inner :is(h1, h2, h3, h4) {
+  color: #fff;
 }
 
 /* ---- Learning-map pilot: homepage and the Stage 0 entry ---- */
@@ -174,6 +185,52 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
     color: var(--aaz-nav-ink);
   }
   .md-sidebar--primary .md-nav__source { border-block-end: 1px solid var(--aaz-nav-border); }
+}
+
+/* The right rail follows headings within this page. The left rail lists pages. */
+.md-sidebar--secondary .md-nav__title {
+  border-block-end: 1px solid var(--aaz-nav-border);
+  color: var(--aaz-nav-ink);
+  font-weight: 750;
+  margin-block-end: .45rem;
+  padding-block-end: .45rem;
+}
+.md-sidebar--secondary .md-nav--secondary > .md-nav__list > .md-nav__item > .md-nav__link {
+  font-weight: 680;
+}
+.md-sidebar--secondary .md-nav__item > .md-nav {
+  border-inline-start: 1px solid var(--aaz-nav-border);
+  margin-inline-start: .2rem;
+  padding-inline-start: .4rem;
+}
+.md-sidebar--secondary .md-nav__link--active {
+  background: var(--aaz-nav-active);
+  border-radius: .25rem;
+  color: var(--aaz-nav-ink);
+  padding: .2rem .3rem;
+}
+
+.md-typeset .aaz-quick-guide {
+  background: var(--aaz-nav-paper);
+  border: 1px solid var(--aaz-nav-border);
+  border-inline-start: 3px solid var(--aaz-nav-accent);
+  border-radius: .45rem;
+  margin-block: 1rem 1.5rem;
+  padding: .8rem 1rem;
+}
+.md-typeset .aaz-quick-guide ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 .6rem;
+  list-style: none;
+  margin: .35rem 0 0;
+}
+.md-typeset .aaz-quick-guide li { margin: 0; }
+.md-typeset .aaz-quick-guide a {
+  align-items: center;
+  display: inline-flex;
+  min-block-size: 44px;
+  padding-inline: .48rem;
 }
 
 .md-main:has(.aaz-landing) { background-color: #f8f4eb; }
