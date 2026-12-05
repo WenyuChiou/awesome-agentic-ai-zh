@@ -360,7 +360,7 @@ def test_model_reference_uses_closed_family_disclosures_and_two_columns(page: Pa
     text = page.read_text(encoding="utf-8")
     blocks = re.findall(
         r'<details class="model-family" markdown="1">\s*<summary>(.*?)</summary>\s*'
-        r'<a id="model-family-[a-z]+"></a>\s*'
+        r'<a id="model-family-[a-z]+" name="user-content-model-family-[a-z]+"></a>\s*'
         r'(<table data-model-family=".*?</table>)(?:(?!<details).)*?</details>', text, re.S,
     )
     assert len(blocks) == 18
@@ -473,7 +473,7 @@ def test_hydrogen_freshness_does_not_revalidate_older_gemini_rows() -> None:
 def test_gemini_reference_keeps_review_dates_below_its_table(page: Path) -> None:
     text = page.read_text(encoding="utf-8")
     assert "<small>Hydrogen" not in text
-    section = text.split('<a id="model-family-gemini"></a>', 1)[1].split("</details>", 1)[0]
+    section = text.split('<a id="model-family-gemini" name="user-content-model-family-gemini"></a>', 1)[1].split("</details>", 1)[0]
     table, notes = section.split("</table>", 1)
     assert "<small>" not in table
     assert re.search(r"<small>[^\n]*2026-12-03 UTC</small>", notes)
@@ -581,7 +581,7 @@ def test_model_index_links_point_inside_family_disclosures(page: Path) -> None:
     visible = text.split("<details", 1)[0]
     overview = re.search(r'<div class="reader-model-picker"[^>]*>(.*?)</div>', visible, re.S)
     assert overview
-    destinations = re.findall(r"\]\(#(model-family-[a-z]+)\)", overview[1])
+    destinations = re.findall(r"\]\(#user-content-(model-family-[a-z]+)\)", overview[1])
     assert set(destinations) == {
         "model-family-gemma", "model-family-llama", "model-family-phi",
         "model-family-claude", "model-family-gpt", "model-family-gemini",
@@ -589,7 +589,8 @@ def test_model_index_links_point_inside_family_disclosures(page: Path) -> None:
     }
     assert len(destinations) == 12
     for target in set(destinations):
-        assert text.count(f'<a id="{target}"></a>') == 1
-        before, after = text.split(f'<a id="{target}"></a>')
+        anchor = f'<a id="{target}" name="user-content-{target}"></a>'
+        assert text.count(anchor) == 1
+        before, after = text.split(anchor)
         assert before.rsplit("<details", 1)[1].startswith(' class="model-family"')
         assert after.lstrip().startswith("<table")

@@ -76,10 +76,10 @@ AI models can run on your own device or on a provider's computers.
 
 | Category | Examples and links | What it means |
 | :--- | :--- | :--- |
-| **Local or self-hosted** | [**Gemma 4 E4B**](#model-family-gemma) · [**Llama 4**](#model-family-llama) · [**Phi-4**](#model-family-phi) | Download the model and run it on your own computer or server. |
-| **General cloud API** | [**Claude Haiku 5.5**](#model-family-claude) · [**GPT-6.2 Sol**](#model-family-gpt) · [**Gemini 4 Hydrogen**](#model-family-gemini) · [**Kimi K3.1 Pro**](#model-family-kimi) | Call the model over the internet for everyday tasks. |
-| **Frontier cloud models** | [**Claude Opus 5.5**](#model-family-claude) · [**GPT-6.2 Astra**](#model-family-gpt) · [**Gemini 4 Carbon**](#model-family-gemini) | Compare these for harder coding or reasoning tasks. |
-| **Both in one family** | [**Qwen**](#model-family-qwen) · [**DeepSeek**](#model-family-deepseek) | Use Qwen4-Max through the API or download Qwen3-4B. DeepSeek offers an API and V4.1 Flash 1017 weights. |
+| **Local or self-hosted** | [**Gemma 4 E4B**](#user-content-model-family-gemma) · [**Llama 4**](#user-content-model-family-llama) · [**Phi-4**](#user-content-model-family-phi) | Download the model and run it on your own computer or server. |
+| **General cloud API** | [**Claude Haiku 5.5**](#user-content-model-family-claude) · [**GPT-6.2 Sol**](#user-content-model-family-gpt) · [**Gemini 4 Hydrogen**](#user-content-model-family-gemini) · [**Kimi K3.1 Pro**](#user-content-model-family-kimi) | Call the model over the internet for everyday tasks. |
+| **Frontier cloud models** | [**Claude Opus 5.5**](#user-content-model-family-claude) · [**GPT-6.2 Astra**](#user-content-model-family-gpt) · [**Gemini 4 Carbon**](#user-content-model-family-gemini) | Compare these for harder coding or reasoning tasks. |
+| **Both in one family** | [**Qwen**](#user-content-model-family-qwen) · [**DeepSeek**](#user-content-model-family-deepseek) | Use Qwen4-Max through the API or download Qwen3-4B. DeepSeek offers an API and V4.1 Flash 1017 weights. |
 
 A **frontier model** is in a provider's most capable tier. The label tells you what level of task it is designed for.
 
@@ -535,7 +535,7 @@ These groups cover the versions described here. Large models may need a dedicate
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/gemma.svg" alt="" width="18" height="18" /> Gemma</strong></summary>
 
-<a id="model-family-gemma"></a>
+<a id="model-family-gemma" name="user-content-model-family-gemma"></a>
 
 <table data-model-family="Gemma" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -567,7 +567,7 @@ These groups cover the versions described here. Large models may need a dedicate
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/llama.svg" alt="" width="18" height="18" /> Llama</strong></summary>
 
-<a id="model-family-llama"></a>
+<a id="model-family-llama" name="user-content-model-family-llama"></a>
 
 <table data-model-family="Llama" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -600,7 +600,7 @@ These groups cover the versions described here. Large models may need a dedicate
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/phi.svg" alt="" width="18" height="18" /> Phi</strong></summary>
 
-<a id="model-family-phi"></a>
+<a id="model-family-phi" name="user-content-model-family-phi"></a>
 
 <table data-model-family="Phi" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -635,7 +635,7 @@ These groups cover the versions described here. Large models may need a dedicate
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/claude.svg" alt="" width="18" height="18" /> Claude</strong></summary>
 
-<a id="model-family-claude"></a>
+<a id="model-family-claude" name="user-content-model-family-claude"></a>
 
 <table data-model-family="Claude" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -677,7 +677,7 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/openai.svg" alt="" width="18" height="18" /></picture> GPT</strong></summary>
 
-<a id="model-family-gpt"></a>
+<a id="model-family-gpt" name="user-content-model-family-gpt"></a>
 
 <table data-model-family="GPT" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -725,7 +725,7 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/gemini.svg" alt="" width="18" height="18" /> Gemini</strong></summary>
 
-<a id="model-family-gemini"></a>
+<a id="model-family-gemini" name="user-content-model-family-gemini"></a>
 
 <table data-model-family="Gemini" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -782,7 +782,7 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/grok.png" alt="" width="18" height="18" /> Grok</strong></summary>
 
-<a id="model-family-grok"></a>
+<a id="model-family-grok" name="user-content-model-family-grok"></a>
 
 <table data-model-family="Grok" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -814,7 +814,7 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><picture><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/jev-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/jev.svg" alt="" width="18" height="18" /></picture> Jev (TypeSafe AI)</strong></summary>
 
-<a id="model-family-jev"></a>
+<a id="model-family-jev" name="user-content-model-family-jev"></a>
 
 <table data-model-family="Jev (TypeSafe AI)" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -852,7 +852,7 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/qwen.svg" alt="" width="18" height="18" /> Qwen</strong></summary>
 
-<a id="model-family-qwen"></a>
+<a id="model-family-qwen" name="user-content-model-family-qwen"></a>
 
 <table data-model-family="Qwen" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -888,7 +888,7 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/deepseek.svg" alt="" width="18" height="18" /> DeepSeek</strong></summary>
 
-<a id="model-family-deepseek"></a>
+<a id="model-family-deepseek" name="user-content-model-family-deepseek"></a>
 
 <table data-model-family="DeepSeek" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -923,7 +923,7 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><picture><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/kimi-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/kimi.svg" alt="" width="18" height="18" /></picture> Kimi</strong></summary>
 
-<a id="model-family-kimi"></a>
+<a id="model-family-kimi" name="user-content-model-family-kimi"></a>
 
 <table data-model-family="Kimi" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -964,7 +964,7 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/minimax.svg" alt="" width="18" height="18" /> MiniMax</strong></summary>
 
-<a id="model-family-minimax"></a>
+<a id="model-family-minimax" name="user-content-model-family-minimax"></a>
 
 <table data-model-family="MiniMax" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -996,7 +996,7 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/muse.webp" alt="" width="18" height="18" /> Muse</strong></summary>
 
-<a id="model-family-muse"></a>
+<a id="model-family-muse" name="user-content-model-family-muse"></a>
 
 <table data-model-family="Muse" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -1032,7 +1032,7 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/mistral.svg" alt="" width="18" height="18" /> Mistral</strong></summary>
 
-<a id="model-family-mistral"></a>
+<a id="model-family-mistral" name="user-content-model-family-mistral"></a>
 
 <table data-model-family="Mistral" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -1070,7 +1070,7 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/hunyuan.svg" alt="" width="18" height="18" /> Hunyuan</strong></summary>
 
-<a id="model-family-hunyuan"></a>
+<a id="model-family-hunyuan" name="user-content-model-family-hunyuan"></a>
 
 <table data-model-family="Hunyuan" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -1102,7 +1102,7 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/glm.svg" alt="" width="18" height="18" /> GLM</strong></summary>
 
-<a id="model-family-glm"></a>
+<a id="model-family-glm" name="user-content-model-family-glm"></a>
 
 <table data-model-family="GLM" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -1138,7 +1138,7 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><picture><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/mimo-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/mimo.svg" alt="" width="18" height="18" /></picture> MiMo</strong></summary>
 
-<a id="model-family-mimo"></a>
+<a id="model-family-mimo" name="user-content-model-family-mimo"></a>
 
 <table data-model-family="MiMo" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
@@ -1172,7 +1172,7 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 <details class="model-family" markdown="1">
 <summary><strong class="aaz-model-family-title"><picture><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/yi-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/yi.svg" alt="" width="18" height="18" /></picture> Yi</strong></summary>
 
-<a id="model-family-yi"></a>
+<a id="model-family-yi" name="user-content-model-family-yi"></a>
 
 <table data-model-family="Yi" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
