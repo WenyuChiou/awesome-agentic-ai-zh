@@ -581,7 +581,7 @@ def test_model_index_links_point_inside_family_disclosures(page: Path) -> None:
     visible = text.split("<details", 1)[0]
     overview = re.search(r'<div class="reader-model-picker"[^>]*>(.*?)</div>', visible, re.S)
     assert overview
-    destinations = re.findall(r"\]\(#user-content-(model-family-[a-z]+)\)", overview[1])
+    destinations = re.findall(r'href="#user-content-(model-family-[a-z]+)"', overview[1])
     assert set(destinations) == {
         "model-family-gemma", "model-family-llama", "model-family-phi",
         "model-family-claude", "model-family-gpt", "model-family-gemini",

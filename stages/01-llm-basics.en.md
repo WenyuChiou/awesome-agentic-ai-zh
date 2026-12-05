@@ -76,10 +76,10 @@ AI models can run on your own device or on a provider's computers.
 
 | Category | Examples and links | What it means |
 | :--- | :--- | :--- |
-| **Local or self-hosted** | [**Gemma 4 E4B**](#user-content-model-family-gemma) · [**Llama 4**](#user-content-model-family-llama) · [**Phi-4**](#user-content-model-family-phi) | Download the model and run it on your own computer or server. |
-| **General cloud API** | [**Claude Haiku 5.5**](#user-content-model-family-claude) · [**GPT-6.2 Sol**](#user-content-model-family-gpt) · [**Gemini 4 Hydrogen**](#user-content-model-family-gemini) · [**Kimi K3.1 Pro**](#user-content-model-family-kimi) | Call the model over the internet for everyday tasks. |
-| **Frontier cloud models** | [**Claude Opus 5.5**](#user-content-model-family-claude) · [**GPT-6.2 Astra**](#user-content-model-family-gpt) · [**Gemini 4 Carbon**](#user-content-model-family-gemini) | Compare these for harder coding or reasoning tasks. |
-| **Both in one family** | [**Qwen**](#user-content-model-family-qwen) · [**DeepSeek**](#user-content-model-family-deepseek) | Use Qwen4-Max through the API or download Qwen3-4B. DeepSeek offers an API and V4.1 Flash 1017 weights. |
+| **Local or self-hosted** | <a href="#user-content-model-family-gemma"><strong>Gemma 4 E4B</strong></a> · <a href="#user-content-model-family-llama"><strong>Llama 4</strong></a> · <a href="#user-content-model-family-phi"><strong>Phi-4</strong></a> | Download the model and run it on your own computer or server. |
+| **General cloud API** | <a href="#user-content-model-family-claude"><strong>Claude Haiku 5.5</strong></a> · <a href="#user-content-model-family-gpt"><strong>GPT-6.2 Sol</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Hydrogen</strong></a> · <a href="#user-content-model-family-kimi"><strong>Kimi K3.1 Pro</strong></a> | Call the model over the internet for everyday tasks. |
+| **Frontier cloud models** | <a href="#user-content-model-family-claude"><strong>Claude Opus 5.5</strong></a> · <a href="#user-content-model-family-gpt"><strong>GPT-6.2 Astra</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Carbon</strong></a> | Compare these for harder coding or reasoning tasks. |
+| **Both in one family** | <a href="#user-content-model-family-qwen"><strong>Qwen</strong></a> · <a href="#user-content-model-family-deepseek"><strong>DeepSeek</strong></a> | Use Qwen4-Max through the API or download Qwen3-4B. DeepSeek offers an API and V4.1 Flash 1017 weights. |
 
 A **frontier model** is in a provider's most capable tier. The label tells you what level of task it is designed for.
 

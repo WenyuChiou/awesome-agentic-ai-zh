@@ -76,10 +76,10 @@ AI 模型可以在你自己的设备上运行，也可以在服务商的电脑�
 
 | 分类 | 示例与链接 | 说明 |
 | :--- | :--- | :--- |
-| **本机或自建部署** | [**Gemma 4 E4B**](#user-content-model-family-gemma) · [**Llama 4**](#user-content-model-family-llama) · [**Phi-4**](#user-content-model-family-phi) | 下载后在自己的电脑或服务器运行。 |
-| **通用云端 API** | [**Claude Haiku 5.5**](#user-content-model-family-claude) · [**GPT-6.2 Sol**](#user-content-model-family-gpt) · [**Gemini 4 Hydrogen**](#user-content-model-family-gemini) · [**Kimi K3.1 Pro**](#user-content-model-family-kimi) | 通过网络调用，适合日常任务。 |
-| **云端高阶模型** | [**Claude Opus 5.5**](#user-content-model-family-claude) · [**GPT-6.2 Astra**](#user-content-model-family-gpt) · [**Gemini 4 Carbon**](#user-content-model-family-gemini) | 遇到较难的编程或推理任务再比较。 |
-| **同一家族两种都有** | [**Qwen**](#user-content-model-family-qwen) · [**DeepSeek**](#user-content-model-family-deepseek) | Qwen4-Max 走 API，Qwen3-4B 可下载。DeepSeek 有 API，也提供 V4.1 Flash 1017 权重。 |
+| **本机或自建部署** | <a href="#user-content-model-family-gemma"><strong>Gemma 4 E4B</strong></a> · <a href="#user-content-model-family-llama"><strong>Llama 4</strong></a> · <a href="#user-content-model-family-phi"><strong>Phi-4</strong></a> | 下载后在自己的电脑或服务器运行。 |
+| **通用云端 API** | <a href="#user-content-model-family-claude"><strong>Claude Haiku 5.5</strong></a> · <a href="#user-content-model-family-gpt"><strong>GPT-6.2 Sol</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Hydrogen</strong></a> · <a href="#user-content-model-family-kimi"><strong>Kimi K3.1 Pro</strong></a> | 通过网络调用，适合日常任务。 |
+| **云端高阶模型** | <a href="#user-content-model-family-claude"><strong>Claude Opus 5.5</strong></a> · <a href="#user-content-model-family-gpt"><strong>GPT-6.2 Astra</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Carbon</strong></a> | 遇到较难的编程或推理任务再比较。 |
+| **同一家族两种都有** | <a href="#user-content-model-family-qwen"><strong>Qwen</strong></a> · <a href="#user-content-model-family-deepseek"><strong>DeepSeek</strong></a> | Qwen4-Max 走 API，Qwen3-4B 可下载。DeepSeek 有 API，也提供 V4.1 Flash 1017 权重。 |
 
 **Frontier Model（前沿模型）** 指各家能力较高的一级。“前沿”说的是能处理多难的任务。
 

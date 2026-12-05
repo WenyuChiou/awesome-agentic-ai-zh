@@ -93,7 +93,7 @@ def test_model_numbers_ids_urls_and_groups_match_across_locales() -> None:
 def test_new_model_choices_stay_visible_without_redating_other_facts(locale: str) -> None:
     text = page(locale)
     visible = text.split("<details", maxsplit=1)[0]
-    assert "**GPT-6.2 Sol**" in visible and "Astra" in visible
+    assert "<strong>GPT-6.2 Sol</strong>" in visible and "Astra" in visible
     assert "Kimi K3.1 Pro**" in visible
     assert "verified_on=2026-09-22" in text
     dates = "\n".join(line for line in text.splitlines() if line.startswith("<small>"))
