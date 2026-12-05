@@ -354,6 +354,50 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
   }
 }
 
+/* Unaltered assets from antigravity.google/press and openai.com/brand/. */
+.md-typeset .aaz-brand-links {
+  display: grid;
+  gap: .55rem;
+  list-style: none;
+  margin: .8rem 0 1.2rem;
+  padding: 0;
+}
+
+.md-typeset .aaz-brand-links > li {
+  background: var(--aaz-nav-paper);
+  border: 1px solid var(--aaz-nav-border);
+  border-radius: .32rem;
+  margin: 0;
+  padding: .3rem .65rem;
+}
+
+.md-typeset .aaz-brand-links a {
+  align-items: center;
+  display: inline-flex;
+  gap: .35rem;
+  min-block-size: 44px;
+  vertical-align: middle;
+}
+
+.md-typeset .aaz-brand-icon {
+  block-size: 24px;
+  inline-size: 24px;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+.md-typeset .aaz-brand-links picture {
+  align-items: center;
+  background: #fff;
+  border-radius: .2rem;
+  display: inline-flex;
+  padding: 4px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .md-typeset .aaz-brand-links picture { background: #222; }
+}
+
 .md-main__inner:has(.aaz-landing),
 .md-content__inner:has(> .aaz-landing) {
   margin-block-start: 0;

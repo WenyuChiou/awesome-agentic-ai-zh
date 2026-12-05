@@ -192,6 +192,15 @@ Only the most-used entrances are here; the full list is in [RESOURCES.en.md](RES
 </table>
 </div>
 
+### AI tools and model providers
+
+<ul class="aaz-brand-links" role="list">
+<li><a href="https://code.claude.com/docs/en/overview"><strong>Anthropic · Claude Code</strong></a> · An AI assistant that works with project files from the terminal.</li>
+<li><a href="https://antigravity.google/"><img class="aaz-brand-icon" src="resources/ui/brands/antigravity.svg" alt="" width="24" height="24"> <strong>Google Antigravity</strong></a> · A platform for writing code and running commands with AI agents.</li>
+<li><a href="https://openai.com/codex/"><picture><source media="(prefers-color-scheme: dark)" srcset="resources/ui/brands/openai-dark.svg"><img class="aaz-brand-icon" src="resources/ui/brands/openai.svg" alt="" width="24" height="24"></picture> <strong>OpenAI</strong></a> · Makes GPT models and Codex, its AI coding assistant.</li>
+<li><a href="https://www.deepseek.com/"><strong>DeepSeek</strong></a> · Provides language models you can call through an API.</li>
+</ul>
+
 ## 🤝 Help improve this map
 
 - Wrong content, broken links, or stale information: open an [Issue](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues).

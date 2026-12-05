@@ -192,6 +192,15 @@ Track A 完成 A3 后，可开始 [Capstone 项目](CAPSTONE.zh-Hans.md)。Track
 </table>
 </div>
 
+### 认识这些 AI 工具与模型
+
+<ul class="aaz-brand-links" role="list">
+<li><a href="https://code.claude.com/docs/en/overview"><strong>Anthropic · Claude Code</strong></a> · 在终端里操作项目文件的 AI 助手。</li>
+<li><a href="https://antigravity.google/"><img class="aaz-brand-icon" src="resources/ui/brands/antigravity.svg" alt="" width="24" height="24"> <strong>Google Antigravity</strong></a> · 用 AI 助手写代码、运行命令的开发平台。</li>
+<li><a href="https://openai.com/codex/"><picture><source media="(prefers-color-scheme: dark)" srcset="resources/ui/brands/openai-dark.svg"><img class="aaz-brand-icon" src="resources/ui/brands/openai.svg" alt="" width="24" height="24"></picture> <strong>OpenAI</strong></a> · 开发 GPT 模型，并提供 Codex 编程助手。</li>
+<li><a href="https://www.deepseek.com/"><strong>DeepSeek</strong></a> · 提供可通过 API 使用的语言模型。</li>
+</ul>
+
 ## 🤝 一起改进这张地图
 
 - 内容错误、失效链接或过时信息：请开 [Issue](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues)。

@@ -57,6 +57,7 @@ _HTML_LINK = re.compile(
     r'(?P<href>[^"\']+)(?P=quote)',
     re.IGNORECASE,
 )
+_BRAND_ASSET = re.compile(r'(?P<attr>\b(?:src|srcset)=")(?P<path>resources/ui/brands/[a-z-]+\.svg)(?=")')
 _GITHUB_BLOB_ROOT = "https://github.com/WenyuChiou/awesome-agentic-ai-zh/blob/main/"
 _THEME_SEARCH_SHARE = re.compile(
     r'(<a\b(?=[^>]*\bdata-md-component=["\']search-share["\'])'
@@ -544,6 +545,12 @@ def on_page_content(html: str, *, page, config, files) -> str:
     src = (getattr(page.file, "src_path", "") or "").replace("\\", "/")
     del config, files
     html = rewrite_local_html_links(html, src_path=src, page_url=page.url)
+    if 'class="aaz-brand-links"' in html:
+        from mkdocs.utils import get_relative_url
+
+        html = _BRAND_ASSET.sub(
+            lambda match: match["attr"] + get_relative_url(match["path"], page.url), html
+        )
     locale = _locale_for_page(src, page.url)
     if src.endswith(".md"):
         stem, _ = _strip_locale_suffix(src)

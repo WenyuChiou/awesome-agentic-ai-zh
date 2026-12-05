@@ -183,6 +183,15 @@ Stage 8 建議接在 A3 後，完成 A3 即可開始 Track A 的結業專題。S
   </a></li>
 </ul>
 
+## 認識這些 AI 工具與模型
+
+<ul class="aaz-brand-links" role="list">
+<li><a href="https://code.claude.com/docs/en/overview"><strong>Anthropic · Claude Code</strong></a> · 用終端機操作專案檔案的 AI 助手。</li>
+<li><a href="https://antigravity.google/"><img class="aaz-brand-icon" src="resources/ui/brands/antigravity.svg" alt="" width="24" height="24"> <strong>Google Antigravity</strong></a> · 用 AI 助手寫程式、跑指令的開發平台。</li>
+<li><a href="https://openai.com/codex/"><picture><source media="(prefers-color-scheme: dark)" srcset="resources/ui/brands/openai-dark.svg"><img class="aaz-brand-icon" src="resources/ui/brands/openai.svg" alt="" width="24" height="24"></picture> <strong>OpenAI</strong></a> · 開發 GPT 模型，並提供 Codex 程式開發助手。</li>
+<li><a href="https://www.deepseek.com/"><strong>DeepSeek</strong></a> · 提供可透過 API 使用的語言模型。</li>
+</ul>
+
 [專案說明](README.md)
 
 </div>

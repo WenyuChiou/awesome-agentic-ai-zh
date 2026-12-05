@@ -8,6 +8,8 @@ Format: `YYYY-MM-DD · category · 1-line summary (commit-sha)`.
 
 ## 2026-12-04
 
+- **site / 工具辨識** · 三語 README 和文件站首頁新增四個 AI 工具與模型供應商的官方入口，並使用 Google Antigravity 與 OpenAI 的原版標誌。
+
 - **site / Stage 5 章首** · 三語文件站使用低彩度章首與原創 Skill 插畫，提供直達白話解釋和動手練習的入口。首頁的無字品牌圖由共用樣式載入。
 
 - **site / 側欄與 GitHub 入口** · 三語導航標示目前所在頁和路線。頁首改用 GitHub 專案圖示，並加上維護者個人頁頭像。

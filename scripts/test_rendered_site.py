@@ -458,3 +458,28 @@ def test_stage_5_cover_reuses_heading_and_links_to_local_fragments(
         opening + lead + f'<h3 id="{definition}">Skill</h3>', page=page, config=None, files=None
     )
     assert 'class="aaz-stage-cover"' not in without_exercise
+
+
+@pytest.mark.parametrize(
+    ("path", "url", "prefix"),
+    [
+        ("index.md", "", ""),
+        ("about.zh-Hans.md", "zh-Hans/about/", "../../"),
+        ("index.en.md", "en/", "../"),
+    ],
+)
+def test_local_brand_assets_follow_the_site_url(path, url, prefix):
+    page = SimpleNamespace(url=url, file=SimpleNamespace(src_path=path))
+    raw = (
+        '<ul class="aaz-brand-links" role="list"><li><a href="https://openai.com/codex/">'
+        '<picture><source media="(prefers-color-scheme: dark)" '
+        'srcset="resources/ui/brands/openai-dark.svg"><img class="aaz-brand-icon" '
+        'src="resources/ui/brands/openai.svg" alt=""></picture> <strong>OpenAI</strong>'
+        '</a></li></ul>'
+    )
+
+    result = hooks.on_page_content(raw, page=page, config=None, files=None)
+
+    assert f'srcset="{prefix}resources/ui/brands/openai-dark.svg"' in result
+    assert f'src="{prefix}resources/ui/brands/openai.svg"' in result
+    assert 'href="https://openai.com/codex/"' in result

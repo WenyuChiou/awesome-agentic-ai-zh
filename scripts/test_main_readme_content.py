@@ -346,7 +346,8 @@ def test_docs_landing_exposes_the_localized_first_steps(locale: str, page: Path)
             f"{name}{suffix}.md" for name in route
         ]
     assert html.index('class="aaz-map-foundation"') < html.index('class="aaz-map-tracks"')
-    assert len(re.findall(r'<(?:ul|ol)[^>]*role="list"', html)) == 5
+    # Three route lists, the role and stage lists, and the brand reference list.
+    assert len(re.findall(r'<(?:ul|ol)[^>]*role="list"', html)) == 6
     assert not re.search(r'</span><span class="aaz-route-(?:title|result)"', html)
 
 
@@ -499,9 +500,16 @@ def test_homepage_is_shorter_without_deleting_key_terms(page: Path) -> None:
     ):
         assert measured.count(delivery_url) == 1
         measured = measured.replace(delivery_url, "greptile-url")
+    # Count the visible tool names and descriptions without the image/link markup.
+    measured = re.sub(
+        r'<ul class="aaz-brand-links" role="list">\n(.*?)\n</ul>',
+        lambda match: re.sub(r"<[^>]*>", "", match[1]),
+        measured,
+        flags=re.DOTALL,
+    )
     content = measured[measured.index("# awesome-agentic-ai-zh"):]
     assert len(measured) - len(content) <= 550
-    assert len(content) <= (14_277 if page == PAGES["en"] else 14_000)
+    assert len(content) <= (14_630 if page == PAGES["en"] else 14_000)
     assert len(measured.splitlines()) <= 230
     for banned in ("240+", "81+", "Agent Workflow Audit", "mv starter.py"):
         assert banned not in text
@@ -542,3 +550,24 @@ def test_homepage_route_tables_keep_names_and_complete_visible_fields(page: Path
             assert 'width="260"' in table
         if index == 3:
             assert 'width="260"' not in table  # long formal titles retain auto width
+
+
+@pytest.mark.parametrize("locale", PAGES)
+def test_tool_brand_references_match_in_readme_and_website(locale):
+    def brands(page):
+        block = _text(page).split('<ul class="aaz-brand-links" role="list">', 1)[1].split("</ul>", 1)[0]
+        links = re.findall(r'<a href="([^"]+)">.*?<strong>([^<]+)</strong>', block)
+        images = re.findall(r'(?:src|srcset)="(resources/ui/brands/[^"]+)"', block)
+        return links, images
+
+    repo_links, repo_images = brands(PAGES[locale])
+    assert brands(LANDING_PAGES[locale]) == (repo_links, repo_images)
+    assert [name for _, name in repo_links] == [
+        "Anthropic · Claude Code", "Google Antigravity", "OpenAI", "DeepSeek",
+    ]
+    assert repo_images == [
+        "resources/ui/brands/antigravity.svg",
+        "resources/ui/brands/openai-dark.svg",
+        "resources/ui/brands/openai.svg",
+    ]
+    assert all((ROOT / path).is_file() for path in repo_images)
