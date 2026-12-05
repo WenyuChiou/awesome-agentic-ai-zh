@@ -203,13 +203,19 @@ def _banner_html(image: str, src: str, locale: str, *, role_diagram: bool = Fals
     if role_diagram:
         alt = _attribute(image, "alt") or "diagram"
         aria_label = html_lib.escape(f"{label}: {alt}", quote=True)
+        summary = {
+            "zh-TW": "展開讀者分流圖",
+            "zh-Hans": "展开读者分流图",
+            "en": "Open the reader route diagram",
+        }.get(locale, "展開讀者分流圖")
         return (
+            f"<details><summary>{summary}</summary>\n"
             f'<figure class="aaz-diagram aaz-banner" {attributes}>\n'
             '<a class="aaz-diagram__image-link" '
             f'href="{html_lib.escape(static, quote=True)}" target="_blank" '
             f'rel="noopener" aria-label="{aria_label}">{image}</a>\n'
             f'<figcaption class="aaz-diagram__caption">{hint}{controls}</figcaption>\n'
-            "</figure>"
+            "</figure></details>"
         )
     return (
         f'<div class="aaz-banner" {attributes}>\n'
@@ -541,6 +547,37 @@ def _stage_5_cover(content: str, *, locale: str, page_url: str) -> str:
     )
 
 
+_GUIDE_TITLES = {"zh-TW": "怎麼用這份教材", "zh-Hans": "怎么用这份教材", "en": "How to use this curriculum"}
+_GUIDE_LINKS = {
+    "zh-TW": ("快速掃讀", "先跑範例", "六步練習", "卡住時", "個人進度清單"),
+    "zh-Hans": ("快速浏览", "先跑示例", "六步练习", "卡住时", "个人进度清单"),
+    "en": ("Quick guide", "Run the starter", "Six steps", "Get unstuck", "Personal checklist"),
+}
+_GUIDE_FRAGMENTS = ("先認識-starterpy", "六步學習循環", "如果卡住")
+
+
+def _quick_guide(content: str, *, locale: str, page_url: str) -> str:
+    """Place jump links after the introduction without changing heading IDs."""
+    from mkdocs.utils import get_relative_url
+
+    opening = re.match(r"\s*<h1\b[^>]*>.*?</h1>\s*<p>.*?</p>", content, re.DOTALL)
+    if not opening or not all(f'id="{key}"' in content for key in _GUIDE_FRAGMENTS):
+        return content
+    title, *labels, checklist = _GUIDE_LINKS[locale]
+    jump_links = zip((f"#{key}" for key in _GUIDE_FRAGMENTS), labels, strict=True)
+    progress = get_relative_url(_site_path_for_source("PROGRESS.md", locale=locale), page_url)
+    links = [*jump_links, (progress, checklist)]
+    items = "".join(f'<li><a href="{href}">{label}</a></li>' for href, label in links)
+    panel = f'<nav class="aaz-quick-guide" aria-label="{title}"><strong>{title}</strong><ul>{items}</ul></nav>'
+    intro = re.sub(
+        r"(<h1\b[^>]*>)[^<]+(?=<a\b|</h1>)",
+        lambda match: match[1] + _GUIDE_TITLES[locale],
+        opening[0],
+        count=1,
+    )
+    return f"{intro}\n{panel}\n{content[opening.end():]}"
+
+
 def on_page_content(html: str, *, page, config, files) -> str:
     src = (getattr(page.file, "src_path", "") or "").replace("\\", "/")
     del config, files
@@ -552,6 +589,8 @@ def on_page_content(html: str, *, page, config, files) -> str:
             lambda match: match["attr"] + get_relative_url(match["path"], page.url), html
         )
     locale = _locale_for_page(src, page.url)
+    if src == "docs/HOW_TO_USE.md":
+        html = _quick_guide(html, locale=locale, page_url=page.url)
     if src.endswith(".md"):
         stem, _ = _strip_locale_suffix(src)
         if stem == _STAGE_5:

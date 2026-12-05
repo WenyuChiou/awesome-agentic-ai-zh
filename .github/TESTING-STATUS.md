@@ -55,7 +55,7 @@
 如果你是第一個真的要跑某個 build / workflow 的人：
 
 1. **正式發布**：手動啟動 `Trilingual Release`；確認三語 notes、內容健康報告、鎖定的 main SHA 與空附件清單，再批准 `release` Environment。流程不提供 PDF 開關。
-2. **跑 `bash scripts/build-mdbook.sh` 之前**：先 `cargo install mdbook mdbook-mermaid` 並在 repo root 跑 `mdbook-mermaid install .`；推上去前先本地 `--serve` 看一下
+2. **預覽書本版**：依[建置說明](../scripts/README.md)準備 Python 和 mdBook，再用 `bash scripts/build-mdbook.sh --serve` 開啟本機預覽。
 3. **試 walkthrough 的 Python**：建議用一個全新環境（venv），照 Stage 0 的一次性 install 跑完，遇到任何 import / API 不符的，**請開 issue + PR**——因為這就是「第一手實測」價值最高的時刻
 4. **觸發 CI lint workflow**：開個 throwaway PR 改 `stages/01-llm-basics.md`，故意加 `教程` 這個禁用詞，看 banned-words job 有沒有正常 fail。如果沒抓到，調整 grep 邏輯
 5. **Deploy book 第一次**：repo Settings → Pages → Source: GitHub Actions，然後 push 一次 commit 讓 workflow 跑。看 Actions tab 看結果

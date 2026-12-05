@@ -158,9 +158,8 @@ bash scripts/build-mdbook.sh --serve   # 建好後本機開 server (port 3000)
 
 依賴：
 
-- Rust + cargo（[rustup.rs](https://rustup.rs)）
-- `cargo install mdbook mdbook-mermaid`
-- 第一次跑前：`mdbook-mermaid install .`（會生成 `mermaid.min.js`、`mermaid-init.js`，工作流需要）
+- Python 3.10 以上，可用 `python` 或 `python3`。
+- mdBook 0.4.52，與 Pages 工作流程相同。使用 Rust 安裝時執行 `cargo install mdbook --version 0.4.52 --locked`。
 
 **自動部署**：
 推 main branch 時，[`.github/workflows/docs.yml`](../.github/workflows/docs.yml) 會自動 build mkdocs 站（`/` 首頁）+ mdBook（`/book/`）並 deploy 到 GitHub Pages。單一 workflow 擁有 Pages（兩個 workflow 各自 deploy 會互搶同一個 root，故已合併、刪除舊的 `deploy-book.yml`）。

@@ -144,7 +144,7 @@ audience 切太細會：
 
 ## 加新 branch 的決策樹
 
-![加新 branch 決策樹](../resources/diagrams/add-branch-decision-flow.png)
+先問現有路線是否已能處理這個需求。若能，補一節就好。若仍有一群讀者需要不同的學習順序或完成條件，再考慮開新路線。
 
 ### 範例：要不要加 `for-data-scientists`？
 - pain 已被 for-researcher 涵蓋（文獻 RAG、實驗設計）
