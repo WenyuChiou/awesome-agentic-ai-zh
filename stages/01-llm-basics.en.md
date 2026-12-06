@@ -147,7 +147,11 @@ Read 1–3 before starting the exercises; consult 4–7 when you need model, tok
 
 ### Exercise 1: LLM API (hello world)
 
-**Outcome:** Make a short core call, receive a response, and read output tokens from `usage`. Per-call budget: Ollama $0; Anthropic Haiku: calculate from this call's input/output usage and the 5.5 rates of $0.10/$0.50 for prompts up to 100K tokens ($0.50/$2.50 above 100K). Stage budget: local runs remain $0; add the actual usage from 3–5 cloud runs.
+**Outcome:** Get a reply from the model and read the output token count in `usage`.
+
+**Per-call budget.** Ollama has a $0 model API charge. For Anthropic Haiku 5.5, use the input and output counts from your call. The rate is $0.10/$0.50 for prompts up to 100K tokens and $0.50/$2.50 for longer prompts. Both are USD per million input/output tokens.
+
+**Stage budget.** Local runs still cost $0 in model API fees. Add up the actual charges from 3–5 cloud runs.
 
 The examples use an **SDK** (Software Development Kit) to send requests from your program.
 

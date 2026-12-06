@@ -11,7 +11,7 @@ This stop has one goal: **have a CLI agent perform a read-only check on a test P
 After finishing, you can:
 
 - Give an **MCP** server only one safe scope.
-- Have **CI** automatically produce a reviewable suggestion on a PR.
+- Use **CI** (Continuous Integration) to run an automatic check on a test **PR** (Pull Request) and leave feedback for a person to review.
 - Use **Observability** to understand the usage, time, and result left by one run.
 - Hand the A2 Skill to a teammate and let them rerun it safely.
 

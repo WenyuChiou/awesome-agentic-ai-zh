@@ -4,7 +4,7 @@
 
 > [← A1 — Safely complete your first CLI task](A1-cli-intro.en.md) · **Track A: CLI Power User** Stop 2 · [Next: Stage 5 Track A core](../../stages/05-claude-code-ecosystem.en.md#-entry-requirements-and-reading-paths)
 
-This stop answers one question: **How do you make a CLI agent remember the same way of working when it enters the same repo next time?**
+Each time you start work with a CLI agent, you can have it read the same project rules. This stop shows you how to write down the instructions you would otherwise keep repeating.
 
 You will put rules that must always be known into **Project instructions**, turn frequently repeated steps into a **Skill**, and leave temporary tasks in a **One-off prompt**. It is like changing “explain everything again every day” into “the rules are on the wall, and the toolbox has an instruction card.”
 

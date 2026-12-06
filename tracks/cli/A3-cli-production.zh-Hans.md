@@ -11,7 +11,7 @@
 完成后，你可以：
 
 - 只把一个安全范围交给 **MCP** server。
-- 让 **CI** 在 PR 自动生成一份可检查的建议。
+- 让 **CI**（Continuous Integration，持续集成）的自动检查在测试用 **PR**（Pull Request，合并请求）留下建议，由人检查。
 - 用 **Observability** 看懂一次运行留下的 usage、时间和结果。
 - 把 A2 的 Skill 交给队友，并让对方安全地重新运行。
 
