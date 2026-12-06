@@ -83,6 +83,8 @@ The table below is an entry-point list, not a ranking. The recommendation rating
 </tbody>
 </table>
 
+<small>Mistral Vibe name verified · 2026-12-06 UTC · <a href="https://help.mistral.ai/en/articles/682992-le-chat-is-now-vibe">Official rename notice</a></small>
+
 </details>
 
 ## 🧩 Seven Core Terms to Distinguish

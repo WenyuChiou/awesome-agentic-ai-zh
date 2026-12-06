@@ -83,6 +83,8 @@
 </tbody>
 </table>
 
+<small>Mistral Vibe 名称核查 · 2026-12-06 UTC · <a href="https://help.mistral.ai/en/articles/682992-le-chat-is-now-vibe">官方更名说明</a></small>
+
 </details>
 
 ## 🧩 先分清七个核心词

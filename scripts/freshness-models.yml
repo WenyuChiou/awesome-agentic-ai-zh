@@ -552,6 +552,7 @@ setup_guide_fact_pack:
   verified_on: '2026-08-31'
   provider_entrypoint_updates:
     nvidia_nim_llm_api: '2026-10-15'
+    mistral_vibe: '2026-12-06'
   scope: ['install-paths', 'api-keys', 'authentication', 'provider-entrypoints', 'project-status']
   official_sources:
     claude_api_quickstart: 'https://platform.claude.com/docs/en/get-started'
@@ -564,6 +565,7 @@ setup_guide_fact_pack:
     openai_quickstart: 'https://platform.openai.com/docs/quickstart'
     gemini_openai_compatibility: 'https://ai.google.dev/gemini-api/docs/openai'
     nvidia_nim_llm_api: 'https://docs.api.nvidia.com/nim/reference/llm-apis'
+    mistral_vibe: 'https://help.mistral.ai/en/articles/682992-le-chat-is-now-vibe'
     deepseek_api: 'https://api-docs.deepseek.com/'
     kimi_api: 'https://platform.kimi.com/docs/api/overview'
     alibaba_model_studio: 'https://help.aliyun.com/en/model-studio/base-url'
