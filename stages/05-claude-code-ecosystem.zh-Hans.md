@@ -13,7 +13,7 @@
 - 说明 **CLAUDE.md**、**Skill**、**MCP**、**Hook**、**Plugin** 和 **Subagent** 分别做什么。
 - 先选择最小的组件，不为“看起来厉害”而把简单任务复杂化。
 - 做出一套可共享、可检查、默认安全的 Claude Code 项目配置。
-- 知道何时只用 Claude Code，何时才需要 **Worktree** 或 **Claude Agent SDK**。
+- 分清何时只用 Claude Code。需要在同一个项目开另一个工作目录时，用 **Worktree**。要把 Agent 接入自己的程序时，认识 **Claude Agent SDK**（开发工具包）。
 
 ## 🧩 先认识核心术语
 

@@ -17,7 +17,7 @@ After this stage, you can:
 
 ## 🧩 Eight Core Terms First
 
-- **Workflow / Workflow Graph**: Like following a recipe, then drawing every step and next stop. The program writes the nodes, edges, and branches first; the model only completes work that needs judgment inside the route.
+- A **Workflow / Workflow Graph** is like drawing a recipe as a route. Each step is a **node**. A line to the next step is an **edge**. Different conditions can take different branches. The program defines the route, and the model handles the steps that need judgment.
 - **Framework**: A box of ready-organized building blocks. It connects loops, tools, records, and error handling for you; the larger the box, the more details it can hide.
 - **Agent**: Like an assistant given a goal. The model can decide its next step from the current result, but the program still controls real permissions, validation, and stop conditions.
 - **Orchestration**: Like a traffic controller. It decides who works first and next, who receives the data, and how to recover from a failure.

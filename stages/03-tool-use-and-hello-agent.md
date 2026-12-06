@@ -12,7 +12,7 @@
 
 完成後，你可以：
 
-- 說出 `schema → call → execute → result → answer` 五個步驟。
+- 說出一次工具互動的順序。先定規格，再提出請求、執行工具、拿回結果，最後回答（`schema → call → execute → result → answer`）。
 - 定義一個工具，檢查參數，再安全地執行對應函式。
 - 不靠 framework，寫出有次數上限和停止條件的 **Agent Loop**。
 - 分清 **Function Calling** 與 **Structured Output**，不再把兩者當成同一件事。
