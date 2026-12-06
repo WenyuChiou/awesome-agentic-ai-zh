@@ -19,12 +19,13 @@
 
 **RAG**（Retrieval-Augmented Generation）：先找相关资料，再依资料回答。
 
-![数据经过 Pre-training 和 Post-training，变成可用于 Inference 的模型；Prompt、RAG、Memory、Tools 和 Harness 在 Agent 系统中包住模型，通常不改变模型权重](./diagrams/model-lifecycle-to-agent.zh-Hans.png)
-
 1. **Pre-training（预训练）**：用大量数据建立 Base Model。
 2. **Post-training（后训练）**：用示范、偏好或反馈，让模型更会遵循指令。
 3. **Inference（推理）**：训练完成后，模型收到一次输入并产生一次结果。
-4. **Agent 系统**：把模型和 Prompt、RAG、Memory、Tools、Harness 连接起来完成工作。
+
+**Agent 系统**可用 **Model + Harness** 理解。模型在执行时判断下一步。**Harness（执行架构）**提供工具、检查权限并管理停止条件。提示词、RAG 和记忆也能提供模型需要的信息。
+
+![从数据、预训练、后训练到推理。右侧列出 Agent 系统可搭配的提示词、RAG、记忆、工具与执行架构。](./diagrams/model-lifecycle-to-agent.zh-Hans.png)
 
 ## 🧩 先认识方法，不必先实作
 

@@ -1305,7 +1305,8 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
   .md-typeset .reader-course-picker table:not([class]) td:nth-child(2) {
     font-weight: 600;
   }
-  .md-typeset :is(.reader-course-picker, .reader-model-picker) td:nth-child(2) a {
+  .md-typeset .reader-course-picker td:nth-child(2) a,
+  .md-typeset .reader-model-picker td a {
     align-items: center;
     display: inline-flex;
     min-block-size: 44px;

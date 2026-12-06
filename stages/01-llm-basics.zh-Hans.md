@@ -1,120 +1,112 @@
 # Stage 1 — LLM 基础（LLM Basics）
 
-**LLM**（Large Language Model）：能读写语言的模型。
+**LLM**（Large Language Model，大型语言模型）会根据输入的文字生成回答。
 
 > [繁體中文](./01-llm-basics.md) | [English](./01-llm-basics.en.md) | **简体中文**
 
-> 本章目的：先看懂模型如何从数据走到 Agent，再通过一条可重复的本地到云端路径调用 LLM。你会理解 **Token（词元）**、**Context Window（上下文窗口）** 和 **Temperature（温度）**，也会用成本与延迟解释模型选择。
+> 这一章先看语言模型怎样回答、怎样学习。你会用程序问模型一个问题，再看它读了多少文字、写了多少文字。
 
 <!-- freshness: canonical=stages/01-llm-basics.md; verified_on=2026-09-22; scope=models,pricing,availability,deprecations,model-lifecycle; max_age_days=90 -->
 
 ## 📌 学习目标
 
-完成本阶段后，你可以：
+- 用例子说明语言模型怎样根据输入生成回答。
+- 说明 **Token（词元）**、**Context Window（上下文窗口）**与**Temperature（温度）**各影响什么。
+- 分清训练模型和使用模型的区别。
+- 用程序发出第一个请求，再看响应里的用量。
 
-- 用 Ollama 的本地模型完成第一次 API（Application Programming Interface，让程序调用服务的接口） 调用，再与 Anthropic 做对照。
-- 说出模型从 Pre-training、Post-training 到 Inference 的顺序。
-- 用简单例子解释 token、context window 和 temperature。
-- 从响应的 `usage` 字段读出输入和输出 token。
-- 用输入／输出价格、延迟和数据敏感度解释模型选择。
+## 语言模型怎样回答？
+
+回答时，模型会一小段一小段接着写，直到完成回答或达到上限。
+
+> **你输入**：“小安周二下午有空。小美周二下午或周三上午有空。小文周二下午有空。大家什么时候能开会？”
+>
+> **模型回答**：“周二下午。”
+
+三个人的空闲时间都在你给的文字里。模型根据这些信息找出大家都有空的时间。
 
 ## 三个核心词
 
 ### 1. **Token（词元）**
 
-Token 是模型读写文字时使用的计算单位，也常是 API 的计价单位。可以把它想成句子被切成的一小块积木；一个英文单词可能是一块，也可能被切成几块，中文一个字也不保证只是一块。本章会在练习 2 读取实际 input／output token，再用它估算成本；数量要看 Tokenizer（分词工具），不能用字数精确猜测。
+**Token** 是模型读写文字的小单位，像把句子分成积木。它不一定等于一个字。一个中文字或英文单词有时会拆成几块，由 **Tokenizer（分词工具）** 决定。练习 2 会从响应读出输入和输出的实际数量。
 
 ### 2. **Context Window（上下文窗口）**
 
-Context Window 是模型处理一次请求时可用的 token 空间。它像桌面：指令、资料和历史对话先占位置，模型还要留位置写答案；型号也可能另设较小的最大输出上限，所以两个数字都要查。本章会用它判断长文档何时要删减、摘要或分批。
+**Context Window** 是模型一次能使用的 token 空间，像一张桌子。指令、数据、历史对话和回答都需要空间。处理长文档时，也要留意型号另外设置的输出上限。
 
 ### 3. **Temperature（温度）**
 
-Temperature 是控制采样变化程度的参数。把模型想成每次都从几块候选积木中挑下一块：低值偏向最可能的候选，适合分类或固定格式；高值更常尝试其他候选，适合构思但可能更不稳定。本章把它当成输出稳定度的旋钮；它不会增加模型知识，也不会保证完全可复现。
+**Temperature** 影响模型接着写时怎样选下一块文字。温度低时，模型更常选原本最可能的写法。温度高时，其他写法更容易出现。需要固定格式时可以先试低温，想多找几个点子时可以试高一点。
 
-## 模型如何从数据走到 Agent？
+<a id="模型如何从数据走到-agent" name="user-content-模型如何从数据走到-agent"></a>
 
-- **Pre-training（预训练）**：模型先从大量文字、图像或代码中学习模式。这会改变模型权重（模型内部学到的数值）。
-- **Base Model（基础模型）**：完成预训练的模型，学会接续内容，但还不一定会遵循指令回答。
-- **Post-training（后训练）**：再用示范、偏好或反馈，教模型遵循指令并更安全地完成任务。这一步也会改变权重。常见方法如下。
-    - **SFT**（Supervised Fine-Tuning）：用好的输入和答案教模型模仿。
-    - **DPO**（Direct Preference Optimization）：用较好、较差的答案配对教模型学习偏好。
-    - **RLHF**（Reinforcement Learning from Human Feedback）：把人类反馈用于强化学习。
-    - **RL**（Reinforcement Learning）：让模型依据奖励学习；奖励也可以来自规则。
-- **Instruct Model（指令模型）**：再针对遵循指令做事调整过的模型。
-- **Fine-tuning（微调）**：用较小、较专门的数据继续改变模型权重。Post-training 是广义的后续训练阶段；Fine-tuning 是其中一种常见做法。
-- **Inference（推理）**：训练完成后，模型收到一次输入并产生一次结果。这是在使用模型，不是在重新训练它。
+## 模型怎样学会？
 
-**RAG**（Retrieval-Augmented Generation）：先找相关资料，再依资料回答。
+- **Pre-training（预训练）** 让模型从大量数据中学习模式。学会接续内容的结果叫 **Base Model（基础模型）**。
+- **Post-training（后训练）** 教模型照指令做事。经过指令训练的模型叫 **Instruct Model（指令模型）**。
+- **Fine-tuning（微调）** 用特定数据继续调整模型学到的数值，也就是权重。预训练和后训练也会改变权重。
+- **Inference（推理）** 用训练好的模型处理这次输入。刚才模型根据空闲时间回答“周二下午”，就是一次推理。
 
-**Agent** 不是下一个模型版本。它在运行时用模型判断下一步，可搭配 RAG 和下列组件完成工作；这些组件通常不改模型权重。
+`数据 → Pre-training → Base Model → Post-training → Instruct Model`
 
-- **Prompt（提示词）**：告诉模型任务与规则。
-- **Memory（记忆）**：保存之后要用的信息。
-- **Tools（工具）**：让系统查资料或执行动作。
-- **Harness（执行框架）**：管理工具、规则与停止条件。
+后训练有几种常见做法。
 
-`数据 → Pre-training → Base Model → Post-training → Instruct Model → Inference → Agent 系统`
+- **SFT**（Supervised Fine-Tuning）用示例教模型作答。
+- **DPO**（Direct Preference Optimization）用一组较好和较差的答案教模型分辨偏好。
+- **RLHF**（Reinforcement Learning from Human Feedback）<br>用人的反馈帮助模型学习。
+- **RL**（Reinforcement Learning）让模型根据奖励学习。
 
-![数据经过 Pre-training 和 Post-training，变成可用于 Inference 的模型；Prompt、RAG、Memory、Tools 和 Harness 在 Agent 系统中包住模型，通常不改变模型权重](../resources/diagrams/model-lifecycle-to-agent.zh-Hans.png)
+想进一步了解模型怎样调整，可以看[模型训练与调整选修指南](../resources/model-training-guide.zh-Hans.md)。
 
-以下三项是进阶训练选修，初学者可先认识名字：
+- **GRPO**（Group Relative Policy Optimization）比较同一题的多个答案。
+- **LoRA**（Low-Rank Adaptation）只训练附加的小矩阵。
+- **PEFT**（Parameter-Efficient Fine-Tuning）是一组少改参数的方法。
 
-- **GRPO**（Group Relative Policy Optimization）：比较同一问题的多个答案，再根据相对表现学习。
-- **LoRA**（Low-Rank Adaptation）：冻结原来的权重，再训练新增的低秩矩阵。
-- **PEFT**（Parameter-Efficient Fine-Tuning）：只训练较少参数的一组方法。
+指南还会介绍**蒸馏（Distillation）**和**量化（Quantization）**。
 
-想比较模型教模型的 Distillation（蒸馏），或降低数值精度的 Quantization（量化），请打开[模型训练与调整选修指南](../resources/model-training-guide.zh-Hans.md)。初学者不需要在本阶段自己训练模型。
+## Agent 怎样帮我做事？
 
-### 常见的 AI Agent 有哪些？
+刚才，你把三个人的空闲时间打成文字给模型。这次你只说：“帮我找三个人都能开会的时间。”你可以允许 **Agent** 去查日历。
 
-这四种用途可以重叠。
+- **Model（模型）** 看手上的信息，判断下一步。例如，还需要查谁的日历？
+- **Harness（执行架构）** 提供工具、管好权限，把查到的结果交回模型，也负责在需要时暂停或停止。
+
+可以用 **Model + Harness** 记住这两个部分。
+
+**执行前先确认权限。** 你允许 Agent 读取日历后，它找到周二下午。它先把时间给你看，等你同意才发邀请。
+
+**Prompt（提示词）** 告诉模型任务和规则。**Tools（工具）** 可以查资料或执行动作。**Memory（记忆）** 保存之后会用到的信息。**RAG**（Retrieval-Augmented Generation，检索增强生成）先找资料，再让模型用找到的资料回答。
+
+![从数据、预训练、后训练到推理。右侧列出 Agent 系统可搭配的提示词、RAG、记忆、工具与执行架构。](../resources/diagrams/model-lifecycle-to-agent.zh-Hans.png)
+
+图的左边先讲模型怎样学习。**推理**是用训练好的模型回答问题。图右边接着说明，Agent 怎样用这个模型和工具做事。用工具做事通常不会改变模型权重。
+
+<a id="常见的-ai-agent-有哪些" name="user-content-常见的-ai-agent-有哪些"></a>
+
+### Agent 可以帮你做哪些事？
+
+同一个 Agent 可以帮你做不只一种事。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="四种常见的 Agent 用途" markdown="1">
 
-| 常见类型 | 能帮你做什么？ |
+| 常见用途 | 例如请它做什么？ |
 | :--- | :--- |
-| **个人 Agent（Personal Agent）** | 比对日历，找出大家都能开会的时间。 |
-| **软件开发 Agent（Coding Agent）** | 修改代码，再运行测试检查结果。 |
-| **研究 Agent（Research Agent）** | 查找资料、核对来源，再整理重点。 |
-| **业务流程 Agent（Business Workflow Agent）** | 给客服工单分类，遇到特殊情况就提醒人。 |
+| **个人 Agent（Personal Agent）** | 查日历找空闲时间，等你点头再发邀请。 |
+| **软件开发 Agent（Coding Agent）** | 修一个代码错误，再运行测试确认。 |
+| **研究 Agent（Research Agent）** | 找几个资料来源，核对后整理要点，附上链接。 |
+| **业务流程 Agent（Business Workflow Agent）** | 把客服问题分给合适的团队，拿不准时交给同事。 |
 
 </div>
 
-**例子｜请个人 Agent 帮你找开会时间**
+## 第一次练习怎样开始？
 
-1. 你交代目标，并允许它读取相关日历。
-2. 有人周二下午没空，它就去找别的时段。
-3. 它把找到的时间给你看，等你确认才发出邀请。
+两条路做同一件事：发出一句话，看到模型回答。用程序发出这个请求时，会通过 **API**（Application Programming Interface，应用程序接口）。
 
-## 场景式模型选择器
+- **在自己的电脑运行一次**：[练习 1 · 本地 Ollama](#user-content-practice-1-local)。这条路没有供应商的模型 API 费用。
+- **用已有的云端 API 密钥运行一次**：[练习 1 · 云端 Anthropic](#user-content-practice-1-cloud)。先确认费率。
 
-### 模型在哪里运行？
-
-AI 模型可以在你自己的设备上运行，也可以在服务商的电脑上运行。
-
-<div class="reader-model-picker" markdown="1">
-
-| 分类 | 示例与链接 | 说明 |
-| :--- | :--- | :--- |
-| **本机或自建部署** | <a href="#user-content-model-family-gemma"><strong>Gemma 4 E4B</strong></a> · <a href="#user-content-model-family-llama"><strong>Llama 4</strong></a> · <a href="#user-content-model-family-phi"><strong>Phi-4</strong></a> | 下载后在自己的电脑或服务器运行。 |
-| **通用云端 API** | <a href="#user-content-model-family-claude"><strong>Claude Haiku 5.5</strong></a> · <a href="#user-content-model-family-gpt"><strong>GPT-6.2 Sol</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Hydrogen</strong></a> · <a href="#user-content-model-family-kimi"><strong>Kimi K3.1 Pro</strong></a> | 通过网络调用，适合日常任务。 |
-| **云端高阶模型** | <a href="#user-content-model-family-claude"><strong>Claude Opus 5.5</strong></a> · <a href="#user-content-model-family-gpt"><strong>GPT-6.2 Astra</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Carbon</strong></a> | 遇到较难的编程或推理任务再比较。 |
-| **同一家族两种都有** | <a href="#user-content-model-family-qwen"><strong>Qwen</strong></a> · <a href="#user-content-model-family-deepseek"><strong>DeepSeek</strong></a> | Qwen4-Max 走 API，Qwen3-4B 可下载。DeepSeek 有 API，也提供 V4.1 Flash 1017 权重。 |
-
-**Frontier Model（前沿模型）** 指各家能力较高的一级。“前沿”说的是能处理多难的任务。
-
-下载**开放权重**（模型算答案要用的文件），用自己的电脑或服务器运行。先确认该版本的许可和硬件要求。
-
-要读长文档，也可试 **Kimi K3.1 Pro**。编写程序连接云端时，可使用供应商的 **SDK（Software Development Kit，开发工具包）**。
-
-**Typed Decision Model（类型化决策模型）** 只从预设答案中选择、评分或返回概率。TypeSafe AI 的 **Jev** 属于这类，不能用来聊天、摘要或编程。
-
-**判断不是授权**：程序仍须检查权限；寄信、付款或删文件前先请人确认。
-
-</div>
-
-**Gemini 4 Carbon** 和 **Gemini 4 Neon** 可通过付费 API 使用。复杂编程先试 Neon，长时间难题再试 Carbon。
+看到回答后，再从响应的 `usage` 看这次读了多少、写了多少。想比较其他型号，再[查模型规格](#user-content-model-reference)。
 
 ## 🚪 进入条件
 
@@ -157,8 +149,12 @@ Path A 需要 [Ollama](https://ollama.com)、`pip install openai` 和 `ollama pu
 
 **成果：** 用几行核心代码取得响应，并从 `usage` 读出输出 token。单次预算：Ollama $0；Anthropic Haiku 按本次 input／output usage 与 5.5 的 `$0.10/$0.50` 短提示费率（提示超过 100K token 时为 `$0.50/$2.50`）计算。阶段预算：本地反复运行仍为 $0；云端累加 3–5 次的实际 usage。
 
+示例用 **SDK**（Software Development Kit，开发工具包）帮助程序发送请求。
+
 <details markdown="1" open>
 <summary>📋 <b>起手码 — Path A（本地 Ollama <code>gemma4:e4b</code>、默认）</b>（复制到 <code>practice_1.py</code>，运行 <code>python practice_1.py</code>）</summary>
+
+<a id="practice-1-local" name="user-content-practice-1-local"></a>
 
 ```python
 # 需要：pip install openai      （用 OpenAI-compatible SDK 与 Ollama 通信）
@@ -196,6 +192,8 @@ print("✅ 练习 1 通过 — Ollama gemma4:e4b 已能在本地响应，每次 
 
 <details markdown="1">
 <summary>📋 <b>起手码 — Path B（Anthropic API，可选）</b>（复制到 <code>practice_1_anthropic.py</code>）</summary>
+
+<a id="practice-1-cloud" name="user-content-practice-1-cloud"></a>
 
 ```python
 # 需要：pip install anthropic
@@ -541,13 +539,55 @@ print("💡 本次调用为 $0（不含电费）")
 
 </details>
 
+<a id="场景式模型选择器" name="user-content-场景式模型选择器"></a>
+<a id="模型在哪里运行" name="user-content-模型在哪里运行"></a>
+
+### 查模型规格
+
 <details markdown="1">
 <summary>🌐 完整 18 个家族表（官方规格入口）</summary>
 
+<a id="model-reference" name="user-content-model-reference"></a>
+
+先看你想在哪里运行模型，再点型号查价格、限制或许可。同一家族有两种版本时，两边都能找到，完整规格放在同一份详表。
+
+**开放权重** 是可以下载的模型文件。自行运行前先确认许可和硬件要求。**Frontier Model（前沿模型）** 指供应商能力较高的型号，适合在较难的任务中比较。
+
+**Typed Decision Model（类型化决策模型）** 从预设答案中选择、评分或返回概率。TypeSafe AI 的 **Jev** 属于这类。聊天、摘要和写代码请选择文本生成模型。程序仍须检查权限，发邮件、付款或删除文件前先请人确认。
+
+**本地／自建部署（下载后在自己的电脑或服务器运行）**
+
+<div class="reader-model-picker" markdown="1">
+
+| 型号 | 先知道什么 |
+| :--- | :--- |
+| <a href="#user-content-model-family-gemma"><strong>Gemma 4 E4B</strong></a> | 本章本地练习用这个版本。 |
+| <a href="#user-content-model-family-llama"><strong>Llama 4</strong></a> | 自己部署前先查硬件和许可。 |
+| <a href="#user-content-model-family-phi"><strong>Phi-4</strong></a> | 自己部署前先查硬件和许可。 |
+| <a href="#user-content-model-family-qwen"><strong>Qwen3-4B</strong></a> | Qwen 家族的可下载版本。 |
+| <a href="#user-content-model-family-deepseek"><strong>DeepSeek V4.1 Flash 1017</strong></a> | DeepSeek 家族的可下载版本。 |
+
+</div>
+
+**云端 API（通过网络使用供应商的模型）**
+
+<div class="reader-model-picker" markdown="1">
+
+| 型号 | 先知道什么 |
+| :--- | :--- |
+| <a href="#user-content-model-family-claude"><strong>Claude Haiku 5.5</strong></a> · <a href="#user-content-model-family-claude"><strong>Claude Opus 5.5</strong></a> | Haiku 可用来做本章练习。较难的任务再比较 Opus（高阶）。 |
+| <a href="#user-content-model-family-gpt"><strong>GPT-6.2 Sol</strong></a> · <a href="#user-content-model-family-gpt"><strong>GPT-6.2 Astra</strong></a> | 一般任务可以先试 Sol。较难的任务再比较 Astra（高阶）。 |
+| <a href="#user-content-model-family-gemini"><strong>Gemini 4 Hydrogen</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Neon</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Carbon</strong></a> | 先查模型支持哪些输入。较难的任务再比较 Carbon（高阶）。 |
+| <a href="#user-content-model-family-kimi"><strong>Kimi K3.1 Pro</strong></a> | 需要读长文档时，先查输入上限。 |
+| <a href="#user-content-model-family-qwen"><strong>Qwen4-Max</strong></a> | Qwen 家族的云端版本。 |
+| <a href="#user-content-model-family-deepseek"><strong>DeepSeek V4.1 Flash</strong></a> | DeepSeek 家族的云端版本。 |
+
+</div>
+
+**Gemini 4 Carbon** 和 **Gemini 4 Neon** 可通过付费 API 使用。复杂编程先试 Neon，长时间难题再试 Carbon。要读长文档，也可试 **Kimi K3.1 Pro**。
+
 没有可靠公开数字就写“官方未公布”。价格通常是 USD／每 1M token；供应商若用别的单位，就按官方单位记录。
 **缓存（cache）** 就像重复使用读过的便条：读取旧内容和写入新内容可能有不同价格。
-
-先展开你想查的家族，再看型号、价格与限制。
 
 这里按本章介绍的版本分组。大模型可能要用专门的服务器。
 
@@ -1223,21 +1263,13 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
 </details>
 
 <details markdown="1">
-<summary>按任务找模型</summary>
+<summary>按任务找模型时要查什么？</summary>
 
-<div class="reader-model-picker" align="center" markdown="1">
-
-| 你的场景 | 先试哪条路 |
-| :--- | :--- |
-| 第一次学 API，想零费用反复试 | **Ollama + `gemma4:e4b`**<br>本地运行，单次 API 成本为 $0，可以反复修改示例。 |
-| 想比较云端质量，数据可以发送出去 | **Claude Haiku 5.5／Sonnet 5.5**<br>Anthropic SDK（Software Development Kit，开发工具和库的工具包） 路径简单，按输入和输出 token 计费。 |
-| OpenAI Agent API | **GPT-6.2 Sol**<br>一般编程与工具任务先用 Sol。难题再试 Astra。 |
-| 长文档、图片或视频 | **Gemini 4 Hydrogen 或 Kimi K3.1 Pro**<br>先查输入格式与用量限制，再用自己的资料测试。 |
-| 中文 API 任务，希望控制用量 | **DeepSeek V4.1 Flash 或 GLM-5.3**<br>比较官方价格、输出限制和可用性，不要只看模型名称。 |
-| 固定选项的分类、评分或分流，结果要直接交给程序 | **Jev 1.13（服务 Early access）**<br>返回 Choice、Score 或 Noul 的概率结果；低置信度或高风险动作仍要交给人或另一个模型。 |
-| 隐私、离线或需要自部署 | **Llama 4、Qwen3-4B、Gemma 4 等开放权重**<br>先估算硬件和授权，再用 Ollama 或其他运行时测量真实速度。 |
-
-</div>
+- **写代码或用工具**：先用自己的小题目比较 GPT-6.2 Sol、Astra 或 Gemini 4 Neon，确认模型支持需要的工具。
+- **长文档、图片或视频**：先查 Gemini 4 Hydrogen 或 Kimi K3.1 Pro 支持哪些输入，再用自己的资料试一次。
+- **中文文字任务**：可以用同一道题比较 DeepSeek V4.1 Flash 和 GLM-5.3 的答案，再看价格、输出上限和可用性。
+- **在固定选项中分类或评分**：Jev 1.13（服务 Early access）返回 Choice、Score 或 Noul 的概率结果。置信度低时请人或另一个模型复查。执行高风险动作前，先请人批准。
+- **离线或自己部署**：先确认 Llama 4、Qwen3-4B 或 Gemma 4 的许可和硬件要求，再测量实际速度。
 
 </details>
 

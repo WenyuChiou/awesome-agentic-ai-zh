@@ -1,120 +1,112 @@
 # Stage 1 — LLM Basics
 
-**LLM** (Large Language Model): a model that reads and writes language.
+An **LLM** (Large Language Model) generates a reply from the text it receives.
 
 > [繁體中文](./01-llm-basics.md) | **English** | [简体中文](./01-llm-basics.zh-Hans.md)
 
-> Purpose: first see how a model moves from data to an Agent, then use a repeatable local-to-cloud path to call an LLM through an API (application programming interface). You will understand **Token**, **Context Window**, and **Temperature**, and explain model choices using cost and latency.
+> First, see how a language model answers and how it learns. Then use a program to ask a model one question and see how much text it read and wrote.
 
 <!-- freshness: canonical=stages/01-llm-basics.md; verified_on=2026-09-22; scope=models,pricing,availability,deprecations,model-lifecycle; max_age_days=90 -->
 
 ## 📌 Learning Goals
 
-By the end of this stage, you can:
+- Use an example to explain how a language model answers from its input.
+- Explain what **Token**, **Context Window**, and **Temperature** tell you.
+- Tell the difference between training a model and using it.
+- Send your first request from a program and read the usage in the reply.
 
-- Make your first API call with a local Ollama model, then compare it with Anthropic.
-- Explain the order from Pre-training and Post-training to Inference.
-- Explain token, context window, and temperature with simple examples.
-- Read input and output token counts from a response's `usage` field.
-- Explain a model choice using input/output price, latency, and data sensitivity.
+## How does a language model answer?
+
+The model writes one small piece at a time until it finishes or reaches a limit.
+
+> **Your input**: “An is free Tuesday afternoon. Mei is free Tuesday afternoon or Wednesday morning. Wen is free Tuesday afternoon. When can everyone meet?”
+>
+> **Model reply**: “Tuesday afternoon.”
+
+You supplied all three people's availability in the text. The model uses that information to find a time that works for everyone.
 
 ## Three Core Terms
 
 ### 1. **Token**
 
-A Token is a unit a model reads and writes; APIs often charge by token. Think of a sentence cut into small blocks: a word may be one block or several, and one Chinese character is not always one block. In Exercise 2, read actual input/output token counts to estimate cost. Character counts are not exact because tokenizers (text-splitting tools) differ.
+A **token** is a small unit of text a model reads or writes, like one building block of a sentence. A token can be smaller than a word. The **Tokenizer** decides how to split the text into these pieces. Exercise 2 shows you how to read the input and output counts from a response.
 
 ### 2. **Context Window**
 
-A Context Window is the token space for one request. Think of a desk: instructions, data, and chat history take space, and the model needs room for its answer. The maximum-output limit may be smaller, so check both numbers. Use them to decide when to trim, summarize, or split a long document.
+A **context window** is the space available for tokens in one request, like the space on a desk. Instructions, data, conversation history, and the reply all need room. Also check the model's separate output limit when working with long documents.
 
 ### 3. **Temperature**
 
-Temperature controls how much sampling varies. Imagine choosing the next block from several candidates: a low value favors the most likely candidate, which suits classification and fixed formats; a high value tries less likely candidates more often, which can help brainstorming but may be less stable. This stage treats it as a knob for output stability; it does not add knowledge or guarantee exact reproducibility.
+**Temperature** affects how the model picks the next piece of text. At a lower temperature it tends to choose the most likely wording. At a higher temperature, other choices are more likely to appear. Try a lower temperature for a fixed format, or a higher one when you want more ideas.
 
-## How a Model Moves from Data to an Agent
+<a id="how-a-model-moves-from-data-to-an-agent" name="user-content-how-a-model-moves-from-data-to-an-agent"></a>
 
-- **Pre-training**: the model learns patterns from large amounts of text, images, or code. This changes model weights, the values learned inside the model.
-- **Base Model**: a pretrained model that learns to continue content; it may not yet follow instructions.
-- **Post-training**: demonstrations, preferences, or feedback teach the model to follow instructions and act more safely. This also changes weights. Common methods include:
-    - **SFT** (Supervised Fine-Tuning): teach the model to imitate good inputs and answers.
-    - **DPO** (Direct Preference Optimization): teach preferences using pairs of better and worse answers.
-    - **RLHF** (Reinforcement Learning from Human Feedback): use human feedback in reinforcement learning.
-    - **RL** (Reinforcement Learning): learn from rewards, which can also come from rules.
-- **Instruct Model**: a model further adapted to follow instructions.
-- **Fine-tuning**: smaller, specialized data is used to continue changing model weights. Post-training is the broad later-training stage; Fine-tuning is one common kind of it.
-- **Inference**: after training, the model receives one input and produces one result. This uses the model; it does not retrain it.
+## How does a model learn?
 
-**RAG** (Retrieval-Augmented Generation): retrieve relevant material, then answer using it.
+- **Pre-training** teaches a model patterns from lots of data. The pretrained **Base Model** can continue the material it is given.
+- **Post-training** can teach the model to follow instructions. A model trained for that purpose is an **Instruct Model**.
+- **Fine-tuning** continues training with specific data to adjust the numbers the model learned, known as weights. Pre-training and post-training also change weights.
+- **Inference** uses a trained model to process an input. The reply “Tuesday afternoon” was one example of inference.
 
-An **Agent** is not the next model version. At runtime it uses a model to choose the next step, and may use RAG and these parts to complete work. These parts usually do not change model weights.
+`Data → Pre-training → Base Model → Post-training → Instruct Model`
 
-- **Prompt**: tells the model the task and rules.
-- **Memory**: saves information for later use.
-- **Tools**: let the system find information or take actions.
-- **Harness**: manages tools, rules, and stopping conditions.
+Here are some common post-training methods.
 
-`Data → Pre-training → Base Model → Post-training → Instruct Model → Inference → Agent system`
+- **SFT** (Supervised Fine-Tuning) teaches the model with example answers.
+- **DPO** (Direct Preference Optimization) teaches the model which answer people prefer by showing it a better and a worse answer.
+- **RLHF** (Reinforcement Learning from Human Feedback)<br>uses feedback from people to help train the model.
+- **RL** (Reinforcement Learning) teaches the model using rewards.
 
-![Data passes through Pre-training and Post-training to make a model ready for Inference; Prompt, RAG, Memory, Tools, and Harness surround the model in an Agent system and usually do not change its weights](../resources/diagrams/model-lifecycle-to-agent.en.png)
+For more on adapting models, see the optional [Model training guide](../resources/model-training-guide.en.md).
 
-The next three methods are advanced electives; beginners only need to recognize their names:
+- **GRPO** (Group Relative Policy Optimization) compares multiple answers to the same question.
+- **LoRA** (Low-Rank Adaptation) trains only the small matrices added to the model.
+- **PEFT** (Parameter-Efficient Fine-Tuning) is a group of methods for updating fewer parameters.
 
-- **GRPO** (Group Relative Policy Optimization): compare several answers to the same question and learn from their relative results.
-- **LoRA** (Low-Rank Adaptation): freeze the original weights and train added low-rank matrices.
-- **PEFT** (Parameter-Efficient Fine-Tuning): a group of methods that trains fewer parameters.
+The guide also covers **distillation** and **quantization**.
 
-To compare Distillation (learning from another model) and Quantization (reducing numerical precision), open the [optional model training and adaptation guide](../resources/model-training-guide.en.md). Beginners do not need to train a model in this stage.
+## How does an agent do work?
 
-### What are some common types of AI agents?
+Earlier, you typed out when all three people were free. This time you just say, “Find a time when all three people can meet.” You can give an **agent** permission to check the calendars.
 
-One agent can fill more than one role.
+- The **Model** uses what it knows so far to choose a next step. Whose calendar still needs checking?
+- The **Harness** provides tools, checks permissions, and gives the results back to the model. It also handles the rules for pausing and stopping.
+
+Think of these two parts as **Model + Harness**.
+
+**Check permission before acting.** Once you grant calendar access, the agent finds Tuesday afternoon. It shows you the time and waits for your approval before sending invitations.
+
+A **Prompt** gives the model a task and instructions. **Tools** can fetch information or take actions. **Memory** keeps information for later. **RAG** (Retrieval-Augmented Generation) finds relevant material so the model can answer with it.
+
+![From data through pre-training and post-training to inference. The right panel lists the prompt, RAG, memory, tools, and harness used in an agent system.](../resources/diagrams/model-lifecycle-to-agent.en.png)
+
+The left side shows how a model learns. **Inference** means using a trained model to answer a question. The right side shows how an agent uses that model with tools to do work. Using tools usually leaves the model's weights unchanged.
+
+<a id="what-are-some-common-types-of-ai-agents" name="user-content-what-are-some-common-types-of-ai-agents"></a>
+
+### What can an agent help you do?
+
+One agent can help with more than one kind of work.
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Four common uses for AI agents" markdown="1">
 
-| Common type | What can it help you do? |
+| Common use | What could you ask it to do? |
 | :--- | :--- |
-| **Personal Agent** | Compare calendars and find a time when everyone can meet. |
-| **Coding Agent** | Edit code and run tests to check the result. |
-| **Research Agent** | Find information, check the sources, and summarize the main points. |
-| **Business Workflow Agent** | Sort customer support requests and alert a person when something unusual comes up. |
+| **Personal Agent** | Find a free time on the calendars, then wait for your approval before sending invitations. |
+| **Coding Agent** | Fix a bug and run tests to check the result. |
+| **Research Agent** | Find a few sources, check them, and summarize the main points with links. |
+| **Business Workflow Agent** | Route support requests to the right team and hand uncertain cases to a person. |
 
 </div>
 
-**Example · Ask a personal agent to find a meeting time**
+## How do I start the first exercise?
 
-1. You give it a goal and permission to read the relevant calendars.
-2. When someone is busy on Tuesday afternoon, it looks for another time.
-3. It shows you the time it found and waits for your approval before sending the invitation.
+Both paths have the same first result. Send one message and see the model reply. Your program sends it through an **API** (Application Programming Interface).
 
-## Scene-Based Model Picker
+- **Run it on your own computer** with [Exercise 1 · Local Ollama](#user-content-practice-1-local). This path has no model API fee from a provider.
+- **Run it with a cloud API key you already have** with [Exercise 1 · Cloud Anthropic](#user-content-practice-1-cloud). Check the rates first.
 
-### Where does the model run?
-
-AI models can run on your own device or on a provider's computers.
-
-<div class="reader-model-picker" markdown="1">
-
-| Category | Examples and links | What it means |
-| :--- | :--- | :--- |
-| **Local or self-hosted** | <a href="#user-content-model-family-gemma"><strong>Gemma 4 E4B</strong></a> · <a href="#user-content-model-family-llama"><strong>Llama 4</strong></a> · <a href="#user-content-model-family-phi"><strong>Phi-4</strong></a> | Download the model and run it on your own computer or server. |
-| **General cloud API** | <a href="#user-content-model-family-claude"><strong>Claude Haiku 5.5</strong></a> · <a href="#user-content-model-family-gpt"><strong>GPT-6.2 Sol</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Hydrogen</strong></a> · <a href="#user-content-model-family-kimi"><strong>Kimi K3.1 Pro</strong></a> | Call the model over the internet for everyday tasks. |
-| **Frontier cloud models** | <a href="#user-content-model-family-claude"><strong>Claude Opus 5.5</strong></a> · <a href="#user-content-model-family-gpt"><strong>GPT-6.2 Astra</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Carbon</strong></a> | Compare these for harder coding or reasoning tasks. |
-| **Both in one family** | <a href="#user-content-model-family-qwen"><strong>Qwen</strong></a> · <a href="#user-content-model-family-deepseek"><strong>DeepSeek</strong></a> | Use Qwen4-Max through the API or download Qwen3-4B. DeepSeek offers an API and V4.1 Flash 1017 weights. |
-
-A **frontier model** is in a provider's most capable tier. The label tells you what level of task it is designed for.
-
-Download the **open weights**, the files a model uses to work out an answer, and run them on your own computer or server. Check the license and hardware requirements for that version.
-
-For long documents, you can also try **Kimi K3.1 Pro**. To connect an app to a cloud model, you can use the provider's **SDK (Software Development Kit)**.
-
-A **Typed Decision Model** returns a predefined choice, score, or probability. TypeSafe AI's **Jev** is one; it cannot chat, summarize, or write code.
-
-**Deciding is not authorization**: code must check permissions; ask a person before sending mail, paying, or deleting files.
-
-</div>
-
-**Gemini 4 Carbon** and **Gemini 4 Neon** are available through the paid API. Try Neon for complex coding and Carbon for longer, harder tasks.
+After you get a reply, check `usage` to see how much text the model read and wrote. To compare other models, [look up model specifications](#user-content-model-reference).
 
 ## 🚪 Entry Conditions
 
@@ -157,8 +149,12 @@ Read 1–3 before starting the exercises; consult 4–7 when you need model, tok
 
 **Outcome:** Make a short core call, receive a response, and read output tokens from `usage`. Per-call budget: Ollama $0; Anthropic Haiku: calculate from this call's input/output usage and the 5.5 rates of $0.10/$0.50 for prompts up to 100K tokens ($0.50/$2.50 above 100K). Stage budget: local runs remain $0; add the actual usage from 3–5 cloud runs.
 
+The examples use an **SDK** (Software Development Kit) to send requests from your program.
+
 <details markdown="1" open>
 <summary>📋 <b>Starter — Path A (local Ollama <code>gemma4:e4b</code>, default)</b> (copy to <code>practice_1.py</code> and run <code>python practice_1.py</code>)</summary>
+
+<a id="practice-1-local" name="user-content-practice-1-local"></a>
 
 ```python
 # Requires: pip install openai      (use the OpenAI-compatible SDK with Ollama)
@@ -196,6 +192,8 @@ print("✅ Exercise 1 passed — Ollama gemma4:e4b answered locally at $0 per ca
 
 <details markdown="1">
 <summary>📋 <b>Starter — Path B (Anthropic API, optional)</b> (copy to <code>practice_1_anthropic.py</code>)</summary>
+
+<a id="practice-1-cloud" name="user-content-practice-1-cloud"></a>
 
 ```python
 # Requires: pip install anthropic
@@ -541,13 +539,55 @@ Without Ollama, replace `base_url` with [LM Studio](https://lmstudio.ai) (`http:
 
 </details>
 
+<a id="scene-based-model-picker" name="user-content-scene-based-model-picker"></a>
+<a id="where-does-the-model-run" name="user-content-where-does-the-model-run"></a>
+
+### Look up model specifications
+
 <details markdown="1">
 <summary>🌐 Complete 18-family table (official specification entries)</summary>
 
+<a id="model-reference" name="user-content-model-reference"></a>
+
+Start with where you want to run the model. Select a model to see its price, limits, or license. A family with both kinds of versions appears in both lists and has one shared reference table.
+
+**Open weights** are model files you can download. Check the license and hardware requirements before running them yourself. A **frontier model** is one of a provider's more capable models, worth comparing on harder tasks.
+
+A **Typed Decision Model** picks among preset answers, scores them, or returns probabilities. TypeSafe AI's **Jev** is one example. For chat, summaries, or code, use a text generation model. Your program must still check permissions and ask for approval before sending mail, making a payment, or deleting files.
+
+**Local or self-hosted. Download it and run it on your own computer or server.**
+
+<div class="reader-model-picker" markdown="1">
+
+| Model | What to know first |
+| :--- | :--- |
+| <a href="#user-content-model-family-gemma"><strong>Gemma 4 E4B</strong></a> | This is the version used in the local exercise. |
+| <a href="#user-content-model-family-llama"><strong>Llama 4</strong></a> | Check hardware and licensing before hosting it yourself. |
+| <a href="#user-content-model-family-phi"><strong>Phi-4</strong></a> | Check hardware and licensing before hosting it yourself. |
+| <a href="#user-content-model-family-qwen"><strong>Qwen3-4B</strong></a> | A downloadable model from the Qwen family. |
+| <a href="#user-content-model-family-deepseek"><strong>DeepSeek V4.1 Flash 1017</strong></a> | A downloadable model from the DeepSeek family. |
+
+</div>
+
+**Cloud API. Use the provider's model over the internet.**
+
+<div class="reader-model-picker" markdown="1">
+
+| Model | What to know first |
+| :--- | :--- |
+| <a href="#user-content-model-family-claude"><strong>Claude Haiku 5.5</strong></a> · <a href="#user-content-model-family-claude"><strong>Claude Opus 5.5</strong></a> | Try Haiku for the exercise. Compare Opus (frontier) for harder work. |
+| <a href="#user-content-model-family-gpt"><strong>GPT-6.2 Sol</strong></a> · <a href="#user-content-model-family-gpt"><strong>GPT-6.2 Astra</strong></a> | Start with Sol for general work. Compare Astra (frontier) for harder work. |
+| <a href="#user-content-model-family-gemini"><strong>Gemini 4 Hydrogen</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Neon</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Carbon</strong></a> | Check the supported input formats. Compare Carbon (frontier) for harder work. |
+| <a href="#user-content-model-family-kimi"><strong>Kimi K3.1 Pro</strong></a> | Check input limits when working with long documents. |
+| <a href="#user-content-model-family-qwen"><strong>Qwen4-Max</strong></a> | A cloud model from the Qwen family. |
+| <a href="#user-content-model-family-deepseek"><strong>DeepSeek V4.1 Flash</strong></a> | A cloud model from the DeepSeek family. |
+
+</div>
+
+**Gemini 4 Carbon** and **Gemini 4 Neon** are available through a paid API. Try Neon first for complex coding and compare Carbon on long-running, difficult work. For long documents, you can also try **Kimi K3.1 Pro**.
+
 If an official source gives no reliable public number, the table says “Not published by the official source.” Prices use USD per 1M tokens unless the provider uses another unit.
 **Cache** is like reusing a note you already read: reading old content and writing new content may have different prices.
-
-Open the family you need, then check its models, pricing, and limits.
 
 These groups cover the versions described here. Large models may need a dedicated server.
 
@@ -1223,21 +1263,13 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 </details>
 
 <details markdown="1">
-<summary>Choose a model by task</summary>
+<summary>What to check for different tasks</summary>
 
-<div class="reader-model-picker" align="center" markdown="1">
-
-| Your situation | Model and reason |
-| :--- | :--- |
-| Learning the API and iterating at zero cost | **Ollama + `gemma4:e4b`**<br>Runs locally, so each API call costs $0 and the example can be repeated freely. |
-| Compare cloud quality when data may be sent out | **Claude Haiku 5.5 / Sonnet 5.5**<br>The Anthropic SDK (Software Development Kit, a toolkit of developer tools and libraries) path is simple; pricing is based on input and output tokens. |
-| OpenAI Agent API | **GPT-6.2 Sol**<br>Start with Sol for coding and tool use. Try Astra for harder tasks. |
-| Long documents, images, or video | **Gemini 4 Hydrogen or Kimi K3.1 Pro**<br>Check input formats and limits, then test on your own material. |
-| Chinese text with usage control | **DeepSeek V4.1 Flash or GLM-5.3**<br>Compare official prices, output limits, and availability; do not choose by name alone. |
-| Classify, score, or route fixed choices in code | **Jev 1.13 (service in early access)**<br>Returns probabilities for Choice, Score, or Noul questions; send low-confidence or high-risk actions to a person or another model. |
-| Privacy, offline use, or self-hosting | **Llama 4, Qwen3-4B, Gemma 4, and other open weights**<br>Estimate hardware and license requirements, then measure real speed with Ollama or another runtime. |
-
-</div>
+- **Coding or tool use.** Compare GPT-6.2 Sol, Astra, or Gemini 4 Neon on a small task of your own. Check that the model supports the tools you need.
+- **Long documents, images, or video.** Check what Gemini 4 Hydrogen or Kimi K3.1 Pro accepts, then try your own material.
+- **Chinese text.** Compare DeepSeek V4.1 Flash and GLM-5.3 on the same task. Check prices, output limits, and availability.
+- **Classifying or scoring fixed choices.** Jev 1.13 (service in early access) returns probabilities for Choice, Score, or Noul. Have a person or another model review low-confidence results. Ask for human approval before a high-risk action.
+- **Offline or self-hosted use.** Check the license and hardware requirements for Llama 4, Qwen3-4B, or Gemma 4, then measure actual speed.
 
 </details>
 
