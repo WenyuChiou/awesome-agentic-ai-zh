@@ -15,7 +15,7 @@ Use **Python** to read public data from **GitHub** and use **Git** to record you
 
 Check these four things. You can look up the commands as you go.
 
-- [ ] Use **Python** to get public data from an **API** (Application Programming Interface), then find a value in the **JSON** (JavaScript Object Notation).
+- [ ] Use **Python** to request public data through an **API** (Application Programming Interface). Then find a value in **JSON** (JavaScript Object Notation), a text format for data.
 - [ ] Use **Git** to copy a project (`clone`), create a work line (**branch**), save a version (**commit**), and send it online (**push**). When two changes collide, know what a **merge conflict** is and what to keep.
 - [ ] Use a **CLI (command-line interface)** to change folders, create files, and run a Python script.
 - [ ] Read **YAML** and JSON. Both are text formats for saving data.

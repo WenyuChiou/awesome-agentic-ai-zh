@@ -13,7 +13,7 @@ This stage teaches only three things: **say what you mean, give examples, and ch
 After finishing, you can:
 
 - Break a vague request into four parts: goal, data, rules, and output.
-- Tell the difference between **Zero-Shot**, **One-Shot**, and **Few-Shot**: the difference is how many examples you give first.
+- Tell the three ways of giving examples apart. **Zero-Shot** uses none, **One-Shot** uses one, and **Few-Shot** uses a few.
 - Know that **Chain-of-Thought** means working through a problem in steps; it does not mean asking the model to reveal all its private thoughts.
 - Use the same small test set (**Eval**) to compare before and after.
 - Notice when the problem is not the prompt, then change the model, data, or tool.

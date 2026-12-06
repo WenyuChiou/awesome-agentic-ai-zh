@@ -15,7 +15,7 @@
 
 不用背指令。能查資料並完成下面四件事就行。
 
-- [ ] 用 **Python** 向 **API** (Application Programming Interface) 拿公開資料，再從 **JSON** (JavaScript Object Notation) 裡找出一個值。
+- [ ] 用 **Python** 透過 **API**（Application Programming Interface，資料介面）取公開資料。再從 **JSON**（JavaScript Object Notation，文字格式）取值。
 - [ ] 用 **Git** 複製專案（clone）、開工作線（**branch**）、保存版本（**commit**），再把版本送到網路上（**push**）。兩次修改撞在一起時，知道要留下什麼（合併衝突）。
 - [ ] 用 **CLI（命令列介面）** 切換資料夾、建立檔案並執行 Python 程式。
 - [ ] 看懂 **YAML** 與 JSON。它們都是用文字保存資料的格式。

@@ -147,7 +147,11 @@ Path A 需要 [Ollama](https://ollama.com)、`pip install openai` 和 `ollama pu
 
 ### 练习 1：LLM API（hello world）
 
-**成果：** 用几行核心代码取得响应，并从 `usage` 读出输出 token。单次预算：Ollama $0；Anthropic Haiku 按本次 input／output usage 与 5.5 的 `$0.10/$0.50` 短提示费率（提示超过 100K token 时为 `$0.50/$2.50`）计算。阶段预算：本地反复运行仍为 $0；云端累加 3–5 次的实际 usage。
+**成果：** 用程序取得模型的回答，再从 `usage` 读出输出 token。
+
+**单次预算。** Ollama 的模型 API 费用是 $0。使用 Anthropic Haiku 5.5 时，按这次的输入和输出用量计费。提示长度不超过 100K token 时，费率是 `$0.10/$0.50`。超过时是 `$0.50/$2.50`，两组都是每百万 token 的输入／输出美元费率。
+
+**阶段预算。** 本地反复运行仍为 $0。云端累加 3–5 次的实际费用。
 
 示例用 **SDK**（Software Development Kit，开发工具包）帮助程序发送请求。
 
