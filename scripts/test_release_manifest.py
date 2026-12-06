@@ -75,27 +75,13 @@ def test_current_model_reference_keeps_public_api_ids(locale: str) -> None:
 @pytest.mark.parametrize("locale", rm.LOCALES)
 def test_current_notes_cover_the_release_window(locale: str) -> None:
     notes = rm.validate_notes_manifest()
-    assert notes["release_version"] == "v2026.12.05"
+    assert notes["release_version"] == "v2026.12.06"
     expected_changes = [
-        ("clickable-learning-map", (411,), ("CLI",)),
-        ("navigation-and-reading", (411,), ("GitHub",)),
-        ("skills-cover-and-brand-marks", (411,), (
-            "Stage 5", "Skills", "2", "Claude Code", "Google Antigravity",
-            "OpenAI", "DeepSeek", "Hermes Agent",
-        )),
-        ("first-exercise-and-free-lessons", (409,), (
-            "Stage 0", "commit", "Hugging Face", "Claude Code Review", "Claude Ship", "Stage 7.5",
-        )),
-        ("model-and-tool-references", (399, 398, 409), (
-            "Kimi", "Qwen", "GLM", "Inkling 2 Mini", "Gemini", "DeepSeek",
-        )),
-        ("resources-and-link-repairs", (390, 407, 408), (
-            "last30days", "Hacker News", "Mistral", "Hindsight", "#115", "#116",
-        )),
-        ("voluntary-support-and-sponsorship", (410,), ("Buy Me a Coffee",)),
-        ("docs-dependencies", (400, 401, 402, 403), (
-            "Markdown", "MkDocs Material", "PyMdown Extensions", "PyYAML",
-        )),
+        ("stage1-agent-use-cases", (414,), ("Stage 1",)),
+        ("stage1-model-index", (415,), ("Stage 1", "API")),
+        ("scoped-verification-dates", (415,), ("Gemini", "Haiku 5.5", "Claude")),
+        ("product-brand-marks", (415,), ("README", "Muse", "Grok Bot", "Stage 1")),
+        ("reader-navigation-and-book", (413,), ()),
     ]
     assert [change["id"] for change in notes["changes"]] == [row[0] for row in expected_changes]
     for change, (_, prs, terms) in zip(notes["changes"], expected_changes, strict=True):
