@@ -50,9 +50,20 @@
 
 `数据 → Pre-training → Base Model → Post-training → Instruct Model`
 
-后训练常见方法包括 **SFT**（Supervised Fine-Tuning，用示例教模型作答）、**DPO**（Direct Preference Optimization，给两个答案让模型学习偏好）、**RLHF**（Reinforcement Learning from Human Feedback，用人的反馈学习）与 **RL**（Reinforcement Learning，根据奖励学习）。
+后训练有几种常见做法。
 
-想进一步理解 **GRPO**（Group Relative Policy Optimization，比较同一题的多个答案）、**LoRA**（Low-Rank Adaptation，只训练附加的小矩阵）与 **PEFT**（Parameter-Efficient Fine-Tuning，少改一部分参数），或蒸馏（Distillation）和量化（Quantization），可看[模型训练与调整选修指南](../resources/model-training-guide.zh-Hans.md)。
+- **SFT**（Supervised Fine-Tuning）用示例教模型作答。
+- **DPO**（Direct Preference Optimization）用一组较好和较差的答案教模型分辨偏好。
+- **RLHF**（Reinforcement Learning from Human Feedback）<br>用人的反馈帮助模型学习。
+- **RL**（Reinforcement Learning）让模型根据奖励学习。
+
+想进一步了解模型怎样调整，可以看[模型训练与调整选修指南](../resources/model-training-guide.zh-Hans.md)。
+
+- **GRPO**（Group Relative Policy Optimization）比较同一题的多个答案。
+- **LoRA**（Low-Rank Adaptation）只训练附加的小矩阵。
+- **PEFT**（Parameter-Efficient Fine-Tuning）是一组少改参数的方法。
+
+指南还会介绍**蒸馏（Distillation）**和**量化（Quantization）**。
 
 ## Agent 怎样帮我做事？
 
@@ -528,21 +539,21 @@ print("💡 本次调用为 $0（不含电费）")
 
 </details>
 
+<a id="场景式模型选择器" name="user-content-场景式模型选择器"></a>
+<a id="模型在哪里运行" name="user-content-模型在哪里运行"></a>
+
+### 查模型规格
+
 <details markdown="1">
 <summary>🌐 完整 18 个家族表（官方规格入口）</summary>
 
 <a id="model-reference" name="user-content-model-reference"></a>
-<a id="场景式模型选择器" name="user-content-场景式模型选择器"></a>
-
-### 查模型规格
 
 先看你想在哪里运行模型，再点型号查价格、限制或许可。同一家族有两种版本时，两边都能找到，完整规格放在同一份详表。
 
 **开放权重** 是可以下载的模型文件。自行运行前先确认许可和硬件要求。**Frontier Model（前沿模型）** 指供应商能力较高的型号，适合在较难的任务中比较。
 
 **Typed Decision Model（类型化决策模型）** 从预设答案中选择、评分或返回概率。TypeSafe AI 的 **Jev** 属于这类。聊天、摘要和写代码请选择文本生成模型。程序仍须检查权限，发邮件、付款或删除文件前先请人确认。
-
-<a id="模型在哪里运行" name="user-content-模型在哪里运行"></a>
 
 **本地／自建部署（下载后在自己的电脑或服务器运行）**
 

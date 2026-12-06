@@ -622,7 +622,9 @@ def test_previous_stage1_heading_links_still_have_targets(page: Path) -> None:
     text = page.read_text(encoding="utf-8")
     prefix = text.split("<details", 1)[0]
     start = text.index('<a id="model-reference"')
-    model_index = text[start:text.index('<div class="reader-model-picker"', start)]
+    disclosure = text.rindex('<details markdown="1">', 0, start)
+    gateway = text[text.rindex("</details>", 0, disclosure):disclosure]
+    assert re.search(r"^### ", gateway, re.M)
     expected = {
         "01-llm-basics.md": ("模型怎麼從資料走到-agent", "場景式模型選擇器", "模型在哪裡跑"),
         "01-llm-basics.en.md": ("how-a-model-moves-from-data-to-an-agent", "scene-based-model-picker", "where-does-the-model-run"),
@@ -632,4 +634,4 @@ def test_previous_stage1_heading_links_still_have_targets(page: Path) -> None:
     assert f'<a id="{lifecycle}" name="user-content-{lifecycle}"></a>' in prefix
     for anchor in (picker, location):
         marker = f'<a id="{anchor}" name="user-content-{anchor}"></a>'
-        assert marker in model_index and text.count(marker) == 1
+        assert marker in gateway and text.count(marker) == 1

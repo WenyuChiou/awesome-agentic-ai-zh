@@ -50,9 +50,20 @@ A **context window** is the space available for tokens in one request, like the 
 
 `Data → Pre-training → Base Model → Post-training → Instruct Model`
 
-Common post-training methods include **SFT** (Supervised Fine-Tuning, learning from example answers), **DPO** (Direct Preference Optimization, learning preferences from pairs of answers), **RLHF** (Reinforcement Learning from Human Feedback, learning from people's feedback), and **RL** (Reinforcement Learning, learning from rewards).
+Here are some common post-training methods.
 
-For more on **GRPO** (Group Relative Policy Optimization, comparing answers to the same question), **LoRA** (Low-Rank Adaptation, training small added matrices), **PEFT** (Parameter-Efficient Fine-Tuning, updating a smaller set of parameters), distillation, and quantization, see the optional [Model training guide](../resources/model-training-guide.en.md).
+- **SFT** (Supervised Fine-Tuning) teaches the model with example answers.
+- **DPO** (Direct Preference Optimization) teaches the model which answer people prefer by showing it a better and a worse answer.
+- **RLHF** (Reinforcement Learning from Human Feedback)<br>uses feedback from people to help train the model.
+- **RL** (Reinforcement Learning) teaches the model using rewards.
+
+For more on adapting models, see the optional [Model training guide](../resources/model-training-guide.en.md).
+
+- **GRPO** (Group Relative Policy Optimization) compares multiple answers to the same question.
+- **LoRA** (Low-Rank Adaptation) trains only the small matrices added to the model.
+- **PEFT** (Parameter-Efficient Fine-Tuning) is a group of methods for updating fewer parameters.
+
+The guide also covers **distillation** and **quantization**.
 
 ## How does an agent do work?
 
@@ -528,21 +539,21 @@ Without Ollama, replace `base_url` with [LM Studio](https://lmstudio.ai) (`http:
 
 </details>
 
+<a id="scene-based-model-picker" name="user-content-scene-based-model-picker"></a>
+<a id="where-does-the-model-run" name="user-content-where-does-the-model-run"></a>
+
+### Look up model specifications
+
 <details markdown="1">
 <summary>🌐 Complete 18-family table (official specification entries)</summary>
 
 <a id="model-reference" name="user-content-model-reference"></a>
-<a id="scene-based-model-picker" name="user-content-scene-based-model-picker"></a>
-
-### Look up model specifications
 
 Start with where you want to run the model. Select a model to see its price, limits, or license. A family with both kinds of versions appears in both lists and has one shared reference table.
 
 **Open weights** are model files you can download. Check the license and hardware requirements before running them yourself. A **frontier model** is one of a provider's more capable models, worth comparing on harder tasks.
 
 A **Typed Decision Model** picks among preset answers, scores them, or returns probabilities. TypeSafe AI's **Jev** is one example. For chat, summaries, or code, use a text generation model. Your program must still check permissions and ask for approval before sending mail, making a payment, or deleting files.
-
-<a id="where-does-the-model-run" name="user-content-where-does-the-model-run"></a>
 
 **Local or self-hosted. Download it and run it on your own computer or server.**
 
