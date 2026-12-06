@@ -81,7 +81,7 @@ def test_decision_electives_keep_model_action_and_hardware_boundaries(locale: st
     assert "Clef" not in family_cells(text, "Jev (TypeSafe AI)" if locale == ".en" else "Jev（TypeSafe AI）")[1]
     assert "gemma4:e4b" in text
     visible = visible_text(text)
-    assert {"": "判斷不是授權", ".en": "Deciding is not authorization", ".zh-Hans": "判断不是授权"}[locale] in visible
+    assert {"": "執行前先確認權限", ".en": "Check permission before acting", ".zh-Hans": "执行前先确认权限"}[locale] in visible
 
 
 def test_scoped_facts_and_cross_locale_numbers_match() -> None:
