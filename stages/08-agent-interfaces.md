@@ -365,8 +365,6 @@ Amazon 案件也不能簡化成「某 browser 被全面禁止存取 Amazon」。
 
 ## 📚 22 筆完整學習資源與限制
 
-<small>內容查核：原有 21 項沿用 2026-08-28 UTC 查核日期；Cortex README 中 typed MCP tools 與 gRPC schema 限制的說明於 2026-10-13 UTC 查核。GitHub repository metadata snapshot 另於 2026-10-13 UTC 查核。UI-TARS-desktop 的封存狀態於 2026-11-25 UTC 查核。星號是本專案的教學推薦度，不是 GitHub stars。</small>
-
 <table align="center">
 <thead>
 <tr><th scope="col">分類</th><th scope="col">資源</th><th scope="col">適合什麼時候</th><th scope="col">限制／狀態</th><th scope="col">推薦度</th></tr>
@@ -404,6 +402,8 @@ Amazon 案件也不能簡化成「某 browser 被全面禁止存取 Amazon」。
 <tr><td><a href="https://research.perplexity.ai/articles/browsesafe">Perplexity BrowseSafe</a></td><td>比較供應商回應與防禦方向。</td><td>供應商說明需和獨立測試一起看。</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
 </tbody>
 </table>
+
+<small>內容查核：原有 21 項沿用 2026-08-28 UTC 查核日期；Cortex README 中 typed MCP tools 與 gRPC schema 限制的說明於 2026-10-13 UTC 查核。GitHub repository metadata snapshot 另於 2026-10-13 UTC 查核。UI-TARS-desktop 的封存狀態於 2026-11-25 UTC 查核。星號是本專案的教學推薦度，不是 GitHub stars。</small>
 
 OmniParser 的 weights 要逐版本讀：<code>icon_detect_v3</code> 採 MIT 授權的 YOLOv9 實作；較早的 Ultralytics detectors 保留 AGPL；caption models 採 MIT。它們都不是 repository CC-BY-4.0 授權的同義詞。
 

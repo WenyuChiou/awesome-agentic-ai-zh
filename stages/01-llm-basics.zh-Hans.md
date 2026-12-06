@@ -68,27 +68,32 @@ Temperature 是控制采样变化程度的参数。把模型想成每次都从�
 
 ## 场景式模型选择器
 
+### 模型在哪里运行？
+
+AI 模型可以在你自己的设备上运行，也可以在服务商的电脑上运行。
+
+<div class="reader-model-picker" markdown="1">
+
+| 分类 | 示例与链接 | 说明 |
+| :--- | :--- | :--- |
+| **本机或自建部署** | <a href="#user-content-model-family-gemma"><strong>Gemma 4 E4B</strong></a> · <a href="#user-content-model-family-llama"><strong>Llama 4</strong></a> · <a href="#user-content-model-family-phi"><strong>Phi-4</strong></a> | 下载后在自己的电脑或服务器运行。 |
+| **通用云端 API** | <a href="#user-content-model-family-claude"><strong>Claude Haiku 5.5</strong></a> · <a href="#user-content-model-family-gpt"><strong>GPT-6.2 Sol</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Hydrogen</strong></a> · <a href="#user-content-model-family-kimi"><strong>Kimi K3.1 Pro</strong></a> | 通过网络调用，适合日常任务。 |
+| **云端高阶模型** | <a href="#user-content-model-family-claude"><strong>Claude Opus 5.5</strong></a> · <a href="#user-content-model-family-gpt"><strong>GPT-6.2 Astra</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Carbon</strong></a> | 遇到较难的编程或推理任务再比较。 |
+| **同一家族两种都有** | <a href="#user-content-model-family-qwen"><strong>Qwen</strong></a> · <a href="#user-content-model-family-deepseek"><strong>DeepSeek</strong></a> | Qwen4-Max 走 API，Qwen3-4B 可下载。DeepSeek 有 API，也提供 V4.1 Flash 1017 权重。 |
+
+**Frontier Model（前沿模型）** 指各家能力较高的一级。“前沿”说的是能处理多难的任务。
+
+下载**开放权重**（模型算答案要用的文件），用自己的电脑或服务器运行。先确认该版本的许可和硬件要求。
+
+要读长文档，也可试 **Kimi K3.1 Pro**。编写程序连接云端时，可使用供应商的 **SDK（Software Development Kit，开发工具包）**。
+
 **Typed Decision Model（类型化决策模型）** 只从预设答案中选择、评分或返回概率。TypeSafe AI 的 **Jev** 属于这类，不能用来聊天、摘要或编程。
 
 **判断不是授权**：程序仍须检查权限；寄信、付款或删文件前先请人确认。
 
-<div class="reader-model-picker" align="center" markdown="1">
-
-| 你的场景 | 先试哪条路 |
-| :--- | :--- |
-| 第一次学 API，想零费用反复试 | **Ollama + `gemma4:e4b`**<br>本地运行，单次 API 成本为 $0，可以反复修改示例。 |
-| 想比较云端质量，数据可以发送出去 | **Claude Haiku 5.5／Sonnet 5.5**<br>Anthropic SDK（Software Development Kit，开发工具和库的工具包） 路径简单，按输入和输出 token 计费。 |
-| OpenAI Agent API | **GPT-6.2 Sol**<br>一般编程与工具任务先用 Sol。难题再试 Astra。 |
-| 长文档、图片或视频 | **Gemini 4 Hydrogen 或 Kimi K3.1 Pro**<br>先查输入格式与用量限制，再用自己的资料测试。 |
-| 中文 API 任务，希望控制用量 | **DeepSeek V4.1 Flash 或 GLM-5.3**<br>比较官方价格、输出限制和可用性，不要只看模型名称。 |
-| 固定选项的分类、评分或分流，结果要直接交给程序 | **Jev 1.13（服务 Early access）**<br>返回 Choice、Score 或 Noul 的概率结果；低置信度或高风险动作仍要交给人或另一个模型。 |
-| 隐私、离线或需要自部署 | **Llama 4、Qwen 3.8、Gemma 4 等开放权重**<br>先估算硬件和授权，再用 Ollama 或其他运行时测量真实速度。 |
-
 </div>
 
 **Gemini 4 Carbon** 和 **Gemini 4 Neon** 可通过付费 API 使用。复杂编程先试 Neon，长时间难题再试 Carbon。
-
-**Haiku 5.5（2026-10-07 发布，2026-10-08 核查）** 适合分类、摘要和范围明确的子代理；复杂编程 Agent 仍先评估 Sonnet／Opus。API ID 是固定的 `claude-haiku-5-5`，没有日期后缀或另一个 alias。练习 1、3 改用 5.5；temperature 练习和跨章示例保留 Haiku 4.5 兼容基线。5.5 默认 adaptive thinking，须按区块 `type` 取文本、保留 thinking 区块并重新计算 token；不能只换 ID。参考 [发布公告](https://www.anthropic.com/claude-haiku-5-5) 和 [Haiku 5.5 迁移指南](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide)。
 
 ## 🚪 进入条件
 
@@ -518,17 +523,119 @@ print("💡 本次调用为 $0（不含电费）")
 <details markdown="1">
 <summary>🌐 完整 18 个家族表（官方规格入口）</summary>
 
-<small>GPT-6.2／Neon／Carbon 核查：2026-11-19 UTC。全表查核：2026-09-22 UTC。GPT／Kimi 局部更新：2026-10-26 UTC。Claude 一行更新：2026-10-08 UTC。Gemini 一行更新：2026-10-29 UTC。Muse／Jev 与 GPT 选读更新：2026-10-15 UTC。Mistral 文档与状态核查：2026-11-25 UTC。DeepSeek／Decisions／Clef 选读更新：2026-10-23 UTC。</small>
-
 没有可靠公开数字就写“官方未公布”。价格通常是 USD／每 1M token；供应商若用别的单位，就按官方单位记录。
 **缓存（cache）** 就像重复使用读过的便条：读取旧内容和写入新内容可能有不同价格。
 
 先展开你想查的家族，再看型号、价格与限制。
 
-核对日期 2026-11-09：Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实时 API 评测；现有练习默认模型不变。迁移前检查 thinking block 兼容性、prefix 验证、computer-use 工具与 advisor 模型配对。
+这里按本章介绍的版本分组。大模型可能要用专门的服务器。
+
+<h3 id="model-access-local">本机或自建部署</h3>
 
 <details class="model-family" markdown="1">
-<summary>Claude</summary>
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/gemma.svg" alt="" width="18" height="18" /> Gemma</strong></summary>
+
+<a id="model-family-gemma" name="user-content-model-family-gemma"></a>
+
+<table data-model-family="Gemma" align="center">
+  <thead><tr><th scope="col">栏位</th><th scope="col">内容</th></tr></thead>
+  <tbody data-field="models">
+    <tr><th scope="row">当前推荐型号</th><td>Gemma 4：E2B、E4B、12B、26B A4B、31B</td></tr>
+  </tbody>
+  <tbody data-field="status">
+    <tr><th scope="row">状态</th><td>开放权重</td></tr>
+  </tbody>
+  <tbody data-field="context">
+    <tr><th scope="row">Context</th><td>小型型号 128K；中型型号 256K</td></tr>
+  </tbody>
+  <tbody data-field="pricing">
+    <tr><th scope="row">价格或授权</th><td>Gemma 4 Terms／license；不是 Apache 2.0</td></tr>
+  </tbody>
+  <tbody data-field="use">
+    <tr><th scope="row">适合做什么</th><td>Edge、本地与受限硬件实验</td></tr>
+  </tbody>
+  <tbody data-field="limits">
+    <tr><th scope="row">限制</th><td>需逐项阅读授权条款；硬件需求按型号变化</td></tr>
+  </tbody>
+  <tbody data-field="sources">
+    <tr><th scope="row">官方来源</th><td><a href="https://ai.google.dev/gemma/docs/core">Gemma 核心文档</a> · <a href="https://ai.google.dev/gemma/terms">Gemma Terms</a></td></tr>
+  </tbody>
+</table>
+
+</details>
+
+<details class="model-family" markdown="1">
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/llama.svg" alt="" width="18" height="18" /> Llama</strong></summary>
+
+<a id="model-family-llama" name="user-content-model-family-llama"></a>
+
+<table data-model-family="Llama" align="center">
+  <thead><tr><th scope="col">栏位</th><th scope="col">内容</th></tr></thead>
+  <tbody data-field="models">
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">当前推荐型号</th><td>Llama 4 Scout／Maverick</td></tr>
+    <tr><td>Llama 3.3 70B（较实用旧基线）</td></tr>
+  </tbody>
+  <tbody data-field="status">
+    <tr><th scope="row">状态</th><td>开放权重</td></tr>
+  </tbody>
+  <tbody data-field="context">
+    <tr><th scope="row">Context</th><td>Scout 10M</td></tr>
+  </tbody>
+  <tbody data-field="pricing">
+    <tr><th scope="row">价格或授权</th><td>Llama Community License</td></tr>
+  </tbody>
+  <tbody data-field="use">
+    <tr><th scope="row">适合做什么</th><td>自部署、微调、生态整合</td></tr>
+  </tbody>
+  <tbody data-field="limits">
+    <tr><th scope="row">限制</th><td>Scout 需要 H100 级硬件；授权不是 Apache／MIT</td></tr>
+  </tbody>
+  <tbody data-field="sources">
+    <tr><th scope="row">官方来源</th><td><a href="https://dev.meta.ai/llama">Meta Llama 文档</a></td></tr>
+  </tbody>
+</table>
+
+</details>
+
+<details class="model-family" markdown="1">
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/phi.svg" alt="" width="18" height="18" /> Phi</strong></summary>
+
+<a id="model-family-phi" name="user-content-model-family-phi"></a>
+
+<table data-model-family="Phi" align="center">
+  <thead><tr><th scope="col">栏位</th><th scope="col">内容</th></tr></thead>
+  <tbody data-field="models">
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">当前推荐型号</th><td>Phi-4 14B</td></tr>
+    <tr><td>Phi-4 mini／multimodal</td></tr>
+  </tbody>
+  <tbody data-field="status">
+    <tr><th scope="row">状态</th><td>开放权重</td></tr>
+  </tbody>
+  <tbody data-field="context">
+    <tr><th scope="row">Context</th><td>Phi-4 multimodal 128K</td></tr>
+  </tbody>
+  <tbody data-field="pricing">
+    <tr><th scope="row">价格或授权</th><td>Phi-4 multimodal MIT；按型号查授权</td></tr>
+  </tbody>
+  <tbody data-field="use">
+    <tr><th scope="row">适合做什么</th><td>小型推理、多模态、edge</td></tr>
+  </tbody>
+  <tbody data-field="limits">
+    <tr><th scope="row">限制</th><td>不宣称固定 RAM；量化方式会改变硬件需求</td></tr>
+  </tbody>
+  <tbody data-field="sources">
+    <tr><th scope="row">官方来源</th><td><a href="https://azure.microsoft.com/en-us/products/phi">Microsoft Phi</a> · <a href="https://huggingface.co/microsoft/Phi-4-multimodal-instruct">Phi-4 multimodal</a></td></tr>
+  </tbody>
+</table>
+
+</details>
+
+<h3 id="model-access-cloud">云端 API</h3>
+
+<details class="model-family" markdown="1">
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/claude.svg" alt="" width="18" height="18" /> Claude</strong></summary>
+
+<a id="model-family-claude" name="user-content-model-family-claude"></a>
 
 <table data-model-family="Claude" align="center">
   <thead><tr><th scope="col">栏位</th><th scope="col">内容</th></tr></thead>
@@ -559,10 +666,18 @@ print("💡 本次调用为 $0（不含电费）")
   </tbody>
 </table>
 
+Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实时 API 评测；现有练习默认模型不变。迁移前检查 thinking block 兼容性、prefix 验证、computer-use 工具与 advisor 模型配对。
+
+**Haiku 5.5（2026-10-07 发布）** 适合分类、摘要和范围明确的子代理；复杂编程 Agent 仍先评估 Sonnet／Opus。API ID 是固定的 `claude-haiku-5-5`，没有日期后缀或另一个 alias。练习 1、3 改用 5.5；temperature 练习和跨章示例保留 Haiku 4.5 兼容基线。5.5 默认 adaptive thinking，须按区块 `type` 取文本、保留 thinking 区块并重新计算 token；不能只换 ID。参考 [发布公告](https://www.anthropic.com/claude-haiku-5-5) 和 [Haiku 5.5 迁移指南](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide)。
+
+<small>核查日期 · 2026-10-08 UTC · 2026-11-09 UTC</small>
+
 </details>
 
 <details class="model-family" markdown="1">
-<summary>GPT</summary>
+<summary><strong class="aaz-model-family-title"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/openai.svg" alt="" width="18" height="18" /></picture> GPT</strong></summary>
+
+<a id="model-family-gpt" name="user-content-model-family-gpt"></a>
 
 <table data-model-family="GPT" align="center">
   <thead><tr><th scope="col">栏位</th><th scope="col">内容</th></tr></thead>
@@ -603,44 +718,14 @@ print("💡 本次调用为 $0（不含电费）")
   </tbody>
 </table>
 
-</details>
-
-<details class="model-family" markdown="1">
-<summary>Jev（TypeSafe AI）</summary>
-
-<table data-model-family="Jev（TypeSafe AI）" align="center">
-  <thead><tr><th scope="col">栏位</th><th scope="col">内容</th></tr></thead>
-  <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">当前推荐型号</th><td>TypeSafe direct：稳定 Jev 1.13（<code>jev-1.13.0</code>／<code>jev-latest</code>）</td></tr>
-    <tr><td>Preview Jev 1.14（<code>jev-1.14.0</code>／<code>jev-preview</code>）</td></tr>
-    <tr><td>Cloudflare route：<code>typesafe/jev</code></td></tr>
-  </tbody>
-  <tbody data-field="status">
-    <tr><th scope="row">状态</th><td>1.13：正式模型；1.14：Preview。服务仍为 Early access</td></tr>
-  </tbody>
-  <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>TypeSafe direct：64K／request，<code>state</code> 加最长 question 上限 32K。Cloudflare route：32K</td></tr>
-  </tbody>
-  <tbody data-field="pricing">
-    <tr><th scope="row">价格或授权</th><td>TypeSafe direct：US$0.042／百万 input token，output 不计费。Cloudflare route：以 Cloudflare dashboard 为准</td></tr>
-  </tbody>
-  <tbody data-field="use">
-    <tr><th scope="row">适合做什么</th><td>固定选项分类、路由、rubric 评分与 guardrail 判断</td></tr>
-  </tbody>
-  <tbody data-field="limits">
-    <tr><th scope="row">限制</th><td>不生成自由文本；概率不等于正确。程序与 Eval 决定门槛、权限与 fallback。262K 长 context 与图片须另启用，属 experimental，不是默认</td></tr>
-  </tbody>
-  <tbody data-field="sources">
-    <tr><th scope="row">官方来源</th><td><a href="https://docs.typesafe.ai/models">TypeSafe 模型规格</a> · <a href="https://docs.typesafe.ai/introduction">Jev 入门</a> · <a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev">Early access 公告</a> · <a href="https://developers.cloudflare.com/ai/models/typesafe/jev/">Cloudflare route</a> · <a href="https://docs.typesafe.ai/images">图片限制</a></td></tr>
-  </tbody>
-</table>
+<small>核查日期 · 2026-10-26 UTC · 2026-11-19 UTC</small>
 
 </details>
 
-<small>Hydrogen 单项核查：2026-11-15 UTC；其他 Gemini 项目保留各自核查日期，不表示全表重新验证。</small>
-
 <details class="model-family" markdown="1">
-<summary>Gemini</summary>
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/gemini.svg" alt="" width="18" height="18" /> Gemini</strong></summary>
+
+<a id="model-family-gemini" name="user-content-model-family-gemini"></a>
 
 <table data-model-family="Gemini" align="center">
   <thead><tr><th scope="col">字段</th><th scope="col">内容</th></tr></thead>
@@ -654,7 +739,7 @@ print("💡 本次调用为 $0（不含电费）")
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">状态</th><td>Hydrogen：stable。AI Studio／Gemini API 有免费与付费层。配额因 project、model 与 tier 而异。账号可用性须另查。</td></tr>
     <tr><td>Neon／Carbon：正式可用，无免费层。Carbon 自 2026-11-10 开放付费 API。</td></tr>
     <tr><td>Flash：正式可用。</td></tr>
-    <tr><td>退场提醒。 Google 已宣布停用 Gemini 4 Argon（<code>gemini-4-argon</code>）。从 2026-12-15 起，AI Studio 不再提供该选项。旧 API 请求会转到 Gemini 4 Carbon，并按 Carbon 计费。<a href="https://aistudio.google.com/docs/changelog#12-01-2026">官方迁移公告</a> <small>Gemini 退场与语音型号核查 · 2026-12-03 UTC</small></td></tr>
+    <tr><td>退场提醒。 Google 已宣布停用 Gemini 4 Argon（<code>gemini-4-argon</code>）。从 2026-12-15 起，AI Studio 不再提供该选项。旧 API 请求会转到 Gemini 4 Carbon，并按 Carbon 计费。<a href="https://aistudio.google.com/docs/changelog#12-01-2026">官方迁移公告</a></td></tr>
   </tbody>
   <tbody data-field="context">
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Context</th><td>Flash：1,048,576 context／65,536 最大输出。</td></tr>
@@ -690,10 +775,120 @@ print("💡 本次调用为 $0（不含电费）")
   </tbody>
 </table>
 
+<small>核查日期 · Gemini 家族 2026-10-29 UTC · Hydrogen 2026-11-15 UTC · Neon／Carbon 2026-11-19 UTC · Argon 退役与语音模型 2026-12-03 UTC</small>
+
 </details>
 
 <details class="model-family" markdown="1">
-<summary>DeepSeek</summary>
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/grok.png" alt="" width="18" height="18" /> Grok</strong></summary>
+
+<a id="model-family-grok" name="user-content-model-family-grok"></a>
+
+<table data-model-family="Grok" align="center">
+  <thead><tr><th scope="col">栏位</th><th scope="col">内容</th></tr></thead>
+  <tbody data-field="models">
+    <tr><th scope="row">当前推荐型号</th><td>Grok 4.7（<code>grok-4.7</code>）</td></tr>
+  </tbody>
+  <tbody data-field="status">
+    <tr><th scope="row">状态</th><td>正式可用</td></tr>
+  </tbody>
+  <tbody data-field="context">
+    <tr><th scope="row">Context</th><td>500K</td></tr>
+  </tbody>
+  <tbody data-field="pricing">
+    <tr><th scope="row">价格或授权</th><td>xAI API：每百万 token 输入／cache hit／输出 US$2/$0.50/$6；提示达到 200K 后，整次请求改用 US$4/$1/$12</td></tr>
+  </tbody>
+  <tbody data-field="use">
+    <tr><th scope="row">适合做什么</th><td>编程、工具调用与多步 Agent 任务</td></tr>
+  </tbody>
+  <tbody data-field="limits">
+    <tr><th scope="row">限制</th><td>美国区域端点另加 10%；服务器工具调用可能另计费</td></tr>
+  </tbody>
+  <tbody data-field="sources">
+    <tr><th scope="row">官方来源</th><td><a href="https://docs.x.ai/developers/models/grok-4.7">Grok 4.7 规格</a> · <a href="https://docs.x.ai/developers/pricing">xAI 价格</a></td></tr>
+  </tbody>
+</table>
+
+</details>
+
+<details class="model-family" markdown="1">
+<summary><strong class="aaz-model-family-title"><picture><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/jev-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/jev.svg" alt="" width="18" height="18" /></picture> Jev（TypeSafe AI）</strong></summary>
+
+<a id="model-family-jev" name="user-content-model-family-jev"></a>
+
+<table data-model-family="Jev（TypeSafe AI）" align="center">
+  <thead><tr><th scope="col">栏位</th><th scope="col">内容</th></tr></thead>
+  <tbody data-field="models">
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">当前推荐型号</th><td>TypeSafe direct：稳定 Jev 1.13（<code>jev-1.13.0</code>／<code>jev-latest</code>）</td></tr>
+    <tr><td>Preview Jev 1.14（<code>jev-1.14.0</code>／<code>jev-preview</code>）</td></tr>
+    <tr><td>Cloudflare route：<code>typesafe/jev</code></td></tr>
+  </tbody>
+  <tbody data-field="status">
+    <tr><th scope="row">状态</th><td>1.13：正式模型；1.14：Preview。服务仍为 Early access</td></tr>
+  </tbody>
+  <tbody data-field="context">
+    <tr><th scope="row">Context</th><td>TypeSafe direct：64K／request，<code>state</code> 加最长 question 上限 32K。Cloudflare route：32K</td></tr>
+  </tbody>
+  <tbody data-field="pricing">
+    <tr><th scope="row">价格或授权</th><td>TypeSafe direct：US$0.042／百万 input token，output 不计费。Cloudflare route：以 Cloudflare dashboard 为准</td></tr>
+  </tbody>
+  <tbody data-field="use">
+    <tr><th scope="row">适合做什么</th><td>固定选项分类、路由、rubric 评分与 guardrail 判断</td></tr>
+  </tbody>
+  <tbody data-field="limits">
+    <tr><th scope="row">限制</th><td>不生成自由文本；概率不等于正确。程序与 Eval 决定门槛、权限与 fallback。262K 长 context 与图片须另启用，属 experimental，不是默认</td></tr>
+  </tbody>
+  <tbody data-field="sources">
+    <tr><th scope="row">官方来源</th><td><a href="https://docs.typesafe.ai/models">TypeSafe 模型规格</a> · <a href="https://docs.typesafe.ai/introduction">Jev 入门</a> · <a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev">Early access 公告</a> · <a href="https://developers.cloudflare.com/ai/models/typesafe/jev/">Cloudflare route</a> · <a href="https://docs.typesafe.ai/images">图片限制</a></td></tr>
+  </tbody>
+</table>
+
+<small>核查日期 · 2026-10-15 UTC</small>
+
+</details>
+
+<h3 id="model-access-both">同一家族两种都有</h3>
+
+<details class="model-family" markdown="1">
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/qwen.svg" alt="" width="18" height="18" /> Qwen</strong></summary>
+
+<a id="model-family-qwen" name="user-content-model-family-qwen"></a>
+
+<table data-model-family="Qwen" align="center">
+  <thead><tr><th scope="col">栏位</th><th scope="col">内容</th></tr></thead>
+  <tbody data-field="models">
+    <tr><th scope="row">当前推荐型号</th><td>Qwen4-Max（<code>qwen4-max</code>）</td></tr>
+  </tbody>
+  <tbody data-field="status">
+    <tr><th scope="row">状态</th><td>Alibaba Cloud Model Studio 正式提供的托管 API</td></tr>
+  </tbody>
+  <tbody data-field="context">
+    <tr><th scope="row">Context</th><td>1M tokens</td></tr>
+  </tbody>
+  <tbody data-field="pricing">
+    <tr><th scope="row">价格或授权</th><td>API 按地区和部署范围定价。以美国弗吉尼亚区的 Virginia 部署为例。标准调用每百万 token 的输入价为 USD 1.50，输出价为 USD 4.50。</td></tr>
+  </tbody>
+  <tbody data-field="use">
+    <tr><th scope="row">适合做什么</th><td>支持文本、图片或视频输入，返回文本；适合试做需要工具调用或结构化输出的工作流。</td></tr>
+  </tbody>
+  <tbody data-field="limits">
+    <tr><th scope="row">限制</th><td>这里介绍的是托管 API，不是开放权重，也不替换本地练习的型号。自部署时另查开放权重版本的授权和硬件要求；使用云端服务前确认区域、端点和价格。</td></tr>
+  </tbody>
+  <tbody data-field="sources">
+    <tr><th scope="row">官方来源</th><td><a href="https://www.alibabacloud.com/help/en/model-studio/qwen4-max">Qwen4-Max · Alibaba Cloud Model Studio</a> · <a href="https://huggingface.co/Qwen/Qwen3-4B">Qwen3-4B 官方模型卡</a></td></tr>
+  </tbody>
+</table>
+
+<p class="model-release-note"><code>qwen4-max-preview</code> 已于 2026-11-25 退役。旧 ID 转到 <code>qwen4-max</code>。按正式价格计费。 <a href="https://help.aliyun.com/en/model-studio/newly-released-models">Alibaba Cloud Model Studio</a></p>
+
+<small>核查日期 · 2026-11-30 UTC · 官方文档，未实测 API</small>
+
+</details>
+
+<details class="model-family" markdown="1">
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/deepseek.svg" alt="" width="18" height="18" /> DeepSeek</strong></summary>
+
+<a id="model-family-deepseek" name="user-content-model-family-deepseek"></a>
 
 <table data-model-family="DeepSeek" align="center">
   <thead><tr><th scope="col">栏位</th><th scope="col">内容</th></tr></thead>
@@ -721,12 +916,14 @@ print("💡 本次调用为 $0（不含电费）")
   </tbody>
 </table>
 
+<small>核查日期 · 2026-10-23 UTC</small>
+
 </details>
 
 <details class="model-family" markdown="1">
-<summary>Kimi</summary>
+<summary><strong class="aaz-model-family-title"><picture><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/kimi-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/kimi.svg" alt="" width="18" height="18" /></picture> Kimi</strong></summary>
 
-<p class="model-release-note">阿里云 Model Studio 另提供低延迟托管选项 <code>kimi-k3.1-pro-prime</code>，不是 Moonshot 直连的 API 型号，也不是另一套权重。 <a href="https://help.aliyun.com/en/model-studio/newly-released-models">Alibaba Cloud Model Studio</a> · <small>2026-11-30 UTC</small></p>
+<a id="model-family-kimi" name="user-content-model-family-kimi"></a>
 
 <table data-model-family="Kimi" align="center">
   <thead><tr><th scope="col">栏位</th><th scope="col">内容</th></tr></thead>
@@ -758,40 +955,16 @@ print("💡 本次调用为 $0（不含电费）")
   </tbody>
 </table>
 
-</details>
+<p class="model-release-note">阿里云 Model Studio 另提供低延迟托管选项 <code>kimi-k3.1-pro-prime</code>，不是 Moonshot 直连的 API 型号，也不是另一套权重。 <a href="https://help.aliyun.com/en/model-studio/newly-released-models">Alibaba Cloud Model Studio</a></p>
 
-<details class="model-family" markdown="1">
-<summary>Hunyuan</summary>
-
-<table data-model-family="Hunyuan" align="center">
-  <thead><tr><th scope="col">栏位</th><th scope="col">内容</th></tr></thead>
-  <tbody data-field="models">
-    <tr><th scope="row">当前推荐型号</th><td><code>Hy3</code>（TokenHub）</td></tr>
-  </tbody>
-  <tbody data-field="status">
-    <tr><th scope="row">状态</th><td>正式可用</td></tr>
-  </tbody>
-  <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>256K</td></tr>
-  </tbody>
-  <tbody data-field="pricing">
-    <tr><th scope="row">价格或授权</th><td>API：cache hit／输入／输出分别为 CNY 0.25／1／4，每百万 tokens</td></tr>
-  </tbody>
-  <tbody data-field="use">
-    <tr><th scope="row">适合做什么</th><td>中文推理与 Tencent Cloud 整合</td></tr>
-  </tbody>
-  <tbody data-field="limits">
-    <tr><th scope="row">限制</th><td><code>hy3-preview</code> 已于 2026-08-31 下线；Hy4 仍是 Preview</td></tr>
-  </tbody>
-  <tbody data-field="sources">
-    <tr><th scope="row">官方来源</th><td><a href="https://cloud.tencent.com/document/product/1823/130051">TokenHub 模型列表</a> · <a href="https://cloud.tencent.com/document/product/1823/130055">TokenHub 定价</a> · <a href="https://cloud.tencent.com/announce/detail/2391">Hy3 迁移公告</a></td></tr>
-  </tbody>
-</table>
+<small>核查日期 · 2026-10-26 UTC · 2026-11-30 UTC</small>
 
 </details>
 
 <details class="model-family" markdown="1">
-<summary>MiniMax</summary>
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/minimax.svg" alt="" width="18" height="18" /> MiniMax</strong></summary>
+
+<a id="model-family-minimax" name="user-content-model-family-minimax"></a>
 
 <table data-model-family="MiniMax" align="center">
   <thead><tr><th scope="col">栏位</th><th scope="col">内容</th></tr></thead>
@@ -821,132 +994,9 @@ print("💡 本次调用为 $0（不含电费）")
 </details>
 
 <details class="model-family" markdown="1">
-<summary>Qwen</summary>
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/muse.webp" alt="" width="18" height="18" /> Muse</strong></summary>
 
-<p class="model-release-note"><code>qwen4-max-preview</code> 已于 2026-11-25 退役。旧 ID 转到 <code>qwen4-max</code>。按正式价格计费。 <a href="https://help.aliyun.com/en/model-studio/newly-released-models">Alibaba Cloud Model Studio</a> · <small>2026-11-30 UTC · 已核对官方文档，未实测 API。</small></p>
-
-<table data-model-family="Qwen" align="center">
-  <thead><tr><th scope="col">栏位</th><th scope="col">内容</th></tr></thead>
-  <tbody data-field="models">
-    <tr><th scope="row">当前推荐型号</th><td>Qwen4-Max（<code>qwen4-max</code>）</td></tr>
-  </tbody>
-  <tbody data-field="status">
-    <tr><th scope="row">状态</th><td>Alibaba Cloud Model Studio 正式提供的托管 API</td></tr>
-  </tbody>
-  <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>1M tokens</td></tr>
-  </tbody>
-  <tbody data-field="pricing">
-    <tr><th scope="row">价格或授权</th><td>API 按地区和部署范围定价。以美国弗吉尼亚区的 Virginia 部署为例。标准调用每百万 token 的输入价为 USD 1.50，输出价为 USD 4.50。</td></tr>
-  </tbody>
-  <tbody data-field="use">
-    <tr><th scope="row">适合做什么</th><td>支持文本、图片或视频输入，返回文本；适合试做需要工具调用或结构化输出的工作流。</td></tr>
-  </tbody>
-  <tbody data-field="limits">
-    <tr><th scope="row">限制</th><td>这里介绍的是托管 API，不是开放权重，也不替换本地练习的型号。自部署时另查开放权重版本的授权和硬件要求；使用云端服务前确认区域、端点和价格。</td></tr>
-  </tbody>
-  <tbody data-field="sources">
-    <tr><th scope="row">官方来源</th><td><a href="https://www.alibabacloud.com/help/en/model-studio/qwen4-max">Qwen4-Max · Alibaba Cloud Model Studio</a></td></tr>
-  </tbody>
-</table>
-
-</details>
-
-<details class="model-family" markdown="1">
-<summary>GLM</summary>
-
-<p class="model-release-note">Z.ai 于 2026-11-23 公布 GLM-5.4。Coding Plan、ZCode 和 Z.ai Chat 已提供。公开模型 API 仍待安全评估，发布时未发布开放权重。下表为 GLM-5.3 的 API 规格。 <a href="https://z.ai/blog/glm-5.4">Z.ai 公告</a> · <a href="https://docs.z.ai/guides/llm/glm-5.4">开发者文档</a> · <small>2026-11-25 UTC 核查</small> <br>Coding Plan 型号是 <code>glm-5.4</code>。Claude Code 的 1M 用法是 <code>glm-5.4[1m]</code>。这不代表公开模型 API 已开放。 <a href="https://zcode.z.ai/en/docs/qa">ZCode FAQ</a> · <small>2026-11-30 UTC · 已核对官方文档，未实测 API。</small></p>
-
-<table data-model-family="GLM" align="center">
-  <thead><tr><th scope="col">栏位</th><th scope="col">内容</th></tr></thead>
-  <tbody data-field="models">
-    <tr><th scope="row">当前推荐型号</th><td>GLM-5.3</td></tr>
-  </tbody>
-  <tbody data-field="status">
-    <tr><th scope="row">状态</th><td>正式可用</td></tr>
-  </tbody>
-  <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>1M（输出 128K）</td></tr>
-  </tbody>
-  <tbody data-field="pricing">
-    <tr><th scope="row">价格或授权</th><td>API：输入／cache hit／输出分别为 US$1.40／$0.26／$4.40，每百万 tokens</td></tr>
-  </tbody>
-  <tbody data-field="use">
-    <tr><th scope="row">适合做什么</th><td>中文 agent、工具使用、推理</td></tr>
-  </tbody>
-  <tbody data-field="limits">
-    <tr><th scope="row">限制</th><td>纯文本；reasoning 始终启用</td></tr>
-  </tbody>
-  <tbody data-field="sources">
-    <tr><th scope="row">官方来源</th><td><a href="https://docs.z.ai/guides/llm/glm-5.3">GLM-5.3 文档</a> · <a href="https://docs.z.ai/guides/overview/pricing">GLM API 定价</a></td></tr>
-  </tbody>
-</table>
-
-</details>
-
-<details class="model-family" markdown="1">
-<summary>Yi</summary>
-
-<table data-model-family="Yi" align="center">
-  <thead><tr><th scope="col">栏位</th><th scope="col">内容</th></tr></thead>
-  <tbody data-field="models">
-    <tr><th scope="row">当前推荐型号</th><td>Yi-34B／Yi-9B 及 200K 变体</td></tr>
-  </tbody>
-  <tbody data-field="status">
-    <tr><th scope="row">状态</th><td>冻结／历史</td></tr>
-  </tbody>
-  <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>200K（部分旧型号）</td></tr>
-  </tbody>
-  <tbody data-field="pricing">
-    <tr><th scope="row">价格或授权</th><td>官方 repo 授权；当前 API 价格官方未公布</td></tr>
-  </tbody>
-  <tbody data-field="use">
-    <tr><th scope="row">适合做什么</th><td>重现已有 Yi 实验、自部署历史基线</td></tr>
-  </tbody>
-  <tbody data-field="limits">
-    <tr><th scope="row">限制</th><td>官方 repo 未证明目前仍在维护或有 frontier 后继型号</td></tr>
-  </tbody>
-  <tbody data-field="sources">
-    <tr><th scope="row">官方来源</th><td><a href="https://github.com/01-ai/Yi">01.AI Yi repository</a></td></tr>
-  </tbody>
-</table>
-
-</details>
-
-<details class="model-family" markdown="1">
-<summary>Llama</summary>
-
-<table data-model-family="Llama" align="center">
-  <thead><tr><th scope="col">栏位</th><th scope="col">内容</th></tr></thead>
-  <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">当前推荐型号</th><td>Llama 4 Scout／Maverick</td></tr>
-    <tr><td>Llama 3.3 70B（较实用旧基线）</td></tr>
-  </tbody>
-  <tbody data-field="status">
-    <tr><th scope="row">状态</th><td>开放权重</td></tr>
-  </tbody>
-  <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>Scout 10M</td></tr>
-  </tbody>
-  <tbody data-field="pricing">
-    <tr><th scope="row">价格或授权</th><td>Llama Community License</td></tr>
-  </tbody>
-  <tbody data-field="use">
-    <tr><th scope="row">适合做什么</th><td>自部署、微调、生态整合</td></tr>
-  </tbody>
-  <tbody data-field="limits">
-    <tr><th scope="row">限制</th><td>Scout 需要 H100 级硬件；授权不是 Apache／MIT</td></tr>
-  </tbody>
-  <tbody data-field="sources">
-    <tr><th scope="row">官方来源</th><td><a href="https://dev.meta.ai/llama">Meta Llama 文档</a></td></tr>
-  </tbody>
-</table>
-
-</details>
-
-<details class="model-family" markdown="1">
-<summary>Muse</summary>
+<a id="model-family-muse" name="user-content-model-family-muse"></a>
 
 <table data-model-family="Muse" align="center">
   <thead><tr><th scope="col">栏位</th><th scope="col">内容</th></tr></thead>
@@ -975,102 +1025,14 @@ print("💡 本次调用为 $0（不含电费）")
   </tbody>
 </table>
 
-</details>
-
-<details class="model-family" markdown="1">
-<summary>Grok</summary>
-
-<table data-model-family="Grok" align="center">
-  <thead><tr><th scope="col">栏位</th><th scope="col">内容</th></tr></thead>
-  <tbody data-field="models">
-    <tr><th scope="row">当前推荐型号</th><td>Grok 4.7（<code>grok-4.7</code>）</td></tr>
-  </tbody>
-  <tbody data-field="status">
-    <tr><th scope="row">状态</th><td>正式可用</td></tr>
-  </tbody>
-  <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>500K</td></tr>
-  </tbody>
-  <tbody data-field="pricing">
-    <tr><th scope="row">价格或授权</th><td>xAI API：每百万 token 输入／cache hit／输出 US$2/$0.50/$6；提示达到 200K 后，整次请求改用 US$4/$1/$12</td></tr>
-  </tbody>
-  <tbody data-field="use">
-    <tr><th scope="row">适合做什么</th><td>编程、工具调用与多步 Agent 任务</td></tr>
-  </tbody>
-  <tbody data-field="limits">
-    <tr><th scope="row">限制</th><td>美国区域端点另加 10%；服务器工具调用可能另计费</td></tr>
-  </tbody>
-  <tbody data-field="sources">
-    <tr><th scope="row">官方来源</th><td><a href="https://docs.x.ai/developers/models/grok-4.7">Grok 4.7 规格</a> · <a href="https://docs.x.ai/developers/pricing">xAI 价格</a></td></tr>
-  </tbody>
-</table>
+<small>核查日期 · 2026-10-15 UTC</small>
 
 </details>
 
 <details class="model-family" markdown="1">
-<summary>MiMo</summary>
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/mistral.svg" alt="" width="18" height="18" /> Mistral</strong></summary>
 
-<table data-model-family="MiMo" align="center">
-  <thead><tr><th scope="col">栏位</th><th scope="col">内容</th></tr></thead>
-  <tbody data-field="models">
-    <tr><th scope="row">当前推荐型号</th><td>MiMo V2.6 Pro（<code>mimo-v2.6-pro</code>）</td></tr>
-  </tbody>
-  <tbody data-field="status">
-    <tr><th scope="row">状态</th><td>正式可用 API</td></tr>
-  </tbody>
-  <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>1M context／128K 最大输出</td></tr>
-  </tbody>
-  <tbody data-field="pricing">
-    <tr><th scope="row">价格或授权</th><td>Xiaomi API：每百万 token 输入／cache hit／输出 US$0.435/$0.0036/$0.87；官方另列 CNY 3/0.025/6</td></tr>
-  </tbody>
-  <tbody data-field="use">
-    <tr><th scope="row">适合做什么</th><td>长任务、工具调用与多模态输入的 Agent</td></tr>
-  </tbody>
-  <tbody data-field="limits">
-    <tr><th scope="row">限制</th><td>要确认账号可用地区、配额与实际账单；不要把供应商自述 benchmark 当跨模型排名</td></tr>
-  </tbody>
-  <tbody data-field="sources">
-    <tr><th scope="row">官方来源</th><td><a href="https://mimo.mi.com/models/en-US/mimo-v2.6-pro">MiMo V2.6 Pro 规格与价格</a> · <a href="https://mimo.mi.com/docs/en-US/api/model/list-models">MiMo API 模型列表</a></td></tr>
-  </tbody>
-</table>
-
-</details>
-
-<details class="model-family" markdown="1">
-<summary>Gemma</summary>
-
-<table data-model-family="Gemma" align="center">
-  <thead><tr><th scope="col">栏位</th><th scope="col">内容</th></tr></thead>
-  <tbody data-field="models">
-    <tr><th scope="row">当前推荐型号</th><td>Gemma 4：E2B、E4B、12B、26B A4B、31B</td></tr>
-  </tbody>
-  <tbody data-field="status">
-    <tr><th scope="row">状态</th><td>开放权重</td></tr>
-  </tbody>
-  <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>小型型号 128K；中型型号 256K</td></tr>
-  </tbody>
-  <tbody data-field="pricing">
-    <tr><th scope="row">价格或授权</th><td>Gemma 4 Terms／license；不是 Apache 2.0</td></tr>
-  </tbody>
-  <tbody data-field="use">
-    <tr><th scope="row">适合做什么</th><td>Edge、本地与受限硬件实验</td></tr>
-  </tbody>
-  <tbody data-field="limits">
-    <tr><th scope="row">限制</th><td>需逐项阅读授权条款；硬件需求按型号变化</td></tr>
-  </tbody>
-  <tbody data-field="sources">
-    <tr><th scope="row">官方来源</th><td><a href="https://ai.google.dev/gemma/docs/core">Gemma 核心文档</a> · <a href="https://ai.google.dev/gemma/terms">Gemma Terms</a></td></tr>
-  </tbody>
-</table>
-
-</details>
-
-<details class="model-family" markdown="1">
-<summary>Mistral</summary>
-
-<p class="model-release-note"><small>Mistral 模型文档与状态核查：2026-11-25 UTC。</small></p>
+<a id="model-family-mistral" name="user-content-model-family-mistral"></a>
 
 <table data-model-family="Mistral" align="center">
   <thead><tr><th scope="col">栏位</th><th scope="col">内容</th></tr></thead>
@@ -1101,36 +1063,160 @@ print("💡 本次调用为 $0（不含电费）")
   </tbody>
 </table>
 
+<small>核查日期 · 2026-11-25 UTC</small>
+
 </details>
 
 <details class="model-family" markdown="1">
-<summary>Phi</summary>
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/hunyuan.svg" alt="" width="18" height="18" /> Hunyuan</strong></summary>
 
-<table data-model-family="Phi" align="center">
+<a id="model-family-hunyuan" name="user-content-model-family-hunyuan"></a>
+
+<table data-model-family="Hunyuan" align="center">
   <thead><tr><th scope="col">栏位</th><th scope="col">内容</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">当前推荐型号</th><td>Phi-4 14B</td></tr>
-    <tr><td>Phi-4 mini／multimodal</td></tr>
+    <tr><th scope="row">当前推荐型号</th><td><code>Hy3</code>（TokenHub）</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="row">状态</th><td>开放权重</td></tr>
+    <tr><th scope="row">状态</th><td>正式可用</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>Phi-4 multimodal 128K</td></tr>
+    <tr><th scope="row">Context</th><td>256K</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="row">价格或授权</th><td>Phi-4 multimodal MIT；按型号查授权</td></tr>
+    <tr><th scope="row">价格或授权</th><td>API：cache hit／输入／输出分别为 CNY 0.25／1／4，每百万 tokens</td></tr>
   </tbody>
   <tbody data-field="use">
-    <tr><th scope="row">适合做什么</th><td>小型推理、多模态、edge</td></tr>
+    <tr><th scope="row">适合做什么</th><td>中文推理与 Tencent Cloud 整合</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="row">限制</th><td>不宣称固定 RAM；量化方式会改变硬件需求</td></tr>
+    <tr><th scope="row">限制</th><td><code>hy3-preview</code> 已于 2026-08-31 下线；Hy4 仍是 Preview</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">官方来源</th><td><a href="https://azure.microsoft.com/en-us/products/phi">Microsoft Phi</a> · <a href="https://huggingface.co/microsoft/Phi-4-multimodal-instruct">Phi-4 multimodal</a></td></tr>
+    <tr><th scope="row">官方来源</th><td><a href="https://cloud.tencent.com/document/product/1823/130051">TokenHub 模型列表</a> · <a href="https://cloud.tencent.com/document/product/1823/130055">TokenHub 定价</a> · <a href="https://cloud.tencent.com/announce/detail/2391">Hy3 迁移公告</a> · <a href="https://huggingface.co/tencent/Hunyuan-A13B-Instruct">Hunyuan-A13B-Instruct (可下载权重)</a></td></tr>
   </tbody>
 </table>
+
+</details>
+
+<details class="model-family" markdown="1">
+<summary><strong class="aaz-model-family-title"><img class="aaz-model-brand" src="../resources/ui/brands/glm.svg" alt="" width="18" height="18" /> GLM</strong></summary>
+
+<a id="model-family-glm" name="user-content-model-family-glm"></a>
+
+<table data-model-family="GLM" align="center">
+  <thead><tr><th scope="col">栏位</th><th scope="col">内容</th></tr></thead>
+  <tbody data-field="models">
+    <tr><th scope="row">当前推荐型号</th><td>GLM-5.3</td></tr>
+  </tbody>
+  <tbody data-field="status">
+    <tr><th scope="row">状态</th><td>正式可用</td></tr>
+  </tbody>
+  <tbody data-field="context">
+    <tr><th scope="row">Context</th><td>1M（输出 128K）</td></tr>
+  </tbody>
+  <tbody data-field="pricing">
+    <tr><th scope="row">价格或授权</th><td>API：输入／cache hit／输出分别为 US$1.40／$0.26／$4.40，每百万 tokens</td></tr>
+  </tbody>
+  <tbody data-field="use">
+    <tr><th scope="row">适合做什么</th><td>中文 agent、工具使用、推理</td></tr>
+  </tbody>
+  <tbody data-field="limits">
+    <tr><th scope="row">限制</th><td>纯文本；reasoning 始终启用</td></tr>
+  </tbody>
+  <tbody data-field="sources">
+    <tr><th scope="row">官方来源</th><td><a href="https://docs.z.ai/guides/llm/glm-5.3">GLM-5.3 文档</a> · <a href="https://docs.z.ai/guides/overview/pricing">GLM API 定价</a> · <a href="https://huggingface.co/zai-org/GLM-5.3">GLM-5.3 (可下载权重)</a></td></tr>
+  </tbody>
+</table>
+
+<p class="model-release-note">Z.ai 于 2026-11-23 公布 GLM-5.4。Coding Plan、ZCode 和 Z.ai Chat 已提供。公开模型 API 仍待安全评估，发布时未发布开放权重。上表为 GLM-5.3 的 API 规格。 <a href="https://z.ai/blog/glm-5.4">Z.ai 公告</a> · <a href="https://docs.z.ai/guides/llm/glm-5.4">开发者文档</a> <br>Coding Plan 型号是 <code>glm-5.4</code>。Claude Code 的 1M 用法是 <code>glm-5.4[1m]</code>。这不代表公开模型 API 已开放。 <a href="https://zcode.z.ai/en/docs/qa">ZCode FAQ</a></p>
+
+<small>核查日期 · 2026-11-25 UTC · 2026-11-30 UTC · 官方文档，未实测 API</small>
+
+</details>
+
+<details class="model-family" markdown="1">
+<summary><strong class="aaz-model-family-title"><picture><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/mimo-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/mimo.svg" alt="" width="18" height="18" /></picture> MiMo</strong></summary>
+
+<a id="model-family-mimo" name="user-content-model-family-mimo"></a>
+
+<table data-model-family="MiMo" align="center">
+  <thead><tr><th scope="col">栏位</th><th scope="col">内容</th></tr></thead>
+  <tbody data-field="models">
+    <tr><th scope="row">当前推荐型号</th><td>MiMo V2.6 Pro（<code>mimo-v2.6-pro</code>）</td></tr>
+  </tbody>
+  <tbody data-field="status">
+    <tr><th scope="row">状态</th><td>正式可用 API</td></tr>
+  </tbody>
+  <tbody data-field="context">
+    <tr><th scope="row">Context</th><td>1M context／128K 最大输出</td></tr>
+  </tbody>
+  <tbody data-field="pricing">
+    <tr><th scope="row">价格或授权</th><td>Xiaomi API：每百万 token 输入／cache hit／输出 US$0.435/$0.0036/$0.87；官方另列 CNY 3/0.025/6</td></tr>
+  </tbody>
+  <tbody data-field="use">
+    <tr><th scope="row">适合做什么</th><td>长任务、工具调用与多模态输入的 Agent</td></tr>
+  </tbody>
+  <tbody data-field="limits">
+    <tr><th scope="row">限制</th><td>要确认账号可用地区、配额与实际账单；不要把供应商自述 benchmark 当跨模型排名</td></tr>
+  </tbody>
+  <tbody data-field="sources">
+    <tr><th scope="row">官方来源</th><td><a href="https://mimo.mi.com/models/en-US/mimo-v2.6-pro">MiMo V2.6 Pro 规格与价格</a> · <a href="https://mimo.mi.com/docs/en-US/api/model/list-models">MiMo API 模型列表</a> · <a href="https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL">MiMo-V2.6-Pro-RL (可下载权重)</a></td></tr>
+  </tbody>
+</table>
+
+</details>
+
+<h3 id="model-access-archive">历史资料</h3>
+
+<details class="model-family" markdown="1">
+<summary><strong class="aaz-model-family-title"><picture><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/yi-dark.svg" /><img class="aaz-model-brand" src="../resources/ui/brands/yi.svg" alt="" width="18" height="18" /></picture> Yi</strong></summary>
+
+<a id="model-family-yi" name="user-content-model-family-yi"></a>
+
+<table data-model-family="Yi" align="center">
+  <thead><tr><th scope="col">栏位</th><th scope="col">内容</th></tr></thead>
+  <tbody data-field="models">
+    <tr><th scope="row">当前推荐型号</th><td>Yi-34B／Yi-9B 及 200K 变体</td></tr>
+  </tbody>
+  <tbody data-field="status">
+    <tr><th scope="row">状态</th><td>冻结／历史</td></tr>
+  </tbody>
+  <tbody data-field="context">
+    <tr><th scope="row">Context</th><td>200K（部分旧型号）</td></tr>
+  </tbody>
+  <tbody data-field="pricing">
+    <tr><th scope="row">价格或授权</th><td>官方 repo 授权；当前 API 价格官方未公布</td></tr>
+  </tbody>
+  <tbody data-field="use">
+    <tr><th scope="row">适合做什么</th><td>重现已有 Yi 实验、自部署历史基线</td></tr>
+  </tbody>
+  <tbody data-field="limits">
+    <tr><th scope="row">限制</th><td>官方 repo 未证明目前仍在维护或有 frontier 后继型号</td></tr>
+  </tbody>
+  <tbody data-field="sources">
+    <tr><th scope="row">官方来源</th><td><a href="https://github.com/01-ai/Yi">01.AI Yi repository</a></td></tr>
+  </tbody>
+</table>
+
+</details>
+
+<details markdown="1">
+<summary>按任务找模型</summary>
+
+<div class="reader-model-picker" align="center" markdown="1">
+
+| 你的场景 | 先试哪条路 |
+| :--- | :--- |
+| 第一次学 API，想零费用反复试 | **Ollama + `gemma4:e4b`**<br>本地运行，单次 API 成本为 $0，可以反复修改示例。 |
+| 想比较云端质量，数据可以发送出去 | **Claude Haiku 5.5／Sonnet 5.5**<br>Anthropic SDK（Software Development Kit，开发工具和库的工具包） 路径简单，按输入和输出 token 计费。 |
+| OpenAI Agent API | **GPT-6.2 Sol**<br>一般编程与工具任务先用 Sol。难题再试 Astra。 |
+| 长文档、图片或视频 | **Gemini 4 Hydrogen 或 Kimi K3.1 Pro**<br>先查输入格式与用量限制，再用自己的资料测试。 |
+| 中文 API 任务，希望控制用量 | **DeepSeek V4.1 Flash 或 GLM-5.3**<br>比较官方价格、输出限制和可用性，不要只看模型名称。 |
+| 固定选项的分类、评分或分流，结果要直接交给程序 | **Jev 1.13（服务 Early access）**<br>返回 Choice、Score 或 Noul 的概率结果；低置信度或高风险动作仍要交给人或另一个模型。 |
+| 隐私、离线或需要自部署 | **Llama 4、Qwen3-4B、Gemma 4 等开放权重**<br>先估算硬件和授权，再用 Ollama 或其他运行时测量真实速度。 |
+
+</div>
 
 </details>
 
@@ -1145,6 +1231,12 @@ print("💡 本次调用为 $0（不含电费）")
 
 两者的分数都不是行动许可。先用自己的案例检查错误，再由程序检查权限；不确定或高风险时交给人。
 <!-- decision-electives:end -->
+
+<small>GPT 选读核查 · 2026-10-15 UTC</small>
+
+<small>Decisions 与 Clef 选读核查 · 2026-10-23 UTC</small>
+
+<small>全表核查 · 2026-09-22 UTC</small>
 
 </details>
 

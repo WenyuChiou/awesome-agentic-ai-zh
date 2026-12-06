@@ -512,8 +512,6 @@ python examples/stage-3/06-schema-design/test_anthropic.py
 
 先完成一条五星路线：官方文档 → 练习 1–3 → 一个从零实现。完整表格是工具箱，不是 21 条待办清单。
 
-<small>资源核查：2026-08-27 UTC</small>
-
 > 推荐度是本 Stage 的学习优先顺序，不是人气排名：`⭐⭐⭐⭐⭐`＝跳过会卡住本章路线；`⭐⭐⭐⭐`＝建议优先；`⭐⭐⭐`＝有需要再看；`⭐⭐`＝历史或少数情境。
 
 <table align="center">
@@ -560,6 +558,8 @@ python examples/stage-3/06-schema-design/test_anthropic.py
     <tr><td><a href="https://github.com/dottxt-ai/outlines">outlines</a></td><td>研究本地 constrained decoding 时看。</td><td>维护中；Apache-2.0</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
   </tbody>
 </table>
+
+<small>资源核查：2026-08-27 UTC</small>
 
 ## ✅ 进 Stage 4 前的自我检查
 

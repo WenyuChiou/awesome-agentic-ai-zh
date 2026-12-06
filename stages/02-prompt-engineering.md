@@ -244,8 +244,6 @@ Path A 六題兩輪的 API 費用是 `$0`。Path B 先設 `$0.05` 上限；若�
 
 先從上面的三個起點選一個。完整清單是工具箱，不是待辦清單。
 
-<small>資源查核：2026-08-27 UTC</small>
-
 > 推薦度是本 Stage 的閱讀順序，不是人氣排名：`⭐⭐⭐⭐⭐`＝不做會卡住；`⭐⭐⭐⭐`＝建議優先；`⭐⭐⭐`＝有需要再看；`⭐⭐`＝歷史或少數情境。本表是選修工具箱，所以沒有硬標五星。
 
 <table align="center">
@@ -287,6 +285,8 @@ Path A 六題兩輪的 API 費用是 `$0`。Path B 先設 `$0.05` 上限；若�
     <tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">歷史資料</th><td><a href="https://github.com/microsoft/prompt-engine">Microsoft Prompt Engine</a></td><td>只用來看早期做法。</td><td>已封存；MIT；不要用於新專案</td><td align="center" valign="middle">⭐⭐</td></tr>
   </tbody>
 </table>
+
+<small>資源查核：2026-08-27 UTC</small>
 
 ## 🔭 進階：往上還有哪幾層
 

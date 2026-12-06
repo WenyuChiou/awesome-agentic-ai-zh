@@ -550,8 +550,6 @@ SDK 會執行命令並保存 session state，不能把它當成普通 stateless 
 
 **本章先做這個：** [`tool-calling-tutor`](../examples/stage-5/tool-calling-tutor/README.md) ⭐⭐⭐⭐⭐ — 它是 repo 內可直接照著做的 Skill 範例。要查 Claude Code 本身的版本與問題，再看 [`anthropics/claude-code`](https://github.com/anthropics/claude-code) ⭐⭐⭐⭐⭐。
 
-<small>資料查核：2026-08-29 UTC</small>
-
 <table align="center">
 <thead>
 <tr><th scope="col">主題</th><th scope="col">資源</th><th scope="col">評分</th><th scope="col">適合誰／讀什麼</th></tr>
@@ -604,6 +602,8 @@ SDK 會執行命令並保存 session state，不能把它當成普通 stateless 
 <tr><td><a href="https://github.com/wshobson/agents">agents</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>從實際 Agent 定義觀察 harness 的可讀性與權限表面。</td></tr>
 </tbody>
 </table>
+
+<small>資料查核：2026-08-29 UTC</small>
 
 <a id="-進入-stage-6-前的自我檢查"></a>
 

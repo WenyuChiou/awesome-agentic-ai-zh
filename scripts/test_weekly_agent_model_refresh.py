@@ -63,8 +63,10 @@ def test_deepseek_exact_snapshot_aliases_and_price_conditions(locale: str) -> No
     assert "01:00" in cells[6] and "06:00" in cells[6]
     assert {"": "中國公眾假期", ".en": "Chinese public holidays", ".zh-Hans": "中国公众假期"}[locale] in cells[6]
     assert "verified_on=2026-09-22" in text
-    date_note = next(note for note in re.findall(r"<small>(.*?)</small>", text, re.S) if "2026-09-22 UTC" in note)
-    assert all(value in date_note for value in ("DeepSeek", "Decisions", "Clef", "2026-10-23 UTC"))
+    details = text.split('<a id="model-family-deepseek" name="user-content-model-family-deepseek"></a>', 1)[1].split("</details>", 1)[0]
+    assert "2026-10-23 UTC" in details.split("</table>", 1)[1]
+    after_electives = text.split("<!-- decision-electives:end -->", 1)[1].split("</details>", 1)[0]
+    assert all(value in after_electives for value in ("Decisions", "Clef", "2026-10-23 UTC", "2026-09-22 UTC"))
 
 
 @pytest.mark.parametrize("locale", LOCALES)

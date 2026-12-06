@@ -225,8 +225,6 @@ RAG 有兩條路：一條先整理資料，一條在問題來時找資料。
 
 這裡只保留做出 Stage 6 基線需要的工具。進階技巧與 Memory 專案已移到上方兩個獨立頁面，避免一張表混在一起。
 
-<small>資料查核：2026-08-30 UTC</small>
-
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="精選專案與學習資源">
 <table align="center">
   <thead><tr><th scope="col">分類</th><th scope="col">專案／文件</th><th scope="col">評分</th><th scope="col">用途</th><th scope="col">限制</th></tr></thead>
@@ -247,6 +245,8 @@ RAG 有兩條路：一條先整理資料，一條在問題來時找資料。
   </tbody>
 </table>
 </div>
+
+<small>資料查核：2026-08-30 UTC</small>
 
 ## ✅ 進入 Stage 7 前的自我檢查
 

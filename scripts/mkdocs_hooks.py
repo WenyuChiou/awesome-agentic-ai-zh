@@ -57,7 +57,10 @@ _HTML_LINK = re.compile(
     r'(?P<href>[^"\']+)(?P=quote)',
     re.IGNORECASE,
 )
-_BRAND_ASSET = re.compile(r'(?P<attr>\b(?:src|srcset)=")(?P<path>resources/ui/brands/[a-z-]+\.svg)(?=")')
+_BRAND_ASSET = re.compile(
+    r'(?P<attr>\b(?:src|srcset)=")(?:\.\./)*'
+    r'(?P<path>resources/ui/brands/[a-z-]+\.(?:svg|png|webp))(?=")'
+)
 _GITHUB_BLOB_ROOT = "https://github.com/WenyuChiou/awesome-agentic-ai-zh/blob/main/"
 _THEME_SEARCH_SHARE = re.compile(
     r'(<a\b(?=[^>]*\bdata-md-component=["\']search-share["\'])'
@@ -606,15 +609,14 @@ def _quick_guide(content: str, *, locale: str, page_url: str) -> str:
 
 
 def on_page_content(html: str, *, page, config, files) -> str:
+    from mkdocs.utils import get_relative_url
+
     src = (getattr(page.file, "src_path", "") or "").replace("\\", "/")
     del config, files
     html = rewrite_local_html_links(html, src_path=src, page_url=page.url)
-    if 'class="aaz-brand-links"' in html:
-        from mkdocs.utils import get_relative_url
-
-        html = _BRAND_ASSET.sub(
-            lambda match: match["attr"] + get_relative_url(match["path"], page.url), html
-        )
+    html = _BRAND_ASSET.sub(
+        lambda match: match["attr"] + get_relative_url(match["path"], page.url), html
+    )
     locale = _locale_for_page(src, page.url)
     if src == "docs/HOW_TO_USE.md":
         html = _quick_guide(html, locale=locale, page_url=page.url)
