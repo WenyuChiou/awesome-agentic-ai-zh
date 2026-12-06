@@ -8,6 +8,8 @@ Format: `YYYY-MM-DD · category · 1-line summary (commit-sha)`.
 
 ## 2026-12-06
 
+- **links / 發布後連結複查** · 三語 Stage 8 和查核清單改用 BrowseSafe 官方文章的直接網址。三語環境設定指南將 Le Chat 改為現名 Mistral Vibe，保留原有入口。
+
 - **content / Stage 1 的 Agent 入門** · [#414](https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/414) 在模型選擇之前介紹個人、程式開發、研究和業務流程四種常見用途。行事曆範例示範先找時間，再等使用者確認才寄邀請。
 - **content / 模型索引與資料來源** · [#415](https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/415) 依本機或自架、一般雲端 API、雲端高階、同一家族兼有兩種方式分四組，可直接跳到模型詳表。查核日期移到相應表格下方，Gemini 保留各次查核的範圍。三語 README、文件站首頁與日常使用者路線加入 Muse 和 Grok Bot 的標誌與入口。
 

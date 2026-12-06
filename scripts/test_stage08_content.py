@@ -99,7 +99,7 @@ RESOURCE_PAIRS = (
     ("https://github.com/web-arena-x/webarena", "⭐⭐⭐⭐"),
     ("https://github.com/OSU-NLP-Group/Mind2Web", "⭐⭐⭐⭐"),
     ("https://brave.com/blog/indirect-prompt-injection/", "⭐⭐⭐⭐"),
-    ("https://research.perplexity.ai/articles/browsesafe", "⭐⭐⭐"),
+    ("https://www.perplexity.ai/hub/blog/browsesafe", "⭐⭐⭐"),
 )
 RESOURCE_HEADINGS = {
     "zh-TW": "## 📚 22 筆完整學習資源與限制",

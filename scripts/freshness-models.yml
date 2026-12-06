@@ -388,7 +388,7 @@ stage08_fact_pack:
     modal_sandboxes: 'https://modal.com/docs/guide/sandboxes'
     vercel_sandbox: 'https://vercel.com/docs/sandbox'
     brave_indirect_prompt_injection: 'https://brave.com/blog/comet-prompt-injection/'
-    perplexity_browsesafe: 'https://www.perplexity.ai/hub/blog/browsesafe-preventing-prompt-injection-attacks-in-web-browsing-agents'
+    perplexity_browsesafe: 'https://www.perplexity.ai/hub/blog/browsesafe'
     ninth_circuit_opinion: 'https://cdn.ca9.uscourts.gov/datastore/opinions/2026/08/04/26-1444.pdf'
     district_court_order: 'https://cases.justia.com/federal/district-courts/california/candce/3%3A2025cv09514/459191/81/0.pdf'
 
