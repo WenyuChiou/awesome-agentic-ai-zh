@@ -424,11 +424,11 @@ The outcome of this section: you can decide when independent context is useful, 
 
 <a id="subagent-preflight-checks"></a>
 
-Writing “read only, do not send email” in the prompt is only a reminder; it does not block any action. Which tools a Subagent can use and how long it can run take effect only when they are written into its configuration. Check these three things before dispatching:
+Writing “read only, do not send email” in the prompt is only a reminder; it does not block any action. Set the allowed tools and the turn limit in the configuration. Check that both limits apply. Check these three things before dispatching:
 
 1. **Tools**: Without a `tools` field, the Subagent inherits the tools available to the main conversation, including writing files and running commands. List only the tools the task needs.
 2. **Permission mode**: When the main conversation runs in `bypassPermissions`, `acceptEdits`, or auto mode, the Subagent uses the same mode. Claude Code ignores the `permissionMode` the Subagent sets for itself.
-3. **Turn limit**: Use `maxTurns` to cap how many turns it can run. At the limit it stops and hands back unfinished work. The main conversation must check whether it actually finished.
+3. **Turn limit**: Use `maxTurns` to cap how many turns it can run. It stops when it reaches that limit. Claude Code v2.1.246 and later mark the returned result as partial. Check how far the task got before you take over.
 
 Giving it only read tools is not the same as being safe. `Read`, `Grep`, and `Glob` can still read project files unrelated to the task, such as `.env`. Limiting what it can read takes permission rules or a sandbox; compare the [Stage 7 Harness checklist](07-multi-agent-production.en.md#the-8-core-components-of-a-harness).
 
@@ -478,7 +478,7 @@ Field names must match the official table exactly; for example, `maxTurns` canno
 
 Version conditions:
 
-- When `maxTurns` is reached, v2.1.246 and later mark the result as unfinished. Older versions hand back only the last sentence, which looks like a normal finish.
+- When `maxTurns` is reached, v2.1.246 and later mark the result as unfinished. The v2.1.205 test below returned without that marker.
 - When the main conversation is in `default` or `dontAsk` mode, a Subagent’s own `bypassPermissions` setting does not take effect. This applies from v2.1.267.
 - Subagents provided by a plugin do not read `permissionMode`, `hooks`, or `mcpServers`.
 

@@ -421,11 +421,11 @@ my-plugin/
 
 <a id="subagent-preflight-checks"></a>
 
-在 prompt 寫「只能讀，不要寄信」只是提醒，不會擋下任何動作。Subagent 能用哪些工具、能跑多久，要寫進設定才會生效。派出前先看這三件事：
+在 prompt 寫「只能讀，不要寄信」只是提醒，不會擋下任何動作。先在設定中限制可用工具和回合數，再確認限制有生效。派出前先看這三件事：
 
 1. **工具**：沒寫 `tools` 時，Subagent 會繼承主對話能用的工具，包含寫檔和執行指令。只列出任務需要的工具。
 2. **權限模式**：主對話開著 `bypassPermissions`、`acceptEdits` 或 auto 模式時，Subagent 會用同一個模式。Claude Code 會忽略它自己設定的 `permissionMode`。
-3. **回合上限**：用 `maxTurns` 限制它最多跑幾個回合。到上限時它會停下來，交回還沒做完的結果。主對話要自己檢查它有沒有做完。
+3. **回合上限**：用 `maxTurns` 限制它最多跑幾個回合。到上限時它會停下來。Claude Code v2.1.246 起會把這時交回的結果標為「未完成」。接手前，先確認任務做到哪裡。
 
 只給讀取工具也不等於安全。`Read`、`Grep`、`Glob` 仍讀得到專案裡和任務無關的檔案，例如 `.env`。要限制讀取範圍，得靠權限規則或沙箱，可以對照 [Stage 7 的 Harness 檢查表](07-multi-agent-production.md#harness-的-8-個核心元件)。
 
@@ -475,7 +475,7 @@ maxTurns: 10
 
 版本條件：
 
-- `maxTurns` 到上限時，v2.1.246 起會把結果標成未完成。更舊的版本只交回最後一句話，看起來像正常結束。
+- `maxTurns` 到上限時，v2.1.246 起會把結果標成未完成。下表實測的 v2.1.205 沒有這個標記。
 - 主對話在 `default` 或 `dontAsk` 模式時，Subagent 自己設定的 `bypassPermissions` 不會生效。這條從 v2.1.267 起。
 - plugin 提供的 Subagent 不讀 `permissionMode`、`hooks` 和 `mcpServers`。
 
