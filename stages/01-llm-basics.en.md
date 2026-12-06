@@ -796,7 +796,7 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
   </tbody>
 </table>
 
-<small>Checked · 2026-10-29 UTC · 2026-11-15 UTC · 2026-11-19 UTC · 2026-12-03 UTC</small>
+<small>Checked · Gemini family 2026-10-29 UTC · Hydrogen 2026-11-15 UTC · Neon/Carbon 2026-11-19 UTC · Argon retirement and voice models 2026-12-03 UTC</small>
 
 </details>
 
