@@ -263,7 +263,7 @@ For chapter-length implementation, follow the canonical quickstarts below instea
 
 ### Exercise 1 (Track A): open only one safe demo page
 
-Copy this directly into your browser or computer agent:
+Copy the text below into the agent that controls your browser or computer. After it runs, check that it opened only the specified demo page.
 
 ~~~text
 Open only this page: <https://example.com>

@@ -22,7 +22,7 @@ When it is done, you should see a repo summary, a test command, a plan waiting f
 
 ## 📌 Learning Goals
 
-- Distinguish an **LLM** (Large Language Model, a model that reads and writes language), **Provider API (Application Programming Interface, an interface through which programs request a service)**, **Router**, **Coding agent**, and **Local runtime**.
+- Tell five roles apart. An **LLM** (Large Language Model) generates replies. A **Provider API** (Application Programming Interface) lets a program call a model service. A **Router** forwards requests. A **Coding agent** helps edit code. A **Local runtime** runs the model on your computer.
 - Choose an entry point based on the account, provider, or local environment you already have; do not make an overall ranking.
 - Complete one “read first → inspect the plan → confirm → small change → `git diff` → undo” cycle in a demo repo.
 

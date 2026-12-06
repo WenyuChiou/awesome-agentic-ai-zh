@@ -261,7 +261,7 @@ Gemini in Chrome 的官方 help 仍寫明 **gradual rollout**，不是每位使�
 
 ### 練習 1（Track A）：只開一個安全示範頁
 
-把下面這段直接複製給你正在使用的 browser／computer agent：
+把下面這段複製給能操作瀏覽器或電腦的 Agent。執行後，確認它只開指定的示範頁。
 
 ~~~text
 只開這個頁面：<https://example.com>

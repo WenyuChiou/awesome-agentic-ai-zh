@@ -183,7 +183,9 @@ Stage 1 的完整模型規格是查詢資料，不是初學者的必讀清單。
 
 局部模型更新只改該項查核日期，不重標整頁 marker。API 已開放、權重預告與權重已可下載是不同狀態；未來的公布日期必須明寫「預告」，不能寫成已完成。型號、價格、限制、來源與相同的 rowgroup 結構須三語同步。
 
-Stage 1 的模型生命週期固定保持可見：`資料 → Pre-training → Base Model → Post-training → Instruct Model → Inference → Agent 系統`。正文先粗體白話解釋 **Pre-training**、**Post-training**、**Fine-tuning** 與 **Inference**，再用三語同構亮色圖整理關係。圖與正文都要明說 Agent 是包住模型使用流程的系統，不是第七個模型 checkpoint；Prompt、RAG、Memory、Tools 與 Harness 通常不改模型權重。SFT、DPO 與 RLHF／RL 留在 Stage 1 可見主線；GRPO、PEFT／LoRA、Distillation 與 Quantization 由三語 `resources/model-training-guide*` 提供可見選修導覽。選修頁的名詞、必修閱讀、完整五星資源與完成檢查直接可見，只有實作前安全清單預設收合。Stage 6 提到 Fine-tuning 時必須連回同語言指南，避免把它誤當成 RAG 或保存最新資料的方法。
+Stage 1 用同一個會議例子先教語言模型回答，再教 Agent 查行事曆。學習目標之後是輸入與輸出、三個核心詞、模型訓練、Agent 和第一次練習。模型訓練段保持可見，依序說明 **Pre-training**、**Base Model**、**Post-training** 和 **Instruct Model**，再用 **Fine-tuning** 與 **Inference** 交代調整和使用。Agent 段用 **Model + Harness** 說明判斷、工具、權限與停止條件。保留原版三語圖的預訓練、後訓練與推論步驟。圖說先分清訓練與推論，再說 Agent 如何在執行時使用模型。Agent 清單只列四個工作例子，接回本機與雲端的同一個模型練習。模型索引提供本機／自架和雲端 API 兩個入口；同家族的不同版本可分別進入同一份詳表，能力等級只標在型號旁。Prompt、RAG、Memory、Tools 與 Harness 在使用時通常不改模型權重。
+
+第一次練習提供本機 Ollama 和雲端 Anthropic 兩個直接入口。完整 18 家族索引與任務比較放在同一個規格查詢區，保留原有詳表錨點。SFT、DPO、RLHF／RL 留在主線。GRPO、PEFT／LoRA、Distillation 與 Quantization 提供同語言的訓練選讀入口。選修頁的名詞、必修閱讀、五星資源與完成檢查保持可見。Stage 6 提到 Fine-tuning 時連回同語言指南。
 
 Stage 2 的固定主線是「目標／資料／規則／輸出 → Zero-Shot／One-Shot／Few-Shot → Chain-of-Thought 的正確邊界 → 六筆固定案例 → 一次只改一件事 → 比較分數」。三語概念圖固定放在可見核心詞之後：先由正文定義，再用同構圖整理關係；圖片不能取代定義，也不能畫入正文已撤掉的固定數字。必修閱讀與 18 筆五星資源表保持可見；程式碼、模型比較與安全補充預設收合。CoT 必須先用白話解釋，但不當成要求模型公開完整內部推理的通用步驟。
 

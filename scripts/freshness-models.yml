@@ -565,7 +565,7 @@ setup_guide_fact_pack:
     openai_quickstart: 'https://platform.openai.com/docs/quickstart'
     gemini_openai_compatibility: 'https://ai.google.dev/gemini-api/docs/openai'
     nvidia_nim_llm_api: 'https://docs.api.nvidia.com/nim/reference/llm-apis'
-    mistral_vibe: 'https://help.mistral.ai/en/articles/682992-le-chat-is-now-vibe'
+    mistral_vibe: 'https://docs.mistral.ai/vibe'
     deepseek_api: 'https://api-docs.deepseek.com/'
     kimi_api: 'https://platform.kimi.com/docs/api/overview'
     alibaba_model_studio: 'https://help.aliyun.com/en/model-studio/base-url'

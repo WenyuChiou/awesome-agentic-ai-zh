@@ -8,7 +8,13 @@ Format: `YYYY-MM-DD · category · 1-line summary (commit-sha)`.
 
 ## 2026-12-06
 
-- **links / 發布後連結複查** · 三語 Stage 8 和查核清單改用 BrowseSafe 官方文章的直接網址。三語環境設定指南將 Le Chat 改為現名 Mistral Vibe，保留原有入口。
+- **links / 發布後連結複查** · 三語 Stage 8 和查核清單改用 BrowseSafe 官方文章的直接網址。三語環境設定指南更新為 Mistral Vibe（原 Le Chat），並指向現行官方說明。
+
+- **content / Stage 3–8 三語順讀** · 順過工具互動、工作流程圖、工具套件、基準評測、部署步驟與瀏覽器練習。Stage 6 對照範例實作，分清同一次讀回與重開程式後的持久記憶測試。
+
+- **content / Stage 0–2 與 A1–A3 三語順讀** · 釐清資料格式、模型練習費用、提示範例數和 CLI 工作分工。
+
+- **content / Stage 1 學習順序** · 用同一個找開會時間的例子先教語言模型，再用 Model + Harness 說明 Agent。沿用原版三語圖，補充圖中的推論與 Agent 之間的關係。第一次練習直達本機 Ollama 或雲端 Anthropic。模型索引分成本機／自架與雲端 API，保留 18 份家族詳表及原有錨點。
 
 - **content / Stage 1 的 Agent 入門** · [#414](https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/414) 在模型選擇之前介紹個人、程式開發、研究和業務流程四種常見用途。行事曆範例示範先找時間，再等使用者確認才寄邀請。
 - **content / 模型索引與資料來源** · [#415](https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/415) 依本機或自架、一般雲端 API、雲端高階、同一家族兼有兩種方式分四組，可直接跳到模型詳表。查核日期移到相應表格下方，Gemini 保留各次查核的範圍。三語 README、文件站首頁與日常使用者路線加入 Muse 和 Grok Bot 的標誌與入口。

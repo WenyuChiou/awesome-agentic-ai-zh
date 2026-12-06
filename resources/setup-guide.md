@@ -57,7 +57,7 @@
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Web Chat</th><td><a href="https://claude.ai">Claude</a></td><td>雲端聊天介面；方案與功能依帳號、地區而異</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://chatgpt.com">ChatGPT</a></td><td>雲端聊天介面；ChatGPT 訂閱不等於 OpenAI API 額度</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://gemini.google.com">Gemini</a></td><td>雲端聊天介面；連接服務前先看資料權限</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://chat.mistral.ai">Mistral Vibe</a></td><td>Mistral 的網頁聊天介面，原名 Le Chat。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://chat.mistral.ai">Mistral Vibe</a></td><td>原名 Le Chat。想先和模型聊幾句，可以從 Vibe Work 開始。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Desktop</th><td><a href="https://claude.com/download">Claude Desktop</a></td><td>Windows、macOS 與 Linux 的現行入口以官方頁為準</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
@@ -83,7 +83,7 @@
 </tbody>
 </table>
 
-<small>Mistral Vibe 名稱查核 · 2026-12-06 UTC · <a href="https://help.mistral.ai/en/articles/682992-le-chat-is-now-vibe">官方更名說明</a></small>
+<small>Mistral Vibe 名稱查核 · 2026-12-06 UTC · <a href="https://docs.mistral.ai/vibe">Vibe 官方說明</a></small>
 
 </details>
 

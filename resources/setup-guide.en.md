@@ -57,7 +57,7 @@ The table below is an entry-point list, not a ranking. The recommendation rating
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Web Chat</th><td><a href="https://claude.ai">Claude</a></td><td>Cloud chat interface; plans and features vary by account and region</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://chatgpt.com">ChatGPT</a></td><td>Cloud chat interface; a ChatGPT subscription is not OpenAI API credit</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://gemini.google.com">Gemini</a></td><td>Cloud chat interface; check data permissions before connecting services</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://chat.mistral.ai">Mistral Vibe</a></td><td>Mistral’s web chat, formerly called Le Chat.</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://chat.mistral.ai">Mistral Vibe</a></td><td>Formerly Le Chat. Start a quick conversation in Vibe Work.</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Desktop</th><td><a href="https://claude.com/download">Claude Desktop</a></td><td>Use the official page for the current Windows, macOS, and Linux entry points</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
@@ -83,7 +83,7 @@ The table below is an entry-point list, not a ranking. The recommendation rating
 </tbody>
 </table>
 
-<small>Mistral Vibe name verified · 2026-12-06 UTC · <a href="https://help.mistral.ai/en/articles/682992-le-chat-is-now-vibe">Official rename notice</a></small>
+<small>Mistral Vibe name verified · 2026-12-06 UTC · <a href="https://docs.mistral.ai/vibe">Official Vibe overview</a></small>
 
 </details>
 

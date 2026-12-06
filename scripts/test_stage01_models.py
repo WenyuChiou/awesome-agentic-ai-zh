@@ -126,7 +126,8 @@ def test_stage01_uses_current_gpt_family(page: Path) -> None:
     assert "272K" in cells[6]
     assert "1.5" in cells[6]
     assert "https://developers.openai.com/api/docs/pricing" in cells[7]
-    assert "GPT-6.2 Sol" in text.split("<details", maxsplit=1)[0]
+    index = text.split('<a id="model-reference"', 1)[1].split('<h3 id="model-access-local">', 1)[0]
+    assert "GPT-6.2 Sol" in index
     assert "2026-10-26 UTC" in text
     assert "verified_on=2026-09-22" in text
 
@@ -253,9 +254,9 @@ def test_stage01_argon_deprecation_is_separate_from_current_models(page: Path) -
     assert "2026-12-01" in cells[4] and "$4/$0.20/$20" in cells[4]
     assert "https://aistudio.google.com/docs/models/gemini-4-live" in text
     assert "https://aistudio.google.com/docs/models/gemini-4-live-translate" in text
-    visible_selector = text.split("<details", maxsplit=1)[0]
-    assert "Gemini 4 Hydrogen" in visible_selector
-    assert "Gemini 4 Argon" not in visible_selector
+    index = text.split('<a id="model-reference"', 1)[1].split('<h3 id="model-access-local">', 1)[0]
+    assert "Gemini 4 Hydrogen" in index
+    assert "Gemini 4 Argon" not in index
 
 
 @pytest.mark.parametrize("page", [item[0] for item in PAGES])
@@ -566,11 +567,6 @@ def test_model_access_overview_and_family_groups(page: Path) -> None:
         actual = re.findall(r'<table data-model-family="([^"]+)"', body)
         assert set(name.split("（")[0].split(" (")[0] for name in actual) == families
 
-    overview = re.search(r'<div class="reader-model-picker"[^>]*>(.*?)</div>', text, re.S)
-    assert overview is not None
-    assert all(model in overview[1] for model in (
-        "Gemma 4 E4B", "Gemini", "Qwen4-Max", "Qwen3-4B", "V4.1 Flash 1017",
-    ))
     assert "https://huggingface.co/Qwen/Qwen3-4B" in groups[6]
 
 
@@ -578,19 +574,64 @@ def test_model_access_overview_and_family_groups(page: Path) -> None:
 @pytest.mark.parametrize("page", [item[0] for item in PAGES])
 def test_model_index_links_point_inside_family_disclosures(page: Path) -> None:
     text = page.read_text(encoding="utf-8")
-    visible = text.split("<details", 1)[0]
-    overview = re.search(r'<div class="reader-model-picker"[^>]*>(.*?)</div>', visible, re.S)
-    assert overview
-    destinations = re.findall(r'href="#user-content-(model-family-[a-z]+)"', overview[1])
-    assert set(destinations) == {
-        "model-family-gemma", "model-family-llama", "model-family-phi",
-        "model-family-claude", "model-family-gpt", "model-family-gemini",
-        "model-family-kimi", "model-family-qwen", "model-family-deepseek",
-    }
-    assert len(destinations) == 12
+    start = text.index('<a id="model-reference"')
+    index = text[start:text.index('<h3 id="model-access-local">', start)]
+    local, cloud = re.findall(r'<div class="reader-model-picker"[^>]*>(.*?)</div>', index, re.S)
+    pattern = r'href="#user-content-model-family-([a-z]+)"'
+    local_families = re.findall(pattern, local)
+    cloud_families = re.findall(pattern, cloud)
+    assert local_families == ["gemma", "llama", "phi", "qwen", "deepseek"]
+    assert cloud_families == [
+        "claude", "claude", "gpt", "gpt", "gemini", "gemini", "gemini", "kimi", "qwen", "deepseek",
+    ]
+    assert "Qwen3-4B" in local and "Qwen4-Max" in cloud
+    assert "DeepSeek V4.1 Flash 1017" in local and "DeepSeek V4.1 Flash" in cloud
+    assert "1017" not in cloud and "GPT-6.2 Astra" not in local
+    destinations = [f"model-family-{family}" for family in local_families + cloud_families]
     for target in set(destinations):
         anchor = f'<a id="{target}" name="user-content-{target}"></a>'
         assert text.count(anchor) == 1
         before, after = text.split(anchor)
         assert before.rsplit("<details", 1)[1].startswith(' class="model-family"')
         assert after.lstrip().startswith("<table")
+
+
+@pytest.mark.parametrize("page", [item[0] for item in PAGES])
+def test_beginner_entry_links_to_only_the_two_practice_paths(page: Path) -> None:
+    text = page.read_text(encoding="utf-8")
+    visible_intro = text.split("<details", 1)[0]
+    assert re.findall(r"\]\(#user-content-(practice-1-[a-z]+)\)", visible_intro) == [
+        "practice-1-local", "practice-1-cloud",
+    ]
+    assert visible_intro.count("](#user-content-model-reference)") == 1
+    assert "reader-model-picker" not in visible_intro
+    for route, disclosure in (
+        ("local", '<details markdown="1" open>'),
+        ("cloud", '<details markdown="1">'),
+    ):
+        ident = f"practice-1-{route}"
+        marker = f'<a id="{ident}" name="user-content-{ident}"></a>'
+        before = text.split(marker, 1)[0]
+        assert text.count(marker) == 1
+        assert "<details" + before.rsplit("<details", 1)[1].splitlines()[0] == disclosure
+        assert before.rstrip().endswith("</summary>")
+
+
+@pytest.mark.parametrize("page", [item[0] for item in PAGES])
+def test_previous_stage1_heading_links_still_have_targets(page: Path) -> None:
+    text = page.read_text(encoding="utf-8")
+    prefix = text.split("<details", 1)[0]
+    start = text.index('<a id="model-reference"')
+    disclosure = text.rindex('<details markdown="1">', 0, start)
+    gateway = text[text.rindex("</details>", 0, disclosure):disclosure]
+    assert re.search(r"^### ", gateway, re.M)
+    expected = {
+        "01-llm-basics.md": ("模型怎麼從資料走到-agent", "場景式模型選擇器", "模型在哪裡跑"),
+        "01-llm-basics.en.md": ("how-a-model-moves-from-data-to-an-agent", "scene-based-model-picker", "where-does-the-model-run"),
+        "01-llm-basics.zh-Hans.md": ("模型如何从数据走到-agent", "场景式模型选择器", "模型在哪里运行"),
+    }[page.name]
+    lifecycle, picker, location = expected
+    assert f'<a id="{lifecycle}" name="user-content-{lifecycle}"></a>' in prefix
+    for anchor in (picker, location):
+        marker = f'<a id="{anchor}" name="user-content-{anchor}"></a>'
+        assert marker in gateway and text.count(marker) == 1

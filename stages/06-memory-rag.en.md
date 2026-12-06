@@ -147,7 +147,7 @@ python starter.py
 <a id="exercise-5-long-term-memory"></a>
 ### Exercise 5: Remember a preference
 
-**Result:** This exercise only adds, searches, and reads one preference while the program is running; temporary storage is not long-term persistence.
+**Result:** Save one preference, then search for it and read it back in the same run. The program stores data in `.stage06-memory` by default. To check that you can read it back after restarting the program, run the test described in the README below.
 
 ```powershell
 cd examples/stage-6/05-long-term-memory

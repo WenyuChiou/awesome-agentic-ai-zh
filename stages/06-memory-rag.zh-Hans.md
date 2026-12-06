@@ -146,7 +146,7 @@ python starter.py
 <a id="练习-5long-term-memory"></a>
 ### 练习 5：记住一项偏好
 
-**成果：** 本练习只会在程序仍运行时新增、搜索并读回一项偏好；临时存储不代表长期持久记忆。
+**成果：** 存入一项偏好，并在同一次运行中搜索、读回它。默认会把数据保存在本地的 `.stage06-memory`。要检查关闭程序再打开时能否读回，请运行下方 README 指出的测试。
 
 ```powershell
 cd examples/stage-6/05-long-term-memory

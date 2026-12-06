@@ -320,14 +320,24 @@ pages:
           anchor: 三个核心词
       model-lifecycle:
         zh-TW:
-          heading: "模型怎麼從資料走到 Agent？"
-          anchor: 模型怎麼從資料走到-agent
+          heading: "模型怎麼學會？"
+          anchor: 模型怎麼學會
         en:
-          heading: "How a Model Moves from Data to an Agent"
-          anchor: how-a-model-moves-from-data-to-an-agent
+          heading: "How does a model learn?"
+          anchor: how-does-a-model-learn
         zh-Hans:
-          heading: "模型如何从数据走到 Agent？"
-          anchor: 模型如何从数据走到-agent
+          heading: "模型怎样学会？"
+          anchor: 模型怎样学会
+      first-practice-paths:
+        zh-TW:
+          heading: "第一次練習怎麼開始？"
+          anchor: 第一次練習怎麼開始
+        en:
+          heading: "How do I start the first exercise?"
+          anchor: how-do-i-start-the-first-exercise
+        zh-Hans:
+          heading: "第一次练习怎样开始？"
+          anchor: 第一次练习怎样开始
       required-reading:
         zh-TW:
           heading: "📚 必修閱讀"

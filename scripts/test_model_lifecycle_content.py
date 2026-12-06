@@ -76,7 +76,18 @@ def _without_details(text: str) -> str:
 @pytest.mark.parametrize("locale,page", STAGE1.items())
 def test_stage1_keeps_the_model_lifecycle_visible(locale: str, page: Path) -> None:
     visible = _without_details(page.read_text(encoding="utf-8"))
-    assert "Pre-training → Base Model → Post-training → Instruct Model → Inference → Agent" in visible
+    assert "Pre-training → Base Model → Post-training → Instruct Model" in visible
+    assert "Inference → Agent" not in visible
+    example, agent, result = {
+        "zh-TW": ("**你輸入**", "## Agent 怎麼幫我做事？", "週二下午"),
+        "en": ("**Your input**", "## How does an agent do work?", "Tuesday afternoon"),
+        "zh-Hans": ("**你输入**", "## Agent 怎样帮我做事？", "周二下午"),
+    }[locale]
+    assert visible.index(example) < visible.index("### 1. **Token") < visible.index("**Pre-training")
+    before_agent, after_agent = visible.split(agent, 1)
+    assert result in before_agent and result in after_agent
+    assert "**Inference" in before_agent
+    assert after_agent.index("**Model + Harness**") < after_agent.index(IMAGE_NAMES[locale])
     for term in ("Pre-training", "Post-training", "Fine-tuning", "Inference"):
         assert f"**{term}" in visible
     assert IMAGE_NAMES[locale] in visible
