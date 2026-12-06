@@ -25,7 +25,7 @@ This is a path-selection card, not a training course. It helps you tell which me
 
 Think of an **Agent system** as **Model + Harness**. The model chooses the next step during a task. The **harness** provides tools, checks permissions, and applies stop conditions. Prompts, RAG, and memory can also give the model the information it needs.
 
-![The top row goes from data to training to a trained model. The bottom row shows an agent receiving a goal, using the model, checking calendars, and asking for approval.](./diagrams/model-lifecycle-to-agent.en.png)
+![From data through pre-training and post-training to inference. The right panel lists the prompt, RAG, memory, tools, and harness used in an agent system.](./diagrams/model-lifecycle-to-agent.en.png)
 
 ## 🧩 Learn the methods without implementing them first
 

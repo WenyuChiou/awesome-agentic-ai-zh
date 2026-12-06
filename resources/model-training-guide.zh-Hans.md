@@ -25,7 +25,7 @@
 
 **Agent 系统**可用 **Model + Harness** 理解。模型在执行时判断下一步。**Harness（执行架构）**提供工具、检查权限并管理停止条件。提示词、RAG 和记忆也能提供模型需要的信息。
 
-![上排是数据、训练、可用的模型。下排是 Agent 收到目标、用模型判断、查日历，最后请人确认。](./diagrams/model-lifecycle-to-agent.zh-Hans.png)
+![从数据、预训练、后训练到推理。右侧列出 Agent 系统可搭配的提示词、RAG、记忆、工具与执行架构。](./diagrams/model-lifecycle-to-agent.zh-Hans.png)
 
 ## 🧩 先认识方法，不必先实作
 

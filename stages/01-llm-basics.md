@@ -4,16 +4,16 @@
 
 > **繁體中文** | [简体中文](./01-llm-basics.zh-Hans.md) | [English](./01-llm-basics.en.md)
 
-> 本章先看語言模型怎麼回答，再看 Agent 怎麼用模型做事。讀完，你會送出第一次模型請求，並看懂回應用量。
+> 這一章先看語言模型怎麼回答、怎麼學。你會用程式問模型一個問題，再看它讀了多少文字、寫了多少文字。
 
 <!-- freshness: canonical=stages/01-llm-basics.md; verified_on=2026-09-22; scope=models,pricing,availability,deprecations,model-lifecycle; max_age_days=90 -->
 
 ## 📌 學習目標
 
-- 說明語言模型如何根據輸入產生回答。
-- 用同一個例子分清語言模型和 Agent 各做哪些事。
-- 用程式和模型服務交換資料。這個入口叫 **API**（Application Programming Interface，應用程式介面）。
-- 從回應的 `usage` 讀出用量，再比較費用和等待時間。
+- 用例子說明語言模型怎麼根據輸入產生回答。
+- 說明 **Token（詞元）**、**Context Window（上下文視窗）**與**Temperature（溫度）**各影響什麼。
+- 分清楚訓練模型和使用模型的差別。
+- 用程式送出第一個請求，再看回應裡的用量。
 
 ## 語言模型怎麼回答？
 
@@ -23,13 +23,13 @@
 >
 > **模型回答**：「週二下午。」
 
-在這一題，空檔是你給的資料。模型根據這些文字算出答案。
+三個人的空檔都在你給的文字裡。模型從這些資訊找出共同時間。
 
 ## 三個核心詞
 
 ### 1. **Token（詞元）**
 
-**Token** 是模型讀寫文字的小單位，像把句子分成積木。一個字或單字可能拆成幾塊，由 **Tokenizer（分詞工具）** 決定。練習 2 會從回應讀出輸入和輸出的實際數量。
+**Token** 是模型讀寫文字的小單位，像把句子分成積木。它不一定等於一個字。一個中文字或英文單字有時會拆成幾塊，由 **Tokenizer（分詞工具）** 決定。練習 2 會從回應讀出輸入和輸出的實際數量。
 
 ### 2. **Context Window（上下文視窗）**
 
@@ -37,7 +37,7 @@
 
 ### 3. **Temperature（溫度）**
 
-**Temperature** 影響模型挑下一塊文字時有多常選其他候選。低值較常選最可能的，適合固定格式。高值讓其他候選更有機會出現，適合發想。答案仍要檢查。
+**Temperature** 影響模型接著寫時怎麼選下一塊文字。溫度低時，模型較常選原本最可能的寫法。溫度高時，其他寫法較容易出現。要固定格式時可以先試低溫，想多找幾個點子時可以試高一點。
 
 <a id="模型怎麼從資料走到-agent" name="user-content-模型怎麼從資料走到-agent"></a>
 
@@ -45,7 +45,7 @@
 
 - **Pre-training（預訓練）** 讓模型從大量資料學模式。學會接續內容的結果叫 **Base Model（基礎模型）**。
 - **Post-training（後訓練）** 教模型照指令做事。經過指令訓練的模型叫 **Instruct Model（指令模型）**。
-- **Fine-tuning（微調）** 用特定資料繼續調整模型學到的數值，也就是權重。前兩種訓練也會改這些數值。
+- **Fine-tuning（微調）** 用特定資料繼續調整模型學到的數值，也就是權重。預訓練和後訓練也會改權重。
 - **Inference（推論）** 用已訓練好的模型處理這次輸入。剛才模型根據空檔回答「週二下午」，就是一次推論。
 
 `資料 → Pre-training → Base Model → Post-training → Instruct Model`
@@ -56,40 +56,46 @@
 
 ## Agent 怎麼幫我做事？
 
-這次你只說：「幫我找三個人都能開會的時間。」**Agent** 可以用模型判斷下一步，並在授權範圍內把事情往前做。
+剛才，你把三個人的空檔打成文字給模型。這次你只說：「幫我找三個人都能開會的時間。」你可以允許 **Agent** 去查行事曆。
 
-- **Model（模型）** 根據目前資訊判斷下一步，例如先查誰的行事曆。
-- **Harness（執行架構）** 負責提供工具、檢查權限、把結果交回模型，以及在指定情況暫停或停止。
+- **Model（模型）** 看手上的資訊，判斷下一步。例如，還需要查誰的行事曆？
+- **Harness（執行架構）** 提供工具、管好權限，把查到的結果交回模型，也負責在需要時暫停或停止。
 
-先用 **Model + Harness** 記住這兩個部分。
+可以用 **Model + Harness** 記住這兩個部分。
 
-**執行前先確認權限。** 你允許 Agent 讀行事曆後，它查出空檔並比對，提出週二下午，再等你確認才寄邀請。
+**執行前先確認權限。** 你允許 Agent 讀行事曆後，它找到週二下午。它先把時間給你看，等你同意才寄邀請。
 
-**Prompt（提示詞）** 告訴模型任務與規則。**Tools（工具）** 讓系統查資料或做動作。**Memory（記憶）** 保存之後會用到的資訊。**RAG**（Retrieval-Augmented Generation，檢索增強生成）先找相關資料，再依資料回答。這些能力由系統提供，平常使用時通常不會改變模型權重。
+**Prompt（提示詞）** 告訴模型任務和規則。**Tools（工具）** 可以查資料或執行動作。**Memory（記憶）** 保存之後會用到的資訊。**RAG**（Retrieval-Augmented Generation，檢索增強生成）先找資料，再讓模型用找到的資料回答。
 
-![上排是資料、訓練、可用的模型。下排是 Agent 收到目標、用模型判斷、查行事曆，最後請人確認。](../resources/diagrams/model-lifecycle-to-agent.png)
+![從資料、預訓練、後訓練到推論。右側列出 Agent 系統可搭配的提示詞、RAG、記憶、工具與執行架構。](../resources/diagrams/model-lifecycle-to-agent.png)
 
-### 常見的 AI Agent 有哪些？
+圖的左邊先講模型怎麼學。**推論**是拿訓練好的模型來回答問題。圖右邊接著說明，Agent 怎麼用這個模型和工具做事。用工具做事通常不會改變模型權重。
 
-這四種用途可以重疊。
+<a id="常見的-ai-agent-有哪些" name="user-content-常見的-ai-agent-有哪些"></a>
+
+### Agent 可以幫你做哪些事？
+
+同一個 Agent 可以幫你做不只一種事。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="四種常見的 Agent 用途" markdown="1">
 
-| 常見類型 | 能幫你做什麼？ |
+| 常見用途 | 例如請它做什麼？ |
 | :--- | :--- |
-| **個人 Agent（Personal Agent）** | 比對行事曆，找出大家都能開會的時間。 |
-| **程式開發 Agent（Coding Agent）** | 修改程式碼，再跑測試檢查結果。 |
-| **研究 Agent（Research Agent）** | 查找資料、核對來源，再整理重點。 |
-| **業務流程 Agent（Business Workflow Agent）** | 替客服案件分類，遇到特殊情況就提醒人。 |
+| **個人 Agent（Personal Agent）** | 查行事曆找空檔，等你點頭再寄邀請。 |
+| **程式開發 Agent（Coding Agent）** | 修一個程式錯誤，再跑測試確認。 |
+| **研究 Agent（Research Agent）** | 找幾個資料來源，核對後整理重點，附上連結。 |
+| **業務流程 Agent（Business Workflow Agent）** | 把客服問題分給合適的團隊，拿不準時交給同事。 |
 
 </div>
 
 ## 第一次練習怎麼開始？
 
-- **在自己的電腦練習**：[練習 1 · 本機 Ollama](#user-content-practice-1-local)。先走這條，沒有供應商的模型 API 帳單。
-- **已有雲端 API 金鑰，要比較回應**：[練習 1 · 雲端 Anthropic](#user-content-practice-1-cloud)。先看用量和費用。
+兩條路做同一件事：送出一句話，看到模型回答。用程式送出這個請求時，會透過 **API**（Application Programming Interface，應用程式介面）。
 
-想比較型號、價格或可下載的版本，再[查模型規格](#user-content-model-reference)。
+- **在自己的電腦跑一次**：[練習 1 · 本機 Ollama](#user-content-practice-1-local)。這條路沒有供應商的模型 API 費用。
+- **用已有的雲端 API 金鑰跑一次**：[練習 1 · 雲端 Anthropic](#user-content-practice-1-cloud)。先確認費率。
+
+看到回答後，再從回應的 `usage` 看這次讀了多少、寫了多少。想比較其他型號，再[查模型規格](#user-content-model-reference)。
 
 ## 🚪 進入條件
 
@@ -530,31 +536,47 @@ print(f"💡 跑這次完全沒花錢（除了你的電力）")
 
 ### 查模型規格
 
-下表用型號示範模型能在哪裡跑。一個家族可能同時提供雲端服務和可下載的版本。點型號可打開該家族的規格表。
+先看你想在哪裡跑模型，再點型號查價格、限制或授權。同一家族有兩種版本時，兩邊都能找到，完整規格放在同一份詳表。
 
 **開放權重** 是可以下載的模型檔案。自行執行前先確認授權與硬體需求。**Frontier Model（前沿模型）** 指供應商能力較高的型號，適合拿較難的任務來比較。
-
-**Gemini 4 Carbon** 和 **Gemini 4 Neon** 可透過付費 API 使用。複雜程式先試 Neon，長時間難題再試 Carbon。要讀長文件，也可試 **Kimi K3.1 Pro**。
 
 **Typed Decision Model（型別化決策模型）** 從預設答案中選擇、評分或回傳機率。TypeSafe AI 的 **Jev** 屬於這類。聊天、摘要和寫程式請選文字生成模型。程式仍須檢查權限，寄信、付款或刪檔前先請人確認。
 
 <a id="模型在哪裡跑" name="user-content-模型在哪裡跑"></a>
 
+**本機／自架（下載後在自己的電腦或伺服器跑）**
+
 <div class="reader-model-picker" markdown="1">
 
-| 分類 | 範例與連結 | 說明 |
-| :--- | :--- | :--- |
-| **本機或自架** | <a href="#user-content-model-family-gemma"><strong>Gemma 4 E4B</strong></a> · <a href="#user-content-model-family-llama"><strong>Llama 4</strong></a> · <a href="#user-content-model-family-phi"><strong>Phi-4</strong></a> | 下載後在自己的電腦或伺服器跑。 |
-| **一般雲端 API** | <a href="#user-content-model-family-claude"><strong>Claude Haiku 5.5</strong></a> · <a href="#user-content-model-family-gpt"><strong>GPT-6.2 Sol</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Hydrogen</strong></a> · <a href="#user-content-model-family-kimi"><strong>Kimi K3.1 Pro</strong></a> | 透過網路呼叫，適合日常任務。 |
-| **雲端高階模型** | <a href="#user-content-model-family-claude"><strong>Claude Opus 5.5</strong></a> · <a href="#user-content-model-family-gpt"><strong>GPT-6.2 Astra</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Carbon</strong></a> | 遇到較難的程式或推理任務再比較。 |
-| **同一家族兩種都有** | <a href="#user-content-model-family-qwen"><strong>Qwen</strong></a> · <a href="#user-content-model-family-deepseek"><strong>DeepSeek</strong></a> | Qwen4-Max 走 API，Qwen3-4B 可下載。DeepSeek 有 API，也提供 V4.1 Flash 1017 權重。 |
+| 型號 | 先知道什麼 |
+| :--- | :--- |
+| <a href="#user-content-model-family-gemma"><strong>Gemma 4 E4B</strong></a> | 本章本機練習用這個版本。 |
+| <a href="#user-content-model-family-llama"><strong>Llama 4</strong></a> | 自行部署前先查硬體和授權。 |
+| <a href="#user-content-model-family-phi"><strong>Phi-4</strong></a> | 自行部署前先查硬體和授權。 |
+| <a href="#user-content-model-family-qwen"><strong>Qwen3-4B</strong></a> | Qwen 家族的可下載版本。 |
+| <a href="#user-content-model-family-deepseek"><strong>DeepSeek V4.1 Flash 1017</strong></a> | DeepSeek 家族的可下載版本。 |
 
 </div>
 
+**雲端 API（透過網路使用供應商的模型）**
+
+<div class="reader-model-picker" markdown="1">
+
+| 型號 | 先知道什麼 |
+| :--- | :--- |
+| <a href="#user-content-model-family-claude"><strong>Claude Haiku 5.5</strong></a> · <a href="#user-content-model-family-claude"><strong>Claude Opus 5.5</strong></a> | Haiku 可拿來做本章練習。較難的任務再比較 Opus（高階）。 |
+| <a href="#user-content-model-family-gpt"><strong>GPT-6.2 Sol</strong></a> · <a href="#user-content-model-family-gpt"><strong>GPT-6.2 Astra</strong></a> | 一般任務可先試 Sol。較難的任務再比較 Astra（高階）。 |
+| <a href="#user-content-model-family-gemini"><strong>Gemini 4 Hydrogen</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Neon</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Carbon</strong></a> | 先查模型支援哪些輸入。較難的任務再比較 Carbon（高階）。 |
+| <a href="#user-content-model-family-kimi"><strong>Kimi K3.1 Pro</strong></a> | 要讀長文件，先查輸入上限。 |
+| <a href="#user-content-model-family-qwen"><strong>Qwen4-Max</strong></a> | Qwen 家族的雲端版本。 |
+| <a href="#user-content-model-family-deepseek"><strong>DeepSeek V4.1 Flash</strong></a> | DeepSeek 家族的雲端版本。 |
+
+</div>
+
+**Gemini 4 Carbon** 和 **Gemini 4 Neon** 可透過付費 API 使用。複雜程式先試 Neon，長時間難題再試 Carbon。要讀長文件，也可試 **Kimi K3.1 Pro**。
+
 沒有可靠公開數字就寫「官方未公布」。價格通常是 USD／每 1M token；供應商若用別的單位，就照官方單位記錄。
 **快取（cache）** 像重用已讀過的便條：讀取舊內容與寫入新內容可能有不同價格。
-
-先展開你想查的家族，再看型號、價格與限制。
 
 這裡按本章介紹的版本分組。大模型可能要用專門的伺服器。
 
@@ -1230,19 +1252,13 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
 </details>
 
 <details markdown="1">
-<summary>按任務找模型</summary>
+<summary>按任務找模型時要查什麼？</summary>
 
-<div class="reader-model-picker" align="center" markdown="1">
-
-| 你的場景 | 先試哪條路 |
-| :--- | :--- |
-| OpenAI Agent API | **GPT-6.2 Sol**<br>一般程式與工具任務先用 Sol。難題再試 Astra。 |
-| 長文件、圖片或影音 | **Gemini 4 Hydrogen 或 Kimi K3.1 Pro**<br>先查輸入格式與用量限制，再用自己的資料測試。 |
-| 中文 API 任務，希望控制用量 | **DeepSeek V4.1 Flash 或 GLM-5.3**<br>先比較官方價格、輸出限制與服務可用性；不要只看模型名稱。 |
-| 固定選項的分類、評分或分流，結果要直接交給程式 | **Jev 1.13（服務 Early access）**<br>回傳 Choice、Score 或 Noul 的機率結果；低信心或高風險動作仍要交給人或另一個模型。 |
-| 隱私、離線或需自行部署 | **Llama 4、Qwen3-4B、Gemma 4 等開放權重**<br>先估算硬體與授權，再以 Ollama 或其他推論工具測量實際速度。 |
-
-</div>
+- **寫程式或用工具**：先用自己的小題目比較 GPT-6.2 Sol、Astra 或 Gemini 4 Neon，確認模型支援需要的工具。
+- **長文件、圖片或影音**：先查 Gemini 4 Hydrogen 或 Kimi K3.1 Pro 支援哪些輸入，再用自己的資料試一次。
+- **中文文字任務**：可用同一題比較 DeepSeek V4.1 Flash 和 GLM-5.3 的答案，再看價格、輸出上限和可用性。
+- **在固定選項中分類或評分**：Jev 1.13（服務 Early access）回傳 Choice、Score 或 Noul 的機率結果。低信心時請人或另一個模型複查。要執行高風險動作，先請人批准。
+- **離線或自己部署**：先確認 Llama 4、Qwen3-4B 或 Gemma 4 的授權與硬體需求，再測實際速度。
 
 </details>
 

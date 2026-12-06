@@ -567,11 +567,6 @@ def test_model_access_overview_and_family_groups(page: Path) -> None:
         actual = re.findall(r'<table data-model-family="([^"]+)"', body)
         assert set(name.split("（")[0].split(" (")[0] for name in actual) == families
 
-    overview = re.search(r'<div class="reader-model-picker"[^>]*>(.*?)</div>', text, re.S)
-    assert overview is not None
-    assert all(model in overview[1] for model in (
-        "Gemma 4 E4B", "Gemini", "Qwen4-Max", "Qwen3-4B", "V4.1 Flash 1017",
-    ))
     assert "https://huggingface.co/Qwen/Qwen3-4B" in groups[6]
 
 
@@ -581,15 +576,18 @@ def test_model_index_links_point_inside_family_disclosures(page: Path) -> None:
     text = page.read_text(encoding="utf-8")
     start = text.index('<a id="model-reference"')
     index = text[start:text.index('<h3 id="model-access-local">', start)]
-    overview = re.search(r'<div class="reader-model-picker"[^>]*>(.*?)</div>', index, re.S)
-    assert overview
-    destinations = re.findall(r'href="#user-content-(model-family-[a-z]+)"', overview[1])
-    assert set(destinations) == {
-        "model-family-gemma", "model-family-llama", "model-family-phi",
-        "model-family-claude", "model-family-gpt", "model-family-gemini",
-        "model-family-kimi", "model-family-qwen", "model-family-deepseek",
-    }
-    assert len(destinations) == 12
+    local, cloud = re.findall(r'<div class="reader-model-picker"[^>]*>(.*?)</div>', index, re.S)
+    pattern = r'href="#user-content-model-family-([a-z]+)"'
+    local_families = re.findall(pattern, local)
+    cloud_families = re.findall(pattern, cloud)
+    assert local_families == ["gemma", "llama", "phi", "qwen", "deepseek"]
+    assert cloud_families == [
+        "claude", "claude", "gpt", "gpt", "gemini", "gemini", "gemini", "kimi", "qwen", "deepseek",
+    ]
+    assert "Qwen3-4B" in local and "Qwen4-Max" in cloud
+    assert "DeepSeek V4.1 Flash 1017" in local and "DeepSeek V4.1 Flash" in cloud
+    assert "1017" not in cloud and "GPT-6.2 Astra" not in local
+    destinations = [f"model-family-{family}" for family in local_families + cloud_families]
     for target in set(destinations):
         anchor = f'<a id="{target}" name="user-content-{target}"></a>'
         assert text.count(anchor) == 1

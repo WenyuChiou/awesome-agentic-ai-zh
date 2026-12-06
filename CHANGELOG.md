@@ -8,7 +8,7 @@ Format: `YYYY-MM-DD · category · 1-line summary (commit-sha)`.
 
 ## 2026-12-06
 
-- **content / Stage 1 學習順序** · 用同一個找開會時間的例子先教語言模型，再用 Model + Harness 說明 Agent。三語圖分開呈現訓練與 Agent 的工作。章首直達本機 Ollama 或雲端 Anthropic，規格區保留 18 個家族與原有錨點。
+- **content / Stage 1 學習順序** · 用同一個找開會時間的例子先教語言模型，再用 Model + Harness 說明 Agent。沿用原版三語圖，補充圖中的推論與 Agent 之間的關係。第一次練習直達本機 Ollama 或雲端 Anthropic。模型索引分成本機／自架與雲端 API，保留 18 份家族詳表及原有錨點。
 
 - **content / Stage 1 的 Agent 入門** · [#414](https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/414) 在模型選擇之前介紹個人、程式開發、研究和業務流程四種常見用途。行事曆範例示範先找時間，再等使用者確認才寄邀請。
 - **content / 模型索引與資料來源** · [#415](https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/415) 依本機或自架、一般雲端 API、雲端高階、同一家族兼有兩種方式分四組，可直接跳到模型詳表。查核日期移到相應表格下方，Gemini 保留各次查核的範圍。三語 README、文件站首頁與日常使用者路線加入 Muse 和 Grok Bot 的標誌與入口。
