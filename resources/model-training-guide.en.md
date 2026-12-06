@@ -19,12 +19,13 @@ This is a path-selection card, not a training course. It helps you tell which me
 
 **RAG** (Retrieval-Augmented Generation): retrieve relevant material, then answer using it.
 
-![Data passes through Pre-training and Post-training to make a model ready for Inference; Prompt, RAG, Memory, Tools, and Harness surround the model in an Agent system and usually do not change its weights](./diagrams/model-lifecycle-to-agent.en.png)
-
 1. **Pre-training**: large amounts of data are used to build a Base Model.
 2. **Post-training**: demonstrations, preferences, or feedback teach the model to follow instructions better.
 3. **Inference**: after training, the model receives one input and produces one result.
-4. **Agent system**: a model is connected to Prompt, RAG, Memory, Tools, and Harness to complete work.
+
+Think of an **Agent system** as **Model + Harness**. The model chooses the next step during a task. The **harness** provides tools, checks permissions, and applies stop conditions. Prompts, RAG, and memory can also give the model the information it needs.
+
+![The top row goes from data to training to a trained model. The bottom row shows an agent receiving a goal, using the model, checking calendars, and asking for approval.](./diagrams/model-lifecycle-to-agent.en.png)
 
 ## 🧩 Learn the methods without implementing them first
 

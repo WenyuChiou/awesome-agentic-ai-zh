@@ -311,12 +311,12 @@ GitHub stars 或其他容易漂移的指標。箭頭只能落在卡片／節點�
 
 # Model lifecycle to Agent (`model-lifecycle-to-agent*`)
 
-- Canvas: 1672×941 PNG, warm cream background, deep navy text, bright gentle accents, rounded cards, shared grid, simple line icons, and one left-to-right reading direction.
-- Keep the six aligned cards in this order: Data → Pre-training → Base Model → Post-training → Instruct Model → Inference.
-- Keep the Agent system in a separate outlined container after Inference. Its blocks are Prompt, RAG, Memory, Tools, and Harness. The diagram must make clear that Agent is a system around model use, not a seventh model checkpoint.
-- Keep the Post-training chips SFT, DPO, and RLHF／RL, plus the bottom comparison between methods that change weights and systems that usually do not.
-- Locale variants must preserve every card position, icon, arrow route, border, spacing, number, and technical English term. Only the explanatory prose changes language.
-- Arrows must use whitespace lanes. Text, icons, arrowheads, borders, and chips must never overlap.
+- Canvas: wide 16:9 PNG, about 1672×941 px. Use the original cream background, navy type, bright accents, rounded cards, and simple line icons. Generated with the built-in ImageGen tool.
+- Top lane: “How does a model learn?” Data → Training → Trained model.
+- Bottom lane: “How does an Agent find a meeting time?” Give a goal → Use the model → Check calendars → Get approval.
+- zh-TW:「模型怎麼學會？」資料 → 訓練 → 可用的模型。「Agent 怎麼找開會時間？」給目標 → 用模型判斷 → 查行事曆 → 請人確認。
+- zh-Hans: “模型怎么学会？”数据 → 训练 → 可用的模型。“Agent 怎么找开会时间？”给目标 → 用模型判断 → 查日历 → 请人确认。
+- Keep arrows within each lane. Match card order, icon meanings, colors, and the grid across locales. Leave space between each arrow and its cards.
 
 ## 2026-09-13 · Stage 7 上線工程關係與 Eval Case
 
