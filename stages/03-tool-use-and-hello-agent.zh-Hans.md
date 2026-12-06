@@ -12,7 +12,7 @@
 
 完成后，你可以：
 
-- 说出 `schema → call → execute → result → answer` 五个步骤。
+- 说出一次工具交互的顺序。先定规格，再提出请求、运行工具、拿回结果，最后回答（`schema → call → execute → result → answer`）。
 - 定义一个工具，检查参数，再安全地执行对应函数。
 - 不靠 framework，写出有次数上限和停止条件的 **Agent Loop**。
 - 分清 **Function Calling** 与 **Structured Output**，不再把两者当成同一件事。
@@ -71,6 +71,21 @@ ReAct 会交替决定下一步、采取 action、查看 observation，再继续�
 | 要查实时数据或采取动作 | Function Calling / Tool Use | 查天气、建立工单 |
 
 </div>
+
+**选读：DeepSeek 托管工具（官方文档，2026-12-01 UTC 核查；未实测）。** DeepSeek 为 `deepseek-flash` 对话提供网页搜索、网址读取和文件输入。这不是新模型，也不是 **MCP**（Model Context Protocol，连接应用程序与工具或数据的标准）。
+
+**隐私提醒：** 练习只用公开网址或合成文件。不要上传私密数据。
+
+<details markdown="1">
+<summary>DeepSeek API 选择、费用和官方来源</summary>
+
+托管工具于 2026-11-13 公告。要让 Agent 自己决定何时搜索或读取网页，可用独立的 Search & Fetch API。
+
+自 2026-11-18 起，模型触发的搜索和读取不另收调用费。这类调用只计模型 token 费用。独立文字搜索与网页读取，各为每 1,000 次成功请求 US$0.75。文件解析与 **OCR**（光学字符识别）每 1,000 页 US$0.225。
+
+[发布公告](https://api-docs.deepseek.com/updates/?release=releasing-the-full-suite-of-application-apis) · [网页工具](https://api-docs.deepseek.com/guides/web_tools/) · [搜索与读取](https://api-docs.deepseek.com/guides/search/) · [计费](https://api-docs.deepseek.com/quick_start/pricing/)
+
+</details>
 
 ## ⚠️ 写第一个 Agent 前的五条底线
 
@@ -493,9 +508,9 @@ python examples/stage-3/06-schema-design/test_anthropic.py
 
 ## 🎯 精选 Projects
 
-先完成一条五星路线：官方文档 → 练习 1–3 → 一个从零实现。完整表格是工具箱，不是 21 条待办清单。
+**本地比较选读。** [LFM2.5 8B](https://ollama.com/library/lfm2.5/tags) 的 `lfm2.5:8b` 下载约 5.2 GB，实际内存需求因环境而异。要比较，可以复用本章成功调用、错误参数和拒绝的案例。先看 [LFM 1.0 许可](https://huggingface.co/LiquidAI/LFM2.5-8B-A1B)。本课程的标准练习仍用原来的模型。 <small>核查：2026-12-03 UTC。</small>
 
-<small>资源核查：2026-08-27 UTC</small>
+先完成一条五星路线：官方文档 → 练习 1–3 → 一个从零实现。完整表格是工具箱，不是 21 条待办清单。
 
 > 推荐度是本 Stage 的学习优先顺序，不是人气排名：`⭐⭐⭐⭐⭐`＝跳过会卡住本章路线；`⭐⭐⭐⭐`＝建议优先；`⭐⭐⭐`＝有需要再看；`⭐⭐`＝历史或少数情境。
 
@@ -543,6 +558,8 @@ python examples/stage-3/06-schema-design/test_anthropic.py
     <tr><td><a href="https://github.com/dottxt-ai/outlines">outlines</a></td><td>研究本地 constrained decoding 时看。</td><td>维护中；Apache-2.0</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
   </tbody>
 </table>
+
+<small>资源核查：2026-08-27 UTC</small>
 
 ## ✅ 进 Stage 4 前的自我检查
 

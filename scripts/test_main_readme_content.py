@@ -94,9 +94,9 @@ AGENT_DEFINITION_MARKERS = {
     ),
 }
 LANDING_AGENT_HEADINGS = {
-    "zh-TW": "## 🤖 先懂一件事：AI Agent 是什麼？",
-    "en": "## 🤖 First: what is an AI Agent?",
-    "zh-Hans": "## 🤖 先懂一件事：AI Agent 是什么？",
+    "zh-TW": "## 先懂一件事：AI Agent 是什麼？",
+    "en": "## First: what is an AI Agent?",
+    "zh-Hans": "## 先懂一件事：AI Agent 是什么？",
 }
 LANDING_AGENT_MARKERS = {
     "zh-TW": (
@@ -302,6 +302,90 @@ def test_docs_landing_keeps_the_agent_definition_visible(locale: str, page: Path
     assert all(marker in section for marker in LANDING_AGENT_MARKERS[locale])
 
 
+@pytest.mark.parametrize("locale,legacy_fragment", (
+    ("zh-TW", "-先懂一件事ai-agent-是什麼"),
+    ("en", "-first-what-is-an-ai-agent"),
+    ("zh-Hans", "-先懂一件事ai-agent-是什么"),
+))
+def test_landing_project_mark_and_definition_fragment(locale: str, legacy_fragment: str) -> None:
+    import markdown
+
+    source = _without_details(_text(LANDING_PAGES[locale]))
+    assert f'<a id="{legacy_fragment}"></a></div>\n\n{LANDING_AGENT_HEADINGS[locale]}' in source
+    rendered = markdown.markdown(source, extensions=["extra", "meta"])
+    project_link = '<a class="aaz-project" href="https://github.com/WenyuChiou/awesome-agentic-ai-zh">'
+    assert project_link + "awesome-agentic-ai-zh</a>" in rendered
+    assert "learning-map-mark.webp" not in source
+    css = (ROOT / "docs" / "stylesheets" / "extra.css").read_text(encoding="utf-8")
+    assert '.aaz-project::before {\n  background: url("../../resources/ui/learning-map-mark.webp")' in css
+    assert (ROOT / "resources/ui/learning-map-mark.webp").is_file()
+
+
+@pytest.mark.parametrize("locale,page", LANDING_PAGES.items())
+def test_docs_landing_exposes_the_localized_first_steps(locale: str, page: Path) -> None:
+    import markdown
+
+    suffix = "" if locale == "zh-TW" else f".{locale}"
+    html = markdown.markdown(
+        _without_details(_text(page)), extensions=["extra", "meta"]
+    )
+    actions = html.split('<div class="aaz-start-actions">', 1)[1].split("</div>", 1)[0]
+    assert f'href="stages/00-foundations{suffix}.md#first-local-exercise"' in actions
+    assert 'href="#course-map"' in actions
+    assert '<a id="course-map"></a>' in html
+    for scope, route in (
+        ("aaz-map-foundation", (
+            "stages/00-foundations", "stages/01-llm-basics", "stages/02-prompt-engineering"
+        )),
+        ("aaz-map-lane-a", TRACK_A_LINKS),
+        ("aaz-map-lane-b", TRACK_B_LINKS),
+    ):
+        section = html.split(scope + '"', 1)[1].split("</ol>", 1)[0]
+        stops = section.split('<ol class="aaz-map-stops" role="list">', 1)[1]
+        assert re.findall(r'href="([^"]+\.md)"', stops) == [
+            f"{name}{suffix}.md" for name in route
+        ]
+    assert html.index('class="aaz-map-foundation"') < html.index('class="aaz-map-tracks"')
+    # Three route lists, the role and stage lists, and the brand reference list.
+    assert len(re.findall(r'<(?:ul|ol)[^>]*role="list"', html)) == 6
+    assert not re.search(r'</span><span class="aaz-route-(?:title|result)"', html)
+
+
+@pytest.mark.parametrize("page", LANDING_PAGES.values())
+def test_cover_uses_the_same_course_and_role_icons_in_each_locale(page: Path) -> None:
+    from xml.etree import ElementTree
+
+    sprite = ElementTree.parse(ROOT / "resources" / "ui" / "learning-icons.svg")
+    icon_ids = {element.attrib["id"] for element in sprite.iter() if "id" in element.attrib}
+    source = _without_details(_text(page))
+    route_icons = {
+        name: glyph
+        for name, glyph in re.findall(
+            r'<a href="(?:tracks/cli/|branches/for-)(A[123]|researcher|developer|teacher|'
+            r'knowledge-worker|everyday-users)[^"]*">\s*'
+            r'<span class="aaz-glyph aaz-glyph--([^"]+)" aria-hidden="true">',
+            re.sub(r' aria-label="[^"]+"', '', source),
+        )
+    }
+    roles = ("researcher", "developer", "teacher", "knowledge-worker", "everyday-users")
+    assert route_icons == {
+        "A1": "terminal", "A2": "workflow", "A3": "integrate",
+        **{role: role for role in roles},
+    }
+    glyphs = re.findall(r'aaz-glyph--([\w-]+)" aria-hidden="true"', source)
+    assert len(glyphs) == 20  # 15 course nodes (two shared repeats) and five roles.
+    assert set(glyphs) == icon_ids
+
+
+@pytest.mark.parametrize("locale", LANDING_PAGES)
+def test_stage_zero_links_to_the_existing_exercise_from_its_opening(locale: str) -> None:
+    suffix = "" if locale == "zh-TW" else f".{locale}"
+    text = _without_details(_text(ROOT / "stages" / f"00-foundations{suffix}.md"))
+    opening = text.split("\n## ", 1)[0]
+    assert '<div class="aaz-stage-start" markdown="1">' in opening
+    assert '<a class="aaz-primary" href="#first-local-exercise">' in opening
+    assert text.count('id="first-local-exercise"') == 1
+
 @pytest.mark.parametrize("page", PAGES.values())
 def test_only_secondary_homepage_information_is_collapsed(page: Path) -> None:
     text = _text(page)
@@ -416,9 +500,16 @@ def test_homepage_is_shorter_without_deleting_key_terms(page: Path) -> None:
     ):
         assert measured.count(delivery_url) == 1
         measured = measured.replace(delivery_url, "greptile-url")
+    # Count the visible tool names and descriptions without the image/link markup.
+    measured = re.sub(
+        r'<ul class="aaz-brand-links" role="list">\n(.*?)\n</ul>',
+        lambda match: re.sub(r"<[^>]*>", "", match[1]),
+        measured,
+        flags=re.DOTALL,
+    )
     content = measured[measured.index("# awesome-agentic-ai-zh"):]
     assert len(measured) - len(content) <= 550
-    assert len(content) <= (14_277 if page == PAGES["en"] else 14_000)
+    assert len(content) <= (14_630 if page == PAGES["en"] else 14_000)
     assert len(measured.splitlines()) <= 230
     for banned in ("240+", "81+", "Agent Workflow Audit", "mv starter.py"):
         assert banned not in text
@@ -459,3 +550,30 @@ def test_homepage_route_tables_keep_names_and_complete_visible_fields(page: Path
             assert 'width="260"' in table
         if index == 3:
             assert 'width="260"' not in table  # long formal titles retain auto width
+
+
+@pytest.mark.parametrize("locale", PAGES)
+def test_tool_brand_references_match_in_readme_and_website(locale):
+    def brands(page):
+        block = _text(page).split('<ul class="aaz-brand-links" role="list">', 1)[1].split("</ul>", 1)[0]
+        links = re.findall(r'<a href="([^"]+)">.*?<strong>([^<]+)</strong>', block)
+        images = re.findall(r'(?:src|srcset)="(resources/ui/brands/[^"]+)"', block)
+        return links, images
+
+    repo_links, repo_images = brands(PAGES[locale])
+    assert brands(LANDING_PAGES[locale]) == (repo_links, repo_images)
+    assert [name for _, name in repo_links] == [
+        "Anthropic · Claude Code", "Google Antigravity", "OpenAI", "DeepSeek", "Hermes Agent",
+        "Meta Muse", "Grok Bot",
+    ]
+    assert repo_images == [
+        "resources/ui/brands/claude.svg",
+        "resources/ui/brands/antigravity.svg",
+        "resources/ui/brands/openai-dark.svg",
+        "resources/ui/brands/openai.svg",
+        "resources/ui/brands/deepseek.svg",
+        "resources/ui/brands/hermes-agent.svg",
+        "resources/ui/brands/muse.webp",
+        "resources/ui/brands/grok-bot.png",
+    ]
+    assert all((ROOT / path).is_file() for path in repo_images)

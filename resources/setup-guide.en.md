@@ -38,7 +38,7 @@ The five doors are parallel choices, not five levels that must be completed in o
 
 | What you want to do | What this door is | First action |
 |:---|:---|:---|
-| Chat with a model first | **Web Chat**: conversation in a browser | Open [Claude](https://claude.ai), [ChatGPT](https://chatgpt.com), [Gemini](https://gemini.google.com), or [Le Chat](https://chat.mistral.ai) |
+| Chat with a model first | **Web Chat**: conversation in a browser | Open [Claude](https://claude.ai), [ChatGPT](https://chatgpt.com), [Gemini](https://gemini.google.com), or [Mistral Vibe](https://chat.mistral.ai) |
 | Chat or handle files in a computer app | **Desktop App**: a chat interface installed on your computer | Install it from the product's official download page |
 | Have AI assist while you write code | **IDE Assistant**: lives inside the editor | Start with the [developer branch](../branches/for-developer.en.md) |
 | Let an Agent read and edit files and run commands in a specified folder | **CLI Agent**: works in the terminal | Start with the [CLI Agents guide](cli-agents-guide.en.md) |
@@ -57,7 +57,7 @@ The table below is an entry-point list, not a ranking. The recommendation rating
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Web Chat</th><td><a href="https://claude.ai">Claude</a></td><td>Cloud chat interface; plans and features vary by account and region</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://chatgpt.com">ChatGPT</a></td><td>Cloud chat interface; a ChatGPT subscription is not OpenAI API credit</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://gemini.google.com">Gemini</a></td><td>Cloud chat interface; check data permissions before connecting services</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://chat.mistral.ai">Le Chat</a></td><td>Mistral's cloud chat interface</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://chat.mistral.ai">Mistral Vibe</a></td><td>Formerly Le Chat. Start a quick conversation in Vibe Work.</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Desktop</th><td><a href="https://claude.com/download">Claude Desktop</a></td><td>Use the official page for the current Windows, macOS, and Linux entry points</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
@@ -82,6 +82,8 @@ The table below is an entry-point list, not a ranking. The recommendation rating
 <tr><td><a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a></td><td>General-purpose agent; try small tasks in an isolated environment first</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 </tbody>
 </table>
+
+<small>Mistral Vibe name verified · 2026-12-06 UTC · <a href="https://docs.mistral.ai/vibe">Official Vibe overview</a></small>
 
 </details>
 

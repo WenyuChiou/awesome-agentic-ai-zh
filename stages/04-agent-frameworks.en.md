@@ -17,7 +17,7 @@ After this stage, you can:
 
 ## 🧩 Eight Core Terms First
 
-- **Workflow / Workflow Graph**: Like following a recipe, then drawing every step and next stop. The program writes the nodes, edges, and branches first; the model only completes work that needs judgment inside the route.
+- A **Workflow / Workflow Graph** is like drawing a recipe as a route. Each step is a **node**. A line to the next step is an **edge**. Different conditions can take different branches. The program defines the route, and the model handles the steps that need judgment.
 - **Framework**: A box of ready-organized building blocks. It connects loops, tools, records, and error handling for you; the larger the box, the more details it can hide.
 - **Agent**: Like an assistant given a goal. The model can decide its next step from the current result, but the program still controls real permissions, validation, and stop conditions.
 - **Orchestration**: Like a traffic controller. It decides who works first and next, who receives the data, and how to recover from a failure.
@@ -269,8 +269,6 @@ Success criterion: you can restart the program and continue from a checkpoint; w
 
 Start with [LangGraph](https://github.com/langchain-ai/langgraph) ⭐⭐⭐⭐⭐: it lets you directly see state, edges, checkpoints, and interruption points. The other 18 entries are grouped by purpose below; the ratings indicate this chapter's learning order, not a popularity ranking.
 
-<small>Existing framework information checked: 2026-08-27 UTC; Bifrost: 2026-09-03 UTC. AutoGen: 2026-11-21 UTC (code license MIT)</small>
-
 <table align="center">
   <thead>
     <tr>
@@ -311,6 +309,8 @@ Start with [LangGraph](https://github.com/langchain-ai/langgraph) ⭐⭐⭐⭐�
     <tr><td><a href="https://github.com/BerriAI/litellm">LiteLLM</a></td><td>Those who want a Python SDK or OpenAI-compatible proxy for switching among providers.</td><td>Maintained; the root LICENSE says everything except enterprise uses MIT, while <code>enterprise/</code> has a separate license. It is not an Agent framework.</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
   </tbody>
 </table>
+
+<small>Existing framework information checked: 2026-08-27 UTC; Bifrost: 2026-09-03 UTC. AutoGen: 2026-11-21 UTC (code license MIT)</small>
 
 ## ✅ Self-Check Before Stage 5
 

@@ -68,28 +68,27 @@ def test_current_model_reference_keeps_public_api_ids(locale: str) -> None:
 
     page = rm.ROOT / f"stages/01-llm-basics{rm.LOCALE_SUFFIX[locale]}.md"
     source = page.read_text(encoding="utf-8")
-    for family, model_id in (("Claude", "claude-haiku-5-5"), ("Gemini", "gemini-4-argon")):
+    for family, model_id in (("Claude", "claude-haiku-5-5"), ("Gemini", "gemini-4-carbon")):
         assert model_id in family_cells(source, family)[1]
 
 
 @pytest.mark.parametrize("locale", rm.LOCALES)
-def test_november_25_notes_cover_the_release_window(locale: str) -> None:
+def test_current_notes_cover_the_release_window(locale: str) -> None:
     notes = rm.validate_notes_manifest()
-    assert notes["release_version"] == "v2026.11.25"
-    changes = {change["id"]: change for change in notes["changes"]}
-    expected_changes = {
-        "qwen4-max-glm54": (388, ("Qwen4-Max", "1M", "GLM-5.4", "Coding Plan", "GLM-5.3", "Mistral", "Medium 3.5")),
-        "catalog-safety-mirrors": (387, ("MCP", "Skills", "15", "GLM-4.5")),
-        "pagekin-embedding-migration": (389, ("Pagekin", "RAG", "Embedding")),
-        "dependency-review-action-501": (384, ("Dependency Review", "5.0.1")),
-        "ui-tars-archive-status": (None, ("Stage 8", "UI-TARS-desktop")),
-    }
-    assert changes.keys() == expected_changes.keys()
-    for change_id, (pr, terms) in expected_changes.items():
-        assert all(term in changes[change_id][locale] for term in terms)
-        assert changes[change_id]["links"] == [
-            f"https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/{pr}"
-            if pr is not None else "https://github.com/bytedance/UI-TARS-desktop"
+    assert notes["release_version"] == "v2026.12.06"
+    expected_changes = [
+        ("stage1-agent-use-cases", (414,), ("Stage 1",)),
+        ("stage1-model-index", (415,), ("Stage 1", "API")),
+        ("scoped-verification-dates", (415,), ("Gemini", "Haiku 5.5", "Claude")),
+        ("product-brand-marks", (415,), ("README", "Muse", "Grok Bot", "Stage 1")),
+        ("reader-navigation-and-book", (413,), ()),
+    ]
+    assert [change["id"] for change in notes["changes"]] == [row[0] for row in expected_changes]
+    for change, (_, prs, terms) in zip(notes["changes"], expected_changes, strict=True):
+        for term in terms:
+            assert term in change[locale], (locale, change["id"], term)
+        assert change["links"] == [
+            f"https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/{pr}" for pr in prs
         ]
 
 

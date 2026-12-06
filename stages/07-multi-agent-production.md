@@ -16,17 +16,6 @@
 
 > **先說清楚怎樣算成功 → 留下做事紀錄 → 危險動作先問人 → 確認跌倒後能繼續 → 最後才交給別人使用。**
 
-<div align="center" markdown="1">
-
-| 你現在卡在哪裡 | 先做什麼 | 你要拿出的證據 |
-|:---|:---|:---|
-| 不知道摘要算不算成功 | 先寫固定案例與成功條件 | 可重跑的檢查結果 |
-| 出錯時不知道壞在哪一步 | 記錄每一步、錯誤、時間與成本 | 一次完整做事紀錄 |
-| 會寄信、付款、刪除或寫入資料 | 在動作前停下來問人，並先保存進度 | 誰同意了，以及要從哪裡繼續 |
-| 前三項都能重跑並通過 | 才交給別人使用 | 系統是否正常、怎麼停止、怎麼回到舊版 |
-
-</div>
-
 先做穩單一 Agent；需要獨立分工或互相檢查時，再加 Agent。
 
 <details markdown="1">
@@ -37,6 +26,17 @@
 - 每個練習都先跑不需 API 金鑰的測試。要呼叫付費模型時，先設小額預算。
 - 做事紀錄可能包含提示、工具輸入與模型回答。不要把密碼、個資或客戶資料直接送進追蹤平台。
 - 多一個 Agent 通常就多一份模型呼叫、延遲與除錯工作。不要假設多 Agent 一定比較快或比較準。
+
+<div align="center" markdown="1">
+
+| 你現在卡在哪裡 | 先做什麼 | 你要拿出的證據 |
+|:---|:---|:---|
+| 不知道摘要算不算成功 | 先寫固定案例與成功條件 | 可重跑的檢查結果 |
+| 出錯時不知道壞在哪一步 | 記錄每一步、錯誤、時間與成本 | 一次完整做事紀錄 |
+| 會寄信、付款、刪除或寫入資料 | 在動作前停下來問人，並先保存進度 | 誰同意了，以及要從哪裡繼續 |
+| 前三項都能重跑並通過 | 才交給別人使用 | 系統是否正常、怎麼停止、怎麼回到舊版 |
+
+</div>
 
 </details>
 
@@ -55,6 +55,7 @@
 
 先看「像什麼」抓住方向，再看「本章用途／技術界線」了解這一關怎麼使用它。同類詞已合併在同一組，不需要讀兩次。
 
+<div class="reader-core-terms">
 <table align="center">
 <thead><tr><th scope="col">先解決什麼</th><th scope="col">核心詞</th><th scope="col">五歲也能懂的說法</th><th scope="col">本章用途／技術界線</th></tr></thead>
 <tbody>
@@ -83,6 +84,7 @@
 <tr><td><strong>Idempotency（冪等）</strong></td><td>按兩次也只做一次</td><td>使用相同重試識別碼時，不會重複寄信、付款或寫入資料</td></tr>
 </tbody>
 </table>
+</div>
 
 **Prompt（提示）** 是你交給模型的指令與材料。**Context（上下文）** 是這一步需要看的資料。它們仍然重要；本章是在外面補上執行、檢查和復原的系統。
 
@@ -218,10 +220,10 @@ Agent Loop 負責「要不要再做一次」。Workflow Graph 負責「接下來
 - 不同部分真的能獨立工作，或必須由不同角色互查：才加入 Multi-Agent。
 - 一個 Graph 節點可以是 Agent、工具、固定程式或「等人核准」；不是每個格子都要放一個 Agent。
 
-- **選修官方文件**：[OpenAI Responses Multi-agent](https://developers.openai.com/api/docs/guides/responses-multi-agent) 是 Beta。支援 GPT-6.1 Sol 與所有 GPT-5.6 模型。模型自行分派 subagent；它們有各自 context，但共用請求的模型與工具。這不等於 SDK 的 manager／handoff。
+- **選修官方文件**：[OpenAI Responses Multi-agent](https://developers.openai.com/api/docs/guides/responses-multi-agent) 仍是 Beta。支援 GPT-6.2 Astra／Sol、GPT-6.1 Sol 與所有 GPT-5.6 模型。模型自行分派 subagent；它們有各自 context，但共用請求的模型與工具。這不等於 SDK 的 manager／handoff。
 - `max_concurrent_subagents` 預設為 3，計算整棵樹的活躍 subagent，不含 root。並行設定、總數與樹深沒有固定上限；分工可能增加 token。`max_tool_calls` 不支援。`reasoning.summary` 與 `/responses/compact` 也不支援。各 Agent 改用獨立的 server-side 自動 compaction。
 - Hosted collaboration 由 API 執行；自訂 function call 仍由應用程式執行。Context 分開不代表工具權限隔離；應用程式仍須核准敏感工具，並限制成本與停止條件。
-- [Google Managed Agents](https://ai.google.dev/gemini-api/docs/agents) 的 Antigravity 是 Public Preview。`antigravity-preview-09-2026` 預設用 Gemini 3.8 Flash。提供受管 Linux sandbox 與跨 interaction 保留的檔案。也有程式執行、自訂 function 與 remote MCP。
+- [Google Managed Agents](https://aistudio.google.com/docs/antigravity-agent#model-selection) 的 Antigravity 是 Public Preview。`antigravity-preview-09-2026` 預設用 Gemini 4 Hydrogen。提供受管 Linux sandbox 與跨 interaction 保留的檔案。也有程式執行、自訂 function 與 remote MCP。
 - 網路預設不限對外連線；先設 allowlist 與最小工具權限。搜尋與 URL 擷取不代表 GUI 瀏覽器控制；目前 `computer_use` 不支援。Sandbox 也不能取代本章的 Eval、核准與復原。
 - Google 文件說明：以 managed credential ID 引用秘密。Egress proxy 注入秘密，不暴露在 sandbox。Agent 能使用所提供 credential 的完整權限範圍；只授予任務需要的最小範圍。
 
@@ -293,9 +295,9 @@ Observability 像在透明積木盒外面看每一格。它不是把所有內容
 
 <strong>Deploy（部署）</strong>是把通過檢查的系統交給別人使用。它像開店前正式開門；開門不是成功證明，前面的測試、紀錄、煞車和復原方式才是。
 
-這四步不是成熟度徽章，而是同一次修改要走完的檢查路線：
+每次修改都走這四步。先用**評測（Eval）**檢查結果，再用**觀測（Observability）**找出問題發生在哪。接著驗證**人工批准與恢復（Approval／Recovery）**，最後才**部署（Deploy）**。
 
-<div align="center" markdown="1">
+<div class="reader-reference-table" align="center" markdown="1">
 
 | 順序 | 先回答的問題 | 最少要留下的證據 | 沒通過時怎麼做 |
 |:---|:---|:---|:---|
@@ -457,7 +459,7 @@ python test.py
 
 ## 🎯 精選 Projects（範本 / SDK / 工具 collection）
 
-按用途選，星等不是 GitHub stars。兩份新文件供單 Agent baseline 後比較；三星依文件教學價值，未實跑 API。
+按用途選，星等不是 GitHub stars。先做好單 Agent 基準，再比較 OpenAI Responses Multi-agent 和 Google Antigravity。三星依文件教學價值，未實跑 API。
 
 <table align="center">
   <thead>
@@ -471,8 +473,9 @@ python test.py
     <tr><td><a href="https://github.com/langchain-ai/langgraph">LangGraph</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>需要 state、checkpoint 與 human-in-the-loop</td><td>抽象較多，第一個 Agent 不必從這裡開始</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">Eval／Observability</th><td><a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests">Anthropic — Develop tests and evaluations</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>建立成功標準與 grader</td><td>需自行準備代表真實工作的案例</td></tr>
+    <tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">Eval／Observability</th><td><a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests">Anthropic — Develop tests and evaluations</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>建立成功標準與 grader</td><td>需自行準備代表真實工作的案例</td></tr>
     <tr><td><a href="https://github.com/promptfoo/promptfoo">promptfoo</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>把 Eval 放進 CI</td><td>設定檔不能代替好的 rubric</td></tr>
+    <tr><td><a href="https://pypi.org/project/autoevals/">AutoEvals</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>比較比對文字的規則和模型評分</td><td>MIT。部分評分器會呼叫模型，需查費用。</td></tr>
     <tr><td><a href="https://github.com/open-telemetry/semantic-conventions-genai">OpenTelemetry GenAI conventions</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>學可攜的 trace 欄位</td><td>規格仍演進，各平台支援度不同</td></tr>
     <tr><td><a href="https://github.com/langfuse/langfuse">Langfuse</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>trace、Eval 與 prompt 管理</td><td>MIT 不含 ee/ 等企業目錄；自架仍需維運與資料治理</td></tr>
     <tr><td><a href="https://github.com/Arize-ai/phoenix">Arize Phoenix</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>OpenTelemetry 與本機分析</td><td>ELv2 限制對外託管服務；先設計敏感資料遮罩</td></tr>
@@ -496,7 +499,7 @@ python test.py
   </tbody>
 </table>
 
-<small>既有查核：2026-09-13 UTC；新文件查核：2026-10-02 UTC</small>
+<small>既有查核：2026-09-13 UTC；新文件查核：2026-12-03 UTC</small>
 
 ## ✅ Stage 7 之後的自我檢查
 

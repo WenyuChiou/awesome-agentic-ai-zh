@@ -17,7 +17,7 @@
 
 ## 🧩 先认识八个核心词
 
-- **Workflow（工作流程）／Workflow Graph（工作流程图）**：像照食谱做菜，再把每一步和下一站画出来。程序先写好 node、edge 与分支，模型只完成其中需要判断的工作。
+- **Workflow（工作流程）／Workflow Graph（工作流程图）** 像把食谱画成路线图。每个步骤是一个**节点（node）**。线会指向下一站，叫**连线（edge）**。遇到不同情况时，可以走不同的分支。程序先定好路线，模型只做需要判断的步骤。
 - **Framework（框架）**：一盒已经整理好的积木。它帮你接好循环、工具、记录与错误处理；但盒子越大，藏起来的细节也越多。
 - **Agent（智能体）**：像拿到目标的助手。模型可以根据当前结果决定下一步，但真正的权限、验证与停止条件仍由程序控制。
 - **Orchestration（编排）**：像交通指挥。它安排谁先做、谁后做、数据交给谁，以及失败时怎么回来。
@@ -269,8 +269,6 @@ py -3.11 test.py
 
 第一个入口先看 [LangGraph](https://github.com/langchain-ai/langgraph) ⭐⭐⭐⭐⭐：你能直接看到 state、edge、checkpoint 与中断点。其余 18 条已按用途分组放在下面；推荐度是本章学习顺序，不是人气排行榜。
 
-<small>既有框架信息核查：2026-08-27 UTC；Bifrost：2026-09-03 UTC。AutoGen：2026-11-21 UTC（代码授权 MIT）</small>
-
 <table align="center">
   <thead>
     <tr>
@@ -311,6 +309,8 @@ py -3.11 test.py
     <tr><td><a href="https://github.com/BerriAI/litellm">LiteLLM</a></td><td>想用 Python SDK 或 OpenAI-compatible proxy 统一切换多家 provider。</td><td>维护中；根目录 LICENSE 说明 enterprise 以外采用 MIT，<code>enterprise/</code> 另有授权。它不是 Agent framework。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
   </tbody>
 </table>
+
+<small>既有框架信息核查：2026-08-27 UTC；Bifrost：2026-09-03 UTC。AutoGen：2026-11-21 UTC（代码授权 MIT）</small>
 
 ## ✅ 进 Stage 5 前的自我检查
 

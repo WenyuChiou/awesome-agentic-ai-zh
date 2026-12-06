@@ -2,13 +2,20 @@
 
 > [繁體中文](./00-foundations.md) | **English** | [简体中文](./00-foundations.zh-Hans.md)
 
-This stage checks four tools that you will use later. If you already know them, skip ahead. If not, try the practice below once.
+<div class="aaz-stage-start" markdown="1">
+
+Use **Python** to read public data from **GitHub** and use **Git** to record your first change.
+
+<div class="aaz-start-actions">
+<a class="aaz-primary" href="#first-local-exercise">Jump to the exercise</a>
+</div>
+</div>
 
 ## When to skip this stage
 
-Check these four things. You do not need to memorize commands. You do need to find information and finish each task yourself:
+Check these four things. You can look up the commands as you go.
 
-- [ ] Use **Python** to get public data from an **API** (Application Programming Interface), then find a value in the **JSON** (JavaScript Object Notation).
+- [ ] Use **Python** to request public data through an **API** (Application Programming Interface). Then find a value in **JSON** (JavaScript Object Notation), a text format for data.
 - [ ] Use **Git** to copy a project (`clone`), create a work line (**branch**), save a version (**commit**), and send it online (**push**). When two changes collide, know what a **merge conflict** is and what to keep.
 - [ ] Use a **CLI (command-line interface)** to change folders, create files, and run a Python script.
 - [ ] Read **YAML** and JSON. Both are text formats for saving data.
@@ -164,11 +171,15 @@ Find the numbered red boxes in our project screenshots. On a phone, open the ful
 
 </details>
 
+<a id="first-local-exercise"></a>
+
 ## 🛠 Hands-on Practice: Build a Small GitHub Data Tool
 
-**Outcome:** Have Python get public data from GitHub, show it on screen, write it to a file, and save the result with Git. This main practice needs no account, API token, or paid service.
+**Outcome.** Print public GitHub data, save `result.txt`, and make one local **commit**. No account, key, or payment is needed.
 
-First spend five minutes observing in a browser: [open this project](https://github.com/WenyuChiou/awesome-agentic-ai-zh), find its README, License, and Issues, then open its commit history. Choose a commit and inspect its author, time, message, identifier, and diff. A publicly displayed author email is a label in the record, not a login credential, and cannot alone verify the author’s identity. You do not need to create an Issue or PR.
+Install [Python](https://www.python.org/downloads/) and [Git](https://git-scm.com/install/). Check `python --version` and `git --version`. If your computer only has `python3`, use it in place of `python` throughout this exercise.
+
+Open [this project's history](https://github.com/WenyuChiou/awesome-agentic-ai-zh/commits/main/) and find the author, time, and diff of one commit.
 
 ### 1. Create the program
 
@@ -204,7 +215,7 @@ In a terminal, enter that folder and run:
 python github_profile.py
 ```
 
-The screen shows the account and follower count. The folder also gets `result.txt`. The count changes, so your screen does not need to match someone else's.
+The screen and `result.txt` show the account and follower count. The count can change.
 
 ### 3. Save the result with Git
 
@@ -214,13 +225,13 @@ git add github_profile.py result.txt
 git commit -m "Add GitHub profile checker"
 ```
 
-If Git asks for your name or email the first time, follow the prompt and run `git commit` again. This information is an author label for the version, not a password.
+If Git asks for author details, use `git config --local` to set `user.name` and `user.email` for this project, then retry `git commit`.
 
 ## ✅ Completion Check
 
 - [ ] The terminal shows a GitHub account and follower count.
 - [ ] `result.txt` contains the same result.
-- [ ] `git log --oneline` shows the commit you just made, and you can find a change and its Diff in the project History.
+- [ ] `git log --oneline` shows the commit you just made.
 - [ ] The program and commit contain no password or API token.
 
 When all four are done, go to [Stage 1 — LLM Basics](01-llm-basics.en.md). If you are stuck, open the section below that matches the problem. You do not need to read everything.
@@ -319,8 +330,6 @@ For other unfamiliar words, check the [glossary](../resources/glossary.en.md). T
 
 Use an entry that matches the skill you need. You do not need to read all 18 resources.
 
-<small>Learning resources and GitHub verification guidance checked: 2026-08-27 UTC</small>
-
 `Recommendation` is the learning priority, not a GitHub popularity number. Under the project rules, ⭐⭐⭐⭐⭐ means “you will get stuck without it”; everything below is supplemental, so it honestly uses ⭐⭐⭐⭐ (strongly recommended) or ⭐⭐⭐ (solid reference), without fake five-star ratings.
 
 <table align="center">
@@ -354,6 +363,8 @@ Use an entry that matches the skill you need. You do not need to read all 18 res
     <tr><td><a href="https://github.com/jqlang/jq">jq</a></td><td>Want to organize JSON from the command line</td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Filters and organizes data returned by an API.</td></tr>
   </tbody>
 </table>
+
+<small>Learning resources and GitHub verification guidance checked: 2026-08-27 UTC</small>
 
 ---
 

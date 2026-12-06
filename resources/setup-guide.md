@@ -38,7 +38,7 @@
 
 | 你想做什麼 | 這扇門是什麼 | 第一個動作 |
 |:---|:---|:---|
-| 先和模型聊天 | **Web Chat**：在瀏覽器裡對話 | 開啟 [Claude](https://claude.ai)、[ChatGPT](https://chatgpt.com)、[Gemini](https://gemini.google.com) 或 [Le Chat](https://chat.mistral.ai) |
+| 先和模型聊天 | **Web Chat**：在瀏覽器裡對話 | 開啟 [Claude](https://claude.ai)、[ChatGPT](https://chatgpt.com)、[Gemini](https://gemini.google.com) 或 [Mistral Vibe](https://chat.mistral.ai) |
 | 在電腦 App 裡聊天或處理檔案 | **Desktop App**：裝在電腦上的聊天介面 | 從產品的官方下載頁安裝 |
 | 寫 code 時請 AI 在旁邊協助 | **IDE Assistant**：住在 editor 裡 | 先看 [開發者路線](../branches/for-developer.md) |
 | 讓 Agent 在指定資料夾讀檔、改檔、跑命令 | **CLI Agent**：在 terminal 裡工作 | 先看 [CLI Agents 指南](cli-agents-guide.md) |
@@ -57,7 +57,7 @@
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Web Chat</th><td><a href="https://claude.ai">Claude</a></td><td>雲端聊天介面；方案與功能依帳號、地區而異</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://chatgpt.com">ChatGPT</a></td><td>雲端聊天介面；ChatGPT 訂閱不等於 OpenAI API 額度</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://gemini.google.com">Gemini</a></td><td>雲端聊天介面；連接服務前先看資料權限</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://chat.mistral.ai">Le Chat</a></td><td>Mistral 的雲端聊天介面</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://chat.mistral.ai">Mistral Vibe</a></td><td>原名 Le Chat。想先和模型聊幾句，可以從 Vibe Work 開始。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Desktop</th><td><a href="https://claude.com/download">Claude Desktop</a></td><td>Windows、macOS 與 Linux 的現行入口以官方頁為準</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
@@ -82,6 +82,8 @@
 <tr><td><a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a></td><td>一般用途 agent；先在隔離環境試小任務</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 </tbody>
 </table>
+
+<small>Mistral Vibe 名稱查核 · 2026-12-06 UTC · <a href="https://docs.mistral.ai/vibe">Vibe 官方說明</a></small>
 
 </details>
 

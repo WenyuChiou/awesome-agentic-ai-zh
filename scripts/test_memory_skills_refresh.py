@@ -3,11 +3,13 @@
 
 from __future__ import annotations
 
+import json
 import re
 from html.parser import HTMLParser
 from pathlib import Path
 
 import markdown
+import yaml
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -21,7 +23,7 @@ CATALOG = (
     ROOT / "resources/mcp-skills-catalog.en.md",
     ROOT / "resources/mcp-skills-catalog.zh-Hans.md",
 )
-HINDSIGHT = "https://github.com/vectorize-io/hindsight"
+HINDSIGHT = "https://github.com/hindsightai/hindsight"
 OPENVIKING = "https://github.com/volcengine/OpenViking"
 OPENVIKING_LICENSE = f"{OPENVIKING}/blob/main/LICENSE"
 TENCENT_MEMORY = "https://github.com/TencentCloud/TencentDB-Agent-Memory"
@@ -78,6 +80,17 @@ def test_memory_entries_have_equivalent_url_order_and_unique_repo_urls() -> None
         assert body.count(HINDSIGHT) == 1
         assert body.count(OPENVIKING) == 2  # repo row plus the distinct LICENSE URL
         assert body.count(TENCENT_MEMORY) == 5  # row plus four pinned source links
+
+
+def test_hindsight_repository_matches_the_source_inventory_and_snapshot() -> None:
+    fact_pack = yaml.safe_load(_body(ROOT / "scripts/freshness-models.yml"))
+    assert fact_pack["agent_memory_fact_pack"]["official_sources"]["hindsight"] == HINDSIGHT
+    snapshot = json.loads(_body(ROOT / "scripts/repository-freshness-snapshot.json"))
+    slug = HINDSIGHT.removeprefix("https://github.com/")
+    record = snapshot["repositories"][slug]
+    assert record["canonical"] == record["requested"] == slug
+    assert record["html_url"] == HINDSIGHT
+    assert record["state"] == "verified" and not record["redirected"]
 
 
 def test_memory_table_keeps_a_real_eight_row_memory_group() -> None:

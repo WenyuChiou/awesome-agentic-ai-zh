@@ -39,14 +39,15 @@ def test_terra_exact_id_pricing_and_tool_boundary(locale: str) -> None:
 
 
 @pytest.mark.parametrize("locale", LOCALES)
-def test_kimi_api_is_not_a_completed_weights_release(locale: str) -> None:
+def test_kimi_direct_api_is_distinct_from_published_weights(locale: str) -> None:
     cells = family_cells(page(locale), "Kimi")
     assert "`kimi-k3.1-pro`" in cells[1]
     assert "`kimi-k3.1-pro-highspeed`" in cells[1]
     assert "`kimi-k3`" not in cells[1]
     assert "1,048,576" in cells[3]
-    assert "US$1" in cells[2] and "2026-11-04" in cells[2]
-    assert "預告" in cells[2] or "预告" in cells[2] or "announced" in cells[2]
+    assert "US$1" in cells[2]
+    assert "`kimi-k3.1-pro`" in cells[2]
+    assert "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/tree/main" in page(locale)
     assert "$2/$0.20/$2/$10" in cells[4]
     assert "$4/$0.20/$4/$20" in cells[4]
     assert "US$" in cells[4] and "CNY" not in cells[4]
@@ -89,14 +90,17 @@ def test_model_numbers_ids_urls_and_groups_match_across_locales() -> None:
 
 
 @pytest.mark.parametrize("locale", LOCALES)
-def test_new_model_choices_stay_visible_without_redating_other_facts(locale: str) -> None:
+def test_model_choices_stay_in_the_index_without_redating_other_facts(locale: str) -> None:
     text = page(locale)
-    visible = text.split("<details", maxsplit=1)[0]
-    assert "**GPT-6.2 Sol**" in visible and "Astra" in visible
-    assert "Kimi K3.1 Pro**" in visible
+    start = text.index('<a id="model-reference"')
+    index = text[start:text.index('<h3 id="model-access-local">', start)]
+    assert "<strong>GPT-6.2 Sol</strong>" in index and "Astra" in index
+    assert "Kimi K3.1 Pro**" in index
     assert "verified_on=2026-09-22" in text
-    dates = next(line for line in text.splitlines() if line.startswith("<small>") and "2026-09-22 UTC" in line)
-    assert all(value in dates for value in ("2026-10-26 UTC", "2026-10-08 UTC", "2026-10-15 UTC", "2026-10-23 UTC"))
+    dates = "\n".join(line for line in text.splitlines() if line.startswith("<small>"))
+    assert all(value in dates for value in (
+        "2026-09-22 UTC", "2026-10-26 UTC", "2026-10-08 UTC", "2026-10-15 UTC", "2026-10-23 UTC",
+    ))
     assert "gemma4:e4b" in text
 
 

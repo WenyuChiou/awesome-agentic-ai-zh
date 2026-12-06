@@ -58,6 +58,12 @@ EXTERNAL_URLS = (
     "https://academy.langchain.com/courses/deep-agents-with-langgraph",
     "https://www.coursera.org/professional-certificates/ibm-rag-and-agentic-ai",
     "https://www.coursera.org/specializations/ai-agents",
+    "https://huggingface.co/learn/agents-course/unit1/tools",
+    "https://huggingface.co/learn/context-course/en/unit1/introduction",
+    "https://huggingface.co/learn/context-course/en/unit2/introduction",
+    "https://huggingface.co/learn/context-course/en/unit5/introduction",
+    "https://huggingface.co/learn/agents-course/en/unit3/agentic-rag/agentic-rag",
+    "https://huggingface.co/learn/agents-course/en/bonus-unit2/introduction",
     *(url for url, _ in COURSE_PAIRS),
     "https://github.com/datawhalechina/agentic-ai",
 )

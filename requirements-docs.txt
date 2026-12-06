@@ -4,8 +4,8 @@
 mkdocs>=1.6.1,<2
 # Share the exact parser already hash-locked by scripts/requirements-reader-ux.txt.
 # Markdown 3.11.1 leaves CJK-adjacent emphasis literal; 3.11 passed Pages.
-Markdown==3.11.2
-mkdocs-material==9.8.0
+Markdown==3.11.4
+mkdocs-material==9.8.2
 mkdocs-static-i18n==1.2.3
 # Pinned explicitly even though mkdocs-material pulls it in transitively:
 # mkdocs.yml resolves toc.slugify through pymdownx.slugs, so every heading id
@@ -14,4 +14,4 @@ mkdocs-static-i18n==1.2.3
 # and the deploy run. scripts/test_anchor_slug_parity.py asserts it still
 # matches scripts/check-anchors.py, so a drift fails closed rather than
 # silently re-breaking every CJK anchor.
-pymdown-extensions==12.3
+pymdown-extensions==13.1.2

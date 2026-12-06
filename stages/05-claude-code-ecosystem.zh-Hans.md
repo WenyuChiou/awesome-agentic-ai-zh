@@ -13,7 +13,7 @@
 - 说明 **CLAUDE.md**、**Skill**、**MCP**、**Hook**、**Plugin** 和 **Subagent** 分别做什么。
 - 先选择最小的组件，不为“看起来厉害”而把简单任务复杂化。
 - 做出一套可共享、可检查、默认安全的 Claude Code 项目配置。
-- 知道何时只用 Claude Code，何时才需要 **Worktree** 或 **Claude Agent SDK**。
+- 分清何时只用 Claude Code。需要在同一个项目开另一个工作目录时，用 **Worktree**。要把 Agent 接入自己的程序时，认识 **Claude Agent SDK**（开发工具包）。
 
 ## 🧩 先认识核心术语
 
@@ -59,7 +59,7 @@
 
 <a id="-7-layer-architecture-map先看这张图再读-51-57"></a>
 
-<div align="center" markdown="1">
+<div class="reader-table-picker" align="center" markdown="1">
 
 | 你的问题 | 先用什么 | 先不要做什么 |
 |:---|:---|:---|
@@ -547,6 +547,22 @@ Worktree 解决“不要改同一份文件”；Subagent/team 解决“谁做哪
 
 </details>
 
+### 选读：让 AI 帮忙审查修改
+
+**Agent 辅助审查（Agent-assisted review）**：让另一位 AI 帮手读这次的修改，指出可能的问题和位置。像同学帮忙看作业。先用自己的小示例验证建议，再由人决定是否采用。
+
+Anthropic 的 [Code Review](https://code.claude.com/docs/en/code-review) 可读 GitHub PR 的差异和相关代码，留下意见。[REVIEW.md](https://code.claude.com/docs/en/code-review-customize) 可以写清楚要检查什么。测试仍由 CI 或人运行。
+
+[Claude Ship（Beta）](https://claude.com/resources/articles/introducing-claude-ship) 把这几件事接起来：
+
+- **Code Review** 找问题、留下证据。
+- **PR Steward（Beta）** 处理 CI 失败、合并冲突或审查意见，可能推送修复。
+- **Claude Approvals（Beta）** 按团队政策批准或交给人。能否合并由仓库规则与权限决定。
+
+第一次先让审查者只读，提出一个可验证的问题，再由你检查。正式服务需 GitHub 和适用的 Claude 套餐，使用费见官方文档。
+
+<small>2026-12-03 UTC</small>
+
 ## 5.7 — 剖析 agent loop
 
 <a id="57--claude-code-source-解剖reference-harness-implementation-track-b-必看"></a>
@@ -614,8 +630,6 @@ SDK 会执行命令并保存 session state，不能把它当普通 stateless tex
 
 **本章先做这个：** [`tool-calling-tutor`](../examples/stage-5/tool-calling-tutor/README.zh-Hans.md) ⭐⭐⭐⭐⭐ — 它是仓库内可直接照着做的 Skill 示例。要查看 Claude Code 本身的版本与问题，再看 [`anthropics/claude-code`](https://github.com/anthropics/claude-code) ⭐⭐⭐⭐⭐。
 
-<small>资料查核：2026-08-29 UTC</small>
-
 <table align="center">
 <thead><tr><th scope="col">主题</th><th scope="col">资源</th><th scope="col">评分</th><th scope="col">适合谁／读什么</th></tr></thead>
 <tbody>
@@ -666,6 +680,8 @@ SDK 会执行命令并保存 session state，不能把它当普通 stateless tex
 <tr><td><a href="https://github.com/wshobson/agents">agents</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>从实际 Agent 定义观察 harness 的可读性与权限表面。</td></tr>
 </tbody>
 </table>
+
+<small>资料查核：2026-08-29 UTC</small>
 
 <a id="-进入-stage-6-前的自我检查"></a>
 

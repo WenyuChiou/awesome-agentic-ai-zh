@@ -4,9 +4,9 @@
 
 <!-- freshness: canonical=resources/courses.md; verified_on=2026-08-29; scope=course-availability,cost,certificate,assessment,repository-status; max_age_days=90 -->
 
-This page helps you do one thing: **choose one course that truly fits you right now.** You do not need to collect certificates first or sign up for five courses at once. Choose one, build something you can show, and then take the next step.
+**Choose one course for what you want to build next.** Finish one small project before picking another course.
 
-To follow this project and build step by step, return to the [main learning path](../README.en.md); for unfamiliar terms, see the [glossary](glossary.en.md).
+Return to the [main learning path](../README.en.md) or look up terms in the [glossary](glossary.en.md).
 
 ## 🧩 First, separate five terms that are easy to mix up
 
@@ -14,11 +14,11 @@ To follow this project and build step by step, return to the [main learning path
 
 | Core term | The five-year-old version | What it actually means |
 |:---|:---|:---|
-| **Course** | A teacher has laid out a learning path. | A set of videos, articles, exercises, or projects arranged in sequence. |
-| **Certificate of Completion** | Proof that you made it through the course. | Proof that you completed the assigned content; it is not a degree and does not by itself prove that you can build a production system. |
-| **Skill Badge** | A little sticker showing that you completed a task. | A digital badge issued by a platform for a short module or a specific skill. |
-| **Professional Certificate** | Several courses packaged as one bigger learning bundle. | A certificate for a series of courses designed by a company or school; it is usually still not a degree or a license. |
-| **Certification Exam** | You do more than take the course—you also sit another exam. | An exam through which a vendor or testing organization verifies knowledge of a specific product; it may require payment, identity verification, or periodic renewal. |
+| **Course** | A teacher maps out a route. | Videos, articles, exercises, or projects in sequence. |
+| **Certificate of Completion** | Proof you finished the course. | Shows completion of assigned work. A degree or production readiness requires other evidence. |
+| **Skill Badge** | A sticker for a task you finished. | A platform badge for a short lesson or specific skill. |
+| **Professional Certificate** | Several classes in one bundle. | A school or company certifies a series of courses. Degrees and licenses have separate requirements. |
+| **Certification Exam** | A separate exam. | A vendor or testing body checks specific knowledge. It may require fees, ID, or renewal. |
 
 </div>
 
@@ -32,24 +32,34 @@ To follow this project and build step by step, return to the [main learning path
 
 | What you want to do now | Start with this | Why |
 |:---|:---|:---|
-| You have no idea where to start | [Hugging Face AI Agents Course](https://huggingface.co/learn/agents-course) | Free; it teaches Agent, tools, and basic frameworks first, then gives you a challenge. |
+| You have no idea where to start | [Hugging Face AI Agents Course](https://huggingface.co/learn/agents-course) | Learn Agent basics, then solve a challenge. |
 | You want lots of executable code | [Microsoft AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners) | Every lesson includes text, video, and code; the examples lean toward Microsoft Agent Framework. |
 | You want a complete Chinese-language textbook | [Datawhale Hello-Agents](https://github.com/datawhalechina/hello-agents) | Goes from principles all the way to RAG, Multi-Agent, MCP, and deployment. |
 | You want to learn framework-neutral design methods first | [DeepLearning.AI Agentic AI](https://www.deeplearning.ai/courses/agentic-ai) | Builds reflection, tool use, planning, eval, and multi-agent systems from scratch. |
-| You have decided to use Claude / LangGraph | [Claude Academy](https://academy.claude.com/) / [LangChain Academy](https://academy.langchain.com/courses/intro-to-langgraph) | Learn the vendors' current tools directly; remember to separate general concepts from product-specific buttons. |
+| You have decided to use Claude / LangGraph | [Claude Academy](https://academy.claude.com/) / [LangChain Academy](https://academy.langchain.com/courses/intro-to-langgraph) | Learn these vendors' tools. |
 | You want to organize the rules and tools given to a coding agent | [Hugging Face Context Course](https://huggingface.co/learn/context-course/unit0/introduction) | Use **context engineering**—organizing knowledge so an agent can find the right material when needed. |
 | You know Agent foundations and want deeper task decomposition | [LangChain Project: Deep Agents](https://academy.langchain.com/courses/deep-agents-with-langgraph) | Use a work list, files, and **Subagents**—agents assigned part of a larger job—to complete a fuller Agent. |
-| Your main goal is a certificate series | [IBM](https://www.coursera.org/professional-certificates/ibm-rag-and-agentic-ai) / [Vanderbilt](https://www.coursera.org/specializations/ai-agents) | These are longer paid course series; first confirm that the cost, language, and projects fit your needs. |
+| Your main goal is a certificate series | [IBM](https://www.coursera.org/professional-certificates/ibm-rag-and-agentic-ai) / [Vanderbilt](https://www.coursera.org/specializations/ai-agents) | Paid course series. Check cost, language, and projects. |
 
 </div>
 
 </div>
+
+### Free Hugging Face lessons
+
+Free to read. Running a demo may require an account, API key, or paid compute.
+
+- **Use tools**　[What are Tools?](https://huggingface.co/learn/agents-course/unit1/tools)
+- **Set rules and connect tools**　[Skills](https://huggingface.co/learn/context-course/en/unit1/introduction) · [MCP](https://huggingface.co/learn/context-course/en/unit2/introduction) · [Hooks](https://huggingface.co/learn/context-course/en/unit5/introduction)
+- **Check answers and actions**　[Agentic RAG](https://huggingface.co/learn/agents-course/en/unit3/agentic-rag/agentic-rag) · [Observability & Evaluation](https://huggingface.co/learn/agents-course/en/bonus-unit2/introduction)
 
 ## 🎯 Selected courses and learning paths
 
-The stars are this project's **editorial recommendation**, not a certificate ranking: ⭐⭐⭐⭐⭐ works well as a main path; ⭐⭐⭐⭐ is well worth taking but leans more toward a specific tool or purpose; ⭐⭐⭐ suits people who have already decided to use that vendor.
+Stars indicate this project's **editorial recommendation**. ⭐⭐⭐⭐⭐ Main path. ⭐⭐⭐⭐ Focused topic or tool. ⭐⭐⭐ Vendor-specific.
 
 <small>New-course verification: 2026-10-15 UTC; scope limited to Hugging Face Context Course and LangChain Project: Deep Agents.</small>
+
+<small>Hugging Face · 2026-12-03 UTC</small>
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Courses and learning resources">
 <table align="center">
@@ -62,7 +72,7 @@ The stars are this project's **editorial recommendation**, not a certificate ran
   <tbody>
     <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle" width="80">Build and ship</th><td><div data-field="entry"><strong><a href="https://www.deeplearning.ai/courses/agentic-ai">DeepLearning.AI — Agentic AI</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>Language and cost:</strong> English; videos are free to audit</div><div data-field="outcome"><strong>Learn or build:</strong> Build reflection, tool use, planning, Multi-Agent systems, error analysis, and component Eval from scratch.</div></td><td><div data-field="limits"><strong>Certificate / limitations:</strong> Quizzes, graded assignments, and the certificate require Pro; free auditing does not include a certificate.</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://academy.claude.com/">Claude Academy</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>Language and cost:</strong> English; free</div><div data-field="outcome"><strong>Learn or build:</strong> Learn Claude API, Claude Code, MCP, Agent Skills, and Subagents as needed.</div></td><td><div data-field="limits"><strong>Certificate / limitations:</strong> Passing the course quiz can earn a free completion badge; this is a Claude product path and does not replace general Agent foundations.</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://huggingface.co/learn/context-course/unit0/introduction">Hugging Face — Context Course</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>Language and cost:</strong> English; course material is free, but external API or Agent subscriptions may cost</div><div data-field="outcome"><strong>Learn or build:</strong> Turn reusable instructions into a <strong>Skill (a rule bundle)</strong> and connect tools through <strong>MCP (a tool-connection protocol)</strong>. Add <strong>Plugins (tool bundles)</strong> and <strong>Subagents (delegated agents)</strong>. Use <strong>Hooks (event-triggered actions)</strong>, then inspect a <strong>Nano Harness (a tiny execution harness)</strong>.</div></td><td><div data-field="limits"><strong>Certificate / limitations:</strong> The official page lists two certificate levels, but the advanced certificate requires a capstone still to be announced in a live stream; do not treat it as currently completable.</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://huggingface.co/learn/context-course/unit0/introduction">Hugging Face — Context Course</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>Language and cost:</strong> English; course material is free, but external API or Agent subscriptions may cost</div><div data-field="outcome"><strong>Learn or build:</strong> Use <strong>Skill (instructions)</strong> and <strong>MCP (tool protocol)</strong>. See <strong>Plugin (a bundle of tools)</strong>, <strong>Subagent</strong>, <strong>Hooks (event-triggered actions)</strong>, and <strong>Nano Harness (a tiny execution harness)</strong>.</div></td><td><div data-field="limits"><strong>Certificate / limitations:</strong> The official page lists two certificate levels, but the advanced certificate requires a capstone still to be announced in a live stream; do not treat it as currently completable.</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://academy.langchain.com/courses/intro-to-langgraph">LangChain Academy — Introduction to LangGraph</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>Language and cost:</strong> English; free</div><div data-field="outcome"><strong>Learn or build:</strong> Connect steps (graph), keep task data (state), and use memory. Add <strong>human review or decisions (Human-in-the-Loop, HITL)</strong> and <strong>reusable small workflows (subgraph)</strong>, then practice deployment and long-term memory.</div></td><td><div data-field="limits"><strong>Certificate / limitations:</strong> Leans toward LangGraph / LangSmith; the current public course page does not clearly list certificate requirements.</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://academy.langchain.com/courses/deep-agents-with-langgraph">LangChain Project: Deep Agents</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>Language and cost:</strong> English; free course, but model/API usage may cost; 30 lessons and about 2 hours of video</div><div data-field="outcome"><strong>Learn or build:</strong> Use a <strong>Todo list (work list)</strong> to break down planning, then add files and Subagents to assemble a complete Agent.</div></td><td><div data-field="limits"><strong>Certificate / limitations:</strong> For readers who know Agent foundations; it leans toward LangGraph / Deep Agents, and the public page does not state a certificate threshold.</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://www.kaggle.com/learn-guide/5-day-agents">Google × Kaggle — 5-Day AI Agents Intensive</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>Language and cost:</strong> English; free self-study</div><div data-field="outcome"><strong>Learn or build:</strong> Understand Agent through models, tools, orchestration, memory, and Eval, then build a capstone.</div></td><td><div data-field="limits"><strong>Certificate / limitations:</strong> Originally a time-limited intensive, now used as a self-study guide; do not treat cohort participation eligibility as a permanent certificate.</div></td></tr>

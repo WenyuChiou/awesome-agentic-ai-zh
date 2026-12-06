@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 192">
+  <style>
+    .paper { fill: #fbf2df }
+    .sage { fill: #abc0aa }
+    .tea { fill: #d5a491 }
+    .gold { fill: #e3c180 }
+    .lilac { fill: #beb2cb }
+    .blue { fill: #aec3c8 }
+    .ink { fill: #425751 }
+    .light { stroke: #fbf2df }
+  </style>
+  <g fill="none" stroke="#425751" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <g id="setup" transform="translate(0 0)">
+      <rect class="sage" x="6" y="8" width="36" height="25" rx="4"/>
+      <rect class="paper" x="10" y="12" width="28" height="17" rx="1.5"/>
+      <path d="M18 39h12m-6-6v6m-8-20 4 3-4 3m8 0h7"/>
+      <circle class="gold" cx="39" cy="9" r="4"/>
+    </g>
+    <g id="model" transform="translate(48 0)">
+      <path class="blue" d="m24 5 17 9v19l-17 10L7 33V14z"/>
+      <path class="paper" d="m24 5 17 9-17 10L7 14z"/>
+      <path class="sage" d="m24 24 17-10v19L24 43z"/>
+      <path d="m12 22 7 4m-7 3 7 4m11-7 5-3m-5 10 5-3"/>
+      <path class="gold" d="m24 12 4 2-4 3-4-3z"/>
+    </g>
+    <g id="prompt" transform="translate(96 0)">
+      <path class="tea" d="M29 18h10a5 5 0 0 1 5 5v9a5 5 0 0 1-5 5h-1v5l-6-5h-7a5 5 0 0 1-5-5v-6"/>
+      <path class="paper" d="M9 7h23a5 5 0 0 1 5 5v11a5 5 0 0 1-5 5H16l-7 6v-6a5 5 0 0 1-5-5V12a5 5 0 0 1 5-5z"/>
+      <path d="M11 14h18m-18 7h13"/>
+    </g>
+    <g id="terminal" transform="translate(144 0)">
+      <rect class="ink" x="5" y="8" width="38" height="29" rx="5"/>
+      <path class="sage" d="M5 13a5 5 0 0 1 5-5h28a5 5 0 0 1 5 5v4H5z"/>
+      <path d="M11 12h1m5 0h1"/>
+      <path class="light" d="m12 22 5 4-5 4m11 0h7"/>
+      <path class="gold" d="m36 29 2.5 4.5L43 36l-4.5 2.5L36 43l-2.5-4.5L29 36l4.5-2.5z"/>
+    </g>
+    <g id="workflow" transform="translate(192 0)">
+      <path d="M24 16v8m-13 5v-5h26v5m-15-8 2 3 2-3"/>
+      <rect class="sage" x="16" y="5" width="16" height="11" rx="3"/>
+      <rect class="paper" x="4" y="29" width="14" height="12" rx="3"/>
+      <rect class="gold" x="30" y="29" width="14" height="12" rx="3"/>
+      <path d="M21 10h6m-16 23v4m-2-2h4m21 0 2 2 4-4"/>
+    </g>
+    <g id="integrate" transform="translate(0 48)">
+      <path class="paper" d="M17 15v-3a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v3"/>
+      <rect class="tea" x="6" y="15" width="36" height="24" rx="4"/>
+      <path class="gold" d="M6 19a4 4 0 0 1 4-4h28a4 4 0 0 1 4 4v5l-18 5-18-5z"/>
+      <path class="paper" d="M21 24h6v6h-6z"/>
+      <circle class="sage" cx="37" cy="36" r="8"/>
+      <path d="m33.5 36 2 2 4-4"/>
+    </g>
+    <g id="tools" transform="translate(48 48)">
+      <path class="tea" d="m10 38 15-15a10 10 0 0 0 13-11l-7 7-6-6 7-7a10 10 0 0 0-12 13L6 33a4 4 0 0 0 4 5z"/>
+      <circle class="paper" cx="9" cy="35" r="1.7"/>
+      <path class="gold" d="M35 28v11m-5.5-5.5h11"/>
+    </g>
+    <g id="branches" transform="translate(96 48)">
+      <path d="M11 37V13m0 11h16c6 0 8-3 8-8v-3m-4 5 4-4 4 4"/>
+      <circle class="sage" cx="11" cy="11" r="6"/>
+      <circle class="blue" cx="11" cy="37" r="6"/>
+      <circle class="tea" cx="35" cy="10" r="6"/>
+    </g>
+    <g id="ecosystem" transform="translate(144 48)">
+      <path class="lilac" d="M8 8h12a4 4 0 1 1 8 0h12v12a4 4 0 1 0 0 8v12H28a4 4 0 1 0-8 0H8V28a4 4 0 1 0 0-8z"/>
+      <path class="paper" d="M19 16h10v13H19z"/>
+      <path d="M22 21h4m-4 4h3"/>
+    </g>
+    <g id="memory" transform="translate(192 48)">
+      <path class="sage" d="M8 13v21c0 4 7 7 16 7s16-3 16-7V13"/>
+      <path d="M8 24c0 4 7 7 16 7s16-3 16-7"/>
+      <ellipse class="paper" cx="24" cy="13" rx="16" ry="7"/>
+      <path d="M16 13c2-2 6-3 10-2"/>
+      <path class="gold" d="M31 25h10v14l-5-3-5 3z"/>
+    </g>
+    <g id="launch" transform="translate(0 96)">
+      <rect class="sage" x="10" y="9" width="28" height="33" rx="4"/>
+      <path class="paper" d="M14 13h20v24H14z"/>
+      <rect class="gold" x="18" y="5" width="12" height="8" rx="3"/>
+      <path d="m17 24 4 4 9-9m-13 15h13"/>
+    </g>
+    <g id="reading" transform="translate(48 96)">
+      <path class="tea" d="M5 11c9-3 15-2 19 3 4-5 10-6 19-3v25c-9-2-15-1-19 3-4-4-10-5-19-3z"/>
+      <path class="paper" d="M8 7c7-1 13 0 16 5 3-5 9-6 16-5v25c-7-1-13 0-16 5-3-5-9-6-16-5zm16 5v25"/>
+      <path d="M12 15c4 0 6 1 8 3m-8 3c4 0 6 1 8 3m8-6c2-2 4-3 8-3"/>
+      <path class="gold" d="M31 8h5v13l-2.5-2-2.5 2z"/>
+    </g>
+    <g id="interface" transform="translate(96 96)">
+      <rect class="paper" x="5" y="8" width="38" height="31" rx="5"/>
+      <path class="lilac" d="M5 13a5 5 0 0 1 5-5h28a5 5 0 0 1 5 5v5H5z"/>
+      <path d="M10 13h1m5 0h1m-5 12h9m-9 6h6"/>
+      <path class="sage" d="M27 24h10v9H27z"/>
+    </g>
+    <g id="researcher" transform="translate(144 96)">
+      <path class="paper" d="M18 7h12m-10 0v12L10 34a4 4 0 0 0 3 6h22a4 4 0 0 0 3-6L28 19V7"/>
+      <path class="blue" d="M15 28h18l5 7a3 3 0 0 1-3 5H13a3 3 0 0 1-3-5z"/>
+      <circle class="gold" cx="24" cy="31" r="2"/>
+      <path d="M25 22h1m-5 14h1m7 0h1m9-20v6m-3-3h6"/>
+    </g>
+    <g id="developer" transform="translate(192 96)">
+      <path class="paper" d="M5 12h10l3-3h19a5 5 0 0 1 5 5v20a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V14z"/>
+      <path class="sage" d="M5 15h37v5H4v-4z"/>
+      <path d="m16 24-5 4 5 4m16-8 5 4-5 4m-6-9-4 11"/>
+      <circle class="gold" cx="37" cy="11" r="4"/>
+    </g>
+    <g id="teacher" transform="translate(0 144)">
+      <path class="lilac" d="M13 22v10c6 5 16 5 22 0V22"/>
+      <path class="paper" d="m24 9 20 11-20 11L4 20z"/>
+      <path d="m24 21 14 2v10"/>
+      <path class="gold" d="m38 32 4 7h-8z"/>
+      <circle class="tea" cx="24" cy="20" r="2"/>
+    </g>
+    <g id="knowledge-worker" transform="translate(48 144)">
+      <rect class="tea" x="9" y="6" width="26" height="35" rx="4"/>
+      <rect class="paper" x="13" y="10" width="18" height="26" rx="2"/>
+      <path d="M7 13h5m-5 7h5m-5 7h5m-5 7h5m6-17h7m-7 6h7m-7 6h5"/>
+      <path class="gold" d="m36 34-5 3 1-6 7-13 4 3z"/>
+    </g>
+    <g id="everyday-users" transform="translate(96 144)">
+      <path class="paper" d="M10 22h28v18H10z"/>
+      <path class="tea" d="M4 23 24 7l20 16-3 4L24 14 7 27z"/>
+      <path class="sage" d="M19 30h10v10H19z"/>
+      <path class="gold" d="M32 27h4v5h-4z"/>
+      <path d="M24 35h1"/>
+    </g>
+  </g>
+</svg>

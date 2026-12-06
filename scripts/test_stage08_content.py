@@ -99,7 +99,7 @@ RESOURCE_PAIRS = (
     ("https://github.com/web-arena-x/webarena", "⭐⭐⭐⭐"),
     ("https://github.com/OSU-NLP-Group/Mind2Web", "⭐⭐⭐⭐"),
     ("https://brave.com/blog/indirect-prompt-injection/", "⭐⭐⭐⭐"),
-    ("https://research.perplexity.ai/articles/browsesafe", "⭐⭐⭐"),
+    ("https://www.perplexity.ai/hub/blog/browsesafe", "⭐⭐⭐"),
 )
 RESOURCE_HEADINGS = {
     "zh-TW": "## 📚 22 筆完整學習資源與限制",
@@ -411,7 +411,7 @@ def test_resources_keep_ordered_urls_ratings_and_real_rowgroups() -> None:
         heading_index = text.index(RESOURCE_HEADINGS[locale])
         table_index = text.index(table)
         checked_index = text.index("<small>", heading_index)
-        assert heading_index < checked_index < table_index
+        assert heading_index < table_index < table_index + len(table) < checked_index
         assert _detail_depth_at(text, heading_index) == 0
         assert _detail_depth_at(text, checked_index) == 0
         assert _detail_depth_at(text, table_index) == 0

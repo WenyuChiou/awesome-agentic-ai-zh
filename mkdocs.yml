@@ -18,6 +18,7 @@ extra_css:
 
 extra_javascript:
   - docs/javascripts/banner-motion.js
+  - docs/javascripts/header-controls.js
 
 exclude_docs: |
   *.py
@@ -25,7 +26,9 @@ exclude_docs: |
 
 theme:
   name: material
+  custom_dir: docs/overrides
   language: zh-TW
+  logo: resources/ui/learning-map-mark.webp
   features:
     - navigation.tabs
     - navigation.top
@@ -77,11 +80,16 @@ plugins:
           nav_translations:
             首頁: Home
             專案說明: Project overview
+            學習指南: Learning guide
             怎麼用: How to use
-            進度: Progress
+            研究人員: Researchers
+            開發者: Developers
+            教師: Teachers
+            知識工作者: Knowledge workers
+            日常使用者: Everyday users
             結業專題: Capstone
             路線圖: Roadmap
-            書本版: Book (mdBook)
+            書本版: Book (Traditional Chinese)
             共用基礎: Foundations
             Track A — CLI: Track A — CLI power user
             Track B — Agent: Track B — Agent builder
@@ -96,11 +104,16 @@ plugins:
           nav_translations:
             首頁: 首页
             專案說明: 项目说明
+            學習指南: 学习指南
             怎麼用: 怎么用
-            進度: 进度
+            研究人員: 研究人员
+            開發者: 开发者
+            教師: 教师
+            知識工作者: 知识工作者
+            日常使用者: 日常使用者
             結業專題: 结业专题
             路線圖: 路线图
-            書本版: 书本版
+            書本版: 书本版（繁体中文）
             共用基礎: 共用基础
             Track A — CLI: Track A — CLI 高手
             Track B — Agent: Track B — Agent 建构者
@@ -157,12 +170,11 @@ hooks:
 
 nav:
   - 首頁: index.md
-  - 專案說明: about.md
-  - 怎麼用: docs/HOW_TO_USE.md
-  - 進度: PROGRESS.md
-  - 結業專題: CAPSTONE.md
-  - 路線圖: ROADMAP.md
-  - 書本版: https://wenyuchiou.github.io/awesome-agentic-ai-zh/book/
+  - 學習指南:
+      - 怎麼用: docs/HOW_TO_USE.md
+      - 專案說明: about.md
+      - 路線圖: ROADMAP.md
+      - 書本版: https://wenyuchiou.github.io/awesome-agentic-ai-zh/book/
   - 共用基礎:
       - Stage 0 — Foundations: stages/00-foundations.md
       - Stage 1 — LLM Basics:
@@ -186,18 +198,19 @@ nav:
       - Stage 7.5 — Advanced Agentic: stages/07.5-advanced-agentic-concepts.md
       - Stage 8 — Agent Interfaces: stages/08-agent-interfaces.md
   - 讀者分流:
-      - Branch design: branches/DESIGN.md
-      - for-researcher: branches/for-researcher.md
-      - for-developer: branches/for-developer.md
-      - for-teacher: branches/for-teacher.md
-      - for-knowledge-worker: branches/for-knowledge-worker.md
-      - for-everyday-users: branches/for-everyday-users.md
+      - 研究人員: branches/for-researcher.md
+      - 開發者: branches/for-developer.md
+      - 教師: branches/for-teacher.md
+      - 知識工作者: branches/for-knowledge-worker.md
+      - 日常使用者: branches/for-everyday-users.md
   - 實作:
       - Build your first agent in 7 steps: walkthroughs/build-first-agent-in-7-steps.md
+      - 結業專題: CAPSTONE.md
   - 資源: RESOURCES.md
   - 貢獻:
       - Contributing guide: CONTRIBUTING.md
       - Code of Conduct: CODE_OF_CONDUCT.md
       - Security policy: SECURITY.md
       - Contributors: CONTRIBUTORS.md
+      - Branch design: branches/DESIGN.md
       - Changelog: CHANGELOG.md

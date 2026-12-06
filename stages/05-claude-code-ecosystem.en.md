@@ -13,7 +13,7 @@ By the end of this chapter, you can:
 - Explain what **CLAUDE.md**, **Skill**, **MCP**, **Hook**, **Plugin**, and **Subagent** each do.
 - Choose the smallest useful component instead of making simple work complex just to look sophisticated.
 - Create a shareable, inspectable, safe-by-default Claude Code project configuration.
-- Know when Claude Code alone is enough, and when a **Worktree** or the **Claude Agent SDK** is warranted.
+- Tell when Claude Code alone is enough. Use a **Worktree** for a separate working directory in the same project. Learn about the **Claude Agent SDK** when you want to add an agent to your own program.
 
 ## 🧩 Meet the core terms first
 
@@ -59,7 +59,7 @@ It is a toolkit that lets your Python or TypeScript program control an agent. Th
 
 <a id="-7-layer-architecture-map-read-this-first-then-51-57"></a>
 
-<div align="center" markdown="1">
+<div class="reader-table-picker" align="center" markdown="1">
 
 | Your problem | Start with | Do not start by |
 |:---|:---|:---|
@@ -550,6 +550,22 @@ A Worktree solves “do not edit the same files”; a Subagent or team solves �
 
 </details>
 
+### Optional: Let AI review a change
+
+**Agent-assisted review** asks a separate AI helper to read a change and point to possible problems. Think of a classmate checking your work. Try the suggestion on a small example before a person decides whether to accept it.
+
+Anthropic's [Code Review](https://code.claude.com/docs/en/code-review) reads a GitHub PR diff and related code and leaves findings. [REVIEW.md](https://code.claude.com/docs/en/code-review-customize) states what to check. CI or a person still runs the tests.
+
+[Claude Ship (Beta)](https://claude.com/resources/articles/introducing-claude-ship) connects these jobs:
+
+- **Code Review** finds issues and leaves evidence.
+- **PR Steward (Beta)** responds to CI failures, merge conflicts, or review feedback and may push fixes.
+- **Claude Approvals (Beta)** approves or hands off to a person under team policy. Repository rules and permissions control merging.
+
+Start with read-only review. Ask for one verifiable finding and check it yourself. The hosted service requires GitHub and an eligible Claude plan. See the official docs for usage charges.
+
+<small>2026-12-03 UTC</small>
+
 ## 5.7 — Dissecting the agent loop
 
 <a id="57--dissecting-claude-code-source-reference-harness-implementation-track-b-must-read"></a>
@@ -618,8 +634,6 @@ On your first pass, choose only one entry that matches the exercise at hand. Fiv
 
 **Start with this chapter project:** [`tool-calling-tutor`](../examples/stage-5/tool-calling-tutor/README.en.md) ⭐⭐⭐⭐⭐ — it is a Skill example in this repository that you can follow directly. For Claude Code releases and issues, use [`anthropics/claude-code`](https://github.com/anthropics/claude-code) ⭐⭐⭐⭐⭐.
 
-<small>Information checked: 2026-08-29 UTC</small>
-
 <table align="center">
 <thead>
 <tr><th scope="col">Topic</th><th scope="col">Resource</th><th scope="col">Rating</th><th scope="col">Who it is for / what to read</th></tr>
@@ -672,6 +686,8 @@ On your first pass, choose only one entry that matches the exercise at hand. Fiv
 <tr><td><a href="https://github.com/wshobson/agents">agents</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Observe the readability and permission surface of a harness through actual Agent definitions.</td></tr>
 </tbody>
 </table>
+
+<small>Information checked: 2026-08-29 UTC</small>
 
 <a id="-self-check-before-stage-6"></a>
 
