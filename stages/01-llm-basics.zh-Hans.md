@@ -66,6 +66,27 @@ Temperature 是控制采样变化程度的参数。把模型想成每次都从�
 
 想比较模型教模型的 Distillation（蒸馏），或降低数值精度的 Quantization（量化），请打开[模型训练与调整选修指南](../resources/model-training-guide.zh-Hans.md)。初学者不需要在本阶段自己训练模型。
 
+### 常见的 AI Agent 有哪些？
+
+这四种用途可以重叠。
+
+<div class="reader-route-table" role="region" tabindex="0" aria-label="四种常见的 Agent 用途" markdown="1">
+
+| 常见类型 | 能帮你做什么？ |
+| :--- | :--- |
+| **个人 Agent（Personal Agent）** | 比对日历，找出大家都能开会的时间。 |
+| **软件开发 Agent（Coding Agent）** | 修改代码，再运行测试检查结果。 |
+| **研究 Agent（Research Agent）** | 查找资料、核对来源，再整理重点。 |
+| **业务流程 Agent（Business Workflow Agent）** | 给客服工单分类，遇到特殊情况就提醒人。 |
+
+</div>
+
+**例子｜请个人 Agent 帮你找开会时间**
+
+1. 你交代目标，并允许它读取相关日历。
+2. 有人周二下午没空，它就去找别的时段。
+3. 它把找到的时间给你看，等你确认才发出邀请。
+
 ## 场景式模型选择器
 
 ### 模型在哪里运行？

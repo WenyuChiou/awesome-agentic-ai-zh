@@ -66,6 +66,27 @@ The next three methods are advanced electives; beginners only need to recognize 
 
 To compare Distillation (learning from another model) and Quantization (reducing numerical precision), open the [optional model training and adaptation guide](../resources/model-training-guide.en.md). Beginners do not need to train a model in this stage.
 
+### What are some common types of AI agents?
+
+One agent can fill more than one role.
+
+<div class="reader-route-table" role="region" tabindex="0" aria-label="Four common uses for AI agents" markdown="1">
+
+| Common type | What can it help you do? |
+| :--- | :--- |
+| **Personal Agent** | Compare calendars and find a time when everyone can meet. |
+| **Coding Agent** | Edit code and run tests to check the result. |
+| **Research Agent** | Find information, check the sources, and summarize the main points. |
+| **Business Workflow Agent** | Sort customer support requests and alert a person when something unusual comes up. |
+
+</div>
+
+**Example · Ask a personal agent to find a meeting time**
+
+1. You give it a goal and permission to read the relevant calendars.
+2. When someone is busy on Tuesday afternoon, it looks for another time.
+3. It shows you the time it found and waits for your approval before sending the invitation.
+
 ## Scene-Based Model Picker
 
 ### Where does the model run?

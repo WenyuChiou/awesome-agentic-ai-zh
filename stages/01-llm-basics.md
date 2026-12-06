@@ -66,6 +66,27 @@ Temperature 是控制抽樣變化程度的參數。把模型想成每次都從�
 
 想比較模型教模型的 Distillation（蒸餾），或降低數值精度的 Quantization（量化），請打開[模型訓練與調整選修指南](../resources/model-training-guide.md)。初學本章不用自己訓練模型。
 
+### 常見的 AI Agent 有哪些？
+
+這四種用途可以重疊。
+
+<div class="reader-route-table" role="region" tabindex="0" aria-label="四種常見的 Agent 用途" markdown="1">
+
+| 常見類型 | 能幫你做什麼？ |
+| :--- | :--- |
+| **個人 Agent（Personal Agent）** | 比對行事曆，找出大家都能開會的時間。 |
+| **程式開發 Agent（Coding Agent）** | 修改程式碼，再跑測試檢查結果。 |
+| **研究 Agent（Research Agent）** | 查找資料、核對來源，再整理重點。 |
+| **業務流程 Agent（Business Workflow Agent）** | 替客服案件分類，遇到特殊情況就提醒人。 |
+
+</div>
+
+**例子｜請個人 Agent 幫你找開會時間**
+
+1. 你交代目標，並允許它讀取相關行事曆。
+2. 有人週二下午沒空，它就去找別的時段。
+3. 它把找到的時間給你看，等你確認才寄出邀請。
+
 ## 場景式模型選擇器
 
 ### 模型在哪裡跑？
