@@ -6,9 +6,15 @@ Format: `YYYY-MM-DD · category · 1-line summary (commit-sha)`.
 
 ---
 
+## 2026-12-06
+
+- **content / Stage 1 的 Agent 入門** · [#414](https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/414) 在模型選擇之前介紹個人、程式開發、研究和業務流程四種常見用途。行事曆範例示範先找時間，再等使用者確認才寄邀請。
+- **content / 模型索引與資料來源** · [#415](https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/415) 依本機或自架、一般雲端 API、雲端高階、同一家族兼有兩種方式分四組，可直接跳到模型詳表。查核日期移到相應表格下方，Gemini 保留各次查核的範圍。三語 README、文件站首頁與日常使用者路線加入 Muse 和 Grok Bot 的標誌與入口。
+
 ## 2026-12-05
 
 - **release / v2026.12.05** · [#411](https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/411) 三語網站改版。首頁可點選兩條課程路線與五個角色入口，頁首、側欄、手機表格及鍵盤操作一併改善。Stage 5 新增可直達核心詞與練習的 Skills 章首，README 和文件站首頁加入五個工具品牌標誌。三語發布說明也納入上一版後的教材、連結、贊助與建置更新。
+- **site / 閱讀導航與書本版** · [#413](https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/413) 提高深色模式文字對比，強化頁面大標與右側目錄層級。學習指南補上練習步驟與個人進度清單的入口，書本版修復圖片與內部連結。
 
 ## 2026-12-04
 

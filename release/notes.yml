@@ -1,69 +1,38 @@
 schema_version: 1
-release_version: v2026.12.05
+release_version: v2026.12.06
 changes:
-- id: clickable-learning-map
-  category: website
-  zh-TW: 三語首頁換上可點擊的課程地圖。從第一份作業和共同基礎開始，再選 CLI 路線、開發路線或五種角色入口。暖色滿版版面搭配原創圖示，讓讀者一眼找到下一站。
-  zh-Hans: 三语首页换上可点击的课程地图。从第一份作业和共同基础开始，再选 CLI 路线、开发路线或五种角色入口。暖色满宽版面搭配原创图标，让读者一眼找到下一站。
-  en: All three homepages now have a clickable course map. Start with the first exercise and shared foundations, then choose the CLI track, the developer track, or one of five role paths. A full-width layout with a warm palette and original icons makes the next step easy to find.
-  links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/411
-- id: navigation-and-reading
-  category: website
-  zh-TW: 側欄與上方分頁標示目前章節和路線。改善手機與桌面表格，以及選單、搜尋、語言和深淺色切換的鍵盤操作。頁首的 GitHub 圖示與頭像分別連到專案和維護者個人頁。
-  zh-Hans: 侧栏与顶部标签标出当前章节和路线。改善手机与桌面表格，以及菜单、搜索、语言和明暗主题切换的键盘操作。页眉的 GitHub 图标与头像分别链接到项目和维护者个人主页。
-  en: The sidebar and top tabs show the current chapter and track. Tables are easier to read on phones and desktops, and the menu, search, language, and theme controls work better with a keyboard. The header links to the project through the GitHub mark and to the maintainer’s profile through the avatar.
-  links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/411
-- id: skills-cover-and-brand-marks
-  category: website
-  zh-TW: Stage 5 新增 Skills 章首，可直接跳到白話定義或練習 2。三語 README 和文件站首頁顯示 Claude Code、Google Antigravity、OpenAI、DeepSeek 與 Hermes Agent 的標誌。OpenAI 標誌以透明底配合深淺主題。
-  zh-Hans: Stage 5 新增 Skills 章首，可直接跳到基础定义或练习 2。三语 README 和文档站首页显示 Claude Code、Google Antigravity、OpenAI、DeepSeek 与 Hermes Agent 的标志。OpenAI 标志以透明背景适配明暗主题。
-  en: Stage 5 now opens with a Skills cover that links directly to the plain-language definition and Exercise 2. The three READMEs and documentation homepages show marks for Claude Code, Google Antigravity, OpenAI, DeepSeek, and Hermes Agent. The transparent OpenAI mark adapts to light and dark themes.
-  links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/411
-- id: first-exercise-and-free-lessons
+- id: stage1-agent-use-cases
   category: curriculum
-  zh-TW: Stage 0 說明第一份 GitHub 作業做到本機 commit 就算完成。免費資源加入六個 Hugging Face 教學單元，Stage 5 加入 Claude Code Review 和 Claude Ship 選讀，Stage 8 標明 Stage 7.5 是選讀。
-  zh-Hans: Stage 0 说明第一份 GitHub 作业做到本地 commit 就算完成。免费资源加入六个 Hugging Face 教学单元，Stage 5 加入 Claude Code Review 和 Claude Ship 选读，Stage 8 标明 Stage 7.5 是选读。
-  en: Stage 0 explains that a local commit completes the first GitHub exercise. The free resources add six Hugging Face lessons, Stage 5 adds optional reading on Claude Code Review and Claude Ship, and Stage 8 marks Stage 7.5 as optional.
+  zh-TW: Stage 1 在選模型前先介紹 Agent 的四種常見用途。個人 Agent 幫你找開會時間，程式開發 Agent 改程式並跑測試，研究 Agent 查找並核對資料，業務流程 Agent 幫忙分類客服案件。行事曆範例示範先找時間，等你確認才寄出邀請。
+  zh-Hans: Stage 1 在选模型前先介绍 Agent 的四种常见用途。个人 Agent 帮你找开会时间，编程 Agent 改代码并跑测试，研究 Agent 查找并核对资料，业务流程 Agent 帮忙给客服工单分类。日历示例演示先找时间，等你确认才发出邀请。
+  en: Stage 1 introduces four common Agent uses before model selection. Personal agents find meeting times, coding agents edit code and run tests, research agents find and check sources, and business workflow agents sort support tickets. The calendar example finds a time and waits for your approval before sending an invitation.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/409
-- id: model-and-tool-references
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/414
+- id: stage1-model-index
   category: model-reference
-  zh-TW: 更新 Kimi、Qwen、GLM、Inkling 2 Mini 和 Gemini 等模型資料，並核對 Google 受管 Agent 與 OpenAI Responses Multi-agent 的可用性。Stage 3 說明 DeepSeek 代管工具與 Agent 自己呼叫的工具有何不同。
-  zh-Hans: 更新 Kimi、Qwen、GLM、Inkling 2 Mini 和 Gemini 等模型资料，并核对 Google 托管 Agent 与 OpenAI Responses Multi-agent 的可用性。Stage 3 说明 DeepSeek 托管工具与 Agent 自己调用的工具有何不同。
-  en: Model references for Kimi, Qwen, GLM, Inkling 2 Mini, and Gemini were updated, alongside availability notes for Google managed agents and OpenAI Responses Multi-agent. Stage 3 explains how DeepSeek-hosted tools differ from tools your agent calls itself.
+  zh-TW: Stage 1 的模型索引分成四組。本機或自架、一般雲端 API、雲端高階模型，以及同一家族兼有雲端和可下載的版本。點選模型就能跳到對應家族的詳表。
+  zh-Hans: Stage 1 的模型索引分成四组。本地或自建、常用云端 API、云端高性能模型，以及同一家族同时有云端和可下载的版本。点击模型即可跳到对应家族的详细表格。
+  en: The Stage 1 model index has four groups. These cover local or self-hosted models, general-purpose cloud APIs, frontier cloud models, and families with both cloud and downloadable versions. Select a model to open its family’s reference table.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/399
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/398
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/409
-- id: resources-and-link-repairs
-  category: resources
-  zh-TW: >-
-    MCP／Skills 目錄加入 last30days 選讀，可用相同查詢比較 Hacker News 與 GitHub。修復 Mistral 官方文件連結，將 Hindsight 換成新官方儲存庫，並在保留 #115、#116 歷史紀錄的同時移除失效連結。
-  zh-Hans: >-
-    MCP／Skills 目录加入 last30days 选读，可用相同查询比较 Hacker News 与 GitHub。修复 Mistral 官方文档链接，将 Hindsight 换成新官方仓库，并在保留 #115、#116 历史记录的同时移除失效链接。
-  en: >-
-    The MCP and Skills catalog adds last30days as optional reading, with a shared query to compare Hacker News and GitHub. Mistral documentation links were repaired, Hindsight now points to its new official repository, and the history for #115 and #116 remains with broken links removed.
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/415
+- id: scoped-verification-dates
+  category: model-reference
+  zh-TW: 把查核日期移到對應的模型或資源表格下方。Gemini 的日期標明各自查了哪些項目，Haiku 5.5 的升級提醒和日期放在 Claude 詳表後。
+  zh-Hans: 把核查日期移到对应的模型或资源表格下方。Gemini 的日期标明各自核查了哪些项目，Haiku 5.5 的升级提醒和日期放在 Claude 详细表格后。
+  en: Verification dates now sit below the relevant model or resource table. Each Gemini date says what was checked. The Haiku 5.5 upgrade note and its verification date follow the Claude table.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/390
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/407
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/408
-- id: voluntary-support-and-sponsorship
-  category: project
-  zh-TW: 三語贊助頁說明 Buy Me a Coffee 是自願支持，不附帶回饋。企業贊助或有條件的合作請先寄信，頁面附上可直接使用的來信範本。
-  zh-Hans: 三语赞助页说明 Buy Me a Coffee 是自愿支持，不附带回馈。企业赞助或有条件的合作请先寄信，页面附上可直接使用的来信模板。
-  en: The sponsorship pages in all three languages explain that Buy Me a Coffee is voluntary support without rewards. Companies and people proposing arrangements with conditions can use the provided email template to get in touch.
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/415
+- id: product-brand-marks
+  category: website
+  zh-TW: 三語 README、文件站首頁與日常使用者路線新增 Muse 和 Grok Bot 的標誌與入口。Stage 1 的模型家族標題也補上品牌標誌。
+  zh-Hans: 三语 README、文档站首页与日常使用者路线新增 Muse 和 Grok Bot 的标志与入口。Stage 1 的模型家族标题也补上品牌标志。
+  en: The three READMEs, documentation homepages, and everyday-user paths add marks and links for Muse and Grok Bot. Stage 1 model family headings also get brand marks.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/410
-- id: docs-dependencies
-  category: maintenance
-  zh-TW: 更新網站建置使用的四項相依套件（Markdown、MkDocs Material、PyMdown Extensions、PyYAML）。
-  zh-Hans: 更新网站构建使用的四项依赖（Markdown、MkDocs Material、PyMdown Extensions、PyYAML）。
-  en: Four documentation build dependencies were updated (Markdown, MkDocs Material, PyMdown Extensions, and PyYAML).
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/415
+- id: reader-navigation-and-book
+  category: website
+  zh-TW: 深色模式的文字更清楚，頁面大標和右側目錄更容易辨認。學習指南可直接跳到範例執行步驟、練習步驟、卡關說明和個人進度清單。書本版修復圖片和內部連結。
+  zh-Hans: 深色模式的文字更清楚，页面大标题和右侧目录更容易辨认。学习指南可直接跳到示例运行步骤、练习步骤、常见问题和个人进度清单。书本版修复了图片和内部链接。
+  en: Dark mode text is easier to read, and page titles and the table of contents are clearer. The learning guide links to the starter instructions, practice steps, troubleshooting, and personal progress checklist. The book edition fixes images and internal links.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/400
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/401
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/402
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/403
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/413
