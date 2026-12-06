@@ -1,0 +1,39 @@
+Product icons used to identify the referenced products. Artwork belongs to its respective owners.
+
+muse.webp
+Official Muse icon from Meta's download page.
+Page: https://ai.meta.com/muse/download/
+Asset: https://lookaside.fbsbx.com/elementpath/media/?media_id=1251723253746824&transcode_extension=webp&version=1793911304
+Format: 512 × 512 WebP
+
+grok-bot.png
+Grok Bot app icon from the official App Store listing linked by the product page.
+Page: https://apps.apple.com/us/app/grok-bot/id6794501026
+Asset: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/26/15/f1/2615f1a2-20ef-7f98-cb95-ef3a237e1f1a/app-0-0-1x_U007epad-0-0-0-1-0-0-0-85-220.png/512x512bb.png
+Format: 512 × 512 PNG
+
+grok.png
+Grok app icon from the App Store listing linked by the Grok brand site.
+Page: https://apps.apple.com/us/app/grok/id6670324846
+Asset: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5f/14/96/5f149621-d001-96e7-9af4-372ab9319ecf/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-0-85-220.png/512x512bb.png
+Format: 512 × 512 PNG
+
+Stage 1 icons from Lobe Icons (pinned revision).
+https://github.com/lobehub/lobe-icons/tree/5034719d101444e1e5931831bdc1a858c9111f8a/packages/static-svg/icons
+The upstream MIT notice is in LICENSE-lobe-icons.txt. Logos are their owners' trademarks.
+GLM uses Zhipu, Llama uses Meta, Phi uses Microsoft, and Jev uses TypeSafe AI.
+The dark variants of Jev, Kimi, MiMo, and Yi use a lighter monochrome fill.
+
+glm.svg: zhipu-color.svg
+gemini.svg: gemini-color.svg
+gemma.svg: gemma-color.svg
+hunyuan.svg: hunyuan-color.svg
+jev.svg: typesafeai.svg
+kimi.svg: kimi-color.svg
+llama.svg: meta-color.svg
+mimo.svg: xiaomimimo.svg
+minimax.svg: minimax-color.svg
+mistral.svg: mistral-color.svg
+phi.svg: microsoft-color.svg
+qwen.svg: qwen-color.svg
+yi.svg: yi-color.svg

@@ -367,8 +367,6 @@ Choose only one to start:
 
 ## 📚 22 complete learning resources and limits
 
-<small>Content checks: the original 21 entries inherit the 2026-08-28 UTC check date; Cortex's current README claims about typed MCP tools and the gRPC schema limitation were checked on 2026-10-13 UTC. The GitHub repository metadata snapshot was checked separately on 2026-10-13 UTC. UI-TARS-desktop's archive status was checked on 2026-11-25 UTC. Stars are this project's teaching ratings, not GitHub stars.</small>
-
 <table align="center">
 <thead>
 <tr><th scope="col">Group</th><th scope="col">Resource</th><th scope="col">Use it when</th><th scope="col">Limit / status</th><th scope="col">Rating</th></tr>
@@ -406,6 +404,8 @@ Choose only one to start:
 <tr><td><a href="https://research.perplexity.ai/articles/browsesafe">Perplexity BrowseSafe</a></td><td>Compare a provider response and defense direction.</td><td>Read provider claims alongside independent testing.</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
 </tbody>
 </table>
+
+<small>Content checks: the original 21 entries inherit the 2026-08-28 UTC check date; Cortex's current README claims about typed MCP tools and the gRPC schema limitation were checked on 2026-10-13 UTC. The GitHub repository metadata snapshot was checked separately on 2026-10-13 UTC. UI-TARS-desktop's archive status was checked on 2026-11-25 UTC. Stars are this project's teaching ratings, not GitHub stars.</small>
 
 Read OmniParser weights by version: <code>icon_detect_v3</code> uses the MIT-licensed YOLOv9 implementation; earlier Ultralytics detectors retain AGPL; caption models use MIT. None of these is synonymous with the repository's CC-BY-4.0 license.
 

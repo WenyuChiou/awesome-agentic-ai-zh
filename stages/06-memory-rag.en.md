@@ -234,8 +234,6 @@ For cross-session assistants, personalization, or long-running tasks. It explain
 
 This table keeps only the tools needed for a Stage 6 baseline. Advanced techniques and memory projects have moved to the two separate pages above so one table does not mix them.
 
-<small>Verified: 2026-08-30 UTC</small>
-
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Selected projects and learning resources">
 <table align="center">
   <thead><tr><th scope="col">Group</th><th scope="col">Project / document</th><th scope="col">Rating</th><th scope="col">Use</th><th scope="col">Limits</th></tr></thead>
@@ -256,6 +254,8 @@ This table keeps only the tools needed for a Stage 6 baseline. Advanced techniqu
   </tbody>
 </table>
 </div>
+
+<small>Verified: 2026-08-30 UTC</small>
 
 <a id="-self-check-before-entering-stage-7"></a>
 ## ✅ Self-check before Stage 7

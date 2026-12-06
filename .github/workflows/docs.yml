@@ -32,8 +32,10 @@ on:
       - 'requirements-docs.txt'
       - 'scripts/build-docs-tree.py'
       - 'scripts/build-mdbook.sh'
+      - 'scripts/build-mdbook-links.py'
       - 'scripts/mkdocs_hooks.py'
       - 'book.toml'
+      - 'book/intro.md'
       - '.github/workflows/docs.yml'
   workflow_dispatch:
 
@@ -77,13 +79,7 @@ jobs:
           chmod +x mdbook
           echo "$PWD" >> "$GITHUB_PATH"
 
-      - name: Build mdBook (subpath base-url → /book/)
-        # MDBOOK_OUTPUT__HTML__SITE_URL overrides book.toml's site-url
-        # (which is "/awesome-agentic-ai-zh/" for a root deploy) so every
-        # mdBook asset/link resolves under the /book/ subpath. No
-        # book.toml edit needed — env override is non-invasive.
-        env:
-          MDBOOK_OUTPUT__HTML__SITE_URL: /awesome-agentic-ai-zh/book/
+      - name: Build mdBook under /book/
         run: bash scripts/build-mdbook.sh
 
       - name: Merge mdBook into the mkdocs site under /book/

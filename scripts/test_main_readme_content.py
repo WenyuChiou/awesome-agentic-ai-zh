@@ -564,6 +564,7 @@ def test_tool_brand_references_match_in_readme_and_website(locale):
     assert brands(LANDING_PAGES[locale]) == (repo_links, repo_images)
     assert [name for _, name in repo_links] == [
         "Anthropic · Claude Code", "Google Antigravity", "OpenAI", "DeepSeek", "Hermes Agent",
+        "Meta Muse", "Grok Bot",
     ]
     assert repo_images == [
         "resources/ui/brands/claude.svg",
@@ -572,5 +573,7 @@ def test_tool_brand_references_match_in_readme_and_website(locale):
         "resources/ui/brands/openai.svg",
         "resources/ui/brands/deepseek.svg",
         "resources/ui/brands/hermes-agent.svg",
+        "resources/ui/brands/muse.webp",
+        "resources/ui/brands/grok-bot.png",
     ]
     assert all((ROOT / path).is_file() for path in repo_images)

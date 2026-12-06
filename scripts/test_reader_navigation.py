@@ -1,0 +1,85 @@
+from __future__ import annotations
+
+import importlib.util
+from pathlib import Path
+
+from mkdocs_hooks import _quick_guide, _theme_roadmap_link, enhance_diagram_html
+
+
+SPEC = importlib.util.spec_from_file_location(
+    "book_links", Path(__file__).with_name("build-mdbook-links.py")
+)
+assert SPEC is not None and SPEC.loader is not None
+book_links = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(book_links)
+
+
+def test_book_keeps_chapters_and_assets_working(tmp_path: Path) -> None:
+    repo, output = (tmp_path / name for name in ("source", "rendered"))
+    for root in (repo, output):
+        (root / "stages").mkdir(parents=True)
+    for name in ("ex1.md", "ex1.en.md"):
+        (repo / "stages" / name).write_text("# Practice\n", encoding="utf-8")
+    (repo / ".github").mkdir()
+    (repo / ".github" / "checks.md").write_text("# Checks\n", encoding="utf-8")
+    (repo / "resources").mkdir()
+    (repo / "resources" / "diagram.png").write_bytes(b"image")
+    (output / "stages" / "ex1.html").write_text(
+        '<h1 id="exercise">Practice</h1>', encoding="utf-8"
+    )
+    page = output / "index.html"
+    page.write_text(
+        '<a href="stages/ex1.md#exercise">Chapter</a>'
+        '<a href="stages/ex1.en.html#exercise">English</a>'
+        '<a href="stages/ex1.html#site-only">Site anchor</a>'
+        '<a href=".github/checks.html#checks">Checks</a>'
+        '<img src="resources/diagram.png">',
+        encoding="utf-8",
+    )
+
+    book_links.finish_book(output, repo)
+
+    assert (output / "resources" / "diagram.png").read_bytes() == b"image"
+    result = page.read_text(encoding="utf-8")
+    assert 'href="stages/ex1.html#exercise"' in result
+    assert f'href="{book_links.SITE}en/stages/ex1/#exercise"' in result
+    assert f'href="{book_links.SITE}stages/ex1/#site-only"' in result
+    assert f'href="{book_links._GITHUB_BLOB_ROOT}.github/checks.md#checks"' in result
+
+
+def test_quick_guide_keeps_locale_and_existing_fragments() -> None:
+    html = (
+        '<h1 id="guide">Guide</h1><p>Introduction.</p>'
+        '<h2 id="先認識-starterpy">Starter</h2>'
+        '<h2 id="六步學習循環">Steps</h2>'
+        '<h2 id="如果卡住">Troubleshooting</h2>'
+    )
+    english = _quick_guide(html, locale="en", page_url="en/docs/HOW_TO_USE/")
+    assert '<h1 id="guide">How to use this curriculum</h1>' in english
+    assert 'href="#六步學習循環">Six steps</a>' in english
+    assert 'href="../../PROGRESS/">Personal checklist</a>' in english
+    missing_section = html.replace("如果卡住", "other")
+    assert _quick_guide(missing_section, locale="en", page_url="en/docs/HOW_TO_USE/") == missing_section
+
+
+def test_role_diagram_starts_closed() -> None:
+    original = '<p><img src="../resources/diagrams/branch-decision-tree.en.svg" alt="Role diagram"></p>'
+    result = enhance_diagram_html(original, locale="en")
+    assert result.startswith("<details><summary>Open the reader route diagram</summary>")
+    assert 'loading="lazy"' in result
+    assert result.endswith("</figure></details>")
+
+def test_book_summary_preserves_existing_reference_chapters() -> None:
+    script = Path(__file__).with_name("build-mdbook.sh").read_text(encoding="utf-8")
+    assert {"CONTRIBUTING.md", "resources/style-guide.md"} <= set(book_links.CHAPTER_LINK.findall(script))
+
+def test_cover_and_home_link_keep_their_locale_for_dark_mode() -> None:
+    original = '<p><img src="../resources/diagrams/banner.en.svg" alt="Roadmap"></p>'
+    cover = enhance_diagram_html(original, locale="en")
+    assert 'data-dark-src="../resources/ui/roadmaps/roadmap-dark.en.png"' in cover
+    assert 'data-static-src="../resources/diagrams/banner.en.png"' in cover
+    assert 'loading="eager"' in cover
+
+    link = _theme_roadmap_link('<a href="../resources/diagrams/banner.zh-Hans.png">View</a>')
+    assert 'data-aaz-light-href="resources/diagrams/banner.png"' in link
+    assert 'data-aaz-dark-href="resources/ui/roadmaps/roadmap-dark.png"' in link

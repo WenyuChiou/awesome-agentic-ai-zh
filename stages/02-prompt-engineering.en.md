@@ -244,8 +244,6 @@ Writing only “return JSON” does not guarantee valid JSON every time. The pro
 
 Start with one of the three starting points above. The full list is a toolbox, not a to-do list.
 
-<small>Resources checked: 2026-08-27 UTC</small>
-
 > Recommendation is this Stage's reading order, not a popularity ranking: `⭐⭐⭐⭐⭐` = skipping it would block progress; `⭐⭐⭐⭐` = start here; `⭐⭐⭐` = read when needed; `⭐⭐` = historical or niche. This is an optional toolbox, so no forced five-star ratings.
 
 <table align="center">
@@ -287,6 +285,8 @@ Start with one of the three starting points above. The full list is a toolbox, n
     <tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Historical material</th><td><a href="https://github.com/microsoft/prompt-engine">Microsoft Prompt Engine</a></td><td>Use it only to see an early approach.</td><td>Archived; MIT; do not use for new projects</td><td align="center" valign="middle">⭐⭐</td></tr>
   </tbody>
 </table>
+
+<small>Resources checked: 2026-08-27 UTC</small>
 
 ## 🔭 Advanced: What layers sit above prompting?
 

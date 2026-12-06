@@ -512,8 +512,6 @@ This chapter covers a single-session loop only. For carrying failed experiences 
 
 Complete one five-star route first: official docs → Exercises 1–3 → one from-scratch implementation. The full table is a toolbox, not a list of 21 tasks.
 
-<small>Resources checked: 2026-08-27 UTC</small>
-
 > Ratings indicate this Stage’s learning priority, not popularity: `⭐⭐⭐⭐⭐` = skipping it will block this chapter’s route; `⭐⭐⭐⭐` = recommended early; `⭐⭐⭐` = read if needed; `⭐⭐` = historical or niche context.
 
 <table align="center">
@@ -560,6 +558,8 @@ Complete one five-star route first: official docs → Exercises 1–3 → one fr
     <tr><td><a href="https://github.com/dottxt-ai/outlines">outlines</a></td><td>Read it to study constrained decoding locally.</td><td>Maintained; Apache-2.0</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
   </tbody>
 </table>
+
+<small>Resources checked: 2026-08-27 UTC</small>
 
 ## ✅ Self-Check Before Stage 4
 
