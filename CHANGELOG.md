@@ -8,6 +8,8 @@ Format: `YYYY-MM-DD · category · 1-line summary (commit-sha)`.
 
 ## 2026-12-06
 
+- **links / 發布後連結複查** · 三語 Stage 8 和查核清單改用 BrowseSafe 官方文章的直接網址。三語環境設定指南更新為 Mistral Vibe（原 Le Chat），並指向現行官方說明。
+
 - **content / Stage 3–8 三語順讀** · 順過工具互動、工作流程圖、工具套件、基準評測、部署步驟與瀏覽器練習。Stage 6 對照範例實作，分清同一次讀回與重開程式後的持久記憶測試。
 
 - **content / Stage 0–2 與 A1–A3 三語順讀** · 釐清資料格式、模型練習費用、提示範例數和 CLI 工作分工。

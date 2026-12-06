@@ -388,7 +388,7 @@ stage08_fact_pack:
     modal_sandboxes: 'https://modal.com/docs/guide/sandboxes'
     vercel_sandbox: 'https://vercel.com/docs/sandbox'
     brave_indirect_prompt_injection: 'https://brave.com/blog/comet-prompt-injection/'
-    perplexity_browsesafe: 'https://www.perplexity.ai/hub/blog/browsesafe-preventing-prompt-injection-attacks-in-web-browsing-agents'
+    perplexity_browsesafe: 'https://www.perplexity.ai/hub/blog/browsesafe'
     ninth_circuit_opinion: 'https://cdn.ca9.uscourts.gov/datastore/opinions/2026/08/04/26-1444.pdf'
     district_court_order: 'https://cases.justia.com/federal/district-courts/california/candce/3%3A2025cv09514/459191/81/0.pdf'
 
@@ -552,6 +552,7 @@ setup_guide_fact_pack:
   verified_on: '2026-08-31'
   provider_entrypoint_updates:
     nvidia_nim_llm_api: '2026-10-15'
+    mistral_vibe: '2026-12-06'
   scope: ['install-paths', 'api-keys', 'authentication', 'provider-entrypoints', 'project-status']
   official_sources:
     claude_api_quickstart: 'https://platform.claude.com/docs/en/get-started'
@@ -564,6 +565,7 @@ setup_guide_fact_pack:
     openai_quickstart: 'https://platform.openai.com/docs/quickstart'
     gemini_openai_compatibility: 'https://ai.google.dev/gemini-api/docs/openai'
     nvidia_nim_llm_api: 'https://docs.api.nvidia.com/nim/reference/llm-apis'
+    mistral_vibe: 'https://docs.mistral.ai/vibe'
     deepseek_api: 'https://api-docs.deepseek.com/'
     kimi_api: 'https://platform.kimi.com/docs/api/overview'
     alibaba_model_studio: 'https://help.aliyun.com/en/model-studio/base-url'

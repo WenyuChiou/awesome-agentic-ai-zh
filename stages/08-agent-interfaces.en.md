@@ -344,7 +344,7 @@ On a test site, connect observe → propose actions → policy check → approve
 
 [Brave's research](https://brave.com/blog/indirect-prompt-injection/) shows that malicious instructions can hide in content an agent reads. This is not a bug class limited to one browser; any agent that reads untrusted content and can act needs defenses.
 
-[Perplexity's BrowseSafe response](https://research.perplexity.ai/articles/browsesafe) explains its defense direction, but a provider classifier does not replace isolation, allowlists, approvals, and verification.
+[Perplexity's BrowseSafe response](https://www.perplexity.ai/hub/blog/browsesafe) explains its defense direction, but a provider classifier does not replace isolation, allowlists, approvals, and verification.
 
 The Amazon case should not be reduced to “one browser was banned from Amazon.” The [Ninth Circuit opinion dated 2026-08-04](https://cdn.ca9.uscourts.gov/datastore/opinions/2026/08/04/26-1444.pdf) discusses a district-court preliminary injunction concerning password-protected Amazon sections. The [district court order](https://cases.justia.com/federal/district-courts/california/candce/3%3A2025cv09514/459191/81/0.pdf) gives the fuller scope. This is litigation context, not legal advice or a universal product-availability rule.
 
@@ -401,7 +401,7 @@ Choose only one to start:
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Safety research and response</th><td><a href="https://brave.com/blog/indirect-prompt-injection/">Brave: indirect prompt injection</a></td><td>Build a browser-agent threat model.</td><td>A research demo is not proof of every product's current state.</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://research.perplexity.ai/articles/browsesafe">Perplexity BrowseSafe</a></td><td>Compare a provider response and defense direction.</td><td>Read provider claims alongside independent testing.</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
+<tr><td><a href="https://www.perplexity.ai/hub/blog/browsesafe">Perplexity BrowseSafe</a></td><td>Compare a provider response and defense direction.</td><td>Read provider claims alongside independent testing.</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
 </tbody>
 </table>
 
