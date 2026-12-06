@@ -231,10 +231,10 @@ CORE_LABELS = {
     ],
 }
 
-EXERCISE_5_TRUTHFUL_OUTCOMES = {
-    "zh-TW": "本練習只會在程式仍執行時新增、搜尋並讀回一項偏好；暫存資料不代表長期持久記憶。",
-    "en": "This exercise only adds, searches, and reads one preference while the program is running; temporary storage is not long-term persistence.",
-    "zh-Hans": "本练习只会在程序仍运行时新增、搜索并读回一项偏好；临时存储不代表长期持久记忆。",
+EXERCISE_5_PROOF_BOUNDARIES = {
+    "zh-TW": ("同一次執行中搜尋、讀回", "要檢查關掉程式再開時能否讀回"),
+    "en": ("read it back in the same run", "read it back after restarting"),
+    "zh-Hans": ("同一次运行中搜索、读回", "要检查关闭程序再打开时能否读回"),
 }
 
 
@@ -310,10 +310,13 @@ def test_core_terms_are_bold_and_appear_before_exercises(locale: str) -> None:
 
 
 @pytest.mark.parametrize("locale", PAGES)
-def test_exercise_5_does_not_overclaim_ephemeral_memory(locale: str) -> None:
+def test_exercise_5_distinguishes_the_demo_from_the_restart_test(locale: str) -> None:
     text = PAGES[locale].read_text(encoding="utf-8")
     visible = _without_details(text)
-    assert EXERCISE_5_TRUTHFUL_OUTCOMES[locale] in visible
+    start = visible.index(EXERCISE_HEADINGS[locale][4])
+    outcome = visible[start:].split("`" * 3, 1)[0]
+    assert "`.stage06-memory`" in outcome
+    assert all(phrase in outcome for phrase in EXERCISE_5_PROOF_BOUNDARIES[locale])
 
 
 def test_three_locales_share_current_fact_urls_and_date() -> None:

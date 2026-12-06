@@ -12,7 +12,7 @@ This stage does one thing: let the model fill out a “tool work order,” then 
 
 By the end, you can:
 
-- Name the five steps: `schema → call → execute → result → answer`.
+- Explain the five steps. Define the rules, request the tool, run it, return its result, then answer (`schema → call → execute → result → answer`).
 - Define a tool, validate its arguments, and safely run the corresponding function.
 - Write an **Agent Loop** with a step limit and a stopping condition, without a framework.
 - Tell **Function Calling** and **Structured Output** apart instead of treating them as the same thing.

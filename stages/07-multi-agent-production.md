@@ -295,7 +295,7 @@ Observability 像在透明積木盒外面看每一格。它不是把所有內容
 
 <strong>Deploy（部署）</strong>是把通過檢查的系統交給別人使用。它像開店前正式開門；開門不是成功證明，前面的測試、紀錄、煞車和復原方式才是。
 
-這四步不是成熟度徽章，而是同一次修改要走完的檢查路線：
+每次修改都走這四步。先用**評測（Eval）**檢查結果，再用**觀測（Observability）**找出問題發生在哪。接著驗證**人工批准與恢復（Approval／Recovery）**，最後才**部署（Deploy）**。
 
 <div class="reader-reference-table" align="center" markdown="1">
 

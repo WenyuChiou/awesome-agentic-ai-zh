@@ -291,7 +291,7 @@ Save a Checkpoint before approval. After a restart, Resume uses the same task ID
 
 **Deploy** means giving a checked system to other people. It is like opening a shop. Opening the door is not proof of success; the tests, records, brakes, and recovery plan come first.
 
-These four steps are not maturity badges; they are the check route for the same change:
+Run these four checks for each change. Start with **Eval** to check the result, then use **Observability** to see where problems happen. Verify **Approval and Recovery** before you **Deploy**.
 
 <div class="reader-reference-table" align="center" markdown="1">
 

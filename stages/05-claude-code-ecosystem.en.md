@@ -13,7 +13,7 @@ By the end of this chapter, you can:
 - Explain what **CLAUDE.md**, **Skill**, **MCP**, **Hook**, **Plugin**, and **Subagent** each do.
 - Choose the smallest useful component instead of making simple work complex just to look sophisticated.
 - Create a shareable, inspectable, safe-by-default Claude Code project configuration.
-- Know when Claude Code alone is enough, and when a **Worktree** or the **Claude Agent SDK** is warranted.
+- Tell when Claude Code alone is enough. Use a **Worktree** for a separate working directory in the same project. Learn about the **Claude Agent SDK** when you want to add an agent to your own program.
 
 ## 🧩 Meet the core terms first
 
