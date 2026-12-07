@@ -10,8 +10,8 @@ src = "book/src"
 default-theme = "light"
 preferred-dark-theme = "navy"
 git-repository-url = "https://github.com/WenyuChiou/awesome-agentic-ai-zh"
-edit-url-template = "https://github.com/WenyuChiou/awesome-agentic-ai-zh/edit/main/{path}"
-site-url = "/awesome-agentic-ai-zh/"
+additional-css = ["docs/stylesheets/book-reader.css"]
+site-url = "/awesome-agentic-ai-zh/book/"
 
 [output.html.search]
 enable = true

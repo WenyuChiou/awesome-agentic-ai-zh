@@ -16,13 +16,13 @@ ANNOUNCEMENT = "https://blog.google/innovation-and-ai/models-and-research/gemini
 
 
 @pytest.mark.parametrize("locale", LOCALES)
-def test_paid_gemini_access_is_visible_before_reference(locale: str) -> None:
+def test_paid_gemini_access_is_shown_at_start_of_model_reference(locale: str) -> None:
     text = (ROOT / f"stages/01-llm-basics{locale}.md").read_text(encoding="utf-8")
-    visible = re.sub(r"<details\b[^>]*>.*?</details>", "", text, flags=re.S)
-    assert "**Gemini 4 Carbon**" in visible
-    assert "**Gemini 4 Neon**" in visible
+    start = text.index('<a id="model-reference"')
+    index = text[start:text.index('<h3 id="model-access-local">', start)]
     boundary = {"": "付費 API", ".en": "paid API", ".zh-Hans": "付费 API"}[locale]
-    assert boundary in next(line for line in visible.splitlines() if line.startswith("**Gemini 4 Carbon**"))
+    note = next(line for line in index.splitlines() if line.startswith("**Gemini 4 Carbon**"))
+    assert "**Gemini 4 Neon**" in note and boundary in note
     cells = family_cells(text, "Gemini")
     assert "gemini-4-carbon" in cells[1] and "gemini-4-neon" in cells[1]
     assert "2026-11-10" in cells[2]

@@ -22,7 +22,7 @@
 
 ## 📌 學習目標
 
-- 分清 **LLM**（Large Language Model，能讀寫語言的模型）、**Provider API（Application Programming Interface，讓程式呼叫服務的介面）**、**Router**、**Coding agent** 與 **Local runtime**。
+- 分清五種角色。**LLM**（Large Language Model，大型語言模型）負責回答。**Provider API**（Application Programming Interface，供應商的服務介面）讓程式呼叫模型。**Router** 轉送請求，**Coding agent** 協助改程式，**Local runtime** 讓模型在本機執行。
 - 依你已有的帳號、provider 或本機環境選入口，不做總排名。
 - 在 demo repo 中完成一次「先讀取 → 看計畫 → 確認 → 小改動 → `git diff` → 復原」的循環。
 

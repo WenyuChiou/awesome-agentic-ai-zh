@@ -320,14 +320,24 @@ pages:
           anchor: 三个核心词
       model-lifecycle:
         zh-TW:
-          heading: "模型怎麼從資料走到 Agent？"
-          anchor: 模型怎麼從資料走到-agent
+          heading: "模型怎麼學會？"
+          anchor: 模型怎麼學會
         en:
-          heading: "How a Model Moves from Data to an Agent"
-          anchor: how-a-model-moves-from-data-to-an-agent
+          heading: "How does a model learn?"
+          anchor: how-does-a-model-learn
         zh-Hans:
-          heading: "模型如何从数据走到 Agent？"
-          anchor: 模型如何从数据走到-agent
+          heading: "模型怎样学会？"
+          anchor: 模型怎样学会
+      first-practice-paths:
+        zh-TW:
+          heading: "第一次練習怎麼開始？"
+          anchor: 第一次練習怎麼開始
+        en:
+          heading: "How do I start the first exercise?"
+          anchor: how-do-i-start-the-first-exercise
+        zh-Hans:
+          heading: "第一次练习怎样开始？"
+          anchor: 第一次练习怎样开始
       required-reading:
         zh-TW:
           heading: "📚 必修閱讀"
@@ -567,7 +577,7 @@ pages:
       en: 13722
       zh-Hans: 9023
     max_open_details: 0
-    required_details_count: 11
+    required_details_count: 12
     visible_section_order:
       - learning-goals
       - entry-conditions
@@ -1588,9 +1598,11 @@ pages:
       zh-Hans: stages/07-multi-agent-production.zh-Hans.md
     max_visible_chars:
       # License safety caveats add exactly 24 / 21 visible Chinese characters.
-      zh-TW: 14154
-      en: 25588
-      zh-Hans: 14275
+      # The Harness table's entry link to the Stage 5.5 checks (#332) adds
+      # exactly 82 / 115 / 90 visible characters (zh-TW / en / zh-Hans).
+      zh-TW: 14236
+      en: 25703
+      zh-Hans: 14365
     max_open_details: 0
     required_details_count: 7
     visible_section_order:
@@ -1629,12 +1641,12 @@ pages:
       resource_url_ratings: true
       literals:
         - "2026-09-13"
-        - "2026-10-02"
+        - "2026-12-03"
         - "Beta"
         - "Public Preview"
         - "GPT-6.1 Sol"
         - "GPT-5.6"
-        - "Gemini 3.8 Flash"
+        - "Gemini 4 Hydrogen"
         - "antigravity-preview-09-2026"
         - "max_concurrent_subagents"
         - "max_tool_calls"
@@ -1754,7 +1766,7 @@ pages:
         zh-Hans: {heading: "✅ Stage 7 之后的自我检查", anchor: -stage-7-之后的自我检查}
     visible_section_minimums:
       required-reading: {min_links: 6}
-      projects: {min_links: 23, min_ratings: 23}
+      projects: {min_links: 24, min_ratings: 24}
     core_terms:
       section_id: core-terms
       first_exercise_section_id: exercise-1
@@ -1836,7 +1848,7 @@ pages:
           zh-TW: {term: Idempotency, label: "Idempotency（冪等）"}
           en: {term: Idempotency, label: Idempotency}
           zh-Hans: {term: Idempotency, label: "Idempotency（幂等）"}
-    resource_group_rowspans: [5, 6, 7, 5]
+    resource_group_rowspans: [5, 7, 7, 5]
 
   - id: stage-07.5
     canonical: stages/07.5-advanced-agentic-concepts.md

@@ -12,7 +12,7 @@ This stage does one thing: let the model fill out a “tool work order,” then 
 
 By the end, you can:
 
-- Name the five steps: `schema → call → execute → result → answer`.
+- Explain the five steps. Define the rules, request the tool, run it, return its result, then answer (`schema → call → execute → result → answer`).
 - Define a tool, validate its arguments, and safely run the corresponding function.
 - Write an **Agent Loop** with a step limit and a stopping condition, without a framework.
 - Tell **Function Calling** and **Structured Output** apart instead of treating them as the same thing.
@@ -71,6 +71,21 @@ The model returns data in a fixed shape, such as JSON that conforms to a schema.
 | Live data or an action | Function Calling / Tool Use | Check weather, create a ticket |
 
 </div>
+
+**Optional: DeepSeek hosted tools (official documentation, checked 2026-12-01 UTC; not tested here).** DeepSeek runs web search, URL reading, and file input for `deepseek-flash` conversations. This is not a new model or **MCP** (Model Context Protocol, a standard for connecting apps to tools and data).
+
+**Privacy:** Practise with public URLs or synthetic files only. Do not upload private data.
+
+<details markdown="1">
+<summary>DeepSeek API choices, pricing, and official sources</summary>
+
+The hosted tools were announced on 2026-11-13. If your agent needs to decide when to search or fetch, use the standalone Search & Fetch APIs.
+
+Since 2026-11-18, model-triggered search and fetch have no separate call fee; only model token usage is billed. Standalone text search and fetch each cost US$0.75 per 1,000 successful requests. File parsing and **OCR** (optical character recognition, extracting text from images) cost US$0.225 per 1,000 pages.
+
+[Release note](https://api-docs.deepseek.com/updates/?release=releasing-the-full-suite-of-application-apis) · [Web tools](https://api-docs.deepseek.com/guides/web_tools/) · [Search & Fetch](https://api-docs.deepseek.com/guides/search/) · [Pricing](https://api-docs.deepseek.com/quick_start/pricing/)
+
+</details>
 
 ## ⚠️ Five Guardrails Before Writing Your First Agent
 
@@ -493,9 +508,9 @@ This chapter covers a single-session loop only. For carrying failed experiences 
 
 ## 🎯 Curated Projects
 
-Complete one five-star route first: official docs → Exercises 1–3 → one from-scratch implementation. The full table is a toolbox, not a list of 21 tasks.
+**Optional local comparison.** [LFM2.5 8B](https://ollama.com/library/lfm2.5/tags) downloads at about 5.2 GB as `lfm2.5:8b`. Memory needs vary. Reuse this chapter's successful call, bad argument, and denial cases. Check the [LFM 1.0 license](https://huggingface.co/LiquidAI/LFM2.5-8B-A1B) first. The standard exercises keep their existing model. <small>Checked 2026-12-03 UTC.</small>
 
-<small>Resources checked: 2026-08-27 UTC</small>
+Complete one five-star route first: official docs → Exercises 1–3 → one from-scratch implementation. The full table is a toolbox, not a list of 21 tasks.
 
 > Ratings indicate this Stage’s learning priority, not popularity: `⭐⭐⭐⭐⭐` = skipping it will block this chapter’s route; `⭐⭐⭐⭐` = recommended early; `⭐⭐⭐` = read if needed; `⭐⭐` = historical or niche context.
 
@@ -543,6 +558,8 @@ Complete one five-star route first: official docs → Exercises 1–3 → one fr
     <tr><td><a href="https://github.com/dottxt-ai/outlines">outlines</a></td><td>Read it to study constrained decoding locally.</td><td>Maintained; Apache-2.0</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
   </tbody>
 </table>
+
+<small>Resources checked: 2026-08-27 UTC</small>
 
 ## ✅ Self-Check Before Stage 4
 

@@ -69,8 +69,11 @@ def test_stage01_qwen4_max_does_not_replace_local_models(page: Path) -> None:
     assert "1M tokens" in cells[3]
     assert all(term in cells[4] for term in ("Virginia", "1.50", "4.50"))
     assert "https://www.alibabacloud.com/help/en/model-studio/qwen4-max" in cells[7]
-    outside_reference = text.split("<summary>Qwen</summary>", 1)
-    assert "2026-11-25 UTC" in outside_reference[1].split("<table", 1)[0]
+    outside_reference = re.split(r"<summary>[^\n]* Qwen</strong></summary>", text, maxsplit=1)
+    note = outside_reference[1].split("</table>", 1)[1].split("</details>", 1)[0]
+    for item in ("qwen4-max-preview", "2026-11-25", "2026-11-30 UTC",
+                 "https://help.aliyun.com/en/model-studio/newly-released-models"):
+        assert item in note
     assert "qwen4-max" not in outside_reference[0]
     assert "qwen4-max" not in outside_reference[1].split("</details>", 1)[1]
     assert 'model="qwen2.5:3b"' in text
@@ -89,13 +92,15 @@ def test_stage01_glm54_announcement_keeps_glm53_api_reference(
     page: Path, api_limit: str, weights_limit: str
 ) -> None:
     text = page.read_text(encoding="utf-8")
-    note = text.split("<summary>GLM</summary>", 1)[1].split("<table", 1)[0]
+    note = re.split(r"<summary>[^\n]* GLM</strong></summary>", text, maxsplit=1)[1].split("</table>", 1)[1].split("</details>", 1)[0]
     assert all(x in note for x in (
         "GLM-5.4", "2026-11-23", "Coding Plan", "ZCode", "Z.ai Chat",
         "https://z.ai/blog/glm-5.4", "GLM-5.3",
         "https://docs.z.ai/guides/llm/glm-5.4", "2026-11-25 UTC", api_limit, weights_limit,
     ))
     cells = family_cells(text, "GLM")
+    assert "glm-5.4[1m]" in note
+    assert "https://zcode.z.ai/en/docs/qa" in note
     assert cells[1].strip() == "GLM-5.3"
     assert "GLM-5.4" not in "".join(cells)
     assert "https://docs.z.ai/guides/llm/glm-5.3" in cells[7]
@@ -121,7 +126,8 @@ def test_stage01_uses_current_gpt_family(page: Path) -> None:
     assert "272K" in cells[6]
     assert "1.5" in cells[6]
     assert "https://developers.openai.com/api/docs/pricing" in cells[7]
-    assert "GPT-6.2 Sol" in text.split("<details", maxsplit=1)[0]
+    index = text.split('<a id="model-reference"', 1)[1].split('<h3 id="model-access-local">', 1)[0]
+    assert "GPT-6.2 Sol" in index
     assert "2026-10-26 UTC" in text
     assert "verified_on=2026-09-22" in text
 
@@ -214,7 +220,7 @@ def test_stage01_has_eighteen_sourced_families_and_distinguishes_muse_products(p
     assert "mimo-v2.6-pro" in rows["MiMo"][1]
     assert "US$0.435/$0.0036/$0.87" in rows["MiMo"][4]
     assert "https://mimo.mi.com/models/en-US/mimo-v2.6-pro" in rows["MiMo"][7]
-    assert "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live" in text
+    assert "https://aistudio.google.com/docs/models/gemini-4-live" in text
     assert all(len(cells) == 8 and all(cells) for cells in rows.values())
 
 
@@ -235,22 +241,22 @@ def test_stage01_gpt62_has_exact_id_and_responses_tool_boundary(page: Path) -> N
 
 
 @pytest.mark.parametrize("page", [item[0] for item in PAGES])
-def test_stage01_argon_is_available_with_scoped_context_and_pricing(page: Path) -> None:
+def test_stage01_argon_deprecation_is_separate_from_current_models(page: Path) -> None:
     text = page.read_text(encoding="utf-8")
     cells = family_cells(text, "Gemini")
-    assert "Gemini 3.8 Flash" in cells[1] and "Gemini 4 Argon" in cells[1]
-    assert "`gemini-4-argon`" in cells[1]
-    assert "Fairwind" not in " ".join(cells)
-    assert any(label in cells[2] for label in ("正式可用", "generally available"))
+    assert "Gemini 3.8 Flash" in cells[1] and "gemini-4-carbon" in cells[1]
+    assert "gemini-4-argon" not in cells[1]
+    assert "gemini-4-argon" in cells[2]
+    deprecation = next(line for line in text.splitlines() if "gemini-4-argon" in line)
+    assert "2026-12-15" in deprecation and "Gemini 4 Carbon" in deprecation
+    assert "https://aistudio.google.com/docs/changelog#12-01-2026" in deprecation
     assert "1,048,576" in cells[3] and "65,536" in cells[3]
-    assert "long decode" in cells[6] and "1M" in cells[6]
-    assert "2026-11-30" in cells[4] and "2026-12-01" in cells[4]
-    assert "$2/$0.10/$10" in cells[4] and "$4/$0.20/$20" in cells[4]
-    assert any(label in cells[6] for label in ("無免費層", "无免费层", "no free tier"))
-    assert "https://ai.google.dev/gemini-api/docs/models/gemini-4-argon" in cells[7]
-    visible_selector = text.split("<details", maxsplit=1)[0]
-    assert "Gemini 4 Hydrogen" in visible_selector
-    assert "Gemini 4 Argon" not in visible_selector
+    assert "2026-12-01" in cells[4] and "$4/$0.20/$20" in cells[4]
+    assert "https://aistudio.google.com/docs/models/gemini-4-live" in text
+    assert "https://aistudio.google.com/docs/models/gemini-4-live-translate" in text
+    index = text.split('<a id="model-reference"', 1)[1].split('<h3 id="model-access-local">', 1)[0]
+    assert "Gemini 4 Hydrogen" in index
+    assert "Gemini 4 Argon" not in index
 
 
 @pytest.mark.parametrize("page", [item[0] for item in PAGES])
@@ -272,10 +278,9 @@ def test_october_preview_and_product_boundaries(page: Path) -> None:
     ))
     assert any(label in mistral[2] for label in ("已棄用", "已弃用", "deprecated"))
     assert "$1.50/$7.50" not in mistral[4]
-    note = text.split("<summary>Mistral</summary>", 1)[1].split("<table", 1)[0]
+    note = re.split(r"<summary>[^\n]* Mistral</strong></summary>", text, maxsplit=1)[1].split("</table>", 1)[1].split("</details>", 1)[0]
     assert "2026-11-25 UTC" in note
-    for suffix in ("models/mistral-large-4", "models/mistral-medium-3-5",
-                   "models/mistral-small-4", "resources/release-notes"):
+    for suffix in ("models/mistral-large-4", "resources/release-notes"):
         assert f"https://docs.mistral.ai/{suffix}" in mistral[7].split()
     assert "2026-10-29" in mistral[2]
     assert "US$0.70/$0.07/$2.10" in mistral[4]
@@ -292,6 +297,20 @@ def test_october_preview_and_product_boundaries(page: Path) -> None:
     decisions = re.search(r"<!-- decision-electives:start -->(.*?)<!-- decision-electives:end -->", text, re.S)
     assert decisions is not None and "gpt-6-luna" in decisions[1]
     assert "public beta" not in decisions[1].lower()
+
+
+@pytest.mark.parametrize("page", [item[0] for item in PAGES])
+def test_mistral_sources_use_versioned_model_pages(page: Path) -> None:
+    text = page.read_text(encoding="utf-8")
+    sources = family_cells(text, "Mistral")[7].split()
+    fact_pack = (ROOT / "scripts" / "freshness-models.yml").read_text(encoding="utf-8")
+    for key, slug in (
+        ("mistral_medium35", "mistral-medium-3-5-26-04"),
+        ("mistral_small4", "mistral-small-4-0-26-03"),
+    ):
+        url = f"https://docs.mistral.ai/models/{slug}"
+        assert url in sources
+        assert f"{key}: '{url}'" in fact_pack
 
 
 def test_october_model_rows_keep_identical_urls_and_numbers_across_locales() -> None:
@@ -342,14 +361,46 @@ def test_model_reference_uses_closed_family_disclosures_and_two_columns(page: Pa
     text = page.read_text(encoding="utf-8")
     blocks = re.findall(
         r'<details class="model-family" markdown="1">\s*<summary>(.*?)</summary>\s*'
-        r'(?:<p class="model-release-note">[^\n]*</p>\s*)?'
-        r'(<table data-model-family=".*?</table>)\s*</details>', text, re.S,
+        r'<a id="model-family-[a-z]+" name="user-content-model-family-[a-z]+"></a>\s*'
+        r'(<table data-model-family=".*?</table>)(?:(?!<details).)*?</details>', text, re.S,
     )
     assert len(blocks) == 18
     assert len(re.findall(r'<details\b[^>]*class="model-family"[^>]*>', text)) == 18
-    for family, markup in blocks:
+    for summary, markup in blocks:
+        title = ElementTree.fromstring(f"<summary>{summary}</summary>")
+        family = "".join(title.itertext()).strip()
         table = ElementTree.fromstring(markup)
         assert table.attrib["data-model-family"] == family
+        expected_asset = {
+            "Claude": "claude.svg",
+            "Gemini": "gemini.svg",
+            "Gemma": "gemma.svg",
+            "Kimi": "kimi.svg",
+            "Hunyuan": "hunyuan.svg",
+            "MiniMax": "minimax.svg",
+            "Qwen": "qwen.svg",
+            "GLM": "glm.svg",
+            "Yi": "yi.svg",
+            "Llama": "llama.svg",
+            "Mistral": "mistral.svg",
+            "Phi": "phi.svg",
+            "Jev (TypeSafe AI)": "jev.svg",
+            "Jev（TypeSafe AI）": "jev.svg",
+            "MiMo": "mimo.svg",
+            "GPT": "openai.svg",
+            "DeepSeek": "deepseek.svg",
+            "Muse": "muse.webp",
+            "Grok": "grok.png",
+        }[family]
+        icons = title.findall(".//img")
+        assert [icon.get("src") for icon in icons] == [f"../resources/ui/brands/{expected_asset}"]
+        icon = icons[0]
+        assert [icon.get(key) for key in ("width", "height", "alt")] == ["18", "18", ""]
+        assert "align" not in icon.attrib
+        assert title.find("strong") is not None
+        for source in title.findall(".//source"):
+            assert (ROOT / "stages" / source.attrib["srcset"]).is_file()
+        assert all((ROOT / "stages" / icon.attrib["src"]).is_file() for icon in icons)
         assert len(table.findall("./thead/tr/th")) == 2
         groups = table.findall("tbody")
         assert [group.attrib["data-field"] for group in groups] == list(FIELDS)
@@ -420,17 +471,13 @@ def test_hydrogen_freshness_does_not_revalidate_older_gemini_rows() -> None:
 
 
 @pytest.mark.parametrize("page", [item[0] for item in PAGES])
-def test_hydrogen_check_note_keeps_family_disclosure_structure(page: Path) -> None:
+def test_gemini_reference_keeps_review_dates_below_its_table(page: Path) -> None:
     text = page.read_text(encoding="utf-8")
-    note = re.search(r"<small>Hydrogen.*?</small>", text)
-    assert note is not None
-    assert "2026-11-15 UTC" in note.group()
-    after_note = text[note.end():]
-    assert re.match(
-        r'\s*<details class="model-family" markdown="1">\s*'
-        r'<summary>Gemini</summary>\s*<table data-model-family="Gemini"',
-        after_note,
-    )
+    assert "<small>Hydrogen" not in text
+    section = text.split('<a id="model-family-gemini" name="user-content-model-family-gemini"></a>', 1)[1].split("</details>", 1)[0]
+    table, notes = section.split("</table>", 1)
+    assert "<small>" not in table
+    assert re.search(r"<small>[^\n]*2026-12-03 UTC</small>", notes)
 
 
 def assert_hydrogen_context(text: str) -> None:
@@ -470,3 +517,121 @@ def test_hydrogen_context_rejects_wrong_numbers_despite_other_models(
     assert "1,048,576" in cells[3] and "65,536" in cells[3]
     with pytest.raises(AssertionError):
         assert_hydrogen_context(changed)
+
+
+@pytest.mark.parametrize("page", [item[0] for item in PAGES])
+def test_stage01_open_weights_and_hosted_kimi_are_not_starter_defaults(page: Path) -> None:
+    text = page.read_text(encoding="utf-8")
+    kimi = re.split(r"<summary>[^\n]* Kimi</strong></summary>", text, maxsplit=1)[1].split("</details>", 1)[0]
+    cells = family_cells(text, "Kimi")
+    assert "kimi-k3.1-pro-prime" in kimi
+    assert "kimi-k3.1-pro-prime" not in cells[1]
+    assert "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/tree/main" in kimi
+    assert "2026-11-04" not in cells[2]
+    local = re.search(
+        r"^### (?:Exercise|練習|练习) 6[:：][ \t]*Local LLM[^\n]*\n"
+        r"(?P<body>.*?)(?=^#{2,3} |\Z)",
+        text,
+        flags=re.M | re.S,
+    )
+    assert local is not None
+    body = local.group("body")
+    visible = body.split("<details", 1)[0]
+    note = next(
+        line for line in visible.splitlines()
+        if "https://thinkingmachines.ai/model-card/inkling-2-mini/" in line
+    )
+    assert "Apache 2.0" in note and "2026-12-01 UTC" in note
+    path_a = re.search(
+        r"^\*\*Path A[^\n]*\n(?P<body>.*?)(?=^\*\*Path B|</details>|\Z)",
+        body,
+        flags=re.M | re.S,
+    )
+    assert path_a is not None
+    assert "ollama pull qwen2.5:3b" in path_a.group("body")
+
+
+
+@pytest.mark.parametrize("page", [item[0] for item in PAGES])
+def test_model_access_overview_and_family_groups(page: Path) -> None:
+    text = page.read_text(encoding="utf-8")
+    groups = re.split(r'<h3 id="model-access-([a-z]+)">.*?</h3>', text)
+    assert groups[1::2] == ["local", "cloud", "both", "archive"]
+    expected = [
+        {"Gemma", "Llama", "Phi"},
+        {"Claude", "GPT", "Gemini", "Grok", "Jev"},
+        {"Qwen", "DeepSeek", "Kimi", "MiniMax", "Muse", "Mistral", "Hunyuan", "GLM", "MiMo"},
+        {"Yi"},
+    ]
+    for body, families in zip(groups[2::2], expected, strict=True):
+        actual = re.findall(r'<table data-model-family="([^"]+)"', body)
+        assert set(name.split("（")[0].split(" (")[0] for name in actual) == families
+
+    assert "https://huggingface.co/Qwen/Qwen3-4B" in groups[6]
+
+
+
+@pytest.mark.parametrize("page", [item[0] for item in PAGES])
+def test_model_index_links_point_inside_family_disclosures(page: Path) -> None:
+    text = page.read_text(encoding="utf-8")
+    start = text.index('<a id="model-reference"')
+    index = text[start:text.index('<h3 id="model-access-local">', start)]
+    local, cloud = re.findall(r'<div class="reader-model-picker"[^>]*>(.*?)</div>', index, re.S)
+    pattern = r'href="#user-content-model-family-([a-z]+)"'
+    local_families = re.findall(pattern, local)
+    cloud_families = re.findall(pattern, cloud)
+    assert local_families == ["gemma", "llama", "phi", "qwen", "deepseek"]
+    assert cloud_families == [
+        "claude", "claude", "gpt", "gpt", "gemini", "gemini", "gemini", "kimi", "qwen", "deepseek",
+    ]
+    assert "Qwen3-4B" in local and "Qwen4-Max" in cloud
+    assert "DeepSeek V4.1 Flash 1017" in local and "DeepSeek V4.1 Flash" in cloud
+    assert "1017" not in cloud and "GPT-6.2 Astra" not in local
+    destinations = [f"model-family-{family}" for family in local_families + cloud_families]
+    for target in set(destinations):
+        anchor = f'<a id="{target}" name="user-content-{target}"></a>'
+        assert text.count(anchor) == 1
+        before, after = text.split(anchor)
+        assert before.rsplit("<details", 1)[1].startswith(' class="model-family"')
+        assert after.lstrip().startswith("<table")
+
+
+@pytest.mark.parametrize("page", [item[0] for item in PAGES])
+def test_beginner_entry_links_to_only_the_two_practice_paths(page: Path) -> None:
+    text = page.read_text(encoding="utf-8")
+    visible_intro = text.split("<details", 1)[0]
+    assert re.findall(r"\]\(#user-content-(practice-1-[a-z]+)\)", visible_intro) == [
+        "practice-1-local", "practice-1-cloud",
+    ]
+    assert visible_intro.count("](#user-content-model-reference)") == 1
+    assert "reader-model-picker" not in visible_intro
+    for route, disclosure in (
+        ("local", '<details markdown="1" open>'),
+        ("cloud", '<details markdown="1">'),
+    ):
+        ident = f"practice-1-{route}"
+        marker = f'<a id="{ident}" name="user-content-{ident}"></a>'
+        before = text.split(marker, 1)[0]
+        assert text.count(marker) == 1
+        assert "<details" + before.rsplit("<details", 1)[1].splitlines()[0] == disclosure
+        assert before.rstrip().endswith("</summary>")
+
+
+@pytest.mark.parametrize("page", [item[0] for item in PAGES])
+def test_previous_stage1_heading_links_still_have_targets(page: Path) -> None:
+    text = page.read_text(encoding="utf-8")
+    prefix = text.split("<details", 1)[0]
+    start = text.index('<a id="model-reference"')
+    disclosure = text.rindex('<details markdown="1">', 0, start)
+    gateway = text[text.rindex("</details>", 0, disclosure):disclosure]
+    assert re.search(r"^### ", gateway, re.M)
+    expected = {
+        "01-llm-basics.md": ("模型怎麼從資料走到-agent", "場景式模型選擇器", "模型在哪裡跑"),
+        "01-llm-basics.en.md": ("how-a-model-moves-from-data-to-an-agent", "scene-based-model-picker", "where-does-the-model-run"),
+        "01-llm-basics.zh-Hans.md": ("模型如何从数据走到-agent", "场景式模型选择器", "模型在哪里运行"),
+    }[page.name]
+    lifecycle, picker, location = expected
+    assert f'<a id="{lifecycle}" name="user-content-{lifecycle}"></a>' in prefix
+    for anchor in (picker, location):
+        marker = f'<a id="{anchor}" name="user-content-{anchor}"></a>'
+        assert marker in gateway and text.count(marker) == 1

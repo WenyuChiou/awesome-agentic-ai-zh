@@ -23,7 +23,7 @@ After this stage, you can:
 
 ## 🚪 Entry requirements
 
-If you followed the main path, you can first revisit the [previous stage: Stage 7.5 Advanced Agentic Concepts](./07.5-advanced-agentic-concepts.en.md). You only need the Stage 03 loop: model proposes a tool call → code executes it → result returns to the model. Track A may stop after Exercise 1; Track B can continue to Exercise 2.
+Track A gets here from [A3](../tracks/cli/A3-cli-production.en.md). Track B gets here from [Stage 7](07-multi-agent-production.en.md). [Stage 7.5](./07.5-advanced-agentic-concepts.en.md) is optional. To try the exercise, all you need is the [Stage 3](03-tool-use-and-hello-agent.en.md) loop: the model requests a tool, your code runs it, and the result goes back to the model. Track A can stop after Exercise 1. Track B can continue to Exercise 2.
 
 ## 📚 Required reading
 
@@ -263,7 +263,7 @@ For chapter-length implementation, follow the canonical quickstarts below instea
 
 ### Exercise 1 (Track A): open only one safe demo page
 
-Copy this directly into your browser or computer agent:
+Copy the text below into the agent that controls your browser or computer. After it runs, check that it opened only the specified demo page.
 
 ~~~text
 Open only this page: <https://example.com>
@@ -344,7 +344,7 @@ On a test site, connect observe → propose actions → policy check → approve
 
 [Brave's research](https://brave.com/blog/indirect-prompt-injection/) shows that malicious instructions can hide in content an agent reads. This is not a bug class limited to one browser; any agent that reads untrusted content and can act needs defenses.
 
-[Perplexity's BrowseSafe response](https://research.perplexity.ai/articles/browsesafe) explains its defense direction, but a provider classifier does not replace isolation, allowlists, approvals, and verification.
+[Perplexity's BrowseSafe response](https://www.perplexity.ai/hub/blog/browsesafe) explains its defense direction, but a provider classifier does not replace isolation, allowlists, approvals, and verification.
 
 The Amazon case should not be reduced to “one browser was banned from Amazon.” The [Ninth Circuit opinion dated 2026-08-04](https://cdn.ca9.uscourts.gov/datastore/opinions/2026/08/04/26-1444.pdf) discusses a district-court preliminary injunction concerning password-protected Amazon sections. The [district court order](https://cases.justia.com/federal/district-courts/california/candce/3%3A2025cv09514/459191/81/0.pdf) gives the fuller scope. This is litigation context, not legal advice or a universal product-availability rule.
 
@@ -366,8 +366,6 @@ Choose only one to start:
 <a id="-21-complete-learning-resources-and-limits"></a>
 
 ## 📚 22 complete learning resources and limits
-
-<small>Content checks: the original 21 entries inherit the 2026-08-28 UTC check date; Cortex's current README claims about typed MCP tools and the gRPC schema limitation were checked on 2026-10-13 UTC. The GitHub repository metadata snapshot was checked separately on 2026-10-13 UTC. UI-TARS-desktop's archive status was checked on 2026-11-25 UTC. Stars are this project's teaching ratings, not GitHub stars.</small>
 
 <table align="center">
 <thead>
@@ -403,9 +401,11 @@ Choose only one to start:
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Safety research and response</th><td><a href="https://brave.com/blog/indirect-prompt-injection/">Brave: indirect prompt injection</a></td><td>Build a browser-agent threat model.</td><td>A research demo is not proof of every product's current state.</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://research.perplexity.ai/articles/browsesafe">Perplexity BrowseSafe</a></td><td>Compare a provider response and defense direction.</td><td>Read provider claims alongside independent testing.</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
+<tr><td><a href="https://www.perplexity.ai/hub/blog/browsesafe">Perplexity BrowseSafe</a></td><td>Compare a provider response and defense direction.</td><td>Read provider claims alongside independent testing.</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
 </tbody>
 </table>
+
+<small>Content checks: the original 21 entries inherit the 2026-08-28 UTC check date; Cortex's current README claims about typed MCP tools and the gRPC schema limitation were checked on 2026-10-13 UTC. The GitHub repository metadata snapshot was checked separately on 2026-10-13 UTC. UI-TARS-desktop's archive status was checked on 2026-11-25 UTC. Stars are this project's teaching ratings, not GitHub stars.</small>
 
 Read OmniParser weights by version: <code>icon_detect_v3</code> uses the MIT-licensed YOLOv9 implementation; earlier Ultralytics detectors retain AGPL; caption models use MIT. None of these is synonymous with the repository's CC-BY-4.0 license.
 

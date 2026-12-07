@@ -1216,7 +1216,7 @@ npx -y jacobian mcp
 
 ---
 
-### [heymrun/heym](https://github.com/heymrun/heym) ⭐⭐
+### [Heym](https://github.com/heymrun/heym) ⭐⭐
 
 <div align="center" markdown="1">
 
@@ -1253,20 +1253,31 @@ app=$(docker run -d --rm --network "$net" -p 127.0.0.1:4017:4017 \
   -e ENCRYPTION_KEY="$(python3 -c 'import secrets; print(secrets.token_hex(32))')" \
   ghcr.io/heymrun/heym:0.0.165) ||
 echo "Stopped before Heym started: a step failed, or Postgres was not ready within 60 s. Run the cleanup below."
-# Open http://localhost:4017, sign up, and build an Echo text workflow: Input → Output, Message Template $start.body.text
-# MCP / A2A tab: create a named server, copy its MCP Endpoint and API Key, assign only Echo text, keep Heym Capabilities off
+```
+
+Open `http://localhost:4017` in your browser and create a local test account. Create **Echo text**, connect **Input** to **Output**, and enter `$start.body.text` as the **Message Template**. In the **MCP / A2A** tab, create a named server and assign only Echo text. Keep **Heym Capabilities** off.
+
+Copy the server’s **MCP Endpoint** and **API Key**. Replace the two placeholders below, then run the request.
+
+```bash
 curl -s "<MCP Endpoint>" -H "X-MCP-Key: <API Key>" -H "Content-Type: application/json" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+```
+
+**Expected result**: the named server's `tools/list` returns only `echo_text`.
+
+**Clean up the demo.** Use the terminal where you started Heym so the cleanup can find the containers and network created by this run.
+
+```bash
 # Cleanup: remove only this run's containers and network; --rm and -v also delete their anonymous volumes
 vols=($(docker container inspect -f '{{range .Mounts}}{{if eq .Type "volume"}}{{.Name}} {{end}}{{end}}' $app $db 2>/dev/null))
 [ -n "$app$db" ] && docker rm -f -v $app $db; [ -n "$net" ] && docker network rm "$net"
 # Check: once this run's containers, network and volumes are gone, this line prints nothing
 for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 && echo "still there: $id"; done
 ```
-**Expected result**: the named server's `tools/list` returns only `echo_text`.
-**Documentation and terms**: [MCP setup](https://github.com/heymrun/heym/blob/v0.0.165/frontend/src/docs/content/tabs/mcp-tab.md); [Commons Clause](https://github.com/heymrun/heym/blob/main/COMMONS-CLAUSE.md).
+**Documentation and terms**: [MCP setup](https://github.com/heymrun/heym/blob/v0.0.165/frontend/src/docs/content/tabs/mcp-tab.md); [License terms](https://github.com/heymrun/heym/blob/main/LICENSE).
 
-<small>Heym v0.0.165 tested locally: 2026-11-25 UTC</small>
+<small>Contributor tested v0.0.165 · 2026-11-25 UTC. License and documentation checked · 2026-12-07 UTC.</small>
 
 </details>
 <a id="13-research-workflow-skills-academic--paper--literature"></a>

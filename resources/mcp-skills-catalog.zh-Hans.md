@@ -1217,7 +1217,7 @@ npx -y jacobian mcp
 
 ---
 
-### [heymrun/heym](https://github.com/heymrun/heym) ⭐⭐
+### [Heym](https://github.com/heymrun/heym) ⭐⭐
 
 <div align="center" markdown="1">
 
@@ -1254,20 +1254,31 @@ app=$(docker run -d --rm --network "$net" -p 127.0.0.1:4017:4017 \
   -e ENCRYPTION_KEY="$(python3 -c 'import secrets; print(secrets.token_hex(32))')" \
   ghcr.io/heymrun/heym:0.0.165) ||
 echo "已停止，Heym 没有启动：某一步失败，或 Postgres 60 秒内未就绪。请执行下方清理。"
-# 打开 http://localhost:4017 注册，创建 Echo text 工作流：Input → Output，Message Template 填 $start.body.text
-# MCP / A2A 标签页：创建命名服务器，复制 MCP Endpoint 与 API Key，只分配 Echo text，Heym Capabilities 保持关闭
+```
+
+在浏览器打开 `http://localhost:4017`，创建本机测试账号。新建 **Echo text**，把 **Input** 接到 **Output**，并在 **Message Template** 填入 `$start.body.text`。到 **MCP / A2A** 标签页新建命名服务器，只分配 Echo text，保持 **Heym Capabilities** 关闭。
+
+复制这台服务器的 **MCP Endpoint** 和 **API Key**，替换以下两个占位值，再运行查询。
+
+```bash
 curl -s "<MCP Endpoint>" -H "X-MCP-Key: <API Key>" -H "Content-Type: application/json" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+```
+
+**预期结果**：命名服务器的 `tools/list` 只返回 `echo_text`。
+
+**清理练习环境**：用刚才启动 Heym 的同一个终端运行，这样才能找到本次创建的容器和网络。
+
+```bash
 # 清理：只删除这次的容器与网络；--rm 与 -v 会一并删除容器的匿名 volume
 vols=($(docker container inspect -f '{{range .Mounts}}{{if eq .Type "volume"}}{{.Name}} {{end}}{{end}}' $app $db 2>/dev/null))
 [ -n "$app$db" ] && docker rm -f -v $app $db; [ -n "$net" ] && docker network rm "$net"
 # 检查：这次的容器、网络与 volume 都删除后，这行不会输出任何内容
 for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 && echo "still there: $id"; done
 ```
-**预期结果**：命名服务器的 `tools/list` 只返回 `echo_text`。
-**文档与条款**：[MCP 设置](https://github.com/heymrun/heym/blob/v0.0.165/frontend/src/docs/content/tabs/mcp-tab.md)；[Commons Clause](https://github.com/heymrun/heym/blob/main/COMMONS-CLAUSE.md)。
+**文档与条款**：[MCP 设置](https://github.com/heymrun/heym/blob/v0.0.165/frontend/src/docs/content/tabs/mcp-tab.md)；[许可条款](https://github.com/heymrun/heym/blob/main/LICENSE)。
 
-<small>Heym v0.0.165 本机实测：2026-11-25 UTC</small>
+<small>投稿者实测 v0.0.165 · 2026-11-25 UTC。许可与文档核查 · 2026-12-07 UTC。</small>
 
 </details>
 ## 13. 研究工作流 Skills（学术 / paper / 文献）

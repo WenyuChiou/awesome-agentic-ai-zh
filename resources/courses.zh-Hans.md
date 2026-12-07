@@ -45,11 +45,21 @@
 
 </div>
 
+### Hugging Face 免费单元
+
+教材免费阅读。实操可能要账号、密钥或云端费用。
+
+- **工具怎么用**　[工具是什么](https://huggingface.co/learn/agents-course/unit1/tools)
+- **让助手按规则做事**　[Skills](https://huggingface.co/learn/context-course/en/unit1/introduction) · [MCP](https://huggingface.co/learn/context-course/en/unit2/introduction) · [Hooks](https://huggingface.co/learn/context-course/en/unit5/introduction)
+- **检查答案和过程**　[Agentic RAG](https://huggingface.co/learn/agents-course/en/unit3/agentic-rag/agentic-rag) · [Observability & Evaluation](https://huggingface.co/learn/agents-course/en/bonus-unit2/introduction)
+
 ## 🎯 精选课程与学习路线
 
 星等是本项目的**编辑推荐度**，不是证书排名：⭐⭐⭐⭐⭐ 适合当主线；⭐⭐⭐⭐ 很值得学习，但更偏向特定工具或目的；⭐⭐⭐ 适合已经确定使用该供应商的人。
 
 <small>新增课程核查：2026-10-15 UTC；范围只包括 Hugging Face Context Course 和 LangChain Project: Deep Agents。</small>
+
+<small>Hugging Face · 2026-12-03 UTC</small>
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="课程与学习资源">
 <table align="center">
@@ -62,7 +72,7 @@
   <tbody>
     <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle" width="80">构建与上线</th><td><div data-field="entry"><strong><a href="https://www.deeplearning.ai/courses/agentic-ai">DeepLearning.AI — Agentic AI</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>语言与费用：</strong> 英文；视频可免费旁听</div><div data-field="outcome"><strong>学习或实践：</strong> 从零实践 reflection、tool use、planning、Multi-Agent、错误分析和 component Eval。</div></td><td><div data-field="limits"><strong>证书／限制：</strong> 测验、graded assignments 和证书需要 Pro；免费旁听不包含证书。</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://academy.claude.com/">Claude Academy</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>语言与费用：</strong> 英文；免费</div><div data-field="outcome"><strong>学习或实践：</strong> 按需要学习 Claude API、Claude Code、MCP、Agent Skills 和 Subagents。</div></td><td><div data-field="limits"><strong>证书／限制：</strong> 通过课程 quiz 可以取得免费完成徽章；这是 Claude 产品路线，不取代通用 Agent 基础。</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://huggingface.co/learn/context-course/unit0/introduction">Hugging Face — Context Course</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>语言与费用：</strong> 英文；课程材料免费，外部 API 或 Agent 订阅可能收费</div><div data-field="outcome"><strong>学习或实践：</strong> 把可复用的指引做成 <strong>Skill（规则包）</strong>，并用 <strong>MCP（工具连接协议）</strong>连接工具。再把 <strong>Plugin（工具包）</strong>和 <strong>Subagent（分工 Agent）</strong>加入流程。用 <strong>Hook（事件触发动作）</strong>守住流程，再看 <strong>Nano Harness（迷你执行架构）</strong>如何运行。</div></td><td><div data-field="limits"><strong>证书／限制：</strong> 官方页面列出两级证书，但高级证书需要尚待直播公布的 capstone；不要视为现在已经可以完成。</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://huggingface.co/learn/context-course/unit0/introduction">Hugging Face — Context Course</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>语言与费用：</strong> 英文；课程材料免费，外部 API 或 Agent 订阅可能收费</div><div data-field="outcome"><strong>学习或实践：</strong> 复用 <strong>Skill（操作指引）</strong>，用 <strong>MCP（工具连接协议）</strong>接工具。另有 <strong>Plugin（把多项工具装在一起的套件）</strong>、<strong>Subagent</strong>、<strong>Hook（事件触发动作）</strong>和 <strong>Nano Harness（迷你执行架构）</strong>。</div></td><td><div data-field="limits"><strong>证书／限制：</strong> 官方页面列出两级证书，但高级证书需要尚待直播公布的 capstone；不要视为现在已经可以完成。</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://academy.langchain.com/courses/intro-to-langgraph">LangChain Academy — Introduction to LangGraph</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>语言与费用：</strong> 英文；免费</div><div data-field="outcome"><strong>学习或实践：</strong> 把步骤连成图（graph），保存任务数据（state），使用记忆（memory）；加入<strong>让人检查或决定（Human-in-the-Loop，HITL）</strong>与<strong>可复用的小流程（subgraph）</strong>，再练习部署（deployment）与长期记忆（long-term memory）。</div></td><td><div data-field="limits"><strong>证书／限制：</strong> 偏向 LangGraph／LangSmith；当前公开课程页面没有清楚列出证书门槛。</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://academy.langchain.com/courses/deep-agents-with-langgraph">LangChain Project: Deep Agents</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>语言与费用：</strong> 英文；课程免费，模型／API 用量可能收费；30 课，约 2 小时视频</div><div data-field="outcome"><strong>学习或实践：</strong> 用 <strong>Todo list（工作清单）</strong>拆解规划，再加入文件和 Subagents，组成完整 Agent。</div></td><td><div data-field="limits"><strong>证书／限制：</strong> 适合已经掌握 Agent 基础的人；偏向 LangGraph／Deep Agents，公开页面未列出证书门槛。</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://www.kaggle.com/learn-guide/5-day-agents">Google × Kaggle — 5-Day AI Agents Intensive</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>语言与费用：</strong> 英文；免费自学</div><div data-field="outcome"><strong>学习或实践：</strong> 通过模型、工具、orchestration、memory 和 Eval 理解 Agent，然后完成 capstone。</div></td><td><div data-field="limits"><strong>证书／限制：</strong> 原本是限时 intensive，现在作为自学 guide 使用；不要把 cohort 活动资格当成永久证书。</div></td></tr>

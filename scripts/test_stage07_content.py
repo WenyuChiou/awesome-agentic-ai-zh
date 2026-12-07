@@ -261,6 +261,7 @@ RESOURCE_URL_RATINGS = (
     ("https://github.com/langchain-ai/langgraph", "⭐⭐⭐⭐⭐"),
     ("https://platform.claude.com/docs/en/test-and-evaluate/develop-tests", "⭐⭐⭐⭐⭐"),
     ("https://github.com/promptfoo/promptfoo", "⭐⭐⭐⭐⭐"),
+    ("https://pypi.org/project/autoevals/", "⭐⭐⭐"),
     ("https://github.com/open-telemetry/semantic-conventions-genai", "⭐⭐⭐⭐"),
     ("https://github.com/langfuse/langfuse", "⭐⭐⭐⭐⭐"),
     ("https://github.com/Arize-ai/phoenix", "⭐⭐⭐⭐"),
@@ -501,7 +502,7 @@ def test_three_locales_have_the_same_external_urls_and_current_fact_sources() ->
 
 
 @pytest.mark.parametrize("page", PAGES.values())
-def test_resource_table_has_accessible_merged_groups_and_23_ratings(page: Path) -> None:
+def test_resource_table_has_accessible_merged_groups_and_24_ratings(page: Path) -> None:
     text = page.read_text(encoding="utf-8")
     tables = re.findall(r"<table align=\"center\">.*?</table>", text, flags=re.DOTALL)
     rated_tables = [table for table in tables if re.search(r"⭐{3,5}", table)]
@@ -509,7 +510,7 @@ def test_resource_table_has_accessible_merged_groups_and_23_ratings(page: Path) 
     table = rated_tables[0]
     assert len(re.findall(r'<th scope="col">', table)) == 5
     groups = re.findall(r"<tbody>(.*?)</tbody>", table, flags=re.DOTALL)
-    expected = [5, 6, 7, 5]
+    expected = [5, 7, 7, 5]
     assert len(groups) == len(expected)
     for group, rows in zip(groups, expected):
         assert len(re.findall(r"<tr>", group)) == rows
@@ -600,7 +601,7 @@ def test_english_page_has_no_untranslated_cjk() -> None:
 OPTIONAL_READING_CLAUSES = {
     "zh-TW": {
         "openai": (
-            "是 Beta。支援 GPT-6.1 Sol 與所有 GPT-5.6 模型。",
+            "仍是 Beta。支援 GPT-6.2 Astra／Sol、GPT-6.1 Sol 與所有 GPT-5.6 模型。",
             "有各自 context，但共用請求的模型與工具。這不等於 SDK 的 manager／handoff。",
             "`max_concurrent_subagents` 預設為 3，計算整棵樹的活躍 subagent，不含 root。",
             "並行設定、總數與樹深沒有固定上限；分工可能增加 token。",
@@ -610,7 +611,7 @@ OPTIONAL_READING_CLAUSES = {
         ),
         "google": (
             "Antigravity 是 Public Preview。",
-            "`antigravity-preview-09-2026` 預設用 Gemini 3.8 Flash。",
+            "`antigravity-preview-09-2026` 預設用 Gemini 4 Hydrogen。",
             "跨 interaction 保留的檔案。也有程式執行、自訂 function 與 remote MCP。",
             "網路預設不限對外連線；先設 allowlist 與最小工具權限。",
             "搜尋與 URL 擷取不代表 GUI 瀏覽器控制；目前 `computer_use` 不支援。",
@@ -620,7 +621,7 @@ OPTIONAL_READING_CLAUSES = {
     },
     "en": {
         "openai": (
-            "is in Beta for GPT-6.1 Sol and all GPT-5.6 models.",
+            "is in Beta for GPT-6.2 Astra and Sol, GPT-6.1 Sol, and all GPT-5.6 models.",
             "subagents with separate contexts. They share the request's model and tools; this is not SDK manager / handoff orchestration.",
             "`max_concurrent_subagents` defaults to 3 active subagents across the tree and excludes the root.",
             "Concurrency settings, total agents, and tree depth have no fixed cap; delegation can add tokens.",
@@ -630,7 +631,7 @@ OPTIONAL_READING_CLAUSES = {
         ),
         "google": (
             "offers Antigravity in Public Preview.",
-            "`antigravity-preview-09-2026` defaults to Gemini 3.8 Flash.",
+            "`antigravity-preview-09-2026` defaults to Gemini 4 Hydrogen.",
             "files preserved across interactions, code execution, custom functions, and remote MCP.",
             "Outbound network access is unrestricted by default; set an allowlist and minimal tool permissions.",
             "Search and URL fetching do not imply GUI browser control; `computer_use` is unsupported.",
@@ -640,7 +641,7 @@ OPTIONAL_READING_CLAUSES = {
     },
     "zh-Hans": {
         "openai": (
-            "是 Beta。支持 GPT-6.1 Sol 与所有 GPT-5.6 模型。",
+            "仍是 Beta。支持 GPT-6.2 Astra／Sol、GPT-6.1 Sol 与所有 GPT-5.6 模型。",
             "有各自 context，但共用请求的模型与工具。这不等于 SDK 的 manager／handoff。",
             "`max_concurrent_subagents` 默认为 3，计算整棵树的活跃 subagent，不含 root。",
             "并行设置、总数与树深没有固定上限；分工可能增加 token。",
@@ -650,7 +651,7 @@ OPTIONAL_READING_CLAUSES = {
         ),
         "google": (
             "Antigravity 是 Public Preview。",
-            "`antigravity-preview-09-2026` 默认用 Gemini 3.8 Flash。",
+            "`antigravity-preview-09-2026` 默认用 Gemini 4 Hydrogen。",
             "跨 interaction 保留的文件。也有程序运行、自定义 function 与 remote MCP。",
             "网络默认不限对外连接；先设 allowlist 与最小工具权限。",
             "搜索与 URL 获取不代表 GUI 浏览器控制；目前 `computer_use` 不支持。",
@@ -688,11 +689,11 @@ def test_optional_managed_readings_are_dated_and_keep_security_boundaries(
 ) -> None:
     text = page.read_text(encoding="utf-8")
     visible = _without_closed_details(text)
-    assert "2026-10-02 UTC" in visible
+    assert "2026-12-03 UTC" in visible
     assert "verified_on=2026-09-13" in text
     assert "https://developers.openai.com/api/docs/guides/responses-multi-agent" in visible
     assert "https://ai.google.dev/gemini-api/docs/antigravity-agent" in visible
-    assert "https://ai.google.dev/gemini-api/docs/agents" in text
+    assert "https://aistudio.google.com/docs/antigravity-agent#model-selection" in text
     _assert_optional_reading_boundaries(text, locale)
     # The provider's orchestration is a reading option, not a new runnable path.
     assert "client.beta.responses" not in text
@@ -729,8 +730,8 @@ def test_optional_resource_reviews_do_not_relabel_the_full_fact_pack() -> None:
     )["stage07_fact_pack"]
     assert pack["verified_on"] == "2026-09-13"
     assert pack["resource_updates"] == {
-        "openai_responses_multi_agent": "2026-10-02",
-        "google_managed_agents": "2026-10-02",
+        "openai_responses_multi_agent": "2026-12-03",
+        "google_managed_agents": "2026-12-03",
     }
     assert pack["official_sources"]["openai_responses_multi_agent"] == (
         "https://developers.openai.com/api/docs/guides/responses-multi-agent"
@@ -739,7 +740,7 @@ def test_optional_resource_reviews_do_not_relabel_the_full_fact_pack() -> None:
         "https://ai.google.dev/gemini-api/docs/agents"
     )
     assert pack["official_sources"]["google_antigravity_agent"] == (
-        "https://ai.google.dev/gemini-api/docs/antigravity-agent"
+        "https://aistudio.google.com/docs/antigravity-agent#model-selection"
     )
 
 

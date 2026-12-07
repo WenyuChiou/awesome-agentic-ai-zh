@@ -20,6 +20,7 @@ stage01_fact_pack:
     gemini_hydrogen: '2026-11-15'
     gemini_carbon: '2026-11-19'
     gemini_neon: '2026-11-19'
+    gemini_deprecation_and_voice: '2026-12-03'
     anthropic: '2026-10-08'
     typesafe_jev: '2026-10-15'
     muse: '2026-10-15'
@@ -66,7 +67,9 @@ stage01_fact_pack:
     gemini_neon_pricing: 'https://aistudio.google.com/docs/pricing#gemini-4-neon'
     gemini_neon_announcement: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/'
     gemini_model_list: 'https://ai.google.dev/gemini-api/docs/models'
-    gemini_live: 'https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live'
+    gemini_live: 'https://aistudio.google.com/docs/models/gemini-4-live'
+    gemini_live_translate: 'https://aistudio.google.com/docs/models/gemini-4-live-translate'
+    gemini_argon_deprecation: 'https://aistudio.google.com/docs/changelog#12-01-2026'
     deepseek: 'https://api-docs.deepseek.com/quick_start/pricing/'
     deepseek_updates: 'https://api-docs.deepseek.com/updates/'
     deepseek_weights: 'https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017'
@@ -91,8 +94,8 @@ stage01_fact_pack:
     mistral_large4: 'https://docs.mistral.ai/models/mistral-large-4'
     mistral_large4_weights_release: 'https://mistral.ai/news/mistral-large-4-oss/'
     mistral_large4_weights: 'https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B'
-    mistral_medium35: 'https://docs.mistral.ai/models/mistral-medium-3-5'
-    mistral_small4: 'https://docs.mistral.ai/models/mistral-small-4'
+    mistral_medium35: 'https://docs.mistral.ai/models/mistral-medium-3-5-26-04'
+    mistral_small4: 'https://docs.mistral.ai/models/mistral-small-4-0-26-03'
     mistral_releases: 'https://docs.mistral.ai/resources/release-notes'
     phi: 'https://azure.microsoft.com/en-us/products/phi'
   pricing_sources:
@@ -144,11 +147,18 @@ everyday_user_product_updates:
       access_and_limits: 'https://support.claude.com/en/articles/17631495-get-started-with-claude-duet'
     status: 'research preview; US Pro/Max; waitlist invitation; not Team/Enterprise'
     note: 'Document check, not hands-on testing; other products keep their earlier dates.'
+  openai_dots:
+    verified_on: '2026-12-03'
+    scope: ['availability', 'plan', 'age', 'region', 'workspace-settings']
+    official_source: 'https://learn.chatgpt.com/docs/dots#access'
 
 stage03_fact_pack:
   canonical: 'stages/03-tool-use-and-hello-agent.md'
   verified_on: '2026-08-27'
   scope: ['models', 'pricing', 'tool-apis', 'security']
+  scoped_updates:
+    deepseek_hosted_tools: '2026-12-01'
+    lfm25_local_comparison: '2026-12-03'
   official_sources:
     openai_function_calling: 'https://developers.openai.com/api/docs/guides/function-calling'
     openai_structured_outputs: 'https://developers.openai.com/api/docs/guides/structured-outputs'
@@ -160,9 +170,16 @@ stage03_fact_pack:
     gemini_function_calling: 'https://ai.google.dev/gemini-api/docs/function-calling'
     ollama_tool_calling: 'https://docs.ollama.com/capabilities/tool-calling'
     ollama_openai_compatibility: 'https://docs.ollama.com/api/openai-compatibility'
+    lfm25_ollama_tag: 'https://ollama.com/library/lfm2.5/tags'
+    lfm25_model_card: 'https://huggingface.co/LiquidAI/LFM2.5-8B-A1B'
     react_paper: 'https://arxiv.org/abs/2210.03629'
     openai_python_sdk: 'https://pypi.org/project/openai/'
     anthropic_python_sdk: 'https://pypi.org/project/anthropic/'
+    deepseek_application_apis: 'https://api-docs.deepseek.com/updates/?release=releasing-the-full-suite-of-application-apis'
+    deepseek_web_tools: 'https://api-docs.deepseek.com/guides/web_tools/'
+    deepseek_search_fetch: 'https://api-docs.deepseek.com/guides/search/'
+    deepseek_pricing: 'https://api-docs.deepseek.com/quick_start/pricing/'
+
 
 stage04_fact_pack:
   canonical: 'stages/04-agent-frameworks.md'
@@ -285,7 +302,7 @@ agent_memory_fact_pack:
     graphiti: 'https://github.com/getzep/graphiti'
     zep: 'https://github.com/getzep/zep'
     deja_vu: 'https://github.com/vshulcz/deja-vu'
-    hindsight: 'https://github.com/vectorize-io/hindsight'
+    hindsight: 'https://github.com/hindsightai/hindsight'
     openviking: 'https://github.com/volcengine/OpenViking'
     openviking_license: 'https://github.com/volcengine/OpenViking/blob/main/LICENSE'
   research_sources:
@@ -297,8 +314,8 @@ stage07_fact_pack:
   canonical: 'stages/07-multi-agent-production.md'
   verified_on: '2026-09-13'
   resource_updates:
-    openai_responses_multi_agent: '2026-10-02'
-    google_managed_agents: '2026-10-02'
+    openai_responses_multi_agent: '2026-12-03'
+    google_managed_agents: '2026-12-03'
   scope: ['evals', 'observability', 'human-approval', 'persistence', 'recovery', 'orchestration', 'resources']
   official_sources:
     anthropic_evals: 'https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents'
@@ -312,7 +329,7 @@ stage07_fact_pack:
     openai_harness_engineering: 'https://openai.com/index/harness-engineering/'
     openai_responses_multi_agent: 'https://developers.openai.com/api/docs/guides/responses-multi-agent'
     google_managed_agents: 'https://ai.google.dev/gemini-api/docs/agents'
-    google_antigravity_agent: 'https://ai.google.dev/gemini-api/docs/antigravity-agent'
+    google_antigravity_agent: 'https://aistudio.google.com/docs/antigravity-agent#model-selection'
 
 walkthrough_fact_pack:
   canonical: 'walkthroughs/build-first-agent-in-7-steps.md'
@@ -371,7 +388,7 @@ stage08_fact_pack:
     modal_sandboxes: 'https://modal.com/docs/guide/sandboxes'
     vercel_sandbox: 'https://vercel.com/docs/sandbox'
     brave_indirect_prompt_injection: 'https://brave.com/blog/comet-prompt-injection/'
-    perplexity_browsesafe: 'https://www.perplexity.ai/hub/blog/browsesafe-preventing-prompt-injection-attacks-in-web-browsing-agents'
+    perplexity_browsesafe: 'https://www.perplexity.ai/hub/blog/browsesafe'
     ninth_circuit_opinion: 'https://cdn.ca9.uscourts.gov/datastore/opinions/2026/08/04/26-1444.pdf'
     district_court_order: 'https://cases.justia.com/federal/district-courts/california/candce/3%3A2025cv09514/459191/81/0.pdf'
 
@@ -462,10 +479,17 @@ courses_fact_pack:
   course_updates:
     hugging_face_context: '2026-10-15'
     langchain_deep_agents: '2026-10-15'
+    hugging_face_targeted_lessons: '2026-12-03'
   scope: ['course-availability', 'cost', 'certificate', 'assessment', 'repository-status']
   official_sources:
     hugging_face_agents: 'https://huggingface.co/learn/agents-course'
     hugging_face_context: 'https://huggingface.co/learn/context-course/unit0/introduction'
+    hugging_face_tools: 'https://huggingface.co/learn/agents-course/unit1/tools'
+    hugging_face_skills: 'https://huggingface.co/learn/context-course/en/unit1/introduction'
+    hugging_face_mcp: 'https://huggingface.co/learn/context-course/en/unit2/introduction'
+    hugging_face_hooks: 'https://huggingface.co/learn/context-course/en/unit5/introduction'
+    hugging_face_agentic_rag: 'https://huggingface.co/learn/agents-course/en/unit3/agentic-rag/agentic-rag'
+    hugging_face_agent_observability: 'https://huggingface.co/learn/agents-course/en/bonus-unit2/introduction'
     langchain_deep_agents: 'https://academy.langchain.com/courses/deep-agents-with-langgraph'
     microsoft_agents_for_beginners: 'https://github.com/microsoft/ai-agents-for-beginners'
     deeplearning_ai_agentic_ai: 'https://www.deeplearning.ai/courses/agentic-ai'
@@ -528,6 +552,7 @@ setup_guide_fact_pack:
   verified_on: '2026-08-31'
   provider_entrypoint_updates:
     nvidia_nim_llm_api: '2026-10-15'
+    mistral_vibe: '2026-12-06'
   scope: ['install-paths', 'api-keys', 'authentication', 'provider-entrypoints', 'project-status']
   official_sources:
     claude_api_quickstart: 'https://platform.claude.com/docs/en/get-started'
@@ -540,6 +565,7 @@ setup_guide_fact_pack:
     openai_quickstart: 'https://platform.openai.com/docs/quickstart'
     gemini_openai_compatibility: 'https://ai.google.dev/gemini-api/docs/openai'
     nvidia_nim_llm_api: 'https://docs.api.nvidia.com/nim/reference/llm-apis'
+    mistral_vibe: 'https://docs.mistral.ai/vibe'
     deepseek_api: 'https://api-docs.deepseek.com/'
     kimi_api: 'https://platform.kimi.com/docs/api/overview'
     alibaba_model_studio: 'https://help.aliyun.com/en/model-studio/base-url'
@@ -633,7 +659,6 @@ current_frontier_models:
     - "Gemini 4 Hydrogen"
     - "Gemini 4 Neon"
     - "Gemini 4 Carbon"
-    - "Gemini 4 Argon"
     - "Gemini 3.8 Flash"
     - "Gemini 3.1 Pro Preview"
   deepseek:

@@ -181,7 +181,10 @@ def test_new_fact_pack_dates_are_scoped_and_sources_match_pages() -> None:
     courses = config["courses_fact_pack"]
     assert courses["verified_on"] == "2026-08-29"
     assert courses["course_updates"] == {
-        "hugging_face_context": "2026-10-15", "langchain_deep_agents": "2026-10-15"}
+        "hugging_face_context": "2026-10-15",
+        "langchain_deep_agents": "2026-10-15",
+        "hugging_face_targeted_lessons": "2026-12-03",
+    }
     assert courses["official_sources"]["hugging_face_context"] == CONTEXT_URL
     assert courses["official_sources"]["langchain_deep_agents"] == DEEP_AGENTS_URL
     setup = config["setup_guide_fact_pack"]

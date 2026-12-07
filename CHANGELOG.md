@@ -6,9 +6,61 @@ Format: `YYYY-MM-DD · category · 1-line summary (commit-sha)`.
 
 ---
 
-## 2026-11-25
+## 2026-12-07
 
-- **resources / MCP catalog / Heym** · 三語 MCP／Skills catalog 第 12 類新增 Heym（NOASSERTION，MIT + Commons Clause）。條目區分具名伺服器公開的選定工作流程，以及 `heym_chat` 較廣的管理權限；也註明預設伺服器會列出記憶工具。新增固定 v0.0.165、只綁本機的試跑步驟：每一步要前一步成功才執行，最多等 Postgres 60 秒，清除只移除這次建立的容器、網路與匿名 volume。已在 zsh 實測具名伺服器的 `tools/list`，並確認同名網路已存在時會停止且保留先前的資源。重新查核全部 271 個仍被引用的 repo，並更新機器快照。
+- **resources / MCP 與 Skills 目錄** · 三語新增 Heym。用一個只回傳文字的流程，示範如何限制具名 MCP 伺服器可用的工具。保留投稿者試過的 v0.0.165 本機練習，附上授權限制和清理步驟。同步重建儲存庫查核快照。
+
+## 2026-12-06
+
+- **links / 發布後連結複查** · 三語 Stage 8 和查核清單改用 BrowseSafe 官方文章的直接網址。三語環境設定指南更新為 Mistral Vibe（原 Le Chat），並指向現行官方說明。
+
+- **content / Stage 3–8 三語順讀** · 順過工具互動、工作流程圖、工具套件、基準評測、部署步驟與瀏覽器練習。Stage 6 對照範例實作，分清同一次讀回與重開程式後的持久記憶測試。
+
+- **content / Stage 0–2 與 A1–A3 三語順讀** · 釐清資料格式、模型練習費用、提示範例數和 CLI 工作分工。
+
+- **content / Stage 1 學習順序** · 用同一個找開會時間的例子先教語言模型，再用 Model + Harness 說明 Agent。沿用原版三語圖，補充圖中的推論與 Agent 之間的關係。第一次練習直達本機 Ollama 或雲端 Anthropic。模型索引分成本機／自架與雲端 API，保留 18 份家族詳表及原有錨點。
+
+- **content / Stage 1 的 Agent 入門** · [#414](https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/414) 在模型選擇之前介紹個人、程式開發、研究和業務流程四種常見用途。行事曆範例示範先找時間，再等使用者確認才寄邀請。
+- **content / 模型索引與資料來源** · [#415](https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/415) 依本機或自架、一般雲端 API、雲端高階、同一家族兼有兩種方式分四組，可直接跳到模型詳表。查核日期移到相應表格下方，Gemini 保留各次查核的範圍。三語 README、文件站首頁與日常使用者路線加入 Muse 和 Grok Bot 的標誌與入口。
+
+## 2026-12-05
+
+- **release / v2026.12.05** · [#411](https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/411) 三語網站改版。首頁可點選兩條課程路線與五個角色入口，頁首、側欄、手機表格及鍵盤操作一併改善。Stage 5 新增可直達核心詞與練習的 Skills 章首，README 和文件站首頁加入五個工具品牌標誌。三語發布說明也納入上一版後的教材、連結、贊助與建置更新。
+- **site / 閱讀導航與書本版** · [#413](https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/413) 提高深色模式文字對比，強化頁面大標與右側目錄層級。學習指南補上練習步驟與個人進度清單的入口，書本版修復圖片與內部連結。
+
+## 2026-12-04
+
+- **site / 品牌標誌** · 三語 README 和文件站首頁補上 Claude、DeepSeek 和 Hermes Agent 標誌。Stage 5 章首及課程地圖採用相同的 Claude 標誌，OpenAI 標誌以透明底配合亮暗主題。
+
+- **site / 工具辨識** · 三語 README 和文件站首頁新增四個 AI 工具與模型供應商的官方入口，並使用 Google Antigravity 與 OpenAI 的原版標誌。
+
+- **site / Stage 5 章首** · 三語文件站使用低彩度章首與原創 Skill 插畫，提供直達白話解釋和動手練習的入口。首頁的無字品牌圖由共用樣式載入。
+
+- **site / 側欄與 GitHub 入口** · 三語導航標示目前所在頁和路線。頁首改用 GitHub 專案圖示，並加上維護者個人頁頭像。
+- **site / 內頁圖示** · 三語頁首顯示專案地圖圖示，章節、CLI 路線及五種角色頁標題沿用課程地圖的對應插畫。
+- **site / 全站閱讀排版** · 文件頁沿用首頁的低彩度頁首。章節和教學圖加入細線，手機資源表將名稱與星等排在同列，桌面表格調整欄距並保留英文整字換行。手機的回到頂端按鈕移到右下角。
+
+- **site / 首頁品牌與課程線條** · 三語封面突出專案名稱，加入原創地圖圖示，調整標題尺度與分流接線，並移除 AI Agent 定義標題前的機器人表情。
+
+- **site / 滿版課程地圖** · 三語首頁以滿版暖色封面減少留白，放大課程節點與角色入口，使用各自繪製的多色向量圖示。
+
+- **site / 封面圖示與配色** · 三語首頁改用低彩度日系色，課程節點與五種角色入口共用一套線條圖示。
+- **site / 課程地圖與頁首** · 三語網站封面顯示可點擊的共用基礎與 A／B 路線，並改善選單、搜尋、語言與深淺色切換的鍵盤操作。
+- **site / 新手首頁** · 三語首頁先顯示第一份作業與共用基礎，再用可點擊的路線入口分組。Stage 0 章首補上練習成果與直達連結。
+
+## 2026-12-03
+
+- **content / 三語教材** · 更正 Gemini 4 Argon 退場、Gemini 4 Live、Google 受管 Agent、OpenAI Responses Multi-agent 與 dots 可用性。Stage 5 加入 Claude Code Review 與 Claude Ship 選讀。
+- **content / 新手入口與免費課程** · 首頁直達第一份 GitHub 作業，Stage 0 直連 Python 與 Git 安裝並明示完成本機 commit 即可，Stage 8 標清 Stage 7.5 選讀。加入 Hugging Face 六個免費單元、LFM2.5 本機比較與 AutoEvals 選讀。
+- **site / 手機閱讀** · Stage 5 選型表與 Stage 7 核心詞、上線四步改用窄螢幕逐列閱讀，桌面仍顯示表格。
+- **docs / 支持與聯絡** · 三語 README 與贊助說明保留 Buy Me a Coffee 自願小額支持，註明不附回饋。企業贊助或有條件合作請先聯絡新信箱，三語贊助說明附來信範本。
+
+## 2026-12-02
+
+- **links / Agent Memory** · 三語教材與查核清單同步改用 Hindsight 的新官方 repo。歷史紀錄保留 #115、#116 的編號與說明。
+- **links / Stage 1** · 修復 Mistral Medium 3.5 與 Small 4 的兩個官方文件連結。三語教材和查核清單同步改用附版本的官方網址。
+
+## 2026-11-25
 
 - **content / MCP／Skills 目錄** · 三語新增 last30days 進階選讀。用公開查詢比較 Hacker News 和 GitHub 的結果排序，並回到原始連結查核。在無金鑰、無登入的容器跑過 v4.6.0。同時更新資源索引。
 
@@ -446,7 +498,7 @@ Format: `YYYY-MM-DD · category · 1-line summary (commit-sha)`.
 - **fix** · **三個讀者已經在用的詞不再翻譯**(三語):Stage 2 的 `eval harness` 曾被寫成「評估腳手架」貼在英文旁邊、後面又解釋一次;(三條都是 audit 找出來的)Stage 8 的 `accessibility tree` 段落中途變成「無障礙樹」,而同一則 callout 的標題與結尾括號都用英文;Stage 7 的 `sandbox` 被寫成「沙箱」,同檔保留英文 5 次(只改了 qm 條目那處;deepseek 條目裡那個「沙箱」是在列 plugin 元件類別、不是講產品介面,留著)。**讀者之後去 grep 工具自己的文件時,認不出那個中文詞是同一個東西。**
 - **fix** · **砍掉 13 處重述**(Stage 1/2/3/4/5/6/7/7.5,三語)。形狀都一樣:幾行前才講過的事換句話再講一次。其中 Stage 1 那則最糟——callout 標題寫「不裝 Ollama 也能讀」、下一句就給安裝指令,中間沒有轉折,**兩句話讀起來像自相矛盾**;Stage 6 有一句塞了七個模型的複合主詞、動詞最後才到,而兩行下的表格列得更清楚。Stage 5 的兩條不是刪掉而是換成表格沒有的資訊。
 - **fix** · **`协定` → `协议`**,五處 protocol 語義(RESOURCES、glossary ×2、stages/03、stages/07)。**刻意不加進自動改寫規則**:`协定` 在陸語是合法詞(貿易協定),只有指 protocol 時才錯,兩種語義都是開放集合,守衛與黑名單都攔不住;而那支 gate 會改寫 tracked 檔案,取代錯了是無聲破壞。排除理由寫進腳本並明寫「如果你正想加上去:不要」。**`--check` 從頭到尾都 clean——表裡沒有的詞,gate 就看不見。**
-- **chore** · 依 ★1000 門檻婉拒 [#115](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues/115)、[#116](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues/116)(sandbase-harness ★624)與 [#120](https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/120)(deepseek-harness-handbook ★45)。三則都附了技術回饋:前者提案品質高於多數投稿,後者只改 `RESOURCES.md` 沒動三語鏡像。
+- **chore** · 依 ★1000 門檻婉拒 #115、#116(sandbase-harness ★624)與 [#120](https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/120)(deepseek-harness-handbook ★45)。三則都附了技術回饋:前者提案品質高於多數投稿,後者只改 `RESOURCES.md` 沒動三語鏡像。
 - **chore** · **審計時兩個既有 gate 反過來抓到新寫的腳本**:`test_check_anchors.py` 擋下它自己實作 ```` ``` ```` 開關(#95/#97 證明錯的那種)、`test_repo_scan_excludes.py` 擋下無法確認是相對路徑的元件比對(那個形狀曾讓 blocking gate 從 worktree 掃 0/68 個檔案還回報全綠)。**兩個都是先前事故後才建的,都在第一支新腳本上就發動。**
 - **chore** · 未做:audit 另外建議幫 Stage 7.5 的 12 列表格加第六欄「為什麼重要」。**刻意不做**——那張表已經五欄,加到六欄會變成全 repo 最寬,而幾天前才推了 README callout 告訴手機讀者文件站的表格會折行;且多列的定義本來就帶了後果。
 
@@ -455,7 +507,7 @@ Format: `YYYY-MM-DD · category · 1-line summary (commit-sha)`.
 - **feat** · **README 加一則手機導讀(三語)**,建議用手機的人走線上文件站而不是 GitHub 這一頁。這不是感覺,是量出來的:375px 寬之下,文件站的 `mcp-skills-catalog` 頁 79 個表格**沒有一個**需要橫向拖動(最寬 343px),而 GitHub README 的 10 個表格**有 9 個要**。(review 另外抽測 14 頁、共 139 個表格,0 個被裁切,結論一致。原本這句寫成「文件站 79 個表格」會讀成全站總數,實際只是那一頁——**把單頁抽樣講成通則,正是這份 CHANGELOG 記錄過好幾次的毛病**。)文件站另外還有跨頁搜尋與側邊目錄。桌機兩邊都好讀,差別只在手機。
 - **fix** · **順手修掉一個會讓上面那句話將來變成假話的 CSS**。`docs/stylesheets/extra.css` 為了圓角把表格設成 `overflow: hidden`,但那代表**表格一旦真的溢出,內容會被無聲裁掉、連拖都拖不到**——比它想取代的「要左右拖」還糟。改成 `overflow: auto`:圓角照樣有(任何非 visible 的 overflow 都會建立裁切脈絡),而萬一將來某個表格撐開了,降級成可以捲動而不是看不見。**一句宣稱如果只是碰巧成立,遲早會變成謊話。**
 - **chore** · **Star History 圖表本來要加,查證後撤掉**。我原本只驗了端點回 HTTP 200、SVG 有 60KB 就當作可用;review 追下去讀了 SVG 的內容,才發現那 60KB 裡只有五個文字節點,寫的是「**GitHub restricted access to star data**」——是錯誤佔位圖,不是圖表。自己覆驗:`torvalds/linux` 與 `facebook/react` 回傳**位元組數完全一樣**的同一張圖(60125 bytes),所以是平台級中斷而非本 repo 問題(star-history 官方說明起於 2026-06-30 GitHub 收緊 stargazer API)。**這個失敗模式長得跟成功一模一樣:狀態碼對、大小對、格式也是合法 SVG,錯的只是內容。** 官方的解法要 repo owner 把自己的 GitHub token 交給第三方站台,那是所有者的決定,不是我該代勞的。等上游修好或決定用 token 再加。
-- **chore** · 婉拒 [#115](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues/115) 與 [#116](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues/116)(sandbase-harness,★624)。提案品質相當好——主動說明與現有 deepseek-harness entry 的分工、附 30 分鐘練習設計、甚至主動寫明不碰 zh-Hans——但**★1000 那條線是同一批一起定的,而它同時也排除了幾個我自己覺得不錯的專案**。用一把尺,才不會變成看提案寫得好不好來決定。
+- **chore** · 婉拒 #115 與 #116(sandbase-harness,★624)。提案品質相當好——主動說明與現有 deepseek-harness entry 的分工、附 30 分鐘練習設計、甚至主動寫明不碰 zh-Hans——但**★1000 那條線是同一批一起定的,而它同時也排除了幾個我自己覺得不錯的專案**。用一把尺,才不會變成看提案寫得好不好來決定。
 
 ## 2026-08-18
 

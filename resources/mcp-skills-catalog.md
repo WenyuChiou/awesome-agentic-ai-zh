@@ -1227,7 +1227,7 @@ npx -y jacobian mcp
 
 ---
 
-### [heymrun/heym](https://github.com/heymrun/heym) ⭐⭐
+### [Heym](https://github.com/heymrun/heym) ⭐⭐
 
 <div align="center" markdown="1">
 
@@ -1264,20 +1264,31 @@ app=$(docker run -d --rm --network "$net" -p 127.0.0.1:4017:4017 \
   -e ENCRYPTION_KEY="$(python3 -c 'import secrets; print(secrets.token_hex(32))')" \
   ghcr.io/heymrun/heym:0.0.165) ||
 echo "已停止，Heym 沒有啟動：某一步失敗，或 Postgres 60 秒內未就緒。請執行下方清除。"
-# 開 http://localhost:4017 註冊，建立 Echo text 工作流程：Input → Output，Message Template 填 $start.body.text
-# MCP / A2A 分頁：建立具名伺服器，複製 MCP Endpoint 與 API Key，只指派 Echo text，Heym Capabilities 保持關閉
+```
+
+在瀏覽器開啟 `http://localhost:4017`，建立本機測試帳號。新增 **Echo text**，把 **Input** 接到 **Output**，並在 **Message Template** 填入 `$start.body.text`。到 **MCP / A2A** 分頁新增具名伺服器，只指派 Echo text，維持 **Heym Capabilities** 關閉。
+
+複製這台伺服器的 **MCP Endpoint** 和 **API Key**，換掉以下兩個占位值，再執行查詢。
+
+```bash
 curl -s "<MCP Endpoint>" -H "X-MCP-Key: <API Key>" -H "Content-Type: application/json" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+```
+
+**預期結果**：具名伺服器的 `tools/list` 只回傳 `echo_text`。
+
+**清除練習環境**：用剛才啟動 Heym 的同一個終端機執行，這樣才找得到這次建立的容器和網路。
+
+```bash
 # 清除：只移除這次的容器與網路；--rm 與 -v 會一併刪除容器的匿名 volume
 vols=($(docker container inspect -f '{{range .Mounts}}{{if eq .Type "volume"}}{{.Name}} {{end}}{{end}}' $app $db 2>/dev/null))
 [ -n "$app$db" ] && docker rm -f -v $app $db; [ -n "$net" ] && docker network rm "$net"
 # 檢查：這次的容器、網路與 volume 都移除後，這行不會輸出任何內容
 for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 && echo "still there: $id"; done
 ```
-**預期結果**：具名伺服器的 `tools/list` 只回傳 `echo_text`。
-**文件與條款**：[MCP 設定](https://github.com/heymrun/heym/blob/v0.0.165/frontend/src/docs/content/tabs/mcp-tab.md)；[Commons Clause](https://github.com/heymrun/heym/blob/main/COMMONS-CLAUSE.md)。
+**文件與條款**：[MCP 設定](https://github.com/heymrun/heym/blob/v0.0.165/frontend/src/docs/content/tabs/mcp-tab.md)；[授權條款](https://github.com/heymrun/heym/blob/main/LICENSE)。
 
-<small>Heym v0.0.165 本機實測：2026-11-25 UTC</small>
+<small>投稿者實測 v0.0.165 · 2026-11-25 UTC。授權與文件查核 · 2026-12-07 UTC。</small>
 
 </details>
 

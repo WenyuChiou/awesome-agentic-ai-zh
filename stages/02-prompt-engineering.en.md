@@ -13,7 +13,7 @@ This stage teaches only three things: **say what you mean, give examples, and ch
 After finishing, you can:
 
 - Break a vague request into four parts: goal, data, rules, and output.
-- Tell the difference between **Zero-Shot**, **One-Shot**, and **Few-Shot**: the difference is how many examples you give first.
+- Tell the three ways of giving examples apart. **Zero-Shot** uses none, **One-Shot** uses one, and **Few-Shot** uses a few.
 - Know that **Chain-of-Thought** means working through a problem in steps; it does not mean asking the model to reveal all its private thoughts.
 - Use the same small test set (**Eval**) to compare before and after.
 - Notice when the problem is not the prompt, then change the model, data, or tool.
@@ -244,8 +244,6 @@ Writing only “return JSON” does not guarantee valid JSON every time. The pro
 
 Start with one of the three starting points above. The full list is a toolbox, not a to-do list.
 
-<small>Resources checked: 2026-08-27 UTC</small>
-
 > Recommendation is this Stage's reading order, not a popularity ranking: `⭐⭐⭐⭐⭐` = skipping it would block progress; `⭐⭐⭐⭐` = start here; `⭐⭐⭐` = read when needed; `⭐⭐` = historical or niche. This is an optional toolbox, so no forced five-star ratings.
 
 <table align="center">
@@ -287,6 +285,8 @@ Start with one of the three starting points above. The full list is a toolbox, n
     <tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Historical material</th><td><a href="https://github.com/microsoft/prompt-engine">Microsoft Prompt Engine</a></td><td>Use it only to see an early approach.</td><td>Archived; MIT; do not use for new projects</td><td align="center" valign="middle">⭐⭐</td></tr>
   </tbody>
 </table>
+
+<small>Resources checked: 2026-08-27 UTC</small>
 
 ## 🔭 Advanced: What layers sit above prompting?
 

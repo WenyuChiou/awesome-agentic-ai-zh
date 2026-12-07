@@ -21,7 +21,7 @@
 
 ## 🚪 進入條件
 
-沿主線讀到這裡，可以先回看[上一關：Stage 7.5 進階 Agentic 概念](./07.5-advanced-agentic-concepts.md)。你只要懂 [Stage 03](./03-tool-use-and-hello-agent.md) 的「模型提出工具呼叫 → 程式執行 → 結果回給模型」就能開始。Track A 可以只做第一題；Track B 再做第二題。
+Track A 從 [A3](../tracks/cli/A3-cli-production.md) 接到這裡。Track B 從 [Stage 7](07-multi-agent-production.md) 接到這裡。[Stage 7.5](./07.5-advanced-agentic-concepts.md) 是選讀。先做小練習時，只要懂 [Stage 3](03-tool-use-and-hello-agent.md) 的「模型提出工具呼叫 → 程式執行 → 結果回給模型」。Track A 做第一題即可，Track B 可接著做第二題。
 
 ## 📚 必修閱讀
 
@@ -261,7 +261,7 @@ Gemini in Chrome 的官方 help 仍寫明 **gradual rollout**，不是每位使�
 
 ### 練習 1（Track A）：只開一個安全示範頁
 
-把下面這段直接複製給你正在使用的 browser／computer agent：
+把下面這段複製給能操作瀏覽器或電腦的 Agent。執行後，確認它只開指定的示範頁。
 
 ~~~text
 只開這個頁面：<https://example.com>
@@ -342,7 +342,7 @@ print("policy checks passed")
 
 [Brave 的研究](https://brave.com/blog/indirect-prompt-injection/)顯示，惡意指令可以藏在 agent 正在讀的網頁內容裡。這不是只屬於某一個 browser 的 bug；任何會讀不可信內容又能採取 action 的 agent 都要防。
 
-[Perplexity 的 BrowseSafe 回應](https://research.perplexity.ai/articles/browsesafe)說明其防禦方向，但供應商的 classifier 不能取代 isolation、allowlist、approval 與驗證。
+[Perplexity 的 BrowseSafe 回應](https://www.perplexity.ai/hub/blog/browsesafe)說明其防禦方向，但供應商的 classifier 不能取代 isolation、allowlist、approval 與驗證。
 
 Amazon 案件也不能簡化成「某 browser 被全面禁止存取 Amazon」。[第九巡迴上訴法院 2026-08-04 意見](https://cdn.ca9.uscourts.gov/datastore/opinions/2026/08/04/26-1444.pdf)討論的是 district court 對 password-protected Amazon sections 的 preliminary injunction；[district court order](https://cases.justia.com/federal/district-courts/california/candce/3%3A2025cv09514/459191/81/0.pdf)提供較完整範圍。這是訴訟脈絡，不是法律建議，也不是所有網站的通用產品狀態。
 
@@ -364,8 +364,6 @@ Amazon 案件也不能簡化成「某 browser 被全面禁止存取 Amazon」。
 <a id="-21-筆完整學習資源與限制"></a>
 
 ## 📚 22 筆完整學習資源與限制
-
-<small>內容查核：原有 21 項沿用 2026-08-28 UTC 查核日期；Cortex README 中 typed MCP tools 與 gRPC schema 限制的說明於 2026-10-13 UTC 查核。GitHub repository metadata snapshot 另於 2026-10-13 UTC 查核。UI-TARS-desktop 的封存狀態於 2026-11-25 UTC 查核。星號是本專案的教學推薦度，不是 GitHub stars。</small>
 
 <table align="center">
 <thead>
@@ -401,9 +399,11 @@ Amazon 案件也不能簡化成「某 browser 被全面禁止存取 Amazon」。
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">安全研究與回應</th><td><a href="https://brave.com/blog/indirect-prompt-injection/">Brave：indirect prompt injection</a></td><td>建立 browser-agent threat model。</td><td>研究示範不是每個產品的現況證明。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://research.perplexity.ai/articles/browsesafe">Perplexity BrowseSafe</a></td><td>比較供應商回應與防禦方向。</td><td>供應商說明需和獨立測試一起看。</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
+<tr><td><a href="https://www.perplexity.ai/hub/blog/browsesafe">Perplexity BrowseSafe</a></td><td>比較供應商回應與防禦方向。</td><td>供應商說明需和獨立測試一起看。</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
 </tbody>
 </table>
+
+<small>內容查核：原有 21 項沿用 2026-08-28 UTC 查核日期；Cortex README 中 typed MCP tools 與 gRPC schema 限制的說明於 2026-10-13 UTC 查核。GitHub repository metadata snapshot 另於 2026-10-13 UTC 查核。UI-TARS-desktop 的封存狀態於 2026-11-25 UTC 查核。星號是本專案的教學推薦度，不是 GitHub stars。</small>
 
 OmniParser 的 weights 要逐版本讀：<code>icon_detect_v3</code> 採 MIT 授權的 YOLOv9 實作；較早的 Ultralytics detectors 保留 AGPL；caption models 採 MIT。它們都不是 repository CC-BY-4.0 授權的同義詞。
 

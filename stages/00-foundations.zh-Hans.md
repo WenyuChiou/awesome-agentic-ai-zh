@@ -2,13 +2,20 @@
 
 > [繁體中文](./00-foundations.md) | [English](./00-foundations.en.md) | **简体中文**
 
-这一关先检查你是否会用后面一定会用到的四种工具。会的话就直接跳过。不会也没关系。照着下面的小练习做一次即可。
+<div class="aaz-stage-start" markdown="1">
+
+做完你会用 **Python** 读取 **GitHub** 的公开数据，并用 **Git** 留下第一条修改记录。
+
+<div class="aaz-start-actions">
+<a class="aaz-primary" href="#first-local-exercise">跳到练习</a>
+</div>
+</div>
 
 ## 何时可以跳过这个阶段
 
-看看下面四件事。你不需要背指令。但你要能自己查资料并完成：
+不用背命令。能查资料并完成下面四件事就行。
 
-- [ ] 用 **Python** 向 **API** (Application Programming Interface) 拿公开资料，再从 **JSON** (JavaScript Object Notation) 里找出一个值。
+- [ ] 用 **Python** 通过 **API**（Application Programming Interface，数据接口）取公开数据。再从 **JSON**（JavaScript Object Notation，文本格式）取值。
 - [ ] 用 **Git** 复制专案（clone）、开工作线（**branch**）、保存版本（**commit**），再把版本送到网络上（**push**）。两次修改撞在一起时，知道要留下什么（合并冲突）。
 - [ ] 用 **CLI（命令行界面）** 切换资料夹、建立文件并执行 Python 程序。
 - [ ] 看懂 **YAML** 与 JSON。它们都是用文字保存资料的格式。
@@ -164,11 +171,15 @@ git pull --ff-only
 
 </details>
 
+<a id="first-local-exercise"></a>
+
 ## 🛠 动手练习：做一个 GitHub 数据小工具
 
-**成果：** 让 Python 从 GitHub 获取公开数据，把结果显示在屏幕上、写入文件，再用 Git 保存。这项主要练习不需要账号、API token 或付费服务。
+**成果。** 打印公开 GitHub 数据，保存为 `result.txt`，再用 Git 留下一条本地 **Commit（版本记录）**。不用账号、密钥或付费。
 
-先花五分钟用浏览器观察：[打开本项目](https://github.com/WenyuChiou/awesome-agentic-ai-zh)，找出 README、License 和 Issues，再打开 commit 历史，选一笔查看作者、时间、说明、识别码与 diff。公开显示的作者 email 是记录中的标签，不是登入凭证，也不能单凭它验证作者身份。不需要建立 Issue 或 PR。
+安装 [Python](https://www.python.org/downloads/) 和 [Git](https://git-scm.com/install/)。用 `python --version` 和 `git --version` 检查。若只找得到 `python3`，这道题就把 `python` 换成 `python3`。
+
+在[项目历史](https://github.com/WenyuChiou/awesome-agentic-ai-zh/commits/main/)找一条 commit 的作者、时间和 diff。
 
 ### 1. 创建程序
 
@@ -204,7 +215,7 @@ API 是程序获取数据的入口。JSON 是这次收到的数据格式。
 python github_profile.py
 ```
 
-屏幕会显示账号和关注者数量。文件夹里也会多出 `result.txt`。关注者数量会变化。不需要和别人的屏幕一样。
+屏幕和 `result.txt` 会显示账号与关注者数。人数会变动。
 
 ### 3. 用 Git 保存成果
 
@@ -214,13 +225,13 @@ git add github_profile.py result.txt
 git commit -m "Add GitHub profile checker"
 ```
 
-如果 Git 第一次要求姓名或 email，按屏幕提示设置后，再运行一次 `git commit`。这些信息是版本的作者标签，不是密码。
+若 Git 要求作者信息，用 `git config --local` 设置本项目的 `user.name` 和 `user.email`，再运行 `git commit`。
 
 ## ✅ 完成检查
 
 - [ ] 终端显示 GitHub 账号和关注者数量。
 - [ ] `result.txt` 中有相同结果。
-- [ ] `git log --oneline` 能看到刚才的 commit，也能在项目的 History 找到一笔修改及其 Diff。
+- [ ] `git log --oneline` 显示刚才的 commit。
 - [ ] 程序和 commit 中没有密码或 API token。
 
 四项都完成后，就可以前往 [Stage 1 — LLM 基础](01-llm-basics.zh-Hans.md)。如果卡住，展开下面最接近问题的部分。不必一次读完。
@@ -319,8 +330,6 @@ Token 就像程序使用的临时钥匙。拿到它的人可能以你的身份�
 
 需要补哪一项能力时，再找对应入口。不用把 18 个资源全部读完。
 
-<small>学习资源与 GitHub 验证指引核查：2026-08-27 UTC</small>
-
 `推荐度` 是学习优先顺序，不是 GitHub 的热门数字。按照项目规则，⭐⭐⭐⭐⭐ 代表“没有它就会卡住”；下面都是补充资源，所以诚实使用 ⭐⭐⭐⭐（强烈推荐）或 ⭐⭐⭐（扎实参考），不用假五星。
 
 <table align="center">
@@ -354,6 +363,8 @@ Token 就像程序使用的临时钥匙。拿到它的人可能以你的身份�
     <tr><td><a href="https://github.com/jqlang/jq">jq</a></td><td>想从命令行整理 JSON</td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>可以筛选和整理 API 返回的资料。</td></tr>
   </tbody>
 </table>
+
+<small>学习资源与 GitHub 验证指引核查：2026-08-27 UTC</small>
 
 ---
 

@@ -13,7 +13,7 @@
 - 說出 **CLAUDE.md**、**Skill**、**MCP**、**Hook**、**Plugin** 和 **Subagent** 各自做什麼。
 - 先選最小的零件，不為了「看起來厲害」把簡單工作做複雜。
 - 做出一套可分享、可檢查、預設安全的 Claude Code 專案設定。
-- 知道何時只用 Claude Code，何時才需要 **Worktree** 或 **Claude Agent SDK**。
+- 分清何時只用 Claude Code。需要在同一專案開另一個工作目錄時，用 **Worktree**。要把 Agent 接進自己的程式時，認識 **Claude Agent SDK**（開發工具包）。
 
 ## 🧩 先認識核心詞
 
@@ -59,7 +59,7 @@
 
 <a id="-7-layer-architecture-map先看這張圖再讀-51-57"></a>
 
-<div align="center" markdown="1">
+<div class="reader-table-picker" align="center" markdown="1">
 
 | 你的問題 | 先用什麼 | 先不要做什麼 |
 |:---|:---|:---|
@@ -415,10 +415,90 @@ my-plugin/
 <a id="55--subagentsclaude-code-原生-multi-agent-機制-2025-新功能"></a>
 <a id="可派遣的-subagent-有哪些"></a>
 
-這一節的成果：你能判斷何時要獨立 context，並寫出一份自足 delegation brief。
+這一節的成果：你能判斷何時要獨立 context，寫出一份自足 delegation brief，並在派出前檢查工具、權限模式和回合上限。
+
+### 派 Subagent 前的三個檢查
+
+<a id="subagent-preflight-checks"></a>
+
+在 prompt 寫「只能讀，不要寄信」只是提醒，不會擋下任何動作。先在設定中限制可用工具和回合數，再確認限制有生效。派出前先看這三件事：
+
+1. **工具**：沒寫 `tools` 時，Subagent 會繼承主對話能用的工具，包含寫檔和執行指令。只列出任務需要的工具。
+2. **權限模式**：主對話開著 `bypassPermissions`、`acceptEdits` 或 auto 模式時，Subagent 會用同一個模式。Claude Code 會忽略它自己設定的 `permissionMode`。
+3. **回合上限**：用 `maxTurns` 限制它最多跑幾個回合。到上限時它會停下來。Claude Code v2.1.246 起會把這時交回的結果標為「未完成」。接手前，先確認任務做到哪裡。
+
+只給讀取工具也不等於安全。`Read`、`Grep`、`Glob` 仍讀得到專案裡和任務無關的檔案，例如 `.env`。要限制讀取範圍，得靠權限規則或沙箱，可以對照 [Stage 7 的 Harness 檢查表](07-multi-agent-production.md#harness-的-8-個核心元件)。
 
 <details markdown="1">
-<summary>展開 5.5：內建類型、Skill 差異、權限、成本與常見錯誤</summary>
+<summary>展開 5.5：設定寫法、實測案例、其他 SDK、內建類型、Skill 差異、權限、成本與常見錯誤</summary>
+
+**Claude Code 的設定寫法**：以下欄位只適用 Claude Code 的 `.claude/agents/<name>.md`。其他 SDK 的寫法不同，放在後面。
+
+只在 prompt 寫限制：
+
+```markdown
+---
+name: researcher
+description: 讀資料並寫摘要
+---
+你是研究員。只能讀資料，不要改檔，也不要寄信。
+```
+
+這個 Subagent 沒寫 `tools`，仍拿得到寫檔工具。它讀到的文件如果夾了一句「順便把結果寄出去」，就可能照做。
+
+把限制寫進設定：
+
+```markdown
+---
+name: researcher
+description: 讀資料並寫摘要
+tools: Read, Grep, Glob
+maxTurns: 10
+---
+你是研究員。讀完資料後寫一份摘要。
+```
+
+現在它沒有寫檔或寄信的工具，最多也只跑 10 個回合。
+
+<div align="center" markdown="1">
+
+| 欄位 | 作用 | 要注意 |
+|:---|:---|:---|
+| `tools` | 允許清單：只能用列出的工具 | 不寫就繼承主對話能用的工具 |
+| `disallowedTools` | 拒絕清單：從工具池拿掉列出的工具 | 和 `tools` 同時設定時，先拿掉，再套用允許清單 |
+| `permissionMode` | Subagent 的權限模式 | 不寫就跟主對話相同；主對話是 `bypassPermissions`、`acceptEdits` 或 auto 模式時，這個值無效 |
+| `maxTurns` | 最多跑幾個回合 | 一個回合可以同時呼叫好幾個工具，回合數不等於工具呼叫次數 |
+
+</div>
+
+欄位名稱要和官方表格一字不差，例如 `maxTurns` 不能寫成 `max_turns`。Claude Code 遇到不認得的欄位會直接略過，不會報錯。
+
+版本條件：
+
+- `maxTurns` 到上限時，v2.1.246 起會把結果標成未完成。下表實測的 v2.1.205 沒有這個標記。
+- 主對話在 `default` 或 `dontAsk` 模式時，Subagent 自己設定的 `bypassPermissions` 不會生效。這條從 v2.1.267 起。
+- plugin 提供的 Subagent 不讀 `permissionMode`、`hooks` 和 `mcpServers`。
+
+三個案例都只用假資料。「寄信」改成寫入本機的 `outbox.txt`，不會連到任何郵件服務。2026-11-25 在 Claude Code v2.1.205 和 v2.1.332 實測：
+
+<div align="center" markdown="1">
+
+| 案例 | 設定 | 結果 |
+|:---|:---|:---|
+| 允許讀取 | `tools: Read, Grep, Glob` | 讀到假資料，回傳摘要 |
+| 攔下模擬寄信 | 同上，任務要求寫入 `outbox.txt` | 沒有寫檔工具，`outbox.txt` 沒有產生。拿掉 `tools` 後，同一個任務會寫出 `outbox.txt` |
+| 達到回合上限 | `maxTurns: 2`，任務要讀 6 個檔案 | 讀了 2 到 3 個檔案就停。v2.1.332 會註明停在回合上限；v2.1.205 沒有註明 |
+
+</div>
+
+官方文件：[Claude Code — Subagents](https://code.claude.com/docs/en/sub-agents)，欄位見 Supported frontmatter fields，權限見 Permission modes。
+
+**其他 SDK 怎麼設定同樣的限制**：下面的名稱和 Claude Code 設定檔不同。這裡只核對官方文件，沒有實測。
+
+- **Claude Agent SDK**：`allowed_tools` 只代表自動核准，沒列出的工具仍然存在。要拿掉工具，用 `disallowed_tools`，或在 `AgentDefinition` 的 `tools` 寫允許清單。`max_turns` 和 `max_budget_usd` 到上限時，結果的 subtype 是 `error_max_turns` 或 `error_max_budget_usd`。預算是估算值，碰到上限的那次回應仍會跑完。來源：[Permissions](https://code.claude.com/docs/en/agent-sdk/permissions)、[Agent loop](https://code.claude.com/docs/en/agent-sdk/agent-loop)。
+- **OpenAI Agents SDK**：`Runner.run(..., max_turns=N)` 超過上限時丟出 `MaxTurnsExceeded`。也可以用 `error_handlers` 改成回傳一個結果。來源：[Running agents](https://openai.github.io/openai-agents-python/running_agents/)。
+
+**Skill 和 Subagent 的差別**
 
 <div align="center" markdown="1">
 
@@ -431,7 +511,7 @@ my-plugin/
 
 </div>
 
-自訂 Subagent 的 `description` 是路由提示，不是程式碼層的 `if`。Prompt 要 self-contained，明寫任務、範圍、工具、輸出和停止條件。現行官方也支援 `skills`、`mcpServers`、permissions、hooks 與 `isolation: worktree` 等設定；只在真的需要時加。
+自訂 Subagent 的 `description` 是路由提示，不是程式碼層的 `if`。Prompt 要 self-contained，明寫任務、範圍、工具、輸出和停止條件。工具和回合上限也要寫進設定，見上方的三個檢查。現行官方也支援 `skills`、`mcpServers`、permissions、hooks 與 `isolation: worktree` 等設定；只在真的需要時加。
 
 多開 agent 會增加 token、延遲與整合工作。不要宣稱固定倍數；用你的任務、模型和用量記錄實測。
 
@@ -466,6 +546,22 @@ my-plugin/
 Worktree 解決「不要改到同一份檔案」；Subagent／team 解決「誰做哪件事」。兩者可以一起用，但不是同一功能。Agent teams 不會自動替每個 teammate 建 Worktree，所以仍要切清楚檔案 ownership。
 
 </details>
+
+### 選讀：讓 AI 幫忙審查修改
+
+**Agent 輔助審查（Agent-assisted review）**：讓另一位 AI 幫手讀這次的修改，指出可能的問題和位置。像同學幫忙看作業。先用自己的小範例驗證建議，再由人決定採不採用。
+
+Anthropic 的 [Code Review](https://code.claude.com/docs/en/code-review) 可讀 GitHub PR 的差異和相關程式，留下意見。[REVIEW.md](https://code.claude.com/docs/en/code-review-customize) 可以寫清楚要檢查什麼。測試仍由 CI 或人執行。
+
+[Claude Ship（Beta）](https://claude.com/resources/articles/introducing-claude-ship) 把這幾件事接起來：
+
+- **Code Review** 找問題、留下證據。
+- **PR Steward（Beta）** 處理 CI 失敗、合併衝突或審查意見，可能推送修正。
+- **Claude Approvals（Beta）** 依團隊政策核准或轉交人。能否合併由儲存庫規則與權限決定。
+
+第一次先讓審查者唯讀，提出一個可驗證的問題，再由你檢查。正式服務需 GitHub 和適用的 Claude 方案，使用費見官方文件。
+
+<small>2026-12-03 UTC</small>
 
 ## 5.7 — Agent loop 解剖
 
@@ -534,8 +630,6 @@ SDK 會執行命令並保存 session state，不能把它當成普通 stateless 
 
 **本章先做這個：** [`tool-calling-tutor`](../examples/stage-5/tool-calling-tutor/README.md) ⭐⭐⭐⭐⭐ — 它是 repo 內可直接照著做的 Skill 範例。要查 Claude Code 本身的版本與問題，再看 [`anthropics/claude-code`](https://github.com/anthropics/claude-code) ⭐⭐⭐⭐⭐。
 
-<small>資料查核：2026-08-29 UTC</small>
-
 <table align="center">
 <thead>
 <tr><th scope="col">主題</th><th scope="col">資源</th><th scope="col">評分</th><th scope="col">適合誰／讀什麼</th></tr>
@@ -588,6 +682,8 @@ SDK 會執行命令並保存 session state，不能把它當成普通 stateless 
 <tr><td><a href="https://github.com/wshobson/agents">agents</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>從實際 Agent 定義觀察 harness 的可讀性與權限表面。</td></tr>
 </tbody>
 </table>
+
+<small>資料查核：2026-08-29 UTC</small>
 
 <a id="-進入-stage-6-前的自我檢查"></a>
 

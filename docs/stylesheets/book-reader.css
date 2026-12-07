@@ -1,0 +1,15 @@
+/* Match the companion site's reading contrast in mdBook's dark themes. */
+.coal, .navy, .ayu {
+  --fg: #f5f5f4;
+  --links: #aebfff;
+  --sidebar-active: #c2d2ff;
+  --icons: #aab7c7;
+}
+:is(.coal, .navy, .ayu) .content :is(h1, h2, h3) { color: #fff; }
+.content :is(h1, h2, h3) { font-weight: 750; }
+.content img { height: auto; max-width: 100%; }
+.content :is(th, td) { overflow-wrap: anywhere; }
+
+.content .book-roadmap-dark,
+:is(.coal, .navy, .ayu) .content .book-roadmap-light { display: none; }
+:is(.coal, .navy, .ayu) .content .book-roadmap-dark { display: block; }

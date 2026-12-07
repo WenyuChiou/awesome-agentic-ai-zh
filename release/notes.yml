@@ -1,39 +1,38 @@
 schema_version: 1
-release_version: v2026.11.25
+release_version: v2026.12.06
 changes:
-- id: qwen4-max-glm54
+- id: stage1-agent-use-cases
+  category: curriculum
+  zh-TW: Stage 1 在選模型前先介紹 Agent 的四種常見用途。個人 Agent 幫你找開會時間，程式開發 Agent 改程式並跑測試，研究 Agent 查找並核對資料，業務流程 Agent 幫忙分類客服案件。行事曆範例示範先找時間，等你確認才寄出邀請。
+  zh-Hans: Stage 1 在选模型前先介绍 Agent 的四种常见用途。个人 Agent 帮你找开会时间，编程 Agent 改代码并跑测试，研究 Agent 查找并核对资料，业务流程 Agent 帮忙给客服工单分类。日历示例演示先找时间，等你确认才发出邀请。
+  en: Stage 1 introduces four common Agent uses before model selection. Personal agents find meeting times, coding agents edit code and run tests, research agents find and check sources, and business workflow agents sort support tickets. The calendar example finds a time and waits for your approval before sending an invitation.
+  links:
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/414
+- id: stage1-model-index
   category: model-reference
-  zh-TW: Stage 1 更新 Qwen4-Max 的託管 API、1M token 上下文和區域價格。GLM-5.4 已提供給 Coding Plan 使用者，公開模型 API 仍待安全評估。保留 GLM-5.3 API 資料和本機練習。修復四個 Mistral 官方連結，並標示 Medium 3.5 已棄用。
-  zh-Hans: Stage 1 更新 Qwen4-Max 的托管 API、1M token 上下文和地区价格。GLM-5.4 已提供给 Coding Plan 用户，公开模型 API 仍待安全评估。保留 GLM-5.3 API 资料和本地练习。修复四个 Mistral 官方链接，并标明 Medium 3.5 已弃用。
-  en: Stage 1 updates the Qwen4-Max hosted API, 1M-token context, and regional pricing. GLM-5.4 is available to Coding Plan users, and the public model API is pending a security assessment. The GLM-5.3 API reference and local exercises stay in place. Four official Mistral links were repaired and Medium 3.5 is marked deprecated.
+  zh-TW: Stage 1 的模型索引分成四組。本機或自架、一般雲端 API、雲端高階模型，以及同一家族兼有雲端和可下載的版本。點選模型就能跳到對應家族的詳表。
+  zh-Hans: Stage 1 的模型索引分成四组。本地或自建、常用云端 API、云端高性能模型，以及同一家族同时有云端和可下载的版本。点击模型即可跳到对应家族的详细表格。
+  en: The Stage 1 model index has four groups. These cover local or self-hosted models, general-purpose cloud APIs, frontier cloud models, and families with both cloud and downloadable versions. Select a model to open its family’s reference table.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/388
-- id: catalog-safety-mirrors
-  category: learning-safety
-  zh-TW: 英文與簡中 MCP／Skills 目錄補齊 15 類原有的使用與安全提醒，讀者展開項目前就能看到。同步修正 GLM-4.5 的來源說明。
-  zh-Hans: 英文与简中 MCP／Skills 目录补齐 15 类原有的使用与安全提醒，读者展开项目前就能看到。同步修正 GLM-4.5 的来源说明。
-  en: The English and Simplified Chinese MCP and Skills catalogs add 15 existing usage and safety notes above the expandable entries. The GLM-4.5 source note also matches the Traditional Chinese catalog.
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/415
+- id: scoped-verification-dates
+  category: model-reference
+  zh-TW: 把查核日期移到對應的模型或資源表格下方。Gemini 的日期標明各自查了哪些項目，Haiku 5.5 的升級提醒和日期放在 Claude 詳表後。
+  zh-Hans: 把核查日期移到对应的模型或资源表格下方。Gemini 的日期标明各自核查了哪些项目，Haiku 5.5 的升级提醒和日期放在 Claude 详细表格后。
+  en: Verification dates now sit below the relevant model or resource table. Each Gemini date says what was checked. The Haiku 5.5 upgrade note and its verification date follow the Claude table.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/387
-- id: pagekin-embedding-migration
-  category: learning-resources
-  zh-TW: 進階 RAG 新增 Pagekin 的選讀案例。換 Embedding 模型時，讀者可以看懂怎麼保留舊索引和全文搜尋，等新索引通過檢查再切換。可直接閱讀設計紀錄。
-  zh-Hans: 进阶 RAG 新增 Pagekin 的选读案例。换 Embedding 模型时，读者可以看懂怎么保留旧索引和全文搜索，等新索引通过检查再切换。可直接阅读设计记录。
-  en: Advanced RAG adds an optional Pagekin reading case. It shows how to preserve the old index and full-text search while changing the Embedding model, then switch after checking the new index. The design record is available to read directly.
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/415
+- id: product-brand-marks
+  category: website
+  zh-TW: 三語 README、文件站首頁與日常使用者路線新增 Muse 和 Grok Bot 的標誌與入口。Stage 1 的模型家族標題也補上品牌標誌。
+  zh-Hans: 三语 README、文档站首页与日常使用者路线新增 Muse 和 Grok Bot 的标志与入口。Stage 1 的模型家族标题也补上品牌标志。
+  en: The three READMEs, documentation homepages, and everyday-user paths add marks and links for Muse and Grok Bot. Stage 1 model family headings also get brand marks.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/389
-- id: dependency-review-action-501
-  category: maintenance
-  zh-TW: PR 的相依套件檢查更新到 Dependency Review 5.0.1，採用官方發布的固定提交。
-  zh-Hans: PR 的依赖检查更新到 Dependency Review 5.0.1，采用官方发布的固定提交。
-  en: PR dependency checks now use Dependency Review 5.0.1, pinned to the official release commit.
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/415
+- id: reader-navigation-and-book
+  category: website
+  zh-TW: 深色模式的文字更清楚，頁面大標和右側目錄更容易辨認。學習指南可直接跳到範例執行步驟、練習步驟、卡關說明和個人進度清單。書本版修復圖片和內部連結。
+  zh-Hans: 深色模式的文字更清楚，页面大标题和右侧目录更容易辨认。学习指南可直接跳到示例运行步骤、练习步骤、常见问题和个人进度清单。书本版修复了图片和内部链接。
+  en: Dark mode text is easier to read, and page titles and the table of contents are clearer. The learning guide links to the starter instructions, practice steps, troubleshooting, and personal progress checklist. The book edition fixes images and internal links.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/384
-
-- id: ui-tars-archive-status
-  category: reference-maintenance
-  zh-TW: Stage 8 將已封存的 UI-TARS-desktop 標為歷史設計參考。若要試跑，請使用隔離的測試環境。
-  zh-Hans: Stage 8 将已归档的 UI-TARS-desktop 标为历史设计参考。如果试跑，请使用隔离的测试环境。
-  en: Stage 8 marks the archived UI-TARS-desktop repository as a historical design reference. Use an isolated test environment if you try it.
-  links:
-  - https://github.com/bytedance/UI-TARS-desktop
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/413

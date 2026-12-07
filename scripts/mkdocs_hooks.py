@@ -57,6 +57,10 @@ _HTML_LINK = re.compile(
     r'(?P<href>[^"\']+)(?P=quote)',
     re.IGNORECASE,
 )
+_BRAND_ASSET = re.compile(
+    r'(?P<attr>\b(?:src|srcset)=")(?:\.\./)*'
+    r'(?P<path>resources/ui/brands/[a-z-]+\.(?:svg|png|webp))(?=")'
+)
 _GITHUB_BLOB_ROOT = "https://github.com/WenyuChiou/awesome-agentic-ai-zh/blob/main/"
 _THEME_SEARCH_SHARE = re.compile(
     r'(<a\b(?=[^>]*\bdata-md-component=["\']search-share["\'])'
@@ -68,6 +72,41 @@ _LANGUAGE_ALTERNATE_LINK = re.compile(
     r'(?=[^>]*\bhreflang=["\'][^"\']+["\'])[^>]*>\s*',
     re.IGNORECASE,
 )
+_PAGE_TITLE = re.compile(r"<h1\b[^>]*>")
+_PAGE_TITLE_ICONS = {
+    "stages/00-foundations": "setup",
+    "stages/01-llm-basics": "model",
+    "stages/02-prompt-engineering": "prompt",
+    "stages/03-tool-use-and-hello-agent": "tools",
+    "stages/04-agent-frameworks": "branches",
+    "stages/05-claude-code-ecosystem": "ecosystem",
+    "stages/06-memory-rag": "memory",
+    "stages/07-multi-agent-production": "launch",
+    "stages/07.5-advanced-agentic-concepts": "reading",
+    "stages/08-agent-interfaces": "interface",
+    "tracks/cli/A1-cli-intro": "terminal",
+    "tracks/cli/A2-cli-workflow": "workflow",
+    "tracks/cli/A3-cli-production": "integrate",
+    "branches/for-researcher": "researcher",
+    "branches/for-developer": "developer",
+    "branches/for-teacher": "teacher",
+    "branches/for-knowledge-worker": "knowledge-worker",
+    "branches/for-everyday-users": "everyday-users",
+}
+
+_STAGE_5 = "stages/05-claude-code-ecosystem"
+_STAGE_5_OPENING = re.compile(
+    r"\A\s*(?P<title><h1\b[^>]*>.*?</h1>)"
+    r"(?P<metadata>\s*(?:<!--.*?-->\s*)*)"
+    r"(?P<lead><p>.*?</p>)",
+    re.DOTALL,
+)
+_STAGE_5_LINKS = {
+    "zh-TW": ("skillskillmd", "認識 Skill", "練習-2把重複流程做成-skill", "動手做 Skill"),
+    "zh-Hans": ("skillskillmd", "认识 Skill", "练习-2把重复流程做成-skill", "动手做 Skill"),
+    "en": ("skill-skillmd", "Learn about Skills",
+           "exercise-2-turn-a-repeated-workflow-into-a-skill", "Build a Skill"),
+}
 
 # Markdown renders a standalone image as ``<p><img ...></p>``.  Diagram text is
 # intentionally kept in the PNG so GitHub and the docs site show the same visual,
@@ -135,6 +174,29 @@ def _set_attribute(tag: str, name: str, value: str) -> str:
     return _add_attribute(tag, name, value)
 
 
+def _dark_roadmap_url(src: str) -> str:
+    """Keep the same relative site prefix and locale as the cover artwork."""
+    return re.sub(
+        r"resources/diagrams/banner(\.en|\.zh-Hans)?\.(?:png|svg)$",
+        r"resources/ui/roadmaps/roadmap-dark\1.png",
+        src,
+    )
+
+
+def _theme_roadmap_link(content: str) -> str:
+    def replace(match: re.Match[str]) -> str:
+        href = match["href"]
+        if _dark_roadmap_url(href) == href:
+            return match[0]
+        # Each rendered locale homepage has locally staged artwork with the
+        # same basename. Link there instead of sending readers to GitHub.
+        light = "resources/diagrams/banner.png"
+        dark = _dark_roadmap_url(light)
+        return f'href="{light}" data-aaz-light-href="{light}" data-aaz-dark-href="{dark}"'
+
+    return re.sub(r'(?<=<a )href="(?P<href>[^"]+)"', replace, content)
+
+
 def _banner_html(image: str, src: str, locale: str, *, role_diagram: bool = False) -> str:
     """Ship one static image; the site script progressively enables motion."""
 
@@ -152,6 +214,10 @@ def _banner_html(image: str, src: str, locale: str, *, role_diagram: bool = Fals
             ("play-label", play), ("stop-label", stop), ("reduced-label", reduced),
         )
     )
+    if not role_diagram:
+        dark = _dark_roadmap_url(animated)
+        if dark != animated:
+            attributes += f' data-dark-src="{html_lib.escape(dark, quote=True)}"'
     hints = _ROLE_ROUTE_HINTS if role_diagram else _BANNER_ROUTE_HINTS
     hint = (
         '<p class="aaz-banner__route-hint">'
@@ -167,13 +233,19 @@ def _banner_html(image: str, src: str, locale: str, *, role_diagram: bool = Fals
     if role_diagram:
         alt = _attribute(image, "alt") or "diagram"
         aria_label = html_lib.escape(f"{label}: {alt}", quote=True)
+        summary = {
+            "zh-TW": "展開讀者分流圖",
+            "zh-Hans": "展开读者分流图",
+            "en": "Open the reader route diagram",
+        }.get(locale, "展開讀者分流圖")
         return (
+            f"<details><summary>{summary}</summary>\n"
             f'<figure class="aaz-diagram aaz-banner" {attributes}>\n'
             '<a class="aaz-diagram__image-link" '
             f'href="{html_lib.escape(static, quote=True)}" target="_blank" '
             f'rel="noopener" aria-label="{aria_label}">{image}</a>\n'
             f'<figcaption class="aaz-diagram__caption">{hint}{controls}</figcaption>\n'
-            "</figure>"
+            "</figure></details>"
         )
     return (
         f'<div class="aaz-banner" {attributes}>\n'
@@ -470,11 +542,95 @@ def on_page_markdown(markdown: str, *, page, config, files) -> str:
     return strip_github_language_switcher(markdown)
 
 
+def _stage_5_cover(content: str, *, locale: str, page_url: str) -> str:
+    from mkdocs.utils import get_relative_url
+
+    match = _STAGE_5_OPENING.match(content)
+    overview, overview_label, exercise, exercise_label = _STAGE_5_LINKS[locale]
+    if not match or not all(f'<h3 id="{fragment}">' in content for fragment in (overview, exercise)):
+        return content
+
+    title = match["title"]
+    number = '<span class="aaz-stage-cover__number">Stage 5'
+    if ">Stage 5 — " in title and "⭐⭐" in title:
+        number += ' <span class="aaz-stage-cover__rating">⭐⭐</span>'
+        title = title.replace("⭐⭐", "", 1)
+    title = title.replace(
+        ">Stage 5 — ",
+        f'>{number}</span><span class="aaz-stage-cover__sr-only"> — </span>',
+        1,
+    ).replace(
+        "（Claude Code Ecosystem）",
+        '<span class="aaz-stage-cover__sr-only">（Claude Code Ecosystem）</span>',
+        1,
+    )
+    art = get_relative_url("resources/ui/brands/claude.svg", page_url)
+    return (
+        '<header class="aaz-stage-cover">'
+        f'{title}{match["metadata"]}{match["lead"]}'
+        f'<img class="aaz-stage-cover__art" src="{art}" alt="" width="94" height="94" decoding="async">'
+        '<div class="aaz-stage-cover__links">'
+        f'<a href="#{overview}">{overview_label}</a>'
+        f'<a href="#{exercise}">{exercise_label}</a>'
+        '</div></header>'
+        + content[match.end():]
+    )
+
+
+_GUIDE_TITLES = {"zh-TW": "怎麼用這份教材", "zh-Hans": "怎么用这份教材", "en": "How to use this curriculum"}
+_GUIDE_LINKS = {
+    "zh-TW": ("快速掃讀", "先跑範例", "六步練習", "卡住時", "個人進度清單"),
+    "zh-Hans": ("快速浏览", "先跑示例", "六步练习", "卡住时", "个人进度清单"),
+    "en": ("Quick guide", "Run the starter", "Six steps", "Get unstuck", "Personal checklist"),
+}
+_GUIDE_FRAGMENTS = ("先認識-starterpy", "六步學習循環", "如果卡住")
+
+
+def _quick_guide(content: str, *, locale: str, page_url: str) -> str:
+    """Place jump links after the introduction without changing heading IDs."""
+    from mkdocs.utils import get_relative_url
+
+    opening = re.match(r"\s*<h1\b[^>]*>.*?</h1>\s*<p>.*?</p>", content, re.DOTALL)
+    if not opening or not all(f'id="{key}"' in content for key in _GUIDE_FRAGMENTS):
+        return content
+    title, *labels, checklist = _GUIDE_LINKS[locale]
+    jump_links = zip((f"#{key}" for key in _GUIDE_FRAGMENTS), labels, strict=True)
+    progress = get_relative_url(_site_path_for_source("PROGRESS.md", locale=locale), page_url)
+    links = [*jump_links, (progress, checklist)]
+    items = "".join(f'<li><a href="{href}">{label}</a></li>' for href, label in links)
+    panel = f'<nav class="aaz-quick-guide" aria-label="{title}"><strong>{title}</strong><ul>{items}</ul></nav>'
+    intro = re.sub(
+        r"(<h1\b[^>]*>)[^<]+(?=<a\b|</h1>)",
+        lambda match: match[1] + _GUIDE_TITLES[locale],
+        opening[0],
+        count=1,
+    )
+    return f"{intro}\n{panel}\n{content[opening.end():]}"
+
+
 def on_page_content(html: str, *, page, config, files) -> str:
+    from mkdocs.utils import get_relative_url
+
     src = (getattr(page.file, "src_path", "") or "").replace("\\", "/")
     del config, files
     html = rewrite_local_html_links(html, src_path=src, page_url=page.url)
-    return enhance_diagram_html(html, locale=_locale_for_page(src, page.url))
+    html = _BRAND_ASSET.sub(
+        lambda match: match["attr"] + get_relative_url(match["path"], page.url), html
+    )
+    locale = _locale_for_page(src, page.url)
+    if src == "docs/HOW_TO_USE.md":
+        html = _quick_guide(html, locale=locale, page_url=page.url)
+    if src.endswith(".md"):
+        stem, _ = _strip_locale_suffix(src)
+        if stem == "index":
+            html = _theme_roadmap_link(html)
+        if stem == _STAGE_5:
+            html = _stage_5_cover(html, locale=locale, page_url=page.url)
+        icon = _PAGE_TITLE_ICONS.get(stem)
+        if icon:
+            badge = f'<span class="aaz-glyph aaz-title-glyph aaz-glyph--{icon}" aria-hidden="true"></span>'
+            html = _PAGE_TITLE.sub(lambda match: match[0] + badge, html, count=1)
+    return enhance_diagram_html(html, locale=locale)
 
 
 def on_post_page(output: str, *, page, config) -> str:

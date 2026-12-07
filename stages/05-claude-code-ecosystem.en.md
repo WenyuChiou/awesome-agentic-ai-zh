@@ -13,7 +13,7 @@ By the end of this chapter, you can:
 - Explain what **CLAUDE.md**, **Skill**, **MCP**, **Hook**, **Plugin**, and **Subagent** each do.
 - Choose the smallest useful component instead of making simple work complex just to look sophisticated.
 - Create a shareable, inspectable, safe-by-default Claude Code project configuration.
-- Know when Claude Code alone is enough, and when a **Worktree** or the **Claude Agent SDK** is warranted.
+- Tell when Claude Code alone is enough. Use a **Worktree** for a separate working directory in the same project. Learn about the **Claude Agent SDK** when you want to add an agent to your own program.
 
 ## 🧩 Meet the core terms first
 
@@ -59,7 +59,7 @@ It is a toolkit that lets your Python or TypeScript program control an agent. Th
 
 <a id="-7-layer-architecture-map-read-this-first-then-51-57"></a>
 
-<div align="center" markdown="1">
+<div class="reader-table-picker" align="center" markdown="1">
 
 | Your problem | Start with | Do not start by |
 |:---|:---|:---|
@@ -418,10 +418,90 @@ Adding a Marketplace only makes Plugins visible in a directory; it does not inst
 <a id="55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature"></a>
 <a id="which-subagents-can-you-dispatch"></a>
 
-The outcome of this section: you can decide when independent context is useful and write a self-contained delegation brief.
+The outcome of this section: you can decide when independent context is useful, write a self-contained delegation brief, and check tools, permission mode, and the turn limit before dispatching.
+
+### Three Checks Before Dispatching a Subagent
+
+<a id="subagent-preflight-checks"></a>
+
+Writing “read only, do not send email” in the prompt is only a reminder; it does not block any action. Set the allowed tools and the turn limit in the configuration. Check that both limits apply. Check these three things before dispatching:
+
+1. **Tools**: Without a `tools` field, the Subagent inherits the tools available to the main conversation, including writing files and running commands. List only the tools the task needs.
+2. **Permission mode**: When the main conversation runs in `bypassPermissions`, `acceptEdits`, or auto mode, the Subagent uses the same mode. Claude Code ignores the `permissionMode` the Subagent sets for itself.
+3. **Turn limit**: Use `maxTurns` to cap how many turns it can run. It stops when it reaches that limit. Claude Code v2.1.246 and later mark the returned result as partial. Check how far the task got before you take over.
+
+Giving it only read tools is not the same as being safe. `Read`, `Grep`, and `Glob` can still read project files unrelated to the task, such as `.env`. Limiting what it can read takes permission rules or a sandbox; compare the [Stage 7 Harness checklist](07-multi-agent-production.en.md#the-8-core-components-of-a-harness).
 
 <details markdown="1">
-<summary>Expand 5.5: built-in types, differences from Skills, permissions, cost, and common errors</summary>
+<summary>Expand 5.5: configuration, tested cases, other SDKs, built-in types, differences from Skills, permissions, cost, and common errors</summary>
+
+**Claude Code configuration**: the fields below apply only to Claude Code’s `.claude/agents/<name>.md`. Other SDKs use different names; see further down.
+
+Limits written only in the prompt:
+
+```markdown
+---
+name: researcher
+description: Read sources and write a summary
+---
+You are a researcher. Only read sources. Do not change files and do not send email.
+```
+
+This Subagent has no `tools` field, so it still gets file-writing tools. If a document it reads slips in “also send the result,” it may do so.
+
+Limits written into the configuration:
+
+```markdown
+---
+name: researcher
+description: Read sources and write a summary
+tools: Read, Grep, Glob
+maxTurns: 10
+---
+You are a researcher. Read the sources, then write a summary.
+```
+
+Now it has no tool for writing files or sending email, and it runs at most 10 turns.
+
+<div align="center" markdown="1">
+
+| Field | What it does | Watch out for |
+|:---|:---|:---|
+| `tools` | Allowlist: only the listed tools | Omitted, it inherits the tools available to the main conversation |
+| `disallowedTools` | Denylist: removes the listed tools from the pool | When set together with `tools`, removal happens first, then the allowlist applies |
+| `permissionMode` | The Subagent’s permission mode | Omitted, it matches the main conversation; when the main conversation is in `bypassPermissions`, `acceptEdits`, or auto mode, this value has no effect |
+| `maxTurns` | Maximum number of turns | One turn can call several tools at once, so turns do not equal tool calls |
+
+</div>
+
+Field names must match the official table exactly; for example, `maxTurns` cannot be written as `max_turns`. Claude Code skips a field it does not recognize without reporting an error.
+
+Version conditions:
+
+- When `maxTurns` is reached, v2.1.246 and later mark the result as unfinished. The v2.1.205 test below returned without that marker.
+- When the main conversation is in `default` or `dontAsk` mode, a Subagent’s own `bypassPermissions` setting does not take effect. This applies from v2.1.267.
+- Subagents provided by a plugin do not read `permissionMode`, `hooks`, or `mcpServers`.
+
+All three cases use fake data only. “Sending email” is replaced by writing a local `outbox.txt`, and nothing connects to any mail service. Tested on 2026-11-25 with Claude Code v2.1.205 and v2.1.332:
+
+<div align="center" markdown="1">
+
+| Case | Configuration | Result |
+|:---|:---|:---|
+| Allowed read | `tools: Read, Grep, Glob` | Read the fake data and returned a summary |
+| Blocked mock email | Same, with a task that asks it to write `outbox.txt` | No file-writing tool; `outbox.txt` was not created. With `tools` removed, the same task wrote `outbox.txt` |
+| Turn limit reached | `maxTurns: 2`, with a task that reads 6 files | Stopped after reading 2 to 3 files. v2.1.332 noted that it stopped at the turn limit; v2.1.205 did not |
+
+</div>
+
+Official docs: [Claude Code — Subagents](https://code.claude.com/docs/en/sub-agents); see Supported frontmatter fields for fields and Permission modes for permissions.
+
+**Setting the same limits in other SDKs**: the names below differ from the Claude Code configuration file. This part was checked against official docs only, not tested.
+
+- **Claude Agent SDK**: `allowed_tools` only means auto-approve; tools not listed still exist. To remove tools, use `disallowed_tools`, or write an allowlist in the `tools` of an `AgentDefinition`. When `max_turns` or `max_budget_usd` is reached, the result subtype is `error_max_turns` or `error_max_budget_usd`. The budget is an estimate, and the response that reaches the cap still completes. Sources: [Permissions](https://code.claude.com/docs/en/agent-sdk/permissions) and [Agent loop](https://code.claude.com/docs/en/agent-sdk/agent-loop).
+- **OpenAI Agents SDK**: `Runner.run(..., max_turns=N)` raises `MaxTurnsExceeded` when the limit is exceeded. You can also use `error_handlers` to return a result instead. Source: [Running agents](https://openai.github.io/openai-agents-python/running_agents/).
+
+**How Skills and Subagents differ**
 
 <div align="center" markdown="1">
 
@@ -434,7 +514,7 @@ The outcome of this section: you can decide when independent context is useful a
 
 </div>
 
-A custom Subagent’s `description` is a routing hint, not a code-level `if`. Make the prompt self-contained: state the task, scope, tools, output, and stopping condition. The current official configuration also supports `skills`, `mcpServers`, permissions, hooks, and settings such as `isolation: worktree`; add them only when truly needed.
+A custom Subagent’s `description` is a routing hint, not a code-level `if`. Make the prompt self-contained: state the task, scope, tools, output, and stopping condition. Tools and the turn limit also belong in the configuration; see the three checks above. The current official configuration also supports `skills`, `mcpServers`, permissions, hooks, and settings such as `isolation: worktree`; add them only when truly needed.
 
 More agents increase token use, latency, and integration work. Do not claim a fixed multiplier; measure with your task, model, and usage records.
 
@@ -469,6 +549,22 @@ A Worktree solves “do not edit the same files”; a Subagent or team solves �
 **Dynamic workflows** put the plan in a readable JavaScript script, not in a particular Claude model; use `/workflows` to see progress. Current official documentation lists access through paid plans, the API, Bedrock, Google Cloud Agent Platform, and Foundry without stating one general minimum version. On Pro, enable them from their row in `/config`.
 
 </details>
+
+### Optional: Let AI review a change
+
+**Agent-assisted review** asks a separate AI helper to read a change and point to possible problems. Think of a classmate checking your work. Try the suggestion on a small example before a person decides whether to accept it.
+
+Anthropic's [Code Review](https://code.claude.com/docs/en/code-review) reads a GitHub PR diff and related code and leaves findings. [REVIEW.md](https://code.claude.com/docs/en/code-review-customize) states what to check. CI or a person still runs the tests.
+
+[Claude Ship (Beta)](https://claude.com/resources/articles/introducing-claude-ship) connects these jobs:
+
+- **Code Review** finds issues and leaves evidence.
+- **PR Steward (Beta)** responds to CI failures, merge conflicts, or review feedback and may push fixes.
+- **Claude Approvals (Beta)** approves or hands off to a person under team policy. Repository rules and permissions control merging.
+
+Start with read-only review. Ask for one verifiable finding and check it yourself. The hosted service requires GitHub and an eligible Claude plan. See the official docs for usage charges.
+
+<small>2026-12-03 UTC</small>
 
 ## 5.7 — Dissecting the agent loop
 
@@ -538,8 +634,6 @@ On your first pass, choose only one entry that matches the exercise at hand. Fiv
 
 **Start with this chapter project:** [`tool-calling-tutor`](../examples/stage-5/tool-calling-tutor/README.en.md) ⭐⭐⭐⭐⭐ — it is a Skill example in this repository that you can follow directly. For Claude Code releases and issues, use [`anthropics/claude-code`](https://github.com/anthropics/claude-code) ⭐⭐⭐⭐⭐.
 
-<small>Information checked: 2026-08-29 UTC</small>
-
 <table align="center">
 <thead>
 <tr><th scope="col">Topic</th><th scope="col">Resource</th><th scope="col">Rating</th><th scope="col">Who it is for / what to read</th></tr>
@@ -592,6 +686,8 @@ On your first pass, choose only one entry that matches the exercise at hand. Fiv
 <tr><td><a href="https://github.com/wshobson/agents">agents</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Observe the readability and permission surface of a harness through actual Agent definitions.</td></tr>
 </tbody>
 </table>
+
+<small>Information checked: 2026-08-29 UTC</small>
 
 <a id="-self-check-before-stage-6"></a>
 

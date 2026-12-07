@@ -146,7 +146,7 @@ python starter.py
 <a id="練習-5long-term-memory"></a>
 ### 練習 5：記住一項偏好
 
-**成果：** 本練習只會在程式仍執行時新增、搜尋並讀回一項偏好；暫存資料不代表長期持久記憶。
+**成果：** 存入一項偏好，並在同一次執行中搜尋、讀回它。預設會把資料保存在本機的 `.stage06-memory`。要檢查關掉程式再開時能否讀回，請跑下方 README 指出的測試。
 
 ```powershell
 cd examples/stage-6/05-long-term-memory
@@ -225,8 +225,6 @@ RAG 有兩條路：一條先整理資料，一條在問題來時找資料。
 
 這裡只保留做出 Stage 6 基線需要的工具。進階技巧與 Memory 專案已移到上方兩個獨立頁面，避免一張表混在一起。
 
-<small>資料查核：2026-08-30 UTC</small>
-
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="精選專案與學習資源">
 <table align="center">
   <thead><tr><th scope="col">分類</th><th scope="col">專案／文件</th><th scope="col">評分</th><th scope="col">用途</th><th scope="col">限制</th></tr></thead>
@@ -247,6 +245,8 @@ RAG 有兩條路：一條先整理資料，一條在問題來時找資料。
   </tbody>
 </table>
 </div>
+
+<small>資料查核：2026-08-30 UTC</small>
 
 ## ✅ 進入 Stage 7 前的自我檢查
 
