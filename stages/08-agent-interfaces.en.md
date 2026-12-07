@@ -346,7 +346,7 @@ On a test site, connect observe → propose actions → policy check → approve
 
 [Perplexity's BrowseSafe response](https://www.perplexity.ai/hub/blog/browsesafe) explains its defense direction, but a provider classifier does not replace isolation, allowlists, approvals, and verification.
 
-The Amazon case should not be reduced to “one browser was banned from Amazon.” The [Ninth Circuit opinion dated 2026-08-04](https://cdn.ca9.uscourts.gov/datastore/opinions/2026/08/04/26-1444.pdf) discusses a district-court preliminary injunction concerning password-protected Amazon sections. The [district court order](https://cases.justia.com/federal/district-courts/california/candce/3%3A2025cv09514/459191/81/0.pdf) gives the fuller scope. This is litigation context, not legal advice or a universal product-availability rule.
+The Amazon case should not be reduced to “one browser was banned from Amazon.” The [Ninth Circuit opinion dated 2026-08-04](https://cdn.ca9.uscourts.gov/datastore/opinions/2026/08/04/26-1444.pdf) discusses a district-court preliminary injunction concerning password-protected Amazon sections. The [district court order (GovInfo)](https://www.govinfo.gov/content/pkg/USCOURTS-cand-3_25-cv-09514/pdf/USCOURTS-cand-3_25-cv-09514-0.pdf) gives the fuller scope. This is litigation context, not legal advice or a universal product-availability rule.
 
 </details>
 
