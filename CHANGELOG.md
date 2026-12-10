@@ -6,6 +6,10 @@ Format: `YYYY-MM-DD · category · 1-line summary (commit-sha)`.
 
 ---
 
+## 2026-12-07
+
+- **resources / MCP 與 Skills 目錄** · 三語新增 Heym。用一個只回傳文字的流程，示範如何限制具名 MCP 伺服器可用的工具。保留投稿者試過的 v0.0.165 本機練習，附上授權限制和清理步驟。同步重建儲存庫查核快照。
+
 ## 2026-12-06
 
 - **links / 發布後連結複查** · 三語 Stage 8 和查核清單改用 BrowseSafe 官方文章的直接網址。三語環境設定指南更新為 Mistral Vibe（原 Le Chat），並指向現行官方說明。
