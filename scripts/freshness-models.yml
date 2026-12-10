@@ -390,7 +390,7 @@ stage08_fact_pack:
     brave_indirect_prompt_injection: 'https://brave.com/blog/comet-prompt-injection/'
     perplexity_browsesafe: 'https://www.perplexity.ai/hub/blog/browsesafe'
     ninth_circuit_opinion: 'https://cdn.ca9.uscourts.gov/datastore/opinions/2026/08/04/26-1444.pdf'
-    district_court_order: 'https://cases.justia.com/federal/district-courts/california/candce/3%3A2025cv09514/459191/81/0.pdf'
+    district_court_order: 'https://www.govinfo.gov/content/pkg/USCOURTS-cand-3_25-cv-09514/pdf/USCOURTS-cand-3_25-cv-09514-0.pdf'
 
 researcher_path_fact_pack:
   canonical: 'branches/for-researcher.md'

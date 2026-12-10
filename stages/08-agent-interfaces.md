@@ -344,7 +344,7 @@ print("policy checks passed")
 
 [Perplexity 的 BrowseSafe 回應](https://www.perplexity.ai/hub/blog/browsesafe)說明其防禦方向，但供應商的 classifier 不能取代 isolation、allowlist、approval 與驗證。
 
-Amazon 案件也不能簡化成「某 browser 被全面禁止存取 Amazon」。[第九巡迴上訴法院 2026-08-04 意見](https://cdn.ca9.uscourts.gov/datastore/opinions/2026/08/04/26-1444.pdf)討論的是 district court 對 password-protected Amazon sections 的 preliminary injunction；[district court order](https://cases.justia.com/federal/district-courts/california/candce/3%3A2025cv09514/459191/81/0.pdf)提供較完整範圍。這是訴訟脈絡，不是法律建議，也不是所有網站的通用產品狀態。
+Amazon 案件也不能簡化成「某 browser 被全面禁止存取 Amazon」。[第九巡迴上訴法院 2026-08-04 意見](https://cdn.ca9.uscourts.gov/datastore/opinions/2026/08/04/26-1444.pdf)討論的是 district court 對 password-protected Amazon sections 的 preliminary injunction；[地方法院的裁定（GovInfo）](https://www.govinfo.gov/content/pkg/USCOURTS-cand-3_25-cv-09514/pdf/USCOURTS-cand-3_25-cv-09514-0.pdf)提供較完整範圍。這是訴訟脈絡，不是法律建議，也不是所有網站的通用產品狀態。
 
 </details>
 

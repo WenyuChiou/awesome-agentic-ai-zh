@@ -9,9 +9,14 @@ import struct
 from pathlib import Path
 
 import pytest
+import yaml
 
 
 ROOT = Path(__file__).resolve().parents[1]
+DISTRICT_COURT_ORDER = (
+    "https://www.govinfo.gov/content/pkg/USCOURTS-cand-3_25-cv-09514/"
+    "pdf/USCOURTS-cand-3_25-cv-09514-0.pdf"
+)
 PAGES = {
     "zh-TW": ROOT / "stages/08-agent-interfaces.md",
     "en": ROOT / "stages/08-agent-interfaces.en.md",
@@ -480,6 +485,13 @@ def test_copyable_policy_is_identical_and_fails_closed() -> None:
     assert check_action("http://example.com/page", "read") == "BLOCK"
     assert check_action("https://user@example.com/page", "read") == "BLOCK"
     assert check_action("https://example.com.evil.test/page", "read") == "BLOCK"
+
+
+def test_stage08_cites_the_govinfo_court_order_in_all_locales() -> None:
+    sources = yaml.safe_load((ROOT / "scripts/freshness-models.yml").read_text(encoding="utf-8"))
+    assert sources["stage08_fact_pack"]["official_sources"]["district_court_order"] == DISTRICT_COURT_ORDER
+    for page in PAGES.values():
+        assert f"]({DISTRICT_COURT_ORDER})" in page.read_text(encoding="utf-8"), page
 
 
 @pytest.mark.parametrize("locale", PAGES)
