@@ -70,6 +70,21 @@
 
 ---
 
+### [oleg-x402-tools](https://x402.fored.id) ⭐⭐⭐⭐
+
+<div align="center" markdown="1">
+
+| 欄位 | 內容 |
+|:---|:---|
+| 提供方式 | Remote MCP（`https://x402.fored.id/mcp`）；Streamable HTTP；x402 v2 Base USDC 按次付費（免申請 API key） |
+| 範圍 | 342 條路由 / 679 個 MCP 工具（DNS/TLS、HTTP 安全標頭、OpenAPI 檢查、RDAP、郵件驗證、供應鏈稽核） |
+
+</div>
+
+**教什麼**：示範如何透過 x402 v2 按次微支付消除 API key 申請摩擦，讓自主 agent 直接呼叫驗證與開發者工具型 MCP server。
+**適合誰**：正在建置需要即時基礎設施、安全與套件供應鏈檢查能力的 agent 開發者。
+**備註**：即時目錄位於 `https://x402.fored.id/.well-known/x402`。
+
 ## 1. 筆記 / 知識庫
 
 要讓 Agent 查筆記或知識庫，先確認它能看到哪些頁面，以及是否真的需要寫入。

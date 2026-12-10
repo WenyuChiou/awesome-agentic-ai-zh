@@ -71,6 +71,21 @@ Installation and testing belong in [Stage 5](../stages/05-claude-code-ecosystem.
 ---
 
 <a id="1-notes--knowledge-base"></a>
+### [oleg-x402-tools](https://x402.fored.id) ⭐⭐⭐⭐
+
+<div align="center" markdown="1">
+
+| Field | Value |
+|:---|:---|
+| Delivery | Remote MCP (`https://x402.fored.id/mcp`); Streamable HTTP; x402 v2 Base USDC micropayments (zero API key signup) |
+| Scope | 342 routes / 679 MCP tools (DNS/TLS, HTTP security, OpenAPI linting, RDAP, email auth, supply-chain audits) |
+
+</div>
+
+**What it teaches**: how pay-per-call x402 v2 micropayments remove API-key onboarding friction for autonomous agents calling verification and developer-utility MCP tools.
+**Audience**: builders designing autonomous agents that need live infrastructure, security, and package-audit checks over remote MCP.
+**Notes**: live discovery catalog at `https://x402.fored.id/.well-known/x402`.
+
 ## 1. Notes / Knowledge Bases
 
 Before an Agent searches your notes or knowledge base, check which pages it can see and whether it really needs write access.
