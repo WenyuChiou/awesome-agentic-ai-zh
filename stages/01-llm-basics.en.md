@@ -766,7 +766,7 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
     <tr><td>Sol 6.2 · $2/$0.10/$2.50/$10</td></tr>
     <tr><td>Terra 6.1 · $1/$0.05/$1.25/$5</td></tr>
     <tr><td>Luna · $0.10/$0.01/$0.125/$0.50</td></tr>
-    <tr><td>12-hour cache writes · Astra 6.3 costs $20 for short context and $40 for long context. Short-context rates for Sol 6.2, Terra 6.1, and Luna are $5, $2.50, and $0.25.</td></tr>
+    <tr><td>12-hour cache writes · Astra 6.3 costs $20 for short context and $40 for long context. Short context: Sol 6.2 costs $5, Terra 6.1 costs $2.50, and Luna costs $0.25.</td></tr>
   </tbody>
   <tbody data-field="use">
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Good for</th><td>Astra 6.3 for complex coding or research. Sol 6.2 for everyday coding and Agent work.</td></tr>
@@ -774,9 +774,9 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
     <tr><td>Terra 6.1 for images and on-screen actions. Luna for simple, repeated tasks.</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Limits</th><td>Use the Responses API for Agent tool calls. Fixed reasoning effort starts at <code>low</code> for Astra 6.3 and Sol 6.2.</td></tr>
-    <tr><td>For these four models, requests above 272K input tokens use long-context rates for the entire request. Input and cache rates double. Output costs 1.5 times as much.</td></tr>
-    <tr><td>Batch costs half of Standard and Fast costs twice as much at the same context length. Astra 6.3 supports neither Flex nor Ultrafast. Terra 6.1 and Luna also have half-price Flex.</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Limits</th><td>Use the Responses API for Agent tool calls. Terra 6.1 cannot call tools through Chat Completions. Fixed reasoning effort starts at <code>low</code> for Astra 6.3 and Sol 6.2.</td></tr>
+    <tr><td>For these four models, requests above 272K input tokens use long-context rates for the entire request. Input and cache cost 2 times as much. Output costs 1.5 times as much.</td></tr>
+    <tr><td>Batch costs half of Standard and Fast costs 2 times as much at the same context length. Astra 6.3 supports neither Flex nor Ultrafast. Terra 6.1 and Luna also have half-price Flex.</td></tr>
   </tbody>
   <tbody data-field="sources">
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Official source</th><td><a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra">GPT-6.3 Astra</a> · <a href="https://developers.openai.com/api/docs/models/gpt-6.2-sol">GPT-6.2 Sol</a></td></tr>

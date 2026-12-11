@@ -774,7 +774,7 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
     <tr><td>Terra 6.1 適合看圖與操作畫面。Luna 適合簡單、重複任務。</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">限制</th><td>Agent 要呼叫工具，先用 Responses API。Astra 6.3 與 Sol 6.2 的固定推理強度從 <code>low</code> 起。</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">限制</th><td>Agent 要呼叫工具，先用 Responses API。Terra 6.1 的 Chat Completions 無法呼叫工具。Astra 6.3 與 Sol 6.2 的固定推理強度從 <code>low</code> 起。</td></tr>
     <tr><td>這四款模型超過 272K 輸入時，整次請求改採長上下文費率。輸入與快取為 2 倍，輸出為 1.5 倍。</td></tr>
     <tr><td>Batch 為 Standard 半價，Fast 為 2 倍，皆依同等上下文長度計算。Astra 6.3 不支援 Flex 或 Ultrafast。Terra 6.1／Luna 有半價 Flex。</td></tr>
   </tbody>
