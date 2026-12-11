@@ -311,7 +311,7 @@ VISIBLE_LANDMARKS = {
 }
 
 RESOURCE_STATUS = {
-    "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet": "research-preview",
+    "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet": "commercial",
     "https://instinct.com/": "commercial",
     "https://tab.bot/": "commercial",
     "https://www.tomo.ai/about": "commercial",
@@ -1112,10 +1112,11 @@ def test_everyday_user_personal_agents_are_visible_products_with_scoped_verifica
     for url in (
         "https://learn.chatgpt.com/docs/dots",
         "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/",
-        "https://about.fb.com/news/2026/09/introducing-muse-small-business/",
+        "https://www.facebook.com/business/news/more-ways-to-grow-your-small-business-with-muse",
         "https://docs.x.ai/grok-bot/overview",
         "https://docs.x.ai/build/overview",
-        "https://x.ai/news/team-bots",
+        "https://grok.com/news/grok-bot-1-0",
+        "https://docs.grok.com/x-subscription/grok-bot",
     ):
         assert url in details, (locale, url)
     assert FRESHNESS["everyday-user"] in text
@@ -1143,47 +1144,34 @@ def test_everyday_user_dots_keeps_rollout_plan_age_region_and_admin_limits(local
 
 
 @pytest.mark.parametrize("locale", ("zh-TW", "en", "zh-Hans"))
-def test_everyday_user_muse_keeps_canada_business_update_and_action_approval(locale: str) -> None:
-    bullet = _personal_agent_bullet(locale, "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/")
-    for term in ("2026-09-29", "Muse for Small Business", "skills", "connectors"):
-        assert term in bullet, (locale, term)
-    required = {
-        "zh-TW": ("確認美國與加拿大可用", "Meta 表示發布、傳送與花費須先取得你的批准", "Muse 是產品；Muse Spark 是模型", "Muse Code 是在終端機工作的 coding agent"),
-        "en": ("confirms US and Canada access", "Meta says publishing, sending, and spending require your approval", "Muse is the product; Muse Spark is a model", "Muse Code is a terminal coding agent"),
-        "zh-Hans": ("确认美国与加拿大可用", "Meta 表示发布、发送与花费须先取得你的批准", "Muse 是产品；Muse Spark 是模型", "Muse Code 是在终端工作的 coding agent"),
+def test_everyday_user_muse_shows_taiwan_and_keeps_action_approval(locale: str) -> None:
+    url = "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"
+    bullet = _personal_agent_bullet(locale, url)
+    visible = _without_details(PAGES["everyday-user"][locale].read_text(encoding="utf-8"))
+    row = _row_for_url(visible, url)
+    taiwan, approval = {
+        "zh-TW": ("台灣", "發布、傳送與花費前須請你批准"),
+        "en": ("Taiwan", "asks before publishing, sending, or spending"),
+        "zh-Hans": ("台湾", "发布、发送与花费前须请你批准"),
     }[locale]
-    assert all(term in bullet for term in required), locale
+    assert taiwan in row and taiwan in bullet
+    assert all(term in bullet for term in ("2026-12-10", "Muse Spark", "Muse Code", approval))
 
 
 @pytest.mark.parametrize("locale", ("zh-TW", "en", "zh-Hans"))
-def test_everyday_user_grok_bot_keeps_shared_computer_and_team_beta_boundaries(locale: str) -> None:
+def test_everyday_user_grok_bot_keeps_shared_workspace_and_plan_boundaries(locale: str) -> None:
     bullet = _personal_agent_bullet(locale, "https://docs.x.ai/grok-bot/overview")
-    required = {
-        "zh-TW": (
-            "持續保留狀態的雲端電腦", "瀏覽器、檔案與終端機",
-            "需付費 Cursor 方案或連結符合資格的 SuperGrok 方案",
-            "同一帳號的 Bots 共用電腦、檔案、瀏覽器工作階段與 App 登入。不能當成彼此隔離",
-            "2026-09-28 Team Bots 更新", "加入 public beta", "public beta 支援 Teams 與 Enterprise 方案", "共用 skills、工具並在 Slack 協作",
-            "Grok Bot 是產品，不是 Grok 模型名稱", "不是寫程式用的 [Grok Build]",
-        ),
-        "en": (
-            "browser, files, and terminal on a persistent cloud computer",
-            "access needs a paid Cursor plan or an eligible linked SuperGrok plan",
-            "Bots on the same account share the computer, files, browser sessions, and app logins, so do not treat them as isolated from one another",
-            "2026-09-28 Team Bots update", "public beta for Teams and Enterprise", "shared skills and tools and Slack collaboration",
-            "Grok Bot is a product, not a Grok model name or the coding agent [Grok Build]",
-        ),
-        "zh-Hans": (
-            "持续保留状态的云电脑", "浏览器、文件与终端",
-            "需付费 Cursor 方案或连接符合资格的 SuperGrok 方案",
-            "同一账号的 Bots 共享电脑、文件、浏览器会话与 App 登录。不能把它们当成彼此隔离",
-            "2026-09-28 Team Bots 更新", "加入 public beta", "public beta 支持 Teams 与 Enterprise 方案", "共享 skills、工具并在 Slack 协作",
-            "Grok Bot 是产品，不是 Grok 模型名称", "不是用于编程的 [Grok Build]",
-        ),
-    }[locale]
-    assert all(term in bullet for term in required), locale
-    row = _row_for_url(PAGES["everyday-user"][locale].read_text(encoding="utf-8"), "https://docs.x.ai/grok-bot/overview")
-    assert "beta" not in row.casefold()  # The September update qualifies Team Bots specifically.
+    assert all(term in bullet for term in (
+        "Grok Bot 1.0", "Slack", "Microsoft Teams", "Team", "Enterprise", "Premium", "Super", "Ultra",
+        "Grok Build", "https://docs.grok.com/x-subscription/grok-bot",
+    ))
+    assert "Cursor" not in bullet
+    assert {"zh-TW": "每週", "en": "weekly", "zh-Hans": "每周"}[locale] in bullet
+    assert {
+        "zh-TW": "共用檔案、瀏覽器工作階段與 App 登入",
+        "en": "share files, browser sessions, and app logins",
+        "zh-Hans": "共享文件、浏览器会话与 App 登录",
+    }[locale] in bullet
 
 
 OFFICIAL_PERSONAL_AGENT_RESOURCE_URLS = (
@@ -1297,9 +1285,9 @@ def test_personal_agent_ratings_disclose_untested_comparisons_and_documented_tea
     text = _without_details(PAGES["everyday-user"][locale].read_text(encoding="utf-8"))
     intro = text[text.index("## ⭐"):text.index('<table align="center">', text.index("## ⭐"))]
     required = {
-        "zh-TW": ("三星代表可選的具體產品範例，適合互相對照", "未實測的參考／對照範例", "評分依官方文件的教學價值，不代表實測產品品質"),
-        "en": ("three stars as optional concrete product examples to compare", "untested reference/comparison examples", "Ratings reflect documented teaching value, not hands-on product quality"),
-        "zh-Hans": ("三星代表可选的具体产品示例，适合互相对照", "未实测的参考／对照示例", "评分依官方文档的教学价值，不代表产品的实测质量"),
+        "zh-TW": ("三星是可互相比較的選讀範例", "產品未實測", "評分依官方文件的教學價值"),
+        "en": ("Three stars mark optional examples to compare", "We have not tested these products hands-on", "Ratings reflect documented teaching value"),
+        "zh-Hans": ("三星是可互相比较的选读示例", "产品未实测", "评分依官方文档的教学价值"),
     }[locale]
     assert all(term in intro for term in required), locale
 
@@ -1629,7 +1617,7 @@ def test_new_personal_agent_english_sentences_fit_written_style() -> None:
 @pytest.mark.parametrize("separator", (" ", "\n"))
 def test_personal_agent_english_length_guard_rejects_wrapped_review_sentence(separator: str) -> None:
     text = PAGES["everyday-user"]["en"].read_text(encoding="utf-8")
-    fixed = "Other resources retain their `2026-08-29 UTC` status check. Personal Agent entries were added or re-verified on `2026-10-16 UTC`. They receive three stars as optional concrete product examples to compare, rather than required tools."
+    fixed = "Other resources were checked on `2026-08-29 UTC`. The original Personal Agent review was on `2026-10-16 UTC`."
     overlong = "Other resources retain their `2026-08-29 UTC` status check; Personal Agent entries were added or re-verified on `2026-10-16 UTC`" + separator + "and receive three stars as optional concrete product examples to compare, rather than required tools."
     assert fixed in text
     with pytest.raises(AssertionError):

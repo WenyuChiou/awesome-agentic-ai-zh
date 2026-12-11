@@ -948,6 +948,10 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
 
 <small>核查日期 · 2026-11-30 UTC · 官方文档，未实测 API</small>
 
+<p class="model-release-note">要自行部署可另看 <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B</a>。权重采用 Apache 2.0。<a href="https://ollama.com/library/qwen4">Ollama</a> 常用版本约 36–37 GB，这是下载大小，实际需要多少内存还要看设置。</p>
+
+<small>Qwen4-35B-A3B 权重与下载大小 · 2026-12-11 UTC</small>
+
 </details>
 
 <details class="model-family" markdown="1">
@@ -1034,27 +1038,29 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
 <table data-model-family="MiniMax" align="center">
   <thead><tr><th scope="col">栏位</th><th scope="col">内容</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="row">当前推荐型号</th><td>MiniMax M3</td></tr>
+    <tr><th scope="row">当前推荐型号</th><td>MiniMax M4（<code>MiniMax-M4</code>）<br />MiniMax M3.1 Flash（<code>MiniMax-M3.1-Flash</code>）<br />MiniMax M3</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="row">状态</th><td>开放权重</td></tr>
+    <tr><th scope="row">状态</th><td>M4／M3.1 Flash：MiniMax API 可用<br />M3：旧版 API，也提供开放权重</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>1M</td></tr>
+    <tr><th scope="row">Context</th><td>M4／M3：1M token。M3.1 Flash：以端点文档为准</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="row">价格或授权</th><td>MiniMax API 优惠价（每百万输入／cache read／输出 token）：≤512K 为 US$0.30/$0.06/$1.20；512K–1M 为 US$0.60/$0.12/$2.40；权重使用 MiniMax Community License</td></tr>
+    <tr><th scope="row">价格或授权</th><td>每百万输入／缓存读取／输出 token<br />M4：US$0.80/$0.05/$3.10<br />M3.1 Flash：US$0.15/$0.015/$0.60<br />M3 权重采用 MiniMax Community License</td></tr>
   </tbody>
   <tbody data-field="use">
-    <tr><th scope="row">适合做什么</th><td>文本、视觉、coding 与自部署工作</td></tr>
+    <tr><th scope="row">适合做什么</th><td>M4：多步编程或视觉任务。M3.1 Flash：反复处理简单文本任务。M3：需要自行部署时比较</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="row">限制</th><td>优惠与转售平台价格可能变动；不是 Apache／MIT</td></tr>
+    <tr><th scope="row">限制</th><td>M4 权重仍待发布。自行部署或分发 M3 权重前先读许可</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">官方来源</th><td><a href="https://huggingface.co/MiniMaxAI/MiniMax-M3">MiniMax M3 model card</a> · <a href="https://platform.minimax.io/subscribe/token-plan?tab=api-enterprise">MiniMax API 定价</a></td></tr>
+    <tr><th scope="row">官方来源</th><td><a href="https://platform.minimax.io/docs/pricing/overview">MiniMax API</a> · <a href="https://www.minimax.io/blog/m4">MiniMax M4</a> · <a href="https://huggingface.co/MiniMaxAI/MiniMax-M3">MiniMax M3</a></td></tr>
   </tbody>
 </table>
+
+<small>核查日期 · 2026-12-11 UTC · 官方文档，未实测 API</small>
 
 </details>
 
@@ -1066,31 +1072,32 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
 <table data-model-family="Muse" align="center">
   <thead><tr><th scope="col">栏位</th><th scope="col">内容</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">当前推荐型号</th><td>Muse Wonder（<code>muse-wonder-1.0</code>）</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">当前推荐型号</th><td>Muse Wonder（<code>muse-wonder-1.0</code>）</td></tr>
     <tr><td>Muse Spark 1.3（<code>muse-spark-1.3</code>／<code>muse-spark-1.3-contributor</code>）</td></tr>
+    <tr><td>Muse Ember 1.1（<code>muse-ember-1.1</code>）</td></tr>
     <tr><td>Muse Glimmer 30B</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="row">状态</th><td>Wonder／Spark：API 可用；Glimmer：开放权重</td></tr>
+    <tr><th scope="row">状态</th><td>Wonder／Spark：Preview API；Ember：API 可用（仅 Standard 模式）；Glimmer：开放权重</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>Wonder／Spark：1,048,576；Glimmer：131K</td></tr>
+    <tr><th scope="row">Context</th><td>Wonder／Spark／Ember：1,048,576；Glimmer：131K</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="row">价格或授权</th><td>每百万输入／cache hit／输出 token。Wonder Standard：US$4/$0.20/$20。Spark Standard：US$1.25/$0.15/$4.25。Spark Contributor：US$0.10/$0.002/$0.20，允许 Meta 用内容训练模型。Glimmer：Apache 2.0</td></tr>
+    <tr><th scope="row">价格或授权</th><td>每百万输入／cache hit／输出 token。Wonder Standard：US$4/$0.20/$20。Spark Standard：US$1.25/$0.15/$4.25。Spark Contributor：US$0.10/$0.002/$0.20，允许 Meta 用内容训练模型。Glimmer：Apache 2.0<br />Ember 1.1 Standard：US$0.07/$0.002/$0.35。长输入不加价</td></tr>
   </tbody>
   <tbody data-field="use">
-    <tr><th scope="row">适合做什么</th><td>Wonder 比较长任务与多文件编程工作。Spark 做较聚焦的云端工作；Glimmer 做本地 Agent</td></tr>
+    <tr><th scope="row">适合做什么</th><td>Wonder 比较长任务与多文件编程工作。Spark 做较聚焦的云端工作；Glimmer 做本地 Agent。Ember 可用来反复做分类、提取字段或调用工具。</td></tr>
   </tbody>
   <tbody data-field="limits">
     <tr><th scope="row">限制</th><td>产品 Muse、API 模型、开放权重是不同东西。Wonder API 没有 Contributor。Wonder Full 只在特定 Muse Code 订阅提供，不能用 max effort 取得。Spark 1.3 音频支持仍不完整</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">官方来源</th><td><a href="https://dev.meta.ai/docs/models">Meta Model API 模型</a> · <a href="https://dev.meta.ai/docs/pricing-rate-limits">价格与数据方案</a> · <a href="https://huggingface.co/meta-models/Muse-Glimmer-30B">Muse Glimmer</a></td></tr>
+    <tr><th scope="row">官方来源</th><td><a href="https://dev.meta.ai/docs/models">Meta Model API 模型</a> · <a href="https://dev.meta.ai/docs/pricing-rate-limits">价格与数据方案</a> · <a href="https://huggingface.co/meta-models/Muse-Glimmer-30B">Muse Glimmer</a> · <a href="https://dev.meta.ai/docs/muse-ember">Muse Ember</a></td></tr>
   </tbody>
 </table>
 
-<small>核查日期 · 2026-10-15 UTC</small>
+<small>核查日期 · 2026-12-11 UTC · 官方文档，未实测 API</small>
 
 </details>
 
@@ -1172,31 +1179,31 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
 <table data-model-family="GLM" align="center">
   <thead><tr><th scope="col">栏位</th><th scope="col">内容</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="row">当前推荐型号</th><td>GLM-5.3</td></tr>
+    <tr><th scope="row">当前推荐型号</th><td>GLM-5.4 (<code>glm-5.4</code>)</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="row">状态</th><td>正式可用</td></tr>
+    <tr><th scope="row">状态</th><td>Z.ai Model API 可用</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>1M（输出 128K）</td></tr>
+    <tr><th scope="row">Context</th><td>1M token，输出上限 128K</td></tr>
   </tbody>
   <tbody data-field="pricing">
     <tr><th scope="row">价格或授权</th><td>API：输入／cache hit／输出分别为 US$1.40／$0.26／$4.40，每百万 tokens</td></tr>
   </tbody>
   <tbody data-field="use">
-    <tr><th scope="row">适合做什么</th><td>中文 agent、工具使用、推理</td></tr>
+    <tr><th scope="row">适合做什么</th><td>可读文本、图片或文件，返回文本。适合多步工具任务或看着界面编程</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="row">限制</th><td>纯文本；reasoning 始终启用</td></tr>
+    <tr><th scope="row">限制</th><td>推理始终开启。可下载的 GLM-5.3 权重另见官方模型卡</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">官方来源</th><td><a href="https://docs.z.ai/guides/llm/glm-5.3">GLM-5.3 文档</a> · <a href="https://docs.z.ai/guides/overview/pricing">GLM API 定价</a> · <a href="https://huggingface.co/zai-org/GLM-5.3">GLM-5.3 (可下载权重)</a></td></tr>
+    <tr><th scope="row">官方来源</th><td><a href="https://docs.z.ai/guides/llm/glm-5.4">GLM-5.4</a> · <a href="https://docs.z.ai/guides/overview/pricing">Z.ai API</a> · <a href="https://huggingface.co/zai-org/GLM-5.3">GLM-5.3</a></td></tr>
   </tbody>
 </table>
 
-<p class="model-release-note">Z.ai 于 2026-11-23 公布 GLM-5.4。Coding Plan、ZCode 和 Z.ai Chat 已提供。公开模型 API 仍待安全评估，发布时未发布开放权重。上表为 GLM-5.3 的 API 规格。 <a href="https://z.ai/blog/glm-5.4">Z.ai 公告</a> · <a href="https://docs.z.ai/guides/llm/glm-5.4">开发者文档</a> <br>Coding Plan 型号是 <code>glm-5.4</code>。Claude Code 的 1M 用法是 <code>glm-5.4[1m]</code>。这不代表公开模型 API 已开放。 <a href="https://zcode.z.ai/en/docs/qa">ZCode FAQ</a></p>
+<p class="model-release-note">也可用 <a href="https://mistral.ai/news/glm-5-4/">Mistral Cloud</a> 的托管 API。Claude Code 的 Coding Plan 可用 <code>glm-5.4[1m]</code>，用量与 Model API 分开。 <a href="https://zcode.z.ai/en/docs/qa">ZCode FAQ</a></p>
 
-<small>核查日期 · 2026-11-25 UTC · 2026-11-30 UTC · 官方文档，未实测 API</small>
+<small>核查日期 · 2026-12-11 UTC · 官方文档，未实测 API</small>
 
 </details>
 

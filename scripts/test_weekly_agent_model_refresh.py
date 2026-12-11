@@ -25,14 +25,14 @@ def test_duet_access_and_memory_limits_are_visible(locale: str) -> None:
     visible = visible_text(text)
     row = next(row for row in re.findall(r"<tr>.*?</tr>", visible, re.S) if DUET in row)
     assert "Claude Duet" in row and row.count("⭐") == 3
-    assert all(token in row for token in ("Pro", "Max", "Team", "Enterprise"))
+    assert all(token in row for token in ("Pro", "Max", "Ultra", "Team", "Enterprise"))
     assert 'rowspan="8"' in visible
-    assert "2026-10-23 UTC" in visible
+    assert "2026-12-11 UTC" in text
     assert "2026-10-16 UTC" in visible  # Do not redate unchecked products.
     phrases = {
-        "": ("研究預覽", "美國", "候補邀請", "記憶不會自動刪除"),
-        ".en": ("research preview", "US", "waitlist invitation", "memory is not automatically deleted"),
-        ".zh-Hans": ("研究预览", "美国", "候补邀请", "记忆不会自动删除"),
+        "": ("台灣", "記憶不會自動刪除"),
+        ".en": ("Taiwan", "does not automatically delete memory"),
+        ".zh-Hans": ("台湾", "记忆不会自动删除"),
     }[locale]
     assert all(phrase in visible for phrase in phrases)
 

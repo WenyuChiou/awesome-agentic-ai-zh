@@ -6,6 +6,11 @@ Format: `YYYY-MM-DD · category · 1-line summary (commit-sha)`.
 
 ---
 
+## 2026-12-11
+
+- **content / 三語 Agent 產品與模型** · 更新 Meta Muse 台灣上線、Claude Duet 開放方案、Grok Bot 1.0，以及 Google Workspace 的 Gemini agent 分批開放和 minis 預覽。Stage 1 補上 Muse Ember 1.1、MiniMax M4／M3.1 Flash、GLM-5.4 API 和可自架的 Qwen4-35B-A3B。
+- **resources / 三語選讀** · A2 加入 Elephant–Goldfish，用另一個 Agent 檢查設計草稿。日常使用者路線加入 QwenPaw，用同一件小事比較雲端與自架個人 Agent。
+
 ## 2026-12-07
 
 - **resources / MCP 與 Skills 目錄** · 三語新增 Heym。用一個只回傳文字的流程，示範如何限制具名 MCP 伺服器可用的工具。保留投稿者試過的 v0.0.165 本機練習，附上授權限制和清理步驟。同步重建儲存庫查核快照。

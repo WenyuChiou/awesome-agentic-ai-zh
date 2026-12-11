@@ -103,6 +103,8 @@ fictional meeting note：
 5. [Model Context Protocol — 官方 MCP Registry](https://modelcontextprotocol.io/registry/about)：Registry 目前是 Preview；metadata 與 namespace 驗證不是程式碼安全審查。
 6. [Zapier — Zap workflow quick start](https://help.zapier.com/hc/en-us/articles/22234847450893-Zap-workflows-quick-start-guide)：用 trigger、action、測試與發布理解自動化的基本形狀。
 
+**選讀 · Gemini agent for business** 可從 Google Workspace 啟動多步任務。例如，先把 Gmail 裡的待辦整理進 Sheets，再由你核對。2026-12-09 起分批擴大到全球，開放時間依帳號與組織而異。可設定來處理重複任務的 **minis** 仍是預覽。([Google Cloud 說明](https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent))
+
 <a id="精選-projects"></a>
 ## ⭐ 精選工具、專案與官方入口
 

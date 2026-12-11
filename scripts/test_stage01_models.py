@@ -80,30 +80,31 @@ def test_stage01_qwen4_max_does_not_replace_local_models(page: Path) -> None:
     assert "ollama pull gemma4:e4b" in text
 
 
-@pytest.mark.parametrize(
-    ("page", "api_limit", "weights_limit"),
-    (
-        (PAGES[0][0], "公開模型 API 仍待安全評估", "發布時未釋出開放權重"),
-        (PAGES[1][0], "公开模型 API 仍待安全评估", "发布时未发布开放权重"),
-        (PAGES[2][0], "public model API is pending a security assessment", "no open weights at launch"),
-    ),
-)
-def test_stage01_glm54_announcement_keeps_glm53_api_reference(
-    page: Path, api_limit: str, weights_limit: str
-) -> None:
+@pytest.mark.parametrize("page", [item[0] for item in PAGES])
+def test_stage01_distinguishes_current_agent_apis_and_downloads(page: Path) -> None:
     text = page.read_text(encoding="utf-8")
-    note = re.split(r"<summary>[^\n]* GLM</strong></summary>", text, maxsplit=1)[1].split("</table>", 1)[1].split("</details>", 1)[0]
-    assert all(x in note for x in (
-        "GLM-5.4", "2026-11-23", "Coding Plan", "ZCode", "Z.ai Chat",
-        "https://z.ai/blog/glm-5.4", "GLM-5.3",
-        "https://docs.z.ai/guides/llm/glm-5.4", "2026-11-25 UTC", api_limit, weights_limit,
-    ))
-    cells = family_cells(text, "GLM")
-    assert "glm-5.4[1m]" in note
-    assert "https://zcode.z.ai/en/docs/qa" in note
-    assert cells[1].strip() == "GLM-5.3"
-    assert "GLM-5.4" not in "".join(cells)
-    assert "https://docs.z.ai/guides/llm/glm-5.3" in cells[7]
+    glm = family_cells(text, "GLM")
+    assert "glm-5.4" in glm[1] and "128K" in glm[3]
+    assert all(price in glm[4] for price in ("$1.40", "$0.26", "$4.40"))
+    assert "https://docs.z.ai/guides/llm/glm-5.4" in glm[7]
+    assert "https://huggingface.co/zai-org/GLM-5.3" in glm[7]
+    assert "glm-5.4[1m]" in text
+
+    minimax = family_cells(text, "MiniMax")
+    assert "MiniMax-M4" in minimax[1] and "MiniMax-M3.1-Flash" in minimax[1]
+    assert "US$0.80/$0.05/$3.10" in minimax[4]
+    assert "US$0.15/$0.015/$0.60" in minimax[4]
+    assert "MiniMax Community License" in minimax[4]
+
+    muse = family_cells(text, "Muse")
+    assert "muse-ember-1.1" in muse[1] and "Muse Glimmer 30B" in muse[1]
+    assert "US$0.07/$0.002/$0.35" in muse[4]
+    assert "https://dev.meta.ai/docs/muse-ember" in muse[7]
+
+    qwen = re.split(r"<summary>[^\n]* Qwen</strong></summary>", text, maxsplit=1)[1]
+    qwen = qwen.split("</table>", 1)[1].split("</details>", 1)[0]
+    for term in ("https://huggingface.co/Qwen/Qwen4-35B-A3B", "Apache 2.0", "36–37 GB", "2026-12-11 UTC"):
+        assert term in qwen
 
 
 @pytest.mark.parametrize("page", [item[0] for item in PAGES])
@@ -138,7 +139,7 @@ def test_stage01_fact_pack_separates_full_table_and_gpt_update_dates() -> None:
     assert "gpt: '2026-11-19'" in fact_pack
     assert "kimi: '2026-10-26'" in fact_pack
     assert "gemini: '2026-10-29'" in fact_pack
-    for provider in ("typesafe_jev", "muse", "mistral", "gpt_features"):
+    for provider in ("typesafe_jev", "mistral", "gpt_features"):
         assert f"{provider}: '2026-10-15'" in fact_pack
     assert "anthropic: '2026-10-08'" in fact_pack
     assert "claude_sonnet: 'https://platform.claude.com/docs/en/models/sonnet-5-5/overview'" in fact_pack
@@ -197,8 +198,6 @@ def test_stage01_current_model_table_corrections(page: Path) -> None:
     minimax = rows["MiniMax"]
     assert "permanent 50% off" not in minimax[4]
     assert "永久 50% 折扣" not in minimax[4]
-    assert "$0.30/$0.06/$1.20" in minimax[4]
-    assert "$0.60/$0.12/$2.40" in minimax[4]
     assert "MiniMax Community License" in minimax[4]
     assert "https://huggingface.co/MiniMaxAI/MiniMax-M3" in minimax[7]
 

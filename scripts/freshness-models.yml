@@ -23,7 +23,10 @@ stage01_fact_pack:
     gemini_deprecation_and_voice: '2026-12-03'
     anthropic: '2026-10-08'
     typesafe_jev: '2026-10-15'
-    muse: '2026-10-15'
+    muse: '2026-12-11'
+    minimax: '2026-12-11'
+    qwen4_open_weights: '2026-12-11'
+    glm54_public_api: '2026-12-11'
     mistral: '2026-10-15'
     mistral_large4: '2026-11-25'
     gpt_features: '2026-10-15'
@@ -78,6 +81,12 @@ stage01_fact_pack:
     kimi_cache: 'https://platform.kimi.ai/docs/guide/context-caching'
     hunyuan: 'https://cloud.tencent.com/document/product/1823/130051'
     minimax: 'https://huggingface.co/MiniMaxAI/MiniMax-M3'
+    minimax_current: 'https://platform.minimax.io/docs/pricing/overview'
+    minimax_m4: 'https://www.minimax.io/blog/m4'
+    qwen4_open_weights: 'https://huggingface.co/Qwen/Qwen4-35B-A3B'
+    qwen4_ollama: 'https://ollama.com/library/qwen4'
+    glm54_mistral_cloud: 'https://mistral.ai/news/glm-5-4/'
+    muse_ember: 'https://dev.meta.ai/docs/muse-ember'
     qwen: 'https://www.alibabacloud.com/help/en/model-studio/qwen4-max'
     glm54_announcement: 'https://z.ai/blog/glm-5.4'
     glm54_developer_docs: 'https://docs.z.ai/guides/llm/glm-5.4'
@@ -140,17 +149,35 @@ stage01_fact_pack:
 everyday_user_product_updates:
   canonical: 'branches/for-everyday-users.md'
   claude_duet:
-    verified_on: '2026-10-23'
+    verified_on: '2026-12-11'
     scope: ['availability', 'permissions', 'memory', 'usage-limits']
     official_sources:
       overview: 'https://claude.com/resources/articles/claude-duet'
       access_and_limits: 'https://support.claude.com/en/articles/17631495-get-started-with-claude-duet'
-    status: 'research preview; US Pro/Max; waitlist invitation; not Team/Enterprise'
-    note: 'Document check, not hands-on testing; other products keep their earlier dates.'
+      released: 'https://claude.com/changelog/claude-duet-out-of-research-preview'
+    status: 'Supported markets include Taiwan; Pro, Max, Ultra and enabled Team plans; Enterprise private beta by request'
+  meta_muse:
+    verified_on: '2026-12-11'
+    scope: ['availability', 'market', 'connectors']
+    official_source: 'https://www.facebook.com/business/news/more-ways-to-grow-your-small-business-with-muse'
+    status: 'Taiwan launched on 2026-12-10; connectors vary by market and account'
+  grok_bot:
+    verified_on: '2026-12-11'
+    scope: ['availability', 'plan', 'shared-workspace']
+    release_source: 'https://grok.com/news/grok-bot-1-0'
+    official_source: 'https://docs.grok.com/x-subscription/grok-bot'
   openai_dots:
     verified_on: '2026-12-03'
     scope: ['availability', 'plan', 'age', 'region', 'workspace-settings']
     official_source: 'https://learn.chatgpt.com/docs/dots#access'
+
+knowledge_worker_product_updates:
+  canonical: 'branches/for-knowledge-worker.md'
+  gemini_agent_for_business:
+    verified_on: '2026-12-11'
+    scope: ['availability', 'workspace', 'preview']
+    official_source: 'https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent'
+    status: 'Phased global rollout since 2026-12-09; personal and team minis remain in preview'
 
 stage03_fact_pack:
   canonical: 'stages/03-tool-use-and-hello-agent.md'
@@ -671,18 +698,22 @@ current_frontier_models:
   tencent:
     - "Hy3"
   minimax:
-    - "MiniMax M3"
+    - "MiniMax M4 / MiniMax-M4"
+    - "MiniMax M3.1 Flash / MiniMax-M3.1-Flash"
+    - "MiniMax M3 (legacy API and open weights)"
   alibaba:
     - "Qwen4-Max / qwen4-max (hosted API; documentation checked 2026-11-25)"
+    - "Qwen4-35B-A3B (open weights, Apache-2.0)"
     - "Qwen 3.8 open weights"
   zhipu:
     - "GLM-5.3 (public API reference)"
-    - "GLM-5.4 (announced 2026-11-23; listed surfaces only; public model API pending security assessment as of 2026-11-25)"
+    - "GLM-5.4 / glm-5.4 (Z.ai Model API and Mistral Cloud)"
   zero_one_ai:
     - "Yi-34B / Yi-9B (historical baseline; current maintenance unverified)"
   meta:
     - "Llama 4 Scout / Maverick"
     - "Muse Glimmer 30B"
+    - "Muse Ember 1.1 / muse-ember-1.1 (Meta Model API, Standard mode only)"
     - "Muse Spark 1.3 (Meta Model API public preview)"
   xai:
     - "Grok 4.7"
