@@ -1304,6 +1304,8 @@ For an agent that listens and answers by voice in real time, start with [Gemini 
 Neither score is permission to act. Test errors with your own cases, then have code check permissions; hand uncertain or high-risk cases to a person.
 <!-- decision-electives:end -->
 
+<small>Persistent reasoning checked · 2026-12-11 UTC</small>
+
 <small>GPT electives checked · 2026-10-15 UTC</small>
 
 <small>Decisions and Clef references checked · 2026-10-23 UTC</small>

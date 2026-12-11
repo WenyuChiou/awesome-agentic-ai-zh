@@ -1304,6 +1304,8 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
 兩者的分數都不是行動許可。先用自己的案例檢查錯誤，再由程式檢查權限；不確定或高風險時交給人。
 <!-- decision-electives:end -->
 
+<small>Persistent Reasoning（持續推理）查核 · 2026-12-11 UTC</small>
+
 <small>GPT 選讀查核 · 2026-10-15 UTC</small>
 
 <small>Decisions 與 Clef 選讀查核 · 2026-10-23 UTC</small>
