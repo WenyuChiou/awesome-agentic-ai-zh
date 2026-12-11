@@ -1038,7 +1038,9 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 <table data-model-family="MiniMax" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="row">Models</th><td>MiniMax M4 (<code>MiniMax-M4</code>)<br />MiniMax M3.1 Flash (<code>MiniMax-M3.1-Flash</code>)<br />MiniMax M3</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Models</th><td>MiniMax M4 (<code>MiniMax-M4</code>)</td></tr>
+    <tr><td>MiniMax M3.1 Flash (<code>MiniMax-M3.1-Flash</code>)</td></tr>
+    <tr><td>MiniMax M3</td></tr>
   </tbody>
   <tbody data-field="status">
     <tr><th scope="row">Status</th><td>M4 and M3.1 Flash: available via MiniMax API<br />M3: legacy API and open weights</td></tr>
@@ -1047,7 +1049,10 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
     <tr><th scope="row">Context</th><td>M4 and M3: 1M tokens. For M3.1 Flash, check the endpoint documentation</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="row">Price or license</th><td>Per million input / cached input / output tokens<br />M4: US$0.80/$0.05/$3.10<br />M3.1 Flash: US$0.15/$0.015/$0.60<br />M3 weights use the MiniMax Community License</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Price or license</th><td>Per million input / cached input / output tokens</td></tr>
+    <tr><td>M4: US$0.80/$0.05/$3.10</td></tr>
+    <tr><td>M3.1 Flash: US$0.15/$0.015/$0.60</td></tr>
+    <tr><td>M3 weights use the MiniMax Community License</td></tr>
   </tbody>
   <tbody data-field="use">
     <tr><th scope="row">Good for</th><td>M4: multi-step coding or visual tasks. M3.1 Flash: repeated text tasks. M3: compare for self-hosting</td></tr>

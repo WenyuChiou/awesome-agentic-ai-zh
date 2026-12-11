@@ -88,7 +88,7 @@ fictional meeting note：“团队决定周五先发布说明页。小林会整�
 5. [Model Context Protocol — Registry](https://modelcontextprotocol.io/registry/about)：Registry 目前是 Preview；metadata 与 namespace 验证不是代码安全审查。
 6. [Zapier — workflow quick start](https://help.zapier.com/hc/en-us/articles/22234847450893-Zap-workflows-quick-start-guide)：用 trigger、action、测试与发布理解自动化的基本形状。
 
-**选读 · Gemini agent for business** 可从 Google Workspace 启动多步任务。例如，先把 Gmail 里的待办整理进 Sheets，再由你核对。2026-12-09 起分批扩大到全球，开放时间因账号和组织而异。可设置来处理重复任务的 **minis** 仍是预览。([Google Cloud 说明](https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent))
+**选读 · Gemini agent for business** 可从 Google Workspace 启动多步任务。例如，先把 Gmail 里的待办整理进 Sheets，再由你核对。2026-12-09 起分批扩大到全球，开放时间因账号和组织而异。可设置来处理重复任务的 **minis** 仍是预览。([Google Cloud 说明](https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent)) <small>可用性核查 · 2026-12-11 UTC</small>
 
 <a id="精选-projects"></a>
 ## ⭐ 精选工具、项目与官方入口

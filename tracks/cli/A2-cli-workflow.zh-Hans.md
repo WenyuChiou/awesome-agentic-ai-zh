@@ -196,7 +196,7 @@ Claude Code 的 `.claude/commands/<name>.md` 目前仍能建立同名 `/name`，
 </div>
 <a id="-进入-a3-前的自我检查"></a>
 
-选读 · [Elephant–Goldfish](https://github.com/google/elephant-goldfish-model) ⭐⭐⭐⭐（Apache-2.0）示范如何在开工前检查设计。让一个 Agent 写草稿，再让另一个只读草稿和引用材料，找出没说清楚的地方。最后由你决定怎么改。可先读官方示例。
+选读 · [Elephant–Goldfish](https://github.com/google/elephant-goldfish-model) ⭐⭐⭐⭐（Apache-2.0）示范如何在开工前检查设计。让一个 Agent 写草稿，再让另一个只读草稿和引用材料，找出没说清楚的地方。最后由你决定怎么改。可先读官方示例。 <small>许可核查 · 2026-12-11 UTC</small>
 
 ## ✅ 进入 Stage 5 前的自我检查
 

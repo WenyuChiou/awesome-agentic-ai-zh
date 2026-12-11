@@ -1038,7 +1038,9 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
 <table data-model-family="MiniMax" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="row">目前推薦型號</th><td>MiniMax M4（<code>MiniMax-M4</code>）<br />MiniMax M3.1 Flash（<code>MiniMax-M3.1-Flash</code>）<br />MiniMax M3</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">目前推薦型號</th><td>MiniMax M4（<code>MiniMax-M4</code>）</td></tr>
+    <tr><td>MiniMax M3.1 Flash（<code>MiniMax-M3.1-Flash</code>）</td></tr>
+    <tr><td>MiniMax M3</td></tr>
   </tbody>
   <tbody data-field="status">
     <tr><th scope="row">狀態</th><td>M4／M3.1 Flash：MiniMax API 可用<br />M3：舊版 API，也提供開放權重</td></tr>
@@ -1047,7 +1049,10 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
     <tr><th scope="row">Context</th><td>M4／M3：1M token。M3.1 Flash：以端點文件為準</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="row">價格或授權</th><td>每百萬輸入／快取讀取／輸出 token<br />M4：US$0.80/$0.05/$3.10<br />M3.1 Flash：US$0.15/$0.015/$0.60<br />M3 權重採 MiniMax Community License</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">價格或授權</th><td>每百萬輸入／快取讀取／輸出 token</td></tr>
+    <tr><td>M4：US$0.80/$0.05/$3.10</td></tr>
+    <tr><td>M3.1 Flash：US$0.15/$0.015/$0.60</td></tr>
+    <tr><td>M3 權重採 MiniMax Community License</td></tr>
   </tbody>
   <tbody data-field="use">
     <tr><th scope="row">適合做什麼</th><td>M4：跨多步的程式或視覺任務。M3.1 Flash：反覆處理簡單文字任務。M3：需要自架時比較</td></tr>

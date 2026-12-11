@@ -167,7 +167,7 @@
 </table>
 </div>
 
-选读 · [QwenPaw](https://github.com/agentscope-ai/QwenPaw) ⭐⭐⭐（Apache-2.0）可把个人 Agent 跑在自己的电脑或服务器上。用虚构的三条待办比一比：同样请它每天整理一份摘要，用本地模型时，哪些数据留在电脑里？改用云模型或连接聊天 App 时，数据会送到哪里？可先读官方示例。
+选读 · [QwenPaw](https://github.com/agentscope-ai/QwenPaw) ⭐⭐⭐（Apache-2.0）可把个人 Agent 跑在自己的电脑或服务器上。用虚构的三条待办比一比：同样请它每天整理一份摘要，用本地模型时，哪些数据留在电脑里？改用云模型或连接聊天 App 时，数据会送到哪里？ <small>许可核查 · 2026-12-11 UTC</small>
 
 <details markdown="1">
 <summary>🔐 账号、数据、权限与费用</summary>

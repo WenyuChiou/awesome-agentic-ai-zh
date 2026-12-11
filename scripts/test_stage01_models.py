@@ -409,6 +409,11 @@ def test_model_reference_uses_closed_family_disclosures_and_two_columns(page: Pa
         assert label.attrib["scope"] == ("rowgroup" if len(models) > 1 else "row")
         assert len(models[0]) == 2
         assert all(len(row) == 1 and row.find("td") is not None for row in models[1:])
+        if family == "MiniMax":
+            assert len(models) == 3
+            pricing = table.find("./tbody[@data-field='pricing']")
+            assert pricing is not None and len(pricing.findall("tr")) == 4
+            assert not models[0].findall(".//br") and not pricing.findall(".//br")
         for group in groups[1:]:
             field_rows = group.findall("tr")
             assert field_rows and len(field_rows[0]) == 2

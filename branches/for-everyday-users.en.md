@@ -167,7 +167,7 @@ The stars are this project's teaching ratings. Three stars mark optional example
 </table>
 </div>
 
-Optional · [QwenPaw](https://github.com/agentscope-ai/QwenPaw) ⭐⭐⭐ (Apache-2.0) is a self-hosted personal Agent. Ask for a daily summary of three fictional to-dos. Where does the data go with a local model, a cloud model, or a messaging app? Read the official example.
+Optional · [QwenPaw](https://github.com/agentscope-ai/QwenPaw) ⭐⭐⭐ (Apache-2.0) is a self-hosted personal Agent. Ask for a daily summary of three fictional to-dos. Where does the data go with a local model, cloud model, or chat app? <small>License checked · 2026-12-11 UTC</small>
 
 <details markdown="1">
 <summary>🔐 Accounts, data, permissions, and cost</summary>
