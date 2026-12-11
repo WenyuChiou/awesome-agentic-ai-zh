@@ -75,21 +75,28 @@ def test_current_model_reference_keeps_public_api_ids(locale: str) -> None:
 @pytest.mark.parametrize("locale", rm.LOCALES)
 def test_current_notes_cover_the_release_window(locale: str) -> None:
     notes = rm.validate_notes_manifest()
-    assert notes["release_version"] == "v2026.12.06"
+    assert notes["release_version"] == "v2026.12.11"
     expected_changes = [
-        ("stage1-agent-use-cases", (414,), ("Stage 1",)),
-        ("stage1-model-index", (415,), ("Stage 1", "API")),
-        ("scoped-verification-dates", (415,), ("Gemini", "Haiku 5.5", "Claude")),
-        ("product-brand-marks", (415,), ("README", "Muse", "Grok Bot", "Stage 1")),
-        ("reader-navigation-and-book", (413,), ()),
+        ("gpt-63-astra-reference", (), ("GPT-6.3 Astra", "gpt-6.3-astra", "US$8", "US$0.40", "US$40", "Multi-agent")),
+        ("agent-availability-and-models", (431,), ("Meta Muse", "Claude Duet", "Grok Bot 1.0", "GLM-5.4")),
+        ("optional-agent-projects", (431,), ("Elephant–Goldfish", "QwenPaw")),
+        ("reading-order-and-practice", (420, 421, 422), ("Stage 1", "A1–A3")),
+        ("current-source-links", (418, 423), ("BrowseSafe", "Mistral Vibe")),
+        ("tool-scope-and-subagent-checks", (372, 393), ("Heym", "Stage 5.5")),
     ]
     assert [change["id"] for change in notes["changes"]] == [row[0] for row in expected_changes]
     for change, (_, prs, terms) in zip(notes["changes"], expected_changes, strict=True):
         for term in terms:
             assert term in change[locale], (locale, change["id"], term)
-        assert change["links"] == [
-            f"https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/{pr}" for pr in prs
-        ]
+        if prs:
+            assert change["links"] == [
+                f"https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/{pr}" for pr in prs
+            ]
+    assert notes["changes"][0]["links"] == [
+        "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+        "https://developers.openai.com/api/docs/pricing",
+        "https://developers.openai.com/api/docs/guides/responses-multi-agent",
+    ]
 
 
 def test_validate_version_uses_utc_date(monkeypatch: pytest.MonkeyPatch) -> None:

@@ -580,7 +580,7 @@ A **Typed Decision Model** picks among preset answers, scores them, or returns p
 | Model | What to know first |
 | :--- | :--- |
 | <a href="#user-content-model-family-claude"><strong>Claude Haiku 5.5</strong></a> · <a href="#user-content-model-family-claude"><strong>Claude Opus 5.5</strong></a> | Try Haiku for the exercise. Compare Opus (frontier) for harder work. |
-| <a href="#user-content-model-family-gpt"><strong>GPT-6.2 Sol</strong></a> · <a href="#user-content-model-family-gpt"><strong>GPT-6.2 Astra</strong></a> | Start with Sol for general work. Compare Astra (frontier) for harder work. |
+| <a href="#user-content-model-family-gpt"><strong>GPT-6.2 Sol</strong></a> · <a href="#user-content-model-family-gpt"><strong>GPT-6.3 Astra</strong></a> | Start with Sol for general work. Compare Astra (frontier) for harder work. |
 | <a href="#user-content-model-family-gemini"><strong>Gemini 4 Hydrogen</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Neon</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Carbon</strong></a> | Check the supported input formats. Compare Carbon (frontier) for harder work. |
 | <a href="#user-content-model-family-kimi"><strong>Kimi K3.1 Pro</strong></a> | Check input limits when working with long documents. |
 | <a href="#user-content-model-family-qwen"><strong>Qwen4-Max</strong></a> | A cloud model from the Qwen family. |
@@ -747,43 +747,45 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 <table data-model-family="GPT" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Models</th><td>GPT-6.2 Astra (<code>gpt-6.2-astra</code>)</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Models</th><td>GPT-6.3 Astra (<code>gpt-6.3-astra</code>)</td></tr>
     <tr><td>GPT-6.2 Sol (<code>gpt-6.2-sol</code>)</td></tr>
     <tr><td>GPT-6.1 Terra (<code>gpt-6.1-terra</code>)</td></tr>
     <tr><td>GPT-6 Luna (<code>gpt-6-luna</code>)</td></tr>
   </tbody>
   <tbody data-field="status">
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Status</th><td>Generally available API models on paid tiers.</td></tr>
-    <tr><td>Astra and Sol 6.2 are in Preview in ChatGPT Work and Codex desktop. Regular Chat has its own model choices.</td></tr>
+    <tr><td>Astra 6.3 began rolling out on 2026-12-11 in ChatGPT Work and Codex for Plus, Pro, Business, Edu, and Enterprise. API usage is billed separately.</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>1.05M context. 128K max output. Astra and Sol 6.2 accept up to 922K input.</td></tr>
+    <tr><th scope="row">Context</th><td>1.05M context, with up to 128K output. Astra 6.3 and Sol 6.2 take up to 922K input tokens.</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">Price or license</th><td>Standard API, short context, US$ per million tokens. Read as input / cache read / cache write (30 minutes) / output.</td></tr>
-    <tr><td>Astra 6.2 · $8/$0.40/$10/$40</td></tr>
+    <tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">Price or license</th><td>Standard API, short context, US$ per million text tokens. Read as input / cache read / cache write (30 minutes) / output.</td></tr>
+    <tr><td>Astra 6.3 · $8/$0.40/$10/$40</td></tr>
+    <tr><td>Astra 6.3 Standard long context (over 272K input) · $16/$0.80/$20/$60</td></tr>
     <tr><td>Sol 6.2 · $2/$0.10/$2.50/$10</td></tr>
     <tr><td>Terra 6.1 · $1/$0.05/$1.25/$5</td></tr>
     <tr><td>Luna · $0.10/$0.01/$0.125/$0.50</td></tr>
-    <tr><td>12-hour cache writes · Astra 6.2 $20 · Sol 6.2 $5. Terra 6.1 $2.50 · Luna $0.25</td></tr>
+    <tr><td>12-hour cache writes · Astra 6.3 costs $20 for short context and $40 for long context. Short-context rates for Sol 6.2, Terra 6.1, and Luna are $5, $2.50, and $0.25.</td></tr>
   </tbody>
   <tbody data-field="use">
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Good for</th><td>Astra 6.2 for difficult reasoning and coding. Sol 6.2 for everyday coding and Agent work.</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Good for</th><td>Astra 6.3 for complex coding or research. Sol 6.2 for everyday coding and Agent work.</td></tr>
+    <tr><td>Astra 6.3 accepts audio directly. To analyze video, use the video understanding tool in the Responses API. The model returns text. Check tool pricing separately. Short-context Standard audio is billed at 1,200 input tokens per minute.</td></tr>
     <tr><td>Terra 6.1 for images and on-screen actions. Luna for simple, repeated tasks.</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Limits</th><td>For Astra and Sol 6.2 and Terra 6.1, tool calling requires Responses API. Chat Completions has no tool calling.</td></tr>
-    <tr><td>For Astra and Sol 6.2, select reasoning effort <code>low</code> or higher. For all four models, above 272K input, input and cache rates are 2× and output costs 1.5× for the whole request.</td></tr>
-    <tr><td>Batch costs half of Standard and Fast costs 2×. Terra 6.1 and Luna also offer half-price Flex. Tools may cost extra.</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Limits</th><td>Use the Responses API for Agent tool calls. Fixed reasoning effort starts at <code>low</code> for Astra 6.3 and Sol 6.2.</td></tr>
+    <tr><td>For these four models, requests above 272K input tokens use long-context rates for the entire request. Input and cache rates double. Output costs 1.5 times as much.</td></tr>
+    <tr><td>Batch costs half of Standard and Fast costs twice as much at the same context length. Astra 6.3 supports neither Flex nor Ultrafast. Terra 6.1 and Luna also have half-price Flex.</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Official source</th><td><a href="https://developers.openai.com/api/docs/models/gpt-6.2-astra">GPT-6.2 Astra</a> · <a href="https://developers.openai.com/api/docs/models/gpt-6.2-sol">GPT-6.2 Sol</a></td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Official source</th><td><a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra">GPT-6.3 Astra</a> · <a href="https://developers.openai.com/api/docs/models/gpt-6.2-sol">GPT-6.2 Sol</a></td></tr>
     <tr><td><a href="https://developers.openai.com/api/docs/models/gpt-6.1-terra">GPT-6.1 Terra</a> · <a href="https://developers.openai.com/api/docs/models/gpt-6-luna">GPT-6 Luna</a></td></tr>
-    <tr><td><a href="https://developers.openai.com/api/docs/pricing">OpenAI API pricing</a> · <a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes">ChatGPT release notes</a></td></tr>
+    <tr><td><a href="https://developers.openai.com/api/docs/pricing">OpenAI API pricing</a> · <a href="https://openai.com/index/introducing-gpt-6-3-astra/">GPT-6.3 Astra launch announcement</a></td></tr>
   </tbody>
 </table>
 
-<small>Checked · 2026-10-26 UTC · 2026-11-19 UTC</small>
+<small>Checked · 2026-12-11 UTC · Astra 6.3 API and pricing · Other GPT models checked 2026-10-26 and 2026-11-19 UTC</small>
 
 </details>
 
@@ -1281,7 +1283,7 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 <details markdown="1">
 <summary>What to check for different tasks</summary>
 
-- **Coding or tool use.** Compare GPT-6.2 Sol, Astra, or Gemini 4 Neon on a small task of your own. Check that the model supports the tools you need.
+- **Coding or tool use.** Compare GPT-6.2 Sol, GPT-6.3 Astra, or Gemini 4 Neon on a small task of your own. Check that the model supports the tools you need.
 - **Long documents, images, or video.** Check what Gemini 4 Hydrogen or Kimi K3.1 Pro accepts, then try your own material.
 - **Chinese text.** Compare DeepSeek V4.1 Flash and GLM-5.3 on the same task. Check prices, output limits, and availability.
 - **Classifying or scoring fixed choices.** Jev 1.13 (service in early access) returns probabilities for Choice, Score, or Noul. Have a person or another model review low-confidence results. Ask for human approval before a high-risk action.
@@ -1294,6 +1296,7 @@ For an agent that listens and answers by voice in real time, start with [Gemini 
 **API and decision-model electives**: finish a standard request first, then compare what your task needs.
 
 - **Ultrafast (paid lower-latency tier)** speeds up Astra and Sol 6.2 and other supported models. Check the [official guide](https://developers.openai.com/api/docs/guides/ultrafast-mode) for current rates.
+- **Persistent reasoning** · Give Astra a task it can work through step by step, checking its results along the way. This experimental API feature gives one reasoning window up to 24 hours. See the [official guide](https://developers.openai.com/api/docs/guides/persistent-reasoning) before setting tool permissions, spending limits, and where a person should confirm.
 <!-- decision-electives:start -->
 - **Decisions API (a judgment interface, generally available)**: asks `gpt-6-luna` to classify, score, or estimate a probability from fixed answers. Each request allows up to 400 questions and does not execute tools. Standard cache-miss input is US$0.10 per million tokens, with no output-token charge. Check the [official guide](https://developers.openai.com/api/docs/guides/decisions) for caching, long-context, and regional surcharges; this is not the price of ordinary text generation.
 - **Clef (a self-hostable decision model)**: gives text, images, and fixed choices a probability per answer; it does not write prose. Cloudflare's 27B weights use Apache-2.0. It is not a Jev model or a chat model. The [official model card](https://huggingface.co/Cloudflare/clef) uses H200 hardware in its test environment, which does not guarantee an ordinary laptop can run it. This is optional reading, not a local-run test.

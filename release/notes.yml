@@ -1,38 +1,51 @@
 schema_version: 1
-release_version: v2026.12.06
+release_version: v2026.12.11
 changes:
-- id: stage1-agent-use-cases
+- id: gpt-63-astra-reference
+  category: model-reference
+  zh-TW: Stage 1 加入 GPT-6.3 Astra 與 API 型號 gpt-6.3-astra。Standard 短上下文每百萬 token 的輸入、快取讀取、輸出費用是 US$8、US$0.40、US$40。長上下文、期間不同的快取寫入、Fast 和 Batch 分開說明。Stage 7 更新 Responses Multi-agent 的 Beta 支援名單。
+  zh-Hans: Stage 1 加入 GPT-6.3 Astra 与 API 型号 gpt-6.3-astra。Standard 短上下文每百万 token 的输入、缓存读取、输出费用是 US$8、US$0.40、US$40。长上下文、不同时长的缓存写入、Fast 和 Batch 分开说明。Stage 7 更新 Responses Multi-agent 的 Beta 支持名单。
+  en: Stage 1 adds GPT-6.3 Astra and its API model ID, gpt-6.3-astra. Standard short-context pricing per million tokens is US$8 input, US$0.40 cached input, and US$40 output. The table separates long-context rates, cache-write durations, Fast, and Batch. Stage 7 updates the Responses Multi-agent beta model list.
+  links:
+  - https://developers.openai.com/api/docs/models/gpt-6.3-astra
+  - https://developers.openai.com/api/docs/pricing
+  - https://developers.openai.com/api/docs/guides/responses-multi-agent
+- id: agent-availability-and-models
+  category: model-reference
+  zh-TW: 更新 Meta Muse 在台灣上線、Claude Duet 的開放方案、Grok Bot 1.0，以及 Gemini 企業版 Agent 的分批開放。模型詳表補上 Muse Ember 1.1、MiniMax M4 與 M3.1 Flash、GLM-5.4 API 和 Qwen4-35B-A3B。
+  zh-Hans: 更新 Meta Muse 在台湾上线、Claude Duet 的开放套餐、Grok Bot 1.0，以及 Gemini 企业版 Agent 的分批开放。模型详细表格补上 Muse Ember 1.1、MiniMax M4 和 M3.1 Flash、GLM-5.4 API 与 Qwen4-35B-A3B。
+  en: The guide covers Meta Muse in Taiwan, updated Claude Duet plans, Grok Bot 1.0, and the phased rollout of the Gemini agent for business. The model reference adds Muse Ember 1.1, MiniMax M4 and M3.1 Flash, the GLM-5.4 API, and Qwen4-35B-A3B.
+  links:
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/431
+- id: optional-agent-projects
+  category: resources
+  zh-TW: A2 加入 Elephant–Goldfish，示範用另一個 Agent 檢查設計草稿。日常使用者路線加入 QwenPaw，讓讀者比較雲端與自架 Agent 的資料流向。
+  zh-Hans: A2 加入 Elephant–Goldfish，示范用另一个 Agent 检查设计草稿。日常用户路线加入 QwenPaw，让读者比较云端与自行部署的 Agent 的数据流向。
+  en: A2 adds Elephant–Goldfish as an example of a second Agent reviewing a design draft. The everyday-user path adds QwenPaw so readers can compare where data goes with hosted and self-hosted Agents.
+  links:
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/431
+- id: reading-order-and-practice
   category: curriculum
-  zh-TW: Stage 1 在選模型前先介紹 Agent 的四種常見用途。個人 Agent 幫你找開會時間，程式開發 Agent 改程式並跑測試，研究 Agent 查找並核對資料，業務流程 Agent 幫忙分類客服案件。行事曆範例示範先找時間，等你確認才寄出邀請。
-  zh-Hans: Stage 1 在选模型前先介绍 Agent 的四种常见用途。个人 Agent 帮你找开会时间，编程 Agent 改代码并跑测试，研究 Agent 查找并核对资料，业务流程 Agent 帮忙给客服工单分类。日历示例演示先找时间，等你确认才发出邀请。
-  en: Stage 1 introduces four common Agent uses before model selection. Personal agents find meeting times, coding agents edit code and run tests, research agents find and check sources, and business workflow agents sort support tickets. The calendar example finds a time and waits for your approval before sending an invitation.
+  zh-TW: Stage 1 先用同一個例子講語言模型，再帶到 Agent。入門章節和 A1–A3 說清楚練習順序。Stage 3–8 補清工具互動、記憶、評測、部署與瀏覽器練習的步驟。
+  zh-Hans: Stage 1 先用同一个例子讲语言模型，再带到 Agent。入门章节和 A1–A3 说清楚练习顺序。Stage 3–8 补清工具互动、记忆、评测、部署与浏览器练习的步骤。
+  en: Stage 1 uses one example to teach language models before Agents. The beginner chapters and A1–A3 clarify practice order. Stages 3–8 clarify tool interactions, memory, evaluation, deployment, and browser practice.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/414
-- id: stage1-model-index
-  category: model-reference
-  zh-TW: Stage 1 的模型索引分成四組。本機或自架、一般雲端 API、雲端高階模型，以及同一家族兼有雲端和可下載的版本。點選模型就能跳到對應家族的詳表。
-  zh-Hans: Stage 1 的模型索引分成四组。本地或自建、常用云端 API、云端高性能模型，以及同一家族同时有云端和可下载的版本。点击模型即可跳到对应家族的详细表格。
-  en: The Stage 1 model index has four groups. These cover local or self-hosted models, general-purpose cloud APIs, frontier cloud models, and families with both cloud and downloadable versions. Select a model to open its family’s reference table.
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/420
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/421
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/422
+- id: current-source-links
+  category: resources
+  zh-TW: 把 BrowseSafe 和 Stage 8 的法院文件換成可直接閱讀的官方來源。環境設定指南更新 Mistral Vibe 的入口。
+  zh-Hans: 把 BrowseSafe 和 Stage 8 的法院文件换成可直接阅读的官方来源。环境配置指南更新 Mistral Vibe 的入口。
+  en: BrowseSafe and the Stage 8 court document now link directly to official sources. The setup guide uses the current Mistral Vibe entry point.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/415
-- id: scoped-verification-dates
-  category: model-reference
-  zh-TW: 把查核日期移到對應的模型或資源表格下方。Gemini 的日期標明各自查了哪些項目，Haiku 5.5 的升級提醒和日期放在 Claude 詳表後。
-  zh-Hans: 把核查日期移到对应的模型或资源表格下方。Gemini 的日期标明各自核查了哪些项目，Haiku 5.5 的升级提醒和日期放在 Claude 详细表格后。
-  en: Verification dates now sit below the relevant model or resource table. Each Gemini date says what was checked. The Haiku 5.5 upgrade note and its verification date follow the Claude table.
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/418
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/423
+- id: tool-scope-and-subagent-checks
+  category: curriculum
+  zh-TW: Heym 練習示範如何限制 MCP 伺服器可用的工具。Stage 5.5 補清 Claude Code 子 Agent 停止時如何識別部分結果。
+  zh-Hans: Heym 练习示范如何限制 MCP 服务器可用的工具。Stage 5.5 补清 Claude Code 子 Agent 停止时如何识别部分结果。
+  en: The Heym walkthrough shows how to limit available MCP tools. Stage 5.5 clarifies how to recognize partial results when a Claude Code subagent stops.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/415
-- id: product-brand-marks
-  category: website
-  zh-TW: 三語 README、文件站首頁與日常使用者路線新增 Muse 和 Grok Bot 的標誌與入口。Stage 1 的模型家族標題也補上品牌標誌。
-  zh-Hans: 三语 README、文档站首页与日常使用者路线新增 Muse 和 Grok Bot 的标志与入口。Stage 1 的模型家族标题也补上品牌标志。
-  en: The three READMEs, documentation homepages, and everyday-user paths add marks and links for Muse and Grok Bot. Stage 1 model family headings also get brand marks.
-  links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/415
-- id: reader-navigation-and-book
-  category: website
-  zh-TW: 深色模式的文字更清楚，頁面大標和右側目錄更容易辨認。學習指南可直接跳到範例執行步驟、練習步驟、卡關說明和個人進度清單。書本版修復圖片和內部連結。
-  zh-Hans: 深色模式的文字更清楚，页面大标题和右侧目录更容易辨认。学习指南可直接跳到示例运行步骤、练习步骤、常见问题和个人进度清单。书本版修复了图片和内部链接。
-  en: Dark mode text is easier to read, and page titles and the table of contents are clearer. The learning guide links to the starter instructions, practice steps, troubleshooting, and personal progress checklist. The book edition fixes images and internal links.
-  links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/413
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/372
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/393
