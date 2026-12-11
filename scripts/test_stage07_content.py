@@ -601,7 +601,7 @@ def test_english_page_has_no_untranslated_cjk() -> None:
 OPTIONAL_READING_CLAUSES = {
     "zh-TW": {
         "openai": (
-            "仍是 Beta。支援 GPT-6.2 Astra／Sol、GPT-6.1 Sol 與所有 GPT-5.6 模型。",
+            "仍是 Beta。支援 GPT-6.3 Astra、GPT-6.2 Astra／Sol 與 GPT-6.1 Sol。也支援所有 GPT-5.6 模型。",
             "有各自 context，但共用請求的模型與工具。這不等於 SDK 的 manager／handoff。",
             "`max_concurrent_subagents` 預設為 3，計算整棵樹的活躍 subagent，不含 root。",
             "並行設定、總數與樹深沒有固定上限；分工可能增加 token。",
@@ -621,7 +621,7 @@ OPTIONAL_READING_CLAUSES = {
     },
     "en": {
         "openai": (
-            "is in Beta for GPT-6.2 Astra and Sol, GPT-6.1 Sol, and all GPT-5.6 models.",
+            "is in Beta for GPT-6.3 Astra, GPT-6.2 Astra and Sol, GPT-6.1 Sol, and all GPT-5.6 models.",
             "subagents with separate contexts. They share the request's model and tools; this is not SDK manager / handoff orchestration.",
             "`max_concurrent_subagents` defaults to 3 active subagents across the tree and excludes the root.",
             "Concurrency settings, total agents, and tree depth have no fixed cap; delegation can add tokens.",
@@ -641,7 +641,7 @@ OPTIONAL_READING_CLAUSES = {
     },
     "zh-Hans": {
         "openai": (
-            "仍是 Beta。支持 GPT-6.2 Astra／Sol、GPT-6.1 Sol 与所有 GPT-5.6 模型。",
+            "仍是 Beta。支持 GPT-6.3 Astra、GPT-6.2 Astra／Sol 和 GPT-6.1 Sol。也支持所有 GPT-5.6 模型。",
             "有各自 context，但共用请求的模型与工具。这不等于 SDK 的 manager／handoff。",
             "`max_concurrent_subagents` 默认为 3，计算整棵树的活跃 subagent，不含 root。",
             "并行设置、总数与树深没有固定上限；分工可能增加 token。",
@@ -730,7 +730,7 @@ def test_optional_resource_reviews_do_not_relabel_the_full_fact_pack() -> None:
     )["stage07_fact_pack"]
     assert pack["verified_on"] == "2026-09-13"
     assert pack["resource_updates"] == {
-        "openai_responses_multi_agent": "2026-12-03",
+        "openai_responses_multi_agent": "2026-12-11",
         "google_managed_agents": "2026-12-03",
     }
     assert pack["official_sources"]["openai_responses_multi_agent"] == (

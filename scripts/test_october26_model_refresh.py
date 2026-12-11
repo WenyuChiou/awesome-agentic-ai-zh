@@ -61,7 +61,7 @@ def test_kimi_direct_api_is_distinct_from_published_weights(locale: str) -> None
 
 
 @pytest.mark.parametrize("locale", LOCALES)
-@pytest.mark.parametrize("family,counts", (("GPT", {"models": 4, "pricing": 6, "status": 2, "limits": 3}),
+@pytest.mark.parametrize("family,counts", (("GPT", {"models": 4, "pricing": 7, "status": 2, "limits": 3}),
                                           ("Kimi", {"models": 2, "pricing": 4, "limits": 2})))
 def test_long_fields_use_real_merged_labels(locale: str, family: str, counts: dict) -> None:
     table = family_table(page(locale), family)

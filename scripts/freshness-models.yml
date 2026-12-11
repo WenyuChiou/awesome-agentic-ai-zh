@@ -15,6 +15,7 @@ stage01_fact_pack:
   provider_updates:
     claude_fable_mythos: '2026-11-09'
     gpt: '2026-11-19'
+    gpt_astra63: '2026-12-11'
     kimi: '2026-10-26'
     gemini: '2026-10-29'
     gemini_hydrogen: '2026-11-15'
@@ -49,6 +50,9 @@ stage01_fact_pack:
     claude_haiku_release: 'https://www.anthropic.com/claude-haiku-5-5'
     claude_sonnet_migration: 'https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide'
     gpt: 'https://developers.openai.com/api/docs/models/gpt-6.2-astra'
+    gpt_astra63: 'https://developers.openai.com/api/docs/models/gpt-6.3-astra'
+    gpt_astra63_launch: 'https://openai.com/index/introducing-gpt-6-3-astra/'
+    gpt_astra63_persistent: 'https://developers.openai.com/api/docs/guides/persistent-reasoning'
     gpt_sol: 'https://developers.openai.com/api/docs/models/gpt-6.2-sol'
     gpt_terra: 'https://developers.openai.com/api/docs/models/gpt-6.1-terra'
     gpt_luna: 'https://developers.openai.com/api/docs/models/gpt-6-luna'
@@ -124,6 +128,21 @@ stage01_fact_pack:
     grok: 'https://docs.x.ai/developers/pricing'
     mimo: 'https://mimo.mi.com/models/en-US/mimo-v2.6-pro'
   model_updates:
+    gpt_astra63:
+      status: 'available'
+      api_model_id: 'gpt-6.3-astra'
+      general_access_date: '2026-12-11'
+      free_tier: false
+      context_tokens: 1050000
+      max_input_tokens: 922000
+      max_output_tokens: 128000
+      long_context_above_input_tokens: 272000
+      standard_short_usd_per_million: {input: 8, cached_input: 0.40, cache_write_30m: 10, cache_write_12h: 20, output: 40}
+      standard_long_usd_per_million: {input: 16, cached_input: 0.80, cache_write_30m: 20, cache_write_12h: 40, output: 60}
+      fast_multiplier: 2
+      batch_multiplier: 0.5
+      flex: false
+      ultrafast: false
     gemini_carbon:
       status: 'stable'
       api_model_id: 'gemini-4-carbon'
@@ -341,7 +360,7 @@ stage07_fact_pack:
   canonical: 'stages/07-multi-agent-production.md'
   verified_on: '2026-09-13'
   resource_updates:
-    openai_responses_multi_agent: '2026-12-03'
+    openai_responses_multi_agent: '2026-12-11'
     google_managed_agents: '2026-12-03'
   scope: ['evals', 'observability', 'human-approval', 'persistence', 'recovery', 'orchestration', 'resources']
   official_sources:
@@ -673,7 +692,8 @@ current_frontier_models:
     - "Haiku 5.5"
     - "Haiku 4.5 (exercise compatibility baseline)"
   openai:
-    - "GPT-6.2 Astra"
+    - "GPT-6.3 Astra"
+    - "GPT-6.2 Astra (previous Astra generation and Ultrafast option)"
     - "GPT-6.2 Sol"
     - "GPT-6.1 Terra"
     - "GPT-6 Sol (previous generation)"
@@ -806,7 +826,7 @@ stale_patterns:
   - pattern: 'GPT-5\.6 Sol\s*(?:／|/)\s*Terra\s*(?:／|/)\s*Luna'
     include_files: ['stages/01-llm-basics.md']
     qualifier_terms: []
-    note: 'Stage 01 recommends GPT-6.2 Astra and Sol, GPT-6.1 Terra, and GPT-6 Luna'
+    note: 'Stage 01 recommends GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra, and GPT-6 Luna'
 
   - pattern: 'Gemini 3\.5 (Flash|Pro)'
     include_files: ['stages/01-llm-basics.md']

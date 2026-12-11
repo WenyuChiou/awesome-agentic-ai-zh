@@ -8,6 +8,9 @@ Format: `YYYY-MM-DD · category · 1-line summary (commit-sha)`.
 
 ## 2026-12-11
 
+- **release / v2026.12.11** · 準備三語 GitHub Release，涵蓋上一版後的閱讀順序、來源修正、Agent 產品與模型更新，以及 Heym、Elephant–Goldfish、QwenPaw 選讀。發布說明由同一份清單產生。
+- **content / GPT-6.3 Astra** · 三語 Stage 1 更新 API 型號、Standard 費率、長上下文、快取寫入、Fast／Batch 與音訊影片工具。新增持續推理選讀。Stage 7 更新 Responses Multi-agent 的 Beta 支援名單。
+
 - **content / 三語 Agent 產品與模型** · 更新 Meta Muse 台灣上線、Claude Duet 開放方案、Grok Bot 1.0，以及 Google Workspace 的 Gemini agent 分批開放和 minis 預覽。Stage 1 補上 Muse Ember 1.1、MiniMax M4／M3.1 Flash、GLM-5.4 API 和可自架的 Qwen4-35B-A3B。
 - **resources / 三語選讀** · A2 加入 Elephant–Goldfish，用另一個 Agent 檢查設計草稿。日常使用者路線加入 QwenPaw，用同一件小事比較雲端與自架個人 Agent。
 

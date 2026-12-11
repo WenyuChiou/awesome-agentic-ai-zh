@@ -580,7 +580,7 @@ print("💡 本次调用为 $0（不含电费）")
 | 型号 | 先知道什么 |
 | :--- | :--- |
 | <a href="#user-content-model-family-claude"><strong>Claude Haiku 5.5</strong></a> · <a href="#user-content-model-family-claude"><strong>Claude Opus 5.5</strong></a> | Haiku 可用来做本章练习。较难的任务再比较 Opus（高阶）。 |
-| <a href="#user-content-model-family-gpt"><strong>GPT-6.2 Sol</strong></a> · <a href="#user-content-model-family-gpt"><strong>GPT-6.2 Astra</strong></a> | 一般任务可以先试 Sol。较难的任务再比较 Astra（高阶）。 |
+| <a href="#user-content-model-family-gpt"><strong>GPT-6.2 Sol</strong></a> · <a href="#user-content-model-family-gpt"><strong>GPT-6.3 Astra</strong></a> | 一般任务可以先试 Sol。较难的任务再比较 Astra（高阶）。 |
 | <a href="#user-content-model-family-gemini"><strong>Gemini 4 Hydrogen</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Neon</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Carbon</strong></a> | 先查模型支持哪些输入。较难的任务再比较 Carbon（高阶）。 |
 | <a href="#user-content-model-family-kimi"><strong>Kimi K3.1 Pro</strong></a> | 需要读长文档时，先查输入上限。 |
 | <a href="#user-content-model-family-qwen"><strong>Qwen4-Max</strong></a> | Qwen 家族的云端版本。 |
@@ -747,43 +747,45 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
 <table data-model-family="GPT" align="center">
   <thead><tr><th scope="col">栏位</th><th scope="col">内容</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">当前推荐型号</th><td>GPT-6.2 Astra（<code>gpt-6.2-astra</code>）</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">当前推荐型号</th><td>GPT-6.3 Astra（<code>gpt-6.3-astra</code>）</td></tr>
     <tr><td>GPT-6.2 Sol（<code>gpt-6.2-sol</code>）</td></tr>
     <tr><td>GPT-6.1 Terra（<code>gpt-6.1-terra</code>）</td></tr>
     <tr><td>GPT-6 Luna（<code>gpt-6-luna</code>）</td></tr>
   </tbody>
   <tbody data-field="status">
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">状态</th><td>正式 API 模型，无免费层。</td></tr>
-    <tr><td>Astra／Sol 6.2 在 ChatGPT Work 与 Codex 桌面版为 Preview。一般 Chat 有自己的模型选项。</td></tr>
+    <tr><td>Astra 6.3 自 2026-12-11 起在 ChatGPT Work 与 Codex 分批开放。适用 Plus、Pro、Business、Edu、Enterprise。API 按用量计费。</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>1.05M context。最大输出 128K。Astra／Sol 6.2 最大输入 922K。</td></tr>
+    <tr><th scope="row">Context</th><td>1.05M context。最大输出 128K。Astra 6.3 与 Sol 6.2 最大输入 922K。</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">价格或授权</th><td>Standard API 短上下文，每百万 token（US$）。顺序为输入／缓存读取／缓存写入（30 分钟）／输出。</td></tr>
-    <tr><td>Astra 6.2 · $8/$0.40/$10/$40。</td></tr>
+    <tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">价格或授权</th><td>Standard API 短上下文，每百万文本 token（US$）。顺序为输入／缓存读取／缓存写入（30 分钟）／输出。</td></tr>
+    <tr><td>Astra 6.3 · $8/$0.40/$10/$40。</td></tr>
+    <tr><td>Astra 6.3 Standard 长上下文（超过 272K 输入）· $16/$0.80/$20/$60。</td></tr>
     <tr><td>Sol 6.2 · $2/$0.10/$2.50/$10。</td></tr>
     <tr><td>Terra 6.1 · $1/$0.05/$1.25/$5。</td></tr>
     <tr><td>Luna · $0.10/$0.01/$0.125/$0.50。</td></tr>
-    <tr><td>12 小时缓存写入 · Astra 6.2 $20 · Sol 6.2 $5。Terra 6.1 $2.50 · Luna $0.25。</td></tr>
+    <tr><td>12 小时缓存写入 · Astra 6.3 短上下文 $20、长上下文 $40。Sol 6.2 $5、Terra 6.1 $2.50、Luna $0.25 为短上下文费率。</td></tr>
   </tbody>
   <tbody data-field="use">
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">适合做什么</th><td>Astra 6.2 适合复杂推理与编程。Sol 6.2 适合日常编程和 Agent 工作。</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">适合做什么</th><td>Astra 6.3 适合复杂编程或研究。Sol 6.2 适合日常编程和 Agent 工作。</td></tr>
+    <tr><td>Astra 6.3 可直接接收音频。要分析视频，通过 Responses API 调用视频理解工具。模型返回文本，工具费用另查。Standard 短上下文的音频每分钟按 1,200 个输入 token 计费。</td></tr>
     <tr><td>Terra 6.1 适合看图与操作界面。Luna 适合简单、重复任务。</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">限制</th><td>Astra／Sol 6.2 与 Terra 6.1 的工具调用须用 Responses API。Chat Completions 不支持工具调用。</td></tr>
-    <tr><td>Astra／Sol 6.2 的推理强度至少选 <code>low</code>。这四款模型超过 272K 输入时，整次请求的输入和缓存费率为 2 倍。输出为 1.5 倍。</td></tr>
-    <tr><td>Batch 为 Standard 半价，Fast 为 2 倍。Terra 6.1／Luna 也有半价 Flex。工具可能另计费。</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">限制</th><td>Agent 要调用工具，先用 Responses API。Terra 6.1 的 Chat Completions 无法调用工具。Astra 6.3 与 Sol 6.2 的固定推理强度从 <code>low</code> 起。</td></tr>
+    <tr><td>这四款模型超过 272K 输入时，整个请求改用长上下文费率。输入和缓存为 2 倍，输出为 1.5 倍。</td></tr>
+    <tr><td>Batch 为 Standard 半价，Fast 为 2 倍，均按相同上下文长度计算。Astra 6.3 不支持 Flex 或 Ultrafast。Terra 6.1／Luna 有半价 Flex。</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">官方来源</th><td><a href="https://developers.openai.com/api/docs/models/gpt-6.2-astra">GPT-6.2 Astra</a> · <a href="https://developers.openai.com/api/docs/models/gpt-6.2-sol">GPT-6.2 Sol</a></td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">官方来源</th><td><a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra">GPT-6.3 Astra</a> · <a href="https://developers.openai.com/api/docs/models/gpt-6.2-sol">GPT-6.2 Sol</a></td></tr>
     <tr><td><a href="https://developers.openai.com/api/docs/models/gpt-6.1-terra">GPT-6.1 Terra</a> · <a href="https://developers.openai.com/api/docs/models/gpt-6-luna">GPT-6 Luna</a></td></tr>
-    <tr><td><a href="https://developers.openai.com/api/docs/pricing">OpenAI API 价格</a> · <a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes">ChatGPT 发布记录</a></td></tr>
+    <tr><td><a href="https://developers.openai.com/api/docs/pricing">OpenAI API 价格</a> · <a href="https://openai.com/index/introducing-gpt-6-3-astra/">GPT-6.3 Astra 官方发布</a></td></tr>
   </tbody>
 </table>
 
-<small>核查日期 · 2026-10-26 UTC · 2026-11-19 UTC</small>
+<small>核查日期 · 2026-12-11 UTC · Astra 6.3 API 与价格 · 其他 GPT 型号 2026-10-26／2026-11-19 UTC</small>
 
 </details>
 
@@ -1281,7 +1283,7 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
 <details markdown="1">
 <summary>按任务找模型时要查什么？</summary>
 
-- **写代码或用工具**：先用自己的小题目比较 GPT-6.2 Sol、Astra 或 Gemini 4 Neon，确认模型支持需要的工具。
+- **写代码或用工具**：先用自己的小题目比较 GPT-6.2 Sol、GPT-6.3 Astra 或 Gemini 4 Neon，确认模型支持需要的工具。
 - **长文档、图片或视频**：先查 Gemini 4 Hydrogen 或 Kimi K3.1 Pro 支持哪些输入，再用自己的资料试一次。
 - **中文文字任务**：可以用同一道题比较 DeepSeek V4.1 Flash 和 GLM-5.3 的答案，再看价格、输出上限和可用性。
 - **在固定选项中分类或评分**：Jev 1.13（服务 Early access）返回 Choice、Score 或 Noul 的概率结果。置信度低时请人或另一个模型复查。执行高风险动作前，先请人批准。
@@ -1294,12 +1296,15 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
 **API 与决策模型选读**：完成一般请求后，再按任务需求比较。
 
 - **Ultrafast（加价低延迟服务层）**：让 Astra／Sol 6.2 等支持的模型更快响应。先查 [官方指南](https://developers.openai.com/api/docs/guides/ultrafast-mode)与当期费率。
+- **持续推理（Persistent Reasoning）** · 先把一个任务交给 Astra 分步做，做完一步就看结果，再决定下一步。这是 API 的实验功能，单次推理时限最长 24 小时。先读[官方指南](https://developers.openai.com/api/docs/guides/persistent-reasoning)，再决定工具权限、费用和何时停下来请人确认。
 <!-- decision-electives:start -->
 - **Decisions API（判断接口，正式可用）**：让 `gpt-6-luna` 从固定答案中分类、评分或估计概率。每次请求最多 400 个问题，不会自己执行工具。一般未命中缓存输入为 US$0.10／百万 token，不收输出 token 费。缓存、长上下文与区域加价另查[官方指南](https://developers.openai.com/api/docs/guides/decisions)；这不是一般文字生成的价格。
 - **Clef（可自架的决策模型）**：把文字、图片与固定选项交给它，取回各答案的概率，不用它写文章。Cloudflare 的 27B 权重采用 Apache-2.0；它不是 Jev 的型号，也不是聊天模型。[官方模型卡](https://huggingface.co/Cloudflare/clef)的实测环境使用 H200，不能据此保证一般笔记本可跑。这里只提供选读，未实测本机执行。
 
 两者的分数都不是行动许可。先用自己的案例检查错误，再由程序检查权限；不确定或高风险时交给人。
 <!-- decision-electives:end -->
+
+<small>Persistent Reasoning（持续推理）查核 · 2026-12-11 UTC</small>
 
 <small>GPT 选读核查 · 2026-10-15 UTC</small>
 

@@ -113,7 +113,7 @@ def test_stage01_uses_current_gpt_family(page: Path) -> None:
     cells = family_cells(text, "GPT")
 
     assert len(cells) == 8
-    for model in ("gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.1-terra", "gpt-6-luna"):
+    for model in ("gpt-6.3-astra", "gpt-6.2-sol", "gpt-6.1-terra", "gpt-6-luna"):
         assert model in cells[1]
         assert f"https://developers.openai.com/api/docs/models/{model}" in cells[7]
     assert "GPT-5.6" not in cells[1]
@@ -121,6 +121,9 @@ def test_stage01_uses_current_gpt_family(page: Path) -> None:
     assert "128K" in cells[3]
     assert "Standard" in cells[4]
     assert "$8/$0.40/$10/$40" in cells[4]
+    assert "$16/$0.80/$20/$60" in cells[4]
+    assert "922K" in cells[3]
+    assert "2026-12-11 UTC" in text
     assert "$2/$0.10/$2.50/$10" in cells[4]
     assert "$1/$0.05/$1.25/$5" in cells[4]
     assert "$0.10/$0.01/$0.125/$0.50" in cells[4]
@@ -128,7 +131,7 @@ def test_stage01_uses_current_gpt_family(page: Path) -> None:
     assert "1.5" in cells[6]
     assert "https://developers.openai.com/api/docs/pricing" in cells[7]
     index = text.split('<a id="model-reference"', 1)[1].split('<h3 id="model-access-local">', 1)[0]
-    assert "GPT-6.2 Sol" in index
+    assert "GPT-6.2 Sol" in index and "GPT-6.3 Astra" in index
     assert "2026-10-26 UTC" in text
     assert "verified_on=2026-09-22" in text
 
@@ -137,6 +140,7 @@ def test_stage01_fact_pack_separates_full_table_and_gpt_update_dates() -> None:
     fact_pack = (ROOT / "scripts" / "freshness-models.yml").read_text(encoding="utf-8")
     assert "verified_on: '2026-09-22'" in fact_pack
     assert "gpt: '2026-11-19'" in fact_pack
+    assert "gpt_astra63: '2026-12-11'" in fact_pack
     assert "kimi: '2026-10-26'" in fact_pack
     assert "gemini: '2026-10-29'" in fact_pack
     for provider in ("typesafe_jev", "mistral", "gpt_features"):
@@ -224,15 +228,15 @@ def test_stage01_has_eighteen_sourced_families_and_distinguishes_muse_products(p
 
 
 @pytest.mark.parametrize("page", [item[0] for item in PAGES])
-def test_stage01_gpt62_has_exact_id_and_responses_tool_boundary(page: Path) -> None:
+def test_stage01_gpt63_has_exact_id_and_responses_tool_boundary(page: Path) -> None:
     text = page.read_text(encoding="utf-8")
     cells = family_cells(text, "GPT")
     assert "gpt-6.2-sol" in cells[1]
     assert "`gpt-6-sol`" not in cells[1]
     required_boundary = {
-        "01-llm-basics.md": ("工具呼叫須用 Responses API", "Chat Completions 不支援工具呼叫"),
-        "01-llm-basics.en.md": ("tool calling requires Responses API", "Chat Completions has no tool calling"),
-        "01-llm-basics.zh-Hans.md": ("工具调用须用 Responses API", "Chat Completions 不支持工具调用"),
+        "01-llm-basics.md": ("工具，先用 Responses API", "不支援 Flex 或 Ultrafast"),
+        "01-llm-basics.en.md": ("Use the Responses API for Agent tool calls", "supports neither Flex nor Ultrafast"),
+        "01-llm-basics.zh-Hans.md": ("工具，先用 Responses API", "不支持 Flex 或 Ultrafast"),
     }[page.name]
     assert all(token in cells[6] for token in required_boundary)
     assert "Sora" not in " ".join(cells)
@@ -590,7 +594,7 @@ def test_model_index_links_point_inside_family_disclosures(page: Path) -> None:
     ]
     assert "Qwen3-4B" in local and "Qwen4-Max" in cloud
     assert "DeepSeek V4.1 Flash 1017" in local and "DeepSeek V4.1 Flash" in cloud
-    assert "1017" not in cloud and "GPT-6.2 Astra" not in local
+    assert "1017" not in cloud and "GPT-6.3 Astra" not in local
     destinations = [f"model-family-{family}" for family in local_families + cloud_families]
     for target in set(destinations):
         anchor = f'<a id="{target}" name="user-content-{target}"></a>'
