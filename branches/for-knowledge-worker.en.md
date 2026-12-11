@@ -88,6 +88,8 @@ Do not install MCP just because you see it. Ask whether an in-service App／Conn
 5. [Model Context Protocol — Registry](https://modelcontextprotocol.io/registry/about): Preview metadata is not code security review.
 6. [Zapier — workflow quick start](https://help.zapier.com/hc/en-us/articles/22234847450893-Zap-workflows-quick-start-guide): triggers, actions, testing, and publishing.
 
+**Optional · Gemini agent for business** runs multi-step tasks from Google Workspace. For example, ask it to gather action items from Gmail into Sheets for you to check. The global rollout began on 2026-12-09 and timing varies by account and organization. **Minis**, configurable agents for repeated tasks, are still in preview. ([Google Cloud documentation](https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent)) <small>Access checked · 2026-12-11 UTC</small>
+
 <a id="curated-projects"></a>
 ## ⭐ Curated tools, projects, and official entry points
 Stars are this project’s teaching-fit ratings, not GitHub stars. Ask an administrator before using a cloud service; self-hosted tools still need updates, backups, permissions, and data-flow checks.

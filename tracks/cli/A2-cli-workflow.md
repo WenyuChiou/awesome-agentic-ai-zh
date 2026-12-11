@@ -198,6 +198,8 @@ Claude Code 的 `.claude/commands/<name>.md` 目前仍能建立同名 `/name`，
 </div>
 <a id="-進-a3-前的自我檢查"></a>
 
+選讀 · [Elephant–Goldfish](https://github.com/google/elephant-goldfish-model) ⭐⭐⭐⭐（Apache-2.0）示範如何在開工前檢查設計。讓一個 Agent 寫草稿，再讓另一個只讀草稿和引用資料，找出沒講清楚的地方。最後由你決定怎麼改。可先讀官方範例。 <small>授權查核 · 2026-12-11 UTC</small>
+
 ## ✅ 進 Stage 5 前的自我檢查
 
 - [ ] 我能用自己的話分清專案規則、Skill、單次 prompt。

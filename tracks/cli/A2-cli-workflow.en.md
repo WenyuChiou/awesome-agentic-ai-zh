@@ -196,6 +196,8 @@ The resources below are divided into five groups by purpose. Each group shows it
 </div>
 <a id="-self-check-before-a3"></a>
 
+Optional · [Elephant–Goldfish](https://github.com/google/elephant-goldfish-model) ⭐⭐⭐⭐ (Apache-2.0) shows how to check a design before building. One Agent writes the draft. Another reads only the draft and referenced material to find what is unclear. You decide what to change. Start by reading the official example. <small>License checked · 2026-12-11 UTC</small>
+
 ## ✅ Self-check before Stage 5
 
 - [ ] I can distinguish project instructions, Skill, and one-off prompt in my own words.

@@ -97,7 +97,7 @@
 
 ## 🧑 个人 Agent：先说明目标与边界
 
-<small>个人 Agent 产品查核：2026-10-02 UTC；新增与复核：2026-10-16 UTC。仅 Claude Duet 更新：2026-10-23 UTC。</small>
+<small>个人 Agent 产品查核：2026-10-02 UTC；新增与复核：2026-10-16 UTC。</small>
 
 **个人 Agent（Personal Agent）** 是能跨工具完成多步骤工作的助手。你先说明目标，它先查资料、写草稿，再拿回来请你确认。这类产品把模型、工具与权限放在一起。产品名称不是底层模型名称，也不是新的升级等级。
 
@@ -105,7 +105,7 @@
 
 第一次仍用上面的虚构消息，先不要连接账号。需要跨工具时，再限定它能读取什么、能修改什么，以及何时必须停下来请你批准。发出、发布、删除文件或付款前保留 **Approval Gate**。“持续工作”不代表可以跳过人工检查。
 
-**Claude Duet** 是会持续追踪任务的个人 Agent，不是新模型。目前是美国 Pro／Max 的研究预览，仍需候补邀请；Team／Enterprise 尚未开放。官方说明：寄信、付款、签署或删除前会请你批准。撤销 App 连接后，**记忆不会自动删除**。先读[资格与数据限制](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet)，不要直接接私人账号。
+**Claude Duet** 会在后台接着做事。台湾等支持地区的 Pro、Max、Ultra 和已启用功能的 Team 可用。撤销 App 连接后，**记忆不会自动删除**。先用虚构数据做一次，再决定要连接哪些账号。([资格与数据限制](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet))
 
 <a id="必修阅读"></a>
 ## 📖 必读
@@ -124,7 +124,7 @@
 <a id="-精选-projects"></a>
 ## ⭐ 精选 Projects 与学习资源
 
-星级依“初学者价值、文档质量与安全边界”给分。不是 GitHub stars。其他资源的状态与限制核查于 `2026-08-29 UTC`。个人 Agent 入口新增与复核于 `2026-10-16 UTC`。仅 Claude Duet 新增于 `2026-10-23 UTC`。三星代表可选的具体产品示例，适合互相对照。它们是未实测的参考／对照示例，不是必修工具。评分依官方文档的教学价值，不代表产品的实测质量。
+星级是教材的编辑推荐度，按初学者价值、文档和安全限制评估。三星是可互相比较的选读示例。评分依官方文档的教学价值，产品未实测。其他资源核查于 `2026-08-29 UTC`，个人 Agent 最初复核于 `2026-10-16 UTC`。
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="资源表（分类、用途与限制）">
 <table align="center">
@@ -137,9 +137,9 @@
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="8" align="center" valign="middle" width="80">个人 Agent</th><td><div data-field="entry"><strong><a href="https://learn.chatgpt.com/docs/dots">OpenAI dots</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">个人 Agent 产品／官方文档</div><div data-field="use">适合谁：想学持续任务与批准边界的日常用户。教什么：先用虚构数据学习目标、工具与批准边界。</div></td><td><div data-field="status">按套餐开放，部分逐步开放；商业云服务</div><div data-field="limits">依方案、年龄、地区与管理员设置；账号可能尚未开放</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet">Claude Duet</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">个人 Agent 产品／官方文档</div><div data-field="use">适合谁：比较持续任务的日常用户。教什么：先限制数据，再批准对外动作。</div></td><td><div data-field="status">研究预览；美国 Pro／Max，需候补邀请；商业云服务</div><div data-field="limits">Team／Enterprise 未开放；撤销连接不会自动清除记忆</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt='' width="24" height="24" /> Meta Muse</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">个人 Agent 产品／官方介绍</div><div data-field="use">适合谁：想练跨 App 草拟的日常用户与小商家。教什么：学跨 App 草拟与行动前人工批准。</div></td><td><div data-field="status">限区可用；商业云服务</div><div data-field="limits">美国与加拿大；Meta 表示发布、发送与花费须批准</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://docs.x.ai/grok-bot/overview"><img class="aaz-brand-icon" src="../resources/ui/brands/grok-bot.png" alt='' width="24" height="24" /> Grok Bot</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">个人 Agent 产品／官方文档</div><div data-field="use">适合谁：想比较持续任务与共享数据的日常用户。教什么：学持续任务与共享电脑的数据边界。</div></td><td><div data-field="status">符合资格方案可用；商业云服务</div><div data-field="limits">需符合资格的付费方案；同账号 Bots 共享文件与登录</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet">Claude Duet</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">个人 Agent 产品／官方文档</div><div data-field="use">适合谁：比较持续任务的日常用户。教什么：先限制数据，再批准对外动作。</div></td><td><div data-field="status">台湾等支持地区可用。Pro、Max、Ultra、Team · 商业云服务</div><div data-field="limits">Team 须启用。Enterprise 可申请私测。断开连接后，记忆不会自动删除</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt='' width="24" height="24" /> Meta Muse</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">个人 Agent 产品／官方介绍</div><div data-field="use">适合谁：想练跨 App 草拟的日常用户与小商家。教什么：学跨 App 草拟与行动前人工批准。</div></td><td><div data-field="status">限区可用 · 包含台湾 · 商业云服务</div><div data-field="limits">能连接哪些服务因地区和账号而异。重要对外操作须经批准</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://docs.x.ai/grok-bot/overview"><img class="aaz-brand-icon" src="../resources/ui/brands/grok-bot.png" alt='' width="24" height="24" /> Grok Bot</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">个人 Agent 产品／官方文档</div><div data-field="use">适合谁：想比较持续任务与共享数据的日常用户。教什么：学持续任务与共享电脑的数据边界。</div></td><td><div data-field="status">Grok Bot 1.0 · 按方案开放 · 商业云服务</div><div data-field="limits">同账号的 Bots 共享文件与登录。共享前先查看权限</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://instinct.com/">Instinct</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">消息／通话式个人代理</div><div data-field="use">适合谁：比较生活任务委派的用户。教什么：模型训练与授权范围。</div></td><td><div data-field="status">商业服务；资格须查账号</div><div data-field="limits">18 岁以上；训练退出有例外</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://tab.bot/">Tab</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">消息式个人代理</div><div data-field="use">适合谁：比较跨工具委派的用户。教什么：候补、付款批准与账号密码隔离。</div></td><td><div data-field="status">Private beta；商业服务</div><div data-field="limits">候补不保证开放；付款限部分测试用户</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://www.tomo.ai/about">Tomo</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">Mapo Labs 个人 AI</div><div data-field="use">适合谁：跟进目标与日常安排的用户。教什么：长期情境与群聊数据边界。</div></td><td><div data-field="status">付费方案；商业服务</div><div data-field="limits">授权人员可能审阅对话；群聊涉及他人数据</div></td></tr>
@@ -167,6 +167,8 @@
 </table>
 </div>
 
+选读 · [QwenPaw](https://github.com/agentscope-ai/QwenPaw) ⭐⭐⭐（Apache-2.0）可把个人 Agent 跑在自己的电脑或服务器上。用虚构的三条待办比一比：同样请它每天整理一份摘要，用本地模型时，哪些数据留在电脑里？改用云模型或连接聊天 App 时，数据会送到哪里？ <small>许可核查 · 2026-12-11 UTC</small>
+
 <details markdown="1">
 <summary>🔐 账号、数据、权限与费用</summary>
 
@@ -178,11 +180,13 @@
 
 个人 Agent 产品细节（2026-10-16 UTC；文档查核，未实测）：
 
-- [Claude Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet)（仅此项：2026-10-23 UTC）：在自己的云端电脑上工作，使用 Claude Opus 5.5，不能自行选模型。后台工作也计入 Pro／Max 方案用量，不是无限免费 API。现有 Claude 的记忆、Skills 与连接器会延续使用。先检查共享数据与记忆设置；寄信、付款、签署或删除仍需人工批准。参考 [10/21 官方公告](https://claude.com/resources/articles/claude-duet)。
+- [Claude Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet) 在自己的云电脑工作，沿用 Claude 的记忆、Skills 和连接器，计入套餐用量。台湾等支持地区已免候补。检查它准备对外发送的内容，再决定是否批准。([开放公告](https://claude.com/changelog/claude-duet-out-of-research-preview))
 
 - [OpenAI dots](https://learn.chatgpt.com/docs/dots) 是能在后台继续做事的云端助手。先用虚构数据试一项任务，看看它做了什么，再决定是否让它接触私人数据。Pro 100、Pro 200、Pro 500 适用于支持地区的 18 岁以上用户，包括欧洲经济区、英国和瑞士。Plus 正向同样符合年龄和地区资格的账号逐步开放。工作区另有套餐和管理员设置。 可用性核查：2026-12-03 UTC。
-- [Meta Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/)：用自己的云电脑跨 App 工作。[2026-09-29 Muse for Small Business 更新](https://about.fb.com/news/2026/09/introducing-muse-small-business/)确认美国与加拿大可用。也加入商务 skills 与 connectors。Meta 表示发布、发送与花费须先取得你的批准。另有 Sentinel 代理审核对外联网动作；Muse 提供活动审计轨迹。密码与付款资料分开存放于安全存储，Muse 本身看不到。Muse 是产品；Muse Spark 是模型。Muse Code 是在终端工作的 coding agent。
-- [Grok Bot](https://docs.x.ai/grok-bot/overview)：使用持续保留状态的云电脑。它能用浏览器、文件与终端做事。需付费 Cursor 方案或连接符合资格的 SuperGrok 方案，用量每周重置。同一账号的 Bots 共享电脑、文件、浏览器会话与 App 登录。不能把它们当成彼此隔离。[2026-09-28 Team Bots 更新](https://x.ai/news/team-bots)加入 public beta。此 public beta 支持 Teams 与 Enterprise 方案。可共享 skills、工具并在 Slack 协作。Grok Bot 是产品，不是 Grok 模型名称。也不是用于编程的 [Grok Build](https://docs.x.ai/build/overview)。
+- [Meta Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) 可跨 App 工作。台湾于 **2026-12-10** 上线，香港、韩国、新西兰和欧盟也在支持名单。可先请它整理三家餐厅，再由你确认是否订位。Meta 说明发布、发送与花费前须请你批准。Muse 是个人 Agent，Muse Spark 是模型，Muse Code 是在终端工作的编程 Agent。([支持市场及商务连接器](https://www.facebook.com/business/news/more-ways-to-grow-your-small-business-with-muse))
+- [Grok Bot](https://docs.x.ai/grok-bot/overview) 能在云电脑用浏览器、文件与终端工作。同账号的 Bots 共享文件、浏览器会话与 App 登录。[Grok Bot 1.0](https://grok.com/news/grok-bot-1-0) 的 Team、Enterprise 可在 Slack 或 Microsoft Teams 共享 Bot。The X Subscription 的 Premium、Super 和 Ultra 包含 Grok Bot，Grok、Grok Bot 和 Grok Build 共享每周用量。要编程可另看 [Grok Build](https://docs.x.ai/build/overview)。([套餐文档](https://docs.grok.com/x-subscription/grok-bot))
+
+<small>Claude Duet、Meta Muse、Grok Bot 核查日期 · 2026-12-11 UTC</small>
 - [Instinct](https://instinct.com/)（Spear Street Technology）：通过文字或通话交代生活任务，官方展示购物与订票等用途。[条款](https://instinct.com/terms)要求年满 18 岁；公开入口未列完整价格与地区资格，应以账号当下信息为准。[隐私政策](https://instinct.com/privacy-policy)允许部分数据用于模型训练，提供退出设置但有例外；不要假设每个对外动作都会自动停下来确认。
 - [Tab](https://tab.bot/)（Terrasoft）：在消息里委派工作，保留此前情境，使用自己的电脑、浏览器与已连接账号，也能代打电话。[目前为 private beta](https://tab.bot/terms)，候补不保证开放时间、价格或功能；付款功能只限部分测试用户。[官方安全说明](https://tab.bot/security)要求付款绑定具体交易与批准，密码及卡号走独立流程，不贴在消息里。
 - [Tomo](https://www.tomo.ai/about)（Mapo Labs）：小团队的个人 AI，记住对话情境、主动提醒，并连接邮件与日历，适合比较目标跟进及日常安排。提供付费方案，价格与消息额度可能因用户而异。[隐私政策](https://www.tomo.ai/privacy)说明授权人员可能审阅对话；加入群聊也会处理其他参与者的数据，先确认分享范围。
