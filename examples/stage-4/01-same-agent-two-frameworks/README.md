@@ -5,7 +5,7 @@
 # 練習 1：同一個 agent、兩個 framework（LangGraph + CrewAI）
 
 對應 [Stage 4 — Workflow Graph 與 Agent 框架](../../../stages/04-agent-frameworks.md) 練習 1。
-> 先跑下方兩個框架的離線測試。都通過後，再用本機模型比較兩份摘要。[如何使用這份教材](../../../docs/HOW_TO_USE.md)
+> 🎓 先執行兩個離線測試。只改一個地方，再重新執行測試。檔案不需要改名，也不需要整份重寫。想看兩套框架寫的摘要，再啟動本機模型。[教材使用說明](../../../docs/HOW_TO_USE.md)
 
 > 📚 **想要 chapter-length 深入版？** 本 folder 的 starter 是 illustrative 版、聚焦核心 pattern + 兩條 SDK path，不是進階深度教材。深度教材推薦：
 > - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ 中文圈最完整、章節式 + 16 種 production 能力。**本練習對應 hello-agents 的 framework 對照 / orchestration 章節**
