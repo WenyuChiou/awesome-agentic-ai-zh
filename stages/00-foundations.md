@@ -110,6 +110,11 @@ git status
 git diff
 git add README.md
 git commit -m "docs: clarify the introduction"
+```
+
+如果第一次 commit 被問到姓名或信箱，請看[設定作者資料](#first-commit-author)。 提交成功後，再把分支傳到 GitHub。
+
+```bash
 git push -u origin docs/my-first-update
 ```
 
@@ -225,7 +230,25 @@ git add github_profile.py result.txt
 git commit -m "Add GitHub profile checker"
 ```
 
-若 Git 要求作者資料，用 `git config --local` 設定本專案的 `user.name` 和 `user.email`，再執行 `git commit`。
+<a id="first-commit-author"></a>
+
+<details markdown="1">
+<summary>如果 Git 顯示 <code>Author identity unknown</code></summary>
+
+留在練習資料夾，把範例姓名和信箱換成你想記在這次 commit 裡的資料。這兩行只設定這個專案。
+
+公開專案的 commit 會顯示這個信箱。想保留私人信箱，可以在 GitHub 的 Settings → Emails 找到自己的 `noreply` 地址，填在下一段指令裡。 [GitHub 信箱設定說明](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address)
+
+```bash
+git config --local user.name "Lin"
+git config --local user.email "lin@example.com"
+```
+
+回到剛才出錯的步驟，再執行一次同一行 `git commit`。
+
+</details>
+
+提交成功後，執行 `git log -1 --oneline`。你會看到短版編號和剛寫的提交說明。
 
 ## ✅ 完成檢查
 

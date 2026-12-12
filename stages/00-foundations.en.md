@@ -110,6 +110,11 @@ git status
 git diff
 git add README.md
 git commit -m "docs: clarify the introduction"
+```
+
+If Git asks for your name or email on your first commit, see [set the commit author](#first-commit-author). Once the commit succeeds, push the branch to GitHub.
+
+```bash
 git push -u origin docs/my-first-update
 ```
 
@@ -225,7 +230,25 @@ git add github_profile.py result.txt
 git commit -m "Add GitHub profile checker"
 ```
 
-If Git asks for author details, use `git config --local` to set `user.name` and `user.email` for this project, then retry `git commit`.
+<a id="first-commit-author"></a>
+
+<details markdown="1">
+<summary>If Git says <code>Author identity unknown</code></summary>
+
+Stay in the exercise folder. Replace the example name and email with the ones you want on your commit. These settings apply only to this project.
+
+Commits in a public repository show this email address. To keep your personal email private, use your GitHub `noreply` address from Settings → Emails in the command below. [GitHub email settings](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address)
+
+```bash
+git config --local user.name "Lin"
+git config --local user.email "lin@example.com"
+```
+
+Go back to the step that failed and run the same `git commit` command again.
+
+</details>
+
+After the commit succeeds, run `git log -1 --oneline`. You’ll see a short commit ID and the message you just wrote.
 
 ## ✅ Completion Check
 

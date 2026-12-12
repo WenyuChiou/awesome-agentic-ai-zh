@@ -2,11 +2,9 @@
 
 > [繁體中文](./02-prompt-engineering.md) | [简体中文](./02-prompt-engineering.zh-Hans.md) | **English**
 
-This stage teaches only three things: **say what you mean, give examples, and check answers**.
+You’re sorting support messages. A customer writes, “I was charged twice. Please check.” Ask the model to reply with just one category. For this message, the expected answer is `billing`.
 
-**Prompt** is not only one question. It is a complete task package for the model, which can include instructions, **Input Data**, examples, and output rules.
-
-> **Cloud example compatibility**: Existing Anthropic examples deliberately retain a **Haiku 4.5 compatibility baseline**, rather than claiming the latest or lowest-price model. Before adopting the fixed ID `claude-haiku-5-5`, follow the [Haiku 5.5 migration guide](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide); changing only the model ID is insufficient. Handle default adaptive thinking, select text using `type == "text"`, omit `temperature`/`top_p`/`top_k`, and recount tokens, output limits, and budget. Tool loops must preserve thinking blocks unchanged and keep history append-only; passing offline tests does not validate live model quality.
+A **prompt** tells the model what you want it to do. It can include instructions, the data to work on, examples, and the format you want back.
 
 ## 📌 Learning Goals
 
@@ -70,9 +68,7 @@ The official sources share a simple point: define success first, then test with 
 
 After finishing, you will turn “help me organize this” into a prompt you can check.
 
-**First step**: Copy the two prompts below and paste them into the same model, one after the other.
-
-This exercise deliberately puts the complete prompt in a portable `user` message. In a production product, long-term rules can go in a provider-supported `system` or `developer` message. That is a choice of message role; it does not change what the four prompt parts mean.
+**First step**: Open two new chats with the same model. Paste one prompt into each so the second chat sees only the second prompt.
 
 ```text
 Help me organize this: I was charged twice. Please check.
@@ -87,8 +83,14 @@ Output: Return only one lowercase label.
 
 After running both, write down one visible difference. Then replace only the “Data” line to make your own version.
 
+**Completion criteria**: The second prompt returns only `billing`, and you can point to its goal, data, rules, and output.
+
+> **Practice budget**: Local Ollama has `$0` in model API fees. Cloud Path B uses Haiku 4.5. Set a `$0.05` budget per exercise. See the upgrade notes below before switching to Haiku 5.5.
+
 <details markdown="1">
-<summary>Expand Path A / B and completion criteria</summary>
+<summary>Run with Python using local Ollama or the Anthropic API</summary>
+
+This exercise deliberately puts the complete prompt in a portable `user` message. In a production product, long-term rules can go in a provider-supported `system` or `developer` message. That is a choice of message role; it does not change what the four prompt parts mean.
 
 **Path A — Ollama**
 
@@ -110,6 +112,8 @@ print(reply.choices[0].message.content)
 
 **Path B — Anthropic**
 
+> **Cloud example compatibility**: Existing Anthropic examples deliberately retain a **Haiku 4.5 compatibility baseline**, rather than claiming the latest or lowest-price model. Before adopting the fixed ID `claude-haiku-5-5`, follow the [Haiku 5.5 migration guide](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide); changing only the model ID is insufficient. Handle default adaptive thinking, select text using `type == "text"`, omit `temperature`/`top_p`/`top_k`, and recount tokens, output limits, and budget. Tool loops must preserve thinking blocks unchanged and keep history append-only; passing offline tests does not validate live model quality.
+
 ```python
 from anthropic import Anthropic
 
@@ -125,8 +129,6 @@ reply = client.messages.create(
 )
 print(reply.content[0].text)
 ```
-
-**Completion criteria**: You can point to the goal, data, rules, and output. Path A API cost is `$0`; set a `$0.05` cap for Path B first.
 
 </details>
 

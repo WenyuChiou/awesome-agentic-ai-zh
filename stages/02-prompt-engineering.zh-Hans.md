@@ -2,11 +2,9 @@
 
 > [繁體中文](./02-prompt-engineering.md) | **简体中文** | [English](./02-prompt-engineering.en.md)
 
-这一关只学三件事：**说清楚、给例子、检查答案**。
+你帮客服整理留言。有人写：“我被扣款两次，请帮我查。”你要模型读这句话，只回一个分类。这道题的答案是 `billing`（账务）。
 
-**Prompt（提示）** 不只是一个问题。它是交给模型的一整份任务包，可以放进指令、要处理的资料、范例和输出规则。
-
-> **云端范例兼容性**：现有 Anthropic 范例刻意保留 **Haiku 4.5 兼容性基准**，不代表最新或最低价模型。改用固定 ID `claude-haiku-5-5` 前，先按 [Haiku 5.5 迁移指南](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide) 调整程序，不能只换 model ID：处理默认 adaptive thinking（自适应思考）、按 `type == "text"` 提取文字、移除 `temperature`／`top_p`／`top_k`，并重新计算 tokens、输出上限与预算。工具循环须原样保留 thinking 区块并只追加历史；离线测试通过不代表已验证真实模型质量。
+**Prompt（提示）** 是你交给模型的任务说明。里面可以有指令、要处理的数据、示例和答案格式。
 
 ## 📌 学习目标
 
@@ -70,9 +68,7 @@
 
 完成后，你会把“帮我整理”改成一个可以检查的 prompt。
 
-**第一步**：直接复制下面两个 prompt，依次贴进同一个模型。
-
-这题故意把完整 prompt 放进可移植性较高的 `user` message。正式产品可以把长期规则放进供应商支持的 `system` 或 `developer` message，但那是消息角色的选择，不会改变 prompt 四部分的意思。
+**第一步**：用同一个模型开两个新对话，每个对话各贴一段。这样第二次回答只会看到第二段。
 
 ```text
 帮我整理：我被扣款两次，请帮我查。
@@ -87,8 +83,14 @@
 
 两次都运行完后，写下一项看得见的差别。接着只替换“资料”这一行，做自己的版本。
 
+**完成条件**：第二次只返回 `billing`，而且你能指出目标、数据、规则和输出各在哪里。
+
+> **练习预算**：本地 Ollama 的模型 API 费用是 `$0`。云端 Path B 用 Haiku 4.5，每题先设 `$0.05` 上限。要换 Haiku 5.5，请先看下方升级说明。
+
 <details markdown="1">
-<summary>展开 Path A／B 和完成条件</summary>
+<summary>用 Python 运行：本地 Ollama 或云端 Anthropic</summary>
+
+这题故意把完整 prompt 放进可移植性较高的 `user` message。正式产品可以把长期规则放进供应商支持的 `system` 或 `developer` message，但那是消息角色的选择，不会改变 prompt 四部分的意思。
 
 **Path A — Ollama**
 
@@ -110,6 +112,8 @@ print(reply.choices[0].message.content)
 
 **Path B — Anthropic**
 
+> **云端范例兼容性**：现有 Anthropic 范例刻意保留 **Haiku 4.5 兼容性基准**，不代表最新或最低价模型。改用固定 ID `claude-haiku-5-5` 前，先按 [Haiku 5.5 迁移指南](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide) 调整程序，不能只换 model ID：处理默认 adaptive thinking（自适应思考）、按 `type == "text"` 提取文字、移除 `temperature`／`top_p`／`top_k`，并重新计算 tokens、输出上限与预算。工具循环须原样保留 thinking 区块并只追加历史；离线测试通过不代表已验证真实模型质量。
+
 ```python
 from anthropic import Anthropic
 
@@ -125,8 +129,6 @@ reply = client.messages.create(
 )
 print(reply.content[0].text)
 ```
-
-**完成条件**：你能指出目标、资料、规则和输出各在哪里。Path A 的 API 费用为 `$0`；Path B 先设 `$0.05` 上限。
 
 </details>
 

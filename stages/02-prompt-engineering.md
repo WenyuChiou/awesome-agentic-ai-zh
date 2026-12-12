@@ -2,11 +2,9 @@
 
 > **繁體中文** | [简体中文](./02-prompt-engineering.zh-Hans.md) | [English](./02-prompt-engineering.en.md)
 
-這一關只學三件事：**說清楚、給例子、檢查答案**。
+你幫客服整理留言。有人寫：「我被扣款兩次，請幫我查。」你要模型讀這句話，只回一個分類。這一題的答案是 `billing`（帳務）。
 
-**Prompt（提示）** 不是只有一句問題。它是你交給模型的一整份任務包，可以放進指令、要處理的資料、範例，以及輸出規則。
-
-> **雲端範例相容性**：現有 Anthropic 範例刻意保留 **Haiku 4.5 相容性基準**，不代表最新或最低價模型。改用固定 ID `claude-haiku-5-5` 前，先依 [Haiku 5.5 遷移指南](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide) 調整程式，不能只換 model ID：處理預設 adaptive thinking（自適應思考）、依 `type == "text"` 擷取文字、移除 `temperature`／`top_p`／`top_k`，並重新計算 tokens、輸出上限與預算。工具迴圈須原樣保留 thinking 區塊並只追加歷史；離線測試通過不代表已驗證真實模型品質。
+**Prompt（提示）** 是你交給模型的工作說明。裡面可以有指令、要處理的資料、範例和答案格式。
 
 ## 📌 學習目標
 
@@ -70,9 +68,7 @@
 
 完成後，你會把「幫我整理」改成一個可檢查的 prompt。
 
-**第一步**：直接複製下面兩個 prompt，依序貼進同一個模型。
-
-這題故意把完整 prompt 放進可攜性較高的 `user` message。正式產品可以把長期規則放進供應商支援的 `system` 或 `developer` message，但那是訊息角色的選擇，不會改變 prompt 四格的意思。
+**第一步**：在同一個模型開兩個新對話，每個對話各貼一段。這樣第二次回答只會看到第二段。
 
 ```text
 幫我整理：我被扣款兩次，請幫我查。
@@ -87,8 +83,14 @@
 
 兩次都跑完後，寫下一個看得見的差別。接著換掉「資料」那一行，做自己的版本。
 
+**完成條件**：第二次只回 `billing`，而且你能指出目標、資料、規則和輸出各在哪裡。
+
+> **練習預算**：本機 Ollama 的模型 API 費用是 `$0`。雲端 Path B 用 Haiku 4.5，每題先設 `$0.05` 上限。要換 Haiku 5.5，請先看下方升級說明。
+
 <details markdown="1">
-<summary>展開 Path A／B 與完成條件</summary>
+<summary>用 Python 執行：本機 Ollama 或雲端 Anthropic</summary>
+
+這題故意把完整 prompt 放進可攜性較高的 `user` message。正式產品可以把長期規則放進供應商支援的 `system` 或 `developer` message，但那是訊息角色的選擇，不會改變 prompt 四格的意思。
 
 **Path A — Ollama**
 
@@ -110,6 +112,8 @@ print(reply.choices[0].message.content)
 
 **Path B — Anthropic**
 
+> **雲端範例相容性**：現有 Anthropic 範例刻意保留 **Haiku 4.5 相容性基準**，不代表最新或最低價模型。改用固定 ID `claude-haiku-5-5` 前，先依 [Haiku 5.5 遷移指南](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide) 調整程式，不能只換 model ID：處理預設 adaptive thinking（自適應思考）、依 `type == "text"` 擷取文字、移除 `temperature`／`top_p`／`top_k`，並重新計算 tokens、輸出上限與預算。工具迴圈須原樣保留 thinking 區塊並只追加歷史；離線測試通過不代表已驗證真實模型品質。
+
 ```python
 from anthropic import Anthropic
 
@@ -125,8 +129,6 @@ reply = client.messages.create(
 )
 print(reply.content[0].text)
 ```
-
-**完成條件**：你能指出目標、資料、規則、輸出各在哪裡。Path A 的 API 費用是 `$0`；Path B 先設 `$0.05` 上限。
 
 </details>
 
