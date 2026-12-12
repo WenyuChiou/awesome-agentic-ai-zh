@@ -2,7 +2,7 @@
 
 🌐 **English** | [繁體中文](03-tool-use-and-hello-agent.md) | [简体中文](03-tool-use-and-hello-agent.zh-Hans.md)
 
-You ask, “What’s the temperature in Taipei?” The model asks your program to check the weather. Your program checks the request, runs the tool, and sends the result back. The model uses that result to answer you.
+You ask, “What’s the temperature in Taipei right now?” The model asks your program to look it up. Your program checks that it’s allowed to use the weather tool. It also checks the request, for example whether a city is named. Only then does it call the tool. In this exercise the tool returns a sample temperature of 26°C, which the model uses to answer you.
 
 That’s **tool use**. Start with one round trip. Then you’ll learn how to repeat it and when to stop.
 

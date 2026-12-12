@@ -4,14 +4,14 @@
 
 <!-- freshness: canonical=stages/05-claude-code-ecosystem.md; verified_on=2026-08-29; scope=claude-code,mcp,skills,plugins,subagents,workflows,agent-sdk,security; max_age_days=90 -->
 
-**Claude Code** 是能讀檔、改檔和執行指令的助手。假設你請它檢查專案首頁的說明檔（README），這次只要它讀、給建議就好。如果團隊每次都要檢查同樣的項目，再把步驟寫成一張可以重用的操作卡（**Skill**）。
+你跟 **Claude Code** 說：「今晚想做番茄炒蛋，家裡有蛋，還要買什麼？」它會幫你把番茄列進購物清單。每週都要買菜，就把做法存下來：看菜單、對照家裡有的食材、列出缺的。這張下次還能用的步驟卡，就叫 **Skill**。
 
 ## 📌 學習目標
 
 完成這一章後，你可以：
 
 - 說出 **CLAUDE.md**、**Skill**、**MCP**、**Hook**、**Plugin** 和 **Subagent** 各自做什麼。
-- 看任務選工具：只檢查一次 README，可以直接請 Claude Code 讀；要重複檢查，就用 Skill。
+- 分清楚哪些事說一次就好，哪些步驟值得寫成 Skill，下次接著用。
 - 做出一套可分享、可檢查、預設安全的 Claude Code 專案設定。
 - 分清何時只用 Claude Code。需要在同一專案開另一個工作目錄時，用 **Worktree**。要把 Agent 接進自己的程式時，認識 **Claude Agent SDK**（開發工具包）。
 
@@ -27,7 +27,7 @@
 
 ### **Skill（`SKILL.md`）**
 
-它是需要時才拿出來的操作卡。它像「遇到火警才打開」的流程卡；適合放部署、審查或資料處理等可重複步驟。
+把買菜的步驟寫進 `SKILL.md`。下次換了菜單，Claude Code 還是能照這張卡列出要買的食材。
 
 ### **MCP（Model Context Protocol）**
 
@@ -132,7 +132,7 @@
 
 ### 練習 2：把重複流程做成 Skill
 
-完成後，你可以輸入一個簡短需求，讓 Claude 依固定清單檢查 README。
+買菜時，你用清單找出缺的食材。這題換成讀專案的使用說明（**README**）：請 Claude Code 找出哪裡沒寫清楚，例如「第一次要怎麼開始用？」
 
 ```powershell
 New-Item -ItemType Directory -Force .claude\skills\readme-check

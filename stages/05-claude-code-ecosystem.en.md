@@ -4,14 +4,14 @@
 
 <!-- freshness: canonical=stages/05-claude-code-ecosystem.md; verified_on=2026-08-29; scope=claude-code,mcp,skills,plugins,subagents,workflows,agent-sdk,security; max_age_days=90 -->
 
-**Claude Code** is an assistant that can read files, edit them, and run commands. Say you want it to review your project’s README. For a one-time review, ask it to read the file and suggest changes. If your team checks the same things every time, save those steps as a reusable checklist called a **Skill**.
+You tell **Claude Code**, “I’m making stir-fried tomatoes and eggs tonight. I already have eggs. What should I buy?” It puts tomatoes on your shopping list. If you do this every week, save the steps: read the menu, check what you already have, and list what’s missing. That reusable set of steps is called a **Skill**.
 
 ## 📌 Learning goals
 
 By the end of this chapter, you can:
 
 - Explain what **CLAUDE.md**, **Skill**, **MCP**, **Hook**, **Plugin**, and **Subagent** each do.
-- Pick a tool for the job. For one README review, ask Claude Code to read it. For repeated reviews, use a Skill.
+- Decide when to ask for something once and when to save the steps as a Skill for next time.
 - Create a shareable, inspectable, safe-by-default Claude Code project configuration.
 - Tell when Claude Code alone is enough. Use a **Worktree** for a separate working directory in the same project. Learn about the **Claude Agent SDK** when you want to add an agent to your own program.
 
@@ -27,7 +27,7 @@ It is the project rulebook that Claude reads for every task. Think of it as a sh
 
 ### **Skill (`SKILL.md`)**
 
-It is a procedure card you bring out only when needed. Think of it as a checklist you open for a fire drill; it is suitable for repeatable work such as deployment, review, or data processing.
+Write the shopping steps in `SKILL.md`. Next time the menu changes, Claude Code can follow the same steps to list the ingredients you need.
 
 ### **MCP (Model Context Protocol)**
 
@@ -132,7 +132,7 @@ Keep `CLAUDE.md` under 200 lines when possible. An `@path` import can organize f
 
 ### Exercise 2: Turn a repeated workflow into a Skill
 
-When you finish, you can give Claude a short request and have it check a README against a fixed checklist.
+Your shopping list helped you spot missing ingredients. Now use a checklist to read a project’s instructions (its **README**). Ask Claude Code to spot what a newcomer might still need to know, such as “How do I get started?”
 
 ```powershell
 New-Item -ItemType Directory -Force .claude\skills\readme-check

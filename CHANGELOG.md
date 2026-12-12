@@ -8,6 +8,7 @@ Format: `YYYY-MM-DD · category · 1-line summary (commit-sha)`.
 
 ## 2026-12-12
 
+- **content / 入門例子** · 三語 Stage 1、3 用台北氣溫說明模型怎麼請程式查資料。Stage 5 改用購物清單介紹 Skill，到動手練習才說明 README。
 - **content / Stage 3、5** · 三語用台北天氣說明一次工具呼叫，再帶到迴圈。Haiku 升級說明移到雲端練習。Stage 5 用檢查 README 介紹 Skill，工具呼叫助教補上四種卡點和可照做的三步練習。
 - **content / 三語練習說明** · Stage 3 先用模擬資料測試，再選本機或雲端。補上手動啟動 Ollama 時兩個視窗的用法。Stage 5 分開兩種安裝方式，修正從專案最外層檢查五個助教案例的指令。
 
