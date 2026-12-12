@@ -4,7 +4,9 @@
 
 <!-- freshness: canonical=stages/05-claude-code-ecosystem.md; verified_on=2026-08-29; scope=claude-code,mcp,skills,plugins,subagents,workflows,agent-sdk,security; max_age_days=90 -->
 
-You tell **Claude Code**, “I’m making stir-fried tomatoes and eggs tonight. I already have eggs. What should I buy?” It puts tomatoes on your shopping list. If you do this every week, save the steps: read the menu, check what you already have, and list what’s missing. That reusable set of steps is called a **Skill**.
+“I’m making stir-fried tomatoes and eggs. I already have eggs. What should I buy?” **Claude Code** checks the two main ingredients in the recipe and tells you, “You’ll need tomatoes.”
+
+Next time, you tell it you have tomatoes but no eggs. Eggs go on your shopping list. The recipe stays the same. A **Skill** works like that recipe. It gives the assistant steps it can follow again.
 
 ## 📌 Learning goals
 
@@ -27,7 +29,7 @@ It is the project rulebook that Claude reads for every task. Think of it as a sh
 
 ### **Skill (`SKILL.md`)**
 
-Write the shopping steps in `SKILL.md`. Next time the menu changes, Claude Code can follow the same steps to list the ingredients you need.
+You can write those steps in `SKILL.md`. For a shopping list, you could write, “Read the recipe, check which ingredients I said I have, and list what I still need to buy.”
 
 ### **MCP (Model Context Protocol)**
 
@@ -132,7 +134,7 @@ Keep `CLAUDE.md` under 200 lines when possible. An `@path` import can organize f
 
 ### Exercise 2: Turn a repeated workflow into a Skill
 
-Your shopping list helped you spot missing ingredients. Now use a checklist to read a project’s instructions (its **README**). Ask Claude Code to spot what a newcomer might still need to know, such as “How do I get started?”
+A missing step in a recipe can leave a first-time cook stuck. The same goes for a project’s instructions (its **README**). In this exercise, write a Skill that asks Claude Code to find steps the README leaves out, such as how to get started after downloading the project.
 
 ```powershell
 New-Item -ItemType Directory -Force .claude\skills\readme-check

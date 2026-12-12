@@ -4,7 +4,9 @@
 
 <!-- freshness: canonical=stages/05-claude-code-ecosystem.md; verified_on=2026-08-29; scope=claude-code,mcp,skills,plugins,subagents,workflows,agent-sdk,security; max_age_days=90 -->
 
-你跟 **Claude Code** 说：“今晚想做番茄炒蛋，家里有鸡蛋，还要买什么？”它会帮你把番茄列进购物清单。每周都要买菜，就把做法存下来：看菜单、对照家里有的食材、列出缺的。这张下次还能用的步骤卡，就叫 **Skill**。
+“我想做番茄炒蛋，家里有鸡蛋，还要买什么？”**Claude Code** 看了食谱上的两样主料，告诉你：“还缺番茄。”
+
+下次你说家里有番茄、没鸡蛋，它就把鸡蛋列进购物清单。两次用的是同一份食谱。**Skill** 就像这份食谱，把做一件事的步骤写下来，助手下次也能照着做。
 
 ## 📌 学习目标
 
@@ -27,7 +29,7 @@
 
 ### **Skill（`SKILL.md`）**
 
-把买菜的步骤写进 `SKILL.md`。下次换了菜单，Claude Code 还是能照这张卡列出要买的食材。
+你可以把做法写进 `SKILL.md`。拿买菜来说，可以这样写：“看食谱需要什么，对照我说家里有的食材，只列出还要买的。”
 
 ### **MCP（Model Context Protocol）**
 
@@ -132,7 +134,7 @@
 
 ### 练习 2：把重复流程做成 Skill
 
-买菜时，你用清单找出缺的食材。这道题换成读项目的使用说明（**README**）：请 Claude Code 找出哪里没写清楚，比如“第一次怎么开始用？”
+食谱少写一步，第一次做菜的人就可能卡住。项目的使用说明（**README**）也一样。这次你要写一个 Skill，请 Claude Code 帮新手找出漏掉的步骤，比如“下载后，该怎么开始用？”
 
 ```powershell
 New-Item -ItemType Directory -Force .claude\skills\readme-check
