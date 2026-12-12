@@ -143,7 +143,7 @@ Eval checks the **Outcome** and **Trajectory**, then uses a **Grader** to decide
 
 ![Agent Harness is the work environment, Agent Loop is the repeat-and-check rhythm, Workflow Graph is the branching route, and Eval uses a Grader to check Outcome and Trajectory](../resources/diagrams/agent-production-relationship.en.png)
 
-The learning order is [Stage 3 Agent Loop](03-tool-use-and-hello-agent.en.md) → [Stage 4 Workflow Graph / Agent Framework](04-agent-frameworks.en.md) → safe production integration in this chapter. IBM uses **Loop Engineering** for loop design. Usage of **Graph Engineering** still varies.
+The learning order is [Stage 3 Agent Loop](03-tool-use-and-hello-agent.en.md) → [Stage 4 Workflow Graph / Agent Framework](04-agent-frameworks.en.md) → safe production integration in this chapter. **Loop Engineering** is an emerging label used by IBM. Usage of **Graph Engineering** still varies.
 
 ## 🏗 Agent Harness: Prepare the Safe Workspace
 

@@ -144,7 +144,7 @@ Eval 会检查 **Outcome**、**Trajectory**，再由 **Grader** 依规则判断�
 
 ![Agent Harness 是工作环境，Agent Loop 是反复做与看的节奏，Workflow Graph 是带分支的路线，Eval 用 Grader 检查 Outcome 与 Trajectory](../resources/diagrams/agent-production-relationship.zh-Hans.png)
 
-学习顺序是 [Stage 3 的 Agent Loop](03-tool-use-and-hello-agent.zh-Hans.md) → [Stage 4 的 Workflow Graph／Agent Framework](04-agent-frameworks.zh-Hans.md) → 本章的安全上线集成。 IBM 用 **Loop Engineering** 谈循环设计；**Graph Engineering** 的用法还不统一。
+学习顺序是 [Stage 3 的 Agent Loop](03-tool-use-and-hello-agent.zh-Hans.md) → [Stage 4 的 Workflow Graph／Agent Framework](04-agent-frameworks.zh-Hans.md) → 本章的安全上线集成。**Loop Engineering** 是 IBM 使用的新兴说法。**Graph Engineering** 的用法还不统一。
 
 <a id="-harness-engineering--production-agent-runtime-的工程设计--本-stage-核心概念"></a>
 ## 🏗 Agent Harness：先把安全工作间准备好
