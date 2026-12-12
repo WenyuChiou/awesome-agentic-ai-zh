@@ -4,31 +4,27 @@
 
 # tool-calling-tutor — Claude Code skill
 
-> What this skill does: when you're stuck on tool calling (LLM won't call, args wrong, ReAct loop runs forever, or the schema is unclear), open it directly with `/tool-calling-tutor`. It may also load automatically in a relevant context and guide you through a four-symptom diagnostic and five-step fix.
+> You ask for the temperature in Taipei, but the model answers without checking the weather. Follow the steps below to install the tutor. Then type `/tool-calling-tutor` in Claude Code and describe what you saw.
 
-Pairs with [Stage 3 — Tool Use & Your First Agent Loop](../../../stages/03-tool-use-and-hello-agent.en.md). Also serves as the **bundled skill example** for [Stage 5 — Claude Code Ecosystem](../../../stages/05-claude-code-ecosystem.en.md) 5.3.
+Use this with [Stage 3 — Tool Use & Your First Agent Loop](../../../stages/03-tool-use-and-hello-agent.en.md). To write your own Skill, see section 5.3 in [Stage 5](../../../stages/05-claude-code-ecosystem.en.md).
 
 ## Why this skill exists
 
-Tool calling is the steepest learning curve in the curriculum — schema design + SDK response shape + ReAct loop are three mental models stacked at once. The Stage 3 doc covers the concepts, but **when you hit "this just doesn't work", you need interactive debugging**.
+Describe what happened. The tutor uses these four situations to choose what to check next.
 
-This skill fills that gap:
-
-| Existing resource | Limit | What this skill adds |
-|---|---|---|
-| `stages/03-tool-use-and-hello-agent.en.md` | Covers 6 exercises, not interactive | Interactive triage: which symptom are you stuck on? |
-| `resources/schema-design-cheatsheet.en.md` | 5 rules + 5 anti-patterns, prescriptive | Procedural: bad → good schema in 4 step-by-step iterations |
-| `resources/glossary.en.md` 2 | 1-line definitions | Doesn't redefine, references |
-| `examples/stage-3/02-06/` | Full runnable starters | Skill points at them as fork templates |
+- The model answers without calling the tool.
+- It picks the right tool but sends the wrong data, such as a missing city name.
+- The program keeps calling tools or skips a step.
+- You haven’t decided what data the tool should accept yet. The tutor walks you through five steps to write its **schema**.
 
 ## Dual purpose
 
-1. **For learners**: install it as a personal debug assistant. Open it with `/tool-calling-tutor`; it may also load automatically when your request matches its description.
-2. **As a Stage 5 5.3 meta-example**: when learning to write SKILL.md, study this one directly. Includes full frontmatter (with trigger phrases + Do NOT use for), `references/` design, and `evals/evals.json` example.
+- **To fix an exercise**, install the tutor, type `/tool-calling-tutor`, and paste the result you saw.
+- **To write your own tutor**, open [SKILL.md](./translations/SKILL.en.md) and see how it explains when to use it and when to skip it. The supporting material is in `references/`, and the test cases are in `evals/evals.json`.
 
 ## Install
 
-Run every command below from the root of this repository.
+Open a terminal in the project folder that contains `stages` and `examples`. Choose one of the two install options below.
 
 ### Option A: user-level (shared across all projects)
 
@@ -59,12 +55,19 @@ Copy-Item -Recurse -Force -LiteralPath (Join-Path $skillSource "evals") -Destina
 <details markdown="1">
 <summary>macOS/Linux commands</summary>
 
+Option A: Use the tutor in all projects
+
 ```bash
 skill_source="examples/stage-5/tool-calling-tutor"
 mkdir -p ~/.claude/skills/tool-calling-tutor
 cp "$skill_source/translations/SKILL.en.md" ~/.claude/skills/tool-calling-tutor/SKILL.md
 cp -R "$skill_source/references" "$skill_source/evals" ~/.claude/skills/tool-calling-tutor/
+```
 
+Option B: Use the tutor only in this project
+
+```bash
+skill_source="examples/stage-5/tool-calling-tutor"
 mkdir -p .claude/skills/tool-calling-tutor
 cp "$skill_source/translations/SKILL.en.md" .claude/skills/tool-calling-tutor/SKILL.md
 cp -R "$skill_source/references" "$skill_source/evals" .claude/skills/tool-calling-tutor/
@@ -104,40 +107,21 @@ tool-calling-tutor/
 
 ## Run evals (optional)
 
+From the top-level project folder, run this command to check the tutor’s five practice cases.
+
 ```powershell
-python evals/check_evals.py
+python examples/stage-5/tool-calling-tutor/evals/check_evals.py
 ```
 
-This is an **offline contract check** for five cases: it does not ask a model; it checks that every written promise is complete and linked. `evals.json` is not a promptfoo configuration file. If you later want a model-graded evaluation, [promptfoo](https://github.com/promptfoo/promptfoo) is one well-known optional path. This example ships no provider configuration and no quality score.
+If you see `PASS: 5/5`, all five cases describe the expected behavior and the referenced files were found. This check runs without a model. To grade actual model responses, see [promptfoo](https://github.com/promptfoo/promptfoo). The bundled `evals.json` is for this example’s checker.
 
 ## Relationship to other resources
 
-```
-        ┌─────────────────────────────────┐
-        │ Stage 3 doc + inline 練習 1-6 │
-        │ (learn tool-calling concepts) │
-        └────────────────┬─────────────────┘
-                         │
-                         ▼
-        ┌─────────────────────────────────┐
-        │ examples/stage-3/02-06/ │
-        │ (full runnable starters) │
-        └────────────────┬─────────────────┘
-                         │ fork template
-                         ▼
-        ┌─────────────────────────────────┐
-        │ your tool-calling agent │
-        │ ❓ stuck │
-        └────────────────┬─────────────────┘
-                         │ skill loads
-                         ▼
-        ┌─────────────────────────────────┐
-        │ tool-calling-tutor skill (this) │
-        │ → 4-symptom triage │
-        │ → references/ deep dive │
-        │ → route to cookbook / Stage 4/7 │
-        └─────────────────────────────────┘
-```
+1. Open the [Stage 3 weather example](../../stage-3/01-function-calling/README.en.md), choose the local path, and run `python starter.py`.
+2. If you see `Expected exactly one tool call; received 0.`, the model didn’t ask the program to check the weather. After installing the tutor, type `/tool-calling-tutor` in Claude Code, paste the message, and ask, “What should I check first?”
+3. Make one change and run `python starter.py` again. Look for `Stage 3 Exercise 1 Ollama check passed` to confirm it worked.
+
+To check what data a tool can accept, use the [schema design cheat sheet](../../../resources/schema-design-cheatsheet.en.md). Look up unfamiliar terms in the [glossary](../../../resources/glossary.en.md).
 
 ## What this skill does NOT handle
 

@@ -4,14 +4,16 @@
 
 <!-- freshness: canonical=stages/05-claude-code-ecosystem.md; verified_on=2026-08-29; scope=claude-code,mcp,skills,plugins,subagents,workflows,agent-sdk,security; max_age_days=90 -->
 
-**Claude Code** 像一位會使用檔案和終端機的助手。本章教你怎麼給它規則、工具和安全邊界，不是叫你一次裝完所有東西。
+「我想做番茄炒蛋，家裡有蛋，還要買什麼？」**Claude Code** 看了食譜上的兩樣主料，告訴你：「還缺番茄。」
+
+下次你說家裡有番茄、沒蛋，它就把雞蛋列進購物清單。兩次用的是同一份食譜。**Skill** 就像這份食譜，把做一件事的步驟寫下來，助手下次也能照著做。
 
 ## 📌 學習目標
 
 完成這一章後，你可以：
 
 - 說出 **CLAUDE.md**、**Skill**、**MCP**、**Hook**、**Plugin** 和 **Subagent** 各自做什麼。
-- 先選最小的零件，不為了「看起來厲害」把簡單工作做複雜。
+- 分清楚哪些事說一次就好，哪些步驟值得寫成 Skill，下次接著用。
 - 做出一套可分享、可檢查、預設安全的 Claude Code 專案設定。
 - 分清何時只用 Claude Code。需要在同一專案開另一個工作目錄時，用 **Worktree**。要把 Agent 接進自己的程式時，認識 **Claude Agent SDK**（開發工具包）。
 
@@ -27,7 +29,7 @@
 
 ### **Skill（`SKILL.md`）**
 
-它是需要時才拿出來的操作卡。它像「遇到火警才打開」的流程卡；適合放部署、審查或資料處理等可重複步驟。
+你可以把做法寫進 `SKILL.md`。拿買菜來說，可以這樣寫：「看食譜需要什麼，對照我說家裡有的食材，只列出還要買的。」
 
 ### **MCP（Model Context Protocol）**
 
@@ -132,7 +134,7 @@
 
 ### 練習 2：把重複流程做成 Skill
 
-完成後，你可以輸入一個簡短需求，讓 Claude 依固定清單檢查 README。
+食譜少寫一步，第一次做菜的人就可能卡住。專案的使用說明（**README**）也一樣。這次你要寫一個 Skill，請 Claude Code 幫新手找出漏掉的步驟，例如「下載後，該怎麼開始用？」
 
 ```powershell
 New-Item -ItemType Directory -Force .claude\skills\readme-check
@@ -163,7 +165,7 @@ mkdir -p .claude/skills/readme-check
 
 先人工檢查 YAML frontmatter，再在 Claude Code 輸入 `/readme-check`。`disable-model-invocation: true` 表示只有你能主動叫它，適合有副作用或需要控制時機的流程。
 
-本 repo 的完整 meta-example：[`examples/stage-5/tool-calling-tutor/`](../examples/stage-5/tool-calling-tutor/)。
+想看一張真的能用的操作卡？如果 Stage 3 的模型直接回答天氣，卻沒呼叫工具，可以跟著[工具呼叫助教的安裝步驟](../examples/stage-5/tool-calling-tutor/README.md)試一次。
 
 </details>
 

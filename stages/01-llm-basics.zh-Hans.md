@@ -76,6 +76,8 @@
 
 **执行前先确认权限。** 你允许 Agent 读取日历后，它找到周二下午。它先把时间给你看，等你同意才发邀请。
 
+你问：“台北现在多少度？”光看这句话，模型不知道现在的气温。如果你的程序接了天气工具，模型可以请它帮忙查。程序先确认这个工具可以用、城市也填好了，才去查，再把气温交给模型回答你。[到 Stage 3 试一次](./03-tool-use-and-hello-agent.zh-Hans.md)。
+
 **Prompt（提示词）** 告诉模型任务和规则。**Tools（工具）** 可以查资料或执行动作。**Memory（记忆）** 保存之后会用到的信息。**RAG**（Retrieval-Augmented Generation，检索增强生成）先找资料，再让模型用找到的资料回答。
 
 ![从数据、预训练、后训练到推理。右侧列出 Agent 系统可搭配的提示词、RAG、记忆、工具与执行架构。](../resources/diagrams/model-lifecycle-to-agent.zh-Hans.png)

@@ -20,6 +20,18 @@ STAGE_FILES = (
 PYTHON_FENCE_RE = re.compile(r"```python\n(.*?)```", re.DOTALL)
 
 
+EXERCISE_READMES = sorted((ROOT / "examples/stage-3/01-function-calling").glob("README*.md"))
+
+
+@pytest.mark.parametrize("path", [*STAGE_FILES, *EXERCISE_READMES])
+def test_ollama_server_cannot_block_the_next_setup_command(path: Path) -> None:
+    text = path.read_text(encoding="utf-8")
+    for snippet in re.findall(r"```(?:powershell|bash)\n(.*?)```", text, re.DOTALL):
+        commands = [line.strip() for line in snippet.splitlines() if line.strip()]
+        if "ollama serve" in commands:
+            assert commands[-1] == "ollama serve", path
+
+
 def _block_with(path: Path, needle: str) -> str:
     blocks = PYTHON_FENCE_RE.findall(path.read_text(encoding="utf-8"))
     matches = [block for block in blocks if needle in block]

@@ -14,30 +14,36 @@
 
 ## 第一个动作
 
-先在 PowerShell 复制并执行：
-
-```powershell
-ollama pull qwen2.5:3b
-```
-
-## Path A：Ollama（本机，API 费用 `$0`）
+在项目最外层（包含 `stages` 和 `examples` 的文件夹）打开终端。粘贴这三行，先用模拟的天气数据跑一次测试。
 
 ```powershell
 cd examples/stage-3/01-function-calling
 python -m pip install -r requirements.txt
-ollama serve
+python test.py
+```
+
+看到 `all pass` 就表示测试通过。接下来选择本机或云端，在同一个窗口继续。
+
+## Path A：Ollama（本机，API 费用 `$0`）
+
+先打开 Ollama。如果它已经在运行，直接跳到下一段命令。
+
+需要手动启动时，**另开一个终端**运行 `ollama serve`。让那个窗口保持打开。回到刚才跑测试的窗口，下载模型并运行示例。
+
+```powershell
+ollama pull qwen2.5:3b
 python starter.py
 ```
 
-如果 `ollama serve` 说端口已被使用，通常代表 Ollama 已经在运行；保留那个窗口，再开一个 PowerShell 执行 `python starter.py`。
+天气工具固定返回 26°C，方便你核对结果。最后看到 `Stage 3 Exercise 1 Ollama check passed`，就表示模型这次让程序调用了天气工具。
 
 这条路径使用 OpenAI Python SDK 连接到 `http://localhost:11434/v1`，数据不会发送到 OpenAI 云端。
 
 ## Path B：Anthropic（需要 API key）
 
+在刚才跑测试的窗口粘贴命令。如果你直接跳到了这里，先完成上面的“第一个动作”。
+
 ```powershell
-cd examples/stage-3/01-function-calling
-python -m pip install -r requirements.txt
 $env:ANTHROPIC_API_KEY = "你的-key"
 python starter_anthropic.py
 ```
@@ -54,8 +60,6 @@ Tool Use 还会加入系统提示 token；不要把基于无 token 假设的小�
 <summary>macOS/Linux 命令</summary>
 
 ```bash
-cd examples/stage-3/01-function-calling
-python -m pip install -r requirements.txt
 export ANTHROPIC_API_KEY="你的-key"
 python starter_anthropic.py
 ```

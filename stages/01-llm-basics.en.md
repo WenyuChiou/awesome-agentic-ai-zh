@@ -76,6 +76,8 @@ Think of these two parts as **Model + Harness**.
 
 **Check permission before acting.** Once you grant calendar access, the agent finds Tuesday afternoon. It shows you the time and waits for your approval before sending invitations.
 
+You ask, “What’s the temperature in Taipei right now?” The question alone can’t tell the model the current temperature. If your program has a weather tool, the model can ask it to look up Taipei. Your program checks that the tool is allowed and a city is named, then calls the tool. The model uses the temperature it gets back to answer you. [Try it in Stage 3](./03-tool-use-and-hello-agent.en.md).
+
 A **Prompt** gives the model a task and instructions. **Tools** can fetch information or take actions. **Memory** keeps information for later. **RAG** (Retrieval-Augmented Generation) finds relevant material so the model can answer with it.
 
 ![From data through pre-training and post-training to inference. The right panel lists the prompt, RAG, memory, tools, and harness used in an agent system.](../resources/diagrams/model-lifecycle-to-agent.en.png)

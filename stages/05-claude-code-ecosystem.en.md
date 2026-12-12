@@ -4,14 +4,16 @@
 
 <!-- freshness: canonical=stages/05-claude-code-ecosystem.md; verified_on=2026-08-29; scope=claude-code,mcp,skills,plugins,subagents,workflows,agent-sdk,security; max_age_days=90 -->
 
-**Claude Code** is an assistant that can use files and a terminal. This chapter shows you how to give it rules, tools, and safety boundaries—not how to install everything at once.
+“I’m making stir-fried tomatoes and eggs. I already have eggs. What should I buy?” **Claude Code** checks the two main ingredients in the recipe and tells you, “You’ll need tomatoes.”
+
+Next time, you tell it you have tomatoes but no eggs. Eggs go on your shopping list. The recipe stays the same. A **Skill** works like that recipe. It gives the assistant steps it can follow again.
 
 ## 📌 Learning goals
 
 By the end of this chapter, you can:
 
 - Explain what **CLAUDE.md**, **Skill**, **MCP**, **Hook**, **Plugin**, and **Subagent** each do.
-- Choose the smallest useful component instead of making simple work complex just to look sophisticated.
+- Decide when to ask for something once and when to save the steps as a Skill for next time.
 - Create a shareable, inspectable, safe-by-default Claude Code project configuration.
 - Tell when Claude Code alone is enough. Use a **Worktree** for a separate working directory in the same project. Learn about the **Claude Agent SDK** when you want to add an agent to your own program.
 
@@ -27,7 +29,7 @@ It is the project rulebook that Claude reads for every task. Think of it as a sh
 
 ### **Skill (`SKILL.md`)**
 
-It is a procedure card you bring out only when needed. Think of it as a checklist you open for a fire drill; it is suitable for repeatable work such as deployment, review, or data processing.
+You can write those steps in `SKILL.md`. For a shopping list, you could write, “Read the recipe, check which ingredients I said I have, and list what I still need to buy.”
 
 ### **MCP (Model Context Protocol)**
 
@@ -132,7 +134,7 @@ Keep `CLAUDE.md` under 200 lines when possible. An `@path` import can organize f
 
 ### Exercise 2: Turn a repeated workflow into a Skill
 
-When you finish, you can give Claude a short request and have it check a README against a fixed checklist.
+A missing step in a recipe can leave a first-time cook stuck. The same goes for a project’s instructions (its **README**). In this exercise, write a Skill that asks Claude Code to find steps the README leaves out, such as how to get started after downloading the project.
 
 ```powershell
 New-Item -ItemType Directory -Force .claude\skills\readme-check
@@ -163,7 +165,7 @@ mkdir -p .claude/skills/readme-check
 
 Check the YAML frontmatter manually first, then enter `/readme-check` in Claude Code. `disable-model-invocation: true` means only you can invoke it proactively, which suits workflows with side effects or a controlled timing requirement.
 
-This repository’s full meta-example is [`examples/stage-5/tool-calling-tutor/`](../examples/stage-5/tool-calling-tutor/).
+Want to try a working Skill? If your Stage 3 model answers the weather question without calling the tool, follow the [tool-calling tutor’s installation steps](../examples/stage-5/tool-calling-tutor/README.en.md) and try it.
 
 </details>
 

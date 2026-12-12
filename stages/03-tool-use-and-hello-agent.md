@@ -2,11 +2,11 @@
 
 🌐 [English](03-tool-use-and-hello-agent.en.md) | [简体中文](03-tool-use-and-hello-agent.zh-Hans.md) | **繁體中文**
 
-這一關要做一件事：讓模型填一張「工具工作單」，再由你的程式檢查、執行並把結果送回去。這個來回就是你的第一個 **Agent Loop**。
+你問：「台北現在幾度？」模型請你的程式查台北的氣溫。程式先看這個天氣工具能不能用，再檢查要查的資料，例如有沒有填城市。確認好了才去查。這題的工具會給一個示範數字 26°C，模型就用這個數字回答你。
+
+這就是**工具使用（Tool Use）**。先跑通這一次來回，再學怎麼讓程式重複這幾步、適時停下來。
 
 <!-- freshness: canonical=stages/03-tool-use-and-hello-agent.md; verified_on=2026-08-27; scope=models,pricing,tool-apis,security; max_age_days=90 -->
-
-> **雲端範例相容性**：現有 Anthropic 範例刻意保留 **Haiku 4.5 相容性基準**，不代表最新或最低價模型。改用固定 ID `claude-haiku-5-5` 前，先依 [Haiku 5.5 遷移指南](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide) 調整程式，不能只換 model ID：處理預設 adaptive thinking（自適應思考）、依 `type == "text"` 擷取文字、移除 `temperature`／`top_p`／`top_k`，並重新計算 tokens、輸出上限與預算。工具迴圈須原樣保留 thinking 區塊並只追加歷史；離線測試通過不代表已驗證真實模型品質。
 
 ## 📌 學習目標
 
@@ -60,6 +60,8 @@ ReAct 會交替決定下一步、採取 action、查看 observation，再繼續�
 
 ![Tool Use 六步圖：模型提出 Tool Call，程式驗證並執行，再把 Tool Result 送回模型。](../resources/diagrams/tool-use-loop.png)
 
+查台北天氣時，模型和程式會走過圖中的六步。需要多個工具時，模型收到結果後可以再請求下一個工具。程式得到答案或達到次數上限就停下來。
+
 ## 先選對方法
 
 <div align="center" markdown="1">
@@ -110,9 +112,10 @@ ReAct 會交替決定下一步、採取 action、查看 observation，再繼續�
 
 **本機主路徑**：Ollama + `qwen2.5:3b`。這是專案依使用者安裝驗證保留的入門模型，不代表它在每個 schema 都最好。
 
+先打開 Ollama。如果要用指令啟動，請另開一個終端機執行 `ollama serve`，讓那個視窗保持開著。回到做練習的視窗貼上這兩行。
+
 ```powershell
 ollama pull qwen2.5:3b
-ollama serve
 python -m pip install "openai>=3.3,<4"
 ```
 
@@ -171,7 +174,7 @@ Path A 的 **API 費用是 `$0`**；仍會使用你的硬體、記憶體與電�
 
 如果你偏好用檔案實作，可直接開啟[練習 1 完整資料夾](../examples/stage-3/01-function-calling/README.md)。
 
-**第一步**：複製並執行 `ollama pull qwen2.5:3b`。接著展開 Path A，把完整程式直接複製成 `hello_tool.py`。
+**第一步**：打開 Ollama，在做練習的視窗執行 `ollama pull qwen2.5:3b`。接著展開 Path A，把程式複製成 `hello_tool.py`。
 
 <details markdown="1">
 <summary>Path A：Ollama 完整可複製範例（API 費 <code>$0</code>）</summary>
@@ -255,8 +258,12 @@ python hello_tool.py
 
 </details>
 
+> **選雲端練習時**，範例使用 Haiku 4.5。想換成 Haiku 5.5，先看下方 Path B 的升級說明和費用。
+
 <details markdown="1">
 <summary>Path B：Anthropic 完整來回（每次先保留 <code>$0.05</code>）</summary>
+
+> **雲端範例相容性**：現有 Anthropic 範例刻意保留 **Haiku 4.5 相容性基準**，不代表最新或最低價模型。改用固定 ID `claude-haiku-5-5` 前，先依 [Haiku 5.5 遷移指南](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide) 調整程式，不能只換 model ID：處理預設 adaptive thinking（自適應思考）、依 `type == "text"` 擷取文字、移除 `temperature`／`top_p`／`top_k`，並重新計算 tokens、輸出上限與預算。工具迴圈須原樣保留 thinking 區塊並只追加歷史；離線測試通過不代表已驗證真實模型品質。
 
 ```python
 import json

@@ -2,11 +2,11 @@
 
 🌐 **English** | [繁體中文](03-tool-use-and-hello-agent.md) | [简体中文](03-tool-use-and-hello-agent.zh-Hans.md)
 
-This stage does one thing: let the model fill out a “tool work order,” then have your program validate it, execute it, and send the result back. This round trip is your first **Agent Loop**.
+You ask, “What’s the temperature in Taipei right now?” The model asks your program to look it up. Your program checks that it’s allowed to use the weather tool. It also checks the request, for example whether a city is named. Only then does it call the tool. In this exercise the tool returns a sample temperature of 26°C, which the model uses to answer you.
+
+That’s **tool use**. Start with one round trip. Then you’ll learn how to repeat it and when to stop.
 
 <!-- freshness: canonical=stages/03-tool-use-and-hello-agent.md; verified_on=2026-08-27; scope=models,pricing,tool-apis,security; max_age_days=90 -->
-
-> **Cloud example compatibility**: Existing Anthropic examples deliberately retain a **Haiku 4.5 compatibility baseline**, rather than claiming the latest or lowest-price model. Before adopting the fixed ID `claude-haiku-5-5`, follow the [Haiku 5.5 migration guide](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide); changing only the model ID is insufficient. Handle default adaptive thinking, select text using `type == "text"`, omit `temperature`/`top_p`/`top_k`, and recount tokens, output limits, and budget. Tool loops must preserve thinking blocks unchanged and keep history append-only; passing offline tests does not validate live model quality.
 
 ## 📌 Learning Objectives
 
@@ -60,6 +60,8 @@ The model returns data in a fixed shape, such as JSON that conforms to a schema.
 
 ![Tool Use loop: the model proposes a Tool Call; the app validates and runs the tool; the Tool Result returns to the model.](../resources/diagrams/tool-use-loop.en.png)
 
+The Taipei weather example follows the six steps in the diagram. When a task needs more tools, the model can request another one after it gets a result. The program stops when it has an answer or reaches its step limit.
+
 ## Choose the Right Method First
 
 <div align="center" markdown="1">
@@ -110,9 +112,10 @@ Read in this order:
 
 **Primary local path**: Ollama + `qwen2.5:3b`. This is the beginner model retained after verifying the user’s installation; it is not claimed to be best for every schema.
 
+Open Ollama. To start it from the command line, open a second terminal, run `ollama serve`, and leave it open. Paste these two lines in your exercise terminal.
+
 ```powershell
 ollama pull qwen2.5:3b
-ollama serve
 python -m pip install "openai>=3.3,<4"
 ```
 
@@ -171,7 +174,7 @@ After finishing, you will see the model first produce a `get_weather` Tool Call,
 
 If you prefer working from files, open the [complete Exercise 1 folder](../examples/stage-3/01-function-calling/README.en.md).
 
-**First action**: Copy and run `ollama pull qwen2.5:3b`. Then expand Path A and copy the complete program into `hello_tool.py`.
+**First action**: Open Ollama and run `ollama pull qwen2.5:3b` in your exercise terminal. Then expand Path A and copy the program into `hello_tool.py`.
 
 <details markdown="1">
 <summary>Path A: Complete copyable Ollama example (API cost <code>$0</code>)</summary>
@@ -255,8 +258,12 @@ If the model does not call the tool, keep the question, model, and schema unchan
 
 </details>
 
+> **Using the cloud?** The example uses Haiku 4.5. If you want to switch to Haiku 5.5, read the upgrade and cost notes in Path B below.
+
 <details markdown="1">
 <summary>Path B: Complete Anthropic round trip (reserve <code>$0.05</code> first per run)</summary>
+
+> **Cloud example compatibility**: Existing Anthropic examples deliberately retain a **Haiku 4.5 compatibility baseline**, rather than claiming the latest or lowest-price model. Before adopting the fixed ID `claude-haiku-5-5`, follow the [Haiku 5.5 migration guide](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide); changing only the model ID is insufficient. Handle default adaptive thinking, select text using `type == "text"`, omit `temperature`/`top_p`/`top_k`, and recount tokens, output limits, and budget. Tool loops must preserve thinking blocks unchanged and keep history append-only; passing offline tests does not validate live model quality.
 
 ```python
 import json

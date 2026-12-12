@@ -14,30 +14,36 @@ This exercise does one thing: the model says “call `get_weather`,” your Pyth
 
 ## First action
 
-In PowerShell, copy and run:
-
-```powershell
-ollama pull qwen2.5:3b
-```
-
-## Path A: Ollama (local, API cost `$0`)
+Open a terminal in the project folder that contains `stages` and `examples`. Paste these three lines to run a test with sample weather data.
 
 ```powershell
 cd examples/stage-3/01-function-calling
 python -m pip install -r requirements.txt
-ollama serve
+python test.py
+```
+
+When you see `all pass`, the test has passed. Choose the local or cloud path below and keep using this terminal.
+
+## Path A: Ollama (local, API cost `$0`)
+
+Open Ollama. If it is already running, skip to the commands below.
+
+To start Ollama manually, **open a second terminal** and run `ollama serve`. Leave that window open. Back in the terminal where you ran the test, download the model and run the example.
+
+```powershell
+ollama pull qwen2.5:3b
 python starter.py
 ```
 
-If `ollama serve` says the port is already in use, Ollama is usually already running; leave that window open and run `python starter.py` in another PowerShell window.
+The weather tool always returns 26°C so you can check the result. When you see `Stage 3 Exercise 1 Ollama check passed`, the model has asked your program to call the weather tool.
 
 This path uses the OpenAI Python SDK connected to `http://localhost:11434/v1`; data is not sent to the OpenAI cloud.
 
 ## Path B: Anthropic (requires an API key)
 
+Use the terminal where you ran the test. If you jumped straight here, complete “First action” above.
+
 ```powershell
-cd examples/stage-3/01-function-calling
-python -m pip install -r requirements.txt
 $env:ANTHROPIC_API_KEY = "your-key"
 python starter_anthropic.py
 ```
@@ -54,8 +60,6 @@ Tool Use also adds system-prompt tokens; do not present decimals based on a no-t
 <summary>macOS/Linux commands</summary>
 
 ```bash
-cd examples/stage-3/01-function-calling
-python -m pip install -r requirements.txt
 export ANTHROPIC_API_KEY="your-key"
 python starter_anthropic.py
 ```

@@ -4,14 +4,16 @@
 
 <!-- freshness: canonical=stages/05-claude-code-ecosystem.md; verified_on=2026-08-29; scope=claude-code,mcp,skills,plugins,subagents,workflows,agent-sdk,security; max_age_days=90 -->
 
-**Claude Code** 是一位会使用文件和终端的助手。本章教你如何为它设置规则、工具和安全边界，而不是让你一次装完所有东西。
+“我想做番茄炒蛋，家里有鸡蛋，还要买什么？”**Claude Code** 看了食谱上的两样主料，告诉你：“还缺番茄。”
+
+下次你说家里有番茄、没鸡蛋，它就把鸡蛋列进购物清单。两次用的是同一份食谱。**Skill** 就像这份食谱，把做一件事的步骤写下来，助手下次也能照着做。
 
 ## 📌 学习目标
 
 完成本章后，你可以：
 
 - 说明 **CLAUDE.md**、**Skill**、**MCP**、**Hook**、**Plugin** 和 **Subagent** 分别做什么。
-- 先选择最小的组件，不为“看起来厉害”而把简单任务复杂化。
+- 分清哪些事说一次就好，哪些步骤值得写成 Skill，下次接着用。
 - 做出一套可共享、可检查、默认安全的 Claude Code 项目配置。
 - 分清何时只用 Claude Code。需要在同一个项目开另一个工作目录时，用 **Worktree**。要把 Agent 接入自己的程序时，认识 **Claude Agent SDK**（开发工具包）。
 
@@ -27,7 +29,7 @@
 
 ### **Skill（`SKILL.md`）**
 
-它是需要时才拿出来的操作卡，适合部署、审查和数据处理等可重复流程。
+你可以把做法写进 `SKILL.md`。拿买菜来说，可以这样写：“看食谱需要什么，对照我说家里有的食材，只列出还要买的。”
 
 ### **MCP（Model Context Protocol）**
 
@@ -132,7 +134,7 @@
 
 ### 练习 2：把重复流程做成 Skill
 
-完成后，你可以输入一条简短需求，让 Claude 按固定清单检查 README。
+食谱少写一步，第一次做菜的人就可能卡住。项目的使用说明（**README**）也一样。这次你要写一个 Skill，请 Claude Code 帮新手找出漏掉的步骤，比如“下载后，该怎么开始用？”
 
 ```powershell
 New-Item -ItemType Directory -Force .claude\skills\readme-check
@@ -163,7 +165,7 @@ mkdir -p .claude/skills/readme-check
 
 先人工检查 YAML frontmatter，再在 Claude Code 输入 `/readme-check`。`disable-model-invocation: true` 表示只有你能主动调用它，适合有副作用或需要控制时机的流程。
 
-本仓库的完整 meta-example：[`examples/stage-5/tool-calling-tutor/`](../examples/stage-5/tool-calling-tutor/)。
+想看一张真的能用的操作卡？如果 Stage 3 的模型直接回答天气，却没调用工具，可以跟着[工具调用助教的安装步骤](../examples/stage-5/tool-calling-tutor/README.zh-Hans.md)试一次。
 
 </details>
 
