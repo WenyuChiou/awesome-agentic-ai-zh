@@ -74,7 +74,7 @@ No option is always best. Evaluate using your own data, questions, and success c
 
 - Plan two or three sessions; complete one runnable exercise each time.
 - You need Python, Git, and a terminal. Follow each exercise README for installation.
-- Path A uses OpenAI-compatible examples; Path B uses Anthropic. Model and embedding calls can cost money.
+- Path A runs locally in all five exercises with no model API charge. On Path B, Exercise 1 uses OpenAI, Exercises 2 and 3 stay local, and Exercises 4 and 5 use Claude. Cloud charges depend on usage.
 - Test with small documents. Do not send passwords, tokens, medical data, or unauthorized company documents to external services.
 - Keep API keys in environment variables, never in code or commits.
 
@@ -93,17 +93,22 @@ No option is always best. Evaluate using your own data, questions, and success c
 Before each exercise, return to the repository root (the folder with README.md). The commands below enter the exercise folder, install its packages, then run local Path A. For exercises 4 and 5, first follow their guides to set up Ollama, download `qwen2.5:3b`, and start the service. Path B is optional; check whether it uses cloud services, its provider, key setup, and costs first.
 
 <a id="exercise-1-embeddings"></a>
-### Exercise 1: Turn two sentences into embeddings
+<a id="exercise-1-turn-two-sentences-into-embeddings"></a>
 
-**Result:** semantically similar sentences appear closer than unrelated ones.
+### Exercise 1: Find the 5 closest matches in 100 sentences
+
+**Result:** The program searches 100 sentences for the five closest in meaning to “I love programming in Python” and lists them in order of similarity. It first turns each sentence into a list of numbers (an **embedding**) so it can compare them.
+
+The first run downloads the model. The local version needs no API key and has no model API charge.
 
 ```powershell
+Set-Location (git rev-parse --show-toplevel)
 cd examples/stage-6/01-embeddings
 python -m pip install -r requirements.txt
 python starter.py
 ```
 
-[Open setup, checks, and optional Path B](../examples/stage-6/01-embeddings/README.en.md). Start with only a few sentences to avoid unnecessary API costs.
+To compare cloud results, [follow Path B for this exercise](../examples/stage-6/01-embeddings/README.en.md). It uses an OpenAI API key and bills by input token.
 
 <a id="exercise-2-vector-db"></a>
 ### Exercise 2: Put embeddings in a vector database
@@ -111,6 +116,7 @@ python starter.py
 **Result:** store text in Chroma, then retrieve a relevant chunk with one question.
 
 ```powershell
+Set-Location (git rev-parse --show-toplevel)
 cd examples/stage-6/02-vector-db
 python -m pip install -r requirements.txt
 python starter.py
@@ -124,6 +130,7 @@ python starter.py
 **Result:** see what happens when chunks are too large, too small, or overlap too much.
 
 ```powershell
+Set-Location (git rev-parse --show-toplevel)
 cd examples/stage-6/03-chunking-comparison
 python -m pip install -r requirements.txt
 python starter.py
@@ -137,6 +144,7 @@ python starter.py
 **Result:** the program retrieves information, answers, and shows the source chunks it used.
 
 ```powershell
+Set-Location (git rev-parse --show-toplevel)
 cd examples/stage-6/04-full-rag-pipeline
 python -m pip install -r requirements.txt
 python starter.py
@@ -150,6 +158,7 @@ python starter.py
 **Result:** Save one preference, then search for it and read it back in the same run. The program stores data in `.stage06-memory` by default. To check that you can read it back after restarting the program, run the test described in the README below.
 
 ```powershell
+Set-Location (git rev-parse --show-toplevel)
 cd examples/stage-6/05-long-term-memory
 python -m pip install -r requirements.txt
 python starter.py
