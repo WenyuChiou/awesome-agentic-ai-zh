@@ -514,4 +514,4 @@ python test.py
 - [ ] 我能展示 execution receipt，並說明何時停止、復原或 rollback。
 - [ ] 我能用一句話分清 OpenRouter、Agent runtime 與多 Agent 平台，也知道單一 Agent 是預設選擇。
 
-完成後，進入 [Stage 7.5 — 進階 Agentic 概念地圖](07.5-advanced-agentic-concepts.md)，再到 [Stage 8 — Agent Interfaces](08-agent-interfaces.md)。如果其中一項還說不清楚，回到對應練習，只改一件事再測一次。
+完成自我檢查後，想讓 Agent 操作網頁，就接著讀 [Stage 8 — Agent 操作介面](08-agent-interfaces.md)。如果同一個錯誤反覆出現，想試著修正，可以先看選讀的 [Stage 7.5 — 進階 Agentic 選擇](07.5-advanced-agentic-concepts.md)。

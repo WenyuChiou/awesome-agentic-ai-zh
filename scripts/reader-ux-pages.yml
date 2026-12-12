@@ -1974,8 +1974,8 @@ pages:
     visible_section_order:
       - learning-goals
       - entry
-      - required-reading
       - core-terms
+      - required-reading
       - selector
       - safety
       - hands-on
