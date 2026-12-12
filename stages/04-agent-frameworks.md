@@ -175,18 +175,14 @@ Ollama 練習先從 LangGraph 或 CrewAI 路線開始。不要因為工具清單
 
 ### 練習 1：同一個 agent、兩個 framework
 
-**成果**：用 LangGraph 和 CrewAI 做同一件事：查台北的資料，寫個簡短摘要。先跑兩個離線測試。第一個模擬模型請工具查資料，第二個檢查 CrewAI 的研究員拿到了哪項任務。
+**成果**：同一個搜尋加摘要任務各走 LangGraph 與 CrewAI，說出兩者藏起來的工作有什麼不同。
 
 ```powershell
 Set-Location (git rev-parse --show-toplevel)
 Set-Location examples/stage-4/01-same-agent-two-frameworks
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe test.py
-.\.venv\Scripts\python.exe test_crewai.py
+py -3.11 -m pip install -r requirements.txt
+py -3.11 test.py
 ```
-
-兩次都看到 `all pass`，就可以用本機 Ollama [跑兩個範例，比較它們寫的摘要](../examples/stage-4/01-same-agent-two-frameworks/README.md#local-comparison)。
 
 預算：Path A 單次 API 費 `$0`；Path B 依 `$1／$5` 每百萬輸入／輸出 tokens 計算。若五題各跑一次，本章總額就是五次實際 token 成本相加。
 

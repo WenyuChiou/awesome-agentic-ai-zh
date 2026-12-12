@@ -175,18 +175,14 @@ Start each exercise at the repository root. Install that folder's requirements a
 
 ### Exercise 1: Same Agent, Two Frameworks
 
-**Outcome:** Give LangGraph and CrewAI the same task: look up Taipei and write a short summary. Start with two offline checks. The first simulates a model asking a tool for information. The second checks which task CrewAI assigns to its researcher.
+**Outcome**: run the same search-and-summarize task through LangGraph and CrewAI, then explain what work each framework hides.
 
 ```powershell
 Set-Location (git rev-parse --show-toplevel)
 Set-Location examples/stage-4/01-same-agent-two-frameworks
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe test.py
-.\.venv\Scripts\python.exe test_crewai.py
+py -3.11 -m pip install -r requirements.txt
+py -3.11 test.py
 ```
-
-Once you see `all pass` twice, [run both examples with local Ollama and compare their summaries](../examples/stage-4/01-same-agent-two-frameworks/README.en.md#local-comparison).
 
 Budget: Path A has a `$0` API charge per run; Path B uses `$1 / $5` per million input / output tokens. If you run all five exercises once, this chapter's total is the sum of the five actual token costs.
 

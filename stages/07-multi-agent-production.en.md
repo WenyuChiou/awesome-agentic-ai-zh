@@ -143,7 +143,7 @@ Eval checks the **Outcome** and **Trajectory**, then uses a **Grader** to decide
 
 ![Agent Harness is the work environment, Agent Loop is the repeat-and-check rhythm, Workflow Graph is the branching route, and Eval uses a Grader to check Outcome and Trajectory](../resources/diagrams/agent-production-relationship.en.png)
 
-The learning order is [Stage 3 Agent Loop](03-tool-use-and-hello-agent.en.md) → [Stage 4 Workflow Graph / Agent Framework](04-agent-frameworks.en.md) → safe production integration in this chapter. **Loop Engineering** is an emerging label used by IBM. Usage of **Graph Engineering** still varies.
+The learning order is [Stage 3 Agent Loop](03-tool-use-and-hello-agent.en.md) → [Stage 4 Workflow Graph / Agent Framework](04-agent-frameworks.en.md) → safe production integration in this chapter. **Loop Engineering** is an emerging label used by IBM. **Graph Engineering** is even less settled. Learn the responsibilities first, then treat these labels as search terms used by the community. Sources: [IBM — Loop Engineering](https://www.ibm.com/think/topics/loop-engineering), [Anthropic — Agent harness and eval](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents), and [Microsoft Agent Framework — graph-based workflows](https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/builder-and-execution).
 
 ## 🏗 Agent Harness: Prepare the Safe Workspace
 
@@ -226,12 +226,6 @@ Outside writing sometimes calls this engineering work **Graph Engineering**. The
 - [Google Managed Agents](https://aistudio.google.com/docs/antigravity-agent#model-selection) offers Antigravity in Public Preview. `antigravity-preview-09-2026` defaults to Gemini 4 Hydrogen. It provides a managed Linux sandbox, files preserved across interactions, code execution, custom functions, and remote MCP.
 - Outbound network access is unrestricted by default; set an allowlist and minimal tool permissions. Search and URL fetching do not imply GUI browser control; `computer_use` is unsupported. A sandbox still needs this chapter's Evals, approval, and recovery.
 - Google's docs describe referencing secrets by managed credential ID: the egress proxy injects them without exposing them in the sandbox. An Agent can use the full scope of a supplied credential; grant only the minimum scope needed.
-
-**Engineering terminology**
-
-- [IBM — Loop Engineering](https://www.ibm.com/think/topics/loop-engineering)
-- [Anthropic — Agent harness and eval](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
-- [Microsoft Agent Framework — graph-based workflows](https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/builder-and-execution)
 
 </details>
 
@@ -337,14 +331,13 @@ They are not five versions of the same product. Put each one at the right layer:
 
 ## 🛠 Hands-on Exercises
 
-Open a terminal anywhere inside this Git repository and run the four blocks in order. Each block takes you back to the top of the project before entering the exercise folder. The tests use simulated data and need no API key.
+Start with the four core exercises. Do not rename files or copy everything into a blank file first. Run the test directly, then change one small thing.
 
 ### Core Exercise 1: Eval
 
 **Result:** fixed cases and rules reveal which behavior regressed.
 
 ```bash
-cd "$(git rev-parse --show-toplevel)"
 cd examples/stage-7/02-eval
 python test.py
 ```
@@ -354,18 +347,15 @@ python test.py
 **Result:** see the steps, latency, tokens, and errors in one run.
 
 ```bash
-cd "$(git rev-parse --show-toplevel)"
 cd examples/stage-7/03-observability
-python -m pip install -r requirements.txt
 python test.py
 ```
 
 ### Core Exercise 3: Approval, Checkpoint, and Recovery
 
-**Result:** This exercise simulates publishing a draft. Reject it and the log stays empty. Approve it and the log gets one entry. Stop and resume the run, and there is still just one entry. Look for `8/8 passed` to confirm all eight checks passed. [Safety guide](../resources/agent-security.en.md)
+**Result:** Expected simulated entries: reject 0, approve 1, resume still 1. [Safety guide](../resources/agent-security.en.md)
 
 ```bash
-cd "$(git rev-parse --show-toplevel)"
 cd examples/stage-7/06-safe-execution
 python test.py
 ```
@@ -375,9 +365,7 @@ python test.py
 **Result:** wrap an Agent in an API with `/health` and `/chat`, then test its error states.
 
 ```bash
-cd "$(git rev-parse --show-toplevel)"
 cd examples/stage-7/05-deploy
-python -m pip install -r requirements.txt
 python test.py
 ```
 

@@ -73,7 +73,7 @@
 
 - 建议分两到三次完成；每次先做一个能跑的练习。
 - 需要 Python、Git 与终端。安装方式以各练习 README 为准。
-- 五题的 Path A 都在本机运行，模型 API 费用为零。选 Path B 时，第 1 题用 OpenAI，第 2、3 题仍在本机，第 4、5 题用 Claude。云端费用按实际用量计算。
+- Path A 使用 OpenAI 兼容示例；Path B 使用 Anthropic 路径。模型与 embedding 调用可能产生费用。
 - 先用小文档测试。不要把密码、token、医疗资料或未经授权的公司文档送到外部服务。
 - API key 放在环境变量，不要写进程序或 commit。
 
@@ -92,22 +92,17 @@
 每题先回项目根目录（放着 README.md 的那层）。下面会依次进入本题文件夹、安装软件包，再跑本机 Path A。练习 4、5 先依本题说明准备 Ollama、下载 `qwen2.5:3b` 并启动服务。Path B 是选用；先看本题是否使用云端、供应商、密钥与费用。
 
 <a id="练习-1embeddings"></a>
-<a id="练习-1把两句话变成-embedding"></a>
+### 练习 1：把两句话变成 Embedding
 
-### 练习 1：从 100 句话找出意思最接近的 5 句
-
-**成果：** 程序用“I love programming in Python”作查询，从 100 句话里挑出意思最接近的 5 句，按相似度排序。它会先把每句话转成一串数字（**Embedding**），再比较。
-
-第一次运行会下载模型。本机版不用 API 密钥，模型 API 费用为零。
+**成果：** 你会看到意思相近的两句话，比不相关的句子更靠近。
 
 ```powershell
-Set-Location (git rev-parse --show-toplevel)
 cd examples/stage-6/01-embeddings
 python -m pip install -r requirements.txt
 python starter.py
 ```
 
-想比较云端结果？[本题的 Path B](../examples/stage-6/01-embeddings/README.zh-Hans.md) 使用 OpenAI 密钥，按输入 token 数计费。
+[打开安装、检查与选用 Path B 说明](../examples/stage-6/01-embeddings/README.zh-Hans.md)。先用很少的句子，避免不必要的 API 费用。
 
 <a id="练习-2vector-db"></a>
 ### 练习 2：把 Embedding 放进 Vector Database
@@ -115,7 +110,6 @@ python starter.py
 **成果：** 你能把文字放进 Chroma，再用一句问题找回相关片段。
 
 ```powershell
-Set-Location (git rev-parse --show-toplevel)
 cd examples/stage-6/02-vector-db
 python -m pip install -r requirements.txt
 python starter.py
@@ -129,7 +123,6 @@ python starter.py
 **成果：** 你会看到切得太大、太小或重叠太多，各自会发生什么事。
 
 ```powershell
-Set-Location (git rev-parse --show-toplevel)
 cd examples/stage-6/03-chunking-comparison
 python -m pip install -r requirements.txt
 python starter.py
@@ -143,7 +136,6 @@ python starter.py
 **成果：** 程序会先找资料，再回答，并显示它使用了哪些来源片段。
 
 ```powershell
-Set-Location (git rev-parse --show-toplevel)
 cd examples/stage-6/04-full-rag-pipeline
 python -m pip install -r requirements.txt
 python starter.py
@@ -157,7 +149,6 @@ python starter.py
 **成果：** 存入一项偏好，并在同一次运行中搜索、读回它。默认会把数据保存在本地的 `.stage06-memory`。要检查关闭程序再打开时能否读回，请运行下方 README 指出的测试。
 
 ```powershell
-Set-Location (git rev-parse --show-toplevel)
 cd examples/stage-6/05-long-term-memory
 python -m pip install -r requirements.txt
 python starter.py

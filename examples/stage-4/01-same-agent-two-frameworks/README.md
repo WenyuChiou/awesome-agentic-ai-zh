@@ -5,7 +5,7 @@
 # 練習 1：同一個 agent、兩個 framework（LangGraph + CrewAI）
 
 對應 [Stage 4 — Workflow Graph 與 Agent 框架](../../../stages/04-agent-frameworks.md) 練習 1。
-> 🎓 先執行兩個離線測試。只改一個地方，再重新執行測試。檔案不需要改名，也不需要整份重寫。想看兩套框架寫的摘要，再啟動本機模型。[教材使用說明](../../../docs/HOW_TO_USE.md)
+> 🎓 **學習模式**：先執行提供的 `starter.py`（`python starter.py`），再只改一個小地方，然後重新執行既有測試 `python test.py`。如果測試失敗，就撤銷或修正這一個改動，再試一次。不需要改名檔案，也不需要整份解答重寫。完整方法看 [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md)。
 
 > 📚 **想要 chapter-length 深入版？** 本 folder 的 starter 是 illustrative 版、聚焦核心 pattern + 兩條 SDK path，不是進階深度教材。深度教材推薦：
 > - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ 中文圈最完整、章節式 + 16 種 production 能力。**本練習對應 hello-agents 的 framework 對照 / orchestration 章節**
@@ -27,23 +27,13 @@
 
 > ⚠️ **每個練習都要有自己的 Python 3.11 `.venv`。** 不要把五個 `requirements.txt` 混在一起安裝；它們示範不同 framework，套件需求可能互相衝突。
 
-<a id="local-comparison"></a>
-
 ### Path A（默認、本機免費）
-
-在本題的資料夾先跑兩個離線測試。兩次都看到 `all pass` 再往下做。
 
 ```powershell
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe test.py
-.\.venv\Scripts\python.exe test_crewai.py
-```
-
-要比較兩份摘要，先啟動 Ollama。也可以另開終端機執行 `ollama serve`，保持開啟，再回到原來的終端機。
-
-```powershell
 ollama pull qwen2.5:3b
+ollama serve
 
 .\.venv\Scripts\python.exe starter.py # LangGraph + Ollama
 .\.venv\Scripts\python.exe starter_crewai.py # CrewAI + Ollama（對照）
@@ -66,11 +56,8 @@ $env:ANTHROPIC_API_KEY="sk-ant-..."
 ```bash
 python3.11 -m venv .venv
 ./.venv/bin/python -m pip install -r requirements.txt
+export ANTHROPIC_API_KEY="sk-ant-..."
 ./.venv/bin/python test.py
-./.venv/bin/python test_crewai.py
-ollama pull qwen2.5:3b
-./.venv/bin/python starter.py
-./.venv/bin/python starter_crewai.py
 ```
 
 官方來源：[LangGraph overview](https://docs.langchain.com/oss/python/langgraph/overview)｜[CrewAI docs](https://docs.crewai.com/)｜[Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing)

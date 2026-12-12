@@ -71,7 +71,7 @@
 
 - 建議分兩到三次完成；每次先做一個能跑的練習。
 - 需要 Python、Git 與終端機。安裝方式以各練習 README 為準。
-- 五題的 Path A 都在本機執行，模型 API 費為零。選 Path B 時，第 1 題用 OpenAI，第 2、3 題仍在本機，第 4、5 題用 Claude。雲端費用按實際用量計算。
+- Path A 使用 OpenAI 相容範例；Path B 使用 Anthropic 路徑。模型與 embedding 呼叫可能產生費用。
 - 先用小文件測試。不要把密碼、token、醫療資料或未獲授權的公司文件送到外部服務。
 - API key 放在環境變數，不要寫進程式或 commit。
 
@@ -92,22 +92,17 @@
 每題先回專案根目錄（放著 README.md 的那層）。下面會依序進入本題資料夾、安裝套件，再跑本機 Path A。練習 4、5 先依本題說明準備 Ollama、下載 `qwen2.5:3b` 並啟動服務。Path B 是選用；先看本題是否使用雲端、供應商、金鑰與費用。
 
 <a id="練習-1embeddings"></a>
-<a id="練習-1把兩句話變成-embedding"></a>
+### 練習 1：把兩句話變成 Embedding
 
-### 練習 1：從 100 句話找出意思最接近的 5 句
-
-**成果：** 程式用「I love programming in Python」當查詢，從 100 句話裡挑出意思最接近的 5 句，依相似度排序。它會先把每句話轉成一串數字（**Embedding**），再比較。
-
-第一次執行會下載模型。本機版不用 API 金鑰，模型 API 費為零。
+**成果：** 你會看到意思相近的兩句話，比不相關的句子更靠近。
 
 ```powershell
-Set-Location (git rev-parse --show-toplevel)
 cd examples/stage-6/01-embeddings
 python -m pip install -r requirements.txt
 python starter.py
 ```
 
-想比較雲端結果？[本題的 Path B](../examples/stage-6/01-embeddings/README.md) 使用 OpenAI 金鑰，依輸入 token 數計費。
+[打開安裝、檢查與選用 Path B 說明](../examples/stage-6/01-embeddings/README.md)。先用很少的句子，避免不必要的 API 費用。
 
 <a id="練習-2vector-db"></a>
 ### 練習 2：把 Embedding 放進 Vector Database
@@ -115,7 +110,6 @@ python starter.py
 **成果：** 你能把文字放進 Chroma，再用一句問題找回相關片段。
 
 ```powershell
-Set-Location (git rev-parse --show-toplevel)
 cd examples/stage-6/02-vector-db
 python -m pip install -r requirements.txt
 python starter.py
@@ -129,7 +123,6 @@ python starter.py
 **成果：** 你會看到切得太大、太小或重疊太多，各自會發生什麼事。
 
 ```powershell
-Set-Location (git rev-parse --show-toplevel)
 cd examples/stage-6/03-chunking-comparison
 python -m pip install -r requirements.txt
 python starter.py
@@ -143,7 +136,6 @@ python starter.py
 **成果：** 程式會先找資料，再回答，並顯示它使用了哪些來源片段。
 
 ```powershell
-Set-Location (git rev-parse --show-toplevel)
 cd examples/stage-6/04-full-rag-pipeline
 python -m pip install -r requirements.txt
 python starter.py
@@ -157,7 +149,6 @@ python starter.py
 **成果：** 存入一項偏好，並在同一次執行中搜尋、讀回它。預設會把資料保存在本機的 `.stage06-memory`。要檢查關掉程式再開時能否讀回，請跑下方 README 指出的測試。
 
 ```powershell
-Set-Location (git rev-parse --show-toplevel)
 cd examples/stage-6/05-long-term-memory
 python -m pip install -r requirements.txt
 python starter.py

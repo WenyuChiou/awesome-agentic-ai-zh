@@ -1371,9 +1371,9 @@ pages:
         en: {heading: "🛠 Hands-on exercises", anchor: -hands-on-exercises}
         zh-Hans: {heading: "🛠 动手练习", anchor: -动手练习}
       exercise-1:
-        zh-TW: {heading: "練習 1：從 100 句話找出意思最接近的 5 句", anchor: 練習-1從-100-句話找出意思最接近的-5-句}
-        en: {heading: "Exercise 1: Find the 5 closest matches in 100 sentences", anchor: exercise-1-find-the-5-closest-matches-in-100-sentences}
-        zh-Hans: {heading: "练习 1：从 100 句话找出意思最接近的 5 句", anchor: 练习-1从-100-句话找出意思最接近的-5-句}
+        zh-TW: {heading: "練習 1：把兩句話變成 Embedding", anchor: 練習-1把兩句話變成-embedding}
+        en: {heading: "Exercise 1: Turn two sentences into embeddings", anchor: exercise-1-turn-two-sentences-into-embeddings}
+        zh-Hans: {heading: "练习 1：把两句话变成 Embedding", anchor: 练习-1把两句话变成-embedding}
       exercise-2:
         zh-TW: {heading: "練習 2：把 Embedding 放進 Vector Database", anchor: 練習-2把-embedding-放進-vector-database}
         en: {heading: "Exercise 2: Put embeddings in a vector database", anchor: exercise-2-put-embeddings-in-a-vector-database}
