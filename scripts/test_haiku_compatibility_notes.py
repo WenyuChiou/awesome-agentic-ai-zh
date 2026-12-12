@@ -54,6 +54,17 @@ def test_compatibility_notice_is_visible_and_actionable(base: str, locale: str) 
         migration = next(block for block in blocks if GUIDE in block)
         assert not re.search(r"<details[^>]*\sopen(?:\s|>)", migration)
         notice = next(line for line in migration.splitlines() if GUIDE in line)
+    elif base == "stages/03-tool-use-and-hello-agent":
+        cloud_start = re.search(
+            r'<details markdown="1">\s*<summary>Path B[^<]*Anthropic', text
+        )
+        assert cloud_start, "the first cloud exercise must be available"
+        before_cloud = text[:cloud_start.start()].rstrip().splitlines()[-1]
+        assert before_cloud.startswith("> **")
+        assert all(term in before_cloud for term in ("Haiku 4.5", "Haiku 5.5", "Path B"))
+        cloud = text[cloud_start.start():].split("</details>", 1)[0]
+        notice = next(line for line in cloud.splitlines() if GUIDE in line)
+        assert cloud.index(GUIDE) < cloud.index("```python")
     else:
         notice = next(line for line in visible.splitlines() if GUIDE in line)
     for term in ("Haiku 4.5", "claude-haiku-5-5", "adaptive thinking", 'type == "text"',

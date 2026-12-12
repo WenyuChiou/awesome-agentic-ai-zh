@@ -4,14 +4,14 @@
 
 <!-- freshness: canonical=stages/05-claude-code-ecosystem.md; verified_on=2026-08-29; scope=claude-code,mcp,skills,plugins,subagents,workflows,agent-sdk,security; max_age_days=90 -->
 
-**Claude Code** 像一位會使用檔案和終端機的助手。本章教你怎麼給它規則、工具和安全邊界，不是叫你一次裝完所有東西。
+**Claude Code** 是能讀檔、改檔和執行指令的助手。假設你請它檢查專案首頁的說明檔（README），這次只要它讀、給建議就好。如果團隊每次都要檢查同樣的項目，再把步驟寫成一張可以重用的操作卡（**Skill**）。
 
 ## 📌 學習目標
 
 完成這一章後，你可以：
 
 - 說出 **CLAUDE.md**、**Skill**、**MCP**、**Hook**、**Plugin** 和 **Subagent** 各自做什麼。
-- 先選最小的零件，不為了「看起來厲害」把簡單工作做複雜。
+- 看任務選工具：只檢查一次 README，可以直接請 Claude Code 讀；要重複檢查，就用 Skill。
 - 做出一套可分享、可檢查、預設安全的 Claude Code 專案設定。
 - 分清何時只用 Claude Code。需要在同一專案開另一個工作目錄時，用 **Worktree**。要把 Agent 接進自己的程式時，認識 **Claude Agent SDK**（開發工具包）。
 
@@ -163,7 +163,7 @@ mkdir -p .claude/skills/readme-check
 
 先人工檢查 YAML frontmatter，再在 Claude Code 輸入 `/readme-check`。`disable-model-invocation: true` 表示只有你能主動叫它，適合有副作用或需要控制時機的流程。
 
-本 repo 的完整 meta-example：[`examples/stage-5/tool-calling-tutor/`](../examples/stage-5/tool-calling-tutor/)。
+想看一張真的能用的操作卡？如果 Stage 3 的模型直接回答天氣，卻沒呼叫工具，可以跟著[工具呼叫助教的安裝步驟](../examples/stage-5/tool-calling-tutor/README.md)試一次。
 
 </details>
 

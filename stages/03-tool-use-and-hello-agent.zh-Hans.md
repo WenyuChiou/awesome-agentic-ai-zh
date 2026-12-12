@@ -2,11 +2,11 @@
 
 🌐 [English](03-tool-use-and-hello-agent.en.md) | **简体中文** | [繁體中文](03-tool-use-and-hello-agent.md)
 
-这一关要做一件事：让模型填写一张“工具工作单”，再由你的程序检查、执行，并把结果送回去。这个来回就是你的第一个 **Agent Loop**。
+你问：“台北多少度？”模型会请你的程序查天气。程序先检查请求，再运行工具，把结果交回模型。模型用这个结果回答你。
+
+这就是**工具使用（Tool Use）**。先跑通这一次来回，再学怎么让程序重复这几步、适时停下来。
 
 <!-- freshness: canonical=stages/03-tool-use-and-hello-agent.md; verified_on=2026-08-27; scope=models,pricing,tool-apis,security; max_age_days=90 -->
-
-> **云端范例兼容性**：现有 Anthropic 范例刻意保留 **Haiku 4.5 兼容性基准**，不代表最新或最低价模型。改用固定 ID `claude-haiku-5-5` 前，先按 [Haiku 5.5 迁移指南](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide) 调整程序，不能只换 model ID：处理默认 adaptive thinking（自适应思考）、按 `type == "text"` 提取文字、移除 `temperature`／`top_p`／`top_k`，并重新计算 tokens、输出上限与预算。工具循环须原样保留 thinking 区块并只追加历史；离线测试通过不代表已验证真实模型质量。
 
 ## 📌 学习目标
 
@@ -59,6 +59,8 @@ ReAct 会交替决定下一步、采取 action、查看 observation，再继续�
 模型直接返回固定形状的数据，例如符合 schema 的 JSON。就像把答案填进表格。本章用它和 Function Calling 对照：前者要数据，后者要程序采取动作。即使外形合法，内容仍可能错误、被拒答或被截断。
 
 ![Tool Use 六步图：模型提出 Tool Call，程序验证并执行，再把 Tool Result 送回模型。](../resources/diagrams/tool-use-loop.zh-Hans.png)
+
+查台北天气时，模型和程序会走过图中的六步。需要多个工具时，模型收到结果后可以再请求下一个工具。程序得到答案或达到次数上限就停下来。
 
 ## 先选对方法
 
@@ -256,8 +258,12 @@ python hello_tool.py
 
 </details>
 
+> **选择云端练习时**，示例使用 Haiku 4.5。想换成 Haiku 5.5，先看下方 Path B 的升级说明和费用。
+
 <details markdown="1">
 <summary>Path B：Anthropic 完整来回（每次先预留 <code>$0.05</code>）</summary>
+
+> **云端范例兼容性**：现有 Anthropic 范例刻意保留 **Haiku 4.5 兼容性基准**，不代表最新或最低价模型。改用固定 ID `claude-haiku-5-5` 前，先按 [Haiku 5.5 迁移指南](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide) 调整程序，不能只换 model ID：处理默认 adaptive thinking（自适应思考）、按 `type == "text"` 提取文字、移除 `temperature`／`top_p`／`top_k`，并重新计算 tokens、输出上限与预算。工具循环须原样保留 thinking 区块并只追加历史；离线测试通过不代表已验证真实模型质量。
 
 ```python
 import json

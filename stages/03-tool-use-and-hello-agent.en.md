@@ -2,11 +2,11 @@
 
 🌐 **English** | [繁體中文](03-tool-use-and-hello-agent.md) | [简体中文](03-tool-use-and-hello-agent.zh-Hans.md)
 
-This stage does one thing: let the model fill out a “tool work order,” then have your program validate it, execute it, and send the result back. This round trip is your first **Agent Loop**.
+You ask, “What’s the temperature in Taipei?” The model asks your program to check the weather. Your program checks the request, runs the tool, and sends the result back. The model uses that result to answer you.
+
+That’s **tool use**. Start with one round trip. Then you’ll learn how to repeat it and when to stop.
 
 <!-- freshness: canonical=stages/03-tool-use-and-hello-agent.md; verified_on=2026-08-27; scope=models,pricing,tool-apis,security; max_age_days=90 -->
-
-> **Cloud example compatibility**: Existing Anthropic examples deliberately retain a **Haiku 4.5 compatibility baseline**, rather than claiming the latest or lowest-price model. Before adopting the fixed ID `claude-haiku-5-5`, follow the [Haiku 5.5 migration guide](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide); changing only the model ID is insufficient. Handle default adaptive thinking, select text using `type == "text"`, omit `temperature`/`top_p`/`top_k`, and recount tokens, output limits, and budget. Tool loops must preserve thinking blocks unchanged and keep history append-only; passing offline tests does not validate live model quality.
 
 ## 📌 Learning Objectives
 
@@ -59,6 +59,8 @@ ReAct alternates between deciding the next step, taking an action, observing wha
 The model returns data in a fixed shape, such as JSON that conforms to a schema. It is like filling an answer into a form. This chapter contrasts it with Function Calling: the former asks for data, while the latter asks a program to take an action. Even a valid shape can contain wrong content, a refusal, or truncated output.
 
 ![Tool Use loop: the model proposes a Tool Call; the app validates and runs the tool; the Tool Result returns to the model.](../resources/diagrams/tool-use-loop.en.png)
+
+The Taipei weather example follows the six steps in the diagram. When a task needs more tools, the model can request another one after it gets a result. The program stops when it has an answer or reaches its step limit.
 
 ## Choose the Right Method First
 
@@ -256,8 +258,12 @@ If the model does not call the tool, keep the question, model, and schema unchan
 
 </details>
 
+> **Using the cloud?** The example uses Haiku 4.5. If you want to switch to Haiku 5.5, read the upgrade and cost notes in Path B below.
+
 <details markdown="1">
 <summary>Path B: Complete Anthropic round trip (reserve <code>$0.05</code> first per run)</summary>
+
+> **Cloud example compatibility**: Existing Anthropic examples deliberately retain a **Haiku 4.5 compatibility baseline**, rather than claiming the latest or lowest-price model. Before adopting the fixed ID `claude-haiku-5-5`, follow the [Haiku 5.5 migration guide](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide); changing only the model ID is insufficient. Handle default adaptive thinking, select text using `type == "text"`, omit `temperature`/`top_p`/`top_k`, and recount tokens, output limits, and budget. Tool loops must preserve thinking blocks unchanged and keep history append-only; passing offline tests does not validate live model quality.
 
 ```python
 import json

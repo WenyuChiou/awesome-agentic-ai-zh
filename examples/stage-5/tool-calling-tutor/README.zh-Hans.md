@@ -4,27 +4,23 @@
 
 # tool-calling-tutor — Claude Code skill
 
-> Skill 用途：当你卡在 tool calling（LLM 不调用、args 错、ReAct loop 跑不停、schema 不知道怎么写），可直接输入 `/tool-calling-tutor` 打开；在相关情境中也可能自动载入，带你完成 4-symptom 诊断与 5-step 修法。
+> 你问台北多少度，模型却没查天气就回答了？先按下方步骤安装助教，再到 Claude Code 输入 `/tool-calling-tutor`，告诉它你看到了什么。
 
-对应 [Stage 3 — 工具使用与第一个 Agent Loop](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md)，同时是 [Stage 5 — Claude Code Ecosystem](../../../stages/05-claude-code-ecosystem.zh-Hans.md) 5.3 的**自带 skill 范例**。
+对应 [Stage 3 — 工具使用与第一个 Agent Loop](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md)，也可以在 [Stage 5](../../../stages/05-claude-code-ecosystem.zh-Hans.md) 的 5.3 节学怎么写自己的 Skill。
 
 ## 为什么这个 skill 存在
 
-Tool calling 是整个 curriculum 最陡的学习曲线——schema 设计、SDK response shape、ReAct loop 三个 mental model 叠在一起。Stage 3 doc 已经把概念讲清楚，但**遇到“我这份就是不会跑”的时候、需要互动式 debug**。
+先说你卡在哪里。助教会根据下面四种情况，带你检查下一步。
 
-这个 skill 补的就是这块缺：
-
-| 已有资源 | 不足 | 这个 skill 补的 |
-|---|---|---|
-| `stages/03-tool-use-and-hello-agent.zh-Hans.md` | 讲 6 个练习、不互动 | 互动式 triage：你卡哪个 symptom？ |
-| `resources/schema-design-cheatsheet.zh-Hans.md` | 5 条规则 + 5 anti-pattern、prescriptive | 走步骤版：bad → good schema 怎么 4 步改 |
-| `resources/glossary.zh-Hans.md` 2 | 1 行定义 | 不重复定义、引用为主 |
-| `examples/stage-3/02-06/` | 完整可跑 starter | Skill 指过去当 fork template |
+- 模型直接回答，没有调用工具。
+- 工具选对了，但收到的数据有错，例如少了城市名称。
+- 程序一直重复调用工具，或是漏了一步。
+- 你还没定好工具要接收哪些数据。助教会用五个步骤带你写好**工具规格（schema）**。
 
 ## 双重用途
 
-1. **学习者用**：安装后当 personal debug 助手。直接输入 `/tool-calling-tutor` 打开；相关问题也可能让 skill 自动载入。
-2. **Stage 5 5.3 meta-example**：学 SKILL.md 怎么写的时候，直接看这份。包含完整 frontmatter（含 trigger phrases + Do NOT use for）、`references/` 设计、`evals/evals.json` 范例。
+- **想找出练习哪里出错**：安装后输入 `/tool-calling-tutor`，贴上你看到的结果。
+- **想写自己的助教**：打开 [SKILL.md](./translations/SKILL.zh-Hans.md)，看它怎么说明何时使用、何时跳过。`references/` 放补充资料，`evals/evals.json` 放检查案例。
 
 ## 怎么安装
 
@@ -121,32 +117,11 @@ python examples/stage-5/tool-calling-tutor/evals/check_evals.py
 
 ## 跟其他资源的关系
 
-```
-        ┌─────────────────────────────────┐
-        │ Stage 3 doc + 练习 1-6 inline │
-        │ (学 tool calling 概念) │
-        └────────────────┬─────────────────┘
-                         │
-                         ▼
-        ┌─────────────────────────────────┐
-        │ examples/stage-3/02-06/ │
-        │ (完整可跑 starter + test) │
-        └────────────────┬─────────────────┘
-                         │ fork template
-                         ▼
-        ┌─────────────────────────────────┐
-        │ 你的 tool-calling agent │
-        │ ❓ 卡住了 │
-        └────────────────┬─────────────────┘
-                         │ 载入
-                         ▼
-        ┌─────────────────────────────────┐
-        │ tool-calling-tutor skill (这个) │
-        │ → 4-symptom triage │
-        │ → references/ deep dive │
-        │ → 路由到 cookbook / Stage 4/7 │
-        └─────────────────────────────────┘
-```
+1. 在 [Stage 3 的天气示例](../../stage-3/01-function-calling/README.zh-Hans.md)选择本机路线，运行 `python starter.py`。
+2. 如果看到 `Expected exactly one tool call; received 0.`，说明模型没有请程序查天气。安装助教后，在 Claude Code 输入 `/tool-calling-tutor`，贴上这行消息，问：“我该先检查哪里？”
+3. 按建议改一处，再运行 `python starter.py`。看到 `Stage 3 Exercise 1 Ollama check passed`，就表示这次成功了。
+
+想查工具可以接收哪些数据，请看[工具规格速查表](../../../resources/schema-design-cheatsheet.zh-Hans.md)。遇到不熟悉的词，可以查[术语表](../../../resources/glossary.zh-Hans.md)。
 
 ## 不处理什么
 

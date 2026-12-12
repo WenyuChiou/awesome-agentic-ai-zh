@@ -4,14 +4,14 @@
 
 <!-- freshness: canonical=stages/05-claude-code-ecosystem.md; verified_on=2026-08-29; scope=claude-code,mcp,skills,plugins,subagents,workflows,agent-sdk,security; max_age_days=90 -->
 
-**Claude Code** is an assistant that can use files and a terminal. This chapter shows you how to give it rules, tools, and safety boundaries—not how to install everything at once.
+**Claude Code** is an assistant that can read files, edit them, and run commands. Say you want it to review your project’s README. For a one-time review, ask it to read the file and suggest changes. If your team checks the same things every time, save those steps as a reusable checklist called a **Skill**.
 
 ## 📌 Learning goals
 
 By the end of this chapter, you can:
 
 - Explain what **CLAUDE.md**, **Skill**, **MCP**, **Hook**, **Plugin**, and **Subagent** each do.
-- Choose the smallest useful component instead of making simple work complex just to look sophisticated.
+- Pick a tool for the job. For one README review, ask Claude Code to read it. For repeated reviews, use a Skill.
 - Create a shareable, inspectable, safe-by-default Claude Code project configuration.
 - Tell when Claude Code alone is enough. Use a **Worktree** for a separate working directory in the same project. Learn about the **Claude Agent SDK** when you want to add an agent to your own program.
 
@@ -163,7 +163,7 @@ mkdir -p .claude/skills/readme-check
 
 Check the YAML frontmatter manually first, then enter `/readme-check` in Claude Code. `disable-model-invocation: true` means only you can invoke it proactively, which suits workflows with side effects or a controlled timing requirement.
 
-This repository’s full meta-example is [`examples/stage-5/tool-calling-tutor/`](../examples/stage-5/tool-calling-tutor/).
+Want to try a working Skill? If your Stage 3 model answers the weather question without calling the tool, follow the [tool-calling tutor’s installation steps](../examples/stage-5/tool-calling-tutor/README.en.md) and try it.
 
 </details>
 
