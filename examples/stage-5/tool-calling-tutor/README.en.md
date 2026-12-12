@@ -28,7 +28,7 @@ This skill fills that gap:
 
 ## Install
 
-Run every command below from the root of this repository.
+Open a terminal in the project folder that contains `stages` and `examples`. Choose one of the two install options below.
 
 ### Option A: user-level (shared across all projects)
 
@@ -59,12 +59,19 @@ Copy-Item -Recurse -Force -LiteralPath (Join-Path $skillSource "evals") -Destina
 <details markdown="1">
 <summary>macOS/Linux commands</summary>
 
+Option A: Use the tutor in all projects
+
 ```bash
 skill_source="examples/stage-5/tool-calling-tutor"
 mkdir -p ~/.claude/skills/tool-calling-tutor
 cp "$skill_source/translations/SKILL.en.md" ~/.claude/skills/tool-calling-tutor/SKILL.md
 cp -R "$skill_source/references" "$skill_source/evals" ~/.claude/skills/tool-calling-tutor/
+```
 
+Option B: Use the tutor only in this project
+
+```bash
+skill_source="examples/stage-5/tool-calling-tutor"
 mkdir -p .claude/skills/tool-calling-tutor
 cp "$skill_source/translations/SKILL.en.md" .claude/skills/tool-calling-tutor/SKILL.md
 cp -R "$skill_source/references" "$skill_source/evals" .claude/skills/tool-calling-tutor/
@@ -104,11 +111,13 @@ tool-calling-tutor/
 
 ## Run evals (optional)
 
+From the top-level project folder, run this command to check the tutor’s five practice cases.
+
 ```powershell
-python evals/check_evals.py
+python examples/stage-5/tool-calling-tutor/evals/check_evals.py
 ```
 
-This is an **offline contract check** for five cases: it does not ask a model; it checks that every written promise is complete and linked. `evals.json` is not a promptfoo configuration file. If you later want a model-graded evaluation, [promptfoo](https://github.com/promptfoo/promptfoo) is one well-known optional path. This example ships no provider configuration and no quality score.
+If you see `PASS: 5/5`, all five cases describe the expected behavior and the referenced files were found. This check runs without a model. To grade actual model responses, see [promptfoo](https://github.com/promptfoo/promptfoo). The bundled `evals.json` is for this example’s checker.
 
 ## Relationship to other resources
 

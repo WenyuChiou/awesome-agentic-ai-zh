@@ -28,7 +28,7 @@ Tool calling 是整个 curriculum 最陡的学习曲线——schema 设计、SDK
 
 ## 怎么安装
 
-以下命令都从这个 repository 的根目录执行。
+在项目最外层（包含 `stages` 和 `examples` 的文件夹）打开终端。下面两种安装方式选一种就好。
 
 ### Option A：user 级（所有 project 共用）
 
@@ -59,12 +59,19 @@ Copy-Item -Recurse -Force -LiteralPath (Join-Path $skillSource "evals") -Destina
 <details markdown="1">
 <summary>macOS/Linux 命令</summary>
 
+选 A：所有项目共用
+
 ```bash
 skill_source="examples/stage-5/tool-calling-tutor"
 mkdir -p ~/.claude/skills/tool-calling-tutor
 cp "$skill_source/translations/SKILL.zh-Hans.md" ~/.claude/skills/tool-calling-tutor/SKILL.md
 cp -R "$skill_source/references" "$skill_source/evals" ~/.claude/skills/tool-calling-tutor/
+```
 
+选 B：只在这个项目使用
+
+```bash
+skill_source="examples/stage-5/tool-calling-tutor"
 mkdir -p .claude/skills/tool-calling-tutor
 cp "$skill_source/translations/SKILL.zh-Hans.md" .claude/skills/tool-calling-tutor/SKILL.md
 cp -R "$skill_source/references" "$skill_source/evals" .claude/skills/tool-calling-tutor/
@@ -104,11 +111,13 @@ tool-calling-tutor/
 
 ## 跑 evals（选择性）
 
+回到项目最外层，粘贴这行就能检查助教的五个练习案例。
+
 ```powershell
-python evals/check_evals.py
+python examples/stage-5/tool-calling-tutor/evals/check_evals.py
 ```
 
-这是五个 case 的**离线 contract 检查**：不询问 model，只检查每条约定是否写完整、链接是否能找到。`evals.json` 不是 promptfoo 配置文件。若日后要加入 model-graded eval，[promptfoo](https://github.com/promptfoo/promptfoo) 是一个常见的可选路径；本范例没有提供 provider 配置，也没有质量分数。
+看到 `PASS: 5/5`，表示五个案例都写了预期行为，链接的参考文件也都能找到。这一步不会调用模型。想评估模型的实际回答，可以再看 [promptfoo](https://github.com/promptfoo/promptfoo)。这份 `evals.json` 供本示例使用。
 
 ## 跟其他资源的关系
 

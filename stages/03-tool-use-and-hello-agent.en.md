@@ -110,9 +110,10 @@ Read in this order:
 
 **Primary local path**: Ollama + `qwen2.5:3b`. This is the beginner model retained after verifying the user’s installation; it is not claimed to be best for every schema.
 
+Open Ollama. To start it from the command line, open a second terminal, run `ollama serve`, and leave it open. Paste these two lines in your exercise terminal.
+
 ```powershell
 ollama pull qwen2.5:3b
-ollama serve
 python -m pip install "openai>=3.3,<4"
 ```
 
@@ -171,7 +172,7 @@ After finishing, you will see the model first produce a `get_weather` Tool Call,
 
 If you prefer working from files, open the [complete Exercise 1 folder](../examples/stage-3/01-function-calling/README.en.md).
 
-**First action**: Copy and run `ollama pull qwen2.5:3b`. Then expand Path A and copy the complete program into `hello_tool.py`.
+**First action**: Open Ollama and run `ollama pull qwen2.5:3b` in your exercise terminal. Then expand Path A and copy the program into `hello_tool.py`.
 
 <details markdown="1">
 <summary>Path A: Complete copyable Ollama example (API cost <code>$0</code>)</summary>

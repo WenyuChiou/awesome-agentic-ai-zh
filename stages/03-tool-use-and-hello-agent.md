@@ -110,9 +110,10 @@ ReAct 會交替決定下一步、採取 action、查看 observation，再繼續�
 
 **本機主路徑**：Ollama + `qwen2.5:3b`。這是專案依使用者安裝驗證保留的入門模型，不代表它在每個 schema 都最好。
 
+先打開 Ollama。如果要用指令啟動，請另開一個終端機執行 `ollama serve`，讓那個視窗保持開著。回到做練習的視窗貼上這兩行。
+
 ```powershell
 ollama pull qwen2.5:3b
-ollama serve
 python -m pip install "openai>=3.3,<4"
 ```
 
@@ -171,7 +172,7 @@ Path A 的 **API 費用是 `$0`**；仍會使用你的硬體、記憶體與電�
 
 如果你偏好用檔案實作，可直接開啟[練習 1 完整資料夾](../examples/stage-3/01-function-calling/README.md)。
 
-**第一步**：複製並執行 `ollama pull qwen2.5:3b`。接著展開 Path A，把完整程式直接複製成 `hello_tool.py`。
+**第一步**：打開 Ollama，在做練習的視窗執行 `ollama pull qwen2.5:3b`。接著展開 Path A，把程式複製成 `hello_tool.py`。
 
 <details markdown="1">
 <summary>Path A：Ollama 完整可複製範例（API 費 <code>$0</code>）</summary>

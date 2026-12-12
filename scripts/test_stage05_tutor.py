@@ -119,7 +119,8 @@ def test_readme_has_copy_ready_install_and_honest_eval(readme: Path) -> None:
     text = readme.read_text(encoding="utf-8")
     assert text.index("```powershell") < text.index("```bash")
     assert "Copy-Item" in text and "-Recurse" in text
-    assert "python evals/check_evals.py" in text
+    checker = (TUTOR / "evals/check_evals.py").relative_to(ROOT).as_posix()
+    assert f"python {checker}" in [block.strip() for block in powershell_blocks(readme)]
     assert "/tool-calling-tutor" in text
     assert "promptfoo eval -c evals/evals.json" not in text
     assert not re.search(r"<details[^>]*\bopen\b", text)
