@@ -144,7 +144,7 @@ Eval 会检查 **Outcome**、**Trajectory**，再由 **Grader** 依规则判断�
 
 ![Agent Harness 是工作环境，Agent Loop 是反复做与看的节奏，Workflow Graph 是带分支的路线，Eval 用 Grader 检查 Outcome 与 Trajectory](../resources/diagrams/agent-production-relationship.zh-Hans.png)
 
-学习顺序是 [Stage 3 的 Agent Loop](03-tool-use-and-hello-agent.zh-Hans.md) → [Stage 4 的 Workflow Graph／Agent Framework](04-agent-frameworks.zh-Hans.md) → 本章的安全上线集成。**Loop Engineering** 是 IBM 使用的新兴说法；**Graph Engineering** 的用法更松散。读者要先学清楚责任，再把这些名称当成社群搜索词。来源：[IBM — Loop Engineering](https://www.ibm.com/think/topics/loop-engineering)、[Anthropic — Agent harness 与 eval](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)、[Microsoft Agent Framework — graph-based workflows](https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/builder-and-execution)。
+学习顺序是 [Stage 3 的 Agent Loop](03-tool-use-and-hello-agent.zh-Hans.md) → [Stage 4 的 Workflow Graph／Agent Framework](04-agent-frameworks.zh-Hans.md) → 本章的安全上线集成。**Loop Engineering** 是 IBM 使用的新兴说法。**Graph Engineering** 的用法还不统一。
 
 <a id="-harness-engineering--production-agent-runtime-的工程设计--本-stage-核心概念"></a>
 ## 🏗 Agent Harness：先把安全工作间准备好
@@ -229,6 +229,12 @@ Agent Loop 负责“要不要再做一次”。Workflow Graph 负责“接下来
 - [Google Managed Agents](https://aistudio.google.com/docs/antigravity-agent#model-selection) 的 Antigravity 是 Public Preview。`antigravity-preview-09-2026` 默认用 Gemini 4 Hydrogen。提供托管 Linux sandbox 与跨 interaction 保留的文件。也有程序运行、自定义 function 与 remote MCP。
 - 网络默认不限对外连接；先设 allowlist 与最小工具权限。搜索与 URL 获取不代表 GUI 浏览器控制；目前 `computer_use` 不支持。Sandbox 也不能取代本章的 Eval、批准与恢复。
 - Google 文档说明：以 managed credential ID 引用秘密。Egress proxy 注入秘密，不暴露在 sandbox。Agent 能使用所提供 credential 的完整权限范围；只授予任务需要的最小范围。
+
+**工程名称的用法**
+
+- [IBM — Loop Engineering](https://www.ibm.com/think/topics/loop-engineering)
+- [Anthropic — Agent harness 与 eval](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
+- [Microsoft Agent Framework — graph-based workflows](https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/builder-and-execution)
 
 </details>
 
@@ -335,13 +341,14 @@ Observability 像在透明积木盒外面看每一格。它不是把所有内容
 
 ## 🛠 动手练习
 
-先走四个核心练习。不要先把文件改名或重抄一份；直接跑测试，再只改一个小地方。
+在这份教材的 Git 项目里打开终端，依次粘贴下面四段命令。每段都会先回到项目最外层，再进入本题文件夹。测试用的是模拟数据，不用 API 密钥。
 
 ### 核心练习 1：Eval
 
 **成果：** 用固定案例和规则检查 Agent，看到哪一题退步。
 
 ```bash
+cd "$(git rev-parse --show-toplevel)"
 cd examples/stage-7/02-eval
 python test.py
 ```
@@ -351,15 +358,18 @@ python test.py
 **成果：** 看到一次运行的步骤、延迟、token 和错误。
 
 ```bash
+cd "$(git rev-parse --show-toplevel)"
 cd examples/stage-7/03-observability
+python -m pip install -r requirements.txt
 python test.py
 ```
 
 ### 核心练习 3：Approval、Checkpoint 与 Recovery
 
-**成果：** 预期：拒绝 0、批准 1、续跑仍 1。[安全入门](../resources/agent-security.zh-Hans.md)
+**成果：** 这道题模拟发布草稿。你拒绝，就没有发布记录。你批准，才会留下 1 条。中途停下再继续，仍然只有 1 条。看到 `8/8 passed`，表示八项检查都通过。 [安全入门](../resources/agent-security.zh-Hans.md)
 
 ```bash
+cd "$(git rev-parse --show-toplevel)"
 cd examples/stage-7/06-safe-execution
 python test.py
 ```
@@ -369,7 +379,9 @@ python test.py
 **成果：** 把 Agent 包成有 `/health` 和 `/chat` 的 API，再用测试确认错误状态。
 
 ```bash
+cd "$(git rev-parse --show-toplevel)"
 cd examples/stage-7/05-deploy
+python -m pip install -r requirements.txt
 python test.py
 ```
 
