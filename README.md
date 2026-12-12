@@ -225,6 +225,7 @@ Track A 完成 A3 後，可開始 [Capstone 專案](CAPSTONE.md)。Track B 則�
 - [**Datawhale Hello-Agents**](https://github.com/datawhalechina/hello-agents) — 適合需要完整章節與深度實作的讀者。
 - [**Datawhale 社群**](https://github.com/datawhalechina) — 中文機器學習共學社群，提供許多可靠的學習入口。
 - [**liyupi/ai-guide**](https://github.com/liyupi/ai-guide) — 偏向廣度資源庫；本 repo 則負責安排學習順序。
+- [SpecStream](https://specstream.ai): Live web data engine with cited web search, page extraction, structured datasets, and MCP support for teams and AI agents.
 
 <details markdown="1">
 <summary>📖 展開：貢獻者與引用格式</summary>
