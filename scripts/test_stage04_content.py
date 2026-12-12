@@ -185,3 +185,19 @@ def test_visible_resource_copy_does_not_claim_visible_lists_are_collapsed(
         "其他 17 笔依用途收合",
     )
     assert not any(claim in text for claim in stale_claims)
+
+@pytest.mark.parametrize("page", STAGE4.values())
+def test_first_comparison_runs_both_offline_checks_before_the_local_examples(page: Path) -> None:
+    text = page.read_text(encoding="utf-8")
+    setup = text.index("Set-Location examples/stage-4/01-same-agent-two-frameworks")
+    block = text[setup:text.index("```", setup)].splitlines()
+    python = r".\.venv\Scripts\python.exe"
+    assert block[-2:] == [f"{python} test.py", f"{python} test_crewai.py"]
+    suffix = page.name.removeprefix("04-agent-frameworks")
+    guide = f"../examples/stage-4/01-same-agent-two-frameworks/README{suffix}#local-comparison"
+    assert guide in text[text.index("```", setup):].split("### ", 1)[0]
+    readme = (page.parent / guide.split("#")[0]).read_text(encoding="utf-8")
+    local = readme.split('id="local-comparison"', 1)[1].split("### Path B", 1)[0]
+    commands = [f"{python} test.py", f"{python} test_crewai.py", "ollama pull", f"{python} starter.py", f"{python} starter_crewai.py"]
+    positions = [local.index(command) for command in commands]
+    assert positions == sorted(positions)

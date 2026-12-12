@@ -97,7 +97,7 @@ def test_stage6_copyable_commands_only_run_the_local_path() -> None:
         commands = re.findall(r"```powershell\n(.*?)```", text, flags=re.DOTALL)
         assert len(commands) == len(folders)
         for folder, command in zip(folders, commands):
-            assert f"cd examples/stage-6/{folder}" in command
+            assert command.startswith(f"Set-Location (git rev-parse --show-toplevel)\ncd examples/stage-6/{folder}\n")
             assert "python starter.py" in command
             assert "starter_anthropic.py" not in command
             install = "python -m pip install -r requirements.txt"
