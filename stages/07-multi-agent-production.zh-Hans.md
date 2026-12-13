@@ -144,7 +144,7 @@ Eval 会检查 **Outcome**、**Trajectory**，再由 **Grader** 依规则判断�
 
 ![Agent Harness 是工作环境，Agent Loop 是反复做与看的节奏，Workflow Graph 是带分支的路线，Eval 用 Grader 检查 Outcome 与 Trajectory](../resources/diagrams/agent-production-relationship.zh-Hans.png)
 
-学习顺序是 [Stage 3 的 Agent Loop](03-tool-use-and-hello-agent.zh-Hans.md) → [Stage 4 的 Workflow Graph／Agent Framework](04-agent-frameworks.zh-Hans.md) → 本章的安全上线集成。**Loop Engineering** 是 IBM 使用的新兴说法；**Graph Engineering** 的用法更松散。读者要先学清楚责任，再把这些名称当成社群搜索词。来源：[IBM — Loop Engineering](https://www.ibm.com/think/topics/loop-engineering)、[Anthropic — Agent harness 与 eval](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)、[Microsoft Agent Framework — graph-based workflows](https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/builder-and-execution)。
+学习顺序是 [Stage 3 的 Agent Loop](03-tool-use-and-hello-agent.zh-Hans.md) → [Stage 4 的 Workflow Graph／Agent Framework](04-agent-frameworks.zh-Hans.md) → 本章的安全上线集成。**Loop Engineering** 是 IBM 使用的新兴说法。**Graph Engineering** 的用法还不统一。
 
 <a id="-harness-engineering--production-agent-runtime-的工程设计--本-stage-核心概念"></a>
 ## 🏗 Agent Harness：先把安全工作间准备好
@@ -230,6 +230,12 @@ Agent Loop 负责“要不要再做一次”。Workflow Graph 负责“接下来
 - 网络默认不限对外连接；先设 allowlist 与最小工具权限。搜索与 URL 获取不代表 GUI 浏览器控制；目前 `computer_use` 不支持。Sandbox 也不能取代本章的 Eval、批准与恢复。
 - Google 文档说明：以 managed credential ID 引用秘密。Egress proxy 注入秘密，不暴露在 sandbox。Agent 能使用所提供 credential 的完整权限范围；只授予任务需要的最小范围。
 
+**工程名称的用法**
+
+- [IBM — Loop Engineering](https://www.ibm.com/think/topics/loop-engineering)
+- [Anthropic — Agent harness 与 eval](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
+- [Microsoft Agent Framework — graph-based workflows](https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/builder-and-execution)
+
 </details>
 
 <a id="-九个-eval-基础积木先学会怎么出考卷"></a>
@@ -298,7 +304,7 @@ Observability 像在透明积木盒外面看每一格。它不是把所有内容
 
 <strong>Deploy（部署）</strong>是把通过检查的系统交给别人使用。它像开店前正式开门；开门不是成功证明，前面的测试、纪录、煞车和恢复方式才是。
 
-每次修改都走这四步。先用**评测（Eval）**检查结果，再用**观测（Observability）**找出问题发生在哪。接着验证**人工批准与恢复（Approval／Recovery）**，最后才**部署（Deploy）**。
+每次修改，按下表验收。
 
 <div class="reader-reference-table" align="center" markdown="1">
 
@@ -317,8 +323,6 @@ Observability 像在透明积木盒外面看每一格。它不是把所有内容
 
 ## 🧭 OpenRouter、Pi、OpenCode、Orca、QM 到底有什么差别？
 
-它们不是五个同类产品。把它们放到正确层，就不会混在一起：
-
 <div align="center" markdown="1">
 
 | 名称 | 它是什么 | 一句话记法 |
@@ -331,17 +335,18 @@ Observability 像在透明积木盒外面看每一格。它不是把所有内容
 
 </div>
 
-> **模型入口 → Agent runtime → 多 Agent 协作平台**。这三层可以互相搭配，但不能互相代替。
+> **模型入口 → Agent runtime → 多 Agent 协作平台**各有用途，也能互相搭配。
 
 ## 🛠 动手练习
 
-先走四个核心练习。不要先把文件改名或重抄一份；直接跑测试，再只改一个小地方。
+Windows 请用 Git Bash。在教材的 Git 项目里依次粘贴四段命令。测试用模拟数据，不用 API 密钥。第 2、4 题各建一个 Python 虚拟环境（`.venv`）。
 
 ### 核心练习 1：Eval
 
 **成果：** 用固定案例和规则检查 Agent，看到哪一题退步。
 
 ```bash
+cd "$(git rev-parse --show-toplevel)"
 cd examples/stage-7/02-eval
 python test.py
 ```
@@ -351,15 +356,20 @@ python test.py
 **成果：** 看到一次运行的步骤、延迟、token 和错误。
 
 ```bash
+cd "$(git rev-parse --show-toplevel)"
 cd examples/stage-7/03-observability
-python test.py
+python -m venv .venv
+py=.venv/bin/python
+[ -f .venv/Scripts/python.exe ] && py=.venv/Scripts/python.exe
+"$py" -m pip install -r requirements.txt && "$py" test.py
 ```
 
 ### 核心练习 3：Approval、Checkpoint 与 Recovery
 
-**成果：** 预期：拒绝 0、批准 1、续跑仍 1。[安全入门](../resources/agent-security.zh-Hans.md)
+**成果：** 这道题模拟发布草稿。你拒绝，就没有发布记录。你批准，才会留下 1 条。中途停下再继续，仍然只有 1 条。看到 `8/8 passed`，表示八项检查都通过。 [安全入门](../resources/agent-security.zh-Hans.md)
 
 ```bash
+cd "$(git rev-parse --show-toplevel)"
 cd examples/stage-7/06-safe-execution
 python test.py
 ```
@@ -369,14 +379,18 @@ python test.py
 **成果：** 把 Agent 包成有 `/health` 和 `/chat` 的 API，再用测试确认错误状态。
 
 ```bash
+cd "$(git rev-parse --show-toplevel)"
 cd examples/stage-7/05-deploy
-python test.py
+python -m venv .venv
+py=.venv/bin/python
+[ -f .venv/Scripts/python.exe ] && py=.venv/Scripts/python.exe
+"$py" -m pip install -r requirements.txt && "$py" test.py
 ```
 
 <details markdown="1">
 <summary>🛠 展开：练习顺序、付费路径与观察重点</summary>
 
-1. 每题先跑 `python test.py`；这条路径使用 mock，不需要 API 密钥。
+1. 先照上面四段命令做。测试用的是模拟数据，不用 API 密钥。
 2. Eval、Observability 与 Deploy 测试通过后，才按 README 选择本地 Ollama 或 Anthropic 路径；Safe Execution 全程使用假动作，不需要模型。
 3. 只改一件事：评分规则、trace 字段、批准结果、checkpoint 损坏情境或 API 错误处理。
 4. 再跑测试，写下“改了什么、哪个结果变了、是否超过预算”。

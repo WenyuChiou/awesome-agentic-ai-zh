@@ -143,7 +143,7 @@ Eval checks the **Outcome** and **Trajectory**, then uses a **Grader** to decide
 
 ![Agent Harness is the work environment, Agent Loop is the repeat-and-check rhythm, Workflow Graph is the branching route, and Eval uses a Grader to check Outcome and Trajectory](../resources/diagrams/agent-production-relationship.en.png)
 
-The learning order is [Stage 3 Agent Loop](03-tool-use-and-hello-agent.en.md) → [Stage 4 Workflow Graph / Agent Framework](04-agent-frameworks.en.md) → safe production integration in this chapter. **Loop Engineering** is an emerging label used by IBM. **Graph Engineering** is even less settled. Learn the responsibilities first, then treat these labels as search terms used by the community. Sources: [IBM — Loop Engineering](https://www.ibm.com/think/topics/loop-engineering), [Anthropic — Agent harness and eval](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents), and [Microsoft Agent Framework — graph-based workflows](https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/builder-and-execution).
+The learning order is [Stage 3 Agent Loop](03-tool-use-and-hello-agent.en.md) → [Stage 4 Workflow Graph / Agent Framework](04-agent-frameworks.en.md) → safe production integration in this chapter. **Loop Engineering** is an emerging label used by IBM. Usage of **Graph Engineering** still varies.
 
 ## 🏗 Agent Harness: Prepare the Safe Workspace
 
@@ -227,6 +227,12 @@ Outside writing sometimes calls this engineering work **Graph Engineering**. The
 - Outbound network access is unrestricted by default; set an allowlist and minimal tool permissions. Search and URL fetching do not imply GUI browser control; `computer_use` is unsupported. A sandbox still needs this chapter's Evals, approval, and recovery.
 - Google's docs describe referencing secrets by managed credential ID: the egress proxy injects them without exposing them in the sandbox. An Agent can use the full scope of a supplied credential; grant only the minimum scope needed.
 
+**Engineering terminology**
+
+- [IBM — Loop Engineering](https://www.ibm.com/think/topics/loop-engineering)
+- [Anthropic — Agent harness and eval](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
+- [Microsoft Agent Framework — graph-based workflows](https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/builder-and-execution)
+
 </details>
 
 ## 🧪 Eval: State What Good Means, Then Decide How to Grade
@@ -294,7 +300,7 @@ Save a Checkpoint before approval. After a restart, Resume uses the same task ID
 
 **Deploy** means giving a checked system to other people. It is like opening a shop. Opening the door is not proof of success; the tests, records, brakes, and recovery plan come first.
 
-Run these four checks for each change. Start with **Eval** to check the result, then use **Observability** to see where problems happen. Verify **Approval and Recovery** before you **Deploy**.
+Use the four checks below for each change.
 
 <div class="reader-reference-table" align="center" markdown="1">
 
@@ -313,8 +319,6 @@ Build cases from real failures first: for each error, keep a de-identified input
 
 ## 🧭 What Is the Difference Between OpenRouter, Pi, OpenCode, Orca, and QM?
 
-They are not five versions of the same product. Put each one at the right layer:
-
 <div align="center" markdown="1">
 
 | Name | What it is | One-line memory aid |
@@ -327,17 +331,18 @@ They are not five versions of the same product. Put each one at the right layer:
 
 </div>
 
-> **Model gateway → Agent runtime → Multi-Agent collaboration platform.** The three layers can work together, but they do not replace one another.
+> **Model gateway → Agent runtime → Multi-Agent collaboration platform** do different jobs and can work together.
 
 ## 🛠 Hands-on Exercises
 
-Start with the four core exercises. Do not rename files or copy everything into a blank file first. Run the test directly, then change one small thing.
+On Windows, use Git Bash. Run the four blocks in order from inside this Git repository. The tests use simulated data and need no API key. Exercises 2 and 4 each create a Python virtual environment (`.venv`).
 
 ### Core Exercise 1: Eval
 
 **Result:** fixed cases and rules reveal which behavior regressed.
 
 ```bash
+cd "$(git rev-parse --show-toplevel)"
 cd examples/stage-7/02-eval
 python test.py
 ```
@@ -347,15 +352,20 @@ python test.py
 **Result:** see the steps, latency, tokens, and errors in one run.
 
 ```bash
+cd "$(git rev-parse --show-toplevel)"
 cd examples/stage-7/03-observability
-python test.py
+python -m venv .venv
+py=.venv/bin/python
+[ -f .venv/Scripts/python.exe ] && py=.venv/Scripts/python.exe
+"$py" -m pip install -r requirements.txt && "$py" test.py
 ```
 
 ### Core Exercise 3: Approval, Checkpoint, and Recovery
 
-**Result:** Expected simulated entries: reject 0, approve 1, resume still 1. [Safety guide](../resources/agent-security.en.md)
+**Result:** This exercise simulates publishing a draft. Reject it and the log stays empty. Approve it and the log gets one entry. Stop and resume the run, and there is still just one entry. Look for `8/8 passed` to confirm all eight checks passed. [Safety guide](../resources/agent-security.en.md)
 
 ```bash
+cd "$(git rev-parse --show-toplevel)"
 cd examples/stage-7/06-safe-execution
 python test.py
 ```
@@ -365,14 +375,18 @@ python test.py
 **Result:** wrap an Agent in an API with `/health` and `/chat`, then test its error states.
 
 ```bash
+cd "$(git rev-parse --show-toplevel)"
 cd examples/stage-7/05-deploy
-python test.py
+python -m venv .venv
+py=.venv/bin/python
+[ -f .venv/Scripts/python.exe ] && py=.venv/Scripts/python.exe
+"$py" -m pip install -r requirements.txt && "$py" test.py
 ```
 
 <details markdown="1">
 <summary>🛠 Expand: exercise order, paid paths, and what to observe</summary>
 
-1. Run `python test.py` first in every folder. It uses mocks and needs no API key.
+1. Start with the four command blocks above. These tests use simulated data and need no API key.
 2. Only after Eval, Observability, and Deploy tests pass, choose the local Ollama or Anthropic path in that folder’s README; Safe Execution uses fake actions throughout and needs no model.
 3. Change only one thing: a grading rule, trace field, approval result, corrupted-checkpoint case, or API error response.
 4. Run the test again. Record what changed, which result moved, and whether it stayed within budget.
