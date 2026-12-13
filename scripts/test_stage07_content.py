@@ -295,11 +295,11 @@ def _external_urls(text: str) -> list[str]:
 
 
 @pytest.mark.parametrize("locale,page", PAGES.items())
-def test_reader_path_has_nine_closed_disclosures(locale: str, page: Path) -> None:
+def test_reader_path_has_seven_closed_disclosures(locale: str, page: Path) -> None:
     text = page.read_text(encoding="utf-8")
     assert text.startswith(PAGE_TITLES[locale])
     assert OLD_PAGE_TITLES[locale] not in text
-    assert len(re.findall(r'<details markdown="1">', text)) == 9
+    assert len(re.findall(r'<details markdown="1">', text)) == 7
     assert not re.search(r"<details[^>]*\bopen\b", text)
     visible = _without_closed_details(text)
     assert "Stage 7" in visible
@@ -461,19 +461,15 @@ def test_six_real_exercises_exist_and_the_four_step_core_path_is_visible(
     for folder in CORE_EXERCISE_DIRS:
         command = f"cd examples/stage-7/{folder}"
         block_prefix = f'cd "$(git rev-parse --show-toplevel)"\n{command}\n'
-        commands = text.split(block_prefix, 1)[1].split("```", 1)[0]
+        commands = visible.split(block_prefix, 1)[1].split("```", 1)[0]
         if folder in ("03-observability", "05-deploy"):
             assert commands.startswith("python -m venv .venv\n")
-            assert "exercise_python=.venv/Scripts/python.exe" in commands
-            assert "exercise_python=.venv/bin/python" in commands
-            assert '"$exercise_python" -m pip install -r requirements.txt && "$exercise_python" test.py' in commands
-            before = text.split(block_prefix, 1)[0]
-            assert before.rfind("<details") > before.rfind("</details>")
-            assert command not in visible
+            assert "py=.venv/Scripts/python.exe" in commands
+            assert "py=.venv/bin/python" in commands
+            assert '"$py" -m pip install -r requirements.txt && "$py" test.py' in commands
         else:
             assert commands.strip() == "python test.py"
-            assert command in visible
-        positions.append(text.index(command))
+        positions.append(visible.index(command))
     assert positions == sorted(positions)
     assert "../examples/stage-7/01-multi-agent-debate/README" in visible
     assert "../examples/stage-7/04-sdk-advanced/README" in visible

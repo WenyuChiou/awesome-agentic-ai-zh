@@ -304,7 +304,7 @@ Observability 像在透明积木盒外面看每一格。它不是把所有内容
 
 <strong>Deploy（部署）</strong>是把通过检查的系统交给别人使用。它像开店前正式开门；开门不是成功证明，前面的测试、纪录、煞车和恢复方式才是。
 
-每次修改都走这四步。先用**评测（Eval）**检查结果，再用**观测（Observability）**找出问题发生在哪。接着验证**人工批准与恢复（Approval／Recovery）**，最后才**部署（Deploy）**。
+每次修改，按下表验收。
 
 <div class="reader-reference-table" align="center" markdown="1">
 
@@ -323,8 +323,6 @@ Observability 像在透明积木盒外面看每一格。它不是把所有内容
 
 ## 🧭 OpenRouter、Pi、OpenCode、Orca、QM 到底有什么差别？
 
-它们不是五个同类产品。把它们放到正确层，就不会混在一起：
-
 <div align="center" markdown="1">
 
 | 名称 | 它是什么 | 一句话记法 |
@@ -337,11 +335,11 @@ Observability 像在透明积木盒外面看每一格。它不是把所有内容
 
 </div>
 
-> **模型入口 → Agent runtime → 多 Agent 协作平台**。这三层可以互相搭配，但不能互相代替。
+> **模型入口 → Agent runtime → 多 Agent 协作平台**各有用途，也能互相搭配。
 
 ## 🛠 动手练习
 
-在这份教材的 Git 项目里打开终端。Windows 请用 Git Bash。依次粘贴下面四段命令。每段都会先回到项目最外层，再进入本题文件夹。测试用的是模拟数据，不用 API 密钥。第 2、4 题会在各自的文件夹创建 Python 虚拟环境（`.venv`），软件包就安装在那里。
+Windows 请用 Git Bash。在教材的 Git 项目里依次粘贴四段命令。测试用模拟数据，不用 API 密钥。第 2、4 题各建一个 Python 虚拟环境（`.venv`）。
 
 ### 核心练习 1：Eval
 
@@ -357,22 +355,14 @@ python test.py
 
 **成果：** 看到一次运行的步骤、延迟、token 和错误。
 
-<details markdown="1">
-<summary>安装依赖并运行测试</summary>
-
 ```bash
 cd "$(git rev-parse --show-toplevel)"
 cd examples/stage-7/03-observability
 python -m venv .venv
-if [ -f .venv/Scripts/python.exe ]; then
-  exercise_python=.venv/Scripts/python.exe
-else
-  exercise_python=.venv/bin/python
-fi
-"$exercise_python" -m pip install -r requirements.txt && "$exercise_python" test.py
+py=.venv/bin/python
+[ -f .venv/Scripts/python.exe ] && py=.venv/Scripts/python.exe
+"$py" -m pip install -r requirements.txt && "$py" test.py
 ```
-
-</details>
 
 ### 核心练习 3：Approval、Checkpoint 与 Recovery
 
@@ -388,22 +378,14 @@ python test.py
 
 **成果：** 把 Agent 包成有 `/health` 和 `/chat` 的 API，再用测试确认错误状态。
 
-<details markdown="1">
-<summary>安装依赖并运行测试</summary>
-
 ```bash
 cd "$(git rev-parse --show-toplevel)"
 cd examples/stage-7/05-deploy
 python -m venv .venv
-if [ -f .venv/Scripts/python.exe ]; then
-  exercise_python=.venv/Scripts/python.exe
-else
-  exercise_python=.venv/bin/python
-fi
-"$exercise_python" -m pip install -r requirements.txt && "$exercise_python" test.py
+py=.venv/bin/python
+[ -f .venv/Scripts/python.exe ] && py=.venv/Scripts/python.exe
+"$py" -m pip install -r requirements.txt && "$py" test.py
 ```
-
-</details>
 
 <details markdown="1">
 <summary>🛠 展开：练习顺序、付费路径与观察重点</summary>

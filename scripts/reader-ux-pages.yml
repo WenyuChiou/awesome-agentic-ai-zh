@@ -1604,7 +1604,7 @@ pages:
       en: 25703
       zh-Hans: 14365
     max_open_details: 0
-    required_details_count: 9
+    required_details_count: 7
     visible_section_order:
       - learning-goals
       - core-terms

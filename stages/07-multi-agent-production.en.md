@@ -300,7 +300,7 @@ Save a Checkpoint before approval. After a restart, Resume uses the same task ID
 
 **Deploy** means giving a checked system to other people. It is like opening a shop. Opening the door is not proof of success; the tests, records, brakes, and recovery plan come first.
 
-Run these four checks for each change. Start with **Eval** to check the result, then use **Observability** to see where problems happen. Verify **Approval and Recovery** before you **Deploy**.
+Use the four checks below for each change.
 
 <div class="reader-reference-table" align="center" markdown="1">
 
@@ -319,8 +319,6 @@ Build cases from real failures first: for each error, keep a de-identified input
 
 ## 🧭 What Is the Difference Between OpenRouter, Pi, OpenCode, Orca, and QM?
 
-They are not five versions of the same product. Put each one at the right layer:
-
 <div align="center" markdown="1">
 
 | Name | What it is | One-line memory aid |
@@ -333,11 +331,11 @@ They are not five versions of the same product. Put each one at the right layer:
 
 </div>
 
-> **Model gateway → Agent runtime → Multi-Agent collaboration platform.** The three layers can work together, but they do not replace one another.
+> **Model gateway → Agent runtime → Multi-Agent collaboration platform** do different jobs and can work together.
 
 ## 🛠 Hands-on Exercises
 
-Open a terminal anywhere inside this Git repository. On Windows, use Git Bash. Run the four blocks in order. Each block takes you back to the top of the project before entering the exercise folder. The tests use simulated data and need no API key. Exercises 2 and 4 each create a Python virtual environment (`.venv`) in their own folder and install packages there.
+On Windows, use Git Bash. Run the four blocks in order from inside this Git repository. The tests use simulated data and need no API key. Exercises 2 and 4 each create a Python virtual environment (`.venv`).
 
 ### Core Exercise 1: Eval
 
@@ -353,22 +351,14 @@ python test.py
 
 **Result:** see the steps, latency, tokens, and errors in one run.
 
-<details markdown="1">
-<summary>Install dependencies and run the test</summary>
-
 ```bash
 cd "$(git rev-parse --show-toplevel)"
 cd examples/stage-7/03-observability
 python -m venv .venv
-if [ -f .venv/Scripts/python.exe ]; then
-  exercise_python=.venv/Scripts/python.exe
-else
-  exercise_python=.venv/bin/python
-fi
-"$exercise_python" -m pip install -r requirements.txt && "$exercise_python" test.py
+py=.venv/bin/python
+[ -f .venv/Scripts/python.exe ] && py=.venv/Scripts/python.exe
+"$py" -m pip install -r requirements.txt && "$py" test.py
 ```
-
-</details>
 
 ### Core Exercise 3: Approval, Checkpoint, and Recovery
 
@@ -384,22 +374,14 @@ python test.py
 
 **Result:** wrap an Agent in an API with `/health` and `/chat`, then test its error states.
 
-<details markdown="1">
-<summary>Install dependencies and run the test</summary>
-
 ```bash
 cd "$(git rev-parse --show-toplevel)"
 cd examples/stage-7/05-deploy
 python -m venv .venv
-if [ -f .venv/Scripts/python.exe ]; then
-  exercise_python=.venv/Scripts/python.exe
-else
-  exercise_python=.venv/bin/python
-fi
-"$exercise_python" -m pip install -r requirements.txt && "$exercise_python" test.py
+py=.venv/bin/python
+[ -f .venv/Scripts/python.exe ] && py=.venv/Scripts/python.exe
+"$py" -m pip install -r requirements.txt && "$py" test.py
 ```
-
-</details>
 
 <details markdown="1">
 <summary>🛠 Expand: exercise order, paid paths, and what to observe</summary>
