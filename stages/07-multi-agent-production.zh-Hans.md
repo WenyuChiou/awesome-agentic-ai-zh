@@ -341,7 +341,7 @@ Observability 像在透明积木盒外面看每一格。它不是把所有内容
 
 ## 🛠 动手练习
 
-在这份教材的 Git 项目里打开终端。Windows 请用 Git Bash。依次粘贴下面四段命令。每段都会先回到项目最外层，再进入本题文件夹。测试用的是模拟数据，不用 API 密钥。
+在这份教材的 Git 项目里打开终端。Windows 请用 Git Bash。依次粘贴下面四段命令。每段都会先回到项目最外层，再进入本题文件夹。测试用的是模拟数据，不用 API 密钥。第 2、4 题会在各自的文件夹创建 Python 虚拟环境（`.venv`），软件包就安装在那里。
 
 ### 核心练习 1：Eval
 
@@ -357,12 +357,22 @@ python test.py
 
 **成果：** 看到一次运行的步骤、延迟、token 和错误。
 
+<details markdown="1">
+<summary>安装依赖并运行测试</summary>
+
 ```bash
 cd "$(git rev-parse --show-toplevel)"
 cd examples/stage-7/03-observability
-python -m pip install -r requirements.txt
-python test.py
+python -m venv .venv
+if [ -f .venv/Scripts/python.exe ]; then
+  exercise_python=.venv/Scripts/python.exe
+else
+  exercise_python=.venv/bin/python
+fi
+"$exercise_python" -m pip install -r requirements.txt && "$exercise_python" test.py
 ```
+
+</details>
 
 ### 核心练习 3：Approval、Checkpoint 与 Recovery
 
@@ -378,17 +388,27 @@ python test.py
 
 **成果：** 把 Agent 包成有 `/health` 和 `/chat` 的 API，再用测试确认错误状态。
 
+<details markdown="1">
+<summary>安装依赖并运行测试</summary>
+
 ```bash
 cd "$(git rev-parse --show-toplevel)"
 cd examples/stage-7/05-deploy
-python -m pip install -r requirements.txt
-python test.py
+python -m venv .venv
+if [ -f .venv/Scripts/python.exe ]; then
+  exercise_python=.venv/Scripts/python.exe
+else
+  exercise_python=.venv/bin/python
+fi
+"$exercise_python" -m pip install -r requirements.txt && "$exercise_python" test.py
 ```
+
+</details>
 
 <details markdown="1">
 <summary>🛠 展开：练习顺序、付费路径与观察重点</summary>
 
-1. 每题先跑 `python test.py`；这条路径使用 mock，不需要 API 密钥。
+1. 先照上面四段命令做。测试用的是模拟数据，不用 API 密钥。
 2. Eval、Observability 与 Deploy 测试通过后，才按 README 选择本地 Ollama 或 Anthropic 路径；Safe Execution 全程使用假动作，不需要模型。
 3. 只改一件事：评分规则、trace 字段、批准结果、checkpoint 损坏情境或 API 错误处理。
 4. 再跑测试，写下“改了什么、哪个结果变了、是否超过预算”。

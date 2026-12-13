@@ -337,7 +337,7 @@ They are not five versions of the same product. Put each one at the right layer:
 
 ## 🛠 Hands-on Exercises
 
-Open a terminal anywhere inside this Git repository. On Windows, use Git Bash. Run the four blocks in order. Each block takes you back to the top of the project before entering the exercise folder. The tests use simulated data and need no API key.
+Open a terminal anywhere inside this Git repository. On Windows, use Git Bash. Run the four blocks in order. Each block takes you back to the top of the project before entering the exercise folder. The tests use simulated data and need no API key. Exercises 2 and 4 each create a Python virtual environment (`.venv`) in their own folder and install packages there.
 
 ### Core Exercise 1: Eval
 
@@ -353,12 +353,22 @@ python test.py
 
 **Result:** see the steps, latency, tokens, and errors in one run.
 
+<details markdown="1">
+<summary>Install dependencies and run the test</summary>
+
 ```bash
 cd "$(git rev-parse --show-toplevel)"
 cd examples/stage-7/03-observability
-python -m pip install -r requirements.txt
-python test.py
+python -m venv .venv
+if [ -f .venv/Scripts/python.exe ]; then
+  exercise_python=.venv/Scripts/python.exe
+else
+  exercise_python=.venv/bin/python
+fi
+"$exercise_python" -m pip install -r requirements.txt && "$exercise_python" test.py
 ```
+
+</details>
 
 ### Core Exercise 3: Approval, Checkpoint, and Recovery
 
@@ -374,17 +384,27 @@ python test.py
 
 **Result:** wrap an Agent in an API with `/health` and `/chat`, then test its error states.
 
+<details markdown="1">
+<summary>Install dependencies and run the test</summary>
+
 ```bash
 cd "$(git rev-parse --show-toplevel)"
 cd examples/stage-7/05-deploy
-python -m pip install -r requirements.txt
-python test.py
+python -m venv .venv
+if [ -f .venv/Scripts/python.exe ]; then
+  exercise_python=.venv/Scripts/python.exe
+else
+  exercise_python=.venv/bin/python
+fi
+"$exercise_python" -m pip install -r requirements.txt && "$exercise_python" test.py
 ```
+
+</details>
 
 <details markdown="1">
 <summary>🛠 Expand: exercise order, paid paths, and what to observe</summary>
 
-1. Run `python test.py` first in every folder. It uses mocks and needs no API key.
+1. Start with the four command blocks above. These tests use simulated data and need no API key.
 2. Only after Eval, Observability, and Deploy tests pass, choose the local Ollama or Anthropic path in that folder’s README; Safe Execution uses fake actions throughout and needs no model.
 3. Change only one thing: a grading rule, trace field, approval result, corrupted-checkpoint case, or API error response.
 4. Run the test again. Record what changed, which result moved, and whether it stayed within budget.

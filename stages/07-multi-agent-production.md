@@ -341,7 +341,7 @@ Observability 像在透明積木盒外面看每一格。它不是把所有內容
 
 ## 🛠 動手練習
 
-在這份教材的 Git 專案裡開啟終端機。Windows 請用 Git Bash。依序貼上下面四段指令。每段都會先回到專案最外層，再進入本題資料夾。測試用的是模擬資料，不用 API 金鑰。
+在這份教材的 Git 專案裡開啟終端機。Windows 請用 Git Bash。依序貼上下面四段指令。每段都會先回到專案最外層，再進入本題資料夾。測試用的是模擬資料，不用 API 金鑰。第 2、4 題會在各自的資料夾建立 Python 虛擬環境（`.venv`），套件就裝在那裡。
 
 ### 核心練習 1：Eval
 
@@ -357,12 +357,22 @@ python test.py
 
 **成果：** 看到一次執行的步驟、延遲、token 與錯誤。
 
+<details markdown="1">
+<summary>安裝套件並執行測試</summary>
+
 ```bash
 cd "$(git rev-parse --show-toplevel)"
 cd examples/stage-7/03-observability
-python -m pip install -r requirements.txt
-python test.py
+python -m venv .venv
+if [ -f .venv/Scripts/python.exe ]; then
+  exercise_python=.venv/Scripts/python.exe
+else
+  exercise_python=.venv/bin/python
+fi
+"$exercise_python" -m pip install -r requirements.txt && "$exercise_python" test.py
 ```
+
+</details>
 
 ### 核心練習 3：Approval、Checkpoint 與 Recovery
 
@@ -378,17 +388,27 @@ python test.py
 
 **成果：** 把 Agent 包成有 `/health` 與 `/chat` 的 API，再用測試確認錯誤狀態。
 
+<details markdown="1">
+<summary>安裝套件並執行測試</summary>
+
 ```bash
 cd "$(git rev-parse --show-toplevel)"
 cd examples/stage-7/05-deploy
-python -m pip install -r requirements.txt
-python test.py
+python -m venv .venv
+if [ -f .venv/Scripts/python.exe ]; then
+  exercise_python=.venv/Scripts/python.exe
+else
+  exercise_python=.venv/bin/python
+fi
+"$exercise_python" -m pip install -r requirements.txt && "$exercise_python" test.py
 ```
+
+</details>
 
 <details markdown="1">
 <summary>🛠 展開：練習順序、付費路徑與觀察重點</summary>
 
-1. 每題先跑 `python test.py`；這條路使用 mock，不需 API 金鑰。
+1. 先照上面四段指令做。測試用的是模擬資料，不用 API 金鑰。
 2. Eval、Observability 與 Deploy 測試通過後，才依 README 選本機 Ollama 或 Anthropic 路徑；Safe Execution 全程使用假動作，不需要模型。
 3. 只改一件事：評分規則、trace 欄位、核准結果、checkpoint 損壞情境或 API 錯誤處理。
 4. 再跑測試，寫下「改了什麼、哪個結果變了、是否超過預算」。
