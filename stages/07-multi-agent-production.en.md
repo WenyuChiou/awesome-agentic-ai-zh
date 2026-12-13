@@ -522,4 +522,4 @@ Choose by purpose. These ratings are separate from GitHub stars. Try OpenAI Resp
 - [ ] I can show an execution receipt and explain when to stop, recover, or roll back.
 - [ ] I can distinguish OpenRouter, an Agent runtime, and a Multi-Agent platform in one sentence, and I know a single Agent is the default.
 
-Next, go to [Stage 7.5 — Advanced Agentic Concept Map](07.5-advanced-agentic-concepts.en.md), then [Stage 8 — Agent Interfaces](08-agent-interfaces.en.md). If one item is still unclear, return to its exercise, change one thing, and test again.
+Once you can do the self-checks, pick your next step. To have your agent operate a webpage, go to [Stage 8 — Agent Interfaces](08-agent-interfaces.en.md). If the same mistake keeps coming back and you want to try a fix, take the optional [Stage 7.5 — Advanced Agentic Choices](07.5-advanced-agentic-concepts.en.md).

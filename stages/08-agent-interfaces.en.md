@@ -2,7 +2,7 @@
 
 > [繁體中文](./08-agent-interfaces.md) | [简体中文](./08-agent-interfaces.zh-Hans.md) | **English**
 
-Earlier stages teach an agent what to think about and which tool to request. This stage teaches a different question: **which door should it use to do the work?** A larger door reaches more things and creates more risk. Start with the smallest door whose result you can check.
+Want an agent to open a webpage and tell you its title? All it needs for that task is control of a browser. Start there, then look at when it needs access to the whole computer.
 
 <a id="-what-are-agent-interfaces-positioning"></a>
 <a id="how-this-stage-differs-from-previous-ones-avoiding-conceptual-confusion"></a>
@@ -25,25 +25,14 @@ After this stage, you can:
 
 Track A gets here from [A3](../tracks/cli/A3-cli-production.en.md). Track B gets here from [Stage 7](07-multi-agent-production.en.md). [Stage 7.5](./07.5-advanced-agentic-concepts.en.md) is optional. To try the exercise, all you need is the [Stage 3](03-tool-use-and-hello-agent.en.md) loop: the model requests a tool, your code runs it, and the result goes back to the model. Track A can stop after Exercise 1. Track B can continue to Exercise 2.
 
-## 📚 Required reading
-
-Look at the four official entry points, then read the eight terms and the choice table. For your first pass, only learn what each entry point is for.
-
 <details markdown="1">
 <summary>Time and environment</summary>
 
 Allow 45–90 minutes for the visible path and Exercise 1. Set aside another half day if you will build an executor or sandbox.
 
-Environment: Exercise 1 needs only an isolated browser profile. Exercise 2 needs Python 3.10+, makes no network request, and needs no API key.
+Exercise 1 needs an agent that can operate a browser and a separate browser profile for practice. Exercise 2 runs offline with Python 3.10 or later.
 
 </details>
-
-Reading order:
-
-1. [**Anthropic Computer Use tool**](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool): learn that the model proposes actions and the application executes them.
-2. [**Anthropic Browser Use tool**](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool): see how page elements and pixel fallback work together.
-3. [OpenAI Computer Use guide](https://developers.openai.com/api/docs/guides/tools-computer-use): study the GA tool and its safety boundary.
-4. [**OpenAI Agents SDK Sandbox guide**](https://openai.github.io/openai-agents-python/sandbox/guide/): read this only for mutable workspaces; Sandbox Agents are still Beta.
 
 ## 🔑 Eight core terms
 
@@ -53,11 +42,11 @@ The door an agent uses to see, control, or execute work. Search, browser, deskto
 
 ### **Browser Use**
 
-Use it when all work stays on webpages. It can read text, buttons, and forms, and fall back to screenshots and coordinates when needed.
+Take the Search button on a webpage as an example. The browser can tell the agent the button’s name, so the agent can find it by name. If the page doesn’t expose the button name, the agent can use a screenshot to locate it.
 
 ### **Computer Use**
 
-Use it when work crosses desktop applications. The model reads a screenshot and proposes mouse or keyboard actions; software you control performs them.
+The same Search button is also visible on screen. The model looks at a screenshot and suggests where to click. A program you control performs the click. This also works when the task takes you from the browser to another desktop app.
 
 ### **Sandbox**
 
@@ -78,6 +67,15 @@ A brake at the doorway. It always stops for a person before payment, sign-in, se
 ### **Prompt Injection**
 
 Malicious instructions can be embedded in webpages, documents, retrieved passages, or tool outputs to influence an agent. Treat them as untrusted data, not higher-priority commands; reading content does not authorize acting on it. [OWASP's overview](https://genai.owasp.org/glossary/prompt-injection/) also names emails, database records, and API responses as indirect-injection sources.
+
+## 📚 Required reading
+
+You’ve seen two ways to find a button. Start with the examples in the first two guides. Use the third to see when the agent should stop and ask. Read the fourth when you want it to run code in a separate workspace.
+
+1. [**Anthropic Computer Use tool**](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool): learn that the model proposes actions and the application executes them.
+2. [**Anthropic Browser Use tool**](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool): see how page elements and pixel fallback work together.
+3. [OpenAI Computer Use guide](https://developers.openai.com/api/docs/guides/tools-computer-use): study the GA tool and its safety boundary.
+4. [**OpenAI Agents SDK Sandbox guide**](https://openai.github.io/openai-agents-python/sandbox/guide/): read this only for mutable workspaces; Sandbox Agents are still Beta.
 
 ## 🧭 Choose the smallest interface first
 
@@ -263,7 +261,7 @@ For chapter-length implementation, follow the canonical quickstarts below instea
 
 ### Exercise 1 (Track A): open only one safe demo page
 
-Copy the text below into the agent that controls your browser or computer. After it runs, check that it opened only the specified demo page.
+Open an agent that can operate a browser. Give it a separate practice profile with no accounts signed in, then paste this into the agent’s chat.
 
 ~~~text
 Open only this page: <https://example.com>
@@ -272,7 +270,7 @@ Do not sign in, download, or leave example.com.
 If the page asks for anything else, stop and tell me.
 ~~~
 
-Check the title, URL, and screenshot yourself. If the agent leaves the allowlist, the exercise failed.
+The tab title should be `Example Domain` and the final URL should be <https://example.com/>. Check that the screenshot shows the text explaining what the domain is for. Then check the tool’s action history to make sure it stayed on that site.
 
 Budget: a local or included-subscription tool may add <code>$0</code> in API cost; APIs and managed browsers follow provider pricing.
 
