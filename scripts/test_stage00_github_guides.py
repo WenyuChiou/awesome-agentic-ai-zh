@@ -75,3 +75,18 @@ def test_three_guides_keep_same_targets_and_real_localized_images() -> None:
             for key in ("labels", "notes"):
                 assert len(annotation[key]) == 3
                 assert all(value.strip() for value in annotation[key])
+
+
+@pytest.mark.parametrize("suffix", ["", ".en", ".zh-Hans"])
+def test_first_commit_recovery_stays_in_the_practice_repository(suffix: str) -> None:
+    text = (ROOT / f"stages/00-foundations{suffix}.md").read_text(encoding="utf-8")
+    before, after = text.split('<a id="first-commit-author"></a>')
+    early_commit = before.index('git commit -m "docs: clarify the introduction"\n```')
+    recovery = before.index("](#first-commit-author)")
+    assert early_commit < recovery < before.index("```bash\ngit push -u origin")
+    tip, completion = after.split("</details>", 1)
+    assert "Author identity unknown" in tip
+    assert "`noreply`" in tip
+    assert '```bash\ngit config --local user.name "Lin"\ngit config --local user.email "lin@example.com"\n```' in tip
+    assert "--global" not in tip
+    assert "git log -1 --oneline" in completion.split("## ", 1)[0]
