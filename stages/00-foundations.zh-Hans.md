@@ -112,7 +112,7 @@ git add README.md
 git commit -m "docs: clarify the introduction"
 ```
 
-如果第一次 commit 时 Git 要求提供姓名或邮箱，请看[设置作者信息](#first-commit-author)。 提交成功后，再把分支推送到 GitHub。
+如果 Git 要求提供姓名或邮箱，请跳到[设置作者信息](#first-commit-author)，展开说明照做。提交成功后，再把分支推送到 GitHub。
 
 ```bash
 git push -u origin docs/my-first-update
@@ -235,9 +235,9 @@ git commit -m "Add GitHub profile checker"
 <details markdown="1">
 <summary>如果 Git 显示 <code>Author identity unknown</code></summary>
 
-留在练习文件夹，把示例姓名和邮箱换成你想记在这次 commit 里的信息。这两行只设置这个项目。
+在刚才提交失败的 Git 项目里运行下面两行。把示例姓名和邮箱换成你自己的信息。这两行只设置这个项目。
 
-公开项目的 commit 会显示这个邮箱。想保留私人邮箱，可以在 GitHub 的 Settings → Emails 找到自己的 `noreply` 地址，填在下面的命令里。 [GitHub 邮箱设置说明](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address)
+Git 会把这个邮箱写进提交记录。推送到公开仓库后，其他人也能查到。想保留私人邮箱，可以在 GitHub 的 Settings → Emails 找到自己的 `noreply` 地址，填在下面的命令里。 [GitHub 邮箱设置说明](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address)
 
 ```bash
 git config --local user.name "Lin"

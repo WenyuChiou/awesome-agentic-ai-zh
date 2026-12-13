@@ -112,7 +112,7 @@ git add README.md
 git commit -m "docs: clarify the introduction"
 ```
 
-If Git asks for your name or email on your first commit, see [set the commit author](#first-commit-author). Once the commit succeeds, push the branch to GitHub.
+If Git asks for your name or email, jump to [the author settings](#first-commit-author) and expand the instructions. Once the commit succeeds, push the branch to GitHub.
 
 ```bash
 git push -u origin docs/my-first-update
@@ -235,9 +235,9 @@ git commit -m "Add GitHub profile checker"
 <details markdown="1">
 <summary>If Git says <code>Author identity unknown</code></summary>
 
-Stay in the exercise folder. Replace the example name and email with the ones you want on your commit. These settings apply only to this project.
+Run the two commands in the Git repository where your commit failed. Replace the example name and email with your own. These settings apply only to this project.
 
-Commits in a public repository show this email address. To keep your personal email private, use your GitHub `noreply` address from Settings → Emails in the command below. [GitHub email settings](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address)
+Git stores this email address in the commit. Anyone can look it up after you push the commit to a public repository. To keep your personal email private, use your GitHub `noreply` address from Settings → Emails in the command below. [GitHub email settings](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address)
 
 ```bash
 git config --local user.name "Lin"

@@ -68,7 +68,7 @@ The official sources share a simple point: define success first, then test with 
 
 After finishing, you will turn “help me organize this” into a prompt you can check.
 
-**First step**: Open two new chats with the same model. Paste one prompt into each so the second chat sees only the second prompt.
+**First step**: Open two new chats with the same model. Paste one prompt into each. This keeps the first prompt out of the second chat’s history.
 
 ```text
 Help me organize this: I was charged twice. Please check.
