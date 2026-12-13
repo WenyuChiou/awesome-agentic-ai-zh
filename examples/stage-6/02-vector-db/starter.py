@@ -122,4 +122,7 @@ if __name__ == "__main__":
     assert sem_top[0]["id"] in {"3", "1"}, f"預期 coffee 或 Taipei 句、得到 {sem_top[0]}"
     assert collection.count() == len(DOCS), "每份文件應只存一次"
     print("\n✅ 練習 2 通過 — Chroma vector DB 跑通、$0/run")
-    print("   觀察：query 沒「coffee」字眼、keyword 漏；semantic 抓得到")
+    kw_ids = [d["id"] for d in keyword_query(DOCS, query, top_k=len(DOCS))]
+    sem_only = [r["id"] for r in semantic_query(collection, query, top_k=3) if r["id"] not in kw_ids]
+    print(f"   觀察：keyword 只找到含相同字詞的 {kw_ids or '（沒有）'}；"
+          f"semantic 前 3 名另外找到 {sem_only or '（沒有）'}，這些句子沒有 query 的字詞，是靠語意找到的")
