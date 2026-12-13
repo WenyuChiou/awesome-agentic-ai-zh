@@ -51,46 +51,18 @@ LANDING_PAGES = {
     "zh-Hans": ROOT / "index.zh-Hans.md",
 }
 
-AGENT_DEFINITION_MARKERS = {
+README_INTRO = {
     "zh-TW": (
-        "能為了人的目標",
-        "自己判斷下一步",
-        "採取行動",
-        "必要時使用工具",
-        "依結果",
-        "自動替人完成工作",
-        "規則與權限",
-        "把控制權交還給人",
-        "只回答一次的聊天機器人",
-        "每一步都固定寫好的腳本",
-        "不一定是 Agent",
+        ("目標", "允許", "自主執行任務"),
+        ("從零開始", "用現成的 AI Agent", "打造自己的 AI Agent"),
     ),
     "en": (
-        "toward a person's goal",
-        "decide what to do next",
-        "take action",
-        "chooses the next step",
-        "uses tools when needed",
-        "based on the result",
-        "do work automatically",
-        "rules and permissions",
-        "hands control back",
-        "one-shot chatbot",
-        "fixed script",
-        "not necessarily an Agent",
+        ("goal", "limits you set", "on its own"),
+        ("from scratch", "use an existing AI agent", "build your own"),
     ),
     "zh-Hans": (
-        "能为了人的目标",
-        "自己判断下一步",
-        "采取行动",
-        "需要时使用工具",
-        "根据结果",
-        "自动替人完成工作",
-        "规则和权限",
-        "把控制权交还给人",
-        "只回答一次的聊天机器人",
-        "每一步都预先固定好的脚本",
-        "不一定是 Agent",
+        ("目标", "允许", "自主执行任务"),
+        ("从零开始", "用现成的 AI Agent", "打造自己的 AI Agent"),
     ),
 }
 LANDING_AGENT_HEADINGS = {
@@ -284,13 +256,23 @@ def test_visible_mainline_keeps_reader_decisions_and_resources(locale: str, page
 
 
 @pytest.mark.parametrize("locale,page", PAGES.items())
-def test_homepage_defines_an_agent_by_purpose_behavior_and_boundary(
+def test_readme_opens_with_a_short_definition_and_two_learning_goals(
     locale: str, page: Path
 ) -> None:
-    text = _text(page)
-    section = _section(text, HEADINGS[locale][0], HEADINGS[locale][1])
-    assert "**AI Agent**" in section
-    assert all(marker in section for marker in AGENT_DEFINITION_MARKERS[locale])
+    import markdown
+
+    section = _section(_text(page), HEADINGS[locale][0], HEADINGS[locale][1])
+    html = markdown.markdown(section, extensions=["extra"])
+    paragraphs = re.findall(r"<p>(.*?)</p>", html, flags=re.DOTALL)
+    assert len(paragraphs) == 2
+    assert "<strong>AI Agent</strong>" in paragraphs[0]
+    assert paragraphs[1].count("<strong>") == 2
+    assert "**" not in html
+    assert not re.search(r"<(?:ul|ol|table|details|blockquote)\b", html)
+    for paragraph, terms in zip(paragraphs, README_INTRO[locale], strict=True):
+        text = unescape(re.sub(r"<[^>]*>", "", paragraph))
+        assert all(term.casefold() in text.casefold() for term in terms)
+        assert len(text) <= (150 if locale == "en" else 65)
 
 
 @pytest.mark.parametrize("locale,page", LANDING_PAGES.items())

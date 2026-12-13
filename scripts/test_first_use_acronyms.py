@@ -51,7 +51,7 @@ AUDITED_PAGES = {
     "stages/03-tool-use-and-hello-agent.md": ("JSON",),
     # README is a navigation page: CLI/MCP teaching definitions remain in A1
     # and the glossary. Its banner no longer carries detached term paragraphs.
-    "README.md": ("LLM", "API", "JSON", "CoT", "RAG"),
+    "README.md": ("JSON", "CoT", "RAG"),
 }
 LOCALES = ("zh-TW", "en", "zh-Hans")
 HEADING_TAGS = {"h1", "h2", "h3", "h4", "h5", "h6"}
@@ -67,6 +67,7 @@ def locale_path(canonical: str, locale: str) -> Path:
 class _Block:
     kind: str
     parts: list[str] = field(default_factory=list)
+    links: list[str] = field(default_factory=list)
 
 
 class _ReaderText(HTMLParser):
@@ -94,6 +95,11 @@ class _ReaderText(HTMLParser):
         if tag in BLOCK_TAGS and not hidden:
             block_id = len(self.blocks)
             self.blocks.append(_Block(tag))
+        if tag == "a" and not hidden:
+            for frame in reversed(self.stack):
+                if frame["block_id"] is not None:
+                    self.blocks[frame["block_id"]].links.append(attributes.get("href") or "")
+                    break
         if tag == "img":
             if not hidden:
                 self.in_alt = True
@@ -164,6 +170,23 @@ def assert_first_reader_expansion(text: str, term: str, full_name: str) -> None:
         if next_block.kind == "p" and _adjacent_name(" ".join(next_block.parts), term, full_name):
             return
     raise AssertionError(f"{term} needs its full name at its first reader encounter")
+
+
+@pytest.mark.parametrize("locale", LOCALES)
+@pytest.mark.parametrize("term,chapter", [
+    ("API", "stages/00-foundations.md"),
+    ("LLM", "stages/01-llm-basics.md"),
+])
+def test_readme_first_route_links_to_the_term_definition(locale: str, term: str, chapter: str) -> None:
+    """Navigation can introduce a term only alongside its teaching chapter."""
+    parsed = reader_blocks(locale_path("README.md", locale).read_text(encoding="utf-8"))
+    token = re.compile(rf"(?<![A-Za-z0-9_]){term}s?(?![A-Za-z0-9_])")
+    first = next(((i, alt) for value, i, alt in parsed.nodes if token.search(value)), None)
+    assert first is not None and not first[1], f"missing visible route for {term}"
+    block = parsed.blocks[first[0]]
+    target = locale_path(chapter, locale)
+    assert block.kind == "li" and target.relative_to(ROOT).as_posix() in block.links
+    assert_first_reader_expansion(target.read_text(encoding="utf-8"), term, FULL_NAMES[term])
 
 
 @pytest.mark.parametrize("locale", LOCALES)

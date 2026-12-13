@@ -27,9 +27,9 @@ LOCALES = {
         "optional": ("建議", "不擋"),
         "stage5_core": "5.1–5.4",
         "stage5_optional": "5.5–5.8",
-        "readme_example_label": "可直接執行的小練習",
+        "readme_example_label": "可執行範例入口",
         "readme_forbidden": ("illustrative", "1-5", "想 USE", "想 BUILD", "5.5-5.7", "5.5–5.7"),
-        "readme_sdk_condition": "需要連模型時",
+        "live_model_options": "本機或雲端模型",
         "walkthrough_next": (
             "../stages/07.5-advanced-agentic-concepts.md",
             "../stages/08-agent-interfaces.md",
@@ -71,9 +71,9 @@ LOCALES = {
         "optional": ("recommended", "does not block"),
         "stage5_core": "5.1–5.4",
         "stage5_optional": "5.5–5.8",
-        "readme_example_label": "small runnable examples",
+        "readme_example_label": "Runnable examples",
         "readme_forbidden": ("illustrative", "1-5", "5.5-5.7", "5.5–5.7"),
-        "readme_sdk_condition": "When a model connection is needed",
+        "live_model_options": "local or cloud model",
         "walkthrough_next": (
             "../stages/07.5-advanced-agentic-concepts.en.md",
             "../stages/08-agent-interfaces.en.md",
@@ -115,9 +115,9 @@ LOCALES = {
         "optional": ("建议", "不影响"),
         "stage5_core": "5.1–5.4",
         "stage5_optional": "5.5–5.8",
-        "readme_example_label": "可直接运行的小练习",
+        "readme_example_label": "可执行范例入口",
         "readme_forbidden": ("illustrative", "1-5", "想 USE", "想 BUILD", "5.5-5.7", "5.5–5.7"),
-        "readme_sdk_condition": "需要连接模型时",
+        "live_model_options": "本地或云端模型",
         "walkthrough_next": (
             "../stages/07.5-advanced-agentic-concepts.zh-Hans.md",
             "../stages/08-agent-interfaces.zh-Hans.md",
@@ -309,8 +309,10 @@ def test_readme_uses_plain_runnable_example_copy(
 ) -> None:
     text = read(locale_path("README", str(config["suffix"])))
 
-    assert str(config["readme_example_label"]).casefold() in text.casefold()
-    assert str(config["readme_sdk_condition"]) in text
+    examples = locale_path("examples/README", str(config["suffix"]))
+    href = examples.relative_to(ROOT).as_posix()
+    assert f'<a href="{href}">{config["readme_example_label"]}</a>' in text
+    assert str(config["live_model_options"]) in read(examples)
     for stale in config["readme_forbidden"]:
         assert str(stale).casefold() not in text.casefold(), (locale, stale)
 

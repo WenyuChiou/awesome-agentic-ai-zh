@@ -6,6 +6,10 @@ Format: `YYYY-MM-DD · category · 1-line summary (commit-sha)`.
 
 ---
 
+## 2026-12-13
+
+- **content / README** · 三語開頭用兩句話說明 AI Agent 是什麼，以及讀者可以學會用現成的 Agent 完成工作，或動手打造自己的 Agent。
+
 ## 2026-12-12
 
 - **content / Stage 7** · 三語四個練習都能從教材內任一資料夾開始。用模擬發布說明拒絕、核准、續跑各會留下幾筆紀錄；工程名稱的三個出處放入原有選讀。
