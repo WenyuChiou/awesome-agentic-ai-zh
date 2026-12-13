@@ -337,7 +337,7 @@ They are not five versions of the same product. Put each one at the right layer:
 
 ## 🛠 Hands-on Exercises
 
-Open a terminal anywhere inside this Git repository and run the four blocks in order. Each block takes you back to the top of the project before entering the exercise folder. The tests use simulated data and need no API key.
+Open a terminal anywhere inside this Git repository. On Windows, use Git Bash. Run the four blocks in order. Each block takes you back to the top of the project before entering the exercise folder. The tests use simulated data and need no API key.
 
 ### Core Exercise 1: Eval
 
