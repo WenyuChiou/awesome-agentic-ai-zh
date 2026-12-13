@@ -9,7 +9,7 @@
 驗證：
     python test.py
 
-預算：$0（model 跑在 CPU）。Path B 用 cloud embedding（OpenAI / Voyage）見 starter_anthropic.py。
+預算：$0（model 跑在 CPU）。選用的 Path B 以 OpenAI API 計費，見 starter_anthropic.py。
 """
 
 from __future__ import annotations

@@ -179,21 +179,21 @@ SECTION_HEADINGS = {
 
 EXERCISE_HEADINGS = {
     "zh-TW": [
-        "### 練習 1：把兩句話變成 Embedding",
+        "### 練習 1：從 100 句話找出意思最接近的 5 句",
         "### 練習 2：把 Embedding 放進 Vector Database",
         "### 練習 3：比較三種 Chunking 方法",
         "### 練習 4：串起完整 RAG",
         "### 練習 5：記住一項偏好",
     ],
     "en": [
-        "### Exercise 1: Turn two sentences into embeddings",
+        "### Exercise 1: Find the 5 closest matches in 100 sentences",
         "### Exercise 2: Put embeddings in a vector database",
         "### Exercise 3: Compare three chunking methods",
         "### Exercise 4: Connect a complete RAG pipeline",
         "### Exercise 5: Remember a preference",
     ],
     "zh-Hans": [
-        "### 练习 1：把两句话变成 Embedding",
+        "### 练习 1：从 100 句话找出意思最接近的 5 句",
         "### 练习 2：把 Embedding 放进 Vector Database",
         "### 练习 3：比较三种 Chunking 方法",
         "### 练习 4：串起完整 RAG",
