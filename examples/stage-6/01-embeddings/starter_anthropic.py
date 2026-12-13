@@ -1,15 +1,8 @@
-"""Stage 6 練習 1：Embeddings — Path B（cloud embedding 對照）。
+"""Stage 6 練習 1：用 OpenAI 的文字向量和本機結果比較。
 
-Anthropic 沒提供官方 embedding API、官方推薦 Voyage AI。OpenAI 也是常見選擇。
-這份示範用 OpenAI 的 text-embedding-3-small 對照本機 sentence-transformers。
-
-跑法：
-    pip install -r requirements.txt
-    export OPENAI_API_KEY=sk-...    # OR set VOYAGE_API_KEY
-    python starter_anthropic.py
-
-預算：每次 ≈ $0.00002 per 100 sentences（text-embedding-3-small）。極便宜。
-但**對 RAG demo / 個人實驗，本機 sentence-transformers 完全夠用**——cloud embedding 主要差別在 multilingual 跟 long-context 場景。
+這是選用的 Path B。先安裝 requirements.txt 的套件，將 OpenAI 金鑰設為
+環境變數 OPENAI_API_KEY，再執行 python starter_anthropic.py。
+text-embedding-3-small 按輸入 token 數計費。
 """
 
 from __future__ import annotations

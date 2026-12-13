@@ -5,7 +5,7 @@
 # Exercise 1: Same Agent, Two Frameworks (LangGraph + CrewAI)
 
 Pairs with [Stage 4 — Workflow Graphs & Agent Frameworks](../../../stages/04-agent-frameworks.en.md) Exercise 1.
-> 🎓 **How to use this**: First run the provided `starter.py` (`python starter.py`), then change exactly one small thing and run the existing test again: `python test.py`. If the test fails, undo or fix that one change and try again. You do not need to rename the file or rewrite the whole solution. See [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md) for the full method.
+> 🎓 First run both offline tests. Then change exactly one thing and run the existing tests again. You do not need to rename the file or rewrite the whole solution. To compare the two summaries, start the local model. [How to use this curriculum](../../../docs/HOW_TO_USE.md)
 
 > 📚 **Want the chapter-length version?** The starter in this folder is an illustrative build focused on the core pattern plus two SDK paths — it is not in-depth teaching material. Recommended for depth:
 > - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ the most complete Chinese-language course out there — chapter by chapter, plus 16 production capabilities. **This exercise maps to hello-agents' framework comparison / orchestration chapter**
@@ -27,13 +27,23 @@ Built once in **LangGraph** and once in **CrewAI** — compare styles.
 
 > ⚠️ **Give each exercise its own Python 3.11 `.venv`.** Do not install all five `requirements.txt` files together. They demonstrate different frameworks whose dependency ranges can conflict.
 
+<a id="local-comparison"></a>
+
 ### Path A (default, free, local)
+
+Run both offline checks from the exercise folder. Look for `all pass` twice before continuing.
 
 ```powershell
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe test.py
+.\.venv\Scripts\python.exe test_crewai.py
+```
+
+To compare the two summaries, open the Ollama app. If you start Ollama with `ollama serve`, leave it running in a second terminal and return to the first one.
+
+```powershell
 ollama pull qwen2.5:3b
-ollama serve
 
 .\.venv\Scripts\python.exe starter.py # LangGraph + Ollama
 .\.venv\Scripts\python.exe starter_crewai.py # CrewAI + Ollama comparison
@@ -56,8 +66,11 @@ Pinned default: `claude-haiku-4-5-20251001`. Haiku 4.5 costs **$1** per million 
 ```bash
 python3.11 -m venv .venv
 ./.venv/bin/python -m pip install -r requirements.txt
-export ANTHROPIC_API_KEY="sk-ant-..."
 ./.venv/bin/python test.py
+./.venv/bin/python test_crewai.py
+ollama pull qwen2.5:3b
+./.venv/bin/python starter.py
+./.venv/bin/python starter_crewai.py
 ```
 
 Official sources: [LangGraph overview](https://docs.langchain.com/oss/python/langgraph/overview) | [CrewAI docs](https://docs.crewai.com/) | [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing)
