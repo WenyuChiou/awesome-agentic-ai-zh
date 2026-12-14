@@ -121,13 +121,13 @@ cd awesome-agentic-ai-zh
 <details markdown="1">
 <summary>🔎 用“查天气”看懂各章的名词</summary>
 
-- **Stage 2**　“查台北气温，用摄氏度回答”就是任务说明（**Prompt**）。不给示例、给一个、给几个，分别叫 Zero-Shot、One-Shot、Few-Shot。
-- **Stage 3**　查一次、看结果，再决定要不要继续。这是 **Agent Loop**。
-- **Stage 4**　写了城市就查，没写就先问。把分支画出来就是 **Workflow Graph**。
-- **Stage 5**　可用的工具和必须遵守的规则，都是运行环境（**Harness**）的一部分。
-- **Stage 6**　选出这次要给模型的数据，叫 **Context Engineering**。长期记忆（long-term memory）可以保存你偏好的单位。给文档片段补上地名再建立索引，是上下文检索（contextual retrieval）的一种做法。
-- **Stage 7**　发送天气通知前，先等人确认（Human-in-the-loop）。
-- **Stage 7.5**　可以先规划、执行、回看结果（Plan–Act–Reflect，简称 PAR loop），也可以请另一个 Agent 按标准评分（agent-as-judge）。
+- Stage 2 · “查台北气温，用摄氏度回答”就是任务说明（**Prompt**）。不给示例、给一个、给几个，分别叫 Zero-Shot、One-Shot、Few-Shot。
+- Stage 3 · 查一次、看结果，再决定要不要继续。这是 **Agent Loop**。
+- Stage 4 先看懂 **Workflow Graph**，再用 framework 把它做出来。框架照图走，写了城市就查，没写就先问。
+- Stage 5 · 可用的工具和必须遵守的规则，都是运行环境（**Harness**）的一部分。
+- Stage 6 · 选出这次要给模型的数据，叫 **Context Engineering**。长期记忆（long-term memory）可以保存你偏好的单位。给文档片段补上地名再建立索引，是上下文检索（contextual retrieval）的一种做法。
+- Stage 7 · 发送天气通知前，先等人确认（Human-in-the-loop）。
+- Stage 7.5 · 可以先规划、执行、回看结果（Plan–Act–Reflect，简称 PAR loop），也可以请另一个 Agent 按标准评分（agent-as-judge）。
 
 查一次天气，就能用上 Prompt、Context、Harness、Loop 和 Graph。它们可以互相配合，并不是五层固定的架构。
 </details>
@@ -187,7 +187,7 @@ cd awesome-agentic-ai-zh
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">查资料</th><td><a href="resources/README.zh-Hans.md">资源工具柜</a></td><td>按任务找指南或示例</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
     <tr><td><a href="RESOURCES.zh-Hans.md">完整资源清单</a></td><td>找官方文档、课程和社区</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
     <tr><td><a href="resources/cli-agents-guide.zh-Hans.md">CLI Agent 选择指南</a></td><td>比较终端工具</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="resources/courses.zh-Hans.md">课程与认证地图</a></td><td>分清课程证书、徽章和认证考试</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="resources/courses.zh-Hans.md">课程与认证地图</a></td><td>分清完成证书、技能徽章和认证考试</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
   </tbody>
 </table>
 </div>

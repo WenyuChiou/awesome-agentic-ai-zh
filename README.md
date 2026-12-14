@@ -121,13 +121,13 @@ cd awesome-agentic-ai-zh
 <details markdown="1">
 <summary>🔎 用「查天氣」看懂各章的名詞</summary>
 
-- **Stage 2**　「查台北氣溫，用攝氏回答」就是工作說明（**Prompt**）。不給範例、給一個、給幾個，分別叫 Zero-Shot、One-Shot、Few-Shot。
-- **Stage 3**　查一次、看結果，再決定要不要繼續。這是 **Agent Loop**。
-- **Stage 4**　有寫城市就查，沒寫就先問。把岔路畫出來就是 **Workflow Graph**。
-- **Stage 5**　可用的工具和必須遵守的規則，都是執行環境（**Harness**）的一部分。
-- **Stage 6**　選出這次要給模型的資料，叫 **Context Engineering**。長期記憶（long-term memory）可以保存你偏好的單位。替文件片段補上地名再建立索引，是情境檢索（contextual retrieval）的一種做法。
-- **Stage 7**　寄出天氣通知前，先等人確認（Human-in-the-loop）。
-- **Stage 7.5**　可以先規劃、執行、回看結果（Plan–Act–Reflect，簡稱 PAR loop），也可以請另一個 Agent 按標準評分（agent-as-judge）。
+- Stage 2 · 「查台北氣溫，用攝氏回答」就是工作說明（**Prompt**）。不給範例、給一個、給幾個，分別叫 Zero-Shot、One-Shot、Few-Shot。
+- Stage 3 · 查一次、看結果，再決定要不要繼續。這是 **Agent Loop**。
+- Stage 4 先看懂 **Workflow Graph**，再用 framework 把它做出來。框架照圖走，有寫城市就查，沒寫就先問。
+- Stage 5 · 可用的工具和必須遵守的規則，都是執行環境（**Harness**）的一部分。
+- Stage 6 · 選出這次要給模型的資料，叫 **Context Engineering**。長期記憶（long-term memory）可以保存你偏好的單位。替文件片段補上地名再建立索引，是情境檢索（contextual retrieval）的一種做法。
+- Stage 7 · 寄出天氣通知前，先等人確認（Human-in-the-loop）。
+- Stage 7.5 · 可以先規劃、執行、回看結果（Plan–Act–Reflect，簡稱 PAR loop），也可以請另一個 Agent 按標準評分（agent-as-judge）。
 
 查一次天氣，就能用上 Prompt、Context、Harness、Loop 和 Graph。它們可以互相配合，並不是五層固定的架構。
 </details>
@@ -187,7 +187,7 @@ cd awesome-agentic-ai-zh
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">查資料</th><td><a href="resources/README.md">資源工具櫃</a></td><td>按任務找指南或範例</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
     <tr><td><a href="RESOURCES.md">完整資源清單</a></td><td>找官方文件、課程和社群</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
     <tr><td><a href="resources/cli-agents-guide.md">CLI Agent 選擇指南</a></td><td>比較終端機工具</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="resources/courses.md">課程與認證地圖</a></td><td>分清課程證書、徽章和認證考試</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="resources/courses.md">課程與認證地圖</a></td><td>分清完成證書、技能徽章與認證考試</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
   </tbody>
 </table>
 </div>

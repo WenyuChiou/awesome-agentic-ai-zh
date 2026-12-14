@@ -121,13 +121,13 @@ Then open `stages/00-foundations.en.md`, or jump to your first stop above.
 <details markdown="1">
 <summary>🔎 A weather example to explain the terms</summary>
 
-- **Stage 2** · “Check the temperature in Taipei in Celsius” is your instruction (**Prompt**). Give no examples (Zero-Shot), one (One-Shot), or several (Few-Shot).
-- **Stage 3** · Make a request, read the result, and decide whether to continue. That’s an **Agent Loop**.
-- **Stage 4** · Know the city? Look it up. Otherwise, ask first. Draw those paths to make a **Workflow Graph**.
-- **Stage 5** · The tools and rules are part of the environment the agent works in (**Harness**).
-- **Stage 6** · Choosing what the model needs now is **Context Engineering**. Use long-term memory to save your preferred unit. Adding a place name to a passage before indexing it is one form of contextual retrieval.
-- **Stage 7** · Wait for someone to approve the weather alert before sending it (Human-in-the-loop).
-- **Stage 7.5** · Plan, act, then reflect on the result (Plan–Act–Reflect, or PAR loop), or ask another agent to score it against criteria (agent-as-judge).
+- Stage 2 · “Check the temperature in Taipei in Celsius” is your instruction (**Prompt**). Give no examples (Zero-Shot), one (One-Shot), or several (Few-Shot).
+- Stage 3 · Make a request, read the result, and decide whether to continue. That’s an **Agent Loop**.
+- Stage 4 first explains the **Workflow Graph**, then uses a framework to build it. If the city is given, look it up. Otherwise, ask first.
+- Stage 5 · The tools and rules are part of the environment the agent works in (**Harness**).
+- Stage 6 · Choosing what the model needs now is **Context Engineering**. Use long-term memory to save your preferred unit. Adding a place name to a passage before indexing it is one form of contextual retrieval.
+- Stage 7 · Wait for someone to approve the weather alert before sending it (Human-in-the-loop).
+- Stage 7.5 · Plan, act, then reflect on the result (Plan–Act–Reflect, or PAR loop), or ask another agent to score it against criteria (agent-as-judge).
 
 Prompt, Context, Harness, Loop, and Graph can all work together in a single weather lookup. They are not five layers.
 </details>
@@ -187,7 +187,7 @@ Stars show what to read first. Browse the [full resource list](RESOURCES.en.md) 
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Look it up</th><td><a href="resources/README.en.md">Resource toolbox</a></td><td>Find guides and examples by task</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
     <tr><td><a href="RESOURCES.en.md">Full resource list</a></td><td>Find official docs, courses, and communities</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
     <tr><td><a href="resources/cli-agents-guide.en.md">CLI agent selection guide</a></td><td>Compare command-line tools</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="resources/courses.en.md">Course and certification map</a></td><td>Compare certificates, badges, and exams</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="resources/courses.en.md">Course and certification map</a></td><td>Separates completion certificates, skill badges, and certification exams</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
   </tbody>
 </table>
 </div>
