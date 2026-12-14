@@ -1139,6 +1139,32 @@ This group spans many services; choose by task, and do not install them all at o
 **Audience**: anyone running edge / serverless on Cloudflare.
 **Notes**: officially maintained; compare its permissions and supported operations with the edge workflows you need.
 
+### [Floo MCP](https://getfloo.com/docs/guides/mcp) ⭐⭐⭐⭐
+
+<div align="center" markdown="1">
+
+| Field | Value |
+|:---|:---|
+| Delivery | Floo hosted remote MCP; Streamable HTTP; OAuth or Bearer API key |
+| Rating | ⭐⭐⭐⭐ (**Floo official**) |
+
+</div>
+
+**What it teaches**: how the deployment step itself becomes an MCP tool call. Floo runs agent-built web apps in production: hosting, Postgres, sign-in for people and agents, scheduled jobs, file storage, secrets, and logs. Its remote MCP server lets an agent create an app, deploy it, set environment variables, and read logs without leaving the client.
+**Audience**: learners who have a working local agent app (see Stage 7) and want to see what changes when it has to run in production.
+**Notes**: a hosted service, not an open-source server to self-host. Start with a test app and a least-privilege key, and keep human approval before deploys and environment changes.
+**How to run**: add this remote server to an MCP client, with your own Floo API key in `FLOO_KEY`:
+```json
+{
+  "mcpServers": {
+    "floo": {
+      "url": "https://api.getfloo.com/mcp",
+      "headers": { "Authorization": "Bearer ${FLOO_KEY}" }
+    }
+  }
+}
+```
+
 ### [stripe/ai](https://github.com/stripe/ai) ⭐⭐⭐⭐
 
 <div align="center" markdown="1">

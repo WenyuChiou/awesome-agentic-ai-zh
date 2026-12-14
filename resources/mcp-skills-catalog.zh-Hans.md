@@ -1140,6 +1140,32 @@ Observability 工具能看到 trace 与 log；不要把 secret、个人信息或
 **适合谁**：用 Cloudflare 跑 edge / serverless 的人。
 **备注**：官方维护；请结合需要的 edge workflow、权限与支持的操作评估。
 
+### [Floo MCP](https://getfloo.com/docs/guides/mcp) ⭐⭐⭐⭐
+
+<div align="center" markdown="1">
+
+| 栏位 | 内容 |
+|:---|:---|
+| 提供方式 | Floo hosted remote MCP；Streamable HTTP；OAuth 或 Bearer API key |
+| 推荐度 | ⭐⭐⭐⭐（**Floo 官方**） |
+
+</div>
+
+**教什么**：部署这一步怎么变成 MCP 工具调用。Floo 在正式环境运行 agent 做的 web app：hosting、Postgres、给人与 agent 的登录、定时任务、文件存储、secrets 与 logs。它的 remote MCP server 让 agent 不离开 client 就能创建 app、部署、设置环境变量与读 logs。
+**适合谁**：已经有能在本地跑的 agent app（见 Stage 7）、想看它上正式环境时多了哪些事的学习者。
+**备注**：hosted 服务，不是可自架的开源 server。先用测试 app 与最小权限 key，部署与改环境变量前保留人工批准。
+**怎么运行**：把这个 remote server 加进 MCP client，`FLOO_KEY` 填自己的 Floo API key：
+```json
+{
+  "mcpServers": {
+    "floo": {
+      "url": "https://api.getfloo.com/mcp",
+      "headers": { "Authorization": "Bearer ${FLOO_KEY}" }
+    }
+  }
+}
+```
+
 ### [stripe/ai](https://github.com/stripe/ai) ⭐⭐⭐⭐
 
 <div align="center" markdown="1">
