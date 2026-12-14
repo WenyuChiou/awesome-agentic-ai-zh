@@ -294,7 +294,7 @@ Banner 沿用原有的插圖、配色與 13 個代表性圖示。A 是用現成�
 
 下方角色圖用同一套五張卡片和各語言的第一個練習說明能試做什麼。保留原畫圖示，一次只動一個，最後兩秒靜止。README 以圖下的表格連到練習，文件站則提供可直接點擊的角色卡片。研究、開發、教學、知識工作和日常使用是平行選項。
 
-角色圖仍是 lazy／async 的下方圖片，保留圖片與 caption 的原圖入口，加上與頂部共用的停止／播放控制。系統減少動態或無 JavaScript 時用同版 PNG，PDF 也用 PNG。動畫 SVG 例外目前只限 `banner` 與 `branch-decision-tree`，不推廣成全站重畫 SVG；舊 `learning-map` 要先修正 Track A 順序與 Stage 7.5 再討論動畫。
+角色圖仍是 lazy／async 的下方圖片，保留圖片與 caption 的原圖入口，加上與頂部共用的停止／播放控制。系統減少動態或無 JavaScript 時用同版 PNG，PDF 也用 PNG。動畫 SVG 例外目前只限 `banner` 與 `branch-decision-tree`，不推廣成全站重畫 SVG。README 課程地圖沿用封面動畫和章節表。舊圖把 A3 排在 Stage 5 前面，也漏了 Stage 7.5，已移除。
 
 ### Setup guide 固定結構
 

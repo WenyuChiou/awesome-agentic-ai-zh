@@ -18,16 +18,15 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 DIAGRAM_DIR = Path("resources/diagrams")
-# Stage 0 has 79 PNGs after six localized PR/Issue screenshots were added.
-# Shorter annotations reduce the measured total to 86,364,502 bytes.
-# Retain only 1 KiB of total headroom; single-image/page ceilings stay fixed.
-MAX_PNG_COUNT = 79
-MAX_TOTAL_BYTES = 86_365_526
+# Removing three obsolete README maps leaves 76 PNGs. The PNGs and SVGs
+# total 81,758,153 bytes. Keep 1 KiB of headroom for line endings.
+MAX_PNG_COUNT = 76
+MAX_TOTAL_BYTES = 81_759_177
 MAX_SINGLE_BYTES = 1_551_629
 MAX_PAGE_BYTES = 3_242_406
-EXPECTED_RENDERED_DIAGRAMS = 84
-EXPECTED_RENDERED_LAZY = 81
+EXPECTED_RENDERED_DIAGRAMS = 81
 EXPECTED_RENDERED_EAGER = 3
+EXPECTED_RENDERED_LAZY = EXPECTED_RENDERED_DIAGRAMS - EXPECTED_RENDERED_EAGER
 
 IMAGE_LINK = re.compile(
     r"!\[[^\]]*\]\(\s*(?P<target><[^>\n]+>|[^)\s]+)"

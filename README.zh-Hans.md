@@ -62,38 +62,36 @@ cd awesome-agentic-ai-zh
 
 </details>
 
-## 从 Stage 0 到 Stage 8，另有 Stage 7.5 阅读站
+<a id="从-stage-0-到-stage-8另有-stage-75-阅读站"></a>
+## 🗺️ 课程地图
 
-![AI Agent 学习地图](resources/diagrams/learning-map.zh-Hans.png)
-
-这张地图共有 **8 个主题 Stage + Stage 0 准备关 + Stage 7.5 进阶阅读站**，也就是 **10 个学习站**。Track A／B 读者先确认 **Stage 0–2 共用基础**；已经会 Python、Git 与 API 的人可以跳过 Stage 0。日常用户可以直接走角色指南。
+- 想先动手？[从五个练习里挑一个](#依你的身份继续走)。
+- 想按章节学？先看 **Stage 0–2**，再选一条路。如果熟悉 Python、Git 和 API，直接做 Stage 0 的自我检查。
 
 ### 共用基础：Stage 0–2
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="共用基础路线比较">
 <table align="center">
-<thead><tr><th scope="col" width="260">Stage</th><th scope="col">这一步解决什么？</th><th scope="col">完成后你能做什么？</th></tr></thead>
+<thead><tr><th scope="col" width="260">Stage</th><th scope="col">想解决什么？</th><th scope="col">你会做什么？</th></tr></thead>
 <tbody>
-<tr><td><strong>0</strong> · <a href="stages/00-foundations.zh-Hans.md">基础准备</a></td><td>电脑与基本工具准备好了吗？</td><td>用 Python 调用公开 API、读 JSON（JavaScript Object Notation，程序交换数据常用的文本格式），并用 Git 保存成果</td></tr>
-<tr><td><strong>1</strong> · <a href="stages/01-llm-basics.zh-Hans.md">LLM 基础</a></td><td>LLM、Token、Context 与模型差在哪里？</td><td>调用一个 LLM，并依需求选云端或本机模型</td></tr>
-<tr><td><strong>2</strong> · <a href="stages/02-prompt-engineering.zh-Hans.md">Prompt 设计</a></td><td>怎么把目标、数据、规则与输出说清楚？</td><td>用固定案例比较 Zero-Shot、One-Shot、Few-Shot 与 CoT（Chain-of-Thought，用中间步骤处理问题的推理提示方法） 的边界</td></tr>
+<tr><td><strong>0</strong> · <a href="stages/00-foundations.zh-Hans.md">基础准备</a></td><td>这个 GitHub 账号有多少人关注？</td><td>用 Python 读取 JSON（JavaScript Object Notation）数据，再用 Git 保存程序</td></tr>
+<tr><td><strong>1</strong> · <a href="stages/01-llm-basics.zh-Hans.md">LLM 基础</a></td><td>模型怎么回答问题？</td><td>选本地或云端模型，用程序问它一个问题</td></tr>
+<tr><td><strong>2</strong> · <a href="stages/02-prompt-engineering.zh-Hans.md">Prompt 设计</a></td><td>给示例，答案会更准吗？</td><td>用同一道题比较有无示例的回答，再试试分步推理 CoT（Chain-of-Thought）</td></tr>
 </tbody>
 </table>
 </div>
 
 ### Track A：使用 CLI Agent 把工作做完
 
-正式顺序是 `A1 → A2 → Stage 5 → A3 → Stage 8`。 Stage 8 建议接着学，不影响开始 Track A Capstone。
-
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track A 路线比较">
 <table align="center">
-<thead><tr><th scope="col" width="260">顺序</th><th scope="col">这一步解决什么？</th><th scope="col">完成后你能做什么？</th></tr></thead>
+<thead><tr><th scope="col" width="260">顺序</th><th scope="col">想解决什么？</th><th scope="col">你会做什么？</th></tr></thead>
 <tbody>
-<tr><td><strong>A1</strong> · <a href="tracks/cli/A1-cli-intro.zh-Hans.md">选一个 CLI Agent</a></td><td>OpenRouter、OpenCode、Pi、Ollama 分别是什么？</td><td>选对工具并完成第一个小任务</td></tr>
-<tr><td><strong>A2</strong> · <a href="tracks/cli/A2-cli-workflow.zh-Hans.md">建立可重复流程</a></td><td>怎么把规则与步骤留给下一次使用？</td><td>写 Project Instructions、Skill 与可重用工作流程</td></tr>
-<tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.zh-Hans.md">Claude Code 生态</a></td><td>MCP、Skills、Plugins、Hooks 与 Subagents 怎么分？</td><td>先读核心 5.1–5.4；5.5–5.8 依工作需要选读</td></tr>
-<tr><td><strong>A3</strong> · <a href="tracks/cli/A3-cli-production.zh-Hans.md">接进真实工作</a></td><td>怎么安全连接外部工具、CI 与团队流程？</td><td>用最小权限、人工检查与记录完成集成</td></tr>
-<tr><td><strong>8</strong> · <a href="stages/08-agent-interfaces.zh-Hans.md">Agent 操作界面</a></td><td>Agent 怎么操作浏览器、画面与 Sandbox？</td><td>判断任务该用 CLI、Browser、Computer Use 还是 API</td></tr>
+<tr><td><strong>A1</strong> · <a href="tracks/cli/A1-cli-intro.zh-Hans.md">选一个 CLI Agent</a></td><td>第一次能放心让它改文件吗？</td><td>让它先读文件，再改一行，确认能还原</td></tr>
+<tr><td><strong>A2</strong> · <a href="tracks/cli/A2-cli-workflow.zh-Hans.md">建立可重复流程</a></td><td>每次都要重说规则吗？</td><td>把规则写进项目，换个任务再试一次</td></tr>
+<tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.zh-Hans.md">Claude Code 生态</a></td><td>怎么让它按步骤做？</td><td>像写菜谱一样，把步骤写成 <strong>Skill</strong>。先读 5.1–5.4，5.5–5.8 选读</td></tr>
+<tr><td><strong>A3</strong> · <a href="tracks/cli/A3-cli-production.zh-Hans.md">接进真实工作</a></td><td>怎么让它只看不改？</td><td>只给读取权限，查看它做了哪些检查</td></tr>
+<tr><td><strong>8</strong> · <a href="stages/08-agent-interfaces.zh-Hans.md">Agent 操作界面</a></td><td>怎么让它用浏览器？</td><td>请它打开指定的示例网页，核对网址</td></tr>
 </tbody>
 </table>
 </div>
@@ -102,34 +100,45 @@ cd awesome-agentic-ai-zh
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track B 路线比较">
 <table align="center">
-<thead><tr><th scope="col">顺序</th><th scope="col">这一步解决什么？</th><th scope="col">完成后你能做什么？</th></tr></thead>
+<thead><tr><th scope="col">顺序</th><th scope="col">想解决什么？</th><th scope="col">你会做什么？</th></tr></thead>
 <tbody>
-<tr><td><strong>3</strong> · <a href="stages/03-tool-use-and-hello-agent.zh-Hans.md">工具使用与第一个 Agent Loop</a></td><td>模型怎么安全调用工具并重复下一步？</td><td>做出有最大轮数、会验证参数的 Agent Loop</td></tr>
-<tr><td><strong>4</strong> · <a href="stages/04-agent-frameworks.zh-Hans.md">Workflow Graph 与 Agent 框架</a></td><td>怎么把多个步骤画成工作地图？</td><td>选择 Workflow、Agent、Graph 与 Framework</td></tr>
-<tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.zh-Hans.md">Claude Code 生态</a></td><td>MCP、Skills、Plugins、Hooks 与 Subagents 怎么合作？</td><td>组合工具、规则与可重用能力</td></tr>
-<tr><td><strong>6</strong> · <a href="stages/06-memory-rag.zh-Hans.md">Memory · RAG（Retrieval-Augmented Generation，先找相关资料，再依资料回答）</a></td><td>Agent 怎么查文件、保存与取回重要信息？</td><td>建立最小 RAG、long-term memory 与 contextual retrieval 流程</td></tr>
-<tr><td><strong>7</strong> · <a href="stages/07-multi-agent-production.zh-Hans.md">Agent 上线工程：可测、可看、可停、可恢复</a></td><td>Agent 怎么在真实环境稳定运作？</td><td>加入 Eval、观测、预算、Human-in-the-loop（HITL，人工批准）与恢复</td></tr>
-<tr><td><strong>7.5</strong> · <a href="stages/07.5-advanced-agentic-concepts.zh-Hans.md">进阶 Agentic 概念地图</a></td><td>还有哪些进阶 Pattern 值得认得？</td><td>从 12 个概念选读 PAR loop、agent-as-judge 等需要的主题</td></tr>
-<tr><td><strong>8</strong> · <a href="stages/08-agent-interfaces.zh-Hans.md">Agent 操作界面</a></td><td>Agent 怎么操作 API 以外的真实环境？</td><td>选择 Computer Use、Browser Use 或 Code Sandbox</td></tr>
+<tr><td><strong>3</strong> · <a href="stages/03-tool-use-and-hello-agent.zh-Hans.md">工具使用与第一个 Agent Loop</a></td><td>台北现在几度？</td><td>让程序先检查城市名称，再查天气。限制查询次数</td></tr>
+<tr><td><strong>4</strong> · <a href="stages/04-agent-frameworks.zh-Hans.md">Workflow Graph 与 Agent 框架</a></td><td>写草稿前要先查资料吗？</td><td>画出“先查再写”和“直接写”两条路，再用框架实现。两条路都要等人确认</td></tr>
+<tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.zh-Hans.md">Claude Code 生态</a></td><td>怎么接入自己的工具？</td><td>用 <strong>MCP</strong> 连接工具，限制它能做的事</td></tr>
+<tr><td><strong>6</strong> · <a href="stages/06-memory-rag.zh-Hans.md">记忆与文档检索</a></td><td>怎么让回答有依据？</td><td>先找文档，再根据内容回答。这叫 <strong>RAG</strong>（Retrieval-Augmented Generation）</td></tr>
+<tr><td><strong>7</strong> · <a href="stages/07-multi-agent-production.zh-Hans.md">Agent 上线工程：可测、可看、可停、可恢复</a></td><td>摘要可以直接发出吗？</td><td>检查内容（<strong>Eval</strong>），等人批准才发送。中断后能接着做</td></tr>
+<tr><td><strong>7.5</strong> · <a href="stages/07.5-advanced-agentic-concepts.zh-Hans.md">进阶设计</a></td><td>多加一道检查有用吗？</td><td>用同一批案例，比较加上检查前后的错误</td></tr>
+<tr><td><strong>8</strong> · <a href="stages/08-agent-interfaces.zh-Hans.md">Agent 操作界面</a></td><td>怎么避免点错按钮？</td><td>让程序先核对网页和操作，符合规则才执行</td></tr>
 </tbody>
 </table>
 </div>
 
-Stage 4 先看懂 **Workflow Graph**，再用 framework 把它做出来；Stage 7 加入 Eval、观测、批准与恢复，让流程稳定运行。
+**什么时候能开始做[结业项目（Capstone）](CAPSTONE.zh-Hans.md)？**　[记录学习进度](PROGRESS.zh-Hans.md)
 
-> 🔭 **学习顺序**：Stage 2 Prompt → Stage 3 **Agent Loop** → Stage 4 **Workflow Graph**／Framework → Stage 5 工具与规则 → Stage 6 **Context Engineering** → Stage 7 production。Prompt、Context、Harness、Loop、Graph 会一起工作；它们不是五层，也不是互相取代的产品世代。
+- **Track A** 通过共用基础、A1、A2、Stage 5 核心和 A3 的自我检查就可以。建议接着学 Stage 8。
+- **Track B** 要通过 Stage 0–8 各站的自我检查，包含 Stage 7.5。
 
-Track A 完成 A3 后，可开始 [Capstone 项目](CAPSTONE.zh-Hans.md)。Track B 则先完成 Stage 8（含 Stage 7.5）。用 [PROGRESS.zh-Hans.md](PROGRESS.zh-Hans.md) 记录进度。
+<details markdown="1">
+<summary>🔎 用“查天气”看懂各章的名词</summary>
+
+- **Stage 2**　“查台北气温，用摄氏度回答”就是任务说明（**Prompt**）。不给示例、给一个、给几个，分别叫 Zero-Shot、One-Shot、Few-Shot。
+- **Stage 3**　查一次、看结果，再决定要不要继续。这是 **Agent Loop**。
+- **Stage 4**　写了城市就查，没写就先问。把分支画出来就是 **Workflow Graph**。
+- **Stage 5**　可用的工具和必须遵守的规则，都是运行环境（**Harness**）的一部分。
+- **Stage 6**　选出这次要给模型的数据，叫 **Context Engineering**。长期记忆（long-term memory）可以保存你偏好的单位。给文档片段补上地名再建立索引，是上下文检索（contextual retrieval）的一种做法。
+- **Stage 7**　发送天气通知前，先等人确认（Human-in-the-loop）。
+- **Stage 7.5**　可以先规划、执行、回看结果（Plan–Act–Reflect，简称 PAR loop），也可以请另一个 Agent 按标准评分（agent-as-judge）。
+
+查一次天气，就能用上 Prompt、Context、Harness、Loop 和 Graph。它们可以互相配合，并不是五层固定的架构。
+</details>
 
 <details markdown="1">
 <summary>⏱️ 查看时间估算（安排参考，不是截止日期）</summary>
 
-- **Track A**：约 8–10 周。重点是使用现成 CLI Agent 完成工作。
-- **Track B**：主干约 16–22 周；每周投入 5–8 小时时，通常需要 5–7 个月。
-- **Stage 5** 是工具与规则 Hub：Track A 看怎么用，Track B 看怎么组合。
-- **Stage 8** 是操作界面 Hub：Track A 看怎么委派，Track B 看怎么接进自己的 Agent。
+- **Track A** 约 8–10 周。
+- **Track B** 主线约 16–22 周。每周学 5–8 小时，通常要 5–7 个月。
 
-时程只是安排参考。先完成眼前的一步，不需要一次读完整张地图。
+全图共 10 个学习站（8 个主题 Stage + Stage 0 准备关 + Stage 7.5 进阶阅读站）。
 
 </details>
 
@@ -152,34 +161,33 @@ Track A 完成 A3 后，可开始 [Capstone 项目](CAPSTONE.zh-Hans.md)。Track
 
 ## 💡 怎么学才不容易卡住？
 
-1. **一次只走一个 Stage**：先回答这一章的核心问题。
-2. **核心词与必读先看**：它们会直接用在后面的练习。
-3. **直接复制第一个命令**：先跑不连网的测试，不必抄一份空白文件。
-4. **一次只改一件事**：改完立刻再跑测试，才知道是哪个改动造成结果。
-5. **做到完成条件再往下走**：看懂不等于做得到。
+1. **先看目标**。弄清楚要做出什么，再看核心词和必读资料。
+2. **跑一次**。有代码的练习，直接复制命令跑离线测试。
+3. **只改一处再试**。比较两次结果，对照完成条件再往下走。
 
-## 📚 先收藏的学习入口
+<a id="-先收藏的学习入口"></a>
+## 📚 常用学习资源
 
-这里只放最常用入口；完整清单在 [RESOURCES.zh-Hans.md](RESOURCES.zh-Hans.md)。星号表示**学习优先顺序**，不是项目排行榜。
+星星越多，越建议先看。更多教材见[完整资源清单](RESOURCES.zh-Hans.md)。
 
 <div class="reader-reference-table" role="region" tabindex="0" aria-label="学习资源比较">
 <table align="center">
   <thead><tr><th>用途</th><th>入口</th><th>什么时候用？</th><th>重要性</th></tr></thead>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">开始</th><td><a href="resources/setup-guide.zh-Hans.md">零基础设置指南</a></td><td>第一次安装与执行</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="docs/HOW_TO_USE.md">如何使用这份教材</a></td><td>开始第一个动手练习前</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="PROGRESS.zh-Hans.md">学习进度表</a></td><td>想知道下一步或记录完成项目</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">开始</th><td><a href="resources/setup-guide.zh-Hans.md">零基础设置指南</a></td><td>第一次安装工具</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="docs/HOW_TO_USE.md">如何使用这份教材</a></td><td>准备做第一个练习</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="PROGRESS.zh-Hans.md">学习进度表</a></td><td>记下进度，找下一站</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">学习</th><td><a href="resources/glossary.zh-Hans.md">核心名词表</a></td><td>遇到 Token、RAG、MCP 等陌生词</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="examples/README.zh-Hans.md">可执行范例入口</a></td><td>想直接跑离线测试与小型案例</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="resources/cookbook.zh-Hans.md">实作 Cookbook</a></td><td>想做 Skill、MCP、Office、Zotero 或本机 LLM</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">学习</th><td><a href="resources/glossary.zh-Hans.md">核心名词表</a></td><td>查不熟悉的名词</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="examples/README.zh-Hans.md">可执行范例入口</a></td><td>跑离线测试</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="resources/cookbook.zh-Hans.md">实作 Cookbook</a></td><td>跟着示例做一个 Skill</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">查资料</th><td><a href="resources/README.zh-Hans.md">资源工具柜</a></td><td>不知道该查 Guide、Catalog 还是 Cookbook</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="RESOURCES.zh-Hans.md">完整资源清单</a></td><td>想找官方文档、课程、社群与延伸阅读</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="resources/cli-agents-guide.zh-Hans.md">CLI Agent 选择指南</a></td><td>准备走 Track A 或比较 CLI 工具</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="resources/courses.zh-Hans.md">课程与认证地图</a></td><td>分清完成证书、技能徽章和认证考试</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">查资料</th><td><a href="resources/README.zh-Hans.md">资源工具柜</a></td><td>按任务找指南或示例</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="RESOURCES.zh-Hans.md">完整资源清单</a></td><td>找官方文档、课程和社区</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="resources/cli-agents-guide.zh-Hans.md">CLI Agent 选择指南</a></td><td>比较终端工具</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="resources/courses.zh-Hans.md">课程与认证地图</a></td><td>分清课程证书、徽章和认证考试</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
   </tbody>
 </table>
 </div>
