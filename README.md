@@ -4,7 +4,7 @@
 
 <div align="center" markdown="1">
 
-![從 Stage 0–2 共用基礎分流到 CLI 與 Agent 路線，共用 Stage 5、8，再依需求選角色路線](resources/diagrams/banner.svg)
+![兩條路線共用 Stage 0–2。走 A 使用現成的 Agent，走 B 打造自己的 Agent。五個角色依需要選讀。](resources/diagrams/banner.svg)
 
 # awesome-agentic-ai-zh
 
@@ -33,24 +33,22 @@
 
 ## 🚀 現在就開始
 
-> **第一份作業**　[用 Python 讀一筆公開 GitHub 資料](stages/00-foundations.md#first-local-exercise)，並留下一筆本機 commit。不用登入或付費。
+你想使用現成的 AI Agent，還是打造自己的 Agent？
 
-1. **完全沒寫過程式**：從 [Stage 0：基礎準備](stages/00-foundations.md)開始；API 或 CLI Agent 不熟時，搭配[零基礎設定指南](resources/setup-guide.md)。
-2. **已經會 Python、Git 與 API**：從 [Stage 1：LLM 基礎](stages/01-llm-basics.md)開始。
-3. **還不確定要走哪條路**：先看下面的 Track A／Track B 選擇表。
-
-走 Track A 或 Track B 前，先確認 Stage 0–2；只走日常使用者路線的人可以直接打開角色指南。
-
-<div class="reader-route-table" role="region" tabindex="0" aria-label="依需求選擇路線">
+<div class="reader-route-table" role="region" tabindex="0" aria-label="你想使用現成的 AI Agent，還是打造自己的 Agent？">
 <table align="center">
-<thead><tr><th scope="col">你現在想做什麼？</th><th scope="col">建議路線</th><th scope="col">路線入口</th></tr></thead>
+<thead><tr><th scope="col">學習路線</th><th scope="col">你想做什麼？</th><th scope="col">從這裡開始</th></tr></thead>
 <tbody>
-<tr><td>用 Claude Code、Codex、OpenCode 等 CLI Agent 完成工作</td><td><strong>Track A — CLI Power User</strong></td><td><a href="tracks/cli/A1-cli-intro.md">A1：選一個 CLI Agent</a></td></tr>
-<tr><td>自己寫 Agent、工具迴圈、Workflow 與服務</td><td><strong>Track B — Agent Builder</strong></td><td><a href="stages/03-tool-use-and-hello-agent.md">Stage 3：第一個 Agent Loop</a></td></tr>
-<tr><td>只想在日常生活安全使用 AI，暫時不寫程式</td><td><strong>日常使用者路線</strong></td><td><a href="branches/for-everyday-users.md">日常使用者指南</a></td></tr>
+<tr><td><strong>Track A · 使用 Agent</strong></td><td>用現成的 Agent 整理文件、列出待辦事項</td><td><a href="branches/for-everyday-users.md#-個人-agent先交代目標與邊界">認識個人 Agent</a></td></tr>
+<tr><td><strong>Track B · 打造 Agent</strong></td><td>串接自己的工具和資料，讓 Agent 照你或團隊的流程工作</td><td><a href="stages/01-llm-basics.md">認識語言模型</a></td></tr>
 </tbody>
 </table>
 </div>
+
+- 想先試用？[把一則訊息寫成提醒草稿](branches/for-everyday-users.md#-第一個練習把虛構訊息變成可核對的提醒)，不用寫程式。
+- 第一次接觸 AI Agent？從 [Stage 1 認識語言模型（LLM）](stages/01-llm-basics.md)。
+- 還不熟 Python、Git 或 API？從 [Stage 0](stages/00-foundations.md) 開始，[用 Python 讀取公開資料](stages/00-foundations.md#first-local-exercise)。
+- 想在終端機用 Agent（CLI Agent），或用 API 讓程式呼叫模型？看[設定指南](resources/setup-guide.md)。
 
 <details markdown="1">
 <summary>💻 展開：下載到本機</summary>
@@ -137,17 +135,17 @@ Track A 完成 A3 後，可開始 [Capstone 專案](CAPSTONE.md)。Track B 則�
 
 ### 依你的身分繼續走
 
-![研究、開發、教學、知識工作與日常使用是五種選擇，依需求選讀，不必全部走完](resources/diagrams/branch-decision-tree.svg)
+![你想先試哪件事？挑一個練習就好，不用等到 Stage 8。](resources/diagrams/branch-decision-tree.svg)
 
-<div class="reader-route-table" role="region" tabindex="0" aria-label="依身分選擇路線">
+<div class="reader-route-table" role="region" tabindex="0" aria-label="你想先試哪件事？挑一個練習就好，不用等到 Stage 8。">
 <table align="center">
-<thead><tr><th scope="col">路線</th><th scope="col">適合誰</th><th scope="col">你會處理什麼？</th></tr></thead>
+<thead><tr><th scope="col">角色</th><th scope="col">第一個練習</th><th scope="col">做完檢查什麼？</th></tr></thead>
 <tbody>
-<tr><td>🔬 <a href="branches/for-researcher.md">研究人員</a></td><td>研究生、博後、PI</td><td>文獻證據、可重現流程、Multi-Agent Review</td></tr>
-<tr><td>💻 <a href="branches/for-developer.md">開發者</a></td><td>軟體工程師</td><td>CLI Delegation、Code Review、測試與回復</td></tr>
-<tr><td>🎓 <a href="branches/for-teacher.md">教師</a></td><td>老師、講師</td><td>備課、回饋、隱私與教學 Prompt</td></tr>
-<tr><td>📊 <a href="branches/for-knowledge-worker.md">知識工作者</a></td><td>顧問、PM、分析師</td><td>Email、會議與報告工作流程</td></tr>
-<tr><td>👥 <a href="branches/for-everyday-users.md">日常使用者</a></td><td>不一定寫程式的 AI 使用者</td><td>寫作、學習、隱私與安全使用</td></tr>
+<tr><td>研究人員</td><td><a href="branches/for-researcher.md#-第一個練習核對一篇-paper-的三個答案">核對論文中的三個答案</a></td><td>原文有證據嗎？</td></tr>
+<tr><td>開發者</td><td><a href="branches/for-developer.md#-第一個練習完成一次可回復的小改">改一句專案說明</a></td><td>只改了那一句嗎？</td></tr>
+<tr><td>教師</td><td><a href="branches/for-teacher.md#-第一個練習做一份可檢查的課堂活動草稿">設計 15 分鐘的影子實驗</a></td><td>科學解釋正確嗎？</td></tr>
+<tr><td>知識工作者</td><td><a href="branches/for-knowledge-worker.md#-第一個練習把會議紀錄變成可核對的行動表">從會議紀錄列出待辦事項</a></td><td>誰負責？何時完成？</td></tr>
+<tr><td>日常使用者</td><td><a href="branches/for-everyday-users.md#-第一個練習把虛構訊息變成可核對的提醒">寫一則提醒草稿</a></td><td>有沒有猜測時間？</td></tr>
 </tbody>
 </table>
 </div>

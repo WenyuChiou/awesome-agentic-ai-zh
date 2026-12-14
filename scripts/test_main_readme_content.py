@@ -40,11 +40,6 @@ HEADINGS = {
     ),
 }
 
-ENTRY_BOUNDARIES = {
-    "zh-TW": "走 Track A 或 Track B 前，先確認 Stage 0–2；只走日常使用者路線的人可以直接打開角色指南。",
-    "en": "Before Track A or Track B, check Stage 0–2. If you only want everyday AI use, go straight to the role guide.",
-    "zh-Hans": "走 Track A 或 Track B 前，先确认 Stage 0–2；只走日常用户路线的人可以直接打开角色指南。",
-}
 LANDING_PAGES = {
     "zh-TW": ROOT / "index.md",
     "en": ROOT / "index.en.md",
@@ -172,6 +167,10 @@ def _route_table_budget_text(table: str) -> str:
 
 def _normalized_internal_target(target: str) -> str:
     target = re.sub(r"\.(?:en|zh-Hans)(?=\.(?:md|png|svg)(?:#|$))", "", target)
+    # The five translated exercise headings and personal-agent heading have
+    # language-specific fragments. Exact destinations are checked above.
+    if target.startswith("branches/for-"):
+        target = target.partition("#")[0]
     return target.removeprefix("./")
 
 
@@ -243,7 +242,21 @@ def test_visible_mainline_keeps_reader_decisions_and_resources(locale: str, page
     visible = _without_details(text)
     positions = [visible.index(heading) for heading in HEADINGS[locale]]
     assert positions == sorted(positions)
-    assert ENTRY_BOUNDARIES[locale] in visible
+    start = _section(visible, HEADINGS[locale][1], HEADINGS[locale][2])
+    rows = re.findall(r"<tr><td>(.*?)</tr>", start)
+    assert len(rows) == 2
+    assert "Track A" in rows[0] and "branches/for-everyday-users" in rows[0]
+    assert "Track B" in rows[1] and "stages/01-llm-basics" in rows[1]
+    assert "#first-local-exercise" in start and "resources/setup-guide" in start
+    # Both entry points and the five exercises must match the site's verified anchors.
+    landing = _text(LANDING_PAGES[locale])
+    tracks = re.findall(r'<a href="([^"]+)" class="aaz-map-track">', landing)
+    assert re.findall(r'href="([^"]+)"', start) == tracks
+    roles = re.findall(r'<a href="(branches/for-[^"]+#[^"]+)">', landing)
+    table = _section(visible, "branch-decision-tree", HEADINGS[locale][3])
+    assert len(roles) == 5
+    assert re.findall(r'href="([^"]+)"', table) == roles
+    assert f"]({roles[-1]})" in start
     import markdown
     rendered = markdown.markdown(visible, extensions=["extra"])
     for term in ("AI Agent", "Track A", "Track B"):
@@ -523,7 +536,7 @@ def test_homepage_route_tables_keep_names_and_complete_visible_fields(page: Path
     visible = _without_details(_text(page))
     tables = re.findall(r'<div class="reader-route-table" role="region" tabindex="0" aria-label="[^"]+">\s*(<table.*?</table>)\s*</div>', visible, re.DOTALL)
     assert len(tables) == 5
-    for index, (table, rows) in enumerate(zip(tables, (3, 3, 5, 7, 5), strict=True)):
+    for index, (table, rows) in enumerate(zip(tables, (2, 3, 5, 7, 5), strict=True)):
         assert len(re.findall(r'<th\b', table)) == 3
         assert len(re.findall(r'<tbody>.*?<tr>', table, re.DOTALL)) == 1
         assert len(re.findall(r'<tr>', table)) == rows + 1

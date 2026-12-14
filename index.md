@@ -18,7 +18,9 @@ hide:
 
 # AI Agent 學習地圖
 
-從零開始，做一個會用工具的 AI 幫手。
+**AI Agent**（AI 代理人）是能依照你的目標，在你允許的範圍內自主執行任務的 AI 系統。
+
+從零開始，逐步學會**用現成的 AI Agent 完成工作**，或**動手打造自己的 AI Agent**。
 
 <div class="aaz-start-actions" markdown="1">
 
@@ -49,9 +51,9 @@ hide:
 ## 選一條學習路線
 
 <div class="aaz-map-lane aaz-map-lane-a">
-<a href="tracks/cli/A1-cli-intro.md" class="aaz-map-track">
+<a href="branches/for-everyday-users.md#-個人-agent先交代目標與邊界" class="aaz-map-track">
   <span class="aaz-map-letter">Track A</span>
-  <strong>用終端機裡的 AI 幫手</strong>
+  <strong>使用現成的 Agent</strong>
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
 <ol class="aaz-map-stops" role="list">
@@ -63,9 +65,9 @@ hide:
 </ol>
 </div>
 <div class="aaz-map-lane aaz-map-lane-b">
-<a href="stages/03-tool-use-and-hello-agent.md" class="aaz-map-track">
+<a href="stages/01-llm-basics.md" class="aaz-map-track">
   <span class="aaz-map-letter">Track B</span>
-  <strong>自己做一個 Agent</strong>
+  <strong>打造自己的 Agent</strong>
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
 <ol class="aaz-map-stops" role="list">
@@ -87,33 +89,42 @@ Stage 8 建議接在 A3 後，完成 A3 即可開始 Track A 的結業專題。S
 
 </div>
 
+## 你想先試哪件事？
+
+挑一個練習就好，不用等到 Stage 8。
+
+<div class="aaz-role-links">
+<ul role="list">
+<li><a href="branches/for-researcher.md#-第一個練習核對一篇-paper-的三個答案">
+    <span class="aaz-glyph aaz-glyph--researcher" aria-hidden="true"></span>
+    <span><strong>研究人員</strong> <span class="aaz-role-task">讀一篇論文，核對 AI 的回答</span></span>
+  </a></li>
+<li><a href="branches/for-developer.md#-第一個練習完成一次可回復的小改">
+    <span class="aaz-glyph aaz-glyph--developer" aria-hidden="true"></span>
+    <span><strong>開發者</strong> <span class="aaz-role-task">改一句專案說明，比對前後差異</span></span>
+  </a></li>
+<li><a href="branches/for-teacher.md#-第一個練習做一份可檢查的課堂活動草稿">
+    <span class="aaz-glyph aaz-glyph--teacher" aria-hidden="true"></span>
+    <span><strong>教師</strong> <span class="aaz-role-task">設計 15 分鐘的影子實驗</span></span>
+  </a></li>
+<li><a href="branches/for-knowledge-worker.md#-第一個練習把會議紀錄變成可核對的行動表">
+    <span class="aaz-glyph aaz-glyph--knowledge-worker" aria-hidden="true"></span>
+    <span><strong>知識工作者</strong> <span class="aaz-role-task">把會議紀錄整理成待辦清單</span></span>
+  </a></li>
+<li><a href="branches/for-everyday-users.md#-第一個練習把虛構訊息變成可核對的提醒">
+    <span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span>
+    <span><strong>日常使用者</strong> <span class="aaz-role-task">把一則訊息寫成提醒草稿</span></span>
+  </a></li>
+</ul>
+</div>
+
+AI 做完後，記得自己檢查一次。
+
 <div class="aaz-definition-anchor"><a id="-先懂一件事ai-agent-是什麼"></a></div>
 
 ## 先懂一件事：AI Agent 是什麼？
 
 **AI Agent**（AI 代理人）是能為了人的目標，自己判斷下一步並採取行動的 AI 系統。人給它目標後，它會看目前情況、必要時使用工具，再依結果繼續、修正、停止，或把控制權交還給人；它可以自動替人完成工作，但只能在規則與權限內行動。
-
-## 依你的工作找入口
-
-<div class="aaz-role-links">
-<ul role="list">
-<li><a href="branches/for-researcher.md">
-    <span class="aaz-glyph aaz-glyph--researcher" aria-hidden="true"></span> <span>研究人員</span>
-  </a></li>
-<li><a href="branches/for-developer.md">
-    <span class="aaz-glyph aaz-glyph--developer" aria-hidden="true"></span> <span>開發者</span>
-  </a></li>
-<li><a href="branches/for-teacher.md">
-    <span class="aaz-glyph aaz-glyph--teacher" aria-hidden="true"></span> <span>教師</span>
-  </a></li>
-<li><a href="branches/for-knowledge-worker.md">
-    <span class="aaz-glyph aaz-glyph--knowledge-worker" aria-hidden="true"></span> <span>知識工作者</span>
-  </a></li>
-<li><a href="branches/for-everyday-users.md">
-    <span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span> <span>日常使用者</span>
-  </a></li>
-</ul>
-</div>
 
 ## 從 Stage 0 到 Stage 8，另有 Stage 7.5 閱讀站
 

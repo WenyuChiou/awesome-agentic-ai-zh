@@ -15,28 +15,21 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_COMMIT = "20dc3fb50e3cc605c28d1847701b467f7300e477"
 NS = "{http://www.w3.org/2000/svg}"
+# The same five illustrations and card positions are used for all translations.
 LOCALES = {
-    "zh-TW": ("", (1600, 900), "依需求選擇角色路線", "研究人員、開發者、教師、知識工作者與日常使用者：依需要選一條，不必全部走完。原圖文字與接線固定，只讓對應圖示輕動。"),
-    "en": (".en", (1672, 941), "Choose a role path for your needs", "Researchers, developers, teachers, knowledge workers, and everyday users: choose what you need, not every path. Original labels and connections stay fixed; only the corresponding icons move gently."),
-    "zh-Hans": (".zh-Hans", (1600, 900), "按需选择角色路线", "研究人员、开发者、教师、知识工作者与日常用户：按需选一条，不必全部走完。原图文字与连线固定，只让对应图标轻动。"),
+    "zh-TW": ("", (1600, 900), "你想先試哪件事？", "依需求選讀。核對論文、比對文件修改、設計影子實驗、整理會議待辦或寫提醒草稿。"),
+    "en": (".en", (1600, 900), "What would you like to try first?", "Check answers against a paper, review an edit, plan a shadow experiment, list meeting tasks or draft a reminder."),
+    "zh-Hans": (".zh-Hans", (1600, 900), "你想先试哪件事？", "按需选读。核对论文、对比文档修改、设计影子实验、整理会议待办或写提醒草稿。"),
 }
-SOURCE_HASHES = {
-    "zh-TW": "3a20cc84ee4b3cb0d415e3f8cf8a2778a97ac7c92c72db7c8b44248338fec50c",
-    "en": "b645d6dc7bc732f8896d3a0ec1144b82471b40d766328924c0835414b1ee4e6b",
-    "zh-Hans": "d30fc7a7eef74ca41daf6b6d2d3170037ff47b53d4ce39f08033e395de3e1f42",
-}
+SOURCE_HASH = "3a20cc84ee4b3cb0d415e3f8cf8a2778a97ac7c92c72db7c8b44248338fec50c"
 ART_HASHES = {
-    "zh-TW": "8f92e57a66cee112a4453f810964d610fd1ded0c5aec125b01da4d3df4b147fb",
-    "en": "e03fc937df4c0ce999ed3e5e6d7b9799c3114b6a2d5bf31235dec360f74937f8",
-    "zh-Hans": "4d57bdff3c9c12d4bc856affa232019b2e952d3f02e3e93c5b364392ba230a98",
+    "zh-TW": "7acdae1eef5d200070c7d7917a789247d0d8617360957e099329d653aa5db168",
+    "en": "c83bf63e585587f1d7bbe614db7766cbb1ee9321e8215eabc931cd6841cbb1cc",
+    "zh-Hans": "349d166b181cbdaba2b752ae9fbab30eecb1a525cca49c1c3c71e567942651f6",
 }
 ROLES = ("research", "developer", "teacher", "knowledge", "everyday")
 # Crops include a small paper margin, but never the adjacent labels or borders.
-ICONS = {
-    "zh-TW": [(146,446,81,90), (445,451,111,84), (748,453,102,81), (1059,450,84,84), (1363,464,96,66)],
-    "en": [(139,428,91,108), (441,431,148,105), (768,433,127,103), (1096,432,107,100), (1416,445,120,84)],
-    "zh-Hans": [(94,433,40,48), (420,435,46,48), (735,435,47,47), (992,435,43,47), (1311,436,46,44)],
-}
+ICONS = [(146,446,81,90), (445,451,111,84), (748,453,102,81), (1059,450,84,84), (1363,464,96,66)]
 # One meaningful gesture per role, one role at a time. 16–18 seconds is still.
 POSES = (
     ((0, "rotate(0deg)"), (.35, "rotate(-5deg)"), (.7, "rotate(4deg)"), (1, "rotate(0deg)")),
@@ -75,11 +68,14 @@ def asset_path(locale, extension):
 def import_original(locale):
     from PIL import Image
 
-    relative = asset_path(locale, "png").relative_to(ROOT).as_posix()
+    relative = asset_path("zh-TW", "png").relative_to(ROOT).as_posix()
     data = subprocess.check_output(["git", "show", f"{SOURCE_COMMIT}:{relative}"], cwd=ROOT)
-    if hashlib.sha256(data).hexdigest() != SOURCE_HASHES[locale]:
+    if hashlib.sha256(data).hexdigest() != SOURCE_HASH:
         raise ValueError(f"Unexpected source artwork: {locale}")
-    with Image.open(io.BytesIO(data)) as source:
+    labelled = subprocess.check_output(
+        ["node", ROOT / "scripts/roadmap-labels.cjs", "roles", locale], input=data
+    )
+    with Image.open(io.BytesIO(labelled)) as source:
         if source.size != LOCALES[locale][1]:
             raise ValueError("Unexpected source canvas")
         output = io.BytesIO()
@@ -107,12 +103,12 @@ def build_svg(locale, art):
     _, (width, height), title, description = LOCALES[locale]
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" lang="{locale}" role="img" aria-labelledby="title desc">',
              f'<title id="title">{escape(title)}</title><desc id="desc">{escape(description)}</desc>',
-             f'<metadata>Original artwork: {SOURCE_COMMIT}; WebP quality 95; icon motion only. Existing localized labels preserved.</metadata>',
+             f'<metadata>Original artwork: {SOURCE_COMMIT}; WebP quality 95; icon motion only. Localized exercises from roadmap-labels.cjs.</metadata>',
              f'<style>{animation_css()}</style>',
              f'<image id="original-art" width="{width}" height="{height}" href="data:image/webp;base64,{base64.b64encode(art).decode("ascii")}"/>']
     with Image.open(io.BytesIO(art)) as source:
         source = source.convert("RGB")
-        for role, (x, y, w, h) in zip(ROLES, ICONS[locale], strict=True):
+        for role, (x, y, w, h) in zip(ROLES, ICONS, strict=True):
             corners = [source.getpixel(p) for p in ((x,y), (x+w-1,y), (x,y+h-1), (x+w-1,y+h-1))]
             paper = "#" + "".join(f"{int(median(c)):02x}" for c in zip(*corners))
             cx, cy = x+w/2, y+h if role == "knowledge" else y+h/2

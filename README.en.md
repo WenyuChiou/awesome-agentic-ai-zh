@@ -4,7 +4,7 @@
 
 <div align="center" markdown="1">
 
-![Stages 0–2 split into CLI and Agent paths, sharing Stages 5 and 8; choose role paths as needed](resources/diagrams/banner.en.svg)
+![Stages 0–2 are shared. Use an existing agent on Track A or build your own on Track B. The five role paths are optional.](resources/diagrams/banner.en.svg)
 
 # awesome-agentic-ai-zh
 
@@ -33,24 +33,22 @@ Start from scratch and learn to **use an existing AI agent to get work done** or
 
 ## 🚀 Start now
 
-> **Your first exercise**　[Read public GitHub data](stages/00-foundations.en.md#first-local-exercise) and commit locally. Free, no sign-in.
+Do you want to use an existing AI agent or build your own?
 
-1. **Never written code**: start at [Stage 0: Foundations](stages/00-foundations.en.md). If APIs or CLI Agents are new, use the [zero-to-setup guide](resources/setup-guide.en.md) beside it.
-2. **Already know Python, Git, and APIs**: start at [Stage 1: LLM fundamentals](stages/01-llm-basics.en.md).
-3. **Not sure which route fits**: read the Track A / Track B table below.
-
-Before Track A or Track B, check Stage 0–2. If you only want everyday AI use, go straight to the role guide.
-
-<div class="reader-route-table" role="region" tabindex="0" aria-label="Choose a route by need">
+<div class="reader-route-table" role="region" tabindex="0" aria-label="Do you want to use an existing AI agent or build your own?">
 <table align="center">
-<thead><tr><th scope="col">What do you want to do?</th><th scope="col">Route</th><th scope="col">Route entrance</th></tr></thead>
+<thead><tr><th scope="col">Track</th><th scope="col">What do you want to do?</th><th scope="col">Start here</th></tr></thead>
 <tbody>
-<tr><td>Get work done with a CLI agent — Claude Code, Codex, OpenCode</td><td><strong>Track A — CLI Power User</strong></td><td><a href="tracks/cli/A1-cli-intro.en.md">A1: Pick a CLI agent</a></td></tr>
-<tr><td>Write your own agent, tool loop, workflow, and service</td><td><strong>Track B — Agent Builder</strong></td><td><a href="stages/03-tool-use-and-hello-agent.en.md">Stage 3: First agent loop</a></td></tr>
-<tr><td>Use AI safely in daily life, no coding for now</td><td><strong>Everyday user route</strong></td><td><a href="branches/for-everyday-users.en.md">Everyday user guide</a></td></tr>
+<tr><td><strong>Track A · Use an agent</strong></td><td>Use an agent to organize documents and make a to-do list.</td><td><a href="branches/for-everyday-users.en.md#-personal-agents-define-the-goal-and-boundaries-first">Meet personal agents</a></td></tr>
+<tr><td><strong>Track B · Build an agent</strong></td><td>Connect your tools and data so the agent can follow your workflow or your team’s.</td><td><a href="stages/01-llm-basics.en.md">Explore language models</a></td></tr>
 </tbody>
 </table>
 </div>
+
+- Want to try it now? [Turn a message into a draft reminder](branches/for-everyday-users.en.md#-first-exercise-turn-a-fictional-message-into-a-checkable-reminder). No coding needed.
+- New to AI agents? [Learn about language models (LLMs) in Stage 1](stages/01-llm-basics.en.md).
+- New to Python, Git, or APIs? Start at [Stage 0](stages/00-foundations.en.md) and [read public data with Python](stages/00-foundations.en.md#first-local-exercise).
+- Want to use an agent in your terminal (CLI Agent) or call a model from your code via an API? See the [setup guide](resources/setup-guide.en.md).
 
 <details markdown="1">
 <summary>💻 Expand: clone it to your machine</summary>
@@ -137,17 +135,17 @@ The timeline is a planning aid. Finish the step in front of you; no need to read
 
 ### Keep going by who you are
 
-![Research, development, teaching, knowledge work, and everyday use are five options; choose what you need, not every path](resources/diagrams/branch-decision-tree.en.svg)
+![What would you like to try first? Pick one exercise. You can start before Stage 8.](resources/diagrams/branch-decision-tree.en.svg)
 
-<div class="reader-route-table" role="region" tabindex="0" aria-label="Choose a route by role">
+<div class="reader-route-table" role="region" tabindex="0" aria-label="What would you like to try first? Pick one exercise. You can start before Stage 8.">
 <table align="center">
-<thead><tr><th scope="col">Route</th><th scope="col">Who it fits</th><th scope="col">What you will handle</th></tr></thead>
+<thead><tr><th scope="col">Role</th><th scope="col">First exercise</th><th scope="col">What to check</th></tr></thead>
 <tbody>
-<tr><td>🔬 <a href="branches/for-researcher.en.md">Researcher</a></td><td>Grad students, postdocs, PIs</td><td>Literature evidence, reproducible pipelines, multi-agent review</td></tr>
-<tr><td>💻 <a href="branches/for-developer.en.md">Developer</a></td><td>Software engineers</td><td>CLI delegation, code review, tests and rollback</td></tr>
-<tr><td>🎓 <a href="branches/for-teacher.en.md">Teacher</a></td><td>Teachers, instructors</td><td>Lesson prep, feedback, privacy, teaching prompts</td></tr>
-<tr><td>📊 <a href="branches/for-knowledge-worker.en.md">Knowledge worker</a></td><td>Consultants, PMs, analysts</td><td>Email, meeting, reporting workflows</td></tr>
-<tr><td>👥 <a href="branches/for-everyday-users.en.md">Everyday user</a></td><td>AI users who may not code</td><td>Writing, learning, privacy, safe use</td></tr>
+<tr><td>Researchers</td><td><a href="branches/for-researcher.en.md#-first-exercise-verify-three-answers-about-one-paper">Check three answers against a paper</a></td><td>Does the paper support them?</td></tr>
+<tr><td>Developers</td><td><a href="branches/for-developer.en.md#-first-exercise-make-one-small-reversible-change">Edit a sentence in the README</a></td><td>Did anything else change?</td></tr>
+<tr><td>Teachers</td><td><a href="branches/for-teacher.en.md#-first-exercise-draft-a-classroom-activity-you-can-check">Plan a 15-minute shadow experiment</a></td><td>Is the science correct?</td></tr>
+<tr><td>Knowledge workers</td><td><a href="branches/for-knowledge-worker.en.md#-first-exercise-turn-meeting-notes-into-a-checkable-action-table">Turn meeting notes into tasks</a></td><td>Who owns each task? When is it due?</td></tr>
+<tr><td>Everyday users</td><td><a href="branches/for-everyday-users.en.md#-first-exercise-turn-a-fictional-message-into-a-checkable-reminder">Draft a reminder</a></td><td>Did the agent invent a time?</td></tr>
 </tbody>
 </table>
 </div>
