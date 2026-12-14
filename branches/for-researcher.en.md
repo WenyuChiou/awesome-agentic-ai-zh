@@ -7,19 +7,21 @@
 <!-- freshness: canonical=branches/for-researcher.md; verified_on=2026-08-29; scope=research-tools,citations,privacy,reproducibility,project-status; max_age_days=90 -->
 
 <a id="use-cases"></a>
+
 ## 📌 What this path helps you do
 
-This page does not make AI your researcher. It helps with one simpler task: **find sources, understand them, and confirm that answers are actually supported by evidence.**
+**If an AI answer cites a source, can you trust it?**
 
-- If you use a terminal or Python, come after [Track A A3](../tracks/cli/A3-cli-production.en.md) or [Track B Stage 7](../stages/07-multi-agent-production.en.md).
-- If you do not code, start with the first exercise below. You only need a browser and one public paper.
+Read two papers and compare them in a table. Then turn your curiosity into a **research question** you can test.
+
+You can [start with a browser](#research-question). No coding or installation needed. To connect the steps, see [Track A, A3](../tracks/cli/A3-cli-production.en.md) or [Track B, Stage 7](../stages/07-multi-agent-production.en.md).
 
 ## 🎯 Learning goals
-After this page, you can:
-1. Separate what AI says from what the original text says.
-2. Check each numbered reference instead of trusting an answer just because it has reference numbers.
-3. Know which data may be uploaded and which requires permission from an institution or data owner.
-4. Keep enough records for yourself or a colleague to reproduce the work.
+
+1. Compare how two studies check the evidence behind AI answers.
+2. Name the two approaches you will compare and how you will judge the result.
+3. Check each sentence of an AI answer against the source.
+4. Check whether you can upload the data. Record your sources and how you checked them.
 
 ## 🧩 Eight core terms
 - **Source**: original material used for verification, such as a paper, dataset, or research record.
@@ -31,19 +33,75 @@ After this page, you can:
 - **Private Data**: content that cannot be freely published or uploaded, such as participant data, medical records, unpublished manuscripts, or company secrets.
 - **Human Review**: a person is responsible for claims, citations, code, tables, and the final decision; AI cannot sign or assume responsibility.
 
+<a id="research-question"></a>
+
+## 🔎 From an interest to a research question
+
+**1. Find a lead.** Curious about AI citations? Search for `AI citation accuracy`. Start with the two papers below.
+
+**2. Make a table.** Read the abstracts, then open the sections listed below. For each paper, write down who checks the citations and how. Compare your notes with this table.
+
+| Paper | Who checks the citations and how? |
+|---|---|
+| [Liu et al.](https://aclanthology.org/2023.findings-emnlp.467/) §2.3–2.4 | **People** check whether the cited sources support each sentence. |
+| [Gao et al.](https://aclanthology.org/2023.emnlp-main.398/) §3.3 | **A model** compares each sentence with the cited passages to flag unsupported claims. |
+
+**3. Ask a new question.** Both studies check answers after they are written. What if the AI looked for evidence first?
+
+> With the same model, paper, and 10 questions, which approach gives more answers backed by the paper — finding a supporting sentence first or answering directly?
+
+Write a one-sentence question for your own topic. Can readers tell what you will **change**, **keep the same**, and **measure**? Check the literature to see if anyone has already answered it.
+
+### Want help organizing your notes?
+
+A **Skill** is a set of steps an AI assistant can follow. The maintainer of this guide developed [AI Research Skills and Zotero Skills](../resources/mcp-skills-catalog.en.md#13-research-workflow-skills-academic--paper--lit). Pick the tool that fits your next step.
+
+- Use `gap-to-topic` to decide if a question is worth pursuing.
+- Use `zotero-skills` to search papers already in your Zotero library.
+- Use `paper-summarize` for one paper, then `literature-triage-matrix` to compare two.
+- Use `research-design-helper` to plan how to test your idea.
+
+Check that the papers' licenses and the tool's terms allow sharing. Give the assistant the relevant passages from both papers, then paste this prompt. A regular chat tool works without any Skills.
+
+```text
+Use only the passages I provide.
+Compare Liu and Gao.
+Write one row per paper.
+Who checks the citations?
+How? Which section shows this?
+If a detail is missing, write
+“not mentioned.”
+```
+
+Check each row against the papers. If you only have the abstracts, mark anything you cannot confirm as “to check.”
+
 <a id="literature-rag--qa"></a>
 ## 🛠 First exercise: verify three answers about one paper
-Before uploading, confirm that the **license or copyright** and the **tool's terms** allow it. Publicly readable is not permission to upload a paper to another service.
 
-Use the public paper [Attention Is All You Need](https://arxiv.org/abs/1706.03762). Add the paper to a citation-capable tool and paste:
+Still choosing a topic? [Compare the two papers first](#research-question). For this exercise, check one paper with a tool that lets you open each citation.
+
+Before uploading, confirm that the **license or copyright** and the **tool's terms** allow it. Public access is not permission to upload a paper to another service.
+
+Try [Attention Is All You Need](https://arxiv.org/abs/1706.03762). Add the paper to the tool and paste this prompt.
+
 ```text
-Answer only from this paper. Attach a citation to each answer; if evidence is missing, write “unsupported” and do not guess.
-1. What problem does the paper aim to solve?
-2. What are the main parts of the proposed method?
-3. Which experiments support the result, and what limitations do the authors state?
-After answering, list the original text for each citation. Do not present your inference as an author claim.
+Use only this paper.
+Give a citation and the original
+sentence for each answer.
+If you find no evidence, write
+“unsupported.”
+Separate the authors' claims
+from your own inferences.
+
+1. What problem do they tackle?
+2. What are the main parts
+   of their method?
+3. Which experiments support
+   the results? What limits
+   do the authors mention?
 ```
-Then open each citation, read answer and original text together, and mark unsupported sentences **unsupported** instead of adding an unrelated citation.
+
+Open each citation. Check the numbers, datasets, and scope against the paper. Mark any claim the paper does not back up as **unsupported**.
 
 <a id="tier-recommendations"></a>
 ## 📚 Choose an entry point
@@ -106,12 +164,13 @@ Read in order. The first two prevent treating citations as guarantees; the next 
 </div>
 
 ## ✅ Completion check and next stop
-- [ ] I checked three answers, not just citation numbers.
+- [ ] I compared two papers in a table and wrote one testable research question.
+- [ ] I checked each of the three answers against the cited original text.
 - [ ] I found an example supported by the original or marked unsupported.
 - [ ] I did not upload unapproved Private Data.
 - [ ] I saved sources, questions, tool name, date, and my judgment.
 
-Next: use [Stage 6](../stages/06-memory-rag.en.md) for literature RAG; [Stage 7](../stages/07-multi-agent-production.en.md) for multiple agents; and the [MCP / Skills catalog](../resources/mcp-skills-catalog.en.md) for external tools.
+Next: use [Stage 6](../stages/06-memory-rag.en.md) for literature RAG; [Stage 7](../stages/07-multi-agent-production.en.md) to learn evaluation and human approval before sending; and the [MCP / Skills catalog](../resources/mcp-skills-catalog.en.md) for external tools.
 
 <details markdown="1"><summary>⏱ Expand: time, accounts, cost, and data safety</summary>
 The first exercise takes about 20–40 minutes. For Private Data, pause and confirm IRB, institutional policy, contracts, data-owner consent, and tool terms. [Gemini Notebook privacy guidance](https://support.google.com/gemininotebook/answer/17004255) says general content is not directly used to train foundation models unless feedback is provided, and feedback may be reviewed by people; this does not automatically approve research uploads. Plans, quotas, and account rules change, so check official pages rather than preserving fixed prices.

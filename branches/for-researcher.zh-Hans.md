@@ -7,19 +7,24 @@
 <!-- freshness: canonical=branches/for-researcher.md; verified_on=2026-08-29; scope=research-tools,citations,privacy,reproducibility,project-status; max_age_days=90 -->
 
 <a id="使用场景研究阶段-ai-怎么帮"></a>
+
 ## 📌 这条路帮你做什么
-这页不是让 AI 替你当研究者，而是帮你**找到资料、看懂资料，再确认答案确实有资料支持。**
-- 会用终端或 Python：完成 [Track A 的 A3](../tracks/cli/A3-cli-production.zh-Hans.md) 或 [Track B 的 Stage 7](../stages/07-multi-agent-production.zh-Hans.md) 后再来。
-- 不写代码：直接做下面的第一个练习，只需浏览器和一篇公开 paper。
+
+**AI 附了引用，就能相信它的回答吗？**
+
+从这个疑问出发，读两篇论文，做一张比较表。最后，把你想知道的事写成一句能验证的**研究问题**。
+
+有浏览器就能[开始选题](#research-question)，不用写代码或安装工具。想把步骤串起来，再看 [Track A 的 A3](../tracks/cli/A3-cli-production.zh-Hans.md) 或 [Track B 的 Stage 7](../stages/07-multi-agent-production.zh-Hans.md)。
 
 ## 🎯 学习目标
-完成这一页后，你可以：
-1. 分清“AI 说了什么”和“原文写了什么”。
-2. 逐条核对引用来源，而不是看到引用编号就相信。
-3. 知道哪些数据可以上传，哪些要先问机构或数据拥有者。
-4. 保存足够记录，让自己或同事能重新做一次。
+
+1. 比较两篇论文怎样查证同一件事。
+2. 写出要比较的两种做法，以及判断结果的标准。
+3. 回到原文，逐句核对 AI 的回答。
+4. 确认数据能否上传，记下来源和核对过程。
 
 ## 🧩 八个核心词
+
 - **Source（来源）**：用来查证的原始材料，如 paper、数据集或研究记录。
 - **Claim（主张）**：可检查的说法，例如“方法 A 在数据集 B 上更好”。
 - **Citation（引用）**：带你回到来源位置的路标，不保证来源真的支持主张。
@@ -29,19 +34,68 @@
 - **Private Data（私人资料）**：不能任意公开或上传的内容，如受试者数据、病历、未公开手稿和公司机密。
 - **Human Review（人工审查）**：由人对 claim、citation、代码、表格和最终决定负责；AI 不能替你签名或承担责任。
 
+<a id="research-question"></a>
+
+## 🔎 从兴趣找到研究问题
+
+**1. 找线索。** 想知道 AI 的引用靠不靠谱，可以搜索 `AI citation accuracy`（AI 引用准确度）。先用下面两篇练习。
+
+**2. 做一张比较表。** 先读摘要，再打开论文，找到表中标出的小节。每篇写一行，记下谁来检查、怎么判断。写完再对照下表。
+
+| 论文 | 谁来检查？怎么判断？ |
+|---|---|
+| [Liu 等人](https://aclanthology.org/2023.findings-emnlp.467/) §2.3–2.4 | **由人核对**。逐句读回答，检查引用的资料能否支持那句话。 |
+| [Gao 等人](https://aclanthology.org/2023.emnlp-main.398/) §3.3 | **用模型自动检查**。逐句比对回答和引用的段落，找出缺少根据的说法。 |
+
+**3. 换个问法。** 两篇研究都在检查写好的答案。换个角度想，如果请 AI 先找证据再回答，会有什么不同？
+
+> 用同一个模型、同一篇文章和相同的 10 道题，比较“先找原句再回答”和“直接回答”，哪种做法能让更多答案有原文支持？
+
+换成你关心的题目，写下一句话。读者能看出你要**改变什么**、**固定什么**、**怎么判断结果**吗？要知道是否已经有人回答过这个问题，还得再查文献。
+
+### 想让 AI 帮你整理？
+
+**Skill（技能）** 是写给 AI 助手的一套做事步骤。下面用本教材维护者开发的 [AI Research Skills 与 Zotero Skills](../resources/mcp-skills-catalog.zh-Hans.md#13-研究工作流-skills学术--paper--文献) 示范。用到哪一步，再选那个工具。
+
+- 选题时，用 `gap-to-topic` 检查问题是否值得追下去。
+- 找资料时，用 `zotero-skills` 搜索你已存进 Zotero 的论文。
+- 阅读时，用 `paper-summarize` 整理单篇重点，再用 `literature-triage-matrix` 比较两篇。
+- 要设计实验时，用 `research-design-helper` 说清楚怎么测。
+
+先确认论文授权和工具条款都允许分享。把两篇论文的相关段落交给助手，再贴上这段。没装 Skill 也能用一般聊天工具试。
+
+```text
+请只根据我提供的段落，
+比较 Liu 和 Gao 的研究。
+每篇一行，列出谁来检查、
+怎么判断、证据在哪一节。
+没写的地方填“未提及”。
+```
+
+回到原文核对每一行。只读到摘要时，把无法确认的细节标成“待查”。
+
 <a id="文献-rag--qa"></a>
 ## 🛠 第一个练习：核对一篇 paper 的三个答案
-上传前先确认**许可或版权**与**工具条款**都允许。paper 公开可读，不代表可以交给另一个服务。
 
-使用公开 paper：[Attention Is All You Need](https://arxiv.org/abs/1706.03762)。把 paper 加到能显示 citation 的工具，再复制：
+还没选好题目？可以先[比较两篇研究](#research-question)。这一题练习核对单篇论文，请用能点开引用的工具。
+
+上传前先确认**许可或版权**与**工具条款**都允许。论文公开可读，不代表可以交给另一个服务。
+
+这次用 [Attention Is All You Need](https://arxiv.org/abs/1706.03762)。把论文加到工具后，贴上这段。
+
 ```text
-请只根据这篇 paper 回答下面三题。每个答案都要附 citation；找不到证据就写“unsupported／未支持”，不要猜。
-1. 这篇 paper 想解决什么问题？
-2. 作者提出的方法包含哪些主要部分？
-3. 作者用哪些实验支持结果，又说了哪些限制？
-回答后，列出每个 citation 对应的 original text。不要把你的推测写成作者的 claim。
+只根据这篇论文回答。
+每题附上引用和对应的原句。
+找不到根据就写“未支持”。
+请分清作者的话和你的推测。
+
+1. 作者想解决什么问题？
+2. 方法有哪些主要部分？
+3. 哪些实验支持结果？
+   作者提到哪些限制？
 ```
-点开每个 citation，把答案和 original text 放在一起读；原文不支持的句子标成 **unsupported／未支持**，不要硬补不相干的引用。
+
+点开每个引用，对照原文的数字、数据集和适用范围。原文无法支持的说法，标为**未支持**。
 
 <a id="层级建议"></a>
 ## 📚 先选一个入口
@@ -104,12 +158,13 @@ Gemini Notebook 是 Google 于 2026-07-16 为 NotebookLM 使用的现行名称�
 </div>
 
 ## ✅ 完成检查与下一站
-- [ ] 我核对了三个答案，不只看 citation 编号。
+- [ ] 我用一张表比较两篇论文，写出一句能验证的研究问题。
+- [ ] 我逐一核对了三个答案和引用的原文。
 - [ ] 我找到一个“原文支持”或“未支持”的例子。
 - [ ] 我没有上传未获允许的 Private Data。
 - [ ] 我保存了来源、问题、工具名称、日期与自己的判断。
 
-下一站：想做文献 RAG，走 [Stage 6](../stages/06-memory-rag.zh-Hans.md)；想让多个 agent 分工，走 [Stage 7](../stages/07-multi-agent-production.zh-Hans.md)；想连接外部工具，看 [MCP／Skills catalog](../resources/mcp-skills-catalog.zh-Hans.md)。
+下一站：想做文献 RAG，走 [Stage 6](../stages/06-memory-rag.zh-Hans.md)；想学习怎样评测结果、让人确认后再发送，走 [Stage 7](../stages/07-multi-agent-production.zh-Hans.md)；想连接外部工具，看 [MCP／Skills catalog](../resources/mcp-skills-catalog.zh-Hans.md)。
 
 <details markdown="1"><summary>⏱ 展开：时间、账号、费用与数据安全</summary>
 第一个练习约需 20–40 分钟。私人数据先停下确认 IRB、机构政策、合约、数据拥有者同意与工具条款。[Gemini Notebook 隐私说明](https://support.google.com/gemininotebook/answer/17004255)称，一般内容不会直接用于训练基础模型，除非用户选择提供 feedback；feedback 可能连同内容交由人员查看。这不等于研究资料自动获准上传。付费功能、配额与机构账号规则会变化，开始前查看官方页面，不保存容易过期的固定价格。
