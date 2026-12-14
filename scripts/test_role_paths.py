@@ -214,7 +214,7 @@ VISIBLE_FIVE_STAR_COUNTS = {
 }
 
 DETAIL_COUNTS = {
-    "researcher": 3,
+    "researcher": 4,
     "developer": 3,
     "teacher": 5,
     "knowledge-worker": 3,
@@ -1530,6 +1530,17 @@ def test_research_question_has_sources_a_comparison_and_a_copyable_prompt(locale
     start, rest = visible.split(anchor)
     warmup, exercise = rest.split("## 🛠", 1)
     assert "## 📌" in start
+    suffix = "" if locale == "zh-TW" else f".{locale}"
+    assert f"../resources/diagrams/research-citation{suffix}.png" in start
+    assert "51.5%" in start and "51.5%" in warmup
+    for landing in ("research-notes", "research-check"):
+        assert f"](#{landing})" in start
+        assert warmup.count(f'id="{landing}"') == 1
+    assert "10.18653/v1/2023.findings-emnlp.467" in warmup
+    assert "2023.findings-emnlp.467.pdf#page=7" in warmup
+    assert "2023.emnlp-main.398.pdf#page=4" in warmup
+    assert "Citation Checker" in warmup
+    assert any(line.startswith("- [ ]") and "51.5%" in line for line in exercise.splitlines())
     assert "](#research-question)" in start
     assert "](#research-question)" in exercise.split("\n## ", 1)[0]
     assert "https://arxiv.org/abs/1706.03762" in exercise
@@ -1560,8 +1571,12 @@ def test_research_question_has_sources_a_comparison_and_a_copyable_prompt(locale
 def test_research_english_prompts_fit_github_mobile_copy_blocks() -> None:
     visible = _without_details(PAGES["researcher"]["en"].read_text(encoding="utf-8"))
     section = visible.split('id="research-question"', 1)[1].split("## 📚", 1)[0]
+    # Both the two visible tasks and the two optional helpers must fit.
+    assert section.count("```text") == 2
+    full = PAGES["researcher"]["en"].read_text(encoding="utf-8")
+    section = full.split('id="research-question"', 1)[1].split("## 📚", 1)[0]
     prompts = re.findall(r"```text\n(.+?)\n```", section, re.DOTALL)
-    assert len(prompts) == 2
+    assert len(prompts) == 4
     # GitHub at 320 px leaves 178 px for text beside the copy control.
     for prompt in prompts:
         assert max(len(line.expandtabs()) for line in prompt.splitlines()) <= 23

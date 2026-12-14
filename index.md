@@ -95,9 +95,9 @@ Stage 8 建議接在 A3 後，完成 A3 即可開始 Track A 的結業專題。S
 
 <div class="aaz-role-links">
 <ul role="list">
-<li><a href="branches/for-researcher.md#-第一個練習核對一篇-paper-的三個答案">
+<li><a href="branches/for-researcher.md#-這條路幫你做什麼">
     <span class="aaz-glyph aaz-glyph--researcher" aria-hidden="true"></span>
-    <span><strong>研究人員</strong> <span class="aaz-role-task">讀一篇論文，核對 AI 的回答</span></span>
+    <span><strong>研究人員</strong> <span class="aaz-role-task">核對文獻回顧中的一句話</span></span>
   </a></li>
 <li><a href="branches/for-developer.md#-第一個練習完成一次可回復的小改">
     <span class="aaz-glyph aaz-glyph--developer" aria-hidden="true"></span>

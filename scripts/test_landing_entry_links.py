@@ -49,7 +49,17 @@ def test_landing_entry_destinations(tmp_path, suffix, personal, exercise):
     ]
     choices = html.split('<div class="aaz-role-links">', 1)[1].split("</div>", 1)[0]
     links = ElementTree.fromstring(choices.strip()).findall("li/a")
-    assert [link.get("href") for link in links] == [destination(role, exercise) for role in ROLES]
+    # The researcher's opening is itself a worked example. Keep the old
+    # single-paper exercise address available to existing readers, too.
+    previous = {
+        "": "-第一個練習核對一篇-paper-的三個答案",
+        ".zh-Hans": "-第一个练习核对一篇-paper-的三个答案",
+        ".en": "-first-exercise-verify-three-answers-about-one-paper",
+    }
+    assert destination("researcher", exercise) == f"branches/for-researcher/#{previous[suffix]}"
+    assert [link.get("href") for link in links] == [
+        destination(role, "📌" if role == "researcher" else exercise) for role in ROLES
+    ]
     for link in links:
         assert link.findtext(".//strong")
         assert link.findtext('.//span[@class="aaz-role-task"]')

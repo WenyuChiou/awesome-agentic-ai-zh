@@ -24,13 +24,30 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_current_repository_stays_inside_the_delivery_ratchet() -> None:
     metrics, errors = delivery.check_delivery(ROOT)
     assert not errors
-    assert metrics.png_count == delivery.MAX_PNG_COUNT == 76
+    assert metrics.png_count == delivery.MAX_PNG_COUNT == 79
     assert delivery.MAX_TOTAL_BYTES <= 81_759_177
-    assert delivery.EXPECTED_RENDERED_DIAGRAMS == 81
-    assert delivery.EXPECTED_RENDERED_LAZY == 78
+    assert delivery.EXPECTED_RENDERED_DIAGRAMS == 84
+    assert delivery.EXPECTED_RENDERED_LAZY == 81
     assert delivery.EXPECTED_RENDERED_EAGER == 3
     assert metrics.largest_image is not None
     assert metrics.heaviest_page is not None
+
+
+def test_research_step_labels_follow_the_diagram_locale() -> None:
+    for locale, first, last in [
+        ("zh-TW", "找論文", "寫段落"),
+        ("zh-Hans", "找论文", "写段落"),
+        ("en", "Find papers", "Write &amp; cite"),
+    ]:
+        # MkDocs i18n removes the locale suffix under each language directory.
+        src = "../../resources/diagrams/research-citation.png"
+        result = hooks.enhance_diagram_html(f'<p><img alt="steps" src="{src}"></p>', locale=locale)
+        assert result.count("<span>") == 5
+        assert first in result and last in result
+        if locale == "en":
+            assert "<span>Take notes</span>" in result
+        assert result.count(f'href="{src}"') == 2
+        assert 'loading="lazy"' in result
 
 
 def test_budget_checker_reports_image_and_page_regressions() -> None:

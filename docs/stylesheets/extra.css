@@ -991,6 +991,43 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
   object-fit: contain;
   width: 100%;
 }
+.aaz-research-steps { display: none; }
+.md-typeset .aaz-diagram:has(.aaz-research-steps) {
+  max-width: 29rem;
+  margin: 1rem auto 0;
+}
+.md-typeset .aaz-diagram:has(.aaz-research-steps) img {
+  aspect-ratio: 2.54;
+  object-fit: cover;
+  object-position: 50% 61%;
+}
+@media (max-width: 600px) {
+  .md-typeset .aaz-diagram__image-link:has(.aaz-research-steps) {
+    background: #fcf9f3;
+    color: #20364b;
+    overflow: hidden;
+    padding-block: .55rem;
+    text-decoration: none;
+  }
+  /* Keep the icon row and replace its pixel labels with flowing text. */
+  .md-typeset .aaz-diagram:has(.aaz-research-steps) img {
+    aspect-ratio: 6.3;
+    object-position: 50% 56%;
+    /* Hide the four separators between the equally spaced icon centers. */
+    mask: linear-gradient(to right, transparent 10%, #000 10% 90%, transparent 90%)
+          center / 18.8% 100% repeat-x;
+    border-radius: 0;
+  }
+  .aaz-research-steps {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding-inline: 3%;
+    margin-top: .3rem;
+    font-size: clamp(13px, 3.5vw, 15px);
+    line-height: 1.35;
+    text-align: center;
+  }
+}
 .md-typeset .aaz-diagram__caption {
   font-size: .75rem;
   margin-top: .25rem;

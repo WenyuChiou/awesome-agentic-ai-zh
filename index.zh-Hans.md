@@ -95,9 +95,9 @@ Stage 8 建议接在 A3 后，完成 A3 就可以开始 Track A 的结业项目�
 
 <div class="aaz-role-links">
 <ul role="list">
-<li><a href="branches/for-researcher.zh-Hans.md#-第一个练习核对一篇-paper-的三个答案">
+<li><a href="branches/for-researcher.zh-Hans.md#-这条路帮你做什么">
     <span class="aaz-glyph aaz-glyph--researcher" aria-hidden="true"></span>
-    <span><strong>研究人员</strong> <span class="aaz-role-task">读一篇论文，核对 AI 的回答</span></span>
+    <span><strong>研究人员</strong> <span class="aaz-role-task">核对文献综述中的一句话</span></span>
   </a></li>
 <li><a href="branches/for-developer.zh-Hans.md#-第一个练习完成一次可回滚的小改">
     <span class="aaz-glyph aaz-glyph--developer" aria-hidden="true"></span>
