@@ -10,19 +10,26 @@
 
 ## 📌 這條路幫你做什麼
 
-這一頁不是要讓 AI 替你當研究者。它要幫你做一件更簡單的事：**找到資料、看懂資料，再確認答案真的有資料支持。**
+**這句話，能寫進文獻回顧嗎？**
 
-- 會用終端機或 Python：完成 [Track A 的 A3](../tracks/cli/A3-cli-production.md) 或 [Track B 的 Stage 7](../stages/07-multi-agent-production.md) 後再來。
-- 不寫程式：也可以直接做下面的第一個練習。只需要瀏覽器和一篇公開 paper。
+明天要交文獻回顧。AI 找來兩篇論文，還寫了一句話。
+
+> ⚠️ 待核對的草稿「AI 的回答正確率只有 51.5%。」
+
+兩篇論文都找得到，數字也抄對了。可是，作者算的真是「答對幾題」嗎？
+
+[找文獻](#research-question) · [做閱讀筆記](#research-notes) · [核對一句話](#research-check)
+
+![從找論文、查書目到做摘要，先對照原文，再把有證據的話寫進段落。](../resources/diagrams/research-citation.png)
+
+找不到論文，先標成「待查」。原文不支持的句子，改寫或刪掉。
 
 ## 🎯 學習目標
 
-完成這一頁後，你可以：
-
-1. 分清「AI 說了什麼」和「原文真的寫了什麼」。
-2. 逐條核對引用來源，而不是看到引用編號就相信答案。
-3. 知道哪些資料可以上傳，哪些資料要先問機構或資料擁有者。
-4. 保存足夠紀錄，讓自己或同事能重新做一次。
+1. 用瀏覽器找到兩篇論文，核對篇名、作者和年份。
+2. 各做一張筆記，記下方法、結果和原文位置。
+3. 查清楚 51.5% 的意思，寫一段有出處的文獻回顧。
+4. 從兩篇研究的差異，提出一句能驗證的研究問題。
 
 ## 🧩 八個核心詞
 
@@ -35,28 +42,136 @@
 - **Private Data（私人資料）**：不能任意公開或上傳的內容，例如受試者資料、病歷、未公開手稿與公司機密。
 - **Human Review（人工審查）**：由人對 claim、citation、程式、表格與最後決定負責。AI 不能替你簽名或承擔責任。
 
+<a id="research-question"></a>
+
+## 🔎 從興趣找到研究問題
+
+### 1. 找兩篇做法不同的論文
+
+先點開下表兩篇免費論文。找找看，誰負責核對引用？
+
+| 論文 | 怎麼查引用？ |
+|---|---|
+| [Liu](https://aclanthology.org/2023.findings-emnlp.467/) | §2.3–2.4 由人逐句核對。§4.2 報告四個搜尋引擎的結果。 |
+| [Gao](https://aclanthology.org/2023.emnlp-main.398/) | [§3.3](https://aclanthology.org/2023.emnlp-main.398.pdf#page=4) 用模型比對句子和引用段落，判斷證據是否足夠。 |
+
+### 2. 查書目，確認找對了論文
+
+**書目**就像書的版權頁，記著篇名、作者和年份。**DOI（數位物件識別碼）** 是作品的固定編號。
+
+把 `10.18653/v1/2023.findings-emnlp.467` 貼到 [Crossref](https://search.crossref.org/)，對照出版頁。第一作者是 Nelson Liu，年份是 2023。查不到 DOI 時，改用篇名和作者再找一次。
+
+<a id="research-notes"></a>
+
+### 3. 做兩張能回查的筆記
+
+書目對了，還要看作者怎麼做。先讀摘要，再到原文找方法和結果。只有摘要時，把還不能確認的細節標為「待查」。
+
+**Skill（技能）** 是助手能重複使用的一套步驟。試試維護者的 [AI Research Skills 與 Zotero Skills](../resources/mcp-skills-catalog.md#13-研究工作流-skills學術--paper--文獻)。文獻已存進 Zotero，就用 `zotero-skills` 找出來。
+
+先確認授權和工具條款允許分享。未公開的資料只留在獲准的環境。把允許分享的段落交給 `paper-summarize` 做單篇筆記，或在一般聊天工具貼上這段。
+
+```text
+只讀我提供的段落。
+Liu 和 Gao 的論文
+請各做一張筆記。
+作者想知道什麼？
+誰來檢查？怎麼判斷？
+結果和限制是什麼？
+說明每個數字的意思，
+附上小節或表格編號。
+缺資料就寫「待查」。
+```
+
+把筆記並排，或用 `literature-triage-matrix` 做比較表。每個結果都要能回到原文。
+
+<a id="research-check"></a>
+
+### 4. 對原文，找出草稿錯在哪裡
+
+打開 [Liu 等人的論文 §4.2](https://aclanthology.org/2023.findings-emnlp.467.pdf#page=7)，搜尋 `51.5%`。作者在數「答對的題目」，還是「有充分證據的陳述」？
+
+**看的是每一句話有沒有根據。** 一份回答裡可能有十句話，每句都要分開查。
+
+用 Google Antigravity 的 [Citation Checker](https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/) 時，請把**草稿、書目和原文**一起交給它。只給書目，工具無法判斷你有沒有用對數字。
+
+<details markdown="1">
+<summary>選讀：自己找文獻、請助手核對草稿</summary>
+
+想自己找？用 [Undermind](https://www.undermind.ai/) 或能搜尋的 AI 助手，試試這段。
+
+```text
+找兩篇研究，看看
+AI 的說法有沒有
+引用資料支持。
+一篇請人查，
+另一篇用模型查。
+列出篇名、作者、年份、
+原文連結和入選理由。
+缺哪一種也請註明。
+```
+
+在 [Science 專區](https://antigravity.google/use-cases/science/) 安裝 **Scientific Literature** 外掛。有篇名或 DOI 後，請 **Paper Finder** 找公開全文。
+
+查引用時，附上可分享的原文與書目，再貼這段。
+
+```text
+草稿「AI 的回答正確率
+只有 51.5%。」
+（Liu 等人，2023）
+先核對書目，再讀原文。
+哪一節提到這個數字？
+作者在算什麼？
+草稿哪幾個字需要改？
+讀不到就寫「待查」。
+```
+
+<small>Google Antigravity 的 Scientific Literature 安裝與使用說明查核 · 2026-12-14 UTC</small>
+
+</details>
+
+### 5. 把兩篇寫成一段
+
+**文獻回顧示範**
+
+> Liu 等人（2023）請人逐句檢查四個生成式搜尋引擎的回答。平均有 51.5% 的陳述得到引用資料的完整支持。Gao 等人（2023）則用模型比對句子與引用段落。
+
+這個百分比只描述第一篇研究測試的四個系統。它無法告訴我們今天的 AI 能答對幾題。
+
+<a id="想讓-ai-幫你整理"></a>
+
+### 接下來，你還想知道什麼？
+
+兩篇研究的做法不同，剛好能帶出一個**研究問題**。下面是可以試的設計，還沒有實驗結果。
+
+> 拿同樣的 10 句話和相同的引用資料，讓人和模型分開判斷證據是否充分。有幾句判斷一致？哪些句子有分歧？
+
+先查是否有人做過。需要協助時，用 `gap-to-topic` 整理還沒解答的問題，再用 `research-design-helper` 設計比較方式。
+
+想把這些步驟串起來，再看 [Track A 的 A3](../tracks/cli/A3-cli-production.md) 或 [Track B 的 Stage 7](../stages/07-multi-agent-production.md)。
+
 <a id="文獻-rag--qa"></a>
 ## 🛠 第一個練習：核對一篇 paper 的三個答案
 
-上傳前先確認 **授權或著作權** 與 **工具條款** 都允許。paper 公開可讀，不等於可以交給另一個服務。
+現在換一篇論文，試著自己查證。想先看示範，可以[回到兩篇研究](#research-question)。
 
-使用公開 paper：[Attention Is All You Need](https://arxiv.org/abs/1706.03762)。把 paper 加進能顯示 citation 的工具，再直接複製下面這段：
+上傳前先確認**授權或著作權**與**工具條款**都允許。論文公開可讀，不等於可以交給另一個服務。
+
+這次用 [Attention Is All You Need](https://arxiv.org/abs/1706.03762)。把論文加進工具後，貼上這段。
 
 ```text
-請只根據這篇 paper 回答下面三題。每個答案都要附 citation；找不到證據就寫「unsupported／未支持」，不要猜。
+只根據這篇論文回答。
+每題附上引用和原句。
+沒根據就寫「未支持」。
+請分清原文和你的推測。
 
-1. 這篇 paper 想解決什麼問題？
-2. 作者提出的方法包含哪些主要部分？
-3. 作者用哪些實驗支持結果，又說了哪些限制？
-
-回答後，列出每個 citation 對應的 original text。不要把你的推測寫成作者的 claim。
+1. 作者想解決什麼問題？
+2. 方法有哪些主要部分？
+3. 哪些實驗支持結果？
+   作者提到哪些限制？
 ```
 
-接著做三個動作：
-
-1. 點開每一個 citation。
-2. 把答案和 original text 放在一起讀；數字、資料集與適用範圍都要相同。
-3. 原文沒有支持的句子標成 **unsupported／未支持**，不要為了讓答案看起來完整而補一個不相干的引用。
+點開每個引用，對照原文的數字、資料集和適用範圍。原文無法支持的說法，標為**未支持**。
 
 <a id="層級建議"></a>
 ## 📚 先選一個入口
@@ -148,12 +263,14 @@ Gemini Notebook 是 Google 在 2026-07-16 對 NotebookLM 使用的現行名稱�
 
 ## ✅ 完成檢查與下一站
 
-- [ ] 我核對了三個答案，不只看 citation 編號。
+- [ ] 我能說明 51.5% 在算什麼，並指出原文位置。
+- [ ] 我用一張表比較兩篇論文，寫出一句能驗證的研究問題。
+- [ ] 我逐一核對了三個答案和引用的原文。
 - [ ] 我至少找到一個「原文支持」或「未支持」的例子。
 - [ ] 我沒有上傳未獲允許的私人資料。
 - [ ] 我保存了來源、問題、工具名稱、日期與自己的判斷。
 
-下一站：想做文獻 RAG，走 [Stage 6](../stages/06-memory-rag.md)；想讓多個 agent 分工，走 [Stage 7](../stages/07-multi-agent-production.md)；想把流程接到外部工具，再看 [MCP／Skills catalog](../resources/mcp-skills-catalog.md)。
+下一站：想做文獻 RAG，走 [Stage 6](../stages/06-memory-rag.md)；想學怎麼評測結果、讓人確認後再送出，走 [Stage 7](../stages/07-multi-agent-production.md)；想把流程接到外部工具，再看 [MCP／Skills catalog](../resources/mcp-skills-catalog.md)。
 
 <details markdown="1">
 <summary>⏱ 展開：時間、帳號、費用與資料安全</summary>

@@ -150,7 +150,7 @@ cd awesome-agentic-ai-zh
 <table align="center">
 <thead><tr><th scope="col">角色</th><th scope="col">第一個練習</th><th scope="col">做完檢查什麼？</th></tr></thead>
 <tbody>
-<tr><td>研究人員</td><td><a href="branches/for-researcher.md#-第一個練習核對一篇-paper-的三個答案">核對論文中的三個答案</a></td><td>原文有證據嗎？</td></tr>
+<tr><td>研究人員</td><td><a href="branches/for-researcher.md#-這條路幫你做什麼">核對文獻回顧中的一句話</a></td><td>這個數字在算什麼？</td></tr>
 <tr><td>開發者</td><td><a href="branches/for-developer.md#-第一個練習完成一次可回復的小改">改一句專案說明</a></td><td>只改了那一句嗎？</td></tr>
 <tr><td>教師</td><td><a href="branches/for-teacher.md#-第一個練習做一份可檢查的課堂活動草稿">設計 15 分鐘的影子實驗</a></td><td>科學解釋正確嗎？</td></tr>
 <tr><td>知識工作者</td><td><a href="branches/for-knowledge-worker.md#-第一個練習把會議紀錄變成可核對的行動表">從會議紀錄列出待辦事項</a></td><td>誰負責？何時完成？</td></tr>

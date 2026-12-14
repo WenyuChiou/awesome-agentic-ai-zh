@@ -7,43 +7,182 @@
 <!-- freshness: canonical=branches/for-researcher.md; verified_on=2026-08-29; scope=research-tools,citations,privacy,reproducibility,project-status; max_age_days=90 -->
 
 <a id="use-cases"></a>
+
 ## 📌 What this path helps you do
 
-This page does not make AI your researcher. It helps with one simpler task: **find sources, understand them, and confirm that answers are actually supported by evidence.**
+**Can I cite this number?**
 
-- If you use a terminal or Python, come after [Track A A3](../tracks/cli/A3-cli-production.en.md) or [Track B Stage 7](../stages/07-multi-agent-production.en.md).
-- If you do not code, start with the first exercise below. You only need a browser and one public paper.
+Your review is due tomorrow. AI finds two papers and writes this.
+
+> ⚠️ Unverified draft — “AI answers only 51.5% of questions correctly.”
+
+The number is real. What did the authors count?
+
+[Search](#research-question) · [Take notes](#research-notes) · [Check a fact](#research-check)
+
+![Find papers, verify details, take notes and check the evidence before writing.](../resources/diagrams/research-citation.en.png)
+
+Flag missing papers. Revise or remove unsupported statements.
 
 ## 🎯 Learning goals
-After this page, you can:
-1. Separate what AI says from what the original text says.
-2. Check each numbered reference instead of trusting an answer just because it has reference numbers.
-3. Know which data may be uploaded and which requires permission from an institution or data owner.
-4. Keep enough records for yourself or a colleague to reproduce the work.
+
+1. Verify two papers in a browser.
+2. Record methods, findings and locations.
+3. Explain 51.5% in a paragraph with citations.
+4. Turn a difference into a testable question.
 
 ## 🧩 Eight core terms
-- **Source**: original material used for verification, such as a paper, dataset, or research record.
-- **Claim**: a checkable statement, such as “method A performs better on dataset B.”
-- **Citation**: a signpost back to a source location; it does not guarantee that the source supports the claim.
-- **Source Verification**: open the original and check that content, scope, and limitations match the answer.
-- **Literature RAG**: retrieve passages from permitted literature, then give them to a model to answer.
-- **Reproducibility**: others can rerun comparable results from your data, steps, versions, and settings.
-- **Private Data**: content that cannot be freely published or uploaded, such as participant data, medical records, unpublished manuscripts, or company secrets.
-- **Human Review**: a person is responsible for claims, citations, code, tables, and the final decision; AI cannot sign or assume responsibility.
+
+- **Source**: original material such as a paper, dataset or lab record.
+- **Claim**: a statement you can check against evidence.
+- **Citation**: a pointer to evidence you still need to check.
+- **Source Verification**: compare your words with the original and its limits.
+- **Literature RAG**: retrieve permitted passages for a model to answer from.
+- **Reproducibility**: others can repeat your steps with the same data and settings.
+- **Private Data**: material you cannot freely share, such as unpublished drafts.
+- **Human Review**: a person checks the work and takes responsibility.
+
+<a id="research-question"></a>
+
+## 🔎 From an interest to a research question
+
+### 1. Find two papers
+
+Start with the two free papers in the table below. Who checks the evidence in each?
+
+| Paper | Who checks the evidence? |
+|---|---|
+| [Liu](https://aclanthology.org/2023.findings-emnlp.467/) | People check each statement (§2.3–2.4). See §4.2 for results. |
+| [Gao](https://aclanthology.org/2023.emnlp-main.398/) | A model compares sentences with cited passages ([§3.3](https://aclanthology.org/2023.emnlp-main.398.pdf#page=4)). |
+
+### 2. Check the record
+
+A **bibliographic record** lists a title, authors and year. A **Digital Object Identifier (DOI)** identifies a work. Look up `10.18653/v1/2023.findings-emnlp.467` in [Crossref](https://search.crossref.org/). Match the title, first author (Nelson Liu) and year (2023) to the publisher’s page. No DOI? Search by title and author.
+
+<a id="research-notes"></a>
+
+### 3. Take notes
+
+Read beyond the abstract. Mark details you can't check as unverified.
+
+A **Skill** gives an assistant repeatable steps. Try the maintainer’s [AI Research Skills and Zotero Skills](../resources/mcp-skills-catalog.en.md#13-research-workflow-skills-academic--paper--lit). Use `zotero-skills` to find saved papers.
+
+Check licenses and tool terms before sharing. Keep private data in approved systems. Use `paper-summarize` per paper or paste this into a regular chat tool with permitted excerpts.
+
+```text
+Use only my passages.
+Make separate notes
+for Liu and Gao.
+What did they ask?
+Who checked and how?
+Results and limits?
+What does each number
+measure? Name the
+section or table.
+Mark gaps unverified.
+```
+
+Compare notes side by side or with `literature-triage-matrix`. Trace each result to the paper.
+
+<a id="research-check"></a>
+
+### 4. Check the number
+
+Find `51.5%` in [Liu et al., §4.2](https://aclanthology.org/2023.findings-emnlp.467.pdf#page=7). **They checked individual statements.** One answer can contain ten.
+
+Give Google Antigravity’s [Citation Checker](https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/) your draft, reference and paper. A reference alone can’t show how you used a number.
+
+<details markdown="1">
+<summary>Optional prompts for finding papers and checking a draft</summary>
+
+To find your own papers, try this in [Undermind](https://www.undermind.ai/) or an AI assistant with search.
+
+```text
+Find two studies on
+whether citations
+support AI claims.
+One should use people,
+one a model.
+Give titles, authors,
+years, source links
+and reasons to choose
+each. Note any gaps.
+```
+
+If you use Google Antigravity, you can install **Scientific Literature** from the [Science shelf](https://antigravity.google/use-cases/science/). Give **Paper Finder** a title or DOI to look for an open copy.
+
+Attach the reference and text you may share, then paste this.
+
+```text
+Draft (Liu et al.,
+2023): “AI answers
+only 51.5% of questions
+correctly.”
+Check the reference,
+then the paper.
+Which section gives
+this figure? What
+does it measure?
+Which words need work?
+If you can't read it,
+mark it unverified.
+```
+
+<small>Google Antigravity Scientific Literature setup and usage checked · 2026-12-14 UTC</small>
+
+</details>
+
+### 5. Write one paragraph
+
+**Sample literature review**
+
+> Liu et al. (2023) asked people to check four generative search engines. On average, citations fully supported 51.5% of statements. Gao et al. (2023) used a model to compare sentences with cited passages.
+
+The percentage applies to those four systems. It tells us nothing about overall AI accuracy today.
+
+<a id="want-help-organizing-your-notes"></a>
+
+### What would you test next?
+
+**Research question** for a future experiment
+
+> Give a person and a model the same 10 statements and passages. Ask each to judge support independently. Where do they agree or differ?
+
+Check for prior work. Use `gap-to-topic` to find open questions and `research-design-helper` to plan a test.
+
+Connect the steps in [A3](../tracks/cli/A3-cli-production.en.md) or [Stage 7](../stages/07-multi-agent-production.en.md).
 
 <a id="literature-rag--qa"></a>
 ## 🛠 First exercise: verify three answers about one paper
-Before uploading, confirm that the **license or copyright** and the **tool's terms** allow it. Publicly readable is not permission to upload a paper to another service.
 
-Use the public paper [Attention Is All You Need](https://arxiv.org/abs/1706.03762). Add the paper to a citation-capable tool and paste:
+Try this yourself or [revisit the two studies](#research-question).
+
+Before uploading, confirm that the **license or copyright** and the **tool's terms** allow it. Public access is not permission to upload a paper to another service.
+
+Try [Attention Is All You Need](https://arxiv.org/abs/1706.03762). Add the paper to the tool and paste this prompt.
+
 ```text
-Answer only from this paper. Attach a citation to each answer; if evidence is missing, write “unsupported” and do not guess.
-1. What problem does the paper aim to solve?
-2. What are the main parts of the proposed method?
-3. Which experiments support the result, and what limitations do the authors state?
-After answering, list the original text for each citation. Do not present your inference as an author claim.
+Use only this paper.
+Give a citation and
+the original sentence
+for each answer.
+Without evidence,
+write “unsupported.”
+Separate the authors'
+claims from your own
+inferences.
+
+1. What problem do
+   the authors tackle?
+2. What are the main
+   parts of the method?
+3. Which experiments
+   support the results?
+   What limits do the
+   authors mention?
 ```
-Then open each citation, read answer and original text together, and mark unsupported sentences **unsupported** instead of adding an unrelated citation.
+
+Open each citation. Check the numbers, datasets, and scope against the paper. Mark any claim the paper does not back up as **unsupported**.
 
 <a id="tier-recommendations"></a>
 ## 📚 Choose an entry point
@@ -106,12 +245,14 @@ Read in order. The first two prevent treating citations as guarantees; the next 
 </div>
 
 ## ✅ Completion check and next stop
-- [ ] I checked three answers, not just citation numbers.
+- [ ] I can explain what 51.5% measures and point to the passage.
+- [ ] I compared two papers in a table and wrote one testable research question.
+- [ ] I checked each of the three answers against the cited original text.
 - [ ] I found an example supported by the original or marked unsupported.
 - [ ] I did not upload unapproved Private Data.
 - [ ] I saved sources, questions, tool name, date, and my judgment.
 
-Next: use [Stage 6](../stages/06-memory-rag.en.md) for literature RAG; [Stage 7](../stages/07-multi-agent-production.en.md) for multiple agents; and the [MCP / Skills catalog](../resources/mcp-skills-catalog.en.md) for external tools.
+Next: use [Stage 6](../stages/06-memory-rag.en.md) for literature RAG; [Stage 7](../stages/07-multi-agent-production.en.md) to learn evaluation and human approval before sending; and the [MCP / Skills catalog](../resources/mcp-skills-catalog.en.md) for external tools.
 
 <details markdown="1"><summary>⏱ Expand: time, accounts, cost, and data safety</summary>
 The first exercise takes about 20–40 minutes. For Private Data, pause and confirm IRB, institutional policy, contracts, data-owner consent, and tool terms. [Gemini Notebook privacy guidance](https://support.google.com/gemininotebook/answer/17004255) says general content is not directly used to train foundation models unless feedback is provided, and feedback may be reviewed by people; this does not automatically approve research uploads. Plans, quotas, and account rules change, so check official pages rather than preserving fixed prices.

@@ -150,7 +150,7 @@ The map has 10 learning stops (8 topic stages + the Stage 0 readiness check + th
 <table align="center">
 <thead><tr><th scope="col">Role</th><th scope="col">First exercise</th><th scope="col">What to check</th></tr></thead>
 <tbody>
-<tr><td>Researchers</td><td><a href="branches/for-researcher.en.md#-first-exercise-verify-three-answers-about-one-paper">Check three answers against a paper</a></td><td>Does the paper support them?</td></tr>
+<tr><td>Researchers</td><td><a href="branches/for-researcher.en.md#-what-this-path-helps-you-do">Check a claim in a literature review</a></td><td>What does the number measure?</td></tr>
 <tr><td>Developers</td><td><a href="branches/for-developer.en.md#-first-exercise-make-one-small-reversible-change">Edit a sentence in the README</a></td><td>Did anything else change?</td></tr>
 <tr><td>Teachers</td><td><a href="branches/for-teacher.en.md#-first-exercise-draft-a-classroom-activity-you-can-check">Plan a 15-minute shadow experiment</a></td><td>Is the science correct?</td></tr>
 <tr><td>Knowledge workers</td><td><a href="branches/for-knowledge-worker.en.md#-first-exercise-turn-meeting-notes-into-a-checkable-action-table">Turn meeting notes into tasks</a></td><td>Who owns each task? When is it due?</td></tr>

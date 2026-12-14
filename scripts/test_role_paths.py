@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from datetime import date
 from html import unescape
 from pathlib import Path
 
@@ -214,7 +215,7 @@ VISIBLE_FIVE_STAR_COUNTS = {
 }
 
 DETAIL_COUNTS = {
-    "researcher": 3,
+    "researcher": 4,
     "developer": 3,
     "teacher": 5,
     "knowledge-worker": 3,
@@ -881,10 +882,17 @@ def test_visible_path_is_progressive_and_keeps_core_terms(role: str, locale: str
 @pytest.mark.parametrize("locale", ("zh-TW", "en", "zh-Hans"))
 def test_research_copy_block_teaches_source_verification(locale: str) -> None:
     visible = _without_details(PAGES["researcher"][locale].read_text(encoding="utf-8"))
-    assert "https://arxiv.org/abs/1706.03762" in visible
-    assert len(re.findall(r"^[123]\. ", visible, flags=re.MULTILINE)) >= 3
-    for token in ("citation", "original", "unsupported"):
-        assert token.casefold() in visible.casefold()
+    exercise = visible.split("## 🛠", 1)[1].split("\n## ", 1)[0]
+    assert "https://arxiv.org/abs/1706.03762" in exercise
+    prompt = re.search(r"```text\n(.+?)\n```", exercise, re.DOTALL)
+    assert prompt and re.findall(r"^([123])\. ", prompt[1], re.MULTILINE) == ["1", "2", "3"]
+    keywords = {
+        "zh-TW": ("引用", "原句", "未支持"),
+        "en": ("citation", "original", "unsupported"),
+        "zh-Hans": ("引用", "原句", "未支持"),
+    }
+    for token in keywords[locale]:
+        assert token in prompt[1].casefold()
 
 
 @pytest.mark.parametrize("locale", ("zh-TW", "en", "zh-Hans"))
@@ -1515,6 +1523,79 @@ def test_teacher_tools_require_school_approval_and_use_current_product_names() -
         assert "support.google.com/notebooklm/" not in text
 
 
+@pytest.mark.parametrize("locale", PAGES["researcher"])
+def test_research_question_has_sources_a_comparison_and_a_copyable_prompt(locale: str) -> None:
+    visible = _without_details(PAGES["researcher"][locale].read_text(encoding="utf-8"))
+    anchor = '<a id="research-question"></a>'
+    assert visible.count(anchor) == 1
+    start, rest = visible.split(anchor)
+    warmup, exercise = rest.split("## 🛠", 1)
+    assert "## 📌" in start
+    suffix = "" if locale == "zh-TW" else f".{locale}"
+    assert f"../resources/diagrams/research-citation{suffix}.png" in start
+    assert "51.5%" in start and "51.5%" in warmup
+    for landing in ("research-notes", "research-check"):
+        assert f"](#{landing})" in start
+        assert warmup.count(f'id="{landing}"') == 1
+    assert "10.18653/v1/2023.findings-emnlp.467" in warmup
+    assert "2023.findings-emnlp.467.pdf#page=7" in warmup
+    assert "2023.emnlp-main.398.pdf#page=4" in warmup
+    assert "Citation Checker" in warmup
+    assert any(line.startswith("- [ ]") and "51.5%" in line for line in exercise.splitlines())
+    assert "](#research-question)" in start
+    assert "](#research-question)" in exercise.split("\n## ", 1)[0]
+    assert "https://arxiv.org/abs/1706.03762" in exercise
+
+    rows = [line for line in warmup.splitlines() if line.startswith("| [")]
+    assert len(rows) == 2
+    for row, paper, section in zip(
+        rows, ("2023.findings-emnlp.467", "2023.emnlp-main.398"), ("§2.3", "§3.3"), strict=True
+    ):
+        assert f"https://aclanthology.org/{paper}/" in row and section in row
+    assert re.search(r"^> .*\b10\b.*[?？]$", warmup, re.MULTILINE)
+    goal = {"zh-TW": "一句能驗證的研究問題", "en": "one testable research question",
+            "zh-Hans": "一句能验证的研究问题"}
+    assert any(line.startswith("- [ ]") and goal[locale] in line for line in exercise.splitlines())
+
+    for skill in ("gap-to-topic", "zotero-skills", "paper-summarize",
+                  "literature-triage-matrix", "research-design-helper"):
+        assert f"`{skill}`" in warmup
+    assert "mcp-skills-catalog" in warmup
+    prompt = re.search(r"```text\n(.+?)\n```", warmup, re.DOTALL)
+    assert prompt and all(name in prompt[1] for name in ("Liu", "Gao"))
+    terms = {"zh-TW": "工具條款", "en": "terms", "zh-Hans": "工具条款"}
+    chat = {"zh-TW": "一般聊天工具", "en": "regular chat tool", "zh-Hans": "一般聊天工具"}
+    for token in (terms[locale], chat[locale]):
+        assert token in warmup[:prompt.start()]
+
+
+def test_research_literature_plugin_has_a_shared_scoped_check_date() -> None:
+    dates = set()
+    for path in PAGES["researcher"].values():
+        text = path.read_text(encoding="utf-8")
+        setup = text.split("**Scientific Literature**", 1)[1].split("</details>", 1)[0]
+        match = re.search(
+            r"<small>[^<]*Scientific Literature[^<]*(\d{4}-\d{2}-\d{2}) UTC</small>", setup
+        )
+        assert match, path
+        dates.add(date.fromisoformat(match[1]))
+    assert len(dates) == 1
+
+
+def test_research_english_prompts_fit_github_mobile_copy_blocks() -> None:
+    visible = _without_details(PAGES["researcher"]["en"].read_text(encoding="utf-8"))
+    section = visible.split('id="research-question"', 1)[1].split("## 📚", 1)[0]
+    # Both the two visible tasks and the two optional helpers must fit.
+    assert section.count("```text") == 2
+    full = PAGES["researcher"]["en"].read_text(encoding="utf-8")
+    section = full.split('id="research-question"', 1)[1].split("## 📚", 1)[0]
+    prompts = re.findall(r"```text\n(.+?)\n```", section, re.DOTALL)
+    assert len(prompts) == 4
+    # GitHub at 320 px leaves 178 px for text beside the copy control.
+    for prompt in prompts:
+        assert max(len(line.expandtabs()) for line in prompt.splitlines()) <= 23
+
+
 def test_public_access_is_not_treated_as_upload_permission() -> None:
     required = {
         "zh-TW": ("授權或著作權", "工具條款", "公開可讀，不等於"),
@@ -1527,9 +1608,9 @@ def test_public_access_is_not_treated_as_upload_permission() -> None:
         "zh-Hans": "公开 paper 可以直接使用",
     }
     import_action = {
-        "zh-TW": "把 paper 加進",
+        "zh-TW": "把論文加進",
         "en": "Add the paper",
-        "zh-Hans": "把 paper 加到",
+        "zh-Hans": "把论文加到",
     }
     for locale, page in PAGES["researcher"].items():
         text = page.read_text(encoding="utf-8")

@@ -95,9 +95,9 @@ Pick one exercise. You can start before Stage 8.
 
 <div class="aaz-role-links">
 <ul role="list">
-<li><a href="branches/for-researcher.en.md#-first-exercise-verify-three-answers-about-one-paper">
+<li><a href="branches/for-researcher.en.md#-what-this-path-helps-you-do">
     <span class="aaz-glyph aaz-glyph--researcher" aria-hidden="true"></span>
-    <span><strong>Researchers</strong> <span class="aaz-role-task">Check AI answers against a paper.</span></span>
+    <span><strong>Researchers</strong> <span class="aaz-role-task">Check a claim in a literature review</span></span>
   </a></li>
 <li><a href="branches/for-developer.en.md#-first-exercise-make-one-small-reversible-change">
     <span class="aaz-glyph aaz-glyph--developer" aria-hidden="true"></span>

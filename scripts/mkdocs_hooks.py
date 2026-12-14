@@ -133,6 +133,12 @@ _ANIMATED_ROLE_DIAGRAMS = {
 _EAGER_DIAGRAMS = {
     "banner.png", "banner.en.png", "banner.zh-Hans.png", *_ANIMATED_BANNERS
 }
+_RESEARCH_STEPS = {
+    "zh-TW": ("找論文", "查書目", "做摘要", "對原文", "寫段落"),
+    "zh-Hans": ("找论文", "查书目", "做摘要", "对原文", "写段落"),
+    "en": ("Find papers", "Check details", "Take notes", "Verify claims", "Write & cite"),
+}
+
 _FULL_SIZE_LABELS = {
     "zh-TW": "開啟原圖（新分頁）",
     "en": "Open full-size image (new tab)",
@@ -509,10 +515,15 @@ def enhance_diagram_html(content: str, *, locale: str) -> str:
 
         alt = _attribute(image, "alt") or "diagram"
         aria_label = html_lib.escape(f"{label}: {alt}", quote=True)
+        # On narrow screens the five labels in the bitmap would be tiny.
+        mobile_steps = ""
+        if basename == "research-citation.png" and locale in _RESEARCH_STEPS:
+            labels = "".join(f"<span>{html_lib.escape(step)}</span>" for step in _RESEARCH_STEPS[locale])
+            mobile_steps = f'<span class="aaz-research-steps" aria-hidden="true">{labels}</span>'
         return (
             '<figure class="aaz-diagram">\n'
             f'<a class="aaz-diagram__image-link" href="{src}" target="_blank" '
-            f'rel="noopener" aria-label="{aria_label}">{image}</a>\n'
+            f'rel="noopener" aria-label="{aria_label}">{image}{mobile_steps}</a>\n'
             '<figcaption class="aaz-diagram__caption">'
             f'<a href="{src}" target="_blank" rel="noopener">{label}</a>'
             "</figcaption>\n"

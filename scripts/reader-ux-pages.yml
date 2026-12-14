@@ -2588,7 +2588,7 @@ pages:
       en: 8840
       zh-Hans: 5973
     max_open_details: 0
-    required_details_count: 3
+    required_details_count: 4
     visible_section_order:
       - purpose
       - learning-goals
