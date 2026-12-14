@@ -1540,7 +1540,10 @@ def test_research_question_has_sources_a_comparison_and_a_copyable_prompt(locale
         rows, ("2023.findings-emnlp.467", "2023.emnlp-main.398"), ("§2.3", "§3.3"), strict=True
     ):
         assert f"https://aclanthology.org/{paper}/" in row and section in row
-    assert re.search(r"^> .*\b10\b", warmup, re.MULTILINE)
+    assert re.search(r"^> .*\b10\b.*[?？]$", warmup, re.MULTILINE)
+    goal = {"zh-TW": "一句能驗證的研究問題", "en": "one testable research question",
+            "zh-Hans": "一句能验证的研究问题"}
+    assert any(line.startswith("- [ ]") and goal[locale] in line for line in exercise.splitlines())
 
     for skill in ("gap-to-topic", "zotero-skills", "paper-summarize",
                   "literature-triage-matrix", "research-design-helper"):
@@ -1552,6 +1555,16 @@ def test_research_question_has_sources_a_comparison_and_a_copyable_prompt(locale
     chat = {"zh-TW": "一般聊天工具", "en": "regular chat tool", "zh-Hans": "一般聊天工具"}
     for token in (terms[locale], chat[locale]):
         assert token in warmup[:prompt.start()]
+
+
+def test_research_english_prompts_fit_github_mobile_copy_blocks() -> None:
+    visible = _without_details(PAGES["researcher"]["en"].read_text(encoding="utf-8"))
+    section = visible.split('id="research-question"', 1)[1].split("## 📚", 1)[0]
+    prompts = re.findall(r"```text\n(.+?)\n```", section, re.DOTALL)
+    assert len(prompts) == 2
+    # GitHub at 320 px leaves 178 px for text beside the copy control.
+    for prompt in prompts:
+        assert max(len(line.expandtabs()) for line in prompt.splitlines()) <= 23
 
 
 def test_public_access_is_not_treated_as_upload_permission() -> None:

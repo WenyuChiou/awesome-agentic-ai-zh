@@ -43,8 +43,8 @@ You can [start with a browser](#research-question). No coding or installation ne
 
 | Paper | Who checks the citations and how? |
 |---|---|
-| [Liu et al.](https://aclanthology.org/2023.findings-emnlp.467/) §2.3–2.4 | **People** check whether the cited sources support each sentence. |
-| [Gao et al.](https://aclanthology.org/2023.emnlp-main.398/) §3.3 | **A model** compares each sentence with the cited passages to flag unsupported claims. |
+| [Liu](https://aclanthology.org/2023.findings-emnlp.467/) | §2.3–2.4 · **People** check whether the cited sources support each sentence. |
+| [Gao](https://aclanthology.org/2023.emnlp-main.398/) | §3.3 · **A model** compares each sentence with the cited passages to flag unsupported claims. |
 
 **3. Ask a new question.** Both studies check answers after they are written. What if the AI looked for evidence first?
 
@@ -64,13 +64,15 @@ A **Skill** is a set of steps an AI assistant can follow. The maintainer of this
 Check that the papers' licenses and the tool's terms allow sharing. Give the assistant the relevant passages from both papers, then paste this prompt. A regular chat tool works without any Skills.
 
 ```text
-Use only the passages I provide.
+Use only my passages.
 Compare Liu and Gao.
-Write one row per paper.
-Who checks the citations?
-How? Which section shows this?
-If a detail is missing, write
-“not mentioned.”
+Use one row per paper.
+
+Who checks citations?
+How do they check?
+Which section says so?
+For missing details,
+write “not mentioned.”
 ```
 
 Check each row against the papers. If you only have the abstracts, mark anything you cannot confirm as “to check.”
@@ -86,19 +88,23 @@ Try [Attention Is All You Need](https://arxiv.org/abs/1706.03762). Add the paper
 
 ```text
 Use only this paper.
-Give a citation and the original
-sentence for each answer.
-If you find no evidence, write
-“unsupported.”
-Separate the authors' claims
-from your own inferences.
+Give a citation and
+the original sentence
+for each answer.
+Without evidence,
+write “unsupported.”
+Separate the authors'
+claims from your own
+inferences.
 
-1. What problem do they tackle?
-2. What are the main parts
-   of their method?
-3. Which experiments support
-   the results? What limits
-   do the authors mention?
+1. What problem do
+   the authors tackle?
+2. What are the main
+   parts of the method?
+3. Which experiments
+   support the results?
+   What limits do the
+   authors mention?
 ```
 
 Open each citation. Check the numbers, datasets, and scope against the paper. Mark any claim the paper does not back up as **unsupported**.
