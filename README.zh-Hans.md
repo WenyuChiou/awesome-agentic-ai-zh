@@ -47,7 +47,8 @@
 
 - 想先试用？[把一条消息写成提醒草稿](branches/for-everyday-users.zh-Hans.md#-第一个练习把虚构消息变成可核对的提醒)，不用写代码。
 - 第一次接触 AI Agent？从 [Stage 1 认识语言模型（LLM）](stages/01-llm-basics.zh-Hans.md)。
-- 想写代码，还不熟悉 Python、Git 或 API？从 [Stage 0](stages/00-foundations.zh-Hans.md) 开始，[用 Python 读取公开数据](stages/00-foundations.zh-Hans.md#first-local-exercise)。需要安装工具时，请看[设置指南](resources/setup-guide.zh-Hans.md)。
+- 还不熟悉 Python、Git 或 API？从 [Stage 0](stages/00-foundations.zh-Hans.md) 开始，[用 Python 读取公开数据](stages/00-foundations.zh-Hans.md#first-local-exercise)。
+- 想在终端里用 Agent（CLI Agent），或用 API 让程序调用模型？看[设置指南](resources/setup-guide.zh-Hans.md)。
 
 <details markdown="1">
 <summary>💻 展开：下载到本机</summary>

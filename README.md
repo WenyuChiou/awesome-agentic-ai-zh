@@ -47,7 +47,8 @@
 
 - 想先試用？[把一則訊息寫成提醒草稿](branches/for-everyday-users.md#-第一個練習把虛構訊息變成可核對的提醒)，不用寫程式。
 - 第一次接觸 AI Agent？從 [Stage 1 認識語言模型（LLM）](stages/01-llm-basics.md)。
-- 想寫程式，還不熟 Python、Git 或 API？從 [Stage 0](stages/00-foundations.md) 開始，[用 Python 讀取公開資料](stages/00-foundations.md#first-local-exercise)。需要安裝工具時，請看[設定指南](resources/setup-guide.md)。
+- 還不熟 Python、Git 或 API？從 [Stage 0](stages/00-foundations.md) 開始，[用 Python 讀取公開資料](stages/00-foundations.md#first-local-exercise)。
+- 想在終端機用 Agent（CLI Agent），或用 API 讓程式呼叫模型？看[設定指南](resources/setup-guide.md)。
 
 <details markdown="1">
 <summary>💻 展開：下載到本機</summary>

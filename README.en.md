@@ -47,7 +47,8 @@ Do you want to use an existing AI agent or build your own?
 
 - Want to try it now? [Turn a message into a draft reminder](branches/for-everyday-users.en.md#-first-exercise-turn-a-fictional-message-into-a-checkable-reminder). No coding needed.
 - New to AI agents? [Learn about language models (LLMs) in Stage 1](stages/01-llm-basics.en.md).
-- New to Python, Git, or APIs? Start at [Stage 0](stages/00-foundations.en.md) and [read public data with Python](stages/00-foundations.en.md#first-local-exercise). See the [setup guide](resources/setup-guide.en.md) for installation help.
+- New to Python, Git, or APIs? Start at [Stage 0](stages/00-foundations.en.md) and [read public data with Python](stages/00-foundations.en.md#first-local-exercise).
+- Want to use an agent in your terminal (CLI Agent) or call a model from your code via an API? See the [setup guide](resources/setup-guide.en.md).
 
 <details markdown="1">
 <summary>💻 Expand: clone it to your machine</summary>
