@@ -27,15 +27,9 @@
 
 ## 🎯 What does this map help you do?
 
-An **AI Agent** is an AI system that can decide what to do next and take action toward a person's goal. It reads the situation, chooses the next step, and uses tools when needed; based on the result, it continues, corrects course, stops, or hands control back. It can do work automatically, but only within a person's rules and permissions. A one-shot chatbot or fixed script is not necessarily an Agent. The map covers three things in order:
+An **AI Agent** is an AI system that can work toward your goal on its own, within the limits you set.
 
-1. **Get the basics**: what an LLM (Large Language Model, reads and writes language), a prompt, an API (Application Programming Interface, programs request a service), and a token are.
-2. **Then build something**: let a model call tools, run an agent loop, read documents, remember things.
-3. **Then make it reliable**: add permissions, Eval, human approval, observability, and failure recovery.
-
-**Roadmap, resources, and small runnable examples.** When a model connection is needed, choose local or cloud. For depth, see [Datawhale Hello-Agents](https://github.com/datawhalechina/hello-agents).
-
-Chapters explain important terms in plain language at first use. Forgot one? See the [glossary](resources/glossary.en.md).
+Start from scratch and learn to **use an existing AI agent to get work done** or **build your own**.
 
 ## 🚀 Start now
 
