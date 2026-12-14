@@ -33,10 +33,10 @@ Learn to **delegate routine work** and **check the results**. You decide when yo
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Your goal">
 <table align="center">
-<thead><tr><th scope="col">Your goal</th><th scope="col">First step</th><th scope="col">Start here</th></tr></thead>
+<thead><tr><th scope="col">Your goal</th><th scope="col">First step</th></tr></thead>
 <tbody>
-<tr><td><strong>Use an existing agent</strong></td><td>Ask your usual AI assistant to turn a message into a draft reminder.</td><td><a href="branches/for-everyday-users.en.md#-first-exercise-turn-a-fictional-message-into-a-checkable-reminder">Draft a reminder (no code)</a></td></tr>
-<tr><td><strong>Build your own agent</strong></td><td>Write a program that asks a language model a question and shows its reply.</td><td><a href="stages/01-llm-basics.en.md">Stage 1 · Language models</a></td></tr>
+<tr><td><strong>Use an agent</strong></td><td>Ask your AI assistant to <a href="branches/for-everyday-users.en.md#-first-exercise-turn-a-fictional-message-into-a-checkable-reminder">draft a reminder</a> from a message (no code).</td></tr>
+<tr><td><strong>Build your own agent</strong></td><td>In <a href="stages/01-llm-basics.en.md">Stage 1</a>, use code to ask a language model a question.</td></tr>
 </tbody>
 </table>
 </div>

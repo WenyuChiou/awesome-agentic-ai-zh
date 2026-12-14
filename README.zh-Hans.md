@@ -33,10 +33,10 @@
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="你想做什么？">
 <table align="center">
-<thead><tr><th scope="col">你想做什么？</th><th scope="col">第一步</th><th scope="col">从这里开始</th></tr></thead>
+<thead><tr><th scope="col">你想做什么？</th><th scope="col">第一步</th></tr></thead>
 <tbody>
-<tr><td><strong>用现成的 Agent</strong></td><td>把一条消息交给你常用的 AI 助手，请它写成提醒草稿。</td><td><a href="branches/for-everyday-users.zh-Hans.md#-第一个练习把虚构消息变成可核对的提醒">试写提醒（不用写代码）</a></td></tr>
-<tr><td><strong>打造自己的 Agent</strong></td><td>先用代码问语言模型一个问题，看看它怎么回答。</td><td><a href="stages/01-llm-basics.zh-Hans.md">Stage 1 语言模型</a></td></tr>
+<tr><td><strong>用现成的 Agent</strong></td><td>请常用的 AI 助手<a href="branches/for-everyday-users.zh-Hans.md#-第一个练习把虚构消息变成可核对的提醒">把一条消息写成提醒草稿</a>，不用写代码。</td></tr>
+<tr><td><strong>打造自己的 Agent</strong></td><td>跟着 <a href="stages/01-llm-basics.zh-Hans.md">Stage 1</a> 用代码问语言模型一个问题。</td></tr>
 </tbody>
 </table>
 </div>

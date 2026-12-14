@@ -150,10 +150,12 @@ def _section(text: str, start: str, end: str) -> str:
 
 def _route_table_budget_text(table: str) -> str:
     """Exclude route layout markup while retaining every word and URL target."""
+    columns = len(re.findall(r"<th\b", table))
+    assert columns in (2, 3)
     rows = []
     for row in re.findall(r"<tr>(.*?)</tr>", table, flags=re.DOTALL):
         cells = re.findall(r"<t[hd]\b[^>]*>(.*?)</t[hd]>", row, flags=re.DOTALL)
-        assert len(cells) == 3, "Route accounting must retain all three fields"
+        assert len(cells) == columns, "Route accounting must retain every field"
         values = []
         for cell in cells:
             cell = re.sub(r'<a href="([^"]+)">(.*?)</a>', r'[\2](\1)', cell, flags=re.DOTALL)
@@ -162,7 +164,7 @@ def _route_table_budget_text(table: str) -> str:
             values.append(unescape(re.sub(r'<[^>]+>', '', cell)).strip())
         rows.append('| ' + ' | '.join(values) + ' |')
     assert rows
-    return '\n'.join([rows[0], '|---|---|---|', *rows[1:]])
+    return '\n'.join([rows[0], '|' + '---|' * columns, *rows[1:]])
 
 
 def _normalized_internal_target(target: str) -> str:
@@ -591,10 +593,15 @@ def test_homepage_route_tables_keep_names_and_complete_visible_fields(page: Path
     tables = re.findall(r'<div class="reader-route-table" role="region" tabindex="0" aria-label="[^"]+">\s*(<table.*?</table>)\s*</div>', visible, re.DOTALL)
     assert len(tables) == 5
     for index, (table, rows) in enumerate(zip(tables, (2, 3, 5, 7, 5), strict=True)):
-        assert len(re.findall(r'<th\b', table)) == 3
+        # The first table embeds the link in the action to fit narrow GitHub views.
+        columns = 2 if index == 0 else 3
+        assert len(re.findall(r'<th\b', table)) == columns
+        if index == 0:
+            actions = re.findall(r'<tr><td><strong>[^<]+</strong></td><td>(.*?)</td></tr>', table)
+            assert len(actions) == rows and all(action.count('<a href=') == 1 for action in actions)
         assert len(re.findall(r'<tbody>.*?<tr>', table, re.DOTALL)) == 1
         assert len(re.findall(r'<tr>', table)) == rows + 1
-        assert len(re.findall(r'<td\b', table)) == rows * 3
+        assert len(re.findall(r'<td\b', table)) == rows * columns
         if index in (1, 2):
             assert 'width="260"' in table
         if index == 3:
