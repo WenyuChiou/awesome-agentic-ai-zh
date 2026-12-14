@@ -705,7 +705,7 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
 
   .md-typeset .aaz-intro .aaz-start-actions {
     align-self: center;
-    grid-area: 2 / 2 / 4 / 3;
+    grid-area: 2 / 2 / 5 / 3;
   }
 }
 
@@ -846,7 +846,7 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
 .md-typeset .aaz-role-links ul {
   display: grid;
   gap: .45rem;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.7rem), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   list-style: none;
   margin: 0 0 .4rem;
   padding: 0;
@@ -872,6 +872,28 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
 }
 
 .md-typeset .aaz-role-links .aaz-glyph { --aaz-glyph-size: clamp(1.8rem, 5vw, 2.4rem); }
+
+.md-typeset .aaz-role-task {
+  color: var(--aaz-muted);
+  display: block;
+  font-size: .75rem;
+  font-weight: 400;
+  line-height: 1.45;
+  margin-block-start: .15rem;
+  text-wrap: pretty;
+}
+
+@media (min-width: 54rem) {
+  .md-typeset .aaz-role-links ul {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .md-typeset .aaz-landing .aaz-role-links a {
+    flex-direction: column;
+    padding-block: .7rem;
+    text-align: center;
+  }
+}
 
 .md-typeset .aaz-landing .aaz-role-links a:hover {
   border-color: var(--aaz-link);

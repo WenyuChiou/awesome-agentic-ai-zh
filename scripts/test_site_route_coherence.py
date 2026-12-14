@@ -195,8 +195,10 @@ def test_readme_keeps_shared_foundation_and_track_b_order(
     locale: str, config: dict[str, object]
 ) -> None:
     text = read(locale_path("README", str(config["suffix"])))
+    # Quick links can lead straight to a task. The formal map still starts at 0.
+    foundation = between(text, "resources/diagrams/learning-map", str(config["track_a"]))
     assert_in_order(
-        text,
+        foundation,
         (
             "stages/00-foundations",
             "stages/01-llm-basics",

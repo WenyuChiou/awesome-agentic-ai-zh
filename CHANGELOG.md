@@ -6,6 +6,10 @@ Format: `YYYY-MM-DD · category · 1-line summary (commit-sha)`.
 
 ---
 
+## 2026-12-14
+
+- **content / README、文件站** · 三語首頁先選「使用現成的 Agent」或「打造自己的 Agent」。保留免寫程式的提醒練習與 Python 入口。沿用原版分岔動畫，五個角色可直接前往各自的第一個練習，同步更新三語靜態圖。
+
 ## 2026-12-13
 
 - **content / README** · 三語開頭用兩句話說明 AI Agent 是什麼，以及讀者可以學會用現成的 Agent 完成工作，或動手打造自己的 Agent。

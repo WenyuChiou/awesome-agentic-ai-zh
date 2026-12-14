@@ -18,7 +18,9 @@ hide:
 
 # AI Agent 学习地图
 
-从零开始，做一个会用工具的 AI 帮手。
+**AI Agent**（AI 智能体）是能根据你的目标，在你允许的范围内自主执行任务的 AI 系统。
+
+从零开始，逐步学会**用现成的 AI Agent 完成工作**，或**动手打造自己的 AI Agent**。
 
 <div class="aaz-start-actions" markdown="1">
 
@@ -49,9 +51,9 @@ hide:
 ## 选一条学习路线
 
 <div class="aaz-map-lane aaz-map-lane-a">
-<a href="tracks/cli/A1-cli-intro.zh-Hans.md" class="aaz-map-track">
+<a href="branches/for-everyday-users.zh-Hans.md#-个人-agent先说明目标与边界" class="aaz-map-track">
   <span class="aaz-map-letter">Track A</span>
-  <strong>用终端里的 AI 帮手</strong>
+  <strong>使用现成的 Agent</strong>
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
 <ol class="aaz-map-stops" role="list">
@@ -63,9 +65,9 @@ hide:
 </ol>
 </div>
 <div class="aaz-map-lane aaz-map-lane-b">
-<a href="stages/03-tool-use-and-hello-agent.zh-Hans.md" class="aaz-map-track">
+<a href="stages/01-llm-basics.zh-Hans.md" class="aaz-map-track">
   <span class="aaz-map-letter">Track B</span>
-  <strong>自己做一个 Agent</strong>
+  <strong>打造自己的 Agent</strong>
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
 <ol class="aaz-map-stops" role="list">
@@ -87,33 +89,42 @@ Stage 8 建议接在 A3 后，完成 A3 就可以开始 Track A 的结业项目�
 
 </div>
 
+## 你想先试哪件事？
+
+挑一个练习就好，不用等到 Stage 8。
+
+<div class="aaz-role-links">
+<ul role="list">
+<li><a href="branches/for-researcher.zh-Hans.md#-第一个练习核对一篇-paper-的三个答案">
+    <span class="aaz-glyph aaz-glyph--researcher" aria-hidden="true"></span>
+    <span><strong>研究人员</strong> <span class="aaz-role-task">读一篇论文，核对 AI 的回答</span></span>
+  </a></li>
+<li><a href="branches/for-developer.zh-Hans.md#-第一个练习完成一次可回滚的小改">
+    <span class="aaz-glyph aaz-glyph--developer" aria-hidden="true"></span>
+    <span><strong>开发者</strong> <span class="aaz-role-task">改一句项目说明，对比修改前后</span></span>
+  </a></li>
+<li><a href="branches/for-teacher.zh-Hans.md#-第一个练习做一份可检查的课堂活动草稿">
+    <span class="aaz-glyph aaz-glyph--teacher" aria-hidden="true"></span>
+    <span><strong>教师</strong> <span class="aaz-role-task">设计 15 分钟的影子实验</span></span>
+  </a></li>
+<li><a href="branches/for-knowledge-worker.zh-Hans.md#-第一个练习把会议记录变成可核对的行动表">
+    <span class="aaz-glyph aaz-glyph--knowledge-worker" aria-hidden="true"></span>
+    <span><strong>知识工作者</strong> <span class="aaz-role-task">把会议记录整理成待办清单</span></span>
+  </a></li>
+<li><a href="branches/for-everyday-users.zh-Hans.md#-第一个练习把虚构消息变成可核对的提醒">
+    <span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span>
+    <span><strong>日常用户</strong> <span class="aaz-role-task">把一条消息写成提醒草稿</span></span>
+  </a></li>
+</ul>
+</div>
+
+AI 做完后，记得自己检查一次。
+
 <div class="aaz-definition-anchor"><a id="-先懂一件事ai-agent-是什么"></a></div>
 
 ## 先懂一件事：AI Agent 是什么？
 
 **AI Agent**（AI 智能体）是能为了人的目标，自己判断下一步并采取行动的 AI 系统。人给它目标后，它会读取当前情况、需要时使用工具，再根据结果继续、修正、停止，或把控制权交还给人；它可以自动替人完成工作，但只能在规则和权限内行动。
-
-## 按你的工作找入口
-
-<div class="aaz-role-links">
-<ul role="list">
-<li><a href="branches/for-researcher.zh-Hans.md">
-    <span class="aaz-glyph aaz-glyph--researcher" aria-hidden="true"></span> <span>研究人员</span>
-  </a></li>
-<li><a href="branches/for-developer.zh-Hans.md">
-    <span class="aaz-glyph aaz-glyph--developer" aria-hidden="true"></span> <span>开发者</span>
-  </a></li>
-<li><a href="branches/for-teacher.zh-Hans.md">
-    <span class="aaz-glyph aaz-glyph--teacher" aria-hidden="true"></span> <span>教师</span>
-  </a></li>
-<li><a href="branches/for-knowledge-worker.zh-Hans.md">
-    <span class="aaz-glyph aaz-glyph--knowledge-worker" aria-hidden="true"></span> <span>知识工作者</span>
-  </a></li>
-<li><a href="branches/for-everyday-users.zh-Hans.md">
-    <span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span> <span>日常用户</span>
-  </a></li>
-</ul>
-</div>
 
 ## 从 Stage 0 到 Stage 8，另有 Stage 7.5 阅读站
 

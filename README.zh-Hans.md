@@ -4,7 +4,7 @@
 
 <div align="center" markdown="1">
 
-![从 Stage 0–2 共用基础分流到 CLI 与 Agent 路线，共用 Stage 5、8，再按需选择角色路线](resources/diagrams/banner.zh-Hans.svg)
+![两条路线共用 Stage 0–2。走 A 使用现成的 Agent，走 B 打造自己的 Agent。五个角色按需选读。](resources/diagrams/banner.zh-Hans.svg)
 
 # awesome-agentic-ai-zh
 
@@ -33,24 +33,21 @@
 
 ## 🚀 现在就开始
 
-> **第一份作业**　[用 Python 读取一条公开 GitHub 数据](stages/00-foundations.zh-Hans.md#first-local-exercise)，留下一条本地 commit。不用登录或付费。
+你想使用现成的 AI Agent，还是打造自己的 Agent？
 
-1. **完全没写过程序**：从 [Stage 0：基础准备](stages/00-foundations.zh-Hans.md)开始；API 或 CLI Agent 不熟时，搭配[零基础设置指南](resources/setup-guide.zh-Hans.md)。
-2. **已经会 Python、Git 与 API**：从 [Stage 1：LLM 基础](stages/01-llm-basics.zh-Hans.md)开始。
-3. **还不确定要走哪条路**：先看下面的 Track A／Track B 选择表。
-
-走 Track A 或 Track B 前，先确认 Stage 0–2；只走日常用户路线的人可以直接打开角色指南。
-
-<div class="reader-route-table" role="region" tabindex="0" aria-label="按需求选择路线">
+<div class="reader-route-table" role="region" tabindex="0" aria-label="你想使用现成的 AI Agent，还是打造自己的 Agent？">
 <table align="center">
-<thead><tr><th scope="col">你现在想做什么？</th><th scope="col">建议路线</th><th scope="col">路线入口</th></tr></thead>
+<thead><tr><th scope="col">学习路线</th><th scope="col">你想做什么？</th><th scope="col">从这里开始</th></tr></thead>
 <tbody>
-<tr><td>用 Claude Code、Codex、OpenCode 等 CLI Agent 完成工作</td><td><strong>Track A — CLI Power User</strong></td><td><a href="tracks/cli/A1-cli-intro.zh-Hans.md">A1：选一个 CLI Agent</a></td></tr>
-<tr><td>自己写 Agent、工具循环、Workflow 与服务</td><td><strong>Track B — Agent Builder</strong></td><td><a href="stages/03-tool-use-and-hello-agent.zh-Hans.md">Stage 3：第一个 Agent Loop</a></td></tr>
-<tr><td>只想在日常生活安全使用 AI，暂时不写程序</td><td><strong>日常用户路线</strong></td><td><a href="branches/for-everyday-users.zh-Hans.md">日常用户指南</a></td></tr>
+<tr><td><strong>Track A · 使用 Agent</strong></td><td>用现成的 Agent 整理文档、列出待办事项</td><td><a href="branches/for-everyday-users.zh-Hans.md#-个人-agent先说明目标与边界">认识个人 Agent</a></td></tr>
+<tr><td><strong>Track B · 打造 Agent</strong></td><td>连接自己的工具和数据，让 Agent 按你或团队的流程工作</td><td><a href="stages/01-llm-basics.zh-Hans.md">认识语言模型</a></td></tr>
 </tbody>
 </table>
 </div>
+
+- 想先试用？[把一条消息写成提醒草稿](branches/for-everyday-users.zh-Hans.md#-第一个练习把虚构消息变成可核对的提醒)，不用写代码。
+- 第一次接触 AI Agent？从 [Stage 1 认识语言模型（LLM）](stages/01-llm-basics.zh-Hans.md)。
+- 想写代码，还不熟悉 Python、Git 或 API？从 [Stage 0](stages/00-foundations.zh-Hans.md) 开始，[用 Python 读取公开数据](stages/00-foundations.zh-Hans.md#first-local-exercise)。需要安装工具时，请看[设置指南](resources/setup-guide.zh-Hans.md)。
 
 <details markdown="1">
 <summary>💻 展开：下载到本机</summary>
@@ -137,17 +134,17 @@ Track A 完成 A3 后，可开始 [Capstone 项目](CAPSTONE.zh-Hans.md)。Track
 
 ### 依你的身份继续走
 
-![研究、开发、教学、知识工作与日常使用是五种选择，按需选读，不必全部走完](resources/diagrams/branch-decision-tree.zh-Hans.svg)
+![你想先试哪件事？挑一个练习就好，不用等到 Stage 8。](resources/diagrams/branch-decision-tree.zh-Hans.svg)
 
-<div class="reader-route-table" role="region" tabindex="0" aria-label="按身份选择路线">
+<div class="reader-route-table" role="region" tabindex="0" aria-label="你想先试哪件事？挑一个练习就好，不用等到 Stage 8。">
 <table align="center">
-<thead><tr><th scope="col">路线</th><th scope="col">适合谁</th><th scope="col">你会处理什么？</th></tr></thead>
+<thead><tr><th scope="col">角色</th><th scope="col">第一个练习</th><th scope="col">做完检查什么？</th></tr></thead>
 <tbody>
-<tr><td>🔬 <a href="branches/for-researcher.zh-Hans.md">研究人员</a></td><td>研究生、博后、PI</td><td>文献证据、可重现流程、Multi-Agent Review</td></tr>
-<tr><td>💻 <a href="branches/for-developer.zh-Hans.md">开发者</a></td><td>软件工程师</td><td>CLI Delegation、Code Review、测试与回滚</td></tr>
-<tr><td>🎓 <a href="branches/for-teacher.zh-Hans.md">教师</a></td><td>老师、讲师</td><td>备课、反馈、隐私与教学 Prompt</td></tr>
-<tr><td>📊 <a href="branches/for-knowledge-worker.zh-Hans.md">知识工作者</a></td><td>顾问、PM、分析师</td><td>Email、会议与报告工作流程</td></tr>
-<tr><td>👥 <a href="branches/for-everyday-users.zh-Hans.md">日常用户</a></td><td>不一定写程序的 AI 用户</td><td>写作、学习、隐私与安全使用</td></tr>
+<tr><td>研究人员</td><td><a href="branches/for-researcher.zh-Hans.md#-第一个练习核对一篇-paper-的三个答案">核对论文中的三个答案</a></td><td>原文有证据吗？</td></tr>
+<tr><td>开发者</td><td><a href="branches/for-developer.zh-Hans.md#-第一个练习完成一次可回滚的小改">改一句项目说明</a></td><td>只改了那一句吗？</td></tr>
+<tr><td>教师</td><td><a href="branches/for-teacher.zh-Hans.md#-第一个练习做一份可检查的课堂活动草稿">设计 15 分钟的影子实验</a></td><td>科学解释正确吗？</td></tr>
+<tr><td>知识工作者</td><td><a href="branches/for-knowledge-worker.zh-Hans.md#-第一个练习把会议记录变成可核对的行动表">从会议记录列出待办事项</a></td><td>谁负责？何时完成？</td></tr>
+<tr><td>日常用户</td><td><a href="branches/for-everyday-users.zh-Hans.md#-第一个练习把虚构消息变成可核对的提醒">写一条提醒草稿</a></td><td>有没有猜测时间？</td></tr>
 </tbody>
 </table>
 </div>

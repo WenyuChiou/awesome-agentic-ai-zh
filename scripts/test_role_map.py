@@ -44,7 +44,7 @@ def test_role_art_and_generated_overlay_are_pinned(locale):
         assert original.size == still.size == role_map.LOCALES[locale][1]
         assert ImageChops.difference(original.convert('RGB'), still.convert('RGB')).getbbox() is None
     width, height = role_map.LOCALES[locale][1]
-    for x, y, w, h in role_map.ICONS[locale]:
+    for x, y, w, h in role_map.ICONS:
         assert 0 <= x < x+w <= width and 0 <= y < y+h <= height
 
 

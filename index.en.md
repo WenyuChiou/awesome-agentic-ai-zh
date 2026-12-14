@@ -18,7 +18,9 @@ hide:
 
 # The AI Agent learning map
 
-Start from zero and build an AI helper that can use tools.
+An **AI Agent** is an AI system that can work toward your goal on its own, within the limits you set.
+
+Start from scratch and learn to **use an existing AI agent to get work done** or **build your own**.
 
 <div class="aaz-start-actions" markdown="1">
 
@@ -49,9 +51,9 @@ Start from zero and build an AI helper that can use tools.
 ## Pick a learning track
 
 <div class="aaz-map-lane aaz-map-lane-a">
-<a href="tracks/cli/A1-cli-intro.en.md" class="aaz-map-track">
+<a href="branches/for-everyday-users.en.md#-personal-agents-define-the-goal-and-boundaries-first" class="aaz-map-track">
   <span class="aaz-map-letter">Track A</span>
-  <strong>Use an AI helper in the terminal</strong>
+  <strong>Use an existing agent</strong>
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
 <ol class="aaz-map-stops" role="list">
@@ -63,9 +65,9 @@ Start from zero and build an AI helper that can use tools.
 </ol>
 </div>
 <div class="aaz-map-lane aaz-map-lane-b">
-<a href="stages/03-tool-use-and-hello-agent.en.md" class="aaz-map-track">
+<a href="stages/01-llm-basics.en.md" class="aaz-map-track">
   <span class="aaz-map-letter">Track B</span>
-  <strong>Build an agent of your own</strong>
+  <strong>Build your own agent</strong>
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
 <ol class="aaz-map-stops" role="list">
@@ -87,33 +89,42 @@ Stage 8 is recommended after A3. You can start the Track A capstone after A3. St
 
 </div>
 
+## What would you like to try first?
+
+Pick one exercise. You can start before Stage 8.
+
+<div class="aaz-role-links">
+<ul role="list">
+<li><a href="branches/for-researcher.en.md#-first-exercise-verify-three-answers-about-one-paper">
+    <span class="aaz-glyph aaz-glyph--researcher" aria-hidden="true"></span>
+    <span><strong>Researchers</strong> <span class="aaz-role-task">Check AI answers against a paper.</span></span>
+  </a></li>
+<li><a href="branches/for-developer.en.md#-first-exercise-make-one-small-reversible-change">
+    <span class="aaz-glyph aaz-glyph--developer" aria-hidden="true"></span>
+    <span><strong>Developers</strong> <span class="aaz-role-task">Edit a line in the README and check what changed.</span></span>
+  </a></li>
+<li><a href="branches/for-teacher.en.md#-first-exercise-draft-a-classroom-activity-you-can-check">
+    <span class="aaz-glyph aaz-glyph--teacher" aria-hidden="true"></span>
+    <span><strong>Teachers</strong> <span class="aaz-role-task">Plan a 15-minute shadow experiment.</span></span>
+  </a></li>
+<li><a href="branches/for-knowledge-worker.en.md#-first-exercise-turn-meeting-notes-into-a-checkable-action-table">
+    <span class="aaz-glyph aaz-glyph--knowledge-worker" aria-hidden="true"></span>
+    <span><strong>Knowledge Workers</strong> <span class="aaz-role-task">Turn meeting notes into a to-do list.</span></span>
+  </a></li>
+<li><a href="branches/for-everyday-users.en.md#-first-exercise-turn-a-fictional-message-into-a-checkable-reminder">
+    <span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span>
+    <span><strong>Everyday Users</strong> <span class="aaz-role-task">Turn a message into a draft reminder.</span></span>
+  </a></li>
+</ul>
+</div>
+
+Check the AI’s work before you use it.
+
 <div class="aaz-definition-anchor"><a id="-first-what-is-an-ai-agent"></a></div>
 
 ## First: what is an AI Agent?
 
 An **AI Agent** is an AI system that can decide what to do next and take action toward a person's goal. Once given a goal, it reads the current situation, uses tools when needed, then continues, corrects course, stops, or hands control back based on the result. It can do work automatically on a person's behalf, but only within clear rules and permissions.
-
-## Find a path that fits your work
-
-<div class="aaz-role-links">
-<ul role="list">
-<li><a href="branches/for-researcher.en.md">
-    <span class="aaz-glyph aaz-glyph--researcher" aria-hidden="true"></span> <span>Researchers</span>
-  </a></li>
-<li><a href="branches/for-developer.en.md">
-    <span class="aaz-glyph aaz-glyph--developer" aria-hidden="true"></span> <span>Developers</span>
-  </a></li>
-<li><a href="branches/for-teacher.en.md">
-    <span class="aaz-glyph aaz-glyph--teacher" aria-hidden="true"></span> <span>Teachers</span>
-  </a></li>
-<li><a href="branches/for-knowledge-worker.en.md">
-    <span class="aaz-glyph aaz-glyph--knowledge-worker" aria-hidden="true"></span> <span>Knowledge workers</span>
-  </a></li>
-<li><a href="branches/for-everyday-users.en.md">
-    <span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span> <span>Everyday users</span>
-  </a></li>
-</ul>
-</div>
 
 ## Stage 0 through Stage 8, plus the Stage 7.5 reading stop
 

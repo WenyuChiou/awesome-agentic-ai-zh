@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Animate the existing artwork, without redrawing its text, icons, or layout.
+"""Animate the existing artwork, with updated entry labels in the original layout.
 
 SVGs reuse the original illustration, including clipped copies of its icons for
 small, meaningful movements. Text and layout stay fixed. No external assets,
@@ -21,9 +21,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE_COMMIT = "ca75de9814a321fb3a3e8db606f082b2c2422124"
 SVG_NS = "{http://www.w3.org/2000/svg}"
 LOCALES = {
-    "zh-TW": dict(suffix="", title="AI Agent 學習路徑", desc="保留原版插圖。共用基礎 Stage 0–2 後選路線：A1、A2、Stage 5、A3、Stage 8；或 Stage 3、4、5、6、7、7.5、8。7.5 為進階選讀，五條角色路線依需求選讀。"),
-    "en": dict(suffix=".en", title="AI Agent Learning Paths", desc="Original illustration. Start with Stages 0–2. Track A: A1, A2, Stage 5, A3, Stage 8. Track B: 3, 4, 5, 6, 7, 7.5, 8. Stage 7.5 is an advanced option; choose role paths as needed."),
-    "zh-Hans": dict(suffix=".zh-Hans", title="AI Agent 学习路径", desc="保留原版插图。共用基础 Stage 0–2 后选路线：A1、A2、Stage 5、A3、Stage 8；或 Stage 3、4、5、6、7、7.5、8。7.5 为进阶选读，五条角色路线按需选择。"),
+    "zh-TW": dict(suffix="", title="AI Agent 學習路徑", desc="A 使用現成的 Agent，B 打造自己的 Agent。共用基礎 Stage 0–2 後選路線：A1、A2、Stage 5、A3、Stage 8；或 Stage 3、4、5、6、7、7.5、8。7.5 為進階選讀，五條角色路線依需求選讀。"),
+    "en": dict(suffix=".en", title="AI Agent Learning Paths", desc="Use an existing agent on A or build your own on B. Start with Stages 0–2. Track A: A1, A2, Stage 5, A3, Stage 8. Track B: 3, 4, 5, 6, 7, 7.5, 8. Stage 7.5 is an advanced option; choose role paths as needed."),
+    "zh-Hans": dict(suffix=".zh-Hans", title="AI Agent 学习路径", desc="A 使用现成的 Agent，B 打造自己的 Agent。共用基础 Stage 0–2 后选路线：A1、A2、Stage 5、A3、Stage 8；或 Stage 3、4、5、6、7、7.5、8。7.5 为进阶选读，五条角色路线按需选择。"),
 }
 COLORS = {"common": "#626b79", "a": "#0668ff", "b": "#ff8500", "hub": "#5820bd"}
 # One topology and timeline; coordinates follow each existing localized image.
@@ -78,9 +78,9 @@ NODES = {
 }
 # Pin the compressed original-art payloads independently of overlay generation.
 ART_HASHES = {
-    "zh-TW": "1c64dcca8447e54bdfde1ecc54e0e627beb6eb80ce3c610445507763a0912e1d",
-    "en": "55c723425fb1276a3d0ea549867c973a4927f35f2c1a7d45c855e5ff645585a4",
-    "zh-Hans": "d18657fdc244a8296744cfe22a0af17622c151d08b3239cb3c543c24b729f891",
+    "zh-TW": "38dd2df7d59c04e012b49b7387579844ed1d37440b2eecb4f745d849194ff399",
+    "en": "bd6956b4b438c7f71ba8478c4b89d91a6cdfb30b3ca02bf4943393abff5216a1",
+    "zh-Hans": "389ec4e7f1d1510919e2569715429ae17220ecb42d7493cd6ccaa269d63a4c83",
 }
 
 # Animate the original pixels, not replacement emoji or a different icon set.
@@ -175,6 +175,24 @@ def percent(seconds):
     return f"{seconds / 18 * 100:.4f}%"
 
 
+# Label centre and card bounds in each of the original banner layouts.
+ROLE_CARDS = {
+    "zh-TW": (1524, 1419, 211, [(205, 78), (307, 78), (409, 77), (509, 77), (607, 77)]),
+    "zh-Hans": (1540, 1444, 193, [(196, 78), (299, 78), (404, 76), (508, 76), (609, 76)]),
+    "en": (1537, 1431, 212, [(194, 74), (292, 71), (387, 72), (483, 86), (593, 82)]),
+}
+
+
+def role_highlights(locale):
+    centre, x, width, boxes = ROLE_CARDS[locale]
+    colours = ("#0462f1", "#00a965", "#ef3662", "#782ccc", "#f98a17")
+    for (y, height), colour in zip(boxes, colours, strict=True):
+        yield (f'<rect class="role-tint" opacity="0" x="{x}" y="{y}" width="{width}" '
+               f'height="{height}" rx="14" fill="{colour}"/>')
+    yield (f'<rect class="role-line" x="{centre-34}" y="171" width="68" height="4" rx="2" '
+           'fill="#0f66b3" opacity=".46"/>')
+
+
 def animation_css(locale):
     css = [".dot,.halo{opacity:0}.dot{offset-rotate:0deg}"]
     for (name, route, start, end), path in zip(EDGES, PATHS[locale], strict=True):
@@ -191,6 +209,14 @@ def animation_css(locale):
                            f'{percent(end-.12)}{{opacity:.8}}', f'{percent(end)}{{opacity:0}}'])
         css.append(f'@keyframes light-{name}{{{"".join(frames)}}}')
     css.append(icon_css())
+    # All five are alternatives. Only the end of the tour accents them together.
+    css.extend([
+        '.role-tint{animation:roles 18s ease-in-out infinite}',
+        '@keyframes roles{0%,85%,97%,100%{opacity:0}89%,93%{opacity:.095}}',
+        '.role-line{transform-box:fill-box;transform-origin:center;animation:underline 18s ease-in-out infinite}',
+        '@keyframes underline{0%,85%,97%,100%{transform:scaleX(1);opacity:.46}89%,93%{transform:scaleX(2.2);opacity:1}}',
+        '@media(prefers-reduced-motion:reduce){.role-tint,.role-line{animation:none!important}}',
+    ])
     css.append('@media(prefers-reduced-motion:reduce){.dot,.halo,.icon-layer,.icon-motion{animation:none!important}.dot,.halo,.icon-layer{opacity:0!important}}')
     return "\n".join(css)
 
@@ -215,12 +241,14 @@ def import_original(locale):
 
     relative = f'resources/diagrams/banner{LOCALES[locale]["suffix"]}.png'
     original = subprocess.check_output(["git", "show", f"{SOURCE_COMMIT}:{relative}"], cwd=ROOT)
-    with Image.open(io.BytesIO(original)) as image:
+    labelled = subprocess.check_output(
+        ["node", ROOT / "scripts/roadmap-labels.cjs", "banner", locale], input=original
+    )
+    with Image.open(io.BytesIO(labelled)) as image:
         if image.size != (1672, 941):
             raise ValueError("Original canvas changed")
         buffer = io.BytesIO()
         # High-quality compression preserves the artwork, not pixel identity.
-        # No resizing, repainting, text replacement, or generated icons.
         image.save(buffer, format="WEBP", quality=95, method=6)
     return buffer.getvalue()
 
@@ -231,7 +259,7 @@ def build_svg(locale, art=None):
     encoded = base64.b64encode(art).decode("ascii")
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" lang="{locale}" role="img" aria-labelledby="title desc">',
         f'<title id="title">{escape(t["title"])}</title><desc id="desc">{escape(t["desc"])}</desc>',
-        f'<metadata>Original artwork: {SOURCE_COMMIT}; WebP quality 95; overlay only.</metadata>',
+        f'<metadata>Original artwork: {SOURCE_COMMIT}; WebP quality 95; labels from roadmap-labels.cjs.</metadata>',
         f'<style>{animation_css(locale)}</style>',
         f'<image id="original-art" width="1672" height="941" href="data:image/webp;base64,{encoded}"/>',
         icon_layers(locale, art)]
@@ -241,6 +269,7 @@ def build_svg(locale, art=None):
     for (name,route,start,end),path in zip(EDGES,PATHS[locale],strict=True):
         parts.append(f'<path id="edge-{name}" d="{path}" fill="none" stroke="none"/>')
         parts.append(f'<circle class="dot dot-{name}" r="6" fill="{COLORS[route]}" stroke="#ffffff" stroke-width="2"/>')
+    parts.extend(role_highlights(locale))
     parts.append('</svg>')
     return "\n".join(parts)+"\n"
 

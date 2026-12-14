@@ -62,8 +62,8 @@ def test_banner_is_exactly_reproducible_and_self_contained(locale):
     assert not re.search(r"@import|@font-face|https?:|data:", css)
     assert all(target.startswith("#") for target in re.findall(r"url\((.*?)\)", source))
     assert path.stat().st_size < 300_000
-    # Only bounded icon crops move; text, cards, and complete arrows stay fixed.
-    assert all(re.fullmatch(r"\.(dot|halo|icon-layer|icon-motion)(-[\w-]+)?", selector) for selector in
+    # Bounded crops move and optional roles are tinted together. Labels and arrows stay fixed.
+    assert all(re.fullmatch(r"\.(?:(dot|halo|icon-layer|icon-motion)(-[\w-]+)?|role-(?:tint|line))", selector) for selector in
                re.findall(r"(\.[\w-]+)\{[^{}]*animation:", css))
     assert not re.search(r"<(text|path|g)\b[^>]*class=\"(?:dot|halo)", source)
 
@@ -133,7 +133,7 @@ def test_three_locales_share_graph_topology_and_timing_on_original_art():
     for _, route, start, end in banner.EDGES:
         assert windows[route][0] <= start < end <= windows[route][1]
     for current, following in zip(banner.EDGES, banner.EDGES[1:]):
-        assert current[3] <= following[2]  # One dot at a time; 16–18s is still.
+        assert current[3] <= following[2]  # One dot at a time; No dot at the end.
 
 
 @pytest.mark.parametrize("locale", banner.LOCALES)
@@ -200,3 +200,15 @@ def test_static_banner_link_locale_mismatch_is_not_ignored(tmp_path):
     refs = list(locale_gate.scan(page))
     assert refs == [(1, "resources/diagrams/banner.png")]
     assert locale_gate.localized_name(locale_gate.base_name(refs[0][1]), "en") != refs[0][1]
+
+@pytest.mark.parametrize("locale", banner.LOCALES)
+def test_five_optional_roles_light_up_as_peers(locale):
+    tree = ET.fromstring(banner.build_svg(locale))
+    css = tree.find(SVG + "style").text
+    cards = tree.findall(SVG + 'rect[@class="role-tint"]')
+    assert len(cards) == 5
+    assert len({card.attrib["x"] for card in cards}) == 1
+    assert all(card.attrib["opacity"] == "0" for card in cards)
+    assert ".role-tint{animation:roles 18s" in css
+    assert ".role-tint,.role-line{animation:none!important}" in css
+    assert tree.find(SVG + 'rect[@class="role-line"]') is not None
