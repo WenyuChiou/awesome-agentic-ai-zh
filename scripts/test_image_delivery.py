@@ -24,7 +24,11 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_current_repository_stays_inside_the_delivery_ratchet() -> None:
     metrics, errors = delivery.check_delivery(ROOT)
     assert not errors
-    assert metrics.png_count == 79
+    assert metrics.png_count == delivery.MAX_PNG_COUNT == 76
+    assert delivery.MAX_TOTAL_BYTES <= 81_759_177
+    assert delivery.EXPECTED_RENDERED_DIAGRAMS == 81
+    assert delivery.EXPECTED_RENDERED_LAZY == 78
+    assert delivery.EXPECTED_RENDERED_EAGER == 3
     assert metrics.largest_image is not None
     assert metrics.heaviest_page is not None
 

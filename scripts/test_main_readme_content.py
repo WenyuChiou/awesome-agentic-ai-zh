@@ -20,23 +20,23 @@ HEADINGS = {
     "zh-TW": (
         "## 🎯 這份地圖幫你做什麼？",
         "## 🚀 現在就開始",
-        "## 從 Stage 0 到 Stage 8，另有 Stage 7.5 閱讀站",
+        "## 🗺️ 課程地圖",
         "## 💡 怎麼學才不容易卡住？",
-        "## 📚 先收藏的學習入口",
+        "## 📚 常用學習資源",
     ),
     "en": (
         "## 🎯 What does this map help you do?",
         "## 🚀 Start now",
-        "## Stage 0 through Stage 8, plus the Stage 7.5 reading stop",
+        "## 🗺️ Course map",
         "## 💡 How do you learn without getting stuck?",
-        "## 📚 Learning entrances to bookmark",
+        "## 📚 Learning resources",
     ),
     "zh-Hans": (
         "## 🎯 这份地图帮你做什么？",
         "## 🚀 现在就开始",
-        "## 从 Stage 0 到 Stage 8，另有 Stage 7.5 阅读站",
+        "## 🗺️ 课程地图",
         "## 💡 怎么学才不容易卡住？",
-        "## 📚 先收藏的学习入口",
+        "## 📚 常用学习资源",
     ),
 }
 
@@ -385,10 +385,51 @@ def test_stage_zero_links_to_the_existing_exercise_from_its_opening(locale: str)
 def test_only_secondary_homepage_information_is_collapsed(page: Path) -> None:
     text = _text(page)
     openings = re.findall(r'^<details markdown="1">$', text, flags=re.MULTILINE)
-    assert len(openings) == 4
+    assert len(openings) == 5
     assert not re.search(r"<details[^>]*\sopen(?:\s|>)", text)
     assert "git clone" not in _without_details(text)
-    assert text.count("<details") == text.count("</details>") == 4
+    assert text.count("<details") == text.count("</details>") == 5
+    visible = _without_details(text)
+    assert "**Context Engineering**" not in visible
+    for term in ("Stage 0", "Stage 7.5", "MCP", "RAG", "Eval", "CAPSTONE", "PROGRESS"):
+        assert term in visible
+
+
+@pytest.mark.parametrize("locale,page", PAGES.items())
+def test_course_map_links_directly_to_the_first_exercises(locale: str, page: Path) -> None:
+    visible = _without_details(_text(page))
+    course = _section(visible, HEADINGS[locale][2], "## 💡")
+    legacy_map, legacy_resources = {
+        "zh-TW": ("從-stage-0-到-stage-8另有-stage-75-閱讀站", "-先收藏的學習入口"),
+        "zh-Hans": ("从-stage-0-到-stage-8另有-stage-75-阅读站", "-先收藏的学习入口"),
+        "en": ("stage-0-through-stage-8-plus-the-stage-75-reading-stop", "-learning-entrances-to-bookmark"),
+    }[locale]
+    for anchor, heading in zip((legacy_map, legacy_resources), HEADINGS[locale][2::2], strict=True):
+        assert f'<a id="{anchor}"></a>\n{heading}' in visible
+    intro = course.split("### ", 1)[0]
+    roles = course.rsplit("### ", 1)[1]
+    heading = roles.splitlines()[0]
+    fragment = heading.lower().replace(" ", "-")
+    assert f"](#{fragment})" in intro
+    assert "branch-decision-tree" in roles
+    assert roles.count('href="branches/') == 5
+
+
+@pytest.mark.parametrize("locale,page", PAGES.items())
+def test_stage4_branch_and_capstone_requirements_are_visible(locale: str, page: Path) -> None:
+    text = _without_details(_text(page))
+    track_b = _section(text, "### Track B", "### ")
+    graph = _section(track_b, "stages/04-agent-frameworks", "</tr>")
+    lookup, direct, review, recommended, required = {
+        "zh-TW": ("先查再寫", "直接寫", "都要等人確認", "建議接著學 Stage 8", "要通過"),
+        "zh-Hans": ("先查再写", "直接写", "都要等人确认", "建议接着学 Stage 8", "要通过"),
+        "en": ("look up", "draft directly", "both for human review", "Stage 8 is recommended", "requires"),
+    }[locale]
+    assert all(term in graph for term in (lookup, direct, review))
+    rules = dict(re.findall(r"^- \*\*Track ([AB])\*\* (.+)$", track_b.split("CAPSTONE.", 1)[1], re.M))
+    assert all(term in rules["A"] for term in ("A1", "A2", "Stage 5", "A3", recommended))
+    assert all(term in rules["B"] for term in (required, "Stage 7.5"))
+    assert re.search(r"Stage 0(?:–8| through Stage 8)", rules["B"])
 
 
 @pytest.mark.parametrize("page", PAGES.values())

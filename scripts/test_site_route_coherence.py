@@ -196,7 +196,12 @@ def test_readme_keeps_shared_foundation_and_track_b_order(
 ) -> None:
     text = read(locale_path("README", str(config["suffix"])))
     # Quick links can lead straight to a task. The formal map still starts at 0.
-    foundation = between(text, "resources/diagrams/learning-map", str(config["track_a"]))
+    # The retired map put A3 before Stage 5 and omitted Stage 7.5.
+    assert "resources/diagrams/learning-map" not in text
+    assert f'resources/diagrams/banner{config["suffix"]}.svg' in text
+    heading = re.search(r"^### [^\n]*0–2$", text, re.MULTILINE)
+    assert heading
+    foundation = between(text, heading.group(), str(config["track_a"]))
     assert_in_order(
         foundation,
         (
@@ -507,11 +512,13 @@ def test_readme_explains_learning_order_separately_from_control_scope(
     locale: str, config: dict[str, object]
 ) -> None:
     text = read(locale_path("README", str(config["suffix"])))
-    route = next(line for line in text.splitlines() if line.startswith("> 🔭"))
-    stages = tuple(f"Stage {number}" for number in range(2, 8))
-    positions = [route.index(stage) for stage in stages]
-
-    assert positions == sorted(positions)
+    # Keep one worked example separate from the visible course tables.
+    block = next(
+        part for part in re.findall(r"<details[^>]*>(.*?)</details>", text, re.DOTALL)
+        if "**Context Engineering**" in part
+    )
+    route = block.split("</summary>", 1)[1]
+    assert_in_order(route, tuple(f"Stage {number}" for number in range(2, 8)))
     assert "**Agent Loop**" in route
     assert "**Workflow Graph**" in route
     assert "**Context Engineering**" in route
