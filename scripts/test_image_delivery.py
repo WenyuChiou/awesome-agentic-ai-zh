@@ -209,6 +209,7 @@ def test_full_size_labels_match_all_three_locales() -> None:
 
 def _run_all() -> None:
     test_current_repository_stays_inside_the_delivery_ratchet()
+    test_research_step_labels_follow_the_diagram_locale()
     test_budget_checker_reports_image_and_page_regressions()
     test_built_site_checker_requires_delivery_attributes_and_full_size_links()
     test_built_site_checker_fails_closed_for_missing_empty_and_broken_links()

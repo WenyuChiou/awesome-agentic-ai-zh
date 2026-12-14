@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from datetime import date
 from html import unescape
 from pathlib import Path
 
@@ -1566,6 +1567,19 @@ def test_research_question_has_sources_a_comparison_and_a_copyable_prompt(locale
     chat = {"zh-TW": "一般聊天工具", "en": "regular chat tool", "zh-Hans": "一般聊天工具"}
     for token in (terms[locale], chat[locale]):
         assert token in warmup[:prompt.start()]
+
+
+def test_research_literature_plugin_has_a_shared_scoped_check_date() -> None:
+    dates = set()
+    for path in PAGES["researcher"].values():
+        text = path.read_text(encoding="utf-8")
+        setup = text.split("**Scientific Literature**", 1)[1].split("</details>", 1)[0]
+        match = re.search(
+            r"<small>[^<]*Scientific Literature[^<]*(\d{4}-\d{2}-\d{2}) UTC</small>", setup
+        )
+        assert match, path
+        dates.add(date.fromisoformat(match[1]))
+    assert len(dates) == 1
 
 
 def test_research_english_prompts_fit_github_mobile_copy_blocks() -> None:

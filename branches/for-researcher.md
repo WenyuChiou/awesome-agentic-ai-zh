@@ -126,6 +126,8 @@ AI 的說法有沒有
 讀不到就寫「待查」。
 ```
 
+<small>Google Antigravity 的 Scientific Literature 安裝與使用說明查核 · 2026-12-14 UTC</small>
+
 </details>
 
 ### 5. 把兩篇寫成一段

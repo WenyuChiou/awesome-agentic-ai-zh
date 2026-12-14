@@ -128,6 +128,8 @@ If you can't read it,
 mark it unverified.
 ```
 
+<small>Google Antigravity Scientific Literature setup and usage checked · 2026-12-14 UTC</small>
+
 </details>
 
 ### 5. Write one paragraph
