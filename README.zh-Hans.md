@@ -8,9 +8,7 @@
 
 # awesome-agentic-ai-zh
 
-**🤖 一张从“AI Agent 是什么”走到“能做出可靠系统”的学习地图**
-
-**先选一条路，再一步一步走。重要概念、动手练习与精选资源都帮你排好顺序。**
+**用好现成的 AI Agent，或从零打造自己的助手。**
 
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat)](LICENSE)
 [![繁中](https://img.shields.io/badge/語言-繁體中文-red?style=flat)](README.md)
@@ -27,28 +25,27 @@
 
 ## 🎯 这份地图帮你做什么？
 
-**AI Agent**（AI 智能体）是能根据你的目标，在你允许的范围内自主执行任务的 AI 系统。
+**AI Agent**（AI 智能体）能根据你的目标，在你允许的范围内，自己判断下一步并采取行动。
 
-从零开始，逐步学会**用现成的 AI Agent 完成工作**，或**动手打造自己的 AI Agent**。
+学会**交代任务**、**核对结果**，让 AI 分担重复的工作。哪些事要先问过你，由你决定。
 
 ## 🚀 现在就开始
 
-你想使用现成的 AI Agent，还是打造自己的 Agent？
-
-<div class="reader-route-table" role="region" tabindex="0" aria-label="你想使用现成的 AI Agent，还是打造自己的 Agent？">
+<div class="reader-route-table" role="region" tabindex="0" aria-label="你想做什么？">
 <table align="center">
-<thead><tr><th scope="col">学习路线</th><th scope="col">你想做什么？</th><th scope="col">从这里开始</th></tr></thead>
+<thead><tr><th scope="col">你想做什么？</th><th scope="col">第一步</th><th scope="col">从这里开始</th></tr></thead>
 <tbody>
-<tr><td><strong>Track A · 使用 Agent</strong></td><td>用现成的 Agent 整理文档、列出待办事项</td><td><a href="branches/for-everyday-users.zh-Hans.md#-个人-agent先说明目标与边界">认识个人 Agent</a></td></tr>
-<tr><td><strong>Track B · 打造 Agent</strong></td><td>连接自己的工具和数据，让 Agent 按你或团队的流程工作</td><td><a href="stages/01-llm-basics.zh-Hans.md">认识语言模型</a></td></tr>
+<tr><td><strong>用现成的 Agent</strong></td><td>把一条消息交给你常用的 AI 助手，请它写成提醒草稿。</td><td><a href="branches/for-everyday-users.zh-Hans.md#-第一个练习把虚构消息变成可核对的提醒">试写提醒（不用写代码）</a></td></tr>
+<tr><td><strong>打造自己的 Agent</strong></td><td>先用代码问语言模型一个问题，看看它怎么回答。</td><td><a href="stages/01-llm-basics.zh-Hans.md">Stage 1 语言模型</a></td></tr>
 </tbody>
 </table>
 </div>
 
-- 想先试用？[把一条消息写成提醒草稿](branches/for-everyday-users.zh-Hans.md#-第一个练习把虚构消息变成可核对的提醒)，不用写代码。
-- 第一次接触 AI Agent？从 [Stage 1 认识语言模型（LLM）](stages/01-llm-basics.zh-Hans.md)。
-- 还不熟悉 Python、Git 或 API？从 [Stage 0](stages/00-foundations.zh-Hans.md) 开始，[用 Python 读取公开数据](stages/00-foundations.zh-Hans.md#first-local-exercise)。
-- 想在终端里用 Agent（CLI Agent），或用 API 让程序调用模型？看[设置指南](resources/setup-guide.zh-Hans.md)。
+提醒练习里只说“星期五前交”。助手有没有把时间标为“待确认”？再确认它只写了草稿，没发送。
+
+- 想让助手读取日历？[先了解个人 Agent 的权限](branches/for-everyday-users.zh-Hans.md#-个人-agent先说明目标与边界)。
+- 第一次写代码？到 [Stage 0](stages/00-foundations.zh-Hans.md) [用 Python 从公开 API 读取数据](stages/00-foundations.zh-Hans.md#first-local-exercise)。
+- 想在终端里用 Agent（CLI Agent），或用 API 调用[大语言模型（LLM）](stages/01-llm-basics.zh-Hans.md)？看[设置指南](resources/setup-guide.zh-Hans.md)。
 
 <details markdown="1">
 <summary>💻 展开：下载到本机</summary>
@@ -66,7 +63,7 @@ cd awesome-agentic-ai-zh
 ## 🗺️ 课程地图
 
 - 想先动手？[从五个练习里挑一个](#依你的身份继续走)。
-- 想按章节学？先看 **Stage 0–2**，再选一条路。如果熟悉 Python、Git 和 API，直接做 Stage 0 的自我检查。
+- 想用终端或自己写代码？从 **Stage 0–2** 开始。熟悉 Python、Git 和 API 的话，直接做 Stage 0 的自我检查。
 
 ### 共用基础：Stage 0–2
 

@@ -44,9 +44,14 @@ def test_landing_entry_destinations(tmp_path, suffix, personal, exercise):
         page_url=f"{suffix[1:]}/" if suffix else "",
     )
     assert re.findall(r'<a href="([^"]+)" class="aaz-map-track">', html) == [
-        destination("everyday-users", personal),
+        "tracks/cli/A1-cli-intro/",
         "stages/01-llm-basics/",
     ]
+    assert html.count('id="course-map"') == 1
+    intro = html.split("<h2", 1)[0]
+    primary = re.findall(r'<a class="aaz-primary" href="([^"]+)">', intro)
+    assert primary == [destination("everyday-users", exercise)]
+    assert f'href="{destination("everyday-users", personal)}"' in intro
     choices = html.split('<div class="aaz-role-links">', 1)[1].split("</div>", 1)[0]
     links = ElementTree.fromstring(choices.strip()).findall("li/a")
     # The researcher's opening is itself a worked example. Keep the old

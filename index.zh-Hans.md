@@ -18,21 +18,25 @@ hide:
 
 # AI Agent 学习地图
 
-**AI Agent**（AI 智能体）是能根据你的目标，在你允许的范围内自主执行任务的 AI 系统。
+**AI Agent**（AI 智能体）能根据你的目标，在你允许的范围内，自己判断下一步并采取行动。
 
-从零开始，逐步学会**用现成的 AI Agent 完成工作**，或**动手打造自己的 AI Agent**。
+学会**交代任务**、**核对结果**，让 AI 分担重复的工作。哪些事要先问过你，由你决定。
 
 <div class="aaz-start-actions" markdown="1">
 
-[做第一份作业](stages/00-foundations.zh-Hans.md#first-local-exercise){ .aaz-primary }
+[试写提醒（不用写代码）](branches/for-everyday-users.zh-Hans.md#-第一个练习把虚构消息变成可核对的提醒){ .aaz-primary }
 [看课程地图](#course-map)
 
 </div>
 </div>
 
+提醒练习里只说“星期五前交”。助手有没有把时间标为“待确认”？再确认它只写了草稿，没发送。 [了解个人 Agent 的权限](branches/for-everyday-users.zh-Hans.md#-个人-agent先说明目标与边界)
+
 <a id="course-map"></a>
 
 ## 课程地图
+
+想学编程？[用 Python 读取公开数据](stages/00-foundations.zh-Hans.md#first-local-exercise)。
 
 <div class="aaz-map-foundation" markdown="1">
 
@@ -51,9 +55,9 @@ hide:
 ## 选一条学习路线
 
 <div class="aaz-map-lane aaz-map-lane-a">
-<a href="branches/for-everyday-users.zh-Hans.md#-个人-agent先说明目标与边界" class="aaz-map-track">
+<a href="tracks/cli/A1-cli-intro.zh-Hans.md" class="aaz-map-track">
   <span class="aaz-map-letter">Track A</span>
-  <strong>使用现成的 Agent</strong>
+  <strong>在终端里使用 Agent</strong>
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
 <ol class="aaz-map-stops" role="list">

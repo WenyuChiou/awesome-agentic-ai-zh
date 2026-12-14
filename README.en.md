@@ -8,9 +8,7 @@
 
 # awesome-agentic-ai-zh
 
-**🤖 One map from “what is an AI agent?” to “I can build a reliable system.”**
-
-**Pick a route, then walk it one step at a time. Concepts, exercises, and resources are already in order.**
+**Get more from the AI agent you already use, or build your own from scratch.**
 
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat)](LICENSE)
 [![zh-TW](https://img.shields.io/badge/語言-繁體中文-red?style=flat)](README.md)
@@ -27,28 +25,27 @@
 
 ## 🎯 What does this map help you do?
 
-An **AI Agent** is an AI system that can work toward your goal on its own, within the limits you set.
+An **AI Agent** can decide what to do next and act on your goal within the limits you set.
 
-Start from scratch and learn to **use an existing AI agent to get work done** or **build your own**.
+Learn to **delegate routine work** and **check the results**. You decide when your agent needs to ask first.
 
 ## 🚀 Start now
 
-Do you want to use an existing AI agent or build your own?
-
-<div class="reader-route-table" role="region" tabindex="0" aria-label="Do you want to use an existing AI agent or build your own?">
+<div class="reader-route-table" role="region" tabindex="0" aria-label="Your goal">
 <table align="center">
-<thead><tr><th scope="col">Track</th><th scope="col">What do you want to do?</th><th scope="col">Start here</th></tr></thead>
+<thead><tr><th scope="col">Your goal</th><th scope="col">First step</th><th scope="col">Start here</th></tr></thead>
 <tbody>
-<tr><td><strong>Track A · Use an agent</strong></td><td>Use an agent to organize documents and make a to-do list.</td><td><a href="branches/for-everyday-users.en.md#-personal-agents-define-the-goal-and-boundaries-first">Meet personal agents</a></td></tr>
-<tr><td><strong>Track B · Build an agent</strong></td><td>Connect your tools and data so the agent can follow your workflow or your team’s.</td><td><a href="stages/01-llm-basics.en.md">Explore language models</a></td></tr>
+<tr><td><strong>Use an existing agent</strong></td><td>Ask your usual AI assistant to turn a message into a draft reminder.</td><td><a href="branches/for-everyday-users.en.md#-first-exercise-turn-a-fictional-message-into-a-checkable-reminder">Draft a reminder (no code)</a></td></tr>
+<tr><td><strong>Build your own agent</strong></td><td>Write a program that asks a language model a question and shows its reply.</td><td><a href="stages/01-llm-basics.en.md">Stage 1 · Language models</a></td></tr>
 </tbody>
 </table>
 </div>
 
-- Want to try it now? [Turn a message into a draft reminder](branches/for-everyday-users.en.md#-first-exercise-turn-a-fictional-message-into-a-checkable-reminder). No coding needed.
-- New to AI agents? [Learn about language models (LLMs) in Stage 1](stages/01-llm-basics.en.md).
-- New to Python, Git, or APIs? Start at [Stage 0](stages/00-foundations.en.md) and [read public data with Python](stages/00-foundations.en.md#first-local-exercise).
-- Want to use an agent in your terminal (CLI Agent) or call a model from your code via an API? See the [setup guide](resources/setup-guide.en.md).
+In the reminder exercise, “by Friday” gives no exact time. Did the assistant flag the missing time and leave the draft unsent?
+
+- Want to share your calendar? [Check your personal agent’s permissions first](branches/for-everyday-users.en.md#-personal-agents-define-the-goal-and-boundaries-first).
+- New to coding? In [Stage 0](stages/00-foundations.en.md), [use Python to read data from a public API](stages/00-foundations.en.md#first-local-exercise).
+- Want to use an agent in your terminal (CLI Agent) or call a [large language model (LLM)](stages/01-llm-basics.en.md) via an API? See the [setup guide](resources/setup-guide.en.md).
 
 <details markdown="1">
 <summary>💻 Expand: clone it to your machine</summary>
@@ -66,7 +63,7 @@ Then open `stages/00-foundations.en.md`, or jump to your first stop above.
 ## 🗺️ Course map
 
 - Want to try something first? [Pick one of five exercises](#keep-going-by-who-you-are).
-- Prefer to follow the course? Start with **Stages 0–2**, then choose a track. Already comfortable with Python, Git, and APIs? Go straight to the Stage 0 self-check.
+- Want to work in a terminal or write code? Start with **Stages 0–2**. If you know Python, Git, and APIs, go straight to the Stage 0 self-check.
 
 ### Shared foundations: Stages 0–2
 

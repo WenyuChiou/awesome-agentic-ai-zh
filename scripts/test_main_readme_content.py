@@ -48,16 +48,16 @@ LANDING_PAGES = {
 
 README_INTRO = {
     "zh-TW": (
-        ("目標", "允許", "自主執行任務"),
-        ("從零開始", "用現成的 AI Agent", "打造自己的 AI Agent"),
+        ("目標", "允許", "自己判斷下一步"),
+        ("交代任務", "核對結果", "先問過你"),
     ),
     "en": (
-        ("goal", "limits you set", "on its own"),
-        ("from scratch", "use an existing AI agent", "build your own"),
+        ("goal", "limits you set", "decide what to do next"),
+        ("delegate routine work", "check the results", "ask first"),
     ),
     "zh-Hans": (
-        ("目标", "允许", "自主执行任务"),
-        ("从零开始", "用现成的 AI Agent", "打造自己的 AI Agent"),
+        ("目标", "允许", "自己判断下一步"),
+        ("交代任务", "核对结果", "先问过你"),
     ),
 }
 LANDING_AGENT_HEADINGS = {
@@ -245,22 +245,33 @@ def test_visible_mainline_keeps_reader_decisions_and_resources(locale: str, page
     start = _section(visible, HEADINGS[locale][1], HEADINGS[locale][2])
     rows = re.findall(r"<tr><td>(.*?)</tr>", start)
     assert len(rows) == 2
-    assert "Track A" in rows[0] and "branches/for-everyday-users" in rows[0]
-    assert "Track B" in rows[1] and "stages/01-llm-basics" in rows[1]
+    # First tasks stand on their own. Track A is the optional terminal course.
+    assert "Track A" not in start and "Track B" not in start
     assert "#first-local-exercise" in start and "resources/setup-guide" in start
-    # Both entry points and the five exercises must match the site's verified anchors.
     landing = _text(LANDING_PAGES[locale])
     tracks = re.findall(r'<a href="([^"]+)" class="aaz-map-track">', landing)
-    assert re.findall(r'href="([^"]+)"', start) == tracks
+    assert len(tracks) == 2 and "tracks/cli/A1-cli-intro" in tracks[0]
     roles = re.findall(r'<a href="(branches/for-[^"]+#[^"]+)">', landing)
     table = _section(visible, "branch-decision-tree", HEADINGS[locale][3])
     assert len(roles) == 5
     assert re.findall(r'href="([^"]+)"', table) == roles
-    assert f"]({roles[-1]})" in start
+    assert re.findall(r'href="([^"]+)"', start) == [roles[-1], tracks[1]]
+    personal = re.findall(r'\]\((branches/for-everyday-users[^)]+)\)', start)
+    assert len(personal) == 1 and personal[0] != roles[-1]
+    opening = landing.split("\n## ", 1)[0]
+    assert f"]({personal[0]})" in opening
     import markdown
     rendered = markdown.markdown(visible, extensions=["extra"])
-    for term in ("AI Agent", "Track A", "Track B"):
-        assert re.search(r"<strong>" + re.escape(term) + r"[^<]*</strong>", rendered)
+    no_code, missing_time, unsent = {
+        "zh-TW": ("免寫程式", "待確認", "沒送出"),
+        "zh-Hans": ("不用写代码", "待确认", "没发送"),
+        "en": ("no code", "missing time", "unsent"),
+    }[locale]
+    assert no_code in rows[0]
+    assert no_code in opening
+    assert all(term in start and term in opening for term in (missing_time, unsent))
+    assert "<strong>AI Agent</strong>" in rendered
+    assert all("<strong>" in row for row in rows)
     for term in ("CAPSTONE", "PROGRESS"):
         assert term in visible
     for target in (*ROLE_LINKS, "resources/glossary", "resources/cookbook", "examples/README"):
@@ -275,6 +286,8 @@ def test_readme_opens_with_a_short_definition_and_two_learning_goals(
     import markdown
 
     section = _section(_text(page), HEADINGS[locale][0], HEADINGS[locale][1])
+    landing = _text(LANDING_PAGES[locale])
+    assert section.split("\n", 1)[1].strip() in landing
     html = markdown.markdown(section, extensions=["extra"])
     paragraphs = re.findall(r"<p>(.*?)</p>", html, flags=re.DOTALL)
     assert len(paragraphs) == 2
@@ -325,9 +338,9 @@ def test_docs_landing_exposes_the_localized_first_steps(locale: str, page: Path)
         _without_details(_text(page)), extensions=["extra", "meta"]
     )
     actions = html.split('<div class="aaz-start-actions">', 1)[1].split("</div>", 1)[0]
-    assert f'href="stages/00-foundations{suffix}.md#first-local-exercise"' in actions
+    assert f'class="aaz-primary" href="branches/for-everyday-users{suffix}.md#' in actions
+    assert f'href="stages/00-foundations{suffix}.md#first-local-exercise"' in html
     assert 'href="#course-map"' in actions
-    assert '<a id="course-map"></a>' in html
     for scope, route in (
         ("aaz-map-foundation", (
             "stages/00-foundations", "stages/01-llm-basics", "stages/02-prompt-engineering"

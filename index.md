@@ -18,21 +18,25 @@ hide:
 
 # AI Agent 學習地圖
 
-**AI Agent**（AI 代理人）是能依照你的目標，在你允許的範圍內自主執行任務的 AI 系統。
+**AI Agent**（AI 代理人）能依照你的目標，在你允許的範圍內，自己判斷下一步並採取行動。
 
-從零開始，逐步學會**用現成的 AI Agent 完成工作**，或**動手打造自己的 AI Agent**。
+學會**交代任務**、**核對結果**，讓 AI 分擔重複的工作。哪些事要先問過你，由你決定。
 
 <div class="aaz-start-actions" markdown="1">
 
-[做第一份作業](stages/00-foundations.md#first-local-exercise){ .aaz-primary }
+[試寫提醒（免寫程式）](branches/for-everyday-users.md#-第一個練習把虛構訊息變成可核對的提醒){ .aaz-primary }
 [看課程地圖](#course-map)
 
 </div>
 </div>
 
+提醒練習裡只說「星期五前交」。助手有把時間標成「待確認」嗎？再確認它只寫了草稿，沒送出。 [了解個人 Agent 的權限](branches/for-everyday-users.md#-個人-agent先交代目標與邊界)
+
 <a id="course-map"></a>
 
 ## 課程地圖
+
+想學程式？[用 Python 讀取公開資料](stages/00-foundations.md#first-local-exercise)。
 
 <div class="aaz-map-foundation" markdown="1">
 
@@ -51,9 +55,9 @@ hide:
 ## 選一條學習路線
 
 <div class="aaz-map-lane aaz-map-lane-a">
-<a href="branches/for-everyday-users.md#-個人-agent先交代目標與邊界" class="aaz-map-track">
+<a href="tracks/cli/A1-cli-intro.md" class="aaz-map-track">
   <span class="aaz-map-letter">Track A</span>
-  <strong>使用現成的 Agent</strong>
+  <strong>在終端機使用 Agent</strong>
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
 <ol class="aaz-map-stops" role="list">
