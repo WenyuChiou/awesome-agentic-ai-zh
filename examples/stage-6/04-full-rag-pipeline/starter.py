@@ -142,4 +142,4 @@ if __name__ == "__main__":
     assert any("15 days" in c for c in result["contexts"]), \
         f"預期 retrieve 到含 15 days 的 chunk、得到 {result['contexts']}"
     assert result["answer"], "模型應回傳文字答案"
-    print("\n✅ 練習 4 通過 — 完整 RAG pipeline 跑通、$0/run（using Ollama {MODEL})")
+    print(f"\n✅ 練習 4 通過 — 完整 RAG pipeline 跑通、$0/run（using Ollama {MODEL})")
