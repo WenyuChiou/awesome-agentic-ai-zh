@@ -71,6 +71,7 @@ def test_existing_entry_chapters_support_the_stage7_route(
     locale: str, pages: tuple[Path, Path]
 ) -> None:
     stage3, stage4 = (page.read_text(encoding="utf-8") for page in pages)
+    stage3 = stage3.replace("<strong>", "**").replace("</strong>", "**")
     assert "**Agent Loop" in stage3
     assert "Workflow" in stage4
     assert "Graph" in stage4

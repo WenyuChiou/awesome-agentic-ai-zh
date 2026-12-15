@@ -862,8 +862,8 @@ pages:
       literals:
         - "2026-08-27"
         - "2026-09-03"
-        - "1.15.18"
-        - ">=3.10,<3.14"
+        - ">=1.15,<2.0"
+        - "py -3.11 -m venv .venv"
         - "90.2%"
         - "15×"
         - "Sandbox Agents"
@@ -873,8 +873,9 @@ pages:
         - "0.7.x"
         - "sdk-python"
         - "harness-sdk"
-        - "py -3.11 -m pip install -r requirements.txt"
-        - "stacked 04B"
+        - '.\.venv\Scripts\python.exe -m pip install -r requirements.txt'
+        - "PUBLISHED"
+        - "REJECTED"
     required_visible_sections:
       learning-goals:
         zh-TW:

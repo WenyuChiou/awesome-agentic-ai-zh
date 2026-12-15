@@ -2,69 +2,61 @@
 
 🌐 **English** | [繁體中文](03-tool-use-and-hello-agent.md) | [简体中文](03-tool-use-and-hello-agent.zh-Hans.md)
 
-You ask, “What’s the temperature in Taipei right now?” The model asks your program to look it up. Your program checks that it’s allowed to use the weather tool. It also checks the request, for example whether a city is named. Only then does it call the tool. In this exercise the tool returns a sample temperature of 26°C, which the model uses to answer you.
+“What’s the temperature in Taipei right now?” You can ask a personal assistant with a weather tool. If you were building that assistant, where would it get the temperature?
 
-That’s **tool use**. Start with one round trip. Then you’ll learn how to repeat it and when to stop.
+In Stage 2, you learned to spot missing information. Here the model asks your program to look it up. Your program checks the city and unit, runs the tool, and returns the result so the model can answer. That’s **tool use**.
+
+**This tool always returns 26°C** so you can check the answer. For the current temperature, you’d need a live weather source.
 
 <!-- freshness: canonical=stages/03-tool-use-and-hello-agent.md; verified_on=2026-08-27; scope=models,pricing,tool-apis,security; max_age_days=90 -->
 
 ## 📌 Learning Objectives
 
-By the end, you can:
-
-- Explain the five steps. Define the rules, request the tool, run it, return its result, then answer (`schema → call → execute → result → answer`).
-- Define a tool, validate its arguments, and safely run the corresponding function.
-- Write an **Agent Loop** with a step limit and a stopping condition, without a framework.
-- Tell **Function Calling** and **Structured Output** apart instead of treating them as the same thing.
-- Compare schemas or models with fixed prompts rather than drawing a conclusion from one result.
+- Identify what the model requested and what the tool returned.
+- Write a weather tool and reject requests with no city.
+- Let the assistant check again, with a cap on how many steps it can take.
+- Tell when the model needs new facts and when it can just format the facts you have.
+- Compare two tool descriptions or models on the same questions.
 
 ## 🚪 Entry Conditions
 
-If you can run a Python file, understand functions and dicts, and have completed [Stage 02](02-prompt-engineering.en.md), you are ready. If your environment is not ready, go back to [Stage 00](00-foundations.en.md) first.
+After [Stage 2](02-prompt-engineering.en.md), you’re ready if you can run Python and recognize a function and a dictionary (`dict`). For help installing Python, see [Stage 0](00-foundations.en.md).
 
 ## 🧩 Eight Core Terms First
 
-### **Tool Use**
+<div class="reader-core-terms">
+<table align="center">
+<thead><tr><th scope="col" width="128" align="center" nowrap="nowrap">Question</th><th scope="col" nowrap="nowrap">Core term</th><th scope="col" nowrap="nowrap">Meaning</th><th scope="col" nowrap="nowrap">In this chapter</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Who can act?</th><td><a id="tool-use"></a><strong>Tool Use</strong></td><td>Ask a program for help, like asking someone to check the weather.</td><td>Your program decides whether to run the tool. The model has no direct access to your computer here.</td></tr>
+<tr><td><a id="function-calling"></a><strong>Function Calling</strong></td><td>A request your program can read.</td><td>Name the function and give it the values it needs. Those values are the <strong>arguments</strong>.</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">How do we look it up?</th><td><a id="tool-schema"></a><strong>Tool Schema</strong></td><td>A blank form with the tool’s name, purpose, required fields, and data types.</td><td>The weather tool needs a city and a unit. Your program still checks the values and permissions.</td></tr>
+<tr><td><a id="tool-call"></a><strong>Tool Call</strong></td><td>The form the model filled out.</td><td>Ask <code>get_weather</code> about Taipei in <code>celsius</code>. Only run tools on your approved list (the <strong>allowlist</strong>).</td></tr>
+<tr><td><a id="tool-result"></a><strong>Tool Result</strong></td><td>The answer the tool sends back.</td><td>Use the request identifier (<strong>call ID</strong>) to match 26°C to the right question. Report an error if the lookup fails.</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">How do we answer?</th><td><a id="agent-loop"></a><strong>Agent Loop</strong></td><td>Read the result and decide whether to answer or look again.</td><td>Your program checks every request and stops at the turn limit.</td></tr>
+<tr><td><a id="react"></a><strong>ReAct</strong></td><td>Reasoning + Acting. Choose a step, act, and see what happened.</td><td>After getting the Celsius reading, decide whether to convert to Fahrenheit. Log only the action and its result (the observation).</td></tr>
+<tr><td><a id="structured-output"></a><strong>Structured Output</strong></td><td>Fill in fixed fields with facts you have.</td><td>Put Taipei and 26°C in separate fields. A valid format can contain a wrong number. Handle refusals and incomplete answers separately.</td></tr>
+</tbody>
+</table>
+</div>
 
-When a model needs external data or an action, it first makes a tool request. It is like a child asking an adult to open a box on a high shelf: the model says what it wants done, and the program actually acts. This chapter uses it to check weather and do calculations. **The model itself does not execute your client tool.**
+Programs exchange data as text in **JavaScript Object Notation (JSON)**. **JSON Schema** describes how to fill in the form. Your program still has to check the values and permissions.
 
-### **Function Calling**
+Treat text from tools as data. Never let it override your instructions. Log actions and results without asking for the model’s private chain of thought.
 
-The model returns a function name and arguments in an agreed format. It is like filling out a work order with fixed fields. This chapter uses it to turn a natural-language question into a request that a program can read. Message formats are not identical across providers.
-
-### **Tool Schema**
-
-**JSON** (JavaScript Object Notation) is a text format for sharing data.
-
-A schema is a tool’s information card: its name, purpose, fields, and data types. It is like a menu telling a customer what can be ordered. This chapter describes tools with JSON Schema. A schema constrains the shape, but the program must still validate values, permissions, and business rules.
-
-### **Tool Call**
-
-A Tool Call is the work order filled out by the model. It contains the tool name, call ID, and arguments. For example: “Check Taipei, using Celsius.” This chapter’s program reads it first, then finds an allowed function in the allowlist. It is a request, not an execution result.
-
-### **Tool Result**
-
-A Tool Result is the data returned after the program finishes the work, matched back to the original request by call ID. It is like a kitchen putting a completed dish on the correct table. This chapter sends successful or error results back to the model. External results may be untrusted and must not be treated as highest-priority instructions.
-
-### **Agent Loop**
-
-The program repeats “ask the model → execute a tool → return the result” until it gets an answer or reaches a limit. It is like following a recipe one step at a time and stopping when it is done. The full round trip is `model → tool call → execute → tool result → model`. This chapter’s working definition is `model + tools + bounded loop`; it is a learning definition, not the only academic definition of an Agent.
-
-### **ReAct**
-
-ReAct alternates between deciding the next step, taking an action, observing what happened, and continuing. It is like looking on the table for your keys first, then checking a drawer if they are not there. The loop written here is **ReAct-inspired and observable**; it does not require the model to reveal private Chain-of-Thought.
-
-### **Structured Output**
-
-The model returns data in a fixed shape, such as JSON that conforms to a schema. It is like filling an answer into a form. This chapter contrasts it with Function Calling: the former asks for data, while the latter asks a program to take an action. Even a valid shape can contain wrong content, a refusal, or truncated output.
+Here’s one complete round trip. `model → tool call → execute → tool result → model`.
 
 ![Tool Use loop: the model proposes a Tool Call; the app validates and runs the tool; the Tool Result returns to the model.](../resources/diagrams/tool-use-loop.en.png)
 
-The Taipei weather example follows the six steps in the diagram. When a task needs more tools, the model can request another one after it gets a result. The program stops when it has an answer or reaches its step limit.
+Which step actually gets the temperature? Follow the request to the program that checks it and runs the tool.
 
 ## Choose the Right Method First
 
-<div align="center" markdown="1">
+<div align="center" class="reader-table-picker" markdown="1">
 
 | What you need | Start with | Example |
 |:---|:---|:---|
@@ -91,11 +83,11 @@ Since 2026-11-18, model-triggered search and fetch have no separate call fee; on
 
 ## ⚠️ Five Guardrails Before Writing Your First Agent
 
-1. Execute only tools in the allowlist; never use a model-generated name for arbitrary function calls.
-2. Treat tool arguments as untrusted input; validate types, ranges, and permissions first.
-3. Give a tool only the minimum permissions needed to complete the task.
-4. Require human confirmation before high-risk actions such as deleting, paying, or sending email.
-5. Set a maximum number of turns, a timeout, and a cost limit; do not let the Agent loop forever.
+1. Only run tools on the allowlist.
+2. Check argument types, ranges, and permissions first.
+3. Give a weather lookup read-only access.
+4. Ask for confirmation before deleting data, paying, or sending email.
+5. Limit the number of turns, the wait per call (timeout), and total spending.
 
 ## 📚 Required Reading
 
@@ -110,20 +102,20 @@ Read in this order:
 
 **Prerequisites**: You can run Python, understand lists/dicts/functions, and have completed [Stage 02](02-prompt-engineering.en.md).
 
-**Primary local path**: Ollama + `qwen2.5:3b`. This is the beginner model retained after verifying the user’s installation; it is not claimed to be best for every schema.
+**Local practice** uses Ollama with `qwen2.5:3b`. This time the model needs to be able to request tools.
 
 Open Ollama. To start it from the command line, open a second terminal, run `ollama serve`, and leave it open. Paste these two lines in your exercise terminal.
 
 ```powershell
 ollama pull qwen2.5:3b
-python -m pip install "openai>=3.3,<4"
+python -m pip install "openai>=3.5,<4"
 ```
 
-**Cloud comparison path**: Anthropic + a pinned Haiku model ID.
+**Cloud comparison** uses Anthropic. See Path B for the exact Haiku model.
 
 ```powershell
 $env:ANTHROPIC_API_KEY="paste-your-key-here"
-python -m pip install "anthropic>=1.0,<2"
+python -m pip install "anthropic>=1.1,<2"
 ```
 
 On macOS/Linux, set it with `export ANTHROPIC_API_KEY="paste-your-key-here"`. Do not put the key in code or commit it.
@@ -148,7 +140,7 @@ Path A has **`$0` in API cost**; it still uses your hardware, memory, and electr
 <details markdown="1">
 <summary>Expand for the differences between CoT, ReAct, Reflection, and Planning</summary>
 
-<div align="center" markdown="1">
+<div align="center" class="reader-table-picker" markdown="1">
 
 | Term | Plain-language use | Where to learn it |
 |:---|:---|:---|
@@ -166,15 +158,20 @@ These terms describe different ways to solve problems, not the only test for whe
 
 ## 🛠 Hands-on Exercises
 
-Complete Exercises 1–3 first. Exercises 4–6 make the loop more robust; you do not need to finish them all in one day.
+Start with Exercises 1–3. Call a tool, choose between tools, then decide when to stop. Exercises 4–6 cover longer tasks, errors, and clearer tool descriptions. Here Path A runs locally and Path B uses the cloud.
 
 ### Exercise 1: Function Calling (One Tool, One Call)
 
-After finishing, you will see the model first produce a `get_weather` Tool Call, the program execute it, and the model answer using the Tool Result.
+**Try the test first.** Run these commands from the project root. Once the packages are installed, the test uses simulated replies. You don’t need an API key or a running Ollama server.
 
-If you prefer working from files, open the [complete Exercise 1 folder](../examples/stage-3/01-function-calling/README.en.md).
+```powershell
+python -m pip install "openai>=3.5,<4" "anthropic>=1.1,<2"
+python examples/stage-3/01-function-calling/test.py
+```
 
-**First action**: Open Ollama and run `ollama pull qwen2.5:3b` in your exercise terminal. Then expand Path A and copy the program into `hello_tool.py`.
+If you see `all pass`, the program got the expected 26°C and blocked a tool outside the allowlist. Open [Exercise 1](../examples/stage-3/01-function-calling/README.en.md) for the test and full program.
+
+**Try a local model.** Start Ollama and run `ollama pull qwen2.5:3b`. Expand Path A and save the code as `hello_tool.py`. Does the model use the tool result to answer 26°C?
 
 <details markdown="1">
 <summary>Path A: Complete copyable Ollama example (API cost <code>$0</code>)</summary>
@@ -334,9 +331,9 @@ An Anthropic client-tool failure must use the corresponding `tool_use_id` and ad
 
 ### Exercise 2: Multi-Tool Selection
 
-After finishing, the model chooses one of `calculator` and `get_weather`, and the program dispatches only names in the allowlist.
+“Am I busy tomorrow?” calls for `calendar_lookup`. “What’s 20 divided by 5?” needs `calculator`. For news, use `web_search`. This test uses mock data and never reads your calendar.
 
-**First action**: Run this mock test directly; no key is needed:
+Run the test from the project root. Check which tool handles each question.
 
 ```powershell
 python examples/stage-3/02-multi-tool-selection/test.py
@@ -373,9 +370,7 @@ For Python model-based schema management, see [567-labs/instructor](https://gith
 
 ### Exercise 3: Implement ReAct from Scratch (No Framework)
 
-After finishing, you will have a minimal Agent Loop: the model can call tools multiple times, but it always stops after the limit.
-
-**First action**: Run the test that needs no key:
+“How big is Taipei’s population compared with New York’s?” Look up both sample figures with `lookup_fact`, then use `calculator`. Test that the loop stops when done and also stops at the limit if the model keeps requesting tools.
 
 ```powershell
 python examples/stage-3/03-react-from-scratch/test.py
@@ -401,15 +396,13 @@ The real program must also put the assistant’s Tool Call back into history and
 
 Record a trace as `action / observation / final` or a short verifiable summary; do not make private Chain-of-Thought a logging contract.
 
-Path A has `$0` in API cost; reserve `$0.05` for one Path B loop first. **Completion condition**: tests prove that “no tool call stops” and “exceeding `MAX_STEPS` raises an error.”
+The example above calls the limit `MAX_STEPS`. The starter code calls it `max_iter`. Stop at the limit, and don’t count a truncated answer as complete. Path A costs `$0` in API fees. Allow `$0.05` per Path B run.
 
 </details>
 
 ### Exercise 4: Multi-Step Reasoning Task
 
-After finishing, the same loop first checks data and then calculates, with a corresponding call ID and result for every step.
-
-**First action**: Copy the test command:
+Now ask for the population ratio as a percentage. Run the test and match each call ID to its result.
 
 ```powershell
 python examples/stage-3/04-multi-step-reasoning/test.py
@@ -418,7 +411,7 @@ python examples/stage-3/04-multi-step-reasoning/test.py
 <details markdown="1">
 <summary>Expand the task, comparison method, and budget</summary>
 
-Example task: “Check Taipei’s temperature, then convert it to Fahrenheit.” Use separate `get_weather` and `celsius_to_fahrenheit` tools. Do not secretly combine the two steps into one fake tool; this exercise observes whether the model continues from the previous result.
+Use `lookup_population` for each city’s sample population, `divide` for the ratio, and `to_percentage` for the percentage. Follow each result into the next call.
 
 The complete two paths are in [`04-multi-step-reasoning`](../examples/stage-3/04-multi-step-reasoning/README.en.md). When comparing models, keep the prompt, tools, schema, `MAX_STEPS`, and test cases fixed; rerun at least five times and record success rates and failure types.
 
@@ -428,9 +421,7 @@ Path A has `$0` in API cost; reserve `$0.10` for multiple Path B requests. A lar
 
 ### Exercise 5: Error Handling
 
-After finishing, the program returns tool errors that the model can correct, while clearly stopping on transport, parsing, or limit errors.
-
-**First action**: Run both mock tests:
+Back to the weather tool. This time a lookup times out. Watch how the program returns the error to the model and stops if the lookup keeps failing. Both tests use simulated replies.
 
 ```powershell
 python examples/stage-3/05-error-handling/test.py
@@ -460,9 +451,7 @@ The complete two paths are in [`05-error-handling`](../examples/stage-3/05-error
 
 ### Exercise 6: Function Schema Design (Fixing a Bad Schema)
 
-After finishing, you will compare two schemas with the same set of questions and identify improvements to descriptions, fields, enums, or constraints.
-
-**First action**: Run the bad and good mock tests directly:
+“Convert 32 degrees Celsius to Fahrenheit.” Try the same question with both tool descriptions. Which spells out the value, unit, and allowed choices (`enum`)?
 
 ```powershell
 python examples/stage-3/06-schema-design/test.py
@@ -495,9 +484,9 @@ Do not write “a certain model almost always fails.” Path A has `$0` in API c
 
 ## 🎒 Recommended Mini-Project: A Safe Weather Helper
 
-Connect Exercises 1–6, keeping only two read-only tools: `get_weather` and `convert_temperature`. Add an allowlist, argument validation, `MAX_STEPS`, a timeout, error results, and a five-question eval.
+Put `get_weather` and `convert_temperature` on the allowlist with read-only access. Check the arguments and set `MAX_STEPS` and a timeout.
 
-The minimum deliverable is `agent.py`, `test_agent.py`, `eval_cases.json`, and one result card. Get the mock tests passing before running a local model; do not start with payment, file-deletion, or email tools.
+Try five questions. Taipei’s sample 26°C should convert to 78.8°F. A missing city should block the lookup. Save the cases in `eval_cases.json`. Test `agent.py` with `test_agent.py`, first with simulated replies, then with a local model. Record each result.
 
 ### 🪞 Reflection (Reflexion / Self-Refine) — Concept + Routing
 
@@ -521,50 +510,52 @@ Complete one five-star route first: official docs → Exercises 1–3 → one fr
 
 > Ratings indicate this Stage’s learning priority, not popularity: `⭐⭐⭐⭐⭐` = skipping it will block this chapter’s route; `⭐⭐⭐⭐` = recommended early; `⭐⭐⭐` = read if needed; `⭐⭐` = historical or niche context.
 
+<div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Selected projects and learning resources" data-stage-projects="true">
 <table align="center">
   <thead>
     <tr>
       <th scope="col">Category</th>
       <th scope="col">Resource</th>
+      <th scope="col">Rating</th>
       <th scope="col">Do first</th>
       <th scope="col">Status / license</th>
-      <th scope="col">Rating</th>
     </tr>
   </thead>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">Official core docs</th><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works">Anthropic — How Tool Use Works</a></td><td>Start with the five-step client-tool round trip.</td><td>Official docs</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls">Anthropic — Handle Tool Calls</a></td><td>Look at call IDs, results, and <code>is_error</code>.</td><td>Official docs</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://docs.ollama.com/capabilities/tool-calling">Ollama — Tool Calling</a></td><td>Run the single-tool and agent-loop examples once.</td><td>Official docs</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://developers.openai.com/api/docs/guides/function-calling">OpenAI — Function Calling</a></td><td>Compare function schemas and strict mode.</td><td>Official docs</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://ai.google.dev/gemini-api/docs/function-calling">Google Gemini — Function Calling</a></td><td>Compare sequential/parallel calls when you need Gemini.</td><td>Official docs</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
-    <tr><td><a href="https://arxiv.org/abs/2210.03629">ReAct paper</a></td><td>Read the abstract and method diagram first.</td><td>Original paper; arXiv</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">Official core docs</th><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works">Anthropic — How Tool Use Works</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Start with the five-step client-tool round trip.</td><td>Official docs</td></tr>
+    <tr><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls">Anthropic — Handle Tool Calls</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Look at call IDs, results, and <code>is_error</code>.</td><td>Official docs</td></tr>
+    <tr><td><a href="https://docs.ollama.com/capabilities/tool-calling">Ollama — Tool Calling</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Run the single-tool and agent-loop examples once.</td><td>Official docs</td></tr>
+    <tr><td><a href="https://developers.openai.com/api/docs/guides/function-calling">OpenAI — Function Calling</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Compare function schemas and strict mode.</td><td>Official docs</td></tr>
+    <tr><td><a href="https://ai.google.dev/gemini-api/docs/function-calling">Google Gemini — Function Calling</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Compare sequential/parallel calls when you need Gemini.</td><td>Official docs</td></tr>
+    <tr><td><a href="https://arxiv.org/abs/2210.03629">ReAct paper</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Read the abstract and method diagram first.</td><td>Original paper; arXiv</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Official courses and examples</th><td><a href="https://github.com/anthropics/courses">Anthropic Courses — Tool Use</a></td><td>Read the older Tool Use notebook; use the Cookbook in the next row when building.</td><td>Archived official course; upstream provides no SPDX</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/anthropics/claude-cookbooks/tree/main/tool_use">Anthropic Tool Use Cookbook</a></td><td>Move from one tool to parallel tools.</td><td>Maintained; MIT</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/anthropics/claude-quickstarts">Anthropic Quickstarts</a></td><td>After the exercises, see how a full app connects tools.</td><td>Maintained; MIT</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/microsoft/ai-agents-for-beginners">Microsoft AI Agents for Beginners</a></td><td>Choose a chapter if you want another complete course.</td><td>Maintained; MIT</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Official courses and examples</th><td><a href="https://github.com/anthropics/courses">Anthropic Courses — Tool Use</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Read the older Tool Use notebook; use the Cookbook in the next row when building.</td><td>Archived official course; upstream provides no SPDX</td></tr>
+    <tr><td><a href="https://github.com/anthropics/claude-cookbooks/tree/main/tool_use">Anthropic Tool Use Cookbook</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Move from one tool to parallel tools.</td><td>Maintained; MIT</td></tr>
+    <tr><td><a href="https://github.com/anthropics/claude-quickstarts">Anthropic Quickstarts</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>After the exercises, see how a full app connects tools.</td><td>Maintained; MIT</td></tr>
+    <tr><td><a href="https://github.com/microsoft/ai-agents-for-beginners">Microsoft AI Agents for Beginners</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Choose a chapter if you want another complete course.</td><td>Maintained; MIT</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">From-scratch implementations</th><td><a href="https://github.com/pguso/ai-agents-from-scratch">ai-agents-from-scratch</a></td><td>Use Ollama to compare with Exercise 3’s loop.</td><td>Maintained; MIT</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/arunpshankar/react-from-scratch">react-from-scratch</a></td><td>Read later for Gemini/Reflection variants.</td><td>Updates slowed (last push 2025-05); Apache-2.0</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/mattambrogi/agent-implementation">agent-implementation</a></td><td>Use only to read through a minimal teaching toy line by line.</td><td>Historical reference (last push 2024-01); upstream provides no SPDX</td><td align="center" valign="middle">⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/lsdefine/GenericAgent">GenericAgent</a></td><td>Compare it later if you want to see a small framework.</td><td>Maintained; MIT</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">From-scratch implementations</th><td><a href="https://github.com/pguso/ai-agents-from-scratch">ai-agents-from-scratch</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Use Ollama to compare with Exercise 3’s loop.</td><td>Maintained; MIT</td></tr>
+    <tr><td><a href="https://github.com/arunpshankar/react-from-scratch">react-from-scratch</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Read later for Gemini/Reflection variants.</td><td>Updates slowed (last push 2025-05); Apache-2.0</td></tr>
+    <tr><td><a href="https://github.com/mattambrogi/agent-implementation">agent-implementation</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐</span></td><td>Use only to read through a minimal teaching toy line by line.</td><td>Historical reference (last push 2024-01); upstream provides no SPDX</td></tr>
+    <tr><td><a href="https://github.com/lsdefine/GenericAgent">GenericAgent</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Compare it later if you want to see a small framework.</td><td>Maintained; MIT</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Framework / CodeAct comparisons</th><td><a href="https://github.com/huggingface/smolagents">Hugging Face Smolagents</a></td><td>Compare CodeAct after completing the JSON-tool loop.</td><td>Maintained; Apache-2.0</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/QuantaLogic/quantalogic">QuantaLogic</a></td><td>Read later when you need a second CodeAct implementation.</td><td>Updates slower (last push 2025-12); Apache-2.0</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/langchain-ai/react-agent">LangChain ReAct Agent</a></td><td>See how a framework wraps the loop you wrote yourself.</td><td>Maintained; MIT</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Framework / CodeAct comparisons</th><td><a href="https://github.com/huggingface/smolagents">Hugging Face Smolagents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Compare CodeAct after completing the JSON-tool loop.</td><td>Maintained; Apache-2.0</td></tr>
+    <tr><td><a href="https://github.com/QuantaLogic/quantalogic">QuantaLogic</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Read later when you need a second CodeAct implementation.</td><td>Updates slower (last push 2025-12); Apache-2.0</td></tr>
+    <tr><td><a href="https://github.com/langchain-ai/react-agent">LangChain ReAct Agent</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>See how a framework wraps the loop you wrote yourself.</td><td>Maintained; MIT</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Chinese chapter-style textbooks</th><td><a href="https://github.com/datawhalechina/hello-agents">hello-agents</a></td><td>Use this route for complete Chinese chapters.</td><td>Maintained; upstream metadata provides no SPDX</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/jjyaoao/HelloAgents">HelloAgents</a></td><td>Run the code alongside the textbook; check the matching branch first.</td><td>Maintained; upstream metadata provides no SPDX</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Chinese chapter-style textbooks</th><td><a href="https://github.com/datawhalechina/hello-agents">hello-agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Use this route for complete Chinese chapters.</td><td>Maintained; upstream metadata provides no SPDX</td></tr>
+    <tr><td><a href="https://github.com/jjyaoao/HelloAgents">HelloAgents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Run the code alongside the textbook; check the matching branch first.</td><td>Maintained; upstream metadata provides no SPDX</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Structured Output tools</th><td><a href="https://github.com/567-labs/instructor">instructor</a></td><td>Read it for typed models, validation, and retry.</td><td>Former <code>jxnl/instructor</code> redirects here; MIT</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/dottxt-ai/outlines">outlines</a></td><td>Read it to study constrained decoding locally.</td><td>Maintained; Apache-2.0</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Structured Output tools</th><td><a href="https://github.com/567-labs/instructor">instructor</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Read it for typed models, validation, and retry.</td><td>Former <code>jxnl/instructor</code> redirects here; MIT</td></tr>
+    <tr><td><a href="https://github.com/dottxt-ai/outlines">outlines</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Read it to study constrained decoding locally.</td><td>Maintained; Apache-2.0</td></tr>
   </tbody>
 </table>
+</div>
 
 <small>Resources checked: 2026-08-27 UTC</small>
 
@@ -576,4 +567,4 @@ Complete one five-star route first: official docs → Exercises 1–3 → one fr
 - [ ] I ran Exercises 1–3 and saw at least one successful and one error path.
 - [ ] When comparing models or schemas, I used the same test set and explicit scores.
 
-Once these are done, enter [Stage 4 — Workflow Graphs & Agent Frameworks](04-agent-frameworks.en.md). If you still cannot explain the full round trip, rerun Exercise 1; you do not need to reread the whole chapter.
+Can you explain where 26°C came from and which request was blocked? Continue to [Stage 4 — Workflow Graphs & Agent Frameworks](04-agent-frameworks.en.md). You’ll look up facts about Taipei, draft a short guide, and wait for approval before publishing.

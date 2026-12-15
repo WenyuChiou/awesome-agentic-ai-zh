@@ -2,69 +2,61 @@
 
 🌐 [English](03-tool-use-and-hello-agent.en.md) | **简体中文** | [繁體中文](03-tool-use-and-hello-agent.md)
 
-你问：“台北现在多少度？”模型请你的程序查台北的气温。程序先看这个天气工具能不能用，再检查要查的数据，比如有没有填城市。确认好了才去查。这道题的工具会给一个示例数字 26°C，模型就用这个数字回答你。
+“台北现在多少度？”你可以直接问有天气工具的个人助手。如果换你写这个助手，它要去哪里查？
 
-这就是**工具使用（Tool Use）**。先跑通这一次来回，再学怎么让程序重复这几步、适时停下来。
+Stage 2 提过，缺了数据就别让模型猜。这次，模型会请你的程序查气温。程序检查城市和单位，运行工具，再把结果交给模型回答。这就是 **工具使用（Tool Use）**。
+
+**这题固定返回 26°C**，方便你核对。要查现在的气温，还得接上实时天气数据。
 
 <!-- freshness: canonical=stages/03-tool-use-and-hello-agent.md; verified_on=2026-08-27; scope=models,pricing,tool-apis,security; max_age_days=90 -->
 
 ## 📌 学习目标
 
-完成后，你可以：
-
-- 说出一次工具交互的顺序。先定规格，再提出请求、运行工具、拿回结果，最后回答（`schema → call → execute → result → answer`）。
-- 定义一个工具，检查参数，再安全地执行对应函数。
-- 不靠 framework，写出有次数上限和停止条件的 **Agent Loop**。
-- 分清 **Function Calling** 与 **Structured Output**，不再把两者当成同一件事。
-- 用固定题目比较 schema 或模型，而不是靠一次结果下结论。
+- 看懂模型请程序做什么，找出工具返回的结果。
+- 写一个天气工具，拦下缺少城市的请求。
+- 让助手能再查一次，也知道何时该停。
+- 分清“请程序查数据”和“按固定字段整理已有的数据”。
+- 用同一组题目比较两种工具说明或两个模型。
 
 ## 🚪 进入条件
 
-你能运行一个 Python 文件、看懂 function 与 dict，并完成 [Stage 02](02-prompt-engineering.zh-Hans.md)，就可以开始。环境还没准备好时，先回 [Stage 00](00-foundations.zh-Hans.md)。
+做过 [Stage 2](02-prompt-engineering.zh-Hans.md)，能运行 Python、看懂函数和字典（`dict`），就可以开始。需要安装 Python 时，先回 [Stage 0](00-foundations.zh-Hans.md)。
 
 ## 🧩 先认识八个核心词
 
-### **Tool Use（工具使用）**
+<div class="reader-core-terms">
+<table align="center">
+<thead><tr><th scope="col" width="128" align="center" nowrap="nowrap">先处理什么</th><th scope="col" width="232" nowrap="nowrap">核心词</th><th scope="col" nowrap="nowrap">用通俗的话说</th><th scope="col" nowrap="nowrap">本章用法与注意事项</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">谁能动手</th><td><a id="tool-use工具使用"></a><strong>Tool Use（工具使用）</strong></td><td>请程序代劳，就像请人查天气。</td><td>程序决定能不能查，模型不能直接操作你的电脑。</td></tr>
+<tr><td><a id="function-calling函数调用"></a><strong>Function Calling（函数调用）</strong></td><td>写一张给程序的请求单。</td><td>列出函数名称和要传入的数据。这些数据叫<strong>参数</strong>。</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">怎么查</th><td><a id="tool-schema工具纲要"></a><strong>Tool Schema（工具纲要）</strong></td><td>一张空白表单，列出工具名称、用途、必填字段和类型。</td><td>查天气要填城市和单位。程序还要检查内容和权限。</td></tr>
+<tr><td><a id="tool-call工具请求"></a><strong>Tool Call（工具请求）</strong></td><td>模型填好的表单。</td><td>请 <code>get_weather</code> 查台北，单位填 <code>celsius</code>（摄氏）。只运行允许列表（<strong>allowlist</strong>）中的工具。</td></tr>
+<tr><td><a id="tool-result工具结果"></a><strong>Tool Result（工具结果）</strong></td><td>工具查完后发来的结果。</td><td>用请求编号（<strong>call ID</strong>）把 26°C 对应到原来的问题。查不到就报告错误。</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">怎么回答</th><td><a id="agent-loopagent-执行循环"></a><strong>Agent Loop（Agent 执行循环）</strong></td><td>看完结果，决定要回答还是再查一次。</td><td>程序每次都得检查请求，到了次数上限就停。</td></tr>
+<tr><td><a id="reactreasoning--acting"></a><strong>ReAct（Reasoning + Acting）</strong></td><td>决定下一步，做了再看结果。</td><td>查到摄氏温度后，再决定是否换算成华氏。只记录动作（action）和观察结果（observation）。</td></tr>
+<tr><td><a id="structured-output结构化输出"></a><strong>Structured Output（结构化输出）</strong></td><td>把已有的数据填进固定字段。</td><td>把台北和 26°C 分开填。格式对，数字仍可能错。拒答或回答不完整时要另外处理。</td></tr>
+</tbody>
+</table>
+</div>
 
-模型需要外部资料或动作时，会先提出工具请求。就像孩子请大人帮忙打开高处的盒子：模型提出要做什么，程序才真正动手。本章用它查天气和做计算。**模型本身不会执行你的 client tool。**
+程序用 **JSON（JavaScript Object Notation）** 这种文本格式交换数据，用 **JSON Schema** 说明填写规则。程序仍要检查内容和权限。
 
-### **Function Calling（函数调用）**
+工具带回的文本只能当数据，不能当成新指令。记录动作和结果就好，不要求模型输出内部思考过程（Chain-of-Thought）。
 
-模型按照约定格式，返回要调用的函数名称与参数。就像填写一张有固定栏位的工作单。本章用它把自然语言问题变成程序能读取的请求。不同供应商的消息格式不完全相同。
-
-### **Tool Schema（工具纲要）**
-
-**JSON**（JavaScript Object Notation） 是程序交换数据的文本格式。
-
-Schema 是工具的说明卡：名称、用途、可填栏位和数据类型。就像菜单告诉客人能点什么。本章会用 JSON Schema 描述工具。Schema 能约束外形，但程序仍要验证数值、权限和业务规则。
-
-### **Tool Call（工具请求）**
-
-Tool Call 是模型填好的工作单，包含工具名称、call ID 和参数。比如“请查台北，单位用摄氏”。本章的程序会先读取它，再从 allowlist 找到合法函数。它是请求，不是执行结果。
-
-### **Tool Result（工具结果）**
-
-Tool Result 是程序做完事情后交回的数据，并用 call ID 对回原请求。就像厨房把做好的餐点放回正确桌号。本章会把成功或错误结果送回模型。外部结果可能不可信，不能把它当成最高优先级指令。
-
-### **Agent Loop（Agent 执行循环）**
-
-程序重复“询问模型 → 执行工具 → 返回结果”，直到得到答案或碰到上限。就像照食谱一步一步做，完成就停。完整来回是 `model → tool call → execute → tool result → model`。本章的 working definition 是 `模型 + 工具 + 有界循环`；这是学习用定义，不是所有 Agent 的唯一学术定义。
-
-### **ReAct（Reasoning + Acting）**
-
-ReAct 会交替决定下一步、采取 action、查看 observation，再继续。就像找钥匙时先看桌上，没看到再查抽屉。本章写的是 **ReAct-inspired 的可观察工具循环**；不要求模型公开私有 Chain-of-Thought。
-
-### **Structured Output（结构化输出）**
-
-模型直接返回固定形状的数据，例如符合 schema 的 JSON。就像把答案填进表格。本章用它和 Function Calling 对照：前者要数据，后者要程序采取动作。即使外形合法，内容仍可能错误、被拒答或被截断。
+一次来回是 `model → tool call → execute → tool result → model`。
 
 ![Tool Use 六步图：模型提出 Tool Call，程序验证并执行，再把 Tool Result 送回模型。](../resources/diagrams/tool-use-loop.zh-Hans.png)
 
-查台北天气时，模型和程序会走过图中的六步。需要多个工具时，模型收到结果后可以再请求下一个工具。程序得到答案或达到次数上限就停下来。
+看图时，试着指出哪一步真的查了数据。模型提出请求后，还得等程序检查并运行，才会有结果。
 
 ## 先选对方法
 
-<div align="center" markdown="1">
+<div align="center" class="reader-table-picker" markdown="1">
 
 | 你要什么 | 先用什么 | 例子 |
 |:---|:---|:---|
@@ -91,11 +83,11 @@ ReAct 会交替决定下一步、采取 action、查看 observation，再继续�
 
 ## ⚠️ 写第一个 Agent 前的五条底线
 
-1. 只执行 allowlist 里的工具，不用模型输出的名称做任意函数调用。
-2. 把工具参数当成不可信输入；先检查类型、范围和权限。
-3. 工具只拿完成任务需要的最小权限。
-4. 删除、付款、发邮件等高风险动作，执行前要让人确认。
-5. 设置最大轮数、timeout 和费用上限；不能让 Agent 无限绕圈。
+1. 只运行允许清单（allowlist）上的工具。
+2. 先检查参数的类型、范围和使用权限。
+3. 查天气只需要读取数据，就只给读取权限。
+4. 删除、付款或发邮件前，先停下来让人确认。
+5. 设置最多跑几轮、每次等多久（timeout）、最多花多少钱。
 
 ## 📚 必修阅读
 
@@ -110,20 +102,20 @@ ReAct 会交替决定下一步、采取 action、查看 observation，再继续�
 
 **前置知识**：能运行 Python、看懂 list／dict／function，并完成 [Stage 02](02-prompt-engineering.zh-Hans.md)。
 
-**本地主路径**：Ollama + `qwen2.5:3b`。这是根据用户安装情况验证后保留的入门模型，不代表它在每个 schema 上都最好。
+**本地练习**用 Ollama 和 `qwen2.5:3b`。这次模型需要能提出工具请求。
 
 先打开 Ollama。如果要用命令启动，请另开一个终端运行 `ollama serve`，让那个窗口保持打开。回到做练习的窗口粘贴这两行。
 
 ```powershell
 ollama pull qwen2.5:3b
-python -m pip install "openai>=3.3,<4"
+python -m pip install "openai>=3.5,<4"
 ```
 
-**云端比较路径**：Anthropic + pinned Haiku model ID。
+**云端比较**用 Anthropic。示例指定的 Haiku 型号见 Path B。
 
 ```powershell
 $env:ANTHROPIC_API_KEY="贴上你的密钥"
-python -m pip install "anthropic>=1.0,<2"
+python -m pip install "anthropic>=1.1,<2"
 ```
 
 macOS／Linux 的设置方式是 `export ANTHROPIC_API_KEY="贴上你的密钥"`。不要把密钥写进程序或 commit。
@@ -148,7 +140,7 @@ Path A 的 **API 费用是 `$0`**；仍会使用你的硬件、内存与电力�
 <details markdown="1">
 <summary>展开 CoT、ReAct、Reflection 与 Planning 的差别</summary>
 
-<div align="center" markdown="1">
+<div align="center" class="reader-table-picker" markdown="1">
 
 | 名称 | 白话用途 | 在哪里学 |
 |:---|:---|:---|
@@ -166,15 +158,20 @@ Path A 的 **API 费用是 `$0`**；仍会使用你的硬件、内存与电力�
 
 ## 🛠 动手练习
 
-先完成练习 1–3。练习 4–6 用来让循环更稳，不需要一天全部做完。
+先做练习 1–3，从查一次、选工具，到知道何时停。练习 4–6 再试多步查找、处理错误和改写工具说明。这里的 Path A 用本地，Path B 用云端。
 
 ### 练习 1：Function Calling（一个工具、一次调用）
 
-完成后，你会看到模型先生成 `get_weather` Tool Call，程序执行它，再由模型用 Tool Result 回答。
+**先试一次。** 在项目根目录打开终端，运行以下两行。安装软件包后，测试会用事先写好的回复模拟模型，不用密钥，也不用启动 Ollama。
 
-如果你偏好使用文件实现，可以打开[练习 1 完整文件夹](../examples/stage-3/01-function-calling/README.zh-Hans.md)。
+```powershell
+python -m pip install "openai>=3.5,<4" "anthropic>=1.1,<2"
+python examples/stage-3/01-function-calling/test.py
+```
 
-**第一步**：打开 Ollama，在做练习的窗口运行 `ollama pull qwen2.5:3b`。接着展开 Path A，把代码复制到 `hello_tool.py`。
+看到 `all pass`，表示程序拿到了预先设好的 26°C，也拦下了清单外的工具。打开 [练习 1](../examples/stage-3/01-function-calling/README.zh-Hans.md) 看测试和完整程序。
+
+**换本地模型试试。** 打开 Ollama，运行 `ollama pull qwen2.5:3b`。展开 Path A，把程序保存为 `hello_tool.py`。看它能不能根据工具结果回答 26°C。
 
 <details markdown="1">
 <summary>Path A：Ollama 完整可复制示例（API 费用 <code>$0</code>）</summary>
@@ -334,9 +331,9 @@ Anthropic client tool 的失败结果要使用对应的 `tool_use_id`，并加�
 
 ### 练习 2：多工具选择
 
-完成后，模型会在 `calculator` 和 `get_weather` 中选择一个，程序只派发 allowlist 内的名称。
+“明天有行程吗？”用 `calendar_lookup`。“20 除以 5 呢？”用 `calculator`。查新闻则用 `web_search`。这题用模拟数据，不会读你的日历。
 
-**第一步**：直接复制这一行运行 mock test，不需要密钥：
+**第一步**，在项目根目录运行测试，看看程序能否把三个问题交给合适的工具。
 
 ```powershell
 python examples/stage-3/02-multi-tool-selection/test.py
@@ -373,9 +370,7 @@ Function Calling 是“请程序做事”；Structured Output 是“请模型把
 
 ### 练习 3：从零实现 ReAct（不用 framework）
 
-完成后，你会有一个最小 Agent Loop：模型可以多次调用工具，但超过上限一定停止。
-
-**第一步**：先运行不需要密钥的测试：
+“台北人口是纽约人口的几倍？”先用 `lookup_fact` 查两座城市的示例数字，再交给 `calculator` 算。运行下面的测试，看看程序算完后能否停下来。如果模型反复发出请求，达到上限也要停。
 
 ```powershell
 python examples/stage-3/03-react-from-scratch/test.py
@@ -401,15 +396,13 @@ raise RuntimeError(f"Agent 超过 {MAX_STEPS} 步，已停止")
 
 把 trace 记成 `action / observation / final` 或简短可验证摘要即可；不要把私有 Chain-of-Thought 当成 log 契约。
 
-Path A 的 API 费用是 `$0`；Path B 一次 loop 先预留 `$0.05`。**完成条件**：测试能证明“没有 tool call 就停止”与“超过 `MAX_STEPS` 会报错”。
+上面的示例用 `MAX_STEPS` 表示上限，练习文件用 `max_iter`。到达上限就停，回答被截断也不能当作完成。Path A 的 API 费用是 `$0`。Path B 每次先预留 `$0.05`。
 
 </details>
 
 ### 练习 4：多步骤推理任务
 
-完成后，同一个 loop 会先查资料、再计算，并且每一步都有对应的 call ID 和结果。
-
-**第一步**：复制测试命令：
+接着，请助手把刚才的人口比换成百分比。跑完测试，对照每一步的请求编号和结果。
 
 ```powershell
 python examples/stage-3/04-multi-step-reasoning/test.py
@@ -418,7 +411,7 @@ python examples/stage-3/04-multi-step-reasoning/test.py
 <details markdown="1">
 <summary>展开任务、比较方法与预算</summary>
 
-任务示例：“查台北温度，再换算成华氏。”工具分成 `get_weather` 与 `celsius_to_fahrenheit`。不要把两个步骤偷偷合成一个假工具；本题要观察模型是否会接着使用前一个结果。
+先用 `lookup_population` 分别查两座城市的示例人口，交给 `divide` 相除，再用 `to_percentage` 换成百分比。看看上一步的结果怎么变成下一步的输入。
 
 完整双路径在 [`04-multi-step-reasoning`](../examples/stage-3/04-multi-step-reasoning/README.zh-Hans.md)。比较模型时，固定 prompt、tools、schema、`MAX_STEPS` 和测试题，至少重跑五次，再记录成功率与失败类型。
 
@@ -428,9 +421,7 @@ Path A 的 API 费用是 `$0`；Path B 多轮请求先预留 `$0.10`。更大的
 
 ### 练习 5：错误处理
 
-完成后，程序会把“可以让模型修正的工具错误”送回去，同时对 transport、解析或超出上限的错误明确停止。
-
-**第一步**：先运行两条 mock test：
+回到天气工具。这次故意让查询超时。看程序怎么把错误交回模型，还有一直查不到时怎么停。两个测试都用模拟回复。
 
 ```powershell
 python examples/stage-3/05-error-handling/test.py
@@ -460,9 +451,7 @@ Anthropic 的失败 `tool_result` 使用 `"is_error": true`。OpenAI-compatible 
 
 ### 练习 6：Function schema 设计（坏 schema 修到好）
 
-完成后，你会用同一组题目比较两个 schema，并指出描述、栏位、enum 或限制哪里得到改善。
-
-**第一步**：直接运行坏版和好版的 mock test：
+“把摄氏 32 度换成华氏。”用同一题测两份工具说明。看看哪份写清楚了数值、单位和可选值（`enum`）。
 
 ```powershell
 python examples/stage-3/06-schema-design/test.py
@@ -495,9 +484,9 @@ python examples/stage-3/06-schema-design/test_anthropic.py
 
 ## 🎒 推荐小项目：安全的天气小助手
 
-把练习 1–6 接起来，只保留两个只读工具：`get_weather` 和 `convert_temperature`。加入 allowlist、参数验证、`MAX_STEPS`、timeout、错误结果和五题 eval。
+把 `get_weather`（查气温）和 `convert_temperature`（换算单位）放进允许清单。只给读取权限，检查参数，设好 `MAX_STEPS` 和超时限制。
 
-最小成果是 `agent.py`、`test_agent.py`、`eval_cases.json` 和一张结果卡。先让 mock tests 通过，再运行本地模型；不要先接付款、删档或发邮件工具。
+用五题试试看。台北的 26°C 换算后应是 78.8°F。少了城市，程序就该拦下请求。把题目放进 `eval_cases.json`，用 `test_agent.py` 测试 `agent.py`，先模拟再跑本地模型，记下每题结果。
 
 ### 🪞 反思（Reflexion / Self-Refine）— 概念 + 路由
 
@@ -521,50 +510,52 @@ python examples/stage-3/06-schema-design/test_anthropic.py
 
 > 推荐度是本 Stage 的学习优先顺序，不是人气排名：`⭐⭐⭐⭐⭐`＝跳过会卡住本章路线；`⭐⭐⭐⭐`＝建议优先；`⭐⭐⭐`＝有需要再看；`⭐⭐`＝历史或少数情境。
 
+<div class="reader-resource-catalog" role="region" tabindex="0" aria-label="精选项目与学习资源" data-stage-projects="true">
 <table align="center">
   <thead>
     <tr>
       <th scope="col">分类</th>
       <th scope="col">资源</th>
+      <th scope="col">推荐度</th>
       <th scope="col">先做什么</th>
       <th scope="col">状态／授权</th>
-      <th scope="col">推荐度</th>
     </tr>
   </thead>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">官方核心文档</th><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works">Anthropic — How Tool Use Works</a></td><td>先看 client tool 的五步来回。</td><td>官方文档</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls">Anthropic — Handle Tool Calls</a></td><td>查看 call ID、result 与 <code>is_error</code>。</td><td>官方文档</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://docs.ollama.com/capabilities/tool-calling">Ollama — Tool Calling</a></td><td>照 single tool 和 agent loop 示例跑一次。</td><td>官方文档</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://developers.openai.com/api/docs/guides/function-calling">OpenAI — Function Calling</a></td><td>比较 function schema 与 strict mode。</td><td>官方文档</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://ai.google.dev/gemini-api/docs/function-calling">Google Gemini — Function Calling</a></td><td>需要 Gemini 时比较 sequential／parallel call。</td><td>官方文档</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
-    <tr><td><a href="https://arxiv.org/abs/2210.03629">ReAct paper</a></td><td>先读 abstract 与方法图。</td><td>原始论文；arXiv</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">官方核心文档</th><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works">Anthropic — How Tool Use Works</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>先看 client tool 的五步来回。</td><td>官方文档</td></tr>
+    <tr><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls">Anthropic — Handle Tool Calls</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>查看 call ID、result 与 <code>is_error</code>。</td><td>官方文档</td></tr>
+    <tr><td><a href="https://docs.ollama.com/capabilities/tool-calling">Ollama — Tool Calling</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>照 single tool 和 agent loop 示例跑一次。</td><td>官方文档</td></tr>
+    <tr><td><a href="https://developers.openai.com/api/docs/guides/function-calling">OpenAI — Function Calling</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>比较 function schema 与 strict mode。</td><td>官方文档</td></tr>
+    <tr><td><a href="https://ai.google.dev/gemini-api/docs/function-calling">Google Gemini — Function Calling</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>需要 Gemini 时比较 sequential／parallel call。</td><td>官方文档</td></tr>
+    <tr><td><a href="https://arxiv.org/abs/2210.03629">ReAct paper</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>先读 abstract 与方法图。</td><td>原始论文；arXiv</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">官方课程与示例</th><td><a href="https://github.com/anthropics/courses">Anthropic Courses — Tool Use</a></td><td>阅读旧版 Tool Use notebook；动手时对照下一行 Cookbook。</td><td>已归档的官方课程；上游未提供 SPDX</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/anthropics/claude-cookbooks/tree/main/tool_use">Anthropic Tool Use Cookbook</a></td><td>从单工具读到并行工具。</td><td>维护中；MIT</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/anthropics/claude-quickstarts">Anthropic Quickstarts</a></td><td>练习后看完整应用如何连接工具。</td><td>维护中；MIT</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/microsoft/ai-agents-for-beginners">Microsoft AI Agents for Beginners</a></td><td>需要另一条完整课程时选读一章。</td><td>维护中；MIT</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">官方课程与示例</th><td><a href="https://github.com/anthropics/courses">Anthropic Courses — Tool Use</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>阅读旧版 Tool Use notebook；动手时对照下一行 Cookbook。</td><td>已归档的官方课程；上游未提供 SPDX</td></tr>
+    <tr><td><a href="https://github.com/anthropics/claude-cookbooks/tree/main/tool_use">Anthropic Tool Use Cookbook</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>从单工具读到并行工具。</td><td>维护中；MIT</td></tr>
+    <tr><td><a href="https://github.com/anthropics/claude-quickstarts">Anthropic Quickstarts</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>练习后看完整应用如何连接工具。</td><td>维护中；MIT</td></tr>
+    <tr><td><a href="https://github.com/microsoft/ai-agents-for-beginners">Microsoft AI Agents for Beginners</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>需要另一条完整课程时选读一章。</td><td>维护中；MIT</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">从零实现</th><td><a href="https://github.com/pguso/ai-agents-from-scratch">ai-agents-from-scratch</a></td><td>用 Ollama 对照练习 3 的 loop。</td><td>维护中；MIT</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/arunpshankar/react-from-scratch">react-from-scratch</a></td><td>需要 Gemini／Reflection 变体时再看。</td><td>更新放缓（最后 push 2025-05）；Apache-2.0</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/mattambrogi/agent-implementation">agent-implementation</a></td><td>只用来逐行看最小教学玩具。</td><td>历史参考（最后 push 2024-01）；上游未提供 SPDX</td><td align="center" valign="middle">⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/lsdefine/GenericAgent">GenericAgent</a></td><td>想看小型 framework 时再比较。</td><td>维护中；MIT</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">从零实现</th><td><a href="https://github.com/pguso/ai-agents-from-scratch">ai-agents-from-scratch</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>用 Ollama 对照练习 3 的 loop。</td><td>维护中；MIT</td></tr>
+    <tr><td><a href="https://github.com/arunpshankar/react-from-scratch">react-from-scratch</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>需要 Gemini／Reflection 变体时再看。</td><td>更新放缓（最后 push 2025-05）；Apache-2.0</td></tr>
+    <tr><td><a href="https://github.com/mattambrogi/agent-implementation">agent-implementation</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐</span></td><td>只用来逐行看最小教学玩具。</td><td>历史参考（最后 push 2024-01）；上游未提供 SPDX</td></tr>
+    <tr><td><a href="https://github.com/lsdefine/GenericAgent">GenericAgent</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想看小型 framework 时再比较。</td><td>维护中；MIT</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Framework／CodeAct 对照</th><td><a href="https://github.com/huggingface/smolagents">Hugging Face Smolagents</a></td><td>完成 JSON-tool loop 后比较 CodeAct。</td><td>维护中；Apache-2.0</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/QuantaLogic/quantalogic">QuantaLogic</a></td><td>需要第二个 CodeAct 实现时再看。</td><td>更新较慢（最后 push 2025-12）；Apache-2.0</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/langchain-ai/react-agent">LangChain ReAct Agent</a></td><td>看 framework 如何包住自己写过的 loop。</td><td>维护中；MIT</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Framework／CodeAct 对照</th><td><a href="https://github.com/huggingface/smolagents">Hugging Face Smolagents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>完成 JSON-tool loop 后比较 CodeAct。</td><td>维护中；Apache-2.0</td></tr>
+    <tr><td><a href="https://github.com/QuantaLogic/quantalogic">QuantaLogic</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>需要第二个 CodeAct 实现时再看。</td><td>更新较慢（最后 push 2025-12）；Apache-2.0</td></tr>
+    <tr><td><a href="https://github.com/langchain-ai/react-agent">LangChain ReAct Agent</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>看 framework 如何包住自己写过的 loop。</td><td>维护中；MIT</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">中文章节式教材</th><td><a href="https://github.com/datawhalechina/hello-agents">hello-agents</a></td><td>需要完整中文章节时走这条主线。</td><td>维护中；上游 metadata 未提供 SPDX</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/jjyaoao/HelloAgents">HelloAgents</a></td><td>配合上面教材运行程序；先确认对应分支。</td><td>维护中；上游 metadata 未提供 SPDX</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">中文章节式教材</th><td><a href="https://github.com/datawhalechina/hello-agents">hello-agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>需要完整中文章节时走这条主线。</td><td>维护中；上游 metadata 未提供 SPDX</td></tr>
+    <tr><td><a href="https://github.com/jjyaoao/HelloAgents">HelloAgents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>配合上面教材运行程序；先确认对应分支。</td><td>维护中；上游 metadata 未提供 SPDX</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Structured Output 工具</th><td><a href="https://github.com/567-labs/instructor">instructor</a></td><td>想使用 typed model、验证与 retry 时看。</td><td>原 <code>jxnl/instructor</code> 已转址；MIT</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/dottxt-ai/outlines">outlines</a></td><td>研究本地 constrained decoding 时看。</td><td>维护中；Apache-2.0</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Structured Output 工具</th><td><a href="https://github.com/567-labs/instructor">instructor</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想使用 typed model、验证与 retry 时看。</td><td>原 <code>jxnl/instructor</code> 已转址；MIT</td></tr>
+    <tr><td><a href="https://github.com/dottxt-ai/outlines">outlines</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>研究本地 constrained decoding 时看。</td><td>维护中；Apache-2.0</td></tr>
   </tbody>
 </table>
+</div>
 
 <small>资源核查：2026-08-27 UTC</small>
 
@@ -576,4 +567,4 @@ python examples/stage-3/06-schema-design/test_anthropic.py
 - [ ] 我跑过练习 1–3，并看过至少一次成功和一次错误路径。
 - [ ] 我比较模型或 schema 时使用同一组题目与明确分数。
 
-都做到后，进入 [Stage 4 — Workflow Graph 与 Agent 框架](04-agent-frameworks.zh-Hans.md)。如果还说不出完整来回，先重跑练习 1；不需要把整章重新读一遍。
+能说出 26°C 从哪里来、哪次请求被拦下，就进入 [Stage 4 — Workflow Graph 与 Agent 框架](04-agent-frameworks.zh-Hans.md)。下一章要查台北的数据、写一段简介，等你确认再发布。

@@ -97,6 +97,7 @@ def test_stage4_teaches_workflow_graph_before_presenting_framework_as_the_toolbo
     stage4 = without_closed_details(
         Path(config["stage4"]).read_text(encoding="utf-8")
     )
+    stage4 = stage4.replace("<strong>", "**").replace("</strong>", "**")
     graph_pos = stage4.index("**Workflow")
     framework_pos = stage4.index("**Framework")
     assert graph_pos < framework_pos, locale

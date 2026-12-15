@@ -29,27 +29,27 @@
 .dot-s75-s8{offset-path:path("M1097 570H1163");animation:travel-s75-s8 18s linear infinite}
 @keyframes travel-s75-s8{0%,78.3278%{opacity:0;offset-distance:0%}78.3333%{opacity:1;offset-distance:0%}83.8889%{opacity:1;offset-distance:100%}83.8944%,100%{opacity:0;offset-distance:100%}}
 .halo-base{animation:light-base 18s linear infinite}
-@keyframes light-base{0%,100%{opacity:0}0.0000%{opacity:0}0.6667%{opacity:.8}10.4444%{opacity:.8}11.1111%{opacity:0}}
+@keyframes light-base{0%,100%{opacity:0}0.0000%{opacity:0;stroke-dashoffset:1}0.6667%{opacity:.8}10.4444%{opacity:.8;stroke-dashoffset:0}11.1111%{opacity:0;stroke-dashoffset:0}}
 .halo-a1{animation:light-a1 18s linear infinite}
-@keyframes light-a1{0%,100%{opacity:0}16.1111%{opacity:0}16.7778%{opacity:.8}18.7778%{opacity:.8}19.4444%{opacity:0}}
+@keyframes light-a1{0%,100%{opacity:0}16.1111%{opacity:0;stroke-dashoffset:1}16.7778%{opacity:.8}18.7778%{opacity:.8;stroke-dashoffset:0}19.4444%{opacity:0;stroke-dashoffset:0}}
 .halo-a2{animation:light-a2 18s linear infinite}
-@keyframes light-a2{0%,100%{opacity:0}20.5556%{opacity:0}21.2222%{opacity:.8}23.2222%{opacity:.8}23.8889%{opacity:0}}
+@keyframes light-a2{0%,100%{opacity:0}20.5556%{opacity:0;stroke-dashoffset:1}21.2222%{opacity:.8}23.2222%{opacity:.8;stroke-dashoffset:0}23.8889%{opacity:0;stroke-dashoffset:0}}
 .halo-s5{animation:light-s5 18s linear infinite}
-@keyframes light-s5{0%,100%{opacity:0}25.0000%{opacity:0}25.6667%{opacity:.8}27.6667%{opacity:.8}28.3333%{opacity:0}58.8889%{opacity:0}59.5556%{opacity:.8}61.5556%{opacity:.8}62.2222%{opacity:0}}
+@keyframes light-s5{0%,100%{opacity:0}25.0000%{opacity:0;stroke-dashoffset:1}25.6667%{opacity:.8}27.6667%{opacity:.8;stroke-dashoffset:0}28.3333%{opacity:0;stroke-dashoffset:0}58.8889%{opacity:0;stroke-dashoffset:1}59.5556%{opacity:.8}61.5556%{opacity:.8;stroke-dashoffset:0}62.2222%{opacity:0;stroke-dashoffset:0}}
 .halo-a3{animation:light-a3 18s linear infinite}
-@keyframes light-a3{0%,100%{opacity:0}32.7778%{opacity:0}33.4444%{opacity:.8}35.4444%{opacity:.8}36.1111%{opacity:0}}
+@keyframes light-a3{0%,100%{opacity:0}32.7778%{opacity:0;stroke-dashoffset:1}33.4444%{opacity:.8}35.4444%{opacity:.8;stroke-dashoffset:0}36.1111%{opacity:0;stroke-dashoffset:0}}
 .halo-s8{animation:light-s8 18s linear infinite}
-@keyframes light-s8{0%,100%{opacity:0}41.1111%{opacity:0}41.7778%{opacity:.8}43.7778%{opacity:.8}44.4444%{opacity:0}83.8889%{opacity:0}84.5556%{opacity:.8}88.2222%{opacity:.8}88.8889%{opacity:0}}
+@keyframes light-s8{0%,100%{opacity:0}41.1111%{opacity:0;stroke-dashoffset:1}41.7778%{opacity:.8}43.7778%{opacity:.8;stroke-dashoffset:0}44.4444%{opacity:0;stroke-dashoffset:0}83.8889%{opacity:0;stroke-dashoffset:1}84.5556%{opacity:.8}88.2222%{opacity:.8;stroke-dashoffset:0}88.8889%{opacity:0;stroke-dashoffset:0}}
 .halo-s3{animation:light-s3 18s linear infinite}
-@keyframes light-s3{0%,100%{opacity:0}50.0000%{opacity:0}50.6667%{opacity:.8}52.6667%{opacity:.8}53.3333%{opacity:0}}
+@keyframes light-s3{0%,100%{opacity:0}50.0000%{opacity:0;stroke-dashoffset:1}50.6667%{opacity:.8}52.6667%{opacity:.8;stroke-dashoffset:0}53.3333%{opacity:0;stroke-dashoffset:0}}
 .halo-s4{animation:light-s4 18s linear infinite}
-@keyframes light-s4{0%,100%{opacity:0}54.4444%{opacity:0}55.1111%{opacity:.8}57.1111%{opacity:.8}57.7778%{opacity:0}}
+@keyframes light-s4{0%,100%{opacity:0}54.4444%{opacity:0;stroke-dashoffset:1}55.1111%{opacity:.8}57.1111%{opacity:.8;stroke-dashoffset:0}57.7778%{opacity:0;stroke-dashoffset:0}}
 .halo-s6{animation:light-s6 18s linear infinite}
-@keyframes light-s6{0%,100%{opacity:0}64.4444%{opacity:0}65.1111%{opacity:.8}67.1111%{opacity:.8}67.7778%{opacity:0}}
+@keyframes light-s6{0%,100%{opacity:0}64.4444%{opacity:0;stroke-dashoffset:1}65.1111%{opacity:.8}67.1111%{opacity:.8;stroke-dashoffset:0}67.7778%{opacity:0;stroke-dashoffset:0}}
 .halo-s7{animation:light-s7 18s linear infinite}
-@keyframes light-s7{0%,100%{opacity:0}69.4444%{opacity:0}70.1111%{opacity:.8}72.1111%{opacity:.8}72.7778%{opacity:0}}
+@keyframes light-s7{0%,100%{opacity:0}69.4444%{opacity:0;stroke-dashoffset:1}70.1111%{opacity:.8}72.1111%{opacity:.8;stroke-dashoffset:0}72.7778%{opacity:0;stroke-dashoffset:0}}
 .halo-s75{animation:light-s75 18s linear infinite}
-@keyframes light-s75{0%,100%{opacity:0}75.0000%{opacity:0}75.6667%{opacity:.8}78.7778%{opacity:.8}79.4444%{opacity:0}}
+@keyframes light-s75{0%,100%{opacity:0}75.0000%{opacity:0;stroke-dashoffset:1}75.6667%{opacity:.8}78.7778%{opacity:.8;stroke-dashoffset:0}79.4444%{opacity:0;stroke-dashoffset:0}}
 .icon-layer{opacity:0;pointer-events:none}.icon-motion{transform-origin:0 0}
 .icon-layer-foundation{animation:show-icon-foundation 18s linear infinite}
 .icon-motion-foundation{animation:move-icon-foundation 18s cubic-bezier(.25,1,.5,1) infinite}
@@ -123,17 +123,17 @@
 <g id="icon-teacher" class="icon-layer icon-layer-teacher" aria-hidden="true" data-motion="turn"><defs><clipPath id="clip-icon-teacher"><rect x="1456" y="421" width="46" height="43"/></clipPath></defs><rect x="1456" y="421" width="46" height="43" fill="#fefcfd"/><g transform="translate(1479.0 442.5)"><g class="icon-motion icon-motion-teacher"><g transform="translate(-1479.0 -442.5)" clip-path="url(#clip-icon-teacher)"><use href="#original-art"/></g></g></g></g>
 <g id="icon-knowledge" class="icon-layer icon-layer-knowledge" aria-hidden="true" data-motion="grow"><defs><clipPath id="clip-icon-knowledge"><rect x="1456" y="523" width="44" height="45"/></clipPath></defs><rect x="1456" y="523" width="44" height="45" fill="#fdfefe"/><g transform="translate(1478.0 568)"><g class="icon-motion icon-motion-knowledge"><g transform="translate(-1478.0 -568)" clip-path="url(#clip-icon-knowledge)"><use href="#original-art"/></g></g></g></g>
 <g id="icon-everyday" class="icon-layer icon-layer-everyday" aria-hidden="true" data-motion="lift"><defs><clipPath id="clip-icon-everyday"><rect x="1455" y="623" width="48" height="44"/></clipPath></defs><rect x="1455" y="623" width="48" height="44" fill="#fefefe"/><g transform="translate(1479.0 645.0)"><g class="icon-motion icon-motion-everyday"><g transform="translate(-1479.0 -645.0)" clip-path="url(#clip-icon-everyday)"><use href="#original-art"/></g></g></g></g>
-<rect id="node-base" class="halo halo-base" x="29" y="350" width="165" height="159" rx="19" fill="none" stroke="#626b79" stroke-width="3"/>
-<rect id="node-a1" class="halo halo-a1" x="367" y="300" width="72" height="71" rx="17" fill="none" stroke="#0668ff" stroke-width="3"/>
-<rect id="node-a2" class="halo halo-a2" x="475" y="300" width="73" height="71" rx="17" fill="none" stroke="#0668ff" stroke-width="3"/>
-<rect id="node-s5" class="halo halo-s5" x="573" y="366" width="214" height="250" rx="25" fill="none" stroke="#5820bd" stroke-width="3"/>
-<rect id="node-a3" class="halo halo-a3" x="919" y="380" width="72" height="68" rx="17" fill="none" stroke="#0668ff" stroke-width="3"/>
-<rect id="node-s8" class="halo halo-s8" x="1162" y="368" width="198" height="247" rx="25" fill="none" stroke="#5820bd" stroke-width="3"/>
-<rect id="node-s3" class="halo halo-s3" x="363" y="606" width="65" height="67" rx="16" fill="none" stroke="#ff8500" stroke-width="3"/>
-<rect id="node-s4" class="halo halo-s4" x="466" y="606" width="66" height="67" rx="16" fill="none" stroke="#ff8500" stroke-width="3"/>
-<rect id="node-s6" class="halo halo-s6" x="831" y="538" width="66" height="66" rx="33" fill="none" stroke="#ff8500" stroke-width="3"/>
-<rect id="node-s7" class="halo halo-s7" x="931" y="538" width="66" height="66" rx="33" fill="none" stroke="#ff8500" stroke-width="3"/>
-<rect id="node-s75" class="halo halo-s75" x="1032" y="538" width="66" height="66" rx="33" fill="none" stroke="#ff8500" stroke-width="3"/>
+<rect id="node-base" pathLength="1" stroke-dasharray="1" class="halo halo-base" x="29" y="350" width="165" height="159" rx="19" fill="none" stroke="#626b79" stroke-width="3"/>
+<rect id="node-a1" pathLength="1" stroke-dasharray="1" class="halo halo-a1" x="367" y="300" width="72" height="71" rx="17" fill="none" stroke="#0668ff" stroke-width="3"/>
+<rect id="node-a2" pathLength="1" stroke-dasharray="1" class="halo halo-a2" x="475" y="300" width="73" height="71" rx="17" fill="none" stroke="#0668ff" stroke-width="3"/>
+<rect id="node-s5" pathLength="1" stroke-dasharray="1" class="halo halo-s5" x="573" y="366" width="214" height="250" rx="25" fill="none" stroke="#5820bd" stroke-width="3"/>
+<rect id="node-a3" pathLength="1" stroke-dasharray="1" class="halo halo-a3" x="919" y="380" width="72" height="68" rx="17" fill="none" stroke="#0668ff" stroke-width="3"/>
+<rect id="node-s8" pathLength="1" stroke-dasharray="1" class="halo halo-s8" x="1162" y="368" width="198" height="247" rx="25" fill="none" stroke="#5820bd" stroke-width="3"/>
+<rect id="node-s3" pathLength="1" stroke-dasharray="1" class="halo halo-s3" x="363" y="606" width="65" height="67" rx="16" fill="none" stroke="#ff8500" stroke-width="3"/>
+<rect id="node-s4" pathLength="1" stroke-dasharray="1" class="halo halo-s4" x="466" y="606" width="66" height="67" rx="16" fill="none" stroke="#ff8500" stroke-width="3"/>
+<rect id="node-s6" pathLength="1" stroke-dasharray="1" class="halo halo-s6" x="831" y="538" width="66" height="66" rx="33" fill="none" stroke="#ff8500" stroke-width="3"/>
+<rect id="node-s7" pathLength="1" stroke-dasharray="1" class="halo halo-s7" x="931" y="538" width="66" height="66" rx="33" fill="none" stroke="#ff8500" stroke-width="3"/>
+<rect id="node-s75" pathLength="1" stroke-dasharray="1" class="halo halo-s75" x="1032" y="538" width="66" height="66" rx="33" fill="none" stroke="#ff8500" stroke-width="3"/>
 <path id="edge-foundation" d="M208 412H285" fill="none" stroke="none"/>
 <circle class="dot dot-foundation" r="6" fill="#626b79" stroke="#ffffff" stroke-width="2"/>
 <path id="edge-a-entry" d="M289 412Q317 412 317 384V361Q317 335 340 335H367" fill="none" stroke="none"/>
