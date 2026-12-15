@@ -34,8 +34,15 @@ def test_landing_entry_destinations(tmp_path, suffix, personal, exercise):
 
     def destination(role, heading):
         branch = f"branches/for-{role}"
-        targets = re.findall(rf'<h2 id="([^"]+)">[^<]*{heading}', render(branch))
+        targets = re.findall(rf'<h2 id="([^"]+)">(?:<img class="course-symbol" [^>]+>)?[^<]*{heading}', render(branch))
         assert len(targets) == 1, (branch, heading)
+        if heading == personal:
+            # The permission link is shared with GitHub, independent of image slug differences.
+            assert re.search(
+                rf'<a id="agent-permissions"></a>(?:</?p>|\s|<a id="-[^"]+"></a>)*<h2 id="{targets[0]}">',
+                render(branch),
+            )
+            return f"{branch}/#agent-permissions"
         return f"{branch}/#{targets[0]}"
 
     html = rewrite_local_html_links(

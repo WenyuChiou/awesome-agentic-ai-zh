@@ -16,27 +16,32 @@ PAGES = {
     "zh-Hans": ROOT / "README.zh-Hans.md",
 }
 
+
+def _section_icon(name: str) -> str:
+    return f'## <img class="course-symbol" src="resources/ui/course/{name}.webp" width="28" height="28" alt="">'
+
+
 HEADINGS = {
     "zh-TW": (
-        "## 🎯 這份地圖幫你做什麼？",
-        "## 🚀 現在就開始",
-        "## 🗺️ 課程地圖",
-        "## 💡 怎麼學才不容易卡住？",
-        "## 📚 常用學習資源",
+        _section_icon("goal") + " 這份地圖幫你做什麼？",
+        _section_icon("launch") + " 現在就開始",
+        _section_icon("branches") + " 課程地圖",
+        _section_icon("key") + " 怎麼學才不容易卡住？",
+        _section_icon("reading") + " 常用學習資源",
     ),
     "en": (
-        "## 🎯 What does this map help you do?",
-        "## 🚀 Start now",
-        "## 🗺️ Course map",
-        "## 💡 How do you learn without getting stuck?",
-        "## 📚 Learning resources",
+        _section_icon("goal") + " What does this map help you do?",
+        _section_icon("launch") + " Start now",
+        _section_icon("branches") + " Course map",
+        _section_icon("key") + " How do you learn without getting stuck?",
+        _section_icon("reading") + " Learning resources",
     ),
     "zh-Hans": (
-        "## 🎯 这份地图帮你做什么？",
-        "## 🚀 现在就开始",
-        "## 🗺️ 课程地图",
-        "## 💡 怎么学才不容易卡住？",
-        "## 📚 常用学习资源",
+        _section_icon("goal") + " 这份地图帮你做什么？",
+        _section_icon("launch") + " 现在就开始",
+        _section_icon("branches") + " 课程地图",
+        _section_icon("key") + " 怎么学才不容易卡住？",
+        _section_icon("reading") + " 常用学习资源",
     ),
 }
 
@@ -297,6 +302,7 @@ def test_readme_opens_with_a_short_definition_and_two_learning_goals(
 
     section = _section(_text(page), HEADINGS[locale][0], HEADINGS[locale][1])
     landing = _text(LANDING_PAGES[locale])
+    section = re.sub(r'\n<a id="-[^"]+"></a>\s*$', "", section)
     assert section.split("\n", 1)[1].strip() in landing
     html = markdown.markdown(section, extensions=["extra"])
     paragraphs = re.findall(r"<p>(.*?)</p>", html, flags=re.DOTALL)
@@ -371,10 +377,22 @@ def test_docs_landing_exposes_the_localized_first_steps(locale: str, page: Path)
 
 @pytest.mark.parametrize("page", LANDING_PAGES.values())
 def test_cover_uses_the_same_course_and_role_icons_in_each_locale(page: Path) -> None:
-    from xml.etree import ElementTree
+    from PIL import Image
 
-    sprite = ElementTree.parse(ROOT / "resources" / "ui" / "learning-icons.svg")
-    icon_ids = {element.attrib["id"] for element in sprite.iter() if "id" in element.attrib}
+    folder = ROOT / "resources" / "ui" / "course"
+    css = _text(ROOT / "docs" / "stylesheets" / "extra.css")
+    icon_ids = {p.stem for p in folder.glob("*.webp")}
+    assert icon_ids == {
+        "setup", "model", "prompt", "terminal", "workflow", "integrate", "tools",
+        "branches", "goal", "memory", "launch", "reading", "interface", "researcher",
+        "developer", "teacher", "knowledge-worker", "everyday-users", "check", "key",
+    }
+    for name in icon_ids:
+        assert f"resources/ui/course/{name}.webp" in css
+        with Image.open(folder / f"{name}.webp") as image:
+            assert image.format == "WEBP" and image.size == (192, 192)
+            assert image.getchannel("A").getextrema() == (0, 255)
+
     source = _without_details(_text(page))
     route_icons = {
         name: glyph
@@ -392,7 +410,9 @@ def test_cover_uses_the_same_course_and_role_icons_in_each_locale(page: Path) ->
     }
     glyphs = re.findall(r'aaz-glyph--([\w-]+)" aria-hidden="true"', source)
     assert len(glyphs) == 20  # 15 course nodes (two shared repeats) and five roles.
-    assert set(glyphs) == icon_ids
+    # Stage 5 keeps the official product mark. Checklists and keys are lesson-only.
+    assert set(glyphs) == (icon_ids - {"goal", "check", "key"}) | {"ecosystem"}
+    assert "resources/ui/brands/claude.svg" in css
 
 
 @pytest.mark.parametrize("locale", LANDING_PAGES)
@@ -421,14 +441,16 @@ def test_only_secondary_homepage_information_is_collapsed(page: Path) -> None:
 @pytest.mark.parametrize("locale,page", PAGES.items())
 def test_course_map_links_directly_to_the_first_exercises(locale: str, page: Path) -> None:
     visible = _without_details(_text(page))
-    course = _section(visible, HEADINGS[locale][2], "## 💡")
+    course = _section(visible, HEADINGS[locale][2], _section_icon("key"))
     legacy_map, legacy_resources = {
         "zh-TW": ("從-stage-0-到-stage-8另有-stage-75-閱讀站", "-先收藏的學習入口"),
         "zh-Hans": ("从-stage-0-到-stage-8另有-stage-75-阅读站", "-先收藏的学习入口"),
         "en": ("stage-0-through-stage-8-plus-the-stage-75-reading-stop", "-learning-entrances-to-bookmark"),
     }[locale]
     for anchor, heading in zip((legacy_map, legacy_resources), HEADINGS[locale][2::2], strict=True):
-        assert f'<a id="{anchor}"></a>\n{heading}' in visible
+        assert re.search(
+            rf'<a id="{re.escape(anchor)}"></a>\n<a id="-[^"]+"></a>\n{re.escape(heading)}', visible,
+        )
     intro = course.split("### ", 1)[0]
     roles = course.rsplit("### ", 1)[1]
     heading = roles.splitlines()[0]
@@ -472,7 +494,7 @@ def test_track_order_matches_the_canonical_curriculum(page: Path) -> None:
 def test_curated_learning_table_is_visible_grouped_and_rated(page: Path) -> None:
     visible = _without_details(_text(page))
     assert re.findall(r'rowspan="(\d+)"', visible) == ["3", "3", "4"]
-    rated_links = _rated_resource_links(visible, "## 📚")
+    rated_links = _rated_resource_links(visible, _section_icon("reading"))
     assert len(rated_links) == 10
     assert [rating for _, rating in rated_links] == [
         "⭐⭐⭐⭐⭐",
@@ -559,6 +581,16 @@ def test_homepage_is_shorter_without_deleting_key_terms(page: Path) -> None:
     ):
         assert measured.count(delivery_url) == 1
         measured = measured.replace(delivery_url, "greptile-url")
+    # Ignore only the decorative thumbnails and their compatibility anchors.
+    measured, images = re.subn(
+        r'<img class="course-symbol" src="resources/ui/course/[a-z-]+\.webp" width="28" height="28" alt=""> ',
+        "", measured,
+    )
+    measured, aliases = re.subn(
+        r'^<a id="-[^"]+"></a>\n(?=## )', "", measured, flags=re.MULTILINE,
+    )
+    assert (images, aliases) == (14, 9)
+
     # Count the visible tool names and descriptions without the image/link markup.
     measured = re.sub(
         r'<ul class="aaz-brand-links" role="list">\n(.*?)\n</ul>',

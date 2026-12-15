@@ -50,6 +50,14 @@ def _visible(md: str) -> set[str]:
     return ca.collect_anchors(ca.strip_code_blocks(md))
 
 
+def test_course_illustration_preserves_visible_heading_and_old_link() -> None:
+    markdown = (
+        '<a id="-personal-agents"></a>\n'
+        '## <img class="course-symbol" src="../resources/ui/course/everyday-users.webp" '
+        'width="28" height="28" alt=""> Personal Agents\n'
+    )
+    assert _visible(markdown) == {"personal-agents", "-personal-agents"}
+
 def test_explicit_html_anchor_is_a_real_target() -> None:
     assert "cli-8" in _visible('<a id="cli-8"></a>\n')
     assert "legacy-name" in _visible("<a name='legacy-name'></a>\n")

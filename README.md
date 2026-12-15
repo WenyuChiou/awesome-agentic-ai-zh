@@ -23,13 +23,15 @@
 
 > 📱 手機閱讀請使用[線上文件站](https://wenyuchiou.github.io/awesome-agentic-ai-zh/)。
 
-## 🎯 這份地圖幫你做什麼？
+<a id="-這份地圖幫你做什麼"></a>
+## <img class="course-symbol" src="resources/ui/course/goal.webp" width="28" height="28" alt=""> 這份地圖幫你做什麼？
 
 **AI Agent**（AI 代理人）能依照你的目標，在你允許的範圍內，自己判斷下一步並採取行動。
 
 學會**交代任務**、**核對結果**，讓 AI 分擔重複的工作。哪些事要先問過你，由你決定。
 
-## 🚀 現在就開始
+<a id="-現在就開始"></a>
+## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" alt=""> 現在就開始
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="你想做什麼？">
 <table align="center">
@@ -43,13 +45,13 @@
 
 > **提醒寫對了嗎？** 「星期五前交」沒說幾點。檢查時間是否標為「待確認」，草稿是否還沒送出。
 
-- 連接行事曆前，[先看個人助手能讀什麼、改什麼](branches/for-everyday-users.md#-個人-agent先交代目標與邊界)。
+- 連接行事曆前，[先看個人助手能讀什麼、改什麼](branches/for-everyday-users.md#agent-permissions)。
 - 想用終端機改檔案？[到 A1 用命令列介面（CLI）改一行再還原](tracks/cli/A1-cli-intro.md)。
 - 第一次寫程式？先看 [Stage 0](stages/00-foundations.md)，[用 Python 從公開 API 讀取資料](stages/00-foundations.md#first-local-exercise)。
 - 要安裝 CLI Agent 或設定[大型語言模型（LLM）](stages/01-llm-basics.md) 的 API？看[設定指南](resources/setup-guide.md)。
 
 <details markdown="1">
-<summary>💻 展開：下載到本機</summary>
+<summary><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" alt=""> 展開：下載到本機</summary>
 
 ```powershell
 git clone https://github.com/WenyuChiou/awesome-agentic-ai-zh.git
@@ -59,7 +61,8 @@ cd awesome-agentic-ai-zh
 </details>
 
 <a id="從-stage-0-到-stage-8另有-stage-75-閱讀站"></a>
-## 🗺️ 課程地圖
+<a id="-課程地圖"></a>
+## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" alt=""> 課程地圖
 
 - **用個人助手（Personal Agent）**，直接[依身分挑練習](#依你的身分繼續走)，免寫程式。
 - **用終端機或自己開發**，先看 Stage 0–2。已有基礎？先做 Stage 0 自我檢查。
@@ -118,7 +121,7 @@ cd awesome-agentic-ai-zh
 - **Track B** 平常可以跳過 Stage 7.5。要做結業專題，則要通過 Stage 0–8 各站的自我檢查，包含 Stage 7.5。
 
 <details markdown="1">
-<summary>🔎 用「查天氣」看懂各章的名詞</summary>
+<summary><img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" alt=""> 用「查天氣」看懂各章的名詞</summary>
 
 - Stage 2 · 「查台北氣溫，用攝氏回答」就是工作說明（**Prompt**）。不給範例、給一個、給幾個，分別叫 Zero-Shot、One-Shot、Few-Shot。
 - Stage 3 · 查一次、看結果，再決定要不要繼續。這是 **Agent Loop**。
@@ -132,7 +135,7 @@ cd awesome-agentic-ai-zh
 </details>
 
 <details markdown="1">
-<summary>⏱️ 查看時間估算（安排參考，不是截止日期）</summary>
+<summary><img class="course-symbol" src="resources/ui/course/workflow.webp" width="28" height="28" alt=""> 查看時間估算（安排參考，不是截止日期）</summary>
 
 - **Track A** 的終端機課程約 8–10 週。
 - **Track B** 主線約 16–22 週。每週學 5–8 小時，通常要 5–7 個月。
@@ -158,14 +161,16 @@ cd awesome-agentic-ai-zh
 </table>
 </div>
 
-## 💡 怎麼學才不容易卡住？
+<a id="-怎麼學才不容易卡住"></a>
+## <img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" alt=""> 怎麼學才不容易卡住？
 
 1. **先看目標**。弄清楚要做出什麼，再看核心詞和必讀資料。
 2. **跑一次**。有程式的練習，直接複製指令跑離線測試。
 3. **只改一處再試**。比較兩次結果，對照完成條件再往下走。
 
 <a id="-先收藏的學習入口"></a>
-## 📚 常用學習資源
+<a id="-常用學習資源"></a>
+## <img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" alt=""> 常用學習資源
 
 星星越多，越建議先看。更多教材見[完整資源清單](RESOURCES.md)。
 
@@ -203,7 +208,8 @@ cd awesome-agentic-ai-zh
 <li><a href="https://grok.com/product/bot"><img class="aaz-brand-icon" src="resources/ui/brands/grok-bot.png" alt="" width="24" height="24" /> <strong>Grok Bot</strong></a> · 可接手多步工作的 Agent。</li>
 </ul>
 
-## 🤝 一起改進這張地圖
+<a id="-一起改進這張地圖"></a>
+## <img class="course-symbol" src="resources/ui/course/integrate.webp" width="28" height="28" alt=""> 一起改進這張地圖
 
 - 內容錯誤、失效連結或過時資訊：請開 [Issue](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues)。
 - 想補一個專案或學習資源：請附上「它教哪個 Stage 的什麼」。
@@ -211,7 +217,7 @@ cd awesome-agentic-ai-zh
 - 最近更新內容：查看 [CHANGELOG.md](CHANGELOG.md)。
 
 <details markdown="1">
-<summary>🧰 展開：完整貢獻方式與自動檢查</summary>
+<summary><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" alt=""> 展開：完整貢獻方式與自動檢查</summary>
 
 你可以修正文字、補三語鏡像、回報缺少的主題，或長期維護一個 Stage／角色路線。新增 GitHub 專案連結時，自動檢查會協助查看封存狀態、License 與最近更新；是否收錄仍由 maintainer 依學習價值判斷。
 
@@ -219,14 +225,15 @@ cd awesome-agentic-ai-zh
 
 </details>
 
-## 🙏 重要啟發與相關專案
+<a id="-重要啟發與相關專案"></a>
+## <img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" alt=""> 重要啟發與相關專案
 
 - [**Datawhale Hello-Agents**](https://github.com/datawhalechina/hello-agents) — 適合需要完整章節與深度實作的讀者。
 - [**Datawhale 社群**](https://github.com/datawhalechina) — 中文機器學習共學社群，提供許多可靠的學習入口。
 - [**liyupi/ai-guide**](https://github.com/liyupi/ai-guide) — 偏向廣度資源庫；本 repo 則負責安排學習順序。
 
 <details markdown="1">
-<summary>📖 展開：貢獻者與引用格式</summary>
+<summary><img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" alt=""> 展開：貢獻者與引用格式</summary>
 
 [![Contributors](https://contrib.rocks/image?repo=WenyuChiou/awesome-agentic-ai-zh)](https://github.com/WenyuChiou/awesome-agentic-ai-zh/graphs/contributors)
 
@@ -241,7 +248,8 @@ cd awesome-agentic-ai-zh
 
 </details>
 
-## ☕ 支持與聯絡
+<a id="-支持與聯絡"></a>
+## <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" alt=""> 支持與聯絡
 
 這份學習地圖採 MIT 授權，會繼續免費公開。歡迎加 ⭐ Star，或開 Issue 回報教材問題。
 
@@ -249,7 +257,8 @@ cd awesome-agentic-ai-zh
 
 [![Greptile: The War on Bugs](https://www.greptile.com/badge.svg)](https://www.greptile.com/?utm_source=oss_badge&utm_medium=readme&utm_campaign=greptile_for_open_source)
 
-## ⭐ Star 歷史
+<a id="-star-歷史"></a>
+## <img class="course-symbol" src="resources/ui/course/goal.webp" width="28" height="28" alt=""> Star 歷史
 
 [![此專案的 GitHub Star 歷史圖](https://api.star-history.com/svg?repos=WenyuChiou/awesome-agentic-ai-zh&type=Date)](https://www.star-history.com/#WenyuChiou/awesome-agentic-ai-zh&Date)
 

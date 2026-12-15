@@ -30,7 +30,7 @@ Learn to **delegate routine work** and **check the results**. You decide when yo
 </div>
 </div>
 
-In the reminder exercise, “by Friday” gives no exact time. Did the assistant flag the missing time and leave the draft unsent? [Personal agent permissions](branches/for-everyday-users.en.md#-personal-agents-define-the-goal-and-boundaries-first)
+In the reminder exercise, “by Friday” gives no exact time. Did the assistant flag the missing time and leave the draft unsent? [Personal agent permissions](branches/for-everyday-users.en.md#agent-permissions)
 
 ## Course map
 

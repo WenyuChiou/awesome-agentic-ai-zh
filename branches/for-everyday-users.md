@@ -100,7 +100,8 @@
 
 <a id="agent-permissions"></a>
 
-## 🧑 個人 Agent：先交代目標與邊界
+<a id="-個人-agent先交代目標與邊界"></a>
+## <img class="course-symbol" src="../resources/ui/course/everyday-users.webp" width="28" height="28" alt=""> 個人 Agent：先交代目標與邊界
 
 **個人助手（Personal Agent）** 能接手一連串小事。你交代目標，模型幫忙判斷下一步。能查哪些資料、能做哪些動作，取決於產品和授權。
 

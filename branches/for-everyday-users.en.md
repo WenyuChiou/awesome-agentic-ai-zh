@@ -100,7 +100,8 @@ Scheduling? [Compare two calendars](#agent-permissions). Editing? [Try a copy in
 Want to understand how models answer? See [Stage 1](../stages/01-llm-basics.en.md).
 
 <a id="agent-permissions"></a>
-## 🧑 Personal Agents: define the goal and boundaries first
+<a id="-personal-agents-define-the-goal-and-boundaries-first"></a>
+## <img class="course-symbol" src="../resources/ui/course/everyday-users.webp" width="28" height="28" alt=""> Personal Agents: define the goal and boundaries first
 
 A **Personal Agent** takes a goal and works through several steps. These products use a model to decide what to do next. Access depends on the tools and permissions.
 

@@ -242,30 +242,55 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
   display: inline-block;
   flex: none;
   inline-size: var(--aaz-glyph-size);
-  /* The illustrated sheet has 5 columns and 4 rows of square cells. */
-  background: url("../../resources/ui/learning-icons.svg") var(--aaz-glyph-position) / 500% 400% no-repeat;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
 }
 
-.aaz-glyph--setup { --aaz-glyph-position: 0% 0%; }
-.aaz-glyph--model { --aaz-glyph-position: 25% 0%; }
-.aaz-glyph--prompt { --aaz-glyph-position: 50% 0%; }
-.aaz-glyph--terminal { --aaz-glyph-position: 75% 0%; }
-.aaz-glyph--workflow { --aaz-glyph-position: 100% 0%; }
-.aaz-glyph--integrate { --aaz-glyph-position: 0% 33.333333%; }
-.aaz-glyph--tools { --aaz-glyph-position: 25% 33.333333%; }
-.aaz-glyph--branches { --aaz-glyph-position: 50% 33.333333%; }
+.aaz-glyph--setup { background-image: url("../../resources/ui/course/setup.webp"); }
+.aaz-glyph--model { background-image: url("../../resources/ui/course/model.webp"); }
+.aaz-glyph--prompt { background-image: url("../../resources/ui/course/prompt.webp"); }
+.aaz-glyph--terminal { background-image: url("../../resources/ui/course/terminal.webp"); }
+.aaz-glyph--workflow { background-image: url("../../resources/ui/course/workflow.webp"); }
+.aaz-glyph--integrate { background-image: url("../../resources/ui/course/integrate.webp"); }
+.aaz-glyph--tools { background-image: url("../../resources/ui/course/tools.webp"); }
+.aaz-glyph--branches { background-image: url("../../resources/ui/course/branches.webp"); }
+.aaz-glyph--goal { background-image: url("../../resources/ui/course/goal.webp"); }
+.aaz-glyph--memory { background-image: url("../../resources/ui/course/memory.webp"); }
+.aaz-glyph--launch { background-image: url("../../resources/ui/course/launch.webp"); }
+.aaz-glyph--reading { background-image: url("../../resources/ui/course/reading.webp"); }
+.aaz-glyph--interface { background-image: url("../../resources/ui/course/interface.webp"); }
+.aaz-glyph--researcher { background-image: url("../../resources/ui/course/researcher.webp"); }
+.aaz-glyph--developer { background-image: url("../../resources/ui/course/developer.webp"); }
+.aaz-glyph--teacher { background-image: url("../../resources/ui/course/teacher.webp"); }
+.aaz-glyph--knowledge-worker { background-image: url("../../resources/ui/course/knowledge-worker.webp"); }
+.aaz-glyph--everyday-users { background-image: url("../../resources/ui/course/everyday-users.webp"); }
+.aaz-glyph--check { background-image: url("../../resources/ui/course/check.webp"); }
+.aaz-glyph--key { background-image: url("../../resources/ui/course/key.webp"); }
 .md-typeset .aaz-glyph--ecosystem {
-  background: url("../../resources/ui/brands/claude.svg") center / contain no-repeat;
+  background-image: url("../../resources/ui/brands/claude.svg");
 }
-.aaz-glyph--memory { --aaz-glyph-position: 100% 33.333333%; }
-.aaz-glyph--launch { --aaz-glyph-position: 0% 66.666667%; }
-.aaz-glyph--reading { --aaz-glyph-position: 25% 66.666667%; }
-.aaz-glyph--interface { --aaz-glyph-position: 50% 66.666667%; }
-.aaz-glyph--researcher { --aaz-glyph-position: 75% 66.666667%; }
-.aaz-glyph--developer { --aaz-glyph-position: 100% 66.666667%; }
-.aaz-glyph--teacher { --aaz-glyph-position: 0% 100%; }
-.aaz-glyph--knowledge-worker { --aaz-glyph-position: 25% 100%; }
-.aaz-glyph--everyday-users { --aaz-glyph-position: 50% 100%; }
+
+.md-typeset .aaz-section-glyph,
+.md-typeset img.course-symbol {
+  --aaz-glyph-size: 1.28em;
+  block-size: var(--aaz-glyph-size);
+  inline-size: var(--aaz-glyph-size);
+  margin-inline-end: .08em;
+  vertical-align: -.26em;
+}
+
+.md-typeset summary:has(> .aaz-section-glyph, > .course-symbol) {
+  padding-inline-start: .65rem;
+}
+
+.md-typeset summary:has(> .aaz-section-glyph, > .course-symbol)::before {
+  display: none;
+}
+
+[data-md-color-scheme="slate"] :is(.aaz-glyph, img.course-symbol) {
+  filter: drop-shadow(0 0 1px #fff9);
+}
 
 .md-typeset h1:has(> .aaz-title-glyph) {
   --aaz-title-icon-size: clamp(1.65rem, 4.7vw, 2.2rem);

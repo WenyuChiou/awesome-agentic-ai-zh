@@ -43,7 +43,11 @@ EXCLUDE_PATTERNS: list[str] = []  # mirror files now validated (see module docst
 ANCHOR_LINK_RE = re.compile(r'\[([^\]]+)\]\(([^)]*?)#([^)]+)\)')
 
 # Markdown header: ## or ### etc., capture H2-H6
-HEADER_RE = re.compile(r'^(#{1,6})\s+(.+?)\s*$', re.MULTILINE)
+# Decorative course icons have empty alt text and add no words to the heading.
+HEADER_RE = re.compile(
+    r'^(#{1,6})[ \t]+(?:<img class="course-symbol" [^>\n]* alt="">[ \t]+)?(.+?)[ \t]*$',
+    re.MULTILINE,
+)
 
 # NOTE: a `CODE_FENCE_RE = re.compile(r'^```')` used to live here. It was never
 # referenced — strip_code_blocks did its own `line.startswith` — and it encodes

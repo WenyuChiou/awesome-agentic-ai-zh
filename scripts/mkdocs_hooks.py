@@ -57,9 +57,9 @@ _HTML_LINK = re.compile(
     r'(?P<href>[^"\']+)(?P=quote)',
     re.IGNORECASE,
 )
-_BRAND_ASSET = re.compile(
+_UI_ASSET = re.compile(
     r'(?P<attr>\b(?:src|srcset)=")(?:\.\./)*'
-    r'(?P<path>resources/ui/brands/[a-z-]+\.(?:svg|png|webp))(?=")'
+    r'(?P<path>resources/ui/(?:brands|course)/[a-z-]+\.(?:svg|png|webp))(?=")'
 )
 _GITHUB_BLOB_ROOT = "https://github.com/WenyuChiou/awesome-agentic-ai-zh/blob/main/"
 _THEME_SEARCH_SHARE = re.compile(
@@ -625,7 +625,7 @@ def on_page_content(html: str, *, page, config, files) -> str:
     src = (getattr(page.file, "src_path", "") or "").replace("\\", "/")
     del config, files
     html = rewrite_local_html_links(html, src_path=src, page_url=page.url)
-    html = _BRAND_ASSET.sub(
+    html = _UI_ASSET.sub(
         lambda match: match["attr"] + get_relative_url(match["path"], page.url), html
     )
     locale = _locale_for_page(src, page.url)
@@ -644,9 +644,48 @@ def on_page_content(html: str, *, page, config, files) -> str:
     return enhance_diagram_html(html, locale=locale)
 
 
+_ILLUSTRATIONS = {
+    "goal": "📌🎯📍⭐",
+    "reading": "📚📖📜🙏",
+    "tools": "🛠🔧🧰⚙🧯🩺🏗🚧",
+    "check": "✅📋📏⚖",
+    "branches": "🗺🚪🧭🔀🪜🌳🤔",
+    "key": "🔑💡🔐🛡",
+    "researcher": "🧪🔬🔎🔭",
+    "workflow": "🔄🔁⏱⏳",
+    "terminal": "💻",
+    "model": "🧩🧱🦙🤖",
+    "everyday-users": "🧑☕",
+    "setup": "🎒📦🌱",
+    "launch": "🚀▶➡⚡",
+    "interface": "🖱🌐📊🪞",
+    "memory": "🧠",
+    "integrate": "🤝🔌",
+    "prompt": "💬✍",
+}
+_MARK_TO_GLYPH = {mark: glyph for glyph, marks in _ILLUSTRATIONS.items() for mark in marks}
+# Match a single decorative prefix only. Keep warnings, status, ratings and code intact.
+_SECTION_MARK = re.compile(
+    r'(?P<tag><(?:h[1-6]|summary)\b[^>]*>|<span class="md-ellipsis">|<nav class="md-nav" aria-label=")'
+    r'(?P<space>\s*)(?P<mark>[' + re.escape("".join(_MARK_TO_GLYPH)) + r'])\ufe0f?[ \t]+'
+)
+
+
+def illustrate_sections(html: str) -> str:
+    """Decorate headings after slug creation. Keep navigation labels text-only."""
+    def replace(match: re.Match[str]) -> str:
+        tag = match["tag"]
+        if tag.startswith(("<span", "<nav")):
+            return tag + match["space"]
+        glyph = _MARK_TO_GLYPH[match["mark"]]
+        return f'{tag}<span class="aaz-glyph aaz-section-glyph aaz-glyph--{glyph}" aria-hidden="true"></span> '
+
+    return _SECTION_MARK.sub(replace, html)
+
+
 def on_post_page(output: str, *, page, config) -> str:
     src = (getattr(page.file, "src_path", "") or "").replace("\\", "/")
-    output = sanitize_theme_placeholders(output)
+    output = illustrate_sections(sanitize_theme_placeholders(output))
     return add_locale_metadata(
         output, src_path=src, site_url=config.site_url, page_url=page.url
     )

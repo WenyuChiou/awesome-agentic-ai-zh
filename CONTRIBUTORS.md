@@ -85,7 +85,8 @@
 
 ---
 
-## 🤖 AI 工具貢獻
+<a id="-ai-工具貢獻"></a>
+## <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" alt=""> AI 工具貢獻
 
 這個 repo 有相當部分的繁體中文翻譯、結構審查、license 驗證、跨檔一致性檢查由 AI 工具協助完成：
 

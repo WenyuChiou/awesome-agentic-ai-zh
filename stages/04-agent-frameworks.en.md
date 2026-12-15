@@ -75,7 +75,8 @@ Read how to choose a simple shape first, then pick one of the two framework Quic
 Third-party rankings can offer a candidate list, but they cannot prove a version, license, availability, or which option is “best.” Use official documentation and your own evals for those questions.
 
 <a id="-what-is-a-multi-agent-framework"></a>
-## 🤔 What Is an Agent Framework?
+<a id="-what-is-an-agent-framework"></a>
+## <img class="course-symbol" src="../resources/ui/course/branches.webp" width="28" height="28" alt=""> What Is an Agent Framework?
 
 An Agent framework is a toolbox for connecting models, tools, state, retries, saved progress, and human approvals for one or more Agents. **One Agent can use a framework too; multi-agent is only one later system shape, not the framework definition.** A framework is not magic, and it is not the default answer for every project.
 
