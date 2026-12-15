@@ -50,19 +50,20 @@ Paste this **fictional** message into your usual assistant. Leave your calendar 
 
 ```text
 Source message:
-An will give May the poster
-draft by Friday.
-The event is on September 12.
+An will give May
+the poster draft
+by Friday.
+Event: September 12.
 
-Write a short reminder.
+Write a reminder.
 Use only facts in the
-source message. Do not guess.
-List:
+source message.
+Do not guess.
+Do not send it.
+
 1. Draft
 2. Facts copied
 3. Needs confirmation
-
-Do not send the reminder.
 ```
 
 **Check the message.** An will give May the poster draft by Friday. September 12 is the event date. What time is the draft due? The message doesn’t say. Ask before adding a time.
@@ -108,13 +109,12 @@ A **Personal Agent** can check availability, then draft an invitation. These pro
 Try the [same fictional names](#reminder-practice) without connecting accounts.
 
 ```text
-An and May are both free
+An and May are free
 on Thursday only from
 14:00 to 15:00.
-Draft an invitation to
-discuss the poster.
-Show me the draft only.
-Do not create an event
+Draft an invitation
+about the poster.
+Do not add an event
 or send anything.
 ```
 

@@ -16,18 +16,20 @@ If the reminder is saved as a file, how can you make the assistant change only t
 Create an empty folder with one plain-text file, `meeting-copy.txt`. Copy these two lines into the file and save it.
 
 ```text
-An: poster draft by Friday.
-Reminder: Friday at 15:00.
+An: poster by Friday.
+Reminder: Fri 15:00
 ```
 
 Start the assistant in this folder. Need to install one? [Choose a tool](#choose-cli). Check which files it can read. Keep write access off for now.
 
 ```text
-Read only meeting-copy.txt.
+Read only this file:
+meeting-copy.txt
 What did line 2 add?
-Show the original line and
-your suggested edit, then stop.
-Do not edit or delete files.
+Show the original
+and a suggested edit.
+Stop. Do not edit or
+delete any files.
 ```
 
 The notes say only “by Friday.” Check that the assistant spotted the extra time and that the file is unchanged. Then go to [CLI-1](#cli-1).
@@ -100,13 +102,14 @@ Check the plan, then paste this request. When prompted, approve only this edit t
 ```text
 Edit only line 2 of
 meeting-copy.txt.
-Replace “Friday at 15:00” with
-“by Friday (time unconfirmed)”.
-Show the change and stop.
-Do not send the reminder.
+Replace “Fri 15:00”
+with this text:
+by Friday, time unset
+Show the edit. Stop.
+Do not send anything.
 ```
 
-1. **Check the edit.** Open the copy. Line 1 should be unchanged. Line 2 should say “time unconfirmed”. If you still see `15:00`, the edit is incomplete.
+1. **Check the edit.** Open the copy. Line 1 should be unchanged. Line 2 should say “time unset” because the exact time is still unknown. If you still see `15:00`, the edit is incomplete.
 2. **Restore the copy.** Paste the [original two lines](#practice-copy) back in and save. Reopen the file and compare both lines with the original.
 
 <details markdown="1">
