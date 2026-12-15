@@ -4,13 +4,11 @@
 
 <div align="center" markdown="1">
 
-![两条路线共用 Stage 0–2。走 A 使用现成的 Agent，走 B 打造自己的 Agent。五个角色按需选读。](resources/diagrams/banner.zh-Hans.svg)
+![路线 A 可直接用个人助手 App。终端课程和路线 B 的开发课程从 Stage 0–2 开始，也可直接选角色练习。](resources/diagrams/banner.zh-Hans.svg)
 
 # awesome-agentic-ai-zh
 
-**🤖 一张从“AI Agent 是什么”走到“能做出可靠系统”的学习地图**
-
-**先选一条路，再一步一步走。重要概念、动手练习与精选资源都帮你排好顺序。**
+**用好 AI 助手，或自己打造一个。**
 
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat)](LICENSE)
 [![繁中](https://img.shields.io/badge/語言-繁體中文-red?style=flat)](README.md)
@@ -27,28 +25,28 @@
 
 ## 🎯 这份地图帮你做什么？
 
-**AI Agent**（AI 智能体）是能根据你的目标，在你允许的范围内自主执行任务的 AI 系统。
+**AI Agent**（AI 智能体）能根据你的目标，在你允许的范围内，自己判断下一步并采取行动。
 
-从零开始，逐步学会**用现成的 AI Agent 完成工作**，或**动手打造自己的 AI Agent**。
+学会**交代任务**、**核对结果**，让 AI 分担重复的工作。哪些事要先问过你，由你决定。
 
 ## 🚀 现在就开始
 
-你想使用现成的 AI Agent，还是打造自己的 Agent？
-
-<div class="reader-route-table" role="region" tabindex="0" aria-label="你想使用现成的 AI Agent，还是打造自己的 Agent？">
+<div class="reader-route-table" role="region" tabindex="0" aria-label="你想做什么？">
 <table align="center">
-<thead><tr><th scope="col">学习路线</th><th scope="col">你想做什么？</th><th scope="col">从这里开始</th></tr></thead>
+<thead><tr><th scope="col" width="130">路线</th><th scope="col">第一步</th></tr></thead>
 <tbody>
-<tr><td><strong>Track A · 使用 Agent</strong></td><td>用现成的 Agent 整理文档、列出待办事项</td><td><a href="branches/for-everyday-users.zh-Hans.md#-个人-agent先说明目标与边界">认识个人 Agent</a></td></tr>
-<tr><td><strong>Track B · 打造 Agent</strong></td><td>连接自己的工具和数据，让 Agent 按你或团队的流程工作</td><td><a href="stages/01-llm-basics.zh-Hans.md">认识语言模型</a></td></tr>
+<tr><td><strong>A · 使用助手</strong></td><td>用 AI App <a href="branches/for-everyday-users.zh-Hans.md#-第一个练习把虚构消息变成可核对的提醒">把消息整理成提醒草稿</a>，不用写代码。</td></tr>
+<tr><td><strong>B · 打造助手</strong></td><td>到 <a href="stages/01-llm-basics.zh-Hans.md">Stage 1</a>，用代码向 AI 提问。</td></tr>
 </tbody>
 </table>
 </div>
 
-- 想先试用？[把一条消息写成提醒草稿](branches/for-everyday-users.zh-Hans.md#-第一个练习把虚构消息变成可核对的提醒)，不用写代码。
-- 第一次接触 AI Agent？从 [Stage 1 认识语言模型（LLM）](stages/01-llm-basics.zh-Hans.md)。
-- 还不熟悉 Python、Git 或 API？从 [Stage 0](stages/00-foundations.zh-Hans.md) 开始，[用 Python 读取公开数据](stages/00-foundations.zh-Hans.md#first-local-exercise)。
-- 想在终端里用 Agent（CLI Agent），或用 API 让程序调用模型？看[设置指南](resources/setup-guide.zh-Hans.md)。
+> **提醒写对了吗？** “星期五前交”没说几点。检查时间是否标为“待确认”，草稿是否还没发送。
+
+- 连接日历前，[先看个人助手能读什么、改什么](branches/for-everyday-users.zh-Hans.md#-个人-agent先说明目标与边界)。
+- 想用终端改文件？[到 A1 用命令行界面（CLI）改一行再还原](tracks/cli/A1-cli-intro.zh-Hans.md)。
+- 第一次写代码？到 [Stage 0](stages/00-foundations.zh-Hans.md) [用 Python 从公开 API 读取数据](stages/00-foundations.zh-Hans.md#first-local-exercise)。
+- 要安装 CLI Agent 或设置[大语言模型（LLM）](stages/01-llm-basics.zh-Hans.md) 的 API？看[设置指南](resources/setup-guide.zh-Hans.md)。
 
 <details markdown="1">
 <summary>💻 展开：下载到本机</summary>
@@ -58,15 +56,13 @@ git clone https://github.com/WenyuChiou/awesome-agentic-ai-zh.git
 cd awesome-agentic-ai-zh
 ```
 
-下载后先打开 `stages/00-foundations.zh-Hans.md`，或依上表直接前往适合你的第一站。
-
 </details>
 
 <a id="从-stage-0-到-stage-8另有-stage-75-阅读站"></a>
 ## 🗺️ 课程地图
 
-- 想先动手？[从五个练习里挑一个](#依你的身份继续走)。
-- 想按章节学？先看 **Stage 0–2**，再选一条路。如果熟悉 Python、Git 和 API，直接做 Stage 0 的自我检查。
+- **用个人助手（Personal Agent）**，直接[按身份选练习](#依你的身份继续走)，不用写代码。
+- **用终端或自己开发**，先看 Stage 0–2。已有基础？先做 Stage 0 自我检查。
 
 ### 共用基础：Stage 0–2
 
@@ -81,7 +77,10 @@ cd awesome-agentic-ai-zh
 </table>
 </div>
 
-### Track A：使用 CLI Agent 把工作做完
+<a id="track-a使用-cli-agent-把工作做完"></a>
+### Track A：使用现成的 Agent
+
+在 App 里写好提醒、核对原文，就完成了。想让助手帮你改项目文件，再从 A1 开始。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track A 路线比较">
 <table align="center">
@@ -115,8 +114,8 @@ cd awesome-agentic-ai-zh
 
 **什么时候能开始做[结业项目（Capstone）](CAPSTONE.zh-Hans.md)？**　[记录学习进度](PROGRESS.zh-Hans.md)
 
-- **Track A** 通过共用基础、A1、A2、Stage 5 核心和 A3 的自我检查就可以。建议接着学 Stage 8。
-- **Track B** 要通过 Stage 0–8 各站的自我检查，包含 Stage 7.5。
+- **Track A** 的终端结业项目，完成共用基础、A1、A2、Stage 5 核心和 A3 的自我检查就可以。建议接着学 Stage 8。
+- **Track B** 平时可以跳过 Stage 7.5。要做结业项目，则要通过 Stage 0–8 各站的自我检查，包含 Stage 7.5。
 
 <details markdown="1">
 <summary>🔎 用“查天气”看懂各章的名词</summary>
@@ -135,7 +134,7 @@ cd awesome-agentic-ai-zh
 <details markdown="1">
 <summary>⏱️ 查看时间估算（安排参考，不是截止日期）</summary>
 
-- **Track A** 约 8–10 周。
+- **Track A** 的终端课程约 8–10 周。
 - **Track B** 主线约 16–22 周。每周学 5–8 小时，通常要 5–7 个月。
 
 全图共 10 个学习站（8 个主题 Stage + Stage 0 准备关 + Stage 7.5 进阶阅读站）。

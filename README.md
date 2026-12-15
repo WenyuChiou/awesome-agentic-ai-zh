@@ -4,13 +4,11 @@
 
 <div align="center" markdown="1">
 
-![兩條路線共用 Stage 0–2。走 A 使用現成的 Agent，走 B 打造自己的 Agent。五個角色依需要選讀。](resources/diagrams/banner.svg)
+![路線 A 可直接用個人助手 App。終端機課程和路線 B 的開發課程從 Stage 0–2 開始，也可直接選角色練習。](resources/diagrams/banner.svg)
 
 # awesome-agentic-ai-zh
 
-**🤖 一張從「AI Agent 是什麼」走到「能做出可靠系統」的學習地圖**
-
-**先選一條路，再一步一步走。重要概念、動手練習與精選資源都幫你排好順序。**
+**用好 AI 助手，或自己打造一個。**
 
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat)](LICENSE)
 [![繁中](https://img.shields.io/badge/語言-繁體中文-red?style=flat)](README.md)
@@ -27,28 +25,28 @@
 
 ## 🎯 這份地圖幫你做什麼？
 
-**AI Agent**（AI 代理人）是能依照你的目標，在你允許的範圍內自主執行任務的 AI 系統。
+**AI Agent**（AI 代理人）能依照你的目標，在你允許的範圍內，自己判斷下一步並採取行動。
 
-從零開始，逐步學會**用現成的 AI Agent 完成工作**，或**動手打造自己的 AI Agent**。
+學會**交代任務**、**核對結果**，讓 AI 分擔重複的工作。哪些事要先問過你，由你決定。
 
 ## 🚀 現在就開始
 
-你想使用現成的 AI Agent，還是打造自己的 Agent？
-
-<div class="reader-route-table" role="region" tabindex="0" aria-label="你想使用現成的 AI Agent，還是打造自己的 Agent？">
+<div class="reader-route-table" role="region" tabindex="0" aria-label="你想做什麼？">
 <table align="center">
-<thead><tr><th scope="col">學習路線</th><th scope="col">你想做什麼？</th><th scope="col">從這裡開始</th></tr></thead>
+<thead><tr><th scope="col" width="130">路線</th><th scope="col">第一步</th></tr></thead>
 <tbody>
-<tr><td><strong>Track A · 使用 Agent</strong></td><td>用現成的 Agent 整理文件、列出待辦事項</td><td><a href="branches/for-everyday-users.md#-個人-agent先交代目標與邊界">認識個人 Agent</a></td></tr>
-<tr><td><strong>Track B · 打造 Agent</strong></td><td>串接自己的工具和資料，讓 Agent 照你或團隊的流程工作</td><td><a href="stages/01-llm-basics.md">認識語言模型</a></td></tr>
+<tr><td><strong>A · 使用助手</strong></td><td>用 AI App <a href="branches/for-everyday-users.md#-第一個練習把虛構訊息變成可核對的提醒">把訊息整理成提醒草稿</a>，免寫程式。</td></tr>
+<tr><td><strong>B · 打造助手</strong></td><td>到 <a href="stages/01-llm-basics.md">Stage 1</a>，寫程式向 AI 提問。</td></tr>
 </tbody>
 </table>
 </div>
 
-- 想先試用？[把一則訊息寫成提醒草稿](branches/for-everyday-users.md#-第一個練習把虛構訊息變成可核對的提醒)，不用寫程式。
-- 第一次接觸 AI Agent？從 [Stage 1 認識語言模型（LLM）](stages/01-llm-basics.md)。
-- 還不熟 Python、Git 或 API？從 [Stage 0](stages/00-foundations.md) 開始，[用 Python 讀取公開資料](stages/00-foundations.md#first-local-exercise)。
-- 想在終端機用 Agent（CLI Agent），或用 API 讓程式呼叫模型？看[設定指南](resources/setup-guide.md)。
+> **提醒寫對了嗎？** 「星期五前交」沒說幾點。檢查時間是否標為「待確認」，草稿是否還沒送出。
+
+- 連接行事曆前，[先看個人助手能讀什麼、改什麼](branches/for-everyday-users.md#-個人-agent先交代目標與邊界)。
+- 想用終端機改檔案？[到 A1 用命令列介面（CLI）改一行再還原](tracks/cli/A1-cli-intro.md)。
+- 第一次寫程式？先看 [Stage 0](stages/00-foundations.md)，[用 Python 從公開 API 讀取資料](stages/00-foundations.md#first-local-exercise)。
+- 要安裝 CLI Agent 或設定[大型語言模型（LLM）](stages/01-llm-basics.md) 的 API？看[設定指南](resources/setup-guide.md)。
 
 <details markdown="1">
 <summary>💻 展開：下載到本機</summary>
@@ -58,15 +56,13 @@ git clone https://github.com/WenyuChiou/awesome-agentic-ai-zh.git
 cd awesome-agentic-ai-zh
 ```
 
-下載後先開啟 `stages/00-foundations.md`，或依上表直接前往適合你的第一站。
-
 </details>
 
 <a id="從-stage-0-到-stage-8另有-stage-75-閱讀站"></a>
 ## 🗺️ 課程地圖
 
-- 想先動手？[從五個練習挑一個](#依你的身分繼續走)。
-- 想按章學？先看 **Stage 0–2**，再選一條路。熟悉 Python、Git 和 API 的話，直接做 Stage 0 的自我檢查。
+- **用個人助手（Personal Agent）**，直接[依身分挑練習](#依你的身分繼續走)，免寫程式。
+- **用終端機或自己開發**，先看 Stage 0–2。已有基礎？先做 Stage 0 自我檢查。
 
 ### 共用基礎：Stage 0–2
 
@@ -81,7 +77,10 @@ cd awesome-agentic-ai-zh
 </table>
 </div>
 
-### Track A：使用 CLI Agent 把工作做完
+<a id="track-a使用-cli-agent-把工作做完"></a>
+### Track A：使用現成的 Agent
+
+在 App 裡寫好提醒、核對原文，就完成了。想讓助手幫你改專案檔案，再從 A1 開始。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track A 路線比較">
 <table align="center">
@@ -115,8 +114,8 @@ cd awesome-agentic-ai-zh
 
 **什麼時候能開始做[結業專題（Capstone）](CAPSTONE.md)？**　[記錄學習進度](PROGRESS.md)
 
-- **Track A** 通過共用基礎、A1、A2、Stage 5 核心和 A3 的自我檢查就可以。建議接著學 Stage 8。
-- **Track B** 要通過 Stage 0–8 各站的自我檢查，包含 Stage 7.5。
+- **Track A** 的終端機專題，通過共用基礎、A1、A2、Stage 5 核心和 A3 的自我檢查就可以。建議接著學 Stage 8。
+- **Track B** 平常可以跳過 Stage 7.5。要做結業專題，則要通過 Stage 0–8 各站的自我檢查，包含 Stage 7.5。
 
 <details markdown="1">
 <summary>🔎 用「查天氣」看懂各章的名詞</summary>
@@ -135,7 +134,7 @@ cd awesome-agentic-ai-zh
 <details markdown="1">
 <summary>⏱️ 查看時間估算（安排參考，不是截止日期）</summary>
 
-- **Track A** 約 8–10 週。
+- **Track A** 的終端機課程約 8–10 週。
 - **Track B** 主線約 16–22 週。每週學 5–8 小時，通常要 5–7 個月。
 
 全圖共 10 個學習站（8 個主題 Stage + Stage 0 準備關 + Stage 7.5 進階閱讀站）。

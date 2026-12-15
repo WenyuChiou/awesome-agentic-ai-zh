@@ -3,24 +3,24 @@
 const { readFileSync } = require("node:fs");
 const { chromium } = require("playwright");
 
-const banner = {
+// Keep exercises and product names in the linked chapters. The map answers
+// where to start and what each station teaches, even if an example changes.
+const banner = require("./roadmap-labels.json");
+
+// Locations in each source illustration. Station labels follow the animation
+// bounds from build-banner.py so they stay centered as the artwork varies.
+const layout = {
   "zh-TW": {
-    title: "路線 A — Agent 使用者", action: "用現成的 Agent 做事",
-    legend: "使用現成的 Agent", roles: "依需求選讀",
-    tagBox: [87, 526, 214, 63, "#f4f9fe"], keyBox: [173, 819, 229, 37, "#fefefe"],
-    center: 1524, size: 19,
+    terminal: [87, 526, 214, 63, "#f4f9fe"], build: [87, 627, 214, 63, "#fefbf7"],
+    footer: [[172, 236], [568, 229], [951, 194]], roles: 1524, chat: [107, 814],
   },
   "zh-Hans": {
-    title: "路线 A — Agent 用户", action: "用现成的 Agent 做事",
-    legend: "使用现成的 Agent", roles: "按需选读",
-    tagBox: [91, 541, 211, 66, "#f5fafd"], keyBox: [180, 822, 234, 40, "#fefefe"],
-    center: 1540, size: 19,
+    terminal: [91, 541, 211, 66, "#f5fafd"], build: [90, 638, 213, 66, "#fefbf7"],
+    footer: [[177, 246], [585, 226], [971, 172]], roles: 1540, chat: [112, 820],
   },
   en: {
-    title: "Track A — Agent User", action: "Use an existing agent",
-    legend: "Use an Existing<br>Agent", roles: "Optional paths",
-    tagBox: [87, 541, 203, 58, "#fdfdfc"], keyBox: [179, 808, 248, 68, "#fdfcfb"],
-    center: 1537, size: 18,
+    terminal: [87, 541, 203, 58, "#fdfdfc"], build: [86, 632, 202, 70, "#fdfdfc"],
+    footer: [[173, 255], [598, 204], [961, 204]], roles: 1537, chat: [109, 814],
   },
 };
 
@@ -58,13 +58,54 @@ function box([x, y, w, h, fill], style, content) {
   return '<div style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px;background:'+fill+';'+style+'">'+content+'</div>';
 }
 
-function bannerText(lang) {
+function chatIcon([x, y]) {
+  // Animate just the three dots, keeping the speech bubble fixed.
+  return box([x-54, y-54, 108, 108, "#fefefe"], "",
+    '<svg viewBox="0 0 100 100" width="100" height="100">' +
+    '<circle cx="50" cy="50" r="45.5" fill="#0069e0"/>' +
+    '<path d="M33 28H67Q78 28 78 39V56Q78 67 67 67H47L33 78V67Q22 67 22 56V39Q22 28 33 28" fill="white"/>' +
+    [38, 50, 62].map(cx => '<circle cx="'+cx+'" cy="48" r="3.7" fill="#0069e0"/>').join("") + '</svg>');
+}
+
+function bannerText(lang, {nodes, icons}) {
   const b = banner[lang];
+  const l = layout[lang];
+  const en = lang === "en";
   const left = "align-items:start;padding-left:6px;text-align:left;white-space:nowrap;";
-  return box(b.tagBox, left+'font-size:'+b.size+'px;line-height:1.55',
-    '<span style="color:#005cbf">'+b.title+'</span><span>'+b.action+'</span>') +
-    box(b.keyBox, left+'font-size:'+(lang === 'en' ? 25 : 22)+'px', b.legend) +
-    box([b.center-116,118,232,43,"transparent"], "font-size:"+(lang === 'en' ? 24 : 29)+"px", b.roles);
+  const lane = (key, color) => box(l[key], left+"font-size:"+(en ? 18 : 19)+"px;line-height:1.5",
+    '<span style="color:'+color+'">'+b[key][0]+'</span><span>'+b[key][1]+'</span>');
+
+  const stops = Object.entries(b.stops).map(([id, label]) => {
+    const [x,y,w,h] = nodes[id];
+    const width = id === "a3" ? 166 : en ? 100 : 80;
+    const color = id.startsWith("a") ? "#07559e" : "#984605";
+    return box([x+(w-width)/2, y+h+6, width, 32, "transparent"],
+      "white-space:nowrap;font-size:"+(en ? 19 : 22)+"px;color:"+color, label);
+  }).join("");
+
+  const hubs = ["s5","s8"].map(id => {
+    const [x,y,w,h] = nodes[id];
+    const [ix,iy,iw,ih] = icons["hub"+id.slice(1)];
+    const paper = lang === "zh-TW" ? "#faf9ff" : "#fefefe";
+    const purple = "color:#4216a8;white-space:nowrap;font-size:";
+    const right = ix+iw+1;
+    return box([x+6, y+18, w-12, iy-y-22, paper], purple+"26px;line-height:1.36;gap:2px",
+      "Stage "+id.slice(1)+"<span>"+b[id][0]+"</span>") +
+      box([right, iy-1, x+w-right-6, ih+2, paper], purple+(en ? 19 : 22)+"px", b.shared) +
+      box([x+6, y+h-92, w-12, 76, paper], "font-size:"+(en ? 18 : 21)+"px", b[id][1]);
+  }).join("");
+
+  // The original raster repeats the route names here. Cover all three captions
+  // without touching the animated icons or the vertical rules between them.
+  const colors = ["#005cbf", "#ac4900", "#006e51"];
+  const footer = l.footer.map(([x, width], i) =>
+    box([x, l.chat[1]-61, width, 122, en ? "#fdfcfb" : "#fefefe"],
+      left+"font-size:"+(en ? 23 : 27)+"px;color:"+colors[i], b.steps[i])
+  ).join("");
+
+  return lane("terminal", "#005cbf") + lane("build", "#c55300") + stops + hubs +
+    chatIcon(l.chat) + footer +
+    box([l.roles-116,118,232,43,"transparent"], "font-size:"+(en ? 24 : 29)+"px", b.roles);
 }
 
 function roleText(lang) {
@@ -89,7 +130,7 @@ function roleText(lang) {
     }).join("");
 }
 
-async function render(kind, lang) {
+async function render(kind, lang, geometry) {
   const browser = await chromium.launch();
   try {
     const hero = kind === "banner";
@@ -98,7 +139,7 @@ async function render(kind, lang) {
     await page.setContent('<html lang="'+lang+'"><style>body{margin:0;font:700 22px/1.2 "Segoe UI","Microsoft JhengHei",sans-serif;color:#081c3a}'+
       ':lang(zh-Hans){font-family:"Microsoft YaHei",sans-serif}div,span{display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box}'+
       'div{position:absolute;flex-direction:column}span{flex-shrink:0;text-wrap:balance}</style>'+
-      '<img src="data:image/png;base64,'+art+'">'+(hero ? bannerText(lang) : roleText(lang))+'</html>');
+      '<img src="data:image/png;base64,'+art+'">'+(hero ? bannerText(lang, JSON.parse(geometry)) : roleText(lang))+'</html>');
     await page.evaluate(async () => {
       await document.images[0].decode();
       await document.fonts.ready;

@@ -18,21 +18,23 @@ hide:
 
 # The AI Agent learning map
 
-An **AI Agent** is an AI system that can work toward your goal on its own, within the limits you set.
+An **AI Agent** can decide what to do next and act on your goal within the limits you set.
 
-Start from scratch and learn to **use an existing AI agent to get work done** or **build your own**.
+Learn to **delegate routine work** and **check the results**. You decide when your agent needs to ask first.
 
 <div class="aaz-start-actions" markdown="1">
 
-[Do the first exercise](stages/00-foundations.en.md#first-local-exercise){ .aaz-primary }
+[Draft a reminder (no code)](branches/for-everyday-users.en.md#-first-exercise-turn-a-fictional-message-into-a-checkable-reminder){ .aaz-primary }
 [View the map](#course-map)
 
 </div>
 </div>
 
-<a id="course-map"></a>
+In the reminder exercise, “by Friday” gives no exact time. Did the assistant flag the missing time and leave the draft unsent? [Personal agent permissions](branches/for-everyday-users.en.md#-personal-agents-define-the-goal-and-boundaries-first)
 
 ## Course map
+
+Checked the reminder in the app? You’ve finished the first exercise. Want to code? [Read public data with Python](stages/00-foundations.en.md#first-local-exercise).
 
 <div class="aaz-map-foundation" markdown="1">
 
@@ -51,9 +53,9 @@ Start from scratch and learn to **use an existing AI agent to get work done** or
 ## Pick a learning track
 
 <div class="aaz-map-lane aaz-map-lane-a">
-<a href="branches/for-everyday-users.en.md#-personal-agents-define-the-goal-and-boundaries-first" class="aaz-map-track">
+<a href="tracks/cli/A1-cli-intro.en.md" class="aaz-map-track">
   <span class="aaz-map-letter">Track A</span>
-  <strong>Use an existing agent</strong>
+  <strong>Use an agent in a terminal</strong>
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
 <ol class="aaz-map-stops" role="list">

@@ -48,16 +48,16 @@ LANDING_PAGES = {
 
 README_INTRO = {
     "zh-TW": (
-        ("目標", "允許", "自主執行任務"),
-        ("從零開始", "用現成的 AI Agent", "打造自己的 AI Agent"),
+        ("目標", "允許", "自己判斷下一步"),
+        ("交代任務", "核對結果", "先問過你"),
     ),
     "en": (
-        ("goal", "limits you set", "on its own"),
-        ("from scratch", "use an existing AI agent", "build your own"),
+        ("goal", "limits you set", "decide what to do next"),
+        ("delegate routine work", "check the results", "ask first"),
     ),
     "zh-Hans": (
-        ("目标", "允许", "自主执行任务"),
-        ("从零开始", "用现成的 AI Agent", "打造自己的 AI Agent"),
+        ("目标", "允许", "自己判断下一步"),
+        ("交代任务", "核对结果", "先问过你"),
     ),
 }
 LANDING_AGENT_HEADINGS = {
@@ -150,10 +150,12 @@ def _section(text: str, start: str, end: str) -> str:
 
 def _route_table_budget_text(table: str) -> str:
     """Exclude route layout markup while retaining every word and URL target."""
+    columns = len(re.findall(r"<th\b", table))
+    assert columns in (2, 3)
     rows = []
     for row in re.findall(r"<tr>(.*?)</tr>", table, flags=re.DOTALL):
         cells = re.findall(r"<t[hd]\b[^>]*>(.*?)</t[hd]>", row, flags=re.DOTALL)
-        assert len(cells) == 3, "Route accounting must retain all three fields"
+        assert len(cells) == columns, "Route accounting must retain every field"
         values = []
         for cell in cells:
             cell = re.sub(r'<a href="([^"]+)">(.*?)</a>', r'[\2](\1)', cell, flags=re.DOTALL)
@@ -162,7 +164,7 @@ def _route_table_budget_text(table: str) -> str:
             values.append(unescape(re.sub(r'<[^>]+>', '', cell)).strip())
         rows.append('| ' + ' | '.join(values) + ' |')
     assert rows
-    return '\n'.join([rows[0], '|---|---|---|', *rows[1:]])
+    return '\n'.join([rows[0], '|' + '---|' * columns, *rows[1:]])
 
 
 def _normalized_internal_target(target: str) -> str:
@@ -245,22 +247,41 @@ def test_visible_mainline_keeps_reader_decisions_and_resources(locale: str, page
     start = _section(visible, HEADINGS[locale][1], HEADINGS[locale][2])
     rows = re.findall(r"<tr><td>(.*?)</tr>", start)
     assert len(rows) == 2
-    assert "Track A" in rows[0] and "branches/for-everyday-users" in rows[0]
-    assert "Track B" in rows[1] and "stages/01-llm-basics" in rows[1]
+    # The app is a complete first task. The terminal is an optional path on A.
+    assert "Track A" not in start and "Track B" not in start
     assert "#first-local-exercise" in start and "resources/setup-guide" in start
-    # Both entry points and the five exercises must match the site's verified anchors.
     landing = _text(LANDING_PAGES[locale])
     tracks = re.findall(r'<a href="([^"]+)" class="aaz-map-track">', landing)
-    assert re.findall(r'href="([^"]+)"', start) == tracks
+    assert len(tracks) == 2 and "tracks/cli/A1-cli-intro" in tracks[0]
+    assert f"]({tracks[0]})" in start
+    assert re.findall(r"^<strong>([AB]) · ", "\n".join(rows), re.M) == ["A", "B"]
+    assert "app" in rows[0].lower()
+    legacy_track_a = (
+        "track-a-get-work-done-with-a-cli-agent" if locale == "en"
+        else "track-a使用-cli-agent-把工作做完"
+    )
+    assert f'<a id="{legacy_track_a}"></a>' in visible
     roles = re.findall(r'<a href="(branches/for-[^"]+#[^"]+)">', landing)
     table = _section(visible, "branch-decision-tree", HEADINGS[locale][3])
     assert len(roles) == 5
     assert re.findall(r'href="([^"]+)"', table) == roles
-    assert f"]({roles[-1]})" in start
+    assert re.findall(r'href="([^"]+)"', start) == [roles[-1], tracks[1]]
+    personal = re.findall(r'\]\((branches/for-everyday-users[^)]+)\)', start)
+    assert len(personal) == 1 and personal[0] != roles[-1]
+    opening = landing.split("\n## ", 1)[0]
+    assert f"]({personal[0]})" in opening
     import markdown
     rendered = markdown.markdown(visible, extensions=["extra"])
-    for term in ("AI Agent", "Track A", "Track B"):
-        assert re.search(r"<strong>" + re.escape(term) + r"[^<]*</strong>", rendered)
+    no_code, missing_time, unsent = {
+        "zh-TW": ("免寫程式", "待確認", "沒送出"),
+        "zh-Hans": ("不用写代码", "待确认", "没发送"),
+        "en": ("no code", "missing time", "unsent"),
+    }[locale]
+    assert no_code in rows[0]
+    assert no_code in opening
+    assert all(term in start and term in opening for term in (missing_time, unsent))
+    assert "<strong>AI Agent</strong>" in rendered
+    assert all("<strong>" in row for row in rows)
     for term in ("CAPSTONE", "PROGRESS"):
         assert term in visible
     for target in (*ROLE_LINKS, "resources/glossary", "resources/cookbook", "examples/README"):
@@ -275,6 +296,8 @@ def test_readme_opens_with_a_short_definition_and_two_learning_goals(
     import markdown
 
     section = _section(_text(page), HEADINGS[locale][0], HEADINGS[locale][1])
+    landing = _text(LANDING_PAGES[locale])
+    assert section.split("\n", 1)[1].strip() in landing
     html = markdown.markdown(section, extensions=["extra"])
     paragraphs = re.findall(r"<p>(.*?)</p>", html, flags=re.DOTALL)
     assert len(paragraphs) == 2
@@ -325,9 +348,9 @@ def test_docs_landing_exposes_the_localized_first_steps(locale: str, page: Path)
         _without_details(_text(page)), extensions=["extra", "meta"]
     )
     actions = html.split('<div class="aaz-start-actions">', 1)[1].split("</div>", 1)[0]
-    assert f'href="stages/00-foundations{suffix}.md#first-local-exercise"' in actions
+    assert f'class="aaz-primary" href="branches/for-everyday-users{suffix}.md#' in actions
+    assert f'href="stages/00-foundations{suffix}.md#first-local-exercise"' in html
     assert 'href="#course-map"' in actions
-    assert '<a id="course-map"></a>' in html
     for scope, route in (
         ("aaz-map-foundation", (
             "stages/00-foundations", "stages/01-llm-basics", "stages/02-prompt-engineering"
@@ -578,10 +601,15 @@ def test_homepage_route_tables_keep_names_and_complete_visible_fields(page: Path
     tables = re.findall(r'<div class="reader-route-table" role="region" tabindex="0" aria-label="[^"]+">\s*(<table.*?</table>)\s*</div>', visible, re.DOTALL)
     assert len(tables) == 5
     for index, (table, rows) in enumerate(zip(tables, (2, 3, 5, 7, 5), strict=True)):
-        assert len(re.findall(r'<th\b', table)) == 3
+        # The first table embeds the link in the action to fit narrow GitHub views.
+        columns = 2 if index == 0 else 3
+        assert len(re.findall(r'<th\b', table)) == columns
+        if index == 0:
+            actions = re.findall(r'<tr><td><strong>[^<]+</strong></td><td>(.*?)</td></tr>', table)
+            assert len(actions) == rows and all(action.count('<a href=') == 1 for action in actions)
         assert len(re.findall(r'<tbody>.*?<tr>', table, re.DOTALL)) == 1
         assert len(re.findall(r'<tr>', table)) == rows + 1
-        assert len(re.findall(r'<td\b', table)) == rows * 3
+        assert len(re.findall(r'<td\b', table)) == rows * columns
         if index in (1, 2):
             assert 'width="260"' in table
         if index == 3:

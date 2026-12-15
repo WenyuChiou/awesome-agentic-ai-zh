@@ -1,0 +1,107 @@
+{
+  "zh-TW": {
+    "terminal": [
+      "路線 A — 用現成助手",
+      "用 App 或終端機"
+    ],
+    "build": [
+      "路線 B — 自己做助手",
+      "用程式控制流程"
+    ],
+    "steps": [
+      "說明目標",
+      "先試一小步",
+      "核對結果"
+    ],
+    "roles": "也可從角色開始",
+    "stops": {
+      "a1": "改檔案",
+      "a2": "訂規則",
+      "a3": "設權限",
+      "s3": "用工具",
+      "s4": "排流程",
+      "s6": "找資料",
+      "s7": "做測試",
+      "s75": "選讀"
+    },
+    "shared": "共用課程",
+    "s5": [
+      "工具與技能",
+      "讓助手照步驟做事"
+    ],
+    "s8": [
+      "操作介面",
+      "先確認再執行"
+    ]
+  },
+  "zh-Hans": {
+    "terminal": [
+      "路线 A — 用现成助手",
+      "用 App 或终端"
+    ],
+    "build": [
+      "路线 B — 自己做助手",
+      "用代码控制流程"
+    ],
+    "steps": [
+      "说明目标",
+      "先试一小步",
+      "核对结果"
+    ],
+    "roles": "也可从角色开始",
+    "stops": {
+      "a1": "改文件",
+      "a2": "定规则",
+      "a3": "设权限",
+      "s3": "用工具",
+      "s4": "排流程",
+      "s6": "找资料",
+      "s7": "做测试",
+      "s75": "选读"
+    },
+    "shared": "共用课程",
+    "s5": [
+      "工具与技能",
+      "让助手按步骤做事"
+    ],
+    "s8": [
+      "操作界面",
+      "先确认再执行"
+    ]
+  },
+  "en": {
+    "terminal": [
+      "A — Use an agent",
+      "App or terminal"
+    ],
+    "build": [
+      "B — Build an agent",
+      "Set the steps in code"
+    ],
+    "steps": [
+      "Set a goal",
+      "Try one step",
+      "Check the result"
+    ],
+    "roles": "Or start by role",
+    "stops": {
+      "a1": "Edit files",
+      "a2": "Set rules",
+      "a3": "Set permissions",
+      "s3": "Use tools",
+      "s4": "Plan steps",
+      "s6": "Search",
+      "s7": "Test",
+      "s75": "Optional"
+    },
+    "shared": "Both tracks",
+    "s5": [
+      "Tools & skills",
+      "Follow set steps"
+    ],
+    "s8": [
+      "Interfaces",
+      "Confirm actions"
+    ]
+  }
+}
