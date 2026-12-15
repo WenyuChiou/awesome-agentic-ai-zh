@@ -26,7 +26,7 @@ Stage 2 提过，缺了数据就别让模型猜。这次，模型会请你的程
 
 <div class="reader-core-terms">
 <table align="center">
-<thead><tr><th scope="col" width="128" align="center">先处理什么</th><th scope="col" width="232">核心词</th><th scope="col">通俗说法</th><th scope="col">这一章怎么用</th></tr></thead>
+<thead><tr><th scope="col" width="128" align="center" nowrap="nowrap">先处理什么</th><th scope="col" width="232" nowrap="nowrap">核心词</th><th scope="col" nowrap="nowrap">用通俗的话说</th><th scope="col" nowrap="nowrap">本章用法与注意事项</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">谁能动手</th><td><a id="tool-use工具使用"></a><strong>Tool Use（工具使用）</strong></td><td>请程序代劳，就像请人查天气。</td><td>程序决定能不能查，模型不能直接操作你的电脑。</td></tr>
 <tr><td><a id="function-calling函数调用"></a><strong>Function Calling（函数调用）</strong></td><td>写一张给程序的请求单。</td><td>列出函数名称和要传入的数据。这些数据叫<strong>参数</strong>。</td></tr>

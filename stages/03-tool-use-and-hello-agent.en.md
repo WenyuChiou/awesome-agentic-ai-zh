@@ -26,7 +26,7 @@ After [Stage 2](02-prompt-engineering.en.md), you’re ready if you can run Pyth
 
 <div class="reader-core-terms">
 <table align="center">
-<thead><tr><th scope="col" width="128" align="center">Question</th><th scope="col">Term</th><th scope="col">In plain language</th><th scope="col">In this chapter</th></tr></thead>
+<thead><tr><th scope="col" width="128" align="center" nowrap="nowrap">Question</th><th scope="col" nowrap="nowrap">Core term</th><th scope="col" nowrap="nowrap">Meaning</th><th scope="col" nowrap="nowrap">In this chapter</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Who can act?</th><td><a id="tool-use"></a><strong>Tool Use</strong></td><td>Ask a program for help, like asking someone to check the weather.</td><td>Your program decides whether to run the tool. The model has no direct access to your computer here.</td></tr>
 <tr><td><a id="function-calling"></a><strong>Function Calling</strong></td><td>A request your program can read.</td><td>Name the function and give it the values it needs. Those values are the <strong>arguments</strong>.</td></tr>

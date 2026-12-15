@@ -26,7 +26,7 @@ Stage 2 提過，缺了資料就別讓模型猜。這次，模型會請你的程
 
 <div class="reader-core-terms">
 <table align="center">
-<thead><tr><th scope="col" width="128" align="center">先處理什麼</th><th scope="col" width="232">核心詞</th><th scope="col">白話說法</th><th scope="col">這一章怎麼用</th></tr></thead>
+<thead><tr><th scope="col" width="128" align="center" nowrap="nowrap">先處理什麼</th><th scope="col" width="232" nowrap="nowrap">核心詞</th><th scope="col" nowrap="nowrap">用白話怎麼說</th><th scope="col" nowrap="nowrap">本章用法與注意事項</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">誰能動手</th><td><a id="tool-use工具使用"></a><strong>Tool Use（工具使用）</strong></td><td>請程式代勞，就像請人查天氣。</td><td>程式決定能不能查，模型不能直接操作你的電腦。</td></tr>
 <tr><td><a id="function-calling函式呼叫"></a><strong>Function Calling（函式呼叫）</strong></td><td>寫一張給程式的請求單。</td><td>列出函式名稱和要傳入的資料。這些資料叫<strong>參數</strong>。</td></tr>

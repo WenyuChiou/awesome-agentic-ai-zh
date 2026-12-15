@@ -21,7 +21,7 @@ Sketch the steps first. Mark the decisions the model can make and the rules your
 
 <div class="reader-core-terms">
 <table align="center">
-<thead><tr><th scope="col" width="128" align="center">Question</th><th scope="col">Term</th><th scope="col">In plain language</th><th scope="col">In this chapter</th></tr></thead>
+<thead><tr><th scope="col" width="128" align="center" nowrap="nowrap">Question</th><th scope="col" nowrap="nowrap">Core term</th><th scope="col" nowrap="nowrap">Meaning</th><th scope="col" nowrap="nowrap">In this chapter</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">What’s the plan?</th><td><strong>Workflow / Workflow Graph</strong></td><td>A workflow is a sequence of steps. A graph maps them out.</td><td>Look up facts, draft the Taipei guide, then pause for approval. Each step is a <strong>node</strong>. An <strong>edge</strong> points to the next step.</td></tr>
 <tr><td><strong>Framework</strong></td><td>A ready-made toolbox.</td><td>Use it to connect the lookup to the writing step and save progress.</td></tr>

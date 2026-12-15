@@ -261,6 +261,8 @@ def test_terms_are_grouped_before_the_diagram(page: Path) -> None:
     assert '<div class="reader-core-terms">' in section
     table = section.split("<table", 1)[1].split("</table>", 1)[0]
     assert table.count('scope="col"') == 4
+    # GitHub strips custom CSS. Each unbroken heading sets a readable minimum width.
+    assert table.split("</thead>", 1)[0].count('nowrap="nowrap"') == 4
     groups = re.findall(r"<tbody>(.*?)</tbody>", table, re.DOTALL)
     assert len(groups) >= 2 and table.count("<tr>") == 9
     for group in groups:

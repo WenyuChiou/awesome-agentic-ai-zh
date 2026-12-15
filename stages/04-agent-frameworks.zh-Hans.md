@@ -21,7 +21,7 @@ Stage 3 的助手会查天气了。现在请它写一段简介。数据够了，
 
 <div class="reader-core-terms">
 <table align="center">
-<thead><tr><th scope="col" width="128" align="center">先处理什么</th><th scope="col" width="232">核心词</th><th scope="col">通俗说法</th><th scope="col">这一章怎么用</th></tr></thead>
+<thead><tr><th scope="col" width="128" align="center" nowrap="nowrap">先处理什么</th><th scope="col" width="232" nowrap="nowrap">核心词</th><th scope="col" nowrap="nowrap">用通俗的话说</th><th scope="col" nowrap="nowrap">本章用法与注意事项</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">先画路线</th><td><strong>Workflow（工作流程）／Workflow Graph（工作流程图）</strong></td><td>工作流程是做事的顺序，画出来就是流程图。</td><td>查资料、写台北旅游简介、暂停等你确认，每一步都是<strong>节点（node）</strong>。<strong>边（edge）</strong>指向下一步。</td></tr>
 <tr><td><strong>Framework（框架）</strong></td><td>现成的工具箱。</td><td>用它把查资料和写草稿连起来，还能保存进度。</td></tr>
