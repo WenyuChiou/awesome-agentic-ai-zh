@@ -2,15 +2,16 @@
   "zh-TW": {
     "terminal": [
       "路線 A — 用現成助手",
-      "從 A1 學用終端機"
+      "用 App 或終端機"
     ],
     "build": [
       "路線 B — 自己做助手",
       "用程式控制流程"
     ],
-    "app": [
-      "打開個人助手 App",
-      "交代任務，核對結果"
+    "steps": [
+      "說明目標",
+      "先試一小步",
+      "核對結果"
     ],
     "roles": "也可從角色開始",
     "stops": {
@@ -36,15 +37,16 @@
   "zh-Hans": {
     "terminal": [
       "路线 A — 用现成助手",
-      "从 A1 学用终端"
+      "用 App 或终端"
     ],
     "build": [
       "路线 B — 自己做助手",
       "用代码控制流程"
     ],
-    "app": [
-      "打开个人助手 App",
-      "交代任务，核对结果"
+    "steps": [
+      "说明目标",
+      "先试一小步",
+      "核对结果"
     ],
     "roles": "也可从角色开始",
     "stops": {
@@ -70,15 +72,16 @@
   "en": {
     "terminal": [
       "A — Use an agent",
-      "Use a terminal in A1"
+      "App or terminal"
     ],
     "build": [
       "B — Build an agent",
       "Set the steps in code"
     ],
-    "app": [
-      "Personal agent app",
-      "Ask, then check the result."
+    "steps": [
+      "Set a goal",
+      "Try one step",
+      "Check the result"
     ],
     "roles": "Or start by role",
     "stops": {

@@ -80,9 +80,9 @@ NODES = {
 # Pin the compressed original-art payloads independently of overlay generation.
 ART_QUALITY = 92
 ART_HASHES = {
-    "zh-TW": "394ee3038c49b67e7471b8cdd19df4705fce6e42f6b305f7d64b00ea4bae039e",
-    "en": "bbe0b4806e298cba1fcde0f75be52c085988be41c2781b9043282ce76c7519e1",
-    "zh-Hans": "93c87d9f314f3f1a7ed4151043517b0ad0ac8fa2eda3995454f8910154e6f0ee",
+    "zh-TW": "5b77ffa06287cdd77ba6b3c049e65d17ea9e28cb6279d7f19a3eb2ceaa728c15",
+    "en": "76864863dd95263dd4fa6b3ed9ff4a56c9ca4e78c61f87149a82c88ab078c909",
+    "zh-Hans": "d7eb23ba9a1c52c7e4528abace790f4e361228dc4bd61f81a67533d4f55b4c83",
 }
 
 # Animate the original pixels, not replacement emoji or a different icon set.

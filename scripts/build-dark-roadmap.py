@@ -71,7 +71,7 @@ def stage(x: int, y: int, width: int, number: str, accent: str, label="") -> str
 def render(locale: str) -> str:
     title, foundations, roles_note, roles = COPY[locale]
     labels = LABELS[locale]
-    subtitle = " · ".join(labels["app"])
+    subtitle = " · ".join(labels["steps"])
     stops = labels["stops"]
     shared = labels["shared"]
     out = [

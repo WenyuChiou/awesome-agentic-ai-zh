@@ -43,8 +43,8 @@ Learn to **delegate routine work** and **check the results**. You decide when yo
 
 > **Is the reminder correct?** “By Friday” gives no exact time. Did the agent flag the missing time and leave the draft unsent?
 
-- Want your personal agent to check your calendar? [See what it can read and change first](branches/for-everyday-users.en.md#-personal-agents-define-the-goal-and-boundaries-first).
-- Want to type commands in a terminal? [Try the command-line interface (CLI) in A1](tracks/cli/A1-cli-intro.en.md). Edit one line, then undo it.
+- Before connecting your calendar, [check what your personal agent can read and change](branches/for-everyday-users.en.md#-personal-agents-define-the-goal-and-boundaries-first).
+- Want to edit a file in a terminal? [Use the command-line interface (CLI) in A1 to change one line and undo it](tracks/cli/A1-cli-intro.en.md).
 - New to coding? In [Stage 0](stages/00-foundations.en.md), [use Python to read data from a public API](stages/00-foundations.en.md#first-local-exercise).
 - Setting up a CLI Agent or a [large language model (LLM)](stages/01-llm-basics.en.md) API? See the [setup guide](resources/setup-guide.en.md).
 
@@ -61,8 +61,8 @@ cd awesome-agentic-ai-zh
 <a id="stage-0-through-stage-8-plus-the-stage-75-reading-stop"></a>
 ## 🗺️ Course map
 
-- **Using a personal agent app?** [Pick an exercise](#keep-going-by-who-you-are). No coding needed.
-- **Working in a terminal or building your own agent?** Start with Stages 0–2. If you know Python, Git, and APIs, begin with the Stage 0 self-check.
+- **Using a personal agent?** [Pick an exercise by role](#keep-going-by-who-you-are). No coding needed.
+- **Using a terminal or building an agent?** Start with Stages 0–2. Know the basics? Take the Stage 0 self-check.
 
 ### Shared foundations: Stages 0–2
 
@@ -80,7 +80,7 @@ cd awesome-agentic-ai-zh
 <a id="track-a-get-work-done-with-a-cli-agent"></a>
 ### Track A: use an existing agent
 
-After the app exercise, try a task of your own. Start A1 when you want the agent to read or edit files.
+Once you’ve checked the reminder draft against the original message in the app, you’re done. Start A1 if you want help editing project files.
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track A route comparison">
 <table align="center">

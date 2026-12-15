@@ -43,8 +43,8 @@
 
 > **提醒写对了吗？** “星期五前交”没说几点。检查时间是否标为“待确认”，草稿是否还没发送。
 
-- 想让个人助手（Personal Agent）查日历？[先看它能读什么、能改什么](branches/for-everyday-users.zh-Hans.md#-个人-agent先说明目标与边界)。
-- 想在终端输入命令？[到 A1 试用命令行界面（CLI）](tracks/cli/A1-cli-intro.zh-Hans.md)，改一行再还原。
+- 连接日历前，[先看个人助手能读什么、改什么](branches/for-everyday-users.zh-Hans.md#-个人-agent先说明目标与边界)。
+- 想用终端改文件？[到 A1 用命令行界面（CLI）改一行再还原](tracks/cli/A1-cli-intro.zh-Hans.md)。
 - 第一次写代码？到 [Stage 0](stages/00-foundations.zh-Hans.md) [用 Python 从公开 API 读取数据](stages/00-foundations.zh-Hans.md#first-local-exercise)。
 - 要安装 CLI Agent 或设置[大语言模型（LLM）](stages/01-llm-basics.zh-Hans.md) 的 API？看[设置指南](resources/setup-guide.zh-Hans.md)。
 
@@ -61,8 +61,8 @@ cd awesome-agentic-ai-zh
 <a id="从-stage-0-到-stage-8另有-stage-75-阅读站"></a>
 ## 🗺️ 课程地图
 
-- **用 App 里的个人助手**，可以直接[挑一个适合你的练习](#依你的身份继续走)，不用先学写代码。
-- **用终端或自己开发**，先看 Stage 0–2。熟悉 Python、Git 和 API 的话，从 Stage 0 的自我检查开始。
+- **用个人助手（Personal Agent）**，直接[按身份选练习](#依你的身份继续走)，不用写代码。
+- **用终端或自己开发**，先看 Stage 0–2。已有基础？先做 Stage 0 自我检查。
 
 ### 共用基础：Stage 0–2
 
@@ -80,7 +80,7 @@ cd awesome-agentic-ai-zh
 <a id="track-a使用-cli-agent-把工作做完"></a>
 ### Track A：使用现成的 Agent
 
-用 App 做完第一题，换成自己的任务试试。想让助手读文件、改文件，再从 A1 开始。
+在 App 里写好提醒、核对原文，就完成了。想让助手帮你改项目文件，再从 A1 开始。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track A 路线比较">
 <table align="center">

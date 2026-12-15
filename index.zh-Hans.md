@@ -36,7 +36,7 @@ hide:
 
 ## 课程地图
 
-路线 A 可直接用 App。想学编程？[用 Python 读取公开数据](stages/00-foundations.zh-Hans.md#first-local-exercise)。
+用 App 核对完提醒，就完成第一题了。想写代码？[用 Python 读取公开数据](stages/00-foundations.zh-Hans.md#first-local-exercise)。
 
 <div class="aaz-map-foundation" markdown="1">
 

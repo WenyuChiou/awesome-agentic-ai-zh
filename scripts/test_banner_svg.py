@@ -118,8 +118,15 @@ def test_dark_roadmap_uses_the_same_station_labels_and_app_entry(locale):
     lines = [node.text for node in rendered.iter(SVG + "text")]
     for label in (*labels["stops"].values(), *labels["s5"], *labels["s8"], labels["roles"]):
         assert label in lines
-    assert all(any(label in line for line in lines) for label in labels["app"])
-    assert "App" in labels["app"][0] or "app" in labels["app"][0]
+    # Each route is named once at the fork. The three tips apply to both.
+    tips = labels["steps"]
+    assert len(tips) == len(set(tips)) == 3
+    assert " · ".join(tips) in lines
+    assert "app" in labels["terminal"][1].lower()
+    for route in ("terminal", "build"):
+        heading = labels[route][0].split(" — ")[0]
+        assert sum(line.startswith(heading + " — ") for line in lines) == 1
+        assert not any(tip.startswith(heading + " ") for tip in tips)
     assert lines.count(labels["shared"]) == 2
 
 

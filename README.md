@@ -43,8 +43,8 @@
 
 > **提醒寫對了嗎？** 「星期五前交」沒說幾點。檢查時間是否標為「待確認」，草稿是否還沒送出。
 
-- 想讓個人助手（Personal Agent）查行事曆？[先看它能讀什麼、能改什麼](branches/for-everyday-users.md#-個人-agent先交代目標與邊界)。
-- 想在終端機下指令？[到 A1 試用命令列介面（CLI）](tracks/cli/A1-cli-intro.md)，改一行再還原。
+- 連接行事曆前，[先看個人助手能讀什麼、改什麼](branches/for-everyday-users.md#-個人-agent先交代目標與邊界)。
+- 想用終端機改檔案？[到 A1 用命令列介面（CLI）改一行再還原](tracks/cli/A1-cli-intro.md)。
 - 第一次寫程式？先看 [Stage 0](stages/00-foundations.md)，[用 Python 從公開 API 讀取資料](stages/00-foundations.md#first-local-exercise)。
 - 要安裝 CLI Agent 或設定[大型語言模型（LLM）](stages/01-llm-basics.md) 的 API？看[設定指南](resources/setup-guide.md)。
 
@@ -61,8 +61,8 @@ cd awesome-agentic-ai-zh
 <a id="從-stage-0-到-stage-8另有-stage-75-閱讀站"></a>
 ## 🗺️ 課程地圖
 
-- **用 App 裡的個人助手**，可以直接[挑一個適合你的練習](#依你的身分繼續走)，不用先學寫程式。
-- **用終端機或自己開發**，先看 Stage 0–2。熟悉 Python、Git 和 API 的話，從 Stage 0 的自我檢查開始。
+- **用個人助手（Personal Agent）**，直接[依身分挑練習](#依你的身分繼續走)，免寫程式。
+- **用終端機或自己開發**，先看 Stage 0–2。已有基礎？先做 Stage 0 自我檢查。
 
 ### 共用基礎：Stage 0–2
 
@@ -80,7 +80,7 @@ cd awesome-agentic-ai-zh
 <a id="track-a使用-cli-agent-把工作做完"></a>
 ### Track A：使用現成的 Agent
 
-用 App 做完第一題，換成自己的任務試試。想讓助手讀檔、改檔，再從 A1 開始。
+在 App 裡寫好提醒、核對原文，就完成了。想讓助手幫你改專案檔案，再從 A1 開始。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track A 路線比較">
 <table align="center">

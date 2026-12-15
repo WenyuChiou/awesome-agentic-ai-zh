@@ -34,7 +34,7 @@ In the reminder exercise, “by Friday” gives no exact time. Did the assistant
 
 ## Course map
 
-You can start Track A in an app. New to coding? [Read public data with Python](stages/00-foundations.en.md#first-local-exercise).
+Checked the reminder in the app? You’ve finished the first exercise. Want to code? [Read public data with Python](stages/00-foundations.en.md#first-local-exercise).
 
 <div class="aaz-map-foundation" markdown="1">
 

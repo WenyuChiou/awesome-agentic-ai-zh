@@ -12,15 +12,15 @@ const banner = require("./roadmap-labels.json");
 const layout = {
   "zh-TW": {
     terminal: [87, 526, 214, 63, "#f4f9fe"], build: [87, 627, 214, 63, "#fefbf7"],
-    app: [173, 810, 232, 62, "#fefefe"], roles: 1524, chat: [107, 814],
+    footer: [[172, 236], [568, 229], [951, 194]], roles: 1524, chat: [107, 814],
   },
   "zh-Hans": {
     terminal: [91, 541, 211, 66, "#f5fafd"], build: [90, 638, 213, 66, "#fefbf7"],
-    app: [180, 820, 234, 59, "#fefefe"], roles: 1540, chat: [112, 820],
+    footer: [[177, 246], [585, 226], [971, 172]], roles: 1540, chat: [112, 820],
   },
   en: {
     terminal: [87, 541, 203, 58, "#fdfdfc"], build: [86, 632, 202, 70, "#fdfdfc"],
-    app: [179, 808, 252, 68, "#fdfcfb"], roles: 1537, chat: [109, 814],
+    footer: [[173, 255], [598, 204], [961, 204]], roles: 1537, chat: [109, 814],
   },
 };
 
@@ -95,8 +95,16 @@ function bannerText(lang, {nodes, icons}) {
       box([x+6, y+h-92, w-12, 76, paper], "font-size:"+(en ? 18 : 21)+"px", b[id][1]);
   }).join("");
 
+  // The original raster repeats the route names here. Cover all three captions
+  // without touching the animated icons or the vertical rules between them.
+  const colors = ["#005cbf", "#ac4900", "#006e51"];
+  const footer = l.footer.map(([x, width], i) =>
+    box([x, l.chat[1]-61, width, 122, en ? "#fdfcfb" : "#fefefe"],
+      left+"font-size:"+(en ? 23 : 27)+"px;color:"+colors[i], b.steps[i])
+  ).join("");
+
   return lane("terminal", "#005cbf") + lane("build", "#c55300") + stops + hubs +
-    chatIcon(l.chat) + box(l.app, left+"font-size:"+(en ? 18 : 21)+"px;line-height:1.42", b.app.join("<br>")) +
+    chatIcon(l.chat) + footer +
     box([l.roles-116,118,232,43,"transparent"], "font-size:"+(en ? 24 : 29)+"px", b.roles);
 }
 
