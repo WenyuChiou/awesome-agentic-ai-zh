@@ -4,9 +4,7 @@
 
 > [← A1 — Safely complete your first CLI task](A1-cli-intro.en.md) · **Track A: CLI Power User** Stop 2 · [Next: Stage 5 Track A core](../../stages/05-claude-code-ecosystem.en.md#-entry-requirements-and-reading-paths)
 
-In A1, you spotted an extra `15:00` in the reminder. The original message only said the poster was due by Friday. Do you have to say “Don’t guess the time” every time you get a new message?
-
-Save that rule in your **project instructions**. Start a new chat in the same folder and [try two messages](#cli-5) to see if the assistant follows it.
+In A1, you caught an invented `15:00`. Save “Never guess a time” in your **project instructions** and [test two notices](#cli-5). Using an app? [Try a writing sample](#style-practice).
 
 ## 🧩 Three Core Terms First
 
@@ -14,9 +12,9 @@ Save that rule in your **project instructions**. Start a new chat in the same fo
 
 | Core term | What it is, in plain language | How A2 uses it | What it is not |
 |:---|:---|:---|:---|
-| **Project instructions (project rules)** | Rules you read every time you enter the workshop | Put the project purpose, forbidden actions, test commands, and delivery format here | Not one-off tasks or long reference material |
-| **Skill (reusable instruction card)** | An instruction card you take out when needed | Put repeated review, release, and document-cleanup processes here | Not a universal path, permission set, or frontmatter format |
-| **One-off prompt (single-task prompt)** | Instructions needed only today | Put this task’s scope, inputs, and success conditions here | Not a place to repeat project rules used every time |
+| **Project instructions (project rules)** | Standing rules | Goal, limits, checks and format | One-off tasks or long references |
+| **Skill (reusable instruction card)** | A recipe | Check links before sharing | Tool-specific permissions and settings |
+| **One-off prompt (single-task prompt)** | Today’s note | Inputs, scope and success | Standing rules |
 
 </div>
 
@@ -45,8 +43,6 @@ To practice `git status` and `git diff`, see [the optional Git steps in A1](A1-c
 <details markdown="1">
 <summary>Expand the project-instructions and Skill locations for four CLIs</summary>
 
-Official information checked on: **2026-08-30 UTC**.
-
 <table align="center">
 <thead>
 <tr><th scope="col">Tool</th><th scope="col">Project instructions</th><th scope="col">Project Skill</th><th scope="col">What to note</th></tr>
@@ -59,10 +55,32 @@ Official information checked on: **2026-08-30 UTC**.
 </tbody>
 </table>
 
+<small>Official information checked on: 2026-08-30 UTC.</small>
+
 The common part is what you need to explain; filenames, search locations, permissions, and extra settings differ. Do not treat one tool’s special feature as something every CLI has.
 </details>
 
 ## 🛠 Hands-on Exercises
+
+<a id="style-practice"></a>
+
+**Try this in chat.** A **Style Guide** sets tone and format. Borrow the wording and order.
+
+```text
+Sample: Please send
+the handout Tuesday
+at 10:00. Thanks!
+New: Poster due
+by Friday.
+Match the tone in
+one sentence. Use
+only the new facts.
+Do not send.
+```
+
+“Please send the poster by Friday, thanks!” works. `10:00` belongs to the sample.
+
+[Writing Style in ChatGPT on the web](https://learn.chatgpt.com/docs/personalize) can use your writing from connected apps if enabled separately. Just paste for this exercise. [Back to the app exercise](../../branches/for-everyday-users.en.md#learn-from-source) or save project rules in Codex’s `AGENTS.md`.
 
 <a id="cli-5"></a>
 ### Hands-on exercise CLI-5: Make a minimal project-rules card
@@ -306,12 +324,12 @@ Optional · [Elephant–Goldfish](https://github.com/google/elephant-goldfish-mo
 
 ## ✅ Self-check before Stage 5
 
-- [ ] I can distinguish project instructions, Skill, and one-off prompt in my own words.
-- [ ] I can explain the goal, limits, checks and report format. I tested messages with and without an explicit deadline time.
-- [ ] I verified that the assistant used the Skill, found the broken link and left the file status and diff unchanged.
-- [ ] I know that a “shared core” does not mean every CLI has the same filenames and permissions.
+- [ ] I can explain rules, Skills and one-off prompts.
+- [ ] I tested my goal, limits, checks and format with and without a time.
+- [ ] I checked that the Skill ran and found the broken link. Git status and diff stayed the same.
+- [ ] I recheck filenames, permissions and commands when switching tools.
 
-Once all four are done, go to the [Stage 5 Track A core](../../stages/05-claude-code-ecosystem.en.md#-entry-requirements-and-reading-paths), read 5.1–5.4, then continue to A3. To practice again, revisit [CLI-5 for rules](#cli-5) or [CLI-6 for Skills](#cli-6).
+Ready? Read [Stage 5](../../stages/05-claude-code-ecosystem.en.md#-entry-requirements-and-reading-paths) 5.1–5.4, then A3. Retry [CLI-5](#cli-5) or [CLI-6](#cli-6).
 
 <details markdown="1">
 <summary>Expand common questions and fixes</summary>

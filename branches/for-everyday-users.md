@@ -15,24 +15,22 @@
 
 ## 🎯 學習目標
 
-完成這一頁後，你可以：
-
-1. 把要做的事、可用資料和輸出格式說清楚。
-2. 分清聊天介面、**App／Connector**、**CLI Agent** 與本地模型執行環境。
-3. 在連接帳號、開放檔案或執行指令前先看權限。
-4. 對照 **Source** 檢查 AI 草稿，不把流暢文字當成正確答案。
+1. 說清楚要做什麼、用哪些資料、怎麼回覆。
+2. 按任務選聊天、連接服務、終端機或本機模型。
+3. 連帳號、讀檔或跑指令前，先查看權限。
+4. 對照原文找出多寫的細節，決定草稿能不能用。
 
 ## 🧩 九個核心詞
 
-- **Prompt（提示）**：你交給 AI 的要求。像寫一張工作小紙條，要說要做什麼、可以用什麼資料、結果長什麼樣。
-- **Source（來源）**：你要 AI 依照的原文、圖片或資料。最後要回來對照它，不能只相信 AI 的記憶。
-- **Private Data（私人資料）**：不該隨便交給別人的資料，例如密碼、身分證號、未公開公司文件或他人的個資。
-- **Hallucination（幻覺）**：AI 不知道答案時，仍可能寫出一段很像真的內容。句子好看不代表事實存在。
-- **Human Review（人工審查）**：由人把草稿和 Source 一項一項比對，修正後才決定是否使用。
-- **App／Connector（服務連接器）**：聊天服務通往 Gmail、Drive 或其他服務的一扇門。它能做什麼，取決於產品和你給的權限。
-- **CLI Agent（命令列 Agent）**：在終端機裡工作的助手。它可能讀寫檔案或執行指令，所以動手前要先看計畫與 diff。
-- **Local LLM／Runtime（本地模型／執行環境）**：讓模型在自己的電腦上執行的軟體。Runtime 負責跑模型，不等於聊天 App，也不等於 CLI Agent。
-- **Approval Gate（人工核准關卡）**：真正寄信、改檔或執行高影響動作前，先停下來讓人確認。
+- **Prompt（提示）**：交給助手的便條。寫下任務、可用資料和想要的結果。
+- **Source（來源）**：原始訊息、圖片或資料。用它來核對答案。
+- **Private Data（私人資料）**：密碼、證件號碼、公司內部文件或別人的個資。
+- **Hallucination（幻覺）**：助手把沒根據的事說得像真的。例如，通知只寫星期五，它卻加了下午三點。
+- **Human Review（人工審查）**：你逐項核對草稿，修正後再決定是否採用。
+- **App／Connector（服務連接器）**：讓助手查 Gmail、Drive 等服務。能做什麼取決於產品和授權。
+- **CLI Agent（命令列 Agent）**：能在終端機讀檔、改檔或跑指令。先看計畫，再核對改動。
+- **Local LLM／Runtime（本地模型／執行環境）**：模型在你的電腦上回答。執行環境是讓它跑起來的軟體。
+- **Approval Gate（人工核准關卡）**：寄信、改檔等重要動作前，工具先停下來等你確認。
 
 <!-- connector-safety:start -->
 **連接帳號前，先問四件事：**
@@ -69,17 +67,17 @@
 
 只要事實正確、沒猜時間、沒送出，這題就完成了。想再試一次？把「星期五前」換成「下週，日期待定」，看助手會不會沿用星期五。
 
-想查行事曆？[先看授權範圍](#agent-permissions)。想改檔案？[到 A1 改一份副本](../tracks/cli/A1-cli-intro.md)。
+想約時間？[讓助手比對兩人的空檔](#agent-permissions)。想改檔？[到 A1 改一份副本](../tracks/cli/A1-cli-intro.md)。
 
 <a id="起步你應該從哪一層進來"></a>
 <a id="給日常使用者的層級建議"></a>
 ## 🚪 按工作選四扇門
 
-**這四扇門不是等級。需要哪一扇才開哪一扇。** 多數單次任務只要第一扇；不是工具越多，結果就越好。
+**這四扇門不是等級。** 寫草稿用對話框就夠了。需要查資料或改檔，再選其他入口。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="聊天與連接器入口比較">
 <table align="center">
-  <thead><tr><th>入口</th><th>五歲也懂的說法</th><th>適合什麼</th><th>動手前先做什麼</th></tr></thead>
+  <thead><tr><th>入口</th><th>簡單說</th><th>適合什麼</th><th>動手前先做什麼</th></tr></thead>
   <tbody>
     <tr><td><strong>Chat surface</strong></td><td>打開一個對話框，請它先寫草稿</td><td>寫信、解釋文章、整理公開資料</td><td>移除 Private Data；準備可核對的 Source</td></tr>
     <tr><td><strong>App／Connector</strong></td><td>幫聊天工具開一扇通往其他服務的門</td><td>搜尋已授權的郵件、檔案或行事曆</td><td>看清讀取與寫入權限；寫入動作保留人工確認</td></tr>
@@ -90,7 +88,7 @@
 <a id="tier-2--cli-agent願意學命令列的進階使用者"></a>
 <div class="reader-route-table" role="region" tabindex="0" aria-label="CLI 與本機模型入口比較">
 <table align="center">
-  <thead><tr><th>入口</th><th>五歲也懂的說法</th><th>適合什麼</th><th>動手前先做什麼</th></tr></thead>
+  <thead><tr><th>入口</th><th>簡單說</th><th>適合什麼</th><th>動手前先做什麼</th></tr></thead>
   <tbody>
     <tr><td><strong>CLI Agent</strong></td><td>在終端機裡工作的助手</td><td>重複整理檔案或執行多步驟任務</td><td>限定資料夾，先看 preview／dry-run、command 與 diff，再批准</td></tr>
     <tr><td><strong>Local LLM／Runtime</strong></td><td>模型在自己的電腦裡跑</td><td>離線實驗，或不想把指定資料交給雲端模型</td><td>確認選的是 local model；cloud model、web search 或雲端功能仍會連網</td></tr>
@@ -104,32 +102,51 @@
 
 ## 🧑 個人 Agent：先交代目標與邊界
 
-**個人 Agent（Personal Agent）** 能幫你分幾步完成一件事。像是先查空檔，再寫邀請。這類產品會用模型理解你的要求，能操作哪些工具則看你給的權限。
+**個人助手（Personal Agent）** 能接手一連串小事。你交代目標，模型幫忙判斷下一步。能查哪些資料、能做哪些動作，取決於產品和授權。
 
-沿用[虛構訊息](#reminder-practice)裡的兩個人。這次要約時間討論海報，先不要連接帳號。
+[上次的小安和小美](#reminder-practice)想討論海報。先不要連接帳號，直接貼上虛構的空檔。
 
 ```text
-小安和小美週四都有空，
-只限 14:00 到 15:00。
-請擬一則討論海報的邀請。
-只給我看草稿。
+週四有空的時間。
+小安 14:00–15:00
+小美 14:30–16:00
+找出兩人都有空的時段，
+草擬討論海報的邀請。
+約不到就問我。
 不要新增行程或寄出。
 ```
 
-**核對草稿**　週四的空檔可以用來討論海報。別把它當成交稿時間。
+**先核對，再換條件。** 兩人都能來的是 14:30–15:00。把小美的空檔改成 15:30–16:00 再試。這次助手應該問你還有哪天方便。
 
-要讀真實行事曆時，先看[連接器權限](https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt)。只需查空檔，就只允許讀取。無法限制時，改貼去掉個資的空檔。
+要查自己的行事曆？先看[連接器權限](https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt)。只查空檔就只開讀取。做不到時，手動貼上去掉個資的時段。
 
-**人工核准關卡（Approval Gate）** 是讓助手停下來等你同意。寄出、發布、刪檔或付款前，要在工具裡設定確認。只在對話裡說「先問我」還不夠。
+在工具中設好 **人工核准關卡（Approval Gate）**。寄出、發布、刪檔或付款前都要你確認。只在對話裡說「先問我」擋不住操作。
 
 **Claude Duet** 會在背景接續做事。台灣等支援地區的 Pro、Max、Ultra 和已啟用功能的 Team 可用。撤銷 App 連接後，**記憶不會自動刪除**。先用虛構資料做一次，再決定要連哪些帳號。([資格與資料限制](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet))
 
 <small>個人 Agent 產品查核 2026-10-02 UTC，補查 2026-10-16 UTC。連接器權限查核 2026-12-15 UTC。</small>
 
+<a id="learn-from-source"></a>
+
+**想靠助手學新東西？** GitHub 是分享程式和教材的網站。專案的檔案和修改紀錄放在 **儲存庫（Repository，簡稱 Repo）**。
+
+打開 [prompts.chat](https://github.com/f/prompts.chat) 的專案說明（**README**），找到列出 ChatGPT 和 Claude 的那一句。把原句貼在這段話下面。
+
+```text
+用這句話考我一題。
+等我回答，再引用原句，
+指出我說對了哪裡，
+還有哪些話缺少根據。
+```
+
+例如，原文說提示可以用在不同助手上。它有保證每個助手的答案一樣嗎？沒有。換一份你想學的工具說明，再試一次。
+
+只用 App，可以停在這裡。想讓草稿像你寫的？[給助手一個範本](../tracks/cli/A2-cli-workflow.md#style-practice)。
+
 <a id="必修閱讀"></a>
 ## 📖 必修閱讀
 
-先讀這六個短入口；它們分別回答「怎麼問、能接什麼、資料會去哪裡」：
+依你要做的事，先讀一份。寫草稿看 1 或 2，接服務看 3 或 4，查隱私或本機設定看 5 或 6。
 
 1. [OpenAI — Prompt engineering best practices for ChatGPT](https://help.openai.com/en/articles/10032626-how-do-i-prompt-chatgpt-effectively)：學會把要求與 context 說清楚。
 2. [Anthropic — Get started with Claude](https://support.claude.com/en/articles/8114491-get-started-with-claude)：用一般對話方式開始，再逐步補充限制。
@@ -256,13 +273,11 @@ CLI Agent 的安全起手式：
 <a id="社群備註"></a>
 ## ✅ 完成檢查與下一站
 
-- [ ] 我能說出 Chat surface、App／Connector、CLI Agent 與 Local LLM／Runtime 的差別。
-- [ ] 我知道 AI 會產生 Hallucination，會回到 Source 做 Human Review。
-- [ ] 我不會把 Private Data 直接貼進不清楚資料政策的服務。
-- [ ] 寄出、改檔、執行命令或其他高影響動作前，我會保留 Approval Gate。
-- [ ] 我能分清個人 Agent 產品與模型，也會檢查可用性及共用資料範圍。
-
-下一站依你的需要選：
+- [ ] 我知道何時用聊天、連接器、命令列助手或本機模型。
+- [ ] 我能用原文指出助手多寫的時間。
+- [ ] 我知道哪些私人資料不能貼。
+- [ ] 會改動資料或執行指令時，我知道怎麼要求人工核准。
+- [ ] 我能分清助手產品和模型，也知道要查哪些存取權限。
 
 - 想把 Prompt 寫得更清楚：進 [Stage 2](../stages/02-prompt-engineering.md)。
 - 想用終端機改一行再還原？進 [Track A1](../tracks/cli/A1-cli-intro.md)。

@@ -4,9 +4,9 @@
 
 > [← A1 — 安全完成第一个 CLI 任务](A1-cli-intro.zh-Hans.md) · **Track A: CLI Power User** 第 2 站 · [下一站：Stage 5 的 Track A 核心](../../stages/05-claude-code-ecosystem.zh-Hans.md#-进入条件与阅读路径)
 
-在 A1，你找出了提醒草稿里多写的 `15:00`。原文只说“星期五前交海报”。换一条通知，还要再提醒它“没写几点就别猜”吗？
+A1 的海报通知只说“星期五前”，助手却多写了 `15:00`。怎么让它下次记住“没写就别猜”？
 
-把这句话存成**项目规则**。下次在同一个文件夹里开新对话，就能测试助手有没有照做。[试试两条通知](#cli-5)。
+把这句话存成 **项目规则**，再[换两则通知测试](#cli-5)。只用 App 也能先试[写作风格](#style-practice)。
 
 ## 🧩 先认识三个核心词
 
@@ -14,9 +14,9 @@
 
 | 核心词 | 它是什么、像什么 | A2 怎么用 | 不是什么 |
 |:---|:---|:---|:---|
-| **Project instructions（项目规则）** | 每次进入工作室都要看的守则 | 放项目用途、禁止事项、测试指令和交付格式 | 不放只用一次的任务或长篇参考资料 |
-| **Skill（操作卡）** | 需要时才拿出的可复用操作卡 | 放 review、release、整理文档等重复流程 | 不是每家 CLI 都使用相同路径、权限或 frontmatter |
-| **One-off prompt（单次提示）** | 只交代今天这一件事的便签 | 放本次任务、范围、输入和成功条件 | 不用它重复粘贴每次都相同的项目规则 |
+| **Project instructions（项目规则）** | 每次都要遵守的约定 | 写下用途、限制、检查方式和格式 | 单次任务或长篇数据 |
+| **Skill（操作卡）** | 需要时才拿出的食谱 | 分享讲义前，按步骤查链接 | 其他工具专用的权限和设定 |
+| **One-off prompt（单次提示）** | 这次的便条 | 说明这次的数据、范围和完成条件 | 每次都相同的规则 |
 
 </div>
 
@@ -45,8 +45,6 @@
 <details markdown="1">
 <summary>展开四个 CLI 的项目规则文件和 Skill 位置</summary>
 
-官方资料查核日：**2026-08-30 UTC**。
-
 <table align="center">
 <thead>
 <tr><th scope="col">工具</th><th scope="col">项目规则</th><th scope="col">Project Skill</th><th scope="col">要注意什么</th></tr>
@@ -59,10 +57,29 @@
 </tbody>
 </table>
 
+<small>官方资料查核日：2026-08-30 UTC。</small>
+
 共同的是“要交代哪些事”；不同的是文件名、搜索位置、权限和额外设置。不要把一个工具的专属功能当成所有 CLI 都有。
 </details>
 
 ## 🛠 动手练习
+
+<a id="style-practice"></a>
+
+**只用 App 也能试。** 写下你喜欢的语气和格式，就是一份 **写作风格指南（Style Guide）**。这次只学范例的语气和顺序。
+
+```text
+范例：请在星期二 10:00
+交讲义，谢谢！
+这次：星期五前交海报。
+照样写一句提醒。
+只用这次的事实。
+不要发送。
+```
+
+“请在星期五前交海报，谢谢！”就可以。多了 `10:00` 就是把旧时间也抄过来了。
+
+[ChatGPT 网页版的 Writing Style](https://learn.chatgpt.com/docs/personalize) 可参考已连接服务中你写过的内容，需另行启用。这题直接粘贴就行。[回到个人助手](../../branches/for-everyday-users.zh-Hans.md#learn-from-source)，或继续用 Codex 的 `AGENTS.md` 保存项目规则。
 
 <a id="cli-5"></a>
 ### 动手练习 CLI-5：做一张最小项目规则卡
@@ -298,12 +315,12 @@ Claude Code 的 `.claude/commands/<name>.md` 目前仍能建立同名 `/name`，
 
 ## ✅ 进入 Stage 5 前的自我检查
 
-- [ ] 我能用自己的话分清项目规则、Skill、单次 prompt。
-- [ ] 我能说出规则卡的用途、限制、核对方式和汇报格式，也试过写了时间和没写时间的通知。
-- [ ] 我能确认助手使用了 Skill，找到了失效的链接，检查前后的文件状态和差异都一样。
-- [ ] 我知道“共用核心”不等于“所有 CLI 的文件名和权限都一样”。
+- [ ] 我能分清项目规则、Skill 和单次提示。
+- [ ] 我用两条通知测过规则卡的用途、限制、核对方式和格式。
+- [ ] 我确认助手用 Skill 找到失效链接，检查前后文件状态和差异都一样。
+- [ ] 我知道换工具要重查文件名、权限和指令。
 
-四项都做到，就进入 [Stage 5 的 Track A 核心](../../stages/05-claude-code-ecosystem.zh-Hans.md#-进入条件与阅读路径)，先读 5.1–5.4，再前往 A3。想再练一次？[CLI-5 练规则](#cli-5)，[CLI-6 练 Skill](#cli-6)。
+四项都做到，就进 [Stage 5 的 Track A 核心](../../stages/05-claude-code-ecosystem.zh-Hans.md#-进入条件与阅读路径)，读 5.1–5.4，再前往 A3。想重练？[CLI-5 练规则](#cli-5)，[CLI-6 练 Skill](#cli-6)。
 
 <details markdown="1">
 <summary>展开常见问题和修正方式</summary>

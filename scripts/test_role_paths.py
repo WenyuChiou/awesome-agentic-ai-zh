@@ -1091,6 +1091,27 @@ def test_app_task_stands_alone_and_hands_the_same_example_to_a1(locale: str) -> 
 
 
 @pytest.mark.parametrize("locale", ("zh-TW", "en", "zh-Hans"))
+def test_app_learner_can_practice_and_return_without_a_cli(locale: str) -> None:
+    page = PAGES["everyday-user"][locale]
+    suffix = "" if locale == "zh-TW" else f".{locale}"
+    a2 = ROOT / f"tracks/cli/A2-cli-workflow{suffix}.md"
+    personal = _personal_agent_section(locale)
+    example = personal.split("```text", 1)[1].split("```", 1)[0]
+    assert "14:00–15:00" in example and "14:30–16:00" in example
+    assert "14:30–15:00" in personal and "15:30–16:00" in personal
+    lesson = personal.split('id="learn-from-source"', 1)[1]
+    assert "https://github.com/f/prompts.chat" in lesson
+    assert f"](../tracks/cli/{a2.name}#style-practice)" in lesson
+    visible = _without_details(a2.read_text(encoding="utf-8"))
+    style = visible.split('id="style-practice"', 1)[1].split('id="cli-5"', 1)[0]
+    prompt = style.split("```text", 1)[1].split("```", 1)[0]
+    assert prompt.count("10:00") == 1
+    assert ("Friday" if locale == "en" else "星期五") in prompt
+    assert "https://learn.chatgpt.com/docs/personalize" in style
+    assert f"](../../branches/{page.name}#learn-from-source)" in style
+
+
+@pytest.mark.parametrize("locale", ("zh-TW", "en", "zh-Hans"))
 def test_everyday_user_uses_four_job_based_doors_not_an_upgrade_ladder(locale: str) -> None:
     text = PAGES["everyday-user"][locale].read_text(encoding="utf-8")
     visible = _without_details(text)

@@ -15,24 +15,22 @@ Your friend says “by Friday.” The assistant writes “Friday at 3 p.m.” Wh
 
 ## 🎯 Learning goals
 
-After this page, you can:
-
-1. State the job, usable material, and output format clearly.
-2. Tell a chat interface, **App／Connector**, **CLI Agent**, and local model runtime apart.
-3. Check permissions before connecting an account, opening files, or running commands.
-4. Compare an AI draft with the **Source** instead of treating fluent writing as a correct answer.
+1. Say what to do, which facts to use and how to reply.
+2. Choose chat, a connector, a CLI or a local model.
+3. Check permissions before granting access or running commands.
+4. Compare the draft with its **Source** and spot invented details.
 
 ## 🧩 Nine core terms
 
-- **Prompt**: the request you give AI. It is like a short job note that says what to do, what material it may use, and what the result should look like.
-- **Source**: the original text, image, or data that AI should follow. Return to it at the end; do not rely only on the model's memory.
-- **Private Data**: information you should not casually give away, such as passwords, ID numbers, unpublished company files, or another person's personal data.
-- **Hallucination**: AI can write something that sounds real even when it does not know the answer. Smooth writing is not proof.
-- **Human Review**: a person compares the draft with the Source item by item, fixes it, and then decides whether to use it.
-- **App／Connector**: a door from a chat service to Gmail, Drive, or another service. What it can do depends on the product and the permissions you grant.
-- **CLI Agent**: an assistant that works in a terminal. It may read or write files and run commands, so inspect its plan and diff before it acts.
-- **Local LLM／Runtime**: software that runs a model on your computer. A runtime runs the model; it is not the same thing as a chat app or CLI Agent.
-- **Approval Gate**: a stop where a person confirms before the system sends, edits files, or performs another high-impact action.
+- **Prompt** — Your note to the assistant. Give the task, sources and format.
+- **Source** — The message, picture or data you check the answer against.
+- **Private Data** — Passwords, ID numbers, internal files or other people’s details.
+- **Hallucination** — A claim that sounds real but lacks evidence. For example, “Friday” becomes “Friday at 3 pm.”
+- **Human Review** — You check each fact, correct mistakes and decide what to use.
+- **App／Connector** — A link to services like Gmail or Drive. Access depends on the product and permissions.
+- **CLI Agent** — A terminal assistant that can edit files or run commands. Check its plan and changes.
+- **Local LLM／Runtime** — The model answers on your computer. The runtime runs it.
+- **Approval Gate** — The tool waits for your OK before actions like sending mail or editing files.
 
 <!-- connector-safety:start -->
 **Before connecting an account, ask four questions:**
@@ -70,13 +68,13 @@ Do not send it.
 
 Facts match, no guesses, nothing sent? You’re done. Try “next week, date pending” instead of “by Friday.” Does Friday slip back in?
 
-Checking a calendar? [Review permissions](#agent-permissions). Editing a file? [Try a copy in A1](../tracks/cli/A1-cli-intro.en.md).
+Scheduling? [Compare two calendars](#agent-permissions). Editing? [Try a copy in A1](../tracks/cli/A1-cli-intro.en.md).
 
 <a id="where-to-start-4-tiers-by-how-hands-on-are-you"></a>
 <a id="tier-recommendations-for-everyday-users"></a>
 ## 🚪 Choose one of four doors for the job
 
-**These four doors are not levels. Open only the door the job needs.** Most one-off tasks need only the first door; more tools do not automatically make a better result.
+**These four doors are not levels.** Chat is enough for a draft. Pick another door to fetch data or edit files.
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Chat and connector entry comparison">
 <table align="center">
@@ -104,34 +102,55 @@ Want to understand how models answer? See [Stage 1](../stages/01-llm-basics.en.m
 <a id="agent-permissions"></a>
 ## 🧑 Personal Agents: define the goal and boundaries first
 
-A **Personal Agent** can check availability, then draft an invitation. These products use a model to interpret your request. You control which tools they can use.
+A **Personal Agent** takes a goal and works through several steps. These products use a model to decide what to do next. Access depends on the tools and permissions.
 
-Try the [same fictional names](#reminder-practice) without connecting accounts.
+Try [An and May’s fictional example](#reminder-practice) without connecting accounts.
 
 ```text
-An and May are free
-on Thursday only from
-14:00 to 15:00.
+Free on Thursday
+An 14:00–15:00
+May 14:30–16:00
+When are both free?
 Draft an invitation
-about the poster.
-Do not add an event
-or send anything.
+to discuss the poster.
+If no time fits, ask
+me. Don’t book a slot
+or send the invite.
 ```
 
-**Check the draft.** Thursday is for discussion. It’s not the deadline.
+**Check, then change one fact.** They can meet at 14:30–15:00. Now give May only 15:30–16:00. The assistant should ask for another day.
 
-Check [connector permissions](https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt) first. To find a time, allow read access only. If that’s unavailable, paste free times without personal details.
+For real calendars, check [connector permissions](https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt). Use read-only access or paste anonymous time slots.
 
-Set an **Approval Gate** in the tool to require confirmation before sending, publishing, deleting or paying. A chat instruction alone won’t enforce it.
+Set an **Approval Gate** in the tool before sending, publishing, deleting or paying. A prompt alone cannot enforce it.
 
 **Claude Duet** keeps working in the background. In Taiwan and other supported regions, it works on Pro, Max, Ultra, and enabled Team plans. Disconnecting an app **does not automatically delete memory**. Try fictional data first. ([Access and data limits](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet))
 
 <small>Personal Agent products checked 2026-10-02 UTC and 2026-10-16 UTC. Connector permissions checked 2026-12-15 UTC.</small>
 
+<a id="learn-from-source"></a>
+
+**Learn with your assistant.** GitHub hosts code and guides. A **repository (repo)** holds files and their history.
+
+In the [prompts.chat](https://github.com/f/prompts.chat) project guide (**README**), find the line naming ChatGPT and Claude. Paste it below this request.
+
+```text
+Ask me one question
+about this line.
+Wait for my answer.
+Quote the line. What
+did I get right?
+What lacks support?
+```
+
+It lists compatible assistants. Does it promise identical answers? No. Try a guide you want to learn next.
+
+App users can stop here or [try a writing sample](../tracks/cli/A2-cli-workflow.en.md#style-practice).
+
 <a id="required-reading"></a>
 ## 📖 Required reading
 
-Read these six short starting points. Together they explain how to ask, what a tool can connect to, and where data may go:
+Pick one first. Drafting? 1 or 2. Connecting apps? 3 or 4. Privacy or local setup? 5 or 6.
 
 1. [OpenAI — Prompt engineering best practices for ChatGPT](https://help.openai.com/en/articles/10032626-how-do-i-prompt-chatgpt-effectively): make the request and context clear.
 2. [Anthropic — Get started with Claude](https://support.claude.com/en/articles/8114491-get-started-with-claude): start with normal conversation and add constraints step by step.
@@ -258,13 +277,11 @@ Common problems:
 <a id="community-notes"></a>
 ## ✅ Completion check and next stop
 
-- [ ] I can explain the difference between a Chat surface, App／Connector, CLI Agent, and Local LLM／Runtime.
-- [ ] I know AI can Hallucinate, so I return to the Source for Human Review.
-- [ ] I do not paste Private Data into a service whose data policy I do not understand.
-- [ ] I keep an Approval Gate before sending, editing files, running commands, or another high-impact action.
-- [ ] I can distinguish a Personal Agent product from a model and check access and shared-data boundaries.
-
-Choose your next stop by need:
+- [ ] I can choose chat, a connector, a CLI or a local model.
+- [ ] I can spot a made-up time by checking the source.
+- [ ] I know which private data to leave out.
+- [ ] I can require approval for edits and commands.
+- [ ] I can tell a product from its model and check access.
 
 - Write clearer prompts: continue to [Stage 2](../stages/02-prompt-engineering.en.md).
 - Want to edit one line in a terminal and undo it? Continue to [Track A1](../tracks/cli/A1-cli-intro.en.md).
