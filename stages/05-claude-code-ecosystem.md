@@ -318,7 +318,7 @@ Subagent 由現行 `Agent` tool 派遣。它有獨立 context 與權限設定，
 
 ## 先看 5.1–5.7 怎麼接在一起
 
-回想剛才的檢查。誰提供規則？誰列出步驟？誰記下工具請求？先在圖上找到這三處。其他功能可以按需要加，不必全裝。
+圖上的箭頭說明各部分怎麼配合。安裝順序不用照著箭頭走。誰提供規則？誰列出步驟？誰記下工具請求？先在圖上找到這三處。其他功能可以按需要加，不必全裝。
 
 ![Claude Code 5.1–5.7 關係圖：CLAUDE.md 與 Skill 提供 context，Agent loop 透過 MCP 使用外部工具，Hook 依事件檢查，Subagent 與 Worktree 分別隔離 context 和檔案，Plugin 只負責打包](../resources/diagrams/claude-code-system-flow.png)
 

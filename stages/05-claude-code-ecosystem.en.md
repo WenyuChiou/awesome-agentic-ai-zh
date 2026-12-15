@@ -318,7 +318,7 @@ A Subagent is dispatched through the current `Agent` tool. It has an independent
 
 ## See how 5.1–5.7 fit together
 
-Find the rules, the Skill and the Hook in the diagram. Add other tools as needed.
+The arrows show how the parts work together. They don’t set the installation order. Find the rules, the Skill and the Hook in the diagram. Add other tools as needed.
 
 ![Claude Code 5.1–5.7 relationship map: CLAUDE.md and Skills supply context, the Agent loop uses external tools through MCP, Hooks check matching events, Subagents and Worktrees isolate context and files respectively, and Plugins only package extensions](../resources/diagrams/claude-code-system-flow.en.png)
 

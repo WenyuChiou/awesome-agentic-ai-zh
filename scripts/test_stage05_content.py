@@ -209,6 +209,12 @@ def test_stage05_system_flow_images_are_large_localized_and_visible() -> None:
         section_end = text.index("## 5.1", heading_start)
         system_flow_section = text[heading_start:section_end]
         assert relative in system_flow_section
+        reminder = {
+            PAGES[0]: "安裝順序",
+            PAGES[1]: "installation order",
+            PAGES[2]: "安装顺序",
+        }[page]
+        assert reminder in system_flow_section.split("![", 1)[0]
         assert "<details" not in system_flow_section[: system_flow_section.index(relative)]
         assert "</details>" not in system_flow_section[: system_flow_section.index(relative)]
         for sibling_image in set(SYSTEM_FLOW_IMAGES.values()) - {image_path}:
