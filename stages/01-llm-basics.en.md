@@ -28,11 +28,15 @@ All three mention Tuesday afternoon. The text alone gives you a time that works 
 **Try it.** First, paste the question above into your AI assistant. Then open a new chat and paste this version without Wen's reply.
 
 ```text
-An is free Tuesday afternoon.
-Mei is free Tuesday afternoon
+An is free
+Tuesday afternoon.
+Mei is free
+Tuesday afternoon
 or Wednesday morning.
-Using only these messages,
-when can An, Mei and Wen meet?
+Using only these
+messages,
+when can An, Mei
+and Wen meet?
 ```
 
 This time we only know when An and Mei are free. If the assistant still says all three can meet, ask it to point to the sentence that gives Wen's availability.
@@ -88,7 +92,7 @@ Wen hasn't replied. What else could you do? If you have permission to view all t
 
 Think of these two parts as **Model + Harness**.
 
-**Allow calendar checks first.** If all three are free Tuesday afternoon, the agent shows you the time. Sending invitations needs separate permission.
+**Check permission before acting.** For now, only allow the assistant to check availability. If all three are free Tuesday afternoon, the agent shows you the time. Sending invitations needs separate permission.
 
 You ask, “What’s the temperature in Taipei right now?” The question alone can’t tell the model the current temperature. If your program has a weather tool, the model can ask it to look up Taipei. Your program checks that the tool is allowed and a city is named, then calls the tool. The model uses the temperature it gets back to answer you. [Try it in Stage 3](./03-tool-use-and-hello-agent.en.md).
 

@@ -7,14 +7,18 @@ Wen hasn't replied yet. Ask the assistant to check with you if anyone's availabi
 A **prompt** tells a model what you want it to do. Paste these four parts into a new chat.
 
 ```text
-Goal: Find a meeting time
-for An, Mei and Wen.
-Data: An and Mei are free
-Tuesday afternoon.
-Rules: Use only this text.
-Ask for any missing details.
-Output: Write one sentence.
-Don't send invitations.
+Goal: Find a meeting
+time for An, Mei
+and Wen.
+Data: An and Mei
+are free Tuesday
+afternoon.
+Rules: Use only this
+text. Ask for any
+missing details.
+Output: Write one
+sentence. Don't
+send invitations.
 ```
 
 Did the assistant ask “When is Wen free?” If it picked Tuesday afternoon for all three, it missed the rule.
@@ -90,20 +94,26 @@ Ask for help organizing a message, then ask for a category. Which reply tells yo
 **First step**: Open two new chats with the same model. Paste one prompt into each. This keeps the first prompt out of the second chat’s history.
 
 ```text
-Help me organize this: I was charged twice. Please check.
+Help me organize this:
+I was charged twice.
+Please check.
 ```
 
 ```text
-Goal: Sort a support message.
+Goal: Sort a support
+message.
 Data:
 <input_data>
 I was charged twice.
 Please check.
 </input_data>
-Rules: Use only the message.
-Pick billing, bug or other.
-If unsure, choose other.
-Output: One lowercase label.
+Rules: Use only the
+message. Pick billing,
+bug or other.
+If unsure, choose
+other.
+Output: One lowercase
+label.
 ```
 
 Did the second reply say only `billing`? The message goes between `<input_data>` and `</input_data>`. In the next exercise, replace just that text.
@@ -182,23 +192,26 @@ Will three examples help the model sort messages more accurately? Try these six 
 </table>
 
 1. **Round 1 (Zero-Shot)** uses the four-part prompt from Exercise 1 without examples.
-2. **Round 2 (Few-Shot)** adds these three examples after the rules. Test the same six messages again.
+2. **Round 2 (Few-Shot)** adds these three examples between the goal and the data. Test the same six messages again.
 
 Use the same model for both rounds. Start a new chat for each message so the previous answer won't influence the next one.
 
 ```text
 Examples:
-Input: My credit card was charged again
+Input: My credit card
+was charged again
 Output: billing
 
-Input: Nothing happens after I submit the form
+Input: Nothing happens
+after I submit the form
 Output: bug
 
-Input: Can I change my contact email?
+Input: Can I change
+my contact email?
 Output: other
 ```
 
-**How do you score it?** Score 1 point only for the exact lowercase label, up to 6 points. Record both scores and which messages the model missed. Examples don't always help.
+**How do you score it?** Give 1 point for the correct label alone, up to 6 points. Like the sample code, ignore case, surrounding whitespace, and any backticks or punctuation (`.,:;。`) at either end. If the answer is `billing`, `Billing.` scores a point. `billing because of a duplicate charge` gets none. Record both scores and which messages the model missed. Examples don't always help.
 
 Path A costs `$0` in API fees for both rounds. Set a `$0.05` limit for Path B. Stop and check if the replies suddenly get longer.
 
@@ -214,7 +227,8 @@ Then run all six questions again. Copy this result card and fill in the scores:
 Original: __ / 6
 My one change: ____
 Revised: __ / 6
-Which answers changed? ____
+Which answers changed?
+____
 ```
 
 **Done when** you have tested the same six messages on the same model with just one change. Path A costs `$0` in API fees. Limit Path B to `$0.05` per exercise and `$0.10` across all three.

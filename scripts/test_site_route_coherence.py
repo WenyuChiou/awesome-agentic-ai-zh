@@ -870,3 +870,11 @@ def test_beginner_routes_are_visible_without_opening_code_samples(suffix: str) -
     for exercise in exercises:
         assert all(amount in exercise for amount in ("`$0`", "`$0.05`"))
     assert "`$0.10`" in exercises[-1]
+
+
+@pytest.mark.parametrize("suffix", ["", ".zh-Hans"])
+def test_stage1_goal_separates_bold_terms_from_following_words(suffix: str) -> None:
+    source = read(locale_path("stages/01-llm-basics", suffix))
+    goals = source.split("## 📌", 1)[1].split("\n## ", 1)[0]
+    # In GitHub Markdown a closing ** after punctuation cannot touch the next word.
+    assert not re.search(r"）\*\*(?=\w)", goals)
