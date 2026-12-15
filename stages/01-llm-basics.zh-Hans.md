@@ -4,16 +4,16 @@
 
 > [繁體中文](./01-llm-basics.md) | [English](./01-llm-basics.en.md) | **简体中文**
 
-> 这一章先看语言模型怎样回答、怎样学习。你会用程序问模型一个问题，再看它读了多少文字、写了多少文字。
+> 三个人都说了自己什么时候有空。模型能帮你找出开会时间吗？如果少了一个人的回复呢？
 
 <!-- freshness: canonical=stages/01-llm-basics.md; verified_on=2026-09-22; scope=models,pricing,availability,deprecations,model-lifecycle; max_age_days=90 -->
 
 ## 📌 学习目标
 
 - 用例子说明语言模型怎样根据输入生成回答。
-- 说明 **Token（词元）**、**Context Window（上下文窗口）**与**Temperature（温度）**各影响什么。
+- 说明 **Token（词元）**、**Context Window（上下文窗口）** 与 **Temperature（温度）** 各影响什么。
 - 分清训练模型和使用模型的区别。
-- 用程序发出第一个请求，再看响应里的用量。
+- 分清哪些问题看文本就能回答，哪些需要另外查。想写程序，也可以试着读取模型用量。
 
 ## 语言模型怎样回答？
 
@@ -23,7 +23,20 @@
 >
 > **模型回答**：“周二下午。”
 
-三个人的空闲时间都在你给的文字里。模型根据这些信息找出大家都有空的时间。
+三个人都提到了周二下午。从这段话就能看出大家什么时候都有空。
+
+**换你试试。** 先把上面的问题发给常用的 AI 助手。再开一个新对话，粘贴下面这段话。这次少了一个人的回复。
+
+```text
+小安周二下午有空。
+小美周二下午
+或周三上午有空。
+只看这段话，
+小安、小美和小文
+什么时候都能开会？
+```
+
+这次只能确定小安和小美有空。要是助手仍说三个人都可以，请它指出哪一句提到了小文的空闲时间。
 
 ## 三个核心词
 
@@ -59,22 +72,24 @@
 
 想进一步了解模型怎样调整，可以看[模型训练与调整选修指南](../resources/model-training-guide.zh-Hans.md)。
 
+**选读：还有哪些调整模型的方法？**
+
 - **GRPO**（Group Relative Policy Optimization）比较同一题的多个答案。
 - **LoRA**（Low-Rank Adaptation）只训练附加的小矩阵。
-- **PEFT**（Parameter-Efficient Fine-Tuning）是一组少改参数的方法。
+- **PEFT**（Parameter-Efficient Fine-Tuning）是一组只调整少量参数的方法，LoRA 是其中一种。
 
-指南还会介绍**蒸馏（Distillation）**和**量化（Quantization）**。
+指南也会介绍**蒸馏（Distillation）**和**量化（Quantization）**。
 
 ## Agent 怎样帮我做事？
 
-刚才，你把三个人的空闲时间打成文字给模型。这次你只说：“帮我找三个人都能开会的时间。”你可以允许 **Agent** 去查日历。
+小文还没回复，还有别的办法吗？如果有权查看三人的日历，你可以请 **Agent（能使用工具的 AI 助手）** 帮忙查空闲时间。
 
 - **Model（模型）** 看手上的信息，判断下一步。例如，还需要查谁的日历？
 - **Harness（执行架构）** 提供工具、管好权限，把查到的结果交回模型，也负责在需要时暂停或停止。
 
 可以用 **Model + Harness** 记住这两个部分。
 
-**执行前先确认权限。** 你允许 Agent 读取日历后，它找到周二下午。它先把时间给你看，等你同意才发邀请。
+**执行前先确认权限。** 这次只允许助手查看空闲时间。假设查到三人周二下午都有空，助手就把时间列给你。发邀请是另一步，要先征得你的同意。
 
 你问：“台北现在多少度？”光看这句话，模型不知道现在的气温。如果你的程序接了天气工具，模型可以请它帮忙查。程序先确认这个工具可以用、城市也填好了，才去查，再把气温交给模型回答你。[到 Stage 3 试一次](./03-tool-use-and-hello-agent.zh-Hans.md)。
 
@@ -103,7 +118,9 @@
 
 ## 第一次练习怎样开始？
 
-两条路做同一件事：发出一句话，看到模型回答。用程序发出这个请求时，会通过 **API**（Application Programming Interface，应用程序接口）。
+**用现成的助手**，试完上面的两次对话，就可以去 [Stage 2 练习怎么问](02-prompt-engineering.zh-Hans.md)。想按自己的时间学，可以[请助手制定学习计划](../resources/study-plan.zh-Hans.md)。
+
+**想用程序问模型**，就通过 **API**（Application Programming Interface，应用程序接口）发送问题。下面两种方法选一种。
 
 - **在自己的电脑运行一次**：[练习 1 · 本地 Ollama](#user-content-practice-1-local)。这条路没有供应商的模型 API 费用。
 - **用已有的云端 API 密钥运行一次**：[练习 1 · 云端 Anthropic](#user-content-practice-1-cloud)。先确认费率。
@@ -112,14 +129,14 @@
 
 ## 🚪 进入条件
 
-主要路径使用本地 Ollama；开始前只需确认时间、工具和预算。
+用程序做练习前，先确认要装什么、会不会花钱。用本地 Ollama 就不需要云端密钥。
 
 <details markdown="1">
 <summary>🧭 展开时间、先备、环境与预算</summary>
 
 **时间与先备**
 
-预留约 1 周、5–8 小时。你应该能运行 Python script，并对 HTTP／REST 有基本概念。主路径使用本地 Ollama，因此没有 API key 也不会卡住。如果还不熟悉 Python 或命令行，请先回到 [Stage 0](00-foundations.zh-Hans.md)。
+程序练习约需 5–8 小时，可以分一周完成。还不会运行 Python，就先做 [Stage 0 的小工具](00-foundations.zh-Hans.md#first-local-exercise)。想了解程序怎么发送请求，可以再看 HTTP 和 REST。
 
 **环境**
 
@@ -133,9 +150,7 @@ Path A 需要 [Ollama](https://ollama.com)、`pip install openai` 和 `ollama pu
 
 ## 📚 必修阅读
 
-先知道这七个官方入口；需要时再打开，不必全部读完才开始练习。
-
-先按 1–3 阅读，再开始练习；需要了解模型、tokenizer 或本地运行时细节时查阅 4–7：
+先看 1–3，了解模型怎么学、怎么选。需要查型号、token（词元）或本地设置时，再看 4–7。
 
 1. [OpenAI：模型如何开发](https://openai.com/policies/how-chatgpt-and-our-foundation-models-are-developed/) — 数据、训练与模型之间的关系。
 2. [Google Machine Learning：LLM 调整](https://developers.google.com/machine-learning/crash-course/llm/tuning) — 分清 Prompt Engineering、Fine-tuning 与 Distillation 的边界。
@@ -1340,15 +1355,13 @@ LLM 每一步都会预测下一个 token 的概率分布，再按设置选出候
 
 ## 自我检查
 
-进入 Stage 2 前，确认你能：
+- [ ] 少了小文的回复，我能说出哪两人有空、还缺谁的数据。
+- [ ] 我能说明为什么可以查空闲时间，却还不能发邀请。
+- [ ] 我能用自己的话说出 token、context window 和 temperature 各影响什么。
 
-- [ ] 说明 API、token 和 context window 各自解决什么问题。
-- [ ] 跑通练习 1 的 Ollama Path A，并从 `usage` 读到输出 token。
-- [ ] 用一次实测的 input／output token 算出一个云端调用成本。
-- [ ] 为一个场景说明选择本地或云端的理由，并列出一项限制。
+**如果你写了程序，再检查这两项。**
 
-如果可以，进入 [Stage 2 — Prompt Engineering](02-prompt-engineering.zh-Hans.md)。如果还不行，先重跑练习 1–3 的 Path A，再按需打开阅读或排错区块。
+- [ ] 我用本地或云端 API 跑完练习 1，能从 `usage` 找到输入和输出 token 数。
+- [ ] 我能用这两个数字和云端费率估算费用，说出选本地或云端的理由和限制。
 
----
-
-> ✅ **Stage 1 完成？** 接下来 [**Stage 2 — Prompt Engineering**](02-prompt-engineering.zh-Hans.md) 会带你编写可复用的结构化 prompt，并用 eval 量化改进幅度。
+> ✅ 到 [Stage 2 — Prompt Engineering](02-prompt-engineering.zh-Hans.md)，试着把“数据不够就先问我”写进要求。

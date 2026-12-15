@@ -4,7 +4,7 @@
 
 <div class="aaz-stage-start" markdown="1">
 
-做完你會用 **Python** 讀取 **GitHub** 的公開資料，並用 **Git** 留下第一筆修改紀錄。
+想知道 `torvalds` 在 **GitHub** 有幾位追蹤者嗎？用 **Python** 查出人數，再用 **Git** 保存這次的成果。
 
 <div class="aaz-start-actions">
 <a class="aaz-primary" href="#first-local-exercise">跳到練習</a>
@@ -13,27 +13,25 @@
 
 ## 何時可以跳過這個階段
 
-不用背指令。能查資料並完成下面四件事就行。
+**只想用現成的 AI 助手？** 可以直接[練習寫一則提醒](../branches/for-everyday-users.md#reminder-practice)，不用裝軟體。
 
-- [ ] 用 **Python** 透過 **API**（Application Programming Interface，資料介面）取公開資料。再從 **JSON**（JavaScript Object Notation，文字格式）取值。
-- [ ] 用 **Git** 複製專案（clone）、開工作線（**branch**）、保存版本（**commit**），再把版本送到網路上（**push**）。兩次修改撞在一起時，知道要留下什麼（合併衝突）。
-- [ ] 用 **CLI（命令列介面）** 切換資料夾、建立檔案並執行 Python 程式。
-- [ ] 看懂 **YAML** 與 JSON。它們都是用文字保存資料的格式。
+**想自己寫程式？** 如果已經做得到下面四件事，就從 [Stage 1 — LLM 基礎](01-llm-basics.md) 開始。
 
-四項都做得到，就直接前往 [Stage 1 — LLM 基礎](01-llm-basics.md)。只要有一項不確定，就完成本頁的主練習；需要時再展開補充內容。
+- [ ] 在終端機輸入指令，執行 Python 程式。
+- [ ] 讓程式向網站要資料，再讀出一個數字。
+- [ ] 把結果存成檔案，打開來核對。
+- [ ] 用 Git 保存一個版本，找得到這次改了什麼。
 
 ## 📌 學習目標
 
-完成這一關後，你可以：
-
-- 讓 Python 從 API 拿資料，再讀出 JSON 裡需要的部分。
-- 從終端機執行程式，並找到程式建立的檔案。
-- 認出專案儲存庫、查看版本歷史，並用 Git 保存一個版本。
-- 認出 YAML、JSON 與 **API token**（讓程式登入的秘密文字），知道哪些內容不能公開。
+- 用 **CLI（命令列介面）** 切換資料夾、執行程式。
+- 透過 **API**（Application Programming Interface，應用程式介面）取得公開資料。
+- 從 **JSON**（JavaScript Object Notation，文字資料格式）讀出追蹤者人數，存成檔案。
+- 用 Git 保存版本、查看修改紀錄。別把 **API token**（登入憑證）存進版本紀錄。
 
 ## 🔑 核心名詞
 
-先認識執行程式和交換資料的工具，再看專案網站如何保存及分享修改。
+先看懂 Python 怎麼取得資料。其他名詞用到時再回來查。
 
 <div class="reader-core-terms" role="region" tabindex="0" aria-label="基礎核心名詞">
 <table align="center">
@@ -63,7 +61,7 @@
   <tbody>
     <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">修改與協作</th><td><strong>Branch</strong></td><td>一條獨立的修改工作線；<strong>main</strong> 常是大家共用的主要工作線。</td><td>可先在自己的工作線修改。</td></tr>
     <tr><td><strong>Commit</strong></td><td>像替專案拍一張有說明的快照，保存選定的修改與作者、時間、說明、識別碼（hash）。</td><td>編輯器的儲存不等於 commit；歷史可以分支。</td></tr>
-    <tr><td><strong>Push</strong></td><td>把本機的版本紀錄送到 GitHub 上對應的工作線。</td><td>送出不會自動合併到 main。</td></tr>
+    <tr><td><strong>Push</strong></td><td>把本機的版本紀錄上傳到 GitHub 的對應分支。</td><td>上傳到自己的分支，main 不會跟著改。</td></tr>
     <tr><td><strong>Pull Request（PR）</strong></td><td>提出一組修改，讓其他人檢查並討論是否接受。</td><td>提出 PR 不代表修改已合併。</td></tr>
     <tr><td><strong>Merge</strong></td><td>把一條工作線的修改合併到另一條工作線。</td><td>檢查並同意後，才能將修改合進 main。</td></tr>
   </tbody>
@@ -72,7 +70,7 @@
 
 **History（版本歷史）** 是專案保存的版本紀錄；它可以分支，不一定是一條依時間排列的直線。**Diff（差異）** 比較修改前後的內容。Commit 中的作者名稱、時間、說明與識別碼有助追查，但作者標籤本身不能證明身分。
 
-例如：在 branch 修正一個錯字 → 在本機做 commit → push 到 GitHub 的 branch → 提出 PR 請人檢查 → 同意後 merge 進 main。每一步有不同用途；PR 不會因此自動合併。
+這次練習做到 **Commit** 就好。想讓別人看到修改，才需要 **Push** 上傳。
 
 ![Git 與 GitHub 的修改流程：Branch 和 Commit 在本機保存修改，Push 上傳，PR 請人檢查，Merge 合併；每筆 Commit 留下可追查的紀錄。](../resources/diagrams/github-change-flow.png)
 
@@ -80,7 +78,7 @@
 
 ### 把改好的文件放上 GitHub
 
-你想修改一份文件，怎麼讓別人看到？
+例如你改好了文件裡的一個錯字，要怎麼請大家一起看？
 
 1. <strong>Branch（分支）</strong>：開一條自己的修改工作線。
 2. <strong>修改與存檔</strong>：改好文件，存檔並檢查。
@@ -180,11 +178,11 @@ git pull --ff-only
 
 ## 🛠 動手練習：做一個 GitHub 資料小工具
 
-**成果。** 印出公開 GitHub 資料，存成 `result.txt`，再用 Git 留下一筆本機 **Commit（版本紀錄）**。不需帳號、金鑰或付費。
+用程式查 `torvalds` 的追蹤者人數，存進 `result.txt`，再用 Git 保存版本。全程在自己的電腦上操作，不用註冊、付費或上傳檔案。
 
 安裝 [Python](https://www.python.org/downloads/) 和 [Git](https://git-scm.com/install/)。用 `python --version` 和 `git --version` 檢查。若只找得到 `python3`，這一題就把 `python` 改成 `python3`。
 
-在[專案歷史](https://github.com/WenyuChiou/awesome-agentic-ai-zh/commits/main/)找一筆 commit 的作者、時間和 diff。
+先看[專案歷史](https://github.com/WenyuChiou/awesome-agentic-ai-zh/commits/main/)，找一筆 commit 的作者、時間和修改內容。等一下你也會留下一筆紀錄。
 
 ### 1. 建立程式
 
@@ -210,7 +208,7 @@ print(result)
 Path("result.txt").write_text(result + "\n", encoding="utf-8")
 ```
 
-API 是程式拿資料的入口。JSON 是這次收到的資料格式。
+GitHub 回傳一份 JSON 資料。程式讀取 `login`（帳號）和 `followers`（追蹤者人數）。
 
 ### 2. 執行程式
 
@@ -257,7 +255,7 @@ git config --local user.email "lin@example.com"
 - [ ] `git log --oneline` 顯示剛才的 commit。
 - [ ] 程式與 commit 裡沒有密碼或 API token。
 
-四項都完成，就可以前往 [Stage 1 — LLM 基礎](01-llm-basics.md)。如果卡住，展開下面最接近問題的部分，不必一次讀完。
+畫面上的人數和檔案裡的一樣嗎？如果不同，先確認你開的是剛才執行程式的資料夾。
 
 <details markdown="1">
 <summary>⏱️ 展開時間、環境與這一關存在的原因</summary>
@@ -273,7 +271,7 @@ python --version
 git --version
 ```
 
-後面的 AI agent 教材會直接使用 Python、Git、命令列與設定檔。Stage 0 不會教完所有內容。它只幫你找出還不熟的地方，再告訴你去哪裡補。
+想參加開源專案時，再練習複製專案（clone）、開分支（branch）和上傳（push）。兩個人改了同一行，Git 可能會請你決定要保留哪些內容。這叫**合併衝突（merge conflict）**。
 
 </details>
 
@@ -391,4 +389,4 @@ Token 就像程式使用的臨時鑰匙。拿到它的人可能以你的身分�
 
 ---
 
-> ✅ **走完 Stage 0 了？** 接著前往 [**Stage 1 — LLM 基礎**](01-llm-basics.md)，完成第一次 LLM API 呼叫，並學會 token、context window 與成本估算。
+> ✅ 剛才查的是 GitHub 現成的數字。換成三個人的留言，怎麼找出大家都有空的時間？到 [Stage 1 — LLM 基礎](01-llm-basics.md) 試試。

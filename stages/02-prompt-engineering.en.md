@@ -2,9 +2,26 @@
 
 > [繁體中文](./02-prompt-engineering.md) | [简体中文](./02-prompt-engineering.zh-Hans.md) | **English**
 
-You’re sorting support messages. A customer writes, “I was charged twice. Please check.” Ask the model to reply with just one category. For this message, the expected answer is `billing`.
+Wen hasn't replied yet. Ask the assistant to check with you if anyone's availability is missing. It should wait before suggesting a time.
 
-A **prompt** tells the model what you want it to do. It can include instructions, the data to work on, examples, and the format you want back.
+A **prompt** tells a model what you want it to do. Paste these four parts into a new chat.
+
+```text
+Goal: Find a meeting
+time for An, Mei
+and Wen.
+Data: An and Mei
+are free Tuesday
+afternoon.
+Rules: Use only this
+text. Ask for any
+missing details.
+Output: Write one
+sentence. Don't
+send invitations.
+```
+
+Did the assistant ask “When is Wen free?” If it picked Tuesday afternoon for all three, it missed the rule.
 
 ## 📌 Learning Goals
 
@@ -12,39 +29,45 @@ After finishing, you can:
 
 - Break a vague request into four parts: goal, data, rules, and output.
 - Tell the three ways of giving examples apart. **Zero-Shot** uses none, **One-Shot** uses one, and **Few-Shot** uses a few.
-- Know that **Chain-of-Thought** means working through a problem in steps; it does not mean asking the model to reveal all its private thoughts.
+- Understand **Chain-of-Thought** and ask for a short reason you can check.
 - Use the same small test set (**Eval**) to compare before and after.
-- Notice when the problem is not the prompt, then change the model, data, or tool.
+- Decide when to rewrite the request, add information, or switch tools or models.
 
 ## 🧩 Core Terms First
 
-- **Prompt**: The complete task package you give the model. Think of it like an order form with what you want, the materials, examples, and the rules for the finished result. This stage turns it into four parts: goal, data, rules, and output.
-- **Instruction**: Tells the model what to do and what not to do. It is like a teacher saying, “Make this story three sentences long.” It is the request inside a prompt, not one particular message role.
-- **Input Data**: The content the model works on this time. It is like a short passage given to a translator; the data can change while the task rules stay the same.
-- **Example**: Shows the model once that “this input goes with this answer.” It is like demonstrating one question before asking the model to follow the same pattern.
-- **Eval**: Uses fixed questions and a fixed scoring method to check results. It is like a quiz; the questions must not change halfway through if you want to know whether the new prompt is actually better.
-- **Zero-Shot**: Ask the model to do the task without giving an example first. This stage uses it as the starting point to see how the model answers on its own.
-- **One-Shot**: Give one example first, then ask the model to do the task. It can show a format, but one example may represent only one situation.
-- **Few-Shot**: Give a small number of examples first, then ask the model to follow them. There is no universal fixed number; examples should be clear and consistent, and an eval should check whether they help.
-- **Chain-of-Thought (CoT)**: A prompting technique that works through a problem in steps. It does not mean revealing all of the model’s private thoughts; when you need to check the answer, ask for a short reason or verifiable steps.
+Now try the same idea with a support message. “I was charged twice. Please check.” Which team should handle it? Use `billing` for payment issues, `bug` for software problems, and `other` for everything else.
 
-> **Message Role** is like an envelope: it says who the content comes from and how high its priority is. **Instruction** is the request written inside the envelope. Different APIs use roles such as `system`, `developer`, and `user`; do not treat one role as the definition of an instruction.
+- A **Prompt** includes the whole request. We'll use the same four parts here, too. Give the goal, data, rules, and output.
+- An **Instruction** says what to do, such as “Read the message and return just one label.”
+- The **Input Data** is the message you're sorting. The next message can change while the rules stay the same.
+- An **Example** shows the model a completed task. Pair “Charged twice” with `billing`.
+- An **Eval** works like a quiz. Keep the questions and scoring the same to see whether a change helped.
 
-One-line reminder: **goal → data → rules → output**.
+**How many examples should you give?**
 
-![Prompt Engineering at a glance: four prompt parts, example counts, the evaluation loop, and checkable CoT steps without requesting private internal thoughts](../resources/diagrams/prompt-engineering-map.en.png)
+- **Zero-Shot** means giving the task without a demonstration. See how the model sorts messages on its own.
+- **One-Shot** means showing one completed task so the model can see the format you expect.
+- **Few-Shot** means showing a few, perhaps one for each label. Exercise 2 compares zero and three examples.
 
-Use the top row to make the prompt clear, then decide whether to add examples. Finally, check it with fixed questions, change one part, and try again. The CoT box asks only for checkable steps, not private internal thoughts.
+**Chain-of-Thought (CoT)** means reasoning through a problem step by step. To check a label, ask separately, “Which words in the message support that label?” You don't need the model's private reasoning.
+
+In code, a **Message Role** identifies who's speaking and can affect which instructions take priority. Different interfaces support different roles, such as `system`, `developer`, and `user`. The instruction is what you ask for in the message.
+
+![Write the goal, data, rules, and output, then decide how many examples to give. Check each change with the same questions.](../resources/diagrams/prompt-engineering-map.en.png)
+
+Start with the four parts at the top. After Exercise 1, use the bottom half to see how to add examples and check the answers.
 
 ## 🚪 Entry Conditions
+
+An AI assistant that lets you start new chats is enough for all three exercises. Use the fictional messages below. Keep real customer data private. The setup below is for the code samples.
 
 <details markdown="1">
 <summary>⏱ Read first: time, tools, and budget</summary>
 
 - **Time**: About 2–3 hours. Do the three exercises first, then read the extra material as needed.
-- **Prerequisite**: Finish [Stage 1](01-llm-basics.en.md) and be able to run a Python program.
+- **For the code samples**, run one of the Python options in [Stage 1](01-llm-basics.en.md) first.
 - **Path A**: Local Ollama with `gemma4:e4b`. API cost is `$0`.
-- **Path B**: Anthropic API with `claude-haiku-4-5`. Set a `$0.05` spending cap for each exercise; keep the three-exercise total within `$0.10` first.
+- **Path B** uses the Anthropic API with `claude-haiku-4-5`. Budget up to `$0.05` per exercise and `$0.10` for all three combined.
 
 Choose either path for each exercise. Path A is for free practice. Path B is for comparing a cloud model.
 
@@ -52,7 +75,7 @@ Choose either path for each exercise. Path A is for free practice. Path B is for
 
 ## 📚 Required Reading
 
-Do the exercises first. Open the reading order when you get stuck.
+Start with the tutorial, then compare how the two official guides write rules and check answers.
 
 1. [Anthropic Prompt Engineering Tutorial](https://github.com/anthropics/prompt-eng-interactive-tutorial) — Follow the first notebook chapter once.
 2. [OpenAI Prompt Engineering](https://developers.openai.com/api/docs/guides/prompt-engineering) — Read about message roles, examples, and evals.
@@ -66,22 +89,34 @@ The official sources share a simple point: define success first, then test with 
 
 ### Exercise 1: Four-Part Prompt (put the request into four parts)
 
-After finishing, you will turn “help me organize this” into a prompt you can check.
+Ask for help organizing a message, then ask for a category. Which reply tells you at a glance where to send it?
 
 **First step**: Open two new chats with the same model. Paste one prompt into each. This keeps the first prompt out of the second chat’s history.
 
 ```text
-Help me organize this: I was charged twice. Please check.
+Help me organize this:
+I was charged twice.
+Please check.
 ```
 
 ```text
-Goal: Classify the support message as billing, bug, or other.
-Data: <input_data>I was charged twice. Please check.</input_data>
-Rules: Classify only from the data; choose other when unknown.
-Output: Return only one lowercase label.
+Goal: Sort a support
+message.
+Data:
+<input_data>
+I was charged twice.
+Please check.
+</input_data>
+Rules: Use only the
+message. Pick billing,
+bug or other.
+If unsure, choose
+other.
+Output: One lowercase
+label.
 ```
 
-After running both, write down one visible difference. Then replace only the “Data” line to make your own version.
+Did the second reply say only `billing`? The message goes between `<input_data>` and `</input_data>`. In the next exercise, replace just that text.
 
 **Completion criteria**: The second prompt returns only `billing`, and you can point to its goal, data, rules, and output.
 
@@ -134,11 +169,9 @@ print(reply.content[0].text)
 
 ### Exercise 2: Few-Shot (give examples, then test the same questions)
 
-After finishing, you will know whether examples make the format or boundary cases more stable.
+Will three examples help the model sort messages more accurately? Try these six messages.
 
-The name only counts examples: Zero-Shot means 0, One-Shot means 1, and Few-Shot means several. This exercise compares 0 and 3.
-
-**First step**: Keep these six data points fixed. Do not change the questions halfway through.
+**Cover the right column.** Paste one message at a time from the left column between the `<input_data>` tags in Exercise 1. Keep the right column for scoring.
 
 <table align="center">
   <thead>
@@ -158,60 +191,59 @@ The name only counts examples: Zero-Shot means 0, One-Shot means 1, and Few-Shot
   </tbody>
 </table>
 
-Run once with Zero-Shot (0 examples). Then add three examples and run the same six questions again with Few-Shot (three examples here).
+1. **Round 1 (Zero-Shot)** uses the four-part prompt from Exercise 1 without examples.
+2. **Round 2 (Few-Shot)** adds these three examples between the goal and the data. Test the same six messages again.
 
-<details markdown="1">
-<summary>Expand the three-shot example, scoring, and budget</summary>
-
-Put the following after the “Rules” line in the four-part prompt:
+Use the same model for both rounds. Start a new chat for each message so the previous answer won't influence the next one.
 
 ```text
 Examples:
-Input: My credit card was charged again
+Input: My credit card
+was charged again
 Output: billing
 
-Input: Nothing happens after I submit the form
+Input: Nothing happens
+after I submit the form
 Output: bug
 
-Input: Can I change my contact email?
+Input: Can I change
+my contact email?
 Output: other
 ```
 
-Give 1 point for each correct answer, for 6 points total. Record both scores. Also record whether the label format stays consistent.
+**How do you score it?** Give 1 point for the correct label alone, up to 6 points. Like the sample code, ignore case, surrounding whitespace, and any backticks or punctuation (`.,:;。`) at either end. If the answer is `billing`, `Billing.` scores a point. `billing because of a duplicate charge` gets none. Record both scores and which messages the model missed. Examples don't always help.
 
-Few-shot **does not guarantee** a higher score every time. It shows the pattern you want. Eval still needs to check the result.
-
-Path A API cost for six questions in two rounds is `$0`. Set a `$0.05` cap for Path B first. If the output gets longer, stop and inspect the prompt.
-
-</details>
+Path A costs `$0` in API fees for both rounds. Set a `$0.05` limit for Path B. Stop and check if the replies suddenly get longer.
 
 ### Exercise 3: Iterative Refinement (change one thing at a time)
 
-After finishing, you will have a small experiment you can repeat instead of only saying “it feels better.”
+Pick a message the model got wrong. If it got all six right, choose the one that looks easiest to misclassify.
 
-**First step**: Pick one wrong or easily confused answer from Exercise 2. Change only one of the four parts.
+**Choose one of the first two versions.** Keep the example count the same. Change one part, perhaps by adding “An incorrect amount also counts as billing.”
 
 Then run all six questions again. Copy this result card and fill in the scores:
 
 ```text
-Original | What changed: Nothing | Score: __ / 6
-New | What changed: ________________ | Score: __ / 6
-Conclusion | Is the new version better: Yes / No / Not sure
+Original: __ / 6
+My one change: ____
+Revised: __ / 6
+Which answers changed?
+____
 ```
 
+**Done when** you have tested the same six messages on the same model with just one change. Path A costs `$0` in API fees. Limit Path B to `$0.05` per exercise and `$0.10` across all three.
+
 <details markdown="1">
-<summary>Expand the change order, reasoning-model reminder, and completion criteria</summary>
+<summary>Other changes to try and how to check a reason</summary>
 
 Try only one item at a time:
 
 1. Make the goal clearer.
-2. Add an example that is easy to confuse.
+2. Add one rule to distinguish two labels that are easy to confuse.
 3. Limit the output to three valid labels.
 4. If it still fails, check whether the model, data, or tool is the real problem.
 
-Do not treat “write out the full Chain-of-Thought” as a general solution. A model can work through steps internally. When you need to check the answer, ask for **a short, verifiable reason after the final answer**.
-
-**Completion criteria**: Both versions use the same six questions, and you changed only one thing. Path A API cost is `$0`; keep the three-exercise Path B total within `$0.10` first.
+To check an answer, ask the model separately to quote the words that support it. Leave this follow-up out of the label-only test.
 
 </details>
 
@@ -309,7 +341,7 @@ Think of them as three different questions:
 
 They cannot replace one another. When data is missing, changing only the prompt will not help. When the process is unreliable, fix the harness.
 
-We also do not teach OpenRouter, OpenCode, or Pi here yet. They involve model routing and the agent tool layer. We will place them where readers will not confuse the concepts during the whole-site architecture review.
+See the [developer path](../branches/for-developer.en.md) to learn how OpenRouter routes model requests and how OpenCode and Pi help you edit code.
 
 </details>
 
@@ -320,4 +352,8 @@ We also do not teach OpenRouter, OpenCode, or Pi here yet. They involve model ro
 - [ ] I change one thing at a time and keep the score.
 - [ ] I know that a prompt alone is not enough when data is missing or action is needed.
 
-When all are true, continue to [Stage 3 — Tool Use & Your First Agent Loop](03-tool-use-and-hello-agent.en.md).
+**Pick what you want to do next.**
+
+- Use an assistant → [Compare two schedules and decide what the assistant may do](../branches/for-everyday-users.en.md#agent-permissions).
+- Edit files in a terminal → [Change one line in A1 and undo it](../tracks/cli/A1-cli-intro.en.md).
+- Write code to check the weather → [Stage 3 — Tool Use & Your First Agent Loop](03-tool-use-and-hello-agent.en.md).

@@ -4,7 +4,7 @@ An **LLM** (Large Language Model) generates a reply from the text it receives.
 
 > [繁體中文](./01-llm-basics.md) | **English** | [简体中文](./01-llm-basics.zh-Hans.md)
 
-> First, see how a language model answers and how it learns. Then use a program to ask a model one question and see how much text it read and wrote.
+> Three friends tell you when they're free. Can a model find a meeting time? What if one friend hasn't replied?
 
 <!-- freshness: canonical=stages/01-llm-basics.md; verified_on=2026-09-22; scope=models,pricing,availability,deprecations,model-lifecycle; max_age_days=90 -->
 
@@ -13,7 +13,7 @@ An **LLM** (Large Language Model) generates a reply from the text it receives.
 - Use an example to explain how a language model answers from its input.
 - Explain what **Token**, **Context Window**, and **Temperature** tell you.
 - Tell the difference between training a model and using it.
-- Send your first request from a program and read the usage in the reply.
+- Spot what the text answers and what's missing. If you write code, you can also check how much text the model processed.
 
 ## How does a language model answer?
 
@@ -23,7 +23,23 @@ The model writes one small piece at a time until it finishes or reaches a limit.
 >
 > **Model reply**: “Tuesday afternoon.”
 
-You supplied all three people's availability in the text. The model uses that information to find a time that works for everyone.
+All three mention Tuesday afternoon. The text alone gives you a time that works for everyone.
+
+**Try it.** First, paste the question above into your AI assistant. Then open a new chat and paste this version without Wen's reply.
+
+```text
+An is free
+Tuesday afternoon.
+Mei is free
+Tuesday afternoon
+or Wednesday morning.
+Using only these
+messages,
+when can An, Mei
+and Wen meet?
+```
+
+This time we only know when An and Mei are free. If the assistant still says all three can meet, ask it to point to the sentence that gives Wen's availability.
 
 ## Three Core Terms
 
@@ -59,22 +75,24 @@ Here are some common post-training methods.
 
 For more on adapting models, see the optional [Model training guide](../resources/model-training-guide.en.md).
 
-- **GRPO** (Group Relative Policy Optimization) compares multiple answers to the same question.
+**Optional reading on other ways to adapt a model**
+
+- **GRPO** (Group Relative Policy Optimization) compares several answers to the same question.
 - **LoRA** (Low-Rank Adaptation) trains only the small matrices added to the model.
-- **PEFT** (Parameter-Efficient Fine-Tuning) is a group of methods for updating fewer parameters.
+- **PEFT** (Parameter-Efficient Fine-Tuning) covers methods that update only a small fraction of the parameters. LoRA is one of them.
 
 The guide also covers **distillation** and **quantization**.
 
 ## How does an agent do work?
 
-Earlier, you typed out when all three people were free. This time you just say, “Find a time when all three people can meet.” You can give an **agent** permission to check the calendars.
+Wen hasn't replied. What else could you do? If you have permission to view all three calendars, you could ask an **agent** (an AI assistant that can use tools) to check availability.
 
 - The **Model** uses what it knows so far to choose a next step. Whose calendar still needs checking?
 - The **Harness** provides tools, checks permissions, and gives the results back to the model. It also handles the rules for pausing and stopping.
 
 Think of these two parts as **Model + Harness**.
 
-**Check permission before acting.** Once you grant calendar access, the agent finds Tuesday afternoon. It shows you the time and waits for your approval before sending invitations.
+**Check permission before acting.** For now, only allow the assistant to check availability. If all three are free Tuesday afternoon, the agent shows you the time. Sending invitations needs separate permission.
 
 You ask, “What’s the temperature in Taipei right now?” The question alone can’t tell the model the current temperature. If your program has a weather tool, the model can ask it to look up Taipei. Your program checks that the tool is allowed and a city is named, then calls the tool. The model uses the temperature it gets back to answer you. [Try it in Stage 3](./03-tool-use-and-hello-agent.en.md).
 
@@ -103,7 +121,9 @@ One agent can help with more than one kind of work.
 
 ## How do I start the first exercise?
 
-Both paths have the same first result. Send one message and see the model reply. Your program sends it through an **API** (Application Programming Interface).
+**Using an existing assistant?** After the two chats above, try [writing a request in Stage 2](02-prompt-engineering.en.md). You can also [ask your assistant for a study plan](../resources/study-plan.en.md) that fits your schedule.
+
+**Writing code?** Your program sends the question through an **API** (Application Programming Interface). Pick one of these two options.
 
 - **Run it on your own computer** with [Exercise 1 · Local Ollama](#user-content-practice-1-local). This path has no model API fee from a provider.
 - **Run it with a cloud API key you already have** with [Exercise 1 · Cloud Anthropic](#user-content-practice-1-cloud). Check the rates first.
@@ -112,14 +132,14 @@ After you get a reply, check `usage` to see how much text the model read and wro
 
 ## 🚪 Entry Conditions
 
-The main path uses local Ollama; before starting, check only your time, tools, and budget.
+Before you run the code, check the setup and cost. Local Ollama works without a cloud key.
 
 <details markdown="1">
 <summary>🧭 Expand time, prerequisites, environment, and budget</summary>
 
 **Time and prerequisites**
 
-Allow about one week and 5–8 hours. You should be able to run a Python script and understand HTTP/REST at a basic level. An API key is not required for the main path because the exercises use local Ollama. If Python or the command line is still unfamiliar, return to [Stage 0](00-foundations.en.md).
+Allow 5–8 hours for the coding exercises, spread over a week. If you're new to running Python, try the [small program in Stage 0](00-foundations.en.md#first-local-exercise). You can read about HTTP and REST later to see how programs send requests.
 
 **Environment**
 
@@ -133,9 +153,7 @@ The local path costs $0 per call (though it uses electricity and time). For 3–
 
 ## 📚 Required Reading
 
-Know where these seven official entry points are; open them when needed instead of reading everything first.
-
-Read 1–3 before starting the exercises; consult 4–7 when you need model, tokenizer, or local-runtime details:
+Read 1–3 to see how models learn and how to choose one. Use 4–7 to look up model details, tokens, or local setup.
 
 1. [OpenAI: how models are developed](https://openai.com/policies/how-chatgpt-and-our-foundation-models-are-developed/) — the relationship between data, training, and models.
 2. [Google Machine Learning: LLM tuning](https://developers.google.com/machine-learning/crash-course/llm/tuning) — the boundary between Prompt Engineering, Fine-tuning, and Distillation.
@@ -1340,15 +1358,13 @@ At each step an LLM predicts a probability distribution for the next token, then
 
 ## Self-Check
 
-Before Stage 2, confirm that you can:
+- [ ] Without Wen's reply, I can name the two people who are free and say whose availability is missing.
+- [ ] I can explain why permission to check a calendar doesn't cover sending an invitation.
+- [ ] I can explain how tokens, the context window, and temperature affect a reply.
 
-- [ ] Explain what API, token, and context window each do.
-- [ ] Run Exercise 1's Ollama Path A and read output tokens from `usage`.
-- [ ] Calculate one cloud-call cost from measured input/output tokens.
-- [ ] Explain why you chose local or cloud for one scenario and name one limitation.
+**If you tried the code, check two more things.**
 
-If yes, continue to [Stage 2 — Prompt Engineering](02-prompt-engineering.en.md). If not, rerun Exercises 1–3 on Path A, then open the reading or troubleshooting sections as needed.
+- [ ] I ran Exercise 1 with a local or cloud API and found the input and output token counts in `usage`.
+- [ ] I can use both counts and cloud rates to estimate a cost, explain my choice of local or cloud, and name a limitation.
 
----
-
-> ✅ **Stage 1 complete?** [**Stage 2 — Prompt Engineering**](02-prompt-engineering.en.md) will help you write reusable structured prompts and quantify improvements with evals.
+> ✅ In [Stage 2 — Prompt Engineering](02-prompt-engineering.en.md), try adding “Ask me first if anything is missing” to your request.
