@@ -99,7 +99,8 @@
 想了解模型怎么回答？看 [Stage 1](../stages/01-llm-basics.zh-Hans.md)。
 
 <a id="agent-permissions"></a>
-## 🧑 个人 Agent：先说明目标与边界
+<a id="-个人-agent先说明目标与边界"></a>
+## <img class="course-symbol" src="../resources/ui/course/everyday-users.webp" width="28" height="28" alt=""> 个人 Agent：先说明目标与边界
 
 **个人助手（Personal Agent）** 能接手一连串小事。你交代目标，模型帮忙判断下一步。能查哪些数据、能做哪些动作，取决于产品和授权。
 

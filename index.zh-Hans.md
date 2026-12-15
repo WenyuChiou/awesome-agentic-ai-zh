@@ -30,7 +30,7 @@ hide:
 </div>
 </div>
 
-提醒练习里只说“星期五前交”。助手有没有把时间标为“待确认”？再确认它只写了草稿，没发送。 [了解个人 Agent 的权限](branches/for-everyday-users.zh-Hans.md#-个人-agent先说明目标与边界)
+提醒练习里只说“星期五前交”。助手有没有把时间标为“待确认”？再确认它只写了草稿，没发送。 [了解个人 Agent 的权限](branches/for-everyday-users.zh-Hans.md#agent-permissions)
 
 <a id="course-map"></a>
 

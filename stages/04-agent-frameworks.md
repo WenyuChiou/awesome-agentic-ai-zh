@@ -75,7 +75,8 @@
 第三方排行榜可以提供候選名單，但不能證明版本、授權、可用性或哪個「最強」。這些事以官方文件與你自己的 eval 為準。
 
 <a id="-什麼是-multi-agent-framework"></a>
-## 🤔 什麼是 Agent framework？
+<a id="-什麼是-agent-framework"></a>
+## <img class="course-symbol" src="../resources/ui/course/branches.webp" width="28" height="28" alt=""> 什麼是 Agent framework？
 
 Agent framework 是幫一個或多個 Agent 接好模型、工具、state、重試、存檔與人工批准的工具箱。**一個 Agent 也能使用 framework；multi-agent 只是後面的一種系統形狀，不是 framework 的定義。** Framework 不是魔法，也不是每個專案的預設答案。
 

@@ -96,11 +96,11 @@ After finishing a track, **build something yourself** — this file is not a tut
 
 Same capstone — just swap in your scenario; no need to do a separate one:
 
-- 🔬 **researcher**: literature Q&A / experiment-log organization / data-preprocessing agent
-- 💻 **developer**: a review/triage agent inside CI / repo Q&A / automated release notes
-- 🎓 **teacher**: question generation + grading support / material rewriting / course Q&A (mind the academic-integrity boundary)
-- 📊 **knowledge-worker**: meeting notes → action items / cross-document synthesis / first-draft weekly report
-- 👥 **everyday-user**: personal-data consolidation / scheduling and reminders / repetitive-chore automation
+- <img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" alt=""> **researcher**: literature Q&A / experiment-log organization / data-preprocessing agent
+- <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" alt=""> **developer**: a review/triage agent inside CI / repo Q&A / automated release notes
+- <img class="course-symbol" src="resources/ui/course/teacher.webp" width="28" height="28" alt=""> **teacher**: question generation + grading support / material rewriting / course Q&A (mind the academic-integrity boundary)
+- <img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" alt=""> **knowledge-worker**: meeting notes → action items / cross-document synthesis / first-draft weekly report
+- <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" alt=""> **everyday-user**: personal-data consolidation / scheduling and reminders / repetitive-chore automation
 
 ---
 

@@ -8,6 +8,8 @@ Format: `YYYY-MM-DD · category · 1-line summary (commit-sha)`.
 
 ## 2026-12-15
 
+- **content / 三語課程圖示** · 文件站的課程地圖、角色入口與章節標題改用透明插畫。GitHub 首頁、專題、進度表、個人助手及框架教學同步替換裝飾圖示，舊連結仍可使用。保留工具商標、警示和推薦星等。
+
 - **content / Stage 5、A3、Capstone** · 三語串起講義分享前的檢查。先讀專案範例了解操作卡的適用時機，分開測試 MCP 目錄範圍與唯讀權限，再用修正前後兩個版本核對 PR 報告。Track A 標明必做練習和進階選讀。
 
 - **content / Personal Agent、A2** · 從比對兩人空檔、遇到衝突先問，到拿 GitHub 的 README 出題、對照原句。新增三語寫作風格練習，讓只用 App 的讀者也能檢查助手是否誤抄範本時間。

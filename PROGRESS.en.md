@@ -57,11 +57,11 @@ This is a checklist **for your own use**. You do not need to submit it, open a P
 
 > A branch is not "another course layer". It maps what you learned in the stages above to your real scenario. Pick just one.
 
-- [ ] 🔬 **for-researcher** · [`branches/for-researcher.en.md`](branches/for-researcher.en.md)
-- [ ] 💻 **for-developer** · [`branches/for-developer.en.md`](branches/for-developer.en.md)
-- [ ] 🎓 **for-teacher** · [`branches/for-teacher.en.md`](branches/for-teacher.en.md)
-- [ ] 📊 **for-knowledge-worker** · [`branches/for-knowledge-worker.en.md`](branches/for-knowledge-worker.en.md)
-- [ ] 👥 **for-everyday-users** · [`branches/for-everyday-users.en.md`](branches/for-everyday-users.en.md)
+- [ ] <img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" alt=""> **for-researcher** · [`branches/for-researcher.en.md`](branches/for-researcher.en.md)
+- [ ] <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" alt=""> **for-developer** · [`branches/for-developer.en.md`](branches/for-developer.en.md)
+- [ ] <img class="course-symbol" src="resources/ui/course/teacher.webp" width="28" height="28" alt=""> **for-teacher** · [`branches/for-teacher.en.md`](branches/for-teacher.en.md)
+- [ ] <img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" alt=""> **for-knowledge-worker** · [`branches/for-knowledge-worker.en.md`](branches/for-knowledge-worker.en.md)
+- [ ] <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" alt=""> **for-everyday-users** · [`branches/for-everyday-users.en.md`](branches/for-everyday-users.en.md)
 
 ---
 

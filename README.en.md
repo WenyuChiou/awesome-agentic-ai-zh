@@ -21,15 +21,17 @@
 
 </div>
 
-> 📱 On a phone, read the [docs site](https://wenyuchiou.github.io/awesome-agentic-ai-zh/).
+> <img class="course-symbol" src="resources/ui/course/interface.webp" width="28" height="28" alt=""> On a phone, read the [docs site](https://wenyuchiou.github.io/awesome-agentic-ai-zh/).
 
-## 🎯 What does this map help you do?
+<a id="-what-does-this-map-help-you-do"></a>
+## <img class="course-symbol" src="resources/ui/course/goal.webp" width="28" height="28" alt=""> What does this map help you do?
 
 An **AI Agent** can decide what to do next and act on your goal within the limits you set.
 
 Learn to **delegate routine work** and **check the results**. You decide when your agent needs to ask first.
 
-## 🚀 Start now
+<a id="-start-now"></a>
+## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" alt=""> Start now
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Your goal">
 <table align="center">
@@ -43,13 +45,13 @@ Learn to **delegate routine work** and **check the results**. You decide when yo
 
 > **Is the reminder correct?** “By Friday” gives no exact time. Did the agent flag the missing time and leave the draft unsent?
 
-- Before connecting your calendar, [check what your personal agent can read and change](branches/for-everyday-users.en.md#-personal-agents-define-the-goal-and-boundaries-first).
+- Before connecting your calendar, [check what your personal agent can read and change](branches/for-everyday-users.en.md#agent-permissions).
 - Want to edit a file in a terminal? [Use the command-line interface (CLI) in A1 to change one line and undo it](tracks/cli/A1-cli-intro.en.md).
 - New to coding? In [Stage 0](stages/00-foundations.en.md), [use Python to read data from a public API](stages/00-foundations.en.md#first-local-exercise).
 - Setting up a CLI Agent or a [large language model (LLM)](stages/01-llm-basics.en.md) API? See the [setup guide](resources/setup-guide.en.md).
 
 <details markdown="1">
-<summary>💻 Expand: clone it to your machine</summary>
+<summary><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" alt=""> Expand: clone it to your machine</summary>
 
 ```powershell
 git clone https://github.com/WenyuChiou/awesome-agentic-ai-zh.git
@@ -59,7 +61,8 @@ cd awesome-agentic-ai-zh
 </details>
 
 <a id="stage-0-through-stage-8-plus-the-stage-75-reading-stop"></a>
-## 🗺️ Course map
+<a id="-course-map"></a>
+## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" alt=""> Course map
 
 - **Using a personal agent?** [Pick an exercise by role](#keep-going-by-who-you-are). No coding needed.
 - **Using a terminal or building an agent?** Start with Stages 0–2. Know the basics? Take the Stage 0 self-check.
@@ -118,7 +121,7 @@ Once you’ve checked the reminder draft against the original message in the app
 - **Track B** treats Stage 7.5 as optional reading. The capstone requires all self-checks from Stage 0 through Stage 8, including Stage 7.5.
 
 <details markdown="1">
-<summary>🔎 A weather example to explain the terms</summary>
+<summary><img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" alt=""> A weather example to explain the terms</summary>
 
 - Stage 2 · “Check the temperature in Taipei in Celsius” is your instruction (**Prompt**). Give no examples (Zero-Shot), one (One-Shot), or several (Few-Shot).
 - Stage 3 · Make a request, read the result, and decide whether to continue. That’s an **Agent Loop**.
@@ -132,7 +135,7 @@ Prompt, Context, Harness, Loop, and Graph can all work together in a single weat
 </details>
 
 <details markdown="1">
-<summary>⏱️ View time estimates (planning aid, not a deadline)</summary>
+<summary><img class="course-symbol" src="resources/ui/course/workflow.webp" width="28" height="28" alt=""> View time estimates (planning aid, not a deadline)</summary>
 
 - **Track A** takes about 8–10 weeks for the terminal course.
 - **Track B** covers the main path in about 16–22 weeks. At 5–8 hours per week, plan for 5–7 months.
@@ -158,14 +161,16 @@ The map has 10 learning stops (8 topic stages + the Stage 0 readiness check + th
 </table>
 </div>
 
-## 💡 How do you learn without getting stuck?
+<a id="-how-do-you-learn-without-getting-stuck"></a>
+## <img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" alt=""> How do you learn without getting stuck?
 
 1. **Check the goal.** Find out what you’ll make, then read the key terms and required material.
 2. **Try it once.** For coding exercises, copy the command to run the offline test.
 3. **Change one thing and try again.** Compare the results and check the completion criteria before moving on.
 
 <a id="-learning-entrances-to-bookmark"></a>
-## 📚 Learning resources
+<a id="-learning-resources"></a>
+## <img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" alt=""> Learning resources
 
 Stars show what to read first. Browse the [full resource list](RESOURCES.en.md) for more.
 
@@ -203,7 +208,8 @@ Stars show what to read first. Browse the [full resource list](RESOURCES.en.md) 
 <li><a href="https://grok.com/product/bot"><img class="aaz-brand-icon" src="resources/ui/brands/grok-bot.png" alt="" width="24" height="24" /> <strong>Grok Bot</strong></a> · Agent for multi-step work.</li>
 </ul>
 
-## 🤝 Help improve this map
+<a id="-help-improve-this-map"></a>
+## <img class="course-symbol" src="resources/ui/course/integrate.webp" width="28" height="28" alt=""> Help improve this map
 
 - Wrong content, broken links, or stale information: open an [Issue](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues).
 - Adding a project or learning resource: say which Stage it teaches, and what.
@@ -211,7 +217,7 @@ Stars show what to read first. Browse the [full resource list](RESOURCES.en.md) 
 - Recent changes: see [CHANGELOG.md](CHANGELOG.md).
 
 <details markdown="1">
-<summary>🧰 Expand: all the ways to contribute, and the automated checks</summary>
+<summary><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" alt=""> Expand: all the ways to contribute, and the automated checks</summary>
 
 You can fix wording, fill in a missing trilingual mirror, report a missing topic, or maintain a Stage or role route long term. For a new GitHub project link, the automated check shows archive status, license, and last update; inclusion stays a maintainer call based on learning value.
 
@@ -219,14 +225,15 @@ Full roles and rules are in [CONTRIBUTORS.md](CONTRIBUTORS.md).
 
 </details>
 
-## 🙏 Key inspirations and related projects
+<a id="-key-inspirations-and-related-projects"></a>
+## <img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" alt=""> Key inspirations and related projects
 
 - [**Datawhale Hello-Agents**](https://github.com/datawhalechina/hello-agents) — for readers who want full chapters and deep hands-on work.
 - [**Datawhale community**](https://github.com/datawhalechina) — a Chinese-language machine learning study community with many reliable entrances.
 - [**liyupi/ai-guide**](https://github.com/liyupi/ai-guide) — a breadth-first resource hub; this repo handles the learning order instead.
 
 <details markdown="1">
-<summary>📖 Expand: contributors and citation format</summary>
+<summary><img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" alt=""> Expand: contributors and citation format</summary>
 
 [![Contributors](https://contrib.rocks/image?repo=WenyuChiou/awesome-agentic-ai-zh)](https://github.com/WenyuChiou/awesome-agentic-ai-zh/graphs/contributors)
 
@@ -241,7 +248,8 @@ Full roles and rules are in [CONTRIBUTORS.md](CONTRIBUTORS.md).
 
 </details>
 
-## ☕ Support and contact
+<a id="-support-and-contact"></a>
+## <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" alt=""> Support and contact
 
 MIT licensed, free, and public. Stars and Issues welcome.
 
@@ -249,7 +257,8 @@ MIT licensed, free, and public. Stars and Issues welcome.
 
 [![Greptile: The War on Bugs](https://www.greptile.com/badge.svg)](https://www.greptile.com/?utm_source=oss_badge&utm_medium=readme&utm_campaign=greptile_for_open_source)
 
-## ⭐ Star History
+<a id="-star-history"></a>
+## <img class="course-symbol" src="resources/ui/course/goal.webp" width="28" height="28" alt=""> Star History
 
 [![GitHub star history for this project](https://api.star-history.com/svg?repos=WenyuChiou/awesome-agentic-ai-zh&type=Date)](https://www.star-history.com/#WenyuChiou/awesome-agentic-ai-zh&Date)
 

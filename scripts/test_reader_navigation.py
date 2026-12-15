@@ -83,3 +83,39 @@ def test_cover_and_home_link_keep_their_locale_for_dark_mode() -> None:
     link = _theme_roadmap_link('<a href="../resources/diagrams/banner.zh-Hans.png">View</a>')
     assert 'data-aaz-light-href="resources/diagrams/banner.png"' in link
     assert 'data-aaz-dark-href="resources/ui/roadmaps/roadmap-dark.png"' in link
+
+
+def test_illustrated_sections_keep_anchors_and_plain_navigation() -> None:
+    from mkdocs_hooks import illustrate_sections
+
+    src = (
+        '<h2 id="-practice">🛠 Practice</h2><summary>📚 阅读</summary>'
+        '<span class="md-ellipsis">\n  🧑 個人助手</span>'
+        '<nav class="md-nav" aria-label="🧑 個人助手"></nav>'
+        '<h2 id="-advanced">🚧 Advanced extensions</h2>'
+        '<span class="md-ellipsis">🚧 Advanced extensions</span>'
+        '<pre><code>🛠 Practice</code></pre><p>⭐⭐⭐⭐⭐</p>'
+        '<h3>⚠️ Warning</h3><h3>🛑 Stop</h3><h3>⭐⭐ Rating</h3>'
+    )
+    page = illustrate_sections(src)
+    assert '<h2 id="-practice"><span class="aaz-glyph aaz-section-glyph aaz-glyph--tools"' in page
+    assert 'aaz-glyph--reading" aria-hidden="true"></span> 阅读' in page
+    assert '<span class="md-ellipsis">\n  個人助手</span>' in page
+    assert 'aria-label="個人助手"' in page
+    assert page[page.index("<pre>"):] == src[src.index("<pre>"):]
+    assert '<h2 id="-advanced"><span class="aaz-glyph aaz-section-glyph aaz-glyph--tools"' in page
+    assert '<span class="md-ellipsis">Advanced extensions</span>' in page
+    assert illustrate_sections(page) == page
+
+def test_illustrated_notes_preserve_code_status_and_ratings() -> None:
+    from mkdocs_hooks import illustrate_sections
+
+    status = '<p>✅ Done</p><li>⭐ Rating</li><code>📚 Learn</code><pre>💡 Tip</pre>'
+    result = illustrate_sections(
+        '<p>🎓 Practice</p><li><strong>🔗 Link</strong></li><p>📍 Reference</p>' + status
+    )
+    assert 'aaz-glyph--teacher"' in result
+    assert 'aaz-glyph--integrate"' in result
+    assert 'aaz-glyph--goal"' in result
+    assert result.endswith(status)
+    assert illustrate_sections(result) == result

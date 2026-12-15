@@ -938,14 +938,14 @@ pages:
           anchor: -必修阅读
       framework-definition:
         zh-TW:
-          heading: "🤔 什麼是 Agent framework？"
-          anchor: -什麼是-agent-framework
+          heading: "什麼是 Agent framework？"
+          anchor: 什麼是-agent-framework
         en:
-          heading: "🤔 What Is an Agent Framework?"
-          anchor: -what-is-an-agent-framework
+          heading: "What Is an Agent Framework?"
+          anchor: what-is-an-agent-framework
         zh-Hans:
-          heading: "🤔 什么是 Agent framework？"
-          anchor: -什么是-agent-framework
+          heading: "什么是 Agent framework？"
+          anchor: 什么是-agent-framework
       two-dimensions:
         zh-TW:
           heading: "兩個維度先分清楚（workflow vs agent / single vs multi）"
@@ -3189,9 +3189,9 @@ pages:
         en: {heading: "🚪 Choose one of four doors for the job", anchor: -choose-one-of-four-doors-for-the-job}
         zh-Hans: {heading: "🚪 按工作选四扇门", anchor: -按工作选四扇门}
       personal-agents:
-        zh-TW: {heading: "🧑 個人 Agent：先交代目標與邊界", anchor: -個人-agent先交代目標與邊界}
-        en: {heading: "🧑 Personal Agents: define the goal and boundaries first", anchor: -personal-agents-define-the-goal-and-boundaries-first}
-        zh-Hans: {heading: "🧑 个人 Agent：先说明目标与边界", anchor: -个人-agent先说明目标与边界}
+        zh-TW: {heading: "個人 Agent：先交代目標與邊界", anchor: 個人-agent先交代目標與邊界}
+        en: {heading: "Personal Agents: define the goal and boundaries first", anchor: personal-agents-define-the-goal-and-boundaries-first}
+        zh-Hans: {heading: "个人 Agent：先说明目标与边界", anchor: 个人-agent先说明目标与边界}
       required-reading:
         zh-TW: {heading: "📖 必修閱讀", anchor: -必修閱讀}
         en: {heading: "📖 Required reading", anchor: -required-reading}

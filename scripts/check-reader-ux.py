@@ -42,7 +42,6 @@ DETAILS_START_RE = re.compile(r"^\s*<details\b", re.IGNORECASE)
 DETAILS_END_RE = re.compile(r"^\s*</details\s*>", re.IGNORECASE)
 OPEN_ATTR_RE = re.compile(r"(?:^|\s)open(?:\s|=|>)", re.IGNORECASE)
 SUMMARY_RE = re.compile(r"<summary\b[^>]*>(.*?)</summary>", re.IGNORECASE)
-HEADING_RE = re.compile(r"^#{1,6}\s+(.+?)\s*$")
 TAG_RE = re.compile(r"<[^>]+>")
 TH_RE = re.compile(r"<th\b[^>]*>", re.IGNORECASE)
 INLINE_CODE_SPAN_RE = re.compile(
@@ -58,6 +57,7 @@ _ANCHOR_SPEC = importlib.util.spec_from_file_location(
 _check_anchors = importlib.util.module_from_spec(_ANCHOR_SPEC)
 _ANCHOR_SPEC.loader.exec_module(_check_anchors)
 slugify = _check_anchors.slugify
+HEADING_RE = _check_anchors.HEADER_RE
 
 
 @dataclass
@@ -209,7 +209,7 @@ def analyze_markdown(text: str) -> tuple[PageMetrics, list[str]]:
 
         heading = HEADING_RE.match(line)
         if heading and not stack:
-            raw_heading = heading.group(1)
+            raw_heading = heading.group(2)
             outside_headings.append((_plain(raw_heading), slugify(raw_heading)))
 
         if not stack or all(stack):
@@ -243,7 +243,7 @@ def _visible_heading_span(text: str, wanted: str) -> tuple[int, int, int] | None
     for line, in_code in zip(lines, code_line_flags(text), strict=True):
         if not in_code:
             heading = HEADING_RE.match(line.rstrip("\r\n"))
-            if heading and _plain(heading.group(1)) == wanted:
+            if heading and _plain(heading.group(2)) == wanted:
                 level = len(line) - len(line.lstrip("#"))
                 return cursor, cursor + len(line), level
         cursor += len(line)

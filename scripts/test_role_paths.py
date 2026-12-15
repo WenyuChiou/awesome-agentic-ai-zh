@@ -303,12 +303,14 @@ PI_NO_BUILT_IN_SANDBOX = {
     "zh-Hans": "没有内置 sandbox，需自行隔离",
 }
 
+PERSONAL_HEADING = '## <img class="course-symbol" src="../resources/ui/course/everyday-users.webp" width="28" height="28" alt="">'
+
 VISIBLE_LANDMARKS = {
     "researcher": ("## 📌", "## 🎯", "## 🧩", "## 🛠", "## 📚", "## 📖", "## ⭐", "## ✅"),
     "developer": ("## 📌", "## 🎯", "## 🧩", "## 🛠", "## 📚", "## 📖", "## ⭐", "## ✅"),
     "teacher": ("## 📌", "## 🎯", "## 🧩", "## 🛡", "## 🛠", "## 📚", "## ⭐", "## ✅"),
     "knowledge-worker": ("## 📌", "## 🎯", "## 🧩", "## 🛠", "## 📚", "## 📖", "## ⭐", "## ✅"),
-    "everyday-user": ("## 📌", "## 🎯", "## 🧩", "## 🛠", "## 🚪", "## 🧑", "## 📖", "## ⭐", "## ✅"),
+    "everyday-user": ("## 📌", "## 🎯", "## 🧩", "## 🛠", "## 🚪", PERSONAL_HEADING, "## 📖", "## ⭐", "## ✅"),
 }
 
 RESOURCE_STATUS = {
@@ -1070,7 +1072,7 @@ def test_app_task_stands_alone_and_hands_the_same_example_to_a1(locale: str) -> 
     cli = ROOT / f"tracks/cli/A1-cli-intro{suffix}.md"
     visible = _without_details(cli.read_text(encoding="utf-8"))
     exercise = text.split("## 🛠", 1)[1].split("## 🚪", 1)[0]
-    personal = text.split("## 🧑", 1)[1].split("## 📖", 1)[0]
+    personal = text.split(PERSONAL_HEADING, 1)[1].split("## 📖", 1)[0]
     assert text.count('id="reminder-practice"') == 1
     assert "](#reminder-practice)" in personal
     assert f"](../tracks/cli/{cli.name})" in exercise
@@ -1157,7 +1159,7 @@ def test_everyday_user_uses_four_job_based_doors_not_an_upgrade_ladder(locale: s
 
 def _personal_agent_section(locale: str) -> str:
     visible = _without_details(PAGES["everyday-user"][locale].read_text(encoding="utf-8"))
-    return visible[visible.index("## 🧑"):visible.index("## 📖")]
+    return visible[visible.index(PERSONAL_HEADING):visible.index("## 📖")]
 
 
 def _personal_agent_details(locale: str) -> str:
@@ -1745,11 +1747,13 @@ def test_role_pages_drop_known_stale_or_unsafe_claims(page: Path) -> None:
         '""',
         "“”",
     )
-    assert not any(token in text for token in forbidden)
+    # A decorative image has an empty alt attribute, not stray quotation marks.
+    prose = text.replace(PERSONAL_HEADING, "##")
+    assert not any(token in prose for token in forbidden)
 
 
 def _assert_new_personal_agent_english_sentences_fit_written_style(text: str) -> None:
-    start = text.index("## 🧑 Personal Agent")
+    start = text.index(PERSONAL_HEADING + " Personal Agent")
     end = text.index('<a id="required-reading">', start)
     intro_start = text.index("The stars are this project's")
     intro_end = text.index("\n\n", intro_start)
