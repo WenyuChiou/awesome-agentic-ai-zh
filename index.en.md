@@ -26,6 +26,7 @@ Learn to **delegate routine work** and **check the results**. You decide when yo
 
 [Draft a reminder (no code)](branches/for-everyday-users.en.md#-first-exercise-turn-a-fictional-message-into-a-checkable-reminder){ .aaz-primary }
 [View the map](#course-map)
+[Plan a lesson](resources/study-plan.en.md)
 
 </div>
 </div>

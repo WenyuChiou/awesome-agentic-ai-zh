@@ -26,6 +26,7 @@ hide:
 
 [試寫提醒（免寫程式）](branches/for-everyday-users.md#-第一個練習把虛構訊息變成可核對的提醒){ .aaz-primary }
 [看課程地圖](#course-map)
+[排學習計畫](resources/study-plan.md)
 
 </div>
 </div>

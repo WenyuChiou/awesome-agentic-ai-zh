@@ -47,8 +47,8 @@ body[data-md-color-scheme="slate"] {
   --aaz-line: #53647c;
 }
 
-/* Warm paper and quiet pigments for the cover. The chapter palette stays independent. */
-.md-typeset > .aaz-landing {
+/* Warm paper and quiet pigments for the cover and the study planner. */
+.md-typeset > :is(.aaz-landing, .study-guide) {
   --aaz-paper: #eee8dc;
   --aaz-card: #fffcf5;
   --aaz-ink: #303a36;
@@ -67,7 +67,7 @@ body[data-md-color-scheme="slate"] {
   --aaz-shared-ink: #5c5065;
 }
 
-[data-md-color-scheme="slate"] .md-typeset > .aaz-landing {
+[data-md-color-scheme="slate"] .md-typeset > :is(.aaz-landing, .study-guide) {
   --aaz-paper: #272d29;
   --aaz-card: #303632;
   --aaz-ink: #ede9de;
@@ -1638,4 +1638,53 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
 
 @media (min-width: 901px) {
   .md-typeset .reader-route-table table:not([class]) th[width="260"] { width: 300px; min-width: 300px; }
+}
+
+/* A local plan above the same three exercises available without scripts. */
+.md-typeset .study-card {
+  background: var(--aaz-paper);
+  border: 1px solid var(--aaz-line);
+  border-radius: .7rem;
+  color: var(--aaz-ink);
+  margin-block: 1rem;
+  padding: clamp(.65rem, 2vw, 1rem);
+}
+
+.study-controls {
+  display: grid;
+  gap: .55rem;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, .7fr);
+}
+
+.study-controls label { display: flex; flex-direction: column; justify-content: end; font-weight: 700; min-width: 0; }
+.study-card :is(select, textarea, button) {
+  background: var(--aaz-card);
+  border: 1px solid var(--aaz-rail);
+  border-radius: .35rem;
+  color: inherit;
+  font: inherit;
+  min-height: 44px;
+  padding: .35rem .5rem;
+  width: 100%;
+}
+.study-controls select { font-size: max(16px, .76rem); font-weight: 400; margin-top: .2rem; }
+.study-card :is(select, button) { cursor: pointer; }
+.study-card :focus-visible { outline: 3px solid var(--aaz-link); outline-offset: 3px; }
+.study-card textarea { height: 10rem; margin-top: .5rem; resize: vertical; }
+.study-card button {
+  background: var(--aaz-button);
+  border-color: transparent;
+  color: var(--aaz-button-ink);
+  font-weight: 700;
+}
+.md-typeset .study-result {
+  background: var(--aaz-card);
+  border-inline-start: .18rem solid var(--aaz-track-a-edge);
+  margin-block: .8rem;
+  padding: .7rem;
+}
+.md-typeset .study-result :is(p, ol) { margin: .35rem 0 0; }
+.md-typeset .study-card [role="status"] { color: var(--aaz-muted); font-size: .72rem; margin: .45rem 0 0; }
+@media (max-width: 56em) {
+  .study-controls { grid-template-columns: minmax(0, 1fr); }
 }
