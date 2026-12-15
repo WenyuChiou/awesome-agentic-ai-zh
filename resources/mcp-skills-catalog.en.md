@@ -701,14 +701,16 @@ Browser tools act on real websites; set extra limits for logins, payments, publi
 
 | Field | Value |
 |:---|:---|
-| License | Apache-2.0 |
+| License | BSD-3-Clause |
 | Rating | ⭐⭐⭐⭐⭐ (**Chrome official**) |
 
 </div>
 
-**What it does**: expose Chrome DevTools to coding agents — performance, network, console traces all available to the LLM.
-**Audience**: developers debugging frontend bugs, doing web performance analysis.
-**Notes**: pairs perfectly with Playwright MCP — one drives, one observes.
+**What it does**: Let a coding assistant inspect page load times, network requests, and console messages.
+**Audience**: Developers trying to find out why a page is slow or a button does nothing.
+**Example**: On a test page, ask the assistant to use Chrome DevTools MCP to click Save. Have it check for a network request and any console errors.
+
+<small>License checked · 2026-12-15 UTC</small>
 
 ### [firecrawl/firecrawl-mcp-server](https://github.com/firecrawl/firecrawl-mcp-server) ⭐⭐⭐⭐⭐
 
