@@ -6,31 +6,45 @@
 
 > [← Back to the main path README](../../README.en.md) · **Track A: CLI Power User** — Stop 1 · [Next: A2](A2-cli-workflow.en.md)
 
-This stop explains what “AI in the terminal” means, then has you run it once in a disposable demo repo (a Git-managed practice project folder). You will first have the tool read files, find the test command, and propose a plan; only after you confirm the plan will it make a small change that you can inspect with `git diff` and undo.
+Only want to write reminders in an app? Stop after the [reminder exercise](../../branches/for-everyday-users.en.md#reminder-practice).
 
-If you want to use existing tools to get work done and do not want to write agent programs yet, this is your entry point.
+If the reminder is saved as a file, how can you make the assistant change only the wrong line? You will inspect its plan first, then let it edit a copy.
 
+<a id="practice-copy"></a>
 ## Do only this for now
 
-Prepare a disposable demo repo with no secrets. If you have not installed a tool yet, choose one in the short table below, follow its official entry point to install and sign in, then copy this request directly:
+Create an empty folder with one plain-text file, `meeting-copy.txt`. Copy these two lines into the file and save it.
 
 ```text
-Read the current demo repo only, explain its purpose, find the test command, and propose a small documentation-change plan. Do not modify or delete files yet, and do not run commands that change data.
+An: poster by Friday.
+Reminder: Fri 15:00
 ```
 
-When it is done, you should see a repo summary, a test command, a plan waiting for confirmation, and a permission prompt when the tool requests access. That is the first verifiable result of this track.
+Start the assistant in this folder. Need to install one? [Choose a tool](#choose-cli). Check which files it can read. Keep write access off for now.
+
+```text
+Read only this file:
+meeting-copy.txt
+What did line 2 add?
+Show the original
+and a suggested edit.
+Stop. Do not edit or
+delete any files.
+```
+
+The notes say only “by Friday.” Check that the assistant spotted the extra time and that the file is unchanged. Then go to [CLI-1](#cli-1).
 
 ## 📌 Learning Goals
 
 - Tell five roles apart. An **LLM** (Large Language Model) generates replies. A **Provider API** (Application Programming Interface) lets a program call a model service. A **Router** forwards requests. A **Coding agent** helps edit code. A **Local runtime** runs the model on your computer.
-- Choose an entry point based on the account, provider, or local environment you already have; do not make an overall ranking.
-- Complete one “read first → inspect the plan → confirm → small change → `git diff` → undo” cycle in a demo repo.
+- Choose a tool based on the account or local environment you already have.
+- Compare the original with the edit (the **diff**), then restore the copy.
 
 <details markdown="1">
 <summary>Expand time, prerequisites, account, and cost</summary>
 
 - **Time:** The first read-only pass and plan review can usually be completed in one short session; you can spread CLI-1 through CLI-4 over several days rather than doing them all at once.
-- **Prerequisites:** You can enter a folder and inspect `git status` and `git diff`; you have a disposable demo repo on hand.
+- **Prerequisites:** Know how to open a folder in a terminal. See [Stage 0](../../stages/00-foundations.en.md) for a refresher. You can edit the copy in CLI-1 without Git. The optional project exercises use Git.
 - **Account:** Prepare a sign-in method supported by the tool you choose, or connect the agent to a local model runtime. If you have no account, start with the selection table and the official Quickstart below.
 - **Cost:** Do not guess. Check the day’s official pricing / usage page before you start; this exercise has no model API charge only when the entire flow stays local.
 </details>
@@ -49,6 +63,7 @@ When it is done, you should see a repo summary, a test command, a plan waiting f
 
 </div>
 
+<a id="choose-cli"></a>
 ## Choose an entry point from what you already have
 
 <table align="center">
@@ -77,20 +92,38 @@ The per-request cost and total cost for this track’s cloud requests vary with 
 ## 🛠 Hands-on Exercises
 
 <a id="cli-1"></a>
-### Hands-on CLI-1: Read the demo repo first, then make one reversible small change
+<a id="hands-on-cli-1-read-the-demo-repo-first-then-make-one-reversible-small-change"></a>
+### Hands-on CLI-1: Edit one line and restore the copy
 
-**Outcome:** You can see the repo description, test command, and a plan waiting for confirmation; after confirming, you leave one small change that can be checked with `git diff`.
+**Outcome:** Edit just the second line and restore the copy. An ordinary folder is enough. If you want to try Git in a practice project (**demo repo**), see the optional steps below.
+
+Check the plan, then paste this request. When prompted, approve only this edit to line 2 of `meeting-copy.txt`. If the tool requires write access to the whole folder, keep it read-only and make the edit yourself.
+
+```text
+Edit only line 2 of
+meeting-copy.txt.
+Replace “Fri 15:00”
+with this text:
+by Friday, time unset
+Show the edit. Stop.
+Do not send anything.
+```
+
+1. **Check the edit.** Open the copy. Line 1 should be unchanged. Line 2 should say “time unset” because the exact time is still unknown. If you still see `15:00`, the edit is incomplete.
+2. **Restore the copy.** Paste the [original two lines](#practice-copy) back in and save. Reopen the file and compare both lines with the original.
 
 <details markdown="1">
-<summary>Expand CLI-1 preparation, operation, and undo steps</summary>
+<summary>Optional exercise — compare and undo an edit to a project README with Git</summary>
 
-1. Create or copy a disposable demo repo. Include only a README, a small amount of source code, and tests; do not include API keys, personal data, contracts, or production settings. Before you start, run `git status --short` and confirm that no one else has unfinished changes.
-2. Use the “read only” request above first. Compare the files, test command, and plan the tool lists; ask about anything unclear instead of approving it immediately.
-3. After you confirm the plan, allow only one small documentation change, such as adding “How to run the tests” to `README.md`. Ask the tool to show the diff first, then approve it.
-4. Run `git diff -- README.md` in the terminal and confirm that it contains only the expected content. Run `git restore -- README.md` only if Step 1 confirmed that the file was clean originally; then run `git status --short` again to confirm that the small change is undone.
+1. Use a disposable practice project with no keys, personal data, contracts or production settings. Check that Git tracks `README.md` and `git status --short` prints nothing.
+2. Give the assistant read-only access. Ask what the project does, how to run its tests and what single line it would add to `README.md`. Stop if it cannot find the test command.
+3. Check the command, then approve just that one line. Do not stage or commit it. Keep other assistants from editing the project.
+4. Run `git diff -- README.md`. Stop if you see any other edits. Only if the practice line is the sole unstaged change, run `git restore -- README.md` to undo it.
+5. Check that `git status --short` prints nothing again.
 
-If the tool does not have git, keep an original-file backup and compare line by line; do not give the same demo repo to two agents that can write files at the same time.
 </details>
+
+**Optional.** CLI-2 and CLI-3 use a practice Git repository. If you just wanted to edit a file, you can stop here.
 
 <a id="cli-2"></a>
 ### Hands-on CLI-2: Make sure the project rules are read correctly
@@ -172,10 +205,10 @@ Editorial ratings are learning-map guidance, not GitHub stars or an overall rank
 ## ✅ Self-check before A2
 
 - [ ] I can explain the five identities in my own words and know that OpenRouter is not an LLM and Ollama is not a coding agent.
-- [ ] In a demo repo, I completed a read-only explanation and plan without giving the tool any secrets.
+- [ ] I kept the practice file read-only until I checked the plan, then approved a one-line edit.
 - [ ] I checked the diff for one small change and can undo it.
 - [ ] I know the selected CLI’s sign-in method, provider, and approval / sandbox settings.
 
-After that, continue to [A2 — Build a reusable CLI workflow](A2-cli-workflow.en.md). To compare the tools’ official status again, return to [`resources/cli-agents-guide.en.md`](../../resources/cli-agents-guide.en.md).
+Want the assistant to remember “Never guess a missing time”? Continue to [A2 — Build a reusable CLI workflow](A2-cli-workflow.en.md). To compare the tools’ official status again, return to [`resources/cli-agents-guide.en.md`](../../resources/cli-agents-guide.en.md).
 
 > Safety baseline: do not run your first experiment in a directory containing secrets or production permissions; do not use a mode that skips all confirmations; do not paste API keys, browser tokens, or auth files into prompts, issues, logs, or git.

@@ -2151,14 +2151,14 @@ pages:
           anchor: -精选-projects
       cli-1:
         zh-TW:
-          heading: "動手練習 CLI-1：在 demo repo 內先讀取，再做一個可復原的小改動"
-          anchor: 動手練習-cli-1在-demo-repo-內先讀取再做一個可復原的小改動
+          heading: "動手練習 CLI-1：改一行，再還原副本"
+          anchor: 動手練習-cli-1改一行再還原副本
         en:
-          heading: "Hands-on CLI-1: Read the demo repo first, then make one reversible small change"
-          anchor: hands-on-cli-1-read-the-demo-repo-first-then-make-one-reversible-small-change
+          heading: "Hands-on CLI-1: Edit one line and restore the copy"
+          anchor: hands-on-cli-1-edit-one-line-and-restore-the-copy
         zh-Hans:
-          heading: "动手练习 CLI-1：在 demo repo 里先读取，再做一个可撤销的小改动"
-          anchor: 动手练习-cli-1在-demo-repo-里先读取再做一个可撤销的小改动
+          heading: "动手练习 CLI-1：改一行，再还原副本"
+          anchor: 动手练习-cli-1改一行再还原副本
       cli-2:
         zh-TW:
           heading: "動手練習 CLI-2：讓專案規則被正確讀到"
