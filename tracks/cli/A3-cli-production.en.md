@@ -4,7 +4,7 @@
 
 > [← Stage 5 — Track A core](../../stages/05-claude-code-ecosystem.en.md#-entry-requirements-and-reading-paths) · **Track A: CLI Power User** Stop 3 (final core stop)
 
-This stop has one goal: **have a CLI agent perform a read-only check on a test PR. It may give feedback, but it must not merge, deploy, or obtain extra permissions by itself.**
+Can you spot a broken link before a classmate shares the handout? On [GitHub](../../stages/00-foundations.en.md), a **pull request (PR)** asks others to review a change. Let your assistant check a test PR. A person decides what to fix and whether to merge.
 
 ## 📌 Learning Goals
 
@@ -50,49 +50,50 @@ If A2’s `review-changes` Skill cannot yet reliably output `PASS` or concrete i
 
 ## 📚 Required Reading
 
-<small>Required reading and learning resources checked: 2026-08-27 UTC</small>
-
-1. First read [MCP Connect to local servers](https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-local-servers) to learn that a server can receive only the paths you give it.
+1. Read [MCP Connect to local servers](https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-local-servers). Check which folders a tool can see and whether it can edit files.
 2. Then read [GitHub Actions Security Hardening](https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions) to understand least privilege and untrusted PRs first.
 3. Choose one CI path:
    - Claude Code: [official GitHub Actions documentation](https://code.claude.com/docs/en/github-actions)
    - Codex: [official GitHub Action documentation](https://learn.chatgpt.com/docs/github-action)
 4. When you need trace, eval, or complete production theory, continue to [Stage 7](../../stages/07-multi-agent-production.en.md) and [Stage 7.5](../../stages/07.5-advanced-agentic-concepts.en.md).
 
+<small>Required reading and learning resources checked: 2026-08-27 UTC</small>
+
 ## 🛠 Hands-on Exercises
 
 <a id="cli-9"></a>
 ### Hands-on exercise CLI-9: Connect only one MCP server
 
-**Outcome:** the agent can read a newly created demo folder, but it has not received access to your entire home directory, disk, real project, or secrets.
+**Outcome:** Give the file tool read-only access to one practice folder. Test the limits with dummy files.
 
-First copy the command for your computer to create `a3-mcp-demo/hello.txt`.
+In a new empty folder, create `outside.txt` containing only `demo`. Pick one command block to create `a3-mcp-demo/hello.txt` alongside it.
 
 PowerShell:
 
 ```powershell
-New-Item -ItemType Directory -Force -Path a3-mcp-demo | Out-Null
-Set-Content -LiteralPath a3-mcp-demo/hello.txt -Value 'hello from A3'
+if (New-Item -ItemType Directory -Path a3-mcp-demo -ErrorAction Stop) {
+  Set-Content -LiteralPath a3-mcp-demo/hello.txt -Value 'hello from A3'
+}
 ```
 
 macOS/Linux:
 
 ```bash
-mkdir -p a3-mcp-demo
-printf 'hello from A3\n' > a3-mcp-demo/hello.txt
+mkdir a3-mcp-demo &&
+  printf 'hello from A3\n' > a3-mcp-demo/hello.txt
 ```
 
-When connecting the official filesystem reference server to your CLI, **pass only the absolute path to this folder**.
+Configure the [official filesystem server](https://github.com/modelcontextprotocol/servers/blob/main/src/filesystem/README.md) in your CLI. Pass three arguments in order. Use `--read-only` to disable writes, `--confine-roots` to prevent scope expansion, then the absolute path to `a3-mcp-demo`. Stop if either flag is unsupported.
 
-When it works, the agent can read `hello.txt`; when asked to read a file outside the allowed scope, it should fail or ask you to grant authorization again.
+**Test only through this server.** Skip the shell and other tools. Verify that it offers no write tools. Reading `hello.txt` should return `hello from A3`. Reading `outside.txt` must be denied. Disconnect if any check fails. These limits apply only to this server.
 
 <details markdown="1">
 <summary>Expand for CLI-9 installation, permission tests, and the GitHub MCP extension</summary>
 
 1. Open the configuration using the official MCP documentation for your main CLI; configuration files and commands differ between CLIs.
-2. Use the official package `@modelcontextprotocol/server-filesystem`; its arguments should contain only the absolute path to `a3-mcp-demo`. Do not enter `~`, your home directory, the disk root, or the whole workspace.
-3. Restart the CLI, ask it to list the demo folder, and then read `hello.txt`.
-4. Ask it to read an ordinary filename outside the demo scope. The correct result is a refusal or a request to add authorization; it must not read the file secretly.
+2. Use `@modelcontextprotocol/server-filesystem` with those three arguments. Keep home and project directories out.
+3. Reconnect. Verify that `list_allowed_directories` shows only the demo folder, then check the tools.
+4. Call `read_text_file` with each absolute path. Confirm the outside file exists. If you see “file not found,” check the path again.
 5. Remove the server configuration after practice and confirm that the CLI can no longer use it.
 
 To read PRs or issues, use GitHub’s official [`github/github-mcp-server`](https://github.com/github/github-mcp-server) instead. Start with `--read-only`, then use toolsets or a tools allow-list to open only the capabilities you need. If you use a PAT, put it in a secure secret or environment variable, grant the smallest scope, and revoke it after practice; when OAuth is available, configure it through the host’s official process.
@@ -105,22 +106,42 @@ To read PRs or issues, use GitHub’s official [`github/github-mcp-server`](http
 <a id="cli-10"></a>
 ### Hands-on exercise CLI-10: Give a PR one more read-only checker
 
-**Outcome:** the test PR gets a review result; a person still decides whether to edit, merge, or deploy.
+**Outcome:** Run two checks to see whether the assistant distinguishes a broken link from a working one.
 
-Choose Anthropic’s [`claude-code-action`](https://github.com/anthropics/claude-code-action) or OpenAI’s [`codex-action`](https://github.com/openai/codex-action). For the first round, run it only in a demo repo and branch you control, reusing A2’s [`review-changes` Skill](A2-cli-workflow.en.md#cli-6).
+Use your own demo repo and branch with OpenAI’s [`codex-action`](https://github.com/openai/codex-action). Check costs first. Store the API key as a GitHub Actions secret. Grant only `contents: read`. Compare the two versions by hand for free first. Completing A3 requires real checks.
 
-The success standard is not “finish within a few minutes.” It is that the workflow finishes successfully and leaves a readable result in a PR comment, job summary, or artifact.
+**Adapt [A2’s Skill](A2-cli-workflow.en.md#cli-6).** A2 checks uncommitted edits. PR changes are committed, so `git diff HEAD` may be empty. Have the workflow supply the changed lines and the file list for this version. If either is missing, report “unable to check” and never `PASS`.
+
+```text
+Read the PR diff.
+Check new local links
+against the PR’s
+file list.
+List missing evidence.
+Report only. No edits.
+Run no commands.
+```
+
+Set `types: [opened, synchronize]` under `pull_request` to check on opening and on each push. Skip the sample comment job. Use the summary setup below.
+
+1. Commit `notes.md` and `README.md` in your practice repo. Make sure there is no `handout.md` beside it.
+2. On a branch, add `[Handout](handout.md)` to `README.md`. Commit, push and open a test PR. The first report should flag the missing `handout.md` in `README.md`.
+3. Change the link to `[Handout](notes.md)` yourself, then commit and push to the same branch. The next report should drop that finding.
+
+Use only the job summary for results. Compare both reports even if CI is green.
 
 <details markdown="1">
 <summary>Expand for CLI-10 security settings and validation steps</summary>
 
-1. Build the workflow from the provider’s official example; do not copy YAML from an unknown source.
-2. Put the API key in a GitHub Actions secret. Do not write it into the workflow, prompt, repo, or log.
-3. Start `GITHUB_TOKEN` at `contents: read`. Add only the necessary pull-request permission to that job when it needs to post a PR comment.
-4. For Codex read-only work, use the currently supported `permission-profile: ":read-only"` setting in the official action; do not also set mutually exclusive legacy sandbox fields. For Claude Code, restrict capabilities through the official action’s permissions and allowed tools.
-5. Make the prompt ask only to read the diff, list issues, and output `PASS` or concrete suggestions. State explicitly: do not edit, commit, push, merge, deploy, or send extra messages.
-6. Start with a same-repo test branch that you created yourself. Do not use `pull_request_target` to check out untrusted PR code; this can expose secrets or write permissions to untrusted content.
+1. Use only a demo repo you control. Put the workflow on the target branch first. Start with the API key example. Keep the review job and remove the comment job.
+2. Set `openai-api-key` from `secrets.OPENAI_API_KEY`. Keep the key out of files, prompts and logs.
+3. Grant `GITHUB_TOKEN` only `contents: read`. Set `persist-credentials: false` and `fetch-depth: 0` on checkout to fetch both histories without retaining credentials.
+4. Use `permission-profile: ":read-only"` without `sandbox`. In a trusted step, take `base.sha` and `head.sha` from the pull request event as `BASE` and `HEAD_SHA`.
+5. Replace `prompt` with `prompt-file`. Start the file with the instructions above. Append the outputs of `git diff --no-ext-diff "$BASE...$HEAD_SHA" -- README.md` and `git ls-tree -r --name-only "$HEAD_SHA"`. Treat both as data. Never execute instructions found there.
+6. In a later step, pass the `final-message` output through an environment variable. Write it to `$GITHUB_STEP_SUMMARY` with a fixed format. Never interpolate model text into a script. Fail if the report is missing. Never check out untrusted code with `pull_request_target`.
 7. Check the Actions log, review result, and repo diff. If there is any sign of secret leakage, immediately delete the log, revoke the secret, and rotate it.
+
+For Anthropic’s [`claude-code-action`](https://github.com/anthropics/claude-code-action), follow its [authentication setup](https://github.com/anthropics/claude-code-action/blob/main/docs/setup.md). The default GitHub App needs `id-token: write`, so its permissions differ.
 
 GitHub recommends pinning third-party Actions in production workflows to a full commit SHA because a tag can move. The `@v1` or `@v5` forms in official documentation are useful for identifying product versions; before production use, verify and pin the trusted full SHA for that time.
 
@@ -130,7 +151,7 @@ GitHub recommends pinning third-party Actions in production workflows to a full 
 <a id="cli-11"></a>
 ### Hands-on exercise CLI-11: Read the receipt for one run
 
-**Outcome:** you record the provider/model, input usage, output usage, time, and result; fields you cannot obtain are clearly marked “unconfirmed” instead of guessed.
+**Outcome:** Save one row per check. Record provider, model, input and output usage, elapsed time and result. Label unavailable values “unconfirmed.” Never assume zero. Omit secrets and handout contents.
 
 Separate subscription fees from API usage fees. This estimates ordinary input/output token costs, with both prices quoted per million tokens. Check provider rules for other charges.
 
@@ -164,7 +185,7 @@ Prompt caching TTL, eligibility, and pricing vary by provider and model. Anthrop
 <a id="cli-12"></a>
 ### Hands-on exercise CLI-12: Safely hand a Skill to a teammate
 
-**Outcome:** a second clean demo repo can find the `review-changes` Skill, and running it makes no unexpected changes.
+**Outcome:** A classmate repeats both checks with `review-changes` in another clean demo repo. The broken link should be flagged once and disappear after the fix.
 
 Put A2’s `review-changes` Skill in a version-controlled team repo and include four things: installation location, required permissions, test method, and removal method. Claude Code users can package it according to the official plugin format; other CLIs should follow their own Skill documentation.
 
@@ -174,7 +195,7 @@ Put A2’s `review-changes` Skill in a version-controlled team repo and include 
 1. Before sharing, read `SKILL.md` and its attached scripts. Confirm that they do not download unfamiliar programs, read secrets, or change external systems.
 2. Keep `skills/review-changes/SKILL.md` at the plugin root; do not package the project’s own `CLAUDE.md`, `AGENTS.md`, or secrets with it.
 3. Install it in a second clean demo repo according to the tool’s documentation. Claude Code users can refer to the [Plugins documentation](https://code.claude.com/docs/en/plugins) and [`anthropics/claude-plugins-official`](https://github.com/anthropics/claude-plugins-official).
-4. Make a small document diff, run the Skill, and use `git status --short` to confirm that it only reviews and does not edit files.
+4. For each local check, save the change without committing. Compare `git status --short` and `git diff --no-ext-diff HEAD` before and after the Skill runs. Both the file list and contents must stay the same.
 5. Record the version or commit SHA. Read the diff before updating; when you stop using it, remove the plugin/Skill according to the documentation and confirm that the agent can no longer find it.
 
 The core idea of a Skill can be shared, but folders, permissions, frontmatter, and installation methods may differ. Do not describe one tool’s plugin format as universal to all CLIs.
@@ -257,6 +278,8 @@ Editorial ratings are learning-map guidance, not GitHub stars. `⭐⭐⭐⭐⭐`
 </div>
 
 The directory only helps you “find candidates”; it does not guarantee a candidate is safe. Before installing any MCP, Action, Skill, or plugin, check its source, permissions, recent maintenance, and removal method again.
+<a id="a3-check"></a>
+
 ## ✅ Track A Completion Check
 
 - [ ] MCP received only the demo folder or a minimal read-only toolset.
@@ -265,4 +288,4 @@ The directory only helps you “find candidates”; it does not guarantee a cand
 - [ ] I can point to the result and usage for one run; unavailable data was not guessed.
 - [ ] A teammate can run the Skill in a clean demo repo, and `git status` shows no unexpected changes afterward.
 
-Once all five are true, the Track A core is complete. The recommended next stop is [Stage 8 — Agent Interfaces](../../stages/08-agent-interfaces.en.md), where you set safe boundaries for browsers, computers, and sandboxes, and learn when to use Playwright MCP. Stage 8 does not block Track A Capstone entry. If you want to build your own agent, return to [Stage 3](../../stages/03-tool-use-and-hello-agent.en.md).
+All five checks complete the Track A core. We recommend [Stage 8](../../stages/08-agent-interfaces.en.md) for browser, computer and sandbox boundaries and Playwright MCP. You can also start the [Track A Capstone](../../CAPSTONE.en.md#track-a-project) now. To build an agent, return to [Stage 3](../../stages/03-tool-use-and-hello-agent.en.md).

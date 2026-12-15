@@ -15,11 +15,15 @@ After finishing a track, **build something yourself** — this file is not a tut
 
 ---
 
+<a id="track-a-project"></a>
+
 ## Track A Capstone — CLI Power User
 
 **Prerequisites:** Stage 0–2 + A1 + A2 + Stage 5's Track A core 5.1–5.4 + A3 have each passed their self-check. Stage 5 sections 5.5–5.8 do not block entry. Stage 8 is recommended, but it does not block Capstone entry either; the Track A Capstone focuses on the CLI workflow.
 
 **Brief**: Assemble a CLI-agent workflow **you will reuse**, automating something you currently do by hand.
+
+**Keep the handout example?** Turn [both A3 checks](tracks/cli/A3-cli-production.en.md#cli-10) into a pre-sharing review. Give your assistant a `README.md` with links. Ask for the file, link, evidence and next step. Save both reports so a classmate can repeat the checks. You decide when to share the handout.
 
 **Requirements** (all mandatory):
 

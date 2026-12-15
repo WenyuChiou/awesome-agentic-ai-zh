@@ -80,7 +80,7 @@ It is a toolkit that lets your Python or TypeScript program control an agent. Th
 
 ## 🚪 Entry requirements and reading paths
 
-- **Track A (CLI user):** After [A2](../tracks/cli/A2-cli-workflow.en.md), read 5.1–5.4 to learn project instructions, Skills, MCP, and Plugins, then continue to [A3](../tracks/cli/A3-cli-production.en.md).
+- **Track A (CLI user):** You checked a handout link in [A2](../tracks/cli/A2-cli-workflow.en.md#cli-6). Can a classmate repeat the check? Read items 1 and 3 below, do [exercises 1–3](#track-a-practice), then read [5.1–5.4](#track-a-start). Pass the [self-check](#track-a-check) and go to [A3](../tracks/cli/A3-cli-production.en.md).
 - **Track B (agent developer):** Complete [Stage 3](03-tool-use-and-hello-agent.en.md) and [Stage 4](04-agent-frameworks.en.md), then read 5.5–5.8.
 
 <details markdown="1">
@@ -108,9 +108,11 @@ Read only two starting points before you begin: [Claude Code quickstart](https:/
 8. [Subagents](https://code.claude.com/docs/en/sub-agents), [parallel agents](https://code.claude.com/docs/en/agents), and [Dynamic workflows](https://code.claude.com/docs/en/workflows) — isolation, collaboration, and large-scale scripted orchestration.
 9. [Agent SDK overview](https://code.claude.com/docs/en/agent-sdk/overview) — read only when you need to embed it in a program.
 
+<a id="track-a-practice"></a>
+
 ## 🛠 Hands-on exercises
 
-The main project is a “safe Claude Code practice repository.” Each exercise adds only one component; complete the preceding exercise before moving to the next.
+Use a Claude Code practice repo with no private data. Write a rule, make a Skill to find missing instructions, then log tool use.
 
 ### Exercise 1: Write a minimal project rulebook
 
@@ -243,6 +245,8 @@ Then enter `/hooks` in Claude Code and confirm that `PreToolUse` shows one Hook.
 
 </details>
 
+**Track A** continues at [5.1–5.4](#track-a-start). Exercises 4 and 5 are optional.
+
 ### Exercise 4: Connect a restricted MCP server
 
 Check which folders and tools this MCP server can use. These limits apply to this server; Claude’s other tools keep their own permissions.
@@ -255,7 +259,7 @@ I want to connect a filesystem MCP server. First explain which directory it will
 <summary>Expand Exercise 4 and the MCP 2026 note</summary>
 
 1. Create a directory containing only fake data.
-2. Follow the [Claude Code MCP documentation](https://code.claude.com/docs/en/mcp) to add a filesystem server scoped only to that directory.
+2. Follow the [Claude Code MCP documentation](https://code.claude.com/docs/en/mcp). Limit folders and writes separately with [A3’s file test](../tracks/cli/A3-cli-production.en.md#cli-9).
 3. List the tools first, then read one fake file, and finally remove the server.
 4. Success condition: reading the specified directory succeeds; requesting a path outside it fails.
 
@@ -299,12 +303,14 @@ This diagram organizes relationships, not an installation order. Read the bold d
 
 ![Claude Code 5.1–5.7 relationship map: CLAUDE.md and Skills supply context, the Agent loop uses external tools through MCP, Hooks check matching events, Subagents and Worktrees isolate context and files respectively, and Plugins only package extensions](../resources/diagrams/claude-code-system-flow.en.png)
 
+<a id="track-a-start"></a>
+
 ## 5.1 — Claude Code fundamentals
 
 <a id="51--claude-code-basics"></a>
 <a id="-claudemd-design-prompts-using-the-5-principles"></a>
 
-The outcome of this section: you can start safely and know that “configuration” and “instructions” are not the same thing.
+Write “Report issues only. Leave the handout alone” in `CLAUDE.md`. To block edits, turn off write access in the tool settings.
 
 <details markdown="1">
 <summary>Expand 5.1: installation, CLAUDE.md, the Skills compatibility layer, and configuration locations</summary>
@@ -332,7 +338,7 @@ Refer to the current [Commands reference](https://code.claude.com/docs/en/comman
 
 <a id="52--mcp-model-context-protocol--foundation"></a>
 
-The outcome of this section: you can describe MCP as a “shared socket” and distinguish Tool Use from MCP.
+**Tool Use** lets the assistant act. A built-in tool can check local links. Consider MCP as a shared adapter when files live in another service.
 
 **Five questions before connecting MCP**
 
@@ -363,7 +369,7 @@ The official [`modelcontextprotocol/servers`](https://github.com/modelcontextpro
 <a id="53--skills-claude-codes-behavior-layer--the-most-critical-layer-of-the-claude-code-ecosystem"></a>
 <a id="-skillmd-design-prompts-including-skill-creator-as-the-alternative"></a>
 
-The outcome of this section: you can write a short, triggerable, verifiable `SKILL.md`.
+Read the [tool-calling tutor’s README](../examples/stage-5/tool-calling-tutor/README.en.md) without installing it. Find when to use it in `SKILL.md`. It can help if a model guesses the temperature in Taipei without checking. Skip it for a typo. Write one example of each for your handout Skill.
 
 **Before adding someone else's Skill**, open its `SKILL.md` and any bundled scripts. Check what it asks AI to do, what permissions it needs, and whether any step sends data out. Try it with sample data in a test environment without private files or production accounts.
 
@@ -395,7 +401,7 @@ Current Skills follow the open Agent Skills standard; Claude Code additionally p
 
 <a id="54--plugins--marketplaces"></a>
 
-The outcome of this section: you can explain that “a Plugin is one box of parts, and a Marketplace is a directory containing many boxes.”
+Share a single Skill with instructions. To share several Skills and tools, bundle them in a **Plugin**. A **Marketplace** lists the bundles.
 
 <details markdown="1">
 <summary>Expand 5.4: plugin structure, installation, sharing, and supply-chain safety</summary>
@@ -414,6 +420,8 @@ Follow the actual schema in the [Plugins reference](https://code.claude.com/docs
 Adding a Marketplace only makes Plugins visible in a directory; it does not install all of them. Before installing, inspect the repository, publisher, permissions, Hooks, MCP servers, license, and update path. Refer to the official configuration documentation for precedence and consent rules among managed, project, and local settings.
 
 </details>
+
+**Track A** readers can [check their progress](#track-a-check) here. Read 5.5–5.8 as needed.
 
 ## 5.5 — Subagents: isolate the bulky work
 
@@ -693,14 +701,21 @@ On your first pass, choose only one entry that matches the exercise at hand. Fiv
 
 <a id="-self-check-before-stage-6"></a>
 
+<a id="track-a-check"></a>
+
 ## ✅ Self-check before your next stop
 
-Can you:
+**Track A requires these two checks.**
 
-- [ ] Distinguish `CLAUDE.md`, Skills, MCP, Hooks, Plugins, and Subagents in one sentence each?
+- [ ] Can you explain how `CLAUDE.md`, a Skill and a Hook help check a handout? When would you add MCP or a Plugin?
 - [ ] Complete at least the first three exercises without directly giving an agent an unfamiliar script or a high-privilege token?
+If both pass, go to [A3](../tracks/cli/A3-cli-production.en.md).
+
+**After 5.5–5.8**
+
+- [ ] Which tasks would you give a Subagent?
 - [ ] Explain that a Subagent and a Worktree solve two different problems?
 - [ ] Identify the categories of Claude Code, OpenRouter, OpenCode/Pi, and Ollama?
 - [ ] Decide whether your need is “use the CLI” or “actually need the Agent SDK”?
 
-If yes, follow your route: **Track A** continues to [A3 — Safe team workflows](../tracks/cli/A3-cli-production.en.md); **Track B** continues to [Stage 6 — Memory & RAG](06-memory-rag.en.md). If not, return to “Choose the right component with one table” and redo only the row you cannot distinguish.
+**Track B** continues to [Stage 6 — Memory & RAG](06-memory-rag.en.md). If you get stuck, revisit the row you need in the component table.

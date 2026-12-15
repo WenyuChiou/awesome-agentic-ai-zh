@@ -15,11 +15,15 @@
 
 ---
 
+<a id="track-a-project"></a>
+
 ## Track A Capstone — CLI Power User
 
 **进入条件**：Stage 0–2 + A1 + A2 + Stage 5 的 Track A 核心 5.1–5.4 + A3 都通过自我检查。Stage 5 的 5.5–5.8 不影响入场。Stage 8 建议完成，但也不影响 Capstone 入场；Track A Capstone 聚焦 CLI 工作流。
 
 **题目**:组一条**你会重复用**的 CLI-agent 工作流,把一件你现在手动做的事自动化。
+
+**想沿用讲义的例子？** 把 [A3 的两次检查](tracks/cli/A3-cli-production.zh-Hans.md#cli-10) 做成“分享前检查”。交给助手一份有链接的 `README.md`。请它列出文件名、链接、查到的证据和下一步。保留修正前后的报告，让同学照说明重做。讲义由你决定何时发出。
 
 **必要条件**(缺一不可):
 
