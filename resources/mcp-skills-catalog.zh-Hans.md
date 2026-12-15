@@ -700,14 +700,14 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 
 | 栏位 | 内容 |
 |:---|:---|
-| License | Apache-2.0 |
+| License | BSD-3-Clause |
 | 推荐度 | ⭐⭐⭐⭐⭐（**Chrome 官方**） |
 
 </div>
 
-**教什么**：把 Chrome DevTools 接给 coding agent——performance、network、console 直接给 LLM 看。
-**适合谁**：调试前端 bug、做 web performance 分析的开发者。
-**备注**：搭配 Playwright MCP 用最强——一个跑、一个观察。
+**教什么**：让编程助手查看网页的加载速度、网络请求和控制台消息。
+**适合谁**：想找出网页为什么加载慢，或按下按钮却没有反应的开发者。
+**例子**：在测试页面请助手用 Chrome DevTools MCP 点击“保存”，再查看有没有发出请求，或在控制台看到错误消息。
 
 ### [firecrawl/firecrawl-mcp-server](https://github.com/firecrawl/firecrawl-mcp-server) ⭐⭐⭐⭐⭐
 
