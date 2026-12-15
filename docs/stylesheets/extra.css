@@ -707,6 +707,33 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
 
 .md-typeset .aaz-map-stops .aaz-map-reading { border-style: dashed; }
 
+/* Trace the common steps once, then both alternatives in parallel.
+   Only the illustrations move. Text and touch targets stay in place. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes aaz-map-step {
+    45% { transform: translateY(-2px) scale(1.09); }
+  }
+
+  .aaz-map-stops li { --step: 0; }
+  .aaz-map-stops li:nth-child(2) { --step: 1; }
+  .aaz-map-stops li:nth-child(3) { --step: 2; }
+  .aaz-map-stops li:nth-child(4) { --step: 3; }
+  .aaz-map-stops li:nth-child(5) { --step: 4; }
+  .aaz-map-stops li:nth-child(6) { --step: 5; }
+  .aaz-map-stops li:nth-child(7) { --step: 6; }
+
+  .aaz-map-lane { --route-start: 1.2s; }
+  .aaz-map-stops .aaz-glyph {
+    animation: aaz-map-step .48s ease-in-out;
+    animation-delay: calc(var(--route-start, .3s) + var(--step) * .3s);
+    transition: transform .18s ease-out;
+  }
+
+  .aaz-map-stops a:is(:hover, :focus-visible) .aaz-glyph {
+    transform: translateY(-2px) scale(1.09);
+  }
+}
+
 .aaz-map-number {
   color: var(--aaz-link);
   flex: none;
@@ -1467,6 +1494,26 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
     padding: .6em .65em;
   }
 }
+/* Stage 3 and 4 have long project names, group labels and five-star ratings. */
+.md-typeset [data-stage-projects] td:first-of-type a {
+  font-weight: 600;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+@media (min-width: 901px) {
+  .md-typeset .reader-resource-catalog[data-stage-projects] thead th:first-child { width: 18%; }
+  .md-typeset .reader-resource-catalog[data-stage-projects] thead th:nth-child(2) { width: 21%; }
+  .md-typeset .reader-resource-catalog[data-stage-projects] thead th:nth-child(3) { width: 18%; }
+  .md-typeset .reader-resource-catalog[data-stage-projects] thead th:nth-child(4) { width: 21%; }
+  .md-typeset .reader-resource-catalog[data-stage-projects] thead th:nth-child(5) { width: 22%; }
+  .md-typeset .reader-resource-catalog[data-stage-projects] table:not([class]) { font-size: .74rem; }
+  .md-typeset .reader-resource-catalog[data-stage-projects] table:not([class]) :is(td, th) {
+    overflow-wrap: break-word;
+    padding-inline: .45em;
+  }
+  .md-typeset [data-stage-projects] [data-field="rating"] { font-size: .85em; }
+}
+
 /* Phone catalogs: category heading, then full-width resources. */
 @media (max-width: 900px) {
   .md-typeset .reader-resource-catalog table:not([class]),

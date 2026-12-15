@@ -47,9 +47,9 @@ STAGE4_READING_URLS = (
     "https://docs.crewai.com/",
 )
 STAGE4_PROJECT_COUNT_TEXT = {
-    "zh-TW": ("19 個專案", "19 筆表格"),
+    "zh-TW": ("19 個專案", "19 列比較表"),
     "en": ("19 projects", "19-row table"),
-    "zh-Hans": ("19 个项目", "19 笔表格"),
+    "zh-Hans": ("19 个项目", "19 行对比表"),
 }
 BRIDGE_LABELS = (
     "Agent Loop",
@@ -118,7 +118,7 @@ def test_stage3_required_reading_and_all_rated_resources_are_visible(
     projects = visible[visible.index("## 🎯") :]
     table = re.search(r"<table align=\"center\">.*?</table>", projects, flags=re.DOTALL)
     assert table
-    assert len(re.findall(r"<td align=\"center\" valign=\"middle\">⭐{2,5}</td>", table.group())) == 21
+    assert len(re.findall(r'<td align="center" valign="middle"><span data-field="rating">⭐{2,5}</span></td>', table.group())) == 21
     assert 'scope="rowgroup"' in table.group()
 
 
@@ -135,7 +135,7 @@ def test_stage4_required_reading_and_all_rated_resources_are_visible(
     assert table
     table_html = table.group()
     assert len(
-        re.findall(r"<td(?: align=\"center\" valign=\"middle\")?>⭐{2,5}[^<]*</td>", table_html)
+        re.findall(r'<td align="center" valign="middle"><span data-field="rating">⭐{2,5}</span></td>', table_html)
     ) == 19
     assert "https://github.com/maximhq/bifrost" in table_html
     assert "https://github.com/BerriAI/litellm" in table_html
@@ -201,3 +201,54 @@ def test_first_comparison_runs_both_offline_checks_before_the_local_examples(pag
     commands = [f"{python} test.py", f"{python} test_crewai.py", "ollama pull", f"{python} starter.py", f"{python} starter_crewai.py"]
     positions = [local.index(command) for command in commands]
     assert positions == sorted(positions)
+
+
+@pytest.mark.parametrize("locale", STAGE3)
+def test_tool_examples_lead_to_the_first_workflow(locale: str) -> None:
+    tools = _without_closed_details(STAGE3[locale].read_text(encoding="utf-8"))
+    workflow = STAGE4[locale].read_text(encoding="utf-8")
+    visible = _without_closed_details(workflow)
+    assert "26°C" in tools.split("## 📌", 1)[0]
+    assert "python examples/stage-3/01-function-calling/test.py" in tools
+    # Bind tool names to the exercise where the reader can actually find them.
+    tasks = tools.split("## 🛠", 1)[1].split("## 🎒", 1)[0]
+    for folder, names in [
+        ("02-multi-tool-selection", ("calendar_lookup", "calculator", "web_search")),
+        ("03-react-from-scratch", ("lookup_fact", "calculator")),
+    ]:
+        section = tasks.split(f"examples/stage-3/{folder}/test.py", 1)[0].rsplit("### ", 1)[1]
+        assert all(f"`{name}`" in section for name in names)
+    assert "celsius_to_fahrenheit" not in STAGE3[locale].read_text(encoding="utf-8")
+    entry = visible.split("## 🚪", 1)[1].split("## 📚", 1)[0]
+    assert "1–3" in entry and "4–6" in entry
+    assert "stacked 04B" not in workflow
+    assert "`PUBLISHED`" in visible and "`REJECTED`" in visible
+    assert ".md#55--" in visible.split("## ✅", 1)[1]
+
+
+@pytest.mark.parametrize("page", STAGE4.values())
+def test_each_framework_lab_has_its_own_python_environment(page: Path) -> None:
+    text = _without_closed_details(page.read_text(encoding="utf-8"))
+    blocks = re.findall(r"```powershell\n(.*?)\n```", text, flags=re.DOTALL)
+    assert len(blocks) == 5
+    python = r".\.venv\Scripts\python.exe"
+    for index, block in enumerate(blocks, 1):
+        lines = block.splitlines()
+        assert lines[1].startswith(f"Set-Location examples/stage-4/{index:02d}-")
+        assert lines[2:5] == [
+            "py -3.11 -m venv .venv",
+            f"{python} -m pip install -r requirements.txt",
+            f"{python} test.py",
+        ]
+
+
+@pytest.mark.parametrize("page", [*STAGE3.values(), *STAGE4.values()])
+def test_project_list_keeps_ratings_next_to_names_on_phones(page: Path) -> None:
+    content = _without_closed_details(page.read_text(encoding="utf-8")).split("## 🎯", 1)[1]
+    catalog = content.split('<div class="reader-resource-catalog"', 1)[1].split("</table>", 1)[0]
+    assert 'aria-label="' in catalog and 'data-stage-projects="true"' in catalog
+    for row in re.findall(r"<tr>(.*?)</tr>", catalog, re.DOTALL):
+        cells = re.findall(r"<td[^>]*>(.*?)</td>", row)
+        if cells:
+            assert len(cells) == 4 and "<a " in cells[0]
+            assert re.fullmatch(r'<span data-field="rating">⭐{2,5}</span>', cells[1])

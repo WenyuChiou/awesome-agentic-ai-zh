@@ -206,9 +206,13 @@ def animation_css(locale):
     for name, windows in WINDOWS.items():
         css.append(f'.halo-{name}{{animation:light-{name} 18s linear infinite}}')
         frames = ['0%,100%{opacity:0}']
+        # Trace the existing border as the route dot arrives. Reset only
+        # while invisible, including the second visit to a shared station.
         for start, end in windows:
-            frames.extend([f'{percent(start)}{{opacity:0}}', f'{percent(start+.12)}{{opacity:.8}}',
-                           f'{percent(end-.12)}{{opacity:.8}}', f'{percent(end)}{{opacity:0}}'])
+            frames.extend([f'{percent(start)}{{opacity:0;stroke-dashoffset:1}}',
+                           f'{percent(start+.12)}{{opacity:.8}}',
+                           f'{percent(end-.12)}{{opacity:.8;stroke-dashoffset:0}}',
+                           f'{percent(end)}{{opacity:0;stroke-dashoffset:0}}'])
         css.append(f'@keyframes light-{name}{{{"".join(frames)}}}')
     css.append(icon_css())
     # All five are alternatives. Only the end of the tour accents them together.
@@ -272,7 +276,7 @@ def build_svg(locale, art=None):
         icon_layers(locale, art)]
     for name, (x,y,w,h,radius) in zip(WINDOWS,NODES[locale],strict=True):
         route = "common" if name=="base" else "hub" if name in {"s5","s8"} else "a" if name.startswith("a") else "b"
-        parts.append(f'<rect id="node-{name}" class="halo halo-{name}" x="{x-3}" y="{y-3}" width="{w+6}" height="{h+6}" rx="{radius+3}" fill="none" stroke="{COLORS[route]}" stroke-width="3"/>')
+        parts.append(f'<rect id="node-{name}" pathLength="1" stroke-dasharray="1" class="halo halo-{name}" x="{x-3}" y="{y-3}" width="{w+6}" height="{h+6}" rx="{radius+3}" fill="none" stroke="{COLORS[route]}" stroke-width="3"/>')
     for (name,route,start,end),path in zip(EDGES,PATHS[locale],strict=True):
         parts.append(f'<path id="edge-{name}" d="{path}" fill="none" stroke="none"/>')
         parts.append(f'<circle class="dot dot-{name}" r="6" fill="{COLORS[route]}" stroke="#ffffff" stroke-width="2"/>')

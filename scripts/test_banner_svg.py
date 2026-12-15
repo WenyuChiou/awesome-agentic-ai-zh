@@ -234,3 +234,18 @@ def test_five_optional_roles_light_up_as_peers(locale):
     assert ".role-tint{animation:roles 18s" in css
     assert ".role-tint,.role-line{animation:none!important}" in css
     assert tree.find(SVG + 'rect[@class="role-line"]') is not None
+
+
+@pytest.mark.parametrize("locale", banner.LOCALES)
+def test_each_stop_draws_its_outline_on_arrival_only(locale):
+    svg = ET.fromstring(banner.build_svg(locale))
+    css = svg.find(SVG + "style").text
+    for name, windows in banner.WINDOWS.items():
+        node = svg.find(f".//*[@id='node-{name}']")
+        assert node.attrib["pathLength"] == "1"
+        assert node.attrib["stroke-dasharray"] == "1"
+        frames = css.split(f"@keyframes light-{name}{{", 1)[1].split("}}", 1)[0]
+        for start, end in windows:
+            assert f"{banner.percent(start)}{{opacity:0;stroke-dashoffset:1}}" in frames
+            assert f"{banner.percent(end-.12)}{{opacity:.8;stroke-dashoffset:0}}" in frames
+    assert ".dot,.halo,.icon-layer,.icon-motion{animation:none!important}" in css
