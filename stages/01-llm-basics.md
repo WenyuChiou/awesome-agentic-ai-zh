@@ -4,7 +4,7 @@
 
 > **繁體中文** | [简体中文](./01-llm-basics.zh-Hans.md) | [English](./01-llm-basics.en.md)
 
-> 這一章先看語言模型怎麼回答、怎麼學。你會用程式問模型一個問題，再看它讀了多少文字、寫了多少文字。
+> 三個人都說了自己什麼時候有空。模型能幫你找出開會時間嗎？如果少了一個人的回覆呢？
 
 <!-- freshness: canonical=stages/01-llm-basics.md; verified_on=2026-09-22; scope=models,pricing,availability,deprecations,model-lifecycle; max_age_days=90 -->
 
@@ -13,7 +13,7 @@
 - 用例子說明語言模型怎麼根據輸入產生回答。
 - 說明 **Token（詞元）**、**Context Window（上下文視窗）**與**Temperature（溫度）**各影響什麼。
 - 分清楚訓練模型和使用模型的差別。
-- 用程式送出第一個請求，再看回應裡的用量。
+- 分清楚哪些事看文字就能回答，哪些事需要另外查。想寫程式，也可以試著讀取模型用量。
 
 ## 語言模型怎麼回答？
 
@@ -23,7 +23,18 @@
 >
 > **模型回答**：「週二下午。」
 
-三個人的空檔都在你給的文字裡。模型從這些資訊找出共同時間。
+三個人都提到週二下午。光看這段文字，就能找出共同時間。
+
+**換你試試。** 先把上面的問題貼給平常用的 AI 助手。再開一個新對話，貼上少了一個人回覆的版本。
+
+```text
+小安週二下午有空。
+小美週二下午或週三上午有空。
+只看這段話，小安、小美和小文
+什麼時候都能開會？
+```
+
+這次只能確定小安和小美有空。要是助手仍說三個人都可以，請它指出哪一句提到了小文的空檔。
 
 ## 三個核心詞
 
@@ -59,22 +70,24 @@
 
 想再看模型怎麼調整，可以讀[模型訓練與調整選修指南](../resources/model-training-guide.md)。
 
+**選讀：還有哪些調整模型的方法？**
+
 - **GRPO**（Group Relative Policy Optimization）比較同一題的多個答案。
 - **LoRA**（Low-Rank Adaptation）只訓練附加的小矩陣。
-- **PEFT**（Parameter-Efficient Fine-Tuning）是一組少改參數的方法。
+- **PEFT**（Parameter-Efficient Fine-Tuning）是一組只調整少量參數的方法，LoRA 是其中一種。
 
 指南也會介紹**蒸餾（Distillation）**和**量化（Quantization）**。
 
 ## Agent 怎麼幫我做事？
 
-剛才，你把三個人的空檔打成文字給模型。這次你只說：「幫我找三個人都能開會的時間。」你可以允許 **Agent** 去查行事曆。
+小文還沒回覆，還有別的辦法嗎？如果有權查看三人的行事曆，你可以請 **Agent（能使用工具的 AI 助手）** 幫忙查空檔。
 
 - **Model（模型）** 看手上的資訊，判斷下一步。例如，還需要查誰的行事曆？
 - **Harness（執行架構）** 提供工具、管好權限，把查到的結果交回模型，也負責在需要時暫停或停止。
 
 可以用 **Model + Harness** 記住這兩個部分。
 
-**執行前先確認權限。** 你允許 Agent 讀行事曆後，它找到週二下午。它先把時間給你看，等你同意才寄邀請。
+**先只讓它查空檔。** 假設查到三人週二下午都有空，助手就把時間列給你。寄邀請是另一個動作，得另外取得你的同意。
 
 你問：「台北現在幾度？」光看這句話，模型不知道現在的氣溫。如果你的程式接了天氣工具，模型可以請它幫忙查。程式先確認這個工具可以用、城市也填好了，才去查，再把氣溫交給模型回答你。[到 Stage 3 試一次](./03-tool-use-and-hello-agent.md)。
 
@@ -103,7 +116,9 @@
 
 ## 第一次練習怎麼開始？
 
-兩條路做同一件事：送出一句話，看到模型回答。用程式送出這個請求時，會透過 **API**（Application Programming Interface，應用程式介面）。
+**用現成的助手**，試完上面的兩次對話，就可以去 [Stage 2 練習怎麼問](02-prompt-engineering.md)。想按自己的時間學，可以[請助手排一份學習計畫](../resources/study-plan.md)。
+
+**想用程式問模型**，就透過 **API**（Application Programming Interface，應用程式介面）送出問題。下面兩種方法選一種。
 
 - **在自己的電腦跑一次**：[練習 1 · 本機 Ollama](#user-content-practice-1-local)。這條路沒有供應商的模型 API 費用。
 - **用已有的雲端 API 金鑰跑一次**：[練習 1 · 雲端 Anthropic](#user-content-practice-1-cloud)。先確認費率。
@@ -112,14 +127,14 @@
 
 ## 🚪 進入條件
 
-主要路徑使用本機 Ollama；開始前只要確認時間、工具與預算。
+用程式做練習前，先確認要裝什麼、會不會花錢。用本機 Ollama 就不需要雲端金鑰。
 
 <details markdown="1">
 <summary>🧭 展開時間、先備、環境與預算</summary>
 
 **時間與先備**
 
-預留約 1 週、5–8 小時。你應能執行 Python script，並對 HTTP／REST 有概念；沒有 API key 也不會卡住，因為本章的主要練習使用本機 Ollama。若還不熟 Python 或命令列，先回 [Stage 0](00-foundations.md)。
+程式練習約需 5–8 小時，可以分一週完成。還不會執行 Python，就先做 [Stage 0 的小工具](00-foundations.md#first-local-exercise)。想了解程式怎麼送出請求，可以再看 HTTP 和 REST。
 
 **環境**
 
@@ -133,9 +148,7 @@ Path A 需要 [Ollama](https://ollama.com)、`pip install openai`，以及 `olla
 
 ## 📚 必修閱讀
 
-先知道這七個官方入口；不必讀完才開始練習。
-
-依序閱讀 1–3 後開始練習；4–7 在需要理解模型型號、token 或本機部署時查閱：
+先看 1–3，了解模型怎麼學、怎麼選。需要查型號、token（詞元）或本機設定時，再看 4–7。
 
 1. [OpenAI：模型如何開發](https://openai.com/policies/how-chatgpt-and-our-foundation-models-are-developed/) — 先看資料、訓練與模型之間的關係。
 2. [Google Machine Learning：LLM 調整](https://developers.google.com/machine-learning/crash-course/llm/tuning) — 分清 Prompt Engineering、Fine-tuning 與 Distillation。
@@ -1340,15 +1353,13 @@ LLM 每一步都會預測下一個 token 的機率分布，再依設定選出候
 
 ## 自我檢查
 
-前往 Stage 2 前，確認你能：
+- [ ] 少了小文的回覆，我能說出哪兩人有空、還缺誰的資料。
+- [ ] 我能說明為什麼可以查空檔，卻還不能寄邀請。
+- [ ] 我能用自己的話說出 token、context window 和 temperature 各影響什麼。
 
-- [ ] 說明 API、token 與 context window 各自解決什麼問題。
-- [ ] 跑通練習 1 的 Ollama Path A，並從 `usage` 讀到輸出 token。
-- [ ] 用一次實測的 input／output token 算出一個雲端呼叫成本。
-- [ ] 為一個場景說明選本機或雲端的理由，並列出一項限制。
+**有做程式練習的話，再檢查這兩項。**
 
-若可以，進入 [Stage 2 — Prompt Engineering](02-prompt-engineering.md)。若還不行，先重跑練習 1–3 的 Path A，再按需打開閱讀或排錯區塊。
+- [ ] 我用本機或雲端 API 跑完練習 1，能從 `usage` 找到輸入和輸出 token 數。
+- [ ] 我能用這兩個數字和雲端費率估算費用，說出選本機或雲端的理由和限制。
 
----
-
-> ✅ **Stage 1 完成？** 接下來 [**Stage 2 — Prompt Engineering**](02-prompt-engineering.md) 會帶你寫出可重用的結構化 prompt，並用 eval 量化改善幅度。
+> ✅ 到 [Stage 2 — Prompt Engineering](02-prompt-engineering.md)，試著把「資料不夠就先問我」寫進要求。

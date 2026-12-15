@@ -4,7 +4,7 @@
 
 <div class="aaz-stage-start" markdown="1">
 
-Use **Python** to read public data from **GitHub** and use **Git** to record your first change.
+How many people follow `torvalds` on **GitHub**? Look up the count with **Python** and save a version of your work with **Git**.
 
 <div class="aaz-start-actions">
 <a class="aaz-primary" href="#first-local-exercise">Jump to the exercise</a>
@@ -13,27 +13,25 @@ Use **Python** to read public data from **GitHub** and use **Git** to record you
 
 ## When to skip this stage
 
-Check these four things. You can look up the commands as you go.
+**Using an AI assistant you already have?** Go straight to [drafting a reminder](../branches/for-everyday-users.en.md#reminder-practice). You can skip the developer tools.
 
-- [ ] Use **Python** to request public data through an **API** (Application Programming Interface). Then find a value in **JSON** (JavaScript Object Notation), a text format for data.
-- [ ] Use **Git** to copy a project (`clone`), create a work line (**branch**), save a version (**commit**), and send it online (**push**). When two changes collide, know what a **merge conflict** is and what to keep.
-- [ ] Use a **CLI (command-line interface)** to change folders, create files, and run a Python script.
-- [ ] Read **YAML** and JSON. Both are text formats for saving data.
+**Writing your own code?** Start at [Stage 1 — LLM Basics](01-llm-basics.en.md) if you can already do these four things.
 
-If all four are easy, go straight to [Stage 1 — LLM Basics](01-llm-basics.en.md). If one is uncertain, do the main practice here. Open the extra sections only when you need them.
+- [ ] Run a Python program from the **terminal**.
+- [ ] Ask a website for data and read one number from the response.
+- [ ] Save the result to a file and open it to check the contents.
+- [ ] Save a version with Git and find out what changed.
 
 ## 📌 Learning Goals
 
-After this stage, you can:
-
-- Get data from an API with Python and read the needed part of the JSON.
-- Run a program from a **terminal** and find the file it created.
-- Recognize a project **repository**, inspect its version history, and save a version with Git.
-- Recognize YAML, JSON, and an **API token** (secret text that lets a program sign in), and know what must not be shared.
+- Use a **CLI (command-line interface)** to switch folders and run a program.
+- Request public data through an **API** (Application Programming Interface).
+- Read the follower count from **JSON** (JavaScript Object Notation), a text format for data, and save it to a file.
+- Save and inspect versions with Git. Keep your **API token** (a secret credential) out of Git history.
 
 ## 🔑 Core Terms
 
-First learn the tools for running programs and exchanging data. Then see how projects save and share changes online.
+Start with how Python gets the data. Look up the other terms as you go.
 
 <div class="reader-core-terms" role="region" tabindex="0" aria-label="Foundations core terms">
 <table align="center">
@@ -63,7 +61,7 @@ First learn the tools for running programs and exchanging data. Then see how pro
   <tbody>
     <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Changes and collaboration</th><td><strong>Branch</strong></td><td>A separate line of work; <strong>main</strong> is often the shared main line.</td><td>You can make changes on your own line first.</td></tr>
     <tr><td><strong>Commit</strong></td><td>Like a labeled project snapshot: it saves selected changes with an author, time, message, and identifier (hash).</td><td>Saving in an editor is not a commit; history can branch.</td></tr>
-    <tr><td><strong>Push</strong></td><td>Send local version records to the corresponding branch on GitHub.</td><td>This does not automatically merge into main.</td></tr>
+    <tr><td><strong>Push</strong></td><td>Upload your commits to the matching branch on GitHub.</td><td>Pushing to your own branch leaves main unchanged.</td></tr>
     <tr><td><strong>Pull Request (PR)</strong></td><td>Propose changes for others to review and discuss whether to accept.</td><td>Opening a PR does not mean it has been merged.</td></tr>
     <tr><td><strong>Merge</strong></td><td>Combine changes from one line of work into another.</td><td>After review and agreement, changes can be merged into main.</td></tr>
   </tbody>
@@ -72,7 +70,7 @@ First learn the tools for running programs and exchanging data. Then see how pro
 
 **History** is the project's saved version record; it can branch and is not necessarily a straight timeline. A **Diff** compares content before and after changes. A commit's author name, time, message, and identifier help trace it, but the author label alone does not prove identity.
 
-For example: fix a typo on a branch → make a local commit → push the branch to GitHub → open a PR for review → merge into main after agreement. Each step has a different purpose; a PR does not automatically merge.
+For this exercise, stop after **Commit**. Use **Push** when you want to share the change on GitHub.
 
 ![Git and GitHub change flow: Branch and Commit save local changes, Push uploads them, PR requests review, and Merge combines them; each Commit leaves a traceable record.](../resources/diagrams/github-change-flow.en.png)
 
@@ -80,7 +78,7 @@ For more, see [GitHub's introduction](https://docs.github.com/en/get-started/usi
 
 ### Put your edited document on GitHub
 
-You want to edit a document. How do you share the change?
+Suppose you fixed a typo in a document. How do you ask others to check the change?
 
 1. <strong>Branch</strong>: start your own line of changes.
 2. <strong>Edit and save</strong>: change the document, save it, and check it.
@@ -180,11 +178,11 @@ Find the numbered red boxes in our project screenshots. On a phone, open the ful
 
 ## 🛠 Hands-on Practice: Build a Small GitHub Data Tool
 
-**Outcome.** Print public GitHub data, save `result.txt`, and make one local **commit**. No account, key, or payment is needed.
+Look up the follower count for `torvalds`, save it in `result.txt`, then record a version with Git. You won't need an account, payment, or upload.
 
 Install [Python](https://www.python.org/downloads/) and [Git](https://git-scm.com/install/). Check `python --version` and `git --version`. If your computer only has `python3`, use it in place of `python` throughout this exercise.
 
-Open [this project's history](https://github.com/WenyuChiou/awesome-agentic-ai-zh/commits/main/) and find the author, time, and diff of one commit.
+Open the [project history](https://github.com/WenyuChiou/awesome-agentic-ai-zh/commits/main/) and find the author, date, and changes for one commit. Soon you'll have one of your own.
 
 ### 1. Create the program
 
@@ -210,7 +208,7 @@ print(result)
 Path("result.txt").write_text(result + "\n", encoding="utf-8")
 ```
 
-An API is an entry that lets a program get data. JSON is the data format received this time.
+GitHub returns JSON. The program reads `login` (the account name) and `followers` (the follower count).
 
 ### 2. Run the program
 
@@ -257,7 +255,7 @@ After the commit succeeds, run `git log -1 --oneline`. You’ll see a short comm
 - [ ] `git log --oneline` shows the commit you just made.
 - [ ] The program and commit contain no password or API token.
 
-When all four are done, go to [Stage 1 — LLM Basics](01-llm-basics.en.md). If you are stuck, open the section below that matches the problem. You do not need to read everything.
+Does the count on screen match `result.txt`? If it doesn't, check that you're in the folder where you ran the program.
 
 <details markdown="1">
 <summary>⏱️ Time, environment, and why this stage exists</summary>
@@ -273,7 +271,7 @@ python --version
 git --version
 ```
 
-Later AI-agent lessons use Python, Git, the command line, and configuration files. Stage 0 does not teach everything. It helps you find what is unfamiliar and points you to a place to learn it.
+When you're ready to contribute to an open source project, try copying it (clone), starting a branch, and uploading your work (push). If two people edit the same line, Git may ask you which changes to keep. That's a **merge conflict**.
 
 </details>
 
@@ -391,4 +389,4 @@ Use an entry that matches the skill you need. You do not need to read all 18 res
 
 ---
 
-> ✅ **Done with Stage 0?** Continue to [**Stage 1 — LLM Basics**](01-llm-basics.en.md) to make your first LLM API call and learn about token, context window, and cost estimation.
+> ✅ GitHub had a number ready for you. What if you had three messages instead? [Stage 1 — LLM Basics](01-llm-basics.en.md) shows how to find a time when everyone can meet.

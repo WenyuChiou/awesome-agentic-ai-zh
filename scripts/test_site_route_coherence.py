@@ -840,3 +840,33 @@ def test_stage0_explains_foundations_before_its_figure_and_practice(suffix):
     rendered.feed(markdown.markdown(explanation))
     assert rendered.bold >= 21
     assert "**" not in "".join(rendered.text)
+
+
+@pytest.mark.parametrize("suffix", ["", ".en", ".zh-Hans"])
+def test_beginner_routes_are_visible_without_opening_code_samples(suffix: str) -> None:
+    def visible(stem: str) -> str:
+        source = read(locale_path(f"stages/{stem}", suffix))
+        return re.sub(r"<details\b[^>]*>.*?</details>", "", source, flags=re.S)
+
+    start = visible("00-foundations").split("## 📌", 1)[0]
+    assert f"../branches/for-everyday-users{suffix}.md#reminder-practice" in start
+    assert f"01-llm-basics{suffix}.md" in start
+
+    basics = visible("01-llm-basics").split("## 🚪", 1)[0]
+    assert f"02-prompt-engineering{suffix}.md" in basics
+    assert f"../resources/study-plan{suffix}.md" in basics
+
+    prompts = visible("02-prompt-engineering")
+    finish = prompts.rsplit("## ✅", 1)[1]
+    for destination in (
+        f"../branches/for-everyday-users{suffix}.md#agent-permissions",
+        f"../tracks/cli/A1-cli-intro{suffix}.md",
+        f"03-tool-use-and-hello-agent{suffix}.md",
+    ):
+        assert f"]({destination})" in finish
+
+    exercises = prompts.split("## 🛠", 1)[1].split("## 🎒", 1)[0].split("\n### ")[1:]
+    assert len(exercises) == 3
+    for exercise in exercises:
+        assert all(amount in exercise for amount in ("`$0`", "`$0.05`"))
+    assert "`$0.10`" in exercises[-1]
