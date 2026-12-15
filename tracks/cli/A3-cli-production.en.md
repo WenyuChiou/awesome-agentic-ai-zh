@@ -115,7 +115,8 @@ Use your own demo repo and branch with OpenAI’s [`codex-action`](https://githu
 ```text
 Read the PR diff.
 Check new local links
-against the PR files.
+against the PR’s
+file list.
 List missing evidence.
 Report only. No edits.
 Run no commands.
