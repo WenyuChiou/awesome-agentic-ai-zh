@@ -7,6 +7,7 @@ from datetime import date
 from html import unescape
 from pathlib import Path
 
+import markdown
 import pytest
 
 
@@ -1696,6 +1697,17 @@ def test_public_access_is_not_treated_as_upload_permission() -> None:
         assert all(token in visible for token in required[locale])
         assert visible.index(required[locale][0]) < visible.index(import_action[locale])
         assert forbidden[locale] not in text
+
+
+@pytest.mark.parametrize("page", PAGES["developer"].values(), ids=PAGES["developer"])
+def test_developer_rollback_note_is_outside_the_table(page: Path) -> None:
+    text = page.read_text(encoding="utf-8")
+    section = text[text.rindex("<details"):]
+    html = markdown.markdown(section, extensions=["tables", "md_in_html"])
+    table, end, note = html.partition("</table>")
+    assert end and "<tbody>" in table
+    assert "<code>git status</code>" not in table
+    assert re.search(r"<p>[^<]*<code>git status</code>", note)
 
 
 def test_developer_identity_and_surface_are_separate_axes() -> None:

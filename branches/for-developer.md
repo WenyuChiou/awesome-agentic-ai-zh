@@ -238,6 +238,6 @@ CI agent 使用唯讀 token、最小 repository 權限與固定輸入。Issue、
 
 </div>
 
-Rollback 前先看 `git status` 和 Diff。只回復已確認的目標，不要用 broad reset 清掉別人的工作。
+還原修改前，先用 `git status` 查看變動檔案，再檢查差異（Diff）。只還原你自己確認過的修改，別動到別人的工作。
 
 </details>
