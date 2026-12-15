@@ -1050,7 +1050,8 @@ def test_knowledge_worker_page_drops_stale_counts_unsafe_defaults_and_archived_f
 @pytest.mark.parametrize("locale", ("zh-TW", "en", "zh-Hans"))
 def test_everyday_user_first_exercise_is_copyable_grounded_and_does_not_act(locale: str) -> None:
     visible = _without_details(PAGES["everyday-user"][locale].read_text(encoding="utf-8"))
-    exercise = visible[visible.index("## 🛠"):visible.index("## 🚪")]
+    # Copyable examples wrap at phrase boundaries on narrow screens.
+    exercise = " ".join(visible[visible.index("## 🛠"):visible.index("## 🚪")].split())
     localized = {
         "zh-TW": ("虛構", "只能使用來源訊息裡的事實", "不要猜", "不要替我傳送"),
         "en": ("fictional", "Use only facts in the source message", "Do not guess", "Do not send"),
@@ -1058,7 +1059,35 @@ def test_everyday_user_first_exercise_is_copyable_grounded_and_does_not_act(loca
     }[locale]
     for token in (*localized, "Draft", "Facts copied", "Needs confirmation"):
         assert token.casefold() in exercise.casefold(), (locale, token)
-    assert "9 月 12 日" in exercise or "September 12" in exercise or "9 月 12 日" in exercise
+    assert ("September 12" if locale == "en" else "9 月 12 日") in exercise
+
+
+@pytest.mark.parametrize("locale", ("zh-TW", "en", "zh-Hans"))
+def test_app_task_stands_alone_and_hands_the_same_example_to_a1(locale: str) -> None:
+    page = PAGES["everyday-user"][locale]
+    text = _without_details(page.read_text(encoding="utf-8"))
+    suffix = "" if locale == "zh-TW" else f".{locale}"
+    cli = ROOT / f"tracks/cli/A1-cli-intro{suffix}.md"
+    visible = _without_details(cli.read_text(encoding="utf-8"))
+    exercise = text.split("## 🛠", 1)[1].split("## 🚪", 1)[0]
+    personal = text.split("## 🧑", 1)[1].split("## 📖", 1)[0]
+    assert text.count('id="reminder-practice"') == 1
+    assert "](#reminder-practice)" in personal
+    assert f"](../tracks/cli/{cli.name})" in exercise
+    assert f"](../../branches/{page.name}#reminder-practice)" in visible
+    first = visible.split("## 📌", 1)[0]
+    consent = visible.split('id="cli-1"', 1)[1].split('id="cli-2"', 1)[0]
+    source, plan = re.findall(r"```text\n(.*?)\n```", first, re.S)
+    assert len(source.splitlines()) == 2 and "15:00" in source.splitlines()[1]
+    assert "meeting-copy.txt" in plan and "meeting-copy.txt" in consent
+    terms = {
+        "zh-TW": ("星期五", "海報"),
+        "zh-Hans": ("星期五", "海报"),
+        "en": ("Friday", "poster"),
+    }[locale]
+    for term in terms:
+        assert term in exercise and term in source
+    assert "15:00" in consent and "```text" in consent
 
 
 @pytest.mark.parametrize("locale", ("zh-TW", "en", "zh-Hans"))

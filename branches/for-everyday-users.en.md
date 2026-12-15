@@ -9,9 +9,9 @@
 <a id="use-cases-life-scenarios--how-ai-helps"></a>
 ## 📌 What this path helps you do
 
-This path teaches you to use AI as an assistant that makes the first draft. You give it the material and request; it makes a draft; you compare that draft with the original, fix it, and decide whether to use it.
+Your friend says “by Friday.” The assistant writes “Friday at 3 p.m.” Who added the time?
 
-You can start with the first exercise. Do not begin with real names, passwords, medical records, contracts, or company secrets.
+[Try a fictional message first](#reminder-practice). This exercise only makes a draft. Do not paste real names, passwords, medical records, contracts, or company secrets.
 
 ## 🎯 Learning goals
 
@@ -43,28 +43,33 @@ After this page, you can:
 4. **How do I take it back?** Find how to stop the task, revoke the connection, and delete stored data.
 <!-- connector-safety:end -->
 
+<a id="reminder-practice"></a>
 ## 🛠 First exercise: turn a fictional message into a checkable reminder
 
-This exercise uses **fictional** data only. Copy the whole block into the chat tool you already use:
+Paste this **fictional** message into your usual assistant. Leave your calendar disconnected.
 
 ```text
 Source message:
-"An said she will give the poster draft to May by Friday. The event date is September 12. The message does not give a delivery time."
+An will give May the poster
+draft by Friday.
+The event is on September 12.
 
-Write a short reminder. Use only facts in the source message. Do not guess.
-Output:
+Write a short reminder.
+Use only facts in the
+source message. Do not guess.
+List:
 1. Draft
 2. Facts copied
 3. Needs confirmation
 
-Do not send this message for me.
+Do not send the reminder.
 ```
 
-Then check three things yourself:
+**Check the message.** An will give May the poster draft by Friday. September 12 is the event date. What time is the draft due? The message doesn’t say. Ask before adding a time.
 
-1. Can you find every item under `Facts copied` in the Source?
-2. Is the missing delivery time under `Needs confirmation`?
-3. Did the tool only make a Draft, without sending it?
+Facts match, no guesses, nothing sent? You’re done. Try “next week, date pending” instead of “by Friday.” Does Friday slip back in?
+
+Checking a calendar? [Review permissions](#agent-permissions). Editing a file? [Try a copy in A1](../tracks/cli/A1-cli-intro.en.md).
 
 <a id="where-to-start-4-tiers-by-how-hands-on-are-you"></a>
 <a id="tier-recommendations-for-everyday-users"></a>
@@ -93,19 +98,35 @@ Then check three things yourself:
 </table>
 </div>
 
-If you only want to chat, you do not need a CLI Agent or local runtime. Go to [Track A1](../tracks/cli/A1-cli-intro.en.md) when you want the command line, or [Stage 1](../stages/01-llm-basics.en.md) when you want to understand models.
+Want to understand how models answer? See [Stage 1](../stages/01-llm-basics.en.md).
 
+<a id="agent-permissions"></a>
 ## 🧑 Personal Agents: define the goal and boundaries first
 
-<small>Personal Agent products checked: 2026-10-02 UTC; additions and re-verification: 2026-10-16 UTC.</small>
+A **Personal Agent** can check availability, then draft an invitation. These products use a model to interpret your request. You control which tools they can use.
 
-A **Personal Agent** can do multi-step work across tools after you give it a goal, like researching, drafting, and returning for approval. These products combine a model, tools, and permissions; a product name is not an underlying model name or a new upgrade level.
+Try the [same fictional names](#reminder-practice) without connecting accounts.
 
-Messaging-based personal agents belong here too: look for ongoing personal context, everyday-tool access, and delegated tasks with follow-through. The table adds startup-origin Instinct, Tab, Tomo, and Poke; Poke has joined Cognition and is not listed as independent. Companionship chatbots, standalone reminders, and business workflow platforms do not necessarily fit this scope. See “Accounts, data, permissions, and cost” below for access and privacy details.
+```text
+An and May are both free
+on Thursday only from
+14:00 to 15:00.
+Draft an invitation to
+discuss the poster.
+Show me the draft only.
+Do not create an event
+or send anything.
+```
 
-Start with the fictional message above, without connecting accounts. When you need multiple tools, specify what the agent may read or change and when it must stop for your approval. Keep an **Approval Gate** before sending, publishing, deleting files, or paying; ongoing work still needs human review.
+**Check the draft.** Thursday is for discussion. It’s not the deadline.
+
+Check [connector permissions](https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt) first. To find a time, allow read access only. If that’s unavailable, paste free times without personal details.
+
+Set an **Approval Gate** in the tool to require confirmation before sending, publishing, deleting or paying. A chat instruction alone won’t enforce it.
 
 **Claude Duet** keeps working in the background. In Taiwan and other supported regions, it works on Pro, Max, Ultra, and enabled Team plans. Disconnecting an app **does not automatically delete memory**. Try fictional data first. ([Access and data limits](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet))
+
+<small>Personal Agent products checked 2026-10-02 UTC and 2026-10-16 UTC. Connector permissions checked 2026-12-15 UTC.</small>
 
 <a id="required-reading"></a>
 ## 📖 Required reading
@@ -246,6 +267,6 @@ Common problems:
 Choose your next stop by need:
 
 - Write clearer prompts: continue to [Stage 2](../stages/02-prompt-engineering.en.md).
-- Use a CLI Agent safely: continue to [Track A1](../tracks/cli/A1-cli-intro.en.md).
+- Want to edit one line in a terminal and undo it? Continue to [Track A1](../tracks/cli/A1-cli-intro.en.md).
 - Distinguish Apps, Connectors, MCP, and automation: use the [knowledge-worker path](./for-knowledge-worker.en.md).
 - Help improve this path: read [CONTRIBUTING.en.md](../CONTRIBUTING.en.md).

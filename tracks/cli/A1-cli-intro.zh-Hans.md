@@ -6,31 +6,42 @@
 
 > [← 回主线路 README](../../README.zh-Hans.md) · **Track A: CLI Power User** 第 1 站 · [下一站：A2](A2-cli-workflow.zh-Hans.md)
 
-这一站会把“终端里的 AI”讲清楚，然后让你在一个可丢弃的 demo repo（由 Git 管理的练习项目文件夹）里安全地跑一次。你会先让工具读文件、找测试指令、提出计划；确认计划后，它才会做一个可以用 `git diff` 看到、也能撤销的小改动。
+只想在 App 写提醒？做完[提醒练习](../../branches/for-everyday-users.zh-Hans.md#reminder-practice)就可以停。
 
-如果你想用现成工具做事，暂时不想自己写 agent 程序，这一站就是你的入口。
+如果提醒已经存成文件，怎样让助手只改错的那一行？这次你会先看它的计划，再让它改一份副本。
 
+<a id="practice-copy"></a>
 ## 你现在只要做这件事
 
-准备一个不含秘密、可以随时删除的 demo repo。还没安装工具时，先在下面的短表选一个，点官方入口完成安装和登录；接着直接复制这段请求：
+开一个空文件夹，只放一个纯文本文件 `meeting-copy.txt`。复制下面两行，贴进文件并保存。
 
 ```text
-请只读取当前的 demo repo，说明它的用途，找出测试指令，并提出一个小型文档改动计划。先不要修改文件、不要删除文件，也不要执行会改变数据的命令。
+小安：星期五前交海报草稿。
+提醒：星期五 15:00 交海报草稿。
 ```
 
-完成后，你应该能看到 repo 摘要、测试指令、待确认的计划，以及工具请求权限时的提示。这就是本章的第一个可验证成果。
+在这个文件夹里启动助手。还没安装？[先选工具](#choose-cli)。先确认它能读哪些文件，这一步不要开放写入权限。
+
+```text
+只读 meeting-copy.txt。
+第二行多了什么？
+列出原句和建议改法，然后停下来。
+不要修改或删除文件。
+```
+
+原文只说“星期五前”。确认助手找出了多写的时间，文件也没变，再到 [CLI-1](#cli-1)。
 
 ## 📌 学习目标
 
 - 分清五种角色。**LLM**（Large Language Model，大型语言模型）负责回答。**Provider API**（Application Programming Interface，供应商的服务接口）让程序调用模型。**Router** 转发请求，**Coding agent** 协助改代码，**Local runtime** 让模型在本地运行。
-- 根据你已有的账号、provider 或本机环境选择入口，不做总排名。
-- 在 demo repo 中完成一次“先读取 → 看计划 → 确认 → 小改动 → `git diff` → 撤销”的循环。
+- 根据账号或本机环境选择工具。
+- 比对修改前后的差异（**diff**），再还原副本。
 
 <details markdown="1">
 <summary>展开时间、先备条件、账号和费用</summary>
 
 - **时间**：第一次只读取并查看计划，通常一个短时段就能完成；CLI-1 到 CLI-4 可以分几天慢慢做，不必一次做完。
-- **先备条件**：会进入文件夹、查看 `git status` 和 `git diff`；手边有一个可丢弃的 demo repo。
+- **先备条件**：会在终端里进入文件夹。需要复习时看 [Stage 0](../../stages/00-foundations.zh-Hans.md)。CLI-1 改副本不用 Git。选做的项目练习会用到 Git。
 - **账号**：准备一个所选工具支持的登录方式，或把 agent 接到本机模型 runtime。没有账号时，先看下面的选择表和官方 Quickstart。
 - **费用**：不要猜。开始前查看当天的官方 pricing / usage 页面；只有整条流程都留在本机时，才不会产生这次练习的模型 API 费用。
 </details>
@@ -49,6 +60,7 @@
 
 </div>
 
+<a id="choose-cli"></a>
 ## 根据已有条件选择入口
 
 <table align="center">
@@ -77,20 +89,35 @@
 ## 🛠 动手练习
 
 <a id="cli-1"></a>
-### 动手练习 CLI-1：在 demo repo 里先读取，再做一个可撤销的小改动
+<a id="动手练习-cli-1在-demo-repo-里先读取再做一个可撤销的小改动"></a>
+### 动手练习 CLI-1：改一行，再还原副本
 
-**成果：** 你能看到 repo 说明、测试指令和待确认的计划；确认后留下一个可以用 `git diff` 检查的小改动。
+**成果**　只改副本的第二行，再还原。普通文件夹就能做。想用 Git 管理练习项目（**demo repo**），再看下面的选做步骤。
+
+先看计划，再贴下面这段。工具询问写入权限时，只批准这次对 `meeting-copy.txt` 第二行的修改。若只能开放整个文件夹，就保持只读，自己按建议改。
+
+```text
+只改 meeting-copy.txt 第二行。
+把“星期五 15:00”改成
+“星期五前（时间待确认）”。
+列出改动后就停下来，不要发送。
+```
+
+1. **核对修改**　打开副本。第一行要跟原文一样，第二行要有“时间待确认”。如果还有 `15:00`，说明修改没完成。
+2. **还原副本**　贴回[原来的两行](#practice-copy)并保存。重新打开，逐行确认都跟原文一样。
 
 <details markdown="1">
-<summary>展开 CLI-1 的准备、操作和撤销步骤</summary>
+<summary>选做：用 Git 比对并还原项目说明</summary>
 
-1. 创建或复制一个可丢弃的 demo repo。只放 README、少量源代码和测试；不要放 API key、个人数据、合同或 production 设置。开始前先运行 `git status --short`，确认没有别人的未完成改动。
-2. 先使用上面的“只读取”请求。对照工具列出的文件、测试指令和计划；不清楚的地方先问，不要直接批准。
-3. 你确认计划后，只允许一个小文档改动，例如在 `README.md` 增加一段“如何运行测试”。要求工具先展示 diff，再由你批准。
-4. 在终端运行 `git diff -- README.md`，确认只有预期内容。只有第 1 步已确认文件原本干净时，才运行 `git restore -- README.md`；最后再用 `git status --short` 确认小改动已经撤销。
+1. 只用可丢弃的练习项目。不要放密钥、个人信息、合同或生产环境设置。确认 Git 已跟踪 `README.md`，且 `git status --short` 没有输出。
+2. 请助手先只读项目，说明用途，找出测试命令，列出打算补到 `README.md` 的一行文字。找不到命令就停。
+3. 核对命令后，只批准那一行。不要暂存或提交，也别让其他助手同时改文件。
+4. 用 `git diff -- README.md` 确认只有那一行。若还有别的改动就停。确认只有这次未暂存的练习改动，才用 `git restore -- README.md` 还原。
+5. 再用 `git status --short` 确认没有输出。
 
-如果工具没有 git，仍要保留原文件备份并逐行比较；不要把同一个 demo repo 同时交给两个会写文件的 agent。
 </details>
+
+**选做**　CLI-2 和 CLI-3 会用到 Git 练习项目。只想学改文件的话，做到这里就可以停。
 
 <a id="cli-2"></a>
 ### 动手练习 CLI-2：让项目规则被正确读取
@@ -172,10 +199,10 @@ A1 只教你安全开始，不在两个页面重复维护同一份易变数据�
 ## ✅ 进 A2 前的自我检查
 
 - [ ] 我能用自己的话分清五种身份，知道 OpenRouter 不是 LLM、Ollama 不是 coding agent。
-- [ ] 我在 demo repo 完成了一次只读取的说明和计划，没有把秘密交给工具。
+- [ ] 我先让助手只读练习文件，确认计划后才准它改一行。
 - [ ] 我检查过一个小改动的 diff，并能把它撤销。
 - [ ] 我知道所选 CLI 的登录方式、provider、approval / sandbox 设置。
 
-完成后进入 [A2 — 建立可重复使用的 CLI 工作流程](A2-cli-workflow.zh-Hans.md)。想再比较工具的官方状态，回看 [`resources/cli-agents-guide.zh-Hans.md`](../../resources/cli-agents-guide.zh-Hans.md)。
+下次也要提醒助手“没写时间就别猜”吗？到 [A2 — 建立可重复使用的 CLI 工作流程](A2-cli-workflow.zh-Hans.md)。想再比较工具的官方状态，回看 [`resources/cli-agents-guide.zh-Hans.md`](../../resources/cli-agents-guide.zh-Hans.md)。
 
 > 安全底线：不要在含有秘密或 production 权限的目录中做第一次实验；不要使用跳过所有确认的模式；不要把 API key、浏览器 token 或 auth 文件贴进 prompt、issue、log 或 git。
