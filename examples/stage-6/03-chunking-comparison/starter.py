@@ -137,4 +137,4 @@ if __name__ == "__main__":
     assert out["headings"]["chunk_count"] <= 5, "heading chunks 應該少而 self-contained"
     assert set(out) == {"fixed_200_overlap_40", "paragraphs", "headings"}
     print("✅ 練習 3 通過 — 3 種 chunking 對照、$0/run")
-    print("   觀察：heading-aware 對 sectional query 最準；fixed-length 容易切壞句子")
+    print("   挑一題，對照原文。哪種切法保留了完整答案？")

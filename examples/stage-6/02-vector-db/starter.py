@@ -122,4 +122,4 @@ if __name__ == "__main__":
     assert sem_top[0]["id"] in {"3", "1"}, f"預期 coffee 或 Taipei 句、得到 {sem_top[0]}"
     assert collection.count() == len(DOCS), "每份文件應只存一次"
     print("\n✅ 練習 2 通過 — Chroma vector DB 跑通、$0/run")
-    print("   觀察：query 沒「coffee」字眼、keyword 漏；semantic 抓得到")
+    print("   問題裡有 coffee。兩種找法都找到了哪篇短文？順序一樣嗎？")

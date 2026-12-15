@@ -76,16 +76,20 @@ def test_catalog_mirrors_keep_url_order_ratings_names_and_group_order(stem):
 @pytest.mark.parametrize("mutation", ("field", "rating", "category", "closed", "owner", "break"))
 def test_catalog_validation_rejects_lost_or_hidden_information(stem, mutation):
     text = (ROOT / f"{stem}.md").read_text(encoding="utf-8")
+    # Other tables may precede this catalog and use row groups of their own.
+    catalog = resource_catalog(text, stem)
     if mutation == "field":
         last_field = CATALOGS[stem][1][-1]
         changed = re.sub(rf'<div data-field="{last_field}">.*?</div>', "", text, count=1, flags=re.S)
     elif mutation == "rating":
         changed = re.sub(r'<span data-field="rating">.*?</span>', "", text, count=1, flags=re.S)
     elif mutation == "category":
-        changed = re.sub(r'rowspan="\d+"', 'rowspan="999"', text, count=1)
+        broken = re.sub(r'rowspan="\d+"', 'rowspan="999"', catalog, count=1)
+        changed = text.replace(catalog, broken, 1)
     elif mutation == "closed":
-        changed = text.replace('<div class="reader-resource-catalog"', '<details><div class="reader-resource-catalog"', 1)
-        changed = changed.replace('</table>\n</div>', '</table>\n</div></details>', 1)
+        start = text.index('<div class="reader-resource-catalog"')
+        end = text.index("</div>", text.index(catalog, start) + len(catalog)) + len("</div>")
+        changed = text[:start] + "<details>" + text[start:end] + "</details>" + text[end:]
     elif mutation == "owner":
         changed = re.sub(r'(<div data-field="entry"><strong><a href="https://github.com/([^/\"]+)/[^\"]+">)([^<]+)', r'\1\2/\3', text, count=1)
     else:

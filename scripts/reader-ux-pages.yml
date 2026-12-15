@@ -1420,9 +1420,9 @@ pages:
           en: {term: Retrieval, label: Retrieval}
           zh-Hans: {term: Retrieval, label: "Retrieval（检索）"}
         - id: rag
-          zh-TW: {term: RAG, label: "RAG（Retrieval-Augmented Generation）"}
-          en: {term: RAG, label: "RAG (Retrieval-Augmented Generation)"}
-          zh-Hans: {term: RAG, label: "RAG（Retrieval-Augmented Generation）"}
+          zh-TW: {term: RAG, label: "Retrieval-Augmented Generation（RAG）"}
+          en: {term: RAG, label: "Retrieval-Augmented Generation (RAG)"}
+          zh-Hans: {term: RAG, label: "Retrieval-Augmented Generation（RAG）"}
         - id: embedding
           zh-TW: {term: Embedding, label: "Embedding（嵌入向量）"}
           en: {term: Embedding, label: Embedding}

@@ -79,14 +79,14 @@ def test_retrieval_is_not_reduced_to_vector_database() -> None:
 
 
 def test_bm25_has_a_plain_meaning_at_the_stage6_encounter() -> None:
-    meanings = {"zh-TW": "按字詞匹配排序的方法", "en": "keyword ranking method",
-                "zh-Hans": "按字词匹配排序的方法"}
+    meanings = {"zh-TW": "關鍵字", "en": "keyword", "zh-Hans": "关键词"}
     for locale, page in PAGES.items():
-        detail = _basic_pipeline_detail(page.read_text(encoding="utf-8"))
-        # Match the first term's meaning regardless of Markdown/HTML emphasis.
-        first = re.match(r"BM25\s*[（(]([^）)]+)[）)]", detail[detail.index("BM25"):])
-        assert first is not None
-        assert meanings[locale] in first.group(1)
+        text = page.read_text(encoding="utf-8")
+        # The same explanation is visible before the catalog and inside the optional diagram.
+        for part in (_basic_pipeline_detail(text), re.sub(r"<details.*?</details>", "", text, flags=re.S)):
+            first = next(line for line in part.splitlines() if "BM25" in line)
+            assert "Best Matching 25" in first
+            assert meanings[locale] in first.lower()
 
 
 def test_stage6_copyable_commands_only_run_the_local_path() -> None:
