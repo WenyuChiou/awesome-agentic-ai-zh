@@ -23,7 +23,7 @@
 ## 📌 學習目標
 
 - 寫一張四欄規則卡，用兩則通知檢查助手有沒有照做。
-- 把重複的 review 流程做成一個只讀 Skill。
+- 把分享講義前的檢查做成一張唯讀 Skill。
 - 分清哪些內容可以共用，哪些檔名、權限與命令要跟著工具調整。
 
 <details markdown="1">
@@ -135,39 +135,94 @@
 沒有任何行數能保證規則一定好。只保留會改變行為的內容；某段只在特定任務使用時，把它移到 Skill 或其他按需文件。
 </details>
 
-只想整理通知，到這裡就完成了。若每次改完專案文件都要做同樣的檢查，可以把步驟存成一張 **Skill（操作卡）**。
+只想整理通知，做到這裡就可以停了。要把講義分享給同學嗎？先查一下連結。
 
+<a id="動手練習-cli-6把重複-review-做成-skill"></a>
 <a id="cli-6"></a>
-### 動手練習 CLI-6：把重複 review 做成 Skill
+### 動手練習 CLI-6：用 Skill 檢查講義連結
 
-**成果：** 你能叫 agent 執行同一套只讀 review，輸出 `PASS` 或具體問題，不會自己 commit、push 或部署。
+**成果**　把每次都要做的檢查寫成一張 **Skill（操作卡）**。助手會找出壞連結，留給你決定怎麼改。
 
-Claude Code 使用 `.claude/skills/review-changes/SKILL.md`；Codex、Gemini CLI、OpenCode 可使用 `.agents/skills/review-changes/SKILL.md`。建立檔案後放入：
+**① 換到 Git 練習專案**
+
+沿用 [A1 的 Git 選做練習](A1-cli-intro.md#cli-1)。選一個不含機密、已提交過 `README.md`（專案說明）的練習專案。先確認最上層沒有 `handout.md`。在這裡執行 `git status --short`。如果有輸出，先停下來，換個乾淨的專案。
+
+**② 存一張操作卡**
+
+先讀完下面的卡片。用文字編輯器依工具建立一個檔案。已有同名檔就換個練習專案，別蓋掉原檔。
+
+- Claude Code 用 `.claude/skills/review-changes/SKILL.md`。
+- Codex、Gemini CLI 或 OpenCode 用 `.agents/skills/review-changes/SKILL.md`。
+
+`name` 是卡片名稱。`description` 說明什麼時候要用它。下面四步會請助手看修改、查問題、回報結果，並且保持唯讀。
 
 ```markdown
 ---
 name: review-changes
-description: Review the current git diff and report concrete risks. Use when the user asks to review local changes.
+description: >
+  Review local Git
+  changes on request.
 ---
 
-1. Read `git diff --no-ext-diff HEAD` without changing files.
-2. Check for secrets, unsafe commands, broken links, and missing verification.
-3. Report `PASS` when no problem is found; otherwise list each problem with its file and reason.
-4. Do not edit, commit, push, deploy, or send messages.
+1. Read the Git diff
+   against HEAD with
+   --no-ext-diff.
+2. Check local links,
+   secrets, unsafe
+   commands and gaps
+   in testing.
+3. Report the file
+   and each problem.
+   List any checks
+   you could not run.
+   Say PASS only if
+   all checks passed.
+4. Never edit, commit,
+   push, deploy or
+   send messages.
 ```
 
-`name` 是操作卡名稱；`description` 告訴 agent 何時拿這張卡。正文才是要照著做的步驟。
+**③ 放一個壞連結**
+
+在 `README.md` 最後加上這一行，存檔就好。
+
+```text
+[講義](handout.md)
+```
+
+記下兩個指令的結果。第一個列出變動的檔案。第二個跟目前的提交（`HEAD`）比對，顯示已追蹤的檔案改了哪幾行。新建的操作卡資料夾可能會顯示 `??`，代表 Git 還沒追蹤它。
+
+```text
+git status --short
+git diff HEAD
+```
+
+**④ 請助手找錯**
+
+在同一個專案開新對話，保持唯讀，貼上這段話。
+
+```text
+請用 review-changes
+檢查這次修改。
+只回報問題。
+別改檔，也別寄出。
+```
+
+**怎樣算成功？** 助手指出 `README.md` 的講義連結找不到 `handout.md`。如果只說 `PASS`（通過），它就漏掉了這個錯誤。
+
+從工具紀錄確認助手用了 `review-changes`。重跑上面兩個指令。結果應該和檢查前相同。有其他變動就先停下來。確認後，自己刪掉剛加的那一行，再用 `git diff -- README.md` 確認沒有差異。操作卡可以留下。
 
 <details markdown="1">
-<summary>展開 CLI-6 的測試、權限與相容說明</summary>
+<summary>助手沒用到操作卡，或想在其他工具共用？</summary>
 
-1. 先讀完 `SKILL.md`，確認沒有下載陌生程式、讀取秘密或改變外部系統的步驟。
-2. 在 demo repo 做一個小文件改動，但不要 commit。請 agent「review my local changes」，觀察它是否找到 Skill；也可依工具文件手動啟用。
-3. 對照 `git diff` 檢查回報。測試後執行 `git status --short`，確認 Skill 沒有偷偷改檔。
-4. 想在多個 CLI 共用時，先共用上面的核心內容，再依每個工具調整資料夾、權限與工具專屬 frontmatter。未知欄位可能被忽略，不要假設所有設定都有效。
+確認檔名和路徑，再依你使用的工具文件手動啟用。先確認助手確實用了這張卡，再判斷它有沒有抓到錯。
+
+想在多個 CLI 共用時，先共用上面的核心內容，再依每個工具調整資料夾、權限與工具專屬 frontmatter。未知欄位可能被忽略，不要假設所有設定都有效。
 
 Claude Code 的 `.claude/commands/<name>.md` 目前仍能建立同名 `/name`，但 Skills 已包含 custom commands，並支援附加檔案與按需載入。新教學使用 Skill；只有維護舊專案時才需要理解 legacy command。
 </details>
+
+完成後到[自我檢查](#a2-check)。CLI-7 和 CLI-8 選做。
 
 <a id="cli-7"></a>
 ### 動手練習 CLI-7：把大任務切成看得見的小步驟
@@ -239,11 +294,13 @@ Claude Code 的 `.claude/commands/<name>.md` 目前仍能建立同名 `/name`，
 
 選讀 · [Elephant–Goldfish](https://github.com/google/elephant-goldfish-model) ⭐⭐⭐⭐（Apache-2.0）示範如何在開工前檢查設計。讓一個 Agent 寫草稿，再讓另一個只讀草稿和引用資料，找出沒講清楚的地方。最後由你決定怎麼改。可先讀官方範例。 <small>授權查核 · 2026-12-11 UTC</small>
 
+<a id="a2-check"></a>
+
 ## ✅ 進 Stage 5 前的自我檢查
 
 - [ ] 我能用自己的話分清專案規則、Skill、單次 prompt。
 - [ ] 我能說出規則卡的用途、限制、核對方式和回報格式，也試過有寫時間和沒寫時間的通知。
-- [ ] 我的 review Skill 只讀取變更，測試後 `git status --short` 沒有多出非預期修改。
+- [ ] 我能確認助手有用到 Skill，找到壞連結，檢查前後的檔案狀態和差異都一樣。
 - [ ] 我知道「共用核心」不等於「所有 CLI 的檔名與權限都一樣」。
 
 四項都做到，就進入 [Stage 5 的 Track A 核心](../../stages/05-claude-code-ecosystem.md#-進入條件與閱讀路線)，先讀 5.1–5.4，再前往 A3。想重練？[CLI-5 練規則](#cli-5)，[CLI-6 練 Skill](#cli-6)。

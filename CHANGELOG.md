@@ -8,6 +8,8 @@ Format: `YYYY-MM-DD · category · 1-line summary (commit-sha)`.
 
 ## 2026-12-15
 
+- **content / A2** · CLI-6 從分享講義前的連結檢查帶出唯讀 Skill。三語列出練習前提、範例、漏報時的判斷與復原方法。完成後可直接前往自我檢查，CLI-7、8 保留選做。
+
 - **links / Stage 5** · VoltAgent 將技能清單改名為 `claude-code-skills`。同步更新三語連結與顯示名稱，保留原推薦度。Chrome DevTools MCP 的授權更新為 BSD-3-Clause，以「儲存」按鈕示範怎麼查問題。重新查核 273 個專案。
 
 - **content / A2** · 三語 CLI-5 沿用 A1 的資料夾，讓讀者用兩則通知測試專案規則。保留 Git 規則卡與復原步驟作為選做練習，補齊五星推薦度說明。原有三張表、各項評分與資源連結不變。

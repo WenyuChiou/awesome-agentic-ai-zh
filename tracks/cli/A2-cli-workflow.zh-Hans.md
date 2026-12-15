@@ -23,7 +23,7 @@
 ## 📌 学习目标
 
 - 写一张四栏规则卡，用两条通知检查助手有没有照做。
-- 把重复的 review 流程做成一个只读 Skill。
+- 把分享讲义前的检查做成一张只读 Skill。
 - 分清哪些内容可以共用，哪些文件名、权限和命令要根据工具调整。
 
 <details markdown="1">
@@ -135,39 +135,94 @@
 没有任何行数能保证规则一定好。只保留会改变行为的内容；某段只在特定任务中使用时，把它移到 Skill 或其他按需文档。
 </details>
 
-只想整理通知，到这里就完成了。如果每次改完项目文档都要做同样的检查，可以把步骤存成一张 **Skill（操作卡）**。
+只想整理通知，做到这里就可以停了。要把讲义分享给同学吗？先查一下链接。
 
+<a id="动手练习-cli-6把重复-review-做成-skill"></a>
 <a id="cli-6"></a>
-### 动手练习 CLI-6：把重复 review 做成 Skill
+### 动手练习 CLI-6：用 Skill 检查讲义链接
 
-**成果：** 你能让 agent 执行同一套只读 review，输出 `PASS` 或具体问题，不会自己 commit、push 或部署。
+**成果**　把每次都要做的检查写成一张 **Skill（操作卡）**。助手会找出失效的链接，留给你决定怎么改。
 
-Claude Code 使用 `.claude/skills/review-changes/SKILL.md`；Codex、Gemini CLI、OpenCode 可以使用 `.agents/skills/review-changes/SKILL.md`。建立文件后放入：
+**① 换到 Git 练习项目**
+
+沿用 [A1 的 Git 选做练习](A1-cli-intro.zh-Hans.md#cli-1)。选一个不含机密、已经提交过 `README.md`（项目说明）的练习项目。先确认根目录没有 `handout.md`。在这里运行 `git status --short`。如果有输出，先停下来，换个干净的项目。
+
+**② 存一张操作卡**
+
+先读完下面的卡片。用文本编辑器根据你使用的工具创建一个文件。已有同名文件就换个练习项目，别覆盖原文件。
+
+- Claude Code 用 `.claude/skills/review-changes/SKILL.md`。
+- Codex、Gemini CLI 或 OpenCode 用 `.agents/skills/review-changes/SKILL.md`。
+
+`name` 是卡片名称。`description` 说明什么时候要用它。下面四步会请助手查看更改、查找问题、报告结果，并且保持只读。
 
 ```markdown
 ---
 name: review-changes
-description: Review the current git diff and report concrete risks. Use when the user asks to review local changes.
+description: >
+  Review local Git
+  changes on request.
 ---
 
-1. Read `git diff --no-ext-diff HEAD` without changing files.
-2. Check for secrets, unsafe commands, broken links, and missing verification.
-3. Report `PASS` when no problem is found; otherwise list each problem with its file and reason.
-4. Do not edit, commit, push, deploy, or send messages.
+1. Read the Git diff
+   against HEAD with
+   --no-ext-diff.
+2. Check local links,
+   secrets, unsafe
+   commands and gaps
+   in testing.
+3. Report the file
+   and each problem.
+   List any checks
+   you could not run.
+   Say PASS only if
+   all checks passed.
+4. Never edit, commit,
+   push, deploy or
+   send messages.
 ```
 
-`name` 是操作卡名称；`description` 告诉 agent 什么时候拿这张卡。正文才是要遵循的步骤。
+**③ 放一个失效的链接**
+
+在 `README.md` 最后加上这一行，保存就好。
+
+```text
+[讲义](handout.md)
+```
+
+记下两条命令的结果。第一条列出变动的文件。第二条跟当前的提交（`HEAD`）对比，显示已跟踪的文件改了哪几行。新建的操作卡文件夹可能会显示 `??`，代表 Git 还没跟踪它。
+
+```text
+git status --short
+git diff HEAD
+```
+
+**④ 请助手找错**
+
+在同一个项目里打开新对话，保持只读，粘贴这段话。
+
+```text
+请用 review-changes
+检查这次修改。
+只报告问题。
+别改文件，也别发送。
+```
+
+**怎样算成功？** 助手指出 `README.md` 的讲义链接找不到 `handout.md`。如果只说 `PASS`（通过），它就漏掉了这个错误。
+
+从工具记录确认助手用了 `review-changes`。再运行上面两条命令。结果应该跟检查前相同。有其他变动就先停下来。确认后，自己删掉刚加的那一行，再用 `git diff -- README.md` 确认没有差异。操作卡可以留下。
 
 <details markdown="1">
-<summary>展开 CLI-6 的测试、权限和兼容说明</summary>
+<summary>助手没用到操作卡，或想在其他工具中共用？</summary>
 
-1. 先完整读完 `SKILL.md`，确认没有下载陌生程序、读取秘密或改变外部系统的步骤。
-2. 在 demo repo 做一个小文档改动，但不要 commit。请 agent“review my local changes”，观察它是否找到 Skill；也可以按照工具文档手动启用。
-3. 对照 `git diff` 检查回报。测试后执行 `git status --short`，确认 Skill 没有偷偷改文件。
-4. 想在多个 CLI 共用时，先共用上面的核心内容，再根据每个工具调整文件夹、权限和工具专属 frontmatter。未知字段可能会被忽略，不要假设每个设置在所有地方都有效。
+确认文件名和路径，再按照你使用的工具文档手动启用。先确认助手确实用了这张卡，再判断它有没有发现错误。
+
+想在多个 CLI 共用时，先共用上面的核心内容，再根据每个工具调整文件夹、权限和工具专属 frontmatter。未知字段可能会被忽略，不要假设每个设置在所有地方都有效。
 
 Claude Code 的 `.claude/commands/<name>.md` 目前仍能建立同名 `/name`，但 Skills 已包含 custom commands，并支持附加文件和按需加载。本教程使用 Skill；只有维护旧项目时才需要理解 legacy command。
 </details>
+
+完成后去做[自我检查](#a2-check)。CLI-7 和 CLI-8 选做。
 
 <a id="cli-7"></a>
 ### 动手练习 CLI-7：把大任务拆成看得见的小步骤
@@ -239,11 +294,13 @@ Claude Code 的 `.claude/commands/<name>.md` 目前仍能建立同名 `/name`，
 
 选读 · [Elephant–Goldfish](https://github.com/google/elephant-goldfish-model) ⭐⭐⭐⭐（Apache-2.0）示范如何在开工前检查设计。让一个 Agent 写草稿，再让另一个只读草稿和引用材料，找出没说清楚的地方。最后由你决定怎么改。可先读官方示例。 <small>许可核查 · 2026-12-11 UTC</small>
 
+<a id="a2-check"></a>
+
 ## ✅ 进入 Stage 5 前的自我检查
 
 - [ ] 我能用自己的话分清项目规则、Skill、单次 prompt。
 - [ ] 我能说出规则卡的用途、限制、核对方式和汇报格式，也试过写了时间和没写时间的通知。
-- [ ] 我的 review Skill 只读取变更，测试后 `git status --short` 没有多出非预期修改。
+- [ ] 我能确认助手使用了 Skill，找到了失效的链接，检查前后的文件状态和差异都一样。
 - [ ] 我知道“共用核心”不等于“所有 CLI 的文件名和权限都一样”。
 
 四项都做到，就进入 [Stage 5 的 Track A 核心](../../stages/05-claude-code-ecosystem.zh-Hans.md#-进入条件与阅读路径)，先读 5.1–5.4，再前往 A3。想再练一次？[CLI-5 练规则](#cli-5)，[CLI-6 练 Skill](#cli-6)。

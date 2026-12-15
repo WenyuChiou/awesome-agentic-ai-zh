@@ -2306,14 +2306,14 @@ pages:
           anchor: 动手练习-cli-5做一张最小项目规则卡
       cli-6:
         zh-TW:
-          heading: "動手練習 CLI-6：把重複 review 做成 Skill"
-          anchor: 動手練習-cli-6把重複-review-做成-skill
+          heading: "動手練習 CLI-6：用 Skill 檢查講義連結"
+          anchor: 動手練習-cli-6用-skill-檢查講義連結
         en:
-          heading: "Hands-on exercise CLI-6: Turn a repeated review into a Skill"
-          anchor: hands-on-exercise-cli-6-turn-a-repeated-review-into-a-skill
+          heading: "Hands-on exercise CLI-6: Check a handout link with a Skill"
+          anchor: hands-on-exercise-cli-6-check-a-handout-link-with-a-skill
         zh-Hans:
-          heading: "动手练习 CLI-6：把重复 review 做成 Skill"
-          anchor: 动手练习-cli-6把重复-review-做成-skill
+          heading: "动手练习 CLI-6：用 Skill 检查讲义链接"
+          anchor: 动手练习-cli-6用-skill-检查讲义链接
       cli-7:
         zh-TW:
           heading: "動手練習 CLI-7：把大任務切成看得見的小步驟"

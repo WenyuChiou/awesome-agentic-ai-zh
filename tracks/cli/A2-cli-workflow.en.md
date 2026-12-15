@@ -23,7 +23,7 @@ Save that rule in your **project instructions**. Start a new chat in the same fo
 ## 📌 Learning Goals
 
 - Write a four-part rule card and test it with two messages.
-- Turn a repeated review process into a read-only Skill.
+- Make a read-only Skill to check a handout link before sharing.
 - Tell apart what can be shared from filenames, permissions, and commands that must be adjusted for each tool.
 
 <details markdown="1">
@@ -142,39 +142,95 @@ This card should contain only what must be known every time. Do not pack long tu
 No line count can guarantee that rules are good. Keep only content that changes behavior; move a section used only for a specific task into a Skill or another on-demand document.
 </details>
 
-If you only wanted to draft reminders, you can stop here. If you run the same checks after every documentation edit, you can save those steps as a **Skill**.
+If you only need a reminder, you can stop here. Sharing the handout with your class? Check the link first.
 
+<a id="hands-on-exercise-cli-6-turn-a-repeated-review-into-a-skill"></a>
 <a id="cli-6"></a>
-### Hands-on exercise CLI-6: Turn a repeated review into a Skill
+### Hands-on exercise CLI-6: Check a handout link with a Skill
 
-**Outcome:** You can ask the agent to run the same read-only review and output `PASS` or concrete problems without committing, pushing, or deploying by itself.
+**Outcome**　Save the checks you repeat before sharing as a **Skill**. Your assistant spots a broken link. You decide how to fix it.
 
-Claude Code uses `.claude/skills/review-changes/SKILL.md`; Codex, Gemini CLI, and OpenCode can use `.agents/skills/review-changes/SKILL.md`. After creating the file, put in:
+**① Switch to a Git practice project**
+
+Use the project from [A1’s optional Git exercise](A1-cli-intro.en.md#cli-1). Choose a project with no secrets and a committed `README.md` (the project description). Check that the top folder contains no `handout.md`. Run `git status --short` there. If you see any output, stop and choose a clean project.
+
+**② Save the Skill**
+
+Read the card below first. Use a text editor to create just one file for your tool. If the file already exists, switch projects to avoid overwriting it.
+
+- Claude Code uses `.claude/skills/review-changes/SKILL.md`.
+- Codex, Gemini CLI, or OpenCode can use `.agents/skills/review-changes/SKILL.md`.
+
+`name` identifies the Skill. `description` tells the assistant when to use it. The four steps tell it to read the changes, look for problems, report the results and stay read-only.
 
 ```markdown
 ---
 name: review-changes
-description: Review the current git diff and report concrete risks. Use when the user asks to review local changes.
+description: >
+  Review local Git
+  changes on request.
 ---
 
-1. Read `git diff --no-ext-diff HEAD` without changing files.
-2. Check for secrets, unsafe commands, broken links, and missing verification.
-3. Report `PASS` when no problem is found; otherwise list each problem with its file and reason.
-4. Do not edit, commit, push, deploy, or send messages.
+1. Read the Git diff
+   against HEAD with
+   --no-ext-diff.
+2. Check local links,
+   secrets, unsafe
+   commands and gaps
+   in testing.
+3. Report the file
+   and each problem.
+   List any checks
+   you could not run.
+   Say PASS only if
+   all checks passed.
+4. Never edit, commit,
+   push, deploy or
+   send messages.
 ```
 
-`name` is the instruction-card name; `description` tells the agent when to take the card. The body is the set of steps to follow.
+**③ Add a broken link**
+
+Add this line to the end of `README.md`. Save the file.
+
+```text
+[Handout](handout.md)
+```
+
+Keep both results. The first command lists changed files. The second shows how tracked files differ from the current commit (`HEAD`). A new Skill folder may show up with `??`, which means Git is not tracking it yet.
+
+```text
+git status --short
+git diff HEAD
+```
+
+**④ Ask the assistant to find the problem**
+
+Start a new chat in the same project. Stay in read-only mode and paste this request.
+
+```text
+Use review-changes
+to check my changes.
+Report issues only.
+Do not edit or send
+anything.
+```
+
+**What counts as success?** The assistant points out that the handout link in `README.md` leads to a missing file, `handout.md`. If it only reports `PASS`, it missed the problem.
+
+Check that the tool shows it used `review-changes`. Run both commands again. The output should match what you saw before the review. Stop if anything else changed. Otherwise, remove the line you added yourself. Run `git diff -- README.md` to check that no differences remain. Keep the Skill.
 
 <details markdown="1">
-<summary>Expand CLI-6 testing, permissions, and compatibility notes</summary>
+<summary>Did the assistant skip the Skill? Want to share it across tools?</summary>
 
-1. Read `SKILL.md` all the way through first, confirming that it does not download unfamiliar programs, read secrets, or change external systems.
-2. Make a small documentation change in the demo repo, but do not commit it. Ask the agent to “review my local changes” and observe whether it finds the Skill; you can also enable it manually according to the tool’s documentation.
-3. Compare the report with `git diff`. Run `git status --short` after testing to confirm that the Skill did not quietly change files.
-4. To share one Skill across multiple CLIs, share the core content above first, then adjust the folders, permissions, and tool-specific frontmatter for each tool. Unknown fields may be ignored; do not assume every setting is valid everywhere.
+Check the file name and path, then follow your tool’s instructions to activate the Skill manually. Confirm the assistant used the Skill before judging whether it found the problem.
+
+To share one Skill across multiple CLIs, share the core content above first, then adjust the folders, permissions, and tool-specific frontmatter for each tool. Unknown fields may be ignored; do not assume every setting is valid everywhere.
 
 Claude Code’s `.claude/commands/<name>.md` can still create a same-named `/name`, but Skills already include custom commands and support attached files and on-demand loading. This tutorial uses Skills; understand legacy commands only when maintaining an older project.
 </details>
+
+Go to the [self-check](#a2-check) when you’re done. CLI-7 and CLI-8 are optional.
 
 <a id="cli-7"></a>
 ### Hands-on exercise CLI-7: Break a large task into visible small steps
@@ -246,11 +302,13 @@ These five groups are organized by task. `⭐⭐⭐⭐⭐` is our teaching recom
 
 Optional · [Elephant–Goldfish](https://github.com/google/elephant-goldfish-model) ⭐⭐⭐⭐ (Apache-2.0) shows how to check a design before building. One Agent writes the draft. Another reads only the draft and referenced material to find what is unclear. You decide what to change. Start by reading the official example. <small>License checked · 2026-12-11 UTC</small>
 
+<a id="a2-check"></a>
+
 ## ✅ Self-check before Stage 5
 
 - [ ] I can distinguish project instructions, Skill, and one-off prompt in my own words.
 - [ ] I can explain the goal, limits, checks and report format. I tested messages with and without an explicit deadline time.
-- [ ] My review Skill reads changes only; after testing, `git status --short` shows no unexpected modifications.
+- [ ] I verified that the assistant used the Skill, found the broken link and left the file status and diff unchanged.
 - [ ] I know that a “shared core” does not mean every CLI has the same filenames and permissions.
 
 Once all four are done, go to the [Stage 5 Track A core](../../stages/05-claude-code-ecosystem.en.md#-entry-requirements-and-reading-paths), read 5.1–5.4, then continue to A3. To practice again, revisit [CLI-5 for rules](#cli-5) or [CLI-6 for Skills](#cli-6).
