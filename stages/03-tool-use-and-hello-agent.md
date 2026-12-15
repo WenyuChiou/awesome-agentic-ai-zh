@@ -24,39 +24,31 @@ Stage 2 提過，缺了資料就別讓模型猜。這次，模型會請你的程
 
 ## 🧩 先認識八個核心詞
 
-### **Tool Use（工具使用）**
-
-模型可以請程式查資料或執行動作。這裡由你的程式決定要不要執行，模型不能直接操作你的電腦。
-
-### **Function Calling（函式呼叫）**
-
-模型把「查台北氣溫」寫成程式看得懂的請求，列出函式名稱和要傳進去的資料。這些資料叫 **參數**。
-
-### **Tool Schema（工具綱要）**
-
-就像一張空白表單，先寫好工具名稱、用途、必填欄位和型別。天氣工具要填城市和單位。
+<div class="reader-core-terms">
+<table align="center">
+<thead><tr><th scope="col" width="128" align="center">先處理什麼</th><th scope="col" width="232">核心詞</th><th scope="col">白話說法</th><th scope="col">這一章怎麼用</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">誰能動手</th><td><a id="tool-use工具使用"></a><strong>Tool Use（工具使用）</strong></td><td>請程式代勞，就像請人查天氣。</td><td>程式決定能不能查，模型不能直接操作你的電腦。</td></tr>
+<tr><td><a id="function-calling函式呼叫"></a><strong>Function Calling（函式呼叫）</strong></td><td>寫一張給程式的請求單。</td><td>列出函式名稱和要傳入的資料。這些資料叫<strong>參數</strong>。</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">怎麼查</th><td><a id="tool-schema工具綱要"></a><strong>Tool Schema（工具綱要）</strong></td><td>一張空白表單，列出工具名稱、用途、必填欄位和型別。</td><td>查天氣要填城市和單位。程式還要檢查內容和權限。</td></tr>
+<tr><td><a id="tool-call工具請求"></a><strong>Tool Call（工具請求）</strong></td><td>模型填好的表單。</td><td>請 <code>get_weather</code> 查台北，單位填 <code>celsius</code>（攝氏）。只執行允許清單（<strong>allowlist</strong>）上的工具。</td></tr>
+<tr><td><a id="tool-result工具結果"></a><strong>Tool Result（工具結果）</strong></td><td>工具查完後送來的結果。</td><td>用請求編號（<strong>call ID</strong>）把 26°C 對應到原本的問題。查不到就回報錯誤。</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">怎麼回答</th><td><a id="agent-loopagent-執行迴圈"></a><strong>Agent Loop（Agent 執行迴圈）</strong></td><td>看完結果，決定要回答還是再查一次。</td><td>程式每次都得檢查請求，到了次數上限就停。</td></tr>
+<tr><td><a id="reactreasoning--acting"></a><strong>ReAct（Reasoning + Acting）</strong></td><td>決定下一步，做了再看結果。</td><td>查到攝氏溫度後，再決定是否換算成華氏。只記錄動作（action）和觀察結果（observation）。</td></tr>
+<tr><td><a id="structured-output結構化輸出"></a><strong>Structured Output（結構化輸出）</strong></td><td>把已有的資料填進固定欄位。</td><td>把台北和 26°C 分開填。格式對，數字仍可能錯。拒答或回答不完整時要另外處理。</td></tr>
+</tbody>
+</table>
+</div>
 
 程式用 **JSON（JavaScript Object Notation）** 這種文字格式交換資料，用 **JSON Schema** 說明填寫規則。程式仍要檢查內容和權限。
 
-### **Tool Call（工具請求）**
+工具帶回的文字只能當資料，不能當成新指令。記錄動作和結果就好，不要求模型輸出內部思考過程（Chain-of-Thought）。
 
-這是模型填好的表單。例如呼叫 `get_weather`，城市填「台北」，單位填 `celsius`（攝氏）。程式只執行事先允許的工具，這份清單叫 **allowlist**。
-
-### **Tool Result（工具結果）**
-
-工具回傳 26°C。程式用請求編號（**call ID**）對應原本的查詢，查不到氣溫就回報錯誤。工具帶回的文字只能當資料，不能當成新指令。
-
-### **Agent Loop（Agent 執行迴圈）**
-
-模型拿到結果後，可以回答，也可以再請工具幫忙。程式每次都要檢查，到了次數上限就停。一次來回是 `model → tool call → execute → tool result → model`。
-
-### **ReAct（Reasoning + Acting）**
-
-先決定下一步，採取行動（action），再看結果（observation）。例如先查到攝氏溫度，再決定要不要換算成華氏。這裡借用 ReAct 的做法，只記錄動作和結果，不要求模型輸出內部思考過程（Chain-of-Thought）。
-
-### **Structured Output（結構化輸出）**
-
-已經知道是 26°C，只想讓模型把城市和氣溫填進固定欄位，就用結構化輸出。格式正確，數字仍可能錯。遇到拒答或回答被截斷，也要另外處理。
+一次來回是 `model → tool call → execute → tool result → model`。
 
 ![Tool Use 六步圖：模型提出 Tool Call，程式驗證並執行，再把 Tool Result 送回模型。](../resources/diagrams/tool-use-loop.png)
 

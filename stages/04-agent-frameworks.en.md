@@ -19,14 +19,27 @@ Sketch the steps first. Mark the decisions the model can make and the rules your
 
 ## 🧩 Eight Core Terms First
 
-- **Workflow / Workflow Graph** First look up facts, then write a draft and wait for approval. That sequence is a workflow. Draw it as a graph with a **node** for each step and an **edge** pointing to the next one.
-- **Framework** A toolbox with ready-made ways to connect steps and save progress.
-- **Agent** An assistant working toward a goal. It can decide to search again, while your program blocks publication until you approve.
-- **Orchestration** Deciding who looks up facts, who writes, what they pass along, and where to resume if something fails.
-- **State** The working notes for this task, including the facts, current draft, and your decision.
-- **Checkpoint** A saved copy of that state so the workflow can pick up where it paused.
-- **Handoff** Passing a task to another assistant with just the information and permissions it needs.
-- **Human-in-the-loop (HITL)** Before publishing, the program pauses and waits for your decision.
+<div class="reader-core-terms">
+<table align="center">
+<thead><tr><th scope="col" width="128" align="center">Question</th><th scope="col">Term</th><th scope="col">In plain language</th><th scope="col">In this chapter</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">What’s the plan?</th><td><strong>Workflow / Workflow Graph</strong></td><td>A workflow is a sequence of steps. A graph maps them out.</td><td>Look up facts, draft the Taipei guide, then pause for approval. Each step is a <strong>node</strong>. An <strong>edge</strong> points to the next step.</td></tr>
+<tr><td><strong>Framework</strong></td><td>A ready-made toolbox.</td><td>Use it to connect the lookup to the writing step and save progress.</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Who does what?</th><td><strong>Agent</strong></td><td>An assistant that picks a next step based on the goal.</td><td>It can decide to search again. Your program controls whether it can publish.</td></tr>
+<tr><td><strong>Orchestration</strong></td><td>An editor assigning work.</td><td>Decide who looks up facts, who writes, what they pass along, and where to resume if something fails.</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">How do we pick up later?</th><td><strong>State</strong></td><td>Working notes for this task.</td><td>Keep the facts, the current draft, and your decision together.</td></tr>
+<tr><td><strong>Checkpoint</strong></td><td>A saved copy of those notes.</td><td>Save the draft before pausing so the work can continue after your decision.</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Who takes over?</th><td><strong>Handoff</strong></td><td>Pass a task to another assistant.</td><td>Give the writer only the facts and permissions it needs.</td></tr>
+<tr><td><strong>Human-in-the-loop (HITL)</strong></td><td>A person makes the important decision.</td><td>Stop and ask before publishing. Without your approval, the draft stays put.</td></tr>
+</tbody>
+</table>
+</div>
 
 <a id="-first-separate-loop-framework-and-graph"></a>
 ## 🧭 First Separate Loop, Graph, and Framework
@@ -36,16 +49,16 @@ Sketch the steps first. Mark the decisions the model can make and the rules your
 | Term | What do you need to decide? | In the Taipei guide |
 |:---|:---|:---|
 | **Agent Loop** | Do I need another search? | Check the result before deciding whether to continue |
-| **Workflow Graph** | Which step comes next? | Draft if you have enough facts, otherwise search first |
+| **Workflow Graph** | Which step comes next? | Pick a branch based on the current state. Draft if you have enough facts, otherwise search first |
 | **Agent Framework** | What can I reuse? | Use built-in tools to save the draft and progress |
 | **Loop Engineering** | When should I stop trying? | Stop and explain what’s missing |
-| **Production orchestration** | What if the connection drops? | Resume and check that the guide wasn’t published twice |
+| **Production orchestration** | What else matters when others use it? | In Stage 7, set a budget, check the result, and monitor each step. Ask a person to approve publication. Recover after a lost connection without publishing twice. |
 
 </div>
 
 One round trip in Stage 3 was `model → tool call → execute → tool result → model`. The lookup step in your graph can contain that whole loop.
 
-Start with one Agent. If you split the work across assistants (**Multi-Agent**), plan their handoffs. You may also see the term **Graph Engineering**. Its meaning varies. Stage 7 covers testing, tracing, and recovery.
+Start with one Agent. If you split the work across assistants (**Multi-Agent**), plan their handoffs. You may also see the term **Graph Engineering**. Its meaning varies.
 
 ## 🗺️ Start with This Choice Map
 

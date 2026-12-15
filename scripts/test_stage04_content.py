@@ -252,3 +252,39 @@ def test_project_list_keeps_ratings_next_to_names_on_phones(page: Path) -> None:
         if cells:
             assert len(cells) == 4 and "<a " in cells[0]
             assert re.fullmatch(r'<span data-field="rating">⭐{2,5}</span>', cells[1])
+
+
+@pytest.mark.parametrize("page", [*STAGE3.values(), *STAGE4.values()])
+def test_terms_are_grouped_before_the_diagram(page: Path) -> None:
+    text = _without_closed_details(page.read_text(encoding="utf-8"))
+    section = text.split("## 🧩", 1)[1].split("![", 1)[0]
+    assert '<div class="reader-core-terms">' in section
+    table = section.split("<table", 1)[1].split("</table>", 1)[0]
+    assert table.count('scope="col"') == 4
+    groups = re.findall(r"<tbody>(.*?)</tbody>", table, re.DOTALL)
+    assert len(groups) >= 2 and table.count("<tr>") == 9
+    for group in groups:
+        rows = re.findall(r"<tr>(.*?)</tr>", group, re.DOTALL)
+        assert f'scope="rowgroup" rowspan="{len(rows)}"' in rows[0]
+        for row in rows:
+            assert row.count("<td>") == 3 and "<strong>" in row.split("</td>", 1)[0]
+    if page in STAGE3.values():
+        locale = next(key for key, value in STAGE3.items() if value == page)
+        # Bookmarks to the original headings still need to land on the same term.
+        expected = {
+            "zh-TW": (
+                "tool-use工具使用 function-calling函式呼叫 tool-schema工具綱要 tool-call工具請求 "
+                "tool-result工具結果 agent-loopagent-執行迴圈 reactreasoning--acting structured-output結構化輸出"
+            ),
+            "zh-Hans": (
+                "tool-use工具使用 function-calling函数调用 tool-schema工具纲要 tool-call工具请求 "
+                "tool-result工具结果 agent-loopagent-执行循环 reactreasoning--acting structured-output结构化输出"
+            ),
+            "en": "tool-use function-calling tool-schema tool-call tool-result agent-loop react structured-output",
+        }
+        assert re.findall(r'<a id="([^"]+)"></a>', table) == expected[locale].split()
+    else:
+        bridge = next(s for s in section.splitlines() if s.startswith("| **Production orchestration"))
+        assert "Stage 7" in bridge
+        for term in ("預算|预算|budget", "檢查|检查|check", "監看|监看|monitor", "復原|恢复|recover", "同意|approve"):
+            assert re.search(term, bridge, re.I)

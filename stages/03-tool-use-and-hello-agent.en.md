@@ -24,39 +24,31 @@ After [Stage 2](02-prompt-engineering.en.md), you’re ready if you can run Pyth
 
 ## 🧩 Eight Core Terms First
 
-### **Tool Use**
-
-A model can ask your program to look something up or take an action. Your program decides whether to run the tool. The model has no direct access to your computer in this example.
-
-### **Function Calling**
-
-The model turns “check the temperature in Taipei” into a request your program can read. It gives the function name and the values to pass in, called **arguments**.
-
-### **Tool Schema**
-
-Think of a blank form. It lists the tool’s name, purpose, required fields, and data types. The weather tool needs a city and a unit.
+<div class="reader-core-terms">
+<table align="center">
+<thead><tr><th scope="col" width="128" align="center">Question</th><th scope="col">Term</th><th scope="col">In plain language</th><th scope="col">In this chapter</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Who can act?</th><td><a id="tool-use"></a><strong>Tool Use</strong></td><td>Ask a program for help, like asking someone to check the weather.</td><td>Your program decides whether to run the tool. The model has no direct access to your computer here.</td></tr>
+<tr><td><a id="function-calling"></a><strong>Function Calling</strong></td><td>A request your program can read.</td><td>Name the function and give it the values it needs. Those values are the <strong>arguments</strong>.</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">How do we look it up?</th><td><a id="tool-schema"></a><strong>Tool Schema</strong></td><td>A blank form with the tool’s name, purpose, required fields, and data types.</td><td>The weather tool needs a city and a unit. Your program still checks the values and permissions.</td></tr>
+<tr><td><a id="tool-call"></a><strong>Tool Call</strong></td><td>The form the model filled out.</td><td>Ask <code>get_weather</code> about Taipei in <code>celsius</code>. Only run tools on your approved list (the <strong>allowlist</strong>).</td></tr>
+<tr><td><a id="tool-result"></a><strong>Tool Result</strong></td><td>The answer the tool sends back.</td><td>Use the request identifier (<strong>call ID</strong>) to match 26°C to the right question. Report an error if the lookup fails.</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">How do we answer?</th><td><a id="agent-loop"></a><strong>Agent Loop</strong></td><td>Read the result and decide whether to answer or look again.</td><td>Your program checks every request and stops at the turn limit.</td></tr>
+<tr><td><a id="react"></a><strong>ReAct</strong></td><td>Reasoning + Acting. Choose a step, act, and see what happened.</td><td>After getting the Celsius reading, decide whether to convert to Fahrenheit. Log only the action and its result (the observation).</td></tr>
+<tr><td><a id="structured-output"></a><strong>Structured Output</strong></td><td>Fill in fixed fields with facts you have.</td><td>Put Taipei and 26°C in separate fields. A valid format can contain a wrong number. Handle refusals and incomplete answers separately.</td></tr>
+</tbody>
+</table>
+</div>
 
 Programs exchange data as text in **JavaScript Object Notation (JSON)**. **JSON Schema** describes how to fill in the form. Your program still has to check the values and permissions.
 
-### **Tool Call**
+Treat text from tools as data. Never let it override your instructions. Log actions and results without asking for the model’s private chain of thought.
 
-Here’s the completed form. Call `get_weather` with Taipei as the city and `celsius` as the unit. Your program runs only tools on a list you’ve approved, called an **allowlist**.
-
-### **Tool Result**
-
-The tool returns 26°C. Your program uses a request identifier (the **call ID**) to match the result to the request. If the lookup fails, it reports an error. Treat any text the tool brings back as data. Never let it override your instructions.
-
-### **Agent Loop**
-
-After seeing the result, the model can answer or ask for another tool. Your program checks each request and stops at the turn limit. One round trip looks like this: `model → tool call → execute → tool result → model`.
-
-### **ReAct**
-
-Choose a step, take an action, and look at the result (the observation). For example, after getting a temperature in Celsius, decide whether to convert it to Fahrenheit. This loop borrows from ReAct (Reasoning + Acting). Log actions and results without asking for the model’s private chain of thought.
-
-### **Structured Output**
-
-Already know it’s 26°C? Ask for the city and temperature in fixed fields. The format can be correct even when the number is wrong. Handle refusals and incomplete answers separately.
+Here’s one complete round trip. `model → tool call → execute → tool result → model`.
 
 ![Tool Use loop: the model proposes a Tool Call; the app validates and runs the tool; the Tool Result returns to the model.](../resources/diagrams/tool-use-loop.en.png)
 

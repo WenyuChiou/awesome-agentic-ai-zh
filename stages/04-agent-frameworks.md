@@ -19,14 +19,27 @@ Stage 3 的助手會查天氣了。現在換它寫簡介。資料夠了，還要
 
 ## 🧩 先認識八個核心詞
 
-- **Workflow（工作流程）／Workflow Graph（工作流程圖）** 先查資料，再寫草稿，最後等你確認。把這些步驟畫出來就是流程圖。每一步叫 **節點（node）**，指向下一步的線叫 **連線（edge）**。
-- **Framework（框架）** 像工具箱，提供串接步驟、保存進度的現成工具。
-- **Agent（代理程式）** 按目標辦事的助手。它可以判斷要不要再查。你沒同意，程式就不能讓它發布。
-- **Orchestration（編排）** 安排誰查資料、誰寫稿、資料交給誰，出錯時回到哪一步。
-- **State（狀態）** 流程用的筆記，記著查到的資料、目前的草稿和你的決定。
-- **Checkpoint（檢查點）** 把當下的狀態存起來，讓流程暫停後能接著做。
-- **Handoff（交接）** 換另一個助手接手時，把任務和必要資料交給它，只給它需要的權限。
-- **Human-in-the-loop（HITL，人在迴圈中）** 到了發布這一步，程式必須停下來等你決定。
+<div class="reader-core-terms">
+<table align="center">
+<thead><tr><th scope="col" width="128" align="center">先處理什麼</th><th scope="col" width="232">核心詞</th><th scope="col">白話說法</th><th scope="col">這一章怎麼用</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">先畫路線</th><td><strong>Workflow（工作流程）／Workflow Graph（工作流程圖）</strong></td><td>工作流程是做事的順序，畫出來就是流程圖。</td><td>查資料、寫台北旅遊簡介、暫停等你確認，每一步都是<strong>節點（node）</strong>。<strong>連線（edge）</strong>指向下一步。</td></tr>
+<tr><td><strong>Framework（框架）</strong></td><td>現成的工具箱。</td><td>用它把查資料和寫草稿接起來，還能保存進度。</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">誰來做</th><td><strong>Agent（代理程式）</strong></td><td>能按目標決定下一步的助手。</td><td>它可以判斷要不要再查，能不能發布由程式把關。</td></tr>
+<tr><td><strong>Orchestration（編排）</strong></td><td>像編輯分派工作。</td><td>安排誰查資料、誰寫稿、交接哪些資料，出錯時從哪一步繼續。</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">怎麼接著做</th><td><strong>State（狀態）</strong></td><td>這次工作的筆記。</td><td>記下查到的資料、目前的草稿和你的決定。</td></tr>
+<tr><td><strong>Checkpoint（檢查點）</strong></td><td>把筆記存成一份進度紀錄。</td><td>寫完草稿先存起來，等你確認後就能接著做。</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">交給誰</th><td><strong>Handoff（交接）</strong></td><td>把工作交給另一個助手。</td><td>交給寫稿助手時，只給它需要的資料和權限。</td></tr>
+<tr><td><strong>Human-in-the-loop（HITL，人在迴圈中）</strong></td><td>重要決定留給人。</td><td>發布前一定要停下來問你。你沒同意，就不能發布。</td></tr>
+</tbody>
+</table>
+</div>
 
 <a id="-先分清loopframework-與-graph"></a>
 ## 🧭 先分清：Loop、Graph 與 Framework
@@ -36,16 +49,16 @@ Stage 3 的助手會查天氣了。現在換它寫簡介。資料夠了，還要
 | 名稱 | 要回答的問題 | 拿台北簡介來試 |
 |:---|:---|:---|
 | **Agent Loop** | 還需要查嗎？ | 查一次、看結果，再決定要不要繼續 |
-| **Workflow Graph** | 接下來往哪走？ | 資料夠就寫稿，缺資料就先查 |
+| **Workflow Graph** | 接下來往哪走？ | 看目前的狀態（state）選分支（branch）。資料夠就寫稿，缺資料就先查 |
 | **Agent Framework** | 有哪些現成工具能用？ | 用框架保存草稿和進度 |
 | **Loop Engineering** | 試幾次就該停？ | 查不到就停，說明缺了什麼 |
-| **Production orchestration（上線編排）** | 中途斷線怎麼辦？ | 恢復進度，確認同一篇沒有發布兩次 |
+| **Production orchestration（上線編排）** | 交給別人用前，還要做什麼？ | Stage 7 會教你設預算、檢查結果、監看每一步，發布前要有人同意。斷線後要能復原，確認同一篇不會發兩次。 |
 
 </div>
 
 Stage 3 的一次來回是 `model → tool call → execute → tool result → model`。流程圖裡的「查資料」就可以包含這段迴圈。
 
-先用一個 Agent 試。要讓多個助手分工（**Multi-Agent**），再設計交接。你也可能看到 **Graph Engineering** 這個說法，各家用法不同。Stage 7 會再談怎麼測試、追查和復原。
+先從一個 Agent 開始。需要多個助手分工（**Multi-Agent**）時，再設計交接。你也可能看到 **Graph Engineering** 這個說法，各家用法不同。
 
 ## 🗺️ 先看一張選擇地圖
 
