@@ -108,6 +108,21 @@ def test_icon_movement_has_a_specific_learning_meaning_and_shared_timing():
     assert len({banner.icon_css() for _ in banner.LOCALES}) == 1
 
 
+@pytest.mark.parametrize("locale", banner.LOCALES)
+def test_dark_roadmap_uses_the_same_station_labels_and_app_entry(locale):
+    dark = load("build_dark_roadmap", "build-dark-roadmap.py")
+    labels = dark.LABELS[locale]
+    numbers = set(banner.WINDOWS) - {"base", "s5", "s8"}
+    assert set(labels["stops"]) == numbers
+    rendered = ET.fromstring(dark.render(locale))
+    lines = [node.text for node in rendered.iter(SVG + "text")]
+    for label in (*labels["stops"].values(), *labels["s5"], *labels["s8"], labels["roles"]):
+        assert label in lines
+    assert all(any(label in line for line in lines) for label in labels["app"])
+    assert "App" in labels["app"][0] or "app" in labels["app"][0]
+    assert lines.count(labels["shared"]) == 2
+
+
 def test_small_traditional_chinese_cursor_crop_covers_its_left_edge():
     # Independent visual review found this white edge left stationary at 2.46s.
     index = list(banner.ICON_MOTION).index("cli-small")

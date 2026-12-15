@@ -4,11 +4,11 @@
 
 <div align="center" markdown="1">
 
-![兩條路線共用 Stage 0–2。走 A 使用現成的 Agent，走 B 打造自己的 Agent。五個角色依需要選讀。](resources/diagrams/banner.svg)
+![路線 A 可直接用個人助手 App。終端機課程和路線 B 的開發課程從 Stage 0–2 開始，也可直接選角色練習。](resources/diagrams/banner.svg)
 
 # awesome-agentic-ai-zh
 
-**用好現成的 AI Agent，或從零打造自己的助手。**
+**用好 AI 助手，或自己打造一個。**
 
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat)](LICENSE)
 [![繁中](https://img.shields.io/badge/語言-繁體中文-red?style=flat)](README.md)
@@ -33,19 +33,20 @@
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="你想做什麼？">
 <table align="center">
-<thead><tr><th scope="col">你想做什麼？</th><th scope="col">第一步</th></tr></thead>
+<thead><tr><th scope="col" width="130">路線</th><th scope="col">第一步</th></tr></thead>
 <tbody>
-<tr><td><strong>用現成的 Agent</strong></td><td>請手邊的 AI 助手<a href="branches/for-everyday-users.md#-第一個練習把虛構訊息變成可核對的提醒">把一則訊息寫成提醒草稿</a>，免寫程式。</td></tr>
-<tr><td><strong>打造自己的 Agent</strong></td><td>跟著 <a href="stages/01-llm-basics.md">Stage 1</a> 用程式問語言模型一個問題。</td></tr>
+<tr><td><strong>A · 使用助手</strong></td><td>用 AI App <a href="branches/for-everyday-users.md#-第一個練習把虛構訊息變成可核對的提醒">把訊息整理成提醒草稿</a>，免寫程式。</td></tr>
+<tr><td><strong>B · 打造助手</strong></td><td>到 <a href="stages/01-llm-basics.md">Stage 1</a>，寫程式向 AI 提問。</td></tr>
 </tbody>
 </table>
 </div>
 
-提醒練習裡只說「星期五前交」。助手有把時間標成「待確認」嗎？再確認它只寫了草稿，沒送出。
+> **提醒寫對了嗎？** 「星期五前交」沒說幾點。檢查時間是否標為「待確認」，草稿是否還沒送出。
 
-- 想讓助手讀取行事曆？[先了解個人 Agent 的權限](branches/for-everyday-users.md#-個人-agent先交代目標與邊界)。
-- 第一次寫程式？到 [Stage 0](stages/00-foundations.md) [用 Python 從公開 API 讀取資料](stages/00-foundations.md#first-local-exercise)。
-- 想在終端機用 Agent（CLI Agent），或用 API 呼叫[大型語言模型（LLM）](stages/01-llm-basics.md)？看[設定指南](resources/setup-guide.md)。
+- 想讓個人助手（Personal Agent）查行事曆？[先看它能讀什麼、能改什麼](branches/for-everyday-users.md#-個人-agent先交代目標與邊界)。
+- 想在終端機下指令？[到 A1 試用命令列介面（CLI）](tracks/cli/A1-cli-intro.md)，改一行再還原。
+- 第一次寫程式？先看 [Stage 0](stages/00-foundations.md)，[用 Python 從公開 API 讀取資料](stages/00-foundations.md#first-local-exercise)。
+- 要安裝 CLI Agent 或設定[大型語言模型（LLM）](stages/01-llm-basics.md) 的 API？看[設定指南](resources/setup-guide.md)。
 
 <details markdown="1">
 <summary>💻 展開：下載到本機</summary>
@@ -55,15 +56,13 @@ git clone https://github.com/WenyuChiou/awesome-agentic-ai-zh.git
 cd awesome-agentic-ai-zh
 ```
 
-下載後先開啟 `stages/00-foundations.md`，或依上表直接前往適合你的第一站。
-
 </details>
 
 <a id="從-stage-0-到-stage-8另有-stage-75-閱讀站"></a>
 ## 🗺️ 課程地圖
 
-- 想先動手？[從五個練習挑一個](#依你的身分繼續走)。
-- 想用終端機或自己寫程式？從 **Stage 0–2** 開始。熟悉 Python、Git 和 API 的話，直接做 Stage 0 的自我檢查。
+- **用 App 裡的個人助手**，可以直接[挑一個適合你的練習](#依你的身分繼續走)，不用先學寫程式。
+- **用終端機或自己開發**，先看 Stage 0–2。熟悉 Python、Git 和 API 的話，從 Stage 0 的自我檢查開始。
 
 ### 共用基礎：Stage 0–2
 
@@ -78,7 +77,10 @@ cd awesome-agentic-ai-zh
 </table>
 </div>
 
-### Track A：使用 CLI Agent 把工作做完
+<a id="track-a使用-cli-agent-把工作做完"></a>
+### Track A：使用現成的 Agent
+
+用 App 做完第一題，換成自己的任務試試。想讓助手讀檔、改檔，再從 A1 開始。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track A 路線比較">
 <table align="center">
@@ -112,8 +114,8 @@ cd awesome-agentic-ai-zh
 
 **什麼時候能開始做[結業專題（Capstone）](CAPSTONE.md)？**　[記錄學習進度](PROGRESS.md)
 
-- **Track A** 通過共用基礎、A1、A2、Stage 5 核心和 A3 的自我檢查就可以。建議接著學 Stage 8。
-- **Track B** 要通過 Stage 0–8 各站的自我檢查，包含 Stage 7.5。
+- **Track A** 的終端機專題，通過共用基礎、A1、A2、Stage 5 核心和 A3 的自我檢查就可以。建議接著學 Stage 8。
+- **Track B** 平常可以跳過 Stage 7.5。要做結業專題，則要通過 Stage 0–8 各站的自我檢查，包含 Stage 7.5。
 
 <details markdown="1">
 <summary>🔎 用「查天氣」看懂各章的名詞</summary>
@@ -132,7 +134,7 @@ cd awesome-agentic-ai-zh
 <details markdown="1">
 <summary>⏱️ 查看時間估算（安排參考，不是截止日期）</summary>
 
-- **Track A** 約 8–10 週。
+- **Track A** 的終端機課程約 8–10 週。
 - **Track B** 主線約 16–22 週。每週學 5–8 小時，通常要 5–7 個月。
 
 全圖共 10 個學習站（8 個主題 Stage + Stage 0 準備關 + Stage 7.5 進階閱讀站）。

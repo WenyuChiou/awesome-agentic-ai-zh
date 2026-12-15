@@ -36,7 +36,7 @@ hide:
 
 ## 課程地圖
 
-想學程式？[用 Python 讀取公開資料](stages/00-foundations.md#first-local-exercise)。
+路線 A 可直接用 App。想學程式？[用 Python 讀取公開資料](stages/00-foundations.md#first-local-exercise)。
 
 <div class="aaz-map-foundation" markdown="1">
 

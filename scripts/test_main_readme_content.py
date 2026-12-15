@@ -247,12 +247,20 @@ def test_visible_mainline_keeps_reader_decisions_and_resources(locale: str, page
     start = _section(visible, HEADINGS[locale][1], HEADINGS[locale][2])
     rows = re.findall(r"<tr><td>(.*?)</tr>", start)
     assert len(rows) == 2
-    # First tasks stand on their own. Track A is the optional terminal course.
+    # The app is a complete first task. The terminal is an optional path on A.
     assert "Track A" not in start and "Track B" not in start
     assert "#first-local-exercise" in start and "resources/setup-guide" in start
     landing = _text(LANDING_PAGES[locale])
     tracks = re.findall(r'<a href="([^"]+)" class="aaz-map-track">', landing)
     assert len(tracks) == 2 and "tracks/cli/A1-cli-intro" in tracks[0]
+    assert f"]({tracks[0]})" in start
+    assert re.findall(r"^<strong>([AB]) · ", "\n".join(rows), re.M) == ["A", "B"]
+    assert "app" in rows[0].lower()
+    legacy_track_a = (
+        "track-a-get-work-done-with-a-cli-agent" if locale == "en"
+        else "track-a使用-cli-agent-把工作做完"
+    )
+    assert f'<a id="{legacy_track_a}"></a>' in visible
     roles = re.findall(r'<a href="(branches/for-[^"]+#[^"]+)">', landing)
     table = _section(visible, "branch-decision-tree", HEADINGS[locale][3])
     assert len(roles) == 5

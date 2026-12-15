@@ -4,11 +4,11 @@
 
 <div align="center" markdown="1">
 
-![Stages 0–2 are shared. Use an existing agent on Track A or build your own on Track B. The five role paths are optional.](resources/diagrams/banner.en.svg)
+![Try a personal agent app on Track A. Start with Stages 0–2 for the terminal or to build an agent on Track B. You can also start by role.](resources/diagrams/banner.en.svg)
 
 # awesome-agentic-ai-zh
 
-**Get more from the AI agent you already use, or build your own from scratch.**
+**Get more from your AI assistant, or build one yourself.**
 
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat)](LICENSE)
 [![zh-TW](https://img.shields.io/badge/語言-繁體中文-red?style=flat)](README.md)
@@ -33,19 +33,20 @@ Learn to **delegate routine work** and **check the results**. You decide when yo
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Your goal">
 <table align="center">
-<thead><tr><th scope="col">Your goal</th><th scope="col">First step</th></tr></thead>
+<thead><tr><th scope="col" width="130">Track</th><th scope="col">First step</th></tr></thead>
 <tbody>
-<tr><td><strong>Use an agent</strong></td><td>Ask your AI assistant to <a href="branches/for-everyday-users.en.md#-first-exercise-turn-a-fictional-message-into-a-checkable-reminder">draft a reminder</a> from a message (no code).</td></tr>
-<tr><td><strong>Build your own agent</strong></td><td>In <a href="stages/01-llm-basics.en.md">Stage 1</a>, use code to ask a language model a question.</td></tr>
+<tr><td><strong>A · Use an agent</strong></td><td>Use an AI app to <a href="branches/for-everyday-users.en.md#-first-exercise-turn-a-fictional-message-into-a-checkable-reminder">turn a message into a reminder draft</a> (no code).</td></tr>
+<tr><td><strong>B · Build an agent</strong></td><td>In <a href="stages/01-llm-basics.en.md">Stage 1</a>, write code to ask the model a question.</td></tr>
 </tbody>
 </table>
 </div>
 
-In the reminder exercise, “by Friday” gives no exact time. Did the assistant flag the missing time and leave the draft unsent?
+> **Is the reminder correct?** “By Friday” gives no exact time. Did the agent flag the missing time and leave the draft unsent?
 
-- Want to share your calendar? [Check your personal agent’s permissions first](branches/for-everyday-users.en.md#-personal-agents-define-the-goal-and-boundaries-first).
+- Want your personal agent to check your calendar? [See what it can read and change first](branches/for-everyday-users.en.md#-personal-agents-define-the-goal-and-boundaries-first).
+- Want to type commands in a terminal? [Try the command-line interface (CLI) in A1](tracks/cli/A1-cli-intro.en.md). Edit one line, then undo it.
 - New to coding? In [Stage 0](stages/00-foundations.en.md), [use Python to read data from a public API](stages/00-foundations.en.md#first-local-exercise).
-- Want to use an agent in your terminal (CLI Agent) or call a [large language model (LLM)](stages/01-llm-basics.en.md) via an API? See the [setup guide](resources/setup-guide.en.md).
+- Setting up a CLI Agent or a [large language model (LLM)](stages/01-llm-basics.en.md) API? See the [setup guide](resources/setup-guide.en.md).
 
 <details markdown="1">
 <summary>💻 Expand: clone it to your machine</summary>
@@ -55,15 +56,13 @@ git clone https://github.com/WenyuChiou/awesome-agentic-ai-zh.git
 cd awesome-agentic-ai-zh
 ```
 
-Then open `stages/00-foundations.en.md`, or jump to your first stop above.
-
 </details>
 
 <a id="stage-0-through-stage-8-plus-the-stage-75-reading-stop"></a>
 ## 🗺️ Course map
 
-- Want to try something first? [Pick one of five exercises](#keep-going-by-who-you-are).
-- Want to work in a terminal or write code? Start with **Stages 0–2**. If you know Python, Git, and APIs, go straight to the Stage 0 self-check.
+- **Using a personal agent app?** [Pick an exercise](#keep-going-by-who-you-are). No coding needed.
+- **Working in a terminal or building your own agent?** Start with Stages 0–2. If you know Python, Git, and APIs, begin with the Stage 0 self-check.
 
 ### Shared foundations: Stages 0–2
 
@@ -78,7 +77,10 @@ Then open `stages/00-foundations.en.md`, or jump to your first stop above.
 </table>
 </div>
 
-### Track A: get work done with a CLI agent
+<a id="track-a-get-work-done-with-a-cli-agent"></a>
+### Track A: use an existing agent
+
+After the app exercise, try a task of your own. Start A1 when you want the agent to read or edit files.
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track A route comparison">
 <table align="center">
@@ -112,8 +114,8 @@ Then open `stages/00-foundations.en.md`, or jump to your first stop above.
 
 **When can I start the [Capstone](CAPSTONE.en.md)?** · [Track your progress](PROGRESS.en.md)
 
-- **Track A** requires the self-checks for the shared foundations, A1, A2, the core of Stage 5, and A3. Stage 8 is recommended.
-- **Track B** requires every self-check from Stage 0 through Stage 8, including Stage 7.5.
+- **Track A** requires you to pass the self-checks for the shared foundations, A1, A2, the core of Stage 5 and A3 before the terminal capstone. Stage 8 is recommended.
+- **Track B** treats Stage 7.5 as optional reading. The capstone requires all self-checks from Stage 0 through Stage 8, including Stage 7.5.
 
 <details markdown="1">
 <summary>🔎 A weather example to explain the terms</summary>
@@ -132,7 +134,7 @@ Prompt, Context, Harness, Loop, and Graph can all work together in a single weat
 <details markdown="1">
 <summary>⏱️ View time estimates (planning aid, not a deadline)</summary>
 
-- **Track A** takes about 8–10 weeks.
+- **Track A** takes about 8–10 weeks for the terminal course.
 - **Track B** covers the main path in about 16–22 weeks. At 5–8 hours per week, plan for 5–7 months.
 
 The map has 10 learning stops (8 topic stages + the Stage 0 readiness check + the Stage 7.5 advanced reading stop).
