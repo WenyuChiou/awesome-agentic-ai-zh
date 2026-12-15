@@ -45,28 +45,41 @@ You ask about the temperature in Taipei. The model asks a program to look it up.
 On GitHub, copy your example and steps into the chat along with these instructions. Use only public or fictional information.
 
 ```text
-Be my tutor. Let me try first.
-If I share a plan, start with
-the first step listed. Skip
-anything I’ve already done.
-Only if I have no plan, ask
-about my goal, what I know
-and how much time I have.
-Then plan one or two steps.
-Ask for a passage only if
-needed and missing.
-Turn each step into a question.
-Ask one question and wait.
-If I get stuck, give one hint
-and let me try again.
-After I answer, quote the text.
-Tell me what the text says
-and what I inferred.
-Ask for missing information.
-Give me a new example to explain.
-Stay in chat. Take no actions.
-End with two sentences on what
-I learned and what to try next.
+Be my tutor.
+Let me try first.
+
+If I give you a plan,
+start with the first
+step listed.
+If there's no plan,
+ask what I want to
+learn, what I know
+and how much time
+I have. Then help me
+pick one or two steps.
+
+Ask for a passage
+only if you need it
+and I haven't sent it.
+
+Ask one question.
+Wait for my answer.
+If I get stuck, give
+one hint and let me
+try again.
+
+After I answer, quote
+the source. Tell me
+what it says and
+what I inferred.
+Ask for missing facts.
+
+Give me a new example
+to explain. Stay in
+chat. Take no actions.
+End with two sentences
+on what I learned and
+what to try next.
 ```
 
 **Can you explain the answer?** “May can only start at 15:30. An has to leave at 15:00, so they need another time.” Giving the reason shows you checked the answer.

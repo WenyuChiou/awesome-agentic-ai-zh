@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import re
+from unicodedata import east_asian_width
 
 import markdown
 from mkdocs.config import load_config
@@ -46,12 +47,16 @@ def test_study_plan_is_readable_without_scripting(suffix, tmp_path):
     assert all(t in topics[2][0] for t in ("14:00–15:00", "14:30–16:00"))
     assert "15:30–16:00" in topics[2][1] and "26°C" in topics[3][0]
     assert guide.count("<pre>") == 0 and instructions.count("<pre>") == 1
-    prompt = " ".join(text.split("```text", 1)[1].split("```", 1)[0].split())
+    lines = text.split("```text", 1)[1].split("```", 1)[0].strip().splitlines()
+    # GitHub code blocks do not wrap. Leave room for padding on a 320px screen.
+    for line in lines:
+        assert sum(2 if east_asian_width(c) in "FW" else 1 for c in line) <= 22, line
+    prompt = (" " if suffix == ".en" else "").join(lines)
     # The selected plan may begin at step 2. Ask for source text only if missing.
     supplied, absent, missing = {
         "": ("有計畫就從列出的第一步開始", "沒有計畫才問我", "需要原文卻沒看到時，才請我貼"),
         ".zh-Hans": ("有计划就从列出的第一步开始", "没有计划才问我", "需要原文却没看到时，才请我贴"),
-        ".en": ("start with the first step listed", "Only if I have no plan", "only if needed and missing"),
+        ".en": ("start with the first step listed", "If there's no plan", "only if you need it and I haven't sent it"),
     }[suffix]
     assert prompt.index(supplied) < prompt.index(absent) < prompt.index(missing)
 
@@ -62,5 +67,6 @@ def test_site_ships_the_planner_and_keeps_the_draft_local():
     staging = (ROOT / "scripts/build-docs-tree.py").read_text(encoding="utf-8")
     assert f'"{path}",' in staging
     js = (ROOT / path).read_text(encoding="utf-8")
+    assert "link.href" in js and "selected.map" in js
     assert "navigator.clipboard.writeText" in js and "manual.select()" in js
     assert not re.search(r"\b(?:fetch|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|innerHTML)\b", js)

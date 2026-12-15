@@ -71,7 +71,11 @@
       // Include the source text so the assistant doesn't need access to the site.
       manual.value = [
         topic.name + " · " + level.value, topic.example, heading,
-        ...selected.map((step, i) => (start + i + 1) + ". " + step.textContent.trim()),
+        ...selected.map((step, i) => {
+          const text = (start + i + 1) + ". " + step.textContent.trim();
+          const links = Array.from(step.querySelectorAll("a[href]"), link => link.href);
+          return [text, ...links].join("\n");
+        }),
         "", tutor,
       ].join("\n");
       manual.hidden = true;
