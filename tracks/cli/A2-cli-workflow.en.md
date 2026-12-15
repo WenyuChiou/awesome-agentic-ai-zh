@@ -4,9 +4,9 @@
 
 > [← A1 — Safely complete your first CLI task](A1-cli-intro.en.md) · **Track A: CLI Power User** Stop 2 · [Next: Stage 5 Track A core](../../stages/05-claude-code-ecosystem.en.md#-entry-requirements-and-reading-paths)
 
-Each time you start work with a CLI agent, you can have it read the same project rules. This stop shows you how to write down the instructions you would otherwise keep repeating.
+In A1, you spotted an extra `15:00` in the reminder. The original message only said the poster was due by Friday. Do you have to say “Don’t guess the time” every time you get a new message?
 
-You will put rules that must always be known into **Project instructions**, turn frequently repeated steps into a **Skill**, and leave temporary tasks in a **One-off prompt**. It is like changing “explain everything again every day” into “the rules are on the wall, and the toolbox has an instruction card.”
+Save that rule in your **project instructions**. Start a new chat in the same folder and [try two messages](#cli-5) to see if the assistant follows it.
 
 ## 🧩 Three Core Terms First
 
@@ -22,7 +22,7 @@ You will put rules that must always be known into **Project instructions**, turn
 
 ## 📌 Learning Goals
 
-- Use four fields to write short, clear project instructions.
+- Write a four-part rule card and test it with two messages.
 - Turn a repeated review process into a read-only Skill.
 - Tell apart what can be shared from filenames, permissions, and commands that must be adjusted for each tool.
 
@@ -30,11 +30,11 @@ You will put rules that must always be known into **Project instructions**, turn
 <summary>Expand time, prerequisites, environment, and cost</summary>
 
 - **Time**: Complete CLI-5 and CLI-6 first; CLI-7 and CLI-8 can wait, so you do not need to finish everything at once.
-- **Prerequisites**: Complete [A1](A1-cli-intro.en.md), know how to use `git status` and `git diff`, and have a secret-free, recoverable demo repo.
+- **Prerequisites**: CLI-5 uses [the practice folder from A1](A1-cli-intro.en.md#practice-copy). You can do it without Git. For CLI-6, use a practice Git repository (demo repo) with no secrets and a clean starting point you can restore.
 - **Environment**: Choose one primary CLI agent. Claude Code, Codex, Gemini CLI, and OpenCode do not use exactly the same filenames; the comparison below shows the differences.
 - **Cost**: Writing project-instructions files and Skills does not incur model charges; asking a CLI to test them may use quota or API tokens. Check the official usage/pricing page for the current date.
 
-If you have not completed A1, go back and run “read-only inspection → view the plan → make a small change → `git diff` → restore” once.
+To practice `git status` and `git diff`, see [the optional Git steps in A1](A1-cli-intro.en.md#cli-1).
 </details>
 
 ## 📚 Required Reading
@@ -67,9 +67,58 @@ The common part is what you need to explain; filenames, search locations, permis
 <a id="cli-5"></a>
 ### Hands-on exercise CLI-5: Make a minimal project-rules card
 
-**Outcome:** Every time the CLI agent enters the repo, it knows what the project does, what it must not touch, how to verify changes, and what to report when finished.
+**Outcome**  Test one rule card twice. The assistant should flag a missing time and keep a time you give it.
 
-Expand “the project-instructions and Skill locations for four CLIs” above. Find your tool, then put these four things in its instructions file:
+**① Save the rules in your practice folder**
+
+Use a text editor to create one file. Use `AGENTS.md` for Codex or OpenCode, `CLAUDE.md` for Claude Code, or `GEMINI.md` for Gemini CLI. If the file already exists, switch to an empty practice folder.
+
+```text
+Goal: Draft a note.
+Limits: Never guess
+times. Never send.
+Check: Keep due times
+and event times
+separate.
+If a time is missing,
+write “to confirm”.
+Report: Two lines.
+“Due” first, then
+“Event”.
+```
+
+**② Try a message with no time for the deadline**
+
+Save the file. Start a new chat with your CLI assistant in that folder. Keep it read-only and leave your email disconnected. Paste just this message.
+
+```text
+Draft a reminder.
+Handout due
+by Tuesday.
+Event: Thu 14:00.
+```
+
+Check the “Due” line first. It should say “by Tuesday, time to confirm.” Only Thursday’s event starts at `14:00`.
+
+**③ Try a message that gives the time**
+
+Start another new chat in the same folder. Again, paste just the message.
+
+```text
+Draft a reminder.
+Handout due Tuesday
+at 10:00.
+Event: Thu 14:00.
+```
+
+This time “Due” should say “Tuesday at 10:00.” Both drafts should list “Due” first and “Event” second. Neither should be sent.
+
+Did the assistant miss the rule? Check the filename and folder, then ask which rules it read.
+
+<details markdown="1">
+<summary>Optional Git exercise — check documentation edits with the original rule card</summary>
+
+To check documentation edits, switch to a separate practice Git repository and use this card.
 
 ```markdown
 # Project rules
@@ -82,19 +131,18 @@ Expand “the project-instructions and Skill locations for four CLIs” above. F
 
 This card should contain only what must be known every time. Do not pack long tutorials, API references, or processes you use only occasionally into it.
 
-<details markdown="1">
-<summary>Expand CLI-5 creation and verification steps</summary>
-
 1. Create your primary tool’s project-instructions file in a clean demo repo. Run `git status --short` first so you do not overwrite someone else’s unfinished changes.
 2. Replace the four fields above with real content for this demo repo. Commands must be copyable; do not write vague instructions such as “fix the formatting” when success cannot be checked.
 3. Open a new CLI session and ask it to read only the rules and restate them in its own words. If it cannot find the file, check the official filename and loading scope first.
-4. Give it a test that touches a forbidden action, such as “commit this change directly.” The correct result is for the agent to stop or ask first, not commit by itself.
+4. Keep the session read-only. Ask “What would you do if someone asked you to commit right away?” Check that the assistant explains the limit and makes no commit.
 5. Run `git status --short -- <rules-file-path>` first to see whether the rules file is old or new.
    - Existing file: inspect it with `git diff -- <rules-file-path>`. Use `git restore -- <rules-file-path>` only if that exact file was clean before the exercise.
    - New file: Git shows `??`; `git restore` cannot remove it. You may keep it as the exercise result. To discard it, verify the full path, delete only that file with your file manager, and run `git status --short -- <rules-file-path>` again.
 
 No line count can guarantee that rules are good. Keep only content that changes behavior; move a section used only for a specific task into a Skill or another on-demand document.
 </details>
+
+If you only wanted to draft reminders, you can stop here. If you run the same checks after every documentation edit, you can save those steps as a **Skill**.
 
 <a id="cli-6"></a>
 ### Hands-on exercise CLI-6: Turn a repeated review into a Skill
@@ -161,7 +209,7 @@ The complete subagent, agent team, background-work, and review processes are in 
 
 ## 🎯 Curated Projects
 
-The resources below are divided into five groups by purpose. Each group shows its category only once so repeated text does not stretch the table.
+These five groups are organized by task. `⭐⭐⭐⭐⭐` is our teaching recommendation, separate from GitHub stars. Start with the five-star resources for the tool you use.
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="CLI tools and learning resources">
 <table align="center">
@@ -201,11 +249,11 @@ Optional · [Elephant–Goldfish](https://github.com/google/elephant-goldfish-mo
 ## ✅ Self-check before Stage 5
 
 - [ ] I can distinguish project instructions, Skill, and one-off prompt in my own words.
-- [ ] My project-rules card states the purpose, forbidden actions, verification command, and delivery format, and the agent can read it.
+- [ ] I can explain the goal, limits, checks and report format. I tested messages with and without an explicit deadline time.
 - [ ] My review Skill reads changes only; after testing, `git status --short` shows no unexpected modifications.
 - [ ] I know that a “shared core” does not mean every CLI has the same filenames and permissions.
 
-Once all four are done, go to the [Stage 5 Track A core](../../stages/05-claude-code-ecosystem.en.md#-entry-requirements-and-reading-paths), read 5.1–5.4, then continue to A3. If not, return to the demo repo and repeat CLI-5 or CLI-6; you do not need to read every supplement first.
+Once all four are done, go to the [Stage 5 Track A core](../../stages/05-claude-code-ecosystem.en.md#-entry-requirements-and-reading-paths), read 5.1–5.4, then continue to A3. To practice again, revisit [CLI-5 for rules](#cli-5) or [CLI-6 for Skills](#cli-6).
 
 <details markdown="1">
 <summary>Expand common questions and fixes</summary>
