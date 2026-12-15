@@ -8,6 +8,8 @@ Format: `YYYY-MM-DD · category · 1-line summary (commit-sha)`.
 
 ## 2026-12-15
 
+- **content / Personal Agent、A2** · 從比對兩人空檔、遇到衝突先問，到拿 GitHub 的 README 出題、對照原句。新增三語寫作風格練習，讓只用 App 的讀者也能檢查助手是否誤抄範本時間。
+
 - **content / A2** · CLI-6 從分享講義前的連結檢查帶出唯讀 Skill。三語列出練習前提、範例、漏報時的判斷與復原方法。完成後可直接前往自我檢查，CLI-7、8 保留選做。
 
 - **links / Stage 5** · VoltAgent 將技能清單改名為 `claude-code-skills`。同步更新三語連結與顯示名稱，保留原推薦度。Chrome DevTools MCP 的授權更新為 BSD-3-Clause，以「儲存」按鈕示範怎麼查問題。重新查核 273 個專案。

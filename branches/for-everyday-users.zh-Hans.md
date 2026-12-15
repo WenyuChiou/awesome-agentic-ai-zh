@@ -15,24 +15,22 @@
 
 ## 🎯 学习目标
 
-完成这一页后，你可以：
-
-1. 把要做的事、可用材料和输出格式说清楚。
-2. 分清聊天界面、**App／Connector**、**CLI Agent** 与本地模型运行环境。
-3. 在连接账号、开放文件或执行命令前先看权限。
-4. 对照 **Source** 检查 AI 草稿，不把流畅文字当成正确答案。
+1. 说清楚要做什么、用哪些数据、怎么回复。
+2. 按任务选聊天、连接服务、终端或本机模型。
+3. 连账号、读文件或运行命令前，先检查权限。
+4. 对照原文找出多写的细节，决定草稿能不能用。
 
 ## 🧩 九个核心词
 
-- **Prompt（提示）**：你交给 AI 的要求。像写一张工作小纸条，要说要做什么、可以用什么材料、结果长什么样。
-- **Source（来源）**：你要 AI 依照的原文、图片或材料。最后要回来对照它，不能只相信 AI 的记忆。
-- **Private Data（私人数据）**：不该随便交给别人的数据，例如密码、身份证号、未公开公司文件或他人的个人信息。
-- **Hallucination（幻觉）**：AI 不知道答案时，仍可能写出一段很像真的内容。句子好看不代表事实存在。
-- **Human Review（人工审查）**：由人把草稿和 Source 一项一项比对，修正后才决定是否使用。
-- **App／Connector（服务连接器）**：聊天服务通往 Gmail、Drive 或其他服务的一扇门。它能做什么，取决于产品和你给的权限。
-- **CLI Agent（命令行 Agent）**：在终端里工作的助手。它可能读写文件或执行命令，所以动手前要先看计划与 diff。
-- **Local LLM／Runtime（本地模型／运行环境）**：让模型在自己的电脑上运行的软件。Runtime 负责运行模型，不等于聊天 App，也不等于 CLI Agent。
-- **Approval Gate（人工批准关卡）**：真正寄信、改文件或执行高影响动作前，先停下来让人确认。
+- **Prompt（提示）**：交给助手的便条。写下任务、可用数据和想要的结果。
+- **Source（来源）**：原始消息、图片或数据。用它来核对答案。
+- **Private Data（私人数据）**：密码、证件号码、公司内部文件或他人的个人信息。
+- **Hallucination（幻觉）**：助手把没根据的事说得像真的。例如，通知只写星期五，它却加了下午三点。
+- **Human Review（人工审查）**：你逐项核对草稿，修正后再决定是否采用。
+- **App／Connector（服务连接器）**：让助手查 Gmail、Drive 等服务。能做什么取决于产品和授权。
+- **CLI Agent（命令行 Agent）**：能在终端读文件、改文件或运行命令。先看计划，再核对改动。
+- **Local LLM／Runtime（本地模型／运行环境）**：模型在你的电脑上回答。运行环境是让它跑起来的软件。
+- **Approval Gate（人工批准关卡）**：寄信、改文件等重要动作前，工具先停下来等你确认。
 
 <!-- connector-safety:start -->
 **连接账号前，先问四件事：**
@@ -69,19 +67,19 @@
 
 只要事实正确、没猜时间、没发送，这题就完成了。想再试一次？把“星期五前”换成“下周，日期待定”，看助手会不会沿用星期五。
 
-想查日历？[先看授权范围](#agent-permissions)。想改文件？[到 A1 改一份副本](../tracks/cli/A1-cli-intro.zh-Hans.md)。
+想约时间？[让助手比对两人的空档](#agent-permissions)。想改文件？[到 A1 改一份副本](../tracks/cli/A1-cli-intro.zh-Hans.md)。
 
 <a id="起步你应该从哪一层进入"></a>
 <a id="给日常用户的层级建议"></a>
 ## 🚪 按工作选四扇门
 
-**这四扇门不是等级。需要哪一扇才开哪一扇。** 多数单次任务只要第一扇；不是工具越多，结果就越好。
+**这四扇门不是等级。** 写草稿用对话框就够了。需要查数据或改档，再选其他入口。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="聊天与连接器入口比较">
 <table align="center">
-  <thead><tr><th>入口</th><th>五岁也懂的说法</th><th>适合什么</th><th>动手前先做什么</th></tr></thead>
+  <thead><tr><th>入口</th><th>简单说</th><th>适合什么</th><th>动手前先做什么</th></tr></thead>
   <tbody>
-    <tr><td><strong>Chat surface</strong></td><td>打开一个对话框，请它先写草稿</td><td>写信、解释文章、整理公开信息</td><td>移除 Private Data；准备可核对的 Source</td></tr>
+    <tr><td><strong>Chat surface</strong></td><td>打开一个对话框，请它先写草稿</td><td>写信、解释文章、整理公开信息</td><td>去掉 Private Data；准备可核对的 Source</td></tr>
     <tr><td><strong>App／Connector</strong></td><td>帮聊天工具开一扇通往其他服务的门</td><td>搜索已授权的邮件、文件或日历</td><td>看清读取与写入权限；写入动作保留人工确认</td></tr>
   </tbody>
 </table>
@@ -90,7 +88,7 @@
 <a id="tier-2--cli-agent愿意学命令行的进阶用户"></a>
 <div class="reader-route-table" role="region" tabindex="0" aria-label="CLI 与本地模型入口比较">
 <table align="center">
-  <thead><tr><th>入口</th><th>五岁也懂的说法</th><th>适合什么</th><th>动手前先做什么</th></tr></thead>
+  <thead><tr><th>入口</th><th>简单说</th><th>适合什么</th><th>动手前先做什么</th></tr></thead>
   <tbody>
     <tr><td><strong>CLI Agent</strong></td><td>在终端里工作的助手</td><td>重复整理文件或执行多步骤任务</td><td>限定文件夹，先看 preview／dry-run、command 与 diff，再批准</td></tr>
     <tr><td><strong>Local LLM／Runtime</strong></td><td>模型在自己的电脑里运行</td><td>离线实验，或不想把指定数据交给云端模型</td><td>确认选的是 local model；cloud model、web search 或云端功能仍会联网</td></tr>
@@ -103,32 +101,51 @@
 <a id="agent-permissions"></a>
 ## 🧑 个人 Agent：先说明目标与边界
 
-**个人 Agent（Personal Agent）** 能帮你分几步完成一件事。比如先查空档，再写邀请。这类产品会用模型理解你的要求，能操作哪些工具则看你给的权限。
+**个人助手（Personal Agent）** 能接手一连串小事。你交代目标，模型帮忙判断下一步。能查哪些数据、能做哪些动作，取决于产品和授权。
 
-沿用[虚构消息](#reminder-practice)里的两个人。这次要约时间讨论海报，先不要连接账号。
+[上次的小安和小美](#reminder-practice)想讨论海报。先不要连接账号，直接粘贴虚构的空闲时段。
 
 ```text
-小安和小美周四都有空，
-限 14:00 到 15:00。
-请拟一则讨论海报的邀请。
-只给我看草稿。
-不要新增日程或发送。
+周四有空的时间。
+小安 14:00–15:00
+小美 14:30–16:00
+找出两人都有空的时段，
+起草讨论海报的邀请。
+约不到就问我。
+不要新增行程或寄出。
 ```
 
-**核对草稿。** 周四的空档可以用来讨论海报。别把它当成交稿时间。
+**先核对，再换条件。** 两人都能来的是 14:30–15:00。把小美的空闲时段改成 15:30–16:00 再试。这次助手应该问你还有哪天方便。
 
-要读真实日历时，先看[连接器权限](https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt)。只需查空档，就只允许读取。无法限制时，改贴去掉个人信息的空档。
+要查真实日历？先看[连接器权限](https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt)。只查空闲时段就只允许读取。做不到时，手动粘贴隐去个人信息的时段。
 
-**人工批准关卡（Approval Gate）** 是让助手停下来等你同意。发送、发布、删文件或付款前，要在工具里设置确认。只在对话里说“先问我”还不够。
+在工具中设好 **人工批准关卡（Approval Gate）**。寄出、发布、删档或付款前都要你确认。只在对话里说“先问我”挡不住操作。
 
 **Claude Duet** 会在后台接着做事。台湾等支持地区的 Pro、Max、Ultra 和已启用功能的 Team 可用。撤销 App 连接后，**记忆不会自动删除**。先用虚构数据做一次，再决定要连接哪些账号。([资格与数据限制](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet))
 
 <small>个人 Agent 产品核查 2026-10-02 UTC，补查 2026-10-16 UTC。连接器权限核查 2026-12-15 UTC。</small>
 
+<a id="learn-from-source"></a>
+
+**想靠助手学新东西？** GitHub 是分享程序和教材的网站。项目的文件和修改记录保存在 **仓库（Repository，简称 Repo）**。
+
+打开 [prompts.chat](https://github.com/f/prompts.chat) 的项目说明（**README**），找到列出 ChatGPT 和 Claude 的那一句。把原句粘贴在这段话下面。
+
+```text
+用这句话考我一题。
+等我回答，再引用原句，
+指出我说对了哪里，
+还有哪些话缺少根据。
+```
+
+例如，原文说提示可以用在不同助手上。它有保证每个助手的答案一样吗？没有。换一份你想学的工具说明，再试一次。
+
+只用 App，可以停在这里。想让草稿像你写的？[给助手一个范例](../tracks/cli/A2-cli-workflow.zh-Hans.md#style-practice)。
+
 <a id="必修阅读"></a>
 ## 📖 必读
 
-先读这六个短入口；它们分别回答“怎么问、能接什么、数据会去哪里”：
+依你要做的事，先读一份。写草稿看 1 或 2，接服务看 3 或 4，查隐私或本机设定看 5 或 6。
 
 1. [OpenAI — Prompt engineering best practices for ChatGPT](https://help.openai.com/en/articles/10032626-how-do-i-prompt-chatgpt-effectively)：学会把要求与 context 说清楚。
 2. [Anthropic — Get started with Claude](https://support.claude.com/en/articles/8114491-get-started-with-claude)：用一般对话方式开始，再逐步补充限制。
@@ -157,7 +174,7 @@
     <tr><th scope="rowgroup" rowspan="8" align="center" valign="middle" width="80">个人 Agent</th><td><div data-field="entry"><strong><a href="https://learn.chatgpt.com/docs/dots">OpenAI dots</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">个人 Agent 产品／官方文档</div><div data-field="use">适合谁：想学持续任务与批准边界的日常用户。教什么：先用虚构数据学习目标、工具与批准边界。</div></td><td><div data-field="status">按套餐开放，部分逐步开放；商业云服务</div><div data-field="limits">依方案、年龄、地区与管理员设置；账号可能尚未开放</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet">Claude Duet</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">个人 Agent 产品／官方文档</div><div data-field="use">适合谁：比较持续任务的日常用户。教什么：先限制数据，再批准对外动作。</div></td><td><div data-field="status">台湾等支持地区可用。Pro、Max、Ultra、Team · 商业云服务</div><div data-field="limits">Team 须启用。Enterprise 可申请私测。断开连接后，记忆不会自动删除</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt='' width="24" height="24" /> Meta Muse</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">个人 Agent 产品／官方介绍</div><div data-field="use">适合谁：想练跨 App 草拟的日常用户与小商家。教什么：学跨 App 草拟与行动前人工批准。</div></td><td><div data-field="status">限区可用 · 包含台湾 · 商业云服务</div><div data-field="limits">能连接哪些服务因地区和账号而异。重要对外操作须经批准</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://docs.x.ai/grok-bot/overview"><img class="aaz-brand-icon" src="../resources/ui/brands/grok-bot.png" alt='' width="24" height="24" /> Grok Bot</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">个人 Agent 产品／官方文档</div><div data-field="use">适合谁：想比较持续任务与共享数据的日常用户。教什么：学持续任务与共享电脑的数据边界。</div></td><td><div data-field="status">Grok Bot 1.0 · 按方案开放 · 商业云服务</div><div data-field="limits">同账号的 Bots 共享文件与登录。共享前先查看权限</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://docs.x.ai/grok-bot/overview"><img class="aaz-brand-icon" src="../resources/ui/brands/grok-bot.png" alt='' width="24" height="24" /> Grok Bot</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">个人 Agent 产品／官方文档</div><div data-field="use">适合谁：想比较持续任务与共享数据的日常用户。教什么：学持续任务与共享电脑的数据边界。</div></td><td><div data-field="status">Grok Bot 1.0 · 按方案开放 · 商业云服务</div><div data-field="limits">同账号的 Bots 共享文件与登录。共享前先检查权限</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://instinct.com/">Instinct</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">消息／通话式个人代理</div><div data-field="use">适合谁：比较生活任务委派的用户。教什么：模型训练与授权范围。</div></td><td><div data-field="status">商业服务；资格须查账号</div><div data-field="limits">18 岁以上；训练退出有例外</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://tab.bot/">Tab</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">消息式个人代理</div><div data-field="use">适合谁：比较跨工具委派的用户。教什么：候补、付款批准与账号密码隔离。</div></td><td><div data-field="status">Private beta；商业服务</div><div data-field="limits">候补不保证开放；付款限部分测试用户</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://www.tomo.ai/about">Tomo</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">Mapo Labs 个人 AI</div><div data-field="use">适合谁：跟进目标与日常安排的用户。教什么：长期情境与群聊数据边界。</div></td><td><div data-field="status">付费方案；商业服务</div><div data-field="limits">授权人员可能审阅对话；群聊涉及他人数据</div></td></tr>
@@ -255,13 +272,11 @@ CLI Agent 的安全起手式：
 <a id="社群备注"></a>
 ## ✅ 完成检查与下一站
 
-- [ ] 我能说出 Chat surface、App／Connector、CLI Agent 与 Local LLM／Runtime 的差别。
-- [ ] 我知道 AI 会生成 Hallucination，会回到 Source 做 Human Review。
-- [ ] 我不会把 Private Data 直接贴进数据政策不清楚的服务。
-- [ ] 寄出、改档、执行命令或其他高影响动作前，我会保留 Approval Gate。
-- [ ] 我能分清个人 Agent 产品与模型，也会检查可用性及共享数据范围。
-
-下一站依你的需要选：
+- [ ] 我知道何时用聊天、连接器、命令行助手或本机模型。
+- [ ] 我能用原文指出助手多写的时间。
+- [ ] 我知道哪些私人数据不能粘贴。
+- [ ] 会改动数据或执行指令时，我知道怎么要求人工批准。
+- [ ] 我能分清助手产品和模型，也知道要查哪些存取权限。
 
 - 想把 Prompt 写得更清楚：进入 [Stage 2](../stages/02-prompt-engineering.zh-Hans.md)。
 - 想用终端改一行再还原？进入 [Track A1](../tracks/cli/A1-cli-intro.zh-Hans.md)。
