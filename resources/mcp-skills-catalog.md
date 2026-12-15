@@ -715,6 +715,8 @@ Microsoft 365 整合會沿用組織權限；公司帳號先問管理員的政策
 **適合誰**：想找出網頁為什麼跑得慢，或按下按鈕卻沒有反應的開發者。
 **例子**：在測試頁面請助手用 Chrome DevTools MCP 點「儲存」，再查看有沒有送出請求，或在主控台看到錯誤訊息。
 
+<small>授權查核 · 2026-12-15 UTC</small>
+
 ### [firecrawl/firecrawl-mcp-server](https://github.com/firecrawl/firecrawl-mcp-server) ⭐⭐⭐⭐⭐
 
 <div align="center" markdown="1">

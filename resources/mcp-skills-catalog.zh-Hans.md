@@ -709,6 +709,8 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 **适合谁**：想找出网页为什么加载慢，或按下按钮却没有反应的开发者。
 **例子**：在测试页面请助手用 Chrome DevTools MCP 点击“保存”，再查看有没有发出请求，或在控制台看到错误消息。
 
+<small>许可核查 · 2026-12-15 UTC</small>
+
 ### [firecrawl/firecrawl-mcp-server](https://github.com/firecrawl/firecrawl-mcp-server) ⭐⭐⭐⭐⭐
 
 <div align="center" markdown="1">

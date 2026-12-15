@@ -710,6 +710,8 @@ Browser tools act on real websites; set extra limits for logins, payments, publi
 **Audience**: Developers trying to find out why a page is slow or a button does nothing.
 **Example**: On a test page, ask the assistant to use Chrome DevTools MCP to click Save. Have it check for a network request and any console errors.
 
+<small>License checked · 2026-12-15 UTC</small>
+
 ### [firecrawl/firecrawl-mcp-server](https://github.com/firecrawl/firecrawl-mcp-server) ⭐⭐⭐⭐⭐
 
 <div align="center" markdown="1">
