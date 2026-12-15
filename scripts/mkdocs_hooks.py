@@ -647,7 +647,7 @@ def on_page_content(html: str, *, page, config, files) -> str:
 _ILLUSTRATIONS = {
     "goal": "📌🎯📍⭐",
     "reading": "📚📖📜🙏",
-    "tools": "🛠🔧🧰⚙🧯🩺🏗🚧",
+    "tools": "🛠🔧🧰⚙🧯🩺🏗🚧🐛",
     "check": "✅📋📏⚖",
     "branches": "🗺🚪🧭🔀🪜🌳🤔",
     "key": "🔑💡🔐🛡",
@@ -658,10 +658,11 @@ _ILLUSTRATIONS = {
     "everyday-users": "🧑☕",
     "setup": "🎒📦🌱",
     "launch": "🚀▶➡⚡",
-    "interface": "🖱🌐📊🪞",
+    "interface": "🖱🌐📊🪞🌏",
     "memory": "🧠",
-    "integrate": "🤝🔌",
+    "integrate": "🤝🔌🔗",
     "prompt": "💬✍",
+    "teacher": "🎓",
 }
 _MARK_TO_GLYPH = {mark: glyph for glyph, marks in _ILLUSTRATIONS.items() for mark in marks}
 # Match a single decorative prefix only. Keep warnings, status, ratings and code intact.
@@ -670,6 +671,12 @@ _SECTION_MARK = re.compile(
     r'(?P<space>\s*)(?P<mark>[' + re.escape("".join(_MARK_TO_GLYPH)) + r'])\ufe0f?[ \t]+'
 )
 
+
+# Only lesson callouts use this smaller set. Never translate inline status marks.
+_NOTE_MARK = re.compile(
+    r'(?P<tag><p>|<li><strong>)(?P<space>\s*)'
+    r'(?P<mark>[🎓📍📚📌💡📊📋🐛🔗✍🌏💬🧪])\ufe0f?[ \t]+'
+)
 
 def illustrate_sections(html: str) -> str:
     """Decorate headings after slug creation. Keep navigation labels text-only."""
@@ -680,7 +687,7 @@ def illustrate_sections(html: str) -> str:
         glyph = _MARK_TO_GLYPH[match["mark"]]
         return f'{tag}<span class="aaz-glyph aaz-section-glyph aaz-glyph--{glyph}" aria-hidden="true"></span> '
 
-    return _SECTION_MARK.sub(replace, html)
+    return _NOTE_MARK.sub(replace, _SECTION_MARK.sub(replace, html))
 
 
 def on_post_page(output: str, *, page, config) -> str:

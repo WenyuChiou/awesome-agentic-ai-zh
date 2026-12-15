@@ -589,7 +589,7 @@ def test_homepage_is_shorter_without_deleting_key_terms(page: Path) -> None:
     measured, aliases = re.subn(
         r'^<a id="-[^"]+"></a>\n(?=## )', "", measured, flags=re.MULTILINE,
     )
-    assert (images, aliases) == (14, 9)
+    assert (images, aliases) == (15, 9)
 
     # Count the visible tool names and descriptions without the image/link markup.
     measured = re.sub(
@@ -673,3 +673,13 @@ def test_tool_brand_references_match_in_readme_and_website(locale):
         "resources/ui/brands/grok-bot.png",
     ]
     assert all((ROOT / path).is_file() for path in repo_images)
+
+
+@pytest.mark.parametrize("locale", PAGES)
+def test_role_lists_reuse_the_map_illustrations(locale: str) -> None:
+    suffix = "" if locale == "zh-TW" else f".{locale}"
+    assert "> " + _section_icon("interface")[3:] in _text(PAGES[locale])
+    for stem in ("CAPSTONE", "PROGRESS"):
+        text = _text(ROOT / f"{stem}{suffix}.md")
+        for role in ("researcher", "developer", "teacher", "knowledge-worker", "everyday-users"):
+            assert text.count(_section_icon(role)[3:]) == 1

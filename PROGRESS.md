@@ -57,11 +57,11 @@
 
 > Branch 不是「再上一層課」,是把上面 stage 學到的東西**對應到你的實際場景**。挑 1 條就好。
 
-- [ ] 🔬 **for-researcher** · [`branches/for-researcher.md`](branches/for-researcher.md)
-- [ ] 💻 **for-developer** · [`branches/for-developer.md`](branches/for-developer.md)
-- [ ] 🎓 **for-teacher** · [`branches/for-teacher.md`](branches/for-teacher.md)
-- [ ] 📊 **for-knowledge-worker** · [`branches/for-knowledge-worker.md`](branches/for-knowledge-worker.md)
-- [ ] 👥 **for-everyday-users** · [`branches/for-everyday-users.md`](branches/for-everyday-users.md)
+- [ ] <img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" alt=""> **for-researcher** · [`branches/for-researcher.md`](branches/for-researcher.md)
+- [ ] <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" alt=""> **for-developer** · [`branches/for-developer.md`](branches/for-developer.md)
+- [ ] <img class="course-symbol" src="resources/ui/course/teacher.webp" width="28" height="28" alt=""> **for-teacher** · [`branches/for-teacher.md`](branches/for-teacher.md)
+- [ ] <img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" alt=""> **for-knowledge-worker** · [`branches/for-knowledge-worker.md`](branches/for-knowledge-worker.md)
+- [ ] <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" alt=""> **for-everyday-users** · [`branches/for-everyday-users.md`](branches/for-everyday-users.md)
 
 ---
 

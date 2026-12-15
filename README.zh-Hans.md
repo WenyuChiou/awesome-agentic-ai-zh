@@ -21,7 +21,7 @@
 
 </div>
 
-> 📱 手机阅读请使用[在线文档站](https://wenyuchiou.github.io/awesome-agentic-ai-zh/)。
+> <img class="course-symbol" src="resources/ui/course/interface.webp" width="28" height="28" alt=""> 手机阅读请使用[在线文档站](https://wenyuchiou.github.io/awesome-agentic-ai-zh/)。
 
 <a id="-这份地图帮你做什么"></a>
 ## <img class="course-symbol" src="resources/ui/course/goal.webp" width="28" height="28" alt=""> 这份地图帮你做什么？

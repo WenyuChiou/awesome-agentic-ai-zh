@@ -106,3 +106,16 @@ def test_illustrated_sections_keep_anchors_and_plain_navigation() -> None:
     assert '<h2 id="-advanced"><span class="aaz-glyph aaz-section-glyph aaz-glyph--tools"' in page
     assert '<span class="md-ellipsis">Advanced extensions</span>' in page
     assert illustrate_sections(page) == page
+
+def test_illustrated_notes_preserve_code_status_and_ratings() -> None:
+    from mkdocs_hooks import illustrate_sections
+
+    status = '<p>✅ Done</p><li>⭐ Rating</li><code>📚 Learn</code><pre>💡 Tip</pre>'
+    result = illustrate_sections(
+        '<p>🎓 Practice</p><li><strong>🔗 Link</strong></li><p>📍 Reference</p>' + status
+    )
+    assert 'aaz-glyph--teacher"' in result
+    assert 'aaz-glyph--integrate"' in result
+    assert 'aaz-glyph--goal"' in result
+    assert result.endswith(status)
+    assert illustrate_sections(result) == result

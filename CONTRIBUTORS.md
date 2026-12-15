@@ -58,11 +58,11 @@
 
 | Branch | Maintainer | 加入日期 |
 |:---|:---|:---|
-| 🔬 for-researcher | （社群 PR 機會） | — |
-| 💻 for-developer | （社群 PR 機會） | — |
-| 🎓 for-teacher | **特別歡迎自薦**（學術引用待深化） | — |
-| 📊 for-knowledge-worker | **特別歡迎自薦**（目前最薄） | — |
-| 👥 for-everyday-users | （社群 PR 機會） | — |
+| <img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" alt=""> for-researcher | （社群 PR 機會） | — |
+| <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" alt=""> for-developer | （社群 PR 機會） | — |
+| <img class="course-symbol" src="resources/ui/course/teacher.webp" width="28" height="28" alt=""> for-teacher | **特別歡迎自薦**（學術引用待深化） | — |
+| <img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" alt=""> for-knowledge-worker | **特別歡迎自薦**（目前最薄） | — |
+| <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" alt=""> for-everyday-users | （社群 PR 機會） | — |
 
 </div>
 

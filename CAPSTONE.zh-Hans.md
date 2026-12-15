@@ -96,11 +96,11 @@
 
 同一个 capstone,换你的场景就好——不用另外做:
 
-- 🔬 **researcher**:文献问答 / 实验 log 整理 / 数据预处理 agent
-- 💻 **developer**:CI 内的 review/triage agent / repo 问答 / 自动化 release note
-- 🎓 **teacher**:出题 + 评分辅助 / 教材改写 / 课程问答(注意学术诚信边界)
-- 📊 **knowledge-worker**:会议记录 → 行动项 / 跨文件汇整 / 周报初稿
-- 👥 **everyday-user**:个人数据汇整 / 行程与提醒 / 重复杂务自动化
+- <img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" alt=""> **researcher**:文献问答 / 实验 log 整理 / 数据预处理 agent
+- <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" alt=""> **developer**:CI 内的 review/triage agent / repo 问答 / 自动化 release note
+- <img class="course-symbol" src="resources/ui/course/teacher.webp" width="28" height="28" alt=""> **teacher**:出题 + 评分辅助 / 教材改写 / 课程问答(注意学术诚信边界)
+- <img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" alt=""> **knowledge-worker**:会议记录 → 行动项 / 跨文件汇整 / 周报初稿
+- <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" alt=""> **everyday-user**:个人数据汇整 / 行程与提醒 / 重复杂务自动化
 
 ---
 
