@@ -258,7 +258,7 @@ python starter.py
 
 ### [Agent Memory：只记值得记、允许记、能删掉的事](../resources/agent-memory.zh-Hans.md)
 
-**换个对话就忘了？** 先分清楚要记什么。记得你喜欢短答，是**语义记忆（Semantic Memory）**。记得上次查过哪个馆，是**情节记忆（Episodic Memory）**。记得查资料的步骤，是**程序性记忆（Procedural Memory）**。
+**换个对话就忘了？** 先分清楚要记什么。记得你喜欢短答，是**语义记忆（Semantic Memory）**。记得上次查过哪个馆，是**情节记忆（Episodic Memory）**。还可以记住做事的步骤，例如先查公告、再核对时间。这叫做**程序性记忆（Procedural Memory）**。
 
 接着学怎么更新、删除记忆，让过期的数据失效，并把不同人的数据分开。
 
