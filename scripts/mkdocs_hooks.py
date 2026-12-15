@@ -74,6 +74,7 @@ _LANGUAGE_ALTERNATE_LINK = re.compile(
 )
 _PAGE_TITLE = re.compile(r"<h1\b[^>]*>")
 _PAGE_TITLE_ICONS = {
+    "resources/study-plan": "reading",
     "stages/00-foundations": "setup",
     "stages/01-llm-basics": "model",
     "stages/02-prompt-engineering": "prompt",

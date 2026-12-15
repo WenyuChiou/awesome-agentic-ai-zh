@@ -26,6 +26,7 @@ hide:
 
 [试写提醒（不用写代码）](branches/for-everyday-users.zh-Hans.md#-第一个练习把虚构消息变成可核对的提醒){ .aaz-primary }
 [看课程地图](#course-map)
+[安排学习计划](resources/study-plan.zh-Hans.md)
 
 </div>
 </div>

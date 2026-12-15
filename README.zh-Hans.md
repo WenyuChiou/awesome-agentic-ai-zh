@@ -43,7 +43,7 @@
 </table>
 </div>
 
-> **提醒写对了吗？** “星期五前交”没说几点。检查时间是否标为“待确认”，草稿是否还没发送。
+> **提醒写对了吗？** “星期五前交”没说几点。检查时间是否标为“待确认”，草稿是否还没发送。 想有人带着练？[让 AI 帮你安排学习计划](resources/study-plan.zh-Hans.md)。
 
 - 连接日历前，[先看个人助手能读什么、改什么](branches/for-everyday-users.zh-Hans.md#agent-permissions)。
 - 想用终端改文件？[到 A1 用命令行界面（CLI）改一行再还原](tracks/cli/A1-cli-intro.zh-Hans.md)。

@@ -43,7 +43,7 @@ Learn to **delegate routine work** and **check the results**. You decide when yo
 </table>
 </div>
 
-> **Is the reminder correct?** “By Friday” gives no exact time. Did the agent flag the missing time and leave the draft unsent?
+> **Is the reminder correct?** “By Friday” gives no exact time. Did the agent flag the missing time and leave the draft unsent? [Make a study plan and practice with AI](resources/study-plan.en.md).
 
 - Before connecting your calendar, [check what your personal agent can read and change](branches/for-everyday-users.en.md#agent-permissions).
 - Want to edit a file in a terminal? [Use the command-line interface (CLI) in A1 to change one line and undo it](tracks/cli/A1-cli-intro.en.md).
