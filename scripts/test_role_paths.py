@@ -1111,6 +1111,32 @@ def test_app_learner_can_practice_and_return_without_a_cli(locale: str) -> None:
     assert f"](../../branches/{page.name}#learn-from-source)" in style
 
 
+@pytest.mark.parametrize("suffix", ("", ".en", ".zh-Hans"))
+def test_track_a_handoff_uses_real_files_and_two_different_comparisons(suffix: str) -> None:
+    def visible(stem: str) -> str:
+        return _without_details((ROOT / f"{stem}{suffix}.md").read_text(encoding="utf-8"))
+
+    stage = visible("stages/05-claude-code-ecosystem")
+    for target in ("track-a-practice", "track-a-start", "track-a-check"):
+        assert f"](#{target})" in stage and f'id="{target}"' in stage
+    assert f"../examples/stage-5/tool-calling-tutor/README{suffix}.md" in stage
+    checks = stage.split('id="track-a-check"', 1)[1]
+    assert f"../tracks/cli/A3-cli-production{suffix}.md" in checks.split("5.5–5.8", 1)[0]
+
+    a3 = visible("tracks/cli/A3-cli-production")
+    files = a3.split('id="cli-9"', 1)[1].split('id="cli-10"', 1)[0]
+    assert all(item in files for item in ("--read-only", "--confine-roots", "outside.txt", "hello.txt"))
+    assert "mkdir -p" not in files and "-Force" not in files
+    pr = a3.split('id="cli-10"', 1)[1].split('id="cli-11"', 1)[0]
+    assert "contents: read" in pr and "git diff HEAD" in pr
+    assert "types: [opened, synchronize]" in pr and "openai/codex-action" in pr
+    assert "id-token: write" not in pr
+    assert pr.index("](handout.md)") < pr.index("](notes.md)")
+    assert f"../../CAPSTONE{suffix}.md#track-a-project" in a3
+    capstone = visible("CAPSTONE").split('id="track-a-project"', 1)[1]
+    assert f"tracks/cli/A3-cli-production{suffix}.md#cli-10" in capstone
+
+
 @pytest.mark.parametrize("locale", ("zh-TW", "en", "zh-Hans"))
 def test_everyday_user_uses_four_job_based_doors_not_an_upgrade_ladder(locale: str) -> None:
     text = PAGES["everyday-user"][locale].read_text(encoding="utf-8")

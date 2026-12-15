@@ -80,7 +80,7 @@
 
 ## 🚪 進入條件與閱讀路線
 
-- **Track A（CLI 使用者）**：完成 [A2](../tracks/cli/A2-cli-workflow.md) 後讀 5.1–5.4，學會專案守則、Skill、MCP 和 Plugin，再前往 [A3](../tracks/cli/A3-cli-production.md)。
+- **Track A（CLI 使用者）**：在 [A2](../tracks/cli/A2-cli-workflow.md#cli-6) 查過講義連結，換同學來做也行嗎？先讀下方必讀的第 1、3 項，做[練習 1–3](#track-a-practice)，再讀 [5.1–5.4](#track-a-start)。[自我檢查](#track-a-check)通過後到 [A3](../tracks/cli/A3-cli-production.md)。
 - **Track B（Agent 開發者）**：完成 [Stage 3](03-tool-use-and-hello-agent.md) 與 [Stage 4](04-agent-frameworks.md) 後，再讀 5.5–5.8。
 
 <details markdown="1">
@@ -108,9 +108,11 @@
 8. [Subagents](https://code.claude.com/docs/en/sub-agents)、[parallel agents](https://code.claude.com/docs/en/agents) 與 [Dynamic workflows](https://code.claude.com/docs/en/workflows) — 隔離、協作與大規模腳本編排。
 9. [Agent SDK overview](https://code.claude.com/docs/en/agent-sdk/overview) — 只有要嵌進程式時再讀。
 
+<a id="track-a-practice"></a>
+
 ## 🛠 動手練習
 
-主專案是一個「安全的 Claude Code 練習 repo」。每題只加一個零件；前一題成功再做下一題。
+用一個沒有私人資料的 Claude Code 練習專案。先寫規則，再做一張找出說明缺漏的操作卡，最後記下它用了哪些工具。
 
 ### 練習 1：寫一張最小專案守則
 
@@ -243,6 +245,8 @@ Get-Content .claude/hooks/events.jsonl
 
 </details>
 
+**Track A** 做完前三題，接著看 [5.1–5.4](#track-a-start)。練習 4、5 想試再做。
+
 ### 練習 4：接一個受限 MCP server
 
 先核對這個 MCP server 可操作的資料夾與工具。這些限制只管它；Claude 的其他工具仍依各自權限運作。
@@ -255,7 +259,7 @@ Get-Content .claude/hooks/events.jsonl
 <summary>展開練習 4 與 MCP 2026 補充</summary>
 
 1. 建立一個只放假資料的資料夾。
-2. 依 [Claude Code MCP 文件](https://code.claude.com/docs/en/mcp) 加入 filesystem server，scope 只指向該資料夾。
+2. 按 [Claude Code MCP 文件](https://code.claude.com/docs/en/mcp) 連接。依 [A3 的檔案測試](../tracks/cli/A3-cli-production.md#cli-9) 分別限制目錄和寫入。
 3. 先列 tools，再讀一個假檔案，最後移除 server。
 4. 成功條件：讀指定資料夾成功；要求讀外面路徑時失敗。
 
@@ -299,11 +303,13 @@ Subagent 由現行 `Agent` tool 派遣。它有獨立 context 與權限設定，
 
 ![Claude Code 5.1–5.7 關係圖：CLAUDE.md 與 Skill 提供 context，Agent loop 透過 MCP 使用外部工具，Hook 依事件檢查，Subagent 與 Worktree 分別隔離 context 和檔案，Plugin 只負責打包](../resources/diagrams/claude-code-system-flow.png)
 
+<a id="track-a-start"></a>
+
 ## 5.1 — Claude Code 基礎
 
 <a id="-claudemd-設計-prompts依-5-原則"></a>
 
-這一節的成果：你能安全開始工作，並知道「設定」和「指示」不是同一件事。
+「只報告，不改講義」寫在 `CLAUDE.md`。要擋住寫入，還得在工具設定裡關掉寫入權限。
 
 <details markdown="1">
 <summary>展開 5.1：安裝、CLAUDE.md、Skills 相容層與設定位置</summary>
@@ -331,7 +337,7 @@ Claude Code 可在 CLI、Desktop、VS Code 與 JetBrains 等 surface 使用。�
 
 <a id="52--mcpmodel-context-protocol-基礎"></a>
 
-這一節的成果：你能用「共用插座」比喻 MCP，也能說出 Tool Use 和 MCP 的差別。
+**Tool Use（使用工具）** 是讓助手實際做一件事。內建工具能查講義連結就夠了。資料放在別的服務，才考慮用 MCP 這個共用接頭。
 
 **連接 MCP 前先問五件事**
 
@@ -362,7 +368,7 @@ Claude Code 可在 CLI、Desktop、VS Code 與 JetBrains 等 surface 使用。�
 <a id="53--skillsclaude-code-的行為層-claude-code-生態最關鍵的一層"></a>
 <a id="-skillmd-設計-prompts含-skill-creator-替代"></a>
 
-這一節的成果：你能寫出一份短、可觸發、可驗證的 `SKILL.md`。
+先讀[工具呼叫助教的 README](../examples/stage-5/tool-calling-tutor/README.md)，不用安裝。在 `SKILL.md` 找到使用時機。問台北氣溫卻沒查天氣，該用它找原因。只改錯字就用不到。替你的講義檢查卡也各寫一個例子。
 
 **加入別人的 Skill 前**：先打開 `SKILL.md` 和附帶的腳本。看它會請 AI 做什麼、需要哪些權限，以及有沒有把資料送出去的步驟。先在沒有私人檔案和正式帳號的測試環境，用範例資料試。
 
@@ -392,7 +398,7 @@ Skill 的 description 像索引卡標題：要寫「什麼時候使用」，不�
 
 ## 5.4 — Plugins 與 Marketplaces
 
-這一節的成果：你能說出「Plugin 是一盒零件，Marketplace 是放很多盒子的目錄」。
+分享一張操作卡，附上用法就夠了。想把多張卡和工具一起交給同學，可以打包成 **Plugin**。**Marketplace** 是讓人挑選這些套件的目錄。
 
 <details markdown="1">
 <summary>展開 5.4：plugin 結構、安裝、分享與供應鏈安全</summary>
@@ -411,6 +417,8 @@ my-plugin/
 加 Marketplace 只是在目錄裡看得到 Plugins，不代表全部已安裝。安裝前檢查 repo、publisher、權限、Hook、MCP server、license 與更新方式。Managed／project／local settings 的優先與 consent 規則要以官方設定文件為準。
 
 </details>
+
+**Track A** 讀到這裡，先做[自我檢查](#track-a-check)。5.5–5.8 留到需要時再讀。
 
 ## 5.5 — Subagents：把大段工作隔離出去
 
@@ -689,14 +697,21 @@ SDK 會執行命令並保存 session state，不能把它當成普通 stateless 
 
 <a id="-進入-stage-6-前的自我檢查"></a>
 
+<a id="track-a-check"></a>
+
 ## ✅ 進入下一站前的自我檢查
 
-你能不能：
+**Track A 先看這兩項。**
 
-- [ ] 用一句話分清 `CLAUDE.md`、Skill、MCP、Hook、Plugin 和 Subagent？
+- [ ] 能用講義說明 `CLAUDE.md`、Skill、Hook 各管什麼，以及何時需要 MCP 或 Plugin？
 - [ ] 完成至少前三題，且沒有把陌生 script 或高權限 token 直接交給 agent？
+兩項都做到就前往 [A3](../tracks/cli/A3-cli-production.md)。
+
+**讀完 5.5–5.8 再試**
+
+- [ ] 什麼工作適合交給 Subagent？
 - [ ] 說出 Subagent 和 Worktree 解決的是兩個不同問題？
 - [ ] 說出 Claude Code、OpenRouter、OpenCode／Pi 和 Ollama 各是哪一類東西？
 - [ ] 判斷自己的需求是「使用 CLI」還是「真的需要 Agent SDK」？
 
-如果可以，依你的路線前進：**Track A** 前往 [A3 — 安全的團隊流程](../tracks/cli/A3-cli-production.md)；**Track B** 前往 [Stage 6 — Memory & RAG](06-memory-rag.md)。如果還不行，回到「一張表先選對零件」，只重做你分不清的那一列。
+**Track B** 接著讀 [Stage 6 — Memory & RAG](06-memory-rag.md)。卡住時，回到本章的零件表，找出還分不清的那一列。

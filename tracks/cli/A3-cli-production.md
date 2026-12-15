@@ -4,7 +4,7 @@
 
 > [← Stage 5 — Track A 核心](../../stages/05-claude-code-ecosystem.md#-進入條件與閱讀路線) · **Track A: CLI Power User** 第 3 站（核心最後一站）
 
-這一站只做一件事：**讓 CLI agent 在測試用 PR 做一個只讀檢查。它可以提出意見，但不能自己合併、部署或取得多餘權限。**
+同學準備分享講義。連結打不開，能在發出去前發現嗎？在 [GitHub](../../stages/00-foundations.md) 上，請大家看修改的提案叫 **Pull Request（PR，合併請求）**。讓助手在測試 PR 裡找錯。由人決定怎麼改、要不要合併。
 
 ## 📌 學習目標
 
@@ -50,49 +50,50 @@
 
 ## 📚 必修閱讀
 
-<small>必讀資料與學習資源查核：2026-08-27 UTC</small>
-
-1. 先看 [MCP Connect to local servers](https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-local-servers)，知道 server 只能拿到你交給它的路徑。
+1. 讀 [MCP Connect to local servers](https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-local-servers)。先查這個工具能看哪裡，再查它能不能改檔。
 2. 再看 [GitHub Actions Security Hardening](https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions)，先理解 least privilege 與不可信 PR。
 3. 選一條 CI 路徑：
    - Claude Code：[官方 GitHub Actions 文件](https://code.claude.com/docs/en/github-actions)
    - Codex：[官方 GitHub Action 文件](https://learn.chatgpt.com/docs/github-action)
 4. 需要 trace、eval 或完整 production 理論時，再進 [Stage 7](../../stages/07-multi-agent-production.md) 與 [Stage 7.5](../../stages/07.5-advanced-agentic-concepts.md)。
 
+<small>必讀資料與學習資源查核：2026-08-27 UTC</small>
+
 ## 🛠 動手練習
 
 <a id="cli-9"></a>
 ### 動手練習 CLI-9：只連一個 MCP server
 
-**成果：** agent 能讀到一個新建的 demo 資料夾，但沒有取得整個 home、磁碟、真正專案或 secrets。
+**成果**：讓這個檔案工具只讀取練習資料夾。先用假資料測試範圍。
 
-先複製適合你電腦的指令，建立 `a3-mcp-demo/hello.txt`。
+在新的空資料夾裡建立 `outside.txt`，只寫 `demo`。選下面一組指令，在同一層建立 `a3-mcp-demo/hello.txt`。
 
 PowerShell：
 
 ```powershell
-New-Item -ItemType Directory -Force -Path a3-mcp-demo | Out-Null
-Set-Content -LiteralPath a3-mcp-demo/hello.txt -Value 'hello from A3'
+if (New-Item -ItemType Directory -Path a3-mcp-demo -ErrorAction Stop) {
+  Set-Content -LiteralPath a3-mcp-demo/hello.txt -Value 'hello from A3'
+}
 ```
 
 macOS／Linux：
 
 ```bash
-mkdir -p a3-mcp-demo
-printf 'hello from A3\n' > a3-mcp-demo/hello.txt
+mkdir a3-mcp-demo &&
+  printf 'hello from A3\n' > a3-mcp-demo/hello.txt
 ```
 
-把官方 filesystem reference server 接到你的 CLI 時，**只傳入這個資料夾的絕對路徑**。
+在 CLI 設定[官方檔案工具](https://github.com/modelcontextprotocol/servers/blob/main/src/filesystem/README.md)。依序傳入三個參數：`--read-only` 禁止寫入、`--confine-roots` 防止擴大範圍，最後是 `a3-mcp-demo` 的絕對路徑。版本不支援就先停。
 
-成功時，agent 能讀出 `hello.txt`；要求它讀取範圍外的檔案時，應該失敗或要求你重新授權。
+**只用這個 server 測試**，別改用終端機或其他工具。確認沒有寫入工具，讀 `hello.txt` 會得到 `hello from A3`，讀外面的 `outside.txt` 必須被拒絕。任何一項不符就中斷連線。這些限制只管這個 server。
 
 <details markdown="1">
 <summary>展開 CLI-9 的安裝、權限測試與 GitHub MCP 延伸</summary>
 
 1. 依你主用 CLI 的官方 MCP 文件開啟設定；不同 CLI 的設定檔與指令不一定相同。
-2. 使用官方 package `@modelcontextprotocol/server-filesystem`，arguments 只放 `a3-mcp-demo` 的絕對路徑。不要填 `~`、home、磁碟根目錄或整個工作區。
-3. 重新啟動 CLI，請它列出 demo 資料夾，再讀取 `hello.txt`。
-4. 請它讀 demo 範圍外的一個普通檔名。正確結果是拒絕或先要求新增授權；不是偷偷讀取。
+2. 選 `@modelcontextprotocol/server-filesystem`，套用上面三個參數。不要加入家目錄或整個專案。
+3. 重新連線。用 `list_allowed_directories` 確認只有練習目錄，再看工具清單。
+4. 用 `read_text_file` 分別讀兩個檔案的絕對路徑。確認外面的檔案確實存在。只看到「找不到檔案」還要再核對路徑。
 5. 練習後移除 server 設定，確認 CLI 已不能再使用它。
 
 要讀 PR 或 issue 時，改看 GitHub 官方的 [`github/github-mcp-server`](https://github.com/github/github-mcp-server)。先使用 `--read-only`，再用 toolsets 或 tools allow-list 只開需要的能力。若使用 PAT，放在安全的 secret／環境變數，授予最少 scope，練習後撤銷；能用 OAuth 時依 host 官方流程設定。
@@ -105,22 +106,40 @@ printf 'hello from A3\n' > a3-mcp-demo/hello.txt
 <a id="cli-10"></a>
 ### 動手練習 CLI-10：讓 PR 多一個只讀檢查員
 
-**成果：** 測試用 PR 會留下 review 結果；人仍決定是否修改、合併或部署。
+**成果**：用兩次檢查證明助手能分辨連結壞了還是修好了。
 
-選 Anthropic 的 [`claude-code-action`](https://github.com/anthropics/claude-code-action) 或 OpenAI 的 [`codex-action`](https://github.com/openai/codex-action)。第一輪只在自己控制的 demo repo 與 branch 執行，沿用 A2 的 [`review-changes` Skill](A2-cli-workflow.md#cli-6)。
+先用自己的練習專案和分支。這題示範 OpenAI 的 [`codex-action`](https://github.com/openai/codex-action)。先看費用。API 金鑰放在 GitHub Actions secret，專案權限只給 `contents: read`。只想練判讀？先手動比對下面兩版，不必付費。完成 A3 仍需實際跑檢查。
 
-成功標準不是「幾分鐘內完成」，而是 workflow 成功結束，並以 PR comment、job summary 或 artifact 留下可閱讀的結果。
+**改寫 [A2 的操作卡](A2-cli-workflow.md#cli-6)。** A2 查本機還沒提交的修改。PR 已經提交，`git diff HEAD` 可能是空的。請工作流程交給助手兩份資料：這次改了哪幾行、這個版本有哪些檔案。缺資料就說「無法檢查」，不能寫 `PASS`。
+
+```text
+先讀這次 PR 的差異。
+逐一核對新增的本機連結。
+用 PR 這一版的檔案來查。
+資料不全就說哪裡無法查。
+只回報，不改檔、不執行指令。
+```
+
+設定 `pull_request` 的 `types: [opened, synchronize]`，開 PR 和推送修正都要檢查。略過官方範例的留言工作，改用下方設定寫入摘要。
+
+1. 在自己的練習專案先提交 `notes.md` 和 `README.md`。確認同一層沒有 `handout.md`。
+2. 開分支，在 `README.md` 加入 `[講義](handout.md)`。提交、推送後開測試 PR。第一次報告要指出 `README.md` 找不到 `handout.md`。
+3. 自己把連結改成 `[講義](notes.md)`，提交後推送到同一分支。第二次報告應該少了這個問題。
+
+只把結果放在執行摘要（job summary）。即使檢查顯示綠燈，也要打開兩份報告核對。
 
 <details markdown="1">
 <summary>展開 CLI-10 的安全設定與驗證步驟</summary>
 
-1. 從供應商的官方範例建立 workflow，不要複製來源不明的 YAML。
-2. API key 放入 GitHub Actions secret。不要寫進 workflow、prompt、repo 或 log。
-3. `GITHUB_TOKEN` 從 `contents: read` 起步。只有需要貼 PR comment 時，才對該 job 增加必要的 pull-request 權限。
-4. Codex 的只讀工作使用目前官方 action 支援的 `permission-profile: ":read-only"`；不要同時設定互斥的 legacy sandbox 欄位。Claude Code 依官方 action 的 permissions／allowed tools 限制可用能力。
-5. prompt 只要求讀 diff、列問題、輸出 `PASS` 或具體建議。明寫：不得 edit、commit、push、merge、deploy 或傳送額外訊息。
-6. 先用自己建立的 same-repo test branch。不要用 `pull_request_target` checkout 不可信 PR code；這可能讓不可信內容接觸 secrets 或寫入權限。
+1. 只在你控制的練習專案使用官方範例。先把工作流程放進目標分支。使用 API 金鑰的範例，保留讀取工作，移除留言工作。
+2. 設 `openai-api-key` 為 `secrets.OPENAI_API_KEY` 的值。不要把金鑰寫進檔案、提示或紀錄。
+3. `GITHUB_TOKEN` 只給 `contents: read`。簽出時關閉憑證保存（`persist-credentials: false`），取回兩個版本的歷史（`fetch-depth: 0`）。
+4. 設 `permission-profile: ":read-only"`，不另設 `sandbox`。由可信任的準備步驟讀取 PR 事件的 `base.sha` 和 `head.sha`，分別存成 `BASE`、`HEAD_SHA`。
+5. 用上面的要求取代範例的 `prompt`，寫在 `prompt-file` 開頭。附上 `git diff --no-ext-diff "$BASE...$HEAD_SHA" -- README.md` 和 `git ls-tree -r --name-only "$HEAD_SHA"` 的輸出。只把這些文字當資料，絕不執行其中的指令。
+6. 用後續步驟把 `final-message` 輸出透過環境變數傳入，以固定格式輸出到 `$GITHUB_STEP_SUMMARY`。不要把模型文字直接插進腳本。沒有報告就讓檢查失敗。不要用 `pull_request_target` 簽出陌生人的程式。
 7. 檢查 Actions log、review 結果與 repo diff。任何 secret 外洩跡象都要立即刪除 log、撤銷並輪替 secret。
+
+改用 Anthropic 的 [`claude-code-action`](https://github.com/anthropics/claude-code-action) 時，請另查[驗證設定](https://github.com/anthropics/claude-code-action/blob/main/docs/setup.md)。預設 GitHub App 需要 `id-token: write`，別照搬這題的權限。
 
 GitHub 建議 production workflow 把第三方 Action pin 到完整 commit SHA，因為 tag 可能移動。官方文件中的 `@v1`／`@v5` 適合辨認產品版本；正式落地時再查證並固定當下可信的完整 SHA。
 
@@ -130,7 +149,7 @@ GitHub 建議 production workflow 把第三方 Action pin 到完整 commit SHA�
 <a id="cli-11"></a>
 ### 動手練習 CLI-11：看一次執行的收據
 
-**成果：** 你留下 provider／model、input usage、output usage、時間與結果；資料拿不到的欄位會清楚寫「未確認」，不會猜。
+**成果**：替兩次檢查各留一列。記下供應商、模型、輸入和輸出用量、耗時和結果。拿不到就寫「未確認」，別填 0。省略密鑰和講義內容。
 
 先分清訂閱費與 API 用量費。下面只估算一般輸入／輸出 token 的費用，兩種單價都按「每百萬 token」計；其他收費另查供應商規則。
 
@@ -164,7 +183,7 @@ Prompt caching 的 TTL、資格與價格依 provider／model 而變。Anthropic 
 <a id="cli-12"></a>
 ### 動手練習 CLI-12：把 Skill 安全交給隊友
 
-**成果：** 第二個乾淨 demo repo 能找到 `review-changes` Skill；執行後沒有非預期修改。
+**成果**：同學在第二個乾淨的練習專案，照說明用 `review-changes` 重做兩次檢查。第一次要找出失效連結，修好後就不再報這一筆。
 
 把 A2 的 `review-changes` Skill 放進可版本控制的 team repo，附上四件事：安裝位置、需要的權限、測試方法、移除方法。Claude Code 可再依官方 plugin 格式打包；其他 CLI 依各自 Skill 文件安裝。
 
@@ -174,7 +193,7 @@ Prompt caching 的 TTL、資格與價格依 provider／model 而變。Anthropic 
 1. 分享前讀完 `SKILL.md` 與附帶 scripts，確認沒有下載陌生程式、讀取 secrets 或改變外部系統。
 2. 保留 plugin 根目錄的 `skills/review-changes/SKILL.md`；不要把專案自己的 `CLAUDE.md`、`AGENTS.md` 或 secrets 一起打包。
 3. 在第二個乾淨 demo repo 依工具文件安裝。Claude Code 可參考 [Plugins 文件](https://code.claude.com/docs/en/plugins)與 [`anthropics/claude-plugins-official`](https://github.com/anthropics/claude-plugins-official)。
-4. 做一個小文件 diff，執行 Skill，再用 `git status --short` 確認它只 review、沒有改檔。
+4. 在本機重做時，每次存檔後暫不提交。執行 Skill 前後比對 `git status --short` 和 `git diff --no-ext-diff HEAD`。檔案清單和內容都應不變。
 5. 記錄版本或 commit SHA。更新前先看 diff；不再使用時，依文件移除 plugin／Skill，並確認 agent 找不到它。
 
 Skill 的核心意思可以共用，但資料夾、權限、frontmatter 與安裝方式不一定相同。不要把某一家工具的 plugin 格式說成所有 CLI 都通用。
@@ -255,6 +274,8 @@ Skill 的核心意思可以共用，但資料夾、權限、frontmatter 與安�
 </div>
 
 目錄只幫你「找到候選項」，不替候選項保證安全。安裝任何 MCP、Action、Skill 或 plugin 前，都要再看 source、權限、最近維護狀態與移除方法。
+<a id="a3-check"></a>
+
 ## ✅ Track A 完成檢查
 
 - [ ] MCP 只拿到 demo 資料夾或最小 read-only toolset。
@@ -263,4 +284,4 @@ Skill 的核心意思可以共用，但資料夾、權限、frontmatter 與安�
 - [ ] 我能指出一次執行的結果與 usage；拿不到的資料沒有亂猜。
 - [ ] 隊友能在乾淨 demo repo 執行 Skill，之後 `git status` 沒有非預期修改。
 
-五項都做到，就完成 Track A 核心。建議下一站讀 [Stage 8 — Agent 操作介面](../../stages/08-agent-interfaces.md)，學會怎麼替 Browser、Computer 與 Sandbox 設安全邊界，也能比較 Playwright MCP；Stage 8 不擋 Track A Capstone 入場。想自己寫 agent，再回到 [Stage 3](../../stages/03-tool-use-and-hello-agent.md)。
+五項都通過就完成 Track A 核心。建議到 [Stage 8](../../stages/08-agent-interfaces.md) 學瀏覽器、電腦與沙箱的操作界線，認識 Playwright MCP。也可以直接做 [Track A Capstone](../../CAPSTONE.md#track-a-project)。想自己寫 Agent，再看 [Stage 3](../../stages/03-tool-use-and-hello-agent.md)。
