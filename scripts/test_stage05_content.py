@@ -251,6 +251,26 @@ def test_modelcontextprotocol_servers_first_mention_is_linked(page: Path) -> Non
 
 
 @pytest.mark.parametrize("page", PAGES)
+def test_two_routes_share_the_same_readme_exercise_and_terms(page: Path) -> None:
+    text = page.read_text(encoding="utf-8")
+    visible = re.sub(r"<details\b.*?</details>", "", text, flags=re.S)
+    entry, practice = visible.split('<a id="track-a-practice"></a>')
+    assert entry.count('class="reader-core-terms"') == 1
+    assert '<a id="stage5-terms"></a>' in entry
+    assert "(#track-b-start)" in entry
+    labs, advanced = practice.split('<a id="track-b-start"></a>')
+    assert "(#stage5-terms)" in advanced.split("## 5.6")[0]
+    assert labs.index("README.md") < labs.index("`/readme-check`") < labs.index("hook-demo.txt")
+    assert "PreToolUse" in labs
+    assert '"command": "python3"' in text
+    assert "| python3 .claude/hooks/log-tool.py" in text
+    assert "docs-finder" in labs
+    assert advanced.count('data-field="rating"') == 35
+    assert "(#track-a-check)" in labs
+    assert "A3-cli-production" in advanced and "06-memory-rag" in advanced
+
+
+@pytest.mark.parametrize("page", PAGES)
 def test_first_reading_and_recommended_project_stay_visible(page: Path) -> None:
     text = page.read_text(encoding="utf-8")
 
