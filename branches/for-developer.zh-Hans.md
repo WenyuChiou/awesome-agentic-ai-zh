@@ -159,9 +159,13 @@ CI agent 使用只读 token、最小 repo 权限与固定输入。Issue、PR 或
 先建立基准测试，再按模块分批。每批都有 checkpoint、Diff 与 Rollback；不要一次交出整个 repo。
 </details>
 <a id="常见踩坑anti-patterns"></a>
-<details markdown="1"><summary>🧯 展开：常见错误、替代方案与 rollback</summary>
+<details markdown="1">
+<summary>🧯 展开：常见错误、替代方案与 rollback</summary>
+
+<div align="center" markdown="1">
+
 | 问题 | 改成什么 |
-|---|---|
+|:---|:---|
 | 看到 IDE 画面就以为工具只能在 IDE 用 | 分开看核心身份与所有 Surface |
 | 把 OpenRouter、Ollama、OpenCode 当同一类 | Router、Runtime、Coding Agent 分开选 |
 | 工具说 Test 绿就直接接受 | 自己读 Diff、确认覆盖需求，再人工批准 |
@@ -169,5 +173,8 @@ CI agent 使用只读 token、最小 repo 权限与固定输入。Issue、PR 或
 | Aider 自动 commit 就跳过 hook | 启用 repo 所需的 verify／hook，再走正常 review gate |
 | 多个工具同时改同一文件 | 分清 ownership，使用独立 worktree，最后人工整合 |
 
-Rollback 前先看 `git status` 和 Diff，只回滚已确认的目标，不用 broad reset 清掉别人的工作。
+</div>
+
+撤销修改前，先用 `git status` 查看变动文件，再检查差异（Diff）。只撤销你自己确认过的修改，别动到别人的工作。
+
 </details>

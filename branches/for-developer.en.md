@@ -174,14 +174,22 @@ Use read-only tokens, minimum repository permissions, and fixed inputs. Do not t
 Build baseline tests, then work by module. Each batch gets a checkpoint, Diff, and Rollback; do not hand over the whole repo at once.
 </details>
 <a id="common-pitfalls-anti-patterns"></a>
-<details markdown="1"><summary>🧯 Expand: common mistakes, alternatives, and rollback</summary>
+<details markdown="1">
+<summary>🧯 Expand: common mistakes, alternatives, and rollback</summary>
+
+<div align="center" markdown="1">
+
 | Problem | Use this instead |
-|---|---|
+|:---|:---|
 | An IDE screen makes you think the tool only works in an IDE | Separate core identity from every Surface |
 | Treating OpenRouter, Ollama, and OpenCode as one category | Choose Router, Runtime, and Coding Agent separately |
 | Accepting a green Test immediately | Read the Diff, confirm coverage, then approve |
 | Judging safety by line count | Check scope, testability, reversibility, and readable Diff |
 | Skipping hooks because Aider auto-commits | Enable required verification/hooks and follow the review gate |
 | Multiple tools edit one file simultaneously | Clarify ownership, use separate worktrees, and integrate manually |
-Rollback only confirmed targets after checking `git status` and Diff; never use a broad reset to erase others’ work.
+
+</div>
+
+Before undoing changes, check `git status` and review the Diff. Undo only your own confirmed changes, and leave everyone else's work untouched.
+
 </details>
