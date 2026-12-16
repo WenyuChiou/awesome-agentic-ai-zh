@@ -27,7 +27,7 @@
 
 Learn to use or build an **AI Agent**. Each chapter explains one idea in plain language. Then try an exercise.
 
-Explore [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-projects) or try a [**free course**](resources/courses.en.md) to solve a problem at work or home.
+Explore [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-projects) or take a [**free course**](resources/courses.en.md) online to solve problems at work or at home.
 
 <a id="-start-now"></a>
 ## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" alt=""> Start now

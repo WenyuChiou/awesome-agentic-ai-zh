@@ -20,7 +20,7 @@ hide:
 
 跟着这份地图，你可以一步步学会使用或搭建 **AI Agent**。每章先用通俗的话解释一个概念，再带你动手练习。
 
-想看别人怎么做？可以参考精选的[**开源项目**](stages/04-agent-frameworks.zh-Hans.md#-精选-projects)，或跟着[**免费课程**](resources/courses.zh-Hans.md)解决工作和生活中的问题。
+你可以参考精选的[**开源项目**](stages/04-agent-frameworks.zh-Hans.md#-精选-projects)，或跟着网上的[**免费课程**](resources/courses.zh-Hans.md)，学习如何解决工作或生活中遇到的问题。
 
 **想用现成的 AI Agent，还是自己做？**<br>
 用 [Meta Muse](https://muse.ai/) 这类 App，选 **A**。想做个人助手或设计工作流程，选 **B**。第一次写代码？先从 [Stage 0](stages/00-foundations.zh-Hans.md#first-local-exercise) 开始。

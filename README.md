@@ -27,7 +27,7 @@
 
 跟著這份地圖，你可以一步步學會使用或打造 **AI Agent**。每章先用白話解釋一個概念，再帶你動手練習。
 
-想看別人怎麼做？可以參考精選的[**開源專案**](stages/04-agent-frameworks.md#-精選-projects)，或跟著[**免費課程**](resources/courses.md)解決工作和生活中的問題。
+你可以參考精選的[**開源專案**](stages/04-agent-frameworks.md#-精選-projects)，或跟著網路上的[**免費課程**](resources/courses.md)，學著解決工作或生活中遇到的問題。
 
 <a id="-現在就開始"></a>
 ## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" alt=""> 現在就開始
