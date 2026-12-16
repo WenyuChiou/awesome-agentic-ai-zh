@@ -749,7 +749,7 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
 @media (min-width: 43rem) {
   .md-typeset .aaz-intro {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, 32%);
     column-gap: 1rem;
   }
 
@@ -757,7 +757,7 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
 
   .md-typeset .aaz-intro .aaz-start-actions {
     align-self: center;
-    grid-area: 2 / 2 / 5 / 3;
+    grid-area: 2 / 2 / 6 / 3;
   }
 }
 
@@ -824,6 +824,40 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
   text-decoration: none;
 }
 
+/* Keep the two home page choices aligned with their routes on the map. */
+.md-typeset .aaz-intro .aaz-start-actions p {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+.md-typeset .aaz-intro .aaz-start-actions a {
+  justify-content: center;
+  text-align: center;
+}
+
+.md-typeset .aaz-intro .aaz-start-actions :is(.aaz-primary, .aaz-build) {
+  grid-column: 1 / -1;
+  background: var(--aaz-track-a);
+  border: 1px solid var(--aaz-track-a-edge);
+  border-radius: .35rem;
+  color: var(--aaz-ink);
+  font-weight: 700;
+  padding: .25rem .45rem;
+  text-decoration: none;
+}
+
+.md-typeset .aaz-intro .aaz-start-actions .aaz-build {
+  background: var(--aaz-track-b);
+  border-color: var(--aaz-track-b-edge);
+  color: var(--aaz-track-b-ink);
+}
+
+.md-typeset .aaz-intro > p a strong {
+  white-space: nowrap;
+}
+
+.md-typeset .aaz-intro .aaz-start-actions :is(.aaz-primary, .aaz-build):hover,
 .md-typeset .aaz-start-actions .aaz-primary:hover,
 .md-typeset .aaz-route-link:hover .aaz-route-title {
   text-decoration: underline;

@@ -18,26 +18,27 @@ hide:
 
 # AI Agent 學習地圖
 
-這份地圖帶你從零開始學 **AI Agent**。課程從大型語言模型的基礎講起，每章都有範例和練習。
+跟著這份地圖，你可以從零開始學 **AI Agent**。每一站都先用白話解釋關鍵概念，再帶你做一個小練習。
 
-你可以先**用現成的助手**把訊息整理成提醒。想**自己做一個助手**？跟著 Python 範例，先讓它回答問題，再教它查天氣。
+想看別人怎麼做，可以參考精選的[**開源專案**](stages/04-agent-frameworks.md#-精選-projects)，或挑一門[**免費課程**](resources/courses.md)跟著學。
+
+用現成的 AI App（例如 [Meta Muse](https://muse.ai/)）選 **A**。想自己做個人助手或設計工作流程，選 **B**。第一次寫程式，先從 [Stage 0](stages/00-foundations.md#first-local-exercise) 開始。
 
 <div class="aaz-start-actions" markdown="1">
 
-[試寫提醒（免寫程式）](branches/for-everyday-users.md#-第一個練習把虛構訊息變成可核對的提醒){ .aaz-primary }
+[A · 用助手寫提醒（免寫程式）](branches/for-everyday-users.md#-第一個練習把虛構訊息變成可核對的提醒){ .aaz-primary }
+[B · 用 Python 做助手（Stage 1）](stages/01-llm-basics.md){ .aaz-build }
 [看課程地圖](#course-map)
 [排學習計畫](resources/study-plan.md)
 
 </div>
 </div>
 
-提醒練習裡，朋友只說「星期五前交海報」，沒說幾點。草稿裡的時間應該是「待確認」，提醒也還沒送出。 [查看行事曆的讀取與修改權限](branches/for-everyday-users.md#agent-permissions)
-
 <a id="course-map"></a>
 
 ## 課程地圖
 
-只想用 App，可以直接試上面的提醒練習。第一次寫程式，從[用 Python 讀取公開資料](stages/00-foundations.md#first-local-exercise)開始。
+只用 App 可以跳過終端機課程。想讓助手改電腦裡的檔案，或想自己寫程式，先看 Stage 0–2。
 
 <div class="aaz-map-foundation" markdown="1">
 
@@ -58,7 +59,7 @@ hide:
 <div class="aaz-map-lane aaz-map-lane-a">
 <a href="tracks/cli/A1-cli-intro.md" class="aaz-map-track">
   <span class="aaz-map-letter">Track A</span>
-  <strong>在終端機使用 Agent</strong>
+  <strong>用終端機操作助手（選修）</strong>
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
 <ol class="aaz-map-stops" role="list">
@@ -88,6 +89,10 @@ hide:
 
 </div>
 
+**用 App 寫提醒。** 朋友只說「星期五前交海報」，沒說幾點。看看時間有沒有標成「待確認」，也要確認提醒還沒送出。 [連接行事曆前，先看助手可以讀取或修改哪些資料](branches/for-everyday-users.md#agent-permissions)。
+
+先查氣溫，再寫通知，等你確認後才寄出。把這些步驟串起來，就是一個**工作流程（Workflow）**。
+
 想做結業專題？終端機路線（Track A）要通過從共用基礎到 A3 的自我檢查。開發路線（Track B）要通過 Stage 0–8，包含 Stage 7.5。[查看結業專題的條件](CAPSTONE.md)
 
 [看完整插圖](resources/diagrams/banner.png)
@@ -96,7 +101,7 @@ hide:
 
 ## 你想先試哪件事？
 
-挑一個練習就好，不用等到 Stage 8。
+寫文獻回顧時，試著核對論文裡的數字。剛開完會，可以請助手列出待辦事項。先挑一件你常做的事。
 
 <div class="aaz-role-links">
 <ul role="list">
@@ -137,7 +142,7 @@ hide:
 
 ## 從 Stage 0 到 Stage 8，各章會做什麼？
 
-兩條路都會學到 Stage 5 和 Stage 8。想深入比較不同做法，可以加讀 Stage 7.5。
+終端機課程和開發課程都會用到 Stage 5 和 Stage 8。想比較進階做法，再讀 Stage 7.5。
 
 <ul class="aaz-route-list aaz-catalog" role="list">
 <li><a href="stages/00-foundations.md" class="aaz-route-link">
@@ -203,6 +208,10 @@ hide:
   </a></li>
 </ul>
 
+## 常用學習資源
+
+查[核心名詞](resources/glossary.md)、讀 [Stage 4 的開源專案](stages/04-agent-frameworks.md#-精選-projects)，或從[免費課程](resources/courses.md)挑一門跟著做。
+
 ## 認識這些 AI 工具與模型
 
 <ul class="aaz-brand-links" role="list">
@@ -211,7 +220,7 @@ hide:
 <li><a href="https://openai.com/codex/"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="resources/ui/brands/openai-dark.svg"><img class="aaz-brand-icon" src="resources/ui/brands/openai.svg" alt="" width="24" height="24"></picture> <strong>OpenAI</strong></a> · GPT 模型與 Codex。</li>
 <li><a href="https://www.deepseek.com/"><img class="aaz-brand-icon" src="resources/ui/brands/deepseek.svg" alt="" width="24" height="24"> <strong>DeepSeek</strong></a> · 可用 API 呼叫的語言模型。</li>
 <li><a href="https://hermes-agent.nousresearch.com/docs/"><img class="aaz-brand-icon" src="resources/ui/brands/hermes-agent.svg" alt="" width="24" height="24"> <strong>Hermes Agent</strong></a> · 可在本機執行的 AI 助手。</li>
-<li><a href="https://muse.ai/"><img class="aaz-brand-icon" src="resources/ui/brands/muse.webp" alt="" width="24" height="24" /> <strong>Meta Muse</strong></a> · 跨應用程式做事的個人 Agent。</li>
+<li><a href="https://muse.ai/"><img class="aaz-brand-icon" src="resources/ui/brands/muse.webp" alt="" width="24" height="24" /> <strong>Meta Muse</strong></a> · 能連接不同 App 的個人助手。</li>
 <li><a href="https://grok.com/product/bot"><img class="aaz-brand-icon" src="resources/ui/brands/grok-bot.png" alt="" width="24" height="24" /> <strong>Grok Bot</strong></a> · 可接手多步工作的 Agent。</li>
 </ul>
 

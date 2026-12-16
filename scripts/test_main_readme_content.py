@@ -23,21 +23,21 @@ def _section_icon(name: str) -> str:
 
 HEADINGS = {
     "zh-TW": (
-        _section_icon("goal") + " 這份地圖怎麼用？",
+        _section_icon("goal") + " 這份地圖能幫你什麼？",
         _section_icon("launch") + " 現在就開始",
         _section_icon("branches") + " 課程地圖",
         _section_icon("key") + " 怎麼學才不容易卡住？",
         _section_icon("reading") + " 常用學習資源",
     ),
     "en": (
-        _section_icon("goal") + " How to use this roadmap",
+        _section_icon("goal") + " What will you learn?",
         _section_icon("launch") + " Start now",
         _section_icon("branches") + " Course map",
         _section_icon("key") + " How do you learn without getting stuck?",
         _section_icon("reading") + " Learning resources",
     ),
     "zh-Hans": (
-        _section_icon("goal") + " 这份地图怎么用？",
+        _section_icon("goal") + " 这份地图能帮你什么？",
         _section_icon("launch") + " 现在就开始",
         _section_icon("branches") + " 课程地图",
         _section_icon("key") + " 怎么学才不容易卡住？",
@@ -53,9 +53,14 @@ LANDING_PAGES = {
 
 # Check what a new reader learns, without requiring a particular slogan.
 README_INTRO = {
-    "zh-TW": (("從零", "AI Agent", "練習"), ("助手", "提醒", "Python", "查天氣")),
-    "zh-Hans": (("从零", "AI Agent", "练习"), ("助手", "提醒", "Python", "查天气")),
-    "en": (("from scratch", "AI Agent", "exercise"), ("assistant", "reminder", "Python", "weather")),
+    "zh-TW": (("AI Agent", "白話", "練習"), ("開源專案", "免費課程")),
+    "zh-Hans": (("AI Agent", "通俗", "练习"), ("开源项目", "免费课程")),
+    "en": (("AI Agent", "plain language", "exercise"), ("open-source projects", "free course")),
+}
+PROJECT_FRAGMENTS = {
+    "zh-TW": "-精選-projects",
+    "zh-Hans": "-精选-projects",
+    "en": "-curated-projects",
 }
 LANDING_AGENT_HEADINGS = {
     "zh-TW": "## 先懂一件事：AI Agent 是什麼？",
@@ -129,6 +134,8 @@ def _normalized_internal_target(target: str) -> str:
     target = re.sub(r"\.(?:en|zh-Hans)(?=\.(?:md|png|svg)(?:#|$))", "", target)
     # The five translated exercise headings and personal-agent heading have
     # language-specific fragments. Exact destinations are checked above.
+    if target.startswith("stages/04-agent-frameworks.md#") and target.split("#")[1] in PROJECT_FRAGMENTS.values():
+        return "stages/04-agent-frameworks.md#projects"
     if target.startswith("branches/for-"):
         target = target.partition("#")[0]
     return target.removeprefix("./")
@@ -207,13 +214,18 @@ def test_visible_mainline_keeps_reader_decisions_and_resources(locale: str, page
     assert len(rows) == 2
     # The app is a complete first task. The terminal is an optional path on A.
     assert "Track A" not in start and "Track B" not in start
-    assert "#first-local-exercise" in start and "resources/setup-guide" in start
+    assert "#first-local-exercise" in start and "Stage 0" in start
+    assert "resources/setup-guide" in visible.split(HEADINGS[locale][4], 1)[1]
+    course = _section(visible, HEADINGS[locale][2], HEADINGS[locale][3])
+    app_track = _section(course, "### Track A", "### Track B")
     landing = _text(LANDING_PAGES[locale])
     tracks = re.findall(r'<a href="([^"]+)" class="aaz-map-track">', landing)
     assert len(tracks) == 2 and "tracks/cli/A1-cli-intro" in tracks[0]
-    assert f"]({tracks[0]})" in start
+    assert f"]({tracks[0]})" in app_track
     assert re.findall(r"^<strong>([AB]) · ", "\n".join(rows), re.M) == ["A", "B"]
-    assert "app" in rows[0].lower()
+    assert "app" in rows[0].lower() and '<a href="https://muse.ai/">Meta Muse</a>' in rows[0]
+    workflow = {"zh-TW": "工作流程", "zh-Hans": "工作流程", "en": "workflow"}[locale]
+    assert all(word in rows[1] for word in ("Python", "Stage 1", workflow))
     legacy_track_a = (
         "track-a-get-work-done-with-a-cli-agent" if locale == "en"
         else "track-a使用-cli-agent-把工作做完"
@@ -223,11 +235,14 @@ def test_visible_mainline_keeps_reader_decisions_and_resources(locale: str, page
     table = _section(visible, "branch-decision-tree", HEADINGS[locale][3])
     assert len(roles) == 5
     assert re.findall(r'href="([^"]+)"', table) == roles
-    assert re.findall(r'href="([^"]+)"', start) == [roles[-1], tracks[1]]
-    personal = re.findall(r'\]\((branches/for-everyday-users[^)]+)\)', start)
+    assert re.findall(r'href="([^"]+)"', start) == ["https://muse.ai/", roles[-1], tracks[1]]
+    personal = re.findall(r'\]\((branches/for-everyday-users[^)]+)\)', app_track)
     assert len(personal) == 1 and personal[0] != roles[-1]
     opening = landing.split("\n## ", 1)[0]
-    assert f"]({personal[0]})" in opening
+    site_map = _section(landing, 'class="aaz-start"', 'class="aaz-role-links"')
+    assert f"]({personal[0]})" in site_map
+    assert all(word in opening for word in ("Meta Muse", "Python", workflow, "Stage 0", "Stage 1"))
+    assert f"]({tracks[1]})" in opening
     import markdown
     rendered = markdown.markdown(visible, extensions=["extra"])
     no_code, missing_time, unsent = {
@@ -237,7 +252,7 @@ def test_visible_mainline_keeps_reader_decisions_and_resources(locale: str, page
     }[locale]
     assert no_code in rows[0]
     assert no_code in opening
-    assert all(term in start and term in opening for term in (missing_time, unsent))
+    assert all(term in app_track and term in site_map for term in (missing_time, unsent))
     assert "<strong>AI Agent</strong>" in rendered
     assert all("<strong>" in row for row in rows)
     for term in ("CAPSTONE", "PROGRESS"):
@@ -248,7 +263,7 @@ def test_visible_mainline_keeps_reader_decisions_and_resources(locale: str, page
 
 
 @pytest.mark.parametrize("locale,page", PAGES.items())
-def test_readme_and_site_explain_the_roadmap_and_both_first_tasks(
+def test_readme_and_site_explain_the_roadmap_and_link_to_learning_material(
     locale: str, page: Path
 ) -> None:
     import markdown
@@ -262,6 +277,15 @@ def test_readme_and_site_explain_the_roadmap_and_both_first_tasks(
     assert len(paragraphs) == 2
     assert "<strong>AI Agent</strong>" in paragraphs[0]
     assert paragraphs[1].count("<strong>") == 2
+    suffix = "" if locale == "zh-TW" else f".{locale}"
+    assert re.findall(r'href="([^"]+)"', paragraphs[1]) == [
+        f"stages/04-agent-frameworks{suffix}.md#{PROJECT_FRAGMENTS[locale]}",
+        f"resources/courses{suffix}.md",
+    ]
+    subtitle = _text(page).split("# awesome-agentic-ai-zh\n", 1)[1].strip().splitlines()[0]
+    assert "roadmap" in subtitle.lower() or "地圖" in subtitle or "地图" in subtitle
+    verbs = {"zh-TW": ("用", "做"), "zh-Hans": ("用", "做"), "en": ("using", "building")}
+    assert "ai agent" in subtitle.lower() and all(word in subtitle for word in verbs[locale])
     assert "**" not in html
     assert not re.search(r"<(?:ul|ol|table|details|blockquote)\b", html)
     for paragraph, terms in zip(paragraphs, README_INTRO[locale], strict=True):
@@ -310,6 +334,7 @@ def test_docs_landing_exposes_the_localized_first_steps(locale: str, page: Path)
     actions = html.split('<div class="aaz-start-actions">', 1)[1].split("</div>", 1)[0]
     assert f'class="aaz-primary" href="branches/for-everyday-users{suffix}.md#' in actions
     assert f'href="stages/00-foundations{suffix}.md#first-local-exercise"' in html
+    assert f'class="aaz-build" href="stages/01-llm-basics{suffix}.md"' in actions
     assert 'href="#course-map"' in actions
     for scope, route in (
         ("aaz-map-foundation", (
@@ -592,7 +617,11 @@ def test_homepage_route_tables_keep_names_and_complete_visible_fields(page: Path
         assert len(re.findall(r'<th\b', table)) == columns
         if index == 0:
             actions = re.findall(r'<tr><td><strong>[^<]+</strong></td><td>(.*?)</td></tr>', table)
-            assert len(actions) == rows and all(action.count('<a href=') == 1 for action in actions)
+            # Each path has one lesson. Only A also links to the example app.
+            assert len(actions) == rows
+            assert [action.count('<a href=') for action in actions] == [2, 1]
+            assert 'href="branches/for-everyday-users' in actions[0]
+            assert 'href="stages/01-llm-basics' in actions[1]
         assert len(re.findall(r'<tbody>.*?<tr>', table, re.DOTALL)) == 1
         assert len(re.findall(r'<tr>', table)) == rows + 1
         assert len(re.findall(r'<td\b', table)) == rows * columns

@@ -8,7 +8,7 @@
 
 # awesome-agentic-ai-zh
 
-**AI Agent 學習地圖**
+**一張從零開始的 AI Agent 學習地圖，教你用現成的助手，也教你動手做一個。**
 
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat)](LICENSE)
 [![繁中](https://img.shields.io/badge/語言-繁體中文-red?style=flat)](README.md)
@@ -25,32 +25,27 @@
 
 <a id="-這份地圖幫你做什麼"></a><a id="這份地圖幫你做什麼"></a>
 <a id="-這份地圖怎麼用"></a>
-## <img class="course-symbol" src="resources/ui/course/goal.webp" width="28" height="28" alt=""> 這份地圖怎麼用？
+## <img class="course-symbol" src="resources/ui/course/goal.webp" width="28" height="28" alt=""> 這份地圖能幫你什麼？
 
-這份地圖帶你從零開始學 **AI Agent**。課程從大型語言模型的基礎講起，每章都有範例和練習。
+跟著這份地圖，你可以從零開始學 **AI Agent**。每一站都先用白話解釋關鍵概念，再帶你做一個小練習。
 
-你可以先**用現成的助手**把訊息整理成提醒。想**自己做一個助手**？跟著 Python 範例，先讓它回答問題，再教它查天氣。
+想看別人怎麼做，可以參考精選的[**開源專案**](stages/04-agent-frameworks.md#-精選-projects)，或挑一門[**免費課程**](resources/courses.md)跟著學。
 
 <a id="-現在就開始"></a>
 ## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" alt=""> 現在就開始
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="你想做什麼？">
 <table align="center">
-<thead><tr><th scope="col" width="130">路線</th><th scope="col">第一步</th></tr></thead>
+<thead><tr><th scope="col" width="130">你想做什麼？</th><th scope="col">第一步</th></tr></thead>
 <tbody>
-<tr><td><strong>A · 使用助手</strong></td><td>用 AI App <a href="branches/for-everyday-users.md#-第一個練習把虛構訊息變成可核對的提醒">把訊息整理成提醒草稿</a>，免寫程式。</td></tr>
-<tr><td><strong>B · 打造助手</strong></td><td>到 <a href="stages/01-llm-basics.md">Stage 1</a>，寫程式向 AI 提問。</td></tr>
+<tr><td><strong>A · 使用助手</strong></td><td>打開 AI App（例如 <a href="https://muse.ai/">Meta Muse</a>），試著<a href="branches/for-everyday-users.md#-第一個練習把虛構訊息變成可核對的提醒">把訊息整理成提醒草稿</a>，免寫程式。</td></tr>
+<tr><td><strong>B · 打造助手</strong></td><td>想做個人助手或設計自己的工作流程？會 Python 就從 <a href="stages/01-llm-basics.md">Stage 1</a> 開始，先問模型一個問題。</td></tr>
 </tbody>
 </table>
 </div>
 
-> 提醒練習裡，朋友只說「星期五前交海報」，沒說幾點。草稿裡的時間應該是「待確認」，提醒也還沒送出。
-
+- 第一次寫程式？先到 [Stage 0](stages/00-foundations.md)，[用 Python 查詢 GitHub 帳號的追蹤人數](stages/00-foundations.md#first-local-exercise)。
 - 不知道從哪一章開始？[請 AI 幫你排一份學習計畫](resources/study-plan.md)
-- [連接行事曆前，先看助手可以讀取或修改哪些資料](branches/for-everyday-users.md#agent-permissions)。
-- 想用終端機改檔案？[到 A1 用命令列介面（CLI）改一行再還原](tracks/cli/A1-cli-intro.md)。
-- 第一次寫程式？從 [Stage 0](stages/00-foundations.md) 開始，[用 Python 透過公開的應用程式介面（API）查詢 GitHub 帳號的追蹤人數](stages/00-foundations.md#first-local-exercise)。
-- 要安裝終端機助手（CLI Agent），或用 API 向[大型語言模型（LLM）](stages/01-llm-basics.md)提問，請看[設定指南](resources/setup-guide.md)。
 
 <details markdown="1">
 <summary><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" alt=""> 展開：下載到本機</summary>
@@ -66,10 +61,9 @@ cd awesome-agentic-ai-zh
 <a id="-課程地圖"></a>
 ## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" alt=""> 課程地圖
 
-你告訴 **AI Agent**（AI 代理人）想達成的目標，它會自己判斷下一步，需要時就用工具幫你做事。看過結果後，它會決定要繼續、換個做法，還是停下來問你。例如，你請它找個時間開會。如果你只給它讀取行事曆的權限，它就能列出空檔，但不能替你寄出邀請。
+你告訴 **AI Agent**（AI 代理人）想達成的目標，它會判斷下一步，需要時就用工具。它會看結果決定要繼續、換個做法，還是停下來問你。例如，你請它找時間開會。只給它讀取行事曆的權限，它就能找出空檔，但不能寄出邀請。
 
-- **只想用現成的 App**，可以直接[挑一個和你工作或生活有關的練習](#依工作或日常需要挑練習)，免寫程式。
-- **想用終端機或自己寫程式**，先看 Stage 0–2。已經會用 Python 和 Git，可以先做 Stage 0 的自我檢查。
+只用 App，可以直接[挑一個適合你的練習](#依工作或日常需要挑練習)。想用終端機或自己寫程式，先看 Stage 0–2。會用 Python 和 Git，可以先做 Stage 0 的自我檢查。
 
 ### 共用基礎：Stage 0–2
 
@@ -78,7 +72,7 @@ cd awesome-agentic-ai-zh
 <thead><tr><th scope="col" width="260">Stage</th><th scope="col">想解決什麼？</th><th scope="col">你會做什麼？</th></tr></thead>
 <tbody>
 <tr><td><strong>0</strong> · <a href="stages/00-foundations.md">基礎準備</a></td><td>這個 GitHub 帳號有幾位追蹤者？</td><td>用 Python 讀取 GitHub 的回覆，認識 JavaScript Object Notation（JSON）這種資料格式，再用 Git 保存程式</td></tr>
-<tr><td><strong>1</strong> · <a href="stages/01-llm-basics.md">LLM 基礎</a></td><td>模型怎麼回答問題？</td><td>選本機或雲端模型，用程式問它一個問題</td></tr>
+<tr><td><strong>1</strong> · <a href="stages/01-llm-basics.md">語言模型</a></td><td>模型怎麼回答問題？</td><td>選本機或雲端模型，用程式問它一個問題</td></tr>
 <tr><td><strong>2</strong> · <a href="stages/02-prompt-engineering.md">Prompt 設計</a></td><td>給範例，答案會更準嗎？</td><td>同一題試兩次，一次給範例，一次不給。再試分步推理 Chain-of-Thought（CoT）</td></tr>
 </tbody>
 </table>
@@ -87,7 +81,8 @@ cd awesome-agentic-ai-zh
 <a id="track-a使用-cli-agent-把工作做完"></a>
 ### Track A：使用現成的 Agent
 
-想讓助手幫你改電腦裡的檔案？從 A1 開始，先練習改一行，再把它改回來。
+- **用 App 寫提醒。** 朋友只說「星期五前交海報」，沒說幾點。看看時間有沒有標成「待確認」，也要確認提醒還沒送出。 [連接行事曆前，先看助手可以讀取或修改哪些資料](branches/for-everyday-users.md#agent-permissions)。
+- **想讓助手改檔案？** 下表是選修的終端機課程。[到 A1 用命令列介面（CLI）改一行再還原](tracks/cli/A1-cli-intro.md)。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track A 路線比較">
 <table align="center">
@@ -103,6 +98,8 @@ cd awesome-agentic-ai-zh
 </div>
 
 ### Track B：從零打造 Agent
+
+先查氣溫，再寫通知，等你確認後才寄出。把這些步驟串起來，就是一個**工作流程（Workflow）**。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track B 路線比較">
 <table align="center">
@@ -150,6 +147,8 @@ cd awesome-agentic-ai-zh
 <a id="依你的身分繼續走"></a>
 ### 依工作或日常需要挑練習
 
+寫文獻回顧時，試著核對論文裡的數字。剛開完會，可以請助手列出待辦事項。先挑一件你常做的事。
+
 ![你想先試哪件事？挑一個練習就好，不用等到 Stage 8。](resources/diagrams/branch-decision-tree.svg)
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="你想先試哪件事？挑一個練習就好，不用等到 Stage 8。">
@@ -176,7 +175,8 @@ cd awesome-agentic-ai-zh
 <a id="-常用學習資源"></a>
 ## <img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" alt=""> 常用學習資源
 
-星星越多，越建議先看。更多教材見[完整資源清單](RESOURCES.md)。
+- 星星越多，越建議先讀。更多選擇見[完整資源清單](RESOURCES.md)。
+- 要安裝終端機助手（CLI Agent），或透過[應用程式介面（API）](stages/00-foundations.md)向[大型語言模型（LLM）](stages/01-llm-basics.md)提問，請看[設定指南](resources/setup-guide.md)。
 
 <div class="reader-reference-table" role="region" tabindex="0" aria-label="學習資源比較">
 <table align="center">
@@ -195,7 +195,7 @@ cd awesome-agentic-ai-zh
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">查資料</th><td><a href="resources/README.md">資源工具櫃</a></td><td>按任務找指南或範例</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
     <tr><td><a href="RESOURCES.md">完整資源清單</a></td><td>找官方文件、課程和社群</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
     <tr><td><a href="resources/cli-agents-guide.md">CLI Agent 選擇指南</a></td><td>比較終端機工具</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="resources/courses.md">課程與認證地圖</a></td><td>分清完成證書、技能徽章與認證考試</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="resources/courses.md">課程與認證地圖</a></td><td>找免費課程，分清完成證書、技能徽章與認證考試</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
   </tbody>
 </table>
 </div>
@@ -208,7 +208,7 @@ cd awesome-agentic-ai-zh
 <li><a href="https://openai.com/codex/"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="resources/ui/brands/openai-dark.svg"><img class="aaz-brand-icon" src="resources/ui/brands/openai.svg" alt="" width="24" height="24"></picture> <strong>OpenAI</strong></a> · GPT 模型與 Codex。</li>
 <li><a href="https://www.deepseek.com/"><img class="aaz-brand-icon" src="resources/ui/brands/deepseek.svg" alt="" width="24" height="24"> <strong>DeepSeek</strong></a> · 可用 API 呼叫的語言模型。</li>
 <li><a href="https://hermes-agent.nousresearch.com/docs/"><img class="aaz-brand-icon" src="resources/ui/brands/hermes-agent.svg" alt="" width="24" height="24"> <strong>Hermes Agent</strong></a> · 可在本機執行的 AI 助手。</li>
-<li><a href="https://muse.ai/"><img class="aaz-brand-icon" src="resources/ui/brands/muse.webp" alt="" width="24" height="24" /> <strong>Meta Muse</strong></a> · 跨應用程式做事的個人 Agent。</li>
+<li><a href="https://muse.ai/"><img class="aaz-brand-icon" src="resources/ui/brands/muse.webp" alt="" width="24" height="24" /> <strong>Meta Muse</strong></a> · 能連接不同 App 的個人助手。</li>
 <li><a href="https://grok.com/product/bot"><img class="aaz-brand-icon" src="resources/ui/brands/grok-bot.png" alt="" width="24" height="24" /> <strong>Grok Bot</strong></a> · 可接手多步工作的 Agent。</li>
 </ul>
 

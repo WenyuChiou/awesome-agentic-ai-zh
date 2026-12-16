@@ -8,7 +8,7 @@
 
 # awesome-agentic-ai-zh
 
-**AI Agent Learning Roadmap**
+**A beginner’s roadmap to using and building AI agents.**
 
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat)](LICENSE)
 [![zh-TW](https://img.shields.io/badge/語言-繁體中文-red?style=flat)](README.md)
@@ -25,32 +25,27 @@
 
 <a id="-what-does-this-map-help-you-do"></a><a id="what-does-this-map-help-you-do"></a>
 <a id="-how-to-use-this-roadmap"></a>
-## <img class="course-symbol" src="resources/ui/course/goal.webp" width="28" height="28" alt=""> How to use this roadmap
+## <img class="course-symbol" src="resources/ui/course/goal.webp" width="28" height="28" alt=""> What will you learn?
 
-Learn to use or build an **AI Agent** from scratch. Start with large language models. Each chapter has examples and exercises.
+Learn to use or build an **AI Agent** from scratch. Each lesson explains a key idea in plain language and gives you an exercise to try.
 
-**Try an assistant** to draft a reminder from a message. Or **build your own** in Python. Have it answer a question, then check the weather.
+See how others build agents in [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-projects), or try a [**free course**](resources/courses.en.md).
 
 <a id="-start-now"></a>
 ## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" alt=""> Start now
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Your goal">
 <table align="center">
-<thead><tr><th scope="col" width="130">Track</th><th scope="col">First step</th></tr></thead>
+<thead><tr><th scope="col" width="130">Your goal</th><th scope="col">First step</th></tr></thead>
 <tbody>
-<tr><td><strong>A · Use an agent</strong></td><td>Use an AI app to <a href="branches/for-everyday-users.en.md#-first-exercise-turn-a-fictional-message-into-a-checkable-reminder">turn a message into a reminder draft</a> (no code).</td></tr>
-<tr><td><strong>B · Build an agent</strong></td><td>In <a href="stages/01-llm-basics.en.md">Stage 1</a>, write code to ask the model a question.</td></tr>
+<tr><td><strong>A · Use an agent</strong></td><td>Use an AI app such as <a href="https://muse.ai/">Meta Muse</a> to <a href="branches/for-everyday-users.en.md#-first-exercise-turn-a-fictional-message-into-a-checkable-reminder">draft a reminder from a message</a> (no code).</td></tr>
+<tr><td><strong>B · Build an agent</strong></td><td>Want a personal assistant or a custom workflow? If you know Python, ask a model a question in <a href="stages/01-llm-basics.en.md">Stage 1</a>.</td></tr>
 </tbody>
 </table>
 </div>
 
-> The message in the exercise says “by Friday” but gives no time. Check that the draft flags the missing time and that the reminder is still unsent.
-
+- New to coding? In [Stage 0](stages/00-foundations.en.md), [use Python to check a GitHub account’s follower count](stages/00-foundations.en.md#first-local-exercise).
 - Unsure where to start? [Ask AI to plan exercises around your goals and schedule.](resources/study-plan.en.md)
-- [Check what your assistant can read or change before connecting a calendar.](branches/for-everyday-users.en.md#agent-permissions)
-- Want to edit a file in a terminal? [Use the command-line interface (CLI) in A1 to change one line and undo it](tracks/cli/A1-cli-intro.en.md).
-- New to programming? Start at [Stage 0](stages/00-foundations.en.md) and [use Python to find a GitHub account’s follower count via its public application programming interface (API)](stages/00-foundations.en.md#first-local-exercise).
-- To install a terminal assistant (CLI Agent) or ask a [large language model (LLM)](stages/01-llm-basics.en.md) a question through its API, see the [setup guide](resources/setup-guide.en.md).
 
 <details markdown="1">
 <summary><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" alt=""> Expand: clone it to your machine</summary>
@@ -66,10 +61,9 @@ cd awesome-agentic-ai-zh
 <a id="-course-map"></a>
 ## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" alt=""> Course map
 
-Give an **AI Agent** a goal. It decides what to do next, uses tools when needed, and checks the result. It can keep going, try another approach, or stop and ask you. For example, ask it to find a time for a meeting. With permission to read your calendar only, it can list free times but can’t send invitations.
+Give an **AI Agent** a goal. It chooses the next step, uses tools as needed and checks the result. It can keep going, try another approach or stop and ask you. With permission only to read your calendar, it can find a meeting time but can’t send invites.
 
-- **Using an app?** [Pick an exercise for work or home](#choose-an-exercise-for-work-or-home). No coding required.
-- **Working in a terminal or writing code?** Start with Stages 0–2. If you already know Python and Git, try the Stage 0 self-check first.
+Using an app? [Pick a task](#choose-an-exercise-for-work-or-home). For coding or terminal work, start with Stages 0–2. Know Python and Git? Try the Stage 0 self-check.
 
 ### Shared foundations: Stages 0–2
 
@@ -78,7 +72,7 @@ Give an **AI Agent** a goal. It decides what to do next, uses tools when needed,
 <thead><tr><th scope="col" width="260">Stage</th><th scope="col">Question</th><th scope="col">What you’ll do</th></tr></thead>
 <tbody>
 <tr><td><strong>0</strong> · <a href="stages/00-foundations.en.md">Foundations</a></td><td>How many followers does a GitHub account have?</td><td>Read GitHub’s response in JavaScript Object Notation (JSON) with Python. Save your code with Git</td></tr>
-<tr><td><strong>1</strong> · <a href="stages/01-llm-basics.en.md">LLM fundamentals</a></td><td>How does a model answer a question?</td><td>Pick a local or cloud model and ask it a question from your program</td></tr>
+<tr><td><strong>1</strong> · <a href="stages/01-llm-basics.en.md">Language models</a></td><td>How does a model answer a question?</td><td>Pick a local or cloud model and ask it a question from your program</td></tr>
 <tr><td><strong>2</strong> · <a href="stages/02-prompt-engineering.en.md">Prompt design</a></td><td>Do examples improve accuracy?</td><td>Try the same question with and without an example. Then try step-by-step reasoning with Chain-of-Thought (CoT)</td></tr>
 </tbody>
 </table>
@@ -87,7 +81,8 @@ Give an **AI Agent** a goal. It decides what to do next, uses tools when needed,
 <a id="track-a-get-work-done-with-a-cli-agent"></a>
 ### Track A: use an existing agent
 
-Want an assistant to edit files on your computer? Start at A1, change one line, then undo the edit.
+- **Try the app.** A friend says a poster is due “by Friday.” Check that the draft flags the missing time and stays unsent. [Check what your assistant can read or change before connecting a calendar.](branches/for-everyday-users.en.md#agent-permissions)
+- **Editing files?** The terminal lessons below are optional. [Use the command-line interface (CLI) to edit a line and undo it in A1](tracks/cli/A1-cli-intro.en.md).
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track A route comparison">
 <table align="center">
@@ -103,6 +98,8 @@ Want an assistant to edit files on your computer? Start at A1, change one line, 
 </div>
 
 ### Track B: build an agent from scratch
+
+Check the temperature, draft an alert, then wait for approval before sending it. Together these steps form a **workflow**.
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track B route comparison">
 <table align="center">
@@ -150,6 +147,8 @@ A single weather lookup can involve a Prompt, Context, a Harness, a Loop, and a 
 <a id="keep-going-by-who-you-are"></a>
 ### Choose an exercise for work or home
 
+Check a number in a literature review or turn meeting notes into a to-do list. Start with a task you know.
+
 ![What would you like to try first? Pick one exercise. You can start before Stage 8.](resources/diagrams/branch-decision-tree.en.svg)
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="What would you like to try first? Pick one exercise. You can start before Stage 8.">
@@ -176,7 +175,8 @@ A single weather lookup can involve a Prompt, Context, a Harness, a Loop, and a 
 <a id="-learning-resources"></a>
 ## <img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" alt=""> Learning resources
 
-Stars show what to read first. Browse the [full resource list](RESOURCES.en.md) for more.
+- More stars mean higher priority. [All resources](RESOURCES.en.md).
+- Need a terminal assistant (CLI Agent) or an [application programming interface (API)](stages/00-foundations.en.md) to query a [large language model (LLM)](stages/01-llm-basics.en.md)? See the [setup guide](resources/setup-guide.en.md).
 
 <div class="reader-reference-table" role="region" tabindex="0" aria-label="Learning resource comparison">
 <table align="center">
@@ -195,7 +195,7 @@ Stars show what to read first. Browse the [full resource list](RESOURCES.en.md) 
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Look it up</th><td><a href="resources/README.en.md">Resource toolbox</a></td><td>Find guides and examples by task</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
     <tr><td><a href="RESOURCES.en.md">Full resource list</a></td><td>Find official docs, courses, and communities</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
     <tr><td><a href="resources/cli-agents-guide.en.md">CLI agent selection guide</a></td><td>Compare command-line tools</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="resources/courses.en.md">Course and certification map</a></td><td>Separates completion certificates, skill badges, and certification exams</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="resources/courses.en.md">Course and certification map</a></td><td>Lists free courses and separates completion certificates, skill badges, and certification exams</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
   </tbody>
 </table>
 </div>
@@ -208,7 +208,7 @@ Stars show what to read first. Browse the [full resource list](RESOURCES.en.md) 
 <li><a href="https://openai.com/codex/"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="resources/ui/brands/openai-dark.svg"><img class="aaz-brand-icon" src="resources/ui/brands/openai.svg" alt="" width="24" height="24"></picture> <strong>OpenAI</strong></a> · GPT models and Codex.</li>
 <li><a href="https://www.deepseek.com/"><img class="aaz-brand-icon" src="resources/ui/brands/deepseek.svg" alt="" width="24" height="24"> <strong>DeepSeek</strong></a> · Language models via API.</li>
 <li><a href="https://hermes-agent.nousresearch.com/docs/"><img class="aaz-brand-icon" src="resources/ui/brands/hermes-agent.svg" alt="" width="24" height="24"> <strong>Hermes Agent</strong></a> · Local AI assistant.</li>
-<li><a href="https://muse.ai/"><img class="aaz-brand-icon" src="resources/ui/brands/muse.webp" alt="" width="24" height="24" /> <strong>Meta Muse</strong></a> · Personal agent across apps.</li>
+<li><a href="https://muse.ai/"><img class="aaz-brand-icon" src="resources/ui/brands/muse.webp" alt="" width="24" height="24" /> <strong>Meta Muse</strong></a> · A personal assistant that connects to other apps.</li>
 <li><a href="https://grok.com/product/bot"><img class="aaz-brand-icon" src="resources/ui/brands/grok-bot.png" alt="" width="24" height="24" /> <strong>Grok Bot</strong></a> · Agent for multi-step work.</li>
 </ul>
 

@@ -18,26 +18,27 @@ hide:
 
 # AI Agent 学习地图
 
-这份地图带你从零开始学 **AI Agent**。课程从大语言模型的基础讲起，每章都有示例和练习。
+跟着这份地图，你可以从零开始学 **AI Agent**。每一站都先用通俗的话解释关键概念，再带你做一个小练习。
 
-你可以先**用现成的助手**把消息整理成提醒。想**自己做一个助手**？跟着 Python 示例，先让它回答问题，再教它查天气。
+想看别人怎么做，可以参考精选的[**开源项目**](stages/04-agent-frameworks.zh-Hans.md#-精选-projects)，或挑一门[**免费课程**](resources/courses.zh-Hans.md)跟着学。
+
+用现成的 AI App（例如 [Meta Muse](https://muse.ai/)）选 **A**。想自己做个人助手或设计工作流程，选 **B**。第一次写代码，先从 [Stage 0](stages/00-foundations.zh-Hans.md#first-local-exercise) 开始。
 
 <div class="aaz-start-actions" markdown="1">
 
-[试写提醒（不用写代码）](branches/for-everyday-users.zh-Hans.md#-第一个练习把虚构消息变成可核对的提醒){ .aaz-primary }
+[A · 用助手写提醒（不用写代码）](branches/for-everyday-users.zh-Hans.md#-第一个练习把虚构消息变成可核对的提醒){ .aaz-primary }
+[B · 用 Python 做助手（Stage 1）](stages/01-llm-basics.zh-Hans.md){ .aaz-build }
 [看课程地图](#course-map)
 [安排学习计划](resources/study-plan.zh-Hans.md)
 
 </div>
 </div>
 
-提醒练习里，朋友只说“星期五前交海报”，没说几点。草稿里的时间应该是“待确认”，提醒也还没发送。 [查看日历的读写权限](branches/for-everyday-users.zh-Hans.md#agent-permissions)
-
 <a id="course-map"></a>
 
 ## 课程地图
 
-只想用 App，可以直接试上面的提醒练习。第一次写代码，从[用 Python 读取公开数据](stages/00-foundations.zh-Hans.md#first-local-exercise)开始。
+只用 App 可以跳过终端课程。想让助手改电脑里的文件，或想自己写代码，先看 Stage 0–2。
 
 <div class="aaz-map-foundation" markdown="1">
 
@@ -58,7 +59,7 @@ hide:
 <div class="aaz-map-lane aaz-map-lane-a">
 <a href="tracks/cli/A1-cli-intro.zh-Hans.md" class="aaz-map-track">
   <span class="aaz-map-letter">Track A</span>
-  <strong>在终端里使用 Agent</strong>
+  <strong>用终端操作助手（选修）</strong>
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
 <ol class="aaz-map-stops" role="list">
@@ -88,6 +89,10 @@ hide:
 
 </div>
 
+**用 App 写提醒。** 朋友只说“星期五前交海报”，没说几点。看看时间有没有标成“待确认”，也要确认提醒还没发送。 [连接日历前，先看助手可以读取或修改哪些数据](branches/for-everyday-users.zh-Hans.md#agent-permissions)。
+
+先查气温，再写通知，等你确认后才发送。把这些步骤串起来，就是一个**工作流程（Workflow）**。
+
 想做结业项目？终端路线（Track A）要通过从共用基础到 A3 的自测。开发路线（Track B）要通过 Stage 0–8，包含 Stage 7.5。[查看结业项目的条件](CAPSTONE.zh-Hans.md)
 
 [看完整插图](resources/diagrams/banner.zh-Hans.png)
@@ -96,7 +101,7 @@ hide:
 
 ## 你想先试哪件事？
 
-挑一个练习就好，不用等到 Stage 8。
+写文献综述时，试着核对论文里的数字。刚开完会，可以请助手列出待办事项。先挑一件你常做的事。
 
 <div class="aaz-role-links">
 <ul role="list">
@@ -137,7 +142,7 @@ hide:
 
 ## 从 Stage 0 到 Stage 8，各章会做什么？
 
-两条路都会学到 Stage 5 和 Stage 8。想深入比较不同做法，可以加读 Stage 7.5。
+终端课程和开发课程都会用到 Stage 5 和 Stage 8。想比较进阶做法，再读 Stage 7.5。
 
 <ul class="aaz-route-list aaz-catalog" role="list">
 <li><a href="stages/00-foundations.zh-Hans.md" class="aaz-route-link">
@@ -203,6 +208,10 @@ hide:
   </a></li>
 </ul>
 
+## 常用学习资源
+
+查[核心术语](resources/glossary.zh-Hans.md)、看 [Stage 4 的开源项目](stages/04-agent-frameworks.zh-Hans.md#-精选-projects)，或从[免费课程](resources/courses.zh-Hans.md)挑一门跟着做。
+
 ## 认识这些 AI 工具与模型
 
 <ul class="aaz-brand-links" role="list">
@@ -211,7 +220,7 @@ hide:
 <li><a href="https://openai.com/codex/"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="resources/ui/brands/openai-dark.svg"><img class="aaz-brand-icon" src="resources/ui/brands/openai.svg" alt="" width="24" height="24"></picture> <strong>OpenAI</strong></a> · GPT 模型与 Codex。</li>
 <li><a href="https://www.deepseek.com/"><img class="aaz-brand-icon" src="resources/ui/brands/deepseek.svg" alt="" width="24" height="24"> <strong>DeepSeek</strong></a> · 可用 API 调用的语言模型。</li>
 <li><a href="https://hermes-agent.nousresearch.com/docs/"><img class="aaz-brand-icon" src="resources/ui/brands/hermes-agent.svg" alt="" width="24" height="24"> <strong>Hermes Agent</strong></a> · 可在本地运行的 AI 助手。</li>
-<li><a href="https://muse.ai/"><img class="aaz-brand-icon" src="resources/ui/brands/muse.webp" alt="" width="24" height="24" /> <strong>Meta Muse</strong></a> · 跨应用做事的个人 Agent。</li>
+<li><a href="https://muse.ai/"><img class="aaz-brand-icon" src="resources/ui/brands/muse.webp" alt="" width="24" height="24" /> <strong>Meta Muse</strong></a> · 能连接不同 App 的个人助手。</li>
 <li><a href="https://grok.com/product/bot"><img class="aaz-brand-icon" src="resources/ui/brands/grok-bot.png" alt="" width="24" height="24" /> <strong>Grok Bot</strong></a> · 可接手多步工作的 Agent。</li>
 </ul>
 
