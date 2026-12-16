@@ -22,7 +22,7 @@ hide:
 
 你也可以參考精選的[**開源專案**](stages/04-agent-frameworks.md#-精選-projects)，跟著[**免費課程**](resources/courses.md)練習，把學到的技巧用在工作和生活中。
 
-**你想用現成的 AI Agent，還是自己打造一個？**<br>
+**想用現成的 AI Agent，還是自己做？**<br>
 用 [Meta Muse](https://muse.ai/) 這類 App，選 **A**。想做個人助手或設計工作流程，選 **B**。第一次寫程式？先從 [Stage 0](stages/00-foundations.md#first-local-exercise) 開始。
 
 <div class="aaz-start-actions" markdown="1">

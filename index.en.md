@@ -22,7 +22,7 @@ Learn how an **AI Agent** works, step by step. Each chapter explains one idea in
 
 Explore [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-projects) and try a [**free course**](resources/courses.en.md) to apply what you learn at work or at home.
 
-**Use an existing AI agent or build your own?**<br>
+**Use an AI agent or build your own?**<br>
 Pick **A** for apps like [Meta Muse](https://muse.ai/) or **B** to build a personal assistant or design a workflow. New to coding? Start with [Python in Stage 0](stages/00-foundations.en.md#first-local-exercise).
 
 <div class="aaz-start-actions" markdown="1">

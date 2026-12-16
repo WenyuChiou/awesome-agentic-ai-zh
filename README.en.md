@@ -32,14 +32,14 @@ Explore [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-pro
 <a id="-start-now"></a>
 ## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" alt=""> Start now
 
-**Use an existing AI agent or build your own?**
+**Use an AI agent or build your own?**
 
-<div class="reader-route-table" role="region" tabindex="0" aria-label="Your goal">
+<div class="reader-route-table" role="region" tabindex="0" aria-label="Your choice">
 <table align="center">
-<thead><tr><th scope="col" width="130">Your goal</th><th scope="col">First step</th></tr></thead>
+<thead><tr><th scope="col" width="130">Your choice</th><th scope="col">First step</th></tr></thead>
 <tbody>
-<tr><td><strong>A · Use an agent</strong></td><td>Use an app like <a href="https://muse.ai/">Meta Muse</a> to <a href="branches/for-everyday-users.en.md#-first-exercise-turn-a-fictional-message-into-a-checkable-reminder">draft a reminder from a message</a> (no code).</td></tr>
-<tr><td><strong>B · Build an agent</strong></td><td>Building an assistant or workflow? If you know Python, start in <a href="stages/01-llm-basics.en.md">Stage 1</a> by asking a model a question.</td></tr>
+<tr><td><strong>A · Use one</strong></td><td>Use an app like <a href="https://muse.ai/">Meta Muse</a> to <a href="branches/for-everyday-users.en.md#-first-exercise-turn-a-fictional-message-into-a-checkable-reminder">draft a reminder from a message</a> (no code).</td></tr>
+<tr><td><strong>B · Build one</strong></td><td>Building an assistant or workflow? If you know Python, start in <a href="stages/01-llm-basics.en.md">Stage 1</a> by asking a model a question.</td></tr>
 </tbody>
 </table>
 </div>

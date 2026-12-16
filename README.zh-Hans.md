@@ -32,14 +32,14 @@
 <a id="-现在就开始"></a>
 ## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" alt=""> 现在就开始
 
-**你想用现成的 AI Agent，还是自己打造一个？**
+**想用现成的 AI Agent，还是自己做？**
 
-<div class="reader-route-table" role="region" tabindex="0" aria-label="你想做什么？">
+<div class="reader-route-table" role="region" tabindex="0" aria-label="你的选择">
 <table align="center">
-<thead><tr><th scope="col" width="130">你想做什么？</th><th scope="col">第一步</th></tr></thead>
+<thead><tr><th scope="col" width="130">你的选择</th><th scope="col">第一步</th></tr></thead>
 <tbody>
-<tr><td><strong>A · 使用 AI Agent</strong></td><td>打开 AI App（例如 <a href="https://muse.ai/">Meta Muse</a>），试着<a href="branches/for-everyday-users.zh-Hans.md#-第一个练习把虚构消息变成可核对的提醒">把消息整理成提醒草稿</a>，不用写代码。</td></tr>
-<tr><td><strong>B · 打造 AI Agent</strong></td><td>想做个人助手或设计自己的工作流程？会 Python 就从 <a href="stages/01-llm-basics.zh-Hans.md">Stage 1</a> 开始，先问模型一个问题。</td></tr>
+<tr><td><strong>A · 直接使用</strong></td><td>打开 AI App（例如 <a href="https://muse.ai/">Meta Muse</a>），试着<a href="branches/for-everyday-users.zh-Hans.md#-第一个练习把虚构消息变成可核对的提醒">把消息整理成提醒草稿</a>，不用写代码。</td></tr>
+<tr><td><strong>B · 自己打造</strong></td><td>想做个人助手或设计自己的工作流程？会 Python 就从 <a href="stages/01-llm-basics.zh-Hans.md">Stage 1</a> 开始，先问模型一个问题。</td></tr>
 </tbody>
 </table>
 </div>
