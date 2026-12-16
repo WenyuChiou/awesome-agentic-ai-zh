@@ -58,6 +58,7 @@ def test_landing_entry_destinations(tmp_path, suffix, personal, exercise):
     intro = html.split("<h2", 1)[0]
     primary = re.findall(r'<a class="aaz-primary" href="([^"]+)">', intro)
     assert primary == [destination("everyday-users", exercise)]
+    assert '<a href="https://muse.ai/">Meta Muse</a>' in intro
     assert 'href="stages/01-llm-basics/"' in intro
     assert 'href="stages/00-foundations/#first-local-exercise"' in intro
     assert f'href="{destination("everyday-users", personal)}"' in html.split('class="aaz-role-links"', 1)[0]

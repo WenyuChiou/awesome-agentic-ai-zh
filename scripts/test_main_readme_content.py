@@ -223,7 +223,7 @@ def test_visible_mainline_keeps_reader_decisions_and_resources(locale: str, page
     assert len(tracks) == 2 and "tracks/cli/A1-cli-intro" in tracks[0]
     assert f"]({tracks[0]})" in app_track
     assert re.findall(r"^<strong>([AB]) · ", "\n".join(rows), re.M) == ["A", "B"]
-    assert "app" in rows[0].lower() and "Meta Muse" in rows[0]
+    assert "app" in rows[0].lower() and '<a href="https://muse.ai/">Meta Muse</a>' in rows[0]
     workflow = {"zh-TW": "工作流程", "zh-Hans": "工作流程", "en": "workflow"}[locale]
     assert all(word in rows[1] for word in ("Python", "Stage 1", workflow))
     legacy_track_a = (
@@ -235,7 +235,7 @@ def test_visible_mainline_keeps_reader_decisions_and_resources(locale: str, page
     table = _section(visible, "branch-decision-tree", HEADINGS[locale][3])
     assert len(roles) == 5
     assert re.findall(r'href="([^"]+)"', table) == roles
-    assert re.findall(r'href="([^"]+)"', start) == [roles[-1], tracks[1]]
+    assert re.findall(r'href="([^"]+)"', start) == ["https://muse.ai/", roles[-1], tracks[1]]
     personal = re.findall(r'\]\((branches/for-everyday-users[^)]+)\)', app_track)
     assert len(personal) == 1 and personal[0] != roles[-1]
     opening = landing.split("\n## ", 1)[0]
@@ -617,7 +617,11 @@ def test_homepage_route_tables_keep_names_and_complete_visible_fields(page: Path
         assert len(re.findall(r'<th\b', table)) == columns
         if index == 0:
             actions = re.findall(r'<tr><td><strong>[^<]+</strong></td><td>(.*?)</td></tr>', table)
-            assert len(actions) == rows and all(action.count('<a href=') == 1 for action in actions)
+            # Each path has one lesson. Only A also links to the example app.
+            assert len(actions) == rows
+            assert [action.count('<a href=') for action in actions] == [2, 1]
+            assert 'href="branches/for-everyday-users' in actions[0]
+            assert 'href="stages/01-llm-basics' in actions[1]
         assert len(re.findall(r'<tbody>.*?<tr>', table, re.DOTALL)) == 1
         assert len(re.findall(r'<tr>', table)) == rows + 1
         assert len(re.findall(r'<td\b', table)) == rows * columns

@@ -38,7 +38,7 @@
 <table align="center">
 <thead><tr><th scope="col" width="130">你想做什么？</th><th scope="col">第一步</th></tr></thead>
 <tbody>
-<tr><td><strong>A · 使用助手</strong></td><td>打开 AI App（例如 Meta Muse），试着<a href="branches/for-everyday-users.zh-Hans.md#-第一个练习把虚构消息变成可核对的提醒">把消息整理成提醒草稿</a>，不用写代码。</td></tr>
+<tr><td><strong>A · 使用助手</strong></td><td>打开 AI App（例如 <a href="https://muse.ai/">Meta Muse</a>），试着<a href="branches/for-everyday-users.zh-Hans.md#-第一个练习把虚构消息变成可核对的提醒">把消息整理成提醒草稿</a>，不用写代码。</td></tr>
 <tr><td><strong>B · 打造助手</strong></td><td>想做个人助手或设计自己的工作流程？会 Python 就从 <a href="stages/01-llm-basics.zh-Hans.md">Stage 1</a> 开始，先问模型一个问题。</td></tr>
 </tbody>
 </table>
@@ -176,7 +176,7 @@ cd awesome-agentic-ai-zh
 ## <img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" alt=""> 常用学习资源
 
 - 星星越多，越建议先读。更多选择见[完整资源清单](RESOURCES.zh-Hans.md)。
-- 要安装终端助手（CLI Agent），或通过应用程序编程接口（API）向[大语言模型（LLM）](stages/01-llm-basics.zh-Hans.md)提问，请看[设置指南](resources/setup-guide.zh-Hans.md)。
+- 要安装终端助手（CLI Agent），或通过[应用程序编程接口（API）](stages/00-foundations.zh-Hans.md)向[大语言模型（LLM）](stages/01-llm-basics.zh-Hans.md)提问，请看[设置指南](resources/setup-guide.zh-Hans.md)。
 
 <div class="reader-reference-table" role="region" tabindex="0" aria-label="学习资源比较">
 <table align="center">

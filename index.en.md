@@ -20,9 +20,9 @@ hide:
 
 Learn to use or build an **AI Agent** from scratch. Each lesson explains a key idea in plain language and gives you an exercise to try.
 
-See how others build agents in selected [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-projects), or follow along with a [**free course**](resources/courses.en.md).
+See how others build agents in [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-projects), or try a [**free course**](resources/courses.en.md).
 
-Choose **A** to use an AI app such as Meta Muse. Choose **B** to build a personal assistant or design a workflow. New to programming? Start with [Python in Stage 0](stages/00-foundations.en.md#first-local-exercise).
+Choose **A** to use an AI app such as [Meta Muse](https://muse.ai/). Choose **B** to build a personal assistant or design a workflow. New to programming? Start with [Python in Stage 0](stages/00-foundations.en.md#first-local-exercise).
 
 <div class="aaz-start-actions" markdown="1">
 

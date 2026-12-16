@@ -38,7 +38,7 @@
 <table align="center">
 <thead><tr><th scope="col" width="130">你想做什麼？</th><th scope="col">第一步</th></tr></thead>
 <tbody>
-<tr><td><strong>A · 使用助手</strong></td><td>打開 AI App（例如 Meta Muse），試著<a href="branches/for-everyday-users.md#-第一個練習把虛構訊息變成可核對的提醒">把訊息整理成提醒草稿</a>，免寫程式。</td></tr>
+<tr><td><strong>A · 使用助手</strong></td><td>打開 AI App（例如 <a href="https://muse.ai/">Meta Muse</a>），試著<a href="branches/for-everyday-users.md#-第一個練習把虛構訊息變成可核對的提醒">把訊息整理成提醒草稿</a>，免寫程式。</td></tr>
 <tr><td><strong>B · 打造助手</strong></td><td>想做個人助手或設計自己的工作流程？會 Python 就從 <a href="stages/01-llm-basics.md">Stage 1</a> 開始，先問模型一個問題。</td></tr>
 </tbody>
 </table>
@@ -176,7 +176,7 @@ cd awesome-agentic-ai-zh
 ## <img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" alt=""> 常用學習資源
 
 - 星星越多，越建議先讀。更多選擇見[完整資源清單](RESOURCES.md)。
-- 要安裝終端機助手（CLI Agent），或透過應用程式介面（API）向[大型語言模型（LLM）](stages/01-llm-basics.md)提問，請看[設定指南](resources/setup-guide.md)。
+- 要安裝終端機助手（CLI Agent），或透過[應用程式介面（API）](stages/00-foundations.md)向[大型語言模型（LLM）](stages/01-llm-basics.md)提問，請看[設定指南](resources/setup-guide.md)。
 
 <div class="reader-reference-table" role="region" tabindex="0" aria-label="學習資源比較">
 <table align="center">

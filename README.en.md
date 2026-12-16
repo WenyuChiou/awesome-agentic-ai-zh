@@ -29,7 +29,7 @@
 
 Learn to use or build an **AI Agent** from scratch. Each lesson explains a key idea in plain language and gives you an exercise to try.
 
-See how others build agents in selected [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-projects), or follow along with a [**free course**](resources/courses.en.md).
+See how others build agents in [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-projects), or try a [**free course**](resources/courses.en.md).
 
 <a id="-start-now"></a>
 ## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" alt=""> Start now
@@ -38,7 +38,7 @@ See how others build agents in selected [**open-source projects**](stages/04-age
 <table align="center">
 <thead><tr><th scope="col" width="130">Your goal</th><th scope="col">First step</th></tr></thead>
 <tbody>
-<tr><td><strong>A · Use an agent</strong></td><td>Use an AI app such as Meta Muse to <a href="branches/for-everyday-users.en.md#-first-exercise-turn-a-fictional-message-into-a-checkable-reminder">draft a reminder from a message</a> (no code).</td></tr>
+<tr><td><strong>A · Use an agent</strong></td><td>Use an AI app such as <a href="https://muse.ai/">Meta Muse</a> to <a href="branches/for-everyday-users.en.md#-first-exercise-turn-a-fictional-message-into-a-checkable-reminder">draft a reminder from a message</a> (no code).</td></tr>
 <tr><td><strong>B · Build an agent</strong></td><td>Want a personal assistant or a custom workflow? If you know Python, ask a model a question in <a href="stages/01-llm-basics.en.md">Stage 1</a>.</td></tr>
 </tbody>
 </table>
@@ -176,7 +176,7 @@ Check a number in a literature review or turn meeting notes into a to-do list. S
 ## <img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" alt=""> Learning resources
 
 - More stars mean higher priority. [All resources](RESOURCES.en.md).
-- To install a terminal assistant (CLI Agent) or ask a [large language model (LLM)](stages/01-llm-basics.en.md) a question via its application programming interface (API), see the [setup guide](resources/setup-guide.en.md).
+- Need a terminal assistant (CLI Agent) or an [application programming interface (API)](stages/00-foundations.en.md) to query a [large language model (LLM)](stages/01-llm-basics.en.md)? See the [setup guide](resources/setup-guide.en.md).
 
 <div class="reader-reference-table" role="region" tabindex="0" aria-label="Learning resource comparison">
 <table align="center">

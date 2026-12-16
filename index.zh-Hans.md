@@ -22,7 +22,7 @@ hide:
 
 想看别人怎么做，可以参考精选的[**开源项目**](stages/04-agent-frameworks.zh-Hans.md#-精选-projects)，或挑一门[**免费课程**](resources/courses.zh-Hans.md)跟着学。
 
-用现成的 AI App（例如 Meta Muse）选 **A**。想自己做个人助手或设计工作流程，选 **B**。第一次写代码，先从 [Stage 0](stages/00-foundations.zh-Hans.md#first-local-exercise) 开始。
+用现成的 AI App（例如 [Meta Muse](https://muse.ai/)）选 **A**。想自己做个人助手或设计工作流程，选 **B**。第一次写代码，先从 [Stage 0](stages/00-foundations.zh-Hans.md#first-local-exercise) 开始。
 
 <div class="aaz-start-actions" markdown="1">
 
