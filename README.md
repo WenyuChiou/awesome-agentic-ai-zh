@@ -193,6 +193,7 @@ cd awesome-agentic-ai-zh
 </div>
 
 ### 認識這些 AI 工具與模型
+- [computer-use-mini](https://github.com/joenayer/computer-use-mini) - 单文件 Rust MCP 服务与 Chrome 扩展，后台操控已登录 Chrome 与桌面应用，支持一键接管 2FA 与双击 Esc 急停。
 
 <ul class="aaz-brand-links" role="list">
 <li><a href="https://code.claude.com/docs/en/overview"><img class="aaz-brand-icon" src="resources/ui/brands/claude.svg" alt="" width="24" height="24"> <strong>Anthropic · Claude Code</strong></a> · 終端機程式助手。</li>
