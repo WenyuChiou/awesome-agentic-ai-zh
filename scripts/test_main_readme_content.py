@@ -271,7 +271,7 @@ def test_readme_and_site_explain_the_roadmap_and_link_to_learning_material(
     section = _section(_text(page), HEADINGS[locale][0], HEADINGS[locale][1])
     landing = _text(LANDING_PAGES[locale])
     section = re.sub(r'\n<a id="-[^"]+"></a>\s*$', "", section)
-    assert section.split("\n", 1)[1].strip() in landing
+    intro = section.split("\n", 1)[1].strip()
     html = markdown.markdown(section, extensions=["extra"])
     paragraphs = re.findall(r"<p>(.*?)</p>", html, flags=re.DOTALL)
     assert len(paragraphs) == 2
@@ -284,8 +284,17 @@ def test_readme_and_site_explain_the_roadmap_and_link_to_learning_material(
     ]
     subtitle = _text(page).split("# awesome-agentic-ai-zh\n", 1)[1].strip().splitlines()[0]
     assert "roadmap" in subtitle.lower() or "地圖" in subtitle or "地图" in subtitle
-    verbs = {"zh-TW": ("用", "做"), "zh-Hans": ("用", "做"), "en": ("using", "building")}
-    assert "ai agent" in subtitle.lower() and all(word in subtitle for word in verbs[locale])
+    audience = {"zh-TW": "初學者", "zh-Hans": "初学者", "en": "beginner"}
+    assert "ai agent" in subtitle.lower() and audience[locale] in subtitle.lower()
+    assert "Meta Muse" not in subtitle and "Python" not in subtitle
+    # Let the reader understand the roadmap before choosing a route on either surface.
+    start = _section(_without_details(_text(page)), HEADINGS[locale][1], HEADINGS[locale][2])
+    question = start.removeprefix(HEADINGS[locale][1]).strip().splitlines()[0]
+    assert re.fullmatch(r"\*\*[^*]+[？?]\*\*", question)
+    choice = {"zh-TW": ("現成", "自己"), "zh-Hans": ("现成", "自己"), "en": ("use", "build")}
+    assert all(term in question.lower() for term in choice[locale])
+    opening = _without_details(landing).split("\n## ", 1)[0]
+    assert opening.index(intro) < opening.index(question) < opening.index("Meta Muse")
     assert "**" not in html
     assert not re.search(r"<(?:ul|ol|table|details|blockquote)\b", html)
     for paragraph, terms in zip(paragraphs, README_INTRO[locale], strict=True):

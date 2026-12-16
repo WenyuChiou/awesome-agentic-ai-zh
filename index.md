@@ -18,11 +18,12 @@ hide:
 
 # AI Agent 學習地圖
 
-跟著這份地圖，你可以從零開始學 **AI Agent**。每一站都先用白話解釋關鍵概念，再帶你做一個小練習。
+跟著這份地圖，你可以從零開始，有系統地學習 **AI Agent**。每一章都用白話解釋關鍵概念，再用實例帶你動手練習。
 
-想看別人怎麼做，可以參考精選的[**開源專案**](stages/04-agent-frameworks.md#-精選-projects)，或挑一門[**免費課程**](resources/courses.md)跟著學。
+你也可以參考精選的[**開源專案**](stages/04-agent-frameworks.md#-精選-projects)，跟著[**免費課程**](resources/courses.md)練習，把學到的技巧用在工作和生活中。
 
-用現成的 AI App（例如 [Meta Muse](https://muse.ai/)）選 **A**。想自己做個人助手或設計工作流程，選 **B**。第一次寫程式，先從 [Stage 0](stages/00-foundations.md#first-local-exercise) 開始。
+**想用現成的 AI Agent，還是自己做？**<br>
+用 [Meta Muse](https://muse.ai/) 這類 App，選 **A**。想做個人助手或設計工作流程，選 **B**。第一次寫程式？先從 [Stage 0](stages/00-foundations.md#first-local-exercise) 開始。
 
 <div class="aaz-start-actions" markdown="1">
 
@@ -101,7 +102,7 @@ hide:
 
 ## 你想先試哪件事？
 
-寫文獻回顧時，試著核對論文裡的數字。剛開完會，可以請助手列出待辦事項。先挑一件你常做的事。
+寫文獻回顧時，可以請助手列出數字和出處，再自己對照原文。開完會，也可以請它把會議紀錄整理成待辦清單。
 
 <div class="aaz-role-links">
 <ul role="list">
