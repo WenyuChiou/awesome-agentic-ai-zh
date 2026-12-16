@@ -2518,17 +2518,17 @@ pages:
       min_definition_chars: 20
       terms:
         - id: mcp
-          zh-TW: {term: MCP, label: "MCP（Model Context Protocol）"}
-          en: {term: MCP, label: "MCP (Model Context Protocol)"}
-          zh-Hans: {term: MCP, label: "MCP（Model Context Protocol）"}
+          zh-TW: {term: MCP, label: "模型上下文協定（Model Context Protocol，MCP）"}
+          en: {term: MCP, label: "Model Context Protocol (MCP)"}
+          zh-Hans: {term: MCP, label: "模型上下文协议（Model Context Protocol，MCP）"}
         - id: ci
-          zh-TW: {term: CI, label: "CI（Continuous Integration）"}
-          en: {term: CI, label: "CI (Continuous Integration)"}
-          zh-Hans: {term: CI, label: "CI（Continuous Integration）"}
+          zh-TW: {term: CI, label: "持續整合（Continuous Integration，CI）"}
+          en: {term: CI, label: "Continuous Integration (CI)"}
+          zh-Hans: {term: CI, label: "持续集成（Continuous Integration，CI）"}
         - id: observability
-          zh-TW: {term: Observability, label: "Observability（觀測與紀錄）"}
+          zh-TW: {term: Observability, label: "可觀測性（Observability）"}
           en: {term: Observability, label: "Observability"}
-          zh-Hans: {term: Observability, label: "Observability（观测与记录）"}
+          zh-Hans: {term: Observability, label: "可观测性（Observability）"}
     visible_section_minimums:
       required-reading: {min_links: 4}
       projects: {min_links: 19, min_ratings: 19}
@@ -3186,9 +3186,9 @@ pages:
         en: {heading: "🛠 First exercise: turn a fictional message into a checkable reminder", anchor: -first-exercise-turn-a-fictional-message-into-a-checkable-reminder}
         zh-Hans: {heading: "🛠 第一个练习：把虚构消息变成可核对的提醒", anchor: -第一个练习把虚构消息变成可核对的提醒}
       four-doors:
-        zh-TW: {heading: "🚪 按工作選四扇門", anchor: -按工作選四扇門}
-        en: {heading: "🚪 Choose one of four doors for the job", anchor: -choose-one-of-four-doors-for-the-job}
-        zh-Hans: {heading: "🚪 按工作选四扇门", anchor: -按工作选四扇门}
+        zh-TW: {heading: "🚪 寫草稿、查行事曆、改檔案，各用什麼工具？", anchor: -寫草稿查行事曆改檔案各用什麼工具}
+        en: {heading: "🚪 Which tool should I use to draft a message, check a calendar or edit a file?", anchor: -which-tool-should-i-use-to-draft-a-message-check-a-calendar-or-edit-a-file}
+        zh-Hans: {heading: "🚪 写草稿、查日历、改文件，分别用什么工具？", anchor: -写草稿查日历改文件分别用什么工具}
       personal-agents:
         zh-TW: {heading: "個人 Agent：先交代目標與邊界", anchor: 個人-agent先交代目標與邊界}
         en: {heading: "Personal Agents: define the goal and boundaries first", anchor: personal-agents-define-the-goal-and-boundaries-first}
@@ -3238,13 +3238,13 @@ pages:
           en: {term: App／Connector, label: App／Connector}
           zh-Hans: {term: App／Connector, label: "App／Connector（服务连接器）"}
         - id: cli-agent
-          zh-TW: {term: CLI Agent, label: "CLI Agent（命令列 Agent）"}
+          zh-TW: {term: CLI Agent, label: "CLI Agent"}
           en: {term: CLI Agent, label: CLI Agent}
-          zh-Hans: {term: CLI Agent, label: "CLI Agent（命令行 Agent）"}
+          zh-Hans: {term: CLI Agent, label: "CLI Agent"}
         - id: local-runtime
-          zh-TW: {term: Local LLM／Runtime, label: "Local LLM／Runtime（本地模型／執行環境）"}
+          zh-TW: {term: Local LLM／Runtime, label: "Local LLM／Runtime"}
           en: {term: Local LLM／Runtime, label: Local LLM／Runtime}
-          zh-Hans: {term: Local LLM／Runtime, label: "Local LLM／Runtime（本地模型／运行环境）"}
+          zh-Hans: {term: Local LLM／Runtime, label: "Local LLM／Runtime"}
         - id: approval-gate
           zh-TW: {term: Approval Gate, label: "Approval Gate（人工核准關卡）"}
           en: {term: Approval Gate, label: Approval Gate}

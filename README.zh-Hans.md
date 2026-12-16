@@ -8,7 +8,7 @@
 
 # awesome-agentic-ai-zh
 
-**用好 AI 助手，或自己打造一个。**
+**AI Agent 学习地图**
 
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat)](LICENSE)
 [![繁中](https://img.shields.io/badge/語言-繁體中文-red?style=flat)](README.md)
@@ -23,12 +23,13 @@
 
 > <img class="course-symbol" src="resources/ui/course/interface.webp" width="28" height="28" alt=""> 手机阅读请使用[在线文档站](https://wenyuchiou.github.io/awesome-agentic-ai-zh/)。
 
-<a id="-这份地图帮你做什么"></a>
-## <img class="course-symbol" src="resources/ui/course/goal.webp" width="28" height="28" alt=""> 这份地图帮你做什么？
+<a id="-这份地图帮你做什么"></a><a id="这份地图帮你做什么"></a>
+<a id="-这份地图怎么用"></a>
+## <img class="course-symbol" src="resources/ui/course/goal.webp" width="28" height="28" alt=""> 这份地图怎么用？
 
-**AI Agent**（AI 智能体）能根据你的目标，在你允许的范围内，自己判断下一步并采取行动。
+这份地图带你从零开始学 **AI Agent**。课程从大语言模型的基础讲起，每章都有示例和练习。
 
-学会**交代任务**、**核对结果**，让 AI 分担重复的工作。哪些事要先问过你，由你决定。
+你可以先**用现成的助手**把消息整理成提醒。想**自己做一个助手**？跟着 Python 示例，先让它回答问题，再教它查天气。
 
 <a id="-现在就开始"></a>
 ## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" alt=""> 现在就开始
@@ -43,12 +44,13 @@
 </table>
 </div>
 
-> **提醒写对了吗？** “星期五前交”没说几点。检查时间是否标为“待确认”，草稿是否还没发送。 想有人带着练？[让 AI 帮你安排学习计划](resources/study-plan.zh-Hans.md)。
+> 提醒练习里，朋友只说“星期五前交海报”，没说几点。草稿里的时间应该是“待确认”，提醒也还没发送。
 
-- 连接日历前，[先看个人助手能读什么、改什么](branches/for-everyday-users.zh-Hans.md#agent-permissions)。
+- 不知道从哪一章开始？[请 AI 帮你制订一份学习计划](resources/study-plan.zh-Hans.md)
+- [连接日历前，先看助手可以读取或修改哪些数据](branches/for-everyday-users.zh-Hans.md#agent-permissions)。
 - 想用终端改文件？[到 A1 用命令行界面（CLI）改一行再还原](tracks/cli/A1-cli-intro.zh-Hans.md)。
-- 第一次写代码？到 [Stage 0](stages/00-foundations.zh-Hans.md) [用 Python 从公开 API 读取数据](stages/00-foundations.zh-Hans.md#first-local-exercise)。
-- 要安装 CLI Agent 或设置[大语言模型（LLM）](stages/01-llm-basics.zh-Hans.md) 的 API？看[设置指南](resources/setup-guide.zh-Hans.md)。
+- 第一次写代码？从 [Stage 0](stages/00-foundations.zh-Hans.md) 开始，[用 Python 通过公开的应用程序编程接口（API）查询 GitHub 账号的关注者数量](stages/00-foundations.zh-Hans.md#first-local-exercise)。
+- 要安装终端助手（CLI Agent），或用 API 向[大语言模型（LLM）](stages/01-llm-basics.zh-Hans.md)提问，请看[设置指南](resources/setup-guide.zh-Hans.md)。
 
 <details markdown="1">
 <summary><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" alt=""> 展开：下载到本机</summary>
@@ -64,8 +66,10 @@ cd awesome-agentic-ai-zh
 <a id="-课程地图"></a>
 ## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" alt=""> 课程地图
 
-- **用个人助手（Personal Agent）**，直接[按身份选练习](#依你的身份继续走)，不用写代码。
-- **用终端或自己开发**，先看 Stage 0–2。已有基础？先做 Stage 0 自我检查。
+你告诉 **AI Agent**（AI 智能体）想达成的目标，它会自己判断下一步，需要时就用工具帮你做事。看过结果后，它会决定要继续、换个做法，还是停下来问你。例如，你请它找个时间开会。如果你只给它读取日历的权限，它就能列出空档，但不能替你发送邀请。
+
+- **只想用现成的 App**，可以直接[挑一个和你工作或生活有关的练习](#按工作或日常需求选练习)，不用写代码。
+- **想用终端或自己写代码**，先看 Stage 0–2。如果已经会用 Python 和 Git，可以先做 Stage 0 的自测。
 
 ### 共用基础：Stage 0–2
 
@@ -73,9 +77,9 @@ cd awesome-agentic-ai-zh
 <table align="center">
 <thead><tr><th scope="col" width="260">Stage</th><th scope="col">想解决什么？</th><th scope="col">你会做什么？</th></tr></thead>
 <tbody>
-<tr><td><strong>0</strong> · <a href="stages/00-foundations.zh-Hans.md">基础准备</a></td><td>这个 GitHub 账号有多少人关注？</td><td>用 Python 读取 JSON（JavaScript Object Notation）数据，再用 Git 保存程序</td></tr>
+<tr><td><strong>0</strong> · <a href="stages/00-foundations.zh-Hans.md">基础准备</a></td><td>这个 GitHub 账号有多少人关注？</td><td>用 Python 读取 GitHub 的回复，了解 JavaScript Object Notation（JSON）这种数据格式，再用 Git 保存程序</td></tr>
 <tr><td><strong>1</strong> · <a href="stages/01-llm-basics.zh-Hans.md">LLM 基础</a></td><td>模型怎么回答问题？</td><td>选本地或云端模型，用程序问它一个问题</td></tr>
-<tr><td><strong>2</strong> · <a href="stages/02-prompt-engineering.zh-Hans.md">Prompt 设计</a></td><td>给示例，答案会更准吗？</td><td>用同一道题比较有无示例的回答，再试试分步推理 CoT（Chain-of-Thought）</td></tr>
+<tr><td><strong>2</strong> · <a href="stages/02-prompt-engineering.zh-Hans.md">Prompt 设计</a></td><td>给示例，答案会更准吗？</td><td>同一题试两次，一次给示例，一次不给。再试分步推理 Chain-of-Thought（CoT）</td></tr>
 </tbody>
 </table>
 </div>
@@ -83,13 +87,13 @@ cd awesome-agentic-ai-zh
 <a id="track-a使用-cli-agent-把工作做完"></a>
 ### Track A：使用现成的 Agent
 
-在 App 里写好提醒、核对原文，就完成了。想让助手帮你改项目文件，再从 A1 开始。
+想让助手帮你改电脑里的文件？从 A1 开始，先练习改一行，再把它改回来。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track A 路线比较">
 <table align="center">
 <thead><tr><th scope="col" width="260">顺序</th><th scope="col">想解决什么？</th><th scope="col">你会做什么？</th></tr></thead>
 <tbody>
-<tr><td><strong>A1</strong> · <a href="tracks/cli/A1-cli-intro.zh-Hans.md">选一个 CLI Agent</a></td><td>第一次能放心让它改文件吗？</td><td>让它先读文件，再改一行，确认能还原</td></tr>
+<tr><td><strong>A1</strong> · <a href="tracks/cli/A1-cli-intro.zh-Hans.md">选一个 CLI Agent</a></td><td>改错了怎么办？</td><td>让它先读文件，再改一行，确认能还原</td></tr>
 <tr><td><strong>A2</strong> · <a href="tracks/cli/A2-cli-workflow.zh-Hans.md">建立可重复流程</a></td><td>每次都要重说规则吗？</td><td>把规则写进项目，换个任务再试一次</td></tr>
 <tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.zh-Hans.md">Claude Code 生态</a></td><td>怎么让它按步骤做？</td><td>像写菜谱一样，把步骤写成 <strong>Skill</strong>。先读 5.1–5.4，5.5–5.8 选读</td></tr>
 <tr><td><strong>A3</strong> · <a href="tracks/cli/A3-cli-production.zh-Hans.md">接进真实工作</a></td><td>怎么让它只看不改？</td><td>只给读取权限，查看它做了哪些检查</td></tr>
@@ -106,8 +110,8 @@ cd awesome-agentic-ai-zh
 <tbody>
 <tr><td><strong>3</strong> · <a href="stages/03-tool-use-and-hello-agent.zh-Hans.md">工具使用与第一个 Agent Loop</a></td><td>台北现在几度？</td><td>让程序先检查城市名称，再查天气。限制查询次数</td></tr>
 <tr><td><strong>4</strong> · <a href="stages/04-agent-frameworks.zh-Hans.md">Workflow Graph 与 Agent 框架</a></td><td>写草稿前要先查资料吗？</td><td>画出“先查再写”和“直接写”两条路，再用框架实现。两条路都要等人确认</td></tr>
-<tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.zh-Hans.md">Claude Code 生态</a></td><td>怎么接入自己的工具？</td><td>用 <strong>MCP</strong> 连接工具，限制它能做的事</td></tr>
-<tr><td><strong>6</strong> · <a href="stages/06-memory-rag.zh-Hans.md">记忆与文档检索</a></td><td>怎么让回答有依据？</td><td>先找文档，再根据内容回答。这叫 <strong>RAG</strong>（Retrieval-Augmented Generation）</td></tr>
+<tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.zh-Hans.md">Claude Code 生态</a></td><td>怎么接入自己的工具？</td><td>用模型上下文协议（Model Context Protocol，<strong>MCP</strong>）接上工具，只开放本次要用的功能</td></tr>
+<tr><td><strong>6</strong> · <a href="stages/06-memory-rag.zh-Hans.md">记忆与文档检索</a></td><td>周二几点开馆？答案在哪里？</td><td>先找出开馆公告，再根据公告回答。这叫检索增强生成，英文是 Retrieval-Augmented Generation（<strong>RAG</strong>）</td></tr>
 <tr><td><strong>7</strong> · <a href="stages/07-multi-agent-production.zh-Hans.md">Agent 上线工程：可测、可看、可停、可恢复</a></td><td>摘要可以直接发出吗？</td><td>检查内容（<strong>Eval</strong>），等人批准才发送。中断后能接着做</td></tr>
 <tr><td><strong>7.5</strong> · <a href="stages/07.5-advanced-agentic-concepts.zh-Hans.md">进阶设计</a></td><td>多加一道检查有用吗？</td><td>用同一批案例，比较加上检查前后的错误</td></tr>
 <tr><td><strong>8</strong> · <a href="stages/08-agent-interfaces.zh-Hans.md">Agent 操作界面</a></td><td>怎么避免点错按钮？</td><td>让程序先核对网页和操作，符合规则才执行</td></tr>
@@ -125,13 +129,13 @@ cd awesome-agentic-ai-zh
 
 - Stage 2 · “查台北气温，用摄氏度回答”就是任务说明（**Prompt**）。不给示例、给一个、给几个，分别叫 Zero-Shot、One-Shot、Few-Shot。
 - Stage 3 · 查一次、看结果，再决定要不要继续。这是 **Agent Loop**。
-- Stage 4 先看懂 **Workflow Graph**，再用 framework 把它做出来。框架照图走，写了城市就查，没写就先问。
+- Stage 4 · 先画工作流程图（**Workflow Graph**），再用框架实现。知道城市就查天气，没写城市就先问。
 - Stage 5 · 可用的工具和必须遵守的规则，都是运行环境（**Harness**）的一部分。
 - Stage 6 · 选出这次要给模型的数据，叫 **Context Engineering**。长期记忆（long-term memory）可以保存你偏好的单位。给文档片段补上地名再建立索引，是上下文检索（contextual retrieval）的一种做法。
 - Stage 7 · 发送天气通知前，先等人确认（Human-in-the-loop）。
 - Stage 7.5 · 可以先规划、执行、回看结果（Plan–Act–Reflect，简称 PAR loop），也可以请另一个 Agent 按标准评分（agent-as-judge）。
 
-查一次天气，就能用上 Prompt、Context、Harness、Loop 和 Graph。它们可以互相配合，并不是五层固定的架构。
+查一次天气，就能同时用到 Prompt、Context、Harness、Loop 和 Graph。它们各有用途，并不是五层固定的架构。
 </details>
 
 <details markdown="1">
@@ -139,12 +143,12 @@ cd awesome-agentic-ai-zh
 
 - **Track A** 的终端课程约 8–10 周。
 - **Track B** 主线约 16–22 周。每周学 5–8 小时，通常要 5–7 个月。
-
-全图共 10 个学习站（8 个主题 Stage + Stage 0 准备关 + Stage 7.5 进阶阅读站）。
+- 全程有 10 个学习站，包含入门的 Stage 0、八个主题（Stage 1–8）和进阶选读的 Stage 7.5。
 
 </details>
 
-### 依你的身份继续走
+<a id="依你的身份继续走"></a>
+### 按工作或日常需求选练习
 
 ![你想先试哪件事？挑一个练习就好，不用等到 Stage 8。](resources/diagrams/branch-decision-tree.zh-Hans.svg)
 
@@ -152,7 +156,7 @@ cd awesome-agentic-ai-zh
 <table align="center">
 <thead><tr><th scope="col">角色</th><th scope="col">第一个练习</th><th scope="col">做完检查什么？</th></tr></thead>
 <tbody>
-<tr><td>研究人员</td><td><a href="branches/for-researcher.zh-Hans.md#-这条路帮你做什么">核对文献综述中的一句话</a></td><td>这个数字在算什么？</td></tr>
+<tr><td>研究人员</td><td><a href="branches/for-researcher.zh-Hans.md#-这条路帮你做什么">核对文献综述里的一个数字</a></td><td>原文的数字代表什么？</td></tr>
 <tr><td>开发者</td><td><a href="branches/for-developer.zh-Hans.md#-第一个练习完成一次可回滚的小改">改一句项目说明</a></td><td>只改了那一句吗？</td></tr>
 <tr><td>教师</td><td><a href="branches/for-teacher.zh-Hans.md#-第一个练习做一份可检查的课堂活动草稿">设计 15 分钟的影子实验</a></td><td>科学解释正确吗？</td></tr>
 <tr><td>知识工作者</td><td><a href="branches/for-knowledge-worker.zh-Hans.md#-第一个练习把会议记录变成可核对的行动表">从会议记录列出待办事项</a></td><td>谁负责？何时完成？</td></tr>
@@ -164,9 +168,9 @@ cd awesome-agentic-ai-zh
 <a id="-怎么学才不容易卡住"></a>
 ## <img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" alt=""> 怎么学才不容易卡住？
 
-1. **先看目标**。弄清楚要做出什么，再看核心词和必读资料。
-2. **跑一次**。有代码的练习，直接复制命令跑离线测试。
-3. **只改一处再试**。比较两次结果，对照完成条件再往下走。
+1. **先看这一章要做什么。** 看完示例，再读核心概念和必读资料。
+2. **照着示例做一次。** 编程练习可以先运行离线测试。
+3. **改一个地方再试。** 例如，在查天气的练习里，把台北换成高雄，看看程序查的是哪个城市。
 
 <a id="-先收藏的学习入口"></a>
 <a id="-常用学习资源"></a>
@@ -211,26 +215,23 @@ cd awesome-agentic-ai-zh
 <a id="-一起改进这张地图"></a>
 ## <img class="course-symbol" src="resources/ui/course/integrate.webp" width="28" height="28" alt=""> 一起改进这张地图
 
-- 内容错误、失效链接或过时信息：请开 [Issue](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues)。
-- 想补一个项目或学习资源：请附上“它教哪个 Stage 的什么”。
-- 准备送 PR：先看 [CONTRIBUTING.zh-Hans.md](CONTRIBUTING.zh-Hans.md) 与[写作规范](resources/style-guide.zh-Hans.md)。
-- 最近更新内容：查看 [CHANGELOG.md](CHANGELOG.md)。
+- 发现错字、过时信息或失效链接？可以先看[最近更新](CHANGELOG.md)，再[反馈问题](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues)。
+- 想推荐项目或教材，请说明它适合放在哪一章，读者能跟着练习什么。
+- 想提交修改？先看[投稿指南](CONTRIBUTING.zh-Hans.md)和[写作规范](resources/style-guide.zh-Hans.md)。
 
 <details markdown="1">
 <summary><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" alt=""> 展开：完整贡献方式与自动检查</summary>
 
-你可以修正文字、补三语镜像、回报缺少的主题，或长期维护一个 Stage／角色路线。新增 GitHub 项目链接时，自动检查会协助查看归档状态、License 与最近更新；是否收录仍由 maintainer 依学习价值判断。
-
-完整角色与规则见 [CONTRIBUTORS.md](CONTRIBUTORS.md)。
+你可以修改文字、补充翻译，或参与[章节维护](CONTRIBUTORS.md)。推荐 GitHub 项目时，系统会检查许可、归档状态和最近更新。维护者会看它能帮读者学到什么，再决定是否收录。
 
 </details>
 
 <a id="-重要启发与相关项目"></a>
 ## <img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" alt=""> 重要启发与相关项目
 
-- [**Datawhale Hello-Agents**](https://github.com/datawhalechina/hello-agents) — 适合需要完整章节与深度实作的读者。
-- [**Datawhale 社群**](https://github.com/datawhalechina) — 中文机器学习共学社群，提供许多可靠的学习入口。
-- [**liyupi/ai-guide**](https://github.com/liyupi/ai-guide) — 偏向广度资源库；本 repo 则负责安排学习顺序。
+- [**Datawhale Hello-Agents**](https://github.com/datawhalechina/hello-agents) — 跟着章节做完整的 Agent 练习。
+- [**Datawhale 社群**](https://github.com/datawhalechina) — 和其他读者一起用中文学习机器学习。
+- [**liyupi/ai-guide**](https://github.com/liyupi/ai-guide) — 按主题查找更多 AI 工具和学习资源。
 
 <details markdown="1">
 <summary><img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" alt=""> 展开：贡献者与引用格式</summary>

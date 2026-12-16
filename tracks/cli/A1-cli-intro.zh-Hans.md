@@ -6,7 +6,7 @@
 
 > [← 回主线路 README](../../README.zh-Hans.md) · **Track A: CLI Power User** 第 1 站 · [下一站：A2](A2-cli-workflow.zh-Hans.md)
 
-只想在 App 写提醒？做完[提醒练习](../../branches/for-everyday-users.zh-Hans.md#reminder-practice)就可以停。
+只想用 App 写提醒？可以直接做[提醒练习](../../branches/for-everyday-users.zh-Hans.md#reminder-practice)，不用打开终端。
 
 如果提醒已经存成文件，怎样让助手只改错的那一行？这次你会先看它的计划，再让它改一份副本。
 
@@ -113,7 +113,7 @@ meeting-copy.txt
 1. 只用可丢弃的练习项目。不要放密钥、个人信息、合同或生产环境设置。确认 Git 已跟踪 `README.md`，且 `git status --short` 没有输出。
 2. 请助手先只读项目，说明用途，找出测试命令，列出打算补到 `README.md` 的一行文字。找不到命令就停。
 3. 核对命令后，只批准那一行。不要暂存或提交，也别让其他助手同时改文件。
-4. 用 `git diff -- README.md` 确认只有那一行。若还有别的改动就停。确认只有这次未暂存的练习改动，才用 `git restore -- README.md` 还原。
+4. 运行 `git diff -- README.md`。如果还有别的改动，先停下来。只有这一行改过，而且还没用 `git add` 暂存，才用 `git restore -- README.md` 还原。
 5. 再用 `git status --short` 确认没有输出。
 
 </details>

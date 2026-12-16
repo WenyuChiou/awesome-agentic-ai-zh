@@ -1127,6 +1127,20 @@ def test_track_a_handoff_uses_real_files_and_two_different_comparisons(suffix: s
     assert f"../tracks/cli/A3-cli-production{suffix}.md" in checks.split("5.5–5.8", 1)[0]
 
     a3 = visible("tracks/cli/A3-cli-production")
+    # CLI-9 confines a single tool. CLI-10 reports in Actions, without a comment job.
+    overview = a3.split('id="cli-9"', 1)[0]
+    tool, summary = {
+        "": ("讀檔工具", "執行摘要"),
+        ".zh-Hans": ("读文件的工具", "运行摘要"),
+        ".en": ("file-reading tool", "job summary"),
+    }[suffix]
+    goals = overview.split("## 🧩", 1)[0]
+    assert tool in goals
+    ci_definition = next(
+        line for line in overview.splitlines()
+        if line.startswith("- **") and "Continuous Integration" in line
+    )
+    assert summary in ci_definition
     files = a3.split('id="cli-9"', 1)[1].split('id="cli-10"', 1)[0]
     assert all(item in files for item in ("--read-only", "--confine-roots", "outside.txt", "hello.txt"))
     assert "mkdir -p" not in files and "-Force" not in files
@@ -1141,17 +1155,25 @@ def test_track_a_handoff_uses_real_files_and_two_different_comparisons(suffix: s
 
 
 @pytest.mark.parametrize("locale", ("zh-TW", "en", "zh-Hans"))
-def test_everyday_user_uses_four_job_based_doors_not_an_upgrade_ladder(locale: str) -> None:
+def test_everyday_user_chooses_among_four_tools_by_task(locale: str) -> None:
     text = PAGES["everyday-user"][locale].read_text(encoding="utf-8")
     visible = _without_details(text)
     for term in ("Chat surface", "App／Connector", "CLI Agent", "Local LLM／Runtime"):
         assert term in visible
-    not_levels = {
-        "zh-TW": "這四扇門不是等級",
-        "en": "These four doors are not levels",
-        "zh-Hans": "这四扇门不是等级",
+    choice_by_task = {
+        "zh-TW": "按需要選一種就好",
+        "en": "Pick the tool that fits the job",
+        "zh-Hans": "按需要选一种就好",
     }[locale]
-    assert not_levels in visible
+    assert choice_by_task in visible
+    # A closing punctuation mark before ** and a CJK letter after it leave
+    # visible asterisks in GitHub Markdown. Keep the comparison narrow too.
+    model = next(line for line in visible.splitlines() if "Large Language Model" in line or "large language model (LLM)" in line)
+    assert not re.search(r"）\*\*[\u4e00-\u9fff]", model)
+    entries = re.findall(r'<div class="reader-route-table"[^>]*>(.*?)</table>', visible, re.S)
+    assert len(entries) == 2
+    for section in entries:
+        assert section.count("<th>") == 2 and section.count("<td>") == 4
     assert "Tier 0" not in visible and "Tier 1" not in visible
     assert "Tier 2" not in visible and "Tier 3" not in visible
     for url in EVERYDAY_USER_REQUIRED_READING_URLS:

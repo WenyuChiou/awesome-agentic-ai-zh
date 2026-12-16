@@ -8,7 +8,7 @@
 
 # awesome-agentic-ai-zh
 
-**Get more from your AI assistant, or build one yourself.**
+**AI Agent Learning Roadmap**
 
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat)](LICENSE)
 [![zh-TW](https://img.shields.io/badge/語言-繁體中文-red?style=flat)](README.md)
@@ -23,12 +23,13 @@
 
 > <img class="course-symbol" src="resources/ui/course/interface.webp" width="28" height="28" alt=""> On a phone, read the [docs site](https://wenyuchiou.github.io/awesome-agentic-ai-zh/).
 
-<a id="-what-does-this-map-help-you-do"></a>
-## <img class="course-symbol" src="resources/ui/course/goal.webp" width="28" height="28" alt=""> What does this map help you do?
+<a id="-what-does-this-map-help-you-do"></a><a id="what-does-this-map-help-you-do"></a>
+<a id="-how-to-use-this-roadmap"></a>
+## <img class="course-symbol" src="resources/ui/course/goal.webp" width="28" height="28" alt=""> How to use this roadmap
 
-An **AI Agent** can decide what to do next and act on your goal within the limits you set.
+Learn to use or build an **AI Agent** from scratch. Start with large language models. Each chapter has examples and exercises.
 
-Learn to **delegate routine work** and **check the results**. You decide when your agent needs to ask first.
+**Try an assistant** to draft a reminder from a message. Or **build your own** in Python. Have it answer a question, then check the weather.
 
 <a id="-start-now"></a>
 ## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" alt=""> Start now
@@ -43,12 +44,13 @@ Learn to **delegate routine work** and **check the results**. You decide when yo
 </table>
 </div>
 
-> **Is the reminder correct?** “By Friday” gives no exact time. Did the agent flag the missing time and leave the draft unsent? [Make a study plan and practice with AI](resources/study-plan.en.md).
+> The message in the exercise says “by Friday” but gives no time. Check that the draft flags the missing time and that the reminder is still unsent.
 
-- Before connecting your calendar, [check what your personal agent can read and change](branches/for-everyday-users.en.md#agent-permissions).
+- Unsure where to start? [Ask AI to plan exercises around your goals and schedule.](resources/study-plan.en.md)
+- [Check what your assistant can read or change before connecting a calendar.](branches/for-everyday-users.en.md#agent-permissions)
 - Want to edit a file in a terminal? [Use the command-line interface (CLI) in A1 to change one line and undo it](tracks/cli/A1-cli-intro.en.md).
-- New to coding? In [Stage 0](stages/00-foundations.en.md), [use Python to read data from a public API](stages/00-foundations.en.md#first-local-exercise).
-- Setting up a CLI Agent or a [large language model (LLM)](stages/01-llm-basics.en.md) API? See the [setup guide](resources/setup-guide.en.md).
+- New to programming? Start at [Stage 0](stages/00-foundations.en.md) and [use Python to find a GitHub account’s follower count via its public application programming interface (API)](stages/00-foundations.en.md#first-local-exercise).
+- To install a terminal assistant (CLI Agent) or ask a [large language model (LLM)](stages/01-llm-basics.en.md) a question through its API, see the [setup guide](resources/setup-guide.en.md).
 
 <details markdown="1">
 <summary><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" alt=""> Expand: clone it to your machine</summary>
@@ -64,8 +66,10 @@ cd awesome-agentic-ai-zh
 <a id="-course-map"></a>
 ## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" alt=""> Course map
 
-- **Using a personal agent?** [Pick an exercise by role](#keep-going-by-who-you-are). No coding needed.
-- **Using a terminal or building an agent?** Start with Stages 0–2. Know the basics? Take the Stage 0 self-check.
+Give an **AI Agent** a goal. It decides what to do next, uses tools when needed, and checks the result. It can keep going, try another approach, or stop and ask you. For example, ask it to find a time for a meeting. With permission to read your calendar only, it can list free times but can’t send invitations.
+
+- **Using an app?** [Pick an exercise for work or home](#choose-an-exercise-for-work-or-home). No coding required.
+- **Working in a terminal or writing code?** Start with Stages 0–2. If you already know Python and Git, try the Stage 0 self-check first.
 
 ### Shared foundations: Stages 0–2
 
@@ -73,9 +77,9 @@ cd awesome-agentic-ai-zh
 <table align="center">
 <thead><tr><th scope="col" width="260">Stage</th><th scope="col">Question</th><th scope="col">What you’ll do</th></tr></thead>
 <tbody>
-<tr><td><strong>0</strong> · <a href="stages/00-foundations.en.md">Foundations</a></td><td>How many followers does a GitHub account have?</td><td>Read JSON (JavaScript Object Notation) data in Python and save the program with Git</td></tr>
+<tr><td><strong>0</strong> · <a href="stages/00-foundations.en.md">Foundations</a></td><td>How many followers does a GitHub account have?</td><td>Read GitHub’s response in JavaScript Object Notation (JSON) with Python. Save your code with Git</td></tr>
 <tr><td><strong>1</strong> · <a href="stages/01-llm-basics.en.md">LLM fundamentals</a></td><td>How does a model answer a question?</td><td>Pick a local or cloud model and ask it a question from your program</td></tr>
-<tr><td><strong>2</strong> · <a href="stages/02-prompt-engineering.en.md">Prompt design</a></td><td>Do examples improve accuracy?</td><td>Ask the same question with and without examples. Try step-by-step reasoning with CoT (Chain-of-Thought)</td></tr>
+<tr><td><strong>2</strong> · <a href="stages/02-prompt-engineering.en.md">Prompt design</a></td><td>Do examples improve accuracy?</td><td>Try the same question with and without an example. Then try step-by-step reasoning with Chain-of-Thought (CoT)</td></tr>
 </tbody>
 </table>
 </div>
@@ -83,13 +87,13 @@ cd awesome-agentic-ai-zh
 <a id="track-a-get-work-done-with-a-cli-agent"></a>
 ### Track A: use an existing agent
 
-Once you’ve checked the reminder draft against the original message in the app, you’re done. Start A1 if you want help editing project files.
+Want an assistant to edit files on your computer? Start at A1, change one line, then undo the edit.
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track A route comparison">
 <table align="center">
 <thead><tr><th scope="col" width="260">Order</th><th scope="col">Question</th><th scope="col">What you’ll do</th></tr></thead>
 <tbody>
-<tr><td><strong>A1</strong> · <a href="tracks/cli/A1-cli-intro.en.md">Pick a CLI agent</a></td><td>Can I let it edit a file safely?</td><td>Have it read the file, change one line, and check that you can undo the edit</td></tr>
+<tr><td><strong>A1</strong> · <a href="tracks/cli/A1-cli-intro.en.md">Pick a CLI agent</a></td><td>How do I undo a mistake?</td><td>Have it read the file, change one line, and check that you can undo the edit</td></tr>
 <tr><td><strong>A2</strong> · <a href="tracks/cli/A2-cli-workflow.en.md">Build a repeatable process</a></td><td>Do I have to repeat the rules?</td><td>Save the rules in the project and try another task</td></tr>
 <tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.en.md">Claude Code ecosystem</a></td><td>How can it follow a set of steps?</td><td>Write a <strong>Skill</strong> like a recipe. Start with 5.1–5.4. Sections 5.5–5.8 are optional</td></tr>
 <tr><td><strong>A3</strong> · <a href="tracks/cli/A3-cli-production.en.md">Plug into real work</a></td><td>Can it check files without editing them?</td><td>Give it read-only access and see what it checked</td></tr>
@@ -106,8 +110,8 @@ Once you’ve checked the reminder draft against the original message in the app
 <tbody>
 <tr><td><strong>3</strong> · <a href="stages/03-tool-use-and-hello-agent.en.md">Tool Use &amp; Your First Agent Loop</a></td><td>What’s the temperature in Taipei?</td><td>Validate the city name before checking the weather. Limit the number of attempts</td></tr>
 <tr><td><strong>4</strong> · <a href="stages/04-agent-frameworks.en.md">Workflow Graphs &amp; Agent Frameworks</a></td><td>Does the draft need research?</td><td>Map two paths in a framework. Either look up facts first or draft directly. Pause both for human review</td></tr>
-<tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.en.md">Claude Code ecosystem</a></td><td>Can I add my own tool?</td><td>Connect it via <strong>MCP</strong> and limit what it can do</td></tr>
-<tr><td><strong>6</strong> · <a href="stages/06-memory-rag.en.md">Memory and document search</a></td><td>How can it back up an answer?</td><td>Find documents first, then answer from them. This is <strong>RAG</strong> (Retrieval-Augmented Generation)</td></tr>
+<tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.en.md">Claude Code ecosystem</a></td><td>Can I add my own tool?</td><td>Connect a tool using the Model Context Protocol (<strong>MCP</strong>). Enable only the functions you need</td></tr>
+<tr><td><strong>6</strong> · <a href="stages/06-memory-rag.en.md">Memory and document search</a></td><td>When does it open on Tuesday? Where did you find that?</td><td>Find the opening hours in a notice and use it to answer. This is Retrieval-Augmented Generation (<strong>RAG</strong>)</td></tr>
 <tr><td><strong>7</strong> · <a href="stages/07-multi-agent-production.en.md">Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable</a></td><td>Can it send the summary right away?</td><td>Check the content (<strong>Eval</strong>), get approval before sending, and resume after interruptions</td></tr>
 <tr><td><strong>7.5</strong> · <a href="stages/07.5-advanced-agentic-concepts.en.md">Advanced design</a></td><td>Does an extra check help?</td><td>Compare errors on the same cases before and after adding the check</td></tr>
 <tr><td><strong>8</strong> · <a href="stages/08-agent-interfaces.en.md">Agent interfaces</a></td><td>How can it avoid clicking the wrong button?</td><td>Check the page and the action against your rules before acting</td></tr>
@@ -125,13 +129,13 @@ Once you’ve checked the reminder draft against the original message in the app
 
 - Stage 2 · “Check the temperature in Taipei in Celsius” is your instruction (**Prompt**). Give no examples (Zero-Shot), one (One-Shot), or several (Few-Shot).
 - Stage 3 · Make a request, read the result, and decide whether to continue. That’s an **Agent Loop**.
-- Stage 4 first explains the **Workflow Graph**, then uses a framework to build it. If the city is given, look it up. Otherwise, ask first.
+- Stage 4 · Draw the **Workflow Graph** first, then build it with a framework. If you know the city, check the weather. Otherwise, ask which city.
 - Stage 5 · The tools and rules are part of the environment the agent works in (**Harness**).
 - Stage 6 · Choosing what the model needs now is **Context Engineering**. Use long-term memory to save your preferred unit. Adding a place name to a passage before indexing it is one form of contextual retrieval.
 - Stage 7 · Wait for someone to approve the weather alert before sending it (Human-in-the-loop).
 - Stage 7.5 · Plan, act, then reflect on the result (Plan–Act–Reflect, or PAR loop), or ask another agent to score it against criteria (agent-as-judge).
 
-Prompt, Context, Harness, Loop, and Graph can all work together in a single weather lookup. They are not five layers.
+A single weather lookup can involve a Prompt, Context, a Harness, a Loop, and a Graph. They work together. They are not five layers.
 </details>
 
 <details markdown="1">
@@ -139,12 +143,12 @@ Prompt, Context, Harness, Loop, and Graph can all work together in a single weat
 
 - **Track A** takes about 8–10 weeks for the terminal course.
 - **Track B** covers the main path in about 16–22 weeks. At 5–8 hours per week, plan for 5–7 months.
-
-The map has 10 learning stops (8 topic stages + the Stage 0 readiness check + the Stage 7.5 advanced reading stop).
+- The 10 learning stops include the basics in Stage 0, eight topics (Stages 1–8) and advanced reading in Stage 7.5.
 
 </details>
 
-### Keep going by who you are
+<a id="keep-going-by-who-you-are"></a>
+### Choose an exercise for work or home
 
 ![What would you like to try first? Pick one exercise. You can start before Stage 8.](resources/diagrams/branch-decision-tree.en.svg)
 
@@ -152,7 +156,7 @@ The map has 10 learning stops (8 topic stages + the Stage 0 readiness check + th
 <table align="center">
 <thead><tr><th scope="col">Role</th><th scope="col">First exercise</th><th scope="col">What to check</th></tr></thead>
 <tbody>
-<tr><td>Researchers</td><td><a href="branches/for-researcher.en.md#-what-this-path-helps-you-do">Check a claim in a literature review</a></td><td>What does the number measure?</td></tr>
+<tr><td>Researchers</td><td><a href="branches/for-researcher.en.md#-what-this-path-helps-you-do">Check a number in a literature review</a></td><td>What does the number measure in the original paper?</td></tr>
 <tr><td>Developers</td><td><a href="branches/for-developer.en.md#-first-exercise-make-one-small-reversible-change">Edit a sentence in the README</a></td><td>Did anything else change?</td></tr>
 <tr><td>Teachers</td><td><a href="branches/for-teacher.en.md#-first-exercise-draft-a-classroom-activity-you-can-check">Plan a 15-minute shadow experiment</a></td><td>Is the science correct?</td></tr>
 <tr><td>Knowledge workers</td><td><a href="branches/for-knowledge-worker.en.md#-first-exercise-turn-meeting-notes-into-a-checkable-action-table">Turn meeting notes into tasks</a></td><td>Who owns each task? When is it due?</td></tr>
@@ -164,9 +168,9 @@ The map has 10 learning stops (8 topic stages + the Stage 0 readiness check + th
 <a id="-how-do-you-learn-without-getting-stuck"></a>
 ## <img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" alt=""> How do you learn without getting stuck?
 
-1. **Check the goal.** Find out what you’ll make, then read the key terms and required material.
-2. **Try it once.** For coding exercises, copy the command to run the offline test.
-3. **Change one thing and try again.** Compare the results and check the completion criteria before moving on.
+1. **See what you’ll do in this chapter.** Start with the example, then read the key terms and required reading.
+2. **Try the example.** For coding exercises, start with the offline tests.
+3. **Change one thing and try again.** In the weather exercise, change Taipei to Kaohsiung and see which city the program looks up.
 
 <a id="-learning-entrances-to-bookmark"></a>
 <a id="-learning-resources"></a>
@@ -211,26 +215,23 @@ Stars show what to read first. Browse the [full resource list](RESOURCES.en.md) 
 <a id="-help-improve-this-map"></a>
 ## <img class="course-symbol" src="resources/ui/course/integrate.webp" width="28" height="28" alt=""> Help improve this map
 
-- Wrong content, broken links, or stale information: open an [Issue](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues).
-- Adding a project or learning resource: say which Stage it teaches, and what.
-- Sending a PR: read [CONTRIBUTING.en.md](CONTRIBUTING.en.md) and the [style guide](resources/style-guide.en.md) first.
-- Recent changes: see [CHANGELOG.md](CHANGELOG.md).
+- Spotted an error or a broken link? Check [recent changes](CHANGELOG.md) or [open an issue](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues).
+- To recommend a project or resource, suggest a chapter and tell us what readers can practice with it.
+- Before submitting changes, read the [contribution guide](CONTRIBUTING.en.md) and [style guide](resources/style-guide.en.md).
 
 <details markdown="1">
 <summary><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" alt=""> Expand: all the ways to contribute, and the automated checks</summary>
 
-You can fix wording, fill in a missing trilingual mirror, report a missing topic, or maintain a Stage or role route long term. For a new GitHub project link, the automated check shows archive status, license, and last update; inclusion stays a maintainer call based on learning value.
-
-Full roles and rules are in [CONTRIBUTORS.md](CONTRIBUTORS.md).
+You can edit a passage, translate it or [help maintain a chapter](CONTRIBUTORS.md). Automated checks flag archived projects and report licenses and recent activity. Maintainers decide whether to include a project based on what readers can learn.
 
 </details>
 
 <a id="-key-inspirations-and-related-projects"></a>
 ## <img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" alt=""> Key inspirations and related projects
 
-- [**Datawhale Hello-Agents**](https://github.com/datawhalechina/hello-agents) — for readers who want full chapters and deep hands-on work.
-- [**Datawhale community**](https://github.com/datawhalechina) — a Chinese-language machine learning study community with many reliable entrances.
-- [**liyupi/ai-guide**](https://github.com/liyupi/ai-guide) — a breadth-first resource hub; this repo handles the learning order instead.
+- [**Datawhale Hello-Agents**](https://github.com/datawhalechina/hello-agents) — Build agents with chapter-by-chapter exercises.
+- [**Datawhale community**](https://github.com/datawhalechina) — Study machine learning with a Chinese-speaking community.
+- [**liyupi/ai-guide**](https://github.com/liyupi/ai-guide) — Find AI tools and learning resources by topic.
 
 <details markdown="1">
 <summary><img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" alt=""> Expand: contributors and citation format</summary>

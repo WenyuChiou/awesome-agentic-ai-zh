@@ -681,7 +681,7 @@ SDK 會執行命令並保存 session state，不能把它當成普通 stateless 
 <tr><td><a href="https://github.com/wong2/awesome-mcp-servers">awesome-mcp-servers</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>自己寫 server 前先找現成選項；逐一審查 publisher 與權限。</td></tr>
 <tr><td><a href="https://github.com/punkpeye/awesome-mcp-servers">awesome-mcp-servers</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>用不同分類交叉找 server，不把收錄視為安全背書。</td></tr>
 <tr><td><a href="https://github.com/github/github-mcp-server">github-mcp-server</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>閱讀大型官方 MCP server 的工具與權限設計。</td></tr>
-<tr><td><a href="https://github.com/21st-dev/magic-mcp">magic-mcp</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>看生成 UI 的非平凡 MCP 案例；使用前另查 license 與維護狀態。</td></tr>
+<tr><td><a href="https://github.com/21st-dev/magic-mcp">magic-mcp</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>看助手怎麼透過 MCP 產生網頁元件。使用前先查授權條款和最近的維護紀錄。</td></tr>
 <tr><td><a href="https://github.com/yamadashy/repomix">repomix</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>學 repo 打包、敏感資料過濾與 MCP mode 的邊界。</td></tr>
 </tbody>
 <tbody>
@@ -736,7 +736,7 @@ SDK 會執行命令並保存 session state，不能把它當成普通 stateless 
 **Track B 用旅遊簡介試試看。**
 
 - [ ] 要分頭查資料或分開改檔時，能選對 Subagent 或 Worktree。
-- [ ] 能說明助手查了什麼，什麼情況要停止，哪些資料還得由人確認。
+- [ ] 我能指出景點開放時間的來源。兩份介紹說法不同時，助手應該先停下來，請人確認。
 - [ ] 能分清寫程式的助手、轉送請求的服務和在本機跑模型的工具。
 - [ ] 能說出什麼時候用終端機就夠了，什麼時候才需要 SDK。
 

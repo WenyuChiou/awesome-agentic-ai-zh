@@ -23,21 +23,21 @@ def _section_icon(name: str) -> str:
 
 HEADINGS = {
     "zh-TW": (
-        _section_icon("goal") + " 這份地圖幫你做什麼？",
+        _section_icon("goal") + " 這份地圖怎麼用？",
         _section_icon("launch") + " 現在就開始",
         _section_icon("branches") + " 課程地圖",
         _section_icon("key") + " 怎麼學才不容易卡住？",
         _section_icon("reading") + " 常用學習資源",
     ),
     "en": (
-        _section_icon("goal") + " What does this map help you do?",
+        _section_icon("goal") + " How to use this roadmap",
         _section_icon("launch") + " Start now",
         _section_icon("branches") + " Course map",
         _section_icon("key") + " How do you learn without getting stuck?",
         _section_icon("reading") + " Learning resources",
     ),
     "zh-Hans": (
-        _section_icon("goal") + " 这份地图帮你做什么？",
+        _section_icon("goal") + " 这份地图怎么用？",
         _section_icon("launch") + " 现在就开始",
         _section_icon("branches") + " 课程地图",
         _section_icon("key") + " 怎么学才不容易卡住？",
@@ -51,19 +51,11 @@ LANDING_PAGES = {
     "zh-Hans": ROOT / "index.zh-Hans.md",
 }
 
+# Check what a new reader learns, without requiring a particular slogan.
 README_INTRO = {
-    "zh-TW": (
-        ("目標", "允許", "自己判斷下一步"),
-        ("交代任務", "核對結果", "先問過你"),
-    ),
-    "en": (
-        ("goal", "limits you set", "decide what to do next"),
-        ("delegate routine work", "check the results", "ask first"),
-    ),
-    "zh-Hans": (
-        ("目标", "允许", "自己判断下一步"),
-        ("交代任务", "核对结果", "先问过你"),
-    ),
+    "zh-TW": (("從零", "AI Agent", "練習"), ("助手", "提醒", "Python", "查天氣")),
+    "zh-Hans": (("从零", "AI Agent", "练习"), ("助手", "提醒", "Python", "查天气")),
+    "en": (("from scratch", "AI Agent", "exercise"), ("assistant", "reminder", "Python", "weather")),
 }
 LANDING_AGENT_HEADINGS = {
     "zh-TW": "## 先懂一件事：AI Agent 是什麼？",
@@ -71,48 +63,9 @@ LANDING_AGENT_HEADINGS = {
     "zh-Hans": "## 先懂一件事：AI Agent 是什么？",
 }
 LANDING_AGENT_MARKERS = {
-    "zh-TW": (
-        "能為了人的目標",
-        "自己判斷下一步",
-        "採取行動",
-        "目前情況",
-        "必要時使用工具",
-        "依結果",
-        "繼續",
-        "修正",
-        "停止",
-        "把控制權交還給人",
-        "自動替人完成工作",
-        "規則與權限",
-    ),
-    "en": (
-        "toward a person's goal",
-        "decide what to do next",
-        "take action",
-        "current situation",
-        "uses tools when needed",
-        "based on the result",
-        "continues",
-        "corrects course",
-        "stops",
-        "hands control back",
-        "do work automatically",
-        "rules and permissions",
-    ),
-    "zh-Hans": (
-        "能为了人的目标",
-        "自己判断下一步",
-        "采取行动",
-        "当前情况",
-        "需要时使用工具",
-        "根据结果",
-        "继续",
-        "修正",
-        "停止",
-        "把控制权交还给人",
-        "自动替人完成工作",
-        "规则和权限",
-    ),
+    "zh-TW": ("目標", "下一步", "工具", "結果", "繼續", "換個做法", "停下來問你", "權限", "行事曆", "寄出"),
+    "zh-Hans": ("目标", "下一步", "工具", "结果", "继续", "换个做法", "停下来问你", "权限", "日历", "发送"),
+    "en": ("goal", "next", "tools", "result", "keep going", "another approach", "stop and ask", "permission", "calendar", "send"),
 }
 
 TRACK_A_LINKS = (
@@ -295,7 +248,7 @@ def test_visible_mainline_keeps_reader_decisions_and_resources(locale: str, page
 
 
 @pytest.mark.parametrize("locale,page", PAGES.items())
-def test_readme_opens_with_a_short_definition_and_two_learning_goals(
+def test_readme_and_site_explain_the_roadmap_and_both_first_tasks(
     locale: str, page: Path
 ) -> None:
     import markdown
@@ -323,7 +276,8 @@ def test_docs_landing_keeps_the_agent_definition_visible(locale: str, page: Path
     heading = LANDING_AGENT_HEADINGS[locale]
     section = _section(visible, heading, "## ")
     assert "**AI Agent**" in section
-    assert all(marker in section for marker in LANDING_AGENT_MARKERS[locale])
+    for copy in (section, _without_details(_text(PAGES[locale]))):
+        assert all(marker in copy for marker in LANDING_AGENT_MARKERS[locale])
 
 
 @pytest.mark.parametrize("locale,legacy_fragment", (

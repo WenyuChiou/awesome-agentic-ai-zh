@@ -6,7 +6,7 @@
 
 > [← Back to the main path README](../../README.en.md) · **Track A: CLI Power User** — Stop 1 · [Next: A2](A2-cli-workflow.en.md)
 
-Only want to write reminders in an app? Stop after the [reminder exercise](../../branches/for-everyday-users.en.md#reminder-practice).
+Just want to draft a reminder in an app? Try the [reminder exercise](../../branches/for-everyday-users.en.md#reminder-practice). You won’t need a terminal.
 
 If the reminder is saved as a file, how can you make the assistant change only the wrong line? You will inspect its plan first, then let it edit a copy.
 
@@ -118,7 +118,7 @@ Do not send anything.
 1. Use a disposable practice project with no keys, personal data, contracts or production settings. Check that Git tracks `README.md` and `git status --short` prints nothing.
 2. Give the assistant read-only access. Ask what the project does, how to run its tests and what single line it would add to `README.md`. Stop if it cannot find the test command.
 3. Check the command, then approve just that one line. Do not stage or commit it. Keep other assistants from editing the project.
-4. Run `git diff -- README.md`. Stop if you see any other edits. Only if the practice line is the sole unstaged change, run `git restore -- README.md` to undo it.
+4. Run `git diff -- README.md`. Stop if you see any other edits. Use `git restore -- README.md` only if this is the only edit and you haven’t run `git add` yet.
 5. Check that `git status --short` prints nothing again.
 
 </details>

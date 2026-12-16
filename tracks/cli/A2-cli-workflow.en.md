@@ -13,7 +13,7 @@ In A1, you caught an invented `15:00`. Save “Never guess a time” in your **p
 | Core term | What it is, in plain language | How A2 uses it | What it is not |
 |:---|:---|:---|:---|
 | **Project instructions (project rules)** | Standing rules | Goal, limits, checks and format | One-off tasks or long references |
-| **Skill (reusable instruction card)** | A recipe | Check links before sharing | Tool-specific permissions and settings |
+| **Skill (reusable instruction card)** | A recipe you can follow again next time | Check links before sharing | Tool-specific permissions and settings |
 | **One-off prompt (single-task prompt)** | Today’s note | Inputs, scope and success | Standing rules |
 
 </div>
@@ -243,7 +243,7 @@ Check that the tool shows it used `review-changes`. Run both commands again. The
 
 Check the file name and path, then follow your tool’s instructions to activate the Skill manually. Confirm the assistant used the Skill before judging whether it found the problem.
 
-To share one Skill across multiple CLIs, share the core content above first, then adjust the folders, permissions, and tool-specific frontmatter for each tool. Unknown fields may be ignored; do not assume every setting is valid everywhere.
+Want to use the same Skill in several terminal assistants? Keep the steps. Adapt the folders, permissions and settings at the top of the file (frontmatter) for each tool. Some tools ignore unfamiliar fields, so test each one.
 
 Claude Code’s `.claude/commands/<name>.md` can still create a same-named `/name`, but Skills already include custom commands and support attached files and on-demand loading. This tutorial uses Skills; understand legacy commands only when maintaining an older project.
 </details>

@@ -28,8 +28,8 @@
 - **Hallucination（幻覺）**：助手把沒根據的事說得像真的。例如，通知只寫星期五，它卻加了下午三點。
 - **Human Review（人工審查）**：你逐項核對草稿，修正後再決定是否採用。
 - **App／Connector（服務連接器）**：讓助手查 Gmail、Drive 等服務。能做什麼取決於產品和授權。
-- **CLI Agent（命令列 Agent）**：能在終端機讀檔、改檔或跑指令。先看計畫，再核對改動。
-- **Local LLM／Runtime（本地模型／執行環境）**：模型在你的電腦上回答。執行環境是讓它跑起來的軟體。
+- 在終端機裡，你可以用文字下指令。這種操作方式叫**命令列介面（Command-Line Interface，CLI）**。能在這裡讀檔、改檔或跑指令的助手叫 **CLI Agent**。先看計畫，再核對改動。
+- **大型語言模型（Large Language Model，LLM）** 也能直接在你的電腦上執行。表裡的 **Local LLM／Runtime** 分別指本機模型和執行環境。模型負責回答，執行環境是讓它跑起來的軟體。
 - **Approval Gate（人工核准關卡）**：寄信、改檔等重要動作前，工具先停下來等你確認。
 
 <!-- connector-safety:start -->
@@ -71,16 +71,18 @@
 
 <a id="起步你應該從哪一層進來"></a>
 <a id="給日常使用者的層級建議"></a>
-## 🚪 按工作選四扇門
+<a id="-按工作選四扇門"></a>
 
-**這四扇門不是等級。** 寫草稿用對話框就夠了。需要查資料或改檔，再選其他入口。
+## 🚪 寫草稿、查行事曆、改檔案，各用什麼工具？
+
+**按需要選一種就好。** 寫草稿，用對話框就夠了。想查行程，再讓助手讀取行事曆。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="聊天與連接器入口比較">
 <table align="center">
-  <thead><tr><th>入口</th><th>簡單說</th><th>適合什麼</th><th>動手前先做什麼</th></tr></thead>
+  <thead><tr><th>工具</th><th>怎麼用，先注意什麼</th></tr></thead>
   <tbody>
-    <tr><td><strong>Chat surface</strong></td><td>打開一個對話框，請它先寫草稿</td><td>寫信、解釋文章、整理公開資料</td><td>移除 Private Data；準備可核對的 Source</td></tr>
-    <tr><td><strong>App／Connector</strong></td><td>幫聊天工具開一扇通往其他服務的門</td><td>搜尋已授權的郵件、檔案或行事曆</td><td>看清讀取與寫入權限；寫入動作保留人工確認</td></tr>
+    <tr><td><strong>Chat surface</strong></td><td>在對話框寫信、解釋文章或整理公開資料。貼上前刪掉私人資料，保留原文方便核對。</td></tr>
+    <tr><td><strong>App／Connector</strong></td><td>連上郵件、檔案或行事曆，只開放這次要查的資料。改資料或寄信前，讓助手先問你。</td></tr>
   </tbody>
 </table>
 </div>
@@ -88,10 +90,10 @@
 <a id="tier-2--cli-agent願意學命令列的進階使用者"></a>
 <div class="reader-route-table" role="region" tabindex="0" aria-label="CLI 與本機模型入口比較">
 <table align="center">
-  <thead><tr><th>入口</th><th>簡單說</th><th>適合什麼</th><th>動手前先做什麼</th></tr></thead>
+  <thead><tr><th>工具</th><th>怎麼用，先注意什麼</th></tr></thead>
   <tbody>
-    <tr><td><strong>CLI Agent</strong></td><td>在終端機裡工作的助手</td><td>重複整理檔案或執行多步驟任務</td><td>限定資料夾，先看 preview／dry-run、command 與 diff，再批准</td></tr>
-    <tr><td><strong>Local LLM／Runtime</strong></td><td>模型在自己的電腦裡跑</td><td>離線實驗，或不想把指定資料交給雲端模型</td><td>確認選的是 local model；cloud model、web search 或雲端功能仍會連網</td></tr>
+    <tr><td><strong>CLI Agent</strong></td><td>在終端機整理一批檔案或接著做幾個步驟。只開放練習資料夾，先看指令和預計的改動，再決定要不要執行。</td></tr>
+    <tr><td><strong>Local LLM／Runtime</strong></td><td>想離線練習或讓資料留在電腦上，先確認用的是本機模型。雲端模型、網頁搜尋和其他雲端功能仍會連網。</td></tr>
   </tbody>
 </table>
 </div>
@@ -142,7 +144,7 @@
 
 例如，原文說提示可以用在不同助手上。它有保證每個助手的答案一樣嗎？沒有。換一份你想學的工具說明，再試一次。
 
-只用 App，可以停在這裡。想讓草稿像你寫的？[給助手一個範本](../tracks/cli/A2-cli-workflow.md#style-practice)。
+想讓草稿讀起來更像你寫的？[給助手看一段你寫過的文字](../tracks/cli/A2-cli-workflow.md#style-practice)，看看它能不能照你的習慣寫。
 
 <a id="必修閱讀"></a>
 ## 📖 必修閱讀
@@ -267,7 +269,7 @@ CLI Agent 的安全起手式：
 - 回答猜了不存在的資料：縮短任務，明寫「不知道就放進 Needs confirmation」。
 - Connector 找不到資料：先檢查原服務權限、方案、workspace 管理員與支援 surface。
 - 本地模型很慢：先換較小模型；不要把「跑得動」誤當成「回答一定正確」。
-- 不知道選哪個入口：先用 Chat surface 完成第一題；真的需要讀外部服務、改檔或離線時再開其他門。
+- 不知道用哪個工具？先用對話框（Chat surface）做第一題。需要讀取行事曆、改檔案或離線使用時，再回來看比較表。
 
 </details>
 

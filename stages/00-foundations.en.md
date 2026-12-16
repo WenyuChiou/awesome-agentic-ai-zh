@@ -13,7 +13,7 @@ How many people follow `torvalds` on **GitHub**? Look up the count with **Python
 
 ## When to skip this stage
 
-**Using an AI assistant you already have?** Go straight to [drafting a reminder](../branches/for-everyday-users.en.md#reminder-practice). You can skip the developer tools.
+**Already have an AI assistant?** You can [practice drafting a reminder](../branches/for-everyday-users.en.md#reminder-practice) without installing Python or Git.
 
 **Writing your own code?** Start at [Stage 1 — LLM Basics](01-llm-basics.en.md) if you can already do these four things.
 

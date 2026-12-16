@@ -328,7 +328,7 @@ Path A 两轮的 API 费用是 `$0`。Path B 先设 `$0.05` 上限。输出突�
 
 它们不能互相替代。资料不够时，光改 prompt 没用；流程不可靠时，要修 harness。
 
-想了解 OpenRouter 怎么转发模型请求、OpenCode 和 Pi 怎么协助改代码，可以看[开发者路线](../branches/for-developer.zh-Hans.md)。
+要把问题发给不同的模型，可以用 OpenRouter。想请助手改代码，可以用 OpenCode 或 Pi。[到开发者路线看例子](../branches/for-developer.zh-Hans.md)。
 
 </details>
 
@@ -338,8 +338,6 @@ Path A 两轮的 API 费用是 `$0`。Path B 先设 `$0.05` 上限。输出突�
 - [ ] 我能用同一组六题比较修改前后。
 - [ ] 我一次只改一件事，并留下分数。
 - [ ] 我知道资料不足或需要采取行动时，不能只靠 prompt。
-
-**接下来，选一件你想做的事。**
 
 - 用现成的助手办事 → [比对两个人的空闲时间，决定能让助手做什么](../branches/for-everyday-users.zh-Hans.md#agent-permissions)。
 - 用终端改文件 → [到 A1 改一行，再还原](../tracks/cli/A1-cli-intro.zh-Hans.md)。

@@ -576,28 +576,28 @@ def test_legacy_stage_titles_are_absent_repo_wide() -> None:
 ENTRY_ROUTE = {
     "zh-TW": {
         "suffix": "",
-        "route_shape": "8 個主題 Stage + Stage 0 準備關 + Stage 7.5 進階閱讀站",
+        "route_shape": "Stage 0、八個主題（Stage 1–8）和進階選讀的 Stage 7.5",
         "count": "10 個學習站",
         "summary": "查看時間估算（安排參考，不是截止日期）",
-        "heading": "## 從 Stage 0 到 Stage 8，另有 Stage 7.5 閱讀站",
+        "heading": "## 從 Stage 0 到 Stage 8，各章會做什麼？",
         "banner": "banner.png",
     },
     "en": {
         "suffix": ".en",
         "route_shape": (
-            "8 topic stages + the Stage 0 readiness check + the Stage 7.5 advanced reading stop"
+            "Stage 0, eight topics (Stages 1–8) and advanced reading in Stage 7.5"
         ),
         "count": "10 learning stops",
         "summary": "View time estimates (planning aid, not a deadline)",
-        "heading": "## Stage 0 through Stage 8, plus the Stage 7.5 reading stop",
+        "heading": "## What will you do in Stages 0–8?",
         "banner": "banner.en.png",
     },
     "zh-Hans": {
         "suffix": ".zh-Hans",
-        "route_shape": "8 个主题 Stage + Stage 0 准备关 + Stage 7.5 进阶阅读站",
+        "route_shape": "Stage 0、八个主题（Stage 1–8）和进阶选读的 Stage 7.5",
         "count": "10 个学习站",
         "summary": "查看时间估算（安排参考，不是截止日期）",
-        "heading": "## 从 Stage 0 到 Stage 8，另有 Stage 7.5 阅读站",
+        "heading": "## 从 Stage 0 到 Stage 8，各章会做什么？",
         "banner": "banner.zh-Hans.png",
     },
 }

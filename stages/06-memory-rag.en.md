@@ -121,7 +121,7 @@ python -m pip install -r requirements.txt
 python starter.py
 ```
 
-Is the top match about Python or programming? [The optional version](../examples/stage-6/01-embeddings/README.en.md) uses OpenAI and charges by the number of text units (tokens) you send.
+Is the first match about Python or programming? To try another approach, see the [cloud example and its results](../examples/stage-6/01-embeddings/README.en.md). It uses OpenAI, which charges by the number of text units (tokens) you send.
 
 <a id="exercise-2-vector-db"></a>
 
@@ -193,7 +193,7 @@ Use 3–5 short documents you have permission to use. Include Starlight Museum�
 2. Ask “How much is a ticket?” The assistant should say it can’t find a price.
 3. Change search methods. Repeat both questions. Did each method find the notice? Did the assistant guess a price?
 
-**Optional memory project.** Ask permission to save “time first.” Add controls to view, edit and delete the preference. Restart to check it’s there. Delete it and restart again. It should be gone.
+**Optional memory project.** Have the assistant ask “Next time, should I give you the time before the source?” Save the preference only with permission. Add controls to view, edit and delete it yourself. Restart to check it’s there. Delete it and restart again to check it’s gone.
 
 ## 🌐 Basic RAG pipeline
 

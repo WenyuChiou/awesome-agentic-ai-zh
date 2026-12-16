@@ -685,7 +685,7 @@ On your first pass, choose only one entry that matches the exercise at hand. Fiv
 <tr><td><a href="https://github.com/wong2/awesome-mcp-servers">awesome-mcp-servers</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Look for an existing option before writing a server; review each publisher and permission.</td></tr>
 <tr><td><a href="https://github.com/punkpeye/awesome-mcp-servers">awesome-mcp-servers</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Use a different classification to find servers; listing is not a safety endorsement.</td></tr>
 <tr><td><a href="https://github.com/github/github-mcp-server">github-mcp-server</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Study the tool and permission design of a large official MCP server.</td></tr>
-<tr><td><a href="https://github.com/21st-dev/magic-mcp">magic-mcp</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>A nontrivial MCP case for generated UI; separately check its license and maintenance status before use.</td></tr>
+<tr><td><a href="https://github.com/21st-dev/magic-mcp">magic-mcp</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>See how an assistant uses MCP to generate web components. Check the license and whether the project is still maintained.</td></tr>
 <tr><td><a href="https://github.com/yamadashy/repomix">repomix</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Learn repository packaging, sensitive-data filtering, and the boundaries of MCP mode.</td></tr>
 </tbody>
 <tbody>
@@ -740,7 +740,7 @@ Try the check in your own work in [A3](../tracks/cli/A3-cli-production.en.md).
 **Track B · Travel guide**
 
 - [ ] I can split research with Subagents and separate edits with Worktrees.
-- [ ] I can explain what was checked, when to stop and what a person must verify.
+- [ ] I can show where the opening hours came from. If two guides disagree, the assistant should stop and ask someone to check.
 - [ ] I can distinguish coding assistants, model routers and local model runners.
 - [ ] I know when a terminal is enough and when I need an SDK.
 

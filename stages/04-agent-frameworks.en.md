@@ -354,7 +354,7 @@ Start with [LangGraph](https://github.com/langchain-ai/langgraph) ⭐⭐⭐⭐�
 
 Who decides what happens next? If you’re unsure, revisit the diagram. You can skip rereading the 19-row table.
 
-Follow Track B to [Stage 5 — Claude Code Ecosystem](05-claude-code-ecosystem.en.md). Read [5.5](05-claude-code-ecosystem.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature) through 5.8, starting with how to hand off research to another assistant.
+Another assistant can look up opening hours for your travel guide. On Track B, try splitting the work in [Stage 5 — Claude Code Ecosystem](05-claude-code-ecosystem.en.md), sections [5.5](05-claude-code-ecosystem.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature) through 5.7. Read 5.8 if you want to use the assistant in your own program.
 
 <details markdown="1">
 <summary>💡 Expand troubleshooting and next steps</summary>

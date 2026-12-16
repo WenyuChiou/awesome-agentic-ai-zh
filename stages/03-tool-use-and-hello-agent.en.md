@@ -38,7 +38,7 @@ After [Stage 2](02-prompt-engineering.en.md), you’re ready if you can run Pyth
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">How do we answer?</th><td><a id="agent-loop"></a><strong>Agent Loop</strong></td><td>Read the result and decide whether to answer or look again.</td><td>Your program checks every request and stops at the turn limit.</td></tr>
-<tr><td><a id="react"></a><strong>ReAct</strong></td><td>Reasoning + Acting. Choose a step, act, and see what happened.</td><td>After getting the Celsius reading, decide whether to convert to Fahrenheit. Log only the action and its result (the observation).</td></tr>
+<tr><td><a id="react"></a><strong>ReAct</strong></td><td>Reasoning + Acting. Choose a step, act, and see what happened.</td><td>After getting the temperature in Celsius, decide whether to convert it to Fahrenheit. Log only what the assistant did (action) and what the tool returned (observation).</td></tr>
 <tr><td><a id="structured-output"></a><strong>Structured Output</strong></td><td>Fill in fixed fields with facts you have.</td><td>Put Taipei and 26°C in separate fields. A valid format can contain a wrong number. Handle refusals and incomplete answers separately.</td></tr>
 </tbody>
 </table>
