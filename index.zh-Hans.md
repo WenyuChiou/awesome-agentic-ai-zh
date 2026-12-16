@@ -18,9 +18,9 @@ hide:
 
 # AI Agent 学习地图
 
-跟着这份地图，你可以从零开始，系统地学习 **AI Agent**。每章先用通俗的话讲清关键概念，再用实例带你动手练习。
+跟着这份地图，你可以一步步学会使用或搭建 **AI Agent**。每章先用通俗的话解释一个概念，再带你动手练习。
 
-你也可以参考精选的[**开源项目**](stages/04-agent-frameworks.zh-Hans.md#-精选-projects)，跟着[**免费课程**](resources/courses.zh-Hans.md)练习，把学到的技巧用在工作和生活中。
+想看别人怎么做？可以参考精选的[**开源项目**](stages/04-agent-frameworks.zh-Hans.md#-精选-projects)，或跟着[**免费课程**](resources/courses.zh-Hans.md)解决工作和生活中的问题。
 
 **想用现成的 AI Agent，还是自己做？**<br>
 用 [Meta Muse](https://muse.ai/) 这类 App，选 **A**。想做个人助手或设计工作流程，选 **B**。第一次写代码？先从 [Stage 0](stages/00-foundations.zh-Hans.md#first-local-exercise) 开始。
@@ -39,7 +39,7 @@ hide:
 
 ## 课程地图
 
-只用 App 可以跳过终端课程。想让助手改电脑里的文件，或想自己写代码，先看 Stage 0–2。
+只想用 App？直接[选个练习](#role-exercises)，可以跳过终端课程。想让助手用终端修改文件，或想自己写代码？从 Stage 0–2 开始。会用 Python 和 Git 的话，先做 Stage 0 的自测。
 
 <div class="aaz-map-foundation" markdown="1">
 
@@ -90,15 +90,17 @@ hide:
 
 </div>
 
-**用 App 写提醒。** 朋友只说“星期五前交海报”，没说几点。看看时间有没有标成“待确认”，也要确认提醒还没发送。 [连接日历前，先看助手可以读取或修改哪些数据](branches/for-everyday-users.zh-Hans.md#agent-permissions)。
+**用 App 写提醒。** 朋友发来一句“星期五前交海报”。请助手写一份提醒草稿。朋友没说几点，时间有没有标成“待确认”？提醒是不是还没发送？ [连接日历前，先看助手可以读取或修改哪些数据](branches/for-everyday-users.zh-Hans.md#agent-permissions)。
 
-先查气温，再写通知，等你确认后才发送。把这些步骤串起来，就是一个**工作流程（Workflow）**。
+让助手先查气温，再写一条天气通知，等你确认后才发送。这一连串步骤就是**工作流程（Workflow）**。
 
 想做结业项目？终端路线（Track A）要通过从共用基础到 A3 的自测。开发路线（Track B）要通过 Stage 0–8，包含 Stage 7.5。[查看结业项目的条件](CAPSTONE.zh-Hans.md)
 
 [看完整插图](resources/diagrams/banner.zh-Hans.png)
 
 </div>
+
+<a id="role-exercises"></a>
 
 ## 你想先试哪件事？
 

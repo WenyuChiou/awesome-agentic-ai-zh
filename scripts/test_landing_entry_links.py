@@ -55,6 +55,12 @@ def test_landing_entry_destinations(tmp_path, suffix, personal, exercise):
         "stages/01-llm-basics/",
     ]
     assert html.count('id="course-map"') == 1
+    # Material may replace a localized heading fragment with the previous
+    # section while scrolling. Keep a stable target just before the exercises.
+    route, _ = html.split('<div class="aaz-role-links">', 1)
+    assert route.count('href="#role-exercises"') == 1
+    assert html.count('id="role-exercises"') == 1
+    assert route.split('id="role-exercises"', 1)[1].count("<h2 ") == 1
     intro = html.split("<h2", 1)[0]
     primary = re.findall(r'<a class="aaz-primary" href="([^"]+)">', intro)
     assert primary == [destination("everyday-users", exercise)]
