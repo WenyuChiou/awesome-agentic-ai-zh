@@ -316,7 +316,7 @@
 
 ### Skills / SKILL.md
 
-**Skill** 是需要时才加载的操作卡。按照 [Agent Skills 规范](https://agentskills.io/specification)，一个 Skill 至少是一个包含 `SKILL.md` 的目录，也可以附带 scripts、references 和 assets；安装第三方 Skill 前仍要阅读内容和权限。
+**Skill** 是需要时才读取的操作指南。按 [Agent Skills 规范](https://agentskills.io/specification)，技能文件夹的 `SKILL.md` 开头须有 `name` 和 `description`。安装前先查权限、脚本和附件。
 
 ### One-off Prompt（单次提示）
 
@@ -432,7 +432,7 @@
 
 ### CLI Agent
 
-**CLI Agent** 是你在终端里操作的助手，比如 Claude Code、Codex、OpenCode、Pi、Aider 和 Gemini CLI。模型（LLM）提出做法，助手在你允许的范围内用工具读取文件、修改文件或执行命令。
+**CLI Agent** 是按权限在终端里读取文件、修改文件或执行命令的助手，例如 Claude Code、Codex、OpenCode、Pi 和 Aider。Gemini CLI 主打企业版 Code Assist，个人用户可看 Antigravity CLI。
 
 ### BYO API Key（Bring Your Own）
 
@@ -452,7 +452,7 @@
 
 ### Frontier Model
 
-**Frontier Model** 是某个时间点能力位于前沿的模型类别，不是一个永久名单。型号、价格、Context 和可用状态变化很快；当前数据统一查看 [Stage 1 的官方来源表](../stages/01-llm-basics.zh-Hans.md)。
+**Frontier Model** 指当时能力领先的模型。先到 [Stage 1 的官方来源表](../stages/01-llm-basics.zh-Hans.md) 查型号、价格、Context 和可用性。停用前，用同一组题目测试替代模型。
 
 ### Context Engineering
 
@@ -525,8 +525,8 @@
 
 上面的易变产品和协议说明只采用官方文档；研究术语链接到原始 paper。完整型号、价格和 Context 清单集中在 Stage 1，不在词典中复制。
 
-<small>官方链接、产品身份和模型生命周期核查：2026-08-31 UTC。</small>
+<small>官方链接、产品身份和模型生命周期核查：2026-12-16 UTC。</small>
 
-<!-- freshness: canonical=resources/glossary.md; verified_on=2026-08-31; scope=protocols,product-identities,terminology,official-links,model-lifecycle; max_age_days=90 -->
+<!-- freshness: canonical=resources/glossary.md; verified_on=2026-12-16; scope=protocols,product-identities,terminology,official-links,model-lifecycle; max_age_days=90 -->
 
 </details>

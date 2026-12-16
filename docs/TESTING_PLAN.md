@@ -288,8 +288,8 @@ unsupported model rankings, volatile GitHub stars, fixed line/startup claims, bl
 availability, OmniParser Apache claims, unsafe credential tasks, and empty-quote artifacts. The test
 also executes the copyable policy example: only explicit low-impact actions over HTTPS to the exact
 allowlisted host pass; mixed-case high-impact actions ask, while unknown actions, userinfo, non-HTTPS
-schemes, and look-alike hosts fail closed. Resource checks require Cloudflare Sandbox SDK to remain
-labelled Beta with APIs that may change before v1.0, so a live repository cannot be mistaken for a stable product.
+schemes, and look-alike hosts fail closed. Resource checks distinguish Cloudflare Sandbox SDK 1.0
+from the Durable Object scheduling policy, which is still in Beta.
 A nesting-depth regression requires the resource heading, check date, table, every URL, and document end
 to remain outside `<details>`.
 

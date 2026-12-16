@@ -600,7 +600,7 @@ pages:
       ordered_external_urls: true
       resource_url_ratings: true
       literals:
-        - "2026-08-27"
+        - "2026-12-16"
         - "qwen2.5:3b"
         - "claude-haiku-4-5-20251001"
         - "$1 / $5"
@@ -860,8 +860,7 @@ pages:
       ordered_external_urls: true
       resource_url_ratings: true
       literals:
-        - "2026-08-27"
-        - "2026-09-03"
+        - "2026-12-16"
         - ">=1.15,<2.0"
         - "py -3.11 -m venv .venv"
         - "90.2%"
@@ -1161,7 +1160,7 @@ pages:
       ordered_external_urls: true
       resource_url_ratings: true
       literals:
-        - "2026-08-29"
+        - "2026-12-16"
         - "2026-07-28"
         - "Plan"
         - "general-purpose"
@@ -1342,7 +1341,7 @@ pages:
       ordered_external_urls: true
       resource_url_ratings: true
       literals:
-        - "2026-08-30"
+        - "2026-12-16"
         - "MIT"
         - "Apache-2.0"
         - "vibrantlabsai/ragas"
@@ -1641,8 +1640,7 @@ pages:
       ordered_external_urls: true
       resource_url_ratings: true
       literals:
-        - "2026-09-13"
-        - "2026-12-03"
+        - "2026-12-16"
         - "Beta"
         - "Public Preview"
         - "GPT-6.1 Sol"
@@ -1882,13 +1880,13 @@ pages:
       ordered_external_urls: true
       resource_url_ratings: true
       literals:
-        - "2026-09-13"
-        - "v2.1.203+"
+        - "2026-12-16"
+        - "v2.1.269+"
         - "1,000"
         - "Microsoft Agent Framework"
         - "AutoGen"
         - "Sandbox Agents"
-        - "Beta"
+        - "backend"
         - "Constitutional AI"
     required_visible_sections:
       learning-goals:
@@ -1991,7 +1989,7 @@ pages:
       ordered_external_urls: true
       resource_url_ratings: true
       literals:
-        - "2026-08-28"
+        - "2026-12-16"
         - "computer_toolset_20260801"
         - "browser_toolset_20260801"
         - '"computer"'
@@ -2705,7 +2703,7 @@ pages:
       ordered_external_urls: true
       resource_url_ratings: true
       literals:
-        - "2026-08-29"
+        - "2026-12-16"
         - "IDE／Surface"
         - "Coding Agent／Harness"
         - "Provider／Router"
@@ -2931,7 +2929,7 @@ pages:
       ordered_external_urls: true
       resource_url_ratings: true
       literals:
-        - "2026-08-30"
+        - "2026-12-16"
         - "from mcp.server import MCPServer"
         - "Gemini Notebook"
         - "http://localhost:23119/api/"
@@ -3400,7 +3398,7 @@ pages:
       ordered_external_urls: true
       resource_url_ratings: true
       literals:
-        - "2026-08-31"
+        - "2026-12-16"
         - "Pre-training"
         - "Post-training"
         - "Fine-tuning"
@@ -3456,7 +3454,7 @@ pages:
     parity:
       ordered_external_urls: true
       literals:
-        - "2026-08-31"
+        - "2026-12-16"
         - "OpenRouter"
         - "Ollama"
         - "OpenCode"
@@ -3559,7 +3557,7 @@ pages:
       ordered_external_urls: true
       resource_url_ratings: true
       literals:
-        - "2026-08-29"
+        - "2026-12-16"
         - "80%"
         - "Microsoft Agent Framework"
         - "Datawhale"

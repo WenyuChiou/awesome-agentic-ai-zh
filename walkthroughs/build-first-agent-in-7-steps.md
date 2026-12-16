@@ -1,6 +1,6 @@
 > **繁體中文** | [简体中文](./build-first-agent-in-7-steps.zh-Hans.md) | [English](./build-first-agent-in-7-steps.en.md)
 
-<!-- freshness: canonical=walkthroughs/build-first-agent-in-7-steps.md; verified_on=2026-09-13; scope=models,frameworks,evals,observability,human-approval,interfaces; max_age_days=90 -->
+<!-- freshness: canonical=walkthroughs/build-first-agent-in-7-steps.md; verified_on=2026-12-16; scope=models,frameworks,evals,observability,human-approval,interfaces; max_age_days=90 -->
 
 # 7 步打造你的第一個 AI Agent
 
@@ -52,7 +52,7 @@
 - ⭐⭐⭐⭐⭐ [Langfuse — LangChain／LangGraph integration](https://langfuse.com/integrations/frameworks/langchain)：看 callback 如何記錄 model、tool、步驟與輸入／輸出。
 - ⭐⭐⭐⭐⭐ [Stage 8 — Agent 操作介面](../stages/08-agent-interfaces.md)：學會先用 API／Fetch，真的需要時才升級到 Browser、Computer 或 Sandbox。
 
-<small>官方文件與介面查核：2026-09-13 UTC。</small>
+<small>官方文件與程式介面查核於 2026-12-16 UTC。</small>
 
 ---
 
@@ -110,7 +110,7 @@ print(f"\n--- Tokens: input={response.usage.input_tokens}, "
 
 **學到什麼**：API call 的長相、`messages` 結構、`usage` 怎麼算 token。
 
-這份實作用仍可使用的 `claude-sonnet-5` 固定範例；目前較新的 Sonnet 是 `claude-sonnet-5-5`。舊程式不能只改型號：工具指定和參數有變，升級前先看 [Sonnet 5.5 遷移指南](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide)。
+這份範例固定使用 `claude-sonnet-5`。若要升級到 `claude-sonnet-5-5`，請先看 [Sonnet 5.5 遷移指南](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide)。例如，舊程式若用 `tool_choice` 強制指定某個工具，改用新模型會收到 HTTP 400。升級時要一起檢查工具設定與參數。
 
 ---
 
@@ -749,6 +749,8 @@ tests:
 每一題同時記錄 **Outcome**（最後結果）與 **Trajectory**（中間 tool／決定）。先在 16 題 development cases 上調整；準備 release candidate 時才跑 4 題 holdout。模型可能每次回答不同，重要 cases 要跑多個 trials。失敗案例去識別化後留下來，成為下一版 regression suite；報告記 dataset version、split、grader、trial 次數與 baseline。
 
 ### 7.2 Observability (`langfuse`)
+
+若使用 Langfuse Python SDK v5，請先確認 `langchain-core` 是 1.0 以上版本。用 `pip show langfuse langchain-core` 就能看到兩個套件的版本。
 
 > **裝**：`pip install langfuse`
 > **環境變數**（去 [cloud.langfuse.com](https://cloud.langfuse.com) 申請）：

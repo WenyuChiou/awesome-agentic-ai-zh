@@ -8,7 +8,7 @@ Your Stage 3 assistant could look up the weather. Now it’s writing a guide. If
 
 Sketch the steps first. Mark the decisions the model can make and the rules your program must enforce.
 
-<!-- freshness: canonical=stages/04-agent-frameworks.md; verified_on=2026-08-27; scope=frameworks,releases,maintenance,licenses,security; max_age_days=90 -->
+<!-- freshness: canonical=stages/04-agent-frameworks.md; verified_on=2026-12-16; scope=frameworks,releases,maintenance,licenses,security; max_age_days=90 -->
 
 ## 📌 Learning Goals
 
@@ -62,9 +62,9 @@ Start with one Agent. If you split the work across assistants (**Multi-Agent**),
 
 ## 🗺️ Start with This Choice Map
 
-![Agent-system choice map: first distinguish whether the program or an Agent chooses the next step, then whether one or multiple Agents are needed, and finally choose the simplest shape that completes the task](../resources/diagrams/agent-framework-choice-map.en.png)
+![Four choices. Code selects the next step on the left and an agent selects it on the right. The top row shows a single workflow or agent. The bottom row splits work across roles or agents.](../resources/diagrams/agent-framework-choice-map.en.png)
 
-Start at the top left. A few lines of code can handle a fixed sequence. Look right if the model needs to judge whether it has enough information. Look down only if you need to split the work.
+For the Taipei guide, start at the top left if you always research first and then write. Move to the top right if one agent decides whether to look for more information. Use the bottom row when you need to split the work.
 
 ## 🚪 Entry Conditions
 
@@ -76,7 +76,7 @@ Finish Stage 3 Exercises 1–3 and explain one successful lookup and one blocked
 - Suggested time: `2–3 weeks`, about `10–15 hours`. You do not need to read all 19 projects at once.
 - Use Python `3.11`. Package versions can conflict, so create a separate environment in each exercise folder. Exercise 1 specifies CrewAI `>=1.15,<2.0`.
 - Path A: Ollama exercises have no API charge; your hardware, electricity, and download time still cost something.
-- Path B: this chapter compares Anthropic Haiku. The single-run formula is `input tokens ÷ 1,000,000 × $1 + output tokens ÷ 1,000,000 × $5`; the total for five exercises is the sum of five actual usages, not a guessed fixed decimal.
+- Path B uses Claude Haiku 4.5 for comparison. The standard cost per request is `input tokens ÷ 1,000,000 × $1 + output tokens ÷ 1,000,000 × $5`. An exercise can send multiple requests. Add up all requests across the five exercises to estimate the chapter total.
 
 </details>
 
@@ -169,7 +169,7 @@ If you’re unsure what you’d gain by splitting up the work, give one Agent th
 | A simple tool loop is already enough | Raw SDK / the Stage 3 approach | Most transparent and easiest to debug |
 | You need graph-based state, checkpoints, and HITL | **LangGraph** | A low-level orchestration runtime with clear control |
 | You want a quick role-based prototype | **CrewAI** | Agents, Tasks, and Crews are easy to start; Flows also support persistence and human feedback |
-| You already use the OpenAI ecosystem and need handoffs and tracing | **OpenAI Agents SDK** | The official SDK; Sandbox Agents are still beta |
+| You already use the OpenAI ecosystem and need handoffs and tracing | **OpenAI Agents SDK** | Look at Sandbox Agents when you need to work with files in a workspace |
 | A Python / .NET Microsoft team | **Microsoft Agent Framework** | Stable, with AutoGen and Semantic Kernel migration guides |
 
 </div>
@@ -318,8 +318,8 @@ Start with [LangGraph](https://github.com/langchain-ai/langgraph) ⭐⭐⭐⭐�
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">Rapid prototyping / multi-agent</th><td><a href="https://github.com/crewAIInc/crewAI">CrewAI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Quick researcher → writer → reviewer role workflows.</td><td>Maintained; MIT. Flows support persistence, resume, and human feedback.</td></tr>
-    <tr><td><a href="https://github.com/microsoft/autogen">Microsoft AutoGen</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Reviewing or migrating existing multi-agent projects.</td><td>Archived. Docs CC-BY-4.0. See migration guidance for <code>autogen-agentchat</code> 0.7.x.</td></tr>
-    <tr><td><a href="https://github.com/openai/openai-agents-python">OpenAI Agents SDK</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Those already in the OpenAI ecosystem who need handoffs, guardrails, and tracing.</td><td>Maintained; MIT. Sandbox Agents are beta, which does not mean every production problem is solved.</td></tr>
+    <tr><td><a href="https://github.com/microsoft/autogen">Microsoft AutoGen</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Reviewing or migrating existing multi-agent projects.</td><td>Archived. Security updates have ended. MIT for code and CC-BY-4.0 for docs. See the migration guide for projects using <code>autogen-agentchat</code> 0.7.x.</td></tr>
+    <tr><td><a href="https://github.com/openai/openai-agents-python">OpenAI Agents SDK</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Those already in the OpenAI ecosystem who need handoffs, guardrails, and tracing.</td><td>Maintained, MIT. The SDK docs dropped the beta label for Sandbox Agents. Isolation depends on the backend and its configuration.</td></tr>
     <tr><td><a href="https://github.com/langchain-ai/deepagents">Deep Agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Those who need a full harness for planning, filesystem access, subagents, memory, and permissions.</td><td>Maintained; MIT. Built on LangGraph; it may be too heavy for a simple Agent.</td></tr>
     <tr><td><a href="https://github.com/openai/swarm">OpenAI Swarm</a> (education)</td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Those who want to read small source code to understand Agents and handoffs.</td><td>Frozen / historical educational use; MIT. Superseded by the Agents SDK; do not use it for new production projects.</td></tr>
     <tr><td><a href="https://github.com/strands-agents/harness-sdk">Strands Agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>AWS / Bedrock teams, or those needing Python / TypeScript SDKs.</td><td>Maintained; Apache-2.0. The canonical repository moved from the old <code>sdk-python</code> to <code>harness-sdk</code>.</td></tr>
@@ -327,8 +327,8 @@ Start with [LangGraph](https://github.com/langchain-ai/langgraph) ⭐⭐⭐⭐�
   <tbody>
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Special paths</th><td><a href="https://github.com/huggingface/smolagents">Hugging Face Smolagents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Those comparing CodeAct and tool calling, or using the Hugging Face ecosystem.</td><td>Maintained; Apache-2.0. Model-generated code must run in isolation.</td></tr>
     <tr><td><a href="https://github.com/pydantic/pydantic-ai">Pydantic AI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Those who value typed dependencies, structured output, and validation.</td><td>Maintained; MIT. Schema validation checks shape, not semantic correctness.</td></tr>
-    <tr><td><a href="https://github.com/letta-ai/letta">Letta</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Long sessions, cross-day memory, and persona-stable assistants.</td><td>Maintained; Apache-2.0. It is memory-first; the full memory concepts come in Stage 6.</td></tr>
-    <tr><td><a href="https://github.com/vercel/eve">Vercel Eve</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>TypeScript / Vercel teams that need durable workflows, sandboxes, and approvals.</td><td>Public Preview; Apache-2.0. It was only made public in 2026-06, so its API may still change quickly.</td></tr>
+    <tr><td><a href="https://github.com/letta-ai/letta-code">Letta</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Long sessions, cross-day memory, and persona-stable assistants.</td><td>Active source in <code>letta-code</code>, Apache-2.0. The V1 API server is retired. See Stage 6 for memory design.</td></tr>
+    <tr><td><a href="https://github.com/vercel/eve">Vercel Eve</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>TypeScript / Vercel teams that need durable workflows, sandboxes, and approvals.</td><td>Apache-2.0. Public Preview began in 2026-06. Version 1.0 became generally available on 2026-11-17. Check the upgrade guide for older projects.</td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Specialized</th><td><a href="https://github.com/run-llama/llama_index">LlamaIndex Agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Document-heavy, retrieval, and knowledge workflows.</td><td>Maintained; MIT. Its strength is data and retrieval, not every orchestration situation.</td></tr>
@@ -337,12 +337,12 @@ Start with [LangGraph](https://github.com/langchain-ai/langgraph) ⭐⭐⭐⭐�
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Infrastructure</th><td><a href="https://github.com/maximhq/bifrost">Bifrost</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Those who want to self-host a gateway, connect multiple providers through one interface, and practise routing, fallback, and load balancing.</td><td>Maintained; Apache-2.0. It is infrastructure rather than an Agent framework; adaptive load balancing, clustering, and some guardrails are enterprise features.</td></tr>
-    <tr><td><a href="https://github.com/BerriAI/litellm">LiteLLM</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Those who want a Python SDK or OpenAI-compatible proxy for switching among providers.</td><td>Maintained; the root LICENSE says everything except enterprise uses MIT, while <code>enterprise/</code> has a separate license. It is not an Agent framework.</td></tr>
+    <tr><td><a href="https://github.com/BerriAI/litellm">LiteLLM</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Those who want a Python SDK or OpenAI-compatible proxy for switching among providers.</td><td>Maintained. The root LICENSE specifies a separate license for <code>litellm/enterprise/</code> and MIT for the rest.</td></tr>
   </tbody>
 </table>
 </div>
 
-<small>Existing framework information checked: 2026-08-27 UTC; Bifrost: 2026-09-03 UTC. AutoGen: 2026-11-21 UTC (code license MIT)</small>
+<small>Frameworks, releases and licenses checked on 2026-12-16 UTC, including Bifrost and AutoGen.</small>
 
 ## ✅ Self-Check Before Stage 5
 

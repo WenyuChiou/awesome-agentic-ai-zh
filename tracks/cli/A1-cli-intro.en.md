@@ -51,31 +51,30 @@ The notes say only “by Friday.” Check that the assistant spotted the extra t
 
 ## 🧩 Five Core Terms First
 
-<div align="center" markdown="1">
+- **LLM (Large Language Model)** The model reads the text you provide and writes a reply. Here it compares two reminders and spots the extra “15:00”. Claude, GPT and Gemini are model families.
 
-| Core term | What it does | How A1 uses it | What to check |
-|:---|:---|:---|:---|
-| **LLM (Large Language Model)** | Generates text or code. Here it compares the two lines and points out that the original never mentions 15:00 | Claude, GPT, and Gemini are model families | It does not manage the repo, file permissions, or billing |
-| **Provider API (model-service entry point)** | Lets software send a question to a model and get the answer back | Anthropic, OpenAI, and Gemini APIs handle authentication and billing | It is not a coding agent that edits files |
-| **Router** | Forwards the request to a model provider based on your settings | [OpenRouter](https://openrouter.ai/docs/faq) offers one API for choosing a provider and tracking usage | It is not an LLM and does not manage file permissions |
-| **Coding agent** | Uses tools to read or edit files and run commands. Here it can only read the copy and suggest changes | Claude Code, Codex, OpenCode, and Pi are in this group | Check the model, provider, and which files the sandbox lets the agent read or edit |
-| **Local runtime (local model engine)** | Runs the model on your computer | [Ollama](https://github.com/ollama/ollama) lets compatible agents call a local model | It is not a coding agent and does not read a repo by itself |
+- **Provider API (model-service entry point)** Your program sends a question through this interface and gets the model’s reply. The Anthropic, OpenAI and Google Gemini APIs each have their own authentication and billing rules.
 
-</div>
+- **Router** [OpenRouter](https://openrouter.ai/docs/faq) forwards requests to your chosen model service and shows usage. You set file permissions separately.
+
+- **Coding agent** Claude Code, Codex, OpenCode and Pi can use tools to read files, edit them or run commands. Choose a model and provider, then check what the isolated workspace (sandbox) allows. For this task, grant read access to the copy only.
+
+- **Local runtime (local model engine)** [Ollama](https://github.com/ollama/ollama) can run a model on your computer. You or the assistant still have to give the model the text of the reminder.
 
 <a id="choose-cli"></a>
 ## Choose an entry point from what you already have
 
 <table align="center">
 <thead>
-<tr><th scope="col">What you already have</th><th scope="col">Entry points to check first</th><th scope="col">Confirm first</th></tr>
+<tr><th scope="col">Starting point</th><th scope="col">Tool and first check</th></tr>
 </thead>
 <tbody>
-<tr><th scope="row">An Anthropic account or API</th><td><a href="https://code.claude.com/docs/en/quickstart">Claude Code</a></td><td>Sign-in and permission prompts</td></tr>
-<tr><th scope="row">ChatGPT or an OpenAI API</th><td><a href="https://learn.chatgpt.com/docs/codex/cli">Codex CLI</a></td><td>Approval, sandbox, and working directory</td></tr>
-<tr><th scope="row">A Google account, API, or Vertex AI</th><td><a href="https://google-gemini.github.io/gemini-cli/">Gemini CLI</a></td><td>Authentication and sandbox</td></tr>
-<tr><th scope="row">You want to switch providers or use a local model</th><td><a href="https://opencode.ai/docs/">OpenCode</a>, <a href="https://block.github.io/goose/">goose</a>, <a href="https://aider.chat/docs/">Aider</a>, or <a href="https://pi.dev/docs/latest">Pi</a></td><td>Provider and permission boundaries</td></tr>
-<tr><th scope="row">You want a Router or local runtime</th><td><a href="https://openrouter.ai/docs/faq">OpenRouter</a> or <a href="https://ollama.com/">Ollama</a></td><td>They must be paired with a coding agent</td></tr>
+<tr><th scope="row">Anthropic account or API</th><td><a href="https://code.claude.com/docs/en/quickstart">Claude Code</a><br>Sign in and check which actions ask for permission.</td></tr>
+<tr><th scope="row">ChatGPT or OpenAI API</th><td><a href="https://learn.chatgpt.com/docs/codex/cli">Codex CLI</a><br>Check the working folder, sandbox and approval settings.</td></tr>
+<tr><th scope="row">Personal Google account</th><td><a href="https://antigravity.google/product/antigravity-cli">Antigravity CLI</a><br>Use this for free accounts, Google AI Pro and Ultra.</td></tr>
+<tr><th scope="row">Code Assist or legacy keys</th><td><a href="https://geminicli.com/docs/">Gemini CLI</a><br>Check your Gemini Code Assist license or legacy paid API or Vertex AI key, then check the sandbox.</td></tr>
+<tr><th scope="row">Switch providers or use a local model</th><td><a href="https://opencode.ai/docs/">OpenCode</a>, <a href="https://block.github.io/goose/">goose</a>, <a href="https://aider.chat/docs/">Aider</a>, or <a href="https://pi.dev/docs/latest">Pi</a><br>Choose a provider. Check which files the assistant can read and edit.</td></tr>
+<tr><th scope="row">Route requests or run a model locally</th><td><a href="https://openrouter.ai/docs/faq">OpenRouter</a> or <a href="https://ollama.com/">Ollama</a><br>Pair it with a coding agent. Check where the model runs.</td></tr>
 </tbody>
 </table>
 
@@ -83,12 +82,13 @@ The notes say only “by Friday.” Check that the assistant spotted the extra t
 
 - [Claude Code Quickstart](https://code.claude.com/docs/en/quickstart) and [permissions](https://code.claude.com/docs/en/permissions)
 - [Codex CLI](https://learn.chatgpt.com/docs/codex/cli)
-- [Gemini CLI authentication](https://google-gemini.github.io/gemini-cli/docs/get-started/authentication.html) and [sandbox configuration](https://google-gemini.github.io/gemini-cli/docs/get-started/configuration.html)
+- [Gemini CLI authentication](https://geminicli.com/docs/get-started/authentication/) and [sandbox configuration](https://geminicli.com/docs/cli/sandbox/)
 - [OpenCode docs](https://opencode.ai/docs/) and [goose docs](https://block.github.io/goose/)
 - [Aider docs](https://aider.chat/docs/), [Hermes Agent docs](https://hermes-agent.nousresearch.com/docs/), [Grok Build repo](https://github.com/xai-org/grok-build), and [Pi docs](https://pi.dev/docs/latest)
 - [OpenRouter FAQ](https://openrouter.ai/docs/faq) and [Ollama](https://ollama.com/)
 
 Before using a cloud model, check your provider’s current pricing and usage pages. The cost per request and for the chapter as a whole depends on your account, provider, model, input and output token counts, and subscription allowance. To avoid model API charges for this exercise, configure both the agent and the provider to use only local Ollama and make sure nothing else calls a cloud service. Even with a local model, check which files the assistant can read or edit and which commands it can run.
+
 ## 🛠 Hands-on Exercises
 
 <a id="cli-1"></a>
@@ -178,7 +178,7 @@ The ratings suggest a reading order, independent of GitHub stars. Once you pick 
 <tbody>
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Official model ecosystems</th><td><a href="https://github.com/anthropics/claude-code">claude-code</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>People using the Anthropic ecosystem</td><td>Keep the permission prompt; start in a demo repo</td></tr>
 <tr><td><a href="https://github.com/openai/codex">codex</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>People with ChatGPT or an OpenAI API</td><td>Confirm approval, sandbox, and working directory</td></tr>
-<tr><td><a href="https://github.com/google-gemini/gemini-cli">gemini-cli</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>People with Google auth or Vertex AI</td><td>Confirm authentication and sandbox first</td></tr>
+<tr><td><a href="https://github.com/google-gemini/gemini-cli">gemini-cli</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Code Assist users and holders of legacy paid API or Vertex AI keys</td><td>Confirm authentication and sandbox first</td></tr>
 <tr><td><a href="https://github.com/xai-org/grok-build">grok-build</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>People trying the xAI ecosystem or a new tool</td><td>Observe in a demo repo; do not make it your first production tool</td></tr>
 </tbody>
 <tbody>

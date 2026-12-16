@@ -2,7 +2,7 @@
 
 > [Traditional Chinese](./05-claude-code-ecosystem.md) | [Simplified Chinese](./05-claude-code-ecosystem.zh-Hans.md) | **English**
 
-<!-- freshness: canonical=stages/05-claude-code-ecosystem.md; verified_on=2026-08-29; scope=claude-code,mcp,skills,plugins,subagents,workflows,agent-sdk,security; max_age_days=90 -->
+<!-- freshness: canonical=stages/05-claude-code-ecosystem.md; verified_on=2026-12-16; scope=claude-code,mcp,skills,plugins,subagents,workflows,agent-sdk,security; max_age_days=90 -->
 
 “I’m making scrambled eggs with tomatoes. I have eggs. What should I buy?”
 
@@ -46,7 +46,7 @@ Start with three rows. Return for more when you need extra tools or help.
 </table>
 </div>
 
-![CLAUDE.md sets rules, a Skill saves steps, and a Hook can log requests](../resources/diagrams/claude-code-extension-map.en.png)
+![The top row covers project rules (CLAUDE.md), reusable steps (Skill), external data (MCP) and event checks (Hook). The bottom row covers delegation (Subagent), separate files (Worktree), packaging (Plugin) and app integration (Agent SDK).](../resources/diagrams/claude-code-extension-map.en.png)
 
 ## Choose the right component with one table
 
@@ -75,8 +75,8 @@ Start with three rows. Return for more when you need extra tools or help.
 
 - **Time:** The main path takes about 6–10 hours; completing every optional item and project takes about 15–25 hours.
 - **Environment:** Git, a terminal, and a practice repository without sensitive data.
-- **Authentication:** Claude Code can use an Anthropic account/API and has official paths for Amazon Bedrock, Google Vertex AI, and Microsoft Foundry. It is not a general frontend for arbitrary local models.
-- **Cost:** Start with file and configuration checks that do not call a model. Before actually running Claude Code, check `/cost` or your account usage. Do not guess a fixed price for an exercise.
+- **Authentication** supports a Claude account or the Anthropic API. Cloud options include Amazon Bedrock, Claude Platform on AWS, Google Cloud Agent Platform (formerly Vertex AI) and Microsoft Foundry.
+- **Cost** depends on usage. Start with file and configuration checks that need no model calls. Once you open Claude Code, check usage with `/usage` (alias `/cost`).
 - **Safety:** For the first pass, use only a demo repository, read-only MCP, and least privilege. Do not put production tokens, SSH keys, or real customer data into practice work.
 
 </details>
@@ -279,7 +279,7 @@ I want to connect a filesystem MCP server. First explain which directory it will
 
 MCP has three core abstractions: **Tools** are actions the model can call, **Resources** are readable data, and **Prompts** are prompt templates supplied by a server. Most beginner servers start with Tools.
 
-The `2026-07-28` specification makes the core stateless request/response, removes `initialize`/`initialized` and `Mcp-Session-Id`, and uses MRTR for multi-turn requests that need more information. This migration detail is primarily for SDK/server authors; readers connecting an existing server should first confirm that its host and server support the same version.
+The `2026-07-28` specification makes the core stateless request/response, removes `initialize`/`notifications/initialized` and `Mcp-Session-Id`, and uses MRTR for multi-turn requests that need more information. This migration detail is primarily for SDK/server authors; readers connecting an existing server should first confirm that its host and server support the same version.
 
 </details>
 
@@ -318,7 +318,7 @@ Claude Code uses the `Agent` tool to delegate a task to a Subagent. Each Subagen
 
 ## See how 5.1–5.7 fit together
 
-The arrows show how the parts work together. They don’t set the installation order. Find the rules, the Skill and the Hook in the diagram. Add other tools as needed.
+The arrows show how data moves. You can ignore installation order here. Start at the **Agent loop** and follow the two green arrows. The assistant requests external data through MCP, reads the result and decides whether to continue. The Hook at the lower left can log the request. To check whether a file changed, compare its contents.
 
 ![Claude Code 5.1–5.7 relationship map: CLAUDE.md and Skills supply context, the Agent loop uses external tools through MCP, Hooks check matching events, Subagents and Worktrees isolate context and files respectively, and Plugins only package extensions](../resources/diagrams/claude-code-system-flow.en.png)
 
@@ -349,7 +349,7 @@ You can use Claude Code in the CLI, Desktop, VS Code, or JetBrains. Permissions,
 
 `.claude/rules/*.md` can be loaded later based on `paths`. `.claude/skills/<name>/SKILL.md` is knowledge or a workflow loaded on demand. The old `.claude/commands/*.md` can still create slash commands, but new material should teach Skills first.
 
-Refer to the current [Commands reference](https://code.claude.com/docs/en/commands) for common entry points. At first, remember only `/help`, `/model`, `/permissions`, `/memory`, `/agents`, and `/cost`; features change, so do not treat a fixed “top ten commands” list as a lasting standard.
+Refer to the current [Commands reference](https://code.claude.com/docs/en/commands) for common entry points. At first, remember only `/help`, `/model`, `/permissions`, `/memory`, `/agents`, and `/usage`; features change, so do not treat a fixed “top ten commands” list as a lasting standard.
 
 </details>
 
@@ -589,9 +589,9 @@ When you use Subagents or a team, agree on who will edit which files. If several
 
 Anthropic's [Code Review](https://code.claude.com/docs/en/code-review) reads a GitHub PR diff and related code and leaves findings. [REVIEW.md](https://code.claude.com/docs/en/code-review-customize) states what to check. CI or a person still runs the tests.
 
-[Claude Ship (Beta)](https://claude.com/resources/articles/introducing-claude-ship) connects these jobs:
+[Claude Ship](https://claude.com/resources/articles/introducing-claude-ship) brings review, fixes and approval together.
 
-- **Code Review** finds issues and leaves evidence.
+- **Code Review** is generally available. It finds issues and provides evidence.
 - **PR Steward (Beta)** responds to CI failures, merge conflicts, or review feedback and may push fixes.
 - **Claude Approvals (Beta)** approves or hands off to a person under team policy. Repository rules and permissions control merging.
 
@@ -655,7 +655,9 @@ async def main() -> None:
 asyncio.run(main())
 ```
 
-The package names are `claude-agent-sdk` and `@anthropic-ai/claude-agent-sdk`; the old `claude-code-sdk` name has migrated. The SDK supports the Anthropic API and has official authentication paths for Bedrock, Vertex AI, and Foundry.
+In this example, `allowed_tools` pre-approves `Read` and `Glob`. Other tools can still be available. Configure the tool list and file permissions separately.
+
+The package names are `claude-agent-sdk` and `@anthropic-ai/claude-agent-sdk`; the old `claude-code-sdk` name has migrated. The SDK supports the Anthropic API and has official authentication paths for Bedrock, Claude Platform on AWS, Google Cloud Agent Platform, and Foundry.
 
 The SDK can execute commands and retain session state, so it is not an ordinary stateless text API. Before deployment, implement containers/sandboxing, network controls, credential isolation, resource limits, audit logs, and human approval. Read [Hosting](https://code.claude.com/docs/en/agent-sdk/hosting) and the secure deployment documentation first.
 
@@ -722,7 +724,7 @@ On your first pass, choose only one entry that matches the exercise at hand. Fiv
 </table>
 </div>
 
-<small>Information checked: 2026-08-29 UTC</small>
+<small>Information checked: 2026-12-16 UTC</small>
 
 <a id="-self-check-before-stage-6"></a>
 

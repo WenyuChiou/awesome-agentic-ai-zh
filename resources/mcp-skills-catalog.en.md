@@ -201,7 +201,7 @@ Before an Agent creates or edits documents, back up the originals and check the 
 
 | Field | Value |
 |:---|:---|
-| License | Per-Skill licenses; many are Apache-2.0, while docx/pdf/pptx/xlsx are source-available under their folder terms |
+| License | The `LICENSE.txt` files for docx, pdf, pptx and xlsx each specify Apache-2.0. Check each other skill’s folder for its license. |
 | Rating | ⭐⭐⭐⭐⭐ (**official examples**) |
 
 </div>

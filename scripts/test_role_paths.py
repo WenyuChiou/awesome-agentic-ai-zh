@@ -343,7 +343,7 @@ RESOURCE_STATUS = {
     "https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent": "commercial",
     "https://github.com/anomalyco/opencode": "active",
     "https://github.com/earendil-works/pi": "active",
-    "https://github.com/Aider-AI/aider": "active",
+    "https://github.com/Aider-AI/aider": "usable",
     "https://github.com/aaif-goose/goose": "active",
     "https://cursor.com/docs": "commercial",
     "https://github.com/cline/cline": "active",
@@ -580,13 +580,13 @@ DEVELOPER_ROW_FACTS = {
 FRESHNESS = {
     "researcher": (
         "<!-- freshness: canonical=branches/for-researcher.md; "
-        "verified_on=2026-08-29; "
+        "verified_on=2026-12-16; "
         "scope=research-tools,citations,privacy,reproducibility,project-status; "
         "max_age_days=90 -->"
     ),
     "developer": (
         "<!-- freshness: canonical=branches/for-developer.md; "
-        "verified_on=2026-08-29; "
+        "verified_on=2026-12-16; "
         "scope=coding-agents,tool-identity,permissions,sandboxing,project-status; "
         "max_age_days=90 -->"
     ),

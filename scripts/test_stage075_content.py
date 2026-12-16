@@ -72,7 +72,7 @@ LEGACY_ANCHORS = {
 }
 FRESHNESS = (
     "<!-- freshness: canonical=stages/07.5-advanced-agentic-concepts.md; "
-    "verified_on=2026-09-13; "
+    "verified_on=2026-12-16; "
     "scope=agent-patterns,harnesses,evals,dynamic-workflows,framework-status,research; "
     "max_age_days=90 -->"
 )
@@ -222,12 +222,12 @@ def test_three_locales_share_sources_dates_and_current_status() -> None:
         assert text.count(FRESHNESS) == 1
         assert archive_status[locale] in _without_details(text)
         for literal in (
-            "2026-09-13",
+            "2026-12-16",
             "Microsoft Agent Framework",
             "AutoGen",
             "Sandbox Agents",
-            "Beta",
-            "v2.1.203+",
+            "backend",
+            "v2.1.269+",
             "16",
             "1,000",
             "2026-05-28",

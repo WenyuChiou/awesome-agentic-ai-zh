@@ -4,7 +4,7 @@
 
 > [← 回主路線 README](../README.md)
 
-<!-- freshness: canonical=resources/setup-guide.md; verified_on=2026-08-31; scope=install-paths,api-keys,authentication,provider-entrypoints,project-status; max_age_days=90 -->
+<!-- freshness: canonical=resources/setup-guide.md; verified_on=2026-12-16; scope=install-paths,api-keys,authentication,provider-entrypoints,project-status; max_age_days=90 -->
 
 只想先跟 AI 聊天？打開瀏覽器就可以試。想寫程式讓模型回答問題？先看下表，再跟著 A、B、C 三步完成設定。
 
@@ -62,9 +62,9 @@
 <tr><td><a href="https://chat.mistral.ai">Mistral Vibe</a></td><td>原名 Le Chat。想先和模型聊幾句，可以從 Vibe Work 開始。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Desktop</th><td><a href="https://claude.com/download">Claude Desktop</a></td><td>Windows、macOS 與 Linux 的現行入口以官方頁為準</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Desktop</th><td><a href="https://claude.com/download">Claude Desktop</a></td><td>Windows、macOS 和 Linux。Linux 版仍在測試，支援 Ubuntu 與 Debian</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://chatgpt.com/download">ChatGPT Desktop</a></td><td>平台需求以官方下載頁為準</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://gemini.google/mac">Gemini for macOS</a></td><td>目前是 macOS App；其他系統可使用 Web</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://gemini.google/mac">Gemini for desktop</a></td><td>可下載 Windows 或 macOS 版，也可用瀏覽器開啟</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://lmstudio.ai/download">LM Studio</a></td><td>本機模型 runtime 與圖形介面；仍要管理模型、硬體與檔案權限</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
@@ -77,7 +77,7 @@
 <tbody>
 <tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">CLI Agent</th><td><a href="https://code.claude.com/docs/en/quickstart">Claude Code</a></td><td>先保留 permission prompt；從小資料夾開始</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/openai/codex">OpenAI Codex</a></td><td>coding agent；確認 sandbox、approval 與 diff</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a></td><td>Gemini 的開源 terminal agent</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a></td><td>主要供企業使用 Gemini Code Assist。個人免費帳號和 Google AI Pro／Ultra 用戶請看 Antigravity CLI</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/anomalyco/opencode">OpenCode</a></td><td>多 Provider coding agent／harness，不是模型 Router</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/aaif-goose/goose">goose</a></td><td>可連 Provider 與 extensions；先縮小工具權限</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://aider.chat/docs/">Aider</a></td><td>Git-first pair programmer；auto-commit 不代表可跳過 review</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
@@ -121,8 +121,8 @@
 這條 quick start 使用 Anthropic Claude，因為 Stage 1 的 canonical API 路徑也使用它。Claude.ai 訂閱和 Claude API 帳單是兩件事。
 
 1. 開啟 [Claude Console](https://platform.claude.com/)。
-2. 進入 **API Keys**，建立一把只給這個練習使用的 key。
-3. 若畫面可以選 owner、workspace 或期限，使用最小範圍與最短合理期限。
+2. 進入 **API Keys**，建立練習用的個人金鑰。把 **Linked account** 設為自己，範圍限於一個工作區（workspace）。
+3. 選擇合適的短期限。若只能用組織範圍的金鑰，請先按[官方說明](https://platform.claude.com/docs/en/manage-claude/api-keys)補上 `anthropic-workspace-id` 標頭。下方範例使用單一工作區的金鑰。
 4. 複製 key，先放進密碼管理器；不要貼到聊天視窗。
 5. 先在 Console 查看 billing／usage；若帳戶提供 spend limit 或提醒，把它設在你能接受的小額範圍，再開始呼叫 API。
 
@@ -270,7 +270,7 @@ uv run --python 3.12 --with anthropic --with python-dotenv python hello-claude.p
 | 你看到什麼 | 通常代表什麼 | 先做什麼 |
 |:---|:---|:---|
 | `401`／`authentication_error` | key 沒讀到、失效或貼錯 | 撤銷有疑慮的 key；確認檔名是 `.env`，再建立新 key |
-| `429`／`rate_limit_error` | 用量、速率或帳戶額度限制 | 停止重試，回 Console 看 usage／billing，再按錯誤訊息等待 |
+| `429`／`rate_limit_error` | 呼叫太頻繁，或已達支出上限 | 先看錯誤訊息和 Console 用量。若有 `retry-after`，等指定時間再試。若已達支出上限，等額度恢復再試 |
 | `ModuleNotFoundError` | 沒用到這次 `uv run --with ...` 的環境 | 完整複製執行命令，不要只跑 `python hello-claude.py` |
 | `uv` 找不到 | 安裝後的 terminal 還沒讀到新 PATH | 關掉並重開 terminal；再看 uv 官方安裝頁 |
 | 連線錯誤 | 網路、proxy、防火牆或服務狀態 | 先看供應商 status page；公司／學校網路請問管理員 |
@@ -387,3 +387,5 @@ description: 當使用者明確請你打招呼時，用兩種語言回覆。
 | 還分不清 OpenRouter、Ollama、OpenCode 或 Pi | [Glossary：先分清五種工具身分](glossary.md#-先分清五種工具身分) |
 
 </div>
+
+<small>安裝方式、登入和工具入口查核於 2026-12-16 UTC。</small>

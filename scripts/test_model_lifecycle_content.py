@@ -170,5 +170,15 @@ def test_freshness_markers_share_one_date_and_canonical_scope() -> None:
     assert "verified_on=2026-09-22" in stage_markers[0]
     assert "scope=models,pricing,availability,deprecations,model-lifecycle" in stage_markers[0]
     assert "canonical=resources/model-training-guide.md" in guide_markers[0]
-    assert "verified_on=2026-08-31" in guide_markers[0]
+    assert "verified_on=2026-12-16" in guide_markers[0]
     assert "scope=model-training,post-training,adaptation,compression,inference" in guide_markers[0]
+
+
+@pytest.mark.parametrize("locale", GUIDES)
+def test_guide_explains_the_journey_before_the_diagram(locale):
+    text = GUIDES[locale].read_text(encoding="utf8")
+    diagram = text.index(IMAGE_NAMES[locale])
+    assert text.index("Pre-training") < text.index("Post-training") < text.index("Inference") < diagram
+    for term in ("Base Model", "Instruct Model", "Harness", "SFT", "DPO", "RLHF", "RAG"):
+        assert term in text[:diagram]
+    assert text.rfind("<small>") > text.rfind("</table>")

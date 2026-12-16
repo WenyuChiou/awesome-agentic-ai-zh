@@ -22,9 +22,9 @@ DIAGRAMS = {
     "zh-Hans": ROOT / "resources/diagrams/rag-memory-map.zh-Hans.png",
 }
 DIAGRAM_ALT_TEXT = {
-    "zh-TW": "RAG 取回外部證據；Memory 寫入並讀回重要狀態",
-    "en": "RAG retrieves external evidence; Memory writes and reads back important state",
-    "zh-Hans": "RAG 检索外部证据；Memory 写入并读回重要状态",
+    "zh-TW": "先把文件切段、建立索引。RAG 找出證據並附上來源，Memory 只保留下次會用到的資訊。",
+    "en": "Index the document chunks. RAG retrieves evidence and cites the source. Memory saves only what the next conversation needs.",
+    "zh-Hans": "先把文档切分成段、建立索引。RAG 找出证据并附上来源，Memory 只保留下次会用到的信息。",
 }
 
 # Old heading slugs are public deep links. The beginner rewrite gives those
@@ -349,7 +349,7 @@ def test_three_locales_share_current_fact_urls_and_date() -> None:
     for page in PAGES.values():
         text = page.read_text(encoding="utf-8")
         assert all(url in text for url in required)
-        assert "2026-08-30" in text
+        assert "2026-12-16" in text
 
 
 def test_locale_diagrams_are_distinct_full_size_pngs_and_referenced() -> None:

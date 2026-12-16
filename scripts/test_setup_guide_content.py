@@ -22,7 +22,7 @@ READMES = {
 }
 FRESHNESS = (
     "<!-- freshness: canonical=resources/setup-guide.md; "
-    "verified_on=2026-08-31; "
+    "verified_on=2026-12-16; "
     "scope=install-paths,api-keys,authentication,provider-entrypoints,project-status; "
     "max_age_days=90 -->"
 )
@@ -241,7 +241,7 @@ def test_freshness_config_enrols_setup_guide_fact_pack_and_page() -> None:
     config = yaml.safe_load((ROOT / "scripts/freshness-models.yml").read_text(encoding="utf-8"))
     pack = config["setup_guide_fact_pack"]
     assert pack["canonical"] == "resources/setup-guide.md"
-    assert pack["verified_on"] == "2026-08-31"
+    assert pack["verified_on"] == "2026-12-16"
     assert pack["official_sources"]["devin_desktop"] == "https://devin.ai/desktop"
     assert pack["scope"] == [
         "install-paths",

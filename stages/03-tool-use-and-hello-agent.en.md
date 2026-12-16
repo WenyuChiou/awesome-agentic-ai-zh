@@ -8,7 +8,7 @@ In Stage 2, you learned to spot missing information. Here the model asks your pr
 
 **This tool always returns 26°C** so you can check the answer. For the current temperature, you’d need a live weather source.
 
-<!-- freshness: canonical=stages/03-tool-use-and-hello-agent.md; verified_on=2026-08-27; scope=models,pricing,tool-apis,security; max_age_days=90 -->
+<!-- freshness: canonical=stages/03-tool-use-and-hello-agent.md; verified_on=2026-12-16; scope=models,pricing,tool-apis,security; max_age_days=90 -->
 
 ## 📌 Learning Objectives
 
@@ -52,7 +52,7 @@ Here’s one complete round trip. `model → tool call → execute → tool resu
 
 ![Tool Use loop: the model proposes a Tool Call; the app validates and runs the tool; the Tool Result returns to the model.](../resources/diagrams/tool-use-loop.en.png)
 
-Which step actually gets the temperature? Follow the request to the program that checks it and runs the tool.
+Look under the shield at steps 3 and 4. The app checks the tool name and city before running `get_weather`. A blank city stops the request at step 3. The example uses a sample temperature of 26°C.
 
 ## Choose the Right Method First
 
@@ -73,7 +73,7 @@ Which step actually gets the temperature? Follow the request to the program that
 <details markdown="1">
 <summary>DeepSeek API choices, pricing, and official sources</summary>
 
-The hosted tools were announced on 2026-11-13. If your agent needs to decide when to search or fetch, use the standalone Search & Fetch APIs.
+DeepSeek announced hosted tools on 2026-11-13. Use web tools when the model decides when to search. Use the standalone Search & Fetch APIs when your code decides when to search or fetch a URL.
 
 Since 2026-11-18, model-triggered search and fetch have no separate call fee; only model token usage is billed. Standalone text search and fetch each cost US$0.75 per 1,000 successful requests. File parsing and **OCR** (optical character recognition, extracting text from images) cost US$0.225 per 1,000 pages.
 
@@ -111,7 +111,7 @@ ollama pull qwen2.5:3b
 python -m pip install "openai>=3.5,<4"
 ```
 
-**Cloud comparison** uses Anthropic. See Path B for the exact Haiku model.
+**Cloud comparison** uses Anthropic. The install command keeps the SDK on 1.x for compatibility with this chapter’s Haiku 4.5 examples.
 
 ```powershell
 $env:ANTHROPIC_API_KEY="paste-your-key-here"
@@ -129,7 +129,7 @@ cost = input tokens ÷ 1,000,000 × input price
      + output tokens ÷ 1,000,000 × output price
 ```
 
-At the 2026-08-27 check, Claude Haiku 4.5 was `$1 / $5` (input / output, per million tokens). If one request uses 2,000 input + 1,000 output tokens, the example cost is about `$0.007`. A tool loop sends multiple requests; reserve `$0.05` per exercise first, and set a `$1` provider spend limit for five full-chapter experiments. These are conservative caps, not billing guarantees.
+At the [standard rates](https://platform.claude.com/docs/en/about-claude/pricing) checked on 2026-12-16, Claude Haiku 4.5 costs `$1 / $5` per million input and output tokens, respectively. A request with 2,000 input and 1,000 output tokens costs about `$0.007`. A tool loop can send multiple requests. Budget `$0.05` per exercise and `$1` for five runs through the chapter, then adjust based on actual usage.
 
 Path A has **`$0` in API cost**; it still uses your hardware, memory, and electricity.
 
@@ -361,7 +361,7 @@ To look up the temperature in Taipei, the model can use Function Calling to ask 
 - **JSON mode** usually guarantees only that the response can be parsed as JSON; it does not necessarily follow your field rules.
 - **Structured Output** constrains the schema shape within provider-supported limits; refusal, truncation, or semantic errors can still occur.
 - **OpenAI strict mode** requires every object to set `additionalProperties: false` and list all properties as required; Chat Completions is still not strict by default.
-- **Anthropic strict tool use** has different schema and message formats from OpenAI; do not copy flag names directly.
+- **Anthropic strict tool use** also uses `strict: true`. In an Anthropic tool definition, put the argument schema in `input_schema`. Check permissions before running the tool.
 - **Ollama/other compatible endpoints** vary by model and version. Validate with a fixed eval; do not infer identical behavior from “compatible.”
 
 For Python model-based schema management, see [567-labs/instructor](https://github.com/567-labs/instructor); for constrained decoding, see [dottxt-ai/outlines](https://github.com/dottxt-ai/outlines). Whichever you use, the program must handle parsing and semantic errors.
@@ -522,7 +522,7 @@ Read the five-star official guides and complete Exercises 1–3. Then pick an ex
     </tr>
   </thead>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">Official core docs</th><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works">Anthropic — How Tool Use Works</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Start with the five-step client-tool round trip.</td><td>Official docs</td></tr>
+    <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">Official core docs</th><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works">Anthropic — How Tool Use Works</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Follow the app from receiving tool_use to returning tool_result.</td><td>Official docs</td></tr>
     <tr><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls">Anthropic — Handle Tool Calls</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Look at call IDs, results, and <code>is_error</code>.</td><td>Official docs</td></tr>
     <tr><td><a href="https://docs.ollama.com/capabilities/tool-calling">Ollama — Tool Calling</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Run the single-tool and agent-loop examples once.</td><td>Official docs</td></tr>
     <tr><td><a href="https://developers.openai.com/api/docs/guides/function-calling">OpenAI — Function Calling</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Compare function schemas and strict mode.</td><td>Official docs</td></tr>
@@ -543,7 +543,7 @@ Read the five-star official guides and complete Exercises 1–3. Then pick an ex
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Framework / CodeAct comparisons</th><td><a href="https://github.com/huggingface/smolagents">Hugging Face Smolagents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Compare CodeAct after completing the JSON-tool loop.</td><td>Maintained; Apache-2.0</td></tr>
-    <tr><td><a href="https://github.com/QuantaLogic/quantalogic">QuantaLogic</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Read later when you need a second CodeAct implementation.</td><td>Updates slower (last push 2025-12); Apache-2.0</td></tr>
+    <tr><td><a href="https://github.com/quantalogic/quantalogic">QuantaLogic</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Read later when you need a second CodeAct implementation.</td><td>Updates slower (last push 2026-10); Apache-2.0</td></tr>
     <tr><td><a href="https://github.com/langchain-ai/react-agent">LangChain ReAct Agent</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>See how a framework wraps the loop you wrote yourself.</td><td>Maintained; MIT</td></tr>
   </tbody>
   <tbody>
@@ -557,7 +557,7 @@ Read the five-star official guides and complete Exercises 1–3. Then pick an ex
 </table>
 </div>
 
-<small>Resources checked: 2026-08-27 UTC</small>
+<small>Resources checked: 2026-12-16 UTC</small>
 
 ## ✅ Self-Check Before Stage 4
 

@@ -1,6 +1,6 @@
 > [繁體中文](./build-first-agent-in-7-steps.md) | [简体中文](./build-first-agent-in-7-steps.zh-Hans.md) | **English**
 
-<!-- freshness: canonical=walkthroughs/build-first-agent-in-7-steps.md; verified_on=2026-09-13; scope=models,frameworks,evals,observability,human-approval,interfaces; max_age_days=90 -->
+<!-- freshness: canonical=walkthroughs/build-first-agent-in-7-steps.md; verified_on=2026-12-16; scope=models,frameworks,evals,observability,human-approval,interfaces; max_age_days=90 -->
 
 # Build Your First AI Agent in 7 Steps
 
@@ -52,7 +52,7 @@ Next, you’ll help the assistant remember relevant information, check the summa
 - ⭐⭐⭐⭐⭐ [Langfuse — LangChain/LangGraph integration](https://langfuse.com/integrations/frameworks/langchain): see callbacks record the model, tools, steps, and inputs/outputs.
 - ⭐⭐⭐⭐⭐ [Stage 8 — Agent Interfaces](../stages/08-agent-interfaces.en.md): start with API/Fetch and upgrade to Browser, Computer, or Sandbox only when needed.
 
-<small>Official documents and interfaces checked: 2026-09-13 UTC.</small>
+<small>Official documentation and APIs checked on 2026-12-16 UTC.</small>
 
 ---
 
@@ -110,7 +110,7 @@ Run: `python step1_hello_llm.py`
 
 **What you learn**: API call shape, `messages` structure, how `usage` counts tokens.
 
-This walkthrough pins the still-available `claude-sonnet-5`; the newer Sonnet is `claude-sonnet-5-5`. Do not upgrade existing code by changing only the model ID: tool choice and parameters differ. Read the [Sonnet 5.5 migration guide](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide) first.
+This walkthrough pins `claude-sonnet-5`. Before switching to `claude-sonnet-5-5`, read the [Sonnet 5.5 migration guide](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide). For example, forcing a specific tool with `tool_choice` returns HTTP 400 on Sonnet 5.5. Review the tool settings and request parameters when you upgrade.
 
 ---
 
@@ -751,6 +751,8 @@ Those two cases are only a smoke test, not proof of release readiness. Start a v
 Record **Outcome** and **Trajectory** for every case. Iterate on the 16 development cases; run the 4 holdout cases only for a release candidate. Run multiple trials for stochastic models and record dataset version, split, grader, trial count, and baseline.
 
 ### 7.2 Observability (`langfuse`)
+
+Langfuse Python SDK v5 requires `langchain-core` 1.0 or later. Run `pip show langfuse langchain-core` to check both installed versions.
 
 > **Install**: `pip install langfuse`
 > **Env vars** (apply at [cloud.langfuse.com](https://cloud.langfuse.com)):

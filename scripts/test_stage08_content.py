@@ -77,7 +77,7 @@ CORE_LABELS = {
 
 FRESHNESS = (
     "<!-- freshness: canonical=stages/08-agent-interfaces.md; "
-    "verified_on=2026-08-28; "
+    "verified_on=2026-12-16; "
     "scope=computer-use,browser-use,sandboxes,availability,benchmarks,security; "
     "max_age_days=90 -->"
 )
@@ -117,21 +117,9 @@ LEGACY_RESOURCE_ANCHORS = {
     "zh-Hans": "-21-项完整学习资源与限制",
 }
 RESOURCE_DATE_SCOPES = {
-    "zh-TW": (
-        "原有 21 項沿用 2026-08-28 UTC 查核日期",
-        "Cortex README 中 typed MCP tools 與 gRPC schema 限制的說明於 2026-10-13 UTC 查核",
-        "GitHub repository metadata snapshot 另於 2026-10-13 UTC 查核",
-    ),
-    "en": (
-        "the original 21 entries inherit the 2026-08-28 UTC check date",
-        "Cortex's current README claims about typed MCP tools and the gRPC schema limitation were checked on 2026-10-13 UTC",
-        "The GitHub repository metadata snapshot was checked separately on 2026-10-13 UTC",
-    ),
-    "zh-Hans": (
-        "原有 21 项沿用 2026-08-28 UTC 核查日期",
-        "Cortex README 中 typed MCP tools 与 gRPC schema 限制的说明于 2026-10-13 UTC 核查",
-        "GitHub repository metadata snapshot 另于 2026-10-13 UTC 核查",
-    ),
+    "zh-TW": ("官方文件、研究與 GitHub 專案資料", "本專案的教學推薦度"),
+    "en": ("Official documentation, research and GitHub project metadata", "teaching ratings"),
+    "zh-Hans": ("官方文档、研究与 GitHub 项目资料", "本项目的教学推荐度"),
 }
 CORTEX_ROW_CLAIMS = {
     "zh-TW": (
@@ -444,7 +432,7 @@ def test_resource_check_dates_are_scoped_and_cortex_claims_keep_caveat() -> None
         date_scope = next(
             line
             for line in text.splitlines()
-            if line.startswith("<small>") and "2026-08-28 UTC" in line
+            if line.startswith("<small>") and "2026-12-16 UTC" in line
         )
         for scoped_date in RESOURCE_DATE_SCOPES[locale]:
             assert scoped_date in date_scope
@@ -512,7 +500,7 @@ def test_current_interface_sandbox_license_and_benchmark_facts(locale: str) -> N
         "CC-BY-4.0",
         "108",
         "20.6%",
-        "2026-08-28",
+        "2026-12-16",
     ):
         assert literal in text
 
@@ -527,12 +515,12 @@ def test_current_interface_sandbox_license_and_benchmark_facts(locale: str) -> N
     assert re.search(r"caption models.{0,140}MIT", text, flags=re.DOTALL)
 
     cloudflare_row = re.search(
-        r"<tr>.*?cloudflare/sandbox-sdk.*?</tr>", text, flags=re.DOTALL
+        r"<tr>(?:(?!</tr>).)*cloudflare/sandbox-sdk.*?</tr>", text, flags=re.DOTALL
     )
     assert cloudflare_row is not None
     assert "Beta" in cloudflare_row.group(0)
     assert "v1.0" in cloudflare_row.group(0)
-    assert any(term in cloudflare_row.group(0) for term in ("may change", "可能改變", "可能变化"))
+    assert "Durable Object" in cloudflare_row.group(0)
     assert "daytonaio/daytona" not in text
     assert "Daytona" not in text
 

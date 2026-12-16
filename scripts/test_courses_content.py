@@ -22,7 +22,7 @@ READMES = {
 }
 FRESHNESS = (
     "<!-- freshness: canonical=resources/courses.md; "
-    "verified_on=2026-08-29; "
+    "verified_on=2026-12-16; "
     "scope=course-availability,cost,certificate,assessment,repository-status; "
     "max_age_days=90 -->"
 )
@@ -259,7 +259,7 @@ def test_freshness_config_enrolls_the_course_fact_pack_and_page() -> None:
     config = yaml.safe_load((ROOT / "scripts/freshness-models.yml").read_text(encoding="utf-8"))
     pack = config["courses_fact_pack"]
     assert pack["canonical"] == "resources/courses.md"
-    assert pack["verified_on"] == "2026-08-29"
+    assert pack["verified_on"] == "2026-12-16"
     assert pack["scope"] == [
         "course-availability",
         "cost",
@@ -326,7 +326,7 @@ def test_course_fact_pack_does_not_recommend_unavailable_wandb_portal() -> None:
         (ROOT / "scripts/freshness-models.yml").read_text(encoding="utf-8"))
     pack = config["courses_fact_pack"]
     assert "wandb_agents" not in pack["official_sources"]
-    assert pack["verified_on"] == "2026-08-29"
+    assert pack["verified_on"] == "2026-12-16"
 
     ux = yaml.safe_load((ROOT / "scripts/reader-ux-pages.yml").read_text(encoding="utf-8"))
     page = next(page for page in ux["pages"] if page["canonical"] == "resources/courses.md")

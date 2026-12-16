@@ -46,7 +46,7 @@ CORE_DEFINITION_LABELS = {
 
 RECIPE_PREFIXES = tuple(f"## {number}." for number in range(1, 7))
 REQUIRED_LITERALS = (
-    "2026-08-30",
+    "2026-12-16",
     "from mcp.server import MCPServer",
     "Gemini Notebook",
     "http://localhost:23119/api/",
@@ -151,7 +151,7 @@ def test_visible_required_reading_and_project_ratings() -> None:
 def test_freshness_marker_is_trilingual_and_canonical() -> None:
     marker = (
         "<!-- freshness: canonical=resources/cookbook.md; "
-            "verified_on=2026-08-30; "
+            "verified_on=2026-12-16; "
         "scope=skills,mcp,documents,gemini-notebook,zotero,local-runtime,cli-tools; "
         "max_age_days=90 -->"
     )

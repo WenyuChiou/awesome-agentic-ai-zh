@@ -2,7 +2,7 @@
 
 > **繁體中文** | [简体中文](./05-claude-code-ecosystem.zh-Hans.md) | [English](./05-claude-code-ecosystem.en.md)
 
-<!-- freshness: canonical=stages/05-claude-code-ecosystem.md; verified_on=2026-08-29; scope=claude-code,mcp,skills,plugins,subagents,workflows,agent-sdk,security; max_age_days=90 -->
+<!-- freshness: canonical=stages/05-claude-code-ecosystem.md; verified_on=2026-12-16; scope=claude-code,mcp,skills,plugins,subagents,workflows,agent-sdk,security; max_age_days=90 -->
 
 「我想做番茄炒蛋，家裡有蛋，還要買什麼？」
 
@@ -46,7 +46,7 @@
 </table>
 </div>
 
-![從要做的事選工具。寫規則用 CLAUDE.md，重複步驟用 Skill，記錄工具請求用 Hook](../resources/diagrams/claude-code-extension-map.png)
+![上排用 CLAUDE.md 寫規則、Skill 存步驟、MCP 接資料、Hook 檢查事件。下排用 Subagent 分工、Worktree 分開檔案、Plugin 打包、Agent SDK 串接程式。](../resources/diagrams/claude-code-extension-map.png)
 
 ## 一張表先選對零件
 
@@ -75,8 +75,8 @@
 
 - **時間**：主線約 6–10 小時；把所有選讀與專案都做完約 15–25 小時。
 - **環境**：Git、終端機和一個不含私密資料的練習 repo。
-- **認證**：Claude Code 可使用 Anthropic 帳號／API，也有 Amazon Bedrock、Google Vertex AI 與 Microsoft Foundry 的官方路徑。它不是任意本機模型的通用前端。
-- **費用**：先做不呼叫模型的檔案與設定檢查；真正執行 Claude Code 前，再看 `/cost` 或帳戶用量。不要用固定金額猜一次練習會花多少。
+- **認證**可用 Claude 帳號或 Anthropic API。雲端平台包括 Amazon Bedrock、Claude Platform on AWS、Google Cloud Agent Platform（原 Vertex AI）和 Microsoft Foundry。
+- **費用**取決於用量。先做不呼叫模型的檔案和設定檢查。開啟 Claude Code 後，用 `/usage`（別名 `/cost`）查看用量。
 - **安全**：第一輪只用示範 repo、唯讀 MCP 和最小權限。不要把 production token、SSH key 或真實客戶資料放進練習。
 
 </details>
@@ -279,7 +279,7 @@ cat .claude/hooks/events.jsonl
 
 MCP 的三個核心抽象：**Tools** 是模型可呼叫的動作，**Resources** 是可讀資料，**Prompts** 是 server 提供的 prompt 樣板。多數入門 server 先用 Tools。
 
-`2026-07-28` 規格把核心改為 stateless request／response，移除 `initialize`／`initialized` 與 `Mcp-Session-Id`，並用 MRTR 處理需要補資料的多回合請求。這是 SDK／server 作者才需要深入的遷移內容；只連現成 server 的讀者先確認 host 與 server 支援同一版即可。
+`2026-07-28` 規格把核心改為 stateless request／response，移除 `initialize`／`notifications/initialized` 與 `Mcp-Session-Id`，並用 MRTR 處理需要補資料的多回合請求。這是 SDK／server 作者才需要深入的遷移內容；只連現成 server 的讀者先確認 host 與 server 支援同一版即可。
 
 </details>
 
@@ -318,7 +318,7 @@ Claude Code 透過 `Agent` 工具把工作交給 Subagent。它有自己的對�
 
 ## 先看 5.1–5.7 怎麼接在一起
 
-圖上的箭頭說明各部分怎麼配合。安裝順序不用照著箭頭走。誰提供規則？誰列出步驟？誰記下工具請求？先在圖上找到這三處。其他功能可以按需要加，不必全裝。
+圖上的箭頭表示資料怎麼傳，跟安裝順序無關。從中間的 **Agent loop** 開始，沿著兩條綠色箭頭看。助手透過 MCP 請求外部資料，讀完回傳結果，再決定要不要繼續。左下角的 Hook 可以記錄這次請求。要確認檔案有沒有改過，還得比對內容。
 
 ![Claude Code 5.1–5.7 關係圖：CLAUDE.md 與 Skill 提供 context，Agent loop 透過 MCP 使用外部工具，Hook 依事件檢查，Subagent 與 Worktree 分別隔離 context 和檔案，Plugin 只負責打包](../resources/diagrams/claude-code-system-flow.png)
 
@@ -348,7 +348,7 @@ Claude Code 透過 `Agent` 工具把工作交給 Subagent。它有自己的對�
 
 `.claude/rules/*.md` 可依 `paths` 延後載入。`.claude/skills/<name>/SKILL.md` 則是按需知識或流程。舊 `.claude/commands/*.md` 仍能產生 slash command，但新內容優先教 Skills。
 
-常用入口以現行 [Commands reference](https://code.claude.com/docs/en/commands) 為準。第一次只記 `/help`、`/model`、`/permissions`、`/memory`、`/agents` 和 `/cost`；功能會更新，不把固定「十大指令」當長期標準。
+常用入口以現行 [Commands reference](https://code.claude.com/docs/en/commands) 為準。第一次只記 `/help`、`/model`、`/permissions`、`/memory`、`/agents` 和 `/usage`；功能會更新，不把固定「十大指令」當長期標準。
 
 </details>
 
@@ -586,9 +586,9 @@ maxTurns: 10
 
 Anthropic 的 [Code Review](https://code.claude.com/docs/en/code-review) 可讀 GitHub PR 的差異和相關程式，留下意見。[REVIEW.md](https://code.claude.com/docs/en/code-review-customize) 可以寫清楚要檢查什麼。測試仍由 CI 或人執行。
 
-[Claude Ship（Beta）](https://claude.com/resources/articles/introducing-claude-ship) 把這幾件事接起來：
+[Claude Ship](https://claude.com/resources/articles/introducing-claude-ship) 把審查、修正和核准串在一起。
 
-- **Code Review** 找問題、留下證據。
+- **Code Review** 已正式推出，負責找問題並留下證據。
 - **PR Steward（Beta）** 處理 CI 失敗、合併衝突或審查意見，可能推送修正。
 - **Claude Approvals（Beta）** 依團隊政策核准或轉交人。能否合併由儲存庫規則與權限決定。
 
@@ -651,7 +651,9 @@ async def main() -> None:
 asyncio.run(main())
 ```
 
-安裝套件是 `claude-agent-sdk`／`@anthropic-ai/claude-agent-sdk`；舊 `claude-code-sdk` 名稱已遷移。SDK 支援 Anthropic API，也有 Bedrock、Vertex AI 與 Foundry 的官方認證路徑。
+範例中的 `allowed_tools` 會預先核准 `Read` 和 `Glob`。其他工具仍可能可用，請另設工具清單和檔案權限。
+
+安裝套件是 `claude-agent-sdk`／`@anthropic-ai/claude-agent-sdk`；舊 `claude-code-sdk` 名稱已遷移。SDK 支援 Anthropic API，也有 Bedrock、Claude Platform on AWS、Google Cloud Agent Platform 與 Foundry 的官方認證路徑。
 
 SDK 會執行命令並保存 session state，不能把它當成普通 stateless text API。上線前要做容器／sandbox、network control、credential isolation、resource limits、audit log 與人類批准。先讀 [Hosting](https://code.claude.com/docs/en/agent-sdk/hosting) 和 secure deployment 文件。
 
@@ -718,7 +720,7 @@ SDK 會執行命令並保存 session state，不能把它當成普通 stateless 
 </table>
 </div>
 
-<small>資料查核：2026-08-29 UTC</small>
+<small>資料查核：2026-12-16 UTC</small>
 
 <a id="-進入-stage-6-前的自我檢查"></a>
 

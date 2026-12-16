@@ -200,7 +200,7 @@
 
 | 栏位 | 内容 |
 |:---|:---|
-| License | 各 Skill 分别授权；许多为 Apache-2.0，docx／pdf／pptx／xlsx 为 source-available，依各文件夹条款 |
+| License | docx、pdf、pptx、xlsx 各自的 `LICENSE.txt` 都列出 Apache-2.0。使用其他 Skill 前，请看该文件夹的授权。 |
 | 推荐度 | ⭐⭐⭐⭐⭐（**官方示例**） |
 
 </div>
