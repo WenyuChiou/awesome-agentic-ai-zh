@@ -18,11 +18,12 @@ hide:
 
 # AI Agent 学习地图
 
-跟着这份地图，你可以从零开始学 **AI Agent**。每一站都先用通俗的话解释关键概念，再带你做一个小练习。
+跟着这份地图，你可以从零开始，系统地学习 **AI Agent**。每章先用通俗的话讲清关键概念，再用实例带你动手练习。
 
-想看别人怎么做，可以参考精选的[**开源项目**](stages/04-agent-frameworks.zh-Hans.md#-精选-projects)，或挑一门[**免费课程**](resources/courses.zh-Hans.md)跟着学。
+你也可以参考精选的[**开源项目**](stages/04-agent-frameworks.zh-Hans.md#-精选-projects)，跟着[**免费课程**](resources/courses.zh-Hans.md)练习，把学到的技巧用在工作和生活中。
 
-用现成的 AI App（例如 [Meta Muse](https://muse.ai/)）选 **A**。想自己做个人助手或设计工作流程，选 **B**。第一次写代码，先从 [Stage 0](stages/00-foundations.zh-Hans.md#first-local-exercise) 开始。
+**你想用现成的 AI Agent，还是自己打造一个？**<br>
+用 [Meta Muse](https://muse.ai/) 这类 App，选 **A**。想做个人助手或设计工作流程，选 **B**。第一次写代码？先从 [Stage 0](stages/00-foundations.zh-Hans.md#first-local-exercise) 开始。
 
 <div class="aaz-start-actions" markdown="1">
 
@@ -101,7 +102,7 @@ hide:
 
 ## 你想先试哪件事？
 
-写文献综述时，试着核对论文里的数字。刚开完会，可以请助手列出待办事项。先挑一件你常做的事。
+写文献综述时，可以请助手列出数字和出处，再自己对照原文。开完会，也可以请它把会议记录整理成待办清单。
 
 <div class="aaz-role-links">
 <ul role="list">

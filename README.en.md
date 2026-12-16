@@ -8,12 +8,10 @@
 
 # awesome-agentic-ai-zh
 
-**A beginner’s roadmap to using and building AI agents.**
+**A beginner’s roadmap to AI agents.**
 
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat)](LICENSE)
-[![zh-TW](https://img.shields.io/badge/語言-繁體中文-red?style=flat)](README.md)
-[![zh-Hans](https://img.shields.io/badge/語言-简体中文-orange?style=flat)](README.zh-Hans.md)
-[![EN](https://img.shields.io/badge/lang-English-blue?style=flat)](README.en.md)
+[![zh-TW](https://img.shields.io/badge/語言-繁體中文-red?style=flat)](README.md) [![zh-Hans](https://img.shields.io/badge/語言-简体中文-orange?style=flat)](README.zh-Hans.md) [![EN](https://img.shields.io/badge/lang-English-blue?style=flat)](README.en.md)
 ![GitHub stars](https://img.shields.io/github/stars/WenyuChiou/awesome-agentic-ai-zh?style=flat&logo=github)
 [![Docs site](https://img.shields.io/badge/線上閱讀-立即開始-2ea44f?style=flat)](https://wenyuchiou.github.io/awesome-agentic-ai-zh/)
 
@@ -27,25 +25,27 @@
 <a id="-how-to-use-this-roadmap"></a>
 ## <img class="course-symbol" src="resources/ui/course/goal.webp" width="28" height="28" alt=""> What will you learn?
 
-Learn to use or build an **AI Agent** from scratch. Each lesson explains a key idea in plain language and gives you an exercise to try.
+Learn how an **AI Agent** works, step by step. Each chapter explains one idea in plain language, then walks you through an exercise.
 
-See how others build agents in [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-projects), or try a [**free course**](resources/courses.en.md).
+Explore [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-projects) and try a [**free course**](resources/courses.en.md) to apply what you learn at work or at home.
 
 <a id="-start-now"></a>
 ## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" alt=""> Start now
+
+**Use an existing AI agent or build your own?**
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Your goal">
 <table align="center">
 <thead><tr><th scope="col" width="130">Your goal</th><th scope="col">First step</th></tr></thead>
 <tbody>
-<tr><td><strong>A · Use an agent</strong></td><td>Use an AI app such as <a href="https://muse.ai/">Meta Muse</a> to <a href="branches/for-everyday-users.en.md#-first-exercise-turn-a-fictional-message-into-a-checkable-reminder">draft a reminder from a message</a> (no code).</td></tr>
-<tr><td><strong>B · Build an agent</strong></td><td>Want a personal assistant or a custom workflow? If you know Python, ask a model a question in <a href="stages/01-llm-basics.en.md">Stage 1</a>.</td></tr>
+<tr><td><strong>A · Use an agent</strong></td><td>Use an app like <a href="https://muse.ai/">Meta Muse</a> to <a href="branches/for-everyday-users.en.md#-first-exercise-turn-a-fictional-message-into-a-checkable-reminder">draft a reminder from a message</a> (no code).</td></tr>
+<tr><td><strong>B · Build an agent</strong></td><td>Building an assistant or workflow? If you know Python, start in <a href="stages/01-llm-basics.en.md">Stage 1</a> by asking a model a question.</td></tr>
 </tbody>
 </table>
 </div>
 
-- New to coding? In [Stage 0](stages/00-foundations.en.md), [use Python to check a GitHub account’s follower count](stages/00-foundations.en.md#first-local-exercise).
-- Unsure where to start? [Ask AI to plan exercises around your goals and schedule.](resources/study-plan.en.md)
+- New to coding? In [Stage 0](stages/00-foundations.en.md), [check a GitHub follower count with Python](stages/00-foundations.en.md#first-local-exercise).
+- [Ask AI for a study plan that fits your schedule.](resources/study-plan.en.md)
 
 <details markdown="1">
 <summary><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" alt=""> Expand: clone it to your machine</summary>
@@ -147,7 +147,7 @@ A single weather lookup can involve a Prompt, Context, a Harness, a Loop, and a 
 <a id="keep-going-by-who-you-are"></a>
 ### Choose an exercise for work or home
 
-Check a number in a literature review or turn meeting notes into a to-do list. Start with a task you know.
+For a literature review, ask for numbers and sources, then check the papers. Or turn meeting notes into a to-do list.
 
 ![What would you like to try first? Pick one exercise. You can start before Stage 8.](resources/diagrams/branch-decision-tree.en.svg)
 

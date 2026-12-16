@@ -8,12 +8,10 @@
 
 # awesome-agentic-ai-zh
 
-**一张从零开始的 AI Agent 学习地图，教你用现成的助手，也教你动手做一个。**
+**一张引导初学者从零到一学习 AI Agent 的地图。**
 
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat)](LICENSE)
-[![繁中](https://img.shields.io/badge/語言-繁體中文-red?style=flat)](README.md)
-[![简中](https://img.shields.io/badge/語言-简体中文-orange?style=flat)](README.zh-Hans.md)
-[![EN](https://img.shields.io/badge/lang-English-blue?style=flat)](README.en.md)
+[![繁中](https://img.shields.io/badge/語言-繁體中文-red?style=flat)](README.md) [![简中](https://img.shields.io/badge/語言-简体中文-orange?style=flat)](README.zh-Hans.md) [![EN](https://img.shields.io/badge/lang-English-blue?style=flat)](README.en.md)
 ![GitHub stars](https://img.shields.io/github/stars/WenyuChiou/awesome-agentic-ai-zh?style=flat&logo=github)
 [![在线文档站](https://img.shields.io/badge/線上閱讀-立即開始-2ea44f?style=flat)](https://wenyuchiou.github.io/awesome-agentic-ai-zh/)
 
@@ -27,19 +25,21 @@
 <a id="-这份地图怎么用"></a>
 ## <img class="course-symbol" src="resources/ui/course/goal.webp" width="28" height="28" alt=""> 这份地图能帮你什么？
 
-跟着这份地图，你可以从零开始学 **AI Agent**。每一站都先用通俗的话解释关键概念，再带你做一个小练习。
+跟着这份地图，你可以从零开始，系统地学习 **AI Agent**。每章先用通俗的话讲清关键概念，再用实例带你动手练习。
 
-想看别人怎么做，可以参考精选的[**开源项目**](stages/04-agent-frameworks.zh-Hans.md#-精选-projects)，或挑一门[**免费课程**](resources/courses.zh-Hans.md)跟着学。
+你也可以参考精选的[**开源项目**](stages/04-agent-frameworks.zh-Hans.md#-精选-projects)，跟着[**免费课程**](resources/courses.zh-Hans.md)练习，把学到的技巧用在工作和生活中。
 
 <a id="-现在就开始"></a>
 ## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" alt=""> 现在就开始
+
+**你想用现成的 AI Agent，还是自己打造一个？**
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="你想做什么？">
 <table align="center">
 <thead><tr><th scope="col" width="130">你想做什么？</th><th scope="col">第一步</th></tr></thead>
 <tbody>
-<tr><td><strong>A · 使用助手</strong></td><td>打开 AI App（例如 <a href="https://muse.ai/">Meta Muse</a>），试着<a href="branches/for-everyday-users.zh-Hans.md#-第一个练习把虚构消息变成可核对的提醒">把消息整理成提醒草稿</a>，不用写代码。</td></tr>
-<tr><td><strong>B · 打造助手</strong></td><td>想做个人助手或设计自己的工作流程？会 Python 就从 <a href="stages/01-llm-basics.zh-Hans.md">Stage 1</a> 开始，先问模型一个问题。</td></tr>
+<tr><td><strong>A · 使用 AI Agent</strong></td><td>打开 AI App（例如 <a href="https://muse.ai/">Meta Muse</a>），试着<a href="branches/for-everyday-users.zh-Hans.md#-第一个练习把虚构消息变成可核对的提醒">把消息整理成提醒草稿</a>，不用写代码。</td></tr>
+<tr><td><strong>B · 打造 AI Agent</strong></td><td>想做个人助手或设计自己的工作流程？会 Python 就从 <a href="stages/01-llm-basics.zh-Hans.md">Stage 1</a> 开始，先问模型一个问题。</td></tr>
 </tbody>
 </table>
 </div>
@@ -147,7 +147,7 @@ cd awesome-agentic-ai-zh
 <a id="依你的身份继续走"></a>
 ### 按工作或日常需求选练习
 
-写文献综述时，试着核对论文里的数字。刚开完会，可以请助手列出待办事项。先挑一件你常做的事。
+写文献综述时，可以请助手列出数字和出处，再自己对照原文。开完会，也可以请它把会议记录整理成待办清单。
 
 ![你想先试哪件事？挑一个练习就好，不用等到 Stage 8。](resources/diagrams/branch-decision-tree.zh-Hans.svg)
 

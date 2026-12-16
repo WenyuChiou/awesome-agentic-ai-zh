@@ -18,11 +18,12 @@ hide:
 
 # The AI Agent learning map
 
-Learn to use or build an **AI Agent** from scratch. Each lesson explains a key idea in plain language and gives you an exercise to try.
+Learn how an **AI Agent** works, step by step. Each chapter explains one idea in plain language, then walks you through an exercise.
 
-See how others build agents in [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-projects), or try a [**free course**](resources/courses.en.md).
+Explore [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-projects) and try a [**free course**](resources/courses.en.md) to apply what you learn at work or at home.
 
-Choose **A** to use an AI app such as [Meta Muse](https://muse.ai/). Choose **B** to build a personal assistant or design a workflow. New to programming? Start with [Python in Stage 0](stages/00-foundations.en.md#first-local-exercise).
+**Use an existing AI agent or build your own?**<br>
+Pick **A** for apps like [Meta Muse](https://muse.ai/) or **B** to build a personal assistant or design a workflow. New to coding? Start with [Python in Stage 0](stages/00-foundations.en.md#first-local-exercise).
 
 <div class="aaz-start-actions" markdown="1">
 
@@ -99,7 +100,7 @@ For the capstone, pass the self-checks through A3 on the terminal track (Track A
 
 ## What would you like to try first?
 
-Check a number in a literature review or turn meeting notes into a to-do list. Start with a task you know.
+For a literature review, ask for numbers and sources, then check the papers. Or turn meeting notes into a to-do list.
 
 <div class="aaz-role-links">
 <ul role="list">
