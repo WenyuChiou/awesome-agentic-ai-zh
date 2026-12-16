@@ -18,24 +18,25 @@ hide:
 
 # The AI Agent learning map
 
-Learn to use or build an **AI Agent** from scratch. Start with large language models. Each chapter has examples and exercises.
+Learn to use or build an **AI Agent** from scratch. Each lesson explains a key idea in plain language and gives you an exercise to try.
 
-**Try an assistant** to draft a reminder from a message. Or **build your own** in Python. Have it answer a question, then check the weather.
+See how others build agents in selected [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-projects), or follow along with a [**free course**](resources/courses.en.md).
+
+Choose **A** to use an AI app such as Meta Muse. Choose **B** to build a personal assistant or design a workflow. New to programming? Start with [Python in Stage 0](stages/00-foundations.en.md#first-local-exercise).
 
 <div class="aaz-start-actions" markdown="1">
 
-[Draft a reminder (no code)](branches/for-everyday-users.en.md#-first-exercise-turn-a-fictional-message-into-a-checkable-reminder){ .aaz-primary }
+[A · Draft a reminder (no code)](branches/for-everyday-users.en.md#-first-exercise-turn-a-fictional-message-into-a-checkable-reminder){ .aaz-primary }
+[B · Build with Python (Stage 1)](stages/01-llm-basics.en.md){ .aaz-build }
 [View the map](#course-map)
 [Plan a lesson](resources/study-plan.en.md)
 
 </div>
 </div>
 
-The message in the exercise says “by Friday” but gives no time. Check that the draft flags the missing time and that the reminder is still unsent. [Check calendar permissions](branches/for-everyday-users.en.md#agent-permissions)
-
 ## Course map
 
-Using an app? Try the reminder exercise above. New to programming? Start by [reading public data with Python](stages/00-foundations.en.md#first-local-exercise).
+App users can skip the terminal lessons. To edit files on your computer with an agent or write your own code, start with Stages 0–2.
 
 <div class="aaz-map-foundation" markdown="1">
 
@@ -56,7 +57,7 @@ Using an app? Try the reminder exercise above. New to programming? Start by [rea
 <div class="aaz-map-lane aaz-map-lane-a">
 <a href="tracks/cli/A1-cli-intro.en.md" class="aaz-map-track">
   <span class="aaz-map-letter">Track A</span>
-  <strong>Use an agent in a terminal</strong>
+  <strong>Use a terminal (optional)</strong>
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
 <ol class="aaz-map-stops" role="list">
@@ -86,6 +87,10 @@ Using an app? Try the reminder exercise above. New to programming? Start by [rea
 
 </div>
 
+**Try the app.** A friend says a poster is due “by Friday.” Check that the draft flags the missing time and stays unsent. [Check what your assistant can read or change before connecting a calendar.](branches/for-everyday-users.en.md#agent-permissions)
+
+Check the temperature, draft an alert, then wait for approval before sending it. Together these steps form a **workflow**.
+
 For the capstone, pass the self-checks through A3 on the terminal track (Track A) or all of Stages 0–8, including Stage 7.5, on the developer track (Track B). [See the capstone requirements.](CAPSTONE.en.md)
 
 [View the full illustration](resources/diagrams/banner.en.png)
@@ -94,7 +99,7 @@ For the capstone, pass the self-checks through A3 on the terminal track (Track A
 
 ## What would you like to try first?
 
-Pick one exercise. You can start before Stage 8.
+Check a number in a literature review or turn meeting notes into a to-do list. Start with a task you know.
 
 <div class="aaz-role-links">
 <ul role="list">
@@ -135,7 +140,7 @@ For example, ask it to find a time for a meeting. With permission to read your c
 
 ## What will you do in Stages 0–8?
 
-Both tracks include Stages 5 and 8. Stage 7.5 lets you compare more advanced approaches.
+The terminal and developer tracks both cover Stages 5 and 8. Stage 7.5 compares advanced approaches.
 
 <ul class="aaz-route-list aaz-catalog" role="list">
 <li><a href="stages/00-foundations.en.md" class="aaz-route-link">
@@ -201,6 +206,10 @@ Both tracks include Stages 5 and 8. Stage 7.5 lets you compare more advanced app
   </a></li>
 </ul>
 
+## Learning resources
+
+Look up a term in the [glossary](resources/glossary.en.md), explore [open-source projects in Stage 4](stages/04-agent-frameworks.en.md#-curated-projects) or try a [free course](resources/courses.en.md).
+
 ## AI tools and model providers
 
 <ul class="aaz-brand-links" role="list">
@@ -209,7 +218,7 @@ Both tracks include Stages 5 and 8. Stage 7.5 lets you compare more advanced app
 <li><a href="https://openai.com/codex/"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="resources/ui/brands/openai-dark.svg"><img class="aaz-brand-icon" src="resources/ui/brands/openai.svg" alt="" width="24" height="24"></picture> <strong>OpenAI</strong></a> · GPT models and Codex.</li>
 <li><a href="https://www.deepseek.com/"><img class="aaz-brand-icon" src="resources/ui/brands/deepseek.svg" alt="" width="24" height="24"> <strong>DeepSeek</strong></a> · Language models via API.</li>
 <li><a href="https://hermes-agent.nousresearch.com/docs/"><img class="aaz-brand-icon" src="resources/ui/brands/hermes-agent.svg" alt="" width="24" height="24"> <strong>Hermes Agent</strong></a> · Local AI assistant.</li>
-<li><a href="https://muse.ai/"><img class="aaz-brand-icon" src="resources/ui/brands/muse.webp" alt="" width="24" height="24" /> <strong>Meta Muse</strong></a> · Personal agent across apps.</li>
+<li><a href="https://muse.ai/"><img class="aaz-brand-icon" src="resources/ui/brands/muse.webp" alt="" width="24" height="24" /> <strong>Meta Muse</strong></a> · A personal assistant that connects to other apps.</li>
 <li><a href="https://grok.com/product/bot"><img class="aaz-brand-icon" src="resources/ui/brands/grok-bot.png" alt="" width="24" height="24" /> <strong>Grok Bot</strong></a> · Agent for multi-step work.</li>
 </ul>
 
