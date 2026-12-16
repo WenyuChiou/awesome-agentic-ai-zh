@@ -50,7 +50,7 @@
 - [连接日历前，先看助手可以读取或修改哪些数据](branches/for-everyday-users.zh-Hans.md#agent-permissions)。
 - 想用终端改文件？[到 A1 用命令行界面（CLI）改一行再还原](tracks/cli/A1-cli-intro.zh-Hans.md)。
 - 第一次写代码？从 [Stage 0](stages/00-foundations.zh-Hans.md) 开始，[用 Python 通过公开的应用程序编程接口（API）查询 GitHub 账号的关注者数量](stages/00-foundations.zh-Hans.md#first-local-exercise)。
-- 要安装终端助手，或让程序连上[大语言模型（LLM）](stages/01-llm-basics.zh-Hans.md)，请看[设置指南](resources/setup-guide.zh-Hans.md)。
+- 要安装终端助手（CLI Agent），或用 API 向[大语言模型（LLM）](stages/01-llm-basics.zh-Hans.md)提问，请看[设置指南](resources/setup-guide.zh-Hans.md)。
 
 <details markdown="1">
 <summary><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" alt=""> 展开：下载到本机</summary>

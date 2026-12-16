@@ -50,7 +50,7 @@ Learn to use or build an **AI Agent** from scratch. Start with large language mo
 - [Check what your assistant can read or change before connecting a calendar.](branches/for-everyday-users.en.md#agent-permissions)
 - Want to edit a file in a terminal? [Use the command-line interface (CLI) in A1 to change one line and undo it](tracks/cli/A1-cli-intro.en.md).
 - New to programming? Start at [Stage 0](stages/00-foundations.en.md) and [use Python to find a GitHub account’s follower count via its public application programming interface (API)](stages/00-foundations.en.md#first-local-exercise).
-- To install a terminal assistant or connect your program to a [large language model (LLM)](stages/01-llm-basics.en.md), see the [setup guide](resources/setup-guide.en.md).
+- To install a terminal assistant (CLI Agent) or ask a [large language model (LLM)](stages/01-llm-basics.en.md) a question through its API, see the [setup guide](resources/setup-guide.en.md).
 
 <details markdown="1">
 <summary><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" alt=""> Expand: clone it to your machine</summary>

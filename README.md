@@ -50,7 +50,7 @@
 - [連接行事曆前，先看助手可以讀取或修改哪些資料](branches/for-everyday-users.md#agent-permissions)。
 - 想用終端機改檔案？[到 A1 用命令列介面（CLI）改一行再還原](tracks/cli/A1-cli-intro.md)。
 - 第一次寫程式？從 [Stage 0](stages/00-foundations.md) 開始，[用 Python 透過公開的應用程式介面（API）查詢 GitHub 帳號的追蹤人數](stages/00-foundations.md#first-local-exercise)。
-- 要安裝終端機助手，或讓程式連上[大型語言模型（LLM）](stages/01-llm-basics.md)，請看[設定指南](resources/setup-guide.md)。
+- 要安裝終端機助手（CLI Agent），或用 API 向[大型語言模型（LLM）](stages/01-llm-basics.md)提問，請看[設定指南](resources/setup-guide.md)。
 
 <details markdown="1">
 <summary><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" alt=""> 展開：下載到本機</summary>
