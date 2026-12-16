@@ -210,6 +210,8 @@ Before an Agent creates or edits documents, back up the originals and check the 
 **Audience**: people who want to study how a standard Skill folder, `SKILL.md`, scripts, and resources work together.
 **Notes**: this is a Skills collection, not MCP. Preloading, installation, and support differ across Claude / Agent surfaces; check the repository and current host documentation before use.
 
+<small>Licenses for these four document skills checked · 2026-12-16 UTC</small>
+
 ### [haris-musa/excel-mcp-server](https://github.com/haris-musa/excel-mcp-server) ⭐⭐⭐⭐⭐
 
 <div align="center" markdown="1">

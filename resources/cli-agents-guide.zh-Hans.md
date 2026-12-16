@@ -63,6 +63,8 @@
 </table>
 </div>
 
+<small>Google 账号适用范围核查 · 2026-12-16 UTC</small>
+
 <details markdown="1">
 <summary>OpenRouter 与 Ollama 的补充说明</summary>
 
@@ -94,7 +96,7 @@ OpenRouter 是 Router，不列入上面的 9 个 coding CLI；它提供统一 AP
 - [OpenAI Codex CLI](https://learn.chatgpt.com/docs/codex/cli)
 - [OpenCode](https://opencode.ai/docs/) · [canonical repository](https://github.com/anomalyco/opencode)
 - [Antigravity CLI](https://antigravity.google/product/antigravity-cli) · 免费账号、Google AI Pro 和 Ultra 请用这个入口。
-- [Gemini CLI](https://geminicli.com/docs/)
+- [Gemini CLI](https://geminicli.com/docs/) <small>Google 账号适用范围核查 · 2026-12-16 UTC</small>
 - [goose](https://block.github.io/goose/) · [canonical repository](https://github.com/aaif-goose/goose)
 - [Aider](https://aider.chat/docs/)
 - [Hermes Agent](https://hermes-agent.nousresearch.com/docs/)

@@ -78,6 +78,8 @@ The notes say only “by Friday.” Check that the assistant spotted the extra t
 </tbody>
 </table>
 
+<small>Google account eligibility checked · 2026-12-16 UTC</small>
+
 ## 📚 Required Reading
 
 - [Claude Code Quickstart](https://code.claude.com/docs/en/quickstart) and [permissions](https://code.claude.com/docs/en/permissions)

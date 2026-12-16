@@ -210,6 +210,8 @@
 **適合誰**：想看標準 Skill 資料夾、`SKILL.md`、scripts 與 resources 如何合作的人。
 **備註**：這是 Skills 集合，不是 MCP。不同 Claude／Agent surface 的預載、安裝與支援方式不完全相同；使用前先看 repo 與目前 host 文件。
 
+<small>四項文件技能的授權查核 · 2026-12-16 UTC</small>
+
 ### [haris-musa/excel-mcp-server](https://github.com/haris-musa/excel-mcp-server) ⭐⭐⭐⭐⭐
 
 <div align="center" markdown="1">

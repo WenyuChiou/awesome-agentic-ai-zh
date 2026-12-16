@@ -45,6 +45,7 @@ def test_three_locale_license_boundaries():
         catalog = text("resources/mcp-skills-catalog", locale)
         skills = entry(catalog, "anthropics/skills")
         assert all(term in skills for term in ("Apache-2.0", "LICENSE.txt", "docx", "pdf", "pptx", "xlsx"))
+        assert "2026-12-16 UTC" in skills
         assert not any(term in skills for term in ("source-available", "No license file", "無 license 檔", "无 license 文件"))
         sentry = entry(catalog, "getsentry/toolkit")
         assert "FSL-1.1-Apache-2.0" in sentry and "Competing Use" in sentry

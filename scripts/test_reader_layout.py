@@ -280,6 +280,7 @@ def test_google_cli_guide_and_first_lesson_distinguish_accounts(suffix):
         assert "google-gemini.github.io/gemini-cli" not in text
         assert "https://antigravity.google/product/antigravity-cli" in text
         assert "Google AI Pro" in text and "Ultra" in text
+        assert "2026-12-16 UTC" in text.split("Google AI Pro", 1)[1].split("\n##", 1)[0]
         assert "Code Assist" in text and "Vertex AI" in text
         assert "https://geminicli.com/docs/" in text
 

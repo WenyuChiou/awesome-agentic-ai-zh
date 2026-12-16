@@ -64,6 +64,8 @@ The tool facts below are visible. Record the “checked on” date alongside you
 </table>
 </div>
 
+<small>Google account eligibility checked · 2026-12-16 UTC</small>
+
 <details markdown="1">
 <summary>More about OpenRouter and Ollama</summary>
 
@@ -95,7 +97,7 @@ OpenRouter is a Router, so it is not one of the 9 coding CLIs above; it provides
 - [OpenAI Codex CLI](https://learn.chatgpt.com/docs/codex/cli)
 - [OpenCode](https://opencode.ai/docs/) · [canonical repository](https://github.com/anomalyco/opencode)
 - [Antigravity CLI](https://antigravity.google/product/antigravity-cli) · Use this for free accounts, Google AI Pro and Ultra.
-- [Gemini CLI](https://geminicli.com/docs/)
+- [Gemini CLI](https://geminicli.com/docs/) <small>Google account eligibility checked · 2026-12-16 UTC</small>
 - [goose](https://block.github.io/goose/) · [canonical repository](https://github.com/aaif-goose/goose)
 - [Aider](https://aider.chat/docs/)
 - [Hermes Agent](https://hermes-agent.nousresearch.com/docs/)

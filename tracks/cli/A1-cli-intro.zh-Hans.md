@@ -75,6 +75,8 @@
 </tbody>
 </table>
 
+<small>Google 账号适用范围核查 · 2026-12-16 UTC</small>
+
 ## 📚 必读
 
 - [Claude Code Quickstart](https://code.claude.com/docs/en/quickstart) 和 [permissions](https://code.claude.com/docs/en/permissions)
