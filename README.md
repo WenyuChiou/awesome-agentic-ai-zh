@@ -25,9 +25,9 @@
 <a id="-這份地圖怎麼用"></a>
 ## <img class="course-symbol" src="resources/ui/course/goal.webp" width="28" height="28" alt=""> 這份地圖能幫你什麼？
 
-跟著這份地圖，你可以從零開始，有系統地學習 **AI Agent**。每一章都用白話解釋關鍵概念，再用實例帶你動手練習。
+跟著這份地圖，你可以一步步學會使用或打造 **AI Agent**。每章先用白話解釋一個概念，再帶你動手練習。
 
-你也可以參考精選的[**開源專案**](stages/04-agent-frameworks.md#-精選-projects)，跟著[**免費課程**](resources/courses.md)練習，把學到的技巧用在工作和生活中。
+想看別人怎麼做？可以參考精選的[**開源專案**](stages/04-agent-frameworks.md#-精選-projects)，或跟著[**免費課程**](resources/courses.md)解決工作和生活中的問題。
 
 <a id="-現在就開始"></a>
 ## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" alt=""> 現在就開始
@@ -63,7 +63,7 @@ cd awesome-agentic-ai-zh
 
 你告訴 **AI Agent**（AI 代理人）想達成的目標，它會判斷下一步，需要時就用工具。它會看結果決定要繼續、換個做法，還是停下來問你。例如，你請它找時間開會。只給它讀取行事曆的權限，它就能找出空檔，但不能寄出邀請。
 
-只用 App，可以直接[挑一個適合你的練習](#依工作或日常需要挑練習)。想用終端機或自己寫程式，先看 Stage 0–2。會用 Python 和 Git，可以先做 Stage 0 的自我檢查。
+只想用 App？直接[挑個練習](#依工作或日常需要挑練習)，可以跳過終端機課程。想讓助手用終端機改檔案，或想自己寫程式？從 Stage 0–2 開始。會用 Python 和 Git 的話，先做 Stage 0 的自我檢查。
 
 ### 共用基礎：Stage 0–2
 
@@ -81,7 +81,7 @@ cd awesome-agentic-ai-zh
 <a id="track-a使用-cli-agent-把工作做完"></a>
 ### Track A：使用現成的 Agent
 
-- **用 App 寫提醒。** 朋友只說「星期五前交海報」，沒說幾點。看看時間有沒有標成「待確認」，也要確認提醒還沒送出。 [連接行事曆前，先看助手可以讀取或修改哪些資料](branches/for-everyday-users.md#agent-permissions)。
+- **用 App 寫提醒。** 朋友傳來「星期五前交海報」。請助手寫一份提醒草稿。朋友沒說幾點，時間有沒有標成「待確認」？提醒是不是還沒送出？ [連接行事曆前，先看助手可以讀取或修改哪些資料](branches/for-everyday-users.md#agent-permissions)。
 - **想讓助手改檔案？** 下表是選修的終端機課程。[到 A1 用命令列介面（CLI）改一行再還原](tracks/cli/A1-cli-intro.md)。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track A 路線比較">
@@ -99,7 +99,7 @@ cd awesome-agentic-ai-zh
 
 ### Track B：從零打造 Agent
 
-先查氣溫，再寫通知，等你確認後才寄出。把這些步驟串起來，就是一個**工作流程（Workflow）**。
+讓助手先查氣溫，再寫一則天氣通知，等你確認後才寄出。這一連串步驟就是**工作流程（Workflow）**。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track B 路線比較">
 <table align="center">

@@ -25,9 +25,9 @@
 <a id="-how-to-use-this-roadmap"></a>
 ## <img class="course-symbol" src="resources/ui/course/goal.webp" width="28" height="28" alt=""> What will you learn?
 
-Learn how an **AI Agent** works, step by step. Each chapter explains one idea in plain language, then walks you through an exercise.
+Learn to use or build an **AI Agent**. Each chapter explains one idea in plain language. Then try an exercise.
 
-Explore [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-projects) and try a [**free course**](resources/courses.en.md) to apply what you learn at work or at home.
+Explore [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-projects) or try a [**free course**](resources/courses.en.md) to solve a problem at work or home.
 
 <a id="-start-now"></a>
 ## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" alt=""> Start now
@@ -63,7 +63,7 @@ cd awesome-agentic-ai-zh
 
 Give an **AI Agent** a goal. It chooses the next step, uses tools as needed and checks the result. It can keep going, try another approach or stop and ask you. With permission only to read your calendar, it can find a meeting time but can’t send invites.
 
-Using an app? [Pick a task](#choose-an-exercise-for-work-or-home). For coding or terminal work, start with Stages 0–2. Know Python and Git? Try the Stage 0 self-check.
+Using an app? [Pick a task](#choose-an-exercise-for-work-or-home). No terminal needed. To code or edit files in a terminal, start with Stages 0–2. Know Python and Git? Try the Stage 0 self-check.
 
 ### Shared foundations: Stages 0–2
 
@@ -81,7 +81,7 @@ Using an app? [Pick a task](#choose-an-exercise-for-work-or-home). For coding or
 <a id="track-a-get-work-done-with-a-cli-agent"></a>
 ### Track A: use an existing agent
 
-- **Try the app.** A friend says a poster is due “by Friday.” Check that the draft flags the missing time and stays unsent. [Check what your assistant can read or change before connecting a calendar.](branches/for-everyday-users.en.md#agent-permissions)
+- **Try the app.** A friend texts, “Poster due by Friday.” Ask your assistant to draft a reminder. Does it flag the missing time? Is it still unsent? [Check what your assistant can read or change before connecting a calendar.](branches/for-everyday-users.en.md#agent-permissions)
 - **Editing files?** The terminal lessons below are optional. [Use the command-line interface (CLI) to edit a line and undo it in A1](tracks/cli/A1-cli-intro.en.md).
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track A route comparison">
@@ -99,7 +99,7 @@ Using an app? [Pick a task](#choose-an-exercise-for-work-or-home). For coding or
 
 ### Track B: build an agent from scratch
 
-Check the temperature, draft an alert, then wait for approval before sending it. Together these steps form a **workflow**.
+Your agent checks the temperature, drafts an alert and waits for your OK to send it. That’s a **workflow**.
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track B route comparison">
 <table align="center">

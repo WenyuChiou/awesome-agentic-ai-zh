@@ -25,9 +25,9 @@
 <a id="-这份地图怎么用"></a>
 ## <img class="course-symbol" src="resources/ui/course/goal.webp" width="28" height="28" alt=""> 这份地图能帮你什么？
 
-跟着这份地图，你可以从零开始，系统地学习 **AI Agent**。每章先用通俗的话讲清关键概念，再用实例带你动手练习。
+跟着这份地图，你可以一步步学会使用或搭建 **AI Agent**。每章先用通俗的话解释一个概念，再带你动手练习。
 
-你也可以参考精选的[**开源项目**](stages/04-agent-frameworks.zh-Hans.md#-精选-projects)，跟着[**免费课程**](resources/courses.zh-Hans.md)练习，把学到的技巧用在工作和生活中。
+想看别人怎么做？可以参考精选的[**开源项目**](stages/04-agent-frameworks.zh-Hans.md#-精选-projects)，或跟着[**免费课程**](resources/courses.zh-Hans.md)解决工作和生活中的问题。
 
 <a id="-现在就开始"></a>
 ## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" alt=""> 现在就开始
@@ -63,7 +63,7 @@ cd awesome-agentic-ai-zh
 
 你告诉 **AI Agent**（AI 智能体）想达成的目标，它会判断下一步，需要时就用工具。它会根据结果决定要继续、换个做法，还是停下来问你。例如，你请它找时间开会。只给它读取日历的权限，它就能找出空档，但不能发送邀请。
 
-只用 App，可以直接[挑一个适合你的练习](#按工作或日常需求选练习)。想用终端或自己写代码，先看 Stage 0–2。会用 Python 和 Git，可以先做 Stage 0 的自测。
+只想用 App？直接[选个练习](#按工作或日常需求选练习)，可以跳过终端课程。想让助手用终端修改文件，或想自己写代码？从 Stage 0–2 开始。会用 Python 和 Git 的话，先做 Stage 0 的自测。
 
 ### 共用基础：Stage 0–2
 
@@ -81,7 +81,7 @@ cd awesome-agentic-ai-zh
 <a id="track-a使用-cli-agent-把工作做完"></a>
 ### Track A：使用现成的 Agent
 
-- **用 App 写提醒。** 朋友只说“星期五前交海报”，没说几点。看看时间有没有标成“待确认”，也要确认提醒还没发送。 [连接日历前，先看助手可以读取或修改哪些数据](branches/for-everyday-users.zh-Hans.md#agent-permissions)。
+- **用 App 写提醒。** 朋友发来一句“星期五前交海报”。请助手写一份提醒草稿。朋友没说几点，时间有没有标成“待确认”？提醒是不是还没发送？ [连接日历前，先看助手可以读取或修改哪些数据](branches/for-everyday-users.zh-Hans.md#agent-permissions)。
 - **想让助手改文件？** 下表是选修的终端课程。[到 A1 用命令行界面（CLI）改一行再还原](tracks/cli/A1-cli-intro.zh-Hans.md)。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track A 路线比较">
@@ -99,7 +99,7 @@ cd awesome-agentic-ai-zh
 
 ### Track B：从零打造 Agent
 
-先查气温，再写通知，等你确认后才发送。把这些步骤串起来，就是一个**工作流程（Workflow）**。
+让助手先查气温，再写一条天气通知，等你确认后才发送。这一连串步骤就是**工作流程（Workflow）**。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track B 路线比较">
 <table align="center">

@@ -18,9 +18,9 @@ hide:
 
 # The AI Agent learning map
 
-Learn how an **AI Agent** works, step by step. Each chapter explains one idea in plain language, then walks you through an exercise.
+Learn to use or build an **AI Agent**. Each chapter explains one idea in plain language. Then try an exercise.
 
-Explore [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-projects) and try a [**free course**](resources/courses.en.md) to apply what you learn at work or at home.
+Explore [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-projects) or try a [**free course**](resources/courses.en.md) to solve a problem at work or home.
 
 **Use an AI agent or build your own?**<br>
 Pick **A** for apps like [Meta Muse](https://muse.ai/) or **B** to build a personal assistant or design a workflow. New to coding? Start with [Python in Stage 0](stages/00-foundations.en.md#first-local-exercise).
@@ -37,7 +37,7 @@ Pick **A** for apps like [Meta Muse](https://muse.ai/) or **B** to build a perso
 
 ## Course map
 
-App users can skip the terminal lessons. To edit files on your computer with an agent or write your own code, start with Stages 0–2.
+Using an app? [Pick a task](#role-exercises). No terminal needed. To code or edit files in a terminal, start with Stages 0–2. Know Python and Git? Try the Stage 0 self-check.
 
 <div class="aaz-map-foundation" markdown="1">
 
@@ -88,15 +88,17 @@ App users can skip the terminal lessons. To edit files on your computer with an 
 
 </div>
 
-**Try the app.** A friend says a poster is due “by Friday.” Check that the draft flags the missing time and stays unsent. [Check what your assistant can read or change before connecting a calendar.](branches/for-everyday-users.en.md#agent-permissions)
+**Try the app.** A friend texts, “Poster due by Friday.” Ask your assistant to draft a reminder. Does it flag the missing time? Is it still unsent? [Check what your assistant can read or change before connecting a calendar.](branches/for-everyday-users.en.md#agent-permissions)
 
-Check the temperature, draft an alert, then wait for approval before sending it. Together these steps form a **workflow**.
+Your agent checks the temperature, drafts an alert and waits for your OK to send it. That’s a **workflow**.
 
 For the capstone, pass the self-checks through A3 on the terminal track (Track A) or all of Stages 0–8, including Stage 7.5, on the developer track (Track B). [See the capstone requirements.](CAPSTONE.en.md)
 
 [View the full illustration](resources/diagrams/banner.en.png)
 
 </div>
+
+<a id="role-exercises"></a>
 
 ## What would you like to try first?
 

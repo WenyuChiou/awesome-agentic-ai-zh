@@ -18,9 +18,9 @@ hide:
 
 # AI Agent 學習地圖
 
-跟著這份地圖，你可以從零開始，有系統地學習 **AI Agent**。每一章都用白話解釋關鍵概念，再用實例帶你動手練習。
+跟著這份地圖，你可以一步步學會使用或打造 **AI Agent**。每章先用白話解釋一個概念，再帶你動手練習。
 
-你也可以參考精選的[**開源專案**](stages/04-agent-frameworks.md#-精選-projects)，跟著[**免費課程**](resources/courses.md)練習，把學到的技巧用在工作和生活中。
+想看別人怎麼做？可以參考精選的[**開源專案**](stages/04-agent-frameworks.md#-精選-projects)，或跟著[**免費課程**](resources/courses.md)解決工作和生活中的問題。
 
 **想用現成的 AI Agent，還是自己做？**<br>
 用 [Meta Muse](https://muse.ai/) 這類 App，選 **A**。想做個人助手或設計工作流程，選 **B**。第一次寫程式？先從 [Stage 0](stages/00-foundations.md#first-local-exercise) 開始。
@@ -39,7 +39,7 @@ hide:
 
 ## 課程地圖
 
-只用 App 可以跳過終端機課程。想讓助手改電腦裡的檔案，或想自己寫程式，先看 Stage 0–2。
+只想用 App？直接[挑個練習](#role-exercises)，可以跳過終端機課程。想讓助手用終端機改檔案，或想自己寫程式？從 Stage 0–2 開始。會用 Python 和 Git 的話，先做 Stage 0 的自我檢查。
 
 <div class="aaz-map-foundation" markdown="1">
 
@@ -90,15 +90,17 @@ hide:
 
 </div>
 
-**用 App 寫提醒。** 朋友只說「星期五前交海報」，沒說幾點。看看時間有沒有標成「待確認」，也要確認提醒還沒送出。 [連接行事曆前，先看助手可以讀取或修改哪些資料](branches/for-everyday-users.md#agent-permissions)。
+**用 App 寫提醒。** 朋友傳來「星期五前交海報」。請助手寫一份提醒草稿。朋友沒說幾點，時間有沒有標成「待確認」？提醒是不是還沒送出？ [連接行事曆前，先看助手可以讀取或修改哪些資料](branches/for-everyday-users.md#agent-permissions)。
 
-先查氣溫，再寫通知，等你確認後才寄出。把這些步驟串起來，就是一個**工作流程（Workflow）**。
+讓助手先查氣溫，再寫一則天氣通知，等你確認後才寄出。這一連串步驟就是**工作流程（Workflow）**。
 
 想做結業專題？終端機路線（Track A）要通過從共用基礎到 A3 的自我檢查。開發路線（Track B）要通過 Stage 0–8，包含 Stage 7.5。[查看結業專題的條件](CAPSTONE.md)
 
 [看完整插圖](resources/diagrams/banner.png)
 
 </div>
+
+<a id="role-exercises"></a>
 
 ## 你想先試哪件事？
 
