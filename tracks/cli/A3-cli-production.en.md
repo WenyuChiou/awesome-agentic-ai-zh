@@ -17,15 +17,11 @@ After finishing, you can:
 
 ## 🧩 Three Core Terms First
 
-<div align="center" markdown="1">
+- **Model Context Protocol (MCP)** A standard for connecting an assistant to tools and data. A program called an MCP server provides the file reader. Connecting to it does not grant access to every file.
 
-| Core term | What it is, in plain language | How A3 uses it | What it is not |
-|:---|:---|:---|:---|
-| **Model Context Protocol (MCP)** | A standard for connecting assistants to tools and data | Read a practice folder through the program that provides the tool (MCP server) | A connection alone does not grant access to every file |
-| **Continuous Integration (CI)** | Check automatically that changes work together as people update a project | Check links when the test PR opens or changes. Report only in the job summary without editing files | A passing check still needs a person to review the change before merging |
-| **Observability** | Use records to see what the assistant did and where it went wrong | Record the provider, model, usage, cost, duration, result and any failure reason | A usage total alone tells you little. Don’t guess a cost you can’t verify |
+- **Continuous Integration (CI)** Automated checks test whether changes work together. Here the check runs when you open or update the test PR. It writes only to the job summary and leaves files alone. Have someone review the change before merging.
 
-</div>
+- **Observability** Use records to see what the assistant did and where it went wrong. Along with usage, record the provider, model, cost, duration, result and any failure reason. Don’t guess a cost you can’t verify.
 
 For the handout, use MCP to connect the file reader and CI to check links on each update. If a check missed a broken link, look at the run logs to find out why.
 

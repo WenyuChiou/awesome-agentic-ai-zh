@@ -1136,8 +1136,11 @@ def test_track_a_handoff_uses_real_files_and_two_different_comparisons(suffix: s
     }[suffix]
     goals = overview.split("## 🧩", 1)[0]
     assert tool in goals
-    ci_row = next(line for line in overview.splitlines() if line.startswith("| **") and "Continuous Integration" in line)
-    assert summary in ci_row
+    ci_definition = next(
+        line for line in overview.splitlines()
+        if line.startswith("- **") and "Continuous Integration" in line
+    )
+    assert summary in ci_definition
     files = a3.split('id="cli-9"', 1)[1].split('id="cli-10"', 1)[0]
     assert all(item in files for item in ("--read-only", "--confine-roots", "outside.txt", "hello.txt"))
     assert "mkdir -p" not in files and "-Force" not in files
@@ -1163,6 +1166,14 @@ def test_everyday_user_chooses_among_four_tools_by_task(locale: str) -> None:
         "zh-Hans": "按需要选一种就好",
     }[locale]
     assert choice_by_task in visible
+    # A closing punctuation mark before ** and a CJK letter after it leave
+    # visible asterisks in GitHub Markdown. Keep the comparison narrow too.
+    model = next(line for line in visible.splitlines() if "Large Language Model" in line or "large language model (LLM)" in line)
+    assert not re.search(r"）\*\*[\u4e00-\u9fff]", model)
+    entries = re.findall(r'<div class="reader-route-table"[^>]*>(.*?)</table>', visible, re.S)
+    assert len(entries) == 2
+    for section in entries:
+        assert section.count("<th>") == 2 and section.count("<td>") == 4
     assert "Tier 0" not in visible and "Tier 1" not in visible
     assert "Tier 2" not in visible and "Tier 3" not in visible
     for url in EVERYDAY_USER_REQUIRED_READING_URLS:

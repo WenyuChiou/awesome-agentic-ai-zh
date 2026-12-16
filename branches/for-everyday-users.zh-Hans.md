@@ -29,7 +29,7 @@
 - **Human Review（人工审查）**：你逐项核对草稿，修正后再决定是否采用。
 - **App／Connector（服务连接器）**：让助手查 Gmail、Drive 等服务。能做什么取决于产品和授权。
 - 在终端里，你可以用文字下命令。这种操作方式叫**命令行界面（Command-Line Interface，CLI）**。能在这里读文件、改文件或运行命令的助手叫 **CLI Agent**。先看计划，再核对改动。
-- **大语言模型（Large Language Model，LLM）**也能直接在你的电脑上运行。表里的 **Local LLM／Runtime** 分别指本地模型和运行环境。模型负责回答，运行环境是让它运行的软件。
+- **大语言模型（Large Language Model，LLM）** 也能直接在你的电脑上运行。表里的 **Local LLM／Runtime** 分别指本地模型和运行环境。模型负责回答，运行环境是让它运行的软件。
 - **Approval Gate（人工批准关卡）**：寄信、改文件等重要动作前，工具先停下来等你确认。
 
 <!-- connector-safety:start -->
@@ -79,10 +79,10 @@
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="聊天与连接器入口比较">
 <table align="center">
-  <thead><tr><th>入口</th><th>简单说</th><th>适合什么</th><th>动手前先做什么</th></tr></thead>
+  <thead><tr><th>工具</th><th>怎么用，先注意什么</th></tr></thead>
   <tbody>
-    <tr><td><strong>Chat surface</strong></td><td>打开一个对话框，请它先写草稿</td><td>写信、解释文章、整理公开信息</td><td>粘贴前先删掉私人信息，保留原文方便核对</td></tr>
-    <tr><td><strong>App／Connector</strong></td><td>让助手连接其他服务</td><td>搜索已授权的邮件、文件或日历</td><td>先看助手能读什么、改什么。修改内容或发邮件前，让它先问你</td></tr>
+    <tr><td><strong>Chat surface</strong></td><td>在聊天窗口写信、解释文章或整理公开信息。粘贴前删掉私人信息，保留原文方便核对。</td></tr>
+    <tr><td><strong>App／Connector</strong></td><td>连接邮箱、文件或日历，只开放这次要查的内容。修改内容或发邮件前，让助手先问你。</td></tr>
   </tbody>
 </table>
 </div>
@@ -90,10 +90,10 @@
 <a id="tier-2--cli-agent愿意学命令行的进阶用户"></a>
 <div class="reader-route-table" role="region" tabindex="0" aria-label="CLI 与本地模型入口比较">
 <table align="center">
-  <thead><tr><th>入口</th><th>简单说</th><th>适合什么</th><th>动手前先做什么</th></tr></thead>
+  <thead><tr><th>工具</th><th>怎么用，先注意什么</th></tr></thead>
   <tbody>
-    <tr><td><strong>CLI Agent</strong></td><td>在终端里工作的助手</td><td>重复整理文件或执行多步骤任务</td><td>只开放练习文件夹。先预览要运行的命令和文件改动，确认后再运行</td></tr>
-    <tr><td><strong>Local LLM／Runtime</strong></td><td>模型在自己的电脑里运行</td><td>离线实验，或不想把某些数据发给云端模型</td><td>确认用的是本地模型。云端模型、网页搜索和其他云端功能仍会联网</td></tr>
+    <tr><td><strong>CLI Agent</strong></td><td>在终端里整理一批文件或连续执行几个步骤。只开放练习文件夹，先看命令和预计的改动，再决定要不要运行。</td></tr>
+    <tr><td><strong>Local LLM／Runtime</strong></td><td>想离线练习或让数据留在电脑上，先确认用的是本地模型。云端模型、网页搜索和其他云端功能仍会联网。</td></tr>
   </tbody>
 </table>
 </div>

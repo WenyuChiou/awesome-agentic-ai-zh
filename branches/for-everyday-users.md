@@ -29,7 +29,7 @@
 - **Human Review（人工審查）**：你逐項核對草稿，修正後再決定是否採用。
 - **App／Connector（服務連接器）**：讓助手查 Gmail、Drive 等服務。能做什麼取決於產品和授權。
 - 在終端機裡，你可以用文字下指令。這種操作方式叫**命令列介面（Command-Line Interface，CLI）**。能在這裡讀檔、改檔或跑指令的助手叫 **CLI Agent**。先看計畫，再核對改動。
-- **大型語言模型（Large Language Model，LLM）**也能直接在你的電腦上執行。表裡的 **Local LLM／Runtime** 分別指本機模型和執行環境。模型負責回答，執行環境是讓它跑起來的軟體。
+- **大型語言模型（Large Language Model，LLM）** 也能直接在你的電腦上執行。表裡的 **Local LLM／Runtime** 分別指本機模型和執行環境。模型負責回答，執行環境是讓它跑起來的軟體。
 - **Approval Gate（人工核准關卡）**：寄信、改檔等重要動作前，工具先停下來等你確認。
 
 <!-- connector-safety:start -->
@@ -79,10 +79,10 @@
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="聊天與連接器入口比較">
 <table align="center">
-  <thead><tr><th>入口</th><th>簡單說</th><th>適合什麼</th><th>動手前先做什麼</th></tr></thead>
+  <thead><tr><th>工具</th><th>怎麼用，先注意什麼</th></tr></thead>
   <tbody>
-    <tr><td><strong>Chat surface</strong></td><td>打開一個對話框，請它先寫草稿</td><td>寫信、解釋文章、整理公開資料</td><td>貼上前先刪掉私人資料，保留原文方便核對</td></tr>
-    <tr><td><strong>App／Connector</strong></td><td>讓助手連上其他服務</td><td>搜尋已授權的郵件、檔案或行事曆</td><td>先看助手能讀什麼、改什麼。修改資料或寄信前，請它先問你</td></tr>
+    <tr><td><strong>Chat surface</strong></td><td>在對話框寫信、解釋文章或整理公開資料。貼上前刪掉私人資料，保留原文方便核對。</td></tr>
+    <tr><td><strong>App／Connector</strong></td><td>連上郵件、檔案或行事曆，只開放這次要查的資料。改資料或寄信前，讓助手先問你。</td></tr>
   </tbody>
 </table>
 </div>
@@ -90,10 +90,10 @@
 <a id="tier-2--cli-agent願意學命令列的進階使用者"></a>
 <div class="reader-route-table" role="region" tabindex="0" aria-label="CLI 與本機模型入口比較">
 <table align="center">
-  <thead><tr><th>入口</th><th>簡單說</th><th>適合什麼</th><th>動手前先做什麼</th></tr></thead>
+  <thead><tr><th>工具</th><th>怎麼用，先注意什麼</th></tr></thead>
   <tbody>
-    <tr><td><strong>CLI Agent</strong></td><td>在終端機裡工作的助手</td><td>重複整理檔案或執行多步驟任務</td><td>只開放練習資料夾。先預覽要執行的指令和檔案改動，確認後再執行</td></tr>
-    <tr><td><strong>Local LLM／Runtime</strong></td><td>模型在自己的電腦裡跑</td><td>離線實驗，或不想把某些資料傳給雲端模型</td><td>確認用的是本機模型。雲端模型、網頁搜尋和其他雲端功能仍會連網</td></tr>
+    <tr><td><strong>CLI Agent</strong></td><td>在終端機整理一批檔案或接著做幾個步驟。只開放練習資料夾，先看指令和預計的改動，再決定要不要執行。</td></tr>
+    <tr><td><strong>Local LLM／Runtime</strong></td><td>想離線練習或讓資料留在電腦上，先確認用的是本機模型。雲端模型、網頁搜尋和其他雲端功能仍會連網。</td></tr>
   </tbody>
 </table>
 </div>

@@ -80,10 +80,10 @@ Scheduling? [Compare two calendars](#agent-permissions). Editing? [Try a copy in
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Chat and connector entry comparison">
 <table align="center">
-  <thead><tr><th>Door</th><th>Plain explanation</th><th>Good for</th><th>Before it acts</th></tr></thead>
+  <thead><tr><th>Tool</th><th>Uses and precautions</th></tr></thead>
   <tbody>
-    <tr><td><strong>Chat surface</strong></td><td>Open a chat window and ask for a draft</td><td>Writing, explaining an article, or organizing public material</td><td>Remove private information before pasting. Keep the original for comparison.</td></tr>
-    <tr><td><strong>App／Connector</strong></td><td>Connect the assistant to another service</td><td>Searching authorized mail, files, or calendars</td><td>Check what the assistant can read and change. Require approval before edits or sending mail.</td></tr>
+    <tr><td><strong>Chat surface</strong></td><td>Draft a message, explain a passage or organize public information in chat. Remove private details before pasting and keep the original for comparison.</td></tr>
+    <tr><td><strong>App／Connector</strong></td><td>Search email, files or calendars. Grant access only to what you need. Require approval before changes or sending mail.</td></tr>
   </tbody>
 </table>
 </div>
@@ -91,10 +91,10 @@ Scheduling? [Compare two calendars](#agent-permissions). Editing? [Try a copy in
 <a id="tier-2--cli-agents-advanced-users-willing-to-learn-the-command-line"></a>
 <div class="reader-route-table" role="region" tabindex="0" aria-label="CLI and local model entry comparison">
 <table align="center">
-  <thead><tr><th>Door</th><th>Plain explanation</th><th>Good for</th><th>Before it acts</th></tr></thead>
+  <thead><tr><th>Tool</th><th>Uses and precautions</th></tr></thead>
   <tbody>
-    <tr><td><strong>CLI Agent</strong></td><td>An assistant that works in a terminal</td><td>Repeated file organization or multi-step tasks</td><td>Limit access to the practice folder. Preview commands and file changes before you approve them.</td></tr>
-    <tr><td><strong>Local LLM／Runtime</strong></td><td>The model runs on your own computer</td><td>Offline experiments or data you chose not to send to a cloud model</td><td>Check that you selected a local model. Cloud models, web search and other online features still connect to the internet.</td></tr>
+    <tr><td><strong>CLI Agent</strong></td><td>Organize files or run several steps in a terminal. Limit access to the practice folder. Review commands and proposed edits before running them.</td></tr>
+    <tr><td><strong>Local LLM／Runtime</strong></td><td>For offline work or to keep data on your computer, choose a local model. Cloud models, web search and other online features still use the internet.</td></tr>
   </tbody>
 </table>
 </div>
