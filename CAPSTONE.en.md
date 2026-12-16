@@ -23,7 +23,7 @@ After finishing a track, **build something yourself** — this file is not a tut
 
 **Brief**: Assemble a CLI-agent workflow **you will reuse**, automating something you currently do by hand.
 
-**Keep the handout example?** Turn [both A3 checks](tracks/cli/A3-cli-production.en.md#cli-10) into a pre-sharing review. Give your assistant a `README.md` with links. Ask for the file, link, evidence and next step. Save both reports so a classmate can repeat the checks. You decide when to share the handout.
+**Continuing the A3 handout exercise?** Ask the assistant to [check the handout link](tracks/cli/A3-cli-production.en.md#cli-10). Suppose `README.md` links to `handout.md`, but the file is missing. The first report should locate the link, name the missing file and suggest a fix. Fix it and check that the problem disappears. Save both reports so a classmate can repeat the checks. Share the handout yourself.
 
 **Requirements** (all mandatory):
 

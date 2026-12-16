@@ -28,8 +28,8 @@ Your friend says “by Friday.” The assistant writes “Friday at 3 p.m.” Wh
 - **Hallucination** — A claim that sounds real but lacks evidence. For example, “Friday” becomes “Friday at 3 pm.”
 - **Human Review** — You check each fact, correct mistakes and decide what to use.
 - **App／Connector** — A link to services like Gmail or Drive. Access depends on the product and permissions.
-- **CLI Agent** — A terminal assistant that can edit files or run commands. Check its plan and changes.
-- **Local LLM／Runtime** — The model answers on your computer. The runtime runs it.
+- A **command-line interface (CLI)** lets you type commands in a terminal. A **CLI Agent** can read or edit files and run commands there. Check its plan and review its changes.
+- A **large language model (LLM)** can also run directly on your computer. In the **Local LLM／Runtime** row, the model answers your question. The runtime is the software that runs the model.
 - **Approval Gate** — The tool waits for your OK before actions like sending mail or editing files.
 
 <!-- connector-safety:start -->
@@ -72,16 +72,18 @@ Scheduling? [Compare two calendars](#agent-permissions). Editing? [Try a copy in
 
 <a id="where-to-start-4-tiers-by-how-hands-on-are-you"></a>
 <a id="tier-recommendations-for-everyday-users"></a>
-## 🚪 Choose one of four doors for the job
+<a id="-choose-one-of-four-doors-for-the-job"></a>
 
-**These four doors are not levels.** Chat is enough for a draft. Pick another door to fetch data or edit files.
+## 🚪 Which tool should I use to draft a message, check a calendar or edit a file?
+
+**Pick the tool that fits the job.** A chat window is enough to draft a message. Give the assistant calendar access only if it needs to check your schedule.
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Chat and connector entry comparison">
 <table align="center">
   <thead><tr><th>Door</th><th>Plain explanation</th><th>Good for</th><th>Before it acts</th></tr></thead>
   <tbody>
-    <tr><td><strong>Chat surface</strong></td><td>Open a conversation box and ask for a draft</td><td>Writing, explaining an article, or organizing public material</td><td>Remove Private Data and prepare a checkable Source</td></tr>
-    <tr><td><strong>App／Connector</strong></td><td>Open a door from chat to another service</td><td>Searching authorized mail, files, or calendars</td><td>Check read and write permissions; keep human confirmation for every write action</td></tr>
+    <tr><td><strong>Chat surface</strong></td><td>Open a chat window and ask for a draft</td><td>Writing, explaining an article, or organizing public material</td><td>Remove private information before pasting. Keep the original for comparison.</td></tr>
+    <tr><td><strong>App／Connector</strong></td><td>Connect the assistant to another service</td><td>Searching authorized mail, files, or calendars</td><td>Check what the assistant can read and change. Require approval before edits or sending mail.</td></tr>
   </tbody>
 </table>
 </div>
@@ -91,8 +93,8 @@ Scheduling? [Compare two calendars](#agent-permissions). Editing? [Try a copy in
 <table align="center">
   <thead><tr><th>Door</th><th>Plain explanation</th><th>Good for</th><th>Before it acts</th></tr></thead>
   <tbody>
-    <tr><td><strong>CLI Agent</strong></td><td>An assistant that works in a terminal</td><td>Repeated file organization or multi-step tasks</td><td>Limit the folder; inspect the preview／dry-run, command, and diff before approval</td></tr>
-    <tr><td><strong>Local LLM／Runtime</strong></td><td>The model runs on your own computer</td><td>Offline experiments or data you chose not to send to a cloud model</td><td>Choose a local model; cloud models, web search, and cloud features still use the network</td></tr>
+    <tr><td><strong>CLI Agent</strong></td><td>An assistant that works in a terminal</td><td>Repeated file organization or multi-step tasks</td><td>Limit access to the practice folder. Preview commands and file changes before you approve them.</td></tr>
+    <tr><td><strong>Local LLM／Runtime</strong></td><td>The model runs on your own computer</td><td>Offline experiments or data you chose not to send to a cloud model</td><td>Check that you selected a local model. Cloud models, web search and other online features still connect to the internet.</td></tr>
   </tbody>
 </table>
 </div>
@@ -146,7 +148,7 @@ What lacks support?
 
 It lists compatible assistants. Does it promise identical answers? No. Try a guide you want to learn next.
 
-App users can stop here or [try a writing sample](../tracks/cli/A2-cli-workflow.en.md#style-practice).
+Want a draft that sounds more like you? [Give the assistant a writing sample](../tracks/cli/A2-cli-workflow.en.md#style-practice) and see how closely it follows your style.
 
 <a id="required-reading"></a>
 ## 📖 Required reading
@@ -271,7 +273,7 @@ Common problems:
 - The answer invents missing facts: make the job smaller and say, “If it is unknown, put it under Needs confirmation.”
 - A connector cannot find data: check permissions in the original service, the plan, the workspace administrator, and the supported surface.
 - A local model is slow: try a smaller model; “it runs” does not mean “it answers correctly.”
-- You do not know which door to choose: do the first exercise in a Chat surface. Open another door only when you truly need external-service access, file changes, or offline work.
+- Not sure which tool to use? Try the first exercise in a chat window (Chat surface). Return to the table if you need calendar access, file edits or offline use.
 
 </details>
 

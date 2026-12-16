@@ -38,7 +38,7 @@ Stage 2 提过，缺了数据就别让模型猜。这次，模型会请你的程
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">怎么回答</th><td><a id="agent-loopagent-执行循环"></a><strong>Agent Loop（Agent 执行循环）</strong></td><td>看完结果，决定要回答还是再查一次。</td><td>程序每次都得检查请求，到了次数上限就停。</td></tr>
-<tr><td><a id="reactreasoning--acting"></a><strong>ReAct（Reasoning + Acting）</strong></td><td>决定下一步，做了再看结果。</td><td>查到摄氏温度后，再决定是否换算成华氏。只记录动作（action）和观察结果（observation）。</td></tr>
+<tr><td><a id="reactreasoning--acting"></a><strong>ReAct（Reasoning + Acting）</strong></td><td>决定下一步，做了再看结果。</td><td>查到摄氏温度后，再决定要不要换算成华氏。只记下做了什么（action）和工具返回了什么（observation）。</td></tr>
 <tr><td><a id="structured-output结构化输出"></a><strong>Structured Output（结构化输出）</strong></td><td>把已有的数据填进固定字段。</td><td>把台北和 26°C 分开填。格式对，数字仍可能错。拒答或回答不完整时要另外处理。</td></tr>
 </tbody>
 </table>

@@ -328,7 +328,7 @@ Path A 兩輪的 API 費用是 `$0`。Path B 先設 `$0.05` 上限。輸出突�
 
 它們不能互相代替。資料不夠時，光改 prompt 沒用；流程不可靠時，要修 harness。
 
-想分辨 OpenRouter 怎麼轉送模型請求、OpenCode 和 Pi 怎麼協助改程式，可以看[開發者路線](../branches/for-developer.md)。
+要把問題送給不同的模型，可以用 OpenRouter。想請助手改程式，可以用 OpenCode 或 Pi。[到開發者路線看例子](../branches/for-developer.md)。
 
 </details>
 
@@ -338,8 +338,6 @@ Path A 兩輪的 API 費用是 `$0`。Path B 先設 `$0.05` 上限。輸出突�
 - [ ] 我能用同一組六題比較修改前後。
 - [ ] 我一次只改一件事，並留下分數。
 - [ ] 我知道資料不足或需要採取行動時，不能只靠 prompt。
-
-**接下來，選一件你想做的事。**
 
 - 用現成的助手辦事 → [比對兩個人的空檔，決定能讓助手做什麼](../branches/for-everyday-users.md#agent-permissions)。
 - 用終端機改檔案 → [到 A1 改一行，再還原](../tracks/cli/A1-cli-intro.md)。

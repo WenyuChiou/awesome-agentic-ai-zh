@@ -13,7 +13,7 @@
 
 ## 何時可以跳過這個階段
 
-**只想用現成的 AI 助手？** 可以直接[練習寫一則提醒](../branches/for-everyday-users.md#reminder-practice)，不用裝軟體。
+**只想用現成的 AI 助手？** 可以直接[練習寫一則提醒](../branches/for-everyday-users.md#reminder-practice)，不用安裝 Python 或 Git。
 
 **想自己寫程式？** 如果已經做得到下面四件事，就從 [Stage 1 — LLM 基礎](01-llm-basics.md) 開始。
 

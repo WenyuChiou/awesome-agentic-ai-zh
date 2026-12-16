@@ -354,7 +354,7 @@ py -3.11 -m venv .venv
 
 如果還分不清哪一步該由誰決定，回看選擇圖就好，不用重讀 19 列比較表。
 
-沿著開發路線（Track B）進入 [Stage 5 — Claude Code Ecosystem](05-claude-code-ecosystem.md)，從 [5.5](05-claude-code-ecosystem.md#55--subagentsclaude-code-原生-multi-agent-機制-2025-新功能) 讀到 5.8。下一步，看看怎麼把查資料的工作交給另一個助手。
+寫旅遊簡介時，可以請另一個助手查景點的開放時間。走開發路線（Track B），接著讀 [Stage 5 — Claude Code Ecosystem](05-claude-code-ecosystem.md) 的 [5.5](05-claude-code-ecosystem.md#55--subagentsclaude-code-原生-multi-agent-機制-2025-新功能) 到 5.7，試著分工。想把助手接進程式，再讀 5.8。
 
 <details markdown="1">
 <summary>💡 展開疑難排解與後續路由</summary>

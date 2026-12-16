@@ -18,9 +18,9 @@ hide:
 
 # AI Agent 学习地图
 
-**AI Agent**（AI 智能体）能根据你的目标，在你允许的范围内，自己判断下一步并采取行动。
+这份地图带你从零开始学 **AI Agent**。课程从大语言模型的基础讲起，每章都有示例和练习。
 
-学会**交代任务**、**核对结果**，让 AI 分担重复的工作。哪些事要先问过你，由你决定。
+你可以先**用现成的助手**把消息整理成提醒。想**自己做一个助手**？跟着 Python 示例，先让它回答问题，再教它查天气。
 
 <div class="aaz-start-actions" markdown="1">
 
@@ -31,13 +31,13 @@ hide:
 </div>
 </div>
 
-提醒练习里只说“星期五前交”。助手有没有把时间标为“待确认”？再确认它只写了草稿，没发送。 [了解个人 Agent 的权限](branches/for-everyday-users.zh-Hans.md#agent-permissions)
+提醒练习里，朋友只说“星期五前交海报”，没说几点。草稿里的时间应该是“待确认”，提醒也还没发送。 [查看日历的读写权限](branches/for-everyday-users.zh-Hans.md#agent-permissions)
 
 <a id="course-map"></a>
 
 ## 课程地图
 
-用 App 核对完提醒，就完成第一题了。想写代码？[用 Python 读取公开数据](stages/00-foundations.zh-Hans.md#first-local-exercise)。
+只想用 App，可以直接试上面的提醒练习。第一次写代码，从[用 Python 读取公开数据](stages/00-foundations.zh-Hans.md#first-local-exercise)开始。
 
 <div class="aaz-map-foundation" markdown="1">
 
@@ -45,7 +45,7 @@ hide:
 
 <ol class="aaz-map-stops" role="list">
 <li><a href="stages/00-foundations.zh-Hans.md"><span class="aaz-glyph aaz-glyph--setup" aria-hidden="true"></span><span><span class="aaz-map-number">0</span> 基础准备</span></a></li>
-<li><a href="stages/01-llm-basics.zh-Hans.md"><span class="aaz-glyph aaz-glyph--model" aria-hidden="true"></span><span><span class="aaz-map-number">1</span> LLM 基础</span></a></li>
+<li><a href="stages/01-llm-basics.zh-Hans.md"><span class="aaz-glyph aaz-glyph--model" aria-hidden="true"></span><span><span class="aaz-map-number">1</span> 语言模型</span></a></li>
 <li><a href="stages/02-prompt-engineering.zh-Hans.md"><span class="aaz-glyph aaz-glyph--prompt" aria-hidden="true"></span><span><span class="aaz-map-number">2</span> 提示设计</span></a></li>
 </ol>
 
@@ -88,7 +88,7 @@ hide:
 
 </div>
 
-Stage 8 建议接在 A3 后，完成 A3 就可以开始 Track A 的结业项目。Stage 7.5 是进阶选读，Track B 的结业项目要求完成这一站。 [查看结业项目的进入条件](CAPSTONE.zh-Hans.md)
+想做结业项目？终端路线（Track A）要通过从共用基础到 A3 的自测。开发路线（Track B）要通过 Stage 0–8，包含 Stage 7.5。[查看结业项目的条件](CAPSTONE.zh-Hans.md)
 
 [看完整插图](resources/diagrams/banner.zh-Hans.png)
 
@@ -123,78 +123,82 @@ Stage 8 建议接在 A3 后，完成 A3 就可以开始 Track A 的结业项目�
 </ul>
 </div>
 
-AI 做完后，记得自己检查一次。
+拿助手的回答对照原文。例如，会议记录没写负责人，待办清单就不该多出一个名字。
 
 <div class="aaz-definition-anchor"><a id="-先懂一件事ai-agent-是什么"></a></div>
 
 ## 先懂一件事：AI Agent 是什么？
 
-**AI Agent**（AI 智能体）是能为了人的目标，自己判断下一步并采取行动的 AI 系统。人给它目标后，它会读取当前情况、需要时使用工具，再根据结果继续、修正、停止，或把控制权交还给人；它可以自动替人完成工作，但只能在规则和权限内行动。
+你告诉 **AI Agent**（AI 智能体）想达成的目标，它会自己判断下一步，需要时就用工具帮你做事。看过结果后，它会决定要继续、换个做法，还是停下来问你。
 
-## 从 Stage 0 到 Stage 8，另有 Stage 7.5 阅读站
+例如，你请它找个时间开会。如果你只给它读取日历的权限，它就能列出空档，但不能替你发送邀请。
 
-两条路线都会用到 Stage 5 和 8。Stage 7.5 是进阶选读。
+<a id="从-stage-0-到-stage-8另有-stage-75-阅读站"></a>
+
+## 从 Stage 0 到 Stage 8，各章会做什么？
+
+两条路都会学到 Stage 5 和 Stage 8。想深入比较不同做法，可以加读 Stage 7.5。
 
 <ul class="aaz-route-list aaz-catalog" role="list">
 <li><a href="stages/00-foundations.zh-Hans.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 0</span>
     <span class="aaz-route-title">基础准备</span>
-    <span class="aaz-route-result">用 Python 读数据，再用 Git 保存成果。</span>
+    <span class="aaz-route-result">用 Python 查 GitHub 账号的关注者数量，再用 Git 保存程序。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/01-llm-basics.zh-Hans.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 1</span>
-    <span class="aaz-route-title">LLM 基础</span>
-    <span class="aaz-route-result">理解语言模型，挑一个适合练习的模型。</span>
+    <span class="aaz-route-title">语言模型</span>
+    <span class="aaz-route-result">选一个模型，写几行代码问它一个问题。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/02-prompt-engineering.zh-Hans.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 2</span>
     <span class="aaz-route-title">Prompt 设计</span>
-    <span class="aaz-route-result">把需求讲清楚，让模型照着做。</span>
+    <span class="aaz-route-result">同一题加上示例再问一次，看看答案有什么不同。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 
 <li><a href="stages/03-tool-use-and-hello-agent.zh-Hans.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 3</span>
     <span class="aaz-route-title">工具使用与第一个 Agent Loop</span>
-    <span class="aaz-route-result">写一个会选工具、看结果的 AI 帮手。</span>
+    <span class="aaz-route-result">写一个会先确认城市，再查天气的助手。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/04-agent-frameworks.zh-Hans.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 4</span>
     <span class="aaz-route-title">Workflow Graph 与 Agent 框架</span>
-    <span class="aaz-route-result">让程序遇到不同情况时走不同路线。</span>
+    <span class="aaz-route-result">写旅游简介前，先判断要不要查资料。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/05-claude-code-ecosystem.zh-Hans.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 5</span>
     <span class="aaz-route-title">Claude Code 生态</span>
-    <span class="aaz-route-result">用工具、技能与分工组成工作流程。</span>
+    <span class="aaz-route-result">把常用步骤写成一份操作卡（Skill），让助手下次也能照着做。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/06-memory-rag.zh-Hans.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 6</span>
     <span class="aaz-route-title">记忆与文档检索</span>
-    <span class="aaz-route-result">让 Agent 查得到文档，也能记住以后有用的信息。</span>
+    <span class="aaz-route-result">让助手查公告回答开馆时间，并记住你喜欢的回答顺序。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/07-multi-agent-production.zh-Hans.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 7</span>
-    <span class="aaz-route-title">Agent Production Engineering</span>
-    <span class="aaz-route-result">测试 Agent，看懂错误，让流程能安全停止或继续。</span>
+    <span class="aaz-route-title">Agent 上线工程（Agent Production Engineering）</span>
+    <span class="aaz-route-result">检查摘要有没有写错，等人确认后再发送。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/07.5-advanced-agentic-concepts.zh-Hans.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 7.5</span>
     <span class="aaz-route-title">进阶概念（选读）</span>
-    <span class="aaz-route-result">根据实际需要判断要不要加入进阶设计。</span>
+    <span class="aaz-route-result">加一道检查，再问一次同样的问题，看看错误有没有变少。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/08-agent-interfaces.zh-Hans.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 8</span>
-    <span class="aaz-route-title">Agent 界面</span>
-    <span class="aaz-route-result">选择让人使用 Agent 的方式。</span>
+    <span class="aaz-route-title">Agent 操作界面</span>
+    <span class="aaz-route-result">让助手打开指定网页，检查网址对不对。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 </ul>

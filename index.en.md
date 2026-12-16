@@ -18,9 +18,9 @@ hide:
 
 # The AI Agent learning map
 
-An **AI Agent** can decide what to do next and act on your goal within the limits you set.
+Learn to use or build an **AI Agent** from scratch. Start with large language models. Each chapter has examples and exercises.
 
-Learn to **delegate routine work** and **check the results**. You decide when your agent needs to ask first.
+**Try an assistant** to draft a reminder from a message. Or **build your own** in Python. Have it answer a question, then check the weather.
 
 <div class="aaz-start-actions" markdown="1">
 
@@ -31,11 +31,11 @@ Learn to **delegate routine work** and **check the results**. You decide when yo
 </div>
 </div>
 
-In the reminder exercise, “by Friday” gives no exact time. Did the assistant flag the missing time and leave the draft unsent? [Personal agent permissions](branches/for-everyday-users.en.md#agent-permissions)
+The message in the exercise says “by Friday” but gives no time. Check that the draft flags the missing time and that the reminder is still unsent. [Check calendar permissions](branches/for-everyday-users.en.md#agent-permissions)
 
 ## Course map
 
-Checked the reminder in the app? You’ve finished the first exercise. Want to code? [Read public data with Python](stages/00-foundations.en.md#first-local-exercise).
+Using an app? Try the reminder exercise above. New to programming? Start by [reading public data with Python](stages/00-foundations.en.md#first-local-exercise).
 
 <div class="aaz-map-foundation" markdown="1">
 
@@ -43,7 +43,7 @@ Checked the reminder in the app? You’ve finished the first exercise. Want to c
 
 <ol class="aaz-map-stops" role="list">
 <li><a href="stages/00-foundations.en.md"><span class="aaz-glyph aaz-glyph--setup" aria-hidden="true"></span><span><span class="aaz-map-number">0</span> Set up</span></a></li>
-<li><a href="stages/01-llm-basics.en.md"><span class="aaz-glyph aaz-glyph--model" aria-hidden="true"></span><span><span class="aaz-map-number">1</span> LLM basics</span></a></li>
+<li><a href="stages/01-llm-basics.en.md"><span class="aaz-glyph aaz-glyph--model" aria-hidden="true"></span><span><span class="aaz-map-number">1</span> Language models</span></a></li>
 <li><a href="stages/02-prompt-engineering.en.md"><span class="aaz-glyph aaz-glyph--prompt" aria-hidden="true"></span><span><span class="aaz-map-number">2</span> Prompts</span></a></li>
 </ol>
 
@@ -86,7 +86,7 @@ Checked the reminder in the app? You’ve finished the first exercise. Want to c
 
 </div>
 
-Stage 8 is recommended after A3. You can start the Track A capstone after A3. Stage 7.5 is advanced reading and is required for the Track B capstone. [See the capstone requirements](CAPSTONE.en.md)
+For the capstone, pass the self-checks through A3 on the terminal track (Track A) or all of Stages 0–8, including Stage 7.5, on the developer track (Track B). [See the capstone requirements.](CAPSTONE.en.md)
 
 [View the full illustration](resources/diagrams/banner.en.png)
 
@@ -121,78 +121,82 @@ Pick one exercise. You can start before Stage 8.
 </ul>
 </div>
 
-Check the AI’s work before you use it.
+Compare the answer with the source. For example, if the meeting notes don’t say who owns a task, the assistant shouldn’t assign it to anyone.
 
 <div class="aaz-definition-anchor"><a id="-first-what-is-an-ai-agent"></a></div>
 
 ## First: what is an AI Agent?
 
-An **AI Agent** is an AI system that can decide what to do next and take action toward a person's goal. Once given a goal, it reads the current situation, uses tools when needed, then continues, corrects course, stops, or hands control back based on the result. It can do work automatically on a person's behalf, but only within clear rules and permissions.
+Give an **AI Agent** a goal. It decides what to do next, uses tools when needed, and checks the result. It can keep going, try another approach, or stop and ask you.
 
-## Stage 0 through Stage 8, plus the Stage 7.5 reading stop
+For example, ask it to find a time for a meeting. With permission to read your calendar only, it can list free times but can’t send invitations.
 
-Both tracks use Stages 5 and 8. Stage 7.5 is optional advanced reading.
+<a id="stage-0-through-stage-8-plus-the-stage-75-reading-stop"></a>
+
+## What will you do in Stages 0–8?
+
+Both tracks include Stages 5 and 8. Stage 7.5 lets you compare more advanced approaches.
 
 <ul class="aaz-route-list aaz-catalog" role="list">
 <li><a href="stages/00-foundations.en.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 0</span>
     <span class="aaz-route-title">Foundations</span>
-    <span class="aaz-route-result">Read data with Python and save your work with Git.</span>
+    <span class="aaz-route-result">Use Python to find a GitHub account’s follower count. Save your code with Git.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/01-llm-basics.en.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 1</span>
-    <span class="aaz-route-title">LLM basics</span>
-    <span class="aaz-route-result">Understand language models and pick one to practice with.</span>
+    <span class="aaz-route-title">Language models</span>
+    <span class="aaz-route-result">Choose a model and write a few lines of code to ask it a question.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/02-prompt-engineering.en.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 2</span>
     <span class="aaz-route-title">Prompt design</span>
-    <span class="aaz-route-result">Describe what you want so the model can follow it.</span>
+    <span class="aaz-route-result">Add an example to the same question and compare the answers.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 
 <li><a href="stages/03-tool-use-and-hello-agent.en.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 3</span>
     <span class="aaz-route-title">Tool Use &amp; Your First Agent Loop</span>
-    <span class="aaz-route-result">Build an AI helper that picks a tool and checks the result.</span>
+    <span class="aaz-route-result">Build an assistant that checks the city before looking up the weather.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/04-agent-frameworks.en.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 4</span>
     <span class="aaz-route-title">Workflow Graphs &amp; Agent Frameworks</span>
-    <span class="aaz-route-result">Send the program down different paths in different situations.</span>
+    <span class="aaz-route-result">Decide whether to look up information before drafting a travel guide.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/05-claude-code-ecosystem.en.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 5</span>
     <span class="aaz-route-title">Claude Code ecosystem</span>
-    <span class="aaz-route-result">Build a workflow with tools, skills, and delegated tasks.</span>
+    <span class="aaz-route-result">Write a reusable checklist (Skill) the assistant can follow next time.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/06-memory-rag.en.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 6</span>
     <span class="aaz-route-title">Memory and document retrieval</span>
-    <span class="aaz-route-result">Help your agent find documents and remember useful information.</span>
+    <span class="aaz-route-result">Use a notice to answer a question about opening hours. Remember which detail the reader wants first.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/07-multi-agent-production.en.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 7</span>
     <span class="aaz-route-title">Agent Production Engineering</span>
-    <span class="aaz-route-result">Test the agent, understand errors, and stop or resume runs safely.</span>
+    <span class="aaz-route-result">Check a summary for errors and wait for someone to approve it before sending.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/07.5-advanced-agentic-concepts.en.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 7.5</span>
     <span class="aaz-route-title">Advanced concepts (optional)</span>
-    <span class="aaz-route-result">Decide when your agent needs a more advanced design.</span>
+    <span class="aaz-route-result">Add a check and try the same questions again. Count how many errors remain.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/08-agent-interfaces.en.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 8</span>
     <span class="aaz-route-title">Agent interfaces</span>
-    <span class="aaz-route-result">Choose how people will use your agent.</span>
+    <span class="aaz-route-result">Have the assistant open a specific page and check its web address.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 </ul>

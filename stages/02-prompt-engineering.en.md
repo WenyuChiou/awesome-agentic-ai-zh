@@ -341,7 +341,7 @@ Think of them as three different questions:
 
 They cannot replace one another. When data is missing, changing only the prompt will not help. When the process is unreliable, fix the harness.
 
-See the [developer path](../branches/for-developer.en.md) to learn how OpenRouter routes model requests and how OpenCode and Pi help you edit code.
+OpenRouter can route a request to different models. OpenCode and Pi can help you edit code. [See examples on the developer path.](../branches/for-developer.en.md)
 
 </details>
 
@@ -351,8 +351,6 @@ See the [developer path](../branches/for-developer.en.md) to learn how OpenRoute
 - [ ] I can use the same six questions to compare before and after.
 - [ ] I change one thing at a time and keep the score.
 - [ ] I know that a prompt alone is not enough when data is missing or action is needed.
-
-**Pick what you want to do next.**
 
 - Use an assistant → [Compare two schedules and decide what the assistant may do](../branches/for-everyday-users.en.md#agent-permissions).
 - Edit files in a terminal → [Change one line in A1 and undo it](../tracks/cli/A1-cli-intro.en.md).

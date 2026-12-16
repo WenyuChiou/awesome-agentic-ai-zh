@@ -4,16 +4,16 @@
 
 > [← Stage 5 — Track A core](../../stages/05-claude-code-ecosystem.en.md#-entry-requirements-and-reading-paths) · **Track A: CLI Power User** Stop 3 (final core stop)
 
-Can you spot a broken link before a classmate shares the handout? On [GitHub](../../stages/00-foundations.en.md), a **pull request (PR)** asks others to review a change. Let your assistant check a test PR. A person decides what to fix and whether to merge.
+A classmate is about to share a handout. Can you spot a broken link before it goes out? On [GitHub](../../stages/00-foundations.en.md), you open a **pull request (PR)** to ask others to review a change. Have the assistant check links in a test PR. You decide how to fix any broken links and whether to merge the change into the project.
 
 ## 📌 Learning Goals
 
 After finishing, you can:
 
-- Give an **MCP** server only one safe scope.
-- Use **CI** (Continuous Integration) to run an automatic check on a test **PR** (Pull Request) and leave feedback for a person to review.
-- Use **Observability** to understand the usage, time, and result left by one run.
-- Hand the A2 Skill to a teammate and let them rerun it safely.
+- Limit the file-reading tool to the practice folder. Verify that it refuses to read a file outside it.
+- Check links automatically in a test PR and leave suggestions for a classmate.
+- Fix the link, check again and compare both reports. How long did each take? How much text did the model read and write? Which problems did it find?
+- Share your instructions (Skill) from A2 so a classmate can repeat the checks.
 
 ## 🧩 Three Core Terms First
 
@@ -21,13 +21,13 @@ After finishing, you can:
 
 | Core term | What it is, in plain language | How A3 uses it | What it is not |
 |:---|:---|:---|:---|
-| **MCP (Model Context Protocol)** | A standard adapter that connects an agent to external tools or data | Give a server only one demo folder or read-only tool | Not automatically safe; permissions still decide what it can touch |
-| **CI (Continuous Integration)** | A checkpoint that runs automatically when a push or PR appears | Run one read-only review automatically on a test PR | Not an auto-merge button that skips human review |
-| **Observability** | A receipt plus dashcam recording that keeps what happened | Record provider, model, usage, time, result, and failure reason | Not just one total-token number or a guess about unavailable cost |
+| **Model Context Protocol (MCP)** | A standard for connecting assistants to tools and data | Read a practice folder through the program that provides the tool (MCP server) | A connection alone does not grant access to every file |
+| **Continuous Integration (CI)** | Check automatically that changes work together as people update a project | Check links when the test PR opens or changes. Report only in the job summary without editing files | A passing check still needs a person to review the change before merging |
+| **Observability** | Use records to see what the assistant did and where it went wrong | Record the provider, model, usage, cost, duration, result and any failure reason | A usage total alone tells you little. Don’t guess a cost you can’t verify |
 
 </div>
 
-The three terms appear together but are not the same thing: MCP connects tools, CI decides when to run automatically, and observability records the evidence after a run.
+For the handout, use MCP to connect the file reader and CI to check links on each update. If a check missed a broken link, look at the run logs to find out why.
 
 ## Follow the safety ladder first
 
