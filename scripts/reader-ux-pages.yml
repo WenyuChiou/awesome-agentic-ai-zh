@@ -2218,9 +2218,9 @@ pages:
           en: {term: Router, label: "Router"}
           zh-Hans: {term: Router, label: "Router（路由器）"}
         - id: coding-agent
-          zh-TW: {term: Coding agent, label: "Coding agent（程式工作台）"}
-          en: {term: Coding agent, label: "Coding agent (coding workbench)"}
-          zh-Hans: {term: Coding agent, label: "Coding agent（编程工作台）"}
+          zh-TW: {term: Coding agent, label: "Coding agent（程式代理）"}
+          en: {term: Coding agent, label: "Coding agent"}
+          zh-Hans: {term: Coding agent, label: "Coding agent（程序代理）"}
         - id: local-runtime
           zh-TW: {term: Local runtime, label: "Local runtime（本機模型引擎）"}
           en: {term: Local runtime, label: "Local runtime (local model engine)"}

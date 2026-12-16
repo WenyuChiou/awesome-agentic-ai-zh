@@ -25,14 +25,14 @@ AI 编程助手像一个会读文件、改代码、运行命令的队友。它�
 <a id="coding-agents"></a>
 ## 🧩 八个核心词
 
-- **IDE／Surface（集成开发环境／操作界面）**：IDE 是写代码的工作台；Surface 是操作工具的入口，例如 CLI、IDE、desktop 或 cloud。同一工具可以有多个 Surface，看起来像 IDE 不代表它只能在 IDE 中工作。
-- **Coding Agent／Harness（程序代理／代理运行框架）**：Coding Agent 会读代码、使用工具、修改文件并根据结果继续。Harness 把模型、工具、规则与执行循环连接起来。两者常在同一产品中，但含义不同。
-- **Provider／Router（供应商／路由器）**：Provider 提供模型服务；Router 把请求发送给一个或多个 Provider。Router 不是模型，也不会管理 repo 权限。
-- **Model／Runtime（模型／运行环境）**：Model 生成下一步内容；Runtime 让模型在本机或服务中运行。本地 Runtime 不等于会改代码的代理。
-- **Sandbox（沙箱）**：运行代码的有限区域，能缩小出错范围，但不是百分之百的保证。
-- **Approval（人工批准）**：高风险操作前由人明确许可。Test 通过不等于自动获得 push、merge 或 deploy 权限。
-- **Diff／Rollback（差异／回滚）**：Diff 显示改了什么；Rollback 撤回不想要的改动。先读 Diff，才知道回滚应触及哪些文件。
-- **Eval／Observability（评测／可观测性）**：Eval 用固定案例测质量；Observability 保存执行中的 trace、log、成本与错误。
+- **IDE／Surface（集成开发环境／操作界面）**：你可以在 IDE 中写代码、找错误。Surface 指你在哪里操作助手，比如终端、编辑器或网页。能在 IDE 中使用，不代表它只能在 IDE 中工作。
+- **Coding Agent／Harness（程序代理／代理运行框架）**：程序代理会读取文件、用工具改代码，再看运行结果。Harness 把模型、工具和规则连在一起。只开放读取权限时，助手就不能写入文件。两者常在同一产品中，但含义不同。
+- **Provider／Router（供应商／路由器）**：供应商提供模型服务。路由器负责把请求转给合适的供应商。项目的文件权限要另外设置。
+- **Model／Runtime（模型／运行环境）**：模型生成文字或代码。运行环境让模型在你的电脑或服务器上运行。装好运行环境，还得另外接入工具才能修改文件。
+- **Sandbox（沙箱）**：限制程序能访问哪些文件和网站。限制越宽松，出错时可能影响的范围就越大。
+- **Approval（人工批准）**：测试通过后，推送（push）、合并（merge）或部署（deploy）前，仍要先征得同意。
+- **Diff／Rollback（差异／回滚）**：先看 Diff，确认哪些文件改了什么。需要回滚时，先确认会撤销哪些更改，再执行 Rollback。
+- **Eval／Observability（评测／可观测性）**：用同一组案例评测结果。想知道哪一步出了错，就查执行轨迹、日志、费用和错误信息。
 
 ### 不要混淆 OpenCode、Pi、OpenRouter 与 Ollama
 

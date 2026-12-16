@@ -432,7 +432,7 @@ The **Lethal Trifecta** describes an Agent that can read private data, encounter
 
 ### CLI Agent
 
-A **CLI Agent** is an Agent / Harness that reads files, edits files, and runs commands from a terminal. Claude Code, Codex, OpenCode, Pi, Aider, and Gemini CLI fit this identity; the workbench is not the LLM inside it.
+A **CLI Agent** is an assistant you use in a terminal. Examples include Claude Code, Codex, OpenCode, Pi, Aider, and Gemini CLI. The model (LLM) suggests a course of action. The assistant uses tools to read files, edit them, or run commands within the permissions you grant.
 
 ### BYO API Key (Bring Your Own)
 

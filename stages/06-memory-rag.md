@@ -253,7 +253,7 @@ python starter.py
 
 ### [Agent Memory：只記值得記、允許記、能刪掉的事](../resources/agent-memory.md)
 
-**換個對話就忘了？** 先想想你希望助手記住什麼。記住「我喜歡簡短的回答」這項偏好，屬於**語意記憶（Semantic Memory）**。記住「我上次查過星光館」這件事，屬於**情節記憶（Episodic Memory）**。記住「先找公告，再核對時間」這套做法，則是**程序性記憶（Procedural Memory）**。
+**換個對話就忘了？** 先想想你希望助手記住什麼。記住「我喜歡簡短的回答」這項偏好，屬於**語意記憶（Semantic Memory）**。記住「我上次查過星光館」這件事，屬於**情節記憶（Episodic Memory）**。記住做事的步驟，例如「先找公告，再核對時間」，就是 **Procedural Memory**。
 
 接著學怎麼更新、刪除記憶，讓過期的資料失效，並把不同人的資料分開。
 

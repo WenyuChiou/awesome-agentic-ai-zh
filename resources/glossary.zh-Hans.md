@@ -432,7 +432,7 @@
 
 ### CLI Agent
 
-**CLI Agent** 是在终端中读取文件、修改文件和执行命令的 Agent／Harness。Claude Code、Codex、OpenCode、Pi、Aider 和 Gemini CLI 都属于这一类；它是工作台，不是里面的 LLM。
+**CLI Agent** 是你在终端里操作的助手，比如 Claude Code、Codex、OpenCode、Pi、Aider 和 Gemini CLI。模型（LLM）提出做法，助手在你允许的范围内用工具读取文件、修改文件或执行命令。
 
 ### BYO API Key（Bring Your Own）
 

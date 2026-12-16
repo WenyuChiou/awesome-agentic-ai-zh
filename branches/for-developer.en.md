@@ -25,14 +25,14 @@ After this exercise, try answering four questions.
 <a id="coding-agents"></a>
 ## 🧩 Eight core terms
 
-- **IDE／Surface (Integrated Development Environment / interface)**: an IDE is a code workbench; a Surface is where you operate a tool, such as CLI, IDE, desktop, or cloud. One tool can have many Surfaces; looking like an IDE does not mean it only works in an IDE.
-- **Coding Agent／Harness**: a Coding Agent reads code, uses tools, edits files, and continues from results. A Harness connects model, tools, rules, and execution loops. They may be in one product but are not the same thing.
-- **Provider／Router**: a Provider supplies model services; a Router sends requests to one or more Providers. A Router is not a model and does not manage repo permissions.
-- **Model／Runtime**: a Model generates the next content; a Runtime runs it locally or in a service. A local Runtime is not a coding agent.
-- **Sandbox**: a limited area for running code. It reduces the blast radius but is not a perfect guarantee.
-- **Approval**: a person explicitly permits a high-risk action. A passing Test does not grant push, merge, or deploy permission.
-- **Diff／Rollback**: a Diff shows what changed; Rollback reverses the unwanted change. Read the Diff first so you know which files Rollback should touch.
-- **Eval／Observability**: Eval tests quality with fixed cases; Observability records traces, logs, cost, and errors during execution.
+- **IDE／Surface (Integrated Development Environment / interface)**: You write and debug code in an IDE. A surface is where you interact with the assistant, such as a terminal, editor, or web page. Seeing it in an IDE does not mean it only works in an IDE.
+- **Coding Agent／Harness**: The agent reads files, edits code with tools, and checks the result. The harness connects the model and tools and enforces rules such as read-only access. They may be in one product but are not the same thing.
+- **Provider／Router**: The provider runs a model service. The router forwards requests to a suitable provider. You set file permissions separately.
+- **Model／Runtime**: The model generates text or code. The runtime runs it on your computer or a server. Editing files requires tools too.
+- **Sandbox**: Limits which files and sites a program can access. Broader access means a mistake can affect more of your work.
+- **Approval**: Even when tests pass, get permission before you push, merge, or deploy.
+- **Diff／Rollback**: Read the diff to see what changed in each file. Before rolling back, check which changes you would undo.
+- **Eval／Observability**: Evaluate results with the same set of test cases. To find where something went wrong, check traces, logs, costs, and errors.
 
 ### Do not mix up OpenCode, Pi, OpenRouter, and Ollama
 

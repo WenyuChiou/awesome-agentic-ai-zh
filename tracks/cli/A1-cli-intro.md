@@ -50,13 +50,13 @@
 
 <div align="center" markdown="1">
 
-| 核心詞 | 它是什麼、像什麼 | A1 怎麼用 | 不是什麼 |
+| 核心詞 | 它負責什麼 | A1 怎麼用 | 留意什麼 |
 |:---|:---|:---|:---|
-| **LLM（大型語言模型）** | 產生文字或程式碼的模型，像工作台裡負責想答案的大腦 | Claude、GPT、Gemini 都是模型家族 | 不會自己管理 repo、檔案權限或帳單 |
-| **Provider API（模型服務入口）** | 讓工具向一家模型服務送出請求的門 | Anthropic API、OpenAI API、Gemini API 會處理認證與計費 | 不是會改檔的 coding agent |
-| **Router（路由器）** | 把同一個請求轉給不同 provider 的轉運站 | [OpenRouter](https://openrouter.ai/docs/faq) 可集中 API、routing 與 usage | 不是 LLM，也不管理你的檔案權限 |
-| **Coding agent（程式工作台）** | 能在終端機讀檔、改檔與執行命令的工作台 | Claude Code、Codex、OpenCode、Pi 都屬於這一類 | 裡面用的模型、provider 與 sandbox 要另外確認 |
-| **Local runtime（本機模型引擎）** | 在自己的電腦跑模型的引擎，像把模型發動起來的馬達 | [Ollama](https://github.com/ollama/ollama) 可讓支援它的 agent 呼叫本機模型 | 不是 coding agent，不會自己讀 repo |
+| **LLM（大型語言模型）** | 根據文字產生回答或程式碼。這次它會比對兩行，指出原文沒寫「15:00」 | Claude、GPT、Gemini 都是模型家族 | 不會自己管理 repo、檔案權限或帳單 |
+| **Provider API（模型服務入口）** | 讓程式把問題送給模型，再取得回答 | Anthropic API、OpenAI API、Gemini API 會處理認證與計費 | 不是會改檔的 coding agent |
+| **Router（路由器）** | 依設定選擇模型服務，轉送請求 | [OpenRouter](https://openrouter.ai/docs/faq) 提供統一的 API，可選擇服務並查看用量 | 不是 LLM，也不管理你的檔案權限 |
+| **Coding agent（程式代理）** | 用工具讀檔、改檔或執行指令。這次只讓它讀副本，列出建議 | Claude Code、Codex、OpenCode、Pi 都屬於這一類 | 先確認模型、服務商，以及沙箱（sandbox）允許讀寫哪些檔案 |
+| **Local runtime（本機模型引擎）** | 讓模型在自己的電腦上執行 | [Ollama](https://github.com/ollama/ollama) 可讓支援它的 agent 呼叫本機模型 | 不是 coding agent，不會自己讀 repo |
 
 </div>
 

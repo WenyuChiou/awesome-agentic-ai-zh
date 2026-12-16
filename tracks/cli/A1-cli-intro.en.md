@@ -53,13 +53,13 @@ The notes say only “by Friday.” Check that the assistant spotted the extra t
 
 <div align="center" markdown="1">
 
-| Core term | What it is, in plain language | How A1 uses it | What it is not |
+| Core term | What it does | How A1 uses it | What to check |
 |:---|:---|:---|:---|
-| **LLM (Large Language Model)** | The model that generates text or code, like the brain that thinks of answers in a workbench | Claude, GPT, and Gemini are model families | It does not manage the repo, file permissions, or billing |
-| **Provider API (model-service entry point)** | The door that lets a tool send a request to one model service | Anthropic, OpenAI, and Gemini APIs handle authentication and billing | It is not a coding agent that edits files |
-| **Router** | A transfer station that sends the same request to different providers | [OpenRouter](https://openrouter.ai/docs/faq) can centralize API, routing, and usage | It is not an LLM and does not manage file permissions |
-| **Coding agent (coding workbench)** | A workbench that can read files, edit files, and run commands in the terminal | Claude Code, Codex, OpenCode, and Pi are in this group | Its model, provider, and sandbox still need separate checks |
-| **Local runtime (local model engine)** | An engine that runs a model on your own computer, like a motor starting the model | [Ollama](https://github.com/ollama/ollama) lets compatible agents call a local model | It is not a coding agent and does not read a repo by itself |
+| **LLM (Large Language Model)** | Generates text or code. Here it compares the two lines and points out that the original never mentions 15:00 | Claude, GPT, and Gemini are model families | It does not manage the repo, file permissions, or billing |
+| **Provider API (model-service entry point)** | Lets software send a question to a model and get the answer back | Anthropic, OpenAI, and Gemini APIs handle authentication and billing | It is not a coding agent that edits files |
+| **Router** | Forwards the request to a model provider based on your settings | [OpenRouter](https://openrouter.ai/docs/faq) offers one API for choosing a provider and tracking usage | It is not an LLM and does not manage file permissions |
+| **Coding agent** | Uses tools to read or edit files and run commands. Here it can only read the copy and suggest changes | Claude Code, Codex, OpenCode, and Pi are in this group | Check the model, provider, and which files the sandbox lets the agent read or edit |
+| **Local runtime (local model engine)** | Runs the model on your computer | [Ollama](https://github.com/ollama/ollama) lets compatible agents call a local model | It is not a coding agent and does not read a repo by itself |
 
 </div>
 
