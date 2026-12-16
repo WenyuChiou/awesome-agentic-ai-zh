@@ -51,7 +51,7 @@
   <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">平台与项目</th><td><strong>GitHub</strong></td><td>分享程序码、工具、教材与线上资源的平台，许多开源项目在这里协作。</td><td>公开不代表一定是开源；要查看授权。</td></tr>
     <tr><td><strong>Git</strong></td><td>记录文件版本的工具，可以在自己的电脑上使用。</td><td>Git 与 GitHub 是不同的东西。</td></tr>
-    <tr><td><strong>Repository（Repo）</strong></td><td>存放一个项目文件及版本记录的地方，也叫仓库。</td><td>本页项目就是一个 repository。</td></tr>
+    <tr><td><strong>Repository（Repo）</strong></td><td>仓库用来保存项目的文件和版本记录。</td><td>你正在读的这份教材就放在一个 repository 里。</td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">认识项目</th><td><strong>README</strong></td><td>项目的介绍文件，通常说明用途和如何开始。</td><td>先读它，找到学习入口。</td></tr>
@@ -59,11 +59,11 @@
     <tr><td><strong>Issue</strong></td><td>项目中用来讨论问题、建议或待办事项的页面。</td><td>先观察，不必发表。</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">修改与协作</th><td><strong>Branch</strong></td><td>一条独立的修改工作线；<strong>main</strong> 常是大家共用的主要工作线。</td><td>可先在自己的工作线修改。</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">修改与协作</th><td><strong>Branch</strong></td><td>你可以在自己的分支上修改文件，不会影响大家共用的主分支（通常叫 <strong>main</strong>）。</td><td>例如，先在自己的分支上改错字。</td></tr>
     <tr><td><strong>Commit</strong></td><td>像替项目拍一张有说明的快照，保存选定的修改与作者、时间、说明、识别码（hash）。</td><td>编辑器的储存不等于 commit；历史可以分支。</td></tr>
     <tr><td><strong>Push</strong></td><td>把本地的版本记录推送到 GitHub 的对应分支。</td><td>推送到自己的分支，main 不会跟着改。</td></tr>
     <tr><td><strong>Pull Request（PR）</strong></td><td>提出一组修改，让其他人检查并讨论是否接受。</td><td>提出 PR 不代表修改已合并。</td></tr>
-    <tr><td><strong>Merge</strong></td><td>把一条工作线的修改合并到另一条工作线。</td><td>检查并同意后，才能将修改合进 main。</td></tr>
+    <tr><td><strong>Merge</strong></td><td>把一个分支上的修改合并到另一个分支。</td><td>等大家看过并同意修改，再合并到 main。</td></tr>
   </tbody>
 </table>
 </div>
@@ -80,7 +80,7 @@
 
 例如你改好了文档里的一个错别字，要怎么请大家一起看？
 
-1. <strong>Branch（分支）</strong>：开一条自己的修改工作线。
+1. <strong>Branch（分支）</strong>　先创建自己的分支，这样改错字时就不会动到 `main`。
 2. <strong>修改与保存</strong>：改好文件，保存并检查。
 3. <strong>git add／Staging Area（暂存区）</strong>：选出这次要记录的修改。
 4. <strong>Commit（版本记录）</strong>：在电脑留下一笔修改记录。
@@ -151,8 +151,8 @@ git pull --ff-only
 - <strong>① PR 标题与编号</strong>：这个修改提案的编号。
 - <strong>② 来源分支（from）</strong>：修改从这条分支来。
 - <strong>③ 目标分支（into）</strong>：修改要合进 main。
-- <strong>④ 讨论、版本、检查、差异</strong>：看讨论、版本、检查和差异。
-- <strong>⑤ 已合并（Merged）</strong>：紫色 Merged：已合并。
+- <strong>④ 讨论、版本、检查、差异</strong>　切换标签页，看看大家讨论了什么、提交了哪些修改、检查有没有通过，以及文件改了哪几行。
+- <strong>⑤ 已合并（Merged）</strong>　紫色的 Merged 表示这次修改已经合并到目标分支。
 
 **3. Issue：提出问题。** [Issue #314 原页](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues/314)
 
@@ -281,7 +281,7 @@ git --version
 只做你还不熟的项目：
 
 1. **Python：** 把主要练习 URL 里的 `torvalds` 换成自己的 GitHub 账号或其他公开账号。确认程序仍能读出 `login` 和 `followers`。
-2. **Git：** 创建一个新 branch（不直接修改原版本的工作线），修改输出文字，再做一次 commit。接着把练习放到自己的远程 Git 项目，并运行 `git push`。
+2. **Git** 练习。新建一个分支（branch），修改输出文字，再提交一次（commit）。把自己的远程仓库设为 `origin`，首次上传这个分支时用 `git push -u origin HEAD`。
 3. **命令行：** 创建 `src`、`tests`、`docs` 三个文件夹。从不同路径运行主要练习，并找出 `result.txt` 实际写到哪里。
 4. **JSON：** 把 API 响应保存成文件，找出 `name`、`public_repos` 和 `followers` 三个字段。
 5. **YAML：** 创建一个含有 `username` 和 `output_file` 的小配置文件，练习缩进、字符串和布尔值。YAML 对空格很敏感。不要使用 Tab 缩进。
@@ -349,9 +349,9 @@ Token 就像程序使用的临时钥匙。拿到它的人可能以你的身份�
 
 ## 🎯 精选学习资源
 
-需要补哪一项能力时，再找对应入口。不用把 18 个资源全部读完。
+这 18 份资源都可以选读。想补哪个主题，就从那一组挑一份来看。
 
-`推荐度` 是学习优先顺序，不是 GitHub 的热门数字。按照项目规则，⭐⭐⭐⭐⭐ 代表“没有它就会卡住”；下面都是补充资源，所以诚实使用 ⭐⭐⭐⭐（强烈推荐）或 ⭐⭐⭐（扎实参考），不用假五星。
+`推荐度` 告诉你先看哪一份，和 GitHub 上的人气无关。⭐⭐⭐⭐⭐ 留给做练习时一定会用到的教材。下表都是补充资料，建议先看 ⭐⭐⭐⭐（强烈推荐），有需要再查 ⭐⭐⭐（参考资料）。
 
 <table align="center">
   <thead><tr><th scope="col">主题</th><th scope="col">资源</th><th scope="col">适合谁</th><th scope="col">推荐度</th><th scope="col">为什么推荐／备注</th></tr></thead>

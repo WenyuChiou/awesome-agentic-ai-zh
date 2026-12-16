@@ -6,7 +6,7 @@
 
 ← Back to [Stage 6 — Memory & RAG](../../../stages/06-memory-rag.en.md#exercise-3-chunking-comparison)
 
-**Chunking** means cutting a long document into a few small boxes. Boxes that are too big bury the detail; boxes that are too small cut the meaning in half.
+**Chunking** splits a long document into passages. Long passages can bury details. Short ones may cut a sentence in half. Try different lengths and see which helps you find a complete answer.
 
 ## 📌 Learning goals
 

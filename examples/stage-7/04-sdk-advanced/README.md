@@ -4,7 +4,7 @@
 
 # 進階選修：一邊顯示答案，一邊確認 Cache
 
-**Streaming**讓答案分段出現；**Prompt caching**讓相同的長前綴有機會被重用。兩者解決不同問題。
+**串流輸出（Streaming）**讓你在回答寫完前就能讀到前幾個字。**提示詞快取（Prompt caching）**則讓模型服務有機會重用先前處理過的相同開頭，例如一大段重複的指令。
 
 對應 [Stage 7 — Agent 上線工程：可測、可看、可停、可恢復](../../../stages/07-multi-agent-production.md) 選修 B。Streaming 與 Cache 是體驗／成本技巧，不取代 Approval、Checkpoint 或 Recovery。
 

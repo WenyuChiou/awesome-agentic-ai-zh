@@ -114,14 +114,14 @@ Stage 3 的一次来回是 `model → tool call → execute → tool result → 
 <a id="什么时候真的需要-multi-agent不要硬上"></a>
 ### 什么时候**真的**需要 Multi-Agent（不要硬上）
 
-先用一个 Agent。只有出现下面的证据，再考虑增加角色：
+先用一个 Agent 试做。想增加角色时，先检查下面几件事。
 
-- 任务真的能拆成彼此较独立的工作，而且每份工作有清楚输出。
-- 不同角色需要不同工具、权限或 context，分开能降低混乱。
-- 多个方向可以同时探索，最后也有明确的合并与验证方法。
-- 你的 eval 显示多 Agent 比单 Agent 更可靠，增加的 token、延迟与调试成本值得。
+- 工作能拆开做吗？你能说清楚每个角色要交出什么吗？
+- 不同角色需要的工具、权限或背景信息（context）有什么不同？分开后能减少哪些混淆？
+- 哪些工作可以同时做？最后由谁汇总和核对结果？
+- 用同一组题目评测（eval）时，多个 Agent 比一个更可靠吗？这样的提升值得多消耗一些 token，把更多时间花在等待和调试上吗？
 
-没有这些证据时，一个 Agent 加好工具、好 context 与有限循环通常更容易测试。多 Agent 不保证比较准，也不保证比较快。
+如果还看不出分工的好处，先给一个 Agent 准备好工具和必要的背景信息，再给循环设一个次数上限。这样通常更容易测试。多用几个 Agent 也未必会更准或更快。
 
 <details markdown="1">
 <summary>展开 Anthropic／Cognition 证据与成本限制</summary>
@@ -174,7 +174,7 @@ Stage 3 的一次来回是 `model → tool call → execute → tool result → 
 
 </div>
 
-Ollama 练习先从 LangGraph 或 CrewAI 路线开始。不要因为工具清单超过某个固定数字就换框架；先用 eval 看 context、选错率与延迟是否真的恶化。
+用 Ollama 练习时，先选 LangGraph 或 CrewAI。工具变多后，用同一组题目再测一次，看看上下文多占了多少空间、模型是不是更常选错工具、回答要等多久。再根据结果决定要不要换框架。
 
 <details markdown="1">
 <summary>展开进阶 tool patterns</summary>
@@ -210,7 +210,7 @@ py -3.11 -m venv .venv
 
 ### 练习 2：多 agent 角色分配
 
-**成果**：让 researcher、writer 与 reviewer 各做一件清楚的事，并看见每次交接的输出。
+**成果**　研究员（Researcher）查资料，作者（Writer）根据资料写稿，审稿人（Critic）核对事实，检查语气是否合适。你能指出每一步交给下一个角色的是什么。
 
 ```powershell
 Set-Location (git rev-parse --show-toplevel)
@@ -242,7 +242,7 @@ py -3.11 -m venv .venv
 
 ### 练习 4：CodeAct vs JSON tool
 
-**CodeAct** 是让模型写代码当 action。它像请助手自己写一把临时工具，灵活性高，但模型生成的程序一律视为不可信，必须放在 sandbox 或受限环境，不能直接在主机任意执行。
+**CodeAct** 让模型写一段代码来完成眼前的任务。你可以用这种方式处理现有工具做不到的事。模型生成的代码一律视为不可信，只能在沙箱（sandbox）或其他受限环境中运行，不能直接放到主机上任意运行。
 
 **成果**：用同一题比较受限 CodeAct 与 JSON tool call，说出哪一条更容易验证。
 
@@ -258,7 +258,7 @@ py -3.11 -m venv .venv
 
 ### 练习 5：类型安全 agent
 
-**Type-safe（类型安全）** 像先画好表格格子，再检查每格放对数据。Pydantic 可以验证 Structured Output 的形状与范围；它不能保证答案内容一定是真的。
+**Type-safe（类型安全）** 要求每个字段的数据都符合指定的类型。例如，这一题的 `confidence` 要填数字。Pydantic 还会检查这个数字是否介于 0 和 1 之间。即使 Structured Output 通过检查，你还是得核对答案是否正确。
 
 **成果**：让 Pydantic AI 返回 `answer`、`confidence` 与 `sources`，并亲眼看到不合规数据被拒绝。
 

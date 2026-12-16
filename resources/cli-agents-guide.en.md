@@ -4,7 +4,7 @@
 
 > [← Back to the main path README](../README.en.md) · [A1: Safely run your first small task](../tracks/cli/A1-cli-intro.en.md)
 
-This reference doc organizes 9 terminal CLIs around “what do you want to do now?” and checkable official sources. It does not score tools or choose an entry point by popularity or subjective ranking; first identify the role, then choose based on your provider, sign-in method, and safety boundaries.
+Want help writing code in a terminal? This guide uses official documentation to compare 9 command-line tools (CLIs) by task. Check which model providers each supports, how you sign in and which actions you can restrict. The tools are grouped by use, with no popularity ranking.
 
 ## First separate the roles: an agent is not a model or API
 
@@ -14,7 +14,7 @@ This reference doc organizes 9 terminal CLIs around “what do you want to do no
 </thead>
 <tbody>
 <tr><th scope="row">LLM</th><td>Generates text, code, or tool calls</td><td>Claude, GPT, Gemini</td><td>The model does not automatically have access to files on your computer</td></tr>
-<tr><th scope="row">Provider API</th><td>Provides requests, authentication, and billing for one model provider</td><td>Anthropic API, OpenAI API, Gemini API</td><td>An API is not a terminal workbench</td></tr>
+<tr><th scope="row">Provider API</th><td>Handles model requests, authentication and billing</td><td>Anthropic API, OpenAI API, Gemini API</td><td>Programs use it to call a model. To type commands in a terminal, you also need a command-line tool.</td></tr>
 <tr><th scope="row">Router</th><td>Forwards requests to multiple providers</td><td><a href="https://openrouter.ai/docs/faq">OpenRouter</a></td><td>A Router does not manage files or command permissions on an agent’s behalf</td></tr>
 <tr><th scope="row">Coding agent / harness</th><td>Reads files, edits, runs commands, and reports results in the terminal</td><td>Claude Code, Codex, OpenCode, Pi</td><td>Its approval, sandbox, and project trust settings need separate checking</td></tr>
 <tr><th scope="row">Local runtime</th><td>Loads and runs a model locally</td><td><a href="https://ollama.com/">Ollama</a></td><td>It can be called by an agent, but it is not a coding agent</td></tr>

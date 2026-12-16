@@ -114,14 +114,14 @@ You can combine both approaches. Let the model judge whether you have enough inf
 <a id="when-do-you-really-need-multi-agent-dont-force-it"></a>
 ### When Do You **Really** Need Multi-Agent? (Don't Force It)
 
-Start with one Agent. Consider adding roles only when you have the following evidence:
+Start with one Agent. Before you add more roles, ask yourself these questions.
 
-- The task can genuinely be split into relatively independent pieces of work, each with a clear output.
-- Different roles need different tools, permissions, or context, and separating them reduces confusion.
-- Several directions can be explored at once, with a clear method to combine and validate them at the end.
-- Your evals show that multiple Agents are more reliable than one, and the extra token, latency, and debugging cost is worth it.
+- Can you split up the work and describe what each role will deliver?
+- Which tools, permissions, or background information (context) does each role need? What confusion would you avoid by keeping them separate?
+- Which tasks can run at the same time? Who will combine and check the results?
+- When you test both setups on the same questions (an eval), do multiple Agents give more reliable results? Is the improvement worth the extra tokens, wait time, and debugging work?
 
-Without that evidence, one Agent with good tools, good context, and a bounded loop is usually easier to test. Multiple Agents do not guarantee better accuracy or speed.
+If you’re unsure what you’d gain by splitting up the work, give one Agent the tools and context it needs and limit how many times the loop can run. That’s usually easier to test. Adding more Agents won’t necessarily make the results more accurate or faster.
 
 <details markdown="1">
 <summary>Expand the evidence and constraints</summary>
@@ -174,7 +174,7 @@ Without that evidence, one Agent with good tools, good context, and a bounded lo
 
 </div>
 
-For Ollama exercises, start with the LangGraph or CrewAI route. Do not change frameworks because the tool list crosses a fixed number; use evals first to see whether context, wrong-selection rate, and latency are actually getting worse.
+For the Ollama exercises, start with LangGraph or CrewAI. After adding tools, rerun the same tests. How much more context do the tools take up? Does the model pick the wrong tool more often? How long do you wait for a reply? Use those results to decide whether to switch frameworks.
 
 <details markdown="1">
 <summary>Expand advanced tool patterns</summary>
@@ -210,7 +210,7 @@ Budget: Path A has a `$0` API charge per run; Path B uses `$1 / $5` per million 
 
 ### Exercise 2: Multi-Agent Role Assignment
 
-**Outcome**: give the researcher, writer, and reviewer one clear job each, and see the output from every handoff.
+**Outcome** — The Researcher gathers facts, the Writer uses them to draft the text, and the Critic checks the facts and tone. You can explain what each hands off to the next.
 
 ```powershell
 Set-Location (git rev-parse --show-toplevel)
@@ -242,7 +242,7 @@ Budget: Path A has a `$0` API charge per run; Path B is calculated from actual t
 
 ### Exercise 4: Generated-Code Actions vs JSON Tools
 
-**CodeAct** lets the model write code as its action. It is like asking an assistant to make a temporary tool for itself: flexible, but all model-generated code is untrusted and must run in a sandbox or constrained environment, never arbitrarily on the host.
+With **CodeAct**, the model writes code to perform a task. This can help when the tools you have can’t do the job. Treat all model-generated code as untrusted. Run it only in a sandbox or another restricted environment. Never let it run unrestricted on the host.
 
 **Outcome**: compare constrained CodeAct with a JSON tool call on the same problem, and explain which route is easier to validate.
 
@@ -258,7 +258,7 @@ Budget: Path A has a `$0` API charge per run; Path B is calculated from actual t
 
 ### Exercise 5: Schema-Validated Agent Output
 
-**Type-safe** means defining the cells of a form first, then checking that the right kind of data is in every cell. Pydantic can validate the shape and bounds of Structured Output; it cannot guarantee that the answer itself is true.
+**Type-safe** output requires each field to contain the expected kind of data. In this exercise, `confidence` must be a number. Pydantic also checks that it falls between 0 and 1. Even if the Structured Output passes those checks, you still need to verify the facts.
 
 **Outcome**: have Pydantic AI return `answer`, `confidence`, and `sources`, and watch invalid data be rejected.
 

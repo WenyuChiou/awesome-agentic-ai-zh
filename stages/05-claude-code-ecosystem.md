@@ -8,9 +8,9 @@
 
 這份食譜只列了番茄和蛋。把食譜和現有食材交給 **Claude Code**，它就能找出還缺番茄。
 
-換一道菜，還是照這三步做。看食譜、對照現有食材、列出缺項。**Skill** 就像一張食譜卡，把這三步記下來，讓助手下次照著做。
+換一道菜，也可以照這三步做。先看食譜，再對照家裡的食材，最後列出要買的東西。把這三步寫成一張操作卡（**Skill**），助手下次就能照著做。
 
-這一章把食材換成專案的使用說明。你會教助手找出新手讀到哪裡會卡住，再用一份故意漏寫一步的說明來考它。
+檢查專案的使用說明也能用同樣的方法。先列出新手需要知道的事，再逐項核對說明。這一章會用一份故意漏寫一步的說明，看看助手能不能找出新手會卡在哪裡。
 
 ## 📌 學習目標
 
@@ -129,7 +129,7 @@ Deliver：只列缺項，並說明你看了哪些行。
 
 `CLAUDE.md` 和 `README.md` 放在同一個資料夾。若助手答錯，用 `/memory` 確認載入了哪份規則。
 
-`CLAUDE.md` 建議低於 200 行。`@path` import 可以整理檔案，但被 import 的內容仍會進 context；要按路徑延後載入，使用 `.claude/rules/` 的 `paths` frontmatter。
+建議讓 `CLAUDE.md` 少於 200 行。用 `@path` 引用其他檔案，方便分開整理規則，但引用的內容仍會載入對話。若只想在處理特定路徑的檔案時才載入規則，請把規則放在 `.claude/rules/`，並在檔案開頭的設定區（frontmatter）填寫 `paths`。
 
 </details>
 
@@ -166,7 +166,7 @@ macOS/Linux：
 mkdir -p .claude/skills/readme-check
 ```
 
-先人工檢查 YAML frontmatter，再在 Claude Code 輸入 `/readme-check`。`disable-model-invocation: true` 表示只有你能主動叫它，適合有副作用或需要控制時機的流程。
+先核對檔案開頭的 YAML 設定（frontmatter），再到 Claude Code 輸入 `/readme-check`。設定了 `disable-model-invocation: true`，就得由你親自啟動這個 Skill。這樣你就能決定它何時執行，尤其適合會改動檔案或影響外部服務的工作。
 
 想看一張真的能用的操作卡？如果 Stage 3 的模型直接回答天氣，卻沒呼叫工具，可以跟著[工具呼叫助教的安裝步驟](../examples/stage-5/tool-calling-tutor/README.md)試一次。
 
@@ -312,7 +312,7 @@ model: haiku
 Search only. Return up to three file paths with one-sentence reasons. If none match, say so. Do not edit files or run shell commands.
 ```
 
-Subagent 由現行 `Agent` tool 派遣。它有獨立 context 與權限設定，會收到一份自足任務，最後把摘要交回主對話。小問題、需要頻繁來回或高度共享 context 的工作，留在主對話比較簡單。
+Claude Code 透過 `Agent` 工具把工作交給 Subagent。它有自己的對話內容和權限設定，所以要一次交代清楚任務和必要的背景。做完後，它會把摘要傳回主對話。簡單的問題、需要反覆討論的事，或必須參考大段對話的工作，留在主對話處理比較方便。
 
 </details>
 
@@ -333,7 +333,7 @@ Subagent 由現行 `Agent` tool 派遣。它有獨立 context 與權限設定，
 <details markdown="1">
 <summary>展開 5.1：安裝、CLAUDE.md、Skills 相容層與設定位置</summary>
 
-Claude Code 可在 CLI、Desktop、VS Code 與 JetBrains 等 surface 使用。它能操作檔案與工具，但仍受 permission、sandbox、Hook 和組織政策限制；不要把「能執行 shell」誤解成「應該給全部權限」。
+你可以在 CLI、Desktop、VS Code 或 JetBrains 裡使用 Claude Code。它能讀寫哪些檔案、使用哪些工具，取決於權限、沙箱、Hook 和組織政策。即使它能執行 shell 指令，也只給它這次任務需要的權限。
 
 <div align="center" markdown="1">
 
@@ -387,7 +387,7 @@ Claude Code 可在 CLI、Desktop、VS Code 與 JetBrains 等 surface 使用。�
 <a id="53--skillsclaude-code-的行為層-claude-code-生態最關鍵的一層"></a>
 <a id="-skillmd-設計-prompts含-skill-creator-替代"></a>
 
-先讀[工具呼叫助教的 README](../examples/stage-5/tool-calling-tutor/README.md)，不用安裝。在 `SKILL.md` 找到使用時機。問台北氣溫卻沒查天氣，該用它找原因。只改錯字就用不到。替你的講義檢查卡也各寫一個例子。
+先讀[工具呼叫助教的 README](../examples/stage-5/tool-calling-tutor/README.md)，暫時不用安裝。打開 `SKILL.md`，看看什麼時候該用這個 Skill。如果模型沒查天氣就回答台北的氣溫，可以請助教找原因。只想改錯字時，就用不到它。換成你寫的講義檢查卡，什麼時候該用？什麼時候用不到？各寫一個例子。
 
 **加入別人的 Skill 前**：先打開 `SKILL.md` 和附帶的腳本。看它會請 AI 做什麼、需要哪些權限，以及有沒有把資料送出去的步驟。先在沒有私人檔案和正式帳號的測試環境，用範例資料試。
 
@@ -576,7 +576,7 @@ maxTurns: 10
 
 **Dynamic workflows** 把「下一步做什麼」寫進 JavaScript 腳本，不綁特定 Claude 型號；用 `/workflows` 看進度。官方文件列出的可用途徑包含 paid plans、Anthropic API、Amazon Bedrock、Google Cloud Agent Platform 與 Microsoft Foundry；Pro 要從 `/config` 開啟。
 
-Worktree 解決「不要改到同一份檔案」；Subagent／team 解決「誰做哪件事」。兩者可以一起用，但不是同一功能。Agent teams 不會自動替每個 teammate 建 Worktree，所以仍要切清楚檔案 ownership。
+用 Subagent 或團隊分工時，先說好誰負責哪些檔案。如果幾個助手都要改同一份檔案，可以用 Worktree 讓它們各改一份副本。Agent teams 不會自動替每位成員建立 Worktree。
 
 </details>
 

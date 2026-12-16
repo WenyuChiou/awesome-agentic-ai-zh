@@ -93,9 +93,9 @@ Stage 2 提过，缺了数据就别让模型猜。这次，模型会请你的程
 
 按顺序阅读：
 
-1. [Ollama Tool Calling](https://docs.ollama.com/capabilities/tool-calling) ⭐⭐⭐⭐⭐ — 先看 single tool 与 multi-turn loop。
-2. [Anthropic — How Tool Use Works](https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works) ⭐⭐⭐⭐⭐ — 看清模型、应用程序和 tool result 各自负责什么。
-3. [ReAct paper](https://arxiv.org/abs/2210.03629) ⭐⭐⭐⭐ — 先读 abstract；了解 Reasoning + Acting 的来源，不必一次读完所有公式。
+1. [Ollama Tool Calling](https://docs.ollama.com/capabilities/tool-calling) ⭐⭐⭐⭐⭐ — 先看模型怎么请程序用一次工具，再看它怎么根据结果决定要不要继续查。
+2. [Anthropic — How Tool Use Works](https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works) ⭐⭐⭐⭐⭐ — 找出模型在哪一步提出请求、程序在哪一步运行工具，以及工具结果（tool result）怎么返回给模型。
+3. [ReAct paper](https://arxiv.org/abs/2210.03629) ⭐⭐⭐⭐ — 先读摘要，了解 ReAct 怎么把推理（Reasoning）和行动（Acting）结合起来。公式可以留到以后再看。
 
 <details markdown="1">
 <summary>展开前置知识、环境、时间与预算</summary>
@@ -353,7 +353,7 @@ Path A 的 API 费用是 `$0`；Path B 一轮先预留 `$0.05`。
 
 ### 结构化输出（Structured Outputs / JSON mode）⭐ function calling 的孪生兄弟
 
-Function Calling 是“请程序做事”；Structured Output 是“请模型把数据放进固定形状”。两者都使用 schema，但目的不同。
+想查台北的气温，模型可以用 Function Calling 请程序运行天气工具。已经拿到 26°C，想把城市、温度和单位分栏列出，就用 Structured Output。两者都用 schema，前者规定调用工具时要填什么，后者规定回答要有哪些字段。
 
 <details markdown="1">
 <summary>展开 strict mode、JSON mode 与常见限制</summary>
@@ -413,7 +413,7 @@ python examples/stage-3/04-multi-step-reasoning/test.py
 
 先用 `lookup_population` 分别查两座城市的示例人口，交给 `divide` 相除，再用 `to_percentage` 换成百分比。看看上一步的结果怎么变成下一步的输入。
 
-完整双路径在 [`04-multi-step-reasoning`](../examples/stage-3/04-multi-step-reasoning/README.zh-Hans.md)。比较模型时，固定 prompt、tools、schema、`MAX_STEPS` 和测试题，至少重跑五次，再记录成功率与失败类型。
+两种做法都在 [`04-multi-step-reasoning`](../examples/stage-3/04-multi-step-reasoning/README.zh-Hans.md)。用相同的提示词、工具、规格、`MAX_STEPS` 和测试题比较模型。每个模型至少重跑五次，记下成功率和出错的原因。
 
 Path A 的 API 费用是 `$0`；Path B 多轮请求先预留 `$0.10`。更大的模型可能更稳定，也可能只是更贵；用 eval 决定。
 
@@ -506,7 +506,7 @@ python examples/stage-3/06-schema-design/test_anthropic.py
 
 **本地比较选读。** [LFM2.5 8B](https://ollama.com/library/lfm2.5/tags) 的 `lfm2.5:8b` 下载约 5.2 GB，实际内存需求因环境而异。要比较，可以复用本章成功调用、错误参数和拒绝的案例。先看 [LFM 1.0 许可](https://huggingface.co/LiquidAI/LFM2.5-8B-A1B)。本课程的标准练习仍用原来的模型。 <small>核查：2026-12-03 UTC。</small>
 
-先完成一条五星路线：官方文档 → 练习 1–3 → 一个从零实现。完整表格是工具箱，不是 21 条待办清单。
+先读五星的官方文档，做完练习 1–3，再从下表挑一个从零开始写 Agent 的示例，对照自己的程序。其余资源等有需要再查，这 21 项不用全读完。
 
 > 推荐度是本 Stage 的学习优先顺序，不是人气排名：`⭐⭐⭐⭐⭐`＝跳过会卡住本章路线；`⭐⭐⭐⭐`＝建议优先；`⭐⭐⭐`＝有需要再看；`⭐⭐`＝历史或少数情境。
 
@@ -563,8 +563,8 @@ python examples/stage-3/06-schema-design/test_anthropic.py
 
 - [ ] 我能用自己的话说出 `schema → call → execute → result → answer`。
 - [ ] 我能分清 Tool Call、Tool Result 与 Structured Output。
-- [ ] 我的程序只派发 allowlist 工具，会验证参数，也有 `MAX_STEPS`。
-- [ ] 我跑过练习 1–3，并看过至少一次成功和一次错误路径。
-- [ ] 我比较模型或 schema 时使用同一组题目与明确分数。
+- [ ] 我的程序只运行允许清单（allowlist）上的工具，运行前会检查参数，达到 `MAX_STEPS` 设置的上限就会停。
+- [ ] 我做完练习 1–3，至少看过一次查询成功，也看过一次程序怎么处理错误。
+- [ ] 我用同一组题目和同一套计分方式比较模型或 schema，并记下各自的分数。
 
 能说出 26°C 从哪里来、哪次请求被拦下，就进入 [Stage 4 — Workflow Graph 与 Agent 框架](04-agent-frameworks.zh-Hans.md)。下一章要查台北的数据、写一段简介，等你确认再发布。

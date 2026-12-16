@@ -4,19 +4,19 @@
 
 <!-- freshness: canonical=stages/07-multi-agent-production.md; verified_on=2026-09-13; scope=evals,observability,human-approval,persistence,recovery,orchestration,resources; max_age_days=90 -->
 
-先讓 AI 幫手可測、可看、可停、可恢復，再交給別人使用。
+AI 助手查了三個來源，寫好摘要等你核准。送出前程式突然中斷，重開後會怎樣？
 
 ## 🎯 這一關在做什麼（先定位）
 
-讓 Agent 可測、可看、可停、可恢復。這稱為 **Agent Production Engineering（Agent 上線工程）**。像玩具車先裝方向盤、煞車與儀表板；不需大規模。
+哪怕只有幾個人用，也要讓助手可測、可看、可停、可恢復。這稱為 **Agent Production Engineering（Agent 上線工程）**。
 
-全章用一個故事：AI 幫手查三個來源、整理摘要，送出前先請人確認。
+你會核對來源和核准紀錄，確認重試時不會重複寄出摘要。
 
-先記住上線順序：
+先記住上線順序。
 
-> **先說清楚怎樣算成功 → 留下做事紀錄 → 危險動作先問人 → 確認跌倒後能繼續 → 最後才交給別人使用。**
+> **訂出成功標準 → 記錄步驟 → 高風險動作先請人核准 → 測試中斷後能否繼續 → 交給別人使用**
 
-先做穩單一 Agent；需要獨立分工或互相檢查時，再加 Agent。
+先讓一個 Agent 穩定完成任務。需要分工或獨立檢查時，再增加 Agent。
 
 <details markdown="1">
 <summary>⏱ 展開：時間、環境、費用與安全提醒</summary>
@@ -44,7 +44,7 @@
 
 完成本章後，你能：
 
-1. 分清 AI 幫手工作的地方、反覆做事的節奏和帶岔路的完整路線。
+1. 說明助手在哪裡工作、何時重試，以及怎麼決定下一步。
 2. 把真實失敗寫成可重跑的測試，不只看一次漂亮回答。
 3. 找到一次任務裡的每一步、錯誤、時間與成本。
 4. 讓高風險動作先停下問人，並能從正確位置繼續。
@@ -53,11 +53,11 @@
 <a id="-先認識核心詞"></a>
 ## 🧩 先認識十九個核心詞
 
-先看「像什麼」抓住方向，再看「本章用途／技術界線」了解這一關怎麼使用它。同類詞已合併在同一組，不需要讀兩次。
+在左欄找到要解決的問題，再往右看相關名詞的意思和用法。
 
 <div class="reader-core-terms">
 <table align="center">
-<thead><tr><th scope="col">先解決什麼</th><th scope="col">核心詞</th><th scope="col">五歲也能懂的說法</th><th scope="col">本章用途／技術界線</th></tr></thead>
+<thead><tr><th scope="col">先解決什麼</th><th scope="col">核心詞</th><th scope="col">白話解釋</th><th scope="col">本章用途／技術界線</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">先讓任務跑得動</th><td><strong>Agent Harness（Agent 執行架構）</strong></td><td>AI 幫手工作的房間</td><td>放入模型、工具、權限、狀態、錯誤處理與紀錄的執行環境；本章用它安全地查資料與準備摘要</td></tr>
 <tr><td><strong>Agent Loop（Agent 迴圈）</strong></td><td>做一步、看結果，再決定下一步</td><td>模型在一次任務裡反覆選動作、讀取工具結果，直到完成、超出限制或需要問人</td></tr>
@@ -127,7 +127,7 @@ Docker 還不熟也可以開始；先做四個核心練習，再為核心練習 
 <a id="-harnessloopgraph-各自管什麼"></a>
 ## 🧭 Harness、Loop、Graph 與 Eval 怎麼合作？
 
-它們不是四代產品，也不是只能選一個。請把同一個研究助理想成四個角度：
+研究助理少查了一個來源。誰決定要再查一次？誰檢查最後的摘要？
 
 <div align="center" markdown="1">
 
@@ -157,7 +157,7 @@ Eval 會檢查 **Outcome**、**Trajectory**，再由 **Grader** 依規則判斷�
 
 <div align="center" markdown="1">
 
-| 元件 | 五歲也能懂的說法 | 上線前要問 |
+| 元件 | 白話解釋 | 上線前要問 |
 |:---|:---|:---|
 | **1. Orchestration／Run loop** | 決定下一步做什麼 | 誰開始、誰停止、交接失敗怎麼辦？ |
 | **2. Tool／Permission boundary** | 只給它需要的鑰匙 | 哪些工具能讀、能寫、能刪？派 Subagent 前見 [Stage 5.5 的三個檢查](05-claude-code-ecosystem.md#subagent-preflight-checks)。 |
@@ -243,7 +243,7 @@ Agent Loop 負責「要不要再做一次」。Workflow Graph 負責「接下來
 
 Eval 不是一個分數，也不是等系統做完才補的報表。它先寫清楚「怎樣才算成功」，再用同一套方法檢查不同版本。
 
-先從 **Outcome（結果）** 開始。研究助理的 Outcome 不是「Agent 說摘要完成了」，而是「摘要真的使用三個合格來源、引用可以打開，而且尚未跳過人工核准」。
+先看 **Outcome（結果）**。打開摘要，核對是否用了三個合格來源、引用連結能否開啟，以及送出前是否經過人工核准。
 
 接著建立完整的 **Eval Case（評測案例）**。它像一張連規則都寫好的考題；input 只是其中一格。
 
@@ -289,7 +289,7 @@ Anthropic 的 [Agent Eval 指南](https://www.anthropic.com/engineering/demystif
 
 ## 🔎 Observability：出錯時看得見是哪一步
 
-Observability 像在透明積木盒外面看每一格。它不是把所有內容公開，而是留下能除錯的 trace、log 與 metrics，並遮住密碼、個資和客戶資料。
+助手花了很久才交出摘要，時間都花在哪裡？可觀測性（Observability）讓你透過追蹤紀錄（trace）、日誌（log）和指標（metrics）找出原因。記錄時要遮蔽密碼、個資和客戶資料。
 
 在研究助理案例裡，一次 **Trace（追蹤紀錄）** 要能回答：查了哪些來源、哪個工具失敗、重試幾次、花了多少時間，以及為什麼停在人工核准前。Trace 能解釋 Trajectory，但「記錄很多」不等於「結果正確」；Outcome 仍要交給 Eval 檢查。
 
@@ -302,7 +302,7 @@ Observability 像在透明積木盒外面看每一格。它不是把所有內容
 <a id="-上線四步eval--observability--approvalrecovery--deploy"></a>
 ## 🛡 完整上線路線：Eval → Observability → Approval／Recovery → Deploy
 
-<strong>Deploy（部署）</strong>是把通過檢查的系統交給別人使用。它像開店前正式開門；開門不是成功證明，前面的測試、紀錄、煞車和復原方式才是。
+<strong>Deploy（部署）</strong>就是把通過檢查的系統交給別人使用。上線前，先確認測試通過、執行紀錄查得到，高風險動作會停下來等人核准，程式中斷後也能繼續。
 
 每次修改，按下表驗收。
 

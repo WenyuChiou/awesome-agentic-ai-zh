@@ -50,13 +50,13 @@
 
 <div align="center" markdown="1">
 
-| 核心词 | 它是什么、像什么 | A1 怎么用 | 不是什么 |
+| 核心词 | 它负责什么 | A1 怎么用 | 注意什么 |
 |:---|:---|:---|:---|
-| **LLM（大型语言模型）** | 生成文字或代码的模型，像工作台里负责想答案的大脑 | Claude、GPT、Gemini 都是模型家族 | 不会自己管理 repo、文件权限或账单 |
-| **Provider API（模型服务入口）** | 让工具向一家模型服务发送请求的门 | Anthropic API、OpenAI API、Gemini API 会处理认证和计费 | 不是会改文件的 coding agent |
-| **Router（路由器）** | 把同一个请求转给不同 provider 的中转站 | [OpenRouter](https://openrouter.ai/docs/faq) 可集中 API、routing 和 usage | 不是 LLM，也不管理你的文件权限 |
-| **Coding agent（编程工作台）** | 能在终端里读文件、改文件和执行命令的工作台 | Claude Code、Codex、OpenCode、Pi 都属于这一类 | 里面使用的模型、provider 和 sandbox 要另外确认 |
-| **Local runtime（本地模型引擎）** | 在自己的电脑上运行模型的引擎，像启动模型的马达 | [Ollama](https://github.com/ollama/ollama) 可以让支持它的 agent 调用本地模型 | 不是 coding agent，不会自己读取 repo |
+| **LLM（大型语言模型）** | 根据文字生成回答或代码。这次它会对比两行，指出原文没写“15:00” | Claude、GPT、Gemini 都是模型家族 | 不会自己管理 repo、文件权限或账单 |
+| **Provider API（模型服务入口）** | 让程序把问题发给模型，再获取回答 | Anthropic API、OpenAI API、Gemini API 会处理认证和计费 | 不是会改文件的 coding agent |
+| **Router（路由器）** | 根据设置选择模型服务，转发请求 | [OpenRouter](https://openrouter.ai/docs/faq) 提供统一的 API，可选择服务并查看用量 | 不是 LLM，也不管理你的文件权限 |
+| **Coding agent（程序代理）** | 用工具读写文件或执行命令。这次只让它读副本，列出建议 | Claude Code、Codex、OpenCode、Pi 都属于这一类 | 先确认模型、服务商，以及沙箱（sandbox）允许读写哪些文件 |
+| **Local runtime（本地模型引擎）** | 让模型在自己的电脑上运行 | [Ollama](https://github.com/ollama/ollama) 可以让支持它的 agent 调用本地模型 | 不是 coding agent，不会自己读取 repo |
 
 </div>
 
@@ -85,7 +85,7 @@
 - [Aider 文档](https://aider.chat/docs/)、[Hermes Agent 文档](https://hermes-agent.nousresearch.com/docs/)、[Grok Build repo](https://github.com/xai-org/grok-build)、[Pi 文档](https://pi.dev/docs/latest)
 - [OpenRouter FAQ](https://openrouter.ai/docs/faq) 和 [Ollama](https://ollama.com/)
 
-每次 cloud 请求的单次费用和本章总费用，都会因账号、provider、模型、输入输出 token 和订阅额度而变化；练习前查看当天的官方价格或 usage 页面。只有 agent 和 provider 都设置为只连接本机 Ollama，且没有另外调用云端服务时，这次练习才不会产生模型 API 费用；文件和命令权限仍要照常检查。
+用云端模型前，先查供应商（provider）当天的官方价格和用量（usage）页面。每次请求和整章练习要花多少钱，取决于你的账号、供应商、模型、输入和输出 token 数，以及订阅额度。只有助手和供应商都设成只连本地 Ollama，也没用到其他云端服务时，这次练习才没有模型 API 费用。即使用本地模型，也要检查助手能读写哪些文件、执行哪些命令。
 ## 🛠 动手练习
 
 <a id="cli-1"></a>
@@ -139,7 +139,7 @@ meeting-copy.txt
 <a id="cli-3"></a>
 ### 动手练习 CLI-3：用第二个 harness 重跑同一个请求
 
-**成果：** 你能记录两个工具在模型 / provider、权限提示、sandbox 和输出格式上的差异，而不是用主观分数选赢家。
+**成果**　把同一个请求交给两个 CLI 助手（harness）。记下各自用的模型和供应商、什么时候会请你批准、沙箱（sandbox）限制了哪些操作，以及最后用什么格式回复。
 
 <details markdown="1">
 <summary>展开第二个 CLI 的公平比较步骤</summary>
@@ -150,7 +150,7 @@ meeting-copy.txt
 <a id="cli-4"></a>
 ### 动手练习 CLI-4：用假凭证观察认证失败
 
-**成果：** 你能区分“登录失败”“provider API key 失败”“模型名称不存在”和“权限 / sandbox 阻挡”，而且不会把真正的秘密贴进 prompt 或 log。
+**成果**　看懂错误消息，分辨是登录失败、供应商不接受 API 密钥、找不到模型，还是权限或沙箱（sandbox）阻止了操作。练习只用假凭证，别把真实的密钥或密码贴进提示或日志。
 
 <details markdown="1">
 <summary>展开安全的认证错误实验</summary>
@@ -162,9 +162,9 @@ meeting-copy.txt
 
 ## 🎯 精选 Projects
 
-A1 只教你安全开始，不在两个页面重复维护同一份易变数据。9 个工具的登录、provider、sandbox 和官方来源集中放在 [`CLI Agents 参考指南`](../../resources/cli-agents-guide.zh-Hans.md)。官方资料查核日：**2026-08-30 UTC**。
+想知道你选的工具怎么登录、连到哪家供应商、沙箱能限制哪些操作？[`CLI Agents 参考指南`](../../resources/cli-agents-guide.zh-Hans.md) 整理了 9 个工具的设置和官方资料来源。上次核实日期为 **2026-08-30 UTC**。
 
-推荐度是本学习地图的编辑建议，不是 GitHub stars 或总排名。`⭐⭐⭐⭐⭐` 表示：如果你选择这条工具路径，这一行应先看；不是让你安装所有五星工具。
+星号表示建议的阅读顺序，和 GitHub stars 无关。选好工具后，先看相关的 `⭐⭐⭐⭐⭐` 条目就好，不必把所有五星工具都装一遍。
 
 <table align="center">
 <thead>
@@ -199,11 +199,11 @@ A1 只教你安全开始，不在两个页面重复维护同一份易变数据�
 
 ## ✅ 进 A2 前的自我检查
 
-- [ ] 我能用自己的话分清五种身份，知道 OpenRouter 不是 LLM、Ollama 不是 coding agent。
+- [ ] 我能说明五种角色各做什么，例如 OpenRouter 帮忙转发请求，Ollama 让模型在我的电脑上运行。
 - [ ] 我先让助手只读练习文件，确认计划后才准它改一行。
 - [ ] 我检查过一个小改动的 diff，并能把它撤销。
-- [ ] 我知道所选 CLI 的登录方式、provider、approval / sandbox 设置。
+- [ ] 我知道怎么登录自己选的 CLI、它用哪家供应商、哪些操作要我批准，以及沙箱限制了什么。
 
 下次也要提醒助手“没写时间就别猜”吗？到 [A2 — 建立可重复使用的 CLI 工作流程](A2-cli-workflow.zh-Hans.md)。想再比较工具的官方状态，回看 [`resources/cli-agents-guide.zh-Hans.md`](../../resources/cli-agents-guide.zh-Hans.md)。
 
-> 安全底线：不要在含有秘密或 production 权限的目录中做第一次实验；不要使用跳过所有确认的模式；不要把 API key、浏览器 token 或 auth 文件贴进 prompt、issue、log 或 git。
+> **安全提醒**　第一次练习请避开存有机密或能操作生产环境的文件夹，并保留操作前的确认步骤。别把 API 密钥、浏览器 token 或登录凭证文件贴进提示、Issue 或日志，也别把它们提交到 Git。

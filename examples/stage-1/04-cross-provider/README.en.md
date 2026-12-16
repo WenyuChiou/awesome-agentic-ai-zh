@@ -9,13 +9,13 @@ Corresponds to [Stage 1 — LLM Basics](../../../stages/01-llm-basics.en.md) Exe
 
 ## Why compare
 
-Give the same "explain AGI vs narrow AI" prompt to three LLMs and the three answers come back different:
+Ask Claude, GPT and Gemini the same question. How does artificial general intelligence (AGI) differ from AI designed for a specific task (narrow AI)? Compare all three answers.
 
-- **Claude**: usually leads with structure (definition → example), neutral tone
-- **GPT**: tends to give the short answer first, then expand (type-A style)
-- **Gemini**: tends toward lists / bullets, with lots of examples
+- Which answers start with a definition? Which start with an example?
+- Which sentence explains the difference most clearly?
+- Which examples help? What’s still unclear?
 
-Running it once yourself lands harder than reading a paper about it. You also get to measure three dimensions at once: tokens, cost, latency.
+Compare token usage, cost and how long you waited for each response (latency). Your results may change with a different question.
 
 ## How to run
 

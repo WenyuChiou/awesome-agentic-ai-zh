@@ -24,9 +24,9 @@ You do not need to read the whole list. Pick the task you want to do now:
 <a id="three-core-terms-mcp--skills--plugins"></a>
 ## 🧩 Three core terms: MCP, Skill, and Plugin
 
-**MCP (Model Context Protocol)**: an open protocol that lets AI applications connect to external data and tools through a shared method. What it can do still depends on the server, account permissions, and user approval.
+**MCP (Model Context Protocol)** is an open standard that lets AI apps connect to data and tools. Think of it as a shared socket. What the app can do depends on the server settings, account permissions and the actions you approve.
 
-**Skill**: a reusable package of instructions that may also include scripts, templates, and references. Different products place and load Skills differently.
+A **Skill** is like a recipe an assistant can follow again. Along with the instructions, it can include scripts, templates and references. Each product may store and load Skills differently.
 
 **Plugin**: an installable package provided by a host. It may bundle Skills, commands, hooks, or MCP configuration; Plugins are not part of the MCP specification.
 

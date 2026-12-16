@@ -27,11 +27,11 @@
 
 ## 先走安全阶梯
 
-1. **只读**：先让 agent 看数据，不让它改数据。
-2. **最小权限**：只开启这次需要的文件夹、repo、tool 或 token scope。
-3. **demo repo**：先在可丢弃的练习环境测试。
-4. **人工 review**：由人决定要不要采用 agent 的建议。
-5. **最后才考虑写入**：auto-merge、push、deploy 不属于这一站。
+1. **只读**　助手只能读数据，修改权限留给你自己。
+2. **最小权限**　只开放这次用得到的文件夹、仓库和工具。用到访问凭证时，也要限制它的权限范围（token scope）。
+3. **练习项目（demo repo）**　先在可以随时重建的练习项目里用测试数据试一次，以免影响正式工作。
+4. **人工审查（review）**　自己看过检查结果，再决定要不要采用助手的建议。
+5. **最后才考虑写入**　这一章由你推送修改。助手只提建议，不能自动合并（auto-merge）、推送（push）或部署（deploy）。
 
 <details markdown="1">
 <summary>展开时间、前置条件、环境和费用</summary>
@@ -51,7 +51,7 @@
 3. 选择一条 CI 路径：
    - Claude Code：[官方 GitHub Actions 文档](https://code.claude.com/docs/en/github-actions)
    - Codex：[官方 GitHub Action 文档](https://learn.chatgpt.com/docs/github-action)
-4. 需要 trace、eval 或完整 production 理论时，再进入 [Stage 7](../../stages/07-multi-agent-production.zh-Hans.md) 和 [Stage 7.5](../../stages/07.5-advanced-agentic-concepts.zh-Hans.md)。
+4. 想追踪每次运行的步骤（trace）、评估结果（eval），或了解正式上线前还要准备什么，再读 [Stage 7](../../stages/07-multi-agent-production.zh-Hans.md) 和 [Stage 7.5](../../stages/07.5-advanced-agentic-concepts.zh-Hans.md)。
 
 <small>必读资料与学习资源核查：2026-08-27 UTC</small>
 
@@ -106,7 +106,7 @@ mkdir a3-mcp-demo &&
 
 先用自己的练习项目和分支。这道题用 OpenAI 的 [`codex-action`](https://github.com/openai/codex-action) 示范。先看费用。API 密钥放在 GitHub Actions secret 中，项目权限只给 `contents: read`。只想练习判断？先手动对照下面两个版本，不用付费。完成 A3 仍需实际运行检查。
 
-**改写 [A2 的操作卡](A2-cli-workflow.zh-Hans.md#cli-6)。** A2 检查本地还没提交的修改。PR 已经提交，`git diff HEAD` 可能为空。让工作流把两份信息交给助手：这次改了哪几行、这个版本有哪些文件。缺少信息就说“无法检查”，不能写 `PASS`。
+**改写 [A2 的操作卡](A2-cli-workflow.zh-Hans.md#cli-6)。** A2 检查的是本地还没提交的修改。PR 里的修改已经提交（commit），所以 `git diff HEAD` 可能什么都没列出来。让工作流把这次修改的行和这个版本的文件清单都交给助手。少了其中一份，助手就该报告“无法检查”，不能写 `PASS`。
 
 ```text
 先读本次 PR 的差异。
@@ -202,7 +202,7 @@ Skill 的核心意思可以共用，但文件夹、权限、frontmatter 和安�
 
 `圈定范围 → 只读运行 → 留下记录 → 人工判断 → 能够恢复`
 
-如果没有范围、证据或恢复方法，就先不要提高权限。这比记住很多工具名称更重要。
+提高权限前，先确认三件事。助手能访问哪些数据？你能从哪里查到它做过什么？如果做错了，怎么恢复？有一题答不出来，就先维持原来的权限。
 
 > **升级后重新验证安全边界：** 在一次性 demo repo 重跑负向案例：文件夹中已关闭的 MCP 在 headless session 切换目录或重新加载 plugin 后仍不启动；
 > 管理员设置（managed settings）中的 `PreToolUse`（执行工具前）hook 拒绝工具调用时，应拦住该调用；若也返回 `"continue": false`，这一回合（turn）必须停止。
@@ -270,15 +270,15 @@ Skill 的核心意思可以共用，但文件夹、权限、frontmatter 和安�
 </table>
 </div>
 
-目录只帮你“找到候选项”，不替候选项保证安全。安装任何 MCP、Action、Skill 或 plugin 前，都要再查看 source、权限、最近维护状态和移除方法。
+找到想用的工具后，先别急着安装。清单上的 MCP、Action、Skill 和插件（plugin）都要自己确认来源、所需权限、最近的维护情况和卸载方法。
 <a id="a3-check"></a>
 
 ## ✅ Track A 完成检查
 
-- [ ] MCP 只拿到 demo 文件夹或最小的 read-only toolset。
-- [ ] PR workflow 只提出意见，没有 auto-merge、push 或 deploy。
-- [ ] secrets 不在 repo、prompt 或 log 中；workflow 使用最小权限。
-- [ ] 我能指出一次运行的结果和 usage；拿不到的数据没有乱猜。
-- [ ] 队友能在干净的 demo repo 运行 Skill，之后 `git status` 没有非预期修改。
+- [ ] 我只让 MCP 服务器读取练习文件夹，或只开放任务需要的只读工具。
+- [ ] PR 的检查流程只提建议，不会自动合并、推送或部署。
+- [ ] 我确认仓库、提示和日志里都没有机密，检查流程也只拿到必要的权限。
+- [ ] 我能找到一次检查的结果和用量（usage）。查不到的数字，我会标成“未确认”。
+- [ ] 队友能在干净的练习项目中运行 Skill，运行后用 `git status` 确认没有额外的修改。
 
 五项都通过就完成 Track A 核心。建议到 [Stage 8](../../stages/08-agent-interfaces.zh-Hans.md) 学浏览器、电脑与沙箱的操作界线，认识 Playwright MCP。也可以直接做 [Track A Capstone](../../CAPSTONE.zh-Hans.md#track-a-project)。想自己写 Agent，再看 [Stage 3](../../stages/03-tool-use-and-hello-agent.zh-Hans.md)。

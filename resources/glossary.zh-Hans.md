@@ -2,14 +2,14 @@
 
 > [繁體中文](./glossary.md) | **简体中文** | [English](./glossary.en.md)
 
-看到陌生英文时，不用停下整章。先在这里找到一句白话解释，再回原来的 Stage 继续做。
+读到不熟的名词，先在这里查一句简单的解释，再回到刚才的练习。
 
 ## ⚡ 先从 12 个词开始
 
-- [**Prompt（提示词）**](#prompt提示词) — 你交给模型的完整任务包，包含要做什么、数据、示例和限制。
+- [**Prompt（提示词）**](#prompt提示词) — 你给模型的任务说明。可以写下要做什么，附上数据、例子和限制。
 - [**Token**](#token) — 模型切分文字时使用的小单位；计费和可读长度常用它计算。
 - [**Context Window（上下文视窗）**](#context-window上下文视窗) — 模型这一次最多能一起参考的信息空间。
-- [**Agent**](#agent代理人) — 能为了人的目标，自己判断下一步并采取行动；只在规则和权限内自动做事的 AI 系统。
+- [**Agent**](#agent代理人) — 能根据你的目标决定下一步，并在规则和权限范围内采取行动的 AI 系统。
 - [**Tool Use（工具使用）**](#tool-use--function-calling) — 模型提出工具请求，程序检查后才真正执行。
 - [**Agent Loop**](#agent-loop) — Agent 重复“决定、行动、观察”，直到完成或停止的执行循环。
 - [**RAG**（Retrieval-Augmented Generation）](#ragretrieval-augmented-generation) — 先找数据，再把证据交给模型回答。
@@ -132,7 +132,7 @@
 
 ### Prompt（提示词）
 
-**Prompt** 是交给模型的完整任务包，不只是一句问题。它可以包含指令、输入数据、背景、示例、成功条件和输出格式；**Prompt Engineering** 是设计并用 Eval 测试这份任务包。
+**Prompt** 是你给模型的任务说明。除了指令，还可以附上输入数据、背景、示例、成功条件和输出格式。设计这份说明，再用评测（Eval）检查效果，就是**提示工程（Prompt Engineering）**。
 
 📍 详情：[Stage 2](../stages/02-prompt-engineering.zh-Hans.md)
 
@@ -432,7 +432,7 @@
 
 ### CLI Agent
 
-**CLI Agent** 是在终端中读取文件、修改文件和执行命令的 Agent／Harness。Claude Code、Codex、OpenCode、Pi、Aider 和 Gemini CLI 都属于这一类；它是工作台，不是里面的 LLM。
+**CLI Agent** 是你在终端里操作的助手，比如 Claude Code、Codex、OpenCode、Pi、Aider 和 Gemini CLI。模型（LLM）提出做法，助手在你允许的范围内用工具读取文件、修改文件或执行命令。
 
 ### BYO API Key（Bring Your Own）
 

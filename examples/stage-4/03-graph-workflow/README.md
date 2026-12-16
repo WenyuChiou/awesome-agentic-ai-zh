@@ -17,10 +17,10 @@
 
 `classify → [search?] → respond → [HITL] → final`
 
-- **`classify_node`**：看 query 決定 `needs_search`
-- **條件分支**：`needs_search=True` 走 `search` node、否則直接 `respond`
-- **HITL checkpoint**：`review_node` 用 `interrupt()` 暫停，等待人類回答
-- **`final_node`**：`approved=True` → PUBLISHED、否則 REJECTED
+- **`classify_node`** 讀取問題，決定是否需要查資料（`needs_search`）。
+- **條件分支**讓流程分成兩條路。`needs_search=True` 時先執行 `search`，否則直接到 `respond` 寫草稿。
+- **人工確認（Human-in-the-loop，HITL）**這一步，`review_node` 會呼叫 `interrupt()` 暫停，等人決定是否核准。
+- **`final_node`** 在 `approved=True` 時標記為 PUBLISHED，否則標記為 REJECTED。
 
 這題用 LangGraph 示範 **graph state（圖狀態）**、**checkpoint（檢查點）**、`interrupt()` 與 `Command(resume=...)`。你可以看見流程停在哪裡，以及它如何從同一個 `thread_id` 繼續。
 

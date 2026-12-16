@@ -6,7 +6,7 @@
 
 ← Back to [Stage 6 — Memory & RAG](../../../stages/06-memory-rag.en.md#exercise-2-vector-db)
 
-A **vector database** is like a drawer that finds things by "meaning." You put documents and their vectors in, then use a question to pull out the closest documents.
+Can you find the same document if you rephrase a question? Save the documents and their vectors in a **vector database (Vector DB)**, then search with two questions that mean the same thing.
 
 ## 📌 Learning goals
 

@@ -2,7 +2,7 @@
 
 > [繁體中文](./for-everyday-users.md) | [简体中文](./for-everyday-users.zh-Hans.md) | **English**
 
-> [← Back to the main route](../README.en.md) · You do not need to code or finish the whole main route first.
+> [← Back to the main route](../README.en.md) · You can try this exercise right away. No coding experience or earlier chapters required.
 
 <!-- freshness: canonical=branches/for-everyday-users.md; verified_on=2026-08-29; scope=chat-apps,connectors,cli-agents,local-runtimes,privacy,project-status; max_age_days=90 -->
 

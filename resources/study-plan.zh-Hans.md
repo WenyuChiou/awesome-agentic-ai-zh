@@ -4,7 +4,7 @@
 
 <div class="study-guide" markdown="1" data-goal="今天想学什么？" data-level="上次做到哪一步？" data-start="第一次试" data-repeat="已经会第一步" data-time="今天有多少时间？" data-unit="分钟" data-today="今天练" data-next="下次试" data-copy="复制计划和陪练指令" data-copied="已复制，粘贴到你常用的助手就能开始。" data-manual="请选择下方文字，手动复制。" data-scope="网页只安排计划。复制后，粘贴到你常用的 AI 助手开始练习。">
 
-每一步先留 **10 分钟**。第一次做，从第 1 步开始。已经会了，就从第 2 步开始。
+每一步预留 10 分钟。第一次练习，从第 1 步开始。如果你已经会做第 1 步，就从第 2 步试试看。
 
 ## 用食谱看懂 Skill
 

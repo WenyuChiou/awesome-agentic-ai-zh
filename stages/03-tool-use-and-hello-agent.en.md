@@ -93,9 +93,9 @@ Since 2026-11-18, model-triggered search and fetch have no separate call fee; on
 
 Read in this order:
 
-1. [Ollama Tool Calling](https://docs.ollama.com/capabilities/tool-calling) ⭐⭐⭐⭐⭐ — Start with the single-tool and multi-turn loop.
-2. [Anthropic — How Tool Use Works](https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works) ⭐⭐⭐⭐⭐ — See what the model, application, and tool result each do.
-3. [ReAct paper](https://arxiv.org/abs/2210.03629) ⭐⭐⭐⭐ — Read the abstract first; learn where Reasoning + Acting comes from without trying to finish every equation at once.
+1. [Ollama Tool Calling](https://docs.ollama.com/capabilities/tool-calling) ⭐⭐⭐⭐⭐ — Watch the model request one tool call, then see how it uses the result to decide whether to make another.
+2. [Anthropic — How Tool Use Works](https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works) ⭐⭐⭐⭐⭐ — Find where the model makes its request, where the application runs the tool, and how the tool result gets back to the model.
+3. [ReAct paper](https://arxiv.org/abs/2210.03629) ⭐⭐⭐⭐ — Start with the abstract to see how ReAct combines Reasoning and Acting. Save the equations for later.
 
 <details markdown="1">
 <summary>Expand prerequisites, setup, time, and budget</summary>
@@ -353,7 +353,7 @@ Path A has `$0` in API cost; reserve `$0.05` for one Path B round first.
 
 ### Structured Output (Structured Outputs / JSON mode) ⭐ function calling’s twin
 
-Function Calling means “ask a program to do something”; Structured Output means “ask the model to put data into a fixed shape.” Both use schemas, but their purposes differ.
+To look up the temperature in Taipei, the model can use Function Calling to ask your program to run a weather tool. Once you have 26°C, use Structured Output to put the city, temperature, and unit in separate fields. In Function Calling, the schema specifies the arguments the tool takes. In Structured Output, it specifies the fields in the answer.
 
 <details markdown="1">
 <summary>Expand strict mode, JSON mode, and common limitations</summary>
@@ -413,7 +413,7 @@ python examples/stage-3/04-multi-step-reasoning/test.py
 
 Use `lookup_population` for each city’s sample population, `divide` for the ratio, and `to_percentage` for the percentage. Follow each result into the next call.
 
-The complete two paths are in [`04-multi-step-reasoning`](../examples/stage-3/04-multi-step-reasoning/README.en.md). When comparing models, keep the prompt, tools, schema, `MAX_STEPS`, and test cases fixed; rerun at least five times and record success rates and failure types.
+See [`04-multi-step-reasoning`](../examples/stage-3/04-multi-step-reasoning/README.en.md) for both approaches. Keep the prompt, tools, schema, `MAX_STEPS` and test cases fixed. Run each model at least five times and record success rates and failure types.
 
 Path A has `$0` in API cost; reserve `$0.10` for multiple Path B requests. A larger model may be more stable, or merely more expensive; use an eval to decide.
 
@@ -506,7 +506,7 @@ This chapter covers a single-session loop only. For carrying failed experiences 
 
 **Optional local comparison.** [LFM2.5 8B](https://ollama.com/library/lfm2.5/tags) downloads at about 5.2 GB as `lfm2.5:8b`. Memory needs vary. Reuse this chapter's successful call, bad argument, and denial cases. Check the [LFM 1.0 license](https://huggingface.co/LiquidAI/LFM2.5-8B-A1B) first. The standard exercises keep their existing model. <small>Checked 2026-12-03 UTC.</small>
 
-Complete one five-star route first: official docs → Exercises 1–3 → one from-scratch implementation. The full table is a toolbox, not a list of 21 tasks.
+Read the five-star official guides and complete Exercises 1–3. Then pick an example that builds an agent from scratch and compare it with your code. The table has 21 entries. You can come back to the rest as needed.
 
 > Ratings indicate this Stage’s learning priority, not popularity: `⭐⭐⭐⭐⭐` = skipping it will block this chapter’s route; `⭐⭐⭐⭐` = recommended early; `⭐⭐⭐` = read if needed; `⭐⭐` = historical or niche context.
 
@@ -563,8 +563,8 @@ Complete one five-star route first: official docs → Exercises 1–3 → one fr
 
 - [ ] I can explain `schema → call → execute → result → answer` in my own words.
 - [ ] I can distinguish Tool Call, Tool Result, and Structured Output.
-- [ ] My program dispatches only allowlisted tools, validates arguments, and has `MAX_STEPS`.
-- [ ] I ran Exercises 1–3 and saw at least one successful and one error path.
-- [ ] When comparing models or schemas, I used the same test set and explicit scores.
+- [ ] My program checks the arguments before running a tool, runs only tools on the allowlist, and stops when it reaches `MAX_STEPS`.
+- [ ] I completed Exercises 1–3 and saw at least one successful lookup and one example of how the program handles an error.
+- [ ] I compared models or schemas using the same questions and scoring rules, then recorded each score.
 
 Can you explain where 26°C came from and which request was blocked? Continue to [Stage 4 — Workflow Graphs & Agent Frameworks](04-agent-frameworks.en.md). You’ll look up facts about Taipei, draft a short guide, and wait for approval before publishing.

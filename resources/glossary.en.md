@@ -2,14 +2,14 @@
 
 > [繁體中文](./glossary.md) | [简体中文](./glossary.zh-Hans.md) | **English**
 
-When an unfamiliar term appears, you do not need to stop reading the whole chapter. Find one plain-language explanation here, then return to the Stage you were working on.
+When you come across an unfamiliar term, look it up here and then return to your exercise.
 
 ## ⚡ Start with these 12 terms
 
-- [**Prompt**](#prompt) — the complete task package you give a model, including the job, data, examples, and limits.
+- [**Prompt**](#prompt) — The instructions you give a model. You can include data, examples and limits along with the task.
 - [**Token**](#token) — a small unit a model uses to split input; usage limits and billing often count it.
 - [**Context Window**](#context-window) — the information space a model can consider together in one call.
-- [**Agent**](#agent) — an AI system that decides what to do next and takes action toward a person's goal, automatically but only within rules and permissions.
+- [**Agent**](#agent) — An AI system that chooses the next step toward your goal and acts within its rules and permissions.
 - [**Tool Use**](#tool-use--function-calling) — the model requests a tool, but the program checks and executes it.
 - [**Agent Loop**](#agent-loop) — the running cycle of deciding, acting, and observing until completion or a stop condition.
 - [**RAG** (Retrieval-Augmented Generation)](#rag-retrieval-augmented-generation) — retrieve evidence first, then give that evidence to the model for an answer.
@@ -132,7 +132,7 @@ A **Context Window** is the token space a model can consider in one call. A larg
 
 ### Prompt
 
-A **Prompt** is the complete task package sent to a model, not only one question. It may include instructions, input data, background, examples, success criteria, and an output format; **Prompt Engineering** designs and tests that package with Evals.
+A **Prompt** tells the model what to do. It can include instructions, input data, background, examples, success criteria and an output format. **Prompt Engineering** involves designing those instructions and testing how well they work through evaluation (Eval).
 
 📍 Details: [Stage 2](../stages/02-prompt-engineering.en.md)
 
@@ -432,7 +432,7 @@ The **Lethal Trifecta** describes an Agent that can read private data, encounter
 
 ### CLI Agent
 
-A **CLI Agent** is an Agent / Harness that reads files, edits files, and runs commands from a terminal. Claude Code, Codex, OpenCode, Pi, Aider, and Gemini CLI fit this identity; the workbench is not the LLM inside it.
+A **CLI Agent** is an assistant you use in a terminal. Examples include Claude Code, Codex, OpenCode, Pi, Aider, and Gemini CLI. The model (LLM) suggests a course of action. The assistant uses tools to read files, edit them, or run commands within the permissions you grant.
 
 ### BYO API Key (Bring Your Own)
 

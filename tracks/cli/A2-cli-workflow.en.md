@@ -37,9 +37,9 @@ To practice `git status` and `git diff`, see [the optional Git steps in A1](A1-c
 
 ## 📚 Required Reading
 
-1. First read the official project-instructions documentation for your primary tool: Codex uses [`AGENTS.md`](https://learn.chatgpt.com/docs/agent-configuration/agents-md), Claude Code uses [`CLAUDE.md`](https://code.claude.com/docs/en/memory), Gemini CLI uses [`GEMINI.md`](https://geminicli.com/docs/cli/gemini-md/), and OpenCode uses [`AGENTS.md`](https://opencode.ai/docs/rules).
-2. Then read your tool’s Skill documentation: [Codex/ChatGPT](https://learn.chatgpt.com/docs/build-skills), [Claude Code](https://code.claude.com/docs/en/skills), [Gemini CLI](https://geminicli.com/docs/cli/using-agent-skills/), and [OpenCode](https://opencode.ai/docs/skills/).
-3. Finally, revisit [Stage 2 — Prompt Engineering](../../stages/02-prompt-engineering.en.md) and add the “task, scope, and success conditions” to your one-off prompt.
+1. Check which file holds your project rules. Codex uses [`AGENTS.md`](https://learn.chatgpt.com/docs/agent-configuration/agents-md), Claude Code uses [`CLAUDE.md`](https://code.claude.com/docs/en/memory), Gemini CLI uses [`GEMINI.md`](https://geminicli.com/docs/cli/gemini-md/), and OpenCode uses [`AGENTS.md`](https://opencode.ai/docs/rules).
+2. Learn to use a Skill in your tool’s guide. Choose [Codex/ChatGPT](https://learn.chatgpt.com/docs/build-skills), [Claude Code](https://code.claude.com/docs/en/skills), [Gemini CLI](https://geminicli.com/docs/cli/using-agent-skills/), or [OpenCode](https://opencode.ai/docs/skills/).
+3. Revisit [Stage 2 — Prompt Engineering](../../stages/02-prompt-engineering.en.md). In one prompt, state the task, which files may change, and how to check the result.
 <details markdown="1">
 <summary>Expand the project-instructions and Skill locations for four CLIs</summary>
 
@@ -85,7 +85,7 @@ Do not send.
 <a id="cli-5"></a>
 ### Hands-on exercise CLI-5: Make a minimal project-rules card
 
-**Outcome**  Test one rule card twice. The assistant should flag a missing time and keep a time you give it.
+**Outcome** — Try one rule card on two messages. The assistant should flag a missing time for confirmation and keep any time you give it.
 
 **① Save the rules in your practice folder**
 
@@ -253,7 +253,7 @@ Go to the [self-check](#a2-check) when you’re done. CLI-7 and CLI-8 are option
 <a id="cli-7"></a>
 ### Hands-on exercise CLI-7: Break a large task into visible small steps
 
-**Outcome:** You can split a recoverable documentation task into “inventory → plan → modify → verify,” with a visible result at each step.
+**Outcome** — List the files and planned edits, then check each change. You can show what happened at each step and undo mistakes.
 
 <details markdown="1">
 <summary>Expand CLI-7 comparison exercise and multi-agent extension</summary>
@@ -268,7 +268,7 @@ The complete subagent, agent team, background-work, and review processes are in 
 <a id="cli-8"></a>
 ### Hands-on exercise CLI-8: Make a portable prompt comparison card
 
-**Outcome:** You can keep the same task core while clearly marking which filenames, permissions, commands, and activation methods must change when you switch tools.
+**Outcome** — Repeat the task in a second CLI. Note which instructions carry over and which filenames, permissions, commands, and activation steps change.
 
 <details markdown="1">
 <summary>Expand CLI-8 cross-tool testing steps</summary>
@@ -325,7 +325,7 @@ Optional · [Elephant–Goldfish](https://github.com/google/elephant-goldfish-mo
 ## ✅ Self-check before Stage 5
 
 - [ ] I can explain rules, Skills and one-off prompts.
-- [ ] I tested my goal, limits, checks and format with and without a time.
+- [ ] I tested the same rule card with two messages. The assistant kept the time when I supplied it and flagged the missing time for confirmation.
 - [ ] I checked that the Skill ran and found the broken link. Git status and diff stayed the same.
 - [ ] I recheck filenames, permissions and commands when switching tools.
 
@@ -341,4 +341,4 @@ Ready? Read [Stage 5](../../stages/05-claude-code-ecosystem.en.md#-entry-require
 - **There is too much project information**: Treat project instructions as a map only; put details in `docs/`, the Skill’s `references/`, or another on-demand document. Longer rules are not automatically more reliable.
 </details>
 
-> Safety baseline: Rules and Skills are text instructions, not absolute protection. Do not put API keys, tokens, or personal data in them. Any workflow that writes files, commits, pushes, deploys, or calls an external service needs a visible permission boundary and verification steps.
+> **Safety reminder** — Project rules and Skills give the assistant instructions. Set permissions separately. Keep API keys, tokens, and personal information out of both. If a workflow writes files, commits, pushes, deploys, or calls an external service, specify which actions are allowed and how to verify the results.

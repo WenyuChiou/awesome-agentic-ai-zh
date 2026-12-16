@@ -50,13 +50,13 @@
 
 <div align="center" markdown="1">
 
-| 核心詞 | 它是什麼、像什麼 | A1 怎麼用 | 不是什麼 |
+| 核心詞 | 它負責什麼 | A1 怎麼用 | 留意什麼 |
 |:---|:---|:---|:---|
-| **LLM（大型語言模型）** | 產生文字或程式碼的模型，像工作台裡負責想答案的大腦 | Claude、GPT、Gemini 都是模型家族 | 不會自己管理 repo、檔案權限或帳單 |
-| **Provider API（模型服務入口）** | 讓工具向一家模型服務送出請求的門 | Anthropic API、OpenAI API、Gemini API 會處理認證與計費 | 不是會改檔的 coding agent |
-| **Router（路由器）** | 把同一個請求轉給不同 provider 的轉運站 | [OpenRouter](https://openrouter.ai/docs/faq) 可集中 API、routing 與 usage | 不是 LLM，也不管理你的檔案權限 |
-| **Coding agent（程式工作台）** | 能在終端機讀檔、改檔與執行命令的工作台 | Claude Code、Codex、OpenCode、Pi 都屬於這一類 | 裡面用的模型、provider 與 sandbox 要另外確認 |
-| **Local runtime（本機模型引擎）** | 在自己的電腦跑模型的引擎，像把模型發動起來的馬達 | [Ollama](https://github.com/ollama/ollama) 可讓支援它的 agent 呼叫本機模型 | 不是 coding agent，不會自己讀 repo |
+| **LLM（大型語言模型）** | 根據文字產生回答或程式碼。這次它會比對兩行，指出原文沒寫「15:00」 | Claude、GPT、Gemini 都是模型家族 | 不會自己管理 repo、檔案權限或帳單 |
+| **Provider API（模型服務入口）** | 讓程式把問題送給模型，再取得回答 | Anthropic API、OpenAI API、Gemini API 會處理認證與計費 | 不是會改檔的 coding agent |
+| **Router（路由器）** | 依設定選擇模型服務，轉送請求 | [OpenRouter](https://openrouter.ai/docs/faq) 提供統一的 API，可選擇服務並查看用量 | 不是 LLM，也不管理你的檔案權限 |
+| **Coding agent（程式代理）** | 用工具讀檔、改檔或執行指令。這次只讓它讀副本，列出建議 | Claude Code、Codex、OpenCode、Pi 都屬於這一類 | 先確認模型、服務商，以及沙箱（sandbox）允許讀寫哪些檔案 |
+| **Local runtime（本機模型引擎）** | 讓模型在自己的電腦上執行 | [Ollama](https://github.com/ollama/ollama) 可讓支援它的 agent 呼叫本機模型 | 不是 coding agent，不會自己讀 repo |
 
 </div>
 
@@ -85,7 +85,7 @@
 - [Aider 文件](https://aider.chat/docs/)、[Hermes Agent 文件](https://hermes-agent.nousresearch.com/docs/)、[Grok Build repo](https://github.com/xai-org/grok-build)、[Pi 文件](https://pi.dev/docs/latest)
 - [OpenRouter FAQ](https://openrouter.ai/docs/faq) 與 [Ollama](https://ollama.com/)
 
-每次 cloud 請求的單次費用與本章總費用都會因帳號、provider、模型、輸入輸出 token 與訂閱額度而變動；練習前查當日官方價格或 usage 頁面。只有當 agent 與 provider 都設定成只連本機 Ollama，而且沒有另外呼叫雲端服務時，才不會產生這次練習的模型 API 費用；檔案與命令權限仍要照常檢查。
+用雲端模型前，先查供應商（provider）當天的官方價格和用量（usage）頁面。每次請求和整章練習要花多少錢，取決於你的帳號、供應商、模型、輸入和輸出 token 數，以及訂閱額度。只有助手和供應商都設成只連本機 Ollama，也沒用到其他雲端服務時，這次練習才沒有模型 API 費用。即使用本機模型，也要檢查助手能讀寫哪些檔案、執行哪些指令。
 ## 🛠 動手練習
 
 <a id="cli-1"></a>
@@ -139,7 +139,7 @@ meeting-copy.txt
 <a id="cli-3"></a>
 ### 動手練習 CLI-3：用第二個 harness 重跑同一個請求
 
-**成果：** 你能記錄兩個工具在模型／provider、權限提示、sandbox 與輸出格式上的差異，而不是用主觀分數選贏家。
+**成果**　把同一個請求交給兩個 CLI 助手（harness）。記下各自用的模型和供應商、什麼時候會請你核准、沙箱（sandbox）限制了哪些操作，以及最後用什麼格式回覆。
 
 <details markdown="1">
 <summary>展開第二個 CLI 的公平比較步驟</summary>
@@ -150,7 +150,7 @@ meeting-copy.txt
 <a id="cli-4"></a>
 ### 動手練習 CLI-4：用假憑證觀察認證失敗
 
-**成果：** 你能區分「登入失敗」「provider API key 失敗」「模型名稱不存在」與「權限／sandbox 阻擋」，且不會把真正的秘密貼進 prompt 或 log。
+**成果**　看懂錯誤訊息，分辨是登入失敗、供應商不接受 API 金鑰、找不到模型，還是權限或沙箱（sandbox）擋下了操作。練習只用假憑證，別把真的金鑰或密碼貼進提示或紀錄檔。
 
 <details markdown="1">
 <summary>展開安全的認證錯誤實驗</summary>
@@ -162,7 +162,7 @@ meeting-copy.txt
 
 ## 🎯 精選 Projects
 
-A1 只教你安全開始，不在兩個頁面重複維護同一份易變資料。9 個工具的登入、provider、sandbox 與官方來源集中放在 [`CLI Agents 參考指南`](../../resources/cli-agents-guide.md)。官方資料查核日：**2026-08-30 UTC**。
+想知道你選的工具怎麼登入、連到哪家供應商、沙箱能限制哪些操作？[`CLI Agents 參考指南`](../../resources/cli-agents-guide.md) 整理了 9 個工具的設定和官方資料來源。上次查核日期為 **2026-08-30 UTC**。
 
 <details markdown="1">
 <summary>展開「工具、Router、local runtime」的最短辨識法</summary>
@@ -173,7 +173,7 @@ A1 只教你安全開始，不在兩個頁面重複維護同一份易變資料�
 - 不確定時，只問三句：誰執行模型？誰轉送請求？誰能讀寫我的檔案？
 </details>
 
-推薦度是本學習地圖的編輯建議，不是 GitHub stars 或總排名。`⭐⭐⭐⭐⭐` 表示：如果你選這條工具路徑，這一列應先看；不是叫你把所有五星工具都裝起來。
+星號表示建議的閱讀順序，和 GitHub stars 無關。選好工具後，先看和它有關的 `⭐⭐⭐⭐⭐` 項目就好，不必把所有五星工具都裝起來。
 
 <table align="center">
 <thead>
@@ -199,11 +199,11 @@ A1 只教你安全開始，不在兩個頁面重複維護同一份易變資料�
 </table>
 ## ✅ 進 A2 前的自我檢查
 
-- [ ] 我能用自己的話分清五種身分，知道 OpenRouter 不是 LLM、Ollama 不是 coding agent。
+- [ ] 我能說明五種角色各做什麼，例如 OpenRouter 幫忙轉送請求，Ollama 讓模型在我的電腦上執行。
 - [ ] 我先讓助手只讀練習檔，確認計畫後才准它改一行。
 - [ ] 我確認一個小改動的 diff，並能復原它。
-- [ ] 我知道所選 CLI 的登入方式、provider、approval／sandbox 設定。
+- [ ] 我知道怎麼登入自己選的 CLI、它用哪家供應商、哪些操作要我核准，以及沙箱限制了什麼。
 
 下次也要提醒助手「沒寫時間就別猜」嗎？到 [A2 — 建立可重複使用的 CLI 工作流程](A2-cli-workflow.md)。想再比較工具的官方狀態，回看 [`resources/cli-agents-guide.md`](../../resources/cli-agents-guide.md)。
 
-> 安全底線：不要在含有秘密或 production 權限的目錄中做第一次實驗；不要使用跳過所有確認的模式；不要把 API key、瀏覽器 token 或 auth 檔貼進 prompt、issue、log 或 git。
+> **安全提醒**　第一次練習請避開存有機密或能操作正式環境的資料夾，並保留操作前的確認步驟。別把 API 金鑰、瀏覽器 token 或登入憑證檔貼進提示、Issue 或紀錄檔，也別把它們提交到 Git。

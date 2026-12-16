@@ -24,7 +24,7 @@ LOCALES = {
         "suffix": "",
         "track_a": "### Track A",
         "track_b": "### Track B",
-        "optional": ("建議", "不擋"),
+        "optional": ("建議", "選修"),
         "stage5_core": "5.1–5.4",
         "stage5_optional": "5.5–5.8",
         "readme_example_label": "可執行範例入口",
@@ -68,7 +68,7 @@ LOCALES = {
         "suffix": ".en",
         "track_a": "### Track A",
         "track_b": "### Track B",
-        "optional": ("recommended", "does not block"),
+        "optional": ("recommended", "optional"),
         "stage5_core": "5.1–5.4",
         "stage5_optional": "5.5–5.8",
         "readme_example_label": "Runnable examples",
@@ -112,7 +112,7 @@ LOCALES = {
         "suffix": ".zh-Hans",
         "track_a": "### Track A",
         "track_b": "### Track B",
-        "optional": ("建议", "不影响"),
+        "optional": ("建议", "选修"),
         "stage5_core": "5.1–5.4",
         "stage5_optional": "5.5–5.8",
         "readme_example_label": "可执行范例入口",
@@ -293,8 +293,11 @@ def test_track_a_capstone_keeps_stage8_optional(
     assert "A1" in track_a and "A2" in track_a and "A3" in track_a
     assert "Stage 5" in track_a and "Stage 8" in track_a
     assert str(config["stage5_core"]) in track_a
+    stage8_sentences = [
+        sentence for sentence in re.split(r"[。.]\s*", track_a) if "Stage 8" in sentence
+    ]
     for marker in config["optional"]:
-        assert marker in track_a, (locale, marker)
+        assert any(marker in sentence for sentence in stage8_sentences), (locale, marker)
 
 
 @pytest.mark.parametrize("locale,config", LOCALES.items())
@@ -344,9 +347,17 @@ def test_developer_branch_uses_the_canonical_track_a_route(
         for line in text.splitlines()
         if "A1-cli-intro" in line and "05-claude-code-ecosystem" in line
     )
-    assert "A1 → A2 →" in route_line
-    assert "stages/05-claude-code-ecosystem" in route_line
-    assert "→ A3" in route_line
+    assert str(config["stage5_core"]) in route_line
+    assert_in_order(
+        route_line,
+        (
+            "tracks/cli/A1-cli-intro",
+            "tracks/cli/A2-cli-workflow",
+            "stages/05-claude-code-ecosystem",
+            "tracks/cli/A3-cli-production",
+            "stages/08-agent-interfaces",
+        ),
+    )
     for marker in config["optional"]:
         assert marker in route_line, (locale, marker, route_line)
 
@@ -878,3 +889,23 @@ def test_stage1_goal_separates_bold_terms_from_following_words(suffix: str) -> N
     goals = source.split("## 📌", 1)[1].split("\n## ", 1)[0]
     # In GitHub Markdown a closing ** after punctuation cannot touch the next word.
     assert not re.search(r"）\*\*(?=\w)", goals)
+
+
+@pytest.mark.parametrize("suffix", ["", ".en", ".zh-Hans"])
+@pytest.mark.parametrize(
+    "role, first_link",
+    [("developer", "Claude Code permissions"), ("researcher", "Gemini Notebook citation")],
+)
+def test_role_steps_render_as_lists(suffix: str, role: str, first_link: str) -> None:
+    import markdown
+
+    text = read(locale_path(f"branches/for-{role}", suffix))
+    section = next(part for part in text.split("\n## ") if f"1. [{first_link}" in part)
+    # A missing blank line can leave every item inside one paragraph on the site.
+    rendered = markdown.markdown(section, extensions=["extra"])
+    lists = re.findall(r"<ol>(.*?)</ol>", rendered, re.S)
+    readings = next((block for block in lists if first_link in block), "")
+    assert readings.count("<li>") == 6
+    if role == "developer":
+        goals = text.split("## 🎯", 1)[1].split("\n## ", 1)[0]
+        assert markdown.markdown(goals, extensions=["extra"]).count("<li>") == 4

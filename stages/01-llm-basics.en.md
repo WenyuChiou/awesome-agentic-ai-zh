@@ -45,21 +45,21 @@ This time we only know when An and Mei are free. If the assistant still says all
 
 ### 1. **Token**
 
-A **token** is a small unit of text a model reads or writes, like one building block of a sentence. A token can be smaller than a word. The **Tokenizer** decides how to split the text into these pieces. Exercise 2 shows you how to read the input and output counts from a response.
+A **token** is a unit of text that a model reads or writes. The **Tokenizer** decides where to split the text. Even a single Chinese character or English word can take several tokens. Exercise 2 shows you where to find the input and output token counts in a response.
 
 ### 2. **Context Window**
 
-A **context window** is the space available for tokens in one request, like the space on a desk. Instructions, data, conversation history, and the reply all need room. Also check the model's separate output limit when working with long documents.
+The **context window** limits how many tokens the model can process at once. Your instructions, data, chat history, and the reply all count toward that limit. When you paste a long document, leave room for the reply and check the model’s separate limit on output tokens.
 
 ### 3. **Temperature**
 
-**Temperature** affects how the model picks the next piece of text. At a lower temperature it tends to choose the most likely wording. At a higher temperature, other choices are more likely to appear. Try a lower temperature for a fixed format, or a higher one when you want more ideas.
+**Temperature** affects how the model picks the next token. At a lower temperature, it tends to choose the wording it considers most likely. A higher temperature gives other choices a better chance. Try a lower setting for a consistent format and a higher one for brainstorming.
 
 <a id="how-a-model-moves-from-data-to-an-agent" name="user-content-how-a-model-moves-from-data-to-an-agent"></a>
 
 ## How does a model learn?
 
-- **Pre-training** teaches a model patterns from lots of data. The pretrained **Base Model** can continue the material it is given.
+- During **Pre-training**, a model learns patterns from large amounts of data. The pretrained **Base Model** can continue a passage you give it.
 - **Post-training** can teach the model to follow instructions. A model trained for that purpose is an **Instruct Model**.
 - **Fine-tuning** continues training with specific data to adjust the numbers the model learned, known as weights. Pre-training and post-training also change weights.
 - **Inference** uses a trained model to process an input. The reply “Tuesday afternoon” was one example of inference.
@@ -128,7 +128,7 @@ One agent can help with more than one kind of work.
 - **Run it on your own computer** with [Exercise 1 · Local Ollama](#user-content-practice-1-local). This path has no model API fee from a provider.
 - **Run it with a cloud API key you already have** with [Exercise 1 · Cloud Anthropic](#user-content-practice-1-cloud). Check the rates first.
 
-After you get a reply, check `usage` to see how much text the model read and wrote. To compare other models, [look up model specifications](#user-content-model-reference).
+After you get a reply, check `usage` in the response for the input and output token counts. To compare models, [look up model specifications](#user-content-model-reference).
 
 ## 🚪 Entry Conditions
 
@@ -429,7 +429,7 @@ print(f"\n✅ Exercise 3 passed (Anthropic) — this call is costed; cross-model
 
 ### Recommended Capstone: Personal document-summary cost/quality comparer
 
-Build a small command-line tool that reads 3–5 text passages you are allowed to use, summarizes them with Ollama and one Anthropic model, records input/output tokens, latency, and estimated cost, and uses a fixed checklist to mark omitted facts. It connects this stage's three core terms and model picker without requiring RAG or an agent.
+Choose 3–5 passages you have permission to use. Build a command-line tool that summarizes each with both Ollama and an Anthropic model. Log input and output token counts, wait time, and estimated cost. Check each summary for missing facts with the same checklist, then choose a model. This project uses all three core terms. You can try it before learning about RAG or agents.
 
 <details markdown="1">
 <summary>📦 Capstone acceptance checklist and other project entries</summary>

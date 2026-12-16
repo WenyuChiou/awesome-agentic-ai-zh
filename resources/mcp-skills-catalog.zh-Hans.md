@@ -2,13 +2,13 @@
 
 > [繁體中文](./mcp-skills-catalog.md) | **简体中文** | [English](./mcp-skills-catalog.en.md)
 
-> 这是按需查找工具的分类目录，不是安装清单。先选一个官方起点；只有工作确实需要时，才展开一类。
+> 想让助手读一份文档，还是替你更新数据？先找符合需求的类别，再从官方提供的工具试起。
 
 ## 📌 怎么使用这份目录
 
 1. 先说清楚你要读取数据，还是要写入真实服务。
-2. 优先选择官方 hosted / reference 入口，再检查维护、授权和权限。
-3. 先连接测试数据、read-only 和最小权限。write、send、delete 前保留人工批准。
+2. 先看官方代管的服务或参考示例，再查谁在维护、授权怎么规定，以及工具需要哪些权限。
+3. 先用测试数据，只开放必要的读取权限（read-only）。要写入、发送或删除数据时，必须先让人批准。
 
 完整安装与测试放在 [Stage 5](../stages/05-claude-code-ecosystem.zh-Hans.md)；这一页只帮你找到候选项目。
 
@@ -1617,5 +1617,5 @@ PR 送出前看一下 [`resources/style-guide.zh-Hans.md`](style-guide.zh-Hans.m
 - CI 定期扫描 repository redirect、archive、HTTP error 与 freshness 信号；警告后仍要人工判断，不能只因很久没 release 就删除稳定工具
 - 新分类先说清楚读者任务与安全边界，再收录可核对的官方或优质社群入口
 - 中文社群工具也使用同一套规则：新收录的第三方 GitHub repo 至少要有 1,000 stars，并继续检查教学价值、维护、授权和权限；官方文档、标准规范与不可替代的 canonical source 不受这个门槛限制
-- 用词与格式先修到五岁也能理解，同时保留精确术语、限制与来源
+- 让初学者看懂每个步骤，并保留准确的术语、使用限制和资料来源。
 </details>

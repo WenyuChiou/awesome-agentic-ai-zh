@@ -2,16 +2,16 @@
 
 > [繁體中文](./CAPSTONE.md) | [简体中文](./CAPSTONE.zh-Hans.md) | **English**
 
-After finishing a track, **build something yourself** — this file is not a tutorial, not a walkthrough, and there is no model answer. Its purpose is to turn "I read the roadmap" into "I have something I can show + a grade I gave myself."
+Once you finish a track, **build a project you can show someone**. There’s no single right answer. Use the rubric below to see what works and what you could improve.
 
-**How to use this file**:
+**Where do I start?**
 
-1. Pick **a problem you actually have** (work, research, daily life). Don't pick a toy problem — a capstone's value comes from being real.
-2. Check your track's "Prerequisites" and confirm the required stages have each passed their "Self-check".
-3. When done, **self-assess with the matching rubric** (4 levels: Not yet / Basic / Good / Excellent). Scoring honestly is more useful than scoring high.
-4. Want feedback? Post the artifact + your self-assessment to [Discussion](https://github.com/WenyuChiou/awesome-agentic-ai-zh/discussions) for peer review (optional, not required).
+1. What takes up too much time at work, in your research or at home? Pick **a problem you want to solve**.
+2. Check the prerequisites for your track. Make sure you’ve passed the self-check for each required stage.
+3. Use the **rubric** to rate each part of your project on a four-point scale from Not yet to Basic, Good or Excellent.
+4. Want feedback? Share your project and self-assessment in [Discussion](https://github.com/WenyuChiou/awesome-agentic-ai-zh/discussions).
 
-> What each stage teaches / what you need before it / how you know you've learned it — all of that stays with the stage file's "Learning objectives / Prerequisites / Self-check". This file only defines the **capstone** itself.
+> To review a stage, open that chapter and look for its learning goals, prerequisites and self-check.
 
 ---
 
@@ -19,7 +19,7 @@ After finishing a track, **build something yourself** — this file is not a tut
 
 ## Track A Capstone — CLI Power User
 
-**Prerequisites:** Stage 0–2 + A1 + A2 + Stage 5's Track A core 5.1–5.4 + A3 have each passed their self-check. Stage 5 sections 5.5–5.8 do not block entry. Stage 8 is recommended, but it does not block Capstone entry either; the Track A Capstone focuses on the CLI workflow.
+**Prerequisites** — Pass the self-checks for Stage 0 through Stage 2, A1, A2, the core of Stage 5 (5.1–5.4) and A3. This project focuses on a CLI workflow. Sections 5.5–5.8 and Stage 8 are optional. Stage 8 is recommended.
 
 **Brief**: Assemble a CLI-agent workflow **you will reuse**, automating something you currently do by hand.
 
@@ -55,7 +55,7 @@ After finishing a track, **build something yourself** — this file is not a tut
 
 ## Track B Capstone — Agent Builder
 
-**Prerequisites**: Stage 0–8 (including Stage 3, 4, 5, 6, 7, 7.5, 8) have each passed their self-check.
+**Prerequisites** — Pass the self-checks for Stages 0–8. This includes Stage 7.5, even if you skipped it on your first pass.
 
 **Brief**: Design, build, and **evaluate** a small system that solves a concrete problem. Pick one:
 
@@ -106,8 +106,8 @@ Same capstone — just swap in your scenario; no need to do a separate one:
 
 ## How to show your work
 
-- Post to the matching [Discussion](https://github.com/WenyuChiou/awesome-agentic-ai-zh/discussions) category with a link to the artifact + your rubric self-assessment.
-- Put it in your own portfolio / GitHub; describe it with concrete facts (what you did, what you measured), and **avoid** hype like "the strongest / the best in the world".
-- Want to review someone else's: give feedback against that person's track rubric — about the work, not the person.
+- Choose a category in [Discussion](https://github.com/WenyuChiou/awesome-agentic-ai-zh/discussions) and share a link to your project along with your self-assessment.
+- Add the project to GitHub or your portfolio. Explain **what you built, how you tested it and what you found**.
+- When reviewing someone else’s project, use the rubric for their track and suggest specific improvements to the work.
 
-> This file only defines the capstone and its scoring. Each stage's learning content and pass conditions stay with that stage's file.
+> Use this rubric for the capstone. To check whether you’ve completed a stage, use that stage’s self-check.

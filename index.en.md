@@ -92,7 +92,7 @@ Using an app? [Pick a task](#role-exercises). No terminal needed. To code or edi
 
 Your agent checks the temperature, drafts an alert and waits for your OK to send it. That’s a **workflow**.
 
-For the capstone, pass the self-checks through A3 on the terminal track (Track A) or all of Stages 0–8, including Stage 7.5, on the developer track (Track B). [See the capstone requirements.](CAPSTONE.en.md)
+Ready for the capstone? For Track A, pass the self-checks for the shared foundations, A1, A2, the core of Stage 5 and A3. For Track B, pass all self-checks from Stage 0 through Stage 8, including Stage 7.5. [See the capstone requirements.](CAPSTONE.en.md)
 
 [View the full illustration](resources/diagrams/banner.en.png)
 

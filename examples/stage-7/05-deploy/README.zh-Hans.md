@@ -4,7 +4,7 @@
 
 # 核心练习：把 Agent 放进 FastAPI 与 Docker
 
-你会把一个模型调用包成两个 HTTP endpoint：`/health` 说明服务还活着，`/chat` 接收问题并返回答案。
+这个服务有两个可以通过 HTTP 调用的网址（端点）。用 `/health` 检查服务有没有在运行。用 `/chat` 送出问题，取得模型的回答。
 
 对应 [Stage 7 — Agent 上线工程：可测、可看、可停、可恢复](../../../stages/07-multi-agent-production.zh-Hans.md) 核心练习 4。先完成 Eval、Observability 与 Safe Execution，再把服务交给别人使用。
 

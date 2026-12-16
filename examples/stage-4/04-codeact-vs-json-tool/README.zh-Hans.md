@@ -20,7 +20,7 @@
 | **JSON tool** | LLM 回 `{"name": "tool_x", "arguments": {...}}` | OpenAI function calling、LangGraph、CrewAI |
 | **CodeAct** | LLM 写 Python code、直接执行 | HuggingFace Smolagents |
 
-**这题用 CodeAct 解同题（人口比例）、跟练习 1 / 3 的 JSON tool 路线对照**。
+**这次改用 CodeAct 计算人口比例。** 对照练习 1 和 3，看看让模型写程序和让它用 JSON 调用工具有什么不同。
 
 ## 怎么跑 — 两条路径
 

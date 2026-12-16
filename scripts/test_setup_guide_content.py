@@ -134,12 +134,17 @@ def test_seven_secondary_disclosures_are_closed(page: Path) -> None:
 
 
 @pytest.mark.parametrize("locale,page", PAGES.items())
-def test_all_fifteen_published_a_to_e_anchors_remain_exact(
+def test_legacy_chooser_and_all_published_a_to_e_anchors_remain_exact(
     locale: str, page: Path
 ) -> None:
     text = page.read_text(encoding="utf-8")
     explicit = tuple(re.findall(r'^<a id="([^"]+)"></a>$', text, flags=re.MULTILINE))
-    assert explicit == LEGACY_ANCHORS[locale]
+    chooser = {
+        "zh-TW": "-先選一扇門",
+        "en": "-choose-one-door-first",
+        "zh-Hans": "-先选一扇门",
+    }
+    assert explicit == (chooser[locale], *LEGACY_ANCHORS[locale])
 
 
 @pytest.mark.parametrize("page", PAGES.values())

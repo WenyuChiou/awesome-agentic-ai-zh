@@ -98,7 +98,7 @@
 
 ## 🛠 动手练习
 
-下面用现成的小示例，分开练每一步。先在 PowerShell 打开这个项目的文件夹。每题都可以整段复制运行。指令会回到项目最上层，再进入该题文件夹、安装包、运行本地版（Path A）。
+在 PowerShell 中打开这个项目的文件夹，一次做一题。每题的命令都可以整段复制运行。它会先回到项目的根目录，再切换到该题的文件夹，安装依赖包并运行本地版（Path A）。
 
 **先用示例数据。** 练习 4、5 需要 Ollama。它能在电脑上运行模型。开始前，先照该题说明启动 Ollama 并下载 `qwen2.5:3b`。
 
@@ -126,7 +126,7 @@ python starter.py
 
 ### 练习 2：把 Embedding 放进 Vector Database
 
-**换个找法，结果一样吗？** 程序把 8 份短文放进向量数据库 Chroma。看到 `Indexed 8 docs` 后，比较两组结果。一组按意思找，另一组找出含有问题里某些字词的短文。
+**换个找法，结果一样吗？** 程序会把 8 篇短文存进向量数据库 Chroma。看到 `Indexed 8 docs` 后，比较两份清单。一种方法找出意思相近的短文，另一种方法找出含有问题中关键词的短文。
 
 ```powershell
 Set-Location (git rev-parse --show-toplevel)
@@ -182,7 +182,7 @@ python -m pip install -r requirements.txt
 python starter.py
 ```
 
-这次存的是示例偏好。程序不会自动记住每句话。[练习 5 说明](../examples/stage-6/05-long-term-memory/README.zh-Hans.md)有重启后的测试。选用 Claude 会按用量计费。
+这个示例会保存“我住在台北，比起 JavaScript 更喜欢 Python”这句话，不会自动记住每句话。看看 `recalled` 那一行有没有这项偏好。重启程序的测试见[练习 5 说明](../examples/stage-6/05-long-term-memory/README.zh-Hans.md)。选用 Claude 会按用量计费。
 
 ### 推荐小项目：会查资料、也会记偏好的助理
 
@@ -258,7 +258,7 @@ python starter.py
 
 ### [Agent Memory：只记值得记、允许记、能删掉的事](../resources/agent-memory.zh-Hans.md)
 
-**换个对话就忘了？** 先分清楚要记什么。记得你喜欢短答，是**语义记忆（Semantic Memory）**。记得上次查过哪个馆，是**情节记忆（Episodic Memory）**。还可以记住做事的步骤，例如先查公告、再核对时间。这叫做**程序性记忆（Procedural Memory）**。
+**换个对话就忘了？** 先想想你希望助手记住什么。记住“我喜欢简短的回答”这项偏好，属于**语义记忆（Semantic Memory）**。记住“我上次查过星光馆”这件事，属于**情节记忆（Episodic Memory）**。记住“先找公告，再核对时间”这套做法，则是**程序性记忆（Procedural Memory）**。
 
 接着学怎么更新、删除记忆，让过期的数据失效，并把不同人的数据分开。
 

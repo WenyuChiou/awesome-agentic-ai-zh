@@ -53,13 +53,13 @@ The notes say only “by Friday.” Check that the assistant spotted the extra t
 
 <div align="center" markdown="1">
 
-| Core term | What it is, in plain language | How A1 uses it | What it is not |
+| Core term | What it does | How A1 uses it | What to check |
 |:---|:---|:---|:---|
-| **LLM (Large Language Model)** | The model that generates text or code, like the brain that thinks of answers in a workbench | Claude, GPT, and Gemini are model families | It does not manage the repo, file permissions, or billing |
-| **Provider API (model-service entry point)** | The door that lets a tool send a request to one model service | Anthropic, OpenAI, and Gemini APIs handle authentication and billing | It is not a coding agent that edits files |
-| **Router** | A transfer station that sends the same request to different providers | [OpenRouter](https://openrouter.ai/docs/faq) can centralize API, routing, and usage | It is not an LLM and does not manage file permissions |
-| **Coding agent (coding workbench)** | A workbench that can read files, edit files, and run commands in the terminal | Claude Code, Codex, OpenCode, and Pi are in this group | Its model, provider, and sandbox still need separate checks |
-| **Local runtime (local model engine)** | An engine that runs a model on your own computer, like a motor starting the model | [Ollama](https://github.com/ollama/ollama) lets compatible agents call a local model | It is not a coding agent and does not read a repo by itself |
+| **LLM (Large Language Model)** | Generates text or code. Here it compares the two lines and points out that the original never mentions 15:00 | Claude, GPT, and Gemini are model families | It does not manage the repo, file permissions, or billing |
+| **Provider API (model-service entry point)** | Lets software send a question to a model and get the answer back | Anthropic, OpenAI, and Gemini APIs handle authentication and billing | It is not a coding agent that edits files |
+| **Router** | Forwards the request to a model provider based on your settings | [OpenRouter](https://openrouter.ai/docs/faq) offers one API for choosing a provider and tracking usage | It is not an LLM and does not manage file permissions |
+| **Coding agent** | Uses tools to read or edit files and run commands. Here it can only read the copy and suggest changes | Claude Code, Codex, OpenCode, and Pi are in this group | Check the model, provider, and which files the sandbox lets the agent read or edit |
+| **Local runtime (local model engine)** | Runs the model on your computer | [Ollama](https://github.com/ollama/ollama) lets compatible agents call a local model | It is not a coding agent and does not read a repo by itself |
 
 </div>
 
@@ -88,7 +88,7 @@ The notes say only “by Friday.” Check that the assistant spotted the extra t
 - [Aider docs](https://aider.chat/docs/), [Hermes Agent docs](https://hermes-agent.nousresearch.com/docs/), [Grok Build repo](https://github.com/xai-org/grok-build), and [Pi docs](https://pi.dev/docs/latest)
 - [OpenRouter FAQ](https://openrouter.ai/docs/faq) and [Ollama](https://ollama.com/)
 
-The per-request cost and total cost for this track’s cloud requests vary with your account, provider, model, input and output tokens, and subscription quota; check the day’s official pricing or usage page before practicing. Only when both the agent and provider are configured to connect solely to local Ollama, with no other cloud service called, will this exercise have no model API charge; file and command permissions still need the usual checks.
+Before using a cloud model, check your provider’s current pricing and usage pages. The cost per request and for the chapter as a whole depends on your account, provider, model, input and output token counts, and subscription allowance. To avoid model API charges for this exercise, configure both the agent and the provider to use only local Ollama and make sure nothing else calls a cloud service. Even with a local model, check which files the assistant can read or edit and which commands it can run.
 ## 🛠 Hands-on Exercises
 
 <a id="cli-1"></a>
@@ -144,7 +144,7 @@ Add one observable rule in the demo repo, such as “propose a plan first; do no
 <a id="cli-3"></a>
 ### Hands-on CLI-3: Run the same request again with a second harness
 
-**Outcome:** You can record differences between two tools in model / provider, permission prompts, sandbox, and output format instead of choosing a winner by subjective score.
+**Outcome** — Give two CLI assistants (harnesses) the same request. Record the model and provider each uses, when it asks for approval, what its sandbox restricts, and how it formats the reply.
 
 <details markdown="1">
 <summary>Expand the fair-comparison steps for a second CLI</summary>
@@ -155,7 +155,7 @@ Run each tool once in the same clean demo repo with the same prompt and same set
 <a id="cli-4"></a>
 ### Hands-on CLI-4: Observe authentication failure with fake credentials
 
-**Outcome:** You can distinguish “sign-in failed,” “provider API key failed,” “model name does not exist,” and “permission / sandbox blocked,” without putting a real secret into a prompt or log.
+**Outcome** — Use the error message to tell whether sign-in failed, the provider rejected an API key, the model was missing, or a permission or sandbox rule blocked the action. Use fake credentials for this exercise. Keep real keys and passwords out of prompts and logs.
 
 <details markdown="1">
 <summary>Expand the safe authentication-error experiment</summary>
@@ -167,9 +167,9 @@ Requests using valid credentials may incur charges; for the first exercise, you 
 
 ## 🎯 Curated Projects
 
-A1 teaches you how to start safely; it does not maintain the same fast-changing data in two pages. Sign-in, provider, sandbox, and official sources for the 9 tools are centralized in the [`CLI Agents reference guide`](../../resources/cli-agents-guide.en.md). Official data checked on: **2026-08-30 UTC**.
+How do you sign in to your tool? Which provider does it use, and what does its sandbox restrict? The [`CLI Agents reference guide`](../../resources/cli-agents-guide.en.md) lists settings and official sources for all 9 tools. We last checked these sources on **2026-08-30 UTC**.
 
-Editorial ratings are learning-map guidance, not GitHub stars or an overall ranking. `⭐⭐⭐⭐⭐` means read this first when you choose that tool path; it does not mean install every five-star tool.
+The ratings suggest a reading order, independent of GitHub stars. Once you pick a tool, start with the `⭐⭐⭐⭐⭐` entries for that tool. You can skip installing the others.
 
 <table align="center">
 <thead>
@@ -204,11 +204,11 @@ Editorial ratings are learning-map guidance, not GitHub stars or an overall rank
 
 ## ✅ Self-check before A2
 
-- [ ] I can explain the five identities in my own words and know that OpenRouter is not an LLM and Ollama is not a coding agent.
+- [ ] I can explain the five roles in my own words. For example, OpenRouter forwards requests and Ollama runs a model on my computer.
 - [ ] I kept the practice file read-only until I checked the plan, then approved a one-line edit.
 - [ ] I checked the diff for one small change and can undo it.
-- [ ] I know the selected CLI’s sign-in method, provider, and approval / sandbox settings.
+- [ ] I know how to sign in to my CLI, which provider it uses, which actions need my approval, and what the sandbox restricts.
 
 Want the assistant to remember “Never guess a missing time”? Continue to [A2 — Build a reusable CLI workflow](A2-cli-workflow.en.md). To compare the tools’ official status again, return to [`resources/cli-agents-guide.en.md`](../../resources/cli-agents-guide.en.md).
 
-> Safety baseline: do not run your first experiment in a directory containing secrets or production permissions; do not use a mode that skips all confirmations; do not paste API keys, browser tokens, or auth files into prompts, issues, logs, or git.
+> **Safety reminder** — For your first exercise, stay out of folders that contain secrets or grant access to production systems. Keep confirmation prompts enabled. Never paste API keys, browser tokens, or authentication files into prompts, issues, or logs, or commit them to Git.

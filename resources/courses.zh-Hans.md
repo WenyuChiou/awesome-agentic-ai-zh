@@ -4,7 +4,7 @@
 
 <!-- freshness: canonical=resources/courses.md; verified_on=2026-08-29; scope=course-availability,cost,certificate,assessment,repository-status; max_age_days=90 -->
 
-这一页帮你做一件事：**从很多课程里，挑一门真正适合现在的你。** 不必先收集证书，也不必一次报名五门。先选一门，做出一个可以展示的作品，再走下一步。
+**先选一门课，跟着做出一件能展示的作品。** 想学什么？从下表找到适合的起点，再看看课程内容和证书是否符合你的需要。
 
 想照着本项目一步一步实践，回到[主学习路线](../README.zh-Hans.md)；遇到陌生术语，可以查[术语表](glossary.zh-Hans.md)。
 
@@ -12,7 +12,7 @@
 
 <div align="center" markdown="1">
 
-| 核心词 | 五岁也能懂的说法 | 正确意思 |
+| 核心词 | 通俗解释 | 正确意思 |
 |:---|:---|:---|
 | **Course（课程）** | 老师排好了一条学习路线。 | 一组按顺序安排的视频、文章、练习或项目。 |
 | **Certificate of Completion（完成证书）** | 证明你走完了这门课。 | 证明你完成了指定内容；不等于学位，也不能单独证明你已经能做 production 系统。 |

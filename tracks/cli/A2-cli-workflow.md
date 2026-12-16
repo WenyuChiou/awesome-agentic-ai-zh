@@ -39,9 +39,9 @@ A1 的海報通知只說「星期五前」，助手卻多寫了 `15:00`。怎麼
 
 ## 📚 必修閱讀
 
-1. 先看你主用工具的 project-instructions 官方文件：Codex 看 [`AGENTS.md`](https://learn.chatgpt.com/docs/agent-configuration/agents-md)、Claude Code 看 [`CLAUDE.md`](https://code.claude.com/docs/en/memory)、Gemini CLI 看 [`GEMINI.md`](https://geminicli.com/docs/cli/gemini-md/)、OpenCode 看 [`AGENTS.md`](https://opencode.ai/docs/rules)。
-2. 再看你主用工具的 Skill 文件：[Codex／ChatGPT](https://learn.chatgpt.com/docs/build-skills)、[Claude Code](https://code.claude.com/docs/en/skills)、[Gemini CLI](https://geminicli.com/docs/cli/using-agent-skills/)、[OpenCode](https://opencode.ai/docs/skills/)。
-3. 最後回看 [Stage 2 — Prompt 設計](../../stages/02-prompt-engineering.md)，把「任務、範圍、成功條件」補進單次 prompt。
+1. 先查你用的工具從哪個檔案讀取專案規則。Codex 看 [`AGENTS.md`](https://learn.chatgpt.com/docs/agent-configuration/agents-md)，Claude Code 看 [`CLAUDE.md`](https://code.claude.com/docs/en/memory)，Gemini CLI 看 [`GEMINI.md`](https://geminicli.com/docs/cli/gemini-md/)，OpenCode 看 [`AGENTS.md`](https://opencode.ai/docs/rules)。
+2. 接著，從 [Codex／ChatGPT](https://learn.chatgpt.com/docs/build-skills)、[Claude Code](https://code.claude.com/docs/en/skills)、[Gemini CLI](https://geminicli.com/docs/cli/using-agent-skills/) 或 [OpenCode](https://opencode.ai/docs/skills/) 的官方文件，查一下怎麼讓你的工具使用 Skill。
+3. 回顧 [Stage 2 — Prompt 設計](../../stages/02-prompt-engineering.md)，試著在這次的提示裡寫清楚要做什麼、可以動哪些檔案、怎樣算完成。
 <details markdown="1">
 <summary>展開四個 CLI 的規則檔與 Skill 位置</summary>
 
@@ -84,7 +84,7 @@ A1 的海報通知只說「星期五前」，助手卻多寫了 `15:00`。怎麼
 <a id="cli-5"></a>
 ### 動手練習 CLI-5：做一張最小專案規則卡
 
-**成果**　同一張規則卡，兩種結果。沒寫交件時間時，助手會標「待確認」。有寫時，會保留原來的時間。
+**成果**　用同一張規則卡試兩則通知。沒寫交件時間時，助手應該標上「待確認」。有寫時間時，就該照原文保留。
 
 **① 把規則存進練習資料夾**
 
@@ -244,7 +244,7 @@ Claude Code 的 `.claude/commands/<name>.md` 目前仍能建立同名 `/name`，
 <a id="cli-7"></a>
 ### 動手練習 CLI-7：把大任務切成看得見的小步驟
 
-**成果：** 你能把一個可復原的文件任務拆成「盤點 → 計畫 → 修改 → 驗證」，每一步都有看得見的結果。
+**成果**　改文件前，先列出要動哪些檔案、打算怎麼改。改完後逐項核對。每一步都要看得出做了什麼，改錯時也能還原。
 
 <details markdown="1">
 <summary>展開 CLI-7 的比較練習與 multi-agent 延伸</summary>
@@ -259,7 +259,7 @@ Claude Code 的 `.claude/commands/<name>.md` 目前仍能建立同名 `/name`，
 <a id="cli-8"></a>
 ### 動手練習 CLI-8：做一張 portable prompt 對照卡
 
-**成果：** 你能保留同一個任務核心，並清楚標出換工具時要改的檔名、權限、命令與啟用方式。
+**成果**　換一個 CLI 助手做同一件事。標出哪些要求可以沿用，哪些檔名、權限、指令和啟用方式得跟著換。
 
 <details markdown="1">
 <summary>展開 CLI-8 的跨工具測試步驟</summary>
@@ -316,7 +316,7 @@ Claude Code 的 `.claude/commands/<name>.md` 目前仍能建立同名 `/name`，
 ## ✅ 進 Stage 5 前的自我檢查
 
 - [ ] 我能分清專案規則、Skill 和單次提示。
-- [ ] 我用兩則通知測過規則卡的用途、限制、核對方式和格式。
+- [ ] 我用兩則通知測過同一張規則卡。助手保留了原本寫明的時間，也把缺少的時間標成「待確認」。
 - [ ] 我確認助手用 Skill 找到壞連結，檢查前後檔案狀態和差異都一樣。
 - [ ] 我知道換工具要重查檔名、權限和指令。
 
@@ -332,4 +332,4 @@ Claude Code 的 `.claude/commands/<name>.md` 目前仍能建立同名 `/name`，
 - **專案資訊太多**：專案規則只當地圖，細節放在 `docs/`、Skill 的 `references/` 或其他按需文件。規則越長不代表越可靠。
 </details>
 
-> 安全底線：規則與 Skill 都是文字指令，不是絕對防護。不要放 API key、token 或個資；任何會寫檔、commit、push、部署或呼叫外部服務的流程，都要有可以看見的權限邊界與驗證步驟。
+> **安全提醒**　專案規則和 Skill 只能告訴助手該怎麼做。請另外設定權限，別把 API 金鑰、token 或個資放進規則或 Skill。流程只要涉及寫檔、提交（commit）、推送（push）、部署或呼叫外部服務，就要明訂允許哪些操作，以及怎麼核對結果。

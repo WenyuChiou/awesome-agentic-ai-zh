@@ -15,9 +15,9 @@ Corresponds to [Stage 3 — Tool Use & Your First Agent Loop](../../../stages/03
 
 ## Why this matters
 
-Real agents rarely walk the happy path only: APIs time out, third parties go down, users send bad inputs. This exercise deliberately makes `fetch_weather(city)` return a **structured error** on the first call (`{"error": "network timeout", "retry_hint": "try again in 1s"}`) and succeed on the second; you observe how the ReAct loop hands the error observation back to the LLM and lets the model decide whether to retry, change the query, or give up.
+What happens when a weather request times out? In this exercise, `fetch_weather(city)` first returns **an error and a retry hint** (`{"error": "network timeout", "retry_hint": "try again in 1s"}`). The second call succeeds. When the ReAct loop passes the message back, does the model retry, change its query or stop?
 
-Core idea: **tool errors are data, not exceptions**. Return structured dicts, don't raise.
+**This exercise returns the expected tool error in a dictionary (`dict`)** so the model can see what happened. Raising an exception without handling it would stop the program.
 
 ## How to run — two paths
 
@@ -77,7 +77,7 @@ Returning just `"failed"` leaves the model with nothing to act on. Adding `retry
 
 ## What to watch on each path
 
-**Side observation**: models may respond differently to `retry_hint`: they may give up, ignore the hint, or repeat the same call. Keep the prompt, error, and test set fixed; use an eval to record structured-error handling. This is also evidence for production model selection (we’ll revisit it in Stage 7).
+**How does each model respond to `retry_hint`?** Use the same prompt, error message and test cases. Record whether it follows the hint, ignores it or stops. Stage 7 covers using evaluation results to choose a model for deployment.
 
 | Observation | Anthropic Claude haiku | Ollama qwen2.5:3b |
 |---|---|---|

@@ -4,13 +4,13 @@
 
 <!-- freshness: canonical=branches/for-knowledge-worker.md; verified_on=2026-08-29; scope=apps,connectors,mcp,workflow-automation,permissions,project-status; max_age_days=90 -->
 
-> [← Back to the main route](../README.en.md) · Continue after **Track A A3** or **Track B Stage 7**. No development background is required: start with one-off tasks and connect tools only when work repeats.
+> [← Back to the main route](../README.en.md) · New to AI assistants? Try the meeting notes exercise below. You can also pick up here after **A3 on Track A** or **Stage 7 on Track B**. Try the task once before connecting tools for repeat work.
 
 <a id="use-cases-office-scenarios--how-ai-helps"></a>
 ## 📌 What this path helps you do
-Turn scattered meeting notes, email, documents, and tasks into work that is clear, findable, and owned. AI can organize a first draft; sources, permissions, and final decisions remain human responsibilities.
+After a meeting, who needs to do what, and by when? Check that you have permission to use the notes. Ask the assistant to list the tasks, then check each one against the original before deciding what to keep.
 
-Common work includes sorting email, turning meetings into Action Items, drafting weekly reports, organizing product requirements, summarizing research, and maintaining a **Knowledge Base**.
+You can use the same approach to sort email, draft weekly reports, organize product requirements, summarize research and maintain a **knowledge base**.
 
 ## 🎯 Learning goals
 1. Find decisions, owners, deadlines, and evidence in the original text without letting AI fill gaps.
@@ -136,9 +136,9 @@ Stars are this project’s teaching-fit ratings, not GitHub stars. Ask an admini
 </details>
 
 ## ✅ Completion check and next stop
-- [ ] I can turn fictional notes into a Decision／Action Item table and check each Source sentence.
-- [ ] I do not conflate App／Connector, MCP Server, and Workflow Automation.
-- [ ] I check policy and permission for Private Data; external actions have an Approval Gate.
-- [ ] I chose one entry point instead of installing everything.
+- [ ] I can list each decision and action item from fictional meeting notes and find the source sentence for each one.
+- [ ] I can explain what an app, a connector, an MCP server and workflow automation each do.
+- [ ] I check policies and permissions before using private data. Before writing to an external system, I make the workflow wait for human approval at an approval gate.
+- [ ] I know which tool I need for this task and which ones I can skip.
 
-Next: custom connections via [Stage 5.2 — MCP](../stages/05-claude-code-ecosystem.en.md#52--mcp-model-context-protocol--foundation); long-running workflows via [Stage 7](../stages/07-multi-agent-production.en.md); code via the [Developer path](./for-developer.en.md).
+To connect a custom tool, see [Stage 5.2 — MCP](../stages/05-claude-code-ecosystem.en.md#52--mcp-model-context-protocol--foundation). To resume interrupted work, see [Stage 7](../stages/07-multi-agent-production.en.md). To write or review code, follow the [Developer path](./for-developer.en.md).

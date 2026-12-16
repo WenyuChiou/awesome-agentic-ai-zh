@@ -49,14 +49,14 @@ LEGACY_CORE_ANCHORS = {
     "zh-Hans": '<a id="-四个进阶概念先懂白话再看正式名称"></a>',
 }
 CORE_TABLE_HEADERS = {
-    "zh-TW": ("先處理什麼", "核心詞", "五歲也能懂的說法", "何時使用／技術界線"),
+    "zh-TW": ("先處理什麼", "核心詞", "白話解釋", "何時使用／技術界線"),
     "en": (
         "Problem to handle first",
         "Core term",
-        "Plain-language picture",
+        "Plain-language meaning",
         "When to use it / technical boundary",
     ),
-    "zh-Hans": ("先处理什么", "核心词", "五岁也能懂的说法", "何时使用／技术边界"),
+    "zh-Hans": ("先处理什么", "核心词", "通俗解释", "何时使用／技术边界"),
 }
 SELECTION_PATTERNS = (
     "Parallel Exploration",

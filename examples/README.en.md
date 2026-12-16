@@ -8,7 +8,7 @@
 
 <!-- freshness: canonical=examples/README.md; verified_on=2026-08-31; scope=example-inventory,local-model-tags,download-sizes,sdk-entry-points; max_age_days=90 -->
 
-A Stage page first explains what an idea means. This folder lets you run it once. You do not need to install every model or read every line of code before starting.
+Once you’ve read about a concept, try it here. Pick one exercise, open its README and install only what it needs.
 
 > **Cloud example compatibility**: Examples keep the Haiku 4.5 compatibility baseline. Check the exercise budget before using the cloud; a model upgrade needs more than a new ID. Offline tests do not validate live model quality.
 

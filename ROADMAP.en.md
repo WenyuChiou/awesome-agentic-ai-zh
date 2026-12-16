@@ -2,7 +2,7 @@
 
 > [繁體中文](./ROADMAP.md) | [简体中文](./ROADMAP.zh-Hans.md) | **English**
 
-This page answers two questions: **What is usable now, and what still needs work?** It is not a release date or delivery promise.
+**What can I use now, and what’s coming next?** This page tracks progress and plans. Dates for future work aren’t guaranteed.
 
 **Status:** 🟢 active / open to contributions · 🟡 known gap · 🔵 idea · ✅ recently completed
 
@@ -22,7 +22,7 @@ This page answers two questions: **What is usable now, and what still needs work
 - Track A: `A1 → A2 → Stage 5 → A3 → Stage 8`
 - Track B: `Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 7.5 → Stage 8`
 
-Track A may start its Capstone after A3. Stage 8 is recommended, but it does not block entry. The homepage map, text, and tests now use the same route; any future order change must update all three together.
+On Track A, you can start the capstone after A3. Stage 8 is optional but recommended. When the order changes, update the homepage map, text and tests together.
 
 ### 2. Improve the five role paths
 

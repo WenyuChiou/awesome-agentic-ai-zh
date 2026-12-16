@@ -2,13 +2,13 @@
 
 > [繁體中文](./mcp-skills-catalog.md) | [简体中文](./mcp-skills-catalog.zh-Hans.md) | **English**
 
-> This is a task-based catalog for finding tools when needed, not an install list. Start with an official entry point; expand a category only when the work calls for it.
+> Should the assistant read a document or update a record? Find the category that matches your task and start with an official tool.
 
 ## 📌 How to use this catalog
 
 1. First state whether you need to read data or write to a real service.
-2. Prefer official hosted / reference entry points, then check maintenance, licensing, and permissions.
-3. Start with test data, read-only access, and least privilege. Keep human approval before write, send, or delete actions.
+2. Start with an officially hosted service or reference implementation. Check who maintains it, what the license allows and which permissions it needs.
+3. Use test data and grant only the read-only access you need. Require human approval before writing, sending or deleting data.
 
 Installation and testing belong in [Stage 5](../stages/05-claude-code-ecosystem.en.md); this page only helps you find candidates.
 
@@ -1617,5 +1617,5 @@ Not an SLA — just "do what you can" guidance:
 - CI periodically scans repository redirects, archive status, HTTP errors, and freshness signals. A warning still needs human judgment; do not remove a stable tool only because it has not released recently.
 - Define the reader's task and safety boundary before opening a new category, then add verifiable official or high-quality community entries.
 - Apply the same rule to Chinese-community tools: a newly added third-party GitHub repo needs at least 1,000 stars, plus checks for learning value, maintenance, licensing, and permissions. Official documentation, standards, and irreplaceable canonical sources are exempt.
-- Make wording and formatting clear enough for a five-year-old to follow while preserving exact terms, limits, and sources.
+- Make each step clear to beginners. Keep the technical terms, limits and sources accurate.
 </details>

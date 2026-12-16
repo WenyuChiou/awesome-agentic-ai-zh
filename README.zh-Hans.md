@@ -44,7 +44,7 @@
 </table>
 </div>
 
-- 第一次写代码？先到 [Stage 0](stages/00-foundations.zh-Hans.md)，[用 Python 查询 GitHub 账号的关注者数量](stages/00-foundations.zh-Hans.md#first-local-exercise)。
+- 第一次写代码？到 [Stage 0](stages/00-foundations.zh-Hans.md)，[用 Python 查查一个 GitHub 账号有多少位关注者](stages/00-foundations.zh-Hans.md#first-local-exercise)。
 - 不知道从哪一章开始？[请 AI 帮你制订一份学习计划](resources/study-plan.zh-Hans.md)
 
 <details markdown="1">
@@ -61,7 +61,7 @@ cd awesome-agentic-ai-zh
 <a id="-课程地图"></a>
 ## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" alt=""> 课程地图
 
-你告诉 **AI Agent**（AI 智能体）想达成的目标，它会判断下一步，需要时就用工具。它会根据结果决定要继续、换个做法，还是停下来问你。例如，你请它找时间开会。只给它读取日历的权限，它就能找出空档，但不能发送邀请。
+把目标告诉 **AI Agent**（AI 智能体），它会决定下一步，需要时会用工具。每做完一步，它会根据结果决定是继续、换个做法，还是停下来问你。比如，你请它找时间开会。如果你只给它读取日历的权限，就能找出空闲时间，但不能发送邀请。
 
 只想用 App？直接[选个练习](#按工作或日常需求选练习)，可以跳过终端课程。想让助手用终端修改文件，或想自己写代码？从 Stage 0–2 开始。会用 Python 和 Git 的话，先做 Stage 0 的自测。
 
@@ -118,7 +118,7 @@ cd awesome-agentic-ai-zh
 
 **什么时候能开始做[结业项目（Capstone）](CAPSTONE.zh-Hans.md)？**　[记录学习进度](PROGRESS.zh-Hans.md)
 
-- **Track A** 的终端结业项目，完成共用基础、A1、A2、Stage 5 核心和 A3 的自我检查就可以。建议接着学 Stage 8。
+- **Track A** 先通过共用基础、A1、A2、Stage 5 核心和 A3 的自我检查，就能开始做终端项目。建议接着学 Stage 8。
 - **Track B** 平时可以跳过 Stage 7.5。要做结业项目，则要通过 Stage 0–8 各站的自我检查，包含 Stage 7.5。
 
 <details markdown="1">
@@ -265,4 +265,4 @@ cd awesome-agentic-ai-zh
 
 ## License
 
-MIT。Maintained by [@WenyuChiou](https://github.com/WenyuChiou)。
+采用 MIT 授权，由 [@WenyuChiou](https://github.com/WenyuChiou) 维护。

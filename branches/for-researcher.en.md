@@ -223,7 +223,8 @@ Gemini Notebook is Google’s current name for NotebookLM as of 2026-07-16; the 
 
 <a id="required-reading"></a>
 ## 📖 Required reading
-Read in order. The first two prevent treating citations as guarantees; the next four help preserve sources, code, data, and results:
+Use the first guide to verify citations. Before uploading files, check the second guide to see how the service uses your data. The last four cover organizing papers, saving code and data, and sharing results.
+
 1. [Gemini Notebook citation help](https://support.google.com/gemininotebook/answer/16179559): open citations and read context.
 2. [Gemini Notebook privacy and terms](https://support.google.com/gemininotebook/answer/17004255): understand data handling before upload.
 3. [Zotero quick start](https://www.zotero.org/support/quick_start_guide): organize authors, years, PDFs, and notes.
@@ -255,7 +256,7 @@ Read in order. The first two prevent treating citations as guarantees; the next 
 Next: use [Stage 6](../stages/06-memory-rag.en.md) for literature RAG; [Stage 7](../stages/07-multi-agent-production.en.md) to learn evaluation and human approval before sending; and the [MCP / Skills catalog](../resources/mcp-skills-catalog.en.md) for external tools.
 
 <details markdown="1"><summary>⏱ Expand: time, accounts, cost, and data safety</summary>
-The first exercise takes about 20–40 minutes. For Private Data, pause and confirm IRB, institutional policy, contracts, data-owner consent, and tool terms. [Gemini Notebook privacy guidance](https://support.google.com/gemininotebook/answer/17004255) says general content is not directly used to train foundation models unless feedback is provided, and feedback may be reviewed by people; this does not automatically approve research uploads. Plans, quotas, and account rules change, so check official pages rather than preserving fixed prices.
+The first exercise takes about 20–40 minutes. Before using private data, check the requirements of your Institutional Review Board (IRB), institutional policies, contracts and the tool’s terms. Confirm that the data owner has agreed to this use. [Gemini Notebook privacy guidance](https://support.google.com/gemininotebook/answer/17004255) says general content is not directly used to train foundation models unless feedback is provided, and feedback may be reviewed by people; this does not automatically approve research uploads. Plans, quotas, and account rules change, so check official pages rather than preserving fixed prices.
 </details>
 <a id="research-workflow-marketplaces"></a><a id="multi-llm-research-stack-maintainer-setup"></a><a id="multi-agent-for-research"></a><a id="workflows-to-master"></a>
 <details markdown="1"><summary>🧪 Expand: turn one-paper practice into a rerunnable workflow</summary>
@@ -277,5 +278,5 @@ Check every claim, citation, table, figure, program, and journal rule. Authors m
 | Data cannot go to the cloud | Use an institutional environment; consider the local RAG route in [Stage 6](../stages/06-memory-rag.en.md) |
 | Automation is too complex | Return to one paper, three questions, and one-by-one checking |
 
-No tool replaces IRB, data governance, author responsibility, or domain expertise.
+Tools can help organize the evidence. You still need to follow IRB and data governance rules, use subject expertise to judge the conclusions and take responsibility for what you publish.
 </details>

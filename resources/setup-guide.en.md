@@ -6,9 +6,9 @@
 
 <!-- freshness: canonical=resources/setup-guide.md; verified_on=2026-08-31; scope=install-paths,api-keys,authentication,provider-entrypoints,project-status; max_age_days=90 -->
 
-This page does not ask you to install every tool. Just choose one door first and complete one small result.
+Just want to chat with AI? Start in your browser. To ask a model a question from your own program, check the table and follow steps A, B and C.
 
-Already comfortable with Python, Git, and the terminal, and know how to protect an **API Key**? Go straight to [Stage 1](../stages/01-llm-basics.en.md).
+Already familiar with Python, Git, the terminal and how to protect an **API Key**? Go straight to [Stage 1](../stages/01-llm-basics.en.md).
 
 ## 📌 What This Guide Will Help You Complete
 
@@ -30,19 +30,21 @@ Company or school computers may prohibit installing programs or creating API key
 
 </details>
 
-## 🚪 Choose One Door First
+<a id="-choose-one-door-first"></a>
 
-The five doors are parallel choices, not five levels that must be completed in order.
+## 🚪 Choose a Task
+
+The table shows five ways to get started. Find your task and try the first action in that row.
 
 <div align="center" markdown="1">
 
-| What you want to do | What this door is | First action |
+| What you want to do | Tool | First action |
 |:---|:---|:---|
 | Chat with a model first | **Web Chat**: conversation in a browser | Open [Claude](https://claude.ai), [ChatGPT](https://chatgpt.com), [Gemini](https://gemini.google.com), or [Mistral Vibe](https://chat.mistral.ai) |
 | Chat or handle files in a computer app | **Desktop App**: a chat interface installed on your computer | Install it from the product's official download page |
-| Have AI assist while you write code | **IDE Assistant**: lives inside the editor | Start with the [developer branch](../branches/for-developer.en.md) |
-| Let an Agent read and edit files and run commands in a specified folder | **CLI Agent**: works in the terminal | Start with the [CLI Agents guide](cli-agents-guide.en.md) |
-| Write your own program to call a model | **API**: the entry point where a program talks to a model service | Continue with A → B → C below |
+| Get help while writing code | An **IDE Assistant** works inside your editor | See the [developer branch](../branches/for-developer.en.md) |
+| Let an assistant read or edit files and run commands in a specific folder | A **CLI Agent** runs in your terminal | See the [CLI Agents guide](cli-agents-guide.en.md) |
+| Call a model from your own program | An **API** lets your program send a request to a model service | Follow A → B → C below |
 
 </div>
 

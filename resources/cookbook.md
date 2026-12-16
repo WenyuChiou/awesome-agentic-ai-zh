@@ -4,7 +4,7 @@
 
 <!-- freshness: canonical=resources/cookbook.md; verified_on=2026-08-30; scope=skills,mcp,documents,gemini-notebook,zotero,local-runtime,cli-tools; max_age_days=90 -->
 
-這份 Cookbook 不要求你一次讀完。先選一個想做的成果，複製它的第一個動作；需要更多步驟時，再打開選單。
+先挑一個你想做的範例，照著第一步試一次。需要更完整的做法時，再展開後面的步驟。
 
 如果名詞還不熟，先回 [Stage 5：Claude Code 生態系](../stages/05-claude-code-ecosystem.md)。想比較 OpenRouter、Pi、OpenCode 與 Ollama，直接看[完整 CLI Agent 指南](cli-agents-guide.md)。
 

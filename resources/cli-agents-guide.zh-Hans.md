@@ -4,7 +4,7 @@
 
 > [← 回主线路 README](../README.zh-Hans.md) · [A1：安全地跑第一个小任务](../tracks/cli/A1-cli-intro.zh-Hans.md)
 
-这份 reference doc 按“现在要做什么”和可以核对的官方资料，整理了 9 个终端 CLI。它不替工具打分，也不按热门度或主观排名决定入口；先分清身份，再根据你的 provider、登录方式和安全边界来选择。
+想在终端里用 AI 写程序？这里依官方文档比较 9 款命令行工具（CLI）。先看各自能做什么，再确认支持哪些模型供应商、怎么登录，以及可以限制哪些操作。工具依用途整理，没有按人气排名。
 
 ## 先分清楚：agent 不等于模型或 API
 
@@ -14,7 +14,7 @@
 </thead>
 <tbody>
 <tr><th scope="row">LLM</th><td>生成文字、代码或工具调用</td><td>Claude、GPT、Gemini</td><td>模型不会自动拥有你电脑上的文件权限</td></tr>
-<tr><th scope="row">Provider API</th><td>提供某家模型的请求、认证和计费</td><td>Anthropic API、OpenAI API、Gemini API</td><td>API 不是 terminal 工作台</td></tr>
+<tr><th scope="row">Provider API</th><td>接收模型请求、验证身份并计费</td><td>Anthropic API、OpenAI API、Gemini API</td><td>程序通过它调用模型。要在终端下指令，还需要命令行工具</td></tr>
 <tr><th scope="row">Router</th><td>把请求转接到多家 provider</td><td><a href="https://openrouter.ai/docs/faq">OpenRouter</a></td><td>Router 不会代替 agent 管理文件或命令权限</td></tr>
 <tr><th scope="row">Coding agent / harness</th><td>在终端里读文件、编辑、执行命令并报告结果</td><td>Claude Code、Codex、OpenCode、Pi</td><td>它的 approval、sandbox 和 project trust 要另外确认</td></tr>
 <tr><th scope="row">Local runtime</th><td>在本机加载并运行模型</td><td><a href="https://ollama.com/">Ollama</a></td><td>它可以供 agent 调用，但本身不是 coding agent</td></tr>

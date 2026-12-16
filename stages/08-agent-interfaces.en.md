@@ -28,7 +28,7 @@ Track A gets here from [A3](../tracks/cli/A3-cli-production.en.md). Track B gets
 <details markdown="1">
 <summary>Time and environment</summary>
 
-Allow 45–90 minutes for the visible path and Exercise 1. Set aside another half day if you will build an executor or sandbox.
+Allow 45–90 minutes to read the main sections and complete Exercise 1. Set aside another half day to build the program that carries out actions (the executor) or set up a sandbox.
 
 Exercise 1 needs an agent that can operate a browser and a separate browser profile for practice. Exercise 2 runs offline with Python 3.10 or later.
 
@@ -38,7 +38,7 @@ Exercise 1 needs an agent that can operate a browser and a separate browser prof
 
 ### **Agent Interface**
 
-The door an agent uses to see, control, or execute work. Search, browser, desktop, and isolated execution are doors of different sizes.
+An interface lets an agent get information or take an action. It can use search to find information, a browser to click a button on a webpage, the desktop to work with other apps or an isolated workspace to run code.
 
 ### **Browser Use**
 
@@ -58,11 +58,11 @@ A page map prepared for assistive technology. It labels text, buttons, inputs, r
 
 ### **Harness**
 
-The control program around the model. It receives actions, checks policy, executes, returns results, limits turns, and keeps inspectable records.
+When the model proposes an action, the harness checks the rules, runs only permitted actions and returns the results to the model. It also limits the number of turns and records each step for review.
 
 ### **Approval Gate**
 
-A brake at the doorway. It always stops for a person before payment, sign-in, sending, deletion, or another hard-to-reverse action.
+Before making a payment, signing in, sending a message, deleting data or taking another hard-to-reverse action, the system must pause. It can proceed only after a person approves.
 
 ### **Prompt Injection**
 
@@ -73,7 +73,7 @@ Malicious instructions can be embedded in webpages, documents, retrieved passage
 You’ve seen two ways to find a button. Start with the examples in the first two guides. Use the third to see when the agent should stop and ask. Read the fourth when you want it to run code in a separate workspace.
 
 1. [**Anthropic Computer Use tool**](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool): learn that the model proposes actions and the application executes them.
-2. [**Anthropic Browser Use tool**](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool): see how page elements and pixel fallback work together.
+2. [**Anthropic Browser Use tool**](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool) shows how the agent finds a button by name and how it can use a screenshot if the name is missing.
 3. [OpenAI Computer Use guide](https://developers.openai.com/api/docs/guides/tools-computer-use): study the GA tool and its safety boundary.
 4. [**OpenAI Agents SDK Sandbox guide**](https://openai.github.io/openai-agents-python/sandbox/guide/): read this only for mutable workspaces; Sandbox Agents are still Beta.
 
@@ -94,7 +94,7 @@ You’ve seen two ways to find a button. Start with the examples in the first tw
 
 ![How to choose Search, Browser Use, Computer Use, or Sandbox](../resources/diagrams/interface-choice-map.en.png)
 
-Read the map by asking what the task truly needs, then choose the smallest door that can finish it. The four cards are choices, not levels you must climb in order.
+List the actions the task requires. Of the four options in the diagram, choose the one that can do the job with the fewest permissions. For a button on a webpage, a browser is enough.
 
 <a id="-computer-use--the-screen-level-agent"></a>
 <a id="mental-model-the-workflow-and-why"></a>
@@ -243,7 +243,7 @@ Do not bypass region, account, or organizational policy when a product is unavai
 <details markdown="1">
 <summary>🧭 Track B: executor, framework, and sandbox paths</summary>
 
-Choose one canonical path:
+Choose a starting example based on what you want the agent to do.
 
 1. Anthropic Computer Use: read the computer-use demo in [claude-quickstarts](https://github.com/anthropics/claude-quickstarts), including executor and container boundaries.
 2. Web-agent loop: start with [browser-use](https://github.com/browser-use/browser-use), using a test site and fresh profile.
@@ -251,9 +251,9 @@ Choose one canonical path:
 4. Isolated code: use [E2B](https://github.com/e2b-dev/E2B) or a container you control, with network off and a narrow workspace first.
 5. Stateful workspace agent: then read [OpenAI Sandbox Agents](https://openai.github.io/openai-agents-python/sandbox/guide/); it remains Beta and its API can change.
 
-Every path still needs action validation, approval, timeout / turn limits, result verification, and cleanup. A framework cannot decide your business risk automatically.
+Whichever example you choose, assess the risks and decide which actions are allowed and which require approval. Set timeouts and turn limits. Verify the results and clean up the workspace afterward. The framework leaves those decisions to you.
 
-For chapter-length implementation, follow the canonical quickstarts below instead of duplicating an SDK textbook that quickly goes stale.
+For a step-by-step example, follow the getting-started guide for the tool you chose above. Check the documentation for the SDK version you’re using.
 
 </details>
 
@@ -312,7 +312,7 @@ assert check_action("https://evil.example", "read") == "BLOCK"
 print("policy checks passed")
 ~~~
 
-This is not a complete sandbox. It teaches the outer policy. Only then should an ALLOW action reach the executor, with results and screenshots written to a log.
+If you see `policy checks passed`, the program made the expected decisions. `ALLOW` permits the action, `ASK` requires human approval and `BLOCK` forbids it. This example only checks the rules. It doesn’t operate a browser or create a full sandbox. The next step is to send permitted actions to the executor and log the results and screenshots.
 
 Budget: this local Python costs <code>$0</code> and makes no API call.
 
@@ -420,7 +420,7 @@ A voice agent listens and speaks. VLA (Vision-Language-Action) lets a model see 
 - [OpenAI Voice Agents guide](https://developers.openai.com/api/docs/guides/voice-agents): a current official voice-agent entry point.
 - [OpenVLA](https://openvla.github.io/): a VLA research entry point.
 
-The whole-site coherence layer will decide which specialist path owns them. This roadmap does not promise a nonexistent next stage.
+For speech, start with the first two links. For an example of how a model controls a physical machine, see OpenVLA. Both topics are optional. You can go straight to the self-check.
 
 </details>
 

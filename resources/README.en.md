@@ -4,7 +4,7 @@
   <a href="./README.md">繁體中文</a> | <a href="./README.zh-Hans.md">简体中文</a> | <strong>English</strong>
 </div>
 
-Think of this folder as a tool cabinet. When you get stuck, take only the card you need now. **You do not need to read every file from top to bottom.**
+Where did you get stuck? Use the table to find setup instructions, look up a term or follow a worked example.
 
 ## 🧭 What are you stuck on?
 

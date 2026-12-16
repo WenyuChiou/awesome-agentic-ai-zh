@@ -15,7 +15,7 @@ Corresponds to [Stage 3 — Tool Use & Your First Agent Loop](../../../stages/03
 
 ## Why this matters
 
-Schemas are **part of the prompt** — and they're the part the model **leans on hardest** when choosing a tool. This exercise gives you `starter_bad` and `starter_good` for the same question: "Convert 32 Celsius to Fahrenheit."
+Ask “What’s 32 degrees Celsius in Fahrenheit?” Which tool does the model choose? Its **prompt includes the tool schema**. Compare the versions in `starter_bad` and `starter_good`.
 
 - **Bad schema**: short descriptions, every param as string, no `required`, no `enum` → LLM frequently misroutes temperature conversion to `process_data`
 - **Good schema**: clear usage, `value: number`, `unit: enum["celsius", "fahrenheit"]`, all required fields listed → use a fixed eval to measure whether it routes to `convert_temperature` more often
@@ -70,7 +70,7 @@ Each test suite also asserts on the schema structure directly (`good` has `requi
 
 ## What to watch on each path (the teaching point)
 
-Models may respond differently to schema quality; keep the prompt, schema, and test set fixed and use an eval to record behavior. Ollama is especially useful for observing this difference:
+Try this in Ollama. Do different models pick the same tool? Keep the prompt, schema and test cases fixed and record each choice.
 
 | Observation | Anthropic Claude haiku | Ollama qwen2.5:3b |
 |---|---|---|

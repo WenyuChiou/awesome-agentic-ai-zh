@@ -8,7 +8,7 @@
 
 ← [Back to Stage 6: RAG and Memory](../stages/06-memory-rag.en.md)
 
-Basic RAG is like “look in a book, then answer.” Find the failing step before adding more parts.
+If a RAG answer is wrong, first check whether the retrieved passage had the answer.
 
 ## 📌 Learning goals
 

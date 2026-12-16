@@ -2,7 +2,7 @@
 
 > [繁體中文](./for-everyday-users.md) | **简体中文** | [English](./for-everyday-users.en.md)
 
-> [← 回到主路线](../README.zh-Hans.md) · 你不必先学会写程序，也不必走完整条主线。
+> [← 回到主路线](../README.zh-Hans.md) · 你可以直接从这个练习开始，不用先学写程序或读完其他章节。
 
 <!-- freshness: canonical=branches/for-everyday-users.md; verified_on=2026-08-29; scope=chat-apps,connectors,cli-agents,local-runtimes,privacy,project-status; max_age_days=90 -->
 

@@ -15,7 +15,7 @@
 
 ## 任務
 
-Agent 回問題、**強制** return `AnswerWithConfidence`：
+回答問題時，助手還要說自己有多大把握。這題規定它用 **`AnswerWithConfidence`** 這個格式回傳答案和信心分數。
 
 ```python
 class AnswerWithConfidence(BaseModel):

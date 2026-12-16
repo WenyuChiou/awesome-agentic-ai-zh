@@ -4,7 +4,7 @@
 
 <!-- freshness: canonical=resources/courses.md; verified_on=2026-08-29; scope=course-availability,cost,certificate,assessment,repository-status; max_age_days=90 -->
 
-**Choose one course for what you want to build next.** Finish one small project before picking another course.
+**Pick one course and build something you can show.** Find your goal in the table, then check the course content and any certificate it offers.
 
 Return to the [main learning path](../README.en.md) or look up terms in the [glossary](glossary.en.md).
 
@@ -12,7 +12,7 @@ Return to the [main learning path](../README.en.md) or look up terms in the [glo
 
 <div align="center" markdown="1">
 
-| Core term | The five-year-old version | What it actually means |
+| Core term | Plain explanation | What it actually means |
 |:---|:---|:---|
 | **Course** | A teacher maps out a route. | Videos, articles, exercises, or projects in sequence. |
 | **Certificate of Completion** | Proof you finished the course. | Shows completion of assigned work. A degree or production readiness requires other evidence. |
