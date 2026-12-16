@@ -94,7 +94,7 @@ hide:
 
 让助手先查气温，再写一条天气通知，等你确认后才发送。这一连串步骤就是**工作流程（Workflow）**。
 
-想做结业项目？终端路线（Track A）要通过从共用基础到 A3 的自测。开发路线（Track B）要通过 Stage 0–8，包含 Stage 7.5。[查看结业项目的条件](CAPSTONE.zh-Hans.md)
+想做结业项目？选 Track A，先通过共用基础、A1、A2、Stage 5 核心和 A3 的自我检查。选 Track B，请通过 Stage 0–8 的自我检查，包含 Stage 7.5。[查看结业项目的条件](CAPSTONE.zh-Hans.md)
 
 [看完整插图](resources/diagrams/banner.zh-Hans.png)
 

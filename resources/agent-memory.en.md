@@ -6,7 +6,7 @@
 
 ← [Back to Stage 6: RAG and Memory](../stages/06-memory-rag.en.md)
 
-**Agent Memory** is like a notebook with management rules. It is not a secret archive of every chat. It stores only information needed later, permitted by the user, and available to view, change, and delete.
+How can an assistant remember you prefer Celsius? With **Agent Memory**, store only useful details the user agrees to keep. Let them view, edit and delete those details.
 
 ## 📌 Learning goals
 

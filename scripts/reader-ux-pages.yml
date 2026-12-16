@@ -3651,9 +3651,9 @@ pages:
         en: {heading: "📌 What This Guide Will Help You Complete", anchor: -what-this-guide-will-help-you-complete}
         zh-Hans: {heading: "📌 这份指南会带你完成什么", anchor: -这份指南会带你完成什么}
       chooser:
-        zh-TW: {heading: "🚪 先選一扇門", anchor: -先選一扇門}
-        en: {heading: "🚪 Choose One Door First", anchor: -choose-one-door-first}
-        zh-Hans: {heading: "🚪 先选一扇门", anchor: -先选一扇门}
+        zh-TW: {heading: "🚪 先選你想做的事", anchor: -先選你想做的事}
+        en: {heading: "🚪 Choose a Task", anchor: -choose-a-task}
+        zh-Hans: {heading: "🚪 先选你想做的事", anchor: -先选你想做的事}
       core-terms:
         zh-TW: {heading: "🧩 先分清七個核心詞", anchor: -先分清七個核心詞}
         en: {heading: "🧩 Seven Core Terms to Distinguish", anchor: -seven-core-terms-to-distinguish}

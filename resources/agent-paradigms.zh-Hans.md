@@ -6,7 +6,7 @@
 
 <!-- freshness: canonical=resources/agent-paradigms.md; verified_on=2026-08-30; scope=tool-identity,surfaces,deployment,security,project-status; max_age_days=90 -->
 
-同一个工具可以出现在终端、IDE 和桌面应用中，也可以连接本地或云端模型。所以不要硬把工具塞进五个互斥“类型”。先问三个问题，会比较不容易混乱。
+同一个编程助手可以在终端（Terminal）、集成开发环境（IDE）或桌面应用程序（Desktop）里使用，也可能连接本机或云端模型。想知道它适不适合你，先问下面三个问题。
 
 ![Agent 工具的 Identity、Surface 和 Deployment 三条轴](diagrams/agent-tool-axes.zh-Hans.png)
 
@@ -14,15 +14,15 @@
 
 <div align="center" markdown="1">
 
-| 轴 | 五岁也能懂的说法 | 正确问题 |
+| 比较项目 | 先问自己 | 常见选项 |
 |:---|:---|:---|
-| **Identity（身份）** | 这个东西的工作是什么？ | 它是 Coding Agent、Router、Local Runtime、Framework，还是 Chat Gateway？ |
-| **Surface（操作界面）** | 你从哪扇门跟它说话？ | 终端、IDE、桌面、Web、Chat app 还是 API？ |
-| **Deployment（部署位置）** | 它的身体放在哪里？ | 你的电脑、云端主机、边缘设备，还是托管服务？ |
+| **Identity（身份）** | 它能帮你做什么？ | 它是 Coding Agent、Router、Local Runtime、Framework，还是 Chat Gateway？ |
+| **Surface（操作界面）** | 你在哪里使用它？ | 终端、IDE、桌面、Web、Chat app 还是 API？ |
+| **Deployment（部署位置）** | 它在哪里运行？ | 你的电脑、云端主机、边缘设备，还是托管服务？ |
 
 </div>
 
-一个产品可以同时有很多 **Surface**，也可以更换 **Deployment**。这不会改变它的主要 **Identity**。
+例如，编程助手从终端换到编辑器，改变的是**操作界面（Surface）**。从云端模型换成本机模型，改变的是**部署方式（Deployment）**。它的**主要用途（Identity）**仍然是帮你写程序。
 
 ## 🎯 你会学会什么
 

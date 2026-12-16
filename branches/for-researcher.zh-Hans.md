@@ -212,7 +212,8 @@ Gemini Notebook 是 Google 于 2026-07-16 为 NotebookLM 使用的现行名称�
 
 <a id="必修阅读"></a>
 ## 📖 必读材料
-按顺序阅读。前两份提醒你不要把 citation 当保证，后四份帮助保存来源、代码、数据和研究成果：
+第一份教你回到原文核对引用。上传文件前，先看第二份，了解平台会怎么使用你的数据。后四份介绍如何整理文献、保存代码和数据，并分享研究成果。
+
 1. [Gemini Notebook citation 说明](https://support.google.com/gemininotebook/answer/16179559)：点 citation 回到原文并读完整上下文。
 2. [Gemini Notebook 隐私与使用条款](https://support.google.com/gemininotebook/answer/17004255)：上传前了解数据怎样被处理。
 3. [Zotero 快速入门](https://www.zotero.org/support/quick_start_guide)：整理作者、年份、PDF 和笔记。
@@ -244,7 +245,7 @@ Gemini Notebook 是 Google 于 2026-07-16 为 NotebookLM 使用的现行名称�
 下一站：想做文献 RAG，走 [Stage 6](../stages/06-memory-rag.zh-Hans.md)；想学习怎样评测结果、让人确认后再发送，走 [Stage 7](../stages/07-multi-agent-production.zh-Hans.md)；想连接外部工具，看 [MCP／Skills catalog](../resources/mcp-skills-catalog.zh-Hans.md)。
 
 <details markdown="1"><summary>⏱ 展开：时间、账号、费用与数据安全</summary>
-第一个练习约需 20–40 分钟。私人数据先停下确认 IRB、机构政策、合约、数据拥有者同意与工具条款。[Gemini Notebook 隐私说明](https://support.google.com/gemininotebook/answer/17004255)称，一般内容不会直接用于训练基础模型，除非用户选择提供 feedback；feedback 可能连同内容交由人员查看。这不等于研究资料自动获准上传。付费功能、配额与机构账号规则会变化，开始前查看官方页面，不保存容易过期的固定价格。
+第一个练习约需 20–40 分钟。使用私人数据前，请先查看机构审查委员会（Institutional Review Board，IRB）的要求、机构政策、合同和工具条款，并确认数据所有者已同意。[Gemini Notebook 隐私说明](https://support.google.com/gemininotebook/answer/17004255)称，一般内容不会直接用于训练基础模型，除非用户选择提供 feedback；feedback 可能连同内容交由人员查看。这不等于研究资料自动获准上传。付费功能、配额与机构账号规则会变化，开始前查看官方页面，不保存容易过期的固定价格。
 </details>
 <a id="研究流程-marketplace"></a><a id="multi-llm-研究组合本-repo-维护者的研究-setup"></a><a id="multi-agent-for-research"></a><a id="必练流程按使用频率"></a>
 <details markdown="1"><summary>🧪 展开：把单篇练习变成可重跑研究流程</summary>
@@ -266,5 +267,5 @@ Gemini Notebook 是 Google 于 2026-07-16 为 NotebookLM 使用的现行名称�
 | 数据不能上传云端 | 使用机构核准环境；必要时看 [Stage 6](../stages/06-memory-rag.zh-Hans.md) 的本机 RAG 路线 |
 | 自动化太复杂 | 回到“一篇 paper、三个问题、逐条核对” |
 
-没有工具能代替 IRB、数据治理、作者责任或领域专家判断。
+工具可以协助整理数据。你仍要遵守 IRB 和数据管理规定，用专业知识判断研究结论，并为自己署名的内容负责。
 </details>

@@ -6,21 +6,21 @@
 
 > [← Back to main path README](../README.en.md)
 
-> 📌 **This is for Track B (Agent Builder)** — teaches you to **write an agent from scratch**.
-> [Track A (CLI Power User)](../tracks/cli/A1-cli-intro.en.md) learners **do not need to run this**; but reading it gives deeper understanding of "**how an agent gets composed step-by-step from LLM API to production**" — optional advanced supplement.
+> 📌 On **Track B**, you’ll build an agent that helps you read papers.
+> On [Track A](../tracks/cli/A1-cli-intro.en.md), this guide is **optional**. You can follow the assistant from reading a paper to deployment without running the code.
 
-This is a **concrete cross-stage walkthrough** — the same agent, traced from Stage 1 through Stage 7, with executable code skeletons at each stage; after that, use Stage 8 to choose the smallest, safest interface.
+In Stages 1 through 7, you’ll add features to the same assistant using each chapter’s code examples. In Stage 8, choose an interface that can handle the task with only the permissions it needs.
 
-> **How to read this**: each section extends the previous one. Later snippets assume earlier stage files are in the same directory. To run:
+> **Before you start**, choose one folder for all your files. Later examples use code from earlier steps.
 > 1. Set up the environment in Stage 0
 > 2. Save each stage to a new file (`step1_*.py`, `step2_*.py`, …)
 > 3. Later stages import from earlier ones via `from step1_xxx import ...`
 >
 > Install all deps at once: `pip install anthropic openai requests beautifulsoup4 langgraph langchain langchain-anthropic langchain-core chromadb langfuse fastapi uvicorn pydantic`
 
-The agent to build: **Paper Summary Bot** — given an arXiv paper URL, output a 3-paragraph summary + 5 keywords + comparison with related work.
+Give **Paper Summary Bot** the URL of an arXiv paper. Its job is to write a 3-paragraph summary, list 5 keywords and compare the paper with related research.
 
-Each Stage **adds one capability** to the same agent. By the end, it can read papers, remember the data it needs, prove whether its result passes, and run as a service within safety boundaries.
+Next, you’ll help the assistant remember relevant information, check the summary against your criteria and limit what the assistant can do before deployment.
 
 ---
 

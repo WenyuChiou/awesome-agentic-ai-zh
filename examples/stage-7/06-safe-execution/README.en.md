@@ -4,7 +4,7 @@
 
 # Core Exercise: Pause, Save, and Continue Safely
 
-This exercise needs no model and does not send email or change real data. The program writes only fake actions to a local JSON ledger so you can first understand the safety skeleton.
+If you say no, does the assistant still send the message? This exercise uses no model, sends no email and changes no external data. Check the local JSON log to see which simulated actions ran.
 
 Pairs with Core Exercise 3 in [Stage 7 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable](../../../stages/07-multi-agent-production.en.md).
 

@@ -8,7 +8,7 @@
 
 <!-- freshness: canonical=examples/README.md; verified_on=2026-08-31; scope=example-inventory,local-model-tags,download-sizes,sdk-entry-points; max_age_days=90 -->
 
-Stage 章節先告訴你「這個觀念是什麼」；這個資料夾讓你真的跑一次。第一次不用把所有模型都裝好，也不用先讀完整份程式。
+在章節裡讀過一個觀念，來這裡動手試一次。先挑一題，從它的 README 開始。只裝這題需要的工具就好。
 
 > **雲端範例相容性**：範例保留 Haiku 4.5 相容性基準。使用雲端前先看該題預算；換新模型不能只改型號。離線測試不代表真實模型品質。
 
@@ -23,7 +23,7 @@ Stage 章節先告訴你「這個觀念是什麼」；這個資料夾讓你真�
 
 <div align="center" markdown="1">
 
-| 核心詞 | 五歲也能懂的說法 | 正確意思 |
+| 核心詞 | 白話解釋 | 正確意思 |
 |:---|:---|:---|
 | **Example（範例）** | 已經拼好的小積木 | 可以直接執行、觀察結果的示範程式 |
 | **Starter（起始程式）** | 留幾塊給你自己拼 | 練習用的最小程式入口，通常是 `starter.py` |

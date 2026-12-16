@@ -6,21 +6,21 @@
 
 > [← 回主路線 README](../README.md)
 
-> 📌 **這份是給 Track B（Agent Builder）的**——教你**從零寫**一個 agent。
-> 走 [Track A（CLI Power User）](../tracks/cli/A1-cli-intro.md) 的人**不需要跑**這份；但讀過之後對「**agent 從 LLM API 到 production 怎麼一步步組起來**」會有更深的理解，可作為 optional 進階補充。
+> 📌 走 **Track B**，你會從零寫一個幫你讀論文的 Agent。
+> 走 [Track A](../tracks/cli/A1-cli-intro.md)，這篇可以**選讀**。你可以只看助手從讀取論文到上線的過程，不用執行程式。
 
-這是一份**跨 7 個 stage 的具體 walkthrough**——同一個 agent，從 Stage 1 寫到 Stage 7，每個 stage 都附可執行的程式碼骨架；完成後再用 Stage 8 選最小、最安全的操作介面。
+從 Stage 1 到 Stage 7，你會在同一個助手上逐步加功能。每章都有程式範例。最後到 Stage 8，選一個能完成任務、又只開放必要權限的操作介面。
 
-> **怎麼讀這份**：每一節都是上一節的延伸。後面 stage 的 snippet 預設你已經有前面 stage 的檔案在同一個資料夾。要實際跑：
+> **開始前**，請把每一步的程式存到同一個資料夾。後面的範例會用到前面寫好的檔案。
 > 1. 照 Stage 0 設好環境
 > 2. 每個 stage 開新檔案（`step1_*.py`、`step2_*.py`...）
 > 3. 後面 stage 用 `from step1_xxx import ...` 引用前面寫的東西
 >
 > 所有依賴一次裝完：`pip install anthropic openai requests beautifulsoup4 langgraph langchain langchain-anthropic langchain-core chromadb langfuse fastapi uvicorn pydantic`
 
-要做的 agent：**Paper Summary Bot** — 給定一個 arXiv 論文 URL，輸出 3 段摘要 + 5 個關鍵詞 + 跟相關論文的比較。
+給 **Paper Summary Bot** 一篇 arXiv 論文的網址。它要寫出 3 段摘要、列出 5 個關鍵詞，再把這篇論文和相關研究做比較。
 
-每個 Stage 都會替同一個 agent **加一層能力**。最後它會讀論文、記得需要的資料、證明結果是否合格，也能在安全邊界內部署成服務。
+接著，你會讓助手記住需要的資料、檢查摘要是否合格，並在上線前限制它能做的事。
 
 ---
 

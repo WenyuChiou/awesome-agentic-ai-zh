@@ -2,9 +2,9 @@
 
 > **繁體中文** | [简体中文](./schema-design-cheatsheet.zh-Hans.md) | [English](./schema-design-cheatsheet.en.md)
 
-> [Stage 3 — 工具使用與第一個 Agent Loop](../stages/03-tool-use-and-hello-agent.md) 的補充參考。寫 tool / function schema 時的 5 條黃金規則 + 5 個 anti-pattern。
+> 做 [Stage 3 — 工具使用與第一個 Agent Loop](../stages/03-tool-use-and-hello-agent.md) 的練習時，怎麼告訴模型一個工具需要哪些資料？這裡用 5 條原則和 5 個常見錯誤，帶你寫工具或函式的規格（Schema）。
 
-> 規格查核：2026-08-27 UTC。Schema 是模型和程式共同看的介面；寫清楚會減少歧義，但不能取代應用程式驗證或固定 eval。
+> 模型和程式都會參考這份規格。即使規格寫得清楚，程式仍要檢查輸入，也要用固定案例評測。規格查核於 2026-08-27 UTC。
 
 ---
 

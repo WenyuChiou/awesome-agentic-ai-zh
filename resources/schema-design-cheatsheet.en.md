@@ -2,9 +2,9 @@
 
 > [繁體中文](./schema-design-cheatsheet.md) | [简体中文](./schema-design-cheatsheet.zh-Hans.md) | **English**
 
-> Companion to [Stage 3 — Tool Use & Your First Agent Loop](../stages/03-tool-use-and-hello-agent.en.md). 5 golden rules + 5 common anti-patterns when writing tool / function schemas.
+> In [Stage 3 — Tool Use & Your First Agent Loop](../stages/03-tool-use-and-hello-agent.en.md), how do you tell a model which inputs a tool needs? These 5 rules and 5 common mistakes show you how to write a tool or function schema.
 
-> Specification checked: 2026-08-27 UTC. A schema is an interface shared by the model and program; clarity reduces ambiguity but cannot replace application validation or a fixed eval.
+> Both the model and the program use the schema. Even with a clear schema, validate inputs in the application and run evaluations on a fixed set of cases. Specification checked on 2026-08-27 UTC.
 
 ---
 

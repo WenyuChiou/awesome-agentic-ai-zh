@@ -12,16 +12,16 @@
 
 AI 程式助手像一位會讀檔案、改程式、跑指令的隊友。它做得快，也可能做錯。這條路教你先把任務縮小，再看懂每個改動，最後由人決定要不要留下。
 
-建議路線：`A1 → A2 → Stage 5 的 5.1–5.4 → A3`。可以從 [A1](../tracks/cli/A1-cli-intro.md)、[A2](../tracks/cli/A2-cli-workflow.md)、[Stage 5](../stages/05-claude-code-ecosystem.md) 和 [A3](../tracks/cli/A3-cli-production.md) 依序前進；[Stage 8](../stages/08-agent-interfaces.md) 建議完成，但不擋你先開始這條路。已走 Track B 的讀者，可以先讀 [Stage 7](../stages/07-multi-agent-production.md)。
+先學 [A1](../tracks/cli/A1-cli-intro.md) 和 [A2](../tracks/cli/A2-cli-workflow.md)，再讀 [Stage 5](../stages/05-claude-code-ecosystem.md) 的 5.1–5.4，接著做 [A3](../tracks/cli/A3-cli-production.md) 的練習。接下來建議選修 [Stage 8](../stages/08-agent-interfaces.md)。走 Track B 的讀者可以從 [Stage 7](../stages/07-multi-agent-production.md) 開始。
 
 ## 🎯 學習目標
 
-完成這一頁後，你可以：
+做完這一頁的練習，試著回答四個問題。
 
-1. 分清工具本身是什麼，以及你從哪個畫面或入口使用它。
-2. 先限制檔案、指令與網路，再讓工具動手。
-3. 用差異、測試、人工檢查與回復管理一次小改。
-4. 分開檢查程式品質、代理行為與正式環境記錄。
+1. 你選了哪個工具？在哪裡使用它？
+2. 你怎麼限制它能讀的檔案、能執行的指令和能連線的網站？
+3. 你怎麼對照修改前後的差異、跑測試、親自檢查，再把改錯的地方還原？
+4. 程式碼品質、助手做過的事和上線後的執行紀錄，分別要怎麼查？
 
 <a id="coding-agents"></a>
 
@@ -129,7 +129,7 @@ git diff -- README.md
 
 ## 📖 必修閱讀
 
-按順序讀，每篇只要先回答一個問題：
+讀下面六份文件時，每次先找一個問題的答案。
 
 1. [Claude Code permissions](https://code.claude.com/docs/en/permissions)：`allow`、`ask`、`deny` 各代表什麼？
 2. [OpenAI Codex agent approvals & security](https://learn.chatgpt.com/docs/agent-approvals-security)：Sandbox、Approval 與網路控制怎麼一起工作？

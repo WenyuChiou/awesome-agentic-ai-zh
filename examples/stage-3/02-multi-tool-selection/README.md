@@ -15,7 +15,7 @@
 
 ## 為什麼這題重要
 
-這個練習讓 LLM 在同一輪面對三個工具：`web_search`、`calculator`、`calendar_lookup`。重點不是工具本身強不強，而是觀察 schema 的 `name` / `description` / `parameters` 如何決定模型挑哪一個。寫清楚 schema、是 Stage 3 最值得花時間的子題。
+問模型「明天有會議嗎？」它會選搜尋（`web_search`）、計算（`calculator`），還是查行事曆（`calendar_lookup`）？試著改寫工具規格（Schema）中的名稱（`name`）、說明（`description`）或參數（`parameters`），看看模型的選擇有沒有變。
 
 ## 怎麼跑 — 兩條路徑
 
@@ -69,7 +69,7 @@ python test_anthropic.py # 驗 Path B (Anthropic) starter_anthropic.py 邏輯
 | 抓 tool call | `resp.content[i].type == "tool_use"` | `resp.choices[0].message.tool_calls[i]` |
 | input 格式 | `call.input` 是 dict（自動 parse） | `call.function.arguments` 是 JSON string、要 `json.loads(...)` |
 
-Tool selection **邏輯本身**跨 backend，但實際行為會隨模型與題目變化。固定 prompt、schema 和測試題，用 eval 記錄成功率與失敗類型。
+**比較模型時**，請用相同的提示詞、工具規格和測試題。記錄各模型選對工具的比例，也看看它們容易在哪些題目選錯。
 
 ## 容易踩坑
 

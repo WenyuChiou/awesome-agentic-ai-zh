@@ -9,14 +9,14 @@ Corresponds to [Stage 1 — LLM Basics](../../../stages/01-llm-basics.en.md) Exe
 
 ## Why this matters
 
-Production agents in Stages 3-8 will absolutely hit API errors:
+In Stages 3–8, an assistant may call an API several times. If a call fails, find out why before deciding whether to retry.
 
-- Rate limit (429) — different subscription tiers, you can hit it anytime
-- Network jitter (connection reset) — cross-DC / VPN happens daily
-- Expired API key (401) — rotation out of sync
-- Context overflow (400) — you appended too much history
+- Rate limit (429). Check the service’s usage limits.
+- Connection reset. Check that the network is back up.
+- Authentication failed (401). Check the API key and update your settings if the key changed.
+- Bad request (400). Check the error message. The conversation history may be too long.
 
-**Some errors should be retried (rate limit / network), others should not (key, context full).** Not distinguishing them is one of the most common production-agent mistakes.
+**When should you retry?** Wait before retrying a temporary rate limit or network failure. If the key is wrong or the input is too long, fix the request first.
 
 ## How to run — two paths
 

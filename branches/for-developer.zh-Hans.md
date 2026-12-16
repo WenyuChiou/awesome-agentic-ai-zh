@@ -11,15 +11,16 @@
 
 AI 编程助手像一个会读文件、改代码、运行命令的队友。它速度快，也可能出错。这条路教你先缩小任务，再看懂每项改动，最后由人决定是否保留。
 
-建议路线：`A1 → A2 → Stage 5 的 5.1–5.4 → A3`。可依次学习 [A1](../tracks/cli/A1-cli-intro.zh-Hans.md)、[A2](../tracks/cli/A2-cli-workflow.zh-Hans.md)、[Stage 5](../stages/05-claude-code-ecosystem.zh-Hans.md) 与 [A3](../tracks/cli/A3-cli-production.zh-Hans.md)；[Stage 8](../stages/08-agent-interfaces.zh-Hans.md) 建议完成，但不影响你先开始这条路线。已走 Track B 的读者可先读 [Stage 7](../stages/07-multi-agent-production.zh-Hans.md)。
+先学 [A1](../tracks/cli/A1-cli-intro.zh-Hans.md) 和 [A2](../tracks/cli/A2-cli-workflow.zh-Hans.md)，再读 [Stage 5](../stages/05-claude-code-ecosystem.zh-Hans.md) 的 5.1–5.4，接着做 [A3](../tracks/cli/A3-cli-production.zh-Hans.md) 的练习。接下来建议选修 [Stage 8](../stages/08-agent-interfaces.zh-Hans.md)。走 Track B 的读者可以从 [Stage 7](../stages/07-multi-agent-production.zh-Hans.md) 开始。
 
 ## 🎯 学习目标
 
-完成这一页后，你可以：
-1. 分清工具本身是什么，以及从哪个界面或入口使用它。
-2. 先限制文件、命令和网络，再让工具动手。
-3. 用差异、测试、人工检查与回滚管理一次小改。
-4. 分开检查代码质量、代理行为与生产环境记录。
+做完这一页的练习，试着回答四个问题。
+
+1. 你选了哪个工具？在哪里使用它？
+2. 你怎么限制它能读的文件、能执行的命令和能访问的网站？
+3. 你怎么对比修改前后的差异、运行测试、亲自检查，再撤销错误的修改？
+4. 代码质量、助手做过的事和上线后的运行记录，分别要怎么查？
 
 <a id="coding-agents"></a>
 ## 🧩 八个核心词
@@ -115,7 +116,8 @@ git diff -- README.md
 <a id="必修阅读"></a>
 ## 📖 必读
 
-按顺序阅读，每篇先回答一个问题：
+阅读下面六份文档时，每次先找一个问题的答案。
+
 1. [Claude Code permissions](https://code.claude.com/docs/en/permissions)：`allow`、`ask`、`deny` 各代表什么？
 2. [OpenAI Codex agent approvals & security](https://learn.chatgpt.com/docs/agent-approvals-security)：Sandbox、Approval 与网络控制如何协同？
 3. [GitHub Copilot cloud agent](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent)：Cloud agent 与 IDE agent mode 在哪里运行？

@@ -10,9 +10,9 @@
 <a id="what-this-path-helps-you-do"></a>
 ## 📌 What this path helps you do
 
-AI can draft first; teachers decide whether the result is usable. This path shows you how to use AI to prepare materials, design practice, and organize feedback while protecting student information and keeping judgment with people.
+AI can help you draft a lesson, design exercises or organize feedback. Protect student privacy before sharing any material. Then check the draft for accuracy and decide whether it suits your class.
 
-If this is your first visit, start with the short exercise on this page. You only need a **school-approved AI tool**; you do not need to learn programming first. When you want large-scale automation, continue to [Track A](../tracks/cli/A1-cli-intro.en.md).
+Try the exercise below with a **school-approved AI tool**. No coding is required. If you later want to automate routine tasks, see [Track A](../tracks/cli/A1-cli-intro.en.md).
 
 ## 🎯 Learning goals
 

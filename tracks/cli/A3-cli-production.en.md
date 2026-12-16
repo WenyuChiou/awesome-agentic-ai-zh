@@ -27,11 +27,11 @@ For the handout, use MCP to connect the file reader and CI to check links on eac
 
 ## Follow the safety ladder first
 
-1. **Read-only**: let the agent see data first, without letting it change data.
-2. **Least privilege**: open only the folder, repo, tool, or token scope needed for this task.
-3. **Demo repo**: test first in a disposable practice environment.
-4. **Human review**: a person decides whether to use the agent’s suggestion.
-5. **Only then consider writes**: auto-merge, push, and deploy are outside this stop.
+1. **Read-only** — Let the assistant read the data. Keep editing rights for yourself.
+2. **Least privilege** — Grant access only to the folders, repositories, and tools this task needs. If you use an access token, limit its scope too.
+3. **Demo repo** — Try it with sample data in a practice repository you can recreate without affecting real work.
+4. **Human review** — Read the results yourself and decide whether to use the assistant’s suggestions.
+5. **Consider writes last** — In this chapter, you push the edits. The assistant can only suggest changes. It must never auto-merge, push, or deploy.
 
 <details markdown="1">
 <summary>Expand for time, prerequisites, environment, and cost</summary>
@@ -51,7 +51,7 @@ If A2’s `review-changes` Skill cannot yet reliably output `PASS` or concrete i
 3. Choose one CI path:
    - Claude Code: [official GitHub Actions documentation](https://code.claude.com/docs/en/github-actions)
    - Codex: [official GitHub Action documentation](https://learn.chatgpt.com/docs/github-action)
-4. When you need trace, eval, or complete production theory, continue to [Stage 7](../../stages/07-multi-agent-production.en.md) and [Stage 7.5](../../stages/07.5-advanced-agentic-concepts.en.md).
+4. Read [Stage 7](../../stages/07-multi-agent-production.en.md) and [Stage 7.5](../../stages/07.5-advanced-agentic-concepts.en.md) to learn how to trace the steps in a run, evaluate the results, and prepare for production.
 
 <small>Required reading and learning resources checked: 2026-08-27 UTC</small>
 
@@ -106,7 +106,7 @@ To read PRs or issues, use GitHub’s official [`github/github-mcp-server`](http
 
 Use your own demo repo and branch with OpenAI’s [`codex-action`](https://github.com/openai/codex-action). Check costs first. Store the API key as a GitHub Actions secret. Grant only `contents: read`. Compare the two versions by hand for free first. Completing A3 requires real checks.
 
-**Adapt [A2’s Skill](A2-cli-workflow.en.md#cli-6).** A2 checks uncommitted edits. PR changes are committed, so `git diff HEAD` may be empty. Have the workflow supply the changed lines and the file list for this version. If either is missing, report “unable to check” and never `PASS`.
+**Adapt [A2’s Skill](A2-cli-workflow.en.md#cli-6).** In A2 you checked local edits before committing them. In a PR, the edits are already committed, so `git diff HEAD` may show nothing. Have the workflow give the assistant both the changed lines and a list of files in this version. If either is missing, the assistant must report “unable to check” and never `PASS`.
 
 ```text
 Read the PR diff.
@@ -203,7 +203,7 @@ The core idea of a Skill can be shared, but folders, permissions, frontmatter, a
 
 `Define the scope → run read-only → leave a record → human judgment → recoverable`
 
-If you have no scope, evidence, or recovery method, do not increase permissions yet. This matters more than memorizing many tool names.
+Before granting more access, ask what data the assistant can use, where you can review its actions, and how to undo a mistake. Keep current permissions until you have all three answers.
 
 > **After an upgrade, recheck safety boundaries:** In a disposable demo repo, rerun negative cases: a folder-disabled MCP stays off
 > after a headless directory change or plugin reload. A `PreToolUse` hook (run before a tool call) in managed settings (administrator settings)
@@ -273,15 +273,15 @@ Editorial ratings are learning-map guidance, not GitHub stars. `⭐⭐⭐⭐⭐`
 </table>
 </div>
 
-The directory only helps you “find candidates”; it does not guarantee a candidate is safe. Before installing any MCP, Action, Skill, or plugin, check its source, permissions, recent maintenance, and removal method again.
+Before installing any MCP server, Action, Skill, or plugin in the directory, check its source, what permissions it needs, how recently it was maintained, and how to remove it.
 <a id="a3-check"></a>
 
 ## ✅ Track A Completion Check
 
-- [ ] MCP received only the demo folder or a minimal read-only toolset.
-- [ ] The PR workflow only gives feedback; it does not auto-merge, push, or deploy.
-- [ ] Secrets are not in the repo, prompt, or log; the workflow uses least privilege.
-- [ ] I can point to the result and usage for one run; unavailable data was not guessed.
-- [ ] A teammate can run the Skill in a clean demo repo, and `git status` shows no unexpected changes afterward.
+- [ ] I restricted the MCP server to reading the practice folder or enabled only the read-only tools the task requires.
+- [ ] The PR check only gives feedback. It cannot auto-merge, push, or deploy.
+- [ ] I verified that the repository, prompts, and logs contain no secrets and that the workflow has only the permissions it needs.
+- [ ] I can find the result and usage for one check. I marked any figures I couldn’t verify as “unconfirmed.”
+- [ ] A teammate can run the Skill in a clean demo repo and use `git status` to confirm there were no unexpected changes.
 
 All five checks complete the Track A core. We recommend [Stage 8](../../stages/08-agent-interfaces.en.md) for browser, computer and sandbox boundaries and Playwright MCP. You can also start the [Track A Capstone](../../CAPSTONE.en.md#track-a-project) now. To build an agent, return to [Stage 3](../../stages/03-tool-use-and-hello-agent.en.md).

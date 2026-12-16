@@ -11,15 +11,16 @@
 
 An AI coding assistant reads files, edits code, and runs commands. It is fast and can be wrong. This path teaches you to narrow the task, understand each change, and let a person decide whether to keep it.
 
-Recommended route: `A1 → A2 → Stage 5 core 5.1–5.4 → A3`. Progress through [A1](../tracks/cli/A1-cli-intro.en.md), [A2](../tracks/cli/A2-cli-workflow.en.md), [Stage 5](../stages/05-claude-code-ecosystem.en.md), and [A3](../tracks/cli/A3-cli-production.en.md); [Stage 8](../stages/08-agent-interfaces.en.md) is recommended but does not block starting this path. Track B readers can start with [Stage 7](../stages/07-multi-agent-production.en.md).
+Start with [A1](../tracks/cli/A1-cli-intro.en.md) and [A2](../tracks/cli/A2-cli-workflow.en.md). Read sections 5.1–5.4 of [Stage 5](../stages/05-claude-code-ecosystem.en.md), then try the exercises in [A3](../tracks/cli/A3-cli-production.en.md). [Stage 8](../stages/08-agent-interfaces.en.md) is optional but recommended. If you’re on Track B, you can start with [Stage 7](../stages/07-multi-agent-production.en.md).
 
 ## 🎯 Learning goals
 
-After this page, you can:
-1. Separate what a tool is from the surface where you use it.
-2. Limit files, commands, and network access before the tool acts.
-3. Manage a small change with a diff, test, human review, and rollback.
-4. Check code quality, agent behavior, and production telemetry separately.
+After this exercise, try answering four questions.
+
+1. Which tool did you choose, and where do you use it?
+2. How do you limit the files it can read, commands it can run and sites it can reach?
+3. How do you compare changes, run tests, review the result yourself and undo a mistake?
+4. How do you check code quality, the assistant’s actions and the logs from a live service separately?
 
 <a id="coding-agents"></a>
 ## 🧩 Eight core terms
@@ -114,7 +115,8 @@ Do not ask only “which is strongest?” Ask what files and commands it can acc
 
 ## 📖 Required reading
 
-Read in order, answering one question for each:
+Read these six guides in order. Look for the answer to one question in each.
+
 1. [Claude Code permissions](https://code.claude.com/docs/en/permissions): what do `allow`, `ask`, and `deny` mean?
 2. [OpenAI Codex agent approvals & security](https://learn.chatgpt.com/docs/agent-approvals-security): how do Sandbox, Approval, and network controls work together?
 3. [GitHub Copilot cloud agent](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent): where do cloud and IDE agent modes run?

@@ -15,7 +15,7 @@ Corresponds to [Stage 3 — Tool Use & Your First Agent Loop](../../../stages/03
 
 ## Why write it from scratch
 
-ReAct (Reasoning + Acting) is the foundational pattern of modern agents:
+With **ReAct (Reasoning + Acting)**, the assistant looks at the result of each action before deciding what to do next.
 
 ```
 while not done:

@@ -99,7 +99,7 @@ Read the first guide now, the rest as you practice.
 
 ## 🛠 Hands-on exercises
 
-Open the project folder in PowerShell. Run one block at a time. Each returns to the project root, opens the exercise folder, installs packages and runs locally (Path A).
+Open the project in PowerShell. Run one block at a time. Each starts at the project root, opens the exercise folder, installs packages and runs locally (Path A).
 
 **Use sample data.** Exercises 4 and 5 use Ollama to run a model locally. Follow their guides to start Ollama and download `qwen2.5:3b`.
 
@@ -127,7 +127,7 @@ Is the first match about Python or programming? To try another approach, see the
 
 ### Exercise 2: Put embeddings in a vector database
 
-**Same question, same results?** The program puts 8 texts in Chroma, a vector database. After `Indexed 8 docs`, compare matches by meaning with matches by words in the question.
+**Same question, same results?** Chroma, a vector database, stores 8 short texts. After `Indexed 8 docs`, compare the two lists. One matches meaning, the other keywords.
 
 ```powershell
 Set-Location (git rev-parse --show-toplevel)
@@ -183,7 +183,7 @@ python -m pip install -r requirements.txt
 python starter.py
 ```
 
-Saving a preference takes an explicit step. Other messages aren’t saved automatically. See [Exercise 5](../examples/stage-6/05-long-term-memory/README.en.md) for the restart test. Optional Claude usage is billed.
+The demo saves “I live in Taipei and I prefer Python over JavaScript.” Check `recalled` for this preference. Other messages aren’t saved automatically. See [Exercise 5](../examples/stage-6/05-long-term-memory/README.en.md) for the restart test. Optional Claude usage is billed.
 
 ### Recommended mini-project: an assistant that retrieves and remembers
 
@@ -265,7 +265,7 @@ After the exercises, choose the problem you want to solve.
 
 ### [Agent Memory: save only what is useful, permitted, and removable](../resources/agent-memory.en.md)
 
-**Forgotten in a new chat?** A preference for short answers is **Semantic Memory**. Looking up the museum last time is an event, stored as **Episodic Memory**. An assistant can also remember how to do a task, such as finding the notice and then checking the time. That’s **Procedural Memory**.
+**What should carry over to a new chat?** Your preference for short answers is **Semantic Memory**. Remembering your last search for Starlight Museum is **Episodic Memory**. Knowing to find the notice first and then check the hours is **Procedural Memory**.
 
 Learn to update and delete memories, expire old information and keep users’ data separate.
 

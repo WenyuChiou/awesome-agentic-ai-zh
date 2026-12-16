@@ -8,7 +8,7 @@
 
 <!-- freshness: canonical=examples/README.md; verified_on=2026-08-31; scope=example-inventory,local-model-tags,download-sizes,sdk-entry-points; max_age_days=90 -->
 
-Stage 章节先告诉你“这个概念是什么”；这个文件夹让你真的运行一次。第一次不用把所有模型都装好，也不用先读完整份程序。
+在章节里读过一个观念，来这里动手试一次。先挑一题，从它的 README 开始。只装这题需要的工具就好。
 
 > **云端范例兼容性**：范例保留 Haiku 4.5 兼容性基准。使用云端前先看该题预算；换新模型不能只改型号。离线测试不代表真实模型质量。
 
@@ -23,7 +23,7 @@ Stage 章节先告诉你“这个概念是什么”；这个文件夹让你真�
 
 <div align="center" markdown="1">
 
-| 核心词 | 五岁也能懂的说法 | 正确意思 |
+| 核心词 | 通俗解释 | 正确意思 |
 |:---|:---|:---|
 | **Example（范例）** | 已经拼好的小积木 | 可以直接运行、观察结果的示范程序 |
 | **Starter（起始程序）** | 留几块给你自己拼 | 练习用的最小程序入口，通常是 `starter.py` |

@@ -15,7 +15,7 @@
 
 ## 为什么这题重要
 
-Schema 是 **prompt 的一部分**、而且是模型做工具选择时**最依赖**的 prompt。这题用 `starter_bad` 与 `starter_good` 对照同一题：“把摄氏 32 度换成华氏”。
+同样问“摄氏 32 度是华氏几度？”，模型会选哪个工具？工具规格（Schema）也是**模型收到的提示**。用 `starter_bad` 和 `starter_good` 比较两种写法。
 
 - **Bad schema**：description 太短、参数都 string、没 required、没 enum → LLM 容易把温度转换丢给 `process_data`
 - **Good schema**：用途明确、`value: number`、`unit: enum["celsius", "fahrenheit"]`、required 都列好 → 用固定 eval 测量是否更常选到 `convert_temperature`
@@ -70,7 +70,7 @@ python test_anthropic.py  # 验 Path B (Anthropic) starter_*_anthropic
 
 ## 两个 path 的观察重点（教学重点）
 
-不同 model 对 schema 质量的反应可能不同；固定 prompt、schema 与测试题，用 eval 记录行为。这题在 Ollama 上也很适合观察这个差异：
+用 Ollama 试试看。面对同一份工具规格（Schema），不同模型会选同一个工具吗？比较时，保持提示词、工具规格和题目不变，记下每次的选择。
 
 | 观察项 | Anthropic Claude haiku | Ollama qwen2.5:3b |
 |---|---|---|

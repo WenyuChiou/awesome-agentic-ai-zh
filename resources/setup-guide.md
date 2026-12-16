@@ -6,9 +6,9 @@
 
 <!-- freshness: canonical=resources/setup-guide.md; verified_on=2026-08-31; scope=install-paths,api-keys,authentication,provider-entrypoints,project-status; max_age_days=90 -->
 
-這一頁不是叫你把所有工具都裝一遍。你只要先選一扇門，完成一個小結果。
+只想先跟 AI 聊天？打開瀏覽器就可以試。想寫程式讓模型回答問題？先看下表，再跟著 A、B、C 三步完成設定。
 
-已經會用 Python、Git 和 terminal，也知道怎麼保護 **API Key（API 金鑰）**？可以直接去 [Stage 1](../stages/01-llm-basics.md)。
+已經會用 Python、Git 和終端機，也知道怎麼保護 **API Key（API 金鑰）**？可以直接到 [Stage 1](../stages/01-llm-basics.md)。
 
 ## 📌 這份指南會帶你完成什麼
 
@@ -30,19 +30,21 @@
 
 </details>
 
-## 🚪 先選一扇門
+<a id="-先選一扇門"></a>
 
-五扇門是平行選擇，不是五個一定要依序完成的等級。
+## 🚪 先選你想做的事
+
+下表列出五種用法。找到你想做的事，照著那一列的「第一個動作」試一次就好。
 
 <div align="center" markdown="1">
 
-| 你想做什麼 | 這扇門是什麼 | 第一個動作 |
+| 你想做什麼 | 用什麼工具 | 第一個動作 |
 |:---|:---|:---|
 | 先和模型聊天 | **Web Chat**：在瀏覽器裡對話 | 開啟 [Claude](https://claude.ai)、[ChatGPT](https://chatgpt.com)、[Gemini](https://gemini.google.com) 或 [Mistral Vibe](https://chat.mistral.ai) |
 | 在電腦 App 裡聊天或處理檔案 | **Desktop App**：裝在電腦上的聊天介面 | 從產品的官方下載頁安裝 |
-| 寫 code 時請 AI 在旁邊協助 | **IDE Assistant**：住在 editor 裡 | 先看 [開發者路線](../branches/for-developer.md) |
-| 讓 Agent 在指定資料夾讀檔、改檔、跑命令 | **CLI Agent**：在 terminal 裡工作 | 先看 [CLI Agents 指南](cli-agents-guide.md) |
-| 自己寫程式呼叫模型 | **API**：程式和模型服務說話的入口 | 繼續做下面 A → B → C |
+| 寫程式時請 AI 協助 | **IDE Assistant** 就在程式碼編輯器裡 | 先看[開發者路線](../branches/for-developer.md) |
+| 讓助手在指定資料夾讀檔、改檔或執行指令 | **CLI Agent** 在終端機裡工作 | 先看[CLI Agents 指南](cli-agents-guide.md) |
+| 自己寫程式呼叫模型 | **API** 讓程式向模型服務發出請求 | 照著下方的 A → B → C 做 |
 
 </div>
 

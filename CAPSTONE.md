@@ -2,16 +2,16 @@
 
 > **繁體中文** | [简体中文](./CAPSTONE.zh-Hans.md) | [English](./CAPSTONE.en.md)
 
-走完一條軌道後,**自己做一個東西出來**——這份檔案不是教學、不是 walkthrough,沒有標準答案。它的用途是把「我讀完 roadmap」變成「我有一個能展示的作品 + 一份自己給自己的評分」。
+學完一條路線後，試著**自己做一個能展示的作品**。結業專題沒有標準答案。做完後，用下方的評分表看看哪些地方做得好，哪些還可以改。
 
-**怎麼用這份檔案**:
+**從哪裡開始？**
 
-1. 選你**真的有的一個問題**(工作上、研究上、生活上),別挑玩具題目——capstone 的價值來自真實。
-2. 對照你那條軌道的「進入條件」,確認該完成的 stage 都過了它的「自我檢查」。
-3. 做完後,用對應的 **rubric 自評**(四級:未達 / 基本 / 良好 / 優秀)。誠實打分比分數高更有用。
-4. 想要回饋?把成品 + 自評貼到 [Discussion](https://github.com/WenyuChiou/awesome-agentic-ai-zh/discussions) 找人 peer review(可選,不強制)。
+1. 想想工作、研究或生活中，有哪件事常讓你花很多時間。選一個**你想解決的問題**。
+2. 看看這條路線的「進入條件」，確認你已通過指定章節的自我檢查。
+3. 完成作品後，對照**評分表（rubric）**逐項自評。每項分為四級，從未達、基本、良好到優秀。
+4. 想聽聽別人的建議？可以在 [Discussion](https://github.com/WenyuChiou/awesome-agentic-ai-zh/discussions) 分享作品和自評。
 
-> 每一站「學什麼 / 進入前要會什麼 / 怎麼算學會」一律以該 stage 檔案內的「學習目標 / 進入條件 / 自我檢查」為準;這份檔案只定義**結業專題**本身。
+> 想複習某一章？回到該章查看學習目標、進入條件和自我檢查。
 
 ---
 
@@ -19,7 +19,7 @@
 
 ## Track A Capstone — CLI Power User
 
-**進入條件**：Stage 0–2 + A1 + A2 + Stage 5 的 Track A 核心 5.1–5.4 + A3 都通過自我檢查。Stage 5 的 5.5–5.8 不擋入場。建議接著完成 Stage 8，但它也不擋 Capstone 入場；Track A Capstone 聚焦 CLI 工作流。
+**進入條件**是通過 Stage 0–2、A1、A2、Stage 5 核心（5.1–5.4）和 A3 的自我檢查。這份專題練習用終端機助手（CLI Agent）完成工作。5.5–5.8 和 Stage 8 都是選修，建議接著學 Stage 8。
 
 **題目**:組一條**你會重複用**的 CLI-agent 工作流,把一件你現在手動做的事自動化。
 
@@ -55,7 +55,7 @@
 
 ## Track B Capstone — Agent Builder
 
-**進入條件**:Stage 0–8(含 Stage 3、4、5、6、7、7.5、8)都過了各自的自我檢查。
+**進入條件**是通過 Stage 0–8 的自我檢查，包含平常可以選讀的 Stage 7.5。
 
 **題目**:設計、實作、並**評測**一個解決具體問題的小型系統,二選一:
 
@@ -106,8 +106,8 @@
 
 ## 怎麼展示
 
-- 貼到 [Discussion](https://github.com/WenyuChiou/awesome-agentic-ai-zh/discussions) 的對應分類,附成品連結 + 你的 rubric 自評。
-- 放進你自己的 portfolio / GitHub;描述用具體事實(做了什麼、量到什麼),**避免**「最強 / 全世界最好」這類話術。
-- 想替別人 review:照對方那條軌道的 rubric 給回饋,對事不對人。
+- 在 [Discussion](https://github.com/WenyuChiou/awesome-agentic-ai-zh/discussions) 選好分類，貼上作品連結和自評。
+- 把作品放上 GitHub 或收入作品集。寫清楚**做了什麼、怎麼測、結果如何**。
+- 給別人建議時，請對照對方那條路線的評分表，指出作品中哪些地方可以改進。
 
-> 這份檔案只定義結業專題與評分標準。各 stage 的學習內容與通過條件,仍以該 stage 檔案為準。
+> 結業專題用本頁的評分表。各章的通過條件請看該章的自我檢查。

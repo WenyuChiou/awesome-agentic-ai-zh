@@ -4,14 +4,14 @@
 
 <!-- freshness: canonical=branches/for-knowledge-worker.md; verified_on=2026-08-29; scope=apps,connectors,mcp,workflow-automation,permissions,project-status; max_age_days=90 -->
 
-> [← 回主路線](../README.md) · 走完 **Track A 的 A3** 或 **Track B 的 Stage 7** 後從這裡接續。沒有開發背景也沒關係：先做一次性任務，需要重複時才接工具。
+> [← 回主路線](../README.md) · 第一次用助手？可以直接試試下面的會議紀錄練習。學過 **Track A 的 A3** 或 **Track B 的 Stage 7**，也可以從這裡接著練。先試做一次，經常要做的事再考慮接工具。
 
 <a id="使用情境辦公場景--ai-怎麼幫"></a>
 ## 📌 這條路幫你做什麼
 
-把散亂的會議紀錄、Email、文件與待辦，整理成「看得懂、找得到、有人負責」的工作成果。AI 可以幫你先整理；來源、權限與最後決定仍由人負責。
+開完會，誰要做什麼？什麼時候要交？先確認你有權使用這份會議紀錄，再請助手列出待辦事項。逐條對照原文後，由你決定哪些內容可以採用。
 
-常見工作包括：Email 分流、會議轉行動項目、每週報告、產品需求整理、研究摘要與知識庫整理。
+你也可以用同樣的方法整理電子郵件、週報、產品需求、研究摘要和**知識庫**。
 
 ## 🎯 學習目標
 
@@ -198,9 +198,9 @@ fictional meeting note：
 
 ## ✅ 完成檢查與下一站
 
-- [ ] 我能從 fictional 會議紀錄做出 Decision／Action Item 表，並逐列核對 Source sentence。
-- [ ] 我不會把 App／Connector、MCP Server 與 Workflow Automation 當成同一件事。
-- [ ] 我知道 Private Data 先看政策與權限；會寫入外部系統的 action 要有 Approval Gate。
-- [ ] 我已選一個入口，不會一次安裝所有工具。
+- [ ] 我能從虛構的會議紀錄中列出決議（Decision）和待辦事項（Action Item），並找出每一項對應的原句（Source sentence）。
+- [ ] 我能說明應用程式（App）、連接器（Connector）、MCP 伺服器（MCP Server）和工作流程自動化（Workflow Automation）各有什麼用途。
+- [ ] 使用私人資料（Private Data）前，我會先查規定和權限。要寫入外部系統時，我會讓流程停下來等人核准（Approval Gate）。
+- [ ] 我知道這次要用哪個工具，也知道哪些可以先不裝。
 
-接下來：要做自訂連線，回到 [Stage 5.2 — MCP](../stages/05-claude-code-ecosystem.md#52--mcpmodel-context-protocol-基礎)；要做長時間流程，前往 [Stage 7 — Loop／Graph Engineering](../stages/07-multi-agent-production.md)；要自己寫或審查程式，走[開發者路線](./for-developer.md)。
+想接自己的工具？看 [Stage 5.2 — MCP](../stages/05-claude-code-ecosystem.md#52--mcpmodel-context-protocol-基礎)。想讓工作中斷後能接著做？看 [Stage 7](../stages/07-multi-agent-production.md)。想自己寫程式或檢查程式碼？看[開發者路線](./for-developer.md)。

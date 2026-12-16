@@ -4,7 +4,7 @@ Pick one example. Try answering on your own before asking for a hint.
 
 <div class="study-guide" markdown="1" data-goal="What do you want to learn?" data-level="Where did you leave off?" data-start="I'm new to this" data-repeat="I know step 1" data-time="Time available" data-unit="min" data-today="Today" data-next="Next time" data-copy="Copy plan and tutor instructions" data-copied="Copied. Paste into your usual assistant to start." data-manual="Select the text below and copy it manually." data-scope="This page makes a plan locally. Paste it into your AI assistant to start.">
 
-Allow **10 minutes** per step. Start with step 1 or skip to step 2 if you already know step 1.
+Allow 10 minutes per step. Start with step 1, or go straight to step 2 if you can already do the first task.
 
 ## Learn Skills with a recipe
 

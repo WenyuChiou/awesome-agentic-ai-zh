@@ -44,7 +44,7 @@
 </table>
 </div>
 
-- 第一次寫程式？先到 [Stage 0](stages/00-foundations.md)，[用 Python 查詢 GitHub 帳號的追蹤人數](stages/00-foundations.md#first-local-exercise)。
+- 第一次寫程式？到 [Stage 0](stages/00-foundations.md)，[用 Python 查查一個 GitHub 帳號有幾位追蹤者](stages/00-foundations.md#first-local-exercise)。
 - 不知道從哪一章開始？[請 AI 幫你排一份學習計畫](resources/study-plan.md)
 
 <details markdown="1">
@@ -61,7 +61,7 @@ cd awesome-agentic-ai-zh
 <a id="-課程地圖"></a>
 ## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" alt=""> 課程地圖
 
-你告訴 **AI Agent**（AI 代理人）想達成的目標，它會判斷下一步，需要時就用工具。它會看結果決定要繼續、換個做法，還是停下來問你。例如，你請它找時間開會。只給它讀取行事曆的權限，它就能找出空檔，但不能寄出邀請。
+把目標告訴 **AI Agent**（AI 代理人），它會決定下一步，需要時會用工具。每做完一步，它會看結果，再決定要繼續、換個做法，還是停下來問你。比方說，你請它找時間開會。如果你只給它讀取行事曆的權限，就能找出空檔，卻不能寄出邀請。
 
 只想用 App？直接[挑個練習](#依工作或日常需要挑練習)，可以跳過終端機課程。想讓助手用終端機改檔案，或想自己寫程式？從 Stage 0–2 開始。會用 Python 和 Git 的話，先做 Stage 0 的自我檢查。
 
@@ -118,7 +118,7 @@ cd awesome-agentic-ai-zh
 
 **什麼時候能開始做[結業專題（Capstone）](CAPSTONE.md)？**　[記錄學習進度](PROGRESS.md)
 
-- **Track A** 的終端機專題，通過共用基礎、A1、A2、Stage 5 核心和 A3 的自我檢查就可以。建議接著學 Stage 8。
+- **Track A** 先通過共用基礎、A1、A2、Stage 5 核心和 A3 的自我檢查，就能開始做終端機專題。建議接著學 Stage 8。
 - **Track B** 平常可以跳過 Stage 7.5。要做結業專題，則要通過 Stage 0–8 各站的自我檢查，包含 Stage 7.5。
 
 <details markdown="1">
@@ -265,4 +265,4 @@ cd awesome-agentic-ai-zh
 
 ## License
 
-MIT。Maintained by [@WenyuChiou](https://github.com/WenyuChiou)。
+採用 MIT 授權，由 [@WenyuChiou](https://github.com/WenyuChiou) 維護。

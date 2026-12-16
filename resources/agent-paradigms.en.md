@@ -6,7 +6,7 @@
 
 <!-- freshness: canonical=resources/agent-paradigms.md; verified_on=2026-08-30; scope=tool-identity,surfaces,deployment,security,project-status; max_age_days=90 -->
 
-One tool can appear in a terminal, IDE, and desktop app. It can also connect to local or cloud models. Instead of forcing tools into five mutually exclusive “types,” ask three separate questions.
+You might use the same coding assistant in a terminal, an integrated development environment (IDE) or a desktop app. It might connect to a local or cloud model. Ask these three questions to see whether it fits your needs.
 
 ![The Identity, Surface, and Deployment axes for Agent tools](diagrams/agent-tool-axes.en.png)
 
@@ -14,15 +14,15 @@ One tool can appear in a terminal, IDE, and desktop app. It can also connect to 
 
 <div align="center" markdown="1">
 
-| Axis | Plain explanation | Exact question |
+| Feature | Ask yourself | Common options |
 |:---|:---|:---|
-| **Identity** | What job does this thing do? | Is it a Coding Agent, Router, Local Runtime, Framework, or Chat Gateway? |
-| **Surface** | Which door do you use to talk to it? | Terminal, IDE, desktop, web, chat app, or API? |
-| **Deployment** | Where does its body live? | Your computer, a cloud host, an edge device, or a managed service? |
+| **Identity** | What does it do? | Is it a Coding Agent, Router, Local Runtime, Framework, or Chat Gateway? |
+| **Surface** | Where do you use it? | Terminal, IDE, desktop, web, chat app, or API? |
+| **Deployment** | Where does it run? | Your computer, a cloud host, an edge device, or a managed service? |
 
 </div>
 
-A product can have many **Surfaces** and move between **Deployments**. Its main **Identity** does not automatically change.
+Moving from a terminal to an editor changes the **interface (Surface)**. Switching from a cloud model to a local one changes the **Deployment**. The assistant’s main job, its **Identity**, is still to help you write code.
 
 ## 🎯 What you will learn
 

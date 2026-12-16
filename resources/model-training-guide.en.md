@@ -4,7 +4,7 @@
 
 > [← Back to Stage 1](../stages/01-llm-basics.en.md)
 
-This is a path-selection card, not a training course. It helps you tell which methods change a model and which methods simply help a model do a task. Beginners can read the tables first, then return to Stage 1 to call a ready-made model.
+Which methods change the numbers inside a model (its weights)? Which change how you use it? Compare them in the table, then return to Stage 1 to try an existing model. You won’t need to train one.
 
 <small>Checked: 2026-08-31 UTC; scope: model training, adaptation, and serving methods.</small>
 

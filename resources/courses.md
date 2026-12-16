@@ -4,7 +4,7 @@
 
 <!-- freshness: canonical=resources/courses.md; verified_on=2026-08-29; scope=course-availability,cost,certificate,assessment,repository-status; max_age_days=90 -->
 
-這一頁幫你做一件事：**從很多課裡，挑一門真的適合現在的你。** 不必先蒐集證書，也不必一次報名五門。先選一門、做出一個可以展示的作品，再走下一步。
+**先選一門課，跟著做出一件能展示的作品。** 想學什麼？從下表找到適合的起點，再看看課程內容和證書是否符合你的需要。
 
 想照本專案一步一步實作，回到 [主學習路線](../README.md)；看到陌生名詞，可查 [用語小辭典](glossary.md)。
 
@@ -12,7 +12,7 @@
 
 <div align="center" markdown="1">
 
-| 核心詞 | 五歲也能懂的說法 | 正確意思 |
+| 核心詞 | 白話解釋 | 正確意思 |
 |:---|:---|:---|
 | **Course（課程）** | 老師排好一條學習路。 | 一組依順序安排的影片、文章、練習或專案。 |
 | **Certificate of Completion（完成證書）** | 證明你把這門課走完了。 | 證明完成指定內容；不等於學位，也不單獨證明已能做 production 系統。 |

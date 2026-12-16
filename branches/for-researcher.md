@@ -214,7 +214,7 @@ Gemini Notebook 是 Google 在 2026-07-16 對 NotebookLM 使用的現行名稱�
 <a id="必修閱讀"></a>
 ## 📖 必修閱讀
 
-照這個順序讀。前兩份教你不要把 citation 當保證，後四份把來源、程式、資料與研究成果保存好：
+第一份教你回到原文核對引用。上傳檔案前，先看第二份，了解平台會怎麼使用你的資料。後四份介紹如何整理文獻、保存程式碼和資料，並分享研究成果。
 
 1. [Gemini Notebook citation 說明](https://support.google.com/gemininotebook/answer/16179559)：點 citation 回到原文，讀完整上下文。
 2. [Gemini Notebook 隱私與使用條款](https://support.google.com/gemininotebook/answer/17004255)：上傳前先知道資料會怎麼被處理。
@@ -275,7 +275,7 @@ Gemini Notebook 是 Google 在 2026-07-16 對 NotebookLM 使用的現行名稱�
 <details markdown="1">
 <summary>⏱ 展開：時間、帳號、費用與資料安全</summary>
 
-第一個練習約需 20–40 分鐘。私人資料先停下來確認 IRB、機構政策、合約、資料擁有者同意與工具條款。
+第一個練習約需 20–40 分鐘。使用私人資料前，請先確認機構審查委員會（Institutional Review Board，IRB）的要求、機構政策、合約和工具條款，並確認資料擁有者已同意。
 
 [Gemini Notebook 隱私說明](https://support.google.com/gemininotebook/answer/17004255)指出，一般內容不會直接拿來訓練基礎模型，除非使用者選擇提供 feedback；feedback 可能連同內容交由人員檢視。這不等於你的研究資料自動獲准上傳。病歷、受試者資料、未公開稿件與公司機密仍要遵守自己的治理規則。
 
@@ -325,6 +325,6 @@ Gemini Notebook 是 Google 在 2026-07-16 對 NotebookLM 使用的現行名稱�
 
 </div>
 
-沒有任何工具可以代替 IRB、資料治理、作者責任或領域專家的判斷。
+工具可以協助整理資料。你仍要遵守 IRB 和資料管理規定，用專業知識判斷研究結論，並為自己署名的內容負責。
 
 </details>

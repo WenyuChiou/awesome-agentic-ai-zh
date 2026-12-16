@@ -26,7 +26,7 @@ Track A 从 [A3](../tracks/cli/A3-cli-production.zh-Hans.md) 接到这里。Trac
 <details markdown="1">
 <summary>时间和环境</summary>
 
-建议先用 45–90 分钟完成可见主线与练习 1。要实现 executor 或 sandbox，再多留半天。
+先留 45–90 分钟读完本章重点、做练习 1。想自己写执行操作的程序（executor）或设置沙箱（sandbox），再多留半天。
 
 练习 1 需要能操作浏览器的 Agent，以及专供练习的浏览器配置文件。练习 2 只需要 Python 3.10 或以上版本，可离线运行。
 
@@ -36,7 +36,7 @@ Track A 从 [A3](../tracks/cli/A3-cli-production.zh-Hans.md) 接到这里。Trac
 
 ### **Agent Interface（Agent 操作界面）**
 
-agent 用来看见、操作或执行工作的“门”。搜索、浏览器、桌面和隔离执行环境是大小不同的门。
+Agent 通过操作界面获取信息、执行操作。想查资料，可以用搜索工具。想点击网页上的按钮，可以用浏览器。要操作其他应用程序或隔离运行代码，还可以选择桌面和沙箱。
 
 ### **Browser Use（浏览器操作）**
 
@@ -56,11 +56,11 @@ agent 用来看见、操作或执行工作的“门”。搜索、浏览器、�
 
 ### **Harness（执行框架）**
 
-包在模型外面的控制程序：接收动作、检查规则、真正执行、返回结果、限制轮数，并留下可查的记录。
+模型提出一个操作后，执行框架先检查规则，只执行允许的操作，再把结果返回给模型。它还会限制运行轮数，并记录每一步，方便事后核查。
 
 ### **Approval Gate（批准闸门）**
 
-像门口的刹车。付款、登录、发送消息、删除或其他难以恢复的动作前，一定停下来问人。
+遇到付款、登录、发送消息、删除数据或其他难以撤销的操作，系统必须先停下来。只有得到人工批准后才能继续。
 
 ### **Prompt Injection（提示注入）**
 
@@ -74,7 +74,7 @@ agent 用来看见、操作或执行工作的“门”。搜索、浏览器、�
 刚才看过两种找按钮的方法。先看前两份文档里的例子，再读第三份，看看哪些操作应该先停下来问人。要让 Agent 在独立空间运行程序时，再看第四份。
 
 1. [**Anthropic Computer Use tool**](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool)：看懂“模型提出动作，应用程序执行”。
-2. [**Anthropic Browser Use tool**](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool)：看网页元素与像素回退怎样合作。
+2. [**Anthropic Browser Use tool**](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool) 看 Agent 怎么按名称查找网页上的按钮，以及找不到时怎么改用截图定位。
 3. [OpenAI Computer Use guide](https://developers.openai.com/api/docs/guides/tools-computer-use)：看 GA tool 和安全边界。
 4. [**OpenAI Agents SDK Sandbox guide**](https://openai.github.io/openai-agents-python/sandbox/guide/)：只在要做可变工作区时读；Sandbox Agents 仍是 Beta。
 
@@ -95,7 +95,7 @@ agent 用来看见、操作或执行工作的“门”。搜索、浏览器、�
 
 ![Search、Browser Use、Computer Use 与 Sandbox 的选择顺序](../resources/diagrams/interface-choice-map.zh-Hans.png)
 
-图的读法：先问任务真正需要什么，再选能完成工作的最小门。四张卡是四种选择，不是一定要按顺序升级。
+先想想任务需要哪些操作，再从图中的四个选项中挑出能完成任务、所需权限最少的界面。只想点击网页上的按钮，用浏览器就够了。
 
 <a id="-computer-use--屏幕级智能体"></a>
 <a id="心智模型--工作流与原因"></a>
@@ -244,7 +244,7 @@ Gemini in Chrome 的官方 help 仍写明 **gradual rollout**，不是每位用�
 <details markdown="1">
 <summary>🧭 Track B：executor、framework 与 sandbox 路线</summary>
 
-依任务选择一条 canonical 路线：
+看你想让 Agent 做什么，从下面挑一个示例开始。
 
 1. Anthropic Computer Use：从 [claude-quickstarts](https://github.com/anthropics/claude-quickstarts) 的 computer-use demo 阅读 executor 与 container 边界。
 2. Web agent loop：从 [browser-use](https://github.com/browser-use/browser-use) 开始，但先用测试网站与新 profile。
@@ -252,9 +252,9 @@ Gemini in Chrome 的官方 help 仍写明 **gradual rollout**，不是每位用�
 4. 隔离 code：用 [E2B](https://github.com/e2b-dev/E2B) 或自己控制的 container，先关网络、缩小 workspace。
 5. Stateful workspace agent：再读 [OpenAI Sandbox Agents](https://openai.github.io/openai-agents-python/sandbox/guide/)；它仍是 Beta，API 可能变化。
 
-每条路线都要自己拥有 action validation、approval、timeout／turn limit、result verification 与 cleanup。framework 不会替你自动决定业务风险。
+无论选哪个示例，都要先评估风险，明确哪些操作可以执行、哪些要先请人批准。设置超时和回合上限，执行后核对结果并清理工作环境。这些决定都得由你来做。
 
-想看章节级实现时，改走下方 canonical quickstarts，不在这张 roadmap 重写一套容易过时的 SDK 教科书。
+想自己动手做，可以跟着上面链接里的入门示例练习。实际使用 SDK 时，记得核对当前版本的文档。
 
 </details>
 
@@ -313,7 +313,7 @@ assert check_action("https://evil.example", "read") == "BLOCK"
 print("policy checks passed")
 ~~~
 
-这不是完整 sandbox；它只教最外层 policy。下一步才把 ALLOW 的 action 交给 executor，并把结果与 screenshot 写进 log。
+看到 `policy checks passed`，表示程序按规则做出了预期的判断。`ALLOW` 表示允许，`ASK` 要先请人批准，`BLOCK` 则禁止执行。这段程序只做判断，还没有操作浏览器，也没有创建完整的沙箱。下一步才是把允许的操作交给执行程序（executor），并把结果和截图存入日志。
 
 预算：这段本地 Python 为 <code>$0</code>；没有 API call。
 
@@ -421,7 +421,7 @@ Voice agent 让模型听与说；VLA（Vision-Language-Action）让模型看见�
 - [OpenAI Voice Agents guide](https://developers.openai.com/api/docs/guides/voice-agents)：现行语音 agent 官方入口。
 - [OpenVLA](https://openvla.github.io/)：VLA research 入口。
 
-全站连贯性 layer 再决定它们放进哪一条 specialist path；目前不承诺不存在的下一个 Stage。
+想让助手开口说话，先看前两个链接。想知道模型怎么控制实体机器，再看 OpenVLA。这些都是选读，可以直接往下做自我检查。
 
 </details>
 

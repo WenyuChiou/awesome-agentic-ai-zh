@@ -44,7 +44,7 @@ Explore [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-pro
 </table>
 </div>
 
-- New to coding? In [Stage 0](stages/00-foundations.en.md), [check a GitHub follower count with Python](stages/00-foundations.en.md#first-local-exercise).
+- New to coding? In [Stage 0](stages/00-foundations.en.md), [use Python to count a GitHub account’s followers](stages/00-foundations.en.md#first-local-exercise).
 - [Ask AI for a study plan that fits your schedule.](resources/study-plan.en.md)
 
 <details markdown="1">
@@ -61,7 +61,7 @@ cd awesome-agentic-ai-zh
 <a id="-course-map"></a>
 ## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" alt=""> Course map
 
-Give an **AI Agent** a goal. It chooses the next step, uses tools as needed and checks the result. It can keep going, try another approach or stop and ask you. With permission only to read your calendar, it can find a meeting time but can’t send invites.
+Give an **AI Agent** a goal. It chooses the next step, uses tools as needed and checks the result. It can keep going, try another approach or stop and ask. With permission only to read your calendar, it can find a meeting time but can’t send invites.
 
 Using an app? [Pick a task](#choose-an-exercise-for-work-or-home). No terminal needed. To code or edit files in a terminal, start with Stages 0–2. Know Python and Git? Try the Stage 0 self-check.
 
@@ -118,7 +118,7 @@ Your agent checks the temperature, drafts an alert and waits for your OK to send
 
 **When can I start the [Capstone](CAPSTONE.en.md)?** · [Track your progress](PROGRESS.en.md)
 
-- **Track A** requires you to pass the self-checks for the shared foundations, A1, A2, the core of Stage 5 and A3 before the terminal capstone. Stage 8 is recommended.
+- **Track A** — Pass the self-checks for the shared foundations, A1, A2, the core of Stage 5 and A3 to start the terminal capstone. Stage 8 is recommended.
 - **Track B** treats Stage 7.5 as optional reading. The capstone requires all self-checks from Stage 0 through Stage 8, including Stage 7.5.
 
 <details markdown="1">

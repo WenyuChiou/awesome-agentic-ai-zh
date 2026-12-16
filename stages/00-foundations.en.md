@@ -51,7 +51,7 @@ Start with how Python gets the data. Look up the other terms as you go.
   <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Platform and project</th><td><strong>GitHub</strong></td><td>A platform for sharing code, tools, teaching materials, and online resources; many open-source projects collaborate there.</td><td>Public does not always mean open source; read the use permissions.</td></tr>
     <tr><td><strong>Git</strong></td><td>A tool that records file versions and can run on your own computer.</td><td>Git and GitHub are different things.</td></tr>
-    <tr><td><strong>Repository (Repo)</strong></td><td>A place holding a project's files and version history.</td><td>This project is a repository.</td></tr>
+    <tr><td><strong>Repository (Repo)</strong></td><td>A repository stores the files in a project and their version history.</td><td>This guide is one of the files in a repository.</td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Explore a project</th><td><strong>README</strong></td><td>An introductory document that usually explains a project and how to start.</td><td>Read it first to find your starting point.</td></tr>
@@ -59,11 +59,11 @@ Start with how Python gets the data. Look up the other terms as you go.
     <tr><td><strong>Issue</strong></td><td>A project page for discussing a problem, suggestion, or task.</td><td>Observe first; you need not post.</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Changes and collaboration</th><td><strong>Branch</strong></td><td>A separate line of work; <strong>main</strong> is often the shared main line.</td><td>You can make changes on your own line first.</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Changes and collaboration</th><td><strong>Branch</strong></td><td>Your own branch lets you edit files without changing the shared branch, usually called <strong>main</strong>.</td><td>Try fixing a typo on your own branch first.</td></tr>
     <tr><td><strong>Commit</strong></td><td>Like a labeled project snapshot: it saves selected changes with an author, time, message, and identifier (hash).</td><td>Saving in an editor is not a commit; history can branch.</td></tr>
     <tr><td><strong>Push</strong></td><td>Upload your commits to the matching branch on GitHub.</td><td>Pushing to your own branch leaves main unchanged.</td></tr>
     <tr><td><strong>Pull Request (PR)</strong></td><td>Propose changes for others to review and discuss whether to accept.</td><td>Opening a PR does not mean it has been merged.</td></tr>
-    <tr><td><strong>Merge</strong></td><td>Combine changes from one line of work into another.</td><td>After review and agreement, changes can be merged into main.</td></tr>
+    <tr><td><strong>Merge</strong></td><td>Bring changes from one branch into another.</td><td>Merge your edits into main once the team has reviewed and approved them.</td></tr>
   </tbody>
 </table>
 </div>
@@ -80,7 +80,7 @@ For more, see [GitHub's introduction](https://docs.github.com/en/get-started/usi
 
 Suppose you fixed a typo in a document. How do you ask others to check the change?
 
-1. <strong>Branch</strong>: start your own line of changes.
+1. <strong>Branch</strong> — Create a branch so you can fix the typo without changing `main`.
 2. <strong>Edit and save</strong>: change the document, save it, and check it.
 3. <strong>git add / Staging Area</strong>: select changes for the next record.
 4. <strong>Commit</strong>: save a version record on your computer.
@@ -151,8 +151,8 @@ Find the numbered red boxes in our project screenshots. On a phone, open the ful
 - <strong>① PR title and number</strong>: The number of this change proposal.
 - <strong>② Source branch (from)</strong>: Changes come from this branch.
 - <strong>③ Target branch (into)</strong>: Changes go into main.
-- <strong>④ Discussion, commits, checks, files</strong>: See discussion, commits, checks, and changes.
-- <strong>⑤ Merged</strong>: Purple Merged: changes were merged.
+- <strong>④ Discussion, commits, checks, files</strong> — Use the tabs to see what people discussed, which commits they made, whether checks passed, and which lines changed.
+- <strong>⑤ Merged</strong> — The purple Merged badge tells you the changes are now in the target branch.
 
 **3. Issue: report a problem.** [Original issue #314](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues/314)
 
@@ -281,7 +281,7 @@ When you're ready to contribute to an open source project, try copying it (clone
 Do only the items you do not know yet:
 
 1. **Python:** Replace `torvalds` in the main-practice URL with your own GitHub account or another public account. Check that the program still reads `login` and `followers`.
-2. **Git:** Create a new branch (a work line that does not directly change the original version), change the output text, and make another commit. Then put the practice in your own remote Git project and run `git push`.
+2. **Git** practice. Create a branch, change the output text and make another commit. Set your own remote repository as `origin`. For the first push of this branch, use `git push -u origin HEAD`.
 3. **Command line:** Create `src`, `tests`, and `docs` folders. Run the main practice from different paths and find where `result.txt` was actually written.
 4. **JSON:** Save the API response to a file. Find the `name`, `public_repos`, and `followers` fields.
 5. **YAML:** Create a small configuration file with `username` and `output_file`. Practice indentation, strings, and Boolean values. YAML cares about spaces, so do not indent with Tab.
@@ -349,9 +349,9 @@ For other unfamiliar words, check the [glossary](../resources/glossary.en.md). T
 
 ## 🎯 Curated Learning Resources
 
-Use an entry that matches the skill you need. You do not need to read all 18 resources.
+All 18 resources are optional. Pick a topic you want to practice and try one resource in that group.
 
-`Recommendation` is the learning priority, not a GitHub popularity number. Under the project rules, ⭐⭐⭐⭐⭐ means “you will get stuck without it”; everything below is supplemental, so it honestly uses ⭐⭐⭐⭐ (strongly recommended) or ⭐⭐⭐ (solid reference), without fake five-star ratings.
+The `Recommendation` column tells you what to read first, regardless of GitHub popularity. We reserve ⭐⭐⭐⭐⭐ for material you need to complete an exercise. For the extra reading below, start with ⭐⭐⭐⭐ (strongly recommended) and use ⭐⭐⭐ (reference) when you have a question.
 
 <table align="center">
   <thead><tr><th scope="col">Topic</th><th scope="col">Resource</th><th scope="col">Who it's for</th><th scope="col">Recommendation</th><th scope="col">Why recommended / Notes</th></tr></thead>

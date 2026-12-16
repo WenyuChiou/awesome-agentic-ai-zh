@@ -8,9 +8,9 @@
 
 Give **Claude Code** the two-ingredient recipe and tell it you have eggs. It can spot what’s missing. Tomatoes!
 
-For any dish, read the recipe, compare it with what you have, and list what’s missing. A **Skill** saves those steps like a recipe card.
+Whatever the dish, the steps are the same. Read the recipe, check what you have at home, then list what you need to buy. Save those steps as a **Skill** so the assistant can follow them next time.
 
-Now try that check on a project’s `README.md`. We left out a step. Can your assistant spot where a beginner would get stuck?
+You can check a project’s `README.md` the same way. List what a newcomer needs to know, then check each item against the instructions. We left out a step. Can your assistant spot where someone would get stuck?
 
 ## 📌 Learning goals
 
@@ -129,7 +129,7 @@ Open Claude Code here. Ask “Which four items will you check? What must you avo
 
 Keep `README.md` and `CLAUDE.md` in the same folder. If Claude gets the rules wrong, use `/memory` to check which file it loaded.
 
-Keep `CLAUDE.md` under 200 lines when possible. An `@path` import can organize files, but imported content still enters the context; to defer loading by path, use `.claude/rules/` with `paths` frontmatter.
+Try to keep `CLAUDE.md` under 200 lines. You can organize rules in separate files and import them with `@path`. Claude still loads the imported text into the conversation. To load a rule only when working with matching files, put it in `.claude/rules/` and set `paths` in the configuration at the top of the file (the frontmatter).
 
 </details>
 
@@ -166,7 +166,7 @@ macOS/Linux:
 mkdir -p .claude/skills/readme-check
 ```
 
-Check the YAML frontmatter manually first, then enter `/readme-check` in Claude Code. `disable-model-invocation: true` means only you can invoke it proactively, which suits workflows with side effects or a controlled timing requirement.
+Check the YAML settings at the top of the file (the frontmatter), then type `/readme-check` in Claude Code. With `disable-model-invocation: true`, only you can start the Skill. That gives you control over when it runs, especially useful if a task changes files or affects an external service.
 
 Want to try a working Skill? If your Stage 3 model answers the weather question without calling the tool, follow the [tool-calling tutor’s installation steps](../examples/stage-5/tool-calling-tutor/README.en.md) and try it.
 
@@ -312,7 +312,7 @@ model: haiku
 Search only. Return up to three file paths with one-sentence reasons. If none match, say so. Do not edit files or run shell commands.
 ```
 
-A Subagent is dispatched through the current `Agent` tool. It has an independent context and permission configuration, receives a self-contained task, and returns a summary to the main conversation. Small questions, work needing frequent back-and-forth, or work sharing substantial context are simpler to keep in the main conversation.
+Claude Code uses the `Agent` tool to delegate a task to a Subagent. Each Subagent has its own conversation context and permission settings, so include the task and all the background it needs in your instructions. It sends a summary back to the main conversation. Keep simple questions and tasks that need frequent discussion or much of the conversation history in the main chat.
 
 </details>
 
@@ -334,7 +334,7 @@ Back to your A2 handout. Write “Report broken links only. Leave the handout al
 <details markdown="1">
 <summary>Expand 5.1: installation, CLAUDE.md, the Skills compatibility layer, and configuration locations</summary>
 
-Claude Code is available on surfaces including the CLI, Desktop, VS Code, and JetBrains. It can operate files and tools, but remains constrained by permissions, sandboxing, Hooks, and organizational policy; do not mistake “can run shell commands” for “should have every permission.”
+You can use Claude Code in the CLI, Desktop, VS Code, or JetBrains. Permissions, sandbox settings, Hooks, and your organization’s policies limit which files it can access and which tools it can use. Even when it can run shell commands, give it only the permissions the task requires.
 
 <div align="center" markdown="1">
 
@@ -388,7 +388,7 @@ The official [`modelcontextprotocol/servers`](https://github.com/modelcontextpro
 <a id="53--skills-claude-codes-behavior-layer--the-most-critical-layer-of-the-claude-code-ecosystem"></a>
 <a id="-skillmd-design-prompts-including-skill-creator-as-the-alternative"></a>
 
-Read the [tool-calling tutor’s README](../examples/stage-5/tool-calling-tutor/README.en.md) without installing it. Find when to use it in `SKILL.md`. It can help if a model guesses the temperature in Taipei without checking. Skip it for a typo. Write one example of each for your handout Skill.
+Read the [tool-calling tutor’s README](../examples/stage-5/tool-calling-tutor/README.en.md) first. You can skip installation for now. Open `SKILL.md` and look for when to use the Skill. If the model guesses the temperature in Taipei without checking the weather, ask the tutor to help you find out why. Skip it if you’re just fixing a typo. For your own handout Skill, write one example of when to use it and one of when to skip it.
 
 **Before adding someone else's Skill**, open its `SKILL.md` and any bundled scripts. Check what it asks AI to do, what permissions it needs, and whether any step sends data out. Try it with sample data in a test environment without private files or production accounts.
 
@@ -577,7 +577,7 @@ Two researchers can report separately. If both edit the Taipei guide, give each 
 
 </div>
 
-A Worktree solves “do not edit the same files”; a Subagent or team solves “who does which task.” They can be used together, but are not the same feature. Agent teams do not automatically create a Worktree for every teammate, so file ownership must still be divided clearly.
+When you use Subagents or a team, agree on who will edit which files. If several assistants need to edit the same file, you can give each a Worktree with its own copy. Agent teams don’t create a Worktree for each teammate automatically.
 
 **Dynamic workflows** put the plan in a readable JavaScript script, not in a particular Claude model; use `/workflows` to see progress. Current official documentation lists access through paid plans, the API, Bedrock, Google Cloud Agent Platform, and Foundry without stating one general minimum version. On Pro, enable them from their row in `/config`.
 

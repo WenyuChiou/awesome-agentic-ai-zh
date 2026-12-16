@@ -15,9 +15,9 @@
 
 ## 為什麼這題重要
 
-真實 agent 很少只走成功路徑：API 會 timeout、第三方服務暫時不可用、user 傳壞參數。這題故意讓 `fetch_weather(city)` 第一次回**結構化 error**（`{"error": "network timeout", "retry_hint": "try again in 1s"}`）、第二次才成功；觀察 ReAct loop 怎麼把 error observation 交回 LLM、讓模型自己決定 retry / 改 query / 放棄。
+查天氣時連線逾時，助手會怎麼做？這題讓 `fetch_weather(city)` 第一次回傳**錯誤訊息和重試建議**（`{"error": "network timeout", "retry_hint": "try again in 1s"}`），第二次才成功。觀察 ReAct 迴圈把訊息交給模型後，模型會重試、改問法，還是停止。
 
-核心觀念：**tool error 是資料、不是 exception**。回傳結構化 dict、不要 raise。
+**這題把預期的工具錯誤放進字典（dict）回傳**，讓模型看得到原因。直接拋出例外（raise）卻沒有處理，程式就會中斷。
 
 ## 怎麼跑 — 兩條路徑
 
@@ -77,7 +77,7 @@ python test_anthropic.py # 驗 Path B (Anthropic) starter_anthropic.py 邏輯
 
 ## 兩個 path 觀察重點
 
-**附加觀察**：不同 model 對 `retry_hint` 的 follow-up 反應可能不同，可能直接放棄、無視 hint 或重複同一個錯。固定 prompt、error 與測試題，用 eval 記錄結構化 error 的處理行為；這也是 production 選 model 的依據（Stage 7 production tier 會再回來討論）。
+**模型收到 `retry_hint` 後做了什麼？** 用相同的提示詞、錯誤訊息和測試題，記錄它是照建議重試、忽略提示，還是直接停止。Stage 7 會說明如何用這些評測結果挑選上線的模型。
 
 | 觀察項 | Anthropic Claude haiku | Ollama qwen2.5:3b |
 |---|---|---|

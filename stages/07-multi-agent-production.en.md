@@ -4,19 +4,19 @@
 
 <!-- freshness: canonical=stages/07-multi-agent-production.md; verified_on=2026-09-13; scope=evals,observability,human-approval,persistence,recovery,orchestration,resources; max_age_days=90 -->
 
-Make an AI helper testable, observable, stoppable, and recoverable before sharing it.
+You ask an AI assistant to check three sources, write a summary and wait for your approval before sending it. The program stops just before it sends the summary. What happens when you restart it?
 
 ## 🎯 What This Stage Does (Start Here)
 
-**Agent Production Engineering** means making an Agent testable, observable, stoppable, and recoverable. Like a toy car going onto a road, it needs steering, brakes, and a dashboard. It need not serve millions.
+Even a small team needs to test the assistant, see what it did, stop it when necessary and **resume** interrupted work. That’s what **Agent Production Engineering** covers.
 
-The chapter uses one story: a research helper checks three sources, writes a summary, and asks before sending.
+We’ll use that summary throughout the chapter. You’ll check which sources the assistant used, who approved the summary and whether a retry could send it twice.
 
-Remember this order:
+Work through these checks before sharing the assistant.
 
-> **Say what success looks like → keep a record of the work → ask a person before risky actions → prove it can continue after a fall → only then give it to other people.**
+> **Define success → record each step → require approval for risky actions → verify that interrupted work can resume → share the assistant**
 
-Make one AI helper reliable first. Add helpers only for separable work or independent checks.
+Start with one Agent and check that it can do the job reliably. Consider adding another only when the work can be split up or needs an independent check.
 
 <details markdown="1">
 <summary>⏱ Expand: time, environment, cost, and safety notes</summary>
@@ -44,7 +44,7 @@ Make one AI helper reliable first. Add helpers only for separable work or indepe
 
 After this stage, you can:
 
-1. Tell apart the AI helper's workspace, its repeat-and-check rhythm, and its branching route.
+1. Explain where the assistant runs, when it should retry a step and how it chooses what to do next.
 2. Turn real failures into checks you can run again instead of trusting one pretty answer.
 3. Find every step, error, time, and cost from one task.
 4. Stop before risky actions and continue from the right saved point.
@@ -53,7 +53,7 @@ After this stage, you can:
 <a id="-meet-the-core-terms-first"></a>
 ## 🧩 Meet Nineteen Core Terms First
 
-Use “plain-language meaning” to get oriented, then read “how this chapter uses it / technical boundary” to see what the term means here. Related terms share one group, so you do not need to read the same definition twice.
+Find the problem you want to solve in the left column. Read across the row to see what each term means and how you’ll use it in this chapter.
 
 <div class="reader-core-terms">
 <table align="center">
@@ -126,7 +126,7 @@ Read these six in production order:
 <a id="the-five-layer-engineering-split-prompt--context--harness--loop--graph"></a>
 ## 🧭 Harness, Loop, Graph, and Eval: How They Work Together
 
-They are not four product generations, and you do not choose only one. Think about the same research helper from four angles:
+All four concepts apply to the same research assistant. If one source is missing, what makes the assistant search again? What checks the finished summary?
 
 <div align="center" markdown="1">
 
@@ -239,7 +239,7 @@ Outside writing sometimes calls this engineering work **Graph Engineering**. The
 
 Eval is not one score or a report added after the system is done. First say what success means. Then use the same method to compare versions.
 
-Start with the **Outcome**. The research helper's Outcome is not “the Agent says the summary is done.” It is “the summary really uses three valid sources, every citation opens, and human approval has not been skipped.”
+Start with the **Outcome**. When the assistant says the summary is ready, open it and check. Did it use three valid sources? Does every citation link work? Did someone approve the summary before it went out?
 
 Next, create a complete **Eval Case**. It is like an exam question that also includes its rules. Input is only one part.
 
@@ -285,7 +285,7 @@ The system that loads cases, reruns an Agent, calls a grader, and saves results 
 
 ## 🔎 Observability: See Which Step Failed
 
-Observability is like looking through the clear wall of a transparent box. It does not mean showing everything to everyone. It means keeping useful traces, logs, and metrics while hiding passwords, personal data, and customer data.
+Why did the assistant take so long to produce a summary? Observability lets you investigate questions like this using traces, logs and metrics. Redact passwords, personal information and customer data from these records.
 
 For the research helper, one Trace should answer: Which sources were checked? Which tool failed? How many retries happened? How long did it take? Why did it stop before approval? A Trace helps explain the Trajectory, but “we recorded a lot” does not mean the result is correct. Eval still checks the Outcome.
 
@@ -298,7 +298,7 @@ Save a Checkpoint before approval. After a restart, Resume uses the same task ID
 <a id="-four-release-steps-eval--observability--approval--recovery--deploy"></a>
 ## 🛡 Complete Production Route: Eval → Observability → Approval / Recovery → Deploy
 
-**Deploy** means giving a checked system to other people. It is like opening a shop. Opening the door is not proof of success; the tests, records, brakes, and recovery plan come first.
+To **Deploy** a system is to make it available to others. First check that the tests pass, you can inspect the records, risky actions pause for approval and interrupted work can resume.
 
 Use the four checks below for each change.
 

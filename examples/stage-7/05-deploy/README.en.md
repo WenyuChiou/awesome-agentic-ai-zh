@@ -4,7 +4,7 @@
 
 # Core Exercise: Put an Agent Behind FastAPI and Docker
 
-You will wrap one model call in two HTTP endpoints: `/health` says the service process is alive, while `/chat` accepts a question and returns an answer.
+The service exposes two HTTP endpoints. Use `/health` to check that the service is running and `/chat` to ask the model a question and get its answer.
 
 Pairs with Core Exercise 4 in [Stage 7 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable](../../../stages/07-multi-agent-production.en.md). Complete Eval, Observability, and Safe Execution first, then make the service available to others.
 

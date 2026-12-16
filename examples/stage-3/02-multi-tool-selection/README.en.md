@@ -15,7 +15,7 @@ Corresponds to [Stage 3 — Tool Use & Your First Agent Loop](../../../stages/03
 
 ## Why this matters
 
-This exercise puts an LLM in front of three tools in a single turn: `web_search`, `calculator`, `calendar_lookup`. The point isn't tool quality — it's watching how schema `name` / `description` / `parameters` steer the model's choice. Writing schemas well is one of the highest-leverage things you do in Stage 3.
+Ask the model, “Do I have a meeting tomorrow?” Will it pick `web_search`, `calculator` or `calendar_lookup`? Change the `name`, `description` or `parameters` in a tool’s schema and see whether the model makes a different choice.
 
 ## How to run — two paths
 
@@ -69,7 +69,7 @@ Three key differences (everything else is identical):
 | Reading tool call | `resp.content[i].type == "tool_use"` | `resp.choices[0].message.tool_calls[i]` |
 | input format | `call.input` is already a dict | `call.function.arguments` is a JSON string — needs `json.loads(...)` |
 
-The selection **logic** is backend-agnostic, but observed behavior varies by model and prompt. Keep the prompt, schema, and test set fixed; use an eval to record success rates and failure types.
+**To compare models**, use the same prompt, tool schema and test questions. Record how often each model picks the right tool and where it goes wrong.
 
 ## Common pitfalls
 

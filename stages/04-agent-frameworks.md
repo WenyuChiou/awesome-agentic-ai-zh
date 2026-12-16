@@ -114,14 +114,14 @@ Stage 3 的一次來回是 `model → tool call → execute → tool result → 
 <a id="什麼時候真的需要-multi-agent不要硬上"></a>
 ### 什麼時候**真的**需要 multi-agent（不要硬上）
 
-先用一個 Agent。只有出現下面的證據，再考慮增加角色：
+先用一個 Agent 試做。想增加角色時，先檢查下面幾件事。
 
-- 任務真的能拆成彼此較獨立的工作，而且每份工作有清楚輸出。
-- 不同角色需要不同工具、權限或 context，分開能降低混亂。
-- 多個方向可以同時探索，最後也有明確的合併與驗證方法。
-- 你的 eval 顯示多 Agent 比單 Agent 更可靠，增加的 token、延遲與除錯成本值得。
+- 工作能拆開做嗎？你能說清楚每個角色要交出什麼嗎？
+- 不同角色需要的工具、權限或背景資料（context）有什麼不同？分開後能減少哪些混淆？
+- 哪些工作可以同時做？最後由誰彙整和核對結果？
+- 用同一組題目測試（eval）後，多個 Agent 比一個更可靠嗎？值得為此多花 token、等待時間和除錯時間嗎？
 
-沒有這些證據時，一個 Agent 加好工具、好 context 與有限迴圈通常更容易測試。多 Agent 不保證比較準，也不保證比較快。
+如果還看不出分工的好處，先替一個 Agent 準備好工具和必要的背景資料，再限制迴圈最多能跑幾次。這樣通常比較容易測試。多加幾個 Agent 也未必會更準或更快。
 
 <details markdown="1">
 <summary>展開 Anthropic／Cognition 證據與成本限制</summary>
@@ -174,7 +174,7 @@ Stage 3 的一次來回是 `model → tool call → execute → tool result → 
 
 </div>
 
-Ollama 練習先從 LangGraph 或 CrewAI 路線開始。不要因為工具清單超過某個固定數字就換框架；先用 eval 看 context、選錯率與延遲是否真的惡化。
+用 Ollama 練習時，先選 LangGraph 或 CrewAI。工具變多後，用同一組題目再測一次，看看上下文多占了多少空間、模型是不是更常選錯工具、回答要等多久。再根據結果決定要不要換框架。
 
 <details markdown="1">
 <summary>展開進階 tool patterns</summary>
@@ -210,7 +210,7 @@ py -3.11 -m venv .venv
 
 ### 練習 2：多 agent 角色分配
 
-**成果**：讓 researcher、writer 與 reviewer 各做一件清楚的事，並看見每次交接的輸出。
+**成果**　研究員（Researcher）查資料，寫手（Writer）根據資料寫稿，審稿人（Critic）核對事實和語氣。你能指出每一步交給下一個角色的是什麼。
 
 ```powershell
 Set-Location (git rev-parse --show-toplevel)
@@ -242,7 +242,7 @@ py -3.11 -m venv .venv
 
 ### 練習 4：CodeAct vs JSON tool
 
-**CodeAct** 是讓模型寫程式碼當 action。它像請助手自己寫一把臨時工具，彈性高，但模型產生的程式一律視為不可信，必須放在 sandbox 或受限環境，不能直接在主機任意執行。
+**CodeAct** 讓模型寫一段程式碼來完成眼前的任務。你可以用這種方式處理現有工具做不到的事。模型產生的程式碼一律視為不可信，只能在沙箱（sandbox）或其他受限環境中執行，不能直接放到主機上任意執行。
 
 **成果**：用同一題比較受限 CodeAct 與 JSON tool call，說出哪一條更容易驗證。
 
@@ -258,7 +258,7 @@ py -3.11 -m venv .venv
 
 ### 練習 5：型別安全 agent
 
-**Type-safe（型別安全）** 像先畫好表格格子，再檢查每格放對資料。Pydantic 可以驗證 Structured Output 的形狀與範圍；它不能保證答案內容一定是真的。
+**Type-safe（型別安全）** 要求每個欄位的資料都符合指定的型別。例如，這一題的 `confidence` 要填數字。Pydantic 還會檢查這個數字是否介於 0 和 1 之間。即使 Structured Output 通過檢查，你還是得核對答案是否正確。
 
 **成果**：讓 Pydantic AI 回傳 `answer`、`confidence` 與 `sources`，並親眼看到不合規資料被拒絕。
 

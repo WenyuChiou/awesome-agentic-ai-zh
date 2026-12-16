@@ -27,11 +27,11 @@
 
 ## 先走安全階梯
 
-1. **只讀**：先讓 agent 看資料，不讓它改資料。
-2. **最小權限**：只開這次需要的資料夾、repo、tool 或 token scope。
-3. **demo repo**：先在可丟棄的練習環境測試。
-4. **人工 review**：人決定要不要採用 agent 的建議。
-5. **最後才考慮寫入**：auto-merge、push、deploy 不屬於這一站。
+1. **唯讀**　先讓助手讀資料，保留修改權限給自己。
+2. **最小權限**　只開放這次用得到的資料夾、儲存庫和工具。用到存取憑證時，也要限制它的權限範圍（token scope）。
+3. **練習專案（demo repo）**　先用測試資料試一次。即使整個練習專案重建，也不會影響正式工作。
+4. **人工審查（review）**　自己看過檢查結果，再決定要不要採用助手的建議。
+5. **最後才考慮寫入**　這一章由你推送修改。助手只提建議，不能自動合併（auto-merge）、推送（push）或部署（deploy）。
 
 <details markdown="1">
 <summary>展開時間、先備條件、環境與費用</summary>
@@ -51,7 +51,7 @@
 3. 選一條 CI 路徑：
    - Claude Code：[官方 GitHub Actions 文件](https://code.claude.com/docs/en/github-actions)
    - Codex：[官方 GitHub Action 文件](https://learn.chatgpt.com/docs/github-action)
-4. 需要 trace、eval 或完整 production 理論時，再進 [Stage 7](../../stages/07-multi-agent-production.md) 與 [Stage 7.5](../../stages/07.5-advanced-agentic-concepts.md)。
+4. 想追蹤每次執行的步驟（trace）、評估結果（eval），或了解正式上線前還要準備什麼，再讀 [Stage 7](../../stages/07-multi-agent-production.md) 和 [Stage 7.5](../../stages/07.5-advanced-agentic-concepts.md)。
 
 <small>必讀資料與學習資源查核：2026-08-27 UTC</small>
 
@@ -106,7 +106,7 @@ mkdir a3-mcp-demo &&
 
 先用自己的練習專案和分支。這題示範 OpenAI 的 [`codex-action`](https://github.com/openai/codex-action)。先看費用。API 金鑰放在 GitHub Actions secret，專案權限只給 `contents: read`。只想練判讀？先手動比對下面兩版，不必付費。完成 A3 仍需實際跑檢查。
 
-**改寫 [A2 的操作卡](A2-cli-workflow.md#cli-6)。** A2 查本機還沒提交的修改。PR 已經提交，`git diff HEAD` 可能是空的。請工作流程交給助手兩份資料：這次改了哪幾行、這個版本有哪些檔案。缺資料就說「無法檢查」，不能寫 `PASS`。
+**改寫 [A2 的操作卡](A2-cli-workflow.md#cli-6)。** A2 檢查的是本機還沒提交的修改。到了 PR，修改已經存成 commit，所以 `git diff HEAD` 可能什麼都沒列出來。讓工作流程把這次修改的行和這個版本的檔案清單都交給助手。少了其中一份，助手就該回報「無法檢查」，不能寫 `PASS`。
 
 ```text
 先讀這次 PR 的差異。
@@ -202,7 +202,7 @@ Skill 的核心意思可以共用，但資料夾、權限、frontmatter 與安�
 
 `圈定範圍 → 只讀執行 → 留下紀錄 → 人工判斷 → 能夠復原`
 
-如果沒有範圍、證據或復原方法，就先不要提高權限。這比背很多工具名稱更重要。
+提高權限前，先確認三件事。助手可以動哪些資料？你能從哪裡查到它做過什麼？如果做錯了，怎麼復原？有一題答不出來，就先維持原來的權限。
 
 > **升級後重驗安全界線：** 在一次性 demo repo 重跑負向案例：資料夾已關閉的 MCP 在 headless session 切換目錄或重新載入 plugin 後仍不啟動；
 > 管理者設定（managed settings）中的 `PreToolUse`（執行工具前）hook 拒絕工具呼叫時，應擋住該呼叫；若也回傳 `"continue": false`，這一回合（turn）必須停止。
@@ -270,15 +270,15 @@ Skill 的核心意思可以共用，但資料夾、權限、frontmatter 與安�
 </table>
 </div>
 
-目錄只幫你「找到候選項」，不替候選項保證安全。安裝任何 MCP、Action、Skill 或 plugin 前，都要再看 source、權限、最近維護狀態與移除方法。
+找到想用的工具後，先別急著安裝。清單上的 MCP、Action、Skill 和外掛（plugin）都要自己確認來源、所需權限、最近的維護情況和移除方式。
 <a id="a3-check"></a>
 
 ## ✅ Track A 完成檢查
 
-- [ ] MCP 只拿到 demo 資料夾或最小 read-only toolset。
-- [ ] PR workflow 只提出意見，沒有 auto-merge、push 或 deploy。
-- [ ] secrets 不在 repo、prompt 或 log；workflow 使用最小權限。
-- [ ] 我能指出一次執行的結果與 usage；拿不到的資料沒有亂猜。
-- [ ] 隊友能在乾淨 demo repo 執行 Skill，之後 `git status` 沒有非預期修改。
+- [ ] 我只讓 MCP 伺服器讀取練習資料夾，或只開放任務需要的唯讀工具。
+- [ ] PR 的檢查流程只提建議，不會自動合併、推送或部署。
+- [ ] 我確認儲存庫、提示和紀錄檔裡都沒有機密，檢查流程也只拿到必要的權限。
+- [ ] 我找得到一次檢查的結果和用量（usage）。查不到的數字，我會標成「未確認」。
+- [ ] 隊友能在乾淨的練習專案執行 Skill，執行後用 `git status` 確認沒有額外的修改。
 
 五項都通過就完成 Track A 核心。建議到 [Stage 8](../../stages/08-agent-interfaces.md) 學瀏覽器、電腦與沙箱的操作界線，認識 Playwright MCP。也可以直接做 [Track A Capstone](../../CAPSTONE.md#track-a-project)。想自己寫 Agent，再看 [Stage 3](../../stages/03-tool-use-and-hello-agent.md)。
