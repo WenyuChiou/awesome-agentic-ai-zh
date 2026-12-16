@@ -9,7 +9,7 @@ Format: `YYYY-MM-DD · category · 1-line summary (commit-sha)`.
 ## 2026-12-16
 
 - **閱讀與排版** · 三語文件站在手機上逐筆顯示一般寬表，沿用原本的欄名與分組。GitHub 上的 A1、A2 核心詞改成短清單。模型訓練、工具選擇、Stage 3–8 和研究者路線補上看圖時可以對照的例子。
-- **教材查核** · 重新查核 19 組三語教材，依 Google 帳號類型分開介紹 Antigravity CLI 與 Gemini CLI。更新 Ollama 模型下載大小、Eve 和 Cloudflare Sandbox SDK 1.0、Claude Code 工作流程、Letta 專案入口與課程說明。Cookbook 和 MCP／Skills 清單同步更正四項文件技能的授權，保留另外標明版本的歷史紀錄。
+- **教材查核** · 重新查核 19 組三語教材，依 Google 帳號類型分開介紹 Antigravity CLI 與 Gemini CLI。更新 Ollama 模型下載大小、Eve 和 Cloudflare Sandbox SDK 1.0、Claude Code 工作流程、Letta 專案入口與課程說明。區分 AutoGen 文件和程式碼的授權，查核工具新增 CC-BY-4.0 辨識。Cookbook 和 MCP／Skills 清單同步更正四項文件技能的授權，保留另外標明版本的歷史紀錄。
 
 - **content / 新手導讀與練習** · 三語首頁、Stage 0–8（含 7.5）、A1–A3 和五條角色路線改用短句說明任務與下一步。分開列出兩條路線的專題條件，釐清助手與使用者的權限。A1 用交稿提醒說明模型和程式代理各自做什麼。更新設定指南、名詞表、範例與論文摘要實作，保留舊標題連結。修正簡中與英文的學習目標和必讀清單擠成一段的問題，測試會檢查清單和章節連結順序。
 

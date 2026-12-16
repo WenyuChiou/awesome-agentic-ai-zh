@@ -468,6 +468,20 @@ def test_prose_only_changed_mode_skips_github_api():
     assert code == 0
 
 
+def test_documentation_license_is_distinct_from_the_code_license():
+    # GitHub reports the top-level LICENSE, not the separate LICENSE-CODE.
+    for suffix in ("", ".en", ".zh-Hans"):
+        path = "stages/04-agent-frameworks" + suffix + ".md"
+        lines = (Path(__file__).resolve().parents[1] / path).read_text(encoding="utf-8").splitlines()
+        row, = [line for line in lines if "https://github.com/microsoft/autogen" in line]
+        assert "CC-BY-4.0" in row and "MIT" in row
+        entry = rf.DiffOccurrence("microsoft/autogen", path, lines.index(row) + 1, row)
+        actual = verified(requested=entry.repo, license="CC-BY-4.0", archived=True)
+        assert not any(item["severity"] == "error" for item in rf.findings_for(actual, [entry], NOW))
+        wrong = dict(actual, license="MIT")
+        assert any(item["code"] == "license-mismatch" for item in rf.findings_for(wrong, [entry], NOW))
+
+
 def test_two_repos_on_one_prose_line_do_not_share_license():
     row = rf.DiffOccurrence(
         "acme/tool", "CHANGELOG.md", 1,
