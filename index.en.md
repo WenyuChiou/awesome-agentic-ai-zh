@@ -20,7 +20,7 @@ hide:
 
 Learn to use or build an **AI Agent**. Each chapter explains one idea in plain language. Then try an exercise.
 
-Explore [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-projects) or try a [**free course**](resources/courses.en.md) to solve a problem at work or home.
+Explore [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-projects) or take a [**free course**](resources/courses.en.md) online to solve problems at work or at home.
 
 **Use an AI agent or build your own?**<br>
 Pick **A** for apps like [Meta Muse](https://muse.ai/) or **B** to build a personal assistant or design a workflow. New to coding? Start with [Python in Stage 0](stages/00-foundations.en.md#first-local-exercise).
