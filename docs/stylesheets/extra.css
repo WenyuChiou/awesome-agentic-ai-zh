@@ -299,6 +299,14 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
   position: relative;
 }
 
+@media (max-width: 360px) {
+  .md-typeset h1:has(> .aaz-title-glyph) {
+    font-size: 1.65em;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+}
+
 .md-typeset h1 > .aaz-title-glyph {
   --aaz-glyph-size: var(--aaz-title-icon-size);
   inset-block-start: .04em;
@@ -1191,6 +1199,11 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
   .md-header .md-header__source { margin-inline: 0; }
   .md-header .md-header__title { min-inline-size: 0; }
 }
+/* Allow a scrollbar beside seven touch targets on narrow windows. */
+@media (max-width: 335px) {
+  .md-header .md-header__inner { padding-inline: 0; }
+  .md-header .md-header__button.md-logo { min-width: min(44px, 100% - 264px); width: 44px; margin: 0; }
+}
 
 .md-header .md-header__button[hidden],
 .md-header #aaz-search-panel[hidden],
@@ -1309,13 +1322,7 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
 }
 .md-typeset table:not([class]) {
   border-radius: 10px;
-  /* auto, not hidden. Any non-visible overflow value still gives the rounded
-     corners a clipping context, but `hidden` ALSO means a table that does
-     overflow gets silently cropped with no way to reach the rest, which is
-     worse than the sideways drag it was replacing. Today no table overflows at
-     375px (measured across 14 pages), and the README now tells phone readers so
-     — this keeps that claim true by degrading to a scroll rather than to
-     invisible content. */
+  /* Keep scrolling available for complex tables and browsers without scripts. */
   overflow: auto;
   font-size: .80rem;
 }
@@ -1460,6 +1467,58 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
     padding-block-end: .8em;
   }
 }
+/* A short comparison still fits side by side. Longer tables read one record
+   at a time on phones, including when a category spans multiple records. */
+.md-typeset [data-reading-label] { display: none; }
+.md-typeset table[data-reading-table]:not([class]) :is(th, td) {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+@media screen and (max-width: 700px) {
+  .md-typeset table[data-reading-table]:not([class]) {
+    width: 100%;
+    min-inline-size: 0;
+  }
+  .md-typeset table[data-reading-table="2"]:not([class]) :is(th, td) {
+    min-inline-size: 6em;
+    padding: .6em;
+  }
+  .md-typeset table[data-reading-table]:not([data-reading-table="2"]),
+  .md-typeset table[data-reading-table]:not([data-reading-table="2"]) :is(tbody, tr, th, td) {
+    display: block;
+    inline-size: 100%;
+    text-align: start;
+  }
+  .md-typeset table[data-reading-table]:not([data-reading-table="2"]) thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  .md-typeset table[data-reading-table]:not([data-reading-table="2"]) tbody tr {
+    padding-block: .45em;
+  }
+  .md-typeset table[data-reading-table]:not([data-reading-table="2"]) tbody tr + tr {
+    border-block-start: 1px solid var(--md-typeset-table-color);
+  }
+  .md-typeset table[data-reading-table]:not([data-reading-table="2"]) tbody :is(th, td) {
+    padding: .22em .85em;
+    border: 0;
+  }
+  .md-typeset table[data-reading-table]:not([data-reading-table="2"]) tbody :first-child:is(th, td) {
+    font-weight: 700;
+  }
+  .md-typeset table[data-reading-table]:not([data-reading-table="2"]) [data-reading-label] {
+    display: inline-block;
+    max-width: 100%;
+    margin-inline-end: .6em;
+    color: var(--md-default-fg-color);
+    font-size: .92em;
+    font-weight: 600;
+  }
+}
+
 /* Resource facts stay visible and read down a page, not across seven columns. */
 .md-typeset .reader-resource-catalog {
   max-inline-size: 100%;

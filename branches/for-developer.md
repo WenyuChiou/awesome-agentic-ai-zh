@@ -4,7 +4,7 @@
 
 [← 回主路線](../README.md)
 
-<!-- freshness: canonical=branches/for-developer.md; verified_on=2026-08-29; scope=coding-agents,tool-identity,permissions,sandboxing,project-status; max_age_days=90 -->
+<!-- freshness: canonical=branches/for-developer.md; verified_on=2026-12-16; scope=coding-agents,tool-identity,permissions,sandboxing,project-status; max_age_days=90 -->
 
 <a id="使用情境開發場景-ai-怎麼幫"></a>
 
@@ -31,7 +31,7 @@ AI 程式助手像一位會讀檔案、改程式、跑指令的隊友。它做�
 - **Coding Agent／Harness（程式代理／代理執行框架）**：程式代理會讀檔、用工具改程式，再看執行結果。Harness 把模型、工具和規則接在一起。只開放讀取時，助手就不能寫檔。兩者常放在同一產品裡，但不是同一個意思。
 - **Provider／Router（供應商／路由器）**：供應商提供模型服務。路由器負責把請求轉給合適的供應商。專案的檔案權限要另外設定。
 - **Model／Runtime（模型／執行環境）**：模型產生文字或程式碼。執行環境讓模型在你的電腦或伺服器上運作。裝好執行環境，還得另外接上工具才能改檔。
-- **Sandbox（沙箱）**：限制程式能碰哪些檔案、能連到哪些網站。限制設得越寬，出錯時可能影響的範圍就越大。
+- **Sandbox（沙箱）** 限制程式能讀寫哪些檔案、能否連網。先看執行環境是否真的啟用限制。只在提示詞寫「請勿改檔」，程式可能仍有寫入權限。
 - **Approval（人工批准）**：測試通過後，推送（push）、合併（merge）或部署（deploy）前，仍要先取得同意。
 - **Diff／Rollback（差異／回復）**：先看 Diff，確認哪些檔案改了什麼。需要回復時，先確認會撤銷哪些變更，再執行 Rollback。
 - **Eval／Observability（評測／可觀察性）**：用同一組案例評測結果。想知道哪一步出了錯，就查執行軌跡、紀錄、費用和錯誤訊息。
@@ -143,7 +143,7 @@ git diff -- README.md
 
 ## ⭐ 精選工具與專案
 
-<small>工具身分、Surface、授權與 repository 狀態於 2026-08-29 UTC 依官方文件與 GitHub API 查核。推薦度是本學習地圖的編輯評分，不是 GitHub stars 或效能排名。</small>
+<small>工具身分、Surface、授權與 repository 狀態於 2026-12-16 UTC 依官方文件與 GitHub API 查核。推薦度是本學習地圖的編輯評分，不是 GitHub stars 或效能排名。</small>
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="資源表（分類、用途與限制）">
 <table align="center">
@@ -157,7 +157,7 @@ git diff -- README.md
 <tbody>
 <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle" width="80">開源 Coding Agents／Harnesses</th><td><div data-field="entry"><strong><a href="https://github.com/anomalyco/opencode">opencode</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding agent／harness</div><div data-field="surface"><strong>主要 Surface：</strong>terminal／desktop</div><div data-field="use">切換 Provider 或相容 endpoint</div></td><td><div data-field="status">活躍；MIT；<code>AGENTS.md</code> 優先，缺少時才用 <code>CLAUDE.md</code></div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://github.com/earendil-works/pi">pi</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding agent／harness</div><div data-field="surface"><strong>主要 Surface：</strong>terminal／SDK／RPC</div><div data-field="use">從小核心加 extensions、skills 與自訂流程</div></td><td><div data-field="status">活躍；MIT；沒有內建 sandbox，要自行隔離</div></td></tr>
-<tr><td><div data-field="entry"><strong><a href="https://github.com/Aider-AI/aider">aider</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding agent／pair programmer</div><div data-field="surface"><strong>主要 Surface：</strong>CLI</div><div data-field="use">用 Git diff、commit 與 undo 管理小改</div></td><td><div data-field="status">活躍；Apache-2.0；auto-commit 不代表可以跳過 hook</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://github.com/Aider-AI/aider">aider</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding agent／pair programmer</div><div data-field="surface"><strong>主要 Surface：</strong>CLI</div><div data-field="use">用 Git diff、commit 與 undo 管理小改</div></td><td><div data-field="status">可用，更新較慢。Apache-2.0。自動提交時仍要保留 Git hook 和人工審查</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://github.com/aaif-goose/goose">goose</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding／general agent</div><div data-field="surface"><strong>主要 Surface：</strong>CLI／desktop／API</div><div data-field="use">連接 Providers、MCP 與 extensions</div></td><td><div data-field="status">活躍；Apache-2.0；先從低權限 extension 開始</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://github.com/cline/cline">cline</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding agent</div><div data-field="surface"><strong>主要 Surface：</strong>IDE／CLI／SDK</div><div data-field="use">逐步批准工具、檔案與 browser 操作</div></td><td><div data-field="status">活躍；Apache-2.0；IDE Surface 本身不是安全保證</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://github.com/OpenHands/OpenHands">OpenHands</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>software-development agent platform</div><div data-field="surface"><strong>主要 Surface：</strong>web／CLI／SDK／cloud</div><div data-field="use">在隔離環境中處理較完整的 issue</div></td><td><div data-field="status">活躍；MIT；任務越大越需要 checkpoint 與人工 review</div></td></tr>

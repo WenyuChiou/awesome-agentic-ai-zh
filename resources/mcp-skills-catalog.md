@@ -201,7 +201,7 @@
 
 | 欄位 | 內容 |
 |:---|:---|
-| License | 各 Skill 分別授權；許多為 Apache-2.0，docx／pdf／pptx／xlsx 為 source-available，依各資料夾條款 |
+| License | docx、pdf、pptx、xlsx 各自的 `LICENSE.txt` 都列出 Apache-2.0。使用其他 Skill 前，請看該資料夾的授權。 |
 | 推薦度 | ⭐⭐⭐⭐⭐（**官方範例**） |
 
 </div>
@@ -209,6 +209,8 @@
 **教什麼**：Anthropic 官方 Agent Skills 範例 repo，包含 docx、xlsx、pptx 與 pdf 等文件處理 skill。
 **適合誰**：想看標準 Skill 資料夾、`SKILL.md`、scripts 與 resources 如何合作的人。
 **備註**：這是 Skills 集合，不是 MCP。不同 Claude／Agent surface 的預載、安裝與支援方式不完全相同；使用前先看 repo 與目前 host 文件。
+
+<small>四項文件技能的授權查核 · 2026-12-16 UTC</small>
 
 ### [haris-musa/excel-mcp-server](https://github.com/haris-musa/excel-mcp-server) ⭐⭐⭐⭐⭐
 

@@ -316,7 +316,7 @@ A **Handoff** moves a task and the required context from one Agent to another. A
 
 ### Skills / SKILL.md
 
-A **Skill** is an operation card loaded when needed. Under the [Agent Skills specification](https://agentskills.io/specification), a Skill is at least a directory with `SKILL.md` and may also contain scripts, references, and assets; inspect third-party Skills and permissions before installing them.
+A **Skill** supplies instructions on demand. The [Agent Skills specification](https://agentskills.io/specification) requires a folder with `name` and `description` in the `SKILL.md` frontmatter. Check permissions, scripts and supporting files before installing.
 
 ### One-off Prompt
 
@@ -432,7 +432,7 @@ The **Lethal Trifecta** describes an Agent that can read private data, encounter
 
 ### CLI Agent
 
-A **CLI Agent** is an assistant you use in a terminal. Examples include Claude Code, Codex, OpenCode, Pi, Aider, and Gemini CLI. The model (LLM) suggests a course of action. The assistant uses tools to read files, edit them, or run commands within the permissions you grant.
+A **CLI Agent** reads files, edits them or runs commands in a terminal within your permissions. Examples include Claude Code, Codex, OpenCode, Pi and Aider. Gemini CLI targets enterprise Code Assist. Individuals can use Antigravity CLI.
 
 ### BYO API Key (Bring Your Own)
 
@@ -452,7 +452,7 @@ A **Hallucination** is content that sounds plausible but lacks reliable support.
 
 ### Frontier Model
 
-A **Frontier Model** is a model near the capability frontier at a particular time, not a permanent roster. Model names, prices, Context, and availability change quickly; use the [official-source table in Stage 1](../stages/01-llm-basics.en.md) for current facts.
+A **Frontier Model** is among the most capable models of its time. Check the ID, price, context and availability in [Stage 1](../stages/01-llm-basics.en.md). Test replacements on the same tasks before retirement.
 
 ### Context Engineering
 
@@ -525,8 +525,8 @@ A **microVM** is a streamlined execution environment that still uses a virtual-m
 
 Changeable product and protocol statements above use official documentation; research terms link to original papers. Current model, price, and Context tables live in Stage 1 instead of being copied here.
 
-<small>Official links, product identities, and model lifecycle checked: 2026-08-31 UTC.</small>
+<small>Official links, product identities, and model lifecycle checked: 2026-12-16 UTC.</small>
 
-<!-- freshness: canonical=resources/glossary.md; verified_on=2026-08-31; scope=protocols,product-identities,terminology,official-links,model-lifecycle; max_age_days=90 -->
+<!-- freshness: canonical=resources/glossary.md; verified_on=2026-12-16; scope=protocols,product-identities,terminology,official-links,model-lifecycle; max_age_days=90 -->
 
 </details>

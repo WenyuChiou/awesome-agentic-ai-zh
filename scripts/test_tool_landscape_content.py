@@ -128,14 +128,14 @@ def test_examples_document_and_match_distinct_folder_shapes() -> None:
 def test_examples_trilingual_facts_and_external_urls_match() -> None:
     texts = {locale: _text(path) for locale, path in EXAMPLE_PAGES.items()}
     marker = (
-        "<!-- freshness: canonical=examples/README.md; verified_on=2026-08-31; "
+        "<!-- freshness: canonical=examples/README.md; verified_on=2026-12-16; "
         "scope=example-inventory,local-model-tags,download-sizes,sdk-entry-points; max_age_days=90 -->"
     )
     for text in texts.values():
         assert text.count(marker) == 1
-        for literal in ("gemma4:e4b", "9.6 GB", "qwen2.5:3b", "1.9 GB", "qwen3.5:4b", "3.4 GB"):
+        for literal in ("gemma4:e4b", "9.5 GB", "qwen2.5:3b", "1.9 GB", "qwen3.5:4b", "4.0 GB"):
             assert literal in text
-        for stale in ("54 exercises", "54 個練習", "54 个练习", "7.5 GB", "4.0 GB"):
+        for stale in ("54 exercises", "54 個練習", "54 个练习", "7.5 GB", "9.6 GB", "3.4 GB"):
             assert stale not in text
     assert _external_urls(texts["zh-TW"]) == _external_urls(texts["en"]) == _external_urls(texts["zh-Hans"])
 
@@ -183,7 +183,7 @@ def test_paradigms_trilingual_identities_urls_and_freshness_match() -> None:
     for locale, phrases in deployment_phrases.items():
         assert all(phrase in texts[locale] for phrase in phrases)
     marker = (
-        "<!-- freshness: canonical=resources/agent-paradigms.md; verified_on=2026-08-30; "
+        "<!-- freshness: canonical=resources/agent-paradigms.md; verified_on=2026-12-16; "
         "scope=tool-identity,surfaces,deployment,security,project-status; max_age_days=90 -->"
     )
     required_literals = (
@@ -211,3 +211,12 @@ def test_paradigms_trilingual_identities_urls_and_freshness_match() -> None:
         for stale in forbidden:
             assert stale not in text
     assert _external_urls(texts["zh-TW"]) == _external_urls(texts["en"]) == _external_urls(texts["zh-Hans"])
+
+
+@pytest.mark.parametrize("locale", PARADIGM_PAGES)
+def test_tool_guide_defines_axes_before_diagram(locale):
+    text = _text(PARADIGM_PAGES[locale])
+    before, after = text.split(PARADIGM_IMAGES[locale], 1)
+    for term in ("Identity", "Surface", "Deployment"):
+        assert f"**{term}" in before
+    assert "https://docs.ollama.com/cloud" in after

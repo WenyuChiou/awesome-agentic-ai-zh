@@ -142,8 +142,8 @@ def test_current_hybrid_search_sources_and_graphrag_status_are_locked() -> None:
         combined = gateway + advanced
         assert langchain in combined
         assert old_langchain not in combined
-        assert "2026-08-30" in gateway
-        assert "2026-08-30" in advanced
+        assert "2026-12-16" in gateway
+        assert "2026-12-16" in advanced
         assert qdrant in advanced
         assert weaviate in advanced
         assert not any(url in combined for url in old_urls)

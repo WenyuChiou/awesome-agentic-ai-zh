@@ -131,7 +131,7 @@ def test_free_content_extra_cost_and_certificate_boundaries_are_explicit(
     assert all(marker in context_row for marker in markers["context"])
     assert all(marker in deep_agents_row for marker in markers["deep"])
     assert markers["date"] in text
-    assert "verified_on=2026-08-29" in text
+    assert "verified_on=2026-12-16" in text
 
 
 @pytest.mark.parametrize("locale,page", COURSE_PAGES.items())
@@ -179,7 +179,7 @@ def test_nvidia_reference_url_is_fixed_and_setup_mirrors_stay_in_sync() -> None:
 def test_new_fact_pack_dates_are_scoped_and_sources_match_pages() -> None:
     config = yaml.safe_load((ROOT / "scripts/freshness-models.yml").read_text(encoding="utf-8"))
     courses = config["courses_fact_pack"]
-    assert courses["verified_on"] == "2026-08-29"
+    assert courses["verified_on"] == "2026-12-16"
     assert courses["course_updates"] == {
         "hugging_face_context": "2026-10-15",
         "langchain_deep_agents": "2026-10-15",
@@ -188,6 +188,6 @@ def test_new_fact_pack_dates_are_scoped_and_sources_match_pages() -> None:
     assert courses["official_sources"]["hugging_face_context"] == CONTEXT_URL
     assert courses["official_sources"]["langchain_deep_agents"] == DEEP_AGENTS_URL
     setup = config["setup_guide_fact_pack"]
-    assert setup["verified_on"] == "2026-08-31"
+    assert setup["verified_on"] == "2026-12-16"
     assert setup["provider_entrypoint_updates"]["nvidia_nim_llm_api"] == "2026-10-15"
     assert setup["official_sources"]["nvidia_nim_llm_api"] == NVIDIA_URL

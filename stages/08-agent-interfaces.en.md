@@ -75,7 +75,7 @@ You’ve seen two ways to find a button. Start with the examples in the first tw
 1. [**Anthropic Computer Use tool**](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool): learn that the model proposes actions and the application executes them.
 2. [**Anthropic Browser Use tool**](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool) shows how the agent finds a button by name and how it can use a screenshot if the name is missing.
 3. [OpenAI Computer Use guide](https://developers.openai.com/api/docs/guides/tools-computer-use): study the GA tool and its safety boundary.
-4. [**OpenAI Agents SDK Sandbox guide**](https://openai.github.io/openai-agents-python/sandbox/guide/): read this only for mutable workspaces; Sandbox Agents are still Beta.
+4. [**OpenAI Agents SDK Sandbox guide**](https://openai.github.io/openai-agents-python/sandbox/guide/) explains how Sandbox Agents can save a workspace and resume later.
 
 ## 🧭 Choose the smallest interface first
 
@@ -90,11 +90,11 @@ You’ve seen two ways to find a button. Start with the examples in the first tw
 
 </div>
 
-> **Prefer a formal API or typed tool.** If a service already exposes a clear API, use it first. GUI control is a fallback when necessary, not a smarter shortcut.
+> **Prefer a formal API or typed tool.** Check whether the service already offers a tool for the task. Give the agent control of the interface only when it needs to interact with the screen.
 
-![How to choose Search, Browser Use, Computer Use, or Sandbox](../resources/diagrams/interface-choice-map.en.png)
+![Choose by task. Use Search or Fetch for public data, Browser Use for webpages, Computer Use across desktop apps and a Sandbox to run code or edit files.](../resources/diagrams/interface-choice-map.en.png)
 
-List the actions the task requires. Of the four options in the diagram, choose the one that can do the job with the fewest permissions. For a button on a webpage, a browser is enough.
+Each branch serves a different task. To check exhibition hours, try Search or Fetch on the left. If the site only shows times after you click a date, use Browser Use next to it. Grant only the permissions the task needs.
 
 <a id="-computer-use--the-screen-level-agent"></a>
 <a id="mental-model-the-workflow-and-why"></a>
@@ -114,7 +114,7 @@ The basic loop is:
 
 Anthropic's current <code>computer_toolset_20260801</code> is a client toolset. It supplies screenshot, click, type, and other member tools, but your application executes every call. [Official documentation](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool)
 
-New OpenAI integrations use the Responses API shape <code>tools=[{"type": "computer"}]</code>. <code>computer-use-preview</code> and <code>computer_use_preview</code> are deprecated and remain only for legacy migration; the current response can include batched <code>actions[]</code>. [Official documentation](https://developers.openai.com/api/docs/guides/tools-computer-use)
+The OpenAI Responses API uses <code>tools=[{"type": "computer"}]</code> and can return a batch of <code>actions[]</code>. OpenAI [retired the <code>computer-use-preview</code> model on 2026-07-23](https://developers.openai.com/api/docs/deprecations). If your code still uses the deprecated <code>computer_use_preview</code> format, follow the [migration guidance](https://developers.openai.com/api/docs/guides/tools-computer-use).
 
 Do not bind the interface definition to one model ID. Samples and migration tables on the same official page can update at different times. Lock the tool contract and choose a model from the implementation-day documentation.
 
@@ -191,7 +191,7 @@ Do not collapse three signals into one:
 
 </div>
 
-OpenAI Agents SDK separates the agent definition, fresh-workspace contract, and per-run sandbox choice through <code>SandboxAgent</code>, <code>Manifest</code>, and <code>SandboxRunConfig</code>. This area remains Beta. [Official documentation](https://openai.github.io/openai-agents-python/sandbox/guide/)
+In the [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/sandbox/guide/), <code>SandboxAgent</code> defines the agent, <code>Manifest</code> describes a new workspace and <code>SandboxRunConfig</code> configures the run. File and network access depend on the backend and its configuration.
 
 Do not compare only startup speed. Check filesystem boundaries, network policy, secret injection, lifecycle, snapshots, logs, region, price, and cleanup. [Modal Sandboxes](https://modal.com/docs/guide/sandboxes) also documents different network and runtime controls, so providers are not one interchangeable isolation type.
 
@@ -210,9 +210,9 @@ Do not compare only startup speed. Check filesystem boundaries, network policy, 
 
 </div>
 
-![Four safety checks around agent actions](../resources/diagrams/agent-guardrail-patterns.en.png)
+![Isolate the environment, limit sites, files and actions, get approval for sensitive steps, then verify and log results.](../resources/diagrams/agent-guardrail-patterns.en.png)
 
-Design all four checks together, but do not treat them as one fixed nested technical stack. Any action may be stopped by one or several checks.
+Suppose the agent can only check showtimes and the page asks it to sign in. Look at checks 2 and 3. Stop and tell the user. Even on an allowed site, signing in needs separate approval. For check 4, record where the agent stopped and why.
 
 <a id="-how-track-a-uses-it-cli-power-user-perspective"></a>
 <a id="1-connect-to-computer-use--browser-mcps-in-claude-code"></a>
@@ -249,7 +249,7 @@ Choose a starting example based on what you want the agent to do.
 2. Web-agent loop: start with [browser-use](https://github.com/browser-use/browser-use), using a test site and fresh profile.
 3. MCP browser executor: use [Playwright MCP](https://github.com/microsoft/playwright-mcp), limiting origins and permissions at the client.
 4. Isolated code: use [E2B](https://github.com/e2b-dev/E2B) or a container you control, with network off and a narrow workspace first.
-5. Stateful workspace agent: then read [OpenAI Sandbox Agents](https://openai.github.io/openai-agents-python/sandbox/guide/); it remains Beta and its API can change.
+5. To resume later, read [OpenAI Sandbox Agents](https://openai.github.io/openai-agents-python/sandbox/guide/) and check which workspace files persist.
 
 Whichever example you choose, assess the risks and decide which actions are allowed and which require approval. Set timeouts and turn limits. Verify the results and clean up the workspace afterward. The framework leaves those decisions to you.
 
@@ -342,9 +342,9 @@ On a test site, connect observe → propose actions → policy check → approve
 
 [Brave's research](https://brave.com/blog/indirect-prompt-injection/) shows that malicious instructions can hide in content an agent reads. This is not a bug class limited to one browser; any agent that reads untrusted content and can act needs defenses.
 
-[Perplexity's BrowseSafe response](https://www.perplexity.ai/hub/blog/browsesafe) explains its defense direction, but a provider classifier does not replace isolation, allowlists, approvals, and verification.
+[Perplexity’s BrowseSafe post](https://www.perplexity.ai/hub/blog/browsesafe) and [original paper](https://arxiv.org/abs/2511.20597) describe how to detect malicious instructions on webpages. Even with a classifier, isolate the environment, limit permissions, require approval and verify results.
 
-The Amazon case should not be reduced to “one browser was banned from Amazon.” The [Ninth Circuit opinion dated 2026-08-04](https://cdn.ca9.uscourts.gov/datastore/opinions/2026/08/04/26-1444.pdf) discusses a district-court preliminary injunction concerning password-protected Amazon sections. The [district court order (GovInfo)](https://www.govinfo.gov/content/pkg/USCOURTS-cand-3_25-cv-09514/pdf/USCOURTS-cand-3_25-cv-09514-0.pdf) gives the fuller scope. This is litigation context, not legal advice or a universal product-availability rule.
+In Amazon v. Perplexity, the [district court’s preliminary injunction](https://www.govinfo.gov/content/pkg/USCOURTS-cand-3_25-cv-09514/pdf/USCOURTS-cand-3_25-cv-09514-0.pdf) concerned password-protected sections of Amazon. On 2026-08-04, the [Ninth Circuit vacated that injunction and sent the case back for further proceedings](https://cdn.ca9.uscourts.gov/datastore/opinions/2026/08/04/26-1444.pdf). The ruling applies to this case. Check each site’s automation rules separately. This summary provides background only and offers no legal advice.
 
 </details>
 
@@ -373,7 +373,7 @@ Choose only one to start:
 <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Official interface docs</th><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool">Anthropic Computer Use tool</a></td><td>Understand the desktop action loop.</td><td>Client toolset; your application supplies the executor.</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool">Anthropic Browser Use tool</a></td><td>Keep a task inside webpages.</td><td>Client toolset; requires a controlled browser.</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://developers.openai.com/api/docs/guides/tools-computer-use">OpenAI Computer Use guide</a></td><td>Implement the GA computer tool.</td><td>The old preview shape is deprecated.</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://openai.github.io/openai-agents-python/sandbox/guide/">OpenAI Agents SDK Sandbox guide</a></td><td>Need a stateful workspace.</td><td>Sandbox Agents are Beta.</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://openai.github.io/openai-agents-python/sandbox/guide/">OpenAI Agents SDK Sandbox guide</a></td><td>Need a stateful workspace.</td><td>Isolation for Sandbox Agents depends on the backend and configuration.</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://support.google.com/chrome/answer/16283624?hl=en">Google Chrome Help: Gemini in Chrome</a></td><td>Check whether your account has access.</td><td>gradual rollout with platform and region limits.</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
@@ -386,7 +386,7 @@ Choose only one to start:
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Sandbox / runtime</th><td><a href="https://github.com/e2b-dev/E2B">E2B</a></td><td>An agent needs a remote code workspace.</td><td>Apache-2.0 repo; managed service has separate cost and policy.</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://github.com/cloudflare/sandbox-sdk">sandbox-sdk</a></td><td>Run isolated code on Workers and Containers.</td><td>Apache-2.0; Beta, and APIs may change before v1.0.</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://github.com/cloudflare/sandbox-sdk">sandbox-sdk</a></td><td>Run isolated code on Workers and Containers.</td><td>Apache-2.0. In v1.0 your Durable Object starts the container. Its scheduling policy is in Beta.</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://modal.com/docs/guide/sandboxes">Modal Sandboxes</a></td><td>Need managed containers and runtime controls.</td><td>Configure network defaults and Beta / VM features from current docs.</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://vercel.com/docs/sandbox">Vercel Sandbox</a></td><td>Already build isolated execution in Vercel.</td><td>Check runtime, region, network, and pricing.</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 </tbody>
@@ -403,7 +403,7 @@ Choose only one to start:
 </tbody>
 </table>
 
-<small>Content checks: the original 21 entries inherit the 2026-08-28 UTC check date; Cortex's current README claims about typed MCP tools and the gRPC schema limitation were checked on 2026-10-13 UTC. The GitHub repository metadata snapshot was checked separately on 2026-10-13 UTC. UI-TARS-desktop's archive status was checked on 2026-11-25 UTC. Stars are this project's teaching ratings, not GitHub stars.</small>
+<small>Official documentation, research and GitHub project metadata checked on 2026-12-16 UTC. Stars reflect this project’s teaching ratings.</small>
 
 Read OmniParser weights by version: <code>icon_detect_v3</code> uses the MIT-licensed YOLOv9 implementation; earlier Ultralytics detectors retain AGPL; caption models use MIT. None of these is synonymous with the repository's CC-BY-4.0 license.
 
@@ -437,4 +437,4 @@ You have now completed the main path. Choose a specialist path: [researcher](../
 <a id="-self-check-after-stage-8"></a>
 <a id="whats-next"></a>
 
-<!-- freshness: canonical=stages/08-agent-interfaces.md; verified_on=2026-08-28; scope=computer-use,browser-use,sandboxes,availability,benchmarks,security; max_age_days=90 -->
+<!-- freshness: canonical=stages/08-agent-interfaces.md; verified_on=2026-12-16; scope=computer-use,browser-use,sandboxes,availability,benchmarks,security; max_age_days=90 -->

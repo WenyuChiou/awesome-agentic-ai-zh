@@ -63,10 +63,11 @@ LICENSE_ALIASES = {
     "AGPL-3.0": "AGPL-3.0",
     "AGPL-3.0-ONLY": "AGPL-3.0",
     "MPL-2.0": "MPL-2.0",
+    "CC-BY-4.0": "CC-BY-4.0",
 }
 LICENSE_RE = re.compile(
     r"(?<![\w.-])(?:MIT|Apache(?:-|\s)2\.0|BSD-[23]-Clause|"
-    r"A?GPL-3\.0(?:-only)?|MPL-2\.0)(?![\w.-])",
+    r"A?GPL-3\.0(?:-only)?|MPL-2\.0|CC-BY-4\.0)(?![\w.-])",
     re.IGNORECASE,
 )
 

@@ -8,7 +8,7 @@ Stage 3 的助手会查天气了。现在请它写一段简介。数据够了，
 
 先画出流程，就能看出哪些步骤交给模型判断，哪些规则要由程序守住。
 
-<!-- freshness: canonical=stages/04-agent-frameworks.md; verified_on=2026-08-27; scope=frameworks,releases,maintenance,licenses,security; max_age_days=90 -->
+<!-- freshness: canonical=stages/04-agent-frameworks.md; verified_on=2026-12-16; scope=frameworks,releases,maintenance,licenses,security; max_age_days=90 -->
 
 ## 📌 学习目标
 
@@ -62,9 +62,9 @@ Stage 3 的一次来回是 `model → tool call → execute → tool result → 
 
 ## 🗺️ 先看一张选择地图
 
-![Agent 系统选择图：先分辨由程序或 Agent 决定下一步，再看需要一个或多个 Agent，最后先选最简单能完成任务的形状](../resources/diagrams/agent-framework-choice-map.zh-Hans.png)
+![四格选择图。左右两列分别由程序或 Agent 决定下一步。上排是一个流程或助手，下排分成多个角色或助手。](../resources/diagrams/agent-framework-choice-map.zh-Hans.png)
 
-先看左上角。每次都照固定顺序做，几行程序就够了。需要判断数据够不够，再往右看。只有真的需要分工，才往下看。
+写台北简介时，固定先查资料、再写稿，就选左上角的单一流程。让助手读完资料后自己决定要不要再查，就选右上角的单一 Agent。需要分工时，再看下排。
 
 ## 🚪 进入条件
 
@@ -76,7 +76,7 @@ Stage 3 的一次来回是 `model → tool call → execute → tool result → 
 - 建议时间：`2–3 周`，约 `10–15 小时`。不用一次看完 19 个项目。
 - 用 Python `3.11` 运行示例。不同练习需要的软件包版本可能冲突，每题都在自己的文件夹创建独立环境。练习 1 用的 CrewAI 版本范围是 `>=1.15,<2.0`。
 - Path A：Ollama 练习不收 API 费；你的硬件、电力与下载时间仍有成本。
-- Path B：本章用 Anthropic Haiku 比较。单次成本公式是 `输入 tokens ÷ 1,000,000 × $1 + 输出 tokens ÷ 1,000,000 × $5`；五题总成本是五次实际用量相加，不先猜固定小数。
+- Path B 用 Claude Haiku 4.5 比较。每次请求的标准费用是 `输入 tokens ÷ 1,000,000 × $1 + 输出 tokens ÷ 1,000,000 × $5`。一题可能发送多次请求。把五题的所有请求加总，就能估算全章费用。
 
 </details>
 
@@ -169,7 +169,7 @@ Stage 3 的一次来回是 `model → tool call → execute → tool result → 
 | 一个简单工具循环已经够用 | Raw SDK／Stage 3 写法 | 最透明、最容易调试 |
 | 要图式 state、checkpoint、HITL | **LangGraph** | 低阶 orchestration runtime，控制清楚 |
 | 要快速做角色式雏形 | **CrewAI** | Agent、Task、Crew 容易上手；Flows 也支持 persistence 与 human feedback |
-| 已使用 OpenAI 生态、需要 handoff 与 tracing | **OpenAI Agents SDK** | 官方 SDK；Sandbox Agents 当前仍是 beta |
+| 已使用 OpenAI 生态、需要 handoff 与 tracing | **OpenAI Agents SDK** | 需要在工作目录中操作文件时，再看 Sandbox Agents |
 | Python／.NET 的 Microsoft 团队 | **Microsoft Agent Framework** | 已 stable，并有 AutoGen／Semantic Kernel 迁移指南 |
 
 </div>
@@ -318,8 +318,8 @@ py -3.11 -m venv .venv
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">快速雏形／多 Agent</th><td><a href="https://github.com/crewAIInc/crewAI">CrewAI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>快速做 researcher → writer → reviewer 角色流程。</td><td>维护中；MIT。Flows 已支持 persistence、resume 与 human feedback。</td></tr>
-    <tr><td><a href="https://github.com/microsoft/autogen">Microsoft AutoGen</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>查阅现有多 Agent 项目或准备迁移。</td><td>已归档。文档 CC-BY-4.0。现有 <code>autogen-agentchat</code> 0.7.x 可查迁移指南。</td></tr>
-    <tr><td><a href="https://github.com/openai/openai-agents-python">OpenAI Agents SDK</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>已使用 OpenAI 生态，需要 handoff、guardrail 与 tracing。</td><td>维护中；MIT。Sandbox Agents 是 beta，不等于所有 production 问题已解决。</td></tr>
+    <tr><td><a href="https://github.com/microsoft/autogen">Microsoft AutoGen</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>查阅现有多 Agent 项目或准备迁移。</td><td>已归档，停止安全更新。文档采用 CC-BY-4.0（LICENSE），代码另用 MIT（LICENSE-CODE）。使用 <code>autogen-agentchat</code> 0.7.x 的项目可查迁移指南。</td></tr>
+    <tr><td><a href="https://github.com/openai/openai-agents-python">OpenAI Agents SDK</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>已使用 OpenAI 生态，需要 handoff、guardrail 与 tracing。</td><td>维护中，MIT。官方文档已移除 Sandbox Agents 的 beta 标记。隔离程度取决于运行环境和设置。</td></tr>
     <tr><td><a href="https://github.com/langchain-ai/deepagents">Deep Agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>要 planning、filesystem、subagent、memory 与 permissions 的完整 harness。</td><td>维护中；MIT。建在 LangGraph 上；简单 Agent 用它可能太重。</td></tr>
     <tr><td><a href="https://github.com/openai/swarm">OpenAI Swarm</a>（教育）</td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想读小型 source，理解 Agent 与 handoff。</td><td>冻结／历史教育用途；MIT。官方已由 Agents SDK 取代，不用于新 production 项目。</td></tr>
     <tr><td><a href="https://github.com/strands-agents/harness-sdk">Strands Agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>AWS／Bedrock 团队，或需要 Python／TypeScript SDK。</td><td>维护中；Apache-2.0。canonical repo 已由旧 <code>sdk-python</code> 移到 <code>harness-sdk</code>。</td></tr>
@@ -327,8 +327,8 @@ py -3.11 -m venv .venv
   <tbody>
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">特殊路线</th><td><a href="https://github.com/huggingface/smolagents">Hugging Face Smolagents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想比较 CodeAct 与 tool calling，或使用 Hugging Face 生态。</td><td>维护中；Apache-2.0。模型生成 code 必须隔离执行。</td></tr>
     <tr><td><a href="https://github.com/pydantic/pydantic-ai">Pydantic AI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>重视 typed dependency、structured output 与 validation。</td><td>维护中；MIT。Schema 验证外形，不保证语意正确。</td></tr>
-    <tr><td><a href="https://github.com/letta-ai/letta">Letta</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>长 session、跨日记忆与 persona-stable 助手。</td><td>维护中；Apache-2.0。Memory-first，完整记忆观念留到 Stage 6。</td></tr>
-    <tr><td><a href="https://github.com/vercel/eve">Vercel Eve</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>TypeScript／Vercel 团队，需要 durable workflow、sandbox 与 approvals。</td><td>Public Preview；Apache-2.0。2026-06 才公开，API 仍可能快速变动。</td></tr>
+    <tr><td><a href="https://github.com/letta-ai/letta-code">Letta</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>长 session、跨日记忆与 persona-stable 助手。</td><td>当前代码在 <code>letta-code</code>，采用 Apache-2.0。旧版 V1 API 服务器已退役。记忆设计见 Stage 6。</td></tr>
+    <tr><td><a href="https://github.com/vercel/eve">Vercel Eve</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>TypeScript／Vercel 团队，需要 durable workflow、sandbox 与 approvals。</td><td>Apache-2.0。2026-06 开放 Public Preview，2026-11-17 正式推出 1.0。旧项目先看升级指南。</td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">特化</th><td><a href="https://github.com/run-llama/llama_index">LlamaIndex Agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>文件密集、retrieval 与知识工作流程。</td><td>维护中；MIT。强项是数据与 retrieval，不是所有 orchestration 场景。</td></tr>
@@ -337,12 +337,12 @@ py -3.11 -m venv .venv
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">基础设施</th><td><a href="https://github.com/maximhq/bifrost">Bifrost</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想自建 gateway，以统一接口连接多家 provider，并练习 routing、fallback 与 load balancing。</td><td>维护中；Apache-2.0。它是 infrastructure，不是 Agent framework；adaptive load balancing、clustering 与部分 guardrails 属于 enterprise 功能。</td></tr>
-    <tr><td><a href="https://github.com/BerriAI/litellm">LiteLLM</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想用 Python SDK 或 OpenAI-compatible proxy 统一切换多家 provider。</td><td>维护中；根目录 LICENSE 说明 enterprise 以外采用 MIT，<code>enterprise/</code> 另有授权。它不是 Agent framework。</td></tr>
+    <tr><td><a href="https://github.com/BerriAI/litellm">LiteLLM</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想用 Python SDK 或 OpenAI-compatible proxy 统一切换多家 provider。</td><td>维护中。按根目录的 LICENSE，<code>litellm/enterprise/</code> 另有授权，其余采用 MIT。</td></tr>
   </tbody>
 </table>
 </div>
 
-<small>既有框架信息核查：2026-08-27 UTC；Bifrost：2026-09-03 UTC。AutoGen：2026-11-21 UTC（代码授权 MIT）</small>
+<small>框架、版本和授权核查（含 Bifrost 和 AutoGen）于 2026-12-16 UTC 完成。</small>
 
 ## ✅ 进 Stage 5 前的自我检查
 

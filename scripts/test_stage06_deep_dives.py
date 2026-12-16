@@ -58,7 +58,7 @@ def test_deep_dive_has_two_closed_secondary_disclosures(topic: str, locale: str)
 def test_required_reading_projects_and_core_terms_are_visible(topic: str, locale: str) -> None:
     text = PAGES[topic][locale].read_text(encoding="utf-8")
     visible = _without_details(text)
-    assert "2026-08-30" in visible
+    assert "2026-12-16" in visible
     assert len(re.findall(r"⭐{3,5}", visible)) == sum(ROWGROUPS[topic])
     assert visible.count("https://") >= sum(ROWGROUPS[topic]) + 5
     for term in CORE_TERMS[topic]:

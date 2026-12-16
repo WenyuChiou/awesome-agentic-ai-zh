@@ -2,7 +2,7 @@
 
 > [繁體中文](./06-memory-rag.md) | [简体中文](./06-memory-rag.zh-Hans.md) | **English**
 
-<!-- freshness: canonical=stages/06-memory-rag.md; verified_on=2026-08-30; scope=rag,retrieval,embeddings,vector-stores,memory,evaluation,project-status; max_age_days=90 -->
+<!-- freshness: canonical=stages/06-memory-rag.md; verified_on=2026-12-16; scope=rag,retrieval,embeddings,vector-stores,memory,evaluation,project-status; max_age_days=90 -->
 
 <a id="stage-6--rag-and-memory-find-the-source-first-then-remember-what-matters"></a>
 
@@ -55,7 +55,9 @@ Looking up information and using it to answer is called **Retrieval-Augmented Ge
 </table>
 </div>
 
-![RAG retrieves external evidence; Memory writes and reads back important state](../resources/diagrams/rag-memory-map.en.png)
+![Index the document chunks. RAG retrieves evidence and cites the source. Memory saves only what the next conversation needs.](../resources/diagrams/rag-memory-map.en.png)
+
+If the hours change, update the notice (top left). RAG retrieves it (top right). Memory below keeps your approved preference to give the time first.
 
 ### Choose the right method with one table
 
@@ -174,7 +176,7 @@ Find `15 days` in `starter.py`. Do the vacation days match? See [Exercise 4](../
 
 ### Exercise 5: Remember a preference
 
-**Result:** Save one preference, then search for it and read it back in the same run. The program stores data in `.stage06-memory` by default. To check that you can read it back after restarting the program, run the test described in the README below.
+**Result:** Save one preference and read it back in the same run. Then use the README test to read it back after restarting. The default folder is `.stage06-memory`.
 
 ```powershell
 Set-Location (git rev-parse --show-toplevel)
@@ -210,6 +212,8 @@ Use 3–5 short documents you have permission to use. Include Starlight Museum�
 - **Hybrid Search** changes how you search. It combines keyword matches with matches based on meaning.
 
 ![RAG prepares data, then retrieves candidates, organizes evidence, and answers with sources](../resources/diagrams/rag-pipeline-overview.en.png)
+
+The top row indexes the notice. Follow the bottom row to the evidence for “9 a.m. on Tuesday.” Skip dashed boxes at first.
 
 <div class="reader-table-picker" align="center" markdown="1">
 
@@ -297,7 +301,7 @@ Exercise 2 uses **Chroma**. What else could you try?
 </table>
 </div>
 
-<small>Verified: 2026-08-30 UTC</small>
+<small>Documentation and project status checked on 2026-12-16 UTC.</small>
 
 <a id="-self-check-before-entering-stage-7"></a>
 

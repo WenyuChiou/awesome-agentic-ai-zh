@@ -48,44 +48,46 @@
 
 ## 🧩 先认识五个核心词
 
-<div align="center" markdown="1">
+- **LLM（大型语言模型）** 模型会读你提供的文字，再写出回答。这次，它对比两行提醒，找出原文没写的“15:00”。Claude、GPT、Gemini 都是模型家族。
 
-| 核心词 | 它负责什么 | A1 怎么用 | 注意什么 |
-|:---|:---|:---|:---|
-| **LLM（大型语言模型）** | 根据文字生成回答或代码。这次它会对比两行，指出原文没写“15:00” | Claude、GPT、Gemini 都是模型家族 | 不会自己管理 repo、文件权限或账单 |
-| **Provider API（模型服务入口）** | 让程序把问题发给模型，再获取回答 | Anthropic API、OpenAI API、Gemini API 会处理认证和计费 | 不是会改文件的 coding agent |
-| **Router（路由器）** | 根据设置选择模型服务，转发请求 | [OpenRouter](https://openrouter.ai/docs/faq) 提供统一的 API，可选择服务并查看用量 | 不是 LLM，也不管理你的文件权限 |
-| **Coding agent（程序代理）** | 用工具读写文件或执行命令。这次只让它读副本，列出建议 | Claude Code、Codex、OpenCode、Pi 都属于这一类 | 先确认模型、服务商，以及沙箱（sandbox）允许读写哪些文件 |
-| **Local runtime（本地模型引擎）** | 让模型在自己的电脑上运行 | [Ollama](https://github.com/ollama/ollama) 可以让支持它的 agent 调用本地模型 | 不是 coding agent，不会自己读取 repo |
+- **Provider API（模型服务入口）** 程序通过这个接口把问题发给模型，再获取回答。Anthropic、OpenAI 和 Google 的 Gemini API 各有自己的身份验证和计费方式。
 
-</div>
+- **Router（路由器）** [OpenRouter](https://openrouter.ai/docs/faq) 会把问题转给你选的模型服务，也能查用量。它管的是请求发到哪里，文件权限要另外设置。
+
+- **Coding agent（程序代理）** Claude Code、Codex、OpenCode 和 Pi 都能用工具读取文件、修改文件或执行命令。先选好模型和服务商，再确认隔离环境（沙箱）允许哪些操作。这次只让助手读取副本。
+
+- **Local runtime（本地模型引擎）** [Ollama](https://github.com/ollama/ollama) 可以在你的电脑上运行模型。要让模型读到提醒，还得由你或助手提供文件内容。
 
 <a id="choose-cli"></a>
 ## 根据已有条件选择入口
 
 <table align="center">
 <thead>
-<tr><th scope="col">你已有的条件</th><th scope="col">可以先看的入口</th><th scope="col">先确认什么</th></tr>
+<tr><th scope="col">你有什么或想做什么</th><th scope="col">先试哪个工具，怎么检查</th></tr>
 </thead>
 <tbody>
-<tr><th scope="row">Anthropic 账号或 API</th><td><a href="https://code.claude.com/docs/en/quickstart">Claude Code</a></td><td>登录和 permission prompt</td></tr>
-<tr><th scope="row">ChatGPT 或 OpenAI API</th><td><a href="https://learn.chatgpt.com/docs/codex/cli">Codex CLI</a></td><td>approval、sandbox、工作目录</td></tr>
-<tr><th scope="row">Google 账号、API 或 Vertex AI</th><td><a href="https://google-gemini.github.io/gemini-cli/">Gemini CLI</a></td><td>认证和 sandbox</td></tr>
-<tr><th scope="row">想换 provider 或使用本地模型</th><td><a href="https://opencode.ai/docs/">OpenCode</a>、<a href="https://block.github.io/goose/">goose</a>、<a href="https://aider.chat/docs/">Aider</a>、<a href="https://pi.dev/docs/latest">Pi</a></td><td>provider 和权限边界</td></tr>
-<tr><th scope="row">想用 Router 或本机 runtime</th><td><a href="https://openrouter.ai/docs/faq">OpenRouter</a> 或 <a href="https://ollama.com/">Ollama</a></td><td>它们需要搭配 coding agent</td></tr>
+<tr><th scope="row">Anthropic 账号或 API</th><td><a href="https://code.claude.com/docs/en/quickstart">Claude Code</a><br>登录后，看看哪些操作会先问你。</td></tr>
+<tr><th scope="row">ChatGPT 或 OpenAI API</th><td><a href="https://learn.chatgpt.com/docs/codex/cli">Codex CLI</a><br>先看工作文件夹、沙箱范围和批准设置。</td></tr>
+<tr><th scope="row">个人 Google 账号</th><td><a href="https://antigravity.google/product/antigravity-cli">Antigravity CLI</a><br>免费账号、Google AI Pro 和 Ultra 请用这个入口。</td></tr>
+<tr><th scope="row">公司有 Code Assist 许可，或有旧版密钥</th><td><a href="https://geminicli.com/docs/">Gemini CLI</a><br>确认 Gemini Code Assist 方案或原有付费 API／Vertex AI 密钥可用，再检查沙箱。</td></tr>
+<tr><th scope="row">想换服务商或用本地模型</th><td><a href="https://opencode.ai/docs/">OpenCode</a>、<a href="https://block.github.io/goose/">goose</a>、<a href="https://aider.chat/docs/">Aider</a>、<a href="https://pi.dev/docs/latest">Pi</a><br>选好模型服务，再确认助手可以读写哪些文件。</td></tr>
+<tr><th scope="row">想转发请求或在本地运行模型</th><td><a href="https://openrouter.ai/docs/faq">OpenRouter</a> 或 <a href="https://ollama.com/">Ollama</a><br>搭配编程助手使用，先确认模型在哪里运行。</td></tr>
 </tbody>
 </table>
+
+<small>Google 账号适用范围核查 · 2026-12-16 UTC</small>
 
 ## 📚 必读
 
 - [Claude Code Quickstart](https://code.claude.com/docs/en/quickstart) 和 [permissions](https://code.claude.com/docs/en/permissions)
 - [Codex CLI](https://learn.chatgpt.com/docs/codex/cli)
-- [Gemini CLI authentication](https://google-gemini.github.io/gemini-cli/docs/get-started/authentication.html) 和 [sandbox 设置](https://google-gemini.github.io/gemini-cli/docs/get-started/configuration.html)
+- [Gemini CLI authentication](https://geminicli.com/docs/get-started/authentication/) 和 [sandbox 设置](https://geminicli.com/docs/cli/sandbox/)
 - [OpenCode 文档](https://opencode.ai/docs/) 和 [goose 文档](https://block.github.io/goose/)
 - [Aider 文档](https://aider.chat/docs/)、[Hermes Agent 文档](https://hermes-agent.nousresearch.com/docs/)、[Grok Build repo](https://github.com/xai-org/grok-build)、[Pi 文档](https://pi.dev/docs/latest)
 - [OpenRouter FAQ](https://openrouter.ai/docs/faq) 和 [Ollama](https://ollama.com/)
 
 用云端模型前，先查供应商（provider）当天的官方价格和用量（usage）页面。每次请求和整章练习要花多少钱，取决于你的账号、供应商、模型、输入和输出 token 数，以及订阅额度。只有助手和供应商都设成只连本地 Ollama，也没用到其他云端服务时，这次练习才没有模型 API 费用。即使用本地模型，也要检查助手能读写哪些文件、执行哪些命令。
+
 ## 🛠 动手练习
 
 <a id="cli-1"></a>
@@ -173,7 +175,7 @@ meeting-copy.txt
 <tbody>
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">官方模型生态</th><td><a href="https://github.com/anthropics/claude-code">claude-code</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>使用 Anthropic 生态的人</td><td>保留 permission prompt，先用 demo repo</td></tr>
 <tr><td><a href="https://github.com/openai/codex">codex</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>已有 ChatGPT 或 OpenAI API 的人</td><td>确认 approval、sandbox 和工作目录</td></tr>
-<tr><td><a href="https://github.com/google-gemini/gemini-cli">gemini-cli</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>已有 Google 认证或 Vertex AI 的人</td><td>先确认认证方式和 sandbox</td></tr>
+<tr><td><a href="https://github.com/google-gemini/gemini-cli">gemini-cli</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>使用 Code Assist 或原有付费 API／Vertex AI 密钥的人</td><td>先确认认证方式和 sandbox</td></tr>
 <tr><td><a href="https://github.com/xai-org/grok-build">grok-build</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>已在使用 xAI 生态、想比较新工具的人</td><td>先在 demo repo 观察，不作第一个 production 工具</td></tr>
 </tbody>
 <tbody>

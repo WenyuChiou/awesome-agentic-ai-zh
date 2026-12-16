@@ -22,7 +22,7 @@ PAGES = {
 }
 FRESHNESS = (
     "<!-- freshness: canonical=walkthroughs/build-first-agent-in-7-steps.md; "
-    "verified_on=2026-09-13; "
+    "verified_on=2026-12-16; "
     "scope=models,frameworks,evals,observability,human-approval,interfaces; "
     "max_age_days=90 -->"
 )
@@ -199,7 +199,7 @@ def test_required_reading_and_freshness_stay_visible(locale: str, page: Path) ->
     text = read(page)
     reading_heading, stage7_heading, stage8_heading = HEADINGS[locale]
     assert FRESHNESS in text
-    assert "2026-09-13 UTC" in text
+    assert "2026-12-16 UTC" in text
     assert reading_heading in text
     reading = text[text.index(reading_heading) : text.index("## Stage 0")]
     assert all(url in reading for url in REQUIRED_URLS)
@@ -558,7 +558,7 @@ def test_freshness_fact_pack_matches_the_walkthrough_contract() -> None:
     config = yaml.safe_load((ROOT / "scripts/freshness-models.yml").read_text(encoding="utf-8"))
     pack = config["walkthrough_fact_pack"]
     assert pack["canonical"] == "walkthroughs/build-first-agent-in-7-steps.md"
-    assert pack["verified_on"] == "2026-09-13"
+    assert pack["verified_on"] == "2026-12-16"
     assert pack["scope"] == [
         "models",
         "frameworks",

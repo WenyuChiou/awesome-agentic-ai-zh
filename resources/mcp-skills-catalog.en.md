@@ -201,7 +201,7 @@ Before an Agent creates or edits documents, back up the originals and check the 
 
 | Field | Value |
 |:---|:---|
-| License | Per-Skill licenses; many are Apache-2.0, while docx/pdf/pptx/xlsx are source-available under their folder terms |
+| License | The `LICENSE.txt` files for docx, pdf, pptx and xlsx each specify Apache-2.0. Check each other skill’s folder for its license. |
 | Rating | ⭐⭐⭐⭐⭐ (**official examples**) |
 
 </div>
@@ -209,6 +209,8 @@ Before an Agent creates or edits documents, back up the originals and check the 
 **What it does**: Anthropic's official Agent Skills examples include document workflows for docx, xlsx, pptx, and pdf files.
 **Audience**: people who want to study how a standard Skill folder, `SKILL.md`, scripts, and resources work together.
 **Notes**: this is a Skills collection, not MCP. Preloading, installation, and support differ across Claude / Agent surfaces; check the repository and current host documentation before use.
+
+<small>Licenses for these four document skills checked · 2026-12-16 UTC</small>
 
 ### [haris-musa/excel-mcp-server](https://github.com/haris-musa/excel-mcp-server) ⭐⭐⭐⭐⭐
 

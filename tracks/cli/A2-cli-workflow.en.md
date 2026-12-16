@@ -8,15 +8,11 @@ In A1, you caught an invented `15:00`. Save “Never guess a time” in your **p
 
 ## 🧩 Three Core Terms First
 
-<div align="center" markdown="1">
+- **Project instructions (project rules)** Set rules for every run. For example, “Check links only. List problems by page number.” Supply the handout separately.
 
-| Core term | What it is, in plain language | How A2 uses it | What it is not |
-|:---|:---|:---|:---|
-| **Project instructions (project rules)** | Standing rules | Goal, limits, checks and format | One-off tasks or long references |
-| **Skill (reusable instruction card)** | A recipe you can follow again next time | Check links before sharing | Tool-specific permissions and settings |
-| **One-off prompt (single-task prompt)** | Today’s note | Inputs, scope and success | Standing rules |
+- **Skill (reusable instruction card)** Reuse this recipe before sharing a handout. Find the links, check each one and list the ones that won’t open. Check permissions again when you switch tools.
 
-</div>
+- **One-off prompt (single-task prompt)** Leave a note for this run, such as “Check Chapter 2 only. Stop after listing broken links.” Keep standing rules in the project instructions.
 
 ## 📌 Learning Goals
 

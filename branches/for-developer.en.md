@@ -4,7 +4,7 @@
 
 [← Back to the main route](../README.en.md)
 
-<!-- freshness: canonical=branches/for-developer.md; verified_on=2026-08-29; scope=coding-agents,tool-identity,permissions,sandboxing,project-status; max_age_days=90 -->
+<!-- freshness: canonical=branches/for-developer.md; verified_on=2026-12-16; scope=coding-agents,tool-identity,permissions,sandboxing,project-status; max_age_days=90 -->
 
 <a id="use-cases-developer-scenarios--how-ai-helps"></a>
 ## 📌 What this path helps you do
@@ -29,7 +29,7 @@ After this exercise, try answering four questions.
 - **Coding Agent／Harness**: The agent reads files, edits code with tools, and checks the result. The harness connects the model and tools and enforces rules such as read-only access. They may be in one product but are not the same thing.
 - **Provider／Router**: The provider runs a model service. The router forwards requests to a suitable provider. You set file permissions separately.
 - **Model／Runtime**: The model generates text or code. The runtime runs it on your computer or a server. Editing files requires tools too.
-- **Sandbox**: Limits which files and sites a program can access. Broader access means a mistake can affect more of your work.
+- A **Sandbox** can limit file access and network connections. Check what the environment enforces. A program may still have write access even if the prompt says “read only.”
 - **Approval**: Even when tests pass, get permission before you push, merge, or deploy.
 - **Diff／Rollback**: Read the diff to see what changed in each file. Before rolling back, check which changes you would undo.
 - **Eval／Observability**: Evaluate results with the same set of test cases. To find where something went wrong, check traces, logs, costs, and errors.
@@ -126,7 +126,7 @@ Read these six guides in order. Look for the answer to one question in each.
 
 <a id="curated-projects"></a><a id="community-note"></a>
 ## ⭐ Curated tools and projects
-<small>Tool identity, Surface, license, and repository status were checked against official documentation and the GitHub API on 2026-08-29 UTC. Ratings are editorial ratings for this map, not GitHub stars or performance rankings.</small>
+<small>Tool identity, Surface, license, and repository status were checked against official documentation and the GitHub API on 2026-12-16 UTC. Ratings are editorial ratings for this map, not GitHub stars or performance rankings.</small>
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Resources by category, use and limits">
 <table align="center">
@@ -139,7 +139,7 @@ Read these six guides in order. Look for the answer to one question in each.
 </tbody><tbody>
 <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle" width="80">Open-source Coding Agents／Harnesses</th><td><div data-field="entry"><strong><a href="https://github.com/anomalyco/opencode">opencode</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>Core identity:</strong> coding agent／harness</div><div data-field="surface"><strong>Main Surface:</strong>  terminal／desktop</div><div data-field="use">Switch Provider or compatible endpoint</div></td><td><div data-field="status">Active; MIT; <code>AGENTS.md</code> has priority, with <code>CLAUDE.md</code> used only when absent</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://github.com/earendil-works/pi">pi</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>Core identity:</strong> coding agent／harness</div><div data-field="surface"><strong>Main Surface:</strong>  terminal／SDK／RPC</div><div data-field="use">Add extensions, skills, and custom workflows to a small core</div></td><td><div data-field="status">Active; MIT; no built-in Sandbox, so isolate it yourself</div></td></tr>
-<tr><td><div data-field="entry"><strong><a href="https://github.com/Aider-AI/aider">aider</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>Core identity:</strong> coding agent／pair programmer</div><div data-field="surface"><strong>Main Surface:</strong>  CLI</div><div data-field="use">Manage small changes with Git diff, commit, and undo</div></td><td><div data-field="status">Active; Apache-2.0; auto-commit does not skip hooks</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://github.com/Aider-AI/aider">aider</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>Core identity:</strong> coding agent／pair programmer</div><div data-field="surface"><strong>Main Surface:</strong>  CLI</div><div data-field="use">Manage small changes with Git diff, commit, and undo</div></td><td><div data-field="status">Usable, with slower updates. Apache-2.0. Keep Git hooks and review automated commits.</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://github.com/aaif-goose/goose">goose</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>Core identity:</strong> coding／general agent</div><div data-field="surface"><strong>Main Surface:</strong>  CLI／desktop／API</div><div data-field="use">Connect Providers, MCP, and extensions</div></td><td><div data-field="status">Active; Apache-2.0; start with low-privilege extensions</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://github.com/cline/cline">cline</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>Core identity:</strong> coding agent</div><div data-field="surface"><strong>Main Surface:</strong>  IDE／CLI／SDK</div><div data-field="use">Approve tools, files, and browser actions step by step</div></td><td><div data-field="status">Active; Apache-2.0; an IDE Surface is not a safety guarantee</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://github.com/OpenHands/OpenHands">OpenHands</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>Core identity:</strong> software-development agent platform</div><div data-field="surface"><strong>Main Surface:</strong>  web／CLI／SDK／cloud</div><div data-field="use">Handle a fuller issue in an isolated environment</div></td><td><div data-field="status">Active; MIT; larger tasks need checkpoints and human review</div></td></tr>

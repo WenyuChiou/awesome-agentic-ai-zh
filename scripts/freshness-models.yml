@@ -200,7 +200,7 @@ knowledge_worker_product_updates:
 
 stage03_fact_pack:
   canonical: 'stages/03-tool-use-and-hello-agent.md'
-  verified_on: '2026-08-27'
+  verified_on: '2026-12-16'
   scope: ['models', 'pricing', 'tool-apis', 'security']
   scoped_updates:
     deepseek_hosted_tools: '2026-12-01'
@@ -229,7 +229,7 @@ stage03_fact_pack:
 
 stage04_fact_pack:
   canonical: 'stages/04-agent-frameworks.md'
-  verified_on: '2026-08-27'
+  verified_on: '2026-12-16'
   scope: ['frameworks', 'releases', 'maintenance', 'licenses', 'security']
   official_sources:
     anthropic_agent_patterns: 'https://www.anthropic.com/engineering/building-effective-agents'
@@ -249,11 +249,12 @@ stage04_fact_pack:
     smolagents_security: 'https://huggingface.co/docs/smolagents/tutorials/secure_code_execution'
     pydantic_ai_outputs: 'https://pydantic.dev/docs/ai/core-concepts/output/'
     agno: 'https://docs.agno.com/'
-    vercel_eve: 'https://vercel.com/blog/introducing-eve'
+    vercel_eve: 'https://vercel.com/changelog/eve-is-now-generally-available'
+    letta_code: 'https://github.com/letta-ai/letta-code'
 
 stage05_fact_pack:
   canonical: 'stages/05-claude-code-ecosystem.md'
-  verified_on: '2026-08-29'
+  verified_on: '2026-12-16'
   scope: ['claude-code', 'mcp', 'skills', 'plugins', 'subagents', 'workflows', 'agent-sdk', 'security']
   official_sources:
     claude_code_overview: 'https://code.claude.com/docs/en/features-overview'
@@ -276,7 +277,7 @@ stage05_fact_pack:
 
 stage06_fact_pack:
   canonical: 'stages/06-memory-rag.md'
-  verified_on: '2026-08-30'
+  verified_on: '2026-12-16'
   scope: ['rag', 'retrieval', 'embeddings', 'vector-stores', 'memory', 'evaluation', 'project-status']
   official_sources:
     langchain_retrieval: 'https://docs.langchain.com/oss/python/deepagents/retrieval'
@@ -306,7 +307,7 @@ stage06_fact_pack:
 
 advanced_rag_fact_pack:
   canonical: 'resources/advanced-rag.md'
-  verified_on: '2026-08-30'
+  verified_on: '2026-12-16'
   scope: ['rag', 'retrieval', 'reranking', 'graph-rag', 'evaluation', 'project-status']
   official_sources:
     langchain_retrieval: 'https://docs.langchain.com/oss/python/deepagents/retrieval'
@@ -332,10 +333,10 @@ mcp_skills_catalog_updates:
 
 agent_memory_fact_pack:
   canonical: 'resources/agent-memory.md'
-  verified_on: '2026-08-30'
+  verified_on: '2026-12-16'
   resource_updates:
-    hindsight: '2026-10-15'
-    openviking: '2026-10-15'
+    hindsight: '2026-12-16'
+    openviking: '2026-12-16'
   scope: ['memory', 'privacy', 'retention', 'isolation', 'project-status']
   official_sources:
     langchain_memory: 'https://docs.langchain.com/oss/python/concepts/memory'
@@ -358,10 +359,10 @@ agent_memory_fact_pack:
 
 stage07_fact_pack:
   canonical: 'stages/07-multi-agent-production.md'
-  verified_on: '2026-09-13'
+  verified_on: '2026-12-16'
   resource_updates:
-    openai_responses_multi_agent: '2026-12-11'
-    google_managed_agents: '2026-12-03'
+    openai_responses_multi_agent: '2026-12-16'
+    google_managed_agents: '2026-12-16'
   scope: ['evals', 'observability', 'human-approval', 'persistence', 'recovery', 'orchestration', 'resources']
   official_sources:
     anthropic_evals: 'https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents'
@@ -379,7 +380,7 @@ stage07_fact_pack:
 
 walkthrough_fact_pack:
   canonical: 'walkthroughs/build-first-agent-in-7-steps.md'
-  verified_on: '2026-09-13'
+  verified_on: '2026-12-16'
   scope: ['models', 'frameworks', 'evals', 'observability', 'human-approval', 'interfaces']
   official_sources:
     anthropic_model_ids: 'https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions'
@@ -392,7 +393,7 @@ walkthrough_fact_pack:
 
 stage075_fact_pack:
   canonical: 'stages/07.5-advanced-agentic-concepts.md'
-  verified_on: '2026-09-13'
+  verified_on: '2026-12-16'
   scope: ['agent-patterns', 'harnesses', 'evals', 'dynamic-workflows', 'framework-status', 'research']
   official_sources:
     anthropic_agent_patterns: 'https://www.anthropic.com/engineering/building-effective-agents'
@@ -417,7 +418,7 @@ stage075_fact_pack:
 
 stage08_fact_pack:
   canonical: 'stages/08-agent-interfaces.md'
-  verified_on: '2026-08-28'
+  verified_on: '2026-12-16'
   scope: ['computer-use', 'browser-use', 'sandboxes', 'availability', 'benchmarks', 'security']
   official_sources:
     anthropic_computer_use: 'https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool'
@@ -431,6 +432,9 @@ stage08_fact_pack:
     browser_use: 'https://github.com/browser-use/browser-use'
     e2b: 'https://github.com/e2b-dev/E2B'
     cloudflare_sandbox_sdk: 'https://github.com/cloudflare/sandbox-sdk'
+    cloudflare_sdk_migration: 'https://developers.cloudflare.com/sandbox/sdk/migrate/'
+    browsesafe_paper: 'https://arxiv.org/abs/2511.20597'
+    openai_deprecations: 'https://developers.openai.com/api/docs/deprecations'
     modal_sandboxes: 'https://modal.com/docs/guide/sandboxes'
     vercel_sandbox: 'https://vercel.com/docs/sandbox'
     brave_indirect_prompt_injection: 'https://brave.com/blog/comet-prompt-injection/'
@@ -440,7 +444,7 @@ stage08_fact_pack:
 
 researcher_path_fact_pack:
   canonical: 'branches/for-researcher.md'
-  verified_on: '2026-08-29'
+  verified_on: '2026-12-16'
   scope: ['research-tools', 'citations', 'privacy', 'reproducibility', 'project-status']
   official_sources:
     gemini_notebook_rename: 'https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/'
@@ -453,7 +457,7 @@ researcher_path_fact_pack:
 
 developer_path_fact_pack:
   canonical: 'branches/for-developer.md'
-  verified_on: '2026-08-29'
+  verified_on: '2026-12-16'
   scope: ['coding-agents', 'tool-identity', 'permissions', 'sandboxing', 'project-status']
   official_sources:
     claude_code_overview: 'https://code.claude.com/docs/en/overview'
@@ -471,13 +475,17 @@ developer_path_fact_pack:
 
 cookbook_fact_pack:
   canonical: 'resources/cookbook.md'
-  verified_on: '2026-08-30'
+  verified_on: '2026-12-16'
   scope: ['skills', 'mcp', 'documents', 'gemini-notebook', 'zotero', 'local-runtime', 'cli-tools']
   official_sources:
     claude_code_skills: 'https://code.claude.com/docs/en/slash-commands'
     claude_code_mcp: 'https://code.claude.com/docs/en/mcp'
     mcp_python_v2: 'https://github.com/modelcontextprotocol/python-sdk/blob/main/docs/whats-new.md'
     anthropic_skills: 'https://github.com/anthropics/skills'
+    anthropic_docx_license: 'https://github.com/anthropics/skills/blob/main/skills/docx/LICENSE.txt'
+    anthropic_pdf_license: 'https://github.com/anthropics/skills/blob/main/skills/pdf/LICENSE.txt'
+    anthropic_pptx_license: 'https://github.com/anthropics/skills/blob/main/skills/pptx/LICENSE.txt'
+    anthropic_xlsx_license: 'https://github.com/anthropics/skills/blob/main/skills/xlsx/LICENSE.txt'
     gemini_notebook_rename: 'https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/'
     zotero_local_api: 'https://www.zotero.org/support/dev/web_api/v3/local_api'
     opencode: 'https://opencode.ai/docs/'
@@ -493,7 +501,7 @@ cookbook_fact_pack:
 
 examples_index_fact_pack:
   canonical: 'examples/README.md'
-  verified_on: '2026-08-31'
+  verified_on: '2026-12-16'
   scope: ['example-inventory', 'local-model-tags', 'download-sizes', 'sdk-entry-points']
   official_sources:
     ollama_gemma4_e4b: 'https://ollama.com/library/gemma4:e4b'
@@ -505,10 +513,11 @@ examples_index_fact_pack:
 
 agent_paradigms_fact_pack:
   canonical: 'resources/agent-paradigms.md'
-  verified_on: '2026-08-30'
+  verified_on: '2026-12-16'
   scope: ['tool-identity', 'surfaces', 'deployment', 'security', 'project-status']
   official_sources:
     opencode: 'https://opencode.ai/docs/'
+    ollama_cloud: 'https://docs.ollama.com/cloud'
     pi: 'https://pi.dev/docs/latest/security'
     openrouter: 'https://openrouter.ai/docs/faq'
     ollama: 'https://github.com/ollama/ollama'
@@ -521,7 +530,7 @@ agent_paradigms_fact_pack:
 
 courses_fact_pack:
   canonical: 'resources/courses.md'
-  verified_on: '2026-08-29'
+  verified_on: '2026-12-16'
   course_updates:
     hugging_face_context: '2026-10-15'
     langchain_deep_agents: '2026-10-15'
@@ -555,7 +564,7 @@ courses_fact_pack:
 
 glossary_fact_pack:
   canonical: 'resources/glossary.md'
-  verified_on: '2026-08-31'
+  verified_on: '2026-12-16'
   scope: ['protocols', 'product-identities', 'terminology', 'official-links', 'model-lifecycle']
   official_sources:
     openai_agent_guide: 'https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/'
@@ -582,7 +591,7 @@ glossary_fact_pack:
 
 model_training_fact_pack:
   canonical: 'resources/model-training-guide.md'
-  verified_on: '2026-08-31'
+  verified_on: '2026-12-16'
   scope: ['model-training', 'post-training', 'adaptation', 'compression', 'inference']
   official_sources:
     openai_model_development: 'https://openai.com/policies/how-chatgpt-and-our-foundation-models-are-developed/'
@@ -595,7 +604,7 @@ model_training_fact_pack:
 
 setup_guide_fact_pack:
   canonical: 'resources/setup-guide.md'
-  verified_on: '2026-08-31'
+  verified_on: '2026-12-16'
   provider_entrypoint_updates:
     nvidia_nim_llm_api: '2026-10-15'
     mistral_vibe: '2026-12-06'
@@ -783,7 +792,7 @@ stale_patterns:
     qualifier_terms: []
     note: 'The current Meta Llama documentation entry point is https://dev.meta.ai/llama'
 
-  - pattern: '(?:54 exercises|54 個練習|54 个练习|gemma4:e4b.{0,60}7\.5 GB|gemma4:e2b.{0,60}4\.0 GB)'
+  - pattern: '(?:54 exercises|54 個練習|54 个练习|gemma4:e4b.{0,60}(?:7\.5|9\.6) GB|qwen3\.5:4b.{0,60}3\.4 GB|gemma4:e2b.{0,60}4\.0 GB)'
     include_files: ['examples/README.md']
     qualifier_terms: []
     note: 'The examples index must use the real folder inventory and current official Ollama tag sizes'
@@ -939,7 +948,7 @@ stale_patterns:
   - pattern: 'Sandbox Agents.{0,100}(?:generally available|\bGA\b|正式可用|穩定介面|稳定接口)'
     include_files: ['stages/07.5-advanced-agentic-concepts.md', 'stages/08-agent-interfaces.md', 'resources/glossary.md']
     qualifier_terms: ['Beta', 'beta', 'preview', '預覽', '预览']
-    note: 'OpenAI Agents SDK Sandbox Agents are currently documented as Beta'
+    note: 'Removal of the Sandbox Agents beta label alone does not establish general availability'
 
   # Stage 08 interface, availability, benchmark, and license checks. Mirror
   # locales inherit each canonical include path through the freshness checker.
@@ -978,10 +987,10 @@ stale_patterns:
     qualifier_terms: []
     note: 'Do not turn the Sandbox Agents abstraction into an unsupported blanket provider-integration claim'
 
-  - pattern: 'cloudflare/sandbox-sdk.{0,160}(?:generally available|\bGA\b|正式可用|穩定版|稳定版)'
+  - pattern: 'cloudflare/sandbox-sdk.{0,160}(?:before v1\.0|v1\.0 前|pre-v1\.0|scheduling policy is generally available|排程政策已正式推出|调度策略已正式发布)'
     include_files: ['stages/08-agent-interfaces.md', 'resources/glossary.md']
-    qualifier_terms: ['Beta', 'before v1.0', 'v1.0 前', '可能改變', '可能变化']
-    note: 'Cloudflare Sandbox SDK is Beta and its APIs may change before v1.0'
+    qualifier_terms: ['historical', '歷史', '历史']
+    note: 'Sandbox SDK 1.0 shipped. The Durable Object scheduling policy is still in beta.'
 
   # Researcher/developer/Cookbook facts and product identities. Mirror locales
   # inherit each canonical include path through check-2026-freshness.py. This C2a

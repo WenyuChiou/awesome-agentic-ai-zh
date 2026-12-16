@@ -8,7 +8,7 @@ Stage 2 提過，缺了資料就別讓模型猜。這次，模型會請你的程
 
 **這題固定回傳 26°C**，方便你核對。要查現在的氣溫，還得接上即時天氣資料。
 
-<!-- freshness: canonical=stages/03-tool-use-and-hello-agent.md; verified_on=2026-08-27; scope=models,pricing,tool-apis,security; max_age_days=90 -->
+<!-- freshness: canonical=stages/03-tool-use-and-hello-agent.md; verified_on=2026-12-16; scope=models,pricing,tool-apis,security; max_age_days=90 -->
 
 ## 📌 學習目標
 
@@ -52,7 +52,7 @@ Stage 2 提過，缺了資料就別讓模型猜。這次，模型會請你的程
 
 ![Tool Use 六步圖：模型提出 Tool Call，程式驗證並執行，再把 Tool Result 送回模型。](../resources/diagrams/tool-use-loop.png)
 
-看圖時，試著指出哪一步真的查了資料。模型提出請求後，還得等程式檢查並執行，才會有結果。
+看盾牌下的第 3、4 步。程式先檢查工具名稱和城市欄位，再執行 `get_weather`。如果城市是空白，第 3 步就會擋下請求。範例中的 26°C 是示範資料。
 
 ## 先選對方法
 
@@ -73,7 +73,7 @@ Stage 2 提過，缺了資料就別讓模型猜。這次，模型會請你的程
 <details markdown="1">
 <summary>DeepSeek API 選擇、費用與官方來源</summary>
 
-託管工具於 2026-11-13 公告。要讓 Agent 自己決定何時搜尋或讀取網頁，可用獨立的 Search & Fetch API。
+DeepSeek 於 2026-11-13 公告託管工具。讓模型決定何時搜尋，用網頁工具。要由自己的程式決定何時搜尋或讀取網址，用獨立的 Search & Fetch API。
 
 自 2026-11-18 起，模型觸發的搜尋和讀取不另收呼叫費。這類呼叫只計模型 token 費用。獨立文字搜尋與網頁讀取，各為每 1,000 次成功請求 US$0.75。檔案解析與 **OCR**（光學字元辨識）每 1,000 頁 US$0.225。
 
@@ -111,7 +111,7 @@ ollama pull qwen2.5:3b
 python -m pip install "openai>=3.5,<4"
 ```
 
-**雲端比較**用 Anthropic。範例指定的 Haiku 型號見 Path B。
+**雲端比較**用 Anthropic。以下安裝範圍保留 SDK 1.x，方便照著本章的 Haiku 4.5 範例練習。
 
 ```powershell
 $env:ANTHROPIC_API_KEY="貼上你的金鑰"
@@ -129,7 +129,7 @@ macOS／Linux 設定方式是 `export ANTHROPIC_API_KEY="貼上你的金鑰"`。
      + 輸出 tokens ÷ 1,000,000 × output price
 ```
 
-2026-08-27 查核時，Claude Haiku 4.5 是 `$1 / $5`（input / output，每百萬 tokens）。若一次請求用 2,000 input + 1,000 output，範例費用約 `$0.007`。工具迴圈會發出多次請求；每題先保留 `$0.05`、全章五輪實驗先設 `$1` provider spend limit。這是保守上限，不是帳單保證。
+依 2026-12-16 的[標準費率](https://platform.claude.com/docs/en/about-claude/pricing)，Claude Haiku 4.5 每百萬 tokens 的輸入和輸出費用分別是 `$1 / $5`。一次請求用 2,000 個輸入和 1,000 個輸出 tokens，約花 `$0.007`。一次工具迴圈可能送出多次請求。建議每題先預留 `$0.05`，全章五輪實驗以 `$1` 為預算，按實際用量調整。
 
 Path A 的 **API 費用是 `$0`**；仍會使用你的硬體、記憶體與電力。
 
@@ -361,7 +361,7 @@ Path A 的 API 費用是 `$0`；Path B 一輪先保留 `$0.05`。
 - **JSON mode** 通常只保證可解析成 JSON，不一定符合你的欄位規則。
 - **Structured Output** 會依供應商支援限制 schema 外形；仍可能遇到 refusal、截斷或語意錯誤。
 - **OpenAI strict mode** 要求每個 object 設 `additionalProperties: false`，並把 properties 全列為 required；Chat Completions 預設仍不是 strict。
-- **Anthropic strict tool use** 與 OpenAI 的 schema 格式、訊息格式不同，不要直接複製旗標名稱。
+- **Anthropic strict tool use** 也用 `strict: true`。在 Anthropic 工具定義裡，參數格式寫在 `input_schema`。執行前仍要檢查權限。
 - **Ollama／其他 compatible endpoint** 支援範圍取決於模型與版本。以固定 eval 驗證，不以「compatible」推論完全相同。
 
 想用 Python model 管理 schema，可看 [567-labs/instructor](https://github.com/567-labs/instructor)；想研究 constrained decoding，可看 [dottxt-ai/outlines](https://github.com/dottxt-ai/outlines)。不論使用哪一個，程式都要處理解析與語意錯誤。
@@ -522,7 +522,7 @@ python examples/stage-3/06-schema-design/test_anthropic.py
     </tr>
   </thead>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">官方核心文件</th><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works">Anthropic — How Tool Use Works</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>先看 client tool 的五步來回。</td><td>官方文件</td></tr>
+    <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">官方核心文件</th><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works">Anthropic — How Tool Use Works</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>找出程式收到 tool_use 後，怎麼把 tool_result 送回模型。</td><td>官方文件</td></tr>
     <tr><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls">Anthropic — Handle Tool Calls</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>看 call ID、result 與 <code>is_error</code>。</td><td>官方文件</td></tr>
     <tr><td><a href="https://docs.ollama.com/capabilities/tool-calling">Ollama — Tool Calling</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>照 single tool 和 agent loop 範例跑一次。</td><td>官方文件</td></tr>
     <tr><td><a href="https://developers.openai.com/api/docs/guides/function-calling">OpenAI — Function Calling</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>比較 function schema 與 strict mode。</td><td>官方文件</td></tr>
@@ -543,7 +543,7 @@ python examples/stage-3/06-schema-design/test_anthropic.py
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Framework／CodeAct 對照</th><td><a href="https://github.com/huggingface/smolagents">Hugging Face Smolagents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>完成 JSON-tool loop 後比較 CodeAct。</td><td>維護中；Apache-2.0</td></tr>
-    <tr><td><a href="https://github.com/QuantaLogic/quantalogic">QuantaLogic</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>需要第二個 CodeAct 實作時再看。</td><td>更新較慢（最後 push 2025-12）；Apache-2.0</td></tr>
+    <tr><td><a href="https://github.com/quantalogic/quantalogic">QuantaLogic</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>需要第二個 CodeAct 實作時再看。</td><td>更新較慢（最後 push 2026-10）；Apache-2.0</td></tr>
     <tr><td><a href="https://github.com/langchain-ai/react-agent">LangChain ReAct Agent</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>看 framework 如何包住自己寫過的 loop。</td><td>維護中；MIT</td></tr>
   </tbody>
   <tbody>
@@ -557,7 +557,7 @@ python examples/stage-3/06-schema-design/test_anthropic.py
 </table>
 </div>
 
-<small>資源查核：2026-08-27 UTC</small>
+<small>資源查核：2026-12-16 UTC</small>
 
 ## ✅ 進 Stage 4 前的自我檢查
 

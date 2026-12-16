@@ -2,7 +2,7 @@
 
 > [繁體中文](./07-multi-agent-production.md) | [简体中文](./07-multi-agent-production.zh-Hans.md) | **English**
 
-<!-- freshness: canonical=stages/07-multi-agent-production.md; verified_on=2026-09-13; scope=evals,observability,human-approval,persistence,recovery,orchestration,resources; max_age_days=90 -->
+<!-- freshness: canonical=stages/07-multi-agent-production.md; verified_on=2026-12-16; scope=evals,observability,human-approval,persistence,recovery,orchestration,resources; max_age_days=90 -->
 
 You ask an AI assistant to check three sources, write a summary and wait for your approval before sending it. The program stops just before it sends the summary. What happens when you restart it?
 
@@ -139,9 +139,11 @@ All four concepts apply to the same research assistant. If one source is missing
 
 </div>
 
-Eval checks the **Outcome** and **Trajectory**, then uses a **Grader** to decide whether the run meets the stated rules. Eval can make the Loop retry, make the Graph choose another route, or make the Harness stop. Putting a Harness and Eval together still does not create the Loop's rules for repeating and stopping.
+Find **Eval** at the bottom. The **Grader** asks two questions. Does the summary cite all three sources (**Outcome**)? Did a person approve it before sending (**Trajectory**)? Every route requires approval.
 
 ![Agent Harness is the work environment, Agent Loop is the repeat-and-check rhythm, Workflow Graph is the branching route, and Eval uses a Grader to check Outcome and Trajectory](../resources/diagrams/agent-production-relationship.en.png)
+
+Eval can make the Loop retry, make the Graph choose another route, or make the Harness stop. Putting a Harness and Eval together still does not create the Loop's rules for repeating and stopping.
 
 The learning order is [Stage 3 Agent Loop](03-tool-use-and-hello-agent.en.md) → [Stage 4 Workflow Graph / Agent Framework](04-agent-frameworks.en.md) → safe production integration in this chapter. **Loop Engineering** is an emerging label used by IBM. Usage of **Graph Engineering** still varies.
 
@@ -221,7 +223,7 @@ Outside writing sometimes calls this engineering work **Graph Engineering**. The
 - `max_concurrent_subagents` defaults to 3 active subagents across the tree and excludes the root. Concurrency settings, total agents, and tree depth have no fixed cap; delegation can add tokens. `max_tool_calls`, `reasoning.summary`, and `/responses/compact` are unsupported; server-side automatic compaction runs independently for each Agent.
 - The API executes hosted collaboration; your application executes custom function calls. Separate contexts do not isolate tool permissions: the application must still approve sensitive tools and enforce budgets and stop conditions.
 
-<small>Responses Multi-agent models checked · 2026-12-11 UTC</small>
+<small>Responses Multi-agent models checked · 2026-12-16 UTC</small>
 
 - [Google Managed Agents](https://aistudio.google.com/docs/antigravity-agent#model-selection) offers Antigravity in Public Preview. `antigravity-preview-09-2026` defaults to Gemini 4 Hydrogen. It provides a managed Linux sandbox, files preserved across interactions, code execution, custom functions, and remote MCP.
 - Outbound network access is unrestricted by default; set an allowlist and minimal tool permissions. Search and URL fetching do not imply GUI browser control; `computer_use` is unsupported. A sandbox still needs this chapter's Evals, approval, and recovery.
@@ -257,9 +259,9 @@ Next, create a complete **Eval Case**. It is like an exam question that also inc
 
 </div>
 
-![A complete Eval Case includes Input, Initial State, Success Criteria, Forbidden Actions, Optional Reference Answer, Grader, and Case Metadata; Input is only one part](../resources/diagrams/eval-case-anatomy.en.png)
+![A complete Eval Case includes Input, Initial State, Success Criteria, Forbidden Actions, Optional Reference Answer, Grader, and Case Metadata. Input is only one part](../resources/diagrams/eval-case-anatomy.en.png)
 
-Several complete cases form an **Eval Suite**. Version the Suite so you know whether this run and the last run used the same exam.
+Compare Success Criteria and Forbidden Actions in the top row. A summary with all three citations still fails if the agent sends it without approval. The lower row groups complete cases into an **Eval Suite**. Record the version so you can tell whether two runs used the same cases.
 
 This project calls a human-reviewed, reusable collection of complete cases a **Reviewed Eval Set**. Other sources may say **Golden Set** or **Reference Set**, but these labels do not have one shared definition across vendors. Check whether a source means questions, answers, criteria, or the whole collection.
 
@@ -461,7 +463,7 @@ Ask five questions before trusting a score:
 - [SWE-bench](https://www.swebench.com/): real software issues.
 - [Terminal-Bench](https://www.tbench.ai/): terminal tasks; use the official entry point to select a dataset and the [Harbor](https://docs.harborframework.com/) execution setup. The [1.x repository](https://github.com/harbor-framework/terminal-bench-1) is a legacy entry point for reproducing older results.
 - [OSWorld](https://github.com/xlang-ai/OSWorld): desktop-environment tasks.
-- [τ-bench](https://github.com/sierra-research/tau2-bench): tools and multi-turn interaction; the same repository now includes τ³ voice and knowledge tasks. Use a fixed release, domain, and task split; `banking_knowledge` scores before and after the v1.0.1 fixes are not directly comparable.
+- [τ-bench](https://github.com/sierra-research/tau2-bench): tools and multi-turn interaction; the same repository now includes τ³ voice and knowledge tasks. Use a fixed release, domain, and task split; `banking_knowledge` scores before and after the v1.0.1 fixes are not directly comparable. Report v2.0 and v1.0.1 separately. Even the English runs use different inputs and defaults.
 - [GAIA](https://huggingface.co/gaia-benchmark): general-assistant tasks.
 
 Before comparing, record the dataset/task split, harness commit, grader version, model settings, and trial count; do not combine results from different versions into one ranking.
@@ -512,7 +514,7 @@ Choose by purpose. These ratings are separate from GitHub stars. Try OpenAI Resp
   </tbody>
 </table>
 
-<small>Existing resources reviewed: 2026-09-13 UTC; new docs reviewed: 2026-12-03 UTC</small>
+<small>Official documentation and project status checked on 2026-12-16 UTC.</small>
 
 ## ✅ Self-Check After Stage 7
 

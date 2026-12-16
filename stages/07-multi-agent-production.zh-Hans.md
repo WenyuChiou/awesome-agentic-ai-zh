@@ -2,7 +2,7 @@
 
 > [繁體中文](./07-multi-agent-production.md) | **简体中文** | [English](./07-multi-agent-production.en.md)
 
-<!-- freshness: canonical=stages/07-multi-agent-production.md; verified_on=2026-09-13; scope=evals,observability,human-approval,persistence,recovery,orchestration,resources; max_age_days=90 -->
+<!-- freshness: canonical=stages/07-multi-agent-production.md; verified_on=2026-12-16; scope=evals,observability,human-approval,persistence,recovery,orchestration,resources; max_age_days=90 -->
 
 AI 助手查了三个来源，写好摘要等你批准。发送前程序突然中断，重启后会怎样？
 
@@ -140,9 +140,11 @@ Docker 还不熟也可以开始；先做四个核心练习，再为核心练习 
 
 </div>
 
-Eval 会检查 **Outcome**、**Trajectory**，再由 **Grader** 依规则判断是否合格。Eval 可以让 Loop 重试、让 Graph 换路，或要求 Harness 停止；但把 Harness 和 Eval 放在一起，仍不会自动产生“何时重复、何时停止”的 Loop。
+看图下方的 **Eval**。**Grader** 检查两件事。摘要引用了三个来源吗（**Outcome**）？发送前有人批准吗（**Trajectory**）？每条路线都要先批准才能发送。
 
 ![Agent Harness 是工作环境，Agent Loop 是反复做与看的节奏，Workflow Graph 是带分支的路线，Eval 用 Grader 检查 Outcome 与 Trajectory](../resources/diagrams/agent-production-relationship.zh-Hans.png)
+
+Eval 可以让 Loop 重试、让 Graph 换路，或要求 Harness 停止。把 Harness 和 Eval 放在一起，仍不会自动产生“何时重复、何时停止”的 Loop。
 
 学习顺序是 [Stage 3 的 Agent Loop](03-tool-use-and-hello-agent.zh-Hans.md) → [Stage 4 的 Workflow Graph／Agent Framework](04-agent-frameworks.zh-Hans.md) → 本章的安全上线集成。**Loop Engineering** 是 IBM 使用的新兴说法。**Graph Engineering** 的用法还不统一。
 
@@ -224,7 +226,7 @@ Agent Loop 负责“要不要再做一次”。Workflow Graph 负责“接下来
 - `max_concurrent_subagents` 默认为 3，计算整棵树的活跃 subagent，不含 root。并行设置、总数与树深没有固定上限；分工可能增加 token。`max_tool_calls` 不支持。`reasoning.summary` 与 `/responses/compact` 也不支持。各 Agent 改用独立的 server-side 自动 compaction。
 - Hosted collaboration 由 API 运行；自定义 function call 仍由应用程序运行。Context 分开不代表工具权限隔离；应用程序仍须批准敏感工具，并限制成本与停止条件。
 
-<small>Responses Multi-agent 支持型号核查 · 2026-12-11 UTC</small>
+<small>Responses Multi-agent 支持型号核查 · 2026-12-16 UTC</small>
 
 - [Google Managed Agents](https://aistudio.google.com/docs/antigravity-agent#model-selection) 的 Antigravity 是 Public Preview。`antigravity-preview-09-2026` 默认用 Gemini 4 Hydrogen。提供托管 Linux sandbox 与跨 interaction 保留的文件。也有程序运行、自定义 function 与 remote MCP。
 - 网络默认不限对外连接；先设 allowlist 与最小工具权限。搜索与 URL 获取不代表 GUI 浏览器控制；目前 `computer_use` 不支持。Sandbox 也不能取代本章的 Eval、批准与恢复。
@@ -261,9 +263,9 @@ Eval 不是一个分数，也不是等系统做完才补的报表。它先写清
 
 </div>
 
-![完整 Eval Case 包含 Input、Initial State、Success Criteria、Forbidden Actions、Optional Reference Answer、Grader 与 Case Metadata；Input 只是其中一格](../resources/diagrams/eval-case-anatomy.zh-Hans.png)
+![完整 Eval Case 包含 Input、Initial State、Success Criteria、Forbidden Actions、Optional Reference Answer、Grader 与 Case Metadata。Input 只是其中一格](../resources/diagrams/eval-case-anatomy.zh-Hans.png)
 
-把多个完整案例放在一起，叫做 **Eval Suite（评测组）**。替 Suite 留下版本，才能知道这次和上次是不是在考同一份题目。
+试着对照上排的“成功条件”和“禁止行为”。摘要附齐了三个来源，却擅自发出，这一题仍然不合格。下排把多个完整案例组成 **Eval Suite（评测组）**。记下版本，才能确认两次用的是同一组题目。
 
 经人检查、可重复使用的完整案例集合，本项目称为 **Reviewed Eval Set（已审查评测集）**。外部数据有时写 **Golden Set** 或 **Reference Set**，但这些名称没有跨供应商一致定义。看到它们时，要回到来源确认它是在说题目、答案、标准，还是整套数据。
 
@@ -465,7 +467,7 @@ python test.py
 - [SWE-bench](https://www.swebench.com/)：真实软件问题。
 - [Terminal-Bench](https://www.tbench.ai/)：终端任务；从官方入口选数据集与 [Harbor](https://docs.harborframework.com/) 执行方式。[1.x repository](https://github.com/harbor-framework/terminal-bench-1) 是旧版入口，重现旧结果时才依该版本操作。
 - [OSWorld](https://github.com/xlang-ai/OSWorld)：桌面环境操作。
-- [τ-bench](https://github.com/sierra-research/tau2-bench)：工具与多轮互动；同一 repository 已包含 τ³ 的语音与知识任务。先固定 release、domain 与 task split；`banking_knowledge` 在 v1.0.1 修正前后的分数不可直接比较。
+- [τ-bench](https://github.com/sierra-research/tau2-bench)：工具与多轮互动；同一 repository 已包含 τ³ 的语音与知识任务。先固定 release、domain 与 task split；`banking_knowledge` 在 v1.0.1 修正前后的分数不可直接比较。即使只比较英文任务，v2.0 和 v1.0.1 的输入与默认设置也有差异，应分别报告。
 - [GAIA](https://huggingface.co/gaia-benchmark)：一般助理任务。
 
 比较前记录 dataset／task split、harness commit、grader 版本、模型设置与 trial 次数；版本不同时不要直接拼成同一张排名表。
@@ -516,7 +518,7 @@ python test.py
   </tbody>
 </table>
 
-<small>既有核查：2026-09-13 UTC；新文档核查：2026-12-03 UTC</small>
+<small>官方文档和项目状态核查于 2026-12-16 UTC。</small>
 
 ## ✅ Stage 7 之后的自我检查
 

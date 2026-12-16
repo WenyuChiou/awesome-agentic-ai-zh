@@ -76,7 +76,7 @@ Agent 通过操作界面获取信息、执行操作。想查资料，可以用�
 1. [**Anthropic Computer Use tool**](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool)：看懂“模型提出动作，应用程序执行”。
 2. [**Anthropic Browser Use tool**](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool) 看 Agent 怎么按名称查找网页上的按钮，以及找不到时怎么改用截图定位。
 3. [OpenAI Computer Use guide](https://developers.openai.com/api/docs/guides/tools-computer-use)：看 GA tool 和安全边界。
-4. [**OpenAI Agents SDK Sandbox guide**](https://openai.github.io/openai-agents-python/sandbox/guide/)：只在要做可变工作区时读；Sandbox Agents 仍是 Beta。
+4. [**OpenAI Agents SDK Sandbox guide**](https://openai.github.io/openai-agents-python/sandbox/guide/) 说明 Sandbox Agents 如何保存工作区，方便下次接着做。
 
 ## 🧭 先选最小的界面
 
@@ -91,11 +91,11 @@ Agent 通过操作界面获取信息、执行操作。想查资料，可以用�
 
 </div>
 
-> **正式 API 或 typed tool 优先。** 如果服务已经提供清楚的 API，就先用 API；GUI 操作是必要时的 fallback，不是比较聪明的捷径。
+> **正式 API 或 typed tool 优先。** 先看服务有没有提供能完成任务的工具。只有必须操作屏幕时，才需要让助手控制图形界面。
 
-![Search、Browser Use、Computer Use 与 Sandbox 的选择顺序](../resources/diagrams/interface-choice-map.zh-Hans.png)
+![按任务选接口。查公开资料用 Search／Fetch，操作网页用 Browser Use，跨桌面程序用 Computer Use，运行程序或修改文件用 Sandbox。](../resources/diagrams/interface-choice-map.zh-Hans.png)
 
-先想想任务需要哪些操作，再从图中的四个选项中挑出能完成任务、所需权限最少的界面。只想点击网页上的按钮，用浏览器就够了。
+图中四条分支各有用途。只想查展览时间，试试左边的 Search／Fetch。要在网页上点击日期才能看到场次，才用旁边的 Browser Use。用能完成任务的最小权限就好。
 
 <a id="-computer-use--屏幕级智能体"></a>
 <a id="心智模型--工作流与原因"></a>
@@ -115,7 +115,7 @@ Agent 通过操作界面获取信息、执行操作。想查资料，可以用�
 
 Anthropic 现行 <code>computer_toolset_20260801</code> 是 client toolset；它提供 screenshot、click、type 等 member tools，但每个 call 都由你的应用程序执行。[官方文档](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool)
 
-OpenAI 新集成使用 Responses API 的 <code>tools=[{"type": "computer"}]</code>。<code>computer-use-preview</code> 与 <code>computer_use_preview</code> 已 deprecated，只留给旧集成迁移；现行响应可以带批量 <code>actions[]</code>。[官方文档](https://developers.openai.com/api/docs/guides/tools-computer-use)
+OpenAI 的 Responses API 使用 <code>tools=[{"type": "computer"}]</code>。一次响应可包含多个动作 <code>actions[]</code>。[旧模型停用公告](https://developers.openai.com/api/docs/deprecations)列出 <code>computer-use-preview</code> 已于 2026-07-23 停用。如果旧程序还在使用已弃用（deprecated）的 <code>computer_use_preview</code> 格式，请按[官方文档](https://developers.openai.com/api/docs/guides/tools-computer-use)迁移。
 
 不要把界面绑死在一个 model ID：同一份官方页面的现行示例与 migration 表可能更新速度不同。教材锁定 tool contract，model 依实现当天文档选择。
 
@@ -192,7 +192,7 @@ OpenAI 新集成使用 Responses API 的 <code>tools=[{"type": "computer"}]</cod
 
 </div>
 
-OpenAI Agents SDK 的 <code>SandboxAgent</code>、<code>Manifest</code> 与 <code>SandboxRunConfig</code> 把 agent 定义、新工作区契约与每次 run 的 sandbox 选择分开；这个区域仍是 Beta。[官方文档](https://openai.github.io/openai-agents-python/sandbox/guide/)
+在 [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/sandbox/guide/) 中，<code>SandboxAgent</code> 定义助手，<code>Manifest</code> 列出新工作区需要的内容，<code>SandboxRunConfig</code> 指定这次如何运行。实际能访问哪些文件和网络，取决于后端（backend）和配置。
 
 不要只看启动速度。还要比较 filesystem 边界、network policy、secret 注入、lifecycle、snapshot、日志、区域、价格与失败后清理。[Modal Sandboxes](https://modal.com/docs/guide/sandboxes) 也明确写出不同网络与 runtime 设置，不能把所有 provider 当成同一种隔离。
 
@@ -211,9 +211,9 @@ OpenAI Agents SDK 的 <code>SandboxAgent</code>、<code>Manifest</code> 与 <cod
 
 </div>
 
-![Agent 动作前后的四道安全检查](../resources/diagrams/agent-guardrail-patterns.zh-Hans.png)
+![先隔离环境，再限制网站、文件和动作。敏感操作要先获得批准，事后核对结果并留下记录。](../resources/diagrams/agent-guardrail-patterns.zh-Hans.png)
 
-四道检查要一起设计，但不是固定的嵌套技术层。每一次 action 都可能被其中一项或多项挡下。
+比如，助手只获准查场次，网页却要求登录。看图中第 2、3 格，这时要停下来告知用户。即使网站在允许列表中，也要另外取得登录许可。第 4 格要记下停在哪一步以及原因。
 
 <a id="-track-a-如何使用cli-高级用户视角"></a>
 <a id="1-在-claude-code-内接入-computer-use--browser-mcp"></a>
@@ -250,7 +250,7 @@ Gemini in Chrome 的官方 help 仍写明 **gradual rollout**，不是每位用�
 2. Web agent loop：从 [browser-use](https://github.com/browser-use/browser-use) 开始，但先用测试网站与新 profile。
 3. MCP browser executor：用 [Playwright MCP](https://github.com/microsoft/playwright-mcp)，在 client 端限制 origin 与权限。
 4. 隔离 code：用 [E2B](https://github.com/e2b-dev/E2B) 或自己控制的 container，先关网络、缩小 workspace。
-5. Stateful workspace agent：再读 [OpenAI Sandbox Agents](https://openai.github.io/openai-agents-python/sandbox/guide/)；它仍是 Beta，API 可能变化。
+5. 需要下次接着做时，再读 [OpenAI Sandbox Agents](https://openai.github.io/openai-agents-python/sandbox/guide/)，确认工作区会保留哪些文件。
 
 无论选哪个示例，都要先评估风险，明确哪些操作可以执行、哪些要先请人批准。设置超时和回合上限，执行后核对结果并清理工作环境。这些决定都得由你来做。
 
@@ -343,9 +343,9 @@ print("policy checks passed")
 
 [Brave 的研究](https://brave.com/blog/indirect-prompt-injection/)显示，恶意指令可以藏在 agent 正在读的网页内容里。这不是只属于某一个 browser 的 bug；任何会读不可信内容又能采取 action 的 agent 都要防护。
 
-[Perplexity 的 BrowseSafe 响应](https://www.perplexity.ai/hub/blog/browsesafe)说明其防御方向，但供应商 classifier 不能取代 isolation、allowlist、approval 与验证。
+[Perplexity 的 BrowseSafe 研究说明](https://www.perplexity.ai/hub/blog/browsesafe)和[原始论文](https://arxiv.org/abs/2511.20597)介绍了如何检测网页中的恶意指令。即使有分类器，仍要隔离环境、限制权限、获得批准并验证结果。
 
-Amazon 案件也不能简化成“某 browser 被全面禁止访问 Amazon”。[第九巡回上诉法院 2026-08-04 意见](https://cdn.ca9.uscourts.gov/datastore/opinions/2026/08/04/26-1444.pdf)讨论的是 district court 针对 password-protected Amazon sections 的 preliminary injunction；[地方法院的裁定（GovInfo）](https://www.govinfo.gov/content/pkg/USCOURTS-cand-3_25-cv-09514/pdf/USCOURTS-cand-3_25-cv-09514-0.pdf)提供更完整的范围。这是诉讼背景，不是法律建议，也不是所有网站的通用产品状态。
+在 Amazon 与 Perplexity 的诉讼中，[地方法院的初步禁令](https://www.govinfo.gov/content/pkg/USCOURTS-cand-3_25-cv-09514/pdf/USCOURTS-cand-3_25-cv-09514-0.pdf)涉及 Amazon 需要密码才能访问的区域。[第九巡回上诉法院于 2026-08-04 撤销该禁令，发回重审](https://cdn.ca9.uscourts.gov/datastore/opinions/2026/08/04/26-1444.pdf)。这是特定案件的诉讼进展，不能用来判断其他网站是否允许自动化操作。以上仅供了解背景，无意提供法律建议。
 
 </details>
 
@@ -374,7 +374,7 @@ Amazon 案件也不能简化成“某 browser 被全面禁止访问 Amazon”。
 <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">官方界面文档</th><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool">Anthropic Computer Use tool</a></td><td>理解 desktop action loop。</td><td>client toolset；executor 由应用程序提供。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool">Anthropic Browser Use tool</a></td><td>任务留在网页内。</td><td>client toolset；需要自备受控 browser。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://developers.openai.com/api/docs/guides/tools-computer-use">OpenAI Computer Use guide</a></td><td>实现 GA computer tool。</td><td>旧 preview shape 已 deprecated。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://openai.github.io/openai-agents-python/sandbox/guide/">OpenAI Agents SDK Sandbox guide</a></td><td>需要 stateful workspace。</td><td>Sandbox Agents 是 Beta。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://openai.github.io/openai-agents-python/sandbox/guide/">OpenAI Agents SDK Sandbox guide</a></td><td>需要 stateful workspace。</td><td>Sandbox Agents 的隔离程度取决于后端和配置。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://support.google.com/chrome/answer/16283624?hl=en">Google Chrome Help：Gemini in Chrome</a></td><td>确认自己的账号是否可用。</td><td>gradual rollout；平台与地区有限制。</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
@@ -387,7 +387,7 @@ Amazon 案件也不能简化成“某 browser 被全面禁止访问 Amazon”。
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Sandbox／runtime</th><td><a href="https://github.com/e2b-dev/E2B">E2B</a></td><td>agent 需要远程 code workspace。</td><td>Apache-2.0 repo；托管服务另有费用与政策。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://github.com/cloudflare/sandbox-sdk">sandbox-sdk</a></td><td>在 Workers／Containers 上执行隔离 code。</td><td>Apache-2.0；Beta，API 在 v1.0 前可能变化。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://github.com/cloudflare/sandbox-sdk">sandbox-sdk</a></td><td>在 Workers／Containers 上执行隔离 code。</td><td>Apache-2.0。v1.0 改由你编写的 Durable Object 启动容器，其调度策略仍为 Beta。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://modal.com/docs/guide/sandboxes">Modal Sandboxes</a></td><td>需要托管 container 与 runtime controls。</td><td>网络默认值与 Beta／VM 功能要依当日文档设置。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://vercel.com/docs/sandbox">Vercel Sandbox</a></td><td>已经在 Vercel 生态建立隔离执行。</td><td>核对 runtime、region、network 与价格。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 </tbody>
@@ -404,7 +404,7 @@ Amazon 案件也不能简化成“某 browser 被全面禁止访问 Amazon”。
 </tbody>
 </table>
 
-<small>内容核查：原有 21 项沿用 2026-08-28 UTC 核查日期；Cortex README 中 typed MCP tools 与 gRPC schema 限制的说明于 2026-10-13 UTC 核查。GitHub repository metadata snapshot 另于 2026-10-13 UTC 核查。UI-TARS-desktop 的归档状态于 2026-11-25 UTC 核查。星号是本项目的教学推荐度，不是 GitHub stars。</small>
+<small>官方文档、研究与 GitHub 项目资料核查于 2026-12-16 UTC。星号代表本项目的教学推荐度。</small>
 
 OmniParser 的 weights 要逐版本读：<code>icon_detect_v3</code> 使用 MIT 授权的 YOLOv9 实现；较早的 Ultralytics detectors 保留 AGPL；caption models 使用 MIT。它们都不是 repository CC-BY-4.0 授权的同义词。
 
@@ -438,4 +438,4 @@ Voice agent 让模型听与说；VLA（Vision-Language-Action）让模型看见�
 <a id="-stage-8-之后的自我检查"></a>
 <a id="接下来"></a>
 
-<!-- freshness: canonical=stages/08-agent-interfaces.md; verified_on=2026-08-28; scope=computer-use,browser-use,sandboxes,availability,benchmarks,security; max_age_days=90 -->
+<!-- freshness: canonical=stages/08-agent-interfaces.md; verified_on=2026-12-16; scope=computer-use,browser-use,sandboxes,availability,benchmarks,security; max_age_days=90 -->

@@ -1,0 +1,62 @@
+// Reuse the translated headings. Keep the original cells, links and reading order.
+(() => {
+  function labelRows(table) {
+    if (!table.tHead || table.tHead.rows.length !== 1 || table.tFoot ||
+        table.querySelector("table, [colspan]")) return;
+    const headings = [...table.tHead.rows[0].cells];
+    const labels = headings.map(cell => cell.textContent.trim());
+    // A comparison can leave the top-left corner blank above its row names.
+    if (labels.length < 2 || labels.slice(1).some(label => !label)) return;
+
+    // The teaching tables may share a category down the first column.
+    // Leave other span layouts scrollable rather than guessing a label.
+    const fields = [];
+    for (const body of table.tBodies) {
+      let remaining = 0;
+      for (const row of body.rows) {
+        const offset = remaining > 0 ? 1 : 0;
+        if (row.cells.length + offset !== labels.length) return;
+        if (remaining) remaining--;
+        for (const cell of row.cells) {
+          const column = cell.cellIndex + offset;
+          if (cell.rowSpan !== 1) {
+            if (column || !cell.rowSpan || cell.scope !== "rowgroup") return;
+            remaining = cell.rowSpan - 1;
+          }
+          fields.push([cell, column]);
+        }
+      }
+      if (remaining) return;
+    }
+
+    table.dataset.readingTable = String(labels.length);
+    if (labels.length === 2) return;
+    // Explicit roles preserve the table relationships when CSS stacks the rows.
+    table.setAttribute("role", "table");
+    for (const group of [table.tHead, ...table.tBodies]) {
+      group.setAttribute("role", "rowgroup");
+      for (const row of group.rows) row.setAttribute("role", "row");
+    }
+    for (const th of headings) th.setAttribute("role", "columnheader");
+    for (const [cell, column] of fields) {
+      cell.setAttribute("role", cell.tagName === "TH" ? "rowheader" : "cell");
+      if (column === 0) continue;
+      const label = document.createElement("span");
+      label.setAttribute("aria-hidden", "true");
+      label.dataset.readingLabel = "";
+      label.textContent = labels[column];
+      cell.prepend(label);
+    }
+  }
+
+  function prepare() {
+    for (const table of document.querySelectorAll("article.md-typeset table:not([class]):not([data-reading-table])")) {
+      if (!table.hasAttribute("data-model-family") && !table.closest('[class^="reader-"], [class*=" reader-"]')) {
+        labelRows(table);
+      }
+    }
+  }
+  if (typeof document$ !== "undefined") document$.subscribe(prepare);
+  else if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", prepare, { once: true });
+  else prepare();
+})();

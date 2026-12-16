@@ -4,7 +4,7 @@
 
 [繁體中文](advanced-rag.md) | [English](advanced-rag.en.md) | [简体中文](advanced-rag.zh-Hans.md)
 
-<!-- freshness: canonical=resources/advanced-rag.md; verified_on=2026-08-30; scope=rag,retrieval,reranking,graph-rag,evaluation,project-status; max_age_days=90 -->
+<!-- freshness: canonical=resources/advanced-rag.md; verified_on=2026-12-16; scope=rag,retrieval,reranking,graph-rag,evaluation,project-status; max_age_days=90 -->
 
 ← [回到 Stage 6：RAG 與 Memory](../stages/06-memory-rag.md)
 
@@ -87,7 +87,7 @@
 - **Chunking（切分資料）**：先按標題與段落切。再比較固定長度（fixed-size）、先找小段再帶回大段（parent-child），或按意思分段（semantic chunking）。
 - **Metadata Filter（附加資料篩選）**：用片段的產品名稱、日期或權限等標籤縮小範圍。先確認篩選沒有擋掉正確資料。
 - **Hybrid Search**：BM25 補字詞匹配，向量搜尋補意思相近的內容；先測合併後是否真的找得更多。
-- **Reranking** 不會創造新文件；它只把已找回的候選重新排列。
+- **Reranking（重新排序）** 只能調整已找到的段落。假設正確公告排在第 8，卻只把前 5 段交給排序器，它就看不到公告。先確認公告有進入候選清單，再調整排名。
 
 文件也會提到 <strong>dense（密集向量）</strong>與 **sparse（稀疏向量）**：前者通常大多數位置有數值，後者多數位置是零。<strong>Fusion（融合）</strong>是合併不同搜尋的分數或排名。向量的疏密本身不保證搜尋品質。
 
@@ -169,7 +169,7 @@
 
 評分代表「對這張學習地圖的教學價值」，不是專案品質排行榜。先選一個框架、一個資料層與一個評測工具。
 
-<small>資料查核：2026-08-30 UTC</small>
+<small>資料與專案狀態查核於 2026-12-16 UTC。</small>
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="精選專案與學習資源">
 <table align="center">
@@ -182,7 +182,7 @@
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle" width="80">搜尋與圖</th><td><div data-field="entry"><strong><a href="https://github.com/qdrant/qdrant">Qdrant</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>適合誰：</strong> 要合併密集與稀疏向量搜尋</div><div data-field="learn"><strong>能學什麼：</strong> 合併搜尋結果與篩選資料</div></td><td><div data-field="status"><strong>狀態／限制：</strong> Apache-2.0；需規劃服務與備份</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://github.com/tobi/qmd">QMD</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>適合誰：</strong> 想在自己的電腦找筆記</div><div data-field="learn"><strong>能學什麼：</strong> 用同一批筆記比較關鍵字、語意與混合搜尋</div></td><td><div data-field="status"><strong>狀態／限制：</strong> MIT。首次用到本機模型時須下載。<br><small>查核：2026-11-19 UTC</small></div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://github.com/tobi/qmd">QMD</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>適合誰：</strong> 想在自己的電腦找筆記</div><div data-field="learn"><strong>能學什麼：</strong> 用同一批筆記比較關鍵字、語意與混合搜尋</div></td><td><div data-field="status"><strong>狀態／限制：</strong> MIT。首次用到本機模型時須下載。<br><small>查核：2026-12-16 UTC</small></div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://github.com/pgvector/pgvector">pgvector</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>適合誰：</strong> 已使用 PostgreSQL 的團隊</div><div data-field="learn"><strong>能學什麼：</strong> 在同一資料庫做文字與向量搜尋</div></td><td><div data-field="status"><strong>狀態／限制：</strong> 仍需索引與查詢調校</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://github.com/microsoft/graphrag">Microsoft GraphRAG</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>適合誰：</strong> 研究跨文件關係的讀者</div><div data-field="learn"><strong>能學什麼：</strong> 實體關係、局部與整體主題搜尋</div></td><td><div data-field="status"><strong>狀態／限制：</strong> MIT；維護模式、建索引成本高</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://github.com/HKUDS/LightRAG">LightRAG</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>適合誰：</strong> 比較以關係圖找證據的讀者</div><div data-field="learn"><strong>能學什麼：</strong> 關係圖與向量搜尋</div></td><td><div data-field="status"><strong>狀態／限制：</strong> MIT；架構不同於 Microsoft GraphRAG</div></td></tr>

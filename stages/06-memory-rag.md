@@ -2,7 +2,7 @@
 
 > **繁體中文** | [简体中文](./06-memory-rag.zh-Hans.md) | [English](./06-memory-rag.en.md)
 
-<!-- freshness: canonical=stages/06-memory-rag.md; verified_on=2026-08-30; scope=rag,retrieval,embeddings,vector-stores,memory,evaluation,project-status; max_age_days=90 -->
+<!-- freshness: canonical=stages/06-memory-rag.md; verified_on=2026-12-16; scope=rag,retrieval,embeddings,vector-stores,memory,evaluation,project-status; max_age_days=90 -->
 
 <a id="stage-6--rag-與-memory先找資料再記住重要的事"></a>
 
@@ -52,7 +52,9 @@
 </table>
 </div>
 
-![RAG 取回外部證據；Memory 寫入並讀回重要狀態](../resources/diagrams/rag-memory-map.png)
+![先把文件切段、建立索引。RAG 找出證據並附上來源，Memory 只保留下次會用到的資訊。](../resources/diagrams/rag-memory-map.png)
+
+假設星光館改了開館時間。左上方的知識庫要更新公告，右上方的 RAG 要查新公告。下方的 Memory 仍可沿用你同意保存的偏好「先說時間，再列出處」。
 
 ### 一張表先選對方法
 
@@ -208,6 +210,8 @@ python starter.py
 
 ![RAG 先整理資料；問題來時再取回候選、整理證據並附來源回答](../resources/diagrams/rag-pipeline-overview.png)
 
+先沿著上排看公告怎麼存進資料庫，再沿著下排找出支持「週二上午 9 點」的原句。第一次練習可以先跳過虛線框。
+
 <div class="reader-table-picker" align="center" markdown="1">
 
 | 步驟 | 要做什麼 | 以星光館為例 |
@@ -287,7 +291,7 @@ python starter.py
 </table>
 </div>
 
-<small>資料查核：2026-08-30 UTC</small>
+<small>資料與專案狀態查核於 2026-12-16 UTC。</small>
 
 <a id="stage6-check"></a>
 

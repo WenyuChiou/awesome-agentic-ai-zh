@@ -3397,14 +3397,11 @@
         "tag": "0.16.8",
         "published_at": "2026-05-14T17:14:24Z"
       },
-      "reference_count": 9,
+      "reference_count": 6,
       "sources": [
         "resources/agent-memory.en.md",
         "resources/agent-memory.md",
-        "resources/agent-memory.zh-Hans.md",
-        "stages/04-agent-frameworks.en.md",
-        "stages/04-agent-frameworks.md",
-        "stages/04-agent-frameworks.zh-Hans.md"
+        "resources/agent-memory.zh-Hans.md"
       ]
     },
     "letta-ai/letta-code": {
@@ -3425,14 +3422,17 @@
         "tag": "v0.34.101",
         "published_at": "2026-12-15T09:57:04Z"
       },
-      "reference_count": 9,
+      "reference_count": 12,
       "sources": [
         "examples/stage-6/05-long-term-memory/README.en.md",
         "examples/stage-6/05-long-term-memory/README.md",
         "examples/stage-6/05-long-term-memory/README.zh-Hans.md",
         "resources/agent-memory.en.md",
         "resources/agent-memory.md",
-        "resources/agent-memory.zh-Hans.md"
+        "resources/agent-memory.zh-Hans.md",
+        "stages/04-agent-frameworks.en.md",
+        "stages/04-agent-frameworks.md",
+        "stages/04-agent-frameworks.zh-Hans.md"
       ]
     },
     "liaokongvfx/langchain-chinese-getting-started-guide": {

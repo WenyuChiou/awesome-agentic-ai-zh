@@ -6,7 +6,7 @@
 
 > [← 回主路线 README](../README.zh-Hans.md)
 
-<!-- freshness: canonical=examples/README.md; verified_on=2026-08-31; scope=example-inventory,local-model-tags,download-sizes,sdk-entry-points; max_age_days=90 -->
+<!-- freshness: canonical=examples/README.md; verified_on=2026-12-16; scope=example-inventory,local-model-tags,download-sizes,sdk-entry-points; max_age_days=90 -->
 
 在章节里读过一个观念，来这里动手试一次。先挑一题，从它的 README 开始。只装这题需要的工具就好。
 
@@ -48,7 +48,7 @@
 
 ## 🛠 第一次运行：先跑不花模型费用的测试
 
-下面这个范例有完整的 `test.py`。先复制这三行：
+从项目根目录打开终端。下面的示例有完整的 `test.py`，先运行这三行。
 
 ```powershell
 cd examples/stage-3/01-function-calling
@@ -73,9 +73,10 @@ python test.py
 
 ### Path A：Ollama
 
+先打开 Ollama。如果用命令启动服务，在另一个终端运行 `ollama serve` 并保持开启。回到刚才运行测试的终端，执行下面两行。
+
 ```powershell
 ollama pull qwen2.5:3b
-ollama serve
 python starter.py
 ```
 
@@ -83,8 +84,10 @@ python starter.py
 
 ### Path B：Anthropic API
 
+先确认预算。等 PowerShell 提示输入时再粘贴练习用的密钥，避免写入命令历史。
+
 ```powershell
-$env:ANTHROPIC_API_KEY = "your-key"
+$env:ANTHROPIC_API_KEY = [System.Net.NetworkCredential]::new("", (Read-Host "ANTHROPIC_API_KEY" -AsSecureString)).Password
 python starter_anthropic.py
 ```
 
@@ -113,17 +116,19 @@ python starter_anthropic.py
 
 ## 🧠 本地模型怎么选
 
-模型不是“越新就一定越适合”。先用题目指定的 tag，再跑固定测试。下载大小以 Ollama 官方 tag 页面在 **2026-08-31 UTC** 的显示为准。
+先用题目指定的 tag。下表是 Ollama 官方标签页在 **2026-12-16 UTC** 显示的下载大小，运行时需要的内存会因设置而异。
 
 <div align="center" markdown="1">
 
 | 范围 | 默认 tag | 官方显示下载大小 | 为什么 |
 |:---|:---|---:|:---|
-| Stage 1–2 | [`gemma4:e4b`](https://ollama.com/library/gemma4:e4b) | 9.6 GB | 纯对话和 Prompt 练习 |
+| Stage 1–2 | [`gemma4:e4b`](https://ollama.com/library/gemma4:e4b) | 9.5 GB | 纯对话和 Prompt 练习 |
 | Stage 3–6 | [`qwen2.5:3b`](https://ollama.com/library/qwen2.5:3b) | 1.9 GB | 当前范例的工具调用练习默认值 |
-| Stage 7 | [`qwen3.5:4b`](https://ollama.com/library/qwen3.5:4b) | 3.4 GB | 评测、观测和部署的模型路径；`06-safe-execution` 不需要模型 |
+| Stage 7 | [`qwen3.5:4b`](https://ollama.com/library/qwen3.5:4b) | 4.0 GB | 评测、观测和部署的模型路径；`06-safe-execution` 不需要模型 |
 
 </div>
+
+**Stage 6 前三题**练习文本向量、检索和切分，第 4 题才用语言模型生成答案。第 1 题的 Path B 用 OpenAI 向量 API，请先看该题的密钥和费用说明。
 
 完整的现行模型、价格、Context 和替代方案只在 [Stage 1](../stages/01-llm-basics.zh-Hans.md) 维护，避免两个页面讲成不同版本。
 
@@ -186,4 +191,4 @@ python starter_anthropic.py
 - [ ] 我没有把 key 或私人数据写进 repo。
 - [ ] 我用测试和 diff 判断结果，不只看“程序有输出”。
 
-<small>范例目录、模型 tag 与官方入口核查：2026-08-31 UTC。</small>
+<small>范例目录、模型 tag 与官方入口核查：2026-12-16 UTC。</small>
