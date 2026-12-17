@@ -6,7 +6,7 @@
 
 An, Mei, and Wen want to meet. Only two replied. Can you tell when all three are free?
 
-In ChatGPT, Claude, or Gemini, a **large language model (LLM)** reads the messages and writes a reply one piece at a time.
+In ChatGPT, Claude, or Gemini, a **large language model (LLM)** reads the text and replies one piece at a time.
 
 <!-- freshness: canonical=stages/01-llm-basics.md; verified_on=2026-09-22; scope=models,pricing,availability,deprecations,model-lifecycle; max_age_days=90 -->
 
@@ -14,15 +14,15 @@ In ChatGPT, Claude, or Gemini, a **large language model (LLM)** reads the messag
 
 - Explain how a model writes a reply.
 - Check the answer against the messages.
-- Explain how much text a model can read at once and why answers to the same question can vary.
-- Tell when the chat is enough and when an AI agent needs to look something up.
+- Explain how much text fits at once and why the same question can get different answers.
+- Tell when chat is enough and when an **AI agent** (an assistant with tools) should check calendars.
 - Pick a model for your task.
 
 <a id="how-does-a-language-model-answer" name="user-content-how-does-a-language-model-answer"></a>
 
 ## Try it
 
-Paste this into your usual AI chat.
+Paste this into your AI chat.
 
 ```text
 An, Mei, and Wen want to meet.
@@ -35,7 +35,7 @@ When are all three free?
 ```
 
 - **If it asks about Wen**, skip to Wen’s reply.
-- **If it says all three are free Tuesday afternoon**, ask this first.
+- **If it says all three are free Tuesday afternoon**, ask it to point to the original message.
 
 ```text
 Which message says
@@ -58,11 +58,11 @@ Can we now confirm a time?
 | Who’s free Tuesday afternoon? | An and Mei | An, Mei, and Wen |
 | Can we meet then? | Ask Wen first | All three are free |
 
-Wen’s reply turns a suggestion into a time all three can make.
+Wen’s reply confirms the suggested time.
 
 ### What can the model use?
 
-The information a model can use for a reply is its **context**. It now has all three messages.
+A model’s **context** is what it can use to answer. It now has all three messages.
 
 Would a month of messages fit? Let’s see how models measure text.
 
