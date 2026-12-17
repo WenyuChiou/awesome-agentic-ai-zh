@@ -76,7 +76,7 @@ It depends. Each model’s **tokenizer** splits text into pieces called tokens. 
 
 Will a month of messages fit?
 
-Your instructions, messages and the reply share a token limit called the context window. Leave room for the reply. It also has its own limit.
+The context window limits total tokens. Paste only relevant messages so your instructions and the reply fit. The reply has its own length limit.
 
 ### 3. **Temperature**
 
