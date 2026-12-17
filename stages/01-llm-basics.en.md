@@ -15,7 +15,7 @@ In ChatGPT, Claude, or Gemini, a **large language model (LLM)** reads the messag
 - Explain how a model writes a reply.
 - Check the answer against the messages.
 - Explain how much text a model can read at once and why answers to the same question can vary.
-- Spot when an AI agent needs to look something up.
+- Tell when the chat is enough and when an AI agent needs to look something up.
 - Pick a model for your task.
 
 <a id="how-does-a-language-model-answer" name="user-content-how-does-a-language-model-answer"></a>
