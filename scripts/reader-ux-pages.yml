@@ -25,79 +25,174 @@ pages:
     mirrors:
       en: stages/00-foundations.en.md
       zh-Hans: stages/00-foundations.zh-Hans.md
-    # Short visible steps and numbered labels; commands and secondary
-    # details are closed. Lowered after the maintainer readability review.
+    # The first stop has its own smaller reading budget in test_stage00_github_guides.
+    # The full page also includes the optional Python exercise and screenshot guide.
     max_visible_chars:
-      zh-TW: 6050
-      en: 11000
-      zh-Hans: 6120
+      zh-TW: 7150
+      en: 13200
+      zh-Hans: 7250
     max_open_details: 0
+    visible_section_order:
+      - skip-check
+      - learning-goals
+      - core-terms
+      - expense-practice
+      - verify-result
+      - permissions
+      - find-project
+      - completion
+      - developer-tools
+      - technical-terms
+      - main-practice
+      - collaboration
+      - resources
+      - next
     required_visible_sections:
-      learning-goals:
-        zh-TW:
-          heading: 📌 學習目標
-          anchor: -學習目標
-        en:
-          heading: 📌 Learning Goals
-          anchor: -learning-goals
-        zh-Hans:
-          heading: 📌 学习目标
-          anchor: -学习目标
-      core-terms:
-        zh-TW:
-          heading: 🔑 核心名詞
-          anchor: -核心名詞
-        en:
-          heading: 🔑 Core Terms
-          anchor: -core-terms
-        zh-Hans:
-          heading: 🔑 核心名词
-          anchor: -核心名词
       skip-check:
         zh-TW:
-          heading: 何時可以跳過這個階段
-          anchor: 何時可以跳過這個階段
+          heading: "我該從哪裡開始？"
+          anchor: 我該從哪裡開始
         en:
-          heading: When to skip this stage
-          anchor: when-to-skip-this-stage
+          heading: "Where should I start?"
+          anchor: where-should-i-start
         zh-Hans:
-          heading: 何时可以跳过这个阶段
-          anchor: 何时可以跳过这个阶段
-      main-practice:
+          heading: "我该从哪里开始？"
+          anchor: 我该从哪里开始
+      learning-goals:
         zh-TW:
-          heading: "🛠 動手練習：做一個 GitHub 資料小工具"
-          anchor: -動手練習做一個-github-資料小工具
+          heading: "學習目標"
+          anchor: 學習目標
         en:
-          heading: "🛠 Hands-on Practice: Build a Small GitHub Data Tool"
-          anchor: -hands-on-practice-build-a-small-github-data-tool
+          heading: "Learning Goals"
+          anchor: learning-goals
         zh-Hans:
-          heading: "🛠 动手练习：做一个 GitHub 数据小工具"
-          anchor: -动手练习做一个-github-数据小工具
+          heading: "学习目标"
+          anchor: 学习目标
+      core-terms:
+        zh-TW:
+          heading: "核心名詞"
+          anchor: 核心名詞
+        en:
+          heading: "Core Terms"
+          anchor: core-terms
+        zh-Hans:
+          heading: "核心名词"
+          anchor: 核心名词
+      expense-practice:
+        zh-TW:
+          heading: "動手練習：做一個記帳本"
+          anchor: 動手練習做一個記帳本
+        en:
+          heading: "Make an expense tracker"
+          anchor: make-an-expense-tracker
+        zh-Hans:
+          heading: "动手练习：做一个记账本"
+          anchor: 动手练习做一个记账本
+      verify-result:
+        zh-TW:
+          heading: "怎麼知道它算對了？"
+          anchor: 怎麼知道它算對了
+        en:
+          heading: "How do I know the total is right?"
+          anchor: how-do-i-know-the-total-is-right
+        zh-Hans:
+          heading: "怎么知道它算对了？"
+          anchor: 怎么知道它算对了
+      permissions:
+        zh-TW:
+          heading: "要讓助手讀取我的檔案嗎？"
+          anchor: 要讓助手讀取我的檔案嗎
+        en:
+          heading: "Does the assistant need my files?"
+          anchor: does-the-assistant-need-my-files
+        zh-Hans:
+          heading: "要让助手读取我的文件吗？"
+          anchor: 要让助手读取我的文件吗
+      find-project:
+        zh-TW:
+          heading: "怎麼找現成的開源工具？"
+          anchor: 怎麼找現成的開源工具
+        en:
+          heading: "Find an open-source tool"
+          anchor: find-an-open-source-tool
+        zh-Hans:
+          heading: "怎么找现成的开源工具？"
+          anchor: 怎么找现成的开源工具
       completion:
         zh-TW:
-          heading: "✅ 完成檢查"
-          anchor: -完成檢查
+          heading: "完成檢查"
+          anchor: 完成檢查
         en:
-          heading: "✅ Completion Check"
-          anchor: -completion-check
+          heading: "Completion Check"
+          anchor: completion-check
         zh-Hans:
-          heading: "✅ 完成检查"
-          anchor: -完成检查
+          heading: "完成检查"
+          anchor: 完成检查
+      developer-tools:
+        zh-TW:
+          heading: "選修：在電腦上執行程式"
+          anchor: 選修在電腦上執行程式
+        en:
+          heading: "Optional: Run a program on your computer"
+          anchor: optional-run-a-program-on-your-computer
+        zh-Hans:
+          heading: "选修：在电脑上运行程序"
+          anchor: 选修在电脑上运行程序
+      technical-terms:
+        zh-TW:
+          heading: "開發工具與協作名詞"
+          anchor: 開發工具與協作名詞
+        en:
+          heading: "Development and collaboration terms"
+          anchor: development-and-collaboration-terms
+        zh-Hans:
+          heading: "开发工具与协作名词"
+          anchor: 开发工具与协作名词
+      main-practice:
+        zh-TW:
+          heading: "動手練習：做一個 GitHub 資料小工具"
+          anchor: 動手練習做一個-github-資料小工具
+        en:
+          heading: "Hands-on Practice: Build a Small GitHub Data Tool"
+          anchor: hands-on-practice-build-a-small-github-data-tool
+        zh-Hans:
+          heading: "动手练习：做一个 GitHub 数据小工具"
+          anchor: 动手练习做一个-github-数据小工具
+      collaboration:
+        zh-TW:
+          heading: "選修：和別人一起改文件"
+          anchor: 選修和別人一起改文件
+        en:
+          heading: "Optional: Edit a document with others"
+          anchor: optional-edit-a-document-with-others
+        zh-Hans:
+          heading: "选修：和别人一起改文档"
+          anchor: 选修和别人一起改文档
       resources:
         zh-TW:
-          heading: "🎯 精選學習資源"
-          anchor: -精選學習資源
+          heading: "精選學習資源"
+          anchor: 精選學習資源
         en:
-          heading: "🎯 Curated Learning Resources"
-          anchor: -curated-learning-resources
+          heading: "Curated Learning Resources"
+          anchor: curated-learning-resources
         zh-Hans:
-          heading: "🎯 精选学习资源"
-          anchor: -精选学习资源
+          heading: "精选学习资源"
+          anchor: 精选学习资源
+      next:
+        zh-TW:
+          heading: "下一步"
+          anchor: 下一步
+        en:
+          heading: "What’s next?"
+          anchor: whats-next
+        zh-Hans:
+          heading: "下一步"
+          anchor: 下一步
     visible_section_minimums:
       resources: {min_links: 18, min_ratings: 18}
     resource_group_rowspans: [5, 4, 3, 3, 3]
     core_terms:
-      section_id: core-terms
+      section_id: technical-terms
       first_exercise_section_id: main-practice
       min_definition_chars: 16
       terms:

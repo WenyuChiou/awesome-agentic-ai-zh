@@ -44,7 +44,7 @@
 </table>
 </div>
 
-- 第一次写代码？到 [Stage 0](stages/00-foundations.zh-Hans.md)，[用 Python 查查一个 GitHub 账号有多少位关注者](stages/00-foundations.zh-Hans.md#first-local-exercise)。
+- 第一次用 AI 做工具？在 [Stage 0 做个记账本](stages/00-foundations.zh-Hans.md#expense-practice)。想写代码也可以[运行 Python 示例](stages/00-foundations.zh-Hans.md#first-local-exercise)。
 - 不知道从哪一章开始？[请 AI 帮你制订一份学习计划](resources/study-plan.zh-Hans.md)
 
 <details markdown="1">
@@ -71,7 +71,7 @@ cd awesome-agentic-ai-zh
 <table align="center">
 <thead><tr><th scope="col" width="260">Stage</th><th scope="col">想解决什么？</th><th scope="col">你会做什么？</th></tr></thead>
 <tbody>
-<tr><td><strong>0</strong> · <a href="stages/00-foundations.zh-Hans.md">基础准备</a></td><td>这个 GitHub 账号有多少人关注？</td><td>用 Python 读取 GitHub 的回复，了解 JavaScript Object Notation（JSON）这种数据格式，再用 Git 保存程序</td></tr>
+<tr><td><strong>0</strong> · <a href="stages/00-foundations.zh-Hans.md">基础准备</a></td><td>午餐改了，总额对吗？</td><td>用三笔餐费试算。想写代码，再用 Python 读取 JavaScript Object Notation（JSON）格式的数据，再用 Git 保存版本。</td></tr>
 <tr><td><strong>1</strong> · <a href="stages/01-llm-basics.zh-Hans.md">语言模型</a></td><td>模型怎么回答问题？</td><td>选本地或云端模型，用程序问它一个问题</td></tr>
 <tr><td><strong>2</strong> · <a href="stages/02-prompt-engineering.zh-Hans.md">Prompt 设计</a></td><td>给示例，答案会更准吗？</td><td>同一题试两次，一次给示例，一次不给。再试分步推理 Chain-of-Thought（CoT）</td></tr>
 </tbody>

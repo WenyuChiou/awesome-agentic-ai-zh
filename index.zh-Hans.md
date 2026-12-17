@@ -23,7 +23,7 @@ hide:
 你可以参考精选的[**开源项目**](stages/04-agent-frameworks.zh-Hans.md#-精选-projects)，或跟着网上的[**免费课程**](resources/courses.zh-Hans.md)，学习如何解决工作或生活中遇到的问题。
 
 **想用现成的 AI Agent，还是自己做？**<br>
-用 [Meta Muse](https://muse.ai/) 这类 App，选 **A**。想做个人助手或设计工作流程，选 **B**。第一次写代码？先从 [Stage 0](stages/00-foundations.zh-Hans.md#first-local-exercise) 开始。
+用 [Meta Muse](https://muse.ai/) 这类 App，选 **A**。想做个人助手或设计工作流程，选 **B**。[Stage 0 做个记账本](stages/00-foundations.zh-Hans.md#expense-practice)，也能[运行 Python](stages/00-foundations.zh-Hans.md#first-local-exercise)。
 
 <div class="aaz-start-actions" markdown="1">
 
@@ -151,7 +151,7 @@ hide:
 <li><a href="stages/00-foundations.zh-Hans.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 0</span>
     <span class="aaz-route-title">基础准备</span>
-    <span class="aaz-route-result">用 Python 查 GitHub 账号的关注者数量，再用 Git 保存程序。</span>
+    <span class="aaz-route-result">用三笔餐费检查记账本。想写代码，再用 Python 查 GitHub 账号的关注者数量。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/01-llm-basics.zh-Hans.md" class="aaz-route-link">

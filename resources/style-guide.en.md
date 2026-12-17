@@ -377,7 +377,7 @@ Pages containing models, prices, context limits, licenses, or lifecycle states r
 
 State only the checked scope and date; do not repeat generic permanence disclaimers. All three locale markers must be identical; `canonical` always points to the Traditional Chinese source page. If an official source does not publish a field, write “not published by the official source” instead of inferring it from a third-party leaderboard. Third-party benchmarks may only teach readers how to run their own evaluation.
 
-**Stage 0 exception**: it may omit `Curated Projects` and `Entry Conditions` because it is a prerequisite gateway. Keep the skip check, four goals, visible core terms, a concept figure and real commit example, one integrated practice, completion check, and all 18 rated resources in that order. Only time, environment and supplementary practice are collapsed.
+**Stage 0 exception**. Offer starting points, four goals and four terms. Readers can use a chat to track three meals, check totals and decide what access to allow. Show how to find project instructions and licensing. Keep the separate coding exercise and checklist, GitHub collaboration diagrams and 18 rated resources visible. The Curated Projects and Entry Conditions sections are optional.
 
 ---
 

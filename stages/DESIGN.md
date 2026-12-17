@@ -160,7 +160,7 @@ stage 的價值 = 讀者學完後**能回答這個問題**。
 
 | Stage | 核心問題 | 回答方式 |
 |---|---|---|
-| **0** 基礎準備 | 「我的開發環境準備好了嗎？」 | 1 個整合練習：公開 GitHub API → JSON → terminal → Git |
+| **0** 基礎準備 | 「記帳本算對了嗎？」 | 對話記帳與核對。程式選修保留 1 個整合練習：公開 GitHub API → JSON → terminal → Git |
 | **1** LLM 入門 | 「LLM 是什麼、token 怎麼算、不同 LLM 的差別？」 | 從 API call 到本地 LLM，含 from-scratch 訓練 |
 | **2** Prompt 設計 | 「怎麼讓 LLM 照我的意思做事，而且知道修改有沒有用？」 | 四格 prompt / few-shot / 固定 eval / 一次只改一件事 |
 | **3** ⭐ 工具使用與第一個 Agent Loop | 「怎麼讓 LLM 呼叫外部工具，並重複做完一個有界 loop？」 | 完整 tool round trip + 有界 ReAct loop + 6 個動手練習 |
@@ -370,7 +370,7 @@ Banner 沿用原有的插圖、配色與 13 個代表性圖示。A 是用現成�
 
 **已知例外**：
 
-- **Stage 0**：prerequisite gateway，學習目標後先放可見核心名詞、概念圖與真實 Commit 範例，再做單一整合練習、短版完成檢查與 18 筆評分學習資源；只有時間、環境與補充練習預設收合（見「Stage 0 為什麼可以 skip」）
+- **Stage 0**：先用三筆餐費核對結果，另設程式練習、協作圖解與 18 筆評分資源。詳見「Stage 0 為什麼可以 skip」。
 - **Stage 5**：分 7 個核心 sub-stage（5.1-5.7）+ 5.8 SDK（選修、包成產品或服務才需要），每個 sub-stage 各有自己的 學習目標 / 必修閱讀 / 動手練習 / 精選 Projects
 - **Stage 6**：直接跳過進入條件 section（前面 stage 已隱含 prerequisite）；Stage 7 仍保留可見進入條件，讓讀者先確認 Stage 4／5／6 的必要基礎。
 - **Stage 7 Eval**：先教 **Outcome**，再教完整 **Eval Case**、**Eval Suite** 與 **Reviewed Eval Set**；最後才補充 Golden／Reference Set 等外部常見名稱。Eval Case 至少交代 input、initial state、success criteria、forbidden actions、optional reference answer、grader 與 case metadata。Golden Set 不只是 input，也不等於訓練資料或 Few-shot；Development cases 用來調整，frozen holdout 只在 release candidate／最後驗證使用。報告保留 dataset version、split、trials、grader、Outcome、Trajectory 與 baseline；不能把 20–50 cases 說成所有專案的硬性最低數，也不能因單次隨機失敗直接判定 regression。
@@ -534,12 +534,12 @@ Repo 名字是 `awesome-agentic-ai-zh`，受眾偏 Claude Code 使用者。Stage
 
 ## Stage 0 為什麼可以 skip
 
-Stage 0 不是 stage——它是 prerequisite gateway。
+讀者可以用手機完成記帳練習，也可以直接前往日常提醒或 Stage 1。想在電腦上執行程式的讀者，可從開發工具或 `#first-local-exercise` 開始。保留舊標題與練習的連結。
 
-- Python / git / CLI / JSON 已經會的人 → 直接 Stage 1
-- 不會的人 → 用一個不需帳號或 token 的小工具，同時練 Python、API、JSON、CLI 與 Git
-
-Stage 0 的可見主線固定為「skip 條件 → 4 個學習目標 → 核心名詞 → Git／GitHub 概念圖與真實 Commit 範例 → 1 個整合練習 → 短版完成檢查 → 18 筆評分學習資源」。時間、環境與分項補充放進預設收合的 `<details>`。核心名詞依程式與執行、資料與介面、平台與專案、認識專案、修改與協作分成 `4／4／3／3／5` 組；先區分 Python、Terminal、CLI、Shell，再解釋 API、資料格式及 GitHub 協作。圖前須定義 History／Diff。Commit 保存本機版本，Push 上傳工作線，PR 提出檢查，Merge 合併；作者、時間、說明與識別碼可供追查，但作者標籤不等於身分驗證。公開不代表開源，使用前要查看 License。瀏覽器觀察不要求帳號或建立公開 Issue／PR。它存在是為了**讓真的初學者不會在後面 stage 卡住**，但不把這個 repo 變成完整的 Python 或 Git 教科書。
+- 共同練習。先選起點，再看四個目標與四個名詞。貼上要求，用三筆虛構餐費核對新增、修改和刪除的結果。保留對話表格替代方式、權限提醒、備份、GitHub 使用說明、授權和完成檢查。第一個練習不用安裝工具或連接其他帳號。
+- 程式選修。先解釋 19 個名詞，再用 Python 查公開資料並用 Git 保存版本。保留獨立完成檢查供開發與結業專題讀者使用。
+- 協作選修。圖前說明 History 與 Diff。分開解釋本機保存和上傳。公開不代表開源，作者標籤也不保證身分。觀察範例不用建立公開 Issue 或 PR。
+- 顯示 18 筆評分資源和下一站。檔案格式、指令與疑難排解預設收合。
 
 ---
 
@@ -563,7 +563,7 @@ Stage 0 的可見主線固定為「skip 條件 → 4 個學習目標 → 核心�
 ### Stage 0：從改文件到 GitHub 的截圖導讀
 
 - 用讀者自己的練習儲存庫串起 Branch → 編輯／存檔／檢查 → Staging Area → Commit → Push → PR／Review → Merge → Pull。本機與 GitHub 分開說明；先定義 Clone、origin、暫存區、Fork 等新詞，不假設新手已懂。
-- 重要操作順序、三張截圖的逐號文字說明都直接可見；原有 Python／API 主練習、名詞表與 18 筆五星資源保留。新增內容需經新手冷讀後才重新設定 Stage 0 的可見字數上限，其他頁面不放寬。
+- 重要操作順序、三張截圖的逐號文字說明都直接可見；原有 Python／API 程式練習、名詞表與 18 筆五星資源保留。新增內容需經新手冷讀後才重新設定 Stage 0 的可見字數上限，其他頁面不放寬。
 - Commit、PR／Merge、Issue 使用本專案的真實公開頁面。以紅色框與編號直接指認欄位，再對照同號說明。三語共用取景與編號，各自使用對應語言的標註；原始 GitHub 介面不翻造。
 - 作者與提交者、Commit 時間與 Push 時間分清楚。Merged 表示已合併；Closed 只表示結束追蹤。自己的儲存庫可自行檢查，合作專案的批准要求依實際規則；不能把 Checks 數量當成通過證明。
 - 手機提供完整可見的逐號說明與原圖放大入口。教學紅框不是 Diff 的刪除標記；截圖若只圈新增行，必須明說其他差異到原頁查看。

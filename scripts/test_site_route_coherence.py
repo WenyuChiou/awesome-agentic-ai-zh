@@ -836,11 +836,11 @@ def test_stage0_explains_foundations_before_its_figure_and_practice(suffix):
             self.text.append(data)
 
     source = (ROOT / f"stages/00-foundations{suffix}.md").read_text(encoding="utf-8")
-    core = source.index("## 🔑")
+    core = source.index('<div class="reader-core-terms"')
     image = source.index("../resources/diagrams/github-change-flow")
-    practice = source.index("## 🛠")
-    assert source.index("## 📌") < core < image < practice
-    explanation = source[core:image]
+    practice = source.index('id="first-local-exercise"')
+    assert source.index("goal.webp") < source.index("key.webp") < core < practice < image
+    explanation = source[core:practice]
     assert "<details" not in explanation
     for term in ("Python", "Terminal", "CLI", "Shell", "API", "JSON", "YAML",
                  "API token", "GitHub", "Git", "Repository", "README", "License",
@@ -859,7 +859,7 @@ def test_beginner_routes_are_visible_without_opening_code_samples(suffix: str) -
         source = read(locale_path(f"stages/{stem}", suffix))
         return re.sub(r"<details\b[^>]*>.*?</details>", "", source, flags=re.S)
 
-    start = visible("00-foundations").split("## 📌", 1)[0]
+    start = visible("00-foundations").split("goal.webp", 1)[0]
     assert f"../branches/for-everyday-users{suffix}.md#reminder-practice" in start
     assert f"01-llm-basics{suffix}.md" in start
 

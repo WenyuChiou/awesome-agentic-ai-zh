@@ -1,44 +1,143 @@
-# Stage 0 — Foundations
+# Stage 0 — What to know before using an AI agent
 
 > [繁體中文](./00-foundations.md) | **English** | [简体中文](./00-foundations.zh-Hans.md)
 
+<a id="stage-0--foundations"></a>
+
 <div class="aaz-stage-start" markdown="1">
 
-How many people follow `torvalds` on **GitHub**? Look up the count with **Python** and save a version of your work with **Git**.
+Breakfast cost NT$80, lunch NT$120 and dinner NT$150. How much did you spend today?
+
+Ask AI to make an expense tracker. Change lunch to NT$130 and see if the total changes. You can do this on your phone without writing code.
 
 <div class="aaz-start-actions">
-<a class="aaz-primary" href="#first-local-exercise">Jump to the exercise</a>
+<a class="aaz-primary" href="#expense-practice">Try the expense tracker</a>
 </div>
 </div>
 
-## When to skip this stage
+<a id="when-to-skip-this-stage"></a>
 
-**Already have an AI assistant?** You can [practice drafting a reminder](../branches/for-everyday-users.en.md#reminder-practice) without installing Python or Git.
+## Where should I start?
 
-**Writing your own code?** Start at [Stage 1 — LLM Basics](01-llm-basics.en.md) if you can already do these four things.
+- Trying an assistant for the first time? [Turn a message into a draft reminder](../branches/for-everyday-users.en.md#reminder-practice).
+- Looking for an open-source tool? [Find the instructions](#find-a-project).
+- Want to run a program on your computer? [Meet the tools](#developer-tools) or [run the example](#first-local-exercise).
+- Curious how AI answers questions? [Stage 1](01-llm-basics.en.md) introduces language models.
 
-- [ ] Run a Python program from the **terminal**.
-- [ ] Ask a website for data and read one number from the response.
-- [ ] Save the result to a file and open it to check the contents.
-- [ ] Save a version with Git and find out what changed.
+<a id="-learning-goals"></a>
 
-## 📌 Learning Goals
+## <img class="course-symbol" src="../resources/ui/course/goal.webp" width="28" height="28" alt=""> Learning Goals
 
-- Use a **CLI (command-line interface)** to switch folders and run a program.
-- Request public data through an **API** (Application Programming Interface).
-- Read the follower count from **JSON** (JavaScript Object Notation), a text format for data, and save it to a file.
-- Save and inspect versions with Git. Keep your **API token** (a secret credential) out of Git history.
+- Explain what you want the assistant to do.
+- Check the total as you add, edit and delete expenses.
+- Decide whether the assistant needs access to the data it requests.
+- Find an open-source project’s instructions and terms of use.
 
-## 🔑 Core Terms
+<a id="-core-terms"></a>
 
-Start with how Python gets the data. Look up the other terms as you go.
+## <img class="course-symbol" src="../resources/ui/course/key.webp" width="28" height="28" alt=""> Core Terms
+
+- A **prompt** tells the assistant what you want. For example, “List today’s expenses.”
+- **Test data** lets you try something out. We’ll use three fictional meal costs.
+- **Permissions** control what the assistant can see and do, such as reading a file you choose.
+- A **backup** is a copy you keep in case you need to restore the original.
+
+<a id="expense-practice"></a>
+
+## <img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" alt=""> Make an expense tracker
+
+Open a new chat in the assistant you normally use. Paste this request.
+
+```text
+Make an expense tracker.
+Let me add, edit and delete
+expenses. After each change,
+list them and total the day.
+
+Start with these expenses:
+Breakfast NT$80
+Lunch NT$120
+Dinner NT$150
+
+If I can't try it here,
+use a table in this chat.
+Use only the data I give you.
+Don't connect other accounts.
+```
+
+If you see a working tracker, try it. A table works too. If you only see code, reply “Show all three expenses and the total in a table here in the chat.”
+
+### How do I know the total is right?
+
+Check the total after each step. If you’re using a table, send the last two requests one at a time in the same chat.
+
+<div align="center" markdown="1">
+
+| Try this | Total |
+|:---|---:|
+| Check that all three meals are listed | NT$350 |
+| Change lunch from NT$120 to NT$130 | NT$360 |
+| Delete dinner | NT$210 |
+
+</div>
+
+Wrong total? Count the entries. You should still see three after editing lunch. If both prices are there, say “Keep only the NT$130 lunch and recalculate.”
+
+### Does the assistant need my files?
+
+The three amounts are enough. Decline requests to connect your bank account or read an entire folder. Keep real statements out of this exercise.
+
+Copy the list into a note as a backup. Reopen the tracker to see if it kept your entries.
+
+Want a file? Ask “Put the two remaining expenses in a file I can open in a spreadsheet.” If you can download it, find the folder you saved it in and open the file to check the total.
+
+<details markdown="1">
+<summary>What do the letters at the end of a filename mean?</summary>
+
+- **CSV (Comma-Separated Values)** files open in a spreadsheet so you can check each entry.
+- **HTML (HyperText Markup Language)** describes a page your browser can display.
+- **PDF (Portable Document Format)** keeps a report’s layout intact.
+- **Markdown** uses plain text to mark headings and lists. The filename usually ends in `.md`.
+
+</details>
+
+<a id="find-a-project"></a>
+
+## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" alt=""> Find an open-source tool
+
+People share code, lessons and tools on **GitHub**. This roadmap lives there too. Search for `expense tracker` to find examples. First, try finding two things on [this project’s home page](../README.en.md).
+
+1. The **README** explains how to use the project. Find “Start now” and pick a path.
+2. The **License** tells you how you may use, change and share the work. Public code isn’t always open source. [Find this project’s license](../README.en.md#license).
+
+<a id="-completion-check"></a>
+
+## <img class="course-symbol" src="../resources/ui/course/check.webp" width="28" height="28" alt=""> Completion Check
+
+- [ ] After deleting dinner, I see only breakfast and lunch, totaling NT$210.
+- [ ] I can explain why this exercise needs no bank connection.
+- [ ] I can find the project’s instructions and license.
+
+Ready for [Stage 1](01-llm-basics.en.md)? See if AI can find a meeting time from three people’s messages. You can also [browse the learning resources](#learning-resources).
+
+Planning to code or do the capstone? Continue with the programming exercise and its checklist.
+
+<a id="developer-tools"></a>
+
+## <img class="course-symbol" src="../resources/ui/course/terminal.webp" width="28" height="28" alt=""> Optional: Run a program on your computer
+
+Find out how many people follow a **GitHub** account. You’ll save the number in a file and record a version of your program. Know the tools? [Run the example](#first-local-exercise).
+
+### Development and collaboration terms
+
+Start with “Programs and execution” and “Data and interfaces.” Come back to the collaboration terms when you’re ready to edit a document with others.
 
 <div class="reader-core-terms" role="region" tabindex="0" aria-label="Foundations core terms">
 <table align="center">
   <thead><tr><th scope="col">Group</th><th scope="col">Term</th><th scope="col">Plain explanation</th><th scope="col">Use or boundary in this chapter</th></tr></thead>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Programs and execution</th><td><strong>Python</strong></td><td>A programming language used to write instructions and run programs.</td><td>The main exercise uses Python to get data.</td></tr>
-    <tr><td><strong>Terminal</strong></td><td>A window for entering and viewing text commands.</td><td>Run the main exercise here.</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Programs and execution</th><td><strong>Python</strong></td><td>A programming language used to write instructions and run programs.</td><td>The coding exercise uses Python to get data.</td></tr>
+    <tr><td><strong>Terminal</strong></td><td>A window for entering and viewing text commands.</td><td>Run the coding exercise here.</td></tr>
     <tr><td><strong>CLI (Command-Line Interface)</strong></td><td>An interface for interacting with a program using text commands.</td><td>For example, enter a Python command.</td></tr>
     <tr><td><strong>Shell</strong></td><td>A command interpreter, such as PowerShell or Bash, that interprets and runs commands.</td><td>It usually runs in a terminal.</td></tr>
   </tbody>
@@ -46,10 +145,10 @@ Start with how Python gets the data. Look up the other terms as you go.
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Data and interfaces</th><td><strong>API (Application Programming Interface)</strong></td><td>An interface that lets programs interact with another program or service according to rules.</td><td>Not limited to websites.</td></tr>
     <tr><td><strong>JSON (JavaScript Object Notation)</strong></td><td>A text format for structured data.</td><td>The exercise reads API data in JSON; it is not a script.</td></tr>
     <tr><td><strong>YAML (YAML Ain’t Markup Language)</strong></td><td>Another text data format, often used for configuration.</td><td>Indentation matters; it is not a script.</td></tr>
-    <tr><td><strong>API token</strong></td><td>A secret credential, like a key, that lets a program prove its identity.</td><td>Do not publish or upload it; the main exercise needs none.</td></tr>
+    <tr><td><strong>API token</strong></td><td>A secret credential, like a key, that lets a program prove its identity.</td><td>Do not publish or upload it; the coding exercise needs none.</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Platform and project</th><td><strong>GitHub</strong></td><td>A platform for sharing code, tools, teaching materials, and online resources; many open-source projects collaborate there.</td><td>Public does not always mean open source; read the use permissions.</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Platform and project</th><td><strong>GitHub</strong></td><td>A platform for sharing code, tools, teaching materials, and online resources; many open-source projects collaborate there.</td><td>Public does not always mean open source; check the license.</td></tr>
     <tr><td><strong>Git</strong></td><td>A tool that records file versions and can run on your own computer.</td><td>Git and GitHub are different things.</td></tr>
     <tr><td><strong>Repository (Repo)</strong></td><td>A repository stores the files in a project and their version history.</td><td>This guide is one of the files in a repository.</td></tr>
   </tbody>
@@ -68,9 +167,190 @@ Start with how Python gets the data. Look up the other terms as you go.
 </table>
 </div>
 
-**History** is the project's saved version record; it can branch and is not necessarily a straight timeline. A **Diff** compares content before and after changes. A commit's author name, time, message, and identifier help trace it, but the author label alone does not prove identity.
+**History** lists saved versions and shows where branches split. Open a commit to see its **Diff**, which shows the lines that changed. The author, date, message and ID help you find that change again. An author name alone cannot verify someone’s identity.
 
-For this exercise, stop after **Commit**. Use **Push** when you want to share the change on GitHub.
+<a id="first-local-exercise"></a>
+
+<a id="-hands-on-practice-build-a-small-github-data-tool"></a>
+
+## <img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" alt=""> Hands-on Practice: Build a Small GitHub Data Tool
+
+Look up the follower count for `torvalds`, save it in `result.txt`, then record a version with Git. You won't need an account, payment, or upload.
+
+Install [Python](https://www.python.org/downloads/) and [Git](https://git-scm.com/install/). Check `python --version` and `git --version`. If your computer only has `python3`, use it in place of `python` throughout this exercise.
+
+Open the [project history](https://github.com/WenyuChiou/awesome-agentic-ai-zh/commits/main/) and find the author, date, and changes for one commit. Soon you'll have one of your own.
+
+### 1. Create the program
+
+Create a new folder. Save the following as `github_profile.py`:
+
+```python
+import json
+import sys
+from pathlib import Path
+from urllib.request import Request, urlopen
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+url = "https://api.github.com/users/torvalds"
+request = Request(url, headers={"User-Agent": "stage-0-practice"})
+
+with urlopen(request, timeout=10) as response:
+    profile = json.load(response)
+
+result = f"{profile['login']} has {profile['followers']} followers"
+print(result)
+Path("result.txt").write_text(result + "\n", encoding="utf-8")
+```
+
+GitHub returns JSON. The program reads `login` (the account name) and `followers` (the follower count).
+
+### 2. Run the program
+
+In a terminal, enter that folder and run:
+
+```bash
+python github_profile.py
+```
+
+The screen and `result.txt` show the account and follower count. The count can change.
+
+### 3. Save the result with Git
+
+```bash
+git init
+git add github_profile.py result.txt
+git commit -m "Add GitHub profile checker"
+```
+
+<a id="first-commit-author"></a>
+
+<details markdown="1">
+<summary>If Git says <code>Author identity unknown</code></summary>
+
+Run the two commands in the Git repository where your commit failed. Replace the example name and email with your own. These settings apply only to this project.
+
+Git stores this email address in the commit. Anyone can look it up after you push the commit to a public repository. To keep your personal email private, use your GitHub `noreply` address from Settings → Emails in the command below. [GitHub email settings](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address)
+
+```bash
+git config --local user.name "Lin"
+git config --local user.email "lin@example.com"
+```
+
+Go back to the step that failed and run the same `git commit` command again.
+
+</details>
+
+After the commit succeeds, run `git log -1 --oneline`. You’ll see a short commit ID and the message you just wrote.
+
+<a id="program-check"></a>
+
+### Check your program
+
+- [ ] The terminal shows a GitHub account and follower count.
+- [ ] `result.txt` contains the same result.
+- [ ] `git log --oneline` shows the commit you just made.
+- [ ] The program and commit contain no password or API token.
+
+Does the count on screen match `result.txt`? If it doesn't, check that you're in the folder where you ran the program.
+
+<details markdown="1">
+<summary>What do I need for the coding exercise?</summary>
+
+**Time:** If all of this is new, allow 1–2 weeks, about 5–15 hours. If you already know some parts, practice only what is new.
+
+**Environment:** Prepare a supported Python 3, Git, a text editor, and a terminal. A terminal is a window for typing text commands. On Windows, use PowerShell. On macOS or Linux, use the system terminal.
+
+First check that the tools run:
+
+```bash
+python --version
+git --version
+```
+
+When you're ready to contribute to an open source project, try copying it (clone), starting a branch, and uploading your work (push). If two people edit the same line, Git may ask you which changes to keep. That's a **merge conflict**.
+
+</details>
+
+<details markdown="1">
+<summary>Extra practice: Python, Git, command line, and YAML/JSON</summary>
+
+Do only the items you do not know yet:
+
+1. **Python:** Replace `torvalds` in the main-practice URL with your own GitHub account or another public account. Check that the program still reads `login` and `followers`.
+2. **Git** practice. Create a branch, change the output text and make another commit. Set your own remote repository as `origin`. For the first push of this branch, use `git push -u origin HEAD`.
+3. **Command line:** Create `src`, `tests`, and `docs` folders. Run the coding exercise from different paths and find where `result.txt` was actually written.
+4. **JSON:** Save the API response to a file. Find the `name`, `public_repos`, and `followers` fields.
+5. **YAML:** Create a small configuration file with `username` and `output_file`. Practice indentation, strings, and Boolean values. YAML cares about spaces, so do not indent with Tab.
+
+When an error appears, read the last line first. Then check the current folder, file name, and Python version. Change one thing at a time so you know which change helped.
+
+</details>
+
+<details markdown="1">
+<summary>Optional: try GitHub API authentication safely</summary>
+
+The coding exercise needs no token. A token is secret text that lets GitHub recognize you. Do this only if you want to understand a signed-in API.
+
+1. Follow [GitHub's official guide](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) to create a fine-grained personal access token. “Fine-grained” means you can grant only the permissions you need.
+2. Use the shortest useful expiration. Add no extra permissions. `GET /user` does not require a permission for a fine-grained token.
+3. Put the token in the `GITHUB_TOKEN` environment variable. An environment variable is a temporary place where a computer holds data for a program. Never write the token in Python, Markdown, screenshots, terminal history, or a Git commit.
+4. Call `https://api.github.com/user` twice. The first call has no token and should return `401`, meaning you are not signed in. The second call has the token and should return `200`, meaning GitHub accepted the request.
+5. When finished, revoke the token in GitHub settings and clear the environment variable.
+
+Bash can avoid showing the input on screen:
+
+```bash
+read -s GITHUB_TOKEN && export GITHUB_TOKEN
+curl -sS -o /dev/null -w "No token: %{http_code}\n" \
+  -H "Accept: application/vnd.github+json" \
+  https://api.github.com/user
+curl -sS -o /dev/null -w "With token: %{http_code}\n" \
+  -H "Authorization: Bearer $GITHUB_TOKEN" \
+  -H "Accept: application/vnd.github+json" \
+  https://api.github.com/user
+unset GITHUB_TOKEN
+```
+
+PowerShell 7.1 and later can do this:
+
+```powershell
+$env:GITHUB_TOKEN = Read-Host -MaskInput "Paste token"
+$withoutToken = Invoke-WebRequest -Uri https://api.github.com/user `
+  -Headers @{ Accept = "application/vnd.github+json" } `
+  -SkipHttpErrorCheck
+$withToken = Invoke-WebRequest -Uri https://api.github.com/user -Headers @{
+  Authorization = "Bearer $env:GITHUB_TOKEN"
+  Accept = "application/vnd.github+json"
+} -SkipHttpErrorCheck
+"No token: $($withoutToken.StatusCode)"
+"With token: $($withToken.StatusCode)"
+Remove-Item Env:GITHUB_TOKEN
+```
+
+A token is like a temporary key used by a program. Anyone who gets it may act as you. Fewer permissions and a shorter expiration are safer.
+
+</details>
+
+<details markdown="1">
+<summary>Terms and the agent landscape</summary>
+
+- **CLI (command-line interface):** Type text commands in a terminal to control a computer.
+- **API (application programming interface):** An entry that lets two programs exchange data using fixed rules.
+- **JSON/YAML:** Two text formats for structured data. JSON is common in APIs. YAML is common in configuration files.
+- **Git:** A tool that records file versions. A commit is one version snapshot with a note.
+
+For other unfamiliar words, check the [glossary](../resources/glossary.en.md). To see why an agent may appear in a terminal, a chat app, or a device, read the [Agent Landscape](../resources/agent-paradigms.en.md). Neither is required before the coding exercise.
+
+</details>
+
+<a id="share-changes"></a>
+
+## <img class="course-symbol" src="../resources/ui/course/branches.webp" width="28" height="28" alt=""> Optional: Edit a document with others
+
+Your **Commit** is on your computer. Use **Push** when you want to share it on GitHub.
 
 ![Git and GitHub change flow: Branch and Commit save local changes, Push uploads them, PR requests review, and Merge combines them; each Commit leaves a traceable record.](../resources/diagrams/github-change-flow.en.png)
 
@@ -174,180 +454,11 @@ Find the numbered red boxes in our project screenshots. On a phone, open the ful
 
 </details>
 
-<a id="first-local-exercise"></a>
+<a id="learning-resources"></a>
 
-## 🛠 Hands-on Practice: Build a Small GitHub Data Tool
+<a id="-curated-learning-resources"></a>
 
-Look up the follower count for `torvalds`, save it in `result.txt`, then record a version with Git. You won't need an account, payment, or upload.
-
-Install [Python](https://www.python.org/downloads/) and [Git](https://git-scm.com/install/). Check `python --version` and `git --version`. If your computer only has `python3`, use it in place of `python` throughout this exercise.
-
-Open the [project history](https://github.com/WenyuChiou/awesome-agentic-ai-zh/commits/main/) and find the author, date, and changes for one commit. Soon you'll have one of your own.
-
-### 1. Create the program
-
-Create a new folder. Save the following as `github_profile.py`:
-
-```python
-import json
-import sys
-from pathlib import Path
-from urllib.request import Request, urlopen
-
-if hasattr(sys.stdout, "reconfigure"):
-    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-
-url = "https://api.github.com/users/torvalds"
-request = Request(url, headers={"User-Agent": "stage-0-practice"})
-
-with urlopen(request, timeout=10) as response:
-    profile = json.load(response)
-
-result = f"{profile['login']} has {profile['followers']} followers"
-print(result)
-Path("result.txt").write_text(result + "\n", encoding="utf-8")
-```
-
-GitHub returns JSON. The program reads `login` (the account name) and `followers` (the follower count).
-
-### 2. Run the program
-
-In a terminal, enter that folder and run:
-
-```bash
-python github_profile.py
-```
-
-The screen and `result.txt` show the account and follower count. The count can change.
-
-### 3. Save the result with Git
-
-```bash
-git init
-git add github_profile.py result.txt
-git commit -m "Add GitHub profile checker"
-```
-
-<a id="first-commit-author"></a>
-
-<details markdown="1">
-<summary>If Git says <code>Author identity unknown</code></summary>
-
-Run the two commands in the Git repository where your commit failed. Replace the example name and email with your own. These settings apply only to this project.
-
-Git stores this email address in the commit. Anyone can look it up after you push the commit to a public repository. To keep your personal email private, use your GitHub `noreply` address from Settings → Emails in the command below. [GitHub email settings](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address)
-
-```bash
-git config --local user.name "Lin"
-git config --local user.email "lin@example.com"
-```
-
-Go back to the step that failed and run the same `git commit` command again.
-
-</details>
-
-After the commit succeeds, run `git log -1 --oneline`. You’ll see a short commit ID and the message you just wrote.
-
-## ✅ Completion Check
-
-- [ ] The terminal shows a GitHub account and follower count.
-- [ ] `result.txt` contains the same result.
-- [ ] `git log --oneline` shows the commit you just made.
-- [ ] The program and commit contain no password or API token.
-
-Does the count on screen match `result.txt`? If it doesn't, check that you're in the folder where you ran the program.
-
-<details markdown="1">
-<summary>⏱️ Time, environment, and why this stage exists</summary>
-
-**Time:** If all of this is new, allow 1–2 weeks, about 5–15 hours. If you already know some parts, practice only what is new.
-
-**Environment:** Prepare a supported Python 3, Git, a text editor, and a terminal. A terminal is a window for typing text commands. On Windows, use PowerShell. On macOS or Linux, use the system terminal.
-
-First check that the tools run:
-
-```bash
-python --version
-git --version
-```
-
-When you're ready to contribute to an open source project, try copying it (clone), starting a branch, and uploading your work (push). If two people edit the same line, Git may ask you which changes to keep. That's a **merge conflict**.
-
-</details>
-
-<details markdown="1">
-<summary>🧰 Extra practice: Python, Git, command line, and YAML/JSON</summary>
-
-Do only the items you do not know yet:
-
-1. **Python:** Replace `torvalds` in the main-practice URL with your own GitHub account or another public account. Check that the program still reads `login` and `followers`.
-2. **Git** practice. Create a branch, change the output text and make another commit. Set your own remote repository as `origin`. For the first push of this branch, use `git push -u origin HEAD`.
-3. **Command line:** Create `src`, `tests`, and `docs` folders. Run the main practice from different paths and find where `result.txt` was actually written.
-4. **JSON:** Save the API response to a file. Find the `name`, `public_repos`, and `followers` fields.
-5. **YAML:** Create a small configuration file with `username` and `output_file`. Practice indentation, strings, and Boolean values. YAML cares about spaces, so do not indent with Tab.
-
-When an error appears, read the last line first. Then check the current folder, file name, and Python version. Change one thing at a time so you know which change helped.
-
-</details>
-
-<details markdown="1">
-<summary>🔐 Optional: try GitHub API authentication safely</summary>
-
-The main practice needs no token. A token is secret text that lets GitHub recognize you. Do this only if you want to understand a signed-in API.
-
-1. Follow [GitHub's official guide](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) to create a fine-grained personal access token. “Fine-grained” means you can grant only the permissions you need.
-2. Use the shortest useful expiration. Add no extra permissions. `GET /user` does not require a permission for a fine-grained token.
-3. Put the token in the `GITHUB_TOKEN` environment variable. An environment variable is a temporary place where a computer holds data for a program. Never write the token in Python, Markdown, screenshots, terminal history, or a Git commit.
-4. Call `https://api.github.com/user` twice. The first call has no token and should return `401`, meaning you are not signed in. The second call has the token and should return `200`, meaning GitHub accepted the request.
-5. When finished, revoke the token in GitHub settings and clear the environment variable.
-
-Bash can avoid showing the input on screen:
-
-```bash
-read -s GITHUB_TOKEN && export GITHUB_TOKEN
-curl -sS -o /dev/null -w "No token: %{http_code}\n" \
-  -H "Accept: application/vnd.github+json" \
-  https://api.github.com/user
-curl -sS -o /dev/null -w "With token: %{http_code}\n" \
-  -H "Authorization: Bearer $GITHUB_TOKEN" \
-  -H "Accept: application/vnd.github+json" \
-  https://api.github.com/user
-unset GITHUB_TOKEN
-```
-
-PowerShell 7.1 and later can do this:
-
-```powershell
-$env:GITHUB_TOKEN = Read-Host -MaskInput "Paste token"
-$withoutToken = Invoke-WebRequest -Uri https://api.github.com/user `
-  -Headers @{ Accept = "application/vnd.github+json" } `
-  -SkipHttpErrorCheck
-$withToken = Invoke-WebRequest -Uri https://api.github.com/user -Headers @{
-  Authorization = "Bearer $env:GITHUB_TOKEN"
-  Accept = "application/vnd.github+json"
-} -SkipHttpErrorCheck
-"No token: $($withoutToken.StatusCode)"
-"With token: $($withToken.StatusCode)"
-Remove-Item Env:GITHUB_TOKEN
-```
-
-A token is like a temporary key used by a program. Anyone who gets it may act as you. Fewer permissions and a shorter expiration are safer.
-
-</details>
-
-<details markdown="1">
-<summary>🗺️ Terms and the agent landscape</summary>
-
-- **CLI (command-line interface):** Type text commands in a terminal to control a computer.
-- **API (application programming interface):** An entry that lets two programs exchange data using fixed rules.
-- **JSON/YAML:** Two text formats for structured data. JSON is common in APIs. YAML is common in configuration files.
-- **Git:** A tool that records file versions. A commit is one version snapshot with a note.
-
-For other unfamiliar words, check the [glossary](../resources/glossary.en.md). To see why an agent may appear in a terminal, a chat app, or a device, read the [Agent Landscape](../resources/agent-paradigms.en.md). Neither is required before the main practice.
-
-</details>
-
-## 🎯 Curated Learning Resources
+## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" alt=""> Curated Learning Resources
 
 All 18 resources are optional. Pick a topic you want to practice and try one resource in that group.
 
@@ -387,6 +498,6 @@ The `Recommendation` column tells you what to read first, regardless of GitHub p
 
 <small>Learning resources and GitHub verification guidance checked: 2026-08-27 UTC</small>
 
----
+## What’s next?
 
-> ✅ GitHub had a number ready for you. What if you had three messages instead? [Stage 1 — LLM Basics](01-llm-basics.en.md) shows how to find a time when everyone can meet.
+An expense tracker follows a rule to add up costs. How would you find a time to meet from three people’s messages? Try it in [Stage 1](01-llm-basics.en.md).
