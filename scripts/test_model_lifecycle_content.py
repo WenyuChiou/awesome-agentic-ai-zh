@@ -78,12 +78,19 @@ def test_stage1_keeps_the_model_lifecycle_visible(locale: str, page: Path) -> No
     visible = _without_details(page.read_text(encoding="utf-8"))
     assert "Pre-training → Base Model → Post-training → Instruct Model" in visible
     assert "Inference → Agent" not in visible
-    example, agent, result = {
-        "zh-TW": ("**你輸入**", "## Agent 怎麼幫我做事？", "週二下午"),
-        "en": ("**Your input**", "## How does an agent do work?", "Tuesday afternoon"),
-        "zh-Hans": ("**你输入**", "## Agent 怎样帮我做事？", "周二下午"),
+    agent, result, speaker, same_chat, context = {
+        "zh-TW": ("## Agent 怎麼幫我做事？", "週二下午", "小文：", "**同一個對話**", "**上下文（Context）**"),
+        "en": ("## How does an agent do work?", "Tuesday afternoon", "Wen:", "**same chat**", "**context**"),
+        "zh-Hans": ("## Agent 怎样帮我做事？", "周二下午", "小文：", "**同一个对话**", "**上下文（Context）**"),
     }[locale]
-    assert visible.index(example) < visible.index("### 1. **Token") < visible.index("**Pre-training")
+    opening, concepts = visible.split("### 1. **Token", 1)
+    question, follow_up, reply = re.findall(r"```text\n(.*?)\n```", opening, re.S)
+    name = speaker[:-1]  # Drop the colon after the sender’s name.
+    assert name in question and speaker not in question
+    assert name in follow_up
+    assert speaker in reply and result in " ".join(reply.split())
+    assert opening.index(follow_up) < opening.index(same_chat) < opening.index(reply) < opening.index(context)
+    assert concepts.index("**Pre-training") < concepts.index(agent)
     before_agent, after_agent = visible.split(agent, 1)
     assert result in before_agent and result in after_agent
     assert "**Inference" in before_agent

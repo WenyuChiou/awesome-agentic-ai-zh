@@ -1,45 +1,70 @@
-# Stage 1 — LLM Basics
+# Stage 1 — Language Models
 
-An **LLM** (Large Language Model) generates a reply from the text it receives.
+<a id="stage-1--llm-basics" name="user-content-stage-1--llm-basics"></a>
 
 > [繁體中文](./01-llm-basics.md) | **English** | [简体中文](./01-llm-basics.zh-Hans.md)
 
-> Three friends tell you when they're free. Can a model find a meeting time? What if one friend hasn't replied?
+An, Mei, and Wen want to meet. Only two replied. Can you tell when all three are free?
+
+In ChatGPT, Claude, or Gemini, a **large language model (LLM)** reads the messages and writes a reply one piece at a time.
 
 <!-- freshness: canonical=stages/01-llm-basics.md; verified_on=2026-09-22; scope=models,pricing,availability,deprecations,model-lifecycle; max_age_days=90 -->
 
 ## 📌 Learning Goals
 
-- Use an example to explain how a language model answers from its input.
-- Explain what **Token**, **Context Window**, and **Temperature** tell you.
-- Tell the difference between training a model and using it.
-- Spot what the text answers and what's missing. If you write code, you can also check how much text the model processed.
+- Explain how a model writes a reply.
+- Check the answer against the messages.
+- Explain how much text a model can read at once and why answers to the same question can vary.
+- Spot when an AI agent needs to look something up.
+- Pick a model for your task.
 
-## How does a language model answer?
+<a id="how-does-a-language-model-answer" name="user-content-how-does-a-language-model-answer"></a>
 
-The model writes one small piece at a time until it finishes or reaches a limit.
+## Try it
 
-> **Your input**: “An is free Tuesday afternoon. Mei is free Tuesday afternoon or Wednesday morning. Wen is free Tuesday afternoon. When can everyone meet?”
->
-> **Model reply**: “Tuesday afternoon.”
-
-All three mention Tuesday afternoon. The text alone gives you a time that works for everyone.
-
-**Try it.** First, paste the question above into your AI assistant. Then open a new chat and paste this version without Wen's reply.
+Paste this into your usual AI chat.
 
 ```text
-An is free
-Tuesday afternoon.
-Mei is free
-Tuesday afternoon
+An, Mei, and Wen want to meet.
+
+An: I'm free Tuesday afternoon.
+Mei: I'm free Tuesday afternoon
 or Wednesday morning.
-Using only these
-messages,
-when can An, Mei
-and Wen meet?
+
+When are all three free?
 ```
 
-This time we only know when An and Mei are free. If the assistant still says all three can meet, ask it to point to the sentence that gives Wen's availability.
+- **If it asks about Wen**, skip to Wen’s reply.
+- **If it says all three are free Tuesday afternoon**, ask this first.
+
+```text
+Which message says
+when Wen is free?
+```
+
+Add this in the **same chat**.
+
+```text
+Wen: Tuesday afternoon
+works for me too.
+
+Can we now confirm a time?
+```
+
+### What changed?
+
+| Messages | Before Wen replies | After Wen replies |
+|---|---|---|
+| Who’s free Tuesday afternoon? | An and Mei | An, Mei, and Wen |
+| Can we meet then? | Ask Wen first | All three are free |
+
+Wen’s reply turns a suggestion into a time all three can make.
+
+### What can the model use?
+
+The information a model can use for a reply is its **context**. It now has all three messages.
+
+Would a month of messages fit? Let’s see how models measure text.
 
 ## Three Core Terms
 
@@ -85,7 +110,7 @@ The guide also covers **distillation** and **quantization**.
 
 ## How does an agent do work?
 
-Wen hasn't replied. What else could you do? If you have permission to view all three calendars, you could ask an **agent** (an AI assistant that can use tools) to check availability.
+What if Wen never replies? If you have permission to view all three calendars, you could ask an **agent** (an AI assistant that can use tools) to check availability.
 
 - The **Model** uses what it knows so far to choose a next step. Whose calendar still needs checking?
 - The **Harness** provides tools, checks permissions, and gives the results back to the model. It also handles the rules for pausing and stopping.
