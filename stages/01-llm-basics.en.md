@@ -62,23 +62,45 @@ Wen’s reply confirms the suggested time.
 
 ### What can the model use?
 
-A model’s **context** is what it can use to answer. It now has all three messages.
-
-Would a month of messages fit? Let’s see how models measure text.
+A model’s **context** is what it can use to answer. Here that’s all three messages.
 
 ## Three Core Terms
 
 ### 1. **Token**
 
-A **token** is a unit of text that a model reads or writes. The **Tokenizer** decides where to split the text. Even a single Chinese character or English word can take several tokens. Exercise 2 shows you where to find the input and output token counts in a response.
+Is “Tuesday afternoon” two tokens?
+
+It depends. Each model’s **tokenizer** splits text into pieces called tokens. Models write one token at a time. Exercise 2 shows input and output counts.
 
 ### 2. **Context Window**
 
-The **context window** limits how many tokens the model can process at once. Your instructions, data, chat history, and the reply all count toward that limit. When you paste a long document, leave room for the reply and check the model’s separate limit on output tokens.
+Will a month of messages fit?
+
+The context window limits total tokens. Paste only relevant messages so your instructions and the reply fit. The reply has its own length limit.
 
 ### 3. **Temperature**
 
-**Temperature** affects how the model picks the next token. At a lower temperature, it tends to choose the wording it considers most likely. A higher temperature gives other choices a better chance. Try a lower setting for a consistent format and a higher one for brainstorming.
+Why can wording vary?
+
+Temperature affects the next token. Lower settings favor the likeliest token. Higher ones give others a better chance.
+
+Paste this into two new chats.
+
+```text
+An: Tuesday afternoon.
+Mei: Tuesday afternoon or
+Wednesday morning.
+Wen: Tuesday afternoon too.
+
+When are all three free?
+Answer in one sentence.
+```
+
+Expect “Tuesday afternoon” both times. Wording can vary at the same temperature.
+
+Until Wen replies, no setting can confirm Wen is free.
+
+How do models learn to predict the next token?
 
 <a id="how-a-model-moves-from-data-to-an-agent" name="user-content-how-a-model-moves-from-data-to-an-agent"></a>
 
