@@ -194,6 +194,8 @@ Stars show what to read first. Browse the [full resource list](RESOURCES.en.md) 
 
 ### AI tools and model providers
 
+- [computer-use-mini](https://github.com/joenayer/computer-use-mini) ⭐⭐⭐ (MIT / Apache-2.0, Rust) — **Teaches**: how a single-binary local MCP server and Chrome MV3 extension drive signed-in browser tabs, desktop apps, and PTYs in the background using incremental snapshots, 1-click 2FA human takeover, and double-Esc emergency stop. **For**: developers building or connecting local browser/desktop Agent tooling. **Status & limits**: active `v0.10.27` release; Chrome extension loads unpacked locally and remote cloud AI access requires a tunnel.
+
 <ul class="aaz-brand-links" role="list">
 <li><a href="https://code.claude.com/docs/en/overview"><img class="aaz-brand-icon" src="resources/ui/brands/claude.svg" alt="" width="24" height="24"> <strong>Anthropic · Claude Code</strong></a> · Terminal coding assistant.</li>
 <li><a href="https://antigravity.google/"><img class="aaz-brand-icon" src="resources/ui/brands/antigravity.svg" alt="" width="24" height="24"> <strong>Google Antigravity</strong></a> · AI coding workspace.</li>
