@@ -23,7 +23,7 @@ hide:
 你可以參考精選的[**開源專案**](stages/04-agent-frameworks.md#-精選-projects)，或跟著網路上的[**免費課程**](resources/courses.md)，學著解決工作或生活中遇到的問題。
 
 **想用現成的 AI Agent，還是自己做？**<br>
-用 [Meta Muse](https://muse.ai/) 這類 App，選 **A**。想做個人助手或設計工作流程，選 **B**。第一次寫程式？先從 [Stage 0](stages/00-foundations.md#first-local-exercise) 開始。
+用 [Meta Muse](https://muse.ai/) 這類 App，選 **A**。想做個人助手或設計工作流程，選 **B**。[Stage 0 做個記帳本](stages/00-foundations.md#expense-practice)，也能[試跑 Python](stages/00-foundations.md#first-local-exercise)。
 
 <div class="aaz-start-actions" markdown="1">
 
@@ -151,7 +151,7 @@ hide:
 <li><a href="stages/00-foundations.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 0</span>
     <span class="aaz-route-title">基礎準備</span>
-    <span class="aaz-route-result">用 Python 查 GitHub 帳號的追蹤人數，再用 Git 保存程式。</span>
+    <span class="aaz-route-result">用三筆餐費檢查記帳本。想寫程式，再用 Python 查 GitHub 帳號的追蹤人數。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/01-llm-basics.md" class="aaz-route-link">

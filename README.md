@@ -44,7 +44,7 @@
 </table>
 </div>
 
-- 第一次寫程式？到 [Stage 0](stages/00-foundations.md)，[用 Python 查查一個 GitHub 帳號有幾位追蹤者](stages/00-foundations.md#first-local-exercise)。
+- 第一次用 AI 做工具？在 [Stage 0 做個記帳本](stages/00-foundations.md#expense-practice)。想寫程式也可以[試跑 Python 範例](stages/00-foundations.md#first-local-exercise)。
 - 不知道從哪一章開始？[請 AI 幫你排一份學習計畫](resources/study-plan.md)
 
 <details markdown="1">
@@ -71,7 +71,7 @@ cd awesome-agentic-ai-zh
 <table align="center">
 <thead><tr><th scope="col" width="260">Stage</th><th scope="col">想解決什麼？</th><th scope="col">你會做什麼？</th></tr></thead>
 <tbody>
-<tr><td><strong>0</strong> · <a href="stages/00-foundations.md">基礎準備</a></td><td>這個 GitHub 帳號有幾位追蹤者？</td><td>用 Python 讀取 GitHub 的回覆，認識 JavaScript Object Notation（JSON）這種資料格式，再用 Git 保存程式</td></tr>
+<tr><td><strong>0</strong> · <a href="stages/00-foundations.md">基礎準備</a></td><td>午餐改了，總額對嗎？</td><td>用三筆餐費試算。想寫程式，再用 Python 讀取 JavaScript Object Notation（JSON）格式的資料，再用 Git 保存版本。</td></tr>
 <tr><td><strong>1</strong> · <a href="stages/01-llm-basics.md">語言模型</a></td><td>模型怎麼回答問題？</td><td>選本機或雲端模型，用程式問它一個問題</td></tr>
 <tr><td><strong>2</strong> · <a href="stages/02-prompt-engineering.md">Prompt 設計</a></td><td>給範例，答案會更準嗎？</td><td>同一題試兩次，一次給範例，一次不給。再試分步推理 Chain-of-Thought（CoT）</td></tr>
 </tbody>

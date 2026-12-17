@@ -44,7 +44,7 @@ Explore [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-pro
 </table>
 </div>
 
-- New to coding? In [Stage 0](stages/00-foundations.en.md), [use Python to count a GitHub account’s followers](stages/00-foundations.en.md#first-local-exercise).
+- Stage 0: [Track expenses in chat](stages/00-foundations.en.md#expense-practice) or [run the Python example](stages/00-foundations.en.md#first-local-exercise).
 - [Ask AI for a study plan that fits your schedule.](resources/study-plan.en.md)
 
 <details markdown="1">
@@ -71,7 +71,7 @@ Using an app? [Pick a task](#choose-an-exercise-for-work-or-home). No terminal n
 <table align="center">
 <thead><tr><th scope="col" width="260">Stage</th><th scope="col">Question</th><th scope="col">What you’ll do</th></tr></thead>
 <tbody>
-<tr><td><strong>0</strong> · <a href="stages/00-foundations.en.md">Foundations</a></td><td>How many followers does a GitHub account have?</td><td>Read GitHub’s response in JavaScript Object Notation (JSON) with Python. Save your code with Git</td></tr>
+<tr><td><strong>0</strong> · <a href="stages/00-foundations.en.md">Foundations</a></td><td>Does the total change when you edit lunch?</td><td>Check the total. Optional: read JavaScript Object Notation (JSON) with Python and save with Git.</td></tr>
 <tr><td><strong>1</strong> · <a href="stages/01-llm-basics.en.md">Language models</a></td><td>How does a model answer a question?</td><td>Pick a local or cloud model and ask it a question from your program</td></tr>
 <tr><td><strong>2</strong> · <a href="stages/02-prompt-engineering.en.md">Prompt design</a></td><td>Do examples improve accuracy?</td><td>Try the same question with and without an example. Then try step-by-step reasoning with Chain-of-Thought (CoT)</td></tr>
 </tbody>

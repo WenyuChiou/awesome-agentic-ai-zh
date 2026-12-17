@@ -23,7 +23,7 @@ Learn to use or build an **AI Agent**. Each chapter explains one idea in plain l
 Explore [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-projects) or take a [**free course**](resources/courses.en.md) online to solve problems at work or at home.
 
 **Use an AI agent or build your own?**<br>
-Pick **A** for apps like [Meta Muse](https://muse.ai/) or **B** to build a personal assistant or design a workflow. New to coding? Start with [Python in Stage 0](stages/00-foundations.en.md#first-local-exercise).
+Pick **A** for apps like [Meta Muse](https://muse.ai/) or **B** to build a personal assistant or design a workflow. In Stage 0, [try an expense tracker](stages/00-foundations.en.md#expense-practice) or [run Python](stages/00-foundations.en.md#first-local-exercise).
 
 <div class="aaz-start-actions" markdown="1">
 
@@ -149,7 +149,7 @@ The terminal and developer tracks both cover Stages 5 and 8. Stage 7.5 compares 
 <li><a href="stages/00-foundations.en.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 0</span>
     <span class="aaz-route-title">Foundations</span>
-    <span class="aaz-route-result">Use Python to find a GitHub account’s follower count. Save your code with Git.</span>
+    <span class="aaz-route-result">Test an expense tracker with three meals. For coding practice, look up a GitHub follower count with Python.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/01-llm-basics.en.md" class="aaz-route-link">

@@ -409,8 +409,10 @@ def test_stage_zero_links_to_the_existing_exercise_from_its_opening(locale: str)
     text = _without_details(_text(ROOT / "stages" / f"00-foundations{suffix}.md"))
     opening = text.split("\n## ", 1)[0]
     assert '<div class="aaz-stage-start" markdown="1">' in opening
-    assert '<a class="aaz-primary" href="#first-local-exercise">' in opening
-    assert text.count('id="first-local-exercise"') == 1
+    assert '<a class="aaz-primary" href="#expense-practice">' in opening
+    assert "](#first-local-exercise)" in text.split('id="expense-practice"', 1)[0]
+    for target in ("expense-practice", "first-local-exercise"):
+        assert text.count(f'id="{target}"') == 1
 
 @pytest.mark.parametrize("page", PAGES.values())
 def test_only_secondary_homepage_information_is_collapsed(page: Path) -> None:
