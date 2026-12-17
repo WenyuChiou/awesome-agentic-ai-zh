@@ -102,6 +102,30 @@ def test_stage1_keeps_the_model_lifecycle_visible(locale: str, page: Path) -> No
     assert OFFICIAL_URLS[0] in visible and OFFICIAL_URLS[1] in visible
 
 
+@pytest.mark.parametrize("locale,page", STAGE1.items())
+def test_temperature_prompt_stands_alone_in_a_new_chat(locale: str, page: Path) -> None:
+    senders, common_time, other_time, question_mark = {
+        "zh-TW": (("小安：", "小美：", "小文："), "週二下午", "週三上午", "？"),
+        "zh-Hans": (("小安：", "小美：", "小文："), "周二下午", "周三上午", "？"),
+        "en": (("An:", "Mei:", "Wen:"), "Tuesday afternoon", "Wednesday morning", "?"),
+    }[locale]
+    visible = _without_details(page.read_text(encoding="utf-8"))
+    section = visible.split("### 3. **Temperature", 1)[1].split("\n## ", 1)[0]
+    prompts = re.findall(r"^```text\n(.*?)\n```$", section, re.M | re.S)
+    assert len(prompts) == 1, "Keep the three messages and question in one visible copy block"
+    messages, question = prompts[0].split("\n\n", 1)
+    assert question_mark in question
+    instruction = {"zh-TW": "一句話", "zh-Hans": "一句话", "en": "one sentence"}[locale]
+    assert instruction in question
+    for sender in senders:
+        assert sender in messages
+    an, mei, wen = (messages.index(sender) for sender in senders)
+    assert an < mei < wen
+    assert other_time in " ".join(messages[mei:wen].split())
+    for message in (messages[an:mei], messages[mei:wen], messages[wen:]):
+        assert common_time in " ".join(message.split())
+
+
 @pytest.mark.parametrize("locale,page", GUIDES.items())
 def test_training_guide_keeps_terms_resources_and_completion_visible(
     locale: str, page: Path
