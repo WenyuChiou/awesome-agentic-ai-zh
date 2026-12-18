@@ -206,7 +206,9 @@ git diff --no-ext-diff HEAD
 
 **④ 讓助手找出問題**
 
-在這個專案開新對話。只允許讀取練習專案和執行上面的查詢指令。沒辦法限制就先停，自己照卡片查。
+在練習專案開新對話。只讓助手讀取專案、執行上面兩個 Git 指令，並用唯讀工具查看專案最上層有沒有 `handout.md`。做不到就停下來，自己照卡片查。
+
+**為什麼要另外找檔案？** Git 可能忽略某些檔案。清單上沒看到，不代表檔案不在。若助手只能用指令查，PowerShell 可用 `Test-Path -LiteralPath ./handout.md -PathType Leaf`，Bash 可用 `test -f ./handout.md`。有檔案時，前者顯示 `True`，後者不印字，回傳狀態碼 `0`。沒有讀取權限時，請它回報「無法確認」。
 
 ```text
 請用 review-changes

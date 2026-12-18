@@ -220,7 +220,9 @@ git diff --no-ext-diff HEAD
 
 **④ Ask the assistant to find the problem**
 
-Start a new project chat. Allow only read access to this project and the two commands above. If you can't, stop and do the checks yourself.
+Start a new chat in the practice project. Allow only project reads, the two Git commands above and a read-only file check for `handout.md` in the project root. If you can't limit access, stop and check by hand.
+
+**Why look for the file separately?** Git can ignore files. A file can exist even if Git doesn't list it. For a shell-only assistant, allow `Test-Path -LiteralPath ./handout.md -PathType Leaf` in PowerShell or `test -f ./handout.md` in Bash. For an existing file, PowerShell shows `True`. The Bash test prints nothing and returns status `0`. If the assistant lacks read access, have it report “Unable to verify.”
 
 ```text
 Use review-changes to check

@@ -1154,6 +1154,8 @@ def test_a2_reuses_a1_and_changes_only_the_deadline(suffix: str) -> None:
     skill = skill.split('id="cli-7"', 1)[0]
     assert "name: review-changes" in skill and "](handout.md)" in skill
     assert "git status --short" in skill and "git diff --no-ext-diff HEAD" in skill
+    assert "Test-Path -LiteralPath ./handout.md -PathType Leaf" in skill
+    assert "test -f ./handout.md" in skill
 
 
 @pytest.mark.parametrize("suffix", ("", ".en", ".zh-Hans"))

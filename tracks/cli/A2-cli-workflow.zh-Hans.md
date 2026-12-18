@@ -206,7 +206,9 @@ git diff --no-ext-diff HEAD
 
 **④ 让助手找出问题**
 
-在这个项目开新对话。只允许读取练习项目和运行上面的查询命令。没办法限制就先停，自己照卡片查。
+在练习项目开新对话。只让助手读取项目、运行上面两条 Git 命令，并用只读工具查看项目根目录下有没有 `handout.md`。做不到就停下来，自己照卡片查。
+
+**为什么要另外找文件？** Git 可能忽略某些文件。清单上没看到，不代表文件不存在。如果助手只能用命令查，PowerShell 可用 `Test-Path -LiteralPath ./handout.md -PathType Leaf`，Bash 可用 `test -f ./handout.md`。文件存在时，前者显示 `True`，后者不显示文字，返回状态码 `0`。没有读取权限时，请它报告“无法确认”。
 
 ```text
 请用 review-changes
