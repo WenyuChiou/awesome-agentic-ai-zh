@@ -186,99 +186,130 @@
 
 </details>
 
-回到最早那两则留言。小安和小美周二下午都有空，还差小文的回复。
-
 ## Agent 怎样帮我做事？
 
-如果小文一直没回复，还有别的办法吗？如果有权查看三人的日历，你可以请 **Agent（能使用工具的 AI 助手）** 帮忙查空闲时间。
+小美和小文周三上午都有空，小安只说周二下午可以。等他回复的时候，你能先做什么？
 
-- **Model（模型）** 看手上的信息，判断下一步。例如，还需要查谁的日历？
-- **Harness（执行架构）** 提供工具、管好权限，把查到的结果交回模型，也负责在需要时暂停或停止。
+如果小安和你共享了日历，你可以先找个他没安排的时间段，再问他方不方便。
 
-可以用 **Model + Harness** 记住这两个部分。
+这件事也可以请 **AI Agent（AI 助手）** 帮忙。你告诉它想做什么，它会根据手头的信息决定下一步。需要查日历时，它可以用工具帮你查。
 
-**执行前先确认权限。** 这次只允许助手查看空闲时间。假设查到三人周二下午都有空，助手就把时间列给你。发邀请是另一步，要先征得你的同意。
+**助手怎么知道要查谁？**
 
-你问：“台北现在多少度？”光看这句话，模型不知道现在的气温。如果你的程序接了天气工具，模型可以请它帮忙查。程序先确认这个工具可以用、城市也填好了，才去查，再把气温交给模型回答你。[到 Stage 3 试一次](./03-tool-use-and-hello-agent.zh-Hans.md)。
+- **Model（模型）** 读了留言，发现小安只说周二下午有空，于是提出要查他周三上午的日历。
+- **Harness（执行架构）** 是让模型使用工具的一套程序。它先确认日历是否已连接、能不能查。有权限才查空闲时间，把结果交回模型。没有权限，就停止查询。
 
-**Prompt（提示词）** 告诉模型任务和规则。**Tools（工具）** 可以查资料或执行动作。**Memory（记忆）** 保存之后会用到的信息。**RAG**（Retrieval-Augmented Generation，检索增强生成）先找资料，再让模型用找到的资料回答。
+这就是 **Model + Harness** 的分工。就算查不到日历，助手还是能帮你写句话问小安。
+
+**日历上有空，就能直接约吗？**
+
+把下面这段发给你常用的 AI。查询结果已经写在里面，这次练习看完信息后，怎么问小安。
+
+```text
+请只用下面的模拟数据，
+不要连接日历或其他工具。
+
+小美和小文周三上午都有空。
+小安还没说周三有没有空。
+小安的日历显示，
+周三上午 10 点到 11 点没有安排。
+
+帮我写一句话，
+问小安这个时间方不方便。
+只要草稿。
+不要发消息或创建会议。
+```
+
+> 小安，周三上午 10 点到 11 点方便开会吗？
+
+日历上没安排，小安也不一定方便。先等他点头，再决定要不要约。
+
+**执行前先确认权限。** 你只请助手写草稿，它就该停在这里。要发邀请，还得另外问过你。
+
+**看看图的右边，刚才用到了什么？**
+
+你用一句话交代任务，这句话就是 **Prompt（提示词）**。查询空闲时间这样的动作，助手可以通过 **Tools（工具）** 来完成。
+
+有些助手能用 **Memory（记忆）** 保存“你喜欢早上开会”这类信息。要是你问“公司规定要提前几天通知大家？”，助手可以先找出规定，再根据内容回答。这叫 **RAG（Retrieval-Augmented Generation，检索增强生成）**。
 
 ![从数据、预训练、后训练到推理。右侧列出 Agent 系统可搭配的提示词、RAG、记忆、工具与执行架构。](../resources/diagrams/model-lifecycle-to-agent.zh-Hans.png)
 
-图的左边先讲模型怎样学习。**推理**是用训练好的模型回答问题。图右边接着说明，Agent 怎样用这个模型和工具做事。用工具做事通常不会改变模型权重。
+左边是模型怎么学、怎么回答。右边是助手能搭配的工具和功能。查一次日历，通常不会改变模型的权重。
+
+想看程序怎么接上工具？[到 Stage 3 试试看查天气](./03-tool-use-and-hello-agent.zh-Hans.md)。
 
 <a id="常见的-ai-agent-有哪些" name="user-content-常见的-ai-agent-有哪些"></a>
 
 ### Agent 可以帮你做哪些事？
 
-同一个 Agent 可以帮你做不只一种事。
+帮你约时间，是个人助理的用法。换个任务，同一个助手也能帮上别的忙。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="四种常见的 Agent 用途" markdown="1">
 
-| 常见用途 | 例如请它做什么？ |
+| 常见用途 | 你可以怎么请它帮忙？ |
 | :--- | :--- |
-| **个人 Agent（Personal Agent）** | 查日历找空闲时间，等你点头再发邀请。 |
-| **软件开发 Agent（Coding Agent）** | 修一个代码错误，再运行测试确认。 |
-| **研究 Agent（Research Agent）** | 找几个资料来源，核对后整理要点，附上链接。 |
-| **业务流程 Agent（Business Workflow Agent）** | 把客服问题分给合适的团队，拿不准时交给同事。 |
+| **个人 Agent（Personal Agent）** | 找个大家都有空的时段。先给我看草稿，等我同意再发。 |
+| **编程 Agent（Coding Agent）** | 帮我修好这个错误，再跑一次测试。 |
+| **研究 Agent（Research Agent）** | 帮我查几份资料，比对说法，附上原文链接。 |
+| **业务流程 Agent（Business Workflow Agent）** | 把客服问题分给负责的团队。拿不准的先交给同事看。 |
 
 </div>
 
 ## 第一次练习怎样开始？
 
-**用现成的助手**，试完上面的两次对话，就可以去 [Stage 2 练习怎么问](02-prompt-engineering.zh-Hans.md)。想按自己的时间学，可以[请助手制定学习计划](../resources/study-plan.zh-Hans.md)。
+**只想用现成的助手？** 如果你已经能看出小安还没答应，就可以直接去 [Stage 2 练习怎么问](02-prompt-engineering.zh-Hans.md)。想按自己的节奏学，也可以[请助手制订学习计划](../resources/study-plan.zh-Hans.md)。
 
-**想用程序问模型**，就通过 **API**（Application Programming Interface，应用程序接口）发送问题。下面两种方法选一种。
+**想让自己的程序也能问模型吗？** 程序通过 **API（Application Programming Interface，应用程序编程接口）** 发送问题，再接收模型的回答。选一条路试试看。
 
-- **在自己的电脑运行一次**：[练习 1 · 本地 Ollama](#user-content-practice-1-local)。这条路没有供应商的模型 API 费用。
-- **用已有的云端 API 密钥运行一次**：[练习 1 · 云端 Anthropic](#user-content-practice-1-cloud)。先确认费率。
+- 想在自己的电脑上运行，从[练习 1 · 本地 Ollama](#user-content-practice-1-local) 开始。不用付模型 API 费用。
+- 已经有 Anthropic 的 API 密钥，可以试[练习 1 · 云端 Anthropic](#user-content-practice-1-cloud)。先看费率再运行。
 
-收到回答后，查看响应里的 `usage`，找出这次输入和输出各用了多少个 token。想比较其他型号，再[查模型规格](#user-content-model-reference)。
+第一次先看有没有收到回答。想换模型时，再来[查模型规格](#user-content-model-reference)。
 
 ## 🚪 进入条件
 
-用程序做练习前，先确认要装什么、会不会花钱。用本地 Ollama 就不需要云端密钥。
+用本地 Ollama 不需要云端密钥。第一次运行 Python，可以先试 [Stage 0 的小工具](00-foundations.zh-Hans.md#first-local-exercise)。
 
 <details markdown="1">
-<summary>🧭 展开时间、先备、环境与预算</summary>
+<summary>想知道要装什么、要花多少时间和钱？</summary>
 
-**时间与先备**
+程序练习约需 5–8 小时，可以分一周做完。按你选的那条路线准备就好。
 
-程序练习约需 5–8 小时，可以分一周完成。还不会运行 Python，就先做 [Stage 0 的小工具](00-foundations.zh-Hans.md#first-local-exercise)。想了解程序怎么发送请求，可以再看 HTTP 和 REST。
+- **Path A（本地）** 安装 [Ollama](https://ollama.com)，运行 `pip install openai` 和 `ollama pull gemma4:e4b`。如果电脑内存不够，可以试 `gemma4:e2b`，程序里的型号也要一起换。
+- **Path B（云端）** 运行 `pip install anthropic`，把密钥放进环境变量 `ANTHROPIC_API_KEY`。别把密钥粘贴到对话里或写进代码。
 
-**环境**
-
-Path A 需要 [Ollama](https://ollama.com)、`pip install openai` 和 `ollama pull gemma4:e4b`。低内存机器可以改用 `gemma4:e2b`。Stage 3 之后的工具调用练习使用 `qwen2.5:3b`；不要把这个 tag 混到本章的聊天示例中。Path B 需要 `pip install anthropic` 和 `ANTHROPIC_API_KEY`。
-
-**预算**
-
-本地路径每次调用成本为 $0（仍会消耗电力和时间）。每个练习运行 3–5 次时，云端总额会随提示长度和型号变化；从每次响应的 `usage` 计算，再乘以计划次数。下面每个练习都给出单次预算提醒和阶段预算方法；这只是教学估算，不是账单保证。
+本地每次的模型 API 费用是 $0，仍会用到电和时间。云端按用量计费。要估整章的费用，先看每题会发几次请求，再把各题费用加起来。
 
 </details>
 
 ## 📚 必修阅读
 
-先看 1–3，了解模型怎么学、怎么选。需要查型号、token（词元）或本地设置时，再看 4–7。
+先读 1–3。第 4–7 项留着，遇到问题再查。
 
-1. [OpenAI：模型如何开发](https://openai.com/policies/how-chatgpt-and-our-foundation-models-are-developed/) — 数据、训练与模型之间的关系。
-2. [Google Machine Learning：LLM 调整](https://developers.google.com/machine-learning/crash-course/llm/tuning) — 分清 Prompt Engineering、Fine-tuning 与 Distillation 的边界。
-3. [Anthropic Claude 模型总览](https://platform.claude.com/docs/en/models/overview) — 型号、context 和价格入口。
-4. [OpenAI API 模型](https://developers.openai.com/api/docs/models) — 型号与计价字段。
-5. [Google Gemini 模型](https://ai.google.dev/gemini-api/docs/models) — GA／Preview 状态与 context。
-6. [Hugging Face LLM Course：Tokenizers](https://huggingface.co/learn/llm-course/chapter6/1) — tokenizer 如何切分文本。
-7. [Ollama 官方网站](https://ollama.com) — 安装和运行本地模型。
+1. [OpenAI：模型怎么学](https://openai.com/policies/how-chatgpt-and-our-foundation-models-are-developed/) — 训练数据怎么影响模型？
+2. [Google：调整语言模型](https://developers.google.com/machine-learning/crash-course/llm/tuning) — 改提示词、微调和蒸馏有什么差别？
+3. [Anthropic：Claude 模型总览](https://platform.claude.com/docs/en/models/overview) — 一次能读多少？怎么算钱？
+4. [OpenAI 模型文档](https://developers.openai.com/api/docs/models) — 查型号和费率。
+5. [Google Gemini 模型文档](https://ai.google.dev/gemini-api/docs/models) — 看哪些版本还在预览，以及一次能读多少。
+6. [Hugging Face 分词教学](https://huggingface.co/learn/llm-course/chapter6/1) — 看文本怎么切成词元。
+7. [Ollama 官网](https://ollama.com) — 安装并启动本地服务。
 
 ## 🛠 动手练习
 
+先完成练习 1。想知道模型读了多少、写了多少，再做练习 2。想估时间和费用，接着做练习 3。
+
 ### 练习 1：LLM API（hello world）
 
-**成果：** 用程序取得模型的回答，再从 `usage` 读出输出 token。
+**成果**　让程序请模型用一句话自我介绍。看到回答后，找找 `usage` 这份用量记录。
+
+示例用 **SDK（Software Development Kit，软件开发工具包）** 帮你发送问题。把程序按标题里的文件名保存，再用 `python 文件名` 运行。
+
+- **本地**　看 `prompt_tokens` 和 `completion_tokens`，分别是输入和输出的词元数。
+- **云端**　同样两个数字，字段叫 `input_tokens` 和 `output_tokens`。
 
 **单次预算。** Ollama 的模型 API 费用是 $0。使用 Anthropic Haiku 5.5 时，按这次的输入和输出用量计费。提示长度不超过 100K token 时，费率是 `$0.10/$0.50`。超过时是 `$0.50/$2.50`，两组都是每百万 token 的输入／输出美元费率。
 
 **阶段预算。** 本地反复运行仍为 $0。云端累加 3–5 次的实际费用。
-
-示例用 **SDK**（Software Development Kit，开发工具包）帮助程序发送请求。
 
 <details markdown="1" open>
 <summary>📋 <b>起手码 — Path A（本地 Ollama <code>gemma4:e4b</code>、默认）</b>（复制到 <code>practice_1.py</code>，运行 <code>python practice_1.py</code>）</summary>
@@ -356,9 +387,11 @@ print("✅ 练习 1 通过 — 已成功调用 Anthropic API")
 
 ### 练习 2：Tokens
 
-**成果：** 重复发送同一个提示，观察语言、temperature 和输出长度如何改变 token 用量。单次预算：Ollama $0；Anthropic Haiku 按该次 input／output usage 与官方费率计算。阶段预算：本地为 $0；Path B 累加 3–5 组重复测试的实际 `usage`。
+**成果**　同样请模型用一句话描述一只猫，改用英文问，词元数会一样吗？先看输入，再比较每次回答最短和最长用了多少词元。
 
-<details markdown="1" open>
+**单次与整章预算**　本地每种语言跑 10 次，模型 API 费用都是 $0。云端用 Haiku 4.5，两种语言各跑 20 次，**整段程序会发送 40 次请求**。只想先试试，可以把 `range(20)` 改成 `range(2)`，共 4 次。每次按输入和输出用量计费，整章要把每次的费用加起来。
+
+<details markdown="1">
 <summary>📋 <b>起手码 — Path A（本地 Ollama <code>gemma4:e4b</code>、默认）</b>（复制到 <code>practice_2.py</code>）</summary>
 
 ```python
@@ -427,15 +460,17 @@ for label, prompt in PROMPTS.items():
     print(f"[{label}] input={msg.usage.input_tokens} output min/max/mean={min(output_tokens)}/{max(output_tokens)}/{sum(output_tokens)/len(output_tokens):.1f}")
 ```
 
-Anthropic 调用使用 `client.messages.create()`、`usage.input_tokens` 和 content block，这些字段与 Ollama 的 OpenAI-compatible 形状不同。请用返回的 token 数计算本次成本。
+用 Anthropic 时，从 `msg.usage.input_tokens` 看输入，从 `msg.usage.output_tokens` 看输出。下一题会用这两个字段来算那次调用的费用。
 
 </details>
 
 ### 练习 3：Pricing / Latency
 
-**成果：** 分别测量同一个小任务的 token 成本与等待时间。单次预算：Ollama $0；Anthropic Haiku 按本次 input／output usage 与官方费率计算。阶段预算：本地为 $0；Path B 先运行 1 次取得实际数量，再乘以计划次数。
+**成果**　请模型自我介绍。本地示例跑 5 次，看平均等了几秒。这段等待时间叫 **延迟（Latency）**。云端示例跑 1 次，看这次花了多少钱。
 
-<details markdown="1" open>
+**单次与整章预算**　本地每次和整章的模型 API 费用都是 $0。云端先把输入和输出各自乘上每百万词元的单价，合计后除以 1,000,000。再乘上预计运行次数，就能粗估总费用。示例里的 1,000 次只是试算。
+
+<details markdown="1">
 <summary>📋 <b>起手码 — Path A（本地 Ollama <code>gemma4:e4b</code>、测量 latency）</b>（复制到 <code>practice_3.py</code>）</summary>
 
 ```python
@@ -534,50 +569,28 @@ print("\n✅ 练习 3 通过（Anthropic）— 已计算本次成本；跨模型
 
 ### 推荐 Capstone：个人文档摘要成本／质量比较器
 
-挑 3–5 段你有权使用的文本，写一个小型命令行工具，让本地 Ollama 和一个 Anthropic 模型分别为每一段写摘要。记下每次的输入和输出 token 数、等待时间和估计费用。用同一张检查表核对每份摘要漏了哪些重要事实，再决定哪个模型适合你。这个项目用得到本章的三个核心概念，还不用学 RAG 或 Agent。
+还记得小安吗？这次他回话了。请 AI 帮忙整理留言，看看它有没有漏掉“小安还没答应”。把这段发给你常用的助手。
+
+```text
+请用两句话整理下面的留言。
+分清楚谁已经确认、谁还没确定。
+不要自行补上开会时间。
+
+小美：周三上午可以。
+小文：周三上午可以。
+小安：我先看看，晚一点再告诉你。
+```
+
+**看结果**　小美和小文都能来，小安还没确定。如果摘要写成“三个人都能来”，就漏掉了最重要的事。
+
+想把它做成自己的摘要工具？挑 3–5 段你有权使用的文本，先列出每段不能漏的事。
+
+1. 用同一个提示词，请本地 Ollama 和云端 Anthropic 各写一份摘要。文本太长就分段。传到云端前，先确认你有权分享这些内容。
+2. 记下型号、输入和输出的词元数、等了多久、花了多少钱。
+3. 对照清单，看看各漏了什么。下次你会选哪个模型？为什么？
 
 <details markdown="1">
-<summary>📦 Capstone 验收清单与其他 Project 入口</summary>
-
-完成后应能展示：
-
-- 同一输入的两条路径与模型名称。
-- 每次调用的 input／output token、延迟与单次成本。
-- 固定的质量检查表，而不是只凭主观印象选模型。
-- 何时使用本地、何时接受云端成本，以及 context 不足时如何分批。
-
-下面的表格保留本章原有的 17 个延伸入口。它们是选读资源，不是本章必做项目。推荐度是编辑判断，不是 GitHub 热度：`⭐⭐⭐⭐⭐` 代表跳过会卡住；本表都是补充入口，所以如实使用 `⭐⭐⭐⭐`、`⭐⭐⭐` 或历史参考的 `⭐⭐`，不列会变化的 stars。
-
-<table align="center">
-  <thead><tr><th scope="col">分类</th><th scope="col">资源</th><th scope="col">入口</th><th scope="col">推荐度</th><th scope="col">用途／状态</th></tr></thead>
-  <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">官方 API 入门</th><td>Anthropic Cookbook</td><td><a href="https://github.com/anthropics/claude-cookbooks">GitHub</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Claude API notebook，可查 tool use、batch 和 prompt cache。</td></tr>
-    <tr><td>Anthropic Courses</td><td><a href="https://github.com/anthropics/courses">GitHub</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>已归档的官方课程；可看旧示例，动手时请对照下方现行 API Quickstart。</td></tr>
-    <tr><td>OpenAI Cookbook</td><td><a href="https://github.com/openai/openai-cookbook">GitHub</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>OpenAI API、structured output 和 function calling 示例。</td></tr>
-    <tr><td>Anthropic Claude API Quickstart</td><td><a href="https://platform.claude.com/docs/en/get-started">官方文档</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>快速完成第一次 Claude API 调用。</td></tr>
-  </tbody>
-  <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">中文教材</th><td>datawhalechina/happy-llm</td><td><a href="https://github.com/datawhalechina/happy-llm">GitHub</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>用中文理解 LLM 原理和训练流程。</td></tr>
-    <tr><td>datawhalechina/llm-universe</td><td><a href="https://github.com/datawhalechina/llm-universe">GitHub</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>从 API 基础延伸到知识库和 RAG。</td></tr>
-    <tr><td>datawhalechina/llm-cookbook</td><td><a href="https://github.com/datawhalechina/llm-cookbook">GitHub</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>Andrew Ng 课程的中文改编，更新速度较慢。</td></tr>
-    <tr><td>jingyaogong/minimind</td><td><a href="https://github.com/jingyaogong/minimind">GitHub</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>从零实现小型模型训练，Apache-2.0。</td></tr>
-  </tbody>
-  <tbody>
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">英文课程</th><td>Hugging Face — LLM Course</td><td><a href="https://huggingface.co/learn/llm-course/chapter1/1">课程</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Transformer、tokenizer 与 Hugging Face 生态。</td></tr>
-    <tr><td>LangChain Academy</td><td><a href="https://academy.langchain.com/">课程</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>官方免费课程，包含 RAG 与 agent。</td></tr>
-  </tbody>
-  <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">本地运行</th><td>ollama/ollama</td><td><a href="https://github.com/ollama/ollama">GitHub</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>本章 Path A 的本地运行入口。</td></tr>
-    <tr><td>ggml-org/llama.cpp</td><td><a href="https://github.com/ggml-org/llama.cpp">GitHub</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>理解量化和本地推理底层。</td></tr>
-    <tr><td>mudler/LocalAI</td><td><a href="https://github.com/mudler/LocalAI">GitHub</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>提供 OpenAI 兼容的 self-host 服务。</td></tr>
-    <tr><td>ml-explore/mlx</td><td><a href="https://github.com/ml-explore/mlx">GitHub</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>Apple Silicon 的机器学习框架。</td></tr>
-  </tbody>
-  <tbody>
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">从零理解</th><td>Karpathy — Let's build GPT from scratch</td><td><a href="https://www.youtube.com/watch?v=kCc8FmEb1nY">视频</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>用 PyTorch 从零构建 GPT。</td></tr>
-    <tr><td>rasbt/LLMs-from-scratch</td><td><a href="https://github.com/rasbt/LLMs-from-scratch">GitHub</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>用代码深入 tokenizer、attention 和训练。</td></tr>
-    <tr><td>karpathy/LLM101n</td><td><a href="https://github.com/karpathy/LLM101n">GitHub</a></td><td align="center" valign="middle">⭐⭐</td><td>已归档的课程大纲，属于历史参考，不是现行教学。</td></tr>
-  </tbody>
-</table>
+<summary>另外几个可以自己做的小项目</summary>
 
 **其他 Project（按难度）**
 
@@ -587,46 +600,97 @@ print("\n✅ 练习 3 通过（Anthropic）— 已计算本次成本；跨模型
 
 </details>
 
+**学习资源**
+
+想看程序怎么写，先翻官方示例。想知道模型怎么学，可以从中文教材或英文课程挑一份。星星代表这份地图的推荐程度。
+
+<div class="reader-resource-catalog" role="region" tabindex="0" aria-label="学习资源" data-stage-projects="true">
+<table align="center">
+  <thead><tr><th scope="col">分类</th><th scope="col">资源</th><th scope="col">推荐度</th><th scope="col">用途／状态</th></tr></thead>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">官方 API 入门</th><td><a href="https://github.com/anthropics/claude-cookbooks">Anthropic Cookbook</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>看 Claude 如何用工具、分批处理请求，或复用提示词。</td></tr>
+    <tr><td><a href="https://github.com/anthropics/courses">Anthropic Courses</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>已封存。可以看旧例子，动手时请用下方的 API Quickstart。</td></tr>
+    <tr><td><a href="https://github.com/openai/openai-cookbook">OpenAI Cookbook</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>让模型按指定格式回答，或请程序调用函数。</td></tr>
+    <tr><td><a href="https://platform.claude.com/docs/en/get-started">Anthropic Claude API Quickstart</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>试着用程序问 Claude 一个问题。</td></tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">中文教材</th><td><a href="https://github.com/datawhalechina/happy-llm">happy-llm</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>用中文认识语言模型和训练方法。</td></tr>
+    <tr><td><a href="https://github.com/datawhalechina/llm-universe">llm-universe</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>练习接上知识库，让模型查过资料再回答。</td></tr>
+    <tr><td><a href="https://github.com/datawhalechina/llm-cookbook">llm-cookbook</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Andrew Ng 课程的中文改编。更新较慢。</td></tr>
+    <tr><td><a href="https://github.com/jingyaogong/minimind">minimind</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>从头训练小模型。授权为 Apache-2.0。</td></tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">英文课程</th><td><a href="https://huggingface.co/learn/llm-course/chapter1/1">Hugging Face — LLM Course</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>看文本怎么切成词元，再学 Transformer 如何处理这些词元。</td></tr>
+    <tr><td><a href="https://academy.langchain.com/">LangChain Academy</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>免费官方课程，从查资料回答问题（RAG）学到使用 Agent。</td></tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">本地运行</th><td><a href="https://github.com/ollama/ollama">ollama</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>跟着本章 Path A 在自己的电脑上跑模型。</td></tr>
+    <tr><td><a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>看模型如何减少占用的空间，再在本地产生回答。</td></tr>
+    <tr><td><a href="https://github.com/mudler/LocalAI">LocalAI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>自己搭建兼容于 OpenAI API 的服务。</td></tr>
+    <tr><td><a href="https://github.com/ml-explore/mlx">mlx</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>用 Apple Silicon 电脑做机器学习。</td></tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">从零理解</th><td><a href="https://www.youtube.com/watch?v=kCc8FmEb1nY">Karpathy — Let's build GPT from scratch</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>跟着视频用 PyTorch 从头做出 GPT。</td></tr>
+    <tr><td><a href="https://github.com/rasbt/LLMs-from-scratch">LLMs-from-scratch</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>对照书和代码，深入学分词、注意力机制和训练。</td></tr>
+    <tr><td><a href="https://github.com/karpathy/LLM101n">LLM101n</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐</span></td><td>课程大纲已封存，只供回顾。</td></tr>
+  </tbody>
+</table>
+</div>
+
+**还想多练一点吗？** 下面三题选你用得到的就好。
+
 ### 练习 4：Cross-Provider 比较
 
-**成果：** 用同一个提示比较不同供应商的输出，记录差异，不把单次结果当成排名。单次预算：Path A Ollama $0；Path B 按三家 API 的实际 token 计费。阶段预算：本地为 $0；云端先各运行 1 次，再按 3–5 组评测估算。
+**成果**　把同一个问题交给不同模型，看谁漏了重点、谁照你要的格式回答。一次的结果只能说明这一道题的表现。
+
+**单次与整章预算**　本地每次和整章都是 $0。云端每家先跑 1 次，按各家的词元用量计费。想比 3–5 组题目，再把各组费用加起来。
 
 <details markdown="1">
-<summary>🔬 练习 4 详细路径（选做）</summary>
+<summary>选做 4　怎么拿同一道题目来比？</summary>
 
-- **Path A（Ollama，主要练习）：** 使用 [`examples/stage-1/04-cross-provider/`](../examples/stage-1/04-cross-provider/) 的 Ollama 调用，先建立本地基线。
-- **Path B（Anthropic，可选）：** 在同一数据集加入 Anthropic SDK；如果也加入 OpenAI／Google，分别记录型号、参数、token 和失败情况。
-- 比较回答风格、长度、格式遵守度和事实遗漏；把结果视为你的任务小评测，不是官方规格或普遍排名。
+复制这句话，两边都问同一道题。
 
-这个 starter 包含三家 SDK 的并行调用，缺少某家 key 时会跳过；它是 illustrative 示例，不是 chapter-length 教程。
+```text
+小安说“再看看”。算答应吗？为什么？
+```
+
+- **Path A（本地 Ollama）** 回到[练习 1](#user-content-practice-1-local)，把请模型自我介绍的那句话换成上面这道题，保留代码里的双引号。
+- **Path B（云端）** 打开[跨供应商示例](../examples/stage-1/04-cross-provider/)里的 `starter.py`，把 `PROMPT` 双引号里的文字换成同一道题。程序会依次调用已设置密钥的 Anthropic、OpenAI、Google 服务，没设密钥的会跳过。至少要有一家能回复。
+
+把题目、型号、设置、回答和词元数放在一起看。哪一次没拿到回答，也记下原因。
 
 </details>
 
 ### 练习 5：Error Handling
 
-**成果：** 为错误分类、重试和停止条件写出可测试的处理流程。单次预算：Path A Ollama $0；Path B 只使用 mock 时没有 API 费用。阶段预算：本地与 mock 测试为 $0；若加入云端集成测试，限制为 1–2 次并累加实际 token 成本。
+**成果**　网络暂时断了，可以等一会儿再试。密钥打错了，一直重试也没用。试着让程序分清楚这两种情况。
+
+**单次与整章预算**　本地和模拟测试都是 $0。要连接云端测试，先试 1–2 次，按实际用量计算总费用。
 
 <details markdown="1">
-<summary>🧰 练习 5 详细路径（选做）</summary>
+<summary>选做 5　怎么试出程序会不会停？</summary>
 
-- **Path A（Ollama，主要练习）：** 先在 [`examples/stage-1/05-error-handling/`](../examples/stage-1/05-error-handling/) 运行 mock-based test，再用本地端点观察可恢复的网络错误。
-- **Path B（Anthropic，可选）：** 用 Anthropic SDK 的异常类型接上同一 retry wrapper；API key 错误和 context 过长不应无限重试。
-- 至少覆盖错误 API key、提示过长和网络中断；exponential backoff 要有上限和明确的最大尝试次数。
+- **Path A（本地）** 打开[错误处理示例](../examples/stage-1/05-error-handling/)，安装所需依赖包后运行 `python test.py`。测试会模拟连接失败，不用真的切断网络。
+- **Path B（Anthropic）** 运行 `python test_anthropic.py` 看模拟结果。只有实际调用云端时才需要密钥。
 
-这个 starter 不需要真的断网就能验证重试逻辑；它是 illustrative 示例，不是 chapter-length 教程。
+暂时连不上时，每次把等待时间加倍再试，这是 **指数退避（Exponential Backoff）**，例如先等 1 秒，再等 2 秒、4 秒。记得限制重试次数。密钥有误或输入太长，就先停下来修正。
 
 </details>
 
 ### 练习 6：Local LLM
 
-**成果：** 在自己的电脑上启动 Ollama，并通过 OpenAI-compatible API 调用本地模型。单次预算：Ollama $0（另有硬件电力成本）；Path B 按实际 token 计费。阶段预算：本地练习为 $0；若用 Anthropic 做一次质量对照，限制为 1–3 次并记录 usage。
+**成果**　练习 1 用的是 Gemma。这次换成 `qwen2.5:3b`，看看同一套程序怎么改用另一个本地模型。
+
+**单次与整章预算**　本地模型 API 费用都是 $0，另有电费。云端对照先跑 1–3 次，每次按实际词元数计费，再加起来。
 
 **进阶选读（未实测）：** [Inkling 2 Mini](https://thinkingmachines.ai/model-card/inkling-2-mini/) 以 Apache 2.0 发布权重（许可核查：2026-12-01 UTC），支持文字和图片输入、文字输出。可比较多模态部署成本，不取代 Ollama 入门模型。
 
 <details markdown="1">
-<summary>🦙 练习 6 详细路径（选做）</summary>
+<summary>选做 6　换一个本地模型</summary>
 
-**Path A（Ollama，主要可运行路径）：**
+**Path A（本地 Ollama）**
+
+示例请模型用三句话介绍 **ReAct（Reasoning and Acting，推理与行动）**。简单说，就是先想下一步、做一次、看看结果。这题只要确认本地模型能回答。
 
 ```bash
 # 1. 安装 Ollama：https://ollama.com
@@ -662,9 +726,9 @@ print("✅ 练习 6 通过 — 本地 Ollama 已能通过 OpenAI-compatible API 
 print("💡 本次调用为 $0（不含电费）")
 ```
 
-**Path B（Anthropic，可选）：** 把同一个 ReAct 提示发送到 `claude-haiku-4-5`，保存响应和 `msg.usage`，再与 Path A 的格式遵守度、延迟和成本比较。不要把云端结果当成本地模型的规格保证。
+**Path B（云端 Anthropic）** 想比较的话，打开练习 1 的云端程序，把自我介绍换成上面那个问题，运行 1 次就好。看看模型有没有只写三句，记下等待时间和 `msg.usage`。
 
-没有 Ollama 时，可以把 `base_url` 换成 [LM Studio](https://lmstudio.ai)（`http://localhost:1234/v1`）或 [vLLM](https://github.com/vllm-project/vllm) endpoint；接口相同，但模型 tag 和硬件需求需要重新确认。
+也可以试 [LM Studio](https://lmstudio.ai) 或 [vLLM](https://github.com/vllm-project/vllm)。先确认服务地址、模型名称和硬件需求，再改 `base_url`。
 
 </details>
 
@@ -672,6 +736,8 @@ print("💡 本次调用为 $0（不含电费）")
 <a id="模型在哪里运行" name="user-content-模型在哪里运行"></a>
 
 ### 查模型规格
+
+想知道自己的电脑跑不跑得动，或换一个云端模型要花多少钱？展开下表，点击型号就能看详细信息。
 
 <details markdown="1">
 <summary>🌐 完整 18 个家族表（官方规格入口）</summary>
@@ -1442,18 +1508,18 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
 <details markdown="1">
 <summary>🧪 补充解释、排错与个人评测工具</summary>
 
-**为什么 temperature 会改变输出**
+**同一题，怎么每次答得不太一样？**
 
-LLM 每一步都会预测下一个 token 的概率分布，再按设置选出候选。低 temperature 让分布更集中；高 temperature 让不常见的候选也有机会。`max_tokens` 是输出上限，不保证输出长度。这只是帮助理解参数的简化模型，实际行为仍取决于供应商实现。
+模型每次都要选下一个词元。温度低，比较容易选到概率高的词元。温度高，其他词元被选到的机会也会增加。`max_tokens` 只设置上限，回答可以更短。
 
-**常见问题**
+**遇到问题，先看哪里？**
 
-- `Connection refused`：确认 `ollama serve` 正在运行，且 `base_url` 的端口是 11434。
-- 找不到模型：先运行 `ollama list`，再用 `ollama pull gemma4:e4b` 安装，不要猜 tag。
-- 响应被截断：先检查 `finish_reason`，再确认模型的 context window。若 `finish_reason="length"` 且答案未完成，可适度提高 `max_tokens` 或缩短回答要求；若提示与对话历史超出 context window，则缩短输入。
+- 看到 `Connection refused`，先确认 Ollama 已启动，再看 `base_url` 的端口是不是 `11434`。还没启动可以运行 `ollama serve`。
+- 找不到模型，先用 `ollama list` 看看电脑里有哪些型号。缺少这章的默认模型就运行 `ollama pull gemma4:e4b`。
+- 回答只写了一半，先看 `finish_reason`。如果是 `length`，可以要求简短一点，或调高 `max_tokens`。如果是对话太长，先删掉用不到的内容。
 - Ollama 返回空白内容或 `finish_reason="length"`：`max_tokens` 限制单次生成；回报者使用 `gemma4:e4b` 搭配 Ollama 0.34.2 时，thinking 可能会耗用这个上限。两个 Path A 示例设为 `reasoning_effort="none"`，并只接受 `finish_reason="stop"` 且非空白的 `content`；此设置仅有该模型／版本的证据，更换版本或模型前请先确认兼容性。这是单次输出上限，不是付费 API 额度。
-- API 失败：先保存型号、状态码和 request id；只重试临时网络／服务错误，先修复认证与 context 错误。
-- 成本对不上：输入和输出分别相乘；缓存命中、批处理和方案可能改变实际价格。
+- 云端请求失败，记下型号、状态码和请求编号。先检查密钥和输入长度。只有暂时性的连接或服务问题才值得重试。
+- 账单和试算有差距，先核对输入和输出的单价，再查缓存、批量和方案费率。
 
 **第三方 benchmark**
 
@@ -1463,13 +1529,14 @@ LLM 每一步都会预测下一个 token 的概率分布，再按设置选出候
 
 ## 自我检查
 
-- [ ] 少了小文的回复，我能说出哪两人有空、还缺谁的数据。
-- [ ] 我能说明为什么可以查空闲时间，却还不能发邀请。
-- [ ] 我能用自己的话说出 token、context window 和 temperature 各影响什么。
+- [ ] 小文改口后，为什么还要问小安周三上午方不方便？
+- [ ] 看到日历上有空闲时间，我可以直接发邀请吗？为什么？
+- [ ] 我能用自己的话说明词元、上下文窗口和温度各影响什么。
+- [ ] 我能说出模型从训练中学到什么、这次又从留言里读到什么。
 
-**如果你写了程序，再检查这两项。**
+**如果也试了程序，再看看这两项。**
 
-- [ ] 我用本地或云端 API 跑完练习 1，能从 `usage` 找到输入和输出 token 数。
-- [ ] 我能用这两个数字和云端费率估算费用，说出选本地或云端的理由和限制。
+- [ ] 我能从 `usage` 找出输入和输出各用了多少词元。
+- [ ] 我能估算一次云端费用，说出什么情况下我会选本地。
 
-> ✅ 到 [Stage 2 — Prompt Engineering](02-prompt-engineering.zh-Hans.md)，试着把“数据不够就先问我”写进要求。
+> ✅ 接下来到 [Stage 2 练习写提示词](02-prompt-engineering.zh-Hans.md)。试试看，怎么让助手在信息不够时先问你。

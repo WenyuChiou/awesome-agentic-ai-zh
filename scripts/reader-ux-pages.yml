@@ -398,10 +398,10 @@ pages:
     max_visible_chars:
       # Reviewed meeting example, comparison and stand-alone inference prompt.
       # Pin actual visible totals. Advanced training methods stay optional.
-      zh-TW: 10151
-      en: 15980
-      zh-Hans: 10171
-    max_open_details: 3
+      zh-TW: 9156
+      en: 15592
+      zh-Hans: 9209
+    max_open_details: 1
     required_visible_sections:
       core-terms:
         zh-TW:
