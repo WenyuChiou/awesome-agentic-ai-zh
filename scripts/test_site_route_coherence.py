@@ -7,6 +7,7 @@ import struct
 from pathlib import Path
 
 import pytest
+import yaml
 
 
 def _rendered_link_titles(text: str) -> list[str]:
@@ -493,13 +494,18 @@ def test_stage7_umbrella_title_matches_all_direct_reader_routes(
     for page in examples:
         assert f"[{stage7_title}]" in read(page), (locale, page)
 
+    mkdocs = (ROOT / "mkdocs.yml").read_text(encoding="utf-8")
     if locale == "zh-TW":
-        assert f"- {stage7_title}: stages/07-multi-agent-production.md" in (
-            ROOT / "mkdocs.yml"
-        ).read_text(encoding="utf-8")
+        assert f"- {stage7_title}: stages/07-multi-agent-production.md" in mkdocs
         assert f"[{stage7_title}](stages/07-multi-agent-production.md)" in (
             ROOT / "scripts/build-mdbook.sh"
         ).read_text(encoding="utf-8")
+    else:
+        # Load labels without evaluating MkDocs' Python-specific tags.
+        plugins = yaml.load(mkdocs, Loader=yaml.BaseLoader)["plugins"]
+        languages = next(p["i18n"]["languages"] for p in plugins if "i18n" in p)
+        labels = next(lang["nav_translations"] for lang in languages if lang["locale"] == locale)
+        assert labels[LOCALES["zh-TW"]["stage7_title"]] == stage7_title
 
 
 def test_secondary_stage4_route_surfaces_put_the_graph_before_the_framework() -> None:

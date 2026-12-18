@@ -96,6 +96,7 @@ plugins:
             共用基礎: Foundations
             Track A — CLI: Track A — CLI power user
             Track B — Agent: Track B — Agent builder
+            Stage 7 — Agent 上線工程：可測、可看、可停、可恢復: "Stage 7 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable"
             讀者分流: Audience branches
             實作: Walkthroughs
             Agent 安全入門（選讀）: Agent Safety Basics (optional)
@@ -121,6 +122,7 @@ plugins:
             共用基礎: 共用基础
             Track A — CLI: Track A — CLI 高手
             Track B — Agent: Track B — Agent 建构者
+            Stage 7 — Agent 上線工程：可測、可看、可停、可恢復: "Stage 7 — Agent 上线工程：可测、可看、可停、可恢复"
             讀者分流: 读者分流
             實作: 实作
             Agent 安全入門（選讀）: Agent 安全入门（选读）

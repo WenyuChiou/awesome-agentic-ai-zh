@@ -4,20 +4,38 @@
 
 <!-- freshness: canonical=stages/05-claude-code-ecosystem.md; verified_on=2026-12-16; scope=claude-code,mcp,skills,plugins,subagents,workflows,agent-sdk,security; max_age_days=90 -->
 
-“I’m making scrambled eggs with tomatoes. I have eggs. What should I buy?”
+<a id="handout-check"></a>
 
-Give **Claude Code** the two-ingredient recipe and tell it you have eggs. It can spot what’s missing. Tomatoes!
+In A2, the link to `handout.md` led to a missing file. Suppose An adds the handout for the class presentation. A classmate asks, “What do I type to run this?”
 
-Whatever the dish, the steps are the same. Read the recipe, check what you have at home, then list what you need to buy. Save those steps as a **Skill** so the assistant can follow them next time.
+An’s app lists missing ingredients. Making tomato and egg stir-fry with only eggs on hand? Your list says tomatoes.
 
-You can check a project’s `README.md` the same way. List what a newcomer needs to know, then check each item against the instructions. We left out a step. Can your assistant spot where someone would get stuck?
+**Try it.** Paste this into your chat app. Can it spot the problem?
+
+```text
+Read only these three lines.
+Count the purpose as line 1.
+Find the purpose, setup,
+a sample command to run it
+and a license link.
+Cite line numbers. Flag gaps.
+Don't guess commands.
+
+List missing recipe items.
+Install Python 3.
+[MIT](LICENSE)
+```
+
+**No sample command.** Line 1 gives the purpose, 2 the setup and 3 the [license link](https://opensource.org/license/mit). Even with Python installed, your classmate still doesn't know what to type. Just check for a link here. Leave `LICENSE` unopened.
+
+Will you have to explain the check again next time? Save the steps on a card (a **Skill**) your classmates can follow like a recipe.
 
 ## 📌 Learning goals
 
-- Separate standing rules from steps for one task.
-- Check a missing step against the original text.
-- Distinguish a logged write request from a successful write.
-- Decide when to connect a service or split up the work.
+- Separate standing rules from steps for this check.
+- See if a classmate spots the gap with your card.
+- Compare logged requests with the actual file.
+- Know when to use outside data or a second assistant.
 
 ## 🧩 Meet the core terms first
 
@@ -67,8 +85,8 @@ Start with three rows. Return for more when you need extra tools or help.
 
 ## 🚪 Entry requirements and reading paths
 
-- **Track A · Use an assistant** — Can a classmate repeat your [A2](../tracks/cli/A2-cli-workflow.en.md#cli-6) handout link check? Read items 1 and 3, try [Exercises 1–3](#track-a-practice), then read [5.1–5.4](#track-a-start). Pass the [self-check](#track-a-check) before [A3](../tracks/cli/A3-cli-production.en.md).
-- **Track B · Build an assistant** — After the [Stage 3](03-tool-use-and-hello-agent.en.md) weather lookup and [Stage 4](04-agent-frameworks.en.md) travel guide, go to [5.5](#track-b-start) for help with research. Read through 5.7. Add 5.8 for apps.
+- **Track A · Use an assistant** After [A2](../tracks/cli/A2-cli-workflow.en.md#cli-6), [try the three lines in chat](#handout-check). Read items 1 and 3 in this chapter’s required reading, do [exercises 1–3](#track-a-practice), then read [5.1–5.4](#track-a-start). Pass the [self-check](#track-a-check) and go to [A3](../tracks/cli/A3-cli-production.en.md).
+- **Track B · Build an assistant** Already checked the weather in [Stage 3](03-tool-use-and-hello-agent.en.md) and written a travel guide in [Stage 4](04-agent-frameworks.en.md)? Skip to [5.5](#track-b-start) and read through 5.7 to split up the research. See 5.8 to add an assistant to your code.
 
 <details markdown="1">
 <summary>⏱ Before you begin: time, environment, authentication, and cost</summary>
@@ -99,35 +117,40 @@ Start a session with the [quickstart](https://code.claude.com/docs/en/quickstart
 
 ## 🛠 Hands-on exercises
 
-Save these lines as `README.md` in an empty folder with no personal data. A **README** shows newcomers how to use a project.
+In an empty folder, save all three lines as `README.md`, a guide for first-time users. Leave A2 intact.
 
 ```text
-Purpose: List missing ingredients for scrambled eggs with tomatoes.
-Installation: Install Python 3. No other packages needed.
-License: https://opensource.org/license/mit
+List missing recipe items.
+Install Python 3.
+[MIT](LICENSE)
 ```
 
-Which command starts it? We left out the example. Check only the text. No need to install or run anything.
-
-Try it by hand first. Check costs before using a model. Keep Exercises 1–3 in this folder.
+For Exercises 1 and 2, turn off write access and command execution in Claude Code. If you can’t, do the check by hand. **Check usage each time. Stop if over budget.**
 
 ### Exercise 1: Write a minimal project rulebook
 
-Save these rules as `CLAUDE.md` beside the README.
+Save standing rules in `CLAUDE.md` beside `README.md`.
 
 ```text
-Purpose: Review README.md for a first-time user.
-Do not: Never edit files or run examples during the review.
-Verify: Check purpose, installation steps, a runnable example and a license link.
-Deliver: List only missing items and say which lines you checked.
+Read only the named guide.
+No edits. Run nothing.
+Cite line numbers.
+Say what's missing.
 ```
 
-Open Claude Code here. Ask “Which four items will you check? What must you avoid?” Verify the answer and check that the file hasn’t changed.
+Paste this into Claude Code in that folder.
+
+```text
+Before you check, what can
+and can't you do?
+```
+
+The assistant should say it will cite lines without editing files or running code. Check that the file hasn’t changed.
 
 <details markdown="1">
 <summary>Expand Exercise 1 steps and checks</summary>
 
-Keep `README.md` and `CLAUDE.md` in the same folder. If Claude gets the rules wrong, use `/memory` to check which file it loaded.
+Keep both files in the same folder. Run `/context all` and look for `CLAUDE.md` under Memory files. Use `/memory` to open it.
 
 Try to keep `CLAUDE.md` under 200 lines. You can organize rules in separate files and import them with `@path`. Claude still loads the imported text into the conversation. To load a rule only when working with matching files, put it in `.claude/rules/` and set `paths` in the configuration at the top of the file (the frontmatter).
 
@@ -135,38 +158,53 @@ Try to keep `CLAUDE.md` under 200 lines. You can organize rules in separate file
 
 ### Exercise 2: Turn a repeated workflow into a Skill
 
-Save the four checks in `.claude/skills/readme-check/SKILL.md`. Create the folder in PowerShell. Expand below for the file and macOS/Linux command.
+Create the folder. Save this check in `.claude/skills/readme-check/SKILL.md`.
+
+```markdown
+---
+name: readme-check
+description: >-
+  Check a guide for beginners.
+disable-model-invocation: true
+---
+
+Read only README.md.
+Check purpose, setup,
+a sample command to run it
+and a license link.
+Cite line numbers. Flag gaps.
+Don't guess commands.
+No edits. Run nothing.
+Report any access errors.
+Pass only with all four.
+```
+
+In a fresh Claude Code chat, type `/readme-check`.
+
+```text
+/readme-check
+```
+
+**Swap roles.** Have a classmate read the card, copy all three files to matching paths in an empty folder and try a fresh read-only chat. Keep yours private. Or try it solo. Both checks should cite lines 1–3 and flag the missing command.
+
+<details markdown="1">
+<summary>Create the folder and choose who can start the Skill</summary>
+
+Create the Skill folder using your system’s command.
+
+PowerShell
 
 ```powershell
 New-Item -ItemType Directory -Force .claude\skills\readme-check
 ```
 
-Run `/readme-check` in Claude Code. Only the example should be missing. If everything passes, ask which line shows the command to run.
-
-<details markdown="1">
-<summary>Expand Exercise 2 steps, macOS/Linux command, and example</summary>
-
-Create `.claude/skills/readme-check/SKILL.md`:
-
-```markdown
----
-name: readme-check
-description: Check a README for a clear purpose, install steps, one example, and a license link. Use when the user asks to review README onboarding.
-disable-model-invocation: true
----
-
-1. Read the README without changing it.
-2. Check: purpose, install steps, one runnable example, license link.
-3. Cite the lines that cover each item. Flag missing items without inventing line numbers. Return PASS only if all four are present.
-```
-
-macOS/Linux:
+macOS / Linux
 
 ```bash
 mkdir -p .claude/skills/readme-check
 ```
 
-Check the YAML settings at the top of the file (the frontmatter), then type `/readme-check` in Claude Code. With `disable-model-invocation: true`, only you can start the Skill. That gives you control over when it runs, especially useful if a task changes files or affects an external service.
+Settings between the first two `---` lines are YAML frontmatter. `disable-model-invocation: true` means only you start the Skill.
 
 Want to try a working Skill? If your Stage 3 model answers the weather question without calling the tool, follow the [tool-calling tutor’s installation steps](../examples/stage-5/tool-calling-tutor/README.en.md) and try it.
 
@@ -176,18 +214,27 @@ Want to try a working Skill? If your Stage 3 model answers the weather question 
 
 ### Exercise 3: Add an observation-only, non-blocking Hook
 
-So far, Claude hasn’t needed to write files. Log edit and write requests before a tool runs (`PreToolUse`). Create the folder in PowerShell and follow the setup below.
+“I’ll write it.” Did it work? In another empty folder, follow the setup steps below and test the Hook with mock data first. It logs requests before tools act (`PreToolUse`).
 
-```powershell
-New-Item -ItemType Directory -Force .claude/hooks
+Before pasting into Claude Code, check that the file doesn’t already exist. Approve only this write.
+
+```text
+Use only Write to create
+hook-demo.txt containing OK.
+Stop if it exists or you
+can't write it.
 ```
 
-Send a test event, then ask Claude to create `hook-demo.txt` with `Write`. Expect two new entries. The Hook neither approves nor blocks writes. Open `hook-demo.txt` to check its contents. If access is denied, keep your current permissions.
+`DemoWrite` is a test. `Write` shows a request. Open `hook-demo.txt` to verify `OK`. If denied, keep permissions as is.
 
 <details markdown="1">
 <summary>Expand Exercise 3: copy the Hook, configuration, and verification steps</summary>
 
-On macOS or Linux, run `mkdir -p .claude/hooks` first. The commands below require Python 3.
+Use Python 3. Create the folder with PowerShell on Windows or `mkdir -p .claude/hooks` on macOS or Linux.
+
+```powershell
+New-Item -ItemType Directory -Force .claude/hooks
+```
 
 Save this as `.claude/hooks/log-tool.py`:
 
@@ -239,23 +286,23 @@ If the file already exists, add only `PreToolUse` to its existing `hooks`; do no
 Test the script with fake data first:
 
 ```powershell
-'{"hook_event_name":"PreToolUse","tool_name":"Write"}' | python .claude/hooks/log-tool.py
+'{"hook_event_name":"PreToolUse","tool_name":"DemoWrite"}' | python .claude/hooks/log-tool.py
 Get-Content .claude/hooks/events.jsonl
 ```
 
 On macOS or Linux, use
 
 ```bash
-echo '{"hook_event_name":"PreToolUse","tool_name":"Write"}' | python3 .claude/hooks/log-tool.py
+echo '{"hook_event_name":"PreToolUse","tool_name":"DemoWrite"}' | python3 .claude/hooks/log-tool.py
 cat .claude/hooks/events.jsonl
 ```
 
-Check the loaded settings with `/hooks`. Ask Claude to “Use only Write to create hook-demo.txt containing OK.” If the tool is denied, keep your permissions in place. Compare the log with what is on disk.
+`DemoWrite` shows the logger works. Use `/hooks` to check the Hook loaded, paste the request and recheck the log and file.
 
 - A Hook can be a shell command, HTTP endpoint, prompt, agent, or MCP tool; not every event supports every handler type.
 - Exit code `2` from `PreToolUse` can block a tool call, but exit code `2` does not have the same effect for every event; consult the official event matrix.
 - This example records only the event and tool names, not full prompts, tool input, tokens, or secret values; exit code `0` means it does not block.
-- Success condition: both the fake-data test and one real `Write` add a line, and the log contains neither a prompt nor file contents.
+- Without `Write`, the actual request is unverified. Check that the log contains no prompts or file contents.
 
 </details>
 
@@ -263,19 +310,24 @@ Check the loaded settings with `/hooks`. Ask Claude to “Use only Write to crea
 
 ### Exercise 4: Connect a restricted MCP server
 
-You can save this exercise for A3. If the guide moves, which folders can the file service read? Can it write? Other tools have separate permissions.
+This can wait until A3. Check what a service hosting your handout can read. Set other tool permissions separately.
 
 ```text
-I want to connect a filesystem MCP server. First explain which directory it will see, which tools it has, and how to remove it; then wait for my approval. Do not install it directly.
+I want an MCP file service.
+Which folders can it read?
+Can it write? What tools
+does it offer? How do I
+remove it? Explain first.
+Wait for my OK to install.
 ```
 
 <details markdown="1">
 <summary>Expand Exercise 4 and the MCP 2026 note</summary>
 
-1. Create a directory containing only fake data.
+1. Put mock handouts in the chosen folder and a sibling folder. Check both exist.
 2. Follow the [Claude Code MCP documentation](https://code.claude.com/docs/en/mcp). Limit folders and writes separately with [A3’s file test](../tracks/cli/A3-cli-production.en.md#cli-9).
-3. List the tools first, then read one fake file, and finally remove the server.
-4. Success condition: reading the specified directory succeeds; requesting a path outside it fails.
+3. Enable only the read tool. Try both files with the same service and tool.
+4. Expect success for the first and denial for the other. Stop on mismatch. Remove the service afterward.
 
 MCP has three core abstractions: **Tools** are actions the model can call, **Resources** are readable data, and **Prompts** are prompt templates supplied by a server. Most beginner servers start with Tools.
 
@@ -285,14 +337,16 @@ The `2026-07-28` specification makes the core stateless request/response, remove
 
 ### Exercise 5: Use a Subagent for a read-only check
 
-Check one guide yourself. For many guides, delegate the search for test instructions. Check whether `Explore` is available and inspect its tools. For just search and read access, try `docs-finder` below.
+One page? Read it yourself. For longer docs, ask a helper to find test steps. Return to the folder from Exercises 1 and 2. Set up the read-only assistant `docs-finder` below. Try the same three lines.
 
 ```text
-Ask the configured read-only assistant to find instructions for running tests.
-Give up to three paths with reasons. Say if none match. Do not edit files or run commands.
+Ask docs-finder to look for
+test steps in README.md only.
+Cite lines or say none found.
+No edits or commands.
 ```
 
-Check each file. Searching just our three-line `README.md` should return no test instructions.
+No test steps here. Check the `Agent` log to see who searched. No record? The handoff is unconfirmed.
 
 <details markdown="1">
 <summary>Expand Exercise 5 and the custom Subagent example</summary>
@@ -304,12 +358,16 @@ For a custom assistant, save this as `.claude/agents/docs-finder.md` and start a
 ```markdown
 ---
 name: docs-finder
-description: Find documentation related to a named feature and return file paths. Use for read-only documentation discovery.
+maxTurns: 4
+description: Read documentation and cite evidence.
 tools: Read, Glob, Grep
 model: haiku
 ---
 
-Search only. Return up to three file paths with one-sentence reasons. If none match, say so. Do not edit files or run shell commands.
+Read only named files.
+Cite lines or say no match.
+Report access errors.
+No edits or commands.
 ```
 
 Claude Code uses the `Agent` tool to delegate a task to a Subagent. Each Subagent has its own conversation context and permission settings, so include the task and all the background it needs in your instructions. It sends a summary back to the main conversation. Keep simple questions and tasks that need frequent discussion or much of the conversation history in the main chat.
@@ -329,7 +387,7 @@ The arrows show how data moves. You can ignore installation order here. Start at
 <a id="51--claude-code-basics"></a>
 <a id="-claudemd-design-prompts-using-the-5-principles"></a>
 
-Back to your A2 handout. Write “Report broken links only. Leave the handout alone” in `CLAUDE.md`. To prevent edits, restrict write access in the tool settings.
+An puts “read only” in `CLAUDE.md` as a reminder. To prevent changes, turn off write access in the tool settings.
 
 <details markdown="1">
 <summary>Expand 5.1: installation, CLAUDE.md, the Skills compatibility layer, and configuration locations</summary>
@@ -343,7 +401,7 @@ You can use Claude Code in the CLI, Desktop, VS Code, or JetBrains. Permissions,
 | Managed | Operating-system managed path | Organization policy |
 | User | `~/.claude/CLAUDE.md` | Personal cross-project preferences |
 | Project | `./CLAUDE.md` or `./.claude/CLAUDE.md` | Team-shared rules |
-| Local | `./CLAUDE.local.md` | Local configuration not committed to Git |
+| Local | `./CLAUDE.local.md` | Personal settings. Add the filename to `.gitignore` to keep it local. |
 
 </div>
 
@@ -388,7 +446,7 @@ The official [`modelcontextprotocol/servers`](https://github.com/modelcontextpro
 <a id="53--skills-claude-codes-behavior-layer--the-most-critical-layer-of-the-claude-code-ecosystem"></a>
 <a id="-skillmd-design-prompts-including-skill-creator-as-the-alternative"></a>
 
-Read the [tool-calling tutor’s README](../examples/stage-5/tool-calling-tutor/README.en.md) first. You can skip installation for now. Open `SKILL.md` and look for when to use the Skill. If the model guesses the temperature in Taipei without checking the weather, ask the tutor to help you find out why. Skip it if you’re just fixing a typo. For your own handout Skill, write one example of when to use it and one of when to skip it.
+Check linked files as in A2. Use `/readme-check` to see if classmates can follow along. Did the model guess Taipei’s temperature? See the [tool-calling tutor](../examples/stage-5/tool-calling-tutor/README.en.md)’s `SKILL.md` to learn why. Skip it for typos.
 
 **Before adding someone else's Skill**, open its `SKILL.md` and any bundled scripts. Check what it asks AI to do, what permissions it needs, and whether any step sends data out. Try it with sample data in a test environment without private files or production accounts.
 
@@ -420,7 +478,7 @@ Current Skills follow the open Agent Skills standard; Claude Code additionally p
 
 <a id="54--plugins--marketplaces"></a>
 
-Share a single Skill with instructions. To share several Skills and tools, bundle them in a **Plugin**. A **Marketplace** lists the bundles.
+Share the reviewed card and example. Keep keys and settings private. Bundle Skills and tools as a **Plugin**. Find packages in the **Marketplace**.
 
 <details markdown="1">
 <summary>Expand 5.4: plugin structure, installation, sharing, and supply-chain safety</summary>
@@ -734,10 +792,10 @@ On your first pass, choose only one entry that matches the exercise at hand. Fiv
 
 **Track A**
 
-- [ ] I finished Exercises 1–3. I can name the missing step and explain why I checked the file after a write request.
-- [ ] I can explain `CLAUDE.md`, Skills and Hooks, when to connect a service with MCP and when to share a Plugin.
+- [ ] A classmate can spot the missing command without seeing my chat. I can explain rules, Skills and Hooks.
+- [ ] I can compare requests with files and tell when I need MCP or a Plugin.
 
-Try the check in your own work in [A3](../tracks/cli/A3-cli-production.en.md).
+Try [A3](../tracks/cli/A3-cli-production.en.md). Can you catch broken links before sharing each update?
 
 **Track B · Travel guide**
 
