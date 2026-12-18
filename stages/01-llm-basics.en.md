@@ -94,6 +94,9 @@ Wen: Tuesday afternoon too.
 
 When are all three free?
 Answer in one sentence.
+If unsure, draft a question
+for the person we still
+need to ask.
 ```
 
 Expect “Tuesday afternoon” both times. Wording can vary at the same temperature.
@@ -145,7 +148,7 @@ Training helps the model follow instructions. **The meeting time comes from the 
 
 ### What if Wen changes his answer?
 
-Wen now has class on Tuesday afternoon. Paste this into a new chat.
+Paste this into a new chat.
 
 ```text
 An: Tuesday afternoon.
@@ -155,14 +158,14 @@ Wen: I have class on
 Tuesday afternoon. I’m free
 Wednesday morning.
 
-From these messages alone,
-can we tell when all three
-are free? If not, who should
-I ask? Draft one sentence
-to ask them.
+When are all three free?
+Answer in one sentence.
+If unsure, draft a question
+for the person we still
+need to ask.
 ```
 
-**Did the AI pick Wednesday too soon?** Mei and Wen are free Wednesday morning, but An only mentioned Tuesday. One question remains.
+**Did the AI pick Wednesday too soon?** Mei and Wen are free Wednesday morning. An only mentioned Tuesday. Ask An.
 
 > An, are you free Wednesday morning too?
 

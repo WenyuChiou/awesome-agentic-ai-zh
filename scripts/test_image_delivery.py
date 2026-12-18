@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import importlib.util
+import re
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -44,6 +45,13 @@ def test_stage1_has_localized_figure_views_without_extra_images() -> None:
         diagram = f'<p><img alt="training" src="{src}"></p>'
         result = hooks.enhance_diagram_html(markers + diagram, locale=locale)
         assert result.count('<details class="model-step">') == 3
+        assert 'aria-describedby="model-overview"' in result
+        assert '<span id="model-overview" hidden>training</span>' in result
+        descriptions = re.findall(r'class="model-card" role="img" aria-label="([^"]+)"', result)
+        assert len(descriptions) == 7 and descriptions[:3] == descriptions[3:6]
+        assert len(set(descriptions)) == 4
+        assert {"zh-TW": "預訓練", "zh-Hans": "预训练", "en": "Pre-training"}[locale] in descriptions[0]
+        assert "Agent" in descriptions[-1]
         assert result.count('type="radio"') == 5
         assert result.count(" checked") == 1 and title in result
         assert f'value="4">{panel}</label>' in result

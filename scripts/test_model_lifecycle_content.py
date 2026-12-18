@@ -140,6 +140,7 @@ def test_inference_changes_only_wens_message(locale: str, page: Path) -> None:
     original = re.search(r"```text\n(.*?)\n```", temperature, re.S).group(1)
     (prompt,) = re.findall(r"```text\n(.*?)\n```", lesson, re.S)
     messages, question = prompt.split("\n\n", 1)
+    assert question == original.split("\n\n", 1)[1]
     assert messages.count(sender) == 1
     assert messages.split(sender)[0] == original.split(sender)[0]
     reply = " ".join(messages.split(sender)[1].split())
