@@ -2,6 +2,8 @@
 
 > **繁體中文** | [简体中文](./02-prompt-engineering.zh-Hans.md) | [English](./02-prompt-engineering.en.md)
 
+<!-- freshness: canonical=stages/02-prompt-engineering.md; verified_on=2026-12-18; scope=models,pricing,availability,licenses,maintenance; max_age_days=90 -->
+
 小安回了一句「我先看看，晚一點再告訴你。」你會在群組裡說「好，那就約週三」嗎？
 
 上一章，你請助手整理大家的留言。這次，請它幫你寫一句話，問問小安。開個新對話，貼上這段 **Prompt（提示詞）**，也就是你交代助手的話。
@@ -352,7 +354,7 @@ python starter.py
     </tr>
   </thead>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">官方課程</th><td><a href="https://github.com/anthropics/prompt-eng-interactive-tutorial">Anthropic Prompt Engineering Tutorial</a></td><td>先讀第一章。要跑程式，先確認範例的模型還能用。</td><td>未封存，未標示授權</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">官方課程</th><td><a href="https://github.com/anthropics/prompt-eng-interactive-tutorial">Anthropic Prompt Engineering Tutorial</a></td><td>先讀第一章。要跑程式，先確認範例的模型還能用。</td><td>未封存，沒列授權條款。改編或轉載前，請先問作者。<br>NOASSERTION（上游未提供 SPDX）</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
     <tr><td><a href="https://github.com/anthropics/courses">Anthropic Courses</a></td><td>看舊課程怎麼設計測驗。</td><td>已封存，CC BY-NC 4.0</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
     <tr><td><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview">Anthropic Prompt Engineering</a></td><td>什麼時候值得改提示詞？</td><td>官方文件</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
     <tr><td><a href="https://developers.openai.com/api/docs/guides/prompt-engineering">OpenAI Prompt Engineering</a></td><td>看指令和範例怎麼分開寫。</td><td>官方文件</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
@@ -383,7 +385,7 @@ python starter.py
 
 已經在用 Microsoft Prompt flow？先看[官方遷移指南](https://learn.microsoft.com/en-us/azure/foundry-classic/how-to/prompt-flow-migration-overview)。新專案建議選其他工具。
 
-<small>資源查核 · 2026-12-18 UTC</small>
+<small>模型與資源查核 · 2026-12-18 UTC</small>
 
 ## 🔭 進階：往上還有哪幾層
 

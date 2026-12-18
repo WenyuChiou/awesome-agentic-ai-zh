@@ -198,6 +198,24 @@ knowledge_worker_product_updates:
     official_source: 'https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent'
     status: 'Phased global rollout since 2026-12-09; personal and team minis remain in preview'
 
+stage02_fact_pack:
+  canonical: 'stages/02-prompt-engineering.md'
+  verified_on: '2026-12-18'
+  scope: ['models', 'pricing', 'availability', 'licenses', 'maintenance']
+  official_sources:
+    ollama_local_model: 'https://ollama.com/library/gemma4:e4b'
+    anthropic_pricing: 'https://platform.claude.com/docs/en/about-claude/pricing'
+    haiku_migration: 'https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide'
+    prompt_tutorial: 'https://github.com/anthropics/prompt-eng-interactive-tutorial'
+    course_license: 'https://github.com/anthropics/courses/blob/master/LICENSE'
+    google_prompting: 'https://aistudio.google.com/docs/prompting-strategies'
+    prompt_flow_migration: 'https://learn.microsoft.com/en-us/azure/foundry-classic/how-to/prompt-flow-migration-overview'
+  notes:
+    examples: 'Local gemma4:e4b and metered claude-haiku-4-5. Exercise budgets are suggestions, not API rates or enforced limits.'
+    tutorial: 'No license file or SPDX identifier listed. Ask the authors before redistributing or adapting.'
+    courses: 'Anthropic Courses is archived under CC BY-NC 4.0. Microsoft Prompt Engine is archived.'
+    prompt_flow: 'Use the migration guide for existing projects.'
+
 stage03_fact_pack:
   canonical: 'stages/03-tool-use-and-hello-agent.md'
   verified_on: '2026-12-16'
@@ -634,6 +652,9 @@ verified_pages:
     max_age_days: 90
   - canonical: 'resources/model-training-guide.md'
     required_scopes: ['model-training', 'post-training', 'adaptation', 'compression', 'inference']
+    max_age_days: 90
+  - canonical: 'stages/02-prompt-engineering.md'
+    required_scopes: ['models', 'pricing', 'availability', 'licenses', 'maintenance']
     max_age_days: 90
   - canonical: 'stages/03-tool-use-and-hello-agent.md'
     required_scopes: ['models', 'pricing', 'tool-apis', 'security']

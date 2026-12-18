@@ -2,6 +2,8 @@
 
 > [繁體中文](./02-prompt-engineering.md) | [简体中文](./02-prompt-engineering.zh-Hans.md) | **English**
 
+<!-- freshness: canonical=stages/02-prompt-engineering.md; verified_on=2026-12-18; scope=models,pricing,availability,licenses,maintenance; max_age_days=90 -->
+
 An replies, “Let me check. I’ll reply later.” Would you tell the group, “Great, let’s meet on Wednesday”?
 
 In Stage 1, you summarized the messages. Now ask your assistant to draft a question for An. Paste this **prompt**, or request, into a new chat.
@@ -369,7 +371,7 @@ Reading priorities are `⭐⭐⭐⭐⭐` required, `⭐⭐⭐⭐` start here, `�
     </tr>
   </thead>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Official courses</th><td><a href="https://github.com/anthropics/prompt-eng-interactive-tutorial">Anthropic Prompt Engineering Tutorial</a></td><td>Read Chapter 1. Check that its model is still available before running the code.</td><td>Unarchived, no license listed</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Official courses</th><td><a href="https://github.com/anthropics/prompt-eng-interactive-tutorial">Anthropic Prompt Engineering Tutorial</a></td><td>Read Chapter 1. Check that its model is still available before running the code.</td><td>Unarchived. No license listed. Ask the authors before adapting or sharing copies.<br>NOASSERTION (no SPDX identifier provided)</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
     <tr><td><a href="https://github.com/anthropics/courses">Anthropic Courses</a></td><td>See how the older courses test prompts.</td><td>Archived, CC BY-NC 4.0</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
     <tr><td><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview">Anthropic Prompt Engineering</a></td><td>When is it worth rewriting the prompt?</td><td>Official documentation</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
     <tr><td><a href="https://developers.openai.com/api/docs/guides/prompt-engineering">OpenAI Prompt Engineering</a></td><td>See how to separate instructions and examples.</td><td>Official documentation</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
@@ -400,7 +402,7 @@ Reading priorities are `⭐⭐⭐⭐⭐` required, `⭐⭐⭐⭐` start here, `�
 
 Already using Microsoft Prompt flow? Read the [official migration guide](https://learn.microsoft.com/en-us/azure/foundry-classic/how-to/prompt-flow-migration-overview) first. For a new project, choose another tool.
 
-<small>Resources checked · 2026-12-18 UTC</small>
+<small>Models and resources checked · 2026-12-18 UTC</small>
 
 ## 🔭 Advanced: What layers sit above prompting?
 
