@@ -198,6 +198,23 @@ knowledge_worker_product_updates:
     official_source: 'https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent'
     status: 'Phased global rollout since 2026-12-09; personal and team minis remain in preview'
 
+track_a2_fact_pack:
+  canonical: 'tracks/cli/A2-cli-workflow.md'
+  verified_on: '2026-12-18'
+  scope: ['cli-tools', 'skills', 'permissions', 'maintenance']
+  official_sources:
+    codex_rules: 'https://learn.chatgpt.com/docs/agent-configuration/agents-md'
+    claude_rules: 'https://code.claude.com/docs/en/memory'
+    gemini_cli_rules: 'https://geminicli.com/docs/cli/gemini-md/'
+    opencode_rules: 'https://opencode.ai/docs/instructions/'
+    codex_skills: 'https://learn.chatgpt.com/docs/build-skills'
+    claude_skills: 'https://code.claude.com/docs/en/skills'
+    gemini_cli_skills: 'https://geminicli.com/docs/cli/using-agent-skills/'
+    opencode_skills: 'https://opencode.ai/docs/skills/'
+    specification: 'https://agentskills.io/specification'
+    writing_style: 'https://learn.chatgpt.com/docs/personalize'
+    design_review: 'https://github.com/google/elephant-goldfish-model'
+
 track_a1_fact_pack:
   canonical: 'tracks/cli/A1-cli-intro.md'
   verified_on: '2026-12-18'
@@ -676,6 +693,9 @@ verified_pages:
     max_age_days: 90
   - canonical: 'resources/model-training-guide.md'
     required_scopes: ['model-training', 'post-training', 'adaptation', 'compression', 'inference']
+    max_age_days: 90
+  - canonical: 'tracks/cli/A2-cli-workflow.md'
+    required_scopes: ['cli-tools', 'skills', 'permissions', 'maintenance']
     max_age_days: 90
   - canonical: 'tracks/cli/A1-cli-intro.md'
     required_scopes: ['cli-tools', 'access', 'permissions', 'maintenance']

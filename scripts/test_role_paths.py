@@ -1127,6 +1127,35 @@ def test_app_learner_can_practice_and_return_without_a_cli(locale: str) -> None:
     assert f"](../../branches/{page.name}#learn-from-source)" in style
 
 
+@pytest.mark.parametrize("suffix", ("", ".zh-Hans", ".en"))
+def test_a2_reuses_a1_and_changes_only_the_deadline(suffix: str) -> None:
+    def lesson(stem: str) -> str:
+        page = ROOT / f"tracks/cli/{stem}{suffix}.md"
+        return _without_details(page.read_text(encoding="utf-8"))
+
+    a2 = lesson("A2-cli-workflow")
+    first = a2.split('id="style-practice"', 1)[1].split("## 🧩", 1)[0]
+    source = {
+        "": "小安：星期五前交海報草稿。",
+        ".zh-Hans": "小安：星期五前交海报草稿。",
+        ".en": "An: poster draft by Friday.",
+    }[suffix]
+    assert source in lesson("A1-cli-intro") and source in first.split("```text")[1].split("```")[0]
+
+    rules, skill = a2.split('id="cli-5"', 1)[1].split('id="cli-6"', 1)
+    card, missing, given = re.findall(r"```text\n(.+?)\n```", rules, re.S)
+    deadline, timed, poster = (
+        ("by Friday", "Friday at 10:00", "poster") if suffix == ".en"
+        else ("星期五前交", "星期五 10:00 交", "海报" if suffix else "海報")
+    )
+    assert "10:00" not in card and poster in missing
+    assert missing.count(deadline) == 1 and missing.replace(deadline, timed) == given
+    assert re.findall(r"\d{1,2}:\d{2}", missing) == ["14:00"]
+    skill = skill.split('id="cli-7"', 1)[0]
+    assert "name: review-changes" in skill and "](handout.md)" in skill
+    assert "git status --short" in skill and "git diff --no-ext-diff HEAD" in skill
+
+
 @pytest.mark.parametrize("suffix", ("", ".en", ".zh-Hans"))
 def test_track_a_handoff_uses_real_files_and_two_different_comparisons(suffix: str) -> None:
     def visible(stem: str) -> str:
