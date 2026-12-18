@@ -473,6 +473,8 @@ print(f"Estimated USD: {(total_in + 5 * total_out) / 1_000_000:.6f}")
 
 按 [Haiku 4.5 標準費率](https://platform.claude.com/docs/en/about-claude/pricing)試算，每百萬詞元輸入 US$1、輸出 US$5。最後兩行是兩種語言合計的用量和費用。
 
+<small>費率查核 · 2026-12-18 UTC</small>
+
 </details>
 
 ### 練習 3：Pricing / Latency

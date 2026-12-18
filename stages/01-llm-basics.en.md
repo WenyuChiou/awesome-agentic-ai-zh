@@ -482,6 +482,8 @@ print(f"Estimated USD: {(total_in + 5 * total_out) / 1_000_000:.6f}")
 
 At [standard Haiku 4.5 rates](https://platform.claude.com/docs/en/about-claude/pricing), a million tokens cost US$1 for input or US$5 for output. The last two lines show usage and estimated cost for both languages combined.
 
+<small>Rates checked · 2026-12-18 UTC</small>
+
 </details>
 
 ### Exercise 3: Pricing / Latency
