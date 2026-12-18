@@ -4,20 +4,37 @@
 
 <!-- freshness: canonical=stages/05-claude-code-ecosystem.md; verified_on=2026-12-16; scope=claude-code,mcp,skills,plugins,subagents,workflows,agent-sdk,security; max_age_days=90 -->
 
-「我想做番茄炒蛋，家裡有蛋，還要買什麼？」
+<a id="handout-check"></a>
 
-這份食譜只列了番茄和蛋。把食譜和現有食材交給 **Claude Code**，它就能找出還缺番茄。
+A2 裡，發表會的講義連結指向 `handout.md`，檔案卻不見了。假設小安補上講義，同學看完又問「程式怎麼跑？我要輸入哪一行？」
 
-換一道菜，也可以照這三步做。先看食譜，再對照家裡的食材，最後列出要買的東西。把這三步寫成一張操作卡（**Skill**），助手下次就能照著做。
+小安的程式會比對食譜和家裡的食材。做番茄炒蛋，有蛋、沒番茄，購物清單上就會列出番茄。
 
-檢查專案的使用說明也能用同樣的方法。先列出新手需要知道的事，再逐項核對說明。這一章會用一份故意漏寫一步的說明，看看助手能不能找出新手會卡在哪裡。
+**先幫同學看一眼。** 把下面這段貼到常用的聊天 App，看看助手找不找得到同學卡在哪裡。
+
+```text
+只看下面三行說明。
+從用途算第 1 行。
+逐項找出用途、安裝方法、
+執行範例和授權連結。
+有寫就附行號，沒寫就說缺哪項。
+不要猜指令。
+
+用途：列出做番茄炒蛋缺的食材。
+安裝：只要裝好 Python 3。
+授權：[MIT](LICENSE)
+```
+
+**少了執行範例。** 第 1 行講用途，第 2 行講安裝，第 3 行有[授權連結](https://opensource.org/license/mit)。同學裝好 Python，還是不知道要打哪一行。這題只看有沒有連結，不用開啟 `LICENSE`。
+
+下次換人檢查，還要重講一遍嗎？試著把步驟寫成一張操作卡（**Skill**），像留下一張食譜，讓同學也能照著做。
 
 ## 📌 學習目標
 
-- 分清楚每次都要遵守的規則，和做某件事才用得到的步驟。
-- 讓助手指出說明漏了什麼，並回到原文核對。
-- 從紀錄看出助手想用哪個工具，分清「想寫檔」和「寫成功」。
-- 判斷什麼時候需要接外部資料，什麼時候才值得分工。
+- 分清哪些規則每次都要守，哪些步驟只在檢查說明時才用。
+- 把操作卡交給同學，看他能不能找到同一個問題。
+- 看紀錄，再開檔案，分清助手想做什麼、實際做了什麼。
+- 判斷何時需要接外部資料或請另一個助手幫忙。
 
 ## 🧩 先認識核心詞
 
@@ -67,8 +84,8 @@
 
 ## 🚪 進入條件與閱讀路線
 
-- **Track A｜使用助手**　在 [A2](../tracks/cli/A2-cli-workflow.md#cli-6) 查過講義的連結，現在試著讓同學也能照做。先看必修閱讀第 1、3 項，做[練習 1–3](#track-a-practice)，再讀 [5.1–5.4](#track-a-start)。通過[自我檢查](#track-a-check)就到 [A3](../tracks/cli/A3-cli-production.md)。
-- **Track B｜打造助手**　在 [Stage 3](03-tool-use-and-hello-agent.md) 學過查天氣，也在 [Stage 4](04-agent-frameworks.md) 寫過旅遊簡介。直接到 [5.5](#track-b-start) 看怎麼把查資料交給另一個助手。讀到 5.7，想把助手接進程式再讀 5.8。
+- **Track A｜使用助手**　接著 [A2](../tracks/cli/A2-cli-workflow.md#cli-6)，先在聊天裡[試試三行講義](#handout-check)。再讀本章必修第 1、3 項，做[練習 1–3](#track-a-practice)，再看 [5.1–5.4](#track-a-start)。通過[自我檢查](#track-a-check)就到 [A3](../tracks/cli/A3-cli-production.md)。
+- **Track B｜打造助手**　在 [Stage 3](03-tool-use-and-hello-agent.md) 查過天氣、[Stage 4](04-agent-frameworks.md) 寫過旅遊簡介？直接從 [5.5](#track-b-start) 讀到 5.7，試著分工查資料。想把助手接進程式再看 5.8。
 
 <details markdown="1">
 <summary>⏱ 開始前先看：時間、環境、認證與費用</summary>
@@ -99,35 +116,40 @@
 
 ## 🛠 動手練習
 
-先開一個沒有私人資料的空資料夾。把下面三行存成 `README.md`。**README** 是給第一次打開專案的人看的使用說明。
+另開一個空資料夾。把講義裡這三行存成 `README.md`，也就是給新手看的使用說明。A2 的檔案留在原處。
 
 ```text
-用途：列出做番茄炒蛋還缺的食材。
-安裝：裝好 Python 3，不需要其他套件。
-授權：https://opensource.org/license/mit
+用途：列出做番茄炒蛋缺的食材。
+安裝：只要裝好 Python 3。
+授權：[MIT](LICENSE)
 ```
 
-讀完後，你知道要輸入哪一行指令嗎？這份說明故意少了執行範例。只查文字，不用安裝或執行程式。
-
-還沒用過 Claude Code，也可以先用紙筆找缺項。要實際呼叫模型，先確認帳戶用量與費用。前三題都在這個練習資料夾裡做。
+前兩題只讓 Claude Code 讀檔，關掉寫入和執行指令的權限。做不到就自己對照。**每題開始前先看用量，超出預算就停。**
 
 ### 練習 1：寫一張最小專案守則
 
-把下面四行存成同一個資料夾裡的 `CLAUDE.md`。先讓助手說出它打算怎麼查。
+把每次都要守的規則存成 `CLAUDE.md`，放在 `README.md` 旁邊。
 
 ```text
-Purpose：幫初次使用的人檢查 README.md。
-Do not：檢查時不改檔、不執行範例。
-Verify：對照用途、安裝步驟、執行範例、授權連結。
-Deliver：只列缺項，並說明你看了哪些行。
+只讀指定的說明。
+不改檔，不執行程式。
+找到的內容附行號。
+找不到就說缺什麼。
 ```
 
-在這個資料夾裡開啟 Claude Code，問它「你要檢查哪四項？哪些事不能做？」核對它有沒有答對，確認原檔沒變。
+在這個資料夾開啟 Claude Code，貼上這句話。
+
+```text
+開始檢查前，請先告訴我
+可以做什麼，哪些事不能做？
+```
+
+它應該說只讀、附行號、不改檔也不執行。再看一次原檔，確認沒變。
 
 <details markdown="1">
 <summary>展開練習 1 步驟與檢查</summary>
 
-`CLAUDE.md` 和 `README.md` 放在同一個資料夾。若助手答錯，用 `/memory` 確認載入了哪份規則。
+這兩個檔案要放在同一個資料夾。用 `/context all` 查看 Memory files 裡有沒有 `CLAUDE.md`。想打開規則檔就用 `/memory`。
 
 建議讓 `CLAUDE.md` 少於 200 行。用 `@path` 引用其他檔案，方便分開整理規則，但引用的內容仍會載入對話。若只想在處理特定路徑的檔案時才載入規則，請把規則放在 `.claude/rules/`，並在檔案開頭的設定區（frontmatter）填寫 `paths`。
 
@@ -135,38 +157,51 @@ Deliver：只列缺項，並說明你看了哪些行。
 
 ### 練習 2：把重複流程做成 Skill
 
-把剛才的四項檢查寫進專案的 `.claude/skills/readme-check/SKILL.md`。在 PowerShell 先建資料夾。下方有完整檔案和 macOS／Linux 指令。
+把剛才的四項檢查寫進 `.claude/skills/readme-check/SKILL.md`。先建資料夾，再把下面整段存進去。
+
+```markdown
+---
+name: readme-check
+description: >-
+  檢查新手能否照著說明開始。
+disable-model-invocation: true
+---
+
+只讀 README.md。
+逐項核對用途、安裝方法、
+執行範例和授權連結。
+有寫就附行號，缺了就指出來。
+不猜指令，不改檔，不執行。
+讀不到就說無法確認。
+四項都有才說通過。
+```
+
+另開 Claude Code 對話，輸入 `/readme-check` 啟動這張卡。
+
+```text
+/readme-check
+```
+
+**換人試一次。** 同學看過卡片後，在空資料夾照原路徑放好這三個檔案。請他也用唯讀權限，開新對話試一次，不給他看聊天紀錄。自己練也可以。兩次都應找到第 1、2、3 行的證據，指出缺少執行範例。
+
+<details markdown="1">
+<summary>如何建資料夾，怎麼決定誰能啟動這張卡？</summary>
+
+建立操作卡資料夾。依你的系統選一個指令。
+
+PowerShell
 
 ```powershell
 New-Item -ItemType Directory -Force .claude\skills\readme-check
 ```
 
-存好後在 Claude Code 輸入 `/readme-check`。它應該只指出「缺少執行範例」。如果它說全部通過，請它指出哪一行教了你怎麼執行。
-
-<details markdown="1">
-<summary>展開練習 2 步驟、macOS/Linux 指令與範例</summary>
-
-建立 `.claude/skills/readme-check/SKILL.md`：
-
-```markdown
----
-name: readme-check
-description: Check a README for a clear purpose, install steps, one example, and a license link. Use when the user asks to review README onboarding.
-disable-model-invocation: true
----
-
-1. Read the README without changing it.
-2. Check: purpose, install steps, one runnable example, license link.
-3. Cite the lines that cover each item. Flag missing items without inventing line numbers. Return PASS only if all four are present.
-```
-
-macOS/Linux：
+macOS / Linux
 
 ```bash
 mkdir -p .claude/skills/readme-check
 ```
 
-先核對檔案開頭的 YAML 設定（frontmatter），再到 Claude Code 輸入 `/readme-check`。設定了 `disable-model-invocation: true`，就得由你親自啟動這個 Skill。這樣你就能決定它何時執行，尤其適合會改動檔案或影響外部服務的工作。
+檔案開頭兩條 `---` 之間是設定（YAML frontmatter）。`disable-model-invocation: true` 表示這張卡要由你親自啟動。
 
 想看一張真的能用的操作卡？如果 Stage 3 的模型直接回答天氣，卻沒呼叫工具，可以跟著[工具呼叫助教的安裝步驟](../examples/stage-5/tool-calling-tutor/README.md)試一次。
 
@@ -176,18 +211,27 @@ mkdir -p .claude/skills/readme-check
 
 ### 練習 3：加一個只記錄、不阻擋的 Hook
 
-前兩題都沒請助手寫檔。現在設定一個 Hook，讓它在工具動手前（`PreToolUse`）記下寫檔或改檔的請求。先用 PowerShell 建資料夾，再照下方步驟設定。
+助手說「我來寫」就算寫好了嗎？換到另一個空資料夾，照下方步驟設好 Hook，先用假資料試一次。它會在工具動手前（`PreToolUse`）記下請求。
 
-```powershell
-New-Item -ItemType Directory -Force .claude/hooks
+貼給 Claude Code 前，先確認資料夾裡沒有同名檔案。只核准這一次指定的寫入。
+
+```text
+只用 Write 新建檔案
+hook-demo.txt，內容寫 OK。
+若檔案已存在或無法寫入，
+就停下來。
 ```
 
-先送一筆假資料，再請助手用 `Write` 新建 `hook-demo.txt`。紀錄應多兩行。這個 Hook 不會批准或擋下操作。請打開 `hook-demo.txt` 確認內容。若寫入被拒，保留原本的權限。
+`DemoWrite` 是假資料，`Write` 表示助手提出請求。打開 `hook-demo.txt` 看到 `OK`，才算寫成功。若被拒絕，保留原本的權限。
 
 <details markdown="1">
 <summary>展開練習 3：直接複製 Hook、設定與驗證步驟</summary>
 
-用 macOS 或 Linux，先執行 `mkdir -p .claude/hooks`。以下指令需要 Python 3。
+確認已安裝 Python 3。Windows 用下方的 PowerShell 指令，macOS 或 Linux 用 `mkdir -p .claude/hooks` 建資料夾。
+
+```powershell
+New-Item -ItemType Directory -Force .claude/hooks
+```
 
 把這段存成 `.claude/hooks/log-tool.py`：
 
@@ -239,23 +283,23 @@ with log_path.open("a", encoding="utf-8") as handle:
 先用假資料測試 script：
 
 ```powershell
-'{"hook_event_name":"PreToolUse","tool_name":"Write"}' | python .claude/hooks/log-tool.py
+'{"hook_event_name":"PreToolUse","tool_name":"DemoWrite"}' | python .claude/hooks/log-tool.py
 Get-Content .claude/hooks/events.jsonl
 ```
 
 macOS／Linux 可改用
 
 ```bash
-echo '{"hook_event_name":"PreToolUse","tool_name":"Write"}' | python3 .claude/hooks/log-tool.py
+echo '{"hook_event_name":"PreToolUse","tool_name":"DemoWrite"}' | python3 .claude/hooks/log-tool.py
 cat .claude/hooks/events.jsonl
 ```
 
-在 Claude Code 用 `/hooks` 確認設定已載入。請它「只用 Write 建立 hook-demo.txt，內容寫 OK」。若工具被拒絕，保留原本的權限，回頭比對請求紀錄和實際檔案。
+看到 `DemoWrite`，表示記錄程式能跑。用 `/hooks` 確認設定已載入，再貼上這題的請求，重看紀錄和檔案。
 
 - Hook 可以是 shell command、HTTP endpoint、prompt、agent 或 MCP tool；不是每一種 event 都支援每一種 handler。
 - `PreToolUse` 的 exit code `2` 可以擋 tool call；但 exit code `2` 對所有 event 的效果並不相同，要查官方 event matrix。
 - 這個範例只記錄 event 與 tool 名稱，不保存完整 prompt、tool input、token 或秘密值；exit code `0` 代表不阻擋。
-- 成功條件：假資料測試與一次真正的 `Write` 都新增一行，而且紀錄中沒有 prompt 或檔案內容。
+- 找不到 `Write` 就還沒驗證真正的請求。確認紀錄裡沒有提示詞或檔案內容。
 
 </details>
 
@@ -263,19 +307,22 @@ cat .claude/hooks/events.jsonl
 
 ### 練習 4：接一個受限 MCP server
 
-這題可以到 A3 再做。假設說明書搬到另一個資料夾，先問清楚外接的檔案服務能讀哪裡、能不能寫。這些限制只管這個服務，其他工具要分開設定。
+這題可以留到 A3。講義搬到另一個服務時，先問清楚它能讀哪裡。其他工具的權限要分開設。
 
 ```text
-我要連一個 filesystem MCP server。請先解釋它會看到哪個目錄、有哪些 tools、如何移除，再等我批准；不要直接安裝。
+我想用 MCP 連接檔案服務。
+哪些資料夾能讀？能寫嗎？
+有哪些工具？怎麼移除？
+先說明，等我確認，先別安裝。
 ```
 
 <details markdown="1">
 <summary>展開練習 4 與 MCP 2026 補充</summary>
 
-1. 建立一個只放假資料的資料夾。
+1. 準備兩份假講義。一份放在指定資料夾，另一份放在旁邊的資料夾。先確認兩份都在。
 2. 按 [Claude Code MCP 文件](https://code.claude.com/docs/en/mcp) 連接。依 [A3 的檔案測試](../tracks/cli/A3-cli-production.md#cli-9) 分別限制目錄和寫入。
-3. 先列 tools，再讀一個假檔案，最後移除 server。
-4. 成功條件：讀指定資料夾成功；要求讀外面路徑時失敗。
+3. 確認只開了讀取工具。用同一個服務分別讀兩份假講義，別換工具。
+4. 指定的那份應能讀到，另一份應被拒絕。結果不符就停。測完移除服務。
 
 MCP 的三個核心抽象：**Tools** 是模型可呼叫的動作，**Resources** 是可讀資料，**Prompts** 是 server 提供的 prompt 樣板。多數入門 server 先用 Tools。
 
@@ -285,14 +332,16 @@ MCP 的三個核心抽象：**Tools** 是模型可呼叫的動作，**Resources*
 
 ### 練習 5：用一個 Subagent 做唯讀檢查
 
-只有一份說明時，自己看最快。文件多了，再讓另一個助手找出哪裡寫了測試方法。先確認 `Explore` 可用，並檢查它能用的工具。想限制成只能搜尋和讀檔，可用下方的 `docs-finder`。
+一頁說明自己看就好。文件多了，可以請另一個助手找測試方法。回到前兩題的資料夾，照下方設定唯讀助手 `docs-finder`，用原來的三行說明試一次。
 
 ```text
-請把這項工作交給已設定好的唯讀助手。找出哪些文件說明了怎麼測試。
-最多列出三個檔案路徑，各附一句理由。找不到就說找不到。不要改檔或執行指令。
+請交給 docs-finder。
+只讀 README.md，找測試方法。
+有寫就附行號，沒有就說沒找到。
+不改檔，不執行指令。
 ```
 
-逐一打開它列的檔案核對。如果只查剛才的 `README.md`，答「沒找到測試方法」就對了。
+三行裡都沒寫測試方法。看看 `Agent` 工具紀錄，確認是誰查的。沒看到分工紀錄，就還不能確定有交給它。
 
 <details markdown="1">
 <summary>展開練習 5 與自訂 Subagent 範例</summary>
@@ -304,12 +353,16 @@ Claude Code 內建的主要 Subagents 是 `Explore`、`Plan` 和 `general-purpos
 ```markdown
 ---
 name: docs-finder
-description: Find documentation related to a named feature and return file paths. Use for read-only documentation discovery.
+maxTurns: 4
+description: Read documentation and cite evidence.
 tools: Read, Glob, Grep
 model: haiku
 ---
 
-Search only. Return up to three file paths with one-sentence reasons. If none match, say so. Do not edit files or run shell commands.
+Read only named files.
+Cite lines or say no match.
+Report access errors.
+No edits or commands.
 ```
 
 Claude Code 透過 `Agent` 工具把工作交給 Subagent。它有自己的對話內容和權限設定，所以要一次交代清楚任務和必要的背景。做完後，它會把摘要傳回主對話。簡單的問題、需要反覆討論的事，或必須參考大段對話的工作，留在主對話處理比較方便。
@@ -328,7 +381,7 @@ Claude Code 透過 `Agent` 工具把工作交給 Subagent。它有自己的對�
 
 <a id="-claudemd-設計-prompts依-5-原則"></a>
 
-回到 A2 的講義。想讓助手找出失效連結，可以在 `CLAUDE.md` 寫「只報告，不改講義」。要擋住寫入，還得在工具設定裡關掉寫入權限。
+小安把「只讀、不改」寫在 `CLAUDE.md`，提醒助手。要確實擋住寫入，還得在工具設定裡關掉寫入權限。
 
 <details markdown="1">
 <summary>展開 5.1：安裝、CLAUDE.md、Skills 相容層與設定位置</summary>
@@ -342,7 +395,7 @@ Claude Code 透過 `Agent` 工具把工作交給 Subagent。它有自己的對�
 | Managed | 作業系統的管理路徑 | 組織政策 |
 | User | `~/.claude/CLAUDE.md` | 個人跨專案偏好 |
 | Project | `./CLAUDE.md` 或 `./.claude/CLAUDE.md` | 團隊共享規則 |
-| Local | `./CLAUDE.local.md` | 不進 Git 的本機設定 |
+| Local | `./CLAUDE.local.md` | 個人設定。要留在本機，先把檔名加進 `.gitignore` |
 
 </div>
 
@@ -387,7 +440,7 @@ Claude Code 透過 `Agent` 工具把工作交給 Subagent。它有自己的對�
 <a id="53--skillsclaude-code-的行為層-claude-code-生態最關鍵的一層"></a>
 <a id="-skillmd-設計-prompts含-skill-creator-替代"></a>
 
-先讀[工具呼叫助教的 README](../examples/stage-5/tool-calling-tutor/README.md)，暫時不用安裝。打開 `SKILL.md`，看看什麼時候該用這個 Skill。如果模型沒查天氣就回答台北的氣溫，可以請助教找原因。只想改錯字時，就用不到它。換成你寫的講義檢查卡，什麼時候該用？什麼時候用不到？各寫一個例子。
+檢查講義連結時，像 A2 那樣找檔案。檢查同學能不能照著做，才用 `/readme-check`。換成查天氣呢？看看[工具呼叫助教](../examples/stage-5/tool-calling-tutor/README.md)的 `SKILL.md`。模型沒查就報出台北氣溫時，用它找原因。只改錯字時就用不到。
 
 **加入別人的 Skill 前**：先打開 `SKILL.md` 和附帶的腳本。看它會請 AI 做什麼、需要哪些權限，以及有沒有把資料送出去的步驟。先在沒有私人檔案和正式帳號的測試環境，用範例資料試。
 
@@ -417,7 +470,7 @@ Skill 的 description 像索引卡標題：要寫「什麼時候使用」，不�
 
 ## 5.4 — Plugins 與 Marketplaces
 
-分享一張操作卡，附上用法就夠了。想把多張卡和工具一起交給同學，可以打包成 **Plugin**。**Marketplace** 是讓人挑選這些套件的目錄。
+同學只想檢查說明，給他檢查過的卡片和範例就夠了。別把金鑰或私人設定一起傳出去。多張卡和工具可以打包成 **Plugin**，到 **Marketplace** 目錄就能找套件。
 
 <details markdown="1">
 <summary>展開 5.4：plugin 結構、安裝、分享與供應鏈安全</summary>
@@ -730,10 +783,10 @@ SDK 會執行命令並保存 session state，不能把它當成普通 stateless 
 
 **Track A 先看這兩項。**
 
-- [ ] 做完前三題，能指出說明漏了哪一步，也能說明為什麼要另外確認檔案有沒有寫入。
-- [ ] 能說出 `CLAUDE.md`、Skill 和 Hook 各做了什麼。接外部服務或分享整套設定時，知道何時要用 MCP 或 Plugin。
+- [ ] 不給同學看對話，他也能用卡片看出說明少了執行範例。我能分清規則、Skill 和 Hook 各幫了什麼忙。
+- [ ] 我會比對請求紀錄和檔案，也知道何時才需要 MCP 或 Plugin。
 
-兩項都做到，就到 [A3](../tracks/cli/A3-cli-production.md) 試著把檢查用在自己的工作上。
+到 [A3](../tracks/cli/A3-cli-production.md) 試試看。講義每次更新，能不能在分享前就找出打不開的連結？
 
 **Track B 用旅遊簡介試試看。**
 

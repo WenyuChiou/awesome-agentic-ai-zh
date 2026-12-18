@@ -287,3 +287,27 @@ def test_first_reading_and_recommended_project_stay_visible(page: Path) -> None:
     projects = text[text.index(PROJECT_HEADINGS[page]) : text.index("## ✅")]
     assert "tool-calling-tutor" in projects
     assert "anthropics/claude-code" in projects
+
+
+@pytest.mark.parametrize("page", PAGES)
+def test_handout_check_transfers_without_chat_history(page: Path) -> None:
+    text = page.read_text(encoding="utf-8")
+    opening, labs = text.split('<a id="track-a-practice">', 1)
+    prompt = _fence_after(opening, "handout.md", "text")
+    sample = _fence_after(labs, "README.md", "text")
+    assert len(sample.splitlines()) == 3
+    assert prompt.endswith(sample)
+    visible = re.sub(r"<details\b.*?</details>", "", labs, flags=re.DOTALL)
+    card = _fence_after(visible, "readme-check/SKILL.md", "markdown")
+    assert "name: readme-check" in card
+    assert "disable-model-invocation: true" in card
+    assert "README.md" in card
+    assert "```text\n/readme-check\n```" in visible
+
+
+@pytest.mark.parametrize("page", PAGES)
+def test_hook_smoke_test_is_distinct_from_a_real_write(page: Path) -> None:
+    text = page.read_text(encoding="utf-8")
+    demo = [line for line in text.splitlines() if ".claude/hooks/log-tool.py" in line and "|" in line]
+    assert len(demo) == 2
+    assert all('"tool_name":"DemoWrite"' in line for line in demo)
