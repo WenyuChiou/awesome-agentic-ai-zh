@@ -264,6 +264,18 @@ def test_cli_terms_read_as_one_list_on_github(lesson, count, suffix):
     assert len(re.findall(r"^- \*\*.+?\*\* .+", terms, re.M)) == count
 
 
+@pytest.mark.parametrize("suffix", ("", ".zh-Hans", ".en"))
+def test_a1_uses_the_responsive_project_table_for_each_rating(suffix):
+    text = (ROOT / f"tracks/cli/A1-cli-intro{suffix}.md").read_text(encoding="utf8")
+    projects = text.split("## 🎯", 1)[1].split("## ✅", 1)[0]
+    assert 'class="reader-resource-catalog"' in projects and 'data-stage-projects="true"' in projects
+    rows = re.findall(r"<tr>(.*?)</tr>", projects, re.S)[1:]
+    assert len(rows) == 11
+    for row in rows:
+        cells = re.findall(r"<td\b[^>]*>(.*?)</td>", row, re.S)
+        assert re.fullmatch(r'<span data-field="rating">⭐{3,5}</span>', cells[1])
+
+
 def test_mobile_table_enhancement_ships_with_the_site():
     asset = "docs/javascripts/reading-tables.js"
     for manifest in ("mkdocs.yml", "scripts/build-docs-tree.py"):
@@ -280,7 +292,12 @@ def test_google_cli_guide_and_first_lesson_distinguish_accounts(suffix):
         assert "google-gemini.github.io/gemini-cli" not in text
         assert "https://antigravity.google/product/antigravity-cli" in text
         assert "Google AI Pro" in text and "Ultra" in text
-        assert "2026-12-16 UTC" in text.split("Google AI Pro", 1)[1].split("\n##", 1)[0]
+        checked = "2026-12-16"
+        if stem == "tracks/cli/A1-cli-intro":
+            marker = re.search(r"verified_on=(\d{4}-\d{2}-\d{2});", text)
+            assert marker
+            checked = marker[1]
+        assert f"{checked} UTC" in text.split("Google AI Pro", 1)[1].split("\n##", 1)[0]
         assert "Code Assist" in text and "Vertex AI" in text
         assert "https://geminicli.com/docs/" in text
 
