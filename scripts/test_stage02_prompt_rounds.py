@@ -30,7 +30,12 @@ def test_same_six_messages_and_one_change_per_round(suffix):
     assert all(message not in examples[1] for _, message in cases)
     lines = rule.splitlines()
     added = [line for line in lines if line not in baseline.splitlines()]
-    assert len(added) == 1
+    expected_rule = {
+        "": "發票金額有誤也算帳務。",
+        ".zh-Hans": "发票金额有误也算账务。",
+        ".en": "Invoice errors are billing.",
+    }
+    assert added == [expected_rule[suffix]]
     lines.remove(added[0])
     assert lines == baseline.splitlines()
 
@@ -46,3 +51,18 @@ def test_same_six_messages_and_one_change_per_round(suffix):
                 answer_key[number] = message, label
     assert {n: m for n, (m, _) in answer_key.items()} == dict(cases)
     assert [answer_key[n][1] for n in "123456"] == ["billing", "bug", "other"] * 2
+
+
+@pytest.mark.parametrize("suffix", ("", ".zh-Hans", ".en"))
+def test_offline_demo_starts_at_repo_root(suffix):
+    page = (STAGES / f"02-prompt-engineering{suffix}.md").read_text(encoding="utf-8")
+    commands, = re.findall(r"^```bash\n([^`]*python starter\.py)\n```$", page, re.M)
+    directory = STAGES.parent
+    *steps, run = commands.splitlines()
+    for step in steps:
+        assert step.startswith("cd ")
+        directory /= step.removeprefix("cd ")
+    assert run == "python starter.py"
+    assert (directory / "starter.py").samefile(
+        STAGES.parent / "examples/stage-2/01-prompt-eval-loop/starter.py"
+    )

@@ -321,9 +321,17 @@ lowercase label.
 
 **Check** Expect `billing`. Invent a bug report and a message for `other`. Write down the answers, then replace the quoted text and try each one.
 
-> ▶️ Want to run it directly? See [`examples/stage-2/01-prompt-eval-loop/`](../examples/stage-2/01-prompt-eval-loop/README.en.md).
+**Want to see how scoring works?** Open a terminal in the project folder that contains `examples`. Paste all three lines.
 
-Run `python starter.py` for a scoring demo. The 3/6 and 6/6 use built-in answers. A live run sends one message per call, 12 calls in two rounds. Keep those scores separate from the six-at-once chat scores. The same chapter budget applies.
+```bash
+cd examples/stage-2
+cd 01-prompt-eval-loop
+python starter.py
+```
+
+The script compares Rounds 1 and 2, first without examples and then with three. Try the Round 3 invoice rule in chat. The demo scores of 3/6 and 6/6 come from built-in answers.
+
+[A live run](../examples/stage-2/01-prompt-eval-loop/README.en.md) sends one message per call, 12 calls in all. Chat sends six at once. Compare scores within each method. Keep the same chapter budget.
 
 <details markdown="1">
 <summary>Saving results, comparing reasoning models, and handling special formats</summary>

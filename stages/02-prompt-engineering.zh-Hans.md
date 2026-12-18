@@ -304,9 +304,17 @@ print(reply.content[0].text)
 
 **检查成果**　这次应该回复 `billing`。再自己编一条故障留言、一条其他留言，先写下答案，换掉引号里的文字试试。
 
-> ▶️ 想直接运行？查看 [`examples/stage-2/01-prompt-eval-loop/`](../examples/stage-2/01-prompt-eval-loop/README.zh-Hans.md)。
+**想看程序怎么算分？** 在项目根目录（能看到 `examples` 的地方）打开终端，一次粘贴这三行。
 
-运行 `python starter.py` 会用内置答案演示怎么计分。看到的 3/6 和 6/6 是范例分数。用真模型时，程序每次只发送一条留言，两轮共 12 次。聊天时一次粘贴六条，程序会分开发送。两种做法各自比分数。沿用上面的整章预算。
+```bash
+cd examples/stage-2
+cd 01-prompt-eval-loop
+python starter.py
+```
+
+程序只比较第一轮和第二轮，看看加三个示例有什么区别。第三轮的发票规则留在聊天里试。这里用内置答案演示，分数是 3/6 和 6/6。
+
+[改用模型运行示例](../examples/stage-2/01-prompt-eval-loop/README.zh-Hans.md)时，每次发送一条留言，两轮共 12 次。聊天一次发送六条，分数请分开比。整章预算不变。
 
 <details markdown="1">
 <summary>保存测试结果、比较推理模型与处理特殊格式</summary>
