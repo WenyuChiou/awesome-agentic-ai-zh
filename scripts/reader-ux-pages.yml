@@ -396,11 +396,11 @@ pages:
       en: stages/01-llm-basics.en.md
       zh-Hans: stages/01-llm-basics.zh-Hans.md
     max_visible_chars:
-      # Required first-use definitions add 211/466/211 measured characters.
-      # Pin the observed totals; no extra headroom or hidden core content.
-      zh-TW: 9586
-      en: 14781
-      zh-Hans: 9612
+      # Reviewed meeting example, comparison and stand-alone inference prompt.
+      # Pin actual visible totals. Advanced training methods stay optional.
+      zh-TW: 10156
+      en: 15983
+      zh-Hans: 10174
     max_open_details: 3
     required_visible_sections:
       core-terms:

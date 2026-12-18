@@ -106,29 +106,92 @@ How do models learn to predict the next token?
 
 ## How does a model learn?
 
-- During **Pre-training**, a model learns patterns from large amounts of data. The pretrained **Base Model** can continue a passage you give it.
-- **Post-training** can teach the model to follow instructions. A model trained for that purpose is an **Instruct Model**.
-- **Fine-tuning** continues training with specific data to adjust the numbers the model learned, known as weights. Pre-training and post-training also change weights.
-- **Inference** uses a trained model to process an input. The reply “Tuesday afternoon” was one example of inference.
+The model answered “Tuesday afternoon.” Did it know everyone’s schedules or just read the messages?
 
-`Data → Pre-training → Base Model → Post-training → Instruct Model`
+### What comes after “On Tuesday afternoon, I have…”?
 
-Here are some common post-training methods.
+Both “free time” and “class” would make sense.
 
-- **SFT** (Supervised Fine-Tuning) teaches the model with example answers.
-- **DPO** (Direct Preference Optimization) teaches the model which answer people prefer by showing it a better and a worse answer.
-- **RLHF** (Reinforcement Learning from Human Feedback)<br>uses feedback from people to help train the model.
-- **RL** (Reinforcement Learning) teaches the model using rewards.
+Suppose the original sentence is “On Tuesday afternoon, I have free time.” During training, the model uses the words so far to predict the next token.
 
-For more on adapting models, see the optional [Model training guide](../resources/model-training-guide.en.md).
+The training program checks the prediction against the original text. It adjusts the numbers that shape the predictions, called **weights**.
 
-**Optional reading on other ways to adapt a model**
+**Pre-training** gives the model this kind of practice on large amounts of text. The pretrained **Base Model** can now continue a passage.
 
-- **GRPO** (Group Relative Policy Optimization) compares several answers to the same question.
-- **LoRA** (Low-Rank Adaptation) trains only the small matrices added to the model.
-- **PEFT** (Parameter-Efficient Fine-Tuning) covers methods that update only a small fraction of the parameters. LoRA is one of them.
+<!-- model-view:1-3 -->
 
-The guide also covers **distillation** and **quantization**.
+### Will the model answer your question?
+
+You ask, “When are all three free? Answer in one sentence.” Which reply helps?
+
+| How the model replies | Example |
+| :--- | :--- |
+| Continues the dialogue | Mei says, “What time should we meet?” |
+| Answers your question | All three are free Tuesday afternoon. |
+
+During **Post-training**, developers can give examples and feedback. A model trained to follow instructions is an **Instruct Model**.
+
+**Fine-tuning** adjusts the weights through further training on specific examples. It can be part of post-training.
+
+<!-- model-view:4-5 -->
+
+### Where did the answer “Tuesday afternoon” come from?
+
+Training helps the model follow instructions. **The meeting time comes from the messages you pasted.**
+
+**Inference** is using a trained model to answer you. Its weights usually stay the same.
+
+<!-- model-view:6 -->
+
+### What if Wen changes his answer?
+
+Wen now has class on Tuesday afternoon. Paste this into a new chat.
+
+```text
+An: Tuesday afternoon.
+Mei: Tuesday afternoon or
+Wednesday morning.
+Wen: I have class on
+Tuesday afternoon. I’m free
+Wednesday morning.
+
+From these messages alone,
+can we tell when all three
+are free? If not, who should
+I ask? Draft one sentence
+to ask them.
+```
+
+**Did the AI pick Wednesday too soon?** Mei and Wen are free Wednesday morning, but An only mentioned Tuesday. One question remains.
+
+> An, are you free Wednesday morning too?
+
+Changing one message changed the answer. No retraining was needed.
+
+### How can we teach the model to ask first?
+
+If it keeps picking a time too soon, what can developers do? Look under panel 4.
+
+- **Show an example.** Training on good answers such as “Ask An about Wednesday morning” is **Supervised Fine-Tuning (SFT)**.
+- **Compare two replies.** Mark “Ask An first” as better than “Book Wednesday.” Training directly on such preferences is **Direct Preference Optimization (DPO)**.
+- **Score the reply.** Learning from rewards is **Reinforcement Learning (RL)**. Using human ratings to guide those rewards is one form of **Reinforcement Learning from Human Feedback (RLHF)**.
+
+Panels 1–5 show how the model learns. In panel 6, it reads your messages and replies.
+
+Data → Pre-training → Base Model → Post-training → Instruct Model
+
+For more, read the optional [Model training guide](../resources/model-training-guide.en.md).
+
+<details markdown="1" class="model-training-options">
+<summary>Optional reading | Other ways to adapt a model</summary>
+
+- Having the model try the same question several times and comparing the answers is one use of **Group Relative Policy Optimization (GRPO)**.
+- **Parameter-Efficient Fine-Tuning (PEFT)** adjusts only a small number of parameters. **Low-Rank Adaptation (LoRA)** is one example. It trains only the small matrices added to the model.
+- A smaller model can learn from another model through **Distillation**. **Quantization** represents numbers with fewer bits.
+
+</details>
+
+Think back to the first two messages. An and Mei are free Tuesday afternoon. Wen hasn’t replied yet.
 
 ## How does an agent do work?
 

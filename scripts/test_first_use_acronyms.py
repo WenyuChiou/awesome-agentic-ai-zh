@@ -153,6 +153,17 @@ def _adjacent_name(context: str, term: str, full_name: str) -> bool:
     return bool(re.search(rf"{name}\s*[（(]\s*$", text[: first.start()], re.I))
 
 
+def training_reader_view(text: str, term: str) -> str:
+    """Expand only the Stage 1 elective when auditing its three advanced terms."""
+    marker = '<details markdown="1" class="model-training-options">'
+    if term not in {"GRPO", "PEFT", "LoRA"} or marker not in text:
+        return text
+    before, optional = text.split(marker, 1)
+    body, after = optional.split("</details>", 1)
+    assert not _token(term).search(before + after), f"{term} belongs in the elective only"
+    return before + '<details markdown="1" open>' + body + "</details>" + after
+
+
 def assert_first_reader_expansion(text: str, term: str, full_name: str) -> None:
     """Allow an unchanged heading with its immediately adjacent visible legend."""
     parsed = reader_blocks(text)
@@ -192,7 +203,10 @@ def test_readme_first_route_links_to_the_term_definition(locale: str, term: str,
 @pytest.mark.parametrize("locale", LOCALES)
 @pytest.mark.parametrize("canonical,term", [(p, t) for p, terms in AUDITED_PAGES.items() for t in terms])
 def test_audited_pages_define_first_reader_encounter(canonical: str, term: str, locale: str) -> None:
-    assert_first_reader_expansion(locale_path(canonical, locale).read_text(encoding="utf-8"), term, FULL_NAMES[term])
+    text = locale_path(canonical, locale).read_text(encoding="utf-8")
+    if canonical == "stages/01-llm-basics.md":
+        text = training_reader_view(text, term)
+    assert_first_reader_expansion(text, term, FULL_NAMES[term])
     if canonical == "stages/06-memory-rag.md":
         # The entry paragraph routes to depth; keep its full terminology there.
         advanced = locale_path("resources/advanced-rag.md", locale)

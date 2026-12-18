@@ -607,7 +607,12 @@ def test_model_index_links_point_inside_family_disclosures(page: Path) -> None:
 @pytest.mark.parametrize("page", [item[0] for item in PAGES])
 def test_beginner_entry_links_to_only_the_two_practice_paths(page: Path) -> None:
     text = page.read_text(encoding="utf-8")
-    visible_intro = text.split("<details", 1)[0]
+    # The training elective precedes the two routes. Its body cannot supply a link.
+    intro = re.sub(
+        r'<details markdown="1" class="model-training-options">.*?</details>',
+        "", text, count=1, flags=re.S,
+    )
+    visible_intro = intro.split("<details", 1)[0]
     assert re.findall(r"\]\(#user-content-(practice-1-[a-z]+)\)", visible_intro) == [
         "practice-1-local", "practice-1-cloud",
     ]
