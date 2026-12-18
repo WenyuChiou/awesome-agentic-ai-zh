@@ -389,7 +389,7 @@ print("✅ 练习 1 通过 — 已成功调用 Anthropic API")
 
 **成果**　同样请模型用一句话描述一只猫，改用英文问，词元数会一样吗？先看输入，再比较每次回答最短和最长用了多少词元。
 
-**单次与整章预算**　本地每种语言跑 10 次，模型 API 费用都是 $0。云端用 Haiku 4.5，两种语言各跑 20 次，**整段程序会发送 40 次请求**。只想先试试，可以把 `range(20)` 改成 `range(2)`，共 4 次。每次按输入和输出用量计费，整章要把每次的费用加起来。
+**单次与整章预算**　本地每种语言运行 10 次，API 费用 $0。云端各运行 20 次，**共 40 次请求**。想先试 4 次？把 `range(20)` 改成 `range(2)`。程序会算出这道题的费用。
 
 <details markdown="1">
 <summary>📋 <b>起手码 — Path A（本地 Ollama <code>gemma4:e4b</code>、默认）</b>（复制到 <code>practice_2.py</code>）</summary>
@@ -442,7 +442,7 @@ print("💡 token 数会受 tokenizer 和实际内容影响；不要只按字数
 
 ```python
 # 需要：pip install anthropic
-import sys, statistics
+import sys
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
@@ -451,16 +451,27 @@ import anthropic
 client = anthropic.Anthropic()
 PROMPTS = {"中文": "用一句话描述一只猫在做什么。", "English": "Describe in one sentence what a cat is doing."}
 
+total_in = total_out = 0
 for label, prompt in PROMPTS.items():
+    input_count = 0
     output_tokens = []
     for _ in range(20):
         msg = client.messages.create(model="claude-haiku-4-5", max_tokens=80, temperature=1.0,
                                      messages=[{"role": "user", "content": prompt}])
+        input_count += msg.usage.input_tokens
+        total_out += msg.usage.output_tokens
         output_tokens.append(msg.usage.output_tokens)
-    print(f"[{label}] input={msg.usage.input_tokens} output min/max/mean={min(output_tokens)}/{max(output_tokens)}/{sum(output_tokens)/len(output_tokens):.1f}")
+    total_in += input_count
+    n = len(output_tokens)
+    mean = sum(output_tokens) / n
+    print(f"[{label}] input_total={input_count} input_mean={input_count / n:.1f}")
+    print(f"output min/max/mean={min(output_tokens)}/{max(output_tokens)}/{mean:.1f}")
+
+print(f"input_total={total_in} output_total={total_out}")
+print(f"Estimated USD: {(total_in + 5 * total_out) / 1_000_000:.6f}")
 ```
 
-用 Anthropic 时，从 `msg.usage.input_tokens` 看输入，从 `msg.usage.output_tokens` 看输出。下一题会用这两个字段来算那次调用的费用。
+按 [Haiku 4.5 标准费率](https://platform.claude.com/docs/en/about-claude/pricing)估算，每百万词元输入 US$1、输出 US$5。最后两行是两种语言合计的用量和费用。
 
 </details>
 
@@ -468,7 +479,7 @@ for label, prompt in PROMPTS.items():
 
 **成果**　请模型自我介绍。本地示例跑 5 次，看平均等了几秒。这段等待时间叫 **延迟（Latency）**。云端示例跑 1 次，看这次花了多少钱。
 
-**单次与整章预算**　本地每次和整章的模型 API 费用都是 $0。云端先把输入和输出各自乘上每百万词元的单价，合计后除以 1,000,000。再乘上预计运行次数，就能粗估总费用。示例里的 1,000 次只是试算。
+**单次与整章预算**　本地 API 费用 $0。云端用 Haiku 5.5。把输入和输出词元数各乘以每百万词元的单价，相加后除以 1,000,000。用量和费率相近，才能按这次的费用估算 1,000 次。整章要按各题的模型和用量分开算，再加起来。
 
 <details markdown="1">
 <summary>📋 <b>起手码 — Path A（本地 Ollama <code>gemma4:e4b</code>、测量 latency）</b>（复制到 <code>practice_3.py</code>）</summary>
@@ -679,54 +690,69 @@ print("\n✅ 练习 3 通过（Anthropic）— 已计算本次成本；跨模型
 
 ### 练习 6：Local LLM
 
-**成果**　练习 1 用的是 Gemma。这次换成 `qwen2.5:3b`，看看同一套程序怎么改用另一个本地模型。
+**成果**　请本地模型用三句话解释一个新名词，再数数看它写了几句。
 
-**单次与整章预算**　本地模型 API 费用都是 $0，另有电费。云端对照先跑 1–3 次，每次按实际词元数计费，再加起来。
+**单次与整章预算**　本地 API 费用 $0，电费另计。想比较云端回答，再用 Haiku 4.5 运行 1 次，按练习 2 的费率计算。
 
 **进阶选读（未实测）：** [Inkling 2 Mini](https://thinkingmachines.ai/model-card/inkling-2-mini/) 以 Apache 2.0 发布权重（许可核查：2026-12-01 UTC），支持文字和图片输入、文字输出。可比较多模态部署成本，不取代 Ollama 入门模型。
 
 <details markdown="1">
-<summary>选做 6　换一个本地模型</summary>
+<summary>选做 6　用三句话解释新名词 · <code>practice_6.py</code></summary>
+
+这次要问的是 **ReAct（Reasoning and Acting，推理与行动）**。举例来说，先想好要查什么、动手查，再看结果决定下一步。
 
 **Path A（本地 Ollama）**
 
-示例请模型用三句话介绍 **ReAct（Reasoning and Acting，推理与行动）**。简单说，就是先想下一步、做一次、看看结果。这题只要确认本地模型能回答。
+沿用练习 1 的 `gemma4:e4b`。到 Stage 3 练习调用工具时，再换 `qwen2.5:3b`。
+
+已经装好 Gemma，也启动了 [Ollama](https://ollama.com)？直接看 Python 程序就好。
 
 ```bash
-# 1. 安装 Ollama：https://ollama.com
-ollama pull qwen2.5:3b
-ollama serve  # 默认 port 11434
+# 只在 Ollama 还没启动时执行第一行，另开一个终端下载模型。
+ollama serve
+ollama pull gemma4:e4b
 ```
 
+把下面这段保存为 `practice_6.py`。
+
 ```python
-# 需要：pip install openai
-# 运行前：Ollama 已启动，qwen2.5:3b 已下载
 import sys
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 from openai import OpenAI
 
-client = OpenAI(
-    base_url="http://localhost:11434/v1",
-    api_key="ollama",  # Ollama 不检查这个占位值
-)
-
+client = OpenAI(base_url="http://localhost:11434/v1", api_key="ollama")
 r = client.chat.completions.create(
-    model="qwen2.5:3b",
+    model="gemma4:e4b", max_tokens=200, reasoning_effort="none",
     messages=[{"role": "user", "content": "用 3 句话介绍什么是 ReAct。"}],
 )
-
-text = r.choices[0].message.content
-print("响应：", text)
-
-# === 自我验证 ===
-assert len(text) > 10, "响应太短，Ollama 可能没有启动"
-print("✅ 练习 6 通过 — 本地 Ollama 已能通过 OpenAI-compatible API 调用")
-print("💡 本次调用为 $0（不含电费）")
+choice = r.choices[0]
+text = choice.message.content or ""
+assert choice.finish_reason == "stop" and text.strip(), f"finish_reason={choice.finish_reason}"
+print(text)
+print(r.usage)
 ```
 
-**Path B（云端 Anthropic）** 想比较的话，打开练习 1 的云端程序，把自我介绍换成上面那个问题，运行 1 次就好。看看模型有没有只写三句，记下等待时间和 `msg.usage`。
+**Path B（云端 Anthropic）** 把同一句话交给云端模型。两边都只写了三句吗？
+
+```python
+import sys
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+import anthropic
+
+client = anthropic.Anthropic()
+msg = client.messages.create(
+    model="claude-haiku-4-5", max_tokens=200,
+    messages=[{"role": "user", "content": "用 3 句话介绍什么是 ReAct。"}],
+)
+text = "".join(block.text for block in msg.content if block.type == "text")
+assert msg.stop_reason == "end_turn" and text.strip(), f"stop_reason={msg.stop_reason}"
+print(text)
+print(msg.usage)
+```
 
 也可以试 [LM Studio](https://lmstudio.ai) 或 [vLLM](https://github.com/vllm-project/vllm)。先确认服务地址、模型名称和硬件需求，再改 `base_url`。
 
@@ -1517,7 +1543,7 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
 - 看到 `Connection refused`，先确认 Ollama 已启动，再看 `base_url` 的端口是不是 `11434`。还没启动可以运行 `ollama serve`。
 - 找不到模型，先用 `ollama list` 看看电脑里有哪些型号。缺少这章的默认模型就运行 `ollama pull gemma4:e4b`。
 - 回答只写了一半，先看 `finish_reason`。如果是 `length`，可以要求简短一点，或调高 `max_tokens`。如果是对话太长，先删掉用不到的内容。
-- Ollama 返回空白内容或 `finish_reason="length"`：`max_tokens` 限制单次生成；回报者使用 `gemma4:e4b` 搭配 Ollama 0.34.2 时，thinking 可能会耗用这个上限。两个 Path A 示例设为 `reasoning_effort="none"`，并只接受 `finish_reason="stop"` 且非空白的 `content`；此设置仅有该模型／版本的证据，更换版本或模型前请先确认兼容性。这是单次输出上限，不是付费 API 额度。
+- Ollama 返回空白内容或 `finish_reason="length"`：`max_tokens` 限制单次生成；回报者使用 `gemma4:e4b` 搭配 Ollama 0.34.2 时，thinking 可能会耗用这个上限。练习 1、2、6 的 Path A 示例设为 `reasoning_effort="none"`，并只接受 `finish_reason="stop"` 且非空白的 `content`；此设置仅有该模型／版本的证据，更换版本或模型前请先确认兼容性。这是单次输出上限，不是付费 API 额度。
 - 云端请求失败，记下型号、状态码和请求编号。先检查密钥和输入长度。只有暂时性的连接或服务问题才值得重试。
 - 账单和试算有差距，先核对输入和输出的单价，再查缓存、批量和方案费率。
 

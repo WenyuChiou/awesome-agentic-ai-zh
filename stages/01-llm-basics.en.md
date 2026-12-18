@@ -398,7 +398,7 @@ print("✅ Exercise 1 passed — the Anthropic API call succeeded")
 
 **Outcome** Ask for a one-sentence description of a cat in Chinese and English. Compare input tokens, then the shortest and longest replies.
 
-**Budget** Local runs cost $0 in API fees (10 per language). In the cloud, Haiku 4.5 runs 20 times per language. **That’s 40 requests.** Change `range(20)` to `range(2)` for just 4. Add the input and output costs of each call for your chapter total.
+**Budget** Local runs cost $0 in API fees (10 per language). Cloud runs make **40 requests**, 20 per language. To try just 4, change `range(20)` to `range(2)`. The code estimates the cost of this exercise.
 
 <details markdown="1">
 <summary>📋 <b>Starter — Path A (local Ollama <code>gemma4:e4b</code>, default)</b> (copy to <code>practice_2.py</code>)</summary>
@@ -451,7 +451,7 @@ print("💡 Token counts depend on the tokenizer and actual content. Do not esti
 
 ```python
 # Requires: pip install anthropic
-import sys, statistics
+import sys
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
@@ -460,16 +460,27 @@ import anthropic
 client = anthropic.Anthropic()
 PROMPTS = {"Chinese": "用一句話描述一隻貓在做什麼。", "English": "Describe in one sentence what a cat is doing."}
 
+total_in = total_out = 0
 for label, prompt in PROMPTS.items():
+    input_count = 0
     output_tokens = []
     for _ in range(20):
         msg = client.messages.create(model="claude-haiku-4-5", max_tokens=80, temperature=1.0,
                                      messages=[{"role": "user", "content": prompt}])
+        input_count += msg.usage.input_tokens
+        total_out += msg.usage.output_tokens
         output_tokens.append(msg.usage.output_tokens)
-    print(f"[{label}] input={msg.usage.input_tokens} output min/max/mean={min(output_tokens)}/{max(output_tokens)}/{sum(output_tokens)/len(output_tokens):.1f}")
+    total_in += input_count
+    n = len(output_tokens)
+    mean = sum(output_tokens) / n
+    print(f"[{label}] input_total={input_count} input_mean={input_count / n:.1f}")
+    print(f"output min/max/mean={min(output_tokens)}/{max(output_tokens)}/{mean:.1f}")
+
+print(f"input_total={total_in} output_total={total_out}")
+print(f"Estimated USD: {(total_in + 5 * total_out) / 1_000_000:.6f}")
 ```
 
-With Anthropic, check `msg.usage.input_tokens` and `msg.usage.output_tokens`. You’ll use these fields to estimate cost in the next exercise.
+At [standard Haiku 4.5 rates](https://platform.claude.com/docs/en/about-claude/pricing), a million tokens cost US$1 for input or US$5 for output. The last two lines show usage and estimated cost for both languages combined.
 
 </details>
 
@@ -477,7 +488,7 @@ With Anthropic, check `msg.usage.input_tokens` and `msg.usage.output_tokens`. Yo
 
 **Outcome** Ask the model to introduce itself. Time 5 local runs and average the wait (**latency**). Check the cost of 1 cloud call.
 
-**Budget** Local API fees are $0 throughout. Multiply input and output counts by their respective prices per million tokens. Add and divide by 1,000,000. Multiply by your planned calls for the chapter. The example estimates 1,000 calls without making them.
+**Budget** Local API fees are $0. For Haiku 5.5, multiply each token count by its price per million, add, then divide by 1,000,000. The 1,000-call estimate assumes similar usage and rates. For a chapter total, price each exercise by model and usage, then add.
 
 <details markdown="1">
 <summary>📋 <b>Starter — Path A (local Ollama <code>gemma4:e4b</code>, measure latency)</b> (copy to <code>practice_3.py</code>)</summary>
@@ -691,54 +702,69 @@ When a connection is temporarily unavailable, double the wait after each try. Th
 
 ### Exercise 6: Local LLM
 
-**Outcome** Exercise 1 uses Gemma. This time switch to `qwen2.5:3b` and see how the same program uses another local model.
+**Outcome** Ask the local model to explain a new term in three sentences. Count how many it writes.
 
-**Budget** Local model API cost is $0, plus electricity. For a cloud comparison, run 1–3 times, pay for the actual tokens, and add the costs.
+**Budget** Local API fees are $0, plus electricity. For an optional cloud comparison, budget one Haiku 4.5 call at the rates in Exercise 2.
 
 **Optional advanced reading (not tested):** [Inkling 2 Mini](https://thinkingmachines.ai/model-card/inkling-2-mini/) publishes Apache 2.0 weights (license checked 2026-12-01 UTC) and takes text and images as input, with text output. Compare multimodal deployment costs; keep the Ollama starter.
 
 <details markdown="1">
-<summary>Optional 6 Switch to another local model</summary>
+<summary>Optional 6 Explain a term in three sentences · <code>practice_6.py</code></summary>
+
+The term is **ReAct (Reasoning and Acting)**. For example, decide what to look up, look it up, then use the result to choose the next step.
 
 **Path A (local Ollama)**
 
-The example asks the model to explain **ReAct (Reasoning and Acting)** in three sentences. In simple terms, think about the next step, act once, and check the result. Just confirm that the local model can answer.
+Keep `gemma4:e4b` from Exercise 1. Switch to `qwen2.5:3b` for tool calls in Stage 3.
+
+If [Ollama](https://ollama.com) is running and Gemma is installed, skip to the Python code.
 
 ```bash
-# 1. Install Ollama: https://ollama.com
-ollama pull qwen2.5:3b
-ollama serve  # default port: 11434
+# Run the first command only if Ollama is stopped. Download Gemma in another terminal.
+ollama serve
+ollama pull gemma4:e4b
 ```
 
+Save this as `practice_6.py`.
+
 ```python
-# Requires: pip install openai
-# Before running: Ollama is serving and qwen2.5:3b is installed
 import sys
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 from openai import OpenAI
 
-client = OpenAI(
-    base_url="http://localhost:11434/v1",
-    api_key="ollama",  # Ollama does not validate this placeholder
-)
-
+client = OpenAI(base_url="http://localhost:11434/v1", api_key="ollama")
 r = client.chat.completions.create(
-    model="qwen2.5:3b",
+    model="gemma4:e4b", max_tokens=200, reasoning_effort="none",
     messages=[{"role": "user", "content": "Explain ReAct in three sentences."}],
 )
-
-text = r.choices[0].message.content
-print("Response:", text)
-
-# === Self-check ===
-assert len(text) > 10, "The response is too short; Ollama may not be running"
-print("✅ Exercise 6 passed — local Ollama responded through an OpenAI-compatible API")
-print("💡 This call cost $0, apart from your electricity")
+choice = r.choices[0]
+text = choice.message.content or ""
+assert choice.finish_reason == "stop" and text.strip(), f"finish_reason={choice.finish_reason}"
+print(text)
+print(r.usage)
 ```
 
-**Path B (Anthropic cloud)** For a comparison, open the cloud example in Exercise 1. Replace the introduction request with the ReAct question. Run it once. Did you get three sentences? Record the wait time and `msg.usage`.
+**Path B (Anthropic cloud)** Ask the cloud model the same question. Did both models stick to three sentences?
+
+```python
+import sys
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+import anthropic
+
+client = anthropic.Anthropic()
+msg = client.messages.create(
+    model="claude-haiku-4-5", max_tokens=200,
+    messages=[{"role": "user", "content": "Explain ReAct in three sentences."}],
+)
+text = "".join(block.text for block in msg.content if block.type == "text")
+assert msg.stop_reason == "end_turn" and text.strip(), f"stop_reason={msg.stop_reason}"
+print(text)
+print(msg.usage)
+```
 
 You can also try [LM Studio](https://lmstudio.ai) or [vLLM](https://github.com/vllm-project/vllm). Check the service address, model name, and hardware needs before changing `base_url`.
 
@@ -1529,7 +1555,7 @@ The model chooses the next token each time. With a low temperature, it is more l
 - For `Connection refused`, make sure Ollama is running, then check that `base_url` uses port `11434`. If it is not running, execute `ollama serve`.
 - If a model is missing, run `ollama list` to see what is installed. For this chapter's default model, run `ollama pull gemma4:e4b`.
 - If the answer stops halfway, check `finish_reason`. If it is `length`, ask for a shorter answer or raise `max_tokens`. If the conversation is too long, remove unused content.
-- Ollama returns empty content or `finish_reason="length"`: `max_tokens` caps one generation. In the reported setup (`gemma4:e4b` with Ollama 0.34.2), thinking may consume this budget; both Path A examples set `reasoning_effort="none"` and accept only `finish_reason="stop"` with nonblank `content`. This is evidenced only for that model/version; verify compatibility before changing either. This is a per-call output limit, not a paid API quota.
+- Ollama returns empty content or `finish_reason="length"`: `max_tokens` caps one generation. In the reported setup (`gemma4:e4b` with Ollama 0.34.2), thinking may consume this budget; the Path A examples in Exercises 1, 2 and 6 set `reasoning_effort="none"` and accept only `finish_reason="stop"` with nonblank `content`. This is evidenced only for that model/version; verify compatibility before changing either. This is a per-call output limit, not a paid API quota.
 - For a failed cloud request, record the model, status code, and request ID. Check the key and input length first. Retry only temporary connection or service problems.
 - If the bill differs from your estimate, check input and output prices, then look for caching, batch, and plan rates.
 

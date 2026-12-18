@@ -83,7 +83,7 @@ class Stage01OllamaPathTests(unittest.TestCase):
     def test_all_locale_examples_disable_thinking_and_accept_complete_answers(self):
         for locale, path in PAGES.items():
             page = path.read_text(encoding="utf-8")
-            for exercise, max_tokens, expected_calls in ((1, 100, 1), (2, 80, 20)):
+            for exercise, max_tokens, expected_calls in ((1, 100, 1), (2, 80, 20), (6, 200, 1)):
                 with self.subTest(locale=locale, exercise=exercise):
                     source = ollama_example(page, exercise)
                     error, api, _namespace, init_calls = execute_example(source)
@@ -111,7 +111,7 @@ class Stage01OllamaPathTests(unittest.TestCase):
         )
         for locale, path in PAGES.items():
             page = path.read_text(encoding="utf-8")
-            for exercise in (1, 2):
+            for exercise in (1, 2, 6):
                 source = ollama_example(page, exercise)
                 for bad in bad_responses:
                     with self.subTest(locale=locale, exercise=exercise, finish=bad.choices[0].finish_reason,
