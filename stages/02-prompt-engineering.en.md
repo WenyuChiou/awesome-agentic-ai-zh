@@ -36,7 +36,7 @@ Any wording works if it asks An and leaves his answer open.
 
 Your **Prompt** is the whole message. Four questions can help you write it.
 
-| What to ask yourself | How we answered it |
+| What to ask yourself | In the prompt |
 |:---|:---|
 | **Goal** What do I want the assistant to do? | Ask An about joining the meeting. |
 | **Data** What do I already know? | Mei and Wen are free on Wednesday morning. An hasn’t confirmed yet. |
@@ -62,7 +62,7 @@ To check whether examples help, run an evaluation, or **Eval**. Use the same mes
 
 - **Zero-Shot** means giving no examples. Ask the assistant to sort the messages and see what it does on its own.
 - **One-Shot** means showing it one example first, like “My card was charged again → `billing`”.
-- **Few-Shot** means showing it a few examples. We’ll use one for each label.
+- **Few-Shot** means showing it a few examples. Exercise 2 gives one per label.
 
 Writing out the steps of a solution is called **Chain-of-Thought (CoT)**. Here, just ask “Which words point to billing?” Check “charged twice” against the original.
 
@@ -205,7 +205,7 @@ per line.
 No numbers.
 ```
 
-**Round 2 (Few-Shot)** Start another new chat with the same model. All we’ve added are three examples.
+**Round 2 (Few-Shot)** Start another new chat with the same model. Only three examples are new.
 
 ```text
 Sort these messages.
