@@ -2332,9 +2332,9 @@ pages:
       en: tracks/cli/A2-cli-workflow.en.md
       zh-Hans: tracks/cli/A2-cli-workflow.zh-Hans.md
     max_visible_chars:
-      zh-TW: 6768
-      en: 9937
-      zh-Hans: 6781
+      zh-TW: 5586
+      en: 9659
+      zh-Hans: 5654
     max_open_details: 0
     visible_section_order: [core-terms, learning-goals, required-reading, hands-on, projects, completion]
     required_visible_sections:
