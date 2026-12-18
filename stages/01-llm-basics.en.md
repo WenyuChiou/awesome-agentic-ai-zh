@@ -663,7 +663,7 @@ Start with the official examples if you want to write code. For a closer look at
 Copy this question and use it in both places.
 
 ```text
-An says “Maybe.” Did he agree? Why?
+An: Maybe. Did he agree? Why?
 ```
 
 - **Path A (local Ollama)** In [Exercise 1](#user-content-practice-1-local), replace the request for an introduction with the question above. Keep the double quotes in the code.
