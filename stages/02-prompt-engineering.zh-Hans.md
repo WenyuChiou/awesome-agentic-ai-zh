@@ -355,7 +355,7 @@ python starter.py
   </thead>
   <tbody>
     <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">官方课程</th><td><a href="https://github.com/anthropics/prompt-eng-interactive-tutorial">Anthropic Prompt Engineering Tutorial</a></td><td>先读第一章。运行程序前，先确认示例里的模型还能用。</td><td>未归档，未列出许可条款。改编或转载前，请先问作者。<br>NOASSERTION（上游未提供 SPDX）</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/anthropics/courses">Anthropic Courses</a></td><td>看旧课程怎么设计测试。</td><td>已归档，CC BY-NC 4.0</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="https://github.com/anthropics/courses">Anthropic Courses</a></td><td>看旧课程怎么设计测试。</td><td>已归档，CC-BY-NC-4.0</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
     <tr><td><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview">Anthropic Prompt Engineering</a></td><td>什么时候值得改提示词？</td><td>官方文档</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
     <tr><td><a href="https://developers.openai.com/api/docs/guides/prompt-engineering">OpenAI Prompt Engineering</a></td><td>看指令和示例怎么分开写。</td><td>官方文档</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
     <tr><td><a href="https://aistudio.google.com/docs/prompting-strategies">Google Prompt Design Strategies</a></td><td>找一个格式固定的回答示例。</td><td>官方文档</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>

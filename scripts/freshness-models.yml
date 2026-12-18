@@ -213,7 +213,7 @@ stage02_fact_pack:
   notes:
     examples: 'Local gemma4:e4b and metered claude-haiku-4-5. Exercise budgets are suggestions, not API rates or enforced limits.'
     tutorial: 'No license file or SPDX identifier listed. Ask the authors before redistributing or adapting.'
-    courses: 'Anthropic Courses is archived under CC BY-NC 4.0. Microsoft Prompt Engine is archived.'
+    courses: 'Anthropic Courses is archived under CC-BY-NC-4.0. Microsoft Prompt Engine is archived.'
     prompt_flow: 'Use the migration guide for existing projects.'
 
 stage03_fact_pack:
