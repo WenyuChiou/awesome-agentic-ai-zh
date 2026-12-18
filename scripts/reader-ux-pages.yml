@@ -513,9 +513,9 @@ pages:
       en: stages/02-prompt-engineering.en.md
       zh-Hans: stages/02-prompt-engineering.zh-Hans.md
     max_visible_chars:
-      zh-TW: 7019
-      en: 11324
-      zh-Hans: 7110
+      zh-TW: 5645
+      en: 10504
+      zh-Hans: 5736
     max_open_details: 0
     parity:
       ordered_external_urls: true
