@@ -1,26 +1,107 @@
 # A1 — 選一個 CLI agent，安全地完成第一個小任務
 
-**CLI**（Command-Line Interface）：用終端機文字指令操作的介面。
+**CLI**（Command-Line Interface，命令列介面）讓你打字下指令。輸入指令的視窗叫**終端機**。第一個練習只要打開聊天視窗就能做。
 
 > **繁體中文** | [简体中文](./A1-cli-intro.zh-Hans.md) | [English](./A1-cli-intro.en.md)
 
-> [← 回主路線 README](../../README.md) · **Track A: CLI Power User** 第 1 站 · [下一站：A2](A2-cli-workflow.md)
+> [← 回主路線 README](../../README.md) · **路線 A · 使用現成的助手** 第 1 站 · [下一站：A2](A2-cli-workflow.md)
 
-只想用 App 寫提醒？可以直接做[提醒練習](../../branches/for-everyday-users.md#reminder-practice)，不用開終端機。
+<!-- freshness: canonical=tracks/cli/A1-cli-intro.md; verified_on=2026-12-18; scope=cli-tools,access,permissions,maintenance; max_age_days=90 -->
 
-如果提醒已經存成檔案，怎麼讓助手只改錯的那一行？這次你會先看它的計畫，再讓它改一份副本。
+上一章，小安還沒答應開會，你請助手先問問他。這次，小安說了交稿期限。看看這則提醒，哪裡怪怪的？
 
-<a id="practice-copy"></a>
 ## 你現在只要做這件事
 
-開一個空資料夾，只放一個純文字檔 `meeting-copy.txt`。複製下面兩行，貼進檔案並存檔。
+把這段貼給你平常用的 AI 助手。若按用量付費，先查價格和剩餘額度。
+
+```text
+小安：星期五前交海報草稿。
+提醒：星期五 15:00 交稿。
+
+對照小安的話，只改提醒。
+沒說幾點就寫「時間待確認」。
+只回草稿，不要傳送，
+也不要開行事曆。
+```
+
+**先看期限，再看時間。** 小安說的是「星期五前」，沒說星期五下午三點。改好的提醒可以這樣寫：「星期五前交稿，時間待確認。」
+
+**在手機上改好提醒，就完成第一個練習了。** 想再試一次？換個情境[寫一則提醒](../../branches/for-everyday-users.md#reminder-practice)，或看看[連接行事曆前要確認什麼](../../branches/for-everyday-users.md#agent-permissions)。想讓助手學你的口吻，可以直接到 [A2 試寫](A2-cli-workflow.md#style-practice)。
+
+**如果提醒存在電腦裡，想直接改檔呢？** 接下來，讓助手先讀一份副本，看看它打算怎麼改。還沒裝工具就[先選一個](#choose-cli)。已經有了就[準備副本](#practice-copy)。
+
+## 📌 學習目標
+
+- 看出提醒裡哪些事是小安說的，哪些是助手猜的。
+- 分清楚誰想出改法、誰能動手改檔案。
+- 確認只改了一行，再把副本還原。
+
+<details markdown="1">
+<summary>要花多久？用什麼帳號？怎麼收費？</summary>
+
+- 只有幾分鐘就先改聊天裡的提醒。改檔案的部分可以下次再做。
+- 想試終端機，先學會切換資料夾。需要時回看 [Stage 0](../../stages/00-foundations.md)。改副本用不到 Git。
+- 登入方式和可用額度依工具與帳號而定。一次請求的費用可能隨模型和文字長度改變。整章要花多少，還得看你試了幾次。
+- 如果助手和模型都在本機執行，也沒用到其他付費雲端服務，這次練習就不會產生雲端費用。
+
+</details>
+
+## 🧩 先認識五個核心詞
+
+剛才你把兩行字貼給助手。接下來，你想讓它直接讀檔。讀句子靠**LLM**（Large Language Model，大型語言模型）。助手要連到雲端服務，可以透過**API**（Application Programming Interface，應用程式介面）。那誰能動手改檔案？
+
+- **LLM（大型語言模型）** 模型讀完兩行字，能看出小安沒提到 `15:00`，再寫出建議。
+- **Provider API（模型服務入口）** 助手透過這個入口把兩行字送給雲端模型，再取回建議。
+- **Router（路由器）** 想用同一個入口換不同的模型服務？[OpenRouter](https://openrouter.ai/docs/faq) 能幫你轉送請求。只用一家服務可以跳過這一步。
+- **Coding agent（程式代理）** 像 Claude Code、Codex 這類助手能用工具讀檔、改檔。它能動哪些檔案，要看工具有哪些權限。
+- **Local runtime（本機模型引擎）** 想在自己的電腦上跑模型，可以用 [Ollama](https://github.com/ollama/ollama)。檔案內容還是要由你貼上，或讓助手讀給模型看。
+
+<a id="choose-cli"></a>
+## 依現有條件選入口
+
+挑一個手邊能用的工具就好。先看它能讀哪些檔案、能不能限制寫入。**沙箱（sandbox）** 就像隔出一間練習室，能限制助手可以碰哪些檔案。
+
+<table align="center">
+<thead>
+<tr><th scope="col">你手邊有什麼</th><th scope="col">先試哪個工具</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Anthropic 帳號或 API</th><td><a href="https://code.claude.com/docs/en/quickstart">Claude Code</a><br>先看哪些操作會請你確認。</td></tr>
+<tr><th scope="row">ChatGPT 或 OpenAI API</th><td><a href="https://learn.chatgpt.com/docs/codex/cli">Codex CLI</a><br>先確認工作資料夾和沙箱範圍。</td></tr>
+<tr><th scope="row">個人 Google 帳號</th><td><a href="https://antigravity.google/product/antigravity-cli">Antigravity CLI</a><br>免費帳號、Google AI Pro 和 Ultra 從這裡開始。</td></tr>
+<tr><th scope="row">已有 Gemini CLI 使用權</th><td><a href="https://geminicli.com/docs/">Gemini CLI</a><br>先確認公司的 Code Assist 授權，或原有的付費 API 金鑰、Vertex AI 設定是否仍可用。</td></tr>
+<tr><th scope="row">想自己選模型服務</th><td><a href="https://opencode.ai/docs/">OpenCode</a>、<a href="https://goose-docs.ai/">goose</a>、<a href="https://aider.chat/docs/">Aider</a>、<a href="https://docs.pi.dev/latest">Pi</a><br>先查能用哪些模型，再看檔案權限。</td></tr>
+<tr><th scope="row">想轉送請求或在自己電腦跑模型</th><td><a href="https://openrouter.ai/docs/faq">OpenRouter</a> 或 <a href="https://ollama.com/">Ollama</a><br>前者幫你轉送，後者能在本機跑模型。改檔還要搭配助手。</td></tr>
+</tbody>
+</table>
+
+<small>[Google 帳號適用範圍](https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals) · 2026-12-18 UTC</small>
+
+## 📚 必修閱讀
+
+只讀你選的那一項。先找到怎麼登入，再看它改檔前會不會問你。
+
+- [Claude Code 入門](https://code.claude.com/docs/en/quickstart) 和[權限設定](https://code.claude.com/docs/en/permissions)
+- [Codex CLI 入門與設定](https://learn.chatgpt.com/docs/codex/cli)
+- [Antigravity CLI](https://antigravity.google/product/antigravity-cli) 或 [Gemini CLI 登入方式](https://geminicli.com/docs/get-started/authentication/)與[沙箱設定](https://geminicli.com/docs/cli/sandbox/)
+- [OpenCode](https://opencode.ai/docs/) 和 [goose](https://goose-docs.ai/)
+- [Aider](https://aider.chat/docs/)、[Hermes Agent](https://hermesagent.com/docs)、[Grok Build](https://github.com/xai-org/grok-build) 和 [Pi](https://docs.pi.dev/latest)
+- [OpenRouter 常見問題](https://openrouter.ai/docs/faq) 和 [Ollama](https://ollama.com/)
+
+## 🛠 動手練習
+
+<a id="practice-copy"></a>
+
+**先準備一份練習用的副本。** 開一個空資料夾，新增純文字檔 `meeting-copy.txt`。把這兩行貼進去，存檔。
 
 ```text
 小安：星期五前交海報草稿。
 提醒：星期五 15:00 交稿。
 ```
 
-在這個資料夾啟動助手。還沒安裝？[先選工具](#choose-cli)。先確認助手能讀哪些檔案，這一步只准它讀。
+**先把助手設成唯讀。** 說「先別改」只是交代任務，工具的權限要另外設。[Pi](https://docs.pi.dev/latest/security) 沒有內建沙箱。如果沒把握能把助手限制在這個資料夾、只讓它讀，就用剛才的聊天方式，自己把答案貼回副本。
+
+確認權限後，在練習資料夾開啟助手，貼上這段。
 
 ```text
 只讀 meeting-copy.txt
@@ -29,183 +110,133 @@
 停下來，不要改檔或刪檔。
 ```
 
-原文只說「星期五前」。確認助手找出多寫的時間，檔案仍沒變，再到 [CLI-1](#cli-1)。
-
-## 📌 學習目標
-
-- 分清五種角色。**LLM**（Large Language Model，大型語言模型）負責回答。**Provider API**（Application Programming Interface，供應商的服務介面）讓程式呼叫模型。**Router** 轉送請求，**Coding agent** 協助改程式，**Local runtime** 讓模型在本機執行。
-- 依照帳號或本機環境選工具。
-- 比對修改前後的差異（**diff**），再還原副本。
-
-<details markdown="1">
-<summary>展開時間、先備條件、帳號與費用</summary>
-
-- **時間**：第一次只讀取與看計畫，通常可在一個短時段完成；CLI-1 至 CLI-4 可以分幾天慢慢做，不必一次做完。
-- **先備條件**：會在終端機進入資料夾。需要複習時看 [Stage 0](../../stages/00-foundations.md)。CLI-1 改副本不用 Git。選做的專案練習會用到 Git。
-- **帳號**：準備一個所選工具支援的登入方式，或把 agent 接到本機模型 runtime。沒有帳號時，先看下方選擇表和官方 Quickstart。
-- **費用**：不要猜。開始前看當日官方 pricing／usage 頁；只有整條流程都留在本機時，才不會產生這次練習的模型 API 費用。
-</details>
-
-## 🧩 先認識五個核心詞
-
-- **LLM（大型語言模型）** 模型會讀你提供的文字，再寫出回答。這次，它比對兩行提醒，找出原文沒寫的「15:00」。Claude、GPT、Gemini 都是模型家族。
-
-- **Provider API（模型服務入口）** 程式透過這個入口把問題送給模型，再取得回答。Anthropic、OpenAI 和 Google 的 Gemini API 各有自己的登入驗證和計費方式。
-
-- **Router（路由器）** [OpenRouter](https://openrouter.ai/docs/faq) 會把問題轉給你選的模型服務，也能查用量。它管的是請求要送到哪裡，檔案權限要另外設。
-
-- **Coding agent（程式代理）** Claude Code、Codex、OpenCode 和 Pi 都能用工具讀檔、改檔或執行指令。先選好模型和服務商，再確認隔離環境（沙箱）允許哪些操作。這次只讓助手讀副本。
-
-- **Local runtime（本機模型引擎）** [Ollama](https://github.com/ollama/ollama) 可以在你的電腦上執行模型。要讓模型讀到提醒，還得由你或助手提供檔案內容。
-
-<a id="choose-cli"></a>
-## 依現有條件選入口
-
-<table align="center">
-<thead>
-<tr><th scope="col">你有什麼或想做什麼</th><th scope="col">先試哪個工具，怎麼檢查</th></tr>
-</thead>
-<tbody>
-<tr><th scope="row">Anthropic 帳號或 API</th><td><a href="https://code.claude.com/docs/en/quickstart">Claude Code</a><br>登入後，看看哪些操作會先問你。</td></tr>
-<tr><th scope="row">ChatGPT 或 OpenAI API</th><td><a href="https://learn.chatgpt.com/docs/codex/cli">Codex CLI</a><br>先看工作資料夾、沙箱範圍和核准設定。</td></tr>
-<tr><th scope="row">個人 Google 帳號</th><td><a href="https://antigravity.google/product/antigravity-cli">Antigravity CLI</a><br>免費帳號、Google AI Pro 和 Ultra 請用這個入口。</td></tr>
-<tr><th scope="row">公司有 Code Assist 授權，或有舊版金鑰</th><td><a href="https://geminicli.com/docs/">Gemini CLI</a><br>確認 Gemini Code Assist 方案或舊有付費 API／Vertex AI 金鑰能用，再檢查沙箱。</td></tr>
-<tr><th scope="row">想換服務商或用本機模型</th><td><a href="https://opencode.ai/docs/">OpenCode</a>、<a href="https://block.github.io/goose/">goose</a>、<a href="https://aider.chat/docs/">Aider</a>、<a href="https://pi.dev/docs/latest">Pi</a><br>選好模型服務，再確認助手可以讀寫哪些檔案。</td></tr>
-<tr><th scope="row">想轉送請求或在本機執行模型</th><td><a href="https://openrouter.ai/docs/faq">OpenRouter</a> 或 <a href="https://ollama.com/">Ollama</a><br>搭配程式助手使用，先確認模型在哪裡執行。</td></tr>
-</tbody>
-</table>
-
-<small>Google 帳號適用範圍查核 · 2026-12-16 UTC</small>
-
-## 📚 必修閱讀
-
-- [Claude Code Quickstart](https://code.claude.com/docs/en/quickstart) 與 [permissions](https://code.claude.com/docs/en/permissions)
-- [Codex CLI](https://learn.chatgpt.com/docs/codex/cli)
-- [Gemini CLI authentication](https://geminicli.com/docs/get-started/authentication/) 與 [sandbox 設定](https://geminicli.com/docs/cli/sandbox/)
-- [OpenCode 文件](https://opencode.ai/docs/) 與 [goose 文件](https://block.github.io/goose/)
-- [Aider 文件](https://aider.chat/docs/)、[Hermes Agent 文件](https://hermes-agent.nousresearch.com/docs/)、[Grok Build repo](https://github.com/xai-org/grok-build)、[Pi 文件](https://pi.dev/docs/latest)
-- [OpenRouter FAQ](https://openrouter.ai/docs/faq) 與 [Ollama](https://ollama.com/)
-
-用雲端模型前，先查供應商（provider）當天的官方價格和用量（usage）頁面。每次請求和整章練習要花多少錢，取決於你的帳號、供應商、模型、輸入和輸出 token 數，以及訂閱額度。只有助手和供應商都設成只連本機 Ollama，也沒用到其他雲端服務時，這次練習才沒有模型 API 費用。即使用本機模型，也要檢查助手能讀寫哪些檔案、執行哪些指令。
-
-## 🛠 動手練習
+看到它指出 `15:00` 了嗎？打開檔案，兩行都應該還在原位。確認後再做 [CLI-1](#cli-1)。
 
 <a id="cli-1"></a>
 <a id="動手練習-cli-1在-demo-repo-內先讀取再做一個可復原的小改動"></a>
 ### 動手練習 CLI-1：改一行，再還原副本
 
-**成果**　只改副本的第二行，再還原。這題用一般資料夾就能做。想用 Git 管理練習資料夾（**demo repo**），再看下方選做步驟。
+**成果**　第二行改對了，第一行一字沒動。你還能把副本還原。
 
-先看計畫，再貼下面這段。工具詢問寫入權限時，只核准這次對 `meeting-copy.txt` 第二行的修改。若只能開放整個資料夾，就保持唯讀，自己照建議改。
+滿意剛才的改法嗎？如果工具支援「每次修改前先問我」，切到這個模式，再貼下面這段。預覽裡只有第二行變了，才按同意。若只能開放整個資料夾，保持唯讀，自己改第二行。
 
 ```text
-只改這份檔案的第二行：
-meeting-copy.txt
-把「星期五 15:00」改成
-「星期五前（時間待確認）」
+只改 meeting-copy.txt
+把第二行整行換成下面這句：
+星期五前交稿，時間待確認。
 列出改動就停，不要傳送。
 ```
 
-1. **核對修改**　打開副本。第一行要跟原文一樣，第二行要有「時間待確認」。如果還有 `15:00`，代表修改沒完成。
-2. **還原副本**　貼回[原來的兩行](#practice-copy)並存檔。重新打開，逐行確認都跟原文一樣。
+1. **比對差異（diff）**　打開 `meeting-copy.txt`。第一行要跟小安的原話一樣。第二行要保留「星期五前」，把 `15:00` 換成「時間待確認」。
+2. **還原副本**　把[原來的兩行](#practice-copy)貼回去並存檔。再打開一次，確認兩行都跟原本一樣。
 
 <details markdown="1">
-<summary>選做：用 Git 比對並還原專案說明</summary>
+<summary>已經會用 Git？試著改一行專案說明，再還原</summary>
 
-1. 只用可丟棄的練習專案。不要放金鑰、個資、合約或正式環境設定。確認 Git 已追蹤 `README.md`，且 `git status --short` 沒有輸出。
-2. 請助手先只讀專案，說明用途、找出測試指令，列出打算補到 `README.md` 的一行文字。找不到指令就停。
-3. 核對指令後，只核准那一行。不要暫存或提交，也別讓其他助手同時改檔。
-4. 執行 `git diff -- README.md`。如果還有別的改動，先停下來。只有這一行改過，而且還沒用 `git add` 暫存，才用 `git restore -- README.md` 還原。
+1. 只用能丟掉的練習專案（demo repo）。確認 Git 已追蹤 `README.md`，而且 `git status --short` 沒有輸出。用 [Aider](https://aider.chat/docs/git.html) 的話，啟動時加 `--no-auto-commits`，避免自動提交。
+2. 先讓助手只讀專案，找到測試指令，提議在 `README.md` 補一行說明。找不到指令就停。
+3. 核對指令後，只改那一行。不要暫存或提交，也別讓其他工具同時修改檔案。
+4. 執行 `git diff -- README.md`。只有這一行改過，而且沒有暫存，才用 `git restore -- README.md` 還原。看到別的改動就停。
 5. 再用 `git status --short` 確認沒有輸出。
 
 </details>
 
-**選做**　CLI-2 和 CLI-3 會用到 Git 練習專案。只想學改檔的話，做到這裡就可以停。
+**想把這次的寫法留到下次？** 可以直接到 [A2](A2-cli-workflow.md)。下面三題選做。
 
 <a id="cli-2"></a>
 ### 動手練習 CLI-2：讓專案規則被正確讀到
 
-**成果：** 你能用一個短規則檔說明專案用途、禁止事項、測試指令與交付格式，並驗證工具有遵守它。
+**成果**　開新對話，不用再交代一次，助手就會標出沒說清楚的時間。
 
 <details markdown="1">
-<summary>展開各 CLI 的專案規則位置與驗證方式</summary>
+<summary>把這次的做法存成專案規則</summary>
 
-- Claude Code 讀取專案的 `CLAUDE.md`；Codex 使用 `AGENTS.md`。
-- OpenCode 以 `AGENTS.md` 優先；沒有 `AGENTS.md` 時，`CLAUDE.md` 是相容 fallback。不要建立 `OPENCODE.md` 當作通用規則檔。
-- Gemini CLI 常用 `GEMINI.md`；goose、Aider、Hermes Agent、Pi 與 Grok Build 的檔名和載入範圍依各自官方文件設定。
-- 規則只留下會改變行為的內容：專案用途、不能做的事、測試指令、交付格式。不要把長篇 API 參考資料塞進每次都載入的規則檔。
+在練習資料夾裡，依工具選一個規則檔。Claude Code 用 `CLAUDE.md`，Codex 用 `AGENTS.md`，Gemini CLI 用 `GEMINI.md`。[OpenCode](https://opencode.ai/docs/instructions/) 預設先讀同一層的 `AGENTS.md`，沒有才讀 `CLAUDE.md`。其他工具請查各自的文件。
 
-在 demo repo 內加入一條可觀察規則，例如「先提出計畫，不修改 `data/`」，再提出一個會觸發它的請求。最後檢查 agent 的回應與 `git diff`。
+把用途、禁止事項、檢查方法和回覆格式寫進去。
+
+```text
+幫忙核對交稿提醒。
+不要改檔，也不要傳送。
+對照原話，檢查日期和時間。
+只回一行修正版。
+沒寫幾點就寫「時間待確認」。
+```
+
+開新對話，貼上[原來的兩行](#practice-copy)，請它核對提醒。看它有沒有照規則回一行，並確認檔案沒變。若沒照做，先查規則檔的位置和工具載入的內容。
+
 </details>
+
+換個助手，核准方式會一樣嗎？把模型能用的工具、規則和權限合在一起，就是它的**執行環境（harness）**。
 
 <a id="cli-3"></a>
 ### 動手練習 CLI-3：用第二個 harness 重跑同一個請求
 
-**成果**　把同一個請求交給兩個 CLI 助手（harness）。記下各自用的模型和供應商、什麼時候會請你核准、沙箱（sandbox）限制了哪些操作，以及最後用什麼格式回覆。
+**成果**　拿同一份副本試兩個助手，說出它們在哪一步會先問你。
 
 <details markdown="1">
-<summary>展開第二個 CLI 的公平比較步驟</summary>
+<summary>怎麼比較才看得出差別？</summary>
 
-在同一個乾淨 demo repo、同一份 prompt、同一組檔案上各跑一次。記錄日期、CLI 版本、LLM、provider、登入方式、approval／sandbox 設定、是否實際改檔，以及 `git diff` 結果。不要同時啟動兩個會寫檔的 session；每次完成後復原，再開始下一次。
+1. 各準備一份相同的副本，資料夾裡只放副本。先查兩邊的費用和權限。
+2. 一次只開一個助手，貼上同一段[唯讀要求](#practice-copy)。記下日期、版本、模型、服務商和登入方式。別記密碼或金鑰。
+3. 比一比沙箱範圍、何時要核准、回覆格式和檔案有沒有變。模型不同也會影響答案，別把所有差別都算在工具上。
+
 </details>
 
 <a id="cli-4"></a>
 ### 動手練習 CLI-4：用假憑證觀察認證失敗
 
-**成果**　看懂錯誤訊息，分辨是登入失敗、供應商不接受 API 金鑰、找不到模型，還是權限或沙箱（sandbox）擋下了操作。練習只用假憑證，別把真的金鑰或密碼貼進提示或紀錄檔。
+**成果**　讀懂「登入失敗」和「不准改檔」的差別。這題只看範例，不用登入或測試金鑰。
 
 <details markdown="1">
-<summary>展開安全的認證錯誤實驗</summary>
+<summary>看四則模擬訊息，找出該檢查哪裡</summary>
 
-在一次性終端機 session 中使用明確標示為假的值，例如 `not-a-real-key`；不要改動正式的 shell 設定或共享 `.env`。先觀察未登入錯誤，再在已登入的 CLI 中輸入一個官方不存在的模型名稱，記下錯誤類型與補救指引。測試完立刻清除假值，並確認 shell history、工作目錄與 log 沒有真 key。
+- 顯示「尚未登入」就先看帳號。
+- 假金鑰 `not-a-real-key` 被拒絕，表示服務商不接受這把金鑰。
+- 顯示「找不到模型」就查模型名稱和帳號能用的清單。
+- 顯示「不允許寫入」就查資料夾權限和沙箱設定。保留限制，自己改副本。
 
-使用有效憑證的請求可能產生費用；第一次練習可使用本機 Ollama 或 provider 的明確免費額度，並以當日官方價格與實際 usage 為準。
 </details>
 
 ## 🎯 精選 Projects
 
-想知道你選的工具怎麼登入、連到哪家供應商、沙箱能限制哪些操作？[`CLI Agents 參考指南`](../../resources/cli-agents-guide.md) 整理了 9 個工具的設定和官方資料來源。上次查核日期為 **2026-08-30 UTC**。
+想知道工具能接哪家模型，或怎麼設定權限？從 [CLI 助手指南](../../resources/cli-agents-guide.md)找你選的工具。
 
-<details markdown="1">
-<summary>展開「工具、Router、local runtime」的最短辨識法</summary>
+星號代表這份教材的推薦度。先看跟你有關的 `⭐⭐⭐⭐⭐` 項目就好。
 
-- Claude Code、Codex、Gemini CLI、OpenCode、goose、Aider、Hermes Agent、Grok Build、Pi：會接收任務並操作工作目錄的 CLI agent／harness。
-- OpenRouter：替 agent 把請求送到 provider 的 Router，不會替你管理檔案權限。
-- Ollama：在本機跑模型的 runtime，不會自己讀 repo；要由支援它的 agent 呼叫。
-- 不確定時，只問三句：誰執行模型？誰轉送請求？誰能讀寫我的檔案？
-</details>
-
-星號表示建議的閱讀順序，和 GitHub stars 無關。選好工具後，先看和它有關的 `⭐⭐⭐⭐⭐` 項目就好，不必把所有五星工具都裝起來。
-
+<div class="reader-resource-catalog" role="region" tabindex="0" aria-label="精選助手與模型工具" data-stage-projects="true">
 <table align="center">
 <thead>
 <tr><th scope="col">分類</th><th scope="col">Project</th><th scope="col">推薦度</th><th scope="col">適合誰</th><th scope="col">先注意什麼</th></tr>
 </thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">官方模型生態</th><td><a href="https://github.com/anthropics/claude-code">claude-code</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>要使用 Anthropic 生態的人</td><td>保留 permission prompt，先用 demo repo</td></tr>
-<tr><td><a href="https://github.com/openai/codex">codex</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>已有 ChatGPT 或 OpenAI API 的人</td><td>確認 approval、sandbox 與工作目錄</td></tr>
-<tr><td><a href="https://github.com/google-gemini/gemini-cli">gemini-cli</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>使用 Code Assist 或舊有付費 API／Vertex AI 金鑰的人</td><td>先確認認證方式與 sandbox</td></tr>
-<tr><td><a href="https://github.com/xai-org/grok-build">grok-build</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>已在使用 xAI 生態、想比較新工具的人</td><td>先在 demo repo 觀察，不作第一個 production 工具</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">官方工具</th><td><a href="https://github.com/anthropics/claude-code">claude-code</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>使用 Anthropic 服務</td><td>開啟操作前確認</td></tr>
+<tr><td><a href="https://github.com/openai/codex">codex</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>已有 ChatGPT 或 OpenAI API</td><td>查核准方式與沙箱</td></tr>
+<tr><td><a href="https://github.com/google-gemini/gemini-cli">gemini-cli</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>已有 Gemini CLI 使用權</td><td>先查登入方式與沙箱</td></tr>
+<tr><td><a href="https://github.com/xai-org/grok-build">grok-build</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想試試 xAI 的開發工具</td><td>先在練習資料夾試用</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">可換 provider</th><td><a href="https://github.com/anomalyco/opencode">opencode</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>想切換 provider 或接相容 endpoint 的人</td><td><code>AGENTS.md</code> 優先；另查 permission 設定</td></tr>
-<tr><td><a href="https://github.com/aaif-goose/goose">goose</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>想同時使用 CLI、desktop 與 extensions 的人</td><td>先只開低權限 extension</td></tr>
-<tr><td><a href="https://github.com/Aider-AI/aider">aider</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>重視 git diff 與 commit 流程的人</td><td>先理解它的 git auto-commit 行為</td></tr>
-<tr><td><a href="https://github.com/earendil-works/pi">pi</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>想從小核心加 extensions、skills 或 RPC 的人</td><td>沒有內建 sandbox；需要隔離時用容器或 VM</td></tr>
-<tr><td><a href="https://github.com/NousResearch/hermes-agent">hermes-agent</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>想在 terminal、desktop 或聊天平台使用同一 agent 的人</td><td>逐項開啟 provider、Skill 與 MCP 權限</td></tr>
+<tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">可換模型服務的助手</th><td><a href="https://github.com/anomalyco/opencode">opencode</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想切換模型服務</td><td>規則檔和權限分開設</td></tr>
+<tr><td><a href="https://github.com/aaif-goose/goose">goose</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想在終端機和桌面操作</td><td>只開需要的擴充功能</td></tr>
+<tr><td><a href="https://github.com/Aider-AI/aider">aider</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>用 Git 比對修改</td><td>預設會自動提交</td></tr>
+<tr><td><a href="https://github.com/earendil-works/pi">pi</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想自己加裝擴充功能</td><td>沒有內建沙箱</td></tr>
+<tr><td><a href="https://github.com/NousResearch/hermes-agent">hermes-agent</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想在聊天平台使用助手</td><td>逐項檢查工具權限</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Router／本機引擎</th><td><a href="https://openrouter.ai/docs/faq">OpenRouter</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>想用一個 API 入口切換 provider 的人</td><td>它是 Router，仍要搭配 agent</td></tr>
-<tr><td><a href="https://github.com/ollama/ollama">ollama</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>想在自己電腦跑模型的人</td><td>它是 local runtime，仍要搭配 agent</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">轉送與執行模型</th><td><a href="https://openrouter.ai/docs/faq">OpenRouter</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想從同一入口換模型服務</td><td>檔案權限要另外設</td></tr>
+<tr><td><a href="https://github.com/ollama/ollama">ollama</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想在電腦上跑模型</td><td>確認選的是本機模型</td></tr>
 </tbody>
 </table>
+</div>
+
+<small>工具與權限查核 · 2026-12-18 UTC</small>
+
 ## ✅ 進 A2 前的自我檢查
 
-- [ ] 我能說明五種角色各做什麼，例如 OpenRouter 幫忙轉送請求，Ollama 讓模型在我的電腦上執行。
-- [ ] 我先讓助手只讀練習檔，確認計畫後才准它改一行。
-- [ ] 我確認一個小改動的 diff，並能復原它。
-- [ ] 我知道怎麼登入自己選的 CLI、它用哪家供應商、哪些操作要我核准，以及沙箱限制了什麼。
+- [ ] 我能說明為什麼要留下「星期五前」、拿掉 `15:00`。
+- [ ] 我知道模型能提出改法，助手需要權限才能改檔。
+- [ ] 如果有練習改檔，我確認只有第二行變了，也把它還原了。
 
-下次也要提醒助手「沒寫時間就別猜」嗎？到 [A2 — 建立可重複使用的 CLI 工作流程](A2-cli-workflow.md)。想再比較工具的官方狀態，回看 [`resources/cli-agents-guide.md`](../../resources/cli-agents-guide.md)。
+下次改提醒，還得重講一次「別猜時間」嗎？到 [A2 把寫法存起來](A2-cli-workflow.md)。也可以回看 [CLI 助手指南](../../resources/cli-agents-guide.md)。
 
-> **安全提醒**　第一次練習請避開存有機密或能操作正式環境的資料夾，並保留操作前的確認步驟。別把 API 金鑰、瀏覽器 token 或登入憑證檔貼進提示、Issue 或紀錄檔，也別把它們提交到 Git。
+> **安全提醒**　練習資料夾只放範例。密碼、金鑰和登入資料別貼進對話、問題回報或紀錄檔，也別提交到 Git。

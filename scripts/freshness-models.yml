@@ -198,6 +198,30 @@ knowledge_worker_product_updates:
     official_source: 'https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent'
     status: 'Phased global rollout since 2026-12-09; personal and team minis remain in preview'
 
+track_a1_fact_pack:
+  canonical: 'tracks/cli/A1-cli-intro.md'
+  verified_on: '2026-12-18'
+  scope: ['cli-tools', 'access', 'permissions', 'maintenance']
+  official_sources:
+    google_consumer_migration: 'https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals'
+    antigravity_cli: 'https://antigravity.google/product/antigravity-cli'
+    gemini_cli_auth: 'https://geminicli.com/docs/get-started/authentication/'
+    gemini_cli_sandbox: 'https://geminicli.com/docs/cli/sandbox/'
+    claude_permissions: 'https://code.claude.com/docs/en/permissions'
+    codex_cli: 'https://learn.chatgpt.com/docs/codex/cli'
+    opencode_rules: 'https://opencode.ai/docs/instructions/'
+    goose: 'https://goose-docs.ai/'
+    aider_git: 'https://aider.chat/docs/git.html'
+    pi_security: 'https://docs.pi.dev/latest/security'
+    hermes: 'https://hermesagent.com/docs'
+    grok_build: 'https://github.com/xai-org/grok-build'
+    openrouter: 'https://openrouter.ai/docs/faq'
+    ollama: 'https://ollama.com/'
+  notes:
+    google: 'Personal accounts start with Antigravity CLI. Existing Gemini CLI users should verify their organization or API access.'
+    permissions: 'Pi has no built-in sandbox. For the optional Git exercise, turn off Aider auto-commits. Use chat and edit manually when file access cannot be limited.'
+    scope_limit: 'These instructions cover the A1 practice folder. No account-specific prices or model catalog changes.'
+
 stage02_fact_pack:
   canonical: 'stages/02-prompt-engineering.md'
   verified_on: '2026-12-18'
@@ -652,6 +676,9 @@ verified_pages:
     max_age_days: 90
   - canonical: 'resources/model-training-guide.md'
     required_scopes: ['model-training', 'post-training', 'adaptation', 'compression', 'inference']
+    max_age_days: 90
+  - canonical: 'tracks/cli/A1-cli-intro.md'
+    required_scopes: ['cli-tools', 'access', 'permissions', 'maintenance']
     max_age_days: 90
   - canonical: 'stages/02-prompt-engineering.md'
     required_scopes: ['models', 'pricing', 'availability', 'licenses', 'maintenance']

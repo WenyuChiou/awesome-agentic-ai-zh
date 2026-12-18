@@ -1078,10 +1078,23 @@ def test_app_task_stands_alone_and_hands_the_same_example_to_a1(locale: str) -> 
     assert "](#reminder-practice)" in personal
     assert f"](../tracks/cli/{cli.name})" in exercise
     assert f"](../../branches/{page.name}#reminder-practice)" in visible
-    first = visible.split("## 📌", 1)[0]
+    app = visible.split("## 📌", 1)[0]
+    (prompt,) = re.findall(r"```text\n(.*?)\n```", app, re.S)
+    assert "meeting-copy.txt" not in app
+    assert f"](../../branches/{page.name}#agent-permissions)" in app
+    assert f"](A2-cli-workflow{suffix}.md#style-practice)" in app
+    assert "](#practice-copy)" in app and "](#choose-cli)" in app
+    first = visible.split('id="practice-copy"', 1)[1].split('id="cli-1"', 1)[0]
     consent = visible.split('id="cli-1"', 1)[1].split('id="cli-2"', 1)[0]
     source, plan = re.findall(r"```text\n(.*?)\n```", first, re.S)
+    assert prompt.startswith(source + "\n")
     assert len(source.splitlines()) == 2 and "15:00" in source.splitlines()[1]
+    correction = {
+        "zh-TW": "星期五前交稿，時間待確認。",
+        "zh-Hans": "星期五前交稿，时间待确认。",
+        "en": "Due by Friday. Time unknown.",
+    }[locale]
+    assert correction in app.split("```", 2)[2] and correction in consent
     assert "meeting-copy.txt" in plan and "meeting-copy.txt" in consent
     terms = {
         "zh-TW": ("星期五", "海報"),
