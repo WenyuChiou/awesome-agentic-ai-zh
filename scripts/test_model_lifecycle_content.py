@@ -156,6 +156,41 @@ def test_inference_changes_only_wens_message(locale: str, page: Path) -> None:
     assert page.read_text(encoding="utf-8").count('class="model-training-options"') == 1
 
 
+@pytest.mark.parametrize("locale,page", STAGE1.items())
+def test_agent_and_summary_can_be_tried_without_an_account_key(locale: str, page: Path) -> None:
+    wed, an, draft, simulated = {
+        "zh-TW": ("週三上午", "小安", "草稿", "模擬"),
+        "zh-Hans": ("周三上午", "小安", "草稿", "模拟"),
+        "en": ("Wednesday morning", "An", "draft", "mock"),
+    }[locale]
+    visible = _without_details(page.read_text(encoding="utf-8"))
+    explanation, rest = visible.split("**Model + Harness**", 1)[1].split(IMAGE_NAMES[locale], 1)
+    (calendar,) = re.findall(r"```text\n(.*?)\n```", explanation, re.S)
+    calendar = " ".join(calendar.split())
+    for term in (wed, an, "10", "11", draft, simulated):
+        assert term.casefold() in calendar.casefold()
+    project = rest.split("### ", 1)[1].split("Capstone", 1)[1].split("\n### ", 1)[0]
+    (summary,) = re.findall(r"```text\n(.*?)\n```", project, re.S)
+    assert an in summary and wed in " ".join(summary.split())
+    assert project.count('rowspan="') == 5
+    assert project.count("<tr>") == 18  # Header plus 17 resources.
+
+
+@pytest.mark.parametrize("page", STAGE1.values())
+def test_cloud_exercise_explains_the_request_count_before_the_code(page: Path) -> None:
+    text = page.read_text(encoding="utf-8")
+    exercise = re.split(r"^### (?:練習|练习|Exercise) 2[:：]", text, flags=re.M)[1].split("\n### ", 1)[0]
+    before_code, code = exercise.split("<details", 1)
+    assert "range(20)" in code
+    assert "40" in before_code and "range(2)" in before_code
+    comparison = re.split(r"^### (?:練習|练习|Exercise) 4[:：]", text, flags=re.M)[1].split("\n### ", 1)[0]
+    assert "#user-content-practice-1-local" in comparison
+    assert "04-cross-provider/" in comparison
+    assert "starter.py" in comparison and "PROMPT" in comparison
+    (question,) = re.findall(r"```text\n(.*?)\n```", comparison, re.S)
+    assert "\n" not in question and '"' not in question  # Paste inside the Python string.
+
+
 @pytest.mark.parametrize("locale,page", GUIDES.items())
 def test_training_guide_keeps_terms_resources_and_completion_visible(
     locale: str, page: Path

@@ -76,7 +76,8 @@ def test_stage01_qwen4_max_does_not_replace_local_models(page: Path) -> None:
         assert item in note
     assert "qwen4-max" not in outside_reference[0]
     assert "qwen4-max" not in outside_reference[1].split("</details>", 1)[1]
-    assert 'model="qwen2.5:3b"' in text
+    assert 'model="qwen2.5:3b"' not in text
+    assert any('Stage 3' in line and 'qwen2.5:3b' in line for line in text.splitlines())
     assert "ollama pull gemma4:e4b" in text
 
 
@@ -556,7 +557,7 @@ def test_stage01_open_weights_and_hosted_kimi_are_not_starter_defaults(page: Pat
         flags=re.M | re.S,
     )
     assert path_a is not None
-    assert "ollama pull qwen2.5:3b" in path_a.group("body")
+    assert "ollama pull gemma4:e4b" in path_a.group("body")
 
 
 
