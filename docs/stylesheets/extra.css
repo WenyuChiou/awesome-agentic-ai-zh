@@ -1085,6 +1085,64 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
   object-fit: contain;
   width: 100%;
 }
+
+/* Stage 1. Each view uses the same localized image as the full-size link. */
+.md-typeset .model-card {
+  display: block;
+  width: 100%;
+  margin: .5rem auto;
+  background-repeat: no-repeat;
+}
+.md-typeset details.model-step {
+  border-color: var(--md-typeset-table-color);
+  box-shadow: none;
+}
+.md-typeset details.model-step summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-size: .75rem;
+}
+.md-typeset .model-views { display: none; }
+@media screen {
+  @supports selector(label:has(input:checked)) {
+    .md-typeset .model-views {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .35rem;
+      min-width: 0;
+      padding: 0;
+      margin: 0 0 .5rem;
+      border: none;
+    }
+    .model-views legend { margin: 0 auto .35rem; font-size: .75rem; }
+    .model-views label {
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      min-height: 44px;
+      padding: .25rem .5rem;
+      font-size: .7rem;
+      cursor: pointer;
+      border: 1px solid var(--md-typeset-table-color);
+      border-radius: .4rem;
+    }
+    .model-views input { accent-color: var(--md-accent-fg-color); }
+    .model-views label:has(:checked) { border-color: var(--md-accent-fg-color); }
+    .model-views label:focus-within { outline: 2px solid var(--md-accent-fg-color); }
+    /* Keep the last control out of the enlarged image's row. */
+    .model-views:has(input:checked:not([value="0"]))::after {
+      content: "";
+      flex-basis: 100%;
+      order: 1;
+    }
+    .model-views .model-card { display: none; order: 2; }
+    .model-views label:has(:checked) + .model-card { display: block; }
+    .model-views:has(input:checked:not([value="0"])) + .aaz-diagram__image-link { display: none; }
+  }
+}
+
 .aaz-research-steps { display: none; }
 .md-typeset .aaz-diagram:has(.aaz-research-steps) {
   max-width: 29rem;

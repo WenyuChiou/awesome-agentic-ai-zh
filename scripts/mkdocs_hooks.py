@@ -496,6 +496,80 @@ def sanitize_theme_placeholders(output: str) -> str:
     return _THEME_SEARCH_SHARE.sub(r"\1\2#\2", output)
 
 
+# Pixel bounds of the existing localized artwork (x, y, width, height).
+# Only the lesson opts in. The optional training guide uses the same PNG.
+_MODEL_STEPS = {
+    "zh-TW": ("看整張圖", "1–3　學會接話", "4–5　照要求回答", "6　讀留言作答", "右欄　Agent 系統"),
+    "zh-Hans": ("看全图", "1–3　学会接话", "4–5　按要求回答", "6　读留言作答", "右栏　Agent 系统"),
+    "en": ("Full diagram", "1–3 · Predict", "4–5 · Instructions",
+           "6 · Answer", "Agent system"),
+}
+_MODEL_DESCRIPTIONS = {
+    "zh-TW": (
+        "預訓練讓模型從大量資料中學習預測下一個詞元，得到基礎模型。",
+        "後訓練可用示範、偏好比較或回饋，讓指令模型更能照要求回答。",
+        "推論時，模型讀取這次的輸入，產生回答。",
+        "Agent 系統可搭配提示詞、檢索增強生成、記憶、工具與執行架構，通常不改變模型權重。",
+    ),
+    "zh-Hans": (
+        "预训练让模型从大量数据中学习预测下一个词元，得到基础模型。",
+        "后训练可用示范、偏好比较或反馈，让指令模型更能按要求回答。",
+        "推理时，模型读取这次的输入，生成回答。",
+        "Agent 系统可搭配提示词、检索增强生成、记忆、工具与执行架构，通常不改变模型权重。",
+    ),
+    "en": (
+        "Pre-training on large amounts of data teaches the base model to predict the next token.",
+        "Examples, preference comparisons or feedback during post-training help the model follow instructions.",
+        "During inference, the model reads the current input and generates a response.",
+        "An AI Agent can use prompts, retrieval-augmented generation, memory, tools and a harness. "
+        "These usually leave the model weights unchanged.",
+    ),
+}
+_MODEL_CARDS = ((19, 183, 633, 369), (684, 183, 400, 369),
+                (1116, 183, 196, 375), (1354, 176, 304, 515))
+_MODEL_CARDS_EN = ((15, 181, 636, 381), (683, 181, 403, 376),
+                   (1117, 181, 197, 381), (1358, 176, 298, 526))
+
+
+def _model_views(content: str, src: str, locale: str) -> str:
+    """Offer native, keyboard-friendly close-ups without duplicating the PNG."""
+    labels = _MODEL_STEPS[locale]
+    width, cards = (1671, _MODEL_CARDS_EN) if locale == "en" else (1672, _MODEL_CARDS)
+    choices = []
+    for index, label in enumerate(labels):
+        checked = " checked" if index == 0 else ""
+        choices.append(
+            f'<label><input type="radio" name="model-view" value="{index}"{checked}>{label}</label>'
+        )
+        if not index:
+            continue
+        x, y, w, h = cards[index - 1]
+        style = (
+            f"max-width:{w}px;aspect-ratio:{w}/{h};background-image:url('{src}');"
+            f"background-size:{100 * width / w:.4f}% auto;"
+            f"background-position:{100 * x / (width - w):.4f}% {100 * y / (941 - h):.4f}%"
+        )
+        description = html_lib.escape(_MODEL_DESCRIPTIONS[locale][index - 1], quote=True)
+        view = f'<span class="model-card" role="img" aria-label="{description}" style="{style}"></span>'
+        choices.append(view)
+        if index <= 3:
+            key = ("1-3", "4-5", "6")[index - 1]
+            content = content.replace(
+                f"<!-- model-view:{key} -->",
+                f'<details class="model-step"><summary>{label}</summary>{view}</details>',
+            )
+    title = {"zh-TW": "放大看原圖", "zh-Hans": "放大看原图", "en": "Zoom in on the diagram"}[locale]
+    # The full image is hidden visually while a close-up is selected.
+    original = next((m[0] for m in _DIAGRAM_IMAGE.finditer(content) if m["src"] == src), "")
+    overview = html_lib.escape(_attribute(original, "alt") or labels[0])
+    controls = (
+        f'<fieldset class="model-views" aria-describedby="model-overview"><legend>{title}</legend>'
+        f'<span id="model-overview" hidden>{overview}</span>{"".join(choices)}</fieldset>'
+    )
+    link = f'<a class="aaz-diagram__image-link" href="{src}"'
+    return content.replace(link, controls + link, 1)
+
+
 def enhance_diagram_html(content: str, *, locale: str) -> str:
     """Add lightweight delivery and a keyboard-accessible original-image link."""
 
@@ -543,7 +617,16 @@ def enhance_diagram_html(content: str, *, locale: str) -> str:
             return match.group(0)
         return _enhance_image(match.group(0), src)
 
-    return _DIAGRAM_IMAGE.sub(enhance_remaining, content)
+    content = _DIAGRAM_IMAGE.sub(enhance_remaining, content)
+    if "<!-- model-view:1-3 -->" in content and locale in _MODEL_STEPS:
+        # Only use a local, fixed asset path in the CSS url().
+        source = re.search(
+            r'class="aaz-diagram__image-link" href="((?:\./|\.\./)*(?:resources/)?diagrams/'
+            r'model-lifecycle-to-agent(?:\.en|\.zh-Hans)?\.png)"', content
+        )
+        if source:
+            content = _model_views(content, source[1], locale)
+    return content
 
 
 def on_page_markdown(markdown: str, *, page, config, files) -> str:

@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from test_first_use_acronyms import assert_first_reader_expansion
+from test_first_use_acronyms import assert_first_reader_expansion, training_reader_view
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -126,6 +126,36 @@ def test_temperature_prompt_stands_alone_in_a_new_chat(locale: str, page: Path) 
         assert common_time in " ".join(message.split())
 
 
+@pytest.mark.parametrize("locale,page", STAGE1.items())
+def test_inference_changes_only_wens_message(locale: str, page: Path) -> None:
+    sender, busy, wed, follow_up = {
+        "zh-TW": ("小文：", "有課", "週三上午", "小安"),
+        "zh-Hans": ("小文：", "有课", "周三上午", "小安"),
+        "en": ("Wen:", "class", "Wednesday morning", "An"),
+    }[locale]
+    text = _without_details(page.read_text(encoding="utf-8"))
+    temperature, lesson = text.split("### 3. **Temperature", 1)[1].split("\n## ", 1)
+    lesson = lesson.split("\n## ", 1)[0]
+    assert re.findall(r"<!-- model-view:(.*?) -->", lesson) == ["1-3", "4-5", "6"]
+    original = re.search(r"```text\n(.*?)\n```", temperature, re.S).group(1)
+    (prompt,) = re.findall(r"```text\n(.*?)\n```", lesson, re.S)
+    messages, question = prompt.split("\n\n", 1)
+    assert question == original.split("\n\n", 1)[1]
+    assert messages.count(sender) == 1
+    assert messages.split(sender)[0] == original.split(sender)[0]
+    reply = " ".join(messages.split(sender)[1].split())
+    tuesday = {"zh-TW": "週二下午", "zh-Hans": "周二下午", "en": "Tuesday afternoon"}[locale]
+    assert all(term in reply for term in (tuesday, busy, wed))
+    assert "?" in question or "？" in question
+    assert lesson.index("**Inference") < lesson.index(prompt)
+    answer = re.search(r"^> (.+)$", lesson.split(prompt)[1], re.M).group(1)
+    assert wed in answer and follow_up in answer
+    for term in ("SFT", "DPO", "RL", "RLHF"):
+        assert re.search(rf"\b{term}\b", lesson)
+    assert lesson.count("model-training-guide") == 1
+    assert page.read_text(encoding="utf-8").count('class="model-training-options"') == 1
+
+
 @pytest.mark.parametrize("locale,page", GUIDES.items())
 def test_training_guide_keeps_terms_resources_and_completion_visible(
     locale: str, page: Path
@@ -163,9 +193,10 @@ def test_audited_training_terms_expand_at_first_visible_source_mention(
     pages: dict[str, Path], locale: str, term: str, full_name: str
 ) -> None:
     """Guard seven manually audited terms; not a site-wide acronym recognizer."""
-    assert_first_reader_expansion(
-        pages[locale].read_text(encoding="utf-8"), term, full_name
-    )
+    text = pages[locale].read_text(encoding="utf-8")
+    if pages is STAGE1:
+        text = training_reader_view(text, term)
+    assert_first_reader_expansion(text, term, full_name)
 
 
 def test_model_lifecycle_images_are_real_distinct_locale_pngs() -> None:

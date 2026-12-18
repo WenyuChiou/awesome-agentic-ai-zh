@@ -90,7 +90,9 @@
 小文：周二下午也可以。
 
 三个人什么时候都有空？
-用一句话回答。
+请用一句话回答。
+还不确定的话，请帮我写句话，
+问还没确认时间的人。
 ```
 
 两次都应该答“周二下午”。温度相同，说法也可能不同。
@@ -103,29 +105,88 @@
 
 ## 模型怎样学会？
 
-- **Pre-training（预训练）** 让模型从大量数据中学习语言规律。经过这一步训练的 **Base Model（基础模型）** 已经能续写你提供的文本。
-- **Post-training（后训练）** 教模型照指令做事。经过指令训练的模型叫 **Instruct Model（指令模型）**。
-- **Fine-tuning（微调）** 用特定数据继续调整模型学到的数值，也就是权重。预训练和后训练也会改变权重。
-- **Inference（推理）** 用训练好的模型处理这次输入。刚才模型根据空闲时间回答“周二下午”，就是一次推理。
+刚才模型回答“周二下午”。它早就知道大家的日程，还是看了留言才知道？
 
-`数据 → Pre-training → Base Model → Post-training → Instruct Model`
+### “我周二下午有……”怎么接？
 
-后训练有几种常见做法。
+接“空”很自然，接“课”也说得通。
 
-- **SFT**（Supervised Fine-Tuning）用示例教模型作答。
-- **DPO**（Direct Preference Optimization）用一组较好和较差的答案教模型分辨偏好。
-- **RLHF**（Reinforcement Learning from Human Feedback）<br>用人的反馈帮助模型学习。
-- **RL**（Reinforcement Learning）让模型根据奖励学习。
+假设原文是“我周二下午有空”。训练时，模型先看前面的文字，试着预测下一个词元。
 
-想进一步了解模型怎样调整，可以看[模型训练与调整选修指南](../resources/model-training-guide.zh-Hans.md)。
+训练程序把预测和原文比一比，再调整影响预测的数值。这些数值叫 **权重**。
 
-**选读：还有哪些调整模型的方法？**
+用大量文字反复练习，叫做 **Pre-training（预训练）**。练出来的 **Base Model（基础模型）** 已经能接着写下去。
 
-- **GRPO**（Group Relative Policy Optimization）比较同一题的多个答案。
-- **LoRA**（Low-Rank Adaptation）只训练附加的小矩阵。
-- **PEFT**（Parameter-Efficient Fine-Tuning）是一组只调整少量参数的方法，LoRA 是其中一种。
+<!-- model-view:1-3 -->
 
-指南也会介绍**蒸馏（Distillation）**和**量化（Quantization）**。
+### 会接话，就能回答你的问题吗？
+
+你贴了三个人的留言，问“三个人什么时候都有空？请用一句话回答。”下面哪种回答有帮助？
+
+| 模型怎样回答 | 例子 |
+| :--- | :--- |
+| 接着写对话 | 小美说“那要约几点？” |
+| 回答你的问题 | 三个人周二下午都有空。 |
+
+开发者可以示范怎样回答，也可以让模型从反馈中学习。这是 **Post-training（后训练）** 的一个例子。专门训练过如何按指令回答的模型，叫做 **Instruct Model（指令模型）**。
+
+拿特定例子继续调整模型的权重，叫做 **Fine-tuning（微调）**。后训练时就可以这样做。
+
+<!-- model-view:4-5 -->
+
+### 那“周二下午”这个答案从哪里来？
+
+模型在训练时学会了怎么读留言、按要求回答。 **这三个人哪天有空，要看你这次贴的留言。**
+
+用训练好的模型读取这次的内容、生成回答，叫做 **Inference（推理）**。这时模型的权重通常不会改变。
+
+<!-- model-view:6 -->
+
+### 如果小文改口了呢？
+
+小文说他周二有课。开个新对话，粘贴这段。
+
+```text
+小安：周二下午有空。
+小美：周二下午或周三上午都行。
+小文：周二下午有课，周三上午有空。
+
+三个人什么时候都有空？
+请用一句话回答。
+还不确定的话，请帮我写句话，
+问还没确认时间的人。
+```
+
+**先看 AI 有没有直接约周三。** 小美和小文周三上午都有空。小安只提到周二，还得问问他。
+
+> 小安，你周三上午也有空吗？
+
+你只换了一条留言，答案就变了。模型不用重新训练。
+
+### 怎么教模型先问清楚？
+
+如果模型总是太早敲定时间，开发者可以怎么教？看总图第 4 格下方的三种做法。
+
+- **示范怎么答。** 用“先问小安周三上午有没有空”当例子，让模型照着学。这叫 **监督微调**，英文是 Supervised Fine-Tuning（SFT）。
+- **比较两个答案。** 标出“先问小安”比“直接约周三”更好。直接用这种偏好调整模型，叫 **直接偏好优化**，英文是 Direct Preference Optimization（DPO）。
+- **让模型试答，再给分。** 模型根据奖励学习，叫 **强化学习**，英文是 Reinforcement Learning（RL）。如果奖励来自人的评价，就用到了 **人类反馈强化学习**，英文是 Reinforcement Learning from Human Feedback（RLHF）。
+
+对照总图，第 1–5 格说明模型怎么学，第 6 格是它读留言作答的时候。
+
+数据 → Pre-training → Base Model → Post-training → Instruct Model
+
+想深入了解，请看[模型训练与调整选修指南](../resources/model-training-guide.zh-Hans.md)。
+
+<details markdown="1" class="model-training-options">
+<summary>选读｜还有哪些调整模型的方法？</summary>
+
+- 让模型试答同一题好几次，再比较这些答案，是 **群组相对策略优化** 的做法之一，英文是 Group Relative Policy Optimization（GRPO）。
+- **参数高效微调**，英文是 Parameter-Efficient Fine-Tuning（PEFT），只调整少量参数。例如 **低秩适配**，英文是 Low-Rank Adaptation（LoRA），可以只训练额外加上的小矩阵。
+- 让小模型跟着另一个模型学习，可以用 **蒸馏（Distillation）**。想用更少的比特表示数值，可以用 **量化（Quantization）**。
+
+</details>
+
+回到最早那两则留言。小安和小美周二下午都有空，还差小文的回复。
 
 ## Agent 怎样帮我做事？
 
