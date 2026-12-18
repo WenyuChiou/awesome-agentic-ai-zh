@@ -41,7 +41,7 @@ it or open my calendar.
 
 - Short on time? Try chat first.
 - [Stage 0](../../stages/00-foundations.en.md) covers switching folders. No Git needed.
-- Sign-in and limits vary by account and tool. Model, length and retries affect cost.
+- Sign-in and limits vary by account and tool. The cost of one request depends on the model and how much text you send and receive. The total for this chapter also depends on how many times you try each exercise.
 - To avoid cloud fees, run both model and assistant locally and skip paid cloud services.
 
 </details>
