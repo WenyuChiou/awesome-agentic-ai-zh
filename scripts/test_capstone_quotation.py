@@ -81,3 +81,27 @@ def test_quotes_survive_the_delivery_update(locale):
     for key in ("D8", "D9", "D10"):
         assert sheet(first, 2)[key] == sheet(later, 2)[key]
     assert any("E18" in value for value, _ in sheet(later, 4).values())
+
+
+def test_approval_lesson_ships_the_reviewed_skill_and_a_manual_exit():
+    folder = KIT.parent
+    for locale, suffix in LOCALES:
+        archive = f"skills/{locale}.zip"
+        source = folder / f"SKILL{suffix}.md"
+        with zipfile.ZipFile(folder / archive) as bundle:
+            assert bundle.namelist() == ["quotation-review/SKILL.md"]
+            assert bundle.read(bundle.namelist()[0]).decode("utf8") == source.read_text(encoding="utf8")
+        capstone = (ROOT / f"CAPSTONE{suffix}.md").read_text(encoding="utf8")
+        name = f"README{suffix}.md"
+        assert f"quotation-review/{name})" in capstone.split("<details", 1)[0]
+        lesson = (folder / name).read_text(encoding="utf8")
+        assert f"CAPSTONE{suffix}.md#track-a-project" in lesson
+        assert f"({archive})" in lesson
+        assert lesson.index("Manually trigger a flow") < lesson.index("Update a row") < lesson.index("Scheduled cloud flow")
+        setup = lesson.split("Scheduled cloud flow", 1)[0].rsplit("~~~", 1)[-1]
+        assert all(term in setup for term in ("reference/round-1.xlsx", "`Review`", "`Q28`", "`Pending`", "`QuoteLab`"))
+        assert "Skip forwards" not in lesson and "that arrived at 11 am" not in lesson
+        assert lesson.index("Get emails (V3)") < lesson.index("Start and wait for an approval")
+        assert lesson.index("`Approve`") < lesson.index("Update a row")
+        assert "QuoteID\tTotal\tDue\tSource\nQ28\t9600\tPending\tE10" in lesson
+        assert all(term in lesson for term in ("MCP", "09:00", "E10 + E18", "16:00 Taipei"))

@@ -22,7 +22,9 @@
 <a id="track-a-project"></a>
 <a id="track-a-capstone--cli-power-user"></a>
 
-## Track A · 用助手整理两批报价邮件
+<a id="track-a--用助手整理两批报价邮件"></a>
+
+## Track A · 用助手比价
 
 [下载练习包](examples/capstone/quotation-review/materials/zh-Hans.zip)，解压后把 `quotes.xlsx` 复制为 `work.xlsx`。先用 `batch-1`。
 
@@ -32,7 +34,11 @@
 
 现在是台北时间 12 月 17 日星期四。打开 `work.xlsx`，看看甲家上周报多少钱，顺便找出同事写的收货备注。
 
-打开你常用的助手，例如 [Meta Muse](https://about.fb.com/news/2026/11/muse-is-rolling-out-to-more-people-around-the-world-muse-does-the-work-you-stay-in-control/)。只给它“本周比价”的内容、`batch-1` 的 12 封信和 `attachments` 里的两张报价单。不能上传就粘贴文字，表格带上列名一起粘贴。先别给它第二批信或参考答案。
+打开你常用的助手，比如 [Meta Muse](https://about.fb.com/news/2026/11/muse-is-rolling-out-to-more-people-around-the-world-muse-does-the-work-you-stay-in-control/)。先给它“本周比价”和第一批资料。
+
+- **只能粘贴文字？** 先贴上 `B7:R10` 和 E08、E10。保留编号，分批补齐其余邮件和两张报价单的文字。最后告诉助手“第一批贴完了”。
+- **能上传文件？** 选择 `batch-1` 的 12 封邮件和 `attachments` 的两张报价单。先别上传整个压缩包，里面还有第二批邮件和参考答案。
+- **助手已经连接邮箱？** 这次只用练习数据。请选择没有邮箱权限的对话或测试账号。
 
 ~~~text
 周五 12 月 18 日 17:00 前，我要收到 120 个 32 GB U 盘。
@@ -45,7 +51,7 @@
 
 ### 2. 打开商品页，查的是同一款吗？
 
-用浏览器打开 `pages` 里的 A、B、C 三个网页。这是保存好的页面，离线也能看。找货号 `USB32` 和容量。把单价、文件名和查价时间记在一起。
+用浏览器打开 `pages` 里的 A、B、C 三个网页。这是保存好的页面，离线也能看。找货号 `USB32` 和容量。把单价、文件名和查价时间记在一起。把每页的文件名和页面上看到的文字粘贴给助手，再贴上下面这段话。
 
 ~~~text
 以下是三家商品页的内容。请对照刚才的信，列出差异。
@@ -78,7 +84,7 @@
 
 ### 5. 十一点又来了六封信，这次改哪里？
 
-把 `batch-2` 的六封信和刚更新的表交给助手，再粘贴这段。
+把 `batch-2` 的六封邮件和九点的 `work.xlsx` 交给助手。只能粘贴文字就分别贴出四张工作表，每张保留表名和列名。再贴上这段。
 
 ~~~text
 接着用九点那份表。哪封新信会改变你的建议？
@@ -99,6 +105,8 @@ E18 保证乙家周五 16:00 前送到。更新乙家的到货条件、来源、
 把十一点更新后的表和第二批邮件一起交给助手。这次应该不用改任何单元格，历次报价仍是三笔。重新打开文件，核对原本的公式和收货备注，再[对照第二轮示例](examples/capstone/quotation-review/materials/zh-Hans/reference/round-2.xlsx)。
 
 **Track A 完成了吗？** 留下原表、两轮各自的存档和两版周报。请同事问你“为什么十一点改选乙家？”能指出 E18，说明差价，并示范重新运行不会重复计价，就完成了。这次不用真的发邮件、下单或设定定时任务。
+
+[选做 · 把比价规则存成 Skill，再用 Outlook 和 Excel 练习审批](examples/capstone/quotation-review/README.zh-Hans.md)
 
 <details markdown="1">
 <summary>下周再查时，丙家的网站有新价格了</summary>
@@ -128,7 +136,9 @@ E18 保证乙家周五 16:00 前送到。更新乙家的到货条件、来源、
 <a id="track-b-project"></a>
 <a id="track-b-capstone--agent-builder"></a>
 
-## Track B · 做一个同事也能用的比价工具
+<a id="track-b--做一个同事也能用的比价工具"></a>
+
+## Track B · 做比价工具
 
 [下载练习包](examples/capstone/quotation-review/materials/zh-Hans.zip)，解压后把 `quotes.xlsx` 复制为 `work.xlsx`。先用 `batch-1`。
 

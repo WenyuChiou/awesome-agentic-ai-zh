@@ -22,7 +22,9 @@
 <a id="track-a-project"></a>
 <a id="track-a-capstone--cli-power-user"></a>
 
-## Track A · 用助手整理兩批報價信
+<a id="track-a--用助手整理兩批報價信"></a>
+
+## Track A · 用助手比價
 
 [下載練習包](examples/capstone/quotation-review/materials/zh-TW.zip)，解壓縮後把 `quotes.xlsx` 複製成 `work.xlsx`。先用 `batch-1`。
 
@@ -32,7 +34,11 @@
 
 現在是台北時間 12 月 17 日星期四。打開 `work.xlsx`，看看甲家上週報多少錢，順便找出同事留的收貨備註。
 
-打開你常用的助手，例如 [Meta Muse](https://about.fb.com/news/2026/11/muse-is-rolling-out-to-more-people-around-the-world-muse-does-the-work-you-stay-in-control/)。只給它「本週比價」的內容、`batch-1` 的 12 封信和 `attachments` 裡的兩張報價單。不能上傳就貼文字，表格連欄名一起貼。先別給它第二批信或參考答案。
+打開你常用的助手，例如 [Meta Muse](https://about.fb.com/news/2026/11/muse-is-rolling-out-to-more-people-around-the-world-muse-does-the-work-you-stay-in-control/)。先給它「本週比價」和第一批資料。
+
+- **只能貼文字？** 先貼 `B7:R10` 和 E08、E10。保留編號，分批補齊其餘信件和兩張報價單的文字。最後告訴助手「第一批貼完了」。
+- **能上傳檔案？** 選 `batch-1` 的 12 封信和 `attachments` 的兩張報價單。先別上傳整包，裡面還有第二批信和參考答案。
+- **助手已連到信箱？** 這次只用練習資料。請選沒有信箱權限的對話或測試帳號。
 
 ~~~text
 週五 12 月 18 日 17:00 前，我要收到 120 支 32 GB 隨身碟。
@@ -45,7 +51,7 @@
 
 ### 2. 打開商品頁，查的是同一款嗎？
 
-用瀏覽器打開 `pages` 裡的 A、B、C 三個網頁。這是存好的頁面，離線也能看。找品號 `USB32` 和容量。把每支標價、檔名和查價時間記在一起。
+用瀏覽器打開 `pages` 裡的 A、B、C 三個網頁。這是存好的頁面，離線也能看。找品號 `USB32` 和容量。把每支標價、檔名和查價時間記在一起。把各頁的檔名和頁面上看到的文字貼給助手，再貼下面這段。
 
 ~~~text
 以下是三家商品頁的內容。請對照剛才的信，列出差異。
@@ -78,7 +84,7 @@
 
 ### 5. 十一點又來了六封信，這次改哪裡？
 
-把 `batch-2` 的六封信和剛更新的表交給助手，貼上這段。
+把 `batch-2` 的六封信和九點那份 `work.xlsx` 交給助手。只能貼文字就把四張工作表分開貼，每張保留表名和欄名。再貼上這段。
 
 ~~~text
 接著用九點那份表。哪封新信會改變你的建議？
@@ -99,6 +105,8 @@ E18 保證乙家週五 16:00 前送到。更新乙家的到貨條件、來源、
 把十一點更新後的表和第二批信一起交給助手。這次應該不用改任何一格，歷次報價仍是三筆。重開檔案，核對原本的公式和收貨備註，再[對照第二輪範例](examples/capstone/quotation-review/materials/zh-TW/reference/round-2.xlsx)。
 
 **Track A 完成了嗎？** 留下原表、兩輪各一份存檔和兩版週報。請同事問你「為什麼十一點改選乙家？」能指出 E18，說明價差，並示範重跑不會重複計價，就完成了。這次不用真的寄信、下單或設定排程。
+
+[選做 · 把比價規則存成 Skill，再用 Outlook 和 Excel 練習核准](examples/capstone/quotation-review/README.md)
 
 <details markdown="1">
 <summary>下週再查時，丙家的網站有新價格了</summary>
@@ -128,7 +136,9 @@ E18 保證乙家週五 16:00 前送到。更新乙家的到貨條件、來源、
 <a id="track-b-project"></a>
 <a id="track-b-capstone--agent-builder"></a>
 
-## Track B · 做一個同事也能用的比價工具
+<a id="track-b--做一個同事也能用的比價工具"></a>
+
+## Track B · 做比價工具
 
 [下載練習包](examples/capstone/quotation-review/materials/zh-TW.zip)，解壓縮後把 `quotes.xlsx` 複製成 `work.xlsx`。先用 `batch-1`。
 
