@@ -26,13 +26,13 @@ Read the emails and check the product pages. Compare the numbers. Review the pro
 
 [Download the kit](examples/capstone/quotation-review/materials/en.zip), unzip it and copy `quotes.xlsx` to `work.xlsx`. Start with `batch-1`.
 
-For a refresher, see Stage 0 through Stage 2, A1, A2 and Stage 5 (5.1–5.4). In A3 you [checked the links in a handout](tracks/cli/A3-cli-production.en.md#cli-10), fixed a problem and checked again. Try that with a spreadsheet this time. Stage 8 is recommended but optional.
+Start once you pass the self-checks for Stages 0–2, A1, A2, the core of Stage 5 (5.1–5.4) and A3. In A3 you [checked the links in a handout](tracks/cli/A3-cli-production.en.md#cli-10), fixed a problem and checked again. Try that with a spreadsheet this time. Stage 8 is recommended but optional.
 
 ### 1. Start with the 9 am emails
 
 It’s Thursday, December 17, in Taipei. Open `work.xlsx`. Find last week’s price from A and the delivery note your colleague left.
 
-Open an assistant you use, such as Meta Muse. Give it just the Comparison tab, the 12 messages in `batch-1` and both quotes in `attachments`. If you can’t upload files, paste the text and include the column headers. Keep the second batch and reference answers aside.
+Open an assistant you use, such as [Meta Muse](https://about.fb.com/news/2026/11/muse-is-rolling-out-to-more-people-around-the-world-muse-does-the-work-you-stay-in-control/). Give it just the Comparison tab, the 12 messages in `batch-1` and both quotes in `attachments`. If you can’t upload files, paste the text and include the column headers. Keep the second batch and reference answers aside.
 
 ~~~text
 I need 120 USB drives, 32 GB each, by 5 pm Friday, December 18.
@@ -112,15 +112,17 @@ Find the last price paid for USB32 in `history.csv`. The latest row by date is f
 
 ### Track A self-check
 
+1 means not yet, 2 basic, 3 good and 4 excellent. Rate each area separately to see what to improve.
+
 <div align="center" markdown="1">
 
-| Area | Not yet | Basic | Good | Excellent |
-|:---|:---|:---|:---|:---|
-| Comparison | Mixed sizes | Unit prices | Correct totals | Explains how timing affects the choice |
-| Tools | Chat only | Draft | Same workbook | Formulas and notes intact |
-| Repeatability | No sources | Filenames | Original quotes | A colleague can repeat both rounds |
-| Exceptions | Guesses | Flags gaps | Skips old attachments | No duplicates on rerun |
-| Handoff | No report | Totals | Two recommendations | Explains what changed the decision |
+| Area | Choose the description that fits best |
+|:---|:---|
+| Comparison | 1. Mixed sizes · 2. Unit prices<br>3. Correct totals · 4. Explains how timing affects the choice |
+| Tools | 1. Chat only · 2. Draft<br>3. Same workbook · 4. Formulas and notes intact |
+| Repeatability | 1. No sources · 2. Filenames<br>3. Original quotes · 4. A colleague can repeat both rounds |
+| Exceptions | 1. Guesses · 2. Flags gaps<br>3. Skips old attachments · 4. No duplicates on rerun |
+| Handoff | 1. No report · 2. Totals<br>3. Two recommendations · 4. Explains what changed the decision |
 
 </div>
 
@@ -131,7 +133,7 @@ Find the last price paid for USB32 in `history.csv`. The latest row by date is f
 
 [Download the kit](examples/capstone/quotation-review/materials/en.zip), unzip it and copy `quotes.xlsx` to `work.xlsx`. Start with `batch-1`.
 
-Start after the core lessons in Stages 0–8. Stage 7.5 is optional. You can add more assistants or look up documents before answering if the task calls for it later.
+Start after passing the self-checks for Stages 0–8, including Stage 7.5. You can add more assistants or look up documents before answering if the task calls for it later.
 
 **If someone imports the same message twice, will it count twice?** You can start by putting the numbers from the emails into fields, then have the program check them against the product pages and last week’s workbook.
 
@@ -146,17 +148,19 @@ Start after the core lessons in Stages 0–8. Stage 7.5 is optional. You can add
 
 ### Track B self-check
 
+1 means not yet, 2 basic, 3 good and 4 excellent. Rate each area separately to see what to improve.
+
 <div align="center" markdown="1">
 
-| Area | Not yet | Basic | Good | Excellent |
-|:---|:---|:---|:---|:---|
-| Goal | Vague | Named task | Clear success criteria | Identifies who benefits and why |
-| Design | Unexplained | Reads files | Clear data flow | Justifies tools and permissions |
-| Accuracy | Won’t run | Compares prices | Handles exceptions | Protects the original and formulas |
-| Evaluation | None | Manual | 5 development, 3 held out | Repeatable baseline comparison |
-| Recovery | Silent failure | Warning | Stops safely | Resumes without duplicates |
-| Usability | No guide | Author can run it | Clear steps | A colleague works independently |
-| Reflection | None | Impressions | Diagnoses failure | Tests the fix on fresh cases |
+| Area | Choose the description that fits best |
+|:---|:---|
+| Goal | 1. Vague · 2. Named task<br>3. Clear success criteria · 4. Identifies who benefits and why |
+| Design | 1. Unexplained · 2. Reads files<br>3. Clear data flow · 4. Justifies tools and permissions |
+| Accuracy | 1. Won’t run · 2. Compares prices<br>3. Handles exceptions · 4. Protects the original and formulas |
+| Evaluation | 1. None · 2. Manual<br>3. 5 development, 3 held out · 4. Repeatable baseline comparison |
+| Recovery | 1. Silent failure · 2. Warning<br>3. Stops safely · 4. Resumes without duplicates |
+| Usability | 1. No guide · 2. Author can run it<br>3. Clear steps · 4. A colleague works independently |
+| Reflection | 1. None · 2. Impressions<br>3. Diagnoses failure · 4. Tests the fix on fresh cases |
 
 </div>
 
