@@ -1,0 +1,73 @@
+<div align="right">
+  <a href="./README.md">繁體中文</a> | <strong>简体中文</strong> | <a href="./README.en.md">English</a>
+</div>
+
+# 路线 B｜同事敢用你做的比价工具吗？
+
+在 GitHub 打开这份教材的项目主页，选择正在阅读的分支，再点 **Code → Download ZIP**。解压后找到 `examples/capstone/quotation-review`。保留同一级的 `materials` 和 `builder` 两个文件夹。路线 A 的练习包只有数据。
+
+三个语言版本的程序都读 `materials/zh-TW` 里的模拟邮件和丙家商品页。Q17 原始条件由人工录入。读不到商品页就标记 `unavailable`。写入示范只改甲家四格，历史、周报、乙家的写入与异常恢复记录留给你完成。程序没有邮箱、定时运行、发信或下单功能。
+
+在`builder` 文件夹打开终端，用 Python 3.11 以上版本运行第一批。预览和评分只用标准库，无需账号，离线即可运行。
+
+```powershell
+python starter.py
+python starter.py score
+```
+
+对照 [E08](../materials/zh-Hans/batch-1/E08.txt)。甲家每个 U 盘从 90 降到 85 元，120 个含运费共 **10,500 元新台币**。乙家的 `B_total` 还是 `null`，这正是第一题要补的地方。沿用上周表格的基准做法答对 **2/5**，初始程序答对 **4/5**。
+
+先保存这次的分数。等会儿改完程序，再跑一次就知道差在哪儿了。
+
+## 先补乙家的报价
+
+1. 在 `quote_rules.py` 找到两个 `TODO`。读 [E10](../materials/zh-Hans/batch-1/E10.txt)，计算整盒数和含运费的总额。只说发货时，到货栏留空。
+2. 再运行 `python starter.py preview --batch 2`。这条命令会一起读取两批邮件。打开 [E18](../materials/zh-Hans/batch-2/E18.txt)。乙家后来保证几点能送到？让新版保留原价，更新到货时间。日期用台北时间 `YYYY-MM-DD HH:MM`。
+3. 改 `VERSION` 后运行 `python starter.py score --trials 2`，保存输出。逐题对照预期、实际结果和 `regression`，记下失败原因与修改内容。重复运行固定规则可以检查一致性。
+4. 改好程序，先保存这一版，再运行 `python starter.py score --split final`。最后 3 题各用一组新邮件。题目是公开的，如果看过题目才改程序，就换新题再测。这 8 题只评程序规则。
+
+## 先拒绝一次，再试着批准
+
+```powershell
+python -m pip install openpyxl==3.1.5
+python starter.py stage
+python starter.py approve
+```
+
+`stage` 在 `.cache/review.json` 列出第一批甲家的版本、单价、来源与核对时间。先按 Enter 拒绝，确认练习表没变。再运行 `python starter.py approve`，逐格核对后，照屏幕输入 `APPLY` 和本次的识别码。输入数据或工作簿有变动就重新运行 `stage`。这是单人终端练习，运行时请关闭 Excel。
+
+批准后，程序先验证临时内容，保留 `.cache/before.xlsx`，再一次替换 `.cache/practice.xlsx`。原始 `quotes.xlsx` 保持不变。中断时先检查副本再运行 `stage`，已完成会显示 `No changes`。在 Excel 重新打开副本，核对 K8 重算结果和 O8 备注。
+
+第一次拒绝时还没有写入副本，打开原表看 K8，应该仍是 11,100。批准后打开副本，等公式重新计算，K8 应为 10,500，O8 仍是原来的收货备注。
+
+## 选做｜请模型读一封信
+
+把 E10 粘贴给助手，再问它这个问题。
+
+~~~text
+只读 E10，列出每盒数量、每盒价格和是否承诺到货。哪句原文支持你的判断？
+~~~
+
+程序用固定的 E10 片段要求 JSON，只显示建议，与评分和写入分开。
+
+<details markdown="1">
+<summary>Path A｜本地 Ollama（默认）</summary>
+
+```powershell
+python -m pip install -r requirements.txt
+ollama pull qwen3.5:4b
+python starter.py suggest
+```
+
+先启动 Ollama。离线流程和本地模型每次与全程的模型 API 费均为 $0，下载、计算与电力另计。
+
+</details>
+
+<details markdown="1">
+<summary>Path B｜选用 Anthropic 云端比较</summary>
+
+先安装 `requirements.txt`，在环境变量设置 `ANTHROPIC_API_KEY`。只在同意将这段虚构文字传到云端后，才运行 `python starter_anthropic.py`。每次调用 `claude-haiku-5-5` 一次，最多 512 个输出 token，无自动重试。完整比较运行一次云端，按账号的实际输入与输出计费，重跑另计。
+
+</details>
+
+`python test.py` 和 `python test_anthropic.py` 用模拟回复检查格式，无法判断真实模型质量。回到[项目要求](../../../../CAPSTONE.zh-Hans.md#track-b-project)或参考 [Stage 7 审批与恢复](../../../stage-7/06-safe-execution/README.zh-Hans.md)。

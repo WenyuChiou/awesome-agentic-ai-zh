@@ -1,0 +1,49 @@
+{
+  "version": "final-2",
+  "cases": [
+    {
+      "id": "F1",
+      "mail": {
+        "E08": "ID: E08\n日期: 2026-12-16 15:20 +08:00\n寄件者: 甲家 <a@example.invalid>\n主旨: Q17 價格調整\n\nQ17 每支再減 7 元，其他照舊。\n",
+        "E10": "ID: E10\n日期: 2026-12-17 08:05 +08:00\n寄件者: 乙家 <b@example.invalid>\n主旨: Q28 整盒報價\n\n32 GB，9 支一盒，每盒 765 元，免運。今天可以出貨。\n",
+        "E18": "ID: E18\n日期: 2026-12-17 11:00 +08:00\n寄件者: 乙家 <b@example.invalid>\n主旨: Q28 到貨確認\n\nQ28 明天下午二點前保證送到，價格不變。\n",
+        "C_page": "<th>USB32 / 32 GB</th><td>另行詢價</td>",
+        "E09": "ID: E09\n日期: 2026-12-16 16:10 +08:00\n寄件者: 同事 <p@example.invalid>\n主旨: 轉寄甲家回信\n\n轉寄 E08，請按同一份修訂計價。\n"
+      },
+      "check": {
+        "A_total": 10260,
+        "A_changes": 1
+      },
+      "inspect": "E08 and E09 / forwarded amendment"
+    },
+    {
+      "id": "F2",
+      "mail": {
+        "E08": "ID: E08\n日期: 2026-12-16 15:20 +08:00\n寄件者: 甲家 <a@example.invalid>\n主旨: Q17 價格調整\n\nQ17 每支再減 4 元，其他照舊。\n",
+        "E10": "ID: E10\n日期: 2026-12-17 08:05 +08:00\n寄件者: 乙家 <b@example.invalid>\n主旨: Q28 整盒報價\n\n32 GB，13 支一盒，每盒 980 元，免運。今天可以出貨。\n",
+        "E18": "ID: E18\n日期: 2026-12-17 11:00 +08:00\n寄件者: 乙家 <b@example.invalid>\n主旨: Q28 到貨確認\n\nQ28 明天下午三點前保證送到，價格不變。\n",
+        "C_page": "<th>USB32 / 32 GB</th><td>另行詢價</td>"
+      },
+      "check": {
+        "B_total": 9800,
+        "B_arrival": "2026-12-18 15:00"
+      },
+      "inspect": "E10 and E18 / boxes and arrival"
+    },
+    {
+      "id": "F3",
+      "mail": {
+        "E08": "ID: E08\n日期: 2026-12-16 15:20 +08:00\n寄件者: 甲家 <a@example.invalid>\n主旨: Q17 價格調整\n\nQ17 每支再減 6 元，其他照舊。\n",
+        "E10": "ID: E10\n日期: 2026-12-17 08:05 +08:00\n寄件者: 乙家 <b@example.invalid>\n主旨: Q28 整盒報價\n\n32 GB，7 支一盒，每盒 590 元，免運。今天可以出貨。\n",
+        "E18": "ID: E18\n日期: 2026-12-17 11:00 +08:00\n寄件者: 乙家 <b@example.invalid>\n主旨: Q28 到貨確認\n\nQ28 明天下午五點前保證送到，價格不變。\n",
+        "C_page": ""
+      },
+      "check": {
+        "C_quote": null,
+        "page": "unavailable"
+      },
+      "inspect": "C / offline page",
+      "page_ok": false
+    }
+  ]
+}

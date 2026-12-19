@@ -1,0 +1,73 @@
+<div align="right">
+  <a href="./README.md">繁體中文</a> | <a href="./README.zh-Hans.md">简体中文</a> | <strong>English</strong>
+</div>
+
+# Track B | Would a colleague trust your quote comparison?
+
+On GitHub, open the repository home, select the branch you’re reading and choose **Code → Download ZIP**. Unzip it and find `examples/capstone/quotation-review`. Keep `materials` and `builder` side by side. The Track A kit contains only data.
+
+All three editions use the synthetic messages and C's archived product page in `materials/zh-TW`. Q17's original terms were transcribed by hand. A failed page lookup shows `unavailable`. The demo updates four cells for A. You still need to handle history, the weekly report, B's edits and recovery logs. The program has no mailbox, schedule, sending or ordering tools.
+
+Open a terminal in `builder` and run the first batch with Python 3.11 or later. Preview and scoring work offline with the standard library and no account.
+
+```powershell
+python starter.py
+python starter.py score
+```
+
+Check [E08](../materials/en/batch-1/E08.txt). A cut the unit price from TWD 90 to 85. With shipping, 120 drives cost **TWD 10,500**. The first task is to fill in `B_total`, which is still `null`. Carrying last week's table forward passes **2/5** cases. The starter passes **4/5**.
+
+Save this score so you can see what changes after your edits.
+
+## Complete B's quote
+
+1. Find both `TODO` comments in `quote_rules.py`. Use [E10](../materials/en/batch-1/E10.txt) to calculate whole boxes and total cost including shipping. Keep arrival blank if the message only promises shipment.
+2. Run `python starter.py preview --batch 2`. The command reads both batches together. Check [E18](../materials/en/batch-2/E18.txt). When did B later promise delivery? Keep the original total and update arrival in Taipei time using `YYYY-MM-DD HH:MM`.
+3. Change `VERSION`, run `python starter.py score --trials 2` and save the output. Check expected and actual results and `regression` for each case. Record the cause of each failure and the fix. Repeating fixed rules checks consistency.
+4. Save your version before running `python starter.py score --split final`. Each of the last 3 cases uses new messages. They’re public, so replace any case you used to tune your rules. All 8 cases test rules only.
+
+## Reject once, then approve
+
+```powershell
+python -m pip install openpyxl==3.1.5
+python starter.py stage
+python starter.py approve
+```
+
+`stage` lists A's revised version, unit price, source and check time from batch 1 in `.cache/review.json`. Press Enter to reject and confirm the practice workbook stayed unchanged. Run `python starter.py approve` again, verify each cell, then type `APPLY` and the displayed ID. Run `stage` again if the inputs or workbook changed. This terminal exercise assumes one writer. Close Excel first.
+
+After approval, the program verifies the proposed workbook, saves `.cache/before.xlsx` and atomically replaces `.cache/practice.xlsx`. The original `quotes.xlsx` stays unchanged. If interrupted, inspect the copy, then rerun `stage`. A completed update shows `No changes`. Reopen the copy in Excel to check the recalculated K8 and the note in O8.
+
+After the first rejection, no copy has been written. Check K8 in the original for 11,100. After approval, open the copy and let the formulas recalculate. K8 should be 10,500 and O8 should retain the original mailroom note.
+
+## Optional model exercise
+
+Paste E10 into your assistant, then ask this question.
+
+~~~text
+From E10 alone, extract units per box, box price and whether delivery is guaranteed. Which words support your answer?
+~~~
+
+The code requests JSON from a fixed E10 excerpt and displays a suggestion separately from scoring and workbook edits.
+
+<details markdown="1">
+<summary>Path A | Local Ollama (default)</summary>
+
+```powershell
+python -m pip install -r requirements.txt
+ollama pull qwen3.5:4b
+python starter.py suggest
+```
+
+Start Ollama first. Model API fees are $0 per run and for the full offline or local exercise. Downloads, computing and electricity have separate costs.
+
+</details>
+
+<details markdown="1">
+<summary>Path B | Optional Anthropic cloud comparison</summary>
+
+Install `requirements.txt` and set the `ANTHROPIC_API_KEY` environment variable. Run `python starter_anthropic.py` only if you agree to send this fictional excerpt to the cloud. Each run makes one `claude-haiku-5-5` request with a 512-token output limit and no automatic retries. The full comparison uses one cloud call, billed for actual input and output at your account rates. Extra runs cost extra.
+
+</details>
+
+`python test.py` and `python test_anthropic.py` use mock replies to check formats. They cannot establish live model quality. Return to the [project requirements](../../../../CAPSTONE.en.md#track-b-project) or see [Stage 7 approval and recovery](../../../stage-7/06-safe-execution/README.en.md).
