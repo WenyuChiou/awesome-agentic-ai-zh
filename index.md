@@ -94,7 +94,11 @@ hide:
 
 讓助手先查氣溫，再寫一則天氣通知，等你確認後才寄出。這一連串步驟就是**工作流程（Workflow）**。
 
-想做結業專題？選 Track A，先通過共用基礎、A1、A2、Stage 5 核心和 A3 的自我檢查。選 Track B，請通過 Stage 0–8 的自我檢查，包含 Stage 7.5。[查看結業專題的條件](CAPSTONE.md)
+**結業專題選一條路線就好。**
+
+[Track A · 用助手整理報價](CAPSTONE.md#track-a-project)　用 App 做完提醒練習，就能開始。用終端機則先通過共用基礎、A1、A2、Stage 5 核心和 A3 的自評。
+
+[Track B · 做一個比價工具](CAPSTONE.md#track-b-project)　完成 Stage 0–8 主線就可以開始。Stage 7.5 選修。
 
 [看完整插圖](resources/diagrams/banner.png)
 

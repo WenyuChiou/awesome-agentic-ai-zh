@@ -14,7 +14,16 @@
 
 ---
 
-## 共用基礎(兩條軌道都要)
+## Track A · 只用 App
+
+- [ ] 我能[核對提醒草稿](branches/for-everyday-users.md#reminder-practice)，確認助手沒猜時間、沒送出。
+- [ ] **選做**　我用[虛構行程](branches/for-everyday-users.md#agent-permissions)試過。時間對不上時，助手會問我，不會自己改行程。
+
+會核對草稿就可以[做比價專題](CAPSTONE.md#track-a-project)，不用學終端機。
+
+<a id="共用基礎兩條軌道都要"></a>
+
+## 共用基礎（終端機和開發課程）
 
 - [ ] **Stage 0 — 基礎準備** · [`stages/00-foundations.md`](stages/00-foundations.md)
   先做自我檢查，看看哪些基礎需要補。
@@ -48,7 +57,7 @@
 - [ ] **Stage 5 — Claude Code 生態** ⭐⭐(兩軌共用)· [`stages/05-claude-code-ecosystem.md`](stages/05-claude-code-ecosystem.md)
 - [ ] **Stage 6 — 上下文管理:RAG 與 Memory** · [`stages/06-memory-rag.md`](stages/06-memory-rag.md)
 - [ ] **Stage 7 — Agent 上線工程：可測、可看、可停、可恢復** · [`stages/07-multi-agent-production.md`](stages/07-multi-agent-production.md)
-- [ ] **Stage 7.5 — 進階 Agentic 概念** · [`stages/07.5-advanced-agentic-concepts.md`](stages/07.5-advanced-agentic-concepts.md)
+- [ ] **Stage 7.5 — 進階 Agentic 概念（選修）** · [`stages/07.5-advanced-agentic-concepts.md`](stages/07.5-advanced-agentic-concepts.md)
 - [ ] **Stage 8 — Agent 操作介面(兩軌共用)** · [`stages/08-agent-interfaces.md`](stages/08-agent-interfaces.md)
 
 ---
@@ -69,10 +78,10 @@
 
 ## 結業專題 / Capstone
 
-做完專題，對照評分表看看自己做得如何。題目、開始前要會的事和四級評分標準都在 [`CAPSTONE.md`](CAPSTONE.md)。
+結業專題選一條路線就好。 [看題目和評分表](CAPSTONE.md)
 
-- [ ] **Track A Capstone** — 我核對了兩批信和商品頁，更新同一份 Excel，能說明兩版週報為什麼不同。 · [`CAPSTONE.md`](CAPSTONE.md)
-- [ ] **Track B Capstone** — 我做了一個比價工具，測過核准和復原。另一個人能重現結果。 · [`CAPSTONE.md`](CAPSTONE.md)
+- [ ] **Track A Capstone** — 我核對了兩批信和商品頁，更新同一份 Excel，能說明兩版週報為什麼不同。 [Track A](CAPSTONE.md#track-a-project)
+- [ ] **Track B Capstone** — 我做了一個比價工具。它會等我確認才改表。更新失敗能回到上一版。別人照著做也能得到一樣的結果。 [Track B](CAPSTONE.md#track-b-project)
 
 ---
 
@@ -82,10 +91,10 @@
 
 想照著順序學，可以從這裡開始。
 
-先學 `Stage 0 → Stage 1 → Stage 2`，再選一條路線。
+想用終端機或自己做工具？先學 `Stage 0 → Stage 1 → Stage 2`，再選一條路線。
 
-- **Track A** 依序學 `A1 → A2 → Stage 5 → A3 → Stage 8`。通過 A3 就可以開始專題，建議接著學 Stage 8。
-- **Track B** 依序學 `Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → 7.5 → 8`。要做專題，記得完成 Stage 7.5。
+- **Track A**（終端機） 依序學 `A1 → A2 → Stage 5 → A3 → Stage 8`。通過 A3 就可以開始專題，建議接著學 Stage 8。
+- **Track B** 依序學 `Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → 7.5 → 8`。Stage 7.5 選修，直接接著學 Stage 8 也能做專題。
 
 接著挑一個角色練習，再看[結業專題（Capstone）](CAPSTONE.md)。
 

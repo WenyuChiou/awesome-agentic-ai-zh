@@ -336,6 +336,12 @@ def test_roadmap_states_the_exact_canonical_routes(
     assert str(config["foundation_route"]) in text
     assert str(config["track_a_route"]) in text
     assert str(config["track_b_route"]) in text
+    suffix = str(config["suffix"])
+    reminder = f"(branches/for-everyday-users{suffix}.md#reminder-practice)"
+    app_check = f"(CAPSTONE{suffix}.md#track-a-project)"
+    tool_check = f"(CAPSTONE{suffix}.md#track-b-project)"
+    assert text.index(reminder) < text.index(app_check) < text.index(str(config["foundation_route"]))
+    assert tool_check in text
 
 
 @pytest.mark.parametrize("locale,config", LOCALES.items())

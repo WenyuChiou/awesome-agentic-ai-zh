@@ -455,15 +455,38 @@ def test_stage4_branch_and_capstone_requirements_are_visible(locale: str, page: 
     text = _without_details(_text(page))
     track_b = _section(text, "### Track B", "### ")
     graph = _section(track_b, "stages/04-agent-frameworks", "</tr>")
-    lookup, direct, review, recommended, required = {
-        "zh-TW": ("先查再寫", "直接寫", "都要等人確認", "建議接著學 Stage 8", "要通過"),
-        "zh-Hans": ("先查再写", "直接写", "都要等人确认", "建议接着学 Stage 8", "要通过"),
-        "en": ("look up", "draft directly", "both for human review", "Stage 8 is recommended", "requires"),
+    lookup, direct, review, recommended, optional = {
+        "zh-TW": ("先查再寫", "直接寫", "都要等人確認", "建議接著學 Stage 8", "Stage 7.5 選修"),
+        "zh-Hans": ("先查再写", "直接写", "都要等人确认", "建议接着学 Stage 8", "Stage 7.5 选修"),
+        "en": ("look up", "draft directly", "both for human review", "Stage 8 is recommended", "Stage 7.5 is optional"),
     }[locale]
     assert all(term in graph for term in (lookup, direct, review))
     rules = dict(re.findall(r"^- \*\*Track ([AB])\*\* (.+)$", track_b.split("CAPSTONE.", 1)[1], re.M))
     assert all(term in rules["A"] for term in ("A1", "A2", "Stage 5", "A3", recommended))
-    assert all(term in rules["B"] for term in (required, "Stage 7.5"))
+    assert optional in rules["B"]
+    suffix = page.name.removeprefix("README")
+    progress = _text(page.with_name("PROGRESS" + suffix))
+    home = _text(page.with_name("index" + suffix))
+    for track in "AB":
+        link = f"(CAPSTONE{suffix}#track-{track.lower()}-project)"
+        assert link in rules[track] and link in home
+        rows = [line for line in progress.splitlines() if line.startswith(f"- [ ] **Track {track} Capstone**")]
+        assert len(rows) == 1 and link in rows[0]
+    assert optional in home and optional in progress
+
+    # An app user must be able to complete Track A without a shell or a live inbox.
+    daily_name = "branches/for-everyday-users" + suffix
+    daily = _text(ROOT / daily_name)
+    brief = _text(page.with_name("CAPSTONE" + suffix))
+    practice = daily_name + "#reminder-practice"
+    permission = daily_name + "#agent-permissions"
+    project = f"CAPSTONE{suffix}#track-a-project"
+    assert f"({practice})" in brief
+    assert f"(../{project})" in daily
+    assert f"(../tracks/cli/A2-cli-workflow{suffix}#cli-5)" in daily
+    app = progress.split("## Track A · ", 1)[1].split("\n## ", 1)[0]
+    assert app.count("- [ ]") == 2
+    assert app.index(practice) < app.index(permission) < app.index(project)
     assert re.search(r"Stage 0(?:–8| through Stage 8)", rules["B"])
 
 

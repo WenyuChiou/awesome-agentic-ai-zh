@@ -14,7 +14,16 @@ Copy this checklist or fork the project on GitHub. Tick off each stage so you kn
 
 ---
 
-## Shared Foundations (required for both tracks)
+## Track A · App only
+
+- [ ] I can [check a reminder](branches/for-everyday-users.en.md#reminder-practice) against its source. No time was invented and nothing was sent.
+- [ ] **Optional** · I checked [two fictional calendars](branches/for-everyday-users.en.md#agent-permissions). If the times don’t match, the assistant asks me without changing either calendar.
+
+Once you can check a draft, [try the quote project](CAPSTONE.en.md#track-a-project). You can skip the terminal lessons.
+
+<a id="shared-foundations-required-for-both-tracks"></a>
+
+## Foundations for terminal users and builders
 
 - [ ] **Stage 0 — Foundations** · [`stages/00-foundations.en.md`](stages/00-foundations.en.md)
   Try the self-check to see which basics to review.
@@ -48,7 +57,7 @@ Copy this checklist or fork the project on GitHub. Tick off each stage so you kn
 - [ ] **Stage 5 — Claude Code Ecosystem** ⭐⭐(shared by both tracks)· [`stages/05-claude-code-ecosystem.en.md`](stages/05-claude-code-ecosystem.en.md)
 - [ ] **Stage 6 — Context Management: RAG and Memory** · [`stages/06-memory-rag.en.md`](stages/06-memory-rag.en.md)
 - [ ] **Stage 7 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable** · [`stages/07-multi-agent-production.en.md`](stages/07-multi-agent-production.en.md)
-- [ ] **Stage 7.5 — Advanced Agentic Concepts** · [`stages/07.5-advanced-agentic-concepts.en.md`](stages/07.5-advanced-agentic-concepts.en.md)
+- [ ] **Stage 7.5 — Advanced Agentic Concepts (optional)** · [`stages/07.5-advanced-agentic-concepts.en.md`](stages/07.5-advanced-agentic-concepts.en.md)
 - [ ] **Stage 8 — Agent Interfaces (shared by both tracks)** · [`stages/08-agent-interfaces.en.md`](stages/08-agent-interfaces.en.md)
 
 ---
@@ -69,10 +78,10 @@ Copy this checklist or fork the project on GitHub. Tick off each stage so you kn
 
 ## Capstone
 
-Rate your finished project using the four-level rubric. See [`CAPSTONE.en.md`](CAPSTONE.en.md) for the brief, prerequisites and scoring criteria.
+Choose one track for your capstone. [See the project brief and scoring rubrics](CAPSTONE.en.md)
 
-- [ ] **Track A Capstone** — I checked both batches and the product pages, updated the same workbook and can explain why the two reports differ. · [`CAPSTONE.en.md`](CAPSTONE.en.md)
-- [ ] **Track B Capstone** — I built a comparison tool and tested approval and recovery. Someone else can reproduce my results. · [`CAPSTONE.en.md`](CAPSTONE.en.md)
+- [ ] **Track A Capstone** — I checked both batches and the product pages, updated the same workbook and can explain why the two weekly reports differ. [Track A](CAPSTONE.en.md#track-a-project)
+- [ ] **Track B Capstone** — My price comparison tool waits for approval before editing the workbook. I can restore the last copy if an update fails. Someone else can repeat the steps and get the same result. [Track B](CAPSTONE.en.md#track-b-project)
 
 ---
 
@@ -82,10 +91,10 @@ Rate your finished project using the four-level rubric. See [`CAPSTONE.en.md`](C
 
 If you’d like a suggested order, start here.
 
-Start with `Stage 0 → Stage 1 → Stage 2`, then choose a track.
+Using a terminal or building a tool? Start with `Stage 0 → Stage 1 → Stage 2`, then choose a track.
 
-- **Track A** follows `A1 → A2 → Stage 5 → A3 → Stage 8`. You can start the capstone after A3. Stage 8 is recommended.
-- **Track B** follows `Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → 7.5 → 8`. Be sure to complete Stage 7.5 for the capstone.
+- **Track A** (terminal) follows `A1 → A2 → Stage 5 → A3 → Stage 8`. You can start the capstone after A3. Stage 8 is recommended.
+- **Track B** follows `Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → 7.5 → 8`. Stage 7.5 is optional. You can go straight to Stage 8 and still do the capstone.
 
 Then try a role-specific exercise and explore the [Capstone](CAPSTONE.en.md).
 

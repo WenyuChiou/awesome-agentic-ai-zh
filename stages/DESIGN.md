@@ -11,7 +11,7 @@
 - 共用基礎：`Stage 0 → Stage 1 → Stage 2`。
 - Track A 建議順序：`A1 → A2 → Stage 5（只讀 Track A 核心 5.1–5.4）→ A3 → Stage 8`。
 - Track B：`Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 7.5 → Stage 8`。
-- Track A 做完 A3 就能開始 Capstone；Stage 8 建議完成，但不擋入場。
+- Track A 只用 App 的讀者，先做提醒練習，核對原句、缺漏、權限和未送出狀態。用終端機則先通過共用基礎、A1、A2、Stage 5 核心和 A3 自評。兩種方式都能做同一份 Capstone，Stage 8 建議選修。
 
 README、PROGRESS、CAPSTONE、章節頁首、章末下一站與路線圖必須使用同一順序。先改可存取的文字與測試，再重畫圖片；圖片不能成為唯一導航。
 
@@ -19,7 +19,7 @@ README、PROGRESS、CAPSTONE、章節頁首、章末下一站與路線圖必須�
 
 - README 幫讀者選擇起點。可見主線固定為「AI Agent 定義與學習目標 → 選擇使用或打造 Agent → 課程地圖 → 五個角色練習 → 三步學法（先看目標、跑一次、只改一處再試）→ 常用學習資源 → 貢獻、重要啟發、支持與聯絡、Star 歷史、License」。圖片只整理關係，不能取代文字導航。
 - 全站順序必須直接可見：共用 `Stage 0 → 1 → 2`；Track A 是 `A1 → A2 → Stage 5（5.1–5.4）→ A3 → Stage 8`；Track B 是 `Stage 3 → 4 → 5 → 6 → 7 → 7.5 → 8`。Stage 4 與 Stage 7 使用本文件固定的完整章名。
-- README 不重複章節內的五層工程解釋、完整工具清單或易變的 project／練習數量。Stage 0 是準備關，熟悉工具的讀者可直接自評。Stage 1–8 是八個主題。Stage 7.5 可選讀，Track B 結業專題要求通過這一站的自評。
+- README 不重複章節內的五層工程解釋、完整工具清單或易變的 project／練習數量。Stage 0 是準備關，熟悉工具的讀者可直接自評。Stage 1–8 是八個主題。Stage 7.5 選修。結業專題二選一。Track A 完成 App 提醒核對練習或終端機課程 A3 後，用助手查價、更新同一份 Excel 和兩版週報。Track B 在 Stage 8 後，用程式比價並驗證核准和復原。信箱串接、排程、資料庫與進階分工都不列為結業條件。首頁和進度表分別連至 `#track-a-project` 與 `#track-b-project`。
 - Track、Stage、角色路線、Capstone、學習方法、10 個精選學習入口、五星優先順序、重要啟發與聯絡保持可見。10 個入口使用三個真正的 HTML rowgroup，`rowspan` 為 `3／3／4`；星等表示學習優先順序，不是 GitHub 排名。
 - 只有下載到本機、查天氣的跨章例子、時間估算、完整貢獻方式與自動檢查、貢獻者與引用格式使用五個預設關閉的 `<details markdown="1">`。重複內容要合併或移到專門頁面。
 - 繁中先定稿，再同步英文與簡中。三語的順序、連結、星等、時程、安全邊界與服務承諾一致；主 README 不先放尚未驗證的付費服務入口。

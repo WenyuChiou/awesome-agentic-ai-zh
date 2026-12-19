@@ -94,7 +94,11 @@ hide:
 
 让助手先查气温，再写一条天气通知，等你确认后才发送。这一连串步骤就是**工作流程（Workflow）**。
 
-想做结业项目？选 Track A，先通过共用基础、A1、A2、Stage 5 核心和 A3 的自我检查。选 Track B，请通过 Stage 0–8 的自我检查，包含 Stage 7.5。[查看结业项目的条件](CAPSTONE.zh-Hans.md)
+**结业项目选一条路线就好。**
+
+[Track A · 用助手整理报价](CAPSTONE.zh-Hans.md#track-a-project)　用 App 做完提醒练习，就能开始。用终端则先通过共用基础、A1、A2、Stage 5 核心和 A3 的自评。
+
+[Track B · 做一个比价工具](CAPSTONE.zh-Hans.md#track-b-project)　完成 Stage 0–8 主线就可以开始。Stage 7.5 选修。
 
 [看完整插图](resources/diagrams/banner.zh-Hans.png)
 
