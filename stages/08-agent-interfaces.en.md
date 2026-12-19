@@ -109,7 +109,7 @@ What information is missing? If the notice gives the time, stop there. Otherwise
 
 | Task | Tool or environment | Stopping point |
 |:---|:---|:---|
-| Find a public timetable | Search or Fetch | Give the time and source. |
+| Find a public timetable | **Search** or **Fetch** | Give the time and source. |
 | Select a date | Browser Use | List times. Leave registration alone. |
 | Compare with a desktop calendar | Computer Use | Read only that date. Add nothing. |
 | Try a timetable script | Sandbox | Use practice files and check the result. |
@@ -375,7 +375,7 @@ Check versions and permissions. Set timeouts, step limits and approval rules. Re
 
 <a id="exercise-3-both-tracks-run-agent-code-with-e2b"></a>
 
-**Optional.** Prepare a timetable in a comma-separated values (CSV) file and a plotting script. Give the sandbox only the read-only timetable, script and output folder. Disable networking and leave out credentials. Verify the sandbox run in the log and retrieve only the plot and log.
+**Optional.** Prepare a timetable in a **comma-separated values (CSV)** file and a plotting script. Give the sandbox only the read-only timetable, script and output folder. Disable networking and leave out credentials. Verify the sandbox run in the log and retrieve only the plot and log.
 
 <a id="exercise-4-complete-action-loop"></a>
 
@@ -409,7 +409,13 @@ In Amazon v. Perplexity, the [district court’s preliminary injunction](https:/
 
 ## 🎯 Featured Projects and Learning Resources
 
-For clicks, start with the first two guides. For a browser connection, see Playwright MCP. For running code, try E2B.
+Start with one question.
+
+- How does an assistant use the desktop? See [Anthropic Computer Use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool).
+- Can it pick a class date? See [Anthropic Browser Use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool) or connect a browser with [Playwright MCP](https://github.com/microsoft/playwright-mcp).
+- How can I keep code away from my files? See [OpenAI’s sandbox guide](https://openai.github.io/openai-agents-python/sandbox/guide/) or [E2B](https://github.com/e2b-dev/E2B).
+- Can it finish a long sequence of tasks? See [OSWorld 2.0](https://osworld-v2.xlang.ai/).
+- Can text on a page mislead the assistant? See [Brave’s example](https://brave.com/blog/indirect-prompt-injection/).
 
 Before comparing OSWorld scores, check the tasks, what counts as success, the step limit and the harness.
 

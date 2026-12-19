@@ -107,7 +107,7 @@
 
 | 你要做什么 | 用什么 | 做到哪里就停 |
 |:---|:---|:---|
-| 找公开课表 | 搜索（Search）或读取网页（Fetch） | 找到时间，附上来源。 |
+| 找公开课表 | **搜索（Search）** 或 **读取网页（Fetch）** | 找到时间，附上来源。 |
 | 选日期查场次 | Browser Use | 列出时段，不报名。 |
 | 对照桌面日历 | Computer Use | 只看指定日期，不添加活动。 |
 | 试用整理课表的程序 | Sandbox | 只放练习文件，核对结果。 |
@@ -369,7 +369,7 @@ print("policy checks passed")
 
 <a id="练习-3两-track使用-e2b-运行智能体代码"></a>
 
-**选做。** 准备一份用逗号分隔字段的课表（Comma-Separated Values，CSV）和画图程序。沙箱里只放只读课表、程序和输出文件夹。关闭网络，不放账号密码。从记录确认程序在沙箱内运行，只取回图片和记录。
+**选做。** 准备一份课表，字段之间用逗号隔开。这种格式叫 **逗号分隔值（Comma-Separated Values，CSV）**。再准备一个画图程序。沙箱里只放只读课表、程序和输出文件夹。关闭网络，不放账号密码。从记录确认程序在沙箱内运行，只取回图片和记录。
 
 <a id="练习-4完整-action-loop"></a>
 
@@ -403,7 +403,13 @@ print("policy checks passed")
 
 ## 🎯 精选 Projects 与学习资源
 
-先挑一个问题。想知道助手怎么点按钮，从前两份文档开始。想接上浏览器，看 Playwright MCP。想试运行程序，看 E2B。
+先选一个你想解决的问题。
+
+- 想看助手怎么操作桌面？看 [Anthropic Computer Use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool)。
+- 想让助手选上课日期？先看 [Anthropic Browser Use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool)，或用 [Playwright MCP](https://github.com/microsoft/playwright-mcp) 连接浏览器。
+- 想把程序和自己的文件隔开？看 [OpenAI 沙箱指南](https://openai.github.io/openai-agents-python/sandbox/guide/) 或 [E2B](https://github.com/e2b-dev/E2B)。
+- 想知道助手能不能做完一连串任务？看 [OSWorld 2.0](https://osworld-v2.xlang.ai/)。
+- 网页上的文字会不会误导助手？看 [Brave 的例子](https://brave.com/blog/indirect-prompt-injection/)。
 
 比较 OSWorld 分数前先问，做的是同一批任务吗？怎样算完成？能走几步？用哪套执行框架？
 

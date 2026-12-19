@@ -402,6 +402,12 @@ def test_resources_keep_ordered_urls_ratings_and_real_rowgroups() -> None:
         assert len(tables) == 1
         table = tables[0]
         heading_index = text.index(RESOURCE_HEADINGS[locale])
+        visible = _without_details(text[:heading_index])
+        picks = visible.split('id="s8-picks"', 1)[1]
+        choices = [line for line in picks.splitlines() if line.startswith("- ")]
+        assert len(choices) == 5
+        for choice in choices:
+            assert any(f"]({url})" in choice for url, _ in RESOURCE_PAIRS), choice
         table_index = text.index(table)
         checked_index = text.index("<small>", heading_index)
         assert heading_index < table_index < table_index + len(table) < checked_index
