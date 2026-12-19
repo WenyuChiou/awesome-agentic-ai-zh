@@ -15,6 +15,16 @@ python starter.py
 python starter.py score
 ```
 
+<details markdown="1">
+<summary>macOS / Linux</summary>
+
+```bash
+python3 starter.py
+python3 starter.py score
+```
+
+</details>
+
 对照 [E08](../materials/zh-Hans/batch-1/E08.txt)。甲家每个 U 盘从 90 降到 85 元，120 个含运费共 **10,500 元新台币**。乙家的 `B_total` 还是 `null`，这正是第一题要补的地方。沿用上周表格的基准做法答对 **2/5**，初始程序答对 **4/5**。
 
 先保存这次的分数。等会儿改完程序，再跑一次就知道差在哪儿了。
@@ -22,19 +32,36 @@ python starter.py score
 ## 先补乙家的报价
 
 1. 在 `quote_rules.py` 找到两个 `TODO`。读 [E10](../materials/zh-Hans/batch-1/E10.txt)，计算整盒数和含运费的总额。只说发货时，到货栏留空。
-2. 再运行 `python starter.py preview --batch 2`。这条命令会一起读取两批邮件。打开 [E18](../materials/zh-Hans/batch-2/E18.txt)。乙家后来保证几点能送到？让新版保留原价，更新到货时间。日期用台北时间 `YYYY-MM-DD HH:MM`。
-3. 改 `VERSION` 后运行 `python starter.py score --trials 2`，保存输出。逐题对照预期、实际结果和 `regression`，记下失败原因与修改内容。重复运行固定规则可以检查一致性。
-4. 改好程序，先保存这一版，再运行 `python starter.py score --split final`。最后 3 题各用一组新邮件。题目是公开的，如果看过题目才改程序，就换新题再测。这 8 题只评程序规则。
+2. 再运行 `python starter.py preview --batch 2`（macOS / Linux 用 `python3 starter.py preview --batch 2`）。这条命令会一起读取两批邮件。打开 [E18](../materials/zh-Hans/batch-2/E18.txt)。乙家后来保证几点能送到？让新版保留原价，更新到货时间。日期用台北时间 `YYYY-MM-DD HH:MM`。
+3. 改 `VERSION` 后运行 `python starter.py score --trials 2`（macOS / Linux 用 `python3 starter.py score --trials 2`），保存输出。逐题对照预期、实际结果和 `regression`，记下失败原因与修改内容。重复运行固定规则可以检查一致性。
+4. 改好程序，先保存这一版，再运行 `python starter.py score --split final`（macOS / Linux 用 `python3 starter.py score --split final`）。最后 3 题各用一组新邮件。题目是公开的，如果看过题目才改程序，就换新题再测。这 8 题只评程序规则。
 
 ## 先拒绝一次，再试着批准
 
+第一次安装软件包？先关闭 Excel。在这个文件夹里创建独立的 Python 环境。后面都用同一个终端。
+
 ```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 python -m pip install openpyxl==3.1.5
 python starter.py stage
 python starter.py approve
 ```
 
-先关闭 Excel。这个练习同时只让一个人操作。`stage` 会把甲家的版本、单价、来源和核对时间列在 `.cache/review.json`。
+<details markdown="1">
+<summary>macOS / Linux</summary>
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install openpyxl==3.1.5
+python3 starter.py stage
+python3 starter.py approve
+```
+
+</details>
+
+这个练习同时只让一个人操作。`stage` 会把甲家的版本、单价、来源和核对时间列在 `.cache/review.json`。
 
 1. 先按 Enter 拒绝。检查原表有没有变。
 2. **试一次中断。** 把 `.cache/review.json` 改名为 `paused.json`，再运行 `python starter.py approve`。找不到原清单时，程序应该停下来，不能写表。记下错误信息。
@@ -65,6 +92,17 @@ ollama pull qwen3.5:4b
 python starter.py suggest
 ```
 
+<details markdown="1">
+<summary>macOS / Linux</summary>
+
+```bash
+python3 -m pip install -r requirements.txt
+ollama pull qwen3.5:4b
+python3 starter.py suggest
+```
+
+</details>
+
 先启动 Ollama。离线流程和本地模型每次与全程的模型 API 费均为 $0，下载、计算与电力另计。
 
 </details>
@@ -77,6 +115,38 @@ python starter.py suggest
 **费用估算**　一轮只调用一次。假设输入 500、输出 512 个 token，单次约 US$0.000306，整轮也是 US$0.000306。按 [Anthropic 标准费率](https://platform.claude.com/docs/en/about-claude/pricing)，输入不超过 100,000 个 token 时，每百万输入 US$0.10、输出 US$0.50。
 
 <small>Anthropic 模型代号与费率核查 · 2026-12-19 UTC</small>
+
+只有你同意发送练习文本，也已设置好环境变量时，才执行这两行。
+
+```powershell
+python -m pip install -r requirements.txt
+python starter_anthropic.py
+```
+
+<details markdown="1">
+<summary>macOS / Linux</summary>
+
+```bash
+python3 -m pip install -r requirements.txt
+python3 starter_anthropic.py
+```
+
+</details>
+
+</details>
+
+```powershell
+python test.py
+python test_anthropic.py
+```
+
+<details markdown="1">
+<summary>macOS / Linux</summary>
+
+```bash
+python3 test.py
+python3 test_anthropic.py
+```
 
 </details>
 

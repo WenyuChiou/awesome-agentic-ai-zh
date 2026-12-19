@@ -15,6 +15,16 @@ python starter.py
 python starter.py score
 ```
 
+<details markdown="1">
+<summary>macOS / Linux</summary>
+
+```bash
+python3 starter.py
+python3 starter.py score
+```
+
+</details>
+
 Check [E08](../materials/en/batch-1/E08.txt). A cut the unit price from TWD 90 to 85. With shipping, 120 drives cost **TWD 10,500**. The first task is to fill in `B_total`, which is still `null`. Carrying last week's table forward passes **2/5** cases. The starter passes **4/5**.
 
 Save this score so you can see what changes after your edits.
@@ -22,19 +32,36 @@ Save this score so you can see what changes after your edits.
 ## Complete B's quote
 
 1. Find both `TODO` comments in `quote_rules.py`. Use [E10](../materials/en/batch-1/E10.txt) to calculate whole boxes and total cost including shipping. Keep arrival blank if the message only promises shipment.
-2. Run `python starter.py preview --batch 2`. The command reads both batches together. Check [E18](../materials/en/batch-2/E18.txt). When did B later promise delivery? Keep the original total and update arrival in Taipei time using `YYYY-MM-DD HH:MM`.
-3. Change `VERSION`, run `python starter.py score --trials 2` and save the output. Check expected and actual results and `regression` for each case. Record the cause of each failure and the fix. Repeating fixed rules checks consistency.
-4. Save your version before running `python starter.py score --split final`. Each of the last 3 cases uses new messages. They’re public, so replace any case you used to tune your rules. All 8 cases test rules only.
+2. Run `python starter.py preview --batch 2` (macOS / Linux: `python3 starter.py preview --batch 2`). The command reads both batches together. Check [E18](../materials/en/batch-2/E18.txt). When did B later promise delivery? Keep the original total and update arrival in Taipei time using `YYYY-MM-DD HH:MM`.
+3. Change `VERSION`, run `python starter.py score --trials 2` (macOS / Linux: `python3 starter.py score --trials 2`) and save the output. Check expected and actual results and `regression` for each case. Record the cause of each failure and the fix. Repeating fixed rules checks consistency.
+4. Save your version before running `python starter.py score --split final` (macOS / Linux: `python3 starter.py score --split final`). Each of the last 3 cases uses new messages. They’re public, so replace any case you used to tune your rules. All 8 cases test rules only.
 
 ## Reject once, then approve
 
+Close Excel first. Create a separate Python environment in this folder. Keep using the same terminal for the remaining steps.
+
 ```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 python -m pip install openpyxl==3.1.5
 python starter.py stage
 python starter.py approve
 ```
 
-Close Excel first. Only one person should edit this practice file. The `stage` command lists A’s revision, unit price, source and check time in `.cache/review.json`.
+<details markdown="1">
+<summary>macOS / Linux</summary>
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install openpyxl==3.1.5
+python3 starter.py stage
+python3 starter.py approve
+```
+
+</details>
+
+Only one person should edit this practice file. The `stage` command lists A’s revision, unit price, source and check time in `.cache/review.json`.
 
 1. Press Enter to reject. Check that the original workbook has not changed.
 2. **Simulate an interruption.** Rename `.cache/review.json` to `paused.json`. Run `python starter.py approve`. With the plan missing, the program should stop without writing. Record the error.
@@ -65,6 +92,17 @@ ollama pull qwen3.5:4b
 python starter.py suggest
 ```
 
+<details markdown="1">
+<summary>macOS / Linux</summary>
+
+```bash
+python3 -m pip install -r requirements.txt
+ollama pull qwen3.5:4b
+python3 starter.py suggest
+```
+
+</details>
+
 Start Ollama first. Model API fees are $0 per run and for the full offline or local exercise. Downloads, computing and electricity have separate costs.
 
 </details>
@@ -77,6 +115,38 @@ Install `requirements.txt` and set the `ANTHROPIC_API_KEY` environment variable.
 **Example cost**　At 500 input and 512 output tokens, one call costs about US$0.000306. One comparison uses one call, so the total is US$0.000306. [Anthropic’s standard rates](https://platform.claude.com/docs/en/about-claude/pricing) for prompts up to 100,000 tokens are US$0.10 per million input tokens and US$0.50 per million output tokens.
 
 <small>Anthropic model ID and rates checked · 2026-12-19 UTC</small>
+
+Only run these commands if you agree to share the practice text and have already set the environment variable.
+
+```powershell
+python -m pip install -r requirements.txt
+python starter_anthropic.py
+```
+
+<details markdown="1">
+<summary>macOS / Linux</summary>
+
+```bash
+python3 -m pip install -r requirements.txt
+python3 starter_anthropic.py
+```
+
+</details>
+
+</details>
+
+```powershell
+python test.py
+python test_anthropic.py
+```
+
+<details markdown="1">
+<summary>macOS / Linux</summary>
+
+```bash
+python3 test.py
+python3 test_anthropic.py
+```
 
 </details>
 
