@@ -78,10 +78,10 @@ Once you can check a draft, [try the quote project](CAPSTONE.en.md#track-a-proje
 
 ## Capstone
 
-Choose one track for your capstone. [See the brief and self-checks](CAPSTONE.en.md)
+Choose one track for your capstone. [See the project brief and scoring rubrics](CAPSTONE.en.md)
 
-- [ ] **Track A Capstone** — I checked both batches and the product pages, updated the same workbook and can explain why the two reports differ. [Track A](CAPSTONE.en.md#track-a-project)
-- [ ] **Track B Capstone** — My comparison tool waits for approval before editing the workbook. I can restore the last copy if an update fails. Someone else can repeat the steps and get the same result. [Track B](CAPSTONE.en.md#track-b-project)
+- [ ] **Track A Capstone** — I checked both batches and the product pages, updated the same workbook and can explain why the two weekly reports differ. [Track A](CAPSTONE.en.md#track-a-project)
+- [ ] **Track B Capstone** — My price comparison tool waits for approval before editing the workbook. I can restore the last copy if an update fails. Someone else can repeat the steps and get the same result. [Track B](CAPSTONE.en.md#track-b-project)
 
 ---
 
