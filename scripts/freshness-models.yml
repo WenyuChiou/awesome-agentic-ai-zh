@@ -15,10 +15,13 @@ stage01_fact_pack:
   provider_updates:
     claude_fable_mythos: '2026-11-09'
     gpt: '2026-11-19'
-    gpt_astra63: '2026-12-11'
+    gpt_astra63: '2026-12-19'
     kimi: '2026-10-26'
     gemini: '2026-10-29'
     gemini_hydrogen: '2026-11-15'
+    gemini_helium: '2026-12-19'
+    gemini_live_1: '2026-12-19'
+    gemini_argon_routing: '2026-12-19'
     gemini_carbon: '2026-11-19'
     gemini_neon: '2026-11-19'
     gemini_deprecation_and_voice: '2026-12-03'
@@ -36,6 +39,14 @@ stage01_fact_pack:
     cloudflare_clef: '2026-10-23'
   scope: ['models', 'pricing', 'availability', 'deprecations', 'model-lifecycle']
   official_sources:
+    gemini_helium: 'https://aistudio.google.com/docs/changelog#12-18-2026'
+    gemini_helium_limits: 'https://aistudio.google.com/docs/latest-model'
+    gemini_helium_pricing: 'https://aistudio.google.com/docs/pricing#gemini-helium'
+    antigravity_models: 'https://antigravity.google/docs/models/'
+    gemini_argon_routing: 'https://aistudio.google.com/docs/changelog#12-15-2026'
+    gemini_helium_app: 'https://antigravity.google/blog/gemini-helium-in-google-antigravity/'
+    gemini_live_1: 'https://aistudio.google.com/docs/changelog#12-16-2026'
+    gemini_live_1_pricing: 'https://aistudio.google.com/docs/pricing#gemini-live-1'
     gemini_hydrogen: 'https://aistudio.google.com/docs/models/gemini-4-hydrogen'
     gemini_hydrogen_pricing: 'https://aistudio.google.com/docs/pricing#gemini-4-hydrogen'
     gemini_hydrogen_migration: 'https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen'
@@ -128,6 +139,20 @@ stage01_fact_pack:
     grok: 'https://docs.x.ai/developers/pricing'
     mimo: 'https://mimo.mi.com/models/en-US/mimo-v2.6-pro'
   model_updates:
+    gemini_helium:
+      status: 'stable'
+      api_model_id: 'gemini-helium'
+      general_access_date: '2026-12-18'
+      free_tier: true
+      unified_api_context: '1M'
+      default_per_request: '64K'
+      antigravity_context: '512K'
+      cache: 'implicit only'
+      standard_usd_per_million: {input: 1.50, cached_input: 0.075, output: 7.50}
+    gemini_live_1:
+      status: 'stable'
+      api_model_id: 'gemini-live-1'
+      general_access_date: '2026-12-16'
     gpt_astra63:
       status: 'available'
       api_model_id: 'gpt-6.3-astra'
@@ -780,6 +805,8 @@ current_frontier_models:
     - "Jev 1.13 / jev-1.13.0 (official model; service in early access)"
     - "Jev 1.14 / jev-1.14.0 (Preview; jev-preview, not jev-latest)"
   google_gemini:
+    - "Gemini Helium"
+    - "Gemini Live 1"
     - "Gemini 4 Hydrogen"
     - "Gemini 4 Neon"
     - "Gemini 4 Carbon"
@@ -908,7 +935,7 @@ stale_patterns:
   - pattern: 'Gemini 3\.5 (Flash|Pro)'
     include_files: ['stages/01-llm-basics.md']
     qualifier_terms: ['前身', '歷史', '历史', '舊版', '旧版', 'legacy', 'historical', 'replaced', 'superseded']
-    note: 'Stage 01 starts its Gemini model picker with Gemini 4 Hydrogen'
+    note: 'Stage 01 starts its Gemini model picker with Gemini Helium'
 
   - pattern: 'GLM-5\.2'
     include_files: ['stages/01-llm-basics.md']

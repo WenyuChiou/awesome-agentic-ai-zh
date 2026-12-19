@@ -800,7 +800,7 @@ print(msg.usage)
 | :--- | :--- |
 | <a href="#user-content-model-family-claude"><strong>Claude Haiku 5.5</strong></a> · <a href="#user-content-model-family-claude"><strong>Claude Opus 5.5</strong></a> | Haiku 可用来做本章练习。较难的任务再比较 Opus（高阶）。 |
 | <a href="#user-content-model-family-gpt"><strong>GPT-6.2 Sol</strong></a> · <a href="#user-content-model-family-gpt"><strong>GPT-6.3 Astra</strong></a> | 一般任务可以先试 Sol。较难的任务再比较 Astra（高阶）。 |
-| <a href="#user-content-model-family-gemini"><strong>Gemini 4 Hydrogen</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Neon</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Carbon</strong></a> | 先查模型支持哪些输入。较难的任务再比较 Carbon（高阶）。 |
+| <a href="#user-content-model-family-gemini"><strong>Gemini Helium</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Neon</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Carbon</strong></a> | 整理文档或运行小任务，先试 Helium。复杂的程序再比较 Neon 和 Carbon。 |
 | <a href="#user-content-model-family-kimi"><strong>Kimi K3.1 Pro</strong></a> | 需要读长文档时，先查输入上限。 |
 | <a href="#user-content-model-family-qwen"><strong>Qwen4-Max</strong></a> | Qwen 家族的云端版本。 |
 | <a href="#user-content-model-family-deepseek"><strong>DeepSeek V4.1 Flash</strong></a> | DeepSeek 家族的云端版本。 |
@@ -1004,7 +1004,7 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
   </tbody>
 </table>
 
-<small>核查日期 · 2026-12-11 UTC · Astra 6.3 API 与价格 · 其他 GPT 型号 2026-10-26／2026-11-19 UTC</small>
+<small>核查日期 · 2026-12-19 UTC · Astra 6.3 API 与价格 · 其他 GPT 型号 2026-10-26／2026-11-19 UTC</small>
 
 </details>
 
@@ -1016,25 +1016,29 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
 <table data-model-family="Gemini" align="center">
   <thead><tr><th scope="col">字段</th><th scope="col">内容</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">目前推荐型号</th><td>Gemini 4 Hydrogen（<code>gemini-4-hydrogen</code>）</td></tr>
-    <tr><td>Gemini 4 Neon（<code>gemini-4-neon</code>）</td></tr>
-    <tr><td>Gemini 4 Carbon（<code>gemini-4-carbon</code>）</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">目前推荐型号</th><td>Gemini Helium<br /><code>gemini-helium</code></td></tr>
+    <tr><td>Gemini 4 Hydrogen<br /><code>gemini-4-hydrogen</code></td></tr>
+    <tr><td>Gemini 4 Neon<br /><code>gemini-4-neon</code></td></tr>
+    <tr><td>Gemini 4 Carbon<br /><code>gemini-4-carbon</code></td></tr>
     <tr><td>Gemini 3.8 Flash</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">状态</th><td>Hydrogen：stable。AI Studio／Gemini API 有免费与付费层。配额因 project、model 与 tier 而异。账号可用性须另查。</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">状态</th><td>Helium 自 2026-12-18 正式开放。Google AI Studio 和 Gemini API 都有免费和付费方案。</td></tr>
+    <tr><td>Hydrogen：stable。AI Studio／Gemini API 有免费与付费层。配额因 project、model 与 tier 而异。账号可用性须另查。</td></tr>
     <tr><td>Neon／Carbon：正式可用，无免费层。Carbon 自 2026-11-10 开放付费 API。</td></tr>
     <tr><td>Flash：正式可用。</td></tr>
-    <tr><td>退场提醒。 Google 已宣布停用 Gemini 4 Argon（<code>gemini-4-argon</code>）。从 2026-12-15 起，AI Studio 不再提供该选项。旧 API 请求会转到 Gemini 4 Carbon，并按 Carbon 计费。<a href="https://aistudio.google.com/docs/changelog#12-01-2026">官方迁移公告</a></td></tr>
+    <tr><td>Gemini 4 Argon 已弃用。自 2026-12-15 起，旧项目调用 <code>gemini-4-argon</code> 会转到 Gemini 4 Carbon。费用按 Carbon 计算。新项目无法使用旧代号。 <a href="https://aistudio.google.com/docs/changelog#12-15-2026">官方迁移公告</a></td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Context</th><td>Flash：1,048,576 context／65,536 最大输出。</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Context</th><td>用 Gemini API 调用 Helium 时，输入和输出共用 1M token。每次回复默认最多输出 64K。Antigravity 里的 Helium 上下文上限为 512K token。</td></tr>
+    <tr><td>Flash：1,048,576 context／65,536 最大输出。</td></tr>
     <tr><td>Carbon：输入与输出共用 1,048,576 token。默认同步输出上限 65,536。</td></tr>
     <tr><td>Neon：输入与输出共用 1,048,576 token。默认同步输出上限 65,536。</td></tr>
     <tr><td>Hydrogen：1,048,576 tokens 为输入、thinking 与输出共用的统一窗口。默认同步上限 65,536 含 thinking＋输出。Long decode 须提高 max_output_tokens。配合 background execution 或 client-side continuation。仍受共用窗口限制。</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">价格或授权</th><td>Standard API，每百万 token（US$）。按各行标示读取价格。</td></tr>
+    <tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">价格或授权</th><td>Helium Standard（美元／百万 token）输入 $1.50。输出 $7.50（含思考用量，thinking）。读取自动缓存 $0.075。</td></tr>
+    <tr><td>Standard API，每百万 token（US$）。按各行标示读取价格。</td></tr>
     <tr><td>Hydrogen Standard：每百万 tokens 输入／输出（含 thinking）$1.50/$7.50。隐式缓存输入 $0.075。工具费另计。</td></tr>
     <tr><td>Neon：输入／缓存／输出 $3/$0.15/$15。</td></tr>
     <tr><td>Carbon 至 2026-11-30：输入／缓存／输出 $2/$0.10/$10。</td></tr>
@@ -1042,26 +1046,29 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
     <tr><td>每百万 token，US$。Flash：2026-12-31 前输入／输出 $0.75/$3.75。</td></tr>
   </tbody>
   <tbody data-field="use">
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">适合做什么</th><td>Hydrogen：多模态输入、文本输出。支持 function calling 与 structured outputs。作为 Agent 比较选项。官方动态／未实测参考。</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">适合做什么</th><td>Helium 适合整理多份文档，或让几个助手同时处理不同的小任务。</td></tr>
+    <tr><td>Hydrogen：多模态输入、文本输出。支持 function calling 与 structured outputs。作为 Agent 比较选项。官方动态／未实测参考。</td></tr>
     <tr><td>Carbon 适合长时间、多步骤的编程工作。</td></tr>
     <tr><td>Neon 适合较复杂的编程或分析，兼顾完成速度。</td></tr>
     <tr><td>Flash 用于多模态与 Agent 练习。</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">限制</th><td>需要长输出时，先查型号是否支持 long decode 与 1M 共用窗口。</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">限制</th><td>Helium 只支持自动缓存。上面的 API 价格和 Antigravity 方案分开计算。</td></tr>
+    <tr><td>需要长输出时，先查型号是否支持 long decode 与 1M 共用窗口。</td></tr>
     <tr><td>Carbon／Neon 只支持自动缓存。输出费含推理 token，工具可能另计费。</td></tr>
     <tr><td>本章仍先用本机模型练习。</td></tr>
     <tr><td>Hydrogen 仅支持 implicit caching。不支持 explicit caching、Live API 或图片／音频生成。免费层内容可用于产品改进。Standard 付费层不使用，详见条款。</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">官方来源</th><td><a href="https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash">Gemini 3.8 Flash</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing">Gemini API 定价</a></td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">官方来源</th><td><a href="https://aistudio.google.com/docs/changelog#12-18-2026">Helium</a> · <a href="https://aistudio.google.com/docs/latest-model">容量</a> · <a href="https://aistudio.google.com/docs/pricing#gemini-helium">API 价格</a> · <a href="https://antigravity.google/docs/models/">Antigravity</a></td></tr>
+    <tr><td><a href="https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash">Gemini 3.8 Flash</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing">Gemini API 定价</a></td></tr>
     <tr><td><a href="https://aistudio.google.com/docs/models/gemini-4-carbon">Carbon 规格</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/">正式开放</a></td></tr>
     <tr><td><a href="https://aistudio.google.com/docs/models/gemini-4-neon">Neon 规格</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/">发布公告</a></td></tr>
     <tr><td><a href="https://aistudio.google.com/docs/models/gemini-4-hydrogen">Hydrogen specs</a> · <a href="https://aistudio.google.com/docs/pricing#gemini-4-hydrogen">Hydrogen pricing</a> · <a href="https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen">Hydrogen migration</a> · <a href="https://aistudio.google.com/docs/terms">Terms</a> · <a href="https://aistudio.google.com/docs/rate-limits">Rate limits</a> · <a href="https://aistudio.google.com/docs/long-decode">Long decode</a></td></tr>
   </tbody>
 </table>
 
-<small>核查日期 · Gemini 家族 2026-10-29 UTC · Hydrogen 2026-11-15 UTC · Neon／Carbon 2026-11-19 UTC · Argon 退役与语音模型 2026-12-03 UTC</small>
+<small>核查日期 · Gemini 家族 2026-10-29 UTC · Hydrogen 2026-11-15 UTC · Neon／Carbon 2026-11-19 UTC · Gemini 4 Live 2026-12-03 UTC · Helium / Antigravity / Argon / Live 1 2026-12-19 UTC</small>
 
 </details>
 
@@ -1510,7 +1517,7 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
 
 </details>
 
-想做会听、能实时用声音回答的 Agent，可选读 [Gemini 4 Live](https://aistudio.google.com/docs/models/gemini-4-live)。要做实时语音翻译，另看 [Gemini 4 Live Translate](https://aistudio.google.com/docs/models/gemini-4-live-translate)。两者使用 Live API，运行前先看[官方价格](https://aistudio.google.com/docs/pricing#gemini-4-live)。
+想让助手听你说话、直接用语音回答？先看[Gemini Live 1](https://aistudio.google.com/docs/changelog#12-16-2026) (`gemini-live-1`) · [Live 1 价格](https://aistudio.google.com/docs/pricing#gemini-live-1)。已有程序仍可用[Gemini 4 Live](https://aistudio.google.com/docs/models/gemini-4-live)。实时翻译另看[Gemini 4 Live Translate](https://aistudio.google.com/docs/models/gemini-4-live-translate)。
 
 **API 与决策模型选读**：完成一般请求后，再按任务需求比较。
 
