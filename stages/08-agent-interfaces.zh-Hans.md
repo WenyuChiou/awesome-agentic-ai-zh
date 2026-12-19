@@ -35,6 +35,7 @@
 - 判断什么时候只要读文本，什么时候得操作画面。
 - 说清楚助手可以做什么，哪一步一定要停。
 - 根据截图和操作记录，核对助手实际做了什么。
+- 比较两个助手的分数前，先核对题目、计分方式、步数上限和操作规则。
 
 ## 🚪 进入条件
 
@@ -119,7 +120,7 @@
 
 看图时记得把两个问题分开。前三项是“用什么工具”，沙箱回答的是“在哪里运行”。浏览器也能放进沙箱。
 
-例如，**模型上下文协议（Model Context Protocol，MCP）** 是助手跟工具沟通的规则。**Playwright MCP** 用这套规则把浏览器接入助手。你不用先安装它。
+例如，[**模型上下文协议（Model Context Protocol，MCP）**](https://modelcontextprotocol.io/specification) 是助手跟工具沟通的规则。[**Playwright MCP**](https://github.com/microsoft/playwright-mcp) 用这套规则把浏览器接入助手。你不用先安装它。
 
 再看“星期六”这个按钮。**无障碍树**让助手找到它，**执行框架**检查能不能按，**沙箱**限制浏览器能接触哪些数据。
 
@@ -142,6 +143,8 @@ OpenAI 的 Responses API 使用 <code>tools=[{"type": "computer"}]</code>。一�
 </details>
 
 <a id="为什么-osworld-数据差异巨大理解-benchmark-规范"></a>
+
+怎么比较两个助手操作电脑的能力？可以让它们做同一组任务，再看完成得怎么样。这叫**基准测试（benchmark）**。[**OSWorld**](https://github.com/xlang-ai/OSWorld) 就是一套这样的桌面测试。
 
 <details markdown="1">
 <summary>📏 怎样看懂 OSWorld 的分数？</summary>
@@ -402,7 +405,7 @@ print("policy checks passed")
 
 先挑一个问题。想知道助手怎么点按钮，从前两份文档开始。想接上浏览器，看 Playwright MCP。想试运行程序，看 E2B。
 
-想比较工具表现，再看 **OSWorld**。它用一组桌面任务来测试助手，这类测试叫**基准测试（benchmark）**。比较分数前先问，做的是同一批任务吗？怎样算完成？能走几步？用哪套执行框架？
+比较 OSWorld 分数前先问，做的是同一批任务吗？怎样算完成？能走几步？用哪套执行框架？
 
 <a id="-常用工具推荐按用途分类"></a>
 <a id="-精选项目模板--sdk--工具合集"></a>
@@ -479,6 +482,7 @@ Voice agent 让模型听与说；VLA（Vision-Language-Action）让模型看见�
 - [ ] 我能说出要用哪个工具、允许哪些动作，以及什么时候该停。
 - [ ] **网页实测**　我用网址、截图和记录核对过 `Example Domain`。没做就记“尚未实测”，证据不足就记“未确认”。
 - [ ] **自己写程序的人**　我能解释 `ALLOW`、`ASK`、`BLOCK`，也跑过练习 2。
+- [ ] 比较 OSWorld 的两项分数时，我会先核对题目、计分方式、步数上限和执行框架。
 
 下一步，挑一件想交给助手做的事。写下它能做什么、哪里要停、你会怎么查结果。带着这三句话做[结业专题](../CAPSTONE.zh-Hans.md)，或从下面挑一条路线。
 

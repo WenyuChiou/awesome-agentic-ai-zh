@@ -40,6 +40,7 @@ Reading the text was enough both times. **What if the site only shows times afte
 - Decide when the assistant can just read and when it needs to use the screen.
 - Name the actions you allow and the point where it must stop.
 - Check what it actually did against a screenshot and an activity log.
+- Before comparing scores, check the tasks, scoring rules, step limit and rules for using tools.
 
 ## 🚪 Entry requirements
 
@@ -121,7 +122,7 @@ A built-in lookup tool or **Application Programming Interface (API)** lets a pro
 
 Read the first three options as ways to do the task. A sandbox answers a separate question. Where will the work run? A browser can run inside a sandbox.
 
-The **Model Context Protocol (MCP)** lets assistants communicate with tools. **Playwright MCP** connects an assistant to a browser this way. You can follow this lesson without installing it.
+The [**Model Context Protocol (MCP)**](https://modelcontextprotocol.io/specification) lets assistants communicate with tools. [**Playwright MCP**](https://github.com/microsoft/playwright-mcp) connects an assistant to a browser this way. You can follow this lesson without installing it.
 
 Think back to “Saturday”. The **accessibility tree** helps find the button, the **harness** decides if a click is allowed, and the **sandbox** limits what the browser can access.
 
@@ -144,6 +145,8 @@ The OpenAI Responses API uses <code>tools=[{"type": "computer"}]</code> and can 
 </details>
 
 <a id="why-the-osworld-numbers-vary-so-much-understanding-benchmark-discipline"></a>
+
+How can you compare two assistants on a computer? Give them the same tasks and check how well they do. This kind of test is a **benchmark**. [**OSWorld**](https://github.com/xlang-ai/OSWorld) is one for desktop tasks.
 
 <details markdown="1">
 <summary>📏 What does an OSWorld score tell you?</summary>
@@ -408,7 +411,7 @@ In Amazon v. Perplexity, the [district court’s preliminary injunction](https:/
 
 For clicks, start with the first two guides. For a browser connection, see Playwright MCP. For running code, try E2B.
 
-**OSWorld** uses desktop tasks to compare systems. This kind of test is a **benchmark**. Before comparing scores, check the tasks, what counts as success, the step limit and the harness.
+Before comparing OSWorld scores, check the tasks, what counts as success, the step limit and the harness.
 
 <a id="-recommended-tools-by-use-case"></a>
 <a id="-featured-projects-templates--sdks--tool-collections"></a>
@@ -485,6 +488,7 @@ For speech, start with the first two links. For an example of how a model contro
 - [ ] I can name the tool, allowed actions and stopping point.
 - [ ] **Browser test** I checked `Example Domain` against the address, screenshot and log. I mark a skipped run “Not tested” and missing evidence “Unverified”.
 - [ ] **For builders** I can explain `ALLOW`, `ASK` and `BLOCK` and ran Exercise 2.
+- [ ] I can check whether two OSWorld scores used the same tasks, scoring rules, step limit and harness.
 
 Pick a task. Write down what the assistant may do, when it should stop and how you’ll check the result. Take those three notes to the [Capstone](../CAPSTONE.en.md) or choose a path below.
 
