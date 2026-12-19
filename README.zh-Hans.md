@@ -118,8 +118,8 @@ cd awesome-agentic-ai-zh
 
 **什么时候能开始做[结业项目（Capstone）](CAPSTONE.zh-Hans.md)？**　[记录学习进度](PROGRESS.zh-Hans.md)
 
-- **Track A** 先通过共用基础、A1、A2、Stage 5 核心和 A3 的自我检查，就能用助手整理两批报价邮件，更新同一份 Excel 和周报。建议接着学 Stage 8。
-- **Track B** 想做比价工具，要通过 Stage 0–8 的自我检查，包含 Stage 7.5。
+- **Track A** 用 App 核对提醒草稿后，试着[整理报价和周报](CAPSTONE.zh-Hans.md#track-a-project)。想用终端？先完成 Stage 0–2、A1、A2、Stage 5 核心和 A3。建议接着学 Stage 8。
+- **Track B** 通过 Stage 0–8 主线的自我检查，就能[做一个比价工具](CAPSTONE.zh-Hans.md#track-b-project)。Stage 7.5 选修。
 
 <details markdown="1">
 <summary><img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" alt=""> 用“查天气”看懂各章的名词</summary>

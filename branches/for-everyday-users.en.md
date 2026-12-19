@@ -64,9 +64,11 @@ Do not send it.
 3. Needs confirmation
 ```
 
-**Check the message.** An will give May the poster draft by Friday. September 12 is the event date. What time is the draft due? The message doesn’t say. Ask before adding a time.
+**Check the message.** An owes May a poster draft by Friday. The event is September 12. No time was given. Ask before adding one.
 
-Facts match, no guesses, nothing sent? You’re done. Try “next week, date pending” instead of “by Friday.” Does Friday slip back in?
+Facts match and nothing sent? Replace “by Friday” with “next week, date pending.” Does Friday slip back in?
+
+[Compare quotes and check the report](../CAPSTONE.en.md#track-a-project).
 
 Scheduling? [Compare two calendars](#agent-permissions). Editing? [Try a copy in A1](../tracks/cli/A1-cli-intro.en.md).
 
@@ -122,6 +124,12 @@ or send the invite.
 ```
 
 **Check, then change one fact.** They can meet at 14:30–15:00. Now give May only 15:30–16:00. The assistant should ask for another day.
+
+It asked first and made no edits? [Compare quotes](../CAPSTONE.en.md#track-a-project).
+
+On your phone, reuse one prompt for [two notices](../tracks/cli/A2-cli-workflow.en.md#cli-5). Stop after the second.
+
+**Optional · Connect your calendar**
 
 For real calendars, check [connector permissions](https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt). Use read-only access or paste anonymous time slots.
 

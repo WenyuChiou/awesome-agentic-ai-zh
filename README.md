@@ -118,8 +118,8 @@ cd awesome-agentic-ai-zh
 
 **什麼時候能開始做[結業專題（Capstone）](CAPSTONE.md)？**　[記錄學習進度](PROGRESS.md)
 
-- **Track A** 先通過共用基礎、A1、A2、Stage 5 核心和 A3 的自我檢查，就能用助手整理兩批報價信，更新同一份 Excel 和週報。建議接著學 Stage 8。
-- **Track B** 想做比價工具，要通過 Stage 0–8 的自我檢查，包含 Stage 7.5。
+- **Track A** 用 App 核對提醒草稿後，試著[整理報價和週報](CAPSTONE.md#track-a-project)。想用終端機？先完成 Stage 0–2、A1、A2、Stage 5 核心和 A3。建議接著學 Stage 8。
+- **Track B** 通過 Stage 0–8 主線的自我檢查，就能[做一個比價工具](CAPSTONE.md#track-b-project)。Stage 7.5 選修。
 
 <details markdown="1">
 <summary><img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" alt=""> 用「查天氣」看懂各章的名詞</summary>

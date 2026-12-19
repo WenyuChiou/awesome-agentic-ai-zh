@@ -14,7 +14,16 @@
 
 ---
 
-## 共用基础（两条轨道都要）
+## Track A · 只用 App
+
+- [ ] 我能[核对提醒草稿](branches/for-everyday-users.zh-Hans.md#reminder-practice)，确认助手没猜时间、没发出去。
+- [ ] **选做**　我用[虚构日程](branches/for-everyday-users.zh-Hans.md#agent-permissions)试过。时间对不上时，助手会问我，不会自己改日程。
+
+会核对草稿就可以[做比价项目](CAPSTONE.zh-Hans.md#track-a-project)，不用学终端。
+
+<a id="共用基础两条轨道都要"></a>
+
+## 共用基础（终端和开发课程）
 
 - [ ] **Stage 0 — 基础准备** · [`stages/00-foundations.zh-Hans.md`](stages/00-foundations.zh-Hans.md)
   先做自我检查，看看哪些基础需要补。
@@ -48,7 +57,7 @@
 - [ ] **Stage 5 — Claude Code 生态** ⭐⭐(两轨共用)· [`stages/05-claude-code-ecosystem.zh-Hans.md`](stages/05-claude-code-ecosystem.zh-Hans.md)
 - [ ] **Stage 6 — 上下文管理：RAG 与 Memory** · [`stages/06-memory-rag.zh-Hans.md`](stages/06-memory-rag.zh-Hans.md)
 - [ ] **Stage 7 — Agent 上线工程：可测、可看、可停、可恢复** · [`stages/07-multi-agent-production.zh-Hans.md`](stages/07-multi-agent-production.zh-Hans.md)
-- [ ] **Stage 7.5 — 进阶 Agentic 概念** · [`stages/07.5-advanced-agentic-concepts.zh-Hans.md`](stages/07.5-advanced-agentic-concepts.zh-Hans.md)
+- [ ] **Stage 7.5 — 进阶 Agentic 概念（选修）** · [`stages/07.5-advanced-agentic-concepts.zh-Hans.md`](stages/07.5-advanced-agentic-concepts.zh-Hans.md)
 - [ ] **Stage 8 — Agent 操作界面(两轨共用)** · [`stages/08-agent-interfaces.zh-Hans.md`](stages/08-agent-interfaces.zh-Hans.md)
 
 ---
@@ -71,10 +80,10 @@
 
 ## 结业项目 / Capstone
 
-做完项目，对照评分表看看自己做得如何。题目、开始前要会的内容和四级评分标准都在 [`CAPSTONE.zh-Hans.md`](CAPSTONE.zh-Hans.md)。
+结业项目选一条路线就好。 [查看题目和评分表](CAPSTONE.zh-Hans.md)
 
-- [ ] **Track A Capstone** — 我核对了两批邮件和商品页，更新同一份 Excel，能说明两版周报为什么不同。 · [`CAPSTONE.zh-Hans.md`](CAPSTONE.zh-Hans.md)
-- [ ] **Track B Capstone** — 我做了一个比价工具，测试过审批和恢复。另一个人能重现结果。 · [`CAPSTONE.zh-Hans.md`](CAPSTONE.zh-Hans.md)
+- [ ] **Track A Capstone** — 我核对了两批邮件和商品页，更新同一份 Excel，能说明两版周报为什么不同。 [Track A](CAPSTONE.zh-Hans.md#track-a-project)
+- [ ] **Track B Capstone** — 我做了一个比价工具。它会等我确认再改表。更新失败能回到上一版。别人照着做也能得到一样的结果。 [Track B](CAPSTONE.zh-Hans.md#track-b-project)
 
 ---
 
@@ -84,10 +93,10 @@
 
 想照着顺序学，可以从这里开始。
 
-先学 `Stage 0 → Stage 1 → Stage 2`，再选一条路线。
+想用终端或自己做工具？先学 `Stage 0 → Stage 1 → Stage 2`，再选一条路线。
 
-- **Track A** 依次学 `A1 → A2 → Stage 5 → A3 → Stage 8`。通过 A3 就可以开始项目，建议接着学 Stage 8。
-- **Track B** 依次学 `Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → 7.5 → 8`。要做项目，记得完成 Stage 7.5。
+- **Track A**（终端） 依次学 `A1 → A2 → Stage 5 → A3 → Stage 8`。通过 A3 就可以开始项目，建议接着学 Stage 8。
+- **Track B** 依次学 `Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → 7.5 → 8`。Stage 7.5 选修，直接接着学 Stage 8 也能做项目。
 
 接着挑一个角色练习，再看[结业项目（Capstone）](CAPSTONE.zh-Hans.md)。
 

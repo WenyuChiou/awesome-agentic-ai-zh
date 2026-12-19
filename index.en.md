@@ -92,7 +92,11 @@ Using an app? [Pick a task](#role-exercises). No terminal needed. To code or edi
 
 Your agent checks the temperature, drafts an alert and waits for your OK to send it. That’s a **workflow**.
 
-Ready for the capstone? For Track A, pass the self-checks for the shared foundations, A1, A2, the core of Stage 5 and A3. For Track B, pass all self-checks from Stage 0 through Stage 8, including Stage 7.5. [See the capstone requirements.](CAPSTONE.en.md)
+**Choose one track for your capstone.**
+
+[Track A · Use an assistant to compare quotes](CAPSTONE.en.md#track-a-project) after checking a reminder in the app. For the terminal path, pass the shared foundations, A1, A2, core Stage 5 and A3 checks first.
+
+[Track B · Build a quote comparison tool](CAPSTONE.en.md#track-b-project) after the core lessons from Stage 0 through Stage 8. Stage 7.5 is optional.
 
 [View the full illustration](resources/diagrams/banner.en.png)
 

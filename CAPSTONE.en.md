@@ -28,7 +28,9 @@ Read the emails and check the product pages. Compare the numbers. Review the pro
 
 [Download the kit](examples/capstone/quotation-review/materials/en.zip), unzip it and copy `quotes.xlsx` to `work.xlsx`. Start with `batch-1`.
 
-Start once you pass the self-checks for Stage 0 through Stage 2, A1, A2, the core of Stage 5 (5.1–5.4) and A3. In A3 you [checked the links in a handout](tracks/cli/A3-cli-production.en.md#cli-10), fixed a problem and checked again. Try that with a spreadsheet this time. Stage 8 is recommended but optional.
+**Just using an app?** Try the [reminder exercise](branches/for-everyday-users.en.md#reminder-practice). Can you point to the source, leave the missing time open and verify that nothing was sent? You’re ready to compare quotes. Leave your inbox disconnected.
+
+**Using a terminal?** Start once you pass the self-checks for Stage 0 through Stage 2, A1, A2, the core of Stage 5 (5.1–5.4) and A3. In A3 you [checked the links in a handout](tracks/cli/A3-cli-production.en.md#cli-10), fixed a problem and checked again. Try that with a spreadsheet this time. Stage 8 is recommended but optional.
 
 ### 1. Start with the 9 am emails
 
@@ -36,7 +38,7 @@ It’s Thursday, December 17, in Taipei. Open `work.xlsx`. Find last week’s pr
 
 Open your usual assistant, such as [Meta Muse](https://about.fb.com/news/2026/11/muse-is-rolling-out-to-more-people-around-the-world-muse-does-the-work-you-stay-in-control/). Start with the Comparison tab and the first batch.
 
-- **Text only?** Paste `B7:R10`, E08 and E10. Add the remaining messages and the text of both quotes in small groups. Keep the IDs. Finish with “That’s the first batch.”
+- **Text only?** Copy cells B7 through R10 (`B7:R10`) from Excel and paste their contents into the chat. Then paste emails E08 and E10. Add the remaining messages and the text of both quotes in small groups. Keep the IDs. Finish with “That’s the first batch.”
 - **File uploads?** Use the 12 messages in `batch-1` and both quotes in `attachments`. Keep the rest of the kit aside. It contains the second batch and the answers.
 - **Already connected to email?** Use practice data only. Use a chat or test account without mailbox access.
 
@@ -103,7 +105,7 @@ In E18, B guarantees delivery by 16:00 Friday. Update B’s delivery terms, sour
 
 ### 6. Run the same batch again
 
-Give your assistant the updated 11 am workbook and the same six emails. Expect zero changes and three rows in Quote history. Reopen the file, check the original formulas and delivery note, then [compare with round two](examples/capstone/quotation-review/materials/en/reference/round-2.xlsx).
+Save the 11 am version of `work.xlsx`. Keep both the 9 am and 11 am copies so you have both weekly reports. Give your assistant the 11 am workbook and the same six emails. Expect zero changes and three rows in Quote history. Reopen the file, check the original formulas and delivery note, then [compare with round two](examples/capstone/quotation-review/materials/en/reference/round-2.xlsx).
 
 **Done with Track A?** Keep the original workbook, both snapshots and both reports. Can you point a colleague to E18, explain the savings and show that a repeat run adds nothing? That’s enough. Sending mail, placing orders and scheduling a flow are outside this exercise.
 
@@ -143,14 +145,14 @@ Find the last price paid for USB32 in `history.csv`. The latest row by date is f
 
 [Download instructions and local starter](examples/capstone/quotation-review/builder/README.en.md). Download the whole project so the sample data stays beside the code. Run the first batch and check why B has no total yet.
 
-Start after passing the self-checks for Stages 0–8, including Stage 7.5. You can add more assistants or look up documents before answering if the task calls for it later.
+Start after the core self-checks for Stages 0–8. Stage 7.5 is optional. You can add more assistants or look up documents before answering if the task calls for it later.
 
 **If someone imports the same message twice, will it count twice?** You can start by putting the numbers from the emails into fields, then have the program check them against the product pages and last week’s workbook.
 
 1. **Make a first version.** Let someone select the data with a command or a screen. Read the files and show the cell, old value, proposed value and source. Try rejecting the proposal. Check that the original hasn’t changed.
 2. **Try an approval.** Write only the reviewed changes to a practice copy. If someone edited it first, compare again. Recover from the last saved version if an update fails. Run the same batch twice and check for duplicates.
 3. **Practice on 5 cases.** Try a discount, box pricing, a dispatch date without an arrival date, mismatched capacity and a forwarded duplicate. Define what should happen before writing each check. These are your **development cases**.
-4. **Set aside 3 more cases for the end.** The starter includes three cases. Leave them sealed. Ask a colleague to replace any you have seen. This is your **frozen holdout**. Record the data version. Compare your original approach (**baseline**) and your new one on the same cases. For each, record attempts, passes and failures. After a fix, rerun earlier checks and verify on fresh cases.
+4. **Set aside 3 more cases for the end.** Wait until your code is ready to open the three cases in the starter. That way you can see how it handles quotes it hasn’t seen. Ask a colleague to replace any cases you’ve already read. This set of unseen cases is your **frozen holdout**. Record the data version. Compare your original approach (**baseline**) and your new one on the same cases. For each, record attempts, passes and failures. After a fix, rerun earlier checks and verify on fresh cases.
 
 **Done with Track B?** Share code, sample data, instructions, test results and a record of one recovery. Sketch or describe where data comes from, who can edit the sheet and when the tool waits for a person. A colleague should be able to repeat your results.
 
