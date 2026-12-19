@@ -25,6 +25,9 @@ extra_javascript:
 exclude_docs: |
   *.py
   *.sh
+  # Practice storefronts are offline fixtures in the downloadable kits.
+  examples/capstone/quotation-review/materials/**/*.html
+  examples/capstone/quotation-review/materials/workbooks.mjs
 
 theme:
   name: material

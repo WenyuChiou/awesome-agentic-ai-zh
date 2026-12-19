@@ -118,8 +118,8 @@ cd awesome-agentic-ai-zh
 
 **什麼時候能開始做[結業專題（Capstone）](CAPSTONE.md)？**　[記錄學習進度](PROGRESS.md)
 
-- **Track A** 先通過共用基礎、A1、A2、Stage 5 核心和 A3 的自我檢查，就能開始做終端機專題。建議接著學 Stage 8。
-- **Track B** 平常可以跳過 Stage 7.5。要做結業專題，則要通過 Stage 0–8 各站的自我檢查，包含 Stage 7.5。
+- **Track A** 先通過共用基礎、A1、A2、Stage 5 核心和 A3 的自我檢查，就能用助手整理兩批報價信，更新同一份 Excel 和週報。建議接著學 Stage 8。
+- **Track B** 想做比價工具，要通過 Stage 0–8 的自我檢查，包含 Stage 7.5。
 
 <details markdown="1">
 <summary><img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" alt=""> 用「查天氣」看懂各章的名詞</summary>

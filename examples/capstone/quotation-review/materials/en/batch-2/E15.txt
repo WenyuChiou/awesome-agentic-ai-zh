@@ -1,0 +1,6 @@
+ID: E15
+Date: 2026-12-17 10:05 +08:00
+From: Colleague <p@example.invalid>
+Subject: Kitchen cleaning
+
+We’re cleaning the coffee machine at noon. Please put your mugs away.

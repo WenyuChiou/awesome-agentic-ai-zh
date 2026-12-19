@@ -1,0 +1,6 @@
+ID: E02
+Date: 2026-12-10 10:20 +08:00
+From: A <a@example.invalid>
+Subject: 32 GB USB drive quote
+
+Please see quote Q17 in attachments/Q17.pdf.

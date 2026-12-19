@@ -73,8 +73,8 @@
 
 做完项目，对照评分表看看自己做得如何。题目、开始前要会的内容和四级评分标准都在 [`CAPSTONE.zh-Hans.md`](CAPSTONE.zh-Hans.md)。
 
-- [ ] **Track A Capstone** — 用终端助手设计一套可以重复使用的工作流程 · [`CAPSTONE.zh-Hans.md`](CAPSTONE.zh-Hans.md)
-- [ ] **Track B Capstone** — 构建多助手协作或检索增强生成（RAG）系统，再**评测**它的表现 · [`CAPSTONE.zh-Hans.md`](CAPSTONE.zh-Hans.md)
+- [ ] **Track A Capstone** — 我核对了两批邮件和商品页，更新同一份 Excel，能说明两版周报为什么不同。 · [`CAPSTONE.zh-Hans.md`](CAPSTONE.zh-Hans.md)
+- [ ] **Track B Capstone** — 我做了一个比价工具，测试过审批和恢复。另一个人能重现结果。 · [`CAPSTONE.zh-Hans.md`](CAPSTONE.zh-Hans.md)
 
 ---
 

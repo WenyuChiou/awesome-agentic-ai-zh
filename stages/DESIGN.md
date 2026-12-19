@@ -28,7 +28,7 @@ README、PROGRESS、CAPSTONE、章節頁首、章末下一站與路線圖必須�
 
 ## Track A 跟 Track B 的 2-track 結構
 
-從 Phase 7 開始 catalog 拆成兩條軌道。原本的線性 Stage 結構**還在**（現為 Stage 1-8，後來補了 Stage 7.5 進階概念 reading-map 跟 Stage 8 Agent Interfaces），但定位變成「**Track B — Agent Builder**」（從零打造 agent 的路線）。新增的 `tracks/cli/A1-A3` 是「**Track A — CLI Power User**」（用現成 CLI agent 把工作做完的路線）。
+從 Phase 7 開始 catalog 拆成兩條軌道。原本的線性 Stage 結構**還在**（現為 Stage 1-8，後來補了 Stage 7.5 進階概念 reading-map 跟 Stage 8 Agent Interfaces），但定位變成「**Track B — Agent Builder**」（從零打造 agent 的路線）。新增的 `tracks/cli/A1-A3` 是「**Track A — CLI Power User**」（在終端機練習使用現成的 Agent）。結業時可用聊天或終端機助手整理報價，核對原信後再改表。Track B 要交出同事也能操作的比價工具，依需求選用多助手或文件檢索。
 
 ### 為什麼分軌
 

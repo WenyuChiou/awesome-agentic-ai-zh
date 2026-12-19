@@ -71,8 +71,8 @@
 
 做完專題，對照評分表看看自己做得如何。題目、開始前要會的事和四級評分標準都在 [`CAPSTONE.md`](CAPSTONE.md)。
 
-- [ ] **Track A Capstone** — 用終端機助手設計一套能重複使用的工作流程 · [`CAPSTONE.md`](CAPSTONE.md)
-- [ ] **Track B Capstone** — 建立多助手協作或檢索增強生成（RAG）系統，再**評測**它的表現 · [`CAPSTONE.md`](CAPSTONE.md)
+- [ ] **Track A Capstone** — 我核對了兩批信和商品頁，更新同一份 Excel，能說明兩版週報為什麼不同。 · [`CAPSTONE.md`](CAPSTONE.md)
+- [ ] **Track B Capstone** — 我做了一個比價工具，測過核准和復原。另一個人能重現結果。 · [`CAPSTONE.md`](CAPSTONE.md)
 
 ---
 

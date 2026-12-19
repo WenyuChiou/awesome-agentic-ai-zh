@@ -1,0 +1,6 @@
+ID: E01
+Date: 2026-12-10 09:12 +08:00
+From: Manager <m@example.invalid>
+Subject: USB drives for the workshop
+
+We need time to copy the materials for December 23. Compare offers for 120 USB drives, 32 GB each (USB32). We need them delivered by 17:00 on Friday, December 18.

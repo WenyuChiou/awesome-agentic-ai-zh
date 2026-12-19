@@ -1,0 +1,6 @@
+ID: E06
+Date: 2026-12-15 10:00 +08:00
+From: A <a@example.invalid>
+Subject: Q17 order deadline
+
+Please confirm Q17 before 12:00 noon on December 17.

@@ -1,0 +1,6 @@
+ID: E05
+Date: 2026-12-10 14:35 +08:00
+From: Colleague <p@example.invalid>
+Subject: Delivery location
+
+Please deliver to the first-floor mailroom. I added this note to the comparison sheet.
