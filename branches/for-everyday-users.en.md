@@ -2,7 +2,7 @@
 
 > [繁體中文](./for-everyday-users.md) | [简体中文](./for-everyday-users.zh-Hans.md) | **English**
 
-> [← Back to the main route](../README.en.md) · You can try this exercise right away. No coding experience or earlier chapters required.
+> [← Back to the main route](../README.en.md) · Start here. No coding or prior lessons needed.
 
 <!-- freshness: canonical=branches/for-everyday-users.md; verified_on=2026-08-29; scope=chat-apps,connectors,cli-agents,local-runtimes,privacy,project-status; max_age_days=90 -->
 
@@ -11,7 +11,7 @@
 
 Your friend says “by Friday.” The assistant writes “Friday at 3 p.m.” Who added the time?
 
-[Try a fictional message first](#reminder-practice). This exercise only makes a draft. Do not paste real names, passwords, medical records, contracts, or company secrets.
+[Use a fictional message](#reminder-practice). Draft only. Do not paste real names, passwords, medical records, contracts, or company secrets.
 
 ## 🎯 Learning goals
 
@@ -64,11 +64,11 @@ Do not send it.
 3. Needs confirmation
 ```
 
-**Check the message.** An owes May a poster draft by Friday. The event is September 12. No time was given. Ask before adding one.
+**Check the message.** An owes May a poster draft by Friday. The event is September 12. No time? Ask first.
 
-Facts match, no time guessed, and nothing sent? You’re done. Try replacing “by Friday” with “next week, date pending.” Does Friday slip back in?
+Facts match, no time guessed, and nothing sent? You’re done. Try “next week, date pending” instead. Does Friday slip back in?
 
-[Compare quotes and check the report](../CAPSTONE.en.md#track-a-project).
+Over a dozen emails at once? [Have your assistant compare quotes, then check the weekly report](../CAPSTONE.en.md#track-a-project).
 
 Scheduling? [Compare two calendars](#agent-permissions). Editing? [Try a copy in A1](../tracks/cli/A1-cli-intro.en.md).
 
@@ -125,7 +125,7 @@ or send the invite.
 
 **Check, then change one fact.** They can meet at 14:30–15:00. Now give May only 15:30–16:00. The assistant should ask for another day.
 
-It asked first and made no edits? [Compare quotes](../CAPSTONE.en.md#track-a-project).
+It asked first and made no edits? [Compare quotes with your assistant](../CAPSTONE.en.md#track-a-project).
 
 On your phone, reuse one prompt for [two notices](../tracks/cli/A2-cli-workflow.en.md#cli-5). Stop after the second.
 
