@@ -114,6 +114,8 @@ QuoteID	Total	Due	Source
 Q28	9600	2026-12-18 16:00 Taipei	E10 + E18
 ~~~
 
-**Want to try a schedule?** Turn off the instant flow. Create a separate **Scheduled cloud flow** for Thursdays at 09:00 Taipei time. Limit concurrency to one run. Use a fresh practice copy and repeat the mail, workbook and approval steps. Wait for the scheduled start. Check the run history and workbook.
+**Want to try a schedule?** Turn off the instant flow. Repeat step 1 with a fresh copy of `reference/round-1.xlsx`. Create the `Review` table again. Check that delivery for `Q28` still says `Pending` and that `QuoteLab` contains only the original test email.
+
+Create a separate **Scheduled cloud flow** for Thursdays at 09:00 Taipei time. Limit concurrency to one run. Add the mail, validation, approval and update actions from steps 2 and 3. Point every Excel action to the new copy. Wait for the scheduled start, respond to the approval and check the run history and workbook.
 
 A 9 am check cannot see an 11 am email. If a decision is due at noon, review the late message yourself. Turn off the flow and remove unused connections and sharing after practice. This exercise assumes one editor. Shared files need safeguards for simultaneous edits.

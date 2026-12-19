@@ -98,6 +98,8 @@ def test_approval_lesson_ships_the_reviewed_skill_and_a_manual_exit():
         assert f"CAPSTONE{suffix}.md#track-a-project" in lesson
         assert f"({archive})" in lesson
         assert lesson.index("Manually trigger a flow") < lesson.index("Update a row") < lesson.index("Scheduled cloud flow")
+        setup = lesson.split("Scheduled cloud flow", 1)[0].rsplit("~~~", 1)[-1]
+        assert all(term in setup for term in ("reference/round-1.xlsx", "`Review`", "`Q28`", "`Pending`", "`QuoteLab`"))
         assert "Skip forwards" not in lesson and "that arrived at 11 am" not in lesson
         assert lesson.index("Get emails (V3)") < lesson.index("Start and wait for an approval")
         assert lesson.index("`Approve`") < lesson.index("Update a row")
