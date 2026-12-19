@@ -76,8 +76,8 @@ permission、sandbox、audit log、人工核准與 rollback，明確說模型變
 
 ## Capstone · quote-to-report
 
-Generated with OpenAI ImageGen, 2026-12-19. The Traditional Chinese original sets the layout for the Simplified Chinese and English versions. Use the same six cards on ivory with navy labels and no vendor marks. Mail → public price check → compare → human confirmation → Excel → weekly report. Show a hand at the approval step. Keep prices and dates in the exercise. Export as indexed PNG at 1176 px, 52 colors.
+OpenAI ImageGen, 2026-12-19. The Traditional Chinese original sets the composition for the Simplified Chinese and English edits. On warm ivory, draw three colored-pencil scenes with dusty blue, soft sage and apricot. A letter and price tag lead to a hand checking quotes, then a spreadsheet and a short report. Keep the two arrows in the gaps. Omit a title and borders. Keep dates, prices and tool names in the lesson. Export as 960 px indexed PNG with up to 32 colors.
 
-- `quote-to-report.png` · 從報價信到週報
-- `quote-to-report.zh-Hans.png` · 从报价信到周报
-- `quote-to-report.en.png` · From quotes to a weekly report
+- `quote-to-report.png` · 讀信、查價 → 比價後，你確認 → 更新表格和週報
+- `quote-to-report.zh-Hans.png` · 读信、查价 → 比价后，你确认 → 更新表格和周报
+- `quote-to-report.en.png` · Read & check prices → Compare & confirm → Update & report
