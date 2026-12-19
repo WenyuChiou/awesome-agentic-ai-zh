@@ -512,7 +512,7 @@ def test_capstone_downloads_use_site_assets(tmp_path, locale, suffix, prefix):
     from urllib.parse import urljoin
 
     folder = "examples/capstone/quotation-review/"
-    for target in ["quotation-review.zip", f"materials/{locale}.zip",
+    for target in [f"skills/{locale}.zip", f"materials/{locale}.zip",
                    f"materials/{locale}/batch-1/E10.txt", "SKILL.md"]:
         asset = tmp_path / folder / target
         asset.parent.mkdir(parents=True, exist_ok=True)
