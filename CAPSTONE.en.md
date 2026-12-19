@@ -141,7 +141,7 @@ Find the last price paid for USB32 in `history.csv`. The latest row by date is f
 
 ## Track B · Build the tool
 
-[Download the kit](examples/capstone/quotation-review/materials/en.zip), unzip it and copy `quotes.xlsx` to `work.xlsx`. Start with `batch-1`.
+[Download instructions and local starter](examples/capstone/quotation-review/builder/README.en.md). Download the whole project so the sample data stays beside the code. Run the first batch and check why B has no total yet.
 
 Start after passing the self-checks for Stages 0–8, including Stage 7.5. You can add more assistants or look up documents before answering if the task calls for it later.
 
@@ -150,7 +150,7 @@ Start after passing the self-checks for Stages 0–8, including Stage 7.5. You c
 1. **Make a first version.** Let someone select the data with a command or a screen. Read the files and show the cell, old value, proposed value and source. Try rejecting the proposal. Check that the original hasn’t changed.
 2. **Try an approval.** Write only the reviewed changes to a practice copy. If someone edited it first, compare again. Recover from the last saved version if an update fails. Run the same batch twice and check for duplicates.
 3. **Practice on 5 cases.** Try a discount, box pricing, a dispatch date without an arrival date, mismatched capacity and a forwarded duplicate. Define what should happen before writing each check. These are your **development cases**.
-4. **Set aside 3 more cases for the end.** Ask a colleague to prepare three new cases. Keep these cases and answers sealed while you make changes. This is your **frozen holdout**. Record the data version. Compare your original approach (**baseline**) and your new one on the same cases. For each, record attempts, passes and failures. After a fix, rerun earlier checks and verify on fresh cases.
+4. **Set aside 3 more cases for the end.** The starter includes three cases. Leave them sealed. Ask a colleague to replace any you have seen. This is your **frozen holdout**. Record the data version. Compare your original approach (**baseline**) and your new one on the same cases. For each, record attempts, passes and failures. After a fix, rerun earlier checks and verify on fresh cases.
 
 **Done with Track B?** Share code, sample data, instructions, test results and a record of one recovery. Sketch or describe where data comes from, who can edit the sheet and when the tool waits for a person. A colleague should be able to repeat your results.
 
