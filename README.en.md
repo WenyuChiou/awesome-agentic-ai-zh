@@ -119,7 +119,7 @@ Your agent checks the temperature, drafts an alert and waits for your OK to send
 **When can I start the [Capstone](CAPSTONE.en.md)?** · [Track your progress](PROGRESS.en.md)
 
 - **Track A** App · Check a reminder, then [compare quotes for a weekly report](CAPSTONE.en.md#track-a-project). Terminal · Stages 0–2, A1, A2, core Stage 5, A3. Stage 8 is recommended.
-- **Track B** Pass Stage 0–8 checks, then [build a price comparison tool](CAPSTONE.en.md#track-b-project). Stage 7.5 is optional.
+- **Track B** Pass the core Stage 0–8 self-checks, then [build a price comparison tool](CAPSTONE.en.md#track-b-project). Stage 7.5 is optional.
 
 <details markdown="1">
 <summary><img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" alt=""> A weather example to explain the terms</summary>
@@ -222,7 +222,7 @@ For a literature review, ask for numbers and sources, then check the papers. Or 
 <details markdown="1">
 <summary><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" alt=""> Expand: all the ways to contribute, and the automated checks</summary>
 
-Edit, translate or [help maintain a chapter](CONTRIBUTORS.md). Checks flag archived projects and list licenses and recent activity. Maintainers choose projects for their teaching value.
+Edit, translate or [help maintain a chapter](CONTRIBUTORS.md). Checks show archive status, licenses and recent activity. Maintainers pick projects for teaching value.
 
 </details>
 
