@@ -126,35 +126,62 @@ mkdir "$dir" && {
 <details markdown="1">
 <summary>展开 CLI-9 的安装、权限测试与 GitHub MCP 延伸</summary>
 
-在刚才创建 `outside.txt` 的位置开终端机。以下用 [Claude Code 的本机设置](https://code.claude.com/docs/en/mcp) 示范。需要已安装的 Claude Code 和官方 `@modelcontextprotocol/server-filesystem` 软件包。输入 `mcp-server-filesystem` 前，先确认它来自该软件包。若还没安装，回上面的官方文件工具页看安装方式。先用 `claude mcp list` 确认没有同名连接。
+留在 `outside.txt` 所在的文件夹。这里演示 [Claude Code 的本地设置](https://code.claude.com/docs/en/mcp)。先确认三件事。
 
-`a3-files` 是这次的连接名称。`--` 后面依序放启动程序、两个限制和文件夹的绝对路径。选一组运行。
+1. 输入 `node -v`，确认有 Node.js 24 或更新版本。Node.js 负责启动文件工具，附带的 npm 负责下载软件包。
+2. 用 `claude mcp list` 查看已有的连接。如果已有 `a3-files` 或文件夹里已有 `a3-tools`，先停下来，别覆盖。
+3. 核对软件包名称 `@modelcontextprotocol/server-filesystem`。下面会把 2.5.0 版安装在 `a3-tools`，和允许读取的 `a3-mcp-demo` 分开。
+
+按系统运行一整段。它会用 Node.js 直接启动软件包里的 `dist/index.js`，把这条连接命名为 `a3-files`。安装或设置失败就停。
 
 PowerShell
 
 ```powershell
-$dir = "./a3-mcp-demo"
-$root = (Resolve-Path $dir).Path
-claude mcp add `
-  --scope local `
-  --transport stdio `
-  a3-files -- `
-  mcp-server-filesystem `
-  --read-only `
-  --confine-roots "$root"
+$pkg = '@modelcontextprotocol'
+$pkg += '/server-filesystem'
+npm.cmd install `
+  --prefix ./a3-tools `
+  --ignore-scripts `
+  "$pkg@2.5.0"
+if ($LASTEXITCODE -eq 0) {
+  $lib = 'a3-tools/node_modules'
+  $js = "$lib/$pkg/dist/index.js"
+  $entry = (Resolve-Path $js).Path
+  $dir = './a3-mcp-demo'
+  $root = (Resolve-Path $dir).Path
+  if ($entry -and $root) {
+    claude mcp add `
+      --scope local `
+      --transport stdio `
+      a3-files -- `
+      node "$entry" `
+      --read-only `
+      --confine-roots "$root"
+  }
+}
 ```
 
 macOS / Linux
 
 ```bash
-root="$(pwd -P)/a3-mcp-demo"
-claude mcp add \
-  --scope local \
-  --transport stdio \
-  a3-files -- \
-  mcp-server-filesystem \
-  --read-only \
-  --confine-roots "$root"
+pkg=@modelcontextprotocol
+pkg=$pkg/server-filesystem
+npm install \
+  --prefix ./a3-tools \
+  --ignore-scripts \
+  "$pkg@2.5.0" && {
+  here=$(pwd -P)
+  lib=$here/a3-tools/node_modules
+  entry=$lib/$pkg/dist/index.js
+  root=$here/a3-mcp-demo
+  claude mcp add \
+    --scope local \
+    --transport stdio \
+    a3-files -- \
+    node "$entry" \
+    --read-only \
+    --confine-roots "$root"
+}
 ```
 
 在同一位置开新对话，用 `/mcp` 确认已连接。`list_allowed_directories` 列出允许的文件夹，`read_text_file` 用来读档。先自己确认两个文件都存在。完成后在原位置运行 `claude mcp remove a3-files`，再用 `claude mcp list` 确认已移除。这些设置只管这个工具。
@@ -338,7 +365,7 @@ git status --short
 
 提高权限前，先确认三件事。助手能访问哪些数据？你能从哪里查到它做过什么？如果做错了，怎么恢复？有一题答不出来，就先维持原来的权限。
 
-升级工具后，先用假数据再测一次读取范围、写入限制和人工确认。下方保留高端检查方法。
+升级工具后，先用假数据再测一次读取范围、写入限制和人工确认。下方保留进阶检查方法。
 
 ### 📋 Playbook 4：派遣 subagent 跑独立任务
 

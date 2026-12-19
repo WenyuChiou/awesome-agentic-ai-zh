@@ -1893,6 +1893,14 @@ def test_track_a_handout_has_a_fresh_start_and_two_reports(suffix: str) -> None:
     assert prompt.index("[Handout](handout.md)") < prompt.index("[Handout](notes.md)")
     assert "README.md" in prompt
     assert "Resolve-Path" in a3 and "pwd" in a3
+    setup_blocks = re.findall(r"```(?:powershell|bash)\n(.*?)\n```", a3, re.S)
+    assert len(setup_blocks) == 4
+    for installer, block in zip(("npm.cmd install", "npm install"), setup_blocks[2:], strict=True):
+        assert installer in block and "--ignore-scripts" in block
+        assert "@modelcontextprotocol" in block and "/server-filesystem" in block
+        assert "$pkg@2.5.0" in block and "dist/index.js" in block
+        assert block.index(installer) < block.index('node "$entry"') < block.index("--read-only")
+        assert '--confine-roots "$root"' in block and "mcp-server-filesystem" not in block
     repeat = visible.split('id="cli-12"', 1)[1].split("\n## ", 1)[0]
     assert repeat.index("git add -- notes.md") < repeat.index("SKILL.md") < repeat.index("[Handout](handout.md)")
     assert "skills/review-changes/SKILL.md" not in repeat

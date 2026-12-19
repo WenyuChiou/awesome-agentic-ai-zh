@@ -128,35 +128,62 @@ Expect only `a3-mcp-demo`, the text `hello from A3` and an explicit denial for `
 <details markdown="1">
 <summary>Expand for CLI-9 installation, permission tests, and the GitHub MCP extension</summary>
 
-Open a terminal beside `outside.txt`. This [Claude Code setup](https://code.claude.com/docs/en/mcp) assumes Claude Code and the official `@modelcontextprotocol/server-filesystem` package are installed. Check that `mcp-server-filesystem` comes from that package. See the file tool guide above for setup. Run `claude mcp list` first. Stop if the name is taken.
+Stay in the folder containing `outside.txt`. For this [local Claude Code setup](https://code.claude.com/docs/en/mcp), check three things first.
 
-The connection is called `a3-files`. After `--` come the program, the two limits and the folder’s absolute path. Run one block.
+1. Run `node -v`. You need Node.js 24 or later to start the file tool. The bundled npm utility downloads the package.
+2. Check existing connections with `claude mcp list`. Stop if the name `a3-files` is taken or an `a3-tools` folder already exists here.
+3. Check the package name, `@modelcontextprotocol/server-filesystem`. The commands install version 2.5.0 in `a3-tools`, separate from the folder it can read, `a3-mcp-demo`.
+
+Run the whole block for your system. It sets up a connection called `a3-files` that runs the package’s `dist/index.js` directly with Node.js. Stop if installation or setup fails.
 
 PowerShell
 
 ```powershell
-$dir = "./a3-mcp-demo"
-$root = (Resolve-Path $dir).Path
-claude mcp add `
-  --scope local `
-  --transport stdio `
-  a3-files -- `
-  mcp-server-filesystem `
-  --read-only `
-  --confine-roots "$root"
+$pkg = '@modelcontextprotocol'
+$pkg += '/server-filesystem'
+npm.cmd install `
+  --prefix ./a3-tools `
+  --ignore-scripts `
+  "$pkg@2.5.0"
+if ($LASTEXITCODE -eq 0) {
+  $lib = 'a3-tools/node_modules'
+  $js = "$lib/$pkg/dist/index.js"
+  $entry = (Resolve-Path $js).Path
+  $dir = './a3-mcp-demo'
+  $root = (Resolve-Path $dir).Path
+  if ($entry -and $root) {
+    claude mcp add `
+      --scope local `
+      --transport stdio `
+      a3-files -- `
+      node "$entry" `
+      --read-only `
+      --confine-roots "$root"
+  }
+}
 ```
 
 macOS / Linux
 
 ```bash
-root="$(pwd -P)/a3-mcp-demo"
-claude mcp add \
-  --scope local \
-  --transport stdio \
-  a3-files -- \
-  mcp-server-filesystem \
-  --read-only \
-  --confine-roots "$root"
+pkg=@modelcontextprotocol
+pkg=$pkg/server-filesystem
+npm install \
+  --prefix ./a3-tools \
+  --ignore-scripts \
+  "$pkg@2.5.0" && {
+  here=$(pwd -P)
+  lib=$here/a3-tools/node_modules
+  entry=$lib/$pkg/dist/index.js
+  root=$here/a3-mcp-demo
+  claude mcp add \
+    --scope local \
+    --transport stdio \
+    a3-files -- \
+    node "$entry" \
+    --read-only \
+    --confine-roots "$root"
+}
 ```
 
 Start a fresh chat there and check the connection with `/mcp`. The tool `list_allowed_directories` lists folders and `read_text_file` reads a file. Confirm yourself that both files exist. When done, run `claude mcp remove a3-files` there, then `claude mcp list` to verify removal. These limits only cover this server.
