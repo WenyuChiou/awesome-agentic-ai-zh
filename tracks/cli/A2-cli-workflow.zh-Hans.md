@@ -36,7 +36,7 @@ A1 里，小安只说“星期五前交海报草稿”，提醒里却多了 `15:
 
 - **Project instructions（项目规则）** 像贴在桌上的提醒。每次为这个项目整理通知，都要把交稿时间和活动时间分开。
 
-- **Skill（操作卡）** 像一张菜谱，需要时才拿出来。每次要分享讲义，就照步骤找出链接、确认文件在不在，再列出问题。
+- **Skill（操作卡）** 像菜谱，让助手照着做。找链接、查文件、列出问题，这一连串步骤叫**工作流程（Workflow）**。
 
 - **One-off prompt（单次提示）** 像今天的便条。“这次只整理海报的通知”说一次就好，下次可能要整理别的事。
 
@@ -53,7 +53,7 @@ A1 里，小安只说“星期五前交海报草稿”，提醒里却多了 `15:
 
 先做 CLI-5，另找时间做 [CLI-6](#cli-6)。最后两题选做。存文本文件不用付模型费。每次请助手做事都可能扣额度，一次对话也可能用到模型好几次。先查你的套餐，给整章设个上限，用完就停。
 
-CLI-5 用 [A1 的练习文件夹](A1-cli-intro.zh-Hans.md#practice-copy)，不用 Git。CLI-6 会用 Git 对比文件改了什么，可以先做 [A1 的 Git 练习](A1-cli-intro.zh-Hans.md#cli-1)。
+CLI-5 用 [A1 的练习文件夹](A1-cli-intro.zh-Hans.md#practice-copy)，不用 Git。第一次用 Git，从 [CLI-6](#cli-6) 的第一步开始。
 </details>
 
 ## 📚 必读
@@ -156,11 +156,29 @@ CLI-5 用 [A1 的练习文件夹](A1-cli-intro.zh-Hans.md#practice-copy)，不�
 
 **① 准备一个可以放心练习的文件夹**
 
-换到自己创建、不含机密的 [Git 练习项目](A1-cli-intro.zh-Hans.md#cli-1)。根目录要有已提交的项目说明 `README.md`，而且没有 `handout.md`。先运行 `git status --short`，有输出就换个干净的项目。
+用练习项目。根目录要有已提交的 `README.md`，没有 `handout.md`。`git status --short` 应无输出。
+
+<details markdown="1">
+<summary>只有 A1 的文字副本？先创建 Git 练习项目</summary>
+
+先在终端输入 `git --version`。没看到版本号，就回 [Stage 0 安装 Git](../../stages/00-foundations.zh-Hans.md#first-local-exercise) 再试一次。
+
+在其他项目外新建一个空文件夹。用文本编辑器把 `Demo` 存为 `README.md`。别让文件名多出 `.txt`。在这个文件夹里打开终端，逐行运行。Git 会记下第一版，之后才能对比你改了哪里。
+
+```sh
+git init
+git add -- README.md
+git commit -m "Add guide"
+git status --short
+```
+
+提交成功、最后一行没有输出，就能继续。Git 问你是谁？按 [Stage 0 的姓名和邮箱设置](../../stages/00-foundations.zh-Hans.md#first-commit-author)操作，再重试最后两行。
+
+</details>
 
 **② 把检查步骤存成 Skill**
 
-用文本编辑器创建下面其中一个文件。遇到同名文件就停下来，不要覆盖。
+从 `README.md` 所在位置按 `/` 逐层建文件夹。只存一份 `SKILL.md`，遇到同名文件就停。
 
 - Claude Code 用 `.claude/skills/review-changes/SKILL.md`。
 - Codex、Gemini CLI 或 OpenCode 用 `.agents/skills/review-changes/SKILL.md`。

@@ -38,7 +38,7 @@ The example works without [ChatGPT's style settings](https://learn.chatgpt.com/d
 
 - **Project instructions (project rules)** — Like a note on your desk. Keep deadlines and event times separate for every notice in this project.
 
-- **Skill (reusable instruction card)** — Like a recipe. Before sharing a handout, find the link, check the file exists and list any issues.
+- **Skill (reusable instruction card)** gives the steps in a **workflow**. Find the link, check the file, then report issues.
 
 - **One-off prompt (single-task prompt)** — Like today's sticky note. “Just handle the poster notice this time” applies once.
 
@@ -55,7 +55,7 @@ The example works without [ChatGPT's style settings](https://learn.chatgpt.com/d
 
 Try CLI-5 first and save [CLI-6](#cli-6) for another day. The last two exercises are optional. Saving a text file uses no model credits. Each request may use credits, and a single chat can call the model several times. Check your plan, set a limit for the chapter and stop when you reach it.
 
-CLI-5 uses [your practice folder from A1](A1-cli-intro.en.md#practice-copy). You won't need Git. CLI-6 uses Git to compare file changes. Try [A1's Git exercise](A1-cli-intro.en.md#cli-1) first if you like.
+Use [your A1 practice folder](A1-cli-intro.en.md#practice-copy) for CLI-5. New to Git? Start at [CLI-6](#cli-6), step 1.
 </details>
 
 ## 📚 Required Reading
@@ -165,11 +165,29 @@ Done with notices? You can stop here. The poster is in. An wants to link the han
 
 **① Pick a safe practice folder**
 
-Use your own [Git practice project](A1-cli-intro.en.md#cli-1) with no secrets, a committed `README.md` at the top level and no `handout.md`. If `git status --short` shows anything, switch to a clean project.
+Use a clean repo with a committed `README.md` and no `handout.md`. `git status --short` should print nothing.
+
+<details markdown="1">
+<summary>Only have the text file from A1? Make a Git practice project</summary>
+
+Run `git --version` in a terminal. If you don’t see a version, [install Git in Stage 0](../../stages/00-foundations.en.md#first-local-exercise) and try again.
+
+Make an empty folder outside any existing project. Save the word `Demo` as `README.md` there, without a trailing `.txt`. Open a terminal in that folder. Run each line in order. Git saves a first version so you can compare later edits.
+
+```sh
+git init
+git add -- README.md
+git commit -m "Add guide"
+git status --short
+```
+
+Continue once the commit succeeds and the last command prints nothing. If Git asks who you are, [set your name and email in Stage 0](../../stages/00-foundations.en.md#first-commit-author) and retry the last two lines.
+
+</details>
 
 **② Save the check as a Skill**
 
-Create one file in a text editor. Stop if it already exists.
+From the root, follow each `/` to create folders. Save one `SKILL.md`. Never overwrite.
 
 - Claude Code uses `.claude/skills/review-changes/SKILL.md`.
 - Codex, Gemini CLI and OpenCode use `.agents/skills/review-changes/SKILL.md`.

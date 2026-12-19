@@ -278,7 +278,13 @@ with log_path.open("a", encoding="utf-8") as handle:
 }
 ```
 
-如果檔案已存在，只把 `PreToolUse` 加進原本的 `hooks`，不要覆蓋其他設定。把 `.claude/hooks/events.jsonl` 加進 `.gitignore`，避免把本機操作紀錄提交出去。
+已有設定檔就只加 `PreToolUse`，保留其他設定。
+
+用 Git 才需要這一步。在練習資料夾最上層建立 `.gitignore`，和 `.claude` 資料夾放在一起。若檔案已存在，就在最後另加一行。這樣 Git 會忽略尚未追蹤的練習紀錄。
+
+```text
+.claude/hooks/events.jsonl
+```
 
 先用假資料測試 script：
 
