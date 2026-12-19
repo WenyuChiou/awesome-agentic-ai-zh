@@ -2332,9 +2332,9 @@ pages:
       en: tracks/cli/A2-cli-workflow.en.md
       zh-Hans: tracks/cli/A2-cli-workflow.zh-Hans.md
     max_visible_chars:
-      zh-TW: 5586
-      en: 9659
-      zh-Hans: 5654
+      zh-TW: 5562
+      en: 9638
+      zh-Hans: 5637
     max_open_details: 0
     visible_section_order: [core-terms, learning-goals, required-reading, hands-on, projects, completion]
     required_visible_sections:
@@ -2469,9 +2469,9 @@ pages:
       en: tracks/cli/A3-cli-production.en.md
       zh-Hans: tracks/cli/A3-cli-production.zh-Hans.md
     max_visible_chars:
-      zh-TW: 8016
-      en: 11567
-      zh-Hans: 8087
+      zh-TW: 6918
+      en: 11263
+      zh-Hans: 7017
     max_open_details: 0
     required_details_count: 6
     visible_section_order: [learning-goals, core-terms, required-reading, hands-on, projects, completion]

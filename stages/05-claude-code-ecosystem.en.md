@@ -281,7 +281,13 @@ The settings below use `python` on Windows. On macOS or Linux, check `python3 --
 }
 ```
 
-If the file already exists, add only `PreToolUse` to its existing `hooks`; do not overwrite other settings. Add `.claude/hooks/events.jsonl` to `.gitignore` so local operation logs are not committed.
+If settings already exist, add only `PreToolUse` and keep the other settings.
+
+Using Git? Create `.gitignore` in the practice folder next to the `.claude` folder. If it already exists, append the line below. Git will ignore the log as long as it is untracked.
+
+```text
+.claude/hooks/events.jsonl
+```
 
 Test the script with fake data first:
 

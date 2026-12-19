@@ -1872,3 +1872,96 @@ def test_resource_lookup_does_not_confuse_a_chooser_with_its_catalog() -> None:
     assert "Pick this" not in _resource_table(text, target)
     with pytest.raises(AssertionError):
         _row_for_url(chooser + catalog.replace(target, "https://example.com/other"), target)
+
+
+@pytest.mark.parametrize("suffix", ["", ".zh-Hans", ".en"])
+def test_track_a_handout_has_a_fresh_start_and_two_reports(suffix: str) -> None:
+    def lesson(stem: str) -> str:
+        return (ROOT / f"{stem}{suffix}.md").read_text(encoding="utf-8")
+
+    a2 = lesson("tracks/cli/A2-cli-workflow")
+    assert "workflow" in _without_details(a2).lower().split("## 📌")[0].split("## 🧩")[1]
+    recipe, when = {
+        "": ("食譜", "需要時"),
+        ".zh-Hans": ("菜谱", "需要时"),
+        ".en": ("recipe", "when needed"),
+    }[suffix]
+    card = next(line for line in a2.splitlines() if line.startswith("- **Skill"))
+    assert recipe in card and when in card
+    setup = a2.split('id="cli-6"', 1)[1].split("/skills/review-changes/", 1)[0]
+    assert setup.index("git --version") < setup.index("git init") < setup.index("git commit")
+    assert "git add -- README.md" in setup
+    stage5 = lesson("stages/05-claude-code-ecosystem")
+    assert "```text\n.claude/hooks/events.jsonl\n```" in stage5
+
+    a3 = lesson("tracks/cli/A3-cli-production")
+    visible = _without_details(a3)
+    prompt = visible.split("## 📌")[0].split("```text\n")[1].split("```")[0]
+    assert prompt.index("[Handout](handout.md)") < prompt.index("[Handout](notes.md)")
+    assert "README.md" in prompt
+    assert "Resolve-Path" in a3 and "pwd" in a3
+    first_step = visible.split('id="cli-10"', 1)[1].split('id="cli-11"', 1)[0]
+    assert "../../resources/examples/handout.yml" in first_step
+    assert ".github/workflows/handout.yml" in first_step
+    assert first_step.index("handout.yml") < first_step.index("codex-action")
+    assert "```text" not in first_step
+    example = (ROOT / "resources/examples/handout.yml").read_text(encoding="utf-8")
+    assert example == a3.split("```yaml\n")[1].split("```")[0]
+    assert "BASH_ARGV0" in visible
+    finish = visible.split("## ✅", 1)[1]
+    for expected in ("hello from A3", "MISSING handout.md", "FOUND notes.md"):
+        assert expected in finish
+    setup_blocks = re.findall(r"```(?:powershell|bash)\n(.*?)\n```", a3, re.S)
+    assert len(setup_blocks) == 4
+    for installer, block in zip(("npm.cmd install", "npm install"), setup_blocks[2:], strict=True):
+        assert installer in block and "--ignore-scripts" in block
+        assert "@modelcontextprotocol" in block and "/server-filesystem" in block
+        assert "$pkg@2.5.0" in block and "dist/index.js" in block
+        assert block.index(installer) < block.index('node "$entry"') < block.index("--read-only")
+        assert '--confine-roots "$root"' in block and "mcp-server-filesystem" not in block
+    repeat = visible.split('id="cli-12"', 1)[1].split("\n## ", 1)[0]
+    assert repeat.index("git add -- notes.md") < repeat.index("SKILL.md") < repeat.index("[Handout](handout.md)")
+    assert "skills/review-changes/SKILL.md" not in repeat
+    for label in ("Actions", "Handout check", "Summary", "MISSING", "FOUND", "UNCHECKED"):
+        assert label in visible
+    canonical = (ROOT / "tracks/cli/A3-cli-production.md").read_text(encoding="utf-8")
+    assert a3.split("```yaml\n")[1].split("```")[0] == canonical.split("```yaml\n")[1].split("```")[0]
+
+
+def test_handout_demo_reports_only_fixed_examples(tmp_path: Path) -> None:
+    import hashlib
+    import os
+    import subprocess
+    import sys
+
+    import yaml
+
+    source = (ROOT / "tracks/cli/A3-cli-production.md").read_text(encoding="utf-8")
+    workflow = yaml.load(source.split("```yaml\n")[1].split("```")[0], Loader=yaml.BaseLoader)
+    assert workflow["on"] == {"pull_request": {"types": ["opened", "synchronize"]}}
+    assert workflow["permissions"] == {"contents": "read"}
+    checkout, check = workflow["jobs"]["handout"]["steps"]
+    assert re.fullmatch(r"actions/checkout@[0-9a-f]{40}", checkout["uses"])
+    assert checkout["with"] == {
+        "ref": "${{ github.event.pull_request.head.sha }}",
+        "persist-credentials": "false",
+    }
+    assert check["shell"] == "python -I {0}"
+    # Review the embedded program before executing a changed lesson.
+    assert hashlib.sha256(check["run"].encode()).hexdigest() == "41dd0972475914f077702845ba92f366c71399f2caf77ace1148d45d987f9e31"
+    report = tmp_path / "summary"
+    env = {**os.environ, "GITHUB_STEP_SUMMARY": str(report)}
+    (tmp_path / "notes.md").write_text("demo", encoding="utf-8")
+    guide = tmp_path / "README.md"
+    for lines, expected in [
+        ("[Handout](handout.md)", "MISSING handout.md"),
+        ("[Handout](notes.md)", "FOUND notes.md"),
+        ("[Handout](other.md)", "UNCHECKED"),
+        ("[Handout](handout.md)\n[Handout](notes.md)", "UNCHECKED"),
+        ("No links", "UNCHECKED"),
+    ]:
+        guide.write_text(lines, encoding="utf-8")
+        report.unlink(missing_ok=True)
+        subprocess.run([sys.executable, "-I", "-c", check["run"]], cwd=tmp_path, env=env, check=True, timeout=10)
+        assert report.read_text(encoding="utf-8").splitlines() == [expected]
+        assert guide.read_text(encoding="utf-8") == lines

@@ -60,6 +60,11 @@ def resolve_url(
 
     asset = repo / relative
     destination = output / relative
+    # A3's example must travel with the chapter, even before it reaches main.
+    if relative == "resources/examples/handout.yml":
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(asset, destination)
+        return url
     if relative.startswith(("resources/", "stages/", "branches/", "walkthroughs/")) and suffix in {
         ".png", ".svg", ".webp", ".jpg", ".jpeg", ".gif",
     } and asset.is_file():

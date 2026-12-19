@@ -36,7 +36,7 @@ A1 裡，小安只說「星期五前交海報草稿」，提醒裡卻多了 `15:
 
 - **Project instructions（專案規則）** 像貼在桌上的提醒。只要在這個專案整理通知，都要把交件時間和活動時間分開。
 
-- **Skill（操作卡）** 像一張食譜，需要時才拿出來。每次要分享講義，就照步驟找出連結、確認檔案在不在，再列出問題。
+- **Skill（操作卡）** 像食譜，需要時才拿出來照著做。找連結、查檔案、列出問題，這串步驟叫**工作流程（Workflow）**。
 
 - **One-off prompt（單次提示）** 像今天的便條。「這次只整理海報的通知」說一次就好，下次可能要整理別的事。
 
@@ -53,7 +53,7 @@ A1 裡，小安只說「星期五前交海報草稿」，提醒裡卻多了 `15:
 
 先做 CLI-5，另找時間做 [CLI-6](#cli-6)。最後兩題選做。存文字檔不用付模型費。每次請助手做事都可能扣額度，一次對話也可能用到模型好幾次。先查你的方案，替整章訂個上限，用完就停。
 
-CLI-5 用 [A1 的練習資料夾](A1-cli-intro.md#practice-copy)，不用 Git。CLI-6 會用 Git 比對檔案改了什麼，可以先做 [A1 的 Git 練習](A1-cli-intro.md#cli-1)。
+CLI-5 用 [A1 的練習資料夾](A1-cli-intro.md#practice-copy)，不用 Git。第一次用 Git，從 [CLI-6](#cli-6) 的第一步開始。
 </details>
 
 ## 📚 必修閱讀
@@ -146,7 +146,7 @@ CLI-5 用 [A1 的練習資料夾](A1-cli-intro.md#practice-copy)，不用 Git。
 再跑一次 `git status --short`。新建的檔案通常會顯示 `??`。要復原時，確認路徑後只移除自己剛建的檔案，再查一次。
 </details>
 
-只想整理通知，做到這裡就好。海報交了，小安想把發表會講義放上活動頁。同學點得開嗎？
+只想整理通知可以先停。海報交了，小安想分享講義。同學點得開嗎？
 
 <a id="動手練習-cli-6把重複-review-做成-skill"></a>
 <a id="cli-6"></a>
@@ -156,11 +156,29 @@ CLI-5 用 [A1 的練習資料夾](A1-cli-intro.md#practice-copy)，不用 Git。
 
 **① 準備一個可以放心練習的資料夾**
 
-換到自己建立、不含機密的 [Git 練習專案](A1-cli-intro.md#cli-1)。最上層要有已提交的專案說明 `README.md`，而且沒有 `handout.md`。先跑 `git status --short`，有輸出就換個乾淨的專案。
+用練習專案。根目錄要有已提交的 `README.md`，沒有 `handout.md`。`git status --short` 應無輸出。
+
+<details markdown="1">
+<summary>只有 A1 的文字副本？先建立 Git 練習專案</summary>
+
+先在終端機輸入 `git --version`。沒看到版本號，就回 [Stage 0 安裝 Git](../../stages/00-foundations.md#first-local-exercise) 再試一次。
+
+在其他專案外另開一個空資料夾。用文字編輯器把 `Demo` 存成 `README.md`。別讓檔名多了 `.txt`。在這個資料夾開終端機，逐行執行。Git 會先記下第一版，之後才能比對你改了哪裡。
+
+```sh
+git init
+git add -- README.md
+git commit -m "Add guide"
+git status --short
+```
+
+提交成功、最後一行沒有輸出，就能往下做。Git 問你是誰？照 [Stage 0 的姓名和信箱設定](../../stages/00-foundations.md#first-commit-author)處理，再重試最後兩行。
+
+</details>
 
 **② 把檢查步驟存成 Skill**
 
-用文字編輯器建立下面其中一個檔案。遇到同名檔就停下來，不要覆寫。
+從 `README.md` 旁按 `/` 逐層建資料夾。只存一份 `SKILL.md`，遇同名檔就停。
 
 - Claude Code 用 `.claude/skills/review-changes/SKILL.md`。
 - Codex、Gemini CLI 或 OpenCode 用 `.agents/skills/review-changes/SKILL.md`。
