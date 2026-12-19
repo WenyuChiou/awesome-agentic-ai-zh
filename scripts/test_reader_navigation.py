@@ -47,6 +47,27 @@ def test_book_keeps_chapters_and_assets_working(tmp_path: Path) -> None:
     assert f'href="{book_links._GITHUB_BLOB_ROOT}.github/checks.md#checks"' in result
 
 
+def test_book_ships_the_a3_handout_but_not_arbitrary_yaml(tmp_path: Path) -> None:
+    repo = Path(__file__).resolve().parents[1]
+    chapter = Path("tracks/cli/A3-cli-production.md")
+    handout = Path("resources/examples/handout.yml")
+    link = "../../" + handout.as_posix()
+    assert f"]({link})" in (repo / chapter).read_text(encoding="utf-8")
+
+    page = tmp_path / chapter.with_suffix(".html")
+    page.parent.mkdir(parents=True)
+    page.write_text(
+        f'<a href="{link}">Handout</a><a href="../../mkdocs.yml">Config</a>',
+        encoding="utf-8",
+    )
+    book_links.finish_book(tmp_path, repo)
+    rendered = page.read_text(encoding="utf-8")
+    assert f'href="{link}"' in rendered
+    assert (page.parent / link).read_bytes() == (repo / handout).read_bytes()
+    assert not (tmp_path / "mkdocs.yml").exists()
+    assert f'href="{book_links._GITHUB_BLOB_ROOT}mkdocs.yml"' in rendered
+
+
 def test_quick_guide_keeps_locale_and_existing_fragments() -> None:
     html = (
         '<h1 id="guide">Guide</h1><p>Introduction.</p>'
