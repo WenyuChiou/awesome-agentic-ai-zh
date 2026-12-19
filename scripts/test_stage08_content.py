@@ -402,6 +402,12 @@ def test_resources_keep_ordered_urls_ratings_and_real_rowgroups() -> None:
         assert len(tables) == 1
         table = tables[0]
         heading_index = text.index(RESOURCE_HEADINGS[locale])
+        visible = _without_details(text[:heading_index])
+        picks = visible.split('id="s8-picks"', 1)[1]
+        choices = [line for line in picks.splitlines() if line.startswith("- ")]
+        assert len(choices) == 5
+        for choice in choices:
+            assert any(f"]({url})" in choice for url, _ in RESOURCE_PAIRS), choice
         table_index = text.index(table)
         checked_index = text.index("<small>", heading_index)
         assert heading_index < table_index < table_index + len(table) < checked_index
@@ -635,3 +641,50 @@ def test_english_body_has_no_untranslated_cjk() -> None:
     text = PAGES["en"].read_text(encoding="utf-8")
     text = text.replace("繁體中文", "").replace("简体中文", "")
     assert re.search(r"[\u3400-\u9fff]", text) is None
+
+
+@pytest.mark.parametrize("locale", PAGES)
+def test_stage08_starts_in_chat_and_separates_a_live_run_from_a_policy_check(locale: str) -> None:
+    page = PAGES[locale]
+    text = page.read_text(encoding="utf-8")
+    visible = _without_details(text)
+    opening = visible.split("## 📌", 1)[0]
+    prompts = re.findall(r"~~~text\n(.+?)\n~~~", visible, flags=re.DOTALL)
+    assert len(prompts) == 2 and prompts[0] in opening
+    # At 320 px, GitHub leaves about 163 px for text beside Copy.
+    # Keep whole phrases together and check the actual layout in a browser too.
+    for prompt in prompts:
+        for line in prompt.splitlines():
+            columns = sum(1 if char.isascii() else 2 for char in line)
+            assert columns <= 21, (locale, line)
+    assert "https://" not in prompts[0]
+    time, missing, skipped, unknown = {
+        "zh-TW": ("星期六下午兩點", "時間另行通知", "尚未實測", "未確認"),
+        "zh-Hans": ("星期六下午两点", "时间另行通知", "尚未实测", "未确认"),
+        "en": ("Saturday at 2 pm", "Time to be announced", "Not tested", "Unverified"),
+    }[locale]
+    assert time in prompts[0] and missing in opening
+    assert re.findall(r"https?://\S+", prompts[1]) == ["https://example.com/"]
+    positions = []
+    for name in ("checks", "read", "decide", "picks", "done"):
+        anchor = f"s8-{name}"
+        assert visible.count(f'id="{anchor}"') == 1
+        assert f"](#{anchor})" in visible
+        positions.append(visible.index(f'id="{anchor}"'))
+    assert positions == sorted(positions)
+    exercise = visible.split('id="s8-read"', 1)[1].split('id="s8-decide"', 1)[0]
+    assert prompts[1] in exercise and "Example Domain" in exercise and unknown in exercise
+    sentence, screenshot = {
+        "zh-TW": ("第一句", "截圖"),
+        "zh-Hans": ("第一句", "截图"),
+        "en": ("first sentence", "screenshot"),
+    }[locale]
+    # A page screenshot may omit the browser tab and the page may have no heading.
+    instructions = exercise.split(prompts[1], 1)[1]
+    assert all(term in prompts[1] and term in instructions for term in (sentence, screenshot))
+    offline = visible.split('id="s8-decide"', 1)[1].split('id="s8-picks"', 1)[0]
+    assert all(word in offline for word in ("ALLOW", "ASK", "BLOCK", "check.py", "policy checks passed"))
+    assert _detail_depth_at(text, text.index("~~~python")) == 1
+    checks = visible.split("## ✅", 1)[1]
+    assert skipped in checks and unknown in checks
+    assert f"](../CAPSTONE{page.name.removeprefix('08-agent-interfaces')})" in checks
