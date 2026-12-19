@@ -46,11 +46,11 @@ CLI-9 stands alone. Skip to [CLI-10](#cli-10) to automate checks without MCP.
 
 ## Follow the safety ladder first
 
-1. Use your own disposable project and dummy files.
-2. Start read-only. Make edits yourself.
-3. Give access only where needed (**least privilege**).
-4. Push changes yourself. Keep automatic merges and deployment off.
-5. Review the report before acting.
+1. Start with **read-only** access.
+2. Give access only to the folders and tools needed for this task (**least privilege**).
+3. Use your own **practice project** and dummy files.
+4. Review your edits before you push. When the report arrives, open it and check the result.
+5. **Consider write access last.** In this chapter, make edits and push them yourself. Leave automatic merges and deployments off.
 
 <details markdown="1">
 <summary>Expand for time, prerequisites, environment, and cost</summary>
@@ -369,7 +369,7 @@ Compare `git status --short` and `git diff --no-ext-diff HEAD` before and after 
 
 Before granting more access, ask what data the assistant can use, where you can review its actions, and how to undo a mistake. Keep current permissions until you have all three answers.
 
-After an upgrade, retest read limits, write restrictions and approvals with dummy data. See advanced checks below.
+**After an upgrade, test again with dummy data.** Read-only mode must not write files. Commands that require your approval must wait for it, even if they use the Bash variable `BASH_ARGV0`. Stop if the tool can read more than you allowed or a restriction fails.
 
 ### 📋 Playbook 4: Dispatching subagents for independent tasks
 
@@ -394,8 +394,7 @@ Further reading: [`resources/subagent-cookbook.en.md`](../../resources/subagent-
 > **After an upgrade, recheck safety boundaries:** In a disposable demo repo, rerun negative cases: a folder-disabled MCP stays off
 > after a headless directory change or plugin reload. A `PreToolUse` hook (run before a tool call) in managed settings (administrator settings)
 > must block a call it denies; if it also returns `"continue": false`, the turn must end. Denying only the call lets Claude choose another approach.
-> Read-only mode cannot write, and a command
-> requiring human approval is not auto-approved (include a `BASH_ARGV0` permission case). Anthropic’s [Claude Code v2.1.296 release
+> Anthropic’s [Claude Code v2.1.296 release
 > notes (Oct 9)](https://github.com/anthropics/claude-code/releases/tag/v2.1.296) supply upstream regression cues for MCP, hooks,
 > and `BASH_ARGV0`; they do not show that this repository or your installed version passed these checks.
 </details>
@@ -444,8 +443,8 @@ Before installing any MCP server, Action, Skill, or plugin in the directory, che
 
 ## ✅ Track A Completion Check
 
-- [ ] I read the test file and saw an explicit denial outside the folder.
-- [ ] I checked both PR summaries against the links.
+- [ ] I read `hello from A3` in `hello.txt`. The tool explicitly denied access to `outside.txt` outside the folder.
+- [ ] I opened both PR summaries. I saw `MISSING handout.md` first and `FOUND notes.md` after fixing the link.
 - [ ] No secrets in files or logs. The assistant can’t push, merge or deploy.
 - [ ] I can distinguish “not applicable” from “unknown.”
 - [ ] A classmate repeated both checks without the assistant changing any files.

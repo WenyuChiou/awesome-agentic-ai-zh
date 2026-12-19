@@ -1893,6 +1893,10 @@ def test_track_a_handout_has_a_fresh_start_and_two_reports(suffix: str) -> None:
     assert prompt.index("[Handout](handout.md)") < prompt.index("[Handout](notes.md)")
     assert "README.md" in prompt
     assert "Resolve-Path" in a3 and "pwd" in a3
+    assert "BASH_ARGV0" in visible
+    finish = visible.split("## ✅", 1)[1]
+    for expected in ("hello from A3", "MISSING handout.md", "FOUND notes.md"):
+        assert expected in finish
     setup_blocks = re.findall(r"```(?:powershell|bash)\n(.*?)\n```", a3, re.S)
     assert len(setup_blocks) == 4
     for installer, block in zip(("npm.cmd install", "npm install"), setup_blocks[2:], strict=True):
