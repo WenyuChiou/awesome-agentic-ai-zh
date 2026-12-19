@@ -1817,7 +1817,7 @@
         "tag": "e2b@2.68.0",
         "published_at": "2026-12-14T15:25:46Z"
       },
-      "reference_count": 6,
+      "reference_count": 9,
       "sources": [
         "stages/08-agent-interfaces.en.md",
         "stages/08-agent-interfaces.md",
@@ -3882,7 +3882,7 @@
         "tag": "v0.0.87",
         "published_at": "2026-12-10T22:52:22Z"
       },
-      "reference_count": 12,
+      "reference_count": 18,
       "sources": [
         "resources/mcp-skills-catalog.en.md",
         "resources/mcp-skills-catalog.md",
@@ -7007,7 +7007,7 @@
         "tag": "desktop-env-v1.0.3",
         "published_at": "2026-11-10T17:30:17Z"
       },
-      "reference_count": 6,
+      "reference_count": 9,
       "sources": [
         "stages/07-multi-agent-production.en.md",
         "stages/07-multi-agent-production.md",
