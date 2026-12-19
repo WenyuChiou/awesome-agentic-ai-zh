@@ -812,7 +812,7 @@ A **Typed Decision Model** picks among preset answers, scores them, or returns p
 | :--- | :--- |
 | <a href="#user-content-model-family-claude"><strong>Claude Haiku 5.5</strong></a> · <a href="#user-content-model-family-claude"><strong>Claude Opus 5.5</strong></a> | Try Haiku for the exercise. Compare Opus (frontier) for harder work. |
 | <a href="#user-content-model-family-gpt"><strong>GPT-6.2 Sol</strong></a> · <a href="#user-content-model-family-gpt"><strong>GPT-6.3 Astra</strong></a> | Start with Sol for general work. Compare Astra (frontier) for harder work. |
-| <a href="#user-content-model-family-gemini"><strong>Gemini 4 Hydrogen</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Neon</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Carbon</strong></a> | Check the supported input formats. Compare Carbon (frontier) for harder work. |
+| <a href="#user-content-model-family-gemini"><strong>Gemini Helium</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Neon</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Carbon</strong></a> | Try Helium for documents and short tasks. Compare Neon and Carbon for harder coding work. |
 | <a href="#user-content-model-family-kimi"><strong>Kimi K3.1 Pro</strong></a> | Check input limits when working with long documents. |
 | <a href="#user-content-model-family-qwen"><strong>Qwen4-Max</strong></a> | A cloud model from the Qwen family. |
 | <a href="#user-content-model-family-deepseek"><strong>DeepSeek V4.1 Flash</strong></a> | A cloud model from the DeepSeek family. |
@@ -1016,7 +1016,7 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
   </tbody>
 </table>
 
-<small>Checked · 2026-12-11 UTC · Astra 6.3 API and pricing · Other GPT models checked 2026-10-26 and 2026-11-19 UTC</small>
+<small>Checked · 2026-12-19 UTC · Astra 6.3 API and pricing · Other GPT models checked 2026-10-26 and 2026-11-19 UTC</small>
 
 </details>
 
@@ -1028,25 +1028,29 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 <table data-model-family="Gemini" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Models</th><td>Gemini 4 Hydrogen (<code>gemini-4-hydrogen</code>)</td></tr>
-    <tr><td>Gemini 4 Neon (<code>gemini-4-neon</code>)</td></tr>
-    <tr><td>Gemini 4 Carbon (<code>gemini-4-carbon</code>)</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Models</th><td>Gemini Helium<br /><code>gemini-helium</code></td></tr>
+    <tr><td>Gemini 4 Hydrogen<br /><code>gemini-4-hydrogen</code></td></tr>
+    <tr><td>Gemini 4 Neon<br /><code>gemini-4-neon</code></td></tr>
+    <tr><td>Gemini 4 Carbon<br /><code>gemini-4-carbon</code></td></tr>
     <tr><td>Gemini 3.8 Flash</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Status</th><td>Hydrogen: stable; free and paid tiers in AI Studio / Gemini API. Quotas vary by project, model and tier; check account availability separately.</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Status</th><td>Helium has been generally available on free and paid tiers in Google AI Studio and the Gemini API since 2026-12-18.</td></tr>
+    <tr><td>Hydrogen: stable; free and paid tiers in AI Studio / Gemini API. Quotas vary by project, model and tier; check account availability separately.</td></tr>
     <tr><td>Neon and Carbon: generally available on paid API tiers, with no free tier. Paid Carbon API access began on 2026-11-10.</td></tr>
     <tr><td>Flash: generally available.</td></tr>
-    <tr><td>Deprecation. Google has deprecated Gemini 4 Argon (<code>gemini-4-argon</code>). Starting 2026-12-15, AI Studio will remove it from its selector. API calls to the old ID will route to Gemini 4 Carbon and use Carbon pricing. <a href="https://aistudio.google.com/docs/changelog#12-01-2026">Official migration notice</a></td></tr>
+    <tr><td>Gemini 4 Argon is deprecated. Since 2026-12-15, existing projects calling <code>gemini-4-argon</code> have been routed to Gemini 4 Carbon at Carbon rates. New projects cannot use that ID. <a href="https://aistudio.google.com/docs/changelog#12-15-2026">Official migration notice</a></td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Context</th><td>Flash: 1,048,576 context / 65,536 max output.</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Context</th><td>Helium shares 1M tokens between input and output in the Gemini API. Output defaults to a maximum of 64K tokens per reply. In Antigravity, Helium has up to 512K tokens of context.</td></tr>
+    <tr><td>Flash: 1,048,576 context / 65,536 max output.</td></tr>
     <tr><td>Carbon: Input and output share 1,048,576 tokens. Default synchronous output cap is 65,536.</td></tr>
     <tr><td>Neon: Input and output share 1,048,576 tokens. Default synchronous output cap is 65,536.</td></tr>
     <tr><td>Hydrogen: a unified 1,048,576-token window shared by input, thinking and output; the default synchronous cap of 65,536 includes thinking plus output. Long decode needs a higher max_output_tokens with background execution or client-side continuation, within the shared window.</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">Price or license</th><td>Standard API, US$ per million tokens. Each row labels its price order.</td></tr>
+    <tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">Price or license</th><td>Helium Standard per million tokens in USD · $1.50 input, $7.50 output including thinking, $0.075 implicitly cached input.</td></tr>
+    <tr><td>Standard API, US$ per million tokens. Each row labels its price order.</td></tr>
     <tr><td>Hydrogen Standard: per million tokens, input/output (including thinking) $1.50/$7.50; implicit cached input $0.075. Tool charges are separate.</td></tr>
     <tr><td>Neon: input/cache/output $3/$0.15/$15.</td></tr>
     <tr><td>Carbon through 2026-11-30: input/cache/output $2/$0.10/$10.</td></tr>
@@ -1054,26 +1058,29 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
     <tr><td>Flash through 2026-12-31: $0.75/$3.75 input/output.</td></tr>
   </tbody>
   <tbody data-field="use">
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Good for</th><td>Hydrogen: multimodal input, text output, function calling and structured outputs; an Agent comparison option, official update / not hands-on verified.</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Good for</th><td>Helium can sort documents or handle several smaller tasks in parallel.</td></tr>
+    <tr><td>Hydrogen: multimodal input, text output, function calling and structured outputs; an Agent comparison option, official update / not hands-on verified.</td></tr>
     <tr><td>Carbon for long, multi-step coding work.</td></tr>
     <tr><td>Neon for complex coding or analysis where speed matters.</td></tr>
     <tr><td>Flash for multimodal and Agent practice.</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Limits</th><td>For long outputs, check the model's long decode support and shared 1M window.</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Limits</th><td>Helium caches repeated input automatically. You can’t set up manual caching. API prices are separate from your Antigravity plan.</td></tr>
+    <tr><td>For long outputs, check the model's long decode support and shared 1M window.</td></tr>
     <tr><td>Carbon and Neon support automatic caching only. Output prices include thinking tokens. Tools may cost extra.</td></tr>
     <tr><td>This chapter still starts with local models.</td></tr>
     <tr><td>Hydrogen supports implicit caching only, not explicit caching, Live API or image/audio generation. Free-tier content may improve products; Standard paid-tier content does not, subject to terms.</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Official source</th><td><a href="https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash">Gemini 3.8 Flash</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing">Gemini API pricing</a></td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Official source</th><td><a href="https://aistudio.google.com/docs/changelog#12-18-2026">Helium</a> · <a href="https://aistudio.google.com/docs/latest-model">Limits</a> · <a href="https://aistudio.google.com/docs/pricing#gemini-helium">API pricing</a> · <a href="https://antigravity.google/docs/models/">Antigravity</a></td></tr>
+    <tr><td><a href="https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash">Gemini 3.8 Flash</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing">Gemini API pricing</a></td></tr>
     <tr><td><a href="https://aistudio.google.com/docs/models/gemini-4-carbon">Carbon specs</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/">API availability</a></td></tr>
     <tr><td><a href="https://aistudio.google.com/docs/models/gemini-4-neon">Neon specs</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/">Launch announcement</a></td></tr>
     <tr><td><a href="https://aistudio.google.com/docs/models/gemini-4-hydrogen">Hydrogen specs</a> · <a href="https://aistudio.google.com/docs/pricing#gemini-4-hydrogen">Hydrogen pricing</a> · <a href="https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen">Hydrogen migration</a> · <a href="https://aistudio.google.com/docs/terms">Terms</a> · <a href="https://aistudio.google.com/docs/rate-limits">Rate limits</a> · <a href="https://aistudio.google.com/docs/long-decode">Long decode</a></td></tr>
   </tbody>
 </table>
 
-<small>Checked · Gemini family 2026-10-29 UTC · Hydrogen 2026-11-15 UTC · Neon/Carbon 2026-11-19 UTC · Argon retirement and voice models 2026-12-03 UTC</small>
+<small>Checked · Gemini family 2026-10-29 UTC · Hydrogen 2026-11-15 UTC · Neon/Carbon 2026-11-19 UTC · Gemini 4 Live 2026-12-03 UTC · Helium / Antigravity / Argon / Live 1 2026-12-19 UTC</small>
 
 </details>
 
@@ -1522,7 +1529,7 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 
 </details>
 
-For an agent that listens and answers by voice in real time, start with [Gemini 4 Live](https://aistudio.google.com/docs/models/gemini-4-live). For live speech translation, see [Gemini 4 Live Translate](https://aistudio.google.com/docs/models/gemini-4-live-translate). Both use the Live API. Check [official pricing](https://aistudio.google.com/docs/pricing#gemini-4-live) before running them.
+Want to speak to an assistant and hear its answer? Start with [Gemini Live 1](https://aistudio.google.com/docs/changelog#12-16-2026) (`gemini-live-1`) · [Live 1 pricing](https://aistudio.google.com/docs/pricing#gemini-live-1). Existing integrations can still use [Gemini 4 Live](https://aistudio.google.com/docs/models/gemini-4-live). For live translation, see [Gemini 4 Live Translate](https://aistudio.google.com/docs/models/gemini-4-live-translate).
 
 **API and decision-model electives**: finish a standard request first, then compare what your task needs.
 

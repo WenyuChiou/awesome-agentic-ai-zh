@@ -28,7 +28,7 @@
 
 **在手机上改好提醒，就完成第一个练习了。** 想再试一次？换个场景[写一则提醒](../../branches/for-everyday-users.zh-Hans.md#reminder-practice)，或看看[连接日历前要确认什么](../../branches/for-everyday-users.zh-Hans.md#agent-permissions)。想让助手模仿你的语气，可以直接到 [A2 试写](A2-cli-workflow.zh-Hans.md#style-practice)。
 
-**如果提醒存在电脑里，想直接改文件呢？** 接下来，让助手先读一份副本，看看它打算怎么改。还没装工具就[先选一个](#choose-cli)。已经有了就[准备副本](#practice-copy)。
+**想改文件里的提醒？** 先让助手读一份副本，说说它打算怎么改。[选工具](#choose-cli)或[准备副本](#practice-copy)。
 
 ## 📌 学习目标
 
@@ -52,14 +52,14 @@
 
 - **LLM（大型语言模型）** 模型读完两行字，能看出小安没提到 `15:00`，再写出建议。
 - **Provider API（模型服务入口）** 助手通过这个入口把两行字送给云端模型，再取回建议。
-- **Router（路由器）** 想用同一个入口换不同的模型服务？[OpenRouter](https://openrouter.ai/docs/faq) 能帮你转发请求。只用一家服务可以跳过这一步。
+- **Router（路由器）** [OpenRouter](https://openrouter.ai/docs/faq) 能把请求转给不同服务。只用一家就能跳过。
 - **Coding agent（程序代理）** 像 Claude Code、Codex 这类助手能用工具读取和修改文件。它能操作哪些文件，要看工具有哪些权限。
 - **Local runtime（本地模型引擎）** 想在自己的电脑上跑模型，可以用 [Ollama](https://github.com/ollama/ollama)。文件内容还是要由你粘贴，或让助手读给模型看。
 
 <a id="choose-cli"></a>
 ## 根据已有条件选择入口
 
-挑一个手边能用的工具就好。先看它能读哪些文件、能不能限制写入。**沙箱（sandbox）** 就像隔出一间练习室，能限定助手可以访问哪些文件。
+选一个工具，看看它能读哪些文件，能不能关掉修改权限。**沙箱（sandbox）** 像练习室，限制助手能访问的文件。
 
 <table align="center">
 <thead>
@@ -68,14 +68,14 @@
 <tbody>
 <tr><th scope="row">Anthropic 账号或 API</th><td><a href="https://code.claude.com/docs/en/quickstart">Claude Code</a><br>先看哪些操作会请你确认。</td></tr>
 <tr><th scope="row">ChatGPT 或 OpenAI API</th><td><a href="https://learn.chatgpt.com/docs/codex/cli">Codex CLI</a><br>先确认工作文件夹和沙箱范围。</td></tr>
-<tr><th scope="row">个人 Google 账号</th><td><a href="https://antigravity.google/product/antigravity-cli">Antigravity CLI</a><br>免费账号、Google AI Pro 和 Ultra 从这里开始。</td></tr>
+<tr><th scope="row">个人 Google 账号</th><td><a href="https://antigravity.google/product/antigravity-cli">Antigravity CLI</a><br>免费账号、Google AI Pro 和 Ultra 都能选 <a href="https://antigravity.google/docs/models/">Gemini Helium</a>。</td></tr>
 <tr><th scope="row">已有 Gemini CLI 使用权</th><td><a href="https://geminicli.com/docs/">Gemini CLI</a><br>先确认公司的 Code Assist 授权，或原有的付费 API 密钥、Vertex AI 设置是否仍可用。</td></tr>
 <tr><th scope="row">想自己选模型服务</th><td><a href="https://opencode.ai/docs/">OpenCode</a>、<a href="https://goose-docs.ai/">goose</a>、<a href="https://aider.chat/docs/">Aider</a>、<a href="https://docs.pi.dev/latest">Pi</a><br>先查能用哪些模型，再看文件权限。</td></tr>
 <tr><th scope="row">想转发请求或在自己电脑跑模型</th><td><a href="https://openrouter.ai/docs/faq">OpenRouter</a> 或 <a href="https://ollama.com/">Ollama</a><br>前者帮你转发，后者能在本地跑模型。改文件还要搭配助手。</td></tr>
 </tbody>
 </table>
 
-<small>[Google 账号适用范围](https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals) · 2026-12-18 UTC</small>
+<small>[Google 账号适用范围](https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals) · 2026-12-18 UTC · Helium 2026-12-19 UTC</small>
 
 ## 📚 必读
 

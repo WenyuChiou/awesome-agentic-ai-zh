@@ -124,7 +124,7 @@ def test_stage01_uses_current_gpt_family(page: Path) -> None:
     assert "$8/$0.40/$10/$40" in cells[4]
     assert "$16/$0.80/$20/$60" in cells[4]
     assert "922K" in cells[3]
-    assert "2026-12-11 UTC" in text
+    assert "2026-12-19 UTC · Astra 6.3" in text
     assert "$2/$0.10/$2.50/$10" in cells[4]
     assert "$1/$0.05/$1.25/$5" in cells[4]
     assert "$0.10/$0.01/$0.125/$0.50" in cells[4]
@@ -141,7 +141,7 @@ def test_stage01_fact_pack_separates_full_table_and_gpt_update_dates() -> None:
     fact_pack = (ROOT / "scripts" / "freshness-models.yml").read_text(encoding="utf-8")
     assert "verified_on: '2026-09-22'" in fact_pack
     assert "gpt: '2026-11-19'" in fact_pack
-    assert "gpt_astra63: '2026-12-11'" in fact_pack
+    assert "gpt_astra63: '2026-12-19'" in fact_pack
     assert "kimi: '2026-10-26'" in fact_pack
     assert "gemini: '2026-10-29'" in fact_pack
     for provider in ("typesafe_jev", "mistral", "gpt_features"):
@@ -253,13 +253,13 @@ def test_stage01_argon_deprecation_is_separate_from_current_models(page: Path) -
     assert "gemini-4-argon" in cells[2]
     deprecation = next(line for line in text.splitlines() if "gemini-4-argon" in line)
     assert "2026-12-15" in deprecation and "Gemini 4 Carbon" in deprecation
-    assert "https://aistudio.google.com/docs/changelog#12-01-2026" in deprecation
+    assert "https://aistudio.google.com/docs/changelog#12-15-2026" in deprecation
     assert "1,048,576" in cells[3] and "65,536" in cells[3]
     assert "2026-12-01" in cells[4] and "$4/$0.20/$20" in cells[4]
     assert "https://aistudio.google.com/docs/models/gemini-4-live" in text
     assert "https://aistudio.google.com/docs/models/gemini-4-live-translate" in text
     index = text.split('<a id="model-reference"', 1)[1].split('<h3 id="model-access-local">', 1)[0]
-    assert "Gemini 4 Hydrogen" in index
+    assert "Gemini Helium" in index and "Gemini 4 Hydrogen" in cells[1]
     assert "Gemini 4 Argon" not in index
 
 
@@ -486,7 +486,7 @@ def test_gemini_reference_keeps_review_dates_below_its_table(page: Path) -> None
     section = text.split('<a id="model-family-gemini" name="user-content-model-family-gemini"></a>', 1)[1].split("</details>", 1)[0]
     table, notes = section.split("</table>", 1)
     assert "<small>" not in table
-    assert re.search(r"<small>[^\n]*2026-12-03 UTC</small>", notes)
+    assert re.search(r"<small>[^\n]*2026-12-19 UTC</small>", notes)
 
 
 def assert_hydrogen_context(text: str) -> None:
@@ -649,3 +649,27 @@ def test_previous_stage1_heading_links_still_have_targets(page: Path) -> None:
     for anchor in (picker, location):
         marker = f'<a id="{anchor}" name="user-content-{anchor}"></a>'
         assert marker in gateway and text.count(marker) == 1
+
+
+@pytest.mark.parametrize("page", [item[0] for item in PAGES])
+def test_helium_does_not_mix_the_api_with_the_antigravity_picker(page: Path) -> None:
+    text = page.read_text(encoding="utf-8")
+    cells = family_cells(text, "Gemini")
+    assert 'href="#user-content-model-family-gemini"><strong>Gemini Helium</strong>' in text
+    assert "gemini-helium" in cells[1] and "2026-12-18" in cells[2]
+    for term in ("Helium", "1M", "64K", "512K", "Antigravity"):
+        assert term in cells[3]
+    pricing = next(row for row in text.splitlines() if "Helium Standard" in row)
+    assert all(term in pricing for term in ("$1.50", "$7.50", "$0.075", "thinking"))
+    assert "pricing#gemini-helium" in cells[7] and "changelog#12-18-2026" in cells[7]
+    assert "https://antigravity.google/docs/models/" in cells[7]
+    assert "https://aistudio.google.com/docs/latest-model" in cells[7]
+    assert any(part in cells[3] for part in ("預設最多輸出 64K", "默认最多输出 64K", "Output defaults to a maximum of 64K"))
+    assert "gemini-live-1" in text
+    suffix = page.name.removeprefix("01-llm-basics")
+    intro = (ROOT / "tracks/cli" / f"A1-cli-intro{suffix}").read_text(encoding="utf-8")
+    assert "2026-12-19 UTC" in intro
+    assert "Gemini Helium" in intro and "https://antigravity.google/docs/models/" in intro
+    facts = (ROOT / "scripts/freshness-models.yml").read_text(encoding="utf-8")
+    assert "gemini_helium: '2026-12-19'" in facts
+    assert "api_model_id: 'gemini-helium'" in facts
