@@ -81,3 +81,21 @@ def test_quotes_survive_the_delivery_update(locale):
     for key in ("D8", "D9", "D10"):
         assert sheet(first, 2)[key] == sheet(later, 2)[key]
     assert any("E18" in value for value, _ in sheet(later, 4).values())
+
+
+def test_approval_lesson_ships_the_reviewed_skill_and_a_manual_exit():
+    folder = KIT.parent
+    with zipfile.ZipFile(folder / "quotation-review.zip") as bundle:
+        assert bundle.namelist() == ["quotation-review/SKILL.md"]
+        assert bundle.read(bundle.namelist()[0]).decode("utf8") == (folder / "SKILL.md").read_text(encoding="utf8")
+    for _, suffix in LOCALES:
+        capstone = (ROOT / f"CAPSTONE{suffix}.md").read_text(encoding="utf8")
+        name = f"README{suffix}.md"
+        assert f"quotation-review/{name})" in capstone.split("<details", 1)[0]
+        lesson = (folder / name).read_text(encoding="utf8")
+        assert f"CAPSTONE{suffix}.md#track-a-project" in lesson
+        assert "(quotation-review.zip)" in lesson
+        assert lesson.index("Get emails (V3)") < lesson.index("Start and wait for an approval")
+        assert lesson.index("`Approve`") < lesson.index("Update a row")
+        assert "QuoteID\tTotal\tDue\tSource\nQ28\t9600\tPending\tE10" in lesson
+        assert all(term in lesson for term in ("MCP", "09:00", "E10 + E18", "16:00 Taipei"))

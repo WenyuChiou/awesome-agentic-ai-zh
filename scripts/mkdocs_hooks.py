@@ -438,6 +438,15 @@ def rewrite_local_html_links(
                 rewritten += f"?{parsed.query}"
             if parsed.fragment:
                 rewritten += f"#{parsed.fragment}"
+        elif (
+            repo_target.is_file()
+            and target.startswith("examples/capstone/quotation-review/")
+            and repo_target.suffix in {".zip", ".txt"}
+        ):
+            # These lesson downloads ship once at the root of the multilingual
+            # site. A link beside a README can still point to an existing source
+            # file after MkDocs rewrites it. Keep it on this build, not main.
+            rewritten = parsed._replace(path=get_relative_url(target, page_url)).geturl()
         elif repo_target.is_file():
             rewritten = _GITHUB_BLOB_ROOT + repo_target.relative_to(root).as_posix()
             if parsed.fragment:
