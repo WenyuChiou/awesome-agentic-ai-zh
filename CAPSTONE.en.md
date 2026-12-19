@@ -130,7 +130,7 @@ Find the last price paid for USB32 in `history.csv`. The latest row by date is f
 | Tools | 1. Chat only · 2. Draft<br>3. Same workbook · 4. Formulas and notes intact |
 | Reruns | 1. No sources · 2. Filenames<br>3. Original quotes · 4. A colleague can repeat both rounds |
 | Issues | 1. Guesses · 2. Flags gaps<br>3. Skips old attachments · 4. No duplicates on rerun |
-| Handoff | 1. No report · 2. Totals<br>3. Both choices · 4. Explains what changed the decision |
+| Handoff | 1. No report · 2. Totals<br>3. Both report drafts · 4. Explains what changed the decision |
 
 </div>
 

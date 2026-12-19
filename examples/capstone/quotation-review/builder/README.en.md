@@ -34,7 +34,13 @@ python starter.py stage
 python starter.py approve
 ```
 
-`stage` lists A's revised version, unit price, source and check time from batch 1 in `.cache/review.json`. Press Enter to reject and confirm the practice workbook stayed unchanged. Run `python starter.py approve` again, verify each cell, then type `APPLY` and the displayed ID. Run `stage` again if the inputs or workbook changed. This terminal exercise assumes one writer. Close Excel first.
+Close Excel first. Only one person should edit this practice file. The `stage` command lists A’s revision, unit price, source and check time in `.cache/review.json`.
+
+1. Press Enter to reject. Check that the original workbook has not changed.
+2. **Simulate an interruption.** Rename `.cache/review.json` to `paused.json`. Run `python starter.py approve`. With the plan missing, the program should stop without writing. Record the error.
+3. Run `python starter.py stage` again to create a fresh plan. Run `python starter.py approve`, check each cell and type `APPLY` followed by the displayed ID. Record how you recovered and which cells changed.
+
+If the messages or workbook change, rerun `stage` and check the new plan.
 
 After approval, the program verifies the proposed workbook, saves `.cache/before.xlsx` and atomically replaces `.cache/practice.xlsx`. The original `quotes.xlsx` stays unchanged. If interrupted, inspect the copy, then rerun `stage`. A completed update shows `No changes`. Reopen the copy in Excel to check the recalculated K8 and the note in O8.
 
@@ -67,6 +73,10 @@ Start Ollama first. Model API fees are $0 per run and for the full offline or lo
 <summary>Path B | Optional Anthropic cloud comparison</summary>
 
 Install `requirements.txt` and set the `ANTHROPIC_API_KEY` environment variable. Run `python starter_anthropic.py` only if you agree to send this fictional excerpt to the cloud. Each run makes one `claude-haiku-5-5` request with a 512-token output limit and no automatic retries. The full comparison uses one cloud call, billed for actual input and output at your account rates. Extra runs cost extra.
+
+**Example cost**　At 500 input and 512 output tokens, one call costs about US$0.000306. One comparison uses one call, so the total is US$0.000306. [Anthropic’s standard rates](https://platform.claude.com/docs/en/about-claude/pricing) for prompts up to 100,000 tokens are US$0.10 per million input tokens and US$0.50 per million output tokens.
+
+<small>2026-12-19 UTC</small>
 
 </details>
 

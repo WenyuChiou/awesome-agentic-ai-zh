@@ -34,7 +34,13 @@ python starter.py stage
 python starter.py approve
 ```
 
-`stage` 在 `.cache/review.json` 列出第一批甲家的版本、单价、来源与核对时间。先按 Enter 拒绝，确认练习表没变。再运行 `python starter.py approve`，逐格核对后，照屏幕输入 `APPLY` 和本次的识别码。输入数据或工作簿有变动就重新运行 `stage`。这是单人终端练习，运行时请关闭 Excel。
+先关闭 Excel。这个练习同时只让一个人操作。`stage` 会把甲家的版本、单价、来源和核对时间列在 `.cache/review.json`。
+
+1. 先按 Enter 拒绝。检查原表有没有变。
+2. **试一次中断。** 把 `.cache/review.json` 改名为 `paused.json`，再运行 `python starter.py approve`。找不到原清单时，程序应该停下来，不能写表。记下错误信息。
+3. 再运行 `python starter.py stage` 生成新清单。运行 `python starter.py approve`，逐格核对后，按屏幕提示输入 `APPLY` 和本次识别码。记下怎么恢复，以及哪些单元格变了。
+
+如果邮件或表格又有变动，请重新运行 `stage`，再核对一次。
 
 批准后，程序先验证临时内容，保留 `.cache/before.xlsx`，再一次替换 `.cache/practice.xlsx`。原始 `quotes.xlsx` 保持不变。中断时先检查副本再运行 `stage`，已完成会显示 `No changes`。在 Excel 重新打开副本，核对 K8 重算结果和 O8 备注。
 
@@ -67,6 +73,10 @@ python starter.py suggest
 <summary>Path B｜选用 Anthropic 云端比较</summary>
 
 先安装 `requirements.txt`，在环境变量设置 `ANTHROPIC_API_KEY`。只在同意将这段虚构文字传到云端后，才运行 `python starter_anthropic.py`。每次调用 `claude-haiku-5-5` 一次，最多 512 个输出 token，无自动重试。完整比较运行一次云端，按账号的实际输入与输出计费，重跑另计。
+
+**费用估算**　一轮只调用一次。假设输入 500、输出 512 个 token，单次约 US$0.000306，整轮也是 US$0.000306。按 [Anthropic 标准费率](https://platform.claude.com/docs/en/about-claude/pricing)，输入不超过 100,000 个 token 时，每百万输入 US$0.10、输出 US$0.50。
+
+<small>2026-12-19 UTC</small>
 
 </details>
 

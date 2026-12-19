@@ -8,7 +8,7 @@
 
 三種語言的程式都讀 `materials/zh-TW` 裡的模擬信和丙家商品頁。Q17 原始條件由人抄錄。讀不到商品頁就標記 `unavailable`。寫入示範只改甲家四格，歷史、週報、乙家的寫入與異常復原紀錄留給你完成。程式沒有信箱、排程、寄信或下單功能。
 
-在 `builder` 資料夾開終端機，用 Python 3.11 以上跑第一批。預覽跟評分在電腦上就能跑，不用申請帳號。
+在 `builder` 資料夾開終端機，用 Python 3.11 以上跑第一批。預覽和評分只用 Python 內建的標準函式庫。可以離線跑，不用申請帳號。
 
 ```powershell
 python starter.py
@@ -34,7 +34,13 @@ python starter.py stage
 python starter.py approve
 ```
 
-`stage` 在 `.cache/review.json` 列出第一批甲家的版本、單價、來源與查核時間。先按 Enter 拒絕，確認練習表沒變。再執行 `python starter.py approve`，逐格核對後，照螢幕輸入 `APPLY` 和這次的識別碼。輸入資料或活頁簿有變動就重新 `stage`。這是單人終端機練習，執行時請關閉 Excel。
+先關閉 Excel。這個練習同時只讓一個人操作。`stage` 會把甲家的版本、單價、來源和查核時間列在 `.cache/review.json`。
+
+1. 先按 Enter 拒絕。檢查原表有沒有變。
+2. **試一次中斷。** 把 `.cache/review.json` 改名為 `paused.json`，再跑 `python starter.py approve`。找不到原清單時，程式應該停下來，不能寫表。記下錯誤訊息。
+3. 再跑 `python starter.py stage` 產生新清單。執行 `python starter.py approve`，逐格核對後，照畫面輸入 `APPLY` 和本次識別碼。記下怎麼恢復，以及哪些格子變了。
+
+如果信件或表格又有變動，請重跑 `stage`，再核對一次。
 
 核准後，程式先驗證暫存內容，保留 `.cache/before.xlsx`，再一次替換 `.cache/practice.xlsx`。原始 `quotes.xlsx` 保持不變。中斷時先檢查副本再跑 `stage`，已完成會顯示 `No changes`。在 Excel 重開副本，核對 K8 重算結果和 O8 備註。
 
@@ -67,6 +73,10 @@ python starter.py suggest
 <summary>Path B｜選用 Anthropic 雲端比較</summary>
 
 先安裝 `requirements.txt`，在環境變數設定 `ANTHROPIC_API_KEY`。只在同意將這段虛構文字傳到雲端後，才執行 `python starter_anthropic.py`。每次呼叫 `claude-haiku-5-5` 一次，最多 512 個輸出 token，無自動重試。完整比較跑一次雲端，依帳戶的實際輸入與輸出計費，重跑另計。
+
+**費用試算**　一輪只呼叫一次。假設輸入 500、輸出 512 個 token，單次約 US$0.000306，整輪也是 US$0.000306。依 [Anthropic 標準費率](https://platform.claude.com/docs/en/about-claude/pricing)，輸入不超過 100,000 個 token 時，每百萬輸入 US$0.10、輸出 US$0.50。
+
+<small>2026-12-19 UTC</small>
 
 </details>
 
