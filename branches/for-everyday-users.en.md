@@ -66,7 +66,7 @@ Do not send it.
 
 **Check the message.** An owes May a poster draft by Friday. The event is September 12. No time was given. Ask before adding one.
 
-Facts match and nothing sent? Replace “by Friday” with “next week, date pending.” Does Friday slip back in?
+Facts match, no time guessed, and nothing sent? You’re done. Try replacing “by Friday” with “next week, date pending.” Does Friday slip back in?
 
 [Compare quotes and check the report](../CAPSTONE.en.md#track-a-project).
 
