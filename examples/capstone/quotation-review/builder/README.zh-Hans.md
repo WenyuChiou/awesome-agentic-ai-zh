@@ -76,7 +76,7 @@ python starter.py suggest
 
 **费用估算**　一轮只调用一次。假设输入 500、输出 512 个 token，单次约 US$0.000306，整轮也是 US$0.000306。按 [Anthropic 标准费率](https://platform.claude.com/docs/en/about-claude/pricing)，输入不超过 100,000 个 token 时，每百万输入 US$0.10、输出 US$0.50。
 
-<small>2026-12-19 UTC</small>
+<small>Anthropic 模型代号与费率核查 · 2026-12-19 UTC</small>
 
 </details>
 

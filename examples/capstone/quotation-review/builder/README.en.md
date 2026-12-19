@@ -76,7 +76,7 @@ Install `requirements.txt` and set the `ANTHROPIC_API_KEY` environment variable.
 
 **Example cost**　At 500 input and 512 output tokens, one call costs about US$0.000306. One comparison uses one call, so the total is US$0.000306. [Anthropic’s standard rates](https://platform.claude.com/docs/en/about-claude/pricing) for prompts up to 100,000 tokens are US$0.10 per million input tokens and US$0.50 per million output tokens.
 
-<small>2026-12-19 UTC</small>
+<small>Anthropic model ID and rates checked · 2026-12-19 UTC</small>
 
 </details>
 

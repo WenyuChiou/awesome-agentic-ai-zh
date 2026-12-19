@@ -76,7 +76,7 @@ python starter.py suggest
 
 **費用試算**　一輪只呼叫一次。假設輸入 500、輸出 512 個 token，單次約 US$0.000306，整輪也是 US$0.000306。依 [Anthropic 標準費率](https://platform.claude.com/docs/en/about-claude/pricing)，輸入不超過 100,000 個 token 時，每百萬輸入 US$0.10、輸出 US$0.50。
 
-<small>2026-12-19 UTC</small>
+<small>Anthropic 模型代號與費率查核 · 2026-12-19 UTC</small>
 
 </details>
 
