@@ -7,15 +7,18 @@ An found the handout but forgot when class starts, so he pasted the class notice
 **Try this on your phone.** Paste the whole block into a chat.
 
 ~~~text
-Read only this notice.
-Don't browse or register.
-When does class start?
+Read only the notice.
+Do not browse
+or register.
+When is the class?
 Quote the exact line.
-If the time is missing,
-say “Time not listed”.
+If no time is given,
+reply with
+“Time not listed”.
 
 Notice
-Crafts, Saturday at 2 pm.
+Craft class
+Saturday at 2 pm.
 Register now
 ~~~
 
@@ -271,16 +274,20 @@ Do not bypass region, account, or organizational policy when a product is unavai
 3. Paste this into the assistant.
 
 ~~~text
-Open only https://example.com/
+Open only this page
+https://example.com/
 Report the tab title
-and the final address.
-Quote the first sentence
-of the page text.
-Attach a screenshot and stop.
-Do not click links, sign in,
-download or submit anything.
-Stop and tell me before any
-redirect or other action.
+and final URL.
+Quote the page’s
+first sentence.
+Attach a screenshot
+and stop.
+Do not click links,
+sign in, download,
+or submit anything.
+Stop and tell me
+before any redirect
+or other action.
 ~~~
 
 **Check the result.** Expect the tab title `Example Domain` and the address <https://example.com/>. Does the first sentence the assistant quoted match the screenshot? Check that the log shows only the allowed visit. If any evidence is missing, mark “Unverified”. Stop immediately and note any action outside the limits.

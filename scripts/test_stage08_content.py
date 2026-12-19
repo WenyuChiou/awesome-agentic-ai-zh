@@ -645,6 +645,12 @@ def test_stage08_starts_in_chat_and_separates_a_live_run_from_a_policy_check(loc
     opening = visible.split("## 📌", 1)[0]
     prompts = re.findall(r"~~~text\n(.+?)\n~~~", visible, flags=re.DOTALL)
     assert len(prompts) == 2 and prompts[0] in opening
+    # At 320 px, GitHub leaves about 163 px for text beside Copy.
+    # Keep whole phrases together and check the actual layout in a browser too.
+    for prompt in prompts:
+        for line in prompt.splitlines():
+            columns = sum(1 if char.isascii() else 2 for char in line)
+            assert columns <= 21, (locale, line)
     assert "https://" not in prompts[0]
     time, missing, skipped, unknown = {
         "zh-TW": ("星期六下午兩點", "時間另行通知", "尚未實測", "未確認"),
