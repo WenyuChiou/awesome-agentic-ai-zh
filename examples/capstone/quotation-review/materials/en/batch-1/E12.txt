@@ -1,0 +1,6 @@
+ID: E12
+Date: 2026-12-17 08:55 +08:00
+From: Manager <m@example.invalid>
+Subject: Let me see the comparison
+
+Send me a three-line summary and update it by 11:30. Hold off on replies and orders until I approve.

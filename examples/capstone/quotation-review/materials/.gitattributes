@@ -1,0 +1,7 @@
+# Keep the downloadable ZIP and the individual practice files byte-identical.
+*.txt text eol=lf
+*.html text eol=lf
+*.csv text eol=lf
+*.pdf binary
+*.xlsx binary
+*.zip binary

@@ -1,0 +1,6 @@
+ID: E04
+Date: 2026-12-10 14:00 +08:00
+From: C <c@example.invalid>
+Subject: USB drive options
+
+See pages/C.html for available sizes. The headline shows our starting price.

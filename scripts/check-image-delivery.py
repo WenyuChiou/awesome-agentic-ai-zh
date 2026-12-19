@@ -18,13 +18,12 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 DIAGRAM_DIR = Path("resources/diagrams")
-# Three localized research diagrams fit after lossless recompression.
-# Measured 81,688,467 bytes. Keep 1 KiB for line endings.
-MAX_PNG_COUNT = 79
+# Three localized capstone diagrams reuse the existing byte budget.
+MAX_PNG_COUNT = 82
 MAX_TOTAL_BYTES = 81_689_491
 MAX_SINGLE_BYTES = 1_551_629
 MAX_PAGE_BYTES = 3_242_406
-EXPECTED_RENDERED_DIAGRAMS = 84
+EXPECTED_RENDERED_DIAGRAMS = 87
 EXPECTED_RENDERED_EAGER = 3
 EXPECTED_RENDERED_LAZY = EXPECTED_RENDERED_DIAGRAMS - EXPECTED_RENDERED_EAGER
 
