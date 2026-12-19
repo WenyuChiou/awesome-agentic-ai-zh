@@ -375,7 +375,7 @@ Check versions and permissions. Set timeouts, step limits and approval rules. Re
 
 <a id="exercise-3-both-tracks-run-agent-code-with-e2b"></a>
 
-**Optional.** Prepare a timetable in a **comma-separated values (CSV)** file and a plotting script. Give the sandbox only the read-only timetable, script and output folder. Disable networking and leave out credentials. Verify the sandbox run in the log and retrieve only the plot and log.
+**Optional.** Give the sandbox only a read-only timetable in **comma-separated values (CSV)** format, a plotting script and an output folder. Omit credentials and turn off networking. Check the log to confirm the run. Keep only the plot and log.
 
 <a id="exercise-4-complete-action-loop"></a>
 
@@ -383,7 +383,11 @@ Check versions and permissions. Set timeouts, step limits and approval rules. Re
 
 <a id="exercise-4-advanced-openai-agents-sdk--sandbox--computer-use"></a>
 
-**Optional.** On a test page, look at the screen, propose an action, check the rules, get any required approval, act and verify. Try a simulated off-site address. The log should show a block before connection. Exercises 3 and 4 can run locally offline at no extra cost. Cloud services may charge. Set a chapter budget and stop if you can’t cap costs.
+**Optional.** Use a test page and fake data. **No real logins, payments, emails or Slack messages.**
+
+Check the class time again. Read the screen, suggest a step, check the rules and get approval if needed. Act and verify. Try a mock link to another site. Check the log to confirm it was blocked before connecting.
+
+Exercises 3–4 can run offline for free. Cloud fees may apply. Set a budget. Stop if you can’t cap costs.
 
 <a id="-hands-on-exercises-one-for-each-track"></a>
 <a id="exercise-1-track-a-cross-app-workflow-with-computer-use"></a>

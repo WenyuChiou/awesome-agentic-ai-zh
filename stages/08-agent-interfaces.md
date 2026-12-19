@@ -94,7 +94,7 @@
 1. [**Anthropic Computer Use tool**](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool) 看模型怎麼提出動作，程式怎麼執行。
 2. [**Anthropic Browser Use tool**](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool) 看工具怎麼從按鈕名稱或截圖找到位置。
 3. [**OpenAI Computer Use guide**](https://developers.openai.com/api/docs/guides/tools-computer-use) 找出哪些操作要先問人。
-4. [**OpenAI Agents SDK Sandbox guide**](https://openai.github.io/openai-agents-python/sandbox/guide/) 看這套軟體開發套件（Software Development Kit，SDK）如何保留工作檔案，方便下次繼續。
+4. [**OpenAI Agents SDK Sandbox guide**](https://openai.github.io/openai-agents-python/sandbox/guide/) 看這套 **軟體開發套件（Software Development Kit，SDK）** 如何保留工作檔案，方便下次繼續。
 
 ## 🧭 先選最小的介面
 
@@ -374,7 +374,11 @@ print("policy checks passed")
 
 <a id="練習-4進階openai-agents-sdk--sandbox--computer-use"></a>
 
-**選做。** 用測試頁重做查時間的流程。先看畫面，提出動作，查規則，取得必要核准後才執行，最後核對結果。用模擬的外站網址測試，紀錄應顯示在連線前就被擋下。練習 3、4 用本機離線環境可不另付費，雲端服務另計。全章先訂好預算，無法控制花費就停。
+**選做。** 只用測試頁和假資料。**不要登入真實帳號、付款、寄信或傳 Slack 訊息。**
+
+再查一次上課時間。先看畫面，提出動作，查規則，取得必要核准後才執行，最後核對結果。用模擬的外站網址測試，紀錄應顯示在連線前就被擋下。
+
+練習 3、4 用本機離線環境可不另付費，雲端服務另計。全章先訂好預算，無法控制花費就停。
 
 <a id="-動手練習兩-track-各有"></a>
 <a id="練習-1track-a跨-app-workflow-用-computer-use"></a>

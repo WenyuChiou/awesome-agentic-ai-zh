@@ -97,7 +97,7 @@
 1. [**Anthropic Computer Use tool**](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool) 看模型怎么提出动作，程序怎么执行。
 2. [**Anthropic Browser Use tool**](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool) 看工具怎么从按钮名称或截图找到位置。
 3. [**OpenAI Computer Use guide**](https://developers.openai.com/api/docs/guides/tools-computer-use) 找出哪些操作要先问人。
-4. [**OpenAI Agents SDK Sandbox guide**](https://openai.github.io/openai-agents-python/sandbox/guide/) 看这套软件开发工具包（Software Development Kit，SDK）如何保留工作文件，方便下次继续。
+4. [**OpenAI Agents SDK Sandbox guide**](https://openai.github.io/openai-agents-python/sandbox/guide/) 看这套 **软件开发工具包（Software Development Kit，SDK）** 如何保留工作文件，方便下次继续。
 
 ## 🧭 先选最小的界面
 
@@ -377,7 +377,11 @@ print("policy checks passed")
 
 <a id="练习-4进阶openai-agents-sdk--沙箱--computer-use"></a>
 
-**选做。** 用测试页重做查时间的流程。先看画面，提出动作，查规则，取得必要批准后才执行，最后核对结果。用模拟的外部网址测试，记录应显示在连接前就被挡下。练习 3、4 用本机离线环境可不另付费，云服务另行计费。全章先订好预算，无法控制花费就停。
+**选做。** 只用测试页和虚构数据。**不要登录真实账号、付款、发邮件或发 Slack 消息。**
+
+再查一次上课时间。先看画面，提出动作，查规则，取得必要批准后才执行，最后核对结果。用模拟的外部网址测试，记录应显示在连接前就被挡下。
+
+练习 3、4 用本机离线环境可不另付费，云服务另行计费。全章先订好预算，无法控制花费就停。
 
 <a id="-动手练习两-track-各有"></a>
 <a id="练习-1track-a使用-computer-use-的跨应用工作流"></a>
