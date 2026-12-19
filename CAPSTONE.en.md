@@ -26,7 +26,7 @@ Read the emails and check the product pages. Compare the numbers. Review the pro
 
 [Download the kit](examples/capstone/quotation-review/materials/en.zip), unzip it and copy `quotes.xlsx` to `work.xlsx`. Start with `batch-1`.
 
-Start once you pass the self-checks for Stages 0–2, A1, A2, the core of Stage 5 (5.1–5.4) and A3. In A3 you [checked the links in a handout](tracks/cli/A3-cli-production.en.md#cli-10), fixed a problem and checked again. Try that with a spreadsheet this time. Stage 8 is recommended but optional.
+Start once you pass the self-checks for Stage 0 through Stage 2, A1, A2, the core of Stage 5 (5.1–5.4) and A3. In A3 you [checked the links in a handout](tracks/cli/A3-cli-production.en.md#cli-10), fixed a problem and checked again. Try that with a spreadsheet this time. Stage 8 is recommended but optional.
 
 ### 1. Start with the 9 am emails
 
@@ -58,9 +58,9 @@ Leave missing prices blank and tell me what’s missing. Wait for my approval.
 
 All amounts are in New Taiwan dollars, including tax. Check the unit on each quote and look for later price changes.
 
-| Supplier | Total with shipping | Will it arrive by Friday? |
+| Firm | Total with shipping | Arrives by Friday? |
 |:---|:---|:---|
-| A | Q17 lists 90 per drive. E08 takes off 5. 85 × 120 + 300 = **10,500** | Order before noon Thursday for delivery by 15:00 Friday |
+| A | Q17 lists 90 per drive. E08 takes off 5. 85 × 120 + 300 = **10,500** | Order before noon Thu for delivery by 15:00 Fri |
 | B | Q28 lists 10 drives per box. 12 boxes × 800 = **9,600**, shipping included | E10 says it ships today. Ask when it will arrive |
 | C | The 75 on the site buys a 16 GB drive | Ask for a 32 GB quote, shipping and delivery date |
 
@@ -118,11 +118,11 @@ Find the last price paid for USB32 in `history.csv`. The latest row by date is f
 
 | Area | Choose the description that fits best |
 |:---|:---|
-| Comparison | 1. Mixed sizes · 2. Unit prices<br>3. Correct totals · 4. Explains how timing affects the choice |
+| Quotes | 1. Mixed sizes · 2. Unit prices<br>3. Correct totals · 4. Explains how timing affects the choice |
 | Tools | 1. Chat only · 2. Draft<br>3. Same workbook · 4. Formulas and notes intact |
-| Repeatability | 1. No sources · 2. Filenames<br>3. Original quotes · 4. A colleague can repeat both rounds |
-| Exceptions | 1. Guesses · 2. Flags gaps<br>3. Skips old attachments · 4. No duplicates on rerun |
-| Handoff | 1. No report · 2. Totals<br>3. Two recommendations · 4. Explains what changed the decision |
+| Reruns | 1. No sources · 2. Filenames<br>3. Original quotes · 4. A colleague can repeat both rounds |
+| Issues | 1. Guesses · 2. Flags gaps<br>3. Skips old attachments · 4. No duplicates on rerun |
+| Handoff | 1. No report · 2. Totals<br>3. Both choices · 4. Explains what changed the decision |
 
 </div>
 

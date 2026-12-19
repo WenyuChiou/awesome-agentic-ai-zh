@@ -71,8 +71,8 @@ Copy this checklist or fork the project on GitHub. Tick off each stage so you kn
 
 Rate your finished project using the four-level rubric. See [`CAPSTONE.en.md`](CAPSTONE.en.md) for the brief, prerequisites and scoring criteria.
 
-- [ ] **Track A Capstone** — Build a reusable workflow with a CLI agent · [`CAPSTONE.en.md`](CAPSTONE.en.md)
-- [ ] **Track B Capstone** — Build and **evaluate** a multi-agent or retrieval-augmented generation (RAG) system · [`CAPSTONE.en.md`](CAPSTONE.en.md)
+- [ ] **Track A Capstone** — I checked both batches and the product pages, updated the same workbook and can explain why the two reports differ. · [`CAPSTONE.en.md`](CAPSTONE.en.md)
+- [ ] **Track B Capstone** — I built a comparison tool and tested approval and recovery. Someone else can reproduce my results. · [`CAPSTONE.en.md`](CAPSTONE.en.md)
 
 ---
 
