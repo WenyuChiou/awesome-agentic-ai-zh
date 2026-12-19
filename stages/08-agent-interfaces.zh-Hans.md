@@ -400,7 +400,7 @@ print("policy checks passed")
 
 ## 🎯 精选 Projects 与学习资源
 
-先挑一个问题。想知道助手怎么点按钮，从前两笔文档开始。想接上浏览器，看 Playwright MCP。想试运行程序，看 E2B。
+先挑一个问题。想知道助手怎么点按钮，从前两份文档开始。想接上浏览器，看 Playwright MCP。想试运行程序，看 E2B。
 
 想比较工具表现，再看 **OSWorld**。它用一组桌面任务来测试助手，这类测试叫**基准测试（benchmark）**。比较分数前先问，做的是同一批任务吗？怎样算完成？能走几步？用哪套执行框架？
 
@@ -416,11 +416,11 @@ print("policy checks passed")
 <tr><th scope="col">分类</th><th scope="col">资源</th><th scope="col">适合什么时候</th><th scope="col">限制／状态</th><th scope="col">推荐度</th></tr>
 </thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">官方界面文档</th><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool">Anthropic Computer Use tool</a></td><td>看程序如何照着模型的提议操作桌面。</td><td>运行动作的程序要自己准备。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+<tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">官方界面文档</th><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool">Anthropic Computer Use tool</a></td><td>看程序如何照着模型的提议操作桌面。</td><td>你需要自己准备执行这些操作的程序。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool">Anthropic Browser Use tool</a></td><td>让助手操作网站上的按钮。</td><td>要自己准备可限制权限的浏览器。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://developers.openai.com/api/docs/guides/tools-computer-use">OpenAI Computer Use guide</a></td><td>让程序操作屏幕。</td><td>旧的预览版格式已弃用。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://openai.github.io/openai-agents-python/sandbox/guide/">OpenAI Agents SDK Sandbox guide</a></td><td>下次要接着用同一批文件。</td><td>隔离程度取决于后端与设置。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://support.google.com/chrome/answer/16283624?hl=en">Google Chrome Help：Gemini in Chrome</a></td><td>查自己的帐户能不能用。</td><td>分批开放，依平台与地区而异。</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
+<tr><td><a href="https://support.google.com/chrome/answer/16283624?hl=en">Google Chrome Help：Gemini in Chrome</a></td><td>查自己的账号能不能用。</td><td>分批开放，依平台与地区而异。</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">运行工具与框架</th><td><a href="https://github.com/anthropics/claude-quickstarts">claude-quickstarts</a></td><td>读官方的电脑操作示例。</td><td>先查容器能用的账号和网络。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
@@ -431,13 +431,13 @@ print("policy checks passed")
 <tr><td><a href="https://github.com/bytedance/UI-TARS-desktop">UI-TARS-desktop</a></td><td>参考早期桌面助手的设计。</td><td>已封存。试运行时请用隔离的测试环境。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">沙箱与运行环境</th><td><a href="https://github.com/e2b-dev/E2B">E2B</a></td><td>在远程运日程序。</td><td>项目采 Apache-2.0，托管服务另有费用和规则。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://github.com/cloudflare/sandbox-sdk">sandbox-sdk</a></td><td>在 Cloudflare 上隔离运日程序。</td><td>Apache-2.0。v1.0 由你写的 Durable Object 启动容器，调度政策仍为 Beta。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">沙箱与运行环境</th><td><a href="https://github.com/e2b-dev/E2B">E2B</a></td><td>在远程服务器上运行程序。</td><td>项目采用 Apache-2.0 许可，托管服务另有费用和规则。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://github.com/cloudflare/sandbox-sdk">sandbox-sdk</a></td><td>在 Cloudflare 的隔离环境里运行程序。</td><td>Apache-2.0。v1.0 由你写的 Durable Object 启动容器，调度政策仍为 Beta。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://modal.com/docs/guide/sandboxes">Modal Sandboxes</a></td><td>想让平台管理容器。</td><td>先查网络默认值与测试版功能。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://vercel.com/docs/sandbox">Vercel Sandbox</a></td><td>在 Vercel 上运日程序。</td><td>先核对运行环境、地区、网络和价格。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://vercel.com/docs/sandbox">Vercel Sandbox</a></td><td>在 Vercel 上运行程序。</td><td>先核对运行环境、地区、网络和价格。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">画面与评测数据</th><td><a href="https://github.com/microsoft/OmniParser">OmniParser</a></td><td>从截图找按钮或字段。</td><td>项目采 CC-BY-4.0，模型权重另查。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+<tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">画面与评测数据</th><td><a href="https://github.com/microsoft/OmniParser">OmniParser</a></td><td>从截图找按钮或字段。</td><td>项目采用 CC-BY-4.0 许可，模型权重另查。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://osworld-v2.xlang.ai/">OSWorld 2.0</a></td><td>评估长时间的桌面任务。</td><td>连同评分方式、步数和执行框架一起看。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/xlang-ai/OSWorld">OSWorld</a></td><td>重做原版的跨系统测试。</td><td>题目与 2.0 不同，分数不能直接比。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/web-arena-x/webarena">webarena</a></td><td>在自己架的网站测试。</td><td>环境与评分程序都会影响结果。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
