@@ -1881,6 +1881,13 @@ def test_track_a_handout_has_a_fresh_start_and_two_reports(suffix: str) -> None:
 
     a2 = lesson("tracks/cli/A2-cli-workflow")
     assert "workflow" in _without_details(a2).lower().split("## 📌")[0].split("## 🧩")[1]
+    recipe, when = {
+        "": ("食譜", "需要時"),
+        ".zh-Hans": ("菜谱", "需要时"),
+        ".en": ("recipe", "when needed"),
+    }[suffix]
+    card = next(line for line in a2.splitlines() if line.startswith("- **Skill"))
+    assert recipe in card and when in card
     setup = a2.split('id="cli-6"', 1)[1].split("/skills/review-changes/", 1)[0]
     assert setup.index("git --version") < setup.index("git init") < setup.index("git commit")
     assert "git add -- README.md" in setup
@@ -1893,6 +1900,13 @@ def test_track_a_handout_has_a_fresh_start_and_two_reports(suffix: str) -> None:
     assert prompt.index("[Handout](handout.md)") < prompt.index("[Handout](notes.md)")
     assert "README.md" in prompt
     assert "Resolve-Path" in a3 and "pwd" in a3
+    first_step = visible.split('id="cli-10"', 1)[1].split('id="cli-11"', 1)[0]
+    assert "../../resources/examples/handout.yml" in first_step
+    assert ".github/workflows/handout.yml" in first_step
+    assert first_step.index("handout.yml") < first_step.index("codex-action")
+    assert "```text" not in first_step
+    example = (ROOT / "resources/examples/handout.yml").read_text(encoding="utf-8")
+    assert example == a3.split("```yaml\n")[1].split("```")[0]
     assert "BASH_ARGV0" in visible
     finish = visible.split("## ✅", 1)[1]
     for expected in ("hello from A3", "MISSING handout.md", "FOUND notes.md"):

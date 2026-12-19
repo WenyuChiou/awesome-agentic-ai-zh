@@ -1,0 +1,33 @@
+name: Handout check
+on:
+  pull_request:
+    types: [opened, synchronize]
+permissions:
+  contents: read
+jobs:
+  handout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Check the handout
+        shell: python -I {0}
+        run: |
+          import os
+          from pathlib import Path
+
+          guide = Path("README.md")
+          result = "UNCHECKED"
+          if guide.is_file() and not guide.is_symlink():
+              lines = guide.read_text(encoding="utf-8").splitlines()
+              links = [s for s in lines if s.startswith("[Handout](")]
+              for name in ("handout.md", "notes.md"):
+                  if links == [f"[Handout]({name})"]:
+                      p = Path(name)
+                      if not p.is_symlink():
+                          result = ("FOUND " if p.is_file() else "MISSING ") + name
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as report:
+              print(result, file=report)

@@ -36,9 +36,9 @@ The example works without [ChatGPT's style settings](https://learn.chatgpt.com/d
 
 ## 🧩 Three Core Terms First
 
-- **Project instructions (project rules)** — Like a note on your desk. Keep deadlines and event times separate for every notice in this project.
+- **Project instructions (project rules)** — Like a desk note. In every notice, separate deadlines from event times.
 
-- **Skill (reusable instruction card)** gives the steps in a **workflow**. Find the link, check the file, then report issues.
+- **Skill (reusable instruction card)** — Like a recipe you use when needed. A **workflow** is the sequence. Find the link, check the file, report issues.
 
 - **One-off prompt (single-task prompt)** — Like today's sticky note. “Just handle the poster notice this time” applies once.
 
