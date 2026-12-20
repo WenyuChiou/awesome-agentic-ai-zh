@@ -248,9 +248,9 @@
 
 ### Memory（記憶）— 要記多久？要記什麼？
 
-**記憶（Memory）**能留多久？短期用在這次對話，長期下次還能用。
+**記憶（Memory）**讓助手存下資訊，之後再取用。短期記憶用在這次對話，長期記憶下次還能用。
 
-記什麼？查過星光館是經驗（episodic），喜歡短答是偏好（semantic），先查公告再核對時間是做法（procedural）。三種都能選擇保留多久。
+查過星光館是經驗（episodic），喜歡短答是偏好（semantic），先查公告再核對時間是做法（procedural）。三種都能選擇保留多久。
 
 ### RAG（Retrieval-Augmented Generation）
 

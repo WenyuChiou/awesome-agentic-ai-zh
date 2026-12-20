@@ -1,6 +1,6 @@
 # Stage 4 — Workflow Graph 与 Agent 框架
 
-> [繁体中文](./04-agent-frameworks.md) | **简体中文** | [English](./04-agent-frameworks.en.md)
+> [繁體中文](./04-agent-frameworks.md) | **简体中文** | [English](./04-agent-frameworks.en.md)
 
 “帮我写一段台北旅游简介，先给我看，等我同意再发布。”
 
