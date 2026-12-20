@@ -8,7 +8,7 @@ An, Mei, and Wen want to meet. Only two replied. Can you tell when all three are
 
 In ChatGPT, Claude, or Gemini, a **large language model (LLM)** reads the text and replies one piece at a time.
 
-<!-- freshness: canonical=stages/01-llm-basics.md; verified_on=2026-09-22; scope=models,pricing,availability,deprecations,model-lifecycle; max_age_days=90 -->
+<!-- freshness: canonical=stages/01-llm-basics.md; verified_on=2026-12-20; scope=models,pricing,availability,deprecations,model-lifecycle; max_age_days=90 -->
 
 ## 📌 Learning Goals
 
@@ -305,16 +305,18 @@ Read 1–3 first. Keep 4–7 for questions that come up later.
 
 ## 🛠 Hands-On Exercises
 
-Start with Exercise 1. Count tokens in Exercise 2 and estimate time and cost in Exercise 3.
+1. Get a reply. 2. Count tokens. 3. Estimate time and cost.
 
 ### Exercise 1: LLM API (hello world)
 
-**Outcome** Have a program ask a model to introduce itself in one sentence. After you see the answer, find the usage record called `usage`.
+**Outcome** Find the one-line introduction and its `usage` record.
 
-The example uses a **Software Development Kit (SDK)** to send the question. Save the program with the filename in its title, then run `python filename`.
+On either track, run locally (Path A) or in the cloud (Path B).
 
-- **Local** Look at `prompt_tokens` and `completion_tokens`, the input and output token counts.
-- **Cloud** The same two counts are named `input_tokens` and `output_tokens`.
+A **Software Development Kit (SDK)** sends the question. Save the local example as `practice_1.py`. Run `python practice_1.py` in that folder.
+
+- **Local input and output** · `prompt_tokens`, `completion_tokens`.
+- **Cloud input and output** · `input_tokens`, `output_tokens`.
 
 **Per-call budget.** Ollama has a $0 model API charge. For Anthropic Haiku 5.5, use the input and output counts from your call. The rate is $0.10/$0.50 for prompts up to 100K tokens and $0.50/$2.50 for longer prompts. Both are USD per million input/output tokens.
 
@@ -800,7 +802,7 @@ A **Typed Decision Model** picks among preset answers, scores them, or returns p
 | <a href="#user-content-model-family-llama"><strong>Llama 4</strong></a> | Check hardware and licensing before hosting it yourself. |
 | <a href="#user-content-model-family-phi"><strong>Phi-4</strong></a> | Check hardware and licensing before hosting it yourself. |
 | <a href="#user-content-model-family-qwen"><strong>Qwen3-4B</strong></a> | A downloadable model from the Qwen family. |
-| <a href="#user-content-model-family-deepseek"><strong>DeepSeek V4.1 Flash 1017</strong></a> | A downloadable model from the DeepSeek family. |
+| <a href="#user-content-model-family-deepseek"><strong>DeepSeek V4.1 Flash 1214</strong></a> | A downloadable model from the DeepSeek family. |
 
 </div>
 
@@ -845,7 +847,7 @@ These groups cover the versions described here. Large models may need a dedicate
     <tr><th scope="row">Context</th><td>128K for small models; 256K for medium models</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="row">Price or license</th><td>Gemma 4 Terms/license; not Apache 2.0</td></tr>
+    <tr><th scope="row">Price or license</th><td>Gemma 4 uses Apache 2.0. Check the license for each earlier release separately.</td></tr>
   </tbody>
   <tbody data-field="use">
     <tr><th scope="row">Good for</th><td>Edge, local use, constrained-hardware experiments</td></tr>
@@ -854,7 +856,8 @@ These groups cover the versions described here. Large models may need a dedicate
     <tr><th scope="row">Limits</th><td>Read the license terms; hardware needs vary by model</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">Official source</th><td><a href="https://ai.google.dev/gemma/docs/core">Gemma core docs</a> · <a href="https://ai.google.dev/gemma/terms">Gemma Terms</a></td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Official source</th><td><a href="https://ai.google.dev/gemma/docs/core">Gemma core docs</a> · <a href="https://ai.google.dev/gemma/terms">Gemma Terms</a></td></tr>
+    <tr><td><a href="https://gemma.ai/models/gemma-4/model-card/">Gemma 4 model card</a></td></tr>
   </tbody>
 </table>
 
@@ -884,7 +887,7 @@ These groups cover the versions described here. Large models may need a dedicate
     <tr><th scope="row">Good for</th><td>Self-hosting, fine-tuning, ecosystem integration</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="row">Limits</th><td>Scout needs H100-class hardware; license is not Apache/MIT</td></tr>
+    <tr><th scope="row">Limits</th><td>Scout has 109B parameters. Check memory requirements and quantization options before choosing hardware.</td></tr>
   </tbody>
   <tbody data-field="sources">
     <tr><th scope="row">Official source</th><td><a href="https://dev.meta.ai/llama">Meta Llama docs</a></td></tr>
@@ -1036,7 +1039,7 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
   </tbody>
   <tbody data-field="status">
     <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Status</th><td>Helium has been generally available on free and paid tiers in Google AI Studio and the Gemini API since 2026-12-18.</td></tr>
-    <tr><td>Hydrogen: stable; free and paid tiers in AI Studio / Gemini API. Quotas vary by project, model and tier; check account availability separately.</td></tr>
+    <tr><td>Hydrogen is stable and available on free and paid tiers. Quotas vary by project and tier.</td></tr>
     <tr><td>Neon and Carbon: generally available on paid API tiers, with no free tier. Paid Carbon API access began on 2026-11-10.</td></tr>
     <tr><td>Flash: generally available.</td></tr>
     <tr><td>Gemini 4 Argon is deprecated. Since 2026-12-15, existing projects calling <code>gemini-4-argon</code> have been routed to Gemini 4 Carbon at Carbon rates. New projects cannot use that ID. <a href="https://aistudio.google.com/docs/changelog#12-15-2026">Official migration notice</a></td></tr>
@@ -1049,13 +1052,14 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
     <tr><td>Hydrogen: a unified 1,048,576-token window shared by input, thinking and output; the default synchronous cap of 65,536 includes thinking plus output. Long decode needs a higher max_output_tokens with background execution or client-side continuation, within the shared window.</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">Price or license</th><td>Helium Standard per million tokens in USD · $1.50 input, $7.50 output including thinking, $0.075 implicitly cached input.</td></tr>
+    <tr><th scope="rowgroup" rowspan="8" align="center" valign="middle">Price or license</th><td>Helium Standard per million tokens in USD · $1.50 input, $7.50 output including thinking, $0.075 implicitly cached input.</td></tr>
     <tr><td>Standard API, US$ per million tokens. Each row labels its price order.</td></tr>
     <tr><td>Hydrogen Standard: per million tokens, input/output (including thinking) $1.50/$7.50; implicit cached input $0.075. Tool charges are separate.</td></tr>
     <tr><td>Neon: input/cache/output $3/$0.15/$15.</td></tr>
     <tr><td>Carbon through 2026-11-30: input/cache/output $2/$0.10/$10.</td></tr>
     <tr><td>Carbon from 2026-12-01: input/cache/output $4/$0.20/$20.</td></tr>
-    <tr><td>Flash through 2026-12-31: $0.75/$3.75 input/output.</td></tr>
+    <tr><td>Gemini 3.8 Flash input/output per million tokens. Through 2026-12-31, $0.75/$3.75. From 2027-01-01, $1.50/$7.50.</td></tr>
+    <tr><td>Google has announced that from 2027-01-12, Gemini 4 tokens written to the cache will cost 1.25 times the base input rate. You can disable writes per request.</td></tr>
   </tbody>
   <tbody data-field="use">
     <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Good for</th><td>Helium can sort documents or handle several smaller tasks in parallel.</td></tr>
@@ -1065,22 +1069,24 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
     <tr><td>Flash for multimodal and Agent practice.</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Limits</th><td>Helium caches repeated input automatically. You can’t set up manual caching. API prices are separate from your Antigravity plan.</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Limits</th><td>Helium supports automatic caching only. All Antigravity plans include Helium. Antigravity usage is separate from Gemini API billing.</td></tr>
     <tr><td>For long outputs, check the model's long decode support and shared 1M window.</td></tr>
     <tr><td>Carbon and Neon support automatic caching only. Output prices include thinking tokens. Tools may cost extra.</td></tr>
     <tr><td>This chapter still starts with local models.</td></tr>
     <tr><td>Hydrogen supports implicit caching only, not explicit caching, Live API or image/audio generation. Free-tier content may improve products; Standard paid-tier content does not, subject to terms.</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Official source</th><td><a href="https://aistudio.google.com/docs/changelog#12-18-2026">Helium</a> · <a href="https://aistudio.google.com/docs/latest-model">Limits</a> · <a href="https://aistudio.google.com/docs/pricing#gemini-helium">API pricing</a> · <a href="https://antigravity.google/docs/models/">Antigravity</a></td></tr>
+    <tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">Official source</th><td><a href="https://aistudio.google.com/docs/changelog#12-18-2026">Helium</a> · <a href="https://aistudio.google.com/docs/latest-model">Limits</a> · <a href="https://aistudio.google.com/docs/pricing#gemini-helium">API pricing</a> · <a href="https://antigravity.google/docs/models/">Antigravity</a></td></tr>
     <tr><td><a href="https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash">Gemini 3.8 Flash</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing">Gemini API pricing</a></td></tr>
     <tr><td><a href="https://aistudio.google.com/docs/models/gemini-4-carbon">Carbon specs</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/">API availability</a></td></tr>
     <tr><td><a href="https://aistudio.google.com/docs/models/gemini-4-neon">Neon specs</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/">Launch announcement</a></td></tr>
     <tr><td><a href="https://aistudio.google.com/docs/models/gemini-4-hydrogen">Hydrogen specs</a> · <a href="https://aistudio.google.com/docs/pricing#gemini-4-hydrogen">Hydrogen pricing</a> · <a href="https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen">Hydrogen migration</a> · <a href="https://aistudio.google.com/docs/terms">Terms</a> · <a href="https://aistudio.google.com/docs/rate-limits">Rate limits</a> · <a href="https://aistudio.google.com/docs/long-decode">Long decode</a></td></tr>
+    <tr><td><a href="https://aistudio.google.com/docs/models/gemini-helium">Helium specifications</a></td></tr>
+    <tr><td><a href="https://aistudio.google.com/docs/caching#gemini-4-caching-pricing-changes">Gemini 4 cache pricing</a></td></tr>
   </tbody>
 </table>
 
-<small>Checked · Gemini family 2026-10-29 UTC · Hydrogen 2026-11-15 UTC · Neon/Carbon 2026-11-19 UTC · Gemini 4 Live 2026-12-03 UTC · Helium / Antigravity / Argon / Live 1 2026-12-19 UTC</small>
+<small>Checked · Gemini family 2026-10-29 UTC · Hydrogen 2026-11-15 UTC · Neon/Carbon 2026-11-19 UTC · Gemini 4 Live 2026-12-03 UTC · Helium / Antigravity / Argon / Live 1 2026-12-19 UTC · 3.8 Flash and Gemini 4 cache pricing 2026-12-20 UTC</small>
 
 </details>
 
@@ -1124,31 +1130,32 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 <table data-model-family="Jev (TypeSafe AI)" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Models</th><td>TypeSafe direct: stable Jev 1.13 (<code>jev-1.13.0</code> / <code>jev-latest</code>)</td></tr>
-    <tr><td>Preview Jev 1.14 (<code>jev-1.14.0</code> / <code>jev-preview</code>)</td></tr>
-    <tr><td>Cloudflare route: <code>typesafe/jev</code></td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Models</th><td>TypeSafe direct stable · Jev 1.14 (<code>jev-1.14.0</code> / <code>jev-latest</code>)</td></tr>
+    <tr><td>Preview · Jev 1.16 (<code>jev-1.16.0</code> / <code>jev-preview</code>)</td></tr>
+    <tr><td>Cloudflare route · <code>typesafe/jev</code> (Jev 1.13)</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="row">Status</th><td>1.13: official model; 1.14: Preview. Service remains in early access</td></tr>
+    <tr><th scope="row">Status</th><td>The stable and Preview aliases can change. Pin the version ID when repeating a test.</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>TypeSafe direct: 64K per request, 32K for <code>state</code> plus the longest question. Cloudflare route: 32K</td></tr>
+    <tr><th scope="row">Context</th><td>TypeSafe direct allows 64K per request and 32K per question including shared context. The Cloudflare route allows 32K.</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="row">Price or license</th><td>TypeSafe direct: US$0.042 per million input tokens, output is unmetered. Cloudflare route: see the Cloudflare dashboard</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Price or license</th><td>TypeSafe direct costs US$0.042 per million input tokens. Output is unmetered. Check the Cloudflare route separately.</td></tr>
+    <tr><td>Only Jev 1.16 has an introductory rate of US$0.021 through 2026-12-31 UTC. It returns to US$0.042 on 2027-01-01 UTC.</td></tr>
   </tbody>
   <tbody data-field="use">
-    <tr><th scope="row">Good for</th><td>Fixed-choice classification, routing, rubric scoring, and guardrail judgments</td></tr>
+    <tr><th scope="row">Good for</th><td>Sort mail into returns, exchanges and other requests for the right team (routing). Score messages against a rubric to flag those needing human review (a guardrail).</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="row">Limits</th><td>Does not generate free-form text; probability is not correctness. Your code and Eval set thresholds, permissions, and fallbacks. 262K long context and images require separate opt-in; experimental, not defaults</td></tr>
+    <tr><th scope="row">Limits</th><td>It returns choices and probabilities, not free-form text. Check permissions even when confidence is high. The 262K context and image inputs are separate experimental options.</td></tr>
   </tbody>
   <tbody data-field="sources">
     <tr><th scope="row">Official source</th><td><a href="https://docs.typesafe.ai/models">TypeSafe model specs</a> · <a href="https://docs.typesafe.ai/introduction">Jev introduction</a> · <a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev">Early-access announcement</a> · <a href="https://developers.cloudflare.com/ai/models/typesafe/jev/">Cloudflare route</a> · <a href="https://docs.typesafe.ai/images">Image limits</a></td></tr>
   </tbody>
 </table>
 
-<small>Checked · 2026-10-15 UTC</small>
+<small>Checked · 2026-12-20 UTC</small>
 
 </details>
 
@@ -1202,30 +1209,30 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 <table data-model-family="DeepSeek" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Models</th><td>V4.1 Flash 1017 (<code>deepseek-flash</code>)</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Models</th><td>V4.1 Flash 1214 (<code>deepseek-flash</code>)</td></tr>
     <tr><td>V4 Pro 0813 (<code>deepseek-v4-pro</code>)</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="row">Status</th><td>Both APIs are officially available; Flash 1017 also has released weights. Old V4 Flash is retired.</td></tr>
+    <tr><th scope="row">Status</th><td>Both APIs are officially available; Flash 1214 also has released weights. Old V4 Flash is retired.</td></tr>
   </tbody>
   <tbody data-field="context">
     <tr><th scope="row">Context</th><td>1M context / 384K max output</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="row">Price or license</th><td><p>USD (US$) per million tokens; values below are peak/off-peak.</p><p>Flash cache-miss input US$0.30/$0.15, output US$1.20/$0.60, and cache-hit input US$0.006/$0.003.</p><p>Pro cache-miss input US$1.32/$0.66, output US$3.96/$1.98, and cache-hit input US$0.044/$0.022.</p><p>Flash 1017 released weights are MIT; self-hosted hardware and runtime costs are separate.</p></td></tr>
+    <tr><th scope="row">Price or license</th><td><p>USD (US$) per million tokens; values below are peak/off-peak.</p><p>Flash cache-miss input US$0.30/$0.15, output US$1.20/$0.60, and cache-hit input US$0.006/$0.003.</p><p>Pro cache-miss input US$1.32/$0.66, output US$3.96/$1.98, and cache-hit input US$0.044/$0.022.</p><p>Flash 1214 released weights are MIT; self-hosted hardware and runtime costs are separate.</p></td></tr>
   </tbody>
   <tbody data-field="use">
     <tr><th scope="row">Good for</th><td>Reasoning, coding, high-token workloads</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="row">Limits</th><td><p>The legacy <code>deepseek-v4-flash</code> name still routes to Flash 1017. The legacy <code>deepseek-v4-flash-vision-exp</code> name also routes to the new version. A legacy name working does not mean the old model is still served.</p><p>Peak: Mon–Fri UTC 01:00–04:00 and 06:00–10:00. Chinese public holidays are not peak; other times are off-peak.</p><p>Flash 1017 weights are a large model; do not treat them as a typical laptop starting point.</p></td></tr>
+    <tr><th scope="row">Limits</th><td><p>The legacy <code>deepseek-v4-flash</code> name still routes to Flash 1214. The legacy <code>deepseek-v4-flash-vision-exp</code> name also routes to the new version. A legacy name working does not mean the old model is still served.</p><p>Peak: Mon–Fri UTC 01:00–04:00 and 06:00–10:00. Chinese public holidays are not peak; other times are off-peak.</p><p>Flash 1214 is a large open-weight model. Start with a smaller model on a typical laptop.</p></td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">Official source</th><td><a href="https://api-docs.deepseek.com/quick_start/pricing/">DeepSeek models and pricing</a> · <a href="https://api-docs.deepseek.com/updates/">Changelog</a> · <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017">Flash 1017 official weights</a></td></tr>
+    <tr><th scope="row">Official source</th><td><a href="https://api-docs.deepseek.com/quick_start/pricing/">DeepSeek models and pricing</a> · <a href="https://api-docs.deepseek.com/updates/">Changelog</a> · <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214">Flash 1214 official weights</a></td></tr>
   </tbody>
 </table>
 
-<small>Checked · 2026-10-23 UTC</small>
+<small>Checked · 2026-12-20 UTC</small>
 
 </details>
 
@@ -1278,34 +1285,37 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 <table data-model-family="MiniMax" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Models</th><td>MiniMax M4 (<code>MiniMax-M4</code>)</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Models</th><td>MiniMax M4 (<code>MiniMax-M4</code>)</td></tr>
+    <tr><td>M4 Highspeed (<code>MiniMax-M4-Highspeed</code>)</td></tr>
     <tr><td>MiniMax M3.1 Flash (<code>MiniMax-M3.1-Flash</code>)</td></tr>
     <tr><td>MiniMax M3</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="row">Status</th><td>M4 and M3.1 Flash: available via MiniMax API<br />M3: legacy API and open weights</td></tr>
+    <tr><th scope="row">Status</th><td>M4, M4 Highspeed and M3.1 Flash are available by API. M3 weights are downloadable.</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>M4 and M3: 1M tokens. For M3.1 Flash, check the endpoint documentation</td></tr>
+    <tr><th scope="row">Context</th><td>M4 / M4 Highspeed / M3.1 Flash · 1M tokens</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Price or license</th><td>Per million input / cached input / output tokens</td></tr>
-    <tr><td>M4: US$0.80/$0.05/$3.10</td></tr>
-    <tr><td>M3.1 Flash: US$0.15/$0.015/$0.60</td></tr>
-    <tr><td>M3 weights use the MiniMax Community License</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Price or license</th><td>Per million tokens, in input / cache read / output order.</td></tr>
+    <tr><td>M4 · US$0.80/$0.05/$3.10</td></tr>
+    <tr><td>M4 Highspeed · US$1.60/$0.10/$6.20</td></tr>
+    <tr><td>M3.1 Flash · US$0.15/$0.015/$0.60</td></tr>
+    <tr><td>M3 · MiniMax Community License</td></tr>
   </tbody>
   <tbody data-field="use">
     <tr><th scope="row">Good for</th><td>M4: multi-step coding or visual tasks. M3.1 Flash: repeated text tasks. M3: compare for self-hosting</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="row">Limits</th><td>M4 weights are planned. Read the M3 license before self-hosting or distributing the weights</td></tr>
+    <tr><th scope="row">Limits</th><td>Highspeed is pay-as-you-go. US partner hosting has separate rates. Read the license before hosting M3.</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">Official source</th><td><a href="https://platform.minimax.io/docs/pricing/overview">MiniMax API</a> · <a href="https://www.minimax.io/blog/m4">MiniMax M4</a> · <a href="https://huggingface.co/MiniMaxAI/MiniMax-M3">MiniMax M3</a></td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Official source</th><td><a href="https://platform.minimax.io/docs/pricing/overview">MiniMax API</a> · <a href="https://www.minimax.io/blog/m4">MiniMax M4</a> · <a href="https://huggingface.co/MiniMaxAI/MiniMax-M3">MiniMax M3</a></td></tr>
+    <tr><td><a href="https://platform.minimax.io/docs/api-reference/text-openai-api">Models and context</a></td></tr>
   </tbody>
 </table>
 
-<small>Checked · 2026-12-11 UTC · Official docs, API not tested</small>
+<small>Checked · 2026-12-20 UTC</small>
 
 </details>
 
@@ -1317,32 +1327,41 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 <table data-model-family="Muse" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Models</th><td>Muse Wonder (<code>muse-wonder-1.0</code>)</td></tr>
-    <tr><td>Muse Spark 1.3 (<code>muse-spark-1.3</code> / <code>muse-spark-1.3-contributor</code>)</td></tr>
-    <tr><td>Muse Ember 1.1 (<code>muse-ember-1.1</code>)</td></tr>
-    <tr><td>Muse Glimmer 30B</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Models</th><td>Muse Wonder 1.0 · <code>muse-wonder-1.0</code></td></tr>
+    <tr><td>Muse Spark 1.3 · <code>muse-spark-1.3</code></td></tr>
+    <tr><td>Muse Ember 1.1 · <code>muse-ember-1.1</code></td></tr>
+    <tr><td>Muse Glimmer 1.5 (30B) · Muse Spark Open (816B)</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="row">Status</th><td>Wonder and Spark: preview API. Ember: API access in Standard mode. Glimmer: open weights</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Status</th><td>Meta Model API offers Wonder (Preview), Spark and Ember.</td></tr>
+    <tr><td>Glimmer and Spark Open are separate downloads for self-hosting.</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>Wonder, Spark and Ember: 1,048,576. Glimmer: 131K</td></tr>
+    <tr><th scope="row">Context</th><td>Wonder / Spark 1.3 / Ember / Glimmer 1.5 / Spark Open · 1,048,576 tokens</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="row">Price or license</th><td>Per million input/cache-hit/output tokens. Wonder Standard: US$4/$0.20/$20. Spark Standard: US$1.25/$0.15/$4.25. Spark Contributor: US$0.10/$0.002/$0.20, allowing Meta to train on content. Glimmer: Apache 2.0<br />Ember 1.1 Standard: US$0.07/$0.002/$0.35. No long-context surcharge</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Price or license</th><td>Standard per million tokens, in input / cache read / output order.</td></tr>
+    <tr><td>Wonder · US$4/$0.20/$20</td></tr>
+    <tr><td>Spark · US$1.25/$0.15/$4.25</td></tr>
+    <tr><td>Ember · US$0.07/$0.002/$0.35</td></tr>
+    <tr><td>Glimmer · Apache 2.0<br />Spark Open · Muse Model License</td></tr>
   </tbody>
   <tbody data-field="use">
-    <tr><th scope="row">Good for</th><td>Wonder for comparing long tasks and multi-file coding. Spark for focused cloud tasks; Glimmer for local agents. Ember can handle repeated classification, field extraction, or tool calls.</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Good for</th><td>Try Wonder for code changes across files or Spark for multi-step research. Start with Ember to extract fields from email.</td></tr>
+    <tr><td>For self-hosted video input, consider Glimmer 1.5.</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="row">Limits</th><td>Product Muse, API models, and open weights differ. Wonder API has no Contributor mode. Wonder Full requires specific Muse Code subscriptions, not max effort. Spark 1.3 audio support remains incomplete</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Limits</th><td>The legacy <code>muse-spark-1.3-contributor</code> endpoint shut down on 2026-12-16. Switch to <code>muse-spark-1.3</code> at Standard rates.</td></tr>
+    <tr><td>Muse is the personal assistant. Wonder Full requires an eligible Muse Code subscription. Raising API reasoning effort does not unlock it.</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">Official source</th><td><a href="https://dev.meta.ai/docs/models">Meta Model API models</a> · <a href="https://dev.meta.ai/docs/pricing-rate-limits">Pricing and data plans</a> · <a href="https://huggingface.co/meta-models/Muse-Glimmer-30B">Muse Glimmer</a> · <a href="https://dev.meta.ai/docs/muse-ember">Muse Ember</a></td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Official source</th><td><a href="https://dev.meta.ai/docs/models">Meta Model API models</a> · <a href="https://dev.meta.ai/docs/pricing-rate-limits">Pricing and data plans</a> · <a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B">Glimmer 1.5 weights</a></td></tr>
+    <tr><td><a href="https://dev.meta.ai/docs/muse-ember">Muse Ember</a></td></tr>
+    <tr><td><a href="https://dev.meta.ai/help/policies-and-privacy/contributor-tier">Contributor retirement</a> · <a href="https://dev.meta.ai/docs/muse-glimmer">Glimmer 1.5</a> · <a href="https://dev.meta.ai/docs/muse-spark-open">Spark Open</a></td></tr>
   </tbody>
 </table>
 
-<small>Checked · 2026-12-11 UTC · Official docs, API not tested</small>
+<small>Checked · 2026-12-20 UTC</small>
 
 </details>
 
@@ -1354,33 +1373,43 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 <table data-model-family="Mistral" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Models</th><td>Mistral Large 4 (<code>mistral-large-4-0</code>)</td></tr>
+    <tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">Models</th><td>Mistral 5 Nano · <code>mistral-5-nano</code></td></tr>
+    <tr><td>Mistral 5 Flash · <code>mistral-5-flash</code></td></tr>
+    <tr><td>Mistral Large 4 (<code>mistral-large-4-0</code>)</td></tr>
     <tr><td>Medium 3.5 (<code>mistral-medium-3-5-26-04</code>)</td></tr>
     <tr><td>Small 4 (<code>mistral-small-4-0-26-03</code>)</td></tr>
     <tr><td>Large 3</td></tr>
     <tr><td>Ministral 3</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="row">Status</th><td>Large 4 is available through the Mistral API. Its weights were released on 2026-10-29. Small 4 is generally available. Medium 3.5 is deprecated. Use Large 4 for new integrations.</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Status</th><td>5 Nano and 5 Flash are in public API Preview with downloadable weights.</td></tr>
+    <tr><td>Large 4 is available through the Mistral API. Its weights were released on 2026-10-29. Small 4 is generally available. Medium 3.5 is deprecated. Use Large 4 for new integrations.</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>Large 4: 1M. Medium 3.5/Small 4: 256K</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Context</th><td>5 Nano and 5 Flash each support a 1M context window with up to 256K output tokens.</td></tr>
+    <tr><td>Large 4: 1M. Medium 3.5/Small 4: 256K</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="row">Price or license</th><td>US$ per million tokens. Large 4 input/cache/output: US$0.70/$0.07/$2.10; weights use the Mistral Ecosystem Open-Weight License. Medium 3.5 weights use Modified MIT. Small 4: $0.15/$0.60, Apache 2.0</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Price or license</th><td>Per million tokens, in input / cache read / output order. Both use the Mistral Ecosystem Open Weight License.</td></tr>
+    <tr><td>5 Nano · US$0.105/$0.0125/$0.30</td></tr>
+    <tr><td>5 Flash · US$0.21/$0.025/$0.60</td></tr>
+    <tr><td>US$ per million tokens. Large 4 input/cache/output: US$0.70/$0.07/$2.10; weights use the Mistral Ecosystem Open-Weight License. Medium 3.5 weights use Modified MIT. Small 4: $0.15/$0.60, Apache 2.0</td></tr>
   </tbody>
   <tbody data-field="use">
-    <tr><th scope="row">Good for</th><td>Compare reasoning, vision, coding, and tool use. For self-hosting, choose a model with released weights and license terms</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Good for</th><td>Try 5 Nano for many short tasks and 5 Flash for coding or repeated tool calls.</td></tr>
+    <tr><td>Compare reasoning, vision, coding, and tool use. For self-hosting, choose a model with released weights and license terms</td></tr>
   </tbody>
   <tbody data-field="limits">
     <tr><th scope="row">Limits</th><td>Large 4 is open-weight, not necessarily fully open source; commercial use by a Model-as-a-Service business requires a separate license. Assess memory and inference requirements before self-hosting; it is not a beginner model for an ordinary laptop. Do not treat the whole family as Apache 2.0</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">Official source</th><td><a href="https://docs.mistral.ai/models/mistral-large-4">Large 4 specs and pricing</a> · <a href="https://mistral.ai/news/mistral-large-4-oss/">Weight release and licensing</a> · <a href="https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B">Official model card</a> · <a href="https://docs.mistral.ai/resources/release-notes">Release status</a> · <a href="https://docs.mistral.ai/models/mistral-medium-3-5-26-04">Medium 3.5</a> · <a href="https://docs.mistral.ai/models/mistral-small-4-0-26-03">Small 4</a></td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Official source</th><td><a href="https://docs.mistral.ai/models/mistral-large-4">Large 4 specs and pricing</a> · <a href="https://mistral.ai/news/mistral-large-4-oss/">Weight release and licensing</a> · <a href="https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B">Official model card</a></td></tr>
+    <tr><td><a href="https://docs.mistral.ai/resources/release-notes">Release status</a> · <a href="https://docs.mistral.ai/models/mistral-medium-3-5-26-04">Medium 3.5</a> · <a href="https://docs.mistral.ai/models/mistral-small-4-0-26-03">Small 4</a></td></tr>
+    <tr><td><a href="https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview">Mistral 5 Nano / Flash</a></td></tr>
   </tbody>
 </table>
 
-<small>Checked · 2026-11-25 UTC</small>
+<small>Checked · 2026-12-20 UTC</small>
 
 </details>
 
@@ -1392,27 +1421,36 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 <table data-model-family="Hunyuan" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="row">Models</th><td><code>Hy3</code> (TokenHub)</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Models</th><td>Hy4 · <code>hy4</code></td></tr>
+    <tr><td>Hy4 Flash · <code>hy4-flash</code></td></tr>
+    <tr><td>Hy3 · <code>hy3</code></td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="row">Status</th><td>Generally available</td></tr>
+    <tr><th scope="row">Status</th><td>All three are available through Tencent TokenHub.</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>256K</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Context</th><td>Hy4 / Hy4 Flash · 1M (960K input, 64K output)</td></tr>
+    <tr><td>Hy3 · 256K</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="row">Price or license</th><td>API: CNY 0.25/1/4 per million tokens for cache hit/input/output</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Price or license</th><td>Guangzhou list prices in CNY per million tokens, in input / cache hit / output order.</td></tr>
+    <tr><td>Hy4 · 6/0.30/18</td></tr>
+    <tr><td>Hy4 alone receives a 50% discount through 2026-12-31 23:59:59 Beijing time. List prices apply afterwards.</td></tr>
+    <tr><td>Hy4 Flash · 0.50/0.02/2</td></tr>
+    <tr><td>Hy3 · 1/0.25/4</td></tr>
   </tbody>
   <tbody data-field="use">
-    <tr><th scope="row">Good for</th><td>Chinese reasoning and Tencent Cloud integration</td></tr>
+    <tr><th scope="row">Good for</th><td>Try the same image with Hy4 and Hy4 Flash to compare the fields they extract.</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="row">Limits</th><td><code>hy3-preview</code> shut down on 2026-08-31; Hy4 remains Preview</td></tr>
+    <tr><th scope="row">Limits</th><td>Legacy versions <code>hy4-preview</code> and <code>hy3-preview</code> shut down on 2026-12-07 and 2026-08-31 respectively.</td></tr>
   </tbody>
   <tbody data-field="sources">
     <tr><th scope="row">Official source</th><td><a href="https://cloud.tencent.com/document/product/1823/130051">TokenHub model list</a> · <a href="https://cloud.tencent.com/document/product/1823/130055">TokenHub pricing</a> · <a href="https://cloud.tencent.com/announce/detail/2391">Hy3 migration notice</a> · <a href="https://huggingface.co/tencent/Hunyuan-A13B-Instruct">Hunyuan-A13B-Instruct (downloadable weights)</a></td></tr>
   </tbody>
 </table>
+
+<small>Checked · 2026-12-20 UTC</small>
 
 </details>
 
@@ -1522,9 +1560,9 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 <summary>What to check for different tasks</summary>
 
 - **Coding or tool use.** Compare GPT-6.2 Sol, GPT-6.3 Astra, or Gemini 4 Neon on a small task of your own. Check that the model supports the tools you need.
-- **Long documents, images, or video.** Check what Gemini 4 Hydrogen or Kimi K3.1 Pro accepts, then try your own material.
-- **Chinese text.** Compare DeepSeek V4.1 Flash and GLM-5.3 on the same task. Check prices, output limits, and availability.
-- **Classifying or scoring fixed choices.** Jev 1.13 (service in early access) returns probabilities for Choice, Score, or Noul. Have a person or another model review low-confidence results. Ask for human approval before a high-risk action.
+- **Long documents, images, or video.** Check what Gemini Helium or Kimi K3.1 Pro accepts, then try your own material.
+- **Chinese text.** Compare DeepSeek V4.1 Flash and GLM-5.4 on the same task. Check prices, output limits, and availability.
+- **Classifying or scoring fixed choices.** Jev 1.14 returns probabilities for Choice, Score, or Noul. Have a person or another model review low-confidence results. Ask for human approval before a high-risk action.
 - **Offline or self-hosted use.** Check the license and hardware requirements for Llama 4, Qwen3-4B, or Gemma 4, then measure actual speed.
 
 </details>
@@ -1548,7 +1586,7 @@ Neither score is permission to act. Test errors with your own cases, then have c
 
 <small>Decisions and Clef references checked · 2026-10-23 UTC</small>
 
-<small>Full table checked · 2026-09-22 UTC</small>
+<small>Full table checked · 2026-12-20 UTC</small>
 
 </details>
 

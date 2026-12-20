@@ -37,7 +37,7 @@ Pick **A** for apps like [Meta Muse](https://muse.ai/) or **B** to build a perso
 
 ## Course map
 
-Using an app? [Pick a task](#role-exercises). No terminal needed. To code or edit files in a terminal, start with Stages 0–2. Know Python and Git? Try the Stage 0 self-check.
+Track A has two starting points. Using an app? [Check a draft reminder](branches/for-everyday-users.en.md#reminder-practice) or [pick a task](#role-exercises). To edit files in a terminal or build your own tool on Track B, start with Stages 0–2. Know Python and Git? Try the Stage 0 self-check.
 
 <div class="aaz-map-foundation" markdown="1">
 
@@ -66,7 +66,7 @@ Using an app? [Pick a task](#role-exercises). No terminal needed. To code or edi
 <li><a href="tracks/cli/A2-cli-workflow.en.md" aria-label="A2 · Build a reusable workflow"><span class="aaz-glyph aaz-glyph--workflow" aria-hidden="true"></span><span>A2</span></a></li>
 <li><a href="stages/05-claude-code-ecosystem.en.md" class="aaz-map-shared" aria-label="5 · Claude Code ecosystem · Shared stop"><span class="aaz-glyph aaz-glyph--ecosystem" aria-hidden="true"></span><span>5</span></a></li>
 <li><a href="tracks/cli/A3-cli-production.en.md" aria-label="A3 · Connect it to real work"><span class="aaz-glyph aaz-glyph--integrate" aria-hidden="true"></span><span>A3</span></a></li>
-<li><a href="stages/08-agent-interfaces.en.md" class="aaz-map-shared" aria-label="8 · Agent interfaces · Shared stop"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span>8</span></a></li>
+<li><a href="stages/08-agent-interfaces.en.md" class="aaz-map-shared aaz-map-reading" aria-label="8 · Agent interfaces · Optional on Track A"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span>8</span></a></li>
 </ol>
 </div>
 <div class="aaz-map-lane aaz-map-lane-b">
@@ -82,7 +82,7 @@ Using an app? [Pick a task](#role-exercises). No terminal needed. To code or edi
 <li><a href="stages/06-memory-rag.en.md" aria-label="6 · Memory and document retrieval"><span class="aaz-glyph aaz-glyph--memory" aria-hidden="true"></span><span>6</span></a></li>
 <li><a href="stages/07-multi-agent-production.en.md" aria-label="7 · Agent Production Engineering"><span class="aaz-glyph aaz-glyph--launch" aria-hidden="true"></span><span>7</span></a></li>
 <li><a href="stages/07.5-advanced-agentic-concepts.en.md" class="aaz-map-reading" aria-label="7.5 · Advanced concepts (optional) · Advanced reading"><span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span><span>7.5</span></a></li>
-<li><a href="stages/08-agent-interfaces.en.md" class="aaz-map-shared" aria-label="8 · Agent interfaces · Shared stop"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span>8</span></a></li>
+<li><a href="stages/08-agent-interfaces.en.md" class="aaz-map-shared" aria-label="8 · Agent interfaces · Track B core"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span>8</span></a></li>
 </ol>
 </div>
 
@@ -94,7 +94,7 @@ Your agent checks the temperature, drafts an alert and waits for your OK to send
 
 **Choose one track for your capstone.**
 
-[Track A · Use an assistant to compare quotes](CAPSTONE.en.md#track-a-project) after checking a reminder in the app. For the terminal path, pass the shared foundations, A1, A2, core Stage 5 and A3 checks first.
+[Track A · Use an assistant to compare quotes](CAPSTONE.en.md#track-a-project) after checking a reminder in the app. For the terminal path, pass the shared foundations, A1, A2, core Stage 5 and A3 checks first. Stage 8 is optional.
 
 [Track B · Build a quote comparison tool](CAPSTONE.en.md#track-b-project) after the core lessons from Stage 0 through Stage 8. Stage 7.5 is optional.
 
@@ -147,7 +147,7 @@ For example, ask it to find a time for a meeting. With permission to read your c
 
 ## What will you do in Stages 0–8?
 
-The terminal and developer tracks both cover Stages 5 and 8. Stage 7.5 compares advanced approaches.
+Both terminal users and builders take Stage 5. On the terminal route, you can start the project after A3. Stage 8 is optional and covers browser use. If you’re building your own tool, go from Stage 7 to Stage 8. You can skip Stage 7.5.
 
 <ul class="aaz-route-list aaz-catalog" role="list">
 <li><a href="stages/00-foundations.en.md" class="aaz-route-link">

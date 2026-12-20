@@ -2,13 +2,13 @@
 
 > **繁體中文** | [简体中文](./PROGRESS.zh-Hans.md) | [English](./PROGRESS.en.md)
 
-複製這份清單，或在 GitHub 上複製整個專案（Fork）。每完成一章就打個勾，下次打開就知道從哪裡繼續。**進度留給自己看，不用交作業。**
+想用現成的助手？選 **Track A**，用 App 或終端機都可以。想自己做工具？選 **Track B**。
 
-**怎麼用**:
+**怎麼用這份清單**
 
-1. 點章節名稱，先看**學習目標**和進入條件。
-2. 通過章末的**自我檢查**後，再勾選這一章。
-3. 想用現成的助手，選 Track A。想自己打造助手，選 Track B。再挑一個適合你的角色練習。
+1. 只用 App，先[核對提醒草稿](branches/for-everyday-users.md#reminder-practice)。想用終端機或自己寫程式，先做 [Stage 0 自我檢查](stages/00-foundations.md)。
+2. 看這一章的**學習目標**和進入條件，做第一個練習。
+3. 通過章末的**自我檢查**，再回來打勾。可以複製這份清單，或在 GitHub 複製專案（Fork）。**進度留給自己看，不用交作業。**
 
 > 還沒決定？先看 [`README.md`](README.md) 的兩條學習路線。[`branches/DESIGN.md`](branches/DESIGN.md) 介紹各種角色的學法。有問題可以到 [Discussion](https://github.com/WenyuChiou/awesome-agentic-ai-zh/discussions) 提問。
 
@@ -38,11 +38,11 @@
 
 ## Track A — CLI Power User
 
-> 想用現成的助手改檔案、檢查結果？從 A1 開始。只想用 App 的話，可以直接挑下面的角色練習。
+> 這是 Track A 的終端機課程。學完 Stage 0–2，再從 A1 開始練習改檔、核對結果。只用 App 可以跳過這一段。
 
 - [ ] **A1 — CLI Agent 入門 + 選擇** · [`tracks/cli/A1-cli-intro.md`](tracks/cli/A1-cli-intro.md)
 - [ ] **A2 — CLI Workflow Patterns** · [`tracks/cli/A2-cli-workflow.md`](tracks/cli/A2-cli-workflow.md)
-- [ ] **Stage 5 — Claude Code 生態(兩軌共用)** · [`stages/05-claude-code-ecosystem.md`](stages/05-claude-code-ecosystem.md)
+- [ ] **Stage 5 — Claude Code 生態（核心 5.1–5.4）** · [`stages/05-claude-code-ecosystem.md`](stages/05-claude-code-ecosystem.md)
 - [ ] **A3 — Integration & Production** · [`tracks/cli/A3-cli-production.md`](tracks/cli/A3-cli-production.md)
 - [ ] **Stage 8 — Agent 操作介面（Track A 選修，建議在 A3 後學）** · [`stages/08-agent-interfaces.md`](stages/08-agent-interfaces.md)
 
@@ -58,7 +58,7 @@
 - [ ] **Stage 6 — 上下文管理:RAG 與 Memory** · [`stages/06-memory-rag.md`](stages/06-memory-rag.md)
 - [ ] **Stage 7 — Agent 上線工程：可測、可看、可停、可恢復** · [`stages/07-multi-agent-production.md`](stages/07-multi-agent-production.md)
 - [ ] **Stage 7.5 — 進階 Agentic 概念（選修）** · [`stages/07.5-advanced-agentic-concepts.md`](stages/07.5-advanced-agentic-concepts.md)
-- [ ] **Stage 8 — Agent 操作介面(兩軌共用)** · [`stages/08-agent-interfaces.md`](stages/08-agent-interfaces.md)
+- [ ] **Stage 8 — Agent 操作介面（Track B 主線）** · [`stages/08-agent-interfaces.md`](stages/08-agent-interfaces.md)
 
 ---
 
@@ -89,14 +89,14 @@
 
 ## 建議的學習順序
 
-想照著順序學，可以從這裡開始。
+只用 App？在 Track A 核對一則提醒草稿後，就能做比價專題。
 
 想用終端機或自己做工具？先學 `Stage 0 → Stage 1 → Stage 2`，再選一條路線。
 
-- **Track A**（終端機） 依序學 `A1 → A2 → Stage 5 → A3 → Stage 8`。通過 A3 就可以開始專題，建議接著學 Stage 8。
-- **Track B** 依序學 `Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → 7.5 → 8`。Stage 7.5 選修，直接接著學 Stage 8 也能做專題。
+- **Track A**（終端機）　`A1 → A2 → Stage 5 → A3`。通過 A3 就能做比價專題。想讓助手操作網頁，再選修 Stage 8。
+- **Track B**（自己做工具）　`Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 8`。Stage 7.5 選修。
 
-接著挑一個角色練習，再看[結業專題（Capstone）](CAPSTONE.md)。
+可以挑一個角色練習，也可以直接看[結業專題（Capstone）](CAPSTONE.md)。
 
 ---
 

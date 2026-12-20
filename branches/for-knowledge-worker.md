@@ -31,7 +31,7 @@
 - **Human Review（人工審查）**：人要對照 Source，檢查內容、語氣、收件人和缺漏，再決定能不能使用。
 - **App／Connector（服務內連接器）**：AI 服務裡連到 Gmail、Drive、Slack 等來源的橋。ChatGPT 已把 Connector 改稱 App；別家仍可能使用 Connector。
 - **MCP Server（MCP 伺服器）**：依 MCP 規格把資料或工具交給相容 client 使用的服務。它不是 ChatGPT App，也不代表公司已核准。
-- **Workflow Automation（工作流自動化）**：看到 trigger 後，照固定步驟執行 action，例如新表單出現後建立待辦。
+- **Workflow Automation（工作流自動化）**　有人送出表單，系統就新增一筆待辦。「有人送出表單」是觸發條件（trigger），「新增待辦」是要做的事（action）。
 - **Approval Gate（人工核准關卡）**：流程先停下來，等人確認後才寄信、貼文、改資料或刪除內容。
 
 **三者不要混在一起：App／Connector 是服務裡的橋；MCP Server 是協定端點；Workflow Automation 是會反覆執行 trigger、條件與 action 的流程。** 同一產品可以同時包含它們，但名稱不能互換。

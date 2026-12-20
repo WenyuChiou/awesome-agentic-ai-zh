@@ -211,7 +211,7 @@ mkdir -p .claude/skills/readme-check
 
 ### 練習 3：加一個只記錄、不阻擋的 Hook
 
-助手說「我來寫」就算寫好了嗎？換到另一個空資料夾，照下方步驟設好 Hook，先用假資料試一次。它會在工具動手前（`PreToolUse`）記下請求。
+「我來寫」就算寫好了嗎？換到另一個空資料夾，照下方步驟測試 Hook。它會在工具執行前（`PreToolUse`）記下請求。
 
 貼給 Claude Code 前，先確認資料夾裡沒有同名檔案。只核准這一次指定的寫入。
 
@@ -222,7 +222,7 @@ hook-demo.txt，內容寫 OK。
 就停下來。
 ```
 
-`DemoWrite` 是假資料，`Write` 表示助手提出請求。打開 `hook-demo.txt` 看到 `OK`，才算寫成功。若被拒絕，保留原本的權限。
+`DemoWrite` 表示記錄程式能跑。`Write` 表示助手要求寫入。打開 `hook-demo.txt` 看到 `OK`，才算寫成功。若被拒絕，保留原本的權限。
 
 <details markdown="1">
 <summary>展開練習 3：直接複製 Hook、設定與驗證步驟</summary>
@@ -300,7 +300,7 @@ echo '{"hook_event_name":"PreToolUse","tool_name":"DemoWrite"}' | python3 .claud
 cat .claude/hooks/events.jsonl
 ```
 
-看到 `DemoWrite`，表示記錄程式能跑。用 `/hooks` 確認設定已載入，再貼上這題的請求，重看紀錄和檔案。
+確認紀錄裡有 `DemoWrite`，再用 `/hooks` 檢查設定是否載入。貼上這題的請求後，對照紀錄和檔案。
 
 - Hook 可以是 shell command、HTTP endpoint、prompt、agent 或 MCP tool；不是每一種 event 都支援每一種 handler。
 - `PreToolUse` 的 exit code `2` 可以擋 tool call；但 exit code `2` 對所有 event 的效果並不相同，要查官方 event matrix。
@@ -603,7 +603,9 @@ maxTurns: 10
 
 </div>
 
-自訂 Subagent 的 `description` 是路由提示，不是程式碼層的 `if`。Prompt 要 self-contained，明寫任務、範圍、工具、輸出和停止條件。工具和回合上限也要寫進設定，見上方的三個檢查。現行官方也支援 `skills`、`mcpServers`、permissions、hooks 與 `isolation: worktree` 等設定；只在真的需要時加。
+自訂 Subagent 的 `description` 是分派工作的提示，無法強制分派。假設接手的人沒看過這段對話，光看這張任務卡，他知道要做什麼、能碰哪些檔案、能用哪些工具、要交什麼、何時該停嗎？
+
+依上方三項檢查，在設定裡限制工具和回合數。需要時再加 `skills`、`mcpServers`、permissions、hooks 或 `isolation: worktree`。
 
 多開 agent 會增加 token、延遲與整合工作。不要宣稱固定倍數；用你的任務、模型和用量記錄實測。
 

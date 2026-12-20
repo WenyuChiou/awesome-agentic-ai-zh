@@ -244,9 +244,13 @@ A **Workflow Graph** uses nodes, edges, branches, and state to make a route expl
 
 ## 3. Memory / retrieval / RAG
 
-### Memory — two orthogonal classification axes
+<a id="memory--two-orthogonal-classification-axes" name="user-content-memory--two-orthogonal-classification-axes"></a>
 
-**Memory** saves information in a storage layer for later use. It can be grouped by duration as short-term or long-term, and separately by content as episodic, semantic, or procedural; these are two different axes.
+### Memory — How long should it last? What should it store?
+
+**Memory** lets an assistant save and recall information. Short-term memory may last one chat. Long-term memory can span chats.
+
+A museum lookup is an event (episodic), a preference for brief answers is a fact (semantic), and checking the notice before confirming the time is a routine (procedural). Each can have its own retention period.
 
 ### RAG (Retrieval-Augmented Generation)
 

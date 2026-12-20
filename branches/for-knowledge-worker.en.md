@@ -26,7 +26,7 @@ You can use the same approach to sort email, draft weekly reports, organize prod
 - **Human Review**: compare with the Source, check content, tone, recipients, and omissions before use.
 - **App／Connector**: a bridge from an AI service to Gmail, Drive, Slack, and similar sources. ChatGPT renamed Connectors to Apps; other services may still use Connector.
 - **MCP Server**: a service exposing data or tools to compatible clients through MCP; it is not a ChatGPT App or automatic approval.
-- **Workflow Automation**: a fixed sequence of actions triggered by an event.
+- **Workflow Automation** — When someone submits a form, the system creates a task. The form submission is the trigger. Creating the task is the action.
 - **Approval Gate**: a pause for human confirmation before sending, posting, editing, or deleting.
 
 **Do not conflate them: App／Connector is a service bridge; MCP Server is a protocol endpoint; Workflow Automation repeats triggers, conditions, and actions.** One product may include more than one of them, but the names are not interchangeable.

@@ -11,7 +11,7 @@
 
 stage01_fact_pack:
   canonical: 'stages/01-llm-basics.md'
-  verified_on: '2026-09-22'
+  verified_on: '2026-12-20'
   provider_updates:
     claude_fable_mythos: '2026-11-09'
     gpt: '2026-11-19'
@@ -26,19 +26,30 @@ stage01_fact_pack:
     gemini_neon: '2026-11-19'
     gemini_deprecation_and_voice: '2026-12-03'
     anthropic: '2026-10-08'
-    typesafe_jev: '2026-10-15'
-    muse: '2026-12-11'
-    minimax: '2026-12-11'
+    gemma4: '2026-12-20'
+    hunyuan: '2026-12-20'
+    gemini_flash38: '2026-12-20'
+    typesafe_jev: '2026-12-20'
+    muse: '2026-12-20'
+    minimax: '2026-12-20'
     qwen4_open_weights: '2026-12-11'
     glm54_public_api: '2026-12-11'
-    mistral: '2026-10-15'
+    mistral: '2026-12-20'
     mistral_large4: '2026-11-25'
     gpt_features: '2026-10-15'
-    deepseek: '2026-10-23'
+    deepseek: '2026-12-20'
     gpt_decisions: '2026-10-23'
     cloudflare_clef: '2026-10-23'
   scope: ['models', 'pricing', 'availability', 'deprecations', 'model-lifecycle']
   official_sources:
+    gemini_helium_model: 'https://aistudio.google.com/docs/models/gemini-helium'
+    muse_retirement: 'https://dev.meta.ai/help/policies-and-privacy/contributor-tier'
+    glimmer15: 'https://dev.meta.ai/docs/muse-glimmer'
+    muse_spark_open: 'https://dev.meta.ai/docs/muse-spark-open'
+    gemini_cache_changes: 'https://aistudio.google.com/docs/caching#gemini-4-caching-pricing-changes'
+    gemma4_card: 'https://gemma.ai/models/gemma-4/model-card/'
+    minimax_routes: 'https://platform.minimax.io/docs/api-reference/text-openai-api'
+    mistral5: 'https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview'
     gemini_helium: 'https://aistudio.google.com/docs/changelog#12-18-2026'
     gemini_helium_limits: 'https://aistudio.google.com/docs/latest-model'
     gemini_helium_pricing: 'https://aistudio.google.com/docs/pricing#gemini-helium'
@@ -90,7 +101,7 @@ stage01_fact_pack:
     gemini_argon_deprecation: 'https://aistudio.google.com/docs/changelog#12-01-2026'
     deepseek: 'https://api-docs.deepseek.com/quick_start/pricing/'
     deepseek_updates: 'https://api-docs.deepseek.com/updates/'
-    deepseek_weights: 'https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017'
+    deepseek_weights: 'https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214'
     kimi: 'https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart'
     kimi_models: 'https://platform.kimi.ai/docs/models'
     kimi_cache: 'https://platform.kimi.ai/docs/guide/context-caching'
@@ -108,7 +119,7 @@ stage01_fact_pack:
     glm: 'https://docs.z.ai/guides/llm/glm-5.3'
     yi: 'https://github.com/01-ai/Yi'
     llama: 'https://dev.meta.ai/llama'
-    muse: 'https://huggingface.co/meta-models/Muse-Glimmer-30B'
+    muse: 'https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B'
     muse_spark: 'https://dev.meta.ai/docs/models'
     muse_wonder: 'https://dev.meta.ai/docs/models'
     grok: 'https://docs.x.ai/developers/models/grok-4.7'
@@ -802,8 +813,8 @@ current_frontier_models:
     - "GPT-6 Luna"
     - "GPT-5.6 Sol / Terra / Luna (previous generation; not Stage 01 defaults)"
   typesafe_ai:
-    - "Jev 1.13 / jev-1.13.0 (official model; service in early access)"
-    - "Jev 1.14 / jev-1.14.0 (Preview; jev-preview, not jev-latest)"
+    - "Jev 1.14 / jev-1.14.0 (jev-latest; Cloudflare still serves Jev 1.13)"
+    - "Jev 1.16 / jev-1.16.0 (Preview; jev-preview)"
   google_gemini:
     - "Gemini Helium"
     - "Gemini Live 1"
@@ -814,15 +825,18 @@ current_frontier_models:
     - "Gemini 3.1 Pro Preview"
   deepseek:
     - "DeepSeek-V4-Pro"
-    - "DeepSeek-V4.1-Flash-1017 (deepseek-flash; open weights MIT)"
+    - "DeepSeek-V4.1-Flash-1214 (deepseek-flash; open weights MIT)"
   moonshot:
     - "Kimi K3.1 Pro / kimi-k3.1-pro (API available; full weights announced for 2026-11-04)"
     - "Kimi K3.1 Pro Highspeed / kimi-k3.1-pro-highspeed"
     - "Kimi K3 (previous generation)"
   tencent:
-    - "Hy3"
+    - "Hy4 / hy4"
+    - "Hy4 Flash / hy4-flash"
+    - "Hy3 / hy3"
   minimax:
     - "MiniMax M4 / MiniMax-M4"
+    - "MiniMax M4 Highspeed / MiniMax-M4-Highspeed"
     - "MiniMax M3.1 Flash / MiniMax-M3.1-Flash"
     - "MiniMax M3 (legacy API and open weights)"
   alibaba:
@@ -830,22 +844,26 @@ current_frontier_models:
     - "Qwen4-35B-A3B (open weights, Apache-2.0)"
     - "Qwen 3.8 open weights"
   zhipu:
-    - "GLM-5.3 (public API reference)"
+    - "GLM-5.3 (downloadable weights)"
     - "GLM-5.4 / glm-5.4 (Z.ai Model API and Mistral Cloud)"
   zero_one_ai:
     - "Yi-34B / Yi-9B (historical baseline; current maintenance unverified)"
   meta:
     - "Llama 4 Scout / Maverick"
-    - "Muse Glimmer 30B"
+    - "Muse Glimmer 1.5 (30B, open weights)"
+    - "Muse Spark Open (816B, Muse Model License)"
+    - "Muse Wonder 1.0 / muse-wonder-1.0 (Preview)"
     - "Muse Ember 1.1 / muse-ember-1.1 (Meta Model API, Standard mode only)"
-    - "Muse Spark 1.3 (Meta Model API public preview)"
+    - "Muse Spark 1.3 / muse-spark-1.3 (Standard; Contributor retired 2026-12-16)"
   xai:
     - "Grok 4.7"
   xiaomi:
     - "MiMo V2.6 Pro"
   google_gemma:
-    - "Gemma 4"
+    - "Gemma 4 (Apache 2.0)"
   mistral:
+    - "Mistral 5 Nano / mistral-5-nano (Preview, open weights)"
+    - "Mistral 5 Flash / mistral-5-flash (Preview, open weights)"
     - "Mistral Large 4 (hosted API; weights released 2026-10-29)"
     - "Mistral Medium 3.5 (deprecated API; Modified MIT weights)"
     - "Mistral Small 4"
@@ -940,17 +958,17 @@ stale_patterns:
   - pattern: 'GLM-5\.2'
     include_files: ['stages/01-llm-basics.md']
     qualifier_terms: ['前身', '歷史', '历史', '舊版', '旧版', 'legacy', 'historical', 'replaced', 'superseded']
-    note: 'Stage 01 recommends GLM-5.3'
+    note: 'Stage 01 recommends GLM-5.4 for API use. GLM-5.3 weights are a separate download.'
 
   - pattern: 'Hunyuan T1|TurboS'
     include_files: ['stages/01-llm-basics.md']
     qualifier_terms: ['前身', '歷史', '历史', '舊', '旧', 'legacy', 'historical', 'migrated', 'migration', 'closed', '關閉', '关闭', '遷移', '迁移']
-    note: 'Tencent migrated or closed the former Hunyuan model line; Stage 01 recommends Hy3'
+    note: 'Tencent migrated or closed the former Hunyuan model line; see Hy4 and Hy4 Flash'
 
   - pattern: 'hy3-preview'
     include_files: ['stages/01-llm-basics.md']
     qualifier_terms: ['sunset', 'shutdown', 'shuts down', '2026-08-31', '下線', '下线', '歷史', '历史', 'legacy']
-    note: 'Tencent shut down hy3-preview on 2026-08-31; Stage 01 recommends Hy3'
+    note: 'Tencent shut down hy3-preview on 2026-08-31; see Hy4 and Hy4 Flash'
 
   - pattern: 'deepseek-chat|deepseek-reasoner'
     include_files: ['stages/01-llm-basics.md']

@@ -83,7 +83,7 @@
 
 ## 📚 全部 12 份参考资料
 
-同一类型已经合并在左栏。表格全部保持展开，因为读者要先看见有哪些入口。
+想找课程、项目或工具？先找到想看的分类，再挑一项试试。
 
 <div class="reader-reference-table" role="region" tabindex="0" aria-label="学习资源比较">
 <table align="center">

@@ -170,7 +170,7 @@ When you want to run 2+ subagents together, how should you compose them? The 3 p
 
 </div>
 
-**90% of use cases are Pattern A**. Before moving to Pattern B, confirm that you really need coordination and are not over-engineering.
+**Does one task depend on another?** Three assistants can each check a different source at the same time (Pattern A). If one needs the reading list before writing a summary, do those steps in order (Pattern B).
 
 ---
 

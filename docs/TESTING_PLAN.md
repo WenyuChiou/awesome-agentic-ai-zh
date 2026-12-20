@@ -448,7 +448,9 @@ run beside the dedicated content test.
 ### Whole-site learner-route coherence
 
 `scripts/test_site_route_coherence.py` treats text navigation as the source of truth before diagrams
-are redrawn. It locks Track A to `A1 → A2 → Stage 5 → A3 → Stage 8`, requires A2 to hand off to
+are redrawn. Track A can start in an app. Its terminal route follows `A1 → A2 → Stage 5 → A3`.
+Track B follows `Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 8`, with Stage 7.5 optional.
+The test requires A2 to hand off to
 Stage 5, requires Stage 5 to split Track A toward A3 and Track B toward Stage 6, and requires A3 to
 list the Track A core of Stage 5 as a prerequisite. It also keeps Stage 8 recommended for Track A
 without making it a Capstone entry requirement, and rejects completed or stale ROADMAP gap claims

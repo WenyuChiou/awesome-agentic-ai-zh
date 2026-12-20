@@ -44,7 +44,9 @@ Next, you’ll help the assistant remember relevant information, check the summa
 
 **Final result**: one concrete example that grows from a small Python program into a service you can evaluate, inspect, pause for approval, resume, and deploy.
 
-## 📚 Read these five first (keep expanded)
+<a id="-read-these-five-first-keep-expanded"></a>
+
+## 📚 Read these five first
 
 - ⭐⭐⭐⭐⭐ [Anthropic — Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents): distinguish the final result from the complete process.
 - ⭐⭐⭐⭐⭐ [LangChain — Human-in-the-loop](https://docs.langchain.com/oss/python/langchain/human-in-the-loop): see how a sensitive tool pauses for a person to approve, edit, or reject.
@@ -830,12 +832,12 @@ Paper Summary Bot does not need to ask for approval at every step while reading 
 }
 ```
 
-The rules are straightforward:
+If the program stops during publication, how can it tell whether to publish again when it restarts?
 
-1. If Eval fails, the source cannot be read, the budget is exceeded, or approval is missing, return `needs_review`; do not guess or retry forever.
-2. Before approval, generate only a preview; do not email, publish, or change external data.
-3. On resume, revalidate the checkpoint, schema, and ledger. If the ledger already has the same key, complete the state without repeating the side effect.
-4. Reject can cancel only an action that has not run. If a receipt or ledger proves it ran, enter recovery; do not pretend it is `cancelled`.
+1. If Eval fails, the source is unreadable, the budget runs out or approval is missing, return `needs_review` and wait for a person to check.
+2. Before approval, generate only a preview. Don’t email, publish or change external data.
+3. On resume, check the saved progress (checkpoint), data format (schema) and action log (ledger). Look up the publication by `idempotency_key`. If the ledger and receipt both confirm that the same report was published, just mark it complete. If evidence is missing or conflicts, stop for human review. Don’t publish again.
+4. A rejection can cancel only an action that hasn’t run. If the receipt or ledger shows it ran, start recovery. Never mark it `cancelled`.
 
 Run the [Stage 7 Safe Execution example](../examples/stage-7/06-safe-execution/README.en.md) directly; it uses no network or model and tests crashes, late rejection, ledger conflicts, and at-most-once execution.
 

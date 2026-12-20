@@ -63,7 +63,7 @@ cd awesome-agentic-ai-zh
 
 把目标告诉 **AI Agent**（AI 智能体），它会决定下一步，需要时会用工具。每做完一步，它会根据结果决定是继续、换个做法，还是停下来问你。比如，你请它找时间开会。如果你只给它读取日历的权限，就能找出空闲时间，但不能发送邀请。
 
-只想用 App？直接[选个练习](#按工作或日常需求选练习)，可以跳过终端课程。想让助手用终端修改文件，或想自己写代码？从 Stage 0–2 开始。会用 Python 和 Git 的话，先做 Stage 0 的自测。
+Track A 有两个起点。只用 App，先[核对提醒草稿](branches/for-everyday-users.zh-Hans.md#reminder-practice)，或[选个练习](#按工作或日常需求选练习)。想让助手用终端修改文件，或选 Track B 自己做工具？从 Stage 0–2 开始。会用 Python 和 Git 的话，先做 Stage 0 的自测。
 
 ### 共用基础：Stage 0–2
 
@@ -82,7 +82,7 @@ cd awesome-agentic-ai-zh
 ### Track A：使用现成的 Agent
 
 - **用 App 写提醒。** 朋友发来一句“星期五前交海报”。请助手写一份提醒草稿。朋友没说几点，时间有没有标成“待确认”？提醒是不是还没发送？ [连接日历前，先看助手可以读取或修改哪些数据](branches/for-everyday-users.zh-Hans.md#agent-permissions)。
-- **想让助手改文件？** 下表是选修的终端课程。[到 A1 用命令行界面（CLI）改一行再还原](tracks/cli/A1-cli-intro.zh-Hans.md)。
+- **想让助手改文件？** 学完 Stage 0–2，[到 A1 用命令行界面（CLI）改一行再还原](tracks/cli/A1-cli-intro.zh-Hans.md)。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track A 路线比较">
 <table align="center">
@@ -92,7 +92,7 @@ cd awesome-agentic-ai-zh
 <tr><td><strong>A2</strong> · <a href="tracks/cli/A2-cli-workflow.zh-Hans.md">建立可重复流程</a></td><td>每次都要重说规则吗？</td><td>把规则写进项目，换个任务再试一次</td></tr>
 <tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.zh-Hans.md">Claude Code 生态</a></td><td>怎么让它按步骤做？</td><td>像写菜谱一样，把步骤写成 <strong>Skill</strong>。先读 5.1–5.4，5.5–5.8 选读</td></tr>
 <tr><td><strong>A3</strong> · <a href="tracks/cli/A3-cli-production.zh-Hans.md">接进真实工作</a></td><td>怎么让它只看不改？</td><td>只给读取权限，查看它做了哪些检查</td></tr>
-<tr><td><strong>8</strong> · <a href="stages/08-agent-interfaces.zh-Hans.md">Agent 操作界面</a></td><td>怎么让它用浏览器？</td><td>请它打开指定的示例网页，核对网址</td></tr>
+<tr><td><strong>8</strong> · <a href="stages/08-agent-interfaces.zh-Hans.md">Agent 操作界面（选修）</a></td><td>怎么让它用浏览器？</td><td>请它打开指定的示例网页，核对网址</td></tr>
 </tbody>
 </table>
 </div>
@@ -110,7 +110,7 @@ cd awesome-agentic-ai-zh
 <tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.zh-Hans.md">Claude Code 生态</a></td><td>怎么接入自己的工具？</td><td>用模型上下文协议（Model Context Protocol，<strong>MCP</strong>）接上工具，只开放本次要用的功能</td></tr>
 <tr><td><strong>6</strong> · <a href="stages/06-memory-rag.zh-Hans.md">记忆与文档检索</a></td><td>周二几点开馆？答案在哪里？</td><td>先找出开馆公告，再根据公告回答。这叫检索增强生成，英文是 Retrieval-Augmented Generation（<strong>RAG</strong>）</td></tr>
 <tr><td><strong>7</strong> · <a href="stages/07-multi-agent-production.zh-Hans.md">Agent 上线工程：可测、可看、可停、可恢复</a></td><td>摘要可以直接发出吗？</td><td>检查内容（<strong>Eval</strong>），等人批准才发送。中断后能接着做</td></tr>
-<tr><td><strong>7.5</strong> · <a href="stages/07.5-advanced-agentic-concepts.zh-Hans.md">进阶设计</a></td><td>多加一道检查有用吗？</td><td>用同一批案例，比较加上检查前后的错误</td></tr>
+<tr><td><strong>7.5</strong> · <a href="stages/07.5-advanced-agentic-concepts.zh-Hans.md">进阶设计（选修）</a></td><td>多加一道检查有用吗？</td><td>用同一批案例，比较加上检查前后的错误</td></tr>
 <tr><td><strong>8</strong> · <a href="stages/08-agent-interfaces.zh-Hans.md">Agent 操作界面</a></td><td>怎么避免点错按钮？</td><td>让程序先核对网页和操作，符合规则才执行</td></tr>
 </tbody>
 </table>
@@ -118,7 +118,7 @@ cd awesome-agentic-ai-zh
 
 **什么时候能开始做[结业项目（Capstone）](CAPSTONE.zh-Hans.md)？**　[记录学习进度](PROGRESS.zh-Hans.md)
 
-- **Track A** 用 App 核对提醒草稿后，试着[整理报价和周报](CAPSTONE.zh-Hans.md#track-a-project)。想用终端？先完成 Stage 0–2、A1、A2、Stage 5 核心和 A3。建议接着学 Stage 8。
+- **Track A** 用 App 核对一则提醒草稿，就能[整理报价和周报](CAPSTONE.zh-Hans.md#track-a-project)。用终端则先完成 Stage 0–2、A1、A2、Stage 5 核心和 A3，就能做同一个项目。想让助手操作网页，建议接着学 Stage 8（选修）。
 - **Track B** 通过 Stage 0–8 主线的自我检查，就能[做一个比价工具](CAPSTONE.zh-Hans.md#track-b-project)。Stage 7.5 选修。
 
 <details markdown="1">

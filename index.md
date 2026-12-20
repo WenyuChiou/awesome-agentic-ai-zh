@@ -39,7 +39,7 @@ hide:
 
 ## 課程地圖
 
-只想用 App？直接[挑個練習](#role-exercises)，可以跳過終端機課程。想讓助手用終端機改檔案，或想自己寫程式？從 Stage 0–2 開始。會用 Python 和 Git 的話，先做 Stage 0 的自我檢查。
+Track A 有兩個起點。只用 App，先[核對提醒草稿](branches/for-everyday-users.md#reminder-practice)，或[挑個練習](#role-exercises)。想讓助手用終端機改檔案，或選 Track B 自己做工具？從 Stage 0–2 開始。會用 Python 和 Git 的話，先做 Stage 0 的自我檢查。
 
 <div class="aaz-map-foundation" markdown="1">
 
@@ -68,7 +68,7 @@ hide:
 <li><a href="tracks/cli/A2-cli-workflow.md" aria-label="A2 · 做可重複的工作流程"><span class="aaz-glyph aaz-glyph--workflow" aria-hidden="true"></span><span>A2</span></a></li>
 <li><a href="stages/05-claude-code-ecosystem.md" class="aaz-map-shared" aria-label="5 · Claude Code 生態 · 兩條路共用的站"><span class="aaz-glyph aaz-glyph--ecosystem" aria-hidden="true"></span><span>5</span></a></li>
 <li><a href="tracks/cli/A3-cli-production.md" aria-label="A3 · 接進真實工作"><span class="aaz-glyph aaz-glyph--integrate" aria-hidden="true"></span><span>A3</span></a></li>
-<li><a href="stages/08-agent-interfaces.md" class="aaz-map-shared" aria-label="8 · Agent 介面 · 兩條路共用的站"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span>8</span></a></li>
+<li><a href="stages/08-agent-interfaces.md" class="aaz-map-shared aaz-map-reading" aria-label="8 · Agent 介面 · Track A 選修"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span>8</span></a></li>
 </ol>
 </div>
 <div class="aaz-map-lane aaz-map-lane-b">
@@ -84,7 +84,7 @@ hide:
 <li><a href="stages/06-memory-rag.md" aria-label="6 · 記憶與文件檢索"><span class="aaz-glyph aaz-glyph--memory" aria-hidden="true"></span><span>6</span></a></li>
 <li><a href="stages/07-multi-agent-production.md" aria-label="7 · Agent Production Engineering"><span class="aaz-glyph aaz-glyph--launch" aria-hidden="true"></span><span>7</span></a></li>
 <li><a href="stages/07.5-advanced-agentic-concepts.md" class="aaz-map-reading" aria-label="7.5 · 進階概念（選讀） · 進階選讀"><span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span><span>7.5</span></a></li>
-<li><a href="stages/08-agent-interfaces.md" class="aaz-map-shared" aria-label="8 · Agent 介面 · 兩條路共用的站"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span>8</span></a></li>
+<li><a href="stages/08-agent-interfaces.md" class="aaz-map-shared" aria-label="8 · Agent 介面 · Track B 主線"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span>8</span></a></li>
 </ol>
 </div>
 
@@ -96,7 +96,7 @@ hide:
 
 **結業專題選一條路線就好。**
 
-[Track A · 用助手整理報價](CAPSTONE.md#track-a-project)　用 App 做完提醒練習，就能開始。用終端機則先通過共用基礎、A1、A2、Stage 5 核心和 A3 的自評。
+[Track A · 用助手整理報價](CAPSTONE.md#track-a-project)　用 App 做完提醒練習，就能開始。用終端機則先通過共用基礎、A1、A2、Stage 5 核心和 A3 的自評。Stage 8 選修。
 
 [Track B · 做一個比價工具](CAPSTONE.md#track-b-project)　完成 Stage 0–8 主線就可以開始。Stage 7.5 選修。
 
@@ -149,7 +149,7 @@ hide:
 
 ## 從 Stage 0 到 Stage 8，各章會做什麼？
 
-終端機課程和開發課程都會用到 Stage 5 和 Stage 8。想比較進階做法，再讀 Stage 7.5。
+用終端機和自己做工具都會學到 Stage 5。走終端機路線，通過 A3 就能做專題，想讓助手操作網頁再選修 Stage 8。自己做工具，學完 Stage 7 可以直接進 Stage 8，Stage 7.5 選修。
 
 <ul class="aaz-route-list aaz-catalog" role="list">
 <li><a href="stages/00-foundations.md" class="aaz-route-link">

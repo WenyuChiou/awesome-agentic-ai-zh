@@ -101,7 +101,7 @@
 
 ## 📚 必讀與官方起點
 
-這五個入口直接保持可見；遇到版本差異時，以官方頁為準。
+如果你看到的畫面和步驟不同，先查下方的官方說明。
 
 <table align="center">
 <thead><tr><th scope="col">類別</th><th scope="col">官方資源</th><th scope="col">用它解決什麼</th><th scope="col">推薦度</th></tr></thead>
@@ -118,7 +118,7 @@
 
 ## 🛠 A — 拿到第一把 API Key
 
-這條 quick start 使用 Anthropic Claude，因為 Stage 1 的 canonical API 路徑也使用它。Claude.ai 訂閱和 Claude API 帳單是兩件事。
+選了雲端練習？下面示範怎麼用 Claude API。它和 Claude.ai 的聊天訂閱分開計費。選了本機練習，就回到 Stage 1 的 Ollama 步驟。
 
 1. 開啟 [Claude Console](https://platform.claude.com/)。
 2. 進入 **API Keys**，建立練習用的個人金鑰。把 **Linked account** 設為自己，範圍限於一個工作區（workspace）。

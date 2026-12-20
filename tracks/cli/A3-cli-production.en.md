@@ -4,9 +4,9 @@
 
 > [← Stage 5 — Track A core](../../stages/05-claude-code-ecosystem.en.md#-entry-requirements-and-reading-paths) · **Track A: CLI Power User** Stop 3 (final core stop)
 
-In A2 you checked a handout link. In Stage 5 you spotted a missing step in the guide. An just changed the link. Who’ll remember to check it next time?
+In A2 you checked a handout link. In Stage 5 you found a missing step. An changed the link again. Who’ll check it next time?
 
-**Try this on your phone.** Paste the whole example into a chat. The event instructions are in `README.md`.
+**Paste this in chat.** `README.md` has the event instructions.
 
 ```text
 Only this line changed.
@@ -27,7 +27,7 @@ Use only this text. No edits.
 
 **The first link points to a missing file. The second finds `notes.md`.** Without a file list, you can’t tell. Finding the file still tells you nothing about its contents.
 
-Open a **pull request (PR)** on [GitHub](../../stages/00-foundations.en.md) to ask a classmate to review your changes. Let GitHub check each update.
+Open a **pull request (PR)** on [GitHub](../../stages/00-foundations.en.md) for a classmate’s review. GitHub can check each update.
 
 ## 📌 Learning Goals
 
@@ -39,17 +39,17 @@ Open a **pull request (PR)** on [GitHub](../../stages/00-foundations.en.md) to a
 ## 🧩 Three Core Terms First
 
 - **Model Context Protocol (MCP)** connects assistants to tools like a standard socket. The program providing the tool is an **MCP server**. Give it one folder.
-- **Continuous Integration (CI)** runs checks as changes come in. Here **GitHub Actions** checks for a missing file, like looking for a missing page in homework. Read the **job summary** before deciding whether to merge.
+- **Continuous Integration (CI)** checks each update. Here **GitHub Actions** checks links. Read the **job summary** before deciding whether to merge.
 - **Observability** helps you see what happened. Did the file go missing or did the check stop early?
 
-CLI-9 stands alone. Skip to [CLI-10](#cli-10) to automate checks without MCP.
+Try automated checks in [CLI-10](#cli-10) first if you like. No MCP needed there. To finish the terminal course, return to [CLI-9](#cli-9) and verify that the tool refuses to read outside the practice folder.
 
 ## Follow the safety ladder first
 
 1. Start with **read-only** access.
 2. Give access only to the folders and tools needed for this task (**least privilege**).
 3. Use your own **practice project** and dummy files.
-4. Review your edits before you push. When the report arrives, open it and check the result.
+4. Review edits before pushing. Open the report and check the result.
 5. **Consider write access last.** In this chapter, make edits and push them yourself. Leave automatic merges and deployments off.
 
 <details markdown="1">
@@ -451,4 +451,4 @@ Before installing any MCP server, Action, Skill, or plugin in the directory, che
 - [ ] I can distinguish “not applicable” from “unknown.”
 - [ ] A classmate repeated both checks without the assistant changing any files.
 
-All five checks complete the Track A core. We recommend [Stage 8](../../stages/08-agent-interfaces.en.md) for browser, computer and sandbox boundaries and Playwright MCP. You can also start the [Track A Capstone](../../CAPSTONE.en.md#track-a-project) now. To build an agent, return to [Stage 3](../../stages/03-tool-use-and-hello-agent.en.md).
+Pass all five checks to finish the terminal course and start the [Track A Capstone](../../CAPSTONE.en.md#track-a-project). Optional [Stage 8](../../stages/08-agent-interfaces.en.md) covers browser and computer use, sandbox limits and Playwright MCP. To build an agent, see [Stage 3](../../stages/03-tool-use-and-hello-agent.en.md).

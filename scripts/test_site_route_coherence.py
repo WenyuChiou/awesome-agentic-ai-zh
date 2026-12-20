@@ -49,8 +49,8 @@ LOCALES = {
             "想法箱待討論還沒承諾",
         ),
         "foundation_route": "`Stage 0 → Stage 1 → Stage 2`",
-        "track_a_route": "`A1 → A2 → Stage 5 → A3 → Stage 8`",
-        "track_b_route": "`Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 7.5 → Stage 8`",
+        "track_a_route": "`A1 → A2 → Stage 5 → A3`",
+        "track_b_route": "`Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 8`",
         "roadmap_stale": (
             "2026-05 snapshot",
             "Stage 2 / Stage 3 2026 freshness 小修",
@@ -93,8 +93,8 @@ LOCALES = {
             "idea-box-pending-discussion-not-committed-yet",
         ),
         "foundation_route": "`Stage 0 → Stage 1 → Stage 2`",
-        "track_a_route": "`A1 → A2 → Stage 5 → A3 → Stage 8`",
-        "track_b_route": "`Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 7.5 → Stage 8`",
+        "track_a_route": "`A1 → A2 → Stage 5 → A3`",
+        "track_b_route": "`Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 8`",
         "roadmap_stale": (
             "2026-05 snapshot",
             "Stage 2 / Stage 3 2026 freshness",
@@ -137,8 +137,8 @@ LOCALES = {
             "想法箱待讨论还没承诺",
         ),
         "foundation_route": "`Stage 0 → Stage 1 → Stage 2`",
-        "track_a_route": "`A1 → A2 → Stage 5 → A3 → Stage 8`",
-        "track_b_route": "`Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 7.5 → Stage 8`",
+        "track_a_route": "`A1 → A2 → Stage 5 → A3`",
+        "track_b_route": "`Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 8`",
         "roadmap_stale": (
             "2026-05 snapshot",
             "Stage 2 / Stage 3 2026 freshness 小修",
@@ -336,6 +336,17 @@ def test_roadmap_states_the_exact_canonical_routes(
     assert str(config["foundation_route"]) in text
     assert str(config["track_a_route"]) in text
     assert str(config["track_b_route"]) in text
+    design = read(ROOT / "stages/DESIGN.md")
+    for route in ("track_a_route", "track_b_route"):
+        assert str(config[route]) in design
+    optional_a, optional_b = {
+        "": ("選修 Stage 8", "Stage 7.5 選修"),
+        ".zh-Hans": ("选修 Stage 8", "Stage 7.5 选修"),
+        ".en": ("Stage 8 is optional", "Stage 7.5 is optional"),
+    }[str(config["suffix"])]
+    for route, label in (("track_a_route", optional_a), ("track_b_route", optional_b)):
+        route_line = next(line for line in text.splitlines() if str(config[route]) in line)
+        assert label in route_line
     suffix = str(config["suffix"])
     reminder = f"(branches/for-everyday-users{suffix}.md#reminder-practice)"
     app_check = f"(CAPSTONE{suffix}.md#track-a-project)"

@@ -131,7 +131,7 @@ macOS／Linux 的设置方式是 `export ANTHROPIC_API_KEY="贴上你的密钥"`
 
 按 2026-12-16 的[标准费率](https://platform.claude.com/docs/en/about-claude/pricing)，Claude Haiku 4.5 每百万 tokens 的输入和输出费用分别是 `$1 / $5`。一次请求用 2,000 个输入和 1,000 个输出 tokens，约花 `$0.007`。一次工具循环可能发送多次请求。建议每题先预留 `$0.05`，全章五轮实验以 `$1` 为预算，按实际用量调整。
 
-Path A 的 **API 费用是 `$0`**；仍会使用你的硬件、内存与电力。
+本地 Ollama（Path A）的 **API 费用是 `$0`**，仍会用到你的硬件、内存和电力。
 
 </details>
 
@@ -158,7 +158,9 @@ Path A 的 **API 费用是 `$0`**；仍会使用你的硬件、内存与电力�
 
 ## 🛠 动手练习
 
-先做练习 1–3，从查一次、选工具，到知道何时停。练习 4–6 再试多步查找、处理错误和改写工具说明。这里的 Path A 用本地，Path B 用云端。
+先做练习 1–3，从查一次、选工具，到知道何时停。练习 4–6 再试多步查询、处理错误和改写工具说明。
+
+**Track A、B 说的是你想学什么。** 练习里的 Path A、B 说的是模型在哪里运行。即使选了 Track B 自己写工具，也能在自己的电脑上用 Ollama（Path A），或在云端用 Anthropic API（Path B）。
 
 ### 练习 1：Function Calling（一个工具、一次调用）
 
@@ -394,7 +396,7 @@ raise RuntimeError(f"Agent 超过 {MAX_STEPS} 步，已停止")
 
 真正的程序还要把 assistant 的 Tool Call 放回 history，并处理 refusal、max tokens、timeout、未知工具、JSON 解析与工具异常。完整双路径在 [`03-react-from-scratch`](../examples/stage-3/03-react-from-scratch/README.zh-Hans.md)。
 
-把 trace 记成 `action / observation / final` 或简短可验证摘要即可；不要把私有 Chain-of-Thought 当成 log 契约。
+看运行记录时，先找助手调用了哪个工具、传了什么参数、工具返回了什么，再核对最后的回答。记下 `action / observation / final` 就能追查这几步，无须获取模型内部的思考过程。
 
 上面的示例用 `MAX_STEPS` 表示上限，练习文件用 `max_iter`。到达上限就停，回答被截断也不能当作完成。Path A 的 API 费用是 `$0`。Path B 每次先预留 `$0.05`。
 

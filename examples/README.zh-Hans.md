@@ -56,7 +56,9 @@ python -m pip install -r requirements.txt
 python test.py
 ```
 
-看到通过信息，表示程序的固定逻辑能工作；它还没有证明任何模型一定会答对。接着再选一条真实模型路径。
+测试通过，说明程序能处理这些固定案例。模型会怎么回答，还要实际试一次。
+
+**Track A／B** 是你想学什么。**Path A／B** 是模型在哪里运行。选 Track B 自己做工具，也可以用本地 Ollama（Path A）。想比较云端模型的回答，再用云端 API（Path B）。
 
 <div align="center" markdown="1">
 

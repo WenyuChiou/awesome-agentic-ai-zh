@@ -64,7 +64,7 @@ def test_carbon_and_neon_have_separate_pricing_and_limits(locale: str) -> None:
 def test_carbon_and_neon_fact_pack_updates_are_scoped() -> None:
     config = yaml.safe_load((ROOT / "scripts/freshness-models.yml").read_text(encoding="utf-8"))
     pack = config["stage01_fact_pack"]
-    assert pack["verified_on"] == "2026-09-22"
+    assert pack["verified_on"] == "2026-12-20"
     assert pack["provider_updates"]["gemini"] == "2026-10-29"
     assert pack["provider_updates"]["gemini_carbon"] == pack["provider_updates"]["gemini_neon"] == "2026-11-19"
     carbon = pack["model_updates"]["gemini_carbon"]

@@ -39,7 +39,7 @@ hide:
 
 ## 课程地图
 
-只想用 App？直接[选个练习](#role-exercises)，可以跳过终端课程。想让助手用终端修改文件，或想自己写代码？从 Stage 0–2 开始。会用 Python 和 Git 的话，先做 Stage 0 的自测。
+Track A 有两个起点。只用 App，先[核对提醒草稿](branches/for-everyday-users.zh-Hans.md#reminder-practice)，或[选个练习](#role-exercises)。想让助手用终端修改文件，或选 Track B 自己做工具？从 Stage 0–2 开始。会用 Python 和 Git 的话，先做 Stage 0 的自测。
 
 <div class="aaz-map-foundation" markdown="1">
 
@@ -68,7 +68,7 @@ hide:
 <li><a href="tracks/cli/A2-cli-workflow.zh-Hans.md" aria-label="A2 · 做可重复的工作流程"><span class="aaz-glyph aaz-glyph--workflow" aria-hidden="true"></span><span>A2</span></a></li>
 <li><a href="stages/05-claude-code-ecosystem.zh-Hans.md" class="aaz-map-shared" aria-label="5 · Claude Code 生态 · 两条路线共用的站"><span class="aaz-glyph aaz-glyph--ecosystem" aria-hidden="true"></span><span>5</span></a></li>
 <li><a href="tracks/cli/A3-cli-production.zh-Hans.md" aria-label="A3 · 接进真实工作"><span class="aaz-glyph aaz-glyph--integrate" aria-hidden="true"></span><span>A3</span></a></li>
-<li><a href="stages/08-agent-interfaces.zh-Hans.md" class="aaz-map-shared" aria-label="8 · Agent 界面 · 两条路线共用的站"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span>8</span></a></li>
+<li><a href="stages/08-agent-interfaces.zh-Hans.md" class="aaz-map-shared aaz-map-reading" aria-label="8 · Agent 界面 · Track A 选修"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span>8</span></a></li>
 </ol>
 </div>
 <div class="aaz-map-lane aaz-map-lane-b">
@@ -84,7 +84,7 @@ hide:
 <li><a href="stages/06-memory-rag.zh-Hans.md" aria-label="6 · 记忆与文档检索"><span class="aaz-glyph aaz-glyph--memory" aria-hidden="true"></span><span>6</span></a></li>
 <li><a href="stages/07-multi-agent-production.zh-Hans.md" aria-label="7 · Agent Production Engineering"><span class="aaz-glyph aaz-glyph--launch" aria-hidden="true"></span><span>7</span></a></li>
 <li><a href="stages/07.5-advanced-agentic-concepts.zh-Hans.md" class="aaz-map-reading" aria-label="7.5 · 进阶概念（选读） · 进阶选读"><span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span><span>7.5</span></a></li>
-<li><a href="stages/08-agent-interfaces.zh-Hans.md" class="aaz-map-shared" aria-label="8 · Agent 界面 · 两条路线共用的站"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span>8</span></a></li>
+<li><a href="stages/08-agent-interfaces.zh-Hans.md" class="aaz-map-shared" aria-label="8 · Agent 界面 · Track B 主线"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span>8</span></a></li>
 </ol>
 </div>
 
@@ -96,7 +96,7 @@ hide:
 
 **结业项目选一条路线就好。**
 
-[Track A · 用助手整理报价](CAPSTONE.zh-Hans.md#track-a-project)　用 App 做完提醒练习，就能开始。用终端则先通过共用基础、A1、A2、Stage 5 核心和 A3 的自评。
+[Track A · 用助手整理报价](CAPSTONE.zh-Hans.md#track-a-project)　用 App 做完提醒练习，就能开始。用终端则先通过共用基础、A1、A2、Stage 5 核心和 A3 的自评。Stage 8 选修。
 
 [Track B · 做一个比价工具](CAPSTONE.zh-Hans.md#track-b-project)　完成 Stage 0–8 主线就可以开始。Stage 7.5 选修。
 
@@ -149,7 +149,7 @@ hide:
 
 ## 从 Stage 0 到 Stage 8，各章会做什么？
 
-终端课程和开发课程都会用到 Stage 5 和 Stage 8。想比较进阶做法，再读 Stage 7.5。
+用终端和自己做工具都会学到 Stage 5。走终端路线，通过 A3 就能做项目，想让助手操作网页再选修 Stage 8。自己做工具，学完 Stage 7 可以直接进入 Stage 8，Stage 7.5 选修。
 
 <ul class="aaz-route-list aaz-catalog" role="list">
 <li><a href="stages/00-foundations.zh-Hans.md" class="aaz-route-link">

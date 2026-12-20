@@ -192,7 +192,7 @@ git diff -- README.md
 - API key 放環境變數或工具支援的 secret store，不貼進 prompt、README 或 commit。
 - 先關閉不需要的網路、外部目錄與 shell 權限。
 - 費用依 Model、Provider、輸入量與重試次數變動；不要保存固定單次價格猜測。
-- Sandbox 只能縮小爆炸範圍；外部服務、credential 與人工批准仍要分開保護。
+- 沙箱（Sandbox）可以限制程式能讀寫哪些檔案。再檢查它能連哪些服務、能用誰的帳號和憑證，以及哪些動作要等人核准。
 
 </details>
 

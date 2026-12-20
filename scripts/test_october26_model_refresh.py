@@ -96,10 +96,10 @@ def test_model_choices_stay_in_the_index_without_redating_other_facts(locale: st
     index = text[start:text.index('<h3 id="model-access-local">', start)]
     assert "<strong>GPT-6.2 Sol</strong>" in index and "Astra" in index
     assert "Kimi K3.1 Pro**" in index
-    assert "verified_on=2026-09-22" in text
+    assert "verified_on=2026-12-20" in text
     dates = "\n".join(line for line in text.splitlines() if line.startswith("<small>"))
     assert all(value in dates for value in (
-        "2026-09-22 UTC", "2026-10-26 UTC", "2026-10-08 UTC", "2026-10-15 UTC", "2026-10-23 UTC",
+        "2026-12-20 UTC", "2026-10-26 UTC", "2026-10-08 UTC", "2026-10-15 UTC", "2026-10-23 UTC",
     ))
     assert "gemma4:e4b" in text
 
@@ -107,11 +107,11 @@ def test_model_choices_stay_in_the_index_without_redating_other_facts(locale: st
 def test_fact_pack_tracks_only_this_scoped_refresh() -> None:
     config = yaml.safe_load((ROOT / "scripts/freshness-models.yml").read_text(encoding="utf-8"))
     pack = config["stage01_fact_pack"]
-    assert pack["verified_on"] == "2026-09-22"
+    assert pack["verified_on"] == "2026-12-20"
     assert pack["provider_updates"]["gpt"] == "2026-11-19"
     assert pack["provider_updates"]["kimi"] == "2026-10-26"
     assert pack["provider_updates"]["anthropic"] == "2026-10-08"
-    assert pack["provider_updates"]["deepseek"] == "2026-10-23"
+    assert pack["provider_updates"]["deepseek"] == "2026-12-20"
     assert pack["official_sources"]["gpt_terra"] == TERRA
     assert pack["official_sources"]["kimi"] == KIMI
     assert pack["pricing_sources"]["kimi"] == "https://platform.kimi.ai/"

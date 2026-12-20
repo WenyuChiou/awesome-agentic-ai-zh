@@ -26,7 +26,7 @@ it or open my calendar.
 
 **Check the day and the time.** An said “by Friday” and never mentioned 3 p.m. on Friday. A better reminder would be “Due by Friday. Time unknown.”
 
-**If you fixed the reminder in chat, you’ve finished the first exercise.** Try [another reminder](../../branches/for-everyday-users.en.md#reminder-practice), [check calendar access](../../branches/for-everyday-users.en.md#agent-permissions) or [practice your style in A2](A2-cli-workflow.en.md#style-practice).
+**You can use a phone or a computer.** Once you remove the invented 3 p.m. time and check that the draft is unsent, you’ve finished the first exercise. Try [another reminder](../../branches/for-everyday-users.en.md#reminder-practice), [check calendar access](../../branches/for-everyday-users.en.md#agent-permissions) or [practice your style in A2](A2-cli-workflow.en.md#style-practice).
 
 **Is the reminder in a file?** Have it read a copy and suggest edits first. [Pick a tool](#choose-cli) or [make the copy](#practice-copy).
 
@@ -59,7 +59,7 @@ You pasted the text into chat. Now you want the assistant to read a file. An **L
 <a id="choose-cli"></a>
 ## Choose an entry point from what you already have
 
-Pick a tool and check what it can read. Can you turn off edits? A **sandbox** limits which files it can access.
+What can the tool read? Can you turn off edits? A **sandbox** limits file access.
 
 <table align="center">
 <thead>
@@ -68,14 +68,14 @@ Pick a tool and check what it can read. Can you turn off edits? A **sandbox** li
 <tbody>
 <tr><th scope="row">Anthropic account or API access</th><td><a href="https://code.claude.com/docs/en/quickstart">Claude Code</a><br>Check which actions need approval.</td></tr>
 <tr><th scope="row">ChatGPT or OpenAI API access</th><td><a href="https://learn.chatgpt.com/docs/codex/cli">Codex CLI</a><br>Check the working folder and sandbox limits.</td></tr>
-<tr><th scope="row">Personal Google account</th><td><a href="https://antigravity.google/product/antigravity-cli">Antigravity CLI</a><br>Free, Google AI Pro and Ultra users can select <a href="https://antigravity.google/docs/models/">Gemini Helium</a>.</td></tr>
+<tr><th scope="row">Personal Google account</th><td><a href="https://antigravity.google/product/antigravity-cli">Antigravity CLI</a><br>Select <a href="https://antigravity.google/docs/models/">Gemini Helium</a> on Free, Plus, Google AI Pro or Ultra. Try the default High setting.</td></tr>
 <tr><th scope="row">Existing Gemini CLI access</th><td><a href="https://geminicli.com/docs/">Gemini CLI</a><br>Check your company's Code Assist license or confirm your paid API key or Vertex AI setup still works.</td></tr>
 <tr><th scope="row">You want to pick a provider</th><td><a href="https://opencode.ai/docs/">OpenCode</a>, <a href="https://goose-docs.ai/">goose</a>, <a href="https://aider.chat/docs/">Aider</a>, <a href="https://docs.pi.dev/latest">Pi</a><br>Check available models, then file permissions.</td></tr>
 <tr><th scope="row">You want to route requests or run models locally</th><td><a href="https://openrouter.ai/docs/faq">OpenRouter</a> or <a href="https://ollama.com/">Ollama</a><br>The first routes requests. The second runs models locally. Add an assistant to edit files.</td></tr>
 </tbody>
 </table>
 
-<small>[Eligible Google accounts](https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals) · 2026-12-18 UTC · Helium 2026-12-19 UTC</small>
+<small>[Eligible Google accounts](https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals) · 2026-12-18 UTC · Helium 2026-12-20 UTC</small>
 
 ## 📚 Required Reading
 

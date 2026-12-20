@@ -29,7 +29,7 @@ When the symptom is explicit, do not ask them to choose again: confirm the infer
 Check these three items first:
 
 1. **`description` is too generic**: writing "Process data / Convert a value / Search things" like a human-facing docstring — the LLM can't tell *when* this tool applies. See [debug-flowchart.en.md](${CLAUDE_SKILL_DIR}/references/debug-flowchart.en.md) Section A.
-2. **Multiple tools have overlapping boundaries**: both descriptions match the user query — LLM can't pick — so it picks neither.
+2. **If two tools both check the weather, which should the assistant choose?** Use each tool’s `description` to say when to use it. One might report current conditions and the other might give the forecast for the coming week.
 3. **The query genuinely doesn't need a tool**: "Tell me about Python" doesn't need any tool; pure text response is correct.
 
 **Fix**: rewrite `description` from "**what it does**" to "**when to use it**". Compare with [schema-evolution.en.md](${CLAUDE_SKILL_DIR}/references/schema-evolution.en.md) for the bad → good A/B.
@@ -67,7 +67,7 @@ For any new tool, do these 5 steps:
 2. **Describe (from the LLM's POV)**: write the description as "**Use this when the user asks to / mentions / wants** ...", not "This function ...".
 3. **Type**: give each param the correct type — `number` / `boolean` / `array` / `object`. Don't default everything to `string`.
 4. **Constrain**: list mandatory fields in `required`; use `enum` to collapse fuzzy boundaries; describe each field.
-5. **Error pattern**: validate the tool name and args before execution. Put expected tool errors in a structured `{"error": "...", "retry_hint": "..."}` result tied to the call ID; keep unexpected exceptions visible and logged. An application-owned bounded retry policy (limits and rules) decides retries, not the LLM.
+5. **Error pattern** Validate the tool name and arguments before the call. For expected errors, return `{"error": "...", "retry_hint": "..."}` tied to the call ID. Surface and log unexpected exceptions. The application decides which errors allow a retry and how many retries to permit. For example, allow up to 2 retries after a weather lookup times out. If the assistant asks to try again, the application checks both the error and the remaining attempts.
 
 **Fork template**: copy [single-turn starter.py](https://github.com/WenyuChiou/awesome-agentic-ai-zh/blob/main/examples/stage-3/02-multi-tool-selection/starter.py) or [multi-turn starter.py](https://github.com/WenyuChiou/awesome-agentic-ai-zh/blob/main/examples/stage-3/03-react-from-scratch/starter.py) — keep the `TOOLS_SPEC` + `TOOL_IMPL` structure, swap in your tool.
 

@@ -10,9 +10,9 @@ You type commands in a **Command-Line Interface (CLI)**. You can start this less
 
 <a id="style-practice"></a>
 
-In A1, An said the poster draft was due by Friday. The reminder included `15:00`. Do you have to say “Don't guess the time” every time?
+In A1, An said “poster draft by Friday.” The reminder added `15:00`. Must you keep saying “Don’t guess”?
 
-**Try a one-line reminder.** Paste this in your chat app. Borrow the old tone and use An's new facts.
+**Try a one-line reminder.** Paste this in chat. Use the old tone and An’s new facts.
 
 ```text
 My old reminder:
@@ -30,17 +30,17 @@ new facts. Don't send it.
 
 “Please send the poster draft by Friday. Thanks!” works. Reuse “Please” and “Thanks!” The `10:00` deadline was for the handout.
 
-Next time, paste “Open with ‘Please’ and close with ‘Thanks!’ Never guess a time.” That's a **style guide**. The assistant may forget it in a new chat.
+Save “Open with ‘Please’ and close with ‘Thanks!’ Never guess a time” as a **style guide**. You may need to paste it in each new chat.
 
 The example works without [ChatGPT's style settings](https://learn.chatgpt.com/docs/personalize). [Back to the personal assistant exercise](../../branches/for-everyday-users.en.md#learn-from-source) or [save your rules](#cli-5).
 
 ## 🧩 Three Core Terms First
 
-- **Project instructions (project rules)** — Like a desk note. In every notice, separate deadlines from event times.
+- **Project instructions (project rules)** — In every notice, separate deadlines from event times.
 
-- **Skill (reusable instruction card)** — Like a recipe you use when needed. A **workflow** is the sequence. Find the link, check the file, report issues.
+- **Skill (reusable instruction card)** — Follow a recipe when needed. A **workflow** links steps. Find a link, check its file, report issues.
 
-- **One-off prompt (single-task prompt)** — Like today's sticky note. “Just handle the poster notice this time” applies once.
+- **One-off prompt (single-task prompt)** — “Just handle the poster notice” applies once.
 
 ## 📌 Learning Goals
 
@@ -187,7 +187,7 @@ Continue once the commit succeeds and the last command prints nothing. If Git as
 
 **② Save the check as a Skill**
 
-From the root, follow each `/` to create folders. Save one `SKILL.md`. Never overwrite.
+Open the folder with `README.md`. Follow your tool’s path. Each `/` marks a level. Create only missing folders. Add `SKILL.md` only if absent.
 
 - Claude Code uses `.claude/skills/review-changes/SKILL.md`.
 - Codex, Gemini CLI and OpenCode use `.agents/skills/review-changes/SKILL.md`.

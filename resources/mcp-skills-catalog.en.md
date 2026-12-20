@@ -1386,7 +1386,7 @@ Do not turn model names into permanent job titles. First check the current model
 
 </div>
 
-**What it does**: Claude Code skill that uses Codex CLI as the execution specialist — multi-file refactors, batch edits, boilerplate generation, wrapper-based implementation tasks. Claude writes the plan + reviews; Codex executes.
+**What it does**　Claude Code plans the work, Codex CLI makes the changes and Claude Code checks them. For example, replace an old command in one guide. Check the change before applying it to nine more guides as a batch edit. This Skill also supports refactoring across files and generating boilerplate.
 **Audience**: developers wanting to save tokens / accelerate large-scale mechanical edits; learners who want to verify "multi-agent isn't just a buzzword".
 **Use it for**: applying one transform across many files, generating test scaffolds, porting an existing pattern, or writing migration scripts.
 **Don't use for**: tasks without a clear responsibility boundary or acceptance criteria, or tasks that still need an independent security review.

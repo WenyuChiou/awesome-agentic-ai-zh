@@ -40,7 +40,7 @@
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">只訓練少量參數</th><td><strong>PEFT（Parameter-Efficient Fine-Tuning）</strong></td><td>只訓練一小部分參數，減少需要更新的內容。</td><td>會改少量新增或選定參數</td></tr>
-<tr><td><strong>LoRA（Low-Rank Adaptation）</strong></td><td>凍結原本權重，另外學一組低秩矩陣。</td><td>原權重不改；會訓練新增參數</td></tr>
+<tr><td><strong>LoRA（Low-Rank Adaptation，低秩調適）</strong></td><td>保留原本的權重，用兩個較小的矩陣學習所選層需要的調整。</td><td>只訓練新增的參數</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">讓模型更小或更省</th><td><strong>Distillation（蒸餾）</strong></td><td>讓較小的 Student Model 學習較大的 Teacher Model。</td><td>會訓練 Student Model</td></tr>

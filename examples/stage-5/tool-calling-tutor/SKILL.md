@@ -29,7 +29,7 @@ When the user mentions tool calling problems, first infer the route from an expl
 先檢查這 3 項：
 
 1. **`description` 太籠統**：寫的是「處理資料 / Convert a value / Search things」這種給人讀的 docstring，LLM 看不到「這個 tool 解什麼具體問題」。看 [debug-flowchart.md](${CLAUDE_SKILL_DIR}/references/debug-flowchart.md) Section A。
-2. **多 tool 邊界互相重疊**：兩個 tool 的 description 都能套到 user query、LLM 選不出來、乾脆都不選。
+2. **兩個工具都說能查天氣，助手該挑哪個？** 在工具說明（`description`）寫清楚各自適用的情況，例如一個查現在的天氣，另一個查未來一週的預報。
 3. **問題本身用不到 tool**：user query 是「介紹一下 Python」這種純知識題、tool list 裡也沒適合的、LLM 直接純文字回答是正確的。
 
 **怎麼修**：把 `description` 從「**做什麼**」改寫成「**何時用**」。對照 [schema-evolution.md](${CLAUDE_SKILL_DIR}/references/schema-evolution.md) 的 bad → good A/B。
@@ -67,7 +67,7 @@ When the user mentions tool calling problems, first infer the route from an expl
 2. **Describe（LLM 視角）**：把 description 寫成「**Use this when the user asks to / mentions / wants** ...」格式，不是「This function ...」。
 3. **Type**：每個 param 用正確 type — `number` / `boolean` / `array` / `object`，不要全 `string`。
 4. **Constrain**：`required` 列必填欄位；模糊邊界用 `enum` 收斂；`description` 補欄位用途。
-5. **Error pattern**：執行前驗證 tool 名稱與 args。可預期的 tool 錯誤回傳連結 call ID 的 `{"error": "...", "retry_hint": "..."}`；非預期例外必須可見並寫入 log。重試由應用程式的有界 policy（次數與規則）決定，不由 LLM 決定。
+5. **Error pattern**　執行前先驗證工具名稱和參數。遇到預期中的錯誤，回傳 `{"error": "...", "retry_hint": "..."}`，並附上對應的呼叫識別碼（call ID）。遇到意外的例外，顯示錯誤並寫入紀錄。程式決定何時可以重試、最多再試幾次。例如，查天氣逾時，最多再試 2 次。助手提出重試請求時，程式要先檢查條件和剩餘次數。
 
 **Fork template**：直接 copy [single-turn starter.py](https://github.com/WenyuChiou/awesome-agentic-ai-zh/blob/main/examples/stage-3/02-multi-tool-selection/starter.py) 或 [multi-turn starter.py](https://github.com/WenyuChiou/awesome-agentic-ai-zh/blob/main/examples/stage-3/03-react-from-scratch/starter.py) 的 `TOOLS_SPEC` + `TOOL_IMPL` 結構、改成你的 tool。
 

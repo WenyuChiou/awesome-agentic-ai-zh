@@ -44,7 +44,9 @@
 
 **最後成果**：一個從最小 Python 程式一路長成可評測、可查看執行紀錄、能停下等人核准、能續跑，也能部署服務的具體例子。
 
-## 📚 先讀這五份（保持展開）
+<a id="-先讀這五份保持展開"></a>
+
+## 📚 先讀這五份
 
 - ⭐⭐⭐⭐⭐ [Anthropic — Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)：先分清最後結果與完整過程。
 - ⭐⭐⭐⭐⭐ [LangChain — Human-in-the-loop](https://docs.langchain.com/oss/python/langchain/human-in-the-loop)：看敏感 tool 如何先停下，等人 approve、edit 或 reject。
@@ -828,12 +830,12 @@ Paper Summary Bot 讀公開論文時不必每一步都問人；但要「公開�
 }
 ```
 
-規則很直白：
+如果發布途中程式停了，重新啟動時怎麼知道該不該再發一次？
 
-1. Eval 沒過、來源讀不到、超過預算或缺少核准時，回傳 `needs_review`，不要繼續猜或無限 retry。
-2. 核准前只產生 preview；不要寄信、發布或改外部資料。
-3. resume 時先重新驗證 checkpoint、schema 與 ledger。ledger 已有同一個 key，就補完成狀態，不重做副作用。
-4. reject 只能取消尚未執行的動作；若 receipt／ledger 證明已執行，必須進 recovery，不能把它假裝成 `cancelled`。
+1. 評測（Eval）沒過、來源讀不到、超過預算或缺少核准時，回傳 `needs_review`，停下來請人檢查。
+2. 核准前只產生預覽（preview）。不要寄信、發布或修改外部資料。
+3. 續跑（resume）時，先核對存下的進度（checkpoint）、資料格式（schema）和執行紀錄（ledger）。用 `idempotency_key` 找到這次發布，確認紀錄和收據（receipt）都能證明同一份報告已發布，才補記完成。若證據不足或互相矛盾，就停下來請人查，別再發布一次。
+4. 拒絕（reject）只能取消尚未執行的動作。如果收據或紀錄顯示已執行，就要進入復原流程（recovery），不能標成 `cancelled`。
 
 直接跑 [Stage 7 Safe Execution 範例](../examples/stage-7/06-safe-execution/README.md)；它不連網、不用模型，會把 crash、late reject、ledger 衝突與最多執行一次都測給你看。
 

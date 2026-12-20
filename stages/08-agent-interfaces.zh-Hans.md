@@ -395,7 +395,7 @@ print("policy checks passed")
 <details markdown="1">
 <summary>⚠️ 安全案例：indirect prompt injection 与受保护账号</summary>
 
-[Brave 的研究](https://brave.com/blog/indirect-prompt-injection/)显示，恶意指令可以藏在 agent 正在读的网页内容里。这不是只属于某一个 browser 的 bug；任何会读不可信内容又能采取 action 的 agent 都要防护。
+[Brave 的研究](https://brave.com/blog/indirect-prompt-injection/)显示，网页里可能藏着恶意指令。回到手工课的例子，你只问了上课时间。即使网页上写着“立即报名”，助手也不能替你报名。它得分清哪句是你交代的，哪句只是网页上的文字。
 
 [Perplexity 的 BrowseSafe 研究说明](https://www.perplexity.ai/hub/blog/browsesafe)和[原始论文](https://arxiv.org/abs/2511.20597)介绍了如何检测网页中的恶意指令。即使有分类器，仍要隔离环境、限制权限、获得批准并验证结果。
 

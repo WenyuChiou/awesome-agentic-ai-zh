@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LOCALES = ("", ".en", ".zh-Hans")
 DUET = "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
 CLEF = "https://huggingface.co/Cloudflare/clef"
-DEEPSEEK = "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
+DEEPSEEK = "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
 
 
 def visible_text(text: str) -> str:
@@ -52,7 +52,7 @@ def test_connector_questions_precede_first_connector_action(locale: str) -> None
 def test_deepseek_exact_snapshot_aliases_and_price_conditions(locale: str) -> None:
     text = (ROOT / f"stages/01-llm-basics{locale}.md").read_text(encoding="utf-8")
     cells = family_cells(text, "DeepSeek")
-    assert "1017" in cells[1] and "0813" in cells[1]
+    assert "1214" in cells[1] and "0813" in cells[1]
     assert "deepseek-flash" in cells[1]
     assert DEEPSEEK in cells[7] and "MIT" in cells[4]
     assert all(price in cells[4] for price in (
@@ -62,11 +62,11 @@ def test_deepseek_exact_snapshot_aliases_and_price_conditions(locale: str) -> No
     assert "deepseek-v4-flash-vision-exp" in cells[6]
     assert "01:00" in cells[6] and "06:00" in cells[6]
     assert {"": "中國公眾假期", ".en": "Chinese public holidays", ".zh-Hans": "中国公众假期"}[locale] in cells[6]
-    assert "verified_on=2026-09-22" in text
+    assert "verified_on=2026-12-20" in text
     details = text.split('<a id="model-family-deepseek" name="user-content-model-family-deepseek"></a>', 1)[1].split("</details>", 1)[0]
-    assert "2026-10-23 UTC" in details.split("</table>", 1)[1]
+    assert "2026-12-20 UTC" in details.split("</table>", 1)[1]
     after_electives = text.split("<!-- decision-electives:end -->", 1)[1].split("</details>", 1)[0]
-    assert all(value in after_electives for value in ("Decisions", "Clef", "2026-10-23 UTC", "2026-09-22 UTC"))
+    assert all(value in after_electives for value in ("Decisions", "Clef", "2026-10-23 UTC", "2026-12-20 UTC"))
 
 
 @pytest.mark.parametrize("locale", LOCALES)
@@ -87,8 +87,8 @@ def test_decision_electives_keep_model_action_and_hardware_boundaries(locale: st
 def test_scoped_facts_and_cross_locale_numbers_match() -> None:
     config = yaml.safe_load((ROOT / "scripts/freshness-models.yml").read_text(encoding="utf-8"))
     pack = config["stage01_fact_pack"]
-    assert pack["verified_on"] == "2026-09-22"
-    assert pack["provider_updates"]["deepseek"] == "2026-10-23"
+    assert pack["verified_on"] == "2026-12-20"
+    assert pack["provider_updates"]["deepseek"] == "2026-12-20"
     assert pack["provider_updates"]["gpt_decisions"] == "2026-10-23"
     assert pack["provider_updates"]["cloudflare_clef"] == "2026-10-23"
     assert pack["provider_updates"]["gpt_features"] == "2026-10-15"

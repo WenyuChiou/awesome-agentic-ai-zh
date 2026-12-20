@@ -295,7 +295,7 @@ For the research helper, one Trace should answer: Which sources were checked? Wh
 
 When the research helper is ready to send, it enters Human Approval. The person does not start from zero. They receive the summary, sources, and risks together.
 
-Save a Checkpoint before approval. After a restart, Resume uses the same task ID to return to that point. If something failed, Recovery decides whether to retry, compensate, restore an older state, or hand the task to a person. Any action that sends mail, pays, or writes data needs an Idempotency key so the same retry produces the outside effect only once.
+Save progress before approval (Checkpoint). After a restart, continue the task from there (Resume). If it fails, retry, compensate, restore or ask a person (Recovery). For emails, payments or writes, reuse the same idempotency key so the service can recognize a retry.
 
 <a id="-four-release-steps-eval--observability--approval--recovery--deploy"></a>
 ## 🛡 Complete Production Route: Eval → Observability → Approval / Recovery → Deploy
@@ -310,7 +310,7 @@ Use the four checks below for each change.
 |:---|:---|:---|:---|
 | 1. **Eval** | Is the final result really correct? Did it take a dangerous shortcut? | Anthropic suggests starting with 20–50 cases representing real work as a practical range, not a universal minimum. Also record Outcome, Trajectory, grader, cost, and a failure threshold | Add cases or fix behavior; do not deploy |
 | 2. **Observability** | Can you find the failed step? | Task ID, trace/span, tool call, error type, latency, tokens, and sensitive-data redaction | Make failures visible before changing the Prompt or model |
-| 3. **Approval / Recovery** | Can a risky action stop first? Can it resume safely after interruption? | Human approval point, versioned checkpoint, resume test, idempotency key, and reject/timeout/compensation route | Fail closed, stop automation, and hand it to a person |
+| 3. **Approval / Recovery** | Can a risky action pause for approval and resume after interruption? | Human approval, versioned checkpoint, resume test, idempotency key, rejection, timeout and compensation steps | Without approval, stop (fail closed) and hand off to a person |
 | 4. **Deploy** | Can the first three steps rerun on the new version? | Health/readiness, rate limit, rollback, stop switch, version, and release record | Keep the old version or roll back; “the service started” is not success |
 
 </div>
@@ -396,7 +396,9 @@ py=.venv/bin/python
 
 </details>
 
-## 🧭 Advanced Options (Keep the Entrances Visible)
+<a id="-advanced-options-keep-the-entrances-visible"></a>
+
+## 🧭 Advanced Options
 
 ### Option A: Multi-Agent Debate
 
@@ -430,8 +432,8 @@ Start with a single-Agent version:
 1. Find three sources and keep their URLs and retrieval times.
 2. Write a short summary using only the sources; say clearly when you do not know.
 3. Stop before “publishing the summary” so a person can approve, edit, or reject it.
-4. Save a checkpoint and simulate a restart followed by resume.
-5. Use an idempotency key to prove that rerunning one publication writes only once.
+4. Save a checkpoint, interrupt the simulation and resume.
+5. After approval, simulate publishing twice with the same idempotency key. Check for a single entry.
 
 Produce an **execution receipt**: task ID, Outcome, Trajectory, tools, sources, elapsed time, tokens, errors, checkpoint version, and human approval. Start with five development cases for the baseline, then add real failures to a versioned suite. If results worsen, rerun enough trials, check predefined thresholds, and inspect failures; one random failure alone does not establish a regression.
 
@@ -521,8 +523,8 @@ Choose by purpose. These ratings are separate from GitHub stars. Try OpenAI Resp
 - [ ] I can distinguish Outcome and Trajectory and use both to check the same case.
 - [ ] I have fixed Eval cases built from real failures instead of one attractive output.
 - [ ] I can find the trace, error, latency, and token count for one run.
-- [ ] Risky tools have least privilege and human approval; without approval they fail closed.
-- [ ] I can resume from a checkpoint and prove the same idempotency key does not duplicate a side effect.
+- [ ] Risky tools have only the permissions they need. In Exercise 3, I simulate two attempts without human approval. Both stop (fail closed) and neither logs a publication.
+- [ ] After approval, I can resume from a checkpoint twice with the same idempotency key and see just one publication in the log.
 - [ ] I can show an execution receipt and explain when to stop, recover, or roll back.
 - [ ] I can distinguish OpenRouter, an Agent runtime, and a Multi-Agent platform in one sentence, and I know a single Agent is the default.
 

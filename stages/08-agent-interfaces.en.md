@@ -401,7 +401,7 @@ Exercises 3–4 can run offline for free. Cloud fees may apply. Set a budget. St
 <details markdown="1">
 <summary>⚠️ Safety cases: indirect prompt injection and protected accounts</summary>
 
-[Brave's research](https://brave.com/blog/indirect-prompt-injection/) shows that malicious instructions can hide in content an agent reads. This is not a bug class limited to one browser; any agent that reads untrusted content and can act needs defenses.
+[Brave’s research](https://brave.com/blog/indirect-prompt-injection/) shows how web pages can hide malicious instructions. You asked when the class starts. “Register now” is text on the page. It gives the assistant no permission to sign you up.
 
 [Perplexity’s BrowseSafe post](https://www.perplexity.ai/hub/blog/browsesafe) and [original paper](https://arxiv.org/abs/2511.20597) describe how to detect malicious instructions on webpages. Even with a classifier, isolate the environment, limit permissions, require approval and verify results.
 

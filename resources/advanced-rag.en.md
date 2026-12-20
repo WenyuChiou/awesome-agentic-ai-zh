@@ -106,7 +106,7 @@ Most entries in **dense vectors** are nonzero. Most in **sparse vectors** are ze
 
 **GraphRAG** links people, organizations, and other “entities” in a graph to find evidence. For example, connect who joined which project across documents. For a single question-and-answer document or precise policy, try a normal retriever first.
 
-**Microsoft GraphRAG** is a research reference implementation, largely in maintenance mode: bugs and dependencies are fixed; new features are not the focus. Indexing can be costly; start small. **LightRAG** is active but has a different data model. They are separate products.
+**Microsoft GraphRAG** is largely in maintenance mode. Try a few documents first. Build a searchable index of the links between people and projects. Check the time and cost before indexing the rest. **LightRAG** also uses a graph but stores relationships differently.
 
 Test “Which people jointly influenced this event?” or “What themes span these documents?” Check whether better answers justify building the graph.
 

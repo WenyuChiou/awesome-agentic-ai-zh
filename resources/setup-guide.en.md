@@ -101,7 +101,7 @@ The table below is an entry-point list, not a ranking. The recommendation rating
 
 ## 📚 Required Reading and Official Starting Points
 
-These five entry points stay visible; when versions differ, use the official page as the authority.
+If your screen looks different, check the official instructions below.
 
 <table align="center">
 <thead><tr><th scope="col">Category</th><th scope="col">Official resource</th><th scope="col">What it helps you do</th><th scope="col">Recommendation</th></tr></thead>
@@ -118,7 +118,7 @@ These five entry points stay visible; when versions differ, use the official pag
 
 ## 🛠 A — Get Your First API Key
 
-This quick start uses Anthropic Claude because Stage 1's canonical API path uses it too. A Claude.ai subscription and a Claude API bill are separate things.
+For the cloud exercise, follow the Claude API instructions below. API usage is billed separately from a Claude.ai subscription. For the local exercise, return to the Ollama steps in Stage 1.
 
 1. Open the [Claude Console](https://platform.claude.com/).
 2. In **API Keys**, create a personal key for this exercise. Choose yourself as the **Linked account** and limit the key to one workspace.

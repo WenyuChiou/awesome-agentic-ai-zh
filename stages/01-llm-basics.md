@@ -8,7 +8,7 @@
 
 你把留言貼給 ChatGPT、Claude 或 Gemini 時，背後的**大型語言模型**會讀取文字，再一小段一小段寫出回答。它的英文全名是 **Large Language Model（LLM）**。
 
-<!-- freshness: canonical=stages/01-llm-basics.md; verified_on=2026-09-22; scope=models,pricing,availability,deprecations,model-lifecycle; max_age_days=90 -->
+<!-- freshness: canonical=stages/01-llm-basics.md; verified_on=2026-12-20; scope=models,pricing,availability,deprecations,model-lifecycle; max_age_days=90 -->
 
 ## 📌 學習目標
 
@@ -296,18 +296,20 @@
 
 ## 🛠 動手練習
 
-先跑通練習 1。想知道模型讀了多少、寫了多少，再做練習 2。想估時間和費用，接著做練習 3。
+練習 1 先看回答，練習 2 數詞元，練習 3 估時間和費用。
 
 ### 練習 1：LLM API（hello world）
 
-**成果**　讓程式請模型用一句話自我介紹。看到回答後，找找 `usage` 這份用量紀錄。
+**成果**　看模型的一句自我介紹，再找用量紀錄 `usage`。
 
-範例用 **SDK（Software Development Kit，軟體開發工具包）** 幫你送出問題。把程式存成標題裡的檔名，再用 `python 檔名` 執行。
+各學習路線（Track）都能選本機（Path A）或雲端（Path B）。
 
-- **本機**　看 `prompt_tokens` 和 `completion_tokens`，分別是輸入和輸出的詞元數。
-- **雲端**　同樣兩個數字，欄位叫 `input_tokens` 和 `output_tokens`。
+**SDK（Software Development Kit，軟體開發工具包）** 負責送出問題。本機版存成 `practice_1.py`，在同一個資料夾執行 `python practice_1.py`。
 
-**單次預算。** Ollama 的模型 API 費用是 $0。用 Anthropic Haiku 5.5 時，按這次的輸入和輸出用量計費。提示長度不超過 100K token 時，費率是 `$0.10/$0.50`。超過時是 `$0.50/$2.50`，兩組都是每百萬 token 的輸入／輸出美元費率。
+- **本機**　輸入和輸出詞元數是 `prompt_tokens`、`completion_tokens`。
+- **雲端**　對應欄位是 `input_tokens`、`output_tokens`。
+
+**單次預算。** 本機 Ollama 的 API 費用是 $0。雲端 Anthropic Haiku 5.5 按用量計費。每百萬輸入／輸出 token 的美元費率，提示不超過 100K token 時為 `$0.10/$0.50`，超過時為 `$0.50/$2.50`。
 
 **階段預算。** 本機反覆跑仍為 $0。雲端以 3–5 次的實際費用加總。
 
@@ -788,7 +790,7 @@ print(msg.usage)
 | <a href="#user-content-model-family-llama"><strong>Llama 4</strong></a> | 自行部署前先查硬體和授權。 |
 | <a href="#user-content-model-family-phi"><strong>Phi-4</strong></a> | 自行部署前先查硬體和授權。 |
 | <a href="#user-content-model-family-qwen"><strong>Qwen3-4B</strong></a> | Qwen 家族的可下載版本。 |
-| <a href="#user-content-model-family-deepseek"><strong>DeepSeek V4.1 Flash 1017</strong></a> | DeepSeek 家族的可下載版本。 |
+| <a href="#user-content-model-family-deepseek"><strong>DeepSeek V4.1 Flash 1214</strong></a> | DeepSeek 家族的可下載版本。 |
 
 </div>
 
@@ -833,7 +835,7 @@ print(msg.usage)
     <tr><th scope="row">Context</th><td>小型型號 128K；中型型號 256K</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="row">價格或授權</th><td>Gemma 4 Terms／license；不是 Apache 2.0</td></tr>
+    <tr><th scope="row">價格或授權</th><td>Gemma 4 採 Apache 2.0。其他版本請查各自的授權。</td></tr>
   </tbody>
   <tbody data-field="use">
     <tr><th scope="row">適合做什麼</th><td>Edge、本機與受限硬體實驗</td></tr>
@@ -842,7 +844,8 @@ print(msg.usage)
     <tr><th scope="row">限制</th><td>授權條款須逐項閱讀；硬體需求依型號</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">官方來源</th><td><a href="https://ai.google.dev/gemma/docs/core">Gemma 核心文件</a> · <a href="https://ai.google.dev/gemma/terms">Gemma Terms</a></td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">官方來源</th><td><a href="https://ai.google.dev/gemma/docs/core">Gemma 核心文件</a> · <a href="https://ai.google.dev/gemma/terms">Gemma Terms</a></td></tr>
+    <tr><td><a href="https://gemma.ai/models/gemma-4/model-card/">Gemma 4 官方模型卡</a></td></tr>
   </tbody>
 </table>
 
@@ -872,7 +875,7 @@ print(msg.usage)
     <tr><th scope="row">適合做什麼</th><td>自架、微調、生態整合</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="row">限制</th><td>Scout 需要 H100 等級硬體；授權不是 Apache／MIT</td></tr>
+    <tr><th scope="row">限制</th><td>Scout 有 109B 個參數。先確認記憶體和量化方式，再決定在哪裡跑。</td></tr>
   </tbody>
   <tbody data-field="sources">
     <tr><th scope="row">官方來源</th><td><a href="https://dev.meta.ai/llama">Meta Llama 文件</a></td></tr>
@@ -1024,7 +1027,7 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
   </tbody>
   <tbody data-field="status">
     <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">狀態</th><td>Helium 自 2026-12-18 正式開放。Google AI Studio 和 Gemini API 都有免費與付費方案。</td></tr>
-    <tr><td>Hydrogen：stable。AI Studio／Gemini API 有免費與付費層。配額依 project、model 與 tier 而異。帳號可用性須另查。</td></tr>
+    <tr><td>Hydrogen 已穩定發布（stable）。免費與付費方案都有，用量上限依專案和方案而定。</td></tr>
     <tr><td>Neon／Carbon：正式可用，無免費層。Carbon 自 2026-11-10 開放付費 API。</td></tr>
     <tr><td>Flash：正式可用。</td></tr>
     <tr><td>Gemini 4 Argon 已棄用。自 2026-12-15 起，舊專案呼叫 <code>gemini-4-argon</code> 會轉到 Gemini 4 Carbon。費用依 Carbon 計算。新專案無法使用舊代號。 <a href="https://aistudio.google.com/docs/changelog#12-15-2026">官方遷移公告</a></td></tr>
@@ -1037,13 +1040,14 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
     <tr><td>Hydrogen：1,048,576 tokens 為輸入、thinking 與輸出共用的統一視窗。預設同步上限 65,536 含 thinking＋輸出。Long decode 須提高 max_output_tokens。搭配 background execution 或 client-side continuation。仍受共用視窗限制。</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">價格或授權</th><td>Helium Standard（美元／百萬 token）輸入 $1.50。輸出 $7.50（含思考用量，thinking）。讀取自動快取 $0.075。</td></tr>
+    <tr><th scope="rowgroup" rowspan="8" align="center" valign="middle">價格或授權</th><td>Helium Standard（美元／百萬 token）輸入 $1.50。輸出 $7.50（含思考用量，thinking）。讀取自動快取 $0.075。</td></tr>
     <tr><td>Standard API，每百萬 token（US$）。依各列標示讀取價格。</td></tr>
     <tr><td>Hydrogen Standard：每百萬 tokens 輸入／輸出（含 thinking）$1.50/$7.50。隱式快取輸入 $0.075。工具費另計。</td></tr>
     <tr><td>Neon：輸入／快取／輸出 $3/$0.15/$15。</td></tr>
     <tr><td>Carbon 至 2026-11-30：輸入／快取／輸出 $2/$0.10/$10。</td></tr>
     <tr><td>Carbon 自 2026-12-01：輸入／快取／輸出 $4/$0.20/$20。</td></tr>
-    <tr><td>每百萬 token，US$。Flash：2026-12-31 前輸入／輸出 $0.75/$3.75。</td></tr>
+    <tr><td>Gemini 3.8 Flash 每百萬 token 的輸入／輸出價。至 2026-12-31 為 $0.75/$3.75。自 2027-01-01 起為 $1.50/$7.50。</td></tr>
+    <tr><td>Google 已公告，2027-01-12 起，Gemini 4 寫入快取的詞元按基本輸入價的 1.25 倍計費。每次請求都能選擇關閉寫入。</td></tr>
   </tbody>
   <tbody data-field="use">
     <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">適合做什麼</th><td>Helium 適合整理多份文件，或讓幾個助手同時處理不同小任務。</td></tr>
@@ -1053,22 +1057,24 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
     <tr><td>Flash 用於多模態與 Agent 練習。</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">限制</th><td>Helium 只支援自動快取。上面的 API 價格和 Antigravity 方案分開算。</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">限制</th><td>Helium 只支援自動快取。Antigravity 各方案都能用 Helium，配額與 Gemini API 分開算。</td></tr>
     <tr><td>需要長輸出時，先查型號是否支援 long decode 與 1M 共用視窗。</td></tr>
     <tr><td>Carbon／Neon 只支援自動快取。輸出費含推理 token，工具可能另計費。</td></tr>
     <tr><td>本章仍先用本機模型練習。</td></tr>
     <tr><td>Hydrogen 僅支援 implicit caching。不支援 explicit caching、Live API 或圖片／音訊生成。免費層內容可用於產品改善。Standard 付費層不使用，詳見條款。</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">官方來源</th><td><a href="https://aistudio.google.com/docs/changelog#12-18-2026">Helium</a> · <a href="https://aistudio.google.com/docs/latest-model">容量</a> · <a href="https://aistudio.google.com/docs/pricing#gemini-helium">API 價格</a> · <a href="https://antigravity.google/docs/models/">Antigravity</a></td></tr>
+    <tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">官方來源</th><td><a href="https://aistudio.google.com/docs/changelog#12-18-2026">Helium</a> · <a href="https://aistudio.google.com/docs/latest-model">容量</a> · <a href="https://aistudio.google.com/docs/pricing#gemini-helium">API 價格</a> · <a href="https://antigravity.google/docs/models/">Antigravity</a></td></tr>
     <tr><td><a href="https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash">Gemini 3.8 Flash</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing">Gemini API 定價</a></td></tr>
     <tr><td><a href="https://aistudio.google.com/docs/models/gemini-4-carbon">Carbon 規格</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/">正式開放</a></td></tr>
     <tr><td><a href="https://aistudio.google.com/docs/models/gemini-4-neon">Neon 規格</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/">發布公告</a></td></tr>
     <tr><td><a href="https://aistudio.google.com/docs/models/gemini-4-hydrogen">Hydrogen specs</a> · <a href="https://aistudio.google.com/docs/pricing#gemini-4-hydrogen">Hydrogen pricing</a> · <a href="https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen">Hydrogen migration</a> · <a href="https://aistudio.google.com/docs/terms">Terms</a> · <a href="https://aistudio.google.com/docs/rate-limits">Rate limits</a> · <a href="https://aistudio.google.com/docs/long-decode">Long decode</a></td></tr>
+    <tr><td><a href="https://aistudio.google.com/docs/models/gemini-helium">Helium 規格</a></td></tr>
+    <tr><td><a href="https://aistudio.google.com/docs/caching#gemini-4-caching-pricing-changes">Gemini 4 快取計費</a></td></tr>
   </tbody>
 </table>
 
-<small>查核日期 · Gemini 家族 2026-10-29 UTC · Hydrogen 2026-11-15 UTC · Neon／Carbon 2026-11-19 UTC · Gemini 4 Live 2026-12-03 UTC · Helium / Antigravity / Argon / Live 1 2026-12-19 UTC</small>
+<small>查核日期 · Gemini 家族 2026-10-29 UTC · Hydrogen 2026-11-15 UTC · Neon／Carbon 2026-11-19 UTC · Gemini 4 Live 2026-12-03 UTC · Helium / Antigravity / Argon / Live 1 2026-12-19 UTC · 3.8 Flash 與 Gemini 4 快取費率 2026-12-20 UTC</small>
 
 </details>
 
@@ -1112,31 +1118,32 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
 <table data-model-family="Jev（TypeSafe AI）" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">目前推薦型號</th><td>TypeSafe direct：穩定 Jev 1.13（<code>jev-1.13.0</code>／<code>jev-latest</code>）</td></tr>
-    <tr><td>Preview Jev 1.14（<code>jev-1.14.0</code>／<code>jev-preview</code>）</td></tr>
-    <tr><td>Cloudflare route：<code>typesafe/jev</code></td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">目前推薦型號</th><td>TypeSafe direct 穩定版 · Jev 1.14 (<code>jev-1.14.0</code> / <code>jev-latest</code>)</td></tr>
+    <tr><td>Preview · Jev 1.16 (<code>jev-1.16.0</code> / <code>jev-preview</code>)</td></tr>
+    <tr><td>Cloudflare route · <code>typesafe/jev</code> (Jev 1.13)</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="row">狀態</th><td>1.13：正式模型；1.14：Preview。服務仍為 Early access</td></tr>
+    <tr><th scope="row">狀態</th><td>穩定版和 Preview 的代號會變。要重現同一個測試，請指定完整版本。</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>TypeSafe direct：64K／request，<code>state</code> 加最長 question 上限 32K。Cloudflare route：32K</td></tr>
+    <tr><th scope="row">Context</th><td>TypeSafe direct 每次請求 64K，單題含共用內容 32K。Cloudflare route 為 32K。</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="row">價格或授權</th><td>TypeSafe direct：US$0.042／百萬 input token，output 不計費。Cloudflare route：以 Cloudflare dashboard 為準</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">價格或授權</th><td>TypeSafe direct 每百萬輸入 token US$0.042，輸出不計費。Cloudflare route 以該平台價格為準。</td></tr>
+    <tr><td>只有 Jev 1.16 享限時優惠。至 2026-12-31 UTC 為 US$0.021，2027-01-01 UTC 起為 US$0.042。</td></tr>
   </tbody>
   <tbody data-field="use">
-    <tr><th scope="row">適合做什麼</th><td>固定選項分類、路由、rubric 評分與 guardrail 判斷</td></tr>
+    <tr><th scope="row">適合做什麼</th><td>例如把來信分成退貨、換貨或其他，再分給對應的人（routing）。也能照評分表（rubric）打分，標出需要人工複查的信（guardrail）。</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="row">限制</th><td>不產生自由文字；機率不等於正確。程式與 Eval 決定門檻、權限與 fallback。262K 長 context 與圖片須另啟用，屬 experimental，不是預設</td></tr>
+    <tr><th scope="row">限制</th><td>輸出選項和機率，不能寫自由文字。分數高也要檢查權限。262K 長上下文與圖片是實驗功能（experimental），須分別開啟。</td></tr>
   </tbody>
   <tbody data-field="sources">
     <tr><th scope="row">官方來源</th><td><a href="https://docs.typesafe.ai/models">TypeSafe 模型規格</a> · <a href="https://docs.typesafe.ai/introduction">Jev 入門</a> · <a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev">Early access 公告</a> · <a href="https://developers.cloudflare.com/ai/models/typesafe/jev/">Cloudflare route</a> · <a href="https://docs.typesafe.ai/images">圖片限制</a></td></tr>
   </tbody>
 </table>
 
-<small>查核日期 · 2026-10-15 UTC</small>
+<small>查核日期 · 2026-12-20 UTC</small>
 
 </details>
 
@@ -1190,30 +1197,30 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
 <table data-model-family="DeepSeek" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">目前推薦型號</th><td>V4.1 Flash 1017（<code>deepseek-flash</code>）</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">目前推薦型號</th><td>V4.1 Flash 1214（<code>deepseek-flash</code>）</td></tr>
     <tr><td>V4 Pro 0813（<code>deepseek-v4-pro</code>）</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="row">狀態</th><td>兩者 API 正式可用；Flash 1017 另有開放權重。舊 V4 Flash 已退役。</td></tr>
+    <tr><th scope="row">狀態</th><td>兩者 API 正式可用；Flash 1214 另有開放權重。舊 V4 Flash 已退役。</td></tr>
   </tbody>
   <tbody data-field="context">
     <tr><th scope="row">Context</th><td>1M context／384K 最大輸出</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="row">價格或授權</th><td><p>美元（US$）／每百萬 token；以下依尖峰／離峰列。</p><p>Flash 未命中快取輸入 US$0.30/$0.15、輸出 US$1.20/$0.60、快取命中輸入 US$0.006/$0.003。</p><p>Pro 未命中快取輸入 US$1.32/$0.66、輸出 US$3.96/$1.98、快取命中輸入 US$0.044/$0.022。</p><p>Flash 1017 開放權重為 MIT；自架硬體與執行費另計。</p></td></tr>
+    <tr><th scope="row">價格或授權</th><td><p>美元（US$）／每百萬 token；以下依尖峰／離峰列。</p><p>Flash 未命中快取輸入 US$0.30/$0.15、輸出 US$1.20/$0.60、快取命中輸入 US$0.006/$0.003。</p><p>Pro 未命中快取輸入 US$1.32/$0.66、輸出 US$3.96/$1.98、快取命中輸入 US$0.044/$0.022。</p><p>Flash 1214 開放權重為 MIT；自架硬體與執行費另計。</p></td></tr>
   </tbody>
   <tbody data-field="use">
     <tr><th scope="row">適合做什麼</th><td>推理、程式與大量 token 任務</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="row">限制</th><td><p>舊 <code>deepseek-v4-flash</code> 仍導向 Flash 1017。舊 <code>deepseek-v4-flash-vision-exp</code> 同樣導向新版。舊名可用，不代表舊模型仍在服務。</p><p>尖峰：週一至五 UTC 01:00–04:00、06:00–10:00。中國公眾假期不算尖峰；其餘時間為離峰。</p><p>Flash 1017 權重是大型模型，不當作一般筆電的起手式。</p></td></tr>
+    <tr><th scope="row">限制</th><td><p>舊 <code>deepseek-v4-flash</code> 仍導向 Flash 1214。舊 <code>deepseek-v4-flash-vision-exp</code> 同樣導向新版。舊名可用，不代表舊模型仍在服務。</p><p>尖峰：週一至五 UTC 01:00–04:00、06:00–10:00。中國公眾假期不算尖峰；其餘時間為離峰。</p><p>Flash 1214 權重是大型模型，不當作一般筆電的起手式。</p></td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">官方來源</th><td><a href="https://api-docs.deepseek.com/quick_start/pricing/">DeepSeek 模型與價格</a> · <a href="https://api-docs.deepseek.com/updates/">更新紀錄</a> · <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017">Flash 1017 官方權重</a></td></tr>
+    <tr><th scope="row">官方來源</th><td><a href="https://api-docs.deepseek.com/quick_start/pricing/">DeepSeek 模型與價格</a> · <a href="https://api-docs.deepseek.com/updates/">更新紀錄</a> · <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214">Flash 1214 官方權重</a></td></tr>
   </tbody>
 </table>
 
-<small>查核日期 · 2026-10-23 UTC</small>
+<small>查核日期 · 2026-12-20 UTC</small>
 
 </details>
 
@@ -1266,34 +1273,37 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
 <table data-model-family="MiniMax" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">目前推薦型號</th><td>MiniMax M4（<code>MiniMax-M4</code>）</td></tr>
-    <tr><td>MiniMax M3.1 Flash（<code>MiniMax-M3.1-Flash</code>）</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">目前推薦型號</th><td>MiniMax M4 (<code>MiniMax-M4</code>)</td></tr>
+    <tr><td>M4 Highspeed (<code>MiniMax-M4-Highspeed</code>)</td></tr>
+    <tr><td>MiniMax M3.1 Flash (<code>MiniMax-M3.1-Flash</code>)</td></tr>
     <tr><td>MiniMax M3</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="row">狀態</th><td>M4／M3.1 Flash：MiniMax API 可用<br />M3：舊版 API，也提供開放權重</td></tr>
+    <tr><th scope="row">狀態</th><td>M4、M4 Highspeed 和 M3.1 Flash 可透過 API 使用。M3 有可下載權重。</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>M4／M3：1M token。M3.1 Flash：以端點文件為準</td></tr>
+    <tr><th scope="row">Context</th><td>M4 / M4 Highspeed / M3.1 Flash · 1M tokens</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">價格或授權</th><td>每百萬輸入／快取讀取／輸出 token</td></tr>
-    <tr><td>M4：US$0.80/$0.05/$3.10</td></tr>
-    <tr><td>M3.1 Flash：US$0.15/$0.015/$0.60</td></tr>
-    <tr><td>M3 權重採 MiniMax Community License</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">價格或授權</th><td>每百萬 token，依序是輸入、快取讀取和輸出。</td></tr>
+    <tr><td>M4 · US$0.80/$0.05/$3.10</td></tr>
+    <tr><td>M4 Highspeed · US$1.60/$0.10/$6.20</td></tr>
+    <tr><td>M3.1 Flash · US$0.15/$0.015/$0.60</td></tr>
+    <tr><td>M3 · MiniMax Community License</td></tr>
   </tbody>
   <tbody data-field="use">
     <tr><th scope="row">適合做什麼</th><td>M4：跨多步的程式或視覺任務。M3.1 Flash：反覆處理簡單文字任務。M3：需要自架時比較</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="row">限制</th><td>M4 權重仍待發布。自架或散布 M3 權重前先讀授權</td></tr>
+    <tr><th scope="row">限制</th><td>Highspeed 採按量計費。美國合作夥伴代管另有費率。自架 M3 前先讀權重授權。</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">官方來源</th><td><a href="https://platform.minimax.io/docs/pricing/overview">MiniMax API</a> · <a href="https://www.minimax.io/blog/m4">MiniMax M4</a> · <a href="https://huggingface.co/MiniMaxAI/MiniMax-M3">MiniMax M3</a></td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">官方來源</th><td><a href="https://platform.minimax.io/docs/pricing/overview">MiniMax API</a> · <a href="https://www.minimax.io/blog/m4">MiniMax M4</a> · <a href="https://huggingface.co/MiniMaxAI/MiniMax-M3">MiniMax M3</a></td></tr>
+    <tr><td><a href="https://platform.minimax.io/docs/api-reference/text-openai-api">支援型號與上下文</a></td></tr>
   </tbody>
 </table>
 
-<small>查核日期 · 2026-12-11 UTC · 官方文件，未實測 API</small>
+<small>查核日期 · 2026-12-20 UTC</small>
 
 </details>
 
@@ -1305,32 +1315,41 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
 <table data-model-family="Muse" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">目前推薦型號</th><td>Muse Wonder（<code>muse-wonder-1.0</code>）</td></tr>
-    <tr><td>Muse Spark 1.3（<code>muse-spark-1.3</code>／<code>muse-spark-1.3-contributor</code>）</td></tr>
-    <tr><td>Muse Ember 1.1（<code>muse-ember-1.1</code>）</td></tr>
-    <tr><td>Muse Glimmer 30B</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">目前推薦型號</th><td>Muse Wonder 1.0 · <code>muse-wonder-1.0</code></td></tr>
+    <tr><td>Muse Spark 1.3 · <code>muse-spark-1.3</code></td></tr>
+    <tr><td>Muse Ember 1.1 · <code>muse-ember-1.1</code></td></tr>
+    <tr><td>Muse Glimmer 1.5 (30B) · Muse Spark Open (816B)</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="row">狀態</th><td>Wonder／Spark：Preview API；Ember：API 可用（僅 Standard 模式）；Glimmer：開放權重</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">狀態</th><td>Meta Model API 提供 Wonder（Preview）、Spark 和 Ember。</td></tr>
+    <tr><td>Glimmer 和 Spark Open 要另外下載權重，自己部署。</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>Wonder／Spark／Ember：1,048,576；Glimmer：131K</td></tr>
+    <tr><th scope="row">Context</th><td>Wonder / Spark 1.3 / Ember / Glimmer 1.5 / Spark Open · 1,048,576 tokens</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="row">價格或授權</th><td>每百萬輸入／cache hit／輸出 token。Wonder Standard：US$4/$0.20/$20。Spark Standard：US$1.25/$0.15/$4.25。Spark Contributor：US$0.10/$0.002/$0.20，允許 Meta 用內容訓練模型。Glimmer：Apache 2.0<br />Ember 1.1 Standard：US$0.07/$0.002/$0.35。長輸入不加價</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">價格或授權</th><td>Standard 每百萬 token，依序是輸入、快取讀取和輸出。</td></tr>
+    <tr><td>Wonder · US$4/$0.20/$20</td></tr>
+    <tr><td>Spark · US$1.25/$0.15/$4.25</td></tr>
+    <tr><td>Ember · US$0.07/$0.002/$0.35</td></tr>
+    <tr><td>Glimmer · Apache 2.0<br />Spark Open · Muse Model License</td></tr>
   </tbody>
   <tbody data-field="use">
-    <tr><th scope="row">適合做什麼</th><td>Wonder 比較長任務與多檔程式工作。Spark 做較聚焦的雲端工作；Glimmer 做本機 Agent。Ember 可用來反覆做分類、擷取欄位或呼叫工具。</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">適合做什麼</th><td>跨檔案改程式可以試 Wonder，多步驟查資料可以試 Spark。只要從來信擷取欄位，先試 Ember。</td></tr>
+    <tr><td>要自己部署又需要讀影片，可以看 Glimmer 1.5。</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="row">限制</th><td>產品 Muse、API 模型、開放權重是不同東西。Wonder API 沒有 Contributor。Wonder Full 只在特定 Muse Code 訂閱提供，不能用 max effort 取得。Spark 1.3 音訊支援仍不完整</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">限制</th><td>舊版 <code>muse-spark-1.3-contributor</code> 已於 2026-12-16 停用。請改用 <code>muse-spark-1.3</code>，按 Standard 費率計算。</td></tr>
+    <tr><td>Muse 是個人助手。Wonder Full 只在特定 Muse Code 訂閱提供，調高 API 的推理強度也無法啟用。</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">官方來源</th><td><a href="https://dev.meta.ai/docs/models">Meta Model API 模型</a> · <a href="https://dev.meta.ai/docs/pricing-rate-limits">價格與資料方案</a> · <a href="https://huggingface.co/meta-models/Muse-Glimmer-30B">Muse Glimmer</a> · <a href="https://dev.meta.ai/docs/muse-ember">Muse Ember</a></td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">官方來源</th><td><a href="https://dev.meta.ai/docs/models">Meta Model API 模型</a> · <a href="https://dev.meta.ai/docs/pricing-rate-limits">價格與資料方案</a> · <a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B">Glimmer 1.5 權重</a></td></tr>
+    <tr><td><a href="https://dev.meta.ai/docs/muse-ember">Muse Ember</a></td></tr>
+    <tr><td><a href="https://dev.meta.ai/help/policies-and-privacy/contributor-tier">舊方案停用</a> · <a href="https://dev.meta.ai/docs/muse-glimmer">Glimmer 1.5</a> · <a href="https://dev.meta.ai/docs/muse-spark-open">Spark Open</a></td></tr>
   </tbody>
 </table>
 
-<small>查核日期 · 2026-12-11 UTC · 官方文件，未實測 API</small>
+<small>查核日期 · 2026-12-20 UTC</small>
 
 </details>
 
@@ -1342,33 +1361,43 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
 <table data-model-family="Mistral" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">目前推薦型號</th><td>Mistral Large 4（<code>mistral-large-4-0</code>）</td></tr>
+    <tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">目前推薦型號</th><td>Mistral 5 Nano · <code>mistral-5-nano</code></td></tr>
+    <tr><td>Mistral 5 Flash · <code>mistral-5-flash</code></td></tr>
+    <tr><td>Mistral Large 4（<code>mistral-large-4-0</code>）</td></tr>
     <tr><td>Medium 3.5（<code>mistral-medium-3-5-26-04</code>）</td></tr>
     <tr><td>Small 4（<code>mistral-small-4-0-26-03</code>）</td></tr>
     <tr><td>Large 3</td></tr>
     <tr><td>Ministral 3</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="row">狀態</th><td>Large 4 可透過 Mistral API 使用。權重已於 2026-10-29 釋出。Small 4 正式可用。Medium 3.5 已棄用，新專案請選 Large 4。</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">狀態</th><td>5 Nano 和 5 Flash 的 API 是公開預覽版（Preview），權重可下載。</td></tr>
+    <tr><td>Large 4 可透過 Mistral API 使用。權重已於 2026-10-29 釋出。Small 4 正式可用。Medium 3.5 已棄用，新專案請選 Large 4。</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>Large 4：1M。Medium 3.5／Small 4：256K</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Context</th><td>5 Nano 和 5 Flash 共用同一規格。上下文 1M，最多輸出 256K。</td></tr>
+    <tr><td>Large 4：1M。Medium 3.5／Small 4：256K</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="row">價格或授權</th><td>每百萬 token，US$。Large 4 輸入／cache／輸出：US$0.70/$0.07/$2.10；權重採 Mistral Ecosystem Open-Weight License。Medium 3.5 權重採 Modified MIT。Small 4：$0.15/$0.60，Apache 2.0</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">價格或授權</th><td>每百萬 token，依序是輸入、快取讀取和輸出。兩款權重均採 Mistral Ecosystem Open Weight License。</td></tr>
+    <tr><td>5 Nano · US$0.105/$0.0125/$0.30</td></tr>
+    <tr><td>5 Flash · US$0.21/$0.025/$0.60</td></tr>
+    <tr><td>每百萬 token，US$。Large 4 輸入／cache／輸出：US$0.70/$0.07/$2.10；權重採 Mistral Ecosystem Open-Weight License。Medium 3.5 權重採 Modified MIT。Small 4：$0.15/$0.60，Apache 2.0</td></tr>
   </tbody>
   <tbody data-field="use">
-    <tr><th scope="row">適合做什麼</th><td>比較推理、視覺、程式與工具使用。想自架時，先選已有權重和授權的型號</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">適合做什麼</th><td>大量短任務先試 5 Nano，寫程式或連續呼叫工具可試 5 Flash。</td></tr>
+    <tr><td>比較推理、視覺、程式與工具使用。想自架時，先選已有權重和授權的型號</td></tr>
   </tbody>
   <tbody data-field="limits">
     <tr><th scope="row">限制</th><td>Large 4 是開放權重，不代表完全開源；經營 Model-as-a-Service 業務的商業使用須另取得授權。自架須先評估記憶體與推論環境，不是一般筆電入門模型。不要把整個家族都當成 Apache 2.0</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">官方來源</th><td><a href="https://docs.mistral.ai/models/mistral-large-4">Large 4 規格與價格</a> · <a href="https://mistral.ai/news/mistral-large-4-oss/">權重發布與授權說明</a> · <a href="https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B">官方模型卡</a> · <a href="https://docs.mistral.ai/resources/release-notes">發布狀態</a> · <a href="https://docs.mistral.ai/models/mistral-medium-3-5-26-04">Medium 3.5</a> · <a href="https://docs.mistral.ai/models/mistral-small-4-0-26-03">Small 4</a></td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">官方來源</th><td><a href="https://docs.mistral.ai/models/mistral-large-4">Large 4 規格與價格</a> · <a href="https://mistral.ai/news/mistral-large-4-oss/">權重發布與授權說明</a> · <a href="https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B">官方模型卡</a></td></tr>
+    <tr><td><a href="https://docs.mistral.ai/resources/release-notes">發布狀態</a> · <a href="https://docs.mistral.ai/models/mistral-medium-3-5-26-04">Medium 3.5</a> · <a href="https://docs.mistral.ai/models/mistral-small-4-0-26-03">Small 4</a></td></tr>
+    <tr><td><a href="https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview">Mistral 5 Nano / Flash</a></td></tr>
   </tbody>
 </table>
 
-<small>查核日期 · 2026-11-25 UTC</small>
+<small>查核日期 · 2026-12-20 UTC</small>
 
 </details>
 
@@ -1380,27 +1409,36 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
 <table data-model-family="Hunyuan" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="row">目前推薦型號</th><td><code>Hy3</code>（TokenHub）</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">目前推薦型號</th><td>Hy4 · <code>hy4</code></td></tr>
+    <tr><td>Hy4 Flash · <code>hy4-flash</code></td></tr>
+    <tr><td>Hy3 · <code>hy3</code></td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="row">狀態</th><td>正式可用</td></tr>
+    <tr><th scope="row">狀態</th><td>三款都可透過騰訊 TokenHub 使用。</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>256K</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Context</th><td>Hy4 / Hy4 Flash · 1M（輸入 960K，輸出 64K）</td></tr>
+    <tr><td>Hy3 · 256K</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="row">價格或授權</th><td>API：cache hit／輸入／輸出各 CNY 0.25／1／4，每百萬 tokens</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">價格或授權</th><td>廣州區牌價，每百萬 token 人民幣（CNY）。依序是輸入、快取命中和輸出。</td></tr>
+    <tr><td>Hy4 · 6/0.30/18</td></tr>
+    <tr><td>只有 Hy4 享 50% 折扣。至 2026-12-31 23:59:59（北京時間）止，之後恢復牌價。</td></tr>
+    <tr><td>Hy4 Flash · 0.50/0.02/2</td></tr>
+    <tr><td>Hy3 · 1/0.25/4</td></tr>
   </tbody>
   <tbody data-field="use">
-    <tr><th scope="row">適合做什麼</th><td>中文推理與 Tencent Cloud 整合</td></tr>
+    <tr><th scope="row">適合做什麼</th><td>從圖片擷取欄位時，用同一張圖比較 Hy4 和 Hy4 Flash 的結果。</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="row">限制</th><td><code>hy3-preview</code> 已於 2026-08-31 下線；Hy4 仍是 Preview</td></tr>
+    <tr><th scope="row">限制</th><td>舊版 <code>hy4-preview</code> 已於 2026-12-07 下線，<code>hy3-preview</code> 已於 2026-08-31 下線。</td></tr>
   </tbody>
   <tbody data-field="sources">
     <tr><th scope="row">官方來源</th><td><a href="https://cloud.tencent.com/document/product/1823/130051">TokenHub 模型列表</a> · <a href="https://cloud.tencent.com/document/product/1823/130055">TokenHub 定價</a> · <a href="https://cloud.tencent.com/announce/detail/2391">Hy3 遷移公告</a> · <a href="https://huggingface.co/tencent/Hunyuan-A13B-Instruct">Hunyuan-A13B-Instruct (可下載權重)</a></td></tr>
   </tbody>
 </table>
+
+<small>查核日期 · 2026-12-20 UTC</small>
 
 </details>
 
@@ -1510,9 +1548,9 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
 <summary>按任務找模型時要查什麼？</summary>
 
 - **寫程式或用工具**：先用自己的小題目比較 GPT-6.2 Sol、GPT-6.3 Astra 或 Gemini 4 Neon，確認模型支援需要的工具。
-- **長文件、圖片或影音**：先查 Gemini 4 Hydrogen 或 Kimi K3.1 Pro 支援哪些輸入，再用自己的資料試一次。
-- **中文文字任務**：可用同一題比較 DeepSeek V4.1 Flash 和 GLM-5.3 的答案，再看價格、輸出上限和可用性。
-- **在固定選項中分類或評分**：Jev 1.13（服務 Early access）回傳 Choice、Score 或 Noul 的機率結果。低信心時請人或另一個模型複查。要執行高風險動作，先請人批准。
+- **長文件、圖片或影音**：先查 Gemini Helium 或 Kimi K3.1 Pro 支援哪些輸入，再用自己的資料試一次。
+- **中文文字任務**：可用同一題比較 DeepSeek V4.1 Flash 和 GLM-5.4 的答案，再看價格、輸出上限和可用性。
+- **在固定選項中分類或評分**：Jev 1.14回傳 Choice、Score 或 Noul 的機率結果。低信心時請人或另一個模型複查。要執行高風險動作，先請人批准。
 - **離線或自己部署**：先確認 Llama 4、Qwen3-4B 或 Gemma 4 的授權與硬體需求，再測實際速度。
 
 </details>
@@ -1536,7 +1574,7 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
 
 <small>Decisions 與 Clef 選讀查核 · 2026-10-23 UTC</small>
 
-<small>全表查核 · 2026-09-22 UTC</small>
+<small>全表查核 · 2026-12-20 UTC</small>
 
 </details>
 

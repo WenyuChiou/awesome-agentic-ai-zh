@@ -598,14 +598,14 @@ pages:
           anchor: 练习-3iterative-refinement一次只改一件事
       completion:
         zh-TW:
-          heading: "✅ 進 Stage 3 前的自我檢查"
-          anchor: -進-stage-3-前的自我檢查
+          heading: "✅ 自我檢查：我準備好選下一步了嗎？"
+          anchor: -自我檢查我準備好選下一步了嗎
         en:
-          heading: "✅ Self-Check Before Stage 3"
-          anchor: -self-check-before-stage-3
+          heading: "✅ Self-Check: Am I Ready to Choose My Next Step?"
+          anchor: -self-check-am-i-ready-to-choose-my-next-step
         zh-Hans:
-          heading: "✅ 进入 Stage 3 前的自我检查"
-          anchor: -进入-stage-3-前的自我检查
+          heading: "✅ 自我检查：我准备好选下一步了吗？"
+          anchor: -自我检查我准备好选下一步了吗
       projects:
         zh-TW:
           heading: "🎯 精選 Projects"
@@ -1831,9 +1831,9 @@ pages:
         en: {heading: "Core Exercise 4: Deploy", anchor: core-exercise-4-deploy}
         zh-Hans: {heading: "核心练习 4：Deploy", anchor: 核心练习-4deploy}
       advanced-options:
-        zh-TW: {heading: "🧭 進階選修（入口保持可見）", anchor: -進階選修入口保持可見}
-        en: {heading: "🧭 Advanced Options (Keep the Entrances Visible)", anchor: -advanced-options-keep-the-entrances-visible}
-        zh-Hans: {heading: "🧭 进阶选修（入口保持可见）", anchor: -进阶选修入口保持可见}
+        zh-TW: {heading: "🧭 進階選修", anchor: -進階選修}
+        en: {heading: "🧭 Advanced Options", anchor: -advanced-options}
+        zh-Hans: {heading: "🧭 进阶选修", anchor: -进阶选修}
       optional-multi-agent:
         zh-TW: {heading: "選修 A：Multi-Agent 辯論", anchor: 選修-amulti-agent-辯論}
         en: {heading: "Option A: Multi-Agent Debate", anchor: option-a-multi-agent-debate}

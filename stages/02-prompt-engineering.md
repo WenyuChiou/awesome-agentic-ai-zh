@@ -124,7 +124,7 @@
 
 **完成條件**　第二次只回 `billing`。你能指出哪一句讓助手知道，這次只要回一個標籤嗎？
 
-> **練習預算**　本機 Path A 的 API 費用是 `$0`。雲端 Path B 用 Haiku 4.5，按用量計費。建議這題最多 `$0.05`，整章合計最多 `$0.10`。想換 Haiku 5.5，先看下方升級說明。
+> **練習預算**　本機 Path A 的 API 費用是 `$0`。雲端 Path B 用 Haiku 4.5，按用量計費。建議這題最多 `$0.05`，整章最多 `$0.10`。改用 Haiku 5.5 前請先看升級說明。
 
 <details markdown="1">
 <summary>用 Python 執行：本機 Ollama 或雲端 Anthropic</summary>
@@ -151,7 +151,7 @@ print(reply.choices[0].message.content)
 
 **Path B — Anthropic**
 
-> **雲端範例相容性**：現有 Anthropic 範例刻意保留 **Haiku 4.5 相容性基準**，不代表最新或最低價模型。改用固定 ID `claude-haiku-5-5` 前，先依 [Haiku 5.5 遷移指南](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide) 調整程式，不能只換 model ID：處理預設 adaptive thinking（自適應思考）、依 `type == "text"` 擷取文字、移除 `temperature`／`top_p`／`top_k`，並重新計算 tokens、輸出上限與預算。工具迴圈須原樣保留 thinking 區塊並只追加歷史；離線測試通過不代表已驗證真實模型品質。
+第一次練習請照下面的 Haiku 4.5 範例跑。想換 Haiku 5.5，先看程式下方的升級說明。
 
 ```python
 from anthropic import Anthropic
@@ -168,6 +168,13 @@ reply = client.messages.create(
 )
 print(reply.content[0].text)
 ```
+
+</details>
+
+<details markdown="1">
+<summary>想換 Haiku 5.5？先調整程式和預算</summary>
+
+> **雲端範例相容性**：現有 Anthropic 範例刻意保留 **Haiku 4.5 相容性基準**，不代表最新或最低價模型。改用固定 ID `claude-haiku-5-5` 前，先依 [Haiku 5.5 遷移指南](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide) 調整程式，不能只換 model ID：處理預設 adaptive thinking（自適應思考）、依 `type == "text"` 擷取文字、移除 `temperature`／`top_p`／`top_k`，並重新計算 tokens、輸出上限與預算。工具迴圈須原樣保留 thinking 區塊並只追加歷史；離線測試通過不代表已驗證真實模型品質。
 
 </details>
 
@@ -406,14 +413,16 @@ python starter.py
 
 </details>
 
-## ✅ 進 Stage 3 前的自我檢查
+<a id="-進-stage-3-前的自我檢查"></a>
+
+## ✅ 自我檢查：我準備好選下一步了嗎？
 
 - [ ] 小安只說「我先看看」，我能讓助手先問清楚。
 - [ ] 我能用自己的話說出提示詞的四格。
 - [ ] 我能說明第二輪多了什麼，為什麼第三輪要跟第一輪比。
 - [ ] 我知道什麼時候該改寫要求，什麼時候該先找資料。
 
-**接下來想做什麼？**　想繼續用現成的助手，還是想自己寫一個？如果你想知道助手怎麼查到台北現在的氣溫，可以直接去 Stage 3。
+**選一件你想做的事，接著練習。**
 
 - 用現成的助手辦事 → [比對兩個人的空檔，決定能讓助手做什麼](../branches/for-everyday-users.md#agent-permissions)。
 - 用終端機改檔案 → [到 A1 改一行，再還原](../tracks/cli/A1-cli-intro.md)。

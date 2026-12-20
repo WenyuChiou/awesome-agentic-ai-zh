@@ -4,9 +4,9 @@
 
 > [← Stage 5 — Track A 核心](../../stages/05-claude-code-ecosystem.zh-Hans.md#-进入条件与阅读路径) · **Track A: CLI Power User** 第 3 站（核心最后一站）
 
-在 A2，你查过讲义的链接。到了 Stage 5，你帮同学找出说明里漏掉的一步。现在小安又改了链接。下次换人改，谁会记得再查一次？
+A2 查过讲义链接，Stage 5 找出说明漏掉的步骤。小安又改了链接。下次谁会记得查？
 
-**先在手机上试。** 把下面整段贴进聊天 App。`README.md` 是活动说明，`Handout` 是讲义。
+**把整段粘贴到聊天 App。** `README.md` 是活动说明，`Handout` 是讲义。
 
 ```text
 活动说明改了两次。
@@ -27,7 +27,7 @@ notes.md
 
 **第一版找不到 `handout.md`，第二版找得到 `notes.md`。** 没有清单，只能说“无法确认”。知道文件在，也还不知道内容对不对。
 
-想让每次修改都有人提醒？在 [GitHub](../../stages/00-foundations.zh-Hans.md) 提出**合并请求（Pull Request，PR）**，请同学先看过修改。下面会让 GitHub 在收到修改时自动查一次。
+在 [GitHub](../../stages/00-foundations.zh-Hans.md) 提出**合并请求（Pull Request，PR）**，请同学审查，让 GitHub 自动检查每次修改。
 
 ## 📌 学习目标
 
@@ -39,10 +39,10 @@ notes.md
 ## 🧩 先认识三个核心词
 
 - **模型上下文协议（Model Context Protocol，MCP）** 像共用插座，让助手接上工具。提供工具的程序叫 **MCP 服务器**。这次只让它读一个文件夹。
-- **持续集成（Continuous Integration，CI）** 像每次交作业先查有没有漏页。这里用 **GitHub Actions** 按你写好的步骤自动检查，把结果放进**运行摘要**，由人决定是否合并。
+- **持续集成（Continuous Integration，CI）** 每次修改都会自动检查。这里用 **GitHub Actions** 查链接，由人看**运行摘要**决定是否合并。
 - **可观测性（Observability）** 让你从记录查出哪一步出了问题。这次要分清“找不到讲义”和“检查根本没跑完”。
 
-CLI-9 是独立练习。只想试自动检查，可以先到 [CLI-10](#cli-10)，不用先接 MCP。
+想先试自动检查？[CLI-10](#cli-10) 不用接 MCP。完成终端课程前要回来做 [CLI-9](#cli-9)，确认工具拒绝读取练习文件夹外的文件。
 
 ## 先走安全阶梯
 
@@ -446,4 +446,4 @@ git status --short
 - [ ] 我知道何时填“不适用”，何时填“未确认”。
 - [ ] 同学能重做两次检查。助手检查前后，文件没有被改动。
 
-五项都通过就完成 Track A 核心。建议到 [Stage 8](../../stages/08-agent-interfaces.zh-Hans.md) 学浏览器、电脑与沙箱的操作界线，认识 Playwright MCP。也可以直接做 [Track A Capstone](../../CAPSTONE.zh-Hans.md#track-a-project)。想自己写 Agent，再看 [Stage 3](../../stages/03-tool-use-and-hello-agent.zh-Hans.md)。
+五项都通过，就完成 Track A 的终端课程，可以直接做 [Track A Capstone](../../CAPSTONE.zh-Hans.md#track-a-project)。想让助手操作网页或电脑，建议选修 [Stage 8](../../stages/08-agent-interfaces.zh-Hans.md)，了解沙箱的限制和 Playwright MCP。想自己写 Agent，再看 [Stage 3](../../stages/03-tool-use-and-hello-agent.zh-Hans.md)。

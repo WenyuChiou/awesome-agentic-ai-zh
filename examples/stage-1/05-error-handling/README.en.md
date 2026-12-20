@@ -104,7 +104,7 @@ The two SDKs use nearly identical class names; the retry logic is **fully backen
 
 1. **Blindly retry every exception** — you'll retry `AuthenticationError` 4 times for nothing. The RETRIABLE whitelist is the heart of this pattern
 2. **No jitter** — 1000 workers rate-limited together, all retry after 1s, hit the limit again → deadlock. Add `random.uniform(0, 0.3)` to spread them
-3. **`max_attempts` too high** — 8 retries = 1+2+4+8+16+32+64+128 = 255s, user gave up long ago. `max_attempts=4` usually suffices
+3. **Add up the wait time.** Here `max_attempts=4` includes the first attempt, so you get at most 3 retries. If you allowed 8 retries and doubled the delay each time starting at 1 second, you’d wait `1+2+4+8+16+32+64+128 = 255` seconds before adding any random delay (jitter).
 4. **No attempt-count metric** — production must emit retry-count metrics; alert above threshold
 5. **Ignoring `Retry-After`** — rate-limit responses include this header; SDKs handle it automatically, but a custom wrapper shouldn't ignore the hint
 

@@ -244,9 +244,13 @@
 
 ## 3. Memory / Retrieval / RAG
 
-### Memory（记忆）— 两种正交分类轴
+<a id="memory记忆-两种正交分类轴" name="user-content-memory记忆-两种正交分类轴"></a>
 
-**Memory** 是把以后还要用的信息写入某个存储层，再在需要时读回。可以按照保存时间分成短期／长期，也可以按照内容分成 episodic、semantic、procedural；这是两条不同分类轴。
+### Memory（记忆）— 要记多久？要记什么？
+
+**记忆（Memory）**让助手存下信息，之后再取用。短期记忆用在这次对话，长期记忆下次还能用。
+
+查过星光馆是经验（episodic），喜欢短答是偏好（semantic），先查公告再核对时间是做法（procedural）。三种都能选择保留多久。
 
 ### RAG（Retrieval-Augmented Generation）
 
