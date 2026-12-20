@@ -8,7 +8,7 @@ Format: `YYYY-MM-DD · category · 1-line summary (commit-sha)`.
 
 ## 2026-12-20
 
-- **新手學習路線** · 統一三語首頁、進度表、書本版和各章入口。用現成 App 也能走 Track A，終端機是延伸練習。說明 Track 和練習裡的 Path 有何不同，補上 Stage 2 的分流，釐清 Stage 8 對兩條路線的要求。
+- **新手學習路線** · 統一三語首頁、進度表、書本版和各章入口。用現成 App 也能走 Track A，終端機是延伸練習。說明 Track 和練習裡的 Path 有何不同，補上 Stage 2 的分流，釐清 Stage 8 對兩條路線的要求。同步修正設計文件，讓 PR 初評能辨認工具教學 Skill 放在 `translations/` 的兩份譯本。
 - **教材與結業練習** · 先設定助手的權限，再請它預演。補上第一個程式的檔名、向量長度與記憶的例子，修正除以零的說明，移除過時的程式行數與缺乏來源的使用比例。三語報價練習包都提醒讀者保留 `0900.xlsx` 和 `1100.xlsx`，繼續更新同一份 `work.xlsx`。
 - **Stage 1 與 A1** · 複查 18 個模型家族。區分 Gemini Helium 在 Antigravity 和 API 的用量，標出 Gemini 3.8 Flash 與快取費率的生效日，修正 Gemma 4 授權。更新 DeepSeek Flash 1214、Jev、Muse、Hy4、MiniMax M4 Highspeed、Mistral 5 Nano／Flash 的版本、價格或取得方式。同步更新查核清單與測試。
 

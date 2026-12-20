@@ -269,7 +269,7 @@ After the exercises, choose the problem you want to solve.
 
 ### [Agent Memory: save only what is useful, permitted, and removable](../resources/agent-memory.en.md)
 
-**What should carry over to a new chat?** Your preference for short answers is **Semantic Memory**. Remembering your last search for Starlight Museum is **Episodic Memory**. Knowing to find the notice first and then check the hours is **Procedural Memory**.
+**What should carry over to a new chat?** Your preference for short answers is **Semantic Memory**. Remembering your last search for Starlight Museum is **Episodic Memory**. **Procedural Memory** is knowing how. For example, find the notice, then check the hours.
 
 Learn to update and delete memories, expire old information and keep users’ data separate.
 
