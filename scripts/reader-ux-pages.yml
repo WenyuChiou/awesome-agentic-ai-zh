@@ -397,9 +397,9 @@ pages:
       zh-Hans: stages/01-llm-basics.zh-Hans.md
     max_visible_chars:
       # Reviewed meeting example, comparison and stand-alone inference prompt.
-      # Pin actual visible totals. Advanced training methods stay optional.
+      # Preserve the English reading limit. Advanced training methods stay optional.
       zh-TW: 9123
-      en: 15551
+      en: 14781
       zh-Hans: 9178
     max_open_details: 1
     required_visible_sections:

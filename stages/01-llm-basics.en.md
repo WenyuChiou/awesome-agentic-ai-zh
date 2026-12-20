@@ -115,9 +115,9 @@ The model answered “Tuesday afternoon.” Did it know everyone’s schedules o
 
 Both “free time” and “class” would make sense.
 
-Suppose the original sentence is “On Tuesday afternoon, I have free time.” During training, the model uses the words so far to predict the next token.
+In “On Tuesday afternoon, I have free time,” the model uses the text so far to predict the next token.
 
-The training program checks the prediction against the original text. It adjusts the numbers that shape the predictions, called **weights**.
+The training program checks that guess against the text and adjusts the numbers behind predictions, called **weights**.
 
 **Pre-training** gives the model this kind of practice on large amounts of text. The pretrained **Base Model** can now continue a passage.
 
@@ -132,9 +132,9 @@ You ask, “When are all three free? Answer in one sentence.” Which reply help
 | Continues the dialogue | Mei says, “What time should we meet?” |
 | Answers your question | All three are free Tuesday afternoon. |
 
-During **Post-training**, developers can give examples and feedback. A model trained to follow instructions is an **Instruct Model**.
+**Post-training** can use examples and feedback. An **Instruct Model** learns to follow instructions.
 
-**Fine-tuning** adjusts the weights through further training on specific examples. It can be part of post-training.
+**Fine-tuning** updates weights using specific examples. It can be part of post-training.
 
 <!-- model-view:4-5 -->
 
@@ -196,22 +196,22 @@ For more, read the optional [Model training guide](../resources/model-training-g
 
 ## How does an agent do work?
 
-Mei and Wen can meet on Wednesday morning. An only mentioned Tuesday afternoon. What can you do while you wait?
+Mei and Wen are free Wednesday morning. An mentioned only Tuesday afternoon. What next?
 
-If An shared his calendar with you, look for an open slot. Then ask if it works for him.
+If An shared his calendar, find a free slot and ask him to confirm.
 
-An **AI agent** can help. Give it a goal. It decides what to do next and can use tools to help.
+Give an **AI agent** a goal. It can choose the next step and use tools.
 
 **Whose calendar should it check?**
 
 - The **Model** reads the messages and suggests checking An’s calendar for Wednesday morning.
-- The **Harness** is the software that runs the check. It verifies the connection and permissions, stopping if either is missing. Otherwise, it returns the open slots to the model.
+- The **Harness** is software that checks access, stopping if it lacks permission or a connection. It returns free slots to the model.
 
 That’s **Model + Harness** at work. Even without access, the agent can draft a question for An.
 
 **Does a free calendar slot mean we can book it?**
 
-Try this in your usual assistant. The sample includes a calendar result.
+Try this mock calendar result in your assistant.
 
 ```text
 Use only this mock data.
@@ -231,27 +231,27 @@ schedule a meeting.
 
 > An, would Wednesday morning from 10 to 11 work for a meeting?
 
-An open slot doesn’t mean An can make it. Wait for his reply before deciding whether to meet.
+A free slot isn’t a yes. Wait for An’s reply.
 
-**Check permission before acting.** You asked for a draft. The agent needs your separate approval to send an invitation.
+**Check permission before acting.** You asked for a draft. Sending it needs separate approval.
 
 **What did you use on the right of the diagram?**
 
-Your **Prompt** describes the task. **Tools** let the agent take actions like checking a calendar.
+Your **Prompt** sets the task. **Tools** let agents take actions like checking a calendar.
 
-**Memory** can save information such as your preference for mornings. Ask “How much notice does our company require for meetings?” and the agent can look up the policy before answering. That’s **Retrieval-Augmented Generation (RAG)**.
+**Memory** stores information like your preference for mornings. How much notice does a meeting need? Looking up company policy to answer is **Retrieval-Augmented Generation (RAG)**.
 
 ![From data through pre-training and post-training to inference. The right panel lists the prompt, RAG, memory, tools, and harness used in an agent system.](../resources/diagrams/model-lifecycle-to-agent.en.png)
 
-The left side shows how a model learns and answers. The right side shows tools and features an assistant can use. One calendar lookup usually does not change the model's weights.
+On the left, the model learns and replies. On the right, the assistant uses tools. A calendar lookup usually leaves the model’s weights unchanged.
 
-Want to see how code connects to a tool? [Try the weather lookup in Stage 3](./03-tool-use-and-hello-agent.en.md).
+[See how code checks the weather in Stage 3](./03-tool-use-and-hello-agent.en.md).
 
 <a id="what-are-some-common-types-of-ai-agents" name="user-content-what-are-some-common-types-of-ai-agents"></a>
 
 ### What can an agent help you do?
 
-Scheduling a meeting is one use of a personal assistant. With a different task, the same kind of assistant can help in other ways.
+The same assistant can help with more than meetings.
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Four common uses for AI agents" markdown="1">
 
@@ -273,11 +273,11 @@ Scheduling a meeting is one use of a personal assistant. With a different task, 
 - [Exercise 1 · Local Ollama](#user-content-practice-1-local) runs on your computer with no model API fees.
 - [Exercise 1 · Anthropic cloud](#user-content-practice-1-cloud) needs an API key. Check prices first.
 
-Get one answer first. [Look up specs](#user-content-model-reference) when you want to switch models.
+Get a reply, then [check specs](#user-content-model-reference) to switch models.
 
 ## 🚪 Entry Conditions
 
-Local Ollama does not need a cloud key. For your first Python run, you can try [the small tool in Stage 0](00-foundations.en.md#first-local-exercise).
+Ollama needs no cloud key. New to Python? [Try Stage 0](00-foundations.en.md#first-local-exercise).
 
 <details markdown="1">
 <summary>What do I need to install, and how much time and money will it take?</summary>
@@ -293,7 +293,7 @@ Each local model API call costs $0, though it still uses electricity and time. C
 
 ## 📚 Required Reading
 
-Read 1–3 first. Keep 4–7 for questions that come up later.
+Start with 1–3. Use 4–7 as needed.
 
 1. [OpenAI: How models learn](https://openai.com/policies/how-chatgpt-and-our-foundation-models-are-developed/) — How does training data affect a model?
 2. [Google: Adjusting language models](https://developers.google.com/machine-learning/crash-course/llm/tuning) — What is the difference between prompting, fine-tuning, and distillation?
@@ -608,7 +608,7 @@ An: Let me check. I’ll reply
 later.
 ```
 
-**Check the result** Mei and Wen can meet. An hasn’t confirmed. A summary saying all three can meet misses the point.
+**Check the result** Mei and Wen can meet. A good summary says An hasn’t confirmed.
 
 To build a summarizer, pick 3–5 texts you can use. List the facts each summary needs.
 
@@ -629,7 +629,7 @@ To build a summarizer, pick 3–5 texts you can use. List the facts each summary
 
 **Learning resources**
 
-Start with the official examples if you want to write code. For a closer look at training, pick a Chinese tutorial or an English course. Stars show how strongly this map recommends each resource.
+For code, try the official examples. For training, pick a Chinese tutorial or English course. Stars show our recommendations.
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Learning resources" data-stage-projects="true">
 <table align="center">
@@ -668,7 +668,7 @@ Start with the official examples if you want to write code. For a closer look at
 
 ### Exercise 4: Cross-Provider Comparison
 
-**Outcome** Give the same question to different models and see who misses the point and who follows your requested format. One question can’t rank models.
+**Outcome** Ask each model the same question. Check the answer and format. One question can’t rank models.
 
 **Budget** Local cost is $0 per run and for the chapter. Run each cloud provider once and pay according to its token usage. To compare 3–5 sets of questions, add the cost of each set.
 
@@ -690,7 +690,7 @@ Look at the prompt, model, settings, answer, and token counts together. Record w
 
 ### Exercise 5: Error Handling
 
-**Outcome** A retry can help after a network hiccup. It can’t fix a wrong key. Teach your program the difference.
+**Outcome** Retry after a network hiccup. If the key is wrong, stop and fix it.
 
 **Budget** Local and simulated tests cost $0. For a cloud test, start with 1–2 runs and add the actual cost of each.
 
@@ -779,7 +779,7 @@ You can also try [LM Studio](https://lmstudio.ai) or [vLLM](https://github.com/v
 
 ### Look up model specifications
 
-Want to know whether your computer can run a model, or how much another cloud model will cost? Expand the table below and select a model for details.
+Expand the table and pick a model to check local requirements or cloud prices.
 
 <details markdown="1">
 <summary>🌐 Complete 18-family table (official specification entries)</summary>
