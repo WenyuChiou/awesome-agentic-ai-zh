@@ -2,6 +2,9 @@
 
 from pathlib import Path
 import re
+import shutil
+import subprocess
+import sys
 from unicodedata import east_asian_width
 
 import markdown
@@ -12,6 +15,16 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def render_lesson(suffix, tmp_path):
+    text = (ROOT / f"resources/study-plan{suffix}.md").read_text(encoding="utf-8")
+    cfg = load_config(str(ROOT / "mkdocs.yml"), docs_dir=str(tmp_path))
+    return text, markdown.markdown(
+        text,
+        extensions=cfg["markdown_extensions"],
+        extension_configs=cfg["mdx_configs"],
+    )
+
+
 @pytest.mark.parametrize("suffix", ["", ".zh-Hans", ".en"])
 def test_study_plan_is_readable_without_scripting(suffix, tmp_path):
     name = f"resources/study-plan{suffix}.md"
@@ -19,13 +32,7 @@ def test_study_plan_is_readable_without_scripting(suffix, tmp_path):
         home = (ROOT / f"{entry}{suffix}.md").read_text(encoding="utf-8")
         assert f"]({name})" in home.split('<a id="course-map">')[0].split("<details")[0]
 
-    text = (ROOT / name).read_text(encoding="utf-8")
-    cfg = load_config(str(ROOT / "mkdocs.yml"), docs_dir=str(tmp_path))
-    html = markdown.markdown(
-        text,
-        extensions=cfg["markdown_extensions"],
-        extension_configs=cfg["mdx_configs"],
-    )
+    text, html = render_lesson(suffix, tmp_path)
     assert "<details" not in html
     guide, instructions = html.split("</div>", 1)
     for key in ("goal", "level", "time", "unit", "step", "after", "today", "next", "done", "notes",
@@ -90,3 +97,71 @@ def test_resume_links_and_weekly_report_order(suffix):
     weekly = text.split("C8:C11", 1)[1].split("1100.xlsx", 1)[0]
     for cell, ids in (("E8", "E02 + E08"), ("E9", "E10 + E18"), ("E10", "E07 + E16")):
         assert f"{cell}　`{ids}`" in weekly
+
+
+@pytest.mark.parametrize("suffix", ["", ".zh-Hans", ".en"])
+def test_planner_in_chromium(suffix, tmp_path):
+    """Run the real planner on the rendered lesson in a disposable browser profile."""
+    browser = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chrome")
+    if not browser and sys.platform == "win32":
+        browser = shutil.which(r"C:\Program Files\Google\Chrome\Application\chrome.exe")
+    if not browser:
+        pytest.skip("Requires Chrome or Chromium")
+
+    page = tmp_path / "lesson.html"
+    _, lesson = render_lesson(suffix, tmp_path)
+    script = (ROOT / "docs/javascripts/study-plan.js").read_text(encoding="utf-8")
+    page.write_text(
+        '<!doctype html><meta charset="utf-8"><article class="md-typeset">'
+        + lesson + "</article><script>" + script + "</script>"
+        + """
+        <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+          try {
+            const card = document.querySelector(".study-card");
+            const [, start, time] = card.querySelectorAll("select");
+            const [today, next] = card.querySelectorAll("button");
+            const third = document.querySelector(".study-guide > ol li:nth-child(3)").textContent.trim();
+            let copied;
+            const clipboard = { writeText: async text => { copied = text; } };
+            Object.defineProperty(navigator, "clipboard", {value: clipboard});
+
+            time.selectedIndex = 1;
+            start.selectedIndex = 2;
+            start.dispatchEvent(new Event("change", {bubbles: true}));
+            today.click();
+            await Promise.resolve();
+            const result = card.querySelector(".study-result");
+            if (result.querySelector("ol").start !== 3 || !copied.includes(third) ||
+                !result.querySelector("strong").textContent.includes("10 ")) throw Error("standalone step");
+
+            start.selectedIndex = 0;
+            start.dispatchEvent(new Event("change", {bubbles: true}));
+            const note = card.querySelector("textarea:not([readonly])");
+            note.value = "my note";
+            note.dispatchEvent(new Event("input"));
+            next.click();
+            await Promise.resolve();
+            if (!copied.includes(third) || !copied.includes(note.value) ||
+                result.querySelectorAll("li").length !== 2) throw Error("resume");
+
+            clipboard.writeText = async () => { throw new Error("denied"); };
+            next.click();
+            await Promise.resolve();
+            const manual = card.querySelector("textarea[readonly]");
+            if (manual.hidden || manual.value !== copied || manual.selectionStart !== 0 ||
+                manual.selectionEnd !== copied.length) throw Error("fallback");
+            document.body.textContent = "planner passed";
+          } catch (error) {
+            document.body.textContent = "planner failed: " + error;
+          }
+        });
+        </script>""",
+        encoding="utf-8",
+    )
+    run = subprocess.run(
+        [browser, "--headless", "--no-first-run", "--disable-background-networking",
+         f"--user-data-dir={tmp_path / 'profile'}", "--dump-dom", page.as_uri()],
+        capture_output=True, timeout=30, check=True,
+    )
+    assert b"<body>planner passed</body>" in run.stdout, run.stdout[-800:]
