@@ -38,7 +38,7 @@ It’s Thursday, December 17, in Taipei. Open `work.xlsx`. Find last week’s pr
 
 Open your usual assistant, such as [Meta Muse](https://about.fb.com/news/2026/11/muse-is-rolling-out-to-more-people-around-the-world-muse-does-the-work-you-stay-in-control/). Start with the Comparison tab and the first batch.
 
-- **Text only?** Copy cells B7 through R10 (`B7:R10`) from Excel and paste their contents into the chat. Then paste emails E08 and E10. Add the remaining messages and the text of both quotes in small groups. Keep the IDs. Finish with “That’s the first batch.”
+- **Text only?** Paste cells B7 through R10 (`B7:R10`) from the Comparison tab, then emails E08 and E10. Paste the rest 3 to 4 at a time, keeping the IDs. Add the text of both quotes. Ask the assistant to list the IDs it received. Check them against the folder. Once all 12 emails (E01 through E12) and both quotes (Q17 and Q28) are there, say “That’s the first batch.”
 - **File uploads?** Use the 12 messages in `batch-1` and both quotes in `attachments`. Keep the rest of the kit aside. It contains the second batch and the answers.
 - **Already connected to email?** Use practice data only. Use a chat or test account without mailbox access.
 
@@ -81,7 +81,7 @@ In a chat app, **there’s no approval button to look for**. You decide which ce
 - **Comparison**　Enter 1 drive per pack at 85 plus 300 shipping for A. For B, enter 10 per pack at 800 and 0 shipping. Add sources and times. Record public prices separately, 95 for A and 88 for B. Leave C blank.
 - **Quote history**　Keep A’s original offer. Add version 2 for A and version 1 for B. Skip forwards.
 - **Open items**　Note what to ask B about arrival and what’s missing from C.
-- **Weekly report**　Keep the rows in A, B, C order. Put progress in column D and email IDs in E. Keep the formulas in C8:C11. Start with delivery, then say what needs checking.
+- **Weekly report**　A goes in row 8, B in row 9 and C in row 10. In column D, say whether delivery is on time and what you still need to ask. Put email IDs in column E. Keep the formulas in C8:C11.
 
 Keep the formulas in columns I through K and the delivery note in O. Save, reopen and check the totals. Copy the 9 am version to `0900.xlsx`, then keep working in `work.xlsx`. [Compare with round one](examples/capstone/quotation-review/materials/en/reference/round-1.xlsx)
 
@@ -95,7 +95,15 @@ List the tab, old value, new value and email ID for each change.
 Skip unchanged cells. Revise the three-line report. Don’t save or send it yet.
 ~~~
 
-In E18, B guarantees delivery by 16:00 Friday. Update B’s delivery terms, source, check time and open items. C still hasn’t sent a quote. Add E16 to D10 in Open items. In Weekly report, set E10 to E07 + E16. **Keep all amounts as they were and leave the three rows of quote history intact.** Check your work and update the report.
+In E18, B guarantees delivery by 16:00 Friday. Update B’s delivery terms, source, check time and open items. C still hasn’t sent a quote. Add E16 to D10 in Open items. **Keep all amounts as they were and leave the three rows of quote history intact.**
+
+**In Excel, keep the order A, B, C.** On the Weekly report tab, update the status in column D and check the email IDs in column E.
+
+- A · E8　`E02 + E08`
+- B · E9　`E10 + E18`
+- C · E10　`E07 + E16`
+
+**When you brief your manager, lead with your recommendation.** This time that’s B. The summary below is for your manager. Don’t paste it into the spreadsheet in this order.
 
 > B guarantees delivery by 4 pm Friday for 9,600. I recommend B, pending your approval.
 >

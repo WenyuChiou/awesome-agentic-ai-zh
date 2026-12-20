@@ -131,9 +131,11 @@ On your phone, reuse one prompt for [two notices](../tracks/cli/A2-cli-workflow.
 
 **Optional · Connect your calendar**
 
-For real calendars, check [connector permissions](https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt). Use read-only access or paste anonymous time slots.
+Check [calendar permissions](https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt). Use read-only access.
 
-Set an **Approval Gate** in the tool before sending, publishing, deleting or paying. A prompt alone cannot enforce it.
+Set an **Approval Gate** before sending, publishing, deleting or paying. A prompt alone can’t enforce it.
+
+Missing either setting? Stay disconnected. Paste the two fictional time slots and ask for a draft only.
 
 **Claude Duet** keeps working in the background. In Taiwan and other supported regions, it works on Pro, Max, Ultra, and enabled Team plans. Disconnecting an app **does not automatically delete memory**. Try fictional data first. ([Access and data limits](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet))
 

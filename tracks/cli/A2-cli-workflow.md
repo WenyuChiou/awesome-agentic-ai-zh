@@ -349,7 +349,7 @@ git diff --no-ext-diff HEAD
 <summary>助手沒照做，先查哪裡？</summary>
 
 - **沒讀到規則**　檢查檔名和開啟的資料夾，重開對話。規則太多時，把偶爾才用的步驟移到操作卡。
-- **找不到操作卡**　核對 `SKILL.md` 大小寫、資料夾和開頭的兩個欄位，照官方文件啟用。Claude Code 的舊專案可能還有 `.claude/commands/`，新練習用 Skill。
+- **找不到操作卡**　先核對資料夾和 `SKILL.md` 的大小寫。再看檔案開頭的 `name`（卡片名稱）和 `description`（什麼時候用）。照工具的官方說明啟用。Claude Code 的舊專案可能還有 `.claude/commands/`，這裡用 Skill。
 - **換助手就失效**　查新工具支援的欄位和權限。若不能唯讀，改成自己逐項核對。
 </details>
 

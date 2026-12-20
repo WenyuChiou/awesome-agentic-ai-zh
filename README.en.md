@@ -39,12 +39,12 @@ Explore [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-pro
 <thead><tr><th scope="col" width="130">Your choice</th><th scope="col">First step</th></tr></thead>
 <tbody>
 <tr><td><strong>A · Use one</strong></td><td>Use an app like <a href="https://muse.ai/">Meta Muse</a> to <a href="branches/for-everyday-users.en.md#-first-exercise-turn-a-fictional-message-into-a-checkable-reminder">draft a reminder from a message</a> (no code).</td></tr>
-<tr><td><strong>B · Build one</strong></td><td>Building an assistant or workflow? If you know Python, start in <a href="stages/01-llm-basics.en.md">Stage 1</a> by asking a model a question.</td></tr>
+<tr><td><strong>B · Build one</strong></td><td>New to coding a workflow? <a href="stages/00-foundations.en.md#expense-practice">Make an expense tracker in Stage 0</a>. Know Python? In <a href="stages/01-llm-basics.en.md">Stage 1</a>, ask a model a question in code.</td></tr>
 </tbody>
 </table>
 </div>
 
-- Stage 0: [Track expenses in chat](stages/00-foundations.en.md#expense-practice) or [run the Python example](stages/00-foundations.en.md#first-local-exercise).
+- [Run the Stage 0 Python example](stages/00-foundations.en.md#first-local-exercise).
 - [Ask AI for a study plan that fits your schedule.](resources/study-plan.en.md)
 
 <details markdown="1">

@@ -141,4 +141,6 @@ fictional meeting note：“团队决定周五先发布说明页。小林会整�
 - [ ] 使用私人数据（Private Data）前，我会先查规定和权限。要写入外部系统时，我会让流程停下来等人批准（Approval Gate）。
 - [ ] 我知道这次要用哪个工具，也知道哪些可以先不装。
 
+**想用手机接着练吗？** 从刚才的会议记录里挑一件待办事项，[请助手写成提醒草稿](./for-everyday-users.zh-Hans.md#reminder-practice)。原文没写截止时间，就先留空。想试试怎么核对多封邮件？接着做[报价项目](../CAPSTONE.zh-Hans.md#track-a-project)。
+
 想接自己的工具？看 [Stage 5.2 — MCP](../stages/05-claude-code-ecosystem.zh-Hans.md#52--mcpmodel-context-protocol-基础)。想让工作中断后能接着做？看 [Stage 7](../stages/07-multi-agent-production.zh-Hans.md)。想自己写程序或检查代码？看[开发者路线](./for-developer.zh-Hans.md)。

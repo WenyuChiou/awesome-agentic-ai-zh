@@ -141,4 +141,6 @@ Stars are this project’s teaching-fit ratings, not GitHub stars. Ask an admini
 - [ ] I check policies and permissions before using private data. Before writing to an external system, I make the workflow wait for human approval at an approval gate.
 - [ ] I know which tool I need for this task and which ones I can skip.
 
+**Want to keep going on your phone?** Pick a task from the meeting notes and [ask for a reminder draft](./for-everyday-users.en.md#reminder-practice). Leave the due date blank if the notes don’t give one. To practice checking several emails, try the [quote comparison project](../CAPSTONE.en.md#track-a-project).
+
 To connect a custom tool, see [Stage 5.2 — MCP](../stages/05-claude-code-ecosystem.en.md#52--mcp-model-context-protocol--foundation). To resume interrupted work, see [Stage 7](../stages/07-multi-agent-production.en.md). To write or review code, follow the [Developer path](./for-developer.en.md).

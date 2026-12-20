@@ -1863,6 +1863,7 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
   font: inherit;
   min-height: 44px;
   padding: .35rem .5rem;
+  scroll-margin-block: 5rem 1rem;
   width: 100%;
 }
 .study-controls select { font-size: max(16px, .76rem); font-weight: 400; margin-top: .2rem; }
@@ -1875,6 +1876,14 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
   color: var(--aaz-button-ink);
   font-weight: 700;
 }
+.study-handoff {
+  border-top: 1px solid var(--aaz-line);
+  margin-top: .85rem;
+  padding-top: .65rem;
+}
+.study-handoff label { display: block; margin: .25rem 0 .45rem; }
+.study-handoff label textarea { display: block; font-size: max(16px, .76rem); height: 4.2rem; }
+.study-handoff button { background: var(--aaz-card); border-color: var(--aaz-rail); color: var(--aaz-link); }
 .md-typeset .study-result {
   background: var(--aaz-card);
   border-inline-start: .18rem solid var(--aaz-track-a-edge);
@@ -1882,6 +1891,7 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
   padding: .7rem;
 }
 .md-typeset .study-result :is(p, ol) { margin: .35rem 0 0; }
+.md-typeset .study-card .study-scope { font-size: .75rem; margin-block: .4rem; }
 .md-typeset .study-card [role="status"] { color: var(--aaz-muted); font-size: .72rem; margin: .45rem 0 0; }
 @media (max-width: 56em) {
   .study-controls { grid-template-columns: minmax(0, 1fr); }

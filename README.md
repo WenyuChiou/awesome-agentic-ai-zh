@@ -39,12 +39,12 @@
 <thead><tr><th scope="col" width="130">你的選擇</th><th scope="col">第一步</th></tr></thead>
 <tbody>
 <tr><td><strong>A · 直接使用</strong></td><td>打開 AI App（例如 <a href="https://muse.ai/">Meta Muse</a>），試著<a href="branches/for-everyday-users.md#-第一個練習把虛構訊息變成可核對的提醒">把訊息整理成提醒草稿</a>，免寫程式。</td></tr>
-<tr><td><strong>B · 自己打造</strong></td><td>想做個人助手或設計自己的工作流程？會 Python 就從 <a href="stages/01-llm-basics.md">Stage 1</a> 開始，先問模型一個問題。</td></tr>
+<tr><td><strong>B · 自己打造</strong></td><td>想做助手或設計工作流程，沒寫過程式也可以。先在 <a href="stages/00-foundations.md#expense-practice">Stage 0 做個記帳本</a>。會一點 Python？直接到 <a href="stages/01-llm-basics.md">Stage 1</a>，寫幾行程式問模型一個問題。</td></tr>
 </tbody>
 </table>
 </div>
 
-- 第一次用 AI 做工具？在 [Stage 0 做個記帳本](stages/00-foundations.md#expense-practice)。想寫程式也可以[試跑 Python 範例](stages/00-foundations.md#first-local-exercise)。
+- 想先試試 Python？[跟著 Stage 0 跑一次範例](stages/00-foundations.md#first-local-exercise)。
 - 不知道從哪一章開始？[請 AI 幫你排一份學習計畫](resources/study-plan.md)
 
 <details markdown="1">

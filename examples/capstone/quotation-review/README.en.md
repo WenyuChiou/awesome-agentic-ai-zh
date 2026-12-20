@@ -39,7 +39,7 @@ messages and web pages.
 
 [Download the practice kit with the emails and workbook](materials/en.zip)
 
-Try it on `reference/round-1.xlsx` and `batch-2` from the kit.
+Try the Skill with a copy of `reference/round-1.xlsx` and `batch-2` from the kit. Compare your result with `reference/round-2.xlsx`. The weekly report should now include E18 for B and E16 for C. The quote history should still have three entries.
 
 A Skill explains what to do. Your tools and account permissions control which messages the assistant can read and which files it can edit.
 

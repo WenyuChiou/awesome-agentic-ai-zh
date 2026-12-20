@@ -4,7 +4,7 @@
 
 > [← Stage 5 — Track A 核心](../../stages/05-claude-code-ecosystem.md#-進入條件與閱讀路線) · **Track A: CLI Power User** 第 3 站（核心最後一站）
 
-A2 查過講義連結，Stage 5 找出說明漏掉的步驟。小安又改了連結。下次誰會記得查？
+[A2](A2-cli-workflow.md#cli-6) 用 `review-changes` 查連結，Stage 5 查漏掉的步驟。小安又改了講義連結，誰來查？
 
 **把整段貼進聊天 App。** `README.md` 是活動說明，`Handout` 是講義。
 
@@ -25,7 +25,7 @@ notes.md
 只看這些文字，不要改檔。
 ```
 
-**第一版找不到 `handout.md`，第二版找得到 `notes.md`。** 沒有清單，只能說「無法確認」。知道檔案在，也還不知道內容對不對。
+**找不到 `handout.md`，改成 `notes.md` 就找到了。** 沒有清單就無法確認。檔案在，內容也可能有錯。
 
 在 [GitHub](../../stages/00-foundations.md) 提出**合併請求（Pull Request，PR）**，請同學審查，讓 GitHub 自動檢查每次修改。
 
@@ -60,7 +60,7 @@ notes.md
 - **環境**：一個沒有真實 secrets 的 demo repo；第一輪使用 GitHub-hosted Linux runner，較容易套用 sandbox。
 - **費用**：GitHub Actions、CLI 訂閱與模型 API 可能分開計費。執行前先看自己使用的方案，不要把別人的價格當成自己的價格。
 
-這裡只用 A2 的 `review-changes` 查連結。Stage 5 的 `readme-check` 查的是說明有沒有漏掉步驟。
+這裡只用 [A2](A2-cli-workflow.md#cli-6) 的 `review-changes` 查連結。Stage 5 的 `readme-check` 查的是說明有沒有漏掉步驟。
 </details>
 
 ## 📚 必修閱讀

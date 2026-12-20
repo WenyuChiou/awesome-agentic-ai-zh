@@ -36,7 +36,7 @@
 
 [下載練習包（信件和 Excel）](materials/zh-TW.zip)
 
-先拿練習包裡的 `reference/round-1.xlsx` 和 `batch-2` 試一次。
+用練習包裡的 `reference/round-1.xlsx` 副本和 `batch-2` 試一次。再對照 `reference/round-2.xlsx`，看看週報裡乙家有沒有補上 E18、丙家有沒有補上 E16。歷次報價應該還是三筆。
 
 技能只能告訴助手怎麼做。能讀哪些信、能改哪份表，還得看工具和帳號的權限。
 
