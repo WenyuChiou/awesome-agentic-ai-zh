@@ -63,7 +63,7 @@ cd awesome-agentic-ai-zh
 
 Give an **AI Agent** a goal. It chooses the next step, uses tools as needed and checks the result. It can keep going, try another approach or stop and ask. With permission only to read your calendar, it can find a meeting time but can’t send invites.
 
-Using an app? [Pick a task](#choose-an-exercise-for-work-or-home). No terminal needed. To code or edit files in a terminal, start with Stages 0–2. Know Python and Git? Try the Stage 0 self-check.
+Track A has two starting points. [Check a reminder](branches/for-everyday-users.en.md#reminder-practice) in a chat app or [pick a task](#choose-an-exercise-for-work-or-home). For terminal lessons or building a tool on Track B, start with Stages 0–2. Know Python and Git? Try the Stage 0 self-check.
 
 ### Shared foundations: Stages 0–2
 
@@ -81,8 +81,8 @@ Using an app? [Pick a task](#choose-an-exercise-for-work-or-home). No terminal n
 <a id="track-a-get-work-done-with-a-cli-agent"></a>
 ### Track A: use an existing agent
 
-- **Try the app.** A friend texts, “Poster due by Friday.” Ask your assistant to draft a reminder. Does it flag the missing time? Is it still unsent? [Check what your assistant can read or change before connecting a calendar.](branches/for-everyday-users.en.md#agent-permissions)
-- **Editing files?** The terminal lessons below are optional. [Use the command-line interface (CLI) to edit a line and undo it in A1](tracks/cli/A1-cli-intro.en.md).
+- **Try the app.** A friend texts, “Poster due by Friday.” Ask for a reminder. Does it flag the missing time? Is it unsent? [Check permissions before connecting a calendar.](branches/for-everyday-users.en.md#agent-permissions)
+- **Editing files?** After Stages 0–2, [edit a line and undo it in A1 using the command-line interface (CLI)](tracks/cli/A1-cli-intro.en.md).
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track A route comparison">
 <table align="center">
@@ -92,7 +92,7 @@ Using an app? [Pick a task](#choose-an-exercise-for-work-or-home). No terminal n
 <tr><td><strong>A2</strong> · <a href="tracks/cli/A2-cli-workflow.en.md">Build a repeatable process</a></td><td>Do I have to repeat the rules?</td><td>Save the rules in the project and try another task</td></tr>
 <tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.en.md">Claude Code ecosystem</a></td><td>How can it follow a set of steps?</td><td>Write a <strong>Skill</strong> like a recipe. Start with 5.1–5.4. Sections 5.5–5.8 are optional</td></tr>
 <tr><td><strong>A3</strong> · <a href="tracks/cli/A3-cli-production.en.md">Plug into real work</a></td><td>Can it check files without editing them?</td><td>Give it read-only access and see what it checked</td></tr>
-<tr><td><strong>8</strong> · <a href="stages/08-agent-interfaces.en.md">Agent interfaces</a></td><td>Can it use a browser?</td><td>Ask it to open a specific demo page and verify the address</td></tr>
+<tr><td><strong>8</strong> · <a href="stages/08-agent-interfaces.en.md">Agent interfaces (optional)</a></td><td>Can it use a browser?</td><td>Ask it to open a specific demo page and verify the address</td></tr>
 </tbody>
 </table>
 </div>
@@ -110,7 +110,7 @@ Your agent checks the temperature, drafts an alert and waits for your OK to send
 <tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.en.md">Claude Code ecosystem</a></td><td>Can I add my own tool?</td><td>Connect a tool using the Model Context Protocol (<strong>MCP</strong>). Enable only the functions you need</td></tr>
 <tr><td><strong>6</strong> · <a href="stages/06-memory-rag.en.md">Memory and document search</a></td><td>When does it open on Tuesday? Where did you find that?</td><td>Find the opening hours in a notice and use it to answer. This is Retrieval-Augmented Generation (<strong>RAG</strong>)</td></tr>
 <tr><td><strong>7</strong> · <a href="stages/07-multi-agent-production.en.md">Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable</a></td><td>Can it send the summary right away?</td><td>Check the content (<strong>Eval</strong>), get approval before sending, and resume after interruptions</td></tr>
-<tr><td><strong>7.5</strong> · <a href="stages/07.5-advanced-agentic-concepts.en.md">Advanced design</a></td><td>Does an extra check help?</td><td>Compare errors on the same cases before and after adding the check</td></tr>
+<tr><td><strong>7.5</strong> · <a href="stages/07.5-advanced-agentic-concepts.en.md">Advanced design (optional)</a></td><td>Does an extra check help?</td><td>Compare errors on the same cases before and after adding the check</td></tr>
 <tr><td><strong>8</strong> · <a href="stages/08-agent-interfaces.en.md">Agent interfaces</a></td><td>How can it avoid clicking the wrong button?</td><td>Check the page and the action against your rules before acting</td></tr>
 </tbody>
 </table>
@@ -118,7 +118,7 @@ Your agent checks the temperature, drafts an alert and waits for your OK to send
 
 **When can I start the [Capstone](CAPSTONE.en.md)?** · [Track your progress](PROGRESS.en.md)
 
-- **Track A** App · Check a reminder, then [compare quotes for a weekly report](CAPSTONE.en.md#track-a-project). Terminal · Stages 0–2, A1, A2, core Stage 5, A3. Stage 8 is recommended.
+- **Track A** [Compare quotes for a weekly report](CAPSTONE.en.md#track-a-project) after checking an app reminder or completing Stages 0–2, A1, A2, core Stage 5 and A3 in a terminal. Stage 8 is recommended for browser use. It’s optional.
 - **Track B** Pass the core Stage 0–8 self-checks, then [build a price comparison tool](CAPSTONE.en.md#track-b-project). Stage 7.5 is optional.
 
 <details markdown="1">
@@ -167,9 +167,9 @@ For a literature review, ask for numbers and sources, then check the papers. Or 
 <a id="-how-do-you-learn-without-getting-stuck"></a>
 ## <img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" alt=""> How do you learn without getting stuck?
 
-1. **See what you’ll do in this chapter.** Start with the example, then read the key terms and required reading.
+1. **Preview the example.** Check the key terms and required reading.
 2. **Try the example.** For coding exercises, start with the offline tests.
-3. **Change one thing and try again.** In the weather exercise, change Taipei to Kaohsiung and see which city the program looks up.
+3. **Change one thing and try again.** Switch Taipei to Kaohsiung. Which city does the program look up?
 
 <a id="-learning-entrances-to-bookmark"></a>
 <a id="-learning-resources"></a>

@@ -11,7 +11,7 @@
 ## 🎯 學習目標
 
 - 用 **Pydantic** 擋住空白、過長文字與過大的 `max_tokens`。
-- 分辨 **liveness** 與真正的上游 readiness；健康檢查不呼叫模型。
+- `/health` 回傳 `ok`，表示程式還在執行（**liveness**）。它沒有呼叫模型，所以還不知道服務能不能處理真正的請求（**readiness**）。
 - 用非 root container、loopback port 與 read-only filesystem 縮小風險。
 
 ## 先跑不開 Server 的測試
@@ -76,7 +76,7 @@ Haiku 4.5 的單價是 input `$1 / 1M` tokens、output `$5 / 1M` tokens：
 
 - **Endpoint**：服務對外提供的一個入口，例如 `POST /chat`。
 - **Schema validation**：先檢查輸入形狀與範圍，不合規就回 422。
-- **Liveness**：程式還活著。這份 `/health` 只做便宜的程序檢查。
+- **Liveness** 用來確認程式還在執行。`/health` 裡的 `model` 只列出設定的模型名稱。
 - **Request ID**：一次請求的追蹤號碼；log 只記 ID，不記完整 Prompt。
 - **Non-root container**：container 內的程序不是系統管理員，能減少部分傷害。
 
@@ -95,7 +95,7 @@ Haiku 4.5 的單價是 input `$1 / 1M` tokens、output `$5 / 1M` tokens：
 
 ## 成功檢查
 
-- [ ] `/health` 不會呼叫 Ollama 或 Anthropic。
+- [ ] 我能在 `health()` 裡找到回傳的狀態和模型名稱，確認 `/health` 沒有呼叫 Ollama 或 Anthropic。
 - [ ] 空白 message、4,001 字元和 `max_tokens=1001` 都被拒絕。
 - [ ] Log 有 request ID，但沒有完整使用者 Prompt 或 API key。
 - [ ] 你知道 Docker 設定只是縮小風險，不能把它當成 sandbox。

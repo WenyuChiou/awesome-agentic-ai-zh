@@ -2,13 +2,13 @@
 
 > [繁體中文](./PROGRESS.md) | **简体中文** | [English](./PROGRESS.en.md)
 
-复制这份清单，或在 GitHub 上复制整个项目（Fork）。每完成一章就打个勾，下次打开就知道从哪里继续。**进度留给自己看，不用交作业。**
+想用现成的助手？选 **Track A**，用 App 或终端都可以。想自己做工具？选 **Track B**。
 
-**怎么用**：
+**怎么用这份清单**
 
-1. 点章节名称，先看**学习目标**和进入条件。
-2. 通过章末的**自我检查**后，再勾选这一章。
-3. 想用现成的助手，选 Track A。想自己打造助手，选 Track B。再挑一个适合你的角色练习。
+1. 只用 App，先[核对提醒草稿](branches/for-everyday-users.zh-Hans.md#reminder-practice)。想用终端或自己写代码，先做 [Stage 0 自我检查](stages/00-foundations.zh-Hans.md)。
+2. 看这一章的**学习目标**和前提条件，做第一个练习。
+3. 通过章末的**自我检查**，再回来打勾。可以复制这份清单，或在 GitHub 复制项目（Fork）。**进度留给自己看，不用交作业。**
 
 > 还没决定？先看 [`README.zh-Hans.md`](README.zh-Hans.md) 的两条学习路线。[`branches/DESIGN.md`](branches/DESIGN.md) 介绍各种角色的学法。有问题可以到 [Discussion](https://github.com/WenyuChiou/awesome-agentic-ai-zh/discussions) 提问。
 
@@ -38,11 +38,11 @@
 
 ## Track A — CLI Power User
 
-> 想用现成的助手修改文件、检查结果？从 A1 开始。只想用 App 的话，可以直接选下面的角色练习。
+> 这是 Track A 的终端课程。学完 Stage 0–2，再从 A1 开始练习修改文件、核对结果。只用 App 可以跳过这一段。
 
 - [ ] **A1 — CLI Agent 入门 + 选择** · [`tracks/cli/A1-cli-intro.zh-Hans.md`](tracks/cli/A1-cli-intro.zh-Hans.md)
 - [ ] **A2 — CLI Workflow Patterns** · [`tracks/cli/A2-cli-workflow.zh-Hans.md`](tracks/cli/A2-cli-workflow.zh-Hans.md)
-- [ ] **Stage 5 — Claude Code 生态(两轨共用)** · [`stages/05-claude-code-ecosystem.zh-Hans.md`](stages/05-claude-code-ecosystem.zh-Hans.md)
+- [ ] **Stage 5 — Claude Code 生态（核心 5.1–5.4）** · [`stages/05-claude-code-ecosystem.zh-Hans.md`](stages/05-claude-code-ecosystem.zh-Hans.md)
 - [ ] **A3 — Integration & Production** · [`tracks/cli/A3-cli-production.zh-Hans.md`](tracks/cli/A3-cli-production.zh-Hans.md)
 - [ ] **Stage 8 — Agent 操作界面（Track A 选修，建议在 A3 后学）** · [`stages/08-agent-interfaces.zh-Hans.md`](stages/08-agent-interfaces.zh-Hans.md)
 
@@ -58,7 +58,7 @@
 - [ ] **Stage 6 — 上下文管理：RAG 与 Memory** · [`stages/06-memory-rag.zh-Hans.md`](stages/06-memory-rag.zh-Hans.md)
 - [ ] **Stage 7 — Agent 上线工程：可测、可看、可停、可恢复** · [`stages/07-multi-agent-production.zh-Hans.md`](stages/07-multi-agent-production.zh-Hans.md)
 - [ ] **Stage 7.5 — 进阶 Agentic 概念（选修）** · [`stages/07.5-advanced-agentic-concepts.zh-Hans.md`](stages/07.5-advanced-agentic-concepts.zh-Hans.md)
-- [ ] **Stage 8 — Agent 操作界面(两轨共用)** · [`stages/08-agent-interfaces.zh-Hans.md`](stages/08-agent-interfaces.zh-Hans.md)
+- [ ] **Stage 8 — Agent 操作界面（Track B 主线）** · [`stages/08-agent-interfaces.zh-Hans.md`](stages/08-agent-interfaces.zh-Hans.md)
 
 ---
 
@@ -91,14 +91,14 @@
 
 ## 建议的学习顺序
 
-想照着顺序学，可以从这里开始。
+只用 App？在 Track A 核对一则提醒草稿后，就能做比价项目。
 
 想用终端或自己做工具？先学 `Stage 0 → Stage 1 → Stage 2`，再选一条路线。
 
-- **Track A**（终端） 依次学 `A1 → A2 → Stage 5 → A3 → Stage 8`。通过 A3 就可以开始项目，建议接着学 Stage 8。
-- **Track B** 依次学 `Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → 7.5 → 8`。Stage 7.5 选修，直接接着学 Stage 8 也能做项目。
+- **Track A**（终端）　`A1 → A2 → Stage 5 → A3`。通过 A3 就能做比价项目。想让助手操作网页，再选修 Stage 8。
+- **Track B**（自己做工具）　`Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 8`。Stage 7.5 选修。
 
-接着挑一个角色练习，再看[结业项目（Capstone）](CAPSTONE.zh-Hans.md)。
+可以选一个角色练习，也可以直接看[结业项目（Capstone）](CAPSTONE.zh-Hans.md)。
 
 ---
 

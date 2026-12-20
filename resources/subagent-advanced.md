@@ -170,7 +170,7 @@ description: Use PROACTIVELY before commits touching auth or payment code. Check
 
 </div>
 
-**90% 的使用情境是 Pattern A**——上 Pattern B 之前先確認「真的需要 coordination」、別 over-engineer。
+**下一步要等誰的結果？** 三個助手能各查一份資料，就同時查（Pattern A）。如果下一步要等書單整理好才能寫摘要，就照順序做（Pattern B）。
 
 ---
 

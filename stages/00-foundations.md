@@ -282,7 +282,7 @@ git --version
 2. **Git** 練習。開一條新分支（branch），修改輸出文字，再提交一次（commit）。把自己的遠端儲存庫設為 `origin`，第一次上傳這條分支時用 `git push -u origin HEAD`。
 3. **命令列**：建立 `src`、`tests`、`docs` 三個資料夾，從不同路徑執行程式練習，並找出 `result.txt` 實際寫到哪裡。
 4. **JSON**：把 API 回應存成檔案，找出 `name`、`public_repos` 與 `followers` 三個欄位。
-5. **YAML**：建立一個含有 `username` 與 `output_file` 的小設定檔，練習縮排、字串與布林值。YAML 對空格很敏感，不要使用 Tab 縮排。
+5. **YAML**　在設定檔裡分三行寫下 `username: Xiaomei`、`output_file: notes.txt` 和 `send_reminder: false`。前兩個值是文字，叫做字串。第三個值是布林值，只能填 `true` 或 `false`。縮排請用空格，別用 Tab。
 
 遇到錯誤時，先讀最後一行錯誤訊息，再確認目前資料夾、檔名與 Python 版本。一次只改一件事，才知道哪個修改有效。
 

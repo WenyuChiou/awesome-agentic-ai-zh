@@ -214,7 +214,7 @@ Want to try a working Skill? If your Stage 3 model answers the weather question 
 
 ### Exercise 3: Add an observation-only, non-blocking Hook
 
-“I’ll write it.” Did it work? In another empty folder, follow the setup steps below and test the Hook with mock data first. It logs requests before tools act (`PreToolUse`).
+“I’ll write it.” Did it work? Test the Hook in another empty folder. It logs requests before tools act (`PreToolUse`).
 
 Before pasting into Claude Code, check that the file doesn’t already exist. Approve only this write.
 
@@ -225,7 +225,7 @@ Stop if it exists or you
 can't write it.
 ```
 
-`DemoWrite` is a test. `Write` shows a request. Open `hook-demo.txt` to verify `OK`. If denied, keep permissions as is.
+`DemoWrite` confirms the logger works. `Write` signals a write request. Check for `OK` in `hook-demo.txt` to confirm success. If denied, keep permissions as is.
 
 <details markdown="1">
 <summary>Expand Exercise 3: copy the Hook, configuration, and verification steps</summary>
@@ -303,7 +303,7 @@ echo '{"hook_event_name":"PreToolUse","tool_name":"DemoWrite"}' | python3 .claud
 cat .claude/hooks/events.jsonl
 ```
 
-`DemoWrite` shows the logger works. Use `/hooks` to check the Hook loaded, paste the request and recheck the log and file.
+Look for `DemoWrite` in the log. Use `/hooks` to check that the Hook loaded. Then paste the request and compare the log with the file.
 
 - A Hook can be a shell command, HTTP endpoint, prompt, agent, or MCP tool; not every event supports every handler type.
 - Exit code `2` from `PreToolUse` can block a tool call, but exit code `2` does not have the same effect for every event; consult the official event matrix.
@@ -611,7 +611,9 @@ Official docs: [Claude Code — Subagents](https://code.claude.com/docs/en/sub-a
 
 </div>
 
-A custom Subagent’s `description` is a routing hint, not a code-level `if`. Make the prompt self-contained: state the task, scope, tools, output, and stopping condition. Tools and the turn limit also belong in the configuration; see the three checks above. The current official configuration also supports `skills`, `mcpServers`, permissions, hooks, and settings such as `isolation: worktree`; add them only when truly needed.
+A custom Subagent’s `description` suggests when to use it. The assistant may still choose another route. Imagine handing the task card to someone who missed this chat. Can they tell what to do, which files and tools they can use, what to deliver and when to stop?
+
+Use the three checks above to set tool and turn limits in the configuration. Add `skills`, `mcpServers`, permissions, hooks or `isolation: worktree` only as needed.
 
 More agents increase token use, latency, and integration work. Do not claim a fixed multiplier; measure with your task, model, and usage records.
 

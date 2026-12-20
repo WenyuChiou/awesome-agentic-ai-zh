@@ -106,7 +106,7 @@
 
 **GraphRAG**把文件中的人物、組織等「實體」及彼此的關係連成圖，再用來找證據。例如把「誰參與哪個計畫」跨文件連起來。單份問答或精確條款，通常先用一般檢索器就夠了。
 
-**Microsoft GraphRAG** 是研究參考實作，官方目前標示為 largely in maintenance mode，仍修 bug 與依賴問題，但不再以新增功能為主。它的 indexing 可能昂貴，應先用小資料集。**LightRAG** 是另一套活躍的 graph-based RAG 實作，資料模型與 Microsoft GraphRAG 不相同，不能把兩者當成同一產品。
+**Microsoft GraphRAG** 目前以維護為主（largely in maintenance mode）。先拿幾份文件試試，把人物和計畫的關係整理成可搜尋的索引。算算建立索引需要多少時間和錢，再決定要不要處理所有文件。**LightRAG** 也用圖找資料，但兩套工具儲存關係的方式不同。
 
 先拿「哪些人物共同影響這件事？」或「整批文件有哪些主題？」測試，確認建圖的成本有換到更好的答案。
 

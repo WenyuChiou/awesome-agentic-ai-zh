@@ -56,7 +56,9 @@ python -m pip install -r requirements.txt
 python test.py
 ```
 
-看到通過訊息，代表程式的固定邏輯能工作；它還沒有證明任何模型一定會答對。接著再選一條真實模型路徑。
+測試通過，代表程式能處理這些固定案例。模型會怎麼回答，還要實際試一次。
+
+**Track A／B** 是你想學什麼。**Path A／B** 是模型在哪裡跑。選 Track B 自己做工具，也可以用本機 Ollama（Path A）。想比較雲端模型的回答，再用雲端 API（Path B）。
 
 <div align="center" markdown="1">
 

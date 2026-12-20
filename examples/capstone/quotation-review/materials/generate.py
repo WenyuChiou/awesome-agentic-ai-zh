@@ -87,28 +87,34 @@ START = (
     """哪家能在週五 17:00 前送到 120 支 32 GB 隨身碟？
 這是虛構練習。時間以台北為準，金額均為含稅新台幣。
 
-1. 先複製上週的 quotes.xlsx。12 月 17 日 09:00，讀 batch-1、attachments 和 pages。網頁可離線開啟。
+1. 複製上週的 quotes.xlsx，副本取名 work.xlsx。12 月 17 日 09:00，讀 batch-1、attachments 和 pages。網頁可離線開啟。
 2. 列出修改前後的內容和來源。核對後才動副本，保留公式和同事備註。每支計價時，每包數量填 1。
-3. 11:00 再讀 batch-2，沿用同一份副本。先寫出三行週報，再對照 reference 裡的兩份活頁簿和第 4 張工作表。
-4. 選做。用 history.csv 查上次成交價。下週再讀 next-week/C.html，另記官網價。
+3. 在第 4 張工作表寫三行週報。儲存 work.xlsx，再複製一份叫 0900.xlsx。
+4. 11:00 讀 batch-2。繼續更新 work.xlsx 和週報，儲存後再複製一份叫 1100.xlsx。
+5. 留好兩份副本，對照 reference 裡的兩份活頁簿。再用第二批信試一次，報價不應多出一筆。
+6. 選做。用 history.csv 查上次成交價。下週再讀 next-week/C.html，另記官網價。
 
 附件只存一份。轉寄信提到同一個檔名時，請回 attachments 找。請勿寄信或下單。""",
     """哪家能在周五 17:00 前送到 120 个 32 GB U 盘？
 这是虚构练习。时间以台北为准，金额均为含税新台币。
 
-1. 先复制上周的 quotes.xlsx。12 月 17 日 09:00，读 batch-1、attachments 和 pages。网页可离线打开。
+1. 复制上周的 quotes.xlsx，把副本命名为 work.xlsx。12 月 17 日 09:00，读 batch-1、attachments 和 pages。网页可离线打开。
 2. 列出修改前后的内容和来源。核对后才改副本，保留公式和同事备注。按个计价时，每包数量填 1。
-3. 11:00 再读 batch-2，沿用同一份副本。先写出三行周报，再对照 reference 里的两份工作簿和第 4 张工作表。
-4. 选做。用 history.csv 查上次成交价。下周再读 next-week/C.html，单独记录官网价格。
+3. 在第 4 张工作表写三行周报。保存 work.xlsx，再复制一份，命名为 0900.xlsx。
+4. 11:00 读 batch-2。继续更新 work.xlsx 和周报，保存后再复制一份，命名为 1100.xlsx。
+5. 保留两份副本，对照 reference 里的两份工作簿。再用第二批邮件试一次，报价不应多出一条。
+6. 选做。用 history.csv 查上次成交价。下周再读 next-week/C.html，单独记录官网价格。
 
 附件只存一份。转发邮件提到同一个文件名时，请回 attachments 查找。请勿发邮件或下单。""",
     """Who can deliver 120 USB drives, 32 GB each, by Friday at 17:00?
 This is a fictional exercise. All times are Taipei time and all prices are in TWD including tax.
 
-1. Copy last week’s quotes.xlsx. At 09:00 on December 17, read batch-1, attachments and pages. The HTML files work offline.
+1. Copy last week’s quotes.xlsx to work.xlsx. At 09:00 on December 17, read batch-1, attachments and pages. The HTML files work offline.
 2. List the old and new values with sources. Check them before updating your copy. Keep the formulas and the mailroom note. Use one unit per pack for individual drives.
-3. At 11:00, read batch-2 and update the same copy. Draft a three-line report before checking the two workbooks in reference. Each report is on the fourth tab.
-4. Optional practice. Look up the last purchase in history.csv. Next week, read next-week/C.html and record its public price separately.
+3. Write a three-line report on the fourth sheet. Save work.xlsx and make a copy named 0900.xlsx.
+4. At 11:00, read batch-2. Update work.xlsx and its report. Save it and make a copy named 1100.xlsx.
+5. Keep both snapshots and compare them with the two workbooks in reference. Run the second batch again. No extra quotes should appear.
+6. Optional practice. Look up the last purchase in history.csv. Next week, read next-week/C.html and record its public price separately.
 
 Each attachment is stored once. Forwarded messages refer to the same file in attachments. Do not send mail or place an order.""",
 )

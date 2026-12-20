@@ -34,6 +34,8 @@ python3 starter.py score
 1. 在 `quote_rules.py` 找到兩個 `TODO`。讀 [E10](../materials/zh-TW/batch-1/E10.txt)，算整盒數和含運總額。只說出貨時，到貨欄留空。
 2. 再跑 `python starter.py preview --batch 2`（macOS / Linux 用 `python3 starter.py preview --batch 2`）。這條指令會一起讀兩批信。打開 [E18](../materials/zh-TW/batch-2/E18.txt)。乙家後來保證幾點能送到？讓新版保留原價，更新到貨時間。日期用台北時間 `YYYY-MM-DD HH:MM`。
 3. 改 `VERSION` 後執行 `python starter.py score --trials 2`（macOS / Linux 用 `python3 starter.py score --trials 2`），保存輸出。逐題對照預期、實際結果和 `regression`，記下失敗原因與修正。重複跑固定規則可以檢查一致性。
+
+   上次答對，改完卻答錯了，這就叫**回歸（regression）**。例如把同一批信交給助手兩次，原本只有三筆報價，改完卻多出一筆。
 4. 改好程式，先存下這一版，再跑 `python starter.py score --split final`（macOS / Linux 用 `python3 starter.py score --split final`）。最後 3 題各用一組新信件。題目是公開的，如果看過題目才改程式，就換新題再測。這 8 題只評程式規則。
 
 ## 先拒絕一次，再試著核准

@@ -282,7 +282,7 @@ git --version
 2. **Git** 练习。新建一个分支（branch），修改输出文字，再提交一次（commit）。把自己的远程仓库设为 `origin`，首次上传这个分支时用 `git push -u origin HEAD`。
 3. **命令行：** 创建 `src`、`tests`、`docs` 三个文件夹。从不同路径运行主要练习，并找出 `result.txt` 实际写到哪里。
 4. **JSON：** 把 API 响应保存成文件，找出 `name`、`public_repos` 和 `followers` 三个字段。
-5. **YAML：** 创建一个含有 `username` 和 `output_file` 的小配置文件，练习缩进、字符串和布尔值。YAML 对空格很敏感。不要使用 Tab 缩进。
+5. **YAML**　在配置文件里分三行写下 `username: Xiaomei`、`output_file: notes.txt` 和 `send_reminder: false`。前两个值是文本，叫作字符串。第三个值是布尔值，只能填 `true` 或 `false`。缩进请用空格，别用 Tab。
 
 遇到错误时，先读最后一行错误信息。再确认当前文件夹、文件名和 Python 版本。一次只改一件事。这样才能知道哪个修改有效。
 

@@ -76,8 +76,11 @@ def test_compatibility_notice_is_visible_and_actionable(base: str, locale: str) 
         assert all(term in reminder for term in ("`$0`", "`$0.05`", "Haiku 4.5", "Haiku 5.5", "Path B"))
         code = practice[start:].split("</details>", 1)[0]
         cloud = code.split("**Path B — Anthropic**", 1)[1]
-        assert cloud.index(GUIDE) < cloud.index("```python")
-        notice = next(line for line in cloud.splitlines() if GUIDE in line)
+        assert "```python" in cloud and GUIDE not in cloud
+        after_code = practice[start:].split("</details>", 1)[1].lstrip()
+        assert after_code.startswith('<details markdown="1">')
+        migration = after_code.split("</details>", 1)[0]
+        notice = next(line for line in migration.splitlines() if GUIDE in line)
         assert GUIDE not in visible
     for term in ("Haiku 4.5", "claude-haiku-5-5", "adaptive thinking", 'type == "text"',
                  "temperature", "top_p", "top_k", "tokens"):

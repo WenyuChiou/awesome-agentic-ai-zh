@@ -265,7 +265,7 @@ Save DOI, URL, authors, year, and acquisition date; let tools summarize while li
 ### Cross-paper synthesis
 Ask what each paper says before comparing agreement, conflict, and conditions. Do not ask for a complete story before finding citations.
 ### Code and experiments
-Save data versions, environment, seed, prompt, model/tool versions, outputs, and human edits. Rerunning does not prove correctness, but missing records hide errors.
+If a colleague reruns your experiment tomorrow, which data, environment, tool, model and prompt versions will they need? Record the random seed if the code samples at random. Keep the raw output and log manual edits separately. Check the conclusion even if the rerun succeeds.
 ### Before submission
 Check every claim, citation, table, figure, program, and journal rule. Authors make the final judgment and disclose use under journal policy.
 </details>

@@ -18,12 +18,12 @@
 
 ### 1. 把整站接成同一條路
 
-**只用 App？** 在 Track A [核對提醒草稿](branches/for-everyday-users.md#reminder-practice)，確認助手沒猜時間、沒送出，就能[用助手比價](CAPSTONE.md#track-a-project)。不用先學終端機。
+**Track A · 只用 App**　先[核對提醒草稿](branches/for-everyday-users.md#reminder-practice)，確認助手沒猜時間、沒送出，就能[用助手比價](CAPSTONE.md#track-a-project)。不用先學終端機。
 
 **想用終端機或自己做工具？** 先學共用基礎 `Stage 0 → Stage 1 → Stage 2`。
 
-- **Track A · 用終端機**　`A1 → A2 → Stage 5 → A3 → Stage 8`。通過 A3 就能做同一個比價專題。Stage 8 建議選修。
-- **Track B · 自己做工具**　`Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 7.5 → Stage 8`。Stage 7.5 選修。通過主線自評後，[做一個比價工具](CAPSTONE.md#track-b-project)。
+- **Track A · 用終端機**　`A1 → A2 → Stage 5 → A3`。通過 A3 就能做同一個比價專題。想讓助手操作網頁，再選修 Stage 8。
+- **Track B · 自己做工具**　`Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 8`。Stage 7.5 選修。通過主線自評後，[做一個比價工具](CAPSTONE.md#track-b-project)。
 
 調整課程順序時，請一起更新首頁地圖、文字和測試。
 

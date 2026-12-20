@@ -4,9 +4,9 @@
 
 > [← Stage 5 — Track A 核心](../../stages/05-claude-code-ecosystem.md#-進入條件與閱讀路線) · **Track A: CLI Power User** 第 3 站（核心最後一站）
 
-在 A2，你查過講義的連結。到了 Stage 5，你幫同學找出說明裡漏掉的一步。現在小安又改了連結。下次換人改，誰會記得再查一次？
+A2 查過講義連結，Stage 5 找出說明漏掉的步驟。小安又改了連結。下次誰會記得查？
 
-**先在手機上試。** 把下面整段貼進聊天 App。`README.md` 是活動說明，`Handout` 是講義。
+**把整段貼進聊天 App。** `README.md` 是活動說明，`Handout` 是講義。
 
 ```text
 活動說明改了兩次。
@@ -27,7 +27,7 @@ notes.md
 
 **第一版找不到 `handout.md`，第二版找得到 `notes.md`。** 沒有清單，只能說「無法確認」。知道檔案在，也還不知道內容對不對。
 
-想讓每次修改都有人提醒？在 [GitHub](../../stages/00-foundations.md) 提出**合併請求（Pull Request，PR）**，請同學先看過修改。下面會讓 GitHub 在收到修改時自動查一次。
+在 [GitHub](../../stages/00-foundations.md) 提出**合併請求（Pull Request，PR）**，請同學審查，讓 GitHub 自動檢查每次修改。
 
 ## 📌 學習目標
 
@@ -39,10 +39,10 @@ notes.md
 ## 🧩 先認識三個核心詞
 
 - **模型上下文協定（Model Context Protocol，MCP）** 像共用插座，讓助手接上工具。提供工具的程式叫 **MCP 伺服器**。這次只讓它讀一個資料夾。
-- **持續整合（Continuous Integration，CI）** 像每次交作業先查有沒有漏頁。這裡用 **GitHub Actions** 按你寫好的步驟自動檢查，把結果放進**執行摘要**，由人決定是否合併。
+- **持續整合（Continuous Integration，CI）** 每次修改都會自動檢查。這裡用 **GitHub Actions** 查連結，由人看**執行摘要**決定是否合併。
 - **可觀測性（Observability）** 讓你從紀錄查出哪一步出了問題。這次要分清「找不到講義」和「檢查根本沒跑完」。
 
-CLI-9 是獨立練習。只想試自動檢查，可以先到 [CLI-10](#cli-10)，不用先接 MCP。
+想先試自動檢查？[CLI-10](#cli-10) 不用接 MCP。完成終端機課程前要回來做 [CLI-9](#cli-9)，確認工具拒讀練習資料夾外的檔案。
 
 ## 先走安全階梯
 
@@ -446,4 +446,4 @@ git status --short
 - [ ] 我知道何時填「不適用」，何時填「未確認」。
 - [ ] 同學能重做兩次檢查。助手檢查前後，檔案沒有被改動。
 
-五項都通過就完成 Track A 核心。建議到 [Stage 8](../../stages/08-agent-interfaces.md) 學瀏覽器、電腦與沙箱的操作界線，認識 Playwright MCP。也可以直接做 [Track A Capstone](../../CAPSTONE.md#track-a-project)。想自己寫 Agent，再看 [Stage 3](../../stages/03-tool-use-and-hello-agent.md)。
+五項都通過，就完成 Track A 的終端機課程，可以直接做 [Track A Capstone](../../CAPSTONE.md#track-a-project)。想讓助手操作網頁或電腦，建議選修 [Stage 8](../../stages/08-agent-interfaces.md)，了解沙箱的限制和 Playwright MCP。想自己寫 Agent，再看 [Stage 3](../../stages/03-tool-use-and-hello-agent.md)。

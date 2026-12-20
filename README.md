@@ -63,7 +63,7 @@ cd awesome-agentic-ai-zh
 
 把目標告訴 **AI Agent**（AI 代理人），它會決定下一步，需要時會用工具。每做完一步，它會看結果，再決定要繼續、換個做法，還是停下來問你。比方說，你請它找時間開會。如果你只給它讀取行事曆的權限，就能找出空檔，卻不能寄出邀請。
 
-只想用 App？直接[挑個練習](#依工作或日常需要挑練習)，可以跳過終端機課程。想讓助手用終端機改檔案，或想自己寫程式？從 Stage 0–2 開始。會用 Python 和 Git 的話，先做 Stage 0 的自我檢查。
+Track A 有兩個起點。只用 App，先[核對提醒草稿](branches/for-everyday-users.md#reminder-practice)，或[挑個練習](#依工作或日常需要挑練習)。想讓助手用終端機改檔案，或選 Track B 自己做工具？從 Stage 0–2 開始。會用 Python 和 Git 的話，先做 Stage 0 的自我檢查。
 
 ### 共用基礎：Stage 0–2
 
@@ -82,7 +82,7 @@ cd awesome-agentic-ai-zh
 ### Track A：使用現成的 Agent
 
 - **用 App 寫提醒。** 朋友傳來「星期五前交海報」。請助手寫一份提醒草稿。朋友沒說幾點，時間有沒有標成「待確認」？提醒是不是還沒送出？ [連接行事曆前，先看助手可以讀取或修改哪些資料](branches/for-everyday-users.md#agent-permissions)。
-- **想讓助手改檔案？** 下表是選修的終端機課程。[到 A1 用命令列介面（CLI）改一行再還原](tracks/cli/A1-cli-intro.md)。
+- **想讓助手改檔案？** 學完 Stage 0–2，[到 A1 用命令列介面（CLI）改一行再還原](tracks/cli/A1-cli-intro.md)。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track A 路線比較">
 <table align="center">
@@ -92,7 +92,7 @@ cd awesome-agentic-ai-zh
 <tr><td><strong>A2</strong> · <a href="tracks/cli/A2-cli-workflow.md">建立可重複流程</a></td><td>每次都要重說規則嗎？</td><td>把規則寫進專案，換個任務再試一次</td></tr>
 <tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.md">Claude Code 生態</a></td><td>怎麼讓它照步驟做？</td><td>像寫食譜一樣，把步驟寫成 <strong>Skill</strong>。先讀 5.1–5.4，5.5–5.8 選讀</td></tr>
 <tr><td><strong>A3</strong> · <a href="tracks/cli/A3-cli-production.md">接進真實工作</a></td><td>怎麼讓它只看不改？</td><td>只給讀取權限，查看它做了哪些檢查</td></tr>
-<tr><td><strong>8</strong> · <a href="stages/08-agent-interfaces.md">Agent 操作介面</a></td><td>怎麼讓它用瀏覽器？</td><td>請它開啟指定的示範頁，核對網址</td></tr>
+<tr><td><strong>8</strong> · <a href="stages/08-agent-interfaces.md">Agent 操作介面（選修）</a></td><td>怎麼讓它用瀏覽器？</td><td>請它開啟指定的示範頁，核對網址</td></tr>
 </tbody>
 </table>
 </div>
@@ -110,7 +110,7 @@ cd awesome-agentic-ai-zh
 <tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.md">Claude Code 生態</a></td><td>怎麼接上自己的工具？</td><td>用模型上下文協定（Model Context Protocol，<strong>MCP</strong>）接上工具，只開放這次要用的功能</td></tr>
 <tr><td><strong>6</strong> · <a href="stages/06-memory-rag.md">記憶與文件檢索</a></td><td>週二幾點開館？答案在哪裡？</td><td>先找出開館公告，再按公告回答。這叫檢索增強生成，英文是 Retrieval-Augmented Generation（<strong>RAG</strong>）</td></tr>
 <tr><td><strong>7</strong> · <a href="stages/07-multi-agent-production.md">Agent 上線工程：可測、可看、可停、可恢復</a></td><td>摘要可以直接寄出嗎？</td><td>檢查內容（<strong>Eval</strong>），等人批准才寄出。中斷後能接著做</td></tr>
-<tr><td><strong>7.5</strong> · <a href="stages/07.5-advanced-agentic-concepts.md">進階設計</a></td><td>多加一道檢查有用嗎？</td><td>用同一批案例，比較加上檢查前後的錯誤</td></tr>
+<tr><td><strong>7.5</strong> · <a href="stages/07.5-advanced-agentic-concepts.md">進階設計（選修）</a></td><td>多加一道檢查有用嗎？</td><td>用同一批案例，比較加上檢查前後的錯誤</td></tr>
 <tr><td><strong>8</strong> · <a href="stages/08-agent-interfaces.md">Agent 操作介面</a></td><td>怎麼避免點錯按鈕？</td><td>讓程式先核對網頁和動作，符合規則才執行</td></tr>
 </tbody>
 </table>
@@ -118,7 +118,7 @@ cd awesome-agentic-ai-zh
 
 **什麼時候能開始做[結業專題（Capstone）](CAPSTONE.md)？**　[記錄學習進度](PROGRESS.md)
 
-- **Track A** 用 App 核對提醒草稿後，試著[整理報價和週報](CAPSTONE.md#track-a-project)。想用終端機？先完成 Stage 0–2、A1、A2、Stage 5 核心和 A3。建議接著學 Stage 8。
+- **Track A** 用 App 核對一則提醒草稿，就能[整理報價和週報](CAPSTONE.md#track-a-project)。用終端機則先完成 Stage 0–2、A1、A2、Stage 5 核心和 A3，就能做同一個專題。想讓助手操作網頁，建議接著學 Stage 8（選修）。
 - **Track B** 通過 Stage 0–8 主線的自我檢查，就能[做一個比價工具](CAPSTONE.md#track-b-project)。Stage 7.5 選修。
 
 <details markdown="1">

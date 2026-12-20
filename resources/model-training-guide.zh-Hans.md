@@ -40,7 +40,7 @@
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">少改一点来适应</th><td><strong>PEFT（Parameter-Efficient Fine-Tuning）</strong></td><td>只训练一小部分参数，减少需要更新的内容。</td><td>只改选定或新增参数</td></tr>
-<tr><td><strong>LoRA（Low-Rank Adaptation）</strong></td><td>冻结原来的权重，另外训练一组低秩矩阵。</td><td>原权重不改；新增参数会训练</td></tr>
+<tr><td><strong>LoRA（Low-Rank Adaptation，低秩适配）</strong></td><td>保留原来的权重，用两个较小的矩阵学习所选层需要的调整。</td><td>只训练新增的参数</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">让模型更小或更省</th><td><strong>Distillation（蒸馏）</strong></td><td>让较小的 Student Model 学习较大的 Teacher Model。</td><td>会训练 Student Model</td></tr>

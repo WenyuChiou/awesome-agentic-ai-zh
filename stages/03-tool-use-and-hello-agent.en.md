@@ -131,7 +131,7 @@ cost = input tokens ÷ 1,000,000 × input price
 
 At the [standard rates](https://platform.claude.com/docs/en/about-claude/pricing) checked on 2026-12-16, Claude Haiku 4.5 costs `$1 / $5` per million input and output tokens, respectively. A request with 2,000 input and 1,000 output tokens costs about `$0.007`. A tool loop can send multiple requests. Budget `$0.05` per exercise and `$1` for five runs through the chapter, then adjust based on actual usage.
 
-Path A has **`$0` in API cost**; it still uses your hardware, memory, and electricity.
+Local Ollama (Path A) costs **`$0` in API fees** and uses your own hardware, memory and electricity.
 
 </details>
 
@@ -158,7 +158,9 @@ These terms describe different ways to solve problems, not the only test for whe
 
 ## 🛠 Hands-on Exercises
 
-Start with Exercises 1–3. Call a tool, choose between tools, then decide when to stop. Exercises 4–6 cover longer tasks, errors, and clearer tool descriptions. Here Path A runs locally and Path B uses the cloud.
+Start with Exercises 1–3. Call a tool, choose between tools, then decide when to stop. Exercises 4–6 cover longer tasks, errors and clearer tool descriptions.
+
+**Track A and Track B describe what you want to learn.** The paths in each exercise tell you where the model runs. On Track B, you can build your own tools either way. Use Ollama on your computer (Path A) or the Anthropic API in the cloud (Path B).
 
 ### Exercise 1: Function Calling (One Tool, One Call)
 
@@ -394,7 +396,7 @@ raise RuntimeError(f"Agent exceeded {MAX_STEPS} steps and stopped")
 
 The real program must also put the assistant’s Tool Call back into history and handle refusal, max tokens, timeout, unknown tools, JSON parsing, and tool exceptions. The complete two paths are in [`03-react-from-scratch`](../examples/stage-3/03-react-from-scratch/README.en.md).
 
-Record a trace as `action / observation / final` or a short verifiable summary; do not make private Chain-of-Thought a logging contract.
+Read the trace. Which tool did the assistant request? What arguments did it send? What did the tool return? Compare that result with the final answer. Recording `action / observation / final` lets you check these steps without needing the model’s private reasoning.
 
 The example above calls the limit `MAX_STEPS`. The starter code calls it `max_iter`. Stop at the limit, and don’t count a truncated answer as complete. Path A costs `$0` in API fees. Allow `$0.05` per Path B run.
 

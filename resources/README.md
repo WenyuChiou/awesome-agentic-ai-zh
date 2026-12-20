@@ -83,7 +83,7 @@
 
 ## 📚 全部 12 份參考資料
 
-同一類型已合併在左欄。表格全部保持展開，因為讀者要先看得見有哪些入口。
+想找課程、專案或工具？先找到想看的分類，再挑一項試試。
 
 <div class="reader-reference-table" role="region" tabindex="0" aria-label="學習資源比較">
 <table align="center">

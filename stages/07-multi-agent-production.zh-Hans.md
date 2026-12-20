@@ -299,7 +299,7 @@ Anthropic 的 [Agent Eval 指南](https://www.anthropic.com/engineering/demystif
 
 研究助理准备送出摘要时，先进入 Human Approval。这不是请人从头重做，而是把摘要、来源与风险一起交给人核对。
 
-批准前先保存 Checkpoint。重新启动后用 Resume 回到同一个 task；如果中间失败，Recovery 决定要重试、补偿、回到旧状态，或交给人。任何会寄信、付款或写数据的动作都要带 Idempotency key，确保相同重试只产生一次外部效果。
+等人批准前，先保存进度（Checkpoint）。重启后，从这里继续同一个任务（Resume）。出错时，决定是重试、补偿、恢复还是交给人（Recovery）。发邮件、付款或写入数据时，重试要用同一个标识符（idempotency key），让服务认出这是同一次操作。
 
 <a id="-上线四步eval--observability--approvalrecovery--deploy"></a>
 ## 🛡 完整上线路线：Eval → Observability → Approval／Recovery → Deploy
@@ -314,7 +314,7 @@ Anthropic 的 [Agent Eval 指南](https://www.anthropic.com/engineering/demystif
 |:---|:---|:---|:---|
 | 1. **Eval** | 最后结果真的对吗？中间有没有走危险捷径？ | Anthropic 建议先从 20–50 个代表真实工作的 cases 起步；这是实务起点，不是所有项目的硬性最低数。另记 Outcome、Trajectory、grader、成本与失败门槛 | 先补案例或修行为，不进部署 |
 | 2. **Observability** | 坏掉时找得到哪一步吗？ | task ID、trace／span、tool call、错误类型、延迟、token 与敏感数据遮罩 | 先让失败看得见，再改 Prompt 或模型 |
-| 3. **Approval／Recovery** | 高风险动作能先停下吗？中断后能安全续跑吗？ | 人工批准点、版本化 checkpoint、resume 测试、idempotency key、拒绝／timeout／补偿路线 | fail closed，停止自动运行并交给人 |
+| 3. **Approval／Recovery** | 能先停下等批准，中断后继续吗？ | 人工批准、版本化 checkpoint、resume 测试、重试识别码、拒绝／超时／补偿流程 | 未批准就停（fail closed），交给人 |
 | 4. **Deploy** | 前三项能在新版本重跑吗？ | 服务是否活着与准备好、用量限制、回到旧版的方法、停止开关与版本纪录 | 保留旧版或回到旧版，不把“服务有启动”当成功 |
 
 </div>
@@ -400,7 +400,9 @@ py=.venv/bin/python
 
 </details>
 
-## 🧭 进阶选修（入口保持可见）
+<a id="-进阶选修入口保持可见"></a>
+
+## 🧭 进阶选修
 
 ### 选修 A：Multi-Agent 辩论
 
@@ -434,8 +436,8 @@ python test.py
 1. 找三个来源，保留 URL 与抓取时间。
 2. 只根据来源写短摘要；找不到就明写不知道。
 3. 在“发布摘要”前停下，让人批准、修改或拒绝。
-4. 保存 checkpoint；模拟程序中断后 resume。
-5. 用 idempotency key 证明同一次发布重跑也只写入一次。
+4. 保存 checkpoint，模拟中断再继续。
+5. 批准后，用同一个重试识别码模拟发布两次，确认只有一条记录。
 
 交出 **execution receipt（运行收据）**。记下 task ID、Outcome、Trajectory、工具与来源。再记耗时、token、错误、checkpoint 版本与人工批准。先用 5 个 development cases 做 baseline，再把真实失败加入版本化 suite。结果变差时，重跑足够 trials，比对预先门槛并检查失败案例；单次随机失败不等于已证实退步。
 
@@ -525,8 +527,8 @@ python test.py
 - [ ] 我能分清 Outcome 与 Trajectory，并用两者检查同一个 case。
 - [ ] 我有从真实失败建立的固定 Eval cases，不只看一次漂亮输出。
 - [ ] 我能找到一次运行的 trace、错误、延迟和 token。
-- [ ] 高风险工具有最小权限与人工批准；没有批准时会 fail closed。
-- [ ] 我能从 checkpoint resume，并证明相同 idempotency key 不会重复副作用。
+- [ ] 高风险工具只有必要权限。在练习 3 模拟发布两次，未经人工批准，两次都会停下（fail closed），没有发布记录。
+- [ ] 批准后，我能从 checkpoint 继续运行。用同一个重试识别码（idempotency key）运行两次，只有一条发布记录。
 - [ ] 我能展示 execution receipt，并说明何时停止、恢复或 rollback。
 - [ ] 我能用一句话分清 OpenRouter、Agent runtime 和多 Agent 平台，也知道单一 Agent 是默认选择。
 

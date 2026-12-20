@@ -68,7 +68,7 @@ LLMs are loose with `type: string` and pass arbitrary text. Tighten where possib
 - ✅ `get_user_profile(user_id)`
 - ❌ `fetch(id)` or `process_data(input)`
 
-Verb-first names, signal whether it's a query / mutation / action.
+Start each tool name with a verb. Look up stock (query), update a quantity (mutation) or place an order (action). The name should tell you which tool changes a record or places a real order.
 
 ### Rule 5: Errors must be recoverable
 

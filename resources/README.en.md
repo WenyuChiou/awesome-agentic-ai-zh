@@ -83,7 +83,7 @@ Where did you get stuck? Use the table to find setup instructions, look up a ter
 
 ## 📚 All 12 references
 
-The left column merges resources of the same type. This table stays visible because learners need to see which entrances exist.
+Looking for a course, project or tool? Find a category and pick one resource to try.
 
 <div class="reader-reference-table" role="region" tabindex="0" aria-label="Learning resource comparison">
 <table align="center">

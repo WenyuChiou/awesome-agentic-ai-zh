@@ -7,7 +7,7 @@
 对应 [Stage 3 — 工具使用与第一个 Agent Loop](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md) 练习 6。
 > 🎓 **学习模式**：先运行提供的 `starter_bad.py` 和 `starter_good.py`（`python starter_bad.py`、`python starter_good.py`），然后只改一个小地方，再重新运行现有测试：`python test.py` 和 `python test_anthropic.py`。如果测试失败，就撤销或修正这一个改动，再试一次。不需要重命名文件，也不需要重写整份解答。完整方法见 [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md)。
 
-> 📚 **想要 chapter-length 深入版？** 本 folder 的 starter 是 70-150 行 illustrative 版、聚焦 `核心 pattern + 两条 SDK path`，不是进阶深度教材。深度教材推荐：
+> 📚 **先比较两份工具说明。** 在 `starter_bad.py` 和 `starter_good.py` 找到 `convert_temperature`。哪一份写清楚了要传入的温度和单位？
 > - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ 中文圈最完整、章节式 + 16 种 production 能力。**本练习对应 hello-agents 的 [Extra08 — 如何写出好的 Skill](https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra08-如何写出好的Skill.md)**
 > - [OpenAI Function Calling guide](https://developers.openai.com/api/docs/guides/function-calling) + [schema 设计 cheatsheet](../../../resources/schema-design-cheatsheet.zh-Hans.md)
 > - 完整 references 见 [Stage 3 精选 Projects](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md#-精选-projects)
@@ -17,10 +17,11 @@
 
 同样问“摄氏 32 度是华氏几度？”，模型会选哪个工具？工具规格（Schema）也是**模型收到的提示**。用 `starter_bad` 和 `starter_good` 比较两种写法。
 
-- **Bad schema**：description 太短、参数都 string、没 required、没 enum → LLM 容易把温度转换丢给 `process_data`
-- **Good schema**：用途明确、`value: number`、`unit: enum["celsius", "fahrenheit"]`、required 都列好 → 用固定 eval 测量是否更常选到 `convert_temperature`
+1. 读工具说明（`description`）。你能分辨什么时候用 `process_data`、什么时候用 `convert_temperature` 吗？
+2. 看必填字段（`required`）有没有列出温度 `value` 和单位 `unit`。再看 `enum` 是否把单位限定为 `celsius` 和 `fahrenheit`。
+3. 检查 `value` 的类型。温度要用数字（`number`），写成字符串（`string`）就成了文本。
 
-写 schema 不要只想“人看得懂”、要想“模型能不能用它排除错误工具”。
+用同一组题目测试两个版本，比较助手选到 `convert_temperature` 的次数。
 
 ## 怎么跑 — 两条路径
 

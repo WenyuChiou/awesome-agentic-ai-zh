@@ -283,7 +283,7 @@ Do only the items you do not know yet:
 2. **Git** practice. Create a branch, change the output text and make another commit. Set your own remote repository as `origin`. For the first push of this branch, use `git push -u origin HEAD`.
 3. **Command line:** Create `src`, `tests`, and `docs` folders. Run the coding exercise from different paths and find where `result.txt` was actually written.
 4. **JSON:** Save the API response to a file. Find the `name`, `public_repos`, and `followers` fields.
-5. **YAML:** Create a small configuration file with `username` and `output_file`. Practice indentation, strings, and Boolean values. YAML cares about spaces, so do not indent with Tab.
+5. **YAML** In a configuration file, put `username: Xiaomei`, `output_file: notes.txt` and `send_reminder: false` on separate lines. The first two values are strings (text). The third is a Boolean, either `true` or `false`. Use spaces for indentation and avoid tabs.
 
 When an error appears, read the last line first. Then check the current folder, file name, and Python version. Change one thing at a time so you know which change helped.
 

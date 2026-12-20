@@ -244,9 +244,13 @@
 
 ## 3. Memory / Retrieval / RAG
 
-### Memory（記憶）— 兩種正交分類軸
+<a id="memory記憶-兩種正交分類軸" name="user-content-memory記憶-兩種正交分類軸"></a>
 
-**Memory** 是把之後還要用的資訊寫入某個儲存層，再於需要時讀回。可以按保存時間分成短期／長期，也可以按內容分成 episodic、semantic、procedural；這是兩條不同分類軸。
+### Memory（記憶）— 要記多久？要記什麼？
+
+**記憶（Memory）**能留多久？短期用在這次對話，長期下次還能用。
+
+記什麼？查過星光館是經驗（episodic），喜歡短答是偏好（semantic），先查公告再核對時間是做法（procedural）。三種都能選擇保留多久。
 
 ### RAG（Retrieval-Augmented Generation）
 

@@ -42,7 +42,7 @@ You ask about the temperature in Taipei. The model asks a program to look it up.
 
 ## Ask the assistant to coach you
 
-On GitHub, copy your example and steps into the chat along with these instructions. Use only public or fictional information.
+Reading on GitHub? Pick one exercise above. Paste the question, the steps and the instructions below into your chat. Use only public or fictional information.
 
 ```text
 Be my tutor.

@@ -46,6 +46,10 @@ def test_kit_contains_both_rounds_and_matches_links(locale, suffix):
         assert sorted(kit.namelist()) == sorted(expected)
         for name in expected:
             assert kit.read(name) == (folder / name).read_bytes()
+    start = (folder / "start.txt").read_text(encoding="utf8")
+    # The downloaded directions must preserve the first report before round two.
+    assert start.index("work.xlsx") < start.index("0900.xlsx") < start.index("batch-2")
+    assert start.index("batch-2") < start.rindex("work.xlsx") < start.index("1100.xlsx")
     text = (ROOT / f"CAPSTONE{suffix}.md").read_text(encoding="utf8")
     visible = re.sub(r"<details.*?</details>", "", text, flags=re.S)
     assert f"materials/{locale}.zip)" in visible
@@ -54,6 +58,7 @@ def test_kit_contains_both_rounds_and_matches_links(locale, suffix):
     for target in ("track-a-project", "track-b-project"):
         assert visible.index(f"](#{target})") < visible.index(f'id="{target}"')
     assert f"quote-to-report{suffix}.png)" in visible
+    assert visible.index("0900.xlsx") < visible.index("1100.xlsx")
     assert visible.count("~~~text") >= 3
     assert all(term in visible for term in ("E08", "E10", "E18", "10,500", "9,600", "900", "work.xlsx"))
 

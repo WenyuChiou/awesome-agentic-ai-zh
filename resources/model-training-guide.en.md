@@ -40,7 +40,7 @@ For the leave question, the assistant can look up the current policy and cite th
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Adapt with fewer changes</th><td><strong>PEFT (Parameter-Efficient Fine-Tuning)</strong></td><td>Train only a small part of the parameters.</td><td>Only selected or added parameters</td></tr>
-<tr><td><strong>LoRA (Low-Rank Adaptation)</strong></td><td>Freeze the original weights and train small low-rank matrices.</td><td>Original weights no; added parameters yes</td></tr>
+<tr><td><strong>Low-Rank Adaptation (LoRA)</strong></td><td>Keep the original weights fixed. Train two smaller matrices to learn the adjustment for each selected layer.</td><td>Only the added parameters are trained.</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Make serving smaller or cheaper</th><td><strong>Distillation</strong></td><td>Teach a smaller Student Model from a larger Teacher Model.</td><td>Trains the Student Model</td></tr>

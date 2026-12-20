@@ -131,7 +131,7 @@ The tags `<input_data>` and `</input_data>` bracket the message. The customer as
 
 **Check** Did you get just `billing`? Which line asks for a single label?
 
-> **Exercise budget** Local API fees on Path A are `$0`. Path B uses Haiku 4.5 in the cloud and charges by usage. Aim to spend at most `$0.05` on this exercise and `$0.10` for the whole chapter. If you want to switch to Haiku 5.5, read the upgrade notes below first.
+> **Exercise budget** Local API fees on Path A are `$0`. Path B uses Haiku 4.5 and charges by usage. Allow up to `$0.05` here and `$0.10` for the chapter. Read the upgrade notes before switching to Haiku 5.5.
 
 <details markdown="1">
 <summary>Run with Python using local Ollama or the Anthropic API</summary>
@@ -158,7 +158,7 @@ print(reply.choices[0].message.content)
 
 **Path B — Anthropic**
 
-> **Cloud example compatibility**: Existing Anthropic examples deliberately retain a **Haiku 4.5 compatibility baseline**, rather than claiming the latest or lowest-price model. Before adopting the fixed ID `claude-haiku-5-5`, follow the [Haiku 5.5 migration guide](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide); changing only the model ID is insufficient. Handle default adaptive thinking, select text using `type == "text"`, omit `temperature`/`top_p`/`top_k`, and recount tokens, output limits, and budget. Tool loops must preserve thinking blocks unchanged and keep history append-only; passing offline tests does not validate live model quality.
+On your first run, use the Haiku 4.5 example as written. To switch to Haiku 5.5, read the upgrade notes below the code first.
 
 ```python
 from anthropic import Anthropic
@@ -175,6 +175,13 @@ reply = client.messages.create(
 )
 print(reply.content[0].text)
 ```
+
+</details>
+
+<details markdown="1">
+<summary>Switching to Haiku 5.5? Update the code and budget first</summary>
+
+> **Cloud example compatibility**: Existing Anthropic examples deliberately retain a **Haiku 4.5 compatibility baseline**, rather than claiming the latest or lowest-price model. Before adopting the fixed ID `claude-haiku-5-5`, follow the [Haiku 5.5 migration guide](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide); changing only the model ID is insufficient. Handle default adaptive thinking, select text using `type == "text"`, omit `temperature`/`top_p`/`top_k`, and recount tokens, output limits, and budget. Tool loops must preserve thinking blocks unchanged and keep history append-only; passing offline tests does not validate live model quality.
 
 </details>
 
@@ -423,14 +430,16 @@ You can use OpenRouter to send the same question to different models. For help e
 
 </details>
 
-## ✅ Self-Check Before Stage 3
+<a id="-self-check-before-stage-3"></a>
+
+## ✅ Self-Check: Am I Ready to Choose My Next Step?
 
 - [ ] When An says “Let me check,” I can get the assistant to ask whether the time works.
 - [ ] I can explain the four parts of a prompt in my own words.
 - [ ] I can explain what Round 2 added and why I compare Round 3 with Round 1.
 - [ ] I know when to reword a request and when to get more information first.
 
-**What next?** Keep using an assistant or build your own? For a weather lookup in Taipei, try Stage 3.
+**Pick one task to try next.**
 
 - Use an assistant → [Compare two schedules and decide what the assistant may do](../branches/for-everyday-users.en.md#agent-permissions).
 - Edit files in a terminal → [Change one line in A1 and undo it](../tracks/cli/A1-cli-intro.en.md).

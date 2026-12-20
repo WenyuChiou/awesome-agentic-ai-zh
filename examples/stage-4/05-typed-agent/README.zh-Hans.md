@@ -120,7 +120,7 @@ answer: AnswerWithConfidence = result.output # 已验证的物件
 confidence: float = Field(ge=0.0, le=1.0, description="...")
 ```
 
-`ge` / `le` 是 Pydantic 的 numeric bound。LLM 回 `1.5` 会被 ValidationError 挡下、retry。
+`ge` 是大于或等于，`le` 是小于或等于。`confidence` 可以填 0 到 1 之间的数，包括 0 和 1。填 `1.5` 就超过上限，Pydantic 会报告 `ValidationError`。这个示例最多再试 2 次。
 
 ### 自动 retry
 

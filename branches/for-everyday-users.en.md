@@ -27,9 +27,9 @@ Your friend says “by Friday.” The assistant writes “Friday at 3 p.m.” Wh
 - **Private Data** — Passwords, ID numbers, internal files or other people’s details.
 - **Hallucination** — A claim that sounds real but lacks evidence. For example, “Friday” becomes “Friday at 3 pm.”
 - **Human Review** — You check each fact, correct mistakes and decide what to use.
-- **App／Connector** — A link to services like Gmail or Drive. Access depends on the product and permissions.
-- A **command-line interface (CLI)** lets you type commands in a terminal. A **CLI Agent** can read or edit files and run commands there. Check its plan and review its changes.
-- A **large language model (LLM)** can also run directly on your computer. In the **Local LLM／Runtime** row, the model answers your question. The runtime is the software that runs the model.
+- **App／Connector** — Paste a message into a chat app to draft a reply. To search Gmail or Drive, connect the service and limit access. Some products call connectors apps.
+- A **command-line interface (CLI)** accepts typed commands. A **CLI Agent** can run them and edit files. Limit access to read-only before reviewing its plan.
+- A **large language model (LLM)** can run on your computer. In **Local LLM／Runtime**, the model answers questions and the runtime runs it.
 - **Approval Gate** — The tool waits for your OK before actions like sending mail or editing files.
 
 <!-- connector-safety:start -->
@@ -95,7 +95,7 @@ Scheduling? [Compare two calendars](#agent-permissions). Editing? [Try a copy in
 <table align="center">
   <thead><tr><th>Tool</th><th>Uses and precautions</th></tr></thead>
   <tbody>
-    <tr><td><strong>CLI Agent</strong></td><td>Organize files or run several steps in a terminal. Limit access to the practice folder. Review commands and proposed edits before running them.</td></tr>
+    <tr><td><strong>CLI Agent</strong></td><td>Organize files in a terminal. Start with read-only access to just the practice folder. Review commands and edits before approval.</td></tr>
     <tr><td><strong>Local LLM／Runtime</strong></td><td>For offline work or to keep data on your computer, choose a local model. Cloud models, web search and other online features still use the internet.</td></tr>
   </tbody>
 </table>
@@ -250,11 +250,11 @@ Personal Agent product details (2026-10-16 UTC; document checks, not hands-on te
 
 A safe CLI Agent start:
 
-1. Put a few recoverable fictional files in a test folder.
-2. Ask for a read-only plan or preview／dry-run first.
-3. Limit read and write access to that folder.
-4. Inspect the command and diff before approving a small step.
-5. Review the result yourself. Do not start by letting it send mail, delete files, pay, push, or deploy.
+1. Put a few fictional files you can restore in a practice folder.
+2. Use the tool’s settings to give the assistant read-only access to that folder and nothing else. If you can’t set those limits, stop here and paste only fictional content into a chat instead.
+3. Ask for a dry run that lists which files it plans to change and how.
+4. Review the command and the proposed changes (diff) yourself. Approve just that step and grant only the access it needs.
+5. Check the result yourself. During practice, don’t let the assistant send mail, delete files, pay, push or deploy.
 
 Official boundaries:
 
@@ -274,7 +274,7 @@ Low-risk workflows you can add slowly:
 - **Language practice**: ask AI to be a conversation partner, correct only two errors at a time, and check the final explanation against your learning material.
 - **Weekly-note draft**: use only notes you are willing to place in the tool; list facts before writing the summary.
 - **Public article summary**: attach the original, ask each point to name its Source paragraph, and open the original yourself.
-- **Fictional file cleanup**: preview new filenames in a test folder and rename only after human approval.
+- **Fictional file cleanup** — Give the tool read-only access to the practice folder alone. Preview the new names and approve the rename only after checking them yourself.
 
 Common problems:
 

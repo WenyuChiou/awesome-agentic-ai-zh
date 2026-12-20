@@ -104,7 +104,7 @@ python test_anthropic.py  # 验 Path B (Anthropic) retry wrapper 逻辑
 
 1. **无脑 retry 所有 exception**：会把 AuthenticationError 也 retry 一遍、浪费 4 倍时间最后 still 401。RETRIABLE 白名单是核心
 2. **Backoff 不加 jitter**：1000 个 worker 同时被 rate limit、同时 1s 后重试、再次 rate limit → 死循。加 `random.uniform(0, 0.3)` 打散
-3. **max_attempts 太高**：retry 8 次 = 1+2+4+8+16+32+64+128 = 255 秒、user 早就 give up。`max_attempts=4` 通常够
+3. **先算要等多久。** 本例的 `max_attempts=4` 包含第一次尝试，最多再试 3 次。假设改成重试 8 次，从 1 秒起，每次等待时间加倍，光是等待就要 `1+2+4+8+16+32+64+128 = 255` 秒，还没算随机增加的时间（jitter）。
 4. **没记录 attempt count**：production 一定要把 retry 次数加进 metric、超过 threshold 该 alert
 5. **rate limit response 带 `Retry-After` header**：API 告诉你等多久、SDK 已自动处理，但自写 wrapper 别忽略这个 hint
 

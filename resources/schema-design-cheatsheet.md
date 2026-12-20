@@ -68,7 +68,7 @@ LLM 看到 `do_thing(x, y, z)` 跟看到 `get_weather(city, unit)` 用法完全�
 - ✅ `get_user_profile(user_id)`
 - ❌ `fetch(id)` 或 `process_data(input)`
 
-動詞開頭，說清楚是 query / mutation / action。
+工具名稱用動詞開頭。例如查庫存（query）、更新數量（mutation）、送出訂單（action）。只看名字，就能分辨哪一步會改動資料或真的下單。
 
 ### 規則 5：error 回傳要讓 LLM 可以恢復
 

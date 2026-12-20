@@ -18,12 +18,12 @@
 
 ### 1. Connect the site into one route
 
-**Using an app?** On Track A, [check a reminder draft](branches/for-everyday-users.en.md#reminder-practice). If the facts match, the assistant didn’t guess a time and nothing was sent, you can [compare quotes](CAPSTONE.en.md#track-a-project). No terminal needed.
+**Track A · Use a chat app** · [Check a reminder draft](branches/for-everyday-users.en.md#reminder-practice). If the facts match, the assistant didn’t guess a time and nothing was sent, you can [compare quotes](CAPSTONE.en.md#track-a-project). No terminal needed.
 
 **Using a terminal or building a tool?** Start with `Stage 0 → Stage 1 → Stage 2`.
 
-- **Track A · Use a terminal** · `A1 → A2 → Stage 5 → A3 → Stage 8`. Start the same quote project after A3. Stage 8 is optional but recommended.
-- **Track B · Build a tool** · `Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 7.5 → Stage 8`. Stage 7.5 is optional. After the core self-checks, [build a quote comparison tool](CAPSTONE.en.md#track-b-project).
+- **Track A · Use a terminal** · `A1 → A2 → Stage 5 → A3`. Start the same quote project once you pass A3. Stage 8 is optional and covers browser use.
+- **Track B · Build a tool** · `Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 8`. Stage 7.5 is optional. After the core self-checks, [build a quote comparison tool](CAPSTONE.en.md#track-b-project).
 
 When the order changes, update the homepage map, text and tests together.
 

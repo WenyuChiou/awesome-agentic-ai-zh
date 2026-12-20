@@ -7,7 +7,7 @@
 对应 [Stage 3 — 工具使用与第一个 Agent Loop](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md) 练习 5。
 > 🎓 **学习模式**：先运行提供的 `starter.py`（`python starter.py`），然后只改一个小地方，再重新运行现有测试 `python test.py`。如果测试失败，就撤销或修正这一个改动，再试一次。不需要重命名文件，也不需要重写整份解答。完整方法见 [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md)。
 
-> 📚 **想要 chapter-length 深入版？** 本 folder 的 starter 是 70-150 行 illustrative 版、聚焦 `核心 pattern + 两条 SDK path`，不是进阶深度教材。深度教材推荐：
+> 📚 **先找第一次查天气的结果。** 读读 `error` 和 `retry_hint`，再看助手下一步做了什么。
 > - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ 中文圈最完整、章节式 + 16 种 production 能力。**本练习对应 hello-agents 的 Extra Chapter 错误处理 / circuit breaker**
 > - [规则 5 结构化错误回传](../../../resources/schema-design-cheatsheet.zh-Hans.md)（本 repo 既有的 cheatsheet）
 > - 完整 references 见 [Stage 3 精选 Projects](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md#-精选-projects)
@@ -102,6 +102,6 @@ $env:MODEL = "qwen2.5:7b"; python starter.py
 ## 延伸
 
 - **加 retry quota**：在 loop 加 `error_count`、超过 N 次就放弃
-- **加 circuit breaker**：连续失败、暂时 stop call（避免 wave-after-wave 打死下游）
+- **加上断路器（circuit breaker）。** 查天气接连失败，就暂停一会儿。如果每个人都立刻重试，天气服务会收到更多请求，更难恢复。
 - **错误类型分类**：transient（429 / connection）vs permanent（401 / 400）、不同处理
 - **Production 级**：看 [`../../stage-1/05-error-handling/`](../../stage-1/05-error-handling/) 的 API-level retry wrapper（exponential backoff + jitter）

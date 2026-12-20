@@ -49,8 +49,8 @@ LOCALES = {
             "想法箱待討論還沒承諾",
         ),
         "foundation_route": "`Stage 0 → Stage 1 → Stage 2`",
-        "track_a_route": "`A1 → A2 → Stage 5 → A3 → Stage 8`",
-        "track_b_route": "`Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 7.5 → Stage 8`",
+        "track_a_route": "`A1 → A2 → Stage 5 → A3`",
+        "track_b_route": "`Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 8`",
         "roadmap_stale": (
             "2026-05 snapshot",
             "Stage 2 / Stage 3 2026 freshness 小修",
@@ -93,8 +93,8 @@ LOCALES = {
             "idea-box-pending-discussion-not-committed-yet",
         ),
         "foundation_route": "`Stage 0 → Stage 1 → Stage 2`",
-        "track_a_route": "`A1 → A2 → Stage 5 → A3 → Stage 8`",
-        "track_b_route": "`Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 7.5 → Stage 8`",
+        "track_a_route": "`A1 → A2 → Stage 5 → A3`",
+        "track_b_route": "`Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 8`",
         "roadmap_stale": (
             "2026-05 snapshot",
             "Stage 2 / Stage 3 2026 freshness",
@@ -137,8 +137,8 @@ LOCALES = {
             "想法箱待讨论还没承诺",
         ),
         "foundation_route": "`Stage 0 → Stage 1 → Stage 2`",
-        "track_a_route": "`A1 → A2 → Stage 5 → A3 → Stage 8`",
-        "track_b_route": "`Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 7.5 → Stage 8`",
+        "track_a_route": "`A1 → A2 → Stage 5 → A3`",
+        "track_b_route": "`Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 8`",
         "roadmap_stale": (
             "2026-05 snapshot",
             "Stage 2 / Stage 3 2026 freshness 小修",

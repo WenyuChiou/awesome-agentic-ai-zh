@@ -85,7 +85,7 @@ top_idx = np.argsort(-sims)[:top_k]
 2. Compare the vectors' directions.
 3. Put the `top-k` highest-scoring entries first.
 
-**Normalize** scales every vector to the same length. Once that's done, a dot product can be used directly as cosine similarity.
+Picture each nonzero vector as an arrow. **Normalize** each arrow by setting its length to 1 while keeping its direction. After this step, called L2 normalization, the dot product of two arrows equals their cosine similarity.
 
 <details markdown="1">
 <summary>Common pitfalls and next steps</summary>

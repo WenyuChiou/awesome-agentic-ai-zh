@@ -34,6 +34,8 @@ python3 starter.py score
 1. 在 `quote_rules.py` 找到两个 `TODO`。读 [E10](../materials/zh-Hans/batch-1/E10.txt)，计算整盒数和含运费的总额。只说发货时，到货栏留空。
 2. 再运行 `python starter.py preview --batch 2`（macOS / Linux 用 `python3 starter.py preview --batch 2`）。这条命令会一起读取两批邮件。打开 [E18](../materials/zh-Hans/batch-2/E18.txt)。乙家后来保证几点能送到？让新版保留原价，更新到货时间。日期用台北时间 `YYYY-MM-DD HH:MM`。
 3. 改 `VERSION` 后运行 `python starter.py score --trials 2`（macOS / Linux 用 `python3 starter.py score --trials 2`），保存输出。逐题对照预期、实际结果和 `regression`，记下失败原因与修改内容。重复运行固定规则可以检查一致性。
+
+   上次答对，改完却答错了，这就叫**回归（regression）**。例如把同一批邮件交给助手两次，原来只有三条报价，改完却多出一条。
 4. 改好程序，先保存这一版，再运行 `python starter.py score --split final`（macOS / Linux 用 `python3 starter.py score --split final`）。最后 3 题各用一组新邮件。题目是公开的，如果看过题目才改程序，就换新题再测。这 8 题只评程序规则。
 
 ## 先拒绝一次，再试着批准

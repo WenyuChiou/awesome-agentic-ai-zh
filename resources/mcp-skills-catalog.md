@@ -1400,7 +1400,7 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 
 </div>
 
-**教什麼**：Claude Code skill 把 Codex CLI 當 execution specialist——大量檔案 refactor、batch edits、boilerplate 生成、wrapper-based 實作密集任務。Claude 寫 plan + review，Codex 執行。
+**教什麼**　用這個 Skill 讓 Claude Code 規劃、Codex CLI 動手，最後由 Claude Code 檢查。假設十份說明都要換掉同一條舊指令，先改一份，確認改對了再批次修改（batch edits）。也可以用來整理多個檔案或產生重複的程式架構。
 **適合誰**：要省 token / 提速大規模機械式編輯的開發者；想驗證「multi-agent 不只是 buzzword」的學習者。
 **何時用**：跨多個檔案做同一種 transform、生成 test scaffold、移植既有 pattern 或寫 migration script。
 **何時不用**：責任範圍不清、沒有 acceptance criteria，或需要獨立 security review 的任務。

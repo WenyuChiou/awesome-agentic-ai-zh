@@ -56,7 +56,9 @@ python -m pip install -r requirements.txt
 python test.py
 ```
 
-A passing message means the fixed program logic works. It does not prove that every model will answer correctly. Next, choose one real-model path.
+A passing test shows that your code handles these fixed cases. To see how a model answers, try a live call.
+
+**Track A or B** tells you what you’re learning. **Path A or B** tells you where the model runs. On Track B you can build a tool using Ollama on your computer (Path A). To compare answers, try a cloud API (Path B).
 
 <div align="center" markdown="1">
 

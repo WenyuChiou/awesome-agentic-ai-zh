@@ -120,7 +120,7 @@ answer: AnswerWithConfidence = result.output   # validated object
 confidence: float = Field(ge=0.0, le=1.0, description="...")
 ```
 
-`ge` / `le` are Pydantic's numeric bounds. If the LLM returns 1.5, Pydantic raises ValidationError → retry.
+`ge` means greater than or equal to, and `le` means less than or equal to. The `confidence` field accepts numbers from 0 to 1, including both 0 and 1. At `1.5`, Pydantic raises a `ValidationError`. This example allows up to 2 retries.
 
 ### Auto-retry
 

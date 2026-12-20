@@ -82,7 +82,7 @@
 - **待确认**　记下要问乙家的到货时间，以及丙家还缺的数据。
 - **周报**　按甲、乙、丙的顺序，在 D 列写进度、E 列填邮件编号。保留 C8:C11 的公式。先说能不能准时到，再说要追问什么。
 
-别覆盖 I 到 K 列的公式和 O 列的收货备注。保存后重新打开，核对总额。留一份九点的副本，接着仍改 `work.xlsx`。[对照第一轮示例](examples/capstone/quotation-review/materials/zh-Hans/reference/round-1.xlsx)
+别覆盖 I 到 K 列的公式和 O 列的收货备注。保存后重新打开，核对总额。把九点的副本命名为 `0900.xlsx`，接着仍改 `work.xlsx`。[对照第一轮示例](examples/capstone/quotation-review/materials/zh-Hans/reference/round-1.xlsx)
 
 ### 5. 十一点又来了六封信，这次改哪里？
 
@@ -104,7 +104,7 @@ E18 保证乙家周五 16:00 前送到。更新乙家的到货条件、来源、
 
 ### 6. 再给它同一批信，结果应该一样
 
-先保存十一点的 `work.xlsx`。九点和十一点各留一份，两版周报就都在了。再把十一点的表和第二批邮件一起交给助手。这次应该不用改任何单元格，历次报价仍是三笔。重新打开文件，核对原本的公式和收货备注，再[对照第二轮示例](examples/capstone/quotation-review/materials/zh-Hans/reference/round-2.xlsx)。
+十一点更新完周报后，保存 `work.xlsx`，再复制一份，命名为 `1100.xlsx`。九点和十一点各留一份，两版周报就都在了。再把十一点的表和第二批邮件一起交给助手。这次应该不用改任何单元格，历次报价仍是三笔。重新打开文件，核对原本的公式和收货备注，再[对照第二轮示例](examples/capstone/quotation-review/materials/zh-Hans/reference/round-2.xlsx)。
 
 **Track A 完成了吗？** 留下原表、两轮各自的存档和两版周报。请同事问你“为什么十一点改选乙家？”能指出 E18，说明差价，并示范重新运行不会重复计价，就完成了。这次不用真的发邮件、下单或设定定时任务。
 

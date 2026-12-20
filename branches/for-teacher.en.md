@@ -138,7 +138,7 @@ Next stop: use [Track A](../tracks/cli/A1-cli-intro.en.md) for daily automation;
 <details markdown="1">
 <summary>⏱ Expand: time, tools, cost, and how to start</summary>
 
-The first exercise takes about 20–30 minutes. Start with a school-approved chat tool and fictional data; you do not need an API, CLI, or paid plan.
+Allow 20–30 minutes for the first exercise. Want a quick warm-up? In a school-approved chat tool, try “Write two questions that ask students to explain the water cycle in their own words. Give one hint per question and hold back the answers.” Use fictional data and check the questions and hints yourself before class.
 
 - For one-off lesson prep: stay with a web tool.
 - When using your own sources: first check your school account’s file, sharing, retention, and training terms, then use a source-based notebook.

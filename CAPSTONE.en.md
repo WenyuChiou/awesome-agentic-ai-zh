@@ -83,7 +83,7 @@ In a chat app, **there’s no approval button to look for**. You decide which ce
 - **Open items**　Note what to ask B about arrival and what’s missing from C.
 - **Weekly report**　Keep the rows in A, B, C order. Put progress in column D and email IDs in E. Keep the formulas in C8:C11. Start with delivery, then say what needs checking.
 
-Keep the formulas in columns I through K and the delivery note in O. Save, reopen and check the totals. Save a 9 am snapshot, then keep working in `work.xlsx`. [Compare with round one](examples/capstone/quotation-review/materials/en/reference/round-1.xlsx)
+Keep the formulas in columns I through K and the delivery note in O. Save, reopen and check the totals. Copy the 9 am version to `0900.xlsx`, then keep working in `work.xlsx`. [Compare with round one](examples/capstone/quotation-review/materials/en/reference/round-1.xlsx)
 
 ### 5. Six more emails arrive at 11 am. What changes?
 
@@ -105,7 +105,7 @@ In E18, B guarantees delivery by 16:00 Friday. Update B’s delivery terms, sour
 
 ### 6. Run the same batch again
 
-Save the 11 am version of `work.xlsx`. Keep both the 9 am and 11 am copies so you have both weekly reports. Give your assistant the 11 am workbook and the same six emails. Expect zero changes and three rows in Quote history. Reopen the file, check the original formulas and delivery note, then [compare with round two](examples/capstone/quotation-review/materials/en/reference/round-2.xlsx).
+After updating the 11 am report, save `work.xlsx` and copy it to `1100.xlsx`. Keep both the 9 am and 11 am copies so you have both weekly reports. Give your assistant the 11 am workbook and the same six emails. Expect zero changes and three rows in Quote history. Reopen the file, check the original formulas and delivery note, then [compare with round two](examples/capstone/quotation-review/materials/en/reference/round-2.xlsx).
 
 **Done with Track A?** Keep the original workbook, both snapshots and both reports. Can you point a colleague to E18, explain the savings and show that a repeat run adds nothing? That’s enough. Sending mail, placing orders and scheduling a flow are outside this exercise.
 
