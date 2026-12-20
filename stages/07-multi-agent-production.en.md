@@ -427,13 +427,13 @@ python test.py
 
 ## 🧪 Recommended Mini-Project: A Research Assistant with a Receipt
 
-Start with a single-Agent version:
+Use one Agent.
 
 1. Find three sources and keep their URLs and retrieval times.
-2. Write a short summary using only the sources; say clearly when you do not know.
-3. Stop before “publishing the summary” so a person can approve, edit, or reject it.
+2. Summarize only those sources. Flag gaps.
+3. Pause for someone to approve, edit or reject the summary.
 4. Save a checkpoint, interrupt the simulation and resume.
-5. After approval, simulate publishing twice with the same idempotency key. Check for a single entry.
+5. Once approved, simulate posting twice with the same key, `post-001`. Expect one log entry. Use a new key for a new post.
 
 Produce an **execution receipt**: task ID, Outcome, Trajectory, tools, sources, elapsed time, tokens, errors, checkpoint version, and human approval. Start with five development cases for the baseline, then add real failures to a versioned suite. If results worsen, rerun enough trials, check predefined thresholds, and inspect failures; one random failure alone does not establish a regression.
 

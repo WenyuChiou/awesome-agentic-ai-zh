@@ -4,7 +4,7 @@
 
 > [← Stage 5 — Track A 核心](../../stages/05-claude-code-ecosystem.zh-Hans.md#-进入条件与阅读路径) · **Track A: CLI Power User** 第 3 站（核心最后一站）
 
-A2 查过讲义链接，Stage 5 找出说明漏掉的步骤。小安又改了链接。下次谁会记得查？
+[A2](A2-cli-workflow.zh-Hans.md#cli-6) 用 `review-changes` 查链接，Stage 5 查漏了哪一步。小安又改了链接，谁来查？
 
 **把整段粘贴到聊天 App。** `README.md` 是活动说明，`Handout` 是讲义。
 
@@ -25,7 +25,7 @@ notes.md
 只看这些文本，不要修改文件。
 ```
 
-**第一版找不到 `handout.md`，第二版找得到 `notes.md`。** 没有清单，只能说“无法确认”。知道文件在，也还不知道内容对不对。
+**找不到 `handout.md`，改成 `notes.md` 就找到了。** 没有清单就无法确认。文件在，内容也可能有错。
 
 在 [GitHub](../../stages/00-foundations.zh-Hans.md) 提出**合并请求（Pull Request，PR）**，请同学审查，让 GitHub 自动检查每次修改。
 
@@ -60,7 +60,7 @@ notes.md
 - **环境**：一个没有真实 secrets 的 demo repo；第一轮使用 GitHub-hosted Linux runner，更容易套用 sandbox。
 - **费用**：GitHub Actions、CLI 订阅和模型 API 可能分别计费。运行前先查看自己使用的方案，不要把别人的价格当成自己的价格。
 
-这里只用 A2 的 `review-changes` 查链接。Stage 5 的 `readme-check` 查的是说明有没有漏掉步骤。
+这里只用 [A2](A2-cli-workflow.zh-Hans.md#cli-6) 的 `review-changes` 查链接。Stage 5 的 `readme-check` 查的是说明有没有漏掉步骤。
 </details>
 
 ## 📚 必读

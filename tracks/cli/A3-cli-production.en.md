@@ -4,7 +4,7 @@
 
 > [← Stage 5 — Track A core](../../stages/05-claude-code-ecosystem.en.md#-entry-requirements-and-reading-paths) · **Track A: CLI Power User** Stop 3 (final core stop)
 
-In A2 you checked a handout link. In Stage 5 you found a missing step. An changed the link again. Who’ll check it next time?
+[A2](A2-cli-workflow.en.md#cli-6) used `review-changes` to check links. Stage 5 checked for missing steps. An changed the handout link again. Who’ll check it?
 
 **Paste this in chat.** `README.md` has the event instructions.
 
@@ -25,7 +25,7 @@ the file list?
 Use only this text. No edits.
 ```
 
-**The first link points to a missing file. The second finds `notes.md`.** Without a file list, you can’t tell. Finding the file still tells you nothing about its contents.
+**The first file is missing. The second, `notes.md`, is listed.** Without a list, you can’t tell. A file can exist and still be wrong.
 
 Open a **pull request (PR)** on [GitHub](../../stages/00-foundations.en.md) for a classmate’s review. GitHub can check each update.
 
@@ -60,7 +60,7 @@ Try automated checks in [CLI-10](#cli-10) first if you like. No MCP needed there
 - **Environment**: a demo repo with no real secrets; use a GitHub-hosted Linux runner for the first round because a sandbox is easier to apply there.
 - **Cost**: GitHub Actions, a CLI subscription, and model APIs may be billed separately. Check your own plan before running; do not treat someone else’s prices as yours.
 
-Use A2’s `review-changes` for links. Stage 5’s `readme-check` looks for missing instructions.
+Use [A2](A2-cli-workflow.en.md#cli-6)’s `review-changes` for links. Stage 5’s `readme-check` looks for missing instructions.
 </details>
 
 ## 📚 Required Reading

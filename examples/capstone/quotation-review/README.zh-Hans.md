@@ -36,7 +36,7 @@
 
 [下载练习包（邮件和 Excel）](materials/zh-Hans.zip)
 
-先用练习包里的 `reference/round-1.xlsx` 和 `batch-2` 试一次。
+用练习包里的 `reference/round-1.xlsx` 副本和 `batch-2` 试一次。再对照 `reference/round-2.xlsx`，看看周报里乙家有没有补上 E18、丙家有没有补上 E16。历次报价应该还是三笔。
 
 技能只能告诉助手怎么做。能读哪些信、能改哪份表，还得看工具和账号的权限。
 

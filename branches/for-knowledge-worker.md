@@ -203,4 +203,6 @@ fictional meeting note：
 - [ ] 使用私人資料（Private Data）前，我會先查規定和權限。要寫入外部系統時，我會讓流程停下來等人核准（Approval Gate）。
 - [ ] 我知道這次要用哪個工具，也知道哪些可以先不裝。
 
+**想用手機接著練嗎？** 從剛才的會議紀錄挑一件待辦，[請助手寫成提醒草稿](./for-everyday-users.md#reminder-practice)。原文沒寫期限，就先留空。想試試看怎麼核對多封信？接著做[報價專題](../CAPSTONE.md#track-a-project)。
+
 想接自己的工具？看 [Stage 5.2 — MCP](../stages/05-claude-code-ecosystem.md#52--mcpmodel-context-protocol-基礎)。想讓工作中斷後能接著做？看 [Stage 7](../stages/07-multi-agent-production.md)。想自己寫程式或檢查程式碼？看[開發者路線](./for-developer.md)。

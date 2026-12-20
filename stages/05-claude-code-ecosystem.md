@@ -6,11 +6,11 @@
 
 <a id="handout-check"></a>
 
-A2 裡，發表會的講義連結指向 `handout.md`，檔案卻不見了。假設小安補上講義，同學看完又問「程式怎麼跑？我要輸入哪一行？」
+A2 找不到 `handout.md`。小安補上講義後，同學又問「要輸入什麼才能跑？」
 
-小安的程式會比對食譜和家裡的食材。做番茄炒蛋，有蛋、沒番茄，購物清單上就會列出番茄。
+小安的程式會列出缺的食材。做番茄炒蛋，家裡只有蛋，就要買番茄。
 
-**先幫同學看一眼。** 把下面這段貼到常用的聊天 App，看看助手找不找得到同學卡在哪裡。
+**貼到聊天 App 試試。** 助手能找出同學卡在哪裡嗎？
 
 ```text
 只看下面三行說明。
@@ -25,9 +25,9 @@ A2 裡，發表會的講義連結指向 `handout.md`，檔案卻不見了。假�
 授權：[MIT](LICENSE)
 ```
 
-**少了執行範例。** 第 1 行講用途，第 2 行講安裝，第 3 行有[授權連結](https://opensource.org/license/mit)。同學裝好 Python，還是不知道要打哪一行。這題只看有沒有連結，不用開啟 `LICENSE`。
+**少了執行範例。** 第 1 行講用途，第 2 行講安裝，第 3 行有[授權連結](https://opensource.org/license/mit)。裝好 Python 了，該輸入什麼？只查連結是否存在，不開 `LICENSE`。
 
-下次換人檢查，還要重講一遍嗎？試著把步驟寫成一張操作卡（**Skill**），像留下一張食譜，讓同學也能照著做。
+把檢查步驟寫成操作卡（**Skill**），像食譜一樣，下次誰都能照著做。
 
 ## 📌 學習目標
 
@@ -53,7 +53,7 @@ A2 裡，發表會的講義連結指向 `handout.md`，檔案卻不見了。假�
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">再加什麼</th><td><a id="mcpmodel-context-protocol"></a><strong>MCP（Model Context Protocol）</strong></td><td>讓助手連接其他工具和資料的共同規格，像規格相同的插座。</td><td>說明書就在電腦裡，先不用接外部服務。</td></tr>
 <tr><td><a id="hook"></a><strong>Hook</strong></td><td>某件事發生時，自動執行一段你設好的程式。</td><td>像門鈴，有人按就會響。這次只記錄寫檔請求。</td></tr>
-<tr><td><a id="plugin-與-marketplace"></a><strong>Plugin 與 Marketplace</strong></td><td>Plugin 把工具和操作卡打包。Marketplace 是找這些套件的目錄。</td><td>分享一張卡就夠時，直接給同學那份檔案。</td></tr>
+<tr><td><a id="plugin-與-marketplace"></a><strong>Plugin 與 Marketplace</strong></td><td>Plugin 把工具和操作卡打包。Marketplace 是找這些套件的目錄。</td><td>只分享一張卡？附上存放位置和啟動方式。下面用練習 2 示範。</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">怎麼分工</th><td><a id="subagent"></a><strong>Subagent</strong></td><td>另外接手一件工作的助手，有自己的對話空間。</td><td>請它去翻一疊文件，只帶回相關頁碼和理由。</td></tr>
@@ -182,7 +182,7 @@ disable-model-invocation: true
 /readme-check
 ```
 
-**換人試一次。** 同學看過卡片後，在空資料夾照原路徑放好這三個檔案。請他也用唯讀權限，開新對話試一次，不給他看聊天紀錄。自己練也可以。兩次都應找到第 1、2、3 行的證據，指出缺少執行範例。
+**換人試一次。** 同學讀過操作卡後，把 `README.md`、`CLAUDE.md` 和 `.claude/skills/readme-check/SKILL.md` 放進空資料夾。另開唯讀對話，輸入 `/readme-check`，不用分享聊天紀錄。自己試也行。兩次都該引用第 1、2、3 行，指出缺少執行範例。
 
 <details markdown="1">
 <summary>如何建資料夾，怎麼決定誰能啟動這張卡？</summary>

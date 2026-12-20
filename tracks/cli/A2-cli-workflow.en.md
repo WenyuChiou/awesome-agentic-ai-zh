@@ -370,7 +370,7 @@ Checked the first two? Reuse the rules on your next notice. All four? Read [Stag
 <summary>What if the assistant ignores my instructions?</summary>
 
 - **Rules missed** — Check the file name and open folder, then start a new chat. If the list is long, move occasional tasks to a Skill.
-- **Skill missing** — Check the capitalization of `SKILL.md`, its folder and the two settings at the top. Follow the official setup instructions. Older Claude Code projects may still use `.claude/commands/`. Use a Skill here.
+- **Skill missing?** Check the folder and the capitalization of `SKILL.md`. Look at the two fields at the top. The `name` identifies the Skill. The `description` tells the assistant when to use it. Follow your tool’s setup instructions. Older Claude Code projects may still use `.claude/commands/`. Use a Skill here.
 - **New assistant behaves differently** — Check which fields and permissions the new tool supports. If read-only access is unavailable, do each check yourself.
 </details>
 

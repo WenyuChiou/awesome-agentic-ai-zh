@@ -6,11 +6,11 @@
 
 <a id="handout-check"></a>
 
-In A2, the link to `handout.md` led to a missing file. Suppose An adds the handout for the class presentation. A classmate asks, “What do I type to run this?”
+An adds the missing `handout.md` from A2. A classmate asks, “What do I type to run this?”
 
-An’s app lists missing ingredients. Making tomato and egg stir-fry with only eggs on hand? Your list says tomatoes.
+An’s app lists missing ingredients. Making tomato scrambled eggs with only eggs? Buy tomatoes.
 
-**Try it.** Paste this into your chat app. Can it spot the problem?
+**Try it in chat.** Can the assistant spot what’s missing?
 
 ```text
 Read only these three lines.
@@ -26,9 +26,9 @@ Install Python 3.
 [MIT](LICENSE)
 ```
 
-**No sample command.** Line 1 gives the purpose, 2 the setup and 3 the [license link](https://opensource.org/license/mit). Even with Python installed, your classmate still doesn't know what to type. Just check for a link here. Leave `LICENSE` unopened.
+**No sample command.** Line 1 explains the app, 2 covers setup and 3 has a [license link](https://opensource.org/license/mit). What do you type after installing Python? Check for the link without opening `LICENSE`.
 
-Will you have to explain the check again next time? Save the steps on a card (a **Skill**) your classmates can follow like a recipe.
+Save the steps as a **Skill**, a card others can follow like a recipe.
 
 ## 📌 Learning goals
 
@@ -54,7 +54,7 @@ Start with three rows. Return for more when you need extra tools or help.
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Add tools</th><td><a id="mcp-model-context-protocol"></a><strong>MCP (Model Context Protocol)</strong></td><td>A standard connection to tools and data, like a socket.</td><td>Local files need no extra service.</td></tr>
 <tr><td><a id="hook"></a><strong>Hook</strong></td><td>Code triggered by an event, like a doorbell.</td><td>Here it logs requests to write or edit files.</td></tr>
-<tr><td><a id="plugin-and-marketplace"></a><strong>Plugin and Marketplace</strong></td><td>Plugins bundle tools and skills. A marketplace lists plugins.</td><td>For one skill, just share its file.</td></tr>
+<tr><td><a id="plugin-and-marketplace"></a><strong>Plugin and Marketplace</strong></td><td>Plugins bundle tools and skills. A marketplace lists plugins.</td><td>Sharing just one Skill? Tell your classmate where to put it and how to start it. See exercise 2 below.</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Share work</th><td><a id="subagent"></a><strong>Subagent</strong></td><td>A helper with its own conversation.</td><td>Ask it to search documents and return page numbers with reasons.</td></tr>
@@ -185,7 +185,7 @@ In a fresh Claude Code chat, type `/readme-check`.
 /readme-check
 ```
 
-**Swap roles.** Have a classmate read the card, copy all three files to matching paths in an empty folder and try a fresh read-only chat. Keep yours private. Or try it solo. Both checks should cite lines 1–3 and flag the missing command.
+**Swap roles.** Have a classmate read the Skill. In an empty folder, place `README.md`, `CLAUDE.md` and `.claude/skills/readme-check/SKILL.md`. Run `/readme-check` in a new read-only chat. Keep yours private. Solo works too. Both runs should cite lines 1–3 and flag the missing command.
 
 <details markdown="1">
 <summary>Create the folder and choose who can start the Skill</summary>

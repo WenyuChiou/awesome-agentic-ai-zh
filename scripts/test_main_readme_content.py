@@ -235,7 +235,10 @@ def test_visible_mainline_keeps_reader_decisions_and_resources(locale: str, page
     table = _section(visible, "branch-decision-tree", HEADINGS[locale][3])
     assert len(roles) == 5
     assert re.findall(r'href="([^"]+)"', table) == roles
-    assert re.findall(r'href="([^"]+)"', start) == ["https://muse.ai/", roles[-1], tracks[1]]
+    suffix = "" if locale == "zh-TW" else f".{locale}"
+    assert re.findall(r'href="([^"]+)"', start) == [
+        "https://muse.ai/", roles[-1], f"stages/00-foundations{suffix}.md#expense-practice", tracks[1],
+    ]
     personal = re.findall(r'\]\((branches/for-everyday-users[^)]+)\)', app_track)
     assert len(personal) == 1 and personal[0] != roles[-1]
     opening = landing.split("\n## ", 1)[0]
@@ -651,10 +654,11 @@ def test_homepage_route_tables_keep_names_and_complete_visible_fields(page: Path
         assert len(re.findall(r'<th\b', table)) == columns
         if index == 0:
             actions = re.findall(r'<tr><td><strong>[^<]+</strong></td><td>(.*?)</td></tr>', table)
-            # Each path has one lesson. Only A also links to the example app.
+            # A offers an app and a lesson. B has separate starts with and without Python.
             assert len(actions) == rows
-            assert [action.count('<a href=') for action in actions] == [2, 1]
+            assert [action.count('<a href=') for action in actions] == [2, 2]
             assert 'href="branches/for-everyday-users' in actions[0]
+            assert 'href="stages/00-foundations' in actions[1] and "#expense-practice" in actions[1]
             assert 'href="stages/01-llm-basics' in actions[1]
         assert len(re.findall(r'<tbody>.*?<tr>', table, re.DOTALL)) == 1
         assert len(re.findall(r'<tr>', table)) == rows + 1

@@ -23,7 +23,7 @@ Learn to use or build an **AI Agent**. Each chapter explains one idea in plain l
 Explore [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-projects) or take a [**free course**](resources/courses.en.md) online to solve problems at work or at home.
 
 **Use an AI agent or build your own?**<br>
-Pick **A** for apps like [Meta Muse](https://muse.ai/) or **B** to build a personal assistant or design a workflow. In Stage 0, [try an expense tracker](stages/00-foundations.en.md#expense-practice) or [run Python](stages/00-foundations.en.md#first-local-exercise).
+Choose **A** to use an app like [Meta Muse](https://muse.ai/) or **B** to build an assistant or design a workflow. New to coding? [Make an expense tracker in Stage 0](stages/00-foundations.en.md#expense-practice), then [try the Python example](stages/00-foundations.en.md#first-local-exercise).
 
 <div class="aaz-start-actions" markdown="1">
 

@@ -6,11 +6,11 @@
 
 <a id="handout-check"></a>
 
-A2 里，发表会的讲义链接指向 `handout.md`，文件却不见了。假设小安补上讲义，同学看完又问“程序怎么运行？我要输入哪一行？”
+A2 找不到 `handout.md`。小安补上讲义后，同学又问“输入什么才能运行？”
 
-小安的程序会比对食谱和家里的食材。做番茄炒蛋，有蛋、没番茄，购物清单上就会列出番茄。
+小安的程序会列出缺的食材。做番茄炒蛋，家里只有蛋，就要买番茄。
 
-**先帮同学看一眼。** 把下面这段贴到常用的聊天 App，看看助手找不找得到同学卡在哪里。
+**粘贴到聊天 App 试试。** 助手能找出同学卡在哪里吗？
 
 ```text
 只看下面三行说明。
@@ -25,9 +25,9 @@ A2 里，发表会的讲义链接指向 `handout.md`，文件却不见了。假�
 许可证：[MIT](LICENSE)
 ```
 
-**少了运行示例。** 第 1 行讲用途，第 2 行讲安装，第 3 行有[许可证链接](https://opensource.org/license/mit)。同学装好 Python，还是不知道要打哪一行。这题只看有没有链接，不用打开 `LICENSE`。
+**少了运行示例。** 第 1 行讲用途，第 2 行讲安装，第 3 行有[许可证链接](https://opensource.org/license/mit)。装好 Python 了，该输入什么？只查有没有链接，不打开 `LICENSE`。
 
-下次换人检查，还要重讲一遍吗？试着把步骤写成一张操作卡（**Skill**），像留下一张食谱，让同学也能照着做。
+把检查步骤写成操作卡（**Skill**），像食谱一样，下次谁都能照着做。
 
 ## 📌 学习目标
 
@@ -53,7 +53,7 @@ A2 里，发表会的讲义链接指向 `handout.md`，文件却不见了。假�
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">再加什么</th><td><a id="mcpmodel-context-protocol"></a><strong>MCP（Model Context Protocol）</strong></td><td>让助手连接其他工具和数据的共同规格，像规格相同的插座。</td><td>说明书就在电脑里，先不用接外部服务。</td></tr>
 <tr><td><a id="hook"></a><strong>Hook</strong></td><td>某件事发生时，自动运行一段你设好的程序。</td><td>像门铃，有人按就会响。这次只记录写文件的请求。</td></tr>
-<tr><td><a id="plugin-与-marketplace"></a><strong>Plugin 与 Marketplace</strong></td><td>Plugin 把工具和操作卡打包。Marketplace 是找这些软件包的目录。</td><td>分享一张卡就够时，直接给同学那份文件。</td></tr>
+<tr><td><a id="plugin-与-marketplace"></a><strong>Plugin 与 Marketplace</strong></td><td>Plugin 把工具和操作卡打包。Marketplace 是找这些软件包的目录。</td><td>只分享一张卡？附上存放位置和启动方法。下面用练习 2 演示。</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">怎么分工</th><td><a id="subagent"></a><strong>Subagent</strong></td><td>单独接手一项任务的助手，有自己的对话空间。</td><td>请它去翻一叠文档，只带回相关页码和理由。</td></tr>
@@ -182,7 +182,7 @@ disable-model-invocation: true
 /readme-check
 ```
 
-**换人试一次。** 同学看过卡片后，在空文件夹照原路径放好这三个文件。请他也用只读权限，开新对话试一次，不给他看聊天记录。自己练也可以。两次都应找到第 1、2、3 行的证据，指出缺少运行示例。
+**换人试一次。** 同学读过操作卡后，把 `README.md`、`CLAUDE.md` 和 `.claude/skills/readme-check/SKILL.md` 放进空文件夹。新开只读对话，输入 `/readme-check`，不用分享聊天记录。自己试也行。两次都应引用第 1、2、3 行，指出缺少运行示例。
 
 <details markdown="1">
 <summary>如何创建文件夹，怎么决定谁能启动这张卡？</summary>
