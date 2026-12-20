@@ -24,23 +24,23 @@ def _section_icon(name: str) -> str:
 HEADINGS = {
     "zh-TW": (
         _section_icon("goal") + " 這份地圖能幫你什麼？",
-        _section_icon("launch") + " 現在就開始",
+        _section_icon("launch") + " 我該從哪裡開始？",
         _section_icon("branches") + " 課程地圖",
-        _section_icon("key") + " 怎麼學才不容易卡住？",
+        _section_icon("key") + " 讓 AI 陪你學習",
         _section_icon("reading") + " 常用學習資源",
     ),
     "en": (
         _section_icon("goal") + " What will you learn?",
-        _section_icon("launch") + " Start now",
+        _section_icon("launch") + " Where should I start?",
         _section_icon("branches") + " Course map",
-        _section_icon("key") + " How do you learn without getting stuck?",
+        _section_icon("key") + " Learn with an AI assistant",
         _section_icon("reading") + " Learning resources",
     ),
     "zh-Hans": (
         _section_icon("goal") + " 这份地图能帮你什么？",
-        _section_icon("launch") + " 现在就开始",
+        _section_icon("launch") + " 我该从哪里开始？",
         _section_icon("branches") + " 课程地图",
-        _section_icon("key") + " 怎么学才不容易卡住？",
+        _section_icon("key") + " 让 AI 陪你学习",
         _section_icon("reading") + " 常用学习资源",
     ),
 }
@@ -136,6 +136,10 @@ def _normalized_internal_target(target: str) -> str:
     # language-specific fragments. Exact destinations are checked above.
     if target.startswith("stages/04-agent-frameworks.md#") and target.split("#")[1] in PROJECT_FRAGMENTS.values():
         return "stages/04-agent-frameworks.md#projects"
+    if target.startswith("examples/capstone/quotation-review/README.md#") and target.split("#")[1] in (
+        "哪一封信值得提醒你", "哪封邮件值得提醒你", "which-update-deserves-your-attention",
+    ):
+        return "examples/capstone/quotation-review/README.md#scheduled-checks"
     if target.startswith("branches/for-"):
         target = target.partition("#")[0]
     return target.removeprefix("./")
@@ -214,18 +218,33 @@ def test_visible_mainline_keeps_reader_decisions_and_resources(locale: str, page
     assert len(rows) == 2
     # The app is a complete first task. The terminal is an optional path on A.
     assert "Track A" not in start and "Track B" not in start
-    assert "#first-local-exercise" in start and "Stage 0" in start
+    suffix = "" if locale == "zh-TW" else f".{locale}"
+    foundation = f"stages/00-foundations{suffix}.md"
+    assert f"]({foundation})" in start.split("<table", 1)[0]
+    assert "Stage 0" in start and "Python" not in start
     assert "resources/setup-guide" in visible.split(HEADINGS[locale][4], 1)[1]
     course = _section(visible, HEADINGS[locale][2], HEADINGS[locale][3])
     app_track = _section(course, "### Track A", "### Track B")
     landing = _text(LANDING_PAGES[locale])
     tracks = re.findall(r'<a href="([^"]+)" class="aaz-map-track">', landing)
-    assert len(tracks) == 2 and "tracks/cli/A1-cli-intro" in tracks[0]
+    assert tracks == [
+        f"branches/for-everyday-users{suffix}.md#reminder-practice",
+        f"stages/03-tool-use-and-hello-agent{suffix}.md",
+    ]
     assert f"]({tracks[0]})" in app_track
+    assert f"](tracks/cli/A1-cli-intro{suffix}.md)" in app_track
+    assert f"](tracks/cli/A2-cli-workflow{suffix}.md#cli-5)" in app_track
+    schedule_fragment = {
+        "zh-TW": "哪一封信值得提醒你",
+        "zh-Hans": "哪封邮件值得提醒你",
+        "en": "which-update-deserves-your-attention",
+    }[locale]
+    schedule = f"](examples/capstone/quotation-review/README{suffix}.md#{schedule_fragment})"
+    assert schedule in app_track and schedule in landing
     assert re.findall(r"^<strong>([AB]) · ", "\n".join(rows), re.M) == ["A", "B"]
     assert "app" in rows[0].lower() and '<a href="https://muse.ai/">Meta Muse</a>' in rows[0]
     workflow = {"zh-TW": "工作流程", "zh-Hans": "工作流程", "en": "workflow"}[locale]
-    assert all(word in rows[1] for word in ("Python", "Stage 1", workflow))
+    assert workflow in rows[1] and "Stage 3" in rows[1]
     legacy_track_a = (
         "track-a-get-work-done-with-a-cli-agent" if locale == "en"
         else "track-a使用-cli-agent-把工作做完"
@@ -235,16 +254,17 @@ def test_visible_mainline_keeps_reader_decisions_and_resources(locale: str, page
     table = _section(visible, "branch-decision-tree", HEADINGS[locale][3])
     assert len(roles) == 5
     assert re.findall(r'href="([^"]+)"', table) == roles
-    suffix = "" if locale == "zh-TW" else f".{locale}"
     assert re.findall(r'href="([^"]+)"', start) == [
-        "https://muse.ai/", roles[-1], f"stages/00-foundations{suffix}.md#expense-practice", tracks[1],
+        "https://muse.ai/", roles[-1], tracks[1], f"{foundation}#developer-tools",
     ]
-    personal = re.findall(r'\]\((branches/for-everyday-users[^)]+)\)', app_track)
-    assert len(personal) == 1 and personal[0] != roles[-1]
-    opening = landing.split("\n## ", 1)[0]
+    personal = f"branches/for-everyday-users{suffix}.md#agent-permissions"
+    opening = landing.split('class="aaz-map-foundation"', 1)[0]
     site_map = _section(landing, 'class="aaz-start"', 'class="aaz-role-links"')
-    assert f"]({personal[0]})" in site_map
-    assert all(word in opening for word in ("Meta Muse", "Python", workflow, "Stage 0", "Stage 1"))
+    assert f"]({personal})" in app_track and f"]({personal})" in site_map
+    assert "Meta Muse" in opening and "Stage 0" in opening and workflow in site_map
+    for copy in (visible, site_map):
+        for target in ("expense-practice", "first-local-exercise", "developer-tools"):
+            assert f"{foundation}#{target}" in copy
     assert f"]({tracks[1]})" in opening
     import markdown
     rendered = markdown.markdown(visible, extensions=["extra"])
@@ -271,7 +291,7 @@ def test_readme_and_site_explain_the_roadmap_and_link_to_learning_material(
 ) -> None:
     import markdown
 
-    section = _section(_text(page), HEADINGS[locale][0], HEADINGS[locale][1])
+    section = _section(_text(page), HEADINGS[locale][0], _section_icon("model"))
     landing = _text(LANDING_PAGES[locale])
     section = re.sub(r'\n<a id="-[^"]+"></a>\s*$', "", section)
     intro = section.split("\n", 1)[1].strip()
@@ -291,13 +311,13 @@ def test_readme_and_site_explain_the_roadmap_and_link_to_learning_material(
     assert "ai agent" in subtitle.lower() and audience[locale] in subtitle.lower()
     assert "Meta Muse" not in subtitle and "Python" not in subtitle
     # Let the reader understand the roadmap before choosing a route on either surface.
-    start = _section(_without_details(_text(page)), HEADINGS[locale][1], HEADINGS[locale][2])
-    question = start.removeprefix(HEADINGS[locale][1]).strip().splitlines()[0]
-    assert re.fullmatch(r"\*\*[^*]+[？?]\*\*", question)
-    choice = {"zh-TW": ("現成", "自己"), "zh-Hans": ("现成", "自己"), "en": ("use", "build")}
-    assert all(term in question.lower() for term in choice[locale])
-    opening = _without_details(landing).split("\n## ", 1)[0]
-    assert opening.index(intro) < opening.index(question) < opening.index("Meta Muse")
+    definition = _section(_without_details(_text(page)), _section_icon("model"), HEADINGS[locale][1])
+    opening = _without_details(landing).split('class="aaz-start-actions"', 1)[0]
+    assert opening.index(intro) < opening.index(LANDING_AGENT_HEADINGS[locale]) < opening.index("Stage 0")
+    assert f"](stages/00-foundations{suffix}.md)" in opening
+    body = definition.split("\n", 1)[1].split("<a id=", 1)[0].strip().split("\n\n")
+    assert len(body) == 2 and "**AI Agent**" in body[0]
+    assert all(paragraph in opening for paragraph in body)
     assert "**" not in html
     assert not re.search(r"<(?:ul|ol|table|details|blockquote)\b", html)
     for paragraph, terms in zip(paragraphs, README_INTRO[locale], strict=True):
@@ -310,7 +330,7 @@ def test_readme_and_site_explain_the_roadmap_and_link_to_learning_material(
 def test_docs_landing_keeps_the_agent_definition_visible(locale: str, page: Path) -> None:
     visible = _without_details(_text(page))
     heading = LANDING_AGENT_HEADINGS[locale]
-    section = _section(visible, heading, "## ")
+    section = _section(visible, heading, 'class="aaz-start-actions"')
     assert "**AI Agent**" in section
     for copy in (section, _without_details(_text(PAGES[locale]))):
         assert all(marker in copy for marker in LANDING_AGENT_MARKERS[locale])
@@ -346,7 +366,7 @@ def test_docs_landing_exposes_the_localized_first_steps(locale: str, page: Path)
     actions = html.split('<div class="aaz-start-actions">', 1)[1].split("</div>", 1)[0]
     assert f'class="aaz-primary" href="branches/for-everyday-users{suffix}.md#' in actions
     assert f'href="stages/00-foundations{suffix}.md#first-local-exercise"' in html
-    assert f'class="aaz-build" href="stages/01-llm-basics{suffix}.md"' in actions
+    assert f'class="aaz-build" href="stages/03-tool-use-and-hello-agent{suffix}.md"' in actions
     assert 'href="#course-map"' in actions
     for scope, route in (
         ("aaz-map-foundation", (
@@ -357,9 +377,11 @@ def test_docs_landing_exposes_the_localized_first_steps(locale: str, page: Path)
     ):
         section = html.split(scope + '"', 1)[1].split("</ol>", 1)[0]
         stops = section.split('<ol class="aaz-map-stops" role="list">', 1)[1]
-        assert re.findall(r'href="([^"]+\.md)"', stops) == [
-            f"{name}{suffix}.md" for name in route
-        ]
+        expected = [f"{name}{suffix}.md" for name in route]
+        if scope == "aaz-map-lane-b":
+            # Stage 5 starts with A2's handout. Builders need the travel-guide exercise.
+            expected[expected.index(f"stages/05-claude-code-ecosystem{suffix}.md")] += "#track-b-start"
+        assert re.findall(r'href="([^"]+)"', stops) == expected
     assert html.index('class="aaz-map-foundation"') < html.index('class="aaz-map-tracks"')
     # Three route lists, the role and stage lists, and the brand reference list.
     assert len(re.findall(r'<(?:ul|ol)[^>]*role="list"', html)) == 6
@@ -449,6 +471,8 @@ def test_course_map_links_directly_to_the_first_exercises(locale: str, page: Pat
     heading = roles.splitlines()[0]
     fragment = heading.lower().replace(" ", "-")
     assert f"](#{fragment})" in intro
+    foundations = _section(course, 'class="reader-route-table"', "</table>")
+    assert not re.search(r"\b(?:Python|JSON|Git|CLI|CoT)\b", foundations)
     assert "branch-decision-tree" in roles
     assert roles.count('href="branches/') == 5
 
@@ -496,8 +520,10 @@ def test_stage4_branch_and_capstone_requirements_are_visible(locale: str, page: 
 @pytest.mark.parametrize("page", PAGES.values())
 def test_track_order_matches_the_canonical_curriculum(page: Path) -> None:
     visible = _without_details(_text(page))
-    track_a = _section(visible, "### Track A", "### Track B")
+    # An app-only shortcut can point to A2 before the optional terminal curriculum.
+    track_a = _section(visible, "### Track A", "### Track B").split("<table", 1)[1]
     track_b = _section(visible, "### Track B", "### ")
+    assert re.search(r'href="stages/05-claude-code-ecosystem(?:\.en|\.zh-Hans)?\.md#track-b-start"', track_b)
     assert [track_a.index(link) for link in TRACK_A_LINKS] == sorted(
         track_a.index(link) for link in TRACK_A_LINKS
     )
@@ -605,7 +631,7 @@ def test_homepage_is_shorter_without_deleting_key_terms(page: Path) -> None:
     measured, aliases = re.subn(
         r'^<a id="-[^"]+"></a>\n(?=## )', "", measured, flags=re.MULTILINE,
     )
-    assert (images, aliases) == (15, 9)
+    assert (images, aliases) == (16, 9)
 
     # Count the visible tool names and descriptions without the image/link markup.
     measured = re.sub(
@@ -654,12 +680,12 @@ def test_homepage_route_tables_keep_names_and_complete_visible_fields(page: Path
         assert len(re.findall(r'<th\b', table)) == columns
         if index == 0:
             actions = re.findall(r'<tr><td><strong>[^<]+</strong></td><td>(.*?)</td></tr>', table)
-            # A offers an app and a lesson. B has separate starts with and without Python.
+            # B offers the first tool lesson and an optional programming primer.
             assert len(actions) == rows
             assert [action.count('<a href=') for action in actions] == [2, 2]
             assert 'href="branches/for-everyday-users' in actions[0]
-            assert 'href="stages/00-foundations' in actions[1] and "#expense-practice" in actions[1]
-            assert 'href="stages/01-llm-basics' in actions[1]
+            assert 'href="stages/00-foundations' in actions[1] and "#developer-tools" in actions[1]
+            assert 'href="stages/03-tool-use-and-hello-agent' in actions[1]
         assert len(re.findall(r'<tbody>.*?<tr>', table, re.DOTALL)) == 1
         assert len(re.findall(r'<tr>', table)) == rows + 1
         assert len(re.findall(r'<td\b', table)) == rows * columns

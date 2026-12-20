@@ -4,7 +4,7 @@
 
 <div align="center" markdown="1">
 
-![路線 A 可直接用個人助手 App。終端機課程和路線 B 的開發課程從 Stage 0–2 開始，也可直接選角色練習。](resources/diagrams/banner.svg)
+![先認識使用 AI 助手的基本觀念，再選 A 用現成助手，或選 B 自己開發。也能直接挑選角色練習。](resources/diagrams/banner.svg)
 
 # awesome-agentic-ai-zh
 
@@ -25,27 +25,74 @@
 <a id="-這份地圖怎麼用"></a>
 ## <img class="course-symbol" src="resources/ui/course/goal.webp" width="28" height="28" alt=""> 這份地圖能幫你什麼？
 
-跟著這份地圖，你可以一步步學會使用或打造 **AI Agent**。每章先用白話解釋一個概念，再帶你動手練習。
+每章先用白話解釋一個觀念，再帶你動手練習。你可以從使用現成的 **AI Agent** 開始，也可以一步步學會自己做。
 
-你可以參考精選的[**開源專案**](stages/04-agent-frameworks.md#-精選-projects)，或跟著網路上的[**免費課程**](resources/courses.md)，學著解決工作或生活中遇到的問題。
+這裡也整理了[**開源專案**](stages/04-agent-frameworks.md#-精選-projects)和[**免費課程**](resources/courses.md)，讓你參考別人的做法，解決工作或生活中遇到的問題。
+
+## <img class="course-symbol" src="resources/ui/course/model.webp" width="28" height="28" alt=""> 什麼是 AI Agent？
+
+**AI Agent**（AI 代理人）是能一步步幫你完成任務的 AI 助手。你說明目標，它會判斷下一步，需要時會用工具。看過結果，再決定要繼續、換個做法，還是停下來問你。
+
+例如，你請它找時間開會。如果你只給它讀取行事曆的權限，它就只能列出空檔，還不能寄出邀請。
 
 <a id="-現在就開始"></a>
-## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" alt=""> 現在就開始
-
-**想用現成的 AI Agent，還是自己做？**
+## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" alt=""> 我該從哪裡開始？
+**第一次接觸？** 先讀 [Stage 0](stages/00-foundations.md)，了解助手能看什麼、能做什麼，以及怎麼核對結果。用手機就能開始。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="你的選擇">
 <table align="center">
-<thead><tr><th scope="col" width="130">你的選擇</th><th scope="col">第一步</th></tr></thead>
+<thead><tr><th scope="col" width="150">我想…</th><th scope="col">從這裡開始</th></tr></thead>
 <tbody>
-<tr><td><strong>A · 直接使用</strong></td><td>打開 AI App（例如 <a href="https://muse.ai/">Meta Muse</a>），試著<a href="branches/for-everyday-users.md#-第一個練習把虛構訊息變成可核對的提醒">把訊息整理成提醒草稿</a>，免寫程式。</td></tr>
-<tr><td><strong>B · 自己打造</strong></td><td>想做助手或設計工作流程，沒寫過程式也可以。先在 <a href="stages/00-foundations.md#expense-practice">Stage 0 做個記帳本</a>。會一點 Python？直接到 <a href="stages/01-llm-basics.md">Stage 1</a>，寫幾行程式問模型一個問題。</td></tr>
+<tr><td><strong>A · 用現成的助手</strong></td><td>用 <a href="https://muse.ai/">Meta Muse</a> 這類 App <a href="branches/for-everyday-users.md#-第一個練習把虛構訊息變成可核對的提醒">把一則訊息整理成提醒草稿</a>，免寫程式。</td></tr>
+<tr><td><strong>B · 自己做助手</strong></td><td>想自己設計工作流程？從 <a href="stages/03-tool-use-and-hello-agent.md">Stage 3 的模擬天氣工具</a> 開始。第一次寫程式，先看<a href="stages/00-foundations.md#developer-tools">開發前準備</a>。</td></tr>
 </tbody>
 </table>
 </div>
 
-- 想先試試 Python？[跟著 Stage 0 跑一次範例](stages/00-foundations.md#first-local-exercise)。
-- 不知道從哪一章開始？[請 AI 幫你排一份學習計畫](resources/study-plan.md)
+<a id="從-stage-0-到-stage-8另有-stage-75-閱讀站"></a>
+<a id="-課程地圖"></a>
+## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" alt=""> 課程地圖
+兩條路線都會用到前面三章。熟悉的部分可以跳過，也可以[按情境挑練習](#依工作或日常需要挑練習)，或[安排學習計畫](resources/study-plan.md)。
+
+### 共用基礎：Stage 0–2
+
+<div class="reader-route-table" role="region" tabindex="0" aria-label="共用基礎路線比較">
+<table align="center">
+<thead><tr><th scope="col" width="260">章節</th><th scope="col">你可能會問</th><th scope="col">這章學什麼</th></tr></thead>
+<tbody>
+<tr><td><strong>0</strong> · <a href="stages/00-foundations.md">使用前的準備</a></td><td>助手要讀取檔案，我該同意嗎？</td><td>判斷該給哪些權限，練習核對答案。</td></tr>
+<tr><td><strong>1</strong> · <a href="stages/01-llm-basics.md">認識語言模型</a></td><td>它怎麼知道大家何時有空？</td><td>了解模型怎麼回答，分清楚哪些事能從留言得知、哪些還得查證。</td></tr>
+<tr><td><strong>2</strong> · <a href="stages/02-prompt-engineering.md">提示詞設計</a></td><td>怎麼說，助手才不會自己猜？</td><td>說清楚要用的資料和回答方式。換個例子，看看哪種問法更有效。</td></tr>
+</tbody>
+</table>
+</div>
+
+想先試一次？[用三筆餐費練習核對結果](stages/00-foundations.md#expense-practice)，不用上傳帳單。
+
+<a id="track-a使用-cli-agent-把工作做完"></a>
+### Track A：使用現成的 Agent
+- **只用 App，也可以走完路線 A。** 朋友說「星期五前交海報」，沒說幾點。先[核對提醒草稿](branches/for-everyday-users.md#reminder-practice)，看時間有沒有標成「待確認」，再確認訊息還沒送出。
+- 接著[看懂行事曆權限](branches/for-everyday-users.md#agent-permissions)，試試[用同一條規則檢查兩則通知](tracks/cli/A2-cli-workflow.md#cli-5)。助手支援排程的話，還可以選讀[如何定時查看報價](examples/capstone/quotation-review/README.md#哪一封信值得提醒你)。
+
+**想讓助手幫你改檔案？** 可以選修 [A1](tracks/cli/A1-cli-intro.md)，試著在終端機裡輸入文字指令。這種操作方式叫命令列介面（Command-Line Interface，CLI）。
+
+<div class="reader-route-table" role="region" tabindex="0" aria-label="Track A 路線比較">
+<table align="center">
+<thead><tr><th scope="col" width="260">章節</th><th scope="col">你可能會問</th><th scope="col">這章學什麼</th></tr></thead>
+<tbody>
+<tr><td><strong>A1</strong> · <a href="tracks/cli/A1-cli-intro.md">用終端機操作助手</a></td><td>改錯了，怎麼還原？</td><td>用副本試改一行，比對前後差異，再還原。</td></tr>
+<tr><td><strong>A2</strong> · <a href="tracks/cli/A2-cli-workflow.md">重複使用規則</a></td><td>每次都要重講一次嗎？</td><td>把規則存下來，換一份通知再試。</td></tr>
+<tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.md">工具與技能</a></td><td>怎麼讓助手照步驟做？</td><td>把步驟寫成操作卡（<strong>Skill</strong>）。要接工具時再學模型上下文協定（Model Context Protocol，<strong>MCP</strong>）。先讀 5.1–5.4，5.5–5.8 選讀。</td></tr>
+<tr><td><strong>A3</strong> · <a href="tracks/cli/A3-cli-production.md">團隊協作</a></td><td>能讓同事重做同一項檢查嗎？</td><td>只開放要查的資料夾，留下檢查紀錄，讓同事再試一次。</td></tr>
+<tr><td><strong>8</strong> · <a href="stages/08-agent-interfaces.md">操作網頁（選修）</a></td><td>怎麼知道助手開對網頁了？</td><td>對照網址、畫面和操作紀錄。</td></tr>
+</tbody>
+</table>
+</div>
+
+### Track B：從零打造 Agent
+先查氣溫，再寫通知，等你確認後才寄出。這一連串步驟就是**工作流程（Workflow）**。路線 B 會帶你用程式把它們接起來。
+
+[開發前準備](stages/00-foundations.md#developer-tools)　先[用 Python 跑一次範例](stages/00-foundations.md#first-local-exercise)。你會讀取一份用欄位和值整理的 JSON（JavaScript Object Notation）資料，再用 Git 保存版本。會了就直接看 Stage 3。
 
 <details markdown="1">
 <summary><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" alt=""> 展開：下載到本機</summary>
@@ -57,67 +104,22 @@ cd awesome-agentic-ai-zh
 
 </details>
 
-<a id="從-stage-0-到-stage-8另有-stage-75-閱讀站"></a>
-<a id="-課程地圖"></a>
-## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" alt=""> 課程地圖
-
-把目標告訴 **AI Agent**（AI 代理人），它會決定下一步，需要時會用工具。每做完一步，它會看結果，再決定要繼續、換個做法，還是停下來問你。比方說，你請它找時間開會。如果你只給它讀取行事曆的權限，就能找出空檔，卻不能寄出邀請。
-
-Track A 有兩個起點。只用 App，先[核對提醒草稿](branches/for-everyday-users.md#reminder-practice)，或[挑個練習](#依工作或日常需要挑練習)。想讓助手用終端機改檔案，或選 Track B 自己做工具？從 Stage 0–2 開始。會用 Python 和 Git 的話，先做 Stage 0 的自我檢查。
-
-### 共用基礎：Stage 0–2
-
-<div class="reader-route-table" role="region" tabindex="0" aria-label="共用基礎路線比較">
-<table align="center">
-<thead><tr><th scope="col" width="260">Stage</th><th scope="col">想解決什麼？</th><th scope="col">你會做什麼？</th></tr></thead>
-<tbody>
-<tr><td><strong>0</strong> · <a href="stages/00-foundations.md">基礎準備</a></td><td>午餐改了，總額對嗎？</td><td>用三筆餐費試算。想寫程式，再用 Python 讀取 JavaScript Object Notation（JSON）格式的資料，再用 Git 保存版本。</td></tr>
-<tr><td><strong>1</strong> · <a href="stages/01-llm-basics.md">語言模型</a></td><td>模型怎麼回答問題？</td><td>選本機或雲端模型，用程式問它一個問題</td></tr>
-<tr><td><strong>2</strong> · <a href="stages/02-prompt-engineering.md">Prompt 設計</a></td><td>給範例，答案會更準嗎？</td><td>同一題試兩次，一次給範例，一次不給。再試分步推理 Chain-of-Thought（CoT）</td></tr>
-</tbody>
-</table>
-</div>
-
-<a id="track-a使用-cli-agent-把工作做完"></a>
-### Track A：使用現成的 Agent
-
-- **用 App 寫提醒。** 朋友傳來「星期五前交海報」。請助手寫一份提醒草稿。朋友沒說幾點，時間有沒有標成「待確認」？提醒是不是還沒送出？ [連接行事曆前，先看助手可以讀取或修改哪些資料](branches/for-everyday-users.md#agent-permissions)。
-- **想讓助手改檔案？** 學完 Stage 0–2，[到 A1 用命令列介面（CLI）改一行再還原](tracks/cli/A1-cli-intro.md)。
-
-<div class="reader-route-table" role="region" tabindex="0" aria-label="Track A 路線比較">
-<table align="center">
-<thead><tr><th scope="col" width="260">順序</th><th scope="col">想解決什麼？</th><th scope="col">你會做什麼？</th></tr></thead>
-<tbody>
-<tr><td><strong>A1</strong> · <a href="tracks/cli/A1-cli-intro.md">選一個 CLI Agent</a></td><td>改錯了怎麼辦？</td><td>讓它先讀檔，再改一行，確認能還原</td></tr>
-<tr><td><strong>A2</strong> · <a href="tracks/cli/A2-cli-workflow.md">建立可重複流程</a></td><td>每次都要重說規則嗎？</td><td>把規則寫進專案，換個任務再試一次</td></tr>
-<tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.md">Claude Code 生態</a></td><td>怎麼讓它照步驟做？</td><td>像寫食譜一樣，把步驟寫成 <strong>Skill</strong>。先讀 5.1–5.4，5.5–5.8 選讀</td></tr>
-<tr><td><strong>A3</strong> · <a href="tracks/cli/A3-cli-production.md">接進真實工作</a></td><td>怎麼讓它只看不改？</td><td>只給讀取權限，查看它做了哪些檢查</td></tr>
-<tr><td><strong>8</strong> · <a href="stages/08-agent-interfaces.md">Agent 操作介面（選修）</a></td><td>怎麼讓它用瀏覽器？</td><td>請它開啟指定的示範頁，核對網址</td></tr>
-</tbody>
-</table>
-</div>
-
-### Track B：從零打造 Agent
-
-讓助手先查氣溫，再寫一則天氣通知，等你確認後才寄出。這一連串步驟就是**工作流程（Workflow）**。
-
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track B 路線比較">
 <table align="center">
-<thead><tr><th scope="col">順序</th><th scope="col">想解決什麼？</th><th scope="col">你會做什麼？</th></tr></thead>
+<thead><tr><th scope="col">章節</th><th scope="col">你可能會問</th><th scope="col">這章學什麼</th></tr></thead>
 <tbody>
-<tr><td><strong>3</strong> · <a href="stages/03-tool-use-and-hello-agent.md">工具使用與第一個 Agent Loop</a></td><td>台北現在幾度？</td><td>讓程式先檢查城市名稱，再查天氣。限制查詢次數</td></tr>
-<tr><td><strong>4</strong> · <a href="stages/04-agent-frameworks.md">Workflow Graph 與 Agent 框架</a></td><td>寫草稿前要先查資料嗎？</td><td>畫出「先查再寫」和「直接寫」兩條路，再用框架實作。兩條路都要等人確認</td></tr>
-<tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.md">Claude Code 生態</a></td><td>怎麼接上自己的工具？</td><td>用模型上下文協定（Model Context Protocol，<strong>MCP</strong>）接上工具，只開放這次要用的功能</td></tr>
-<tr><td><strong>6</strong> · <a href="stages/06-memory-rag.md">記憶與文件檢索</a></td><td>週二幾點開館？答案在哪裡？</td><td>先找出開館公告，再按公告回答。這叫檢索增強生成，英文是 Retrieval-Augmented Generation（<strong>RAG</strong>）</td></tr>
-<tr><td><strong>7</strong> · <a href="stages/07-multi-agent-production.md">Agent 上線工程：可測、可看、可停、可恢復</a></td><td>摘要可以直接寄出嗎？</td><td>檢查內容（<strong>Eval</strong>），等人批准才寄出。中斷後能接著做</td></tr>
-<tr><td><strong>7.5</strong> · <a href="stages/07.5-advanced-agentic-concepts.md">進階設計（選修）</a></td><td>多加一道檢查有用嗎？</td><td>用同一批案例，比較加上檢查前後的錯誤</td></tr>
-<tr><td><strong>8</strong> · <a href="stages/08-agent-interfaces.md">Agent 操作介面</a></td><td>怎麼避免點錯按鈕？</td><td>讓程式先核對網頁和動作，符合規則才執行</td></tr>
+<tr><td><strong>3</strong> · <a href="stages/03-tool-use-and-hello-agent.md">工具使用與第一個 Agent Loop</a></td><td>助手怎麼查到台北的氣溫？</td><td>先檢查城市和單位。練習工具固定回傳 26°C，方便核對，查即時氣溫才需要接天氣資料。</td></tr>
+<tr><td><strong>4</strong> · <a href="stages/04-agent-frameworks.md">Workflow Graph 與 Agent 框架</a></td><td>寫簡介前一定要查資料嗎？</td><td>畫出「先查再寫」和「直接寫」兩條路。兩條路都要等人確認。</td></tr>
+<tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.md#track-b-start">分工查資料</a></td><td>寫旅遊簡介，誰來查開館時間？</td><td>從 5.5 開始。請另一個助手查資料，自己寫稿。兩份公告說法不同時，先停下來核對。</td></tr>
+<tr><td><strong>6</strong> · <a href="stages/06-memory-rag.md">查資料、記偏好</a></td><td>開館時間和我的偏好，哪個要重新查？</td><td>先查公告再回答，這叫檢索增強生成 <strong>RAG</strong>（Retrieval-Augmented Generation）。偏好經同意後才記住。</td></tr>
+<tr><td><strong>7</strong> · <a href="stages/07-multi-agent-production.md">Agent 上線工程：可測、可看、可停、可恢復</a></td><td>中斷後再試，會重複寄信嗎？</td><td>用評測（Evaluation，<strong>Eval</strong>）檢查結果和過程。練習追查錯誤、等人核准和接續工作。</td></tr>
+<tr><td><strong>7.5</strong> · <a href="stages/07.5-advanced-agentic-concepts.md">進階設計（選修）</a></td><td>多一道檢查值得嗎？</td><td>用同一組題目比較改動前後的錯誤、花費和時間。</td></tr>
+<tr><td><strong>8</strong> · <a href="stages/08-agent-interfaces.md">操作網頁與電腦</a></td><td>只想查時間，怎麼避免誤按報名？</td><td>限制可操作的頁面和按鈕，從紀錄確認助手做了什麼。</td></tr>
 </tbody>
 </table>
 </div>
 
 **什麼時候能開始做[結業專題（Capstone）](CAPSTONE.md)？**　[記錄學習進度](PROGRESS.md)
-
 - **Track A** 用 App 核對一則提醒草稿，就能[整理報價和週報](CAPSTONE.md#track-a-project)。用終端機則先完成 Stage 0–2、A1、A2、Stage 5 核心和 A3，就能做同一個專題。想讓助手操作網頁，建議接著學 Stage 8（選修）。
 - **Track B** 通過 Stage 0–8 主線的自我檢查，就能[做一個比價工具](CAPSTONE.md#track-b-project)。Stage 7.5 選修。
 
@@ -146,9 +148,6 @@ Track A 有兩個起點。只用 App，先[核對提醒草稿](branches/for-ever
 
 <a id="依你的身分繼續走"></a>
 ### 依工作或日常需要挑練習
-
-寫文獻回顧時，可以請助手列出數字和出處，再自己對照原文。開完會，也可以請它把會議紀錄整理成待辦清單。
-
 ![你想先試哪件事？挑一個練習就好，不用等到 Stage 8。](resources/diagrams/branch-decision-tree.svg)
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="你想先試哪件事？挑一個練習就好，不用等到 Stage 8。">
@@ -165,16 +164,20 @@ Track A 有兩個起點。只用 App，先[核對提醒草稿](branches/for-ever
 </div>
 
 <a id="-怎麼學才不容易卡住"></a>
-## <img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" alt=""> 怎麼學才不容易卡住？
+## <img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" alt=""> 讓 AI 陪你學習
+讀到不熟的名詞，把原文和這段話一起貼給助手。
 
-1. **先看這一章要做什麼。** 看完範例，再讀核心詞和必讀資料。
-2. **照著範例做一次。** 有程式的練習可以先跑離線測試。
-3. **改一個地方再試。** 例如，在查天氣的練習裡，把台北換成高雄，看看程式查的是哪個城市。
+```text
+請用日常生活的例子解釋這一段。
+一次只講一個名詞，再問我一個問題。
+等我回答後，對照原文告訴我哪裡理解錯了。
+```
+
+下次想接著練，記得把這次的問題和答案存下來。
 
 <a id="-先收藏的學習入口"></a>
 <a id="-常用學習資源"></a>
 ## <img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" alt=""> 常用學習資源
-
 - 星星越多，越建議先讀。更多選擇見[完整資源清單](RESOURCES.md)。
 - 要安裝終端機助手（CLI Agent），或透過[應用程式介面（API）](stages/00-foundations.md)向[大型語言模型（LLM）](stages/01-llm-basics.md)提問，請看[設定指南](resources/setup-guide.md)。
 
@@ -187,7 +190,7 @@ Track A 有兩個起點。只用 App，先[核對提醒草稿](branches/for-ever
     <tr><td><a href="PROGRESS.md">學習進度表</a></td><td>記下進度，找下一站</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">學習</th><td><a href="resources/glossary.md">核心名詞表</a></td><td>查不熟的名詞</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">學習</th><td><a href="resources/glossary.md">核心名詞表</a></td><td>查名詞，例如思維鏈 Chain-of-Thought（CoT）</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
     <tr><td><a href="examples/README.md">可執行範例入口</a></td><td>跑離線測試</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
     <tr><td><a href="resources/cookbook.md">實作 Cookbook</a></td><td>跟著範例做一個 Skill</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
   </tbody>
@@ -214,7 +217,6 @@ Track A 有兩個起點。只用 App，先[核對提醒草稿](branches/for-ever
 
 <a id="-一起改進這張地圖"></a>
 ## <img class="course-symbol" src="resources/ui/course/integrate.webp" width="28" height="28" alt=""> 一起改進這張地圖
-
 - 發現錯字、過時資訊或失效連結？可以先看[最近更新](CHANGELOG.md)，再[回報問題](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues)。
 - 想推薦專案或教材，請說明它適合放在哪一章，讀者能跟著練習什麼。
 - 想提交修改？先看[投稿指南](CONTRIBUTING.md)和[寫作規範](resources/style-guide.md)。
@@ -228,10 +230,9 @@ Track A 有兩個起點。只用 App，先[核對提醒草稿](branches/for-ever
 
 <a id="-重要啟發與相關專案"></a>
 ## <img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" alt=""> 重要啟發與相關專案
-
 - [**Datawhale Hello-Agents**](https://github.com/datawhalechina/hello-agents) — 跟著章節做完整的 Agent 練習。
 - [**Datawhale 社群**](https://github.com/datawhalechina) — 和其他讀者一起用中文學機器學習。
-- [**liyupi/ai-guide**](https://github.com/liyupi/ai-guide) — 按主題找更多 AI 工具和學習資源。
+- [**ai-guide**](https://github.com/liyupi/ai-guide) — 按主題找更多 AI 工具和學習資源。
 
 <details markdown="1">
 <summary><img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" alt=""> 展開：貢獻者與引用格式</summary>
@@ -251,7 +252,6 @@ Track A 有兩個起點。只用 App，先[核對提醒草稿](branches/for-ever
 
 <a id="-支持與聯絡"></a>
 ## <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" alt=""> 支持與聯絡
-
 這份學習地圖採 MIT 授權，會繼續免費公開。歡迎加 ⭐ Star，或開 Issue 回報教材問題。
 
 [Buy Me a Coffee](https://buymeacoffee.com/wenyuchiou)（自願小額支持，不附帶回饋） · [企業贊助或有條件合作](mailto:wenyuchiou1234@gmail.com?subject=%E8%B4%8A%E5%8A%A9%E5%90%88%E4%BD%9C) · [贊助說明](resources/sponsorship.md)
@@ -264,5 +264,4 @@ Track A 有兩個起點。只用 App，先[核對提醒草稿](branches/for-ever
 [![此專案的 GitHub Star 歷史圖](https://api.star-history.com/svg?repos=WenyuChiou/awesome-agentic-ai-zh&type=Date)](https://www.star-history.com/#WenyuChiou/awesome-agentic-ai-zh&Date)
 
 ## License
-
 採用 MIT 授權，由 [@WenyuChiou](https://github.com/WenyuChiou) 維護。

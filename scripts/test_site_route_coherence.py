@@ -178,7 +178,8 @@ def assert_in_order(text: str, needles: tuple[str, ...]) -> None:
 @pytest.mark.parametrize("locale,config", LOCALES.items())
 def test_readme_uses_one_track_a_order(locale: str, config: dict[str, object]) -> None:
     text = read(locale_path("README", str(config["suffix"])))
-    track_a = between(text, str(config["track_a"]), str(config["track_b"]))
+    # Check the terminal curriculum separately from the phone-friendly A2 exercise.
+    track_a = between(text, str(config["track_a"]), str(config["track_b"])).split("<table", 1)[1]
     assert_in_order(
         track_a,
         (
@@ -866,12 +867,21 @@ def test_stage0_explains_foundations_before_its_figure_and_practice(suffix):
     explanation = source[core:practice]
     assert "<details" not in explanation
     for term in ("Python", "Terminal", "CLI", "Shell", "API", "JSON", "YAML",
-                 "API token", "GitHub", "Git", "Repository", "README", "License",
-                 "Issue", "Branch", "Commit", "Push", "Pull Request", "Merge",
-                 "History", "Diff"):
+                 "API token", "GitHub", "Git", "Repository"):
         assert term in explanation, term
+    # Readers who only want to run a program can skip the sharing vocabulary.
+    share = source.index('<a id="share-changes">')
+    assert practice < share < image
+    glossary = source[share:image].split("<summary>", 1)[1].split("</details>", 1)[0]
+    terms = re.findall(r"<td><strong>([^<]+)</strong></td><td>(.*?)</td>", glossary)
+    assert [re.split(r"[（(]", label)[0].strip() for label, _ in terms] == [
+        "README", "License", "Issue", "Branch", "Commit", "Push", "Pull Request", "Merge"
+    ]
+    assert all(len(re.sub(r"<[^>]+>", "", definition)) >= 16 for _, definition in terms)
+    assert "**History" in glossary and "**Diff" in glossary
     rendered = VisibleText()
     rendered.feed(markdown.markdown(explanation))
+    rendered.feed(markdown.markdown(glossary.split("</summary>", 1)[1].strip()))
     assert rendered.bold >= 21
     assert "**" not in "".join(rendered.text)
 

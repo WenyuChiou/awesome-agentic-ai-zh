@@ -86,9 +86,14 @@ def test_resume_links_and_weekly_report_order(suffix):
     def page(stem):
         return (ROOT / f"{stem}{suffix}.md").read_text(encoding="utf-8")
 
-    home = page("README").split("<strong>B · ", 1)[1].split("</tr>", 1)[0]
-    assert f"00-foundations{suffix}.md#expense-practice" in home
-    assert f"01-llm-basics{suffix}.md" in home
+    home = page("README")
+    build = home.split("<strong>B · ", 1)[1].split("</tr>", 1)[0]
+    assert f"00-foundations{suffix}.md#developer-tools" in build
+    assert f"03-tool-use-and-hello-agent{suffix}.md" in build
+    assert "#expense-practice" not in build
+    shared = home.split("</table>", 1)[1].split("### Track A", 1)[0]
+    assert f"00-foundations{suffix}.md#expense-practice" in shared
+    assert f"01-llm-basics{suffix}.md" in shared
     assert f"A2-cli-workflow{suffix}.md#cli-6" in page("tracks/cli/A3-cli-production").split("<details", 1)[0]
     assert "#reminder-practice" in page("branches/for-knowledge-worker")
     text = page("CAPSTONE")

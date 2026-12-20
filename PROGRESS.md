@@ -26,10 +26,10 @@
 ## 共用基礎（終端機和開發課程）
 
 - [ ] **Stage 0 — 基礎準備** · [`stages/00-foundations.md`](stages/00-foundations.md)
-  先做自我檢查，看看哪些基礎需要補。
+  分清楚助手需要哪些資料、能做什麼，再核對三筆餐費的總額。
 
 - [ ] **Stage 1 — LLM 基礎** · [`stages/01-llm-basics.md`](stages/01-llm-basics.md)
-  試著用程式向模型提問，再做章末的自我檢查。
+  對照群組留言，找出哪些人已回覆，哪些時間還不能確定。
 
 - [ ] **Stage 2 — Prompt 設計** · [`stages/02-prompt-engineering.md`](stages/02-prompt-engineering.md)
   比較有無範例時的回答，再做章末的自我檢查。
@@ -54,7 +54,8 @@
 
 - [ ] **Stage 3 — 工具使用與第一個 Agent Loop** ⭐ · [`stages/03-tool-use-and-hello-agent.md`](stages/03-tool-use-and-hello-agent.md)
 - [ ] **Stage 4 — Workflow Graph 與 Agent 框架** · [`stages/04-agent-frameworks.md`](stages/04-agent-frameworks.md)
-- [ ] **Stage 5 — Claude Code 生態** ⭐⭐(兩軌共用)· [`stages/05-claude-code-ecosystem.md`](stages/05-claude-code-ecosystem.md)
+- [ ] **Stage 5 — Claude Code 生態** ⭐⭐(兩軌共用)· [`stages/05-claude-code-ecosystem.md`](stages/05-claude-code-ecosystem.md#track-b-start)
+  從 5.5 開始，分頭查景點資料，核對來源。
 - [ ] **Stage 6 — 上下文管理:RAG 與 Memory** · [`stages/06-memory-rag.md`](stages/06-memory-rag.md)
 - [ ] **Stage 7 — Agent 上線工程：可測、可看、可停、可恢復** · [`stages/07-multi-agent-production.md`](stages/07-multi-agent-production.md)
 - [ ] **Stage 7.5 — 進階 Agentic 概念（選修）** · [`stages/07.5-advanced-agentic-concepts.md`](stages/07.5-advanced-agentic-concepts.md)

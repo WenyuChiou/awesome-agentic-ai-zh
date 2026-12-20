@@ -117,7 +117,19 @@ def test_expense_practice_works_in_chat_before_programming(suffix, limit, terms,
     prompt = re.search(r"```text\n(.*?)\n```", intro, re.S).group(1)
     assert table in prompt
     assert re.findall(r"\d+", prompt) == ["80", "120", "150"]
-    assert bank in task and "README" in task and "License" in task
+    backup = {"": "備份", ".zh-Hans": "备份", ".en": "backup"}[suffix]
+    before_edits = task.split('<div align="center"', 1)[0]
+    assert backup in before_edits and "350" in before_edits
+    core, project = task.split('<a id="find-a-project"></a>')
+    assert bank in core and core.count("- [ ] ") == 3
+    assert f"](01-llm-basics{suffix}.md)" in core
+    assert not any(word in core for word in ("GitHub", "README", "License"))
+    assert all(word in project for word in ("GitHub", "README", "License"))
+    assert "](#share-changes)" in core
+    program, collaboration = coding.split('<a id="share-changes"></a>')
+    for word in ("Branch", "Push", "Pull Request", "Merge"):
+        assert f"<strong>{word}" not in program.split('id="first-local-exercise"')[0]
+        assert f"<strong>{word}" in collaboration
     assert re.findall(r"\|\s*(?:NT\$)?(\d+)(?: 元)?\s*\|$", task, re.M) == ["350", "360", "210"]
     rows = [line.split("|")[1].strip() for line in task.splitlines() if line.startswith("| ")]
     lunch, delete_dinner = {
@@ -127,8 +139,6 @@ def test_expense_practice_works_in_chat_before_programming(suffix, limit, terms,
     }[suffix]
     assert lunch in rows[-2] and re.findall(r"\d+", rows[-2]) == ["120", "130"]
     assert delete_dinner in rows[-1]
-    assert task.count("- [ ] ") == 3
-    assert f"](01-llm-basics{suffix}.md)" in task
     assert "](#learning-resources)" in task
     assert 'id="program-check"' in coding
     for stem in ("index", "README"):

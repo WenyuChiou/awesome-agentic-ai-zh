@@ -6,12 +6,12 @@
 
 <div class="aaz-stage-start" markdown="1">
 
-早餐 80 元、午餐 120 元、晚餐 150 元。今天一共花了多少錢？
+請助手算三餐花了多少錢，它卻要連你的銀行帳戶。你會同意嗎？
 
-請 AI 幫你做個記帳本。再把午餐改成 130 元，看看總額會不會跟著變。用手機也能練習，不用先學寫程式。
+先想三件事。它需要哪些資料？你允許它做什麼？怎麼知道它算對了？打開手機裡的助手，用三筆虛構的餐費試試。
 
 <div class="aaz-start-actions">
-<a class="aaz-primary" href="#expense-practice">開始記帳練習</a>
+<a class="aaz-primary" href="#expense-practice">用三筆餐費試試</a>
 </div>
 </div>
 
@@ -31,7 +31,7 @@
 - 說清楚你想請 AI 做什麼。
 - 用三筆支出，檢查新增、修改和刪除後的總額。
 - 看懂助手想讀取哪些資料，判斷要不要同意。
-- 找到開源專案的使用說明和授權條件。
+- 留一份原始明細，方便改錯時還原。
 
 <a id="-核心名詞"></a>
 
@@ -43,8 +43,9 @@
 - **備份** 是另外留一份原本的資料。改錯時，可以用這份資料還原。
 
 <a id="expense-practice"></a>
+<a id="-動手練習做一個記帳本"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" alt=""> 動手練習：做一個記帳本
+## <img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" alt=""> 動手練習：核對三筆餐費
 
 打開平常用的 AI 助手，開一個新對話，貼上這段話。
 
@@ -68,7 +69,9 @@
 
 ### 怎麼知道它算對了？
 
-照順序做，每次都核對總額。用表格練習的話，把修改和刪除的要求一句句貼回同一個對話。
+先確認三筆加起來是 350 元。把原始明細複製到筆記裡，留一份備份。
+
+每改一次都核對總額。用表格練習的話，把下面的要求一句句貼回同一個對話。
 
 <div align="center" markdown="1">
 
@@ -86,8 +89,6 @@
 
 三筆餐費已經夠了。如果助手要連接銀行帳戶或讀取整個資料夾，請拒絕。練習時也不用上傳真實帳單。
 
-想留著這份明細，可以把它複製到筆記裡備份。重新開啟記帳本後，看看資料還在不在。
-
 想把明細存成檔案？可以請助手「把剩下兩筆整理成試算表能開啟的檔案」。如果有下載選項，看看檔案存在哪個資料夾，再打開核對總額。
 
 <details markdown="1">
@@ -100,36 +101,43 @@
 
 </details>
 
-<a id="find-a-project"></a>
-
-## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" alt=""> 怎麼找現成的開源工具？
-
-**GitHub** 是分享程式、教材和工具的平台。這份學習地圖也放在上面。想找記帳工具，可以搜尋 `expense tracker`。先拿[這份教材的首頁](../README.md) 練習，找出兩樣東西。
-
-1. **README** 是專案的使用說明。找到「現在就開始」，看看哪一條路適合你。
-2. **License（授權條款）** 說明你能怎麼使用、修改和分享作品。公開看得到的程式不一定是開源的。[看看這份教材的授權](../README.md#license)。
-
 <a id="-完成檢查"></a>
 
 ## <img class="course-symbol" src="../resources/ui/course/check.webp" width="28" height="28" alt=""> 完成檢查
 
 - [ ] 刪掉晚餐後，只剩早餐和午餐，合計 210 元。
 - [ ] 我知道這次練習為什麼不必連接銀行帳戶。
-- [ ] 我找得到專案的使用說明和授權條款。
+- [ ] 如果助手改錯了，我知道去哪裡找原本的明細。
 
-完成後，到 [Stage 1](01-llm-basics.md) 試試看，AI 能不能從三個人的留言找出開會時間。也可以先看[精選學習資源](#learning-resources)。
+只用 App 的話，做到這裡就可以往下學了。到 [Stage 1](01-llm-basics.md) 看看，三個人只有兩個回覆，助手能確定開會時間嗎？
 
-想自己寫程式或做結業專題？接著完成下面的程式練習和檢查。
+下面三段按需要選讀。也可以直接看[精選學習資源](#learning-resources)。
+
+[看懂專案頁](#find-a-project) · [練習寫程式](#developer-tools) · [一起改文件](#share-changes)
+
+<a id="find-a-project"></a>
+<a id="-怎麼找現成的開源工具"></a>
+
+## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" alt=""> 選修：點開推薦的工具，怎麼看它適不適合我？
+
+後面各章會推薦開源工具。點進去，常會看到一頁檔案清單。這是 **GitHub** 上的專案頁，大家在這裡分享程式、教材和工具。
+
+拿[這份教材的首頁](../README.md) 試試。只想用現成的助手，先看第一項就好。
+
+1. **README** 是專案說明。找到「我該從哪裡開始？」，看看哪條路線不用寫程式。
+2. **License（授權條款）** 說明你能怎麼使用、修改和分享作品。公開看得到的程式不一定是開源的。[看看這份教材的授權](../README.md#license)。
 
 <a id="developer-tools"></a>
 
 ## <img class="course-symbol" src="../resources/ui/course/terminal.webp" width="28" height="28" alt=""> 選修：在電腦上執行程式
 
-這次來查一個 **GitHub** 帳號有幾位追蹤者，把數字存成檔案，再保存程式版本。熟悉這些工具的話，可以[直接開始](#first-local-exercise)。
+想自己做助手，可以先練習讓程式查資料。Stage 3 會用天氣當例子。這裡先查一個公開的 GitHub 帳號有幾位追蹤者，看看程式拿到什麼、存在哪裡。
 
-### 開發工具與協作名詞
+<a id="開發工具與協作名詞"></a>
 
-先看「程式與執行」和「資料與介面」。等你想和別人一起改文件，再看後面的協作名詞。
+### 執行範例會用到什麼？
+
+熟悉這些工具，可以[直接跑範例](#first-local-exercise)。其餘名詞遇到再查。
 
 <div class="reader-core-terms" role="region" tabindex="0" aria-label="基礎核心名詞">
 <table align="center">
@@ -151,22 +159,8 @@
     <tr><td><strong>Git</strong></td><td>記錄檔案版本的工具，可以在自己的電腦上使用。</td><td>Git 與 GitHub 是不同的東西。</td></tr>
     <tr><td><strong>Repository（Repo）</strong></td><td>儲存庫用來保存專案的檔案和版本紀錄。</td><td>你正在讀的這份教材就放在一個 repository 裡。</td></tr>
   </tbody>
-  <tbody>
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">認識專案</th><td><strong>README</strong></td><td>專案的介紹文件，通常說明用途和如何開始。</td><td>先讀它，找到學習入口。</td></tr>
-    <tr><td><strong>License</strong></td><td>授權文件，說明別人可以如何使用、修改或分享作品。</td><td>是否開源與使用條件要看實際授權。</td></tr>
-    <tr><td><strong>Issue</strong></td><td>專案中用來討論問題、建議或待辦事項的頁面。</td><td>先觀察，不必發表。</td></tr>
-  </tbody>
-  <tbody>
-    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">修改與協作</th><td><strong>Branch</strong></td><td>你可以在自己的分支上修改檔案，不會影響大家共用的主分支（通常叫 <strong>main</strong>）。</td><td>例如，先在自己的分支上改錯字。</td></tr>
-    <tr><td><strong>Commit</strong></td><td>像替專案拍一張有說明的快照，保存選定的修改與作者、時間、說明、識別碼（hash）。</td><td>編輯器的儲存不等於 commit；歷史可以分支。</td></tr>
-    <tr><td><strong>Push</strong></td><td>把本機的版本紀錄上傳到 GitHub 的對應分支。</td><td>上傳到自己的分支，main 不會跟著改。</td></tr>
-    <tr><td><strong>Pull Request（PR）</strong></td><td>提出一組修改，讓其他人檢查並討論是否接受。</td><td>提出 PR 不代表修改已合併。</td></tr>
-    <tr><td><strong>Merge</strong></td><td>把一個分支上的修改合併到另一個分支。</td><td>等大家看過並同意修改，再合併到 main。</td></tr>
-  </tbody>
 </table>
 </div>
-
-**History（版本歷史）** 記錄專案有哪些版本，也能看出分支從哪裡分開。點開一筆 Commit，看 **Diff（差異）** 就知道哪幾行變了。作者、時間、說明和識別碼能幫你找回這筆修改。光看作者名稱，無法確認本人的身分。
 
 <a id="first-local-exercise"></a>
 
@@ -177,6 +171,8 @@
 用程式查 `torvalds` 的追蹤者人數，存進 `result.txt`，再用 Git 保存版本。全程在自己的電腦上操作，不用註冊、付費或上傳檔案。
 
 安裝 [Python](https://www.python.org/downloads/) 和 [Git](https://git-scm.com/install/)。用 `python --version` 和 `git --version` 檢查。若只找得到 `python3`，這一題就把 `python` 改成 `python3`。
+
+**Commit** 是一筆留在電腦上的版本紀錄。下次改了程式，就有上一版可以比對。
 
 先看[專案歷史](https://github.com/WenyuChiou/awesome-agentic-ai-zh/commits/main/)，找一筆 commit 的作者、時間和修改內容。等一下你也會留下一筆紀錄。
 
@@ -349,7 +345,32 @@ Token 就像程式使用的臨時鑰匙。拿到它的人可能以你的身分�
 
 ## <img class="course-symbol" src="../resources/ui/course/branches.webp" width="28" height="28" alt=""> 選修：和別人一起改文件
 
-剛才的 **Commit** 留在你的電腦上。想分享修改時，再用 **Push** 上傳。
+假設你在這份教材裡發現一個錯字。只想告訴作者，可以在專案的 **Issue** 留言。想自己改好交給作者看，才需要下面的協作步驟。
+
+<details markdown="1">
+<summary>專案頁和協作常用的名詞</summary>
+
+<div class="reader-core-terms" role="region" tabindex="0" aria-label="專案頁和協作常用的名詞">
+<table align="center">
+  <thead><tr><th scope="col">分類</th><th scope="col">名詞</th><th scope="col">白話解釋</th><th scope="col">本章用途或界線</th></tr></thead>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">認識專案</th><td><strong>README</strong></td><td>專案的介紹文件，通常說明用途和如何開始。</td><td>先讀它，找到學習入口。</td></tr>
+    <tr><td><strong>License</strong></td><td>授權文件，說明別人可以如何使用、修改或分享作品。</td><td>是否開源與使用條件要看實際授權。</td></tr>
+    <tr><td><strong>Issue</strong></td><td>專案中用來討論問題、建議或待辦事項的頁面。</td><td>先觀察，不必發表。</td></tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">修改與協作</th><td><strong>Branch</strong></td><td>你可以在自己的分支上修改檔案，不會影響大家共用的主分支（通常叫 <strong>main</strong>）。</td><td>例如，先在自己的分支上改錯字。</td></tr>
+    <tr><td><strong>Commit</strong></td><td>像替專案拍一張有說明的快照，保存選定的修改與作者、時間、說明、識別碼（hash）。</td><td>編輯器的儲存不等於 commit；歷史可以分支。</td></tr>
+    <tr><td><strong>Push</strong></td><td>把本機的版本紀錄上傳到 GitHub 的對應分支。</td><td>上傳到自己的分支，main 不會跟著改。</td></tr>
+    <tr><td><strong>Pull Request（PR）</strong></td><td>提出一組修改，讓其他人檢查並討論是否接受。</td><td>提出 PR 不代表修改已合併。</td></tr>
+    <tr><td><strong>Merge</strong></td><td>把一個分支上的修改合併到另一個分支。</td><td>等大家看過並同意修改，再合併到 main。</td></tr>
+  </tbody>
+</table>
+</div>
+
+**History（版本歷史）** 記錄專案有哪些版本，也能看出分支從哪裡分開。點開一筆 Commit，看 **Diff（差異）** 就知道哪幾行變了。作者、時間、說明和識別碼能幫你找回這筆修改。光看作者名稱，無法確認本人的身分。
+
+</details>
 
 ![Git 與 GitHub 的修改流程：Branch 和 Commit 在本機保存修改，Push 上傳，PR 請人檢查，Merge 合併；每筆 Commit 留下可追查的紀錄。](../resources/diagrams/github-change-flow.png)
 

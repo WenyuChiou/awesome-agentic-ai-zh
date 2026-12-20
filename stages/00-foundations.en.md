@@ -6,12 +6,12 @@
 
 <div class="aaz-stage-start" markdown="1">
 
-Breakfast cost NT$80, lunch NT$120 and dinner NT$150. How much did you spend today?
+You ask an assistant to add up three meals. It asks for access to your bank account. Would you agree?
 
-Ask AI to make an expense tracker. Change lunch to NT$130 and see if the total changes. You can do this on your phone without writing code.
+Try three made-up expenses on your phone. What data does it need? What may it do? How can you check the total?
 
 <div class="aaz-start-actions">
-<a class="aaz-primary" href="#expense-practice">Try the expense tracker</a>
+<a class="aaz-primary" href="#expense-practice">Check three expenses</a>
 </div>
 </div>
 
@@ -31,7 +31,7 @@ Ask AI to make an expense tracker. Change lunch to NT$130 and see if the total c
 - Explain what you want the assistant to do.
 - Check the total as you add, edit and delete expenses.
 - Decide whether the assistant needs access to the data it requests.
-- Find an open-source project’s instructions and terms of use.
+- Keep a copy of the original list in case an edit goes wrong.
 
 <a id="-core-terms"></a>
 
@@ -43,8 +43,9 @@ Ask AI to make an expense tracker. Change lunch to NT$130 and see if the total c
 - A **backup** is a copy you keep in case you need to restore the original.
 
 <a id="expense-practice"></a>
+<a id="-make-an-expense-tracker"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" alt=""> Make an expense tracker
+## <img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" alt=""> Practice checking three expenses
 
 Open a new chat in the assistant you normally use. Paste this request.
 
@@ -69,7 +70,9 @@ If you see a working tracker, try it. A table works too. If you only see code, r
 
 ### How do I know the total is right?
 
-Check the total after each step. If you’re using a table, send the last two requests one at a time in the same chat.
+Check that the three meals total NT$350. Copy the original list into a note as a backup.
+
+Check each new total. In chat, send one request at a time.
 
 <div align="center" markdown="1">
 
@@ -87,8 +90,6 @@ Wrong total? Count the entries. You should still see three after editing lunch. 
 
 The three amounts are enough. Decline requests to connect your bank account or read an entire folder. Keep real statements out of this exercise.
 
-Copy the list into a note as a backup. Reopen the tracker to see if it kept your entries.
-
 Want a file? Ask “Put the two remaining expenses in a file I can open in a spreadsheet.” If you can download it, find the folder you saved it in and open the file to check the total.
 
 <details markdown="1">
@@ -101,36 +102,43 @@ Want a file? Ask “Put the two remaining expenses in a file I can open in a spr
 
 </details>
 
-<a id="find-a-project"></a>
-
-## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" alt=""> Find an open-source tool
-
-People share code, lessons and tools on **GitHub**. This roadmap lives there too. Search for `expense tracker` to find examples. First, try finding two things on [this project’s home page](../README.en.md).
-
-1. The **README** explains how to use the project. Find “Start now” and pick a path.
-2. The **License** tells you how you may use, change and share the work. Public code isn’t always open source. [Find this project’s license](../README.en.md#license).
-
 <a id="-completion-check"></a>
 
 ## <img class="course-symbol" src="../resources/ui/course/check.webp" width="28" height="28" alt=""> Completion Check
 
 - [ ] After deleting dinner, I see only breakfast and lunch, totaling NT$210.
 - [ ] I can explain why this exercise needs no bank connection.
-- [ ] I can find the project’s instructions and license.
+- [ ] If an edit goes wrong, I know where to find the original list.
 
-Ready for [Stage 1](01-llm-basics.en.md)? See if AI can find a meeting time from three people’s messages. You can also [browse the learning resources](#learning-resources).
+Using an app? Go to [Stage 1](01-llm-basics.en.md). Only two of three people replied. Can the assistant tell when everyone can meet?
 
-Planning to code or do the capstone? Continue with the programming exercise and its checklist.
+Choose an optional topic or [browse the learning resources](#learning-resources).
+
+[Read a project page](#find-a-project) · [Run a program](#developer-tools) · [Edit a document together](#share-changes)
+
+<a id="find-a-project"></a>
+<a id="-find-an-open-source-tool"></a>
+
+## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" alt=""> Optional: Is this tool right for me?
+
+Many tools in this guide link to **GitHub**, where people share code, lessons and tools. A project page often opens with a list of files.
+
+Try [our home page](../README.en.md). App users can stop after the first item.
+
+1. The **README** introduces the project. Find “Where should I start?” Which path lets you skip coding?
+2. The **License** tells you how you may use, change and share the work. Public code isn’t always open source. [Find this project’s license](../README.en.md#license).
 
 <a id="developer-tools"></a>
 
 ## <img class="course-symbol" src="../resources/ui/course/terminal.webp" width="28" height="28" alt=""> Optional: Run a program on your computer
 
-Find out how many people follow a **GitHub** account. You’ll save the number in a file and record a version of your program. Know the tools? [Run the example](#first-local-exercise).
+If you want to build an assistant, try fetching data with a program. Stage 3 uses a weather example. Here, look up a public account’s follower count on GitHub and check what your program receives and saves.
 
-### Development and collaboration terms
+<a id="development-and-collaboration-terms"></a>
 
-Start with “Programs and execution” and “Data and interfaces.” Come back to the collaboration terms when you’re ready to edit a document with others.
+### What will the example use?
+
+Know these tools? [Run the example](#first-local-exercise). Look up terms as you go.
 
 <div class="reader-core-terms" role="region" tabindex="0" aria-label="Foundations core terms">
 <table align="center">
@@ -152,22 +160,8 @@ Start with “Programs and execution” and “Data and interfaces.” Come back
     <tr><td><strong>Git</strong></td><td>A tool that records file versions and can run on your own computer.</td><td>Git and GitHub are different things.</td></tr>
     <tr><td><strong>Repository (Repo)</strong></td><td>A repository stores the files in a project and their version history.</td><td>This guide is one of the files in a repository.</td></tr>
   </tbody>
-  <tbody>
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Explore a project</th><td><strong>README</strong></td><td>An introductory document that usually explains a project and how to start.</td><td>Read it first to find your starting point.</td></tr>
-    <tr><td><strong>License</strong></td><td>A document explaining how others may use, change, or share a work.</td><td>Check its terms and whether it is open source.</td></tr>
-    <tr><td><strong>Issue</strong></td><td>A project page for discussing a problem, suggestion, or task.</td><td>Observe first; you need not post.</td></tr>
-  </tbody>
-  <tbody>
-    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Changes and collaboration</th><td><strong>Branch</strong></td><td>Your own branch lets you edit files without changing the shared branch, usually called <strong>main</strong>.</td><td>Try fixing a typo on your own branch first.</td></tr>
-    <tr><td><strong>Commit</strong></td><td>Like a labeled project snapshot: it saves selected changes with an author, time, message, and identifier (hash).</td><td>Saving in an editor is not a commit; history can branch.</td></tr>
-    <tr><td><strong>Push</strong></td><td>Upload your commits to the matching branch on GitHub.</td><td>Pushing to your own branch leaves main unchanged.</td></tr>
-    <tr><td><strong>Pull Request (PR)</strong></td><td>Propose changes for others to review and discuss whether to accept.</td><td>Opening a PR does not mean it has been merged.</td></tr>
-    <tr><td><strong>Merge</strong></td><td>Bring changes from one branch into another.</td><td>Merge your edits into main once the team has reviewed and approved them.</td></tr>
-  </tbody>
 </table>
 </div>
-
-**History** lists saved versions and shows where branches split. Open a commit to see its **Diff**, which shows the lines that changed. The author, date, message and ID help you find that change again. An author name alone cannot verify someone’s identity.
 
 <a id="first-local-exercise"></a>
 
@@ -178,6 +172,8 @@ Start with “Programs and execution” and “Data and interfaces.” Come back
 Look up the follower count for `torvalds`, save it in `result.txt`, then record a version with Git. You won't need an account, payment, or upload.
 
 Install [Python](https://www.python.org/downloads/) and [Git](https://git-scm.com/install/). Check `python --version` and `git --version`. If your computer only has `python3`, use it in place of `python` throughout this exercise.
+
+A **commit** records a version on your computer. After your next edit, you can compare the two versions.
 
 Open the [project history](https://github.com/WenyuChiou/awesome-agentic-ai-zh/commits/main/) and find the author, date, and changes for one commit. Soon you'll have one of your own.
 
@@ -350,7 +346,32 @@ For other unfamiliar words, check the [glossary](../resources/glossary.en.md). T
 
 ## <img class="course-symbol" src="../resources/ui/course/branches.webp" width="28" height="28" alt=""> Optional: Edit a document with others
 
-Your **Commit** is on your computer. Use **Push** when you want to share it on GitHub.
+Found a typo in this guide? You can report it in a project **Issue**. Follow the steps below if you want to fix it yourself and ask the author to review the change.
+
+<details markdown="1">
+<summary>Terms for reading a project page and sharing changes</summary>
+
+<div class="reader-core-terms" role="region" tabindex="0" aria-label="Terms for reading a project page and sharing changes">
+<table align="center">
+  <thead><tr><th scope="col">Group</th><th scope="col">Term</th><th scope="col">Plain explanation</th><th scope="col">Use or boundary in this chapter</th></tr></thead>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Explore a project</th><td><strong>README</strong></td><td>An introductory document that usually explains a project and how to start.</td><td>Read it first to find your starting point.</td></tr>
+    <tr><td><strong>License</strong></td><td>A document explaining how others may use, change, or share a work.</td><td>Check its terms and whether it is open source.</td></tr>
+    <tr><td><strong>Issue</strong></td><td>A project page for discussing a problem, suggestion, or task.</td><td>Observe first; you need not post.</td></tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Changes and collaboration</th><td><strong>Branch</strong></td><td>Your own branch lets you edit files without changing the shared branch, usually called <strong>main</strong>.</td><td>Try fixing a typo on your own branch first.</td></tr>
+    <tr><td><strong>Commit</strong></td><td>Like a labeled project snapshot: it saves selected changes with an author, time, message, and identifier (hash).</td><td>Saving in an editor is not a commit; history can branch.</td></tr>
+    <tr><td><strong>Push</strong></td><td>Upload your commits to the matching branch on GitHub.</td><td>Pushing to your own branch leaves main unchanged.</td></tr>
+    <tr><td><strong>Pull Request (PR)</strong></td><td>Propose changes for others to review and discuss whether to accept.</td><td>Opening a PR does not mean it has been merged.</td></tr>
+    <tr><td><strong>Merge</strong></td><td>Bring changes from one branch into another.</td><td>Merge your edits into main once the team has reviewed and approved them.</td></tr>
+  </tbody>
+</table>
+</div>
+
+**History** lists saved versions and shows where branches split. Open a commit to see its **Diff**, which shows the lines that changed. The author, date, message and ID help you find that change again. An author name alone cannot verify someone’s identity.
+
+</details>
 
 ![Git and GitHub change flow: Branch and Commit save local changes, Push uploads them, PR requests review, and Merge combines them; each Commit leaves a traceable record.](../resources/diagrams/github-change-flow.en.png)
 

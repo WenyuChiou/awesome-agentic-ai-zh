@@ -39,8 +39,8 @@ pages:
       - expense-practice
       - verify-result
       - permissions
-      - find-project
       - completion
+      - find-project
       - developer-tools
       - technical-terms
       - main-practice
@@ -80,14 +80,14 @@ pages:
           anchor: 核心名词
       expense-practice:
         zh-TW:
-          heading: "動手練習：做一個記帳本"
-          anchor: 動手練習做一個記帳本
+          heading: "動手練習：核對三筆餐費"
+          anchor: 動手練習核對三筆餐費
         en:
-          heading: "Make an expense tracker"
-          anchor: make-an-expense-tracker
+          heading: "Practice checking three expenses"
+          anchor: practice-checking-three-expenses
         zh-Hans:
-          heading: "动手练习：做一个记账本"
-          anchor: 动手练习做一个记账本
+          heading: "动手练习：核对三笔餐费"
+          anchor: 动手练习核对三笔餐费
       verify-result:
         zh-TW:
           heading: "怎麼知道它算對了？"
@@ -110,14 +110,14 @@ pages:
           anchor: 要让助手读取我的文件吗
       find-project:
         zh-TW:
-          heading: "怎麼找現成的開源工具？"
-          anchor: 怎麼找現成的開源工具
+          heading: "選修：點開推薦的工具，怎麼看它適不適合我？"
+          anchor: 選修點開推薦的工具怎麼看它適不適合我
         en:
-          heading: "Find an open-source tool"
-          anchor: find-an-open-source-tool
+          heading: "Optional: Is this tool right for me?"
+          anchor: optional-is-this-tool-right-for-me
         zh-Hans:
-          heading: "怎么找现成的开源工具？"
-          anchor: 怎么找现成的开源工具
+          heading: "选修：点开推荐的工具，怎么看它适不适合我？"
+          anchor: 选修点开推荐的工具怎么看它适不适合我
       completion:
         zh-TW:
           heading: "完成檢查"
@@ -140,14 +140,14 @@ pages:
           anchor: 选修在电脑上运行程序
       technical-terms:
         zh-TW:
-          heading: "開發工具與協作名詞"
-          anchor: 開發工具與協作名詞
+          heading: "執行範例會用到什麼？"
+          anchor: 執行範例會用到什麼
         en:
-          heading: "Development and collaboration terms"
-          anchor: development-and-collaboration-terms
+          heading: "What will the example use?"
+          anchor: what-will-the-example-use
         zh-Hans:
-          heading: "开发工具与协作名词"
-          anchor: 开发工具与协作名词
+          heading: "运行示例会用到什么？"
+          anchor: 运行示例会用到什么
       main-practice:
         zh-TW:
           heading: "動手練習：做一個 GitHub 資料小工具"
@@ -306,86 +306,8 @@ pages:
         zh-Hans:
           term: Repository
           label: Repository（Repo）
-      - id: '12'
-        zh-TW:
-          term: README
-          label: README
-        en:
-          term: README
-          label: README
-        zh-Hans:
-          term: README
-          label: README
-      - id: '13'
-        zh-TW:
-          term: License
-          label: License
-        en:
-          term: License
-          label: License
-        zh-Hans:
-          term: License
-          label: License
-      - id: '14'
-        zh-TW:
-          term: Issue
-          label: Issue
-        en:
-          term: Issue
-          label: Issue
-        zh-Hans:
-          term: Issue
-          label: Issue
-      - id: '15'
-        zh-TW:
-          term: Branch
-          label: Branch
-        en:
-          term: Branch
-          label: Branch
-        zh-Hans:
-          term: Branch
-          label: Branch
-      - id: '16'
-        zh-TW:
-          term: Commit
-          label: Commit
-        en:
-          term: Commit
-          label: Commit
-        zh-Hans:
-          term: Commit
-          label: Commit
-      - id: '17'
-        zh-TW:
-          term: Push
-          label: Push
-        en:
-          term: Push
-          label: Push
-        zh-Hans:
-          term: Push
-          label: Push
-      - id: '18'
-        zh-TW:
-          term: Pull Request
-          label: Pull Request（PR）
-        en:
-          term: Pull Request
-          label: Pull Request (PR)
-        zh-Hans:
-          term: Pull Request
-          label: Pull Request（PR）
-      - id: '19'
-        zh-TW:
-          term: Merge
-          label: Merge
-        en:
-          term: Merge
-          label: Merge
-        zh-Hans:
-          term: Merge
-          label: Merge
+      # The eight collaboration terms are checked at their point of use in
+      # test_site_route_coherence.py, after the optional local exercise.
     parity:
       ordered_external_urls: true
       resource_url_ratings: true
