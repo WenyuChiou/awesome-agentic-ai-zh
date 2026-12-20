@@ -513,6 +513,12 @@ def test_stage7_teaches_outcome_trajectory_and_safe_resume(locale: str, page: Pa
         assert state_field in section
     assert "needs_review" in section
     assert "ledger" in section
+    resume = section.split('"approved_by": null', 1)[1].split("### 7.4", 1)[0]
+    # An approved first attempt, an interrupted attempt and a late rejection differ.
+    first = resume.index("`waiting_for_approval`")
+    receipt = resume.index("receipt", first)
+    uncertain = resume.index("`needs_review`", receipt)
+    assert first < receipt < uncertain < resume.index("`cancelled`")
     assert SAFE_EXAMPLE_LINKS[locale] in section
     assert section.index("### 7.1") < section.index("### 7.2") < section.index("### 7.3") < section.index("### 7.4")
 

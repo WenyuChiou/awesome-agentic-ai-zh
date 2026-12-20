@@ -12,7 +12,7 @@ Open a terminal in `builder` and run the first batch with Python 3.11 or later. 
 
 ```powershell
 python starter.py
-python starter.py score
+python starter.py score --save
 ```
 
 <details markdown="1">
@@ -20,22 +20,23 @@ python starter.py score
 
 ```bash
 python3 starter.py
-python3 starter.py score
+python3 starter.py score --save
 ```
 
 </details>
 
 Check [E08](../materials/en/batch-1/E08.txt). A cut the unit price from TWD 90 to 85. With shipping, 120 drives cost **TWD 10,500**. The first task is to fill in `B_total`, which is still `null`. Carrying last week's table forward passes **2/5** cases. The starter passes **4/5**.
 
-Save this score so you can see what changes after your edits.
+`--save` stores each answer in `.cache/dev-before.json`. Run it once before you edit the rules. If the file already exists, the program leaves it intact.
 
 ## Complete B's quote
 
 1. Find both `TODO` comments in `quote_rules.py`. Use [E10](../materials/en/batch-1/E10.txt) to calculate whole boxes and total cost including shipping. Keep arrival blank if the message only promises shipment.
 2. Run `python starter.py preview --batch 2` (macOS / Linux: `python3 starter.py preview --batch 2`). The command reads both batches together. Check [E18](../materials/en/batch-2/E18.txt). When did B later promise delivery? Keep the original total and update arrival in Taipei time using `YYYY-MM-DD HH:MM`.
-3. Change `VERSION`, run `python starter.py score --trials 2` (macOS / Linux: `python3 starter.py score --trials 2`) and save the output. Check expected and actual results and `regression` for each case. Record the cause of each failure and the fix. Repeating fixed rules checks consistency.
+3. Update `VERSION` and run `python starter.py score --compare --trials 2` (macOS / Linux users can run `python3 starter.py score --compare --trials 2`). Both runs compare each answer with the one you saved. Note which cases failed, why, and how you fixed them.
 
-   A **regression** means a case that passed before now fails. For example, running the same batch of emails twice used to leave three quotes. Now it adds a fourth.
+    A **regression** means a case that passed before now fails. Say you add B’s quote but drop A’s discount. Case `D1` will show `true` for `regression`. Without `--compare`, the program compares your results with last week’s table.
+
 4. Save your version before running `python starter.py score --split final` (macOS / Linux: `python3 starter.py score --split final`). Each of the last 3 cases uses new messages. They’re public, so replace any case you used to tune your rules. All 8 cases test rules only.
 
 ## Reject once, then approve

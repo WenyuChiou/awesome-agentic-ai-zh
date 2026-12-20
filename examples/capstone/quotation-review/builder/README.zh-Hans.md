@@ -12,7 +12,7 @@
 
 ```powershell
 python starter.py
-python starter.py score
+python starter.py score --save
 ```
 
 <details markdown="1">
@@ -20,22 +20,23 @@ python starter.py score
 
 ```bash
 python3 starter.py
-python3 starter.py score
+python3 starter.py score --save
 ```
 
 </details>
 
 对照 [E08](../materials/zh-Hans/batch-1/E08.txt)。甲家每个 U 盘从 90 降到 85 元，120 个含运费共 **10,500 元新台币**。乙家的 `B_total` 还是 `null`，这正是第一题要补的地方。沿用上周表格的基准做法答对 **2/5**，初始程序答对 **4/5**。
 
-先保存这次的分数。等会儿改完程序，再跑一次就知道差在哪儿了。
+`--save` 会把每题的答案存到 `.cache/dev-before.json`。改程序前存一次就够了。如果文件已经存在，程序会保留原文件。
 
 ## 先补乙家的报价
 
 1. 在 `quote_rules.py` 找到两个 `TODO`。读 [E10](../materials/zh-Hans/batch-1/E10.txt)，计算整盒数和含运费的总额。只说发货时，到货栏留空。
 2. 再运行 `python starter.py preview --batch 2`（macOS / Linux 用 `python3 starter.py preview --batch 2`）。这条命令会一起读取两批邮件。打开 [E18](../materials/zh-Hans/batch-2/E18.txt)。乙家后来保证几点能送到？让新版保留原价，更新到货时间。日期用台北时间 `YYYY-MM-DD HH:MM`。
-3. 改 `VERSION` 后运行 `python starter.py score --trials 2`（macOS / Linux 用 `python3 starter.py score --trials 2`），保存输出。逐题对照预期、实际结果和 `regression`，记下失败原因与修改内容。重复运行固定规则可以检查一致性。
+3. 改好 `VERSION`，运行 `python starter.py score --compare --trials 2`（macOS / Linux 用 `python3 starter.py score --compare --trials 2`）。程序会运行两次，每题都跟刚保存的答案比。记下哪题答错了、为什么、怎么改。
 
-   上次答对，改完却答错了，这就叫**回归（regression）**。例如把同一批邮件交给助手两次，原来只有三条报价，改完却多出一条。
+    原来答对，改完却答错了，这叫**回归（regression）**。比如你补了乙家的报价，却忘了算甲家的折扣。这时第 `D1` 题就会显示 `regression` 为 `true`。省略 `--compare` 时，对照的是上周的表格。
+
 4. 改好程序，先保存这一版，再运行 `python starter.py score --split final`（macOS / Linux 用 `python3 starter.py score --split final`）。最后 3 题各用一组新邮件。题目是公开的，如果看过题目才改程序，就换新题再测。这 8 题只评程序规则。
 
 ## 先拒绝一次，再试着批准

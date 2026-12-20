@@ -836,8 +836,10 @@ Paper Summary Bot 读取公开论文时不必每一步都问人；但要“公�
 
 1. 评测（Eval）没过、来源读不到、超出预算或缺少批准时，返回 `needs_review`，停下来请人检查。
 2. 批准前只生成预览（preview）。不要发邮件、发布或修改外部数据。
-3. 继续运行（resume）时，先核对保存的进度（checkpoint）、数据格式（schema）和执行记录（ledger）。用 `idempotency_key` 找到这次发布，确认记录和收据（receipt）都能证明同一份报告已发布，才补记完成。如果证据不足或互相矛盾，就停下来请人查，别再发布一次。
-4. 拒绝（reject）只能取消尚未执行的操作。如果收据或记录显示已执行，就要进入恢复流程（recovery），不能标成 `cancelled`。
+3. 继续运行（resume）时，先核对保存的进度（checkpoint）和数据格式（schema）。用 `idempotency_key` 查这份报告的执行记录（ledger）。
+4. **第一次发布。** 进度停在等待批准（`waiting_for_approval`）。收到这一版的批准，并确认从没尝试过发布，才能用同一个标识符发布一次。
+5. **发布时断线。** 如果执行记录和收据（receipt）都能证明这一版已发布，只补记完成。只要不确定有没有发出去，或记录互相矛盾，就返回 `needs_review`，请人查清楚。别再发一次。
+6. 拒绝（reject）只能取消尚未执行的操作。如果收据或记录显示已执行，就要进入恢复流程（recovery），不能标成 `cancelled`。
 
 直接运行 [Stage 7 Safe Execution 示例](../examples/stage-7/06-safe-execution/README.zh-Hans.md)；它不联网、不用模型，会把 crash、late reject、ledger 冲突与最多执行一次都测试给你看。
 

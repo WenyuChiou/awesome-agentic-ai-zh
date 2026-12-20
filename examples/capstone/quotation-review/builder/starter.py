@@ -57,6 +57,9 @@ def main():
     score = actions.add_parser("score")
     score.add_argument("--split", choices=("dev", "final"), default="dev")
     score.add_argument("--trials", type=int, choices=range(1, 6), default=1)
+    snapshots = score.add_mutually_exclusive_group()
+    snapshots.add_argument("--save", action="store_true", help="Save one dev run before editing")
+    snapshots.add_argument("--compare", action="store_true", help="Compare dev cases to the saved run")
     actions.add_parser("stage")
     actions.add_parser("approve")
     actions.add_parser("suggest")
@@ -68,7 +71,7 @@ def main():
         return practice.stage() if args.action == "stage" else practice.approve()
     if args.action == "score":
         from quote_eval import score
-        result = score(args.split, args.trials)
+        result = score(args.split, args.trials, save=args.save, compare=args.compare)
     else:
         batch = getattr(args, "batch", 1)
         result = {"preview": VERSION, "batch": batch, "currency": "TWD",

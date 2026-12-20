@@ -15,6 +15,16 @@ if hasattr(sys.stdout, "reconfigure"):
 ROOT = Path(__file__).resolve().parents[1] / "examples/capstone/quotation-review"
 
 
+@pytest.mark.parametrize("locale", ["", ".zh-Hans", ".en"])
+def test_final_score_is_a_separate_fourth_step(locale):
+    markdown = pytest.importorskip("markdown")
+    page = (ROOT / "builder" / f"README{locale}.md").read_text(encoding="utf-8")
+    lesson = page.split("\n## ", 2)[1]
+    items = markdown.markdown(lesson).split("<li>")[1:]
+    assert len(items) == 4
+    assert "score --compare" in items[2] and "score --split final" in items[3]
+
+
 @pytest.fixture
 def lab(tmp_path):
     folder = tmp_path / "builder"
@@ -87,6 +97,42 @@ def test_missing_or_unrecognized_page_never_supplies_a_formal_quote(lab):
     page.unlink()
     result = json.loads(run(lab))
     assert result["page"] == "unavailable" and result["C_quote"] is None
+
+
+def test_saved_starter_catches_broken_discount_even_when_last_week_failed(lab):
+    before = json.loads(run(lab, "score", "--save"))
+    snapshot = lab / ".cache/dev-before.json"
+    assert before == json.loads(snapshot.read_bytes())
+    assert before["candidate_pass"] == 4 and not before["results"][0]["baseline_pass"]
+    rules = lab / "quote_rules.py"
+    text = rules.read_text(encoding="utf-8").replace("starter-1", "edited-2")
+    rules.write_text(text.replace("unit = OLD_UNIT - int(discounts[0])", "unit = OLD_UNIT"),
+                     encoding="utf-8")
+    report = json.loads(run(lab, "score", "--compare", "--trials", "2"))
+    assert report["baseline"] == "starter-1" and report["candidate"] == "edited-2"
+    assert report["baseline_pass"] == 8 and report["regressions"] == 2
+    assert [(row["id"], row["trial"]) for row in report["results"] if row["regression"]] == [
+        ("D1", 1), ("D1", 2),
+    ]
+    run(lab, "score", "--save", success=False)
+    assert json.loads(snapshot.read_bytes()) == before
+
+
+def test_refuse_missing_incompatible_or_incomplete_saved_score(lab):
+    run(lab, "score", "--compare", success=False)
+    run(lab, "score", "--save", "--trials", "2", success=False)
+    run(lab, "score", "--save", "--compare", success=False)
+    before = json.loads(run(lab, "score", "--save"))
+    run(lab, "score", "--compare", "--split", "final", success=False)
+    snapshot = lab / ".cache/dev-before.json"
+    for change in ({"suite": "final-2"}, {"results": before["results"][:-1]},
+                   {"data_sha256": "different"}, {"trials": 2}):
+        snapshot.write_text(json.dumps({**before, **change}), encoding="utf-8")
+        run(lab, "score", "--compare", success=False)
+    snapshot.write_text(json.dumps(before), encoding="utf-8")
+    page = lab.parent / "materials/zh-TW/pages/C.html"
+    page.write_text("<p>Updated</p>", encoding="utf-8")
+    run(lab, "score", "--compare", success=False)
 
 
 def test_score_flags_a_previously_passing_answer(lab):

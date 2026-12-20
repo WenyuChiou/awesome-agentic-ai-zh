@@ -834,8 +834,10 @@ Paper Summary Bot 讀公開論文時不必每一步都問人；但要「公開�
 
 1. 評測（Eval）沒過、來源讀不到、超過預算或缺少核准時，回傳 `needs_review`，停下來請人檢查。
 2. 核准前只產生預覽（preview）。不要寄信、發布或修改外部資料。
-3. 續跑（resume）時，先核對存下的進度（checkpoint）、資料格式（schema）和執行紀錄（ledger）。用 `idempotency_key` 找到這次發布，確認紀錄和收據（receipt）都能證明同一份報告已發布，才補記完成。若證據不足或互相矛盾，就停下來請人查，別再發布一次。
-4. 拒絕（reject）只能取消尚未執行的動作。如果收據或紀錄顯示已執行，就要進入復原流程（recovery），不能標成 `cancelled`。
+3. 續跑（resume）時，先核對存下的進度（checkpoint）和資料格式（schema）。用 `idempotency_key` 查這份報告的執行紀錄（ledger）。
+4. **第一次發布。** 進度停在等人核准（`waiting_for_approval`）。收到這一版的核准，並確認從沒試過發布，才用同一個識別碼發布一次。
+5. **發布途中斷線。** 如果執行紀錄和收據（receipt）都能證明這一版已發布，只補記完成。只要不確定有沒有發出去，或紀錄互相矛盾，就回傳 `needs_review`，請人查清楚。別再發一次。
+6. 拒絕（reject）只能取消尚未執行的動作。如果收據或紀錄顯示已執行，就要進入復原流程（recovery），不能標成 `cancelled`。
 
 直接跑 [Stage 7 Safe Execution 範例](../examples/stage-7/06-safe-execution/README.md)；它不連網、不用模型，會把 crash、late reject、ledger 衝突與最多執行一次都測給你看。
 

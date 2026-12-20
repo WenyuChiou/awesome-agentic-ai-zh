@@ -836,8 +836,10 @@ If the program stops during publication, how can it tell whether to publish agai
 
 1. If Eval fails, the source is unreadable, the budget runs out or approval is missing, return `needs_review` and wait for a person to check.
 2. Before approval, generate only a preview. Don’t email, publish or change external data.
-3. On resume, check the saved progress (checkpoint), data format (schema) and action log (ledger). Look up the publication by `idempotency_key`. If the ledger and receipt both confirm that the same report was published, just mark it complete. If evidence is missing or conflicts, stop for human review. Don’t publish again.
-4. A rejection can cancel only an action that hasn’t run. If the receipt or ledger shows it ran, start recovery. Never mark it `cancelled`.
+3. On resume, check the saved progress (checkpoint) and data format (schema). Use `idempotency_key` to look up this report in the action log (ledger).
+4. **First publication.** If the task paused at `waiting_for_approval`, wait for approval of this version. Once you confirm no one has tried to publish it, use the same key to publish it once.
+5. **Connection lost during publication.** If the ledger and receipt both confirm that this version went out, just mark it complete. If the outcome is unclear or the records conflict, return `needs_review` and ask someone to check. Don’t publish again.
+6. A rejection can cancel only an action that hasn’t run. If the receipt or ledger shows it ran, start recovery. Never mark it `cancelled`.
 
 Run the [Stage 7 Safe Execution example](../examples/stage-7/06-safe-execution/README.en.md) directly; it uses no network or model and tests crashes, late rejection, ledger conflicts, and at-most-once execution.
 
