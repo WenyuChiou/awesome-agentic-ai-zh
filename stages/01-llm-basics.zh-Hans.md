@@ -1074,7 +1074,7 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
   </tbody>
 </table>
 
-<small>查核日期 · 2026-12-20 UTC</small>
+<small>核查日期 · Gemini 家族 2026-10-29 UTC · Hydrogen 2026-11-15 UTC · Neon／Carbon 2026-11-19 UTC · Gemini 4 Live 2026-12-03 UTC · Helium / Antigravity / Argon / Live 1 2026-12-19 UTC · 3.8 Flash 与 Gemini 4 缓存费率 2026-12-20 UTC</small>
 
 </details>
 

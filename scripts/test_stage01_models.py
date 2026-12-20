@@ -493,7 +493,9 @@ def test_gemini_reference_keeps_review_dates_below_its_table(page: Path) -> None
     section = text.split('<a id="model-family-gemini" name="user-content-model-family-gemini"></a>', 1)[1].split("</details>", 1)[0]
     table, notes = section.split("</table>", 1)
     assert "<small>" not in table
-    assert re.search(r"<small>[^\n]*2026-12-20 UTC</small>", notes)
+    assert "Hydrogen 2026-11-15 UTC" in notes
+    assert re.search(r"Neon[/／]Carbon 2026-11-19 UTC", notes)
+    assert re.search(r"<small>[^\n]*3\.8 Flash[^\n]*2026-12-20 UTC</small>", notes)
 
 
 def assert_hydrogen_context(text: str) -> None:
