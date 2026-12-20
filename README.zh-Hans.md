@@ -41,7 +41,7 @@
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="你的选择">
 <table align="center">
-<thead><tr><th scope="col" width="150">我想…</th><th scope="col">从这里开始</th></tr></thead>
+<thead><tr><th scope="col" width="31%">我想…</th><th scope="col">从这里开始</th></tr></thead>
 <tbody>
 <tr><td><strong>A · 用现成的助手</strong></td><td>用 <a href="https://muse.ai/">Meta Muse</a> 这类 App <a href="branches/for-everyday-users.zh-Hans.md#-第一个练习把虚构消息变成可核对的提醒">把一条消息整理成提醒草稿</a>，不用写代码。</td></tr>
 <tr><td><strong>B · 自己做助手</strong></td><td>想自己设计工作流程？从 <a href="stages/03-tool-use-and-hello-agent.zh-Hans.md">Stage 3 的模拟天气工具</a> 开始。第一次写代码，先看<a href="stages/00-foundations.zh-Hans.md#developer-tools">开发前准备</a>。</td></tr>
@@ -58,11 +58,11 @@
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="共用基础路线比较">
 <table align="center">
-<thead><tr><th scope="col" width="260">章节</th><th scope="col">你可能会问</th><th scope="col">这章学什么</th></tr></thead>
+<thead><tr><th scope="col" width="31%">章节</th><th scope="col">这章学什么</th></tr></thead>
 <tbody>
-<tr><td><strong>0</strong> · <a href="stages/00-foundations.zh-Hans.md">使用前的准备</a></td><td>助手要读取文件，我该同意吗？</td><td>判断该给哪些权限，练习核对答案。</td></tr>
-<tr><td><strong>1</strong> · <a href="stages/01-llm-basics.zh-Hans.md">认识语言模型</a></td><td>它怎么知道大家何时有空？</td><td>了解模型怎么回答，分清楚哪些事能从留言得知、哪些还得查证。</td></tr>
-<tr><td><strong>2</strong> · <a href="stages/02-prompt-engineering.zh-Hans.md">提示词设计</a></td><td>怎么说，助手才不会自己猜？</td><td>说清楚要用的信息和回答方式。换个例子，看看哪种问法更有效。</td></tr>
+<tr><td><strong>0</strong> · <a href="stages/00-foundations.zh-Hans.md">使用前的准备</a></td><td><strong>助手要读取文件，我该同意吗？</strong><br>判断该给哪些权限，练习核对答案。</td></tr>
+<tr><td><strong>1</strong> · <a href="stages/01-llm-basics.zh-Hans.md">认识语言模型</a></td><td><strong>它怎么知道大家何时有空？</strong><br>了解模型怎么回答，分清楚哪些事能从留言得知、哪些还得查证。</td></tr>
+<tr><td><strong>2</strong> · <a href="stages/02-prompt-engineering.zh-Hans.md">提示词设计</a></td><td><strong>怎么说，助手才不会自己猜？</strong><br>说清楚要用的信息和回答方式。换个例子，看看哪种问法更有效。</td></tr>
 </tbody>
 </table>
 </div>
@@ -78,13 +78,13 @@
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track A 路线比较">
 <table align="center">
-<thead><tr><th scope="col" width="260">章节</th><th scope="col">你可能会问</th><th scope="col">这章学什么</th></tr></thead>
+<thead><tr><th scope="col" width="31%">章节</th><th scope="col">这章学什么</th></tr></thead>
 <tbody>
-<tr><td><strong>A1</strong> · <a href="tracks/cli/A1-cli-intro.zh-Hans.md">用终端操作助手</a></td><td>改错了，怎么还原？</td><td>用副本试改一行，对比修改前后，再还原。</td></tr>
-<tr><td><strong>A2</strong> · <a href="tracks/cli/A2-cli-workflow.zh-Hans.md">重复使用规则</a></td><td>每次都要再说一遍吗？</td><td>把规则存下来，换一份通知再试。</td></tr>
-<tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.zh-Hans.md">工具与技能</a></td><td>怎么让助手照步骤做？</td><td>把步骤写成操作卡（<strong>Skill</strong>）。要连接工具时再学模型上下文协议（Model Context Protocol，<strong>MCP</strong>）。先读 5.1–5.4，5.5–5.8 选读。</td></tr>
-<tr><td><strong>A3</strong> · <a href="tracks/cli/A3-cli-production.zh-Hans.md">团队协作</a></td><td>能让同事重做同一项检查吗？</td><td>只允许访问指定的文件夹，留下检查记录，让同事再试一次。</td></tr>
-<tr><td><strong>8</strong> · <a href="stages/08-agent-interfaces.zh-Hans.md">操作网页（选修）</a></td><td>怎么知道助手开对网页了？</td><td>对照网址、画面和操作记录。</td></tr>
+<tr><td><strong>A1</strong> · <a href="tracks/cli/A1-cli-intro.zh-Hans.md">用终端操作助手</a></td><td><strong>改错了，怎么还原？</strong><br>用副本试改一行，对比修改前后，再还原。</td></tr>
+<tr><td><strong>A2</strong> · <a href="tracks/cli/A2-cli-workflow.zh-Hans.md">重复使用规则</a></td><td><strong>每次都要再说一遍吗？</strong><br>把规则存下来，换一份通知再试。</td></tr>
+<tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.zh-Hans.md">工具与技能</a></td><td><strong>怎么让助手照步骤做？</strong><br>把步骤写成操作卡（<strong>Skill</strong>）。要连接工具时再学模型上下文协议（Model Context Protocol，<strong>MCP</strong>）。先读 5.1–5.4，5.5–5.8 选读。</td></tr>
+<tr><td><strong>A3</strong> · <a href="tracks/cli/A3-cli-production.zh-Hans.md">团队协作</a></td><td><strong>能让同事重做同一项检查吗？</strong><br>只允许访问指定的文件夹，留下检查记录，让同事再试一次。</td></tr>
+<tr><td><strong>8</strong> · <a href="stages/08-agent-interfaces.zh-Hans.md">操作网页（选修）</a></td><td><strong>怎么知道助手开对网页了？</strong><br>对照网址、画面和操作记录。</td></tr>
 </tbody>
 </table>
 </div>
@@ -106,15 +106,15 @@ cd awesome-agentic-ai-zh
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track B 路线比较">
 <table align="center">
-<thead><tr><th scope="col">章节</th><th scope="col">你可能会问</th><th scope="col">这章学什么</th></tr></thead>
+<thead><tr><th scope="col" width="31%">章节</th><th scope="col">这章学什么</th></tr></thead>
 <tbody>
-<tr><td><strong>3</strong> · <a href="stages/03-tool-use-and-hello-agent.zh-Hans.md">工具使用与第一个 Agent Loop</a></td><td>助手怎么查到台北的气温？</td><td>先检查城市和单位。练习工具固定返回 26°C，方便核对，查实时气温才需要接入天气数据。</td></tr>
-<tr><td><strong>4</strong> · <a href="stages/04-agent-frameworks.zh-Hans.md">Workflow Graph 与 Agent 框架</a></td><td>写简介前一定要查资料吗？</td><td>画出“先查再写”和“直接写”两条路。两条路都要等人确认。</td></tr>
-<tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.zh-Hans.md#track-b-start">分工查资料</a></td><td>写旅游简介，谁来查开馆时间？</td><td>从 5.5 开始。请另一个助手查资料，自己写稿。两份公告说法不同时，先停下来核对。</td></tr>
-<tr><td><strong>6</strong> · <a href="stages/06-memory-rag.zh-Hans.md">查资料、记偏好</a></td><td>开馆时间和我的偏好，哪个要重新查？</td><td>先查公告再回答，这叫检索增强生成 <strong>RAG</strong>（Retrieval-Augmented Generation）。经你同意后才保存偏好。</td></tr>
-<tr><td><strong>7</strong> · <a href="stages/07-multi-agent-production.zh-Hans.md">Agent 上线工程：可测、可看、可停、可恢复</a></td><td>中断后再试，会重复发信吗？</td><td>用评测（Evaluation，<strong>Eval</strong>）检查结果和过程。练习追查错误、等人批准和继续工作。</td></tr>
-<tr><td><strong>7.5</strong> · <a href="stages/07.5-advanced-agentic-concepts.zh-Hans.md">进阶设计（选修）</a></td><td>多一道检查值得吗？</td><td>用同一组题目比较改动前后的错误、花费和时间。</td></tr>
-<tr><td><strong>8</strong> · <a href="stages/08-agent-interfaces.zh-Hans.md">操作网页与电脑</a></td><td>只想查时间，怎么避免误按报名？</td><td>限制可操作的页面和按钮，从记录确认助手做了什么。</td></tr>
+<tr><td><strong>3</strong> · <a href="stages/03-tool-use-and-hello-agent.zh-Hans.md">工具使用与第一个 Agent Loop</a></td><td><strong>助手怎么查到台北的气温？</strong><br>先检查城市和单位。练习工具固定返回 26°C，方便核对，查实时气温才需要接入天气数据。</td></tr>
+<tr><td><strong>4</strong> · <a href="stages/04-agent-frameworks.zh-Hans.md">Workflow Graph 与 Agent 框架</a></td><td><strong>写简介前一定要查资料吗？</strong><br>画出“先查再写”和“直接写”两条路。两条路都要等人确认。</td></tr>
+<tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.zh-Hans.md#track-b-start">分工查资料</a></td><td><strong>写旅游简介，谁来查开馆时间？</strong><br>从 5.5 开始。请另一个助手查资料，自己写稿。两份公告说法不同时，先停下来核对。</td></tr>
+<tr><td><strong>6</strong> · <a href="stages/06-memory-rag.zh-Hans.md">查资料、记偏好</a></td><td><strong>开馆时间和我的偏好，哪个要重新查？</strong><br>先查公告再回答，这叫检索增强生成 <strong>RAG</strong>（Retrieval-Augmented Generation）。经你同意后才保存偏好。</td></tr>
+<tr><td><strong>7</strong> · <a href="stages/07-multi-agent-production.zh-Hans.md">Agent 上线工程：可测、可看、可停、可恢复</a></td><td><strong>中断后再试，会重复发信吗？</strong><br>用评测（Evaluation，<strong>Eval</strong>）检查结果和过程。练习追查错误、等人批准和继续工作。</td></tr>
+<tr><td><strong>7.5</strong> · <a href="stages/07.5-advanced-agentic-concepts.zh-Hans.md">进阶设计（选修）</a></td><td><strong>多一道检查值得吗？</strong><br>用同一组题目比较改动前后的错误、花费和时间。</td></tr>
+<tr><td><strong>8</strong> · <a href="stages/08-agent-interfaces.zh-Hans.md">操作网页与电脑</a></td><td><strong>只想查时间，怎么避免误按报名？</strong><br>限制可操作的页面和按钮，从记录确认助手做了什么。</td></tr>
 </tbody>
 </table>
 </div>

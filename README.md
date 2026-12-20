@@ -41,7 +41,7 @@
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="你的選擇">
 <table align="center">
-<thead><tr><th scope="col" width="150">我想…</th><th scope="col">從這裡開始</th></tr></thead>
+<thead><tr><th scope="col" width="31%">我想…</th><th scope="col">從這裡開始</th></tr></thead>
 <tbody>
 <tr><td><strong>A · 用現成的助手</strong></td><td>用 <a href="https://muse.ai/">Meta Muse</a> 這類 App <a href="branches/for-everyday-users.md#-第一個練習把虛構訊息變成可核對的提醒">把一則訊息整理成提醒草稿</a>，免寫程式。</td></tr>
 <tr><td><strong>B · 自己做助手</strong></td><td>想自己設計工作流程？從 <a href="stages/03-tool-use-and-hello-agent.md">Stage 3 的模擬天氣工具</a> 開始。第一次寫程式，先看<a href="stages/00-foundations.md#developer-tools">開發前準備</a>。</td></tr>
@@ -58,11 +58,11 @@
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="共用基礎路線比較">
 <table align="center">
-<thead><tr><th scope="col" width="260">章節</th><th scope="col">你可能會問</th><th scope="col">這章學什麼</th></tr></thead>
+<thead><tr><th scope="col" width="31%">章節</th><th scope="col">這章學什麼</th></tr></thead>
 <tbody>
-<tr><td><strong>0</strong> · <a href="stages/00-foundations.md">使用前的準備</a></td><td>助手要讀取檔案，我該同意嗎？</td><td>判斷該給哪些權限，練習核對答案。</td></tr>
-<tr><td><strong>1</strong> · <a href="stages/01-llm-basics.md">認識語言模型</a></td><td>它怎麼知道大家何時有空？</td><td>了解模型怎麼回答，分清楚哪些事能從留言得知、哪些還得查證。</td></tr>
-<tr><td><strong>2</strong> · <a href="stages/02-prompt-engineering.md">提示詞設計</a></td><td>怎麼說，助手才不會自己猜？</td><td>說清楚要用的資料和回答方式。換個例子，看看哪種問法更有效。</td></tr>
+<tr><td><strong>0</strong> · <a href="stages/00-foundations.md">使用前的準備</a></td><td><strong>助手要讀取檔案，我該同意嗎？</strong><br>判斷該給哪些權限，練習核對答案。</td></tr>
+<tr><td><strong>1</strong> · <a href="stages/01-llm-basics.md">認識語言模型</a></td><td><strong>它怎麼知道大家何時有空？</strong><br>了解模型怎麼回答，分清楚哪些事能從留言得知、哪些還得查證。</td></tr>
+<tr><td><strong>2</strong> · <a href="stages/02-prompt-engineering.md">提示詞設計</a></td><td><strong>怎麼說，助手才不會自己猜？</strong><br>說清楚要用的資料和回答方式。換個例子，看看哪種問法更有效。</td></tr>
 </tbody>
 </table>
 </div>
@@ -78,13 +78,13 @@
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track A 路線比較">
 <table align="center">
-<thead><tr><th scope="col" width="260">章節</th><th scope="col">你可能會問</th><th scope="col">這章學什麼</th></tr></thead>
+<thead><tr><th scope="col" width="31%">章節</th><th scope="col">這章學什麼</th></tr></thead>
 <tbody>
-<tr><td><strong>A1</strong> · <a href="tracks/cli/A1-cli-intro.md">用終端機操作助手</a></td><td>改錯了，怎麼還原？</td><td>用副本試改一行，比對前後差異，再還原。</td></tr>
-<tr><td><strong>A2</strong> · <a href="tracks/cli/A2-cli-workflow.md">重複使用規則</a></td><td>每次都要重講一次嗎？</td><td>把規則存下來，換一份通知再試。</td></tr>
-<tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.md">工具與技能</a></td><td>怎麼讓助手照步驟做？</td><td>把步驟寫成操作卡（<strong>Skill</strong>）。要接工具時再學模型上下文協定（Model Context Protocol，<strong>MCP</strong>）。先讀 5.1–5.4，5.5–5.8 選讀。</td></tr>
-<tr><td><strong>A3</strong> · <a href="tracks/cli/A3-cli-production.md">團隊協作</a></td><td>能讓同事重做同一項檢查嗎？</td><td>只開放要查的資料夾，留下檢查紀錄，讓同事再試一次。</td></tr>
-<tr><td><strong>8</strong> · <a href="stages/08-agent-interfaces.md">操作網頁（選修）</a></td><td>怎麼知道助手開對網頁了？</td><td>對照網址、畫面和操作紀錄。</td></tr>
+<tr><td><strong>A1</strong> · <a href="tracks/cli/A1-cli-intro.md">用終端機操作助手</a></td><td><strong>改錯了，怎麼還原？</strong><br>用副本試改一行，比對前後差異，再還原。</td></tr>
+<tr><td><strong>A2</strong> · <a href="tracks/cli/A2-cli-workflow.md">重複使用規則</a></td><td><strong>每次都要重講一次嗎？</strong><br>把規則存下來，換一份通知再試。</td></tr>
+<tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.md">工具與技能</a></td><td><strong>怎麼讓助手照步驟做？</strong><br>把步驟寫成操作卡（<strong>Skill</strong>）。要接工具時再學模型上下文協定（Model Context Protocol，<strong>MCP</strong>）。先讀 5.1–5.4，5.5–5.8 選讀。</td></tr>
+<tr><td><strong>A3</strong> · <a href="tracks/cli/A3-cli-production.md">團隊協作</a></td><td><strong>能讓同事重做同一項檢查嗎？</strong><br>只開放要查的資料夾，留下檢查紀錄，讓同事再試一次。</td></tr>
+<tr><td><strong>8</strong> · <a href="stages/08-agent-interfaces.md">操作網頁（選修）</a></td><td><strong>怎麼知道助手開對網頁了？</strong><br>對照網址、畫面和操作紀錄。</td></tr>
 </tbody>
 </table>
 </div>
@@ -106,15 +106,15 @@ cd awesome-agentic-ai-zh
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track B 路線比較">
 <table align="center">
-<thead><tr><th scope="col">章節</th><th scope="col">你可能會問</th><th scope="col">這章學什麼</th></tr></thead>
+<thead><tr><th scope="col" width="31%">章節</th><th scope="col">這章學什麼</th></tr></thead>
 <tbody>
-<tr><td><strong>3</strong> · <a href="stages/03-tool-use-and-hello-agent.md">工具使用與第一個 Agent Loop</a></td><td>助手怎麼查到台北的氣溫？</td><td>先檢查城市和單位。練習工具固定回傳 26°C，方便核對，查即時氣溫才需要接天氣資料。</td></tr>
-<tr><td><strong>4</strong> · <a href="stages/04-agent-frameworks.md">Workflow Graph 與 Agent 框架</a></td><td>寫簡介前一定要查資料嗎？</td><td>畫出「先查再寫」和「直接寫」兩條路。兩條路都要等人確認。</td></tr>
-<tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.md#track-b-start">分工查資料</a></td><td>寫旅遊簡介，誰來查開館時間？</td><td>從 5.5 開始。請另一個助手查資料，自己寫稿。兩份公告說法不同時，先停下來核對。</td></tr>
-<tr><td><strong>6</strong> · <a href="stages/06-memory-rag.md">查資料、記偏好</a></td><td>開館時間和我的偏好，哪個要重新查？</td><td>先查公告再回答，這叫檢索增強生成 <strong>RAG</strong>（Retrieval-Augmented Generation）。偏好經同意後才記住。</td></tr>
-<tr><td><strong>7</strong> · <a href="stages/07-multi-agent-production.md">Agent 上線工程：可測、可看、可停、可恢復</a></td><td>中斷後再試，會重複寄信嗎？</td><td>用評測（Evaluation，<strong>Eval</strong>）檢查結果和過程。練習追查錯誤、等人核准和接續工作。</td></tr>
-<tr><td><strong>7.5</strong> · <a href="stages/07.5-advanced-agentic-concepts.md">進階設計（選修）</a></td><td>多一道檢查值得嗎？</td><td>用同一組題目比較改動前後的錯誤、花費和時間。</td></tr>
-<tr><td><strong>8</strong> · <a href="stages/08-agent-interfaces.md">操作網頁與電腦</a></td><td>只想查時間，怎麼避免誤按報名？</td><td>限制可操作的頁面和按鈕，從紀錄確認助手做了什麼。</td></tr>
+<tr><td><strong>3</strong> · <a href="stages/03-tool-use-and-hello-agent.md">工具使用與第一個 Agent Loop</a></td><td><strong>助手怎麼查到台北的氣溫？</strong><br>先檢查城市和單位。練習工具固定回傳 26°C，方便核對，查即時氣溫才需要接天氣資料。</td></tr>
+<tr><td><strong>4</strong> · <a href="stages/04-agent-frameworks.md">Workflow Graph 與 Agent 框架</a></td><td><strong>寫簡介前一定要查資料嗎？</strong><br>畫出「先查再寫」和「直接寫」兩條路。兩條路都要等人確認。</td></tr>
+<tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.md#track-b-start">分工查資料</a></td><td><strong>寫旅遊簡介，誰來查開館時間？</strong><br>從 5.5 開始。請另一個助手查資料，自己寫稿。兩份公告說法不同時，先停下來核對。</td></tr>
+<tr><td><strong>6</strong> · <a href="stages/06-memory-rag.md">查資料、記偏好</a></td><td><strong>開館時間和我的偏好，哪個要重新查？</strong><br>先查公告再回答，這叫檢索增強生成 <strong>RAG</strong>（Retrieval-Augmented Generation）。偏好經同意後才記住。</td></tr>
+<tr><td><strong>7</strong> · <a href="stages/07-multi-agent-production.md">Agent 上線工程：可測、可看、可停、可恢復</a></td><td><strong>中斷後再試，會重複寄信嗎？</strong><br>用評測（Evaluation，<strong>Eval</strong>）檢查結果和過程。練習追查錯誤、等人核准和接續工作。</td></tr>
+<tr><td><strong>7.5</strong> · <a href="stages/07.5-advanced-agentic-concepts.md">進階設計（選修）</a></td><td><strong>多一道檢查值得嗎？</strong><br>用同一組題目比較改動前後的錯誤、花費和時間。</td></tr>
+<tr><td><strong>8</strong> · <a href="stages/08-agent-interfaces.md">操作網頁與電腦</a></td><td><strong>只想查時間，怎麼避免誤按報名？</strong><br>限制可操作的頁面和按鈕，從紀錄確認助手做了什麼。</td></tr>
 </tbody>
 </table>
 </div>

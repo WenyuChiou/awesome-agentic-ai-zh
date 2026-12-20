@@ -675,8 +675,8 @@ def test_homepage_route_tables_keep_names_and_complete_visible_fields(page: Path
     tables = re.findall(r'<div class="reader-route-table" role="region" tabindex="0" aria-label="[^"]+">\s*(<table.*?</table>)\s*</div>', visible, re.DOTALL)
     assert len(tables) == 5
     for index, (table, rows) in enumerate(zip(tables, (2, 3, 5, 7, 5), strict=True)):
-        # The first table embeds the link in the action to fit narrow GitHub views.
-        columns = 2 if index == 0 else 3
+        # Keep each lesson's question and answer together on narrow GitHub views.
+        columns = 3 if index == 4 else 2
         assert len(re.findall(r'<th\b', table)) == columns
         if index == 0:
             actions = re.findall(r'<tr><td><strong>[^<]+</strong></td><td>(.*?)</td></tr>', table)
@@ -689,10 +689,12 @@ def test_homepage_route_tables_keep_names_and_complete_visible_fields(page: Path
         assert len(re.findall(r'<tbody>.*?<tr>', table, re.DOTALL)) == 1
         assert len(re.findall(r'<tr>', table)) == rows + 1
         assert len(re.findall(r'<td\b', table)) == rows * columns
-        if index in (1, 2):
-            assert 'width="260"' in table
-        if index == 3:
-            assert 'width="260"' not in table  # long formal titles retain auto width
+        if index < 4:
+            assert '<th scope="col" width="31%">' in table
+        if index in (1, 2, 3):
+            answers = re.findall(r'</a></td><td><strong>[^<]+</strong><br>(.*?)</td>', table)
+            assert len(answers) == rows
+            assert all(re.sub(r'<[^>]+>', '', answer).strip() for answer in answers)
 
 
 @pytest.mark.parametrize("locale", PAGES)

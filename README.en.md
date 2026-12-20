@@ -39,7 +39,7 @@ Ask it to find a meeting time. With read-only permission for your calendar, it c
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Your choice">
 <table align="center">
-<thead><tr><th scope="col" width="150">I want to…</th><th scope="col">Start here</th></tr></thead>
+<thead><tr><th scope="col" width="31%">I want to…</th><th scope="col">Start here</th></tr></thead>
 <tbody>
 <tr><td><strong>A · Use an agent</strong></td><td>Try an app like <a href="https://muse.ai/">Meta Muse</a> to <a href="branches/for-everyday-users.en.md#-first-exercise-turn-a-fictional-message-into-a-checkable-reminder">draft a reminder from a message</a> (no code).</td></tr>
 <tr><td><strong>B · Build an agent</strong></td><td>Design a workflow with <a href="stages/03-tool-use-and-hello-agent.en.md">Stage 3’s mock weather tool</a>. New to coding? See <a href="stages/00-foundations.en.md#developer-tools">coding basics</a>.</td></tr>
@@ -56,11 +56,11 @@ Skip what you know. [Pick a task by role](#choose-an-exercise-for-work-or-home) 
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Shared foundations route comparison">
 <table align="center">
-<thead><tr><th scope="col" width="260">Lesson</th><th scope="col">Question</th><th scope="col">What you’ll learn</th></tr></thead>
+<thead><tr><th scope="col" width="31%">Lesson</th><th scope="col">What you’ll learn</th></tr></thead>
 <tbody>
-<tr><td><strong>0</strong> · <a href="stages/00-foundations.en.md">Before you start</a></td><td>Should I share this file?</td><td>Choose what access to allow and check the result.</td></tr>
-<tr><td><strong>1</strong> · <a href="stages/01-llm-basics.en.md">Language models</a></td><td>Who’s free to meet?</td><td>See how a model answers and what the messages leave out.</td></tr>
-<tr><td><strong>2</strong> · <a href="stages/02-prompt-engineering.en.md">Writing prompts</a></td><td>How do I keep it from guessing?</td><td>Specify the source and format. Test your wording on another example.</td></tr>
+<tr><td><strong>0</strong> · <a href="stages/00-foundations.en.md">Before you start</a></td><td><strong>Should I share this file?</strong><br>Choose what access to allow and check the result.</td></tr>
+<tr><td><strong>1</strong> · <a href="stages/01-llm-basics.en.md">Language models</a></td><td><strong>Who’s free to meet?</strong><br>See how a model answers and what the messages leave out.</td></tr>
+<tr><td><strong>2</strong> · <a href="stages/02-prompt-engineering.en.md">Writing prompts</a></td><td><strong>How do I keep it from guessing?</strong><br>Specify the source and format. Test your wording on another example.</td></tr>
 </tbody>
 </table>
 </div>
@@ -76,13 +76,13 @@ Skip what you know. [Pick a task by role](#choose-an-exercise-for-work-or-home) 
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track A route comparison">
 <table align="center">
-<thead><tr><th scope="col" width="260">Lesson</th><th scope="col">Question</th><th scope="col">What you’ll learn</th></tr></thead>
+<thead><tr><th scope="col" width="31%">Lesson</th><th scope="col">What you’ll learn</th></tr></thead>
 <tbody>
-<tr><td><strong>A1</strong> · <a href="tracks/cli/A1-cli-intro.en.md">Terminal basics</a></td><td>Can I undo an edit?</td><td>Change one line in a copy, compare and undo.</td></tr>
-<tr><td><strong>A2</strong> · <a href="tracks/cli/A2-cli-workflow.en.md">Reuse rules</a></td><td>Repeat the rules every time?</td><td>Save a rule and try it on a new notice.</td></tr>
-<tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.en.md">Tools and skills</a></td><td>How do I reuse steps?</td><td>Save a checklist (<strong>Skill</strong>). Connect tools with Model Context Protocol (<strong>MCP</strong>). Read 5.1–5.4. 5.5–5.8 are optional.</td></tr>
-<tr><td><strong>A3</strong> · <a href="tracks/cli/A3-cli-production.en.md">Team checks</a></td><td>Can someone repeat my check?</td><td>Limit access to one folder. Share the log and repeat the check.</td></tr>
-<tr><td><strong>8</strong> · <a href="stages/08-agent-interfaces.en.md">Browser use (optional)</a></td><td>Did it open the right page?</td><td>Compare the address, screen and log.</td></tr>
+<tr><td><strong>A1</strong> · <a href="tracks/cli/A1-cli-intro.en.md">Terminal basics</a></td><td><strong>Can I undo an edit?</strong><br>Change one line in a copy, compare and undo.</td></tr>
+<tr><td><strong>A2</strong> · <a href="tracks/cli/A2-cli-workflow.en.md">Reuse rules</a></td><td><strong>Repeat the rules every time?</strong><br>Save a rule and try it on a new notice.</td></tr>
+<tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.en.md">Tools and skills</a></td><td><strong>How do I reuse steps?</strong><br>Save a checklist (<strong>Skill</strong>). Connect tools with Model Context Protocol (<strong>MCP</strong>). Read 5.1–5.4. 5.5–5.8 are optional.</td></tr>
+<tr><td><strong>A3</strong> · <a href="tracks/cli/A3-cli-production.en.md">Team checks</a></td><td><strong>Can someone repeat my check?</strong><br>Limit access to one folder. Share the log and repeat the check.</td></tr>
+<tr><td><strong>8</strong> · <a href="stages/08-agent-interfaces.en.md">Browser use (optional)</a></td><td><strong>Did it open the right page?</strong><br>Compare the address, screen and log.</td></tr>
 </tbody>
 </table>
 </div>
@@ -104,15 +104,15 @@ cd awesome-agentic-ai-zh
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track B route comparison">
 <table align="center">
-<thead><tr><th scope="col">Lesson</th><th scope="col">Question</th><th scope="col">What you’ll learn</th></tr></thead>
+<thead><tr><th scope="col" width="31%">Lesson</th><th scope="col">What you’ll learn</th></tr></thead>
 <tbody>
-<tr><td><strong>3</strong> · <a href="stages/03-tool-use-and-hello-agent.en.md">Tool Use &amp; Your First Agent Loop</a></td><td>How does it check Taipei’s weather?</td><td>Check the city and units. The example always returns 26°C.</td></tr>
-<tr><td><strong>4</strong> · <a href="stages/04-agent-frameworks.en.md">Workflow Graphs &amp; Agent Frameworks</a></td><td>Does a draft need research?</td><td>Map two paths. Either look up facts or draft directly. Pause both for human review.</td></tr>
-<tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.en.md#track-b-start">Split the research</a></td><td>Who checks opening hours?</td><td>Start at 5.5. Have a second assistant check sources. Resolve conflicts.</td></tr>
-<tr><td><strong>6</strong> · <a href="stages/06-memory-rag.en.md">Look up facts and remember preferences</a></td><td>Look it up or remember it?</td><td>Answer from a notice with Retrieval-Augmented Generation (<strong>RAG</strong>). Ask before saving preferences.</td></tr>
-<tr><td><strong>7</strong> · <a href="stages/07-multi-agent-production.en.md">Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable</a></td><td>Could a retry send two emails?</td><td>Use evaluation (<strong>Eval</strong>) to check steps and results. Trace errors, require approval and resume.</td></tr>
-<tr><td><strong>7.5</strong> · <a href="stages/07.5-advanced-agentic-concepts.en.md">Advanced design (optional)</a></td><td>Is another check worth it?</td><td>Compare errors, cost and time on the same cases.</td></tr>
-<tr><td><strong>8</strong> · <a href="stages/08-agent-interfaces.en.md">Use a browser or desktop</a></td><td>How do I avoid a stray click?</td><td>Limit pages and actions. Check the log.</td></tr>
+<tr><td><strong>3</strong> · <a href="stages/03-tool-use-and-hello-agent.en.md">Tool Use &amp; Your First Agent Loop</a></td><td><strong>How does it check Taipei’s weather?</strong><br>Check the city and units. The example always returns 26°C.</td></tr>
+<tr><td><strong>4</strong> · <a href="stages/04-agent-frameworks.en.md">Workflow Graphs &amp; Agent Frameworks</a></td><td><strong>Does a draft need research?</strong><br>Map two paths. Either look up facts or draft directly. Pause both for human review.</td></tr>
+<tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.en.md#track-b-start">Split the research</a></td><td><strong>Who checks opening hours?</strong><br>Start at 5.5. Have a second assistant check sources. Resolve conflicts.</td></tr>
+<tr><td><strong>6</strong> · <a href="stages/06-memory-rag.en.md">Look up facts and remember preferences</a></td><td><strong>Look it up or remember it?</strong><br>Answer from a notice with Retrieval-Augmented Generation (<strong>RAG</strong>). Ask before saving preferences.</td></tr>
+<tr><td><strong>7</strong> · <a href="stages/07-multi-agent-production.en.md">Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable</a></td><td><strong>Could a retry send two emails?</strong><br>Use evaluation (<strong>Eval</strong>) to check steps and results. Trace errors, require approval and resume.</td></tr>
+<tr><td><strong>7.5</strong> · <a href="stages/07.5-advanced-agentic-concepts.en.md">Advanced design (optional)</a></td><td><strong>Is another check worth it?</strong><br>Compare errors, cost and time on the same cases.</td></tr>
+<tr><td><strong>8</strong> · <a href="stages/08-agent-interfaces.en.md">Use a browser or desktop</a></td><td><strong>How do I avoid a stray click?</strong><br>Limit pages and actions. Check the log.</td></tr>
 </tbody>
 </table>
 </div>
