@@ -179,6 +179,17 @@ def test_real_config_blocks_volatile_credits_in_example_selector_mirrors():
     assert len(_scan(text, _REAL_CFG, rel="examples/README.zh-Hans.md")) == 1
 
 
+def test_model_download_sizes_and_sandbox_status_across_mirrors():
+    for suffix in ("", ".en", ".zh-Hans"):
+        examples = f"examples/README{suffix}.md"
+        for tag, old, current in (("gemma4:e4b", "9.6", "9.5"), ("qwen3.5:4b", "3.4", "4.0")):
+            assert _scan(f"{tag} | {old} GB", _REAL_CFG, rel=examples)
+            assert not _scan(f"{tag} | {current} GB", _REAL_CFG, rel=examples)
+        page = f"stages/08-agent-interfaces{suffix}.md"
+        assert _scan("cloudflare/sandbox-sdk is still before v1.0", _REAL_CFG, rel=page)
+        assert not _scan("cloudflare/sandbox-sdk v1.0, Durable Object scheduling in Beta", _REAL_CFG, rel=page)
+
+
 def test_real_config_blocks_legacy_windsurf_entry_in_paradigm_mirrors():
     text = "https://codeium.com/windsurf\n"
     assert len(_scan(text, _REAL_CFG, rel="resources/agent-paradigms.md")) == 1

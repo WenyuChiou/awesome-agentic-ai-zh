@@ -4,26 +4,27 @@
 
 > [← 回到 Stage 1](../stages/01-llm-basics.md)
 
-這是一張選路卡，不是訓練課。你只要看懂「哪一種方法會改模型，哪一種只是幫模型做事」。初學者可以先讀完表格，再回 Stage 1 呼叫現成模型。
+公司改了請假規定，想讓助手答對，得重新訓練模型嗎？通常不用。先看模型怎麼學，再看它回答時能查什麼。
 
-<small>資料查核：2026-08-31 UTC；範圍：模型訓練、調整與部署方法。</small>
-
-<!-- freshness: canonical=resources/model-training-guide.md; verified_on=2026-08-31; scope=model-training,post-training,adaptation,compression,inference; max_age_days=90 -->
+<!-- freshness: canonical=resources/model-training-guide.md; verified_on=2026-12-16; scope=model-training,post-training,adaptation,compression,inference; max_age_days=90 -->
 
 ## 🧭 先看整條路
 
+1. **Pre-training（預訓練）**。模型從大量資料學習語言規律。學到的內容會影響模型裡的數值，這些數值叫做**權重**。這時的模型叫做 **Base Model（基礎模型）**。
+2. **Post-training（後訓練）**。再用示範或回饋調整權重，讓模型更會照指示做事。這樣訓練出的模型常叫做 **Instruct Model（指令模型）**。
+3. **Inference（推論）**。你問「請假要提早幾天申請？」模型根據收到的資料產生回答。這一步通常不改權重。
+
+圖中第 4 格下方列了三種教法。
+
 - **SFT**（Supervised Fine-Tuning）：用好範例答案教模型模仿。
 - **DPO**（Direct Preference Optimization）：從較好、較差的答案配對學偏好。
-- **RLHF**（Reinforcement Learning from Human Feedback）：把人類回饋用於強化學習。
-- **RL**（Reinforcement Learning）：依獎勵學習；獎勵也可以來自規則。
+- **RLHF**（Reinforcement Learning from Human Feedback）：從人的評價學習，讓模型更常給出符合要求的回答。
+
+**RL**（Reinforcement Learning）：依獎勵學習；獎勵也可以來自規則。
 
 **RAG**（Retrieval-Augmented Generation）：先找相關資料，再依資料回答。
 
-1. **Pre-training（預訓練）**：用大量資料建立 Base Model。
-2. **Post-training（後訓練）**：用示範、偏好或回饋，讓模型更會照指令做事。
-3. **Inference（推論）**：模型訓練完後，收到一次輸入並產生一次結果。
-
-**Agent 系統**可用 **Model + Harness** 理解。模型在執行時判斷下一步。**Harness（執行架構）**提供工具、檢查權限並管理停止條件。提示詞、RAG 和記憶也能提供模型需要的資訊。
+回到請假的問題。讓助手先查最新規章，再引用條文回答，就能用到新資料。圖右邊的 **Agent 系統**可以想成 **Model + Harness**。模型判斷下一步，**Harness（執行架構）**提供工具、檢查權限並決定何時停下。提示詞、查到的文件和記憶都能幫助模型回答，通常不會改變權重。
 
 ![從資料、預訓練、後訓練到推論。右側列出 Agent 系統可搭配的提示詞、RAG、記憶、工具與執行架構。](./diagrams/model-lifecycle-to-agent.png)
 
@@ -38,8 +39,8 @@
 <tr><td><strong>GRPO（Group Relative Policy Optimization）</strong></td><td>讓同一題的多個答案互相比較，再用相對表現學習。</td><td>會</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">少改一點就適應</th><td><strong>PEFT（Parameter-Efficient Fine-Tuning）</strong></td><td>只訓練一小部分參數，減少需要更新的內容。</td><td>會改少量新增或選定參數</td></tr>
-<tr><td><strong>LoRA（Low-Rank Adaptation）</strong></td><td>凍結原本權重，另外學一組較小的低秩矩陣。</td><td>原權重不改；會訓練新增參數</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">只訓練少量參數</th><td><strong>PEFT（Parameter-Efficient Fine-Tuning）</strong></td><td>只訓練一小部分參數，減少需要更新的內容。</td><td>會改少量新增或選定參數</td></tr>
+<tr><td><strong>LoRA（Low-Rank Adaptation，低秩調適）</strong></td><td>保留原本的權重，用兩個較小的矩陣學習所選層需要的調整。</td><td>只訓練新增的參數</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">讓模型更小或更省</th><td><strong>Distillation（蒸餾）</strong></td><td>讓較小的 Student Model 學習較大的 Teacher Model。</td><td>會訓練 Student Model</td></tr>
@@ -118,3 +119,5 @@
 - [ ] 我不會因為看到一個新名詞，就立刻開始昂貴的訓練工作。
 
 > [← 回到 Stage 1，繼續第一次模型呼叫](../stages/01-llm-basics.md)
+
+<small>模型訓練、調整與部署方法查核於 2026-12-16 UTC。</small>

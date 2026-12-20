@@ -4,30 +4,28 @@
 
 > [← 回主路線 README](../README.md)
 
-<!-- freshness: canonical=resources/agent-paradigms.md; verified_on=2026-08-30; scope=tool-identity,surfaces,deployment,security,project-status; max_age_days=90 -->
+<!-- freshness: canonical=resources/agent-paradigms.md; verified_on=2026-12-16; scope=tool-identity,surfaces,deployment,security,project-status; max_age_days=90 -->
 
-同一個工具可以出現在 Terminal、IDE 和 Desktop，也可以接本機或雲端模型。所以不要硬把工具塞進五個互斥「型態」。先問三個問題，會比較不容易混亂。
-
-![Agent 工具的 Identity、Surface 與 Deployment 三條軸](diagrams/agent-tool-axes.png)
+在自己的電腦上開啟助手，檔案內容就一定留在電腦裡嗎？先看助手能讀什麼，再看它把問題送到哪裡。
 
 ## 📌 先分清三條軸
 
 <div align="center" markdown="1">
 
-| 軸 | 五歲也能懂的說法 | 正確問題 |
+| 比較項目 | 先問自己 | 常見選項 |
 |:---|:---|:---|
-| **Identity（身分）** | 這個東西的工作是什麼？ | 它是 Coding Agent、Router、Local Runtime、Framework，還是 Chat Gateway？ |
-| **Surface（操作介面）** | 你從哪扇門跟它說話？ | Terminal、IDE、Desktop、Web、Chat app 或 API？ |
-| **Deployment（部署位置）** | 它的身體放在哪裡？ | 你的電腦、雲端主機、邊緣裝置，還是受管服務？ |
+| **Identity（身分）** | 它能幫你做什麼？ | 它是 Coding Agent、Router、Local Runtime、Framework，還是 Chat Gateway？ |
+| **Surface（操作介面）** | 你在哪裡使用它？ | 終端機、整合開發環境（IDE）、桌面程式、網頁、聊天 App 或程式介面（API）？ |
+| **Deployment（部署位置）** | 它在哪裡執行？ | 你的電腦、雲端主機、邊緣裝置，還是受管服務？ |
 
 </div>
 
-一個產品可以同時有很多 **Surface**，也可以換 **Deployment**。這不會改變它的主要 **Identity**。
+例如，程式助手從終端機換到編輯器，改變的是**操作介面（Surface）**。從雲端模型換成本機模型，改變的是**部署方式（Deployment）**。它的**主要用途（Identity）**仍然是幫你寫程式。
 
 ## 🎯 你會學會什麼
 
 - 分清 OpenCode、Pi、OpenRouter 與 Ollama，不再把它們當同一類。
-- 先選工作身分，再選介面與部署位置。
+- 先決定要做什麼，再選介面與執行位置。
 - 知道「本機」「開源」「有 permission prompt」都不等於安全保證。
 - 把 **Subagent** 當成執行方式，不當成第六種產品。
 
@@ -45,7 +43,9 @@
 
 </div>
 
-最短辨識法：**誰跑模型？誰轉送請求？誰能碰檔案？誰安排多步驟？你從哪裡說話？**
+看圖下方的例子。你可以用 OpenCode 或 Pi 改檔，透過 OpenRouter 選雲端服務，也可以搭配 Ollama 在本機執行模型。選好助手後，還要確認它實際連到哪個模型。
+
+![從左到右，先看工具能做什麼，再看操作介面，最後確認程式和模型各在哪裡執行。](diagrams/agent-tool-axes.png)
 
 ## 🧭 常見工具放在哪裡
 
@@ -56,7 +56,7 @@
 | [OpenCode](https://opencode.ai/docs/) | Coding Agent／Harness | Terminal、Desktop、IDE | OpenCode 程式在本機執行 | 連雲端 Provider 只會送出模型請求，不會把 OpenCode 程式搬到雲端；仍要選模型與 permission |
 | [Pi](https://pi.dev/docs/latest) | Coding Agent／Harness | Terminal、SDK、RPC | 本機 | 這裡的 Pi 不是 Raspberry Pi；它沒有內建 Sandbox |
 | [OpenRouter](https://openrouter.ai/docs/faq) | Router | API | 受管雲端服務 | 它不會自己讀檔或執行命令 |
-| [Ollama](https://ollama.com/) | Local Runtime | CLI、API | 本機、自己的伺服器 | 它不是 Coding Agent；要由 Client／Agent 呼叫 |
+| [Ollama](https://ollama.com/) | Local Runtime | CLI、API | 本機、自己的伺服器或[雲端服務](https://docs.ollama.com/cloud) | 選雲端模型時，請求會送到雲端。若資料不能外傳，先確認模型和連線設定 |
 | [Aider](https://aider.chat/docs/) | Coding Agent／pair programmer | Terminal | 本機 | Git auto-commit／`--no-verify` 行為要先看清楚 |
 | [goose](https://block.github.io/goose/) | Coding／general Agent | CLI、Desktop、API | 本機 | Extension 的權限要分開審查 |
 | [Hermes Agent](https://github.com/NousResearch/hermes-agent) | Agent runtime＋Chat Gateway | CLI、Messaging | 本機或自己的主機 | Chat 入口不等於 24/7、安全或零維護 |
@@ -98,7 +98,8 @@ Hermes Agent 這類工具可以接 Messaging Gateway。你仍要處理主機更�
 
 </details>
 
-## Subagent — 「在 agent runtime 裡再 spawn agent」
+<a id="subagent--在-agent-runtime-裡再-spawn-agent"></a>
+## Subagent：助手怎麼把一部分工作交給另一個助手？
 
 **Subagent（子代理）** 是主 Agent 把一小塊任務交給另一個隔離工作者。它回答的是「工作怎麼分」，不是「產品跑在哪裡」。
 
@@ -151,4 +152,4 @@ Hermes Agent 這類工具可以接 Messaging Gateway。你仍要處理主機更�
 - [ ] 我選工具時先看 Identity，再看 Surface 與 Deployment。
 - [ ] 我知道本機、edge、開源與 permission prompt 都不是安全保證。
 
-<small>工具身分、官方入口、專案狀態與授權查核：2026-08-30 UTC。</small>
+<small>工具身分、官方入口、專案狀態與授權查核：2026-12-16 UTC。</small>

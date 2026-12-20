@@ -2,14 +2,14 @@
 
 > [繁體中文](./glossary.md) | [简体中文](./glossary.zh-Hans.md) | **English**
 
-When an unfamiliar term appears, you do not need to stop reading the whole chapter. Find one plain-language explanation here, then return to the Stage you were working on.
+When you come across an unfamiliar term, look it up here and then return to your exercise.
 
 ## ⚡ Start with these 12 terms
 
-- [**Prompt**](#prompt) — the complete task package you give a model, including the job, data, examples, and limits.
+- [**Prompt**](#prompt) — The instructions you give a model. You can include data, examples and limits along with the task.
 - [**Token**](#token) — a small unit a model uses to split input; usage limits and billing often count it.
 - [**Context Window**](#context-window) — the information space a model can consider together in one call.
-- [**Agent**](#agent) — an AI system that decides what to do next and takes action toward a person's goal, automatically but only within rules and permissions.
+- [**Agent**](#agent) — An AI system that chooses the next step toward your goal and acts within its rules and permissions.
 - [**Tool Use**](#tool-use--function-calling) — the model requests a tool, but the program checks and executes it.
 - [**Agent Loop**](#agent-loop) — the running cycle of deciding, acting, and observing until completion or a stop condition.
 - [**RAG** (Retrieval-Augmented Generation)](#rag-retrieval-augmented-generation) — retrieve evidence first, then give that evidence to the model for an answer.
@@ -132,7 +132,7 @@ A **Context Window** is the token space a model can consider in one call. A larg
 
 ### Prompt
 
-A **Prompt** is the complete task package sent to a model, not only one question. It may include instructions, input data, background, examples, success criteria, and an output format; **Prompt Engineering** designs and tests that package with Evals.
+A **Prompt** tells the model what to do. It can include instructions, input data, background, examples, success criteria and an output format. **Prompt Engineering** involves designing those instructions and testing how well they work through evaluation (Eval).
 
 📍 Details: [Stage 2](../stages/02-prompt-engineering.en.md)
 
@@ -244,9 +244,13 @@ A **Workflow Graph** uses nodes, edges, branches, and state to make a route expl
 
 ## 3. Memory / retrieval / RAG
 
-### Memory — two orthogonal classification axes
+<a id="memory--two-orthogonal-classification-axes" name="user-content-memory--two-orthogonal-classification-axes"></a>
 
-**Memory** saves information in a storage layer for later use. It can be grouped by duration as short-term or long-term, and separately by content as episodic, semantic, or procedural; these are two different axes.
+### Memory — How long should it last? What should it store?
+
+**Memory** lets an assistant save and recall information. Short-term memory may last one chat. Long-term memory can span chats.
+
+A museum lookup is an event (episodic), a preference for brief answers is a fact (semantic), and checking the notice before confirming the time is a routine (procedural). Each can have its own retention period.
 
 ### RAG (Retrieval-Augmented Generation)
 
@@ -316,7 +320,7 @@ A **Handoff** moves a task and the required context from one Agent to another. A
 
 ### Skills / SKILL.md
 
-A **Skill** is an operation card loaded when needed. Under the [Agent Skills specification](https://agentskills.io/specification), a Skill is at least a directory with `SKILL.md` and may also contain scripts, references, and assets; inspect third-party Skills and permissions before installing them.
+A **Skill** supplies instructions on demand. The [Agent Skills specification](https://agentskills.io/specification) requires a folder with `name` and `description` in the `SKILL.md` frontmatter. Check permissions, scripts and supporting files before installing.
 
 ### One-off Prompt
 
@@ -432,7 +436,7 @@ The **Lethal Trifecta** describes an Agent that can read private data, encounter
 
 ### CLI Agent
 
-A **CLI Agent** is an Agent / Harness that reads files, edits files, and runs commands from a terminal. Claude Code, Codex, OpenCode, Pi, Aider, and Gemini CLI fit this identity; the workbench is not the LLM inside it.
+A **CLI Agent** reads files, edits them or runs commands in a terminal within your permissions. Examples include Claude Code, Codex, OpenCode, Pi and Aider. Gemini CLI targets enterprise Code Assist. Individuals can use Antigravity CLI.
 
 ### BYO API Key (Bring Your Own)
 
@@ -452,7 +456,7 @@ A **Hallucination** is content that sounds plausible but lacks reliable support.
 
 ### Frontier Model
 
-A **Frontier Model** is a model near the capability frontier at a particular time, not a permanent roster. Model names, prices, Context, and availability change quickly; use the [official-source table in Stage 1](../stages/01-llm-basics.en.md) for current facts.
+A **Frontier Model** is among the most capable models of its time. Check the ID, price, context and availability in [Stage 1](../stages/01-llm-basics.en.md). Test replacements on the same tasks before retirement.
 
 ### Context Engineering
 
@@ -525,8 +529,8 @@ A **microVM** is a streamlined execution environment that still uses a virtual-m
 
 Changeable product and protocol statements above use official documentation; research terms link to original papers. Current model, price, and Context tables live in Stage 1 instead of being copied here.
 
-<small>Official links, product identities, and model lifecycle checked: 2026-08-31 UTC.</small>
+<small>Official links, product identities, and model lifecycle checked: 2026-12-16 UTC.</small>
 
-<!-- freshness: canonical=resources/glossary.md; verified_on=2026-08-31; scope=protocols,product-identities,terminology,official-links,model-lifecycle; max_age_days=90 -->
+<!-- freshness: canonical=resources/glossary.md; verified_on=2026-12-16; scope=protocols,product-identities,terminology,official-links,model-lifecycle; max_age_days=90 -->
 
 </details>

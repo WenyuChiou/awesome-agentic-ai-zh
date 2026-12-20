@@ -7,6 +7,7 @@ from datetime import date
 from html import unescape
 from pathlib import Path
 
+import markdown
 import pytest
 
 
@@ -303,12 +304,14 @@ PI_NO_BUILT_IN_SANDBOX = {
     "zh-Hans": "没有内置 sandbox，需自行隔离",
 }
 
+PERSONAL_HEADING = '## <img class="course-symbol" src="../resources/ui/course/everyday-users.webp" width="28" height="28" alt="">'
+
 VISIBLE_LANDMARKS = {
     "researcher": ("## 📌", "## 🎯", "## 🧩", "## 🛠", "## 📚", "## 📖", "## ⭐", "## ✅"),
     "developer": ("## 📌", "## 🎯", "## 🧩", "## 🛠", "## 📚", "## 📖", "## ⭐", "## ✅"),
     "teacher": ("## 📌", "## 🎯", "## 🧩", "## 🛡", "## 🛠", "## 📚", "## ⭐", "## ✅"),
     "knowledge-worker": ("## 📌", "## 🎯", "## 🧩", "## 🛠", "## 📚", "## 📖", "## ⭐", "## ✅"),
-    "everyday-user": ("## 📌", "## 🎯", "## 🧩", "## 🛠", "## 🚪", "## 🧑", "## 📖", "## ⭐", "## ✅"),
+    "everyday-user": ("## 📌", "## 🎯", "## 🧩", "## 🛠", "## 🚪", PERSONAL_HEADING, "## 📖", "## ⭐", "## ✅"),
 }
 
 RESOURCE_STATUS = {
@@ -340,7 +343,7 @@ RESOURCE_STATUS = {
     "https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent": "commercial",
     "https://github.com/anomalyco/opencode": "active",
     "https://github.com/earendil-works/pi": "active",
-    "https://github.com/Aider-AI/aider": "active",
+    "https://github.com/Aider-AI/aider": "usable",
     "https://github.com/aaif-goose/goose": "active",
     "https://cursor.com/docs": "commercial",
     "https://github.com/cline/cline": "active",
@@ -577,13 +580,13 @@ DEVELOPER_ROW_FACTS = {
 FRESHNESS = {
     "researcher": (
         "<!-- freshness: canonical=branches/for-researcher.md; "
-        "verified_on=2026-08-29; "
+        "verified_on=2026-12-16; "
         "scope=research-tools,citations,privacy,reproducibility,project-status; "
         "max_age_days=90 -->"
     ),
     "developer": (
         "<!-- freshness: canonical=branches/for-developer.md; "
-        "verified_on=2026-08-29; "
+        "verified_on=2026-12-16; "
         "scope=coding-agents,tool-identity,permissions,sandboxing,project-status; "
         "max_age_days=90 -->"
     ),
@@ -1050,7 +1053,8 @@ def test_knowledge_worker_page_drops_stale_counts_unsafe_defaults_and_archived_f
 @pytest.mark.parametrize("locale", ("zh-TW", "en", "zh-Hans"))
 def test_everyday_user_first_exercise_is_copyable_grounded_and_does_not_act(locale: str) -> None:
     visible = _without_details(PAGES["everyday-user"][locale].read_text(encoding="utf-8"))
-    exercise = visible[visible.index("## 🛠"):visible.index("## 🚪")]
+    # Copyable examples wrap at phrase boundaries on narrow screens.
+    exercise = " ".join(visible[visible.index("## 🛠"):visible.index("## 🚪")].split())
     localized = {
         "zh-TW": ("虛構", "只能使用來源訊息裡的事實", "不要猜", "不要替我傳送"),
         "en": ("fictional", "Use only facts in the source message", "Do not guess", "Do not send"),
@@ -1058,21 +1062,162 @@ def test_everyday_user_first_exercise_is_copyable_grounded_and_does_not_act(loca
     }[locale]
     for token in (*localized, "Draft", "Facts copied", "Needs confirmation"):
         assert token.casefold() in exercise.casefold(), (locale, token)
-    assert "9 月 12 日" in exercise or "September 12" in exercise or "9 月 12 日" in exercise
+    assert ("September 12" if locale == "en" else "9 月 12 日") in exercise
 
 
 @pytest.mark.parametrize("locale", ("zh-TW", "en", "zh-Hans"))
-def test_everyday_user_uses_four_job_based_doors_not_an_upgrade_ladder(locale: str) -> None:
+def test_app_task_stands_alone_and_hands_the_same_example_to_a1(locale: str) -> None:
+    page = PAGES["everyday-user"][locale]
+    text = _without_details(page.read_text(encoding="utf-8"))
+    suffix = "" if locale == "zh-TW" else f".{locale}"
+    cli = ROOT / f"tracks/cli/A1-cli-intro{suffix}.md"
+    visible = _without_details(cli.read_text(encoding="utf-8"))
+    exercise = text.split("## 🛠", 1)[1].split("## 🚪", 1)[0]
+    personal = text.split(PERSONAL_HEADING, 1)[1].split("## 📖", 1)[0]
+    assert text.count('id="reminder-practice"') == 1
+    assert "](#reminder-practice)" in personal
+    assert f"](../tracks/cli/{cli.name})" in exercise
+    assert f"](../../branches/{page.name}#reminder-practice)" in visible
+    app = visible.split("## 📌", 1)[0]
+    (prompt,) = re.findall(r"```text\n(.*?)\n```", app, re.S)
+    assert "meeting-copy.txt" not in app
+    assert f"](../../branches/{page.name}#agent-permissions)" in app
+    assert f"](A2-cli-workflow{suffix}.md#style-practice)" in app
+    assert "](#practice-copy)" in app and "](#choose-cli)" in app
+    first = visible.split('id="practice-copy"', 1)[1].split('id="cli-1"', 1)[0]
+    consent = visible.split('id="cli-1"', 1)[1].split('id="cli-2"', 1)[0]
+    source, plan = re.findall(r"```text\n(.*?)\n```", first, re.S)
+    assert prompt.startswith(source + "\n")
+    assert len(source.splitlines()) == 2 and "15:00" in source.splitlines()[1]
+    correction = {
+        "zh-TW": "星期五前交稿，時間待確認。",
+        "zh-Hans": "星期五前交稿，时间待确认。",
+        "en": "Due by Friday. Time unknown.",
+    }[locale]
+    assert correction in app.split("```", 2)[2] and correction in consent
+    assert "meeting-copy.txt" in plan and "meeting-copy.txt" in consent
+    terms = {
+        "zh-TW": ("星期五", "海報"),
+        "zh-Hans": ("星期五", "海报"),
+        "en": ("Friday", "poster"),
+    }[locale]
+    for term in terms:
+        assert term in exercise and term in source
+    assert "15:00" in consent and "```text" in consent
+
+
+@pytest.mark.parametrize("locale", ("zh-TW", "en", "zh-Hans"))
+def test_app_learner_can_practice_and_return_without_a_cli(locale: str) -> None:
+    page = PAGES["everyday-user"][locale]
+    suffix = "" if locale == "zh-TW" else f".{locale}"
+    a2 = ROOT / f"tracks/cli/A2-cli-workflow{suffix}.md"
+    personal = _personal_agent_section(locale)
+    example = personal.split("```text", 1)[1].split("```", 1)[0]
+    assert "14:00–15:00" in example and "14:30–16:00" in example
+    assert "14:30–15:00" in personal and "15:30–16:00" in personal
+    lesson = personal.split('id="learn-from-source"', 1)[1]
+    assert "https://github.com/f/prompts.chat" in lesson
+    assert f"](../tracks/cli/{a2.name}#style-practice)" in lesson
+    visible = _without_details(a2.read_text(encoding="utf-8"))
+    style = visible.split('id="style-practice"', 1)[1].split('id="cli-5"', 1)[0]
+    prompt = style.split("```text", 1)[1].split("```", 1)[0]
+    assert prompt.count("10:00") == 1
+    assert ("Friday" if locale == "en" else "星期五") in prompt
+    assert "https://learn.chatgpt.com/docs/personalize" in style
+    assert f"](../../branches/{page.name}#learn-from-source)" in style
+
+
+@pytest.mark.parametrize("suffix", ("", ".zh-Hans", ".en"))
+def test_a2_reuses_a1_and_changes_only_the_deadline(suffix: str) -> None:
+    def lesson(stem: str) -> str:
+        page = ROOT / f"tracks/cli/{stem}{suffix}.md"
+        return _without_details(page.read_text(encoding="utf-8"))
+
+    a2 = lesson("A2-cli-workflow")
+    first = a2.split('id="style-practice"', 1)[1].split("## 🧩", 1)[0]
+    source = {
+        "": "小安：星期五前交海報草稿。",
+        ".zh-Hans": "小安：星期五前交海报草稿。",
+        ".en": "An: poster draft by Friday.",
+    }[suffix]
+    assert source in lesson("A1-cli-intro") and source in first.split("```text")[1].split("```")[0]
+
+    rules, skill = a2.split('id="cli-5"', 1)[1].split('id="cli-6"', 1)
+    card, missing, given = re.findall(r"```text\n(.+?)\n```", rules, re.S)
+    deadline, timed, poster = (
+        ("by Friday", "Friday at 10:00", "poster") if suffix == ".en"
+        else ("星期五前交", "星期五 10:00 交", "海报" if suffix else "海報")
+    )
+    assert "10:00" not in card and poster in missing
+    assert missing.count(deadline) == 1 and missing.replace(deadline, timed) == given
+    assert re.findall(r"\d{1,2}:\d{2}", missing) == ["14:00"]
+    skill = skill.split('id="cli-7"', 1)[0]
+    assert "name: review-changes" in skill and "](handout.md)" in skill
+    assert "git status --short" in skill and "git diff --no-ext-diff HEAD" in skill
+    assert "Test-Path -LiteralPath ./handout.md -PathType Leaf" in skill
+    assert "test -f ./handout.md" in skill
+
+
+@pytest.mark.parametrize("suffix", ("", ".en", ".zh-Hans"))
+def test_track_a_handoff_uses_real_files_and_two_different_comparisons(suffix: str) -> None:
+    def visible(stem: str) -> str:
+        return _without_details((ROOT / f"{stem}{suffix}.md").read_text(encoding="utf-8"))
+
+    stage = visible("stages/05-claude-code-ecosystem")
+    for target in ("track-a-practice", "track-a-start", "track-a-check"):
+        assert f"](#{target})" in stage and f'id="{target}"' in stage
+    assert f"../examples/stage-5/tool-calling-tutor/README{suffix}.md" in stage
+    checks = stage.split('id="track-a-check"', 1)[1]
+    assert f"../tracks/cli/A3-cli-production{suffix}.md" in checks.split("5.5–5.8", 1)[0]
+
+    a3 = visible("tracks/cli/A3-cli-production")
+    # CLI-9 confines a single tool. CLI-10 reports in Actions, without a comment job.
+    overview = a3.split('id="cli-9"', 1)[0]
+    tool, summary = {
+        "": ("讀檔工具", "執行摘要"),
+        ".zh-Hans": ("读文件的工具", "运行摘要"),
+        ".en": ("file-reading tool", "job summary"),
+    }[suffix]
+    goals = overview.split("## 🧩", 1)[0]
+    assert tool in goals
+    ci_definition = next(
+        line for line in overview.splitlines()
+        if line.startswith("- **") and "Continuous Integration" in line
+    )
+    assert summary in ci_definition
+    files = a3.split('id="cli-9"', 1)[1].split('id="cli-10"', 1)[0]
+    assert all(item in files for item in ("--read-only", "--confine-roots", "outside.txt", "hello.txt"))
+    assert "mkdir -p" not in files and "-Force" not in files
+    pr = a3.split('id="cli-10"', 1)[1].split('id="cli-11"', 1)[0]
+    assert "contents: read" in pr and "git diff HEAD" in pr
+    assert "types: [opened, synchronize]" in pr and "openai/codex-action" in pr
+    assert "id-token: write" not in pr
+    assert pr.index("](handout.md)") < pr.index("](notes.md)")
+    assert f"../../CAPSTONE{suffix}.md#track-a-project" in a3
+    capstone = visible("CAPSTONE").split('id="track-a-project"', 1)[1]
+    assert f"tracks/cli/A3-cli-production{suffix}.md#cli-10" in capstone
+
+
+@pytest.mark.parametrize("locale", ("zh-TW", "en", "zh-Hans"))
+def test_everyday_user_chooses_among_four_tools_by_task(locale: str) -> None:
     text = PAGES["everyday-user"][locale].read_text(encoding="utf-8")
     visible = _without_details(text)
     for term in ("Chat surface", "App／Connector", "CLI Agent", "Local LLM／Runtime"):
         assert term in visible
-    not_levels = {
-        "zh-TW": "這四扇門不是等級",
-        "en": "These four doors are not levels",
-        "zh-Hans": "这四扇门不是等级",
+    choice_by_task = {
+        "zh-TW": "按需要選一種就好",
+        "en": "Pick the tool that fits the job",
+        "zh-Hans": "按需要选一种就好",
     }[locale]
-    assert not_levels in visible
+    assert choice_by_task in visible
+    # A closing punctuation mark before ** and a CJK letter after it leave
+    # visible asterisks in GitHub Markdown. Keep the comparison narrow too.
+    model = next(line for line in visible.splitlines() if "Large Language Model" in line or "large language model (LLM)" in line)
+    assert not re.search(r"）\*\*[\u4e00-\u9fff]", model)
+    entries = re.findall(r'<div class="reader-route-table"[^>]*>(.*?)</table>', visible, re.S)
+    assert len(entries) == 2
+    for section in entries:
+        assert section.count("<th>") == 2 and section.count("<td>") == 4
     assert "Tier 0" not in visible and "Tier 1" not in visible
     assert "Tier 2" not in visible and "Tier 3" not in visible
     for url in EVERYDAY_USER_REQUIRED_READING_URLS:
@@ -1081,7 +1226,7 @@ def test_everyday_user_uses_four_job_based_doors_not_an_upgrade_ladder(locale: s
 
 def _personal_agent_section(locale: str) -> str:
     visible = _without_details(PAGES["everyday-user"][locale].read_text(encoding="utf-8"))
-    return visible[visible.index("## 🧑"):visible.index("## 📖")]
+    return visible[visible.index(PERSONAL_HEADING):visible.index("## 📖")]
 
 
 def _personal_agent_details(locale: str) -> str:
@@ -1620,6 +1765,17 @@ def test_public_access_is_not_treated_as_upload_permission() -> None:
         assert forbidden[locale] not in text
 
 
+@pytest.mark.parametrize("page", PAGES["developer"].values(), ids=PAGES["developer"])
+def test_developer_rollback_note_is_outside_the_table(page: Path) -> None:
+    text = page.read_text(encoding="utf-8")
+    section = text[text.rindex("<details"):]
+    html = markdown.markdown(section, extensions=["tables", "md_in_html"])
+    table, end, note = html.partition("</table>")
+    assert end and "<tbody>" in table
+    assert "<code>git status</code>" not in table
+    assert re.search(r"<p>[^<]*<code>git status</code>", note)
+
+
 def test_developer_identity_and_surface_are_separate_axes() -> None:
     for page in PAGES["developer"].values():
         text = page.read_text(encoding="utf-8")
@@ -1669,11 +1825,13 @@ def test_role_pages_drop_known_stale_or_unsafe_claims(page: Path) -> None:
         '""',
         "“”",
     )
-    assert not any(token in text for token in forbidden)
+    # A decorative image has an empty alt attribute, not stray quotation marks.
+    prose = text.replace(PERSONAL_HEADING, "##")
+    assert not any(token in prose for token in forbidden)
 
 
 def _assert_new_personal_agent_english_sentences_fit_written_style(text: str) -> None:
-    start = text.index("## 🧑 Personal Agent")
+    start = text.index(PERSONAL_HEADING + " Personal Agent")
     end = text.index('<a id="required-reading">', start)
     intro_start = text.index("The stars are this project's")
     intro_end = text.index("\n\n", intro_start)
@@ -1714,3 +1872,96 @@ def test_resource_lookup_does_not_confuse_a_chooser_with_its_catalog() -> None:
     assert "Pick this" not in _resource_table(text, target)
     with pytest.raises(AssertionError):
         _row_for_url(chooser + catalog.replace(target, "https://example.com/other"), target)
+
+
+@pytest.mark.parametrize("suffix", ["", ".zh-Hans", ".en"])
+def test_track_a_handout_has_a_fresh_start_and_two_reports(suffix: str) -> None:
+    def lesson(stem: str) -> str:
+        return (ROOT / f"{stem}{suffix}.md").read_text(encoding="utf-8")
+
+    a2 = lesson("tracks/cli/A2-cli-workflow")
+    assert "workflow" in _without_details(a2).lower().split("## 📌")[0].split("## 🧩")[1]
+    recipe, when = {
+        "": ("食譜", "需要時"),
+        ".zh-Hans": ("菜谱", "需要时"),
+        ".en": ("recipe", "when needed"),
+    }[suffix]
+    card = next(line for line in a2.splitlines() if line.startswith("- **Skill"))
+    assert recipe in card and when in card
+    setup = a2.split('id="cli-6"', 1)[1].split("/skills/review-changes/", 1)[0]
+    assert setup.index("git --version") < setup.index("git init") < setup.index("git commit")
+    assert "git add -- README.md" in setup
+    stage5 = lesson("stages/05-claude-code-ecosystem")
+    assert "```text\n.claude/hooks/events.jsonl\n```" in stage5
+
+    a3 = lesson("tracks/cli/A3-cli-production")
+    visible = _without_details(a3)
+    prompt = visible.split("## 📌")[0].split("```text\n")[1].split("```")[0]
+    assert prompt.index("[Handout](handout.md)") < prompt.index("[Handout](notes.md)")
+    assert "README.md" in prompt
+    assert "Resolve-Path" in a3 and "pwd" in a3
+    first_step = visible.split('id="cli-10"', 1)[1].split('id="cli-11"', 1)[0]
+    assert "../../resources/examples/handout.yml" in first_step
+    assert ".github/workflows/handout.yml" in first_step
+    assert first_step.index("handout.yml") < first_step.index("codex-action")
+    assert "```text" not in first_step
+    example = (ROOT / "resources/examples/handout.yml").read_text(encoding="utf-8")
+    assert example == a3.split("```yaml\n")[1].split("```")[0]
+    assert "BASH_ARGV0" in visible
+    finish = visible.split("## ✅", 1)[1]
+    for expected in ("hello from A3", "MISSING handout.md", "FOUND notes.md"):
+        assert expected in finish
+    setup_blocks = re.findall(r"```(?:powershell|bash)\n(.*?)\n```", a3, re.S)
+    assert len(setup_blocks) == 4
+    for installer, block in zip(("npm.cmd install", "npm install"), setup_blocks[2:], strict=True):
+        assert installer in block and "--ignore-scripts" in block
+        assert "@modelcontextprotocol" in block and "/server-filesystem" in block
+        assert "$pkg@2.5.0" in block and "dist/index.js" in block
+        assert block.index(installer) < block.index('node "$entry"') < block.index("--read-only")
+        assert '--confine-roots "$root"' in block and "mcp-server-filesystem" not in block
+    repeat = visible.split('id="cli-12"', 1)[1].split("\n## ", 1)[0]
+    assert repeat.index("git add -- notes.md") < repeat.index("SKILL.md") < repeat.index("[Handout](handout.md)")
+    assert "skills/review-changes/SKILL.md" not in repeat
+    for label in ("Actions", "Handout check", "Summary", "MISSING", "FOUND", "UNCHECKED"):
+        assert label in visible
+    canonical = (ROOT / "tracks/cli/A3-cli-production.md").read_text(encoding="utf-8")
+    assert a3.split("```yaml\n")[1].split("```")[0] == canonical.split("```yaml\n")[1].split("```")[0]
+
+
+def test_handout_demo_reports_only_fixed_examples(tmp_path: Path) -> None:
+    import hashlib
+    import os
+    import subprocess
+    import sys
+
+    import yaml
+
+    source = (ROOT / "tracks/cli/A3-cli-production.md").read_text(encoding="utf-8")
+    workflow = yaml.load(source.split("```yaml\n")[1].split("```")[0], Loader=yaml.BaseLoader)
+    assert workflow["on"] == {"pull_request": {"types": ["opened", "synchronize"]}}
+    assert workflow["permissions"] == {"contents": "read"}
+    checkout, check = workflow["jobs"]["handout"]["steps"]
+    assert re.fullmatch(r"actions/checkout@[0-9a-f]{40}", checkout["uses"])
+    assert checkout["with"] == {
+        "ref": "${{ github.event.pull_request.head.sha }}",
+        "persist-credentials": "false",
+    }
+    assert check["shell"] == "python -I {0}"
+    # Review the embedded program before executing a changed lesson.
+    assert hashlib.sha256(check["run"].encode()).hexdigest() == "41dd0972475914f077702845ba92f366c71399f2caf77ace1148d45d987f9e31"
+    report = tmp_path / "summary"
+    env = {**os.environ, "GITHUB_STEP_SUMMARY": str(report)}
+    (tmp_path / "notes.md").write_text("demo", encoding="utf-8")
+    guide = tmp_path / "README.md"
+    for lines, expected in [
+        ("[Handout](handout.md)", "MISSING handout.md"),
+        ("[Handout](notes.md)", "FOUND notes.md"),
+        ("[Handout](other.md)", "UNCHECKED"),
+        ("[Handout](handout.md)\n[Handout](notes.md)", "UNCHECKED"),
+        ("No links", "UNCHECKED"),
+    ]:
+        guide.write_text(lines, encoding="utf-8")
+        report.unlink(missing_ok=True)
+        subprocess.run([sys.executable, "-I", "-c", check["run"]], cwd=tmp_path, env=env, check=True, timeout=10)
+        assert report.read_text(encoding="utf-8").splitlines() == [expected]
+        assert guide.read_text(encoding="utf-8") == lines

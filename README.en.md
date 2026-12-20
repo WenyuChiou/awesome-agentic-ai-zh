@@ -4,18 +4,14 @@
 
 <div align="center" markdown="1">
 
-![Stages 0–2 are shared. Use an existing agent on Track A or build your own on Track B. The five role paths are optional.](resources/diagrams/banner.en.svg)
+![Try a personal agent app on Track A. Start with Stages 0–2 for the terminal or to build an agent on Track B. You can also start by role.](resources/diagrams/banner.en.svg)
 
 # awesome-agentic-ai-zh
 
-**🤖 One map from “what is an AI agent?” to “I can build a reliable system.”**
-
-**Pick a route, then walk it one step at a time. Concepts, exercises, and resources are already in order.**
+**A beginner’s roadmap to AI agents.**
 
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat)](LICENSE)
-[![zh-TW](https://img.shields.io/badge/語言-繁體中文-red?style=flat)](README.md)
-[![zh-Hans](https://img.shields.io/badge/語言-简体中文-orange?style=flat)](README.zh-Hans.md)
-[![EN](https://img.shields.io/badge/lang-English-blue?style=flat)](README.en.md)
+[![zh-TW](https://img.shields.io/badge/語言-繁體中文-red?style=flat)](README.md) [![zh-Hans](https://img.shields.io/badge/語言-简体中文-orange?style=flat)](README.zh-Hans.md) [![EN](https://img.shields.io/badge/lang-English-blue?style=flat)](README.en.md)
 ![GitHub stars](https://img.shields.io/github/stars/WenyuChiou/awesome-agentic-ai-zh?style=flat&logo=github)
 [![Docs site](https://img.shields.io/badge/線上閱讀-立即開始-2ea44f?style=flat)](https://wenyuchiou.github.io/awesome-agentic-ai-zh/)
 
@@ -23,50 +19,51 @@
 
 </div>
 
-> 📱 On a phone, read the [docs site](https://wenyuchiou.github.io/awesome-agentic-ai-zh/).
+> <img class="course-symbol" src="resources/ui/course/interface.webp" width="28" height="28" alt=""> On a phone, read the [docs site](https://wenyuchiou.github.io/awesome-agentic-ai-zh/).
 
-## 🎯 What does this map help you do?
+<a id="-what-does-this-map-help-you-do"></a><a id="what-does-this-map-help-you-do"></a>
+<a id="-how-to-use-this-roadmap"></a>
+## <img class="course-symbol" src="resources/ui/course/goal.webp" width="28" height="28" alt=""> What will you learn?
 
-An **AI Agent** is an AI system that can work toward your goal on its own, within the limits you set.
+Learn to use or build an **AI Agent**. Each chapter explains one idea in plain language. Then try an exercise.
 
-Start from scratch and learn to **use an existing AI agent to get work done** or **build your own**.
+Explore [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-projects) or take a [**free course**](resources/courses.en.md) online to solve problems at work or at home.
 
-## 🚀 Start now
+<a id="-start-now"></a>
+## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" alt=""> Start now
 
-Do you want to use an existing AI agent or build your own?
+**Use an AI agent or build your own?**
 
-<div class="reader-route-table" role="region" tabindex="0" aria-label="Do you want to use an existing AI agent or build your own?">
+<div class="reader-route-table" role="region" tabindex="0" aria-label="Your choice">
 <table align="center">
-<thead><tr><th scope="col">Track</th><th scope="col">What do you want to do?</th><th scope="col">Start here</th></tr></thead>
+<thead><tr><th scope="col" width="130">Your choice</th><th scope="col">First step</th></tr></thead>
 <tbody>
-<tr><td><strong>Track A · Use an agent</strong></td><td>Use an agent to organize documents and make a to-do list.</td><td><a href="branches/for-everyday-users.en.md#-personal-agents-define-the-goal-and-boundaries-first">Meet personal agents</a></td></tr>
-<tr><td><strong>Track B · Build an agent</strong></td><td>Connect your tools and data so the agent can follow your workflow or your team’s.</td><td><a href="stages/01-llm-basics.en.md">Explore language models</a></td></tr>
+<tr><td><strong>A · Use one</strong></td><td>Use an app like <a href="https://muse.ai/">Meta Muse</a> to <a href="branches/for-everyday-users.en.md#-first-exercise-turn-a-fictional-message-into-a-checkable-reminder">draft a reminder from a message</a> (no code).</td></tr>
+<tr><td><strong>B · Build one</strong></td><td>New to coding a workflow? <a href="stages/00-foundations.en.md#expense-practice">Make an expense tracker in Stage 0</a>. Know Python? In <a href="stages/01-llm-basics.en.md">Stage 1</a>, ask a model a question in code.</td></tr>
 </tbody>
 </table>
 </div>
 
-- Want to try it now? [Turn a message into a draft reminder](branches/for-everyday-users.en.md#-first-exercise-turn-a-fictional-message-into-a-checkable-reminder). No coding needed.
-- New to AI agents? [Learn about language models (LLMs) in Stage 1](stages/01-llm-basics.en.md).
-- New to Python, Git, or APIs? Start at [Stage 0](stages/00-foundations.en.md) and [read public data with Python](stages/00-foundations.en.md#first-local-exercise).
-- Want to use an agent in your terminal (CLI Agent) or call a model from your code via an API? See the [setup guide](resources/setup-guide.en.md).
+- [Run the Stage 0 Python example](stages/00-foundations.en.md#first-local-exercise).
+- [Ask AI for a study plan that fits your schedule.](resources/study-plan.en.md)
 
 <details markdown="1">
-<summary>💻 Expand: clone it to your machine</summary>
+<summary><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" alt=""> Expand: clone it to your machine</summary>
 
 ```powershell
 git clone https://github.com/WenyuChiou/awesome-agentic-ai-zh.git
 cd awesome-agentic-ai-zh
 ```
 
-Then open `stages/00-foundations.en.md`, or jump to your first stop above.
-
 </details>
 
 <a id="stage-0-through-stage-8-plus-the-stage-75-reading-stop"></a>
-## 🗺️ Course map
+<a id="-course-map"></a>
+## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" alt=""> Course map
 
-- Want to try something first? [Pick one of five exercises](#keep-going-by-who-you-are).
-- Prefer to follow the course? Start with **Stages 0–2**, then choose a track. Already comfortable with Python, Git, and APIs? Go straight to the Stage 0 self-check.
+Give an **AI Agent** a goal. It chooses the next step, uses tools as needed and checks the result. It can keep going, try another approach or stop and ask. With permission only to read your calendar, it can find a meeting time but can’t send invites.
+
+Track A has two starting points. [Check a reminder](branches/for-everyday-users.en.md#reminder-practice) in a chat app or [pick a task](#choose-an-exercise-for-work-or-home). For terminal lessons or building a tool on Track B, start with Stages 0–2. Know Python and Git? Try the Stage 0 self-check.
 
 ### Shared foundations: Stages 0–2
 
@@ -74,29 +71,35 @@ Then open `stages/00-foundations.en.md`, or jump to your first stop above.
 <table align="center">
 <thead><tr><th scope="col" width="260">Stage</th><th scope="col">Question</th><th scope="col">What you’ll do</th></tr></thead>
 <tbody>
-<tr><td><strong>0</strong> · <a href="stages/00-foundations.en.md">Foundations</a></td><td>How many followers does a GitHub account have?</td><td>Read JSON (JavaScript Object Notation) data in Python and save the program with Git</td></tr>
-<tr><td><strong>1</strong> · <a href="stages/01-llm-basics.en.md">LLM fundamentals</a></td><td>How does a model answer a question?</td><td>Pick a local or cloud model and ask it a question from your program</td></tr>
-<tr><td><strong>2</strong> · <a href="stages/02-prompt-engineering.en.md">Prompt design</a></td><td>Do examples improve accuracy?</td><td>Ask the same question with and without examples. Try step-by-step reasoning with CoT (Chain-of-Thought)</td></tr>
+<tr><td><strong>0</strong> · <a href="stages/00-foundations.en.md">Foundations</a></td><td>Does the total change when you edit lunch?</td><td>Check the total. Optional: read JavaScript Object Notation (JSON) with Python and save with Git.</td></tr>
+<tr><td><strong>1</strong> · <a href="stages/01-llm-basics.en.md">Language models</a></td><td>How does a model answer a question?</td><td>Pick a local or cloud model and ask it a question from your program</td></tr>
+<tr><td><strong>2</strong> · <a href="stages/02-prompt-engineering.en.md">Prompt design</a></td><td>Do examples improve accuracy?</td><td>Try the same question with and without an example. Then try step-by-step reasoning with Chain-of-Thought (CoT)</td></tr>
 </tbody>
 </table>
 </div>
 
-### Track A: get work done with a CLI agent
+<a id="track-a-get-work-done-with-a-cli-agent"></a>
+### Track A: use an existing agent
+
+- **Try the app.** A friend texts, “Poster due by Friday.” Ask for a reminder. Does it flag the missing time? Is it unsent? [Check permissions before connecting a calendar.](branches/for-everyday-users.en.md#agent-permissions)
+- **Editing files?** After Stages 0–2, [edit a line and undo it in A1 using the command-line interface (CLI)](tracks/cli/A1-cli-intro.en.md).
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track A route comparison">
 <table align="center">
 <thead><tr><th scope="col" width="260">Order</th><th scope="col">Question</th><th scope="col">What you’ll do</th></tr></thead>
 <tbody>
-<tr><td><strong>A1</strong> · <a href="tracks/cli/A1-cli-intro.en.md">Pick a CLI agent</a></td><td>Can I let it edit a file safely?</td><td>Have it read the file, change one line, and check that you can undo the edit</td></tr>
+<tr><td><strong>A1</strong> · <a href="tracks/cli/A1-cli-intro.en.md">Pick a CLI agent</a></td><td>How do I undo a mistake?</td><td>Have it read the file, change one line, and check that you can undo the edit</td></tr>
 <tr><td><strong>A2</strong> · <a href="tracks/cli/A2-cli-workflow.en.md">Build a repeatable process</a></td><td>Do I have to repeat the rules?</td><td>Save the rules in the project and try another task</td></tr>
 <tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.en.md">Claude Code ecosystem</a></td><td>How can it follow a set of steps?</td><td>Write a <strong>Skill</strong> like a recipe. Start with 5.1–5.4. Sections 5.5–5.8 are optional</td></tr>
 <tr><td><strong>A3</strong> · <a href="tracks/cli/A3-cli-production.en.md">Plug into real work</a></td><td>Can it check files without editing them?</td><td>Give it read-only access and see what it checked</td></tr>
-<tr><td><strong>8</strong> · <a href="stages/08-agent-interfaces.en.md">Agent interfaces</a></td><td>Can it use a browser?</td><td>Ask it to open a specific demo page and verify the address</td></tr>
+<tr><td><strong>8</strong> · <a href="stages/08-agent-interfaces.en.md">Agent interfaces (optional)</a></td><td>Can it use a browser?</td><td>Ask it to open a specific demo page and verify the address</td></tr>
 </tbody>
 </table>
 </div>
 
 ### Track B: build an agent from scratch
+
+Your agent checks the temperature, drafts an alert and waits for your OK to send it. That’s a **workflow**.
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track B route comparison">
 <table align="center">
@@ -104,10 +107,10 @@ Then open `stages/00-foundations.en.md`, or jump to your first stop above.
 <tbody>
 <tr><td><strong>3</strong> · <a href="stages/03-tool-use-and-hello-agent.en.md">Tool Use &amp; Your First Agent Loop</a></td><td>What’s the temperature in Taipei?</td><td>Validate the city name before checking the weather. Limit the number of attempts</td></tr>
 <tr><td><strong>4</strong> · <a href="stages/04-agent-frameworks.en.md">Workflow Graphs &amp; Agent Frameworks</a></td><td>Does the draft need research?</td><td>Map two paths in a framework. Either look up facts first or draft directly. Pause both for human review</td></tr>
-<tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.en.md">Claude Code ecosystem</a></td><td>Can I add my own tool?</td><td>Connect it via <strong>MCP</strong> and limit what it can do</td></tr>
-<tr><td><strong>6</strong> · <a href="stages/06-memory-rag.en.md">Memory and document search</a></td><td>How can it back up an answer?</td><td>Find documents first, then answer from them. This is <strong>RAG</strong> (Retrieval-Augmented Generation)</td></tr>
+<tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.en.md">Claude Code ecosystem</a></td><td>Can I add my own tool?</td><td>Connect a tool using the Model Context Protocol (<strong>MCP</strong>). Enable only the functions you need</td></tr>
+<tr><td><strong>6</strong> · <a href="stages/06-memory-rag.en.md">Memory and document search</a></td><td>When does it open on Tuesday? Where did you find that?</td><td>Find the opening hours in a notice and use it to answer. This is Retrieval-Augmented Generation (<strong>RAG</strong>)</td></tr>
 <tr><td><strong>7</strong> · <a href="stages/07-multi-agent-production.en.md">Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable</a></td><td>Can it send the summary right away?</td><td>Check the content (<strong>Eval</strong>), get approval before sending, and resume after interruptions</td></tr>
-<tr><td><strong>7.5</strong> · <a href="stages/07.5-advanced-agentic-concepts.en.md">Advanced design</a></td><td>Does an extra check help?</td><td>Compare errors on the same cases before and after adding the check</td></tr>
+<tr><td><strong>7.5</strong> · <a href="stages/07.5-advanced-agentic-concepts.en.md">Advanced design (optional)</a></td><td>Does an extra check help?</td><td>Compare errors on the same cases before and after adding the check</td></tr>
 <tr><td><strong>8</strong> · <a href="stages/08-agent-interfaces.en.md">Agent interfaces</a></td><td>How can it avoid clicking the wrong button?</td><td>Check the page and the action against your rules before acting</td></tr>
 </tbody>
 </table>
@@ -115,34 +118,36 @@ Then open `stages/00-foundations.en.md`, or jump to your first stop above.
 
 **When can I start the [Capstone](CAPSTONE.en.md)?** · [Track your progress](PROGRESS.en.md)
 
-- **Track A** requires the self-checks for the shared foundations, A1, A2, the core of Stage 5, and A3. Stage 8 is recommended.
-- **Track B** requires every self-check from Stage 0 through Stage 8, including Stage 7.5.
+- **Track A** [Compare quotes for a weekly report](CAPSTONE.en.md#track-a-project) after checking an app reminder or completing Stages 0–2, A1, A2, core Stage 5 and A3 in a terminal. Stage 8 is recommended for browser use. It’s optional.
+- **Track B** Pass the core Stage 0–8 self-checks, then [build a price comparison tool](CAPSTONE.en.md#track-b-project). Stage 7.5 is optional.
 
 <details markdown="1">
-<summary>🔎 A weather example to explain the terms</summary>
+<summary><img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" alt=""> A weather example to explain the terms</summary>
 
 - Stage 2 · “Check the temperature in Taipei in Celsius” is your instruction (**Prompt**). Give no examples (Zero-Shot), one (One-Shot), or several (Few-Shot).
 - Stage 3 · Make a request, read the result, and decide whether to continue. That’s an **Agent Loop**.
-- Stage 4 first explains the **Workflow Graph**, then uses a framework to build it. If the city is given, look it up. Otherwise, ask first.
+- Stage 4 · Draw the **Workflow Graph** first, then build it with a framework. If you know the city, check the weather. Otherwise, ask which city.
 - Stage 5 · The tools and rules are part of the environment the agent works in (**Harness**).
 - Stage 6 · Choosing what the model needs now is **Context Engineering**. Use long-term memory to save your preferred unit. Adding a place name to a passage before indexing it is one form of contextual retrieval.
 - Stage 7 · Wait for someone to approve the weather alert before sending it (Human-in-the-loop).
 - Stage 7.5 · Plan, act, then reflect on the result (Plan–Act–Reflect, or PAR loop), or ask another agent to score it against criteria (agent-as-judge).
 
-Prompt, Context, Harness, Loop, and Graph can all work together in a single weather lookup. They are not five layers.
+A single weather lookup can involve a Prompt, Context, a Harness, a Loop, and a Graph. They work together. They are not five layers.
 </details>
 
 <details markdown="1">
-<summary>⏱️ View time estimates (planning aid, not a deadline)</summary>
+<summary><img class="course-symbol" src="resources/ui/course/workflow.webp" width="28" height="28" alt=""> View time estimates (planning aid, not a deadline)</summary>
 
-- **Track A** takes about 8–10 weeks.
+- **Track A** takes about 8–10 weeks for the terminal course.
 - **Track B** covers the main path in about 16–22 weeks. At 5–8 hours per week, plan for 5–7 months.
-
-The map has 10 learning stops (8 topic stages + the Stage 0 readiness check + the Stage 7.5 advanced reading stop).
+- The 10 learning stops include the basics in Stage 0, eight topics (Stages 1–8) and advanced reading in Stage 7.5.
 
 </details>
 
-### Keep going by who you are
+<a id="keep-going-by-who-you-are"></a>
+### Choose an exercise for work or home
+
+For a literature review, ask for numbers and sources, then check the papers. Or turn meeting notes into a to-do list.
 
 ![What would you like to try first? Pick one exercise. You can start before Stage 8.](resources/diagrams/branch-decision-tree.en.svg)
 
@@ -150,7 +155,7 @@ The map has 10 learning stops (8 topic stages + the Stage 0 readiness check + th
 <table align="center">
 <thead><tr><th scope="col">Role</th><th scope="col">First exercise</th><th scope="col">What to check</th></tr></thead>
 <tbody>
-<tr><td>Researchers</td><td><a href="branches/for-researcher.en.md#-what-this-path-helps-you-do">Check a claim in a literature review</a></td><td>What does the number measure?</td></tr>
+<tr><td>Researchers</td><td><a href="branches/for-researcher.en.md#-what-this-path-helps-you-do">Check a number in a literature review</a></td><td>What does the number measure in the original paper?</td></tr>
 <tr><td>Developers</td><td><a href="branches/for-developer.en.md#-first-exercise-make-one-small-reversible-change">Edit a sentence in the README</a></td><td>Did anything else change?</td></tr>
 <tr><td>Teachers</td><td><a href="branches/for-teacher.en.md#-first-exercise-draft-a-classroom-activity-you-can-check">Plan a 15-minute shadow experiment</a></td><td>Is the science correct?</td></tr>
 <tr><td>Knowledge workers</td><td><a href="branches/for-knowledge-worker.en.md#-first-exercise-turn-meeting-notes-into-a-checkable-action-table">Turn meeting notes into tasks</a></td><td>Who owns each task? When is it due?</td></tr>
@@ -159,16 +164,19 @@ The map has 10 learning stops (8 topic stages + the Stage 0 readiness check + th
 </table>
 </div>
 
-## 💡 How do you learn without getting stuck?
+<a id="-how-do-you-learn-without-getting-stuck"></a>
+## <img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" alt=""> How do you learn without getting stuck?
 
-1. **Check the goal.** Find out what you’ll make, then read the key terms and required material.
-2. **Try it once.** For coding exercises, copy the command to run the offline test.
-3. **Change one thing and try again.** Compare the results and check the completion criteria before moving on.
+1. **Preview the example.** Check the key terms and required reading.
+2. **Try the example.** For coding exercises, start with the offline tests.
+3. **Change one thing and try again.** Switch Taipei to Kaohsiung. Which city does the program look up?
 
 <a id="-learning-entrances-to-bookmark"></a>
-## 📚 Learning resources
+<a id="-learning-resources"></a>
+## <img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" alt=""> Learning resources
 
-Stars show what to read first. Browse the [full resource list](RESOURCES.en.md) for more.
+- More stars mean higher priority. [All resources](RESOURCES.en.md).
+- Need a terminal assistant (CLI Agent) or an [application programming interface (API)](stages/00-foundations.en.md) to query a [large language model (LLM)](stages/01-llm-basics.en.md)? See the [setup guide](resources/setup-guide.en.md).
 
 <div class="reader-reference-table" role="region" tabindex="0" aria-label="Learning resource comparison">
 <table align="center">
@@ -187,7 +195,7 @@ Stars show what to read first. Browse the [full resource list](RESOURCES.en.md) 
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Look it up</th><td><a href="resources/README.en.md">Resource toolbox</a></td><td>Find guides and examples by task</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
     <tr><td><a href="RESOURCES.en.md">Full resource list</a></td><td>Find official docs, courses, and communities</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
     <tr><td><a href="resources/cli-agents-guide.en.md">CLI agent selection guide</a></td><td>Compare command-line tools</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="resources/courses.en.md">Course and certification map</a></td><td>Separates completion certificates, skill badges, and certification exams</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="resources/courses.en.md">Course and certification map</a></td><td>Lists free courses and separates completion certificates, skill badges, and certification exams</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
   </tbody>
 </table>
 </div>
@@ -200,34 +208,33 @@ Stars show what to read first. Browse the [full resource list](RESOURCES.en.md) 
 <li><a href="https://openai.com/codex/"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="resources/ui/brands/openai-dark.svg"><img class="aaz-brand-icon" src="resources/ui/brands/openai.svg" alt="" width="24" height="24"></picture> <strong>OpenAI</strong></a> · GPT models and Codex.</li>
 <li><a href="https://www.deepseek.com/"><img class="aaz-brand-icon" src="resources/ui/brands/deepseek.svg" alt="" width="24" height="24"> <strong>DeepSeek</strong></a> · Language models via API.</li>
 <li><a href="https://hermes-agent.nousresearch.com/docs/"><img class="aaz-brand-icon" src="resources/ui/brands/hermes-agent.svg" alt="" width="24" height="24"> <strong>Hermes Agent</strong></a> · Local AI assistant.</li>
-<li><a href="https://muse.ai/"><img class="aaz-brand-icon" src="resources/ui/brands/muse.webp" alt="" width="24" height="24" /> <strong>Meta Muse</strong></a> · Personal agent across apps.</li>
+<li><a href="https://muse.ai/"><img class="aaz-brand-icon" src="resources/ui/brands/muse.webp" alt="" width="24" height="24" /> <strong>Meta Muse</strong></a> · A personal assistant that connects to other apps.</li>
 <li><a href="https://grok.com/product/bot"><img class="aaz-brand-icon" src="resources/ui/brands/grok-bot.png" alt="" width="24" height="24" /> <strong>Grok Bot</strong></a> · Agent for multi-step work.</li>
 </ul>
 
-## 🤝 Help improve this map
+<a id="-help-improve-this-map"></a>
+## <img class="course-symbol" src="resources/ui/course/integrate.webp" width="28" height="28" alt=""> Help improve this map
 
-- Wrong content, broken links, or stale information: open an [Issue](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues).
-- Adding a project or learning resource: say which Stage it teaches, and what.
-- Sending a PR: read [CONTRIBUTING.en.md](CONTRIBUTING.en.md) and the [style guide](resources/style-guide.en.md) first.
-- Recent changes: see [CHANGELOG.md](CHANGELOG.md).
+- Spotted an error or a broken link? Check [recent changes](CHANGELOG.md) or [open an issue](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues).
+- To recommend a project or resource, suggest a chapter and tell us what readers can practice with it.
+- Before submitting changes, read the [contribution guide](CONTRIBUTING.en.md) and [style guide](resources/style-guide.en.md).
 
 <details markdown="1">
-<summary>🧰 Expand: all the ways to contribute, and the automated checks</summary>
+<summary><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" alt=""> Expand: all the ways to contribute, and the automated checks</summary>
 
-You can fix wording, fill in a missing trilingual mirror, report a missing topic, or maintain a Stage or role route long term. For a new GitHub project link, the automated check shows archive status, license, and last update; inclusion stays a maintainer call based on learning value.
-
-Full roles and rules are in [CONTRIBUTORS.md](CONTRIBUTORS.md).
+Edit, translate or [help maintain a chapter](CONTRIBUTORS.md). Checks show archive status, licenses and recent activity. Maintainers pick projects for teaching value.
 
 </details>
 
-## 🙏 Key inspirations and related projects
+<a id="-key-inspirations-and-related-projects"></a>
+## <img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" alt=""> Key inspirations and related projects
 
-- [**Datawhale Hello-Agents**](https://github.com/datawhalechina/hello-agents) — for readers who want full chapters and deep hands-on work.
-- [**Datawhale community**](https://github.com/datawhalechina) — a Chinese-language machine learning study community with many reliable entrances.
-- [**liyupi/ai-guide**](https://github.com/liyupi/ai-guide) — a breadth-first resource hub; this repo handles the learning order instead.
+- [**Datawhale Hello-Agents**](https://github.com/datawhalechina/hello-agents) — Build agents with chapter-by-chapter exercises.
+- [**Datawhale community**](https://github.com/datawhalechina) — Study machine learning with a Chinese-speaking community.
+- [**liyupi/ai-guide**](https://github.com/liyupi/ai-guide) — Find AI tools and learning resources by topic.
 
 <details markdown="1">
-<summary>📖 Expand: contributors and citation format</summary>
+<summary><img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" alt=""> Expand: contributors and citation format</summary>
 
 [![Contributors](https://contrib.rocks/image?repo=WenyuChiou/awesome-agentic-ai-zh)](https://github.com/WenyuChiou/awesome-agentic-ai-zh/graphs/contributors)
 
@@ -242,7 +249,8 @@ Full roles and rules are in [CONTRIBUTORS.md](CONTRIBUTORS.md).
 
 </details>
 
-## ☕ Support and contact
+<a id="-support-and-contact"></a>
+## <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" alt=""> Support and contact
 
 MIT licensed, free, and public. Stars and Issues welcome.
 
@@ -250,7 +258,8 @@ MIT licensed, free, and public. Stars and Issues welcome.
 
 [![Greptile: The War on Bugs](https://www.greptile.com/badge.svg)](https://www.greptile.com/?utm_source=oss_badge&utm_medium=readme&utm_campaign=greptile_for_open_source)
 
-## ⭐ Star History
+<a id="-star-history"></a>
+## <img class="course-symbol" src="resources/ui/course/goal.webp" width="28" height="28" alt=""> Star History
 
 [![GitHub star history for this project](https://api.star-history.com/svg?repos=WenyuChiou/awesome-agentic-ai-zh&type=Date)](https://www.star-history.com/#WenyuChiou/awesome-agentic-ai-zh&Date)
 

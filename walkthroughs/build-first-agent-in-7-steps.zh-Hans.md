@@ -1,26 +1,26 @@
 > [繁體中文](./build-first-agent-in-7-steps.md) | **简体中文** | [English](./build-first-agent-in-7-steps.en.md)
 
-<!-- freshness: canonical=walkthroughs/build-first-agent-in-7-steps.md; verified_on=2026-09-13; scope=models,frameworks,evals,observability,human-approval,interfaces; max_age_days=90 -->
+<!-- freshness: canonical=walkthroughs/build-first-agent-in-7-steps.md; verified_on=2026-12-16; scope=models,frameworks,evals,observability,human-approval,interfaces; max_age_days=90 -->
 
 # 7 步打造你的第一个 AI Agent
 
 > [← 回主路线 README](../README.zh-Hans.md)
 
-> 📌 **这份是给 Track B（Agent Builder）的**——教你**从零写**一个 agent。
-> 走 [Track A（CLI Power User）](../tracks/cli/A1-cli-intro.zh-Hans.md) 的人**不需要跑**这份；但读过之后对“**agent 从 LLM API 到 production 怎么一步步组起来**”会有更深的理解，可作为 optional 进阶补充。
+> 📌 走 **Track B**，你会从零写一个帮你读论文的 Agent。
+> 走 [Track A](../tracks/cli/A1-cli-intro.zh-Hans.md)，这篇可以**选读**。你可以只看助手从读取论文到上线的过程，不用运行程序。
 
-这是一份**跨 7 个 stage 的具体 walkthrough**——同一个 agent，从 Stage 1 写到 Stage 7，每个 stage 都附可执行的代码骨架；完成后再用 Stage 8 选择最小、最安全的操作界面。
+从 Stage 1 到 Stage 7，你会在同一个助手上逐步加功能。每章都有程序示例。最后到 Stage 8，选一个能完成任务、又只开放必要权限的操作界面。
 
-> **怎么读这份**：每一节都是上一节的延伸。后面 stage 的 snippet 默认你已经有前面 stage 的文件在同一个文件夹。要实际跑：
+> **开始前**，请把每一步的程序存到同一个文件夹。后面的示例会用到前面写好的文件。
 > 1. 照 Stage 0 设好环境
 > 2. 每个 stage 开新文件（`step1_*.py`、`step2_*.py`...）
 > 3. 后面 stage 用 `from step1_xxx import ...` 引用前面写的东西
 >
 > 所有依赖一次装完：`pip install anthropic openai requests beautifulsoup4 langgraph langchain langchain-anthropic langchain-core chromadb langfuse fastapi uvicorn pydantic`
 
-要做的 agent：**Paper Summary Bot** — 给定一个 arXiv 论文 URL，输出 3 段摘要 + 5 个关键词 + 跟相关论文的比较。
+给 **Paper Summary Bot** 一篇 arXiv 论文的网址。它要写出 3 段摘要、列出 5 个关键词，再把这篇论文和相关研究做比较。
 
-每个 Stage 都会给同一个 agent **加一层能力**。最后它会读取论文、记住需要的数据、证明结果是否合格，也能在安全边界内部署成服务。
+接着，你会让助手记住需要的数据、检查摘要是否合格，并在上线前限制它能做的事。
 
 ---
 
@@ -44,7 +44,9 @@
 
 **最后成果**：一个从最小 Python 程序一路长成可评测、可查看运行记录、能停下等人批准、能续跑，也能部署服务的具体例子。
 
-## 📚 先读这五份（保持展开）
+<a id="-先读这五份保持展开"></a>
+
+## 📚 先读这五份
 
 - ⭐⭐⭐⭐⭐ [Anthropic — Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)：先分清最后结果与完整过程。
 - ⭐⭐⭐⭐⭐ [LangChain — Human-in-the-loop](https://docs.langchain.com/oss/python/langchain/human-in-the-loop)：看敏感 tool 如何先停下，等人 approve、edit 或 reject。
@@ -52,7 +54,7 @@
 - ⭐⭐⭐⭐⭐ [Langfuse — LangChain／LangGraph integration](https://langfuse.com/integrations/frameworks/langchain)：看 callback 如何记录 model、tool、步骤与输入／输出。
 - ⭐⭐⭐⭐⭐ [Stage 8 — Agent 操作界面](../stages/08-agent-interfaces.zh-Hans.md)：先用 API／Fetch，真的需要时才升级到 Browser、Computer 或 Sandbox。
 
-<small>官方文件与界面查核：2026-09-13 UTC。</small>
+<small>官方文档和编程接口核查于 2026-12-16 UTC。</small>
 
 ---
 
@@ -112,7 +114,7 @@ print(f"\n--- Tokens: input={response.usage.input_tokens}, "
 
 **学到什么**：API call 的长相、`messages` 结构、`usage` 怎么算 token。
 
-这份实作用仍可使用的 `claude-sonnet-5` 固定示例；目前更新的 Sonnet 是 `claude-sonnet-5-5`。旧程序不能只改型号：工具指定和参数有变化，升级前先看 [Sonnet 5.5 迁移指南](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide)。
+这份示例固定使用 `claude-sonnet-5`。如果要升级到 `claude-sonnet-5-5`，请先看 [Sonnet 5.5 迁移指南](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide)。例如，旧程序如果用 `tool_choice` 强制指定某个工具，改用新模型会收到 HTTP 400。升级时要一起检查工具设置与参数。
 
 ---
 
@@ -752,6 +754,8 @@ tests:
 
 ### 7.2 Observability (`langfuse`)
 
+如果使用 Langfuse Python SDK v5，请先确认 `langchain-core` 是 1.0 或更高版本。用 `pip show langfuse langchain-core` 就能看到两个包的版本。
+
 > **装**：`pip install langfuse`
 > **环境变量**（去 [cloud.langfuse.com](https://cloud.langfuse.com) 申请）：
 > ```bash
@@ -828,12 +832,14 @@ Paper Summary Bot 读取公开论文时不必每一步都问人；但要“公�
 }
 ```
 
-规则很直白：
+如果发布途中程序停了，重新启动时怎么知道该不该再发一次？
 
-1. Eval 没过、来源读不到、超过预算或缺少批准时，返回 `needs_review`，不要继续猜或无限 retry。
-2. 批准前只生成 preview；不要寄信、发布或改外部资料。
-3. resume 时先重新验证 checkpoint、schema 与 ledger。ledger 已有同一个 key，就补完成状态，不重做副作用。
-4. reject 只能取消尚未执行的动作；若 receipt／ledger 证明已执行，必须进入 recovery，不能把它假装成 `cancelled`。
+1. 评测（Eval）没过、来源读不到、超出预算或缺少批准时，返回 `needs_review`，停下来请人检查。
+2. 批准前只生成预览（preview）。不要发邮件、发布或修改外部数据。
+3. 继续运行（resume）时，先核对保存的进度（checkpoint）和数据格式（schema）。用 `idempotency_key` 查这份报告的执行记录（ledger）。
+4. **第一次发布。** 进度停在等待批准（`waiting_for_approval`）。收到这一版的批准，并确认从没尝试过发布，才能用同一个标识符发布一次。
+5. **发布时断线。** 如果执行记录和收据（receipt）都能证明这一版已发布，只补记完成。只要不确定有没有发出去，或记录互相矛盾，就返回 `needs_review`，请人查清楚。别再发一次。
+6. 拒绝（reject）只能取消尚未执行的操作。如果收据或记录显示已执行，就要进入恢复流程（recovery），不能标成 `cancelled`。
 
 直接运行 [Stage 7 Safe Execution 示例](../examples/stage-7/06-safe-execution/README.zh-Hans.md)；它不联网、不用模型，会把 crash、late reject、ledger 冲突与最多执行一次都测试给你看。
 

@@ -1,12 +1,18 @@
-# Stage 6 — RAG 与 Memory：先找数据，再记住重要的事
-
-**RAG**（Retrieval-Augmented Generation）：先找相关资料，再依资料回答。
+# Stage 6 — 查资料、记偏好
 
 > [繁體中文](./06-memory-rag.md) | **简体中文** | [English](./06-memory-rag.en.md)
 
-<!-- freshness: canonical=stages/06-memory-rag.md; verified_on=2026-08-30; scope=rag,retrieval,embeddings,vector-stores,memory,evaluation,project-status; max_age_days=90 -->
+<!-- freshness: canonical=stages/06-memory-rag.md; verified_on=2026-12-16; scope=rag,retrieval,embeddings,vector-stores,memory,evaluation,project-status; max_age_days=90 -->
 
-模型不是什么都知道。**RAG** 像叫它先翻书再回答；**Memory** 像给它一本笔记本，记住下次还会用到的事。这一关会把两者分清楚，再带你一步一步做出来。
+<a id="stage-6--rag-与-memory先找数据再记住重要的事"></a>
+
+沿用上一关的台北旅游指南。假设里面有几百份景点介绍。我们用虚构的星光馆试试。你问“星光馆周二几点开？”
+
+助手先找到星光馆的公告“周一休馆，周二至周日上午 9 点开馆”，再回答“周二上午 9 点。出处是星光馆的开馆公告。”
+
+先找资料，再根据资料回答，叫做**检索增强生成**，英文是 **Retrieval-Augmented Generation（RAG）**。
+
+你又说“下次也请先说时间，再列出处”。经你同意，助手可以存下这个偏好，下次再读取。这就是**记忆（Memory）**。开馆时间可能会改，下次还是要查公告。
 
 <a id="agent-需要的两种-context-能力"></a>
 <a id="-context-engineering-是什么先定位"></a>
@@ -19,86 +25,95 @@
 <a id="-单元指引渐进式流程"></a>
 <a id="-进阶-rag-技巧跑完基础-rag-之后再看"></a>
 <a id="-adaptive--agentic-rag--self-rag--crag--adaptive-rag2024-主轴"></a>
+
 ## 📌 学习目标
 
-完成这一关后，你可以：
-
-1. 用一句话说出 RAG 与 Memory 的差别。
-2. 看懂数据如何变成 **Chunk**、**Embedding**，再被找回来。
-3. 做出一条最小 RAG 流水线，并让回答附上来源。
-4. 知道什么数据值得记住，什么数据不该保存。
-5. 用小型测试比较两个做法，不靠“感觉比较好”。
+1. 分清楚哪些事要重新查，哪些事可以记住。
+2. 把长文档分成小段，找出能回答问题的那一段。
+3. 对照原文，检查答案有没有根据。
+4. 用同一组问题比较两种找法。
 
 ## 🧩 先认识七个核心术语
 
-<div align="center" markdown="1">
-
-| 核心术语 | 好理解的说法 | 正确意思 |
-|:---|:---|:---|
-| **Retrieval（检索）** | 去书架找几页可能有答案的书 | 收到问题后，从外部资料找出相关内容。 |
-| **RAG（Retrieval-Augmented Generation）** | 先翻书，再用自己的话回答 | 先 retrieval，再把找到的内容交给模型生成答案。 |
-| **Embedding（嵌入向量）** | 帮句子的意思做一张坐标卡 | 把文字转成一串数字，让意思接近的文字在向量空间里靠近。 |
-| **Vector Store／Vector Database** | 会按“意思”找卡片的抽屉 | 保存 embedding，并用相似度找回相关资料。 |
-| **Chunk（文字片段）** | 把大书切成可拿取的小页卡 | 为了搜索与放进 context，把长文档切成较小片段。 |
-| **Reranking（重新排序）** | 把第一次找来的卡片再排一次 | 用第二个方法重新评分候选内容，让更可能有用的片段排前面。 |
-| **Memory（记忆）** | 助理自己的笔记本 | 把跨消息或跨 session 还需要的状态写下来，之后再读回来；它不是聊天记录的别名。 |
-
+<div class="reader-core-terms">
+<table align="center">
+<thead><tr><th scope="col" width="128" align="center" nowrap="nowrap">先处理什么</th><th scope="col" width="232" nowrap="nowrap">核心词</th><th scope="col" nowrap="nowrap">用通俗的话说</th><th scope="col" nowrap="nowrap">本章用法与注意事项</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">怎么回答</th><td><strong>Retrieval（检索）</strong></td><td>从大量文档中找出可能有答案的段落。</td><td>找到星光馆的开馆公告。</td></tr>
+<tr><td><strong>Retrieval-Augmented Generation（RAG）</strong></td><td>把找到的段落交给模型，请它依据原文回答。</td><td>依公告回答“周二上午 9 点”。</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">怎么找</th><td><strong>Embedding（嵌入向量）</strong></td><td>用一串数字表示一段话的意思。</td><td>“几点开”和“开馆时间”用词不同，意思却相近。</td></tr>
+<tr><td><strong>Vector Store／Vector Database</strong></td><td>向量数据库会保存这些数字，方便比对意思。</td><td>用问题去找意思接近的段落。</td></tr>
+<tr><td><strong>Chunk（文字片段）</strong></td><td>从长文档切出的一小段文本。这个动作叫切分（Chunking）。</td><td>让馆名和开馆时间留在同一段。</td></tr>
+<tr><td><strong>Reranking（重新排序）</strong></td><td>把找回来的段落再评分一次。</td><td>问几点开，就把开馆公告排在交通信息前面。</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">留下什么</th><td><strong>Memory（记忆）</strong></td><td>存下以后还需要的事，用到时再读回来。</td><td>记住你喜欢的回答顺序。别把整段对话都存下来。</td></tr>
+</tbody>
+</table>
 </div>
 
-![RAG 检索外部证据；Memory 写入并读回重要状态](../resources/diagrams/rag-memory-map.zh-Hans.png)
+![先把文档切分成段、建立索引。RAG 找出证据并附上来源，Memory 只保留下次会用到的信息。](../resources/diagrams/rag-memory-map.zh-Hans.png)
+
+假设星光馆改了开馆时间。左上方的知识库要更新公告，右上方的 RAG 要查新公告。下方的 Memory 仍可沿用你同意保存的偏好“先说时间，再列出处”。
 
 ### 一张表先选对方法
 
-<div align="center" markdown="1">
+<div class="reader-table-picker" align="center" markdown="1">
 
-| 你遇到的问题 | 先考虑 | 为什么 |
+| 手边有什么 | 怎么做 | 什么时候用 |
 |:---|:---|:---|
-| 资料不长，而且这次回答用完就好 | **Long context** | 直接把资料放进这次请求，流程最短。 |
-| 文档很多，问题来了才知道要找哪几段 | **RAG** | 先找相关片段，不必每次塞入全部文档。 |
-| 助理下次仍要记得偏好、任务状态或过往结果 | **Memory** | 把值得保留的信息写入可再次读取的存储层。 |
-| 想稳定改变模型的行为或特定能力 | [**Fine-tuning**](../resources/model-training-guide.zh-Hans.md) | 调整模型权重与行为；它不会自动提供最新文档。 |
+| 一份公告 | 直接贴给助手 | 这次用完就好。要一次读完很长的文档，模型得能容纳这么多文字（**长上下文，Long context**）。 |
+| 几百份景点介绍 | 先找再答（**RAG**） | 每次问的景点不同。 |
+| 下次还要用的偏好 | 经同意再记（**Memory**） | 你希望每次都先看到时间。 |
+| 许多示范答案 | [微调模型（**Fine-tuning**）](../resources/model-training-guide.zh-Hans.md) | 要用示例训练模型，让它学会固定的答法。开馆时间仍要另查。 |
 
 </div>
 
-没有一个选项永远最好。请用自己的资料、问题与成功条件做评测。
-
 ## 🚪 进入条件与阅读路径
 
-- **第一次学：** 先读七个核心术语，完成练习 1–4，再做短版自我检查。
-- **要做长期助理：** 接着完成练习 5，再阅读 Memory 设计。
-- **要研究或上线：** 最后进入进阶 RAG、Chunking、评测与研究入口。
+- **第一次做**，从[练习 1](#stage6-practice)开始。做到第 4 题，就能核对答案和原文。
+- **想让助手记住偏好**，接着做[练习 5](#stage6-memory)。只想练查资料，可以直接做[自我检查](#stage6-check)。
 
 <details markdown="1">
 <summary>时间、环境、费用与资料安全</summary>
 
-- 建议分两到三次完成；每次先做一个能跑的练习。
-- 需要 Python、Git 与终端。安装方式以各练习 README 为准。
-- 五题的 Path A 都在本机运行，模型 API 费用为零。选 Path B 时，第 1 题用 OpenAI，第 2、3 题仍在本机，第 4、5 题用 Claude。云端费用按实际用量计算。
-- 先用小文档测试。不要把密码、token、医疗资料或未经授权的公司文档送到外部服务。
-- API key 放在环境变量，不要写进程序或 commit。
+- 准备 Python、Git 和 PowerShell。每次做一题，安装步骤见该题的说明文档。
+- 五题的本地版（Path A）都不收取模型调用费。第一次运行需要下载模型，会用到网络和硬盘空间。
+- 选用版（Path B）第 1 题用 OpenAI，第 2、3 题仍在本地，第 4、5 题用 Claude。云端按用量计费。
+- 只用获准的测试数据。别把密码、访问凭证、医疗数据或未经授权的公司文档发送到外部服务。
+- 云端密钥放在环境变量里，别写进程序或提交到 Git。
 
 </details>
 
 ## 📚 必修阅读
 
-1. [LangChain Retrieval](https://docs.langchain.com/oss/python/deepagents/retrieval) — 看 loader、splitter、embedding、vector store 与 retriever 如何合作。
-2. [LlamaIndex concepts](https://developers.llamaindex.ai/python/framework/getting_started/concepts/) — 用文档导向的方式理解 indexing 与 querying。
-3. [Chroma getting started](https://docs.trychroma.com/docs/overview/getting-started) — 看本地 vector database 的最小使用方式。
-4. [LangGraph Agentic RAG](https://docs.langchain.com/oss/python/langgraph/agentic-rag) — 完成基础 RAG 后，再看 agent 如何决定要不要查资料。
+先读第 1 篇。后面三篇配合练习读。
+
+1. [LangChain Retrieval](https://docs.langchain.com/oss/python/deepagents/retrieval) — 先看一份文档怎么分段、保存，再被找回来。
+2. [LlamaIndex concepts](https://developers.llamaindex.ai/python/framework/getting_started/concepts/) — 做练习 1 时，看看怎么先整理文档，让下次提问时能更快找到答案。
+3. [Chroma getting started](https://docs.trychroma.com/docs/overview/getting-started) — 做练习 2 时，跟着示例存一段文本，再把它找回来。
+4. [LangGraph Agentic RAG](https://docs.langchain.com/oss/python/langgraph/agentic-rag) — 做完练习 4，再看助手怎么决定要不要查资料。
 
 <a id="-动手练习基础示例性练习"></a>
+
 ## 🛠 动手练习
 
-每题先回项目根目录（放着 README.md 的那层）。下面会依次进入本题文件夹、安装软件包，再跑本机 Path A。练习 4、5 先依本题说明准备 Ollama、下载 `qwen2.5:3b` 并启动服务。Path B 是选用；先看本题是否使用云端、供应商、密钥与费用。
+在 PowerShell 中打开这个项目的文件夹，一次做一题。每题的命令都可以整段复制运行。它会先回到项目的根目录，再切换到该题的文件夹，安装依赖包并运行本地版（Path A）。
+
+**先用示例数据。** 练习 4、5 需要 Ollama。它能在电脑上运行模型。开始前，先照该题说明启动 Ollama 并下载 `qwen2.5:3b`。
+
+<a id="stage6-practice"></a>
 
 <a id="练习-1embeddings"></a>
 <a id="练习-1把两句话变成-embedding"></a>
 
 ### 练习 1：从 100 句话找出意思最接近的 5 句
 
-**成果：** 程序用“I love programming in Python”作查询，从 100 句话里挑出意思最接近的 5 句，按相似度排序。它会先把每句话转成一串数字（**Embedding**），再比较。
+**先找意思相近的句子。** 程序把 100 句话转成数字，再用“I love programming in Python”找出最相近的 5 句。看每行的相似度（**similarity**，屏幕上写成 `sim`），分数越高，表示模型认为两句越像。
 
-第一次运行会下载模型。本机版不用 API 密钥，模型 API 费用为零。
+第一次会下载模型。本地版免密钥、免模型调用费。
 
 ```powershell
 Set-Location (git rev-parse --show-toplevel)
@@ -107,12 +122,13 @@ python -m pip install -r requirements.txt
 python starter.py
 ```
 
-想比较云端结果？[本题的 Path B](../examples/stage-6/01-embeddings/README.zh-Hans.md) 使用 OpenAI 密钥，按输入 token 数计费。
+排第一的句子跟 Python 或编程有关吗？想换个方法试试，可以看[云端版示例和结果说明](../examples/stage-6/01-embeddings/README.zh-Hans.md)。这个版本用 OpenAI，费用按输入的文本单位（token）数量计算。
 
 <a id="练习-2vector-db"></a>
+
 ### 练习 2：把 Embedding 放进 Vector Database
 
-**成果：** 你能把文字放进 Chroma，再用一句问题找回相关片段。
+**换个找法，结果一样吗？** 程序会把 8 篇短文存进向量数据库 Chroma。看到 `Indexed 8 docs` 后，比较两份清单。一种方法找出意思相近的短文，另一种方法找出含有问题中关键词的短文。
 
 ```powershell
 Set-Location (git rev-parse --show-toplevel)
@@ -121,12 +137,13 @@ python -m pip install -r requirements.txt
 python starter.py
 ```
 
-[打开安装、检查与选用 Path B 说明](../examples/stage-6/02-vector-db/README.zh-Hans.md)。练习资料不得包含秘密或个人资料。
+问题里有 `coffee`。两组都找到了哪一篇？顺序一样吗？[练习 2 说明](../examples/stage-6/02-vector-db/README.zh-Hans.md)的两种做法都在本地运行，不收取模型调用费。请勿放入个人信息。
 
 <a id="练习-3chunking-对照"></a>
+
 ### 练习 3：比较三种 Chunking 方法
 
-**成果：** 你会看到切得太大、太小或重叠太多，各自会发生什么事。
+**如果文档很长呢？** 程序把同一份旅游指南按固定字数、段落、标题各切一次，再问相同的 5 个问题。
 
 ```powershell
 Set-Location (git rev-parse --show-toplevel)
@@ -135,12 +152,13 @@ python -m pip install -r requirements.txt
 python starter.py
 ```
 
-[打开安装、检查与选用 Path B 说明](../examples/stage-6/03-chunking-comparison/README.zh-Hans.md)。不要先背一个“标准大小”；先看文档结构与测试结果。
+每题会显示排名第一的片段开头。选一题，对照原文，看哪种切法保留了完整答案。[练习 3 说明](../examples/stage-6/03-chunking-comparison/README.zh-Hans.md)的两种做法都在本地运行，不收取模型调用费。
 
 <a id="练习-4完整-rag-流水线"></a>
+
 ### 练习 4：串起完整 RAG
 
-**成果：** 程序会先找资料，再回答，并显示它使用了哪些来源片段。
+**找到了，答对了吗？** 这次换成新人手册。程序会问 3 个问题，显示每题找回几段资料和模型的答案。屏幕只列段数，没有逐段列出原文。
 
 ```powershell
 Set-Location (git rev-parse --show-toplevel)
@@ -149,9 +167,12 @@ python -m pip install -r requirements.txt
 python starter.py
 ```
 
-[打开安装、检查与选用 Path B 说明](../examples/stage-6/04-full-rag-pipeline/README.zh-Hans.md)。先用小型数据集；不要把“程序能跑”当成“回答一定正确”。
+打开 `starter.py`，找到 `15 days`。模型回答的休假天数跟原文一样吗？[练习 4 说明](../examples/stage-6/04-full-rag-pipeline/README.zh-Hans.md)列出本地版的准备步骤。选用 Claude 会按用量计费。
+
+<a id="stage6-memory"></a>
 
 <a id="练习-5long-term-memory"></a>
+
 ### 练习 5：记住一项偏好
 
 **成果：** 存入一项偏好，并在同一次运行中搜索、读回它。默认会把数据保存在本地的 `.stage06-memory`。要检查关闭程序再打开时能否读回，请运行下方 README 指出的测试。
@@ -163,39 +184,52 @@ python -m pip install -r requirements.txt
 python starter.py
 ```
 
-[打开安装、检查与选用 Path B 说明](../examples/stage-6/05-long-term-memory/README.zh-Hans.md)。只保存完成任务需要的资料，并提供查看、修改与删除的方法。
+这个示例会保存“我住在台北，比起 JavaScript 更喜欢 Python”这句话，不会自动记住每句话。看看 `recalled` 那一行有没有这项偏好。重启程序的测试见[练习 5 说明](../examples/stage-6/05-long-term-memory/README.zh-Hans.md)。选用 Claude 会按用量计费。
 
 ### 推荐小项目：会查资料、也会记偏好的助理
 
-选三到五份你有权使用的小文档。让助理回答问题时列出来源，再只记住一项无敏感性的偏好，例如“回答先给短版”。成功条件是：找不到证据时会说不知道；重新启动后仍能读回偏好；你可以删除这项记忆。
+回到星光馆。准备 3–5 份获准使用的小文档，其中一份是开馆公告，先别放票价。
+
+1. 问“星光馆周二几点开？”让助手给出时间，并列出公告名称和原句。
+2. 再问“票价多少？”数据里没写，助手就该说“查不到票价”。
+3. 换一种找法，重问这两题。看看两次能不能找对公告，遇到没写的票价会不会乱猜。
+
+**选做记忆功能。** 让助手问“下次也先告诉你时间，再列出处，好吗？”用户同意后再保存。请自己加上查看、修改、删除偏好的功能。重新打开程序，确认偏好还在。删除后再打开，确认它已经消失。
 
 ## 🌐 RAG 基础流水线
 
 <details markdown="1">
 <summary>RAG 基础流水线：资料怎么进去，答案怎么出来</summary>
 
-RAG 有两条路：一条先整理数据，一条在问题来时找资料。
+**先整理数据。** 把文档切成小段，每段留下出处。遇到“周二开馆”这种看不出是哪个景点的句子，可以先补上馆名。
+
+**问题来了，再找答案。** 可以先换个问法，把不同找法的结果合起来，再把最有用的段落排前面。最后用原文当证据，回答时附上来源。
+
+- **2-step RAG** 每题都先查再答。先用这个做法，比较容易看出哪一步出了错。
+- **Agentic RAG** 让助手决定要不要查，或换个问法再查一次。
+- **Hybrid RAG** 把固定步骤和助手的判断接起来。例如先查公告，数据不足才由助手决定是否再查。
+- **Hybrid Search（混合搜索）** 只管怎么找。它把按字词找和按意思找的结果合起来。
 
 ![RAG 先整理资料；问题来时再取回候选、整理证据并附来源回答](../resources/diagrams/rag-pipeline-overview.zh-Hans.png)
 
-先从 **2-step RAG** 开始：每个问题都先检索，再回答，流程最容易测。**Agentic RAG** 让模型决定要不要找资料、是否改写问题或再找一次；**Hybrid RAG** 混合固定步骤与 agent 决策。它和 **Hybrid Search** 不同：Hybrid Search 只是在 retrieval 这一步合并候选。
+先沿着上排看公告怎么存入数据库，再沿着下排找出支持“周二上午 9 点”的原句。第一次练习可以先跳过虚线框。
 
-<div align="center" markdown="1">
+<div class="reader-table-picker" align="center" markdown="1">
 
-| 阶段 | 做什么 | 好理解的说法 |
+| 步骤 | 要做什么 | 以星光馆为例 |
 |:---|:---|:---|
-| Load | 读入 PDF、网页或数据库内容 | 把书搬到桌上 |
-| Split | 切成 chunks | 把书分成小卡 |
-| Embed | 把每张卡转成向量 | 帮意思做坐标 |
-| Store | 保存向量与来源 metadata | 卡片放进有标签的抽屉 |
-| Retrieve | 依问题找候选 chunks | 先拿出可能有答案的卡 |
-| Rerank（可选） | 重新排候选内容 | 再检查哪张卡最有用 |
-| Generate | 把问题与证据交给模型 | 看着卡片回答 |
-| Cite／Evaluate | 显示来源并检查结果 | 告诉别人答案从哪里来 |
+| Load | 读入文档 | 打开景点指南 |
+| Split | 切成段落 | 把开馆公告切出来 |
+| Embed | 把文本转成数字 | 让用词不同的问题也有机会找到公告 |
+| Store | 一起保存内容、数字与出处 | 留下馆名和公告名称 |
+| Retrieve | 找相关段落 | 找到公告和交通信息 |
+| Rerank（可选） | 重新排序 | 让开馆公告排在前面 |
+| Generate | 请模型依原文回答 | 周二上午 9 点 |
+| Cite／Evaluate | 标出来源并核对 | 回到公告检查星期和时间 |
 
 </div>
 
-<strong>Retriever（检索器）</strong>按问题找相关文档，不一定使用向量数据库（vector database）。也能用 <strong>BM25（按字词匹配排序的方法）</strong>找产品编号，用 <strong>SQL（查询数据库的语言）</strong>查表格，或使用网站搜索、混合搜索。
+负责找资料的部分叫做**检索器（Retriever）**。它可以查向量数据库（vector database），也可以搜索网站。想找特定馆名，可以用 **Best Matching 25（BM25）** 按关键词排序。查表格里的时间，可以用**结构化查询语言**，英文是 **Structured Query Language（SQL）**。
 
 </details>
 
@@ -217,53 +251,59 @@ RAG 有两条路：一条先整理数据，一条在问题来时找资料。
 <a id="两条路径如何选择"></a>
 <a id="-精选-projects模板--规范--示例合集"></a>
 <a id="进阶coala-framework--agent-memory-的-4-层分类法"></a>
+
 ## 🧭 想深入？把 RAG 与 Memory 分开学
 
-这两条是 Stage 6 的进阶支线，不是新的先备条件。先完成上面的基础练习，再按问题选一条。
+练习做完，先看助手卡在哪里。
 
 ### [进阶 RAG：先找出哪一步坏了，再加新技巧](../resources/advanced-rag.zh-Hans.md)
 
-已做出最小 RAG，却遇到“找不到、排序错、跨文档关系难找”？到这里先看症状，再选方法。完整技术术语、必读与五星资源都在进阶页。
+**明明有公告，却答不出来？** 先看有没有找到公告。找到了却排得太后面，再检查排序。答案散在几份文档里时，再学怎么一起查。
 
 ### [Agent Memory：只记值得记、允许记、能删掉的事](../resources/agent-memory.zh-Hans.md)
 
-适合要做跨 session 助理、个人化或长期任务的人。页面会完整解释短期／长期，以及 **Semantic**、**Episodic**、**Procedural Memory**，再走过写入、搜索、更新、删除、过期与用户隔离；Mem0、Letta Code、LangMem、Graphiti 与研究资源都直接列在页面上。
+**换个对话就忘了？** 先想想你希望助手记住什么。记住“我喜欢简短的回答”这项偏好，属于**语义记忆（Semantic Memory）**。记住“我上次查过星光馆”这件事，属于**情节记忆（Episodic Memory）**。第三种是记住怎么做，叫作**程序性记忆（Procedural Memory）**。比如，先找公告，再核对时间。
 
-**怎么选：** 答案需要更好的外部证据，走进阶 RAG；助理下次还要读回自身状态，走 Agent Memory。两者都需要时，分开测试，最后再接起来。
+接着学怎么更新、删除记忆，让过期的数据失效，并把不同人的数据分开。
 
 ## 🎯 精选项目与学习资源
 
-这里只保留做出 Stage 6 基线需要的工具。进阶技巧与 Memory 项目已移到上方两个独立页面，避免一张表混在一起。
+练习 2 用的是 **Chroma**。想换工具，先想想你要怎么找资料。
+
+- 有明确的馆名，可以用 **Best Matching 25（BM25）**。它按关键词的匹配程度，把可能相关的文档排在前面。
+- 时间存在表格里？用**结构化查询语言**，也就是 **Structured Query Language（SQL）** 查出星光馆周二的开馆时间。
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="精选项目与学习资源">
 <table align="center">
   <thead><tr><th scope="col">分类</th><th scope="col">项目／文档</th><th scope="col">评分</th><th scope="col">用途</th><th scope="col">限制</th></tr></thead>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">RAG framework</th><td><div data-field="entry"><strong><a href="https://github.com/run-llama/llama_index">LlamaIndex</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>适合谁：</strong> 文档型应用初学者</div><div data-field="learn"><strong>能学什么：</strong> Index、retriever、query engine</div></td><td><div data-field="status"><strong>状态／限制：</strong> MIT；套件多，先用官方 starter</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://github.com/deepset-ai/haystack">Haystack</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>适合谁：</strong> 想比较模块化 pipeline</div><div data-field="learn"><strong>能学什么：</strong> components、pipelines、routing</div></td><td><div data-field="status"><strong>状态／限制：</strong> Apache-2.0；先选一套 framework 练习</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://github.com/infiniflow/ragflow">RAGFlow</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>适合谁：</strong> 想看完整 Web 产品的团队</div><div data-field="learn"><strong>能学什么：</strong> 文档解析、retrieval、UI</div></td><td><div data-field="status"><strong>状态／限制：</strong> Apache-2.0；部署比教学示例重</div></td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">文档问答</th><td><div data-field="entry"><strong><a href="https://github.com/run-llama/llama_index">LlamaIndex</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>适合谁：</strong> 第一次做文档问答</div><div data-field="learn"><strong>能学什么：</strong> 整理文档、找段落、用原文回答</div></td><td><div data-field="status"><strong>状态／限制：</strong> MIT，先跑官方示例再加包</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://github.com/deepset-ai/haystack">Haystack</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>适合谁：</strong> 想比较不同找法</div><div data-field="learn"><strong>能学什么：</strong> 替换其中一步，让问题走不同路线</div></td><td><div data-field="status"><strong>状态／限制：</strong> Apache-2.0，先用一套框架就好</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://github.com/infiniflow/ragflow">RAGFlow</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>适合谁：</strong> 想看完整的网页应用</div><div data-field="learn"><strong>能学什么：</strong> 看文档怎么导入、搜索、显示</div></td><td><div data-field="status"><strong>状态／限制：</strong> Apache-2.0，部署比教学示例复杂</div></td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">Vector data</th><td><div data-field="entry"><strong><a href="https://github.com/chroma-core/chroma">Chroma</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>适合谁：</strong> 第一次在本机做向量搜索</div><div data-field="learn"><strong>能学什么：</strong> collection、add、query</div></td><td><div data-field="status"><strong>状态／限制：</strong> Apache-2.0；练习与 production 设置不同</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://github.com/qdrant/qdrant">Qdrant</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>适合谁：</strong> 需要自建或托管服务的团队</div><div data-field="learn"><strong>能学什么：</strong> dense、sparse、hybrid query</div></td><td><div data-field="status"><strong>状态／限制：</strong> Apache-2.0；需规划服务与备份</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://github.com/weaviate/weaviate">Weaviate</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>适合谁：</strong> 需要 schema 与 hybrid search</div><div data-field="learn"><strong>能学什么：</strong> BM25 + vector search</div></td><td><div data-field="status"><strong>状态／限制：</strong> wl/ 以外为 BSD-3-Clause；wl/ 另需企业授权；先做小型基线</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://github.com/pgvector/pgvector">pgvector</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>适合谁：</strong> 已使用 PostgreSQL 的团队</div><div data-field="learn"><strong>能学什么：</strong> SQL 与 vector 同库</div></td><td><div data-field="status"><strong>状态／限制：</strong> PostgreSQL extension；仍需索引与查询调校</div></td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">向量搜索</th><td><div data-field="entry"><strong><a href="https://github.com/chroma-core/chroma">Chroma</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>适合谁：</strong> 第一次在本地按意思搜索</div><div data-field="learn"><strong>能学什么：</strong> 创建一组数据，存入文本再查回来</div></td><td><div data-field="status"><strong>状态／限制：</strong> Apache-2.0，上线前还要调整设置</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://github.com/qdrant/qdrant">Qdrant</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>适合谁：</strong> 需要自建或托管服务</div><div data-field="learn"><strong>能学什么：</strong> 合并关键词和意思相近的结果</div></td><td><div data-field="status"><strong>状态／限制：</strong> Apache-2.0，要规划服务与备份</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://github.com/weaviate/weaviate">Weaviate</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>适合谁：</strong> 想先定好数据字段</div><div data-field="learn"><strong>能学什么：</strong> 把 BM25 和向量搜索接起来</div></td><td><div data-field="status"><strong>状态／限制：</strong> wl/ 目录另需企业授权，其余采用 BSD-3-Clause。先用少量数据试</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://github.com/pgvector/pgvector">pgvector</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>适合谁：</strong> 已经用 PostgreSQL</div><div data-field="learn"><strong>能学什么：</strong> 在同一个数据库用 SQL 查表格和向量</div></td><td><div data-field="status"><strong>状态／限制：</strong> PostgreSQL 扩展，仍要调整索引和查找方式</div></td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">评测与完整产品</th><td><div data-field="entry"><strong><a href="https://github.com/vibrantlabsai/ragas">Ragas</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>适合谁：</strong> 要建立可重复运行 eval 的团队</div><div data-field="learn"><strong>能学什么：</strong> datasets、metrics、experiments</div></td><td><div data-field="status"><strong>状态／限制：</strong> Apache-2.0；metric 仍需人工校准</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://github.com/onyx-dot-app/onyx">Onyx</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>适合谁：</strong> 想读完整 AI assistant 架构</div><div data-field="learn"><strong>能学什么：</strong> ingest、retrieval、chat、admin</div></td><td><div data-field="status"><strong>状态／限制：</strong> 完整产品很大；当架构参考，不当 starter</div></td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">评测与完整产品</th><td><div data-field="entry"><strong><a href="https://github.com/vibrantlabsai/ragas">Ragas</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>适合谁：</strong> 想反复检查回答质量</div><div data-field="learn"><strong>能学什么：</strong> 用同一组问题比较两次结果</div></td><td><div data-field="status"><strong>状态／限制：</strong> Apache-2.0，评分方式要由人确认</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://github.com/onyx-dot-app/onyx">Onyx</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>适合谁：</strong> 想了解完整的助手怎么运作</div><div data-field="learn"><strong>能学什么：</strong> 从导入文档、查资料一路看到对话与管理</div></td><td><div data-field="status"><strong>状态／限制：</strong> 适合看架构，第一次练习先用小示例</div></td></tr>
   </tbody>
 </table>
 </div>
 
-<small>资料核查：2026-08-30 UTC</small>
+<small>资料和项目状态核查于 2026-12-16 UTC。</small>
+
+<a id="stage6-check"></a>
 
 ## ✅ 进入 Stage 7 前的自我检查
 
-- [ ] 我能说出 Retrieval、RAG 与 Memory 各自做什么。
-- [ ] 我能解释 chunk、embedding 与 vector database 怎么接起来。
-- [ ] 我的 RAG 回答会显示来源，找不到证据时会说不知道。
-- [ ] 我能用一小组问题比较修改前后，而不是只看一次漂亮回答。
-- [ ] Memory 只保存必要且获准的资料，用户能查看、修改与删除。
+- [ ] 我能说出找公告、依公告回答和记住偏好有什么不同。
+- [ ] 我能解释为什么要分段，以及怎么用数字找出意思相近的段落。
+- [ ] 我会对照原文检查时间，也会测试公告没写票价时助手怎么答。
+- [ ] 我用同一组问题比较过两种找法。
+- [ ] 如果有做记忆功能，我确认只存获准的数据，用户也能查看、修改和删除。
 
-都能做到后，前往 [Stage 7 — Agent 上线工程：可测、可看、可停、可恢复](07-multi-agent-production.zh-Hans.md)。
+今天答对了，明天改了程序还会答对吗？带着这组问题，前往 [Stage 7 — Agent 上线工程：可测、可看、可停、可恢复](07-multi-agent-production.zh-Hans.md)。

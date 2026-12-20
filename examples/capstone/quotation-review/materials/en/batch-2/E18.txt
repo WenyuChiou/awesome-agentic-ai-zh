@@ -1,0 +1,6 @@
+ID: E18
+Date: 2026-12-17 11:00 +08:00
+From: B <b@example.invalid>
+Subject: Q28 delivery confirmed
+
+We guarantee delivery by 16:00 tomorrow on Q28. The price stands.

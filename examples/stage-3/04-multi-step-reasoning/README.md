@@ -7,7 +7,7 @@
 對應 [Stage 3 — 工具使用與第一個 Agent Loop](../../../stages/03-tool-use-and-hello-agent.md) 練習 4。
 > 🎓 **學習模式**：先執行提供的 `starter.py`（`python starter.py`），再只改一個小地方，然後重新執行既有測試 `python test.py`。如果測試失敗，就撤銷或修正這一個改動，再試一次。不需要改名檔案，也不需要整份解答重寫。完整方法看 [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md)。
 
-> 📚 **想要 chapter-length 深入版？** 本 folder 的 starter 是 70-150 行 illustrative 版、聚焦 `核心 pattern + 兩條 SDK path`，不是進階深度教材。深度教材推薦：
+> 📚 **先追蹤兩個人口數字。** 找到 `lookup_population` 的兩次查詢結果，再看送進 `divide` 的是哪兩個數字。哪個是分母？
 > - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ 中文圈最完整、章節式 + 16 種 production 能力。**本練習對應 hello-agents 的 planning / multi-step workflow 章節**
 > - [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents)（什麼時候該拆步驟、什麼時候不要）
 > - 完整 references 見 [Stage 3 精選 Projects](../../../stages/03-tool-use-and-hello-agent.md#-精選-projects)
@@ -15,9 +15,9 @@
 
 ## 為什麼這題重要
 
-把練習 3 的 ReAct loop 延伸成 **3-5 步任務**：查台北人口 → 查紐約人口 → 相除 → 轉百分比。LLM 負責規劃下一步、工具負責可靠地執行小動作；兩者合起來才像能完成 workflow 的 agent。
+台北的人口是紐約的百分之幾？沿用練習 3 的 ReAct 迴圈，讓模型把任務拆成 **3–5 步**。例如，先用工具分別查兩地人口，再相除、換算成百分比。
 
-這題適合觀察不同模型在多步任務上的行為差異；結果可能漏步或提早停止。固定 prompt、tools 和測試題，用 eval 記錄每一步的成功與失敗。
+比較不同模型時，請用相同的題目、提示詞和工具。逐步記錄哪裡成功、哪裡失敗，有沒有漏掉步驟或提早停止。這就是這一題的評測（Eval）。
 
 ## 怎麼跑 — 兩條路徑
 
@@ -70,7 +70,7 @@ python test_anthropic.py # 驗 Path B (Anthropic) starter_anthropic.py 邏輯
 
 多步任務的核心不是「模型很會算」、而是把複雜任務拆成可靠的小步：
 
-- **工具要窄而有界**：`divide(a, b)` 只做一件事、`b=0` 也不 crash 而是回 0
+- **每個工具只做一件事。** `divide(a, b)` 負責除法。當 `b=0`，它會回報 `division_by_zero` 錯誤。
 - **LLM 負責規劃**：決定下一步要呼叫哪個工具、何時停
 - **`max_iter=8` 是必要安全網**：避免模型一直要求工具而沒收尾
 - **每輪 messages 一直長**：assistant response + tool_result 都接回去、LLM 才看得到歷史

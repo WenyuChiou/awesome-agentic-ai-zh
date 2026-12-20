@@ -77,7 +77,7 @@ CORE_LABELS = {
 
 FRESHNESS = (
     "<!-- freshness: canonical=stages/08-agent-interfaces.md; "
-    "verified_on=2026-08-28; "
+    "verified_on=2026-12-16; "
     "scope=computer-use,browser-use,sandboxes,availability,benchmarks,security; "
     "max_age_days=90 -->"
 )
@@ -117,21 +117,9 @@ LEGACY_RESOURCE_ANCHORS = {
     "zh-Hans": "-21-项完整学习资源与限制",
 }
 RESOURCE_DATE_SCOPES = {
-    "zh-TW": (
-        "原有 21 項沿用 2026-08-28 UTC 查核日期",
-        "Cortex README 中 typed MCP tools 與 gRPC schema 限制的說明於 2026-10-13 UTC 查核",
-        "GitHub repository metadata snapshot 另於 2026-10-13 UTC 查核",
-    ),
-    "en": (
-        "the original 21 entries inherit the 2026-08-28 UTC check date",
-        "Cortex's current README claims about typed MCP tools and the gRPC schema limitation were checked on 2026-10-13 UTC",
-        "The GitHub repository metadata snapshot was checked separately on 2026-10-13 UTC",
-    ),
-    "zh-Hans": (
-        "原有 21 项沿用 2026-08-28 UTC 核查日期",
-        "Cortex README 中 typed MCP tools 与 gRPC schema 限制的说明于 2026-10-13 UTC 核查",
-        "GitHub repository metadata snapshot 另于 2026-10-13 UTC 核查",
-    ),
+    "zh-TW": ("官方文件、研究與 GitHub 專案資料", "本專案的教學推薦度"),
+    "en": ("Official documentation, research and GitHub project metadata", "teaching ratings"),
+    "zh-Hans": ("官方文档、研究与 GitHub 项目资料", "本项目的教学推荐度"),
 }
 CORTEX_ROW_CLAIMS = {
     "zh-TW": (
@@ -414,6 +402,12 @@ def test_resources_keep_ordered_urls_ratings_and_real_rowgroups() -> None:
         assert len(tables) == 1
         table = tables[0]
         heading_index = text.index(RESOURCE_HEADINGS[locale])
+        visible = _without_details(text[:heading_index])
+        picks = visible.split('id="s8-picks"', 1)[1]
+        choices = [line for line in picks.splitlines() if line.startswith("- ")]
+        assert len(choices) == 5
+        for choice in choices:
+            assert any(f"]({url})" in choice for url, _ in RESOURCE_PAIRS), choice
         table_index = text.index(table)
         checked_index = text.index("<small>", heading_index)
         assert heading_index < table_index < table_index + len(table) < checked_index
@@ -444,7 +438,7 @@ def test_resource_check_dates_are_scoped_and_cortex_claims_keep_caveat() -> None
         date_scope = next(
             line
             for line in text.splitlines()
-            if line.startswith("<small>") and "2026-08-28 UTC" in line
+            if line.startswith("<small>") and "2026-12-16 UTC" in line
         )
         for scoped_date in RESOURCE_DATE_SCOPES[locale]:
             assert scoped_date in date_scope
@@ -512,7 +506,7 @@ def test_current_interface_sandbox_license_and_benchmark_facts(locale: str) -> N
         "CC-BY-4.0",
         "108",
         "20.6%",
-        "2026-08-28",
+        "2026-12-16",
     ):
         assert literal in text
 
@@ -527,12 +521,12 @@ def test_current_interface_sandbox_license_and_benchmark_facts(locale: str) -> N
     assert re.search(r"caption models.{0,140}MIT", text, flags=re.DOTALL)
 
     cloudflare_row = re.search(
-        r"<tr>.*?cloudflare/sandbox-sdk.*?</tr>", text, flags=re.DOTALL
+        r"<tr>(?:(?!</tr>).)*cloudflare/sandbox-sdk.*?</tr>", text, flags=re.DOTALL
     )
     assert cloudflare_row is not None
     assert "Beta" in cloudflare_row.group(0)
     assert "v1.0" in cloudflare_row.group(0)
-    assert any(term in cloudflare_row.group(0) for term in ("may change", "可能改變", "可能变化"))
+    assert "Durable Object" in cloudflare_row.group(0)
     assert "daytonaio/daytona" not in text
     assert "Daytona" not in text
 
@@ -647,3 +641,50 @@ def test_english_body_has_no_untranslated_cjk() -> None:
     text = PAGES["en"].read_text(encoding="utf-8")
     text = text.replace("繁體中文", "").replace("简体中文", "")
     assert re.search(r"[\u3400-\u9fff]", text) is None
+
+
+@pytest.mark.parametrize("locale", PAGES)
+def test_stage08_starts_in_chat_and_separates_a_live_run_from_a_policy_check(locale: str) -> None:
+    page = PAGES[locale]
+    text = page.read_text(encoding="utf-8")
+    visible = _without_details(text)
+    opening = visible.split("## 📌", 1)[0]
+    prompts = re.findall(r"~~~text\n(.+?)\n~~~", visible, flags=re.DOTALL)
+    assert len(prompts) == 2 and prompts[0] in opening
+    # At 320 px, GitHub leaves about 163 px for text beside Copy.
+    # Keep whole phrases together and check the actual layout in a browser too.
+    for prompt in prompts:
+        for line in prompt.splitlines():
+            columns = sum(1 if char.isascii() else 2 for char in line)
+            assert columns <= 21, (locale, line)
+    assert "https://" not in prompts[0]
+    time, missing, skipped, unknown = {
+        "zh-TW": ("星期六下午兩點", "時間另行通知", "尚未實測", "未確認"),
+        "zh-Hans": ("星期六下午两点", "时间另行通知", "尚未实测", "未确认"),
+        "en": ("Saturday at 2 pm", "Time to be announced", "Not tested", "Unverified"),
+    }[locale]
+    assert time in prompts[0] and missing in opening
+    assert re.findall(r"https?://\S+", prompts[1]) == ["https://example.com/"]
+    positions = []
+    for name in ("checks", "read", "decide", "picks", "done"):
+        anchor = f"s8-{name}"
+        assert visible.count(f'id="{anchor}"') == 1
+        assert f"](#{anchor})" in visible
+        positions.append(visible.index(f'id="{anchor}"'))
+    assert positions == sorted(positions)
+    exercise = visible.split('id="s8-read"', 1)[1].split('id="s8-decide"', 1)[0]
+    assert prompts[1] in exercise and "Example Domain" in exercise and unknown in exercise
+    sentence, screenshot = {
+        "zh-TW": ("第一句", "截圖"),
+        "zh-Hans": ("第一句", "截图"),
+        "en": ("first sentence", "screenshot"),
+    }[locale]
+    # A page screenshot may omit the browser tab and the page may have no heading.
+    instructions = exercise.split(prompts[1], 1)[1]
+    assert all(term in prompts[1] and term in instructions for term in (sentence, screenshot))
+    offline = visible.split('id="s8-decide"', 1)[1].split('id="s8-picks"', 1)[0]
+    assert all(word in offline for word in ("ALLOW", "ASK", "BLOCK", "check.py", "policy checks passed"))
+    assert _detail_depth_at(text, text.index("~~~python")) == 1
+    checks = visible.split("## ✅", 1)[1]
+    assert skipped in checks and unknown in checks
+    assert f"](../CAPSTONE{page.name.removeprefix('08-agent-interfaces')})" in checks

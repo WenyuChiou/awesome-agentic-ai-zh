@@ -15,7 +15,7 @@ Pairs with [Stage 4 — Workflow Graphs & Agent Frameworks](../../../stages/04-a
 
 ## Task
 
-Three agents each own one step, collaborating to produce a blog intro:
+Have 3 agents write the opening of a blog post together. One researches the topic, another drafts the opening and the third reviews it.
 
 ```
 Researcher → Writer → Critic

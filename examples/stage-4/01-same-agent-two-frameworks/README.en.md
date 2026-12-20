@@ -15,13 +15,13 @@ Pairs with [Stage 4 — Workflow Graphs & Agent Frameworks](../../../stages/04-a
 
 ## Task
 
-A minimal search + summarize agent:
+Build an assistant that **looks up information and summarizes it**.
 
-- Given a query (e.g. "summarize Taipei")
-- Agent uses a `search` tool to hit a knowledge base
-- LLM summarizes the result in 1-2 sentences
+- Enter a request such as “summarize Taipei.”
+- The assistant calls `search` to look up information in the knowledge base.
+- The model summarizes what it found in 1–2 sentences.
 
-Built once in **LangGraph** and once in **CrewAI** — compare styles.
+Try this in **LangGraph** and **CrewAI**. Compare how each framework organizes the steps.
 
 ## How to run — two paths + two frameworks
 

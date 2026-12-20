@@ -153,6 +153,17 @@ def _adjacent_name(context: str, term: str, full_name: str) -> bool:
     return bool(re.search(rf"{name}\s*[（(]\s*$", text[: first.start()], re.I))
 
 
+def training_reader_view(text: str, term: str) -> str:
+    """Expand only the Stage 1 elective when auditing its three advanced terms."""
+    marker = '<details markdown="1" class="model-training-options">'
+    if term not in {"GRPO", "PEFT", "LoRA"} or marker not in text:
+        return text
+    before, optional = text.split(marker, 1)
+    body, after = optional.split("</details>", 1)
+    assert not _token(term).search(before + after), f"{term} belongs in the elective only"
+    return before + '<details markdown="1" open>' + body + "</details>" + after
+
+
 def assert_first_reader_expansion(text: str, term: str, full_name: str) -> None:
     """Allow an unchanged heading with its immediately adjacent visible legend."""
     parsed = reader_blocks(text)
@@ -192,7 +203,10 @@ def test_readme_first_route_links_to_the_term_definition(locale: str, term: str,
 @pytest.mark.parametrize("locale", LOCALES)
 @pytest.mark.parametrize("canonical,term", [(p, t) for p, terms in AUDITED_PAGES.items() for t in terms])
 def test_audited_pages_define_first_reader_encounter(canonical: str, term: str, locale: str) -> None:
-    assert_first_reader_expansion(locale_path(canonical, locale).read_text(encoding="utf-8"), term, FULL_NAMES[term])
+    text = locale_path(canonical, locale).read_text(encoding="utf-8")
+    if canonical == "stages/01-llm-basics.md":
+        text = training_reader_view(text, term)
+    assert_first_reader_expansion(text, term, FULL_NAMES[term])
     if canonical == "stages/06-memory-rag.md":
         # The entry paragraph routes to depth; keep its full terminology there.
         advanced = locale_path("resources/advanced-rag.md", locale)
@@ -308,7 +322,7 @@ def test_json_schema_standard_name_is_not_split_by_an_expansion(locale: str) -> 
 
 
 # Hashes bind the six manually inspected originals; they are not semantic proof.
-REVIEWED_IMAGE_HASHES = {'resources/diagrams/model-lifecycle-to-agent.png': 'aa13946e14ff57a005d28f7f8a0d7bb81644a4ea53290d26f971d44c36154084', 'resources/diagrams/model-lifecycle-to-agent.en.png': '72f295b142def7ac8813f7154973acde2d2f1f1f6e5ba2df0d242bb9a082b383', 'resources/diagrams/model-lifecycle-to-agent.zh-Hans.png': '8dcb27f1621db09a5d410577d75cb868a41fa942430e8828dcfe54f64b88c19b', 'resources/diagrams/banner.png': '8c0f0643278127c971c78fcc97e7dd45ac95338554dba1052334e2bae9c165fb', 'resources/diagrams/banner.en.png': '86c26dd6fb47754b51ac31aef75a870738f8ddc4bbebf7badb514c2c5c372c78', 'resources/diagrams/banner.zh-Hans.png': 'c344a22005c9bf456fdbe5856055925ab5372fccb2eb7662c759e0990ebb7109'}
+REVIEWED_IMAGE_HASHES = {'resources/diagrams/model-lifecycle-to-agent.png': 'aa13946e14ff57a005d28f7f8a0d7bb81644a4ea53290d26f971d44c36154084', 'resources/diagrams/model-lifecycle-to-agent.en.png': '72f295b142def7ac8813f7154973acde2d2f1f1f6e5ba2df0d242bb9a082b383', 'resources/diagrams/model-lifecycle-to-agent.zh-Hans.png': '8dcb27f1621db09a5d410577d75cb868a41fa942430e8828dcfe54f64b88c19b', 'resources/diagrams/banner.png': '160f6ee478239bcd8c92151baf78e193010a1982a07990f60bc5d62115509f1e', 'resources/diagrams/banner.en.png': 'b2b263eebed1d28403a45670d2c02c01c24fcf31343ce4a7d7df288f2d6a3359', 'resources/diagrams/banner.zh-Hans.png': '6216ab9a6df679a982d22d2c99fe570ce291b11d0c70c0739822b85169c89d39'}
 
 @pytest.mark.parametrize("path,expected", REVIEWED_IMAGE_HASHES.items())
 def test_first_image_label_inventory_stays_bound_to_reviewed_pixels(path: str, expected: str) -> None:

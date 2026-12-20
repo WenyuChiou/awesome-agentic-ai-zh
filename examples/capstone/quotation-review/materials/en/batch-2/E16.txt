@@ -1,0 +1,6 @@
+ID: E16
+Date: 2026-12-17 10:20 +08:00
+From: C <c@example.invalid>
+Subject: 32 GB quote still pending
+
+We’re waiting for the warehouse to confirm the price, shipping fee and delivery date for 32 GB.

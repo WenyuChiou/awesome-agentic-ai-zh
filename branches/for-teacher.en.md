@@ -10,9 +10,9 @@
 <a id="what-this-path-helps-you-do"></a>
 ## 📌 What this path helps you do
 
-AI can draft first; teachers decide whether the result is usable. This path shows you how to use AI to prepare materials, design practice, and organize feedback while protecting student information and keeping judgment with people.
+AI can help you draft a lesson, design exercises or organize feedback. Protect student privacy before sharing any material. Then check the draft for accuracy and decide whether it suits your class.
 
-If this is your first visit, start with the short exercise on this page. You only need a **school-approved AI tool**; you do not need to learn programming first. When you want large-scale automation, continue to [Track A](../tracks/cli/A1-cli-intro.en.md).
+Try the exercise below with a **school-approved AI tool**. No coding is required. If you later want to automate routine tasks, see [Track A](../tracks/cli/A1-cli-intro.en.md).
 
 ## 🎯 Learning goals
 
@@ -138,7 +138,7 @@ Next stop: use [Track A](../tracks/cli/A1-cli-intro.en.md) for daily automation;
 <details markdown="1">
 <summary>⏱ Expand: time, tools, cost, and how to start</summary>
 
-The first exercise takes about 20–30 minutes. Start with a school-approved chat tool and fictional data; you do not need an API, CLI, or paid plan.
+Allow 20–30 minutes for the first exercise. Want a quick warm-up? In a school-approved chat tool, try “Write two questions that ask students to explain the water cycle in their own words. Give one hint per question and hold back the answers.” Use fictional data and check the questions and hints yourself before class.
 
 - For one-off lesson prep: stay with a web tool.
 - When using your own sources: first check your school account’s file, sharing, retention, and training terms, then use a source-based notebook.

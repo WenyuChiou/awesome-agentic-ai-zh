@@ -1,0 +1,6 @@
+ID: E03
+Date: 2026-12-10 11:05 +08:00
+From: B <b@example.invalid>
+Subject: We have your request
+
+We’re checking stock for all 120 drives.

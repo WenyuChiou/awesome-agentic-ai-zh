@@ -6,9 +6,9 @@
 
 > [← 回主路線 README](../README.md)
 
-<!-- freshness: canonical=examples/README.md; verified_on=2026-08-31; scope=example-inventory,local-model-tags,download-sizes,sdk-entry-points; max_age_days=90 -->
+<!-- freshness: canonical=examples/README.md; verified_on=2026-12-16; scope=example-inventory,local-model-tags,download-sizes,sdk-entry-points; max_age_days=90 -->
 
-Stage 章節先告訴你「這個觀念是什麼」；這個資料夾讓你真的跑一次。第一次不用把所有模型都裝好，也不用先讀完整份程式。
+在章節裡讀過一個觀念，來這裡動手試一次。先挑一題，從它的 README 開始。只裝這題需要的工具就好。
 
 > **雲端範例相容性**：範例保留 Haiku 4.5 相容性基準。使用雲端前先看該題預算；換新模型不能只改型號。離線測試不代表真實模型品質。
 
@@ -23,7 +23,7 @@ Stage 章節先告訴你「這個觀念是什麼」；這個資料夾讓你真�
 
 <div align="center" markdown="1">
 
-| 核心詞 | 五歲也能懂的說法 | 正確意思 |
+| 核心詞 | 白話解釋 | 正確意思 |
 |:---|:---|:---|
 | **Example（範例）** | 已經拼好的小積木 | 可以直接執行、觀察結果的示範程式 |
 | **Starter（起始程式）** | 留幾塊給你自己拼 | 練習用的最小程式入口，通常是 `starter.py` |
@@ -48,7 +48,7 @@ Stage 章節先告訴你「這個觀念是什麼」；這個資料夾讓你真�
 
 ## 🛠 第一次執行：先跑不花模型費的測試
 
-以下範例有完整的 `test.py`。先複製這三行：
+從專案根目錄開啟終端機。以下範例有完整的 `test.py`，先跑這三行。
 
 ```powershell
 cd examples/stage-3/01-function-calling
@@ -56,7 +56,9 @@ python -m pip install -r requirements.txt
 python test.py
 ```
 
-看到通過訊息，代表程式的固定邏輯能工作；它還沒有證明任何模型一定會答對。接著再選一條真實模型路徑。
+測試通過，代表程式能處理這些固定案例。模型會怎麼回答，還要實際試一次。
+
+**Track A／B** 是你想學什麼。**Path A／B** 是模型在哪裡跑。選 Track B 自己做工具，也可以用本機 Ollama（Path A）。想比較雲端模型的回答，再用雲端 API（Path B）。
 
 <div align="center" markdown="1">
 
@@ -73,9 +75,10 @@ python test.py
 
 ### Path A：Ollama
 
+先開啟 Ollama。若用指令啟動服務，在另一個終端機執行 `ollama serve` 並保持開啟。回到剛才跑測試的終端機，執行下面兩行。
+
 ```powershell
 ollama pull qwen2.5:3b
-ollama serve
 python starter.py
 ```
 
@@ -83,8 +86,10 @@ python starter.py
 
 ### Path B：Anthropic API
 
+先確認預算。在 PowerShell 提示輸入時再貼上練習用的金鑰，避免寫進指令歷史。
+
 ```powershell
-$env:ANTHROPIC_API_KEY = "your-key"
+$env:ANTHROPIC_API_KEY = [System.Net.NetworkCredential]::new("", (Read-Host "ANTHROPIC_API_KEY" -AsSecureString)).Password
 python starter_anthropic.py
 ```
 
@@ -113,17 +118,19 @@ python starter_anthropic.py
 
 ## 🧠 本機模型怎麼選
 
-模型不是「越新就一定越適合」。先用題目指定的 tag，再跑固定測試。下載大小以 Ollama 官方 tag 頁在 **2026-08-31 UTC** 的顯示為準。
+先用題目指定的 tag。下表是 Ollama 官方標籤頁在 **2026-12-16 UTC** 顯示的下載大小，執行時需要的記憶體會因設定而異。
 
 <div align="center" markdown="1">
 
 | 範圍 | 預設 tag | 官方顯示下載大小 | 為什麼 |
 |:---|:---|---:|:---|
-| Stage 1–2 | [`gemma4:e4b`](https://ollama.com/library/gemma4:e4b) | 9.6 GB | 純對話與 Prompt 練習 |
+| Stage 1–2 | [`gemma4:e4b`](https://ollama.com/library/gemma4:e4b) | 9.5 GB | 純對話與 Prompt 練習 |
 | Stage 3–6 | [`qwen2.5:3b`](https://ollama.com/library/qwen2.5:3b) | 1.9 GB | 目前範例的工具呼叫練習預設 |
-| Stage 7 | [`qwen3.5:4b`](https://ollama.com/library/qwen3.5:4b) | 3.4 GB | 評測、觀測與部署的模型路徑；`06-safe-execution` 不需要模型 |
+| Stage 7 | [`qwen3.5:4b`](https://ollama.com/library/qwen3.5:4b) | 4.0 GB | 評測、觀測與部署的模型路徑；`06-safe-execution` 不需要模型 |
 
 </div>
+
+**Stage 6 前三題**練習文字向量、檢索與切分，第 4 題才用語言模型生成答案。第 1 題的 Path B 用 OpenAI 向量 API，請先看該題的金鑰和費用說明。
 
 完整的現行模型、價格、Context 與替代方案只在 [Stage 1](../stages/01-llm-basics.md) 維護，避免兩頁講成不同版本。
 
@@ -186,4 +193,4 @@ python starter_anthropic.py
 - [ ] 我沒有把 key 或私人資料寫進 repo。
 - [ ] 我用測試與 diff 判斷結果，不只看「程式有輸出」。
 
-<small>範例目錄、模型 tag 與官方入口查核：2026-08-31 UTC。</small>
+<small>範例目錄、模型 tag 與官方入口查核：2026-12-16 UTC。</small>

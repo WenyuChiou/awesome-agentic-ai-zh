@@ -4,34 +4,35 @@
 
 [← Back to the main route](../README.en.md)
 
-<!-- freshness: canonical=branches/for-developer.md; verified_on=2026-08-29; scope=coding-agents,tool-identity,permissions,sandboxing,project-status; max_age_days=90 -->
+<!-- freshness: canonical=branches/for-developer.md; verified_on=2026-12-16; scope=coding-agents,tool-identity,permissions,sandboxing,project-status; max_age_days=90 -->
 
 <a id="use-cases-developer-scenarios--how-ai-helps"></a>
 ## 📌 What this path helps you do
 
 An AI coding assistant reads files, edits code, and runs commands. It is fast and can be wrong. This path teaches you to narrow the task, understand each change, and let a person decide whether to keep it.
 
-Recommended route: `A1 → A2 → Stage 5 core 5.1–5.4 → A3`. Progress through [A1](../tracks/cli/A1-cli-intro.en.md), [A2](../tracks/cli/A2-cli-workflow.en.md), [Stage 5](../stages/05-claude-code-ecosystem.en.md), and [A3](../tracks/cli/A3-cli-production.en.md); [Stage 8](../stages/08-agent-interfaces.en.md) is recommended but does not block starting this path. Track B readers can start with [Stage 7](../stages/07-multi-agent-production.en.md).
+Start with [A1](../tracks/cli/A1-cli-intro.en.md) and [A2](../tracks/cli/A2-cli-workflow.en.md). Read sections 5.1–5.4 of [Stage 5](../stages/05-claude-code-ecosystem.en.md), then try the exercises in [A3](../tracks/cli/A3-cli-production.en.md). [Stage 8](../stages/08-agent-interfaces.en.md) is optional but recommended. If you’re on Track B, you can start with [Stage 7](../stages/07-multi-agent-production.en.md).
 
 ## 🎯 Learning goals
 
-After this page, you can:
-1. Separate what a tool is from the surface where you use it.
-2. Limit files, commands, and network access before the tool acts.
-3. Manage a small change with a diff, test, human review, and rollback.
-4. Check code quality, agent behavior, and production telemetry separately.
+After this exercise, try answering four questions.
+
+1. Which tool did you choose, and where do you use it?
+2. How do you limit the files it can read, commands it can run and sites it can reach?
+3. How do you compare changes, run tests, review the result yourself and undo a mistake?
+4. How do you check code quality, the assistant’s actions and the logs from a live service separately?
 
 <a id="coding-agents"></a>
 ## 🧩 Eight core terms
 
-- **IDE／Surface (Integrated Development Environment / interface)**: an IDE is a code workbench; a Surface is where you operate a tool, such as CLI, IDE, desktop, or cloud. One tool can have many Surfaces; looking like an IDE does not mean it only works in an IDE.
-- **Coding Agent／Harness**: a Coding Agent reads code, uses tools, edits files, and continues from results. A Harness connects model, tools, rules, and execution loops. They may be in one product but are not the same thing.
-- **Provider／Router**: a Provider supplies model services; a Router sends requests to one or more Providers. A Router is not a model and does not manage repo permissions.
-- **Model／Runtime**: a Model generates the next content; a Runtime runs it locally or in a service. A local Runtime is not a coding agent.
-- **Sandbox**: a limited area for running code. It reduces the blast radius but is not a perfect guarantee.
-- **Approval**: a person explicitly permits a high-risk action. A passing Test does not grant push, merge, or deploy permission.
-- **Diff／Rollback**: a Diff shows what changed; Rollback reverses the unwanted change. Read the Diff first so you know which files Rollback should touch.
-- **Eval／Observability**: Eval tests quality with fixed cases; Observability records traces, logs, cost, and errors during execution.
+- **IDE／Surface (Integrated Development Environment / interface)**: You write and debug code in an IDE. A surface is where you interact with the assistant, such as a terminal, editor, or web page. Seeing it in an IDE does not mean it only works in an IDE.
+- **Coding Agent／Harness**: The agent reads files, edits code with tools, and checks the result. The harness connects the model and tools and enforces rules such as read-only access. They may be in one product but are not the same thing.
+- **Provider／Router**: The provider runs a model service. The router forwards requests to a suitable provider. You set file permissions separately.
+- **Model／Runtime**: The model generates text or code. The runtime runs it on your computer or a server. Editing files requires tools too.
+- A **Sandbox** can limit file access and network connections. Check what the environment enforces. A program may still have write access even if the prompt says “read only.”
+- **Approval**: Even when tests pass, get permission before you push, merge, or deploy.
+- **Diff／Rollback**: Read the diff to see what changed in each file. Before rolling back, check which changes you would undo.
+- **Eval／Observability**: Evaluate results with the same set of test cases. To find where something went wrong, check traces, logs, costs, and errors.
 
 ### Do not mix up OpenCode, Pi, OpenRouter, and Ollama
 
@@ -114,7 +115,8 @@ Do not ask only “which is strongest?” Ask what files and commands it can acc
 
 ## 📖 Required reading
 
-Read in order, answering one question for each:
+Read these six guides in order. Look for the answer to one question in each.
+
 1. [Claude Code permissions](https://code.claude.com/docs/en/permissions): what do `allow`, `ask`, and `deny` mean?
 2. [OpenAI Codex agent approvals & security](https://learn.chatgpt.com/docs/agent-approvals-security): how do Sandbox, Approval, and network controls work together?
 3. [GitHub Copilot cloud agent](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent): where do cloud and IDE agent modes run?
@@ -124,7 +126,7 @@ Read in order, answering one question for each:
 
 <a id="curated-projects"></a><a id="community-note"></a>
 ## ⭐ Curated tools and projects
-<small>Tool identity, Surface, license, and repository status were checked against official documentation and the GitHub API on 2026-08-29 UTC. Ratings are editorial ratings for this map, not GitHub stars or performance rankings.</small>
+<small>Tool identity, Surface, license, and repository status were checked against official documentation and the GitHub API on 2026-12-16 UTC. Ratings are editorial ratings for this map, not GitHub stars or performance rankings.</small>
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Resources by category, use and limits">
 <table align="center">
@@ -137,7 +139,7 @@ Read in order, answering one question for each:
 </tbody><tbody>
 <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle" width="80">Open-source Coding Agents／Harnesses</th><td><div data-field="entry"><strong><a href="https://github.com/anomalyco/opencode">opencode</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>Core identity:</strong> coding agent／harness</div><div data-field="surface"><strong>Main Surface:</strong>  terminal／desktop</div><div data-field="use">Switch Provider or compatible endpoint</div></td><td><div data-field="status">Active; MIT; <code>AGENTS.md</code> has priority, with <code>CLAUDE.md</code> used only when absent</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://github.com/earendil-works/pi">pi</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>Core identity:</strong> coding agent／harness</div><div data-field="surface"><strong>Main Surface:</strong>  terminal／SDK／RPC</div><div data-field="use">Add extensions, skills, and custom workflows to a small core</div></td><td><div data-field="status">Active; MIT; no built-in Sandbox, so isolate it yourself</div></td></tr>
-<tr><td><div data-field="entry"><strong><a href="https://github.com/Aider-AI/aider">aider</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>Core identity:</strong> coding agent／pair programmer</div><div data-field="surface"><strong>Main Surface:</strong>  CLI</div><div data-field="use">Manage small changes with Git diff, commit, and undo</div></td><td><div data-field="status">Active; Apache-2.0; auto-commit does not skip hooks</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://github.com/Aider-AI/aider">aider</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>Core identity:</strong> coding agent／pair programmer</div><div data-field="surface"><strong>Main Surface:</strong>  CLI</div><div data-field="use">Manage small changes with Git diff, commit, and undo</div></td><td><div data-field="status">Usable, with slower updates. Apache-2.0. Keep Git hooks and review automated commits.</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://github.com/aaif-goose/goose">goose</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>Core identity:</strong> coding／general agent</div><div data-field="surface"><strong>Main Surface:</strong>  CLI／desktop／API</div><div data-field="use">Connect Providers, MCP, and extensions</div></td><td><div data-field="status">Active; Apache-2.0; start with low-privilege extensions</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://github.com/cline/cline">cline</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>Core identity:</strong> coding agent</div><div data-field="surface"><strong>Main Surface:</strong>  IDE／CLI／SDK</div><div data-field="use">Approve tools, files, and browser actions step by step</div></td><td><div data-field="status">Active; Apache-2.0; an IDE Surface is not a safety guarantee</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://github.com/OpenHands/OpenHands">OpenHands</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>Core identity:</strong> software-development agent platform</div><div data-field="surface"><strong>Main Surface:</strong>  web／CLI／SDK／cloud</div><div data-field="use">Handle a fuller issue in an isolated environment</div></td><td><div data-field="status">Active; MIT; larger tasks need checkpoints and human review</div></td></tr>
@@ -160,7 +162,7 @@ Read in order, answering one question for each:
 Next stop: design Skills／MCP with [Stage 5](../stages/05-claude-code-ecosystem.en.md); build Eval, Observability, and production gates with [Stage 7](../stages/07-multi-agent-production.en.md); compare CLI agents in the [CLI agent guide](../resources/cli-agents-guide.en.md).
 
 <details markdown="1"><summary>⏱ Expand: time, environment, cost, and secret boundaries</summary>
-The first exercise takes about 20–40 minutes. Use a disposable repo or new branch, check `git status`, and do not let an agent overwrite work from a colleague or another tool. Keep API keys in environment variables or a secret store, not prompts, README files, or commits. Disable unnecessary network, external-directory, and shell access. Cost varies with Model, Provider, input, and retries. Sandbox limits the blast radius; protect external services, credentials, and human Approval separately.
+The first exercise takes about 20–40 minutes. Use a disposable repo or new branch, check `git status`, and do not let an agent overwrite work from a colleague or another tool. Keep API keys in environment variables or a secret store, not prompts, README files, or commits. Disable unnecessary network, external-directory, and shell access. Cost varies with Model, Provider, input, and retries. A sandbox can limit which files a program can read or change. Check which services it can reach, whose account and credentials it can use, and which actions need human approval.
 </details>
 <a id="workflows-to-master-by-frequency"></a><a id="3-concrete-workflow-recipes"></a>
 <details markdown="1"><summary>🧪 Expand: from daily changes to team workflows</summary>
@@ -174,14 +176,22 @@ Use read-only tokens, minimum repository permissions, and fixed inputs. Do not t
 Build baseline tests, then work by module. Each batch gets a checkpoint, Diff, and Rollback; do not hand over the whole repo at once.
 </details>
 <a id="common-pitfalls-anti-patterns"></a>
-<details markdown="1"><summary>🧯 Expand: common mistakes, alternatives, and rollback</summary>
+<details markdown="1">
+<summary>🧯 Expand: common mistakes, alternatives, and rollback</summary>
+
+<div align="center" markdown="1">
+
 | Problem | Use this instead |
-|---|---|
+|:---|:---|
 | An IDE screen makes you think the tool only works in an IDE | Separate core identity from every Surface |
 | Treating OpenRouter, Ollama, and OpenCode as one category | Choose Router, Runtime, and Coding Agent separately |
 | Accepting a green Test immediately | Read the Diff, confirm coverage, then approve |
 | Judging safety by line count | Check scope, testability, reversibility, and readable Diff |
 | Skipping hooks because Aider auto-commits | Enable required verification/hooks and follow the review gate |
 | Multiple tools edit one file simultaneously | Clarify ownership, use separate worktrees, and integrate manually |
-Rollback only confirmed targets after checking `git status` and Diff; never use a broad reset to erase others’ work.
+
+</div>
+
+Before undoing changes, check `git status` and review the Diff. Undo only your own confirmed changes, and leave everyone else's work untouched.
+
 </details>

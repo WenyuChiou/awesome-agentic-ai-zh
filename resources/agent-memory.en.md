@@ -2,11 +2,11 @@
 
 [繁體中文](agent-memory.md) | [English](agent-memory.en.md) | [简体中文](agent-memory.zh-Hans.md)
 
-<!-- freshness: canonical=resources/agent-memory.md; verified_on=2026-08-30; scope=memory,privacy,retention,isolation,project-status; max_age_days=90 -->
+<!-- freshness: canonical=resources/agent-memory.md; verified_on=2026-12-16; scope=memory,privacy,retention,isolation,project-status; max_age_days=90 -->
 
 ← [Back to Stage 6: RAG and Memory](../stages/06-memory-rag.en.md)
 
-**Agent Memory** is like a notebook with management rules. It is not a secret archive of every chat. It stores only information needed later, permitted by the user, and available to view, change, and delete.
+How can an assistant remember you prefer Celsius? With **Agent Memory**, store only useful details the user agrees to keep. Let them view, edit and delete those details.
 
 ## 📌 Learning goals
 
@@ -31,7 +31,7 @@ By the end of this page, you can:
 
 </div>
 
-**The key decision:** put product manuals in a knowledge base; put the current task’s progress in short-term state; only preferences saved with user consent may become long-term memory.
+Keep manuals in a knowledge base, progress in short-term state and user preferences in long-term memory only with consent.
 
 ## 📚 Required reading
 
@@ -43,10 +43,10 @@ By the end of this page, you can:
 
 ## ⏱ Two time ranges
 
-- **Short-term Memory** serves one thread or current task, such as messages, uploaded files, tool results, and task progress. LangGraph commonly keeps it in thread-scoped state through a checkpointer.
-- **Long-term Memory** is needed across threads or sessions, such as user-approved preferences, project facts, or reusable experience. It must isolate users and applications with namespaces.
+- **Short-term Memory** holds messages, files, tool results and progress for one thread. LangGraph saves thread state with a checkpointer.
+- **Long-term Memory** spans threads and sessions. Isolate approved preferences, project facts and lessons by user and application namespace.
 
-Short-term does not mean “only in RAM,” and long-term does not mean “never delete.” The difference is retrieval scope and lifecycle, not the name of a storage device.
+Scope and retention matter. Short-term state can persist on disk. Long-term memory can expire.
 
 ## 🧠 Three content types
 
@@ -60,7 +60,7 @@ Short-term does not mean “only in RAM,” and long-term does not mean “never
 
 </div>
 
-**Semantic memory** and **semantic search** are not the same thing: the first is a type of stored content; the second is a retrieval method based on similar meaning.
+**Semantic memory** stores facts. **Semantic search** finds related information by meaning.
 
 ## 🔄 A Memory lifecycle
 
@@ -86,7 +86,7 @@ Short-term does not mean “only in RAM,” and long-term does not mean “never
 
 </div>
 
-**Start with a data table.** Content that fits clear fields does not need vector search first; a problem that short-term state solves does not need permanent memory.
+**Start with a data table** for fixed fields. Use short-term state when a task needs no lasting memory.
 
 ## 🛡️ Memory safety floor
 
@@ -102,10 +102,10 @@ Short-term does not mean “only in RAM,” and long-term does not mean “never
 Save one non-sensitive preference only, such as “give the short version first.”
 
 1. Write the preference with `user_id`, source, time, and retention period.
-2. Search and read it from another thread.
-3. Change it to “show a table first” and confirm the old value is no longer used.
-4. Delete it, then search again; the result must be empty.
-5. Query with a different `user_id`; it must not see the first user’s content.
+2. Retrieve the preference in a new thread for the same user.
+3. **Test isolation before deletion.** The same search should hide the record for another `user_id` and show it again for the original user.
+4. Switch to “show a table first” and verify it replaces the old preference.
+5. Delete it. The original `user_id` should now find no record.
 
 **Done when:** tests for add, search, update, delete, and user isolation all pass. `add` alone is not enough.
 
@@ -136,7 +136,7 @@ Save one non-sensitive preference only, such as “give the short version first.
 
 Ratings represent educational value for this learning map, not a project-quality leaderboard. Choose a memory shape first, then a tool.
 
-<small>Existing entries verified: 2026-08-30 UTC; new entries verified: 2026-10-15 UTC</small>
+<small>Memory and project details checked on 2026-12-16 UTC. See the pinned TencentDB example below.</small>
 
 Local or self-hosted does not mean zero model or storage cost.
 When evaluating a memory tool, test update and deletion, not only write and search.
@@ -150,10 +150,10 @@ Also test user/workspace isolation and whether malicious content can poison futu
     <tr><td><div data-field="entry"><strong><a href="https://github.com/langchain-ai/langmem">LangMem</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>Best for:</strong> Teams already using LangGraph</div><div data-field="learn"><strong>What you can learn:</strong> hot-path/background memory</div></td><td><div data-field="status"><strong>Status/limits:</strong> MIT; understand the LangGraph store first</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://github.com/letta-ai/letta">Letta project entry</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>Best for:</strong> Understanding the Letta product boundary first</div><div data-field="learn"><strong>What you can learn:</strong> current installation, docs, and source locations</div></td><td><div data-field="status"><strong>Status/limits:</strong> Landing page; the retired V1 server remains only on the archive branch</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://github.com/letta-ai/letta-code">Letta Code</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>Best for:</strong> Building a stateful agent or App Server</div><div data-field="learn"><strong>What you can learn:</strong> agent harness, git-backed MemFS, persistent identity</div></td><td><div data-field="status"><strong>Status/limits:</strong> Current source; a product-oriented harness, not a general memory database</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://github.com/vshulcz/deja-vu">deja-vu</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>Best for:</strong> Using the memory that already exists on disk</div><div data-field="learn"><strong>What you can learn:</strong> episodic memory built from coding-agent session files; lexical (BM25) retrieval with no embeddings by default, plus optional semantic recall through <code>deja embed</code></div></td><td><div data-field="status"><strong>Status/limits:</strong> MIT; local by default. A configured remote embedding endpoint receives the indexed text, with credentials already redacted; a local Ollama or LM Studio keeps it on the machine</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://github.com/vshulcz/deja-vu">deja-vu</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>Best for:</strong> Using the memory that already exists on disk</div><div data-field="learn"><strong>What you can learn:</strong> episodic memory built from coding-agent session files; lexical (BM25) retrieval with no embeddings by default, plus optional semantic recall through <code>deja embed</code></div></td><td><div data-field="status"><strong>Status/limits:</strong> MIT. Indexing and search run locally by default. The program checks for updates. A remote embedding endpoint receives indexed text after credential redaction. Choose a local Ollama or LM Studio endpoint to keep that text on the machine.</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://github.com/hindsightai/hindsight">Hindsight</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>Best for:</strong> Readers comparing explicit memory operations</div><div data-field="learn"><strong>What you can learn:</strong> <code>retain</code> / <code>recall</code> / <code>reflect</code>: store, retrieve, and reason over memories to answer</div></td><td><div data-field="status"><strong>Status/limits:</strong> MIT; do not treat vendor benchmarks as your own quality evidence</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://github.com/volcengine/OpenViking">OpenViking</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐ (advanced)</span></td><td><div data-field="audience"><strong>Best for:</strong> Teams organizing large agent contexts</div><div data-field="learn"><strong>What you can learn:</strong> Filesystem-like organization for resources, memories, and skills</div></td><td><div data-field="status"><strong>Status/limits:</strong> Main project: AGPL-3.0. CLI/examples are separately licensed. The README adds rewriting language.</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://github.com/TencentCloud/TencentDB-Agent-Memory">TencentDB Agent Memory</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>Best for:</strong> Memory-governance readers</div><div data-field="learn"><strong>What you can learn:</strong> Chat Memory, Skill, LLM-Wiki, CodeGraph; owners, versions, visibility, agent bindings</div></td><td><div data-field="status"><strong>Status/limits:</strong> MIT; SQLite by default; extraction uses a model endpoint. Check network and data access</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://github.com/TencentCloud/TencentDB-Agent-Memory">TencentDB Agent Memory</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>Best for:</strong> Memory-governance readers</div><div data-field="learn"><strong>What you can learn:</strong> Chat Memory, Skill, LLM-Wiki, CodeGraph; owners, versions, visibility, agent bindings</div></td><td><div data-field="status"><strong>Status/limits:</strong> MIT. The version linked below defaults to SQLite. Extraction requires a model endpoint. Review network access, permissions and data flows before self-hosting.</div></td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">Time and relationships</th><td><div data-field="entry"><strong><a href="https://github.com/getzep/graphiti">Graphiti</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>Best for:</strong> Applications whose relationships change over time</div><div data-field="learn"><strong>What you can learn:</strong> bi-temporal facts, temporal graphs</div></td><td><div data-field="status"><strong>Status/limits:</strong> Apache-2.0; requires a graph database and governance</div></td></tr>
@@ -169,7 +169,7 @@ Also test user/workspace isolation and whether malicious content can poison futu
 </table>
 </div>
 
-Self-hosting does not guarantee offline use: extraction/Proxy use configured models; Tencent Cloud is optional. The Docker example disables Gateway Bearer auth; some read-only Knowledge routes need no service key. Avoid untrusted networks; check consent, providers, and retention/deletion before imports. <a href="https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/e9a82935b52741e0c798c75326e90b7144eb4d5f/deploy/global-images/.env.example">deployment configuration</a> / <a href="https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/e9a82935b52741e0c798c75326e90b7144eb4d5f/MemoryKnowledge/src/middleware/auth.ts">service authentication boundaries</a>. Docs/config reviewed; performance and isolation untested.
+These settings refer to the version reviewed on 2026-10-16. Self-hosting does not guarantee offline use: extraction/Proxy use configured models; Tencent Cloud is optional. The Docker example disables Gateway Bearer auth; some read-only Knowledge routes need no service key. Avoid untrusted networks; check consent, providers, and retention/deletion before imports. <a href="https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/e9a82935b52741e0c798c75326e90b7144eb4d5f/deploy/global-images/.env.example">deployment configuration</a> / <a href="https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/e9a82935b52741e0c798c75326e90b7144eb4d5f/MemoryKnowledge/src/middleware/auth.ts">service authentication boundaries</a>. Docs/config reviewed; performance and isolation untested.
 
 Read OpenViking's <a href="https://github.com/volcengine/OpenViking/blob/main/LICENSE">LICENSE</a> before integration.
 

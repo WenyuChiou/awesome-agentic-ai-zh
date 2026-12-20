@@ -57,9 +57,9 @@ _HTML_LINK = re.compile(
     r'(?P<href>[^"\']+)(?P=quote)',
     re.IGNORECASE,
 )
-_BRAND_ASSET = re.compile(
+_UI_ASSET = re.compile(
     r'(?P<attr>\b(?:src|srcset)=")(?:\.\./)*'
-    r'(?P<path>resources/ui/brands/[a-z-]+\.(?:svg|png|webp))(?=")'
+    r'(?P<path>resources/ui/(?:brands|course)/[a-z-]+\.(?:svg|png|webp))(?=")'
 )
 _GITHUB_BLOB_ROOT = "https://github.com/WenyuChiou/awesome-agentic-ai-zh/blob/main/"
 _THEME_SEARCH_SHARE = re.compile(
@@ -74,6 +74,7 @@ _LANGUAGE_ALTERNATE_LINK = re.compile(
 )
 _PAGE_TITLE = re.compile(r"<h1\b[^>]*>")
 _PAGE_TITLE_ICONS = {
+    "resources/study-plan": "reading",
     "stages/00-foundations": "setup",
     "stages/01-llm-basics": "model",
     "stages/02-prompt-engineering": "prompt",
@@ -437,6 +438,15 @@ def rewrite_local_html_links(
                 rewritten += f"?{parsed.query}"
             if parsed.fragment:
                 rewritten += f"#{parsed.fragment}"
+        elif (
+            repo_target.is_file()
+            and target.startswith("examples/capstone/quotation-review/")
+            and repo_target.suffix in {".zip", ".txt"}
+        ):
+            # These lesson downloads ship once at the root of the multilingual
+            # site. A link beside a README can still point to an existing source
+            # file after MkDocs rewrites it. Keep it on this build, not main.
+            rewritten = parsed._replace(path=get_relative_url(target, page_url)).geturl()
         elif repo_target.is_file():
             rewritten = _GITHUB_BLOB_ROOT + repo_target.relative_to(root).as_posix()
             if parsed.fragment:
@@ -495,6 +505,80 @@ def sanitize_theme_placeholders(output: str) -> str:
     return _THEME_SEARCH_SHARE.sub(r"\1\2#\2", output)
 
 
+# Pixel bounds of the existing localized artwork (x, y, width, height).
+# Only the lesson opts in. The optional training guide uses the same PNG.
+_MODEL_STEPS = {
+    "zh-TW": ("看整張圖", "1–3　學會接話", "4–5　照要求回答", "6　讀留言作答", "右欄　Agent 系統"),
+    "zh-Hans": ("看全图", "1–3　学会接话", "4–5　按要求回答", "6　读留言作答", "右栏　Agent 系统"),
+    "en": ("Full diagram", "1–3 · Predict", "4–5 · Instructions",
+           "6 · Answer", "Agent system"),
+}
+_MODEL_DESCRIPTIONS = {
+    "zh-TW": (
+        "預訓練讓模型從大量資料中學習預測下一個詞元，得到基礎模型。",
+        "後訓練可用示範、偏好比較或回饋，讓指令模型更能照要求回答。",
+        "推論時，模型讀取這次的輸入，產生回答。",
+        "Agent 系統可搭配提示詞、檢索增強生成、記憶、工具與執行架構，通常不改變模型權重。",
+    ),
+    "zh-Hans": (
+        "预训练让模型从大量数据中学习预测下一个词元，得到基础模型。",
+        "后训练可用示范、偏好比较或反馈，让指令模型更能按要求回答。",
+        "推理时，模型读取这次的输入，生成回答。",
+        "Agent 系统可搭配提示词、检索增强生成、记忆、工具与执行架构，通常不改变模型权重。",
+    ),
+    "en": (
+        "Pre-training on large amounts of data teaches the base model to predict the next token.",
+        "Examples, preference comparisons or feedback during post-training help the model follow instructions.",
+        "During inference, the model reads the current input and generates a response.",
+        "An AI Agent can use prompts, retrieval-augmented generation, memory, tools and a harness. "
+        "These usually leave the model weights unchanged.",
+    ),
+}
+_MODEL_CARDS = ((19, 183, 633, 369), (684, 183, 400, 369),
+                (1116, 183, 196, 375), (1354, 176, 304, 515))
+_MODEL_CARDS_EN = ((15, 181, 636, 381), (683, 181, 403, 376),
+                   (1117, 181, 197, 381), (1358, 176, 298, 526))
+
+
+def _model_views(content: str, src: str, locale: str) -> str:
+    """Offer native, keyboard-friendly close-ups without duplicating the PNG."""
+    labels = _MODEL_STEPS[locale]
+    width, cards = (1671, _MODEL_CARDS_EN) if locale == "en" else (1672, _MODEL_CARDS)
+    choices = []
+    for index, label in enumerate(labels):
+        checked = " checked" if index == 0 else ""
+        choices.append(
+            f'<label><input type="radio" name="model-view" value="{index}"{checked}>{label}</label>'
+        )
+        if not index:
+            continue
+        x, y, w, h = cards[index - 1]
+        style = (
+            f"max-width:{w}px;aspect-ratio:{w}/{h};background-image:url('{src}');"
+            f"background-size:{100 * width / w:.4f}% auto;"
+            f"background-position:{100 * x / (width - w):.4f}% {100 * y / (941 - h):.4f}%"
+        )
+        description = html_lib.escape(_MODEL_DESCRIPTIONS[locale][index - 1], quote=True)
+        view = f'<span class="model-card" role="img" aria-label="{description}" style="{style}"></span>'
+        choices.append(view)
+        if index <= 3:
+            key = ("1-3", "4-5", "6")[index - 1]
+            content = content.replace(
+                f"<!-- model-view:{key} -->",
+                f'<details class="model-step"><summary>{label}</summary>{view}</details>',
+            )
+    title = {"zh-TW": "放大看原圖", "zh-Hans": "放大看原图", "en": "Zoom in on the diagram"}[locale]
+    # The full image is hidden visually while a close-up is selected.
+    original = next((m[0] for m in _DIAGRAM_IMAGE.finditer(content) if m["src"] == src), "")
+    overview = html_lib.escape(_attribute(original, "alt") or labels[0])
+    controls = (
+        f'<fieldset class="model-views" aria-describedby="model-overview"><legend>{title}</legend>'
+        f'<span id="model-overview" hidden>{overview}</span>{"".join(choices)}</fieldset>'
+    )
+    link = f'<a class="aaz-diagram__image-link" href="{src}"'
+    return content.replace(link, controls + link, 1)
+
+
 def enhance_diagram_html(content: str, *, locale: str) -> str:
     """Add lightweight delivery and a keyboard-accessible original-image link."""
 
@@ -542,7 +626,16 @@ def enhance_diagram_html(content: str, *, locale: str) -> str:
             return match.group(0)
         return _enhance_image(match.group(0), src)
 
-    return _DIAGRAM_IMAGE.sub(enhance_remaining, content)
+    content = _DIAGRAM_IMAGE.sub(enhance_remaining, content)
+    if "<!-- model-view:1-3 -->" in content and locale in _MODEL_STEPS:
+        # Only use a local, fixed asset path in the CSS url().
+        source = re.search(
+            r'class="aaz-diagram__image-link" href="((?:\./|\.\./)*(?:resources/)?diagrams/'
+            r'model-lifecycle-to-agent(?:\.en|\.zh-Hans)?\.png)"', content
+        )
+        if source:
+            content = _model_views(content, source[1], locale)
+    return content
 
 
 def on_page_markdown(markdown: str, *, page, config, files) -> str:
@@ -625,7 +718,7 @@ def on_page_content(html: str, *, page, config, files) -> str:
     src = (getattr(page.file, "src_path", "") or "").replace("\\", "/")
     del config, files
     html = rewrite_local_html_links(html, src_path=src, page_url=page.url)
-    html = _BRAND_ASSET.sub(
+    html = _UI_ASSET.sub(
         lambda match: match["attr"] + get_relative_url(match["path"], page.url), html
     )
     locale = _locale_for_page(src, page.url)
@@ -644,9 +737,55 @@ def on_page_content(html: str, *, page, config, files) -> str:
     return enhance_diagram_html(html, locale=locale)
 
 
+_ILLUSTRATIONS = {
+    "goal": "📌🎯📍⭐",
+    "reading": "📚📖📜🙏",
+    "tools": "🛠🔧🧰⚙🧯🩺🏗🚧🐛",
+    "check": "✅📋📏⚖",
+    "branches": "🗺🚪🧭🔀🪜🌳🤔",
+    "key": "🔑💡🔐🛡",
+    "researcher": "🧪🔬🔎🔭",
+    "workflow": "🔄🔁⏱⏳",
+    "terminal": "💻",
+    "model": "🧩🧱🦙🤖",
+    "everyday-users": "🧑☕",
+    "setup": "🎒📦🌱",
+    "launch": "🚀▶➡⚡",
+    "interface": "🖱🌐📊🪞🌏",
+    "memory": "🧠",
+    "integrate": "🤝🔌🔗",
+    "prompt": "💬✍",
+    "teacher": "🎓",
+}
+_MARK_TO_GLYPH = {mark: glyph for glyph, marks in _ILLUSTRATIONS.items() for mark in marks}
+# Match a single decorative prefix only. Keep warnings, status, ratings and code intact.
+_SECTION_MARK = re.compile(
+    r'(?P<tag><(?:h[1-6]|summary)\b[^>]*>|<span class="md-ellipsis">|<nav class="md-nav" aria-label=")'
+    r'(?P<space>\s*)(?P<mark>[' + re.escape("".join(_MARK_TO_GLYPH)) + r'])\ufe0f?[ \t]+'
+)
+
+
+# Only lesson callouts use this smaller set. Never translate inline status marks.
+_NOTE_MARK = re.compile(
+    r'(?P<tag><p>|<li><strong>)(?P<space>\s*)'
+    r'(?P<mark>[🎓📍📚📌💡📊📋🐛🔗✍🌏💬🧪])\ufe0f?[ \t]+'
+)
+
+def illustrate_sections(html: str) -> str:
+    """Decorate headings after slug creation. Keep navigation labels text-only."""
+    def replace(match: re.Match[str]) -> str:
+        tag = match["tag"]
+        if tag.startswith(("<span", "<nav")):
+            return tag + match["space"]
+        glyph = _MARK_TO_GLYPH[match["mark"]]
+        return f'{tag}<span class="aaz-glyph aaz-section-glyph aaz-glyph--{glyph}" aria-hidden="true"></span> '
+
+    return _NOTE_MARK.sub(replace, _SECTION_MARK.sub(replace, html))
+
+
 def on_post_page(output: str, *, page, config) -> str:
     src = (getattr(page.file, "src_path", "") or "").replace("\\", "/")
-    output = sanitize_theme_placeholders(output)
+    output = illustrate_sections(sanitize_theme_placeholders(output))
     return add_locale_metadata(
         output, src_path=src, site_url=config.site_url, page_url=page.url
     )

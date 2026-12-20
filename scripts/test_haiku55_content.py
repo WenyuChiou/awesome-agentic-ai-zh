@@ -33,7 +33,7 @@ def test_current_haiku_facts_and_historical_boundary(locale):
     assert '≤100K' in row and '>100K' in row
     assert 'Sonnet cache read US$0.10' in row
     assert '2026-10-07' in text and '2026-10-08 UTC' in text
-    assert 'verified_on=2026-09-22' in text
+    assert 'verified_on=2026-12-20' in text
     assert 'https://www.anthropic.com/claude-haiku-5-5' in text
     assert 'https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide' in text
     assert 'Haiku 4.5' in text and 'temperature' in text
@@ -92,6 +92,59 @@ def test_fact_pack_tracks_only_anthropic_reverification():
     import yaml
     pack = yaml.safe_load((ROOT / 'scripts/freshness-models.yml').read_text())
     assert pack['stage01_fact_pack']['provider_updates']['anthropic'] == '2026-10-08'
-    assert pack['stage01_fact_pack']['verified_on'] == '2026-09-22'
+    assert pack['stage01_fact_pack']['verified_on'] == '2026-12-20'
     assert pack['stage01_fact_pack']['official_sources']['claude_haiku'].endswith('/haiku-5-5/overview')
     assert 'Haiku 5.5' in pack['current_frontier_models']['anthropic']
+
+
+@pytest.mark.parametrize('locale', LOCALES)
+@pytest.mark.parametrize('runs', [2, 20])
+def test_cloud_usage_adds_both_languages_without_rounding(locale, runs, monkeypatch):
+    _, code = snippets(locale)
+    sample = next(c for c in code if 'range(20)' in c and 'anthropic' in c)
+    calls = []
+
+    def create(**kwargs):
+        calls.append(kwargs)
+        n = len(calls)
+        return SimpleNamespace(usage=SimpleNamespace(input_tokens=n, output_tokens=n + 1))
+
+    client = SimpleNamespace(messages=SimpleNamespace(create=create))
+    monkeypatch.setitem(sys.modules, 'anthropic', SimpleNamespace(Anthropic=lambda: client))
+    with contextlib.redirect_stdout(io.StringIO()) as output:
+        exec(sample.replace('range(20)', f'range({runs})'), {})
+    assert len(calls) == runs * 2
+    assert all(call['model'] == 'claude-haiku-4-5' for call in calls)
+    labels = ('Chinese' if locale == '.en' else '中文', 'English')
+    for i, label in enumerate(labels):
+        subtotal = sum(range(i * runs + 1, (i + 1) * runs + 1))
+        assert f'[{label}] input_total={subtotal} input_mean={subtotal / runs:.1f}' in output.getvalue()
+    total_in = sum(range(1, 2 * runs + 1))
+    total_out = total_in + 2 * runs
+    assert f'input_total={total_in} output_total={total_out}' in output.getvalue()
+    assert f'{(total_in + 5 * total_out) / 1_000_000:.6f}' in output.getvalue()
+
+
+@pytest.mark.parametrize('locale', LOCALES)
+def test_exercise_six_compares_one_prompt_on_the_two_chat_models(locale, monkeypatch):
+    _, code = snippets(locale)
+    local, cloud = (sample for sample in code if 'ReAct' in sample)
+    for sample in (local, cloud):
+        assert 'sys.stdout.reconfigure(encoding="utf-8"' in sample
+    calls = []
+
+    def create(**kwargs):
+        calls.append(kwargs)
+        return SimpleNamespace(content=[SimpleNamespace(type='text', text='A. B. C.')],
+                               stop_reason='end_turn', usage=SimpleNamespace(input_tokens=8, output_tokens=6))
+
+    client = SimpleNamespace(messages=SimpleNamespace(create=create))
+    monkeypatch.setitem(sys.modules, 'anthropic', SimpleNamespace(Anthropic=lambda: client))
+    with contextlib.redirect_stdout(io.StringIO()) as output:
+        exec(cloud, {})
+    messages = next(node.value for node in ast.walk(ast.parse(local))
+                    if isinstance(node, ast.keyword) and node.arg == 'messages')
+    assert len(calls) == 1
+    assert calls[0]['model'] == 'claude-haiku-4-5'
+    assert calls[0]['messages'] == ast.literal_eval(messages)
+    assert 'A. B. C.' in output.getvalue()

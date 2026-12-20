@@ -47,6 +47,27 @@ def test_book_keeps_chapters_and_assets_working(tmp_path: Path) -> None:
     assert f'href="{book_links._GITHUB_BLOB_ROOT}.github/checks.md#checks"' in result
 
 
+def test_book_ships_the_a3_handout_but_not_arbitrary_yaml(tmp_path: Path) -> None:
+    repo = Path(__file__).resolve().parents[1]
+    chapter = Path("tracks/cli/A3-cli-production.md")
+    handout = Path("resources/examples/handout.yml")
+    link = "../../" + handout.as_posix()
+    assert f"]({link})" in (repo / chapter).read_text(encoding="utf-8")
+
+    page = tmp_path / chapter.with_suffix(".html")
+    page.parent.mkdir(parents=True)
+    page.write_text(
+        f'<a href="{link}">Handout</a><a href="../../mkdocs.yml">Config</a>',
+        encoding="utf-8",
+    )
+    book_links.finish_book(tmp_path, repo)
+    rendered = page.read_text(encoding="utf-8")
+    assert f'href="{link}"' in rendered
+    assert (page.parent / link).read_bytes() == (repo / handout).read_bytes()
+    assert not (tmp_path / "mkdocs.yml").exists()
+    assert f'href="{book_links._GITHUB_BLOB_ROOT}mkdocs.yml"' in rendered
+
+
 def test_quick_guide_keeps_locale_and_existing_fragments() -> None:
     html = (
         '<h1 id="guide">Guide</h1><p>Introduction.</p>'
@@ -83,3 +104,39 @@ def test_cover_and_home_link_keep_their_locale_for_dark_mode() -> None:
     link = _theme_roadmap_link('<a href="../resources/diagrams/banner.zh-Hans.png">View</a>')
     assert 'data-aaz-light-href="resources/diagrams/banner.png"' in link
     assert 'data-aaz-dark-href="resources/ui/roadmaps/roadmap-dark.png"' in link
+
+
+def test_illustrated_sections_keep_anchors_and_plain_navigation() -> None:
+    from mkdocs_hooks import illustrate_sections
+
+    src = (
+        '<h2 id="-practice">🛠 Practice</h2><summary>📚 阅读</summary>'
+        '<span class="md-ellipsis">\n  🧑 個人助手</span>'
+        '<nav class="md-nav" aria-label="🧑 個人助手"></nav>'
+        '<h2 id="-advanced">🚧 Advanced extensions</h2>'
+        '<span class="md-ellipsis">🚧 Advanced extensions</span>'
+        '<pre><code>🛠 Practice</code></pre><p>⭐⭐⭐⭐⭐</p>'
+        '<h3>⚠️ Warning</h3><h3>🛑 Stop</h3><h3>⭐⭐ Rating</h3>'
+    )
+    page = illustrate_sections(src)
+    assert '<h2 id="-practice"><span class="aaz-glyph aaz-section-glyph aaz-glyph--tools"' in page
+    assert 'aaz-glyph--reading" aria-hidden="true"></span> 阅读' in page
+    assert '<span class="md-ellipsis">\n  個人助手</span>' in page
+    assert 'aria-label="個人助手"' in page
+    assert page[page.index("<pre>"):] == src[src.index("<pre>"):]
+    assert '<h2 id="-advanced"><span class="aaz-glyph aaz-section-glyph aaz-glyph--tools"' in page
+    assert '<span class="md-ellipsis">Advanced extensions</span>' in page
+    assert illustrate_sections(page) == page
+
+def test_illustrated_notes_preserve_code_status_and_ratings() -> None:
+    from mkdocs_hooks import illustrate_sections
+
+    status = '<p>✅ Done</p><li>⭐ Rating</li><code>📚 Learn</code><pre>💡 Tip</pre>'
+    result = illustrate_sections(
+        '<p>🎓 Practice</p><li><strong>🔗 Link</strong></li><p>📍 Reference</p>' + status
+    )
+    assert 'aaz-glyph--teacher"' in result
+    assert 'aaz-glyph--integrate"' in result
+    assert 'aaz-glyph--goal"' in result
+    assert result.endswith(status)
+    assert illustrate_sections(result) == result

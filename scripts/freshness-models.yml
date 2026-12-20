@@ -11,31 +11,53 @@
 
 stage01_fact_pack:
   canonical: 'stages/01-llm-basics.md'
-  verified_on: '2026-09-22'
+  verified_on: '2026-12-20'
   provider_updates:
     claude_fable_mythos: '2026-11-09'
     gpt: '2026-11-19'
-    gpt_astra63: '2026-12-11'
+    gpt_astra63: '2026-12-19'
     kimi: '2026-10-26'
     gemini: '2026-10-29'
     gemini_hydrogen: '2026-11-15'
+    gemini_helium: '2026-12-19'
+    gemini_live_1: '2026-12-19'
+    gemini_argon_routing: '2026-12-19'
     gemini_carbon: '2026-11-19'
     gemini_neon: '2026-11-19'
     gemini_deprecation_and_voice: '2026-12-03'
     anthropic: '2026-10-08'
-    typesafe_jev: '2026-10-15'
-    muse: '2026-12-11'
-    minimax: '2026-12-11'
+    gemma4: '2026-12-20'
+    hunyuan: '2026-12-20'
+    gemini_flash38: '2026-12-20'
+    typesafe_jev: '2026-12-20'
+    muse: '2026-12-20'
+    minimax: '2026-12-20'
     qwen4_open_weights: '2026-12-11'
     glm54_public_api: '2026-12-11'
-    mistral: '2026-10-15'
+    mistral: '2026-12-20'
     mistral_large4: '2026-11-25'
     gpt_features: '2026-10-15'
-    deepseek: '2026-10-23'
+    deepseek: '2026-12-20'
     gpt_decisions: '2026-10-23'
     cloudflare_clef: '2026-10-23'
   scope: ['models', 'pricing', 'availability', 'deprecations', 'model-lifecycle']
   official_sources:
+    gemini_helium_model: 'https://aistudio.google.com/docs/models/gemini-helium'
+    muse_retirement: 'https://dev.meta.ai/help/policies-and-privacy/contributor-tier'
+    glimmer15: 'https://dev.meta.ai/docs/muse-glimmer'
+    muse_spark_open: 'https://dev.meta.ai/docs/muse-spark-open'
+    gemini_cache_changes: 'https://aistudio.google.com/docs/caching#gemini-4-caching-pricing-changes'
+    gemma4_card: 'https://gemma.ai/models/gemma-4/model-card/'
+    minimax_routes: 'https://platform.minimax.io/docs/api-reference/text-openai-api'
+    mistral5: 'https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview'
+    gemini_helium: 'https://aistudio.google.com/docs/changelog#12-18-2026'
+    gemini_helium_limits: 'https://aistudio.google.com/docs/latest-model'
+    gemini_helium_pricing: 'https://aistudio.google.com/docs/pricing#gemini-helium'
+    antigravity_models: 'https://antigravity.google/docs/models/'
+    gemini_argon_routing: 'https://aistudio.google.com/docs/changelog#12-15-2026'
+    gemini_helium_app: 'https://antigravity.google/blog/gemini-helium-in-google-antigravity/'
+    gemini_live_1: 'https://aistudio.google.com/docs/changelog#12-16-2026'
+    gemini_live_1_pricing: 'https://aistudio.google.com/docs/pricing#gemini-live-1'
     gemini_hydrogen: 'https://aistudio.google.com/docs/models/gemini-4-hydrogen'
     gemini_hydrogen_pricing: 'https://aistudio.google.com/docs/pricing#gemini-4-hydrogen'
     gemini_hydrogen_migration: 'https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen'
@@ -79,7 +101,7 @@ stage01_fact_pack:
     gemini_argon_deprecation: 'https://aistudio.google.com/docs/changelog#12-01-2026'
     deepseek: 'https://api-docs.deepseek.com/quick_start/pricing/'
     deepseek_updates: 'https://api-docs.deepseek.com/updates/'
-    deepseek_weights: 'https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017'
+    deepseek_weights: 'https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214'
     kimi: 'https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart'
     kimi_models: 'https://platform.kimi.ai/docs/models'
     kimi_cache: 'https://platform.kimi.ai/docs/guide/context-caching'
@@ -97,7 +119,7 @@ stage01_fact_pack:
     glm: 'https://docs.z.ai/guides/llm/glm-5.3'
     yi: 'https://github.com/01-ai/Yi'
     llama: 'https://dev.meta.ai/llama'
-    muse: 'https://huggingface.co/meta-models/Muse-Glimmer-30B'
+    muse: 'https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B'
     muse_spark: 'https://dev.meta.ai/docs/models'
     muse_wonder: 'https://dev.meta.ai/docs/models'
     grok: 'https://docs.x.ai/developers/models/grok-4.7'
@@ -128,6 +150,20 @@ stage01_fact_pack:
     grok: 'https://docs.x.ai/developers/pricing'
     mimo: 'https://mimo.mi.com/models/en-US/mimo-v2.6-pro'
   model_updates:
+    gemini_helium:
+      status: 'stable'
+      api_model_id: 'gemini-helium'
+      general_access_date: '2026-12-18'
+      free_tier: true
+      unified_api_context: '1M'
+      default_per_request: '64K'
+      antigravity_context: '512K'
+      cache: 'implicit only'
+      standard_usd_per_million: {input: 1.50, cached_input: 0.075, output: 7.50}
+    gemini_live_1:
+      status: 'stable'
+      api_model_id: 'gemini-live-1'
+      general_access_date: '2026-12-16'
     gpt_astra63:
       status: 'available'
       api_model_id: 'gpt-6.3-astra'
@@ -198,9 +234,68 @@ knowledge_worker_product_updates:
     official_source: 'https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent'
     status: 'Phased global rollout since 2026-12-09; personal and team minis remain in preview'
 
+track_a2_fact_pack:
+  canonical: 'tracks/cli/A2-cli-workflow.md'
+  verified_on: '2026-12-18'
+  scope: ['cli-tools', 'skills', 'permissions', 'maintenance']
+  official_sources:
+    codex_rules: 'https://learn.chatgpt.com/docs/agent-configuration/agents-md'
+    claude_rules: 'https://code.claude.com/docs/en/memory'
+    gemini_cli_rules: 'https://geminicli.com/docs/cli/gemini-md/'
+    opencode_rules: 'https://opencode.ai/docs/instructions/'
+    codex_skills: 'https://learn.chatgpt.com/docs/build-skills'
+    claude_skills: 'https://code.claude.com/docs/en/skills'
+    gemini_cli_skills: 'https://geminicli.com/docs/cli/using-agent-skills/'
+    opencode_skills: 'https://opencode.ai/docs/skills/'
+    specification: 'https://agentskills.io/specification'
+    writing_style: 'https://learn.chatgpt.com/docs/personalize'
+    design_review: 'https://github.com/google/elephant-goldfish-model'
+
+track_a1_fact_pack:
+  canonical: 'tracks/cli/A1-cli-intro.md'
+  verified_on: '2026-12-18'
+  scope: ['cli-tools', 'access', 'permissions', 'maintenance']
+  official_sources:
+    google_consumer_migration: 'https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals'
+    antigravity_cli: 'https://antigravity.google/product/antigravity-cli'
+    gemini_cli_auth: 'https://geminicli.com/docs/get-started/authentication/'
+    gemini_cli_sandbox: 'https://geminicli.com/docs/cli/sandbox/'
+    claude_permissions: 'https://code.claude.com/docs/en/permissions'
+    codex_cli: 'https://learn.chatgpt.com/docs/codex/cli'
+    opencode_rules: 'https://opencode.ai/docs/instructions/'
+    goose: 'https://goose-docs.ai/'
+    aider_git: 'https://aider.chat/docs/git.html'
+    pi_security: 'https://docs.pi.dev/latest/security'
+    hermes: 'https://hermesagent.com/docs'
+    grok_build: 'https://github.com/xai-org/grok-build'
+    openrouter: 'https://openrouter.ai/docs/faq'
+    ollama: 'https://ollama.com/'
+  notes:
+    google: 'Personal accounts start with Antigravity CLI. Existing Gemini CLI users should verify their organization or API access.'
+    permissions: 'Pi has no built-in sandbox. For the optional Git exercise, turn off Aider auto-commits. Use chat and edit manually when file access cannot be limited.'
+    scope_limit: 'These instructions cover the A1 practice folder. No account-specific prices or model catalog changes.'
+
+stage02_fact_pack:
+  canonical: 'stages/02-prompt-engineering.md'
+  verified_on: '2026-12-18'
+  scope: ['models', 'pricing', 'availability', 'licenses', 'maintenance']
+  official_sources:
+    ollama_local_model: 'https://ollama.com/library/gemma4:e4b'
+    anthropic_pricing: 'https://platform.claude.com/docs/en/about-claude/pricing'
+    haiku_migration: 'https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide'
+    prompt_tutorial: 'https://github.com/anthropics/prompt-eng-interactive-tutorial'
+    course_license: 'https://github.com/anthropics/courses/blob/master/LICENSE'
+    google_prompting: 'https://aistudio.google.com/docs/prompting-strategies'
+    prompt_flow_migration: 'https://learn.microsoft.com/en-us/azure/foundry-classic/how-to/prompt-flow-migration-overview'
+  notes:
+    examples: 'Local gemma4:e4b and metered claude-haiku-4-5. Exercise budgets are suggestions, not API rates or enforced limits.'
+    tutorial: 'No license file or SPDX identifier listed. Ask the authors before redistributing or adapting.'
+    courses: 'Anthropic Courses is archived under CC-BY-NC-4.0. Microsoft Prompt Engine is archived.'
+    prompt_flow: 'Use the migration guide for existing projects.'
+
 stage03_fact_pack:
   canonical: 'stages/03-tool-use-and-hello-agent.md'
-  verified_on: '2026-08-27'
+  verified_on: '2026-12-16'
   scope: ['models', 'pricing', 'tool-apis', 'security']
   scoped_updates:
     deepseek_hosted_tools: '2026-12-01'
@@ -229,7 +324,7 @@ stage03_fact_pack:
 
 stage04_fact_pack:
   canonical: 'stages/04-agent-frameworks.md'
-  verified_on: '2026-08-27'
+  verified_on: '2026-12-16'
   scope: ['frameworks', 'releases', 'maintenance', 'licenses', 'security']
   official_sources:
     anthropic_agent_patterns: 'https://www.anthropic.com/engineering/building-effective-agents'
@@ -249,11 +344,12 @@ stage04_fact_pack:
     smolagents_security: 'https://huggingface.co/docs/smolagents/tutorials/secure_code_execution'
     pydantic_ai_outputs: 'https://pydantic.dev/docs/ai/core-concepts/output/'
     agno: 'https://docs.agno.com/'
-    vercel_eve: 'https://vercel.com/blog/introducing-eve'
+    vercel_eve: 'https://vercel.com/changelog/eve-is-now-generally-available'
+    letta_code: 'https://github.com/letta-ai/letta-code'
 
 stage05_fact_pack:
   canonical: 'stages/05-claude-code-ecosystem.md'
-  verified_on: '2026-08-29'
+  verified_on: '2026-12-16'
   scope: ['claude-code', 'mcp', 'skills', 'plugins', 'subagents', 'workflows', 'agent-sdk', 'security']
   official_sources:
     claude_code_overview: 'https://code.claude.com/docs/en/features-overview'
@@ -276,7 +372,7 @@ stage05_fact_pack:
 
 stage06_fact_pack:
   canonical: 'stages/06-memory-rag.md'
-  verified_on: '2026-08-30'
+  verified_on: '2026-12-16'
   scope: ['rag', 'retrieval', 'embeddings', 'vector-stores', 'memory', 'evaluation', 'project-status']
   official_sources:
     langchain_retrieval: 'https://docs.langchain.com/oss/python/deepagents/retrieval'
@@ -306,7 +402,7 @@ stage06_fact_pack:
 
 advanced_rag_fact_pack:
   canonical: 'resources/advanced-rag.md'
-  verified_on: '2026-08-30'
+  verified_on: '2026-12-16'
   scope: ['rag', 'retrieval', 'reranking', 'graph-rag', 'evaluation', 'project-status']
   official_sources:
     langchain_retrieval: 'https://docs.langchain.com/oss/python/deepagents/retrieval'
@@ -332,10 +428,10 @@ mcp_skills_catalog_updates:
 
 agent_memory_fact_pack:
   canonical: 'resources/agent-memory.md'
-  verified_on: '2026-08-30'
+  verified_on: '2026-12-16'
   resource_updates:
-    hindsight: '2026-10-15'
-    openviking: '2026-10-15'
+    hindsight: '2026-12-16'
+    openviking: '2026-12-16'
   scope: ['memory', 'privacy', 'retention', 'isolation', 'project-status']
   official_sources:
     langchain_memory: 'https://docs.langchain.com/oss/python/concepts/memory'
@@ -358,10 +454,10 @@ agent_memory_fact_pack:
 
 stage07_fact_pack:
   canonical: 'stages/07-multi-agent-production.md'
-  verified_on: '2026-09-13'
+  verified_on: '2026-12-16'
   resource_updates:
-    openai_responses_multi_agent: '2026-12-11'
-    google_managed_agents: '2026-12-03'
+    openai_responses_multi_agent: '2026-12-16'
+    google_managed_agents: '2026-12-16'
   scope: ['evals', 'observability', 'human-approval', 'persistence', 'recovery', 'orchestration', 'resources']
   official_sources:
     anthropic_evals: 'https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents'
@@ -379,7 +475,7 @@ stage07_fact_pack:
 
 walkthrough_fact_pack:
   canonical: 'walkthroughs/build-first-agent-in-7-steps.md'
-  verified_on: '2026-09-13'
+  verified_on: '2026-12-16'
   scope: ['models', 'frameworks', 'evals', 'observability', 'human-approval', 'interfaces']
   official_sources:
     anthropic_model_ids: 'https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions'
@@ -392,7 +488,7 @@ walkthrough_fact_pack:
 
 stage075_fact_pack:
   canonical: 'stages/07.5-advanced-agentic-concepts.md'
-  verified_on: '2026-09-13'
+  verified_on: '2026-12-16'
   scope: ['agent-patterns', 'harnesses', 'evals', 'dynamic-workflows', 'framework-status', 'research']
   official_sources:
     anthropic_agent_patterns: 'https://www.anthropic.com/engineering/building-effective-agents'
@@ -417,7 +513,7 @@ stage075_fact_pack:
 
 stage08_fact_pack:
   canonical: 'stages/08-agent-interfaces.md'
-  verified_on: '2026-08-28'
+  verified_on: '2026-12-16'
   scope: ['computer-use', 'browser-use', 'sandboxes', 'availability', 'benchmarks', 'security']
   official_sources:
     anthropic_computer_use: 'https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool'
@@ -431,6 +527,9 @@ stage08_fact_pack:
     browser_use: 'https://github.com/browser-use/browser-use'
     e2b: 'https://github.com/e2b-dev/E2B'
     cloudflare_sandbox_sdk: 'https://github.com/cloudflare/sandbox-sdk'
+    cloudflare_sdk_migration: 'https://developers.cloudflare.com/sandbox/sdk/migrate/'
+    browsesafe_paper: 'https://arxiv.org/abs/2511.20597'
+    openai_deprecations: 'https://developers.openai.com/api/docs/deprecations'
     modal_sandboxes: 'https://modal.com/docs/guide/sandboxes'
     vercel_sandbox: 'https://vercel.com/docs/sandbox'
     brave_indirect_prompt_injection: 'https://brave.com/blog/comet-prompt-injection/'
@@ -440,7 +539,7 @@ stage08_fact_pack:
 
 researcher_path_fact_pack:
   canonical: 'branches/for-researcher.md'
-  verified_on: '2026-08-29'
+  verified_on: '2026-12-16'
   scope: ['research-tools', 'citations', 'privacy', 'reproducibility', 'project-status']
   official_sources:
     gemini_notebook_rename: 'https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/'
@@ -453,7 +552,7 @@ researcher_path_fact_pack:
 
 developer_path_fact_pack:
   canonical: 'branches/for-developer.md'
-  verified_on: '2026-08-29'
+  verified_on: '2026-12-16'
   scope: ['coding-agents', 'tool-identity', 'permissions', 'sandboxing', 'project-status']
   official_sources:
     claude_code_overview: 'https://code.claude.com/docs/en/overview'
@@ -471,13 +570,17 @@ developer_path_fact_pack:
 
 cookbook_fact_pack:
   canonical: 'resources/cookbook.md'
-  verified_on: '2026-08-30'
+  verified_on: '2026-12-16'
   scope: ['skills', 'mcp', 'documents', 'gemini-notebook', 'zotero', 'local-runtime', 'cli-tools']
   official_sources:
     claude_code_skills: 'https://code.claude.com/docs/en/slash-commands'
     claude_code_mcp: 'https://code.claude.com/docs/en/mcp'
     mcp_python_v2: 'https://github.com/modelcontextprotocol/python-sdk/blob/main/docs/whats-new.md'
     anthropic_skills: 'https://github.com/anthropics/skills'
+    anthropic_docx_license: 'https://github.com/anthropics/skills/blob/main/skills/docx/LICENSE.txt'
+    anthropic_pdf_license: 'https://github.com/anthropics/skills/blob/main/skills/pdf/LICENSE.txt'
+    anthropic_pptx_license: 'https://github.com/anthropics/skills/blob/main/skills/pptx/LICENSE.txt'
+    anthropic_xlsx_license: 'https://github.com/anthropics/skills/blob/main/skills/xlsx/LICENSE.txt'
     gemini_notebook_rename: 'https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/'
     zotero_local_api: 'https://www.zotero.org/support/dev/web_api/v3/local_api'
     opencode: 'https://opencode.ai/docs/'
@@ -493,7 +596,7 @@ cookbook_fact_pack:
 
 examples_index_fact_pack:
   canonical: 'examples/README.md'
-  verified_on: '2026-08-31'
+  verified_on: '2026-12-16'
   scope: ['example-inventory', 'local-model-tags', 'download-sizes', 'sdk-entry-points']
   official_sources:
     ollama_gemma4_e4b: 'https://ollama.com/library/gemma4:e4b'
@@ -505,10 +608,11 @@ examples_index_fact_pack:
 
 agent_paradigms_fact_pack:
   canonical: 'resources/agent-paradigms.md'
-  verified_on: '2026-08-30'
+  verified_on: '2026-12-16'
   scope: ['tool-identity', 'surfaces', 'deployment', 'security', 'project-status']
   official_sources:
     opencode: 'https://opencode.ai/docs/'
+    ollama_cloud: 'https://docs.ollama.com/cloud'
     pi: 'https://pi.dev/docs/latest/security'
     openrouter: 'https://openrouter.ai/docs/faq'
     ollama: 'https://github.com/ollama/ollama'
@@ -521,7 +625,7 @@ agent_paradigms_fact_pack:
 
 courses_fact_pack:
   canonical: 'resources/courses.md'
-  verified_on: '2026-08-29'
+  verified_on: '2026-12-16'
   course_updates:
     hugging_face_context: '2026-10-15'
     langchain_deep_agents: '2026-10-15'
@@ -555,7 +659,7 @@ courses_fact_pack:
 
 glossary_fact_pack:
   canonical: 'resources/glossary.md'
-  verified_on: '2026-08-31'
+  verified_on: '2026-12-16'
   scope: ['protocols', 'product-identities', 'terminology', 'official-links', 'model-lifecycle']
   official_sources:
     openai_agent_guide: 'https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/'
@@ -582,7 +686,7 @@ glossary_fact_pack:
 
 model_training_fact_pack:
   canonical: 'resources/model-training-guide.md'
-  verified_on: '2026-08-31'
+  verified_on: '2026-12-16'
   scope: ['model-training', 'post-training', 'adaptation', 'compression', 'inference']
   official_sources:
     openai_model_development: 'https://openai.com/policies/how-chatgpt-and-our-foundation-models-are-developed/'
@@ -595,7 +699,7 @@ model_training_fact_pack:
 
 setup_guide_fact_pack:
   canonical: 'resources/setup-guide.md'
-  verified_on: '2026-08-31'
+  verified_on: '2026-12-16'
   provider_entrypoint_updates:
     nvidia_nim_llm_api: '2026-10-15'
     mistral_vibe: '2026-12-06'
@@ -625,6 +729,15 @@ verified_pages:
     max_age_days: 90
   - canonical: 'resources/model-training-guide.md'
     required_scopes: ['model-training', 'post-training', 'adaptation', 'compression', 'inference']
+    max_age_days: 90
+  - canonical: 'tracks/cli/A2-cli-workflow.md'
+    required_scopes: ['cli-tools', 'skills', 'permissions', 'maintenance']
+    max_age_days: 90
+  - canonical: 'tracks/cli/A1-cli-intro.md'
+    required_scopes: ['cli-tools', 'access', 'permissions', 'maintenance']
+    max_age_days: 90
+  - canonical: 'stages/02-prompt-engineering.md'
+    required_scopes: ['models', 'pricing', 'availability', 'licenses', 'maintenance']
     max_age_days: 90
   - canonical: 'stages/03-tool-use-and-hello-agent.md'
     required_scopes: ['models', 'pricing', 'tool-apis', 'security']
@@ -700,9 +813,11 @@ current_frontier_models:
     - "GPT-6 Luna"
     - "GPT-5.6 Sol / Terra / Luna (previous generation; not Stage 01 defaults)"
   typesafe_ai:
-    - "Jev 1.13 / jev-1.13.0 (official model; service in early access)"
-    - "Jev 1.14 / jev-1.14.0 (Preview; jev-preview, not jev-latest)"
+    - "Jev 1.14 / jev-1.14.0 (jev-latest; Cloudflare still serves Jev 1.13)"
+    - "Jev 1.16 / jev-1.16.0 (Preview; jev-preview)"
   google_gemini:
+    - "Gemini Helium"
+    - "Gemini Live 1"
     - "Gemini 4 Hydrogen"
     - "Gemini 4 Neon"
     - "Gemini 4 Carbon"
@@ -710,15 +825,18 @@ current_frontier_models:
     - "Gemini 3.1 Pro Preview"
   deepseek:
     - "DeepSeek-V4-Pro"
-    - "DeepSeek-V4.1-Flash-1017 (deepseek-flash; open weights MIT)"
+    - "DeepSeek-V4.1-Flash-1214 (deepseek-flash; open weights MIT)"
   moonshot:
     - "Kimi K3.1 Pro / kimi-k3.1-pro (API available; full weights announced for 2026-11-04)"
     - "Kimi K3.1 Pro Highspeed / kimi-k3.1-pro-highspeed"
     - "Kimi K3 (previous generation)"
   tencent:
-    - "Hy3"
+    - "Hy4 / hy4"
+    - "Hy4 Flash / hy4-flash"
+    - "Hy3 / hy3"
   minimax:
     - "MiniMax M4 / MiniMax-M4"
+    - "MiniMax M4 Highspeed / MiniMax-M4-Highspeed"
     - "MiniMax M3.1 Flash / MiniMax-M3.1-Flash"
     - "MiniMax M3 (legacy API and open weights)"
   alibaba:
@@ -726,22 +844,26 @@ current_frontier_models:
     - "Qwen4-35B-A3B (open weights, Apache-2.0)"
     - "Qwen 3.8 open weights"
   zhipu:
-    - "GLM-5.3 (public API reference)"
+    - "GLM-5.3 (downloadable weights)"
     - "GLM-5.4 / glm-5.4 (Z.ai Model API and Mistral Cloud)"
   zero_one_ai:
     - "Yi-34B / Yi-9B (historical baseline; current maintenance unverified)"
   meta:
     - "Llama 4 Scout / Maverick"
-    - "Muse Glimmer 30B"
+    - "Muse Glimmer 1.5 (30B, open weights)"
+    - "Muse Spark Open (816B, Muse Model License)"
+    - "Muse Wonder 1.0 / muse-wonder-1.0 (Preview)"
     - "Muse Ember 1.1 / muse-ember-1.1 (Meta Model API, Standard mode only)"
-    - "Muse Spark 1.3 (Meta Model API public preview)"
+    - "Muse Spark 1.3 / muse-spark-1.3 (Standard; Contributor retired 2026-12-16)"
   xai:
     - "Grok 4.7"
   xiaomi:
     - "MiMo V2.6 Pro"
   google_gemma:
-    - "Gemma 4"
+    - "Gemma 4 (Apache 2.0)"
   mistral:
+    - "Mistral 5 Nano / mistral-5-nano (Preview, open weights)"
+    - "Mistral 5 Flash / mistral-5-flash (Preview, open weights)"
     - "Mistral Large 4 (hosted API; weights released 2026-10-29)"
     - "Mistral Medium 3.5 (deprecated API; Modified MIT weights)"
     - "Mistral Small 4"
@@ -783,7 +905,7 @@ stale_patterns:
     qualifier_terms: []
     note: 'The current Meta Llama documentation entry point is https://dev.meta.ai/llama'
 
-  - pattern: '(?:54 exercises|54 個練習|54 个练习|gemma4:e4b.{0,60}7\.5 GB|gemma4:e2b.{0,60}4\.0 GB)'
+  - pattern: '(?:54 exercises|54 個練習|54 个练习|gemma4:e4b.{0,60}(?:7\.5|9\.6) GB|qwen3\.5:4b.{0,60}3\.4 GB|gemma4:e2b.{0,60}4\.0 GB)'
     include_files: ['examples/README.md']
     qualifier_terms: []
     note: 'The examples index must use the real folder inventory and current official Ollama tag sizes'
@@ -831,22 +953,22 @@ stale_patterns:
   - pattern: 'Gemini 3\.5 (Flash|Pro)'
     include_files: ['stages/01-llm-basics.md']
     qualifier_terms: ['前身', '歷史', '历史', '舊版', '旧版', 'legacy', 'historical', 'replaced', 'superseded']
-    note: 'Stage 01 starts its Gemini model picker with Gemini 4 Hydrogen'
+    note: 'Stage 01 starts its Gemini model picker with Gemini Helium'
 
   - pattern: 'GLM-5\.2'
     include_files: ['stages/01-llm-basics.md']
     qualifier_terms: ['前身', '歷史', '历史', '舊版', '旧版', 'legacy', 'historical', 'replaced', 'superseded']
-    note: 'Stage 01 recommends GLM-5.3'
+    note: 'Stage 01 recommends GLM-5.4 for API use. GLM-5.3 weights are a separate download.'
 
   - pattern: 'Hunyuan T1|TurboS'
     include_files: ['stages/01-llm-basics.md']
     qualifier_terms: ['前身', '歷史', '历史', '舊', '旧', 'legacy', 'historical', 'migrated', 'migration', 'closed', '關閉', '关闭', '遷移', '迁移']
-    note: 'Tencent migrated or closed the former Hunyuan model line; Stage 01 recommends Hy3'
+    note: 'Tencent migrated or closed the former Hunyuan model line; see Hy4 and Hy4 Flash'
 
   - pattern: 'hy3-preview'
     include_files: ['stages/01-llm-basics.md']
     qualifier_terms: ['sunset', 'shutdown', 'shuts down', '2026-08-31', '下線', '下线', '歷史', '历史', 'legacy']
-    note: 'Tencent shut down hy3-preview on 2026-08-31; Stage 01 recommends Hy3'
+    note: 'Tencent shut down hy3-preview on 2026-08-31; see Hy4 and Hy4 Flash'
 
   - pattern: 'deepseek-chat|deepseek-reasoner'
     include_files: ['stages/01-llm-basics.md']
@@ -939,7 +1061,7 @@ stale_patterns:
   - pattern: 'Sandbox Agents.{0,100}(?:generally available|\bGA\b|正式可用|穩定介面|稳定接口)'
     include_files: ['stages/07.5-advanced-agentic-concepts.md', 'stages/08-agent-interfaces.md', 'resources/glossary.md']
     qualifier_terms: ['Beta', 'beta', 'preview', '預覽', '预览']
-    note: 'OpenAI Agents SDK Sandbox Agents are currently documented as Beta'
+    note: 'Removal of the Sandbox Agents beta label alone does not establish general availability'
 
   # Stage 08 interface, availability, benchmark, and license checks. Mirror
   # locales inherit each canonical include path through the freshness checker.
@@ -978,10 +1100,10 @@ stale_patterns:
     qualifier_terms: []
     note: 'Do not turn the Sandbox Agents abstraction into an unsupported blanket provider-integration claim'
 
-  - pattern: 'cloudflare/sandbox-sdk.{0,160}(?:generally available|\bGA\b|正式可用|穩定版|稳定版)'
+  - pattern: 'cloudflare/sandbox-sdk.{0,160}(?:before v1\.0|v1\.0 前|pre-v1\.0|scheduling policy is generally available|排程政策已正式推出|调度策略已正式发布)'
     include_files: ['stages/08-agent-interfaces.md', 'resources/glossary.md']
-    qualifier_terms: ['Beta', 'before v1.0', 'v1.0 前', '可能改變', '可能变化']
-    note: 'Cloudflare Sandbox SDK is Beta and its APIs may change before v1.0'
+    qualifier_terms: ['historical', '歷史', '历史']
+    note: 'Sandbox SDK 1.0 shipped. The Durable Object scheduling policy is still in beta.'
 
   # Researcher/developer/Cookbook facts and product identities. Mirror locales
   # inherit each canonical include path through check-2026-freshness.py. This C2a

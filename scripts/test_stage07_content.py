@@ -131,7 +131,7 @@ CORE_TABLE_HEADERS = {
     "zh-TW": (
         "先解決什麼",
         "核心詞",
-        "五歲也能懂的說法",
+        "白話解釋",
         "本章用途／技術界線",
     ),
     "en": (
@@ -143,7 +143,7 @@ CORE_TABLE_HEADERS = {
     "zh-Hans": (
         "先解决什么",
         "核心词",
-        "五岁也能懂的说法",
+        "通俗解释",
         "本章用途／技术边界",
     ),
 }
@@ -506,7 +506,7 @@ def test_three_locales_have_the_same_external_urls_and_current_fact_sources() ->
     assert url_lists["zh-TW"] == url_lists["en"] == url_lists["zh-Hans"]
     assert CURRENT_FACT_URLS <= set(url_lists["zh-TW"])
     for page in PAGES.values():
-        assert "2026-09-13 UTC" in page.read_text(encoding="utf-8")
+        assert "2026-12-16 UTC" in page.read_text(encoding="utf-8")
 
 
 @pytest.mark.parametrize("page", PAGES.values())
@@ -697,8 +697,8 @@ def test_optional_managed_readings_are_dated_and_keep_security_boundaries(
 ) -> None:
     text = page.read_text(encoding="utf-8")
     visible = _without_closed_details(text)
-    assert "2026-12-03 UTC" in visible
-    assert "verified_on=2026-09-13" in text
+    assert "2026-12-16 UTC" in visible
+    assert "verified_on=2026-12-16" in text
     assert "https://developers.openai.com/api/docs/guides/responses-multi-agent" in visible
     assert "https://ai.google.dev/gemini-api/docs/antigravity-agent" in visible
     assert "https://aistudio.google.com/docs/antigravity-agent#model-selection" in text
@@ -736,10 +736,10 @@ def test_optional_resource_reviews_do_not_relabel_the_full_fact_pack() -> None:
     pack = yaml.safe_load(
         (ROOT / "scripts/freshness-models.yml").read_text(encoding="utf-8")
     )["stage07_fact_pack"]
-    assert pack["verified_on"] == "2026-09-13"
+    assert pack["verified_on"] == "2026-12-16"
     assert pack["resource_updates"] == {
-        "openai_responses_multi_agent": "2026-12-11",
-        "google_managed_agents": "2026-12-03",
+        "openai_responses_multi_agent": "2026-12-16",
+        "google_managed_agents": "2026-12-16",
     }
     assert pack["official_sources"]["openai_responses_multi_agent"] == (
         "https://developers.openai.com/api/docs/guides/responses-multi-agent"

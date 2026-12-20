@@ -1,71 +1,88 @@
 # Stage 4 — Workflow Graph 与 Agent 框架
 
-> [繁体中文](./04-agent-frameworks.md) | **简体中文** | [English](./04-agent-frameworks.en.md)
+> [繁體中文](./04-agent-frameworks.md) | **简体中文** | [English](./04-agent-frameworks.en.md)
 
-你在 Stage 3 已经自己写过 **Agent Loop**。这一关先把多步工作画成 **Workflow Graph**，再选 **Framework（框架）** 来帮你接线。先看懂工作地图，再选工具箱，才不会因为某个框架很流行就硬把事情变复杂。
+“帮我写一段台北旅游简介，先给我看，等我同意再发布。”
 
-<!-- freshness: canonical=stages/04-agent-frameworks.md; verified_on=2026-08-27; scope=frameworks,releases,maintenance,licenses,security; max_age_days=90 -->
+Stage 3 的助手会查天气了。现在请它写一段简介。数据够了，还要再查吗？你还没同意，程序该停在哪里？
+
+先画出流程，就能看出哪些步骤交给模型判断，哪些规则要由程序守住。
+
+<!-- freshness: canonical=stages/04-agent-frameworks.md; verified_on=2026-12-16; scope=frameworks,releases,maintenance,licenses,security; max_age_days=90 -->
 
 ## 📌 学习目标
 
-完成这一关后，你可以：
-
-- 用自己的话分清 Agent Loop、Workflow Graph、Agent framework 与多角色系统。
-- 先选最简单能完成任务的工具，不为了流行硬加角色。
-- 跑完五个练习，亲手比较 LangGraph、CrewAI、Smolagents 与 Pydantic AI。
-- 说出交接、存档与人工批准各自解决什么问题。
+- 画出查数据、写草稿和等人确认的顺序。
+- 判断哪些步骤用几行程序就够，何时值得用 **框架**。
+- 用五个练习比较 LangGraph、CrewAI、Smolagents 和 Pydantic AI 的做法。
+- 说明何时需要分工、怎么交接，以及中断后如何继续。
 
 ## 🧩 先认识八个核心词
 
-- **Workflow（工作流程）／Workflow Graph（工作流程图）** 像把食谱画成路线图。每个步骤是一个**节点（node）**。线会指向下一站，叫**连线（edge）**。遇到不同情况时，可以走不同的分支。程序先定好路线，模型只做需要判断的步骤。
-- **Framework（框架）**：一盒已经整理好的积木。它帮你接好循环、工具、记录与错误处理；但盒子越大，藏起来的细节也越多。
-- **Agent（智能体）**：像拿到目标的助手。模型可以根据当前结果决定下一步，但真正的权限、验证与停止条件仍由程序控制。
-- **Orchestration（编排）**：像交通指挥。它安排谁先做、谁后做、数据交给谁，以及失败时怎么回来。
-- **State（状态）**：像工作中的笔记本。它记住当前输入、工具结果、进度与下一步需要的数据。
-- **Checkpoint（检查点）**：像游戏存档。流程中断后，可以从已保存的位置继续，不必全部重来。
-- **Handoff（交接）**：像把工作单交给另一位同学。新的 Agent 接手后，需要拿到足够背景，也不能得到不需要的权限。
-- **Human-in-the-loop（HITL，人在循环中）**：像先举手请老师看。程序在花钱、寄信、删除数据或发布前暂停，等人批准才继续。
+<div class="reader-core-terms">
+<table align="center">
+<thead><tr><th scope="col" width="128" align="center" nowrap="nowrap">先处理什么</th><th scope="col" width="232" nowrap="nowrap">核心词</th><th scope="col" nowrap="nowrap">用通俗的话说</th><th scope="col" nowrap="nowrap">本章用法与注意事项</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">先画路线</th><td><strong>Workflow（工作流程）／Workflow Graph（工作流程图）</strong></td><td>工作流程是做事的顺序，画出来就是流程图。</td><td>查资料、写台北旅游简介、暂停等你确认，每一步都是<strong>节点（node）</strong>。<strong>边（edge）</strong>指向下一步。</td></tr>
+<tr><td><strong>Framework（框架）</strong></td><td>现成的工具箱。</td><td>用它把查资料和写草稿连起来，还能保存进度。</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">谁来做</th><td><strong>Agent（智能体）</strong></td><td>能按目标决定下一步的助手。</td><td>它可以判断要不要再查，能不能发布由程序把关。</td></tr>
+<tr><td><strong>Orchestration（编排）</strong></td><td>像编辑分派工作。</td><td>安排谁查资料、谁写稿、交接哪些资料，出错时从哪一步继续。</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">怎么接着做</th><td><strong>State（状态）</strong></td><td>这次工作的笔记。</td><td>记下查到的资料、目前的草稿和你的决定。</td></tr>
+<tr><td><strong>Checkpoint（检查点）</strong></td><td>把笔记存成一份进度记录。</td><td>写完草稿先存起来，等你确认后就能接着做。</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">交给谁</th><td><strong>Handoff（交接）</strong></td><td>把工作交给另一个助手。</td><td>交给写稿助手时，只给它需要的资料和权限。</td></tr>
+<tr><td><strong>Human-in-the-loop（HITL，人在循环中）</strong></td><td>重要决定留给人。</td><td>发布前一定要停下来问你。你没同意，就不能发布。</td></tr>
+</tbody>
+</table>
+</div>
 
 <a id="-先分清loopframework-与-graph"></a>
 ## 🧭 先分清：Loop、Graph 与 Framework
 
-<div align="center" markdown="1">
+<div align="center" class="reader-table-picker" markdown="1">
 
-| 名称 | 五岁也懂的说法 | 正确边界与学习位置 |
+| 名称 | 要回答的问题 | 拿台北简介来试 |
 |:---|:---|:---|
-| **Agent Loop** | 助手做一步、看结果，再决定下一步 | Stage 3 的一次执行内循环：model → tool call → execute → tool result → model |
-| **Workflow Graph** | 把每一站和道路画出来 | 用 node、edge、branch 与 state 表示工作顺序；格子里可以是 Agent、工具、检查或人工批准 |
-| **Agent Framework** | 一盒帮你接线的工具积木 | 提供 runner、tool、state、handoff、checkpoint 等零件；一个 Agent 也能使用 |
-| **Loop Engineering** | 设计它怎么反复做、怎么验证、何时停 | Stage 7 才加入预算、验证、恢复与人工升级 |
-| **Production orchestration（上线编排）** | 把整张工作地图做成真的能安全运行 | Stage 7 才为多个 loop、工具和人工批准加上观测、恢复与停止规则；新兴文章也可能称为 Graph Engineering |
+| **Agent Loop** | 还需要查吗？ | 查一次、看结果，再决定要不要继续 |
+| **Workflow Graph** | 接下来往哪走？ | 看当前状态（state）选分支（branch）。资料够就写稿，缺资料就先查 |
+| **Agent Framework** | 有哪些现成工具能用？ | 用框架保存草稿和进度 |
+| **Loop Engineering** | 试几次就该停？ | 查不到就停，说明缺了什么 |
+| **Production orchestration（上线编排）** | 交给别人用前，还要做什么？ | Stage 7 会教你设预算、检查结果、监看每一步，发布前要有人同意。断线后要能恢复，确认同一篇不会发两次。 |
 
 </div>
 
-**Framework 是工具箱；Workflow Graph 是你画出的工作地图；Production orchestration 是让地图能安全运行的工程工作。** **Graph Engineering** 是新兴但还未统一的称呼，不是 Framework 的另一个名字。**Multi-Agent** 可以放进图里，但不是每张图都需要多个 Agent，也不是每个 node 都必须是 Agent。
+Stage 3 的一次来回是 `model → tool call → execute → tool result → model`。流程图里的“查数据”就可以包含这段循环。
+
+先从一个 Agent 开始。需要多个助手分工（**Multi-Agent**）时，再设计交接。你也可能看到 **Graph Engineering** 这个说法，各家用法不同。
 
 ## 🗺️ 先看一张选择地图
 
-![Agent 系统选择图：先分辨由程序或 Agent 决定下一步，再看需要一个或多个 Agent，最后先选最简单能完成任务的形状](../resources/diagrams/agent-framework-choice-map.zh-Hans.png)
+![四格选择图。左右两列分别由程序或 Agent 决定下一步。上排是一个流程或助手，下排分成多个角色或助手。](../resources/diagrams/agent-framework-choice-map.zh-Hans.png)
 
-先问两题：**谁决定下一步？需要几个 Agent？** 如果固定路线已经能完成，就停在左上角；多一个 Agent 会多一份 context、测试与失败方式。
+写台北简介时，固定先查资料、再写稿，就选左上角的单一流程。让助手读完资料后自己决定要不要再查，就选右上角的单一 Agent。需要分工时，再看下排。
 
 ## 🚪 进入条件
 
-先完成 Stage 3 的六道练习，至少能说出 `schema → call → execute → result → answer`。会读 `async`／`await` 很有帮助，但不是开始第一题的门槛。
+做完 Stage 3 练习 1–3，能解释一次成功查询和一次被拦下的请求，就可以开始。练习 4–6 可以回头补。看得懂 `async` 和 `await` 会有帮助，第一题还用不到。
 
 <details markdown="1">
 <summary>⏱ 展开时间、环境与预算</summary>
 
 - 建议时间：`2–3 周`，约 `10–15 小时`。不用一次看完 19 个项目。
-- Python：现有示例先用 `3.11`。CrewAI `1.15.18` 当前要求 Python `>=3.10,<3.14`；Python 3.14 用户请另外建立 3.11 环境。紧接着的 stacked 04B 会把五个示例迁移到当前 major，并在干净环境中验收；本内容层不把旧 requirements 说成已经升级。
+- 用 Python `3.11` 运行示例。不同练习需要的软件包版本可能冲突，每题都在自己的文件夹创建独立环境。练习 1 用的 CrewAI 版本范围是 `>=1.15,<2.0`。
 - Path A：Ollama 练习不收 API 费；你的硬件、电力与下载时间仍有成本。
-- Path B：本章用 Anthropic Haiku 比较。单次成本公式是 `输入 tokens ÷ 1,000,000 × $1 + 输出 tokens ÷ 1,000,000 × $5`；五题总成本是五次实际用量相加，不先猜固定小数。
+- Path B 用 Claude Haiku 4.5 比较。每次请求的标准费用是 `输入 tokens ÷ 1,000,000 × $1 + 输出 tokens ÷ 1,000,000 × $5`。一题可能发送多次请求。把五题的所有请求加总，就能估算全章费用。
 
 </details>
 
 ## 📚 必修阅读
 
-先读“怎么选简单形状”，再从第 4 步的两个 framework Quickstart 中挑一个。下面共有 4 个阅读步骤、5 个官方链接；先按顺序读，不必一次读完每一页。
+先看第 1 篇，想想台北简介的哪一步需要模型判断。读过第 2、3 篇后，第 4 项挑一份入门指南就好。
 
 1. [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents)：先分清 workflow 与 agent，也看懂为什么要从简单方案开始。
 2. [LangGraph — Workflows and Agents](https://docs.langchain.com/oss/python/langgraph/workflows-agents)：看固定路线与动态路线怎么写成图。
@@ -75,9 +92,10 @@
 第三方排行榜可以提供候选名单，但不能证明版本、授权、可用性或哪个“最强”。这些事以官方文件与你自己的 eval 为准。
 
 <a id="-什么是-multi-agent-framework"></a>
-## 🤔 什么是 Agent framework？
+<a id="-什么是-agent-framework"></a>
+## <img class="course-symbol" src="../resources/ui/course/branches.webp" width="28" height="28" alt=""> 什么是 Agent framework？
 
-Agent framework 是帮一个或多个 Agent 接好模型、工具、state、重试、存档与人工批准的工具箱。**一个 Agent 也能使用 framework；Multi-Agent 只是后面的一种系统形状，不是 framework 的定义。** Framework 不是魔法，也不是每个项目的默认答案。
+只查一次气温，沿用 Stage 3 的程序就好。如果每天都要写简介，还要等人确认、保留进度，框架就能省下反复写这些步骤的时间。**一个 Agent 也能用框架。**
 
 <a id="两个维度先分清楚workflow-vs-agent--single-vs-multi"></a>
 ### 两个维度先分清楚（workflow vs agent / single vs multi）
@@ -91,19 +109,19 @@ Agent framework 是帮一个或多个 Agent 接好模型、工具、state、重�
 
 </div>
 
-这四格会重叠。例如 LangGraph 的 conditional edge 可以同时有固定规则与模型决策。表格是帮你问问题，不是把所有系统硬塞进盒子。
+两种做法可以放在一起。例如，让模型判断数据够不够，再用程序设置分支（conditional edge）。无论走哪条路，发布前都得等人确认。
 
 <a id="什么时候真的需要-multi-agent不要硬上"></a>
 ### 什么时候**真的**需要 Multi-Agent（不要硬上）
 
-先用一个 Agent。只有出现下面的证据，再考虑增加角色：
+先用一个 Agent 试做。想增加角色时，先检查下面几件事。
 
-- 任务真的能拆成彼此较独立的工作，而且每份工作有清楚输出。
-- 不同角色需要不同工具、权限或 context，分开能降低混乱。
-- 多个方向可以同时探索，最后也有明确的合并与验证方法。
-- 你的 eval 显示多 Agent 比单 Agent 更可靠，增加的 token、延迟与调试成本值得。
+- 工作能拆开做吗？你能说清楚每个角色要交出什么吗？
+- 不同角色需要的工具、权限或背景信息（context）有什么不同？分开后能减少哪些混淆？
+- 哪些工作可以同时做？最后由谁汇总和核对结果？
+- 用同一组题目评测（eval）时，多个 Agent 比一个更可靠吗？这样的提升值得多消耗一些 token，把更多时间花在等待和调试上吗？
 
-没有这些证据时，一个 Agent 加好工具、好 context 与有限循环通常更容易测试。多 Agent 不保证比较准，也不保证比较快。
+如果还看不出分工的好处，先给一个 Agent 准备好工具和必要的背景信息，再给循环设一个次数上限。这样通常更容易测试。多用几个 Agent 也未必会更准或更快。
 
 <details markdown="1">
 <summary>展开 Anthropic／Cognition 证据与成本限制</summary>
@@ -119,7 +137,7 @@ Agent framework 是帮一个或多个 Agent 接好模型、工具、state、重�
 
 **Supervisor（主管 Agent）** 像班长，负责拆工作与合并答案。**Worker（工作 Agent）** 像组员，只拿完成自己任务所需的数据与工具。
 
-<div align="center" markdown="1">
+<div align="center" class="reader-table-picker" markdown="1">
 
 | Pattern | 一句话形状 | 适合什么 | 先注意什么 |
 |:---|:---|:---|:---|
@@ -144,19 +162,19 @@ Agent framework 是帮一个或多个 Agent 接好模型、工具、state、重�
 
 ### 依需求选工具
 
-<div align="center" markdown="1">
+<div align="center" class="reader-table-picker" markdown="1">
 
 | 你现在的情况 | 先看什么 | 为什么 |
 |:---|:---|:---|
 | 一个简单工具循环已经够用 | Raw SDK／Stage 3 写法 | 最透明、最容易调试 |
 | 要图式 state、checkpoint、HITL | **LangGraph** | 低阶 orchestration runtime，控制清楚 |
 | 要快速做角色式雏形 | **CrewAI** | Agent、Task、Crew 容易上手；Flows 也支持 persistence 与 human feedback |
-| 已使用 OpenAI 生态、需要 handoff 与 tracing | **OpenAI Agents SDK** | 官方 SDK；Sandbox Agents 当前仍是 beta |
+| 已使用 OpenAI 生态、需要 handoff 与 tracing | **OpenAI Agents SDK** | 需要在工作目录中操作文件时，再看 Sandbox Agents |
 | Python／.NET 的 Microsoft 团队 | **Microsoft Agent Framework** | 已 stable，并有 AutoGen／Semantic Kernel 迁移指南 |
 
 </div>
 
-Ollama 练习先从 LangGraph 或 CrewAI 路线开始。不要因为工具清单超过某个固定数字就换框架；先用 eval 看 context、选错率与延迟是否真的恶化。
+用 Ollama 练习时，先选 LangGraph 或 CrewAI。工具变多后，用同一组题目再测一次，看看上下文多占了多少空间、模型是不是更常选错工具、回答要等多久。再根据结果决定要不要换框架。
 
 <details markdown="1">
 <summary>展开进阶 tool patterns</summary>
@@ -171,11 +189,11 @@ Ollama 练习先从 LangGraph 或 CrewAI 路线开始。不要因为工具清单
 
 ## 🛠 动手练习
 
-每题先回到项目根目录，再安装该题的 requirements 并运行离线测试。通过后，按该题 README 选择 Ollama Path A 或 Anthropic Path B。
+在项目文件夹打开 PowerShell。每题的命令会创建独立环境（`.venv`），再跑离线测试。通过后，照该题 README 试本地 Ollama（Path A）。想比较云端 Anthropic（Path B），先看该题的预算上限。
 
 ### 练习 1：同一个 agent、两个 framework
 
-**成果**：用 LangGraph 和 CrewAI 做同一件事：查台北的资料，写个简短摘要。先跑两个离线测试。第一个模拟模型请工具查资料，第二个检查 CrewAI 的研究员拿到了哪项任务。
+**先写草稿。** 用 LangGraph 和 CrewAI 查同一份台北示例数据，写一段简介。先跑两个离线测试。第一个模拟模型请工具查数据，第二个检查 CrewAI 把什么任务交给研究员。等人确认的步骤留到练习 3。
 
 ```powershell
 Set-Location (git rev-parse --show-toplevel)
@@ -192,56 +210,64 @@ py -3.11 -m venv .venv
 
 ### 练习 2：多 agent 角色分配
 
-**成果**：让 researcher、writer 与 reviewer 各做一件清楚的事，并看见每次交接的输出。
+**成果**　研究员（Researcher）查资料，作者（Writer）根据资料写稿，审稿人（Critic）核对事实，检查语气是否合适。你能指出每一步交给下一个角色的是什么。
 
 ```powershell
 Set-Location (git rev-parse --show-toplevel)
 Set-Location examples/stage-4/02-multi-agent-roles
-py -3.11 -m pip install -r requirements.txt
-py -3.11 test.py
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe test.py
 ```
 
 预算：Path A 单次 API 费 `$0`；Path B 使用同一公式。角色越多，通常会多出 prompt 与调用，但没有固定倍数，请记录实际 tokens。
 
 ### 练习 3：图式 workflow
 
-**成果**：在 LangGraph 建立分支、checkpoint 与 HITL 暂停点，再从保存位置继续。
+**加上确认步骤。** 用 LangGraph 让程序先判断要不要查资料，写好草稿后暂停。
+
+下面的 `test.py` 会模拟同意和拒绝。两种情况都通过时，屏幕只会显示 `all pass`。
+
+另外用 Ollama 运行 `starter.py`，就能看到 `PUBLISHED`（同意）和 `REJECTED`（拒绝）。示例会自动带入这两个决定，不用你输入，也不会真的发布。
 
 ```powershell
 Set-Location (git rev-parse --show-toplevel)
 Set-Location examples/stage-4/03-graph-workflow
-py -3.11 -m pip install -r requirements.txt
-py -3.11 test.py
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe test.py
 ```
 
 预算：Path A 单次 API 费 `$0`；Path B 依实际 tokens 计算。Checkpoint 保存的是进度，不会自动降低模型费用。
 
 ### 练习 4：CodeAct vs JSON tool
 
-**CodeAct** 是让模型写代码当 action。它像请助手自己写一把临时工具，灵活性高，但模型生成的程序一律视为不可信，必须放在 sandbox 或受限环境，不能直接在主机任意执行。
+**CodeAct** 让模型写一段代码来完成眼前的任务。你可以用这种方式处理现有工具做不到的事。模型生成的代码一律视为不可信，只能在沙箱（sandbox）或其他受限环境中运行，不能直接放到主机上任意运行。
 
 **成果**：用同一题比较受限 CodeAct 与 JSON tool call，说出哪一条更容易验证。
 
 ```powershell
 Set-Location (git rev-parse --show-toplevel)
 Set-Location examples/stage-4/04-codeact-vs-json-tool
-py -3.11 -m pip install -r requirements.txt
-py -3.11 test.py
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe test.py
 ```
 
 预算：Path A 单次 API 费 `$0`；Path B 依实际 tokens 计算。Sandbox、容器或受管执行环境可能另收费。
 
 ### 练习 5：类型安全 agent
 
-**Type-safe（类型安全）** 像先画好表格格子，再检查每格放对数据。Pydantic 可以验证 Structured Output 的形状与范围；它不能保证答案内容一定是真的。
+**Type-safe（类型安全）** 要求每个字段的数据都符合指定的类型。例如，这一题的 `confidence` 要填数字。Pydantic 还会检查这个数字是否介于 0 和 1 之间。即使 Structured Output 通过检查，你还是得核对答案是否正确。
 
 **成果**：让 Pydantic AI 返回 `answer`、`confidence` 与 `sources`，并亲眼看到不合规数据被拒绝。
 
 ```powershell
 Set-Location (git rev-parse --show-toplevel)
 Set-Location examples/stage-4/05-typed-agent
-py -3.11 -m pip install -r requirements.txt
-py -3.11 test.py
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe test.py
 ```
 
 预算：Path A 单次 API 费 `$0`；Path B 依实际 tokens 计算。Schema 验证失败后的重试也会产生 token 成本。
@@ -257,15 +283,15 @@ py -3.11 test.py
 4. [练习 4 README](../examples/stage-4/04-codeact-vs-json-tool/README.zh-Hans.md)
 5. [练习 5 README](../examples/stage-4/05-typed-agent/README.zh-Hans.md)
 
-如果 `py -3.11` 找不到 Python，先跑 `py -0p` 看已安装版本。不要在 Python 3.14 强装 CrewAI 1.15.18；建立 Python 3.11 virtual environment。
+如果 `py -3.11` 找不到 Python，先用 `py -0p` 看已安装的版本。安装 Python 3.11 后，从这题的第一行命令重新开始。
 
 </details>
 
 ## 🎒 推荐小项目：有人先检查的研究摘要流程
 
-把五题合成一个小作品：一位 researcher 找数据，一位 writer 写摘要；程序保存 state，最后停在 HITL，等你检查来源后才输出。先用两个角色就好，不要一开始做十人团队。
+用示例数据做一份台北简介，附上信息来源。先让一个助手完成，再试着把查数据和写稿分给两个助手。你能核对每一句话的来源吗？
 
-成功标准：你能重新启动程序并从 checkpoint 继续；没有人的批准，流程不会进入最后发布步骤。
+**完成条件** 是拒绝时不发布，同意后才继续。练习 3 的检查点只存在内存里。想关掉程序再接着做，还要把进度存到文件或数据库。
 
 **先画出权限**：让研究助手只读指定资料。发布工具要等人确认内容和目的地后，才由程序放行。先看 [Agent 安全入门](../resources/agent-security.zh-Hans.md)，再到 Stage 7 测试模拟流程会不会等人批准。
 
@@ -273,48 +299,50 @@ py -3.11 test.py
 
 第一个入口先看 [LangGraph](https://github.com/langchain-ai/langgraph) ⭐⭐⭐⭐⭐：你能直接看到 state、edge、checkpoint 与中断点。其余 18 条已按用途分组放在下面；推荐度是本章学习顺序，不是人气排行榜。
 
+<div class="reader-resource-catalog" role="region" tabindex="0" aria-label="精选项目与学习资源" data-stage-projects="true">
 <table align="center">
   <thead>
     <tr>
       <th scope="col">分类</th>
       <th scope="col">Project</th>
+      <th scope="col">推荐度</th>
       <th scope="col">适合谁</th>
       <th scope="col">状态／授权与限制</th>
-      <th scope="col">推荐度</th>
     </tr>
   </thead>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Production orchestration</th><td><a href="https://github.com/langchain-ai/langgraph">LangGraph</a></td><td>要 state、checkpoint、HITL 与可重播流程。</td><td>维护中；MIT。低阶 runtime，需要自己做较多设计。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/microsoft/semantic-kernel">Microsoft Semantic Kernel</a></td><td>既有 .NET／Java／Python Microsoft 技术栈。</td><td>维护中；MIT。Microsoft 另提供迁移到 Agent Framework 的指南。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/agno-agi/agno">Agno</a></td><td>要把 Agent、Team、Workflow 接到 AgentOS 管理。</td><td>维护中；Apache-2.0。平台范围大，先确认是否真的需要整套。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://learn.microsoft.com/en-us/agent-framework/overview/">Microsoft Agent Framework</a></td><td>新建 Python／.NET Microsoft Agent 项目。</td><td>Python 1.x stable；MIT。有 AutoGen／Semantic Kernel 官方迁移路径。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Production orchestration</th><td><a href="https://github.com/langchain-ai/langgraph">LangGraph</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>要 state、checkpoint、HITL 与可重播流程。</td><td>维护中；MIT。低阶 runtime，需要自己做较多设计。</td></tr>
+    <tr><td><a href="https://github.com/microsoft/semantic-kernel">Microsoft Semantic Kernel</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>既有 .NET／Java／Python Microsoft 技术栈。</td><td>维护中；MIT。Microsoft 另提供迁移到 Agent Framework 的指南。</td></tr>
+    <tr><td><a href="https://github.com/agno-agi/agno">Agno</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>要把 Agent、Team、Workflow 接到 AgentOS 管理。</td><td>维护中；Apache-2.0。平台范围大，先确认是否真的需要整套。</td></tr>
+    <tr><td><a href="https://learn.microsoft.com/en-us/agent-framework/overview/">Microsoft Agent Framework</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>新建 Python／.NET Microsoft Agent 项目。</td><td>Python 1.x stable；MIT。有 AutoGen／Semantic Kernel 官方迁移路径。</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">快速雏形／多 Agent</th><td><a href="https://github.com/crewAIInc/crewAI">CrewAI</a></td><td>快速做 researcher → writer → reviewer 角色流程。</td><td>维护中；MIT。Flows 已支持 persistence、resume 与 human feedback。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/microsoft/autogen">Microsoft AutoGen</a></td><td>查阅现有多 Agent 项目或准备迁移。</td><td>已归档。文档 CC-BY-4.0。现有 <code>autogen-agentchat</code> 0.7.x 可查迁移指南。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/openai/openai-agents-python">OpenAI Agents SDK</a></td><td>已使用 OpenAI 生态，需要 handoff、guardrail 与 tracing。</td><td>维护中；MIT。Sandbox Agents 是 beta，不等于所有 production 问题已解决。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/langchain-ai/deepagents">Deep Agents</a></td><td>要 planning、filesystem、subagent、memory 与 permissions 的完整 harness。</td><td>维护中；MIT。建在 LangGraph 上；简单 Agent 用它可能太重。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/openai/swarm">OpenAI Swarm</a></td><td>想读小型 source，理解 Agent 与 handoff。</td><td>冻结／历史教育用途；MIT。官方已由 Agents SDK 取代，不用于新 production 项目。</td><td>⭐⭐⭐⭐（教育）</td></tr>
-    <tr><td><a href="https://github.com/strands-agents/harness-sdk">Strands Agents</a></td><td>AWS／Bedrock 团队，或需要 Python／TypeScript SDK。</td><td>维护中；Apache-2.0。canonical repo 已由旧 <code>sdk-python</code> 移到 <code>harness-sdk</code>。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">快速雏形／多 Agent</th><td><a href="https://github.com/crewAIInc/crewAI">CrewAI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>快速做 researcher → writer → reviewer 角色流程。</td><td>维护中；MIT。Flows 已支持 persistence、resume 与 human feedback。</td></tr>
+    <tr><td><a href="https://github.com/microsoft/autogen">Microsoft AutoGen</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>查阅现有多 Agent 项目或准备迁移。</td><td>已归档，停止安全更新。文档采用 CC-BY-4.0（LICENSE），代码另用 MIT（LICENSE-CODE）。使用 <code>autogen-agentchat</code> 0.7.x 的项目可查迁移指南。</td></tr>
+    <tr><td><a href="https://github.com/openai/openai-agents-python">OpenAI Agents SDK</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>已使用 OpenAI 生态，需要 handoff、guardrail 与 tracing。</td><td>维护中，MIT。官方文档已移除 Sandbox Agents 的 beta 标记。隔离程度取决于运行环境和设置。</td></tr>
+    <tr><td><a href="https://github.com/langchain-ai/deepagents">Deep Agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>要 planning、filesystem、subagent、memory 与 permissions 的完整 harness。</td><td>维护中；MIT。建在 LangGraph 上；简单 Agent 用它可能太重。</td></tr>
+    <tr><td><a href="https://github.com/openai/swarm">OpenAI Swarm</a>（教育）</td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想读小型 source，理解 Agent 与 handoff。</td><td>冻结／历史教育用途；MIT。官方已由 Agents SDK 取代，不用于新 production 项目。</td></tr>
+    <tr><td><a href="https://github.com/strands-agents/harness-sdk">Strands Agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>AWS／Bedrock 团队，或需要 Python／TypeScript SDK。</td><td>维护中；Apache-2.0。canonical repo 已由旧 <code>sdk-python</code> 移到 <code>harness-sdk</code>。</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">特殊路线</th><td><a href="https://github.com/huggingface/smolagents">Hugging Face Smolagents</a></td><td>想比较 CodeAct 与 tool calling，或使用 Hugging Face 生态。</td><td>维护中；Apache-2.0。模型生成 code 必须隔离执行。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/pydantic/pydantic-ai">Pydantic AI</a></td><td>重视 typed dependency、structured output 与 validation。</td><td>维护中；MIT。Schema 验证外形，不保证语意正确。</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/letta-ai/letta">Letta</a></td><td>长 session、跨日记忆与 persona-stable 助手。</td><td>维护中；Apache-2.0。Memory-first，完整记忆观念留到 Stage 6。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/vercel/eve">Vercel Eve</a></td><td>TypeScript／Vercel 团队，需要 durable workflow、sandbox 与 approvals。</td><td>Public Preview；Apache-2.0。2026-06 才公开，API 仍可能快速变动。</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">特殊路线</th><td><a href="https://github.com/huggingface/smolagents">Hugging Face Smolagents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想比较 CodeAct 与 tool calling，或使用 Hugging Face 生态。</td><td>维护中；Apache-2.0。模型生成 code 必须隔离执行。</td></tr>
+    <tr><td><a href="https://github.com/pydantic/pydantic-ai">Pydantic AI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>需要为依赖项指定类型，并自动验证结构化输出。</td><td>维护中，MIT。假设城市字段只要求文本，你问台北，助手填了高雄，仍能通过格式检查（Schema 验证）。还要核对内容。</td></tr>
+    <tr><td><a href="https://github.com/letta-ai/letta-code">Letta</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>长 session、跨日记忆与 persona-stable 助手。</td><td>当前代码在 <code>letta-code</code>，采用 Apache-2.0。旧版 V1 API 服务器已退役。记忆设计见 Stage 6。</td></tr>
+    <tr><td><a href="https://github.com/vercel/eve">Vercel Eve</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>TypeScript／Vercel 团队，需要 durable workflow、sandbox 与 approvals。</td><td>Apache-2.0。2026-06 开放 Public Preview，2026-11-17 正式推出 1.0。旧项目先看升级指南。</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">特化</th><td><a href="https://github.com/run-llama/llama_index">LlamaIndex Agents</a></td><td>文件密集、retrieval 与知识工作流程。</td><td>维护中；MIT。强项是数据与 retrieval，不是所有 orchestration 场景。</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/agentscope-ai/agentscope">AgentScope</a></td><td>研究多 Agent、需要可视化与 studio 工具。</td><td>维护中；Apache-2.0。先确认社区、部署与语言需求。</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/langchain-ai/langchain">LangChain</a></td><td>要模型、retrieval、tool 与 middleware 的高阶积木。</td><td>维护中；MIT。复杂 orchestration 可下沉到 LangGraph。</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">特化</th><td><a href="https://github.com/run-llama/llama_index">LlamaIndex Agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>文件密集、retrieval 与知识工作流程。</td><td>维护中；MIT。强项是数据与 retrieval，不是所有 orchestration 场景。</td></tr>
+    <tr><td><a href="https://github.com/agentscope-ai/agentscope">AgentScope</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>研究多 Agent、需要可视化与 studio 工具。</td><td>维护中；Apache-2.0。先确认社区、部署与语言需求。</td></tr>
+    <tr><td><a href="https://github.com/langchain-ai/langchain">LangChain</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>要模型、retrieval、tool 与 middleware 的高阶积木。</td><td>维护中；MIT。复杂 orchestration 可下沉到 LangGraph。</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">基础设施</th><td><a href="https://github.com/maximhq/bifrost">Bifrost</a></td><td>想自建 gateway，以统一接口连接多家 provider，并练习 routing、fallback 与 load balancing。</td><td>维护中；Apache-2.0。它是 infrastructure，不是 Agent framework；adaptive load balancing、clustering 与部分 guardrails 属于 enterprise 功能。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/BerriAI/litellm">LiteLLM</a></td><td>想用 Python SDK 或 OpenAI-compatible proxy 统一切换多家 provider。</td><td>维护中；根目录 LICENSE 说明 enterprise 以外采用 MIT，<code>enterprise/</code> 另有授权。它不是 Agent framework。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">基础设施</th><td><a href="https://github.com/maximhq/bifrost">Bifrost</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想自建 gateway，以统一接口连接多家 provider，并练习 routing、fallback 与 load balancing。</td><td>维护中；Apache-2.0。它是 infrastructure，不是 Agent framework；adaptive load balancing、clustering 与部分 guardrails 属于 enterprise 功能。</td></tr>
+    <tr><td><a href="https://github.com/BerriAI/litellm">LiteLLM</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想用 Python SDK 或 OpenAI-compatible proxy 统一切换多家 provider。</td><td>维护中。按根目录的 LICENSE，<code>litellm/enterprise/</code> 另有授权，其余采用 MIT。</td></tr>
   </tbody>
 </table>
+</div>
 
-<small>既有框架信息核查：2026-08-27 UTC；Bifrost：2026-09-03 UTC。AutoGen：2026-11-21 UTC（代码授权 MIT）</small>
+<small>框架、版本和授权核查（含 Bifrost 和 AutoGen）于 2026-12-16 UTC 完成。</small>
 
 ## ✅ 进 Stage 5 前的自我检查
 
@@ -324,7 +352,9 @@ py -3.11 test.py
 - [ ] 我跑过五题的离线测试，并完成至少一条 Ollama Path A。
 - [ ] 我知道 CodeAct 要隔离执行，type-safe output 也仍需检查内容。
 
-都做到后，进入 [Stage 5 — Claude Code Ecosystem](05-claude-code-ecosystem.zh-Hans.md)。如果还分不清四格，回到上面的选择地图；不必重读 19 笔表格。
+如果还分不清哪一步该由谁决定，回看上面的选择图就好，不用重读 19 行对比表。
+
+写旅游简介时，可以请另一个助手查景点的开放时间。走开发路线（Track B），接着读 [Stage 5 — Claude Code Ecosystem](05-claude-code-ecosystem.zh-Hans.md) 的 [5.5](05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能) 到 5.7，试试怎么分工。想把助手接入程序，再读 5.8。
 
 <details markdown="1">
 <summary>💡 展开疑难排解与后续路由</summary>

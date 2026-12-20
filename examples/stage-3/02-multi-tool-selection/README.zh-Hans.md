@@ -7,7 +7,7 @@
 对应 [Stage 3 — 工具使用与第一个 Agent Loop](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md) 练习 2。
 > 🎓 **学习模式**：先运行提供的 `starter.py`（`python starter.py`），然后只改一个小地方，再重新运行现有测试 `python test.py`。如果测试失败，就撤销或修正这一个改动，再试一次。不需要重命名文件，也不需要重写整份解答。完整方法见 [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md)。
 
-> 📚 **想要 chapter-length 深入版？** 本 folder 的 starter 是 70-150 行 illustrative 版、聚焦 `核心 pattern + 两条 SDK path`，不是进阶深度教材。深度教材推荐：
+> 📚 **先看助手怎么选工具。** 找出三个工具的说明。哪一句让你知道该用 `calculator` 算这道题？
 > - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ 中文圈最完整、章节式 + 16 种 production 能力。**本练习对应 hello-agents 的 tool-calling / multi-tool dispatch 章节**
 > - [Anthropic Tool Use Cookbook](https://github.com/anthropics/claude-cookbooks/tree/main/tool_use)（单工具→多工具→parallel 完整 notebook）
 > - 完整 references 见 [Stage 3 精选 Projects](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md#-精选-projects)
@@ -15,7 +15,7 @@
 
 ## 为什么这题重要
 
-这个练习让 LLM 在同一轮面对三个工具：`web_search`、`calculator`、`calendar_lookup`。重点不是工具本身强不强，而是观察 schema 的 `name` / `description` / `parameters` 如何决定模型挑哪一个。把 schema 写清楚，是 Stage 3 最值得花时间的子题。
+问模型“明天有会议吗？”它会选搜索（`web_search`）、计算（`calculator`），还是查日历（`calendar_lookup`）？试着改写工具规格（Schema）中的名称（`name`）、说明（`description`）或参数（`parameters`），看看模型的选择有没有变。
 
 ## 怎么跑 — 两条路径
 
@@ -69,7 +69,7 @@ python test_anthropic.py  # 验 Path B (Anthropic) starter_anthropic.py 逻辑
 | 抓 tool call | `resp.content[i].type == "tool_use"` | `resp.choices[0].message.tool_calls[i]` |
 | input 格式 | `call.input` 是 dict（自动 parse） | `call.function.arguments` 是 JSON string、要 `json.loads(...)` |
 
-Tool selection **逻辑本身**跨 backend，但实际行为会随模型与题目变化。固定 prompt、schema 与测试题，用 eval 记录成功率与失败类型。
+**比较模型时**，请使用相同的提示词、工具规格和测试题。记录各模型选对工具的比例，也看看它们容易在哪些题目选错。
 
 ## 容易踩坑
 

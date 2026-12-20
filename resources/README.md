@@ -4,7 +4,7 @@
   <strong>繁體中文</strong> | <a href="./README.zh-Hans.md">简体中文</a> | <a href="./README.en.md">English</a>
 </div>
 
-這裡像一個工具櫃。你卡住時，只拿現在需要的那張說明卡；**不用從第一份讀到最後一份**。
+先想想你卡在哪一步。要安裝工具、查名詞，還是找個範例跟著做？從下表挑一份需要的指南就好。
 
 ## 🧭 你現在卡在哪裡？
 
@@ -83,7 +83,7 @@
 
 ## 📚 全部 12 份參考資料
 
-同一類型已合併在左欄。表格全部保持展開，因為讀者要先看得見有哪些入口。
+想找課程、專案或工具？先找到想看的分類，再挑一項試試。
 
 <div class="reader-reference-table" role="region" tabindex="0" aria-label="學習資源比較">
 <table align="center">

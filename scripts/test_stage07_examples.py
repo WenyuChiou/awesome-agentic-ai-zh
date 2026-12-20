@@ -146,7 +146,7 @@ def test_shared_model_guide_separates_stage7_from_function_calling() -> None:
     for path, guide in zip(guide_paths, guides):
         assert "qwen2.5:3b" in guide, path
         assert OLLAMA_MODEL in guide, path
-        assert "2026-08-31" in guide, path
+        assert "2026-12-16" in guide, path
         assert not re.search(r"Stage\s*3\+", guide), path
         assert "API cost is $0" not in guide
         assert "API 成本是 $0" not in guide
@@ -165,7 +165,7 @@ def test_shared_model_guide_separates_stage7_from_function_calling() -> None:
         qwen35_row = next(
             line
             for line in guide.splitlines()
-            if "`qwen3.5:4b`" in line and "3.4 GB" in line
+            if "`qwen3.5:4b`" in line and "4.0 GB" in line
         )
         assert "3–6" in qwen25_row, path
         assert "Stage 7" in qwen35_row, path
@@ -174,6 +174,7 @@ def test_shared_model_guide_separates_stage7_from_function_calling() -> None:
     assert "Stages 3–6" in repo_contract
     assert OLLAMA_MODEL in repo_contract
     assert "does not replace the Stage 3–6 tool-use default" in repo_contract
+    assert any(OLLAMA_MODEL in row and "4.0 GB" in row for row in repo_contract.splitlines())
 
     setup_paths = tuple(
         ROOT / "resources" / name

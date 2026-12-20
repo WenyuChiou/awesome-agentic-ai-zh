@@ -46,6 +46,8 @@ CONTENT_FILES = [
     "docs/stylesheets/extra.css",
     "docs/javascripts/banner-motion.js",
     "docs/javascripts/header-controls.js",
+    "docs/javascripts/reading-tables.js",
+    "docs/javascripts/study-plan.js",
 ]
 
 # Root-level pages (plus their .en.md / .zh-Hans.md siblings, auto-found)

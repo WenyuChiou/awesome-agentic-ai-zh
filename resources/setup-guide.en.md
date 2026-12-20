@@ -4,11 +4,11 @@
 
 > [← Back to the main roadmap README](../README.en.md)
 
-<!-- freshness: canonical=resources/setup-guide.md; verified_on=2026-08-31; scope=install-paths,api-keys,authentication,provider-entrypoints,project-status; max_age_days=90 -->
+<!-- freshness: canonical=resources/setup-guide.md; verified_on=2026-12-16; scope=install-paths,api-keys,authentication,provider-entrypoints,project-status; max_age_days=90 -->
 
-This page does not ask you to install every tool. Just choose one door first and complete one small result.
+Just want to chat with AI? Start in your browser. To ask a model a question from your own program, check the table and follow steps A, B and C.
 
-Already comfortable with Python, Git, and the terminal, and know how to protect an **API Key**? Go straight to [Stage 1](../stages/01-llm-basics.en.md).
+Already familiar with Python, Git, the terminal and how to protect an **API Key**? Go straight to [Stage 1](../stages/01-llm-basics.en.md).
 
 ## 📌 What This Guide Will Help You Complete
 
@@ -30,19 +30,21 @@ Company or school computers may prohibit installing programs or creating API key
 
 </details>
 
-## 🚪 Choose One Door First
+<a id="-choose-one-door-first"></a>
 
-The five doors are parallel choices, not five levels that must be completed in order.
+## 🚪 Choose a Task
+
+The table shows five ways to get started. Find your task and try the first action in that row.
 
 <div align="center" markdown="1">
 
-| What you want to do | What this door is | First action |
+| What you want to do | Tool | First action |
 |:---|:---|:---|
 | Chat with a model first | **Web Chat**: conversation in a browser | Open [Claude](https://claude.ai), [ChatGPT](https://chatgpt.com), [Gemini](https://gemini.google.com), or [Mistral Vibe](https://chat.mistral.ai) |
 | Chat or handle files in a computer app | **Desktop App**: a chat interface installed on your computer | Install it from the product's official download page |
-| Have AI assist while you write code | **IDE Assistant**: lives inside the editor | Start with the [developer branch](../branches/for-developer.en.md) |
-| Let an Agent read and edit files and run commands in a specified folder | **CLI Agent**: works in the terminal | Start with the [CLI Agents guide](cli-agents-guide.en.md) |
-| Write your own program to call a model | **API**: the entry point where a program talks to a model service | Continue with A → B → C below |
+| Get help while writing code | An **IDE Assistant** works inside your editor | See the [developer branch](../branches/for-developer.en.md) |
+| Let an assistant read or edit files and run commands in a specific folder | A **CLI Agent** runs in your terminal | See the [CLI Agents guide](cli-agents-guide.en.md) |
+| Call a model from your own program | An **API** lets your program send a request to a model service | Follow A → B → C below |
 
 </div>
 
@@ -60,9 +62,9 @@ The table below is an entry-point list, not a ranking. The recommendation rating
 <tr><td><a href="https://chat.mistral.ai">Mistral Vibe</a></td><td>Formerly Le Chat. Start a quick conversation in Vibe Work.</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Desktop</th><td><a href="https://claude.com/download">Claude Desktop</a></td><td>Use the official page for the current Windows, macOS, and Linux entry points</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Desktop</th><td><a href="https://claude.com/download">Claude Desktop</a></td><td>Windows, macOS and Linux. The Linux beta supports Ubuntu and Debian.</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://chatgpt.com/download">ChatGPT Desktop</a></td><td>Use the official download page for platform requirements</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://gemini.google/mac">Gemini for macOS</a></td><td>Currently a macOS app; use the Web version on other systems</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://gemini.google/mac">Gemini for desktop</a></td><td>Download the Windows or macOS app, or use Gemini in a browser.</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://lmstudio.ai/download">LM Studio</a></td><td>Local-model runtime and graphical interface; you still manage models, hardware, and file permissions</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
@@ -75,7 +77,7 @@ The table below is an entry-point list, not a ranking. The recommendation rating
 <tbody>
 <tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">CLI Agent</th><td><a href="https://code.claude.com/docs/en/quickstart">Claude Code</a></td><td>Keep the permission prompt enabled first; begin with a small folder</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/openai/codex">OpenAI Codex</a></td><td>Coding agent; confirm its sandbox, approval, and diff</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a></td><td>Gemini's open-source terminal agent</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a></td><td>For enterprise Gemini Code Assist. Free individual accounts and Google AI Pro or Ultra users should use Antigravity CLI.</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/anomalyco/opencode">OpenCode</a></td><td>Multi-provider coding agent / harness, not a model router</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/aaif-goose/goose">goose</a></td><td>Connects to providers and extensions; narrow tool permissions first</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://aider.chat/docs/">Aider</a></td><td>Git-first pair programmer; auto-commit does not mean you can skip review</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
@@ -99,7 +101,7 @@ The table below is an entry-point list, not a ranking. The recommendation rating
 
 ## 📚 Required Reading and Official Starting Points
 
-These five entry points stay visible; when versions differ, use the official page as the authority.
+If your screen looks different, check the official instructions below.
 
 <table align="center">
 <thead><tr><th scope="col">Category</th><th scope="col">Official resource</th><th scope="col">What it helps you do</th><th scope="col">Recommendation</th></tr></thead>
@@ -116,11 +118,11 @@ These five entry points stay visible; when versions differ, use the official pag
 
 ## 🛠 A — Get Your First API Key
 
-This quick start uses Anthropic Claude because Stage 1's canonical API path uses it too. A Claude.ai subscription and a Claude API bill are separate things.
+For the cloud exercise, follow the Claude API instructions below. API usage is billed separately from a Claude.ai subscription. For the local exercise, return to the Ollama steps in Stage 1.
 
 1. Open the [Claude Console](https://platform.claude.com/).
-2. Go to **API Keys** and create a key for this exercise only.
-3. If the screen lets you choose an owner, workspace, or expiration, use the narrowest scope and shortest reasonable duration.
+2. In **API Keys**, create a personal key for this exercise. Choose yourself as the **Linked account** and limit the key to one workspace.
+3. Choose a short expiration period. The example below uses a key scoped to one workspace. If you only have an organization-wide key, follow the [official instructions](https://platform.claude.com/docs/en/manage-claude/api-keys) to add the `anthropic-workspace-id` header.
 4. Copy the key and put it in a password manager first; do not paste it into a chat window.
 5. Check billing / usage in the Console first; if your account offers a spend limit or alert, set it to a small amount you can accept before calling the API.
 
@@ -268,7 +270,7 @@ When the model prints an introduction, Python, the packages, the API key, and th
 | What you see | What it usually means | Do this first |
 |:---|:---|:---|
 | `401`／`authentication_error` | The key was not read, has expired, or was pasted incorrectly | Revoke any questionable key; confirm the filename is `.env`, then create a new key |
-| `429`／`rate_limit_error` | A usage, rate, or account-credit limit | Stop retrying, return to the Console to check usage / billing, then wait as the error message says |
+| `429` / `rate_limit_error` | Request rate or spending limit reached | Check the error message and Console usage. Follow `retry-after` when present. If you hit a spending cap, wait until access resumes. |
 | `ModuleNotFoundError` | You did not use the environment from this `uv run --with ...` command | Copy the full run command; do not run only `python hello-claude.py` |
 | `uv` not found | The post-install terminal has not read the new PATH | Close and reopen the terminal; then check the official uv installation page |
 | Connection error | A network, proxy, firewall, or service-status problem | Check the provider status page first; ask your company / school administrator about managed networks |
@@ -385,3 +387,5 @@ Also confirm:
 | Still cannot distinguish OpenRouter, Ollama, OpenCode, or Pi | [Glossary: distinguish five tool identities](glossary.en.md#-separate-five-tool-identities-first) |
 
 </div>
+
+<small>Installation, sign-in and tool links checked on 2026-12-16 UTC.</small>

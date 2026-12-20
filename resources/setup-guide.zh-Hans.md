@@ -4,11 +4,11 @@
 
 > [← 返回主路线 README](../README.zh-Hans.md)
 
-<!-- freshness: canonical=resources/setup-guide.md; verified_on=2026-08-31; scope=install-paths,api-keys,authentication,provider-entrypoints,project-status; max_age_days=90 -->
+<!-- freshness: canonical=resources/setup-guide.md; verified_on=2026-12-16; scope=install-paths,api-keys,authentication,provider-entrypoints,project-status; max_age_days=90 -->
 
-这一页不是要你把所有工具都装一遍。你只要先选一扇门，完成一个小结果。
+只想先跟 AI 聊天？打开浏览器就可以试。想写程序让模型回答问题？先看下表，再跟着 A、B、C 三步完成设置。
 
-已经会用 Python、Git 和 terminal，也知道怎么保护 **API Key（API 密钥）**？可以直接去 [Stage 1](../stages/01-llm-basics.zh-Hans.md)。
+已经会用 Python、Git 和终端，也知道怎么保护 **API Key（API 密钥）**？可以直接到 [Stage 1](../stages/01-llm-basics.zh-Hans.md)。
 
 ## 📌 这份指南会带你完成什么
 
@@ -30,19 +30,21 @@
 
 </details>
 
-## 🚪 先选一扇门
+<a id="-先选一扇门"></a>
 
-五扇门是并行选择，不是五个一定要依次完成的等级。
+## 🚪 先选你想做的事
+
+下表列出五种用法。找到你想做的事，照着那一列的“第一个动作”试一次就好。
 
 <div align="center" markdown="1">
 
-| 你想做什么 | 这扇门是什么 | 第一个动作 |
+| 你想做什么 | 用什么工具 | 第一个动作 |
 |:---|:---|:---|
 | 先和模型聊天 | **Web Chat**：在浏览器里对话 | 打开 [Claude](https://claude.ai)、[ChatGPT](https://chatgpt.com)、[Gemini](https://gemini.google.com) 或 [Mistral Vibe](https://chat.mistral.ai) |
 | 在电脑 App 里聊天或处理文件 | **Desktop App**：装在电脑上的聊天界面 | 从产品的官方下载页安装 |
-| 写 code 时让 AI 在旁边协助 | **IDE Assistant**：住在 editor 里 | 先看[开发者路线](../branches/for-developer.zh-Hans.md) |
-| 让 Agent 在指定文件夹读文件、改文件、跑命令 | **CLI Agent**：在 terminal 里工作 | 先看 [CLI Agents 指南](cli-agents-guide.zh-Hans.md) |
-| 自己写程序调用模型 | **API**：程序和模型服务对话的入口 | 继续做下面 A → B → C |
+| 写程序时请 AI 协助 | **IDE Assistant** 就在代码编辑器里 | 先看[开发者路线](../branches/for-developer.zh-Hans.md) |
+| 让助手在指定文件夹读取和修改文件，或执行命令 | **CLI Agent** 在终端里工作 | 先看[CLI Agents 指南](cli-agents-guide.zh-Hans.md) |
+| 自己写程序调用模型 | **API** 让程序向模型服务发出请求 | 照着下方的 A → B → C 做 |
 
 </div>
 
@@ -60,9 +62,9 @@
 <tr><td><a href="https://chat.mistral.ai">Mistral Vibe</a></td><td>原名 Le Chat。想先和模型聊几句，可以从 Vibe Work 开始。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Desktop</th><td><a href="https://claude.com/download">Claude Desktop</a></td><td>Windows、macOS 与 Linux 的当前入口以官方页面为准</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Desktop</th><td><a href="https://claude.com/download">Claude Desktop</a></td><td>Windows、macOS 和 Linux。Linux 版仍在测试，支持 Ubuntu 和 Debian</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://chatgpt.com/download">ChatGPT Desktop</a></td><td>平台要求以官方下载页为准</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://gemini.google/mac">Gemini for macOS</a></td><td>目前是 macOS App；其他系统可使用 Web</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://gemini.google/mac">Gemini for desktop</a></td><td>可下载 Windows 或 macOS 版，也可通过浏览器打开</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://lmstudio.ai/download">LM Studio</a></td><td>本地模型 runtime 和图形界面；仍要管理模型、硬件和文件权限</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
@@ -75,7 +77,7 @@
 <tbody>
 <tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">CLI Agent</th><td><a href="https://code.claude.com/docs/en/quickstart">Claude Code</a></td><td>先保留 permission prompt；从小文件夹开始</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/openai/codex">OpenAI Codex</a></td><td>coding agent；确认 sandbox、approval 和 diff</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a></td><td>Gemini 的开源 terminal agent</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a></td><td>主要面向企业的 Gemini Code Assist。个人免费账号和 Google AI Pro／Ultra 用户请看 Antigravity CLI</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/anomalyco/opencode">OpenCode</a></td><td>多 Provider coding agent／harness，不是模型 Router</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/aaif-goose/goose">goose</a></td><td>可连接 Provider 和 extensions；先缩小工具权限</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://aider.chat/docs/">Aider</a></td><td>Git-first pair programmer；auto-commit 不代表可以跳过 review</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
@@ -99,7 +101,7 @@
 
 ## 📚 必读与官方起点
 
-这五个入口直接保持可见；遇到版本差异时，以官方页面为准。
+如果你看到的画面和步骤不同，先查下方的官方说明。
 
 <table align="center">
 <thead><tr><th scope="col">类别</th><th scope="col">官方资源</th><th scope="col">用它解决什么</th><th scope="col">推荐度</th></tr></thead>
@@ -116,11 +118,11 @@
 
 ## 🛠 A — 拿到第一把 API Key
 
-这条 quick start 使用 Anthropic Claude，因为 Stage 1 的 canonical API 路径也使用它。Claude.ai 订阅和 Claude API 账单是两回事。
+选了云端练习？下面示范怎么用 Claude API。它和 Claude.ai 的聊天订阅分开计费。选了本机练习，就回到 Stage 1 的 Ollama 步骤。
 
 1. 打开 [Claude Console](https://platform.claude.com/)。
-2. 进入 **API Keys**，创建一把只给这个练习使用的 key。
-3. 如果页面可以选择 owner、workspace 或期限，使用最小范围与最短合理期限。
+2. 进入 **API Keys**，创建练习用的个人密钥。将 **Linked account** 设为自己，范围限于一个工作区（workspace）。
+3. 选择合适的短期限。如果只能用组织范围的密钥，请先按[官方说明](https://platform.claude.com/docs/en/manage-claude/api-keys)添加 `anthropic-workspace-id` 请求头。下方示例使用单个工作区的密钥。
 4. 复制 key，先放进密码管理器；不要贴到聊天窗口。
 5. 先在 Console 查看 billing／usage；如果账号提供 spend limit 或提醒，把它设在你能接受的小额范围，再开始调用 API。
 
@@ -268,7 +270,7 @@ uv run --python 3.12 --with anthropic --with python-dotenv python hello-claude.p
 | 你看到什么 | 通常代表什么 | 先做什么 |
 |:---|:---|:---|
 | `401`／`authentication_error` | key 没读到、失效或贴错 | 撤销有疑虑的 key；确认文件名是 `.env`，再创建新 key |
-| `429`／`rate_limit_error` | 用量、速率或账号额度限制 | 停止重试，回 Console 看 usage／billing，再按错误信息等待 |
+| `429`／`rate_limit_error` | 调用太频繁，或已达支出上限 | 先看错误信息和 Console 用量。如果有 `retry-after`，等指定时间再试。如果已达支出上限，等额度恢复再试 |
 | `ModuleNotFoundError` | 没用到这次 `uv run --with ...` 的环境 | 完整复制执行命令，不要只跑 `python hello-claude.py` |
 | `uv` 找不到 | 安装后的 terminal 还没读到新 PATH | 关闭并重新打开 terminal；再看 uv 官方安装页 |
 | 连接错误 | 网络、proxy、防火墙或服务状态 | 先看供应商 status page；公司／学校网络请问管理员 |
@@ -385,3 +387,5 @@ description: 当使用者明确请你打招呼时，用两种语言回复。
 | 还分不清 OpenRouter、Ollama、OpenCode 或 Pi | [Glossary：先分清五种工具身份](glossary.zh-Hans.md#-先分清五种工具身份) |
 
 </div>
+
+<small>安装方式、登录和工具入口核查于 2026-12-16 UTC。</small>

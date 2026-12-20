@@ -1,0 +1,6 @@
+ID: E13
+Date: 2026-12-17 09:15 +08:00
+From: Manager <m@example.invalid>
+Subject: Checking delivery
+
+I’ve asked B if we’ll have the drives by Friday at 17:00. Update the summary when they reply.

@@ -2,9 +2,9 @@
 
 > **繁體中文** | [简体中文](./subagent-advanced.zh-Hans.md) | [English](./subagent-advanced.en.md)
 
-> 📋 **這份是給誰看的**：你已經會用內建 subagent（[Stage 5.5](../stages/05-claude-code-ecosystem.md#55--subagentsclaude-code-原生-multi-agent-機制-2025-新功能) + [cookbook](./subagent-cookbook.md) 走完了），準備：(1) **自己寫一個** subagent、(2) **組合多個** subagent、或 (3) **debug** 跑壞的 subagent。
+> 📋 學過 [Stage 5.5](../stages/05-claude-code-ecosystem.md#55--subagentsclaude-code-原生-multi-agent-機制-2025-新功能) 和[cookbook](./subagent-cookbook.md)，已經會用內建的子助手（subagent）了嗎？接下來，你可以**自己寫一個子助手**、**讓幾個子助手分工**，或**找出執行失敗的原因**。
 >
-> ⚠️ **先決條件**：讀完 Stage 5.5 §易混淆觀念釐清 + cookbook 15 個 recipe 之後再來。沒讀 cookbook 直接看這份會卡在「subagent 是什麼」這層。
+> ⚠️ **開始前**，先讀 Stage 5.5 的易混淆觀念，再看範例集的 15 個情境，確認你知道什麼時候該用內建的子助手。
 
 ---
 
@@ -18,7 +18,7 @@
 |:---|:---|
 | 寫了一個 subagent，但 Claude 從來不主動派它——為什麼？ | [§1 Description 怎麼寫才會被主 session 主動 spawn](#1-description-怎麼寫才會被主-session-主動-spawn) |
 | 想跑 2-3 個 subagent 串成 pipeline / parallel——怎麼設計？ | [§2 Composition pattern 怎麼設計](#2-composition-pattern-怎麼設計) |
-| Subagent 跑壞 / 報錯 / 行為跟設定的不一樣——怎麼 debug？ | [§3 自製 subagent 的 debug 工具](#3-自製-subagent-的-debug-工具) |
+| 子助手出錯或沒有照設定執行，該從哪裡查起？ | [§3 自製 subagent 的 debug 工具](#3-自製-subagent-的-debug-工具) |
 
 </div>
 
@@ -170,7 +170,7 @@ description: Use PROACTIVELY before commits touching auth or payment code. Check
 
 </div>
 
-**90% 的使用情境是 Pattern A**——上 Pattern B 之前先確認「真的需要 coordination」、別 over-engineer。
+**下一步要等誰的結果？** 三個助手能各查一份資料，就同時查（Pattern A）。如果下一步要等書單整理好才能寫摘要，就照順序做（Pattern B）。
 
 ---
 
@@ -178,7 +178,7 @@ description: Use PROACTIVELY before commits touching auth or payment code. Check
 
 > 📌 **跟 [Stage 5.5 §易混淆 5 條 Gotcha](../stages/05-claude-code-ecosystem.md#55--subagentsclaude-code-原生-multi-agent-機制-2025-新功能) 角度不同**——
 > 5.5 Gotcha 是「**best-practice-oriented**」：寫 subagent 時就要注意的事
-> 這節 5 切點是「**debug-oriented**」：subagent **已經跑壞了**該從哪裡查
+> 子助手執行失敗時，先從下面 **5 個地方**查起。
 > 內容有 3 條重疊（tools / model / memory）但視角不同、可分開讀
 
 寫了 `.claude/agents/<name>.md`、結果不如預期——下面是 debug 的 5 個切點：

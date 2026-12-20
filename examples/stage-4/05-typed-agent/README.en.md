@@ -15,7 +15,7 @@ Pairs with [Stage 4 — Workflow Graphs & Agent Frameworks](../../../stages/04-a
 
 ## Task
 
-Agent answers questions and is **forced** to return `AnswerWithConfidence`:
+How sure is the assistant about its answer? In this exercise it must return both the answer and a confidence score in the **`AnswerWithConfidence`** format.
 
 ```python
 class AnswerWithConfidence(BaseModel):
@@ -120,7 +120,7 @@ answer: AnswerWithConfidence = result.output   # validated object
 confidence: float = Field(ge=0.0, le=1.0, description="...")
 ```
 
-`ge` / `le` are Pydantic's numeric bounds. If the LLM returns 1.5, Pydantic raises ValidationError → retry.
+`ge` means greater than or equal to, and `le` means less than or equal to. The `confidence` field accepts numbers from 0 to 1, including both 0 and 1. At `1.5`, Pydantic raises a `ValidationError`. This example allows up to 2 retries.
 
 ### Auto-retry
 

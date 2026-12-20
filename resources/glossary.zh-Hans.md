@@ -2,14 +2,14 @@
 
 > [繁體中文](./glossary.md) | **简体中文** | [English](./glossary.en.md)
 
-看到陌生英文时，不用停下整章。先在这里找到一句白话解释，再回原来的 Stage 继续做。
+读到不熟的名词，先在这里查一句简单的解释，再回到刚才的练习。
 
 ## ⚡ 先从 12 个词开始
 
-- [**Prompt（提示词）**](#prompt提示词) — 你交给模型的完整任务包，包含要做什么、数据、示例和限制。
+- [**Prompt（提示词）**](#prompt提示词) — 你给模型的任务说明。可以写下要做什么，附上数据、例子和限制。
 - [**Token**](#token) — 模型切分文字时使用的小单位；计费和可读长度常用它计算。
 - [**Context Window（上下文视窗）**](#context-window上下文视窗) — 模型这一次最多能一起参考的信息空间。
-- [**Agent**](#agent代理人) — 能为了人的目标，自己判断下一步并采取行动；只在规则和权限内自动做事的 AI 系统。
+- [**Agent**](#agent代理人) — 能根据你的目标决定下一步，并在规则和权限范围内采取行动的 AI 系统。
 - [**Tool Use（工具使用）**](#tool-use--function-calling) — 模型提出工具请求，程序检查后才真正执行。
 - [**Agent Loop**](#agent-loop) — Agent 重复“决定、行动、观察”，直到完成或停止的执行循环。
 - [**RAG**（Retrieval-Augmented Generation）](#ragretrieval-augmented-generation) — 先找数据，再把证据交给模型回答。
@@ -132,7 +132,7 @@
 
 ### Prompt（提示词）
 
-**Prompt** 是交给模型的完整任务包，不只是一句问题。它可以包含指令、输入数据、背景、示例、成功条件和输出格式；**Prompt Engineering** 是设计并用 Eval 测试这份任务包。
+**Prompt** 是你给模型的任务说明。除了指令，还可以附上输入数据、背景、示例、成功条件和输出格式。设计这份说明，再用评测（Eval）检查效果，就是**提示工程（Prompt Engineering）**。
 
 📍 详情：[Stage 2](../stages/02-prompt-engineering.zh-Hans.md)
 
@@ -244,9 +244,13 @@
 
 ## 3. Memory / Retrieval / RAG
 
-### Memory（记忆）— 两种正交分类轴
+<a id="memory记忆-两种正交分类轴" name="user-content-memory记忆-两种正交分类轴"></a>
 
-**Memory** 是把以后还要用的信息写入某个存储层，再在需要时读回。可以按照保存时间分成短期／长期，也可以按照内容分成 episodic、semantic、procedural；这是两条不同分类轴。
+### Memory（记忆）— 要记多久？要记什么？
+
+**记忆（Memory）**让助手存下信息，之后再取用。短期记忆用在这次对话，长期记忆下次还能用。
+
+查过星光馆是经验（episodic），喜欢短答是偏好（semantic），先查公告再核对时间是做法（procedural）。三种都能选择保留多久。
 
 ### RAG（Retrieval-Augmented Generation）
 
@@ -316,7 +320,7 @@
 
 ### Skills / SKILL.md
 
-**Skill** 是需要时才加载的操作卡。按照 [Agent Skills 规范](https://agentskills.io/specification)，一个 Skill 至少是一个包含 `SKILL.md` 的目录，也可以附带 scripts、references 和 assets；安装第三方 Skill 前仍要阅读内容和权限。
+**Skill** 是需要时才读取的操作指南。按 [Agent Skills 规范](https://agentskills.io/specification)，技能文件夹的 `SKILL.md` 开头须有 `name` 和 `description`。安装前先查权限、脚本和附件。
 
 ### One-off Prompt（单次提示）
 
@@ -432,7 +436,7 @@
 
 ### CLI Agent
 
-**CLI Agent** 是在终端中读取文件、修改文件和执行命令的 Agent／Harness。Claude Code、Codex、OpenCode、Pi、Aider 和 Gemini CLI 都属于这一类；它是工作台，不是里面的 LLM。
+**CLI Agent** 是按权限在终端里读取文件、修改文件或执行命令的助手，例如 Claude Code、Codex、OpenCode、Pi 和 Aider。Gemini CLI 主打企业版 Code Assist，个人用户可看 Antigravity CLI。
 
 ### BYO API Key（Bring Your Own）
 
@@ -452,7 +456,7 @@
 
 ### Frontier Model
 
-**Frontier Model** 是某个时间点能力位于前沿的模型类别，不是一个永久名单。型号、价格、Context 和可用状态变化很快；当前数据统一查看 [Stage 1 的官方来源表](../stages/01-llm-basics.zh-Hans.md)。
+**Frontier Model** 指当时能力领先的模型。先到 [Stage 1 的官方来源表](../stages/01-llm-basics.zh-Hans.md) 查型号、价格、Context 和可用性。停用前，用同一组题目测试替代模型。
 
 ### Context Engineering
 
@@ -525,8 +529,8 @@
 
 上面的易变产品和协议说明只采用官方文档；研究术语链接到原始 paper。完整型号、价格和 Context 清单集中在 Stage 1，不在词典中复制。
 
-<small>官方链接、产品身份和模型生命周期核查：2026-08-31 UTC。</small>
+<small>官方链接、产品身份和模型生命周期核查：2026-12-16 UTC。</small>
 
-<!-- freshness: canonical=resources/glossary.md; verified_on=2026-08-31; scope=protocols,product-identities,terminology,official-links,model-lifecycle; max_age_days=90 -->
+<!-- freshness: canonical=resources/glossary.md; verified_on=2026-12-16; scope=protocols,product-identities,terminology,official-links,model-lifecycle; max_age_days=90 -->
 
 </details>

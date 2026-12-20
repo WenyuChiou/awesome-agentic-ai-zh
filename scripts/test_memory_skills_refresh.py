@@ -149,8 +149,8 @@ def test_memory_ratings_licenses_and_safety_boundaries_are_localized() -> None:
         body = _body(path)
         assert all(term in body for term in terms)
         assert "MIT" in body and "AGPL-3.0" in body
-        assert "2026-10-15 UTC" in body
-        assert "2026-08-30" in body  # the page-wide older evidence was not freshened
+        assert "2026-12-16 UTC" in body
+        assert "verified_on=2026-12-16" in body
 
 
 def test_vercel_selection_table_is_visible_and_detail_is_closed() -> None:

@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from test_first_use_acronyms import assert_first_reader_expansion
+from test_first_use_acronyms import assert_first_reader_expansion, training_reader_view
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -78,12 +78,19 @@ def test_stage1_keeps_the_model_lifecycle_visible(locale: str, page: Path) -> No
     visible = _without_details(page.read_text(encoding="utf-8"))
     assert "Pre-training → Base Model → Post-training → Instruct Model" in visible
     assert "Inference → Agent" not in visible
-    example, agent, result = {
-        "zh-TW": ("**你輸入**", "## Agent 怎麼幫我做事？", "週二下午"),
-        "en": ("**Your input**", "## How does an agent do work?", "Tuesday afternoon"),
-        "zh-Hans": ("**你输入**", "## Agent 怎样帮我做事？", "周二下午"),
+    agent, result, speaker, same_chat, context = {
+        "zh-TW": ("## Agent 怎麼幫我做事？", "週二下午", "小文：", "**同一個對話**", "**上下文（Context）**"),
+        "en": ("## How does an agent do work?", "Tuesday afternoon", "Wen:", "**same chat**", "**context**"),
+        "zh-Hans": ("## Agent 怎样帮我做事？", "周二下午", "小文：", "**同一个对话**", "**上下文（Context）**"),
     }[locale]
-    assert visible.index(example) < visible.index("### 1. **Token") < visible.index("**Pre-training")
+    opening, concepts = visible.split("### 1. **Token", 1)
+    question, follow_up, reply = re.findall(r"```text\n(.*?)\n```", opening, re.S)
+    name = speaker[:-1]  # Drop the colon after the sender’s name.
+    assert name in question and speaker not in question
+    assert name in follow_up
+    assert speaker in reply and result in " ".join(reply.split())
+    assert opening.index(follow_up) < opening.index(same_chat) < opening.index(reply) < opening.index(context)
+    assert concepts.index("**Pre-training") < concepts.index(agent)
     before_agent, after_agent = visible.split(agent, 1)
     assert result in before_agent and result in after_agent
     assert "**Inference" in before_agent
@@ -93,6 +100,95 @@ def test_stage1_keeps_the_model_lifecycle_visible(locale: str, page: Path) -> No
     assert IMAGE_NAMES[locale] in visible
     assert "model-training-guide" in visible
     assert OFFICIAL_URLS[0] in visible and OFFICIAL_URLS[1] in visible
+
+
+@pytest.mark.parametrize("locale,page", STAGE1.items())
+def test_temperature_prompt_stands_alone_in_a_new_chat(locale: str, page: Path) -> None:
+    senders, common_time, other_time, question_mark = {
+        "zh-TW": (("小安：", "小美：", "小文："), "週二下午", "週三上午", "？"),
+        "zh-Hans": (("小安：", "小美：", "小文："), "周二下午", "周三上午", "？"),
+        "en": (("An:", "Mei:", "Wen:"), "Tuesday afternoon", "Wednesday morning", "?"),
+    }[locale]
+    visible = _without_details(page.read_text(encoding="utf-8"))
+    section = visible.split("### 3. **Temperature", 1)[1].split("\n## ", 1)[0]
+    prompts = re.findall(r"^```text\n(.*?)\n```$", section, re.M | re.S)
+    assert len(prompts) == 1, "Keep the three messages and question in one visible copy block"
+    messages, question = prompts[0].split("\n\n", 1)
+    assert question_mark in question
+    instruction = {"zh-TW": "一句話", "zh-Hans": "一句话", "en": "one sentence"}[locale]
+    assert instruction in question
+    for sender in senders:
+        assert sender in messages
+    an, mei, wen = (messages.index(sender) for sender in senders)
+    assert an < mei < wen
+    assert other_time in " ".join(messages[mei:wen].split())
+    for message in (messages[an:mei], messages[mei:wen], messages[wen:]):
+        assert common_time in " ".join(message.split())
+
+
+@pytest.mark.parametrize("locale,page", STAGE1.items())
+def test_inference_changes_only_wens_message(locale: str, page: Path) -> None:
+    sender, busy, wed, follow_up = {
+        "zh-TW": ("小文：", "有課", "週三上午", "小安"),
+        "zh-Hans": ("小文：", "有课", "周三上午", "小安"),
+        "en": ("Wen:", "class", "Wednesday morning", "An"),
+    }[locale]
+    text = _without_details(page.read_text(encoding="utf-8"))
+    temperature, lesson = text.split("### 3. **Temperature", 1)[1].split("\n## ", 1)
+    lesson = lesson.split("\n## ", 1)[0]
+    assert re.findall(r"<!-- model-view:(.*?) -->", lesson) == ["1-3", "4-5", "6"]
+    original = re.search(r"```text\n(.*?)\n```", temperature, re.S).group(1)
+    (prompt,) = re.findall(r"```text\n(.*?)\n```", lesson, re.S)
+    messages, question = prompt.split("\n\n", 1)
+    assert question == original.split("\n\n", 1)[1]
+    assert messages.count(sender) == 1
+    assert messages.split(sender)[0] == original.split(sender)[0]
+    reply = " ".join(messages.split(sender)[1].split())
+    tuesday = {"zh-TW": "週二下午", "zh-Hans": "周二下午", "en": "Tuesday afternoon"}[locale]
+    assert all(term in reply for term in (tuesday, busy, wed))
+    assert "?" in question or "？" in question
+    assert lesson.index("**Inference") < lesson.index(prompt)
+    answer = re.search(r"^> (.+)$", lesson.split(prompt)[1], re.M).group(1)
+    assert wed in answer and follow_up in answer
+    for term in ("SFT", "DPO", "RL", "RLHF"):
+        assert re.search(rf"\b{term}\b", lesson)
+    assert lesson.count("model-training-guide") == 1
+    assert page.read_text(encoding="utf-8").count('class="model-training-options"') == 1
+
+
+@pytest.mark.parametrize("locale,page", STAGE1.items())
+def test_agent_and_summary_can_be_tried_without_an_account_key(locale: str, page: Path) -> None:
+    wed, an, draft, simulated = {
+        "zh-TW": ("週三上午", "小安", "草稿", "模擬"),
+        "zh-Hans": ("周三上午", "小安", "草稿", "模拟"),
+        "en": ("Wednesday morning", "An", "draft", "mock"),
+    }[locale]
+    visible = _without_details(page.read_text(encoding="utf-8"))
+    explanation, rest = visible.split("**Model + Harness**", 1)[1].split(IMAGE_NAMES[locale], 1)
+    (calendar,) = re.findall(r"```text\n(.*?)\n```", explanation, re.S)
+    calendar = " ".join(calendar.split())
+    for term in (wed, an, "10", "11", draft, simulated):
+        assert term.casefold() in calendar.casefold()
+    project = rest.split("### ", 1)[1].split("Capstone", 1)[1].split("\n### ", 1)[0]
+    (summary,) = re.findall(r"```text\n(.*?)\n```", project, re.S)
+    assert an in summary and wed in " ".join(summary.split())
+    assert project.count('rowspan="') == 5
+    assert project.count("<tr>") == 18  # Header plus 17 resources.
+
+
+@pytest.mark.parametrize("page", STAGE1.values())
+def test_cloud_exercise_explains_the_request_count_before_the_code(page: Path) -> None:
+    text = page.read_text(encoding="utf-8")
+    exercise = re.split(r"^### (?:練習|练习|Exercise) 2[:：]", text, flags=re.M)[1].split("\n### ", 1)[0]
+    before_code, code = exercise.split("<details", 1)
+    assert "range(20)" in code
+    assert "40" in before_code and "range(2)" in before_code
+    comparison = re.split(r"^### (?:練習|练习|Exercise) 4[:：]", text, flags=re.M)[1].split("\n### ", 1)[0]
+    assert "#user-content-practice-1-local" in comparison
+    assert "04-cross-provider/" in comparison
+    assert "starter.py" in comparison and "PROMPT" in comparison
+    (question,) = re.findall(r"```text\n(.*?)\n```", comparison, re.S)
+    assert "\n" not in question and '"' not in question  # Paste inside the Python string.
 
 
 @pytest.mark.parametrize("locale,page", GUIDES.items())
@@ -132,9 +228,10 @@ def test_audited_training_terms_expand_at_first_visible_source_mention(
     pages: dict[str, Path], locale: str, term: str, full_name: str
 ) -> None:
     """Guard seven manually audited terms; not a site-wide acronym recognizer."""
-    assert_first_reader_expansion(
-        pages[locale].read_text(encoding="utf-8"), term, full_name
-    )
+    text = pages[locale].read_text(encoding="utf-8")
+    if pages is STAGE1:
+        text = training_reader_view(text, term)
+    assert_first_reader_expansion(text, term, full_name)
 
 
 def test_model_lifecycle_images_are_real_distinct_locale_pngs() -> None:
@@ -167,8 +264,18 @@ def test_freshness_markers_share_one_date_and_canonical_scope() -> None:
 
     assert len(set(stage_markers)) == 1
     assert len(set(guide_markers)) == 1
-    assert "verified_on=2026-09-22" in stage_markers[0]
+    assert "verified_on=2026-12-20" in stage_markers[0]
     assert "scope=models,pricing,availability,deprecations,model-lifecycle" in stage_markers[0]
     assert "canonical=resources/model-training-guide.md" in guide_markers[0]
-    assert "verified_on=2026-08-31" in guide_markers[0]
+    assert "verified_on=2026-12-16" in guide_markers[0]
     assert "scope=model-training,post-training,adaptation,compression,inference" in guide_markers[0]
+
+
+@pytest.mark.parametrize("locale", GUIDES)
+def test_guide_explains_the_journey_before_the_diagram(locale):
+    text = GUIDES[locale].read_text(encoding="utf8")
+    diagram = text.index(IMAGE_NAMES[locale])
+    assert text.index("Pre-training") < text.index("Post-training") < text.index("Inference") < diagram
+    for term in ("Base Model", "Instruct Model", "Harness", "SFT", "DPO", "RLHF", "RAG"):
+        assert term in text[:diagram]
+    assert text.rfind("<small>") > text.rfind("</table>")

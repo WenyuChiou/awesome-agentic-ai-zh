@@ -1,59 +1,155 @@
-# Stage 0 — 基礎準備（Foundations）
+# Stage 0 — 開始使用 AI Agent 前，你需要知道的事
 
 > **繁體中文** | [简体中文](./00-foundations.zh-Hans.md) | [English](./00-foundations.en.md)
 
+<a id="stage-0--基礎準備foundations"></a>
+
 <div class="aaz-stage-start" markdown="1">
 
-做完你會用 **Python** 讀取 **GitHub** 的公開資料，並用 **Git** 留下第一筆修改紀錄。
+早餐 80 元、午餐 120 元、晚餐 150 元。今天一共花了多少錢？
+
+請 AI 幫你做個記帳本。再把午餐改成 130 元，看看總額會不會跟著變。用手機也能練習，不用先學寫程式。
 
 <div class="aaz-start-actions">
-<a class="aaz-primary" href="#first-local-exercise">跳到練習</a>
+<a class="aaz-primary" href="#expense-practice">開始記帳練習</a>
 </div>
 </div>
 
-## 何時可以跳過這個階段
+<a id="何時可以跳過這個階段"></a>
 
-不用背指令。能查資料並完成下面四件事就行。
+## 我該從哪裡開始？
 
-- [ ] 用 **Python** 透過 **API**（Application Programming Interface，資料介面）取公開資料。再從 **JSON**（JavaScript Object Notation，文字格式）取值。
-- [ ] 用 **Git** 複製專案（clone）、開工作線（**branch**）、保存版本（**commit**），再把版本送到網路上（**push**）。兩次修改撞在一起時，知道要留下什麼（合併衝突）。
-- [ ] 用 **CLI（命令列介面）** 切換資料夾、建立檔案並執行 Python 程式。
-- [ ] 看懂 **YAML** 與 JSON。它們都是用文字保存資料的格式。
+- 想先試試現成的助手？[把一則訊息整理成提醒草稿](../branches/for-everyday-users.md#reminder-practice)。
+- 想找現成的開源工具？[先看怎麼找使用說明](#find-a-project)。
+- 想用電腦跑程式？[認識開發工具](#developer-tools) 或[直接執行範例](#first-local-exercise)。
+- 想先了解 AI 怎麼回答？到 [Stage 1](01-llm-basics.md) 認識語言模型。
 
-四項都做得到，就直接前往 [Stage 1 — LLM 基礎](01-llm-basics.md)。只要有一項不確定，就完成本頁的主練習；需要時再展開補充內容。
+<a id="-學習目標"></a>
 
-## 📌 學習目標
+## <img class="course-symbol" src="../resources/ui/course/goal.webp" width="28" height="28" alt=""> 學習目標
 
-完成這一關後，你可以：
+- 說清楚你想請 AI 做什麼。
+- 用三筆支出，檢查新增、修改和刪除後的總額。
+- 看懂助手想讀取哪些資料，判斷要不要同意。
+- 找到開源專案的使用說明和授權條件。
 
-- 讓 Python 從 API 拿資料，再讀出 JSON 裡需要的部分。
-- 從終端機執行程式，並找到程式建立的檔案。
-- 認出專案儲存庫、查看版本歷史，並用 Git 保存一個版本。
-- 認出 YAML、JSON 與 **API token**（讓程式登入的秘密文字），知道哪些內容不能公開。
+<a id="-核心名詞"></a>
 
-## 🔑 核心名詞
+## <img class="course-symbol" src="../resources/ui/course/key.webp" width="28" height="28" alt=""> 核心名詞
 
-先認識執行程式和交換資料的工具，再看專案網站如何保存及分享修改。
+- **提示詞（Prompt）** 是你給 AI 的要求，例如「幫我列出今天的支出」。
+- **測試資料** 是拿來試用的例子。這次用三筆虛構的餐費就夠了。
+- **權限** 決定助手可以看什麼、做什麼，例如讀取你選的檔案。
+- **備份** 是另外留一份原本的資料。改錯時，可以用這份資料還原。
+
+<a id="expense-practice"></a>
+
+## <img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" alt=""> 動手練習：做一個記帳本
+
+打開平常用的 AI 助手，開一個新對話，貼上這段話。
+
+```text
+請幫我做個記帳本。
+我想新增、修改和刪除支出。
+每次都列出明細和今天的總額。
+
+先記三筆：
+早餐 80 元
+午餐 120 元
+晚餐 150 元
+
+如果不能直接試用，
+就在這裡用表格記帳。
+只用我提供的資料，
+不要連接其他帳號。
+```
+
+看到記帳本或表格就可以開始。若只看到程式碼，請回覆「先在對話裡用表格列出三筆支出和總額」。
+
+### 怎麼知道它算對了？
+
+照順序做，每次都核對總額。用表格練習的話，把修改和刪除的要求一句句貼回同一個對話。
+
+<div align="center" markdown="1">
+
+| 試試看 | 總額 |
+|:---|---:|
+| 確認三筆餐費都在 | 350 元 |
+| 把午餐從 120 元改成 130 元 | 360 元 |
+| 刪掉晚餐那一筆 | 210 元 |
+
+</div>
+
+總額不對？先數一數還剩幾筆。改完午餐應該還是三筆。如果新舊金額都在，跟助手說「午餐只留 130 元那筆，請重算」。
+
+### 要讓助手讀取我的檔案嗎？
+
+三筆餐費已經夠了。如果助手要連接銀行帳戶或讀取整個資料夾，請拒絕。練習時也不用上傳真實帳單。
+
+想留著這份明細，可以把它複製到筆記裡備份。重新開啟記帳本後，看看資料還在不在。
+
+想把明細存成檔案？可以請助手「把剩下兩筆整理成試算表能開啟的檔案」。如果有下載選項，看看檔案存在哪個資料夾，再打開核對總額。
+
+<details markdown="1">
+<summary>下載後，檔名最後幾個字母代表什麼？</summary>
+
+- **CSV（Comma-Separated Values，逗號分隔值）** 可用試算表開啟，適合核對每筆支出。
+- **HTML（HyperText Markup Language，超文字標記語言）** 用來製作網頁，瀏覽器能顯示內容。
+- **PDF（Portable Document Format，可攜式文件格式）** 能保留報表的版面。
+- **Markdown** 用純文字標出標題和清單，常見的副檔名是 `.md`。
+
+</details>
+
+<a id="find-a-project"></a>
+
+## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" alt=""> 怎麼找現成的開源工具？
+
+**GitHub** 是分享程式、教材和工具的平台。這份學習地圖也放在上面。想找記帳工具，可以搜尋 `expense tracker`。先拿[這份教材的首頁](../README.md) 練習，找出兩樣東西。
+
+1. **README** 是專案的使用說明。找到「現在就開始」，看看哪一條路適合你。
+2. **License（授權條款）** 說明你能怎麼使用、修改和分享作品。公開看得到的程式不一定是開源的。[看看這份教材的授權](../README.md#license)。
+
+<a id="-完成檢查"></a>
+
+## <img class="course-symbol" src="../resources/ui/course/check.webp" width="28" height="28" alt=""> 完成檢查
+
+- [ ] 刪掉晚餐後，只剩早餐和午餐，合計 210 元。
+- [ ] 我知道這次練習為什麼不必連接銀行帳戶。
+- [ ] 我找得到專案的使用說明和授權條款。
+
+完成後，到 [Stage 1](01-llm-basics.md) 試試看，AI 能不能從三個人的留言找出開會時間。也可以先看[精選學習資源](#learning-resources)。
+
+想自己寫程式或做結業專題？接著完成下面的程式練習和檢查。
+
+<a id="developer-tools"></a>
+
+## <img class="course-symbol" src="../resources/ui/course/terminal.webp" width="28" height="28" alt=""> 選修：在電腦上執行程式
+
+這次來查一個 **GitHub** 帳號有幾位追蹤者，把數字存成檔案，再保存程式版本。熟悉這些工具的話，可以[直接開始](#first-local-exercise)。
+
+### 開發工具與協作名詞
+
+先看「程式與執行」和「資料與介面」。等你想和別人一起改文件，再看後面的協作名詞。
 
 <div class="reader-core-terms" role="region" tabindex="0" aria-label="基礎核心名詞">
 <table align="center">
   <thead><tr><th scope="col">分類</th><th scope="col">名詞</th><th scope="col">白話解釋</th><th scope="col">本章用途或界線</th></tr></thead>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">程式與執行</th><td><strong>Python</strong></td><td>程式語言；用它寫出指令，再執行程式。</td><td>主練習用 Python 取得資料。</td></tr>
-    <tr><td><strong>Terminal（終端機）</strong></td><td>讓你輸入和查看文字指令的視窗。</td><td>在這裡執行主練習。</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">程式與執行</th><td><strong>Python</strong></td><td>程式語言；用它寫出指令，再執行程式。</td><td>程式練習用 Python 取得資料。</td></tr>
+    <tr><td><strong>Terminal（終端機）</strong></td><td>讓你輸入和查看文字指令的視窗。</td><td>在這裡執行程式練習。</td></tr>
     <tr><td><strong>CLI（Command-Line Interface，命令列介面）</strong></td><td>用文字指令與程式互動的介面。</td><td>例如輸入 Python 指令。</td></tr>
     <tr><td><strong>Shell（指令解讀器）</strong></td><td>解讀並執行輸入的指令，例如 PowerShell 或 Bash。</td><td>它通常在終端機中運作。</td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">資料與介面</th><td><strong>API（Application Programming Interface，應用程式介面）</strong></td><td>讓程式依規則與另一個程式或服務互動的介面。</td><td>不只用於網站。</td></tr>
-    <tr><td><strong>JSON（JavaScript Object Notation）</strong></td><td>以文字表示結構化資料的格式。</td><td>主練習讀取 API 回傳的資料；不是程式腳本。</td></tr>
+    <tr><td><strong>JSON（JavaScript Object Notation）</strong></td><td>以文字表示結構化資料的格式。</td><td>程式練習讀取 API 回傳的資料；不是程式腳本。</td></tr>
     <tr><td><strong>YAML（YAML Ain’t Markup Language）</strong></td><td>另一種文字資料格式，常用於設定。</td><td>縮排有意義；不是程式腳本。</td></tr>
-    <tr><td><strong>API token</strong></td><td>讓程式證明身分的秘密憑證，像一把鑰匙。</td><td>不要公開或上傳；主練習不需要。</td></tr>
+    <tr><td><strong>API token</strong></td><td>讓程式證明身分的秘密憑證，像一把鑰匙。</td><td>不要公開或上傳；程式練習不需要。</td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">平台與專案</th><td><strong>GitHub</strong></td><td>分享程式碼、工具、教材與線上資源的平台，許多開源專案在這裡協作。</td><td>公開不代表一定是開源；要查看授權。</td></tr>
     <tr><td><strong>Git</strong></td><td>記錄檔案版本的工具，可以在自己的電腦上使用。</td><td>Git 與 GitHub 是不同的東西。</td></tr>
-    <tr><td><strong>Repository（Repo）</strong></td><td>存放一個專案檔案及版本紀錄的地方，也叫儲存庫。</td><td>本頁專案就是一個 repository。</td></tr>
+    <tr><td><strong>Repository（Repo）</strong></td><td>儲存庫用來保存專案的檔案和版本紀錄。</td><td>你正在讀的這份教材就放在一個 repository 裡。</td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">認識專案</th><td><strong>README</strong></td><td>專案的介紹文件，通常說明用途和如何開始。</td><td>先讀它，找到學習入口。</td></tr>
@@ -61,18 +157,199 @@
     <tr><td><strong>Issue</strong></td><td>專案中用來討論問題、建議或待辦事項的頁面。</td><td>先觀察，不必發表。</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">修改與協作</th><td><strong>Branch</strong></td><td>一條獨立的修改工作線；<strong>main</strong> 常是大家共用的主要工作線。</td><td>可先在自己的工作線修改。</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">修改與協作</th><td><strong>Branch</strong></td><td>你可以在自己的分支上修改檔案，不會影響大家共用的主分支（通常叫 <strong>main</strong>）。</td><td>例如，先在自己的分支上改錯字。</td></tr>
     <tr><td><strong>Commit</strong></td><td>像替專案拍一張有說明的快照，保存選定的修改與作者、時間、說明、識別碼（hash）。</td><td>編輯器的儲存不等於 commit；歷史可以分支。</td></tr>
-    <tr><td><strong>Push</strong></td><td>把本機的版本紀錄送到 GitHub 上對應的工作線。</td><td>送出不會自動合併到 main。</td></tr>
+    <tr><td><strong>Push</strong></td><td>把本機的版本紀錄上傳到 GitHub 的對應分支。</td><td>上傳到自己的分支，main 不會跟著改。</td></tr>
     <tr><td><strong>Pull Request（PR）</strong></td><td>提出一組修改，讓其他人檢查並討論是否接受。</td><td>提出 PR 不代表修改已合併。</td></tr>
-    <tr><td><strong>Merge</strong></td><td>把一條工作線的修改合併到另一條工作線。</td><td>檢查並同意後，才能將修改合進 main。</td></tr>
+    <tr><td><strong>Merge</strong></td><td>把一個分支上的修改合併到另一個分支。</td><td>等大家看過並同意修改，再合併到 main。</td></tr>
   </tbody>
 </table>
 </div>
 
-**History（版本歷史）** 是專案保存的版本紀錄；它可以分支，不一定是一條依時間排列的直線。**Diff（差異）** 比較修改前後的內容。Commit 中的作者名稱、時間、說明與識別碼有助追查，但作者標籤本身不能證明身分。
+**History（版本歷史）** 記錄專案有哪些版本，也能看出分支從哪裡分開。點開一筆 Commit，看 **Diff（差異）** 就知道哪幾行變了。作者、時間、說明和識別碼能幫你找回這筆修改。光看作者名稱，無法確認本人的身分。
 
-例如：在 branch 修正一個錯字 → 在本機做 commit → push 到 GitHub 的 branch → 提出 PR 請人檢查 → 同意後 merge 進 main。每一步有不同用途；PR 不會因此自動合併。
+<a id="first-local-exercise"></a>
+
+<a id="-動手練習做一個-github-資料小工具"></a>
+
+## <img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" alt=""> 動手練習：做一個 GitHub 資料小工具
+
+用程式查 `torvalds` 的追蹤者人數，存進 `result.txt`，再用 Git 保存版本。全程在自己的電腦上操作，不用註冊、付費或上傳檔案。
+
+安裝 [Python](https://www.python.org/downloads/) 和 [Git](https://git-scm.com/install/)。用 `python --version` 和 `git --version` 檢查。若只找得到 `python3`，這一題就把 `python` 改成 `python3`。
+
+先看[專案歷史](https://github.com/WenyuChiou/awesome-agentic-ai-zh/commits/main/)，找一筆 commit 的作者、時間和修改內容。等一下你也會留下一筆紀錄。
+
+### 1. 建立程式
+
+建立一個新資料夾，並把下面內容存成 `github_profile.py`：
+
+```python
+import json
+import sys
+from pathlib import Path
+from urllib.request import Request, urlopen
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+url = "https://api.github.com/users/torvalds"
+request = Request(url, headers={"User-Agent": "stage-0-practice"})
+
+with urlopen(request, timeout=10) as response:
+    profile = json.load(response)
+
+result = f"{profile['login']} 有 {profile['followers']} 位追蹤者"
+print(result)
+Path("result.txt").write_text(result + "\n", encoding="utf-8")
+```
+
+GitHub 回傳一份 JSON 資料。程式讀取 `login`（帳號）和 `followers`（追蹤者人數）。
+
+### 2. 執行程式
+
+在終端機進入該資料夾，執行：
+
+```bash
+python github_profile.py
+```
+
+畫面和 `result.txt` 會顯示帳號與追蹤者數。人數會變動。
+
+### 3. 用 Git 保存成果
+
+```bash
+git init
+git add github_profile.py result.txt
+git commit -m "Add GitHub profile checker"
+```
+
+<a id="first-commit-author"></a>
+
+<details markdown="1">
+<summary>如果 Git 顯示 <code>Author identity unknown</code></summary>
+
+在剛才提交失敗的 Git 專案裡執行下面兩行。把範例姓名與信箱換成你自己的資料。這兩行只設定這個專案。
+
+Git 會把這個信箱寫進提交紀錄。推送到公開存放庫後，其他人也能查到。想保留私人信箱，可以在 GitHub 的 Settings → Emails 找到自己的 `noreply` 地址，填在下一段指令裡。 [GitHub 信箱設定說明](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address)
+
+```bash
+git config --local user.name "Lin"
+git config --local user.email "lin@example.com"
+```
+
+回到剛才出錯的步驟，再執行一次同一行 `git commit`。
+
+</details>
+
+提交成功後，執行 `git log -1 --oneline`。你會看到短版編號和剛寫的提交說明。
+
+<a id="program-check"></a>
+
+### 程式練習完成檢查
+
+- [ ] 終端機顯示 GitHub 帳號與追蹤者數量。
+- [ ] `result.txt` 有相同的結果。
+- [ ] `git log --oneline` 顯示剛才的 commit。
+- [ ] 程式與 commit 裡沒有密碼或 API token。
+
+畫面上的人數和檔案裡的一樣嗎？如果不同，先確認你開的是剛才執行程式的資料夾。
+
+<details markdown="1">
+<summary>程式練習要準備什麼？</summary>
+
+**時間**：完全不熟時預留 1–2 週，約 5–15 小時；已經會其中幾項，只補不熟的部分即可。
+
+**環境**：準備仍受支援的 Python 3、Git、文字編輯器與終端機。終端機就是輸入文字指令的視窗。Windows 可使用 PowerShell；macOS 或 Linux 可使用系統終端機。
+
+先確認工具可以執行：
+
+```bash
+python --version
+git --version
+```
+
+想參加開源專案時，再練習複製專案（clone）、開分支（branch）和上傳（push）。兩個人改了同一行，Git 可能會請你決定要保留哪些內容。這叫**合併衝突（merge conflict）**。
+
+</details>
+
+<details markdown="1">
+<summary>展開 Python、Git、命令列與 YAML／JSON 補充練習</summary>
+
+只做你還不熟的項目：
+
+1. **Python**：把程式練習網址中的 `torvalds` 換成自己的 GitHub 帳號或其他公開帳號，確認程式仍能讀出 `login` 與 `followers`。
+2. **Git** 練習。開一條新分支（branch），修改輸出文字，再提交一次（commit）。把自己的遠端儲存庫設為 `origin`，第一次上傳這條分支時用 `git push -u origin HEAD`。
+3. **命令列**：建立 `src`、`tests`、`docs` 三個資料夾，從不同路徑執行程式練習，並找出 `result.txt` 實際寫到哪裡。
+4. **JSON**：把 API 回應存成檔案，找出 `name`、`public_repos` 與 `followers` 三個欄位。
+5. **YAML**　在設定檔裡分三行寫下 `username: Xiaomei`、`output_file: notes.txt` 和 `send_reminder: false`。前兩個值是文字，叫做字串。第三個值是布林值，只能填 `true` 或 `false`。縮排請用空格，別用 Tab。
+
+遇到錯誤時，先讀最後一行錯誤訊息，再確認目前資料夾、檔名與 Python 版本。一次只改一件事，才知道哪個修改有效。
+
+</details>
+
+<details markdown="1">
+<summary>展開選修：安全地體驗 GitHub API 驗證</summary>
+
+程式練習不需要 token。Token 是一串讓 GitHub 認出你的秘密文字。只有想理解「登入後的 API」時才做這一題。
+
+1. 依 [GitHub 官方說明](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) 建立 fine-grained personal access token。Fine-grained 表示你可以只開需要的權限。
+2. 使用最短的有效期限，不加入額外權限。`GET /user` 對 fine-grained token 不要求任何權限。
+3. 把 token 放進環境變數 `GITHUB_TOKEN`。環境變數是電腦暫時保管資料、讓程式讀取的位置。不要把 token 寫進 Python、Markdown、截圖、終端機歷史或 Git commit。
+4. 呼叫 `https://api.github.com/user` 兩次。第一次不帶 token，應看到 `401`，意思是尚未登入。第二次帶 token，應看到 `200`，意思是 GitHub 接受了請求。
+5. 練習結束後，回到 GitHub 設定頁撤銷 token，並清除環境變數。
+
+Bash 可以這樣避免把輸入顯示在畫面上：
+
+```bash
+read -s GITHUB_TOKEN && export GITHUB_TOKEN
+curl -sS -o /dev/null -w "No token: %{http_code}\n" \
+  -H "Accept: application/vnd.github+json" \
+  https://api.github.com/user
+curl -sS -o /dev/null -w "With token: %{http_code}\n" \
+  -H "Authorization: Bearer $GITHUB_TOKEN" \
+  -H "Accept: application/vnd.github+json" \
+  https://api.github.com/user
+unset GITHUB_TOKEN
+```
+
+PowerShell 7.1 以上可以這樣做：
+
+```powershell
+$env:GITHUB_TOKEN = Read-Host -MaskInput "Paste token"
+$withoutToken = Invoke-WebRequest -Uri https://api.github.com/user `
+  -Headers @{ Accept = "application/vnd.github+json" } `
+  -SkipHttpErrorCheck
+$withToken = Invoke-WebRequest -Uri https://api.github.com/user -Headers @{
+  Authorization = "Bearer $env:GITHUB_TOKEN"
+  Accept = "application/vnd.github+json"
+} -SkipHttpErrorCheck
+"No token: $($withoutToken.StatusCode)"
+"With token: $($withToken.StatusCode)"
+Remove-Item Env:GITHUB_TOKEN
+```
+
+Token 就像程式使用的臨時鑰匙。拿到它的人可能以你的身分操作，所以權限越少、期限越短越安全。
+
+</details>
+
+<details markdown="1">
+<summary>展開名詞與 Agent 全景補充</summary>
+
+- **CLI（命令列介面）**：在終端機輸入文字指令來操作電腦。
+- **API（應用程式介面）**：讓兩個程式用固定規則交換資料的入口。
+- **JSON／YAML**：用文字保存結構化資料的兩種格式；JSON 常見於 API，YAML 常見於設定檔。
+- **Git**：記錄檔案版本的工具；commit 是一次有說明的版本快照。
+
+看到其他不懂的詞，先查 [術語表](../resources/glossary.md)。想知道 agent 為什麼可能出現在終端機、聊天軟體或裝置上，再看 [Agent 全景地圖](../resources/agent-paradigms.md)。這兩份都不是開始程式練習前的必讀內容。
+
+</details>
+
+<a id="share-changes"></a>
+
+## <img class="course-symbol" src="../resources/ui/course/branches.webp" width="28" height="28" alt=""> 選修：和別人一起改文件
+
+剛才的 **Commit** 留在你的電腦上。想分享修改時，再用 **Push** 上傳。
 
 ![Git 與 GitHub 的修改流程：Branch 和 Commit 在本機保存修改，Push 上傳，PR 請人檢查，Merge 合併；每筆 Commit 留下可追查的紀錄。](../resources/diagrams/github-change-flow.png)
 
@@ -80,9 +357,9 @@
 
 ### 把改好的文件放上 GitHub
 
-你想修改一份文件，怎麼讓別人看到？
+例如你改好了文件裡的一個錯字，要怎麼請大家一起看？
 
-1. <strong>Branch（分支）</strong>：開一條自己的修改工作線。
+1. <strong>Branch（分支）</strong>　先建立自己的分支，這樣改錯字時就不會動到 `main`。
 2. <strong>修改與存檔</strong>：改好文件，存檔並檢查。
 3. <strong>git add／Staging Area（暫存區）</strong>：選出這次要記錄的修改。
 4. <strong>Commit（版本紀錄）</strong>：在電腦留下一筆修改紀錄。
@@ -153,8 +430,8 @@ git pull --ff-only
 - <strong>① PR 標題與編號</strong>：這個修改提案的編號。
 - <strong>② 來源分支（from）</strong>：修改從這條分支來。
 - <strong>③ 目標分支（into）</strong>：修改要合進 main。
-- <strong>④ 討論、版本、檢查、差異</strong>：看討論、版本、檢查和差異。
-- <strong>⑤ 已合併（Merged）</strong>：紫色 Merged：已合併。
+- <strong>④ 討論、版本、檢查、差異</strong>　切換分頁，看看大家討論了什麼、提交了哪些修改、檢查有沒有通過，以及檔案改了哪幾行。
+- <strong>⑤ 已合併（Merged）</strong>　紫色的 Merged 表示這次修改已經合併到目標分支。
 
 **3. Issue：提出問題。** [Issue #314 原頁](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues/314)
 
@@ -176,184 +453,15 @@ git pull --ff-only
 
 </details>
 
-<a id="first-local-exercise"></a>
+<a id="learning-resources"></a>
 
-## 🛠 動手練習：做一個 GitHub 資料小工具
+<a id="-精選學習資源"></a>
 
-**成果。** 印出公開 GitHub 資料，存成 `result.txt`，再用 Git 留下一筆本機 **Commit（版本紀錄）**。不需帳號、金鑰或付費。
+## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" alt=""> 精選學習資源
 
-安裝 [Python](https://www.python.org/downloads/) 和 [Git](https://git-scm.com/install/)。用 `python --version` 和 `git --version` 檢查。若只找得到 `python3`，這一題就把 `python` 改成 `python3`。
+這 18 份資源都可以選讀。想補哪個主題，就從那一組挑一份來看。
 
-在[專案歷史](https://github.com/WenyuChiou/awesome-agentic-ai-zh/commits/main/)找一筆 commit 的作者、時間和 diff。
-
-### 1. 建立程式
-
-建立一個新資料夾，並把下面內容存成 `github_profile.py`：
-
-```python
-import json
-import sys
-from pathlib import Path
-from urllib.request import Request, urlopen
-
-if hasattr(sys.stdout, "reconfigure"):
-    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-
-url = "https://api.github.com/users/torvalds"
-request = Request(url, headers={"User-Agent": "stage-0-practice"})
-
-with urlopen(request, timeout=10) as response:
-    profile = json.load(response)
-
-result = f"{profile['login']} 有 {profile['followers']} 位追蹤者"
-print(result)
-Path("result.txt").write_text(result + "\n", encoding="utf-8")
-```
-
-API 是程式拿資料的入口。JSON 是這次收到的資料格式。
-
-### 2. 執行程式
-
-在終端機進入該資料夾，執行：
-
-```bash
-python github_profile.py
-```
-
-畫面和 `result.txt` 會顯示帳號與追蹤者數。人數會變動。
-
-### 3. 用 Git 保存成果
-
-```bash
-git init
-git add github_profile.py result.txt
-git commit -m "Add GitHub profile checker"
-```
-
-<a id="first-commit-author"></a>
-
-<details markdown="1">
-<summary>如果 Git 顯示 <code>Author identity unknown</code></summary>
-
-在剛才提交失敗的 Git 專案裡執行下面兩行。把範例姓名與信箱換成你自己的資料。這兩行只設定這個專案。
-
-Git 會把這個信箱寫進提交紀錄。推送到公開存放庫後，其他人也能查到。想保留私人信箱，可以在 GitHub 的 Settings → Emails 找到自己的 `noreply` 地址，填在下一段指令裡。 [GitHub 信箱設定說明](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address)
-
-```bash
-git config --local user.name "Lin"
-git config --local user.email "lin@example.com"
-```
-
-回到剛才出錯的步驟，再執行一次同一行 `git commit`。
-
-</details>
-
-提交成功後，執行 `git log -1 --oneline`。你會看到短版編號和剛寫的提交說明。
-
-## ✅ 完成檢查
-
-- [ ] 終端機顯示 GitHub 帳號與追蹤者數量。
-- [ ] `result.txt` 有相同的結果。
-- [ ] `git log --oneline` 顯示剛才的 commit。
-- [ ] 程式與 commit 裡沒有密碼或 API token。
-
-四項都完成，就可以前往 [Stage 1 — LLM 基礎](01-llm-basics.md)。如果卡住，展開下面最接近問題的部分，不必一次讀完。
-
-<details markdown="1">
-<summary>⏱️ 展開時間、環境與這一關存在的原因</summary>
-
-**時間**：完全不熟時預留 1–2 週，約 5–15 小時；已經會其中幾項，只補不熟的部分即可。
-
-**環境**：準備仍受支援的 Python 3、Git、文字編輯器與終端機。終端機就是輸入文字指令的視窗。Windows 可使用 PowerShell；macOS 或 Linux 可使用系統終端機。
-
-先確認工具可以執行：
-
-```bash
-python --version
-git --version
-```
-
-後面的 AI agent 教材會直接使用 Python、Git、命令列與設定檔。Stage 0 不會教完所有內容。它只幫你找出還不熟的地方，再告訴你去哪裡補。
-
-</details>
-
-<details markdown="1">
-<summary>🧰 展開 Python、Git、命令列與 YAML／JSON 補充練習</summary>
-
-只做你還不熟的項目：
-
-1. **Python**：把主練習網址中的 `torvalds` 換成自己的 GitHub 帳號或其他公開帳號，確認程式仍能讀出 `login` 與 `followers`。
-2. **Git**：建立新 branch（不直接改原版本的工作線），修改輸出文字，再做一次 commit。接著把練習放到自己的遠端 Git 專案，並執行 `git push`。
-3. **命令列**：建立 `src`、`tests`、`docs` 三個資料夾，從不同路徑執行主練習，並找出 `result.txt` 實際寫到哪裡。
-4. **JSON**：把 API 回應存成檔案，找出 `name`、`public_repos` 與 `followers` 三個欄位。
-5. **YAML**：建立一個含有 `username` 與 `output_file` 的小設定檔，練習縮排、字串與布林值。YAML 對空格很敏感，不要使用 Tab 縮排。
-
-遇到錯誤時，先讀最後一行錯誤訊息，再確認目前資料夾、檔名與 Python 版本。一次只改一件事，才知道哪個修改有效。
-
-</details>
-
-<details markdown="1">
-<summary>🔐 展開選修：安全地體驗 GitHub API 驗證</summary>
-
-主練習不需要 token。Token 是一串讓 GitHub 認出你的秘密文字。只有想理解「登入後的 API」時才做這一題。
-
-1. 依 [GitHub 官方說明](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) 建立 fine-grained personal access token。Fine-grained 表示你可以只開需要的權限。
-2. 使用最短的有效期限，不加入額外權限。`GET /user` 對 fine-grained token 不要求任何權限。
-3. 把 token 放進環境變數 `GITHUB_TOKEN`。環境變數是電腦暫時保管資料、讓程式讀取的位置。不要把 token 寫進 Python、Markdown、截圖、終端機歷史或 Git commit。
-4. 呼叫 `https://api.github.com/user` 兩次。第一次不帶 token，應看到 `401`，意思是尚未登入。第二次帶 token，應看到 `200`，意思是 GitHub 接受了請求。
-5. 練習結束後，回到 GitHub 設定頁撤銷 token，並清除環境變數。
-
-Bash 可以這樣避免把輸入顯示在畫面上：
-
-```bash
-read -s GITHUB_TOKEN && export GITHUB_TOKEN
-curl -sS -o /dev/null -w "No token: %{http_code}\n" \
-  -H "Accept: application/vnd.github+json" \
-  https://api.github.com/user
-curl -sS -o /dev/null -w "With token: %{http_code}\n" \
-  -H "Authorization: Bearer $GITHUB_TOKEN" \
-  -H "Accept: application/vnd.github+json" \
-  https://api.github.com/user
-unset GITHUB_TOKEN
-```
-
-PowerShell 7.1 以上可以這樣做：
-
-```powershell
-$env:GITHUB_TOKEN = Read-Host -MaskInput "Paste token"
-$withoutToken = Invoke-WebRequest -Uri https://api.github.com/user `
-  -Headers @{ Accept = "application/vnd.github+json" } `
-  -SkipHttpErrorCheck
-$withToken = Invoke-WebRequest -Uri https://api.github.com/user -Headers @{
-  Authorization = "Bearer $env:GITHUB_TOKEN"
-  Accept = "application/vnd.github+json"
-} -SkipHttpErrorCheck
-"No token: $($withoutToken.StatusCode)"
-"With token: $($withToken.StatusCode)"
-Remove-Item Env:GITHUB_TOKEN
-```
-
-Token 就像程式使用的臨時鑰匙。拿到它的人可能以你的身分操作，所以權限越少、期限越短越安全。
-
-</details>
-
-<details markdown="1">
-<summary>🗺️ 展開名詞與 Agent 全景補充</summary>
-
-- **CLI（命令列介面）**：在終端機輸入文字指令來操作電腦。
-- **API（應用程式介面）**：讓兩個程式用固定規則交換資料的入口。
-- **JSON／YAML**：用文字保存結構化資料的兩種格式；JSON 常見於 API，YAML 常見於設定檔。
-- **Git**：記錄檔案版本的工具；commit 是一次有說明的版本快照。
-
-看到其他不懂的詞，先查 [術語表](../resources/glossary.md)。想知道 agent 為什麼可能出現在終端機、聊天軟體或裝置上，再看 [Agent 全景地圖](../resources/agent-paradigms.md)。這兩份都不是開始主練習前的必讀內容。
-
-</details>
-
-## 🎯 精選學習資源
-
-需要補某一項能力時再找對應入口；不用把 18 個資源全部讀完。
-
-`推薦度` 是學習優先順序，不是 GitHub 的熱門數字。依專案規則，⭐⭐⭐⭐⭐ 代表「不看會卡住」；下面都是補充資源，所以誠實使用 ⭐⭐⭐⭐（強烈建議）或 ⭐⭐⭐（紮實參考），不用假五星。
+`推薦度` 告訴你先看哪一份，和 GitHub 上的人氣無關。⭐⭐⭐⭐⭐ 留給做練習時一定會用到的教材。下表都是補充資料，建議先看 ⭐⭐⭐⭐（強烈推薦），有需要再查 ⭐⭐⭐（參考資料）。
 
 <table align="center">
   <thead><tr><th scope="col">主題</th><th scope="col">資源</th><th scope="col">適合誰</th><th scope="col">推薦度</th><th scope="col">為什麼推薦／備註</th></tr></thead>
@@ -389,6 +497,6 @@ Token 就像程式使用的臨時鑰匙。拿到它的人可能以你的身分�
 
 <small>學習資源與 GitHub 驗證指引查核：2026-08-27 UTC</small>
 
----
+## 下一步
 
-> ✅ **走完 Stage 0 了？** 接著前往 [**Stage 1 — LLM 基礎**](01-llm-basics.md)，完成第一次 LLM API 呼叫，並學會 token、context window 與成本估算。
+記帳本能照著規則加總。換成三個人的留言，怎麼找出大家都有空的時間？到 [Stage 1](01-llm-basics.md) 試試看。

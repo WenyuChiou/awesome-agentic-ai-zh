@@ -2,9 +2,9 @@
 
 > [繁體中文](./subagent-cookbook.md) | **简体中文** | [English](./subagent-cookbook.en.md)
 
-> 📋 **这是什么**：[Stage 5.5](../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能) 教你 subagent 是什么概念，这份 cookbook 教你**今天就能用**——15 个场景，每个都包含“该用哪个 subagent + 完整 prompt 模板（复制即可用）+ 何时不用”。
+> 📋 [Stage 5.5](../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能) 介绍子助手（subagent）。这里整理了 **15 个情境**。每个情境都会说明适合用哪个子助手、什么时候用不到，并附上可以直接复制的提示词（Prompt）。
 >
-> ⚠️ **第一次看？先读 Stage 5.5 的“可派遣的 subagent 有哪些”+“decision table”两节**——理解“什么是 subagent”“Claude Code 内置有哪些”之后再来查 recipe。
+> ⚠️ **第一次用子助手？** 先看 Stage 5.5 的内置子助手清单和选择表，了解 Claude Code 里的子助手各能做什么。
 
 ---
 
@@ -25,7 +25,7 @@
 
 > 💡 **怎么实际派遣 subagent**：在你的 Claude Code 终端对话框里，**直接输入（或粘贴）prompt 模板**——就这样。Claude 看到指令，会自动通过 **Agent tool**（内部派遣机制）找到对应 subagent 跑，跑完后向主 session 回报一段摘要。**不需要 slash command，不需要特殊语法**。
 >
-> 📌 **subagent ≠ slash command**：`/agents` 是列表命令，**不是调用 subagent 的方式**；派遣 subagent 直接打对话 prompt 文字即可。完整对比表（subagent vs skill / vs slash command / description router）见 [Stage 5.5 §易混淆观念厘清](../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能)。
+> 📌 不知道该把任务交给哪个助手？先看 [Stage 5.5 §易混淆观念厘清](../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能)。选好后，再从这里的 15 个例子里挑一个试试。
 
 ---
 

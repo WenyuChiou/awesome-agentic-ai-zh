@@ -10,14 +10,14 @@
 
 ## 為什麼這題重要
 
-Stage 3-8 的 production agent 一定會碰到 API 錯誤：
+在 Stage 3–8，助手可能要多次呼叫 API。遇到錯誤時，先找出原因，再決定要不要重試。
 
-- Rate limit（429）→ 雲端 API 訂閱階級不一樣、隨時可能撞到
-- 網路抖（connection reset）→ 跨機房 / VPN 是日常
-- API key 過期（401）→ rotate 沒同步
-- Context 過長（400）→ 你給太多歷史對話
+- 請求過於頻繁（Rate limit，429）。先查看服務的用量限制。
+- 連線突然中斷（connection reset）。先確認網路已恢復。
+- 驗證失敗（401）。檢查 API 金鑰是否正確，換過金鑰後也要更新設定。
+- 請求有誤（400）。可能是對話紀錄太長，先看錯誤訊息怎麼說。
 
-**有些錯誤該 retry（rate limit / 網路）、有些不該（key 錯、context 滿）**。沒分清楚 = 寫 production agent 的常見坑。
+**什麼時候值得重試？** 暫時超出速率限制或網路中斷，可以等一下再試。金鑰錯誤或內容太長，就要先修正請求。
 
 ## 怎麼跑 — 兩條路徑
 
@@ -105,7 +105,7 @@ python test_anthropic.py  # 驗 Path B (Anthropic) retry wrapper 邏輯
 
 1. **無腦 retry 所有 exception**：會把 AuthenticationError 也 retry 一遍、浪費 4 倍時間最後 still 401。RETRIABLE 白名單是核心
 2. **Backoff 不加 jitter**：1000 個 worker 同時被 rate limit、同時 1s 後重試、再次 rate limit → 死循。加 `random.uniform(0, 0.3)` 打散
-3. **max_attempts 太高**：retry 8 次 = 1+2+4+8+16+32+64+128 = 255 秒、user 早就 give up。`max_attempts=4` 通常夠
+3. **先算要等多久。** 本例的 `max_attempts=4` 包含第一次嘗試，最多再試 3 次。假設改成重試 8 次，從 1 秒起，每次等候時間加倍，光是等待就要 `1+2+4+8+16+32+64+128 = 255` 秒，還沒算隨機增加的時間（jitter）。
 4. **沒記錄 attempt count**：production 一定要把 retry 次數加進 metric、超過 threshold 該 alert
 5. **rate limit response 帶 `Retry-After` header**：API 告訴你等多久、SDK 已自動處理，但自寫 wrapper 別忽略這個 hint
 

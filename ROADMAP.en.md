@@ -2,7 +2,7 @@
 
 > [繁體中文](./ROADMAP.md) | [简体中文](./ROADMAP.zh-Hans.md) | **English**
 
-This page answers two questions: **What is usable now, and what still needs work?** It is not a release date or delivery promise.
+**What can I use now, and what’s coming next?** This page tracks progress and plans. Dates for future work aren’t guaranteed.
 
 **Status:** 🟢 active / open to contributions · 🟡 known gap · 🔵 idea · ✅ recently completed
 
@@ -18,11 +18,14 @@ This page answers two questions: **What is usable now, and what still needs work
 
 ### 1. Connect the site into one route
 
-- Shared foundation: `Stage 0 → Stage 1 → Stage 2`
-- Track A: `A1 → A2 → Stage 5 → A3 → Stage 8`
-- Track B: `Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 7.5 → Stage 8`
+**Track A · Use a chat app** · [Check a reminder draft](branches/for-everyday-users.en.md#reminder-practice). If the facts match, the assistant didn’t guess a time and nothing was sent, you can [compare quotes](CAPSTONE.en.md#track-a-project). No terminal needed.
 
-Track A may start its Capstone after A3. Stage 8 is recommended, but it does not block entry. The homepage map, text, and tests now use the same route; any future order change must update all three together.
+**Using a terminal or building a tool?** Start with `Stage 0 → Stage 1 → Stage 2`.
+
+- **Track A · Use a terminal** · `A1 → A2 → Stage 5 → A3`. Start the same quote project once you pass A3. Stage 8 is optional and covers browser use.
+- **Track B · Build a tool** · `Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 8`. Stage 7.5 is optional. After the core self-checks, [build a quote comparison tool](CAPSTONE.en.md#track-b-project).
+
+When the order changes, update the homepage map, text and tests together.
 
 ### 2. Improve the five role paths
 

@@ -4,26 +4,27 @@
 
 > [← 回到 Stage 1](../stages/01-llm-basics.zh-Hans.md)
 
-这是一张选路卡，不是训练课程。它帮助你分清哪些方法会改变模型，哪些方法只是帮助模型完成任务。初学者可以先读表格，再回到 Stage 1 调用现成模型。
+公司改了请假规定，想让助手答对，得重新训练模型吗？通常不用。先看模型怎么学，再看它回答时能查什么。
 
-<small>数据查核：2026-08-31 UTC；范围：模型训练、调整与部署方法。</small>
-
-<!-- freshness: canonical=resources/model-training-guide.md; verified_on=2026-08-31; scope=model-training,post-training,adaptation,compression,inference; max_age_days=90 -->
+<!-- freshness: canonical=resources/model-training-guide.md; verified_on=2026-12-16; scope=model-training,post-training,adaptation,compression,inference; max_age_days=90 -->
 
 ## 🧭 先看整条路
 
+1. **Pre-training（预训练）**。模型从大量数据学习语言规律。学到的内容会影响模型里的数值，这些数值叫做**权重**。这时的模型叫做 **Base Model（基础模型）**。
+2. **Post-training（后训练）**。再用示范或反馈调整权重，让模型更会照指示做事。这样训练出的模型常叫做 **Instruct Model（指令模型）**。
+3. **Inference（推理）**。你问“请假要提早几天申请？”模型根据收到的信息作答。这一步通常不改权重。
+
+图中第 4 格下面列了三种教法。
+
 - **SFT**（Supervised Fine-Tuning）：用好的示范答案教模型模仿。
 - **DPO**（Direct Preference Optimization）：从较好、较差的答案配对学习偏好。
-- **RLHF**（Reinforcement Learning from Human Feedback）：把人类反馈用于强化学习。
-- **RL**（Reinforcement Learning）：根据奖励学习；奖励也可以来自规则。
+- **RLHF**（Reinforcement Learning from Human Feedback）：从人的评价中学习，让模型更常给出符合要求的回答。
+
+**RL**（Reinforcement Learning）：根据奖励学习；奖励也可以来自规则。
 
 **RAG**（Retrieval-Augmented Generation）：先找相关资料，再依资料回答。
 
-1. **Pre-training（预训练）**：用大量数据建立 Base Model。
-2. **Post-training（后训练）**：用示范、偏好或反馈，让模型更会遵循指令。
-3. **Inference（推理）**：训练完成后，模型收到一次输入并产生一次结果。
-
-**Agent 系统**可用 **Model + Harness** 理解。模型在执行时判断下一步。**Harness（执行架构）**提供工具、检查权限并管理停止条件。提示词、RAG 和记忆也能提供模型需要的信息。
+回到请假的问题。让助手先查最新规章，再引用条文回答，就能用到新数据。图右边的 **Agent 系统**可以想成 **Model + Harness**。模型判断下一步，**Harness（运行架构）**提供工具、检查权限并决定何时停下。提示词、查到的文档和记忆都能帮助模型回答，通常不会改变权重。
 
 ![从数据、预训练、后训练到推理。右侧列出 Agent 系统可搭配的提示词、RAG、记忆、工具与执行架构。](./diagrams/model-lifecycle-to-agent.zh-Hans.png)
 
@@ -39,7 +40,7 @@
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">少改一点来适应</th><td><strong>PEFT（Parameter-Efficient Fine-Tuning）</strong></td><td>只训练一小部分参数，减少需要更新的内容。</td><td>只改选定或新增参数</td></tr>
-<tr><td><strong>LoRA（Low-Rank Adaptation）</strong></td><td>冻结原来的权重，另外训练较小的低秩矩阵。</td><td>原权重不改；新增参数会训练</td></tr>
+<tr><td><strong>LoRA（Low-Rank Adaptation，低秩适配）</strong></td><td>保留原来的权重，用两个较小的矩阵学习所选层需要的调整。</td><td>只训练新增的参数</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">让模型更小或更省</th><td><strong>Distillation（蒸馏）</strong></td><td>让较小的 Student Model 学习较大的 Teacher Model。</td><td>会训练 Student Model</td></tr>
@@ -118,3 +119,5 @@
 - [ ] 我不会因为看到一个新名词，就立刻开始昂贵的训练工作。
 
 > [← 回到 Stage 1，继续第一次模型调用](../stages/01-llm-basics.zh-Hans.md)
+
+<small>模型训练、调整与部署方法查核于 2026-12-16 UTC。</small>

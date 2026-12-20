@@ -34,8 +34,15 @@ def test_landing_entry_destinations(tmp_path, suffix, personal, exercise):
 
     def destination(role, heading):
         branch = f"branches/for-{role}"
-        targets = re.findall(rf'<h2 id="([^"]+)">[^<]*{heading}', render(branch))
+        targets = re.findall(rf'<h2 id="([^"]+)">(?:<img class="course-symbol" [^>]+>)?[^<]*{heading}', render(branch))
         assert len(targets) == 1, (branch, heading)
+        if heading == personal:
+            # The permission link is shared with GitHub, independent of image slug differences.
+            assert re.search(
+                rf'<a id="agent-permissions"></a>(?:</?p>|\s|<a id="-[^"]+"></a>)*<h2 id="{targets[0]}">',
+                render(branch),
+            )
+            return f"{branch}/#agent-permissions"
         return f"{branch}/#{targets[0]}"
 
     html = rewrite_local_html_links(
@@ -44,9 +51,23 @@ def test_landing_entry_destinations(tmp_path, suffix, personal, exercise):
         page_url=f"{suffix[1:]}/" if suffix else "",
     )
     assert re.findall(r'<a href="([^"]+)" class="aaz-map-track">', html) == [
-        destination("everyday-users", personal),
+        "tracks/cli/A1-cli-intro/",
         "stages/01-llm-basics/",
     ]
+    assert html.count('id="course-map"') == 1
+    # Material may replace a localized heading fragment with the previous
+    # section while scrolling. Keep a stable target just before the exercises.
+    route, _ = html.split('<div class="aaz-role-links">', 1)
+    assert route.count('href="#role-exercises"') == 1
+    assert html.count('id="role-exercises"') == 1
+    assert route.split('id="role-exercises"', 1)[1].count("<h2 ") == 1
+    intro = html.split("<h2", 1)[0]
+    primary = re.findall(r'<a class="aaz-primary" href="([^"]+)">', intro)
+    assert primary == [destination("everyday-users", exercise)]
+    assert '<a href="https://muse.ai/">Meta Muse</a>' in intro
+    assert 'href="stages/01-llm-basics/"' in intro
+    assert 'href="stages/00-foundations/#first-local-exercise"' in intro
+    assert f'href="{destination("everyday-users", personal)}"' in html.split('class="aaz-role-links"', 1)[0]
     choices = html.split('<div class="aaz-role-links">', 1)[1].split("</div>", 1)[0]
     links = ElementTree.fromstring(choices.strip()).findall("li/a")
     # The researcher's opening is itself a worked example. Keep the old

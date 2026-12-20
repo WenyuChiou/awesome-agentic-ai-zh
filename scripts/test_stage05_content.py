@@ -209,6 +209,12 @@ def test_stage05_system_flow_images_are_large_localized_and_visible() -> None:
         section_end = text.index("## 5.1", heading_start)
         system_flow_section = text[heading_start:section_end]
         assert relative in system_flow_section
+        reminder = {
+            PAGES[0]: "安裝順序",
+            PAGES[1]: "installation order",
+            PAGES[2]: "安装顺序",
+        }[page]
+        assert reminder in system_flow_section.split("![", 1)[0]
         assert "<details" not in system_flow_section[: system_flow_section.index(relative)]
         assert "</details>" not in system_flow_section[: system_flow_section.index(relative)]
         for sibling_image in set(SYSTEM_FLOW_IMAGES.values()) - {image_path}:
@@ -251,6 +257,26 @@ def test_modelcontextprotocol_servers_first_mention_is_linked(page: Path) -> Non
 
 
 @pytest.mark.parametrize("page", PAGES)
+def test_two_routes_share_the_same_readme_exercise_and_terms(page: Path) -> None:
+    text = page.read_text(encoding="utf-8")
+    visible = re.sub(r"<details\b.*?</details>", "", text, flags=re.S)
+    entry, practice = visible.split('<a id="track-a-practice"></a>')
+    assert entry.count('class="reader-core-terms"') == 1
+    assert '<a id="stage5-terms"></a>' in entry
+    assert "(#track-b-start)" in entry
+    labs, advanced = practice.split('<a id="track-b-start"></a>')
+    assert "(#stage5-terms)" in advanced.split("## 5.6")[0]
+    assert labs.index("README.md") < labs.index("`/readme-check`") < labs.index("hook-demo.txt")
+    assert "PreToolUse" in labs
+    assert '"command": "python3"' in text
+    assert "| python3 .claude/hooks/log-tool.py" in text
+    assert "docs-finder" in labs
+    assert advanced.count('data-field="rating"') == 35
+    assert "(#track-a-check)" in labs
+    assert "A3-cli-production" in advanced and "06-memory-rag" in advanced
+
+
+@pytest.mark.parametrize("page", PAGES)
 def test_first_reading_and_recommended_project_stay_visible(page: Path) -> None:
     text = page.read_text(encoding="utf-8")
 
@@ -261,3 +287,27 @@ def test_first_reading_and_recommended_project_stay_visible(page: Path) -> None:
     projects = text[text.index(PROJECT_HEADINGS[page]) : text.index("## ✅")]
     assert "tool-calling-tutor" in projects
     assert "anthropics/claude-code" in projects
+
+
+@pytest.mark.parametrize("page", PAGES)
+def test_handout_check_transfers_without_chat_history(page: Path) -> None:
+    text = page.read_text(encoding="utf-8")
+    opening, labs = text.split('<a id="track-a-practice">', 1)
+    prompt = _fence_after(opening, "handout.md", "text")
+    sample = _fence_after(labs, "README.md", "text")
+    assert len(sample.splitlines()) == 3
+    assert prompt.endswith(sample)
+    visible = re.sub(r"<details\b.*?</details>", "", labs, flags=re.DOTALL)
+    card = _fence_after(visible, "readme-check/SKILL.md", "markdown")
+    assert "name: readme-check" in card
+    assert "disable-model-invocation: true" in card
+    assert "README.md" in card
+    assert "```text\n/readme-check\n```" in visible
+
+
+@pytest.mark.parametrize("page", PAGES)
+def test_hook_smoke_test_is_distinct_from_a_real_write(page: Path) -> None:
+    text = page.read_text(encoding="utf-8")
+    demo = [line for line in text.splitlines() if ".claude/hooks/log-tool.py" in line and "|" in line]
+    assert len(demo) == 2
+    assert all('"tool_name":"DemoWrite"' in line for line in demo)

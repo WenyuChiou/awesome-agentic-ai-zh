@@ -22,7 +22,7 @@ PAGES = {
 }
 FRESHNESS = (
     "<!-- freshness: canonical=walkthroughs/build-first-agent-in-7-steps.md; "
-    "verified_on=2026-09-13; "
+    "verified_on=2026-12-16; "
     "scope=models,frameworks,evals,observability,human-approval,interfaces; "
     "max_age_days=90 -->"
 )
@@ -34,17 +34,17 @@ REQUIRED_URLS = (
 )
 HEADINGS = {
     "zh-TW": (
-        "## 📚 先讀這五份（保持展開）",
+        "## 📚 先讀這五份",
         "## Stage 7 — Eval → Observability → Approval／Recovery → Deploy",
         "## Stage 8 — 選最小介面，先留安全出口",
     ),
     "en": (
-        "## 📚 Read these five first (keep expanded)",
+        "## 📚 Read these five first",
         "## Stage 7 — Eval → Observability → Approval/Recovery → Deploy",
         "## Stage 8 — Choose the Smallest Interface and Keep a Safe Exit",
     ),
     "zh-Hans": (
-        "## 📚 先读这五份（保持展开）",
+        "## 📚 先读这五份",
         "## Stage 7 — Eval → Observability → Approval／Recovery → Deploy",
         "## Stage 8 — 选择最小界面，先留安全出口",
     ),
@@ -199,7 +199,7 @@ def test_required_reading_and_freshness_stay_visible(locale: str, page: Path) ->
     text = read(page)
     reading_heading, stage7_heading, stage8_heading = HEADINGS[locale]
     assert FRESHNESS in text
-    assert "2026-09-13 UTC" in text
+    assert "2026-12-16 UTC" in text
     assert reading_heading in text
     reading = text[text.index(reading_heading) : text.index("## Stage 0")]
     assert all(url in reading for url in REQUIRED_URLS)
@@ -513,6 +513,12 @@ def test_stage7_teaches_outcome_trajectory_and_safe_resume(locale: str, page: Pa
         assert state_field in section
     assert "needs_review" in section
     assert "ledger" in section
+    resume = section.split('"approved_by": null', 1)[1].split("### 7.4", 1)[0]
+    # An approved first attempt, an interrupted attempt and a late rejection differ.
+    first = resume.index("`waiting_for_approval`")
+    receipt = resume.index("receipt", first)
+    uncertain = resume.index("`needs_review`", receipt)
+    assert first < receipt < uncertain < resume.index("`cancelled`")
     assert SAFE_EXAMPLE_LINKS[locale] in section
     assert section.index("### 7.1") < section.index("### 7.2") < section.index("### 7.3") < section.index("### 7.4")
 
@@ -558,7 +564,7 @@ def test_freshness_fact_pack_matches_the_walkthrough_contract() -> None:
     config = yaml.safe_load((ROOT / "scripts/freshness-models.yml").read_text(encoding="utf-8"))
     pack = config["walkthrough_fact_pack"]
     assert pack["canonical"] == "walkthroughs/build-first-agent-in-7-steps.md"
-    assert pack["verified_on"] == "2026-09-13"
+    assert pack["verified_on"] == "2026-12-16"
     assert pack["scope"] == [
         "models",
         "frameworks",

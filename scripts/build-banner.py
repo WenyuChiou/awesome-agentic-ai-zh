@@ -12,6 +12,7 @@ import base64
 import hashlib
 from html import escape
 import io
+import json
 from pathlib import Path
 from statistics import median
 import subprocess
@@ -21,9 +22,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE_COMMIT = "ca75de9814a321fb3a3e8db606f082b2c2422124"
 SVG_NS = "{http://www.w3.org/2000/svg}"
 LOCALES = {
-    "zh-TW": dict(suffix="", title="AI Agent 學習路徑", desc="A 使用現成的 Agent，B 打造自己的 Agent。共用基礎 Stage 0–2 後選路線：A1、A2、Stage 5、A3、Stage 8；或 Stage 3、4、5、6、7、7.5、8。7.5 為進階選讀，五條角色路線依需求選讀。"),
-    "en": dict(suffix=".en", title="AI Agent Learning Paths", desc="Use an existing agent on A or build your own on B. Start with Stages 0–2. Track A: A1, A2, Stage 5, A3, Stage 8. Track B: 3, 4, 5, 6, 7, 7.5, 8. Stage 7.5 is an advanced option; choose role paths as needed."),
-    "zh-Hans": dict(suffix=".zh-Hans", title="AI Agent 学习路径", desc="A 使用现成的 Agent，B 打造自己的 Agent。共用基础 Stage 0–2 后选路线：A1、A2、Stage 5、A3、Stage 8；或 Stage 3、4、5、6、7、7.5、8。7.5 为进阶选读，五条角色路线按需选择。"),
+    "zh-TW": dict(suffix="", title="AI Agent 學習路徑", desc="路線 A 可直接用個人助手 App 交代任務、核對結果。終端機和開發課程從 Stage 0–2 開始。A 的終端機課程依序為 A1、A2、5、A3、8。B 自己打造助手，依序為 3、4、5、6、7、7.5、8。7.5 為進階選讀。也可直接選角色。"),
+    "en": dict(suffix=".en", title="AI Agent Learning Paths", desc="On Track A, give a personal agent a task in an app and check the result. For terminal use or development, start with Stages 0–2. Follow A1, A2, 5, A3, 8 for the terminal or 3, 4, 5, 6, 7, 7.5, 8 to build an agent on Track B. Stage 7.5 is optional advanced reading. You can also start by role."),
+    "zh-Hans": dict(suffix=".zh-Hans", title="AI Agent 学习路径", desc="路线 A 可直接用个人助手 App 交代任务、核对结果。终端和开发课程从 Stage 0–2 开始。A 的终端课程依次为 A1、A2、5、A3、8。B 自己打造助手，依次为 3、4、5、6、7、7.5、8。7.5 为进阶选读。也可直接选角色。"),
 }
 COLORS = {"common": "#626b79", "a": "#0668ff", "b": "#ff8500", "hub": "#5820bd"}
 # One topology and timeline; coordinates follow each existing localized image.
@@ -77,10 +78,11 @@ NODES = {
         (366,609,59,61,13),(469,609,60,61,13),(834,541,60,60,30),(934,541,60,60,30),(1035,541,60,60,30)],
 }
 # Pin the compressed original-art payloads independently of overlay generation.
+ART_QUALITY = 92
 ART_HASHES = {
-    "zh-TW": "38dd2df7d59c04e012b49b7387579844ed1d37440b2eecb4f745d849194ff399",
-    "en": "bd6956b4b438c7f71ba8478c4b89d91a6cdfb30b3ca02bf4943393abff5216a1",
-    "zh-Hans": "389ec4e7f1d1510919e2569715429ae17220ecb42d7493cd6ccaa269d63a4c83",
+    "zh-TW": "5b77ffa06287cdd77ba6b3c049e65d17ea9e28cb6279d7f19a3eb2ceaa728c15",
+    "en": "76864863dd95263dd4fa6b3ed9ff4a56c9ca4e78c61f87149a82c88ab078c909",
+    "zh-Hans": "d7eb23ba9a1c52c7e4528abace790f4e361228dc4bd61f81a67533d4f55b4c83",
 }
 
 # Animate the original pixels, not replacement emoji or a different icon set.
@@ -100,18 +102,18 @@ ICON_MOTION = {
     "knowledge": ("grow", [(7.3, 7.95), (15.25, 15.95)]),
     "everyday": ("lift", [(7.3, 7.95), (15.25, 15.95)]),
 }
-# x, y, width, height, with a small paper margin. CLI crops contain ONLY the
-# existing underscore cursor; their blue backing stays inside the terminal.
+# x, y, width, height, with a small paper margin. Typing crops contain only
+# the terminal cursor or the three dots inside the chat bubble.
 ICONS = {
-    "zh-TW": [(93,361,44,41),(59,559,18,7),(104,826,32,11),
+    "zh-TW": [(93,361,44,41),(59,559,18,7),(89,805,36,14),
         (36,630,49,51),(454,766,98,96),(631,461,36,35),(1146,462,37,35),
         (851,766,79,99),(1435,217,46,54),(1432,320,51,51),(1432,424,53,45),
         (1432,524,46,45),(1432,623,52,44)],
-    "en": [(89,369,42,44),(59,570,14,7),(105,825,32,10),
+    "en": [(89,369,42,44),(59,570,14,7),(91,805,36,14),
         (33,636,52,58),(488,761,101,107),(616,465,34,34),(1171,465,35,34),
         (854,762,99,107),(1443,207,38,48),(1440,304,44,47),(1440,400,45,42),
         (1441,501,42,50),(1438,607,49,51)],
-    "zh-Hans": [(87,371,49,43),(61,575,17,8),(113,827,29,12),
+    "zh-Hans": [(87,371,49,43),(61,575,17,8),(94,811,36,14),
         (35,642,53,56),(475,773,91,94),(619,469,34,33),(1201,470,34,32),
         (869,773,76,95),(1457,214,41,49),(1457,317,44,45),(1456,421,46,43),
         (1456,523,44,45),(1455,623,48,44)],
@@ -204,9 +206,13 @@ def animation_css(locale):
     for name, windows in WINDOWS.items():
         css.append(f'.halo-{name}{{animation:light-{name} 18s linear infinite}}')
         frames = ['0%,100%{opacity:0}']
+        # Trace the existing border as the route dot arrives. Reset only
+        # while invisible, including the second visit to a shared station.
         for start, end in windows:
-            frames.extend([f'{percent(start)}{{opacity:0}}', f'{percent(start+.12)}{{opacity:.8}}',
-                           f'{percent(end-.12)}{{opacity:.8}}', f'{percent(end)}{{opacity:0}}'])
+            frames.extend([f'{percent(start)}{{opacity:0;stroke-dashoffset:1}}',
+                           f'{percent(start+.12)}{{opacity:.8}}',
+                           f'{percent(end-.12)}{{opacity:.8;stroke-dashoffset:0}}',
+                           f'{percent(end)}{{opacity:0;stroke-dashoffset:0}}'])
         css.append(f'@keyframes light-{name}{{{"".join(frames)}}}')
     css.append(icon_css())
     # All five are alternatives. Only the end of the tour accents them together.
@@ -241,15 +247,20 @@ def import_original(locale):
 
     relative = f'resources/diagrams/banner{LOCALES[locale]["suffix"]}.png'
     original = subprocess.check_output(["git", "show", f"{SOURCE_COMMIT}:{relative}"], cwd=ROOT)
+    geometry = {
+        "nodes": dict(zip(WINDOWS, NODES[locale], strict=True)),
+        "icons": dict(zip(ICON_MOTION, ICONS[locale], strict=True)),
+    }
     labelled = subprocess.check_output(
-        ["node", ROOT / "scripts/roadmap-labels.cjs", "banner", locale], input=original
+        ["node", ROOT / "scripts/roadmap-labels.cjs", "banner", locale, json.dumps(geometry)],
+        input=original,
     )
     with Image.open(io.BytesIO(labelled)) as image:
         if image.size != (1672, 941):
             raise ValueError("Original canvas changed")
         buffer = io.BytesIO()
         # High-quality compression preserves the artwork, not pixel identity.
-        image.save(buffer, format="WEBP", quality=95, method=6)
+        image.save(buffer, format="WEBP", quality=ART_QUALITY, method=6)
     return buffer.getvalue()
 
 
@@ -259,13 +270,13 @@ def build_svg(locale, art=None):
     encoded = base64.b64encode(art).decode("ascii")
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" lang="{locale}" role="img" aria-labelledby="title desc">',
         f'<title id="title">{escape(t["title"])}</title><desc id="desc">{escape(t["desc"])}</desc>',
-        f'<metadata>Original artwork: {SOURCE_COMMIT}; WebP quality 95; labels from roadmap-labels.cjs.</metadata>',
+        f'<metadata>Original artwork: {SOURCE_COMMIT}; WebP quality {ART_QUALITY}; labels from roadmap-labels.cjs.</metadata>',
         f'<style>{animation_css(locale)}</style>',
         f'<image id="original-art" width="1672" height="941" href="data:image/webp;base64,{encoded}"/>',
         icon_layers(locale, art)]
     for name, (x,y,w,h,radius) in zip(WINDOWS,NODES[locale],strict=True):
         route = "common" if name=="base" else "hub" if name in {"s5","s8"} else "a" if name.startswith("a") else "b"
-        parts.append(f'<rect id="node-{name}" class="halo halo-{name}" x="{x-3}" y="{y-3}" width="{w+6}" height="{h+6}" rx="{radius+3}" fill="none" stroke="{COLORS[route]}" stroke-width="3"/>')
+        parts.append(f'<rect id="node-{name}" pathLength="1" stroke-dasharray="1" class="halo halo-{name}" x="{x-3}" y="{y-3}" width="{w+6}" height="{h+6}" rx="{radius+3}" fill="none" stroke="{COLORS[route]}" stroke-width="3"/>')
     for (name,route,start,end),path in zip(EDGES,PATHS[locale],strict=True):
         parts.append(f'<path id="edge-{name}" d="{path}" fill="none" stroke="none"/>')
         parts.append(f'<circle class="dot dot-{name}" r="6" fill="{COLORS[route]}" stroke="#ffffff" stroke-width="2"/>')

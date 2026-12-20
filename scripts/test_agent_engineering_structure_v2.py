@@ -20,7 +20,7 @@ LOCALES = {
         "umbrella": "**Agent Production Engineering（Agent 上線工程）**",
         "relationship_heading": "Harness、Loop、Graph 與 Eval 怎麼合作？",
         "cross_system_eval": "Eval 可以讓 Loop 重試、讓 Graph 換路，或要求 Harness 停止",
-        "readme_route": "Stage 4 先看懂 **Workflow Graph**，再用 framework 把它做出來",
+        "readme_route": "- Stage 4 · 先畫工作流程圖（**Workflow Graph**），再用框架實作",
         "term_status": "**Loop Engineering** 是 IBM 使用的新興說法",
     },
     "en": {
@@ -32,7 +32,7 @@ LOCALES = {
         "umbrella": "**Agent Production Engineering**",
         "relationship_heading": "Harness, Loop, Graph, and Eval: How They Work Together",
         "cross_system_eval": "Eval can make the Loop retry, make the Graph choose another route, or make the Harness stop",
-        "readme_route": "Stage 4 first explains the **Workflow Graph**, then uses a framework to build it",
+        "readme_route": "- Stage 4 · Draw the **Workflow Graph** first, then build it with a framework",
         "term_status": "**Loop Engineering** is an emerging label used by IBM",
     },
     "zh-Hans": {
@@ -44,7 +44,7 @@ LOCALES = {
         "umbrella": "**Agent Production Engineering（Agent 上线工程）**",
         "relationship_heading": "Harness、Loop、Graph 与 Eval 怎么合作？",
         "cross_system_eval": "Eval 可以让 Loop 重试、让 Graph 换路，或要求 Harness 停止",
-        "readme_route": "Stage 4 先看懂 **Workflow Graph**，再用 framework 把它做出来",
+        "readme_route": "- Stage 4 · 先画工作流程图（**Workflow Graph**），再用框架实现",
         "term_status": "**Loop Engineering** 是 IBM 使用的新兴说法",
     },
 }
@@ -97,6 +97,7 @@ def test_stage4_teaches_workflow_graph_before_presenting_framework_as_the_toolbo
     stage4 = without_closed_details(
         Path(config["stage4"]).read_text(encoding="utf-8")
     )
+    stage4 = stage4.replace("<strong>", "**").replace("</strong>", "**")
     graph_pos = stage4.index("**Workflow")
     framework_pos = stage4.index("**Framework")
     assert graph_pos < framework_pos, locale

@@ -15,7 +15,7 @@
 
 ## 任務
 
-3 個 agent 各自負責一段、合作完成一篇 blog intro：
+讓 3 個助手合作寫一篇部落格文章的開頭。第一個找資料，第二個寫稿，第三個檢查稿子。
 
 ```
 Researcher → Writer → Critic

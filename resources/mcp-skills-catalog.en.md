@@ -2,13 +2,13 @@
 
 > [繁體中文](./mcp-skills-catalog.md) | [简体中文](./mcp-skills-catalog.zh-Hans.md) | **English**
 
-> This is a task-based catalog for finding tools when needed, not an install list. Start with an official entry point; expand a category only when the work calls for it.
+> Should the assistant read a document or update a record? Find the category that matches your task and start with an official tool.
 
 ## 📌 How to use this catalog
 
 1. First state whether you need to read data or write to a real service.
-2. Prefer official hosted / reference entry points, then check maintenance, licensing, and permissions.
-3. Start with test data, read-only access, and least privilege. Keep human approval before write, send, or delete actions.
+2. Start with an officially hosted service or reference implementation. Check who maintains it, what the license allows and which permissions it needs.
+3. Use test data and grant only the read-only access you need. Require human approval before writing, sending or deleting data.
 
 Installation and testing belong in [Stage 5](../stages/05-claude-code-ecosystem.en.md); this page only helps you find candidates.
 
@@ -201,7 +201,7 @@ Before an Agent creates or edits documents, back up the originals and check the 
 
 | Field | Value |
 |:---|:---|
-| License | Per-Skill licenses; many are Apache-2.0, while docx/pdf/pptx/xlsx are source-available under their folder terms |
+| License | The `LICENSE.txt` files for docx, pdf, pptx and xlsx each specify Apache-2.0. Check each other skill’s folder for its license. |
 | Rating | ⭐⭐⭐⭐⭐ (**official examples**) |
 
 </div>
@@ -209,6 +209,8 @@ Before an Agent creates or edits documents, back up the originals and check the 
 **What it does**: Anthropic's official Agent Skills examples include document workflows for docx, xlsx, pptx, and pdf files.
 **Audience**: people who want to study how a standard Skill folder, `SKILL.md`, scripts, and resources work together.
 **Notes**: this is a Skills collection, not MCP. Preloading, installation, and support differ across Claude / Agent surfaces; check the repository and current host documentation before use.
+
+<small>Licenses for these four document skills checked · 2026-12-16 UTC</small>
 
 ### [haris-musa/excel-mcp-server](https://github.com/haris-musa/excel-mcp-server) ⭐⭐⭐⭐⭐
 
@@ -701,14 +703,16 @@ Browser tools act on real websites; set extra limits for logins, payments, publi
 
 | Field | Value |
 |:---|:---|
-| License | Apache-2.0 |
+| License | BSD-3-Clause |
 | Rating | ⭐⭐⭐⭐⭐ (**Chrome official**) |
 
 </div>
 
-**What it does**: expose Chrome DevTools to coding agents — performance, network, console traces all available to the LLM.
-**Audience**: developers debugging frontend bugs, doing web performance analysis.
-**Notes**: pairs perfectly with Playwright MCP — one drives, one observes.
+**What it does**: Let a coding assistant inspect page load times, network requests, and console messages.
+**Audience**: Developers trying to find out why a page is slow or a button does nothing.
+**Example**: On a test page, ask the assistant to use Chrome DevTools MCP to click Save. Have it check for a network request and any console errors.
+
+<small>License checked · 2026-12-15 UTC</small>
 
 ### [firecrawl/firecrawl-mcp-server](https://github.com/firecrawl/firecrawl-mcp-server) ⭐⭐⭐⭐⭐
 
@@ -1382,7 +1386,7 @@ Do not turn model names into permanent job titles. First check the current model
 
 </div>
 
-**What it does**: Claude Code skill that uses Codex CLI as the execution specialist — multi-file refactors, batch edits, boilerplate generation, wrapper-based implementation tasks. Claude writes the plan + reviews; Codex executes.
+**What it does**　Claude Code plans the work, Codex CLI makes the changes and Claude Code checks them. For example, replace an old command in one guide. Check the change before applying it to nine more guides as a batch edit. This Skill also supports refactoring across files and generating boilerplate.
 **Audience**: developers wanting to save tokens / accelerate large-scale mechanical edits; learners who want to verify "multi-agent isn't just a buzzword".
 **Use it for**: applying one transform across many files, generating test scaffolds, porting an existing pattern, or writing migration scripts.
 **Don't use for**: tasks without a clear responsibility boundary or acceptance criteria, or tasks that still need an independent security review.
@@ -1615,5 +1619,5 @@ Not an SLA — just "do what you can" guidance:
 - CI periodically scans repository redirects, archive status, HTTP errors, and freshness signals. A warning still needs human judgment; do not remove a stable tool only because it has not released recently.
 - Define the reader's task and safety boundary before opening a new category, then add verifiable official or high-quality community entries.
 - Apply the same rule to Chinese-community tools: a newly added third-party GitHub repo needs at least 1,000 stars, plus checks for learning value, maintenance, licensing, and permissions. Official documentation, standards, and irreplaceable canonical sources are exempt.
-- Make wording and formatting clear enough for a five-year-old to follow while preserving exact terms, limits, and sources.
+- Make each step clear to beginners. Keep the technical terms, limits and sources accurate.
 </details>

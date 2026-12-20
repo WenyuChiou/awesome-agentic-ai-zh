@@ -4,7 +4,7 @@
 
 # Advanced Option: Show the Answer While Checking the Cache
 
-**Streaming** displays an answer in pieces. **Prompt caching** may reuse a shared long prefix. They solve different problems.
+**Streaming** lets you read the first words before the full answer is ready. **Prompt caching** lets a service reuse work on an identical opening passage, such as a long set of instructions.
 
 Pairs with Option B in [Stage 7 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable](../../../stages/07-multi-agent-production.en.md). Streaming and caching are experience and cost techniques; they do not replace Approval, Checkpoint, or Recovery.
 

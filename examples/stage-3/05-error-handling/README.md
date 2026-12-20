@@ -7,7 +7,7 @@
 對應 [Stage 3 — 工具使用與第一個 Agent Loop](../../../stages/03-tool-use-and-hello-agent.md) 練習 5。
 > 🎓 **學習模式**：先執行提供的 `starter.py`（`python starter.py`），再只改一個小地方，然後重新執行既有測試 `python test.py`。如果測試失敗，就撤銷或修正這一個改動，再試一次。不需要改名檔案，也不需要整份解答重寫。完整方法看 [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md)。
 
-> 📚 **想要 chapter-length 深入版？** 本 folder 的 starter 是 70-150 行 illustrative 版、聚焦 `核心 pattern + 兩條 SDK path`，不是進階深度教材。深度教材推薦：
+> 📚 **先找第一次查天氣的結果。** 讀讀 `error` 和 `retry_hint`，再看助手下一步做了什麼。
 > - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ 中文圈最完整、章節式 + 16 種 production 能力。**本練習對應 hello-agents 的 Extra Chapter 錯誤處理 / circuit breaker**
 > - [規則 5 結構化錯誤回傳](../../../resources/schema-design-cheatsheet.md)（本 repo 既有 cheatsheet）
 > - 完整 references 見 [Stage 3 精選 Projects](../../../stages/03-tool-use-and-hello-agent.md#-精選-projects)
@@ -15,9 +15,9 @@
 
 ## 為什麼這題重要
 
-真實 agent 很少只走成功路徑：API 會 timeout、第三方服務暫時不可用、user 傳壞參數。這題故意讓 `fetch_weather(city)` 第一次回**結構化 error**（`{"error": "network timeout", "retry_hint": "try again in 1s"}`）、第二次才成功；觀察 ReAct loop 怎麼把 error observation 交回 LLM、讓模型自己決定 retry / 改 query / 放棄。
+查天氣時連線逾時，助手會怎麼做？這題讓 `fetch_weather(city)` 第一次回傳**錯誤訊息和重試建議**（`{"error": "network timeout", "retry_hint": "try again in 1s"}`），第二次才成功。觀察 ReAct 迴圈把訊息交給模型後，模型會重試、改問法，還是停止。
 
-核心觀念：**tool error 是資料、不是 exception**。回傳結構化 dict、不要 raise。
+**這題把預期的工具錯誤放進字典（dict）回傳**，讓模型看得到原因。直接拋出例外（raise）卻沒有處理，程式就會中斷。
 
 ## 怎麼跑 — 兩條路徑
 
@@ -77,7 +77,7 @@ python test_anthropic.py # 驗 Path B (Anthropic) starter_anthropic.py 邏輯
 
 ## 兩個 path 觀察重點
 
-**附加觀察**：不同 model 對 `retry_hint` 的 follow-up 反應可能不同，可能直接放棄、無視 hint 或重複同一個錯。固定 prompt、error 與測試題，用 eval 記錄結構化 error 的處理行為；這也是 production 選 model 的依據（Stage 7 production tier 會再回來討論）。
+**模型收到 `retry_hint` 後做了什麼？** 用相同的提示詞、錯誤訊息和測試題，記錄它是照建議重試、忽略提示，還是直接停止。Stage 7 會說明如何用這些評測結果挑選上線的模型。
 
 | 觀察項 | Anthropic Claude haiku | Ollama qwen2.5:3b |
 |---|---|---|
@@ -102,6 +102,6 @@ $env:MODEL = "qwen2.5:7b"; python starter.py
 ## 延伸
 
 - **加 retry quota**：在 loop 加 `error_count`、超過 N 次就放棄
-- **加 circuit breaker**：連續失敗、暫時 stop call（避免 wave-after-wave 打死下游）
+- **加上斷路器（circuit breaker）。** 查天氣接連失敗，就暫停一會兒。要是每個人都立刻重試，天氣服務會收到更多請求，更難恢復。
 - **錯誤分類**：transient（429 / connection）vs permanent（401 / 400）、不同處理
 - **Production 級**：看 [`../../stage-1/05-error-handling/`](../../stage-1/05-error-handling/) 的 API-level retry wrapper（exponential backoff + jitter）

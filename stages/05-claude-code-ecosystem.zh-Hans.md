@@ -2,60 +2,68 @@
 
 > [繁體中文](./05-claude-code-ecosystem.md) | **简体中文** | [English](./05-claude-code-ecosystem.en.md)
 
-<!-- freshness: canonical=stages/05-claude-code-ecosystem.md; verified_on=2026-08-29; scope=claude-code,mcp,skills,plugins,subagents,workflows,agent-sdk,security; max_age_days=90 -->
+<!-- freshness: canonical=stages/05-claude-code-ecosystem.md; verified_on=2026-12-16; scope=claude-code,mcp,skills,plugins,subagents,workflows,agent-sdk,security; max_age_days=90 -->
 
-“我想做番茄炒蛋，家里有鸡蛋，还要买什么？”**Claude Code** 看了食谱上的两样主料，告诉你：“还缺番茄。”
+<a id="handout-check"></a>
 
-下次你说家里有番茄、没鸡蛋，它就把鸡蛋列进购物清单。两次用的是同一份食谱。**Skill** 就像这份食谱，把做一件事的步骤写下来，助手下次也能照着做。
+A2 找不到 `handout.md`。小安补上讲义后，同学又问“输入什么才能运行？”
+
+小安的程序会列出缺的食材。做番茄炒蛋，家里只有蛋，就要买番茄。
+
+**粘贴到聊天 App 试试。** 助手能找出同学卡在哪里吗？
+
+```text
+只看下面三行说明。
+从用途算第 1 行。
+逐项找出用途、安装方法、
+运行示例和许可证链接。
+有写就附行号，没写就说缺哪项。
+不要猜命令。
+
+用途：列出做番茄炒蛋缺的食材。
+安装：只要装好 Python 3。
+许可证：[MIT](LICENSE)
+```
+
+**少了运行示例。** 第 1 行讲用途，第 2 行讲安装，第 3 行有[许可证链接](https://opensource.org/license/mit)。装好 Python 了，该输入什么？只查有没有链接，不打开 `LICENSE`。
+
+把检查步骤写成操作卡（**Skill**），像食谱一样，下次谁都能照着做。
 
 ## 📌 学习目标
 
-完成本章后，你可以：
-
-- 说明 **CLAUDE.md**、**Skill**、**MCP**、**Hook**、**Plugin** 和 **Subagent** 分别做什么。
-- 分清哪些事说一次就好，哪些步骤值得写成 Skill，下次接着用。
-- 做出一套可共享、可检查、默认安全的 Claude Code 项目配置。
-- 分清何时只用 Claude Code。需要在同一个项目开另一个工作目录时，用 **Worktree**。要把 Agent 接入自己的程序时，认识 **Claude Agent SDK**（开发工具包）。
+- 分清哪些规则每次都要守，哪些步骤只在检查说明时才用。
+- 把操作卡交给同学，看他能不能找到同一个问题。
+- 看记录，再打开文件，分清助手想做什么、实际做了什么。
+- 判断何时需要接外部数据或请另一个助手帮忙。
 
 ## 🧩 先认识核心术语
 
-### **Claude Code**
+<a id="stage5-terms"></a>
 
-它是能读写文件并执行命令的编码代理。它像坐在终端旁的助手；本章教你约束它，而不是一次开放所有权限。
+先看前三行。等你想接别的服务，或找人分工，再回来查后面几行。
 
-### **CLAUDE.md**
+<div class="reader-core-terms">
+<table align="center">
+<thead><tr><th scope="col" width="128" align="center" nowrap="nowrap">先处理什么</th><th scope="col" width="232" nowrap="nowrap">核心词</th><th scope="col" nowrap="nowrap">用通俗的话说</th><th scope="col" nowrap="nowrap">本章用法与注意事项</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">先做什么</th><td><a id="claude-code"></a><strong>Claude Code</strong></td><td>能在终端里读文件、修改文件和运行命令的助手。</td><td>先让它读一份练习文件，看看它找到了什么。</td></tr>
+<tr><td><a id="claudemd"></a><strong>CLAUDE.md</strong></td><td>项目的规则卡，每次开始工作时提醒助手。</td><td>写下“只报告，不改原文”。要禁止写入文件，还得限制工具权限。</td></tr>
+<tr><td><a id="skillskillmd"></a><strong>Skill（SKILL.md）</strong></td><td>需要时才拿出来照做的步骤，写在 <code>SKILL.md</code>。</td><td>把检查说明书的方法存一次，下次就能再用。</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">再加什么</th><td><a id="mcpmodel-context-protocol"></a><strong>MCP（Model Context Protocol）</strong></td><td>让助手连接其他工具和数据的共同规格，像规格相同的插座。</td><td>说明书就在电脑里，先不用接外部服务。</td></tr>
+<tr><td><a id="hook"></a><strong>Hook</strong></td><td>某件事发生时，自动运行一段你设好的程序。</td><td>像门铃，有人按就会响。这次只记录写文件的请求。</td></tr>
+<tr><td><a id="plugin-与-marketplace"></a><strong>Plugin 与 Marketplace</strong></td><td>Plugin 把工具和操作卡打包。Marketplace 是找这些软件包的目录。</td><td>只分享一张卡？附上存放位置和启动方法。下面用练习 2 演示。</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">怎么分工</th><td><a id="subagent"></a><strong>Subagent</strong></td><td>单独接手一项任务的助手，有自己的对话空间。</td><td>请它去翻一叠文档，只带回相关页码和理由。</td></tr>
+<tr><td><a id="worktree"></a><strong>Worktree</strong></td><td>同一个 Git 项目的另一个工作目录，像多一张书桌。</td><td>两边各改一份文件。合并前仍要比对差异。</td></tr>
+<tr><td><a id="claude-agent-sdk"></a><strong>Claude Agent SDK</strong></td><td>让程序调用助手的开发工具包（Software Development Kit）。</td><td>想把检查功能做成网站按钮时，再看这一项。</td></tr>
+</tbody>
+</table>
+</div>
 
-它是每次工作都要读取的项目守则，适合写测试命令、命名规范和禁止事项。
-
-### **Skill（`SKILL.md`）**
-
-你可以把做法写进 `SKILL.md`。拿买菜来说，可以这样写：“看食谱需要什么，对照我说家里有的食材，只列出还要买的。”
-
-### **MCP（Model Context Protocol）**
-
-它是让编码代理连接外部工具和数据的通用接口。连上 GitHub、数据库或浏览器后，代理才能实际使用这些服务。
-
-### **Hook**
-
-它是在事件发生时自动执行的检查。例如 Claude 要运行危险命令前，Hook 可以先拦截。
-
-### **Plugin 与 Marketplace**
-
-**Plugin** 把 Skills、Hooks、Subagents 或 MCP 配置打包成一盒；**Marketplace** 是摆放许多盒子的目录。前者像应用，后者像应用商店。
-
-### **Subagent**
-
-它是拥有独立 context window 的小助手。大量中间内容留在它那里，最后只把结论带回主对话。
-
-### **Worktree**
-
-它是同一 Git 仓库的另一个工作目录。多个代理同时改文件时，它能避免彼此踩到同一份未提交内容。
-
-### **Claude Agent SDK**
-
-它让你的 Python 或 TypeScript 程序控制代理。只有要把代理嵌入产品或服务时才需要它。
-
-![Claude Code 扩展工具选择图](../resources/diagrams/claude-code-extension-map.zh-Hans.png)
+![上排用 CLAUDE.md 写规则、Skill 存步骤、MCP 接数据、Hook 检查事件。下排用 Subagent 分工、Worktree 分开文件、Plugin 打包、Agent SDK 连接程序。](../resources/diagrams/claude-code-extension-map.zh-Hans.png)
 
 ## 一张表先选对组件
 
@@ -63,40 +71,36 @@
 
 <div class="reader-table-picker" align="center" markdown="1">
 
-| 你的问题 | 先用什么 | 先不要做什么 |
+| 遇到什么事 | 先怎么做 | 要加工具吗？ |
 |:---|:---|:---|
-| 每次都要记住同一条项目规则 | `CLAUDE.md` | 把整本手册塞进去 |
-| 只在特定场景需要一套流程 | Skill | 每次都粘贴同一大段 prompt |
-| 要连接 GitHub、数据库或浏览器 | MCP | 直接把未审查 server 接到高权限账户 |
-| 事件发生时都要自动检查 | Hook | 把陌生 shell script 当作安全工具 |
-| 大量搜索会挤满当前对话 | Subagent | 为一个小问题多开代理 |
-| 多项工作会修改同一仓库 | Worktree | 让多个代理共享未提交文件 |
-| 要与团队共享配置 | Plugin | 第一题就自建 marketplace |
-| 要把代理嵌进产品 | Agent SDK | 把 CLI 已能完成的工作重写成服务 |
+| 只想查这一份说明 | 直接问“新手还缺哪一步？” | 先不用 |
+| 每次都怕助手改掉原文 | 把规则写进 `CLAUDE.md` | 也要限制写入权限 |
+| 每次都要检查相同的四项 | 写成 Skill | 需要时自己叫它 |
+| 想知道助手有没有要求写入文件 | 设置 Hook 记录请求 | 再看文件有没有变 |
 
 </div>
 
-> 想分清 OpenRouter、Pi、OpenCode 和 Ollama？OpenRouter 是 **Router**，Ollama 是 **本地运行时**，Claude Code、OpenCode 和 Pi 是 **编码代理／harness**。完整选择表见 [Track A1](../tracks/cli/A1-cli-intro.zh-Hans.md)。
+> Claude Code、OpenCode 和 Pi 都是能动手改代码的助手。OpenRouter 帮你把请求送到模型，Ollama 让你在自己的电脑跑模型。选工具时可回看 [Track A1](../tracks/cli/A1-cli-intro.zh-Hans.md)。
 
 ## 🚪 进入条件与阅读路径
 
-- **Track A（CLI 用户）**：完成 [A2](../tracks/cli/A2-cli-workflow.zh-Hans.md) 后读 5.1–5.4，掌握项目守则、Skill、MCP 和 Plugin，再前往 [A3](../tracks/cli/A3-cli-production.zh-Hans.md)。
-- **Track B（代理开发者）**：完成 [Stage 3](03-tool-use-and-hello-agent.zh-Hans.md) 和 [Stage 4](04-agent-frameworks.zh-Hans.md) 后，再读 5.5–5.8。
+- **Track A｜使用助手**　接着 [A2](../tracks/cli/A2-cli-workflow.zh-Hans.md#cli-6)，先在聊天里[试试三行讲义](#handout-check)。再读本章必修第 1、3 项，做[练习 1–3](#track-a-practice)，再看 [5.1–5.4](#track-a-start)。通过[自我检查](#track-a-check)就到 [A3](../tracks/cli/A3-cli-production.zh-Hans.md)。
+- **Track B｜打造助手**　在 [Stage 3](03-tool-use-and-hello-agent.zh-Hans.md) 查过天气、[Stage 4](04-agent-frameworks.zh-Hans.md) 写过旅游简介？直接从 [5.5](#track-b-start) 读到 5.7，试着分工查数据。想把助手接进程序再看 5.8。
 
 <details markdown="1">
 <summary>⏱ 开始前：时间、环境、认证与费用</summary>
 
 - **时间**：主线约 6–10 小时；完成全部选读和项目约 15–25 小时。
 - **环境**：Git、终端，以及一个不含敏感数据的练习仓库。
-- **认证**：Claude Code 可使用 Anthropic 账户/API，也有 Amazon Bedrock、Google Vertex AI 和 Microsoft Foundry 的官方路径；它不是任意本地模型的通用前端。
-- **费用**：先做不调用模型的文件与配置检查；真正运行 Claude Code 前查看 `/cost` 或账户用量，不要猜测每项练习的固定费用。
+- **认证**可用 Claude 账户或 Anthropic API。云平台包括 Amazon Bedrock、Claude Platform on AWS、Google Cloud Agent Platform（原 Vertex AI）和 Microsoft Foundry。
+- **费用**取决于用量。先做不调用模型的文件和设置检查。打开 Claude Code 后，用 `/usage`（别名 `/cost`）查看用量。
 - **安全**：第一轮只用示例仓库、只读 MCP 和最小权限；不要放入生产 token、SSH key 或真实客户数据。
 
 </details>
 
 ## 📚 必修阅读
 
-开始前只看两个入口：[Claude Code quickstart](https://code.claude.com/docs/en/quickstart) 帮你安装并打开第一个会话；[How Claude remembers your project](https://code.claude.com/docs/en/memory) 帮你编写练习 1 使用的 `CLAUDE.md`。其他文档等遇到对应术语时再查，不必一次读完。
+先用 [quickstart](https://code.claude.com/docs/en/quickstart) 开始第一次对话，再看[项目规则怎么写](https://code.claude.com/docs/en/memory)。其他文档用到再查。
 
 1. [Claude Code quickstart](https://code.claude.com/docs/en/quickstart) — 安装与第一个会话。
 2. [Extend Claude Code](https://code.claude.com/docs/en/features-overview) — 一张官方表区分 CLAUDE.md、Skill、MCP、Hook、Plugin 和 Subagent。
@@ -108,62 +112,96 @@
 8. [Subagents](https://code.claude.com/docs/en/sub-agents)、[parallel agents](https://code.claude.com/docs/en/agents) 与 [Dynamic workflows](https://code.claude.com/docs/en/workflows) — 隔离、协作与大规模脚本编排。
 9. [Agent SDK overview](https://code.claude.com/docs/en/agent-sdk/overview) — 仅在要嵌入程序时再读。
 
+<a id="track-a-practice"></a>
+
 ## 🛠 动手练习
 
-主项目是一个“安全的 Claude Code 练习仓库”。每题只添加一个组件；前一题成功后再做下一题。
+另开一个空文件夹。把讲义里这三行存成 `README.md`，也就是给新手看的使用说明。A2 的文件留在原处。
+
+```text
+用途：列出做番茄炒蛋缺的食材。
+安装：只要装好 Python 3。
+许可证：[MIT](LICENSE)
+```
+
+前两题只让 Claude Code 读取文件，关掉写入和运行命令的权限。做不到就自己对照。**每题开始前先看用量，超出预算就停。**
 
 ### 练习 1：写一张最小项目守则
 
-完成后，你会有一份短 `CLAUDE.md`，其中只有用途、禁止事项、验证命令和交付格式。
+把每次都要守的规则存成 `CLAUDE.md`，放在 `README.md` 旁边。
 
 ```text
-请先阅读这个仓库，只回复：用途、最重要的 3 个目录，以及你会先运行哪个只读检查。不要修改文件。
+只读指定的说明。
+不修改文件，不运行程序。
+找到的内容附行号。
+找不到就说缺什么。
 ```
+
+在这个文件夹打开 Claude Code，粘贴这句话。
+
+```text
+开始检查前，请先告诉我
+可以做什么，哪些事不能做？
+```
+
+它应该说只读、附行号、不修改文件也不运行。再看一次原文件，确认没变。
 
 <details markdown="1">
 <summary>展开练习 1 的步骤与检查</summary>
 
-1. 在不含敏感数据的练习仓库根目录创建 `CLAUDE.md`。
-2. 只写四部分：`Purpose`、`Do not`、`Verify`、`Deliver`。
-3. 先人工阅读一遍，再请 Claude 按上面的 prompt 说明它理解到什么。
-4. 成功条件：Claude 没有改文件，且它说出的验证命令与 `CLAUDE.md` 一致。
+这两个文件要放在同一个文件夹。用 `/context all` 查看 Memory files 里有没有 `CLAUDE.md`。想打开规则文件就用 `/memory`。
 
-`CLAUDE.md` 最好少于 200 行。`@path` import 可以整理文件，但被 import 的内容仍会进入 context；需要按路径延后加载时，使用 `.claude/rules/` 的 `paths` frontmatter。
+建议让 `CLAUDE.md` 少于 200 行。用 `@path` 引用其他文件，方便分开整理规则，但引用的内容仍会加载到对话中。如果只想在处理特定路径下的文件时才加载规则，请把规则放在 `.claude/rules/`，并在文件开头的配置区（frontmatter）填写 `paths`。
 
 </details>
 
 ### 练习 2：把重复流程做成 Skill
 
-食谱少写一步，第一次做菜的人就可能卡住。项目的使用说明（**README**）也一样。这次你要写一个 Skill，请 Claude Code 帮新手找出漏掉的步骤，比如“下载后，该怎么开始用？”
+把刚才的四项检查写进 `.claude/skills/readme-check/SKILL.md`。先建文件夹，再把下面整段存进去。
+
+```markdown
+---
+name: readme-check
+description: >-
+  检查新手能否照着说明开始。
+disable-model-invocation: true
+---
+
+只读 README.md。
+逐项核对用途、安装方法、
+运行示例和许可证链接。
+有写就附行号，缺了就指出来。
+不猜命令，不修改文件，不运行。
+读不到就说无法确认。
+四项都有才说通过。
+```
+
+另开 Claude Code 对话，输入 `/readme-check` 启动这张卡。
+
+```text
+/readme-check
+```
+
+**换人试一次。** 同学读过操作卡后，把 `README.md`、`CLAUDE.md` 和 `.claude/skills/readme-check/SKILL.md` 放进空文件夹。新开只读对话，输入 `/readme-check`，不用分享聊天记录。自己试也行。两次都应引用第 1、2、3 行，指出缺少运行示例。
+
+<details markdown="1">
+<summary>如何创建文件夹，怎么决定谁能启动这张卡？</summary>
+
+创建操作卡文件夹。依你的系统选一个命令。
+
+PowerShell
 
 ```powershell
 New-Item -ItemType Directory -Force .claude\skills\readme-check
 ```
 
-<details markdown="1">
-<summary>展开练习 2 的步骤、macOS/Linux 命令与示例</summary>
-
-创建 `.claude/skills/readme-check/SKILL.md`：
-
-```markdown
----
-name: readme-check
-description: Check a README for a clear purpose, install steps, one example, and a license link. Use when the user asks to review README onboarding.
-disable-model-invocation: true
----
-
-1. Read the README without changing it.
-2. Check: purpose, install steps, one runnable example, license link.
-3. Return PASS or a short list of missing items with line references.
-```
-
-macOS/Linux：
+macOS / Linux
 
 ```bash
 mkdir -p .claude/skills/readme-check
 ```
 
-先人工检查 YAML frontmatter，再在 Claude Code 输入 `/readme-check`。`disable-model-invocation: true` 表示只有你能主动调用它，适合有副作用或需要控制时机的流程。
+文件开头两条 `---` 之间是设置（YAML frontmatter）。`disable-model-invocation: true` 表示这张卡要由你亲自启动。
 
 想看一张真的能用的操作卡？如果 Stage 3 的模型直接回答天气，却没调用工具，可以跟着[工具调用助教的安装步骤](../examples/stage-5/tool-calling-tutor/README.zh-Hans.md)试一次。
 
@@ -173,14 +211,27 @@ mkdir -p .claude/skills/readme-check
 
 ### 练习 3：添加一个只观察、不拦截的 Hook
 
-完成后，每次 Claude 想写文件或改文件时，Hook 都会记录 event 名称和 tool 名称；它不保存 prompt，也不替你批准或拦截操作。
+“我来写”就算写好了吗？换到另一个空文件夹，按下方步骤测试 Hook。它会在工具运行前（`PreToolUse`）记下请求。
+
+发给 Claude Code 前，先确认文件夹里没有同名文件。只允许这一次指定的写入。
+
+```text
+只用 Write 新建文件
+hook-demo.txt，内容写 OK。
+若文件已存在或无法写入，
+就停下来。
+```
+
+`DemoWrite` 表示记录程序能运行。`Write` 表示助手请求写入。打开 `hook-demo.txt` 看到 `OK`，才算写成功。若被拒绝，保留原本的权限。
+
+<details markdown="1">
+<summary>展开练习 3：直接复制 Hook、配置与验证步骤</summary>
+
+确认已安装 Python 3。Windows 用下方的 PowerShell 命令，macOS 或 Linux 用 `mkdir -p .claude/hooks` 建文件夹。
 
 ```powershell
 New-Item -ItemType Directory -Force .claude/hooks
 ```
-
-<details markdown="1">
-<summary>展开练习 3：直接复制 Hook、配置与验证步骤</summary>
 
 将下面内容保存为 `.claude/hooks/log-tool.py`：
 
@@ -204,6 +255,8 @@ with log_path.open("a", encoding="utf-8") as handle:
 
 如果示例仓库还没有 `.claude/settings.json`，直接创建：
 
+下面的配置用 Windows 的 `python`。在 macOS 或 Linux 上，先用 `python3 --version` 确认版本，再把配置改成 `"command": "python3"`。
+
 ```json
 {
   "hooks": {
@@ -225,90 +278,121 @@ with log_path.open("a", encoding="utf-8") as handle:
 }
 ```
 
-如果文件已存在，只把 `PreToolUse` 加入原有的 `hooks`，不要覆盖其他设置。将 `.claude/hooks/events.jsonl` 加入 `.gitignore`，避免提交本机操作日志。
+已有设置文件就只添加 `PreToolUse`，保留其他设置。
+
+用 Git 才需要这一步。在练习文件夹根目录创建 `.gitignore`，和 `.claude` 文件夹放在一起。如果文件已存在，就在末尾另加一行。这样 Git 会忽略尚未跟踪的练习记录。
+
+```text
+.claude/hooks/events.jsonl
+```
 
 先用假数据测试 script：
 
 ```powershell
-'{"hook_event_name":"PreToolUse","tool_name":"Write"}' | python .claude/hooks/log-tool.py
+'{"hook_event_name":"PreToolUse","tool_name":"DemoWrite"}' | python .claude/hooks/log-tool.py
 Get-Content .claude/hooks/events.jsonl
 ```
 
-接着在 Claude Code 输入 `/hooks`，确认 `PreToolUse` 显示一个 Hook；再请 Claude 在示例仓库创建 `hook-demo.txt`。最后一行应包含 `"hook_event_name": "PreToolUse"` 和 `"tool_name": "Write"`。
+macOS／Linux 可改用
+
+```bash
+echo '{"hook_event_name":"PreToolUse","tool_name":"DemoWrite"}' | python3 .claude/hooks/log-tool.py
+cat .claude/hooks/events.jsonl
+```
+
+确认记录里有 `DemoWrite`，再用 `/hooks` 检查设置是否加载。粘贴这道题的请求后，对照记录和文件。
 
 - Hook 可以是 shell command、HTTP endpoint、prompt、agent 或 MCP tool；并非每种 event 都支持每种 handler。
 - `PreToolUse` 的 exit code `2` 可以拦截 tool call，但它对所有 event 的效果并不相同；应查官方 event matrix。
 - 本示例只记录 event 和 tool 名称，不保存完整 prompt、tool input、token 或秘密值；exit code `0` 表示不拦截。
-- 成功条件：假数据测试和一次真实 `Write` 都新增一行，且日志中没有 prompt 或文件内容。
+- 找不到 `Write` 就还没验证真正的请求。确认记录里没有提示词或文件内容。
 
 </details>
 
+**Track A** 做完前三题，接着看 [5.1–5.4](#track-a-start)。练习 4、5 想试再做。
+
 ### 练习 4：连接受限的 MCP server
 
-先核对这个 MCP server 可操作的文件夹与工具。这些限制只管它；Claude 的其他工具仍按各自权限运行。
+这题可以留到 A3。讲义搬到另一个服务时，先问清楚它能读哪里。其他工具的权限要分开设。
 
 ```text
-我要连接一个 filesystem MCP server。请先解释它能看到哪个目录、有哪些 tools、如何移除，然后等我批准；不要直接安装。
+我想用 MCP 连接文件服务。
+哪些文件夹能读？能写吗？
+有哪些工具？怎么移除？
+先说明，等我确认，先别安装。
 ```
 
 <details markdown="1">
 <summary>展开练习 4 与 MCP 2026 补充</summary>
 
-1. 创建一个只放虚构数据的文件夹。
-2. 按 [Claude Code MCP 文档](https://code.claude.com/docs/en/mcp) 添加 filesystem server，scope 只指向该文件夹。
-3. 先列出 tools，再读取一个假文件，最后移除 server。
-4. 成功条件：读取指定文件夹成功；请求读取外部路径时失败。
+1. 准备两份假讲义。一份放在指定文件夹，另一份放在旁边的文件夹。先确认两份都在。
+2. 按 [Claude Code MCP 文件](https://code.claude.com/docs/en/mcp) 连接。依 [A3 的文件测试](../tracks/cli/A3-cli-production.zh-Hans.md#cli-9) 分别限制目录和写入。
+3. 确认只开了读取工具。用同一个服务分别读两份假讲义，别换工具。
+4. 指定的那份应能读到，另一份应被拒绝。结果不符就停。测完移除服务。
 
 MCP 的三项核心抽象：**Tools** 是模型可调用的动作，**Resources** 是可读数据，**Prompts** 是 server 提供的 prompt 模板。多数入门 server 先使用 Tools。
 
-`2026-07-28` 规范将核心改为 stateless request/response，移除 `initialize`/`initialized` 和 `Mcp-Session-Id`，并用 MRTR 处理需要补充信息的多轮请求。这是 SDK/server 作者才需深入的迁移内容；连接现成 server 的读者先确认 host 与 server 支持同一版本即可。
+`2026-07-28` 规范将核心改为 stateless request/response，移除 `initialize`/`notifications/initialized` 和 `Mcp-Session-Id`，并用 MRTR 处理需要补充信息的多轮请求。这是 SDK/server 作者才需深入的迁移内容；连接现成 server 的读者先确认 host 与 server 支持同一版本即可。
 
 </details>
 
 ### 练习 5：用 Subagent 做只读检查
 
-完成后，大量搜索会留在独立 context，主对话只收到摘要。
+一页说明自己看就好。文档多了，可以请另一个助手找测试方法。回到前两题的文件夹，按下面的步骤设置只读助手 `docs-finder`，用原来的三行说明试一次。
 
 ```text
-Use the Explore subagent to find where tests are documented. Read only. Return the three most useful file paths and one sentence for each.
+请让 docs-finder 来查。
+只读 README.md，找测试方法。
+有写就附行号，没有就说没找到。
+不修改文件，不运行命令。
 ```
+
+三行里都没写测试方法。看看 `Agent` 工具记录，确认是谁查的。没看到分工记录，就还不能确定有交给它。
 
 <details markdown="1">
 <summary>展开练习 5 与自定义 Subagent 示例</summary>
 
 Claude Code 内置的主要 Subagent 是 `Explore`、`Plan` 和 `general-purpose`。其他名称可能来自 plugin、组织设置或你自己的 `.claude/agents/<name>.md`，不要假设每台机器都有。
 
+需要自定义助手时，把这段保存为 `.claude/agents/docs-finder.md`，重新打开对话。请它接手前先核对工具和读取范围。
+
 ```markdown
 ---
 name: docs-finder
-description: Find documentation related to a named feature and return file paths. Use for read-only documentation discovery.
+maxTurns: 4
+description: Read documentation and cite evidence.
 tools: Read, Glob, Grep
 model: haiku
 ---
 
-Search only. Return up to five file paths with one-sentence reasons. Do not edit files or run shell commands.
+Read only named files.
+Cite lines or say no match.
+Report access errors.
+No edits or commands.
 ```
 
-Subagent 由现行 `Agent` tool 派遣。它有独立的 context 与权限设置，接收一份自足任务，最后向主对话交回摘要。小问题、需要频繁来回或高度共享 context 的工作，留在主对话更简单。
+Claude Code 通过 `Agent` 工具把任务交给 Subagent。它有自己的对话上下文和权限设置，所以要一次说清楚任务和必要的背景。完成后，它会把摘要发回主对话。简单的问题、需要反复讨论的事，或必须参考大段对话的任务，留在主对话里处理更方便。
 
 </details>
 
 ## 先看 5.1–5.7 怎样连在一起
 
-这张图整理各组件的关系，不是安装顺序。先读上面的粗体定义，再用图找 context、动作、检查、隔离与打包的边界。
+图上的箭头表示数据怎么传，跟安装顺序无关。从中间的 **Agent loop** 开始，沿着两条绿色箭头看。助手通过 MCP 请求外部数据，读完返回结果，再决定要不要继续。左下角的 Hook 可以记录这次请求。要确认文件有没有改过，还得对比内容。
 
 ![Claude Code 5.1–5.7 关系图：CLAUDE.md 与 Skill 提供 context，Agent loop 通过 MCP 使用外部工具，Hook 按事件检查，Subagent 与 Worktree 分别隔离 context 和文件，Plugin 只负责打包](../resources/diagrams/claude-code-system-flow.zh-Hans.png)
+
+<a id="track-a-start"></a>
 
 ## 5.1 — Claude Code 基础
 
 <a id="-claudemd-设计-prompts依-5-原则"></a>
 
-本节成果：你能安全开始工作，并知道“配置”与“指示”不是一回事。
+小安把“只读、不改”写在 `CLAUDE.md` 里，提醒助手。要确保它无法写入，还得在工具设置里关掉写入权限。
 
 <details markdown="1">
 <summary>展开 5.1：安装、CLAUDE.md、Skills 兼容层与配置位置</summary>
 
-Claude Code 可在 CLI、Desktop、VS Code 与 JetBrains 等 surface 使用。它能操作文件和工具，但仍受 permission、sandbox、Hook 与组织策略限制；“能执行 shell”不等于“应授予全部权限”。
+你可以在 CLI、Desktop、VS Code 或 JetBrains 中使用 Claude Code。它能读写哪些文件、使用哪些工具，取决于权限、沙箱、Hook 和组织策略。即使它能执行 shell 命令，也只给它这次任务需要的权限。
 
 <div align="center" markdown="1">
 
@@ -317,13 +401,13 @@ Claude Code 可在 CLI、Desktop、VS Code 与 JetBrains 等 surface 使用。�
 | Managed | 操作系统的管理路径 | 组织策略 |
 | User | `~/.claude/CLAUDE.md` | 个人跨项目偏好 |
 | Project | `./CLAUDE.md` 或 `./.claude/CLAUDE.md` | 团队共享规则 |
-| Local | `./CLAUDE.local.md` | 不提交 Git 的本地配置 |
+| Local | `./CLAUDE.local.md` | 个人设置。要留在本机，先把文件名加进 `.gitignore` |
 
 </div>
 
 `.claude/rules/*.md` 可按 `paths` 延后加载；`.claude/skills/<name>/SKILL.md` 是按需知识或流程。旧 `.claude/commands/*.md` 仍可生成 slash command，但新内容优先教 Skills。
 
-常用入口以现行 [Commands reference](https://code.claude.com/docs/en/commands) 为准。第一次只记 `/help`、`/model`、`/permissions`、`/memory`、`/agents` 与 `/cost`；功能会更新，不要把固定“十大命令”当长期标准。
+常用入口以现行 [Commands reference](https://code.claude.com/docs/en/commands) 为准。第一次只记 `/help`、`/model`、`/permissions`、`/memory`、`/agents` 与 `/usage`；功能会更新，不要把固定“十大命令”当长期标准。
 
 </details>
 
@@ -331,7 +415,7 @@ Claude Code 可在 CLI、Desktop、VS Code 与 JetBrains 等 surface 使用。�
 
 <a id="52--mcpmodel-context-protocol-基础"></a>
 
-本节成果：你能用“通用插座”解释 MCP，也能说出 Tool Use 与 MCP 的区别。
+**Tool Use（使用工具）** 是让助手实际做一件事。内建工具能查讲义链接就够了。数据放在别的服务，才考虑用 MCP 这个共用接头。
 
 **连接 MCP 前先问五件事**
 
@@ -362,7 +446,7 @@ Claude Code 可在 CLI、Desktop、VS Code 与 JetBrains 等 surface 使用。�
 <a id="53--skillsclaude-code-的行为层-claude-code-生态最关键的一层"></a>
 <a id="-skillmd-设计-prompts含-skill-creator-替代"></a>
 
-本节成果：你能写出短小、可触发、可验证的 `SKILL.md`。
+检查讲义链接时，像 A2 那样找文件。检查同学能不能照着做，才用 `/readme-check`。换成查天气呢？看看[工具调用助教](../examples/stage-5/tool-calling-tutor/README.zh-Hans.md)的 `SKILL.md`。模型没查就报出台北气温时，用它找原因。只改错字时就用不到。
 
 **添加别人的 Skill 前**：先打开 `SKILL.md` 和附带的脚本。看它会请 AI 做什么、需要哪些权限，以及有没有把数据发出去的步骤。先在没有私人文件和正式账号的测试环境，用示例数据试。
 
@@ -392,7 +476,7 @@ Skill 的 description 像索引卡标题：应写清“何时使用”，不能�
 
 ## 5.4 — Plugins 与 Marketplaces
 
-本节成果：你能说明“Plugin 是一盒组件，Marketplace 是摆放许多盒子的目录”。
+同学只想检查说明，给他检查过的卡片和示例就够了。别把密钥或私人设置一起传出去。多张卡和工具可以打包成 **Plugin**，到 **Marketplace** 目录就能找软件包。
 
 <details markdown="1">
 <summary>展开 5.4：plugin 结构、安装、共享与供应链安全</summary>
@@ -412,12 +496,18 @@ my-plugin/
 
 </details>
 
+**Track A** 读到这里，先做[自我检查](#track-a-check)。5.5–5.8 留到需要时再读。
+
+<a id="track-b-start"></a>
+
 ## 5.5 — Subagents：隔离大段工作
 
 <a id="55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能"></a>
 <a id="可派遣的-subagent-有哪些"></a>
 
-本节成果：你能判断何时需要独立 context，写出一份自足的 delegation brief，并在派出前检查工具、权限模式和回合上限。
+**从 Stage 4 接着读**　写台北旅游简介时，你可以请另一个助手查资料，自己留在原本的对话里写稿。这个分头工作的助手叫 **Subagent**。想先看其他名词，回到[核心词表](#stage5-terms)。
+
+交代任务时，说清楚要查哪里、带回什么、何时停。例如“只读这两份景点介绍，列出开放时间和出处。找不到就停，别猜，也不要发布。”
 
 ### 派 Subagent 前的三个检查
 
@@ -513,7 +603,9 @@ maxTurns: 10
 
 </div>
 
-自定义 Subagent 的 `description` 是路由提示，不是代码层的 `if`。prompt 应自足，明确任务、范围、工具、输出和停止条件。工具和回合上限也要写进设置，见上方的三个检查。现行官方还支持 `skills`、`mcpServers`、permissions、hooks 与 `isolation: worktree` 等设置；只在确有需要时添加。
+自定义 Subagent 的 `description` 是分配工作的提示，无法强制分配。假设接手的人没看过这段对话，只看这张任务卡，他知道要做什么、能动哪些文件、能用哪些工具、要交什么、何时该停吗？
+
+按上面三项检查，在设置里限制工具和轮数。需要时再加 `skills`、`mcpServers`、permissions、hooks 或 `isolation: worktree`。
 
 多开代理会增加 token、延迟与集成工作。不要声称固定倍数；应按任务、模型和用量记录实测。
 
@@ -525,7 +617,7 @@ maxTurns: 10
 
 <a id="56--dynamic-workflows让-claude-自己写出-workflow-opus-48-新机制"></a>
 
-本节成果：你能分清“谁协调工作”与“谁隔离文件”。
+两个助手只查资料，各自读完再回报就好。如果两边都要改同一份旅游简介，给它们各一个 **Worktree**，让它们分开改。最后由你比对两份草稿，决定留下哪一版。
 
 <details markdown="1">
 <summary>展开 5.6：Subagent、agent view、agent teams、Dynamic workflows、Worktree 与 /batch</summary>
@@ -543,7 +635,7 @@ maxTurns: 10
 
 </div>
 
-Worktree 解决“不要改同一份文件”；Subagent/team 解决“谁做哪件事”。两者可一起使用，但不是同一功能。Agent teams 不会自动为每个 teammate 建 Worktree，所以仍要清楚划分文件 ownership。
+用 Subagent 或团队分工时，先说好谁负责哪些文件。如果几个助手都要改同一份文件，可以用 Worktree 让它们各改一份副本。Agent teams 不会自动为每位成员创建 Worktree。
 
 **Dynamic workflows** 会把计划放进可读的 JavaScript 脚本，而不是绑定到某个特定 Claude 模型；用 `/workflows` 查看进度。现行官方文件列出付费方案、API、Bedrock、Google Cloud Agent Platform 与 Foundry，但没有声明一个通用最低版本；Pro 需从 `/config` 的对应项目开启。
 
@@ -555,9 +647,9 @@ Worktree 解决“不要改同一份文件”；Subagent/team 解决“谁做哪
 
 Anthropic 的 [Code Review](https://code.claude.com/docs/en/code-review) 可读 GitHub PR 的差异和相关代码，留下意见。[REVIEW.md](https://code.claude.com/docs/en/code-review-customize) 可以写清楚要检查什么。测试仍由 CI 或人运行。
 
-[Claude Ship（Beta）](https://claude.com/resources/articles/introducing-claude-ship) 把这几件事接起来：
+[Claude Ship](https://claude.com/resources/articles/introducing-claude-ship) 把审查、修复和批准串在一起。
 
-- **Code Review** 找问题、留下证据。
+- **Code Review** 已正式推出，负责找问题并留下证据。
 - **PR Steward（Beta）** 处理 CI 失败、合并冲突或审查意见，可能推送修复。
 - **Claude Approvals（Beta）** 按团队政策批准或交给人。能否合并由仓库规则与权限决定。
 
@@ -569,7 +661,7 @@ Anthropic 的 [Code Review](https://code.claude.com/docs/en/code-review) 可读 
 
 <a id="57--claude-code-source-解剖reference-harness-implementation-track-b-必看"></a>
 
-本节成果：你能画出“读取 context → 模型决定 → 工具执行 → 结果返回 → 再决定”的 loop。
+助手读景点介绍，发现少了开放时间，就决定再查一次。每次做一步、看结果、再决定下一步，叫作 **Agent loop**。两份资料都查完还没有答案，就停下来标“待确认”。
 
 <details markdown="1">
 <summary>展开 5.7：官方 agent loop 阅读题</summary>
@@ -592,7 +684,7 @@ Anthropic 的 [Code Review](https://code.claude.com/docs/en/code-review) 可读 
 
 <a id="58--sdk把-claude-code-拆开来自己组-track-b-可选production-才需要"></a>
 
-本节成果：你能判断 CLI 已够用，还是确实需要把代理嵌入程序。
+偶尔查一份简介，在终端下命令就够了。想让同学在网站上按“检查简介”就得到结果，再用 **Claude Agent SDK** 把这项工作接进程序。
 
 <details markdown="1">
 <summary>展开 5.8：Python quickstart、provider 与安全 hosting</summary>
@@ -620,7 +712,9 @@ async def main() -> None:
 asyncio.run(main())
 ```
 
-安装包是 `claude-agent-sdk`／`@anthropic-ai/claude-agent-sdk`；旧 `claude-code-sdk` 名称已经迁移。SDK 支持 Anthropic API，也有 Bedrock、Vertex AI 与 Foundry 的官方认证路径。
+示例中的 `allowed_tools` 会预先批准 `Read` 和 `Glob`。其他工具仍可能可用，请另设工具清单和文件权限。
+
+安装包是 `claude-agent-sdk`／`@anthropic-ai/claude-agent-sdk`；旧 `claude-code-sdk` 名称已经迁移。SDK 支持 Anthropic API，也有 Bedrock、Claude Platform on AWS、Google Cloud Agent Platform 与 Foundry 的官方认证路径。
 
 SDK 会执行命令并保存 session state，不能把它当普通 stateless text API。上线前应实施容器／sandbox、network control、credential isolation、resource limits、audit log 与人工批准；先读 [Hosting](https://code.claude.com/docs/en/agent-sdk/hosting) 与 secure deployment 文档。
 
@@ -632,69 +726,79 @@ SDK 会执行命令并保存 session state，不能把它当普通 stateless tex
 
 **本章先做这个：** [`tool-calling-tutor`](../examples/stage-5/tool-calling-tutor/README.zh-Hans.md) ⭐⭐⭐⭐⭐ — 它是仓库内可直接照着做的 Skill 示例。要查看 Claude Code 本身的版本与问题，再看 [`anthropics/claude-code`](https://github.com/anthropics/claude-code) ⭐⭐⭐⭐⭐。
 
+<div class="reader-resource-catalog" role="region" tabindex="0" aria-label="精选项目与学习资源" data-stage-projects="true">
 <table align="center">
 <thead><tr><th scope="col">主题</th><th scope="col">资源</th><th scope="col">评分</th><th scope="col">适合谁／读什么</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Claude Code 基础</th><td><a href="https://github.com/anthropics/claude-code">claude-code</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>跟踪官方 releases、issues 与现行功能。</td></tr>
-<tr><td><a href="https://code.claude.com/docs/en/overview">Claude Code 官方文档</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>设置、权限与命令问题的第一来源。</td></tr>
-<tr><td><a href="https://github.com/hesreallyhim/awesome-claude-code">awesome-claude-code</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>完成官方 quickstart 后探索社区扩展。</td></tr>
-<tr><td><a href="https://github.com/KimYx0207/AI-Coding-Guide-Zh">AI-Coding-Guide-Zh</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>适合想配合简体中文逐步导读的读者。</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Claude Code 基础</th><td><a href="https://github.com/anthropics/claude-code">claude-code</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>跟踪官方 releases、issues 与现行功能。</td></tr>
+<tr><td><a href="https://code.claude.com/docs/en/overview">Claude Code 官方文档</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>设置、权限与命令问题的第一来源。</td></tr>
+<tr><td><a href="https://github.com/hesreallyhim/awesome-claude-code">awesome-claude-code</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>完成官方 quickstart 后探索社区扩展。</td></tr>
+<tr><td><a href="https://github.com/KimYx0207/AI-Coding-Guide-Zh">AI-Coding-Guide-Zh</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>适合想配合简体中文逐步导读的读者。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="8" align="center" valign="middle">MCP</th><td><a href="https://github.com/modelcontextprotocol/servers">servers</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>官方 reference implementations；用于读协议，不是生产保证。</td></tr>
-<tr><td><a href="https://github.com/modelcontextprotocol/python-sdk">python-sdk</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>用 Python 写 client/server，先对照现行 spec revision。</td></tr>
-<tr><td><a href="https://github.com/modelcontextprotocol/typescript-sdk">typescript-sdk</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>TypeScript 路线的官方 SDK。</td></tr>
-<tr><td><a href="https://github.com/wong2/awesome-mcp-servers">awesome-mcp-servers</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>写 server 前先找现成选项；逐个审查 publisher 与权限。</td></tr>
-<tr><td><a href="https://github.com/punkpeye/awesome-mcp-servers">awesome-mcp-servers</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>用不同分类交叉找 server；收录不是安全背书。</td></tr>
-<tr><td><a href="https://github.com/github/github-mcp-server">github-mcp-server</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>阅读大型官方 MCP server 的工具与权限设计。</td></tr>
-<tr><td><a href="https://github.com/21st-dev/magic-mcp">magic-mcp</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>生成 UI 的非平凡 MCP 案例；使用前另查 license 与维护状态。</td></tr>
-<tr><td><a href="https://github.com/yamadashy/repomix">repomix</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>学习仓库打包、敏感数据过滤与 MCP mode 的边界。</td></tr>
+<tr><th scope="rowgroup" rowspan="8" align="center" valign="middle">MCP</th><td><a href="https://github.com/modelcontextprotocol/servers">servers</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>官方 reference implementations；用于读协议，不是生产保证。</td></tr>
+<tr><td><a href="https://github.com/modelcontextprotocol/python-sdk">python-sdk</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>用 Python 写 client/server，先对照现行 spec revision。</td></tr>
+<tr><td><a href="https://github.com/modelcontextprotocol/typescript-sdk">typescript-sdk</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>TypeScript 路线的官方 SDK。</td></tr>
+<tr><td><a href="https://github.com/wong2/awesome-mcp-servers">awesome-mcp-servers</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>写 server 前先找现成选项；逐个审查 publisher 与权限。</td></tr>
+<tr><td><a href="https://github.com/punkpeye/awesome-mcp-servers">awesome-mcp-servers</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>用不同分类交叉找 server；收录不是安全背书。</td></tr>
+<tr><td><a href="https://github.com/github/github-mcp-server">github-mcp-server</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>阅读大型官方 MCP server 的工具与权限设计。</td></tr>
+<tr><td><a href="https://github.com/21st-dev/magic-mcp">magic-mcp</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>看助手怎么通过 MCP 生成网页组件。使用前先查许可条款和最近的维护记录。</td></tr>
+<tr><td><a href="https://github.com/yamadashy/repomix">repomix</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>学习仓库打包、敏感数据过滤与 MCP mode 的边界。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="8" align="center" valign="middle">Skills</th><td><a href="https://github.com/anthropics/skills">skills</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>官方模板、规范与文档处理 Skills；写自己的 Skill 前先读。</td></tr>
-<tr><td><a href="https://github.com/anthropics/claude-code">claude-code</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>跟踪 Claude Code 对 Skills 的现行支持。</td></tr>
-<tr><td><a href="https://github.com/mattpocock/skills">skills</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>观察短小、任务导向的社区 Skill 写法。</td></tr>
-<tr><td><a href="https://github.com/obra/superpowers">superpowers</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>学习 TDD、debugging 与 plan 类 Skills 的组合。</td></tr>
-<tr><td><a href="https://github.com/wshobson/agents">agents</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>看 Skills 与 Subagents 如何分工；不要照搬权限。</td></tr>
-<tr><td><a href="https://github.com/travisvn/awesome-claude-skills">awesome-claude-skills</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>社区 Skill 入口，安装前逐项审查。</td></tr>
-<tr><td><a href="https://github.com/VoltAgent/awesome-agent-skills">awesome-agent-skills</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>比较多家工具对 Agent Skills 的兼容范围。</td></tr>
-<tr><td><a href="https://github.com/alirezarezvani/claude-skills">claude-skills</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>寻找领域案例；当作案例库，不是官方标准。</td></tr>
+<tr><th scope="rowgroup" rowspan="8" align="center" valign="middle">Skills</th><td><a href="https://github.com/anthropics/skills">skills</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>官方模板、规范与文档处理 Skills；写自己的 Skill 前先读。</td></tr>
+<tr><td><a href="https://github.com/anthropics/claude-code">claude-code</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>跟踪 Claude Code 对 Skills 的现行支持。</td></tr>
+<tr><td><a href="https://github.com/mattpocock/skills">skills</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>观察短小、任务导向的社区 Skill 写法。</td></tr>
+<tr><td><a href="https://github.com/obra/superpowers">superpowers</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>学习 TDD、debugging 与 plan 类 Skills 的组合。</td></tr>
+<tr><td><a href="https://github.com/wshobson/agents">agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>看 Skills 与 Subagents 如何分工；不要照搬权限。</td></tr>
+<tr><td><a href="https://github.com/travisvn/awesome-claude-skills">awesome-claude-skills</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>社区 Skill 入口，安装前逐项审查。</td></tr>
+<tr><td><a href="https://github.com/VoltAgent/claude-code-skills">claude-code-skills</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>比较多家工具对 Agent Skills 的兼容范围。</td></tr>
+<tr><td><a href="https://github.com/alirezarezvani/claude-skills">claude-skills</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>寻找领域案例；当作案例库，不是官方标准。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">Plugins／Marketplaces</th><td><a href="https://github.com/anthropics/claude-plugins-official">claude-plugins-official</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>官方 plugin 与 marketplace 结构的第一范本。</td></tr>
-<tr><td><a href="https://github.com/anthropics/knowledge-work-plugins">knowledge-work-plugins</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>看多领域 bundles 如何分工与打包。</td></tr>
-<tr><td><a href="https://github.com/obra/superpowers-marketplace">superpowers-marketplace</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>学习只负责策展、plugin 放在外部仓库的最小 marketplace。</td></tr>
-<tr><td><a href="https://github.com/trailofbits/skills-curated">skills-curated</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>观察 marketplace 如何加入人工安全审查与信任说明。</td></tr>
-<tr><td><a href="https://github.com/rohitg00/awesome-claude-code-toolkit">awesome-claude-code-toolkit</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>探索 agents、skills、hooks 与 templates 的社区入口。</td></tr>
-<tr><td><a href="https://github.com/anthropics/life-sciences">life-sciences</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>读单领域 marketplace 的结构；内容偏生命科学。</td></tr>
-<tr><td><a href="https://github.com/anthropics/claude-for-legal">claude-for-legal</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>看大型 vertical suite 的 Skills、Agents、MCP 与责任边界。</td></tr>
+<tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">Plugins／Marketplaces</th><td><a href="https://github.com/anthropics/claude-plugins-official">claude-plugins-official</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>官方 plugin 与 marketplace 结构的第一范本。</td></tr>
+<tr><td><a href="https://github.com/anthropics/knowledge-work-plugins">knowledge-work-plugins</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>看多领域 bundles 如何分工与打包。</td></tr>
+<tr><td><a href="https://github.com/obra/superpowers-marketplace">superpowers-marketplace</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>学习只负责策展、plugin 放在外部仓库的最小 marketplace。</td></tr>
+<tr><td><a href="https://github.com/trailofbits/skills-curated">skills-curated</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>观察 marketplace 如何加入人工安全审查与信任说明。</td></tr>
+<tr><td><a href="https://github.com/rohitg00/awesome-claude-code-toolkit">awesome-claude-code-toolkit</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>探索 agents、skills、hooks 与 templates 的社区入口。</td></tr>
+<tr><td><a href="https://github.com/anthropics/life-sciences">life-sciences</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>读单领域 marketplace 的结构；内容偏生命科学。</td></tr>
+<tr><td><a href="https://github.com/anthropics/claude-for-legal">claude-for-legal</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>看大型 vertical suite 的 Skills、Agents、MCP 与责任边界。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Subagents</th><td><a href="https://github.com/anthropics/claude-cookbooks">claude-cookbooks</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>阅读官方 tool-use 与 orchestration notebooks。</td></tr>
-<tr><td><a href="https://github.com/wshobson/agents">agents</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>看大量 agent 定义的命名与分工；先从少量文件开始。</td></tr>
-<tr><td><a href="https://github.com/obra/superpowers">superpowers</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>比较何时用 Skill、何时隔离成 worker。</td></tr>
-<tr><td><a href="https://github.com/anthropics/claude-plugins-official">claude-plugins-official</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>看 Plugin 如何打包 Agents。</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Subagents</th><td><a href="https://github.com/anthropics/claude-cookbooks">claude-cookbooks</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>阅读官方 tool-use 与 orchestration notebooks。</td></tr>
+<tr><td><a href="https://github.com/wshobson/agents">agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>看大量 agent 定义的命名与分工；先从少量文件开始。</td></tr>
+<tr><td><a href="https://github.com/obra/superpowers">superpowers</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>比较何时用 Skill、何时隔离成 worker。</td></tr>
+<tr><td><a href="https://github.com/anthropics/claude-plugins-official">claude-plugins-official</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>看 Plugin 如何打包 Agents。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Agent loop／SDK</th><td><a href="https://github.com/anthropics/claude-agent-sdk-python">claude-agent-sdk-python</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Python SDK client、message types 与 options；不是完整 runtime source。</td></tr>
-<tr><td><a href="https://github.com/ZhangHanDong/harness-engineering-from-cc-to-ai-coding">harness-engineering-from-cc-to-ai-coding</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>中文 harness 解读；事实仍需与官方文档核对。</td></tr>
-<tr><td><a href="https://github.com/ai-boost/awesome-harness-engineering">awesome-harness-engineering</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>扩展到 eval、memory、observability 与 runtime 资源。</td></tr>
-<tr><td><a href="https://github.com/wshobson/agents">agents</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>从实际 Agent 定义观察 harness 的可读性与权限表面。</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Agent loop／SDK</th><td><a href="https://github.com/anthropics/claude-agent-sdk-python">claude-agent-sdk-python</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Python SDK client、message types 与 options；不是完整 runtime source。</td></tr>
+<tr><td><a href="https://github.com/ZhangHanDong/harness-engineering-from-cc-to-ai-coding">harness-engineering-from-cc-to-ai-coding</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>中文 harness 解读；事实仍需与官方文档核对。</td></tr>
+<tr><td><a href="https://github.com/ai-boost/awesome-harness-engineering">awesome-harness-engineering</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>扩展到 eval、memory、observability 与 runtime 资源。</td></tr>
+<tr><td><a href="https://github.com/wshobson/agents">agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>从实际 Agent 定义观察 harness 的可读性与权限范围。</td></tr>
 </tbody>
 </table>
+</div>
 
-<small>资料查核：2026-08-29 UTC</small>
+<small>资料查核：2026-12-16 UTC</small>
 
 <a id="-进入-stage-6-前的自我检查"></a>
 
+<a id="track-a-check"></a>
+
 ## ✅ 进入下一站前的自我检查
 
-你能否：
+**Track A 先看这两项。**
 
-- [ ] 用一句话分清 `CLAUDE.md`、Skill、MCP、Hook、Plugin 和 Subagent？
-- [ ] 完成至少前三题，且没有把陌生 script 或高权限 token 直接交给代理？
-- [ ] 说明 Subagent 和 Worktree 解决的是两个不同问题？
-- [ ] 说明 Claude Code、OpenRouter、OpenCode／Pi 与 Ollama 各是哪一类工具？
-- [ ] 判断自己的需求是“使用 CLI”还是“确实需要 Agent SDK”？
+- [ ] 不给同学看对话，他也能用卡片看出说明少了运行示例。我能分清规则、Skill 和 Hook 各帮了什么忙。
+- [ ] 我会比对请求记录和文件，也知道何时才需要 MCP 或 Plugin。
 
-如果可以，按你的路线前进：**Track A** 前往 [A3 — 安全的团队流程](../tracks/cli/A3-cli-production.zh-Hans.md)；**Track B** 前往 [Stage 6 — Memory & RAG](06-memory-rag.zh-Hans.md)。如果还不行，回到“一张表先选对组件”，只重做你分不清的那一行。
+到 [A3](../tracks/cli/A3-cli-production.zh-Hans.md) 试试看。讲义每次更新，能不能在分享前就找出打不开的链接？
+
+**Track B 用旅游简介试试看。**
+
+- [ ] 要分头查资料或分开修改文件时，能选对 Subagent 或 Worktree。
+- [ ] 我能指出景点开放时间的来源。两份介绍说法不同时，助手应该先停下来，请人确认。
+- [ ] 能分清编程助手、转送请求的服务和在本机跑模型的工具。
+- [ ] 能说出什么时候用终端就够了，什么时候才需要 SDK。
+
+景点介绍有几百份，每次都要从头翻吗？到 [Stage 6 — Memory & RAG](06-memory-rag.zh-Hans.md) 学怎么找出相关段落，并决定哪些信息值得留下来。

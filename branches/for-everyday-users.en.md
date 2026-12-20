@@ -2,37 +2,35 @@
 
 > [繁體中文](./for-everyday-users.md) | [简体中文](./for-everyday-users.zh-Hans.md) | **English**
 
-> [← Back to the main route](../README.en.md) · You do not need to code or finish the whole main route first.
+> [← Back to the main route](../README.en.md) · Start here. No coding or prior lessons needed.
 
 <!-- freshness: canonical=branches/for-everyday-users.md; verified_on=2026-08-29; scope=chat-apps,connectors,cli-agents,local-runtimes,privacy,project-status; max_age_days=90 -->
 
 <a id="use-cases-life-scenarios--how-ai-helps"></a>
 ## 📌 What this path helps you do
 
-This path teaches you to use AI as an assistant that makes the first draft. You give it the material and request; it makes a draft; you compare that draft with the original, fix it, and decide whether to use it.
+Your friend says “by Friday.” The assistant writes “Friday at 3 p.m.” Who added the time?
 
-You can start with the first exercise. Do not begin with real names, passwords, medical records, contracts, or company secrets.
+[Use a fictional message](#reminder-practice). Draft only. Do not paste real names, passwords, medical records, contracts, or company secrets.
 
 ## 🎯 Learning goals
 
-After this page, you can:
-
-1. State the job, usable material, and output format clearly.
-2. Tell a chat interface, **App／Connector**, **CLI Agent**, and local model runtime apart.
-3. Check permissions before connecting an account, opening files, or running commands.
-4. Compare an AI draft with the **Source** instead of treating fluent writing as a correct answer.
+1. Say what to do, which facts to use and how to reply.
+2. Choose chat, a connector, a CLI or a local model.
+3. Check permissions before granting access or running commands.
+4. Compare the draft with its **Source** and spot invented details.
 
 ## 🧩 Nine core terms
 
-- **Prompt**: the request you give AI. It is like a short job note that says what to do, what material it may use, and what the result should look like.
-- **Source**: the original text, image, or data that AI should follow. Return to it at the end; do not rely only on the model's memory.
-- **Private Data**: information you should not casually give away, such as passwords, ID numbers, unpublished company files, or another person's personal data.
-- **Hallucination**: AI can write something that sounds real even when it does not know the answer. Smooth writing is not proof.
-- **Human Review**: a person compares the draft with the Source item by item, fixes it, and then decides whether to use it.
-- **App／Connector**: a door from a chat service to Gmail, Drive, or another service. What it can do depends on the product and the permissions you grant.
-- **CLI Agent**: an assistant that works in a terminal. It may read or write files and run commands, so inspect its plan and diff before it acts.
-- **Local LLM／Runtime**: software that runs a model on your computer. A runtime runs the model; it is not the same thing as a chat app or CLI Agent.
-- **Approval Gate**: a stop where a person confirms before the system sends, edits files, or performs another high-impact action.
+- **Prompt** — Your note to the assistant. Give the task, sources and format.
+- **Source** — The message, picture or data you check the answer against.
+- **Private Data** — Passwords, ID numbers, internal files or other people’s details.
+- **Hallucination** — A claim that sounds real but lacks evidence. For example, “Friday” becomes “Friday at 3 pm.”
+- **Human Review** — You check each fact, correct mistakes and decide what to use.
+- **App／Connector** — Paste a message into a chat app to draft a reply. To search Gmail or Drive, connect the service and limit access. Some products call connectors apps.
+- A **command-line interface (CLI)** accepts typed commands. A **CLI Agent** can run them and edit files. Limit access to read-only before reviewing its plan.
+- A **large language model (LLM)** can run on your computer. In **Local LLM／Runtime**, the model answers questions and the runtime runs it.
+- **Approval Gate** — The tool waits for your OK before actions like sending mail or editing files.
 
 <!-- connector-safety:start -->
 **Before connecting an account, ask four questions:**
@@ -43,41 +41,51 @@ After this page, you can:
 4. **How do I take it back?** Find how to stop the task, revoke the connection, and delete stored data.
 <!-- connector-safety:end -->
 
+<a id="reminder-practice"></a>
 ## 🛠 First exercise: turn a fictional message into a checkable reminder
 
-This exercise uses **fictional** data only. Copy the whole block into the chat tool you already use:
+Paste this **fictional** message into your usual assistant. Leave your calendar disconnected.
 
 ```text
 Source message:
-"An said she will give the poster draft to May by Friday. The event date is September 12. The message does not give a delivery time."
+An will give May
+the poster draft
+by Friday.
+Event: September 12.
 
-Write a short reminder. Use only facts in the source message. Do not guess.
-Output:
+Write a reminder.
+Use only facts in the
+source message.
+Do not guess.
+Do not send it.
+
 1. Draft
 2. Facts copied
 3. Needs confirmation
-
-Do not send this message for me.
 ```
 
-Then check three things yourself:
+**Check the message.** An owes May a poster draft by Friday. The event is September 12. No time? Ask first.
 
-1. Can you find every item under `Facts copied` in the Source?
-2. Is the missing delivery time under `Needs confirmation`?
-3. Did the tool only make a Draft, without sending it?
+Facts match, no time guessed, and nothing sent? You’re done. Try “next week, date pending” instead. Does Friday slip back in?
+
+Over a dozen emails at once? [Have your assistant compare quotes, then check the weekly report](../CAPSTONE.en.md#track-a-project).
+
+Scheduling? [Compare two calendars](#agent-permissions). Editing? [Try a copy in A1](../tracks/cli/A1-cli-intro.en.md).
 
 <a id="where-to-start-4-tiers-by-how-hands-on-are-you"></a>
 <a id="tier-recommendations-for-everyday-users"></a>
-## 🚪 Choose one of four doors for the job
+<a id="-choose-one-of-four-doors-for-the-job"></a>
 
-**These four doors are not levels. Open only the door the job needs.** Most one-off tasks need only the first door; more tools do not automatically make a better result.
+## 🚪 Which tool should I use to draft a message, check a calendar or edit a file?
+
+**Pick the tool that fits the job.** A chat window is enough to draft a message. Give the assistant calendar access only if it needs to check your schedule.
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Chat and connector entry comparison">
 <table align="center">
-  <thead><tr><th>Door</th><th>Plain explanation</th><th>Good for</th><th>Before it acts</th></tr></thead>
+  <thead><tr><th>Tool</th><th>Uses and precautions</th></tr></thead>
   <tbody>
-    <tr><td><strong>Chat surface</strong></td><td>Open a conversation box and ask for a draft</td><td>Writing, explaining an article, or organizing public material</td><td>Remove Private Data and prepare a checkable Source</td></tr>
-    <tr><td><strong>App／Connector</strong></td><td>Open a door from chat to another service</td><td>Searching authorized mail, files, or calendars</td><td>Check read and write permissions; keep human confirmation for every write action</td></tr>
+    <tr><td><strong>Chat surface</strong></td><td>Draft a message, explain a passage or organize public information in chat. Remove private details before pasting and keep the original for comparison.</td></tr>
+    <tr><td><strong>App／Connector</strong></td><td>Search email, files or calendars. Grant access only to what you need. Require approval before changes or sending mail.</td></tr>
   </tbody>
 </table>
 </div>
@@ -85,32 +93,77 @@ Then check three things yourself:
 <a id="tier-2--cli-agents-advanced-users-willing-to-learn-the-command-line"></a>
 <div class="reader-route-table" role="region" tabindex="0" aria-label="CLI and local model entry comparison">
 <table align="center">
-  <thead><tr><th>Door</th><th>Plain explanation</th><th>Good for</th><th>Before it acts</th></tr></thead>
+  <thead><tr><th>Tool</th><th>Uses and precautions</th></tr></thead>
   <tbody>
-    <tr><td><strong>CLI Agent</strong></td><td>An assistant that works in a terminal</td><td>Repeated file organization or multi-step tasks</td><td>Limit the folder; inspect the preview／dry-run, command, and diff before approval</td></tr>
-    <tr><td><strong>Local LLM／Runtime</strong></td><td>The model runs on your own computer</td><td>Offline experiments or data you chose not to send to a cloud model</td><td>Choose a local model; cloud models, web search, and cloud features still use the network</td></tr>
+    <tr><td><strong>CLI Agent</strong></td><td>Organize files in a terminal. Start with read-only access to just the practice folder. Review commands and edits before approval.</td></tr>
+    <tr><td><strong>Local LLM／Runtime</strong></td><td>For offline work or to keep data on your computer, choose a local model. Cloud models, web search and other online features still use the internet.</td></tr>
   </tbody>
 </table>
 </div>
 
-If you only want to chat, you do not need a CLI Agent or local runtime. Go to [Track A1](../tracks/cli/A1-cli-intro.en.md) when you want the command line, or [Stage 1](../stages/01-llm-basics.en.md) when you want to understand models.
+Want to understand how models answer? See [Stage 1](../stages/01-llm-basics.en.md).
 
-## 🧑 Personal Agents: define the goal and boundaries first
+<a id="agent-permissions"></a>
+<a id="-personal-agents-define-the-goal-and-boundaries-first"></a>
+## <img class="course-symbol" src="../resources/ui/course/everyday-users.webp" width="28" height="28" alt=""> Personal Agents: define the goal and boundaries first
 
-<small>Personal Agent products checked: 2026-10-02 UTC; additions and re-verification: 2026-10-16 UTC.</small>
+A **Personal Agent** takes a goal and works through several steps. These products use a model to decide what to do next. Access depends on the tools and permissions.
 
-A **Personal Agent** can do multi-step work across tools after you give it a goal, like researching, drafting, and returning for approval. These products combine a model, tools, and permissions; a product name is not an underlying model name or a new upgrade level.
+Try [An and May’s fictional example](#reminder-practice) without connecting accounts.
 
-Messaging-based personal agents belong here too: look for ongoing personal context, everyday-tool access, and delegated tasks with follow-through. The table adds startup-origin Instinct, Tab, Tomo, and Poke; Poke has joined Cognition and is not listed as independent. Companionship chatbots, standalone reminders, and business workflow platforms do not necessarily fit this scope. See “Accounts, data, permissions, and cost” below for access and privacy details.
+```text
+Free on Thursday
+An 14:00–15:00
+May 14:30–16:00
+When are both free?
+Draft an invitation
+to discuss the poster.
+If no time fits, ask
+me. Don’t book a slot
+or send the invite.
+```
 
-Start with the fictional message above, without connecting accounts. When you need multiple tools, specify what the agent may read or change and when it must stop for your approval. Keep an **Approval Gate** before sending, publishing, deleting files, or paying; ongoing work still needs human review.
+**Check, then change one fact.** They can meet at 14:30–15:00. Now give May only 15:30–16:00. The assistant should ask for another day.
+
+It asked first and made no edits? [Compare quotes with your assistant](../CAPSTONE.en.md#track-a-project).
+
+On your phone, reuse one prompt for [two notices](../tracks/cli/A2-cli-workflow.en.md#cli-5). Stop after the second.
+
+**Optional · Connect your calendar**
+
+Check [calendar permissions](https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt). Use read-only access.
+
+Set an **Approval Gate** before sending, publishing, deleting or paying. A prompt alone can’t enforce it.
+
+Missing either setting? Stay disconnected. Paste the two fictional time slots and ask for a draft only.
 
 **Claude Duet** keeps working in the background. In Taiwan and other supported regions, it works on Pro, Max, Ultra, and enabled Team plans. Disconnecting an app **does not automatically delete memory**. Try fictional data first. ([Access and data limits](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet))
+
+<small>Personal Agent products checked 2026-10-02 UTC and 2026-10-16 UTC. Connector permissions checked 2026-12-15 UTC.</small>
+
+<a id="learn-from-source"></a>
+
+**Learn with your assistant.** GitHub hosts code and guides. A **repository (repo)** holds files and their history.
+
+In the [prompts.chat](https://github.com/f/prompts.chat) project guide (**README**), find the line naming ChatGPT and Claude. Paste it below this request.
+
+```text
+Ask me one question
+about this line.
+Wait for my answer.
+Quote the line. What
+did I get right?
+What lacks support?
+```
+
+It lists compatible assistants. Does it promise identical answers? No. Try a guide you want to learn next.
+
+Want a draft that sounds more like you? [Give the assistant a writing sample](../tracks/cli/A2-cli-workflow.en.md#style-practice) and see how closely it follows your style.
 
 <a id="required-reading"></a>
 ## 📖 Required reading
 
-Read these six short starting points. Together they explain how to ask, what a tool can connect to, and where data may go:
+Pick one first. Drafting? 1 or 2. Connecting apps? 3 or 4. Privacy or local setup? 5 or 6.
 
 1. [OpenAI — Prompt engineering best practices for ChatGPT](https://help.openai.com/en/articles/10032626-how-do-i-prompt-chatgpt-effectively): make the request and context clear.
 2. [Anthropic — Get started with Claude](https://support.claude.com/en/articles/8114491-get-started-with-claude): start with normal conversation and add constraints step by step.
@@ -199,11 +252,11 @@ Personal Agent product details (2026-10-16 UTC; document checks, not hands-on te
 
 A safe CLI Agent start:
 
-1. Put a few recoverable fictional files in a test folder.
-2. Ask for a read-only plan or preview／dry-run first.
-3. Limit read and write access to that folder.
-4. Inspect the command and diff before approving a small step.
-5. Review the result yourself. Do not start by letting it send mail, delete files, pay, push, or deploy.
+1. Put a few fictional files you can restore in a practice folder.
+2. Use the tool’s settings to give the assistant read-only access to that folder and nothing else. If you can’t set those limits, stop here and paste only fictional content into a chat instead.
+3. Ask for a dry run that lists which files it plans to change and how.
+4. Review the command and the proposed changes (diff) yourself. Approve just that step and grant only the access it needs.
+5. Check the result yourself. During practice, don’t let the assistant send mail, delete files, pay, push or deploy.
 
 Official boundaries:
 
@@ -223,29 +276,27 @@ Low-risk workflows you can add slowly:
 - **Language practice**: ask AI to be a conversation partner, correct only two errors at a time, and check the final explanation against your learning material.
 - **Weekly-note draft**: use only notes you are willing to place in the tool; list facts before writing the summary.
 - **Public article summary**: attach the original, ask each point to name its Source paragraph, and open the original yourself.
-- **Fictional file cleanup**: preview new filenames in a test folder and rename only after human approval.
+- **Fictional file cleanup** — Give the tool read-only access to the practice folder alone. Preview the new names and approve the rename only after checking them yourself.
 
 Common problems:
 
 - The answer invents missing facts: make the job smaller and say, “If it is unknown, put it under Needs confirmation.”
 - A connector cannot find data: check permissions in the original service, the plan, the workspace administrator, and the supported surface.
 - A local model is slow: try a smaller model; “it runs” does not mean “it answers correctly.”
-- You do not know which door to choose: do the first exercise in a Chat surface. Open another door only when you truly need external-service access, file changes, or offline work.
+- Not sure which tool to use? Try the first exercise in a chat window (Chat surface). Return to the table if you need calendar access, file edits or offline use.
 
 </details>
 
 <a id="community-notes"></a>
 ## ✅ Completion check and next stop
 
-- [ ] I can explain the difference between a Chat surface, App／Connector, CLI Agent, and Local LLM／Runtime.
-- [ ] I know AI can Hallucinate, so I return to the Source for Human Review.
-- [ ] I do not paste Private Data into a service whose data policy I do not understand.
-- [ ] I keep an Approval Gate before sending, editing files, running commands, or another high-impact action.
-- [ ] I can distinguish a Personal Agent product from a model and check access and shared-data boundaries.
-
-Choose your next stop by need:
+- [ ] I can choose chat, a connector, a CLI or a local model.
+- [ ] I can spot a made-up time by checking the source.
+- [ ] I know which private data to leave out.
+- [ ] I can require approval for edits and commands.
+- [ ] I can tell a product from its model and check access.
 
 - Write clearer prompts: continue to [Stage 2](../stages/02-prompt-engineering.en.md).
-- Use a CLI Agent safely: continue to [Track A1](../tracks/cli/A1-cli-intro.en.md).
+- Want to edit one line in a terminal and undo it? Continue to [Track A1](../tracks/cli/A1-cli-intro.en.md).
 - Distinguish Apps, Connectors, MCP, and automation: use the [knowledge-worker path](./for-knowledge-worker.en.md).
 - Help improve this path: read [CONTRIBUTING.en.md](../CONTRIBUTING.en.md).

@@ -4,14 +4,14 @@
 
 # Core Exercise: Put an Agent Behind FastAPI and Docker
 
-You will wrap one model call in two HTTP endpoints: `/health` says the service process is alive, while `/chat` accepts a question and returns an answer.
+The service exposes two HTTP endpoints. Use `/health` to check that the service is running and `/chat` to ask the model a question and get its answer.
 
 Pairs with Core Exercise 4 in [Stage 7 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable](../../../stages/07-multi-agent-production.en.md). Complete Eval, Observability, and Safe Execution first, then make the service available to others.
 
 ## 🎯 Learning goals
 
 - Use **Pydantic** to reject blank or oversized text and excessive `max_tokens`.
-- Separate **liveness** from real upstream readiness; the health check never calls a model.
+- When `/health` returns `ok`, the program is running (**liveness**). It never calls the model, so you still don’t know whether the service can handle real requests (**readiness**).
 - Reduce risk with a non-root container, loopback port, and read-only filesystem.
 
 ## Run the tests without starting a server
@@ -76,7 +76,7 @@ Set a `$1` provider spend limit first. Use returned input/output tokens for an e
 
 - **Endpoint**: one entry offered by a service, such as `POST /chat`.
 - **Schema validation**: checks input shape and limits first; invalid input receives 422.
-- **Liveness**: confirms the program is alive. This `/health` route performs only a cheap process check.
+- **Liveness** tells you the program is running. The `model` field in `/health` gives the configured model name.
 - **Request ID**: a tracking number for one request; logs store the ID, not the full prompt.
 - **Non-root container**: the process is not the container administrator, reducing some possible damage.
 
@@ -95,7 +95,7 @@ Send `max_tokens=1001` to `/chat`. Confirm that FastAPI returns 422 and never ca
 
 ## Success check
 
-- [ ] `/health` calls neither Ollama nor Anthropic.
+- [ ] I can find the status and model name in `health()` and verify that `/health` calls neither Ollama nor Anthropic.
 - [ ] A blank message, 4,001 characters, and `max_tokens=1001` are rejected.
 - [ ] Logs have a request ID but no full user prompt or API key.
 - [ ] You know these Docker settings reduce risk; do not treat them as a sandbox.

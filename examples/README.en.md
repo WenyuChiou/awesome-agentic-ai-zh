@@ -6,9 +6,9 @@
 
 > [← Back to the main README](../README.en.md)
 
-<!-- freshness: canonical=examples/README.md; verified_on=2026-08-31; scope=example-inventory,local-model-tags,download-sizes,sdk-entry-points; max_age_days=90 -->
+<!-- freshness: canonical=examples/README.md; verified_on=2026-12-16; scope=example-inventory,local-model-tags,download-sizes,sdk-entry-points; max_age_days=90 -->
 
-A Stage page first explains what an idea means. This folder lets you run it once. You do not need to install every model or read every line of code before starting.
+Once you’ve read about a concept, try it here. Pick one exercise, open its README and install only what it needs.
 
 > **Cloud example compatibility**: Examples keep the Haiku 4.5 compatibility baseline. Check the exercise budget before using the cloud; a model upgrade needs more than a new ID. Offline tests do not validate live model quality.
 
@@ -48,7 +48,7 @@ A Stage page first explains what an idea means. This folder lets you run it once
 
 ## 🛠 First run: start with a test that uses no model API
 
-This example has a complete `test.py`. Copy these three lines first:
+Open a terminal in the repository root. Start with these three commands to run the example’s `test.py`.
 
 ```powershell
 cd examples/stage-3/01-function-calling
@@ -56,7 +56,9 @@ python -m pip install -r requirements.txt
 python test.py
 ```
 
-A passing message means the fixed program logic works. It does not prove that every model will answer correctly. Next, choose one real-model path.
+A passing test shows that your code handles these fixed cases. To see how a model answers, try a live call.
+
+**Track A or B** tells you what you’re learning. **Path A or B** tells you where the model runs. On Track B you can build a tool using Ollama on your computer (Path A). To compare answers, try a cloud API (Path B).
 
 <div align="center" markdown="1">
 
@@ -73,9 +75,10 @@ A passing message means the fixed program logic works. It does not prove that ev
 
 ### Path A: Ollama
 
+Start Ollama. If you start the server manually, run `ollama serve` in a separate terminal and leave it open. Run these two commands in the terminal you used for the test.
+
 ```powershell
 ollama pull qwen2.5:3b
-ollama serve
 python starter.py
 ```
 
@@ -83,8 +86,10 @@ Local execution does not create a provider model API bill, but it still uses sto
 
 ### Path B: Anthropic API
 
+Check the budget first. Paste your practice key at the PowerShell prompt to keep it out of command history.
+
 ```powershell
-$env:ANTHROPIC_API_KEY = "your-key"
+$env:ANTHROPIC_API_KEY = [System.Net.NetworkCredential]::new("", (Read-Host "ANTHROPIC_API_KEY" -AsSecureString)).Password
 python starter_anthropic.py
 ```
 
@@ -113,17 +118,19 @@ This table lists folders that actually exist. Short exercises still live directl
 
 ## 🧠 Choose a local model
 
-A newer model is not automatically the right model. Start with the tag named by the exercise, then run its fixed tests. Download sizes are the values shown by the official Ollama tag pages on **2026-08-31 UTC**.
+Start with the tag in the exercise. The table shows download sizes from Ollama’s official tag pages on **2026-12-16 UTC**. Memory requirements depend on your settings.
 
 <div align="center" markdown="1">
 
 | Range | Default tag | Official download size | Why |
 |:---|:---|---:|:---|
-| Stages 1–2 | [`gemma4:e4b`](https://ollama.com/library/gemma4:e4b) | 9.6 GB | Chat and Prompt exercises |
+| Stages 1–2 | [`gemma4:e4b`](https://ollama.com/library/gemma4:e4b) | 9.5 GB | Chat and Prompt exercises |
 | Stages 3–6 | [`qwen2.5:3b`](https://ollama.com/library/qwen2.5:3b) | 1.9 GB | Current default for tool-use examples |
-| Stage 7 | [`qwen3.5:4b`](https://ollama.com/library/qwen3.5:4b) | 3.4 GB | Evaluation, observability, and deployment model path; `06-safe-execution` needs no model |
+| Stage 7 | [`qwen3.5:4b`](https://ollama.com/library/qwen3.5:4b) | 4.0 GB | Evaluation, observability, and deployment model path; `06-safe-execution` needs no model |
 
 </div>
+
+**Stage 6 starts with embeddings, retrieval and chunking.** Exercise 4 introduces answer generation. Path B in exercise 1 uses the OpenAI embeddings API. Check its key and cost instructions first.
 
 Current models, prices, Context, and alternatives are maintained only in [Stage 1](../stages/01-llm-basics.en.md), so two pages do not tell two different stories.
 
@@ -186,4 +193,4 @@ Stars are this learning map's reading priority. They are not GitHub stars or an 
 - [ ] I did not put a key or private data in the repo.
 - [ ] I judge results with tests and diffs, not only by whether the program printed something.
 
-<small>Example inventory, model tags, and official entry points checked: 2026-08-31 UTC.</small>
+<small>Example inventory, model tags, and official entry points checked: 2026-12-16 UTC.</small>

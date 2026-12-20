@@ -20,7 +20,7 @@ Pairs with [Stage 4 — Workflow Graphs & Agent Frameworks](../../../stages/04-a
 | **JSON tool** | LLM returns `{"name": "tool_x", "arguments": {...}}` | OpenAI function calling, LangGraph, CrewAI |
 | **CodeAct** | LLM writes Python code, framework executes it | HuggingFace Smolagents |
 
-**This exercise solves the same task (population ratio) using CodeAct** — compare with the JSON-tool implementations in Exercises 1 / 3.
+**Use CodeAct to calculate a population ratio.** Compare this approach with Exercises 1 and 3. How does having the model write code differ from calling a tool with JSON?
 
 ## How to run — two paths
 

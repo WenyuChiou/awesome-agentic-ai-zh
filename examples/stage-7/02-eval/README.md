@@ -95,7 +95,9 @@ Haiku 4.5 的單價是 input `$1 / 1M` tokens、output `$5 / 1M` tokens：
 - **Baseline（基準）**：改東西以前保存的成績單，而且要記住資料版本、split、模型與每題結果。
 - **Regression（退步）**：新版本在同一份考卷上比基準差；先看失敗題與多次 trials，再決定是否阻擋發布。
 
-**Deterministic evaluator（固定規則評分器）** 對同一輸出會給同一分數，例如 substring、exact match 或正規表示式。**LLM-as-judge**能評開放式答案，但可能有偏差或格式錯誤，所以仍要人工抽查。
+**Deterministic evaluator（固定規則評分器）** 每次都按同一套規則評分。假設標準答案是「台北」，助手答「台北今天晴天」。只要包含「台北」就給分（substring），它會過。要求整句完全相同（exact match），它就不會過。要檢查特定格式，也可以用正規表示式。
+
+先決定要檢查什麼，再選評分規則。**LLM-as-judge** 能評開放式答案，但可能有偏差或格式錯誤，仍要人工抽查。
 
 | 題目形狀 | 先用什麼 | 為什麼 |
 |---|---|---|

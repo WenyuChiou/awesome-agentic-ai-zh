@@ -58,11 +58,11 @@
 
 | Branch | Maintainer | 加入日期 |
 |:---|:---|:---|
-| 🔬 for-researcher | （社群 PR 機會） | — |
-| 💻 for-developer | （社群 PR 機會） | — |
-| 🎓 for-teacher | **特別歡迎自薦**（學術引用待深化） | — |
-| 📊 for-knowledge-worker | **特別歡迎自薦**（目前最薄） | — |
-| 👥 for-everyday-users | （社群 PR 機會） | — |
+| <img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" alt=""> for-researcher | （社群 PR 機會） | — |
+| <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" alt=""> for-developer | （社群 PR 機會） | — |
+| <img class="course-symbol" src="resources/ui/course/teacher.webp" width="28" height="28" alt=""> for-teacher | **特別歡迎自薦**（學術引用待深化） | — |
+| <img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" alt=""> for-knowledge-worker | **特別歡迎自薦**（目前最薄） | — |
+| <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" alt=""> for-everyday-users | （社群 PR 機會） | — |
 
 </div>
 
@@ -85,7 +85,8 @@
 
 ---
 
-## 🤖 AI 工具貢獻
+<a id="-ai-工具貢獻"></a>
+## <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" alt=""> AI 工具貢獻
 
 這個 repo 有相當部分的繁體中文翻譯、結構審查、license 驗證、跨檔一致性檢查由 AI 工具協助完成：
 

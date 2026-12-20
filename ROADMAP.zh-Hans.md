@@ -2,7 +2,7 @@
 
 > [繁體中文](./ROADMAP.md) | **简体中文** | [English](./ROADMAP.en.md)
 
-这份页面只回答两件事：**现在已经能用什么？接下来还要补什么？** 它不是发布日期，也不承诺完成时间。
+**现在有哪些教材可以用？接下来还会补什么？** 这里列出目前的进度和计划，尚未确定的项目没有预定上线日期。
 
 **状态：** 🟢 正在做／随时可贡献 · 🟡 已知缺口 · 🔵 想法 · ✅ 最近完成
 
@@ -18,11 +18,14 @@
 
 ### 1. 把整站接成同一条路
 
-- 共用基础：`Stage 0 → Stage 1 → Stage 2`
-- Track A：`A1 → A2 → Stage 5 → A3 → Stage 8`
-- Track B：`Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 7.5 → Stage 8`
+**Track A · 只用 App**　先[核对提醒草稿](branches/for-everyday-users.zh-Hans.md#reminder-practice)，确认助手没猜时间、没发送，就能[用助手比价](CAPSTONE.zh-Hans.md#track-a-project)。不用先学终端。
 
-Track A 做完 A3 就能开始 Capstone；Stage 8 建议完成，但不影响入场。首页学习地图、文字和测试现在使用同一条路线；以后调整顺序时，三者要一起更新。
+**想用终端或自己做工具？** 先学共用基础 `Stage 0 → Stage 1 → Stage 2`。
+
+- **Track A · 用终端**　`A1 → A2 → Stage 5 → A3`。通过 A3 就能做同一个比价项目。想让助手操作网页，再选修 Stage 8。
+- **Track B · 自己做工具**　`Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 8`。Stage 7.5 选修。通过主线自评后，[做一个比价工具](CAPSTONE.zh-Hans.md#track-b-project)。
+
+调整课程顺序时，请一起更新首页地图、文字和测试。
 
 ### 2. 整理五条角色路径
 

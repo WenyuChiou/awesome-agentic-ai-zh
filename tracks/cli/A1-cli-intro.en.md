@@ -1,181 +1,242 @@
 # A1 — Choose a CLI agent and safely complete your first small task
 
-**CLI** (Command-Line Interface): an interface operated by typed terminal commands.
+A **CLI** (Command-Line Interface) lets you control your computer by typing commands. The window you type in is called a **terminal**. For the first exercise, all you need is a chat window.
 
 > [繁體中文](./A1-cli-intro.md) | [简体中文](./A1-cli-intro.zh-Hans.md) | **English**
 
-> [← Back to the main path README](../../README.en.md) · **Track A: CLI Power User** — Stop 1 · [Next: A2](A2-cli-workflow.en.md)
+> [← Back to the main path README](../../README.en.md) · **Track A · Use an existing assistant** — Stop 1 · [Next: A2](A2-cli-workflow.en.md)
 
-This stop explains what “AI in the terminal” means, then has you run it once in a disposable demo repo (a Git-managed practice project folder). You will first have the tool read files, find the test command, and propose a plan; only after you confirm the plan will it make a small change that you can inspect with `git diff` and undo.
+<!-- freshness: canonical=tracks/cli/A1-cli-intro.md; verified_on=2026-12-18; scope=cli-tools,access,permissions,maintenance; max_age_days=90 -->
 
-If you want to use existing tools to get work done and do not want to write agent programs yet, this is your entry point.
+Last time you asked the assistant to check with An about a meeting. This time, An gave you a deadline for a poster draft. Can you spot what the reminder gets wrong?
 
 ## Do only this for now
 
-Prepare a disposable demo repo with no secrets. If you have not installed a tool yet, choose one in the short table below, follow its official entry point to install and sign in, then copy this request directly:
+Paste this into your usual AI assistant. If you pay per request, check the price and your remaining credit first.
 
 ```text
-Read the current demo repo only, explain its purpose, find the test command, and propose a small documentation-change plan. Do not modify or delete files yet, and do not run commands that change data.
+An: poster draft by Friday.
+Reminder: Fri at 15:00.
+
+Fix only the reminder.
+No time? Say "Time unknown."
+Show your edit. Don't send
+it or open my calendar.
 ```
 
-When it is done, you should see a repo summary, a test command, a plan waiting for confirmation, and a permission prompt when the tool requests access. That is the first verifiable result of this track.
+**Check the day and the time.** An said “by Friday” and never mentioned 3 p.m. on Friday. A better reminder would be “Due by Friday. Time unknown.”
+
+**You can use a phone or a computer.** Once you remove the invented 3 p.m. time and check that the draft is unsent, you’ve finished the first exercise. Try [another reminder](../../branches/for-everyday-users.en.md#reminder-practice), [check calendar access](../../branches/for-everyday-users.en.md#agent-permissions) or [practice your style in A2](A2-cli-workflow.en.md#style-practice).
+
+**Is the reminder in a file?** Have it read a copy and suggest edits first. [Pick a tool](#choose-cli) or [make the copy](#practice-copy).
 
 ## 📌 Learning Goals
 
-- Tell five roles apart. An **LLM** (Large Language Model) generates replies. A **Provider API** (Application Programming Interface) lets a program call a model service. A **Router** forwards requests. A **Coding agent** helps edit code. A **Local runtime** runs the model on your computer.
-- Choose an entry point based on the account, provider, or local environment you already have; do not make an overall ranking.
-- Complete one “read first → inspect the plan → confirm → small change → `git diff` → undo” cycle in a demo repo.
+- Tell what An actually said from what the assistant guessed.
+- Explain who suggests a change and who can edit the file.
+- Check that only one line changed, then restore the copy.
 
 <details markdown="1">
-<summary>Expand time, prerequisites, account, and cost</summary>
+<summary>Time, accounts and cost</summary>
 
-- **Time:** The first read-only pass and plan review can usually be completed in one short session; you can spread CLI-1 through CLI-4 over several days rather than doing them all at once.
-- **Prerequisites:** You can enter a folder and inspect `git status` and `git diff`; you have a disposable demo repo on hand.
-- **Account:** Prepare a sign-in method supported by the tool you choose, or connect the agent to a local model runtime. If you have no account, start with the selection table and the official Quickstart below.
-- **Cost:** Do not guess. Check the day’s official pricing / usage page before you start; this exercise has no model API charge only when the entire flow stays local.
+- Short on time? Try chat first.
+- [Stage 0](../../stages/00-foundations.en.md) covers switching folders. No Git needed.
+- Sign-in and limits vary by account and tool. The cost of one request depends on the model and how much text you send and receive. The total for this chapter also depends on how many times you try each exercise.
+- To avoid cloud fees, run both model and assistant locally and skip paid cloud services.
+
 </details>
 
 ## 🧩 Five Core Terms First
 
-<div align="center" markdown="1">
+You pasted the text into chat. Now you want the assistant to read a file. An **LLM** (Large Language Model) reads text. An **API** (Application Programming Interface) lets apps use cloud services. Who edits files?
 
-| Core term | What it is, in plain language | How A1 uses it | What it is not |
-|:---|:---|:---|:---|
-| **LLM (Large Language Model)** | The model that generates text or code, like the brain that thinks of answers in a workbench | Claude, GPT, and Gemini are model families | It does not manage the repo, file permissions, or billing |
-| **Provider API (model-service entry point)** | The door that lets a tool send a request to one model service | Anthropic, OpenAI, and Gemini APIs handle authentication and billing | It is not a coding agent that edits files |
-| **Router** | A transfer station that sends the same request to different providers | [OpenRouter](https://openrouter.ai/docs/faq) can centralize API, routing, and usage | It is not an LLM and does not manage file permissions |
-| **Coding agent (coding workbench)** | A workbench that can read files, edit files, and run commands in the terminal | Claude Code, Codex, OpenCode, and Pi are in this group | Its model, provider, and sandbox still need separate checks |
-| **Local runtime (local model engine)** | An engine that runs a model on your own computer, like a motor starting the model | [Ollama](https://github.com/ollama/ollama) lets compatible agents call a local model | It is not a coding agent and does not read a repo by itself |
+- **LLM (Large Language Model)** — Spots the added `15:00` and suggests a fix.
+- **Provider API (model-service entry point)** — Sends both lines to the cloud model and returns its fix.
+- **Router** — [OpenRouter](https://openrouter.ai/docs/faq) routes requests across providers. Skip it if you use just one.
+- **Coding agent** — Claude Code and Codex can read and edit files with permission.
+- **Local runtime (local model engine)** — [Ollama](https://github.com/ollama/ollama) runs models locally. Paste the text or let an assistant read it.
 
-</div>
-
+<a id="choose-cli"></a>
 ## Choose an entry point from what you already have
+
+What can the tool read? Can you turn off edits? A **sandbox** limits file access.
 
 <table align="center">
 <thead>
-<tr><th scope="col">What you already have</th><th scope="col">Entry points to check first</th><th scope="col">Confirm first</th></tr>
+<tr><th scope="col">What you have</th><th scope="col">What to try first</th></tr>
 </thead>
 <tbody>
-<tr><th scope="row">An Anthropic account or API</th><td><a href="https://code.claude.com/docs/en/quickstart">Claude Code</a></td><td>Sign-in and permission prompts</td></tr>
-<tr><th scope="row">ChatGPT or an OpenAI API</th><td><a href="https://learn.chatgpt.com/docs/codex/cli">Codex CLI</a></td><td>Approval, sandbox, and working directory</td></tr>
-<tr><th scope="row">A Google account, API, or Vertex AI</th><td><a href="https://google-gemini.github.io/gemini-cli/">Gemini CLI</a></td><td>Authentication and sandbox</td></tr>
-<tr><th scope="row">You want to switch providers or use a local model</th><td><a href="https://opencode.ai/docs/">OpenCode</a>, <a href="https://block.github.io/goose/">goose</a>, <a href="https://aider.chat/docs/">Aider</a>, or <a href="https://pi.dev/docs/latest">Pi</a></td><td>Provider and permission boundaries</td></tr>
-<tr><th scope="row">You want a Router or local runtime</th><td><a href="https://openrouter.ai/docs/faq">OpenRouter</a> or <a href="https://ollama.com/">Ollama</a></td><td>They must be paired with a coding agent</td></tr>
+<tr><th scope="row">Anthropic account or API access</th><td><a href="https://code.claude.com/docs/en/quickstart">Claude Code</a><br>Check which actions need approval.</td></tr>
+<tr><th scope="row">ChatGPT or OpenAI API access</th><td><a href="https://learn.chatgpt.com/docs/codex/cli">Codex CLI</a><br>Check the working folder and sandbox limits.</td></tr>
+<tr><th scope="row">Personal Google account</th><td><a href="https://antigravity.google/product/antigravity-cli">Antigravity CLI</a><br>Select <a href="https://antigravity.google/docs/models/">Gemini Helium</a> on Free, Plus, Google AI Pro or Ultra. Try the default High setting.</td></tr>
+<tr><th scope="row">Existing Gemini CLI access</th><td><a href="https://geminicli.com/docs/">Gemini CLI</a><br>Check your company's Code Assist license or confirm your paid API key or Vertex AI setup still works.</td></tr>
+<tr><th scope="row">You want to pick a provider</th><td><a href="https://opencode.ai/docs/">OpenCode</a>, <a href="https://goose-docs.ai/">goose</a>, <a href="https://aider.chat/docs/">Aider</a>, <a href="https://docs.pi.dev/latest">Pi</a><br>Check available models, then file permissions.</td></tr>
+<tr><th scope="row">You want to route requests or run models locally</th><td><a href="https://openrouter.ai/docs/faq">OpenRouter</a> or <a href="https://ollama.com/">Ollama</a><br>The first routes requests. The second runs models locally. Add an assistant to edit files.</td></tr>
 </tbody>
 </table>
 
+<small>[Eligible Google accounts](https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals) · 2026-12-18 UTC · Helium 2026-12-20 UTC</small>
+
 ## 📚 Required Reading
 
-- [Claude Code Quickstart](https://code.claude.com/docs/en/quickstart) and [permissions](https://code.claude.com/docs/en/permissions)
-- [Codex CLI](https://learn.chatgpt.com/docs/codex/cli)
-- [Gemini CLI authentication](https://google-gemini.github.io/gemini-cli/docs/get-started/authentication.html) and [sandbox configuration](https://google-gemini.github.io/gemini-cli/docs/get-started/configuration.html)
-- [OpenCode docs](https://opencode.ai/docs/) and [goose docs](https://block.github.io/goose/)
-- [Aider docs](https://aider.chat/docs/), [Hermes Agent docs](https://hermes-agent.nousresearch.com/docs/), [Grok Build repo](https://github.com/xai-org/grok-build), and [Pi docs](https://pi.dev/docs/latest)
+Read just the entry for your tool. Look for how to sign in and whether the tool will ask before editing a file.
+
+- [Claude Code](https://code.claude.com/docs/en/quickstart) and [permissions](https://code.claude.com/docs/en/permissions)
+- [Codex CLI setup](https://learn.chatgpt.com/docs/codex/cli)
+- [Antigravity CLI](https://antigravity.google/product/antigravity-cli) or Gemini CLI [sign-in](https://geminicli.com/docs/get-started/authentication/) and [sandbox](https://geminicli.com/docs/cli/sandbox/)
+- [OpenCode](https://opencode.ai/docs/) and [goose](https://goose-docs.ai/)
+- [Aider](https://aider.chat/docs/), [Hermes Agent](https://hermesagent.com/docs), [Grok Build](https://github.com/xai-org/grok-build) and [Pi](https://docs.pi.dev/latest)
 - [OpenRouter FAQ](https://openrouter.ai/docs/faq) and [Ollama](https://ollama.com/)
 
-The per-request cost and total cost for this track’s cloud requests vary with your account, provider, model, input and output tokens, and subscription quota; check the day’s official pricing or usage page before practicing. Only when both the agent and provider are configured to connect solely to local Ollama, with no other cloud service called, will this exercise have no model API charge; file and command permissions still need the usual checks.
 ## 🛠 Hands-on Exercises
 
-<a id="cli-1"></a>
-### Hands-on CLI-1: Read the demo repo first, then make one reversible small change
+<a id="practice-copy"></a>
 
-**Outcome:** You can see the repo description, test command, and a plan waiting for confirmation; after confirming, you leave one small change that can be checked with `git diff`.
+**Make a copy.** In an empty folder, save these lines as plain text in `meeting-copy.txt`.
+
+```text
+An: poster draft by Friday.
+Reminder: Fri at 15:00.
+```
+
+**Set read-only access.** Prompts can't enforce it. [Pi](https://docs.pi.dev/latest/security) lacks a built-in sandbox. Can't limit reads to this folder and block writes? Use chat and paste the fix yourself.
+
+Once you’ve set those limits, start the assistant in the practice folder and paste this.
+
+```text
+Read meeting-copy.txt
+only. What's new on line 2?
+Show the line and your fix.
+Stop. No edits or deletions.
+```
+
+Did it spot `15:00`? Check both lines in the file are intact before [CLI-1](#cli-1).
+
+<a id="cli-1"></a>
+<a id="hands-on-cli-1-read-the-demo-repo-first-then-make-one-reversible-small-change"></a>
+### Hands-on CLI-1: Edit one line and restore the copy
+
+**Goal** — Fix only line 2 and undo it.
+
+Happy with the suggestion? If the tool can ask before each edit, switch to that mode and paste this. Approve only if the preview shows just line 2 changing. If the tool needs write access to the whole folder, stay in read-only mode and make the edit yourself.
+
+```text
+Edit meeting-copy.txt
+only. Replace line 2 with
+Due by Friday. Time unknown.
+Show edits. Don't send.
+```
+
+1. **Compare the before and after (the diff).** In `meeting-copy.txt`, line 1 stays intact. Line 2 keeps “by Friday” and swaps `15:00` for “Time unknown.”
+2. **Undo.** Restore the [original lines](#practice-copy). Save, reopen and verify both.
 
 <details markdown="1">
-<summary>Expand CLI-1 preparation, operation, and undo steps</summary>
+<summary>Know Git? Try a README edit</summary>
 
-1. Create or copy a disposable demo repo. Include only a README, a small amount of source code, and tests; do not include API keys, personal data, contracts, or production settings. Before you start, run `git status --short` and confirm that no one else has unfinished changes.
-2. Use the “read only” request above first. Compare the files, test command, and plan the tool lists; ask about anything unclear instead of approving it immediately.
-3. After you confirm the plan, allow only one small documentation change, such as adding “How to run the tests” to `README.md`. Ask the tool to show the diff first, then approve it.
-4. Run `git diff -- README.md` in the terminal and confirm that it contains only the expected content. Run `git restore -- README.md` only if Step 1 confirmed that the file was clean originally; then run `git status --short` again to confirm that the small change is undone.
+1. Use a disposable repo with `README.md` tracked and no `git status --short` output. Start [Aider](https://aider.chat/docs/git.html) with `--no-auto-commits` to prevent auto-commits.
+2. In read-only mode, ask for the test command and a proposed `README.md` line. No command? Stop.
+3. Verify it. Edit one line. Don't stage, commit or allow other tools to edit.
+4. Run `git diff -- README.md`. If only that line changed and nothing is staged, run `git restore -- README.md`. Otherwise stop.
+5. Expect no output from `git status --short`.
 
-If the tool does not have git, keep an original-file backup and compare line by line; do not give the same demo repo to two agents that can write files at the same time.
 </details>
+
+**Want to keep this rule for next time?** Go straight to [A2](A2-cli-workflow.en.md). The next three exercises are optional.
 
 <a id="cli-2"></a>
 ### Hands-on CLI-2: Make sure the project rules are read correctly
 
-**Outcome:** You can use a short rules file to state the project purpose, prohibitions, test command, and delivery format, then verify that the tool followed it.
+**Goal** — Flag missing times automatically in a new chat.
 
 <details markdown="1">
-<summary>Expand project-rule locations and verification for each CLI</summary>
+<summary>Save project rules</summary>
 
-- Claude Code reads the project’s `CLAUDE.md`; Codex uses `AGENTS.md`.
-- OpenCode gives `AGENTS.md` priority; `CLAUDE.md` is a compatibility fallback when `AGENTS.md` is absent. Do not create `OPENCODE.md` as a general rules file.
-- Gemini CLI commonly uses `GEMINI.md`; goose, Aider, Hermes Agent, Pi, and Grok Build use filenames and loading scopes set by their respective official docs.
-- Keep rules limited to content that changes behavior: project purpose, things it must not do, the test command, and the delivery format. Do not put a long API reference into a rules file that loads every time.
+In this folder, use `CLAUDE.md` (Claude Code), `AGENTS.md` (Codex) or `GEMINI.md` (Gemini CLI). [OpenCode](https://opencode.ai/docs/instructions/) defaults to `AGENTS.md`, then `CLAUDE.md` if absent here. See other tools' docs.
 
-Add one observable rule in the demo repo, such as “propose a plan first; do not modify `data/`,” then send a request that triggers it. Finally, inspect the agent’s response and `git diff`.
+Give the task, limits, checks and format.
+
+```text
+Check due dates.
+No edits or sending.
+Check day and time against
+the note. One fixed line.
+No time? Say "Time unknown."
+```
+
+In a new chat, ask it to check the [original lines](#practice-copy). Verify a one-line reply and no edits. If needed, check the file location and loaded rules.
+
 </details>
+
+Would another assistant ask for permission at the same point? The model's tools, rules and permissions form its **harness**.
 
 <a id="cli-3"></a>
 ### Hands-on CLI-3: Run the same request again with a second harness
 
-**Outcome:** You can record differences between two tools in model / provider, permission prompts, sandbox, and output format instead of choosing a winner by subjective score.
+**Goal** — Compare two assistants' approval steps.
 
 <details markdown="1">
-<summary>Expand the fair-comparison steps for a second CLI</summary>
+<summary>Compare assistants</summary>
 
-Run each tool once in the same clean demo repo with the same prompt and same set of files. Record the date, CLI version, LLM, provider, sign-in method, approval / sandbox settings, whether it actually changed files, and the `git diff` result. Do not start two sessions that can write at the same time; undo the changes after each run before starting the next one.
+1. Check costs and access. Put identical copies in separate empty folders.
+2. Use the same [read-only prompt](#practice-copy), one tool at a time. Log date, version, model, provider and sign-in method. Omit passwords and keys.
+3. Compare sandbox limits, approvals, reply format and edits. Models affect replies too.
+
 </details>
 
 <a id="cli-4"></a>
 ### Hands-on CLI-4: Observe authentication failure with fake credentials
 
-**Outcome:** You can distinguish “sign-in failed,” “provider API key failed,” “model name does not exist,” and “permission / sandbox blocked,” without putting a real secret into a prompt or log.
+**Goal** — Tell a sign-in problem from a file permission problem. Just read the examples. You don’t need to sign in or test a key.
 
 <details markdown="1">
-<summary>Expand the safe authentication-error experiment</summary>
+<summary>Four sample errors</summary>
 
-In a one-time terminal session, use a value clearly marked as fake, such as `not-a-real-key`; do not change a production shell configuration or shared `.env`. First observe the not-signed-in error; then, in a signed-in CLI, enter an officially nonexistent model name and record the error type and recovery guidance. Clear the fake value immediately after testing, and confirm that the shell history, working directory, and logs contain no real key.
+- “Signed out” — Check your account.
+- The provider rejected the fake key `not-a-real-key`.
+- “Model not found” — Check its name and your model list.
+- “Write denied” — Check folder and sandbox permissions. Keep limits and edit by hand.
 
-Requests using valid credentials may incur charges; for the first exercise, you can use local Ollama or a provider’s explicitly free quota, based on that day’s official pricing and actual usage.
 </details>
 
 ## 🎯 Curated Projects
 
-A1 teaches you how to start safely; it does not maintain the same fast-changing data in two pages. Sign-in, provider, sandbox, and official sources for the 9 tools are centralized in the [`CLI Agents reference guide`](../../resources/cli-agents-guide.en.md). Official data checked on: **2026-08-30 UTC**.
+See [CLI models and permissions](../../resources/cli-agents-guide.en.md).
 
-Editorial ratings are learning-map guidance, not GitHub stars or an overall ranking. `⭐⭐⭐⭐⭐` means read this first when you choose that tool path; it does not mean install every five-star tool.
+The stars are our recommendations for this course. Start with the five-star entries (`⭐⭐⭐⭐⭐`) that match the tool you picked.
 
+<div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Featured assistants and model tools" data-stage-projects="true">
 <table align="center">
 <thead>
 <tr><th scope="col">Category</th><th scope="col">Project</th><th scope="col">Rating</th><th scope="col">Best for</th><th scope="col">Watch first</th></tr>
 </thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Official model ecosystems</th><td><a href="https://github.com/anthropics/claude-code">claude-code</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>People using the Anthropic ecosystem</td><td>Keep the permission prompt; start in a demo repo</td></tr>
-<tr><td><a href="https://github.com/openai/codex">codex</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>People with ChatGPT or an OpenAI API</td><td>Confirm approval, sandbox, and working directory</td></tr>
-<tr><td><a href="https://github.com/google-gemini/gemini-cli">gemini-cli</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>People with Google auth or Vertex AI</td><td>Confirm authentication and sandbox first</td></tr>
-<tr><td><a href="https://github.com/xai-org/grok-build">grok-build</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>People trying the xAI ecosystem or a new tool</td><td>Observe in a demo repo; do not make it your first production tool</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Official tools</th><td><a href="https://github.com/anthropics/claude-code">claude-code</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>You use Anthropic</td><td>Turn on approval prompts</td></tr>
+<tr><td><a href="https://github.com/openai/codex">codex</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>You have ChatGPT or OpenAI API access</td><td>Check approvals and sandbox limits</td></tr>
+<tr><td><a href="https://github.com/google-gemini/gemini-cli">gemini-cli</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>You already use Gemini CLI</td><td>Check sign-in and sandbox settings</td></tr>
+<tr><td><a href="https://github.com/xai-org/grok-build">grok-build</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>You want to try xAI's developer tools</td><td>Start in a practice folder</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Provider-flexible</th><td><a href="https://github.com/anomalyco/opencode">opencode</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>People switching providers or using a compatible endpoint</td><td><code>AGENTS.md</code> has priority; check permission settings</td></tr>
-<tr><td><a href="https://github.com/aaif-goose/goose">goose</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>People using CLI, desktop, and extensions</td><td>Start with low-privilege extensions</td></tr>
-<tr><td><a href="https://github.com/Aider-AI/aider">aider</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>People who value git diff and commit workflows</td><td>Understand its git auto-commit behavior</td></tr>
-<tr><td><a href="https://github.com/earendil-works/pi">pi</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>People extending a small core with extensions, skills, or RPC</td><td>No built-in sandbox; use a container or VM when isolation is needed</td></tr>
-<tr><td><a href="https://github.com/NousResearch/hermes-agent">hermes-agent</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>People using one agent in terminal, desktop, or chat</td><td>Enable provider, Skill, and MCP permissions one at a time</td></tr>
+<tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Assistants with a choice of providers</th><td><a href="https://github.com/anomalyco/opencode">opencode</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>You want to switch providers</td><td>Set rules and permissions separately</td></tr>
+<tr><td><a href="https://github.com/aaif-goose/goose">goose</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>You want terminal and desktop access</td><td>Enable only the extensions you need</td></tr>
+<tr><td><a href="https://github.com/Aider-AI/aider">aider</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>You use Git to compare edits</td><td>Auto-commits by default</td></tr>
+<tr><td><a href="https://github.com/earendil-works/pi">pi</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>You want to add extensions</td><td>No built-in sandbox</td></tr>
+<tr><td><a href="https://github.com/NousResearch/hermes-agent">hermes-agent</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>You want an assistant in a chat app</td><td>Check each tool's permissions</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Router / local engine</th><td><a href="https://openrouter.ai/docs/faq">OpenRouter</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>People switching providers through one API</td><td>It is a Router and still needs an agent</td></tr>
-<tr><td><a href="https://github.com/ollama/ollama">ollama</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>People running models on their own computer</td><td>It is a local runtime and still needs an agent</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Routing and running models</th><td><a href="https://openrouter.ai/docs/faq">OpenRouter</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>You want one way to reach multiple providers</td><td>Set file permissions separately</td></tr>
+<tr><td><a href="https://github.com/ollama/ollama">ollama</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>You want to run a model on your computer</td><td>Check that you picked a local model</td></tr>
 </tbody>
 </table>
-<details markdown="1">
-<summary>Expand the shortest way to distinguish “tool, Router, and local runtime”</summary>
+</div>
 
-- Claude Code, Codex, Gemini CLI, OpenCode, goose, Aider, Hermes Agent, Grok Build, and Pi: CLI agents / harnesses that receive tasks and operate in the working directory.
-- OpenRouter: a Router that sends an agent’s request to a provider; it does not manage your file permissions.
-- Ollama: a runtime for running models locally; it does not read a repo by itself and must be called by an agent that supports it.
-- When unsure, ask only three questions: Who runs the model? Who forwards the request? Who can read and write my files?
-</details>
+<small>Tools and access checked · 2026-12-18 UTC</small>
 
 ## ✅ Self-check before A2
 
-- [ ] I can explain the five identities in my own words and know that OpenRouter is not an LLM and Ollama is not a coding agent.
-- [ ] In a demo repo, I completed a read-only explanation and plan without giving the tool any secrets.
-- [ ] I checked the diff for one small change and can undo it.
-- [ ] I know the selected CLI’s sign-in method, provider, and approval / sandbox settings.
+- [ ] I know why “by Friday” stays and `15:00` goes.
+- [ ] Models suggest edits. Assistants need permission to edit.
+- [ ] If I edited the file, I checked that only line 2 changed, then undid the edit.
 
-After that, continue to [A2 — Build a reusable CLI workflow](A2-cli-workflow.en.md). To compare the tools’ official status again, return to [`resources/cli-agents-guide.en.md`](../../resources/cli-agents-guide.en.md).
+[Save “Don't guess times” in A2](A2-cli-workflow.en.md) or see the [CLI guide](../../resources/cli-agents-guide.en.md).
 
-> Safety baseline: do not run your first experiment in a directory containing secrets or production permissions; do not use a mode that skips all confirmations; do not paste API keys, browser tokens, or auth files into prompts, issues, logs, or git.
+> **Safety** — Examples only in this folder. Keep passwords, keys and login details out of chats, issues, logs and Git.

@@ -2,9 +2,9 @@
 
 > [繁體中文](./subagent-advanced.md) | **简体中文** | [English](./subagent-advanced.en.md)
 
-> 📋 **这份是给谁看的**：你已经会用内置 subagent（[Stage 5.5](../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能) + [cookbook](./subagent-cookbook.zh-Hans.md) 走完了），准备：(1) **自己写一个** subagent、(2) **组合多个** subagent，或 (3) **debug** 跑坏的 subagent。
+> 📋 学过 [Stage 5.5](../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能) 和[cookbook](./subagent-cookbook.zh-Hans.md)，已经会用内置的子助手（subagent）了吗？接下来，你可以**自己写一个子助手**、**让几个子助手分工**，或**找出运行失败的原因**。
 >
-> ⚠️ **先决条件**：读完 Stage 5.5 §易混淆概念厘清 + cookbook 15 个 recipe 之后再来。没读 cookbook 直接看这份，会卡在“subagent 是什么”这一层。
+> ⚠️ **开始前**，先读 Stage 5.5 的易混淆观念，再看示例集的 15 个情境，确认你知道什么时候该用内置的子助手。
 
 ---
 
@@ -18,7 +18,7 @@
 |:---|:---|
 | 写了一个 subagent，但 Claude 从来不主动派遣它——为什么？ | [§1 Description 怎么写才会被主 session 主动 spawn](#1-description-怎么写才会被主-session-主动-spawn) |
 | 想跑 2-3 个 subagent 串成 pipeline / parallel——怎么设计？ | [§2 Composition pattern 怎么设计](#2-composition-pattern-怎么设计) |
-| subagent 跑坏 / 报错 / 行为跟设置的不一样——怎么 debug？ | [§3 自制 subagent 的 debug 工具](#3-自制-subagent-的-debug-工具) |
+| 子助手出错或没有按设置运行，该从哪里查起？ | [§3 自制 subagent 的 debug 工具](#3-自制-subagent-的-debug-工具) |
 
 </div>
 
@@ -170,7 +170,7 @@ description: Use PROACTIVELY before commits touching auth or payment code. Check
 
 </div>
 
-**90% 的使用情境是 Pattern A**——上 Pattern B 之前先确认“真的需要 coordination”，别 over-engineer。
+**下一步要等谁的结果？** 三个助手能各查一份数据，就同时查（Pattern A）。如果下一步要等书单整理好才能写摘要，就照顺序做（Pattern B）。
 
 ---
 
@@ -178,7 +178,7 @@ description: Use PROACTIVELY before commits touching auth or payment code. Check
 
 > 📌 **跟 [Stage 5.5 §易混淆 5 条 Gotcha](../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能) 角度不同**——
 > 5.5 Gotcha 是 "**best-practice-oriented**"：写 subagent 时就要注意的事
-> 这节 5 切点是 "**debug-oriented**"：subagent **已经跑坏了**该从哪里查
+> 子助手运行失败时，先检查下面 **5 个地方**。
 > 内容有 3 条重叠（tools / model / memory）但视角不同，可分开读
 
 写了 `.claude/agents/<name>.md`，结果不如预期——下面是 debug 的 5 个切点：

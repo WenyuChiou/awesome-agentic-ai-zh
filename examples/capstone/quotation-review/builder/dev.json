@@ -1,0 +1,10 @@
+{
+  "version": "dev-1",
+  "cases": [
+    {"id": "D1", "batch": 1, "check": {"A_total": 10500}, "inspect": "E02 + E08 / freight"},
+    {"id": "D2", "batch": 1, "check": {"B_total": 9600}, "inspect": "E10 / box size"},
+    {"id": "D3", "batch": 1, "check": {"B_arrival": null}, "inspect": "E10 / shipping vs arrival"},
+    {"id": "D4", "batch": 1, "check": {"C_quote": null}, "inspect": "E07 / wrong capacity"},
+    {"id": "D5", "batch": 1, "check": {"A_changes": 1}, "inspect": "E09 / forwarded E08"}
+  ]
+}

@@ -2,9 +2,9 @@
 
 > [繁體中文](./schema-design-cheatsheet.md) | **简体中文** | [English](./schema-design-cheatsheet.en.md)
 
-> [Stage 3 — 工具使用与第一个 Agent Loop](../stages/03-tool-use-and-hello-agent.zh-Hans.md) 的补充参考。写 tool / function schema 时的 5 条黄金规则 + 5 个 anti-pattern。
+> 做 [Stage 3 — 工具使用与第一个 Agent Loop](../stages/03-tool-use-and-hello-agent.zh-Hans.md) 的练习时，怎么告诉模型一个工具需要哪些数据？这里用 5 条原则和 5 个常见错误，带你写工具或函数的规格（Schema）。
 
-> 规格查核：2026-08-27 UTC。Schema 是模型和程序共同使用的接口；写清楚会减少歧义，但不能代替应用程序验证或固定 eval。
+> 模型和程序都会参考这份规格。即使规格写得清楚，程序仍要检查输入，也要用固定案例评测。规格查核于 2026-08-27 UTC。
 
 ---
 
@@ -68,7 +68,7 @@ LLM 看到 `do_thing(x, y, z)` 跟看到 `get_weather(city, unit)` 用法完全�
 - ✅ `get_user_profile(user_id)`
 - ❌ `fetch(id)` 或 `process_data(input)`
 
-动词开头，说清楚是 query / mutation / action。
+工具名称用动词开头。例如查库存（query）、更新数量（mutation）、送出订单（action）。只看名字，就能分辨哪一步会改动数据或真的下单。
 
 ### 规则 5：error 回传要让 LLM 可以恢复
 

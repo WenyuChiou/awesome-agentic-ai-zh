@@ -2,7 +2,7 @@
 
 > **繁體中文** | [简体中文](./ROADMAP.zh-Hans.md) | [English](./ROADMAP.en.md)
 
-這份文件只回答兩件事：**現在已經能用什麼？接下來還要補什麼？** 它不是發行日期，也不承諾完成時間。
+**現在有哪些教材可以用？接下來還會補什麼？** 這裡列出目前的進度和計畫，尚未確定的項目沒有預定上線日期。
 
 **狀態圖例**：🟢 正在做／隨時可貢獻 · 🟡 已知缺口 · 🔵 想法 · ✅ 最近完成
 
@@ -18,13 +18,14 @@
 
 ### 1. 把整站接成同一條路
 
-文字路線統一為：
+**Track A · 只用 App**　先[核對提醒草稿](branches/for-everyday-users.md#reminder-practice)，確認助手沒猜時間、沒送出，就能[用助手比價](CAPSTONE.md#track-a-project)。不用先學終端機。
 
-- 共用基礎：`Stage 0 → Stage 1 → Stage 2`
-- Track A：`A1 → A2 → Stage 5 → A3 → Stage 8`
-- Track B：`Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 7.5 → Stage 8`
+**想用終端機或自己做工具？** 先學共用基礎 `Stage 0 → Stage 1 → Stage 2`。
 
-Track A 做完 A3 就能開始 Capstone；Stage 8 建議完成，但不擋入場。首頁學習地圖、文字與測試現在使用同一條路線；之後改順序時，三者要一起更新。
+- **Track A · 用終端機**　`A1 → A2 → Stage 5 → A3`。通過 A3 就能做同一個比價專題。想讓助手操作網頁，再選修 Stage 8。
+- **Track B · 自己做工具**　`Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 8`。Stage 7.5 選修。通過主線自評後，[做一個比價工具](CAPSTONE.md#track-b-project)。
+
+調整課程順序時，請一起更新首頁地圖、文字和測試。
 
 ### 2. 整理五條角色路徑
 

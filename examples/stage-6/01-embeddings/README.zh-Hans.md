@@ -85,7 +85,7 @@ top_idx = np.argsort(-sims)[:top_k]
 2. 比较向量方向。
 3. 把分数最高的 `top-k` 笔放到前面。
 
-**Normalize（正规化）** 会把向量调成相同长度。完成后，dot product 就能直接当 cosine similarity 使用。
+把每个非零向量想成一支箭。保持方向不变，把每支箭的长度都调成 1，这一步叫 **L2 归一化（Normalize）**。这时，两支箭的点积（dot product）就等于余弦相似度（cosine similarity）。
 
 <details markdown="1">
 <summary>常见问题与下一步</summary>

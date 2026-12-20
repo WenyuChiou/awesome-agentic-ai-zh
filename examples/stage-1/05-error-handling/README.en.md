@@ -9,14 +9,14 @@ Corresponds to [Stage 1 — LLM Basics](../../../stages/01-llm-basics.en.md) Exe
 
 ## Why this matters
 
-Production agents in Stages 3-8 will absolutely hit API errors:
+In Stages 3–8, an assistant may call an API several times. If a call fails, find out why before deciding whether to retry.
 
-- Rate limit (429) — different subscription tiers, you can hit it anytime
-- Network jitter (connection reset) — cross-DC / VPN happens daily
-- Expired API key (401) — rotation out of sync
-- Context overflow (400) — you appended too much history
+- Rate limit (429). Check the service’s usage limits.
+- Connection reset. Check that the network is back up.
+- Authentication failed (401). Check the API key and update your settings if the key changed.
+- Bad request (400). Check the error message. The conversation history may be too long.
 
-**Some errors should be retried (rate limit / network), others should not (key, context full).** Not distinguishing them is one of the most common production-agent mistakes.
+**When should you retry?** Wait before retrying a temporary rate limit or network failure. If the key is wrong or the input is too long, fix the request first.
 
 ## How to run — two paths
 
@@ -104,7 +104,7 @@ The two SDKs use nearly identical class names; the retry logic is **fully backen
 
 1. **Blindly retry every exception** — you'll retry `AuthenticationError` 4 times for nothing. The RETRIABLE whitelist is the heart of this pattern
 2. **No jitter** — 1000 workers rate-limited together, all retry after 1s, hit the limit again → deadlock. Add `random.uniform(0, 0.3)` to spread them
-3. **`max_attempts` too high** — 8 retries = 1+2+4+8+16+32+64+128 = 255s, user gave up long ago. `max_attempts=4` usually suffices
+3. **Add up the wait time.** Here `max_attempts=4` includes the first attempt, so you get at most 3 retries. If you allowed 8 retries and doubled the delay each time starting at 1 second, you’d wait `1+2+4+8+16+32+64+128 = 255` seconds before adding any random delay (jitter).
 4. **No attempt-count metric** — production must emit retry-count metrics; alert above threshold
 5. **Ignoring `Retry-After`** — rate-limit responses include this header; SDKs handle it automatically, but a custom wrapper shouldn't ignore the hint
 

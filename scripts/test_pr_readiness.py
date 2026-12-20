@@ -102,3 +102,18 @@ def test_report_keeps_maintainer_as_final_decider(tmp_path: Path) -> None:
     out = tmp_path / "report.json"
     pr.write_json(out, payload)
     assert json.loads(out.read_text(encoding="utf-8")) == payload
+
+
+def test_tutor_locale_coverage_requires_both_nested_translations(tmp_path: Path) -> None:
+    root = "examples/stage-5/tool-calling-tutor"
+    canonical = f"{root}/SKILL.md"
+    en = f"{root}/translations/SKILL.en.md"
+    hans = f"{root}/translations/SKILL.zh-Hans.md"
+    trio = {canonical, en, hans}
+    assert pr.locale_coverage(tmp_path, trio) == {
+        "state": "complete", "missing": [], "families": [canonical],
+    }
+    for missing in trio:
+        partial = pr.locale_coverage(tmp_path, trio - {missing})
+        assert partial["state"] == "incomplete"
+        assert partial["missing"] == [missing]

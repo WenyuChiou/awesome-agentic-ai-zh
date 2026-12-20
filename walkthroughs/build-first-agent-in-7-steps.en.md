@@ -1,26 +1,26 @@
 > [繁體中文](./build-first-agent-in-7-steps.md) | [简体中文](./build-first-agent-in-7-steps.zh-Hans.md) | **English**
 
-<!-- freshness: canonical=walkthroughs/build-first-agent-in-7-steps.md; verified_on=2026-09-13; scope=models,frameworks,evals,observability,human-approval,interfaces; max_age_days=90 -->
+<!-- freshness: canonical=walkthroughs/build-first-agent-in-7-steps.md; verified_on=2026-12-16; scope=models,frameworks,evals,observability,human-approval,interfaces; max_age_days=90 -->
 
 # Build Your First AI Agent in 7 Steps
 
 > [← Back to main path README](../README.en.md)
 
-> 📌 **This is for Track B (Agent Builder)** — teaches you to **write an agent from scratch**.
-> [Track A (CLI Power User)](../tracks/cli/A1-cli-intro.en.md) learners **do not need to run this**; but reading it gives deeper understanding of "**how an agent gets composed step-by-step from LLM API to production**" — optional advanced supplement.
+> 📌 On **Track B**, you’ll build an agent that helps you read papers.
+> On [Track A](../tracks/cli/A1-cli-intro.en.md), this guide is **optional**. You can follow the assistant from reading a paper to deployment without running the code.
 
-This is a **concrete cross-stage walkthrough** — the same agent, traced from Stage 1 through Stage 7, with executable code skeletons at each stage; after that, use Stage 8 to choose the smallest, safest interface.
+In Stages 1 through 7, you’ll add features to the same assistant using each chapter’s code examples. In Stage 8, choose an interface that can handle the task with only the permissions it needs.
 
-> **How to read this**: each section extends the previous one. Later snippets assume earlier stage files are in the same directory. To run:
+> **Before you start**, choose one folder for all your files. Later examples use code from earlier steps.
 > 1. Set up the environment in Stage 0
 > 2. Save each stage to a new file (`step1_*.py`, `step2_*.py`, …)
 > 3. Later stages import from earlier ones via `from step1_xxx import ...`
 >
 > Install all deps at once: `pip install anthropic openai requests beautifulsoup4 langgraph langchain langchain-anthropic langchain-core chromadb langfuse fastapi uvicorn pydantic`
 
-The agent to build: **Paper Summary Bot** — given an arXiv paper URL, output a 3-paragraph summary + 5 keywords + comparison with related work.
+Give **Paper Summary Bot** the URL of an arXiv paper. Its job is to write a 3-paragraph summary, list 5 keywords and compare the paper with related research.
 
-Each Stage **adds one capability** to the same agent. By the end, it can read papers, remember the data it needs, prove whether its result passes, and run as a service within safety boundaries.
+Next, you’ll help the assistant remember relevant information, check the summary against your criteria and limit what the assistant can do before deployment.
 
 ---
 
@@ -44,7 +44,9 @@ Each Stage **adds one capability** to the same agent. By the end, it can read pa
 
 **Final result**: one concrete example that grows from a small Python program into a service you can evaluate, inspect, pause for approval, resume, and deploy.
 
-## 📚 Read these five first (keep expanded)
+<a id="-read-these-five-first-keep-expanded"></a>
+
+## 📚 Read these five first
 
 - ⭐⭐⭐⭐⭐ [Anthropic — Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents): distinguish the final result from the complete process.
 - ⭐⭐⭐⭐⭐ [LangChain — Human-in-the-loop](https://docs.langchain.com/oss/python/langchain/human-in-the-loop): see how a sensitive tool pauses for a person to approve, edit, or reject.
@@ -52,7 +54,7 @@ Each Stage **adds one capability** to the same agent. By the end, it can read pa
 - ⭐⭐⭐⭐⭐ [Langfuse — LangChain/LangGraph integration](https://langfuse.com/integrations/frameworks/langchain): see callbacks record the model, tools, steps, and inputs/outputs.
 - ⭐⭐⭐⭐⭐ [Stage 8 — Agent Interfaces](../stages/08-agent-interfaces.en.md): start with API/Fetch and upgrade to Browser, Computer, or Sandbox only when needed.
 
-<small>Official documents and interfaces checked: 2026-09-13 UTC.</small>
+<small>Official documentation and APIs checked on 2026-12-16 UTC.</small>
 
 ---
 
@@ -110,7 +112,7 @@ Run: `python step1_hello_llm.py`
 
 **What you learn**: API call shape, `messages` structure, how `usage` counts tokens.
 
-This walkthrough pins the still-available `claude-sonnet-5`; the newer Sonnet is `claude-sonnet-5-5`. Do not upgrade existing code by changing only the model ID: tool choice and parameters differ. Read the [Sonnet 5.5 migration guide](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide) first.
+This walkthrough pins `claude-sonnet-5`. Before switching to `claude-sonnet-5-5`, read the [Sonnet 5.5 migration guide](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide). For example, forcing a specific tool with `tool_choice` returns HTTP 400 on Sonnet 5.5. Review the tool settings and request parameters when you upgrade.
 
 ---
 
@@ -752,6 +754,8 @@ Record **Outcome** and **Trajectory** for every case. Iterate on the 16 developm
 
 ### 7.2 Observability (`langfuse`)
 
+Langfuse Python SDK v5 requires `langchain-core` 1.0 or later. Run `pip show langfuse langchain-core` to check both installed versions.
+
 > **Install**: `pip install langfuse`
 > **Env vars** (apply at [cloud.langfuse.com](https://cloud.langfuse.com)):
 > ```bash
@@ -828,12 +832,14 @@ Paper Summary Bot does not need to ask for approval at every step while reading 
 }
 ```
 
-The rules are straightforward:
+If the program stops during publication, how can it tell whether to publish again when it restarts?
 
-1. If Eval fails, the source cannot be read, the budget is exceeded, or approval is missing, return `needs_review`; do not guess or retry forever.
-2. Before approval, generate only a preview; do not email, publish, or change external data.
-3. On resume, revalidate the checkpoint, schema, and ledger. If the ledger already has the same key, complete the state without repeating the side effect.
-4. Reject can cancel only an action that has not run. If a receipt or ledger proves it ran, enter recovery; do not pretend it is `cancelled`.
+1. If Eval fails, the source is unreadable, the budget runs out or approval is missing, return `needs_review` and wait for a person to check.
+2. Before approval, generate only a preview. Don’t email, publish or change external data.
+3. On resume, check the saved progress (checkpoint) and data format (schema). Use `idempotency_key` to look up this report in the action log (ledger).
+4. **First publication.** If the task paused at `waiting_for_approval`, wait for approval of this version. Once you confirm no one has tried to publish it, use the same key to publish it once.
+5. **Connection lost during publication.** If the ledger and receipt both confirm that this version went out, just mark it complete. If the outcome is unclear or the records conflict, return `needs_review` and ask someone to check. Don’t publish again.
+6. A rejection can cancel only an action that hasn’t run. If the receipt or ledger shows it ran, start recovery. Never mark it `cancelled`.
 
 Run the [Stage 7 Safe Execution example](../examples/stage-7/06-safe-execution/README.en.md) directly; it uses no network or model and tests crashes, late rejection, ledger conflicts, and at-most-once execution.
 

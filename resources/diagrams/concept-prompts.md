@@ -73,3 +73,11 @@ permission、sandbox、audit log、人工核准與 rollback，明確說模型變
 - 不放 model ID、版本、價格、stars、benchmark 或 provider 排名。
 - 執行 `python scripts/check-image-locale.py`、`python scripts/check-image-delivery.py`
   與 `python -m pytest scripts/test_stage075_content.py -q`。
+
+## Capstone · quote-to-report
+
+OpenAI ImageGen, 2026-12-19. The Traditional Chinese original sets the composition for the Simplified Chinese and English edits. On warm ivory, draw three colored-pencil scenes with dusty blue, soft sage and apricot. A letter and price tag lead to a hand checking quotes, then a spreadsheet and a short report. Keep the two arrows in the gaps. Omit a title and borders. Keep dates, prices and tool names in the lesson. Export as 960 px indexed PNG with up to 32 colors.
+
+- `quote-to-report.png` · 讀信、查價 → 比價後，你確認 → 更新表格和週報
+- `quote-to-report.zh-Hans.png` · 读信、查价 → 比价后，你确认 → 更新表格和周报
+- `quote-to-report.en.png` · Read & check prices → Compare & confirm → Update & report

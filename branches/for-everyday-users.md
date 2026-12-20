@@ -2,37 +2,35 @@
 
 > **繁體中文** | [简体中文](./for-everyday-users.zh-Hans.md) | [English](./for-everyday-users.en.md)
 
-> [← 回主路線](../README.md) · 你不必先學會寫程式，也不必走完整條主幹。
+> [← 回主路線](../README.md) · 你可以直接從這個練習開始，不用先學寫程式或讀完其他章節。
 
 <!-- freshness: canonical=branches/for-everyday-users.md; verified_on=2026-08-29; scope=chat-apps,connectors,cli-agents,local-runtimes,privacy,project-status; max_age_days=90 -->
 
 <a id="使用情境生活場景--ai-怎麼幫"></a>
 ## 📌 這條路幫你做什麼
 
-這條路教你把 AI 當成「先幫忙寫草稿的助手」。你先給它資料和要求，它先做一版；最後仍由你對照原文、修正並決定要不要使用。
+朋友說「星期五前交海報」，助手卻寫成「星期五下午三點」。多出來的時間是哪裡來的？
 
-你可以直接從第一個練習開始。不要先放真實姓名、密碼、病歷、合約或公司機密。
+[先試一則虛構訊息](#reminder-practice)。這題只寫草稿。別貼真實姓名、密碼、病歷、合約或公司機密。
 
 ## 🎯 學習目標
 
-完成這一頁後，你可以：
-
-1. 把要做的事、可用資料和輸出格式說清楚。
-2. 分清聊天介面、**App／Connector**、**CLI Agent** 與本地模型執行環境。
-3. 在連接帳號、開放檔案或執行指令前先看權限。
-4. 對照 **Source** 檢查 AI 草稿，不把流暢文字當成正確答案。
+1. 說清楚要做什麼、用哪些資料、怎麼回覆。
+2. 按任務選聊天、連接服務、終端機或本機模型。
+3. 連帳號、讀檔或跑指令前，先查看權限。
+4. 對照原文找出多寫的細節，決定草稿能不能用。
 
 ## 🧩 九個核心詞
 
-- **Prompt（提示）**：你交給 AI 的要求。像寫一張工作小紙條，要說要做什麼、可以用什麼資料、結果長什麼樣。
-- **Source（來源）**：你要 AI 依照的原文、圖片或資料。最後要回來對照它，不能只相信 AI 的記憶。
-- **Private Data（私人資料）**：不該隨便交給別人的資料，例如密碼、身分證號、未公開公司文件或他人的個資。
-- **Hallucination（幻覺）**：AI 不知道答案時，仍可能寫出一段很像真的內容。句子好看不代表事實存在。
-- **Human Review（人工審查）**：由人把草稿和 Source 一項一項比對，修正後才決定是否使用。
-- **App／Connector（服務連接器）**：聊天服務通往 Gmail、Drive 或其他服務的一扇門。它能做什麼，取決於產品和你給的權限。
-- **CLI Agent（命令列 Agent）**：在終端機裡工作的助手。它可能讀寫檔案或執行指令，所以動手前要先看計畫與 diff。
-- **Local LLM／Runtime（本地模型／執行環境）**：讓模型在自己的電腦上執行的軟體。Runtime 負責跑模型，不等於聊天 App，也不等於 CLI Agent。
-- **Approval Gate（人工核准關卡）**：真正寄信、改檔或執行高影響動作前，先停下來讓人確認。
+- **Prompt（提示）**：交給助手的便條。寫下任務、可用資料和想要的結果。
+- **Source（來源）**：原始訊息、圖片或資料。用它來核對答案。
+- **Private Data（私人資料）**：密碼、證件號碼、公司內部文件或別人的個資。
+- **Hallucination（幻覺）**：助手把沒根據的事說得像真的。例如，通知只寫星期五，它卻加了下午三點。
+- **Human Review（人工審查）**：你逐項核對草稿，修正後再決定是否採用。
+- **App／Connector（服務連接器）**　把訊息貼進聊天 App 就能寫草稿。想讓助手自己去 Gmail 或 Drive 找資料，才需要連接服務。部分產品也把這種連接功能叫 App。能查什麼取決於你的授權。
+- 在終端機裡，你可以用文字下指令。這種操作方式叫**命令列介面（Command-Line Interface，CLI）**。能在這裡讀檔、改檔或跑指令的助手叫 **CLI Agent**。先限制讀取範圍、關閉寫入，再看計畫和預計的改動。
+- **大型語言模型（Large Language Model，LLM）** 也能直接在你的電腦上執行。表裡的 **Local LLM／Runtime** 分別指本機模型和執行環境。模型負責回答，執行環境是讓它跑起來的軟體。
+- **Approval Gate（人工核准關卡）**：寄信、改檔等重要動作前，工具先停下來等你確認。
 
 <!-- connector-safety:start -->
 **連接帳號前，先問四件事：**
@@ -43,41 +41,50 @@
 4. **怎麼收回？** 找到停止任務、撤銷連接與刪除已存資料的方法。
 <!-- connector-safety:end -->
 
+<a id="reminder-practice"></a>
 ## 🛠 第一個練習：把虛構訊息變成可核對的提醒
 
-這題只用**虛構**資料。把下面整段直接貼到你正在使用的聊天工具：
+打開你常用的 AI 助手，貼上這段**虛構**訊息。先不用連行事曆。
 
 ```text
 來源訊息：
-「小安說星期五前會把海報草稿交給小美。活動日期是 9 月 12 日。訊息沒有寫交付時間。」
+小安要在星期五前
+把海報草稿交給小美。
+活動在 9 月 12 日。
 
-請幫我寫一段簡短提醒。只能使用來源訊息裡的事實，不要猜。
-請輸出：
-1. Draft
-2. Facts copied
-3. Needs confirmation
+請寫一則提醒。
+只能使用來源訊息裡的事實。
+不要猜，也不要替我傳送。
 
-不要替我傳送訊息。
+1. 提醒草稿（Draft）
+2. 原文依據
+（Facts copied）
+3. 待確認
+（Needs confirmation）
 ```
 
-完成後，自己做三個檢查：
+**對照原文。** 小安要在星期五前把海報草稿交給小美。9 月 12 日是活動日。幾點交？原文沒說，要留待確認。
 
-1. `Facts copied` 能不能逐句在 Source 找到？
-2. 沒有寫出的交付時間，有沒有放進 `Needs confirmation`？
-3. 工具有沒有只產生 Draft，而沒有自行傳送？
+只要事實正確、沒猜時間、沒送出，這題就完成了。想再試一次？把「星期五前」換成「下週，日期待定」，看助手會不會沿用星期五。
+
+想試試十幾封信一起來的情況？[請助手整理報價，再核對週報](../CAPSTONE.md#track-a-project)。
+
+想約時間？[讓助手比對兩人的空檔](#agent-permissions)。想改檔？[到 A1 改一份副本](../tracks/cli/A1-cli-intro.md)。
 
 <a id="起步你應該從哪一層進來"></a>
 <a id="給日常使用者的層級建議"></a>
-## 🚪 按工作選四扇門
+<a id="-按工作選四扇門"></a>
 
-**這四扇門不是等級。需要哪一扇才開哪一扇。** 多數單次任務只要第一扇；不是工具越多，結果就越好。
+## 🚪 寫草稿、查行事曆、改檔案，各用什麼工具？
+
+**按需要選一種就好。** 寫草稿，用對話框就夠了。想查行程，再讓助手讀取行事曆。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="聊天與連接器入口比較">
 <table align="center">
-  <thead><tr><th>入口</th><th>五歲也懂的說法</th><th>適合什麼</th><th>動手前先做什麼</th></tr></thead>
+  <thead><tr><th>工具</th><th>怎麼用，先注意什麼</th></tr></thead>
   <tbody>
-    <tr><td><strong>Chat surface</strong></td><td>打開一個對話框，請它先寫草稿</td><td>寫信、解釋文章、整理公開資料</td><td>移除 Private Data；準備可核對的 Source</td></tr>
-    <tr><td><strong>App／Connector</strong></td><td>幫聊天工具開一扇通往其他服務的門</td><td>搜尋已授權的郵件、檔案或行事曆</td><td>看清讀取與寫入權限；寫入動作保留人工確認</td></tr>
+    <tr><td><strong>Chat surface</strong></td><td>在對話框寫信、解釋文章或整理公開資料。貼上前刪掉私人資料，保留原文方便核對。</td></tr>
+    <tr><td><strong>App／Connector</strong></td><td>連上郵件、檔案或行事曆，只開放這次要查的資料。改資料或寄信前，讓助手先問你。</td></tr>
   </tbody>
 </table>
 </div>
@@ -85,32 +92,74 @@
 <a id="tier-2--cli-agent願意學命令列的進階使用者"></a>
 <div class="reader-route-table" role="region" tabindex="0" aria-label="CLI 與本機模型入口比較">
 <table align="center">
-  <thead><tr><th>入口</th><th>五歲也懂的說法</th><th>適合什麼</th><th>動手前先做什麼</th></tr></thead>
+  <thead><tr><th>工具</th><th>怎麼用，先注意什麼</th></tr></thead>
   <tbody>
-    <tr><td><strong>CLI Agent</strong></td><td>在終端機裡工作的助手</td><td>重複整理檔案或執行多步驟任務</td><td>限定資料夾，先看 preview／dry-run、command 與 diff，再批准</td></tr>
-    <tr><td><strong>Local LLM／Runtime</strong></td><td>模型在自己的電腦裡跑</td><td>離線實驗，或不想把指定資料交給雲端模型</td><td>確認選的是 local model；cloud model、web search 或雲端功能仍會連網</td></tr>
+    <tr><td><strong>CLI Agent</strong></td><td>在終端機整理一批檔案或接著做幾個步驟。先設成只能讀取練習資料夾。看過指令和預計的改動，再決定要不要執行。</td></tr>
+    <tr><td><strong>Local LLM／Runtime</strong></td><td>想離線練習或讓資料留在電腦上，先確認用的是本機模型。雲端模型、網頁搜尋和其他雲端功能仍會連網。</td></tr>
   </tbody>
 </table>
 </div>
 
-如果你只想聊天，不需要安裝 CLI Agent 或本地 Runtime。想學命令列時再去 [Track A 第一站](../tracks/cli/A1-cli-intro.md)；想了解模型時再去 [Stage 1](../stages/01-llm-basics.md)。
+想了解模型怎麼回答？看 [Stage 1](../stages/01-llm-basics.md)。
 
-## 🧑 個人 Agent：先交代目標與邊界
+<a id="agent-permissions"></a>
 
-<small>個人 Agent 產品查核：2026-10-02 UTC；新增與複核：2026-10-16 UTC。</small>
+<a id="-個人-agent先交代目標與邊界"></a>
+## <img class="course-symbol" src="../resources/ui/course/everyday-users.webp" width="28" height="28" alt=""> 個人 Agent：先交代目標與邊界
 
-**個人 Agent（Personal Agent）** 是能跨工具做多步驟工作的助手。你先交代目標，它先查資料、寫草稿，再拿回來給你確認。這類產品把模型、工具與權限放在一起。產品名稱不是底層模型名稱，也不是新的升級等級。
+**個人助手（Personal Agent）** 能接手一連串小事。你交代目標，模型幫忙判斷下一步。能查哪些資料、能做哪些動作，取決於產品和授權。
 
-也納入訊息式個人代理：看它是否保留個人情境、連接日常工具並持續追蹤。下表加入新創出身的 Instinct、Tab、Tomo 與 Poke。Poke 已加入 Cognition，不再列為獨立團隊。聊天陪伴、單一提醒工具與企業工作流平台不一定符合這個範圍。可用性與隱私細節見下方「帳號、資料、權限與費用」。
+[上次的小安和小美](#reminder-practice)想討論海報。先不要連接帳號，直接貼上虛構的空檔。
 
-第一次仍用上面的虛構訊息，先不要連接帳號。需要跨工具時，再限定它能讀什麼、能改什麼，以及何時必須停下來請你批准。寄出、發布、刪檔或付款前保留 **Approval Gate**。「持續工作」不代表可以跳過人工檢查。
+```text
+週四有空的時間。
+小安 14:00–15:00
+小美 14:30–16:00
+找出兩人都有空的時段，
+草擬討論海報的邀請。
+約不到就問我。
+不要新增行程或寄出。
+```
+
+**先核對，再換條件。** 兩人都能來的是 14:30–15:00。把小美的空檔改成 15:30–16:00 再試。這次助手應該問你還有哪天方便。
+
+助手先問了你，也沒擅自改行程？就可以[試試用助手整理報價](../CAPSTONE.md#track-a-project)。
+
+想試著把同一套做法用兩次？只用手機就能[整理兩則通知](../tracks/cli/A2-cli-workflow.md#cli-5)，做到第二則就可以停。
+
+**選做 · 連接自己的行事曆**
+
+要查自己的行事曆？先看[連接器權限](https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt)。只查空檔就只開讀取。做不到時，手動貼上去掉個資的時段。
+
+在工具中設好 **人工核准關卡（Approval Gate）**。寄出、發布、刪檔或付款前都要你確認。只在對話裡說「先問我」擋不住操作。
+
+找不到只讀或核准設定？先別連帳號。把上面兩個人的空檔貼給助手，請它寫一封邀請信，留在對話裡就好。
 
 **Claude Duet** 會在背景接續做事。台灣等支援地區的 Pro、Max、Ultra 和已啟用功能的 Team 可用。撤銷 App 連接後，**記憶不會自動刪除**。先用虛構資料做一次，再決定要連哪些帳號。([資格與資料限制](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet))
+
+<small>個人 Agent 產品查核 2026-10-02 UTC，補查 2026-10-16 UTC。連接器權限查核 2026-12-15 UTC。</small>
+
+<a id="learn-from-source"></a>
+
+**想靠助手學新東西？** GitHub 是分享程式和教材的網站。專案的檔案和修改紀錄放在 **儲存庫（Repository，簡稱 Repo）**。
+
+打開 [prompts.chat](https://github.com/f/prompts.chat) 的專案說明（**README**），找到列出 ChatGPT 和 Claude 的那一句。把原句貼在這段話下面。
+
+```text
+用這句話考我一題。
+等我回答，再引用原句，
+指出我說對了哪裡，
+還有哪些話缺少根據。
+```
+
+例如，原文說提示可以用在不同助手上。它有保證每個助手的答案一樣嗎？沒有。換一份你想學的工具說明，再試一次。
+
+想讓草稿讀起來更像你寫的？[給助手看一段你寫過的文字](../tracks/cli/A2-cli-workflow.md#style-practice)，看看它能不能照你的習慣寫。
 
 <a id="必修閱讀"></a>
 ## 📖 必修閱讀
 
-先讀這六個短入口；它們分別回答「怎麼問、能接什麼、資料會去哪裡」：
+依你要做的事，先讀一份。寫草稿看 1 或 2，接服務看 3 或 4，查隱私或本機設定看 5 或 6。
 
 1. [OpenAI — Prompt engineering best practices for ChatGPT](https://help.openai.com/en/articles/10032626-how-do-i-prompt-chatgpt-effectively)：學會把要求與 context 說清楚。
 2. [Anthropic — Get started with Claude](https://support.claude.com/en/articles/8114491-get-started-with-claude)：用一般對話方式開始，再逐步補充限制。
@@ -199,11 +248,11 @@
 
 CLI Agent 的安全起手式：
 
-1. 在測試資料夾放幾個可還原的虛構檔案。
-2. 先要求 read-only plan 或 preview／dry-run。
-3. 把可讀寫範圍限制在那個資料夾。
-4. 看清 command 與 diff，再批准小步驟。
-5. 執行後人工檢查；不要一開始就讓它寄信、刪檔、付款、push 或 deploy。
+1. 在練習資料夾放幾份可還原的虛構檔案。
+2. 先用工具設定權限，只能讀取這個資料夾，關閉寫入。做不到就停在這裡，改用聊天視窗手動貼上虛構內容。
+3. 請助手列出打算修改的檔案和改法，先預演（dry-run）。
+4. 自己核對指令（command）和修改前後的差異（diff），確認後才批准這一步，只開放需要的權限。
+5. 執行後自己再檢查一次。練習時別讓助手寄信、刪檔、付款、推送（push）或部署（deploy）。
 
 官方邊界：
 
@@ -223,29 +272,27 @@ CLI Agent 的安全起手式：
 - **語言練習**：請 AI 扮演對話伙伴；每次只糾正兩個錯誤，最後由你核對教材。
 - **週記草稿**：只用你願意放進工具的筆記；先列事實，再寫摘要。
 - **公開文章摘要**：附上原文，要求每個重點指出 Source 段落；自己打開原文檢查。
-- **虛構檔案整理**：先在測試資料夾 preview 新檔名，人工批准後才改名。
+- **虛構檔案整理**　先把工具設成只能讀取練習資料夾，再預覽新檔名。自己核對後，才批准這次改名。
 
 常見問題：
 
 - 回答猜了不存在的資料：縮短任務，明寫「不知道就放進 Needs confirmation」。
 - Connector 找不到資料：先檢查原服務權限、方案、workspace 管理員與支援 surface。
 - 本地模型很慢：先換較小模型；不要把「跑得動」誤當成「回答一定正確」。
-- 不知道選哪個入口：先用 Chat surface 完成第一題；真的需要讀外部服務、改檔或離線時再開其他門。
+- 不知道用哪個工具？先用對話框（Chat surface）做第一題。需要讀取行事曆、改檔案或離線使用時，再回來看比較表。
 
 </details>
 
 <a id="社群備註"></a>
 ## ✅ 完成檢查與下一站
 
-- [ ] 我能說出 Chat surface、App／Connector、CLI Agent 與 Local LLM／Runtime 的差別。
-- [ ] 我知道 AI 會產生 Hallucination，會回到 Source 做 Human Review。
-- [ ] 我不會把 Private Data 直接貼進不清楚資料政策的服務。
-- [ ] 寄出、改檔、執行命令或其他高影響動作前，我會保留 Approval Gate。
-- [ ] 我能分清個人 Agent 產品與模型，也會檢查可用性及共用資料範圍。
-
-下一站依你的需要選：
+- [ ] 我知道何時用聊天、連接器、命令列助手或本機模型。
+- [ ] 我能用原文指出助手多寫的時間。
+- [ ] 我知道哪些私人資料不能貼。
+- [ ] 會改動資料或執行指令時，我知道怎麼要求人工核准。
+- [ ] 我能分清助手產品和模型，也知道要查哪些存取權限。
 
 - 想把 Prompt 寫得更清楚：進 [Stage 2](../stages/02-prompt-engineering.md)。
-- 想安全使用 CLI Agent：進 [Track A1](../tracks/cli/A1-cli-intro.md)。
+- 想用終端機改一行再還原？進 [Track A1](../tracks/cli/A1-cli-intro.md)。
 - 想分清 App、Connector、MCP 與自動化：進 [知識工作者路線](./for-knowledge-worker.md)。
 - 想協助改善這條路：看 [CONTRIBUTING.md](../CONTRIBUTING.md)。

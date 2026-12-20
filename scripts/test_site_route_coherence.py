@@ -7,6 +7,7 @@ import struct
 from pathlib import Path
 
 import pytest
+import yaml
 
 
 def _rendered_link_titles(text: str) -> list[str]:
@@ -24,7 +25,7 @@ LOCALES = {
         "suffix": "",
         "track_a": "### Track A",
         "track_b": "### Track B",
-        "optional": ("建議", "不擋"),
+        "optional": ("建議", "選修"),
         "stage5_core": "5.1–5.4",
         "stage5_optional": "5.5–5.8",
         "readme_example_label": "可執行範例入口",
@@ -48,8 +49,8 @@ LOCALES = {
             "想法箱待討論還沒承諾",
         ),
         "foundation_route": "`Stage 0 → Stage 1 → Stage 2`",
-        "track_a_route": "`A1 → A2 → Stage 5 → A3 → Stage 8`",
-        "track_b_route": "`Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 7.5 → Stage 8`",
+        "track_a_route": "`A1 → A2 → Stage 5 → A3`",
+        "track_b_route": "`Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 8`",
         "roadmap_stale": (
             "2026-05 snapshot",
             "Stage 2 / Stage 3 2026 freshness 小修",
@@ -68,7 +69,7 @@ LOCALES = {
         "suffix": ".en",
         "track_a": "### Track A",
         "track_b": "### Track B",
-        "optional": ("recommended", "does not block"),
+        "optional": ("recommended", "optional"),
         "stage5_core": "5.1–5.4",
         "stage5_optional": "5.5–5.8",
         "readme_example_label": "Runnable examples",
@@ -92,8 +93,8 @@ LOCALES = {
             "idea-box-pending-discussion-not-committed-yet",
         ),
         "foundation_route": "`Stage 0 → Stage 1 → Stage 2`",
-        "track_a_route": "`A1 → A2 → Stage 5 → A3 → Stage 8`",
-        "track_b_route": "`Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 7.5 → Stage 8`",
+        "track_a_route": "`A1 → A2 → Stage 5 → A3`",
+        "track_b_route": "`Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 8`",
         "roadmap_stale": (
             "2026-05 snapshot",
             "Stage 2 / Stage 3 2026 freshness",
@@ -112,7 +113,7 @@ LOCALES = {
         "suffix": ".zh-Hans",
         "track_a": "### Track A",
         "track_b": "### Track B",
-        "optional": ("建议", "不影响"),
+        "optional": ("建议", "选修"),
         "stage5_core": "5.1–5.4",
         "stage5_optional": "5.5–5.8",
         "readme_example_label": "可执行范例入口",
@@ -136,8 +137,8 @@ LOCALES = {
             "想法箱待讨论还没承诺",
         ),
         "foundation_route": "`Stage 0 → Stage 1 → Stage 2`",
-        "track_a_route": "`A1 → A2 → Stage 5 → A3 → Stage 8`",
-        "track_b_route": "`Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 7.5 → Stage 8`",
+        "track_a_route": "`A1 → A2 → Stage 5 → A3`",
+        "track_b_route": "`Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 8`",
         "roadmap_stale": (
             "2026-05 snapshot",
             "Stage 2 / Stage 3 2026 freshness 小修",
@@ -293,8 +294,11 @@ def test_track_a_capstone_keeps_stage8_optional(
     assert "A1" in track_a and "A2" in track_a and "A3" in track_a
     assert "Stage 5" in track_a and "Stage 8" in track_a
     assert str(config["stage5_core"]) in track_a
+    stage8_sentences = [
+        sentence for sentence in re.split(r"[。.]\s*", track_a) if "Stage 8" in sentence
+    ]
     for marker in config["optional"]:
-        assert marker in track_a, (locale, marker)
+        assert any(marker in sentence for sentence in stage8_sentences), (locale, marker)
 
 
 @pytest.mark.parametrize("locale,config", LOCALES.items())
@@ -332,6 +336,23 @@ def test_roadmap_states_the_exact_canonical_routes(
     assert str(config["foundation_route"]) in text
     assert str(config["track_a_route"]) in text
     assert str(config["track_b_route"]) in text
+    design = read(ROOT / "stages/DESIGN.md")
+    for route in ("track_a_route", "track_b_route"):
+        assert str(config[route]) in design
+    optional_a, optional_b = {
+        "": ("選修 Stage 8", "Stage 7.5 選修"),
+        ".zh-Hans": ("选修 Stage 8", "Stage 7.5 选修"),
+        ".en": ("Stage 8 is optional", "Stage 7.5 is optional"),
+    }[str(config["suffix"])]
+    for route, label in (("track_a_route", optional_a), ("track_b_route", optional_b)):
+        route_line = next(line for line in text.splitlines() if str(config[route]) in line)
+        assert label in route_line
+    suffix = str(config["suffix"])
+    reminder = f"(branches/for-everyday-users{suffix}.md#reminder-practice)"
+    app_check = f"(CAPSTONE{suffix}.md#track-a-project)"
+    tool_check = f"(CAPSTONE{suffix}.md#track-b-project)"
+    assert text.index(reminder) < text.index(app_check) < text.index(str(config["foundation_route"]))
+    assert tool_check in text
 
 
 @pytest.mark.parametrize("locale,config", LOCALES.items())
@@ -344,9 +365,17 @@ def test_developer_branch_uses_the_canonical_track_a_route(
         for line in text.splitlines()
         if "A1-cli-intro" in line and "05-claude-code-ecosystem" in line
     )
-    assert "A1 → A2 →" in route_line
-    assert "stages/05-claude-code-ecosystem" in route_line
-    assert "→ A3" in route_line
+    assert str(config["stage5_core"]) in route_line
+    assert_in_order(
+        route_line,
+        (
+            "tracks/cli/A1-cli-intro",
+            "tracks/cli/A2-cli-workflow",
+            "stages/05-claude-code-ecosystem",
+            "tracks/cli/A3-cli-production",
+            "stages/08-agent-interfaces",
+        ),
+    )
     for marker in config["optional"]:
         assert marker in route_line, (locale, marker, route_line)
 
@@ -482,13 +511,18 @@ def test_stage7_umbrella_title_matches_all_direct_reader_routes(
     for page in examples:
         assert f"[{stage7_title}]" in read(page), (locale, page)
 
+    mkdocs = (ROOT / "mkdocs.yml").read_text(encoding="utf-8")
     if locale == "zh-TW":
-        assert f"- {stage7_title}: stages/07-multi-agent-production.md" in (
-            ROOT / "mkdocs.yml"
-        ).read_text(encoding="utf-8")
+        assert f"- {stage7_title}: stages/07-multi-agent-production.md" in mkdocs
         assert f"[{stage7_title}](stages/07-multi-agent-production.md)" in (
             ROOT / "scripts/build-mdbook.sh"
         ).read_text(encoding="utf-8")
+    else:
+        # Load labels without evaluating MkDocs' Python-specific tags.
+        plugins = yaml.load(mkdocs, Loader=yaml.BaseLoader)["plugins"]
+        languages = next(p["i18n"]["languages"] for p in plugins if "i18n" in p)
+        labels = next(lang["nav_translations"] for lang in languages if lang["locale"] == locale)
+        assert labels[LOCALES["zh-TW"]["stage7_title"]] == stage7_title
 
 
 def test_secondary_stage4_route_surfaces_put_the_graph_before_the_framework() -> None:
@@ -576,28 +610,28 @@ def test_legacy_stage_titles_are_absent_repo_wide() -> None:
 ENTRY_ROUTE = {
     "zh-TW": {
         "suffix": "",
-        "route_shape": "8 個主題 Stage + Stage 0 準備關 + Stage 7.5 進階閱讀站",
+        "route_shape": "Stage 0、八個主題（Stage 1–8）和進階選讀的 Stage 7.5",
         "count": "10 個學習站",
-        "summary": "⏱️ 查看時間估算（安排參考，不是截止日期）",
-        "heading": "## 從 Stage 0 到 Stage 8，另有 Stage 7.5 閱讀站",
+        "summary": "查看時間估算（安排參考，不是截止日期）",
+        "heading": "## 從 Stage 0 到 Stage 8，各章會做什麼？",
         "banner": "banner.png",
     },
     "en": {
         "suffix": ".en",
         "route_shape": (
-            "8 topic stages + the Stage 0 readiness check + the Stage 7.5 advanced reading stop"
+            "Stage 0, eight topics (Stages 1–8) and advanced reading in Stage 7.5"
         ),
         "count": "10 learning stops",
-        "summary": "⏱️ View time estimates (planning aid, not a deadline)",
-        "heading": "## Stage 0 through Stage 8, plus the Stage 7.5 reading stop",
+        "summary": "View time estimates (planning aid, not a deadline)",
+        "heading": "## What will you do in Stages 0–8?",
         "banner": "banner.en.png",
     },
     "zh-Hans": {
         "suffix": ".zh-Hans",
-        "route_shape": "8 个主题 Stage + Stage 0 准备关 + Stage 7.5 进阶阅读站",
+        "route_shape": "Stage 0、八个主题（Stage 1–8）和进阶选读的 Stage 7.5",
         "count": "10 个学习站",
-        "summary": "⏱️ 查看时间估算（安排参考，不是截止日期）",
-        "heading": "## 从 Stage 0 到 Stage 8，另有 Stage 7.5 阅读站",
+        "summary": "查看时间估算（安排参考，不是截止日期）",
+        "heading": "## 从 Stage 0 到 Stage 8，各章会做什么？",
         "banner": "banner.zh-Hans.png",
     },
 }
@@ -608,7 +642,10 @@ def test_readme_names_all_learning_stops_and_hides_only_time_detail(
     locale: str, config: dict[str, str]
 ) -> None:
     text = read(locale_path("README", config["suffix"]))
-    summary = f'<summary>{config["summary"]}</summary>'
+    summary = (
+        '<summary><img class="course-symbol" src="resources/ui/course/workflow.webp" '
+        f'width="28" height="28" alt=""> {config["summary"]}</summary>'
+    )
     start = text.index('<details markdown="1">', text.index(summary) - 40)
     end = text.index("</details>", start) + len("</details>")
     time_block = text[start:end]
@@ -822,11 +859,11 @@ def test_stage0_explains_foundations_before_its_figure_and_practice(suffix):
             self.text.append(data)
 
     source = (ROOT / f"stages/00-foundations{suffix}.md").read_text(encoding="utf-8")
-    core = source.index("## 🔑")
+    core = source.index('<div class="reader-core-terms"')
     image = source.index("../resources/diagrams/github-change-flow")
-    practice = source.index("## 🛠")
-    assert source.index("## 📌") < core < image < practice
-    explanation = source[core:image]
+    practice = source.index('id="first-local-exercise"')
+    assert source.index("goal.webp") < source.index("key.webp") < core < practice < image
+    explanation = source[core:practice]
     assert "<details" not in explanation
     for term in ("Python", "Terminal", "CLI", "Shell", "API", "JSON", "YAML",
                  "API token", "GitHub", "Git", "Repository", "README", "License",
@@ -837,3 +874,61 @@ def test_stage0_explains_foundations_before_its_figure_and_practice(suffix):
     rendered.feed(markdown.markdown(explanation))
     assert rendered.bold >= 21
     assert "**" not in "".join(rendered.text)
+
+
+@pytest.mark.parametrize("suffix", ["", ".en", ".zh-Hans"])
+def test_beginner_routes_are_visible_without_opening_code_samples(suffix: str) -> None:
+    def visible(stem: str) -> str:
+        source = read(locale_path(f"stages/{stem}", suffix))
+        return re.sub(r"<details\b[^>]*>.*?</details>", "", source, flags=re.S)
+
+    start = visible("00-foundations").split("goal.webp", 1)[0]
+    assert f"../branches/for-everyday-users{suffix}.md#reminder-practice" in start
+    assert f"01-llm-basics{suffix}.md" in start
+
+    basics = visible("01-llm-basics").split("## 🚪", 1)[0]
+    assert f"02-prompt-engineering{suffix}.md" in basics
+    assert f"../resources/study-plan{suffix}.md" in basics
+
+    prompts = visible("02-prompt-engineering")
+    finish = prompts.rsplit("## ✅", 1)[1]
+    for destination in (
+        f"../branches/for-everyday-users{suffix}.md#agent-permissions",
+        f"../tracks/cli/A1-cli-intro{suffix}.md",
+        f"03-tool-use-and-hello-agent{suffix}.md",
+    ):
+        assert f"]({destination})" in finish
+
+    exercises = prompts.split("## 🛠", 1)[1].split("## 🎒", 1)[0].split("\n### ")[1:]
+    assert len(exercises) == 3
+    for exercise in exercises:
+        assert all(amount in exercise for amount in ("`$0`", "`$0.05`"))
+    assert "`$0.10`" in exercises[-1]
+
+
+@pytest.mark.parametrize("suffix", ["", ".zh-Hans"])
+def test_stage1_goal_separates_bold_terms_from_following_words(suffix: str) -> None:
+    source = read(locale_path("stages/01-llm-basics", suffix))
+    goals = source.split("## 📌", 1)[1].split("\n## ", 1)[0]
+    # In GitHub Markdown a closing ** after punctuation cannot touch the next word.
+    assert not re.search(r"）\*\*(?=\w)", goals)
+
+
+@pytest.mark.parametrize("suffix", ["", ".en", ".zh-Hans"])
+@pytest.mark.parametrize(
+    "role, first_link",
+    [("developer", "Claude Code permissions"), ("researcher", "Gemini Notebook citation")],
+)
+def test_role_steps_render_as_lists(suffix: str, role: str, first_link: str) -> None:
+    import markdown
+
+    text = read(locale_path(f"branches/for-{role}", suffix))
+    section = next(part for part in text.split("\n## ") if f"1. [{first_link}" in part)
+    # A missing blank line can leave every item inside one paragraph on the site.
+    rendered = markdown.markdown(section, extensions=["extra"])
+    lists = re.findall(r"<ol>(.*?)</ol>", rendered, re.S)
+    readings = next((block for block in lists if first_link in block), "")
+    assert readings.count("<li>") == 6
+    if role == "developer":
+        goals = text.split("## 🎯", 1)[1].split("\n## ", 1)[0]
+        assert markdown.markdown(goals, extensions=["extra"]).count("<li>") == 4

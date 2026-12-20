@@ -7,7 +7,7 @@
 Corresponds to [Stage 3 — Tool Use & Your First Agent Loop](../../../stages/03-tool-use-and-hello-agent.en.md) Exercise 2.
 > 🎓 **How to use this**: First run the provided `starter.py` (`python starter.py`), then change exactly one small thing and run the existing test again: `python test.py`. If the test fails, undo or fix that one change and try again. You do not need to rename the file or rewrite the whole solution. See [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md) for the full method.
 
-> 📚 **Want the chapter-length version?** The starter in this folder is a 70-150 line illustrative build focused on `the core pattern + two SDK paths` — it is not in-depth teaching material. Recommended for depth:
+> 📚 **Start with tool selection.** Read the three tool descriptions. Which line tells you to use `calculator` for the arithmetic problem?
 > - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ the most complete Chinese-language course out there — chapter-based, covering 16 production capabilities. **this exercise maps to hello-agents' tool-calling / multi-tool dispatch chapter**
 > - [Anthropic Tool Use Cookbook](https://github.com/anthropics/claude-cookbooks/tree/main/tool_use) (complete notebooks: single tool → multi-tool → parallel)
 > - Full references in [Stage 3 Curated Projects](../../../stages/03-tool-use-and-hello-agent.en.md#-curated-projects)
@@ -15,7 +15,7 @@ Corresponds to [Stage 3 — Tool Use & Your First Agent Loop](../../../stages/03
 
 ## Why this matters
 
-This exercise puts an LLM in front of three tools in a single turn: `web_search`, `calculator`, `calendar_lookup`. The point isn't tool quality — it's watching how schema `name` / `description` / `parameters` steer the model's choice. Writing schemas well is one of the highest-leverage things you do in Stage 3.
+Ask the model, “Do I have a meeting tomorrow?” Will it pick `web_search`, `calculator` or `calendar_lookup`? Change the `name`, `description` or `parameters` in a tool’s schema and see whether the model makes a different choice.
 
 ## How to run — two paths
 
@@ -69,7 +69,7 @@ Three key differences (everything else is identical):
 | Reading tool call | `resp.content[i].type == "tool_use"` | `resp.choices[0].message.tool_calls[i]` |
 | input format | `call.input` is already a dict | `call.function.arguments` is a JSON string — needs `json.loads(...)` |
 
-The selection **logic** is backend-agnostic, but observed behavior varies by model and prompt. Keep the prompt, schema, and test set fixed; use an eval to record success rates and failure types.
+**To compare models**, use the same prompt, tool schema and test questions. Record how often each model picks the right tool and where it goes wrong.
 
 ## Common pitfalls
 

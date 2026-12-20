@@ -7,7 +7,7 @@
 Corresponds to [Stage 3 — Tool Use & Your First Agent Loop](../../../stages/03-tool-use-and-hello-agent.en.md) Exercise 6.
 > 🎓 **How to use this**: First run the provided `starter_bad.py` and `starter_good.py` (`python starter_bad.py`, `python starter_good.py`), then change exactly one small thing and run the existing tests again: `python test.py` and `python test_anthropic.py`. If a test fails, undo or fix that one change and try again. You do not need to rename the files or rewrite the whole solution. See [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md) for the full method.
 
-> 📚 **Want the chapter-length version?** The starter in this folder is a 70-150 line illustrative build focused on `the core pattern + two SDK paths` — it is not in-depth teaching material. Recommended for depth:
+> 📚 **Compare the tool descriptions.** Find `convert_temperature` in `starter_bad.py` and `starter_good.py`. Which version tells you how to supply the temperature and unit?
 > - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ the most complete Chinese-language course out there — chapter-based, covering 16 production capabilities. **this exercise maps to hello-agents' [Extra08 — How to Write a Good Skill](https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra08-如何写出好的Skill.md)**
 > - [OpenAI Function Calling guide](https://developers.openai.com/api/docs/guides/function-calling) + [the schema design cheatsheet](../../../resources/schema-design-cheatsheet.en.md)
 > - Full references in [Stage 3 Curated Projects](../../../stages/03-tool-use-and-hello-agent.en.md#-curated-projects)
@@ -15,12 +15,13 @@ Corresponds to [Stage 3 — Tool Use & Your First Agent Loop](../../../stages/03
 
 ## Why this matters
 
-Schemas are **part of the prompt** — and they're the part the model **leans on hardest** when choosing a tool. This exercise gives you `starter_bad` and `starter_good` for the same question: "Convert 32 Celsius to Fahrenheit."
+Ask “What’s 32 degrees Celsius in Fahrenheit?” Which tool does the model choose? Its **prompt includes the tool schema**. Compare the versions in `starter_bad` and `starter_good`.
 
-- **Bad schema**: short descriptions, every param as string, no `required`, no `enum` → LLM frequently misroutes temperature conversion to `process_data`
-- **Good schema**: clear usage, `value: number`, `unit: enum["celsius", "fahrenheit"]`, all required fields listed → use a fixed eval to measure whether it routes to `convert_temperature` more often
+1. Read each tool’s `description`. Can you tell when to use `process_data` and when to use `convert_temperature`?
+2. Check whether `required` lists both `value` and `unit`. Does `enum` limit the unit to `celsius` and `fahrenheit`?
+3. Check the type of `value`. A temperature should be a `number`. A `string` would treat it as text.
 
-When you write a schema, don't aim for "a human can read this". Aim for "the model can use this to rule out the wrong tool".
+Test both versions on the same questions. Count how often the assistant chooses `convert_temperature` in each one.
 
 ## How to run — two paths
 
@@ -70,7 +71,7 @@ Each test suite also asserts on the schema structure directly (`good` has `requi
 
 ## What to watch on each path (the teaching point)
 
-Models may respond differently to schema quality; keep the prompt, schema, and test set fixed and use an eval to record behavior. Ollama is especially useful for observing this difference:
+Try this in Ollama. Do different models pick the same tool? Keep the prompt, schema and test cases fixed and record each choice.
 
 | Observation | Anthropic Claude haiku | Ollama qwen2.5:3b |
 |---|---|---|

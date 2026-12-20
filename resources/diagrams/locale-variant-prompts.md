@@ -263,8 +263,9 @@ python scripts/check-image-locale.py
 
 ## 首頁 Banner 動畫
 
-- 原畫取自 `ca75de9814a321fb3a3e8db606f082b2c2422124` 的三語 Banner。保留各語言原有的 1672×941 版面、箭頭與 13 個圖示。A 包含現成 Agent，B 是打造自己的 Agent。
-- 18 秒循環依序標示共用基礎、A 和 B。收尾時五個角色一起淡亮，表示可以任選。文字與接線保持固定。使用者選擇減少動態時，圖上的所有資訊仍可閱讀。
+- 原畫取自 `ca75de9814a321fb3a3e8db606f082b2c2422124` 的三語 Banner。保留各語言原有的 1672×941 版面、箭頭與 13 處動畫。A、B 只在分岔處標示一次。底列三個圖示依序提醒讀者說明目標、先試一小步、核對結果。深色圖把相同提示放在標題下。
+- 18 秒循環依序標示共用基礎、A 和 B。收尾時五個角色一起淡亮，表示可以直接任選。文字與接線保持固定。使用者選擇減少動態時，圖上的所有資訊仍可閱讀。
+- 課程圖只寫站號和長期適用的學習目標。產品名、工具清單、練習情境和結業條件留在正文。深淺色圖共用 `scripts/roadmap-labels.json` 的三語站名。改練習不用重畫路線。若站名有變，除了上述封面重建步驟，還要執行 `python scripts/build-dark-roadmap.py`，檢查三語深色圖。
 
 ## 2026-08-30：首頁學習路徑 Banner
 
@@ -277,10 +278,10 @@ python scripts/check-image-locale.py
 - Track A：`A1 → A2 → Stage 5 → A3 → Stage 8`。
 - Track B：`3 → 4 → Stage 5 → 6 → 7 → 7.5 → Stage 8`。
 - Stage 5 後用上下兩條不交叉的路分開畫 A3 與 6／7／7.5，再於 Stage 8 匯合。
-- Stage 8 後才分到研究人員、開發者、教師、知識工作者與日常使用者。
+- 右側五個角色都可直接選讀，不必先完成 Stage 8。
 
-底部只保留三個不會因時間改變的提示：「使用現成 CLI Agent」、「打造自己的 Agent」、
-「一站一個小成果」與 repository URL。不得放週數、月份、每週時數、價格、版本、年份、
+底部只保留「說明目標」、「先試一小步」、「核對結果」與專案網址。
+不得放週數、月份、每週時數、價格、版本、年份、
 GitHub stars 或其他容易漂移的指標。箭頭只能落在卡片／節點邊緣；不得穿過文字、icon、
 框線或其他箭頭。三語必須使用同一節點、同一方向、同一色彩角色與同一欄位位置。
 
@@ -290,8 +291,10 @@ GitHub stars 或其他容易漂移的指標。箭頭只能落在卡片／節點�
 > bright blue/orange paths, purple shared hubs, rounded cards, generous whitespace,
 > and locale-specific text. Show Stage 0–1–2, A1–A2, 3–4, Stage 5,
 > then separate Stage 5–A3–Stage 8 and Stage 5–6–7–7.5–Stage 8 lanes before
-> the five role paths. Replace mutable duration metrics with
-> stable Track A, Track B, and one-result-per-stop guidance. Every arrow must land
+> the five optional roles. The app is a direct entry on A. Keep terminal tasks
+> on the A1 path. Label A and B only at the fork. Use the footer for “Set a goal”,
+> “Try one step”, “Check the result” and the repository URL. Leave tools and
+> changing examples in the lesson text. Every arrow must land
 > on a card or node edge. No text, icon, border, node, or arrow may overlap.
 
 ## 2026-09-13 · Stage 7 Eval 證據迴圈

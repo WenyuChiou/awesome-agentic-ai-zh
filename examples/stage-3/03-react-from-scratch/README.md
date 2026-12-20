@@ -7,7 +7,7 @@
 對應 [Stage 3 — 工具使用與第一個 Agent Loop](../../../stages/03-tool-use-and-hello-agent.md) 練習 3。
 > 🎓 **學習模式**：先執行提供的 `starter.py`（`python starter.py`），再只改一個小地方，然後重新執行既有測試 `python test.py`。如果測試失敗，就撤銷或修正這一個改動，再試一次。不需要改名檔案，也不需要整份解答重寫。完整方法看 [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md)。
 
-> 📚 **想要 chapter-length 深入版？** 本 folder 的 starter 是 70-150 行 illustrative 版、聚焦 `核心 pattern + 兩條 SDK path`，不是進階深度教材。深度教材推薦：
+> 📚 **第一次讀程式，先找三個地方。** 助手怎麼請求使用工具？程式怎麼把結果交回去？迴圈什麼時候會停？
 > - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ 中文圈最完整、章節式 + 16 種 production 能力。**本練習對應 hello-agents 的 ReAct 章節（搭配 [`learn_version` 分支](https://github.com/jjyaoao/HelloAgents/tree/learn_version)）**
 > - [ReAct 原論文](https://arxiv.org/abs/2210.03629)（Yao et al. 2022 第 3 節） + [pguso/ai-agents-from-scratch](https://github.com/pguso/ai-agents-from-scratch)（本機 LLM 從零實作）
 > - 完整 references 見 [Stage 3 精選 Projects](../../../stages/03-tool-use-and-hello-agent.md#-精選-projects)
@@ -15,7 +15,7 @@
 
 ## 為什麼從零寫
 
-ReAct（Reasoning + Acting）是現代 agent 的基礎 pattern：
+**ReAct（Reasoning + Acting）**讓助手一邊判斷、一邊行動。每做完一步，先看結果，再決定下一步。
 
 ```
 while not done:
@@ -31,7 +31,7 @@ LangGraph / CrewAI 把這個 loop 藏起來了。你**自己寫過一次**才知
 - stop_reason 為什麼是 `tool_use` 或 `end_turn`
 - max_iter 為什麼是 safety net
 
-70 行 Python 全交代清楚。
+先在 `react_loop` 裡找到 `max_iter`，看看用完最後一次機會時，程式會回傳什麼。
 
 ## 怎麼跑 — 兩條路徑
 
@@ -128,4 +128,4 @@ $env:MODEL = "claude-sonnet-5"; python starter_anthropic.py
 - **加更多 tool**：在 `TOOLS_SPEC` + `TOOL_IMPL` 補一個 entry 即可
 - **加 streaming**：把 `client.messages.create(...)` 換成 `with client.messages.stream(...) as s:`、邊跑邊印
 - **加 prompt cache**：在 `system=` 或 `tools=` 帶 `cache_control={"type":"ephemeral"}` 重複 call 省 90% token
-- **接 [LangGraph](https://langchain-ai.github.io/langgraph/) 或 [Pydantic AI](https://ai.pydantic.dev/) 看 framework 怎麼幫你藏掉這 70 行**
+- **試用 [LangGraph](https://langchain-ai.github.io/langgraph/) 或 [Pydantic AI](https://ai.pydantic.dev/)**，看看框架會幫你處理迴圈裡的哪些步驟。

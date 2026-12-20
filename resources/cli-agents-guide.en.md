@@ -4,7 +4,7 @@
 
 > [← Back to the main path README](../README.en.md) · [A1: Safely run your first small task](../tracks/cli/A1-cli-intro.en.md)
 
-This reference doc organizes 9 terminal CLIs around “what do you want to do now?” and checkable official sources. It does not score tools or choose an entry point by popularity or subjective ranking; first identify the role, then choose based on your provider, sign-in method, and safety boundaries.
+Want help writing code in a terminal? This guide uses official documentation to compare 9 command-line tools (CLIs) by task. Check which model providers each supports, how you sign in and which actions you can restrict. The tools are grouped by use, with no popularity ranking.
 
 ## First separate the roles: an agent is not a model or API
 
@@ -14,7 +14,7 @@ This reference doc organizes 9 terminal CLIs around “what do you want to do no
 </thead>
 <tbody>
 <tr><th scope="row">LLM</th><td>Generates text, code, or tool calls</td><td>Claude, GPT, Gemini</td><td>The model does not automatically have access to files on your computer</td></tr>
-<tr><th scope="row">Provider API</th><td>Provides requests, authentication, and billing for one model provider</td><td>Anthropic API, OpenAI API, Gemini API</td><td>An API is not a terminal workbench</td></tr>
+<tr><th scope="row">Provider API</th><td>Handles model requests, authentication and billing</td><td>Anthropic API, OpenAI API, Gemini API</td><td>Programs use it to call a model. To type commands in a terminal, you also need a command-line tool.</td></tr>
 <tr><th scope="row">Router</th><td>Forwards requests to multiple providers</td><td><a href="https://openrouter.ai/docs/faq">OpenRouter</a></td><td>A Router does not manage files or command permissions on an agent’s behalf</td></tr>
 <tr><th scope="row">Coding agent / harness</th><td>Reads files, edits, runs commands, and reports results in the terminal</td><td>Claude Code, Codex, OpenCode, Pi</td><td>Its approval, sandbox, and project trust settings need separate checking</td></tr>
 <tr><th scope="row">Local runtime</th><td>Loads and runs a model locally</td><td><a href="https://ollama.com/">Ollama</a></td><td>It can be called by an agent, but it is not a coding agent</td></tr>
@@ -28,7 +28,7 @@ This reference doc organizes 9 terminal CLIs around “what do you want to do no
 <tr><th scope="col">Your situation</th><th scope="col">What to check first</th><th scope="col">Differences to record</th></tr>
 </thead>
 <tbody>
-<tr><th scope="row">You already have an account with a model service</th><td>A CLI from that ecosystem, such as Claude Code, Codex, or Gemini CLI</td><td>Sign-in flow, approval, sandbox, and usage page</td></tr>
+<tr><th scope="row">You already have an account with a model service</th><td>A CLI from that ecosystem, such as Claude Code, Codex, or Antigravity CLI</td><td>Sign-in flow, approval, sandbox, and usage page</td></tr>
 <tr><th scope="row">You need to switch providers</th><td>OpenCode, goose, Aider, Hermes Agent, or Pi</td><td>Supported endpoints, model IDs, and where API keys are stored</td></tr>
 <tr><th scope="row">You want to route multiple providers through one place</th><td><a href="https://openrouter.ai/docs/faq">OpenRouter</a> paired with an agent</td><td>The actual provider route, data policy, usage, and billing</td></tr>
 <tr><th scope="row">You want to practice locally</th><td><a href="https://ollama.com/">Ollama</a> paired with an agent that supports a compatible API</td><td>Whether the model is local, and whether the agent can still run shell commands / write files</td></tr>
@@ -51,7 +51,7 @@ The tool facts below are visible. Record the “checked on” date alongside you
 <tbody>
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">Official model ecosystems</th><td><div data-field="entry"><strong>Claude Code</strong></div></td><td align="center" valign="middle">—</td><td><div data-field="audience"><strong>Who it currently suits:</strong> People who want to use the Anthropic ecosystem in the terminal</div><div data-field="models"><strong>Model / provider choices:</strong> Claude; Anthropic API</div></td><td><div data-field="auth"><strong>Sign-in method:</strong> Claude account or Anthropic API key</div><div data-field="safety"><strong>Safe starting point:</strong> Use a demo repo; keep the permission prompt</div><div data-field="status"><strong>Status:</strong> One of Anthropic’s official terminal, desktop, IDE, and cloud interfaces</div><div data-field="sources"><strong>Official sources:</strong> <a href="https://code.claude.com/docs/en/overview">docs</a> · <a href="https://github.com/anthropics/claude-code">repo</a></div></td></tr>
 <tr><td><div data-field="entry"><strong>Codex CLI</strong></div></td><td align="center" valign="middle">—</td><td><div data-field="audience"><strong>Who it currently suits:</strong> People who want to use OpenAI / ChatGPT sign-in in the terminal</div><div data-field="models"><strong>Model / provider choices:</strong> GPT family; OpenAI API</div></td><td><div data-field="auth"><strong>Sign-in method:</strong> ChatGPT sign-in or OpenAI API key</div><div data-field="safety"><strong>Safe starting point:</strong> Use the default approval and workspace sandbox; inspect the diff first</div><div data-field="status"><strong>Status:</strong> OpenAI’s open-source terminal coding agent</div><div data-field="sources"><strong>Official sources:</strong> <a href="https://learn.chatgpt.com/docs/codex/cli">docs</a> · <a href="https://github.com/openai/codex">repo</a></div></td></tr>
-<tr><td><div data-field="entry"><strong>Gemini CLI</strong></div></td><td align="center" valign="middle">—</td><td><div data-field="audience"><strong>Who it currently suits:</strong> People with Google authentication who want Gemini in the terminal</div><div data-field="models"><strong>Model / provider choices:</strong> Gemini; Google AI API or Vertex AI</div></td><td><div data-field="auth"><strong>Sign-in method:</strong> Google sign-in, Gemini API key, or Vertex AI</div><div data-field="safety"><strong>Safe starting point:</strong> Use approval mode; explicitly enable <code>--sandbox</code> when needed</div><div data-field="status"><strong>Status:</strong> Google’s open-source terminal agent</div><div data-field="sources"><strong>Official sources:</strong> <a href="https://google-gemini.github.io/gemini-cli/">docs</a> · <a href="https://github.com/google-gemini/gemini-cli">repo</a></div></td></tr>
+<tr><td><div data-field="entry"><strong>Gemini CLI</strong></div></td><td align="center" valign="middle">—</td><td><div data-field="audience"><strong>Who it currently suits:</strong> Code Assist users and holders of legacy paid API or Vertex AI keys</div><div data-field="models"><strong>Model / provider choices:</strong> Gemini; Google AI API or Vertex AI</div></td><td><div data-field="auth"><strong>Sign-in method:</strong> Organization sign-in or an eligible legacy key</div><div data-field="safety"><strong>Safe starting point:</strong> Use approval mode; explicitly enable <code>--sandbox</code> when needed</div><div data-field="status"><strong>Status:</strong> Google’s open-source terminal agent</div><div data-field="sources"><strong>Official sources:</strong> <a href="https://geminicli.com/docs/">docs</a> · <a href="https://github.com/google-gemini/gemini-cli">repo</a></div></td></tr>
 <tr><td><div data-field="entry"><strong>Grok Build</strong></div></td><td align="center" valign="middle">—</td><td><div data-field="audience"><strong>Who it currently suits:</strong> People who want to try xAI’s Grok terminal TUI</div><div data-field="models"><strong>Model / provider choices:</strong> Grok; xAI sign-in or API key</div></td><td><div data-field="auth"><strong>Sign-in method:</strong> Interactive browser sign-in on first launch; CI can use <code>XAI_API_KEY</code></div><div data-field="safety"><strong>Safe starting point:</strong> Start in a demo repo; do not copy <code>~/.grok/auth.json</code></div><div data-field="status"><strong>Status:</strong> xAI’s official open-source TUI coding agent</div><div data-field="sources"><strong>Official sources:</strong> <a href="https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/02-authentication.md">authentication</a> · <a href="https://github.com/xai-org/grok-build">repo</a></div></td></tr>
 </tbody>
 <tbody>
@@ -63,6 +63,8 @@ The tool facts below are visible. Record the “checked on” date alongside you
 </tbody>
 </table>
 </div>
+
+<small>Google account eligibility checked · 2026-12-16 UTC</small>
 
 <details markdown="1">
 <summary>More about OpenRouter and Ollama</summary>
@@ -94,7 +96,8 @@ OpenRouter is a Router, so it is not one of the 9 coding CLIs above; it provides
 - [Claude Code overview](https://code.claude.com/docs/en/overview) · [permissions](https://code.claude.com/docs/en/permissions)
 - [OpenAI Codex CLI](https://learn.chatgpt.com/docs/codex/cli)
 - [OpenCode](https://opencode.ai/docs/) · [canonical repository](https://github.com/anomalyco/opencode)
-- [Gemini CLI](https://google-gemini.github.io/gemini-cli/)
+- [Antigravity CLI](https://antigravity.google/product/antigravity-cli) · Use this for free accounts, Google AI Pro and Ultra.
+- [Gemini CLI](https://geminicli.com/docs/) <small>Google account eligibility checked · 2026-12-16 UTC</small>
 - [goose](https://block.github.io/goose/) · [canonical repository](https://github.com/aaif-goose/goose)
 - [Aider](https://aider.chat/docs/)
 - [Hermes Agent](https://hermes-agent.nousresearch.com/docs/)

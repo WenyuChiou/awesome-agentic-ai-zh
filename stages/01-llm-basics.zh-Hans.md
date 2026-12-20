@@ -1,161 +1,317 @@
-# Stage 1 — LLM 基础（LLM Basics）
+# Stage 1 — 认识语言模型
 
-**LLM**（Large Language Model，大型语言模型）会根据输入的文字生成回答。
+<a id="stage-1--llm-基础llm-basics" name="user-content-stage-1--llm-基础llm-basics"></a>
 
 > [繁體中文](./01-llm-basics.md) | [English](./01-llm-basics.en.md) | **简体中文**
 
-> 这一章先看语言模型怎样回答、怎样学习。你会用程序问模型一个问题，再看它读了多少文字、写了多少文字。
+小安、小美和小文想开会，群里只有两个人回复。能确定三个人什么时候都有空吗？
 
-<!-- freshness: canonical=stages/01-llm-basics.md; verified_on=2026-09-22; scope=models,pricing,availability,deprecations,model-lifecycle; max_age_days=90 -->
+你把消息发给 ChatGPT、Claude 或 Gemini 时，背后的**大型语言模型**会读取文字，再一小段一小段写出回答。它的英文全名是 **Large Language Model（LLM）**。
+
+<!-- freshness: canonical=stages/01-llm-basics.md; verified_on=2026-12-20; scope=models,pricing,availability,deprecations,model-lifecycle; max_age_days=90 -->
 
 ## 📌 学习目标
 
-- 用例子说明语言模型怎样根据输入生成回答。
-- 说明 **Token（词元）**、**Context Window（上下文窗口）**与**Temperature（温度）**各影响什么。
-- 分清训练模型和使用模型的区别。
-- 用程序发出第一个请求，再看响应里的用量。
+- 用自己的话说出语言模型怎么生成回答。
+- 对照原文，检查 AI 的回答有没有依据。
+- 说明模型一次能读多少文字，以及同一个问题为什么可能有不同的答案。
+- 分清何时看消息就够了，何时要请能用工具的助手（**AI Agent**）查日历。
+- 按需选择合适的模型。
 
-## 语言模型怎样回答？
+<a id="语言模型怎样回答" name="user-content-语言模型怎样回答"></a>
 
-回答时，模型会一小段一小段接着写，直到完成回答或达到上限。
+## 动手试一试
 
-> **你输入**：“小安周二下午有空。小美周二下午或周三上午有空。小文周二下午有空。大家什么时候能开会？”
->
-> **模型回答**：“周二下午。”
+打开你常用的 AI 助手，粘贴这段话。
 
-三个人的空闲时间都在你给的文字里。模型根据这些信息找出大家都有空的时间。
+```text
+小安、小美和小文想开会。
+
+小安：我周二下午有空。
+小美：周二下午、周三上午都行。
+
+三个人什么时候都有空？
+```
+
+- **如果它说还要问小文**，就直接补上小文的消息。
+- **如果它说三个人周二下午都有空**，先追问一句，看看它能不能找到原文。
+
+```text
+请对照我刚发的消息。
+哪一句提到小文有空？
+```
+
+接着，在**同一个对话**里粘贴小文的消息。
+
+```text
+小文：我周二下午也有空。
+
+现在能确定开会时间了吗？
+```
+
+### 同样是“周二下午”，有什么区别？
+
+| 对照消息 | 小文回复前 | 小文回复后 |
+|---|---|---|
+| 谁说周二下午有空？ | 小安、小美 | 小安、小美、小文 |
+| 能约在周二下午吗？ | 可以先问小文 | 三个人都有空 |
+
+小文回复前，周二下午只是个提议。等他也说有空，才确定三个人都能来。
+
+### 模型回答时，能参考哪些信息？
+
+模型回答时能参考的信息叫作**上下文（Context）**，比如这三条消息。
 
 ## 三个核心词
 
 ### 1. **Token（词元）**
 
-**Token** 是模型读写文字的小单位，像把句子分成积木。它不一定等于一个字。一个中文字或英文单词有时会拆成几块，由 **Tokenizer（分词工具）** 决定。练习 2 会从响应读出输入和输出的实际数量。
+“周二下午”四个字，算四个词元吗？
+
+不一定。**分词工具（Tokenizer）** 把文字分成小段，每段就是一个词元。分法因模型而异。模型逐个词元作答。练习 2 会教你查提问和回答的词元数。
 
 ### 2. **Context Window（上下文窗口）**
 
-**Context Window** 是模型一次能使用的 token 空间，像一张桌子。指令、数据、历史对话和回答都需要空间。处理长文档时，也要留意型号另外设置的输出上限。
+一个月的消息放得下吗？
+
+上下文窗口的大小决定模型一次能处理多少词元。指令、消息和回答共用空间。只发相关消息，给回答留点空间。回答另有长度上限。
 
 ### 3. **Temperature（温度）**
 
-**Temperature** 影响模型接着写时怎样选下一块文字。温度低时，模型更常选原本最可能的写法。温度高时，其他写法更容易出现。需要固定格式时可以先试低温，想多找几个点子时可以试高一点。
+同一题，为什么说法会变？
+
+温度影响模型怎么选下一个词元。调低时，模型更常选它认为最可能的写法。调高时，其他说法更容易出现。
+
+复制这段话，开两个新对话各粘贴一次。
+
+```text
+小安：周二下午有空。
+小美：周二下午或周三上午都行。
+小文：周二下午也可以。
+
+三个人什么时候都有空？
+请用一句话回答。
+还不确定的话，请帮我写句话，
+问还没确认时间的人。
+```
+
+两次都应该答“周二下午”。温度相同，说法也可能不同。
+
+小文回复前，温度再低也不能确定他有空。
+
+模型怎么学会选下一个词元？
 
 <a id="模型如何从数据走到-agent" name="user-content-模型如何从数据走到-agent"></a>
 
 ## 模型怎样学会？
 
-- **Pre-training（预训练）** 让模型从大量数据中学习模式。学会接续内容的结果叫 **Base Model（基础模型）**。
-- **Post-training（后训练）** 教模型照指令做事。经过指令训练的模型叫 **Instruct Model（指令模型）**。
-- **Fine-tuning（微调）** 用特定数据继续调整模型学到的数值，也就是权重。预训练和后训练也会改变权重。
-- **Inference（推理）** 用训练好的模型处理这次输入。刚才模型根据空闲时间回答“周二下午”，就是一次推理。
+刚才模型回答“周二下午”。它早就知道大家的日程，还是看了留言才知道？
 
-`数据 → Pre-training → Base Model → Post-training → Instruct Model`
+### “我周二下午有……”怎么接？
 
-后训练有几种常见做法。
+接“空”很自然，接“课”也说得通。
 
-- **SFT**（Supervised Fine-Tuning）用示例教模型作答。
-- **DPO**（Direct Preference Optimization）用一组较好和较差的答案教模型分辨偏好。
-- **RLHF**（Reinforcement Learning from Human Feedback）<br>用人的反馈帮助模型学习。
-- **RL**（Reinforcement Learning）让模型根据奖励学习。
+假设原文是“我周二下午有空”。训练时，模型先看前面的文字，试着预测下一个词元。
 
-想进一步了解模型怎样调整，可以看[模型训练与调整选修指南](../resources/model-training-guide.zh-Hans.md)。
+训练程序把预测和原文比一比，再调整影响预测的数值。这些数值叫 **权重**。
 
-- **GRPO**（Group Relative Policy Optimization）比较同一题的多个答案。
-- **LoRA**（Low-Rank Adaptation）只训练附加的小矩阵。
-- **PEFT**（Parameter-Efficient Fine-Tuning）是一组少改参数的方法。
+用大量文字反复练习，叫做 **Pre-training（预训练）**。练出来的 **Base Model（基础模型）** 已经能接着写下去。
 
-指南还会介绍**蒸馏（Distillation）**和**量化（Quantization）**。
+<!-- model-view:1-3 -->
+
+### 会接话，就能回答你的问题吗？
+
+你贴了三个人的留言，问“三个人什么时候都有空？请用一句话回答。”下面哪种回答有帮助？
+
+| 模型怎样回答 | 例子 |
+| :--- | :--- |
+| 接着写对话 | 小美说“那要约几点？” |
+| 回答你的问题 | 三个人周二下午都有空。 |
+
+开发者可以示范怎样回答，也可以让模型从反馈中学习。这是 **Post-training（后训练）** 的一个例子。专门训练过如何按指令回答的模型，叫做 **Instruct Model（指令模型）**。
+
+拿特定例子继续调整模型的权重，叫做 **Fine-tuning（微调）**。后训练时就可以这样做。
+
+<!-- model-view:4-5 -->
+
+### 那“周二下午”这个答案从哪里来？
+
+模型在训练时学会了怎么读留言、按要求回答。 **这三个人哪天有空，要看你这次贴的留言。**
+
+用训练好的模型读取这次的内容、生成回答，叫做 **Inference（推理）**。这时模型的权重通常不会改变。
+
+<!-- model-view:6 -->
+
+### 如果小文改口了呢？
+
+小文说他周二有课。开个新对话，粘贴这段。
+
+```text
+小安：周二下午有空。
+小美：周二下午或周三上午都行。
+小文：周二下午有课，周三上午有空。
+
+三个人什么时候都有空？
+请用一句话回答。
+还不确定的话，请帮我写句话，
+问还没确认时间的人。
+```
+
+**先看 AI 有没有直接约周三。** 小美和小文周三上午都有空。小安只提到周二，还得问问他。
+
+> 小安，你周三上午也有空吗？
+
+你只换了一条留言，答案就变了。模型不用重新训练。
+
+### 怎么教模型先问清楚？
+
+如果模型总是太早敲定时间，开发者可以怎么教？看总图第 4 格下方的三种做法。
+
+- **示范怎么答。** 用“先问小安周三上午有没有空”当例子，让模型照着学。这叫 **监督微调**，英文是 Supervised Fine-Tuning（SFT）。
+- **比较两个答案。** 标出“先问小安”比“直接约周三”更好。直接用这种偏好调整模型，叫 **直接偏好优化**，英文是 Direct Preference Optimization（DPO）。
+- **让模型试答，再给分。** 模型根据奖励学习，叫 **强化学习**，英文是 Reinforcement Learning（RL）。如果奖励来自人的评价，就用到了 **人类反馈强化学习**，英文是 Reinforcement Learning from Human Feedback（RLHF）。
+
+对照总图，第 1–5 格说明模型怎么学，第 6 格是它读留言作答的时候。
+
+数据 → Pre-training → Base Model → Post-training → Instruct Model
+
+想深入了解，请看[模型训练与调整选修指南](../resources/model-training-guide.zh-Hans.md)。
+
+<details markdown="1" class="model-training-options">
+<summary>选读｜还有哪些调整模型的方法？</summary>
+
+- 让模型试答同一题好几次，再比较这些答案，是 **群组相对策略优化** 的做法之一，英文是 Group Relative Policy Optimization（GRPO）。
+- **参数高效微调**，英文是 Parameter-Efficient Fine-Tuning（PEFT），只调整少量参数。例如 **低秩适配**，英文是 Low-Rank Adaptation（LoRA），可以只训练额外加上的小矩阵。
+- 让小模型跟着另一个模型学习，可以用 **蒸馏（Distillation）**。想用更少的比特表示数值，可以用 **量化（Quantization）**。
+
+</details>
 
 ## Agent 怎样帮我做事？
 
-刚才，你把三个人的空闲时间打成文字给模型。这次你只说：“帮我找三个人都能开会的时间。”你可以允许 **Agent** 去查日历。
+小美和小文周三上午都有空，小安只说周二下午可以。等他回复的时候，你能先做什么？
 
-- **Model（模型）** 看手上的信息，判断下一步。例如，还需要查谁的日历？
-- **Harness（执行架构）** 提供工具、管好权限，把查到的结果交回模型，也负责在需要时暂停或停止。
+如果小安和你共享了日历，你可以先找个他没安排的时间段，再问他方不方便。
 
-可以用 **Model + Harness** 记住这两个部分。
+这件事也可以请 **AI Agent（AI 助手）** 帮忙。你告诉它想做什么，它会根据手头的信息决定下一步。需要查日历时，它可以用工具帮你查。
 
-**执行前先确认权限。** 你允许 Agent 读取日历后，它找到周二下午。它先把时间给你看，等你同意才发邀请。
+**助手怎么知道要查谁？**
 
-你问：“台北现在多少度？”光看这句话，模型不知道现在的气温。如果你的程序接了天气工具，模型可以请它帮忙查。程序先确认这个工具可以用、城市也填好了，才去查，再把气温交给模型回答你。[到 Stage 3 试一次](./03-tool-use-and-hello-agent.zh-Hans.md)。
+- **Model（模型）** 读了留言，发现小安只说周二下午有空，于是提出要查他周三上午的日历。
+- **Harness（执行架构）** 是让模型使用工具的一套程序。它先确认日历是否已连接、能不能查。有权限才查空闲时间，把结果交回模型。没有权限，就停止查询。
 
-**Prompt（提示词）** 告诉模型任务和规则。**Tools（工具）** 可以查资料或执行动作。**Memory（记忆）** 保存之后会用到的信息。**RAG**（Retrieval-Augmented Generation，检索增强生成）先找资料，再让模型用找到的资料回答。
+这就是 **Model + Harness** 的分工。就算查不到日历，助手还是能帮你写句话问小安。
+
+**日历上有空，就能直接约吗？**
+
+把下面这段发给你常用的 AI。查询结果已经写在里面，这次练习看完信息后，怎么问小安。
+
+```text
+请只用下面的模拟数据，
+不要连接日历或其他工具。
+
+小美和小文周三上午都有空。
+小安还没说周三有没有空。
+小安的日历显示，
+周三上午 10 点到 11 点没有安排。
+
+帮我写一句话，
+问小安这个时间方不方便。
+只要草稿。
+不要发消息或创建会议。
+```
+
+> 小安，周三上午 10 点到 11 点方便开会吗？
+
+日历上没安排，小安也不一定方便。先等他点头，再决定要不要约。
+
+**执行前先确认权限。** 你只请助手写草稿，它就该停在这里。要发邀请，还得另外问过你。
+
+**看看图的右边，刚才用到了什么？**
+
+你用一句话交代任务，这句话就是 **Prompt（提示词）**。查询空闲时间这样的动作，助手可以通过 **Tools（工具）** 来完成。
+
+有些助手能用 **Memory（记忆）** 保存“你喜欢早上开会”这类信息。要是你问“公司规定要提前几天通知大家？”，助手可以先找出规定，再根据内容回答。这叫 **RAG（Retrieval-Augmented Generation，检索增强生成）**。
 
 ![从数据、预训练、后训练到推理。右侧列出 Agent 系统可搭配的提示词、RAG、记忆、工具与执行架构。](../resources/diagrams/model-lifecycle-to-agent.zh-Hans.png)
 
-图的左边先讲模型怎样学习。**推理**是用训练好的模型回答问题。图右边接着说明，Agent 怎样用这个模型和工具做事。用工具做事通常不会改变模型权重。
+左边是模型怎么学、怎么回答。右边是助手能搭配的工具和功能。查一次日历，通常不会改变模型的权重。
+
+想看程序怎么接上工具？[到 Stage 3 试试看查天气](./03-tool-use-and-hello-agent.zh-Hans.md)。
 
 <a id="常见的-ai-agent-有哪些" name="user-content-常见的-ai-agent-有哪些"></a>
 
 ### Agent 可以帮你做哪些事？
 
-同一个 Agent 可以帮你做不只一种事。
+帮你约时间，是个人助理的用法。换个任务，同一个助手也能帮上别的忙。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="四种常见的 Agent 用途" markdown="1">
 
-| 常见用途 | 例如请它做什么？ |
+| 常见用途 | 你可以怎么请它帮忙？ |
 | :--- | :--- |
-| **个人 Agent（Personal Agent）** | 查日历找空闲时间，等你点头再发邀请。 |
-| **软件开发 Agent（Coding Agent）** | 修一个代码错误，再运行测试确认。 |
-| **研究 Agent（Research Agent）** | 找几个资料来源，核对后整理要点，附上链接。 |
-| **业务流程 Agent（Business Workflow Agent）** | 把客服问题分给合适的团队，拿不准时交给同事。 |
+| **个人 Agent（Personal Agent）** | 找个大家都有空的时段。先给我看草稿，等我同意再发。 |
+| **编程 Agent（Coding Agent）** | 帮我修好这个错误，再跑一次测试。 |
+| **研究 Agent（Research Agent）** | 帮我查几份资料，比对说法，附上原文链接。 |
+| **业务流程 Agent（Business Workflow Agent）** | 把客服问题分给负责的团队。拿不准的先交给同事看。 |
 
 </div>
 
 ## 第一次练习怎样开始？
 
-两条路做同一件事：发出一句话，看到模型回答。用程序发出这个请求时，会通过 **API**（Application Programming Interface，应用程序接口）。
+**只想用现成的助手？** 如果你已经能看出小安还没答应，就可以直接去 [Stage 2 练习怎么问](02-prompt-engineering.zh-Hans.md)。想按自己的节奏学，也可以[请助手制订学习计划](../resources/study-plan.zh-Hans.md)。
 
-- **在自己的电脑运行一次**：[练习 1 · 本地 Ollama](#user-content-practice-1-local)。这条路没有供应商的模型 API 费用。
-- **用已有的云端 API 密钥运行一次**：[练习 1 · 云端 Anthropic](#user-content-practice-1-cloud)。先确认费率。
+**想让自己的程序也能问模型吗？** 程序通过 **API（Application Programming Interface，应用程序编程接口）** 发送问题，再接收模型的回答。选一条路试试看。
 
-看到回答后，再从响应的 `usage` 看这次读了多少、写了多少。想比较其他型号，再[查模型规格](#user-content-model-reference)。
+- 想在自己的电脑上运行，从[练习 1 · 本地 Ollama](#user-content-practice-1-local) 开始。不用付模型 API 费用。
+- 已经有 Anthropic 的 API 密钥，可以试[练习 1 · 云端 Anthropic](#user-content-practice-1-cloud)。先看费率再运行。
+
+第一次先看有没有收到回答。想换模型时，再来[查模型规格](#user-content-model-reference)。
 
 ## 🚪 进入条件
 
-主要路径使用本地 Ollama；开始前只需确认时间、工具和预算。
+用本地 Ollama 不需要云端密钥。第一次运行 Python，可以先试 [Stage 0 的小工具](00-foundations.zh-Hans.md#first-local-exercise)。
 
 <details markdown="1">
-<summary>🧭 展开时间、先备、环境与预算</summary>
+<summary>想知道要装什么、要花多少时间和钱？</summary>
 
-**时间与先备**
+程序练习约需 5–8 小时，可以分一周做完。按你选的那条路线准备就好。
 
-预留约 1 周、5–8 小时。你应该能运行 Python script，并对 HTTP／REST 有基本概念。主路径使用本地 Ollama，因此没有 API key 也不会卡住。如果还不熟悉 Python 或命令行，请先回到 [Stage 0](00-foundations.zh-Hans.md)。
+- **Path A（本地）** 安装 [Ollama](https://ollama.com)，运行 `pip install openai` 和 `ollama pull gemma4:e4b`。如果电脑内存不够，可以试 `gemma4:e2b`，程序里的型号也要一起换。
+- **Path B（云端）** 运行 `pip install anthropic`，把密钥放进环境变量 `ANTHROPIC_API_KEY`。别把密钥粘贴到对话里或写进代码。
 
-**环境**
-
-Path A 需要 [Ollama](https://ollama.com)、`pip install openai` 和 `ollama pull gemma4:e4b`。低内存机器可以改用 `gemma4:e2b`。Stage 3 之后的工具调用练习使用 `qwen2.5:3b`；不要把这个 tag 混到本章的聊天示例中。Path B 需要 `pip install anthropic` 和 `ANTHROPIC_API_KEY`。
-
-**预算**
-
-本地路径每次调用成本为 $0（仍会消耗电力和时间）。每个练习运行 3–5 次时，云端总额会随提示长度和型号变化；从每次响应的 `usage` 计算，再乘以计划次数。下面每个练习都给出单次预算提醒和阶段预算方法；这只是教学估算，不是账单保证。
+本地每次的模型 API 费用是 $0，仍会用到电和时间。云端按用量计费。要估整章的费用，先看每题会发几次请求，再把各题费用加起来。
 
 </details>
 
 ## 📚 必修阅读
 
-先知道这七个官方入口；需要时再打开，不必全部读完才开始练习。
+先读 1–3。第 4–7 项留着，遇到问题再查。
 
-先按 1–3 阅读，再开始练习；需要了解模型、tokenizer 或本地运行时细节时查阅 4–7：
-
-1. [OpenAI：模型如何开发](https://openai.com/policies/how-chatgpt-and-our-foundation-models-are-developed/) — 数据、训练与模型之间的关系。
-2. [Google Machine Learning：LLM 调整](https://developers.google.com/machine-learning/crash-course/llm/tuning) — 分清 Prompt Engineering、Fine-tuning 与 Distillation 的边界。
-3. [Anthropic Claude 模型总览](https://platform.claude.com/docs/en/models/overview) — 型号、context 和价格入口。
-4. [OpenAI API 模型](https://developers.openai.com/api/docs/models) — 型号与计价字段。
-5. [Google Gemini 模型](https://ai.google.dev/gemini-api/docs/models) — GA／Preview 状态与 context。
-6. [Hugging Face LLM Course：Tokenizers](https://huggingface.co/learn/llm-course/chapter6/1) — tokenizer 如何切分文本。
-7. [Ollama 官方网站](https://ollama.com) — 安装和运行本地模型。
+1. [OpenAI：模型怎么学](https://openai.com/policies/how-chatgpt-and-our-foundation-models-are-developed/) — 训练数据怎么影响模型？
+2. [Google：调整语言模型](https://developers.google.com/machine-learning/crash-course/llm/tuning) — 改提示词、微调和蒸馏有什么差别？
+3. [Anthropic：Claude 模型总览](https://platform.claude.com/docs/en/models/overview) — 一次能读多少？怎么算钱？
+4. [OpenAI 模型文档](https://developers.openai.com/api/docs/models) — 查型号和费率。
+5. [Google Gemini 模型文档](https://ai.google.dev/gemini-api/docs/models) — 看哪些版本还在预览，以及一次能读多少。
+6. [Hugging Face 分词教学](https://huggingface.co/learn/llm-course/chapter6/1) — 看文本怎么切成词元。
+7. [Ollama 官网](https://ollama.com) — 安装并启动本地服务。
 
 ## 🛠 动手练习
 
+练习 1 先看回答，练习 2 数词元，练习 3 估时间和费用。
+
 ### 练习 1：LLM API（hello world）
 
-**成果：** 用程序取得模型的回答，再从 `usage` 读出输出 token。
+**成果**　看模型的一句自我介绍，再找用量纪录 `usage`。
 
-**单次预算。** Ollama 的模型 API 费用是 $0。使用 Anthropic Haiku 5.5 时，按这次的输入和输出用量计费。提示长度不超过 100K token 时，费率是 `$0.10/$0.50`。超过时是 `$0.50/$2.50`，两组都是每百万 token 的输入／输出美元费率。
+各学习路线（Track）都能选本机（Path A）或云端（Path B）。
+
+**SDK（Software Development Kit，软件开发工具包）** 负责送出问题。本机版存成 `practice_1.py`，在同一个文件夹执行 `python practice_1.py`。
+
+- **本机**　输入和输出词元数是 `prompt_tokens`、`completion_tokens`。
+- **云端**　对应栏位是 `input_tokens`、`output_tokens`。
+
+**单次预算。** 本机 Ollama 的 API 费用是 $0。云端 Anthropic Haiku 5.5 按用量计费。每百万输入／输出 token 的美元费率，提示不超过 100K token 时为 `$0.10/$0.50`，超过时为 `$0.50/$2.50`。
 
 **阶段预算。** 本地反复运行仍为 $0。云端累加 3–5 次的实际费用。
-
-示例用 **SDK**（Software Development Kit，开发工具包）帮助程序发送请求。
 
 <details markdown="1" open>
 <summary>📋 <b>起手码 — Path A（本地 Ollama <code>gemma4:e4b</code>、默认）</b>（复制到 <code>practice_1.py</code>，运行 <code>python practice_1.py</code>）</summary>
@@ -233,9 +389,11 @@ print("✅ 练习 1 通过 — 已成功调用 Anthropic API")
 
 ### 练习 2：Tokens
 
-**成果：** 重复发送同一个提示，观察语言、temperature 和输出长度如何改变 token 用量。单次预算：Ollama $0；Anthropic Haiku 按该次 input／output usage 与官方费率计算。阶段预算：本地为 $0；Path B 累加 3–5 组重复测试的实际 `usage`。
+**成果**　同样请模型用一句话描述一只猫，改用英文问，词元数会一样吗？先看输入，再比较每次回答最短和最长用了多少词元。
 
-<details markdown="1" open>
+**单次与整章预算**　本地每种语言运行 10 次，API 费用 $0。云端各运行 20 次，**共 40 次请求**。想先试 4 次？把 `range(20)` 改成 `range(2)`。程序会算出这道题的费用。
+
+<details markdown="1">
 <summary>📋 <b>起手码 — Path A（本地 Ollama <code>gemma4:e4b</code>、默认）</b>（复制到 <code>practice_2.py</code>）</summary>
 
 ```python
@@ -286,7 +444,7 @@ print("💡 token 数会受 tokenizer 和实际内容影响；不要只按字数
 
 ```python
 # 需要：pip install anthropic
-import sys, statistics
+import sys
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
@@ -295,24 +453,39 @@ import anthropic
 client = anthropic.Anthropic()
 PROMPTS = {"中文": "用一句话描述一只猫在做什么。", "English": "Describe in one sentence what a cat is doing."}
 
+total_in = total_out = 0
 for label, prompt in PROMPTS.items():
+    input_count = 0
     output_tokens = []
     for _ in range(20):
         msg = client.messages.create(model="claude-haiku-4-5", max_tokens=80, temperature=1.0,
                                      messages=[{"role": "user", "content": prompt}])
+        input_count += msg.usage.input_tokens
+        total_out += msg.usage.output_tokens
         output_tokens.append(msg.usage.output_tokens)
-    print(f"[{label}] input={msg.usage.input_tokens} output min/max/mean={min(output_tokens)}/{max(output_tokens)}/{sum(output_tokens)/len(output_tokens):.1f}")
+    total_in += input_count
+    n = len(output_tokens)
+    mean = sum(output_tokens) / n
+    print(f"[{label}] input_total={input_count} input_mean={input_count / n:.1f}")
+    print(f"output min/max/mean={min(output_tokens)}/{max(output_tokens)}/{mean:.1f}")
+
+print(f"input_total={total_in} output_total={total_out}")
+print(f"Estimated USD: {(total_in + 5 * total_out) / 1_000_000:.6f}")
 ```
 
-Anthropic 调用使用 `client.messages.create()`、`usage.input_tokens` 和 content block，这些字段与 Ollama 的 OpenAI-compatible 形状不同。请用返回的 token 数计算本次成本。
+按 [Haiku 4.5 标准费率](https://platform.claude.com/docs/en/about-claude/pricing)估算，每百万词元输入 US$1、输出 US$5。最后两行是两种语言合计的用量和费用。
+
+<small>费率核查 · 2026-12-18 UTC</small>
 
 </details>
 
 ### 练习 3：Pricing / Latency
 
-**成果：** 分别测量同一个小任务的 token 成本与等待时间。单次预算：Ollama $0；Anthropic Haiku 按本次 input／output usage 与官方费率计算。阶段预算：本地为 $0；Path B 先运行 1 次取得实际数量，再乘以计划次数。
+**成果**　请模型自我介绍。本地示例跑 5 次，看平均等了几秒。这段等待时间叫 **延迟（Latency）**。云端示例跑 1 次，看这次花了多少钱。
 
-<details markdown="1" open>
+**单次与整章预算**　本地 API 费用 $0。云端用 Haiku 5.5。把输入和输出词元数各乘以每百万词元的单价，相加后除以 1,000,000。用量和费率相近，才能按这次的费用估算 1,000 次。整章要按各题的模型和用量分开算，再加起来。
+
+<details markdown="1">
 <summary>📋 <b>起手码 — Path A（本地 Ollama <code>gemma4:e4b</code>、测量 latency）</b>（复制到 <code>practice_3.py</code>）</summary>
 
 ```python
@@ -411,50 +584,28 @@ print("\n✅ 练习 3 通过（Anthropic）— 已计算本次成本；跨模型
 
 ### 推荐 Capstone：个人文档摘要成本／质量比较器
 
-建立一个小型命令行工具：读入 3–5 段你有权使用的文本，分别用 Ollama 和一个 Anthropic 型号摘要；记录输入／输出 token、延迟、估算成本，并用固定检查表标注摘要是否遗漏关键事实。它把本章三个核心词和模型选择器连接起来，不要求先做 RAG 或 agent。
+还记得小安吗？这次他回话了。请 AI 帮忙整理留言，看看它有没有漏掉“小安还没答应”。把这段发给你常用的助手。
+
+```text
+请用两句话整理下面的留言。
+分清楚谁已经确认、谁还没确定。
+不要自行补上开会时间。
+
+小美：周三上午可以。
+小文：周三上午可以。
+小安：我先看看，晚一点再告诉你。
+```
+
+**看结果**　小美和小文都能来，小安还没确定。如果摘要写成“三个人都能来”，就漏掉了最重要的事。
+
+想把它做成自己的摘要工具？挑 3–5 段你有权使用的文本，先列出每段不能漏的事。
+
+1. 用同一个提示词，请本地 Ollama 和云端 Anthropic 各写一份摘要。文本太长就分段。传到云端前，先确认你有权分享这些内容。
+2. 记下型号、输入和输出的词元数、等了多久、花了多少钱。
+3. 对照清单，看看各漏了什么。下次你会选哪个模型？为什么？
 
 <details markdown="1">
-<summary>📦 Capstone 验收清单与其他 Project 入口</summary>
-
-完成后应能展示：
-
-- 同一输入的两条路径与模型名称。
-- 每次调用的 input／output token、延迟与单次成本。
-- 固定的质量检查表，而不是只凭主观印象选模型。
-- 何时使用本地、何时接受云端成本，以及 context 不足时如何分批。
-
-下面的表格保留本章原有的 17 个延伸入口。它们是选读资源，不是本章必做项目。推荐度是编辑判断，不是 GitHub 热度：`⭐⭐⭐⭐⭐` 代表跳过会卡住；本表都是补充入口，所以如实使用 `⭐⭐⭐⭐`、`⭐⭐⭐` 或历史参考的 `⭐⭐`，不列会变化的 stars。
-
-<table align="center">
-  <thead><tr><th scope="col">分类</th><th scope="col">资源</th><th scope="col">入口</th><th scope="col">推荐度</th><th scope="col">用途／状态</th></tr></thead>
-  <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">官方 API 入门</th><td>Anthropic Cookbook</td><td><a href="https://github.com/anthropics/claude-cookbooks">GitHub</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Claude API notebook，可查 tool use、batch 和 prompt cache。</td></tr>
-    <tr><td>Anthropic Courses</td><td><a href="https://github.com/anthropics/courses">GitHub</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>已归档的官方课程；可看旧示例，动手时请对照下方现行 API Quickstart。</td></tr>
-    <tr><td>OpenAI Cookbook</td><td><a href="https://github.com/openai/openai-cookbook">GitHub</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>OpenAI API、structured output 和 function calling 示例。</td></tr>
-    <tr><td>Anthropic Claude API Quickstart</td><td><a href="https://platform.claude.com/docs/en/get-started">官方文档</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>快速完成第一次 Claude API 调用。</td></tr>
-  </tbody>
-  <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">中文教材</th><td>datawhalechina/happy-llm</td><td><a href="https://github.com/datawhalechina/happy-llm">GitHub</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>用中文理解 LLM 原理和训练流程。</td></tr>
-    <tr><td>datawhalechina/llm-universe</td><td><a href="https://github.com/datawhalechina/llm-universe">GitHub</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>从 API 基础延伸到知识库和 RAG。</td></tr>
-    <tr><td>datawhalechina/llm-cookbook</td><td><a href="https://github.com/datawhalechina/llm-cookbook">GitHub</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>Andrew Ng 课程的中文改编，更新速度较慢。</td></tr>
-    <tr><td>jingyaogong/minimind</td><td><a href="https://github.com/jingyaogong/minimind">GitHub</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>从零实现小型模型训练，Apache-2.0。</td></tr>
-  </tbody>
-  <tbody>
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">英文课程</th><td>Hugging Face — LLM Course</td><td><a href="https://huggingface.co/learn/llm-course/chapter1/1">课程</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Transformer、tokenizer 与 Hugging Face 生态。</td></tr>
-    <tr><td>LangChain Academy</td><td><a href="https://academy.langchain.com/">课程</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>官方免费课程，包含 RAG 与 agent。</td></tr>
-  </tbody>
-  <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">本地运行</th><td>ollama/ollama</td><td><a href="https://github.com/ollama/ollama">GitHub</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>本章 Path A 的本地运行入口。</td></tr>
-    <tr><td>ggml-org/llama.cpp</td><td><a href="https://github.com/ggml-org/llama.cpp">GitHub</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>理解量化和本地推理底层。</td></tr>
-    <tr><td>mudler/LocalAI</td><td><a href="https://github.com/mudler/LocalAI">GitHub</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>提供 OpenAI 兼容的 self-host 服务。</td></tr>
-    <tr><td>ml-explore/mlx</td><td><a href="https://github.com/ml-explore/mlx">GitHub</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>Apple Silicon 的机器学习框架。</td></tr>
-  </tbody>
-  <tbody>
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">从零理解</th><td>Karpathy — Let's build GPT from scratch</td><td><a href="https://www.youtube.com/watch?v=kCc8FmEb1nY">视频</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>用 PyTorch 从零构建 GPT。</td></tr>
-    <tr><td>rasbt/LLMs-from-scratch</td><td><a href="https://github.com/rasbt/LLMs-from-scratch">GitHub</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>用代码深入 tokenizer、attention 和训练。</td></tr>
-    <tr><td>karpathy/LLM101n</td><td><a href="https://github.com/karpathy/LLM101n">GitHub</a></td><td align="center" valign="middle">⭐⭐</td><td>已归档的课程大纲，属于历史参考，不是现行教学。</td></tr>
-  </tbody>
-</table>
+<summary>另外几个可以自己做的小项目</summary>
 
 **其他 Project（按难度）**
 
@@ -464,84 +615,150 @@ print("\n✅ 练习 3 通过（Anthropic）— 已计算本次成本；跨模型
 
 </details>
 
+**学习资源**
+
+想看程序怎么写，先翻官方示例。想知道模型怎么学，可以从中文教材或英文课程挑一份。星星代表这份地图的推荐程度。
+
+<div class="reader-resource-catalog" role="region" tabindex="0" aria-label="学习资源" data-stage-projects="true">
+<table align="center">
+  <thead><tr><th scope="col">分类</th><th scope="col">资源</th><th scope="col">推荐度</th><th scope="col">用途／状态</th></tr></thead>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">官方 API 入门</th><td><a href="https://github.com/anthropics/claude-cookbooks">Anthropic Cookbook</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>看 Claude 如何用工具、分批处理请求，或复用提示词。</td></tr>
+    <tr><td><a href="https://github.com/anthropics/courses">Anthropic Courses</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>已封存。可以看旧例子，动手时请用下方的 API Quickstart。</td></tr>
+    <tr><td><a href="https://github.com/openai/openai-cookbook">OpenAI Cookbook</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>让模型按指定格式回答，或请程序调用函数。</td></tr>
+    <tr><td><a href="https://platform.claude.com/docs/en/get-started">Anthropic Claude API Quickstart</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>试着用程序问 Claude 一个问题。</td></tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">中文教材</th><td><a href="https://github.com/datawhalechina/happy-llm">happy-llm</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>用中文认识语言模型和训练方法。</td></tr>
+    <tr><td><a href="https://github.com/datawhalechina/llm-universe">llm-universe</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>练习接上知识库，让模型查过资料再回答。</td></tr>
+    <tr><td><a href="https://github.com/datawhalechina/llm-cookbook">llm-cookbook</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Andrew Ng 课程的中文改编。更新较慢。</td></tr>
+    <tr><td><a href="https://github.com/jingyaogong/minimind">minimind</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>从头训练小模型。授权为 Apache-2.0。</td></tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">英文课程</th><td><a href="https://huggingface.co/learn/llm-course/chapter1/1">Hugging Face — LLM Course</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>看文本怎么切成词元，再学 Transformer 如何处理这些词元。</td></tr>
+    <tr><td><a href="https://academy.langchain.com/">LangChain Academy</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>免费官方课程，从查资料回答问题（RAG）学到使用 Agent。</td></tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">本地运行</th><td><a href="https://github.com/ollama/ollama">ollama</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>跟着本章 Path A 在自己的电脑上跑模型。</td></tr>
+    <tr><td><a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>看模型如何减少占用的空间，再在本地产生回答。</td></tr>
+    <tr><td><a href="https://github.com/mudler/LocalAI">LocalAI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>自己搭建兼容于 OpenAI API 的服务。</td></tr>
+    <tr><td><a href="https://github.com/ml-explore/mlx">mlx</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>用 Apple Silicon 电脑做机器学习。</td></tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">从零理解</th><td><a href="https://www.youtube.com/watch?v=kCc8FmEb1nY">Karpathy — Let's build GPT from scratch</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>跟着视频用 PyTorch 从头做出 GPT。</td></tr>
+    <tr><td><a href="https://github.com/rasbt/LLMs-from-scratch">LLMs-from-scratch</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>对照书和代码，深入学分词、注意力机制和训练。</td></tr>
+    <tr><td><a href="https://github.com/karpathy/LLM101n">LLM101n</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐</span></td><td>课程大纲已封存，只供回顾。</td></tr>
+  </tbody>
+</table>
+</div>
+
+**还想多练一点吗？** 下面三题选你用得到的就好。
+
 ### 练习 4：Cross-Provider 比较
 
-**成果：** 用同一个提示比较不同供应商的输出，记录差异，不把单次结果当成排名。单次预算：Path A Ollama $0；Path B 按三家 API 的实际 token 计费。阶段预算：本地为 $0；云端先各运行 1 次，再按 3–5 组评测估算。
+**成果**　把同一个问题交给不同模型，看谁漏了重点、谁照你要的格式回答。一次的结果只能说明这一道题的表现。
+
+**单次与整章预算**　本地每次和整章都是 $0。云端每家先跑 1 次，按各家的词元用量计费。想比 3–5 组题目，再把各组费用加起来。
 
 <details markdown="1">
-<summary>🔬 练习 4 详细路径（选做）</summary>
+<summary>选做 4　怎么拿同一道题目来比？</summary>
 
-- **Path A（Ollama，主要练习）：** 使用 [`examples/stage-1/04-cross-provider/`](../examples/stage-1/04-cross-provider/) 的 Ollama 调用，先建立本地基线。
-- **Path B（Anthropic，可选）：** 在同一数据集加入 Anthropic SDK；如果也加入 OpenAI／Google，分别记录型号、参数、token 和失败情况。
-- 比较回答风格、长度、格式遵守度和事实遗漏；把结果视为你的任务小评测，不是官方规格或普遍排名。
+复制这句话，两边都问同一道题。
 
-这个 starter 包含三家 SDK 的并行调用，缺少某家 key 时会跳过；它是 illustrative 示例，不是 chapter-length 教程。
+```text
+小安说再看看，算答应吗？为什么？
+```
+
+- **Path A（本地 Ollama）** 回到[练习 1](#user-content-practice-1-local)，把请模型自我介绍的那句话换成上面这道题，保留代码里的双引号。
+- **Path B（云端）** 打开[跨供应商示例](../examples/stage-1/04-cross-provider/)里的 `starter.py`，把 `PROMPT` 双引号里的文字换成同一道题。程序会依次调用已设置密钥的 Anthropic、OpenAI、Google 服务，没设密钥的会跳过。至少要有一家能回复。
+
+把题目、型号、设置、回答和词元数放在一起看。哪一次没拿到回答，也记下原因。
 
 </details>
 
 ### 练习 5：Error Handling
 
-**成果：** 为错误分类、重试和停止条件写出可测试的处理流程。单次预算：Path A Ollama $0；Path B 只使用 mock 时没有 API 费用。阶段预算：本地与 mock 测试为 $0；若加入云端集成测试，限制为 1–2 次并累加实际 token 成本。
+**成果**　网络暂时断了，可以等一会儿再试。密钥打错了，一直重试也没用。试着让程序分清楚这两种情况。
+
+**单次与整章预算**　本地和模拟测试都是 $0。要连接云端测试，先试 1–2 次，按实际用量计算总费用。
 
 <details markdown="1">
-<summary>🧰 练习 5 详细路径（选做）</summary>
+<summary>选做 5　怎么试出程序会不会停？</summary>
 
-- **Path A（Ollama，主要练习）：** 先在 [`examples/stage-1/05-error-handling/`](../examples/stage-1/05-error-handling/) 运行 mock-based test，再用本地端点观察可恢复的网络错误。
-- **Path B（Anthropic，可选）：** 用 Anthropic SDK 的异常类型接上同一 retry wrapper；API key 错误和 context 过长不应无限重试。
-- 至少覆盖错误 API key、提示过长和网络中断；exponential backoff 要有上限和明确的最大尝试次数。
+- **Path A（本地）** 打开[错误处理示例](../examples/stage-1/05-error-handling/)，安装所需依赖包后运行 `python test.py`。测试会模拟连接失败，不用真的切断网络。
+- **Path B（Anthropic）** 运行 `python test_anthropic.py` 看模拟结果。只有实际调用云端时才需要密钥。
 
-这个 starter 不需要真的断网就能验证重试逻辑；它是 illustrative 示例，不是 chapter-length 教程。
+暂时连不上时，每次把等待时间加倍再试，这是 **指数退避（Exponential Backoff）**，例如先等 1 秒，再等 2 秒、4 秒。记得限制重试次数。密钥有误或输入太长，就先停下来修正。
 
 </details>
 
 ### 练习 6：Local LLM
 
-**成果：** 在自己的电脑上启动 Ollama，并通过 OpenAI-compatible API 调用本地模型。单次预算：Ollama $0（另有硬件电力成本）；Path B 按实际 token 计费。阶段预算：本地练习为 $0；若用 Anthropic 做一次质量对照，限制为 1–3 次并记录 usage。
+**成果**　请本地模型用三句话解释一个新名词，再数数看它写了几句。
+
+**单次与整章预算**　本地 API 费用 $0，电费另计。想比较云端回答，再用 Haiku 4.5 运行 1 次，按练习 2 的费率计算。
 
 **进阶选读（未实测）：** [Inkling 2 Mini](https://thinkingmachines.ai/model-card/inkling-2-mini/) 以 Apache 2.0 发布权重（许可核查：2026-12-01 UTC），支持文字和图片输入、文字输出。可比较多模态部署成本，不取代 Ollama 入门模型。
 
 <details markdown="1">
-<summary>🦙 练习 6 详细路径（选做）</summary>
+<summary>选做 6　用三句话解释新名词 · <code>practice_6.py</code></summary>
 
-**Path A（Ollama，主要可运行路径）：**
+这次要问的是 **ReAct（Reasoning and Acting，推理与行动）**。举例来说，先想好要查什么、动手查，再看结果决定下一步。
+
+**Path A（本地 Ollama）**
+
+沿用练习 1 的 `gemma4:e4b`。到 Stage 3 练习调用工具时，再换 `qwen2.5:3b`。
+
+已经装好 Gemma，也启动了 [Ollama](https://ollama.com)？直接看 Python 程序就好。
 
 ```bash
-# 1. 安装 Ollama：https://ollama.com
-ollama pull qwen2.5:3b
-ollama serve  # 默认 port 11434
+# 只在 Ollama 还没启动时执行第一行，另开一个终端下载模型。
+ollama serve
+ollama pull gemma4:e4b
 ```
 
+把下面这段保存为 `practice_6.py`。
+
 ```python
-# 需要：pip install openai
-# 运行前：Ollama 已启动，qwen2.5:3b 已下载
 import sys
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 from openai import OpenAI
 
-client = OpenAI(
-    base_url="http://localhost:11434/v1",
-    api_key="ollama",  # Ollama 不检查这个占位值
-)
-
+client = OpenAI(base_url="http://localhost:11434/v1", api_key="ollama")
 r = client.chat.completions.create(
-    model="qwen2.5:3b",
+    model="gemma4:e4b", max_tokens=200, reasoning_effort="none",
     messages=[{"role": "user", "content": "用 3 句话介绍什么是 ReAct。"}],
 )
-
-text = r.choices[0].message.content
-print("响应：", text)
-
-# === 自我验证 ===
-assert len(text) > 10, "响应太短，Ollama 可能没有启动"
-print("✅ 练习 6 通过 — 本地 Ollama 已能通过 OpenAI-compatible API 调用")
-print("💡 本次调用为 $0（不含电费）")
+choice = r.choices[0]
+text = choice.message.content or ""
+assert choice.finish_reason == "stop" and text.strip(), f"finish_reason={choice.finish_reason}"
+print(text)
+print(r.usage)
 ```
 
-**Path B（Anthropic，可选）：** 把同一个 ReAct 提示发送到 `claude-haiku-4-5`，保存响应和 `msg.usage`，再与 Path A 的格式遵守度、延迟和成本比较。不要把云端结果当成本地模型的规格保证。
+**Path B（云端 Anthropic）** 把同一句话交给云端模型。两边都只写了三句吗？
 
-没有 Ollama 时，可以把 `base_url` 换成 [LM Studio](https://lmstudio.ai)（`http://localhost:1234/v1`）或 [vLLM](https://github.com/vllm-project/vllm) endpoint；接口相同，但模型 tag 和硬件需求需要重新确认。
+```python
+import sys
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+import anthropic
+
+client = anthropic.Anthropic()
+msg = client.messages.create(
+    model="claude-haiku-4-5", max_tokens=200,
+    messages=[{"role": "user", "content": "用 3 句话介绍什么是 ReAct。"}],
+)
+text = "".join(block.text for block in msg.content if block.type == "text")
+assert msg.stop_reason == "end_turn" and text.strip(), f"stop_reason={msg.stop_reason}"
+print(text)
+print(msg.usage)
+```
+
+也可以试 [LM Studio](https://lmstudio.ai) 或 [vLLM](https://github.com/vllm-project/vllm)。先确认服务地址、模型名称和硬件需求，再改 `base_url`。
 
 </details>
 
@@ -549,6 +766,8 @@ print("💡 本次调用为 $0（不含电费）")
 <a id="模型在哪里运行" name="user-content-模型在哪里运行"></a>
 
 ### 查模型规格
+
+想知道自己的电脑跑不跑得动，或换一个云端模型要花多少钱？展开下表，点击型号就能看详细信息。
 
 <details markdown="1">
 <summary>🌐 完整 18 个家族表（官方规格入口）</summary>
@@ -571,7 +790,7 @@ print("💡 本次调用为 $0（不含电费）")
 | <a href="#user-content-model-family-llama"><strong>Llama 4</strong></a> | 自己部署前先查硬件和许可。 |
 | <a href="#user-content-model-family-phi"><strong>Phi-4</strong></a> | 自己部署前先查硬件和许可。 |
 | <a href="#user-content-model-family-qwen"><strong>Qwen3-4B</strong></a> | Qwen 家族的可下载版本。 |
-| <a href="#user-content-model-family-deepseek"><strong>DeepSeek V4.1 Flash 1017</strong></a> | DeepSeek 家族的可下载版本。 |
+| <a href="#user-content-model-family-deepseek"><strong>DeepSeek V4.1 Flash 1214</strong></a> | DeepSeek 家族的可下载版本。 |
 
 </div>
 
@@ -583,7 +802,7 @@ print("💡 本次调用为 $0（不含电费）")
 | :--- | :--- |
 | <a href="#user-content-model-family-claude"><strong>Claude Haiku 5.5</strong></a> · <a href="#user-content-model-family-claude"><strong>Claude Opus 5.5</strong></a> | Haiku 可用来做本章练习。较难的任务再比较 Opus（高阶）。 |
 | <a href="#user-content-model-family-gpt"><strong>GPT-6.2 Sol</strong></a> · <a href="#user-content-model-family-gpt"><strong>GPT-6.3 Astra</strong></a> | 一般任务可以先试 Sol。较难的任务再比较 Astra（高阶）。 |
-| <a href="#user-content-model-family-gemini"><strong>Gemini 4 Hydrogen</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Neon</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Carbon</strong></a> | 先查模型支持哪些输入。较难的任务再比较 Carbon（高阶）。 |
+| <a href="#user-content-model-family-gemini"><strong>Gemini Helium</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Neon</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Carbon</strong></a> | 整理文档或运行小任务，先试 Helium。复杂的程序再比较 Neon 和 Carbon。 |
 | <a href="#user-content-model-family-kimi"><strong>Kimi K3.1 Pro</strong></a> | 需要读长文档时，先查输入上限。 |
 | <a href="#user-content-model-family-qwen"><strong>Qwen4-Max</strong></a> | Qwen 家族的云端版本。 |
 | <a href="#user-content-model-family-deepseek"><strong>DeepSeek V4.1 Flash</strong></a> | DeepSeek 家族的云端版本。 |
@@ -616,7 +835,7 @@ print("💡 本次调用为 $0（不含电费）")
     <tr><th scope="row">Context</th><td>小型型号 128K；中型型号 256K</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="row">价格或授权</th><td>Gemma 4 Terms／license；不是 Apache 2.0</td></tr>
+    <tr><th scope="row">价格或授权</th><td>Gemma 4 采 Apache 2.0。其他版本请查各自的授权。</td></tr>
   </tbody>
   <tbody data-field="use">
     <tr><th scope="row">适合做什么</th><td>Edge、本地与受限硬件实验</td></tr>
@@ -625,7 +844,8 @@ print("💡 本次调用为 $0（不含电费）")
     <tr><th scope="row">限制</th><td>需逐项阅读授权条款；硬件需求按型号变化</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">官方来源</th><td><a href="https://ai.google.dev/gemma/docs/core">Gemma 核心文档</a> · <a href="https://ai.google.dev/gemma/terms">Gemma Terms</a></td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">官方来源</th><td><a href="https://ai.google.dev/gemma/docs/core">Gemma 核心文档</a> · <a href="https://ai.google.dev/gemma/terms">Gemma Terms</a></td></tr>
+    <tr><td><a href="https://gemma.ai/models/gemma-4/model-card/">Gemma 4 官方模型卡</a></td></tr>
   </tbody>
 </table>
 
@@ -655,7 +875,7 @@ print("💡 本次调用为 $0（不含电费）")
     <tr><th scope="row">适合做什么</th><td>自部署、微调、生态整合</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="row">限制</th><td>Scout 需要 H100 级硬件；授权不是 Apache／MIT</td></tr>
+    <tr><th scope="row">限制</th><td>Scout 有 109B 个参数。先确认内存和量化方式，再决定在哪里跑。</td></tr>
   </tbody>
   <tbody data-field="sources">
     <tr><th scope="row">官方来源</th><td><a href="https://dev.meta.ai/llama">Meta Llama 文档</a></td></tr>
@@ -787,7 +1007,7 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
   </tbody>
 </table>
 
-<small>核查日期 · 2026-12-11 UTC · Astra 6.3 API 与价格 · 其他 GPT 型号 2026-10-26／2026-11-19 UTC</small>
+<small>核查日期 · 2026-12-19 UTC · Astra 6.3 API 与价格 · 其他 GPT 型号 2026-10-26／2026-11-19 UTC</small>
 
 </details>
 
@@ -799,52 +1019,62 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
 <table data-model-family="Gemini" align="center">
   <thead><tr><th scope="col">字段</th><th scope="col">内容</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">目前推荐型号</th><td>Gemini 4 Hydrogen（<code>gemini-4-hydrogen</code>）</td></tr>
-    <tr><td>Gemini 4 Neon（<code>gemini-4-neon</code>）</td></tr>
-    <tr><td>Gemini 4 Carbon（<code>gemini-4-carbon</code>）</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">目前推荐型号</th><td>Gemini Helium<br /><code>gemini-helium</code></td></tr>
+    <tr><td>Gemini 4 Hydrogen<br /><code>gemini-4-hydrogen</code></td></tr>
+    <tr><td>Gemini 4 Neon<br /><code>gemini-4-neon</code></td></tr>
+    <tr><td>Gemini 4 Carbon<br /><code>gemini-4-carbon</code></td></tr>
     <tr><td>Gemini 3.8 Flash</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">状态</th><td>Hydrogen：stable。AI Studio／Gemini API 有免费与付费层。配额因 project、model 与 tier 而异。账号可用性须另查。</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">状态</th><td>Helium 自 2026-12-18 正式开放。Google AI Studio 和 Gemini API 都有免费和付费方案。</td></tr>
+    <tr><td>Hydrogen 已稳定发布（stable）。免费与付费方案都有，用量上限依项目和方案而定。</td></tr>
     <tr><td>Neon／Carbon：正式可用，无免费层。Carbon 自 2026-11-10 开放付费 API。</td></tr>
     <tr><td>Flash：正式可用。</td></tr>
-    <tr><td>退场提醒。 Google 已宣布停用 Gemini 4 Argon（<code>gemini-4-argon</code>）。从 2026-12-15 起，AI Studio 不再提供该选项。旧 API 请求会转到 Gemini 4 Carbon，并按 Carbon 计费。<a href="https://aistudio.google.com/docs/changelog#12-01-2026">官方迁移公告</a></td></tr>
+    <tr><td>Gemini 4 Argon 已弃用。自 2026-12-15 起，旧项目调用 <code>gemini-4-argon</code> 会转到 Gemini 4 Carbon。费用按 Carbon 计算。新项目无法使用旧代号。 <a href="https://aistudio.google.com/docs/changelog#12-15-2026">官方迁移公告</a></td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Context</th><td>Flash：1,048,576 context／65,536 最大输出。</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Context</th><td>用 Gemini API 调用 Helium 时，输入和输出共用 1M token。每次回复默认最多输出 64K。Antigravity 里的 Helium 上下文上限为 512K token。</td></tr>
+    <tr><td>Flash：1,048,576 context／65,536 最大输出。</td></tr>
     <tr><td>Carbon：输入与输出共用 1,048,576 token。默认同步输出上限 65,536。</td></tr>
     <tr><td>Neon：输入与输出共用 1,048,576 token。默认同步输出上限 65,536。</td></tr>
     <tr><td>Hydrogen：1,048,576 tokens 为输入、thinking 与输出共用的统一窗口。默认同步上限 65,536 含 thinking＋输出。Long decode 须提高 max_output_tokens。配合 background execution 或 client-side continuation。仍受共用窗口限制。</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">价格或授权</th><td>Standard API，每百万 token（US$）。按各行标示读取价格。</td></tr>
+    <tr><th scope="rowgroup" rowspan="8" align="center" valign="middle">价格或授权</th><td>Helium Standard（美元／百万 token）输入 $1.50。输出 $7.50（含思考用量，thinking）。读取自动缓存 $0.075。</td></tr>
+    <tr><td>Standard API，每百万 token（US$）。按各行标示读取价格。</td></tr>
     <tr><td>Hydrogen Standard：每百万 tokens 输入／输出（含 thinking）$1.50/$7.50。隐式缓存输入 $0.075。工具费另计。</td></tr>
     <tr><td>Neon：输入／缓存／输出 $3/$0.15/$15。</td></tr>
     <tr><td>Carbon 至 2026-11-30：输入／缓存／输出 $2/$0.10/$10。</td></tr>
     <tr><td>Carbon 自 2026-12-01：输入／缓存／输出 $4/$0.20/$20。</td></tr>
-    <tr><td>每百万 token，US$。Flash：2026-12-31 前输入／输出 $0.75/$3.75。</td></tr>
+    <tr><td>Gemini 3.8 Flash 每百万 token 的输入／输出价。至 2026-12-31 为 $0.75/$3.75。自 2027-01-01 起为 $1.50/$7.50。</td></tr>
+    <tr><td>Google 已公告，2027-01-12 起，Gemini 4 写入缓存的词元按基本输入价的 1.25 倍计费。每次请求都能选择关闭写入。</td></tr>
   </tbody>
   <tbody data-field="use">
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">适合做什么</th><td>Hydrogen：多模态输入、文本输出。支持 function calling 与 structured outputs。作为 Agent 比较选项。官方动态／未实测参考。</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">适合做什么</th><td>Helium 适合整理多份文档，或让几个助手同时处理不同的小任务。</td></tr>
+    <tr><td>Hydrogen：多模态输入、文本输出。支持 function calling 与 structured outputs。作为 Agent 比较选项。官方动态／未实测参考。</td></tr>
     <tr><td>Carbon 适合长时间、多步骤的编程工作。</td></tr>
     <tr><td>Neon 适合较复杂的编程或分析，兼顾完成速度。</td></tr>
     <tr><td>Flash 用于多模态与 Agent 练习。</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">限制</th><td>需要长输出时，先查型号是否支持 long decode 与 1M 共用窗口。</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">限制</th><td>Helium 只支持自动缓存。Antigravity 各方案都能用 Helium，配额与 Gemini API 分开算。</td></tr>
+    <tr><td>需要长输出时，先查型号是否支持 long decode 与 1M 共用窗口。</td></tr>
     <tr><td>Carbon／Neon 只支持自动缓存。输出费含推理 token，工具可能另计费。</td></tr>
     <tr><td>本章仍先用本机模型练习。</td></tr>
     <tr><td>Hydrogen 仅支持 implicit caching。不支持 explicit caching、Live API 或图片／音频生成。免费层内容可用于产品改进。Standard 付费层不使用，详见条款。</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">官方来源</th><td><a href="https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash">Gemini 3.8 Flash</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing">Gemini API 定价</a></td></tr>
+    <tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">官方来源</th><td><a href="https://aistudio.google.com/docs/changelog#12-18-2026">Helium</a> · <a href="https://aistudio.google.com/docs/latest-model">容量</a> · <a href="https://aistudio.google.com/docs/pricing#gemini-helium">API 价格</a> · <a href="https://antigravity.google/docs/models/">Antigravity</a></td></tr>
+    <tr><td><a href="https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash">Gemini 3.8 Flash</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing">Gemini API 定价</a></td></tr>
     <tr><td><a href="https://aistudio.google.com/docs/models/gemini-4-carbon">Carbon 规格</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/">正式开放</a></td></tr>
     <tr><td><a href="https://aistudio.google.com/docs/models/gemini-4-neon">Neon 规格</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/">发布公告</a></td></tr>
     <tr><td><a href="https://aistudio.google.com/docs/models/gemini-4-hydrogen">Hydrogen specs</a> · <a href="https://aistudio.google.com/docs/pricing#gemini-4-hydrogen">Hydrogen pricing</a> · <a href="https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen">Hydrogen migration</a> · <a href="https://aistudio.google.com/docs/terms">Terms</a> · <a href="https://aistudio.google.com/docs/rate-limits">Rate limits</a> · <a href="https://aistudio.google.com/docs/long-decode">Long decode</a></td></tr>
+    <tr><td><a href="https://aistudio.google.com/docs/models/gemini-helium">Helium 规格</a></td></tr>
+    <tr><td><a href="https://aistudio.google.com/docs/caching#gemini-4-caching-pricing-changes">Gemini 4 缓存计费</a></td></tr>
   </tbody>
 </table>
 
-<small>核查日期 · Gemini 家族 2026-10-29 UTC · Hydrogen 2026-11-15 UTC · Neon／Carbon 2026-11-19 UTC · Argon 退役与语音模型 2026-12-03 UTC</small>
+<small>核查日期 · Gemini 家族 2026-10-29 UTC · Hydrogen 2026-11-15 UTC · Neon／Carbon 2026-11-19 UTC · Gemini 4 Live 2026-12-03 UTC · Helium / Antigravity / Argon / Live 1 2026-12-19 UTC · 3.8 Flash 与 Gemini 4 缓存费率 2026-12-20 UTC</small>
 
 </details>
 
@@ -888,31 +1118,32 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
 <table data-model-family="Jev（TypeSafe AI）" align="center">
   <thead><tr><th scope="col">栏位</th><th scope="col">内容</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">当前推荐型号</th><td>TypeSafe direct：稳定 Jev 1.13（<code>jev-1.13.0</code>／<code>jev-latest</code>）</td></tr>
-    <tr><td>Preview Jev 1.14（<code>jev-1.14.0</code>／<code>jev-preview</code>）</td></tr>
-    <tr><td>Cloudflare route：<code>typesafe/jev</code></td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">当前推荐型号</th><td>TypeSafe direct 稳定版 · Jev 1.14 (<code>jev-1.14.0</code> / <code>jev-latest</code>)</td></tr>
+    <tr><td>Preview · Jev 1.16 (<code>jev-1.16.0</code> / <code>jev-preview</code>)</td></tr>
+    <tr><td>Cloudflare route · <code>typesafe/jev</code> (Jev 1.13)</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="row">状态</th><td>1.13：正式模型；1.14：Preview。服务仍为 Early access</td></tr>
+    <tr><th scope="row">状态</th><td>稳定版和 Preview 的代号会变。要重现同一个测试，请指定完整版本。</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>TypeSafe direct：64K／request，<code>state</code> 加最长 question 上限 32K。Cloudflare route：32K</td></tr>
+    <tr><th scope="row">Context</th><td>TypeSafe direct 每次请求 64K，单题含共用内容 32K。Cloudflare route 为 32K。</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="row">价格或授权</th><td>TypeSafe direct：US$0.042／百万 input token，output 不计费。Cloudflare route：以 Cloudflare dashboard 为准</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">价格或授权</th><td>TypeSafe direct 每百万输入 token US$0.042，输出不计费。Cloudflare route 以该平台价格为准。</td></tr>
+    <tr><td>只有 Jev 1.16 享限时优惠。至 2026-12-31 UTC 为 US$0.021，2027-01-01 UTC 起为 US$0.042。</td></tr>
   </tbody>
   <tbody data-field="use">
-    <tr><th scope="row">适合做什么</th><td>固定选项分类、路由、rubric 评分与 guardrail 判断</td></tr>
+    <tr><th scope="row">适合做什么</th><td>例如把来信分成退货、换货或其他，再分给对应的人（routing）。也能照评分表（rubric）打分，标出需要人工复查的信（guardrail）。</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="row">限制</th><td>不生成自由文本；概率不等于正确。程序与 Eval 决定门槛、权限与 fallback。262K 长 context 与图片须另启用，属 experimental，不是默认</td></tr>
+    <tr><th scope="row">限制</th><td>输出选项和概率，不能写自由文本。分数高也要检查权限。262K 长上下文与图片是实验功能（experimental），需要分别开启。</td></tr>
   </tbody>
   <tbody data-field="sources">
     <tr><th scope="row">官方来源</th><td><a href="https://docs.typesafe.ai/models">TypeSafe 模型规格</a> · <a href="https://docs.typesafe.ai/introduction">Jev 入门</a> · <a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev">Early access 公告</a> · <a href="https://developers.cloudflare.com/ai/models/typesafe/jev/">Cloudflare route</a> · <a href="https://docs.typesafe.ai/images">图片限制</a></td></tr>
   </tbody>
 </table>
 
-<small>核查日期 · 2026-10-15 UTC</small>
+<small>查核日期 · 2026-12-20 UTC</small>
 
 </details>
 
@@ -966,30 +1197,30 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
 <table data-model-family="DeepSeek" align="center">
   <thead><tr><th scope="col">栏位</th><th scope="col">内容</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">当前推荐型号</th><td>V4.1 Flash 1017（<code>deepseek-flash</code>）</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">当前推荐型号</th><td>V4.1 Flash 1214（<code>deepseek-flash</code>）</td></tr>
     <tr><td>V4 Pro 0813（<code>deepseek-v4-pro</code>）</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="row">状态</th><td>两者 API 正式可用；Flash 1017 另有开放权重。旧 V4 Flash 已退役。</td></tr>
+    <tr><th scope="row">状态</th><td>两者 API 正式可用；Flash 1214 另有开放权重。旧 V4 Flash 已退役。</td></tr>
   </tbody>
   <tbody data-field="context">
     <tr><th scope="row">Context</th><td>1M context／384K 最大输出</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="row">价格或授权</th><td><p>美元（US$）／每百万 token；以下依尖峰／离峰列。</p><p>Flash 未命中快取输入 US$0.30/$0.15、输出 US$1.20/$0.60、快取命中输入 US$0.006/$0.003。</p><p>Pro 未命中快取输入 US$1.32/$0.66、输出 US$3.96/$1.98、快取命中输入 US$0.044/$0.022。</p><p>Flash 1017 开放权重为 MIT；自架硬件与执行费另计。</p></td></tr>
+    <tr><th scope="row">价格或授权</th><td><p>每百万 token 的美元价格（US$），按高峰／非高峰列出。</p><p>Flash 未命中缓存输入 US$0.30/$0.15、输出 US$1.20/$0.60、缓存命中输入 US$0.006/$0.003。</p><p>Pro 未命中缓存输入 US$1.32/$0.66、输出 US$3.96/$1.98、缓存命中输入 US$0.044/$0.022。</p><p>Flash 1214 开放权重为 MIT；自托管硬件与执行费另计。</p></td></tr>
   </tbody>
   <tbody data-field="use">
     <tr><th scope="row">适合做什么</th><td>推理、编程与大量 token 任务</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="row">限制</th><td><p>旧 <code>deepseek-v4-flash</code> 仍导向 Flash 1017。旧 <code>deepseek-v4-flash-vision-exp</code> 同样导向新版。旧名可用，不代表旧模型仍在服务。</p><p>峰值：周一至五 UTC 01:00–04:00、06:00–10:00。中国公众假期不算峰值；其余时间为离峰。</p><p>Flash 1017 权重是大型模型，不当作一般笔记本的起手式。</p></td></tr>
+    <tr><th scope="row">限制</th><td><p>旧 <code>deepseek-v4-flash</code> 仍导向 Flash 1214。旧 <code>deepseek-v4-flash-vision-exp</code> 同样导向新版。旧名可用，不代表旧模型仍在服务。</p><p>峰值：周一至五 UTC 01:00–04:00、06:00–10:00。中国公众假期不算峰值；其余时间为离峰。</p><p>Flash 1214 权重是大型模型，不当作一般笔记本的起手式。</p></td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">官方来源</th><td><a href="https://api-docs.deepseek.com/quick_start/pricing/">DeepSeek 模型与价格</a> · <a href="https://api-docs.deepseek.com/updates/">更新记录</a> · <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017">Flash 1017 官方权重</a></td></tr>
+    <tr><th scope="row">官方来源</th><td><a href="https://api-docs.deepseek.com/quick_start/pricing/">DeepSeek 模型与价格</a> · <a href="https://api-docs.deepseek.com/updates/">更新记录</a> · <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214">Flash 1214 官方权重</a></td></tr>
   </tbody>
 </table>
 
-<small>核查日期 · 2026-10-23 UTC</small>
+<small>查核日期 · 2026-12-20 UTC</small>
 
 </details>
 
@@ -1042,34 +1273,37 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
 <table data-model-family="MiniMax" align="center">
   <thead><tr><th scope="col">栏位</th><th scope="col">内容</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">当前推荐型号</th><td>MiniMax M4（<code>MiniMax-M4</code>）</td></tr>
-    <tr><td>MiniMax M3.1 Flash（<code>MiniMax-M3.1-Flash</code>）</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">当前推荐型号</th><td>MiniMax M4 (<code>MiniMax-M4</code>)</td></tr>
+    <tr><td>M4 Highspeed (<code>MiniMax-M4-Highspeed</code>)</td></tr>
+    <tr><td>MiniMax M3.1 Flash (<code>MiniMax-M3.1-Flash</code>)</td></tr>
     <tr><td>MiniMax M3</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="row">状态</th><td>M4／M3.1 Flash：MiniMax API 可用<br />M3：旧版 API，也提供开放权重</td></tr>
+    <tr><th scope="row">状态</th><td>M4、M4 Highspeed 和 M3.1 Flash 可通过 API 使用。M3 有可下载权重。</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>M4／M3：1M token。M3.1 Flash：以端点文档为准</td></tr>
+    <tr><th scope="row">Context</th><td>M4 / M4 Highspeed / M3.1 Flash · 1M tokens</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">价格或授权</th><td>每百万输入／缓存读取／输出 token</td></tr>
-    <tr><td>M4：US$0.80/$0.05/$3.10</td></tr>
-    <tr><td>M3.1 Flash：US$0.15/$0.015/$0.60</td></tr>
-    <tr><td>M3 权重采用 MiniMax Community License</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">价格或授权</th><td>每百万 token，依序是输入、缓存读取和输出。</td></tr>
+    <tr><td>M4 · US$0.80/$0.05/$3.10</td></tr>
+    <tr><td>M4 Highspeed · US$1.60/$0.10/$6.20</td></tr>
+    <tr><td>M3.1 Flash · US$0.15/$0.015/$0.60</td></tr>
+    <tr><td>M3 · MiniMax Community License</td></tr>
   </tbody>
   <tbody data-field="use">
     <tr><th scope="row">适合做什么</th><td>M4：多步编程或视觉任务。M3.1 Flash：反复处理简单文本任务。M3：需要自行部署时比较</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="row">限制</th><td>M4 权重仍待发布。自行部署或分发 M3 权重前先读许可</td></tr>
+    <tr><th scope="row">限制</th><td>Highspeed 采按量计费。美国合作伙伴代管另有费率。自架 M3 前先读权重授权。</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">官方来源</th><td><a href="https://platform.minimax.io/docs/pricing/overview">MiniMax API</a> · <a href="https://www.minimax.io/blog/m4">MiniMax M4</a> · <a href="https://huggingface.co/MiniMaxAI/MiniMax-M3">MiniMax M3</a></td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">官方来源</th><td><a href="https://platform.minimax.io/docs/pricing/overview">MiniMax API</a> · <a href="https://www.minimax.io/blog/m4">MiniMax M4</a> · <a href="https://huggingface.co/MiniMaxAI/MiniMax-M3">MiniMax M3</a></td></tr>
+    <tr><td><a href="https://platform.minimax.io/docs/api-reference/text-openai-api">支持型号与上下文</a></td></tr>
   </tbody>
 </table>
 
-<small>核查日期 · 2026-12-11 UTC · 官方文档，未实测 API</small>
+<small>查核日期 · 2026-12-20 UTC</small>
 
 </details>
 
@@ -1081,32 +1315,41 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
 <table data-model-family="Muse" align="center">
   <thead><tr><th scope="col">栏位</th><th scope="col">内容</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">当前推荐型号</th><td>Muse Wonder（<code>muse-wonder-1.0</code>）</td></tr>
-    <tr><td>Muse Spark 1.3（<code>muse-spark-1.3</code>／<code>muse-spark-1.3-contributor</code>）</td></tr>
-    <tr><td>Muse Ember 1.1（<code>muse-ember-1.1</code>）</td></tr>
-    <tr><td>Muse Glimmer 30B</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">当前推荐型号</th><td>Muse Wonder 1.0 · <code>muse-wonder-1.0</code></td></tr>
+    <tr><td>Muse Spark 1.3 · <code>muse-spark-1.3</code></td></tr>
+    <tr><td>Muse Ember 1.1 · <code>muse-ember-1.1</code></td></tr>
+    <tr><td>Muse Glimmer 1.5 (30B) · Muse Spark Open (816B)</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="row">状态</th><td>Wonder／Spark：Preview API；Ember：API 可用（仅 Standard 模式）；Glimmer：开放权重</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">状态</th><td>Meta Model API 提供 Wonder（Preview）、Spark 和 Ember。</td></tr>
+    <tr><td>Glimmer 和 Spark Open 要另外下载权重，自己部署。</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>Wonder／Spark／Ember：1,048,576；Glimmer：131K</td></tr>
+    <tr><th scope="row">Context</th><td>Wonder / Spark 1.3 / Ember / Glimmer 1.5 / Spark Open · 1,048,576 tokens</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="row">价格或授权</th><td>每百万输入／cache hit／输出 token。Wonder Standard：US$4/$0.20/$20。Spark Standard：US$1.25/$0.15/$4.25。Spark Contributor：US$0.10/$0.002/$0.20，允许 Meta 用内容训练模型。Glimmer：Apache 2.0<br />Ember 1.1 Standard：US$0.07/$0.002/$0.35。长输入不加价</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">价格或授权</th><td>Standard 每百万 token，依序是输入、缓存读取和输出。</td></tr>
+    <tr><td>Wonder · US$4/$0.20/$20</td></tr>
+    <tr><td>Spark · US$1.25/$0.15/$4.25</td></tr>
+    <tr><td>Ember · US$0.07/$0.002/$0.35</td></tr>
+    <tr><td>Glimmer · Apache 2.0<br />Spark Open · Muse Model License</td></tr>
   </tbody>
   <tbody data-field="use">
-    <tr><th scope="row">适合做什么</th><td>Wonder 比较长任务与多文件编程工作。Spark 做较聚焦的云端工作；Glimmer 做本地 Agent。Ember 可用来反复做分类、提取字段或调用工具。</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">适合做什么</th><td>跨文件修改代码可以试 Wonder，多步骤查资料可以试 Spark。只想从邮件里提取字段，先试 Ember。</td></tr>
+    <tr><td>要自己部署又需要读视频，可以看 Glimmer 1.5。</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="row">限制</th><td>产品 Muse、API 模型、开放权重是不同东西。Wonder API 没有 Contributor。Wonder Full 只在特定 Muse Code 订阅提供，不能用 max effort 取得。Spark 1.3 音频支持仍不完整</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">限制</th><td>旧版 <code>muse-spark-1.3-contributor</code> 已于 2026-12-16 停用。请改用 <code>muse-spark-1.3</code>，按 Standard 费率计算。</td></tr>
+    <tr><td>Muse 是个人助手。Wonder Full 只在特定 Muse Code 订阅提供，调高 API 的推理强度也无法启用。</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">官方来源</th><td><a href="https://dev.meta.ai/docs/models">Meta Model API 模型</a> · <a href="https://dev.meta.ai/docs/pricing-rate-limits">价格与数据方案</a> · <a href="https://huggingface.co/meta-models/Muse-Glimmer-30B">Muse Glimmer</a> · <a href="https://dev.meta.ai/docs/muse-ember">Muse Ember</a></td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">官方来源</th><td><a href="https://dev.meta.ai/docs/models">Meta Model API 模型</a> · <a href="https://dev.meta.ai/docs/pricing-rate-limits">价格与数据方案</a> · <a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B">Glimmer 1.5 权重</a></td></tr>
+    <tr><td><a href="https://dev.meta.ai/docs/muse-ember">Muse Ember</a></td></tr>
+    <tr><td><a href="https://dev.meta.ai/help/policies-and-privacy/contributor-tier">旧方案停用</a> · <a href="https://dev.meta.ai/docs/muse-glimmer">Glimmer 1.5</a> · <a href="https://dev.meta.ai/docs/muse-spark-open">Spark Open</a></td></tr>
   </tbody>
 </table>
 
-<small>核查日期 · 2026-12-11 UTC · 官方文档，未实测 API</small>
+<small>查核日期 · 2026-12-20 UTC</small>
 
 </details>
 
@@ -1118,33 +1361,43 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
 <table data-model-family="Mistral" align="center">
   <thead><tr><th scope="col">栏位</th><th scope="col">内容</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">当前推荐型号</th><td>Mistral Large 4（<code>mistral-large-4-0</code>）</td></tr>
+    <tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">当前推荐型号</th><td>Mistral 5 Nano · <code>mistral-5-nano</code></td></tr>
+    <tr><td>Mistral 5 Flash · <code>mistral-5-flash</code></td></tr>
+    <tr><td>Mistral Large 4（<code>mistral-large-4-0</code>）</td></tr>
     <tr><td>Medium 3.5（<code>mistral-medium-3-5-26-04</code>）</td></tr>
     <tr><td>Small 4（<code>mistral-small-4-0-26-03</code>）</td></tr>
     <tr><td>Large 3</td></tr>
     <tr><td>Ministral 3</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="row">状态</th><td>Large 4 可通过 Mistral API 使用。权重已于 2026-10-29 发布。Small 4 正式可用。Medium 3.5 已弃用，新项目请选择 Large 4。</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">状态</th><td>5 Nano 和 5 Flash 的 API 是公开预览版（Preview），权重可下载。</td></tr>
+    <tr><td>Large 4 可通过 Mistral API 使用。权重已于 2026-10-29 发布。Small 4 正式可用。Medium 3.5 已弃用，新项目请选择 Large 4。</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>Large 4：1M。Medium 3.5／Small 4：256K</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Context</th><td>5 Nano 和 5 Flash 共用同一规格。上下文 1M，最多输出 256K。</td></tr>
+    <tr><td>Large 4：1M。Medium 3.5／Small 4：256K</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="row">价格或授权</th><td>每百万 token，US$。Large 4 输入／cache／输出：US$0.70/$0.07/$2.10；权重采用 Mistral Ecosystem Open-Weight License。Medium 3.5 权重采用 Modified MIT。Small 4：$0.15/$0.60，Apache 2.0</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">价格或授权</th><td>每百万 token，依序是输入、缓存读取和输出。两款权重均采 Mistral Ecosystem Open Weight License。</td></tr>
+    <tr><td>5 Nano · US$0.105/$0.0125/$0.30</td></tr>
+    <tr><td>5 Flash · US$0.21/$0.025/$0.60</td></tr>
+    <tr><td>每百万 token，US$。Large 4 输入／cache／输出：US$0.70/$0.07/$2.10；权重采用 Mistral Ecosystem Open-Weight License。Medium 3.5 权重采用 Modified MIT。Small 4：$0.15/$0.60，Apache 2.0</td></tr>
   </tbody>
   <tbody data-field="use">
-    <tr><th scope="row">适合做什么</th><td>比较推理、视觉、程序与工具使用。想自部署时，先选已有权重和授权的型号</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">适合做什么</th><td>大量短任务先试 5 Nano，写程序或连续调用工具可试 5 Flash。</td></tr>
+    <tr><td>比较推理、视觉、程序与工具使用。想自部署时，先选已有权重和授权的型号</td></tr>
   </tbody>
   <tbody data-field="limits">
     <tr><th scope="row">限制</th><td>Large 4 是开放权重，不代表完全开源；经营 Model-as-a-Service 业务的商业使用须另取得授权。自部署须先评估内存与推理环境，不是普通笔记本电脑入门模型。不要把整个家族都当成 Apache 2.0</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">官方来源</th><td><a href="https://docs.mistral.ai/models/mistral-large-4">Large 4 规格与价格</a> · <a href="https://mistral.ai/news/mistral-large-4-oss/">权重发布与授权说明</a> · <a href="https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B">官方模型卡</a> · <a href="https://docs.mistral.ai/resources/release-notes">发布状态</a> · <a href="https://docs.mistral.ai/models/mistral-medium-3-5-26-04">Medium 3.5</a> · <a href="https://docs.mistral.ai/models/mistral-small-4-0-26-03">Small 4</a></td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">官方来源</th><td><a href="https://docs.mistral.ai/models/mistral-large-4">Large 4 规格与价格</a> · <a href="https://mistral.ai/news/mistral-large-4-oss/">权重发布与授权说明</a> · <a href="https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B">官方模型卡</a></td></tr>
+    <tr><td><a href="https://docs.mistral.ai/resources/release-notes">发布状态</a> · <a href="https://docs.mistral.ai/models/mistral-medium-3-5-26-04">Medium 3.5</a> · <a href="https://docs.mistral.ai/models/mistral-small-4-0-26-03">Small 4</a></td></tr>
+    <tr><td><a href="https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview">Mistral 5 Nano / Flash</a></td></tr>
   </tbody>
 </table>
 
-<small>核查日期 · 2026-11-25 UTC</small>
+<small>查核日期 · 2026-12-20 UTC</small>
 
 </details>
 
@@ -1156,27 +1409,36 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
 <table data-model-family="Hunyuan" align="center">
   <thead><tr><th scope="col">栏位</th><th scope="col">内容</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="row">当前推荐型号</th><td><code>Hy3</code>（TokenHub）</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">当前推荐型号</th><td>Hy4 · <code>hy4</code></td></tr>
+    <tr><td>Hy4 Flash · <code>hy4-flash</code></td></tr>
+    <tr><td>Hy3 · <code>hy3</code></td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="row">状态</th><td>正式可用</td></tr>
+    <tr><th scope="row">状态</th><td>三款都可通过腾讯 TokenHub 使用。</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>256K</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Context</th><td>Hy4 / Hy4 Flash · 1M（输入 960K，输出 64K）</td></tr>
+    <tr><td>Hy3 · 256K</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="row">价格或授权</th><td>API：cache hit／输入／输出分别为 CNY 0.25／1／4，每百万 tokens</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">价格或授权</th><td>广州区目录价，每百万 token 人民币（CNY）。依序是输入、缓存命中和输出。</td></tr>
+    <tr><td>Hy4 · 6/0.30/18</td></tr>
+    <tr><td>只有 Hy4 享 50% 折扣。至 2026-12-31 23:59:59（北京时间）止，之后恢复目录价。</td></tr>
+    <tr><td>Hy4 Flash · 0.50/0.02/2</td></tr>
+    <tr><td>Hy3 · 1/0.25/4</td></tr>
   </tbody>
   <tbody data-field="use">
-    <tr><th scope="row">适合做什么</th><td>中文推理与 Tencent Cloud 整合</td></tr>
+    <tr><th scope="row">适合做什么</th><td>从图片提取字段时，用同一张图比较 Hy4 和 Hy4 Flash 的结果。</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="row">限制</th><td><code>hy3-preview</code> 已于 2026-08-31 下线；Hy4 仍是 Preview</td></tr>
+    <tr><th scope="row">限制</th><td>旧版 <code>hy4-preview</code> 已于 2026-12-07 下线，<code>hy3-preview</code> 已于 2026-08-31 下线。</td></tr>
   </tbody>
   <tbody data-field="sources">
     <tr><th scope="row">官方来源</th><td><a href="https://cloud.tencent.com/document/product/1823/130051">TokenHub 模型列表</a> · <a href="https://cloud.tencent.com/document/product/1823/130055">TokenHub 定价</a> · <a href="https://cloud.tencent.com/announce/detail/2391">Hy3 迁移公告</a> · <a href="https://huggingface.co/tencent/Hunyuan-A13B-Instruct">Hunyuan-A13B-Instruct (可下载权重)</a></td></tr>
   </tbody>
 </table>
+
+<small>查核日期 · 2026-12-20 UTC</small>
 
 </details>
 
@@ -1286,14 +1548,14 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
 <summary>按任务找模型时要查什么？</summary>
 
 - **写代码或用工具**：先用自己的小题目比较 GPT-6.2 Sol、GPT-6.3 Astra 或 Gemini 4 Neon，确认模型支持需要的工具。
-- **长文档、图片或视频**：先查 Gemini 4 Hydrogen 或 Kimi K3.1 Pro 支持哪些输入，再用自己的资料试一次。
-- **中文文字任务**：可以用同一道题比较 DeepSeek V4.1 Flash 和 GLM-5.3 的答案，再看价格、输出上限和可用性。
-- **在固定选项中分类或评分**：Jev 1.13（服务 Early access）返回 Choice、Score 或 Noul 的概率结果。置信度低时请人或另一个模型复查。执行高风险动作前，先请人批准。
+- **长文档、图片或视频**：先查 Gemini Helium 或 Kimi K3.1 Pro 支持哪些输入，再用自己的资料试一次。
+- **中文文字任务**：可以用同一道题比较 DeepSeek V4.1 Flash 和 GLM-5.4 的答案，再看价格、输出上限和可用性。
+- **在固定选项中分类或评分**：Jev 1.14返回 Choice、Score 或 Noul 的概率结果。置信度低时请人或另一个模型复查。执行高风险动作前，先请人批准。
 - **离线或自己部署**：先确认 Llama 4、Qwen3-4B 或 Gemma 4 的许可和硬件要求，再测量实际速度。
 
 </details>
 
-想做会听、能实时用声音回答的 Agent，可选读 [Gemini 4 Live](https://aistudio.google.com/docs/models/gemini-4-live)。要做实时语音翻译，另看 [Gemini 4 Live Translate](https://aistudio.google.com/docs/models/gemini-4-live-translate)。两者使用 Live API，运行前先看[官方价格](https://aistudio.google.com/docs/pricing#gemini-4-live)。
+想让助手听你说话、直接用语音回答？先看[Gemini Live 1](https://aistudio.google.com/docs/changelog#12-16-2026) (`gemini-live-1`) · [Live 1 价格](https://aistudio.google.com/docs/pricing#gemini-live-1)。已有程序仍可用[Gemini 4 Live](https://aistudio.google.com/docs/models/gemini-4-live)。实时翻译另看[Gemini 4 Live Translate](https://aistudio.google.com/docs/models/gemini-4-live-translate)。
 
 **API 与决策模型选读**：完成一般请求后，再按任务需求比较。
 
@@ -1312,25 +1574,25 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
 
 <small>Decisions 与 Clef 选读核查 · 2026-10-23 UTC</small>
 
-<small>全表核查 · 2026-09-22 UTC</small>
+<small>全表核查 · 2026-12-20 UTC</small>
 
 </details>
 
 <details markdown="1">
 <summary>🧪 补充解释、排错与个人评测工具</summary>
 
-**为什么 temperature 会改变输出**
+**同一题，怎么每次答得不太一样？**
 
-LLM 每一步都会预测下一个 token 的概率分布，再按设置选出候选。低 temperature 让分布更集中；高 temperature 让不常见的候选也有机会。`max_tokens` 是输出上限，不保证输出长度。这只是帮助理解参数的简化模型，实际行为仍取决于供应商实现。
+模型每次都要选下一个词元。温度低，比较容易选到概率高的词元。温度高，其他词元被选到的机会也会增加。`max_tokens` 只设置上限，回答可以更短。
 
-**常见问题**
+**遇到问题，先看哪里？**
 
-- `Connection refused`：确认 `ollama serve` 正在运行，且 `base_url` 的端口是 11434。
-- 找不到模型：先运行 `ollama list`，再用 `ollama pull gemma4:e4b` 安装，不要猜 tag。
-- 响应被截断：先检查 `finish_reason`，再确认模型的 context window。若 `finish_reason="length"` 且答案未完成，可适度提高 `max_tokens` 或缩短回答要求；若提示与对话历史超出 context window，则缩短输入。
-- Ollama 返回空白内容或 `finish_reason="length"`：`max_tokens` 限制单次生成；回报者使用 `gemma4:e4b` 搭配 Ollama 0.34.2 时，thinking 可能会耗用这个上限。两个 Path A 示例设为 `reasoning_effort="none"`，并只接受 `finish_reason="stop"` 且非空白的 `content`；此设置仅有该模型／版本的证据，更换版本或模型前请先确认兼容性。这是单次输出上限，不是付费 API 额度。
-- API 失败：先保存型号、状态码和 request id；只重试临时网络／服务错误，先修复认证与 context 错误。
-- 成本对不上：输入和输出分别相乘；缓存命中、批处理和方案可能改变实际价格。
+- 看到 `Connection refused`，先确认 Ollama 已启动，再看 `base_url` 的端口是不是 `11434`。还没启动可以运行 `ollama serve`。
+- 找不到模型，先用 `ollama list` 看看电脑里有哪些型号。缺少这章的默认模型就运行 `ollama pull gemma4:e4b`。
+- 回答只写了一半，先看 `finish_reason`。如果是 `length`，可以要求简短一点，或调高 `max_tokens`。如果是对话太长，先删掉用不到的内容。
+- Ollama 返回空白内容或 `finish_reason="length"`：`max_tokens` 限制单次生成；回报者使用 `gemma4:e4b` 搭配 Ollama 0.34.2 时，thinking 可能会耗用这个上限。练习 1、2、6 的 Path A 示例设为 `reasoning_effort="none"`，并只接受 `finish_reason="stop"` 且非空白的 `content`；此设置仅有该模型／版本的证据，更换版本或模型前请先确认兼容性。这是单次输出上限，不是付费 API 额度。
+- 云端请求失败，记下型号、状态码和请求编号。先检查密钥和输入长度。只有暂时性的连接或服务问题才值得重试。
+- 账单和试算有差距，先核对输入和输出的单价，再查缓存、批量和方案费率。
 
 **第三方 benchmark**
 
@@ -1340,15 +1602,14 @@ LLM 每一步都会预测下一个 token 的概率分布，再按设置选出候
 
 ## 自我检查
 
-进入 Stage 2 前，确认你能：
+- [ ] 小文改口后，为什么还要问小安周三上午方不方便？
+- [ ] 看到日历上有空闲时间，我可以直接发邀请吗？为什么？
+- [ ] 我能用自己的话说明词元、上下文窗口和温度各影响什么。
+- [ ] 我能说出模型从训练中学到什么、这次又从留言里读到什么。
 
-- [ ] 说明 API、token 和 context window 各自解决什么问题。
-- [ ] 跑通练习 1 的 Ollama Path A，并从 `usage` 读到输出 token。
-- [ ] 用一次实测的 input／output token 算出一个云端调用成本。
-- [ ] 为一个场景说明选择本地或云端的理由，并列出一项限制。
+**如果也试了程序，再看看这两项。**
 
-如果可以，进入 [Stage 2 — Prompt Engineering](02-prompt-engineering.zh-Hans.md)。如果还不行，先重跑练习 1–3 的 Path A，再按需打开阅读或排错区块。
+- [ ] 我能从 `usage` 找出输入和输出各用了多少词元。
+- [ ] 我能估算一次云端费用，说出什么情况下我会选本地。
 
----
-
-> ✅ **Stage 1 完成？** 接下来 [**Stage 2 — Prompt Engineering**](02-prompt-engineering.zh-Hans.md) 会带你编写可复用的结构化 prompt，并用 eval 量化改进幅度。
+> ✅ 接下来到 [Stage 2 练习写提示词](02-prompt-engineering.zh-Hans.md)。试试看，怎么让助手在信息不够时先问你。

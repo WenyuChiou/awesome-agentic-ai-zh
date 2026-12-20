@@ -7,7 +7,7 @@
 Corresponds to [Stage 3 — Tool Use & Your First Agent Loop](../../../stages/03-tool-use-and-hello-agent.en.md) Exercise 5.
 > 🎓 **How to use this**: First run the provided `starter.py` (`python starter.py`), then change exactly one small thing and run the existing test again: `python test.py`. If the test fails, undo or fix that one change and try again. You do not need to rename the file or rewrite the whole solution. See [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md) for the full method.
 
-> 📚 **Want the chapter-length version?** The starter in this folder is a 70-150 line illustrative build focused on `the core pattern + two SDK paths` — it is not in-depth teaching material. Recommended for depth:
+> 📚 **Start with the first weather lookup.** Read `error` and `retry_hint`, then check what the assistant did next.
 > - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ the most complete Chinese-language course out there — chapter-based, covering 16 production capabilities. **this exercise maps to hello-agents' Extra Chapter on error handling / circuit breakers**
 > - [Rule 5 — structured error returns](../../../resources/schema-design-cheatsheet.en.md) (the cheatsheet already in this repo)
 > - Full references in [Stage 3 Curated Projects](../../../stages/03-tool-use-and-hello-agent.en.md#-curated-projects)
@@ -15,9 +15,9 @@ Corresponds to [Stage 3 — Tool Use & Your First Agent Loop](../../../stages/03
 
 ## Why this matters
 
-Real agents rarely walk the happy path only: APIs time out, third parties go down, users send bad inputs. This exercise deliberately makes `fetch_weather(city)` return a **structured error** on the first call (`{"error": "network timeout", "retry_hint": "try again in 1s"}`) and succeed on the second; you observe how the ReAct loop hands the error observation back to the LLM and lets the model decide whether to retry, change the query, or give up.
+What happens when a weather request times out? In this exercise, `fetch_weather(city)` first returns **an error and a retry hint** (`{"error": "network timeout", "retry_hint": "try again in 1s"}`). The second call succeeds. When the ReAct loop passes the message back, does the model retry, change its query or stop?
 
-Core idea: **tool errors are data, not exceptions**. Return structured dicts, don't raise.
+**This exercise returns the expected tool error in a dictionary (`dict`)** so the model can see what happened. Raising an exception without handling it would stop the program.
 
 ## How to run — two paths
 
@@ -77,7 +77,7 @@ Returning just `"failed"` leaves the model with nothing to act on. Adding `retry
 
 ## What to watch on each path
 
-**Side observation**: models may respond differently to `retry_hint`: they may give up, ignore the hint, or repeat the same call. Keep the prompt, error, and test set fixed; use an eval to record structured-error handling. This is also evidence for production model selection (we’ll revisit it in Stage 7).
+**How does each model respond to `retry_hint`?** Use the same prompt, error message and test cases. Record whether it follows the hint, ignores it or stops. Stage 7 covers using evaluation results to choose a model for deployment.
 
 | Observation | Anthropic Claude haiku | Ollama qwen2.5:3b |
 |---|---|---|
@@ -102,6 +102,6 @@ $env:MODEL = "qwen2.5:7b"; python starter.py
 ## Extensions
 
 - **Add a retry quota** — track `error_count` and give up after N
-- **Add a circuit breaker** — after consecutive failures, stop calling for a while (avoids wave-after-wave on a broken downstream)
+- **Add a circuit breaker.** Pause after several failed weather lookups. If everyone retries immediately, the extra requests make it harder for the weather service to recover.
 - **Classify errors** — transient (429 / connection) vs permanent (401 / 400) get different handling
 - **Production tier** — see [`../../stage-1/05-error-handling/`](../../stage-1/05-error-handling/) for an API-level retry wrapper with exponential backoff + jitter

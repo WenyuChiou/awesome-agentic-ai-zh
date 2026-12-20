@@ -108,6 +108,28 @@ def test_icon_movement_has_a_specific_learning_meaning_and_shared_timing():
     assert len({banner.icon_css() for _ in banner.LOCALES}) == 1
 
 
+@pytest.mark.parametrize("locale", banner.LOCALES)
+def test_dark_roadmap_uses_the_same_station_labels_and_app_entry(locale):
+    dark = load("build_dark_roadmap", "build-dark-roadmap.py")
+    labels = dark.LABELS[locale]
+    numbers = set(banner.WINDOWS) - {"base", "s5", "s8"}
+    assert set(labels["stops"]) == numbers
+    rendered = ET.fromstring(dark.render(locale))
+    lines = [node.text for node in rendered.iter(SVG + "text")]
+    for label in (*labels["stops"].values(), *labels["s5"], *labels["s8"], labels["roles"]):
+        assert label in lines
+    # Each route is named once at the fork. The three tips apply to both.
+    tips = labels["steps"]
+    assert len(tips) == len(set(tips)) == 3
+    assert " · ".join(tips) in lines
+    assert "app" in labels["terminal"][1].lower()
+    for route in ("terminal", "build"):
+        heading = labels[route][0].split(" — ")[0]
+        assert sum(line.startswith(heading + " — ") for line in lines) == 1
+        assert not any(tip.startswith(heading + " ") for tip in tips)
+    assert lines.count(labels["shared"]) == 2
+
+
 def test_small_traditional_chinese_cursor_crop_covers_its_left_edge():
     # Independent visual review found this white edge left stationary at 2.46s.
     index = list(banner.ICON_MOTION).index("cli-small")
@@ -212,3 +234,18 @@ def test_five_optional_roles_light_up_as_peers(locale):
     assert ".role-tint{animation:roles 18s" in css
     assert ".role-tint,.role-line{animation:none!important}" in css
     assert tree.find(SVG + 'rect[@class="role-line"]') is not None
+
+
+@pytest.mark.parametrize("locale", banner.LOCALES)
+def test_each_stop_draws_its_outline_on_arrival_only(locale):
+    svg = ET.fromstring(banner.build_svg(locale))
+    css = svg.find(SVG + "style").text
+    for name, windows in banner.WINDOWS.items():
+        node = svg.find(f".//*[@id='node-{name}']")
+        assert node.attrib["pathLength"] == "1"
+        assert node.attrib["stroke-dasharray"] == "1"
+        frames = css.split(f"@keyframes light-{name}{{", 1)[1].split("}}", 1)[0]
+        for start, end in windows:
+            assert f"{banner.percent(start)}{{opacity:0;stroke-dashoffset:1}}" in frames
+            assert f"{banner.percent(end-.12)}{{opacity:.8;stroke-dashoffset:0}}" in frames
+    assert ".dot,.halo,.icon-layer,.icon-motion{animation:none!important}" in css

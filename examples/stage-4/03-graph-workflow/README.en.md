@@ -17,10 +17,10 @@ Pairs with [Stage 4 — Workflow Graphs & Agent Frameworks](../../../stages/04-a
 
 `classify → [search?] → respond → [HITL] → final`
 
-- **`classify_node`**: decides `needs_search` from the query
-- **Conditional branch**: `needs_search=True` → `search`, otherwise `respond`
-- **HITL checkpoint**: `review_node` calls `interrupt()` and waits for a human answer
-- **`final_node`**: `approved=True` → PUBLISHED, else REJECTED
+- **`classify_node`** reads the question and decides whether to look up information (`needs_search`).
+- A **conditional branch** runs `search` first if `needs_search=True`. Otherwise it goes straight to `respond` to draft an answer.
+- At the **human-in-the-loop (HITL) checkpoint**, `review_node` calls `interrupt()` and waits for someone to approve or reject the draft.
+- **`final_node`** records PUBLISHED when `approved=True` and REJECTED otherwise.
 
 This exercise uses **graph state**, a **checkpoint**, `interrupt()`, and `Command(resume=...)`. You can see where the graph pauses and how it resumes from the same `thread_id`.
 

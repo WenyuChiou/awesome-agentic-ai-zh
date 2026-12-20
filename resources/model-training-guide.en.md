@@ -4,26 +4,27 @@
 
 > [← Back to Stage 1](../stages/01-llm-basics.en.md)
 
-This is a path-selection card, not a training course. It helps you tell which methods change a model and which methods simply help a model do a task. Beginners can read the tables first, then return to Stage 1 to call a ready-made model.
+Your company changes its leave policy. Do you need to retrain the model to get the new rules right? Usually not. First, see how the model learns. Then see what it can look up when you ask.
 
-<small>Checked: 2026-08-31 UTC; scope: model training, adaptation, and serving methods.</small>
-
-<!-- freshness: canonical=resources/model-training-guide.md; verified_on=2026-08-31; scope=model-training,post-training,adaptation,compression,inference; max_age_days=90 -->
+<!-- freshness: canonical=resources/model-training-guide.md; verified_on=2026-12-16; scope=model-training,post-training,adaptation,compression,inference; max_age_days=90 -->
 
 ## 🧭 See the whole path first
 
+1. **Pre-training** builds a **Base Model**. The model learns patterns from large amounts of data by adjusting numbers called **weights**.
+2. **Post-training** uses examples or feedback to adjust those weights. A model trained to follow instructions is often called an **Instruct Model**.
+3. **Inference** happens when you ask “How far in advance should I request leave?” The model uses the information it receives to answer. Its weights usually stay the same.
+
+Look under step 4 in the diagram for three ways to teach the model.
+
 - **SFT** (Supervised Fine-Tuning): learn by imitating good example answers.
 - **DPO** (Direct Preference Optimization): learn from preferred and rejected answer pairs.
-- **RLHF** (Reinforcement Learning from Human Feedback): use human feedback in reinforcement learning.
-- **RL** (Reinforcement Learning): learn from rewards, which can also come from rules.
+- **RLHF** (Reinforcement Learning from Human Feedback): use human feedback to reward better answers.
+
+**RL** (Reinforcement Learning): learn from rewards, which can also come from rules.
 
 **RAG** (Retrieval-Augmented Generation): retrieve relevant material, then answer using it.
 
-1. **Pre-training**: large amounts of data are used to build a Base Model.
-2. **Post-training**: demonstrations, preferences, or feedback teach the model to follow instructions better.
-3. **Inference**: after training, the model receives one input and produces one result.
-
-Think of an **Agent system** as **Model + Harness**. The model chooses the next step during a task. The **harness** provides tools, checks permissions, and applies stop conditions. Prompts, RAG, and memory can also give the model the information it needs.
+For the leave question, the assistant can look up the current policy and cite the relevant rule. Read the **Agent system** on the right as **Model + Harness**. The model proposes the next step. The **harness** provides tools, checks permissions and enforces stopping rules. Prompts, retrieved documents and memory usually leave the weights unchanged.
 
 ![From data through pre-training and post-training to inference. The right panel lists the prompt, RAG, memory, tools, and harness used in an agent system.](./diagrams/model-lifecycle-to-agent.en.png)
 
@@ -39,7 +40,7 @@ Think of an **Agent system** as **Model + Harness**. The model chooses the next 
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Adapt with fewer changes</th><td><strong>PEFT (Parameter-Efficient Fine-Tuning)</strong></td><td>Train only a small part of the parameters.</td><td>Only selected or added parameters</td></tr>
-<tr><td><strong>LoRA (Low-Rank Adaptation)</strong></td><td>Freeze the original weights and train a smaller low-rank matrix.</td><td>Original weights no; added parameters yes</td></tr>
+<tr><td><strong>Low-Rank Adaptation (LoRA)</strong></td><td>Keep the original weights fixed. Train two smaller matrices to learn the adjustment for each selected layer.</td><td>Only the added parameters are trained.</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Make serving smaller or cheaper</th><td><strong>Distillation</strong></td><td>Teach a smaller Student Model from a larger Teacher Model.</td><td>Trains the Student Model</td></tr>
@@ -118,3 +119,5 @@ These are not permanent answers. Test with your own data, Eval, hardware, and co
 - [ ] I will not start an expensive training job just because I saw a new term.
 
 > [← Back to Stage 1 and make your first model call](../stages/01-llm-basics.en.md)
+
+<small>Training, adaptation and serving methods checked on 2026-12-16 UTC.</small>

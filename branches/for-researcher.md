@@ -4,7 +4,7 @@
 
 [← 回主路線](../README.md)
 
-<!-- freshness: canonical=branches/for-researcher.md; verified_on=2026-08-29; scope=research-tools,citations,privacy,reproducibility,project-status; max_age_days=90 -->
+<!-- freshness: canonical=branches/for-researcher.md; verified_on=2026-12-16; scope=research-tools,citations,privacy,reproducibility,project-status; max_age_days=90 -->
 
 <a id="使用情境研究階段-ai-怎麼幫"></a>
 
@@ -20,9 +20,9 @@
 
 [找文獻](#research-question) · [做閱讀筆記](#research-notes) · [核對一句話](#research-check)
 
-![從找論文、查書目到做摘要，先對照原文，再把有證據的話寫進段落。](../resources/diagrams/research-citation.png)
+![找論文、查書目、做摘要、對原文，最後寫段落並標註出處。](../resources/diagrams/research-citation.png)
 
-找不到論文，先標成「待查」。原文不支持的句子，改寫或刪掉。
+**第 4 步「對原文」**，先圈出 51.5%，再看作者數的是「題目」還是「句子」。找不到論文就標成「待查」。原文不支持的句子，改寫或刪掉。
 
 ## 🎯 學習目標
 
@@ -214,7 +214,7 @@ Gemini Notebook 是 Google 在 2026-07-16 對 NotebookLM 使用的現行名稱�
 <a id="必修閱讀"></a>
 ## 📖 必修閱讀
 
-照這個順序讀。前兩份教你不要把 citation 當保證，後四份把來源、程式、資料與研究成果保存好：
+第一份教你回到原文核對引用。上傳檔案前，先看第二份，了解平台會怎麼使用你的資料。後四份介紹如何整理文獻、保存程式碼和資料，並分享研究成果。
 
 1. [Gemini Notebook citation 說明](https://support.google.com/gemininotebook/answer/16179559)：點 citation 回到原文，讀完整上下文。
 2. [Gemini Notebook 隱私與使用條款](https://support.google.com/gemininotebook/answer/17004255)：上傳前先知道資料會怎麼被處理。
@@ -228,7 +228,7 @@ Gemini Notebook 是 Google 在 2026-07-16 對 NotebookLM 使用的現行名稱�
 <a id="文獻管理整合"></a>
 ## ⭐ 精選研究工具與專案
 
-<small>工具名稱、授權與 repository 狀態於 2026-08-29 UTC 依官方頁面與 GitHub API 查核。推薦度是本學習地圖的編輯評分，不是 GitHub stars 或排行榜。</small>
+<small>工具名稱、授權與 repository 狀態於 2026-12-16 UTC 依官方頁面與 GitHub API 查核。推薦度是本學習地圖的編輯評分，不是 GitHub stars 或排行榜。</small>
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="資源表（分類、用途與限制）">
 <table align="center">
@@ -241,7 +241,7 @@ Gemini Notebook 是 Google 在 2026-07-16 對 NotebookLM 使用的現行名稱�
 <tbody>
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">探索與寫作</th><td><div data-field="entry"><strong><a href="https://github.com/assafelovic/gpt-researcher">gpt-researcher</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">多來源搜尋與 research brief</div></td><td><div data-field="status">活躍；Apache-2.0</div><div data-field="limits">適合找候選來源，不是引用正確性的最後裁判</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://github.com/stanford-oval/storm">storm</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">先整理多個觀點，再寫大綱與長文</div></td><td><div data-field="status">可用；MIT；更新較慢</div><div data-field="limits">使用前先確認依賴與資料來源仍相容</div></td></tr>
-<tr><td><div data-field="entry"><strong><a href="https://github.com/kaixindelele/ChatPaper">ChatPaper</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">中文 paper 摘要、翻譯與寫作輔助</div></td><td><div data-field="status">可用；CC BY-NC-ND 4.0</div><div data-field="limits">repository 授權禁止商業使用與改作，不是一般開源程式授權</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://github.com/kaixindelele/ChatPaper">ChatPaper</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">中文 paper 摘要、翻譯與寫作輔助</div></td><td><div data-field="status">可用；CC BY-NC-ND 4.0</div><div data-field="limits">授權禁止商業使用，也禁止散布改作版本</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://github.com/MuiseDestiny/zotero-gpt">zotero-gpt</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">在 Zotero 閱讀時和文獻互動</div></td><td><div data-field="status">可用；AGPL-3.0</div><div data-field="limits">外掛與模型設定要另外維護</div></td></tr>
 </tbody>
 <tbody>
@@ -275,9 +275,9 @@ Gemini Notebook 是 Google 在 2026-07-16 對 NotebookLM 使用的現行名稱�
 <details markdown="1">
 <summary>⏱ 展開：時間、帳號、費用與資料安全</summary>
 
-第一個練習約需 20–40 分鐘。私人資料先停下來確認 IRB、機構政策、合約、資料擁有者同意與工具條款。
+第一個練習約需 20–40 分鐘。使用私人資料前，請先確認機構審查委員會（Institutional Review Board，IRB）的要求、機構政策、合約和工具條款，並確認資料擁有者已同意。
 
-[Gemini Notebook 隱私說明](https://support.google.com/gemininotebook/answer/17004255)指出，一般內容不會直接拿來訓練基礎模型，除非使用者選擇提供 feedback；feedback 可能連同內容交由人員檢視。這不等於你的研究資料自動獲准上傳。病歷、受試者資料、未公開稿件與公司機密仍要遵守自己的治理規則。
+[Gemini Notebook 隱私說明](https://support.google.com/gemininotebook/answer/17004255)指出，個人帳號的內容預設不直接用於訓練基礎模型。送出意見回饋時，相關提問、檔案與回答可能交由人員檢視並用於訓練。Google Workspace 和教育版帳號的上傳內容、提問與回答另受保護。這不等於你的研究資料自動獲准上傳。病歷、受試者資料、未公開稿件與公司機密仍要遵守自己的治理規則。
 
 付費功能、配額與機構帳號規則會改變。開始前看官方頁面，不在教材保存容易過期的固定價格。
 
@@ -302,7 +302,7 @@ Gemini Notebook 是 Google 在 2026-07-16 對 NotebookLM 使用的現行名稱�
 
 ### 程式與實驗
 
-保存資料版本、environment、seed、prompt、模型／工具版本、輸出與人工修改。能重新執行不代表結論正確，但沒有這些紀錄，錯誤通常更難找到。
+明天換同學重跑，他需要哪版資料、執行環境、工具、模型和提示詞？如果程式會隨機抽樣，也記下隨機種子（seed）。保留原始輸出，另記你手動改過的地方。重跑後，仍要核對結論。
 
 ### 投稿前
 
@@ -325,6 +325,6 @@ Gemini Notebook 是 Google 在 2026-07-16 對 NotebookLM 使用的現行名稱�
 
 </div>
 
-沒有任何工具可以代替 IRB、資料治理、作者責任或領域專家的判斷。
+工具可以協助整理資料。你仍要遵守 IRB 和資料管理規定，用專業知識判斷研究結論，並為自己署名的內容負責。
 
 </details>

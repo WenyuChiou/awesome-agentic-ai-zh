@@ -4,13 +4,13 @@
 
 <!-- freshness: canonical=branches/for-knowledge-worker.md; verified_on=2026-08-29; scope=apps,connectors,mcp,workflow-automation,permissions,project-status; max_age_days=90 -->
 
-> [← 回到主路线](../README.zh-Hans.md) · 走完 **Track A 的 A3** 或 **Track B 的 Stage 7** 后从这里接续。没有开发背景也没关系：先做一次性任务，需要重复时再接工具。
+> [← 回到主路线](../README.zh-Hans.md) · 第一次用助手？可以直接试试下面的会议记录练习。学过 **Track A 的 A3** 或 **Track B 的 Stage 7**，也可以从这里接着练。先试做一次，经常要做的事再考虑接工具。
 
 <a id="使用场景办公场景--ai-怎么帮"></a>
 ## 📌 这条路帮你做什么
-把散乱的会议记录、Email、文件与待办，整理成“看得懂、找得到、有人负责”的工作成果。AI 可以帮你先整理；来源、权限与最终决定仍由人负责。
+开完会，谁要做什么？什么时候要交？先确认你有权使用这份会议记录，再请助手列出待办事项。逐条对照原文后，由你决定哪些内容可以采用。
 
-常见工作包括：Email 分流、会议转行动项目、每周报告、产品需求整理、研究摘要与知识库整理。
+你也可以用同样的方法整理电子邮件、周报、产品需求、研究摘要和**知识库**。
 
 ## 🎯 学习目标
 1. 从原文找出决定、负责人、期限与证据，不让 AI 猜空白。
@@ -26,7 +26,7 @@
 - **Human Review（人工审查）**：人对照 Source，检查内容、语气、收件人和缺漏，再决定能否使用。
 - **App／Connector（服务内连接器）**：AI 服务连接 Gmail、Drive、Slack 等来源的桥。ChatGPT 已把 Connector 改称 App；其他服务仍可能使用 Connector。
 - **MCP Server（MCP 服务器）**：按 MCP 规范把数据或工具交给兼容 client 的服务，不是 ChatGPT App，也不代表公司已核准。
-- **Workflow Automation（工作流自动化）**：看到 trigger 后按固定步骤执行 action。
+- **Workflow Automation（工作流自动化）**　有人提交表单，系统就新增一条待办。“有人提交表单”是触发条件（trigger），“新增待办”是要做的事（action）。
 - **Approval Gate（人工核准关卡）**：流程暂停，等人确认后才寄信、发帖、改数据或删除内容。
 
 **三者不要混在一起：App／Connector 是服务里的桥；MCP Server 是协议端点；Workflow Automation 是会反复执行 trigger、条件与 action 的流程。** 同一产品可以同时包含它们，但名称不能互换。
@@ -136,9 +136,11 @@ fictional meeting note：“团队决定周五先发布说明页。小林会整�
 </details>
 
 ## ✅ 完成检查与下一站
-- [ ] 我能从 fictional 会议记录做 Decision／Action Item 表，并逐行核对 Source sentence。
-- [ ] 我不会把 App／Connector、MCP Server 与 Workflow Automation 当成同一件事。
-- [ ] 我知道 Private Data 先看政策与权限；写入外部系统的 action 要有 Approval Gate。
-- [ ] 我已选一个入口，不会一次安装所有工具。
+- [ ] 我能从虚构的会议记录中列出决议（Decision）和待办事项（Action Item），并找出每一项对应的原句（Source sentence）。
+- [ ] 我能说明应用程序（App）、连接器（Connector）、MCP 服务器（MCP Server）和工作流程自动化（Workflow Automation）各有什么用途。
+- [ ] 使用私人数据（Private Data）前，我会先查规定和权限。要写入外部系统时，我会让流程停下来等人批准（Approval Gate）。
+- [ ] 我知道这次要用哪个工具，也知道哪些可以先不装。
 
-下一步：自定义连接看 [Stage 5.2 — MCP](../stages/05-claude-code-ecosystem.zh-Hans.md#52--mcpmodel-context-protocol-基础)；长流程看 [Stage 7](../stages/07-multi-agent-production.zh-Hans.md)；写或审查代码走[开发者路线](./for-developer.zh-Hans.md)。
+**想用手机接着练吗？** 从刚才的会议记录里挑一件待办事项，[请助手写成提醒草稿](./for-everyday-users.zh-Hans.md#reminder-practice)。原文没写截止时间，就先留空。想试试怎么核对多封邮件？接着做[报价项目](../CAPSTONE.zh-Hans.md#track-a-project)。
+
+想接自己的工具？看 [Stage 5.2 — MCP](../stages/05-claude-code-ecosystem.zh-Hans.md#52--mcpmodel-context-protocol-基础)。想让工作中断后能接着做？看 [Stage 7](../stages/07-multi-agent-production.zh-Hans.md)。想自己写程序或检查代码？看[开发者路线](./for-developer.zh-Hans.md)。

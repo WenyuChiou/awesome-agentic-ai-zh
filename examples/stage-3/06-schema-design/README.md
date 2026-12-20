@@ -7,7 +7,7 @@
 對應 [Stage 3 — 工具使用與第一個 Agent Loop](../../../stages/03-tool-use-and-hello-agent.md) 練習 6。
 > 🎓 **學習模式**：先執行提供的 `starter_bad.py` 和 `starter_good.py`（`python starter_bad.py`、`python starter_good.py`），再只改一個小地方，然後重新執行既有測試：`python test.py` 和 `python test_anthropic.py`。如果測試失敗，就撤銷或修正這一個改動，再試一次。不需要改名檔案，也不需要整份解答重寫。完整方法看 [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md)。
 
-> 📚 **想要 chapter-length 深入版？** 本 folder 的 starter 是 70-150 行 illustrative 版、聚焦 `核心 pattern + 兩條 SDK path`，不是進階深度教材。深度教材推薦：
+> 📚 **先比較兩份工具說明。** 在 `starter_bad.py` 和 `starter_good.py` 找到 `convert_temperature`。哪一份寫清楚了要傳入的溫度和單位？
 > - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ 中文圈最完整、章節式 + 16 種 production 能力。**本練習對應 hello-agents 的 [Extra08 — 如何寫出好的 Skill](https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra08-如何写出好的Skill.md)**
 > - [OpenAI Function Calling guide](https://developers.openai.com/api/docs/guides/function-calling) + [schema 設計 cheatsheet](../../../resources/schema-design-cheatsheet.md)
 > - 完整 references 見 [Stage 3 精選 Projects](../../../stages/03-tool-use-and-hello-agent.md#-精選-projects)
@@ -15,12 +15,13 @@
 
 ## 為什麼這題重要
 
-Schema 是 **prompt 的一部分**、而且是模型做工具選擇時**最依賴**的 prompt。這題用 `starter_bad` 與 `starter_good` 對照同一題：「把攝氏 32 度換成華氏」。
+同樣問「攝氏 32 度是華氏幾度？」，模型會選哪個工具？工具規格（Schema）也是**模型收到的提示**。用 `starter_bad` 和 `starter_good` 比較兩種寫法。
 
-- **Bad schema**：description 太短、參數都 string、沒 required、沒 enum → LLM 容易把溫度轉換丟給 `process_data`
-- **Good schema**：用途明確、`value: number`、`unit: enum["celsius", "fahrenheit"]`、required 都列好 → 應用固定 eval 驗證是否較常選到 `convert_temperature`
+1. 讀工具說明（`description`）。你能分辨什麼時候用 `process_data`、什麼時候用 `convert_temperature` 嗎？
+2. 看必填欄位（`required`）有沒有列出溫度 `value` 和單位 `unit`。再看 `enum` 是否把單位限於 `celsius` 和 `fahrenheit`。
+3. 檢查 `value` 的型別。溫度要用數字（`number`），寫成字串（`string`）就成了文字。
 
-寫 schema 不要只想「人看得懂」、要想「模型能不能用它排除錯誤工具」。
+用同一組題目測試兩個版本，比較助手選到 `convert_temperature` 的次數。
 
 ## 怎麼跑 — 兩條路徑
 
@@ -70,7 +71,7 @@ python test_anthropic.py # 驗 Path B (Anthropic) starter_*_anthropic
 
 ## 兩個 path 的觀察重點（教學重點）
 
-不同 model 對 schema 質量的反應可能不同；固定 prompt、schema 與測試題，用 eval 記錄行為。這題在 Ollama 上也很適合觀察這個差異：
+用 Ollama 試試看。同一份工具規格（Schema），不同模型會選到同一個工具嗎？比較時，保持提示詞、工具規格和題目不變，記下每次的選擇。
 
 | 觀察項 | Anthropic Claude haiku | Ollama qwen2.5:3b |
 |---|---|---|

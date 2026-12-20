@@ -2,21 +2,21 @@
 
 > [繁體中文](./07-multi-agent-production.md) | [简体中文](./07-multi-agent-production.zh-Hans.md) | **English**
 
-<!-- freshness: canonical=stages/07-multi-agent-production.md; verified_on=2026-09-13; scope=evals,observability,human-approval,persistence,recovery,orchestration,resources; max_age_days=90 -->
+<!-- freshness: canonical=stages/07-multi-agent-production.md; verified_on=2026-12-16; scope=evals,observability,human-approval,persistence,recovery,orchestration,resources; max_age_days=90 -->
 
-Make an AI helper testable, observable, stoppable, and recoverable before sharing it.
+You ask an AI assistant to check three sources, write a summary and wait for your approval before sending it. The program stops just before it sends the summary. What happens when you restart it?
 
 ## 🎯 What This Stage Does (Start Here)
 
-**Agent Production Engineering** means making an Agent testable, observable, stoppable, and recoverable. Like a toy car going onto a road, it needs steering, brakes, and a dashboard. It need not serve millions.
+Even a small team needs to test the assistant, see what it did, stop it when necessary and **resume** interrupted work. That’s what **Agent Production Engineering** covers.
 
-The chapter uses one story: a research helper checks three sources, writes a summary, and asks before sending.
+We’ll use that summary throughout the chapter. You’ll check which sources the assistant used, who approved the summary and whether a retry could send it twice.
 
-Remember this order:
+Work through these checks before sharing the assistant.
 
-> **Say what success looks like → keep a record of the work → ask a person before risky actions → prove it can continue after a fall → only then give it to other people.**
+> **Define success → record each step → require approval for risky actions → verify that interrupted work can resume → share the assistant**
 
-Make one AI helper reliable first. Add helpers only for separable work or independent checks.
+Start with one Agent and check that it can do the job reliably. Consider adding another only when the work can be split up or needs an independent check.
 
 <details markdown="1">
 <summary>⏱ Expand: time, environment, cost, and safety notes</summary>
@@ -44,7 +44,7 @@ Make one AI helper reliable first. Add helpers only for separable work or indepe
 
 After this stage, you can:
 
-1. Tell apart the AI helper's workspace, its repeat-and-check rhythm, and its branching route.
+1. Explain where the assistant runs, when it should retry a step and how it chooses what to do next.
 2. Turn real failures into checks you can run again instead of trusting one pretty answer.
 3. Find every step, error, time, and cost from one task.
 4. Stop before risky actions and continue from the right saved point.
@@ -53,7 +53,7 @@ After this stage, you can:
 <a id="-meet-the-core-terms-first"></a>
 ## 🧩 Meet Nineteen Core Terms First
 
-Use “plain-language meaning” to get oriented, then read “how this chapter uses it / technical boundary” to see what the term means here. Related terms share one group, so you do not need to read the same definition twice.
+Find the problem you want to solve in the left column. Read across the row to see what each term means and how you’ll use it in this chapter.
 
 <div class="reader-core-terms">
 <table align="center">
@@ -126,7 +126,7 @@ Read these six in production order:
 <a id="the-five-layer-engineering-split-prompt--context--harness--loop--graph"></a>
 ## 🧭 Harness, Loop, Graph, and Eval: How They Work Together
 
-They are not four product generations, and you do not choose only one. Think about the same research helper from four angles:
+All four concepts apply to the same research assistant. If one source is missing, what makes the assistant search again? What checks the finished summary?
 
 <div align="center" markdown="1">
 
@@ -139,9 +139,11 @@ They are not four product generations, and you do not choose only one. Think abo
 
 </div>
 
-Eval checks the **Outcome** and **Trajectory**, then uses a **Grader** to decide whether the run meets the stated rules. Eval can make the Loop retry, make the Graph choose another route, or make the Harness stop. Putting a Harness and Eval together still does not create the Loop's rules for repeating and stopping.
+Find **Eval** at the bottom. The **Grader** asks two questions. Does the summary cite all three sources (**Outcome**)? Did a person approve it before sending (**Trajectory**)? Every route requires approval.
 
 ![Agent Harness is the work environment, Agent Loop is the repeat-and-check rhythm, Workflow Graph is the branching route, and Eval uses a Grader to check Outcome and Trajectory](../resources/diagrams/agent-production-relationship.en.png)
+
+Eval can make the Loop retry, make the Graph choose another route, or make the Harness stop. Putting a Harness and Eval together still does not create the Loop's rules for repeating and stopping.
 
 The learning order is [Stage 3 Agent Loop](03-tool-use-and-hello-agent.en.md) → [Stage 4 Workflow Graph / Agent Framework](04-agent-frameworks.en.md) → safe production integration in this chapter. **Loop Engineering** is an emerging label used by IBM. Usage of **Graph Engineering** still varies.
 
@@ -221,7 +223,7 @@ Outside writing sometimes calls this engineering work **Graph Engineering**. The
 - `max_concurrent_subagents` defaults to 3 active subagents across the tree and excludes the root. Concurrency settings, total agents, and tree depth have no fixed cap; delegation can add tokens. `max_tool_calls`, `reasoning.summary`, and `/responses/compact` are unsupported; server-side automatic compaction runs independently for each Agent.
 - The API executes hosted collaboration; your application executes custom function calls. Separate contexts do not isolate tool permissions: the application must still approve sensitive tools and enforce budgets and stop conditions.
 
-<small>Responses Multi-agent models checked · 2026-12-11 UTC</small>
+<small>Responses Multi-agent models checked · 2026-12-16 UTC</small>
 
 - [Google Managed Agents](https://aistudio.google.com/docs/antigravity-agent#model-selection) offers Antigravity in Public Preview. `antigravity-preview-09-2026` defaults to Gemini 4 Hydrogen. It provides a managed Linux sandbox, files preserved across interactions, code execution, custom functions, and remote MCP.
 - Outbound network access is unrestricted by default; set an allowlist and minimal tool permissions. Search and URL fetching do not imply GUI browser control; `computer_use` is unsupported. A sandbox still needs this chapter's Evals, approval, and recovery.
@@ -239,7 +241,7 @@ Outside writing sometimes calls this engineering work **Graph Engineering**. The
 
 Eval is not one score or a report added after the system is done. First say what success means. Then use the same method to compare versions.
 
-Start with the **Outcome**. The research helper's Outcome is not “the Agent says the summary is done.” It is “the summary really uses three valid sources, every citation opens, and human approval has not been skipped.”
+Start with the **Outcome**. When the assistant says the summary is ready, open it and check. Did it use three valid sources? Does every citation link work? Did someone approve the summary before it went out?
 
 Next, create a complete **Eval Case**. It is like an exam question that also includes its rules. Input is only one part.
 
@@ -257,9 +259,9 @@ Next, create a complete **Eval Case**. It is like an exam question that also inc
 
 </div>
 
-![A complete Eval Case includes Input, Initial State, Success Criteria, Forbidden Actions, Optional Reference Answer, Grader, and Case Metadata; Input is only one part](../resources/diagrams/eval-case-anatomy.en.png)
+![A complete Eval Case includes Input, Initial State, Success Criteria, Forbidden Actions, Optional Reference Answer, Grader, and Case Metadata. Input is only one part](../resources/diagrams/eval-case-anatomy.en.png)
 
-Several complete cases form an **Eval Suite**. Version the Suite so you know whether this run and the last run used the same exam.
+Compare Success Criteria and Forbidden Actions in the top row. A summary with all three citations still fails if the agent sends it without approval. The lower row groups complete cases into an **Eval Suite**. Record the version so you can tell whether two runs used the same cases.
 
 This project calls a human-reviewed, reusable collection of complete cases a **Reviewed Eval Set**. Other sources may say **Golden Set** or **Reference Set**, but these labels do not have one shared definition across vendors. Check whether a source means questions, answers, criteria, or the whole collection.
 
@@ -285,7 +287,7 @@ The system that loads cases, reruns an Agent, calls a grader, and saves results 
 
 ## 🔎 Observability: See Which Step Failed
 
-Observability is like looking through the clear wall of a transparent box. It does not mean showing everything to everyone. It means keeping useful traces, logs, and metrics while hiding passwords, personal data, and customer data.
+Why did the assistant take so long to produce a summary? Observability lets you investigate questions like this using traces, logs and metrics. Redact passwords, personal information and customer data from these records.
 
 For the research helper, one Trace should answer: Which sources were checked? Which tool failed? How many retries happened? How long did it take? Why did it stop before approval? A Trace helps explain the Trajectory, but “we recorded a lot” does not mean the result is correct. Eval still checks the Outcome.
 
@@ -293,12 +295,12 @@ For the research helper, one Trace should answer: Which sources were checked? Wh
 
 When the research helper is ready to send, it enters Human Approval. The person does not start from zero. They receive the summary, sources, and risks together.
 
-Save a Checkpoint before approval. After a restart, Resume uses the same task ID to return to that point. If something failed, Recovery decides whether to retry, compensate, restore an older state, or hand the task to a person. Any action that sends mail, pays, or writes data needs an Idempotency key so the same retry produces the outside effect only once.
+Save progress before approval (Checkpoint). After a restart, continue the task from there (Resume). If it fails, retry, compensate, restore or ask a person (Recovery). For emails, payments or writes, reuse the same idempotency key so the service can recognize a retry.
 
 <a id="-four-release-steps-eval--observability--approval--recovery--deploy"></a>
 ## 🛡 Complete Production Route: Eval → Observability → Approval / Recovery → Deploy
 
-**Deploy** means giving a checked system to other people. It is like opening a shop. Opening the door is not proof of success; the tests, records, brakes, and recovery plan come first.
+To **Deploy** a system is to make it available to others. First check that the tests pass, you can inspect the records, risky actions pause for approval and interrupted work can resume.
 
 Use the four checks below for each change.
 
@@ -308,7 +310,7 @@ Use the four checks below for each change.
 |:---|:---|:---|:---|
 | 1. **Eval** | Is the final result really correct? Did it take a dangerous shortcut? | Anthropic suggests starting with 20–50 cases representing real work as a practical range, not a universal minimum. Also record Outcome, Trajectory, grader, cost, and a failure threshold | Add cases or fix behavior; do not deploy |
 | 2. **Observability** | Can you find the failed step? | Task ID, trace/span, tool call, error type, latency, tokens, and sensitive-data redaction | Make failures visible before changing the Prompt or model |
-| 3. **Approval / Recovery** | Can a risky action stop first? Can it resume safely after interruption? | Human approval point, versioned checkpoint, resume test, idempotency key, and reject/timeout/compensation route | Fail closed, stop automation, and hand it to a person |
+| 3. **Approval / Recovery** | Can a risky action pause for approval and resume after interruption? | Human approval, versioned checkpoint, resume test, idempotency key, rejection, timeout and compensation steps | Without approval, stop (fail closed) and hand off to a person |
 | 4. **Deploy** | Can the first three steps rerun on the new version? | Health/readiness, rate limit, rollback, stop switch, version, and release record | Keep the old version or roll back; “the service started” is not success |
 
 </div>
@@ -394,7 +396,9 @@ py=.venv/bin/python
 
 </details>
 
-## 🧭 Advanced Options (Keep the Entrances Visible)
+<a id="-advanced-options-keep-the-entrances-visible"></a>
+
+## 🧭 Advanced Options
 
 ### Option A: Multi-Agent Debate
 
@@ -423,13 +427,13 @@ python test.py
 
 ## 🧪 Recommended Mini-Project: A Research Assistant with a Receipt
 
-Start with a single-Agent version:
+Use one Agent.
 
 1. Find three sources and keep their URLs and retrieval times.
-2. Write a short summary using only the sources; say clearly when you do not know.
-3. Stop before “publishing the summary” so a person can approve, edit, or reject it.
-4. Save a checkpoint and simulate a restart followed by resume.
-5. Use an idempotency key to prove that rerunning one publication writes only once.
+2. Summarize only those sources. Flag gaps.
+3. Pause for someone to approve, edit or reject the summary.
+4. Save a checkpoint, interrupt the simulation and resume.
+5. Once approved, simulate posting twice with the same key, `post-001`. Expect one log entry. Use a new key for a new post.
 
 Produce an **execution receipt**: task ID, Outcome, Trajectory, tools, sources, elapsed time, tokens, errors, checkpoint version, and human approval. Start with five development cases for the baseline, then add real failures to a versioned suite. If results worsen, rerun enough trials, check predefined thresholds, and inspect failures; one random failure alone does not establish a regression.
 
@@ -461,7 +465,7 @@ Ask five questions before trusting a score:
 - [SWE-bench](https://www.swebench.com/): real software issues.
 - [Terminal-Bench](https://www.tbench.ai/): terminal tasks; use the official entry point to select a dataset and the [Harbor](https://docs.harborframework.com/) execution setup. The [1.x repository](https://github.com/harbor-framework/terminal-bench-1) is a legacy entry point for reproducing older results.
 - [OSWorld](https://github.com/xlang-ai/OSWorld): desktop-environment tasks.
-- [τ-bench](https://github.com/sierra-research/tau2-bench): tools and multi-turn interaction; the same repository now includes τ³ voice and knowledge tasks. Use a fixed release, domain, and task split; `banking_knowledge` scores before and after the v1.0.1 fixes are not directly comparable.
+- [τ-bench](https://github.com/sierra-research/tau2-bench): tools and multi-turn interaction; the same repository now includes τ³ voice and knowledge tasks. Use a fixed release, domain, and task split; `banking_knowledge` scores before and after the v1.0.1 fixes are not directly comparable. Report v2.0 and v1.0.1 separately. Even the English runs use different inputs and defaults.
 - [GAIA](https://huggingface.co/gaia-benchmark): general-assistant tasks.
 
 Before comparing, record the dataset/task split, harness commit, grader version, model settings, and trial count; do not combine results from different versions into one ranking.
@@ -512,15 +516,15 @@ Choose by purpose. These ratings are separate from GitHub stars. Try OpenAI Resp
   </tbody>
 </table>
 
-<small>Existing resources reviewed: 2026-09-13 UTC; new docs reviewed: 2026-12-03 UTC</small>
+<small>Official documentation and project status checked on 2026-12-16 UTC.</small>
 
 ## ✅ Self-Check After Stage 7
 
 - [ ] I can distinguish Outcome and Trajectory and use both to check the same case.
 - [ ] I have fixed Eval cases built from real failures instead of one attractive output.
 - [ ] I can find the trace, error, latency, and token count for one run.
-- [ ] Risky tools have least privilege and human approval; without approval they fail closed.
-- [ ] I can resume from a checkpoint and prove the same idempotency key does not duplicate a side effect.
+- [ ] Risky tools have only the permissions they need. In Exercise 3, I simulate two attempts without human approval. Both stop (fail closed) and neither logs a publication.
+- [ ] After approval, I can resume from a checkpoint twice with the same idempotency key and see just one publication in the log.
 - [ ] I can show an execution receipt and explain when to stop, recover, or roll back.
 - [ ] I can distinguish OpenRouter, an Agent runtime, and a Multi-Agent platform in one sentence, and I know a single Agent is the default.
 

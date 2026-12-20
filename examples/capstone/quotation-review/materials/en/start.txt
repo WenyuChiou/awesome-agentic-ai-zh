@@ -1,0 +1,11 @@
+Who can deliver 120 USB drives, 32 GB each, by Friday at 17:00?
+This is a fictional exercise. All times are Taipei time and all prices are in TWD including tax.
+
+1. Copy last week’s quotes.xlsx to work.xlsx. At 09:00 on December 17, read batch-1, attachments and pages. The HTML files work offline.
+2. List the old and new values with sources. Check them before updating your copy. Keep the formulas and the mailroom note. Use one unit per pack for individual drives.
+3. Write a three-line report on the fourth sheet. Save work.xlsx and make a copy named 0900.xlsx.
+4. At 11:00, read batch-2. Update work.xlsx and its report. Save it and make a copy named 1100.xlsx.
+5. Keep both snapshots and compare them with the two workbooks in reference. Run the second batch again. No extra quotes should appear.
+6. Optional practice. Look up the last purchase in history.csv. Next week, read next-week/C.html and record its public price separately.
+
+Each attachment is stored once. Forwarded messages refer to the same file in attachments. Do not send mail or place an order.

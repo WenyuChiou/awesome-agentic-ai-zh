@@ -9,17 +9,17 @@
 ## 全站唯一學習順序
 
 - 共用基礎：`Stage 0 → Stage 1 → Stage 2`。
-- Track A 建議順序：`A1 → A2 → Stage 5（只讀 Track A 核心 5.1–5.4）→ A3 → Stage 8`。
-- Track B：`Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 7.5 → Stage 8`。
-- Track A 做完 A3 就能開始 Capstone；Stage 8 建議完成，但不擋入場。
+- Track A 可以直接用 App 做提醒練習。終端機路線是 `A1 → A2 → Stage 5 → A3`。Stage 5 只需讀 5.1–5.4。A3 之後可選修 Stage 8。
+- Track B 主線是 `Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 8`。想比較進階設計，可在 Stage 7 後選修 Stage 7.5。
+- Track A 只用 App 的讀者，先做提醒練習，核對原句、缺漏、權限和未送出狀態。用終端機則先通過共用基礎、A1、A2、Stage 5 核心和 A3 自評。兩種方式都能做同一份 Capstone，Stage 8 建議選修。
 
 README、PROGRESS、CAPSTONE、章節頁首、章末下一站與路線圖必須使用同一順序。先改可存取的文字與測試，再重畫圖片；圖片不能成為唯一導航。
 
 ### 主 README 的固定閱讀形狀
 
 - README 幫讀者選擇起點。可見主線固定為「AI Agent 定義與學習目標 → 選擇使用或打造 Agent → 課程地圖 → 五個角色練習 → 三步學法（先看目標、跑一次、只改一處再試）→ 常用學習資源 → 貢獻、重要啟發、支持與聯絡、Star 歷史、License」。圖片只整理關係，不能取代文字導航。
-- 全站順序必須直接可見：共用 `Stage 0 → 1 → 2`；Track A 是 `A1 → A2 → Stage 5（5.1–5.4）→ A3 → Stage 8`；Track B 是 `Stage 3 → 4 → 5 → 6 → 7 → 7.5 → 8`。Stage 4 與 Stage 7 使用本文件固定的完整章名。
-- README 不重複章節內的五層工程解釋、完整工具清單或易變的 project／練習數量。Stage 0 是準備關，熟悉工具的讀者可直接自評。Stage 1–8 是八個主題。Stage 7.5 可選讀，Track B 結業專題要求通過這一站的自評。
+- 首頁要直接列出只用 App 的起點、共用基礎 `Stage 0 → 1 → 2` 和上述兩條路線。Track A 的 Stage 8 與 Track B 的 Stage 7.5 要標為選修。Stage 4 與 Stage 7 使用本文件固定的完整章名。
+- README 不重複章節內的五層工程解釋、完整工具清單或易變的 project／練習數量。Stage 0 是準備關，熟悉工具的讀者可直接自評。Stage 1–8 是八個主題。Stage 7.5 選修。結業專題二選一。Track A 完成 App 提醒核對練習或終端機課程 A3 後，用助手查價、更新同一份 Excel 和兩版週報。Track B 在 Stage 8 後，用程式比價並驗證核准和復原。信箱串接、排程、資料庫與進階分工都不列為結業條件。首頁和進度表分別連至 `#track-a-project` 與 `#track-b-project`。
 - Track、Stage、角色路線、Capstone、學習方法、10 個精選學習入口、五星優先順序、重要啟發與聯絡保持可見。10 個入口使用三個真正的 HTML rowgroup，`rowspan` 為 `3／3／4`；星等表示學習優先順序，不是 GitHub 排名。
 - 只有下載到本機、查天氣的跨章例子、時間估算、完整貢獻方式與自動檢查、貢獻者與引用格式使用五個預設關閉的 `<details markdown="1">`。重複內容要合併或移到專門頁面。
 - 繁中先定稿，再同步英文與簡中。三語的順序、連結、星等、時程、安全邊界與服務承諾一致；主 README 不先放尚未驗證的付費服務入口。
@@ -28,7 +28,7 @@ README、PROGRESS、CAPSTONE、章節頁首、章末下一站與路線圖必須�
 
 ## Track A 跟 Track B 的 2-track 結構
 
-從 Phase 7 開始 catalog 拆成兩條軌道。原本的線性 Stage 結構**還在**（現為 Stage 1-8，後來補了 Stage 7.5 進階概念 reading-map 跟 Stage 8 Agent Interfaces），但定位變成「**Track B — Agent Builder**」（從零打造 agent 的路線）。新增的 `tracks/cli/A1-A3` 是「**Track A — CLI Power User**」（用現成 CLI agent 把工作做完的路線）。
+從 Phase 7 開始 catalog 拆成兩條軌道。原本的線性 Stage 結構**還在**（現為 Stage 1-8，後來補了 Stage 7.5 進階概念 reading-map 跟 Stage 8 Agent Interfaces），但定位變成「**Track B — Agent Builder**」（從零打造 agent 的路線）。新增的 `tracks/cli/A1-A3` 是「**Track A — CLI Power User**」（在終端機練習使用現成的 Agent）。結業時可用聊天或終端機助手整理報價，核對原信後再改表。Track B 要交出同事也能操作的比價工具，依需求選用多助手或文件檢索。
 
 ### 為什麼分軌
 
@@ -160,7 +160,7 @@ stage 的價值 = 讀者學完後**能回答這個問題**。
 
 | Stage | 核心問題 | 回答方式 |
 |---|---|---|
-| **0** 基礎準備 | 「我的開發環境準備好了嗎？」 | 1 個整合練習：公開 GitHub API → JSON → terminal → Git |
+| **0** 基礎準備 | 「記帳本算對了嗎？」 | 對話記帳與核對。程式選修保留 1 個整合練習：公開 GitHub API → JSON → terminal → Git |
 | **1** LLM 入門 | 「LLM 是什麼、token 怎麼算、不同 LLM 的差別？」 | 從 API call 到本地 LLM，含 from-scratch 訓練 |
 | **2** Prompt 設計 | 「怎麼讓 LLM 照我的意思做事，而且知道修改有沒有用？」 | 四格 prompt / few-shot / 固定 eval / 一次只改一件事 |
 | **3** ⭐ 工具使用與第一個 Agent Loop | 「怎麼讓 LLM 呼叫外部工具，並重複做完一個有界 loop？」 | 完整 tool round trip + 有界 ReAct loop + 6 個動手練習 |
@@ -241,7 +241,7 @@ Stage 5 的 installable Skill 範例使用 `${CLAUDE_SKILL_DIR}` 指向 bundled 
 
 Stage 7 負責基礎，Stage 7.5 只保留進階選擇。Stage 7.5 是 reading-map，不是第六個實作章，也不再重教 Harness、Loop、Graph、Eval 的定義。固定可見主線是「返回 Stage 7 → 四個學習目標 → 進入條件 → 三份必讀 → `2／2` 合併表中的四個粗體進階核心詞 → 四段限制與來源 → 五個候選模式短表 → 可直接複製的最小決策紀錄 → Model–Harness Fit 保留／簡化／移除判斷 → 深讀入口 → 五筆精選閱讀 → 24 筆完整學習資源 → 完成檢查」。四個進階概念是 **Evaluator–Optimizer／Agent-as-Judge**、**Failure Injection／Chaos Eval**、**Autonomy Gradients／Trust Layers** 與 **Model–Harness Fit**；前兩項分成「先找出真正的問題」，後兩項分成「再控制新增的複雜度」，後三組社群／編輯名稱必須明說不是跨供應商正式分層。其餘 Parallel Exploration、Hierarchical Delegation、Multi-Agent Handoff、Plan–Act–Reflect、Dynamic Workflows 只在有對應失敗證據時選一個，不得讀成全部都要安裝的清單。
 
-四個收合區只放 Bitter Lesson／人機分工與刪除測試限制、Dynamic Workflows 細節、失敗案例及 benchmark 紀律。四個進階概念、五個候選模式、必修閱讀、精選閱讀、24 筆完整資源表與完成條件保持可見。完整資源表固定分成 `5／5／5／5／4` 五組，使用獨立 `<tbody>` 與真正 HTML `rowspan`；三語 URL、順序與五星編輯評分一致。AutoGen 的封存狀態、Microsoft Agent Framework 的後繼定位、Sandbox Agents 的 Beta 狀態，以及 Dynamic Workflows 的觸發、限制與供應環境使用 90 天 freshness marker；現行產品頁未列出通用最低版本，只有 ultracode 保留 `v2.1.203+` 的特定版本界線。來源衝突時以現行官方產品文件優先。
+四個收合區只放 Bitter Lesson／人機分工與刪除測試限制、Dynamic Workflows 細節、失敗案例及 benchmark 紀律。四個進階概念、五個候選模式、必修閱讀、精選閱讀、24 筆完整資源表與完成條件保持可見。完整資源表固定分成 `5／5／5／5／4` 五組，使用獨立 `<tbody>` 與真正 HTML `rowspan`；三語 URL、順序與五星編輯評分一致。AutoGen 的封存狀態、Microsoft Agent Framework 的後繼定位、Sandbox Agents 依後端與設定而異的隔離範圍，以及 Dynamic Workflows 的觸發方式、並行上限與適用環境，每 90 天查核一次。版本號只標在需要它的功能旁，例如調整並行上限和保留原有 effort 設定的起始版本不同。來源衝突時以現行官方產品文件優先。
 
 Stage 7.5 保留兩組低文字密度三語圖：第一組從「已重現的失敗」整理四個平行進階選擇，底部再列五個只在有證據時才挑選的模式；它必須放在四個概念與五個模式都用正文解釋之後。第二組用同一組 Eval 判斷一個 Harness 元件要保留、簡化或移除。三個判斷是平行結果，不是成熟度階梯。圖不放文章名稱、閱讀時間、產品版本或任意固定門檻，避免正文更新後圖片仍殘留舊事實；正文必須先定義圖中名詞。舊 `concept-cluster` 與 `reading-decision-tree` 圖組完成引用掃描後移除，歷史由 Git 保留。Stage 7.5 沒有 example-hardening 第二層，本層完成三語內容、圖、freshness、reader-UX 與 content tests 後即形成一個可回溯 commit；未經使用者明確同意仍不合併或清理 branch。
 
@@ -283,8 +283,8 @@ Stage 7.5 進階閱讀站」，合計 10 個學習站；不能只寫 8 stages �
 
 README 的必讀入口、精選專案、相關資源與兩條 track 保持可見。練習說明先讓讀者直接
 複製／執行 `starter.py`，一次只改一件事並重跑測試；不要求先抄空白檔案或整份重寫。
-三語 banner 是本次明確核准的動畫 SVG 試版例外；同一 `1672×941` 版面顯示 Stage 0–1–2 後分流；Track A
-固定是 `A1 → A2 → Stage 5 → A3 → Stage 8`，Track B 固定是
+三語 banner 是本次明確核准的動畫 SVG 試版例外；同一 `1672×941` 版面顯示 Stage 0–1–2 後分流。圖上包含選修站，完成條件以兩條主線為準。Track A
+完整路線是 `A1 → A2 → Stage 5 → A3 → Stage 8`，Track B 完整路線是
 `3 → 4 → Stage 5 → 6 → 7 → 7.5 → Stage 8`，最後才接五條角色路線。圖上不放週數、
 月份、每週時數、價格、版本、年份或 stars；箭頭、文字、icon 與框線不得重疊。
 
@@ -370,7 +370,7 @@ Banner 沿用原有的插圖、配色與 13 個代表性圖示。A 是用現成�
 
 **已知例外**：
 
-- **Stage 0**：prerequisite gateway，學習目標後先放可見核心名詞、概念圖與真實 Commit 範例，再做單一整合練習、短版完成檢查與 18 筆評分學習資源；只有時間、環境與補充練習預設收合（見「Stage 0 為什麼可以 skip」）
+- **Stage 0**：先用三筆餐費核對結果，另設程式練習、協作圖解與 18 筆評分資源。詳見「Stage 0 為什麼可以 skip」。
 - **Stage 5**：分 7 個核心 sub-stage（5.1-5.7）+ 5.8 SDK（選修、包成產品或服務才需要），每個 sub-stage 各有自己的 學習目標 / 必修閱讀 / 動手練習 / 精選 Projects
 - **Stage 6**：直接跳過進入條件 section（前面 stage 已隱含 prerequisite）；Stage 7 仍保留可見進入條件，讓讀者先確認 Stage 4／5／6 的必要基礎。
 - **Stage 7 Eval**：先教 **Outcome**，再教完整 **Eval Case**、**Eval Suite** 與 **Reviewed Eval Set**；最後才補充 Golden／Reference Set 等外部常見名稱。Eval Case 至少交代 input、initial state、success criteria、forbidden actions、optional reference answer、grader 與 case metadata。Golden Set 不只是 input，也不等於訓練資料或 Few-shot；Development cases 用來調整，frozen holdout 只在 release candidate／最後驗證使用。報告保留 dataset version、split、trials、grader、Outcome、Trajectory 與 baseline；不能把 20–50 cases 說成所有專案的硬性最低數，也不能因單次隨機失敗直接判定 regression。
@@ -534,12 +534,12 @@ Repo 名字是 `awesome-agentic-ai-zh`，受眾偏 Claude Code 使用者。Stage
 
 ## Stage 0 為什麼可以 skip
 
-Stage 0 不是 stage——它是 prerequisite gateway。
+讀者可以用手機完成記帳練習，也可以直接前往日常提醒或 Stage 1。想在電腦上執行程式的讀者，可從開發工具或 `#first-local-exercise` 開始。保留舊標題與練習的連結。
 
-- Python / git / CLI / JSON 已經會的人 → 直接 Stage 1
-- 不會的人 → 用一個不需帳號或 token 的小工具，同時練 Python、API、JSON、CLI 與 Git
-
-Stage 0 的可見主線固定為「skip 條件 → 4 個學習目標 → 核心名詞 → Git／GitHub 概念圖與真實 Commit 範例 → 1 個整合練習 → 短版完成檢查 → 18 筆評分學習資源」。時間、環境與分項補充放進預設收合的 `<details>`。核心名詞依程式與執行、資料與介面、平台與專案、認識專案、修改與協作分成 `4／4／3／3／5` 組；先區分 Python、Terminal、CLI、Shell，再解釋 API、資料格式及 GitHub 協作。圖前須定義 History／Diff。Commit 保存本機版本，Push 上傳工作線，PR 提出檢查，Merge 合併；作者、時間、說明與識別碼可供追查，但作者標籤不等於身分驗證。公開不代表開源，使用前要查看 License。瀏覽器觀察不要求帳號或建立公開 Issue／PR。它存在是為了**讓真的初學者不會在後面 stage 卡住**，但不把這個 repo 變成完整的 Python 或 Git 教科書。
+- 共同練習。先選起點，再看四個目標與四個名詞。貼上要求，用三筆虛構餐費核對新增、修改和刪除的結果。保留對話表格替代方式、權限提醒、備份、GitHub 使用說明、授權和完成檢查。第一個練習不用安裝工具或連接其他帳號。
+- 程式選修。先解釋 19 個名詞，再用 Python 查公開資料並用 Git 保存版本。保留獨立完成檢查供開發與結業專題讀者使用。
+- 協作選修。圖前說明 History 與 Diff。分開解釋本機保存和上傳。公開不代表開源，作者標籤也不保證身分。觀察範例不用建立公開 Issue 或 PR。
+- 顯示 18 筆評分資源和下一站。檔案格式、指令與疑難排解預設收合。
 
 ---
 
@@ -563,7 +563,7 @@ Stage 0 的可見主線固定為「skip 條件 → 4 個學習目標 → 核心�
 ### Stage 0：從改文件到 GitHub 的截圖導讀
 
 - 用讀者自己的練習儲存庫串起 Branch → 編輯／存檔／檢查 → Staging Area → Commit → Push → PR／Review → Merge → Pull。本機與 GitHub 分開說明；先定義 Clone、origin、暫存區、Fork 等新詞，不假設新手已懂。
-- 重要操作順序、三張截圖的逐號文字說明都直接可見；原有 Python／API 主練習、名詞表與 18 筆五星資源保留。新增內容需經新手冷讀後才重新設定 Stage 0 的可見字數上限，其他頁面不放寬。
+- 重要操作順序、三張截圖的逐號文字說明都直接可見；原有 Python／API 程式練習、名詞表與 18 筆五星資源保留。新增內容需經新手冷讀後才重新設定 Stage 0 的可見字數上限，其他頁面不放寬。
 - Commit、PR／Merge、Issue 使用本專案的真實公開頁面。以紅色框與編號直接指認欄位，再對照同號說明。三語共用取景與編號，各自使用對應語言的標註；原始 GitHub 介面不翻造。
 - 作者與提交者、Commit 時間與 Push 時間分清楚。Merged 表示已合併；Closed 只表示結束追蹤。自己的儲存庫可自行檢查，合作專案的批准要求依實際規則；不能把 Checks 數量當成通過證明。
 - 手機提供完整可見的逐號說明與原圖放大入口。教學紅框不是 Diff 的刪除標記；截圖若只圈新增行，必須明說其他差異到原頁查看。

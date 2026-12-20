@@ -2,84 +2,102 @@
 
 > **繁體中文** | [简体中文](./PROGRESS.zh-Hans.md) | [English](./PROGRESS.en.md)
 
-這是一份**給你自己用**的打勾清單——不用提交、不用 PR、沒有人會檢查。複製一份(或 fork repo)勾你自己的進度,知道走到哪、下一站是哪。
+想用現成的助手？選 **Track A**，用 App 或終端機都可以。想自己做工具？選 **Track B**。
 
-**怎麼用**:
+**怎麼用這份清單**
 
-1. 每個 stage 的「學習目標」「進入條件」「自我檢查」都在該 stage 檔案裡——這份清單只是**總覽 + 入口**,不重複內容。
-2. 一個 stage 的 ✅ 條件 = 你能通過該 stage 結尾的「**自我檢查**」那一節。通過了才勾,勾完往下一站。
-3. 不用全部做完。先選一條軌道(Track A 或 B)+ 一條你的 audience branch 就夠開始。
+1. 只用 App，先[核對提醒草稿](branches/for-everyday-users.md#reminder-practice)。想用終端機或自己寫程式，先做 [Stage 0 自我檢查](stages/00-foundations.md)。
+2. 看這一章的**學習目標**和進入條件，做第一個練習。
+3. 通過章末的**自我檢查**，再回來打勾。可以複製這份清單，或在 GitHub 複製專案（Fork）。**進度留給自己看，不用交作業。**
 
-> 不確定選哪條?看 [`README.md`](README.md) 的雙軌說明,或 [`branches/DESIGN.md`](branches/DESIGN.md)。卡住開 [Discussion](https://github.com/WenyuChiou/awesome-agentic-ai-zh/discussions)。
+> 還沒決定？先看 [`README.md`](README.md) 的兩條學習路線。[`branches/DESIGN.md`](branches/DESIGN.md) 介紹各種角色的學法。有問題可以到 [Discussion](https://github.com/WenyuChiou/awesome-agentic-ai-zh/discussions) 提問。
 
 ---
 
-## 共用基礎(兩條軌道都要)
+## Track A · 只用 App
+
+- [ ] 我能[核對提醒草稿](branches/for-everyday-users.md#reminder-practice)，確認助手沒猜時間、沒送出。
+- [ ] **選做**　我用[虛構行程](branches/for-everyday-users.md#agent-permissions)試過。時間對不上時，助手會問我，不會自己改行程。
+
+會核對草稿就可以[做比價專題](CAPSTONE.md#track-a-project)，不用學終端機。
+
+<a id="共用基礎兩條軌道都要"></a>
+
+## 共用基礎（終端機和開發課程）
 
 - [ ] **Stage 0 — 基礎準備** · [`stages/00-foundations.md`](stages/00-foundations.md)
-  ✅ 過該 stage 的通過條件(Stage 0 是 prerequisite gateway,通過條件見 stage 內說明)
+  先做自我檢查，看看哪些基礎需要補。
 
 - [ ] **Stage 1 — LLM 基礎** · [`stages/01-llm-basics.md`](stages/01-llm-basics.md)
-  ✅ 過該 stage 的「自我檢查」
+  試著用程式向模型提問，再做章末的自我檢查。
 
 - [ ] **Stage 2 — Prompt 設計** · [`stages/02-prompt-engineering.md`](stages/02-prompt-engineering.md)
-  ✅ 過該 stage 的「自我檢查」
+  比較有無範例時的回答，再做章末的自我檢查。
 
 ---
 
 ## Track A — CLI Power User
 
-> 你想「**用** agent 工具把工作做完」,不一定要自己 build。
+> 這是 Track A 的終端機課程。學完 Stage 0–2，再從 A1 開始練習改檔、核對結果。只用 App 可以跳過這一段。
 
 - [ ] **A1 — CLI Agent 入門 + 選擇** · [`tracks/cli/A1-cli-intro.md`](tracks/cli/A1-cli-intro.md)
 - [ ] **A2 — CLI Workflow Patterns** · [`tracks/cli/A2-cli-workflow.md`](tracks/cli/A2-cli-workflow.md)
-- [ ] **Stage 5 — Claude Code 生態(兩軌共用)** · [`stages/05-claude-code-ecosystem.md`](stages/05-claude-code-ecosystem.md)
+- [ ] **Stage 5 — Claude Code 生態（核心 5.1–5.4）** · [`stages/05-claude-code-ecosystem.md`](stages/05-claude-code-ecosystem.md)
 - [ ] **A3 — Integration & Production** · [`tracks/cli/A3-cli-production.md`](tracks/cli/A3-cli-production.md)
-- [ ] **Stage 8 — Agent 操作介面（建議；不擋 Track A Capstone 入場）** · [`stages/08-agent-interfaces.md`](stages/08-agent-interfaces.md)
+- [ ] **Stage 8 — Agent 操作介面（Track A 選修，建議在 A3 後學）** · [`stages/08-agent-interfaces.md`](stages/08-agent-interfaces.md)
 
 ---
 
 ## Track B — Agent Builder
 
-> 你想「**自己 build** agent / 框架 / 多 agent 系統」。
+> 想自己打造助手？先讓它用一個工具，再試著把幾個步驟接成工作流程。
 
 - [ ] **Stage 3 — 工具使用與第一個 Agent Loop** ⭐ · [`stages/03-tool-use-and-hello-agent.md`](stages/03-tool-use-and-hello-agent.md)
 - [ ] **Stage 4 — Workflow Graph 與 Agent 框架** · [`stages/04-agent-frameworks.md`](stages/04-agent-frameworks.md)
 - [ ] **Stage 5 — Claude Code 生態** ⭐⭐(兩軌共用)· [`stages/05-claude-code-ecosystem.md`](stages/05-claude-code-ecosystem.md)
 - [ ] **Stage 6 — 上下文管理:RAG 與 Memory** · [`stages/06-memory-rag.md`](stages/06-memory-rag.md)
 - [ ] **Stage 7 — Agent 上線工程：可測、可看、可停、可恢復** · [`stages/07-multi-agent-production.md`](stages/07-multi-agent-production.md)
-- [ ] **Stage 7.5 — 進階 Agentic 概念** · [`stages/07.5-advanced-agentic-concepts.md`](stages/07.5-advanced-agentic-concepts.md)
-- [ ] **Stage 8 — Agent 操作介面(兩軌共用)** · [`stages/08-agent-interfaces.md`](stages/08-agent-interfaces.md)
+- [ ] **Stage 7.5 — 進階 Agentic 概念（選修）** · [`stages/07.5-advanced-agentic-concepts.md`](stages/07.5-advanced-agentic-concepts.md)
+- [ ] **Stage 8 — Agent 操作介面（Track B 主線）** · [`stages/08-agent-interfaces.md`](stages/08-agent-interfaces.md)
 
 ---
 
-## 選一條 audience branch(對應你的身分)
+<a id="選一條-audience-branch對應你的身分"></a>
 
-> Branch 不是「再上一層課」,是把上面 stage 學到的東西**對應到你的實際場景**。挑 1 條就好。
+## 依角色挑練習
 
-- [ ] 🔬 **for-researcher** · [`branches/for-researcher.md`](branches/for-researcher.md)
-- [ ] 💻 **for-developer** · [`branches/for-developer.md`](branches/for-developer.md)
-- [ ] 🎓 **for-teacher** · [`branches/for-teacher.md`](branches/for-teacher.md)
-- [ ] 📊 **for-knowledge-worker** · [`branches/for-knowledge-worker.md`](branches/for-knowledge-worker.md)
-- [ ] 👥 **for-everyday-users** · [`branches/for-everyday-users.md`](branches/for-everyday-users.md)
+> 挑一個跟你工作或生活有關的角色，試著把剛學到的方法用在自己的事情上。
+
+- [ ] <img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" alt=""> **研究人員** · [`branches/for-researcher.md`](branches/for-researcher.md)
+- [ ] <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" alt=""> **開發者** · [`branches/for-developer.md`](branches/for-developer.md)
+- [ ] <img class="course-symbol" src="resources/ui/course/teacher.webp" width="28" height="28" alt=""> **教師** · [`branches/for-teacher.md`](branches/for-teacher.md)
+- [ ] <img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" alt=""> **知識工作者** · [`branches/for-knowledge-worker.md`](branches/for-knowledge-worker.md)
+- [ ] <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" alt=""> **日常使用者** · [`branches/for-everyday-users.md`](branches/for-everyday-users.md)
 
 ---
 
 ## 結業專題 / Capstone
 
-走完一條軌道後,做一個能展示的作品 + 自評。題目、必要條件、四級評分 rubric 全在 [`CAPSTONE.md`](CAPSTONE.md)——這份清單只放打勾入口,標準不重複。
+結業專題選一條路線就好。 [看題目和評分表](CAPSTONE.md)
 
-- [ ] **Track A Capstone** — 組一條會重複用的 CLI-agent 工作流 · [`CAPSTONE.md`](CAPSTONE.md)
-- [ ] **Track B Capstone** — build + **評測** 一個 multi-agent / RAG 系統 · [`CAPSTONE.md`](CAPSTONE.md)
-
----
-
-## 一條最短可行路線(如果你只想要一個建議)
-
-不想自己排?照這個走,大約能在最少繞路下到「能動手做事」:
-
-`Stage 0 → Stage 1 → Stage 2 →` 選軌道 `→`（Track A：`A1 → A2 → Stage 5 → A3 → Stage 8`；Track B：`Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → 7.5 → 8`）`→` 你的 branch `→` 你那軌的 **Capstone**（見 [`CAPSTONE.md`](CAPSTONE.md)）。Track A 做完 A3 就能開始 Capstone；Stage 8 建議完成，但不擋入場。
+- [ ] **Track A Capstone** — 我核對了兩批信和商品頁，更新同一份 Excel，能說明兩版週報為什麼不同。 [Track A](CAPSTONE.md#track-a-project)
+- [ ] **Track B Capstone** — 我做了一個比價工具。它會等我確認才改表。更新失敗能回到上一版。別人照著做也能得到一樣的結果。 [Track B](CAPSTONE.md#track-b-project)
 
 ---
 
-> 這份清單只追蹤「你走到哪」。每一站「學什麼 / 進入前要會什麼 / 怎麼算學會」一律以該 stage 檔案內的「學習目標 / 進入條件 / 自我檢查」為準——避免同一份標準散兩處。
+<a id="一條最短可行路線如果你只想要一個建議"></a>
+
+## 建議的學習順序
+
+只用 App？在 Track A 核對一則提醒草稿後，就能做比價專題。
+
+想用終端機或自己做工具？先學 `Stage 0 → Stage 1 → Stage 2`，再選一條路線。
+
+- **Track A**（終端機）　`A1 → A2 → Stage 5 → A3`。通過 A3 就能做比價專題。想讓助手操作網頁，再選修 Stage 8。
+- **Track B**（自己做工具）　`Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 8`。Stage 7.5 選修。
+
+可以挑一個角色練習，也可以直接看[結業專題（Capstone）](CAPSTONE.md)。
+
+---
+
+> 如果某一項還做不到，回到那一章，對照自我檢查再練一次。

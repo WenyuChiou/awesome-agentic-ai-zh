@@ -2,9 +2,9 @@
 
 > [繁體中文](./subagent-advanced.md) | [简体中文](./subagent-advanced.zh-Hans.md) | **English**
 
-> 📋 **Who this is for**: You already know how to use built-in subagents (you have gone through [Stage 5.5](../stages/05-claude-code-ecosystem.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature) + the [cookbook](./subagent-cookbook.en.md)), and you are ready to: (1) **write your own** subagent, (2) **compose multiple** subagents, or (3) **debug** a broken subagent.
+> 📋 Have you tried the built-in subagents in [Stage 5.5](../stages/05-claude-code-ecosystem.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature) and the [cookbook](./subagent-cookbook.en.md)? Here you’ll learn to **write a subagent**, **split work across several subagents** and **debug a failed run**.
 >
-> ⚠️ **Prerequisite**: Read Stage 5.5’s “Common confusing concepts clarified” section and the 15 cookbook recipes first. If you jump into this without the cookbook, you will get stuck at the “what is a subagent?” layer.
+> ⚠️ **Before you start**, review the common misconceptions in Stage 5.5 and the 15 cookbook scenarios. Check that you know when to use a built-in subagent.
 
 ---
 
@@ -18,7 +18,7 @@ Three independent advanced topics. Jump to the section you need:
 |:---|:---|
 | I wrote a subagent, but Claude never dispatches it proactively. Why? | [§1 How to Write a Description That Triggers Proactive Dispatch](#1-how-to-write-a-description-that-triggers-proactive-dispatch) |
 | I want to run 2-3 subagents as a pipeline or in parallel. How should I design that? | [§2 How to Design Composition Patterns](#2-how-to-design-composition-patterns) |
-| A subagent fails, errors, or behaves differently from its settings. How do I debug it? | [§3 Debugging Tools for Custom Subagents](#3-debugging-tools-for-custom-subagents) |
+| A subagent fails or ignores its settings. Where should I look first? | [§3 Debugging Tools for Custom Subagents](#3-debugging-tools-for-custom-subagents) |
 
 </div>
 
@@ -170,7 +170,7 @@ When you want to run 2+ subagents together, how should you compose them? The 3 p
 
 </div>
 
-**90% of use cases are Pattern A**. Before moving to Pattern B, confirm that you really need coordination and are not over-engineering.
+**Does one task depend on another?** Three assistants can each check a different source at the same time (Pattern A). If one needs the reading list before writing a summary, do those steps in order (Pattern B).
 
 ---
 
@@ -178,7 +178,7 @@ When you want to run 2+ subagents together, how should you compose them? The 3 p
 
 > 📌 **Different angle from [Stage 5.5 §Clarifying 5 Gotchas](../stages/05-claude-code-ecosystem.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature)**:
 > Stage 5.5 Gotchas are **best-practice-oriented**: things to pay attention to when writing a subagent
-> This section's 5 entry points are **debug-oriented**: where to look after a subagent has already broken
+> If a subagent fails, check these **5 places** first.
 > 3 topics overlap (tools / model / memory), but the angle differs; read both for full coverage
 
 You wrote `.claude/agents/<name>.md`, but the result is not what you expected. Here are 5 debug entry points:

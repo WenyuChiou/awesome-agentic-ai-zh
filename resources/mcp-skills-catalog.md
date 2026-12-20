@@ -2,13 +2,13 @@
 
 > **繁體中文** | [简体中文](./mcp-skills-catalog.zh-Hans.md) | [English](./mcp-skills-catalog.en.md)
 
-> 這是「需要時來找工具」的分類目錄，不是安裝清單。先選一個官方起點；只有工作真的需要時，才展開一類。
+> 想讓助手讀一份文件，還是替你更新資料？先找符合需求的類別，再從官方提供的工具試起。
 
 ## 📌 怎麼使用這份目錄
 
 1. 先說清楚你要讀資料，還是要寫入真實服務。
-2. 優先選官方 hosted／reference 入口，再檢查維護、授權與權限。
-3. 先連測試資料、read-only 和最小權限。write、send、delete 前保留人工核准。
+2. 先看官方代管的服務或參考範例，再查誰在維護、授權怎麼規定，以及工具需要哪些權限。
+3. 先用測試資料，只開放必要的讀取權限（read-only）。要寫入、傳送或刪除資料時，必須先讓人核准。
 
 完整安裝與測試放在 [Stage 5](../stages/05-claude-code-ecosystem.md)；這一頁只幫你找到候選項目。
 
@@ -201,7 +201,7 @@
 
 | 欄位 | 內容 |
 |:---|:---|
-| License | 各 Skill 分別授權；許多為 Apache-2.0，docx／pdf／pptx／xlsx 為 source-available，依各資料夾條款 |
+| License | docx、pdf、pptx、xlsx 各自的 `LICENSE.txt` 都列出 Apache-2.0。使用其他 Skill 前，請看該資料夾的授權。 |
 | 推薦度 | ⭐⭐⭐⭐⭐（**官方範例**） |
 
 </div>
@@ -209,6 +209,8 @@
 **教什麼**：Anthropic 官方 Agent Skills 範例 repo，包含 docx、xlsx、pptx 與 pdf 等文件處理 skill。
 **適合誰**：想看標準 Skill 資料夾、`SKILL.md`、scripts 與 resources 如何合作的人。
 **備註**：這是 Skills 集合，不是 MCP。不同 Claude／Agent surface 的預載、安裝與支援方式不完全相同；使用前先看 repo 與目前 host 文件。
+
+<small>四項文件技能的授權查核 · 2026-12-16 UTC</small>
 
 ### [haris-musa/excel-mcp-server](https://github.com/haris-musa/excel-mcp-server) ⭐⭐⭐⭐⭐
 
@@ -706,14 +708,16 @@ Microsoft 365 整合會沿用組織權限；公司帳號先問管理員的政策
 
 | 欄位 | 內容 |
 |:---|:---|
-| License | Apache-2.0 |
+| License | BSD-3-Clause |
 | 推薦度 | ⭐⭐⭐⭐⭐（**Chrome 官方**） |
 
 </div>
 
-**教什麼**：把 Chrome DevTools 接給 coding agent——performance、network、console 直接給 LLM 看。
-**適合誰**：除錯前端 bug、做 web performance 分析的開發者。
-**備註**：搭配 Playwright MCP 用最強——一個跑、一個觀察。
+**教什麼**：讓程式助手查看網頁的載入速度、網路請求和主控台訊息。
+**適合誰**：想找出網頁為什麼跑得慢，或按下按鈕卻沒有反應的開發者。
+**例子**：在測試頁面請助手用 Chrome DevTools MCP 點「儲存」，再查看有沒有送出請求，或在主控台看到錯誤訊息。
+
+<small>授權查核 · 2026-12-15 UTC</small>
 
 ### [firecrawl/firecrawl-mcp-server](https://github.com/firecrawl/firecrawl-mcp-server) ⭐⭐⭐⭐⭐
 
@@ -1396,7 +1400,7 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 
 </div>
 
-**教什麼**：Claude Code skill 把 Codex CLI 當 execution specialist——大量檔案 refactor、batch edits、boilerplate 生成、wrapper-based 實作密集任務。Claude 寫 plan + review，Codex 執行。
+**教什麼**　用這個 Skill 讓 Claude Code 規劃、Codex CLI 動手，最後由 Claude Code 檢查。假設十份說明都要換掉同一條舊指令，先改一份，確認改對了再批次修改（batch edits）。也可以用來整理多個檔案或產生重複的程式架構。
 **適合誰**：要省 token / 提速大規模機械式編輯的開發者；想驗證「multi-agent 不只是 buzzword」的學習者。
 **何時用**：跨多個檔案做同一種 transform、生成 test scaffold、移植既有 pattern 或寫 migration script。
 **何時不用**：責任範圍不清、沒有 acceptance criteria，或需要獨立 security review 的任務。
@@ -1636,4 +1640,4 @@ PR 送出前看一下 [`resources/style-guide.md`](style-guide.md) 跟 [`CONTRIB
 - CI 定期掃 repository redirect、archive、HTTP error 與 freshness 訊號；警告後仍要人工判斷，不能只因很久沒 release 就刪除穩定工具
 - 新分類先說清楚讀者工作與安全邊界，再收錄可核對的官方或優質社群入口
 - 中文社群工具也用同一套規則：新收錄的第三方 GitHub repo 至少要有 1,000 stars，並繼續檢查教學價值、維護、授權與權限；官方文件、標準規格與不可替代的 canonical source 不套這個門檻
-- 用詞與格式先修到五歲也能理解，同時保留精確術語、限制與來源
+- 讓初學者看得懂每個步驟，並保留正確術語、使用限制和資料來源。

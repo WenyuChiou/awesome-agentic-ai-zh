@@ -4,14 +4,14 @@
 
 # 核心练习：把 Agent 放进 FastAPI 与 Docker
 
-你会把一个模型调用包成两个 HTTP endpoint：`/health` 说明服务还活着，`/chat` 接收问题并返回答案。
+这个服务有两个可以通过 HTTP 调用的网址（端点）。用 `/health` 检查服务有没有在运行。用 `/chat` 送出问题，取得模型的回答。
 
 对应 [Stage 7 — Agent 上线工程：可测、可看、可停、可恢复](../../../stages/07-multi-agent-production.zh-Hans.md) 核心练习 4。先完成 Eval、Observability 与 Safe Execution，再把服务交给别人使用。
 
 ## 🎯 学习目标
 
 - 用 **Pydantic** 挡住空白、过长文字与过大的 `max_tokens`。
-- 分辨 **liveness** 与真正的上游 readiness；健康检查不调用模型。
+- `/health` 返回 `ok`，表示程序还在运行（**liveness**）。它没有调用模型，所以还不知道服务能不能处理真实请求（**readiness**）。
 - 用非 root container、loopback port 与 read-only filesystem 缩小风险。
 
 ## 先跑不开 Server 的测试
@@ -76,7 +76,7 @@ Haiku 4.5 的单价是 input `$1 / 1M` tokens、output `$5 / 1M` tokens：
 
 - **Endpoint**：服务对外提供的一个入口，例如 `POST /chat`。
 - **Schema validation**：先检查输入形状与范围，不合规就回 422。
-- **Liveness**：程序还活着。这份 `/health` 只做便宜的程序检查。
+- **Liveness** 用来确认程序还在运行。`/health` 里的 `model` 只列出设置的模型名称。
 - **Request ID**：一次请求的追踪号码；log 只记 ID，不记完整 Prompt。
 - **Non-root container**：container 内的程序不是系统管理员，能减少部分伤害。
 
@@ -95,7 +95,7 @@ Haiku 4.5 的单价是 input `$1 / 1M` tokens、output `$5 / 1M` tokens：
 
 ## 成功检查
 
-- [ ] `/health` 不会调用 Ollama 或 Anthropic。
+- [ ] 我能在 `health()` 里找到返回的状态和模型名称，确认 `/health` 没有调用 Ollama 或 Anthropic。
 - [ ] 空白 message、4,001 字符和 `max_tokens=1001` 都被拒绝。
 - [ ] Log 有 request ID，但没有完整用户 Prompt 或 API key。
 - [ ] 你知道 Docker 设置只能降低风险，并不是完整的 sandbox。

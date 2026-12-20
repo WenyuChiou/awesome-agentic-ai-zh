@@ -7,7 +7,7 @@
 Corresponds to [Stage 3 — Tool Use & Your First Agent Loop](../../../stages/03-tool-use-and-hello-agent.en.md) Exercise 4.
 > 🎓 **How to use this**: First run the provided `starter.py` (`python starter.py`), then change exactly one small thing and run the existing test again: `python test.py`. If the test fails, undo or fix that one change and try again. You do not need to rename the file or rewrite the whole solution. See [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md) for the full method.
 
-> 📚 **Want the chapter-length version?** The starter in this folder is a 70-150 line illustrative build focused on `the core pattern + two SDK paths` — it is not in-depth teaching material. Recommended for depth:
+> 📚 **Follow the two population figures.** Find the two results from `lookup_population` and compare them with the inputs to `divide`. Which number is the denominator?
 > - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ the most complete Chinese-language course out there — chapter-based, covering 16 production capabilities. **this exercise maps to hello-agents' planning / multi-step workflow chapter**
 > - [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) (when to break a task into steps, and when not to)
 > - Full references in [Stage 3 Curated Projects](../../../stages/03-tool-use-and-hello-agent.en.md#-curated-projects)
@@ -15,9 +15,9 @@ Corresponds to [Stage 3 — Tool Use & Your First Agent Loop](../../../stages/03
 
 ## Why this matters
 
-Extends the ReAct loop from Exercise 3 into a **3-5 step task**: look up Taipei population → look up NY population → divide → convert to percentage. The LLM plans the next step; the tools reliably execute small actions. Together they look like an agent that can complete a workflow.
+What percentage of New York’s population does Taipei have? Reuse the ReAct loop from Exercise 3. Have the model plan **3–5 steps**, using tools to look up both populations, divide one by the other and convert the ratio to a percentage.
 
-This is a good place to observe how models behave differently on multi-step tasks; a run may skip a step or stop early. Keep the prompt, tools, and test set fixed, and use an eval to record each step’s successes and failures.
+Use the same question, prompt and tools for each model. For this evaluation (Eval), record where each model succeeds, fails, skips a step or stops early.
 
 ## How to run — two paths
 
@@ -70,7 +70,7 @@ Both test suites use `unittest.mock`, no real API call, $0/run.
 
 The core of multi-step tasks isn't "the model is good at math" — it's breaking a complex task into reliable small steps:
 
-- **Tools should be narrow and bounded**: `divide(a, b)` does one thing; even `b=0` doesn't crash, it returns 0
+- **Give each tool one job.** `divide(a, b)` handles division. If `b=0`, it raises a `division_by_zero` error.
 - **The LLM plans**: decides which tool to call next and when to stop
 - **`max_iter=8` is a mandatory safety net**: prevents the model from looping forever without finishing
 - **`messages` grows each round**: assistant response + tool_result are appended so the LLM can see history

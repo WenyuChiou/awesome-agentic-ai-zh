@@ -22,11 +22,18 @@ PUBLIC_LOCALE_ROOTS = {
 }
 PUBLIC_SINGLE_LOCALE_ALLOWLIST = {
     "branches/DESIGN.md",
-    "examples/stage-5/tool-calling-tutor/SKILL.md",
     "resources/diagrams/concept-prompts.md",
     "resources/diagrams/locale-variant-prompts.md",
     "stages/DESIGN.md",
 }
+# The tutor keeps its executable SKILL.md in the project root and the
+# localized reading copies under translations/ so tools discover one skill.
+TUTOR_ROOT = "examples/stage-5/tool-calling-tutor"
+TUTOR_FAMILY = (
+    f"{TUTOR_ROOT}/SKILL.md",
+    f"{TUTOR_ROOT}/translations/SKILL.en.md",
+    f"{TUTOR_ROOT}/translations/SKILL.zh-Hans.md",
+)
 STATUS_ZH = {
     "passed": "通過",
     "failed": "失敗",
@@ -63,6 +70,8 @@ def changed_paths(diff_text: str) -> set[str]:
 
 
 def _family(path: str) -> tuple[str, tuple[str, str, str]]:
+    if path in TUTOR_FAMILY:
+        return TUTOR_FAMILY[0], TUTOR_FAMILY
     if path.endswith(".zh-Hans.md"):
         canonical = path.removesuffix(".zh-Hans.md") + ".md"
     elif path.endswith(".en.md"):

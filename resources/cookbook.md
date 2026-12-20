@@ -2,9 +2,9 @@
 
 > **繁體中文** | [简体中文](./cookbook.zh-Hans.md) | [English](./cookbook.en.md)
 
-<!-- freshness: canonical=resources/cookbook.md; verified_on=2026-08-30; scope=skills,mcp,documents,gemini-notebook,zotero,local-runtime,cli-tools; max_age_days=90 -->
+<!-- freshness: canonical=resources/cookbook.md; verified_on=2026-12-16; scope=skills,mcp,documents,gemini-notebook,zotero,local-runtime,cli-tools; max_age_days=90 -->
 
-這份 Cookbook 不要求你一次讀完。先選一個想做的成果，複製它的第一個動作；需要更多步驟時，再打開選單。
+先挑一個你想做的範例，照著第一步試一次。需要更完整的做法時，再展開後面的步驟。
 
 如果名詞還不熟，先回 [Stage 5：Claude Code 生態系](../stages/05-claude-code-ecosystem.md)。想比較 OpenRouter、Pi、OpenCode 與 Ollama，直接看[完整 CLI Agent 指南](cli-agents-guide.md)。
 
@@ -47,7 +47,7 @@
 <summary>⏱️ 展開：時間、環境與安全底線</summary>
 
 - 每份 recipe 約 20–50 分鐘；先完成最短路徑，再做進階選項。
-- 建議準備 Git、Python 3.11+、Node.js 20+；只有用到對應 recipe 才安裝。
+- 用到 Git、Python 3.11+ 或 Node.js 時再安裝。Node.js 請選仍受支援的 LTS（長期支援）版本。
 - 練習只用測試資料。不要把密碼、API key、未公開論文或私人文件貼進不信任的工具。
 - 任何會刪除、寄送、發布或大量改檔的動作，都要先看 diff 或 preview。
 
@@ -72,12 +72,13 @@ mkdir -p .claude/skills/summarize-changes
 
 ```markdown
 ---
+name: summarize-changes
 description: Summarize uncommitted changes and flag risks. Use when the user asks what changed or requests a diff review.
 ---
 
 ## Instructions
 
-1. Read the current git diff.
+1. Check git status --short, git diff and git diff --cached. Flag untracked files by name only.
 2. Explain the change in three short bullets.
 3. List risks, missing tests, and files that should not be committed.
 4. If there is no diff, say so. Do not invent changes.
@@ -89,7 +90,7 @@ description: Summarize uncommitted changes and flag risks. Use when the user ask
 /summarize-changes
 ```
 
-也可以問「我剛剛改了什麼？」測試自動觸發。Claude Code 會即時偵測既有 skill 目錄裡的 `SKILL.md` 變更，通常不用重啟；只有 session 開始時整個 `.claude/skills/` 尚不存在，才需要重啟一次。
+也可以問「我剛剛改了什麼？」測試自動觸發。一般模式會在同一個工作階段讀取新增或修改的 `SKILL.md`。找不到新技能時，先試 `/reload-skills`。
 
 成功標準：回答真的根據目前 diff，而且有說「哪裡可能出錯」。
 
@@ -206,7 +207,7 @@ git clone --depth 1 https://github.com/anthropics/skills.git anthropic-skills-re
 <details markdown="1">
 <summary>展開 skill 安裝、範例 prompt 與品質檢查</summary>
 
-`anthropics/skills` 裡的 `docx`、`xlsx`、`pptx`、`pdf` 是 Anthropic 生產環境使用的複雜 skill 參考。這四個資料夾是 **source-available**，不是 Apache-2.0 開源範例；先讀各自授權與 `SKILL.md`。
+`anthropics/skills` 的 `docx`、`xlsx`、`pptx`、`pdf` 四個資料夾各有一份 Apache-2.0 授權。先讀你下載的版本裡的 `LICENSE.txt` 與 `SKILL.md`，確認需要哪些程式。
 
 要在專案內試一個 skill，請把那個 skill 本身放到正確層級，不要把整個 repo 多包一層：
 
@@ -266,7 +267,7 @@ python -m webbrowser https://notebooklm.google.com
 <details markdown="1">
 <summary>展開社群 CLI 自動化路徑：notebooklm-py</summary>
 
-Google 目前沒有提供這套自動化的公開官方 API。`notebooklm-py` 是社群專案，使用未公開介面，適合個人研究與 prototype；正式流程要準備它突然失效的替代路徑。
+`notebooklm-py` 是社群工具，透過 Google 未公開的介面操作 Gemini Notebook。介面可能隨時改變。先用測試資料練習，並保留網頁操作的做法。
 
 ```bash
 uv tool install "notebooklm-py[browser]"
@@ -324,9 +325,9 @@ curl http://localhost:23119/api/
 <details markdown="1">
 <summary>展開搜尋、Zotero 10+ 寫入授權與安全做法</summary>
 
-本機 API 在 `http://localhost:23119/api/`，離線可用且沒有 Web API rate limit。Zotero 10+ 的本機 API 支援 `POST`、`PUT`、`PATCH`、`DELETE`；過去把它當成唯讀的教學已不適用。
+本機 API（`http://localhost:23119/api/`）離線可用，不受 Web API 速率限制。啟用後，本機程式可以直接讀取你的文獻庫。請勿把連接埠開放給其他電腦。Zotero 10+ 支援 `POST`、`PUT`、`PATCH` 和 `DELETE`。
 
-寫入並不是偷偷打開。應用程式必須先向 `/api/local/authorize` 取得 **local API key**，Zotero 會顯示批准視窗。這個 key 和 zotero.org Web API key 不同，而且能寫入你有權編輯的 library，所以：
+寫入前，應用程式要從讀取回應取得 `Zotero-Server-ID`，用這個標頭向 `/api/local/authorize` 要求授權，並在每次寫入時帶上它。你在 Zotero 視窗批准後，程式會取得一把獨立於 Web API 的 **local API key**。這把金鑰能改動你有權編輯的文獻庫。
 
 1. 第一次只做讀取與搜尋。
 2. 寫入前列出預計新增、移動或刪除的項目。
@@ -344,10 +345,10 @@ curl http://localhost:23119/api/
 
 ```text
 準備把剛才的結果加入「agent-evals」collection。
-先列出會移動的 item key，不要執行；等我批准後再寫入。
+先列出要加入的 item key，保留原有分類。等我批准後再寫入。
 ```
 
-`403` 通常是本機 API 未啟用；`401` 是寫入 key 不存在或失效；`428` 代表寫入缺少正確的 `Zotero-Server-ID`。
+遇到 `403`，檢查本機 API 是否開啟。遇到 `401`，檢查寫入金鑰。`428` 表示缺少 `Zotero-Server-ID`。若因識別碼不符收到 `412`，先停止寫入，確認連到正確的文獻庫，再重新讀取資料。
 
 </details>
 
@@ -372,21 +373,21 @@ ollama pull gemma4:e4b
 | **Ollama** | 在本機載入並執行模型的 runtime | 不會自己讀 repo、改檔或跑測試 |
 | **OpenRouter** | 用一個 API 帳戶路由多家雲端模型與 provider | 不是本機模型，也不是終端機 Coding Agent |
 | **OpenCode／Pi／Aider** | 讀檔、改檔、跑指令的 Coding Agent | 本身不是模型；仍要接本機或雲端模型 |
-| **Claude Code** | 使用 Claude 的 Coding Agent | 官方路徑不能直接把模型切成 Ollama |
+| **Claude Code** | 使用 Claude 的 Coding Agent | [Ollama 也能連接 Claude Code](https://docs.ollama.com/integrations/claude-code)。先確認選的是本機模型，並檢查工具支援 |
 
 </div>
 
 <details markdown="1">
 <summary>展開主要路徑：OpenCode＋Ollama</summary>
 
-OpenCode 是會讀檔、改檔與跑指令的 Coding Agent；Ollama 是在本機跑模型的 runtime。先安裝 OpenCode，再用 `opencode` 啟動：
+先在終端機進入由 Git 管理的練習資料夾，用 `git status` 確認沒有待處理的變更。啟動 Ollama 後，安裝並開啟 OpenCode。已安裝的人只跑第二行。
 
 ```bash
 curl -fsSL https://opencode.ai/install | bash
 opencode
 ```
 
-OpenCode 會自動尋找 `http://127.0.0.1:11434` 的 Ollama。進入 TUI 後選 `ollama/gemma4:e4b`，再到一個已經用 Git 管理的練習 repo，貼上：
+OpenCode 會到 `http://127.0.0.1:11434` 尋找 Ollama。輸入 `/models`，選擇 `ollama/gemma4:e4b`，再貼上這段。
 
 ```text
 只修改 README.md：新增一行「Local agent test」。
@@ -435,7 +436,7 @@ aider --model ollama_chat/gemma4:e4b
 
 這些是上面指令的事實來源，不需要一次讀完；做哪份 recipe，就先讀那一列。
 
-<small>資料查核：2026-08-30 UTC</small>
+<small>資料查核：2026-12-16 UTC</small>
 
 <div align="center" markdown="1">
 
@@ -460,7 +461,7 @@ aider --model ollama_chat/gemma4:e4b
   <thead><tr><th scope="col">分類</th><th scope="col">Project／資源</th><th scope="col">適合做什麼</th><th scope="col">限制</th><th scope="col">評分</th></tr></thead>
   <tbody>
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Skills</th><td><a href="https://agentskills.io">Agent Skills standard</a></td><td>理解跨工具共用的 skill 格式</td><td>各產品仍有自己的擴充欄位</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/anthropics/skills">skills</a></td><td>閱讀成熟 skill 範例</td><td>文件 skills 是 source-available</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="https://github.com/anthropics/skills">skills</a></td><td>閱讀成熟 skill 範例</td><td>四個文件技能各附 Apache-2.0 授權</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">MCP</th><td><a href="https://modelcontextprotocol.io/specification">MCP specification</a></td><td>查 protocol 的正式定義</td><td>入門不用從頭讀完</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>

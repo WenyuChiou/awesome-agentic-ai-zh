@@ -2,9 +2,9 @@
 
 > [繁體中文](./cookbook.md) | [简体中文](./cookbook.zh-Hans.md) | **English**
 
-<!-- freshness: canonical=resources/cookbook.md; verified_on=2026-08-30; scope=skills,mcp,documents,gemini-notebook,zotero,local-runtime,cli-tools; max_age_days=90 -->
+<!-- freshness: canonical=resources/cookbook.md; verified_on=2026-12-16; scope=skills,mcp,documents,gemini-notebook,zotero,local-runtime,cli-tools; max_age_days=90 -->
 
-You do not need to read this Cookbook in one sitting. Pick one result you want, copy its first action, and open the details only when you need the remaining steps.
+Pick an example you want to try and follow the first step. Expand the instructions when you need more detail.
 
 If these terms are new to you, first return to [Stage 5: Claude Code Ecosystem](../stages/05-claude-code-ecosystem.en.md). To compare OpenRouter, Pi, OpenCode, and Ollama, open the [Complete CLI Agent Guide](cli-agents-guide.en.md).
 
@@ -47,7 +47,7 @@ You will also see **Skill**, **MCP Server**, and **Coding Agent**. They mean a r
 <summary>⏱️ Expand: time, environment and safety bottom line</summary>
 
 - Each recipe takes about 20–50 minutes; complete the shortest path first, then do the advanced options.
-- Git, Python 3.11+, and Node.js 20+ are useful here. Install only what your chosen recipe needs.
+- Install Git, Python 3.11+ or Node.js only as needed. For Node.js, choose a supported long-term support (LTS) release.
 - Practice using test materials only. Don't paste passwords, API keys, unpublished papers, or private files into tools you don't trust.
 - Before an action deletes, sends, publishes, or changes many files, inspect its diff or preview.
 
@@ -72,12 +72,13 @@ Create `.claude/skills/summarize-changes/SKILL.md`:
 
 ```markdown
 ---
+name: summarize-changes
 description: Summarize uncommitted changes and flag risks. Use when the user asks what changed or requests a diff review.
 ---
 
 ## Instructions
 
-1. Read the current git diff.
+1. Check git status --short, git diff and git diff --cached. Flag untracked files by name only.
 2. Explain the change in three short bullets.
 3. List risks, missing tests, and files that should not be committed.
 4. If there is no diff, say so. Do not invent changes.
@@ -89,7 +90,7 @@ After starting Claude Code, enter:
 /summarize-changes
 ```
 
-You can also ask, "What did I just change?" Claude should choose the Skill automatically. It normally notices changes to `SKILL.md` inside an existing skills directory without a restart. Restart only if `.claude/skills/` did not exist when the session began.
+Ask “What did I just change?” to test automatic selection. In a regular session Claude Code picks up new or edited `SKILL.md` files. If the skill is missing, try `/reload-skills`.
 
 Success criteria: The answer is really based on the current diff, and it says "what could go wrong".
 
@@ -206,7 +207,7 @@ git clone --depth 1 https://github.com/anthropics/skills.git anthropic-skills-re
 <details markdown="1">
 <summary>Expand skill installation, sample prompt and quality check</summary>
 
-The `docx`, `xlsx`, `pptx`, and `pdf` folders in `anthropics/skills` are complex Skill references used in Anthropic products. They are **source-available**, not Apache-2.0 open-source examples. Read each folder's license and `SKILL.md` first.
+The `docx`, `xlsx`, `pptx` and `pdf` folders in `anthropics/skills` each include an Apache-2.0 license. Read `LICENSE.txt` and `SKILL.md` in the version you downloaded and check the required software.
 
 To try out a skill within a project, place the skill itself at the correct level, rather than wrapping the entire repo in an extra layer:
 
@@ -266,7 +267,7 @@ Upload two public documents and ask: "Where do these sources agree and disagree?
 <details markdown="1">
 <summary>Expand the community CLI automation path: notebooklm-py</summary>
 
-Google does not currently provide a public official API for this automation. `notebooklm-py` is a community project that uses an unpublished interface. It is useful for personal research and prototypes, but a production workflow needs a fallback in case it breaks.
+`notebooklm-py` is a community tool that uses an undocumented Google interface to operate Gemini Notebook. That interface can change. Practice with sample files and keep the web workflow as a fallback.
 
 ```bash
 uv tool install "notebooklm-py[browser]"
@@ -324,9 +325,9 @@ curl http://localhost:23119/api/
 <details markdown="1">
 <summary>Expand search, Zotero 10+ write authorization and security practices</summary>
 
-The local API lives at `http://localhost:23119/api/`. It works offline and is not subject to the Web API rate limit. Zotero 10+ supports `POST`, `PUT`, `PATCH`, and `DELETE`, so old read-only guidance is no longer correct.
+The local API at `http://localhost:23119/api/` works offline without Web API rate limits. Once enabled, it lets local programs read your library without a key. Keep the port private to this computer. Zotero 10+ supports `POST`, `PUT`, `PATCH` and `DELETE`.
 
-Write access is not enabled silently. An app must request a **local API key** from `/api/local/authorize`, and Zotero shows an approval window. This key is different from a zotero.org Web API key and can change any library you are allowed to edit, so:
+Before writing, the app reads the `Zotero-Server-ID` response header. It sends that header to `/api/local/authorize` and with every write. Approving the request in Zotero grants a **local API key** distinct from your Web API key. It can change any library you can edit.
 
 1. Only read and search for the first time.
 2. List the items expected to be added, moved or deleted before writing.
@@ -344,10 +345,10 @@ Only try writing for the second time, and ask for preview first:
 
 ```text
 Prepare to add those results to the "agent-evals" collection.
-List the item keys that would move, but do not make the change. Wait for my approval before writing.
+List the item keys to add and keep their existing collections. Wait for my approval before writing.
 ```
 
-`403` usually means that the native API is not enabled; `401` means that the write key does not exist or is invalid; `428` means that the write lacks the correct `Zotero-Server-ID`.
+For `403`, check that the local API is enabled. For `401`, check the write key. A `428` means the `Zotero-Server-ID` header is missing. If a mismatched ID causes a `412`, stop writing, confirm the library and reload its data.
 
 </details>
 
@@ -372,21 +373,21 @@ Let’s first distinguish what they are:
 | **Ollama** | Loads and runs a model on your computer | It does not read a repo, edit files, or run tests by itself |
 | **OpenRouter** | Routes one API account to many cloud models and providers | It is not a local model or a terminal Coding Agent |
 | **OpenCode／Pi／Aider** | Coding Agents that read files, edit them, and run commands | They are not models; each still needs a local or cloud model |
-| **Claude Code** | A Coding Agent built for Claude | Its official setup cannot replace Claude with an Ollama model |
+| **Claude Code** | A Coding Agent built for Claude | [Ollama can also connect to Claude Code](https://docs.ollama.com/integrations/claude-code). Check that you selected a local model and that it supports the tools you need. |
 
 </div>
 
 <details markdown="1">
 <summary>Expand the main path: OpenCode＋Ollama</summary>
 
-OpenCode is the Coding Agent that reads files, edits them, and runs commands; Ollama is the runtime that runs a model locally. Install OpenCode, then start it with `opencode`:
+In a terminal, open a practice repository and check that `git status` shows a clean working tree. Start Ollama, then install and open OpenCode. If OpenCode is installed, run only the second line.
 
 ```bash
 curl -fsSL https://opencode.ai/install | bash
 opencode
 ```
 
-OpenCode automatically looks for Ollama at `http://127.0.0.1:11434`. In the TUI, select `ollama/gemma4:e4b`, open a practice repo already managed by Git, and paste:
+OpenCode looks for Ollama at `http://127.0.0.1:11434`. Type `/models`, select `ollama/gemma4:e4b`, then paste this request.
 
 ```text
 Change only README.md by adding one line: "Local agent test".
@@ -435,7 +436,7 @@ FAQ:
 
 These are the fact sources for the instructions above. You do not need to read them all: start with the row for your chosen recipe.
 
-<small>Data verification: 2026-08-30 UTC</small>
+<small>Data verification: 2026-12-16 UTC</small>
 
 <div align="center" markdown="1">
 
@@ -460,7 +461,7 @@ The rating measures teaching usefulness in this project. It is not a GitHub star
   <thead><tr><th scope="col">Category</th><th scope="col">Project／resource</th><th scope="col">Use it to</th><th scope="col">Limitation</th><th scope="col">Rating</th></tr></thead>
   <tbody>
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Skills</th><td><a href="https://agentskills.io">Agent Skills standard</a></td><td>Understand the skill format shared across tools</td><td>Each product still has its own expansion field</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/anthropics/skills">skills</a></td><td>Read mature skill examples</td><td>File skills are source-available</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="https://github.com/anthropics/skills">skills</a></td><td>Read mature skill examples</td><td>Each of the four document skills includes an Apache-2.0 license</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">MCP</th><td><a href="https://modelcontextprotocol.io/specification">MCP specification</a></td><td>Check the formal definition of protocol</td><td>You don’t have to read it from the beginning to get started</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>

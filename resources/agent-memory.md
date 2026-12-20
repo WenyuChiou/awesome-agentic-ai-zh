@@ -2,11 +2,11 @@
 
 [繁體中文](agent-memory.md) | [English](agent-memory.en.md) | [简体中文](agent-memory.zh-Hans.md)
 
-<!-- freshness: canonical=resources/agent-memory.md; verified_on=2026-08-30; scope=memory,privacy,retention,isolation,project-status; max_age_days=90 -->
+<!-- freshness: canonical=resources/agent-memory.md; verified_on=2026-12-16; scope=memory,privacy,retention,isolation,project-status; max_age_days=90 -->
 
 ← [回到 Stage 6：RAG 與 Memory](../stages/06-memory-rag.md)
 
-**Agent Memory（代理記憶）** 像一本有管理規則的筆記本。它不是把所有聊天偷偷存起來；它只保存之後真的需要、使用者允許，而且可以查看、修改與刪除的內容。
+假設你習慣用攝氏看氣溫。下次問天氣時，助手怎麼記得這件事？這就是**代理記憶（Agent Memory）**的用途。設計時，只保存使用者同意、之後還用得上的資料，並讓使用者能查看、修改和刪除。
 
 ## 📌 學習目標
 
@@ -102,10 +102,10 @@
 只保存一項無敏感性的偏好，例如「回答先給短版」。
 
 1. 寫入偏好與 `user_id`、來源、時間、保存期限。
-2. 用另一個 thread 搜尋並讀回。
-3. 把偏好改成「先給表格」，確認舊值不再被使用。
-4. 刪除偏好，再搜尋一次，結果必須為空。
-5. 用另一個 `user_id` 查詢，不能看到前一位使用者的內容。
+2. 用同一位使用者的另一個 thread 搜尋，確認能讀到這筆偏好。
+3. **趁資料還在，先測隔離。** 換成另一位使用者的 `user_id`，用同樣的條件搜尋，確認看不到這筆偏好。再切回原使用者，確認仍讀得到。
+4. 把偏好改成「先給表格」，確認舊值不再被使用。
+5. 刪除偏好後，用原本的 `user_id` 再搜尋一次，確認找不到這筆資料。
 
 **完成條件：** add、search、update、delete 與 user isolation 五項測試都通過；只會 `add` 不算完成。
 
@@ -136,7 +136,7 @@
 
 評分代表「對這張學習地圖的教學價值」，不是專案品質排行榜。先選一種 memory 形狀，再選工具。
 
-<small>既有項目查核：2026-08-30 UTC；新增項目查核：2026-10-15 UTC</small>
+<small>記憶管理與專案資料查核於 2026-12-16 UTC。TencentDB 部署範例沿用下文指定的版本。</small>
 
 本機或自架不代表沒有模型與儲存成本。
 評估 memory 工具時，除了寫入與搜尋，也要測更新與刪除。
@@ -150,10 +150,10 @@
     <tr><td><div data-field="entry"><strong><a href="https://github.com/langchain-ai/langmem">LangMem</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>適合誰：</strong> 已使用 LangGraph 的團隊</div><div data-field="learn"><strong>能學什麼：</strong> hot-path／background memory</div></td><td><div data-field="status"><strong>狀態／限制：</strong> MIT；先理解 LangGraph store</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://github.com/letta-ai/letta">Letta 專案入口</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>適合誰：</strong> 先分清 Letta 的產品範圍</div><div data-field="learn"><strong>能學什麼：</strong> 現行安裝、文件與 source 去向</div></td><td><div data-field="status"><strong>狀態／限制：</strong> landing page；退役 V1 server 只留在 archive branch</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://github.com/letta-ai/letta-code">Letta Code</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>適合誰：</strong> 建立 stateful agent 或 App Server</div><div data-field="learn"><strong>能學什麼：</strong> agent harness、git-backed MemFS、長期 identity</div></td><td><div data-field="status"><strong>狀態／限制：</strong> 現行 source；產品型 agent harness，不是通用 memory DB</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://github.com/vshulcz/deja-vu">deja-vu</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>適合誰：</strong> 先用磁碟上已經存在的記憶</div><div data-field="learn"><strong>能學什麼：</strong> 從 coding agent 的 session 檔案做 episodic memory；預設是詞彙檢索（BM25），不需要 embedding；可選的 <code>deja embed</code> 另外加上語意召回</div></td><td><div data-field="status"><strong>狀態／限制：</strong> MIT；預設只在本機。若設定遠端 embedding 端點，會把已遮蔽憑證的索引文字送到那裡；用本機 Ollama 或 LM Studio 則不離開本機</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://github.com/vshulcz/deja-vu">deja-vu</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>適合誰：</strong> 先用磁碟上已經存在的記憶</div><div data-field="learn"><strong>能學什麼：</strong> 從 coding agent 的 session 檔案做 episodic memory；預設是詞彙檢索（BM25），不需要 embedding；可選的 <code>deja embed</code> 另外加上語意召回</div></td><td><div data-field="status"><strong>狀態／限制：</strong> MIT。索引與搜尋預設在本機執行。程式會檢查更新。使用遠端 embedding 端點時，會送出已遮蔽憑證的索引文字。若要讓文字留在本機，可選本機的 Ollama 或 LM Studio。</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://github.com/hindsightai/hindsight">Hindsight</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>適合誰：</strong> 想比較明確 memory 操作的讀者</div><div data-field="learn"><strong>能學什麼：</strong> <code>retain</code> ／ <code>recall</code> ／ <code>reflect</code>：保存、搜尋、根據記憶推理並回答</div></td><td><div data-field="status"><strong>狀態／限制：</strong> MIT；不要把供應商 benchmark 當成自己的品質證據</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://github.com/volcengine/OpenViking">OpenViking</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐（進階）</span></td><td><div data-field="audience"><strong>適合誰：</strong> 要整理大量 agent context 的團隊</div><div data-field="learn"><strong>能學什麼：</strong> 用類檔案系統組織 resource、memory 與 skill</div></td><td><div data-field="status"><strong>狀態／限制：</strong> 主專案 AGPL-3.0。CLI／examples 分別授權。README 另有重寫限制文字。</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://github.com/TencentCloud/TencentDB-Agent-Memory">TencentDB Agent Memory</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>適合誰：</strong> 想研究跨 Agent 記憶共享與治理的團隊</div><div data-field="learn"><strong>能學什麼：</strong> Chat Memory、Skill、LLM-Wiki、CodeGraph 的分工；資產擁有者、版本、可見性與 Agent 綁定</div></td><td><div data-field="status"><strong>狀態／限制：</strong> MIT；可自架，預設 SQLite；記憶抽取仍需模型端點。完整部署較重，先檢查網路、權限與資料流</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://github.com/TencentCloud/TencentDB-Agent-Memory">TencentDB Agent Memory</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>適合誰：</strong> 想研究跨 Agent 記憶共享與治理的團隊</div><div data-field="learn"><strong>能學什麼：</strong> Chat Memory、Skill、LLM-Wiki、CodeGraph 的分工；資產擁有者、版本、可見性與 Agent 綁定</div></td><td><div data-field="status"><strong>狀態／限制：</strong> MIT。下方查核版本預設使用 SQLite，抽取記憶仍需模型端點。自架前先檢查網路、權限與資料流。</div></td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">時間與關係</th><td><div data-field="entry"><strong><a href="https://github.com/getzep/graphiti">Graphiti</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>適合誰：</strong> 關係會隨時間改變的應用</div><div data-field="learn"><strong>能學什麼：</strong> bi-temporal facts、temporal graph</div></td><td><div data-field="status"><strong>狀態／限制：</strong> Apache-2.0；需要圖資料庫與治理</div></td></tr>
@@ -169,7 +169,7 @@
 </table>
 </div>
 
-自架不等於離線：預設儲存在本機，抽取與 Proxy 仍使用設定的模型端點，不強制使用騰訊雲。完整 Docker 範例的 Gateway Bearer 驗證預設關閉，Knowledge 部分只讀端點也不要求服務金鑰；不要直接對不可信網路開放。匯入聊天、文件或程式碼前，先確認資料授權、模型供應商與保存／刪除範圍。參閱<a href="https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/e9a82935b52741e0c798c75326e90b7144eb4d5f/deploy/global-images/.env.example">部署設定</a>與<a href="https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/e9a82935b52741e0c798c75326e90b7144eb4d5f/MemoryKnowledge/src/middleware/auth.ts">服務驗證邊界</a>。本項是文件與設定查核，未驗證性能或隔離保證。
+以下設定以 2026-10-16 查核的版本為準。自架不等於離線：預設儲存在本機，抽取與 Proxy 仍使用設定的模型端點，不強制使用騰訊雲。完整 Docker 範例的 Gateway Bearer 驗證預設關閉，Knowledge 部分只讀端點也不要求服務金鑰；不要直接對不可信網路開放。匯入聊天、文件或程式碼前，先確認資料授權、模型供應商與保存／刪除範圍。參閱<a href="https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/e9a82935b52741e0c798c75326e90b7144eb4d5f/deploy/global-images/.env.example">部署設定</a>與<a href="https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/e9a82935b52741e0c798c75326e90b7144eb4d5f/MemoryKnowledge/src/middleware/auth.ts">服務驗證邊界</a>。本項是文件與設定查核，未驗證性能或隔離保證。
 
 OpenViking 整合前先讀 [LICENSE](https://github.com/volcengine/OpenViking/blob/main/LICENSE)。
 

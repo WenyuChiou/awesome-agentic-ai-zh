@@ -4,25 +4,23 @@
 
 > [← Back to the main README](../README.en.md)
 
-<!-- freshness: canonical=resources/agent-paradigms.md; verified_on=2026-08-30; scope=tool-identity,surfaces,deployment,security,project-status; max_age_days=90 -->
+<!-- freshness: canonical=resources/agent-paradigms.md; verified_on=2026-12-16; scope=tool-identity,surfaces,deployment,security,project-status; max_age_days=90 -->
 
-One tool can appear in a terminal, IDE, and desktop app. It can also connect to local or cloud models. Instead of forcing tools into five mutually exclusive “types,” ask three separate questions.
-
-![The Identity, Surface, and Deployment axes for Agent tools](diagrams/agent-tool-axes.en.png)
+If you open an assistant on your computer, do your files stay there? Check what the assistant can read and where it sends the question.
 
 ## 📌 First, separate three axes
 
 <div align="center" markdown="1">
 
-| Axis | Plain explanation | Exact question |
+| Feature | Ask yourself | Common options |
 |:---|:---|:---|
-| **Identity** | What job does this thing do? | Is it a Coding Agent, Router, Local Runtime, Framework, or Chat Gateway? |
-| **Surface** | Which door do you use to talk to it? | Terminal, IDE, desktop, web, chat app, or API? |
-| **Deployment** | Where does its body live? | Your computer, a cloud host, an edge device, or a managed service? |
+| **Identity** | What does it do? | Is it a Coding Agent, Router, Local Runtime, Framework, or Chat Gateway? |
+| **Surface** | Where do you use it? | Terminal, integrated development environment (IDE), desktop app, web, chat app or application programming interface (API)? |
+| **Deployment** | Where does it run? | Your computer, a cloud host, an edge device, or a managed service? |
 
 </div>
 
-A product can have many **Surfaces** and move between **Deployments**. Its main **Identity** does not automatically change.
+Moving from a terminal to an editor changes the **interface (Surface)**. Switching from a cloud model to a local one changes the **Deployment**. The assistant’s main job, its **Identity**, is still to help you write code.
 
 ## 🎯 What you will learn
 
@@ -45,7 +43,9 @@ A product can have many **Surfaces** and move between **Deployments**. Its main 
 
 </div>
 
-The shortest check is: **Who runs the model? Who routes the request? Who can touch files? Who arranges multiple steps? Where do you talk to it?**
+Read the examples along the bottom. OpenCode or Pi can edit files. You can route requests through OpenRouter or run a model locally with Ollama. Check which model your assistant actually calls.
+
+![Read left to right to identify the job, the interface and where the program and model run.](diagrams/agent-tool-axes.en.png)
 
 ## 🧭 Where common tools fit
 
@@ -56,7 +56,7 @@ The shortest check is: **Who runs the model? Who routes the request? Who can tou
 | [OpenCode](https://opencode.ai/docs/) | Coding Agent/Harness | Terminal, desktop, IDE | The OpenCode process runs locally | Connecting a cloud Provider sends model requests; it does not move the OpenCode process to the cloud. You still choose the model and permissions |
 | [Pi](https://pi.dev/docs/latest) | Coding Agent/Harness | Terminal, SDK, RPC | Local | This Pi is not Raspberry Pi; it has no built-in Sandbox |
 | [OpenRouter](https://openrouter.ai/docs/faq) | Router | API | Managed cloud service | It does not read files or run commands |
-| [Ollama](https://ollama.com/) | Local Runtime | CLI, API | Local or your own server | It is not a Coding Agent; a client or Agent calls it |
+| [Ollama](https://ollama.com/) | Local Runtime | CLI, API | Your computer, your server or [Ollama Cloud](https://docs.ollama.com/cloud) | Cloud models process requests remotely. Check the model and connection settings before using private data. |
 | [Aider](https://aider.chat/docs/) | Coding Agent/pair programmer | Terminal | Local | Read its Git auto-commit and `--no-verify` behavior first |
 | [goose](https://block.github.io/goose/) | Coding/general Agent | CLI, desktop, API | Local | Review extension permissions separately |
 | [Hermes Agent](https://github.com/NousResearch/hermes-agent) | Agent runtime + Chat Gateway | CLI, messaging | Local or your own host | A chat entry point does not guarantee 24/7 service, safety, or zero maintenance |
@@ -98,7 +98,8 @@ A local model can reduce the need to send Prompts to an external Provider. But a
 
 </details>
 
-## Subagent — spawning an agent inside an agent runtime
+<a id="subagent--spawning-an-agent-inside-an-agent-runtime"></a>
+## Subagent — how does one assistant delegate to another?
 
 A **Subagent** is an isolated worker that receives one small part of a task from the main Agent. It describes how work is divided, not where a product runs.
 
@@ -151,4 +152,4 @@ Stars are this learning map's reading priority. They are not GitHub stars or an 
 - [ ] I choose Identity before Surface and Deployment.
 - [ ] I know local, edge, open source, and permission prompts are not security guarantees.
 
-<small>Tool identity, official entry points, project status, and licenses checked: 2026-08-30 UTC.</small>
+<small>Tool identity, official entry points, project status, and licenses checked: 2026-12-16 UTC.</small>

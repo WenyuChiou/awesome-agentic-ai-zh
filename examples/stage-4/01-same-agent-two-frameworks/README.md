@@ -15,13 +15,13 @@
 
 ## 任務
 
-最簡單的 search + summarize agent：
+做一個能**先查資料、再寫摘要**的助手。
 
-- 給一個 query（譬如「summarize Taipei」）
-- Agent 用 `search` tool 拿 knowledge base 資料
-- LLM 把 search result 摘成 1-2 句
+- 先輸入問題，例如「summarize Taipei」。
+- 助手呼叫 `search`，從知識庫找資料。
+- 模型把查到的資料整理成 1–2 句話。
 
-用 **LangGraph** 跟 **CrewAI** 各做一次、比較風格差異。
+分別用 **LangGraph** 和 **CrewAI** 做一次，比較兩種框架如何安排這些步驟。
 
 ## 怎麼跑 — 兩條路徑 + 兩個 framework
 

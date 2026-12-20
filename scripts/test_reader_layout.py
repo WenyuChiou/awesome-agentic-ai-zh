@@ -253,3 +253,56 @@ def test_stage07_explanations_are_left_aligned_and_deploy_is_bold(suffix: str) -
     rendered = markdown.markdown(text, extensions=["extra"])
     assert re.search(r"<strong>Deploy(?:（部署）)?</strong>", rendered)
     assert "|---:|" not in text  # the stage order is explanatory text, not a numeric measure
+
+
+@pytest.mark.parametrize("suffix", ("", ".zh-Hans", ".en"))
+@pytest.mark.parametrize("lesson,count", (("A1-cli-intro", 5), ("A2-cli-workflow", 3)))
+def test_cli_terms_read_as_one_list_on_github(lesson, count, suffix):
+    text = (ROOT / f"tracks/cli/{lesson}{suffix}.md").read_text(encoding="utf8")
+    terms = text.split("## 🧩", 1)[1].split("\n## ", 1)[0]
+    assert "<details" not in terms and not re.search(r"^\|", terms, re.M)
+    assert len(re.findall(r"^- \*\*.+?\*\* .+", terms, re.M)) == count
+
+
+@pytest.mark.parametrize("suffix", ("", ".zh-Hans", ".en"))
+def test_a1_uses_the_responsive_project_table_for_each_rating(suffix):
+    text = (ROOT / f"tracks/cli/A1-cli-intro{suffix}.md").read_text(encoding="utf8")
+    projects = text.split("## 🎯", 1)[1].split("## ✅", 1)[0]
+    assert 'class="reader-resource-catalog"' in projects and 'data-stage-projects="true"' in projects
+    rows = re.findall(r"<tr>(.*?)</tr>", projects, re.S)[1:]
+    assert len(rows) == 11
+    for row in rows:
+        cells = re.findall(r"<td\b[^>]*>(.*?)</td>", row, re.S)
+        assert re.fullmatch(r'<span data-field="rating">⭐{3,5}</span>', cells[1])
+
+
+def test_mobile_table_enhancement_ships_with_the_site():
+    asset = "docs/javascripts/reading-tables.js"
+    for manifest in ("mkdocs.yml", "scripts/build-docs-tree.py"):
+        assert asset in (ROOT / manifest).read_text(encoding="utf8")
+    assert (ROOT / asset).is_file()
+    css = (ROOT / "docs/stylesheets/extra.css").read_text(encoding="utf8")
+    assert "[data-reading-table]" in css and "[data-reading-label]" in css
+
+
+@pytest.mark.parametrize("suffix", ("", ".zh-Hans", ".en"))
+def test_google_cli_guide_and_first_lesson_distinguish_accounts(suffix):
+    for stem in ("tracks/cli/A1-cli-intro", "resources/cli-agents-guide"):
+        text = (ROOT / f"{stem}{suffix}.md").read_text(encoding="utf8")
+        assert "google-gemini.github.io/gemini-cli" not in text
+        assert "https://antigravity.google/product/antigravity-cli" in text
+        assert "Google AI Pro" in text and "Ultra" in text
+        checked = "2026-12-16"
+        if stem == "tracks/cli/A1-cli-intro":
+            marker = re.search(r"verified_on=(\d{4}-\d{2}-\d{2});", text)
+            assert marker
+            checked = marker[1]
+        assert f"{checked} UTC" in text.split("Google AI Pro", 1)[1].split("\n##", 1)[0]
+        assert "Code Assist" in text and "Vertex AI" in text
+        assert "https://geminicli.com/docs/" in text
+
+
+def test_phone_comparisons_leave_room_for_both_column_headings():
+    css = (ROOT / "docs/stylesheets/extra.css").read_text(encoding="utf8")
+    rule = re.search(r'table\[data-reading-table="2"\]:not\(\[class\]\) :is\(th, td\) \{([^}]+)\}', css)
+    assert rule and "min-inline-size: 6em" in rule[1]

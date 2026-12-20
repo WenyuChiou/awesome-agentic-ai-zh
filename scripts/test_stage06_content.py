@@ -22,9 +22,9 @@ DIAGRAMS = {
     "zh-Hans": ROOT / "resources/diagrams/rag-memory-map.zh-Hans.png",
 }
 DIAGRAM_ALT_TEXT = {
-    "zh-TW": "RAG 取回外部證據；Memory 寫入並讀回重要狀態",
-    "en": "RAG retrieves external evidence; Memory writes and reads back important state",
-    "zh-Hans": "RAG 检索外部证据；Memory 写入并读回重要状态",
+    "zh-TW": "先把文件切段、建立索引。RAG 找出證據並附上來源，Memory 只保留下次會用到的資訊。",
+    "en": "Index the document chunks. RAG retrieves evidence and cites the source. Memory saves only what the next conversation needs.",
+    "zh-Hans": "先把文档切分成段、建立索引。RAG 找出证据并附上来源，Memory 只保留下次会用到的信息。",
 }
 
 # Old heading slugs are public deep links. The beginner rewrite gives those
@@ -204,7 +204,7 @@ EXERCISE_HEADINGS = {
 CORE_LABELS = {
     "zh-TW": [
         "Retrieval（檢索）",
-        "RAG（Retrieval-Augmented Generation）",
+        "Retrieval-Augmented Generation（RAG）",
         "Embedding（嵌入向量）",
         "Vector Store／Vector Database",
         "Chunk（文字片段）",
@@ -213,7 +213,7 @@ CORE_LABELS = {
     ],
     "en": [
         "Retrieval",
-        "RAG (Retrieval-Augmented Generation)",
+        "Retrieval-Augmented Generation (RAG)",
         "Embedding",
         "Vector Store / Vector Database",
         "Chunk",
@@ -222,7 +222,7 @@ CORE_LABELS = {
     ],
     "zh-Hans": [
         "Retrieval（检索）",
-        "RAG（Retrieval-Augmented Generation）",
+        "Retrieval-Augmented Generation（RAG）",
         "Embedding（嵌入向量）",
         "Vector Store／Vector Database",
         "Chunk（文字片段）",
@@ -305,8 +305,29 @@ def test_core_terms_are_bold_and_appear_before_exercises(locale: str) -> None:
     core_start = text.index(SECTION_HEADINGS[locale][1])
     exercise_start = text.index(SECTION_HEADINGS[locale][4])
     core = text[core_start:exercise_start]
-    for label in CORE_LABELS[locale]:
-        assert f"**{label}**" in core
+    assert re.findall(r"<td><strong>(.*?)</strong></td>", core) == CORE_LABELS[locale]
+
+
+@pytest.mark.parametrize("locale", PAGES)
+def test_first_use_spells_out_search_terms_even_with_details_closed(locale: str) -> None:
+    page = PAGES[locale].read_text(encoding="utf-8")
+    for text in (page, _without_details(page)):
+        prose = re.sub(r"<[^>]+>|\]\([^)]*\)", "", text)
+        for name, short in [
+            ("Retrieval-Augmented Generation", "RAG"),
+            ("Best Matching 25", "BM25"),
+            ("Structured Query Language", "SQL"),
+        ]:
+            first = re.search(rf"(?<![A-Za-z0-9]){short}(?![A-Za-z0-9])", prose)
+            assert first and prose[:first.start()].rstrip(" （(").endswith(name)
+
+
+def test_example_prompts_do_not_prejudge_the_search_results() -> None:
+    examples = Path(__file__).resolve().parents[1] / "examples" / "stage-6"
+    comparison = (examples / "02-vector-db" / "starter.py").read_text(encoding="utf-8")
+    chunking = (examples / "03-chunking-comparison" / "starter.py").read_text(encoding="utf-8")
+    assert "query 沒「coffee」" not in comparison
+    assert "sectional query 最準" not in chunking
 
 
 @pytest.mark.parametrize("locale", PAGES)
@@ -328,7 +349,7 @@ def test_three_locales_share_current_fact_urls_and_date() -> None:
     for page in PAGES.values():
         text = page.read_text(encoding="utf-8")
         assert all(url in text for url in required)
-        assert "2026-08-30" in text
+        assert "2026-12-16" in text
 
 
 def test_locale_diagrams_are_distinct_full_size_pngs_and_referenced() -> None:
@@ -371,7 +392,8 @@ def test_stale_stage06_claims_are_absent(page: Path) -> None:
 @pytest.mark.parametrize("page", PAGES.values())
 def test_resource_table_uses_real_rowgroups_and_preserves_9_ratings(page: Path) -> None:
     text = page.read_text(encoding="utf-8")
-    table = re.search(r"<table align=\"center\">.*?⭐{3,5}.*?</table>", text, flags=re.DOTALL)
+    catalog = text.split('class="reader-resource-catalog"', 1)[1]
+    table = re.search(r"<table align=\"center\">.*?⭐{3,5}.*?</table>", catalog, flags=re.DOTALL)
     assert table, "missing grouped resource table"
     assert len(re.findall(r'<th scope="col">', table.group())) == 5
     for field in ("entry", "audience", "learn", "status"):
@@ -382,5 +404,5 @@ def test_resource_table_uses_real_rowgroups_and_preserves_9_ratings(page: Path) 
     for group, rows in zip(groups, expected):
         assert len(re.findall(r"<tr>", group)) == rows
         assert f'scope="rowgroup" rowspan="{rows}"' in group
-    assert sum(int(value) for value in re.findall(r'rowspan="(\d+)"', text)) == 9
+    assert sum(int(value) for value in re.findall(r'rowspan="(\d+)"', table.group())) == 9
     assert len(re.findall(r"⭐{3,5}", text)) == 9

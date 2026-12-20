@@ -503,3 +503,28 @@ def test_brand_assets_in_body_follow_nested_site_urls(path, url, asset, relative
     result = hooks.on_page_content(raw, page=page, config=None, files=None)
 
     assert f'src="{relative_prefix}resources/ui/brands/{asset}"' in result
+
+
+@pytest.mark.parametrize("locale,suffix,prefix", [
+    ("zh-TW", "", ""), ("zh-Hans", ".zh-Hans", "zh-Hans/"), ("en", ".en", "en/"),
+])
+def test_capstone_downloads_use_site_assets(tmp_path, locale, suffix, prefix):
+    from urllib.parse import urljoin
+
+    folder = "examples/capstone/quotation-review/"
+    for target in [f"skills/{locale}.zip", f"materials/{locale}.zip",
+                   f"materials/{locale}/batch-1/E10.txt", "SKILL.md"]:
+        asset = tmp_path / folder / target
+        asset.parent.mkdir(parents=True, exist_ok=True)
+        asset.write_text("fixture", encoding="utf-8")
+        page = prefix + folder
+        link = hooks.rewrite_local_html_links(
+            f'<a href="{target}">file</a>',
+            src_path=folder + f"README{suffix}.md", page_url=page, repo_root=tmp_path,
+        )
+        href = link.split('"')[1]
+        if target == "SKILL.md":
+            assert href == hooks._GITHUB_BLOB_ROOT + folder + target
+        else:
+            base = "https://example.org/docs/"
+            assert urljoin(base + page, href) == base + folder + target

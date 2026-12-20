@@ -4,11 +4,11 @@
 
 [繁體中文](advanced-rag.md) | [English](advanced-rag.en.md) | [简体中文](advanced-rag.zh-Hans.md)
 
-<!-- freshness: canonical=resources/advanced-rag.md; verified_on=2026-08-30; scope=rag,retrieval,reranking,graph-rag,evaluation,project-status; max_age_days=90 -->
+<!-- freshness: canonical=resources/advanced-rag.md; verified_on=2026-12-16; scope=rag,retrieval,reranking,graph-rag,evaluation,project-status; max_age_days=90 -->
 
 ← [Back to Stage 6: RAG and Memory](../stages/06-memory-rag.en.md)
 
-Basic RAG is like “look in a book, then answer.” Find the failing step before adding more parts.
+If a RAG answer is wrong, first check whether the retrieved passage had the answer.
 
 ## 📌 Learning goals
 
@@ -86,10 +86,10 @@ Prepare 20–50 human-reviewed questions, each with an expected source and accep
 
 - **Chunking**: start with headings and paragraphs. Compare fixed-size pieces, finding small pieces and returning their larger section (parent-child), or splitting by meaning (semantic chunking).
 - **Metadata Filter**: narrow search using labels such as product, date, or access rights. Check that filters do not exclude the right material.
-- **Hybrid Search**: BM25 adds word matching, and vector search adds similar meanings. Test whether combining them finds more relevant material.
-- **Reranking** cannot create new documents; it only reorders candidates that were already retrieved.
+- **Hybrid Search** combines BM25 keyword matching with vector search by meaning. Check whether recall improves.
+- **Reranking** only reorders its candidates. If the notice ranks eighth and you send the top five, the reranker never sees it.
 
-Docs also mention **dense vectors**, where most positions usually have values, and **sparse vectors**, where most positions are zero. **Fusion** combines search scores or rankings. Density alone does not guarantee search quality.
+Most entries in **dense vectors** are nonzero. Most in **sparse vectors** are zero. **Fusion** combines scores or ranks. Density alone cannot predict search quality.
 
 <a id="rag-query"></a>
 ### 3. Use Query Transformation when the question is hard to find
@@ -106,7 +106,7 @@ Docs also mention **dense vectors**, where most positions usually have values, a
 
 **GraphRAG** links people, organizations, and other “entities” in a graph to find evidence. For example, connect who joined which project across documents. For a single question-and-answer document or precise policy, try a normal retriever first.
 
-**Microsoft GraphRAG** is a research reference implementation, largely in maintenance mode: bugs and dependencies are fixed; new features are not the focus. Indexing can be costly; start small. **LightRAG** is active but has a different data model. They are separate products.
+**Microsoft GraphRAG** is largely in maintenance mode. Try a few documents first. Build a searchable index of the links between people and projects. Check the time and cost before indexing the rest. **LightRAG** also uses a graph but stores relationships differently.
 
 Test “Which people jointly influenced this event?” or “What themes span these documents?” Check whether better answers justify building the graph.
 
@@ -169,7 +169,7 @@ Read: [RAPTOR paper](https://arxiv.org/abs/2401.18059) · [DSPy](https://github.
 
 Ratings represent educational value for this learning map, not a project-quality leaderboard. Choose one framework, one data layer, and one evaluation tool first.
 
-<small>Verified: 2026-08-30 UTC</small>
+<small>Documentation and project status checked on 2026-12-16 UTC.</small>
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Selected projects and learning resources">
 <table align="center">
@@ -182,7 +182,7 @@ Ratings represent educational value for this learning map, not a project-quality
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle" width="80">Search and graphs</th><td><div data-field="entry"><strong><a href="https://github.com/qdrant/qdrant">Qdrant</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>Best for:</strong> Combining dense and sparse vector search</div><div data-field="learn"><strong>What you can learn:</strong> combine results and filter material</div></td><td><div data-field="status"><strong>Status/limits:</strong> Apache-2.0; plan service operation and backups</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://github.com/tobi/qmd">QMD</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>Best for:</strong> Local note search</div><div data-field="learn"><strong>What you can learn:</strong> Compare keyword, semantic, and hybrid search on the same notes</div></td><td><div data-field="status"><strong>Status/limits:</strong> MIT. Local models download on first use.<br><small>Checked 2026-11-19 UTC</small></div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://github.com/tobi/qmd">QMD</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>Best for:</strong> Local note search</div><div data-field="learn"><strong>What you can learn:</strong> Compare keyword, semantic, and hybrid search on the same notes</div></td><td><div data-field="status"><strong>Status/limits:</strong> MIT. Local models download on first use.<br><small>Checked 2026-12-16 UTC</small></div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://github.com/pgvector/pgvector">pgvector</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>Best for:</strong> Teams already using PostgreSQL</div><div data-field="learn"><strong>What you can learn:</strong> text and vector search in one database</div></td><td><div data-field="status"><strong>Status/limits:</strong> Still needs indexing and query tuning</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://github.com/microsoft/graphrag">Microsoft GraphRAG</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>Best for:</strong> Readers researching cross-document relationships</div><div data-field="learn"><strong>What you can learn:</strong> entities, relationships, local and broad search</div></td><td><div data-field="status"><strong>Status/limits:</strong> MIT; maintenance mode and expensive indexing</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://github.com/HKUDS/LightRAG">LightRAG</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>Best for:</strong> Readers comparing relationship-based search</div><div data-field="learn"><strong>What you can learn:</strong> graph and vector search</div></td><td><div data-field="status"><strong>Status/limits:</strong> MIT; architecture differs from Microsoft GraphRAG</div></td></tr>

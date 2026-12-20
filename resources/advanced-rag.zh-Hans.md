@@ -4,11 +4,11 @@
 
 [繁體中文](advanced-rag.md) | [English](advanced-rag.en.md) | [简体中文](advanced-rag.zh-Hans.md)
 
-<!-- freshness: canonical=resources/advanced-rag.md; verified_on=2026-08-30; scope=rag,retrieval,reranking,graph-rag,evaluation,project-status; max_age_days=90 -->
+<!-- freshness: canonical=resources/advanced-rag.md; verified_on=2026-12-16; scope=rag,retrieval,reranking,graph-rag,evaluation,project-status; max_age_days=90 -->
 
 ← [回到 Stage 6：RAG 与 Memory](../stages/06-memory-rag.zh-Hans.md)
 
-基础 RAG 像“先翻书，再回答”。进阶 RAG 不是把更多零件全装上去，而是先看哪一步找错了资料，再只修那一步。
+用**检索增强生成（RAG）**回答问题，就像先翻书找到相关段落，再根据内容作答。答案不对时，先看找来的段落有没有答案，再决定要改哪一步。
 
 ## 📌 学习目标
 
@@ -87,7 +87,7 @@
 - **Chunking（切分资料）**：先按标题与段落切。再比较固定长度（fixed-size）、先找小段再带回大段（parent-child），或按意思分段（semantic chunking）。
 - **Metadata Filter（附加资料筛选）**：用片段的产品名称、日期或权限等标签缩小范围。先确认筛选没有挡掉正确资料。
 - **Hybrid Search**：BM25 补字词匹配，向量搜索补意思相近的内容；先测合并后是否真的找得更多。
-- **Reranking** 不会创造新文档；它只把已找回的候选重新排列。
+- **Reranking（重新排序）** 只能调整已找到的段落。假设正确公告排在第 8，却只把前 5 段交给排序器，它就看不到公告。先确认公告进入了候选列表，再调整排名。
 
 文档也会提到 <strong>dense（密集向量）</strong>与 **sparse（稀疏向量）**：前者通常大多数位置有数值，后者多数位置是零。<strong>Fusion（融合）</strong>是合并不同搜索的分数或排名。向量的疏密本身不保证搜索质量。
 
@@ -106,7 +106,7 @@
 
 **GraphRAG**把文档中的人物、组织等“实体”及彼此的关系连成图，再用来找证据。例如把“谁参与哪个计划”跨文档连起来。单份问答或精确条款，通常先用一般检索器就够了。
 
-**Microsoft GraphRAG** 是研究参考实现，官方目前标示为 largely in maintenance mode，仍修 bug 与依赖问题，但不再以新增功能为主。它的 indexing 可能昂贵，应先用小数据集。**LightRAG** 是另一套活跃的 graph-based RAG 实现，资料模型与 Microsoft GraphRAG 不相同，不能把两者当成同一产品。
+**Microsoft GraphRAG** 目前以维护为主（largely in maintenance mode）。先拿几份文件试试，把人物和项目的关系整理成可搜索的索引。估算一下建索引要花多少时间和钱，再决定要不要处理全部文件。**LightRAG** 也用图找数据，但两套工具保存关系的方式不同。
 
 先拿“哪些人物共同影响这件事？”或“整批文档有哪些主题？”测试，确认建图的成本有换到更好的答案。
 
@@ -169,7 +169,7 @@
 
 评分代表“对这张学习地图的教学价值”，不是项目质量排行榜。先选一个框架、一个数据层与一个评测工具。
 
-<small>资料核查：2026-08-30 UTC</small>
+<small>资料和项目状态核查于 2026-12-16 UTC。</small>
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="精选项目与学习资源">
 <table align="center">
@@ -182,7 +182,7 @@
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle" width="80">搜索与图</th><td><div data-field="entry"><strong><a href="https://github.com/qdrant/qdrant">Qdrant</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>适合谁：</strong> 要合并密集与稀疏向量搜索</div><div data-field="learn"><strong>能学什么：</strong> 合并搜索结果与筛选资料</div></td><td><div data-field="status"><strong>状态／限制：</strong> Apache-2.0；需规划服务与备份</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://github.com/tobi/qmd">QMD</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>适合谁：</strong> 想在自己的电脑找笔记</div><div data-field="learn"><strong>能学什么：</strong> 用同一批笔记比较关键词、语义与混合搜索</div></td><td><div data-field="status"><strong>状态／限制：</strong> MIT。首次用到本地模型时须下载。<br><small>核查：2026-11-19 UTC</small></div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://github.com/tobi/qmd">QMD</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>适合谁：</strong> 想在自己的电脑找笔记</div><div data-field="learn"><strong>能学什么：</strong> 用同一批笔记比较关键词、语义与混合搜索</div></td><td><div data-field="status"><strong>状态／限制：</strong> MIT。首次用到本地模型时须下载。<br><small>核查：2026-12-16 UTC</small></div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://github.com/pgvector/pgvector">pgvector</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>适合谁：</strong> 已使用 PostgreSQL 的团队</div><div data-field="learn"><strong>能学什么：</strong> 在同一数据库做文字与向量搜索</div></td><td><div data-field="status"><strong>状态／限制：</strong> 仍需索引与查询调校</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://github.com/microsoft/graphrag">Microsoft GraphRAG</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>适合谁：</strong> 研究跨文档关系的读者</div><div data-field="learn"><strong>能学什么：</strong> 实体关系、局部与整体主题搜索</div></td><td><div data-field="status"><strong>状态／限制：</strong> MIT；维护模式、建索引成本高</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://github.com/HKUDS/LightRAG">LightRAG</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>适合谁：</strong> 比较以关系图找证据的读者</div><div data-field="learn"><strong>能学什么：</strong> 关系图与向量搜索</div></td><td><div data-field="status"><strong>状态／限制：</strong> MIT；架构不同于 Microsoft GraphRAG</div></td></tr>

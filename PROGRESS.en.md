@@ -2,84 +2,102 @@
 
 > [繁體中文](./PROGRESS.md) | [简体中文](./PROGRESS.zh-Hans.md) | **English**
 
-This is a checklist **for your own use**. You do not need to submit it, open a PR, or have anyone inspect it. Copy it (or fork the repo), tick your own progress, and see where you are and what comes next.
+Want to use an existing assistant? Choose **Track A** and use a chat app or a terminal. Want to build your own tool? Choose **Track B**.
 
-**How to use it**:
+**How to use this checklist**
 
-1. Each stage's "Learning goals", "Entry requirements", and "Self-check" live in that stage file. This checklist is only an **overview + entry point** and does not repeat the content.
-2. A stage's ✅ condition = you can pass the "**Self-check**" section at the end of that stage. Tick it only after passing, then move to the next stop.
-3. You do not need to finish everything. Pick one track (Track A or B) + one audience branch to get started.
+1. Using an app? [Check a draft reminder](branches/for-everyday-users.en.md#reminder-practice). For the terminal or coding lessons, try the [Stage 0 self-check](stages/00-foundations.en.md).
+2. Read the chapter’s **learning goals** and prerequisites, then try the first exercise.
+3. Once you pass the **self-check**, come back and tick the box. Copy this list or fork the project on GitHub. **This is your own record. You don’t need to submit it.**
 
-> Not sure which track to choose? See the dual-track explanation in [`README.en.md`](README.en.md), or [`branches/DESIGN.md`](branches/DESIGN.md). If you get stuck, open a [Discussion](https://github.com/WenyuChiou/awesome-agentic-ai-zh/discussions).
+> Unsure which path to take? Compare the two tracks in [`README.en.md`](README.en.md) and explore the role guides in [`branches/DESIGN.md`](branches/DESIGN.md). You can ask questions in [Discussion](https://github.com/WenyuChiou/awesome-agentic-ai-zh/discussions).
 
 ---
 
-## Shared Foundations (required for both tracks)
+## Track A · App only
+
+- [ ] I can [check a reminder](branches/for-everyday-users.en.md#reminder-practice) against its source. No time was invented and nothing was sent.
+- [ ] **Optional** · I checked [two fictional calendars](branches/for-everyday-users.en.md#agent-permissions). If the times don’t match, the assistant asks me without changing either calendar.
+
+Once you can check a draft, [try the quote project](CAPSTONE.en.md#track-a-project). You can skip the terminal lessons.
+
+<a id="shared-foundations-required-for-both-tracks"></a>
+
+## Foundations for terminal users and builders
 
 - [ ] **Stage 0 — Foundations** · [`stages/00-foundations.en.md`](stages/00-foundations.en.md)
-  ✅ Pass this stage's completion criteria (Stage 0 is a prerequisite gateway; see the stage file for the criteria)
+  Try the self-check to see which basics to review.
 
 - [ ] **Stage 1 — LLM Basics** · [`stages/01-llm-basics.en.md`](stages/01-llm-basics.en.md)
-  ✅ Pass this stage's "Self-check"
+  Ask a model a question from your program, then try the self-check.
 
 - [ ] **Stage 2 — Prompt Design** · [`stages/02-prompt-engineering.en.md`](stages/02-prompt-engineering.en.md)
-  ✅ Pass this stage's "Self-check"
+  Compare answers with and without an example, then try the self-check.
 
 ---
 
 ## Track A — CLI Power User
 
-> You want to **use** agent tools to get work done, and you do not necessarily want to build them yourself.
+> This is the terminal part of Track A. After Stages 0–2, start with A1 to edit a file and check the result. App users can skip this section.
 
 - [ ] **A1 — CLI Agent Introduction + Selection** · [`tracks/cli/A1-cli-intro.en.md`](tracks/cli/A1-cli-intro.en.md)
 - [ ] **A2 — CLI Workflow Patterns** · [`tracks/cli/A2-cli-workflow.en.md`](tracks/cli/A2-cli-workflow.en.md)
-- [ ] **Stage 5 — Claude Code Ecosystem (shared by both tracks)** · [`stages/05-claude-code-ecosystem.en.md`](stages/05-claude-code-ecosystem.en.md)
+- [ ] **Stage 5 — Claude Code Ecosystem (core sections 5.1–5.4)** · [`stages/05-claude-code-ecosystem.en.md`](stages/05-claude-code-ecosystem.en.md)
 - [ ] **A3 — Integration & Production** · [`tracks/cli/A3-cli-production.en.md`](tracks/cli/A3-cli-production.en.md)
-- [ ] **Stage 8 — Agent Interfaces (recommended; does not block Track A Capstone entry)** · [`stages/08-agent-interfaces.en.md`](stages/08-agent-interfaces.en.md)
+- [ ] **Stage 8 — Agent Interfaces (optional for Track A, recommended after A3)** · [`stages/08-agent-interfaces.en.md`](stages/08-agent-interfaces.en.md)
 
 ---
 
 ## Track B — Agent Builder
 
-> You want to **build** agents, frameworks, or multi-agent systems yourself.
+> Want to build your own assistant? Give it one tool first, then connect several steps into a workflow.
 
 - [ ] **Stage 3 — Tool Use & Your First Agent Loop** ⭐ · [`stages/03-tool-use-and-hello-agent.en.md`](stages/03-tool-use-and-hello-agent.en.md)
 - [ ] **Stage 4 — Workflow Graphs & Agent Frameworks** · [`stages/04-agent-frameworks.en.md`](stages/04-agent-frameworks.en.md)
 - [ ] **Stage 5 — Claude Code Ecosystem** ⭐⭐(shared by both tracks)· [`stages/05-claude-code-ecosystem.en.md`](stages/05-claude-code-ecosystem.en.md)
 - [ ] **Stage 6 — Context Management: RAG and Memory** · [`stages/06-memory-rag.en.md`](stages/06-memory-rag.en.md)
 - [ ] **Stage 7 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable** · [`stages/07-multi-agent-production.en.md`](stages/07-multi-agent-production.en.md)
-- [ ] **Stage 7.5 — Advanced Agentic Concepts** · [`stages/07.5-advanced-agentic-concepts.en.md`](stages/07.5-advanced-agentic-concepts.en.md)
-- [ ] **Stage 8 — Agent Interfaces (shared by both tracks)** · [`stages/08-agent-interfaces.en.md`](stages/08-agent-interfaces.en.md)
+- [ ] **Stage 7.5 — Advanced Agentic Concepts (optional)** · [`stages/07.5-advanced-agentic-concepts.en.md`](stages/07.5-advanced-agentic-concepts.en.md)
+- [ ] **Stage 8 — Agent Interfaces (Track B core)** · [`stages/08-agent-interfaces.en.md`](stages/08-agent-interfaces.en.md)
 
 ---
 
-## Choose one audience branch (matching your role)
+<a id="choose-one-audience-branch-matching-your-role"></a>
 
-> A branch is not "another course layer". It maps what you learned in the stages above to your real scenario. Pick just one.
+## Choose an exercise for your role
 
-- [ ] 🔬 **for-researcher** · [`branches/for-researcher.en.md`](branches/for-researcher.en.md)
-- [ ] 💻 **for-developer** · [`branches/for-developer.en.md`](branches/for-developer.en.md)
-- [ ] 🎓 **for-teacher** · [`branches/for-teacher.en.md`](branches/for-teacher.en.md)
-- [ ] 📊 **for-knowledge-worker** · [`branches/for-knowledge-worker.en.md`](branches/for-knowledge-worker.en.md)
-- [ ] 👥 **for-everyday-users** · [`branches/for-everyday-users.en.md`](branches/for-everyday-users.en.md)
+> Choose a role that fits your work or daily life and try what you’ve learned on a task of your own.
+
+- [ ] <img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" alt=""> **Researcher** · [`branches/for-researcher.en.md`](branches/for-researcher.en.md)
+- [ ] <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" alt=""> **Developer** · [`branches/for-developer.en.md`](branches/for-developer.en.md)
+- [ ] <img class="course-symbol" src="resources/ui/course/teacher.webp" width="28" height="28" alt=""> **Teacher** · [`branches/for-teacher.en.md`](branches/for-teacher.en.md)
+- [ ] <img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" alt=""> **Knowledge worker** · [`branches/for-knowledge-worker.en.md`](branches/for-knowledge-worker.en.md)
+- [ ] <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" alt=""> **Everyday user** · [`branches/for-everyday-users.en.md`](branches/for-everyday-users.en.md)
 
 ---
 
 ## Capstone
 
-After finishing a track, build something you can show + self-assess. The brief, requirements, and 4-level rubric all live in [`CAPSTONE.en.md`](CAPSTONE.en.md) — this list is just the checkbox entry point; the standard is not duplicated.
+Choose one track for your capstone. [See the project brief and scoring rubrics](CAPSTONE.en.md)
 
-- [ ] **Track A Capstone** — assemble a reusable CLI-agent workflow · [`CAPSTONE.en.md`](CAPSTONE.en.md)
-- [ ] **Track B Capstone** — build + **evaluate** a multi-agent / RAG system · [`CAPSTONE.en.md`](CAPSTONE.en.md)
-
----
-
-## Shortest viable path (if you only want one recommendation)
-
-Do not want to plan it yourself? Follow this path to reach "able to do hands-on work" with roughly the fewest detours:
-
-`Stage 0 → Stage 1 → Stage 2 →` choose a track `→` (Track A: `A1 → A2 → Stage 5 → A3 → Stage 8`; Track B: `Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → 7.5 → 8`) `→` your branch `→` your track's **Capstone** (see [`CAPSTONE.en.md`](CAPSTONE.en.md)). Track A can start the Capstone after A3; Stage 8 is recommended but does not block entry.
+- [ ] **Track A Capstone** — I checked both batches and the product pages, updated the same workbook and can explain why the two weekly reports differ. [Track A](CAPSTONE.en.md#track-a-project)
+- [ ] **Track B Capstone** — My price comparison tool waits for approval before editing the workbook. I can restore the last copy if an update fails. Someone else can repeat the steps and get the same result. [Track B](CAPSTONE.en.md#track-b-project)
 
 ---
 
-> This checklist only tracks "where you are". For each stop, "what to learn / what you need before entering / how to know you learned it" is always defined by that stage file's "Learning goals / Entry requirements / Self-check" sections, to avoid splitting the same standard across two places.
+<a id="shortest-viable-path-if-you-only-want-one-recommendation"></a>
+
+## Suggested learning order
+
+Using an app? Check a reminder draft on Track A, then start the quote comparison project.
+
+Using a terminal or building a tool? Start with `Stage 0 → Stage 1 → Stage 2`, then choose a track.
+
+- **Track A** (terminal) · `A1 → A2 → Stage 5 → A3`. Start the project once you pass A3. Stage 8 is optional. Try it if you want your assistant to use a browser.
+- **Track B** (build a tool) · `Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 8`. Stage 7.5 is optional.
+
+Try a role-specific exercise or go straight to the [Capstone](CAPSTONE.en.md).
+
+---
+
+> If you’re stuck on an item, return to that chapter and use its self-check to decide what to practice.

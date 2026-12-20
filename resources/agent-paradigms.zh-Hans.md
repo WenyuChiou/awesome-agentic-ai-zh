@@ -4,25 +4,23 @@
 
 > [← 回主路线 README](../README.zh-Hans.md)
 
-<!-- freshness: canonical=resources/agent-paradigms.md; verified_on=2026-08-30; scope=tool-identity,surfaces,deployment,security,project-status; max_age_days=90 -->
+<!-- freshness: canonical=resources/agent-paradigms.md; verified_on=2026-12-16; scope=tool-identity,surfaces,deployment,security,project-status; max_age_days=90 -->
 
-同一个工具可以出现在终端、IDE 和桌面应用中，也可以连接本地或云端模型。所以不要硬把工具塞进五个互斥“类型”。先问三个问题，会比较不容易混乱。
-
-![Agent 工具的 Identity、Surface 和 Deployment 三条轴](diagrams/agent-tool-axes.zh-Hans.png)
+在自己的电脑上打开助手，文件内容一定留在电脑里吗？先看助手能读什么，再看它把问题发到哪里。
 
 ## 📌 先分清三条轴
 
 <div align="center" markdown="1">
 
-| 轴 | 五岁也能懂的说法 | 正确问题 |
+| 比较项目 | 先问自己 | 常见选项 |
 |:---|:---|:---|
-| **Identity（身份）** | 这个东西的工作是什么？ | 它是 Coding Agent、Router、Local Runtime、Framework，还是 Chat Gateway？ |
-| **Surface（操作界面）** | 你从哪扇门跟它说话？ | 终端、IDE、桌面、Web、Chat app 还是 API？ |
-| **Deployment（部署位置）** | 它的身体放在哪里？ | 你的电脑、云端主机、边缘设备，还是托管服务？ |
+| **Identity（身份）** | 它能帮你做什么？ | 它是 Coding Agent、Router、Local Runtime、Framework，还是 Chat Gateway？ |
+| **Surface（操作界面）** | 你在哪里使用它？ | 终端、集成开发环境（IDE）、桌面程序、网页、聊天应用还是程序接口（API）？ |
+| **Deployment（部署位置）** | 它在哪里运行？ | 你的电脑、云端主机、边缘设备，还是托管服务？ |
 
 </div>
 
-一个产品可以同时有很多 **Surface**，也可以更换 **Deployment**。这不会改变它的主要 **Identity**。
+例如，编程助手从终端换到编辑器，改变的是**操作界面（Surface）**。从云端模型换成本机模型，改变的是**部署方式（Deployment）**。它的**主要用途（Identity）**仍然是帮你写程序。
 
 ## 🎯 你会学会什么
 
@@ -45,7 +43,9 @@
 
 </div>
 
-最短识别法：**谁运行模型？谁转发请求？谁能碰文件？谁安排多个步骤？你从哪里说话？**
+看图下方的例子。你可以用 OpenCode 或 Pi 改档，通过 OpenRouter 选云服务，也可以搭配 Ollama 在本机运行模型。选好助手后，还要确认它实际连到哪个模型。
+
+![从左到右，先看工具能做什么，再看操作界面，最后确认程序和模型各在哪里运行。](diagrams/agent-tool-axes.zh-Hans.png)
 
 ## 🧭 常见工具放在哪里
 
@@ -56,7 +56,7 @@
 | [OpenCode](https://opencode.ai/docs/) | Coding Agent／Harness | 终端、桌面、IDE | OpenCode 程序在本地运行 | 连接云端 Provider 只会发出模型请求，不会把 OpenCode 程序搬到云端；仍要选择模型和 permission |
 | [Pi](https://pi.dev/docs/latest) | Coding Agent／Harness | 终端、SDK、RPC | 本地 | 这里的 Pi 不是 Raspberry Pi；它没有内置 Sandbox |
 | [OpenRouter](https://openrouter.ai/docs/faq) | Router | API | 托管云端服务 | 它不会自己读文件或执行命令 |
-| [Ollama](https://ollama.com/) | Local Runtime | CLI、API | 本地或自己的服务器 | 它不是 Coding Agent；要由 Client／Agent 调用 |
+| [Ollama](https://ollama.com/) | Local Runtime | CLI、API | 本机、自己的服务器或[云服务](https://docs.ollama.com/cloud) | 选云端模型时，请求会送到云端。若数据不能外传，先确认模型和连接设置 |
 | [Aider](https://aider.chat/docs/) | Coding Agent／pair programmer | 终端 | 本地 | 先看清 Git auto-commit／`--no-verify` 行为 |
 | [goose](https://block.github.io/goose/) | Coding／general Agent | CLI、桌面、API | 本地 | Extension 权限要单独审查 |
 | [Hermes Agent](https://github.com/NousResearch/hermes-agent) | Agent runtime＋Chat Gateway | CLI、消息平台 | 本地或自己的主机 | Chat 入口不等于 24/7、安全或零维护 |
@@ -98,7 +98,8 @@ Hermes Agent 这类工具可以连接 Messaging Gateway。你仍要处理主机�
 
 </details>
 
-## Subagent — “在 agent runtime 里再 spawn agent”
+<a id="subagent--在-agent-runtime-里再-spawn-agent"></a>
+## Subagent：助手怎么把一部分工作交给另一个助手？
 
 **Subagent（子代理）** 是主 Agent 把一小块任务交给另一个隔离工作者。它回答的是“工作怎么分”，不是“产品运行在哪里”。
 
@@ -151,4 +152,4 @@ Hermes Agent 这类工具可以连接 Messaging Gateway。你仍要处理主机�
 - [ ] 我选择工具时先看 Identity，再看 Surface 和 Deployment。
 - [ ] 我知道本地、edge、开源和 permission prompt 都不是安全保证。
 
-<small>工具身份、官方入口、项目状态和许可证核查：2026-08-30 UTC。</small>
+<small>工具身份、官方入口、项目状态和许可证核查：2026-12-16 UTC。</small>

@@ -22,7 +22,7 @@ READMES = {
 }
 FRESHNESS = (
     "<!-- freshness: canonical=resources/setup-guide.md; "
-    "verified_on=2026-08-31; "
+    "verified_on=2026-12-16; "
     "scope=install-paths,api-keys,authentication,provider-entrypoints,project-status; "
     "max_age_days=90 -->"
 )
@@ -134,12 +134,17 @@ def test_seven_secondary_disclosures_are_closed(page: Path) -> None:
 
 
 @pytest.mark.parametrize("locale,page", PAGES.items())
-def test_all_fifteen_published_a_to_e_anchors_remain_exact(
+def test_legacy_chooser_and_all_published_a_to_e_anchors_remain_exact(
     locale: str, page: Path
 ) -> None:
     text = page.read_text(encoding="utf-8")
     explicit = tuple(re.findall(r'^<a id="([^"]+)"></a>$', text, flags=re.MULTILINE))
-    assert explicit == LEGACY_ANCHORS[locale]
+    chooser = {
+        "zh-TW": "-先選一扇門",
+        "en": "-choose-one-door-first",
+        "zh-Hans": "-先选一扇门",
+    }
+    assert explicit == (chooser[locale], *LEGACY_ANCHORS[locale])
 
 
 @pytest.mark.parametrize("page", PAGES.values())
@@ -236,7 +241,7 @@ def test_freshness_config_enrols_setup_guide_fact_pack_and_page() -> None:
     config = yaml.safe_load((ROOT / "scripts/freshness-models.yml").read_text(encoding="utf-8"))
     pack = config["setup_guide_fact_pack"]
     assert pack["canonical"] == "resources/setup-guide.md"
-    assert pack["verified_on"] == "2026-08-31"
+    assert pack["verified_on"] == "2026-12-16"
     assert pack["official_sources"]["devin_desktop"] == "https://devin.ai/desktop"
     assert pack["scope"] == [
         "install-paths",

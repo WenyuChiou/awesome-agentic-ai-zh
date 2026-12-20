@@ -25,79 +25,174 @@ pages:
     mirrors:
       en: stages/00-foundations.en.md
       zh-Hans: stages/00-foundations.zh-Hans.md
-    # Short visible steps and numbered labels; commands and secondary
-    # details are closed. Lowered after the maintainer readability review.
+    # The first stop has its own smaller reading budget in test_stage00_github_guides.
+    # The full page also includes the optional Python exercise and screenshot guide.
     max_visible_chars:
-      zh-TW: 6050
-      en: 11000
-      zh-Hans: 6120
+      zh-TW: 7150
+      en: 13200
+      zh-Hans: 7250
     max_open_details: 0
+    visible_section_order:
+      - skip-check
+      - learning-goals
+      - core-terms
+      - expense-practice
+      - verify-result
+      - permissions
+      - find-project
+      - completion
+      - developer-tools
+      - technical-terms
+      - main-practice
+      - collaboration
+      - resources
+      - next
     required_visible_sections:
-      learning-goals:
-        zh-TW:
-          heading: 📌 學習目標
-          anchor: -學習目標
-        en:
-          heading: 📌 Learning Goals
-          anchor: -learning-goals
-        zh-Hans:
-          heading: 📌 学习目标
-          anchor: -学习目标
-      core-terms:
-        zh-TW:
-          heading: 🔑 核心名詞
-          anchor: -核心名詞
-        en:
-          heading: 🔑 Core Terms
-          anchor: -core-terms
-        zh-Hans:
-          heading: 🔑 核心名词
-          anchor: -核心名词
       skip-check:
         zh-TW:
-          heading: 何時可以跳過這個階段
-          anchor: 何時可以跳過這個階段
+          heading: "我該從哪裡開始？"
+          anchor: 我該從哪裡開始
         en:
-          heading: When to skip this stage
-          anchor: when-to-skip-this-stage
+          heading: "Where should I start?"
+          anchor: where-should-i-start
         zh-Hans:
-          heading: 何时可以跳过这个阶段
-          anchor: 何时可以跳过这个阶段
-      main-practice:
+          heading: "我该从哪里开始？"
+          anchor: 我该从哪里开始
+      learning-goals:
         zh-TW:
-          heading: "🛠 動手練習：做一個 GitHub 資料小工具"
-          anchor: -動手練習做一個-github-資料小工具
+          heading: "學習目標"
+          anchor: 學習目標
         en:
-          heading: "🛠 Hands-on Practice: Build a Small GitHub Data Tool"
-          anchor: -hands-on-practice-build-a-small-github-data-tool
+          heading: "Learning Goals"
+          anchor: learning-goals
         zh-Hans:
-          heading: "🛠 动手练习：做一个 GitHub 数据小工具"
-          anchor: -动手练习做一个-github-数据小工具
+          heading: "学习目标"
+          anchor: 学习目标
+      core-terms:
+        zh-TW:
+          heading: "核心名詞"
+          anchor: 核心名詞
+        en:
+          heading: "Core Terms"
+          anchor: core-terms
+        zh-Hans:
+          heading: "核心名词"
+          anchor: 核心名词
+      expense-practice:
+        zh-TW:
+          heading: "動手練習：做一個記帳本"
+          anchor: 動手練習做一個記帳本
+        en:
+          heading: "Make an expense tracker"
+          anchor: make-an-expense-tracker
+        zh-Hans:
+          heading: "动手练习：做一个记账本"
+          anchor: 动手练习做一个记账本
+      verify-result:
+        zh-TW:
+          heading: "怎麼知道它算對了？"
+          anchor: 怎麼知道它算對了
+        en:
+          heading: "How do I know the total is right?"
+          anchor: how-do-i-know-the-total-is-right
+        zh-Hans:
+          heading: "怎么知道它算对了？"
+          anchor: 怎么知道它算对了
+      permissions:
+        zh-TW:
+          heading: "要讓助手讀取我的檔案嗎？"
+          anchor: 要讓助手讀取我的檔案嗎
+        en:
+          heading: "Does the assistant need my files?"
+          anchor: does-the-assistant-need-my-files
+        zh-Hans:
+          heading: "要让助手读取我的文件吗？"
+          anchor: 要让助手读取我的文件吗
+      find-project:
+        zh-TW:
+          heading: "怎麼找現成的開源工具？"
+          anchor: 怎麼找現成的開源工具
+        en:
+          heading: "Find an open-source tool"
+          anchor: find-an-open-source-tool
+        zh-Hans:
+          heading: "怎么找现成的开源工具？"
+          anchor: 怎么找现成的开源工具
       completion:
         zh-TW:
-          heading: "✅ 完成檢查"
-          anchor: -完成檢查
+          heading: "完成檢查"
+          anchor: 完成檢查
         en:
-          heading: "✅ Completion Check"
-          anchor: -completion-check
+          heading: "Completion Check"
+          anchor: completion-check
         zh-Hans:
-          heading: "✅ 完成检查"
-          anchor: -完成检查
+          heading: "完成检查"
+          anchor: 完成检查
+      developer-tools:
+        zh-TW:
+          heading: "選修：在電腦上執行程式"
+          anchor: 選修在電腦上執行程式
+        en:
+          heading: "Optional: Run a program on your computer"
+          anchor: optional-run-a-program-on-your-computer
+        zh-Hans:
+          heading: "选修：在电脑上运行程序"
+          anchor: 选修在电脑上运行程序
+      technical-terms:
+        zh-TW:
+          heading: "開發工具與協作名詞"
+          anchor: 開發工具與協作名詞
+        en:
+          heading: "Development and collaboration terms"
+          anchor: development-and-collaboration-terms
+        zh-Hans:
+          heading: "开发工具与协作名词"
+          anchor: 开发工具与协作名词
+      main-practice:
+        zh-TW:
+          heading: "動手練習：做一個 GitHub 資料小工具"
+          anchor: 動手練習做一個-github-資料小工具
+        en:
+          heading: "Hands-on Practice: Build a Small GitHub Data Tool"
+          anchor: hands-on-practice-build-a-small-github-data-tool
+        zh-Hans:
+          heading: "动手练习：做一个 GitHub 数据小工具"
+          anchor: 动手练习做一个-github-数据小工具
+      collaboration:
+        zh-TW:
+          heading: "選修：和別人一起改文件"
+          anchor: 選修和別人一起改文件
+        en:
+          heading: "Optional: Edit a document with others"
+          anchor: optional-edit-a-document-with-others
+        zh-Hans:
+          heading: "选修：和别人一起改文档"
+          anchor: 选修和别人一起改文档
       resources:
         zh-TW:
-          heading: "🎯 精選學習資源"
-          anchor: -精選學習資源
+          heading: "精選學習資源"
+          anchor: 精選學習資源
         en:
-          heading: "🎯 Curated Learning Resources"
-          anchor: -curated-learning-resources
+          heading: "Curated Learning Resources"
+          anchor: curated-learning-resources
         zh-Hans:
-          heading: "🎯 精选学习资源"
-          anchor: -精选学习资源
+          heading: "精选学习资源"
+          anchor: 精选学习资源
+      next:
+        zh-TW:
+          heading: "下一步"
+          anchor: 下一步
+        en:
+          heading: "What’s next?"
+          anchor: whats-next
+        zh-Hans:
+          heading: "下一步"
+          anchor: 下一步
     visible_section_minimums:
       resources: {min_links: 18, min_ratings: 18}
     resource_group_rowspans: [5, 4, 3, 3, 3]
     core_terms:
-      section_id: core-terms
+      section_id: technical-terms
       first_exercise_section_id: main-practice
       min_definition_chars: 16
       terms:
@@ -301,12 +396,12 @@ pages:
       en: stages/01-llm-basics.en.md
       zh-Hans: stages/01-llm-basics.zh-Hans.md
     max_visible_chars:
-      # Required first-use definitions add 211/466/211 measured characters.
-      # Pin the observed totals; no extra headroom or hidden core content.
-      zh-TW: 9586
+      # Reviewed meeting example, comparison and stand-alone inference prompt.
+      # Preserve the English reading limit. Advanced training methods stay optional.
+      zh-TW: 9123
       en: 14781
-      zh-Hans: 9612
-    max_open_details: 3
+      zh-Hans: 9178
+    max_open_details: 1
     required_visible_sections:
       core-terms:
         zh-TW:
@@ -418,9 +513,9 @@ pages:
       en: stages/02-prompt-engineering.en.md
       zh-Hans: stages/02-prompt-engineering.zh-Hans.md
     max_visible_chars:
-      zh-TW: 7019
-      en: 11324
-      zh-Hans: 7110
+      zh-TW: 5745
+      en: 10753
+      zh-Hans: 5837
     max_open_details: 0
     parity:
       ordered_external_urls: true
@@ -503,14 +598,14 @@ pages:
           anchor: 练习-3iterative-refinement一次只改一件事
       completion:
         zh-TW:
-          heading: "✅ 進 Stage 3 前的自我檢查"
-          anchor: -進-stage-3-前的自我檢查
+          heading: "✅ 自我檢查：我準備好選下一步了嗎？"
+          anchor: -自我檢查我準備好選下一步了嗎
         en:
-          heading: "✅ Self-Check Before Stage 3"
-          anchor: -self-check-before-stage-3
+          heading: "✅ Self-Check: Am I Ready to Choose My Next Step?"
+          anchor: -self-check-am-i-ready-to-choose-my-next-step
         zh-Hans:
-          heading: "✅ 进入 Stage 3 前的自我检查"
-          anchor: -进入-stage-3-前的自我检查
+          heading: "✅ 自我检查：我准备好选下一步了吗？"
+          anchor: -自我检查我准备好选下一步了吗
       projects:
         zh-TW:
           heading: "🎯 精選 Projects"
@@ -600,7 +695,7 @@ pages:
       ordered_external_urls: true
       resource_url_ratings: true
       literals:
-        - "2026-08-27"
+        - "2026-12-16"
         - "qwen2.5:3b"
         - "claude-haiku-4-5-20251001"
         - "$1 / $5"
@@ -860,10 +955,9 @@ pages:
       ordered_external_urls: true
       resource_url_ratings: true
       literals:
-        - "2026-08-27"
-        - "2026-09-03"
-        - "1.15.18"
-        - ">=3.10,<3.14"
+        - "2026-12-16"
+        - ">=1.15,<2.0"
+        - "py -3.11 -m venv .venv"
         - "90.2%"
         - "15×"
         - "Sandbox Agents"
@@ -873,8 +967,9 @@ pages:
         - "0.7.x"
         - "sdk-python"
         - "harness-sdk"
-        - "py -3.11 -m pip install -r requirements.txt"
-        - "stacked 04B"
+        - '.\.venv\Scripts\python.exe -m pip install -r requirements.txt'
+        - "PUBLISHED"
+        - "REJECTED"
     required_visible_sections:
       learning-goals:
         zh-TW:
@@ -938,14 +1033,14 @@ pages:
           anchor: -必修阅读
       framework-definition:
         zh-TW:
-          heading: "🤔 什麼是 Agent framework？"
-          anchor: -什麼是-agent-framework
+          heading: "什麼是 Agent framework？"
+          anchor: 什麼是-agent-framework
         en:
-          heading: "🤔 What Is an Agent Framework?"
-          anchor: -what-is-an-agent-framework
+          heading: "What Is an Agent Framework?"
+          anchor: what-is-an-agent-framework
         zh-Hans:
-          heading: "🤔 什么是 Agent framework？"
-          anchor: -什么是-agent-framework
+          heading: "什么是 Agent framework？"
+          anchor: 什么是-agent-framework
       two-dimensions:
         zh-TW:
           heading: "兩個維度先分清楚（workflow vs agent / single vs multi）"
@@ -1124,9 +1219,9 @@ pages:
       en: stages/05-claude-code-ecosystem.en.md
       zh-Hans: stages/05-claude-code-ecosystem.zh-Hans.md
     max_visible_chars:
-      zh-TW: 11792
-      en: 17625
-      zh-Hans: 11629
+      zh-TW: 10312
+      en: 17585
+      zh-Hans: 10383
     max_open_details: 0
     required_details_count: 14
     visible_section_order:
@@ -1160,7 +1255,7 @@ pages:
       ordered_external_urls: true
       resource_url_ratings: true
       literals:
-        - "2026-08-29"
+        - "2026-12-16"
         - "2026-07-28"
         - "Plan"
         - "general-purpose"
@@ -1277,9 +1372,9 @@ pages:
           en: {term: CLAUDE.md, label: CLAUDE.md}
           zh-Hans: {term: CLAUDE.md, label: CLAUDE.md}
         - id: skill
-          zh-TW: {term: Skill, label: "Skill（`SKILL.md`）"}
-          en: {term: Skill, label: "Skill (`SKILL.md`)"}
-          zh-Hans: {term: Skill, label: "Skill（`SKILL.md`）"}
+          zh-TW: {term: Skill, label: "Skill（SKILL.md）"}
+          en: {term: Skill, label: "Skill (SKILL.md)"}
+          zh-Hans: {term: Skill, label: "Skill（SKILL.md）"}
         - id: mcp
           zh-TW: {term: MCP, label: "MCP（Model Context Protocol）"}
           en: {term: MCP, label: "MCP (Model Context Protocol)"}
@@ -1341,7 +1436,7 @@ pages:
       ordered_external_urls: true
       resource_url_ratings: true
       literals:
-        - "2026-08-30"
+        - "2026-12-16"
         - "MIT"
         - "Apache-2.0"
         - "vibrantlabsai/ragas"
@@ -1419,9 +1514,9 @@ pages:
           en: {term: Retrieval, label: Retrieval}
           zh-Hans: {term: Retrieval, label: "Retrieval（检索）"}
         - id: rag
-          zh-TW: {term: RAG, label: "RAG（Retrieval-Augmented Generation）"}
-          en: {term: RAG, label: "RAG (Retrieval-Augmented Generation)"}
-          zh-Hans: {term: RAG, label: "RAG（Retrieval-Augmented Generation）"}
+          zh-TW: {term: RAG, label: "Retrieval-Augmented Generation（RAG）"}
+          en: {term: RAG, label: "Retrieval-Augmented Generation (RAG)"}
+          zh-Hans: {term: RAG, label: "Retrieval-Augmented Generation（RAG）"}
         - id: embedding
           zh-TW: {term: Embedding, label: "Embedding（嵌入向量）"}
           en: {term: Embedding, label: Embedding}
@@ -1640,8 +1735,7 @@ pages:
       ordered_external_urls: true
       resource_url_ratings: true
       literals:
-        - "2026-09-13"
-        - "2026-12-03"
+        - "2026-12-16"
         - "Beta"
         - "Public Preview"
         - "GPT-6.1 Sol"
@@ -1737,9 +1831,9 @@ pages:
         en: {heading: "Core Exercise 4: Deploy", anchor: core-exercise-4-deploy}
         zh-Hans: {heading: "核心练习 4：Deploy", anchor: 核心练习-4deploy}
       advanced-options:
-        zh-TW: {heading: "🧭 進階選修（入口保持可見）", anchor: -進階選修入口保持可見}
-        en: {heading: "🧭 Advanced Options (Keep the Entrances Visible)", anchor: -advanced-options-keep-the-entrances-visible}
-        zh-Hans: {heading: "🧭 进阶选修（入口保持可见）", anchor: -进阶选修入口保持可见}
+        zh-TW: {heading: "🧭 進階選修", anchor: -進階選修}
+        en: {heading: "🧭 Advanced Options", anchor: -advanced-options}
+        zh-Hans: {heading: "🧭 进阶选修", anchor: -进阶选修}
       optional-multi-agent:
         zh-TW: {heading: "選修 A：Multi-Agent 辯論", anchor: 選修-amulti-agent-辯論}
         en: {heading: "Option A: Multi-Agent Debate", anchor: option-a-multi-agent-debate}
@@ -1881,13 +1975,13 @@ pages:
       ordered_external_urls: true
       resource_url_ratings: true
       literals:
-        - "2026-09-13"
-        - "v2.1.203+"
+        - "2026-12-16"
+        - "v2.1.269+"
         - "1,000"
         - "Microsoft Agent Framework"
         - "AutoGen"
         - "Sandbox Agents"
-        - "Beta"
+        - "backend"
         - "Constitutional AI"
     required_visible_sections:
       learning-goals:
@@ -1990,7 +2084,7 @@ pages:
       ordered_external_urls: true
       resource_url_ratings: true
       literals:
-        - "2026-08-28"
+        - "2026-12-16"
         - "computer_toolset_20260801"
         - "browser_toolset_20260801"
         - '"computer"'
@@ -2093,9 +2187,9 @@ pages:
       en: tracks/cli/A1-cli-intro.en.md
       zh-Hans: tracks/cli/A1-cli-intro.zh-Hans.md
     max_visible_chars:
-      zh-TW: 6636
-      en: 9961
-      zh-Hans: 6700
+      zh-TW: 4452
+      en: 7170
+      zh-Hans: 4534
     max_open_details: 0
     visible_section_order: [learning-goals, core-terms, required-reading, hands-on, projects, completion]
     required_visible_sections:
@@ -2151,14 +2245,14 @@ pages:
           anchor: -精选-projects
       cli-1:
         zh-TW:
-          heading: "動手練習 CLI-1：在 demo repo 內先讀取，再做一個可復原的小改動"
-          anchor: 動手練習-cli-1在-demo-repo-內先讀取再做一個可復原的小改動
+          heading: "動手練習 CLI-1：改一行，再還原副本"
+          anchor: 動手練習-cli-1改一行再還原副本
         en:
-          heading: "Hands-on CLI-1: Read the demo repo first, then make one reversible small change"
-          anchor: hands-on-cli-1-read-the-demo-repo-first-then-make-one-reversible-small-change
+          heading: "Hands-on CLI-1: Edit one line and restore the copy"
+          anchor: hands-on-cli-1-edit-one-line-and-restore-the-copy
         zh-Hans:
-          heading: "动手练习 CLI-1：在 demo repo 里先读取，再做一个可撤销的小改动"
-          anchor: 动手练习-cli-1在-demo-repo-里先读取再做一个可撤销的小改动
+          heading: "动手练习 CLI-1：改一行，再还原副本"
+          anchor: 动手练习-cli-1改一行再还原副本
       cli-2:
         zh-TW:
           heading: "動手練習 CLI-2：讓專案規則被正確讀到"
@@ -2217,9 +2311,9 @@ pages:
           en: {term: Router, label: "Router"}
           zh-Hans: {term: Router, label: "Router（路由器）"}
         - id: coding-agent
-          zh-TW: {term: Coding agent, label: "Coding agent（程式工作台）"}
-          en: {term: Coding agent, label: "Coding agent (coding workbench)"}
-          zh-Hans: {term: Coding agent, label: "Coding agent（编程工作台）"}
+          zh-TW: {term: Coding agent, label: "Coding agent（程式代理）"}
+          en: {term: Coding agent, label: "Coding agent"}
+          zh-Hans: {term: Coding agent, label: "Coding agent（程序代理）"}
         - id: local-runtime
           zh-TW: {term: Local runtime, label: "Local runtime（本機模型引擎）"}
           en: {term: Local runtime, label: "Local runtime (local model engine)"}
@@ -2238,9 +2332,9 @@ pages:
       en: tracks/cli/A2-cli-workflow.en.md
       zh-Hans: tracks/cli/A2-cli-workflow.zh-Hans.md
     max_visible_chars:
-      zh-TW: 6768
-      en: 9937
-      zh-Hans: 6781
+      zh-TW: 5562
+      en: 9638
+      zh-Hans: 5637
     max_open_details: 0
     visible_section_order: [core-terms, learning-goals, required-reading, hands-on, projects, completion]
     required_visible_sections:
@@ -2306,14 +2400,14 @@ pages:
           anchor: 动手练习-cli-5做一张最小项目规则卡
       cli-6:
         zh-TW:
-          heading: "動手練習 CLI-6：把重複 review 做成 Skill"
-          anchor: 動手練習-cli-6把重複-review-做成-skill
+          heading: "動手練習 CLI-6：用 Skill 檢查講義連結"
+          anchor: 動手練習-cli-6用-skill-檢查講義連結
         en:
-          heading: "Hands-on exercise CLI-6: Turn a repeated review into a Skill"
-          anchor: hands-on-exercise-cli-6-turn-a-repeated-review-into-a-skill
+          heading: "Hands-on exercise CLI-6: Check a handout link with a Skill"
+          anchor: hands-on-exercise-cli-6-check-a-handout-link-with-a-skill
         zh-Hans:
-          heading: "动手练习 CLI-6：把重复 review 做成 Skill"
-          anchor: 动手练习-cli-6把重复-review-做成-skill
+          heading: "动手练习 CLI-6：用 Skill 检查讲义链接"
+          anchor: 动手练习-cli-6用-skill-检查讲义链接
       cli-7:
         zh-TW:
           heading: "動手練習 CLI-7：把大任務切成看得見的小步驟"
@@ -2375,9 +2469,9 @@ pages:
       en: tracks/cli/A3-cli-production.en.md
       zh-Hans: tracks/cli/A3-cli-production.zh-Hans.md
     max_visible_chars:
-      zh-TW: 8016
-      en: 11567
-      zh-Hans: 8087
+      zh-TW: 6918
+      en: 11263
+      zh-Hans: 7017
     max_open_details: 0
     required_details_count: 6
     visible_section_order: [learning-goals, core-terms, required-reading, hands-on, projects, completion]
@@ -2517,17 +2611,17 @@ pages:
       min_definition_chars: 20
       terms:
         - id: mcp
-          zh-TW: {term: MCP, label: "MCP（Model Context Protocol）"}
-          en: {term: MCP, label: "MCP (Model Context Protocol)"}
-          zh-Hans: {term: MCP, label: "MCP（Model Context Protocol）"}
+          zh-TW: {term: MCP, label: "模型上下文協定（Model Context Protocol，MCP）"}
+          en: {term: MCP, label: "Model Context Protocol (MCP)"}
+          zh-Hans: {term: MCP, label: "模型上下文协议（Model Context Protocol，MCP）"}
         - id: ci
-          zh-TW: {term: CI, label: "CI（Continuous Integration）"}
-          en: {term: CI, label: "CI (Continuous Integration)"}
-          zh-Hans: {term: CI, label: "CI（Continuous Integration）"}
+          zh-TW: {term: CI, label: "持續整合（Continuous Integration，CI）"}
+          en: {term: CI, label: "Continuous Integration (CI)"}
+          zh-Hans: {term: CI, label: "持续集成（Continuous Integration，CI）"}
         - id: observability
-          zh-TW: {term: Observability, label: "Observability（觀測與紀錄）"}
+          zh-TW: {term: Observability, label: "可觀測性（Observability）"}
           en: {term: Observability, label: "Observability"}
-          zh-Hans: {term: Observability, label: "Observability（观测与记录）"}
+          zh-Hans: {term: Observability, label: "可观测性（Observability）"}
     visible_section_minimums:
       required-reading: {min_links: 4}
       projects: {min_links: 19, min_ratings: 19}
@@ -2704,7 +2798,7 @@ pages:
       ordered_external_urls: true
       resource_url_ratings: true
       literals:
-        - "2026-08-29"
+        - "2026-12-16"
         - "IDE／Surface"
         - "Coding Agent／Harness"
         - "Provider／Router"
@@ -2930,7 +3024,7 @@ pages:
       ordered_external_urls: true
       resource_url_ratings: true
       literals:
-        - "2026-08-30"
+        - "2026-12-16"
         - "from mcp.server import MCPServer"
         - "Gemini Notebook"
         - "http://localhost:23119/api/"
@@ -3185,13 +3279,13 @@ pages:
         en: {heading: "🛠 First exercise: turn a fictional message into a checkable reminder", anchor: -first-exercise-turn-a-fictional-message-into-a-checkable-reminder}
         zh-Hans: {heading: "🛠 第一个练习：把虚构消息变成可核对的提醒", anchor: -第一个练习把虚构消息变成可核对的提醒}
       four-doors:
-        zh-TW: {heading: "🚪 按工作選四扇門", anchor: -按工作選四扇門}
-        en: {heading: "🚪 Choose one of four doors for the job", anchor: -choose-one-of-four-doors-for-the-job}
-        zh-Hans: {heading: "🚪 按工作选四扇门", anchor: -按工作选四扇门}
+        zh-TW: {heading: "🚪 寫草稿、查行事曆、改檔案，各用什麼工具？", anchor: -寫草稿查行事曆改檔案各用什麼工具}
+        en: {heading: "🚪 Which tool should I use to draft a message, check a calendar or edit a file?", anchor: -which-tool-should-i-use-to-draft-a-message-check-a-calendar-or-edit-a-file}
+        zh-Hans: {heading: "🚪 写草稿、查日历、改文件，分别用什么工具？", anchor: -写草稿查日历改文件分别用什么工具}
       personal-agents:
-        zh-TW: {heading: "🧑 個人 Agent：先交代目標與邊界", anchor: -個人-agent先交代目標與邊界}
-        en: {heading: "🧑 Personal Agents: define the goal and boundaries first", anchor: -personal-agents-define-the-goal-and-boundaries-first}
-        zh-Hans: {heading: "🧑 个人 Agent：先说明目标与边界", anchor: -个人-agent先说明目标与边界}
+        zh-TW: {heading: "個人 Agent：先交代目標與邊界", anchor: 個人-agent先交代目標與邊界}
+        en: {heading: "Personal Agents: define the goal and boundaries first", anchor: personal-agents-define-the-goal-and-boundaries-first}
+        zh-Hans: {heading: "个人 Agent：先说明目标与边界", anchor: 个人-agent先说明目标与边界}
       required-reading:
         zh-TW: {heading: "📖 必修閱讀", anchor: -必修閱讀}
         en: {heading: "📖 Required reading", anchor: -required-reading}
@@ -3237,13 +3331,13 @@ pages:
           en: {term: App／Connector, label: App／Connector}
           zh-Hans: {term: App／Connector, label: "App／Connector（服务连接器）"}
         - id: cli-agent
-          zh-TW: {term: CLI Agent, label: "CLI Agent（命令列 Agent）"}
+          zh-TW: {term: CLI Agent, label: "CLI Agent"}
           en: {term: CLI Agent, label: CLI Agent}
-          zh-Hans: {term: CLI Agent, label: "CLI Agent（命令行 Agent）"}
+          zh-Hans: {term: CLI Agent, label: "CLI Agent"}
         - id: local-runtime
-          zh-TW: {term: Local LLM／Runtime, label: "Local LLM／Runtime（本地模型／執行環境）"}
+          zh-TW: {term: Local LLM／Runtime, label: "Local LLM／Runtime"}
           en: {term: Local LLM／Runtime, label: Local LLM／Runtime}
-          zh-Hans: {term: Local LLM／Runtime, label: "Local LLM／Runtime（本地模型／运行环境）"}
+          zh-Hans: {term: Local LLM／Runtime, label: "Local LLM／Runtime"}
         - id: approval-gate
           zh-TW: {term: Approval Gate, label: "Approval Gate（人工核准關卡）"}
           en: {term: Approval Gate, label: Approval Gate}
@@ -3399,7 +3493,7 @@ pages:
       ordered_external_urls: true
       resource_url_ratings: true
       literals:
-        - "2026-08-31"
+        - "2026-12-16"
         - "Pre-training"
         - "Post-training"
         - "Fine-tuning"
@@ -3455,7 +3549,7 @@ pages:
     parity:
       ordered_external_urls: true
       literals:
-        - "2026-08-31"
+        - "2026-12-16"
         - "OpenRouter"
         - "Ollama"
         - "OpenCode"
@@ -3558,7 +3652,7 @@ pages:
       ordered_external_urls: true
       resource_url_ratings: true
       literals:
-        - "2026-08-29"
+        - "2026-12-16"
         - "80%"
         - "Microsoft Agent Framework"
         - "Datawhale"
@@ -3650,9 +3744,9 @@ pages:
         en: {heading: "📌 What This Guide Will Help You Complete", anchor: -what-this-guide-will-help-you-complete}
         zh-Hans: {heading: "📌 这份指南会带你完成什么", anchor: -这份指南会带你完成什么}
       chooser:
-        zh-TW: {heading: "🚪 先選一扇門", anchor: -先選一扇門}
-        en: {heading: "🚪 Choose One Door First", anchor: -choose-one-door-first}
-        zh-Hans: {heading: "🚪 先选一扇门", anchor: -先选一扇门}
+        zh-TW: {heading: "🚪 先選你想做的事", anchor: -先選你想做的事}
+        en: {heading: "🚪 Choose a Task", anchor: -choose-a-task}
+        zh-Hans: {heading: "🚪 先选你想做的事", anchor: -先选你想做的事}
       core-terms:
         zh-TW: {heading: "🧩 先分清七個核心詞", anchor: -先分清七個核心詞}
         en: {heading: "🧩 Seven Core Terms to Distinguish", anchor: -seven-core-terms-to-distinguish}

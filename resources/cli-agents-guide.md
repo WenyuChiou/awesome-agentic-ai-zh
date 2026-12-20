@@ -4,7 +4,7 @@
 
 > [← 回主路線 README](../README.md) · [A1：安全地跑第一個小任務](../tracks/cli/A1-cli-intro.md)
 
-這份 reference doc 用「現在要做什麼」和可核對的官方資料整理 9 個 terminal CLI。它不替工具打分，也不以熱門度或主觀排行決定入口；先看身分，再依你的 provider、登入方式與安全邊界選擇。
+想在終端機裡用 AI 寫程式？這裡依官方文件比較 9 款命令列工具（CLI）。先看各自能做什麼，再確認支援哪些模型供應商、怎麼登入，以及可以限制哪些操作。工具依用途整理，沒有按人氣排名。
 
 ## 先分清楚：agent 不等於模型或 API
 
@@ -14,7 +14,7 @@
 </thead>
 <tbody>
 <tr><th scope="row">LLM</th><td>產生文字、程式碼或工具呼叫</td><td>Claude、GPT、Gemini</td><td>模型不自動擁有你電腦的檔案權限</td></tr>
-<tr><th scope="row">Provider API</th><td>提供某家模型的請求、認證與計費</td><td>Anthropic API、OpenAI API、Gemini API</td><td>API 不是 terminal 工作台</td></tr>
+<tr><th scope="row">Provider API</th><td>接收模型請求、驗證身分並計費</td><td>Anthropic API、OpenAI API、Gemini API</td><td>程式透過它呼叫模型。要在終端機下指令，還需要命令列工具</td></tr>
 <tr><th scope="row">Router</th><td>把請求轉接到多家 provider</td><td><a href="https://openrouter.ai/docs/faq">OpenRouter</a></td><td>Router 不會代替 agent 管理檔案或命令權限</td></tr>
 <tr><th scope="row">Coding agent／harness</th><td>在終端機讀檔、編輯、執行命令並回報結果</td><td>Claude Code、Codex、OpenCode、Pi</td><td>它的 approval、sandbox 與 project trust 要另外查</td></tr>
 <tr><th scope="row">Local runtime</th><td>在本機載入並執行模型</td><td><a href="https://ollama.com/">Ollama</a></td><td>它可供 agent 呼叫，但本身不是 coding agent</td></tr>
@@ -28,7 +28,7 @@
 <tr><th scope="col">你的條件</th><th scope="col">先查哪一類</th><th scope="col">要記錄的差異</th></tr>
 </thead>
 <tbody>
-<tr><th scope="row">已有一家模型服務的帳號</th><td>該生態的 CLI，例如 Claude Code、Codex 或 Gemini CLI</td><td>登入流程、approval、sandbox、用量頁面</td></tr>
+<tr><th scope="row">已有一家模型服務的帳號</th><td>該生態的 CLI，例如 Claude Code、Codex 或 Antigravity CLI</td><td>登入流程、approval、sandbox、用量頁面</td></tr>
 <tr><th scope="row">需要更換 provider</th><td>OpenCode、goose、Aider、Hermes Agent 或 Pi</td><td>支援的 endpoint、模型 ID、API key 儲存位置</td></tr>
 <tr><th scope="row">想集中轉接多個 provider</th><td><a href="https://openrouter.ai/docs/faq">OpenRouter</a> 搭配一個 agent</td><td>實際路由到的 provider、資料政策、usage 與 billing</td></tr>
 <tr><th scope="row">想在本機練習</th><td><a href="https://ollama.com/">Ollama</a> 搭配支援相容 API 的 agent</td><td>模型是否在本機、agent 是否仍可執行 shell／寫檔</td></tr>
@@ -50,7 +50,7 @@
 <tbody>
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">官方模型生態</th><td><div data-field="entry"><strong>Claude Code</strong></div></td><td align="center" valign="middle">—</td><td><div data-field="audience"><strong>現在適合誰：</strong> 要在終端機使用 Anthropic 生態的人</div><div data-field="models"><strong>模型／provider 選擇：</strong> Claude；Anthropic API</div></td><td><div data-field="auth"><strong>登入方式：</strong> Claude 帳號或 Anthropic API key</div><div data-field="safety"><strong>安全起手式：</strong> 用 demo repo；保留 permission prompt</div><div data-field="status"><strong>狀態：</strong> Anthropic 官方 terminal、desktop、IDE 與 cloud 介面之一</div><div data-field="sources"><strong>官方來源：</strong> <a href="https://code.claude.com/docs/en/overview">文件</a> · <a href="https://github.com/anthropics/claude-code">repo</a></div></td></tr>
 <tr><td><div data-field="entry"><strong>Codex CLI</strong></div></td><td align="center" valign="middle">—</td><td><div data-field="audience"><strong>現在適合誰：</strong> 要在終端機使用 OpenAI／ChatGPT 登入的人</div><div data-field="models"><strong>模型／provider 選擇：</strong> GPT 系列；OpenAI API</div></td><td><div data-field="auth"><strong>登入方式：</strong> ChatGPT 登入或 OpenAI API key</div><div data-field="safety"><strong>安全起手式：</strong> 使用預設 approval 與 workspace sandbox；先看 diff</div><div data-field="status"><strong>狀態：</strong> OpenAI 開源 terminal coding agent</div><div data-field="sources"><strong>官方來源：</strong> <a href="https://learn.chatgpt.com/docs/codex/cli">文件</a> · <a href="https://github.com/openai/codex">repo</a></div></td></tr>
-<tr><td><div data-field="entry"><strong>Gemini CLI</strong></div></td><td align="center" valign="middle">—</td><td><div data-field="audience"><strong>現在適合誰：</strong> 已有 Google 認證，想在 terminal 使用 Gemini 的人</div><div data-field="models"><strong>模型／provider 選擇：</strong> Gemini；Google AI API 或 Vertex AI</div></td><td><div data-field="auth"><strong>登入方式：</strong> Google 登入、Gemini API key 或 Vertex AI</div><div data-field="safety"><strong>安全起手式：</strong> 使用 approval 模式；需要時明確開啟 <code>--sandbox</code></div><div data-field="status"><strong>狀態：</strong> Google 開源 terminal agent</div><div data-field="sources"><strong>官方來源：</strong> <a href="https://google-gemini.github.io/gemini-cli/">文件</a> · <a href="https://github.com/google-gemini/gemini-cli">repo</a></div></td></tr>
+<tr><td><div data-field="entry"><strong>Gemini CLI</strong></div></td><td align="center" valign="middle">—</td><td><div data-field="audience"><strong>現在適合誰：</strong> 使用 Code Assist 或舊有付費 API／Vertex AI 金鑰的人</div><div data-field="models"><strong>模型／provider 選擇：</strong> Gemini；Google AI API 或 Vertex AI</div></td><td><div data-field="auth"><strong>登入方式：</strong> 組織帳號或適用的舊版金鑰</div><div data-field="safety"><strong>安全起手式：</strong> 使用 approval 模式；需要時明確開啟 <code>--sandbox</code></div><div data-field="status"><strong>狀態：</strong> Google 開源 terminal agent</div><div data-field="sources"><strong>官方來源：</strong> <a href="https://geminicli.com/docs/">文件</a> · <a href="https://github.com/google-gemini/gemini-cli">repo</a></div></td></tr>
 <tr><td><div data-field="entry"><strong>Grok Build</strong></div></td><td align="center" valign="middle">—</td><td><div data-field="audience"><strong>現在適合誰：</strong> 要試用 xAI Grok terminal TUI 的人</div><div data-field="models"><strong>模型／provider 選擇：</strong> Grok；xAI 登入或 API key</div></td><td><div data-field="auth"><strong>登入方式：</strong> 首次互動瀏覽器登入；CI 可用 <code>XAI_API_KEY</code></div><div data-field="safety"><strong>安全起手式：</strong> 先用 demo repo；不要複製 <code>~/.grok/auth.json</code></div><div data-field="status"><strong>狀態：</strong> xAI 官方開源 TUI coding agent</div><div data-field="sources"><strong>官方來源：</strong> <a href="https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/02-authentication.md">認證</a> · <a href="https://github.com/xai-org/grok-build">repo</a></div></td></tr>
 </tbody>
 <tbody>
@@ -62,6 +62,8 @@
 </tbody>
 </table>
 </div>
+
+<small>Google 帳號適用範圍查核 · 2026-12-16 UTC</small>
 
 <details markdown="1">
 <summary>OpenRouter 與 Ollama 的補充說明</summary>
@@ -93,7 +95,8 @@ OpenRouter 是 Router，不列入上表的 9 個 coding CLI；它提供統一 AP
 - [Claude Code overview](https://code.claude.com/docs/en/overview) · [permissions](https://code.claude.com/docs/en/permissions)
 - [OpenAI Codex CLI](https://learn.chatgpt.com/docs/codex/cli)
 - [OpenCode](https://opencode.ai/docs/) · [canonical repository](https://github.com/anomalyco/opencode)
-- [Gemini CLI](https://google-gemini.github.io/gemini-cli/)
+- [Antigravity CLI](https://antigravity.google/product/antigravity-cli) · 免費帳號、Google AI Pro 和 Ultra 請用這個入口。
+- [Gemini CLI](https://geminicli.com/docs/) <small>Google 帳號適用範圍查核 · 2026-12-16 UTC</small>
 - [goose](https://block.github.io/goose/) · [canonical repository](https://github.com/aaif-goose/goose)
 - [Aider](https://aider.chat/docs/)
 - [Hermes Agent](https://hermes-agent.nousresearch.com/docs/)

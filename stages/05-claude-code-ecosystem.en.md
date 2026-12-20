@@ -2,60 +2,69 @@
 
 > [Traditional Chinese](./05-claude-code-ecosystem.md) | [Simplified Chinese](./05-claude-code-ecosystem.zh-Hans.md) | **English**
 
-<!-- freshness: canonical=stages/05-claude-code-ecosystem.md; verified_on=2026-08-29; scope=claude-code,mcp,skills,plugins,subagents,workflows,agent-sdk,security; max_age_days=90 -->
+<!-- freshness: canonical=stages/05-claude-code-ecosystem.md; verified_on=2026-12-16; scope=claude-code,mcp,skills,plugins,subagents,workflows,agent-sdk,security; max_age_days=90 -->
 
-“I’m making stir-fried tomatoes and eggs. I already have eggs. What should I buy?” **Claude Code** checks the two main ingredients in the recipe and tells you, “You’ll need tomatoes.”
+<a id="handout-check"></a>
 
-Next time, you tell it you have tomatoes but no eggs. Eggs go on your shopping list. The recipe stays the same. A **Skill** works like that recipe. It gives the assistant steps it can follow again.
+An adds the missing `handout.md` from A2. A classmate asks, “What do I type to run this?”
+
+An’s app lists missing ingredients. Making tomato scrambled eggs with only eggs? Buy tomatoes.
+
+**Try it in chat.** Can the assistant spot what’s missing?
+
+```text
+Read only these three lines.
+Count the purpose as line 1.
+Find the purpose, setup,
+a sample command to run it
+and a license link.
+Cite line numbers. Flag gaps.
+Don't guess commands.
+
+List missing recipe items.
+Install Python 3.
+[MIT](LICENSE)
+```
+
+**No sample command.** Line 1 explains the app, 2 covers setup and 3 has a [license link](https://opensource.org/license/mit). What do you type after installing Python? Check for the link without opening `LICENSE`.
+
+Save the steps as a **Skill**, a card others can follow like a recipe.
 
 ## 📌 Learning goals
 
-By the end of this chapter, you can:
-
-- Explain what **CLAUDE.md**, **Skill**, **MCP**, **Hook**, **Plugin**, and **Subagent** each do.
-- Decide when to ask for something once and when to save the steps as a Skill for next time.
-- Create a shareable, inspectable, safe-by-default Claude Code project configuration.
-- Tell when Claude Code alone is enough. Use a **Worktree** for a separate working directory in the same project. Learn about the **Claude Agent SDK** when you want to add an agent to your own program.
+- Separate standing rules from steps for this check.
+- See if a classmate spots the gap with your card.
+- Compare logged requests with the actual file.
+- Know when to use outside data or a second assistant.
 
 ## 🧩 Meet the core terms first
 
-### **Claude Code**
+<a id="stage5-terms"></a>
 
-It is a coding agent that can read and edit files and run commands. Think of it as an assistant sitting beside your terminal; this chapter teaches you how to constrain it rather than grant every permission at once.
+Start with three rows. Return for more when you need extra tools or help.
 
-### **CLAUDE.md**
+<div class="reader-core-terms">
+<table align="center">
+<thead><tr><th scope="col" width="128" align="center" nowrap="nowrap">Question</th><th scope="col" nowrap="nowrap">Core term</th><th scope="col" nowrap="nowrap">Meaning</th><th scope="col" nowrap="nowrap">In this chapter</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Start here</th><td><a id="claude-code"></a><strong>Claude Code</strong></td><td>A terminal assistant that reads files, edits them and runs commands.</td><td>Have it read one practice file.</td></tr>
+<tr><td><a id="claudemd"></a><strong>CLAUDE.md</strong></td><td>Standing project instructions, like a note on your desk.</td><td>Write “Report only.” Restrict write access too.</td></tr>
+<tr><td><a id="skill-skillmd"></a><strong>Skill (SKILL.md)</strong></td><td>Steps saved in <code>SKILL.md</code> for reuse.</td><td>Save a checklist for reviewing guides.</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Add tools</th><td><a id="mcp-model-context-protocol"></a><strong>MCP (Model Context Protocol)</strong></td><td>A standard connection to tools and data, like a socket.</td><td>Local files need no extra service.</td></tr>
+<tr><td><a id="hook"></a><strong>Hook</strong></td><td>Code triggered by an event, like a doorbell.</td><td>Here it logs requests to write or edit files.</td></tr>
+<tr><td><a id="plugin-and-marketplace"></a><strong>Plugin and Marketplace</strong></td><td>Plugins bundle tools and skills. A marketplace lists plugins.</td><td>Sharing just one Skill? Tell your classmate where to put it and how to start it. See exercise 2 below.</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Share work</th><td><a id="subagent"></a><strong>Subagent</strong></td><td>A helper with its own conversation.</td><td>Ask it to search documents and return page numbers with reasons.</td></tr>
+<tr><td><a id="worktree"></a><strong>Worktree</strong></td><td>A second working directory for one Git project, like another desk.</td><td>Edit separate copies. Compare before merging.</td></tr>
+<tr><td><a id="claude-agent-sdk"></a><strong>Claude Agent SDK</strong></td><td>A software development kit for calling the assistant from code.</td><td>Use it for a “Check guide” button on a website.</td></tr>
+</tbody>
+</table>
+</div>
 
-It is the project rulebook that Claude reads for every task. Think of it as a short rule card on your desk; it is a good place for test commands, naming conventions, and prohibitions.
-
-### **Skill (`SKILL.md`)**
-
-You can write those steps in `SKILL.md`. For a shopping list, you could write, “Read the recipe, check which ingredients I said I have, and list what I still need to buy.”
-
-### **MCP (Model Context Protocol)**
-
-It is the common connector that lets a coding agent use external tools and data. Think of it as a standardized socket: once connected to GitHub, a database, or a browser, the agent can actually use that service.
-
-### **Hook**
-
-It is a check that runs automatically when an event happens. Think of it as an alarm at the door: before Claude runs a dangerous command, a Hook can intervene.
-
-### **Plugin and Marketplace**
-
-A **Plugin** packages Skills, Hooks, Subagents, or MCP configuration into one box; a **Marketplace** is a directory containing many boxes. The former is like an app, the latter like an app store.
-
-### **Subagent**
-
-It is a helper with its own context window. Think of it as a colleague sent to investigate: it keeps the bulky intermediate material, then returns only its result.
-
-### **Worktree**
-
-It is another working directory for the same Git repository. Think of it as another desk with separate sheets of paper; when multiple agents edit files at once, it prevents them from stepping on each other.
-
-### **Claude Agent SDK**
-
-It is a toolkit that lets your Python or TypeScript program control an agent. Think of it as embedding Claude Code’s working abilities into your own app; you need it only when building a product or service.
-
-![Claude Code extension selection map](../resources/diagrams/claude-code-extension-map.en.png)
+![The top row covers project rules (CLAUDE.md), reusable steps (Skill), external data (MCP) and event checks (Hook). The bottom row covers delegation (Subagent), separate files (Worktree), packaging (Plugin) and app integration (Agent SDK).](../resources/diagrams/claude-code-extension-map.en.png)
 
 ## Choose the right component with one table
 
@@ -63,40 +72,36 @@ It is a toolkit that lets your Python or TypeScript program control an agent. Th
 
 <div class="reader-table-picker" align="center" markdown="1">
 
-| Your problem | Start with | Do not start by |
+| Need | Start with | Next step |
 |:---|:---|:---|
-| Remembering the same project rule every time | `CLAUDE.md` | Putting an entire manual into it |
-| A workflow is needed only in a particular situation | Skill | Pasting the same long prompt every time |
-| Connecting to GitHub, a database, or a browser | MCP | Connecting an unreviewed server to a high-privilege account |
-| Checking automatically whenever an event occurs | Hook | Treating an unfamiliar shell script as a security tool |
-| A large search would crowd the current conversation | Subagent | Spawning agents for a tiny question |
-| Multiple tasks will modify the same repository | Worktree | Letting multiple agents share the same uncommitted files |
-| Sharing a configuration with a team | Plugin | Building a marketplace for the first question |
-| Embedding an agent in a product | Agent SDK | Rewriting as a service what the CLI can already do |
+| Review one guide | Ask “What’s missing for beginners?” | No setup |
+| Preserve the original | Add a rule to `CLAUDE.md` | Restrict writes |
+| Repeat four checks | Save a Skill | Run it on demand |
+| Track write requests | Log them with a Hook | Check the file too |
 
 </div>
 
-> Want to distinguish OpenRouter, Pi, OpenCode, and Ollama? OpenRouter is a **router**, Ollama is a **local runtime**, and Claude Code, OpenCode, and Pi are **coding agents/harnesses**. The full selection table is in [Track A1](../tracks/cli/A1-cli-intro.en.md).
+> Claude Code, OpenCode and Pi help write code. OpenRouter routes requests. Ollama runs models locally. See [Track A1](../tracks/cli/A1-cli-intro.en.md).
 
 ## 🚪 Entry requirements and reading paths
 
-- **Track A (CLI user):** After [A2](../tracks/cli/A2-cli-workflow.en.md), read 5.1–5.4 to learn project instructions, Skills, MCP, and Plugins, then continue to [A3](../tracks/cli/A3-cli-production.en.md).
-- **Track B (agent developer):** Complete [Stage 3](03-tool-use-and-hello-agent.en.md) and [Stage 4](04-agent-frameworks.en.md), then read 5.5–5.8.
+- **Track A · Use an assistant** After [A2](../tracks/cli/A2-cli-workflow.en.md#cli-6), [try the three lines in chat](#handout-check). Read items 1 and 3 in this chapter’s required reading, do [exercises 1–3](#track-a-practice), then read [5.1–5.4](#track-a-start). Pass the [self-check](#track-a-check) and go to [A3](../tracks/cli/A3-cli-production.en.md).
+- **Track B · Build an assistant** Already checked the weather in [Stage 3](03-tool-use-and-hello-agent.en.md) and written a travel guide in [Stage 4](04-agent-frameworks.en.md)? Skip to [5.5](#track-b-start) and read through 5.7 to split up the research. See 5.8 to add an assistant to your code.
 
 <details markdown="1">
 <summary>⏱ Before you begin: time, environment, authentication, and cost</summary>
 
 - **Time:** The main path takes about 6–10 hours; completing every optional item and project takes about 15–25 hours.
 - **Environment:** Git, a terminal, and a practice repository without sensitive data.
-- **Authentication:** Claude Code can use an Anthropic account/API and has official paths for Amazon Bedrock, Google Vertex AI, and Microsoft Foundry. It is not a general frontend for arbitrary local models.
-- **Cost:** Start with file and configuration checks that do not call a model. Before actually running Claude Code, check `/cost` or your account usage. Do not guess a fixed price for an exercise.
+- **Authentication** supports a Claude account or the Anthropic API. Cloud options include Amazon Bedrock, Claude Platform on AWS, Google Cloud Agent Platform (formerly Vertex AI) and Microsoft Foundry.
+- **Cost** depends on usage. Start with file and configuration checks that need no model calls. Once you open Claude Code, check usage with `/usage` (alias `/cost`).
 - **Safety:** For the first pass, use only a demo repository, read-only MCP, and least privilege. Do not put production tokens, SSH keys, or real customer data into practice work.
 
 </details>
 
 ## 📚 Required reading
 
-Read only two starting points before you begin: [Claude Code quickstart](https://code.claude.com/docs/en/quickstart) helps you install and open a first session, while [How Claude remembers your project](https://code.claude.com/docs/en/memory) helps you write the `CLAUDE.md` used in Exercise 1. Return to the other documents only when you meet the matching term; you do not need to read everything at once.
+Start a session with the [quickstart](https://code.claude.com/docs/en/quickstart), then [write project rules](https://code.claude.com/docs/en/memory). Use the rest as needed.
 
 1. [Claude Code quickstart](https://code.claude.com/docs/en/quickstart) — installation and your first session.
 2. [Extend Claude Code](https://code.claude.com/docs/en/features-overview) — one official table distinguishing CLAUDE.md, Skills, MCP, Hooks, Plugins, and Subagents.
@@ -108,62 +113,98 @@ Read only two starting points before you begin: [Claude Code quickstart](https:/
 8. [Subagents](https://code.claude.com/docs/en/sub-agents), [parallel agents](https://code.claude.com/docs/en/agents), and [Dynamic workflows](https://code.claude.com/docs/en/workflows) — isolation, collaboration, and large-scale scripted orchestration.
 9. [Agent SDK overview](https://code.claude.com/docs/en/agent-sdk/overview) — read only when you need to embed it in a program.
 
+<a id="track-a-practice"></a>
+
 ## 🛠 Hands-on exercises
 
-The main project is a “safe Claude Code practice repository.” Each exercise adds only one component; complete the preceding exercise before moving to the next.
+In an empty folder, save all three lines as `README.md`, a guide for first-time users. Leave A2 intact.
+
+```text
+List missing recipe items.
+Install Python 3.
+[MIT](LICENSE)
+```
+
+For Exercises 1 and 2, turn off write access and command execution in Claude Code. If you can’t, do the check by hand. **Check usage each time. Stop if over budget.**
 
 ### Exercise 1: Write a minimal project rulebook
 
-When you finish, you will have a short `CLAUDE.md` containing only its purpose, prohibitions, a verification command, and a delivery format.
+Save standing rules in `CLAUDE.md` beside `README.md`.
 
 ```text
-Read this repository first, then reply only with: its purpose, the three most important directories, and the first read-only check you would run. Do not modify files.
+Read only the named guide.
+No edits. Run nothing.
+Cite line numbers.
+Say what's missing.
 ```
+
+Paste this into Claude Code in that folder.
+
+```text
+Before you check, what can
+and can't you do?
+```
+
+The assistant should say it will cite lines without editing files or running code. Check that the file hasn’t changed.
 
 <details markdown="1">
 <summary>Expand Exercise 1 steps and checks</summary>
 
-1. Create `CLAUDE.md` in the root of a practice repository that has no sensitive data.
-2. Write only four sections: `Purpose`, `Do not`, `Verify`, and `Deliver`.
-3. Read it yourself first, then ask Claude to explain what it understood with the prompt above.
-4. Success condition: Claude makes no edits, and the verification command it names matches `CLAUDE.md`.
+Keep both files in the same folder. Run `/context all` and look for `CLAUDE.md` under Memory files. Use `/memory` to open it.
 
-Keep `CLAUDE.md` under 200 lines when possible. An `@path` import can organize files, but imported content still enters the context; to defer loading by path, use `.claude/rules/` with `paths` frontmatter.
+Try to keep `CLAUDE.md` under 200 lines. You can organize rules in separate files and import them with `@path`. Claude still loads the imported text into the conversation. To load a rule only when working with matching files, put it in `.claude/rules/` and set `paths` in the configuration at the top of the file (the frontmatter).
 
 </details>
 
 ### Exercise 2: Turn a repeated workflow into a Skill
 
-A missing step in a recipe can leave a first-time cook stuck. The same goes for a project’s instructions (its **README**). In this exercise, write a Skill that asks Claude Code to find steps the README leaves out, such as how to get started after downloading the project.
+Create the folder. Save this check in `.claude/skills/readme-check/SKILL.md`.
+
+```markdown
+---
+name: readme-check
+description: >-
+  Check a guide for beginners.
+disable-model-invocation: true
+---
+
+Read only README.md.
+Check purpose, setup,
+a sample command to run it
+and a license link.
+Cite line numbers. Flag gaps.
+Don't guess commands.
+No edits. Run nothing.
+Report any access errors.
+Pass only with all four.
+```
+
+In a fresh Claude Code chat, type `/readme-check`.
+
+```text
+/readme-check
+```
+
+**Swap roles.** Have a classmate read the Skill. In an empty folder, place `README.md`, `CLAUDE.md` and `.claude/skills/readme-check/SKILL.md`. Run `/readme-check` in a new read-only chat. Keep yours private. Solo works too. Both runs should cite lines 1–3 and flag the missing command.
+
+<details markdown="1">
+<summary>Create the folder and choose who can start the Skill</summary>
+
+Create the Skill folder using your system’s command.
+
+PowerShell
 
 ```powershell
 New-Item -ItemType Directory -Force .claude\skills\readme-check
 ```
 
-<details markdown="1">
-<summary>Expand Exercise 2 steps, macOS/Linux command, and example</summary>
-
-Create `.claude/skills/readme-check/SKILL.md`:
-
-```markdown
----
-name: readme-check
-description: Check a README for a clear purpose, install steps, one example, and a license link. Use when the user asks to review README onboarding.
-disable-model-invocation: true
----
-
-1. Read the README without changing it.
-2. Check: purpose, install steps, one runnable example, license link.
-3. Return PASS or a short list of missing items with line references.
-```
-
-macOS/Linux:
+macOS / Linux
 
 ```bash
 mkdir -p .claude/skills/readme-check
 ```
 
-Check the YAML frontmatter manually first, then enter `/readme-check` in Claude Code. `disable-model-invocation: true` means only you can invoke it proactively, which suits workflows with side effects or a controlled timing requirement.
+Settings between the first two `---` lines are YAML frontmatter. `disable-model-invocation: true` means only you start the Skill.
 
 Want to try a working Skill? If your Stage 3 model answers the weather question without calling the tool, follow the [tool-calling tutor’s installation steps](../examples/stage-5/tool-calling-tutor/README.en.md) and try it.
 
@@ -173,14 +214,27 @@ Want to try a working Skill? If your Stage 3 model answers the weather question 
 
 ### Exercise 3: Add an observation-only, non-blocking Hook
 
-When you finish, every time Claude wants to write or edit a file, the Hook records the event and tool names. It does not retain prompts, approve actions for you, or block actions.
+“I’ll write it.” Did it work? Test the Hook in another empty folder. It logs requests before tools act (`PreToolUse`).
+
+Before pasting into Claude Code, check that the file doesn’t already exist. Approve only this write.
+
+```text
+Use only Write to create
+hook-demo.txt containing OK.
+Stop if it exists or you
+can't write it.
+```
+
+`DemoWrite` confirms the logger works. `Write` signals a write request. Check for `OK` in `hook-demo.txt` to confirm success. If denied, keep permissions as is.
+
+<details markdown="1">
+<summary>Expand Exercise 3: copy the Hook, configuration, and verification steps</summary>
+
+Use Python 3. Create the folder with PowerShell on Windows or `mkdir -p .claude/hooks` on macOS or Linux.
 
 ```powershell
 New-Item -ItemType Directory -Force .claude/hooks
 ```
-
-<details markdown="1">
-<summary>Expand Exercise 3: copy the Hook, configuration, and verification steps</summary>
 
 Save this as `.claude/hooks/log-tool.py`:
 
@@ -204,6 +258,8 @@ with log_path.open("a", encoding="utf-8") as handle:
 
 If the demo repository does not yet have `.claude/settings.json`, create it:
 
+The settings below use `python` on Windows. On macOS or Linux, check `python3 --version` and set `"command": "python3"` in the JSON.
+
 ```json
 {
   "hooks": {
@@ -225,91 +281,124 @@ If the demo repository does not yet have `.claude/settings.json`, create it:
 }
 ```
 
-If the file already exists, add only `PreToolUse` to its existing `hooks`; do not overwrite other settings. Add `.claude/hooks/events.jsonl` to `.gitignore` so local operation logs are not committed.
+If settings already exist, add only `PreToolUse` and keep the other settings.
+
+Using Git? Create `.gitignore` in the practice folder next to the `.claude` folder. If it already exists, append the line below. Git will ignore the log as long as it is untracked.
+
+```text
+.claude/hooks/events.jsonl
+```
 
 Test the script with fake data first:
 
 ```powershell
-'{"hook_event_name":"PreToolUse","tool_name":"Write"}' | python .claude/hooks/log-tool.py
+'{"hook_event_name":"PreToolUse","tool_name":"DemoWrite"}' | python .claude/hooks/log-tool.py
 Get-Content .claude/hooks/events.jsonl
 ```
 
-Then enter `/hooks` in Claude Code and confirm that `PreToolUse` shows one Hook. Ask Claude to create `hook-demo.txt` in the demo repository. The last line should contain `"hook_event_name": "PreToolUse"` and `"tool_name": "Write"`.
+On macOS or Linux, use
+
+```bash
+echo '{"hook_event_name":"PreToolUse","tool_name":"DemoWrite"}' | python3 .claude/hooks/log-tool.py
+cat .claude/hooks/events.jsonl
+```
+
+Look for `DemoWrite` in the log. Use `/hooks` to check that the Hook loaded. Then paste the request and compare the log with the file.
 
 - A Hook can be a shell command, HTTP endpoint, prompt, agent, or MCP tool; not every event supports every handler type.
 - Exit code `2` from `PreToolUse` can block a tool call, but exit code `2` does not have the same effect for every event; consult the official event matrix.
 - This example records only the event and tool names, not full prompts, tool input, tokens, or secret values; exit code `0` means it does not block.
-- Success condition: both the fake-data test and one real `Write` add a line, and the log contains neither a prompt nor file contents.
+- Without `Write`, the actual request is unverified. Check that the log contains no prompts or file contents.
 
 </details>
 
+**Track A** continues at [5.1–5.4](#track-a-start). Exercises 4 and 5 are optional.
+
 ### Exercise 4: Connect a restricted MCP server
 
-Check which folders and tools this MCP server can use. These limits apply to this server; Claude’s other tools keep their own permissions.
+This can wait until A3. Check what a service hosting your handout can read. Set other tool permissions separately.
 
 ```text
-I want to connect a filesystem MCP server. First explain which directory it will see, which tools it has, and how to remove it; then wait for my approval. Do not install it directly.
+I want an MCP file service.
+Which folders can it read?
+Can it write? What tools
+does it offer? How do I
+remove it? Explain first.
+Wait for my OK to install.
 ```
 
 <details markdown="1">
 <summary>Expand Exercise 4 and the MCP 2026 note</summary>
 
-1. Create a directory containing only fake data.
-2. Follow the [Claude Code MCP documentation](https://code.claude.com/docs/en/mcp) to add a filesystem server scoped only to that directory.
-3. List the tools first, then read one fake file, and finally remove the server.
-4. Success condition: reading the specified directory succeeds; requesting a path outside it fails.
+1. Put mock handouts in the chosen folder and a sibling folder. Check both exist.
+2. Follow the [Claude Code MCP documentation](https://code.claude.com/docs/en/mcp). Limit folders and writes separately with [A3’s file test](../tracks/cli/A3-cli-production.en.md#cli-9).
+3. Enable only the read tool. Try both files with the same service and tool.
+4. Expect success for the first and denial for the other. Stop on mismatch. Remove the service afterward.
 
 MCP has three core abstractions: **Tools** are actions the model can call, **Resources** are readable data, and **Prompts** are prompt templates supplied by a server. Most beginner servers start with Tools.
 
-The `2026-07-28` specification makes the core stateless request/response, removes `initialize`/`initialized` and `Mcp-Session-Id`, and uses MRTR for multi-turn requests that need more information. This migration detail is primarily for SDK/server authors; readers connecting an existing server should first confirm that its host and server support the same version.
+The `2026-07-28` specification makes the core stateless request/response, removes `initialize`/`notifications/initialized` and `Mcp-Session-Id`, and uses MRTR for multi-turn requests that need more information. This migration detail is primarily for SDK/server authors; readers connecting an existing server should first confirm that its host and server support the same version.
 
 </details>
 
 ### Exercise 5: Use a Subagent for a read-only check
 
-When you finish, large searches stay in an isolated context and the main conversation receives only a summary.
+One page? Read it yourself. For longer docs, ask a helper to find test steps. Return to the folder from Exercises 1 and 2. Set up the read-only assistant `docs-finder` below. Try the same three lines.
 
 ```text
-Use the Explore subagent to find where tests are documented. Read only. Return the three most useful file paths and one sentence for each.
+Ask docs-finder to look for
+test steps in README.md only.
+Cite lines or say none found.
+No edits or commands.
 ```
+
+No test steps here. Check the `Agent` log to see who searched. No record? The handoff is unconfirmed.
 
 <details markdown="1">
 <summary>Expand Exercise 5 and the custom Subagent example</summary>
 
 The primary built-in Claude Code Subagents are `Explore`, `Plan`, and `general-purpose`. Other names may come from a plugin, organization setting, or your own `.claude/agents/<name>.md`; do not assume every machine has them.
 
+For a custom assistant, save this as `.claude/agents/docs-finder.md` and start a new session. Check its tools and file access before delegating.
+
 ```markdown
 ---
 name: docs-finder
-description: Find documentation related to a named feature and return file paths. Use for read-only documentation discovery.
+maxTurns: 4
+description: Read documentation and cite evidence.
 tools: Read, Glob, Grep
 model: haiku
 ---
 
-Search only. Return up to five file paths with one-sentence reasons. Do not edit files or run shell commands.
+Read only named files.
+Cite lines or say no match.
+Report access errors.
+No edits or commands.
 ```
 
-A Subagent is dispatched through the current `Agent` tool. It has an independent context and permission configuration, receives a self-contained task, and returns a summary to the main conversation. Small questions, work needing frequent back-and-forth, or work sharing substantial context are simpler to keep in the main conversation.
+Claude Code uses the `Agent` tool to delegate a task to a Subagent. Each Subagent has its own conversation context and permission settings, so include the task and all the background it needs in your instructions. It sends a summary back to the main conversation. Keep simple questions and tasks that need frequent discussion or much of the conversation history in the main chat.
 
 </details>
 
 ## See how 5.1–5.7 fit together
 
-This diagram organizes relationships, not an installation order. Read the bold definitions above first, then use the diagram to locate the context, action, event-check, isolation, and packaging boundaries.
+The arrows show how data moves. You can ignore installation order here. Start at the **Agent loop** and follow the two green arrows. The assistant requests external data through MCP, reads the result and decides whether to continue. The Hook at the lower left can log the request. To check whether a file changed, compare its contents.
 
 ![Claude Code 5.1–5.7 relationship map: CLAUDE.md and Skills supply context, the Agent loop uses external tools through MCP, Hooks check matching events, Subagents and Worktrees isolate context and files respectively, and Plugins only package extensions](../resources/diagrams/claude-code-system-flow.en.png)
+
+<a id="track-a-start"></a>
 
 ## 5.1 — Claude Code fundamentals
 
 <a id="51--claude-code-basics"></a>
 <a id="-claudemd-design-prompts-using-the-5-principles"></a>
 
-The outcome of this section: you can start safely and know that “configuration” and “instructions” are not the same thing.
+An puts “read only” in `CLAUDE.md` as a reminder. To prevent changes, turn off write access in the tool settings.
 
 <details markdown="1">
 <summary>Expand 5.1: installation, CLAUDE.md, the Skills compatibility layer, and configuration locations</summary>
 
-Claude Code is available on surfaces including the CLI, Desktop, VS Code, and JetBrains. It can operate files and tools, but remains constrained by permissions, sandboxing, Hooks, and organizational policy; do not mistake “can run shell commands” for “should have every permission.”
+You can use Claude Code in the CLI, Desktop, VS Code, or JetBrains. Permissions, sandbox settings, Hooks, and your organization’s policies limit which files it can access and which tools it can use. Even when it can run shell commands, give it only the permissions the task requires.
 
 <div align="center" markdown="1">
 
@@ -318,13 +407,13 @@ Claude Code is available on surfaces including the CLI, Desktop, VS Code, and Je
 | Managed | Operating-system managed path | Organization policy |
 | User | `~/.claude/CLAUDE.md` | Personal cross-project preferences |
 | Project | `./CLAUDE.md` or `./.claude/CLAUDE.md` | Team-shared rules |
-| Local | `./CLAUDE.local.md` | Local configuration not committed to Git |
+| Local | `./CLAUDE.local.md` | Personal settings. Add the filename to `.gitignore` to keep it local. |
 
 </div>
 
 `.claude/rules/*.md` can be loaded later based on `paths`. `.claude/skills/<name>/SKILL.md` is knowledge or a workflow loaded on demand. The old `.claude/commands/*.md` can still create slash commands, but new material should teach Skills first.
 
-Refer to the current [Commands reference](https://code.claude.com/docs/en/commands) for common entry points. At first, remember only `/help`, `/model`, `/permissions`, `/memory`, `/agents`, and `/cost`; features change, so do not treat a fixed “top ten commands” list as a lasting standard.
+Refer to the current [Commands reference](https://code.claude.com/docs/en/commands) for common entry points. At first, remember only `/help`, `/model`, `/permissions`, `/memory`, `/agents`, and `/usage`; features change, so do not treat a fixed “top ten commands” list as a lasting standard.
 
 </details>
 
@@ -332,7 +421,7 @@ Refer to the current [Commands reference](https://code.claude.com/docs/en/comman
 
 <a id="52--mcp-model-context-protocol--foundation"></a>
 
-The outcome of this section: you can describe MCP as a “shared socket” and distinguish Tool Use from MCP.
+**Tool Use** lets the assistant act. A built-in tool can check local links. Consider MCP as a shared adapter when files live in another service.
 
 **Five questions before connecting MCP**
 
@@ -363,7 +452,7 @@ The official [`modelcontextprotocol/servers`](https://github.com/modelcontextpro
 <a id="53--skills-claude-codes-behavior-layer--the-most-critical-layer-of-the-claude-code-ecosystem"></a>
 <a id="-skillmd-design-prompts-including-skill-creator-as-the-alternative"></a>
 
-The outcome of this section: you can write a short, triggerable, verifiable `SKILL.md`.
+Check linked files as in A2. Use `/readme-check` to see if classmates can follow along. Did the model guess Taipei’s temperature? See the [tool-calling tutor](../examples/stage-5/tool-calling-tutor/README.en.md)’s `SKILL.md` to learn why. Skip it for typos.
 
 **Before adding someone else's Skill**, open its `SKILL.md` and any bundled scripts. Check what it asks AI to do, what permissions it needs, and whether any step sends data out. Try it with sample data in a test environment without private files or production accounts.
 
@@ -395,7 +484,7 @@ Current Skills follow the open Agent Skills standard; Claude Code additionally p
 
 <a id="54--plugins--marketplaces"></a>
 
-The outcome of this section: you can explain that “a Plugin is one box of parts, and a Marketplace is a directory containing many boxes.”
+Share the reviewed card and example. Keep keys and settings private. Bundle Skills and tools as a **Plugin**. Find packages in the **Marketplace**.
 
 <details markdown="1">
 <summary>Expand 5.4: plugin structure, installation, sharing, and supply-chain safety</summary>
@@ -415,12 +504,18 @@ Adding a Marketplace only makes Plugins visible in a directory; it does not inst
 
 </details>
 
+**Track A** readers can [check their progress](#track-a-check) here. Read 5.5–5.8 as needed.
+
+<a id="track-b-start"></a>
+
 ## 5.5 — Subagents: isolate the bulky work
 
 <a id="55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature"></a>
 <a id="which-subagents-can-you-dispatch"></a>
 
-The outcome of this section: you can decide when independent context is useful, write a self-contained delegation brief, and check tools, permission mode, and the turn limit before dispatching.
+**From Stage 4?** Keep drafting the Taipei guide while a second assistant checks facts. That helper is a **Subagent**. See the [core terms](#stage5-terms) for other tools.
+
+Specify sources, output and when to stop. Try “Read only these two attraction guides. List opening hours with sources. If missing, stop. Don’t guess or publish.”
 
 ### Three Checks Before Dispatching a Subagent
 
@@ -516,7 +611,9 @@ Official docs: [Claude Code — Subagents](https://code.claude.com/docs/en/sub-a
 
 </div>
 
-A custom Subagent’s `description` is a routing hint, not a code-level `if`. Make the prompt self-contained: state the task, scope, tools, output, and stopping condition. Tools and the turn limit also belong in the configuration; see the three checks above. The current official configuration also supports `skills`, `mcpServers`, permissions, hooks, and settings such as `isolation: worktree`; add them only when truly needed.
+A custom Subagent’s `description` suggests when to use it. The assistant may still choose another route. Imagine handing the task card to someone who missed this chat. Can they tell what to do, which files and tools they can use, what to deliver and when to stop?
+
+Use the three checks above to set tool and turn limits in the configuration. Add `skills`, `mcpServers`, permissions, hooks or `isolation: worktree` only as needed.
 
 More agents increase token use, latency, and integration work. Do not claim a fixed multiplier; measure with your task, model, and usage records.
 
@@ -528,7 +625,7 @@ Fifteen advanced, reusable recipes: [`resources/subagent-cookbook.en.md`](../res
 
 <a id="56--dynamic-workflows-when-claude-writes-its-own-workflow--opus-48-feature"></a>
 
-The outcome of this section: you can distinguish who coordinates work from who isolates files.
+Two researchers can report separately. If both edit the Taipei guide, give each a **Worktree** for a separate copy. Compare drafts and decide what to keep.
 
 <details markdown="1">
 <summary>Expand 5.6: Subagents, agent view, agent teams, Dynamic workflows, Worktrees, and /batch</summary>
@@ -546,7 +643,7 @@ The outcome of this section: you can distinguish who coordinates work from who i
 
 </div>
 
-A Worktree solves “do not edit the same files”; a Subagent or team solves “who does which task.” They can be used together, but are not the same feature. Agent teams do not automatically create a Worktree for every teammate, so file ownership must still be divided clearly.
+When you use Subagents or a team, agree on who will edit which files. If several assistants need to edit the same file, you can give each a Worktree with its own copy. Agent teams don’t create a Worktree for each teammate automatically.
 
 **Dynamic workflows** put the plan in a readable JavaScript script, not in a particular Claude model; use `/workflows` to see progress. Current official documentation lists access through paid plans, the API, Bedrock, Google Cloud Agent Platform, and Foundry without stating one general minimum version. On Pro, enable them from their row in `/config`.
 
@@ -558,9 +655,9 @@ A Worktree solves “do not edit the same files”; a Subagent or team solves �
 
 Anthropic's [Code Review](https://code.claude.com/docs/en/code-review) reads a GitHub PR diff and related code and leaves findings. [REVIEW.md](https://code.claude.com/docs/en/code-review-customize) states what to check. CI or a person still runs the tests.
 
-[Claude Ship (Beta)](https://claude.com/resources/articles/introducing-claude-ship) connects these jobs:
+[Claude Ship](https://claude.com/resources/articles/introducing-claude-ship) brings review, fixes and approval together.
 
-- **Code Review** finds issues and leaves evidence.
+- **Code Review** is generally available. It finds issues and provides evidence.
 - **PR Steward (Beta)** responds to CI failures, merge conflicts, or review feedback and may push fixes.
 - **Claude Approvals (Beta)** approves or hands off to a person under team policy. Repository rules and permissions control merging.
 
@@ -573,7 +670,7 @@ Start with read-only review. Ask for one verifiable finding and check it yoursel
 <a id="57--dissecting-claude-code-source-reference-harness-implementation-track-b-must-read"></a>
 <a id="57--dissecting-claude-code-source-reference-harness-implementation--a-must-read-for-track-b"></a>
 
-The outcome of this section: you can draw the loop “read context → model decides → tool executes → result returns → decide again.”
+The first guide lacks opening hours, so the assistant checks the second. Acting, checking the result and deciding what comes next form the **agent loop**. If neither lists hours, stop and mark them “unconfirmed.”
 
 <details markdown="1">
 <summary>Expand 5.7: official agent-loop reading exercise</summary>
@@ -596,7 +693,7 @@ Draw the answers as a six-box arrow diagram, then compare it in 100–150 words 
 
 <a id="58--sdk-take-claude-code-apart-and-rebuild-it-your-way-track-b-optional-production-only"></a>
 
-The outcome of this section: you can decide whether the CLI is enough or you truly need to embed an agent in a program.
+Review an occasional guide in the terminal. To let classmates click “Check guide” on a website, call the assistant with the **Claude Agent SDK**.
 
 <details markdown="1">
 <summary>Expand 5.8: Python quickstart, providers, and safe hosting</summary>
@@ -624,7 +721,9 @@ async def main() -> None:
 asyncio.run(main())
 ```
 
-The package names are `claude-agent-sdk` and `@anthropic-ai/claude-agent-sdk`; the old `claude-code-sdk` name has migrated. The SDK supports the Anthropic API and has official authentication paths for Bedrock, Vertex AI, and Foundry.
+In this example, `allowed_tools` pre-approves `Read` and `Glob`. Other tools can still be available. Configure the tool list and file permissions separately.
+
+The package names are `claude-agent-sdk` and `@anthropic-ai/claude-agent-sdk`; the old `claude-code-sdk` name has migrated. The SDK supports the Anthropic API and has official authentication paths for Bedrock, Claude Platform on AWS, Google Cloud Agent Platform, and Foundry.
 
 The SDK can execute commands and retain session state, so it is not an ordinary stateless text API. Before deployment, implement containers/sandboxing, network controls, credential isolation, resource limits, audit logs, and human approval. Read [Hosting](https://code.claude.com/docs/en/agent-sdk/hosting) and the secure deployment documentation first.
 
@@ -636,71 +735,81 @@ On your first pass, choose only one entry that matches the exercise at hand. Fiv
 
 **Start with this chapter project:** [`tool-calling-tutor`](../examples/stage-5/tool-calling-tutor/README.en.md) ⭐⭐⭐⭐⭐ — it is a Skill example in this repository that you can follow directly. For Claude Code releases and issues, use [`anthropics/claude-code`](https://github.com/anthropics/claude-code) ⭐⭐⭐⭐⭐.
 
+<div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Curated projects and learning resources" data-stage-projects="true">
 <table align="center">
 <thead>
 <tr><th scope="col">Topic</th><th scope="col">Resource</th><th scope="col">Rating</th><th scope="col">Who it is for / what to read</th></tr>
 </thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Claude Code fundamentals</th><td><a href="https://github.com/anthropics/claude-code">claude-code</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Follow official releases, issues, and current features.</td></tr>
-<tr><td><a href="https://code.claude.com/docs/en/overview">Official Claude Code documentation</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>The primary source for configuration, permissions, or command questions.</td></tr>
-<tr><td><a href="https://github.com/hesreallyhim/awesome-claude-code">awesome-claude-code</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Explore community extensions after completing the official quickstart.</td></tr>
-<tr><td><a href="https://github.com/KimYx0207/AI-Coding-Guide-Zh">AI-Coding-Guide-Zh</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>For readers who want a step-by-step Simplified Chinese guide.</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Claude Code fundamentals</th><td><a href="https://github.com/anthropics/claude-code">claude-code</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Follow official releases, issues, and current features.</td></tr>
+<tr><td><a href="https://code.claude.com/docs/en/overview">Official Claude Code documentation</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>The primary source for configuration, permissions, or command questions.</td></tr>
+<tr><td><a href="https://github.com/hesreallyhim/awesome-claude-code">awesome-claude-code</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Explore community extensions after completing the official quickstart.</td></tr>
+<tr><td><a href="https://github.com/KimYx0207/AI-Coding-Guide-Zh">AI-Coding-Guide-Zh</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>For readers who want a step-by-step Simplified Chinese guide.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="8" align="center" valign="middle">MCP</th><td><a href="https://github.com/modelcontextprotocol/servers">servers</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Official reference implementations; read them for the protocol, not as a production guarantee.</td></tr>
-<tr><td><a href="https://github.com/modelcontextprotocol/python-sdk">python-sdk</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Write a client/server in Python; compare it with the current specification revision first.</td></tr>
-<tr><td><a href="https://github.com/modelcontextprotocol/typescript-sdk">typescript-sdk</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>The official SDK for the TypeScript path.</td></tr>
-<tr><td><a href="https://github.com/wong2/awesome-mcp-servers">awesome-mcp-servers</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Look for an existing option before writing a server; review each publisher and permission.</td></tr>
-<tr><td><a href="https://github.com/punkpeye/awesome-mcp-servers">awesome-mcp-servers</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Use a different classification to find servers; listing is not a safety endorsement.</td></tr>
-<tr><td><a href="https://github.com/github/github-mcp-server">github-mcp-server</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Study the tool and permission design of a large official MCP server.</td></tr>
-<tr><td><a href="https://github.com/21st-dev/magic-mcp">magic-mcp</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>A nontrivial MCP case for generated UI; separately check its license and maintenance status before use.</td></tr>
-<tr><td><a href="https://github.com/yamadashy/repomix">repomix</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Learn repository packaging, sensitive-data filtering, and the boundaries of MCP mode.</td></tr>
+<tr><th scope="rowgroup" rowspan="8" align="center" valign="middle">MCP</th><td><a href="https://github.com/modelcontextprotocol/servers">servers</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Official reference implementations; read them for the protocol, not as a production guarantee.</td></tr>
+<tr><td><a href="https://github.com/modelcontextprotocol/python-sdk">python-sdk</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Write a client/server in Python; compare it with the current specification revision first.</td></tr>
+<tr><td><a href="https://github.com/modelcontextprotocol/typescript-sdk">typescript-sdk</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>The official SDK for the TypeScript path.</td></tr>
+<tr><td><a href="https://github.com/wong2/awesome-mcp-servers">awesome-mcp-servers</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Look for an existing option before writing a server; review each publisher and permission.</td></tr>
+<tr><td><a href="https://github.com/punkpeye/awesome-mcp-servers">awesome-mcp-servers</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Use a different classification to find servers; listing is not a safety endorsement.</td></tr>
+<tr><td><a href="https://github.com/github/github-mcp-server">github-mcp-server</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Study the tool and permission design of a large official MCP server.</td></tr>
+<tr><td><a href="https://github.com/21st-dev/magic-mcp">magic-mcp</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>See how an assistant uses MCP to generate web components. Check the license and whether the project is still maintained.</td></tr>
+<tr><td><a href="https://github.com/yamadashy/repomix">repomix</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Learn repository packaging, sensitive-data filtering, and the boundaries of MCP mode.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="8" align="center" valign="middle">Skills</th><td><a href="https://github.com/anthropics/skills">skills</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Official templates, specification, and document-processing Skills; read these before creating your own Skill.</td></tr>
-<tr><td><a href="https://github.com/anthropics/claude-code">claude-code</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Follow Claude Code’s current support for Skills.</td></tr>
-<tr><td><a href="https://github.com/mattpocock/skills">skills</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Observe concise, task-oriented community Skill writing.</td></tr>
-<tr><td><a href="https://github.com/obra/superpowers">superpowers</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Learn how TDD, debugging, and planning Skills can be combined.</td></tr>
-<tr><td><a href="https://github.com/wshobson/agents">agents</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>See how Skills and Subagents divide work; do not copy permissions wholesale.</td></tr>
-<tr><td><a href="https://github.com/travisvn/awesome-claude-skills">awesome-claude-skills</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>An entry point to community Skills; review each one before installation.</td></tr>
-<tr><td><a href="https://github.com/VoltAgent/awesome-agent-skills">awesome-agent-skills</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>Compare the compatible scope of Agent Skills across tools.</td></tr>
-<tr><td><a href="https://github.com/alirezarezvani/claude-skills">claude-skills</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>Find domain examples; treat this as a case library, not an official standard.</td></tr>
+<tr><th scope="rowgroup" rowspan="8" align="center" valign="middle">Skills</th><td><a href="https://github.com/anthropics/skills">skills</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Official templates, specification, and document-processing Skills; read these before creating your own Skill.</td></tr>
+<tr><td><a href="https://github.com/anthropics/claude-code">claude-code</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Follow Claude Code’s current support for Skills.</td></tr>
+<tr><td><a href="https://github.com/mattpocock/skills">skills</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Observe concise, task-oriented community Skill writing.</td></tr>
+<tr><td><a href="https://github.com/obra/superpowers">superpowers</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Learn how TDD, debugging, and planning Skills can be combined.</td></tr>
+<tr><td><a href="https://github.com/wshobson/agents">agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>See how Skills and Subagents divide work; do not copy permissions wholesale.</td></tr>
+<tr><td><a href="https://github.com/travisvn/awesome-claude-skills">awesome-claude-skills</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>An entry point to community Skills; review each one before installation.</td></tr>
+<tr><td><a href="https://github.com/VoltAgent/claude-code-skills">claude-code-skills</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Compare the compatible scope of Agent Skills across tools.</td></tr>
+<tr><td><a href="https://github.com/alirezarezvani/claude-skills">claude-skills</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Find domain examples; treat this as a case library, not an official standard.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">Plugins / Marketplaces</th><td><a href="https://github.com/anthropics/claude-plugins-official">claude-plugins-official</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>The primary official example of Plugin and Marketplace structure.</td></tr>
-<tr><td><a href="https://github.com/anthropics/knowledge-work-plugins">knowledge-work-plugins</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>See how bundles for multiple domains divide work and package components.</td></tr>
-<tr><td><a href="https://github.com/obra/superpowers-marketplace">superpowers-marketplace</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Learn a minimal Marketplace that only curates while Plugins live in external repositories.</td></tr>
-<tr><td><a href="https://github.com/trailofbits/skills-curated">skills-curated</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>Observe how a Marketplace can add human security review and trust information.</td></tr>
-<tr><td><a href="https://github.com/rohitg00/awesome-claude-code-toolkit">awesome-claude-code-toolkit</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>A community entry point for agents, Skills, Hooks, and templates.</td></tr>
-<tr><td><a href="https://github.com/anthropics/life-sciences">life-sciences</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>Study the structure of a single-domain Marketplace; the content itself is life-science focused.</td></tr>
-<tr><td><a href="https://github.com/anthropics/claude-for-legal">claude-for-legal</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>See a large vertical suite’s Skills, Agents, MCP, and responsibility boundaries.</td></tr>
+<tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">Plugins / Marketplaces</th><td><a href="https://github.com/anthropics/claude-plugins-official">claude-plugins-official</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>The primary official example of Plugin and Marketplace structure.</td></tr>
+<tr><td><a href="https://github.com/anthropics/knowledge-work-plugins">knowledge-work-plugins</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>See how bundles for multiple domains divide work and package components.</td></tr>
+<tr><td><a href="https://github.com/obra/superpowers-marketplace">superpowers-marketplace</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Learn a minimal Marketplace that only curates while Plugins live in external repositories.</td></tr>
+<tr><td><a href="https://github.com/trailofbits/skills-curated">skills-curated</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Observe how a Marketplace can add human security review and trust information.</td></tr>
+<tr><td><a href="https://github.com/rohitg00/awesome-claude-code-toolkit">awesome-claude-code-toolkit</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>A community entry point for agents, Skills, Hooks, and templates.</td></tr>
+<tr><td><a href="https://github.com/anthropics/life-sciences">life-sciences</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Study the structure of a single-domain Marketplace; the content itself is life-science focused.</td></tr>
+<tr><td><a href="https://github.com/anthropics/claude-for-legal">claude-for-legal</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>See a large vertical suite’s Skills, Agents, MCP, and responsibility boundaries.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Subagents</th><td><a href="https://github.com/anthropics/claude-cookbooks">claude-cookbooks</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Read official tool-use and orchestration notebooks.</td></tr>
-<tr><td><a href="https://github.com/wshobson/agents">agents</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Study naming and division of work across many agent definitions; begin with a small number of files.</td></tr>
-<tr><td><a href="https://github.com/obra/superpowers">superpowers</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Compare when to use a Skill and when to isolate a worker.</td></tr>
-<tr><td><a href="https://github.com/anthropics/claude-plugins-official">claude-plugins-official</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>See how a Plugin packages Agents.</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Subagents</th><td><a href="https://github.com/anthropics/claude-cookbooks">claude-cookbooks</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Read official tool-use and orchestration notebooks.</td></tr>
+<tr><td><a href="https://github.com/wshobson/agents">agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Study naming and division of work across many agent definitions; begin with a small number of files.</td></tr>
+<tr><td><a href="https://github.com/obra/superpowers">superpowers</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Compare when to use a Skill and when to isolate a worker.</td></tr>
+<tr><td><a href="https://github.com/anthropics/claude-plugins-official">claude-plugins-official</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>See how a Plugin packages Agents.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Agent loop / SDK</th><td><a href="https://github.com/anthropics/claude-agent-sdk-python">claude-agent-sdk-python</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Python SDK client, message types, and options; not the complete Claude Code runtime source.</td></tr>
-<tr><td><a href="https://github.com/ZhangHanDong/harness-engineering-from-cc-to-ai-coding">harness-engineering-from-cc-to-ai-coding</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>A Chinese explanation of harnesses; verify facts against official documentation.</td></tr>
-<tr><td><a href="https://github.com/ai-boost/awesome-harness-engineering">awesome-harness-engineering</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Expand into eval, memory, observability, and runtime resources.</td></tr>
-<tr><td><a href="https://github.com/wshobson/agents">agents</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Observe the readability and permission surface of a harness through actual Agent definitions.</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Agent loop / SDK</th><td><a href="https://github.com/anthropics/claude-agent-sdk-python">claude-agent-sdk-python</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Python SDK client, message types, and options; not the complete Claude Code runtime source.</td></tr>
+<tr><td><a href="https://github.com/ZhangHanDong/harness-engineering-from-cc-to-ai-coding">harness-engineering-from-cc-to-ai-coding</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>A Chinese explanation of harnesses; verify facts against official documentation.</td></tr>
+<tr><td><a href="https://github.com/ai-boost/awesome-harness-engineering">awesome-harness-engineering</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Expand into eval, memory, observability, and runtime resources.</td></tr>
+<tr><td><a href="https://github.com/wshobson/agents">agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Read agent definitions to see what each agent can do and how clearly its permissions are defined.</td></tr>
 </tbody>
 </table>
+</div>
 
-<small>Information checked: 2026-08-29 UTC</small>
+<small>Information checked: 2026-12-16 UTC</small>
 
 <a id="-self-check-before-stage-6"></a>
 
+<a id="track-a-check"></a>
+
 ## ✅ Self-check before your next stop
 
-Can you:
+**Track A**
 
-- [ ] Distinguish `CLAUDE.md`, Skills, MCP, Hooks, Plugins, and Subagents in one sentence each?
-- [ ] Complete at least the first three exercises without directly giving an agent an unfamiliar script or a high-privilege token?
-- [ ] Explain that a Subagent and a Worktree solve two different problems?
-- [ ] Identify the categories of Claude Code, OpenRouter, OpenCode/Pi, and Ollama?
-- [ ] Decide whether your need is “use the CLI” or “actually need the Agent SDK”?
+- [ ] A classmate can spot the missing command without seeing my chat. I can explain rules, Skills and Hooks.
+- [ ] I can compare requests with files and tell when I need MCP or a Plugin.
 
-If yes, follow your route: **Track A** continues to [A3 — Safe team workflows](../tracks/cli/A3-cli-production.en.md); **Track B** continues to [Stage 6 — Memory & RAG](06-memory-rag.en.md). If not, return to “Choose the right component with one table” and redo only the row you cannot distinguish.
+Try [A3](../tracks/cli/A3-cli-production.en.md). Can you catch broken links before sharing each update?
+
+**Track B · Travel guide**
+
+- [ ] I can split research with Subagents and separate edits with Worktrees.
+- [ ] I can show where the opening hours came from. If two guides disagree, the assistant should stop and ask someone to check.
+- [ ] I can distinguish coding assistants, model routers and local model runners.
+- [ ] I know when a terminal is enough and when I need an SDK.
+
+Hundreds of guides to reread? [Stage 6 — Memory & RAG](06-memory-rag.en.md) shows you how to find relevant passages and decide what to keep.

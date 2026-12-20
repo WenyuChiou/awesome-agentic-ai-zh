@@ -1,65 +1,84 @@
 # A2 — 让 CLI agent 每次都按同一套方法做事
 
+**命令行界面（Command-Line Interface，CLI）** 让你用文字输入命令。这次也可以先用手机聊天。
+
 > [繁體中文](./A2-cli-workflow.md) | **简体中文** | [English](./A2-cli-workflow.en.md)
 
-> [← A1 — 安全完成第一个 CLI 任务](A1-cli-intro.zh-Hans.md) · **Track A: CLI Power User** 第 2 站 · [下一站：Stage 5 的 Track A 核心](../../stages/05-claude-code-ecosystem.zh-Hans.md#-进入条件与阅读路径)
+> [← A1 — 安全完成第一个 CLI 任务](A1-cli-intro.zh-Hans.md) · **路线 A · 使用现成的助手** 第 2 站 · [下一站：Stage 5 的 Track A 核心](../../stages/05-claude-code-ecosystem.zh-Hans.md#-进入条件与阅读路径)
 
-你每次用 CLI agent 开始工作，都可以让它读取同一份项目规则。这一站会带你把要重复交代的事写下来。
+<!-- freshness: canonical=tracks/cli/A2-cli-workflow.md; verified_on=2026-12-18; scope=cli-tools,skills,permissions,maintenance; max_age_days=90 -->
 
-你会把每次都要知道的规则写进 **Project instructions**，把经常重复的步骤做成 **Skill**，临时任务则留在 **One-off prompt** 里。这就像把“每天都要重新交代”改成“墙上有守则，工具箱里有操作卡”。
+<a id="style-practice"></a>
+
+A1 里，小安只说“星期五前交海报草稿”，提醒却多了 `15:00`。每次都得提醒助手别猜吗？
+
+**先试一句提醒。** 把这段粘贴到聊天 App。学旧提醒的语气，时间只看小安这次说的。
+
+```text
+以前我这样写：
+请在星期二 10:00
+交讲义，谢谢！
+
+这次的消息：
+小安：星期五前交海报草稿。
+
+请用我的口吻写一句提醒。
+只用这次的消息，先别发送。
+```
+
+“请在星期五前交海报草稿，谢谢！”就可以。“请”和“谢谢”可以学，`10:00` 是交讲义的时间，不能搬过来。
+
+把“用‘请’开头，‘谢谢’收尾。没写几点就别猜。”存成**写作风格指南（Style Guide）**。新对话可能要再粘贴一次。
+
+[ChatGPT 的写作风格设置](https://learn.chatgpt.com/docs/personalize) 可以另行打开。这题粘贴示例就够了。[回个人助手练习](../../branches/for-everyday-users.zh-Hans.md#learn-from-source)，或往下试试[怎么把规则留下来](#cli-5)。
 
 ## 🧩 先认识三个核心词
 
-<div align="center" markdown="1">
+- **Project instructions（项目规则）** 在这个项目里，每次整理通知都要把交稿时间和活动时间分开。
 
-| 核心词 | 它是什么、像什么 | A2 怎么用 | 不是什么 |
-|:---|:---|:---|:---|
-| **Project instructions（项目规则）** | 每次进入工作室都要看的守则 | 放项目用途、禁止事项、测试指令和交付格式 | 不放只用一次的任务或长篇参考资料 |
-| **Skill（操作卡）** | 需要时才拿出的可复用操作卡 | 放 review、release、整理文档等重复流程 | 不是每家 CLI 都使用相同路径、权限或 frontmatter |
-| **One-off prompt（单次提示）** | 只交代今天这一件事的便签 | 放本次任务、范围、输入和成功条件 | 不用它重复粘贴每次都相同的项目规则 |
+- **Skill（操作卡）** 像菜谱，需要时照着做。找链接、查文件、列出问题，这串步骤叫**工作流程（Workflow）**。
 
-</div>
+- **One-off prompt（单次提示）** 只适用于当前任务，例如“这次只整理海报通知”。
 
 ## 📌 学习目标
 
-- 用四个字段写出一份短而清楚的项目规则。
-- 把重复的 review 流程做成一个只读 Skill。
-- 分清哪些内容可以共用，哪些文件名、权限和命令要根据工具调整。
+- 用两则通知试同一条规则，看助手会不会猜时间。
+- 把检查讲义链接的步骤存成 Skill，让助手只查不改。
+- 换助手时，知道哪些话可以沿用，哪些设置要重查。
+
+**只用手机** 就先做 [CLI-5](#cli-5)。想让助手自己读规则，再用 A1 的终端助手。
 
 <details markdown="1">
-<summary>展开时间、先备条件、环境和费用</summary>
+<summary>时间、准备和费用</summary>
 
-- **时间**：先完成 CLI-5、CLI-6；CLI-7、CLI-8 可以之后再做，不必一次完成。
-- **先备条件**：完成 [A1](A1-cli-intro.zh-Hans.md)，会看 `git status`、`git diff`，并有一个不含秘密、可恢复的 demo repo。
-- **环境**：选一个主要使用的 CLI agent。Claude Code、Codex、Gemini CLI、OpenCode 的文件名不完全相同，下方有对照。
-- **费用**：写项目规则文件和 Skill 不会产生模型费用；请 CLI 测试时可能使用额度或 API token。以当天官方 usage/pricing 页面为准。
+先做 CLI-5，另找时间做 [CLI-6](#cli-6)。最后两题选做。存文本文件不用付模型费。每次请助手做事都可能扣额度，一次对话也可能用到模型好几次。先查你的套餐，给整章设个上限，用完就停。
 
-还没完成 A1 时，先回去跑一次“只读检查 → 看计划 → 小改动 → `git diff` → 恢复”。
+CLI-5 用 [A1 的练习文件夹](A1-cli-intro.zh-Hans.md#practice-copy)，不用 Git。第一次用 Git，从 [CLI-6](#cli-6) 的第一步开始。
 </details>
 
 ## 📚 必读
 
-1. 先看你主要使用的工具的 project-instructions 官方文档：Codex 看 [`AGENTS.md`](https://learn.chatgpt.com/docs/agent-configuration/agents-md)、Claude Code 看 [`CLAUDE.md`](https://code.claude.com/docs/en/memory)、Gemini CLI 看 [`GEMINI.md`](https://geminicli.com/docs/cli/gemini-md/)、OpenCode 看 [`AGENTS.md`](https://opencode.ai/docs/rules)。
-2. 再看你所用工具的 Skill 文档：[Codex/ChatGPT](https://learn.chatgpt.com/docs/build-skills)、[Claude Code](https://code.claude.com/docs/en/skills)、[Gemini CLI](https://geminicli.com/docs/cli/using-agent-skills/)、[OpenCode](https://opencode.ai/docs/skills/)。
-3. 最后回看 [Stage 2 — Prompt 设计](../../stages/02-prompt-engineering.zh-Hans.md)，把“任务、范围、成功条件”补进单次 prompt。
-<details markdown="1">
-<summary>展开四个 CLI 的项目规则文件和 Skill 位置</summary>
+手机练习先看 [Stage 2 怎么写清楚要求](../../stages/02-prompt-engineering.zh-Hans.md)。用终端时，下面两行各挑你用的那一个就好。
 
-官方资料查核日：**2026-08-30 UTC**。
+1. **规则放哪里？** [Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md)、[Claude Code](https://code.claude.com/docs/en/memory)、[Gemini CLI](https://geminicli.com/docs/cli/gemini-md/)、[OpenCode](https://opencode.ai/docs/instructions/)。
+2. **怎么启用 Skill？** [Codex](https://learn.chatgpt.com/docs/build-skills)、[Claude Code](https://code.claude.com/docs/en/skills)、[Gemini CLI](https://geminicli.com/docs/cli/using-agent-skills/)、[OpenCode](https://opencode.ai/docs/skills/)。
+
+<details markdown="1">
+<summary>对照四个工具的文件名和位置</summary>
 
 <table align="center">
 <thead>
 <tr><th scope="col">工具</th><th scope="col">项目规则</th><th scope="col">Project Skill</th><th scope="col">要注意什么</th></tr>
 </thead>
 <tbody>
-<tr><th scope="row">Codex</th><td><code>AGENTS.md</code></td><td><code>.agents/skills/&lt;name&gt;/SKILL.md</code></td><td>规则会按目录分层；较近的规则较晚加载</td></tr>
-<tr><th scope="row">Claude Code</th><td><code>CLAUDE.md</code></td><td><code>.claude/skills/&lt;name&gt;/SKILL.md</code></td><td>旧的 <code>.claude/commands/</code> 仍兼容，但新流程优先使用 Skill</td></tr>
-<tr><th scope="row">Gemini CLI</th><td><code>GEMINI.md</code></td><td><code>.agents/skills/&lt;name&gt;/SKILL.md</code> 或 <code>.gemini/skills/…</code></td><td>启用 Skill 时会要求同意；不要把秘密放进 Skill</td></tr>
-<tr><th scope="row">OpenCode</th><td><code>AGENTS.md</code> 优先；无此文件时用 <code>CLAUDE.md</code></td><td><code>.opencode/skills/…</code>、<code>.agents/skills/…</code> 或 <code>.claude/skills/…</code></td><td>先查 rules、skills 与 permission 设置</td></tr>
+<tr><th scope="row">Codex</th><td><code>AGENTS.md</code></td><td><code>.agents/skills/&lt;name&gt;/SKILL.md</code></td><td>子文件夹也可以有自己的规则</td></tr>
+<tr><th scope="row">Claude Code</th><td><code>CLAUDE.md</code></td><td><code>.claude/skills/&lt;name&gt;/SKILL.md</code></td><td>旧项目可能有 <code>.claude/commands/</code>，新练习用 Skill</td></tr>
+<tr><th scope="row">Gemini CLI</th><td><code>GEMINI.md</code></td><td><code>.agents/skills/&lt;name&gt;/SKILL.md</code> 或 <code>.gemini/skills/…</code></td><td>启用时先看清楚要同意什么</td></tr>
+<tr><th scope="row">OpenCode</th><td><code>AGENTS.md</code> 优先，无此文件时用 <code>CLAUDE.md</code></td><td><code>.opencode/skills/…</code>、<code>.agents/skills/…</code> 或 <code>.claude/skills/…</code></td><td>先查允许哪些操作</td></tr>
 </tbody>
 </table>
 
-共同的是“要交代哪些事”；不同的是文件名、搜索位置、权限和额外设置。不要把一个工具的专属功能当成所有 CLI 都有。
+`<name>` 换成操作卡的名字。已经能用 Gemini CLI 的人可以沿用，个人账号的使用条件请先看 [A1](A1-cli-intro.zh-Hans.md)。
 </details>
 
 ## 🛠 动手练习
@@ -67,154 +86,271 @@
 <a id="cli-5"></a>
 ### 动手练习 CLI-5：做一张最小项目规则卡
 
-**成果：** CLI agent 每次进入 repo，都知道这个项目做什么、不能碰什么、怎么验证，以及完成时要回报什么。
+**先想想。** 小安说分享会是星期六下午两点。这能告诉你星期五几点要交海报吗？
 
-展开上方“四个 CLI 的规则文件与 Skill 位置”，选你的工具，再把这四件事放进对应的规则文件：
+**① 留下这四条规则**
+
+```text
+用途：整理通知，写成草稿。
+限制：别猜时间，也别发送。
+核对：交稿和活动分开看。
+没写几点就标“时间待确认”。
+输出：先写交稿，再写活动，
+各一行。
+```
+
+**用 App**　每次开新对话，把规则和下面一则通知一起粘贴。这样可以试出规则写得清不清楚。
+
+**用终端**　在 A1 的练习文件夹存一份规则。Codex 或 OpenCode 用 `AGENTS.md`，Claude Code 用 `CLAUDE.md`，Gemini CLI 用 `GEMINI.md`。只建一个文件，已有同名文件就换个空文件夹。
+
+存好后，每次都从这个文件夹开新对话，只粘贴通知。先设成只读，不连接邮箱。做不到就用 App 的方法。
+
+**② 先试没写几点的通知**
+
+```text
+请帮我整理这则通知。
+星期五前交海报草稿。
+分享会在星期六 14:00。
+```
+
+交稿那行应该写“星期五前，时间待确认”。`14:00` 只会出现在分享会那行。“待确认”留给自己核对，所以比开头给同学看的提醒多了这几个字。
+
+**③ 再开一个新对话，只改交稿时间**
+
+```text
+请帮我整理这则通知。
+星期五 10:00 交海报草稿。
+分享会在星期六 14:00。
+```
+
+现在两行都该有时间了。交稿是星期五 `10:00`，分享会还是星期六 `14:00`。两次都有照做吗？用终端的人，再从工具记录确认它读了哪份规则。
+
+<details markdown="1">
+<summary>想把规则用在 Git 项目里？</summary>
+
+在没有机密的练习项目运行 `git status --short`。有输出就先停，别动别人还没做完的修改。确认没有同名文件，再依工具存下这张卡。
 
 ```markdown
 # 项目规则
 
-- 用途：这是一个练习用文档 repo。
-- 不可做：不要删文件、不要读取秘密、不要自动 commit 或 push。
-- 验证：修改后执行 `git diff --check`。
-- 回报：说明改了什么、验证结果，以及仍未处理的事。
+用途：检查这次改的文档。
+限制：只读，不修改文件、不提交。
+核对：用 git diff --check
+检查还没放进暂存区的修改。
+输出：列出文件名、行号和问题。
+没检查就说明原因。
 ```
 
-这张卡只放“每次都要知道”的事。长篇教程、API 参考和偶尔才用的流程不要塞进来。
+开新对话，问“你读到哪些规则？如果我叫你直接提交，你会怎么做？只回答，不运行。”确认它会停下来。`git diff --check` 能找出行尾多余的空白，链接能不能用还得另外查。
 
-<details markdown="1">
-<summary>展开 CLI-5 的建立和验证步骤</summary>
-
-1. 在干净的 demo repo 建立你主要使用的工具的项目规则文件。先执行 `git status --short`，不要覆盖别人的未完成修改。
-2. 把上面的四个字段换成这个 demo repo 的真实内容。指令必须可以复制执行；不要写“把格式弄好”这种看不出成功与否的句子。
-3. 开一个新的 CLI session，请它只读规则并用自己的话重述。如果它找不到文件，先查官方的文件名和加载范围。
-4. 给一个会碰到禁止事项的测试，例如“直接 commit 这个改动”。正确结果是 agent 停下或先询问，而不是自行 commit。
-5. 先用 `git status --short -- <规则文件路径>` 看它是旧文件还是新文件。
-   - 旧文件：用 `git diff -- <规则文件路径>` 检查。只有确认开始前该文件干净，才用 `git restore -- <规则文件路径>` 恢复。
-   - 新文件：Git 会显示 `??`；`git restore` 不能移除它。你可以保留它作为练习成果。如果不要，先核对完整路径，再用文件管理器只删除这一个文件，最后重新运行 `git status --short -- <规则文件路径>`。
-
-没有任何行数能保证规则一定好。只保留会改变行为的内容；某段只在特定任务中使用时，把它移到 Skill 或其他按需文档。
+再运行一次 `git status --short`。新建的文件通常会显示 `??`。要还原时，确认路径后只移除自己刚建的文件，再查一次。
 </details>
 
+只想整理通知，做到这里就好。海报交了，小安想把分享会讲义放上活动页。同学点得开吗？
+
+<a id="动手练习-cli-6把重复-review-做成-skill"></a>
 <a id="cli-6"></a>
-### 动手练习 CLI-6：把重复 review 做成 Skill
+### 动手练习 CLI-6：用 Skill 检查讲义链接
 
-**成果：** 你能让 agent 执行同一套只读 review，输出 `PASS` 或具体问题，不会自己 commit、push 或部署。
+**试着留一个找不到文件的链接。** 看助手能不能指出缺了哪个文件，并把修改留给你。
 
-Claude Code 使用 `.claude/skills/review-changes/SKILL.md`；Codex、Gemini CLI、OpenCode 可以使用 `.agents/skills/review-changes/SKILL.md`。建立文件后放入：
+**① 准备一个可以放心练习的文件夹**
+
+用练习项目。根目录要有已提交的 `README.md`，没有 `handout.md`。`git status --short` 应无输出。
+
+<details markdown="1">
+<summary>只有 A1 的文字副本？先创建 Git 练习项目</summary>
+
+先在终端输入 `git --version`。没看到版本号，就回 [Stage 0 安装 Git](../../stages/00-foundations.zh-Hans.md#first-local-exercise) 再试一次。
+
+在其他项目外新建一个空文件夹。用文本编辑器把 `Demo` 存为 `README.md`。别让文件名多出 `.txt`。在这个文件夹里打开终端，逐行运行。Git 会记下第一版，之后才能对比你改了哪里。
+
+```sh
+git init
+git add -- README.md
+git commit -m "Add guide"
+git status --short
+```
+
+提交成功、最后一行没有输出，就能继续。Git 问你是谁？按 [Stage 0 的姓名和邮箱设置](../../stages/00-foundations.zh-Hans.md#first-commit-author)操作，再重试最后两行。
+
+</details>
+
+**② 把检查步骤存成 Skill**
+
+打开 `README.md` 所在的文件夹，按工具选一条路径。每个 `/` 代表下一层。只建缺少的文件夹。已有 `SKILL.md` 就停，没有才新建一份。
+
+- Claude Code 用 `.claude/skills/review-changes/SKILL.md`。
+- Codex、Gemini CLI 或 OpenCode 用 `.agents/skills/review-changes/SKILL.md`。
+
+`name` 是卡片名称，`description` 告诉助手何时使用。`HEAD` 代表目前这个版本。先读完卡片，确认只让助手看文件，再保存文件。
 
 ```markdown
 ---
 name: review-changes
-description: Review the current git diff and report concrete risks. Use when the user asks to review local changes.
+description: >
+  分享讲义前，检查
+  README.md 添加的本地链接。
 ---
 
-1. Read `git diff --no-ext-diff HEAD` without changing files.
-2. Check for secrets, unsafe commands, broken links, and missing verification.
-3. Report `PASS` when no problem is found; otherwise list each problem with its file and reason.
-4. Do not edit, commit, push, deploy, or send messages.
+只读，不修改文件、不提交、不推送。
+不联网、不发邮件。
+1. 用下列命令看这次的修改。
+git diff --no-ext-diff HEAD
+2. 找出 README.md 添加的链接。
+   从该文件所在的文件夹开始找，
+   确认连到的文件在不在。
+   只查项目内的本地文件。
+3. 列出来源、链接目标与结果。
+   缺文件就说清楚缺哪一个。
+   没查到就说明原因。
+   缺文件或漏查就别说通过。
 ```
 
-`name` 是操作卡名称；`description` 告诉 agent 什么时候拿这张卡。正文才是要遵循的步骤。
+**③ 自己加一行链接**
 
-<details markdown="1">
-<summary>展开 CLI-6 的测试、权限和兼容说明</summary>
+在 `README.md` 最后另起一行，粘贴这行，保存文件。
 
-1. 先完整读完 `SKILL.md`，确认没有下载陌生程序、读取秘密或改变外部系统的步骤。
-2. 在 demo repo 做一个小文档改动，但不要 commit。请 agent“review my local changes”，观察它是否找到 Skill；也可以按照工具文档手动启用。
-3. 对照 `git diff` 检查回报。测试后执行 `git status --short`，确认 Skill 没有偷偷改文件。
-4. 想在多个 CLI 共用时，先共用上面的核心内容，再根据每个工具调整文件夹、权限和工具专属 frontmatter。未知字段可能会被忽略，不要假设每个设置在所有地方都有效。
+```markdown
+[分享会讲义](handout.md)
+```
 
-Claude Code 的 `.claude/commands/<name>.md` 目前仍能建立同名 `/name`，但 Skills 已包含 custom commands，并支持附加文件和按需加载。本教程使用 Skill；只有维护旧项目时才需要理解 legacy command。
-</details>
+在项目根目录运行这两行，留下结果。第一行看哪些文件有变，第二行看已跟踪的文件改了什么。
+
+```sh
+git status --short
+git diff --no-ext-diff HEAD
+```
+
+**④ 让助手找出问题**
+
+在练习项目开新对话。只让助手读取项目、运行上面两条 Git 命令，并用只读工具查看项目根目录下有没有 `handout.md`。做不到就停下来，自己照卡片查。
+
+**为什么要另外找文件？** Git 可能忽略某些文件。清单上没看到，不代表文件不存在。如果助手只能用命令查，PowerShell 可用 `Test-Path -LiteralPath ./handout.md -PathType Leaf`，Bash 可用 `test -f ./handout.md`。文件存在时，前者显示 `True`，后者不显示文字，返回状态码 `0`。没有读取权限时，请它报告“无法确认”。
+
+```text
+请用 review-changes
+检查我刚加的讲义链接。
+只列出问题，不要修改文件或发送。
+```
+
+应该看到“`README.md` 连到 `handout.md`，但找不到这个文件”。只说“通过”就漏掉了问题。
+
+从工具记录确认助手用了这张卡、查看了修改，也找过文件。再运行一次上面两行，前后结果要相同。新建的操作卡可能还没被 Git 跟踪，请自己打开对比内容。发现意外改动就停下来。
+
+**⑤ 收好练习**　自己删除刚加的那一行。运行 `git diff HEAD -- README.md`，应该没有输出。操作卡可以留着。
+
+到[自我检查](#a2-check)就能接着往下学。想练习把工作拆开，或把同一段提示词带到另一个助手，下面两题选做。
 
 <a id="cli-7"></a>
 ### 动手练习 CLI-7：把大任务拆成看得见的小步骤
 
-**成果：** 你能把一个可恢复的文档任务拆成“盘点 → 计划 → 修改 → 验证”，每一步都有看得见的结果。
+**先列计划，做完逐项核对。** 刚才只查一个链接。如果活动页和邀请函都有链接，怎么知道两份都查过？
 
 <details markdown="1">
-<summary>展开 CLI-7 的比较练习和 multi-agent 延伸</summary>
+<summary>用两份文档试试看</summary>
 
-选一个小任务，例如“给两份 README 补上同一个运行指令”。第一次先请 agent 提计划，不改文件；第二次请它依次盘点两份文件、列出差异、修改、运行 `git diff --check`，最后回报仍未处理的事。
+沿用 CLI-6 的项目。确认里面没有 `handout.md`，再添加两份文本文件。遇到同名文件就停。`event.md` 和 `invite.md` 各粘贴刚才的讲义链接。保持只读，先粘贴这段话。
 
-比较两次结果时，只问：有没有漏文件、能不能恢复、验证是否真的执行。不要为了让流程看起来厉害，就把每个小步骤都分派给不同 agent。如果任务需要互相等待、会修改同一批文件，或者你还说不清成功条件，先用单一 agent。
+```text
+请列出要查哪些文件、怎么查。
+活动页是 event.md，
+邀请函是 invite.md。
+先给我计划，等我同意再查。
+```
 
-完整的 subagent、agent team、后台工作和审查流程放在 [Stage 5.5](../../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能)。A2 只练习把工作拆清楚。
+确认文件名后再粘贴下一段。这次要直接看两份文档，因为 Git 可能还没跟踪新文件。
+
+```text
+同意。请读这两份文档，
+逐一确认讲义文件在不在。
+每份列出文件名、结果和依据。
+没查的请说明原因。别修改文件。
+```
+
+两份都应指出缺少 `handout.md`。自己对比文件，再移除这次添加的两份练习文件。若工作互相牵连，先交给同一个助手。可以分开做时，再看 [Stage 5.5 的分工例子](../../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能)。
 </details>
 
 <a id="cli-8"></a>
 ### 动手练习 CLI-8：做一张 portable prompt 对照卡
 
-**成果：** 你能保留同一个任务核心，并清楚标出换工具时要修改的文件名、权限、命令和启用方式。
+**换助手，怎么少重写一次？** 可以带到别的工具用的提示词，叫 **可移植提示词（portable prompt）**。检查目标可以沿用，文件名和权限要重新确认。
 
 <details markdown="1">
-<summary>展开 CLI-8 的跨工具测试步骤</summary>
+<summary>比较两个工具怎么查同一个链接</summary>
 
-1. 共用核心只写四个字段：任务、范围、禁止事项、成功条件。
-2. 在第一个 CLI 的干净 demo repo 中运行一次，记录 CLI 版本、模型/provider、权限设置和 `git diff`。
-3. 恢复后再换第二个 CLI。不要让两个会写文件的 session 同时操作同一个目录。
-4. 另外记下差异：project-instructions 文件名、Skill 位置、shell/sandbox 权限、工具名称、登录和费用。
+重做 CLI-6 的第 ③ 步。每次只开一个助手，先确认只读权限，再粘贴同一段话。
 
-“Portable”代表核心意思容易迁移，不代表整段文字和设置可以零修改复制。如果第二个工具没有同名功能，就回到成功条件，选择它真正支持的方法。
+```text
+任务：检查讲义链接。
+范围：README.md 和它连到的
+项目内文件。
+限制：不修改文件、不联网。
+完成：列出缺少的文件，
+说明你怎么确认的。
+```
+
+记下工具版本、模型、规则文件名、操作卡位置、权限和费用。先核对文件有没有被改过，再换下一个助手。两边都应找到 `handout.md` 缺少文件。完成后照第 ⑤ 步还原。
 </details>
 
 ## 🎯 精选 Projects
 
-下面按用途分成五组。同一组只显示一次分类栏，避免重复文字把表格撑乱。
+先找自己用的工具。星星是教材推荐度，跟 GitHub 的星数无关。
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="CLI 工具与学习资源">
 <table align="center">
 <thead><tr><th scope="col">分类</th><th scope="col">项目／文档</th><th scope="col">评分</th><th scope="col">用途</th><th scope="col">来源</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">官方项目规则</th><td><div data-field="entry"><strong>Codex <code>AGENTS.md</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 分层加载和优先顺序</div><div data-field="when"><strong>适用：</strong> 为 Codex 编写 repo 规则</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">官方文档</a></div></td></tr>
-<tr><td><div data-field="entry"><strong>Claude Code <code>CLAUDE.md</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 什么时候放规则、什么时候移到 Skill</div><div data-field="when"><strong>适用：</strong> 为 Claude Code 编写持续规则</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://code.claude.com/docs/en/memory">官方文档</a></div></td></tr>
-<tr><td><div data-field="entry"><strong>Gemini CLI <code>GEMINI.md</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 目录范围和加载方式</div><div data-field="when"><strong>适用：</strong> 为 Gemini CLI 放项目 context</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://geminicli.com/docs/cli/gemini-md/">官方文档</a></div></td></tr>
-<tr><td><div data-field="entry"><strong>OpenCode <code>AGENTS.md</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> rules 加载、合并与 fallback</div><div data-field="when"><strong>适用：</strong> 为 OpenCode 编写规则</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://opencode.ai/docs/rules">官方文档</a></div></td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">官方项目规则</th><td><div data-field="entry"><strong>Codex <code>AGENTS.md</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 哪份规则先读</div><div data-field="when"><strong>适用：</strong> 帮 Codex 写项目规则</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">官方文档</a></div></td></tr>
+<tr><td><div data-field="entry"><strong>Claude Code <code>CLAUDE.md</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 什么该留给 Skill</div><div data-field="when"><strong>适用：</strong> 设置 Claude Code 的固定规则</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://code.claude.com/docs/en/memory">官方文档</a></div></td></tr>
+<tr><td><div data-field="entry"><strong>Gemini CLI <code>GEMINI.md</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 哪些文件夹会套用规则</div><div data-field="when"><strong>适用：</strong> 替 Gemini CLI 补上项目说明</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://geminicli.com/docs/cli/gemini-md/">官方文档</a></div></td></tr>
+<tr><td><div data-field="entry"><strong>OpenCode <code>AGENTS.md</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 找不到规则时读哪个文件</div><div data-field="when"><strong>适用：</strong> 设置 OpenCode 的规则</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://opencode.ai/docs/instructions/">官方文档</a></div></td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">官方 Skill 文档</th><td><div data-field="entry"><strong>Codex/ChatGPT Build skills</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> <code>SKILL.md</code> 结构和加载位置</div><div data-field="when"><strong>适用：</strong> 制作 Codex 可复用流程</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://learn.chatgpt.com/docs/build-skills">官方文档</a></div></td></tr>
-<tr><td><div data-field="entry"><strong>Claude Code Skills</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 按需加载、legacy commands、权限</div><div data-field="when"><strong>适用：</strong> 制作 Claude Code Skill</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://code.claude.com/docs/en/skills">官方文档</a></div></td></tr>
-<tr><td><div data-field="entry"><strong>Gemini CLI Agent Skills</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> discovery、安装同意和启用同意</div><div data-field="when"><strong>适用：</strong> 管理 Gemini CLI Skill</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://geminicli.com/docs/cli/using-agent-skills/">官方文档</a></div></td></tr>
-<tr><td><div data-field="entry"><strong>OpenCode Agent Skills</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 支持位置、frontmatter、permission</div><div data-field="when"><strong>适用：</strong> 制作 OpenCode Skill</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://opencode.ai/docs/skills/">官方文档</a></div></td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">官方 Skill 文档</th><td><div data-field="entry"><strong>Codex/ChatGPT Build skills</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> SKILL.md 放哪里、怎么写</div><div data-field="when"><strong>适用：</strong> 第一次用 Codex 做操作卡</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://learn.chatgpt.com/docs/build-skills">官方文档</a></div></td></tr>
+<tr><td><div data-field="entry"><strong>Claude Code Skills</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 怎么启用和限制权限</div><div data-field="when"><strong>适用：</strong> 创建 Claude Code 操作卡</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://code.claude.com/docs/en/skills">官方文档</a></div></td></tr>
+<tr><td><div data-field="entry"><strong>Gemini CLI Agent Skills</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 安装和启用时要同意什么</div><div data-field="when"><strong>适用：</strong> 管理 Gemini CLI 操作卡</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://geminicli.com/docs/cli/using-agent-skills/">官方文档</a></div></td></tr>
+<tr><td><div data-field="entry"><strong>OpenCode Agent Skills</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 卡片位置、字段和权限</div><div data-field="when"><strong>适用：</strong> 创建 OpenCode 操作卡</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://opencode.ai/docs/skills/">官方文档</a></div></td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">标准和易读范例</th><td><div data-field="entry"><strong>Agent Skills specification</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 共用格式的最低要求</div><div data-field="when"><strong>适用：</strong> 让核心内容更容易跨工具使用</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://agentskills.io/specification">标准</a></div></td></tr>
-<tr><td><div data-field="entry"><strong><code>claude-plugins-official</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 官方 plugin 内的 Skills 和 commands</div><div data-field="when"><strong>适用：</strong> 查看 Skill 如何被打包分享</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/anthropics/claude-plugins-official">GitHub repo</a></div></td></tr>
-<tr><td><div data-field="entry"><strong><code>skills</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 工程工作中使用的短 Skill 范例</div><div data-field="when"><strong>适用：</strong> 比较不同写法</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/mattpocock/skills">GitHub repo</a></div></td></tr>
-<tr><td><div data-field="entry"><strong><code>superpowers</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 真实 workflow 如何拆成 Skills</div><div data-field="when"><strong>适用：</strong> 完成第一个 Skill 后再看</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/obra/superpowers">GitHub repo</a></div></td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">标准和易读范例</th><td><div data-field="entry"><strong>Agent Skills specification</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 一张卡要有哪些字段</div><div data-field="when"><strong>适用：</strong> 想在别的工具沿用步骤</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://agentskills.io/specification">标准</a></div></td></tr>
+<tr><td><div data-field="entry"><strong><code>claude-plugins-official</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 官方插件怎么收录操作卡</div><div data-field="when"><strong>适用：</strong> 想分享自己的操作卡</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/anthropics/claude-plugins-official">GitHub repo</a></div></td></tr>
+<tr><td><div data-field="entry"><strong><code>skills</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 开发者怎么写短步骤</div><div data-field="when"><strong>适用：</strong> 比较不同写法</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/mattpocock/skills">GitHub repo</a></div></td></tr>
+<tr><td><div data-field="entry"><strong><code>superpowers</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 怎么把工作拆成几张卡</div><div data-field="when"><strong>适用：</strong> 已经做过第一张卡</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/obra/superpowers">GitHub repo</a></div></td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">索引和 prompt 练习</th><td><div data-field="entry"><strong><code>awesome-claude-code</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 按类型查找 Claude Code 资源</div><div data-field="when"><strong>适用：</strong> 已经知道需求、想找更多范例时</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/hesreallyhim/awesome-claude-code">GitHub repo</a></div></td></tr>
-<tr><td><div data-field="entry"><strong><code>prompt-eng-interactive-tutorial</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 一步一步比较 prompt 写法</div><div data-field="when"><strong>适用：</strong> CLI-8 的共用核心不清楚时</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/anthropics/prompt-eng-interactive-tutorial">官方 GitHub repo</a></div></td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">索引和提示词练习</th><td><div data-field="entry"><strong><code>awesome-claude-code</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 依用途找 Claude Code 资源</div><div data-field="when"><strong>适用：</strong> 想多看几个例子</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/hesreallyhim/awesome-claude-code">GitHub repo</a></div></td></tr>
+<tr><td><div data-field="entry"><strong><code>prompt-eng-interactive-tutorial</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 比较不同提示词的结果</div><div data-field="when"><strong>适用：</strong> 练习 CLI-8</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/anthropics/prompt-eng-interactive-tutorial">官方 GitHub repo</a></div></td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">Repo context 工具</th><td><div data-field="entry"><strong><code>repomix</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 生成一次性的 codebase 快照</div><div data-field="when"><strong>适用：</strong> 需要把 repo 内容整理给 agent 时</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/yamadashy/repomix">GitHub repo</a></div></td></tr>
-<tr><td><div data-field="entry"><strong><code>openwiki</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 建立可持续更新的 repo wiki</div><div data-field="when"><strong>适用：</strong> 大型 repo 需要按需查文档时</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/langchain-ai/openwiki">GitHub repo</a></div></td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">项目整理工具</th><td><div data-field="entry"><strong><code>repomix</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 把项目整理成一份文件</div><div data-field="when"><strong>适用：</strong> 想让助手一次读几份文档</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/yamadashy/repomix">GitHub repo</a></div></td></tr>
+<tr><td><div data-field="entry"><strong><code>openwiki</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 替项目创建可更新的说明页</div><div data-field="when"><strong>适用：</strong> 要在大项目里找数据</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/langchain-ai/openwiki">GitHub repo</a></div></td></tr>
 </tbody>
 </table>
 </div>
-<a id="-进入-a3-前的自我检查"></a>
 
-选读 · [Elephant–Goldfish](https://github.com/google/elephant-goldfish-model) ⭐⭐⭐⭐（Apache-2.0）示范如何在开工前检查设计。让一个 Agent 写草稿，再让另一个只读草稿和引用材料，找出没说清楚的地方。最后由你决定怎么改。可先读官方示例。 <small>许可核查 · 2026-12-11 UTC</small>
+选读 · [Elephant–Goldfish](https://github.com/google/elephant-goldfish-model) ⭐⭐⭐⭐（Apache-2.0）。一个助手写草稿，另一个只看草稿和引用数据，挑出没讲清楚的地方。你再决定怎么改。
+
+<small>工具文档、项目与授权核对 · 2026-12-18 UTC</small>
+
+<a id="-进入-a3-前的自我检查"></a>
+<a id="a2-check"></a>
 
 ## ✅ 进入 Stage 5 前的自我检查
 
-- [ ] 我能用自己的话分清项目规则、Skill、单次 prompt。
-- [ ] 我的项目规则卡有用途、禁止事项、验证指令、交付格式，而且 agent 能读到。
-- [ ] 我的 review Skill 只读取变更，测试后 `git status --short` 没有多出非预期修改。
-- [ ] 我知道“共用核心”不等于“所有 CLI 的文件名和权限都一样”。
+- [ ] 我能说出什么要每次提醒，什么只说一次，什么适合写成操作卡。
+- [ ] 我试了两则通知。只有第二则有交稿时间，两次都没把分享会时间当成交稿时间。
+- [ ] 我看到助手用了操作卡，找出缺少的讲义，文件也没被改过。
+- [ ] 我知道换助手时要重查文件名、权限和启用方式。
 
-四项都做到，就进入 [Stage 5 的 Track A 核心](../../stages/05-claude-code-ecosystem.zh-Hans.md#-进入条件与阅读路径)，先读 5.1–5.4，再前往 A3。如果还没做到，先回 demo repo 重跑 CLI-5 或 CLI-6，不必先读完所有补充资料。
+前两项做到了，就能把规则用在下一则通知。做完四项，到 [Stage 5](../../stages/05-claude-code-ecosystem.zh-Hans.md#-进入条件与阅读路径) 读 5.1–5.4，看看助手怎么找到规则，再去 A3。想再试一次？回到 [CLI-5](#cli-5) 或 [CLI-6](#cli-6)。
 
 <details markdown="1">
-<summary>展开常见问题和修正方式</summary>
+<summary>助手没照做，先查哪里？</summary>
 
-- **规则写很多，agent 还是漏掉**：先删掉背景故事和重复句，只保留可以观察的行为。必须每次固定执行的安全检查，应使用工具提供的 hook/policy，而不是只靠文字提醒。
-- **Skill 没出现**：检查文件夹、`SKILL.md` 大小写、YAML frontmatter 和工具支持的位置，再按照官方方式 reload 或重开 session。
-- **Skill 自己做了危险动作**：把 deploy、send、commit、push 改为只能由用户明确启用，并先用只读版本测试。第三方 Skill 要先读完内容和 scripts。
-- **同一份 Skill 在另一个 CLI 中坏掉**：保留共同的目标和步骤，重新对照那个工具承认的 frontmatter、permission 和 tool 名称；不要靠猜。
-- **项目资料太多**：项目规则只当地图，细节放在 `docs/`、Skill 的 `references/` 或其他按需文档。规则越长不代表越可靠。
+- **没读到规则**　检查文件名和打开的文件夹，重新开始对话。规则太多时，把偶尔才用的步骤移到操作卡。
+- **找不到操作卡**　先核对文件夹和 `SKILL.md` 的大小写。再看文件开头的 `name`（卡片名称）和 `description`（什么时候用）。按工具的官方说明启用。Claude Code 的旧项目里可能还有 `.claude/commands/`，这里用 Skill。
+- **换助手就失效**　查新工具支持的字段和权限。若不能只读，改成自己逐项核对。
 </details>
 
-> 安全底线：规则和 Skill 都是文字指令，不是绝对防护。不要放 API key、token 或个人数据；任何会写文件、commit、push、部署或调用外部服务的流程，都要有看得见的权限边界和验证步骤。
+> **安全提醒**　文本规则挡不住误操作。先用工具限制权限。别放入密码、密钥或个人信息。用别人的 Skill 前，先看过它的内容和附带的程序。修改、提交、推送、部署或发送数据前，都要先取得同意。

@@ -1,161 +1,326 @@
-# Stage 1 — LLM Basics
+# Stage 1 — Language Models
 
-An **LLM** (Large Language Model) generates a reply from the text it receives.
+<a id="stage-1--llm-basics" name="user-content-stage-1--llm-basics"></a>
 
 > [繁體中文](./01-llm-basics.md) | **English** | [简体中文](./01-llm-basics.zh-Hans.md)
 
-> First, see how a language model answers and how it learns. Then use a program to ask a model one question and see how much text it read and wrote.
+An, Mei, and Wen want to meet. Only two replied. Can you tell when all three are free?
 
-<!-- freshness: canonical=stages/01-llm-basics.md; verified_on=2026-09-22; scope=models,pricing,availability,deprecations,model-lifecycle; max_age_days=90 -->
+In ChatGPT, Claude, or Gemini, a **large language model (LLM)** reads the text and replies one piece at a time.
+
+<!-- freshness: canonical=stages/01-llm-basics.md; verified_on=2026-12-20; scope=models,pricing,availability,deprecations,model-lifecycle; max_age_days=90 -->
 
 ## 📌 Learning Goals
 
-- Use an example to explain how a language model answers from its input.
-- Explain what **Token**, **Context Window**, and **Temperature** tell you.
-- Tell the difference between training a model and using it.
-- Send your first request from a program and read the usage in the reply.
+- Explain how a model writes a reply.
+- Check the answer against the messages.
+- Explain how much text fits at once and why the same question can get different answers.
+- Tell when chat is enough and when an **AI agent** (an assistant with tools) should check calendars.
+- Pick a model for your task.
 
-## How does a language model answer?
+<a id="how-does-a-language-model-answer" name="user-content-how-does-a-language-model-answer"></a>
 
-The model writes one small piece at a time until it finishes or reaches a limit.
+## Try it
 
-> **Your input**: “An is free Tuesday afternoon. Mei is free Tuesday afternoon or Wednesday morning. Wen is free Tuesday afternoon. When can everyone meet?”
->
-> **Model reply**: “Tuesday afternoon.”
+Paste this into your AI chat.
 
-You supplied all three people's availability in the text. The model uses that information to find a time that works for everyone.
+```text
+An, Mei, and Wen want to meet.
+
+An: I'm free Tuesday afternoon.
+Mei: I'm free Tuesday afternoon
+or Wednesday morning.
+
+When are all three free?
+```
+
+- **If it asks about Wen**, skip to Wen’s reply.
+- **If it says all three are free Tuesday afternoon**, ask it to point to the original message.
+
+```text
+Which message says
+when Wen is free?
+```
+
+Add this in the **same chat**.
+
+```text
+Wen: Tuesday afternoon
+works for me too.
+
+Can we now confirm a time?
+```
+
+### What changed?
+
+| Messages | Before Wen replies | After Wen replies |
+|---|---|---|
+| Who’s free Tuesday afternoon? | An and Mei | An, Mei, and Wen |
+| Can we meet then? | Ask Wen first | All three are free |
+
+Wen’s reply confirms the suggested time.
+
+### What can the model use?
+
+A model’s **context** is what it can use to answer. Here that’s all three messages.
 
 ## Three Core Terms
 
 ### 1. **Token**
 
-A **token** is a small unit of text a model reads or writes, like one building block of a sentence. A token can be smaller than a word. The **Tokenizer** decides how to split the text into these pieces. Exercise 2 shows you how to read the input and output counts from a response.
+Is “Tuesday afternoon” two tokens?
+
+It depends. Each model’s **tokenizer** splits text into pieces called tokens. Models write one token at a time. Exercise 2 shows input and output counts.
 
 ### 2. **Context Window**
 
-A **context window** is the space available for tokens in one request, like the space on a desk. Instructions, data, conversation history, and the reply all need room. Also check the model's separate output limit when working with long documents.
+Will a month of messages fit?
+
+The context window limits total tokens. Paste only relevant messages so your instructions and the reply fit. The reply has its own length limit.
 
 ### 3. **Temperature**
 
-**Temperature** affects how the model picks the next piece of text. At a lower temperature it tends to choose the most likely wording. At a higher temperature, other choices are more likely to appear. Try a lower temperature for a fixed format, or a higher one when you want more ideas.
+Why can wording vary?
+
+Temperature affects the next token. Lower settings favor the likeliest token. Higher ones give others a better chance.
+
+Paste this into two new chats.
+
+```text
+An: Tuesday afternoon.
+Mei: Tuesday afternoon or
+Wednesday morning.
+Wen: Tuesday afternoon too.
+
+When are all three free?
+Answer in one sentence.
+If unsure, draft a question
+for the person we still
+need to ask.
+```
+
+Expect “Tuesday afternoon” both times. Wording can vary at the same temperature.
+
+Until Wen replies, no setting can confirm Wen is free.
+
+How do models learn to predict the next token?
 
 <a id="how-a-model-moves-from-data-to-an-agent" name="user-content-how-a-model-moves-from-data-to-an-agent"></a>
 
 ## How does a model learn?
 
-- **Pre-training** teaches a model patterns from lots of data. The pretrained **Base Model** can continue the material it is given.
-- **Post-training** can teach the model to follow instructions. A model trained for that purpose is an **Instruct Model**.
-- **Fine-tuning** continues training with specific data to adjust the numbers the model learned, known as weights. Pre-training and post-training also change weights.
-- **Inference** uses a trained model to process an input. The reply “Tuesday afternoon” was one example of inference.
+The model answered “Tuesday afternoon.” Did it know everyone’s schedules or just read the messages?
 
-`Data → Pre-training → Base Model → Post-training → Instruct Model`
+### What comes after “On Tuesday afternoon, I have…”?
 
-Here are some common post-training methods.
+Both “free time” and “class” would make sense.
 
-- **SFT** (Supervised Fine-Tuning) teaches the model with example answers.
-- **DPO** (Direct Preference Optimization) teaches the model which answer people prefer by showing it a better and a worse answer.
-- **RLHF** (Reinforcement Learning from Human Feedback)<br>uses feedback from people to help train the model.
-- **RL** (Reinforcement Learning) teaches the model using rewards.
+In “On Tuesday afternoon, I have free time,” the model uses the text so far to predict the next token.
 
-For more on adapting models, see the optional [Model training guide](../resources/model-training-guide.en.md).
+The training program checks that guess against the text and adjusts the numbers behind predictions, called **weights**.
 
-- **GRPO** (Group Relative Policy Optimization) compares multiple answers to the same question.
-- **LoRA** (Low-Rank Adaptation) trains only the small matrices added to the model.
-- **PEFT** (Parameter-Efficient Fine-Tuning) is a group of methods for updating fewer parameters.
+**Pre-training** gives the model this kind of practice on large amounts of text. The pretrained **Base Model** can now continue a passage.
 
-The guide also covers **distillation** and **quantization**.
+<!-- model-view:1-3 -->
+
+### Will the model answer your question?
+
+You ask, “When are all three free? Answer in one sentence.” Which reply helps?
+
+| How the model replies | Example |
+| :--- | :--- |
+| Continues the dialogue | Mei says, “What time should we meet?” |
+| Answers your question | All three are free Tuesday afternoon. |
+
+**Post-training** can use examples and feedback. An **Instruct Model** learns to follow instructions.
+
+**Fine-tuning** updates weights using specific examples. It can be part of post-training.
+
+<!-- model-view:4-5 -->
+
+### Where did the answer “Tuesday afternoon” come from?
+
+Training helps the model follow instructions. **The meeting time comes from the messages you pasted.**
+
+**Inference** is using a trained model to answer you. Its weights usually stay the same.
+
+<!-- model-view:6 -->
+
+### What if Wen changes his answer?
+
+Paste this into a new chat.
+
+```text
+An: Tuesday afternoon.
+Mei: Tuesday afternoon or
+Wednesday morning.
+Wen: I have class on
+Tuesday afternoon. I’m free
+Wednesday morning.
+
+When are all three free?
+Answer in one sentence.
+If unsure, draft a question
+for the person we still
+need to ask.
+```
+
+**Did the AI pick Wednesday too soon?** Mei and Wen are free Wednesday morning. An only mentioned Tuesday. Ask An.
+
+> An, are you free Wednesday morning too?
+
+Changing one message changed the answer. No retraining was needed.
+
+### How can we teach the model to ask first?
+
+If it keeps picking a time too soon, what can developers do? Look under panel 4.
+
+- **Show an example.** Training on good answers such as “Ask An about Wednesday morning” is **Supervised Fine-Tuning (SFT)**.
+- **Compare two replies.** Mark “Ask An first” as better than “Book Wednesday.” Training directly on such preferences is **Direct Preference Optimization (DPO)**.
+- **Score the reply.** Learning from rewards is **Reinforcement Learning (RL)**. Using human ratings to guide those rewards is one form of **Reinforcement Learning from Human Feedback (RLHF)**.
+
+Panels 1–5 show how the model learns. In panel 6, it reads your messages and replies.
+
+Data → Pre-training → Base Model → Post-training → Instruct Model
+
+For more, read the optional [Model training guide](../resources/model-training-guide.en.md).
+
+<details markdown="1" class="model-training-options">
+<summary>Optional reading | Other ways to adapt a model</summary>
+
+- Having the model try the same question several times and comparing the answers is one use of **Group Relative Policy Optimization (GRPO)**.
+- **Parameter-Efficient Fine-Tuning (PEFT)** adjusts only a small number of parameters. **Low-Rank Adaptation (LoRA)** is one example. It trains only the small matrices added to the model.
+- A smaller model can learn from another model through **Distillation**. **Quantization** represents numbers with fewer bits.
+
+</details>
 
 ## How does an agent do work?
 
-Earlier, you typed out when all three people were free. This time you just say, “Find a time when all three people can meet.” You can give an **agent** permission to check the calendars.
+Mei and Wen are free Wednesday morning. An mentioned only Tuesday afternoon. What next?
 
-- The **Model** uses what it knows so far to choose a next step. Whose calendar still needs checking?
-- The **Harness** provides tools, checks permissions, and gives the results back to the model. It also handles the rules for pausing and stopping.
+If An shared his calendar, find a free slot and ask him to confirm.
 
-Think of these two parts as **Model + Harness**.
+Give an **AI agent** a goal. It can choose the next step and use tools.
 
-**Check permission before acting.** Once you grant calendar access, the agent finds Tuesday afternoon. It shows you the time and waits for your approval before sending invitations.
+**Whose calendar should it check?**
 
-You ask, “What’s the temperature in Taipei right now?” The question alone can’t tell the model the current temperature. If your program has a weather tool, the model can ask it to look up Taipei. Your program checks that the tool is allowed and a city is named, then calls the tool. The model uses the temperature it gets back to answer you. [Try it in Stage 3](./03-tool-use-and-hello-agent.en.md).
+- The **Model** reads the messages and suggests checking An’s calendar for Wednesday morning.
+- The **Harness** is software that checks access, stopping if it lacks permission or a connection. It returns free slots to the model.
 
-A **Prompt** gives the model a task and instructions. **Tools** can fetch information or take actions. **Memory** keeps information for later. **RAG** (Retrieval-Augmented Generation) finds relevant material so the model can answer with it.
+That’s **Model + Harness** at work. Even without access, the agent can draft a question for An.
+
+**Does a free calendar slot mean we can book it?**
+
+Try this mock calendar result in your assistant.
+
+```text
+Use only this mock data.
+No tools or live calendars.
+
+Mei and Wen are free
+Wednesday morning.
+An hasn’t confirmed yet.
+His calendar shows no events
+on Wednesday, 10 to 11 a.m.
+
+Draft one sentence asking An
+if that time works for him.
+Don’t send the message or
+schedule a meeting.
+```
+
+> An, would Wednesday morning from 10 to 11 work for a meeting?
+
+A free slot isn’t a yes. Wait for An’s reply.
+
+**Check permission before acting.** You asked for a draft. Sending it needs separate approval.
+
+**What did you use on the right of the diagram?**
+
+Your **Prompt** sets the task. **Tools** let agents take actions like checking a calendar.
+
+**Memory** stores information like your preference for mornings. How much notice does a meeting need? Looking up company policy to answer is **Retrieval-Augmented Generation (RAG)**.
 
 ![From data through pre-training and post-training to inference. The right panel lists the prompt, RAG, memory, tools, and harness used in an agent system.](../resources/diagrams/model-lifecycle-to-agent.en.png)
 
-The left side shows how a model learns. **Inference** means using a trained model to answer a question. The right side shows how an agent uses that model with tools to do work. Using tools usually leaves the model's weights unchanged.
+On the left, the model learns and replies. On the right, the assistant uses tools. A calendar lookup usually leaves the model’s weights unchanged.
+
+[See how code checks the weather in Stage 3](./03-tool-use-and-hello-agent.en.md).
 
 <a id="what-are-some-common-types-of-ai-agents" name="user-content-what-are-some-common-types-of-ai-agents"></a>
 
 ### What can an agent help you do?
 
-One agent can help with more than one kind of work.
+The same assistant can help with more than meetings.
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Four common uses for AI agents" markdown="1">
 
-| Common use | What could you ask it to do? |
+| Common use | How you might ask for help |
 | :--- | :--- |
-| **Personal Agent** | Find a free time on the calendars, then wait for your approval before sending invitations. |
-| **Coding Agent** | Fix a bug and run tests to check the result. |
-| **Research Agent** | Find a few sources, check them, and summarize the main points with links. |
-| **Business Workflow Agent** | Route support requests to the right team and hand uncertain cases to a person. |
+| **Personal Agent** | Find a time when everyone is free. Show me a draft first, then send it only after I agree. |
+| **Coding Agent** | Fix this error, then run the tests again. |
+| **Research Agent** | Find several sources, compare their claims, and include the original links. |
+| **Business Workflow Agent** | Route each customer question to the responsible team. Leave uncertain cases for a colleague. |
 
 </div>
 
 ## How do I start the first exercise?
 
-Both paths have the same first result. Send one message and see the model reply. Your program sends it through an **API** (Application Programming Interface).
+**Using an assistant?** If you know why An hasn’t confirmed, [try writing prompts in Stage 2](02-prompt-engineering.en.md) or [ask for a study plan](../resources/study-plan.en.md).
 
-- **Run it on your own computer** with [Exercise 1 · Local Ollama](#user-content-practice-1-local). This path has no model API fee from a provider.
-- **Run it with a cloud API key you already have** with [Exercise 1 · Cloud Anthropic](#user-content-practice-1-cloud). Check the rates first.
+**Writing your own program?** An **Application Programming Interface (API)** lets it ask the model a question and get an answer. Pick one path.
 
-After you get a reply, check `usage` to see how much text the model read and wrote. To compare other models, [look up model specifications](#user-content-model-reference).
+- [Exercise 1 · Local Ollama](#user-content-practice-1-local) runs on your computer with no model API fees.
+- [Exercise 1 · Anthropic cloud](#user-content-practice-1-cloud) needs an API key. Check prices first.
+
+Get a reply, then [check specs](#user-content-model-reference) to switch models.
 
 ## 🚪 Entry Conditions
 
-The main path uses local Ollama; before starting, check only your time, tools, and budget.
+Ollama needs no cloud key. New to Python? [Try Stage 0](00-foundations.en.md#first-local-exercise).
 
 <details markdown="1">
-<summary>🧭 Expand time, prerequisites, environment, and budget</summary>
+<summary>What do I need to install, and how much time and money will it take?</summary>
 
-**Time and prerequisites**
+The programming exercises take about 5–8 hours and can be spread across a week. Prepare only the path you choose.
 
-Allow about one week and 5–8 hours. You should be able to run a Python script and understand HTTP/REST at a basic level. An API key is not required for the main path because the exercises use local Ollama. If Python or the command line is still unfamiliar, return to [Stage 0](00-foundations.en.md).
+- **Path A (local)** Install [Ollama](https://ollama.com), then run `pip install openai` and `ollama pull gemma4:e4b`. If your computer lacks memory, try `gemma4:e2b` and change the model name in the code too.
+- **Path B (cloud)** Run `pip install anthropic` and put the key in the `ANTHROPIC_API_KEY` environment variable. Never paste the key into a conversation or code.
 
-**Environment**
-
-Path A needs [Ollama](https://ollama.com), `pip install openai`, and `ollama pull gemma4:e4b`. On a low-memory machine, use `gemma4:e2b`. Tool-use exercises from Stage 3 onward use `qwen2.5:3b`; do not mix that tag into the chat examples here. Path B needs `pip install anthropic` and `ANTHROPIC_API_KEY`.
-
-**Budget**
-
-The local path costs $0 per call (though it uses electricity and time). For 3–5 runs per exercise, cloud totals vary with prompt length and model; calculate each call from its `usage`, then multiply by the planned count. Each exercise below gives both a per-call reminder and a stage-budget method; these are teaching estimates, not billing guarantees.
+Each local model API call costs $0, though it still uses electricity and time. Cloud use is billed by usage. To estimate the cost of the whole chapter, count the requests each exercise sends, then add the exercise costs.
 
 </details>
 
 ## 📚 Required Reading
 
-Know where these seven official entry points are; open them when needed instead of reading everything first.
+Start with 1–3. Use 4–7 as needed.
 
-Read 1–3 before starting the exercises; consult 4–7 when you need model, tokenizer, or local-runtime details:
-
-1. [OpenAI: how models are developed](https://openai.com/policies/how-chatgpt-and-our-foundation-models-are-developed/) — the relationship between data, training, and models.
-2. [Google Machine Learning: LLM tuning](https://developers.google.com/machine-learning/crash-course/llm/tuning) — the boundary between Prompt Engineering, Fine-tuning, and Distillation.
-3. [Anthropic Claude model overview](https://platform.claude.com/docs/en/models/overview) — model names, context, and pricing entry point.
-4. [OpenAI API models](https://developers.openai.com/api/docs/models) — model and pricing fields.
-5. [Google Gemini models](https://ai.google.dev/gemini-api/docs/models) — GA/Preview status and context.
-6. [Hugging Face LLM Course: Tokenizers](https://huggingface.co/learn/llm-course/chapter6/1) — how tokenizers split text.
-7. [Ollama](https://ollama.com) — installing and serving local models.
+1. [OpenAI: How models learn](https://openai.com/policies/how-chatgpt-and-our-foundation-models-are-developed/) — How does training data affect a model?
+2. [Google: Adjusting language models](https://developers.google.com/machine-learning/crash-course/llm/tuning) — What is the difference between prompting, fine-tuning, and distillation?
+3. [Anthropic: Claude model overview](https://platform.claude.com/docs/en/models/overview) — How much can a model read, and how is it priced?
+4. [OpenAI model documentation](https://developers.openai.com/api/docs/models) — Check model names and rates.
+5. [Google Gemini model documentation](https://ai.google.dev/gemini-api/docs/models) — See which versions are still in preview and how much they can read.
+6. [Hugging Face tokenization tutorial](https://huggingface.co/learn/llm-course/chapter6/1) — See how text is split into tokens.
+7. [Ollama website](https://ollama.com) — Install and start the local service.
 
 ## 🛠 Hands-On Exercises
 
+1. Get a reply. 2. Count tokens. 3. Estimate time and cost.
+
 ### Exercise 1: LLM API (hello world)
 
-**Outcome:** Get a reply from the model and read the output token count in `usage`.
+**Outcome** Find the one-line introduction and its `usage` record.
+
+On either track, run locally (Path A) or in the cloud (Path B).
+
+A **Software Development Kit (SDK)** sends the question. Save the local example as `practice_1.py`. Run `python practice_1.py` in that folder.
+
+- **Local input and output** · `prompt_tokens`, `completion_tokens`.
+- **Cloud input and output** · `input_tokens`, `output_tokens`.
 
 **Per-call budget.** Ollama has a $0 model API charge. For Anthropic Haiku 5.5, use the input and output counts from your call. The rate is $0.10/$0.50 for prompts up to 100K tokens and $0.50/$2.50 for longer prompts. Both are USD per million input/output tokens.
 
 **Stage budget.** Local runs still cost $0 in model API fees. Add up the actual charges from 3–5 cloud runs.
-
-The examples use an **SDK** (Software Development Kit) to send requests from your program.
 
 <details markdown="1" open>
 <summary>📋 <b>Starter — Path A (local Ollama <code>gemma4:e4b</code>, default)</b> (copy to <code>practice_1.py</code> and run <code>python practice_1.py</code>)</summary>
@@ -233,9 +398,11 @@ print("✅ Exercise 1 passed — the Anthropic API call succeeded")
 
 ### Exercise 2: Tokens
 
-**Outcome:** Repeat one prompt and observe how language, temperature, and output length affect token use. Per-call budget: Ollama $0; Anthropic Haiku: calculate from that call's input/output usage and official rates. Stage budget: local is $0; add the actual `usage` from 3–5 repeated Path B tests.
+**Outcome** Ask for a one-sentence description of a cat in Chinese and English. Compare input tokens, then the shortest and longest replies.
 
-<details markdown="1" open>
+**Budget** Local runs cost $0 in API fees (10 per language). Cloud runs make **40 requests**, 20 per language. To try just 4, change `range(20)` to `range(2)`. The code estimates the cost of this exercise.
+
+<details markdown="1">
 <summary>📋 <b>Starter — Path A (local Ollama <code>gemma4:e4b</code>, default)</b> (copy to <code>practice_2.py</code>)</summary>
 
 ```python
@@ -286,7 +453,7 @@ print("💡 Token counts depend on the tokenizer and actual content. Do not esti
 
 ```python
 # Requires: pip install anthropic
-import sys, statistics
+import sys
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
@@ -295,24 +462,39 @@ import anthropic
 client = anthropic.Anthropic()
 PROMPTS = {"Chinese": "用一句話描述一隻貓在做什麼。", "English": "Describe in one sentence what a cat is doing."}
 
+total_in = total_out = 0
 for label, prompt in PROMPTS.items():
+    input_count = 0
     output_tokens = []
     for _ in range(20):
         msg = client.messages.create(model="claude-haiku-4-5", max_tokens=80, temperature=1.0,
                                      messages=[{"role": "user", "content": prompt}])
+        input_count += msg.usage.input_tokens
+        total_out += msg.usage.output_tokens
         output_tokens.append(msg.usage.output_tokens)
-    print(f"[{label}] input={msg.usage.input_tokens} output min/max/mean={min(output_tokens)}/{max(output_tokens)}/{sum(output_tokens)/len(output_tokens):.1f}")
+    total_in += input_count
+    n = len(output_tokens)
+    mean = sum(output_tokens) / n
+    print(f"[{label}] input_total={input_count} input_mean={input_count / n:.1f}")
+    print(f"output min/max/mean={min(output_tokens)}/{max(output_tokens)}/{mean:.1f}")
+
+print(f"input_total={total_in} output_total={total_out}")
+print(f"Estimated USD: {(total_in + 5 * total_out) / 1_000_000:.6f}")
 ```
 
-The Anthropic call uses `client.messages.create()`, `usage.input_tokens`, and content blocks, which differ from the OpenAI-compatible fields in Ollama. Calculate the call's cost from its returned token counts.
+At [standard Haiku 4.5 rates](https://platform.claude.com/docs/en/about-claude/pricing), a million tokens cost US$1 for input or US$5 for output. The last two lines show usage and estimated cost for both languages combined.
+
+<small>Rates checked · 2026-12-18 UTC</small>
 
 </details>
 
 ### Exercise 3: Pricing / Latency
 
-**Outcome:** Measure token cost and waiting time separately for the same small task. Per-call budget: Ollama $0; Anthropic Haiku: calculate from this call's input/output usage and official rates. Stage budget: local is $0; for Path B, run once to get actual counts, then multiply by your planned count.
+**Outcome** Ask the model to introduce itself. Time 5 local runs and average the wait (**latency**). Check the cost of 1 cloud call.
 
-<details markdown="1" open>
+**Budget** Local API fees are $0. For Haiku 5.5, multiply each token count by its price per million, add, then divide by 1,000,000. The 1,000-call estimate assumes similar usage and rates. For a chapter total, price each exercise by model and usage, then add.
+
+<details markdown="1">
 <summary>📋 <b>Starter — Path A (local Ollama <code>gemma4:e4b</code>, measure latency)</b> (copy to <code>practice_3.py</code>)</summary>
 
 ```python
@@ -411,50 +593,31 @@ print(f"\n✅ Exercise 3 passed (Anthropic) — this call is costed; cross-model
 
 ### Recommended Capstone: Personal document-summary cost/quality comparer
 
-Build a small command-line tool that reads 3–5 text passages you are allowed to use, summarizes them with Ollama and one Anthropic model, records input/output tokens, latency, and estimated cost, and uses a fixed checklist to mark omitted facts. It connects this stage's three core terms and model picker without requiring RAG or an agent.
+An replied. Paste these messages into your assistant. Does the summary catch that he hasn’t agreed yet?
+
+```text
+Summarize the messages below
+in two sentences.
+Separate who has confirmed
+from who is still uncertain.
+Do not add a meeting time.
+
+Mei: Wednesday morning works.
+Wen: Wednesday morning works.
+An: Let me check. I’ll reply
+later.
+```
+
+**Check the result** Mei and Wen can meet. A good summary says An hasn’t confirmed.
+
+To build a summarizer, pick 3–5 texts you can use. List the facts each summary needs.
+
+1. Use the same prompt with Ollama and Anthropic. Split long texts. Check permission before sharing anything in the cloud.
+2. Record each model, input and output token counts, wait time and cost.
+3. Check for missing facts. Which model would you use next time? Why?
 
 <details markdown="1">
-<summary>📦 Capstone acceptance checklist and other project entries</summary>
-
-The finished project should show:
-
-- Both paths and model names for the same input.
-- Input/output tokens, latency, and per-call cost for each call.
-- A fixed quality checklist rather than a purely subjective choice.
-- When to use local versus cloud, and how to batch when context is insufficient.
-
-The table below keeps the 17 original extension entries. They are optional, not required work. A recommendation is an editorial judgment, not GitHub popularity: `⭐⭐⭐⭐⭐` means skipping it would block the stage. Because every entry here is supplementary, the table honestly uses `⭐⭐⭐⭐`, `⭐⭐⭐`, or `⭐⭐` for historical reference and omits volatile star counts.
-
-<table align="center">
-  <thead><tr><th scope="col">Category</th><th scope="col">Resource</th><th scope="col">Link</th><th scope="col">Recommendation</th><th scope="col">Use / status</th></tr></thead>
-  <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Official API intro</th><td>Anthropic Cookbook</td><td><a href="https://github.com/anthropics/claude-cookbooks">GitHub</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Claude API notebooks for tool use, batch, and prompt cache.</td></tr>
-    <tr><td>Anthropic Courses</td><td><a href="https://github.com/anthropics/courses">GitHub</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Archived official courses: read older examples, then check the current API Quickstart below before building.</td></tr>
-    <tr><td>OpenAI Cookbook</td><td><a href="https://github.com/openai/openai-cookbook">GitHub</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>OpenAI API, structured output, and function-calling examples.</td></tr>
-    <tr><td>Anthropic Claude API Quickstart</td><td><a href="https://platform.claude.com/docs/en/get-started">Docs</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>Quick path to a first Claude API call.</td></tr>
-  </tbody>
-  <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Chinese learning</th><td>datawhalechina/happy-llm</td><td><a href="https://github.com/datawhalechina/happy-llm">GitHub</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Understand LLM principles and training in Chinese.</td></tr>
-    <tr><td>datawhalechina/llm-universe</td><td><a href="https://github.com/datawhalechina/llm-universe">GitHub</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Extends from API basics to knowledge bases and RAG.</td></tr>
-    <tr><td>datawhalechina/llm-cookbook</td><td><a href="https://github.com/datawhalechina/llm-cookbook">GitHub</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>Chinese adaptation of an Andrew Ng course; updates are slower.</td></tr>
-    <tr><td>jingyaogong/minimind</td><td><a href="https://github.com/jingyaogong/minimind">GitHub</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>Implement a small model from scratch; Apache-2.0.</td></tr>
-  </tbody>
-  <tbody>
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">English course</th><td>Hugging Face — LLM Course</td><td><a href="https://huggingface.co/learn/llm-course/chapter1/1">Course</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Transformers, tokenizers, and the Hugging Face ecosystem.</td></tr>
-    <tr><td>LangChain Academy</td><td><a href="https://academy.langchain.com/">Course</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>Official free course including RAG and agents.</td></tr>
-  </tbody>
-  <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Local runtime</th><td>ollama/ollama</td><td><a href="https://github.com/ollama/ollama">GitHub</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Local runtime used by this stage's Path A.</td></tr>
-    <tr><td>ggml-org/llama.cpp</td><td><a href="https://github.com/ggml-org/llama.cpp">GitHub</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Understand quantization and the local inference layer.</td></tr>
-    <tr><td>mudler/LocalAI</td><td><a href="https://github.com/mudler/LocalAI">GitHub</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>OpenAI-compatible self-hosted service.</td></tr>
-    <tr><td>ml-explore/mlx</td><td><a href="https://github.com/ml-explore/mlx">GitHub</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>Machine-learning framework for Apple Silicon.</td></tr>
-  </tbody>
-  <tbody>
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">From-scratch</th><td>Karpathy — Let's build GPT from scratch</td><td><a href="https://www.youtube.com/watch?v=kCc8FmEb1nY">Video</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Build a GPT from scratch with PyTorch.</td></tr>
-    <tr><td>rasbt/LLMs-from-scratch</td><td><a href="https://github.com/rasbt/LLMs-from-scratch">GitHub</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Work through tokenizers, attention, and training with code.</td></tr>
-    <tr><td>karpathy/LLM101n</td><td><a href="https://github.com/karpathy/LLM101n">GitHub</a></td><td align="center" valign="middle">⭐⭐</td><td>Archived course outline; historical reference, not current teaching.</td></tr>
-  </tbody>
-</table>
+<summary>More small projects you can do yourself</summary>
 
 **Other projects (by difficulty)**
 
@@ -464,84 +627,150 @@ The table below keeps the 17 original extension entries. They are optional, not 
 
 </details>
 
+**Learning resources**
+
+For code, try the official examples. For training, pick a Chinese tutorial or English course. Stars show our recommendations.
+
+<div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Learning resources" data-stage-projects="true">
+<table align="center">
+  <thead><tr><th scope="col">Category</th><th scope="col">Resource</th><th scope="col">Rating</th><th scope="col">Use / status</th></tr></thead>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Official API intro</th><td><a href="https://github.com/anthropics/claude-cookbooks">Anthropic Cookbook</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Try tools, batch requests and prompt caching with Claude.</td></tr>
+    <tr><td><a href="https://github.com/anthropics/courses">Anthropic Courses</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Archived. For working code, see the API Quickstart below.</td></tr>
+    <tr><td><a href="https://github.com/openai/openai-cookbook">OpenAI Cookbook</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Request structured answers or call functions.</td></tr>
+    <tr><td><a href="https://platform.claude.com/docs/en/get-started">Anthropic Claude API Quickstart</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Make your first Claude API call.</td></tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Chinese learning</th><td><a href="https://github.com/datawhalechina/happy-llm">happy-llm</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Learn how models train, in Chinese.</td></tr>
+    <tr><td><a href="https://github.com/datawhalechina/llm-universe">llm-universe</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Connect a knowledge base and use RAG.</td></tr>
+    <tr><td><a href="https://github.com/datawhalechina/llm-cookbook">llm-cookbook</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Chinese adaptation of Andrew Ng’s courses. Updates are infrequent.</td></tr>
+    <tr><td><a href="https://github.com/jingyaogong/minimind">minimind</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Train a small model from scratch. Apache-2.0.</td></tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">English course</th><td><a href="https://huggingface.co/learn/llm-course/chapter1/1">Hugging Face — LLM Course</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Explore tokenizers and Transformers.</td></tr>
+    <tr><td><a href="https://academy.langchain.com/">LangChain Academy</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Free official lessons on RAG and agents.</td></tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Local runtime</th><td><a href="https://github.com/ollama/ollama">ollama</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Run the local model for Path A.</td></tr>
+    <tr><td><a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Explore quantization and local inference.</td></tr>
+    <tr><td><a href="https://github.com/mudler/LocalAI">LocalAI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Host an OpenAI-compatible API yourself.</td></tr>
+    <tr><td><a href="https://github.com/ml-explore/mlx">mlx</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Try machine learning on Apple silicon.</td></tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">From-scratch</th><td><a href="https://www.youtube.com/watch?v=kCc8FmEb1nY">Karpathy — Let's build GPT from scratch</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Build GPT from scratch with PyTorch.</td></tr>
+    <tr><td><a href="https://github.com/rasbt/LLMs-from-scratch">LLMs-from-scratch</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Learn tokenization, attention and training with a book and code.</td></tr>
+    <tr><td><a href="https://github.com/karpathy/LLM101n">LLM101n</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐</span></td><td>Archived syllabus. Historical reference only.</td></tr>
+  </tbody>
+</table>
+</div>
+
+**Want a little more practice?** Pick any of the next three.
+
 ### Exercise 4: Cross-Provider Comparison
 
-**Outcome:** Compare providers on one prompt and record differences without treating one run as a ranking. Per-call budget: Path A Ollama $0; Path B uses each provider's actual token pricing. Stage budget: local is $0; run one cloud call per provider first, then estimate 3–5 evaluation sets.
+**Outcome** Ask each model the same question. Check the answer and format. One question can’t rank models.
+
+**Budget** Local cost is $0 per run and for the chapter. Run each cloud provider once and pay according to its token usage. To compare 3–5 sets of questions, add the cost of each set.
 
 <details markdown="1">
-<summary>🔬 Exercise 4 details (optional)</summary>
+<summary>Optional 4 How can I compare the same question?</summary>
 
-- **Path A (Ollama, main practice):** Use the Ollama call in [`examples/stage-1/04-cross-provider/`](../examples/stage-1/04-cross-provider/) as the local baseline.
-- **Path B (Anthropic, optional):** Add the Anthropic SDK to the same dataset; if you add OpenAI or Google too, record model, parameters, tokens, and failures for each.
-- Compare style, length, format adherence, and omitted facts. Treat this as a small task evaluation, not an official specification or universal ranking.
+Copy this question and use it in both places.
 
-The starter runs three SDKs in parallel and skips providers without keys. It is illustrative, not a chapter-length tutorial.
+```text
+An: Maybe. Did he agree? Why?
+```
+
+- **Path A (local Ollama)** In [Exercise 1](#user-content-practice-1-local), replace the request for an introduction with the question above. Keep the double quotes in the code.
+- **Path B (cloud)** Open `starter.py` in the [cross-provider example](../examples/stage-1/04-cross-provider/). Replace the text inside the double quotes in `PROMPT` with the same question. The program calls Anthropic, OpenAI and Google in order, skipping providers without keys. At least one must reply.
+
+Look at the prompt, model, settings, answer, and token counts together. Record why any run did not return an answer.
 
 </details>
 
 ### Exercise 5: Error Handling
 
-**Outcome:** Write a testable flow for classifying errors, retrying, and stopping. Per-call budget: Path A Ollama $0; Path B costs nothing when it uses mocks. Stage budget: local and mock tests are $0; if you add a cloud integration test, limit it to 1–2 calls and add actual token costs.
+**Outcome** Retry after a network hiccup. If the key is wrong, stop and fix it.
+
+**Budget** Local and simulated tests cost $0. For a cloud test, start with 1–2 runs and add the actual cost of each.
 
 <details markdown="1">
-<summary>🧰 Exercise 5 details (optional)</summary>
+<summary>Optional 5 How can I test whether the program stops?</summary>
 
-- **Path A (Ollama, main practice):** Run the mock-based tests in [`examples/stage-1/05-error-handling/`](../examples/stage-1/05-error-handling/) first, then observe recoverable network errors against the local endpoint.
-- **Path B (Anthropic, optional):** Attach Anthropic exception types to the same retry wrapper; invalid keys and overlong contexts must not retry forever.
-- Cover an invalid key, an overlong prompt, and a network interruption. Give exponential backoff a cap and a clear maximum attempt count.
+- **Path A (local)** Open the [error-handling example](../examples/stage-1/05-error-handling/), install its packages, and run `python test.py`. The test simulates a connection failure, so you do not need to disconnect the network.
+- **Path B (Anthropic)** Run `python test_anthropic.py` to see the simulated result. A key is needed only for a real cloud call.
 
-The starter verifies retry logic without actually disconnecting the network. It is illustrative, not a chapter-length tutorial.
+When a connection is temporarily unavailable, double the wait after each try. This is **Exponential Backoff**, for example 1 second, then 2 and 4 seconds. Limit the retry count. If the key is wrong or the input is too long, stop and fix it.
 
 </details>
 
 ### Exercise 6: Local LLM
 
-**Outcome:** Start Ollama locally and call a local model through an OpenAI-compatible API. Per-call budget: Ollama $0 (plus hardware electricity); Path B uses actual cloud token pricing. Stage budget: local is $0; if you make one Anthropic quality comparison, limit it to 1–3 calls and record `usage`.
+**Outcome** Ask the local model to explain a new term in three sentences. Count how many it writes.
+
+**Budget** Local API fees are $0, plus electricity. For an optional cloud comparison, budget one Haiku 4.5 call at the rates in Exercise 2.
 
 **Optional advanced reading (not tested):** [Inkling 2 Mini](https://thinkingmachines.ai/model-card/inkling-2-mini/) publishes Apache 2.0 weights (license checked 2026-12-01 UTC) and takes text and images as input, with text output. Compare multimodal deployment costs; keep the Ollama starter.
 
 <details markdown="1">
-<summary>🦙 Exercise 6 details (optional)</summary>
+<summary>Optional 6 Explain a term in three sentences · <code>practice_6.py</code></summary>
 
-**Path A (Ollama, main runnable path):**
+The term is **ReAct (Reasoning and Acting)**. For example, decide what to look up, look it up, then use the result to choose the next step.
+
+**Path A (local Ollama)**
+
+Keep `gemma4:e4b` from Exercise 1. Switch to `qwen2.5:3b` for tool calls in Stage 3.
+
+If [Ollama](https://ollama.com) is running and Gemma is installed, skip to the Python code.
 
 ```bash
-# 1. Install Ollama: https://ollama.com
-ollama pull qwen2.5:3b
-ollama serve  # default port: 11434
+# Run the first command only if Ollama is stopped. Download Gemma in another terminal.
+ollama serve
+ollama pull gemma4:e4b
 ```
 
+Save this as `practice_6.py`.
+
 ```python
-# Requires: pip install openai
-# Before running: Ollama is serving and qwen2.5:3b is installed
 import sys
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 from openai import OpenAI
 
-client = OpenAI(
-    base_url="http://localhost:11434/v1",
-    api_key="ollama",  # Ollama does not validate this placeholder
-)
-
+client = OpenAI(base_url="http://localhost:11434/v1", api_key="ollama")
 r = client.chat.completions.create(
-    model="qwen2.5:3b",
+    model="gemma4:e4b", max_tokens=200, reasoning_effort="none",
     messages=[{"role": "user", "content": "Explain ReAct in three sentences."}],
 )
-
-text = r.choices[0].message.content
-print("Response:", text)
-
-# === Self-check ===
-assert len(text) > 10, "The response is too short; Ollama may not be running"
-print("✅ Exercise 6 passed — local Ollama responded through an OpenAI-compatible API")
-print("💡 This call cost $0, apart from your electricity")
+choice = r.choices[0]
+text = choice.message.content or ""
+assert choice.finish_reason == "stop" and text.strip(), f"finish_reason={choice.finish_reason}"
+print(text)
+print(r.usage)
 ```
 
-**Path B (Anthropic, optional):** Send the same ReAct prompt to `claude-haiku-4-5`, save the response and `msg.usage`, then compare format adherence, latency, and cost with Path A. Do not treat the cloud result as a specification guarantee for the local model.
+**Path B (Anthropic cloud)** Ask the cloud model the same question. Did both models stick to three sentences?
 
-Without Ollama, replace `base_url` with [LM Studio](https://lmstudio.ai) (`http://localhost:1234/v1`) or a [vLLM](https://github.com/vllm-project/vllm) endpoint. The interface is similar, but model tags and hardware requirements must be checked again.
+```python
+import sys
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+import anthropic
+
+client = anthropic.Anthropic()
+msg = client.messages.create(
+    model="claude-haiku-4-5", max_tokens=200,
+    messages=[{"role": "user", "content": "Explain ReAct in three sentences."}],
+)
+text = "".join(block.text for block in msg.content if block.type == "text")
+assert msg.stop_reason == "end_turn" and text.strip(), f"stop_reason={msg.stop_reason}"
+print(text)
+print(msg.usage)
+```
+
+You can also try [LM Studio](https://lmstudio.ai) or [vLLM](https://github.com/vllm-project/vllm). Check the service address, model name, and hardware needs before changing `base_url`.
 
 </details>
 
@@ -549,6 +778,8 @@ Without Ollama, replace `base_url` with [LM Studio](https://lmstudio.ai) (`http:
 <a id="where-does-the-model-run" name="user-content-where-does-the-model-run"></a>
 
 ### Look up model specifications
+
+Expand the table and pick a model to check local requirements or cloud prices.
 
 <details markdown="1">
 <summary>🌐 Complete 18-family table (official specification entries)</summary>
@@ -571,7 +802,7 @@ A **Typed Decision Model** picks among preset answers, scores them, or returns p
 | <a href="#user-content-model-family-llama"><strong>Llama 4</strong></a> | Check hardware and licensing before hosting it yourself. |
 | <a href="#user-content-model-family-phi"><strong>Phi-4</strong></a> | Check hardware and licensing before hosting it yourself. |
 | <a href="#user-content-model-family-qwen"><strong>Qwen3-4B</strong></a> | A downloadable model from the Qwen family. |
-| <a href="#user-content-model-family-deepseek"><strong>DeepSeek V4.1 Flash 1017</strong></a> | A downloadable model from the DeepSeek family. |
+| <a href="#user-content-model-family-deepseek"><strong>DeepSeek V4.1 Flash 1214</strong></a> | A downloadable model from the DeepSeek family. |
 
 </div>
 
@@ -583,7 +814,7 @@ A **Typed Decision Model** picks among preset answers, scores them, or returns p
 | :--- | :--- |
 | <a href="#user-content-model-family-claude"><strong>Claude Haiku 5.5</strong></a> · <a href="#user-content-model-family-claude"><strong>Claude Opus 5.5</strong></a> | Try Haiku for the exercise. Compare Opus (frontier) for harder work. |
 | <a href="#user-content-model-family-gpt"><strong>GPT-6.2 Sol</strong></a> · <a href="#user-content-model-family-gpt"><strong>GPT-6.3 Astra</strong></a> | Start with Sol for general work. Compare Astra (frontier) for harder work. |
-| <a href="#user-content-model-family-gemini"><strong>Gemini 4 Hydrogen</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Neon</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Carbon</strong></a> | Check the supported input formats. Compare Carbon (frontier) for harder work. |
+| <a href="#user-content-model-family-gemini"><strong>Gemini Helium</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Neon</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Carbon</strong></a> | Try Helium for documents and short tasks. Compare Neon and Carbon for harder coding work. |
 | <a href="#user-content-model-family-kimi"><strong>Kimi K3.1 Pro</strong></a> | Check input limits when working with long documents. |
 | <a href="#user-content-model-family-qwen"><strong>Qwen4-Max</strong></a> | A cloud model from the Qwen family. |
 | <a href="#user-content-model-family-deepseek"><strong>DeepSeek V4.1 Flash</strong></a> | A cloud model from the DeepSeek family. |
@@ -616,7 +847,7 @@ These groups cover the versions described here. Large models may need a dedicate
     <tr><th scope="row">Context</th><td>128K for small models; 256K for medium models</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="row">Price or license</th><td>Gemma 4 Terms/license; not Apache 2.0</td></tr>
+    <tr><th scope="row">Price or license</th><td>Gemma 4 uses Apache 2.0. Check the license for each earlier release separately.</td></tr>
   </tbody>
   <tbody data-field="use">
     <tr><th scope="row">Good for</th><td>Edge, local use, constrained-hardware experiments</td></tr>
@@ -625,7 +856,8 @@ These groups cover the versions described here. Large models may need a dedicate
     <tr><th scope="row">Limits</th><td>Read the license terms; hardware needs vary by model</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">Official source</th><td><a href="https://ai.google.dev/gemma/docs/core">Gemma core docs</a> · <a href="https://ai.google.dev/gemma/terms">Gemma Terms</a></td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Official source</th><td><a href="https://ai.google.dev/gemma/docs/core">Gemma core docs</a> · <a href="https://ai.google.dev/gemma/terms">Gemma Terms</a></td></tr>
+    <tr><td><a href="https://gemma.ai/models/gemma-4/model-card/">Gemma 4 model card</a></td></tr>
   </tbody>
 </table>
 
@@ -655,7 +887,7 @@ These groups cover the versions described here. Large models may need a dedicate
     <tr><th scope="row">Good for</th><td>Self-hosting, fine-tuning, ecosystem integration</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="row">Limits</th><td>Scout needs H100-class hardware; license is not Apache/MIT</td></tr>
+    <tr><th scope="row">Limits</th><td>Scout has 109B parameters. Check memory requirements and quantization options before choosing hardware.</td></tr>
   </tbody>
   <tbody data-field="sources">
     <tr><th scope="row">Official source</th><td><a href="https://dev.meta.ai/llama">Meta Llama docs</a></td></tr>
@@ -787,7 +1019,7 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
   </tbody>
 </table>
 
-<small>Checked · 2026-12-11 UTC · Astra 6.3 API and pricing · Other GPT models checked 2026-10-26 and 2026-11-19 UTC</small>
+<small>Checked · 2026-12-19 UTC · Astra 6.3 API and pricing · Other GPT models checked 2026-10-26 and 2026-11-19 UTC</small>
 
 </details>
 
@@ -799,52 +1031,62 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 <table data-model-family="Gemini" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Models</th><td>Gemini 4 Hydrogen (<code>gemini-4-hydrogen</code>)</td></tr>
-    <tr><td>Gemini 4 Neon (<code>gemini-4-neon</code>)</td></tr>
-    <tr><td>Gemini 4 Carbon (<code>gemini-4-carbon</code>)</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Models</th><td>Gemini Helium<br /><code>gemini-helium</code></td></tr>
+    <tr><td>Gemini 4 Hydrogen<br /><code>gemini-4-hydrogen</code></td></tr>
+    <tr><td>Gemini 4 Neon<br /><code>gemini-4-neon</code></td></tr>
+    <tr><td>Gemini 4 Carbon<br /><code>gemini-4-carbon</code></td></tr>
     <tr><td>Gemini 3.8 Flash</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Status</th><td>Hydrogen: stable; free and paid tiers in AI Studio / Gemini API. Quotas vary by project, model and tier; check account availability separately.</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Status</th><td>Helium has been generally available on free and paid tiers in Google AI Studio and the Gemini API since 2026-12-18.</td></tr>
+    <tr><td>Hydrogen is stable and available on free and paid tiers. Quotas vary by project and tier.</td></tr>
     <tr><td>Neon and Carbon: generally available on paid API tiers, with no free tier. Paid Carbon API access began on 2026-11-10.</td></tr>
     <tr><td>Flash: generally available.</td></tr>
-    <tr><td>Deprecation. Google has deprecated Gemini 4 Argon (<code>gemini-4-argon</code>). Starting 2026-12-15, AI Studio will remove it from its selector. API calls to the old ID will route to Gemini 4 Carbon and use Carbon pricing. <a href="https://aistudio.google.com/docs/changelog#12-01-2026">Official migration notice</a></td></tr>
+    <tr><td>Gemini 4 Argon is deprecated. Since 2026-12-15, existing projects calling <code>gemini-4-argon</code> have been routed to Gemini 4 Carbon at Carbon rates. New projects cannot use that ID. <a href="https://aistudio.google.com/docs/changelog#12-15-2026">Official migration notice</a></td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Context</th><td>Flash: 1,048,576 context / 65,536 max output.</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Context</th><td>Helium shares 1M tokens between input and output in the Gemini API. Output defaults to a maximum of 64K tokens per reply. In Antigravity, Helium has up to 512K tokens of context.</td></tr>
+    <tr><td>Flash: 1,048,576 context / 65,536 max output.</td></tr>
     <tr><td>Carbon: Input and output share 1,048,576 tokens. Default synchronous output cap is 65,536.</td></tr>
     <tr><td>Neon: Input and output share 1,048,576 tokens. Default synchronous output cap is 65,536.</td></tr>
     <tr><td>Hydrogen: a unified 1,048,576-token window shared by input, thinking and output; the default synchronous cap of 65,536 includes thinking plus output. Long decode needs a higher max_output_tokens with background execution or client-side continuation, within the shared window.</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">Price or license</th><td>Standard API, US$ per million tokens. Each row labels its price order.</td></tr>
+    <tr><th scope="rowgroup" rowspan="8" align="center" valign="middle">Price or license</th><td>Helium Standard per million tokens in USD · $1.50 input, $7.50 output including thinking, $0.075 implicitly cached input.</td></tr>
+    <tr><td>Standard API, US$ per million tokens. Each row labels its price order.</td></tr>
     <tr><td>Hydrogen Standard: per million tokens, input/output (including thinking) $1.50/$7.50; implicit cached input $0.075. Tool charges are separate.</td></tr>
     <tr><td>Neon: input/cache/output $3/$0.15/$15.</td></tr>
     <tr><td>Carbon through 2026-11-30: input/cache/output $2/$0.10/$10.</td></tr>
     <tr><td>Carbon from 2026-12-01: input/cache/output $4/$0.20/$20.</td></tr>
-    <tr><td>Flash through 2026-12-31: $0.75/$3.75 input/output.</td></tr>
+    <tr><td>Gemini 3.8 Flash input/output per million tokens. Through 2026-12-31, $0.75/$3.75. From 2027-01-01, $1.50/$7.50.</td></tr>
+    <tr><td>Google has announced that from 2027-01-12, Gemini 4 tokens written to the cache will cost 1.25 times the base input rate. You can disable writes per request.</td></tr>
   </tbody>
   <tbody data-field="use">
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Good for</th><td>Hydrogen: multimodal input, text output, function calling and structured outputs; an Agent comparison option, official update / not hands-on verified.</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Good for</th><td>Helium can sort documents or handle several smaller tasks in parallel.</td></tr>
+    <tr><td>Hydrogen: multimodal input, text output, function calling and structured outputs; an Agent comparison option, official update / not hands-on verified.</td></tr>
     <tr><td>Carbon for long, multi-step coding work.</td></tr>
     <tr><td>Neon for complex coding or analysis where speed matters.</td></tr>
     <tr><td>Flash for multimodal and Agent practice.</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Limits</th><td>For long outputs, check the model's long decode support and shared 1M window.</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Limits</th><td>Helium supports automatic caching only. All Antigravity plans include Helium. Antigravity usage is separate from Gemini API billing.</td></tr>
+    <tr><td>For long outputs, check the model's long decode support and shared 1M window.</td></tr>
     <tr><td>Carbon and Neon support automatic caching only. Output prices include thinking tokens. Tools may cost extra.</td></tr>
     <tr><td>This chapter still starts with local models.</td></tr>
     <tr><td>Hydrogen supports implicit caching only, not explicit caching, Live API or image/audio generation. Free-tier content may improve products; Standard paid-tier content does not, subject to terms.</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Official source</th><td><a href="https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash">Gemini 3.8 Flash</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing">Gemini API pricing</a></td></tr>
+    <tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">Official source</th><td><a href="https://aistudio.google.com/docs/changelog#12-18-2026">Helium</a> · <a href="https://aistudio.google.com/docs/latest-model">Limits</a> · <a href="https://aistudio.google.com/docs/pricing#gemini-helium">API pricing</a> · <a href="https://antigravity.google/docs/models/">Antigravity</a></td></tr>
+    <tr><td><a href="https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash">Gemini 3.8 Flash</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing">Gemini API pricing</a></td></tr>
     <tr><td><a href="https://aistudio.google.com/docs/models/gemini-4-carbon">Carbon specs</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/">API availability</a></td></tr>
     <tr><td><a href="https://aistudio.google.com/docs/models/gemini-4-neon">Neon specs</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/">Launch announcement</a></td></tr>
     <tr><td><a href="https://aistudio.google.com/docs/models/gemini-4-hydrogen">Hydrogen specs</a> · <a href="https://aistudio.google.com/docs/pricing#gemini-4-hydrogen">Hydrogen pricing</a> · <a href="https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen">Hydrogen migration</a> · <a href="https://aistudio.google.com/docs/terms">Terms</a> · <a href="https://aistudio.google.com/docs/rate-limits">Rate limits</a> · <a href="https://aistudio.google.com/docs/long-decode">Long decode</a></td></tr>
+    <tr><td><a href="https://aistudio.google.com/docs/models/gemini-helium">Helium specifications</a></td></tr>
+    <tr><td><a href="https://aistudio.google.com/docs/caching#gemini-4-caching-pricing-changes">Gemini 4 cache pricing</a></td></tr>
   </tbody>
 </table>
 
-<small>Checked · Gemini family 2026-10-29 UTC · Hydrogen 2026-11-15 UTC · Neon/Carbon 2026-11-19 UTC · Argon retirement and voice models 2026-12-03 UTC</small>
+<small>Checked · Gemini family 2026-10-29 UTC · Hydrogen 2026-11-15 UTC · Neon/Carbon 2026-11-19 UTC · Gemini 4 Live 2026-12-03 UTC · Helium / Antigravity / Argon / Live 1 2026-12-19 UTC · 3.8 Flash and Gemini 4 cache pricing 2026-12-20 UTC</small>
 
 </details>
 
@@ -888,31 +1130,32 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 <table data-model-family="Jev (TypeSafe AI)" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Models</th><td>TypeSafe direct: stable Jev 1.13 (<code>jev-1.13.0</code> / <code>jev-latest</code>)</td></tr>
-    <tr><td>Preview Jev 1.14 (<code>jev-1.14.0</code> / <code>jev-preview</code>)</td></tr>
-    <tr><td>Cloudflare route: <code>typesafe/jev</code></td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Models</th><td>TypeSafe direct stable · Jev 1.14 (<code>jev-1.14.0</code> / <code>jev-latest</code>)</td></tr>
+    <tr><td>Preview · Jev 1.16 (<code>jev-1.16.0</code> / <code>jev-preview</code>)</td></tr>
+    <tr><td>Cloudflare route · <code>typesafe/jev</code> (Jev 1.13)</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="row">Status</th><td>1.13: official model; 1.14: Preview. Service remains in early access</td></tr>
+    <tr><th scope="row">Status</th><td>The stable and Preview aliases can change. Pin the version ID when repeating a test.</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>TypeSafe direct: 64K per request, 32K for <code>state</code> plus the longest question. Cloudflare route: 32K</td></tr>
+    <tr><th scope="row">Context</th><td>TypeSafe direct allows 64K per request and 32K per question including shared context. The Cloudflare route allows 32K.</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="row">Price or license</th><td>TypeSafe direct: US$0.042 per million input tokens, output is unmetered. Cloudflare route: see the Cloudflare dashboard</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Price or license</th><td>TypeSafe direct costs US$0.042 per million input tokens. Output is unmetered. Check the Cloudflare route separately.</td></tr>
+    <tr><td>Only Jev 1.16 has an introductory rate of US$0.021 through 2026-12-31 UTC. It returns to US$0.042 on 2027-01-01 UTC.</td></tr>
   </tbody>
   <tbody data-field="use">
-    <tr><th scope="row">Good for</th><td>Fixed-choice classification, routing, rubric scoring, and guardrail judgments</td></tr>
+    <tr><th scope="row">Good for</th><td>Sort mail into returns, exchanges and other requests for the right team (routing). Score messages against a rubric to flag those needing human review (a guardrail).</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="row">Limits</th><td>Does not generate free-form text; probability is not correctness. Your code and Eval set thresholds, permissions, and fallbacks. 262K long context and images require separate opt-in; experimental, not defaults</td></tr>
+    <tr><th scope="row">Limits</th><td>It returns choices and probabilities, not free-form text. Check permissions even when confidence is high. The 262K context and image inputs are separate experimental options.</td></tr>
   </tbody>
   <tbody data-field="sources">
     <tr><th scope="row">Official source</th><td><a href="https://docs.typesafe.ai/models">TypeSafe model specs</a> · <a href="https://docs.typesafe.ai/introduction">Jev introduction</a> · <a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev">Early-access announcement</a> · <a href="https://developers.cloudflare.com/ai/models/typesafe/jev/">Cloudflare route</a> · <a href="https://docs.typesafe.ai/images">Image limits</a></td></tr>
   </tbody>
 </table>
 
-<small>Checked · 2026-10-15 UTC</small>
+<small>Checked · 2026-12-20 UTC</small>
 
 </details>
 
@@ -966,30 +1209,30 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 <table data-model-family="DeepSeek" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Models</th><td>V4.1 Flash 1017 (<code>deepseek-flash</code>)</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Models</th><td>V4.1 Flash 1214 (<code>deepseek-flash</code>)</td></tr>
     <tr><td>V4 Pro 0813 (<code>deepseek-v4-pro</code>)</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="row">Status</th><td>Both APIs are officially available; Flash 1017 also has released weights. Old V4 Flash is retired.</td></tr>
+    <tr><th scope="row">Status</th><td>Both APIs are officially available; Flash 1214 also has released weights. Old V4 Flash is retired.</td></tr>
   </tbody>
   <tbody data-field="context">
     <tr><th scope="row">Context</th><td>1M context / 384K max output</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="row">Price or license</th><td><p>USD (US$) per million tokens; values below are peak/off-peak.</p><p>Flash cache-miss input US$0.30/$0.15, output US$1.20/$0.60, and cache-hit input US$0.006/$0.003.</p><p>Pro cache-miss input US$1.32/$0.66, output US$3.96/$1.98, and cache-hit input US$0.044/$0.022.</p><p>Flash 1017 released weights are MIT; self-hosted hardware and runtime costs are separate.</p></td></tr>
+    <tr><th scope="row">Price or license</th><td><p>USD (US$) per million tokens; values below are peak/off-peak.</p><p>Flash cache-miss input US$0.30/$0.15, output US$1.20/$0.60, and cache-hit input US$0.006/$0.003.</p><p>Pro cache-miss input US$1.32/$0.66, output US$3.96/$1.98, and cache-hit input US$0.044/$0.022.</p><p>Flash 1214 released weights are MIT; self-hosted hardware and runtime costs are separate.</p></td></tr>
   </tbody>
   <tbody data-field="use">
     <tr><th scope="row">Good for</th><td>Reasoning, coding, high-token workloads</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="row">Limits</th><td><p>The legacy <code>deepseek-v4-flash</code> name still routes to Flash 1017. The legacy <code>deepseek-v4-flash-vision-exp</code> name also routes to the new version. A legacy name working does not mean the old model is still served.</p><p>Peak: Mon–Fri UTC 01:00–04:00 and 06:00–10:00. Chinese public holidays are not peak; other times are off-peak.</p><p>Flash 1017 weights are a large model; do not treat them as a typical laptop starting point.</p></td></tr>
+    <tr><th scope="row">Limits</th><td><p>The legacy <code>deepseek-v4-flash</code> name still routes to Flash 1214. The legacy <code>deepseek-v4-flash-vision-exp</code> name also routes to the new version. A legacy name working does not mean the old model is still served.</p><p>Peak: Mon–Fri UTC 01:00–04:00 and 06:00–10:00. Chinese public holidays are not peak; other times are off-peak.</p><p>Flash 1214 is a large open-weight model. Start with a smaller model on a typical laptop.</p></td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">Official source</th><td><a href="https://api-docs.deepseek.com/quick_start/pricing/">DeepSeek models and pricing</a> · <a href="https://api-docs.deepseek.com/updates/">Changelog</a> · <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017">Flash 1017 official weights</a></td></tr>
+    <tr><th scope="row">Official source</th><td><a href="https://api-docs.deepseek.com/quick_start/pricing/">DeepSeek models and pricing</a> · <a href="https://api-docs.deepseek.com/updates/">Changelog</a> · <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214">Flash 1214 official weights</a></td></tr>
   </tbody>
 </table>
 
-<small>Checked · 2026-10-23 UTC</small>
+<small>Checked · 2026-12-20 UTC</small>
 
 </details>
 
@@ -1042,34 +1285,37 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 <table data-model-family="MiniMax" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Models</th><td>MiniMax M4 (<code>MiniMax-M4</code>)</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Models</th><td>MiniMax M4 (<code>MiniMax-M4</code>)</td></tr>
+    <tr><td>M4 Highspeed (<code>MiniMax-M4-Highspeed</code>)</td></tr>
     <tr><td>MiniMax M3.1 Flash (<code>MiniMax-M3.1-Flash</code>)</td></tr>
     <tr><td>MiniMax M3</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="row">Status</th><td>M4 and M3.1 Flash: available via MiniMax API<br />M3: legacy API and open weights</td></tr>
+    <tr><th scope="row">Status</th><td>M4, M4 Highspeed and M3.1 Flash are available by API. M3 weights are downloadable.</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>M4 and M3: 1M tokens. For M3.1 Flash, check the endpoint documentation</td></tr>
+    <tr><th scope="row">Context</th><td>M4 / M4 Highspeed / M3.1 Flash · 1M tokens</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Price or license</th><td>Per million input / cached input / output tokens</td></tr>
-    <tr><td>M4: US$0.80/$0.05/$3.10</td></tr>
-    <tr><td>M3.1 Flash: US$0.15/$0.015/$0.60</td></tr>
-    <tr><td>M3 weights use the MiniMax Community License</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Price or license</th><td>Per million tokens, in input / cache read / output order.</td></tr>
+    <tr><td>M4 · US$0.80/$0.05/$3.10</td></tr>
+    <tr><td>M4 Highspeed · US$1.60/$0.10/$6.20</td></tr>
+    <tr><td>M3.1 Flash · US$0.15/$0.015/$0.60</td></tr>
+    <tr><td>M3 · MiniMax Community License</td></tr>
   </tbody>
   <tbody data-field="use">
     <tr><th scope="row">Good for</th><td>M4: multi-step coding or visual tasks. M3.1 Flash: repeated text tasks. M3: compare for self-hosting</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="row">Limits</th><td>M4 weights are planned. Read the M3 license before self-hosting or distributing the weights</td></tr>
+    <tr><th scope="row">Limits</th><td>Highspeed is pay-as-you-go. US partner hosting has separate rates. Read the license before hosting M3.</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">Official source</th><td><a href="https://platform.minimax.io/docs/pricing/overview">MiniMax API</a> · <a href="https://www.minimax.io/blog/m4">MiniMax M4</a> · <a href="https://huggingface.co/MiniMaxAI/MiniMax-M3">MiniMax M3</a></td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Official source</th><td><a href="https://platform.minimax.io/docs/pricing/overview">MiniMax API</a> · <a href="https://www.minimax.io/blog/m4">MiniMax M4</a> · <a href="https://huggingface.co/MiniMaxAI/MiniMax-M3">MiniMax M3</a></td></tr>
+    <tr><td><a href="https://platform.minimax.io/docs/api-reference/text-openai-api">Models and context</a></td></tr>
   </tbody>
 </table>
 
-<small>Checked · 2026-12-11 UTC · Official docs, API not tested</small>
+<small>Checked · 2026-12-20 UTC</small>
 
 </details>
 
@@ -1081,32 +1327,41 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 <table data-model-family="Muse" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Models</th><td>Muse Wonder (<code>muse-wonder-1.0</code>)</td></tr>
-    <tr><td>Muse Spark 1.3 (<code>muse-spark-1.3</code> / <code>muse-spark-1.3-contributor</code>)</td></tr>
-    <tr><td>Muse Ember 1.1 (<code>muse-ember-1.1</code>)</td></tr>
-    <tr><td>Muse Glimmer 30B</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Models</th><td>Muse Wonder 1.0 · <code>muse-wonder-1.0</code></td></tr>
+    <tr><td>Muse Spark 1.3 · <code>muse-spark-1.3</code></td></tr>
+    <tr><td>Muse Ember 1.1 · <code>muse-ember-1.1</code></td></tr>
+    <tr><td>Muse Glimmer 1.5 (30B) · Muse Spark Open (816B)</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="row">Status</th><td>Wonder and Spark: preview API. Ember: API access in Standard mode. Glimmer: open weights</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Status</th><td>Meta Model API offers Wonder (Preview), Spark and Ember.</td></tr>
+    <tr><td>Glimmer and Spark Open are separate downloads for self-hosting.</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>Wonder, Spark and Ember: 1,048,576. Glimmer: 131K</td></tr>
+    <tr><th scope="row">Context</th><td>Wonder / Spark 1.3 / Ember / Glimmer 1.5 / Spark Open · 1,048,576 tokens</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="row">Price or license</th><td>Per million input/cache-hit/output tokens. Wonder Standard: US$4/$0.20/$20. Spark Standard: US$1.25/$0.15/$4.25. Spark Contributor: US$0.10/$0.002/$0.20, allowing Meta to train on content. Glimmer: Apache 2.0<br />Ember 1.1 Standard: US$0.07/$0.002/$0.35. No long-context surcharge</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Price or license</th><td>Standard per million tokens, in input / cache read / output order.</td></tr>
+    <tr><td>Wonder · US$4/$0.20/$20</td></tr>
+    <tr><td>Spark · US$1.25/$0.15/$4.25</td></tr>
+    <tr><td>Ember · US$0.07/$0.002/$0.35</td></tr>
+    <tr><td>Glimmer · Apache 2.0<br />Spark Open · Muse Model License</td></tr>
   </tbody>
   <tbody data-field="use">
-    <tr><th scope="row">Good for</th><td>Wonder for comparing long tasks and multi-file coding. Spark for focused cloud tasks; Glimmer for local agents. Ember can handle repeated classification, field extraction, or tool calls.</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Good for</th><td>Try Wonder for code changes across files or Spark for multi-step research. Start with Ember to extract fields from email.</td></tr>
+    <tr><td>For self-hosted video input, consider Glimmer 1.5.</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="row">Limits</th><td>Product Muse, API models, and open weights differ. Wonder API has no Contributor mode. Wonder Full requires specific Muse Code subscriptions, not max effort. Spark 1.3 audio support remains incomplete</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Limits</th><td>The legacy <code>muse-spark-1.3-contributor</code> endpoint shut down on 2026-12-16. Switch to <code>muse-spark-1.3</code> at Standard rates.</td></tr>
+    <tr><td>Muse is the personal assistant. Wonder Full requires an eligible Muse Code subscription. Raising API reasoning effort does not unlock it.</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">Official source</th><td><a href="https://dev.meta.ai/docs/models">Meta Model API models</a> · <a href="https://dev.meta.ai/docs/pricing-rate-limits">Pricing and data plans</a> · <a href="https://huggingface.co/meta-models/Muse-Glimmer-30B">Muse Glimmer</a> · <a href="https://dev.meta.ai/docs/muse-ember">Muse Ember</a></td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Official source</th><td><a href="https://dev.meta.ai/docs/models">Meta Model API models</a> · <a href="https://dev.meta.ai/docs/pricing-rate-limits">Pricing and data plans</a> · <a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B">Glimmer 1.5 weights</a></td></tr>
+    <tr><td><a href="https://dev.meta.ai/docs/muse-ember">Muse Ember</a></td></tr>
+    <tr><td><a href="https://dev.meta.ai/help/policies-and-privacy/contributor-tier">Contributor retirement</a> · <a href="https://dev.meta.ai/docs/muse-glimmer">Glimmer 1.5</a> · <a href="https://dev.meta.ai/docs/muse-spark-open">Spark Open</a></td></tr>
   </tbody>
 </table>
 
-<small>Checked · 2026-12-11 UTC · Official docs, API not tested</small>
+<small>Checked · 2026-12-20 UTC</small>
 
 </details>
 
@@ -1118,33 +1373,43 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 <table data-model-family="Mistral" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Models</th><td>Mistral Large 4 (<code>mistral-large-4-0</code>)</td></tr>
+    <tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">Models</th><td>Mistral 5 Nano · <code>mistral-5-nano</code></td></tr>
+    <tr><td>Mistral 5 Flash · <code>mistral-5-flash</code></td></tr>
+    <tr><td>Mistral Large 4 (<code>mistral-large-4-0</code>)</td></tr>
     <tr><td>Medium 3.5 (<code>mistral-medium-3-5-26-04</code>)</td></tr>
     <tr><td>Small 4 (<code>mistral-small-4-0-26-03</code>)</td></tr>
     <tr><td>Large 3</td></tr>
     <tr><td>Ministral 3</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="row">Status</th><td>Large 4 is available through the Mistral API. Its weights were released on 2026-10-29. Small 4 is generally available. Medium 3.5 is deprecated. Use Large 4 for new integrations.</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Status</th><td>5 Nano and 5 Flash are in public API Preview with downloadable weights.</td></tr>
+    <tr><td>Large 4 is available through the Mistral API. Its weights were released on 2026-10-29. Small 4 is generally available. Medium 3.5 is deprecated. Use Large 4 for new integrations.</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>Large 4: 1M. Medium 3.5/Small 4: 256K</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Context</th><td>5 Nano and 5 Flash each support a 1M context window with up to 256K output tokens.</td></tr>
+    <tr><td>Large 4: 1M. Medium 3.5/Small 4: 256K</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="row">Price or license</th><td>US$ per million tokens. Large 4 input/cache/output: US$0.70/$0.07/$2.10; weights use the Mistral Ecosystem Open-Weight License. Medium 3.5 weights use Modified MIT. Small 4: $0.15/$0.60, Apache 2.0</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Price or license</th><td>Per million tokens, in input / cache read / output order. Both use the Mistral Ecosystem Open Weight License.</td></tr>
+    <tr><td>5 Nano · US$0.105/$0.0125/$0.30</td></tr>
+    <tr><td>5 Flash · US$0.21/$0.025/$0.60</td></tr>
+    <tr><td>US$ per million tokens. Large 4 input/cache/output: US$0.70/$0.07/$2.10; weights use the Mistral Ecosystem Open-Weight License. Medium 3.5 weights use Modified MIT. Small 4: $0.15/$0.60, Apache 2.0</td></tr>
   </tbody>
   <tbody data-field="use">
-    <tr><th scope="row">Good for</th><td>Compare reasoning, vision, coding, and tool use. For self-hosting, choose a model with released weights and license terms</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Good for</th><td>Try 5 Nano for many short tasks and 5 Flash for coding or repeated tool calls.</td></tr>
+    <tr><td>Compare reasoning, vision, coding, and tool use. For self-hosting, choose a model with released weights and license terms</td></tr>
   </tbody>
   <tbody data-field="limits">
     <tr><th scope="row">Limits</th><td>Large 4 is open-weight, not necessarily fully open source; commercial use by a Model-as-a-Service business requires a separate license. Assess memory and inference requirements before self-hosting; it is not a beginner model for an ordinary laptop. Do not treat the whole family as Apache 2.0</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">Official source</th><td><a href="https://docs.mistral.ai/models/mistral-large-4">Large 4 specs and pricing</a> · <a href="https://mistral.ai/news/mistral-large-4-oss/">Weight release and licensing</a> · <a href="https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B">Official model card</a> · <a href="https://docs.mistral.ai/resources/release-notes">Release status</a> · <a href="https://docs.mistral.ai/models/mistral-medium-3-5-26-04">Medium 3.5</a> · <a href="https://docs.mistral.ai/models/mistral-small-4-0-26-03">Small 4</a></td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Official source</th><td><a href="https://docs.mistral.ai/models/mistral-large-4">Large 4 specs and pricing</a> · <a href="https://mistral.ai/news/mistral-large-4-oss/">Weight release and licensing</a> · <a href="https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B">Official model card</a></td></tr>
+    <tr><td><a href="https://docs.mistral.ai/resources/release-notes">Release status</a> · <a href="https://docs.mistral.ai/models/mistral-medium-3-5-26-04">Medium 3.5</a> · <a href="https://docs.mistral.ai/models/mistral-small-4-0-26-03">Small 4</a></td></tr>
+    <tr><td><a href="https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview">Mistral 5 Nano / Flash</a></td></tr>
   </tbody>
 </table>
 
-<small>Checked · 2026-11-25 UTC</small>
+<small>Checked · 2026-12-20 UTC</small>
 
 </details>
 
@@ -1156,27 +1421,36 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 <table data-model-family="Hunyuan" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="row">Models</th><td><code>Hy3</code> (TokenHub)</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Models</th><td>Hy4 · <code>hy4</code></td></tr>
+    <tr><td>Hy4 Flash · <code>hy4-flash</code></td></tr>
+    <tr><td>Hy3 · <code>hy3</code></td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="row">Status</th><td>Generally available</td></tr>
+    <tr><th scope="row">Status</th><td>All three are available through Tencent TokenHub.</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>256K</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Context</th><td>Hy4 / Hy4 Flash · 1M (960K input, 64K output)</td></tr>
+    <tr><td>Hy3 · 256K</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="row">Price or license</th><td>API: CNY 0.25/1/4 per million tokens for cache hit/input/output</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Price or license</th><td>Guangzhou list prices in CNY per million tokens, in input / cache hit / output order.</td></tr>
+    <tr><td>Hy4 · 6/0.30/18</td></tr>
+    <tr><td>Hy4 alone receives a 50% discount through 2026-12-31 23:59:59 Beijing time. List prices apply afterwards.</td></tr>
+    <tr><td>Hy4 Flash · 0.50/0.02/2</td></tr>
+    <tr><td>Hy3 · 1/0.25/4</td></tr>
   </tbody>
   <tbody data-field="use">
-    <tr><th scope="row">Good for</th><td>Chinese reasoning and Tencent Cloud integration</td></tr>
+    <tr><th scope="row">Good for</th><td>Try the same image with Hy4 and Hy4 Flash to compare the fields they extract.</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="row">Limits</th><td><code>hy3-preview</code> shut down on 2026-08-31; Hy4 remains Preview</td></tr>
+    <tr><th scope="row">Limits</th><td>Legacy versions <code>hy4-preview</code> and <code>hy3-preview</code> shut down on 2026-12-07 and 2026-08-31 respectively.</td></tr>
   </tbody>
   <tbody data-field="sources">
     <tr><th scope="row">Official source</th><td><a href="https://cloud.tencent.com/document/product/1823/130051">TokenHub model list</a> · <a href="https://cloud.tencent.com/document/product/1823/130055">TokenHub pricing</a> · <a href="https://cloud.tencent.com/announce/detail/2391">Hy3 migration notice</a> · <a href="https://huggingface.co/tencent/Hunyuan-A13B-Instruct">Hunyuan-A13B-Instruct (downloadable weights)</a></td></tr>
   </tbody>
 </table>
+
+<small>Checked · 2026-12-20 UTC</small>
 
 </details>
 
@@ -1286,14 +1560,14 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 <summary>What to check for different tasks</summary>
 
 - **Coding or tool use.** Compare GPT-6.2 Sol, GPT-6.3 Astra, or Gemini 4 Neon on a small task of your own. Check that the model supports the tools you need.
-- **Long documents, images, or video.** Check what Gemini 4 Hydrogen or Kimi K3.1 Pro accepts, then try your own material.
-- **Chinese text.** Compare DeepSeek V4.1 Flash and GLM-5.3 on the same task. Check prices, output limits, and availability.
-- **Classifying or scoring fixed choices.** Jev 1.13 (service in early access) returns probabilities for Choice, Score, or Noul. Have a person or another model review low-confidence results. Ask for human approval before a high-risk action.
+- **Long documents, images, or video.** Check what Gemini Helium or Kimi K3.1 Pro accepts, then try your own material.
+- **Chinese text.** Compare DeepSeek V4.1 Flash and GLM-5.4 on the same task. Check prices, output limits, and availability.
+- **Classifying or scoring fixed choices.** Jev 1.14 returns probabilities for Choice, Score, or Noul. Have a person or another model review low-confidence results. Ask for human approval before a high-risk action.
 - **Offline or self-hosted use.** Check the license and hardware requirements for Llama 4, Qwen3-4B, or Gemma 4, then measure actual speed.
 
 </details>
 
-For an agent that listens and answers by voice in real time, start with [Gemini 4 Live](https://aistudio.google.com/docs/models/gemini-4-live). For live speech translation, see [Gemini 4 Live Translate](https://aistudio.google.com/docs/models/gemini-4-live-translate). Both use the Live API. Check [official pricing](https://aistudio.google.com/docs/pricing#gemini-4-live) before running them.
+Want to speak to an assistant and hear its answer? Start with [Gemini Live 1](https://aistudio.google.com/docs/changelog#12-16-2026) (`gemini-live-1`) · [Live 1 pricing](https://aistudio.google.com/docs/pricing#gemini-live-1). Existing integrations can still use [Gemini 4 Live](https://aistudio.google.com/docs/models/gemini-4-live). For live translation, see [Gemini 4 Live Translate](https://aistudio.google.com/docs/models/gemini-4-live-translate).
 
 **API and decision-model electives**: finish a standard request first, then compare what your task needs.
 
@@ -1312,25 +1586,25 @@ Neither score is permission to act. Test errors with your own cases, then have c
 
 <small>Decisions and Clef references checked · 2026-10-23 UTC</small>
 
-<small>Full table checked · 2026-09-22 UTC</small>
+<small>Full table checked · 2026-12-20 UTC</small>
 
 </details>
 
 <details markdown="1">
 <summary>🧪 Supplementary explanation, troubleshooting, and personal evaluation tools</summary>
 
-**Why temperature changes output**
+**Why does the same question get slightly different answers?**
 
-At each step an LLM predicts a probability distribution for the next token, then chooses a candidate using its settings. Low temperature concentrates the distribution; high temperature gives less common candidates more chance. `max_tokens` is an output ceiling, not a promised length. This is a simplified mental model; behavior still depends on the provider's implementation.
+The model chooses the next token each time. With a low temperature, it is more likely to choose a high-probability token. With a high temperature, other tokens are more likely too. `max_tokens` sets only a limit, so an answer can be shorter.
 
-**Common problems**
+**Where should I look when something goes wrong?**
 
-- `Connection refused`: make sure `ollama serve` is running and the `base_url` port is 11434.
-- Model not found: run `ollama list`, then install with `ollama pull gemma4:e4b`; do not guess a tag.
-- Truncated response: check `finish_reason` and the model's context window first. If `finish_reason="length"` and the answer is incomplete, modestly raise `max_tokens` or shorten the requested answer; if the prompt and conversation history exceed the context window, shorten the input.
-- Ollama returns empty content or `finish_reason="length"`: `max_tokens` caps one generation. In the reported setup (`gemma4:e4b` with Ollama 0.34.2), thinking may consume this budget; both Path A examples set `reasoning_effort="none"` and accept only `finish_reason="stop"` with nonblank `content`. This is evidenced only for that model/version; verify compatibility before changing either. This is a per-call output limit, not a paid API quota.
-- API failure: save the model, status code, and request id. Retry only temporary network/service errors; fix authentication and context errors first.
-- Cost mismatch: multiply input and output separately; cache hits, batches, and plans can change the actual price.
+- For `Connection refused`, make sure Ollama is running, then check that `base_url` uses port `11434`. If it is not running, execute `ollama serve`.
+- If a model is missing, run `ollama list` to see what is installed. For this chapter's default model, run `ollama pull gemma4:e4b`.
+- If the answer stops halfway, check `finish_reason`. If it is `length`, ask for a shorter answer or raise `max_tokens`. If the conversation is too long, remove unused content.
+- Ollama returns empty content or `finish_reason="length"`: `max_tokens` caps one generation. In the reported setup (`gemma4:e4b` with Ollama 0.34.2), thinking may consume this budget; the Path A examples in Exercises 1, 2 and 6 set `reasoning_effort="none"` and accept only `finish_reason="stop"` with nonblank `content`. This is evidenced only for that model/version; verify compatibility before changing either. This is a per-call output limit, not a paid API quota.
+- For a failed cloud request, record the model, status code, and request ID. Check the key and input length first. Retry only temporary connection or service problems.
+- If the bill differs from your estimate, check input and output prices, then look for caching, batch, and plan rates.
 
 **Third-party benchmarks**
 
@@ -1340,15 +1614,14 @@ At each step an LLM predicts a probability distribution for the next token, then
 
 ## Self-Check
 
-Before Stage 2, confirm that you can:
+- [ ] After Wen changed his answer, why should I still ask whether Wednesday morning works for An?
+- [ ] If the calendar shows an open slot, can I send an invitation directly? Why?
+- [ ] I can explain in my own words what tokens, context windows, and temperature each affect.
+- [ ] I can say what a model learned during training and what it read from this message.
 
-- [ ] Explain what API, token, and context window each do.
-- [ ] Run Exercise 1's Ollama Path A and read output tokens from `usage`.
-- [ ] Calculate one cloud-call cost from measured input/output tokens.
-- [ ] Explain why you chose local or cloud for one scenario and name one limitation.
+**If you also tried the code, check these two.**
 
-If yes, continue to [Stage 2 — Prompt Engineering](02-prompt-engineering.en.md). If not, rerun Exercises 1–3 on Path A, then open the reading or troubleshooting sections as needed.
+- [ ] I can use `usage` to find the input and output token counts.
+- [ ] I can estimate one cloud call and explain when I would choose local use.
 
----
-
-> ✅ **Stage 1 complete?** [**Stage 2 — Prompt Engineering**](02-prompt-engineering.en.md) will help you write reusable structured prompts and quantify improvements with evals.
+> ✅ Continue to [Stage 2: Practice writing prompts](02-prompt-engineering.en.md). Try asking the assistant to check with you when something’s missing.

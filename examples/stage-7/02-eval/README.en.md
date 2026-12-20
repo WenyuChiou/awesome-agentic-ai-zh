@@ -95,7 +95,9 @@ Actual cost depends on every case's token use. Set a `$1` provider spend limit, 
 - **Baseline**: the saved scorecard from before a change, including dataset version, split, model, and per-case results.
 - **Regression**: the new version performs worse on the same test sheet. Inspect failed cases and repeated trials before deciding whether to block a release.
 
-A **Deterministic evaluator** gives the same output the same score, such as substring, exact match, or regular expression. **LLM-as-judge** can assess open-ended answers, but it may be biased or break the required format, so keep human sampling.
+A **Deterministic evaluator** applies the same rule each time. Suppose you expect “Taipei” and the assistant replies “It’s sunny in Taipei today.” A substring check passes because the reply contains “Taipei”. An exact match fails because the reply includes extra words. You can also use a regular expression to check a specific format.
+
+Decide what you want to check before choosing a rule. **LLM-as-judge** can assess open-ended answers, but it may be biased or use the wrong format. Have a person spot-check the results.
 
 | Shape of the task | Start with | Why |
 |---|---|---|

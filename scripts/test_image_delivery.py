@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import importlib.util
+import re
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -24,13 +25,42 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_current_repository_stays_inside_the_delivery_ratchet() -> None:
     metrics, errors = delivery.check_delivery(ROOT)
     assert not errors
-    assert metrics.png_count == delivery.MAX_PNG_COUNT == 79
+    assert metrics.png_count == delivery.MAX_PNG_COUNT == 82
     assert delivery.MAX_TOTAL_BYTES <= 81_759_177
-    assert delivery.EXPECTED_RENDERED_DIAGRAMS == 84
-    assert delivery.EXPECTED_RENDERED_LAZY == 81
+    assert delivery.EXPECTED_RENDERED_DIAGRAMS == 87
+    assert delivery.EXPECTED_RENDERED_LAZY == 84
     assert delivery.EXPECTED_RENDERED_EAGER == 3
     assert metrics.largest_image is not None
     assert metrics.heaviest_page is not None
+
+
+def test_stage1_has_localized_figure_views_without_extra_images() -> None:
+    markers = "".join(f"<!-- model-view:{key} -->" for key in ("1-3", "4-5", "6"))
+    for locale, suffix, title, panel in [
+        ("zh-TW", "", "看整張圖", "右欄　Agent 系統"),
+        ("zh-Hans", ".zh-Hans", "看全图", "右栏　Agent 系统"),
+        ("en", ".en", "Full diagram", "Agent system"),
+    ]:
+        src = f"../../resources/diagrams/model-lifecycle-to-agent{suffix}.png"
+        diagram = f'<p><img alt="training" src="{src}"></p>'
+        result = hooks.enhance_diagram_html(markers + diagram, locale=locale)
+        assert result.count('<details class="model-step">') == 3
+        assert 'aria-describedby="model-overview"' in result
+        assert '<span id="model-overview" hidden>training</span>' in result
+        descriptions = re.findall(r'class="model-card" role="img" aria-label="([^"]+)"', result)
+        assert len(descriptions) == 7 and descriptions[:3] == descriptions[3:6]
+        assert len(set(descriptions)) == 4
+        assert {"zh-TW": "預訓練", "zh-Hans": "预训练", "en": "Pre-training"}[locale] in descriptions[0]
+        assert "Agent" in descriptions[-1]
+        assert result.count('type="radio"') == 5
+        assert result.count(" checked") == 1 and title in result
+        assert f'value="4">{panel}</label>' in result
+        assert result.count(f"background-image:url('{src}')") == 7
+        assert result.count("<img ") == 1 and 'loading="lazy"' in result
+        assert result.count(f'href="{src}"') == 2
+        assert "<!-- model-view:" not in result
+        # The training guide shares the same diagram, but has no step markers.
+        assert "model-views" not in hooks.enhance_diagram_html(diagram, locale=locale)
 
 
 def test_research_step_labels_follow_the_diagram_locale() -> None:
@@ -209,6 +239,7 @@ def test_full_size_labels_match_all_three_locales() -> None:
 
 def _run_all() -> None:
     test_current_repository_stays_inside_the_delivery_ratchet()
+    test_stage1_has_localized_figure_views_without_extra_images()
     test_research_step_labels_follow_the_diagram_locale()
     test_budget_checker_reports_image_and_page_regressions()
     test_built_site_checker_requires_delivery_attributes_and_full_size_links()
