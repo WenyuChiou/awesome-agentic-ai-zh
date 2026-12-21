@@ -50,9 +50,13 @@ Due date
 Source sentence
 Needs confirmation
 
-If a name or date
-is missing,
-write “unknown” and
+Keep a name or
+job title as the owner.
+If the owner or due
+date is missing,
+write “unknown” only
+in the missing field
+and
 mark Needs confirmation
 “yes”.
 Do not invent names

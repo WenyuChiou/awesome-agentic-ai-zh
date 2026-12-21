@@ -197,7 +197,9 @@ Find the last price paid for USB32 in `history.csv`. The latest row by date is f
 
 Follow the [starter instructions](examples/capstone/quotation-review/builder/README.en.md) to download the full project. Run the first batch from `builder`. A has a total. Why is B still blank?
 
-**Run `python starter.py score --save` before editing to save the starter’s five answers.** The write demo changes only four cells for A in `.cache/practice.xlsx`. The commands below are for Windows. The starter includes macOS and Linux commands too.
+**Save the five answers once before editing.** Skip `python starter.py score --save` if you already ran it in the starter guide. Otherwise, run it now.
+
+The write demo changes only four cells for A in `.cache/practice.xlsx`. The commands below are for Windows. The starter includes macOS and Linux commands too.
 
 Start after the core self-checks for Stages 0–8. Stage 7.5 is optional. You can add more assistants or look up documents before answering if the task calls for it later.
 

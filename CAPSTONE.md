@@ -185,7 +185,9 @@ E18 確認乙家週五 16:00 前能送到。更新乙家的到貨條件、來源
 
 跟著[起始範例](examples/capstone/quotation-review/builder/README.md)下載完整專案，在 `builder` 資料夾跑第一批。甲家有總價，為什麼乙家還是空的？
 
-**先用 `python starter.py score --save` 留下起始程式的五題答案，再動手改。** 寫入示範只會改練習副本 `.cache/practice.xlsx` 裡甲家的四格。 以下以 Windows 為例。macOS 和 Linux 的指令也在範例裡。
+**改程式前，只存一次五題的答案。** 跑過起始範例的 `python starter.py score --save` 就跳過這一步，還沒存才執行。
+
+寫入示範只會改練習副本 `.cache/practice.xlsx` 裡甲家的四格。 以下以 Windows 為例。macOS 和 Linux 的指令也在範例裡。
 
 通過 Stage 0–8 主線的自我檢查就能開始。Stage 7.5 選修。想試著讓多個助手分工，或先找文件再回答問題，都可以之後再加。
 
