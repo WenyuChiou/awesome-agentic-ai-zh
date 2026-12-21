@@ -50,7 +50,7 @@
 
 <div class="reader-core-terms">
 <table align="center">
-<thead><tr><th scope="col">你想知道</th><th scope="col">名词</th><th scope="col">通俗解释</th><th scope="col">要注意什么</th></tr></thead>
+<thead><tr><th scope="col" width="128" align="center" nowrap="nowrap">想知道什么</th><th scope="col" width="232" nowrap="nowrap">常见的课程用语</th><th scope="col" nowrap="nowrap">用通俗的话说</th><th scope="col" nowrap="nowrap">选课前要注意什么</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">学了什么</th><td><strong>Course（课程）</strong></td><td>一系列视频、文章和练习。</td><td>先看会做出什么作品。学完不一定有证书。</td></tr>
 <tr><td><strong>Certificate of Completion（完成证书）</strong></td><td>你完成了指定内容。</td><td>它不等于学位，也不能单凭它判断你能否让系统上线。</td></tr>

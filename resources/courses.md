@@ -50,7 +50,7 @@
 
 <div class="reader-core-terms">
 <table align="center">
-<thead><tr><th scope="col">你想知道</th><th scope="col">名詞</th><th scope="col">白話說法</th><th scope="col">要留意什麼</th></tr></thead>
+<thead><tr><th scope="col" width="128" align="center" nowrap="nowrap">想知道什麼</th><th scope="col" width="232" nowrap="nowrap">常見的課程用語</th><th scope="col" nowrap="nowrap">用白話怎麼說</th><th scope="col" nowrap="nowrap">選課前要留意什麼</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">學了什麼</th><td><strong>Course（課程）</strong></td><td>一系列影片、文章和練習。</td><td>先看會做出什麼作品。上完課不一定有證書。</td></tr>
 <tr><td><strong>Certificate of Completion（完成證書）</strong></td><td>你完成了指定內容。</td><td>它不等於學位，也不能單憑它判斷你能否讓系統上線。</td></tr>

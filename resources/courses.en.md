@@ -50,7 +50,7 @@ The lessons are free to read. Check whether each exercise needs an account, a ke
 
 <div class="reader-core-terms">
 <table align="center">
-<thead><tr><th scope="col">Question</th><th scope="col">Term</th><th scope="col">Meaning</th><th scope="col">What to check</th></tr></thead>
+<thead><tr><th scope="col" width="128" align="center" nowrap="nowrap">Your question</th><th scope="col" width="232" nowrap="nowrap">Course terminology</th><th scope="col" nowrap="nowrap">What it means</th><th scope="col" nowrap="nowrap">What to check first</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">What did I learn?</th><td><strong>Course</strong></td><td>Videos, readings and exercises.</td><td>Check what you will build. Some courses offer no certificate.</td></tr>
 <tr><td><strong>Certificate of Completion</strong></td><td>You finished the assigned work.</td><td>It is not a degree or proof you can deploy a working system.</td></tr>

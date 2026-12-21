@@ -144,7 +144,10 @@ def test_visible_path_keeps_terms_chooser_courses_portfolio_and_return_route(
     portfolio = visible.index("## 🧪")
     assert chooser < terms < courses < table < portfolio
     matrix = ET.fromstring(visible[terms:courses].split("</div>", 1)[0] + "</div>")
-    assert len(matrix.findall("./table/thead/tr/th")) == 4
+    headings = matrix.findall("./table/thead/tr/th")
+    assert len(headings) == 4
+    # GitHub preserves nowrap. Give the table room to scroll on narrow screens.
+    assert all(h.get("nowrap") == "nowrap" for h in headings)
     groups = matrix.findall("./table/tbody")
     assert len(groups) == 2
     for group, count in zip(groups, (3, 2)):
