@@ -2596,14 +2596,14 @@ pages:
           anchor: -精选-projects
       cli-5:
         zh-TW:
-          heading: "CLI-5：用同一條規則整理兩則通知"
-          anchor: cli-5用同一條規則整理兩則通知
+          heading: "CLI-5：整理兩則通知"
+          anchor: cli-5整理兩則通知
         en:
-          heading: "CLI-5: Try one rule on two notices"
-          anchor: cli-5-try-one-rule-on-two-notices
+          heading: "CLI-5: Two notices"
+          anchor: cli-5-two-notices
         zh-Hans:
-          heading: "CLI-5：用同一条规则整理两则通知"
-          anchor: cli-5用同一条规则整理两则通知
+          heading: "CLI-5：整理两则通知"
+          anchor: cli-5整理两则通知
       cli-6:
         zh-TW:
           heading: "動手練習 CLI-6：用 Skill 檢查講義連結"

@@ -1098,7 +1098,9 @@ def test_app_task_stands_alone_and_hands_the_same_example_to_a1(locale: str) -> 
         "zh-Hans": ("时间待确认", "提醒：星期五前交海报草稿，时间待确认。"),
         "en": ("Time unknown", "Reminder: poster draft by Friday. Time unknown."),
     }[locale]
-    assert unknown in prompt and consent.count(correction) == 2
+    edit = consent.split("```text", 1)[1].split("```", 1)[0]
+    assert unknown in prompt and unknown in edit and correction in consent
+    assert ("line 2" if locale == "en" else "第二行") in edit
     assert "meeting-copy.txt" in plan and "meeting-copy.txt" in consent
     assert "](#practice-copy)" in consent
     assert f"](A2-cli-workflow{suffix}.md#cli-5)" in visible.split('id="cli-2"', 1)[1]
@@ -1111,7 +1113,8 @@ def test_app_task_stands_alone_and_hands_the_same_example_to_a1(locale: str) -> 
         "en": ("Friday", "poster"),
     }[locale]
     for term in terms:
-        assert term in exercise and term in source
+        assert term in exercise
+        assert term.casefold() in source.casefold().replace("fri.", "friday")
     assert "15:00" in consent and "```text" in consent
 
 
@@ -1132,7 +1135,7 @@ def test_app_learner_can_practice_and_return_without_a_cli(locale: str) -> None:
     style = visible.split('id="style-practice"', 1)[1].split("## 🎯", 1)[0]
     prompt = style.split("```text", 1)[1].split("```", 1)[0]
     assert prompt.count("10:00") == 1
-    assert ("Friday" if locale == "en" else "星期五") in prompt
+    assert ("by Fri." if locale == "en" else "星期五") in prompt
     assert "https://learn.chatgpt.com/docs/personalize" in style
     assert f"](../../branches/{page.name}#learn-from-source)" in style
 
@@ -1148,9 +1151,9 @@ def test_a2_reuses_a1_and_changes_only_the_deadline(suffix: str) -> None:
     assert a2.index("## 📌") < a2.index("## 🧩") < a2.index("## 📚") < a2.index("## 🛠")
     assert "```text" not in a2.split('id="cli-5"')[0]
     source = {
-        "": "小安：星期五前交海報草稿。",
-        ".zh-Hans": "小安：星期五前交海报草稿。",
-        ".en": "An: poster draft by Friday.",
+        "": "小安：星期五前交海報草稿",
+        ".zh-Hans": "小安：星期五前交海报草稿",
+        ".en": "Poster draft by Fri.",
     }[suffix]
     assert source in lesson("A1-cli-intro") and source in first.split("```text")[1].split("```")[0]
 
@@ -1160,6 +1163,12 @@ def test_a2_reuses_a1_and_changes_only_the_deadline(suffix: str) -> None:
         ("by Friday", "Friday at 10:00", "poster") if suffix == ".en"
         else ("星期五前交", "星期五 10:00 交", "海报" if suffix else "海報")
     )
+    # Keep the copyable lines short on GitHub where code blocks do not wrap.
+    a1 = lesson("A1-cli-intro").split('id="practice-copy"', 1)[1].split('id="cli-2"', 1)[0]
+    snippets = re.findall(r"```text\n(.+?)\n```", a1 + rules + first, re.S)
+    assert len(snippets) == 8
+    for line in "\n".join(snippets).splitlines():
+        assert len(line) <= 20 and sum(ord(c) > 255 for c in line) <= 12, line
     assert "10:00" not in card and poster in missing
     assert "](#a2-check)" in rules and "](#style-practice)" in rules
     target = f"](../../stages/05-claude-code-ecosystem{suffix}.md#handout-check)"

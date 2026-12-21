@@ -85,30 +85,36 @@ Read only what applies to you. In chat, see how to [check a reminder](../../bran
 
 <a id="practice-copy"></a>
 
-**① Keep the original.** Copy these lines into a new note. To practice with a file, save them as `meeting-copy.txt` in an empty folder.
+**① Keep the original.** An wrote the first line. Copy both lines into a new note. To practice with a file, save them as `meeting-copy.txt` in an empty folder.
 
 ```text
-An: poster draft by Friday.
-Reminder: Fri at 15:00.
+Poster draft by Fri.
+Reminder: Fri 15:00
 ```
 
 **② Ask the assistant what’s wrong.** In a chat app, paste the two lines above along with this request.
 
 ```text
-Check the reminder against An’s words.
-Keep “Reminder:” and name the task.
-No time given? Say “Time unknown.”
-Reply with one line. Don’t send it
-or open my calendar.
+Use the first line
+to fix the reminder.
+Keep “Reminder:”.
+Name the task.
+No time given?
+Add “Time unknown.”
+Reply in one line.
+Don’t send it or
+open my calendar.
 ```
 
 **If the assistant will read the file**, set **read-only** access and limit it to the practice folder. A **sandbox** restricts what it can access. [Pi](https://docs.pi.dev/latest/security) has no built-in sandbox. If you can’t set these limits, use chat instead. A request to wait can’t block writes.
 
 ```text
-Read only meeting-copy.txt.
+Read only this file:
+meeting-copy.txt
 What did line 2 add?
-Show the line and your suggested edit.
-Leave the file unchanged.
+Show that line and
+suggest a fix.
+Don’t edit the file.
 ```
 
 An never said `15:00`. Check that the copy is still intact before you [edit line 2](#cli-1).
@@ -117,15 +123,21 @@ An never said `15:00`. Check that the copy is still intact before you [edit line
 <a id="hands-on-cli-1-read-the-demo-repo-first-then-make-one-reversible-small-change"></a>
 ### Hands-on CLI-1: Edit one line and restore the copy
 
-**In chat**, check the answer and paste it into your copy in place of line 2. It should read “Reminder: poster draft by Friday. Time unknown.”
+**In chat**, check the answer and paste it into your copy in place of line 2. For example, “Reminder: poster draft by Friday. Time unknown.”
 
 **Want the assistant to edit the file?** If it can ask before each edit, turn that on and paste this request. Approve only if the preview changes just line 2. If it needs write access to the whole folder, stay in read-only mode and edit the copy yourself.
 
 ```text
-Edit only line 2 of meeting-copy.txt.
-Replace it with this line:
-Reminder: poster draft by Friday. Time unknown.
-Show what changed. Don’t send it.
+Open the copy:
+meeting-copy.txt
+Edit line 2 only.
+Keep “Reminder:”.
+Use the task and
+date from line 1.
+No time given?
+Add “Time unknown.”
+Show the changes.
+Don’t send it.
 ```
 
 1. **Compare the versions (diff).** Even if the assistant says it’s done, open the copy. Line 1 should match the original. Line 2 should keep “by Friday” and replace `15:00` with “Time unknown.”

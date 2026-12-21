@@ -61,16 +61,21 @@ Replace `<name>` with the Skill's name. If you already have access to Gemini CLI
 
 <a id="cli-5"></a>
 <a id="hands-on-exercise-cli-5-make-a-minimal-project-rules-card"></a>
-### CLI-5: Try one rule on two notices
+<a id="cli-5-try-one-rule-on-two-notices"></a>
+### CLI-5: Two notices
 
 **① Save this instruction.** For a chat app, keep it in your notes. Start a fresh chat each time and paste it along with one notice. Leave your inbox disconnected.
 
 ```text
-Write two lines, deadline first
-and event second.
-Keep each date and time as given.
-If a time is missing, write “Time unknown.”
-Reply here. Don’t send anything.
+Write two lines:
+1. Deadline
+2. Event
+Keep the dates
+and times as given.
+No time listed?
+Add “Time unknown.”
+Reply here only.
+Don’t send anything.
 ```
 
 <details markdown="1">
@@ -85,10 +90,11 @@ Open a fresh chat in that folder with read-only access. Paste only the notice. C
 **② Try the first notice.** An left out the time for the draft.
 
 ```text
-Organize this notice.
-The poster draft is due
-by Friday.
-Presentation: Sat 14:00.
+Sort this notice.
+Task: poster draft
+Due by Friday.
+Presentation:
+Sat 14:00.
 ```
 
 The deadline line should say “by Friday. Time unknown.” Saturday at `14:00` belongs only on the presentation line.
@@ -96,10 +102,11 @@ The deadline line should say “by Friday. Time unknown.” Saturday at `14:00` 
 **③ Start a fresh chat.** Keep the rule and change only the deadline.
 
 ```text
-Organize this notice.
-The poster draft is due
-Friday at 10:00.
-Presentation: Sat 14:00.
+Sort this notice.
+Task: poster draft
+Due Friday at 10:00.
+Presentation:
+Sat 14:00.
 ```
 
 The draft is now due Friday at `10:00`. The presentation is still Saturday at `14:00`. If both lines changed, check where the assistant put each time.
@@ -295,16 +302,18 @@ If you’re writing to classmates, borrow “Please” and “Thanks!” from yo
 
 ```text
 My old reminder:
-Please send the handout
-by Tuesday at 10:00.
-Thanks!
+Please send the
+handout by Tuesday
+at 10:00. Thanks!
 
-New message:
-An: poster draft by Friday.
+New message from An:
+Poster draft by Fri.
 
-Write a one-line reminder
-in my style. Use only the
-new facts. Don't send it.
+Use my style and
+only the new facts.
+Write one reminder
+on a single line.
+Don’t send it.
 ```
 
 “Please send the poster draft by Friday. Thanks!” works. Tuesday at `10:00` was the deadline for the old handout.

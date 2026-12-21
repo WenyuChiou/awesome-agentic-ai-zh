@@ -72,7 +72,7 @@ Skip what you know. [Pick a task by role](#choose-an-exercise-for-work-or-home) 
 - **An app is enough for Track A.** A friend says “Poster due by Friday.” [Check the draft reminder](branches/for-everyday-users.en.md#reminder-practice). Does it flag the missing time? Is it unsent?
 - [Review calendar permissions](branches/for-everyday-users.en.md#agent-permissions), then [try one rule on two notices](tracks/cli/A2-cli-workflow.en.md#cli-5). If your app supports scheduling, try [recurring quote checks](examples/capstone/quotation-review/README.en.md#which-update-deserves-your-attention).
 
-**Want help editing a file?** In [A1](tracks/cli/A1-cli-intro.en.md), change one line in a copy. Use a desktop app or editor, or type commands in a terminal using a command-line interface (CLI).
+**Editing files?** Try [A1](tracks/cli/A1-cli-intro.en.md) in a desktop app, an editor or a terminal’s command-line interface (CLI).
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track A route comparison">
 <table align="center">
