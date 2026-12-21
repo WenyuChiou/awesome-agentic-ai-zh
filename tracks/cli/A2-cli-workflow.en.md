@@ -15,6 +15,7 @@ An’s poster draft is due by Friday. The presentation is on Saturday at 2 p.m. 
 ## 📌 Learning Goals
 
 - Decide what to ask once and what to save.
+- Check for invented times.
 - Apply one rule to two notices and see which time changes.
 - If you use a terminal, find out why a handout link won’t open.
 

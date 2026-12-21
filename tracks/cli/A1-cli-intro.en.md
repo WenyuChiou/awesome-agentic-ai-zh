@@ -14,6 +14,7 @@ Keep the original and try it on a **copy**. If you already use an assistant, [st
 
 ## 📌 Learning Goals
 
+- Choose whether to paste the text or let the assistant read a copy, and explain why.
 - Tell a suggested edit from a change to a file.
 - Compare the two versions and check that only line 2 changed.
 - Restore the copy and open it again to check.

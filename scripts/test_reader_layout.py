@@ -338,6 +338,10 @@ def test_track_a_outcomes_and_copyable_rule(suffix: str) -> None:
     def lesson(stem):
         return (ROOT / f"tracks/cli/{stem}{suffix}.md").read_text(encoding="utf-8")
 
+    for stem in ("A1-cli-intro", "A2-cli-workflow"):
+        goals = lesson(stem).split("## 📌", 1)[1].split("<details", 1)[0].split("\n## ", 1)[0]
+        assert 4 <= len(re.findall(r"^- ", goals, re.M)) <= 6
+
     a1 = re.sub(r"<details\b.*?</details>", "", lesson("A1-cli-intro"), flags=re.S)
     label = "**Goal**" if suffix == ".en" else "**成果**"
     for number in range(1, 5):
