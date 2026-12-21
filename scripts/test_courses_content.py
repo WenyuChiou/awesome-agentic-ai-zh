@@ -151,7 +151,13 @@ def test_visible_path_keeps_terms_chooser_courses_portfolio_and_return_route(
 
     suffix = {"zh-TW": "", "en": ".en", "zh-Hans": ".zh-Hans"}[locale]
     assert f'href="../index{suffix}.md#course-map"' in visible
-    assert visible.index("<small>") > portfolio
+    # Keep each verification date with the material it covers.
+    units = visible[visible.index("### ", chooser):visible.index("## 🧩")]
+    after_table = visible[visible.index("</table>", table):portfolio]
+    assert re.search(r"<small>Hugging Face · \d{4}-\d{2}-\d{2} UTC</small>", units)
+    verified_on = re.search(r"verified_on=(\d{4}-\d{2}-\d{2});", text).group(1)
+    assert re.search(rf"<small>[^<]*{verified_on} UTC", after_table)
+    assert re.search(r"<br>\s*[^<]*\d{4}-\d{2}-\d{2} UTC[^<]*</small>", after_table)
     assert visible.index(f"../tracks/cli/A1-cli-intro{suffix}.md") < chooser
     for stage in (
         f"../tracks/cli/A2-cli-workflow{suffix}.md",
