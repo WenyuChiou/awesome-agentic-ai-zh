@@ -50,10 +50,17 @@
   }
 
   function prepare() {
+    // Instant navigation can land on a heading before mobile tables reflow.
+    const target = document.querySelector("article.md-typeset :target");
+    const top = target?.getBoundingClientRect().top;
     for (const table of document.querySelectorAll("article.md-typeset table:not([class]):not([data-reading-table])")) {
       if (!table.hasAttribute("data-model-family") && !table.closest('[class^="reader-"], [class*=" reader-"]')) {
         labelRows(table);
       }
+    }
+    if (target && top >= 0 && top < window.innerHeight && window.scrollY > 0) {
+      const shift = target.getBoundingClientRect().top - top;
+      if (Math.abs(shift) > 1) window.scrollBy({ top: shift, behavior: "instant" });
     }
   }
   if (typeof document$ !== "undefined") document$.subscribe(prepare);

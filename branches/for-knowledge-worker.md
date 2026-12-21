@@ -9,7 +9,7 @@
 <a id="使用情境辦公場景--ai-怎麼幫"></a>
 ## 📌 這條路幫你做什麼
 
-開完會，誰要做什麼？什麼時候要交？先確認你有權使用這份會議紀錄，再請助手列出待辦事項。逐條對照原文後，由你決定哪些內容可以採用。
+會議上說，星期五要發布說明頁。那小林整理的常見問題，也要在星期五前交嗎？請助手列出待辦事項，再回頭看看原話。換成真正的會議紀錄前，先確認你有權把內容交給這個工具。
 
 你也可以用同樣的方法整理電子郵件、週報、產品需求、研究摘要和**知識庫**。
 
@@ -38,26 +38,41 @@
 
 ## 🛠 第一個練習：把會議紀錄變成可核對的行動表
 
-這題只用 fictional（虛構）資料。把下面整段直接複製到你已能使用的 AI 聊天工具，不要放 **Private Data**：
+下面是**虛構**（fictional）的會議紀錄。直接複製到聊天工具就好，別貼私人資料（Private Data）。
 
 ```text
-你是會議整理助手。只能使用下方會議紀錄，不要補猜沒有寫出的名字或日期。
+只根據下面的會議紀錄，
+把決議和待辦整理成表格。
+每列都要附一小段原話。
 
-請輸出 Markdown 表格，欄位固定為：
-Decision | Action Item | Owner | Due date | Source sentence | Needs confirmation
+請依序列出六欄。
+決議（Decision）
+待辦（Action Item）
+負責人（Owner）
+期限（Due date）
+原話（Source sentence）
+待確認
+（Needs confirmation）
 
-規則：
-1. 每一列都要抄一小段 Source sentence，讓我能回頭核對。
-2. Owner 或 Due date 沒寫清楚時，填「未知」，並在 Needs confirmation 填「是」。
-3. 不要寄出、貼到群組或寫回任何系統；只產生草稿。
-4. 最後加上 Human Review 清單：來源、負責人、期限、敏感資料、收件人。
+負責人可寫姓名或職稱。
+負責人或期限沒寫，
+只在缺的欄位填「未知」，
+並在 Needs confirmation
+填「是」。
+不要猜名字或日期。
+不要寄出、發到群組
+或寫回其他系統。
 
-fictional meeting note：
-「團隊決定週五先發布說明頁。小林會整理常見問題，但紀錄沒有寫期限。
-客服主管要在 9 月 3 日前確認回覆範本。是否寄信給全部客戶，會後再決定。」
+會議紀錄
+團隊決定週五發布說明頁。
+小林會整理常見問題。
+客服主管要在 9 月 3 日前
+確認回覆範本。
+要不要寄信給所有客戶，
+會後再決定。
 ```
 
-完成後，逐句對照 `Source sentence`。如果 AI 把「小林的期限」或「寄信決定」補出來，就退回修改；這一步就是 **Human Review**。
+**你來核對（Human Review）。** 週五要發布的是說明頁。小林的期限應該是「未知」。9 月 3 日前要確認範本的是客服主管。寄不寄信還沒決定。分享前，再查一次有沒有敏感資料、收件人對不對。
 
 <a id="層級建議"></a>
 ## 📚 先選一個入口
@@ -198,11 +213,11 @@ fictional meeting note：
 
 ## ✅ 完成檢查與下一站
 
-- [ ] 我能從虛構的會議紀錄中列出決議（Decision）和待辦事項（Action Item），並找出每一項對應的原句（Source sentence）。
-- [ ] 我能說明應用程式（App）、連接器（Connector）、MCP 伺服器（MCP Server）和工作流程自動化（Workflow Automation）各有什麼用途。
-- [ ] 使用私人資料（Private Data）前，我會先查規定和權限。要寫入外部系統時，我會讓流程停下來等人核准（Approval Gate）。
+- [ ] 我能指出哪一句是決議，哪一件事還在等人確認。
+- [ ] 我能分清用聊天整理資料、連接工具和自動執行的差別。
+- [ ] 我查過資料能不能用，也知道怎麼讓助手在改動資料前先等人核准。
 - [ ] 我知道這次要用哪個工具，也知道哪些可以先不裝。
 
-**想用手機接著練嗎？** 從剛才的會議紀錄挑一件待辦，[請助手寫成提醒草稿](./for-everyday-users.md#reminder-practice)。原文沒寫期限，就先留空。想試試看怎麼核對多封信？接著做[報價專題](../CAPSTONE.md#track-a-project)。
+**想用手機接著練嗎？** 挑小林的待辦，[請助手寫成提醒草稿](./for-everyday-users.md#reminder-practice)。期限還沒定，請助手先問你。想一次核對多封信，就試試[報價專題](../CAPSTONE.md#track-a-project)。
 
 想接自己的工具？看 [Stage 5.2 — MCP](../stages/05-claude-code-ecosystem.md#52--mcpmodel-context-protocol-基礎)。想讓工作中斷後能接著做？看 [Stage 7](../stages/07-multi-agent-production.md)。想自己寫程式或檢查程式碼？看[開發者路線](./for-developer.md)。

@@ -10,9 +10,9 @@
 
 ## 📌 這條路幫你做什麼
 
-AI 程式助手像一位會讀檔案、改程式、跑指令的隊友。它做得快，也可能做錯。這條路教你先把任務縮小，再看懂每個改動，最後由人決定要不要留下。
+新同事照著專案的說明檔 `README.md` 安裝，讀到一半就卡住了。你可以請 AI 程式助手找出容易讓人誤會的地方。這次只改一句，看看改完有沒有更清楚，也檢查指令有沒有被改動。
 
-先學 [A1](../tracks/cli/A1-cli-intro.md) 和 [A2](../tracks/cli/A2-cli-workflow.md)，再讀 [Stage 5](../stages/05-claude-code-ecosystem.md) 的 5.1–5.4，接著做 [A3](../tracks/cli/A3-cli-production.md) 的練習。接下來建議選修 [Stage 8](../stages/08-agent-interfaces.md)。走 Track B 的讀者可以從 [Stage 7](../stages/07-multi-agent-production.md) 開始。
+還沒用過程式助手？從 [A1](../tracks/cli/A1-cli-intro.md) 選工具，到 [A2](../tracks/cli/A2-cli-workflow.md) 練習交代工作。讀完 [Stage 5](../stages/05-claude-code-ecosystem.md) 的 5.1–5.4，再到 [A3](../tracks/cli/A3-cli-production.md) 練習檢查改動。想換操作介面，建議選修 [Stage 8](../stages/08-agent-interfaces.md)。如果你已經做出自己的工具，[Stage 7](../stages/07-multi-agent-production.md) 會帶你測試它，並設定哪些動作要先經人核准。
 
 ## 🎯 學習目標
 
@@ -55,31 +55,34 @@ AI 程式助手像一位會讀檔案、改程式、跑指令的隊友。它做�
 
 ## 🛠 第一個練習：完成一次可回復的小改
 
-請在可丟棄的 demo repo 或新 branch 操作。直接把下面這段貼給 Coding Agent：
+找一個練習用的 Git 專案，確認 `README.md` 已經納入版本管理。在專案資料夾執行 `git status --short`。如果列出任何檔案，先換一份乾淨的練習專案。再把這段貼給助手。
 
 ```text
-先做 read-only plan，不要修改任何檔案。
+先只讀 README.md。
+找一句容易誤會的說明。
+列出原句和建議改法，
+保留原意和所有指令。
+怎麼檢查？怎麼復原？
 
-任務：找出 README.md 裡一個可以說得更清楚、但不改變技術意思的句子。
-請先回報：
-1. 你要改哪一句。
-2. 為什麼這是小範圍改動。
-3. 我應該執行哪個 test 或文件檢查。
-4. rollback 方法。
-
-在我明確人工批准前，不要寫檔。批准後只准修改 README.md。
-完成後顯示 git diff -- README.md，並回報 test 結果。
-不要 push、merge 或 deploy。
+等我明確同意才能寫檔。
+只改我同意的那一句。
+改完列出差異。
+不要暫存或提交。
+不要 push、merge
+或 deploy。
 ```
 
-收到 plan 後，由 Human／人工讀完再批准。修改完成後，自己執行：
+先由人工確認助手的**修改計畫**（read-only plan）。覺得改法合適，再回覆「同意，只改剛才那一句」。改完後，自己跑這三行。
 
 ```powershell
+git status --short
 git diff -- README.md
-# 接著執行這個 repo 的文件 test 或最小相關 test
+git diff --check
 ```
 
-如果改動不是你要的，先看 `git status`，確認 `README.md` 沒有別人的工作，再只 Rollback 這次練習產生的改動。不要用會清掉整個工作區的指令。
+第一行應該只列出 `README.md`。第二行用來逐字比對，尤其要看指令有沒有變。第三行檢查多餘的空白等格式問題。專案如果有文件測試（test），也跑一次。
+
+想**復原**（rollback）？確認沒人接著改過這句，再用編輯器把原句放回去，存檔後重跑第一行。這次應該沒有輸出。不要用會清掉整個工作區的指令。
 
 <a id="推薦工具"></a>
 <a id="tier-升級路徑"></a>
@@ -178,9 +181,9 @@ git diff -- README.md
 ## ✅ 完成檢查與下一站
 
 - [ ] 我能說出 Coding Agent／Harness、Router 與 Local Model Runtime 的差別。
-- [ ] 工具先給 read-only plan，得到人工批准後才改一個檔案。
-- [ ] 我讀過完整 Diff，也真的執行了對應 Test。
-- [ ] 我知道如何只 Rollback 這次改動，而且工具沒有 push、merge 或 deploy。
+- [ ] 助手先提出改法，等我同意才改那一句。
+- [ ] 我檢查過修改前後的差異，也跑過格式檢查。
+- [ ] 我能只復原這一句。助手沒有推送、合併或部署。
 
 下一站：要設計 Skills／MCP，走 [Stage 5](../stages/05-claude-code-ecosystem.md)；要做 Eval、Observability 與 production gate，走 [Stage 7](../stages/07-multi-agent-production.md)；要比較 CLI agents，打開 [CLI agent 指南](../resources/cli-agents-guide.md)。
 

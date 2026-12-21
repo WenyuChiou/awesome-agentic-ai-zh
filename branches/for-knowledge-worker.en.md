@@ -8,7 +8,7 @@
 
 <a id="use-cases-office-scenarios--how-ai-helps"></a>
 ## 📌 What this path helps you do
-After a meeting, who needs to do what, and by when? Check that you have permission to use the notes. Ask the assistant to list the tasks, then check each one against the original before deciding what to keep.
+The help page goes live on Friday. Does Lin have to finish the FAQs by Friday too? Ask your assistant for a task list, then check what people actually said. Before using real meeting notes, make sure you can share them with the tool.
 
 You can use the same approach to sort email, draft weekly reports, organize product requirements, summarize research and maintain a **knowledge base**.
 
@@ -32,19 +32,54 @@ You can use the same approach to sort email, draft weekly reports, organize prod
 **Do not conflate them: App／Connector is a service bridge; MCP Server is a protocol endpoint; Workflow Automation repeats triggers, conditions, and actions.** One product may include more than one of them, but the names are not interchangeable.
 
 ## 🛠 First exercise: turn meeting notes into a checkable action table
-Use fictional data only; do not include **Private Data**. Copy this prompt into an AI chat tool:
+Copy these **fictional** notes into a chat. Leave out private data.
+
 ```text
-You are a meeting-notes assistant. Use only the note below; do not invent names or dates.
-Output a Markdown table with fixed columns:
-Decision | Action Item | Owner | Due date | Source sentence | Needs confirmation
-Rules:
-1. Copy a short Source sentence in every row.
-2. If Owner or Due date is unclear, write “unknown” and mark Needs confirmation “yes”.
-3. Do not send, post, or write to any system; produce a draft only.
-4. End with a Human Review checklist: source, owner, deadline, sensitive data, recipients.
-Fictional meeting note: “The team decided to publish the help page Friday. Lin will organize FAQs, but no deadline is recorded. The support lead must confirm the reply template by September 3. Whether to email all customers will be decided after the meeting.”
+Use only these notes.
+List decisions and
+tasks in a table.
+Quote a short passage
+in each row.
+
+Use these six columns
+in this order.
+Decision
+Action Item
+Owner
+Due date
+Source sentence
+Needs confirmation
+
+Keep a name or
+job title as the owner.
+If the owner or due
+date is missing,
+write “unknown” only
+in the missing field
+and
+mark Needs confirmation
+“yes”.
+Do not invent names
+or dates.
+Do not send, post to
+a group or update
+any system.
+
+Meeting notes
+We agreed to publish
+the help page Friday.
+Lin will organize
+the FAQs.
+The support lead must
+check the reply
+template by
+September 3.
+After the meeting,
+we’ll decide whether
+to email all customers.
 ```
-Compare every Source sentence. If AI invents Lin’s deadline or the email decision, reject the draft: this is **Human Review**.
+
+**Check the draft yourself (Human Review).** Friday applies to the page. Lin’s deadline is “unknown.” The support lead has until September 3 to check the template. No one has decided whether to send the email. Before sharing, check for sensitive details and verify the recipients.
 
 <a id="tier-recommendations"></a>
 ## 📚 Choose an entry point
@@ -136,11 +171,11 @@ Stars are this project’s teaching-fit ratings, not GitHub stars. Ask an admini
 </details>
 
 ## ✅ Completion check and next stop
-- [ ] I can list each decision and action item from fictional meeting notes and find the source sentence for each one.
-- [ ] I can explain what an app, a connector, an MCP server and workflow automation each do.
-- [ ] I check policies and permissions before using private data. Before writing to an external system, I make the workflow wait for human approval at an approval gate.
+- [ ] I can tie a decision to a quote and point out what still needs confirmation.
+- [ ] I can tell when to use chat, connect a tool or automate a task.
+- [ ] I checked permission to use the data. I can make the assistant wait for approval before changing anything.
 - [ ] I know which tool I need for this task and which ones I can skip.
 
-**Want to keep going on your phone?** Pick a task from the meeting notes and [ask for a reminder draft](./for-everyday-users.en.md#reminder-practice). Leave the due date blank if the notes don’t give one. To practice checking several emails, try the [quote comparison project](../CAPSTONE.en.md#track-a-project).
+**On your phone?** Take Lin’s task and [ask for a reminder draft](./for-everyday-users.en.md#reminder-practice). Ask the assistant to check with you about the missing deadline. For practice with several emails, try the [quote comparison project](../CAPSTONE.en.md#track-a-project).
 
 To connect a custom tool, see [Stage 5.2 — MCP](../stages/05-claude-code-ecosystem.en.md#52--mcp-model-context-protocol--foundation). To resume interrupted work, see [Stage 7](../stages/07-multi-agent-production.en.md). To write or review code, follow the [Developer path](./for-developer.en.md).

@@ -10,7 +10,7 @@
 <a id="what-this-path-helps-you-do"></a>
 ## 📌 What this path helps you do
 
-AI can help you draft a lesson, design exercises or organize feedback. Protect student privacy before sharing any material. Then check the draft for accuracy and decide whether it suits your class.
+“The shadow got longer.” You ask, “What did you move?” Your student isn’t sure. Ask an assistant to plan a short activity where students can try twice and describe what changed.
 
 Try the exercise below with a **school-approved AI tool**. No coding is required. If you later want to automate routine tasks, see [Track A](../tracks/cli/A1-cli-intro.en.md).
 
@@ -50,30 +50,49 @@ After completing this page, you can:
 <a id="first-exercise-draft-a-classroom-activity-you-can-check"></a>
 ## 🛠 First exercise: draft a classroom activity you can check
 
-This is a **fictional scenario**; do not include student data. Copy the entire block below into a school-approved AI tool:
+The two brief questions at the end make up an **Exit Ticket**. Use the answers to decide where to start next time.
+
+Use a **fictional** classroom and no student data. Paste this into a school-approved AI tool.
 
 ```text
-This is a fictional classroom scenario and contains no real student data.
+Plan a 15-minute
+activity for upper
+elementary students.
+Explore shadow length.
+Use only paper,
+a pencil and
+a flashlight.
 
-Help me draft a 15-minute activity for upper-elementary students on “Why do shadows become longer or shorter?”
-Please provide:
-1. One observable Learning Objective.
-2. One activity using only paper, a pencil, and a flashlight.
-3. Two levels of Scaffolding: a small hint first, then a more explicit hint; do not state the answer directly.
-4. One Formative Assessment.
-5. One Exit Ticket with only two short questions.
-6. Three scientific facts the teacher must verify before use.
+1. What should students
+   be able to explain?
+2. Describe two trials.
+   What stays still?
+   Move just one thing.
+3. Give a small hint,
+   then a clearer one.
+   Let students answer.
+4. Ask one question
+   midway to check
+   understanding.
+5. End with two short
+   questions.
+6. List three facts
+   about the science
+   for me to verify.
 
-Use short sentences. Do not grade real students or pretend to know students’ abilities or needs.
+Use short sentences.
+Do not grade students
+or guess their skills
+or needs.
 ```
 
-When you receive the draft, do not send it directly to students. Perform a **Human Review**:
+Pick up a flashlight and try the activity yourself. Before class, do a **Human Review**.
 
-- [ ] The Learning Objective makes the expected student behavior clear.
-- [ ] Scientific facts can be checked against a textbook or reliable source.
-- [ ] Hints help students think rather than answer for them.
-- [ ] Materials, language, and activity fit this age group and class.
-- [ ] There is no Student Data, and AI is not deciding grades.
+- [ ] Students can say what they moved and how the shadow changed.
+- [ ] I can verify all three facts in a textbook or another reliable source.
+- [ ] Both hints leave room for students to think.
+- [ ] The materials, steps and wording suit my class.
+- [ ] The draft contains no personal student information. The teacher decides grades.
 
 <a id="references"></a>
 <a id="reading-materials"></a>
@@ -128,8 +147,8 @@ Read your own school policy first, then the three documents above. Official guid
 
 - [ ] I have read school policy and know which tools I may use.
 - [ ] I can explain the difference between Scaffolding, Formative Assessment, and Rubric.
-- [ ] I completed one activity draft with fictional content and performed Human Review item by item.
-- [ ] I did not upload Student Data or give grades or major decisions to AI.
+- [ ] I drafted an activity for a fictional class and tried the steps myself.
+- [ ] I shared no student data. Teachers keep control of grades and other important decisions.
 
 Next stop: use [Track A](../tracks/cli/A1-cli-intro.en.md) for daily automation; use [Stage 3](../stages/03-tool-use-and-hello-agent.en.md) to build a teaching Agent; use [Stage 6](../stages/06-memory-rag.en.md) for a materials knowledge base; and see the [Researcher path](./for-researcher.en.md) if you also do research.
 

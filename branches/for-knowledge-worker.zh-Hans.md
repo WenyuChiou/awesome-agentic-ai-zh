@@ -8,7 +8,7 @@
 
 <a id="使用场景办公场景--ai-怎么帮"></a>
 ## 📌 这条路帮你做什么
-开完会，谁要做什么？什么时候要交？先确认你有权使用这份会议记录，再请助手列出待办事项。逐条对照原文后，由你决定哪些内容可以采用。
+会议上说，星期五要发布说明页。那小林整理的常见问题，也要在星期五前交吗？请助手列出待办事项，再回头看看原话。换成真正的会议记录前，先确认你有权把内容交给这个工具。
 
 你也可以用同样的方法整理电子邮件、周报、产品需求、研究摘要和**知识库**。
 
@@ -32,19 +32,41 @@
 **三者不要混在一起：App／Connector 是服务里的桥；MCP Server 是协议端点；Workflow Automation 是会反复执行 trigger、条件与 action 的流程。** 同一产品可以同时包含它们，但名称不能互换。
 
 ## 🛠 第一个练习：把会议记录变成可核对的行动表
-只用 fictional（虚构）数据，不要放 **Private Data**：
+下面是**虚构**（fictional）的会议记录。直接复制到聊天工具就好，别贴私人数据（Private Data）。
+
 ```text
-你是会议整理助手。只能使用下方会议记录，不要补猜没有写出的名字或日期。
-请输出 Markdown 表格，字段固定为：
-Decision | Action Item | Owner | Due date | Source sentence | Needs confirmation
-规则：
-1. 每一列都抄一小段 Source sentence，让我能回头核对。
-2. Owner 或 Due date 不清楚时填“未知”，并在 Needs confirmation 填“是”。
-3. 不要寄出、贴到群组或写回任何系统，只产生草稿。
-4. 最后加入 Human Review 清单：来源、负责人、期限、敏感数据、收件人。
-fictional meeting note：“团队决定周五先发布说明页。小林会整理常见问题，但没有写期限。客服主管要在 9 月 3 日前确认回复范本。是否寄信给全部客户，会议后再决定。”
+只根据下面的会议记录，
+把决议和待办整理成表格。
+每列都要附一小段原话。
+
+请按顺序列出六列。
+决议（Decision）
+待办（Action Item）
+负责人（Owner）
+期限（Due date）
+原话（Source sentence）
+待确认
+（Needs confirmation）
+
+负责人可写姓名或职称。
+负责人或期限没写，
+只在缺的字段填“未知”，
+并在 Needs confirmation
+填“是”。
+不要猜名字或日期。
+不要发送、发到群里
+或写回其他系统。
+
+会议记录
+团队决定周五发布说明页。
+小林会整理常见问题。
+客服主管要在 9 月 3 日前
+确认回复模板。
+要不要发邮件给所有客户，
+会后再决定。
 ```
-逐句对照 Source sentence；若 AI 补出期限或寄信决定，就退回修改，这就是 **Human Review**。
+
+**你来核对（Human Review）。** 周五要发布的是说明页。小林的期限应该是“未知”。9 月 3 日前要确认模板的是客服主管。寄不寄信还没决定。分享前，再查一次有没有敏感数据、收件人对不对。
 
 <a id="层级建议"></a>
 ## 📚 先选一个入口
@@ -136,11 +158,11 @@ fictional meeting note：“团队决定周五先发布说明页。小林会整�
 </details>
 
 ## ✅ 完成检查与下一站
-- [ ] 我能从虚构的会议记录中列出决议（Decision）和待办事项（Action Item），并找出每一项对应的原句（Source sentence）。
-- [ ] 我能说明应用程序（App）、连接器（Connector）、MCP 服务器（MCP Server）和工作流程自动化（Workflow Automation）各有什么用途。
-- [ ] 使用私人数据（Private Data）前，我会先查规定和权限。要写入外部系统时，我会让流程停下来等人批准（Approval Gate）。
+- [ ] 我能指出哪一句是决议，哪一件事还在等人确认。
+- [ ] 我能分清用聊天整理数据、连接工具和自动运行的差别。
+- [ ] 我查过数据能不能用，也知道怎么让助手在改动数据前先等人批准。
 - [ ] 我知道这次要用哪个工具，也知道哪些可以先不装。
 
-**想用手机接着练吗？** 从刚才的会议记录里挑一件待办事项，[请助手写成提醒草稿](./for-everyday-users.zh-Hans.md#reminder-practice)。原文没写截止时间，就先留空。想试试怎么核对多封邮件？接着做[报价项目](../CAPSTONE.zh-Hans.md#track-a-project)。
+**想用手机接着练吗？** 挑小林的待办，[请助手写成提醒草稿](./for-everyday-users.zh-Hans.md#reminder-practice)。期限还没定，请助手先问你。想一次核对多封邮件，就试试[报价项目](../CAPSTONE.zh-Hans.md#track-a-project)。
 
 想接自己的工具？看 [Stage 5.2 — MCP](../stages/05-claude-code-ecosystem.zh-Hans.md#52--mcpmodel-context-protocol-基础)。想让工作中断后能接着做？看 [Stage 7](../stages/07-multi-agent-production.zh-Hans.md)。想自己写程序或检查代码？看[开发者路线](./for-developer.zh-Hans.md)。

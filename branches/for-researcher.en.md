@@ -155,7 +155,7 @@ Connect the steps in [A3](../tracks/cli/A3-cli-production.en.md) or [Stage 7](..
 <a id="literature-rag--qa"></a>
 ## 🛠 First exercise: verify three answers about one paper
 
-Try this yourself or [revisit the two studies](#research-question).
+You checked Liu’s 51.5% figure. [Revisit both studies](#research-question) or check three answers against a new paper.
 
 Before uploading, confirm that the **license or copyright** and the **tool's terms** allow it. Public access is not permission to upload a paper to another service.
 
@@ -182,7 +182,7 @@ inferences.
    authors mention?
 ```
 
-Open each citation. Check the numbers, datasets, and scope against the paper. Mark any claim the paper does not back up as **unsupported**.
+Check numbers, datasets and scope. For question 3, find the results. Did the authors also state those limits? Mark unsubstantiated claims **unsupported**.
 
 <a id="tier-recommendations"></a>
 ## 📚 Choose an entry point
@@ -249,7 +249,7 @@ Use the first guide to verify citations. Before uploading files, check the secon
 - [ ] I can explain what 51.5% measures and point to the passage.
 - [ ] I compared two papers in a table and wrote one testable research question.
 - [ ] I checked each of the three answers against the cited original text.
-- [ ] I found an example supported by the original or marked unsupported.
+- [ ] I can tell what the authors said from what the assistant inferred.
 - [ ] I did not upload unapproved Private Data.
 - [ ] I saved sources, questions, tool name, date, and my judgment.
 

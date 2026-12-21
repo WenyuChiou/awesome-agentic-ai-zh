@@ -9,9 +9,9 @@
 <a id="使用场景开发场景-ai-怎么帮"></a>
 ## 📌 这条路帮你做什么
 
-AI 编程助手像一个会读文件、改代码、运行命令的队友。它速度快，也可能出错。这条路教你先缩小任务，再看懂每项改动，最后由人决定是否保留。
+新同事照着项目的说明文件 `README.md` 安装，读到一半就卡住了。你可以请 AI 编程助手找出容易让人误会的地方。这次只改一句，看看改完有没有更清楚，也检查命令有没有被改动。
 
-先学 [A1](../tracks/cli/A1-cli-intro.zh-Hans.md) 和 [A2](../tracks/cli/A2-cli-workflow.zh-Hans.md)，再读 [Stage 5](../stages/05-claude-code-ecosystem.zh-Hans.md) 的 5.1–5.4，接着做 [A3](../tracks/cli/A3-cli-production.zh-Hans.md) 的练习。接下来建议选修 [Stage 8](../stages/08-agent-interfaces.zh-Hans.md)。走 Track B 的读者可以从 [Stage 7](../stages/07-multi-agent-production.zh-Hans.md) 开始。
+还没用过编程助手？从 [A1](../tracks/cli/A1-cli-intro.zh-Hans.md) 选工具，到 [A2](../tracks/cli/A2-cli-workflow.zh-Hans.md) 练习交代工作。读完 [Stage 5](../stages/05-claude-code-ecosystem.zh-Hans.md) 的 5.1–5.4，再到 [A3](../tracks/cli/A3-cli-production.zh-Hans.md) 练习检查改动。想换操作界面，建议选修 [Stage 8](../stages/08-agent-interfaces.zh-Hans.md)。如果你已经做出自己的工具，[Stage 7](../stages/07-multi-agent-production.zh-Hans.md) 会带你测试它，并设置哪些动作要先经人批准。
 
 ## 🎯 学习目标
 
@@ -52,22 +52,34 @@ AI 编程助手像一个会读文件、改代码、运行命令的队友。它�
 <a id="code-review"></a>
 ## 🛠 第一个练习：完成一次可回滚的小改
 
-请在可丢弃的 demo repo 或新 branch 操作，把下面内容贴给 Coding Agent：
+找一个练习用的 Git 项目，确认 `README.md` 已经纳入版本管理。在项目文件夹里运行 `git status --short`。如果列出任何文件，先换一份干净的练习项目。再把这段贴给助手。
+
 ```text
-先做 read-only plan，不要修改任何文件。
-任务：找出 README.md 中一句可以更清楚、但不改变技术含义的句子。
-请先回报要改哪一句、为什么是小范围改动、应运行哪个 test 或文档检查，以及 rollback 方法。
-在我明确人工 Approval 前不要写文件。批准后只准修改 README.md。
-完成后显示 git diff -- README.md，并回报 Test 结果。不要 push、merge 或 deploy。
+先只读 README.md。
+找一句容易误会的说明。
+列出原句和建议改法，
+保留原意和所有命令。
+怎么检查？怎么还原？
+
+等我明确同意才能写文件。
+只改我同意的那一句。
+改完列出差异。
+不要暂存或提交。
+不要 push、merge
+或 deploy。
 ```
-读完 plan 后由人工批准。修改完成后运行：
+
+先由人工检查助手的**修改计划**（read-only plan）。觉得改法合适，再回复“同意，只改刚才那一句”。改完后，自己运行这三行。
 
 ```powershell
+git status --short
 git diff -- README.md
-# 接着运行这个 repo 的文档 test 或最小相关 test
+git diff --check
 ```
 
-若改动不对，确认 README.md 没有别人的工作后，只回滚本练习的改动；不要清空整个工作区。
+第一行应该只列出 `README.md`。第二行用来逐字比对，尤其要看命令有没有变。第三行检查多余的空白等格式问题。项目如果有文档测试（test），也跑一次。
+
+想**还原**（rollback）？确认没人接着改过这句，再用编辑器把原句放回去，保存后再次运行第一行。这次应该没有输出。不要清空整个工作区。
 
 <a id="推荐工具"></a><a id="tier-升级路径"></a>
 ## 📚 先选一个入口
@@ -140,9 +152,9 @@ git diff -- README.md
 <a id="也适用其他分支"></a>
 ## ✅ 完成检查与下一站
 - [ ] 我能说出 Coding Agent／Harness、Router 与 Local Model Runtime 的区别。
-- [ ] 工具先给 read-only plan，人工批准后才改一个文件。
-- [ ] 我读过完整 Diff，也执行了对应 Test。
-- [ ] 我知道如何只 Rollback 这次改动，而且工具没有 push、merge 或 deploy。
+- [ ] 助手先提出改法，等我同意才改那一句。
+- [ ] 我检查过修改前后的差异，也跑过格式检查。
+- [ ] 我能只还原这一句。助手没有推送、合并或部署。
 
 下一站：设计 Skills／MCP 走 [Stage 5](../stages/05-claude-code-ecosystem.zh-Hans.md)；做 Eval、Observability 与 production gate 走 [Stage 7](../stages/07-multi-agent-production.zh-Hans.md)；比较 CLI agents 看 [CLI agent 指南](../resources/cli-agents-guide.zh-Hans.md)。
 
