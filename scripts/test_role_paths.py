@@ -994,9 +994,9 @@ def test_knowledge_worker_first_exercise_is_copyable_grounded_and_human_gated(lo
     ):
         assert token.casefold() in exercise.casefold(), (locale, token)
     grounded_rules = {
-        "zh-TW": ("不要猜名字或日期。", "填「未知」", "Needs confirmation 填「是」"),
-        "en": ("do not invent names or dates", "write “unknown”", "mark Needs confirmation “yes”"),
-        "zh-Hans": ("不要猜名字或日期。", "填“未知”", "Needs confirmation 填“是”"),
+        "zh-TW": ("不要猜名字或日期。", "姓名或職稱", "只在缺的欄位填「未知」", "Needs confirmation 填「是」"),
+        "en": ("do not invent names or dates", "name or job title", "write “unknown” only in the missing field", "mark Needs confirmation “yes”"),
+        "zh-Hans": ("不要猜名字或日期。", "姓名或职称", "只在缺的字段填“未知”", "Needs confirmation 填“是”"),
     }[locale]
     prompt = re.search(r"```text\n(.+?)\n```", exercise, re.DOTALL)
     assert prompt
@@ -2036,3 +2036,18 @@ def test_handout_role_and_capstone_prompts_fit_a_phone(suffix: str) -> None:
             # Estimate the observed CJK / Latin glyph widths with a little room to spare.
             width = sum(14 if east_asian_width(c) in "WF" else 7.5 for c in line)
             assert width <= 176, line
+
+
+@pytest.mark.parametrize(
+    "suffix,skip",
+    [
+        ("", "就跳過這一步"),
+        (".zh-Hans", "就跳过这一步"),
+        (".en", "Skip `python starter.py score --save` if you already ran it"),
+    ],
+)
+def test_capstone_baseline_is_saved_once(suffix: str, skip: str) -> None:
+    page = (ROOT / f"CAPSTONE{suffix}.md").read_text(encoding="utf-8")
+    save, = (line for line in page.splitlines() if "score --save" in line)
+    assert skip in save
+    assert page.index(save) < page.index("score --compare")

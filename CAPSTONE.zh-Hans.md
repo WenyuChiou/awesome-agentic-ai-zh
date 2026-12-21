@@ -186,7 +186,9 @@ E18 确认乙家周五 16:00 前能送到。更新乙家的到货条件、来源
 
 跟着[起始示例](examples/capstone/quotation-review/builder/README.zh-Hans.md)下载完整项目，在 `builder` 文件夹运行第一批。甲家有总价，为什么乙家还是空的？
 
-**先用 `python starter.py score --save` 留下起始程序对五道题的答案，再动手改。** 写入示范只会改练习副本 `.cache/practice.xlsx` 里甲家的四格。 下面以 Windows 为例。macOS 和 Linux 的命令也在示例里。
+**改程序前，只保存一次五道题的答案。** 跑过起始示例的 `python starter.py score --save` 就跳过这一步，还没保存才执行。
+
+写入示范只会改练习副本 `.cache/practice.xlsx` 里甲家的四格。 下面以 Windows 为例。macOS 和 Linux 的命令也在示例里。
 
 通过 Stage 0–8 主线的自我检查就能开始。Stage 7.5 选修。想试着让多个助手分工，或先找文件再回答问题，都可以之后再加。
 
