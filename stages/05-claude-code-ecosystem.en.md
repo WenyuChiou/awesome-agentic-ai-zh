@@ -435,6 +435,8 @@ Refer to the current [Commands reference](https://code.claude.com/docs/en/comman
 
 See [Agent Safety Basics](../resources/agent-security.en.md) and [MCP Security Best Practices](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices).
 
+[Ace Data Cloud’s credential guide](https://docs.acedata.cloud/en/authentication) gives a concrete example. An application API key can be scoped to one service and given an expiry date and a usage limit. Account management uses a separate platform credential. Before copying any value into a tool configuration, check which component uses it and for which purpose.
+
 <details markdown="1">
 <summary>Expand 5.2: Tools, Resources, Prompts, versions, and safety</summary>
 

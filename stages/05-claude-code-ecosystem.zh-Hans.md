@@ -427,6 +427,8 @@ Claude Code 通过 `Agent` 工具把任务交给 Subagent。它有自己的对�
 
 看 [Agent 安全入门](../resources/agent-security.zh-Hans.md) 和 [MCP 官方安全指南](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices)。
 
+一个实际例子是 [Ace Data Cloud 的凭据选择文档](https://docs.acedata.cloud/en/authentication)。应用 API key 可限制到单项服务，并设置过期时间和用量上限。账户管理使用另一种平台凭据。阅读配置文档时，先分清工具运行环境与管理界面分别需要什么凭据。
+
 <details markdown="1">
 <summary>展开 5.2：Tools、Resources、Prompts、版本与安全</summary>
 
