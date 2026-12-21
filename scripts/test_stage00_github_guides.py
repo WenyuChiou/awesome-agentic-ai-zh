@@ -148,6 +148,7 @@ def test_agent_examples_pair_roles_with_products_before_model_details(suffix):
             assert f'src="../resources/ui/brands/{icon}" alt=""' in link
             assert (ROOT / "resources/ui/brands" / icon).is_file()
         assert row.count("<img ") == len(products)
+        assert row.count('class="product-break"') == len(products) - 1
 
     models = (ROOT / f"stages/01-llm-basics{suffix}.md").read_text(encoding="utf-8")
     intro = models.split("## ", 1)[0]
