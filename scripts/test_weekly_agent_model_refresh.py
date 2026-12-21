@@ -91,7 +91,7 @@ def test_scoped_facts_and_cross_locale_numbers_match() -> None:
     assert pack["provider_updates"]["deepseek"] == "2026-12-20"
     assert pack["provider_updates"]["gpt_decisions"] == "2026-10-23"
     assert pack["provider_updates"]["cloudflare_clef"] == "2026-10-23"
-    assert pack["provider_updates"]["gpt_features"] == "2026-10-15"
+    assert pack["provider_updates"]["gpt_features"] == "2026-12-21"
     assert pack["official_sources"]["deepseek_weights"] == DEEPSEEK
     assert pack["official_sources"]["cloudflare_clef"] == CLEF
     for marker in ("decision-electives", "connector-safety"):

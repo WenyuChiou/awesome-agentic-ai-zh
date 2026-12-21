@@ -19,7 +19,7 @@
 
 ## 我該從哪裡開始？
 
-新手請往下讀。也可以先[試著整理提醒](../branches/for-everyday-users.md#reminder-practice)，或[**認識語言模型**](01-llm-basics.md)。
+新手請往下讀。也可以先<a href="../branches/for-everyday-users.md#reminder-practice">試著整理提醒</a>，或<a href="01-llm-basics.md"><strong>認識語言模型</strong></a>。
 
 <a id="-學習目標"></a>
 
@@ -34,22 +34,28 @@
 
 ## 個人 AI 代理人也是 AI Agent 嗎？
 
-是。幫你處理日常事務的 AI 代理人，常叫作 **個人 AI 代理人（Personal Agent）**。你請它幫忙找個雨天也能去的地方。如果它能查到開館時間，接下來可能會這樣做。
+是。**Meta Muse** 和 **Grok Bot** 都能當你的個人助手。同一個助手可以有好幾種用法。
+
+<div class="reader-table-picker agent-examples" markdown="1">
+
+| 常見用途、代表產品和問法 |
+| :--- |
+| <span class="agent-role"><strong>個人 AI 代理人</strong> <span lang="en">Personal Agent</span></span><br /><span class="agent-task"><a class="agent-product" href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt="" width="24" height="24" align="middle" /> <strong>Meta Muse</strong></a><br class="product-break" /><a class="agent-product" href="https://docs.grok.com/grok-bot/overview"><img class="aaz-brand-icon" src="../resources/ui/brands/grok-bot.png" alt="" width="24" height="24" align="middle" /> <strong>Grok Bot</strong></a><br />「如果下雨，就不去公園了。幫我找兩間博物館吧。」</span> |
+| <span class="agent-role"><strong>聊天代理人</strong> <span lang="en">Conversational Agent</span></span><br /><span class="agent-task"><a class="agent-product" href="https://openai.com/index/introducing-chatgpt-agent/"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt="" width="24" height="24" align="middle" /></picture> <strong>ChatGPT</strong></a><br />用代理人模式找到兩間博物館後，你還可以問「但我不想走太遠，哪間離車站近？」</span> |
+| <span class="agent-role"><strong>程式開發代理人</strong> <span lang="en">Coding Agent</span></span><br /><span class="agent-task"><a class="agent-product" href="https://antigravity.google/"><img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> <strong>Google Antigravity</strong></a><br class="product-break" /><a class="agent-product" href="https://openai.com/codex/"><img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> <strong>Codex</strong></a><br />「這筆餐費怎麼算了兩次？幫我找出原因，修好後再測一次。」</span> |
+| <span class="agent-role"><strong>企業流程代理人</strong> <span lang="en">Business Workflow Agent</span></span><br /><span class="agent-task"><a class="agent-product" href="https://trailhead.salesforce.com/content/learn/modules/agentforce-deployment-quick-look/set-up-the-messaging-connection"><img class="aaz-brand-icon" src="../resources/ui/brands/salesforce.svg" alt="" width="24" height="24" align="middle" /> <strong>Salesforce Agentforce</strong></a><br />「如果客人的退款問題處理不了，就轉給真人客服。」</span> |
+
+</div>
+
+如果想知道週一哪些館有開，可以請 ChatGPT 用「<a href="https://openai.com/index/introducing-deep-research/">深度研究</a>」比對各館公告，附上來源。這時它扮演的就是**研究代理人（Research Agent）**。
+
+那麼，Meta Muse 會怎麼改行程？
 
 1. 查了附近的美術館，發現那天休館。
 2. 再查另一間博物館。當天有開，但要買票。
 3. 列出票價，問你願不願意花這筆錢。
 
-**查票價和買票是兩件事。** 你只請它找景點。即使它有買票的工具和權限，也要先問你同不同意買這張票。
-
-下面四種名稱說的是用途。同一個代理人可以做不只一種工作。
-
-| 常見用途 | 你可以怎麼請它幫忙？ |
-| :--- | :--- |
-| **個人 AI 代理人（Personal Agent）** | 找個雨天能去的室內景點。 |
-| **程式開發代理人（Coding Agent）** | 修好這個錯誤，再跑一次測試。 |
-| **研究代理人（Research Agent）** | 找出支持這個說法的研究，附上原文連結。 |
-| **企業流程代理人（Business Workflow Agent）** | 把客戶的問題分給負責的團隊。不確定時先問同事。 |
+**查票價不等於買票。** 即使有購票權限，助手也要先問你同不同意。
 
 <a id="-核心名詞"></a>
 

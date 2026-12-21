@@ -29,6 +29,15 @@ _SPEC.loader.exec_module(fr)
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 _REAL_CFG = fr.load_config(_REPO_ROOT)
 
+
+def test_stage1_retired_flash_is_distinct_from_stable_flash_lite():
+    for suffix in ("", ".zh-Hans", ".en"):
+        rel = f"stages/01-llm-basics{suffix}.md"
+        assert _scan("Gemini 3.5 Flash-Lite", _REAL_CFG, rel) == []
+        assert _scan("Gemini 3.5 Flash", _REAL_CFG, rel)
+        assert _scan("Gemini 3.5 Pro", _REAL_CFG, rel)
+
+
 # A minimal, self-contained R1 config so pattern tests don't drift with the real yml.
 _R1_CFG = {
     'stale_patterns': [{
