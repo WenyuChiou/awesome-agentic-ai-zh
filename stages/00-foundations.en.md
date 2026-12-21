@@ -98,13 +98,14 @@ Breakfast NT$80
 Lunch NT$120
 Dinner NT$150
 
-Make a table with a total.
+Show a table and total.
 ```
 
 The total should be **NT$350**. Keep a copy of the original list. Then paste this into the same chat.
 
 ```text
-Lunch was actually NT$130.
+I got the price wrong.
+Lunch cost NT$130.
 Dinner was personal.
 I can’t claim it.
 

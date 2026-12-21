@@ -128,10 +128,12 @@ def test_stage0_explains_agents_then_checks_a_draft_claim(suffix, terms, bank, r
     next_lesson = (ROOT / f"stages/01-llm-basics{suffix}.md").read_text(encoding="utf-8")
     assert f'00-foundations{suffix}.md#agent-types" target="_self"' in next_lesson
     first, correction = re.findall(r"`{3}text\n(.*?)\n`{3}", exercise, re.S)
-    # GitHub's mobile code blocks do not wrap. Leave room for the copy control.
+    # At 320px, GitHub leaves 178px for text beside the copy button.
+    # The English monospace font fits 23 characters. CJK glyphs use a different font.
+    max_columns = 23 if suffix == ".en" else 28
     for line in (first + "\n" + correction).splitlines():
         columns = sum(2 if unicodedata.east_asian_width(c) in ("F", "W") else 1 for c in line)
-        assert columns <= 28, line
+        assert columns <= max_columns, line
     original = [int(n) for n in re.findall(r"\d+", first)]
     assert original == [80, 120, 150]
     assert str(sum(original)) in exercise.split(first)[1].split(correction)[0]
