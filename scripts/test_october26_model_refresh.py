@@ -54,7 +54,8 @@ def test_kimi_direct_api_is_distinct_from_published_weights(locale: str) -> None
     assert "5" in cells[4] and "1" in cells[4] and "Kimi Code" in cells[4]
     assert "reasoning_effort" in cells[6]
     assert all(f"`{effort}`" in cells[6] for effort in ("low", "high", "max"))
-    assert "2026-10-31" in cells[6] and "2026" in cells[6]
+    assert all(term in cells[6] for term in ("K2.5", "K2.6", "K2.7 Code", "2026"))
+    assert "2026-10-31" not in cells[6]
     assert KIMI in cells[7]
     assert "https://platform.kimi.ai/docs/models" in cells[7]
     assert "https://platform.kimi.ai/docs/guide/context-caching" in cells[7]
@@ -90,16 +91,17 @@ def test_model_numbers_ids_urls_and_groups_match_across_locales() -> None:
 
 
 @pytest.mark.parametrize("locale", LOCALES)
-def test_model_choices_stay_in_the_index_without_redating_other_facts(locale: str) -> None:
+def test_models_and_api_options_stay_in_their_own_disclosures(locale: str) -> None:
     text = page(locale)
-    start = text.index('<a id="model-reference"')
-    index = text[start:text.index('<h3 id="model-access-local">', start)]
-    assert "<strong>GPT-6.2 Sol</strong>" in index and "Astra" in index
-    assert "Kimi K3.1 Pro**" in index
+    gpt = text.split('id="model-family-gpt"', 1)[1].split("</details>", 1)[0]
+    assert "GPT-6.2 Sol" in gpt and "GPT-6.3 Astra" in gpt
+    assert "GPT-6.2 Astra" in gpt and "guides/ultrafast-mode" in gpt
+    assert "guides/persistent-reasoning" in gpt and "24" in gpt
+    assert "Kimi K3.1 Pro" in family_cells(text, "Kimi")[1]
     assert "verified_on=2026-12-20" in text
     dates = "\n".join(line for line in text.splitlines() if line.startswith("<small>"))
     assert all(value in dates for value in (
-        "2026-12-20 UTC", "2026-10-26 UTC", "2026-10-08 UTC", "2026-10-15 UTC", "2026-10-23 UTC",
+        "2026-12-20 UTC", "2026-12-21 UTC", "2026-10-08 UTC", "Ultrafast / Persistent Reasoning · 2026-12-21 UTC", "2026-10-23 UTC",
     ))
     assert "gemma4:e4b" in text
 
@@ -109,7 +111,7 @@ def test_fact_pack_tracks_only_this_scoped_refresh() -> None:
     pack = config["stage01_fact_pack"]
     assert pack["verified_on"] == "2026-12-20"
     assert pack["provider_updates"]["gpt"] == "2026-11-19"
-    assert pack["provider_updates"]["kimi"] == "2026-10-26"
+    assert pack["provider_updates"]["kimi"] == "2026-12-21"
     assert pack["provider_updates"]["anthropic"] == "2026-10-08"
     assert pack["provider_updates"]["deepseek"] == "2026-12-20"
     assert pack["official_sources"]["gpt_terra"] == TERRA

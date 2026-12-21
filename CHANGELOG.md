@@ -8,6 +8,8 @@ Format: `YYYY-MM-DD · category · 1-line summary (commit-sha)`.
 
 ## 2026-12-21
 
+- **Stage 0–1 代理人與模型** · 三語用 Meta Muse、Grok Bot、ChatGPT、Google Antigravity、Codex 和 Salesforce Agentforce 的圖示與對話說明四種用途，區分聊天與深度研究。把三份重複清單整合成四列索引，能直達的家族從 9 個增至 18 個。型號和費率留在各家詳表，分清 GPT 加速與持續推理適用的版本。補上 Gemini 3.5 Flash-Lite、Live Duplex 1 和本機模型容量。修正 Muse、Mistral、Kimi、GLM、Yi 的說明及 Grok 官方連結。
+
 - **Stage 0–2 共用基礎** · 三語用一趟東京旅行串起代理人怎麼改行程、模型怎麼接話、怎麼把「不要太趕」說清楚。Stage 0 保留餐費核對，Stage 1 改用六個核心詞取代開會對話練習，訓練圖解改為選讀，保留 18 家族詳表和既有連結。Stage 2 新增可複製的行程練習，再用六筆客服留言比較寫法。修正文件站再次點擊模型規格和行程練習時的跳轉，同步更新 README、文件站首頁、進度表、A1 開場與編寫規範。
 
 - **Stage 1 認識語言模型** · 三語承接 Stage 0 的「代理人的大腦」，用同一組開會留言練習判斷誰已確認。讀圖提示和總圖移到模擬行事曆練習前。只用助手也能讀到小安的回覆，接著到 Stage 2 練習怎麼問。六段對話調整手機換行，同步校正 Stage 2 英文開頭。程式練習標為選讀，保留原有入口和模型詳表。

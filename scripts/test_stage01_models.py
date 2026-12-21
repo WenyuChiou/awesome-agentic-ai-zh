@@ -137,8 +137,10 @@ def test_stage01_uses_current_gpt_family(page: Path) -> None:
     assert "1.5" in cells[6]
     assert "https://developers.openai.com/api/docs/pricing" in cells[7]
     index = text.split('<a id="model-reference"', 1)[1].split('<h3 id="model-access-local">', 1)[0]
-    assert "GPT-6.2 Sol" in index and "GPT-6.3 Astra" in index
-    assert "2026-10-26 UTC" in text
+    assert "GPT-6.2 Sol" in cells[1] and "GPT-6.3 Astra" in cells[1]
+    assert "GPT-6.3 Astra" not in index
+    dates = text.split('id="model-family-gpt"', 1)[1].split("</details>", 1)[0]
+    assert re.search(r"<small>.*2026-10-26.*2026-11-19 UTC</small>", dates)
     assert "verified_on=2026-12-20" in text
 
 
@@ -147,10 +149,11 @@ def test_stage01_fact_pack_separates_full_table_and_gpt_update_dates() -> None:
     assert "verified_on: '2026-12-20'" in fact_pack
     assert "gpt: '2026-11-19'" in fact_pack
     assert "gpt_astra63: '2026-12-19'" in fact_pack
-    assert "kimi: '2026-10-26'" in fact_pack
+    for provider in ("kimi", "grok", "mistral", "muse", "gemma4", "llama", "phi", "yi", "glm54_public_api"):
+        assert f"{provider}: '2026-12-21'" in fact_pack
     assert "gemini: '2026-10-29'" in fact_pack
-    assert "gpt_features: '2026-10-15'" in fact_pack
-    for provider in ("typesafe_jev", "mistral", "muse", "minimax", "gemini_flash38", "hunyuan", "gemma4"):
+    assert "gpt_features: '2026-12-21'" in fact_pack
+    for provider in ("typesafe_jev", "minimax", "gemini_flash38", "hunyuan"):
         assert f"{provider}: '2026-12-20'" in fact_pack
     assert "anthropic: '2026-10-08'" in fact_pack
     assert "claude_sonnet: 'https://platform.claude.com/docs/en/models/sonnet-5-5/overview'" in fact_pack
@@ -179,7 +182,8 @@ def test_stage01_explains_typesafe_jev_without_treating_it_as_a_chat_llm(page: P
     assert "https://typesafe.ai/blog/introducing-system-one-models-and-jev" in cells[7]
     assert "https://developers.cloudflare.com/ai/models/typesafe/jev/" in cells[7]
     assert "Jev" in text
-    assert "Choice" in text and "Score" in text and "Noul" in text
+    jev = text.split('id="model-family-jev"', 1)[1].split("</details>", 1)[0]
+    assert all(term in jev for term in ("Typed Decision Model", "Choice", "Score", "Noul"))
 
 
 @pytest.mark.parametrize("page", [item[0] for item in PAGES])
@@ -227,7 +231,7 @@ def test_stage01_has_eighteen_sourced_families_and_distinguishes_muse_products(p
     assert "https://dev.meta.ai/docs/pricing-rate-limits" in rows["Muse"][7]
     assert "grok-4.7" in rows["Grok"][1]
     assert "US$2/$0.50/$6" in rows["Grok"][4]
-    assert "https://docs.x.ai/developers/models/grok-4.7" in rows["Grok"][7]
+    assert "https://docs.grok.com/developers/models/grok-4.7" in rows["Grok"][7]
     assert "mimo-v2.6-pro" in rows["MiMo"][1]
     assert "US$0.435/$0.0036/$0.87" in rows["MiMo"][4]
     assert "https://mimo.mi.com/models/en-US/mimo-v2.6-pro" in rows["MiMo"][7]
@@ -266,7 +270,7 @@ def test_stage01_argon_deprecation_is_separate_from_current_models(page: Path) -
     assert "https://aistudio.google.com/docs/models/gemini-4-live" in text
     assert "https://aistudio.google.com/docs/models/gemini-4-live-translate" in text
     index = text.split('<a id="model-reference"', 1)[1].split('<h3 id="model-access-local">', 1)[0]
-    assert "Gemini Helium" in index and "Gemini 4 Hydrogen" in cells[1]
+    assert "Gemini Helium" in cells[1] and "Gemini 4 Hydrogen" in cells[1]
     assert "Gemini 4 Argon" not in index
 
 
@@ -285,12 +289,12 @@ def test_october_preview_and_product_boundaries(page: Path) -> None:
     assert "Wonder Full" in rows["Muse"][6] and "Muse Code" in rows["Muse"][6]
     mistral = rows["Mistral"]
     assert all(f"`{model}`" in mistral[1] for model in (
-        "mistral-large-4-0", "mistral-medium-3-5-26-04", "mistral-small-4-0-26-03",
+        "mistral-large-4-0", "mistral-small-4-0-26-03",
     ))
     assert any(label in mistral[2] for label in ("已棄用", "已弃用", "deprecated"))
     assert "$1.50/$7.50" not in mistral[4]
     note = re.split(r"<summary>[^\n]* Mistral</strong></summary>", text, maxsplit=1)[1].split("</table>", 1)[1].split("</details>", 1)[0]
-    assert "2026-12-20 UTC" in note
+    assert "2026-12-21 UTC" in note
     for suffix in ("models/mistral-large-4", "resources/release-notes"):
         assert f"https://docs.mistral.ai/{suffix}" in mistral[7].split()
     assert "2026-10-29" in mistral[2]
@@ -311,11 +315,35 @@ def test_october_preview_and_product_boundaries(page: Path) -> None:
 
 
 @pytest.mark.parametrize("page", [item[0] for item in PAGES])
+def test_model_examples_keep_product_names_and_legacy_ids_out_of_recommendations(page):
+    text = page.read_text(encoding="utf-8")
+    rows = family_rows(text)
+    for family, product in (("Grok", "Grok Bot"), ("Muse", "Meta Muse")):
+        assert product not in rows[family][1]
+        assert product in rows[family][6]
+    assert "https://dev.meta.ai/docs/muse-spark-open" in rows["Muse"][7]
+    assert any(word in rows["Muse"][2] for word in ("第三方", "third-party"))
+    for older in ("Medium 3.5", "Large 3"):
+        assert older not in rows["Mistral"][1]
+        assert older in rows["Mistral"][2]
+    assert "2026-10-31" in rows["Mistral"][2]
+    assert "`mistral-medium-3-5-26-04`" in rows["Mistral"][2]
+    assert "Apache 2.0" in rows["Yi"][4]
+    for family, variants in (
+        ("Gemma", ("E4B", "31B", "128K", "256K")),
+        ("Llama", ("Scout", "Maverick", "10M", "1M", "128K")),
+        ("Phi", ("14B", "mini", "16K", "128K")),
+    ):
+        assert all(term in rows[family][3] for term in variants)
+
+
+@pytest.mark.parametrize("page", [item[0] for item in PAGES])
 def test_mistral_sources_use_versioned_model_pages(page: Path) -> None:
     text = page.read_text(encoding="utf-8")
     sources = family_cells(text, "Mistral")[7].split()
     fact_pack = (ROOT / "scripts" / "freshness-models.yml").read_text(encoding="utf-8")
     for key, slug in (
+        ("mistral_large3", "mistral-large-3-25-12"),
         ("mistral_medium35", "mistral-medium-3-5-26-04"),
         ("mistral_small4", "mistral-small-4-0-26-03"),
     ):
@@ -350,7 +378,9 @@ def test_refreshed_model_row_sentences_fit_written_chinese_style(page: Path) -> 
 @pytest.mark.parametrize("page", [item[0] for item in PAGES if ".en." not in item[0].name])
 def test_refreshed_model_review_date_sentences_fit_written_style(page: Path) -> None:
     text = page.read_text(encoding="utf-8")
-    summary = next(line for line in text.splitlines() if line.startswith("<small>") and "2026-10-26 UTC" in line)
+    kimi = text.split('id="model-family-kimi"', 1)[1].split("</details>", 1)[0]
+    summary = next(line for line in kimi.splitlines() if line.startswith("<small>"))
+    assert "2026-12-21 UTC" in summary
     visible = re.sub(r"<[^>]+>", "", summary)
     for sentence in re.split(r"(?<=[。！？])", visible):
         if sentence.strip():
@@ -594,18 +624,28 @@ def test_model_index_links_point_inside_family_disclosures(page: Path) -> None:
     text = page.read_text(encoding="utf-8")
     start = text.index('<a id="model-reference"')
     index = text[start:text.index('<h3 id="model-access-local">', start)]
-    local, cloud = re.findall(r'<div class="reader-model-picker"[^>]*>(.*?)</div>', index, re.S)
+    sections = re.findall(r'<div class="reader-model-picker"[^>]*>(.*?)</div>', index, re.S)
+    assert len(sections) == 1
+    # A single directory points to the specs. A second version list goes stale.
+    rows = [row for row in sections[0].splitlines() if row.startswith("|")][2:]
+    local, cloud, both, archive = rows
+    assert not re.search(r"\d|\$|<code>|<br", sections[0])
     pattern = r'href="#user-content-model-family-([a-z]+)"'
-    local_families = re.findall(pattern, local)
-    cloud_families = re.findall(pattern, cloud)
-    assert local_families == ["gemma", "llama", "phi", "qwen", "deepseek"]
-    assert cloud_families == [
-        "claude", "claude", "gpt", "gpt", "gemini", "gemini", "gemini", "kimi", "qwen", "deepseek",
+    assert re.findall(pattern, local) == ["gemma", "llama", "phi"]
+    assert re.findall(pattern, cloud) == ["claude", "gpt", "gemini", "grok", "jev"]
+    assert re.findall(pattern, both) == [
+        "qwen", "deepseek", "kimi", "minimax", "muse", "mistral", "hunyuan", "glm", "mimo",
     ]
-    assert "Qwen3-4B" in local and "Qwen4-Max" in cloud
-    assert "DeepSeek V4.1 Flash 1214" in local and "DeepSeek V4.1 Flash" in cloud
-    assert "1214" not in cloud and "GPT-6.3 Astra" not in local
-    destinations = [f"model-family-{family}" for family in local_families + cloud_families]
+    assert re.findall(pattern, archive) == ["yi"]
+    qwen = text.split('id="model-family-qwen"', 1)[1].split("</details>", 1)[0]
+    assert "Qwen3-4B" in qwen and "Qwen4-Max" in qwen and "Qwen4-35B-A3B" in qwen
+    deepseek = family_cells(text, "DeepSeek")
+    assert "V4.1 Flash 1214" in deepseek[1] and "V4 Pro" in deepseek[1]
+    assert "DeepSeek-V4.1-Flash-1214" in deepseek[7]
+    # Every family, including the historical one, has exactly one direct link.
+    destinations = [f"model-family-{family}" for family in re.findall(pattern, index)]
+    assert destinations == re.findall(r'<a id="(model-family-[a-z]+)"', text)
+    assert len(set(destinations)) == len(family_rows(text))
     for target in set(destinations):
         anchor = f'<a id="{target}" name="user-content-{target}"></a>'
         assert text.count(anchor) == 1
@@ -664,7 +704,7 @@ def test_previous_stage1_heading_links_still_have_targets(page: Path) -> None:
 def test_helium_does_not_mix_the_api_with_the_antigravity_picker(page: Path) -> None:
     text = page.read_text(encoding="utf-8")
     cells = family_cells(text, "Gemini")
-    assert 'href="#user-content-model-family-gemini"><strong>Gemini Helium</strong>' in text
+    assert 'href="#user-content-model-family-gemini"><strong>Gemini</strong></a>' in text
     assert "gemini-helium" in cells[1] and "2026-12-18" in cells[2]
     for term in ("Helium", "1M", "64K", "512K", "Antigravity"):
         assert term in cells[3]
@@ -674,7 +714,13 @@ def test_helium_does_not_mix_the_api_with_the_antigravity_picker(page: Path) -> 
     assert "https://antigravity.google/docs/models/" in cells[7]
     assert "https://aistudio.google.com/docs/latest-model" in cells[7]
     assert any(part in cells[3] for part in ("預設最多輸出 64K", "默认最多输出 64K", "Output defaults to a maximum of 64K"))
-    assert "gemini-live-1" in text
+    gemini = text.split('id="model-family-gemini"', 1)[1].split("</details>", 1)[0]
+    assert "gemini-live-1" in gemini and "gemini-live-duplex-1" in gemini
+    assert "gemini-3.5-flash-lite" in cells[1]
+    assert all(price in cells[4] for price in ("$0.30", "$0.03", "$2.50"))
+    assert "pricing#gemini-3.5-flash-lite" in cells[7]
+    duplex = next(line for line in text.splitlines() if "pricing#gemini-live-duplex-1" in line)
+    assert all(value in duplex for value in ("v1beta", "$0.09", "$0.105"))
     suffix = page.name.removeprefix("01-llm-basics")
     intro = (ROOT / "tracks/cli" / f"A1-cli-intro{suffix}").read_text(encoding="utf-8")
     assert "2026-12-20 UTC" in intro

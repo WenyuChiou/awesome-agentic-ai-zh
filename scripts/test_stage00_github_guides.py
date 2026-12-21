@@ -117,6 +117,45 @@ def test_stage0_trip_and_expense_rules(suffix, city, rain, closed, price, buy, a
     assert pending in practice
 
 
+@pytest.mark.parametrize("suffix", ["", ".zh-Hans", ".en"])
+def test_agent_examples_pair_roles_with_products_before_model_details(suffix):
+    source = (ROOT / f"stages/00-foundations{suffix}.md").read_text(encoding="utf-8")
+    examples = source.split('id="agent-types"', 1)[1].split("key.webp", 1)[0]
+    assert 'class="reader-table-picker agent-examples"' in examples
+    intro, table = examples.split('<div class="reader-table-picker', 1)
+    assert "Meta Muse" in intro and "Grok Bot" in intro
+    assert "introducing-chatgpt-agent/" in table.split("</div>", 1)[0]
+    research = table.split("</div>", 1)[1].split("1. ", 1)[0]
+    assert "Research Agent" in research and "introducing-deep-research/" in research
+    for role, products in {
+        "Personal Agent": ("Meta Muse", "Grok Bot"),
+        "Coding Agent": ("Google Antigravity", "Codex"),
+        "Conversational Agent": ("ChatGPT",),
+        "Business Workflow Agent": ("Salesforce Agentforce",),
+    }.items():
+        row = next(line for line in examples.splitlines() if line.startswith("|") and role in line)
+        # GitHub strips site CSS. Two columns pushed the logo away from its
+        # label at a 320 px viewport. Keep each complete example in one cell.
+        assert row.count("|") == 2
+        assert 'class="agent-role"' in row and 'class="agent-task"' in row
+        for product in products:
+            icon = {
+                "Meta Muse": "muse.webp", "Grok Bot": "grok-bot.png",
+                "Google Antigravity": "antigravity.svg", "Codex": "codex.svg",
+                "ChatGPT": "openai.svg", "Salesforce Agentforce": "salesforce.svg",
+            }[product]
+            link = next(a for a in re.findall(r"<a .*?</a>", row) if f">{product}</strong>" in a)
+            assert f'src="../resources/ui/brands/{icon}" alt=""' in link
+            assert (ROOT / "resources/ui/brands" / icon).is_file()
+        assert row.count("<img ") == len(products)
+        assert row.count('class="product-break"') == len(products) - 1
+
+    models = (ROOT / f"stages/01-llm-basics{suffix}.md").read_text(encoding="utf-8")
+    intro = models.split("## ", 1)[0]
+    assert "Meta Muse" in intro and "Large Language Model" in intro
+    assert "Grok Bot" in models.split('id="model-reference"', 1)[1]
+
+
 @pytest.mark.parametrize(
     "suffix,terms,bank,report",
     [
@@ -214,3 +253,17 @@ def test_intro_term_checks_follow_the_pages_that_teach_them() -> None:
         assert [row[locale]["term"] for row in terms["github-guide"]] == [
             "README", "License", "Issue", "Branch", "Commit", "Push", "Pull Request", "Merge"
         ]
+
+
+@pytest.mark.parametrize("suffix", ["", ".en", ".zh-Hans"])
+def test_harness_table_keeps_each_role_in_a_row(suffix: str) -> None:
+    source = (ROOT / f"stages/00-foundations{suffix}.md").read_text(encoding="utf-8")
+    table = source.split('<div class="agent-parts"', 1)[1].split("</table>", 1)[0]
+    body = table.split("<tbody>", 1)[1].split("</tbody>", 1)[0]
+    rows = re.findall(r"<tr>(.*?)</tr>", body, re.S)
+    assert len(rows) == 3
+    assert not re.sub(r"<tr>.*?</tr>", "", body, flags=re.S).strip()
+    for row, stage in zip(rows, ("01-llm-basics", "03-tool-use-and-hello-agent", "07-multi-agent-production")):
+        cells = re.findall(r"<td>(.*?)</td>", row, re.S)
+        assert len(cells) == 2
+        assert f'href="{stage}{suffix}.md' in cells[1]

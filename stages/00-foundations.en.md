@@ -19,7 +19,7 @@ An **AI agent** is a system that works toward a goal you give it. After each ste
 
 ## Where should I start?
 
-Read on, [draft a reminder](../branches/for-everyday-users.en.md#reminder-practice), or [explore language models](01-llm-basics.en.md).
+Read on, <a href="../branches/for-everyday-users.en.md#reminder-practice">draft a reminder</a>, or <a href="01-llm-basics.en.md"><strong>explore language models</strong></a>.
 
 <a id="-learning-goals"></a>
 
@@ -34,22 +34,28 @@ Read on, [draft a reminder](../branches/for-everyday-users.en.md#reminder-practi
 
 ## Is a personal agent an AI agent?
 
-Yes. A **Personal Agent** helps with everyday tasks. You ask it to find somewhere to go on a rainy day. If it can look up opening hours, here’s what it might do.
+Yes. **Meta Muse** and **Grok Bot** are two examples. Roles can overlap.
+
+<div class="reader-table-picker agent-examples" markdown="1">
+
+| Agent roles, examples and what to ask |
+| :--- |
+| <span class="agent-role"><strong>Personal Agent</strong></span><br /><span class="agent-task"><a class="agent-product" href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt="" width="24" height="24" align="middle" /> <strong>Meta Muse</strong></a><br class="product-break" /><a class="agent-product" href="https://docs.grok.com/grok-bot/overview"><img class="aaz-brand-icon" src="../resources/ui/brands/grok-bot.png" alt="" width="24" height="24" align="middle" /> <strong>Grok Bot</strong></a><br />“If it rains, find two museums we can visit instead of the park.”</span> |
+| <span class="agent-role"><strong>Conversational Agent</strong></span><br /><span class="agent-task"><a class="agent-product" href="https://openai.com/index/introducing-chatgpt-agent/"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt="" width="24" height="24" align="middle" /></picture> <strong>ChatGPT</strong></a><br />When agent mode finds two museums, ask “Which is closer to a station? I’d rather not walk far.”</span> |
+| <span class="agent-role"><strong>Coding Agent</strong></span><br /><span class="agent-task"><a class="agent-product" href="https://antigravity.google/"><img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> <strong>Google Antigravity</strong></a><br class="product-break" /><a class="agent-product" href="https://openai.com/codex/"><img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> <strong>Codex</strong></a><br />“Why did the app count this meal twice? Fix it and rerun the test.”</span> |
+| <span class="agent-role"><strong>Business Workflow Agent</strong></span><br /><span class="agent-task"><a class="agent-product" href="https://trailhead.salesforce.com/content/learn/modules/agentforce-deployment-quick-look/set-up-the-messaging-connection"><img class="aaz-brand-icon" src="../resources/ui/brands/salesforce.svg" alt="" width="24" height="24" align="middle" /> <strong>Salesforce Agentforce</strong></a><br />“If you can’t handle a refund request, pass it to a support rep.”</span> |
+
+</div>
+
+For Monday hours, use ChatGPT’s <a href="https://openai.com/index/introducing-deep-research/">deep research</a> to compare and cite museum notices. It’s now a **Research Agent**.
+
+How might Meta Muse change your itinerary?
 
 1. Check a nearby art gallery and find it’s closed that day.
 2. Find a museum that’s open but charges admission.
 3. Show you the ticket price and ask if you want to pay it.
 
-**Checking a price and buying a ticket are two separate actions.** You only asked for ideas. Even with the tools and permission to buy tickets, the agent still needs your approval for this purchase.
-
-These four roles can overlap.
-
-| Common use | What you could ask it to do |
-| :--- | :--- |
-| **Personal Agent** | Find an indoor attraction for a rainy day. |
-| **Coding Agent** | Fix this error and run the tests again. |
-| **Research Agent** | Find studies that support this claim and link to the original papers. |
-| **Business Workflow Agent** | Route each customer question to the right team. Ask a colleague if you’re unsure. |
+**Checking a price doesn’t authorize a purchase.** Even with booking access, the agent needs your approval to buy a ticket.
 
 <a id="-core-terms"></a>
 

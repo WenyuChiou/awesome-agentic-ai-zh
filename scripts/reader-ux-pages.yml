@@ -212,7 +212,7 @@ pages:
           term: 权限
           label: 权限（Permission）
     parity:
-      literals: ["Personal Agent", "Coding Agent", "Research Agent", "Business Workflow Agent", "Harness", "350", "360", "210"]
+      literals: ["Personal Agent", "Conversational Agent", "Coding Agent", "Research Agent", "Business Workflow Agent", "Harness", "350", "360", "210"]
 
   - id: first-python
     canonical: resources/first-python.md
