@@ -40,6 +40,8 @@
 - **让助手按规则做事** [Skills](https://huggingface.co/learn/context-course/en/unit1/introduction) · [MCP](https://huggingface.co/learn/context-course/en/unit2/introduction) · [Hooks](https://huggingface.co/learn/context-course/en/unit5/introduction)
 - **检查答案和过程** [Agentic RAG](https://huggingface.co/learn/agents-course/en/unit3/agentic-rag/agentic-rag) · [Observability & Evaluation](https://huggingface.co/learn/agents-course/en/bonus-unit2/introduction)
 
+<small>Hugging Face · 2026-12-03 UTC</small>
+
 <a id="-先分清五个容易混在一起的词"></a>
 
 ## 🧩 课程与证书有什么差别
@@ -82,6 +84,9 @@
   </tbody>
 </table>
 </div>
+
+<small>资料核对：2026-12-16 UTC。<br>
+新增课程核查：2026-10-15 UTC；范围只包括 Hugging Face Context Course 和 LangChain Project: Deep Agents。</small>
 
 想用中文伴读 DeepLearning.AI，可以接着看 [Datawhale 的开源整理](https://github.com/datawhalechina/agentic-ai)。
 
@@ -128,7 +133,3 @@
 - 2026-10-02：W&B AI Engineering: Agents 暂时移出现行推荐。旧入口返回 404，新入口目前无法打开。这不代表永久停课；确认可用的官方课程入口后再评估。
 
 </details>
-
-<small>资料核对：2026-12-16 UTC。<br>
-Hugging Face · 2026-12-03 UTC<br>
-新增课程核查：2026-10-15 UTC；范围只包括 Hugging Face Context Course 和 LangChain Project: Deep Agents。</small>

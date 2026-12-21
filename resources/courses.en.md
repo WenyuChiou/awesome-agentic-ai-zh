@@ -40,6 +40,8 @@ The lessons are free to read. Check whether each exercise needs an account, a ke
 - **Set rules and connect tools**　[Skills](https://huggingface.co/learn/context-course/en/unit1/introduction) · [MCP](https://huggingface.co/learn/context-course/en/unit2/introduction) · [Hooks](https://huggingface.co/learn/context-course/en/unit5/introduction)
 - **Check answers and actions**　[Agentic RAG](https://huggingface.co/learn/agents-course/en/unit3/agentic-rag/agentic-rag) · [Observability & Evaluation](https://huggingface.co/learn/agents-course/en/bonus-unit2/introduction)
 
+<small>Hugging Face · 2026-12-03 UTC</small>
+
 <a id="-first-separate-five-terms-that-are-easy-to-mix-up"></a>
 
 ## 🧩 Courses and credentials
@@ -82,6 +84,9 @@ The lessons are free to read. Check whether each exercise needs an account, a ke
   </tbody>
 </table>
 </div>
+
+<small>Data verified: 2026-12-16 UTC.<br>
+New-course verification: 2026-10-15 UTC; scope limited to Hugging Face Context Course and LangChain Project: Deep Agents.</small>
 
 For a Chinese companion to DeepLearning.AI, continue with the [open-source Datawhale guide](https://github.com/datawhalechina/agentic-ai).
 
@@ -129,7 +134,3 @@ Check Lin’s row. **The room booking should say “TBD”.** If the assistant w
 - On 2026-10-02, W&B AI Engineering: Agents was temporarily removed from current recommendations. The old link returned 404 and the replacement could not be opened. This does not establish permanent discontinuation; reconsider after a working official course entrance is confirmed.
 
 </details>
-
-<small>Data verified: 2026-12-16 UTC.<br>
-Hugging Face · 2026-12-03 UTC<br>
-New-course verification: 2026-10-15 UTC; scope limited to Hugging Face Context Course and LangChain Project: Deep Agents.</small>
