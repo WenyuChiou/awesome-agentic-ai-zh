@@ -47,9 +47,9 @@ You’ll find many of the examples on GitHub. [Get started with GitHub](../resou
 <tr><td align="left"><a href="setup-guide.en.md">Setup</a></td><td align="left">Choose a browser or desktop app, or set up your development tools.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Tools</th><td align="left"><a href="cli-agents-guide.en.md">Compare tools</a></td><td align="left">OpenRouter routes requests to models. Ollama runs models locally. OpenCode and Pi can edit code.</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Tools</th><td align="left"><a href="cli-agents-guide.en.md">Compare tools</a></td><td align="left">OpenRouter routes requests to models. Ollama runs models locally. OpenCode and Pi can edit code. You choose permissions and whether to pay.</td></tr>
 <tr><td align="left"><a href="cookbook.en.md">Cookbook</a></td><td align="left">Create a summary in Office or check sources in Gemini Notebook or Zotero.</td></tr>
-<tr><td align="left"><a href="mcp-skills-catalog.en.md">Tools and skills</a></td><td align="left">Connect a database with MCP or save a routine as a Skill.</td></tr>
+<tr><td align="left"><a href="mcp-skills-catalog.en.md">Tools and skills</a></td><td align="left">Connect a database with MCP or save a routine as a Skill. Check risks and availability before use.</td></tr>
 <tr><td align="left"><a href="agent-security.en.md">Permissions</a></td><td align="left">Limit access to selected files and ask for approval before sending anything.</td></tr>
 </tbody>
 <tbody>

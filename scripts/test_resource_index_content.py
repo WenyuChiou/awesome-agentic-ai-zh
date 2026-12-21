@@ -90,6 +90,18 @@ def test_tool_guide_names_the_tools_in_the_correct_row(locale: str) -> None:
             if f'href="{target}"' in row]
     assert len(rows) == 1
     assert all(name in rows[0] for name in ("OpenRouter", "Ollama", "OpenCode", "Pi"))
+    choice, risk = {
+        "zh-TW": ("開哪些權限、要不要付費", "先查風險和可用狀態"),
+        "zh-Hans": ("开哪些权限、要不要付费", "先查风险和可用状态"),
+        "en": ("choose permissions and whether to pay", "Check risks and availability"),
+    }[locale]
+    assert choice in rows[0]
+    catalog = f'mcp-skills-catalog{SUFFIXES[locale]}.md'
+    matches = [
+        row for row in re.findall(r"<tr>(.*?)</tr>", visible, re.DOTALL)
+        if f'href="{catalog}"' in row
+    ]
+    assert len(matches) == 1 and risk in matches[0]
 
 
 @pytest.mark.parametrize("locale", PAGES)

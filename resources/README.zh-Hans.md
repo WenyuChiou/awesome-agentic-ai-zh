@@ -47,9 +47,9 @@
 <tr><td align="left"><a href="setup-guide.zh-Hans.md">环境设置</a></td><td align="left">选择网页版、桌面应用或配置开发工具。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">工具</th><td align="left"><a href="cli-agents-guide.zh-Hans.md">工具比较</a></td><td align="left">OpenRouter 转接模型，Ollama 在本地运行模型，OpenCode 和 Pi 能帮你改代码。</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">工具</th><td align="left"><a href="cli-agents-guide.zh-Hans.md">工具比较</a></td><td align="left">OpenRouter 转接模型，Ollama 在本地运行模型，OpenCode 和 Pi 能帮你改代码。开哪些权限、要不要付费，都由你决定。</td></tr>
 <tr><td align="left"><a href="cookbook.zh-Hans.md">实用示例</a></td><td align="left">用 Office 做摘要，或用 Gemini Notebook、Zotero 核对资料。</td></tr>
-<tr><td align="left"><a href="mcp-skills-catalog.zh-Hans.md">工具与技能</a></td><td align="left">用 MCP 接数据库，用技能（Skill）让助手照固定步骤做事。</td></tr>
+<tr><td align="left"><a href="mcp-skills-catalog.zh-Hans.md">工具与技能</a></td><td align="left">用 MCP 接数据库，用技能（Skill）让助手照固定步骤做事。使用前先查风险和可用状态。</td></tr>
 <tr><td align="left"><a href="agent-security.zh-Hans.md">权限与安全</a></td><td align="left">让助手只能读指定数据，对外发送前先问你。</td></tr>
 </tbody>
 <tbody>

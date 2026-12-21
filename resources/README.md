@@ -47,9 +47,9 @@
 <tr><td align="left"><a href="setup-guide.md">環境設定</a></td><td align="left">選網頁版、桌面版，或設定開發工具。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">工具</th><td align="left"><a href="cli-agents-guide.md">工具比較</a></td><td align="left">OpenRouter 轉接模型，Ollama 在本機跑模型，OpenCode 和 Pi 能幫你改程式。</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">工具</th><td align="left"><a href="cli-agents-guide.md">工具比較</a></td><td align="left">OpenRouter 轉接模型，Ollama 在本機跑模型，OpenCode 和 Pi 能幫你改程式。開哪些權限、要不要付費，都由你決定。</td></tr>
 <tr><td align="left"><a href="cookbook.md">實作範例</a></td><td align="left">用 Office 做摘要，或用 Gemini Notebook、Zotero 核對資料。</td></tr>
-<tr><td align="left"><a href="mcp-skills-catalog.md">工具與技能</a></td><td align="left">用 MCP 接資料庫，用技能（Skill）讓助手照固定步驟做事。</td></tr>
+<tr><td align="left"><a href="mcp-skills-catalog.md">工具與技能</a></td><td align="left">用 MCP 接資料庫，用技能（Skill）讓助手照固定步驟做事。使用前先查風險和可用狀態。</td></tr>
 <tr><td align="left"><a href="agent-security.md">權限與安全</a></td><td align="left">讓助手只能讀指定資料，對外送出前先問你。</td></tr>
 </tbody>
 <tbody>
