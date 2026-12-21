@@ -111,7 +111,11 @@ def test_stage0_explains_agents_then_checks_meal_costs(suffix, terms, bank, repo
     assert not errors
     lesson, extras = metrics.visible_source.split('<a id="find-a-project">')
     assert not any(word in lesson for word in ("GitHub", "Python", "git init", "CLI", "JSON"))
-    assert bank in lesson and lesson.count("- [ ] ") == 3
+    goals = lesson.split("goal.webp", 1)[1].split('id="agent-types"', 1)[0]
+    checks = [line for line in lesson.splitlines() if line.startswith("- [ ] ")]
+    assert bank in lesson
+    assert 4 <= len(checks) == sum(line.startswith("- ") for line in goals.splitlines()) <= 6
+    assert any("Harness" in line for line in checks)
     assert lesson.index("goal.webp") < lesson.index('id="agent-types"') < lesson.index("key.webp")
     types, terms_section = lesson.split("key.webp")
     for role in ("Personal Agent", "Coding Agent", "Research Agent", "Business Workflow Agent"):

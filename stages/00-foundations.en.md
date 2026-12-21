@@ -26,6 +26,7 @@ Read on, [draft a reminder](../branches/for-everyday-users.en.md#reminder-practi
 ## <img class="course-symbol" src="../resources/ui/course/goal.webp" width="28" height="28" alt=""> Learning Goals
 
 - Explain what an AI agent is and give an everyday example.
+- Explain how the assistant uses a calculator to add up meal costs.
 - Explain why an assistant that can read receipts may still need permission to submit a claim.
 - Check how much you spent on three meals and how much you can claim.
 
@@ -140,8 +141,9 @@ What if you said “I don’t know if I can claim dinner”? Check whether the a
 ## <img class="course-symbol" src="../resources/ui/course/check.webp" width="28" height="28" alt=""> Completion Check
 
 - [ ] I can give an example of how a personal agent can help me.
-- [ ] I can explain why I spent NT$360 but can only claim NT$210.
+- [ ] I can explain which amounts the model picks and how the Harness passes them to the calculator.
 - [ ] I know how to check whether the agent has permission to submit a claim.
+- [ ] I can explain why I spent NT$360 but can only claim NT$210.
 
 ## What’s next?
 
