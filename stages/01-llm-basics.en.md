@@ -33,7 +33,7 @@ works for me.
 Mei: Tuesday afternoon
 or Wednesday morning.
 
-When are all three free?
+When is everyone free?
 ```
 
 - **If it asks about Wen**, skip to Wen’s reply.
@@ -95,7 +95,7 @@ or Wednesday morning.
 Wen: Tuesday afternoon
 works for me too.
 
-When are all three free?
+When is everyone free?
 Answer in one sentence.
 If you can’t tell yet,
 who should I ask?
@@ -125,7 +125,7 @@ The training program checks that guess against the text and adjusts the numbers 
 
 ### Will the model answer your question?
 
-You ask, “When are all three free? Answer in one sentence.” Which reply helps?
+You ask, “When is everyone free? Answer in one sentence.” Which reply helps?
 
 | How the model replies | Example |
 | :--- | :--- |
@@ -159,7 +159,7 @@ Tuesday afternoon.
 I’m free on
 Wednesday morning.
 
-When are all three free?
+When is everyone free?
 Answer in one sentence.
 If you can’t tell yet,
 who should I ask?
@@ -214,14 +214,14 @@ Checking a calendar usually leaves the model’s weights unchanged.
 **An replied. Can we set a time now?** Paste this into your assistant and check its summary.
 
 ```text
-Use only this mock data.
+Use only the mock data.
 Use no tools.
 Don’t open a calendar.
 
 Mei and Wen are free
 Wednesday morning.
 An’s calendar is open
-Wednesday, 10 to 11 a.m.
+Wednesday, 10–11 a.m.
 An: Let me check.
 I’ll reply later.
 
