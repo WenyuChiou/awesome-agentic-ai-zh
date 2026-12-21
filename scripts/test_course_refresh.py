@@ -52,6 +52,7 @@ def _text(path: Path) -> str:
 
 
 def _course_table(text: str) -> str:
+    text = text.split("## 🎯", 1)[1]
     tables = re.findall(r"<table align=\"center\">.*?</table>", text, flags=re.DOTALL)
     assert len(tables) == 1
     return tables[0]

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 from pathlib import Path
 
 import pytest
@@ -48,6 +49,7 @@ COURSE_PAIRS = (
     ("https://edu.aliyun.com/certification/cldm02", "⭐⭐⭐"),
 )
 EXTERNAL_URLS = (
+    "https://academy.claude.com/courses/ai-fluency-framework-foundations",
     "https://huggingface.co/learn/agents-course",
     "https://github.com/microsoft/ai-agents-for-beginners",
     "https://github.com/datawhalechina/hello-agents",
@@ -90,27 +92,28 @@ CORE_LABELS = {
         "Certification Exam（认证考试）",
     ),
 }
-PORTFOLIO_LINES = {
+PRACTICE_LINES = {
     "zh-TW": (
-        "我解決的問題：",
-        "Agent 可以使用的工具：",
-        "我怎麼知道它做對：",
-        "失敗時怎麼安全停止：",
-        "可執行程式或 Demo 連結：",
+        "請整理待辦清單。",
+        "誰負責什麼？何時完成？",
+        "沒給期限就填「未定」。",
+        "小安週五前交海報草稿。",
+        "小林負責訂會議室。",
     ),
     "en": (
-        "The problem I solved:",
-        "Tools my Agent can use:",
-        "How I know it worked:",
-        "How it stops safely when it fails:",
-        "Runnable code or Demo link:",
+        "Make a task list.",
+        "Who, what and when?",
+        "No date? Write “TBD”.",
+        "An’s poster draft is",
+        "due Friday.",
+        "Lin will book a room.",
     ),
     "zh-Hans": (
-        "我解决的问题：",
-        "Agent 可以使用的工具：",
-        "我怎么知道它做对了：",
-        "失败时怎么安全停止：",
-        "可执行代码或 Demo 链接：",
+        "请整理待办清单。",
+        "谁负责什么？何时完成？",
+        "没给期限就填「未定」。",
+        "小安周五前交海报草稿。",
+        "小林负责预订会议室。",
     ),
 }
 
@@ -120,6 +123,7 @@ def _without_details(text: str) -> str:
 
 
 def _course_table(text: str) -> str:
+    text = text.split("## 🎯", 1)[1]
     tables = re.findall(r"<table align=\"center\">.*?</table>", text, flags=re.DOTALL)
     assert len(tables) == 1
     return tables[0]
@@ -132,22 +136,48 @@ def test_visible_path_keeps_terms_chooser_courses_portfolio_and_return_route(
     text = PAGES[locale].read_text(encoding="utf-8")
     visible = _without_details(text)
     chooser = visible.index("## ⚡")
-    table = visible.index('<table align="center">')
+    import xml.etree.ElementTree as ET
+
+    terms = visible.index('<div class="reader-core-terms">')
+    courses = visible.index("## 🎯")
+    table = visible.index('<table align="center">', courses)
     portfolio = visible.index("## 🧪")
-
-    for label in CORE_LABELS[locale]:
-        token = f"**{label}**"
-        assert token in visible
-        assert visible.index(token) < chooser
-
-    assert chooser < table < portfolio
+    assert chooser < terms < courses < table < portfolio
+    matrix = ET.fromstring(visible[terms:courses].split("</div>", 1)[0] + "</div>")
+    headings = matrix.findall("./table/thead/tr/th")
+    assert len(headings) == 4
+    # GitHub preserves nowrap. Give the table room to scroll on narrow screens.
+    assert all(h.get("nowrap") == "nowrap" for h in headings)
+    groups = matrix.findall("./table/tbody")
+    assert len(groups) == 2
+    for group, count in zip(groups, (3, 2)):
+        rows = group.findall("tr")
+        assert len(rows) == count
+        (label,) = group.findall("tr/th")
+        assert label.get("scope") == "rowgroup" and label.get("rowspan") == str(count)
+        for row in rows:
+            assert len(row.findall("td")) == 3
+            assert all("".join(cell.itertext()).strip() for cell in row.findall("td"))
+    assert [node.text for node in matrix.findall("./table/tbody/tr/td/strong")] == list(
+        CORE_LABELS[locale]
+    )
     assert tuple(
         line.strip()
         for line in re.search(r"```text\n(.*?)\n```", visible, re.DOTALL).group(1).splitlines()
-    ) == PORTFOLIO_LINES[locale]
+    ) == PRACTICE_LINES[locale]
 
     suffix = {"zh-TW": "", "en": ".en", "zh-Hans": ".zh-Hans"}[locale]
+    assert f'href="../index{suffix}.md#course-map"' in visible
+    # Keep each verification date with the material it covers.
+    units = visible[visible.index("### ", chooser):visible.index("## 🧩")]
+    after_table = visible[visible.index("</table>", table):portfolio]
+    assert re.search(r"<small>Hugging Face · \d{4}-\d{2}-\d{2} UTC</small>", units)
+    verified_on = re.search(r"verified_on=(\d{4}-\d{2}-\d{2});", text).group(1)
+    assert re.search(rf"<small>[^<]*{verified_on} UTC", after_table)
+    assert re.search(r"<br>\s*[^<]*\d{4}-\d{2}-\d{2} UTC[^<]*</small>", after_table)
+    assert visible.index(f"../tracks/cli/A1-cli-intro{suffix}.md") < chooser
     for stage in (
+        f"../tracks/cli/A2-cli-workflow{suffix}.md",
         f"../stages/03-tool-use-and-hello-agent{suffix}.md",
         f"../stages/04-agent-frameworks{suffix}.md",
         f"../stages/07-multi-agent-production{suffix}.md",
@@ -164,8 +194,10 @@ def test_two_secondary_disclosures_are_closed_and_render_markdown(page: Path) ->
 
 
 def test_course_table_has_thirteen_rated_rows_and_four_real_rowgroups() -> None:
-    for page in PAGES.values():
+    for locale, page in PAGES.items():
         table = _course_table(page.read_text(encoding="utf-8"))
+        title = {"zh-TW": "課程", "zh-Hans": "课程", "en": "Course"}[locale]
+        assert f'<th scope="col">{title}</th>' in table
         groups = re.findall(r"<tbody>(.*?)</tbody>", table, flags=re.DOTALL)
         assert len(groups) == 4
         for group, row_count in zip(groups, (3, 6, 2, 2)):
@@ -192,6 +224,16 @@ def test_three_locales_share_the_exact_source_order_and_freshness_marker() -> No
 @pytest.mark.parametrize("locale", PAGES)
 def test_course_certificate_and_availability_facts_remain_honest(locale: str) -> None:
     text = PAGES[locale].read_text(encoding="utf-8")
+    limits = {
+        "zh-TW": ("不能單憑它判斷你能否讓系統上線", "通常不等於學位或執照"),
+        "zh-Hans": ("不能单凭它判断你能否让系统上线", "通常不等于学位或执照"),
+        "en": ("not a degree or proof you can deploy", "rarely counts as a degree or a license"),
+    }[locale]
+    visible = text.split("<details", 1)[0]
+    terms = visible[visible.index("## 🧩"):visible.index("## 🎯")]
+    for term, limit in zip(("Certificate of Completion", "Professional Certificate"), limits):
+        row = next(r for r in re.findall(r"<tr>(.*?)</tr>", terms, re.S) if f"<strong>{term}" in r)
+        assert limit in re.findall(r"<td>(.*?)</td>", row, re.S)[-1]
     markers = {
         "zh-TW": (
             "Unit 1 測驗達 80%",
@@ -330,13 +372,13 @@ def test_course_fact_pack_does_not_recommend_unavailable_wandb_portal() -> None:
 
     ux = yaml.safe_load((ROOT / "scripts/reader-ux-pages.yml").read_text(encoding="utf-8"))
     page = next(page for page in ux["pages"] if page["canonical"] == "resources/courses.md")
-    assert page["visible_section_minimums"]["chooser"] == {"min_links": 10}
+    assert page["visible_section_minimums"]["chooser"] == {"min_links": 11}
     assert page["visible_section_minimums"]["courses"] == {"min_links": 14, "min_ratings": 13}
     assert page["resource_group_rowspans"] == [3, 6, 2, 2]
 
 
 @pytest.mark.parametrize("locale", PAGES)
-def test_course_picker_renders_all_eight_choices_outside_disclosures(locale: str) -> None:
+def test_course_picker_renders_all_nine_choices_outside_disclosures(locale: str) -> None:
     """The phone layout must retain each complete choice and its original links."""
     import markdown
     import xml.etree.ElementTree as ET
@@ -353,16 +395,62 @@ def test_course_picker_renders_all_eight_choices_outside_disclosures(locale: str
         pickers[0], extensions=["md_in_html", "tables", "fenced_code"]
     )
     picker = ET.fromstring(rendered)
-    assert len(picker.findall("./div[@align='center']/table/thead/tr/th")) == 3
+    assert len(picker.findall("./div[@align='center']/table/thead/tr/th")) == 2
     rows = picker.findall("./div[@align='center']/table/tbody/tr")
-    assert len(rows) == 8
+    assert len(rows) == 9
+    assert "AI Fluency" in "".join(rows[0].itertext())
+    prerequisites = "".join(rows[1].findall("td")[0].itertext())
+    assert "Python" in prerequisites
+    assert {"zh-TW": "語言模型", "zh-Hans": "语言模型", "en": "language models"}[locale] in prerequisites
+    assert "Hugging Face" in "".join(rows[1].itertext())
+    for row in rows[2:]:
+        assert "Python" in "".join(row.itertext())
+    assert ".NET" in "".join(rows[2].itertext())
     for row in rows:
         cells = row.findall("td")
-        assert len(cells) == 3
+        assert len(cells) == 2
         assert all("".join(cell.itertext()).strip() for cell in cells)
         assert cells[1].find(".//a[@href]") is not None
-        assert row.find(".//br") is None
+        # Keep the first task with its course, never in an offscreen third column.
+        assert cells[0].find(".//br") is None
+        (separator,) = cells[1].findall("br")
+        assert (separator.tail or "").strip()
         assert row.find(".//details") is None
     assert [link.attrib["href"] for link in picker.findall(".//a[@href]")] == list(
-        EXTERNAL_URLS[:10]
+        EXTERNAL_URLS[:11]
     )
+
+
+@pytest.mark.parametrize("locale", PAGES)
+def test_github_prompt_fits_a_narrow_code_block(locale: str) -> None:
+    # GitHub keeps code on a single line. Allow roughly 11 full-width characters.
+    text = PAGES[locale].read_text(encoding="utf-8")
+    prompt = re.search(r"`{3}text\n(.*?)\n`{3}", _without_details(text), re.S)
+    assert prompt is not None
+    for line in prompt.group(1).splitlines():
+        width = sum(2 if unicodedata.east_asian_width(c) in "WF" else 1 for c in line)
+        assert width <= 22, line
+
+
+def test_narrow_course_table_has_room_for_course_names_and_the_prompt() -> None:
+    css = (ROOT / "docs/stylesheets/extra.css").read_text(encoding="utf-8")
+    narrow = "\n".join(re.findall(r"@media \(max-width: 440px\) \{(.*?)\n\}", css, re.S))
+    assert '.reader-resource-catalog tr:has(> td:nth-of-type(2) > [data-field="rating"])' in narrow
+    assert 'grid-template-columns: minmax(0, 1fr)' in narrow
+    assert re.search(
+        r":has\(\.reader-course-picker\) \.highlight pre > code\s*\{[^}]*white-space: pre-wrap",
+        css,
+    )
+
+
+def test_swipe_hint_is_github_only_and_empty_sidebar_has_no_frame() -> None:
+    for page in PAGES.values():
+        for source in (page, page.with_name(page.name.replace("courses", "README"))):
+            visible = _without_details(source.read_text(encoding="utf-8"))
+            assert visible.count('<div class="github-table-hint">') == 1
+            assert visible.index('class="github-table-hint"') < visible.index(
+                'scope="rowgroup"'
+            )
+    css = (ROOT / "docs/stylesheets/extra.css").read_text(encoding="utf-8")
+    assert ".md-typeset .github-table-hint { display: none; }" in css
+    assert ".md-nav__list:not(:has(.md-nav__item--active))" in css

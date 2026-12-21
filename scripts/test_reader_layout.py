@@ -199,7 +199,8 @@ def test_layout_rules_do_not_shrink_or_hide_important_content() -> None:
 
 def test_phone_catalogs_use_full_width_instead_of_a_category_column() -> None:
     css = (ROOT / "docs/stylesheets/extra.css").read_text(encoding="utf-8")
-    phone = css[css.index("/* Phone catalogs: category heading, then full-width resources. */"):]
+    start = css.index("/* Phone catalogs: category heading, then full-width resources. */")
+    phone = css[start:css.index("\n}", start)]
     assert "@media (max-width: 900px)" in phone
     for selector in ("table:not([class])", "tbody", "tr", 'th[scope="rowgroup"]', "td"):
         assert f".reader-resource-catalog {selector}" in phone
@@ -207,8 +208,12 @@ def test_phone_catalogs_use_full_width_instead_of_a_category_column() -> None:
     assert "box-sizing: border-box" in phone
     assert "clip-path: inset(50%)" in phone  # column labels remain accessible
     assert 'div[data-field="identity"]' in phone and "font-size: inherit" in phone
-    assert "width: 29%" not in phone
+    assert "width: 29%" not in css[start:]
     assert "display: none" not in phone
+    # Check later overrides too, without matching unrelated GitHub-only hints.
+    assert not re.search(
+        r"\.reader-resource-catalog\b[^{}]*\{[^{}]*\bdisplay\s*:\s*none\b", css,
+    )
 
 
 def test_centered_markdown_table_renders_cells_links_and_alignment() -> None:

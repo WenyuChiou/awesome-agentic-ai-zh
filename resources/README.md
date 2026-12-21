@@ -1,146 +1,97 @@
-# `resources/` 工具櫃
+# 學習資源
 
 <div align="right">
   <strong>繁體中文</strong> | <a href="./README.zh-Hans.md">简体中文</a> | <a href="./README.en.md">English</a>
 </div>
 
-先想想你卡在哪一步。要安裝工具、查名詞，還是找個範例跟著做？從下表挑一份需要的指南就好。
+想用平常的聊天視窗試試看？從海報提醒開始就好。想自己寫程式，再看 Python 範例。
 
 ## 🧭 你現在卡在哪裡？
 
-需要時再看　[開源專案入門](../resources/github-guide.md) · [第一次跑 Python 範例](../resources/first-python.md)
-
-<div class="reader-route-table" role="region" tabindex="0" aria-label="依需求選擇資源">
+<div class="reader-route-table" data-guide-index="true" role="region" tabindex="0" aria-label="你想做什麼">
 <table align="center">
-<thead>
-<tr>
-<th scope="col" align="left">你現在想做什麼</th>
-<th scope="col" align="left" width="340">先打開這一份</th>
-</tr>
-</thead>
+<thead><tr><th scope="col">你想做什麼</th><th scope="col">從這裡開始</th></tr></thead>
 <tbody>
-<tr>
-<td align="left">我完全沒寫過 code，不知道怎麼開始</td>
-<td align="left"><a href="setup-guide.md"><code>setup-guide.md</code></a></td>
-</tr>
-<tr>
-<td align="left">我想照完整學習地圖開始</td>
-<td align="left"><a href="../README.md">主頁</a> → <a href="../stages/00-foundations.md">Stage 0</a></td>
-</tr>
-<tr>
-<td align="left">我分不清模型怎麼學會、怎麼被調整、什麼時候只是在產生答案</td>
-<td align="left"><a href="model-training-guide.md"><code>model-training-guide.md</code></a></td>
-</tr>
-<tr>
-<td align="left">我看到一個詞，但不知道意思</td>
-<td align="left"><a href="glossary.md">查詞卡</a></td>
-</tr>
-<tr>
-<td align="left">我分不清這四個名字：OpenRouter＝統一模型 API／router；Ollama＝本機模型 runtime；OpenCode／Pi＝coding agent／toolkit</td>
-<td align="left"><a href="cli-agents-guide.md"><code>cli-agents-guide.md</code></a></td>
-</tr>
-<tr>
-<td align="left">我想做出第一個操作卡（Skill）、工具接頭（MCP server）或文件流程</td>
-<td align="left"><a href="cookbook.md">實作食譜</a></td>
-</tr>
-<tr>
-<td align="left">我寫了工具說明（tool schema），但模型一直選錯工具</td>
-<td align="left"><a href="schema-design-cheatsheet.md"><code>schema-design-cheatsheet.md</code></a></td>
-</tr>
-<tr>
-<td align="left">我想找能接 Notion、Office、資料庫或瀏覽器的工具</td>
-<td align="left"><a href="mcp-skills-catalog.md"><code>mcp-skills-catalog.md</code></a></td>
-</tr>
-<tr>
-<td align="left">我想選一門課，或先看證書有沒有用</td>
-<td align="left"><a href="courses.md"><code>courses.md</code></a></td>
-</tr>
-<tr>
-<td align="left">我想知道 agent 是在終端機、編輯器、雲端或自己的裝置裡工作</td>
-<td align="left"><a href="agent-paradigms.md"><code>agent-paradigms.md</code></a></td>
-</tr>
-<tr>
-<td align="left">我想直接複製一個小幫手 agent（subagent）派遣範例</td>
-<td align="left"><a href="subagent-cookbook.md"><code>subagent-cookbook.md</code></a></td>
-</tr>
-<tr>
-<td align="left">我想自己設計、組合或排查小幫手 agent（subagent）</td>
-<td align="left"><a href="subagent-advanced.md"><code>subagent-advanced.md</code></a></td>
-</tr>
-<tr>
-<td align="left">我想替這個專案寫內容或送 PR</td>
-<td align="left"><a href="style-guide.md"><code>style-guide.md</code></a></td>
-</tr>
+<tr><td align="left">試用助手</td><td align="left"><a href="../tracks/cli/A1-cli-intro.md">A1 改海報提醒</a></td></tr>
+<tr><td align="left">認識代理人</td><td align="left"><a href="../stages/00-foundations.md">Stage 0 入門</a></td></tr>
+<tr><td align="left">讓助手教我</td><td align="left"><a href="study-plan.md">用食譜練習</a></td></tr>
+<tr><td align="left">挑一門課</td><td align="left"><a href="courses.md">比較課程</a></td></tr>
+<tr><td align="left">自己寫程式</td><td align="left"><a href="../resources/first-python.md">跑 Python 範例</a></td></tr>
 </tbody>
 </table>
 </div>
 
+教材裡常會連到 GitHub。想知道怎麼找範例、看專案說明，可以先讀[開源專案入門](../resources/github-guide.md)。
+
 ## 🧩 先分清楚五個詞
 
-- **Reference（參考資料）**：卡住時回來查的補充資料，不是另一條要從頭讀完的必修課。
-- **Guide（指南）**：帶你沿著一條清楚路線做選擇，告訴你先做什麼、下一步去哪裡。
-- **Cookbook（食譜）**：像食譜一樣給你可照著做的完整小範例，目標是先做出成果。
-- **Catalog（目錄）**：把很多工具放在同一處，方便搜尋和比較。
-- **Glossary（詞典）**：先給短定義，再把你送到講得更完整的章節。
+- **Reference（參考資料）** 卡住時，可以翻回來查一個觀念或一個做法。
+- **Guide（指南）** 跟著步驟準備工具，再試著完成第一個小任務。
+- **Cookbook（食譜）** 挑一個例子照著做，再對照結果看有沒有做對。
+- **Catalog（目錄）** 把能做類似工作的工具放在一起，方便你挑選。
+- **Glossary（詞典）** 先查一個詞的意思，再回到原來的章節繼續讀。
 
-## 📚 全部 12 份參考資料
+<a id="-全部-12-份參考資料"></a>
 
-想找課程、專案或工具？先找到想看的分類，再挑一項試試。
+## 📚 依用途找教材
 
-<div class="reader-reference-table" role="region" tabindex="0" aria-label="學習資源比較">
+<div class="github-table-hint">用手機看 GitHub 時，左右滑動表格就能看到右邊的欄位。</div>
+
+<div class="reader-reference-table" data-guide-index="true" role="region" tabindex="0" aria-label="分類">
 <table align="center">
-<thead><tr><th scope="col">類型</th><th scope="col" width="340">檔案</th><th scope="col">最適合什麼時候看</th><th scope="col">它不負責什麼</th></tr></thead>
+<thead><tr><th scope="col">分類</th><th scope="col">教材</th><th scope="col">你可以學到什麼</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">開始與選擇</th><td><a href="setup-guide.md">setup-guide.md</a></td><td>第一次選 Web、Desktop、IDE、CLI 或 API</td><td>不取代每個產品的最新官方安裝頁</td></tr>
-<tr><td><a href="glossary.md">glossary.md</a></td><td>30 秒查一個名詞</td><td>不取代完整章節與實作</td></tr>
-<tr><td><a href="cli-agents-guide.md">cli-agents-guide.md</a></td><td>分清模型、模型入口（router）、執行環境（runtime）與 coding agent</td><td>不替你自動開權限或選付費方案</td></tr>
-<tr><td><a href="courses.md">courses.md</a></td><td>比較課程、練習深度與證書限制</td><td>不保證證書能換到工作</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">入門</th><td align="left"><a href="study-plan.md">學習計畫</a></td><td align="left">用番茄炒蛋的例子，請助手一步步教你。</td></tr>
+<tr><td align="left"><a href="glossary.md">名詞表</a></td><td align="left">查一個看不懂的詞，回原章看例子。</td></tr>
+<tr><td align="left"><a href="courses.md">課程地圖</a></td><td align="left">比較上課條件、費用和證書。</td></tr>
+<tr><td align="left"><a href="setup-guide.md">環境設定</a></td><td align="left">選網頁版、桌面版，或設定開發工具。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">動手與排錯</th><td><a href="cookbook.md">cookbook.md</a></td><td>做 Skill、MCP、Office、Gemini Notebook、Zotero 或本機 CLI 工作流</td><td>不把每個主題寫成一本長教材</td></tr>
-<tr><td><a href="schema-design-cheatsheet.md">schema-design-cheatsheet.md</a></td><td>工具選錯或參數常常傳錯</td><td>不教完整 MCP server 安裝</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">工具</th><td align="left"><a href="cli-agents-guide.md">工具比較</a></td><td align="left">OpenRouter 轉接模型，Ollama 在本機跑模型，OpenCode 和 Pi 能幫你改程式。開哪些權限、要不要付費，都由你決定。</td></tr>
+<tr><td align="left"><a href="cookbook.md">實作範例</a></td><td align="left">用 Office 做摘要，或用 Gemini Notebook、Zotero 核對資料。</td></tr>
+<tr><td align="left"><a href="mcp-skills-catalog.md">工具與技能</a></td><td align="left">用 MCP 接資料庫，用技能（Skill）讓助手照固定步驟做事。使用前先查風險和可用狀態。</td></tr>
+<tr><td align="left"><a href="agent-security.md">權限與安全</a></td><td align="left">讓助手只能讀指定資料，對外送出前先問你。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">搜尋與定位</th><td><a href="model-training-guide.md">model-training-guide.md</a></td><td>分清 Pre-training、Post-training、Fine-tuning 與 Inference</td><td>不是從零訓練模型的完整課程</td></tr>
-<tr><td><a href="mcp-skills-catalog.md">mcp-skills-catalog.md</a></td><td>依工作類型找工具接頭（MCP server）或操作卡（Skill）</td><td>收錄不代表零風險或永遠可用</td></tr>
-<tr><td><a href="agent-paradigms.md">agent-paradigms.md</a></td><td>分清 agent 跑在終端機、編輯器、雲端或自己的裝置</td><td>不是產品排行榜</td></tr>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">原理</th><td align="left"><a href="model-training-guide.md">模型訓練</a></td><td align="left">分清楚模型何時在學習、何時在回答。</td></tr>
+<tr><td align="left"><a href="advanced-rag.md">進階檢索（RAG）</a></td><td align="left">答案漏了關鍵資料，先查哪一步沒找到原文。</td></tr>
+<tr><td align="left"><a href="agent-memory.md">記憶</a></td><td align="left">決定哪些資訊下次可以沿用、哪些該刪掉。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Subagent 進階</th><td><a href="subagent-cookbook.md">subagent-cookbook.md</a></td><td>先複製一個小幫手 agent 的派遣範例</td><td>不解釋全部設計原理</td></tr>
-<tr><td><a href="subagent-advanced.md">subagent-advanced.md</a></td><td>自己設計、組合與排查小幫手 agent</td><td>不適合第一次使用 CLI agent 時先讀</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">開發</th><td align="left"><a href="agent-paradigms.md">執行環境</a></td><td align="left">比較在自己電腦和雲端執行任務的差別。</td></tr>
+<tr><td align="left"><a href="schema-design-cheatsheet.md">工具說明</a></td><td align="left">助手選錯工具時，檢查名稱、用途和輸入。</td></tr>
+<tr><td align="left"><a href="subagent-cookbook.md">分工範例</a></td><td align="left">試著把一項小任務交給子代理（Subagent）。</td></tr>
+<tr><td align="left"><a href="subagent-advanced.md">進階分工</a></td><td align="left">兩個助手重複做同一件事時，重新劃分工作。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">維護專案</th><td><a href="style-guide.md">style-guide.md</a></td><td>寫 entry、翻譯、表格或送 PR</td><td>不是一般讀者的必修閱讀</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">協作</th><td align="left"><a href="style-guide.md">撰寫指南</a></td><td align="left">替這份教材補範例、翻譯或修改表格。</td></tr>
 </tbody>
 </table>
 </div>
 
 ## 🔁 看完要回哪裡？
 
-- 第一次學習：回到 [Stage 0](../stages/00-foundations.md)。
-- 想用 CLI 完成工作：回到 [Track A1](../tracks/cli/A1-cli-intro.md)。
-- 想自己寫 Agent：回到 [Stage 3](../stages/03-tool-use-and-hello-agent.md)。
-- 只想重新選入口：回到 [主頁](../README.md)。
+- 想先弄懂原理，從 [Stage 0](../stages/00-foundations.md) 開始。
+- 用現成助手，從 [A1 改一行提醒](../tracks/cli/A1-cli-intro.md) 開始。
+- 想自己做 Agent，到 [Stage 3 接上第一個工具](../stages/03-tool-use-and-hello-agent.md)。
+- <a href="../index.md#course-map">回到課程地圖</a>
 
 ## ✅ 30 秒完成檢查
 
-- [ ] 我知道現在只要打開哪一份資料。
-- [ ] 我沒有把 catalog 當成從頭讀到尾的課本。
-- [ ] 我看完後，知道要回主線的哪一站。
+- [ ] 我選好一份教材，知道第一步要試什麼。
+- [ ] 我知道怎麼檢查結果，也找得到下一步。
 
 <details markdown="1">
-<summary>為什麼不把 12 份資料合成一本書？</summary>
+<summary>想讀更完整的中文教材？</summary>
 
-因為它們解決不同問題。Glossary 是 30 秒查詞，Stage 是幾分鐘建立概念，Cookbook 是照著做出成果，Catalog 則是需要時搜尋工具。全部混成一本書，讀者反而更難找到入口。
-
-想讀章節長度的中文教材，可以接著看 [Hello-Agents](https://github.com/datawhalechina/hello-agents)。這份專案負責幫你找路，不重寫另一套長教材。
+[Hello-Agents](https://github.com/datawhalechina/hello-agents) 從基本原理講到實作。想深入某個主題時，可以挑對應的章節讀。
 
 </details>
 
 <details markdown="1">
-<summary>Maintainer：三語覆蓋與新增 reference 的規則</summary>
+<summary>給維護者的收錄原則</summary>
 
-上表 12 份資料都有繁中、英文與簡中版本。新增 reference 前要同時符合：
+新增教材前，先確認以下四點。
 
 1. 它有一個既有檔案無法取代的工作。
 2. 至少三個 stage、track 或 branch 會需要它。

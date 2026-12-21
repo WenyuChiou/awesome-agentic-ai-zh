@@ -1556,7 +1556,7 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
     font-weight: 600;
     padding-block-start: .8em;
   }
-  .md-typeset .reader-course-picker table:not([class]) td:nth-child(2) {
+  .md-typeset .reader-course-picker table:not([class]) td:nth-child(2) a {
     font-weight: 600;
   }
   .md-typeset .reader-model-picker td > span[aria-hidden="true"] { display: none; }
@@ -1847,6 +1847,61 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
   .md-typeset .reader-reference-table td { border: 0; padding: .2em .65em; }
   .md-typeset .reader-reference-table td:first-of-type { font-weight: 600; }
   .md-typeset .reader-reference-table th[scope="rowgroup"] { background: var(--md-code-bg-color); text-align: left; }
+}
+
+/* Resource index and course chooser. Material's inline table otherwise
+   leaves a gap after short rows, even with a full-width outer border. */
+@media (min-width: 901px) {
+  .md-typeset :is([data-guide-index], .reader-course-picker) table:not([class]) {
+    display: table;
+    width: 100%;
+  }
+  .md-typeset .reader-route-table[data-guide-index] th:first-child { width: 43%; }
+}
+@media (max-width: 900px) {
+  .md-typeset .reader-reference-table[data-guide-index] table:not([class]) td {
+    padding: 0 .75em .65em;
+    border: 0;
+  }
+  .md-typeset .reader-reference-table[data-guide-index] table:not([class]) td:first-of-type {
+    padding-block: 0;
+  }
+  .md-typeset .reader-reference-table[data-guide-index] a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+  }
+}
+/* These tables reflow on the site. The scroll tip is for GitHub Markdown. */
+.md-typeset .github-table-hint { display: none; }
+@media (min-width: 76.25em) {
+  /* With no current nav section the theme leaves an empty desktop frame. */
+  .md-main:has(.reader-course-picker, [data-guide-index])
+    .md-sidebar--primary .md-nav--primary > .md-nav__list:not(:has(.md-nav__item--active)) {
+    background: none;
+    border: 0;
+    padding: 0;
+  }
+}
+.md-typeset:has(.reader-course-picker) .highlight {
+  margin-inline: 0;
+}
+.md-typeset:has(.reader-course-picker) .highlight pre > code {
+  white-space: pre-wrap;
+}
+@media (max-width: 440px) {
+  /* Keep bilingual term labels separate from their explanations. */
+  .md-typeset:has(.reader-course-picker, [data-guide-index]) > ul > li > strong:first-child {
+    display: block;
+  }
+  /* Keep long course names intact, with their stars directly below. */
+  .md-typeset:has(.reader-course-picker) .reader-resource-catalog tr:has(> td:nth-of-type(2) > [data-field="rating"]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .md-typeset:has(.reader-course-picker) .reader-resource-catalog table:not([class]) tr:has([data-field="rating"]) > td:nth-of-type(2) {
+    text-align: start;
+    padding-block-start: 0;
+  }
 }
 
 /* Give desktop resource comparisons room without widening unrelated pages. */

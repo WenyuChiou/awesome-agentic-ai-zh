@@ -463,9 +463,9 @@ Cookbook 的用途、选择表、核心词、六份 recipe 标题、成果、第
 
 ### Resources 工具柜入口
 
-`resources/README*` 先问读者卡在哪里，再用粗体和白话定义 Reference、Guide、Cookbook、Catalog 与 Glossary。12 份 reference 的入口、用途、限制与回到主路线的链接保持可见；只折叠分文件的理由与 maintainer 规则。不要添加会变化的行数、GitHub stars，也不要把旧产品名称写成当前名称。
+`resources/README*` 从读者想做的事开始。先让读者用现成助手试改一行，再提供学习计划、选课和 Python 等入口。GitHub 入门放在表格后，方便第一次接触开源项目的人查阅。用粗体和白话解释 Reference、Guide、Cookbook、Catalog 和 Glossary。教材名称、用途、限制和返回路线保持展开。只折叠延伸阅读和维护规则。标题不写固定总数，正文不列 GitHub stars 或行数。产品更名后，清楚标明旧称。
 
-完整入口表固定使用五个独立 `<tbody>`，分类行数为 `4／2／3／2／1`。同类型只在第一行出现一次，使用 `scope="rowgroup"` 与真正的 `rowspan`；不能用重复文字或空白单元格假装合并。每种语言都链接自己的 mirror，并保持相同顺序与语意。
+教材表分成五个 `<tbody>`，依次为 `4／4／3／4／1` 行。用 `scope="rowgroup"` 和 `rowspan` 合并分类。三种语言的链接各自指向对应语言，顺序和意思保持一致。
 
 ### Glossary 查词入口
 

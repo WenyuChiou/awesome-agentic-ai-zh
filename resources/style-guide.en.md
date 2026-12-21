@@ -457,9 +457,9 @@ The full resource table always uses six separate `<tbody>` groups, with `scope="
 
 ### Resources tool-cabinet entrance
 
-`resources/README*` first asks what the learner is stuck on, then defines Reference, Guide, Cookbook, Catalog, and Glossary in bold plain language. Keep the entrances, purposes, limits, and return-to-route links for all 12 references visible. Collapse only the reason for separate files and the maintainer rules. Do not add drifting line counts, GitHub stars, or an old product name presented as current.
+`resources/README*` starts with a task. Let readers try a one-line edit in an existing assistant before offering a study plan, courses and Python. Link the GitHub primer below the table for readers new to open source. Define Reference, Guide, Cookbook, Catalog and Glossary in plain language with bold labels. Keep guide names, uses, limits and return links visible. Collapse only further reading and maintainer notes. Keep counts out of headings and omit GitHub stars and line counts. Label former product names clearly.
 
-The complete entrance table uses five separate `<tbody>` groups with row counts `4／2／3／2／1`. Show one category cell only on the first row, using `scope="rowgroup"` and a real `rowspan`; do not fake a merge with repeated text or empty cells. Each locale links to its own mirror and keeps the same order and meaning.
+Use five `<tbody>` groups of `4／4／3／4／1` rows. Merge category labels with `scope="rowgroup"` and `rowspan`. Keep the order and meaning consistent and point each link to the matching language.
 
 ### Glossary lookup entrance
 

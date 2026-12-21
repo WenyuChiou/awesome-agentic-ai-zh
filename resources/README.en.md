@@ -1,146 +1,97 @@
-# The `resources/` Tool Cabinet
+# Learning resources
 
 <div align="right">
   <a href="./README.md">繁體中文</a> | <a href="./README.zh-Hans.md">简体中文</a> | <strong>English</strong>
 </div>
 
-Where did you get stuck? Use the table to find setup instructions, look up a term or follow a worked example.
+Want to try an assistant in your usual chat window? Start with the poster reminder. If you want to write code, try the Python example.
 
 ## 🧭 What are you stuck on?
 
-Optional guides　[Getting started with GitHub](../resources/github-guide.en.md) · [Your first Python example](../resources/first-python.en.md)
-
-<div class="reader-route-table" role="region" tabindex="0" aria-label="Choose a resource by need">
+<div class="reader-route-table" data-guide-index="true" role="region" tabindex="0" aria-label="I want to">
 <table align="center">
-<thead>
-<tr>
-<th scope="col" align="left">What you want to do now</th>
-<th scope="col" align="left" width="340">Open this first</th>
-</tr>
-</thead>
+<thead><tr><th scope="col">I want to</th><th scope="col">Start here</th></tr></thead>
 <tbody>
-<tr>
-<td align="left">I have never coded and do not know where to start</td>
-<td align="left"><a href="setup-guide.en.md"><code>setup-guide.en.md</code></a></td>
-</tr>
-<tr>
-<td align="left">I want to follow the complete learning map</td>
-<td align="left"><a href="../README.en.md">Home</a> → <a href="../stages/00-foundations.en.md">Stage 0</a></td>
-</tr>
-<tr>
-<td align="left">I cannot tell how models learn, how they are adapted, and when they are only producing an answer</td>
-<td align="left"><a href="model-training-guide.en.md"><code>model-training-guide.en.md</code></a></td>
-</tr>
-<tr>
-<td align="left">I see a term but do not know what it means</td>
-<td align="left"><a href="glossary.en.md">Term lookup</a></td>
-</tr>
-<tr>
-<td align="left">I cannot tell these names apart: OpenRouter = unified model API/router; Ollama = local model runtime; OpenCode/Pi = coding agents/toolkits</td>
-<td align="left"><a href="cli-agents-guide.en.md"><code>cli-agents-guide.en.md</code></a></td>
-</tr>
-<tr>
-<td align="left">I want to build my first action card (Skill), tool connector (MCP server), or document workflow</td>
-<td align="left"><a href="cookbook.en.md">Hands-on recipes</a></td>
-</tr>
-<tr>
-<td align="left">I wrote a tool description (tool schema), but the model keeps choosing the wrong tool</td>
-<td align="left"><a href="schema-design-cheatsheet.en.md"><code>schema-design-cheatsheet.en.md</code></a></td>
-</tr>
-<tr>
-<td align="left">I need a tool for Notion, Office, a database, or a browser</td>
-<td align="left"><a href="mcp-skills-catalog.en.md"><code>mcp-skills-catalog.en.md</code></a></td>
-</tr>
-<tr>
-<td align="left">I want to choose a course or check whether a certificate helps</td>
-<td align="left"><a href="courses.en.md"><code>courses.en.md</code></a></td>
-</tr>
-<tr>
-<td align="left">I want to know whether an agent works in a terminal, editor, cloud, or my own device</td>
-<td align="left"><a href="agent-paradigms.en.md"><code>agent-paradigms.en.md</code></a></td>
-</tr>
-<tr>
-<td align="left">I want a helper-agent (subagent) dispatch example I can copy now</td>
-<td align="left"><a href="subagent-cookbook.en.md"><code>subagent-cookbook.en.md</code></a></td>
-</tr>
-<tr>
-<td align="left">I want to design, combine, or debug helper agents (subagents)</td>
-<td align="left"><a href="subagent-advanced.en.md"><code>subagent-advanced.en.md</code></a></td>
-</tr>
-<tr>
-<td align="left">I want to write content or send a PR to this project</td>
-<td align="left"><a href="style-guide.en.md"><code>style-guide.en.md</code></a></td>
-</tr>
+<tr><td align="left">Try an assistant</td><td align="left"><a href="../tracks/cli/A1-cli-intro.en.md">A1 · Edit a reminder</a></td></tr>
+<tr><td align="left">Learn the basics</td><td align="left"><a href="../stages/00-foundations.en.md">Stage 0 · AI agents</a></td></tr>
+<tr><td align="left">Learn with AI</td><td align="left"><a href="study-plan.en.md">Try a recipe</a></td></tr>
+<tr><td align="left">Find a course</td><td align="left"><a href="courses.en.md">Compare courses</a></td></tr>
+<tr><td align="left">Write code</td><td align="left"><a href="../resources/first-python.en.md">Try Python</a></td></tr>
 </tbody>
 </table>
 </div>
 
+You’ll find many of the examples on GitHub. [Get started with GitHub](../resources/github-guide.en.md) shows you where to find them and how to read the project instructions.
+
 ## 🧩 Five words to know first
 
-- **Reference**: something you return to when stuck, not another required course.
-- **Guide**: helps you make choices along one path.
-- **Cookbook**: gives you small, complete examples you can follow.
-- **Catalog**: keeps many tools in one searchable, comparable place.
-- **Glossary**: gives a short definition, then sends you to the chapter with the full explanation.
+- **Reference** Look up a concept or a technique when you get stuck.
+- **Guide** Follow the steps to set up your tools and finish a first task.
+- **Cookbook** Choose a worked example, try it and check your result.
+- **Catalog** Compare tools that can help you do the same job.
+- **Glossary** Look up a word, then return to the lesson where you saw it.
 
-## 📚 All 12 references
+<a id="-all-12-references"></a>
 
-Looking for a course, project or tool? Find a category and pick one resource to try.
+## 📚 Find a guide by task
 
-<div class="reader-reference-table" role="region" tabindex="0" aria-label="Learning resource comparison">
+<div class="github-table-hint">On GitHub, swipe across the table to see the remaining columns on a phone.</div>
+
+<div class="reader-reference-table" data-guide-index="true" role="region" tabindex="0" aria-label="Topic">
 <table align="center">
-<thead><tr><th scope="col">Type</th><th scope="col" width="340">File</th><th scope="col">Best time to read it</th><th scope="col">What it does not do</th></tr></thead>
+<thead><tr><th scope="col">Topic</th><th scope="col">Guide</th><th scope="col">What you can learn</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Start and choose</th><td><a href="setup-guide.en.md">setup-guide.en.md</a></td><td>Your first choice among Web, Desktop, IDE, CLI, and API</td><td>Does not replace each product’s current installation page</td></tr>
-<tr><td><a href="glossary.en.md">glossary.en.md</a></td><td>Look up one term in 30 seconds</td><td>Does not replace a full chapter or practice</td></tr>
-<tr><td><a href="cli-agents-guide.en.md">cli-agents-guide.en.md</a></td><td>Separate models, model entrances (routers), execution environments (runtimes), and coding agents</td><td>Does not grant permissions or choose a paid plan for you</td></tr>
-<tr><td><a href="courses.en.md">courses.en.md</a></td><td>Compare courses, practice depth, and certificate limits</td><td>Does not promise that a certificate gets you a job</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Basics</th><td align="left"><a href="study-plan.en.md">Study plan</a></td><td align="left">Ask an assistant to teach you one step at a time with a tomato and egg recipe.</td></tr>
+<tr><td align="left"><a href="glossary.en.md">Glossary</a></td><td align="left">Look up a term and follow the link back to an example.</td></tr>
+<tr><td align="left"><a href="courses.en.md">Courses</a></td><td align="left">Compare prerequisites, fees and certificates.</td></tr>
+<tr><td align="left"><a href="setup-guide.en.md">Setup</a></td><td align="left">Choose a browser or desktop app, or set up your development tools.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Build and debug</th><td><a href="cookbook.en.md">cookbook.en.md</a></td><td>Build a Skill, MCP, Office, Gemini Notebook, Zotero, or local CLI workflow</td><td>Does not turn every topic into a textbook</td></tr>
-<tr><td><a href="schema-design-cheatsheet.en.md">schema-design-cheatsheet.en.md</a></td><td>A tool or its parameters are often wrong</td><td>Does not teach complete MCP server installation</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Tools</th><td align="left"><a href="cli-agents-guide.en.md">Compare tools</a></td><td align="left">OpenRouter routes requests to models. Ollama runs models locally. OpenCode and Pi can edit code. You choose permissions and whether to pay.</td></tr>
+<tr><td align="left"><a href="cookbook.en.md">Cookbook</a></td><td align="left">Create a summary in Office or check sources in Gemini Notebook or Zotero.</td></tr>
+<tr><td align="left"><a href="mcp-skills-catalog.en.md">Tools and skills</a></td><td align="left">Connect a database with MCP or save a routine as a Skill. Check risks and availability before use.</td></tr>
+<tr><td align="left"><a href="agent-security.en.md">Permissions</a></td><td align="left">Limit access to selected files and ask for approval before sending anything.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Search and position</th><td><a href="model-training-guide.en.md">model-training-guide.en.md</a></td><td>Separate Pre-training, Post-training, Fine-tuning, and Inference</td><td>Is not a complete course on training a model from scratch</td></tr>
-<tr><td><a href="mcp-skills-catalog.en.md">mcp-skills-catalog.en.md</a></td><td>Find a tool connector (MCP server) or action card (Skill) by job</td><td>Listing does not mean risk-free or permanently available</td></tr>
-<tr><td><a href="agent-paradigms.en.md">agent-paradigms.en.md</a></td><td>See whether an agent runs in a terminal, editor, cloud, or your own device</td><td>Is not a product leaderboard</td></tr>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Concepts</th><td align="left"><a href="model-training-guide.en.md">Model training</a></td><td align="left">Tell when a model is learning and when it is answering.</td></tr>
+<tr><td align="left"><a href="advanced-rag.en.md">Retrieval (RAG)</a></td><td align="left">Find out why an answer left out a key source.</td></tr>
+<tr><td align="left"><a href="agent-memory.en.md">Memory</a></td><td align="left">Choose what to keep for next time and what to delete.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Advanced subagents</th><td><a href="subagent-cookbook.en.md">subagent-cookbook.en.md</a></td><td>Copy a helper-agent dispatch example first</td><td>Does not explain every design principle</td></tr>
-<tr><td><a href="subagent-advanced.en.md">subagent-advanced.en.md</a></td><td>Design, combine, and debug helper agents</td><td>Is not where a first-time CLI-agent user should begin</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Building</th><td align="left"><a href="agent-paradigms.en.md">Where agents run</a></td><td align="left">Compare running a task on your computer and in the cloud.</td></tr>
+<tr><td align="left"><a href="schema-design-cheatsheet.en.md">Tool descriptions</a></td><td align="left">Check the name, purpose and inputs when an agent picks the wrong tool.</td></tr>
+<tr><td align="left"><a href="subagent-cookbook.en.md">Sharing work</a></td><td align="left">Hand a small task to a second assistant, called a subagent.</td></tr>
+<tr><td align="left"><a href="subagent-advanced.en.md">Coordination</a></td><td align="left">Change how two assistants split the work if they both do the same job.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Maintain the project</th><td><a href="style-guide.en.md">style-guide.en.md</a></td><td>Write entries, translate, build tables, or send a PR</td><td>Is not required reading for ordinary learners</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Contribute</th><td align="left"><a href="style-guide.en.md">Writing guide</a></td><td align="left">Add an example, translate a lesson or update a table.</td></tr>
 </tbody>
 </table>
 </div>
 
 ## 🔁 Where do you return next?
 
-- First-time learner: return to [Stage 0](../stages/00-foundations.en.md).
-- Want to finish work with a CLI: return to [Track A1](../tracks/cli/A1-cli-intro.en.md).
-- Want to build an Agent: return to [Stage 3](../stages/03-tool-use-and-hello-agent.en.md).
-- Want to choose an entrance again: return to [Home](../README.en.md).
+- Learn the basics in [Stage 0](../stages/00-foundations.en.md).
+- Ask an assistant to edit a reminder in [A1](../tracks/cli/A1-cli-intro.en.md).
+- Connect a tool to your own agent in [Stage 3](../stages/03-tool-use-and-hello-agent.en.md).
+- <a href="../index.en.md#course-map">Back to the course map</a>
 
 ## ✅ 30-second completion check
 
-- [ ] I know which one file I need now.
-- [ ] I am not treating the catalog as a textbook to read from start to finish.
-- [ ] I know where to return on the main route afterward.
+- [ ] I picked a guide and know what to try first.
+- [ ] I know how to check my result and where to go next.
 
 <details markdown="1">
-<summary>Why not combine all 12 references into one book?</summary>
+<summary>Looking for a longer course in Chinese?</summary>
 
-They solve different problems. The Glossary is a 30-second lookup, a Stage builds a concept in a few minutes, the Cookbook helps you make something, and the Catalog helps you search for tools. Mixing them into one book would make the entrance harder to find.
-
-For chapter-length Chinese lessons, continue with [Hello-Agents](https://github.com/datawhalechina/hello-agents). This project helps you find the route instead of rewriting another long textbook.
+[Hello-Agents](https://github.com/datawhalechina/hello-agents) covers the fundamentals and includes hands-on projects. Choose the chapter that matches your question.
 
 </details>
 
 <details markdown="1">
-<summary>Maintainers: locale coverage and rules for a new reference</summary>
+<summary>How maintainers choose resources</summary>
 
-All 12 references above have Traditional Chinese, English, and Simplified Chinese versions. Before adding another reference, confirm all four rules:
+Check these four points before adding a guide.
 
 1. It has a job that no existing file can replace.
 2. At least three stages, tracks, or branches will need it.
