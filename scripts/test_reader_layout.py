@@ -256,12 +256,29 @@ def test_stage07_explanations_are_left_aligned_and_deploy_is_bold(suffix: str) -
 
 
 @pytest.mark.parametrize("suffix", ("", ".zh-Hans", ".en"))
-@pytest.mark.parametrize("lesson,count", (("A1-cli-intro", 5), ("A2-cli-workflow", 3)))
-def test_cli_terms_read_as_one_list_on_github(lesson, count, suffix):
-    text = (ROOT / f"tracks/cli/{lesson}{suffix}.md").read_text(encoding="utf8")
+def test_a2_terms_read_as_one_list_on_github(suffix):
+    text = (ROOT / f"tracks/cli/A2-cli-workflow{suffix}.md").read_text(encoding="utf8")
     terms = text.split("## 🧩", 1)[1].split("\n## ", 1)[0]
     assert "<details" not in terms and not re.search(r"^\|", terms, re.M)
-    assert len(re.findall(r"^- \*\*.+?\*\* .+", terms, re.M)) == count
+    assert len(re.findall(r"^- \*\*.+?\*\* .+", terms, re.M)) == 3
+
+
+@pytest.mark.parametrize("suffix", ("", ".en", ".zh-Hans"))
+def test_a1_groups_the_five_visible_terms(suffix: str) -> None:
+    text = (ROOT / f"tracks/cli/A1-cli-intro{suffix}.md").read_text(encoding="utf-8")
+    terms = text.split("## 🧩", 1)[1].split("\n## ", 1)[0]
+    assert "<details" not in terms and not re.search(r"^\|", terms, re.M)
+    assert terms.count('class="reader-core-terms"') == 1
+    groups = re.findall(r"<tbody>(.*?)</tbody>", terms, re.S)
+    assert len(groups) == 2
+    for group, labels in zip(groups, (("Coding agent", "LLM"), ("API", "Router", "Local runtime")), strict=True):
+        assert f'scope="rowgroup" rowspan="{len(labels)}"' in group
+        rows = re.findall(r"<tr>(.*?)</tr>", group, re.S)
+        for row, label in zip(rows, labels, strict=True):
+            cells = re.findall(r"<td>(.*?)</td>", row, re.S)
+            assert len(cells) == 3
+            assert label in cells[0] and "<strong>" in cells[0]
+            assert all(cell.strip() for cell in cells)
 
 
 @pytest.mark.parametrize("suffix", ("", ".zh-Hans", ".en"))

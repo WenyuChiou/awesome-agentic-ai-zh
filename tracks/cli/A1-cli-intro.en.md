@@ -44,11 +44,20 @@ Pick one option. If you pay by usage, check the price and your remaining credit 
 
 The suggestion looks right. Why hasn’t the file changed?
 
-- **Coding agent** An assistant like Codex can read or edit files if it has the tools and permission.
-- **LLM (Large Language Model)** The model can spot the time An never gave and suggest removing it.
-- **Application programming interface (API)** The assistant sends text to a cloud model and gets suggestions back through the **provider API**.
-- **Router** [OpenRouter](https://openrouter.ai/docs/faq) can forward requests to different model providers. You can skip this if you use just one.
-- **Local runtime (local model engine)** [Ollama](https://github.com/ollama/ollama) runs models on your computer. You still need to paste the text or let the assistant read it.
+<div class="reader-core-terms">
+<table align="center">
+<thead><tr><th scope="col">Question</th><th scope="col">Term</th><th scope="col">What it means</th><th scope="col">In this example</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Who does what?</th><td><strong>Coding agent</strong></td><td>An assistant that can use tools to edit files.</td><td>Codex needs a tool and permission to edit your file.</td></tr>
+<tr><td><strong>LLM (Large Language Model)</strong></td><td>It suggests an edit based on the text.</td><td>An gave no time, so the model suggests removing it.</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">How do you use a model?</th><td><strong>Application programming interface (API)</strong></td><td>It lets programs exchange data.</td><td>The assistant uses the provider API to send text to a cloud model and get a suggestion.</td></tr>
+<tr><td><strong>Router</strong></td><td><a href="https://openrouter.ai/docs/faq">OpenRouter</a> routes requests to different providers.</td><td>You can skip this with one provider.</td></tr>
+<tr><td><strong>Local runtime (local model engine)</strong></td><td><a href="https://github.com/ollama/ollama">Ollama</a> runs a model on your computer.</td><td>You still need to paste text or let the assistant read the file.</td></tr>
+</tbody>
+</table>
+</div>
 
 ## 📚 Required Reading
 

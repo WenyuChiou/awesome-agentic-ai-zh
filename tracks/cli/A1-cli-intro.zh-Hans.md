@@ -44,11 +44,20 @@
 
 助手能写出正确的句子，为什么文件没变？
 
-- **Coding agent（编程智能体）** 像 Codex 这样的助手，有合适的工具和权限才能读写文件。
-- **大型语言模型（Large Language Model，LLM）** 读完小安的话，模型能建议删掉多出的时间。
-- **应用程序接口（Application Programming Interface，API）** 助手通过模型供应商的接口（Provider API），把文字发给云端模型，取回建议。
-- **Router（路由器）** [OpenRouter](https://openrouter.ai/docs/faq) 能把请求转发给不同的模型服务。只用一家时可以跳过。
-- **Local runtime（本地模型引擎）** [Ollama](https://github.com/ollama/ollama) 能在你的电脑上运行模型。你仍得粘贴文字，或让助手读取文件。
+<div class="reader-core-terms">
+<table align="center">
+<thead><tr><th scope="col">问题</th><th scope="col">核心词</th><th scope="col">通俗解释</th><th scope="col">这次怎么用</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">谁负责？</th><td><strong>Coding agent（编程智能体）</strong></td><td>会用工具改文件的助手。</td><td>Codex 需要工具和权限才能改文件。</td></tr>
+<tr><td><strong>大型语言模型（Large Language Model，LLM）</strong></td><td>根据上下文，建议怎么改。</td><td>小安没说几点，模型建议删掉时间。</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">怎么用模型？</th><td><strong>应用程序接口（Application Programming Interface，API）</strong></td><td>让程序互相传递数据。</td><td>助手通过供应商的接口（Provider API）把文字发给云端模型，取回建议。</td></tr>
+<tr><td><strong>Router（路由器）</strong></td><td><a href="https://openrouter.ai/docs/faq">OpenRouter</a> 能把请求转给不同的模型服务。</td><td>只用一家就能跳过。</td></tr>
+<tr><td><strong>Local runtime（本地模型引擎）</strong></td><td><a href="https://github.com/ollama/ollama">Ollama</a> 能在自己的电脑上运行模型。</td><td>仍要粘贴文字，或让助手读文件。</td></tr>
+</tbody>
+</table>
+</div>
 
 ## 📚 必读
 

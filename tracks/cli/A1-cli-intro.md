@@ -44,11 +44,20 @@
 
 助手能寫出正確的句子，為什麼檔案沒變？
 
-- **Coding agent（程式開發代理人）** 像 Codex 這樣的助手，有合適的工具和權限才能讀寫檔案。
-- **大型語言模型（Large Language Model，LLM）** 讀完小安的話，模型能建議刪掉多出的時間。
-- **應用程式介面（Application Programming Interface，API）** 助手透過模型供應商的介面（Provider API），把文字傳給雲端模型，取回建議。
-- **Router（路由器）** [OpenRouter](https://openrouter.ai/docs/faq) 能把請求轉給不同的模型服務。只用一家時可以跳過。
-- **Local runtime（本機模型引擎）** [Ollama](https://github.com/ollama/ollama) 能在你的電腦上跑模型。你仍得貼上文字，或讓助手讀檔。
+<div class="reader-core-terms">
+<table align="center">
+<thead><tr><th scope="col">問題</th><th scope="col">核心詞</th><th scope="col">白話說法</th><th scope="col">這次怎麼用</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">誰負責？</th><td><strong>Coding agent（程式開發代理人）</strong></td><td>會用工具改檔的助手。</td><td>Codex 需要工具和權限才能改檔。</td></tr>
+<tr><td><strong>大型語言模型（Large Language Model，LLM）</strong></td><td>看前後文，建議怎麼改。</td><td>小安沒說幾點，模型建議刪掉時間。</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">怎麼用模型？</th><td><strong>應用程式介面（Application Programming Interface，API）</strong></td><td>讓程式互相傳遞資料。</td><td>助手透過供應商的介面（Provider API）把文字交給雲端模型，取回建議。</td></tr>
+<tr><td><strong>Router（路由器）</strong></td><td><a href="https://openrouter.ai/docs/faq">OpenRouter</a> 能把請求轉給不同的模型服務。</td><td>只用一家就能跳過。</td></tr>
+<tr><td><strong>Local runtime（本機模型引擎）</strong></td><td><a href="https://github.com/ollama/ollama">Ollama</a> 能在自己的電腦上跑模型。</td><td>仍要貼上文字，或讓助手讀檔。</td></tr>
+</tbody>
+</table>
+</div>
 
 ## 📚 必修閱讀
 
