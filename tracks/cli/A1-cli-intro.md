@@ -52,7 +52,7 @@
 <tr><td><strong>大型語言模型（Large Language Model，LLM）</strong></td><td>看前後文，建議怎麼改。</td><td>小安沒說幾點，模型建議刪掉時間。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">怎麼用模型？</th><td><strong>應用程式介面（Application Programming Interface，API）</strong></td><td>讓程式互相傳遞資料。</td><td>助手透過供應商的介面（Provider API）把文字交給雲端模型，取回建議。</td></tr>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">怎麼用模型？</th><td><strong>Provider API</strong> （Application Programming Interface）</td><td>模型供應商提供的應用程式介面，讓助手連上模型服務。</td><td>助手送出通知文字，取回建議。要改檔還得有權限。</td></tr>
 <tr><td><strong>Router（路由器）</strong></td><td><a href="https://openrouter.ai/docs/faq">OpenRouter</a> 能把請求轉給不同的模型服務。</td><td>只用一家就能跳過。</td></tr>
 <tr><td><strong>Local runtime（本機模型引擎）</strong></td><td><a href="https://github.com/ollama/ollama">Ollama</a> 能在自己的電腦上跑模型。</td><td>仍要貼上文字，或讓助手讀檔。</td></tr>
 </tbody>

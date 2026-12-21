@@ -52,7 +52,7 @@ The suggestion looks right. Why hasn’t the file changed?
 <tr><td><strong>LLM (Large Language Model)</strong></td><td>It suggests an edit based on the text.</td><td>An gave no time, so the model suggests removing it.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">How do you use a model?</th><td><strong>Application programming interface (API)</strong></td><td>It lets programs exchange data.</td><td>The assistant uses the provider API to send text to a cloud model and get a suggestion.</td></tr>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">How do you use a model?</th><td><strong>Provider API</strong> (Application Programming Interface)</td><td>The provider gives the assistant a way to contact its model service.</td><td>The assistant sends the notice and gets a suggestion. Editing still requires permission.</td></tr>
 <tr><td><strong>Router</strong></td><td><a href="https://openrouter.ai/docs/faq">OpenRouter</a> routes requests to different providers.</td><td>You can skip this with one provider.</td></tr>
 <tr><td><strong>Local runtime (local model engine)</strong></td><td><a href="https://github.com/ollama/ollama">Ollama</a> runs a model on your computer.</td><td>You still need to paste text or let the assistant read the file.</td></tr>
 </tbody>

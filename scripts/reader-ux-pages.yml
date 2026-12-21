@@ -2513,9 +2513,9 @@ pages:
           en: {term: LLM, label: "LLM (Large Language Model)"}
           zh-Hans: {term: LLM, label: "大型语言模型（Large Language Model，LLM）"}
         - id: provider-api
-          zh-TW: {term: API, label: "應用程式介面（Application Programming Interface，API）"}
-          en: {term: API, label: "Application programming interface (API)"}
-          zh-Hans: {term: API, label: "应用程序接口（Application Programming Interface，API）"}
+          zh-TW: {term: Provider API, label: "Provider API"}
+          en: {term: Provider API, label: "Provider API"}
+          zh-Hans: {term: Provider API, label: "Provider API"}
         - id: router
           zh-TW: {term: Router, label: "Router（路由器）"}
           en: {term: Router, label: "Router"}
