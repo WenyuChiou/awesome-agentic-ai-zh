@@ -68,9 +68,9 @@ LANDING_AGENT_HEADINGS = {
     "zh-Hans": "## 先懂一件事：AI Agent 是什么？",
 }
 LANDING_AGENT_MARKERS = {
-    "zh-TW": ("目標", "下一步", "工具", "結果", "繼續", "換個做法", "停下來問你", "權限", "行事曆", "寄出"),
-    "zh-Hans": ("目标", "下一步", "工具", "结果", "继续", "换个做法", "停下来问你", "权限", "日历", "发送"),
-    "en": ("goal", "next", "tools", "result", "keep going", "another approach", "stop and ask", "permission", "calendar", "send"),
+    "zh-TW": ("目標", "下一步", "工具", "結果", "繼續", "換個做法", "停下來問你", "權限", "博物館", "買票"),
+    "zh-Hans": ("目标", "下一步", "工具", "结果", "继续", "换个做法", "停下来问你", "权限", "博物馆", "买票"),
+    "en": ("goal", "next", "tools", "result", "keep going", "another approach", "stop and ask", "permission", "museum", "buy tickets"),
 }
 
 TRACK_A_LINKS = (

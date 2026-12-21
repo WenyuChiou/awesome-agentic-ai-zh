@@ -68,6 +68,8 @@ A model can invent something that sounds true. This is called a **hallucination*
 
 [Check model specifications](#user-content-model-reference) when you need to compare versions, usage limits or prices.
 
+**Check permission before acting**. The model can suggest a museum. To buy tickets, the assistant needs access to a booking tool and your go-ahead.
+
 ## 📚 Required Reading
 
 Start with the first two readings on learning and tokenization. Use the rest as references when choosing a model or trying the exercises.
@@ -1473,6 +1475,7 @@ The model chooses the next token each time. With a low temperature, it is more l
 - [ ] Can I use an example to explain tokens, context and the context window?
 - [ ] Why should I check for closures even when the temperature is low?
 - [ ] Would I use a cloud model or a local model? Why?
+
 **If you also tried the code, check these two.**
 
 - [ ] I can use `usage` to find the input and output token counts.

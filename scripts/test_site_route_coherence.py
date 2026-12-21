@@ -937,12 +937,20 @@ def test_beginner_routes_are_visible_without_opening_code_samples(suffix: str) -
     assert "`$0.10`" in exercises[-1]
 
 
+@pytest.mark.parametrize("suffix", ["", ".en", ".zh-Hans"])
+def test_stage1_optional_checks_are_a_separate_list(suffix: str) -> None:
+    section = read(locale_path("stages/01-llm-basics", suffix)).rsplit("\n## ", 1)[1]
+    groups = [block for block in section.split("\n\n") if block.startswith("- [ ] ")]
+    assert [len(group.splitlines()) for group in groups] == [4, 2]
+    assert all(line.startswith("- [ ] ") for group in groups for line in group.splitlines())
+
+
 @pytest.mark.parametrize("suffix", ["", ".zh-Hans"])
-def test_stage1_goal_separates_bold_terms_from_following_words(suffix: str) -> None:
-    source = read(locale_path("stages/01-llm-basics", suffix))
-    goals = source.split("## 📌", 1)[1].split("\n## ", 1)[0]
-    # In GitHub Markdown a closing ** after punctuation cannot touch the next word.
-    assert not re.search(r"）\*\*(?=\w)", goals)
+@pytest.mark.parametrize("stem", ["00-foundations", "01-llm-basics", "02-prompt-engineering"])
+def test_intro_chapters_separate_bold_terms_from_following_words(stem: str, suffix: str) -> None:
+    source = read(locale_path(f"stages/{stem}", suffix))
+    # GitHub leaves ** visible when a closing parenthesis touches the next word.
+    assert not re.search(r"）\*\*(?=\w)", source)
 
 
 @pytest.mark.parametrize("suffix", ["", ".en", ".zh-Hans"])

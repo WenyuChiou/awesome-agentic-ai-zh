@@ -28,7 +28,7 @@ See how others solve problems at work or at home with [**open-source projects**]
 
 An **AI Agent** works toward your goal in steps. It picks the next step and uses tools as needed. Each result tells it to keep going, try another approach or stop and ask you.
 
-If rain changes your plans, an agent can check which museums are open and compare ticket prices. It should ask before buying tickets.
+Rain changes your plans, so you ask the agent to find a museum instead of a park. It can check opening hours and prices. Even with permission to buy tickets, it should ask you before placing the order.
 
 **New here?** [Meet AI agents in Stage 0](stages/00-foundations.en.md){ target="_self" }. Choose A for apps like [Meta Muse](https://muse.ai/) or B to design a workflow.
 

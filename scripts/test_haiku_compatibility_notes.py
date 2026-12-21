@@ -66,12 +66,12 @@ def test_compatibility_notice_is_visible_and_actionable(base: str, locale: str) 
         notice = next(line for line in cloud.splitlines() if GUIDE in line)
         assert cloud.index(GUIDE) < cloud.index("```python")
     else:
-        # Stage 2 starts with the same support message as the first exercise.
+        # Stage 2 opens with a single copyable itinerary before the support cases.
         # The visible cost reminder leads directly to the optional Python examples.
         practice = text[text.index("### "):]
         start = practice.index('<details markdown="1">')
         before = practice[:start]
-        assert before.count("```text") == 2
+        assert before.count("```text") == 1 and "tokyo-practice" in text[:text.index("### ")]
         reminder = before.rstrip().splitlines()[-1]
         assert all(term in reminder for term in ("`$0`", "`$0.05`", "Haiku 4.5", "Haiku 5.5", "Path B"))
         code = practice[start:].split("</details>", 1)[0]
