@@ -6650,7 +6650,7 @@
         "tag": "v2026.12.11",
         "published_at": "2026-12-11T22:29:06Z"
       },
-      "reference_count": 137,
+      "reference_count": 140,
       "sources": [
         ".github/outreach/_send-day-packages.md",
         ".github/outreach/awesome-claude-code.md",
@@ -6705,7 +6705,10 @@
         "resources/sponsorship.zh-Hans.md",
         "resources/style-guide.en.md",
         "resources/style-guide.md",
-        "resources/style-guide.zh-Hans.md"
+        "resources/style-guide.zh-Hans.md",
+        "stages/03-tool-use-and-hello-agent.en.md",
+        "stages/03-tool-use-and-hello-agent.md",
+        "stages/03-tool-use-and-hello-agent.zh-Hans.md"
       ]
     },
     "wenyuchiou/awesome-mcp-servers": {

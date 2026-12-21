@@ -7,53 +7,43 @@
 
 ## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" alt=""> 選修：點開推薦的工具，怎麼看它適不適合我？
 
-點開一個工具的連結，卻只看到一長串檔名？你可能到了 **GitHub**。許多人在這裡分享程式、教材和工具。用瀏覽器就能看公開的專案，不用安裝軟體或註冊帳號。
+**GitHub** 是大家分享程式和教材的網站。看公開專案不用註冊。
 
-打開[這份教材的首頁](../README.md)，找找下面兩項。只想試用現成的助手，先看第一項就好。
+打開[首頁](../README.md)，讀 **README** 找出免寫程式的路線。想改教材再分享？先看 [**License**（授權條款）](../README.md#license)。
 
-1. **README** 是專案說明，通常會介紹用途和使用方式。你能找到一條不用寫程式的學習路線嗎？
-2. **License（授權條款）** 說明你能怎麼使用、修改和分享作品。公開看得到的程式不一定是開源的。[看看這份教材的授權](../README.md#license)。
-
-找到適合的路線就可以[回到 Stage 0](../stages/00-foundations.md)。想知道怎麼把修改交給作者，接著看下面的例子。
+只想使用工具，可以[回到 Stage 0](../stages/00-foundations.md)。
 
 <a id="share-changes"></a>
 
 ## <img class="course-symbol" src="../resources/ui/course/branches.webp" width="28" height="28" alt=""> 選修：和別人一起改文件
 
-假設你在這份教材裡發現一個錯字。只想告訴作者，可以在專案的 **Issue** 留言。想自己改好交給作者看，才需要下面的協作步驟。
+發現錯字？看看在哪裡可以告訴作者，或自己動手修改。
 
-<details markdown="1">
-<summary>專案頁和協作常用的名詞</summary>
-
-<div class="reader-core-terms" role="region" tabindex="0" aria-label="專案頁和協作常用的名詞">
+<div class="reader-core-terms" role="region" tabindex="0" aria-label="GitHub 協作名詞">
 <table align="center">
-  <thead><tr><th scope="col">分類</th><th scope="col">名詞</th><th scope="col">白話解釋</th><th scope="col">本章用途或界線</th></tr></thead>
+  <thead><tr><th scope="col">先處理什麼</th><th scope="col">正式核心詞</th><th scope="col">白話說法</th><th scope="col">本章用途與技術界線</th></tr></thead>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">認識專案</th><td><strong>README</strong></td><td>專案的介紹文件，通常說明用途和如何開始。</td><td>先讀它，找到學習入口。</td></tr>
-    <tr><td><strong>License</strong></td><td>授權文件，說明別人可以如何使用、修改或分享作品。</td><td>是否開源與使用條件要看實際授權。</td></tr>
-    <tr><td><strong>Issue</strong></td><td>專案中用來討論問題、建議或待辦事項的頁面。</td><td>先觀察，不必發表。</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">看懂專案</th><td><strong>README</strong></td><td>介紹專案的用途和開始使用的方法。</td><td>找免寫程式的路線。</td></tr>
+    <tr><td><strong>License</strong></td><td>列出使用、修改和分享作品的條件。</td><td>公開不一定等於開源。</td></tr>
+    <tr><td><strong>Issue</strong></td><td>讓大家回報問題或討論建議的地方。</td><td>找找有沒有人提過。</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">修改與協作</th><td><strong>Branch</strong></td><td>你可以在自己的分支上修改檔案，不會影響大家共用的主分支（通常叫 <strong>main</strong>）。</td><td>例如，先在自己的分支上改錯字。</td></tr>
-    <tr><td><strong>Commit</strong></td><td>像替專案拍一張有說明的快照，保存選定的修改與作者、時間、說明、識別碼（hash）。</td><td>編輯器的儲存不等於 commit；歷史可以分支。</td></tr>
-    <tr><td><strong>Push</strong></td><td>把本機的版本紀錄上傳到 GitHub 的對應分支。</td><td>上傳到自己的分支，main 不會跟著改。</td></tr>
-    <tr><td><strong>Pull Request（PR）</strong></td><td>提出一組修改，讓其他人檢查並討論是否接受。</td><td>提出 PR 不代表修改已合併。</td></tr>
-    <tr><td><strong>Merge</strong></td><td>把一個分支上的修改合併到另一個分支。</td><td>等大家看過並同意修改，再合併到 main。</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">一起修改</th><td><strong>Branch</strong></td><td>分支讓你另外修改，不會直接改到主線。</td><td>在自己的分支上改錯字。</td></tr>
+    <tr><td><strong>Commit</strong></td><td>記下選定的修改、作者、時間、說明和編號。</td><td>存檔後還要提交。</td></tr>
+    <tr><td><strong>Push</strong></td><td>把電腦上的版本紀錄上傳到遠端分支。</td><td>上傳不會自動合併。</td></tr>
+    <tr><td><strong>Pull Request（PR）</strong></td><td>請別人看過你的修改，再決定是否接受。</td><td>可以先討論。</td></tr>
+    <tr><td><strong>Merge</strong></td><td>把一條分支的修改合進另一條分支。</td><td>例如合進主分支 main。</td></tr>
   </tbody>
 </table>
 </div>
 
-**History（版本歷史）** 記錄專案有哪些版本，也能看出分支從哪裡分開。點開一筆 Commit，看 **Diff（差異）** 就知道哪幾行變了。作者、時間、說明和識別碼能幫你找回這筆修改。光看作者名稱，無法確認本人的身分。
+在 **History（版本歷史）** 找到一筆 Commit，點開看 **Diff（差異）**，就知道哪幾行改了。作者名稱無法證明身分。
 
-</details>
-
-![Git 與 GitHub 的修改流程：Branch 和 Commit 在本機保存修改，Push 上傳，PR 請人檢查，Merge 合併；每筆 Commit 留下可追查的紀錄。](diagrams/github-change-flow.png)
+![本機提交 → 上傳分支 → 提出 PR → 合併](diagrams/github-change-flow.png)
 
 想繼續查閱，可看 [GitHub 官方入門](https://docs.github.com/en/get-started/using-github/hello-world)、[授權說明](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)與 [Git 版本歷史](https://git-scm.com/book/en/v2/Git-Basics-Viewing-the-Commit-History)。
 
 ### 把改好的文件放上 GitHub
-
-例如你改好了文件裡的一個錯字，要怎麼請大家一起看？
 
 1. <strong>Branch（分支）</strong>　先建立自己的分支，這樣改錯字時就不會動到 `main`。
 2. <strong>修改與存檔</strong>：改好文件，存檔並檢查。
@@ -155,9 +145,7 @@ git pull --ff-only
 
 ## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" alt=""> 精選學習資源
 
-想學 Git？從這 4 份選讀資料裡挑一份，先解決眼前的問題。
-
-`推薦度` 告訴你先看哪一份，和 GitHub 上的人氣無關。⭐⭐⭐⭐⭐ 留給做練習時一定會用到的教材。下表都是補充資料，建議先看 ⭐⭐⭐⭐（強烈推薦），有需要再查 ⭐⭐⭐（參考資料）。
+星星表示建議閱讀順序。⭐⭐⭐⭐⭐ 必讀、⭐⭐⭐⭐ 推薦、⭐⭐⭐ 備查。
 
 <table align="center">
   <thead><tr><th scope="col">主題</th><th scope="col">資源</th><th scope="col">適合誰</th><th scope="col">推薦度</th><th scope="col">為什麼推薦／備註</th></tr></thead>

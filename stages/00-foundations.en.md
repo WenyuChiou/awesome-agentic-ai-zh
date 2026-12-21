@@ -33,7 +33,7 @@ Read on, [draft a reminder](../branches/for-everyday-users.en.md#reminder-practi
 
 ## Is a personal agent an AI agent?
 
-Yes. A **Personal Agent** is an AI agent that helps with daily tasks. It could summarize the replies and draft a message for the third person.
+Yes. A **Personal Agent** is an AI agent that helps with daily tasks. It could summarize the replies and suggest how to ask the third person.
 
 People often name agents after the work they do. One agent can fill several roles.
 
@@ -50,11 +50,20 @@ People often name agents after the work they do. One agent can fill several role
 
 You’re back from a business trip. How does your agent know which meals you can claim? How far can it go on your behalf?
 
-- A **prompt** is what you ask the agent to do, such as “How much did I spend on meals during this trip?”
-- A **language model** is like the agent’s brain. It reads the request and the expenses, then suggests what to do next.
-- A **tool** is a function the agent can use, such as a calculator that adds up expenses.
-- **Memory** lets an agent reuse information you agreed to save, such as your preferred report format.
-- **Permissions** determine what the agent can read or do. Access to receipts doesn’t necessarily let it submit a claim.
+<div class="reader-core-terms" role="region" tabindex="0" aria-label="Five terms for meal expenses">
+<table align="center">
+  <thead><tr><th scope="col">First question</th><th scope="col">Core term</th><th scope="col">Plain meaning</th><th scope="col">In this example</th></tr></thead>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">What do you need?</th><td><strong>prompt</strong></td><td>The request you give the assistant.</td><td>“How much did I spend on meals during this trip?”</td></tr>
+    <tr><td><strong>language model</strong></td><td>Like the agent’s brain, it reads your request and suggests a next step.</td><td>It can tell you want a total. Prices alone don’t tell it which meal was personal.</td></tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">What can the agent do?</th><td><strong>tool</strong></td><td>A program that does a specific job for the agent.</td><td>A calculator adds up the costs. It can’t set company policy.</td></tr>
+    <tr><td><strong>Memory</strong></td><td>Like notes the agent can look up later.</td><td>If you agree to save your report format, the agent can reuse it next time.</td></tr>
+    <tr><td><strong>Permissions</strong></td><td>Rules for what the assistant can read or do.</td><td>Access to receipts doesn’t necessarily let it submit a claim.</td></tr>
+  </tbody>
+</table>
+</div>
 
 <a id="agent-harness"></a>
 
@@ -136,7 +145,7 @@ What if you said “I don’t know if I can claim dinner”? Check whether the a
 
 ## What’s next?
 
-You told the assistant dinner was personal. What if a key fact is missing? In <a href="01-llm-basics.en.md" target="_self">Stage 1</a>, see what the language model can tell from two replies.
+The price alone doesn’t tell you whether you can claim dinner. Can two replies tell you when all three people are free? See how a language model answers in <a href="01-llm-basics.en.md" target="_self">Stage 1</a>.
 
 <a id="find-a-project"></a>
 <a id="-find-an-open-source-tool"></a>

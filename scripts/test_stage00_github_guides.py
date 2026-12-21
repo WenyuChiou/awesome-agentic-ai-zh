@@ -104,7 +104,7 @@ def test_first_commit_recovery_stays_in_the_practice_repository(suffix: str) -> 
         (".en", ("prompt", "language model", "tool", "Memory", "Permissions"), "bank account", "claim"),
     ],
 )
-def test_stage0_explains_agents_then_checks_a_draft_claim(suffix, terms, bank, report):
+def test_stage0_explains_agents_then_checks_meal_costs(suffix, terms, bank, report):
     analyze = runpy.run_path(str(ROOT / "scripts/check-reader-ux.py"))["analyze_markdown"]
     source = (ROOT / f"stages/00-foundations{suffix}.md").read_text(encoding="utf-8")
     metrics, errors = analyze(source)
@@ -117,8 +117,11 @@ def test_stage0_explains_agents_then_checks_a_draft_claim(suffix, terms, bank, r
     for role in ("Personal Agent", "Coding Agent", "Research Agent", "Business Workflow Agent"):
         assert role in types
     definitions, harness = terms_section.split('<a id="agent-harness">')
-    for term in terms:
-        assert f"**{term}" in definitions
+    table = definitions.split('<div class="reader-core-terms"', 1)[1].split("</div>", 1)[0]
+    assert table.count('<th scope="col"') == 4
+    assert re.findall(r'scope="rowgroup" rowspan="(\d+)"', table) == ["2", "3"]
+    labels = re.findall(r"<td><strong>([^<]+)</strong></td>", table)
+    assert tuple(re.split(r"[（(]", label)[0].strip() for label in labels) == terms
     explanation, exercise = harness.split('<a id="expense-practice">')
     assert "Harness**" in explanation and "≈" in explanation
     for stem in ("01-llm-basics", "03-tool-use-and-hello-agent", "06-memory-rag", "07-multi-agent-production"):
@@ -169,3 +172,18 @@ def test_book_and_contributor_list_match_the_stage_zero_title() -> None:
     book = (ROOT / "scripts/build-mdbook.sh").read_text(encoding="utf-8")
     assert f"[{title}](stages/00-foundations.md)" in book
     assert f"| {title} |" in (ROOT / "CONTRIBUTORS.md").read_text(encoding="utf-8")
+
+
+def test_intro_term_checks_follow_the_pages_that_teach_them() -> None:
+    import yaml
+
+    pages = yaml.safe_load((ROOT / "scripts/reader-ux-pages.yml").read_text(encoding="utf-8"))["pages"]
+    terms = {p["id"]: p["core_terms"]["terms"] for p in pages if "core_terms" in p}
+    assert len(terms["stage-00"]) == 5
+    assert [str(row["id"]) for row in terms["first-python"] + terms["github-guide"]] == [
+        str(i) for i in range(1, 20)
+    ]
+    for locale in ("zh-TW", "en", "zh-Hans"):
+        assert [row[locale]["term"] for row in terms["github-guide"]] == [
+            "README", "License", "Issue", "Branch", "Commit", "Push", "Pull Request", "Merge"
+        ]

@@ -6,7 +6,7 @@ Want to use an existing assistant? Choose **Track A** and use a chat app or a te
 
 **How to use this checklist**
 
-1. Using an app? [Check a draft reminder](branches/for-everyday-users.en.md#reminder-practice). For the terminal or coding lessons, try the [Stage 0 self-check](stages/00-foundations.en.md).
+1. New to AI agents? Start with [Stage 0](stages/00-foundations.en.md). To try an app right away, [check a reminder](branches/for-everyday-users.en.md#reminder-practice).
 2. Read the chapter’s **learning goals** and prerequisites, then try the first exercise.
 3. Once you pass the **self-check**, come back and tick the box. Copy this list or fork the project on GitHub. **This is your own record. You don’t need to submit it.**
 
@@ -23,10 +23,14 @@ Once you can check a draft, [try the quote project](CAPSTONE.en.md#track-a-proje
 
 <a id="shared-foundations-required-for-both-tracks"></a>
 
-## Foundations for terminal users and builders
+<a id="foundations-for-terminal-users-and-builders"></a>
+
+## Shared foundations
+
+You can do the chat exercises in all three lessons on a phone. Try the code examples if you want to build your own tools.
 
 - [ ] **Stage 0 — What is an AI agent?** · [`stages/00-foundations.en.md`](stages/00-foundations.en.md)
-  Give an example of a personal agent. Check the draft report against what you spent and what you can claim.
+  Give an example of a personal agent. Use three meal costs to check what you spent and what you can claim.
 
 - [ ] **Stage 1 — LLM Basics** · [`stages/01-llm-basics.en.md`](stages/01-llm-basics.en.md)
   Compare the reply with the group chat. Who answered? Which times are still uncertain?

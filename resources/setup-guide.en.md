@@ -185,7 +185,7 @@ uv python install 3.12
 uv run --python 3.12 python --version
 ```
 
-When the last line shows `Python 3.12`, B is complete. `uv` also supports other Python versions; this tutorial fixes 3.12 to reduce package-compatibility problems for beginners.
+When you see `Python 3.12`, skip to C for `hello-claude.py`. For Stage 3, set up the virtual environment below.
 
 <details markdown="1">
 <summary>View operating-system alternatives if installation fails</summary>
@@ -198,6 +198,22 @@ When the last line shows `Python 3.12`, B is complete. `uv` also supports other 
 Already having Python 3.10–3.14 is fine; `uv` will find an available Python. The commands above simply prepare a consistent 3.12 for this tutorial.
 
 </details>
+
+### Stage 3
+
+Open a terminal in the project root, the folder containing `examples/stage-3`. If there’s no `.venv` yet, run this once to create a virtual environment with `pip`. It keeps the exercise packages local to this project.
+
+```bash
+uv venv --python 3.12 --seed .venv
+```
+
+Each time you open a new terminal, return to the project root and activate the environment with one command.
+
+- macOS/Linux (bash or zsh) — `source .venv/bin/activate`
+- Windows PowerShell — `.\.venv\Scripts\Activate.ps1`
+- Windows Command Prompt (cmd) — `.venv\Scripts\activate.bat`
+
+Run `python -m pip --version`. Check for `.venv` in the path and `python 3.12` in the output. Return to [Stage 3](../stages/03-tool-use-and-hello-agent.en.md) and use this same terminal for the exercises.
 
 <a id="c--run-your-first-hello-claudepy-about-5-minutes"></a>
 

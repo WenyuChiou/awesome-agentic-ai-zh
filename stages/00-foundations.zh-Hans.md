@@ -19,7 +19,7 @@
 
 ## 我该从哪里开始？
 
-新手请往下读。也可以先[试着整理提醒](../branches/for-everyday-users.zh-Hans.md#reminder-practice)，或[认识语言模型](01-llm-basics.zh-Hans.md)。
+新手请往下读。也可以先[试着整理提醒](../branches/for-everyday-users.zh-Hans.md#reminder-practice)，或[**认识语言模型**](01-llm-basics.zh-Hans.md)。
 
 <a id="-学习目标"></a>
 
@@ -33,7 +33,7 @@
 
 ## 个人 AI 智能体也是 AI Agent 吗？
 
-是。**个人 AI 智能体（Personal Agent）** 是帮你处理日常事务的 AI 智能体。比如刚才约开会，它可以整理回复，帮你问还没回复的人。
+是。**个人 AI 智能体（Personal Agent）** 是帮你处理日常事务的 AI 智能体。比如刚才约开会，它可以整理回复，帮你写一句话问第三个人。
 
 下面这些名称说的是用途。同一个智能体可以做不止一种工作。
 
@@ -50,11 +50,20 @@
 
 假设你刚出差回来，想请智能体帮忙整理报销单。它怎么知道哪些钱可以报？又能帮你做到哪一步？
 
-- **提示词（Prompt）** 就是你交代它的话，例如“帮我算算这趟出差花了多少餐费”。
-- **语言模型（Language Model）** 像智能体的大脑。它读你的要求和明细，判断下一步要做什么。
-- **工具（Tool）** 让智能体能做特定的事，例如用计算器算出餐费总额。
-- **记忆（Memory）** 让智能体下次还能用到你同意保留的信息，例如你习惯的报表格式。
-- **权限（Permission）** 决定它能读什么、做什么。能读收据，不代表能提交申请。
+<div class="reader-core-terms" role="region" tabindex="0" aria-label="餐费报销的五个名词">
+<table align="center">
+  <thead><tr><th scope="col">先处理什么</th><th scope="col">正式核心词</th><th scope="col">通俗解释</th><th scope="col">本章用途与技术界限</th></tr></thead>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">你想做什么？</th><td><strong>提示词（Prompt）</strong></td><td>你交代助手的话。</td><td>“帮我算算这趟出差花了多少餐费。”</td></tr>
+    <tr><td><strong>语言模型（Language Model）</strong></td><td>像智能体的大脑，读懂你的话，想出下一步。</td><td>它看得出你想算餐费总额，光看金额却不知道哪顿饭是私人聚餐。</td></tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">助手能做什么？</th><td><strong>工具（Tool）</strong></td><td>帮智能体做一件事的程序。</td><td>计算器可以算出餐费总额，不能替公司决定哪些钱能报销。</td></tr>
+    <tr><td><strong>记忆（Memory）</strong></td><td>像一本下次还能翻的笔记。</td><td>如果你同意保存报表格式，下次就能沿用。</td></tr>
+    <tr><td><strong>权限（Permission）</strong></td><td>规定助手可以读什么、做什么。</td><td>能读取收据，不代表能提交申请。</td></tr>
+  </tbody>
+</table>
+</div>
 
 <a id="agent-harness"></a>
 
@@ -134,7 +143,7 @@
 
 ## 下一步
 
-晚餐不能报销，是你告诉助手的。少了关键信息会怎样？回到开头的会议，看看 <a href="01-llm-basics.zh-Hans.md" target="_self">Stage 1 的语言模型</a> 能从两个人的回复中知道多少。
+光看金额，看不出晚餐能不能报销。约开会也一样，只有两个人回复，怎么知道第三个人有没有空？到 <a href="01-llm-basics.zh-Hans.md" target="_self">Stage 1</a>，看看语言模型怎么回答。
 
 <a id="find-a-project"></a>
 <a id="-怎么找现成的开源工具"></a>

@@ -156,6 +156,61 @@ pages:
     visible_section_minimums:
       harness: {min_links: 4}
       guides: {min_links: 2}
+    core_terms:
+      section_id: core-terms
+      first_exercise_section_id: expense-practice
+      min_definition_chars: 16
+      terms:
+      - id: '1'
+        zh-TW:
+          term: 提示詞
+          label: 提示詞（Prompt）
+        en:
+          term: prompt
+          label: prompt
+        zh-Hans:
+          term: 提示词
+          label: 提示词（Prompt）
+      - id: '2'
+        zh-TW:
+          term: 語言模型
+          label: 語言模型（Language Model）
+        en:
+          term: language model
+          label: language model
+        zh-Hans:
+          term: 语言模型
+          label: 语言模型（Language Model）
+      - id: '3'
+        zh-TW:
+          term: 工具
+          label: 工具（Tool）
+        en:
+          term: tool
+          label: tool
+        zh-Hans:
+          term: 工具
+          label: 工具（Tool）
+      - id: '4'
+        zh-TW:
+          term: 記憶
+          label: 記憶（Memory）
+        en:
+          term: Memory
+          label: Memory
+        zh-Hans:
+          term: 记忆
+          label: 记忆（Memory）
+      - id: '5'
+        zh-TW:
+          term: 權限
+          label: 權限（Permission）
+        en:
+          term: Permissions
+          label: Permissions
+        zh-Hans:
+          term: 权限
+          label: 权限（Permission）
     parity:
       literals: ["Personal Agent", "Coding Agent", "Research Agent", "Business Workflow Agent", "Harness", "350", "360", "210"]
 
@@ -440,6 +495,91 @@ pages:
     visible_section_minimums:
       resources: {min_links: 4, min_ratings: 4}
     resource_group_rowspans: [4]
+    core_terms:
+      section_id: collaboration
+      first_exercise_section_id: doc-practice
+      min_definition_chars: 16
+      terms:
+      - id: '12'
+        zh-TW:
+          term: README
+          label: README
+        en:
+          term: README
+          label: README
+        zh-Hans:
+          term: README
+          label: README
+      - id: '13'
+        zh-TW:
+          term: License
+          label: License
+        en:
+          term: License
+          label: License
+        zh-Hans:
+          term: License
+          label: License
+      - id: '14'
+        zh-TW:
+          term: Issue
+          label: Issue
+        en:
+          term: Issue
+          label: Issue
+        zh-Hans:
+          term: Issue
+          label: Issue
+      - id: '15'
+        zh-TW:
+          term: Branch
+          label: Branch
+        en:
+          term: Branch
+          label: Branch
+        zh-Hans:
+          term: Branch
+          label: Branch
+      - id: '16'
+        zh-TW:
+          term: Commit
+          label: Commit
+        en:
+          term: Commit
+          label: Commit
+        zh-Hans:
+          term: Commit
+          label: Commit
+      - id: '17'
+        zh-TW:
+          term: Push
+          label: Push
+        en:
+          term: Push
+          label: Push
+        zh-Hans:
+          term: Push
+          label: Push
+      - id: '18'
+        zh-TW:
+          term: Pull Request
+          label: Pull Request（PR）
+        en:
+          term: Pull Request
+          label: Pull Request (PR)
+        zh-Hans:
+          term: Pull Request
+          label: Pull Request（PR）
+      - id: '19'
+        zh-TW:
+          term: Merge
+          label: Merge
+        en:
+          term: Merge
+          label: Merge
+        zh-Hans:
+          term: Merge
+          label: Merge
     parity:
       ordered_external_urls: true
       resource_url_ratings: true

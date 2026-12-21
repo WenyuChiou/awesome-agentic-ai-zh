@@ -185,7 +185,7 @@ uv python install 3.12
 uv run --python 3.12 python --version
 ```
 
-最后一行看到 `Python 3.12`，就完成 B。`uv` 也支持其他 Python 版本；这份教程固定 3.12，减少初学时的包兼容问题。
+最后一行看到 `Python 3.12`，就可以跳到 C 运行 `hello-claude.py`。要做 Stage 3 练习，请接着设置下方的虚拟环境。
 
 <details markdown="1">
 <summary>安装失败时，查看各操作系统替代方式</summary>
@@ -198,6 +198,22 @@ uv run --python 3.12 python --version
 已经有 Python 3.10–3.14 也没关系，`uv` 会寻找可用的 Python；上面的命令只是替这份教程准备一致的 3.12。
 
 </details>
+
+### Stage 3
+
+在项目根目录（能看到 `examples/stage-3` 的文件夹）打开终端。如果还没有 `.venv`，运行一次这行命令，创建包含 `pip` 的虚拟环境，让练习用的软件包只安装在项目里。
+
+```bash
+uv venv --python 3.12 --seed .venv
+```
+
+每次重新打开终端，都要回到项目根目录，选一行激活环境。
+
+- macOS／Linux（bash、zsh）用 `source .venv/bin/activate`
+- Windows PowerShell 用 `.\.venv\Scripts\Activate.ps1`
+- Windows 命令提示符（cmd）用 `.venv\Scripts\activate.bat`
+
+运行 `python -m pip --version`，确认路径包含 `.venv`，版本显示 `python 3.12`。回到 [Stage 3](../stages/03-tool-use-and-hello-agent.zh-Hans.md)，用同一个终端做练习。
 
 <a id="c--跑第一个-hello-claudepy约-5-分钟"></a>
 

@@ -874,7 +874,9 @@ def test_optional_guides_explain_terms_before_their_figure_and_practice(suffix):
     # Readers who only want to run a program can skip the sharing vocabulary.
     share = github.index('<a id="share-changes">')
     assert github.index('id="find-a-project"') < share < image
-    glossary = github[share:image].split("<summary>", 1)[1].split("</details>", 1)[0]
+    glossary = github[share:image]
+    assert "<details" not in glossary
+    assert glossary.count('<div class="reader-core-terms"') == 1
     terms = re.findall(r"<td><strong>([^<]+)</strong></td><td>(.*?)</td>", glossary)
     assert [re.split(r"[（(]", label)[0].strip() for label, _ in terms] == [
         "README", "License", "Issue", "Branch", "Commit", "Push", "Pull Request", "Merge"
@@ -883,7 +885,7 @@ def test_optional_guides_explain_terms_before_their_figure_and_practice(suffix):
     assert "**History" in glossary and "**Diff" in glossary
     rendered = VisibleText()
     rendered.feed(markdown.markdown(explanation))
-    rendered.feed(markdown.markdown(glossary.split("</summary>", 1)[1].strip()))
+    rendered.feed(markdown.markdown(glossary.strip()))
     assert rendered.bold >= 21
     assert "**" not in "".join(rendered.text)
 

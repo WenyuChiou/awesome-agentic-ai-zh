@@ -7,53 +7,43 @@
 
 ## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" alt=""> Optional: Is this tool right for me?
 
-Did you follow a link to a tool and find a long list of files? You may be on **GitHub**, where people share code, lessons, and tools. You can read a public project in a browser without installing software or creating an account.
+People share code and lessons on **GitHub**. You can browse public projects without an account.
 
-Open [the home page for this guide](../README.en.md) and look for these two items. If you just want to try an existing assistant, start with the first.
+Find a no-code path in the [**README**](../README.en.md). Before sharing an edit, check the [**License**](../README.en.md#license).
 
-1. The **README** usually explains what the project does and how to get started. Can you find a learning path that requires no coding?
-2. The **License** tells you how you may use, change and share the work. Public code isn’t always open source. [Find this project’s license](../README.en.md#license).
-
-Found a path that suits you? [Return to Stage 0](../stages/00-foundations.en.md). To see how to send a change to the author, continue with the example below.
+Just using a tool? [Return to Stage 0](../stages/00-foundations.en.md).
 
 <a id="share-changes"></a>
 
 ## <img class="course-symbol" src="../resources/ui/course/branches.webp" width="28" height="28" alt=""> Optional: Edit a document with others
 
-Found a typo in this guide? You can report it in a project **Issue**. Follow the steps below if you want to fix it yourself and ask the author to review the change.
+Found a typo? Here’s where to report it and how to suggest a fix.
 
-<details markdown="1">
-<summary>Terms for reading a project page and sharing changes</summary>
-
-<div class="reader-core-terms" role="region" tabindex="0" aria-label="Terms for reading a project page and sharing changes">
+<div class="reader-core-terms" role="region" tabindex="0" aria-label="GitHub terms">
 <table align="center">
-  <thead><tr><th scope="col">Group</th><th scope="col">Term</th><th scope="col">Plain explanation</th><th scope="col">Use or boundary in this chapter</th></tr></thead>
+  <thead><tr><th scope="col">First question</th><th scope="col">Core term</th><th scope="col">Plain meaning</th><th scope="col">In this example</th></tr></thead>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Explore a project</th><td><strong>README</strong></td><td>An introductory document that usually explains a project and how to start.</td><td>Read it first to find your starting point.</td></tr>
-    <tr><td><strong>License</strong></td><td>A document explaining how others may use, change, or share a work.</td><td>Check its terms and whether it is open source.</td></tr>
-    <tr><td><strong>Issue</strong></td><td>A project page for discussing a problem, suggestion, or task.</td><td>Observe first; you need not post.</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Explore</th><td><strong>README</strong></td><td>What a project does and how to start.</td><td>Find a no-code path.</td></tr>
+    <tr><td><strong>License</strong></td><td>Terms for use, changes and sharing.</td><td>Public code isn’t always open source.</td></tr>
+    <tr><td><strong>Issue</strong></td><td>A place to report or discuss a problem.</td><td>Check for an existing report.</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Changes and collaboration</th><td><strong>Branch</strong></td><td>Your own branch lets you edit files without changing the shared branch, usually called <strong>main</strong>.</td><td>Try fixing a typo on your own branch first.</td></tr>
-    <tr><td><strong>Commit</strong></td><td>Like a labeled project snapshot: it saves selected changes with an author, time, message, and identifier (hash).</td><td>Saving in an editor is not a commit; history can branch.</td></tr>
-    <tr><td><strong>Push</strong></td><td>Upload your commits to the matching branch on GitHub.</td><td>Pushing to your own branch leaves main unchanged.</td></tr>
-    <tr><td><strong>Pull Request (PR)</strong></td><td>Propose changes for others to review and discuss whether to accept.</td><td>Opening a PR does not mean it has been merged.</td></tr>
-    <tr><td><strong>Merge</strong></td><td>Bring changes from one branch into another.</td><td>Merge your edits into main once the team has reviewed and approved them.</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Edit together</th><td><strong>Branch</strong></td><td>A separate line of work.</td><td>Fix a typo off the main branch.</td></tr>
+    <tr><td><strong>Commit</strong></td><td>A saved change with an author, date, message and ID.</td><td>Saving a file alone won’t do this.</td></tr>
+    <tr><td><strong>Push</strong></td><td>Upload commits to a remote branch.</td><td>Your changes stay on that branch.</td></tr>
+    <tr><td><strong>Pull Request (PR)</strong></td><td>A proposal to include your edits.</td><td>Others can discuss it first.</td></tr>
+    <tr><td><strong>Merge</strong></td><td>Bring changes from one branch into another.</td><td>For example, into main.</td></tr>
   </tbody>
 </table>
 </div>
 
-**History** lists saved versions and shows where branches split. Open a commit to see its **Diff**, which shows the lines that changed. The author, date, message and ID help you find that change again. An author name alone cannot verify someone’s identity.
+Find a commit in **History**. Its **Diff** shows which lines changed. The author’s name alone doesn’t prove identity.
 
-</details>
-
-![Git and GitHub change flow: Branch and Commit save local changes, Push uploads them, PR requests review, and Merge combines them; each Commit leaves a traceable record.](diagrams/github-change-flow.en.png)
+![Commit locally, push a branch, open a PR, then merge](diagrams/github-change-flow.en.png)
 
 For more, see [GitHub's introduction](https://docs.github.com/en/get-started/using-github/hello-world), [licensing guidance](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository), and [Git version history](https://git-scm.com/book/en/v2/Git-Basics-Viewing-the-Commit-History).
 
 ### Put your edited document on GitHub
-
-Suppose you fixed a typo in a document. How do you ask others to check the change?
 
 1. <strong>Branch</strong> — Create a branch so you can fix the typo without changing `main`.
 2. <strong>Edit and save</strong>: change the document, save it, and check it.
@@ -155,9 +145,7 @@ Find the numbered red boxes in our project screenshots. On a phone, open the ful
 
 ## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" alt=""> Curated Learning Resources
 
-Want to learn Git? Pick one of these 4 optional resources to answer your question.
-
-The `Recommendation` column tells you what to read first, regardless of GitHub popularity. We reserve ⭐⭐⭐⭐⭐ for material you need to complete an exercise. For the extra reading below, start with ⭐⭐⭐⭐ (strongly recommended) and use ⭐⭐⭐ (reference) when you have a question.
+Stars show reading priority. ⭐⭐⭐⭐⭐ essential, ⭐⭐⭐⭐ recommended, ⭐⭐⭐ reference.
 
 <table align="center">
   <thead><tr><th scope="col">Topic</th><th scope="col">Resource</th><th scope="col">Who it's for</th><th scope="col">Recommendation</th><th scope="col">Why recommended / Notes</th></tr></thead>

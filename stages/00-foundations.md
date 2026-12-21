@@ -19,7 +19,7 @@
 
 ## 我該從哪裡開始？
 
-新手請往下讀。也可以先[試著整理提醒](../branches/for-everyday-users.md#reminder-practice)，或[認識語言模型](01-llm-basics.md)。
+新手請往下讀。也可以先[試著整理提醒](../branches/for-everyday-users.md#reminder-practice)，或[**認識語言模型**](01-llm-basics.md)。
 
 <a id="-學習目標"></a>
 
@@ -33,7 +33,7 @@
 
 ## 個人 AI 代理人也是 AI Agent 嗎？
 
-是。**個人 AI 代理人（Personal Agent）** 是幫你處理日常事務的 AI 代理人。像剛才約開會，它可以整理回覆，幫你問還沒回覆的人。
+是。**個人 AI 代理人（Personal Agent）** 是幫你處理日常事務的 AI 代理人。像剛才約開會，它可以整理回覆，幫你寫一句話問第三個人。
 
 下面這些名稱說的是用途。同一個代理人可以做不只一種工作。
 
@@ -50,11 +50,20 @@
 
 假設你剛出差回來，想請代理人幫忙報帳。它怎麼知道哪些錢可以報？又能幫你做到哪一步？
 
-- **提示詞（Prompt）** 就是你交代它的話，例如「幫我算算這趟出差花了多少餐費」。
-- **語言模型（Language Model）** 像代理人的大腦。它讀你的要求和明細，判斷下一步要做什麼。
-- **工具（Tool）** 讓代理人能做特定的事，例如用計算機加總餐費。
-- **記憶（Memory）** 讓代理人下次還能用到你同意保留的資訊，例如你習慣的報表格式。
-- **權限（Permission）** 決定它能讀什麼、做什麼。能讀收據，不代表能送出申請。
+<div class="reader-core-terms" role="region" tabindex="0" aria-label="餐費報帳的五個名詞">
+<table align="center">
+  <thead><tr><th scope="col">先處理什麼</th><th scope="col">正式核心詞</th><th scope="col">白話說法</th><th scope="col">本章用途與技術界線</th></tr></thead>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">你想做什麼？</th><td><strong>提示詞（Prompt）</strong></td><td>你交代助手的話。</td><td>「幫我算算這趟出差花了多少餐費。」</td></tr>
+    <tr><td><strong>語言模型（Language Model）</strong></td><td>像代理人的大腦，讀懂你的話，想出下一步。</td><td>它看得出你想加總餐費，光看金額卻不知道哪一餐是私人聚餐。</td></tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">助手能做什麼？</th><td><strong>工具（Tool）</strong></td><td>幫代理人做一件事的程式。</td><td>計算機可以加總餐費，不能替公司決定哪些錢能報。</td></tr>
+    <tr><td><strong>記憶（Memory）</strong></td><td>像一本下次還能翻的筆記。</td><td>如果你同意儲存報表格式，下次就能沿用。</td></tr>
+    <tr><td><strong>權限（Permission）</strong></td><td>規定助手可以讀什麼、做什麼。</td><td>能讀收據，不代表能送出申請。</td></tr>
+  </tbody>
+</table>
+</div>
 
 <a id="agent-harness"></a>
 
@@ -134,7 +143,7 @@
 
 ## 下一步
 
-晚餐不能報帳，是你告訴助手的。少了關鍵資訊會怎樣？回到開頭的會議，看看 <a href="01-llm-basics.md" target="_self">Stage 1 的語言模型</a> 能從兩個人的回覆知道多少。
+光看金額，看不出晚餐能不能報帳。約開會也一樣，只有兩個人回覆，怎麼知道第三個人有沒有空？到 <a href="01-llm-basics.md" target="_self">Stage 1</a>，看看語言模型怎麼回答。
 
 <a id="find-a-project"></a>
 <a id="-怎麼找現成的開源工具"></a>
