@@ -1556,7 +1556,7 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
     font-weight: 600;
     padding-block-start: .8em;
   }
-  .md-typeset .reader-course-picker table:not([class]) td:nth-child(2) {
+  .md-typeset .reader-course-picker table:not([class]) td:nth-child(2) a {
     font-weight: 600;
   }
   .md-typeset .reader-model-picker td > span[aria-hidden="true"] { display: none; }

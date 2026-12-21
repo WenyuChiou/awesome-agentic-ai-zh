@@ -16,17 +16,17 @@
 
 <div align="center" markdown="1">
 
-| 你的起點 | 推薦課程 | 先學什麼 |
-|:---|:---|:---|
-| 用好現成的助手 | [AI Fluency](https://academy.claude.com/courses/ai-fluency-framework-foundations) | 說清楚需求，再檢查回答。 |
-| 會一點 Python，也懂語言模型 | [Hugging Face Agents](https://huggingface.co/learn/agents-course) | 練習讓助手選工具、看結果。 |
-| 跟著程式範例練習 | [Microsoft AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners) | 對照影片，逐課讀程式。 |
-| 讀完整中文教材 | [Datawhale Hello-Agents](https://github.com/datawhalechina/hello-agents) | 從原理開始，動手做一個代理人。 |
-| 自己設計步驟 | [DeepLearning.AI Agentic AI](https://www.deeplearning.ai/courses/agentic-ai) | 拆解任務，檢查每一步。 |
-| 已選好工具 | [Claude Academy](https://academy.claude.com/) · [LangChain Academy](https://academy.langchain.com/courses/intro-to-langgraph) | 跟著 Claude 或 LangGraph 的範例做。 |
-| 讓助手找到規則 | [Hugging Face Context](https://huggingface.co/learn/context-course/unit0/introduction) | 讓助手在每一步都能找到需要的資料。 |
-| 分工處理大任務 | [LangChain Deep Agents](https://academy.langchain.com/courses/deep-agents-with-langgraph) | 先列清單，再把工作分給其他助手。 |
-| 想修系列課程 | [IBM](https://www.coursera.org/professional-certificates/ibm-rag-and-agentic-ai) · [Vanderbilt](https://www.coursera.org/specializations/ai-agents) | 先比較費用、語言和專題要求。 |
+| 你的起點 | 推薦課程與第一步 |
+|:---|:---|
+| 用好現成的助手 | [AI Fluency](https://academy.claude.com/courses/ai-fluency-framework-foundations)<br />說清楚需求，再檢查回答。 |
+| 會一點 Python，也懂語言模型 | [Hugging Face Agents](https://huggingface.co/learn/agents-course)<br />練習讓助手選工具、看結果。 |
+| 跟著程式範例練習 | [Microsoft AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners)<br />對照影片，逐課讀程式。 |
+| 讀完整中文教材 | [Datawhale Hello-Agents](https://github.com/datawhalechina/hello-agents)<br />從原理開始，動手做一個代理人。 |
+| 自己設計步驟 | [DeepLearning.AI Agentic AI](https://www.deeplearning.ai/courses/agentic-ai)<br />拆解任務，檢查每一步。 |
+| 已選好工具 | [Claude Academy](https://academy.claude.com/) · [LangChain Academy](https://academy.langchain.com/courses/intro-to-langgraph)<br />跟著 Claude 或 LangGraph 的範例做。 |
+| 讓助手找到規則 | [Hugging Face Context](https://huggingface.co/learn/context-course/unit0/introduction)<br />讓助手在每一步都能找到需要的資料。 |
+| 分工處理大任務 | [LangChain Deep Agents](https://academy.langchain.com/courses/deep-agents-with-langgraph)<br />先列清單，再把工作分給其他助手。 |
+| 想修系列課程 | [IBM](https://www.coursera.org/professional-certificates/ibm-rag-and-agentic-ai) · [Vanderbilt](https://www.coursera.org/specializations/ai-agents)<br />先比較費用、語言和專題要求。 |
 
 </div>
 
@@ -53,6 +53,8 @@
 ## 🎯 精選課程與學習路線
 
 **編輯推薦度**　⭐⭐⭐⭐⭐ 適合打基礎，⭐⭐⭐⭐ 適合特定任務，⭐⭐⭐ 適合已選定該平台的人。
+
+用手機看 GitHub 時，左右滑動表格就能看到右邊的欄位。
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="課程與學習資源">
 <table align="center">
@@ -90,9 +92,9 @@
 試著請助手把這段會議紀錄整理成待辦清單。直接複製到聊天視窗就能練習。
 
 ```text
-請把這段會議紀錄整理成待辦清單。
-每項列出負責人、工作和期限。
-沒提到的期限請寫「未定」。
+請整理待辦清單。
+列出負責人、事項和期限。
+沒給期限就填「未定」。
 小安週五前交海報草稿。
 小林負責訂會議室。
 ```

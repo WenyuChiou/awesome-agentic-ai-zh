@@ -13,10 +13,10 @@ Want to try an assistant in your usual chat window? Start with the poster remind
 <thead><tr><th scope="col">I want to</th><th scope="col">Start here</th></tr></thead>
 <tbody>
 <tr><td align="left">Try an assistant</td><td align="left"><a href="../tracks/cli/A1-cli-intro.en.md">A1 · Edit a reminder</a></td></tr>
-<tr><td align="left">Understand AI agents</td><td align="left"><a href="../stages/00-foundations.en.md">Stage 0 · Meet agents</a></td></tr>
-<tr><td align="left">Learn with an assistant</td><td align="left"><a href="study-plan.en.md">Try a recipe</a></td></tr>
+<tr><td align="left">Learn the basics</td><td align="left"><a href="../stages/00-foundations.en.md">Stage 0 · AI agents</a></td></tr>
+<tr><td align="left">Learn with AI</td><td align="left"><a href="study-plan.en.md">Try a recipe</a></td></tr>
 <tr><td align="left">Find a course</td><td align="left"><a href="courses.en.md">Compare courses</a></td></tr>
-<tr><td align="left">Write code</td><td align="left"><a href="../resources/first-python.en.md">Run a Python example</a></td></tr>
+<tr><td align="left">Write code</td><td align="left"><a href="../resources/first-python.en.md">Try Python</a></td></tr>
 </tbody>
 </table>
 </div>
@@ -34,6 +34,8 @@ You’ll find many of the examples on GitHub. [Get started with GitHub](../resou
 <a id="-all-12-references"></a>
 
 ## 📚 Find a guide by task
+
+On GitHub, swipe across the table to see the remaining columns on a phone.
 
 <div class="reader-reference-table" data-guide-index="true" role="region" tabindex="0" aria-label="Topic">
 <table align="center">

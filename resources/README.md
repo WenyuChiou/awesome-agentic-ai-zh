@@ -12,11 +12,11 @@
 <table align="center">
 <thead><tr><th scope="col">你想做什麼</th><th scope="col">從這裡開始</th></tr></thead>
 <tbody>
-<tr><td align="left">試用現成的助手</td><td align="left"><a href="../tracks/cli/A1-cli-intro.md">A1 改一行海報提醒</a></td></tr>
-<tr><td align="left">先弄懂 AI 代理人</td><td align="left"><a href="../stages/00-foundations.md">Stage 0 認識代理人</a></td></tr>
-<tr><td align="left">請助手陪我學</td><td align="left"><a href="study-plan.md">用食譜練習</a></td></tr>
-<tr><td align="left">找一門適合的課</td><td align="left"><a href="courses.md">比較課程</a></td></tr>
-<tr><td align="left">自己寫程式</td><td align="left"><a href="../resources/first-python.md">第一次跑 Python</a></td></tr>
+<tr><td align="left">試用助手</td><td align="left"><a href="../tracks/cli/A1-cli-intro.md">A1 改海報提醒</a></td></tr>
+<tr><td align="left">認識代理人</td><td align="left"><a href="../stages/00-foundations.md">Stage 0 入門</a></td></tr>
+<tr><td align="left">讓助手教我</td><td align="left"><a href="study-plan.md">用食譜練習</a></td></tr>
+<tr><td align="left">挑一門課</td><td align="left"><a href="courses.md">比較課程</a></td></tr>
+<tr><td align="left">自己寫程式</td><td align="left"><a href="../resources/first-python.md">跑 Python 範例</a></td></tr>
 </tbody>
 </table>
 </div>
@@ -34,6 +34,8 @@
 <a id="-全部-12-份參考資料"></a>
 
 ## 📚 依用途找教材
+
+用手機看 GitHub 時，左右滑動表格就能看到右邊的欄位。
 
 <div class="reader-reference-table" data-guide-index="true" role="region" tabindex="0" aria-label="分類">
 <table align="center">

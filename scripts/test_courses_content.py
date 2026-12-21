@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 from pathlib import Path
 
 import pytest
@@ -93,23 +94,24 @@ CORE_LABELS = {
 }
 PRACTICE_LINES = {
     "zh-TW": (
-        "請把這段會議紀錄整理成待辦清單。",
-        "每項列出負責人、工作和期限。",
-        "沒提到的期限請寫「未定」。",
+        "請整理待辦清單。",
+        "列出負責人、事項和期限。",
+        "沒給期限就填「未定」。",
         "小安週五前交海報草稿。",
         "小林負責訂會議室。",
     ),
     "en": (
-        "Turn these notes into tasks.",
-        "List who, what and when.",
-        "Use “TBD” for missing dates.",
-        "An will send the draft by Friday.",
-        "Lin will book the room.",
+        "Make a task list.",
+        "Who, what and when?",
+        "No date? Write “TBD”.",
+        "An’s poster draft is",
+        "due Friday.",
+        "Lin will book a room.",
     ),
     "zh-Hans": (
-        "请把这段会议记录整理成待办清单。",
-        "每项列出负责人、工作和期限。",
-        "没提到的期限请写「未定」。",
+        "请整理待办清单。",
+        "列出负责人、事项和期限。",
+        "没给期限就填「未定」。",
         "小安周五前交海报草稿。",
         "小林负责预订会议室。",
     ),
@@ -358,7 +360,7 @@ def test_course_picker_renders_all_nine_choices_outside_disclosures(locale: str)
         pickers[0], extensions=["md_in_html", "tables", "fenced_code"]
     )
     picker = ET.fromstring(rendered)
-    assert len(picker.findall("./div[@align='center']/table/thead/tr/th")) == 3
+    assert len(picker.findall("./div[@align='center']/table/thead/tr/th")) == 2
     rows = picker.findall("./div[@align='center']/table/tbody/tr")
     assert len(rows) == 9
     assert "AI Fluency" in "".join(rows[0].itertext())
@@ -368,14 +370,28 @@ def test_course_picker_renders_all_nine_choices_outside_disclosures(locale: str)
     assert "Hugging Face" in "".join(rows[1].itertext())
     for row in rows:
         cells = row.findall("td")
-        assert len(cells) == 3
+        assert len(cells) == 2
         assert all("".join(cell.itertext()).strip() for cell in cells)
         assert cells[1].find(".//a[@href]") is not None
-        assert row.find(".//br") is None
+        # Keep the first task with its course, never in an offscreen third column.
+        assert cells[0].find(".//br") is None
+        (separator,) = cells[1].findall("br")
+        assert (separator.tail or "").strip()
         assert row.find(".//details") is None
     assert [link.attrib["href"] for link in picker.findall(".//a[@href]")] == list(
         EXTERNAL_URLS[:11]
     )
+
+
+@pytest.mark.parametrize("locale", PAGES)
+def test_github_prompt_fits_a_narrow_code_block(locale: str) -> None:
+    # GitHub keeps code on a single line. Allow roughly 12 full-width characters.
+    text = PAGES[locale].read_text(encoding="utf-8")
+    prompt = re.search(r"`{3}text\n(.*?)\n`{3}", _without_details(text), re.S)
+    assert prompt is not None
+    for line in prompt.group(1).splitlines():
+        width = sum(2 if unicodedata.east_asian_width(c) in "WF" else 1 for c in line)
+        assert width <= 24, line
 
 
 def test_narrow_course_table_has_room_for_course_names_and_the_prompt() -> None:

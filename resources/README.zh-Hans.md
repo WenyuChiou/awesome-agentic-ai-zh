@@ -12,11 +12,11 @@
 <table align="center">
 <thead><tr><th scope="col">你想做什么</th><th scope="col">从这里开始</th></tr></thead>
 <tbody>
-<tr><td align="left">试用现成的助手</td><td align="left"><a href="../tracks/cli/A1-cli-intro.zh-Hans.md">A1 改一行海报提醒</a></td></tr>
-<tr><td align="left">先弄懂 AI 智能体</td><td align="left"><a href="../stages/00-foundations.zh-Hans.md">Stage 0 认识智能体</a></td></tr>
-<tr><td align="left">请助手陪我学</td><td align="left"><a href="study-plan.zh-Hans.md">用食谱练习</a></td></tr>
-<tr><td align="left">找一门适合的课</td><td align="left"><a href="courses.zh-Hans.md">比较课程</a></td></tr>
-<tr><td align="left">自己写代码</td><td align="left"><a href="../resources/first-python.zh-Hans.md">第一次运行 Python</a></td></tr>
+<tr><td align="left">试用助手</td><td align="left"><a href="../tracks/cli/A1-cli-intro.zh-Hans.md">A1 改海报提醒</a></td></tr>
+<tr><td align="left">认识智能体</td><td align="left"><a href="../stages/00-foundations.zh-Hans.md">Stage 0 入门</a></td></tr>
+<tr><td align="left">让助手教我</td><td align="left"><a href="study-plan.zh-Hans.md">用食谱练习</a></td></tr>
+<tr><td align="left">挑一门课</td><td align="left"><a href="courses.zh-Hans.md">比较课程</a></td></tr>
+<tr><td align="left">自己写代码</td><td align="left"><a href="../resources/first-python.zh-Hans.md">运行 Python 示例</a></td></tr>
 </tbody>
 </table>
 </div>
@@ -34,6 +34,8 @@
 <a id="-全部-12-份参考资料"></a>
 
 ## 📚 依用途找教材
+
+用手机看 GitHub 时，左右滑动表格就能看到右边的栏目。
 
 <div class="reader-reference-table" data-guide-index="true" role="region" tabindex="0" aria-label="分类">
 <table align="center">

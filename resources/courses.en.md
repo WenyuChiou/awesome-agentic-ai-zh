@@ -16,17 +16,17 @@
 
 <div align="center" markdown="1">
 
-| Starting point | Course | What you’ll practice |
-|:---|:---|:---|
-| Use an assistant | [AI Fluency](https://academy.claude.com/courses/ai-fluency-framework-foundations) | Explain a task and check the answer. |
-| Know basic Python and language models | [Hugging Face Agents](https://huggingface.co/learn/agents-course) | Let an agent choose a tool and check the result. |
-| Learn from code | [Microsoft AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners) | Read each example alongside the video. |
-| Study in Chinese | [Datawhale Hello-Agents](https://github.com/datawhalechina/hello-agents) | Go from the basics to building an agent. |
-| Design a workflow | [DeepLearning.AI Agentic AI](https://www.deeplearning.ai/courses/agentic-ai) | Break down a task and check each step. |
-| Use a specific tool | [Claude Academy](https://academy.claude.com/) · [LangChain Academy](https://academy.langchain.com/courses/intro-to-langgraph) | Try the Claude or LangGraph examples. |
-| Give an agent the right instructions | [Hugging Face Context](https://huggingface.co/learn/context-course/unit0/introduction) | Help the agent find what it needs at each step. |
-| Split up a big job | [LangChain Deep Agents](https://academy.langchain.com/courses/deep-agents-with-langgraph) | List the tasks and share them among assistants. |
-| Take a series | [IBM](https://www.coursera.org/professional-certificates/ibm-rag-and-agentic-ai) · [Vanderbilt](https://www.coursera.org/specializations/ai-agents) | Compare fees, languages and projects first. |
+| Starting point | Course and first step |
+|:---|:---|
+| Use an assistant | [AI Fluency](https://academy.claude.com/courses/ai-fluency-framework-foundations)<br />Explain a task and check the answer. |
+| Know basic Python and language models | [Hugging Face Agents](https://huggingface.co/learn/agents-course)<br />Let an agent choose a tool and check the result. |
+| Learn from code | [Microsoft AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners)<br />Read each example alongside the video. |
+| Study in Chinese | [Datawhale Hello-Agents](https://github.com/datawhalechina/hello-agents)<br />Go from the basics to building an agent. |
+| Design a workflow | [DeepLearning.AI Agentic AI](https://www.deeplearning.ai/courses/agentic-ai)<br />Break down a task and check each step. |
+| Use a specific tool | [Claude Academy](https://academy.claude.com/) · [LangChain Academy](https://academy.langchain.com/courses/intro-to-langgraph)<br />Try the Claude or LangGraph examples. |
+| Give an agent the right instructions | [Hugging Face Context](https://huggingface.co/learn/context-course/unit0/introduction)<br />Help the agent find what it needs at each step. |
+| Split up a big job | [LangChain Deep Agents](https://academy.langchain.com/courses/deep-agents-with-langgraph)<br />List the tasks and share them among assistants. |
+| Take a series | [IBM](https://www.coursera.org/professional-certificates/ibm-rag-and-agentic-ai) · [Vanderbilt](https://www.coursera.org/specializations/ai-agents)<br />Compare fees, languages and projects first. |
 
 </div>
 
@@ -53,6 +53,8 @@ The lessons are free to read. Check whether each exercise needs an account, a ke
 ## 🎯 Selected courses and learning paths
 
 **Our recommendations**　⭐⭐⭐⭐⭐ for foundations, ⭐⭐⭐⭐ for a specific task, ⭐⭐⭐ if you already use the platform.
+
+On GitHub, swipe across the table to see the remaining columns on a phone.
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Courses and learning resources">
 <table align="center">
@@ -90,11 +92,12 @@ For a Chinese companion to DeepLearning.AI, continue with the [open-source Dataw
 Can your assistant turn meeting notes into a task list? Paste this into a chat.
 
 ```text
-Turn these notes into tasks.
-List who, what and when.
-Use “TBD” for missing dates.
-An will send the draft by Friday.
-Lin will book the room.
+Make a task list.
+Who, what and when?
+No date? Write “TBD”.
+An’s poster draft is
+due Friday.
+Lin will book a room.
 ```
 
 Check Lin’s row. **The room booking should say “TBD”.** If the assistant wrote Friday, ask which sentence gave that deadline.
