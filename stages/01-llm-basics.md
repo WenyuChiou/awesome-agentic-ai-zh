@@ -8,7 +8,7 @@
 
 助手回答問題時，靠的是**大型語言模型（Large Language Model，LLM）**。你可以把它想成助手的「大腦」。可是，它怎麼會從「下雨」想到「傘」？
 
-<!-- freshness: canonical=stages/01-llm-basics.md; verified_on=2026-12-21; scope=models,pricing,availability,deprecations,model-lifecycle; max_age_days=90 -->
+<!-- freshness: canonical=stages/01-llm-basics.md; verified_on=2026-12-20; scope=models,pricing,availability,deprecations,model-lifecycle; max_age_days=90 -->
 
 ## 📌 學習目標
 
@@ -1428,7 +1428,7 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
 
 <small>Decisions 與 Clef 選讀查核 · 2026-10-23 UTC</small>
 
-<small>模型表查核 · 2026-12-21 UTC</small>
+<small>模型表查核 · 2026-12-20 UTC</small>
 
 </details>
 

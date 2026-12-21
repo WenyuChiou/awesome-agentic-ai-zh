@@ -33,7 +33,7 @@ def test_current_haiku_facts_and_historical_boundary(locale):
     assert '≤100K' in row and '>100K' in row
     assert 'Sonnet cache read US$0.10' in row
     assert '2026-10-07' in text and '2026-10-08 UTC' in text
-    assert 'verified_on=2026-12-21' in text
+    assert 'verified_on=2026-12-20' in text
     assert 'https://www.anthropic.com/claude-haiku-5-5' in text
     assert 'https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide' in text
     assert 'Haiku 4.5' in text and 'temperature' in text
@@ -92,7 +92,7 @@ def test_fact_pack_tracks_only_anthropic_reverification():
     import yaml
     pack = yaml.safe_load((ROOT / 'scripts/freshness-models.yml').read_text())
     assert pack['stage01_fact_pack']['provider_updates']['anthropic'] == '2026-10-08'
-    assert pack['stage01_fact_pack']['verified_on'] == '2026-12-21'
+    assert pack['stage01_fact_pack']['verified_on'] == '2026-12-20'
     assert pack['stage01_fact_pack']['official_sources']['claude_haiku'].endswith('/haiku-5-5/overview')
     assert 'Haiku 5.5' in pack['current_frontier_models']['anthropic']
 

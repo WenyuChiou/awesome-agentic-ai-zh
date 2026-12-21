@@ -11,7 +11,7 @@
 
 stage01_fact_pack:
   canonical: 'stages/01-llm-basics.md'
-  verified_on: '2026-12-21'
+  verified_on: '2026-12-20'
   provider_updates:
     claude_fable_mythos: '2026-11-09'
     gpt: '2026-11-19'

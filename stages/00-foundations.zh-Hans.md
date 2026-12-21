@@ -92,7 +92,7 @@
 <table align="center">
 <thead><tr><th scope="col">谁负责？</th><th scope="col">这一步做什么？</th></tr></thead>
 <tbody>
-从改餐费到提醒你带伞，助手怎么知道该说什么？到 <a href="01-llm-basics.zh-Hans.md" target="_self">Stage 1</a> 认识语言模型。
+<tr><td><img class="course-symbol" src="../resources/ui/course/model.webp" width="32" height="32" alt=""> <strong>模型</strong></td><td>提议查开馆时间 <a href="01-llm-basics.zh-Hans.md" target="_self">Stage 1</a></td></tr>
 <tr><td><img class="course-symbol" src="../resources/ui/course/tools.webp" width="32" height="32" alt=""> <strong>Harness · 工具</strong></td><td>用浏览器查公告 <a href="03-tool-use-and-hello-agent.zh-Hans.md" target="_self">Stage 3</a></td></tr>
 <tr><td><img class="course-symbol" src="../resources/ui/course/check.webp" width="32" height="32" alt=""> <strong>Harness · 确认</strong></td><td>买票前等你同意 <a href="07-multi-agent-production.zh-Hans.md#agent-harness" target="_self">Stage 7</a></td></tr>
 </tbody>

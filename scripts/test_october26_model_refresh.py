@@ -98,7 +98,7 @@ def test_models_and_api_options_stay_in_their_own_disclosures(locale: str) -> No
     assert "GPT-6.2 Astra" in gpt and "guides/ultrafast-mode" in gpt
     assert "guides/persistent-reasoning" in gpt and "24" in gpt
     assert "Kimi K3.1 Pro" in family_cells(text, "Kimi")[1]
-    assert "verified_on=2026-12-21" in text
+    assert "verified_on=2026-12-20" in text
     dates = "\n".join(line for line in text.splitlines() if line.startswith("<small>"))
     assert all(value in dates for value in (
         "2026-12-20 UTC", "2026-12-21 UTC", "2026-10-08 UTC", "Ultrafast / Persistent Reasoning · 2026-12-21 UTC", "2026-10-23 UTC",
@@ -109,7 +109,7 @@ def test_models_and_api_options_stay_in_their_own_disclosures(locale: str) -> No
 def test_fact_pack_tracks_only_this_scoped_refresh() -> None:
     config = yaml.safe_load((ROOT / "scripts/freshness-models.yml").read_text(encoding="utf-8"))
     pack = config["stage01_fact_pack"]
-    assert pack["verified_on"] == "2026-12-21"
+    assert pack["verified_on"] == "2026-12-20"
     assert pack["provider_updates"]["gpt"] == "2026-11-19"
     assert pack["provider_updates"]["kimi"] == "2026-12-21"
     assert pack["provider_updates"]["anthropic"] == "2026-10-08"

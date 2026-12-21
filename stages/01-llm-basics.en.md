@@ -8,7 +8,7 @@ If you ask <a class="agent-product" href="https://about.fb.com/news/2026/09/intr
 
 A **Large Language Model (LLM)** helps the assistant answer. Think of it as the assistant’s brain. How does it get from “rain” to “umbrella”?
 
-<!-- freshness: canonical=stages/01-llm-basics.md; verified_on=2026-12-21; scope=models,pricing,availability,deprecations,model-lifecycle; max_age_days=90 -->
+<!-- freshness: canonical=stages/01-llm-basics.md; verified_on=2026-12-20; scope=models,pricing,availability,deprecations,model-lifecycle; max_age_days=90 -->
 
 ## 📌 Learning Goals
 
@@ -1433,7 +1433,7 @@ Neither score is permission to act. Test errors with your own cases, then have c
 
 <small>Decisions and Clef references checked · 2026-10-23 UTC</small>
 
-<small>Model table checked · 2026-12-21 UTC</small>
+<small>Model table checked · 2026-12-20 UTC</small>
 
 </details>
 

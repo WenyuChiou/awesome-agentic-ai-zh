@@ -53,7 +53,7 @@ def test_stage01_uses_current_fable_and_mythos_models(
     assert "claude-fable-5-2" in text
     assert "claude-mythos-5-2" in text
     assert not re.search(r"claude-(?:fable|mythos)-5(?!-2)", text)
-    assert "verified_on=2026-12-21" in text
+    assert "verified_on=2026-12-20" in text
 
 
 @pytest.mark.parametrize("page", [item[0] for item in PAGES])
@@ -141,12 +141,12 @@ def test_stage01_uses_current_gpt_family(page: Path) -> None:
     assert "GPT-6.3 Astra" not in index
     dates = text.split('id="model-family-gpt"', 1)[1].split("</details>", 1)[0]
     assert re.search(r"<small>.*2026-10-26.*2026-11-19 UTC</small>", dates)
-    assert "verified_on=2026-12-21" in text
+    assert "verified_on=2026-12-20" in text
 
 
 def test_stage01_fact_pack_separates_full_table_and_gpt_update_dates() -> None:
     fact_pack = (ROOT / "scripts" / "freshness-models.yml").read_text(encoding="utf-8")
-    assert "verified_on: '2026-12-21'" in fact_pack
+    assert "verified_on: '2026-12-20'" in fact_pack
     assert "gpt: '2026-11-19'" in fact_pack
     assert "gpt_astra63: '2026-12-19'" in fact_pack
     for provider in ("kimi", "grok", "mistral", "muse", "gemma4", "llama", "phi", "yi", "glm54_public_api"):
@@ -512,7 +512,7 @@ def test_hydrogen_freshness_does_not_revalidate_older_gemini_rows() -> None:
     text = (ROOT / "scripts/freshness-models.yml").read_text(encoding="utf-8")
     assert "gemini_hydrogen: '2026-11-15'" in text
     assert "gemini: '2026-10-29'" in text
-    assert "verified_on: '2026-12-21'" in text
+    assert "verified_on: '2026-12-20'" in text
     assert "gemini_hydrogen_pricing: 'https://aistudio.google.com/docs/pricing#gemini-4-hydrogen'" in text
 
 

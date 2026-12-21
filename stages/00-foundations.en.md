@@ -92,7 +92,7 @@ The code and rules that coordinate these steps form the **Agent Harness**.
 <table align="center">
 <thead><tr><th scope="col">Which part?</th><th scope="col">What happens?</th></tr></thead>
 <tbody>
-How does an assistant know when to correct a meal cost or suggest an umbrella? Explore language models in <a href="01-llm-basics.en.md" target="_self">Stage 1</a>.
+<tr><td><img class="course-symbol" src="../resources/ui/course/model.webp" width="32" height="32" alt=""> <strong>Model</strong></td><td>Suggest checking hours <a href="01-llm-basics.en.md" target="_self">Stage 1</a></td></tr>
 <tr><td><img class="course-symbol" src="../resources/ui/course/tools.webp" width="32" height="32" alt=""> <strong>Harness · Tools</strong></td><td>Check the website <a href="03-tool-use-and-hello-agent.en.md" target="_self">Stage 3</a></td></tr>
 <tr><td><img class="course-symbol" src="../resources/ui/course/check.webp" width="32" height="32" alt=""> <strong>Harness · Approval</strong></td><td>Wait for your approval to buy <a href="07-multi-agent-production.en.md#agent-harness" target="_self">Stage 7</a></td></tr>
 </tbody>

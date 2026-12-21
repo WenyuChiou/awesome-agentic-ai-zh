@@ -253,3 +253,17 @@ def test_intro_term_checks_follow_the_pages_that_teach_them() -> None:
         assert [row[locale]["term"] for row in terms["github-guide"]] == [
             "README", "License", "Issue", "Branch", "Commit", "Push", "Pull Request", "Merge"
         ]
+
+
+@pytest.mark.parametrize("suffix", ["", ".en", ".zh-Hans"])
+def test_harness_table_keeps_each_role_in_a_row(suffix: str) -> None:
+    source = (ROOT / f"stages/00-foundations{suffix}.md").read_text(encoding="utf-8")
+    table = source.split('<div class="agent-parts"', 1)[1].split("</table>", 1)[0]
+    body = table.split("<tbody>", 1)[1].split("</tbody>", 1)[0]
+    rows = re.findall(r"<tr>(.*?)</tr>", body, re.S)
+    assert len(rows) == 3
+    assert not re.sub(r"<tr>.*?</tr>", "", body, flags=re.S).strip()
+    for row, stage in zip(rows, ("01-llm-basics", "03-tool-use-and-hello-agent", "07-multi-agent-production")):
+        cells = re.findall(r"<td>(.*?)</td>", row, re.S)
+        assert len(cells) == 2
+        assert f'href="{stage}{suffix}.md' in cells[1]
