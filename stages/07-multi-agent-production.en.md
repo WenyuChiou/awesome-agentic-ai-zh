@@ -113,7 +113,7 @@ Read these six in production order:
 5. [LangGraph — Workflows and agents](https://docs.langchain.com/oss/python/langgraph/workflows-agents): distinguish fixed Workflows from Agents that choose their next step.
 6. [Microsoft Agent Framework — Workflow concepts](https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/): see how executors, edges, events, and state form a Workflow Graph.
 7. [OpenAI — Harness engineering](https://openai.com/index/harness-engineering/): see how environments, feedback loops, and mechanical rules help Agents work reliably.
-8. [OpenTelemetry — GenAI semantic conventions](https://github.com/open-telemetry/semantic-conventions-genai): learn portable tracing fields; the conventions are evolving, so do not assume every platform supports all of them.
+8. [OpenTelemetry — Traces](https://opentelemetry.io/docs/concepts/signals/traces/) Decide which steps to record from the first lookup to sending the email. Tools can record different fields.
 
 </details>
 
@@ -133,9 +133,9 @@ All four concepts apply to the same research assistant. If one source is missing
 
 </div>
 
-Find **Eval** at the bottom. The **Grader** asks two questions. Does the summary cite all three sources (**Outcome**)? Did a person approve it before sending (**Trajectory**)? Every route requires approval.
+Can the assistant send the summary now? Follow the arrows to “Ask for approval.” It can send only after a yes. A refusal or no reply means stop. At the bottom, the **Grader** checks the three sources (**Outcome**) and whether approval came before sending (**Trajectory**).
 
-![Agent Harness is the work environment, Agent Loop is the repeat-and-check rhythm, Workflow Graph is the branching route, and Eval uses a Grader to check Outcome and Trajectory](../resources/diagrams/agent-production-relationship.en.png)
+![Agent Harness is the work environment, Agent Loop is the repeat-and-check rhythm, Workflow Graph is the branching route, and Eval uses a Grader to check Outcome and Trajectory. Send only with approval. Stop on refusal or no reply.](../resources/diagrams/agent-production-relationship.en.png)
 
 Eval can make the Loop retry, make the Graph choose another route, or make the Harness stop. Putting a Harness and Eval together still does not create the Loop's rules for repeating and stopping.
 
@@ -221,7 +221,7 @@ Outside writing sometimes calls this engineering work **Graph Engineering**. The
 
 <small>Responses Multi-agent models checked · 2026-12-16 UTC</small>
 
-- [Google Managed Agents](https://aistudio.google.com/docs/antigravity-agent#model-selection) offers Antigravity in Public Preview. `antigravity-preview-09-2026` defaults to Gemini 4 Hydrogen. It provides a managed Linux sandbox, files preserved across interactions, code execution, custom functions, and remote MCP.
+- [Google Managed Agents](https://aistudio.google.com/docs/antigravity-agent#model-selection) offers Antigravity in Public Preview. This is the cloud agent you call from code. `antigravity-preview-09-2026` defaults to Gemini 4 Hydrogen. It works in a Google-managed Linux sandbox and can read files from earlier turns. It can run code, call custom functions and connect to remote MCP servers.
 - Outbound network access is unrestricted by default; set an allowlist and minimal tool permissions. Search and URL fetching do not imply GUI browser control; `computer_use` is unsupported. A sandbox still needs this chapter's Evals, approval, and recovery.
 - Google's docs describe referencing secrets by managed credential ID: the egress proxy injects them without exposing them in the sandbox. An Agent can use the full scope of a supplied credential; grant only the minimum scope needed.
 
@@ -474,6 +474,8 @@ Do not copy one SOTA score into the page as a permanent fact. Release decisions 
 
 ## 🎯 Featured Projects (Templates / SDKs / Tool Collections)
 
+The assistant sent the summary without asking. Use [Google’s Agent Development Kit (ADK) example](https://adk.dev/evaluate/) to compare the log with the expected steps. What’s missing?
+
 Choose by purpose. These ratings are separate from GitHub stars. Try OpenAI Responses Multi-agent and Google Antigravity after a single-Agent baseline. Their ratings reflect documented teaching value; they haven't been run against live APIs.
 
 <table align="center">
@@ -491,18 +493,18 @@ Choose by purpose. These ratings are separate from GitHub stars. Try OpenAI Resp
     <tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">Eval / Observability</th><td><a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests">Anthropic — Develop tests and evaluations</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Define success criteria and graders</td><td>You must supply cases that represent real work</td></tr>
     <tr><td><a href="https://github.com/promptfoo/promptfoo">promptfoo</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Put Evals in CI</td><td>A config file cannot replace a good rubric</td></tr>
     <tr><td><a href="https://pypi.org/project/autoevals/">AutoEvals</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>Compare a rule that checks text with a model-based grader</td><td>MIT. Some graders call a model; check the cost.</td></tr>
-    <tr><td><a href="https://github.com/open-telemetry/semantic-conventions-genai">OpenTelemetry GenAI conventions</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Learn portable trace fields</td><td>The conventions evolve and support varies</td></tr>
+    <tr><td><a href="https://opentelemetry.io/docs/concepts/signals/traces/">OpenTelemetry · Traces</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Follow one request through its individual steps.</td><td>Available fields vary by tool.</td></tr>
     <tr><td><a href="https://github.com/langfuse/langfuse">Langfuse</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Tracing, Eval, and prompt management</td><td>MIT excludes enterprise directories such as ee/; self-hosting needs operations and data governance</td></tr>
     <tr><td><a href="https://github.com/Arize-ai/phoenix">Arize Phoenix</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>OpenTelemetry and local analysis</td><td>ELv2 restricts hosted services for third parties; redact sensitive data</td></tr>
      <tr><td><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic — Demystifying evals for AI agents</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Check Outcome, Trajectory, and graders together</td><td>Build cases from your own real work and failures</td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">Harness / Sandbox / Deploy</th><td><a href="https://github.com/anthropics/claude-agent-sdk-python">Claude Agent SDK Python</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Read tool loops, permissions, and subagent code</td><td>Centers on the Claude runtime</td></tr>
-    <tr><td><a href="https://ai.google.dev/gemini-api/docs/antigravity-agent">Google Antigravity agent (official docs)</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>Readers with a single-Agent baseline: sandbox, persistent files, and code</td><td>Public Preview; restrict network and tool permissions to manage safety</td></tr>
+    <tr><td><a href="https://aistudio.google.com/docs/antigravity-agent">Google Antigravity (official docs)</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>Readers with a single-Agent baseline can see how files persist in a sandbox.</td><td>Public Preview. Limit network and tool access.</td></tr>
     <tr><td><a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>Read a plugin-based harness architecture</td><td>Developer preview; breaking changes are possible</td></tr>
      <tr><td><a href="https://openai.github.io/openai-agents-python/human_in_the_loop/">OpenAI Agents SDK — Human-in-the-loop</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Pause sensitive tools, save RunState, and resume</td><td>Saved state may contain context and runtime metadata; manage it as sensitive data</td></tr>
      <tr><td><a href="https://docs.langchain.com/oss/python/langgraph/interrupts">LangGraph — Interrupts</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Approval, checkpoints, resume, and idempotent side effects</td><td>Production needs a durable checkpointer, not only memory</td></tr>
-    <tr><td><a href="https://github.com/sandbaseai/sandbase-harness">SandBase Harness</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>See how a self-hosted runtime saves work, connects MCP, waits for approval, and keeps audit / replay records</td><td>Still v0.x; isolation depends on the local, Docker, Kubernetes, or Worker backend and its deployment, not a fixed microVM guarantee</td></tr>
+    <tr><td><a href="https://github.com/temporalio/sdk-python">Temporal Python SDK</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Find how a workflow waits for a reply and resumes.</td><td>MIT. Requires a Temporal service and your own approval rules.</td></tr>
     <tr><td><a href="https://github.com/bentoml/BentoML">BentoML</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Package an application as a service and container</td><td>A deployment framework does not add Evals or Guardrails for you</td></tr>
   </tbody>
   <tbody>

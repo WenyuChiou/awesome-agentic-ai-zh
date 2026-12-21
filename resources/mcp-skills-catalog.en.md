@@ -1544,7 +1544,7 @@ Security governance tools narrow an Agent's permissions and execution scope; bui
 
 **What it does**: the official Claude Code plugin marketplace from security firm Trail of Bits, carrying the skills they use themselves for security analysis, testing, and vulnerability research.
 **Audience**: people who want an agent to help with code audits, vulnerability analysis, and security testing; also anyone curious how a professional security team encodes its own methodology as skills.
-**Notes**: install with `/plugin marketplace add trailofbits/skills`; Codex supports the same marketplace directly. The license is **CC-BY-SA-4.0** (share-alike), so derivative work ships under the same terms; check that before commercial integration. Note this is a **different repo** from [`trailofbits/skills-curated`](https://github.com/trailofbits/skills-curated) in the Stage 5 table: that one is a curation marketplace of community-contributed plugins reviewed by Trail of Bits staff, this one is Trail of Bits' own security skills.
+**Notes**: install with `/plugin marketplace add trailofbits/skills`; Codex supports the same marketplace directly. The license is **CC-BY-SA-4.0** (share-alike), so derivative work ships under the same terms; check that before commercial integration.
 
 ### [stacklok/toolhive](https://github.com/stacklok/toolhive) ⭐⭐⭐⭐
 

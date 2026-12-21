@@ -722,9 +722,11 @@ SDK 會執行命令並保存 session state，不能把它當成普通 stateless 
 
 ## 🎯 精選 Projects 與學習資源
 
-第一次只選一個跟眼前練習相符的入口。五星是本學習地圖的編輯建議，不是人氣排行榜。
+五星代表本章優先推薦。
 
-**本章先做這個：** [`tool-calling-tutor`](../examples/stage-5/tool-calling-tutor/README.md) ⭐⭐⭐⭐⭐ — 它是 repo 內可直接照著做的 Skill 範例。要查 Claude Code 本身的版本與問題，再看 [`anthropics/claude-code`](https://github.com/anthropics/claude-code) ⭐⭐⭐⭐⭐。
+助手沒查就報氣溫？讀 [`SKILL.md`](../examples/stage-5/tool-calling-tutor/SKILL.md) 的 <code>description</code>，這個 Skill 能幫忙嗎？
+
+照著 [`tool-calling-tutor`](../examples/stage-5/tool-calling-tutor/README.md) ⭐⭐⭐⭐⭐ 試一次。查版本看 [Claude Code](https://github.com/anthropics/claude-code) ⭐⭐⭐⭐⭐。
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="精選專案與學習資源" data-stage-projects="true">
 <table align="center">
@@ -761,9 +763,9 @@ SDK 會執行命令並保存 session state，不能把它當成普通 stateless 
 <tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">Plugins／Marketplaces</th><td><a href="https://github.com/anthropics/claude-plugins-official">claude-plugins-official</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>官方 plugin 與 marketplace 結構的第一範本。</td></tr>
 <tr><td><a href="https://github.com/anthropics/knowledge-work-plugins">knowledge-work-plugins</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>看多領域 bundles 如何分工與打包。</td></tr>
 <tr><td><a href="https://github.com/obra/superpowers-marketplace">superpowers-marketplace</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>學只負責策展、plugin 放外部 repo 的最小 marketplace。</td></tr>
-<tr><td><a href="https://github.com/trailofbits/skills-curated">skills-curated</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>觀察 marketplace 如何加入人工安全審查與信任說明。</td></tr>
+<tr><td><a href="https://code.claude.com/docs/en/plugins/install">Claude Code · 安裝外掛</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>安裝前，先看來源和適用範圍。</td></tr>
 <tr><td><a href="https://github.com/rohitg00/awesome-claude-code-toolkit">awesome-claude-code-toolkit</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>探索 agents、skills、hooks 與 templates 的社群入口。</td></tr>
-<tr><td><a href="https://github.com/anthropics/life-sciences">life-sciences</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>讀單一領域 marketplace 的結構；內容本身偏生科。</td></tr>
+<tr><td><a href="https://code.claude.com/docs/en/plugins/create-marketplace">Claude Code · 分享外掛</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想分享給同事？先看 <code>marketplace.json</code> 怎麼列出外掛來源。</td></tr>
 <tr><td><a href="https://github.com/anthropics/claude-for-legal">claude-for-legal</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>看大型 vertical suite 的 Skills、Agents、MCP 與責任邊界。</td></tr>
 </tbody>
 <tbody>

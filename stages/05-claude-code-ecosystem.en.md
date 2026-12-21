@@ -733,9 +733,11 @@ The SDK can execute commands and retain session state, so it is not an ordinary 
 
 ## 🎯 Curated projects and learning resources
 
-On your first pass, choose only one entry that matches the exercise at hand. Five stars are this learning map’s editorial guidance, not a popularity ranking.
+Five stars mark this chapter’s top picks.
 
-**Start with this chapter project:** [`tool-calling-tutor`](../examples/stage-5/tool-calling-tutor/README.en.md) ⭐⭐⭐⭐⭐ — it is a Skill example in this repository that you can follow directly. For Claude Code releases and issues, use [`anthropics/claude-code`](https://github.com/anthropics/claude-code) ⭐⭐⭐⭐⭐.
+The assistant reported a temperature without checking. Read <code>description</code> in [`SKILL.md`](../examples/stage-5/tool-calling-tutor/translations/SKILL.en.md). Would this Skill help?
+
+Try the [`tool-calling-tutor`](../examples/stage-5/tool-calling-tutor/README.en.md) ⭐⭐⭐⭐⭐. For releases and issues, see [Claude Code](https://github.com/anthropics/claude-code) ⭐⭐⭐⭐⭐.
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Curated projects and learning resources" data-stage-projects="true">
 <table align="center">
@@ -772,9 +774,9 @@ On your first pass, choose only one entry that matches the exercise at hand. Fiv
 <tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">Plugins / Marketplaces</th><td><a href="https://github.com/anthropics/claude-plugins-official">claude-plugins-official</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>The primary official example of Plugin and Marketplace structure.</td></tr>
 <tr><td><a href="https://github.com/anthropics/knowledge-work-plugins">knowledge-work-plugins</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>See how bundles for multiple domains divide work and package components.</td></tr>
 <tr><td><a href="https://github.com/obra/superpowers-marketplace">superpowers-marketplace</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Learn a minimal Marketplace that only curates while Plugins live in external repositories.</td></tr>
-<tr><td><a href="https://github.com/trailofbits/skills-curated">skills-curated</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Observe how a Marketplace can add human security review and trust information.</td></tr>
+<tr><td><a href="https://code.claude.com/docs/en/plugins/install">Claude Code · Install plugins</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Check the source and installation scope first.</td></tr>
 <tr><td><a href="https://github.com/rohitg00/awesome-claude-code-toolkit">awesome-claude-code-toolkit</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>A community entry point for agents, Skills, Hooks, and templates.</td></tr>
-<tr><td><a href="https://github.com/anthropics/life-sciences">life-sciences</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Study the structure of a single-domain Marketplace; the content itself is life-science focused.</td></tr>
+<tr><td><a href="https://code.claude.com/docs/en/plugins/create-marketplace">Claude Code · Share plugins</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>See how <code>marketplace.json</code> lists each plugin’s source for your team.</td></tr>
 <tr><td><a href="https://github.com/anthropics/claude-for-legal">claude-for-legal</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>See a large vertical suite’s Skills, Agents, MCP, and responsibility boundaries.</td></tr>
 </tbody>
 <tbody>

@@ -407,7 +407,7 @@ print("policy checks passed")
 
 ## 🎯 精选 Projects 与学习资源
 
-先选一个你想解决的问题。
+小安只想查上课时间。两个日期都有“立即报名”，怎么找到正确的按钮又不按下去？看 [Playwright 定位示例](https://playwright.dev/python/docs/locators)，先找日期，再看同一行。
 
 - 想看助手怎么操作桌面？看 [Anthropic Computer Use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool)。
 - 想让助手选上课日期？先看 [Anthropic Browser Use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool)，或用 [Playwright MCP](https://github.com/microsoft/playwright-mcp) 连接浏览器。

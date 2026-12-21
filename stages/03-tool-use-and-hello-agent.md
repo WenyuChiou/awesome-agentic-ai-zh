@@ -484,13 +484,21 @@ python examples/stage-3/06-schema-design/test_anthropic.py
 
 不要寫「某模型幾乎必錯」。Path A 的 API 費用是 `$0`；Path B 五輪比較先保留 `$0.25`。
 
+**本機比較選讀。** [LFM2.5 8B](https://ollama.com/library/lfm2.5/tags) 的 `lfm2.5:8b` 下載約 5.2 GB，實際記憶體需求依環境而異。若要比較，沿用本章成功呼叫、錯誤參數和拒絕的案例。先看 [LFM 1.0 授權](https://huggingface.co/LiquidAI/LFM2.5-8B-A1B)。本課程的標準練習繼續用原本的模型。 <small>查核：2026-12-03 UTC。</small>
+
 </details>
 
 ## 🎒 推薦小專案：安全的天氣小幫手
 
 把 `get_weather`（查氣溫）和 `convert_temperature`（換算單位）放進允許清單。只給讀取權限，檢查參數，設好 `MAX_STEPS` 和逾時限制。
 
-用五題試試看。台北的 26°C 換算後應是 78.8°F。少了城市，程式就該擋下請求。把題目放進 `eval_cases.json`，用 `test_agent.py` 測試 `agent.py`，先模擬再跑本機模型，記下每題結果。
+自己建三個檔案。把助手寫在 `agent.py`，把下面五題存進 `eval_cases.json`，再寫 `test_agent.py` 逐題核對。先用模擬資料，通過後再換本機模型。
+
+1. 查台北的氣溫，模擬工具回傳 26°C。助手答幾度？
+2. 換成華氏，結果是 78.8°F 嗎？
+3. 沒說城市，能先問清楚再查嗎？
+4. 請它寄信，程式會擋下這個工具嗎？
+5. 工具一直沒回應，這次呼叫逾時後，助手會停下來嗎？
 
 ### 🪞 反思（Reflexion / Self-Refine）— 概念 + 路由
 
@@ -508,9 +516,7 @@ python examples/stage-3/06-schema-design/test_anthropic.py
 
 ## 🎯 精選 Projects
 
-**本機比較選讀。** [LFM2.5 8B](https://ollama.com/library/lfm2.5/tags) 的 `lfm2.5:8b` 下載約 5.2 GB，實際記憶體需求依環境而異。若要比較，沿用本章成功呼叫、錯誤參數和拒絕的案例。先看 [LFM 1.0 授權](https://huggingface.co/LiquidAI/LFM2.5-8B-A1B)。本課程的標準練習繼續用原本的模型。 <small>查核：2026-12-03 UTC。</small>
-
-先讀五星的官方文件，做完練習 1–3，再從下表挑一個從零開始寫 Agent 的範例，對照自己的程式。其餘資源等有需要再查，這 21 項不用全讀完。
+助手說「我來查台北的氣溫」，哪一行程式才真的去查？先看下表的 **Hugging Face** 天氣範例，再回到練習 1 找出呼叫工具的那一步。
 
 > 推薦度是本 Stage 的學習優先順序，不是人氣排名：`⭐⭐⭐⭐⭐`＝跳過會卡住本章路線；`⭐⭐⭐⭐`＝建議優先；`⭐⭐⭐`＝有需要再看；`⭐⭐`＝歷史或少數情境。
 
@@ -541,14 +547,14 @@ python examples/stage-3/06-schema-design/test_anthropic.py
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">從零實作</th><td><a href="https://github.com/pguso/ai-agents-from-scratch">ai-agents-from-scratch</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>用 Ollama 對照練習 3 的 loop。</td><td>維護中；MIT</td></tr>
-    <tr><td><a href="https://github.com/arunpshankar/react-from-scratch">react-from-scratch</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>需要 Gemini／Reflection 變體時再看。</td><td>更新放緩（最後 push 2025-05）；Apache-2.0</td></tr>
-    <tr><td><a href="https://github.com/mattambrogi/agent-implementation">agent-implementation</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐</span></td><td>只用來逐行看最小教學玩具。</td><td>歷史參考（最後 push 2024-01）；上游未提供 SPDX</td></tr>
+    <tr><td><a href="https://huggingface.co/learn/agents-course/en/unit1/tools">Hugging Face · Tools</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>查天氣需要提供什麼資料？</td><td>免費教材，示範工具怎麼運作。</td></tr>
+    <tr><td><a href="https://adk.dev/get-started/python/">Google Agent Development Kit (ADK)</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐</span></td><td>傳入不同城市，為什麼範例都回 10:30 AM？</td><td>可免費閱讀，實跑需設定模型。</td></tr>
     <tr><td><a href="https://github.com/lsdefine/GenericAgent">GenericAgent</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想看小型 framework 時再比較。</td><td>維護中；MIT</td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Framework／CodeAct 對照</th><td><a href="https://github.com/huggingface/smolagents">Hugging Face Smolagents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>完成 JSON-tool loop 後比較 CodeAct。</td><td>維護中；Apache-2.0</td></tr>
-    <tr><td><a href="https://github.com/quantalogic/quantalogic">QuantaLogic</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>需要第二個 CodeAct 實作時再看。</td><td>更新較慢（最後 push 2026-10）；Apache-2.0</td></tr>
-    <tr><td><a href="https://github.com/langchain-ai/react-agent">LangChain ReAct Agent</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>看 framework 如何包住自己寫過的 loop。</td><td>維護中；MIT</td></tr>
+    <tr><td><a href="https://github.com/google/adk-python">ADK Python</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>對照查時間的範例，看工具怎麼交給助手。</td><td>Apache-2.0。先看範例，再看原始碼。</td></tr>
+    <tr><td><a href="https://docs.langchain.com/oss/python/langchain/agents">LangChain · Agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>對照自己寫的迴圈，找出工具在哪裡執行。</td><td>官方指南，部分範例需模型金鑰。</td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">中文章節式教材</th><td><a href="https://github.com/datawhalechina/hello-agents">hello-agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>需要完整中文章節時走這條主線。</td><td>維護中；上游 metadata 未提供 SPDX</td></tr>

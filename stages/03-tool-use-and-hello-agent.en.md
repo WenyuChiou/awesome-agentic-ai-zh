@@ -484,13 +484,21 @@ Conclusion | most helpful field: ________________
 
 Do not write “a certain model almost always fails.” Path A has `$0` in API cost; reserve `$0.25` for five Path B comparisons first.
 
+**Optional local comparison.** [LFM2.5 8B](https://ollama.com/library/lfm2.5/tags) downloads at about 5.2 GB as `lfm2.5:8b`. Memory needs vary. Reuse this chapter's successful call, bad argument, and denial cases. Check the [LFM 1.0 license](https://huggingface.co/LiquidAI/LFM2.5-8B-A1B) first. The standard exercises keep their existing model. <small>Checked 2026-12-03 UTC.</small>
+
 </details>
 
 ## 🎒 Recommended Mini-Project: A Safe Weather Helper
 
 Put `get_weather` and `convert_temperature` on the allowlist with read-only access. Check the arguments and set `MAX_STEPS` and a timeout.
 
-Try five questions. Taipei’s sample 26°C should convert to 78.8°F. A missing city should block the lookup. Save the cases in `eval_cases.json`. Test `agent.py` with `test_agent.py`, first with simulated replies, then with a local model. Record each result.
+Create three files. Write the helper in `agent.py`, save these five cases in `eval_cases.json`, then write `test_agent.py` to check each one. Start with mock data. Once the tests pass, try a local model.
+
+1. The mock tool returns 26°C for Taipei. What temperature does the helper report?
+2. Does it convert that to 78.8°F?
+3. If you leave out the city, does it ask before looking up the weather?
+4. If you ask it to send an email, does the program block the tool call?
+5. If the tool never responds, does the call time out and the helper stop?
 
 ### 🪞 Reflection (Reflexion / Self-Refine) — Concept + Routing
 
@@ -508,9 +516,7 @@ This chapter covers a single-session loop only. For carrying failed experiences 
 
 ## 🎯 Curated Projects
 
-**Optional local comparison.** [LFM2.5 8B](https://ollama.com/library/lfm2.5/tags) downloads at about 5.2 GB as `lfm2.5:8b`. Memory needs vary. Reuse this chapter's successful call, bad argument, and denial cases. Check the [LFM 1.0 license](https://huggingface.co/LiquidAI/LFM2.5-8B-A1B) first. The standard exercises keep their existing model. <small>Checked 2026-12-03 UTC.</small>
-
-Read the five-star official guides and complete Exercises 1–3. Then pick an example that builds an agent from scratch and compare it with your code. The table has 21 entries. You can come back to the rest as needed.
+The helper says, “I’ll check the temperature in Taipei.” Which line of code actually looks it up? Read the **Hugging Face** weather example below, then find the tool call in Exercise 1.
 
 > Ratings indicate this Stage’s learning priority, not popularity: `⭐⭐⭐⭐⭐` = skipping it will block this chapter’s route; `⭐⭐⭐⭐` = recommended early; `⭐⭐⭐` = read if needed; `⭐⭐` = historical or niche context.
 
@@ -541,14 +547,14 @@ Read the five-star official guides and complete Exercises 1–3. Then pick an ex
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">From-scratch implementations</th><td><a href="https://github.com/pguso/ai-agents-from-scratch">ai-agents-from-scratch</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Use Ollama to compare with Exercise 3’s loop.</td><td>Maintained; MIT</td></tr>
-    <tr><td><a href="https://github.com/arunpshankar/react-from-scratch">react-from-scratch</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Read later for Gemini/Reflection variants.</td><td>Updates slowed (last push 2025-05); Apache-2.0</td></tr>
-    <tr><td><a href="https://github.com/mattambrogi/agent-implementation">agent-implementation</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐</span></td><td>Use only to read through a minimal teaching toy line by line.</td><td>Historical reference (last push 2024-01); upstream provides no SPDX</td></tr>
+    <tr><td><a href="https://huggingface.co/learn/agents-course/en/unit1/tools">Hugging Face · Tools</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>What information does the weather tool need?</td><td>Free lesson with an illustrative tool.</td></tr>
+    <tr><td><a href="https://adk.dev/get-started/python/">Google Agent Development Kit (ADK)</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐</span></td><td>Why does every city return 10:30 AM in this example?</td><td>Free to read. Running it requires model setup.</td></tr>
     <tr><td><a href="https://github.com/lsdefine/GenericAgent">GenericAgent</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Compare it later if you want to see a small framework.</td><td>Maintained; MIT</td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Framework / CodeAct comparisons</th><td><a href="https://github.com/huggingface/smolagents">Hugging Face Smolagents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Compare CodeAct after completing the JSON-tool loop.</td><td>Maintained; Apache-2.0</td></tr>
-    <tr><td><a href="https://github.com/quantalogic/quantalogic">QuantaLogic</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Read later when you need a second CodeAct implementation.</td><td>Updates slower (last push 2026-10); Apache-2.0</td></tr>
-    <tr><td><a href="https://github.com/langchain-ai/react-agent">LangChain ReAct Agent</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>See how a framework wraps the loop you wrote yourself.</td><td>Maintained; MIT</td></tr>
+    <tr><td><a href="https://github.com/google/adk-python">ADK Python</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Compare the time example with the way ADK registers tools.</td><td>Apache-2.0. Start with the examples.</td></tr>
+    <tr><td><a href="https://docs.langchain.com/oss/python/langchain/agents">LangChain · Agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Compare the tool loop with your own.</td><td>Official guide. Some examples require a model API key.</td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Chinese chapter-style textbooks</th><td><a href="https://github.com/datawhalechina/hello-agents">hello-agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Use this route for complete Chinese chapters.</td><td>Maintained; upstream metadata provides no SPDX</td></tr>

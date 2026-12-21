@@ -299,7 +299,9 @@ py -3.11 -m venv .venv
 
 ## 🎯 精选 Projects
 
-第一个入口先看 [LangGraph](https://github.com/langchain-ai/langgraph) ⭐⭐⭐⭐⭐：你能直接看到 state、edge、checkpoint 与中断点。其余 18 条已按用途分组放在下面；推荐度是本章学习顺序，不是人气排行榜。
+练习 3 里，什么情况会出现 `REJECTED`？换个例子试试看。在 [Hugging Face 的邮件示例](https://huggingface.co/learn/agents-course/en/unit2/langgraph/first_graph) 找到 `route_email`，看它怎么分出垃圾邮件。
+
+想自己改一条规则，再看 [LangGraph](https://github.com/langchain-ai/langgraph) ⭐⭐⭐⭐⭐。星级代表本章建议的阅读顺序。
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="精选项目与学习资源" data-stage-projects="true">
 <table align="center">

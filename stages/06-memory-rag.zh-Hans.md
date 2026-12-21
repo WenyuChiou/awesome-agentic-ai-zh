@@ -214,7 +214,7 @@ python starter.py
 
 ![RAG 先整理资料；问题来时再取回候选、整理证据并附来源回答](../resources/diagrams/rag-pipeline-overview.zh-Hans.png)
 
-先沿着上排看公告怎么存入数据库，再沿着下排找出支持“周二上午 9 点”的原句。第一次练习可以先跳过虚线框。
+先看上排，公告怎么存进去？再看下排，问题怎么带我们找回原文？回到章首的星光馆公告，圈出写着开馆时间的那一句。虚线框可以留到下次再看。
 
 <div class="reader-table-picker" align="center" markdown="1">
 
@@ -270,7 +270,7 @@ python starter.py
 
 ## 🎯 精选项目与学习资源
 
-练习 2 用的是 **Chroma**。想换工具，先想想你要怎么找资料。
+照练习 2 的做法，在 **Chroma** 新建一组数据，存入章首公告。问“星光馆周二几点开？”哪一句能证明是 9 点？若答案排得太靠后，看看 [Hugging Face 的重新排序示例](https://huggingface.co/learn/cookbook/en/advanced_rag)。
 
 - 有明确的馆名，可以用 **Best Matching 25（BM25）**。它按关键词的匹配程度，把可能相关的文档排在前面。
 - 时间存在表格里？用**结构化查询语言**，也就是 **Structured Query Language（SQL）** 查出星光馆周二的开馆时间。

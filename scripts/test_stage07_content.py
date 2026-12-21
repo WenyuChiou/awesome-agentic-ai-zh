@@ -214,7 +214,7 @@ CURRENT_FACT_URLS = {
     "https://www.anthropic.com/engineering/managed-agents",
     "https://www.anthropic.com/engineering/harness-design-long-running-apps",
     "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
-    "https://github.com/open-telemetry/semantic-conventions-genai",
+    "https://opentelemetry.io/docs/concepts/signals/traces/",
     "https://github.com/earendil-works/pi",
     "https://github.com/anomalyco/opencode",
     "https://github.com/stablyai/orca",
@@ -262,16 +262,16 @@ RESOURCE_URL_RATINGS = (
     ("https://platform.claude.com/docs/en/test-and-evaluate/develop-tests", "⭐⭐⭐⭐⭐"),
     ("https://github.com/promptfoo/promptfoo", "⭐⭐⭐⭐⭐"),
     ("https://pypi.org/project/autoevals/", "⭐⭐⭐"),
-    ("https://github.com/open-telemetry/semantic-conventions-genai", "⭐⭐⭐⭐"),
+    ("https://opentelemetry.io/docs/concepts/signals/traces/", "⭐⭐⭐⭐"),
     ("https://github.com/langfuse/langfuse", "⭐⭐⭐⭐⭐"),
     ("https://github.com/Arize-ai/phoenix", "⭐⭐⭐⭐"),
     ("https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents", "⭐⭐⭐⭐⭐"),
     ("https://github.com/anthropics/claude-agent-sdk-python", "⭐⭐⭐⭐⭐"),
-    ("https://ai.google.dev/gemini-api/docs/antigravity-agent", "⭐⭐⭐"),
+    ("https://aistudio.google.com/docs/antigravity-agent", "⭐⭐⭐"),
     ("https://github.com/deepseek-ai/deepseek-harness", "⭐⭐⭐"),
     ("https://openai.github.io/openai-agents-python/human_in_the_loop/", "⭐⭐⭐⭐⭐"),
     ("https://docs.langchain.com/oss/python/langgraph/interrupts", "⭐⭐⭐⭐⭐"),
-    ("https://github.com/sandbaseai/sandbase-harness", "⭐⭐⭐⭐"),
+    ("https://github.com/temporalio/sdk-python", "⭐⭐⭐⭐"),
     ("https://github.com/bentoml/BentoML", "⭐⭐⭐⭐"),
     ("https://github.com/crewAIInc/crewAI", "⭐⭐⭐⭐"),
     ("https://github.com/stablyai/orca", "⭐⭐⭐⭐"),
@@ -540,7 +540,9 @@ def test_resource_table_has_accessible_merged_groups_and_24_ratings(page: Path) 
         )
     )
     assert pairs == RESOURCE_URL_RATINGS
-    assert "v0.x" in table
+    temporal = next(line for line in table.splitlines() if "temporalio/sdk-python" in line)
+    assert "MIT" in temporal and "Temporal" in temporal
+    assert "sandbase-harness" not in table
 
 
 @pytest.mark.parametrize("page", PAGES.values())
@@ -630,7 +632,7 @@ OPTIONAL_READING_CLAUSES = {
         "google": (
             "Antigravity 是 Public Preview。",
             "`antigravity-preview-09-2026` 預設用 Gemini 4 Hydrogen。",
-            "跨 interaction 保留的檔案。也有程式執行、自訂 function 與 remote MCP。",
+            "下一輪還能讀到先前的檔案。它能執行程式、呼叫自訂函式，也能連接遠端 MCP 伺服器。",
             "網路預設不限對外連線；先設 allowlist 與最小工具權限。",
             "搜尋與 URL 擷取不代表 GUI 瀏覽器控制；目前 `computer_use` 不支援。",
             "Google 文件說明：以 managed credential ID 引用秘密。Egress proxy 注入秘密，不暴露在 sandbox。",
@@ -650,7 +652,7 @@ OPTIONAL_READING_CLAUSES = {
         "google": (
             "offers Antigravity in Public Preview.",
             "`antigravity-preview-09-2026` defaults to Gemini 4 Hydrogen.",
-            "files preserved across interactions, code execution, custom functions, and remote MCP.",
+            "can read files from earlier turns. It can run code, call custom functions and connect to remote MCP servers.",
             "Outbound network access is unrestricted by default; set an allowlist and minimal tool permissions.",
             "Search and URL fetching do not imply GUI browser control; `computer_use` is unsupported.",
             "Google's docs describe referencing secrets by managed credential ID: the egress proxy injects them without exposing them in the sandbox.",
@@ -670,7 +672,7 @@ OPTIONAL_READING_CLAUSES = {
         "google": (
             "Antigravity 是 Public Preview。",
             "`antigravity-preview-09-2026` 默认用 Gemini 4 Hydrogen。",
-            "跨 interaction 保留的文件。也有程序运行、自定义 function 与 remote MCP。",
+            "下一轮还能读到之前的文件。它能运行程序、调用自定义函数，也能连接远程 MCP 服务器。",
             "网络默认不限对外连接；先设 allowlist 与最小工具权限。",
             "搜索与 URL 获取不代表 GUI 浏览器控制；目前 `computer_use` 不支持。",
             "Google 文档说明：以 managed credential ID 引用秘密。Egress proxy 注入秘密，不暴露在 sandbox。",
@@ -710,8 +712,9 @@ def test_optional_managed_readings_are_dated_and_keep_security_boundaries(
     assert "2026-12-16 UTC" in visible
     assert "verified_on=2026-12-16" in text
     assert "https://developers.openai.com/api/docs/guides/responses-multi-agent" in visible
-    assert "https://ai.google.dev/gemini-api/docs/antigravity-agent" in visible
+    assert "https://aistudio.google.com/docs/antigravity-agent" in visible
     assert "https://aistudio.google.com/docs/antigravity-agent#model-selection" in text
+    assert "https://adk.dev/evaluate/" in visible
     _assert_optional_reading_boundaries(text, locale)
     # The provider's orchestration is a reading option, not a new runnable path.
     assert "client.beta.responses" not in text
@@ -770,7 +773,7 @@ def test_new_official_reading_rows_state_audience_and_form(locale: str, page: Pa
         "zh-Hans": ("已完成单 Agent 者", "官方文档"),
         "en": ("Readers with a single-Agent baseline", "official docs"),
     }[locale]
-    for url in ("https://developers.openai.com/api/docs/guides/responses-multi-agent", "https://ai.google.dev/gemini-api/docs/antigravity-agent"):
+    for url in ("https://developers.openai.com/api/docs/guides/responses-multi-agent", "https://aistudio.google.com/docs/antigravity-agent"):
         row = next(line for line in text.splitlines() if "<tr>" in line and f'href="{url}"' in line)
         assert audience in row
         assert form in row

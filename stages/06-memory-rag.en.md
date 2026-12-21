@@ -6,13 +6,13 @@
 
 <a id="stage-6--rag-and-memory-find-the-source-first-then-remember-what-matters"></a>
 
-Your Taipei guide has hundreds of sources. How do you find one detail? Try a fictional venue. “When does Starlight Museum open on Tuesday?”
+Writing a Taipei guide? Checking one notice is easy. How do you find the right passage in hundreds of files? Try a fictional museum. “When does Starlight Museum open on Tuesday?”
 
-The notice says “Closed Mondays. Open from 9 a.m. Tuesday through Sunday.” The assistant answers “9 a.m. Tuesday, per the museum notice.”
+The assistant finds “Closed Mondays. Open from 9 a.m. Tuesday through Sunday.” It replies, “9 a.m. Tuesday, according to the museum’s notice.”
 
-Looking up information and using it to answer is called **Retrieval-Augmented Generation (RAG)**.
+Finding a source and generating an answer from it is **Retrieval-Augmented Generation (RAG)**.
 
-“Next time, give the time first, then the source.” With permission, **Memory** saves this preference for reuse. Hours can change. Check the notice again.
+“Next time, give the time first, then the source.” With permission, **Memory** saves that preference. Recheck the hours. They may change.
 
 <a id="the-two-context-capabilities-an-agent-needs"></a>
 <a id="-what-is-context-engineering-positioning"></a>
@@ -30,7 +30,7 @@ Looking up information and using it to answer is called **Retrieval-Augmented Ge
 ## 📌 Learning goals
 
 1. Decide what to look up again and what to remember.
-2. Split a long document into passages and find the one that answers your question.
+2. Split a document into passages and find the one with the answer.
 3. Check the answer against the original text.
 4. Compare two ways of searching with the same questions.
 
@@ -57,7 +57,7 @@ Looking up information and using it to answer is called **Retrieval-Augmented Ge
 
 ![Index the document chunks. RAG retrieves evidence and cites the source. Memory saves only what the next conversation needs.](../resources/diagrams/rag-memory-map.en.png)
 
-If the hours change, update the notice (top left). RAG retrieves it (top right). Memory below keeps your approved preference to give the time first.
+Update the hours (top left). RAG finds the notice (top right). Below, Memory keeps your preference to see the time first.
 
 ### Choose the right method with one table
 
@@ -95,15 +95,15 @@ Read the first guide now, the rest as you practice.
 1. [LangChain Retrieval](https://docs.langchain.com/oss/python/deepagents/retrieval) — Follow a document from splitting to retrieval.
 2. [LlamaIndex concepts](https://developers.llamaindex.ai/python/framework/getting_started/concepts/) — Exercise 1. Prepare documents for search.
 3. [Chroma getting started](https://docs.trychroma.com/docs/overview/getting-started) — Exercise 2. Store a passage and find it again.
-4. [LangGraph Agentic RAG](https://docs.langchain.com/oss/python/langgraph/agentic-rag) — After Exercise 4. See how an assistant decides whether to search.
+4. [LangGraph Agentic RAG](https://docs.langchain.com/oss/python/langgraph/agentic-rag) — After Exercise 4, see how an assistant decides when to search.
 
 <a id="-hands-on-exercises-illustrative-basics"></a>
 
 ## 🛠 Hands-on exercises
 
-Open the project in PowerShell. Run one block at a time. Each starts at the project root, opens the exercise folder, installs packages and runs locally (Path A).
+In PowerShell, run each block from the project root. It opens the folder, installs packages and runs locally (Path A).
 
-**Use sample data.** Exercises 4 and 5 use Ollama to run a model locally. Follow their guides to start Ollama and download `qwen2.5:3b`.
+**Use sample data.** For Exercises 4 and 5, follow the guides to start Ollama locally and download `qwen2.5:3b`.
 
 <a id="stage6-practice"></a>
 
@@ -277,7 +277,7 @@ Learn to update and delete memories, expire old information and keep users’ da
 
 ## 🎯 Curated projects and learning resources
 
-Exercise 2 uses **Chroma**. What else could you try?
+Add the notice to a new **Chroma** collection in Exercise 2. Which line confirms 9 a.m. Tuesday? If it ranks low, try [reranking](https://huggingface.co/learn/cookbook/en/advanced_rag).
 
 - For a museum name, **Best Matching 25 (BM25)** ranks documents by keyword matches.
 - For hours in a table, use **Structured Query Language (SQL)** to look up Tuesday’s row.
@@ -317,4 +317,4 @@ Exercise 2 uses **Chroma**. What else could you try?
 - [ ] I compared two search methods on the same questions.
 - [ ] If I added memory, I verified that only approved information is saved and users can view, edit and delete it.
 
-Will both still pass after a code change? Bring both runs to [Stage 7 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable](07-multi-agent-production.en.md).
+Will both still pass after a change? Check both runs in [Stage 7 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable](07-multi-agent-production.en.md).

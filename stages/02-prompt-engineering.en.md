@@ -358,7 +358,7 @@ If your program needs to read individual fields from an answer, try **JavaScript
 
 ## 🎯 Curated Projects
 
-Start with the official courses if you’d like to see more ways to write a prompt. To have your computer rerun the six questions, try **promptfoo**.
+Use Google’s formatting tips above to turn the Tokyo itinerary into a table. Does each day still have at most two stops? To rerun all six test cases together, try **promptfoo** below.
 
 Reading priorities are `⭐⭐⭐⭐⭐` required, `⭐⭐⭐⭐` start here, `⭐⭐⭐` as needed and `⭐⭐` historical. This table is optional.
 
