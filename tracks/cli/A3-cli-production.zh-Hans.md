@@ -24,7 +24,7 @@ FOUND notes.md
 
 哪一次找不到文件？
 你从哪里看出来？
-找到的文件是这次的讲义吗？
+文件里是这次的讲义吗？
 光看摘要能确定吗？
 ```
 
@@ -336,7 +336,7 @@ Prompt caching 的 TTL、资格和价格因 provider／model 而异。Anthropic 
 ```text
 1. MISSING handout.md
 2. FOUND notes.md
-给要发讲义的同学写两句话。
+给发讲义的同学写两句话。
 哪个链接要改？
 分享前还要确认什么？
 ```

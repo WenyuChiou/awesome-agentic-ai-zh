@@ -24,7 +24,7 @@ FOUND notes.md
 
 哪一次找不到檔案？
 你從哪裡看出來？
-找到的檔案是這次的講義嗎？
+檔案裡是這次的講義嗎？
 光看摘要能確定嗎？
 ```
 
@@ -336,7 +336,7 @@ Prompt caching 的 TTL、資格與價格依 provider／model 而變。Anthropic 
 ```text
 1. MISSING handout.md
 2. FOUND notes.md
-給要發講義的同學寫兩句話。
+給發講義的同學寫兩句話。
 哪個連結要改？
 分享前還要確認什麼？
 ```
