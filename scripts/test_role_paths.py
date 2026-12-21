@@ -1151,11 +1151,12 @@ def test_a2_reuses_a1_and_changes_only_the_deadline(suffix: str) -> None:
     assert a2.index("## 📌") < a2.index("## 🧩") < a2.index("## 📚") < a2.index("## 🛠")
     assert "```text" not in a2.split('id="cli-5"')[0]
     source = {
-        "": "小安：星期五前交海報草稿",
-        ".zh-Hans": "小安：星期五前交海报草稿",
+        "": "星期五前交海報草稿。",
+        ".zh-Hans": "星期五前交海报草稿。",
         ".en": "Poster draft by Fri.",
     }[suffix]
-    assert source in lesson("A1-cli-intro") and source in first.split("```text")[1].split("```")[0]
+    original = lesson("A1-cli-intro").split('id="practice-copy"', 1)[1].split("```text")[1]
+    assert original.splitlines()[1] == source and source in first.split("```text")[1].split("```")[0]
 
     rules, skill = a2.split('id="cli-5"', 1)[1].split('id="cli-6"', 1)
     card, missing, given = re.findall(r"```text\n(.+?)\n```", rules, re.S)
@@ -1168,7 +1169,7 @@ def test_a2_reuses_a1_and_changes_only_the_deadline(suffix: str) -> None:
     snippets = re.findall(r"```text\n(.+?)\n```", a1 + rules + first, re.S)
     assert len(snippets) == 8
     for line in "\n".join(snippets).splitlines():
-        assert len(line) <= 20 and sum(ord(c) > 255 for c in line) <= 12, line
+        assert len(line) <= 20 and sum(ord(c) > 255 for c in line) <= 11, line
     assert "10:00" not in card and poster in missing
     assert "](#a2-check)" in rules and "](#style-practice)" in rules
     target = f"](../../stages/05-claude-code-ecosystem{suffix}.md#handout-check)"
