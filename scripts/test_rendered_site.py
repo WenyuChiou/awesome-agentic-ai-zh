@@ -561,7 +561,10 @@ def test_track_a_repeat_jumps_use_native_navigation(
         file=SimpleNamespace(src_path=f"{lesson}{suffix}.md"),
     )
     jump = f'<a href="#{fragment}">Try it</a>'
-    other = '<a href="../next/#go">Next</a><a href="#keep" target="_blank">Keep</a>'
+    other = (
+        '<a href="../next/#go">Next</a><a href="#keep" target="_blank">Keep</a>'
+        '<h2 id="section">Section<a href="#section">¶</a></h2>'
+    )
     rendered = hooks.on_page_content(jump + other, page=page, config=None, files=None)
     assert f'<a href="#{fragment}" target="_self">Try it</a>' in rendered
     assert other in rendered

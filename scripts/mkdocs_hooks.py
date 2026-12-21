@@ -760,8 +760,8 @@ def on_page_content(html: str, *, page, config, files) -> str:
             "tracks/cli/A3-cli-production",
         }:
             # Instant navigation can restore the old scroll position on the second jump.
-            # Match only plain same-page links, leaving links to other lessons alone.
-            html = re.sub(r'<a href="(#[^"]+)">', r'<a href="\1" target="_self">', html)
+            # Keep heading permalinks, explicit targets and cross-page links intact.
+            html = re.sub(r'<a href="(#[^"]+)">(?!¶</a>)', r'<a href="\1" target="_self">', html)
         if stem == "stages/01-llm-basics":
             # Let the browser reveal the nested details and scroll on repeat visits.
             # Material's instant navigation can restore the preceding heading instead.
