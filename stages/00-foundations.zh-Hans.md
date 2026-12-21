@@ -19,7 +19,7 @@
 
 ## 我该从哪里开始？
 
-新手请往下读。也可以先[试着整理提醒](../branches/for-everyday-users.zh-Hans.md#reminder-practice)，或[**认识语言模型**](01-llm-basics.zh-Hans.md)。
+新手请往下读。也可以先<a href="../branches/for-everyday-users.zh-Hans.md#reminder-practice">试着整理提醒</a>，或<a href="01-llm-basics.zh-Hans.md"><strong>认识语言模型</strong></a>。
 
 <a id="-学习目标"></a>
 
@@ -34,22 +34,28 @@
 
 ## 个人 AI 智能体也是 AI Agent 吗？
 
-是。帮你处理日常事务的 AI 智能体，常叫作 **个人 AI 智能体（Personal Agent）**。你请它帮忙找个雨天也能去的地方。如果它能查到开馆时间，接下来可能会这样做。
+是。**Meta Muse** 和 **Grok Bot** 都能当你的个人助手。同一个助手可以有好几种用法。
+
+<div class="reader-table-picker agent-examples" markdown="1">
+
+| 常见用途 | 代表产品和用法 |
+| :--- | :--- |
+| <strong>个人 AI 智能体</strong><br /><span lang="en">Personal Agent</span> | <a class="agent-product" href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt="" width="24" height="24" align="middle" /> <strong>Meta Muse</strong></a>　<a class="agent-product" href="https://docs.grok.com/grok-bot/overview"><img class="aaz-brand-icon" src="../resources/ui/brands/grok-bot.png" alt="" width="24" height="24" align="middle" /> <strong>Grok Bot</strong></a><br />“如果下雨，就不去公园了。帮我找两家博物馆吧。” |
+| <strong>聊天智能体</strong><br /><span lang="en">Conversational Agent</span> | <a class="agent-product" href="https://openai.com/index/introducing-chatgpt-agent/"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt="" width="24" height="24" align="middle" /></picture> <strong>ChatGPT</strong></a><br />用智能体模式找到两家博物馆后，你还可以问“但我不想走太远，哪家离车站近？” |
+| <strong>编程智能体</strong><br /><span lang="en">Coding Agent</span> | <a class="agent-product" href="https://antigravity.google/"><img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> <strong>Google Antigravity</strong></a>　<a class="agent-product" href="https://openai.com/codex/"><img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> <strong>Codex</strong></a><br />“这笔餐费怎么算了两次？帮我找出原因，修好后再测一次。” |
+| <strong>企业流程智能体</strong><br /><span lang="en">Business Workflow Agent</span> | <a class="agent-product" href="https://trailhead.salesforce.com/content/learn/modules/agentforce-deployment-quick-look/set-up-the-messaging-connection"><img class="aaz-brand-icon" src="../resources/ui/brands/salesforce.svg" alt="" width="24" height="24" align="middle" /> <strong>Salesforce Agentforce</strong></a><br />“如果顾客的退款问题处理不了，就转给人工客服。” |
+
+</div>
+
+如果想知道周一哪些馆开放，可以请 ChatGPT 用“<a href="https://openai.com/index/introducing-deep-research/">深度研究</a>”对比各馆公告，附上来源。这时它扮演的就是**研究智能体（Research Agent）**。
+
+那么，Meta Muse 会怎么改行程？
 
 1. 查了附近的美术馆，发现那天闭馆。
 2. 再查另一家博物馆。当天开放，但要买票。
 3. 列出票价，问你愿不愿意花这笔钱。
 
-**查票价和买票是两件事。** 你只请它找景点。即使它有买票的工具和权限，也要先问你同不同意买这张票。
-
-下面四种名称说的是用途。同一个智能体可以做不止一种工作。
-
-| 常见用途 | 你可以怎么请它帮忙？ |
-| :--- | :--- |
-| **个人 AI 智能体（Personal Agent）** | 找个雨天能去的室内景点。 |
-| **编程智能体（Coding Agent）** | 修好这个错误，再跑一次测试。 |
-| **研究智能体（Research Agent）** | 找出支持这个说法的研究，附上原文链接。 |
-| **企业流程智能体（Business Workflow Agent）** | 把客户的问题分给负责的团队。不确定时先问同事。 |
+**查票价不等于买票。** 即使有购票权限，助手也要先问你同不同意。
 
 <a id="-核心名词"></a>
 
@@ -86,7 +92,7 @@
 <table align="center">
 <thead><tr><th scope="col">谁负责？</th><th scope="col">这一步做什么？</th></tr></thead>
 <tbody>
-<tr><td><img class="course-symbol" src="../resources/ui/course/model.webp" width="32" height="32" alt=""> <strong>模型</strong></td><td>提议查开馆时间 <a href="01-llm-basics.zh-Hans.md" target="_self">Stage 1</a></td></tr>
+从改餐费到提醒你带伞，助手怎么知道该说什么？到 <a href="01-llm-basics.zh-Hans.md" target="_self">Stage 1</a> 认识语言模型。
 <tr><td><img class="course-symbol" src="../resources/ui/course/tools.webp" width="32" height="32" alt=""> <strong>Harness · 工具</strong></td><td>用浏览器查公告 <a href="03-tool-use-and-hello-agent.zh-Hans.md" target="_self">Stage 3</a></td></tr>
 <tr><td><img class="course-symbol" src="../resources/ui/course/check.webp" width="32" height="32" alt=""> <strong>Harness · 确认</strong></td><td>买票前等你同意 <a href="07-multi-agent-production.zh-Hans.md#agent-harness" target="_self">Stage 7</a></td></tr>
 </tbody>

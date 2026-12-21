@@ -4,11 +4,11 @@
 
 > [繁體中文](./01-llm-basics.md) | **English** | [简体中文](./01-llm-basics.zh-Hans.md)
 
-Think of a language model as the “brain” of an AI agent. Assistants like ChatGPT, Claude and Gemini use a **Large Language Model (LLM)** to produce replies.
+If you ask <a class="agent-product" href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt="" width="24" height="24" align="middle" /> <strong>Meta Muse</strong></a> “It’s going to rain in Tokyo. What should I pack?” it might suggest an umbrella.
 
-Ask “It’s raining in Tokyo. What should I bring?” and you might get a suggestion to take an umbrella. Where did that answer come from?
+A **Large Language Model (LLM)** helps the assistant answer. Think of it as the assistant’s brain. How does it get from “rain” to “umbrella”?
 
-<!-- freshness: canonical=stages/01-llm-basics.md; verified_on=2026-12-20; scope=models,pricing,availability,deprecations,model-lifecycle; max_age_days=90 -->
+<!-- freshness: canonical=stages/01-llm-basics.md; verified_on=2026-12-21; scope=models,pricing,availability,deprecations,model-lifecycle; max_age_days=90 -->
 
 ## 📌 Learning Goals
 
@@ -61,14 +61,14 @@ You can use a chat assistant without changing these settings. Even a low tempera
 
 A model can invent something that sounds true. This is called a **hallucination**. For ticket prices and opening hours, check the source and the date you plan to visit.
 
+**Check permission before acting**. The model can suggest a museum. To buy tickets, the assistant needs access to a booking tool and your go-ahead.
+
 ### Cloud or local?
 
 - A **cloud model** runs on the provider’s computers. To try planning a trip, start with the assistant you already use.
 - A **local model** runs on your device. If you want to work offline, check that your computer can run it. You’ll still need a connection for the latest closure notices.
 
 [Check model specifications](#user-content-model-reference) when you need to compare versions, usage limits or prices.
-
-**Check permission before acting**. The model can suggest a museum. To buy tickets, the assistant needs access to a booking tool and your go-ahead.
 
 ## 📚 Required Reading
 
@@ -132,7 +132,7 @@ Read panels 1–5 to see how the model learns and panel 6 to see how it answers.
 <a id="what-are-some-common-types-of-ai-agents" name="user-content-what-are-some-common-types-of-ai-agents"></a>
 <a id="what-can-an-agent-help-you-do" name="user-content-what-can-an-agent-help-you-do"></a>
 
-See <a href="00-foundations.en.md#agent-types" target="_self">four common uses in Stage 0</a>, [ask your assistant for a study plan](../resources/study-plan.en.md) or [see how code checks the weather in Stage 3](./03-tool-use-and-hello-agent.en.md).
+See <a href="00-foundations.en.md#agent-types" target="_self">what other assistants can do</a>, [ask for a study plan](../resources/study-plan.en.md), or [see how a program checks the weather](./03-tool-use-and-hello-agent.en.md).
 
 <a id="how-do-i-start-the-first-exercise" name="user-content-how-do-i-start-the-first-exercise"></a>
 
@@ -636,54 +636,34 @@ You can also try [LM Studio](https://lmstudio.ai) or [vLLM](https://github.com/v
 
 ### Look up model specifications
 
-Expand the table and pick a model to check local requirements or cloud prices.
+When you code with <a class="agent-product" href="https://openai.com/codex/"><img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> <strong>Codex</strong></a>, the assistant can use a model from the **GPT** family. If you use <a class="agent-product" href="https://antigravity.google/"><img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> <strong>Google Antigravity</strong></a>, you can choose a **Gemini** model.
 
 <details markdown="1">
-<summary>🌐 Complete 18-family table (official specification entries)</summary>
+<summary>Check specifications, prices and licenses for 18 model families</summary>
 
 <a id="model-reference" name="user-content-model-reference"></a>
 
-Start with where you want to run the model. Select a model to see its price, limits, or license. A family with both kinds of versions appears in both lists and has one shared reference table.
-
-**Open weights** are model files you can download. Check the license and hardware requirements before running them yourself. A **frontier model** is one of a provider's more capable models, worth comparing on harder tasks.
-
-A **Typed Decision Model** picks among preset answers, scores them, or returns probabilities. TypeSafe AI's **Jev** is one example. For chat, summaries, or code, use a text generation model. Your program must still check permissions and ask for approval before sending mail, making a payment, or deleting files.
-
-**Local or self-hosted. Download it and run it on your own computer or server.**
+Select a family to see its models. To run one yourself, check the memory requirements and license. For a cloud service, check input and output prices separately.
 
 <div class="reader-model-picker" markdown="1">
 
-| Model | What to know first |
+| Access | Model family |
 | :--- | :--- |
-| <a href="#user-content-model-family-gemma"><strong>Gemma 4 E4B</strong></a> | This is the version used in the local exercise. |
-| <a href="#user-content-model-family-llama"><strong>Llama 4</strong></a> | Check hardware and licensing before hosting it yourself. |
-| <a href="#user-content-model-family-phi"><strong>Phi-4</strong></a> | Check hardware and licensing before hosting it yourself. |
-| <a href="#user-content-model-family-qwen"><strong>Qwen3-4B</strong></a> | A downloadable model from the Qwen family. |
-| <a href="#user-content-model-family-deepseek"><strong>DeepSeek V4.1 Flash 1214</strong></a> | A downloadable model from the DeepSeek family. |
+| Run it yourself | <a href="#user-content-model-family-gemma"><strong>Gemma</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-llama"><strong>Llama</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-phi"><strong>Phi</strong></a> |
+| Cloud API | <a href="#user-content-model-family-claude"><strong>Claude</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-gpt"><strong>GPT</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-gemini"><strong>Gemini</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-grok"><strong>Grok</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-jev"><strong>Jev</strong></a> |
+| Both options | <a href="#user-content-model-family-qwen"><strong>Qwen</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-deepseek"><strong>DeepSeek</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-kimi"><strong>Kimi</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-minimax"><strong>MiniMax</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-muse"><strong>Muse</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-mistral"><strong>Mistral</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-hunyuan"><strong>Hunyuan</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-glm"><strong>GLM</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-mimo"><strong>MiMo</strong></a> |
+| Older projects | <a href="#user-content-model-family-yi"><strong>Yi</strong></a> |
 
 </div>
 
-**Cloud API. Use the provider's model over the internet.**
+These groups describe the models covered here. **Open weights** means you can download the model files. Larger models may need a server. A family with both options may offer different versions for each.
 
-<div class="reader-model-picker" markdown="1">
+**Two terms you may see**
 
-| Model | What to know first |
-| :--- | :--- |
-| <a href="#user-content-model-family-claude"><strong>Claude Haiku 5.5</strong></a> · <a href="#user-content-model-family-claude"><strong>Claude Opus 5.5</strong></a> | Try Haiku for the exercise. Compare Opus (frontier) for harder work. |
-| <a href="#user-content-model-family-gpt"><strong>GPT-6.2 Sol</strong></a> · <a href="#user-content-model-family-gpt"><strong>GPT-6.3 Astra</strong></a> | Start with Sol for general work. Compare Astra (frontier) for harder work. |
-| <a href="#user-content-model-family-gemini"><strong>Gemini Helium</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Neon</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Carbon</strong></a> | Try Helium for documents and short tasks. Compare Neon and Carbon for harder coding work. |
-| <a href="#user-content-model-family-kimi"><strong>Kimi K3.1 Pro</strong></a> | Check input limits when working with long documents. |
-| <a href="#user-content-model-family-qwen"><strong>Qwen4-Max</strong></a> | A cloud model from the Qwen family. |
-| <a href="#user-content-model-family-deepseek"><strong>DeepSeek V4.1 Flash</strong></a> | A cloud model from the DeepSeek family. |
-
-</div>
-
-**Gemini 4 Carbon** and **Gemini 4 Neon** are available through a paid API. Try Neon first for complex coding and compare Carbon on long-running, difficult work. For long documents, you can also try **Kimi K3.1 Pro**.
+- A **frontier model** is among the most capable models at the time. Try one of your own tasks. Can it use the tools you need, read the whole file and get the answer right?
+- A **cache** lets a service reuse content it has already processed. Reading and writing can cost different amounts.
 
 If an official source gives no reliable public number, the table says “Not published by the official source.” Prices use USD per 1M tokens unless the provider uses another unit.
-**Cache** is like reusing a note you already read: reading old content and writing new content may have different prices.
-
-These groups cover the versions described here. Large models may need a dedicated server.
 
 <h3 id="model-access-local">Local or self-hosted</h3>
 
@@ -701,7 +681,7 @@ These groups cover the versions described here. Large models may need a dedicate
     <tr><th scope="row">Status</th><td>Open weights</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>128K for small models; 256K for medium models</td></tr>
+    <tr><th scope="row">Context</th><td>E2B / E4B · 128K<br />12B / 26B A4B / 31B · 256K</td></tr>
   </tbody>
   <tbody data-field="pricing">
     <tr><th scope="row">Price or license</th><td>Gemma 4 uses Apache 2.0. Check the license for each earlier release separately.</td></tr>
@@ -717,6 +697,8 @@ These groups cover the versions described here. Large models may need a dedicate
     <tr><td><a href="https://gemma.ai/models/gemma-4/model-card/">Gemma 4 model card</a></td></tr>
   </tbody>
 </table>
+
+<small>Checked · 2026-12-21 UTC</small>
 
 </details>
 
@@ -735,7 +717,7 @@ These groups cover the versions described here. Large models may need a dedicate
     <tr><th scope="row">Status</th><td>Open weights</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>Scout 10M</td></tr>
+    <tr><th scope="row">Context</th><td>Llama 4 Scout Instruct · 10M<br />Llama 4 Maverick Instruct · 1M<br />Llama 3.3 70B Instruct · 128K</td></tr>
   </tbody>
   <tbody data-field="pricing">
     <tr><th scope="row">Price or license</th><td>Llama Community License</td></tr>
@@ -747,9 +729,11 @@ These groups cover the versions described here. Large models may need a dedicate
     <tr><th scope="row">Limits</th><td>Scout has 109B parameters. Check memory requirements and quantization options before choosing hardware.</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">Official source</th><td><a href="https://dev.meta.ai/llama">Meta Llama docs</a></td></tr>
+    <tr><th scope="row">Official source</th><td><a href="https://dev.meta.ai/llama">Meta Llama</a> · <a href="https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct">Llama 4</a> · <a href="https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct">Llama 3.3</a></td></tr>
   </tbody>
 </table>
+
+<small>Checked · 2026-12-21 UTC</small>
 
 </details>
 
@@ -768,7 +752,7 @@ These groups cover the versions described here. Large models may need a dedicate
     <tr><th scope="row">Status</th><td>Open weights</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>Phi-4 multimodal 128K</td></tr>
+    <tr><th scope="row">Context</th><td>Phi-4 14B · 16K<br />Phi-4 mini / multimodal · 128K</td></tr>
   </tbody>
   <tbody data-field="pricing">
     <tr><th scope="row">Price or license</th><td>Phi-4 multimodal MIT; check each model's license</td></tr>
@@ -780,9 +764,11 @@ These groups cover the versions described here. Large models may need a dedicate
     <tr><th scope="row">Limits</th><td>Do not assume fixed RAM; quantization changes hardware needs</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">Official source</th><td><a href="https://azure.microsoft.com/en-us/products/phi">Microsoft Phi</a> · <a href="https://huggingface.co/microsoft/Phi-4-multimodal-instruct">Phi-4 multimodal</a></td></tr>
+    <tr><th scope="row">Official source</th><td><a href="https://azure.microsoft.com/en-us/products/phi">Microsoft Phi</a> · <a href="https://huggingface.co/microsoft/phi-4">Phi-4 14B</a> · <a href="https://huggingface.co/microsoft/Phi-4-mini-instruct">Phi-4 mini</a> · <a href="https://huggingface.co/microsoft/Phi-4-multimodal-instruct">Phi-4 multimodal</a></td></tr>
   </tbody>
 </table>
+
+<small>Checked · 2026-12-21 UTC</small>
 
 </details>
 
@@ -876,6 +862,13 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
   </tbody>
 </table>
 
+**A faster response or more time to work?**
+
+- [Ultrafast](https://developers.openai.com/api/docs/guides/ultrafast-mode) costs extra for lower latency. It supports GPT-6.2 Astra and GPT-6.2 Sol. GPT-6.3 Astra does not support it.
+- [Persistent reasoning](https://developers.openai.com/api/docs/guides/persistent-reasoning), in beta in the Responses API, gives GPT-6.3 Astra up to 24 hours to work on one task. Set tool permissions and a budget, and decide when it should stop and ask you.
+
+<small>Ultrafast / Persistent Reasoning · 2026-12-21 UTC</small>
+
 <small>Checked · 2026-12-19 UTC · Astra 6.3 API and pricing · Other GPT models checked 2026-10-26 and 2026-11-19 UTC</small>
 
 </details>
@@ -888,28 +881,31 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 <table data-model-family="Gemini" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Models</th><td>Gemini Helium<br /><code>gemini-helium</code></td></tr>
+    <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">Models</th><td>Gemini Helium<br /><code>gemini-helium</code></td></tr>
     <tr><td>Gemini 4 Hydrogen<br /><code>gemini-4-hydrogen</code></td></tr>
     <tr><td>Gemini 4 Neon<br /><code>gemini-4-neon</code></td></tr>
     <tr><td>Gemini 4 Carbon<br /><code>gemini-4-carbon</code></td></tr>
-    <tr><td>Gemini 3.8 Flash</td></tr>
+    <tr><td>Gemini 3.8 Flash · <code>gemini-3.8-flash</code></td></tr>
+    <tr><td>Gemini 3.5 Flash-Lite · <code>gemini-3.5-flash-lite</code></td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Status</th><td>Helium has been generally available on free and paid tiers in Google AI Studio and the Gemini API since 2026-12-18.</td></tr>
+    <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">Status</th><td>Helium has been generally available on free and paid tiers in Google AI Studio and the Gemini API since 2026-12-18.</td></tr>
     <tr><td>Hydrogen is stable and available on free and paid tiers. Quotas vary by project and tier.</td></tr>
     <tr><td>Neon and Carbon: generally available on paid API tiers, with no free tier. Paid Carbon API access began on 2026-11-10.</td></tr>
     <tr><td>Flash: generally available.</td></tr>
     <tr><td>Gemini 4 Argon is deprecated. Since 2026-12-15, existing projects calling <code>gemini-4-argon</code> have been routed to Gemini 4 Carbon at Carbon rates. New projects cannot use that ID. <a href="https://aistudio.google.com/docs/changelog#12-15-2026">Official migration notice</a></td></tr>
+    <tr><td>3.5 Flash-Lite is stable and available on the free and paid tiers.</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Context</th><td>Helium shares 1M tokens between input and output in the Gemini API. Output defaults to a maximum of 64K tokens per reply. In Antigravity, Helium has up to 512K tokens of context.</td></tr>
+    <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">Context</th><td>Helium shares 1M tokens between input and output in the Gemini API. Output defaults to a maximum of 64K tokens per reply. In Antigravity, Helium has up to 512K tokens of context.</td></tr>
     <tr><td>Flash: 1,048,576 context / 65,536 max output.</td></tr>
     <tr><td>Carbon: Input and output share 1,048,576 tokens. Default synchronous output cap is 65,536.</td></tr>
     <tr><td>Neon: Input and output share 1,048,576 tokens. Default synchronous output cap is 65,536.</td></tr>
     <tr><td>Hydrogen: a unified 1,048,576-token window shared by input, thinking and output; the default synchronous cap of 65,536 includes thinking plus output. Long decode needs a higher max_output_tokens with background execution or client-side continuation, within the shared window.</td></tr>
+    <tr><td>3.5 Flash-Lite accepts up to 1,048,576 input tokens and returns up to 65,536 output tokens.</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="rowgroup" rowspan="8" align="center" valign="middle">Price or license</th><td>Helium Standard per million tokens in USD · $1.50 input, $7.50 output including thinking, $0.075 implicitly cached input.</td></tr>
+    <tr><th scope="rowgroup" rowspan="9" align="center" valign="middle">Price or license</th><td>Helium Standard per million tokens in USD · $1.50 input, $7.50 output including thinking, $0.075 implicitly cached input.</td></tr>
     <tr><td>Standard API, US$ per million tokens. Each row labels its price order.</td></tr>
     <tr><td>Hydrogen Standard: per million tokens, input/output (including thinking) $1.50/$7.50; implicit cached input $0.075. Tool charges are separate.</td></tr>
     <tr><td>Neon: input/cache/output $3/$0.15/$15.</td></tr>
@@ -917,6 +913,7 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
     <tr><td>Carbon from 2026-12-01: input/cache/output $4/$0.20/$20.</td></tr>
     <tr><td>Gemini 3.8 Flash input/output per million tokens. Through 2026-12-31, $0.75/$3.75. From 2027-01-01, $1.50/$7.50.</td></tr>
     <tr><td>Google has announced that from 2027-01-12, Gemini 4 tokens written to the cache will cost 1.25 times the base input rate. You can disable writes per request.</td></tr>
+    <tr><td>3.5 Flash-Lite per million tokens in USD · $0.30 input, $0.03 cache read, $2.50 output.</td></tr>
   </tbody>
   <tbody data-field="use">
     <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Good for</th><td>Helium can sort documents or handle several smaller tasks in parallel.</td></tr>
@@ -933,17 +930,24 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
     <tr><td>Hydrogen supports implicit caching only, not explicit caching, Live API or image/audio generation. Free-tier content may improve products; Standard paid-tier content does not, subject to terms.</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">Official source</th><td><a href="https://aistudio.google.com/docs/changelog#12-18-2026">Helium</a> · <a href="https://aistudio.google.com/docs/latest-model">Limits</a> · <a href="https://aistudio.google.com/docs/pricing#gemini-helium">API pricing</a> · <a href="https://antigravity.google/docs/models/">Antigravity</a></td></tr>
+    <tr><th scope="rowgroup" rowspan="8" align="center" valign="middle">Official source</th><td><a href="https://aistudio.google.com/docs/changelog#12-18-2026">Helium</a> · <a href="https://aistudio.google.com/docs/latest-model">Limits</a> · <a href="https://aistudio.google.com/docs/pricing#gemini-helium">API pricing</a> · <a href="https://antigravity.google/docs/models/">Antigravity</a></td></tr>
     <tr><td><a href="https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash">Gemini 3.8 Flash</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing">Gemini API pricing</a></td></tr>
     <tr><td><a href="https://aistudio.google.com/docs/models/gemini-4-carbon">Carbon specs</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/">API availability</a></td></tr>
     <tr><td><a href="https://aistudio.google.com/docs/models/gemini-4-neon">Neon specs</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/">Launch announcement</a></td></tr>
     <tr><td><a href="https://aistudio.google.com/docs/models/gemini-4-hydrogen">Hydrogen specs</a> · <a href="https://aistudio.google.com/docs/pricing#gemini-4-hydrogen">Hydrogen pricing</a> · <a href="https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen">Hydrogen migration</a> · <a href="https://aistudio.google.com/docs/terms">Terms</a> · <a href="https://aistudio.google.com/docs/rate-limits">Rate limits</a> · <a href="https://aistudio.google.com/docs/long-decode">Long decode</a></td></tr>
     <tr><td><a href="https://aistudio.google.com/docs/models/gemini-helium">Helium specifications</a></td></tr>
     <tr><td><a href="https://aistudio.google.com/docs/caching#gemini-4-caching-pricing-changes">Gemini 4 cache pricing</a></td></tr>
+    <tr><td><a href="https://aistudio.google.com/docs/models/gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite</a> · <a href="https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite">Pricing</a></td></tr>
   </tbody>
 </table>
 
+Want to speak to an assistant and hear its answer? Start with [Gemini Live 1](https://aistudio.google.com/docs/changelog#12-16-2026) (`gemini-live-1`) · [Live 1 pricing](https://aistudio.google.com/docs/pricing#gemini-live-1). Existing integrations can still use [Gemini 4 Live](https://aistudio.google.com/docs/models/gemini-4-live). For live translation, see [Gemini 4 Live Translate](https://aistudio.google.com/docs/models/gemini-4-live-translate).
+
+Want to interrupt the assistant while it speaks? [Gemini Live Duplex 1](https://aistudio.google.com/docs/models/gemini-live-duplex-1) (`gemini-live-duplex-1`, `v1beta`) can listen and respond at the same time. It listens continuously, so close the session when you finish. The paid tier [bills by the second](https://aistudio.google.com/docs/pricing#gemini-live-duplex-1) at US$0.09 per minute for audio or US$0.105 with video. Background reasoning and tools may cost extra.
+
 <small>Checked · Gemini family 2026-10-29 UTC · Hydrogen 2026-11-15 UTC · Neon/Carbon 2026-11-19 UTC · Gemini 4 Live 2026-12-03 UTC · Helium / Antigravity / Argon / Live 1 2026-12-19 UTC · 3.8 Flash and Gemini 4 cache pricing 2026-12-20 UTC</small>
+
+<small>3.5 Flash-Lite / Live Duplex 1 · 2026-12-21 UTC</small>
 
 </details>
 
@@ -964,18 +968,20 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
     <tr><th scope="row">Context</th><td>500K</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="row">Price or license</th><td>xAI API: US$2/$0.50/$6 per million input/cache-hit/output tokens; when the prompt reaches 200K, the entire request uses US$4/$1/$12</td></tr>
+    <tr><th scope="row">Price or license</th><td>Grok API: US$2/$0.50/$6 per million input/cache-hit/output tokens; when the prompt reaches 200K, the entire request uses US$4/$1/$12</td></tr>
   </tbody>
   <tbody data-field="use">
     <tr><th scope="row">Good for</th><td>Coding, tool calls, and multi-step agents</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="row">Limits</th><td>US regional endpoints add 10%; server-side tool calls may cost extra</td></tr>
+    <tr><th scope="row">Limits</th><td>Grok Bot is the assistant. Grok 4.7 is a model. The US regional endpoint costs 10% extra. Server tools may incur separate fees.</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">Official source</th><td><a href="https://docs.x.ai/developers/models/grok-4.7">Grok 4.7 specs</a> · <a href="https://docs.x.ai/developers/pricing">xAI pricing</a></td></tr>
+    <tr><th scope="row">Official source</th><td><a href="https://docs.grok.com/developers/models/grok-4.7">Grok 4.7 specs</a> · <a href="https://docs.grok.com/developers/pricing">Grok API pricing</a></td></tr>
   </tbody>
 </table>
+
+<small>Checked · 2026-12-21 UTC</small>
 
 </details>
 
@@ -1011,6 +1017,8 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
     <tr><th scope="row">Official source</th><td><a href="https://docs.typesafe.ai/models">TypeSafe model specs</a> · <a href="https://docs.typesafe.ai/introduction">Jev introduction</a> · <a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev">Early-access announcement</a> · <a href="https://developers.cloudflare.com/ai/models/typesafe/jev/">Cloudflare route</a> · <a href="https://docs.typesafe.ai/images">Image limits</a></td></tr>
   </tbody>
 </table>
+
+A **Typed Decision Model** works with predefined answers. Which team should handle this email? Jev can pick an option (Choice), assign a rating (Score), or estimate the probability that a statement is true (Noul). Have a person review uncertain results.
 
 <small>Checked · 2026-12-20 UTC</small>
 
@@ -1121,7 +1129,7 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
   </tbody>
   <tbody data-field="limits">
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Limits</th><td>Thinking is always on. <code>reasoning_effort</code> supports <code>low</code>/<code>high</code>/<code>max</code>, default <code>max</code>. Preserve complete assistant messages in tool conversations.</td></tr>
-    <tr><td>K3 is the previous generation. K2-series access closes to new accounts on 2026-10-31; retirement is planned by the end of 2026, not already complete.</td></tr>
+    <tr><td>K2.5 is deprecated. New accounts cannot use K2.6 or K2.7 Code, including the high-speed variants. Retirement is planned for late December 2026.</td></tr>
   </tbody>
   <tbody data-field="sources">
     <tr><th scope="row">Official source</th><td><a href="https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart">K3.1 Pro guide</a> · <a href="https://platform.kimi.ai/docs/models">Models and migration</a> · <a href="https://platform.kimi.ai/">International API pricing</a> · <a href="https://platform.kimi.ai/docs/pricing/chat">Billing guide</a> · <a href="https://platform.kimi.ai/docs/guide/context-caching">Cache billing</a></td></tr>
@@ -1130,7 +1138,7 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 
 <p class="model-release-note">Alibaba Cloud Model Studio also offers <code>kimi-k3.1-pro-prime</code> as a low-latency hosted option. It is not a direct Moonshot API model ID or a separate set of weights. <a href="https://help.aliyun.com/en/model-studio/newly-released-models">Alibaba Cloud Model Studio</a></p>
 
-<small>Checked · 2026-10-26 UTC · 2026-11-30 UTC</small>
+<small>Checked · 2026-12-21 UTC</small>
 
 </details>
 
@@ -1191,7 +1199,7 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
   </tbody>
   <tbody data-field="status">
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Status</th><td>Meta Model API offers Wonder (Preview), Spark and Ember.</td></tr>
-    <tr><td>Glimmer and Spark Open are separate downloads for self-hosting.</td></tr>
+    <tr><td>You can download and run Glimmer and Spark Open yourself. Spark Open is also available through third-party APIs.</td></tr>
   </tbody>
   <tbody data-field="context">
     <tr><th scope="row">Context</th><td>Wonder / Spark 1.3 / Ember / Glimmer 1.5 / Spark Open · 1,048,576 tokens</td></tr>
@@ -1209,7 +1217,7 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
   </tbody>
   <tbody data-field="limits">
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Limits</th><td>The legacy <code>muse-spark-1.3-contributor</code> endpoint shut down on 2026-12-16. Switch to <code>muse-spark-1.3</code> at Standard rates.</td></tr>
-    <tr><td>Muse is the personal assistant. Wonder Full requires an eligible Muse Code subscription. Raising API reasoning effort does not unlock it.</td></tr>
+    <tr><td>Meta Muse is a personal assistant. Wonder, Spark and Ember are models. Wonder Full requires an eligible Muse Code subscription. Raising API reasoning effort does not unlock it.</td></tr>
   </tbody>
   <tbody data-field="sources">
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Official source</th><td><a href="https://dev.meta.ai/docs/models">Meta Model API models</a> · <a href="https://dev.meta.ai/docs/pricing-rate-limits">Pricing and data plans</a> · <a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B">Glimmer 1.5 weights</a></td></tr>
@@ -1218,7 +1226,7 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
   </tbody>
 </table>
 
-<small>Checked · 2026-12-20 UTC</small>
+<small>Checked · 2026-12-21 UTC</small>
 
 </details>
 
@@ -1230,17 +1238,16 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 <table data-model-family="Mistral" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">Models</th><td>Mistral 5 Nano · <code>mistral-5-nano</code></td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Models</th><td>Mistral 5 Nano · <code>mistral-5-nano</code></td></tr>
     <tr><td>Mistral 5 Flash · <code>mistral-5-flash</code></td></tr>
     <tr><td>Mistral Large 4 (<code>mistral-large-4-0</code>)</td></tr>
-    <tr><td>Medium 3.5 (<code>mistral-medium-3-5-26-04</code>)</td></tr>
     <tr><td>Small 4 (<code>mistral-small-4-0-26-03</code>)</td></tr>
-    <tr><td>Large 3</td></tr>
     <tr><td>Ministral 3</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Status</th><td>5 Nano and 5 Flash are in public API Preview with downloadable weights.</td></tr>
-    <tr><td>Large 4 is available through the Mistral API. Its weights were released on 2026-10-29. Small 4 is generally available. Medium 3.5 is deprecated. Use Large 4 for new integrations.</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Status</th><td>5 Nano and 5 Flash are in public API Preview with downloadable weights.</td></tr>
+    <tr><td>Large 4 is available through the Mistral API. Its weights were released on 2026-10-29. Small 4 is generally available.</td></tr>
+    <tr><td>Large 3 and Medium 3.5 (<code>mistral-medium-3-5-26-04</code>) were deprecated on 2026-10-31. Use Large 4 for new projects.</td></tr>
   </tbody>
   <tbody data-field="context">
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Context</th><td>5 Nano and 5 Flash each support a 1M context window with up to 256K output tokens.</td></tr>
@@ -1261,12 +1268,12 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
   </tbody>
   <tbody data-field="sources">
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Official source</th><td><a href="https://docs.mistral.ai/models/mistral-large-4">Large 4 specs and pricing</a> · <a href="https://mistral.ai/news/mistral-large-4-oss/">Weight release and licensing</a> · <a href="https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B">Official model card</a></td></tr>
-    <tr><td><a href="https://docs.mistral.ai/resources/release-notes">Release status</a> · <a href="https://docs.mistral.ai/models/mistral-medium-3-5-26-04">Medium 3.5</a> · <a href="https://docs.mistral.ai/models/mistral-small-4-0-26-03">Small 4</a></td></tr>
+    <tr><td><a href="https://docs.mistral.ai/resources/release-notes">Release status</a> · <a href="https://docs.mistral.ai/models/mistral-large-3-25-12">Large 3</a> · <a href="https://docs.mistral.ai/models/mistral-medium-3-5-26-04">Medium 3.5</a> · <a href="https://docs.mistral.ai/models/mistral-small-4-0-26-03">Small 4</a></td></tr>
     <tr><td><a href="https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview">Mistral 5 Nano / Flash</a></td></tr>
   </tbody>
 </table>
 
-<small>Checked · 2026-12-20 UTC</small>
+<small>Checked · 2026-12-21 UTC</small>
 
 </details>
 
@@ -1331,7 +1338,7 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
     <tr><th scope="row">Price or license</th><td>API: US$1.40/$0.26/$4.40 per million tokens for input/cache hit/output</td></tr>
   </tbody>
   <tbody data-field="use">
-    <tr><th scope="row">Good for</th><td>Takes text, images, or files and returns text. Useful for multi-step tool work or coding from screenshots</td></tr>
+    <tr><th scope="row">Good for</th><td>Accepts text, images, video and files, and returns text. Useful for coding from screenshots or using tools across several steps.</td></tr>
   </tbody>
   <tbody data-field="limits">
     <tr><th scope="row">Limits</th><td>Reasoning is always enabled. See the model card for downloadable GLM-5.3 weights</td></tr>
@@ -1343,7 +1350,7 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 
 <p class="model-release-note">The model is also available through <a href="https://mistral.ai/news/glm-5-4/">Mistral Cloud</a>. The Coding Plan can use <code>glm-5.4[1m]</code> in Claude Code. Its usage is separate from the Model API. <a href="https://zcode.z.ai/en/docs/qa">ZCode FAQ</a></p>
 
-<small>Checked · 2026-12-11 UTC · Official docs, API not tested</small>
+<small>Checked · 2026-12-21 UTC</small>
 
 </details>
 
@@ -1398,7 +1405,7 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
     <tr><th scope="row">Context</th><td>200K (some older models)</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="row">Price or license</th><td>Repository license; current API price not published</td></tr>
+    <tr><th scope="row">Price or license</th><td>Yi code and weights use Apache 2.0. We could not verify current API prices.</td></tr>
   </tbody>
   <tbody data-field="use">
     <tr><th scope="row">Good for</th><td>Reproducing existing Yi experiments and historical self-hosted baselines</td></tr>
@@ -1411,25 +1418,12 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
   </tbody>
 </table>
 
-</details>
-
-<details markdown="1">
-<summary>What to check for different tasks</summary>
-
-- **Coding or tool use.** Compare GPT-6.2 Sol, GPT-6.3 Astra, or Gemini 4 Neon on a small task of your own. Check that the model supports the tools you need.
-- **Long documents, images, or video.** Check what Gemini Helium or Kimi K3.1 Pro accepts, then try your own material.
-- **Chinese text.** Compare DeepSeek V4.1 Flash and GLM-5.4 on the same task. Check prices, output limits, and availability.
-- **Classifying or scoring fixed choices.** Jev 1.14 returns probabilities for Choice, Score, or Noul. Have a person or another model review low-confidence results. Ask for human approval before a high-risk action.
-- **Offline or self-hosted use.** Check the license and hardware requirements for Llama 4, Qwen3-4B, or Gemma 4, then measure actual speed.
+<small>Checked · 2026-12-21 UTC</small>
 
 </details>
 
-Want to speak to an assistant and hear its answer? Start with [Gemini Live 1](https://aistudio.google.com/docs/changelog#12-16-2026) (`gemini-live-1`) · [Live 1 pricing](https://aistudio.google.com/docs/pricing#gemini-live-1). Existing integrations can still use [Gemini 4 Live](https://aistudio.google.com/docs/models/gemini-4-live). For live translation, see [Gemini 4 Live Translate](https://aistudio.google.com/docs/models/gemini-4-live-translate).
+**Optional · Choosing from a fixed list**
 
-**API and decision-model electives**: finish a standard request first, then compare what your task needs.
-
-- **Ultrafast (paid lower-latency tier)** speeds up Astra and Sol 6.2 and other supported models. Check the [official guide](https://developers.openai.com/api/docs/guides/ultrafast-mode) for current rates.
-- **Persistent reasoning** · Give Astra a task it can work through step by step, checking its results along the way. This experimental API feature gives one reasoning window up to 24 hours. See the [official guide](https://developers.openai.com/api/docs/guides/persistent-reasoning) before setting tool permissions, spending limits, and where a person should confirm.
 <!-- decision-electives:start -->
 - **Decisions API (a judgment interface, generally available)**: asks `gpt-6-luna` to classify, score, or estimate a probability from fixed answers. Each request allows up to 400 questions and does not execute tools. Standard cache-miss input is US$0.10 per million tokens, with no output-token charge. Check the [official guide](https://developers.openai.com/api/docs/guides/decisions) for caching, long-context, and regional surcharges; this is not the price of ordinary text generation.
 - **Clef (a self-hostable decision model)**: gives text, images, and fixed choices a probability per answer; it does not write prose. Cloudflare's 27B weights use Apache-2.0. It is not a Jev model or a chat model. The [official model card](https://huggingface.co/Cloudflare/clef) uses H200 hardware in its test environment, which does not guarantee an ordinary laptop can run it. This is optional reading, not a local-run test.
@@ -1437,13 +1431,9 @@ Want to speak to an assistant and hear its answer? Start with [Gemini Live 1](ht
 Neither score is permission to act. Test errors with your own cases, then have code check permissions; hand uncertain or high-risk cases to a person.
 <!-- decision-electives:end -->
 
-<small>Persistent reasoning checked · 2026-12-11 UTC</small>
-
-<small>GPT electives checked · 2026-10-15 UTC</small>
-
 <small>Decisions and Clef references checked · 2026-10-23 UTC</small>
 
-<small>Full table checked · 2026-12-20 UTC</small>
+<small>Model table checked · 2026-12-21 UTC</small>
 
 </details>
 

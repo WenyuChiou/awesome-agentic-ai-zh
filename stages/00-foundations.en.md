@@ -19,7 +19,7 @@ An **AI agent** is a system that works toward a goal you give it. After each ste
 
 ## Where should I start?
 
-Read on, [draft a reminder](../branches/for-everyday-users.en.md#reminder-practice), or [explore language models](01-llm-basics.en.md).
+Read on, <a href="../branches/for-everyday-users.en.md#reminder-practice">draft a reminder</a>, or <a href="01-llm-basics.en.md"><strong>explore language models</strong></a>.
 
 <a id="-learning-goals"></a>
 
@@ -34,22 +34,28 @@ Read on, [draft a reminder](../branches/for-everyday-users.en.md#reminder-practi
 
 ## Is a personal agent an AI agent?
 
-Yes. A **Personal Agent** helps with everyday tasks. You ask it to find somewhere to go on a rainy day. If it can look up opening hours, here’s what it might do.
+Yes. **Meta Muse** and **Grok Bot** are two examples. Roles can overlap.
+
+<div class="reader-table-picker agent-examples" markdown="1">
+
+| Role | Examples and what to ask |
+| :--- | :--- |
+| **Personal Agent** | <a class="agent-product" href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt="" width="24" height="24" align="middle" /> <strong>Meta Muse</strong></a>　<a class="agent-product" href="https://docs.grok.com/grok-bot/overview"><img class="aaz-brand-icon" src="../resources/ui/brands/grok-bot.png" alt="" width="24" height="24" align="middle" /> <strong>Grok Bot</strong></a><br />“If it rains, find two museums we can visit instead of the park.” |
+| **Conversational Agent** | <a class="agent-product" href="https://openai.com/index/introducing-chatgpt-agent/"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt="" width="24" height="24" align="middle" /></picture> <strong>ChatGPT</strong></a><br />When agent mode finds two museums, ask “Which is closer to a station? I’d rather not walk far.” |
+| **Coding Agent** | <a class="agent-product" href="https://antigravity.google/"><img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> <strong>Google Antigravity</strong></a>　<a class="agent-product" href="https://openai.com/codex/"><img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> <strong>Codex</strong></a><br />“Why did the app count this meal twice? Fix it and rerun the test.” |
+| **Business Workflow Agent** | <a class="agent-product" href="https://trailhead.salesforce.com/content/learn/modules/agentforce-deployment-quick-look/set-up-the-messaging-connection"><img class="aaz-brand-icon" src="../resources/ui/brands/salesforce.svg" alt="" width="24" height="24" align="middle" /> <strong>Salesforce Agentforce</strong></a><br />“If you can’t handle a refund request, pass it to a support rep.” |
+
+</div>
+
+For Monday hours, use ChatGPT’s <a href="https://openai.com/index/introducing-deep-research/">deep research</a> to compare and cite museum notices. It’s now a **Research Agent**.
+
+How might Meta Muse change your itinerary?
 
 1. Check a nearby art gallery and find it’s closed that day.
 2. Find a museum that’s open but charges admission.
 3. Show you the ticket price and ask if you want to pay it.
 
-**Checking a price and buying a ticket are two separate actions.** You only asked for ideas. Even with the tools and permission to buy tickets, the agent still needs your approval for this purchase.
-
-These four roles can overlap.
-
-| Common use | What you could ask it to do |
-| :--- | :--- |
-| **Personal Agent** | Find an indoor attraction for a rainy day. |
-| **Coding Agent** | Fix this error and run the tests again. |
-| **Research Agent** | Find studies that support this claim and link to the original papers. |
-| **Business Workflow Agent** | Route each customer question to the right team. Ask a colleague if you’re unsure. |
+**Checking a price doesn’t authorize a purchase.** Even with booking access, the agent needs your approval to buy a ticket.
 
 <a id="-core-terms"></a>
 
@@ -86,7 +92,7 @@ The code and rules that coordinate these steps form the **Agent Harness**.
 <table align="center">
 <thead><tr><th scope="col">Which part?</th><th scope="col">What happens?</th></tr></thead>
 <tbody>
-<tr><td><img class="course-symbol" src="../resources/ui/course/model.webp" width="32" height="32" alt=""> <strong>Model</strong></td><td>Suggest checking hours <a href="01-llm-basics.en.md" target="_self">Stage 1</a></td></tr>
+How does an assistant know when to correct a meal cost or suggest an umbrella? Explore language models in <a href="01-llm-basics.en.md" target="_self">Stage 1</a>.
 <tr><td><img class="course-symbol" src="../resources/ui/course/tools.webp" width="32" height="32" alt=""> <strong>Harness · Tools</strong></td><td>Check the website <a href="03-tool-use-and-hello-agent.en.md" target="_self">Stage 3</a></td></tr>
 <tr><td><img class="course-symbol" src="../resources/ui/course/check.webp" width="32" height="32" alt=""> <strong>Harness · Approval</strong></td><td>Wait for your approval to buy <a href="07-multi-agent-production.en.md#agent-harness" target="_self">Stage 7</a></td></tr>
 </tbody>

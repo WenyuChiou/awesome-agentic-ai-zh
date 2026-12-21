@@ -11,37 +11,45 @@
 
 stage01_fact_pack:
   canonical: 'stages/01-llm-basics.md'
-  verified_on: '2026-12-20'
+  verified_on: '2026-12-21'
   provider_updates:
     claude_fable_mythos: '2026-11-09'
     gpt: '2026-11-19'
     gpt_astra63: '2026-12-19'
-    kimi: '2026-10-26'
+    kimi: '2026-12-21'
+    llama: '2026-12-21'
+    phi: '2026-12-21'
+    grok: '2026-12-21'
+    yi: '2026-12-21'
     gemini: '2026-10-29'
     gemini_hydrogen: '2026-11-15'
     gemini_helium: '2026-12-19'
     gemini_live_1: '2026-12-19'
+    gemini_live_duplex_1: '2026-12-21'
+    gemini_flash_lite_35: '2026-12-21'
     gemini_argon_routing: '2026-12-19'
     gemini_carbon: '2026-11-19'
     gemini_neon: '2026-11-19'
     gemini_deprecation_and_voice: '2026-12-03'
     anthropic: '2026-10-08'
-    gemma4: '2026-12-20'
+    gemma4: '2026-12-21'
     hunyuan: '2026-12-20'
     gemini_flash38: '2026-12-20'
     typesafe_jev: '2026-12-20'
-    muse: '2026-12-20'
+    muse: '2026-12-21'
     minimax: '2026-12-20'
     qwen4_open_weights: '2026-12-11'
-    glm54_public_api: '2026-12-11'
-    mistral: '2026-12-20'
+    glm54_public_api: '2026-12-21'
+    mistral: '2026-12-21'
     mistral_large4: '2026-11-25'
-    gpt_features: '2026-10-15'
+    gpt_features: '2026-12-21'
     deepseek: '2026-12-20'
     gpt_decisions: '2026-10-23'
     cloudflare_clef: '2026-10-23'
   scope: ['models', 'pricing', 'availability', 'deprecations', 'model-lifecycle']
   official_sources:
+    gemini_live_duplex_1: 'https://aistudio.google.com/docs/models/gemini-live-duplex-1'
+    gemini_flash_lite_35: 'https://aistudio.google.com/docs/models/gemini-3.5-flash-lite'
     gemini_helium_model: 'https://aistudio.google.com/docs/models/gemini-helium'
     muse_retirement: 'https://dev.meta.ai/help/policies-and-privacy/contributor-tier'
     glimmer15: 'https://dev.meta.ai/docs/muse-glimmer'
@@ -57,6 +65,8 @@ stage01_fact_pack:
     gemini_argon_routing: 'https://aistudio.google.com/docs/changelog#12-15-2026'
     gemini_helium_app: 'https://antigravity.google/blog/gemini-helium-in-google-antigravity/'
     gemini_live_1: 'https://aistudio.google.com/docs/changelog#12-16-2026'
+    gemini_live_duplex_1_pricing: 'https://aistudio.google.com/docs/pricing#gemini-live-duplex-1'
+    gemini_flash_lite_35_pricing: 'https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite'
     gemini_live_1_pricing: 'https://aistudio.google.com/docs/pricing#gemini-live-1'
     gemini_hydrogen: 'https://aistudio.google.com/docs/models/gemini-4-hydrogen'
     gemini_hydrogen_pricing: 'https://aistudio.google.com/docs/pricing#gemini-4-hydrogen'
@@ -119,16 +129,21 @@ stage01_fact_pack:
     glm: 'https://docs.z.ai/guides/llm/glm-5.3'
     yi: 'https://github.com/01-ai/Yi'
     llama: 'https://dev.meta.ai/llama'
+    llama4_instruct: 'https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct'
+    llama33_instruct: 'https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct'
+    phi4_14b: 'https://huggingface.co/microsoft/phi-4'
+    phi4_mini: 'https://huggingface.co/microsoft/Phi-4-mini-instruct'
     muse: 'https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B'
     muse_spark: 'https://dev.meta.ai/docs/models'
     muse_wonder: 'https://dev.meta.ai/docs/models'
-    grok: 'https://docs.x.ai/developers/models/grok-4.7'
+    grok: 'https://docs.grok.com/developers/models/grok-4.7'
     mimo: 'https://mimo.mi.com/models/en-US/mimo-v2.6-pro'
     gemma: 'https://ai.google.dev/gemma/docs/core'
     mistral: 'https://docs.mistral.ai/models'
     mistral_large4: 'https://docs.mistral.ai/models/mistral-large-4'
     mistral_large4_weights_release: 'https://mistral.ai/news/mistral-large-4-oss/'
     mistral_large4_weights: 'https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B'
+    mistral_large3: 'https://docs.mistral.ai/models/mistral-large-3-25-12'
     mistral_medium35: 'https://docs.mistral.ai/models/mistral-medium-3-5-26-04'
     mistral_small4: 'https://docs.mistral.ai/models/mistral-small-4-0-26-03'
     mistral_releases: 'https://docs.mistral.ai/resources/release-notes'
@@ -147,7 +162,7 @@ stage01_fact_pack:
     deepseek: 'https://api-docs.deepseek.com/quick_start/pricing/'
     muse_spark: 'https://dev.meta.ai/docs/pricing-rate-limits'
     mistral_large4: 'https://docs.mistral.ai/models/mistral-large-4'
-    grok: 'https://docs.x.ai/developers/pricing'
+    grok: 'https://docs.grok.com/developers/pricing'
     mimo: 'https://mimo.mi.com/models/en-US/mimo-v2.6-pro'
   model_updates:
     gemini_helium:
@@ -822,6 +837,8 @@ current_frontier_models:
     - "Gemini 4 Neon"
     - "Gemini 4 Carbon"
     - "Gemini 3.8 Flash"
+    - "Gemini 3.5 Flash-Lite"
+    - "Gemini Live Duplex 1 (v1beta)"
     - "Gemini 3.1 Pro Preview"
   deepseek:
     - "DeepSeek-V4-Pro"
@@ -867,7 +884,7 @@ current_frontier_models:
     - "Mistral Large 4 (hosted API; weights released 2026-10-29)"
     - "Mistral Medium 3.5 (deprecated API; Modified MIT weights)"
     - "Mistral Small 4"
-    - "Mistral Large 3"
+    - "Mistral Large 3 (deprecated API)"
     - "Ministral 3"
   microsoft:
     - "Phi-4 family"
@@ -950,7 +967,7 @@ stale_patterns:
     qualifier_terms: []
     note: 'Stage 01 recommends GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra, and GPT-6 Luna'
 
-  - pattern: 'Gemini 3\.5 (Flash|Pro)'
+  - pattern: 'Gemini 3\.5 (Flash(?!-Lite\b)|Pro)'
     include_files: ['stages/01-llm-basics.md']
     qualifier_terms: ['前身', '歷史', '历史', '舊版', '旧版', 'legacy', 'historical', 'replaced', 'superseded']
     note: 'Stage 01 starts its Gemini model picker with Gemini Helium'

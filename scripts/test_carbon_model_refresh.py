@@ -16,14 +16,11 @@ ANNOUNCEMENT = "https://blog.google/innovation-and-ai/models-and-research/gemini
 
 
 @pytest.mark.parametrize("locale", LOCALES)
-def test_paid_gemini_access_is_shown_at_start_of_model_reference(locale: str) -> None:
+def test_paid_gemini_access_is_in_the_family_status(locale: str) -> None:
     text = (ROOT / f"stages/01-llm-basics{locale}.md").read_text(encoding="utf-8")
-    start = text.index('<a id="model-reference"')
-    index = text[start:text.index('<h3 id="model-access-local">', start)]
-    boundary = {"": "付費 API", ".en": "paid API", ".zh-Hans": "付费 API"}[locale]
-    note = next(line for line in index.splitlines() if line.startswith("**Gemini 4 Carbon**"))
-    assert "**Gemini 4 Neon**" in note and boundary in note
     cells = family_cells(text, "Gemini")
+    boundary = {"": "付費 API", ".en": "paid API", ".zh-Hans": "付费 API"}[locale]
+    assert "Carbon" in cells[2] and "Neon" in cells[2] and boundary in cells[2]
     assert "gemini-4-carbon" in cells[1] and "gemini-4-neon" in cells[1]
     assert "2026-11-10" in cells[2]
     assert len(family_rows(text)) == 18
@@ -64,7 +61,7 @@ def test_carbon_and_neon_have_separate_pricing_and_limits(locale: str) -> None:
 def test_carbon_and_neon_fact_pack_updates_are_scoped() -> None:
     config = yaml.safe_load((ROOT / "scripts/freshness-models.yml").read_text(encoding="utf-8"))
     pack = config["stage01_fact_pack"]
-    assert pack["verified_on"] == "2026-12-20"
+    assert pack["verified_on"] == "2026-12-21"
     assert pack["provider_updates"]["gemini"] == "2026-10-29"
     assert pack["provider_updates"]["gemini_carbon"] == pack["provider_updates"]["gemini_neon"] == "2026-11-19"
     carbon = pack["model_updates"]["gemini_carbon"]

@@ -4,11 +4,11 @@
 
 > [繁體中文](./01-llm-basics.md) | [English](./01-llm-basics.en.md) | **简体中文**
 
-你可以把语言模型想成 AI 智能体的“大脑”。像 ChatGPT、Claude 和 Gemini 这些助手，背后用的就是 **大型语言模型（Large Language Model，LLM）**。
+如果你问 <a class="agent-product" href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt="" width="24" height="24" align="middle" /> <strong>Meta Muse</strong></a>“东京今天会下雨，出门要带什么？”它可能会提醒你带伞。
 
-你问它“东京下雨了，出门要带什么？”它可能会建议你带伞。这个答案是怎么来的？
+助手回答问题时，靠的是**大型语言模型（Large Language Model，LLM）**。你可以把它想成助手的“大脑”。可是，它怎么会从“下雨”想到“伞”？
 
-<!-- freshness: canonical=stages/01-llm-basics.md; verified_on=2026-12-20; scope=models,pricing,availability,deprecations,model-lifecycle; max_age_days=90 -->
+<!-- freshness: canonical=stages/01-llm-basics.md; verified_on=2026-12-21; scope=models,pricing,availability,deprecations,model-lifecycle; max_age_days=90 -->
 
 ## 📌 学习目标
 
@@ -61,14 +61,14 @@
 
 模型有时会编出听起来很可信的内容。这种现象叫**幻觉（Hallucination）**。碰到票价、营业时间，先看信息来自哪里，再对照你要去的日期。
 
+**执行前先确认权限**。模型可以建议你改去博物馆。要替你买票，助手还得有购票权限，也要先问过你。
+
 ### 云端和本地怎么选？
 
 - **云端模型**在服务商的电脑上运行。只想安排一次旅行，用平常的助手就能开始。
 - **本地模型**在自己的设备上运行。想离线使用，可以先确认电脑跑不跑得动。查最新的开馆公告仍然要联网。
 
 想比较型号、用量或费率时，再[查模型规格](#user-content-model-reference)。
-
-**执行前先确认权限**。模型可以建议你改去博物馆。要替你买票，助手还得有购票权限，也要先问过你。
 
 ## 📚 必修阅读
 
@@ -132,7 +132,7 @@
 <a id="常见的-ai-agent-有哪些" name="user-content-常见的-ai-agent-有哪些"></a>
 <a id="agent-可以帮你做哪些事" name="user-content-agent-可以帮你做哪些事"></a>
 
-想看其他用途，回到 <a href="00-foundations.zh-Hans.md#agent-types" target="_self">Stage 0 的四种常见用途</a>。也可以[请助手排一份学习计划](../resources/study-plan.zh-Hans.md)，或[到 Stage 3 看程序怎么查天气](./03-tool-use-and-hello-agent.zh-Hans.md)。
+想看看还有哪些助手？回到 <a href="00-foundations.zh-Hans.md#agent-types" target="_self">Stage 0 的使用示例</a>。也可以[请助手安排学习计划](../resources/study-plan.zh-Hans.md)，或[看看程序怎么查天气](./03-tool-use-and-hello-agent.zh-Hans.md)。
 
 <a id="第一次练习怎样开始" name="user-content-第一次练习怎样开始"></a>
 
@@ -631,54 +631,34 @@ print(msg.usage)
 
 ### 查模型规格
 
-想知道自己的电脑跑不跑得动，或换一个云端模型要花多少钱？展开下表，点击型号就能看详细信息。
+用 <a class="agent-product" href="https://openai.com/codex/"><img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> <strong>Codex</strong></a> 写代码时，**GPT** 是它能用的模型系列。如果你用的是 <a class="agent-product" href="https://antigravity.google/"><img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> <strong>Google Antigravity</strong></a>，也可以选 **Gemini** 模型。
 
 <details markdown="1">
-<summary>🌐 完整 18 个家族表（官方规格入口）</summary>
+<summary>查 18 个模型家族的规格、费用和许可</summary>
 
 <a id="model-reference" name="user-content-model-reference"></a>
 
-先看你想在哪里运行模型，再点型号查价格、限制或许可。同一家族有两种版本时，两边都能找到，完整规格放在同一份详表。
-
-**开放权重** 是可以下载的模型文件。自行运行前先确认许可和硬件要求。**Frontier Model（前沿模型）** 指供应商能力较高的型号，适合在较难的任务中比较。
-
-**Typed Decision Model（类型化决策模型）** 从预设答案中选择、评分或返回概率。TypeSafe AI 的 **Jev** 属于这类。聊天、摘要和写代码请选择文本生成模型。程序仍须检查权限，发邮件、付款或删除文件前先请人确认。
-
-**本地／自建部署（下载后在自己的电脑或服务器运行）**
+点家族名称就能看型号。想在自己的电脑上运行，先查内存要求和许可。用云端服务，先查输入和输出各要多少钱。
 
 <div class="reader-model-picker" markdown="1">
 
-| 型号 | 先知道什么 |
+| 用法 | 模型家族 |
 | :--- | :--- |
-| <a href="#user-content-model-family-gemma"><strong>Gemma 4 E4B</strong></a> | 本章本地练习用这个版本。 |
-| <a href="#user-content-model-family-llama"><strong>Llama 4</strong></a> | 自己部署前先查硬件和许可。 |
-| <a href="#user-content-model-family-phi"><strong>Phi-4</strong></a> | 自己部署前先查硬件和许可。 |
-| <a href="#user-content-model-family-qwen"><strong>Qwen3-4B</strong></a> | Qwen 家族的可下载版本。 |
-| <a href="#user-content-model-family-deepseek"><strong>DeepSeek V4.1 Flash 1214</strong></a> | DeepSeek 家族的可下载版本。 |
+| 本地或自行部署 | <a href="#user-content-model-family-gemma"><strong>Gemma</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-llama"><strong>Llama</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-phi"><strong>Phi</strong></a> |
+| 云端 API | <a href="#user-content-model-family-claude"><strong>Claude</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-gpt"><strong>GPT</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-gemini"><strong>Gemini</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-grok"><strong>Grok</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-jev"><strong>Jev</strong></a> |
+| 两种都有 | <a href="#user-content-model-family-qwen"><strong>Qwen</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-deepseek"><strong>DeepSeek</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-kimi"><strong>Kimi</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-minimax"><strong>MiniMax</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-muse"><strong>Muse</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-mistral"><strong>Mistral</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-hunyuan"><strong>Hunyuan</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-glm"><strong>GLM</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-mimo"><strong>MiMo</strong></a> |
+| 旧项目 | <a href="#user-content-model-family-yi"><strong>Yi</strong></a> |
 
 </div>
 
-**云端 API（通过网络使用供应商的模型）**
+这里按收录的型号分组。能下载模型文件，称为**开放权重**。有些模型很大，需要服务器才能运行。标为“两种都有”的家族，云端和下载版可能是不同型号。
 
-<div class="reader-model-picker" markdown="1">
+**怎么看规格？**
 
-| 型号 | 先知道什么 |
-| :--- | :--- |
-| <a href="#user-content-model-family-claude"><strong>Claude Haiku 5.5</strong></a> · <a href="#user-content-model-family-claude"><strong>Claude Opus 5.5</strong></a> | Haiku 可用来做本章练习。较难的任务再比较 Opus（高阶）。 |
-| <a href="#user-content-model-family-gpt"><strong>GPT-6.2 Sol</strong></a> · <a href="#user-content-model-family-gpt"><strong>GPT-6.3 Astra</strong></a> | 一般任务可以先试 Sol。较难的任务再比较 Astra（高阶）。 |
-| <a href="#user-content-model-family-gemini"><strong>Gemini Helium</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Neon</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Carbon</strong></a> | 整理文档或运行小任务，先试 Helium。复杂的程序再比较 Neon 和 Carbon。 |
-| <a href="#user-content-model-family-kimi"><strong>Kimi K3.1 Pro</strong></a> | 需要读长文档时，先查输入上限。 |
-| <a href="#user-content-model-family-qwen"><strong>Qwen4-Max</strong></a> | Qwen 家族的云端版本。 |
-| <a href="#user-content-model-family-deepseek"><strong>DeepSeek V4.1 Flash</strong></a> | DeepSeek 家族的云端版本。 |
-
-</div>
-
-**Gemini 4 Carbon** 和 **Gemini 4 Neon** 可通过付费 API 使用。复杂编程先试 Neon，长时间难题再试 Carbon。要读长文档，也可试 **Kimi K3.1 Pro**。
+- **前沿模型（Frontier Model）** 通常指当时能力领先的模型。拿一个自己常做的任务试试，看它能否使用你需要的工具、读完资料并答对问题。
+- **缓存（Cache）** 让服务重复利用读过的内容。读取和写入可能分开计费。
 
 没有可靠公开数字就写“官方未公布”。价格通常是 USD／每 1M token；供应商若用别的单位，就按官方单位记录。
-**缓存（cache）** 就像重复使用读过的便条：读取旧内容和写入新内容可能有不同价格。
-
-这里按本章介绍的版本分组。大模型可能要用专门的服务器。
 
 <h3 id="model-access-local">本机或自建部署</h3>
 
@@ -696,7 +676,7 @@ print(msg.usage)
     <tr><th scope="row">状态</th><td>开放权重</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>小型型号 128K；中型型号 256K</td></tr>
+    <tr><th scope="row">Context</th><td>E2B / E4B · 128K<br />12B / 26B A4B / 31B · 256K</td></tr>
   </tbody>
   <tbody data-field="pricing">
     <tr><th scope="row">价格或授权</th><td>Gemma 4 采 Apache 2.0。其他版本请查各自的授权。</td></tr>
@@ -712,6 +692,8 @@ print(msg.usage)
     <tr><td><a href="https://gemma.ai/models/gemma-4/model-card/">Gemma 4 官方模型卡</a></td></tr>
   </tbody>
 </table>
+
+<small>核查日期 · 2026-12-21 UTC</small>
 
 </details>
 
@@ -730,7 +712,7 @@ print(msg.usage)
     <tr><th scope="row">状态</th><td>开放权重</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>Scout 10M</td></tr>
+    <tr><th scope="row">Context</th><td>Llama 4 Scout Instruct · 10M<br />Llama 4 Maverick Instruct · 1M<br />Llama 3.3 70B Instruct · 128K</td></tr>
   </tbody>
   <tbody data-field="pricing">
     <tr><th scope="row">价格或授权</th><td>Llama Community License</td></tr>
@@ -742,9 +724,11 @@ print(msg.usage)
     <tr><th scope="row">限制</th><td>Scout 有 109B 个参数。先确认内存和量化方式，再决定在哪里跑。</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">官方来源</th><td><a href="https://dev.meta.ai/llama">Meta Llama 文档</a></td></tr>
+    <tr><th scope="row">官方来源</th><td><a href="https://dev.meta.ai/llama">Meta Llama</a> · <a href="https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct">Llama 4</a> · <a href="https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct">Llama 3.3</a></td></tr>
   </tbody>
 </table>
+
+<small>核查日期 · 2026-12-21 UTC</small>
 
 </details>
 
@@ -763,7 +747,7 @@ print(msg.usage)
     <tr><th scope="row">状态</th><td>开放权重</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>Phi-4 multimodal 128K</td></tr>
+    <tr><th scope="row">Context</th><td>Phi-4 14B · 16K<br />Phi-4 mini / multimodal · 128K</td></tr>
   </tbody>
   <tbody data-field="pricing">
     <tr><th scope="row">价格或授权</th><td>Phi-4 multimodal MIT；按型号查授权</td></tr>
@@ -775,9 +759,11 @@ print(msg.usage)
     <tr><th scope="row">限制</th><td>不宣称固定 RAM；量化方式会改变硬件需求</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">官方来源</th><td><a href="https://azure.microsoft.com/en-us/products/phi">Microsoft Phi</a> · <a href="https://huggingface.co/microsoft/Phi-4-multimodal-instruct">Phi-4 multimodal</a></td></tr>
+    <tr><th scope="row">官方来源</th><td><a href="https://azure.microsoft.com/en-us/products/phi">Microsoft Phi</a> · <a href="https://huggingface.co/microsoft/phi-4">Phi-4 14B</a> · <a href="https://huggingface.co/microsoft/Phi-4-mini-instruct">Phi-4 mini</a> · <a href="https://huggingface.co/microsoft/Phi-4-multimodal-instruct">Phi-4 multimodal</a></td></tr>
   </tbody>
 </table>
+
+<small>核查日期 · 2026-12-21 UTC</small>
 
 </details>
 
@@ -871,6 +857,13 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
   </tbody>
 </table>
 
+**需要更快，还是需要更多时间？**
+
+- [Ultrafast](https://developers.openai.com/api/docs/guides/ultrafast-mode) 是加价提速的方案。GPT-6.2 Astra 和 GPT-6.2 Sol 支持，GPT-6.3 Astra 不支持。
+- [持续推理（Persistent Reasoning）](https://developers.openai.com/api/docs/guides/persistent-reasoning) 是 Responses API 的测试功能，让 GPT-6.3 Astra 用更长时间处理同一件事，最长 24 小时。先设置工具权限和预算，约好什么时候停下来问你。
+
+<small>Ultrafast / Persistent Reasoning · 2026-12-21 UTC</small>
+
 <small>核查日期 · 2026-12-19 UTC · Astra 6.3 API 与价格 · 其他 GPT 型号 2026-10-26／2026-11-19 UTC</small>
 
 </details>
@@ -883,28 +876,31 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
 <table data-model-family="Gemini" align="center">
   <thead><tr><th scope="col">字段</th><th scope="col">内容</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">目前推荐型号</th><td>Gemini Helium<br /><code>gemini-helium</code></td></tr>
+    <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">目前推荐型号</th><td>Gemini Helium<br /><code>gemini-helium</code></td></tr>
     <tr><td>Gemini 4 Hydrogen<br /><code>gemini-4-hydrogen</code></td></tr>
     <tr><td>Gemini 4 Neon<br /><code>gemini-4-neon</code></td></tr>
     <tr><td>Gemini 4 Carbon<br /><code>gemini-4-carbon</code></td></tr>
-    <tr><td>Gemini 3.8 Flash</td></tr>
+    <tr><td>Gemini 3.8 Flash · <code>gemini-3.8-flash</code></td></tr>
+    <tr><td>Gemini 3.5 Flash-Lite · <code>gemini-3.5-flash-lite</code></td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">状态</th><td>Helium 自 2026-12-18 正式开放。Google AI Studio 和 Gemini API 都有免费和付费方案。</td></tr>
+    <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">状态</th><td>Helium 自 2026-12-18 正式开放。Google AI Studio 和 Gemini API 都有免费和付费方案。</td></tr>
     <tr><td>Hydrogen 已稳定发布（stable）。免费与付费方案都有，用量上限依项目和方案而定。</td></tr>
     <tr><td>Neon／Carbon：正式可用，无免费层。Carbon 自 2026-11-10 开放付费 API。</td></tr>
     <tr><td>Flash：正式可用。</td></tr>
     <tr><td>Gemini 4 Argon 已弃用。自 2026-12-15 起，旧项目调用 <code>gemini-4-argon</code> 会转到 Gemini 4 Carbon。费用按 Carbon 计算。新项目无法使用旧代号。 <a href="https://aistudio.google.com/docs/changelog#12-15-2026">官方迁移公告</a></td></tr>
+    <tr><td>3.5 Flash-Lite 是稳定版，有免费和付费方案。</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Context</th><td>用 Gemini API 调用 Helium 时，输入和输出共用 1M token。每次回复默认最多输出 64K。Antigravity 里的 Helium 上下文上限为 512K token。</td></tr>
+    <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">Context</th><td>用 Gemini API 调用 Helium 时，输入和输出共用 1M token。每次回复默认最多输出 64K。Antigravity 里的 Helium 上下文上限为 512K token。</td></tr>
     <tr><td>Flash：1,048,576 context／65,536 最大输出。</td></tr>
     <tr><td>Carbon：输入与输出共用 1,048,576 token。默认同步输出上限 65,536。</td></tr>
     <tr><td>Neon：输入与输出共用 1,048,576 token。默认同步输出上限 65,536。</td></tr>
     <tr><td>Hydrogen：1,048,576 tokens 为输入、thinking 与输出共用的统一窗口。默认同步上限 65,536 含 thinking＋输出。Long decode 须提高 max_output_tokens。配合 background execution 或 client-side continuation。仍受共用窗口限制。</td></tr>
+    <tr><td>3.5 Flash-Lite 最多输入 1,048,576 个词元，最多输出 65,536 个。</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="rowgroup" rowspan="8" align="center" valign="middle">价格或授权</th><td>Helium Standard（美元／百万 token）输入 $1.50。输出 $7.50（含思考用量，thinking）。读取自动缓存 $0.075。</td></tr>
+    <tr><th scope="rowgroup" rowspan="9" align="center" valign="middle">价格或授权</th><td>Helium Standard（美元／百万 token）输入 $1.50。输出 $7.50（含思考用量，thinking）。读取自动缓存 $0.075。</td></tr>
     <tr><td>Standard API，每百万 token（US$）。按各行标示读取价格。</td></tr>
     <tr><td>Hydrogen Standard：每百万 tokens 输入／输出（含 thinking）$1.50/$7.50。隐式缓存输入 $0.075。工具费另计。</td></tr>
     <tr><td>Neon：输入／缓存／输出 $3/$0.15/$15。</td></tr>
@@ -912,6 +908,7 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
     <tr><td>Carbon 自 2026-12-01：输入／缓存／输出 $4/$0.20/$20。</td></tr>
     <tr><td>Gemini 3.8 Flash 每百万 token 的输入／输出价。至 2026-12-31 为 $0.75/$3.75。自 2027-01-01 起为 $1.50/$7.50。</td></tr>
     <tr><td>Google 已公告，2027-01-12 起，Gemini 4 写入缓存的词元按基本输入价的 1.25 倍计费。每次请求都能选择关闭写入。</td></tr>
+    <tr><td>3.5 Flash-Lite 每百万词元输入 US$0.30，缓存读取 US$0.03，输出 US$2.50。</td></tr>
   </tbody>
   <tbody data-field="use">
     <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">适合做什么</th><td>Helium 适合整理多份文档，或让几个助手同时处理不同的小任务。</td></tr>
@@ -928,17 +925,24 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
     <tr><td>Hydrogen 仅支持 implicit caching。不支持 explicit caching、Live API 或图片／音频生成。免费层内容可用于产品改进。Standard 付费层不使用，详见条款。</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">官方来源</th><td><a href="https://aistudio.google.com/docs/changelog#12-18-2026">Helium</a> · <a href="https://aistudio.google.com/docs/latest-model">容量</a> · <a href="https://aistudio.google.com/docs/pricing#gemini-helium">API 价格</a> · <a href="https://antigravity.google/docs/models/">Antigravity</a></td></tr>
+    <tr><th scope="rowgroup" rowspan="8" align="center" valign="middle">官方来源</th><td><a href="https://aistudio.google.com/docs/changelog#12-18-2026">Helium</a> · <a href="https://aistudio.google.com/docs/latest-model">容量</a> · <a href="https://aistudio.google.com/docs/pricing#gemini-helium">API 价格</a> · <a href="https://antigravity.google/docs/models/">Antigravity</a></td></tr>
     <tr><td><a href="https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash">Gemini 3.8 Flash</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing">Gemini API 定价</a></td></tr>
     <tr><td><a href="https://aistudio.google.com/docs/models/gemini-4-carbon">Carbon 规格</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/">正式开放</a></td></tr>
     <tr><td><a href="https://aistudio.google.com/docs/models/gemini-4-neon">Neon 规格</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/">发布公告</a></td></tr>
     <tr><td><a href="https://aistudio.google.com/docs/models/gemini-4-hydrogen">Hydrogen specs</a> · <a href="https://aistudio.google.com/docs/pricing#gemini-4-hydrogen">Hydrogen pricing</a> · <a href="https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen">Hydrogen migration</a> · <a href="https://aistudio.google.com/docs/terms">Terms</a> · <a href="https://aistudio.google.com/docs/rate-limits">Rate limits</a> · <a href="https://aistudio.google.com/docs/long-decode">Long decode</a></td></tr>
     <tr><td><a href="https://aistudio.google.com/docs/models/gemini-helium">Helium 规格</a></td></tr>
     <tr><td><a href="https://aistudio.google.com/docs/caching#gemini-4-caching-pricing-changes">Gemini 4 缓存计费</a></td></tr>
+    <tr><td><a href="https://aistudio.google.com/docs/models/gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite</a> · <a href="https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite">价格</a></td></tr>
   </tbody>
 </table>
 
+想让助手听你说话、直接用语音回答？先看[Gemini Live 1](https://aistudio.google.com/docs/changelog#12-16-2026) (`gemini-live-1`) · [Live 1 价格](https://aistudio.google.com/docs/pricing#gemini-live-1)。已有程序仍可用[Gemini 4 Live](https://aistudio.google.com/docs/models/gemini-4-live)。实时翻译另看[Gemini 4 Live Translate](https://aistudio.google.com/docs/models/gemini-4-live-translate)。
+
+想在助手还没说完时接话？[Gemini Live Duplex 1](https://aistudio.google.com/docs/models/gemini-live-duplex-1) (`gemini-live-duplex-1`, `v1beta`) 能边听边回答。连接期间会持续收音，别让它一直开着。付费版[按秒计费](https://aistudio.google.com/docs/pricing#gemini-live-duplex-1)，纯语音每分钟 US$0.09，含视频 US$0.105。后台推理和工具可能另收费。
+
 <small>核查日期 · Gemini 家族 2026-10-29 UTC · Hydrogen 2026-11-15 UTC · Neon／Carbon 2026-11-19 UTC · Gemini 4 Live 2026-12-03 UTC · Helium / Antigravity / Argon / Live 1 2026-12-19 UTC · 3.8 Flash 与 Gemini 4 缓存费率 2026-12-20 UTC</small>
+
+<small>3.5 Flash-Lite / Live Duplex 1 · 2026-12-21 UTC</small>
 
 </details>
 
@@ -959,18 +963,20 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
     <tr><th scope="row">Context</th><td>500K</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="row">价格或授权</th><td>xAI API：每百万 token 输入／cache hit／输出 US$2/$0.50/$6；提示达到 200K 后，整次请求改用 US$4/$1/$12</td></tr>
+    <tr><th scope="row">价格或授权</th><td>Grok API：每百万 token 输入／cache hit／输出 US$2/$0.50/$6；提示达到 200K 后，整次请求改用 US$4/$1/$12</td></tr>
   </tbody>
   <tbody data-field="use">
     <tr><th scope="row">适合做什么</th><td>编程、工具调用与多步 Agent 任务</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="row">限制</th><td>美国区域端点另加 10%；服务器工具调用可能另计费</td></tr>
+    <tr><th scope="row">限制</th><td>Grok Bot 是助手，Grok 4.7 是模型。美国区域端点另加 10%。服务器工具可能另计费。</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">官方来源</th><td><a href="https://docs.x.ai/developers/models/grok-4.7">Grok 4.7 规格</a> · <a href="https://docs.x.ai/developers/pricing">xAI 价格</a></td></tr>
+    <tr><th scope="row">官方来源</th><td><a href="https://docs.grok.com/developers/models/grok-4.7">Grok 4.7 规格</a> · <a href="https://docs.grok.com/developers/pricing">Grok API 价格</a></td></tr>
   </tbody>
 </table>
+
+<small>核查日期 · 2026-12-21 UTC</small>
 
 </details>
 
@@ -1006,6 +1012,8 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
     <tr><th scope="row">官方来源</th><td><a href="https://docs.typesafe.ai/models">TypeSafe 模型规格</a> · <a href="https://docs.typesafe.ai/introduction">Jev 入门</a> · <a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev">Early access 公告</a> · <a href="https://developers.cloudflare.com/ai/models/typesafe/jev/">Cloudflare route</a> · <a href="https://docs.typesafe.ai/images">图片限制</a></td></tr>
   </tbody>
 </table>
+
+**类型化决策模型（Typed Decision Model）** 适合有固定选项的问题。例如，这封信该交给哪个组？Jev 可以选一个答案（Choice）、打分（Score），或估计一句话成立的概率（Noul）。没把握时交给人确认。
 
 <small>查核日期 · 2026-12-20 UTC</small>
 
@@ -1116,7 +1124,7 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
   </tbody>
   <tbody data-field="limits">
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">限制</th><td>固定开启思考。<code>reasoning_effort</code> 可选 <code>low</code>／<code>high</code>／<code>max</code>，默认 <code>max</code>。工具对话须保留完整 assistant 消息。</td></tr>
-    <tr><td>K3 是前一代。K2 系列自 2026-10-31 不再开放新账号，官方计划于 2026 年底退役；不是已全部停用。</td></tr>
+    <tr><td>K2.5 已弃用。K2.6 和 K2.7 Code（含高速版）不再对新账号开放，预计于 2026 年 12 月底退役。</td></tr>
   </tbody>
   <tbody data-field="sources">
     <tr><th scope="row">官方来源</th><td><a href="https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart">K3.1 Pro 指南</a> · <a href="https://platform.kimi.ai/docs/models">型号与迁移</a> · <a href="https://platform.kimi.ai/">国际 API 价格</a> · <a href="https://platform.kimi.ai/docs/pricing/chat">计费说明</a> · <a href="https://platform.kimi.ai/docs/guide/context-caching">缓存计费</a></td></tr>
@@ -1125,7 +1133,7 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
 
 <p class="model-release-note">阿里云 Model Studio 另提供低延迟托管选项 <code>kimi-k3.1-pro-prime</code>，不是 Moonshot 直连的 API 型号，也不是另一套权重。 <a href="https://help.aliyun.com/en/model-studio/newly-released-models">Alibaba Cloud Model Studio</a></p>
 
-<small>核查日期 · 2026-10-26 UTC · 2026-11-30 UTC</small>
+<small>核查日期 · 2026-12-21 UTC</small>
 
 </details>
 
@@ -1186,7 +1194,7 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
   </tbody>
   <tbody data-field="status">
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">状态</th><td>Meta Model API 提供 Wonder（Preview）、Spark 和 Ember。</td></tr>
-    <tr><td>Glimmer 和 Spark Open 要另外下载权重，自己部署。</td></tr>
+    <tr><td>Glimmer 和 Spark Open 都能下载后自行部署。Spark Open 也能通过第三方提供的 API 使用。</td></tr>
   </tbody>
   <tbody data-field="context">
     <tr><th scope="row">Context</th><td>Wonder / Spark 1.3 / Ember / Glimmer 1.5 / Spark Open · 1,048,576 tokens</td></tr>
@@ -1204,7 +1212,7 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
   </tbody>
   <tbody data-field="limits">
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">限制</th><td>旧版 <code>muse-spark-1.3-contributor</code> 已于 2026-12-16 停用。请改用 <code>muse-spark-1.3</code>，按 Standard 费率计算。</td></tr>
-    <tr><td>Muse 是个人助手。Wonder Full 只在特定 Muse Code 订阅提供，调高 API 的推理强度也无法启用。</td></tr>
+    <tr><td>Meta Muse 是个人助手。表中的 Wonder、Spark 和 Ember 是模型。Wonder Full 仅限部分 Muse Code 订阅使用，调高 API 推理强度也无法启用。</td></tr>
   </tbody>
   <tbody data-field="sources">
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">官方来源</th><td><a href="https://dev.meta.ai/docs/models">Meta Model API 模型</a> · <a href="https://dev.meta.ai/docs/pricing-rate-limits">价格与数据方案</a> · <a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B">Glimmer 1.5 权重</a></td></tr>
@@ -1213,7 +1221,7 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
   </tbody>
 </table>
 
-<small>查核日期 · 2026-12-20 UTC</small>
+<small>核查日期 · 2026-12-21 UTC</small>
 
 </details>
 
@@ -1225,17 +1233,16 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
 <table data-model-family="Mistral" align="center">
   <thead><tr><th scope="col">栏位</th><th scope="col">内容</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">当前推荐型号</th><td>Mistral 5 Nano · <code>mistral-5-nano</code></td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">当前推荐型号</th><td>Mistral 5 Nano · <code>mistral-5-nano</code></td></tr>
     <tr><td>Mistral 5 Flash · <code>mistral-5-flash</code></td></tr>
     <tr><td>Mistral Large 4（<code>mistral-large-4-0</code>）</td></tr>
-    <tr><td>Medium 3.5（<code>mistral-medium-3-5-26-04</code>）</td></tr>
     <tr><td>Small 4（<code>mistral-small-4-0-26-03</code>）</td></tr>
-    <tr><td>Large 3</td></tr>
     <tr><td>Ministral 3</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">状态</th><td>5 Nano 和 5 Flash 的 API 是公开预览版（Preview），权重可下载。</td></tr>
-    <tr><td>Large 4 可通过 Mistral API 使用。权重已于 2026-10-29 发布。Small 4 正式可用。Medium 3.5 已弃用，新项目请选择 Large 4。</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">状态</th><td>5 Nano 和 5 Flash 的 API 是公开预览版（Preview），权重可下载。</td></tr>
+    <tr><td>Large 4 可通过 Mistral API 使用。权重已于 2026-10-29 发布。Small 4 正式可用。</td></tr>
+    <tr><td>Large 3 和 Medium 3.5（<code>mistral-medium-3-5-26-04</code>）已于 2026-10-31 弃用。新项目建议用 Large 4。</td></tr>
   </tbody>
   <tbody data-field="context">
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Context</th><td>5 Nano 和 5 Flash 共用同一规格。上下文 1M，最多输出 256K。</td></tr>
@@ -1256,12 +1263,12 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
   </tbody>
   <tbody data-field="sources">
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">官方来源</th><td><a href="https://docs.mistral.ai/models/mistral-large-4">Large 4 规格与价格</a> · <a href="https://mistral.ai/news/mistral-large-4-oss/">权重发布与授权说明</a> · <a href="https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B">官方模型卡</a></td></tr>
-    <tr><td><a href="https://docs.mistral.ai/resources/release-notes">发布状态</a> · <a href="https://docs.mistral.ai/models/mistral-medium-3-5-26-04">Medium 3.5</a> · <a href="https://docs.mistral.ai/models/mistral-small-4-0-26-03">Small 4</a></td></tr>
+    <tr><td><a href="https://docs.mistral.ai/resources/release-notes">发布状态</a> · <a href="https://docs.mistral.ai/models/mistral-large-3-25-12">Large 3</a> · <a href="https://docs.mistral.ai/models/mistral-medium-3-5-26-04">Medium 3.5</a> · <a href="https://docs.mistral.ai/models/mistral-small-4-0-26-03">Small 4</a></td></tr>
     <tr><td><a href="https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview">Mistral 5 Nano / Flash</a></td></tr>
   </tbody>
 </table>
 
-<small>查核日期 · 2026-12-20 UTC</small>
+<small>核查日期 · 2026-12-21 UTC</small>
 
 </details>
 
@@ -1326,7 +1333,7 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
     <tr><th scope="row">价格或授权</th><td>API：输入／cache hit／输出分别为 US$1.40／$0.26／$4.40，每百万 tokens</td></tr>
   </tbody>
   <tbody data-field="use">
-    <tr><th scope="row">适合做什么</th><td>可读文本、图片或文件，返回文本。适合多步工具任务或看着界面编程</td></tr>
+    <tr><th scope="row">适合做什么</th><td>可以读取文本、图片、视频和文件，用文字回答。适合看着界面写代码，或分几步使用工具。</td></tr>
   </tbody>
   <tbody data-field="limits">
     <tr><th scope="row">限制</th><td>推理始终开启。可下载的 GLM-5.3 权重另见官方模型卡</td></tr>
@@ -1338,7 +1345,7 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
 
 <p class="model-release-note">也可用 <a href="https://mistral.ai/news/glm-5-4/">Mistral Cloud</a> 的托管 API。Claude Code 的 Coding Plan 可用 <code>glm-5.4[1m]</code>，用量与 Model API 分开。 <a href="https://zcode.z.ai/en/docs/qa">ZCode FAQ</a></p>
 
-<small>核查日期 · 2026-12-11 UTC · 官方文档，未实测 API</small>
+<small>核查日期 · 2026-12-21 UTC</small>
 
 </details>
 
@@ -1393,7 +1400,7 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
     <tr><th scope="row">Context</th><td>200K（部分旧型号）</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="row">价格或授权</th><td>官方 repo 授权；当前 API 价格官方未公布</td></tr>
+    <tr><th scope="row">价格或授权</th><td>Yi 的代码和权重采用 Apache 2.0 许可。现行 API 价格未能核实。</td></tr>
   </tbody>
   <tbody data-field="use">
     <tr><th scope="row">适合做什么</th><td>重现已有 Yi 实验、自部署历史基线</td></tr>
@@ -1406,25 +1413,12 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
   </tbody>
 </table>
 
-</details>
-
-<details markdown="1">
-<summary>按任务找模型时要查什么？</summary>
-
-- **写代码或用工具**：先用自己的小题目比较 GPT-6.2 Sol、GPT-6.3 Astra 或 Gemini 4 Neon，确认模型支持需要的工具。
-- **长文档、图片或视频**：先查 Gemini Helium 或 Kimi K3.1 Pro 支持哪些输入，再用自己的资料试一次。
-- **中文文字任务**：可以用同一道题比较 DeepSeek V4.1 Flash 和 GLM-5.4 的答案，再看价格、输出上限和可用性。
-- **在固定选项中分类或评分**：Jev 1.14返回 Choice、Score 或 Noul 的概率结果。置信度低时请人或另一个模型复查。执行高风险动作前，先请人批准。
-- **离线或自己部署**：先确认 Llama 4、Qwen3-4B 或 Gemma 4 的许可和硬件要求，再测量实际速度。
+<small>核查日期 · 2026-12-21 UTC</small>
 
 </details>
 
-想让助手听你说话、直接用语音回答？先看[Gemini Live 1](https://aistudio.google.com/docs/changelog#12-16-2026) (`gemini-live-1`) · [Live 1 价格](https://aistudio.google.com/docs/pricing#gemini-live-1)。已有程序仍可用[Gemini 4 Live](https://aistudio.google.com/docs/models/gemini-4-live)。实时翻译另看[Gemini 4 Live Translate](https://aistudio.google.com/docs/models/gemini-4-live-translate)。
+**选读 · 让程序在几个答案中做选择**
 
-**API 与决策模型选读**：完成一般请求后，再按任务需求比较。
-
-- **Ultrafast（加价低延迟服务层）**：让 Astra／Sol 6.2 等支持的模型更快响应。先查 [官方指南](https://developers.openai.com/api/docs/guides/ultrafast-mode)与当期费率。
-- **持续推理（Persistent Reasoning）** · 先把一个任务交给 Astra 分步做，做完一步就看结果，再决定下一步。这是 API 的实验功能，单次推理时限最长 24 小时。先读[官方指南](https://developers.openai.com/api/docs/guides/persistent-reasoning)，再决定工具权限、费用和何时停下来请人确认。
 <!-- decision-electives:start -->
 - **Decisions API（判断接口，正式可用）**：让 `gpt-6-luna` 从固定答案中分类、评分或估计概率。每次请求最多 400 个问题，不会自己执行工具。一般未命中缓存输入为 US$0.10／百万 token，不收输出 token 费。缓存、长上下文与区域加价另查[官方指南](https://developers.openai.com/api/docs/guides/decisions)；这不是一般文字生成的价格。
 - **Clef（可自架的决策模型）**：把文字、图片与固定选项交给它，取回各答案的概率，不用它写文章。Cloudflare 的 27B 权重采用 Apache-2.0；它不是 Jev 的型号，也不是聊天模型。[官方模型卡](https://huggingface.co/Cloudflare/clef)的实测环境使用 H200，不能据此保证一般笔记本可跑。这里只提供选读，未实测本机执行。
@@ -1432,13 +1426,9 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
 两者的分数都不是行动许可。先用自己的案例检查错误，再由程序检查权限；不确定或高风险时交给人。
 <!-- decision-electives:end -->
 
-<small>Persistent Reasoning（持续推理）查核 · 2026-12-11 UTC</small>
-
-<small>GPT 选读核查 · 2026-10-15 UTC</small>
-
 <small>Decisions 与 Clef 选读核查 · 2026-10-23 UTC</small>
 
-<small>全表核查 · 2026-12-20 UTC</small>
+<small>模型表核查 · 2026-12-21 UTC</small>
 
 </details>
 
