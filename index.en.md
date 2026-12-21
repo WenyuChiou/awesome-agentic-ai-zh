@@ -20,22 +20,11 @@ hide:
 
 Learn to use an **AI Agent** or build your own with plain language and short exercises.
 
-See how others solve problems at work or at home with [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-projects) and [**free courses**](resources/courses.en.md).
-
-<div class="aaz-definition-anchor"><a id="-first-what-is-an-ai-agent"></a></div>
-
-## First: what is an AI Agent?
-
-An **AI Agent** works toward your goal in steps. It picks the next step and uses tools as needed. Each result tells it to keep going, try another approach or stop and ask you.
-
-Rain ruins your park plans. The agent can check museum hours and prices. Even with permission to buy tickets, it should ask you first.
-
-**New here?** [Meet AI agents in Stage 0](stages/00-foundations.en.md){ target="_self" }. Choose A for apps like [Meta Muse](https://muse.ai/) or B to design a workflow.
-
 <div class="aaz-start-actions" markdown="1">
 
-[A · Use an agent (no code)](branches/for-everyday-users.en.md#-first-exercise-turn-a-fictional-message-into-a-checkable-reminder){ .aaz-primary }
-[B · Build an agent (Stage 3)](stages/03-tool-use-and-hello-agent.en.md){ .aaz-build }
+[<span class="aaz-glyph aaz-glyph--setup" aria-hidden="true"></span><span class="aaz-choice"><strong>A · Use an agent</strong> <span class="aaz-choice-task">Turn a message into a reminder with no code.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](branches/for-everyday-users.en.md#-first-exercise-turn-a-fictional-message-into-a-checkable-reminder){ .aaz-primary }
+[<span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>B · Build an agent</strong> <span class="aaz-choice-task">Start at Stage 3 and teach it to use a tool.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](stages/03-tool-use-and-hello-agent.en.md){ .aaz-build }
+
 [View the map](#course-map)
 [Plan a lesson](resources/study-plan.en.md)
 
@@ -95,7 +84,25 @@ Stages 0–2 cover the basics. Choose A to practice in an app. Choose A1 to prac
 
 </div>
 
+[View the full illustration](resources/diagrams/banner.en.png)
+
+</div>
+
+<div class="aaz-definition-anchor"><a id="-first-what-is-an-ai-agent"></a></div>
+
+## First: what is an AI Agent?
+
+An **AI Agent** works toward your goal in steps. It picks the next step and uses tools as needed. Each result tells it to keep going, try another approach or stop and ask you.
+
+Rain ruins your park plans. The agent can check museum hours and prices. Even with permission to buy tickets, it should ask you first.
+
+**New here?** [Meet AI agents in Stage 0](stages/00-foundations.en.md){ target="_self" }. Choose A for apps like [Meta Muse](https://muse.ai/) or B to design a workflow.
+
 [Try a meal expense report](stages/00-foundations.en.md#expense-practice){ target="_self" }　Give the agent three meal costs. Check what you spent and what you can claim.
+
+<div class="aaz-next-steps" markdown="1">
+
+<div class="aaz-next-a" markdown="1">
 
 **An app is enough for Track A.** A friend says “Poster due by Friday.” [Check the draft reminder](branches/for-everyday-users.en.md#reminder-practice). Does it flag the missing time? Is it unsent?
 
@@ -103,17 +110,27 @@ Stages 0–2 cover the basics. Choose A to practice in an app. Choose A1 to prac
 
 Want to edit one line and undo it? [Practice on a copy in A1](tracks/cli/A1-cli-intro.en.md) in a desktop app, editor or terminal.
 
-**New to coding?** [Meet the tools](resources/first-python.en.md#developer-tools){ target="_self" }, then [run the Python example](resources/first-python.en.md#first-local-exercise){ target="_self" }.
-
-**Choose one track for your capstone.**
-
 [Track A · Use an assistant to compare quotes](CAPSTONE.en.md#track-a-project) after checking a reminder in the app. For the terminal path, pass the shared foundations, A1, A2, core Stage 5 and A3 checks first. Stage 8 is optional.
+
+</div>
+
+<div class="aaz-next-b" markdown="1">
+
+**New to coding?** [Meet the tools](resources/first-python.en.md#developer-tools){ target="_self" }, then [run the Python example](resources/first-python.en.md#first-local-exercise){ target="_self" }.
 
 [Track B · Build a quote comparison tool](CAPSTONE.en.md#track-b-project) after the core lessons from Stage 0 through Stage 8. Stage 7.5 is optional.
 
-[View the full illustration](resources/diagrams/banner.en.png)
+</div>
 
 </div>
+
+**Choose one track for your capstone.**
+
+## Learning resources
+
+See how others solve problems at work or at home with [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-projects) and [**free courses**](resources/courses.en.md).
+
+Read the learning goal. Try the example. Change one thing and try again. Look up unfamiliar terms in the [glossary](resources/glossary.en.md).
 
 <a id="role-exercises"></a>
 
@@ -218,12 +235,6 @@ Learn to check information before connecting tools. Both tracks use Stage 5. On 
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 </ul>
-
-## Learning resources
-
-Read the learning goal. Try the example. Change one thing and try again.
-
-Look up a term in the [glossary](resources/glossary.en.md), explore [open-source projects in Stage 4](stages/04-agent-frameworks.en.md#-curated-projects) or try a [free course](resources/courses.en.md).
 
 ## AI tools and model providers
 

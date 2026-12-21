@@ -396,6 +396,27 @@ def test_diagram_caption_uses_rendered_fallback_locale(page_url: str, label: str
     assert label in rendered
 
 
+@pytest.mark.parametrize(
+    ("stem", "suffix", "title", "subtitle"),
+    [
+        ("stages/07-multi-agent-production", "", "Stage 7 — Agent 上線工程：可測、可看", "可測、可看"),
+        ("stages/07.5-advanced-agentic-concepts", ".zh-Hans", "Stage 7.5 — 进阶选择：看证据", "看证据"),
+        ("stages/08-agent-interfaces", ".en", "Stage 8 — Agent Interfaces: Browser Use", "Browser Use"),
+        ("tracks/cli/A2-cli-workflow", ".en", "A2 — Reuse a rule", None),
+    ],
+)
+def test_chapter_heading_keeps_words_and_permalink(stem, suffix, title, subtitle):
+    from xml.etree import ElementTree
+
+    page = SimpleNamespace(url=f"{stem}/", file=SimpleNamespace(src_path=f"{stem}{suffix}.md"))
+    html = f'<h1 id="lesson">{title}<a class="headerlink" href="#lesson">¶</a></h1>'
+    root = ElementTree.fromstring(hooks.on_page_content(html, page=page, config=None, files=None))
+    assert root.get("id") == "lesson" and root.find("a").get("href") == "#lesson"
+    assert "".join(root.itertext()) == title + "¶"
+    assert root.findtext('span[@class="aaz-chapter-number"]') == title.split(" — ")[0]
+    assert root.findtext('span[@class="aaz-chapter-subtitle"]') == subtitle
+
+
 @pytest.mark.parametrize("suffix", ("", ".en", ".zh-Hans"))
 @pytest.mark.parametrize(
     ("stem", "icon"),

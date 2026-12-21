@@ -754,6 +754,22 @@ def _quick_guide(content: str, *, locale: str, page_url: str) -> str:
     return f"{intro}\n{panel}\n{content[opening.end():]}"
 
 
+def _chapter_title(match: re.Match) -> str:
+    """Separate the chapter number and subtitle without changing the heading anchor."""
+    opening, number, title = match.groups()
+    parts = re.split(r"(：|: )", title, maxsplit=1)
+    heading = (
+        f'{opening}<span class="aaz-chapter-number">{number}</span>'
+        f'<span class="aaz-title-separator"> — </span>{parts[0]}'
+    )
+    if len(parts) == 3:
+        heading += (
+            f'<span class="aaz-title-separator">{parts[1]}</span>'
+            f'<span class="aaz-chapter-subtitle">{parts[2]}</span>'
+        )
+    return heading
+
+
 def on_page_content(html: str, *, page, config, files) -> str:
     from mkdocs.utils import get_relative_url
 
@@ -788,6 +804,14 @@ def on_page_content(html: str, *, page, config, files) -> str:
             )
         if stem == _STAGE_5:
             html = _stage_5_cover(html, locale=locale, page_url=page.url)
+        elif stem.startswith(("stages/", "tracks/cli/")):
+            # Leave headings with inline markup alone. Material owns their permalink.
+            html = re.sub(
+                r'(<h1\b[^>]*>)(Stage \d+(?:\.\d+)?|A[1-3]) — ([^<]+)(?=<a class="headerlink"|</h1>)',
+                _chapter_title,
+                html,
+                count=1,
+            )
         icon = _PAGE_TITLE_ICONS.get(stem)
         if icon:
             badge = f'<span class="aaz-glyph aaz-title-glyph aaz-glyph--{icon}" aria-hidden="true"></span>'

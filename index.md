@@ -20,22 +20,11 @@ hide:
 
 每章先用白話解釋一個觀念，再帶你動手練習。你可以從使用現成的 **AI Agent** 開始，也可以一步步學會自己做。
 
-這裡也整理了[**開源專案**](stages/04-agent-frameworks.md#-精選-projects)和[**免費課程**](resources/courses.md)，讓你參考別人的做法，解決工作或生活中遇到的問題。
-
-<div class="aaz-definition-anchor"><a id="-先懂一件事ai-agent-是什麼"></a></div>
-
-## 先懂一件事：AI Agent 是什麼？
-
-**AI Agent**（AI 代理人）是能一步步幫你完成任務的 AI 助手。你說明目標，它會判斷下一步，需要時會用工具。看過結果，再決定要繼續、換個做法，還是停下來問你。
-
-下雨了，你想把逛公園改成逛博物館。助手可以查哪幾間有開、票價多少。就算有購票權限，也得先問你要不要買票。
-
-**第一次接觸？** [從 Stage 0 認識 AI 代理人](stages/00-foundations.md){ target="_self" }。想用 [Meta Muse](https://muse.ai/) 這類 App，選 A。想自己設計工作流程，選 B。
-
 <div class="aaz-start-actions" markdown="1">
 
-[A · 用現成的助手（免寫程式）](branches/for-everyday-users.md#-第一個練習把虛構訊息變成可核對的提醒){ .aaz-primary }
-[B · 自己做助手（Stage 3）](stages/03-tool-use-and-hello-agent.md){ .aaz-build }
+[<span class="aaz-glyph aaz-glyph--setup" aria-hidden="true"></span><span class="aaz-choice"><strong>A · 用現成的助手</strong> <span class="aaz-choice-task">把一則訊息變成提醒，免寫程式。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](branches/for-everyday-users.md#-第一個練習把虛構訊息變成可核對的提醒){ .aaz-primary }
+[<span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>B · 自己打造助手</strong> <span class="aaz-choice-task">從 Stage 3 開始，教它使用工具。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](stages/03-tool-use-and-hello-agent.md){ .aaz-build }
+
 [看課程地圖](#course-map)
 [排學習計畫](resources/study-plan.md)
 
@@ -97,7 +86,25 @@ Stage 0–2 是共用基礎。點 A 就能用 App 練習，想練習改檔，再
 
 </div>
 
+[看完整插圖](resources/diagrams/banner.png)
+
+</div>
+
+<div class="aaz-definition-anchor"><a id="-先懂一件事ai-agent-是什麼"></a></div>
+
+## 先懂一件事：AI Agent 是什麼？
+
+**AI Agent**（AI 代理人）是能一步步幫你完成任務的 AI 助手。你說明目標，它會判斷下一步，需要時會用工具。看過結果，再決定要繼續、換個做法，還是停下來問你。
+
+下雨了，你想把逛公園改成逛博物館。助手可以查哪幾間有開、票價多少。就算有購票權限，也得先問你要不要買票。
+
+**第一次接觸？** [從 Stage 0 認識 AI 代理人](stages/00-foundations.md){ target="_self" }。想用 [Meta Muse](https://muse.ai/) 這類 App，選 A。想自己設計工作流程，選 B。
+
 [試一次餐費報帳](stages/00-foundations.md#expense-practice){ target="_self" }　用三筆餐費，請助手分開算出花了多少、能報多少。
+
+<div class="aaz-next-steps" markdown="1">
+
+<div class="aaz-next-a" markdown="1">
 
 **只用 App，也可以走完路線 A。** 朋友說「星期五前交海報」，沒說幾點。先[核對提醒草稿](branches/for-everyday-users.md#reminder-practice)，看時間有沒有標成「待確認」，再確認訊息還沒送出。
 
@@ -105,17 +112,27 @@ Stage 0–2 是共用基礎。點 A 就能用 App 練習，想練習改檔，再
 
 想試著改一行再還原？[到 A1 用副本練習](tracks/cli/A1-cli-intro.md)。桌面程式、編輯器或終端機都可以。
 
-**想自己寫程式？** 先看[開發前準備](resources/first-python.md#developer-tools){ target="_self" }，再[用 Python 跑一次範例](resources/first-python.md#first-local-exercise){ target="_self" }。
-
-**結業專題選一條路線就好。**
-
 [Track A · 用助手整理報價](CAPSTONE.md#track-a-project)　用 App 做完提醒練習，就能開始。用終端機則先通過共用基礎、A1、A2、Stage 5 核心和 A3 的自評。Stage 8 選修。
+
+</div>
+
+<div class="aaz-next-b" markdown="1">
+
+**想自己寫程式？** 先看[開發前準備](resources/first-python.md#developer-tools){ target="_self" }，再[用 Python 跑一次範例](resources/first-python.md#first-local-exercise){ target="_self" }。
 
 [Track B · 做一個比價工具](CAPSTONE.md#track-b-project)　完成 Stage 0–8 主線就可以開始。Stage 7.5 選修。
 
-[看完整插圖](resources/diagrams/banner.png)
+</div>
 
 </div>
+
+**結業專題選一條路線就好。**
+
+## 常用學習資源
+
+這裡也整理了[**開源專案**](stages/04-agent-frameworks.md#-精選-projects)和[**免費課程**](resources/courses.md)，讓你參考別人的做法，解決工作或生活中遇到的問題。
+
+先看學習目標，跟著範例做一次。接著只改一個地方再試，看看結果有什麼不同。遇到不懂的詞，就查[核心名詞](resources/glossary.md)。
 
 <a id="role-exercises"></a>
 
@@ -220,12 +237,6 @@ Stage 0–2 是共用基礎。點 A 就能用 App 練習，想練習改檔，再
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 </ul>
-
-## 常用學習資源
-
-先看學習目標，跟著範例做一次。接著只改一個地方再試，看看結果有什麼不同。
-
-查[核心名詞](resources/glossary.md)、讀 [Stage 4 的開源專案](stages/04-agent-frameworks.md#-精選-projects)，或從[免費課程](resources/courses.md)挑一門跟著做。
 
 ## 認識這些 AI 工具與模型
 
