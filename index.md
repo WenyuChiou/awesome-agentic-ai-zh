@@ -28,7 +28,7 @@ hide:
 
 **AI Agent**（AI 代理人）是能一步步幫你完成任務的 AI 助手。你說明目標，它會判斷下一步，需要時會用工具。看過結果，再決定要繼續、換個做法，還是停下來問你。
 
-例如，你請它找時間開會。如果你只給它讀取行事曆的權限，它就只能列出空檔，還不能寄出邀請。
+下雨了，你想把逛公園改成逛博物館。助手可以查哪幾間有開、票價多少。就算有購票權限，也得先問你要不要買票。
 
 **第一次接觸？** [從 Stage 0 認識 AI 代理人](stages/00-foundations.md){ target="_self" }。想用 [Meta Muse](https://muse.ai/) 這類 App，選 A。想自己設計工作流程，選 B。
 
@@ -161,19 +161,19 @@ Stage 0–2 是共用基礎。點 A 就能用 App 練習，A1–A3 是終端機�
 <li><a href="stages/00-foundations.md" target="_self" class="aaz-route-link">
     <span class="aaz-route-label">Stage 0</span>
     <span class="aaz-route-title">認識 AI 代理人</span>
-    <span class="aaz-route-result">個人 AI 代理人也是 AI Agent 嗎？ 認識常見用途，看看模型和工具怎麼一起完成任務。</span>
+    <span class="aaz-route-result">個人 AI 代理人也是 AI Agent 嗎？ 看看它怎麼改行程，什麼事該先問你。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/01-llm-basics.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 1</span>
     <span class="aaz-route-title">認識語言模型</span>
-    <span class="aaz-route-result">AI 代理人的「大腦」是什麼？ 看語言模型怎麼讀留言，分辨哪些事還得問本人。</span>
+    <span class="aaz-route-result">AI 代理人的「大腦」是什麼？ 看語言模型怎麼回答，哪些資訊得另外查。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/02-prompt-engineering.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 2</span>
     <span class="aaz-route-title">提示詞設計</span>
-    <span class="aaz-route-result">怎麼說，助手才知道我要什麼？ 請助手寫一句話問小安能不能開會。說清楚要用的資料和回覆方式。</span>
+    <span class="aaz-route-result">怎麼說，助手才知道我要什麼？ 用東京行程練習寫提示詞，檢查每天安排得會不會太趕。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 

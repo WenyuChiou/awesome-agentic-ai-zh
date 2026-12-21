@@ -28,7 +28,7 @@ See how others solve problems at work or at home with [**open-source projects**]
 
 An **AI Agent** works toward your goal in steps. It picks the next step and uses tools as needed. Each result tells it to keep going, try another approach or stop and ask you.
 
-Ask it to find a meeting time. With read-only permission for your calendar, it can list openings but can’t send invitations.
+Rain ruins your park plans. The agent can check museum hours and prices. Even with permission to buy tickets, it should ask you first.
 
 **New here?** [Meet AI agents in Stage 0](stages/00-foundations.en.md){ target="_self" }. Choose A for apps like [Meta Muse](https://muse.ai/) or B to design a workflow.
 
@@ -159,19 +159,19 @@ Learn to check information before connecting tools. Both tracks use Stage 5. On 
 <li><a href="stages/00-foundations.en.md" target="_self" class="aaz-route-link">
     <span class="aaz-route-label">Stage 0</span>
     <span class="aaz-route-title">Meet AI agents</span>
-    <span class="aaz-route-result">Is a personal agent an AI agent? Explore common uses and see how models and tools work together.</span>
+    <span class="aaz-route-result">Is a personal agent an AI agent? See how it adjusts a trip and when it should ask you first.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/01-llm-basics.en.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 1</span>
     <span class="aaz-route-title">Language models</span>
-    <span class="aaz-route-result">What’s the “brain” of an AI agent? See what a model can learn from messages and what it still needs to ask.</span>
+    <span class="aaz-route-result">What’s the “brain” of an AI agent? Learn how a model answers and which facts need checking.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/02-prompt-engineering.en.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 2</span>
     <span class="aaz-route-title">Writing prompts</span>
-    <span class="aaz-route-result">How do I explain what I need? Ask for a one-line draft about the meeting. Specify what to use and how to reply.</span>
+    <span class="aaz-route-result">How do I explain what I need? Write a prompt for a trip to Tokyo. Check whether the itinerary fits your pace.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 

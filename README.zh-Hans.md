@@ -33,7 +33,7 @@
 
 **AI Agent**（AI 智能体）是能一步步帮你完成任务的 AI 助手。你说明目标，它会判断下一步，需要时会用工具。看过结果，再决定要继续、换个做法，还是停下来问你。
 
-比如，你请它找个时间开会。如果你只给它读取日历的权限，它就只能列出空闲时段，还不能发送邀请。
+下雨了，你想把逛公园改成参观博物馆。助手可以查哪几家开放、票价多少。即使有购票权限，也得先问你要不要买票。
 
 <a id="-现在就开始"></a>
 ## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" alt=""> 我该从哪里开始？
@@ -60,9 +60,9 @@
 <table align="center">
 <thead><tr><th scope="col" width="31%">章节</th><th scope="col">这章学什么</th></tr></thead>
 <tbody>
-<tr><td><strong>0</strong> · <a href="stages/00-foundations.zh-Hans.md">认识 AI 智能体</a></td><td><strong>个人 AI 智能体也是 AI Agent 吗？</strong><br>了解常见用途，看看模型和工具怎么一起完成任务。</td></tr>
-<tr><td><strong>1</strong> · <a href="stages/01-llm-basics.zh-Hans.md">认识语言模型</a></td><td><strong>AI 智能体的“大脑”是什么？</strong><br>看语言模型怎么读留言，分辨哪些事还得问本人。</td></tr>
-<tr><td><strong>2</strong> · <a href="stages/02-prompt-engineering.zh-Hans.md">提示词设计</a></td><td><strong>怎么说，助手才知道我要什么？</strong><br>请助手写一句话问小安能不能开会。说清楚要用的信息和回复方式。</td></tr>
+<tr><td><strong>0</strong> · <a href="stages/00-foundations.zh-Hans.md">认识 AI 智能体</a></td><td><strong>个人 AI 智能体也是 AI Agent 吗？</strong><br>看看它怎么调整行程，什么事该先问你。</td></tr>
+<tr><td><strong>1</strong> · <a href="stages/01-llm-basics.zh-Hans.md">认识语言模型</a></td><td><strong>AI 智能体的“大脑”是什么？</strong><br>看看语言模型如何回答，哪些信息需要另外查。</td></tr>
+<tr><td><strong>2</strong> · <a href="stages/02-prompt-engineering.zh-Hans.md">提示词设计</a></td><td><strong>怎么说，助手才知道我要什么？</strong><br>用东京行程练习写提示词，检查每天的安排会不会太赶。</td></tr>
 </tbody>
 </table>
 </div>

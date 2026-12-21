@@ -31,7 +31,7 @@ See how others solve problems at work or at home with [**open-source projects**]
 ## <img class="course-symbol" src="resources/ui/course/model.webp" width="28" height="28" alt=""> What is an AI agent?
 An **AI Agent** works toward your goal in steps. It picks the next step and uses tools as needed. Each result tells it to keep going, try another approach or stop and ask you.
 
-Ask it to find a meeting time. With read-only permission for your calendar, it can list openings but can’t send invitations.
+Rain ruins your park plans. The agent can check museum hours and prices. Even with permission to buy tickets, it should ask you first.
 
 <a id="-start-now"></a>
 ## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" alt=""> Where should I start?
@@ -58,9 +58,9 @@ Skip what you know. [Pick a task by role](#choose-an-exercise-for-work-or-home) 
 <table align="center">
 <thead><tr><th scope="col" width="31%">Lesson</th><th scope="col">What you’ll learn</th></tr></thead>
 <tbody>
-<tr><td><strong>0</strong> · <a href="stages/00-foundations.en.md">Meet AI agents</a></td><td><strong>Is a personal agent an AI agent?</strong><br>Explore common uses and see how models and tools work together.</td></tr>
-<tr><td><strong>1</strong> · <a href="stages/01-llm-basics.en.md">Language models</a></td><td><strong>What’s the “brain” of an AI agent?</strong><br>See what a model can learn from messages and what it still needs to ask.</td></tr>
-<tr><td><strong>2</strong> · <a href="stages/02-prompt-engineering.en.md">Writing prompts</a></td><td><strong>How do I explain what I need?</strong><br>Ask for a one-line draft about the meeting. Specify what to use and how to reply.</td></tr>
+<tr><td><strong>0</strong> · <a href="stages/00-foundations.en.md">Meet AI agents</a></td><td><strong>Is a personal agent an AI agent?</strong><br>See how it adjusts a trip and when it should ask you first.</td></tr>
+<tr><td><strong>1</strong> · <a href="stages/01-llm-basics.en.md">Language models</a></td><td><strong>What’s the “brain” of an AI agent?</strong><br>Learn how a model answers and which facts need checking.</td></tr>
+<tr><td><strong>2</strong> · <a href="stages/02-prompt-engineering.en.md">Writing prompts</a></td><td><strong>How do I explain what I need?</strong><br>Write a prompt for a trip to Tokyo. Check whether the itinerary fits your pace.</td></tr>
 </tbody>
 </table>
 </div>

@@ -890,6 +890,21 @@ def test_optional_guides_explain_terms_before_their_figure_and_practice(suffix):
     assert "**" not in "".join(rendered.text)
 
 
+@pytest.mark.parametrize("suffix,city", [("", "東京"), (".en", "Tokyo"), (".zh-Hans", "东京")])
+def test_trip_continues_across_the_shared_foundation(suffix: str, city: str) -> None:
+    for stem in ("README", "index", "PROGRESS", "stages/00-foundations",
+                 "stages/01-llm-basics", "stages/02-prompt-engineering"):
+        text = read(locale_path(stem, suffix))
+        assert city in re.sub(r"<details\\b[^>]*>.*?</details>", "", text, flags=re.S), stem
+    entry = read(locale_path("tracks/cli/A1-cli-intro", suffix)).split("## ", 1)[0]
+    poster, old_meeting = {
+        "": ("海報草稿", "答應開會"),
+        ".en": ("poster draft", "about a meeting"),
+        ".zh-Hans": ("海报草稿", "答应开会"),
+    }[suffix]
+    assert poster in entry and old_meeting not in entry
+
+
 @pytest.mark.parametrize("suffix", ["", ".en", ".zh-Hans"])
 def test_beginner_routes_are_visible_without_opening_code_samples(suffix: str) -> None:
     def visible(stem: str) -> str:
@@ -905,6 +920,8 @@ def test_beginner_routes_are_visible_without_opening_code_samples(suffix: str) -
     assert f"../resources/study-plan{suffix}.md" in basics
 
     prompts = visible("02-prompt-engineering")
+    assert 'href="#tokyo-practice" target="_self"' in prompts
+    assert prompts.count('id="tokyo-practice"') == 1
     finish = prompts.rsplit("## ✅", 1)[1]
     for destination in (
         f"../branches/for-everyday-users{suffix}.md#agent-permissions",
@@ -920,12 +937,20 @@ def test_beginner_routes_are_visible_without_opening_code_samples(suffix: str) -
     assert "`$0.10`" in exercises[-1]
 
 
+@pytest.mark.parametrize("suffix", ["", ".en", ".zh-Hans"])
+def test_stage1_optional_checks_are_a_separate_list(suffix: str) -> None:
+    section = read(locale_path("stages/01-llm-basics", suffix)).rsplit("\n## ", 1)[1]
+    groups = [block for block in section.split("\n\n") if block.startswith("- [ ] ")]
+    assert [len(group.splitlines()) for group in groups] == [4, 2]
+    assert all(line.startswith("- [ ] ") for group in groups for line in group.splitlines())
+
+
 @pytest.mark.parametrize("suffix", ["", ".zh-Hans"])
-def test_stage1_goal_separates_bold_terms_from_following_words(suffix: str) -> None:
-    source = read(locale_path("stages/01-llm-basics", suffix))
-    goals = source.split("## 📌", 1)[1].split("\n## ", 1)[0]
-    # In GitHub Markdown a closing ** after punctuation cannot touch the next word.
-    assert not re.search(r"）\*\*(?=\w)", goals)
+@pytest.mark.parametrize("stem", ["00-foundations", "01-llm-basics", "02-prompt-engineering"])
+def test_intro_chapters_separate_bold_terms_from_following_words(stem: str, suffix: str) -> None:
+    source = read(locale_path(f"stages/{stem}", suffix))
+    # GitHub leaves ** visible when a closing parenthesis touches the next word.
+    assert not re.search(r"）\*\*(?=\w)", source)
 
 
 @pytest.mark.parametrize("suffix", ["", ".en", ".zh-Hans"])

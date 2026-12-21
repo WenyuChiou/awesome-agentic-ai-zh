@@ -590,7 +590,7 @@ pages:
       en: stages/01-llm-basics.en.md
       zh-Hans: stages/01-llm-basics.zh-Hans.md
     max_visible_chars:
-      # Reviewed meeting example, comparison and stand-alone inference prompt.
+      # Rainy trip, next-token example, six core terms and a direct Stage 2 link.
       # Preserve the English reading limit. Advanced training methods stay optional.
       zh-TW: 9123
       en: 14781
@@ -599,14 +599,14 @@ pages:
     required_visible_sections:
       core-terms:
         zh-TW:
-          heading: "三個核心詞"
-          anchor: 三個核心詞
+          heading: "先認識六個核心詞"
+          anchor: 先認識六個核心詞
         en:
-          heading: "Three Core Terms"
-          anchor: three-core-terms
+          heading: "Six Core Terms"
+          anchor: six-core-terms
         zh-Hans:
-          heading: "三个核心词"
-          anchor: 三个核心词
+          heading: "先认识六个核心词"
+          anchor: 先认识六个核心词
       model-lifecycle:
         zh-TW:
           heading: "模型怎麼學會？"
@@ -688,6 +688,10 @@ pages:
           zh-TW: {term: Token, label: "Token（詞元）"}
           en: {term: Token, label: Token}
           zh-Hans: {term: Token, label: "Token（词元）"}
+        - id: context
+          zh-TW: {term: Context, label: "Context（上下文）"}
+          en: {term: Context, label: Context}
+          zh-Hans: {term: Context, label: "Context（上下文）"}
         - id: context-window
           zh-TW: {term: Context Window, label: "Context Window（上下文視窗）"}
           en: {term: Context Window, label: Context Window}
@@ -696,6 +700,14 @@ pages:
           zh-TW: {term: Temperature, label: "Temperature（溫度）"}
           en: {term: Temperature, label: Temperature}
           zh-Hans: {term: Temperature, label: "Temperature（温度）"}
+        - id: top-k
+          zh-TW: {term: Top-K, label: Top-K}
+          en: {term: Top-K, label: Top-K}
+          zh-Hans: {term: Top-K, label: Top-K}
+        - id: top-p
+          zh-TW: {term: Top-P, label: Top-P}
+          en: {term: Top-P, label: Top-P}
+          zh-Hans: {term: Top-P, label: Top-P}
     resource_group_rowspans: [4, 4, 2, 4, 3]
     parity:
       ordered_external_urls: true
@@ -819,9 +831,9 @@ pages:
       min_definition_chars: 20
       terms:
         - id: prompt
-          zh-TW: {term: Prompt, label: "Prompt（提示）"}
+          zh-TW: {term: Prompt, label: "Prompt（提示詞）"}
           en: {term: Prompt, label: Prompt}
-          zh-Hans: {term: Prompt, label: "Prompt（提示）"}
+          zh-Hans: {term: Prompt, label: "Prompt（提示词）"}
         - id: instruction
           zh-TW: {term: Instruction, label: "Instruction（指令）"}
           en: {term: Instruction, label: Instruction}

@@ -4,249 +4,144 @@
 
 > [繁體中文](./01-llm-basics.md) | [English](./01-llm-basics.en.md) | **简体中文**
 
-Stage 0 把 **语言模型（Language Model）** 比作 AI 智能体的大脑。你贴上一段对话，模型会读懂你的问题，一小段一小段写出回答。
+你可以把语言模型想成 AI 智能体的“大脑”。像 ChatGPT、Claude 和 Gemini 这些助手，背后用的就是 **大型语言模型（Large Language Model，LLM）**。
 
-小安、小美和小文想约个时间开会，群里只有两个人回复。光看这些消息，助手能看出谁有空、还得问谁吗？
+你问它“东京下雨了，出门要带什么？”它可能会建议你带伞。这个答案是怎么来的？
 
 <!-- freshness: canonical=stages/01-llm-basics.md; verified_on=2026-12-20; scope=models,pricing,availability,deprecations,model-lifecycle; max_age_days=90 -->
 
 ## 📌 学习目标
 
-- 用自己的话说出语言模型怎么生成回答。
-- 对照原文，检查 AI 的回答有没有依据。
-- 说明模型一次能读多少文字，以及同一个问题为什么可能有不同的答案。
-- 说出光看消息能知道什么，查了日历又能多知道什么。
-- 按需选择合适的模型。
+- 用自己的话说明，模型怎么接着写出一句话。
+- 分清楚模型能参考哪些数据，一次能处理多少内容。
+- 看出哪些信息还要另外查证。
+- 知道什么时候用云端模型，什么时候考虑在自己的电脑上运行。
 
 <a id="语言模型怎样回答" name="user-content-语言模型怎样回答"></a>
+<a id="动手试一试" name="user-content-动手试一试"></a>
+<a id="同样是周二下午有什么区别" name="user-content-同样是周二下午有什么区别"></a>
+<a id="模型回答时能参考哪些信息" name="user-content-模型回答时能参考哪些信息"></a>
 
-## 动手试一试
+### “今天出门记得带……”
 
-打开你常用的助手，比如 ChatGPT、Claude 或 Gemini。这些助手用的是 **大语言模型**，英文是 **Large Language Model（LLM）**。粘贴下面的消息，看看它怎么回答。
+光看这半句话，你可能想到钥匙、手机或钱包。前面多了一句“东京今天会下雨”，你是不是更容易想到雨伞？
 
-```text
-小安、小美和小文想开会。
+模型生成文字也有点像接话。文本会先分成一小段一小段，每一段叫作**词元（Token）**。模型根据前面的内容，估计下一个词元有哪些可能、各有多大概率。系统选出一个，接到原来的文本后面，再继续选下一个。
 
-小安：我周二下午有空。
-小美：周二下午可以，
-周三上午也行。
+<a id="三个核心词" name="user-content-三个核心词"></a>
+<a id="1-token词元" name="user-content-1-token词元"></a>
+<a id="2-context-window上下文窗口" name="user-content-2-context-window上下文窗口"></a>
+<a id="3-temperature温度" name="user-content-3-temperature温度"></a>
 
-三个人什么时候都有空？
-```
+## 先认识六个核心词
 
-- **如果它说还得问小文**，就跳到下面小文的回复。
-- **如果它说三个人周二下午都有空**，先追问一句。
+整理餐费时，光看“改成 130 元”，很难知道要改哪一笔。如果前面还有“午餐记错了”，意思就清楚多了。
 
-```text
-请对照我刚发的消息。
-哪一句提到小文有空？
-```
+<div class="reader-core-terms" role="region" tabindex="0" aria-label="语言模型的六个核心词">
+<table align="center">
+  <thead><tr><th scope="col">先看什么？</th><th scope="col">正式核心词</th><th scope="col">白话说法</th><th scope="col">这次有什么用？</th></tr></thead>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">能参考哪些内容？</th><td><strong>Token（词元）</strong></td><td>模型处理文本的小单位。</td><td>一个字可能拆成几个词元，几个字也可能合成一个词元。</td></tr>
+    <tr><td><strong>Context（上下文）</strong></td><td>这次回答时，模型能参考的内容。</td><td>从“午餐记错了”看出要改哪一笔。</td></tr>
+    <tr><td><strong>Context Window（上下文窗口）</strong></td><td>一次容得下多少词元，就像桌面能摊开多少份材料。</td><td>提问、数据和回答都要占空间。</td></tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">下一段文本怎么选？</th><td><strong>Temperature（温度）</strong></td><td>调低时，概率高的词元更容易被选中。</td><td>调高时，其他说法也比较容易出现。</td></tr>
+    <tr><td><strong>Top-K</strong></td><td>只留下概率最高的 K 个候选词元。</td><td>如果 K 是 3，这一步就从前三个里选一个。</td></tr>
+    <tr><td><strong>Top-P</strong></td><td>从概率最高的词元开始，累加到指定的比例。</td><td>假设只有三个选项，概率是 60%、30%、10%。P 设为 0.9，前两个加起来正好是 90%，就留下这两个。</td></tr>
+  </tbody>
+</table>
+</div>
 
-接着，在**同一个对话**里粘贴小文的消息。
+用一般的聊天助手，通常不用自己调这些设置。就算把温度调得很低，模型也不会因此知道美术馆今天有没有开。
 
-```text
-小文：我周二下午也有空。
+### 说得像真的一样，就能放心照做吗？
 
-现在能确定开会时间了吗？
-```
+“这家美术馆每天早上九点开门”听起来很合理。要是官网明明写着今天休馆，照着这个答案走，就会白跑一趟。
 
-### 同样是“周二下午”，有什么区别？
+模型有时会编出听起来很可信的内容。这种现象叫**幻觉（Hallucination）**。碰到票价、营业时间，先看信息来自哪里，再对照你要去的日期。
 
-| 对照消息 | 小文回复前 | 小文回复后 |
-|---|---|---|
-| 谁说周二下午有空？ | 小安、小美 | 小安、小美、小文 |
-| 能确定三个人都有空吗？ | 还不能，小文没回复 | 可以 |
+### 云端和本地怎么选？
 
-小文回复前，周二下午只是个提议。等他也说有空，才确定三个人都能来。
+- **云端模型**在服务商的电脑上运行。只想安排一次旅行，用平常的助手就能开始。
+- **本地模型**在自己的设备上运行。想离线使用，可以先确认电脑跑不跑得动。查最新的开馆公告仍然要联网。
 
-### 模型回答时，能参考哪些信息？
+想比较型号、用量或费率时，再[查模型规格](#user-content-model-reference)。
 
-模型回答时能参考的信息叫作**上下文（Context）**，比如这三条消息。
+**执行前先确认权限**。模型可以建议你改去博物馆。要替你买票，助手还得有购票权限，也要先问过你。
 
-## 三个核心词
+## 📚 必修阅读
 
-### 1. **Token（词元）**
+先看前两份，了解模型怎么学、文本怎么切成词元。其余资料等到选模型或做练习时再查。
 
-“周二下午”四个字，算四个词元吗？
+1. [OpenAI：模型怎么学](https://openai.com/policies/how-chatgpt-and-our-foundation-models-are-developed/) — 训练数据怎么影响模型？
+2. [Hugging Face 分词教学](https://huggingface.co/learn/llm-course/chapter6/1) — 看文本怎么切成词元。
+3. [Google：调整语言模型](https://developers.google.com/machine-learning/crash-course/llm/tuning) — 改提示词、微调和蒸馏有什么差别？
+4. [Anthropic：Claude 模型总览](https://platform.claude.com/docs/en/models/overview) — 一次能读多少？怎么算钱？
+5. [OpenAI 模型文档](https://developers.openai.com/api/docs/models) — 查型号和费率。
+6. [Google Gemini 模型文档](https://ai.google.dev/gemini-api/docs/models) — 看哪些版本还在预览，以及一次能读多少。
+7. [Ollama 官网](https://ollama.com) — 安装并启动本地服务。
 
-不一定。**分词工具（Tokenizer）** 把文字分成小段，每段就是一个词元。分法因模型而异。模型逐个词元作答。练习 2 会教你查提问和回答的词元数。
-
-### 2. **Context Window（上下文窗口）**
-
-一个月的消息放得下吗？
-
-上下文窗口的大小决定模型一次能处理多少词元。指令、消息和回答共用空间。只发相关消息，给回答留点空间。回答另有长度上限。
-
-### 3. **Temperature（温度）**
-
-同一题，为什么说法会变？
-
-温度影响模型怎么选下一个词元。调低时，模型更常选它认为最可能的写法。调高时，其他说法更容易出现。
-
-复制这段话，开两个新对话各粘贴一次。
-
-```text
-小安：周二下午有空。
-小美：周二下午可以，
-周三上午也行。
-小文：周二下午也可以。
-
-三个人什么时候都有空？
-请用一句话回答。
-如果还不能确定，
-请说还得问谁。
-```
-
-两次都应该答“周二下午”。温度相同，说法也可能不同。
-
-试着删掉小文那句。就算把温度调到最低，模型也无从知道他哪天有空。
+助手查对了开馆时间，却一天排了四个景点。明明说好“不要太赶”，怎么还是这么赶？到 [Stage 2 练习写提示词](02-prompt-engineering.zh-Hans.md)，把想法说得更具体。
 
 <a id="模型如何从数据走到-agent" name="user-content-模型如何从数据走到-agent"></a>
+<a id="我周二下午有怎么接" name="user-content-我周二下午有怎么接"></a>
+<a id="会接话就能回答你的问题吗" name="user-content-会接话就能回答你的问题吗"></a>
+<a id="那周二下午这个答案从哪里来" name="user-content-那周二下午这个答案从哪里来"></a>
+<a id="如果小文改口了呢" name="user-content-如果小文改口了呢"></a>
+<a id="怎么教模型先问清楚" name="user-content-怎么教模型先问清楚"></a>
+<a id="agent-怎样帮我做事" name="user-content-agent-怎样帮我做事"></a>
 
 ## 模型怎样学会？
 
-刚才模型回答“周二下午”。它早就知道大家的日程，还是看了留言才知道？
+**训练**时，模型从例子中学习。用学到的东西回答你这次的问题，叫作**推理（Inference）**。
 
-### “我周二下午有……”怎么接？
+<details markdown="1" class="model-training-options">
+<summary>选读｜从模型训练到 AI 智能体</summary>
 
-接“空”很自然，接“课”也说得通。
-
-假设原文是“我周二下午有空”。训练时，模型先看前面的文字，试着预测下一个词元。
-
-训练程序把预测和原文比一比，再调整影响预测的数值。这些数值叫 **权重**。
-
-用大量文字反复练习，叫做 **Pre-training（预训练）**。练出来的 **Base Model（基础模型）** 已经能接着写下去。
+**先学会接话。** 模型用大量数据练习预测下一个词元，再根据预测和原文的差距，调整影响预测的数值，也就是**权重**。这叫**预训练（Pre-training）**。练出来的**基础模型（Base Model）** 已经能接着往下写。
 
 <!-- model-view:1-3 -->
 
-### 会接话，就能回答你的问题吗？
+**再学怎么照要求回答。** 你问“下雨去哪里玩？”希望得到的是室内景点建议。开发者可以用示范和反馈做**后训练（Post-training）**。学过怎么遵循指令的模型，叫作**指令模型（Instruct Model）**。用特定数据继续调整权重，叫作**微调（Fine-tuning）**。
 
-你贴了三个人的留言，问“三个人什么时候都有空？请用一句话回答。”下面哪种回答有帮助？
-
-| 模型怎样回答 | 例子 |
-| :--- | :--- |
-| 接着写对话 | 小美说“那要约几点？” |
-| 回答你的问题 | 三个人周二下午都有空。 |
-
-开发者可以示范怎样回答，也可以让模型从反馈中学习。这是 **Post-training（后训练）** 的一个例子。专门训练过如何按指令回答的模型，叫做 **Instruct Model（指令模型）**。
-
-拿特定例子继续调整模型的权重，叫做 **Fine-tuning（微调）**。后训练时就可以这样做。
+- **监督式微调**　给模型看好答案，让它照着学。这叫 Supervised Fine-Tuning（SFT）。
+- **直接偏好优化**　用一对回答教模型选出人们比较喜欢的那种写法。这叫 Direct Preference Optimization（DPO）。
+- **强化学习**　让模型从奖励中学习，称为 Reinforcement Learning（RL）。用人的评价来引导它，就是**人类反馈强化学习** Reinforcement Learning from Human Feedback（RLHF）。
 
 <!-- model-view:4-5 -->
 
-### 那“周二下午”这个答案从哪里来？
-
-模型在训练时学会了怎么读留言、按要求回答。 **这三个人哪天有空，要看你这次贴的留言。**
-
-用训练好的模型读取这次的内容、生成回答，叫做 **Inference（推理）**。这时模型的权重通常不会改变。
+**这次你提供了什么？** 模型在训练时学到下雨和带伞的关系。“东京今天会下雨”是你这次告诉它的。**推理（Inference）** 时通常不会改动权重。
 
 <!-- model-view:6 -->
 
-### 如果小文改口了呢？
+**智能体怎么查休馆日？** 你交代任务的话叫**提示词（Prompt）**。模型可以建议去查官网。**智能体执行框架（Agent Harness）** 负责检查权限。没权限就停止，有权限才能用浏览器这类**工具（Tools）** 执行查询动作。这就是 **Model + Harness** 的分工。
 
-小文说他周二有课。开个新对话，粘贴这段。
+有些智能体能用**记忆（Memory）** 保留你偏好室内景点这类信息。先找出场馆公告，再用查到的数据回答，叫作**检索增强生成** Retrieval-Augmented Generation（RAG）。
 
-```text
-小安：周二下午有空。
-小美：周二下午可以，
-周三上午也行。
-小文：周二下午有课，
-周三上午有空。
-
-三个人什么时候都有空？
-请用一句话回答。
-如果还不能确定，
-请说还得问谁。
-```
-
-**这次能约在周三吗？** 小美和小文都说周三上午可以。再看小安的消息，你就知道为什么还不能决定。
-
-> 小安只说周二下午有空，还得问他周三上午方不方便。
-
-你只换了一条消息，模型就能根据新信息改变答案，不用重新训练。
-
-### 怎么教模型先问清楚？
-
-如果模型总把“还没回复”当成“可以”，开发者可以在后训练时这样教它。
-
-- **示范怎么答。** 用“先问小安周三上午有没有空”当例子，让模型照着学。这叫 **监督微调**，英文是 Supervised Fine-Tuning（SFT）。
-- **比较两个答案。** 标出“先问小安”比“直接约周三”更好。直接用这种偏好调整模型，叫 **直接偏好优化**，英文是 Direct Preference Optimization（DPO）。
-- **让模型试答，再给分。** 模型根据奖励学习，叫 **强化学习**，英文是 Reinforcement Learning（RL）。如果奖励来自人的评价，就用到了 **人类反馈强化学习**，英文是 Reinforcement Learning from Human Feedback（RLHF）。
-
-数据 → Pre-training → Base Model → Post-training → Instruct Model
-
-想深入了解，请看[模型训练与调整选修指南](../resources/model-training-guide.zh-Hans.md)。
-
-<details markdown="1" class="model-training-options">
-<summary>选读｜还有哪些调整模型的方法？</summary>
-
-- 让模型试答同一题好几次，再比较这些答案，是 **群组相对策略优化** 的做法之一，英文是 Group Relative Policy Optimization（GRPO）。
-- **参数高效微调**，英文是 Parameter-Efficient Fine-Tuning（PEFT），只调整少量参数。例如 **低秩适配**，英文是 Low-Rank Adaptation（LoRA），可以只训练额外加上的小矩阵。
-- 让小模型跟着另一个模型学习，可以用 **蒸馏（Distillation）**。想用更少的比特表示数值，可以用 **量化（Quantization）**。
-
-</details>
-
-## Agent 怎样帮我做事？
-
-小安只说周二下午有空。假设他跟你共享了日历，你可以问智能体“小安周三上午有空吗？”
-
-- **模型（Model）** 读懂你的问题，建议查小安周三上午的日程。
-- **执行架构（Harness）** 是配合模型工作的程序。它先检查连接和权限。连不上或没权限，就停止查询。能查的话，就把查到的空闲时段交给模型。
-
-这就是 **Model + Harness** 的分工。你交代任务时说的话叫 **提示词（Prompt）**。查日历这类动作，智能体会用 **工具（Tools）** 来完成。
-
-有些智能体还能用 **记忆（Memory）** 保存“你喜欢早上开会”这类信息。如果你问“公司规定要提前几天通知大家？”，它可以先找出规定，再根据内容回答。这叫 **检索增强生成**，英文是 Retrieval-Augmented Generation（RAG）。
-
-**从左往右看图。** 第 1–5 格是模型怎么学，第 4 格下方是刚才的三种教法。第 6 格是模型读消息、写回答。最右边是智能体能搭配的工具和功能。
+看图时，先看第 1–5 格模型怎么学，再看第 6 格怎么回答。右栏是智能体能搭配的功能。
 
 ![从数据、预训练、后训练到推理。右侧列出 Agent 系统可搭配的提示词、RAG、记忆、工具与执行架构。](../resources/diagrams/model-lifecycle-to-agent.zh-Hans.png)
 
-查一次日历，通常不会改变模型的权重。
+还有其他做法。**群组相对策略优化** Group Relative Policy Optimization（GRPO） 会比较同一题的多个回答。**参数高效微调** Parameter-Efficient Fine-Tuning（PEFT） 只调整少量参数，例如**低秩适配** Low-Rank Adaptation（LoRA）只训练额外加上的小矩阵。
 
-**执行前先确认权限。** 能查空闲时间，不代表可以发邀请。
+让小模型跟着另一个模型学叫**蒸馏（Distillation）**。用较少比特表示数值叫**量化（Quantization）**。详见[模型训练与调整选修指南](../resources/model-training-guide.zh-Hans.md)。
 
-**小安回复了。这次能定下时间了吗？** 把这段发给助手，看看它怎么整理。
-
-```text
-请只看这份模拟数据，
-不要使用工具或连接日历。
-
-小美和小文周三上午都有空。
-小安的日历显示，
-周三上午 10–11 点
-没有安排。
-小安：我先看看，
-晚一点再告诉你。
-
-请整理谁能来开会。
-小安答应了吗？
-你从哪里看出来？
-```
-
-> 小美和小文都能来。小安说晚点再回复，还没答应。
-
-日历只能告诉你那一小时没安排行程。小安方不方便，还得问他本人。
-
-**只想用现成的助手？** 直接到 [Stage 2 练习写提示词](02-prompt-engineering.zh-Hans.md)，请助手帮你写一句话问小安。也可以[请助手制订学习计划](../resources/study-plan.zh-Hans.md)。
+</details>
 
 <a id="常见的-ai-agent-有哪些" name="user-content-常见的-ai-agent-有哪些"></a>
+<a id="agent-可以帮你做哪些事" name="user-content-agent-可以帮你做哪些事"></a>
 
-### Agent 可以帮你做哪些事？
-
-约开会只是其中一种用法。回到 <a href="00-foundations.zh-Hans.md#agent-types" target="_self">Stage 0 的四种常见用途</a>，看看其他例子。
-
-想看程序怎么接上工具？[到 Stage 3 试试看查天气](./03-tool-use-and-hello-agent.zh-Hans.md)。
+想看其他用途，回到 <a href="00-foundations.zh-Hans.md#agent-types" target="_self">Stage 0 的四种常见用途</a>。也可以[请助手排一份学习计划](../resources/study-plan.zh-Hans.md)，或[到 Stage 3 看程序怎么查天气](./03-tool-use-and-hello-agent.zh-Hans.md)。
 
 <a id="第一次练习怎样开始" name="user-content-第一次练习怎样开始"></a>
 
 ## 想用程序问模型吗？（选读）
 
-程序用 **应用程序接口** 发送问题，接收模型的回答。英文全称是 Application Programming Interface（API）。选一条路试试看。
+程序通过**应用程序接口（Application Programming Interface，API）** 向模型提问、接收回答。想试着写程序时，选一条路就好。
 
 - 想在自己的电脑上运行，从[练习 1 · 本地 Ollama](#user-content-practice-1-local) 开始。不用付模型 API 费用。
 - 已经有 Anthropic 的 API 密钥，可以试[练习 1 · 云端 Anthropic](#user-content-practice-1-cloud)。先看费率再运行。
-
-第一次先看有没有收到回答。想换模型时，再来[查模型规格](#user-content-model-reference)。
 
 ## 🚪 进入条件
 
@@ -263,18 +158,6 @@ Stage 0 把 **语言模型（Language Model）** 比作 AI 智能体的大脑。
 本地每次的模型 API 费用是 $0，仍会用到电和时间。云端按用量计费。要估整章的费用，先看每题会发几次请求，再把各题费用加起来。
 
 </details>
-
-## 📚 必修阅读
-
-先读 1–3。第 4–7 项留着，遇到问题再查。
-
-1. [OpenAI：模型怎么学](https://openai.com/policies/how-chatgpt-and-our-foundation-models-are-developed/) — 训练数据怎么影响模型？
-2. [Google：调整语言模型](https://developers.google.com/machine-learning/crash-course/llm/tuning) — 改提示词、微调和蒸馏有什么差别？
-3. [Anthropic：Claude 模型总览](https://platform.claude.com/docs/en/models/overview) — 一次能读多少？怎么算钱？
-4. [OpenAI 模型文档](https://developers.openai.com/api/docs/models) — 查型号和费率。
-5. [Google Gemini 模型文档](https://ai.google.dev/gemini-api/docs/models) — 看哪些版本还在预览，以及一次能读多少。
-6. [Hugging Face 分词教学](https://huggingface.co/learn/llm-course/chapter6/1) — 看文本怎么切成词元。
-7. [Ollama 官网](https://ollama.com) — 安装并启动本地服务。
 
 ## 🛠 动手练习
 
@@ -566,19 +449,18 @@ print("\n✅ 练习 3 通过（Anthropic）— 已计算本次成本；跨模型
 
 ### 推荐 Capstone：个人文档摘要成本／质量比较器
 
-这次只给助手三条消息。先看看它写的摘要有没有漏掉“小安还没答应”。
+挑三则旅行笔记，看看助手能不能分清楚哪些事已经确定。
 
 ```text
-请用两句话整理下面的留言。
-分清楚谁已经确认、谁还没确定。
-不要自行补上开会时间。
+请用两句话整理行程。
+还没查到的事标成“待确认”。
 
-小美：周三上午可以。
-小文：周三上午可以。
-小安：我先看看，晚一点再告诉你。
+第三天要去室内景点。
+美术馆那天休馆。
+历史博物馆的开馆时间还没查。
 ```
 
-**看结果**　小美和小文都能来，小安还没确定。如果摘要写成“三个人都能来”，就漏掉了最重要的事。
+**看结果**　美术馆休馆，历史博物馆的开馆时间仍是“待确认”。如果摘要直接说历史博物馆有开，就多加了原文没有的信息。
 
 想把它做成自己的摘要工具？挑 3–5 段你有权使用的文本，先列出每段不能漏的事。
 
@@ -648,7 +530,7 @@ print("\n✅ 练习 3 通过（Anthropic）— 已计算本次成本；跨模型
 复制这句话，两边都问同一道题。
 
 ```text
-小安说再看看，算答应吗？为什么？
+还没查开馆时间，就能说历史博物馆有开吗？为什么？
 ```
 
 - **Path A（本地 Ollama）** 回到[练习 1](#user-content-practice-1-local)，把请模型自我介绍的那句话换成上面这道题，保留代码里的双引号。
@@ -1584,14 +1466,14 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
 
 ## 自我检查
 
-- [ ] 小文改口后，为什么还要问小安周三上午方不方便？
-- [ ] 看到日历上有空闲时间，我可以直接发邀请吗？为什么？
-- [ ] 我能用自己的话说明词元、上下文窗口和温度各影响什么。
-- [ ] 我能说出模型从训练中学到什么、这次又从留言里读到什么。
+- [ ] 为什么加上“今天会下雨”，下一句就更容易提到伞？
+- [ ] 我能用一个例子说明词元、上下文和上下文窗口的差别。
+- [ ] 我知道为什么温度调低了，还是得查休馆日。
+- [ ] 我能说出自己适合用本地还是云端模型的理由。
 
 **如果也试了程序，再看看这两项。**
 
 - [ ] 我能从 `usage` 找出输入和输出各用了多少词元。
 - [ ] 我能估算一次云端费用，说出什么情况下我会选本地。
 
-> ✅ 到 [Stage 2 练习写提示词](02-prompt-engineering.zh-Hans.md)，请助手帮你写一句话，问小安周三上午 10 点到 11 点能不能开会。
+> ✅ 到 [Stage 2 练习写提示词](02-prompt-engineering.zh-Hans.md)，试着把“不要太赶”改成可以直接核对的行程要求。

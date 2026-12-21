@@ -28,7 +28,7 @@ hide:
 
 **AI Agent**（AI 智能体）是能一步步帮你完成任务的 AI 助手。你说明目标，它会判断下一步，需要时会用工具。看过结果，再决定要继续、换个做法，还是停下来问你。
 
-比如，你请它找个时间开会。如果你只给它读取日历的权限，它就只能列出空闲时段，还不能发送邀请。
+下雨了，你想把逛公园改成参观博物馆。助手可以查哪几家开放、票价多少。即使有购票权限，也得先问你要不要买票。
 
 **第一次接触？** [从 Stage 0 认识 AI 智能体](stages/00-foundations.zh-Hans.md){ target="_self" }。想用 [Meta Muse](https://muse.ai/) 这类 App，选 A。想自己设计工作流程，选 B。
 
@@ -161,19 +161,19 @@ Stage 0–2 是共同基础。点 A 就能用 App 练习，A1–A3 是终端选�
 <li><a href="stages/00-foundations.zh-Hans.md" target="_self" class="aaz-route-link">
     <span class="aaz-route-label">Stage 0</span>
     <span class="aaz-route-title">认识 AI 智能体</span>
-    <span class="aaz-route-result">个人 AI 智能体也是 AI Agent 吗？ 了解常见用途，看看模型和工具怎么一起完成任务。</span>
+    <span class="aaz-route-result">个人 AI 智能体也是 AI Agent 吗？ 看看它怎么调整行程，什么事该先问你。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/01-llm-basics.zh-Hans.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 1</span>
     <span class="aaz-route-title">认识语言模型</span>
-    <span class="aaz-route-result">AI 智能体的“大脑”是什么？ 看语言模型怎么读留言，分辨哪些事还得问本人。</span>
+    <span class="aaz-route-result">AI 智能体的“大脑”是什么？ 看看语言模型如何回答，哪些信息需要另外查。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/02-prompt-engineering.zh-Hans.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 2</span>
     <span class="aaz-route-title">提示词设计</span>
-    <span class="aaz-route-result">怎么说，助手才知道我要什么？ 请助手写一句话问小安能不能开会。说清楚要用的信息和回复方式。</span>
+    <span class="aaz-route-result">怎么说，助手才知道我要什么？ 用东京行程练习写提示词，检查每天的安排会不会太赶。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 

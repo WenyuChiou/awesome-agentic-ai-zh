@@ -160,9 +160,9 @@ stage 的價值 = 讀者學完後**能回答這個問題**。
 
 | Stage | 核心問題 | 回答方式 |
 |---|---|---|
-| **0** 認識 AI 代理人 | 「個人 AI 代理人也是 AI Agent 嗎？」 | 用會議和報帳講解用途、模型、Harness 和權限。 |
-| **1** LLM 入門 | 「LLM 是什麼、token 怎麼算、不同 LLM 的差別？」 | 從 API call 到本地 LLM，含 from-scratch 訓練 |
-| **2** Prompt 設計 | 「怎麼讓 LLM 照我的意思做事，而且知道修改有沒有用？」 | 四格 prompt / few-shot / 固定 eval / 一次只改一件事 |
+| **0** 認識 AI 代理人 | 「它怎麼決定下一步？什麼時候該問我？」 | 用東京雨天改行程介紹個人 AI 代理人、工具和權限，再用三筆餐費練習核對結果。 |
+| **1** 認識語言模型 | 「為什麼提到下雨，模型就容易想到雨傘？」 | 從接話認識詞元、上下文和選詞方式，學會查證。模型訓練與程式練習選讀。 |
+| **2** Prompt 設計 | 「怎麼說，助手才知道行程怎樣算太趕？」 | 先把東京行程的要求寫清楚，再用六筆客服留言比較提示詞的效果。 |
 | **3** ⭐ 工具使用與第一個 Agent Loop | 「怎麼讓 LLM 呼叫外部工具，並重複做完一個有界 loop？」 | 完整 tool round trip + 有界 ReAct loop + 6 個動手練習 |
 | **4** Workflow Graph 與 Agent 框架 | 「怎麼選 framework，把多個步驟接成看得見的 graph？」 | LangGraph / AutoGen / CrewAI / Smolagents 對比 |
 | **5** ⭐⭐ Claude Code 生態 | 「Claude Code 生態系怎麼用？」 | 九個核心詞、五題累加練習、5.1–5.8 延伸入口 |
@@ -183,11 +183,11 @@ Stage 1 的完整模型規格是查詢資料，不是初學者的必讀清單。
 
 局部模型更新只改該項查核日期，不重標整頁 marker。API 已開放、權重預告與權重已可下載是不同狀態；未來的公布日期必須明寫「預告」，不能寫成已完成。型號、價格、限制、來源與相同的 rowgroup 結構須三語同步。
 
-Stage 1 接續 Stage 0 的「代理人的大腦」，用約開會的例子說明語言模型怎麼回答。先讓讀者貼留言、找根據，再教三個核心詞。訓練段保持可見，依序說明 **Pre-training**、**Base Model**、**Post-training** 和 **Instruct Model**，用 **Fine-tuning** 與 **Inference** 分清調整與使用。接著用 **Model + Harness** 說明查行事曆時的分工與權限。讀圖提示和原版三語圖排在一起，放在模擬行事曆練習之前。只用助手也能讀到小安的回覆，判斷他有沒有答應，再到 Stage 2 練習寫提示詞問他。四種常見用途連回 Stage 0。程式選讀保留本機與雲端兩條路。模型索引提供本機／自架和雲端 API 兩個入口；同家族的不同版本可分別進入同一份詳表，能力等級只標在型號旁。Prompt、RAG、Memory、Tools 與 Harness 在使用時通常不改模型權重。
+Stage 1 從「代理人的大腦」和雨傘的例子開始。先講模型怎麼預測下一個詞元，再分兩組看六個核心詞。Token、Context、Context Window 說明能參考多少內容。Temperature、Top-K、Top-P 說明怎麼選下一個詞元。用休館日說明幻覺與查證。雲端和本機各給一個選用時機。必修閱讀後直接連到 Stage 2，不要求讀者執行程式。
 
-第一次練習提供本機 Ollama 和雲端 Anthropic 兩個直接入口。完整 18 家族索引與任務比較放在同一個規格查詢區，保留原有詳表錨點。SFT、DPO、RLHF／RL 留在主線。GRPO、PEFT／LoRA、Distillation 與 Quantization 提供同語言的訓練選讀入口。選修頁的名詞、必修閱讀、五星資源與完成檢查保持可見。Stage 6 提到 Fine-tuning 時連回同語言指南。
+訓練與推論先用一句話說明。選讀區依序介紹 Pre-training、Base Model、Post-training、Instruct Model、Fine-tuning 和 Inference，搭配三段讀圖提示、Model + Harness 的分工和原版三語圖。SFT、DPO、RLHF／RL 與進一步的 GRPO、PEFT／LoRA、Distillation、Quantization 留在選讀區，連到同語言指南。程式練習保留本機 Ollama 和雲端 Anthropic 兩條路，18 家族詳表沿用原錨點。
 
-Stage 2 的固定主線是「目標／資料／規則／輸出 → Zero-Shot／One-Shot／Few-Shot → Chain-of-Thought 的正確邊界 → 六筆固定案例 → 一次只改一件事 → 比較分數」。三語概念圖固定放在可見核心詞之後：先由正文定義，再用同構圖整理關係；圖片不能取代定義，也不能畫入正文已撤掉的固定數字。必修閱讀與 18 筆五星資源表保持可見；程式碼、模型比較與安全補充預設收合。CoT 必須先用白話解釋，但不當成要求模型公開完整內部推理的通用步驟。
+Stage 2 延續同一趟旅行，將「不要太趕」改成每天最多兩個景點，再試著只改一個條件。先講目標、資料、規則與輸出，搭配可複製的要求與核對方式。Zero-Shot、One-Shot、Few-Shot 與 Chain-of-Thought 用白話解釋後再讀圖。接著用六筆固定客服案例練習給例子、一次只改一件事、比較分數。必修閱讀與 18 筆評分資源保持可見，程式碼、模型比較與安全補充預設收合。
 
 Stage 3 的章名與固定主線都把 **Agent Loop** 當成入口：「八個可見核心詞 → Tool Use 六步亮色圖 → 一般回答／Structured Output／Function Calling 的選擇 → 五條安全底線 → schema → Tool Call → 程式執行 → Tool Result → final answer → 有界 Agent Loop」。正文必須直接寫出 `model → tool call → execute → tool result → model`，避免只看章名還不知道 loop 是什麼。三語同構圖要清楚畫出模型只提出請求、程式先驗證再執行，以及 allowlist、HITL、最大輪數三個安全邊界；圖片不取代正文定義。三份必修閱讀、六題的標題／成果／第一個可複製動作，以及完整 21 筆五星編輯評分資源表保持可見；先備條件、環境、時間、預算、完整程式、供應商差異、費用、排錯與 Reflection 路由預設收合。ReAct 使用可觀察的 action／observation loop 教學，不要求公開私人 Chain-of-Thought。
 
@@ -536,8 +536,8 @@ Repo 名字是 `awesome-agentic-ai-zh`，受眾偏 Claude Code 使用者。Stage
 
 ## Stage 0 和補充教材怎麼分工
 
-- 每個人都可以從了解 AI 代理人開始。先用會議舉例，再介紹個人、開發、研究、企業流程四種可重疊的用途。
-- 用報帳說明模型、工具、Harness 和權限，連到 Stage 1、3、6、7。兩段要求都能直接複製。先保留原始明細，再區分實際花費和可報帳金額。完成後即可前往 Stage 1。
+- 用東京雨天改行程說明代理人看了結果會繼續、換個做法或停下來問人。先講個人 AI 代理人，再介紹四種可能重疊的用途。
+- 用查開館時間和買票說明模型、工具、Harness 和權限，連到 Stage 1、3、6、7。餐費練習保留兩段能直接複製的要求，先保留原始明細，再區分實際花費和可報帳金額。完成後即可前往 Stage 1。
 - [開源專案入門](../resources/github-guide.md) 先帶讀者找使用說明和授權。要一起改文件，再看協作名詞和實際截圖。保留 4 筆 Git 資源。
 - [第一次跑 Python 範例](../resources/first-python.md) 先帶讀者看懂開發工具，查一次 GitHub 公開資料，用 Git 保存版本。安裝交給設定指南，另外保留 14 筆評分資源。只用 App 可以跳過這兩份指南。
 

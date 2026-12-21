@@ -6,7 +6,7 @@
 
 <div class="aaz-stage-start" markdown="1">
 
-You ask an AI assistant to set up a meeting. Only two of the three people reply. Should it pick a time or ask the third person first?
+You and a friend are planning five days and four nights in Tokyo. Suppose it rains on day three. What could you do instead of going to the park?
 
 An **AI agent** is a system that works toward a goal you give it. After each step, it looks at the result and decides whether to continue, try something else, or stop and ask you.
 
@@ -25,22 +25,28 @@ Read on, [draft a reminder](../branches/for-everyday-users.en.md#reminder-practi
 
 ## <img class="course-symbol" src="../resources/ui/course/goal.webp" width="28" height="28" alt=""> Learning Goals
 
-- Explain what an AI agent is and give an everyday example.
-- Explain how the assistant uses a calculator to add up meal costs.
-- Explain why an assistant that can read receipts may still need permission to submit a claim.
+- Give an example of a personal agent changing plans based on what it finds.
+- Name a **tool** that can check opening hours and explain who checks **permissions**.
+- Explain why the agent should ask before buying a ticket.
 - Check how much you spent on three meals and how much you can claim.
 
 <a id="agent-types"></a>
 
 ## Is a personal agent an AI agent?
 
-Yes. A **Personal Agent** is an AI agent that helps with daily tasks. It could summarize the replies and suggest how to ask the third person.
+Yes. A **Personal Agent** helps with everyday tasks. You ask it to find somewhere to go on a rainy day. If it can look up opening hours, here’s what it might do.
 
-People often name agents after the work they do. One agent can fill several roles.
+1. Check a nearby art gallery and find it’s closed that day.
+2. Find a museum that’s open but charges admission.
+3. Show you the ticket price and ask if you want to pay it.
+
+**Checking a price and buying a ticket are two separate actions.** You only asked for ideas. Even with the tools and permission to buy tickets, the agent still needs your approval for this purchase.
+
+These four roles can overlap.
 
 | Common use | What you could ask it to do |
 | :--- | :--- |
-| **Personal Agent** | List my meal expenses in a table and add them up. |
+| **Personal Agent** | Find an indoor attraction for a rainy day. |
 | **Coding Agent** | Fix this error and run the tests again. |
 | **Research Agent** | Find studies that support this claim and link to the original papers. |
 | **Business Workflow Agent** | Route each customer question to the right team. Ask a colleague if you’re unsure. |
@@ -49,19 +55,19 @@ People often name agents after the work they do. One agent can fill several role
 
 ## <img class="course-symbol" src="../resources/ui/course/key.webp" width="28" height="28" alt=""> Core Terms
 
-You’re back from a business trip. How does your agent know which meals you can claim? How far can it go on your behalf?
+How does the agent get from your request to a ticket price?
 
-<div class="reader-core-terms" role="region" tabindex="0" aria-label="Five terms for meal expenses">
+<div class="reader-core-terms" role="region" tabindex="0" aria-label="Five terms for planning a trip">
 <table align="center">
   <thead><tr><th scope="col">First question</th><th scope="col">Core term</th><th scope="col">Plain meaning</th><th scope="col">In this example</th></tr></thead>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">What do you need?</th><td><strong>prompt</strong></td><td>The request you give the assistant.</td><td>“How much did I spend on meals during this trip?”</td></tr>
-    <tr><td><strong>language model</strong></td><td>Like the agent’s brain, it reads your request and suggests a next step.</td><td>It can tell you want a total. Prices alone don’t tell it which meal was personal.</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">What do you need?</th><td><strong>prompt</strong></td><td>The request you give the assistant.</td><td>“If it rains, find me somewhere indoors.”</td></tr>
+    <tr><td><strong>language model</strong></td><td>Like the agent’s brain, it reads your request and suggests a next step.</td><td>It can suggest a gallery. Opening hours need a separate check.</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">What can the agent do?</th><td><strong>tool</strong></td><td>A program that does a specific job for the agent.</td><td>A calculator adds up the costs. It can’t set company policy.</td></tr>
-    <tr><td><strong>Memory</strong></td><td>Like notes the agent can look up later.</td><td>If you agree to save your report format, the agent can reuse it next time.</td></tr>
-    <tr><td><strong>Permissions</strong></td><td>Rules for what the assistant can read or do.</td><td>Access to receipts doesn’t necessarily let it submit a claim.</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">What can the agent do?</th><td><strong>tool</strong></td><td>A program that does a specific job for the agent.</td><td>A browser can check the gallery’s website for hours.</td></tr>
+    <tr><td><strong>Memory</strong></td><td>Like notes the agent can look up later.</td><td>With your consent, some assistants can remember that you like art shows.</td></tr>
+    <tr><td><strong>Permissions</strong></td><td>Rules for what the assistant can read or do.</td><td>Read-only access lets it check prices but prevents purchases.</td></tr>
   </tbody>
 </table>
 </div>
@@ -70,28 +76,28 @@ You’re back from a business trip. How does your agent know which meals you can
 
 ## <img class="course-symbol" src="../resources/ui/course/workflow.webp" width="28" height="28" alt=""> How do the model and tools work together?
 
-The model picks out the meal expenses to add up. The system checks permissions, uses a calculator and sends the total back to the model. If your company requires your approval, the system waits for it before submitting the claim.
+The model suggests checking opening hours. The system checks permissions, runs the browser tool and gives the result to the model. If the gallery is closed, the model can suggest checking another venue.
 
-The code and rules that handle these steps form the **Agent Harness**.
+The code and rules that coordinate these steps form the **Agent Harness**.
 
 **AI Agent ≈ Model + Harness**
 
-<div class="agent-parts" role="region" tabindex="0" aria-label="How the model and harness work together on an expense report">
+<div class="agent-parts" role="region" tabindex="0" aria-label="How the model and harness work together on a trip">
 <table align="center">
 <thead><tr><th scope="col">Which part?</th><th scope="col">What happens?</th></tr></thead>
 <tbody>
-<tr><td><img class="course-symbol" src="../resources/ui/course/model.webp" width="32" height="32" alt=""> <strong>Model</strong></td><td>Choose which meals to add <a href="01-llm-basics.en.md" target="_self">Stage 1</a></td></tr>
-<tr><td><img class="course-symbol" src="../resources/ui/course/tools.webp" width="32" height="32" alt=""> <strong>Harness · Tools</strong></td><td>Get the total from a calculator <a href="03-tool-use-and-hello-agent.en.md" target="_self">Stage 3</a></td></tr>
-<tr><td><img class="course-symbol" src="../resources/ui/course/check.webp" width="32" height="32" alt=""> <strong>Harness · Approval</strong></td><td>Wait for approval before submitting <a href="07-multi-agent-production.en.md#agent-harness" target="_self">Stage 7</a></td></tr>
+<tr><td><img class="course-symbol" src="../resources/ui/course/model.webp" width="32" height="32" alt=""> <strong>Model</strong></td><td>Suggest checking hours <a href="01-llm-basics.en.md" target="_self">Stage 1</a></td></tr>
+<tr><td><img class="course-symbol" src="../resources/ui/course/tools.webp" width="32" height="32" alt=""> <strong>Harness · Tools</strong></td><td>Check the website <a href="03-tool-use-and-hello-agent.en.md" target="_self">Stage 3</a></td></tr>
+<tr><td><img class="course-symbol" src="../resources/ui/course/check.webp" width="32" height="32" alt=""> <strong>Harness · Approval</strong></td><td>Wait for your approval to buy <a href="07-multi-agent-production.en.md#agent-harness" target="_self">Stage 7</a></td></tr>
 </tbody>
 </table>
 </div>
 
-Want it to remember your report format? Save <a href="06-memory-rag.en.md" target="_self">Stage 6 on memory</a> for later.
+Want it to remember your preferences? See <a href="06-memory-rag.en.md" target="_self">Stage 6 on memory</a> for later.
 
 ### Does the assistant need my files?
 
-Paste the sample amounts. No receipts or bank account needed. For real claims, check the app settings for file access and submission rights.
+The venue and date are enough to look up hours. Before sharing your itinerary, check which files the assistant can read.
 
 <a id="expense-practice"></a>
 <a id="practice-with-a-meal-expense-report"></a>
@@ -100,22 +106,24 @@ Paste the sample amounts. No receipts or bank account needed. For real claims, c
 
 ## <img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" alt=""> Practice: Meal costs
 
-Open a new chat in the AI assistant you normally use. A chat is all you need.
+After a work trip, you need to know what you spent and what you can claim. Paste this into a new chat with your usual assistant. No receipts or bank account needed.
 
 ```text
 Meals on my work trip
-Breakfast NT$80
-Lunch NT$120
-Dinner NT$150
+Breakfast TWD 80
+Lunch TWD 120
+Dinner TWD 150
 
 Show a table and total.
 ```
 
-The total should be **NT$350**. Keep a copy of the original list. Then paste this into the same chat.
+80 + 120 + 150 = **TWD 350**. Save the original list, then paste this into the same chat.
 
 ```text
-I got the price wrong.
-Lunch cost NT$130.
+I got lunch wrong.
+Lunch cost TWD 130.
+I can claim breakfast
+and lunch.
 Dinner was personal.
 I can’t claim it.
 
@@ -129,25 +137,25 @@ How much can I claim?
 
 | What to check | Do the math yourself |
 | :--- | :--- |
-| Total spent | 80 + 130 + 150 = **NT$360** |
-| Amount to claim | 80 + 130 = **NT$210** |
+| Total spent | 80 + 130 + 150 = **TWD 360** |
+| Amount to claim | 80 + 130 = **TWD 210** |
 
-You spent NT$150 on dinner, so it stays on the list. You pay for it yourself and leave it out of the claim.
+Dinner was personal. Keep its TWD 150 in the list and the total spent.
 
-What if you said “I don’t know if I can claim dinner”? Check whether the assistant asks you or marks it as unconfirmed.
+If you haven’t said whether you can claim dinner, the assistant should ask or mark it as unconfirmed.
 
 <a id="-completion-check"></a>
 
 ## <img class="course-symbol" src="../resources/ui/course/check.webp" width="28" height="28" alt=""> Completion Check
 
-- [ ] I can give an example of how a personal agent can help me.
-- [ ] I can explain which amounts the model picks and how the Harness passes them to the calculator.
-- [ ] I know how to check whether the agent has permission to submit a claim.
-- [ ] I can explain why I spent NT$360 but can only claim NT$210.
+- [ ] I can suggest what a personal agent could do when the gallery is closed.
+- [ ] I can name a tool for checking hours and explain what the Harness checks.
+- [ ] I can explain why looking up prices doesn’t authorize a purchase.
+- [ ] I can explain why I spent TWD 360 but can only claim TWD 210.
 
 ## What’s next?
 
-The price alone doesn’t tell you whether you can claim dinner. Can two replies tell you when all three people are free? See how a language model answers in <a href="01-llm-basics.en.md" target="_self">Stage 1</a>.
+A calculator can add. When you say “I got lunch wrong,” how does the assistant know which number to change? Explore language models in <a href="01-llm-basics.en.md" target="_self">Stage 1</a>.
 
 <a id="find-a-project"></a>
 <a id="-find-an-open-source-tool"></a>
@@ -167,3 +175,5 @@ Using an app? Skip these.
 
 - <a href="../resources/github-guide.en.md" target="_self">Getting started with GitHub</a>　Find instructions or contribute an edit.
 - <a href="../resources/first-python.en.md" target="_self">Run your first Python example</a>　Fetch data and save your work.
+
+<a href="01-llm-basics.en.md" target="_self">Next chapter　Language models →</a>

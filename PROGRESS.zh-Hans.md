@@ -27,16 +27,16 @@
 
 ## 共用基础
 
-用手机就能做完这三章的对话练习。想写代码，再看其中的代码示例。
+这三章用手机就能学。想写代码，再看其中的代码示例。
 
 - [ ] **Stage 0 — 认识 AI 智能体** · [`stages/00-foundations.zh-Hans.md`](stages/00-foundations.zh-Hans.md)
   举例说明什么是个人 AI 智能体。用三笔餐费算出花了多少、能报销多少。
 
-- [ ] **Stage 1 — LLM 基础** · [`stages/01-llm-basics.zh-Hans.md`](stages/01-llm-basics.zh-Hans.md)
-  对照群聊消息，找出哪些人已回复，哪些时间还不能确定。
+- [ ] **Stage 1 — 认识语言模型** · [`stages/01-llm-basics.zh-Hans.md`](stages/01-llm-basics.zh-Hans.md)
+  我能解释为什么提到下雨，模型更容易想到雨伞，也知道去哪里查闭馆日期。
 
 - [ ] **Stage 2 — Prompt 设计** · [`stages/02-prompt-engineering.zh-Hans.md`](stages/02-prompt-engineering.zh-Hans.md)
-  比较有无示例时的回答，再做章末的自我检查。
+  用提示词安排东京行程，再改一个条件，核对结果。
 
 ---
 
