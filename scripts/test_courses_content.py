@@ -201,6 +201,15 @@ def test_three_locales_share_the_exact_source_order_and_freshness_marker() -> No
 @pytest.mark.parametrize("locale", PAGES)
 def test_course_certificate_and_availability_facts_remain_honest(locale: str) -> None:
     text = PAGES[locale].read_text(encoding="utf-8")
+    limits = {
+        "zh-TW": ("不能單憑它判斷你能否讓系統上線", "通常不等於學位或執照"),
+        "zh-Hans": ("不能单凭它判断你能否让系统上线", "通常不等于学位或执照"),
+        "en": ("not a degree or proof you can deploy", "rarely counts as a degree or a license"),
+    }[locale]
+    visible = text.split("<details", 1)[0]
+    for term, limit in zip(("Certificate of Completion", "Professional Certificate"), limits):
+        line = next(s for s in visible.splitlines() if s.startswith(f"- **{term}"))
+        assert limit in line
     markers = {
         "zh-TW": (
             "Unit 1 測驗達 80%",

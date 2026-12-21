@@ -460,7 +460,7 @@ Cookbook 的用途、選擇表、核心詞、六份 recipe 標題、成果、第
 
 ### Resources 工具櫃入口
 
-`resources/README*` 從讀者想做的事開始。先讓人用現成助手試改一行，再提供學習計畫、選課和 Python 等入口。GitHub 入門放在表格後，方便第一次接觸開源專案的人查閱。用粗體和白話解釋 Reference、Guide、Cookbook、Catalog 與 Glossary。教材名稱、用途與返回路線保持展開。只有延伸閱讀與維護規則收合。標題不寫固定總數，正文不列 GitHub stars 或行數。產品更名後，清楚標明舊稱。
+`resources/README*` 從讀者想做的事開始。先讓人用現成助手試改一行，再提供學習計畫、選課和 Python 等入口。GitHub 入門放在表格後，方便第一次接觸開源專案的人查閱。用粗體和白話解釋 Reference、Guide、Cookbook、Catalog 與 Glossary。教材名稱、用途、限制與返回路線保持展開。只有延伸閱讀與維護規則收合。標題不寫固定總數，正文不列 GitHub stars 或行數。產品更名後，清楚標明舊稱。
 
 教材表分成五個 `<tbody>`，依序為 `4／4／3／4／1` 列。用 `scope="rowgroup"` 與 `rowspan` 合併分類。三語連結各自指向對應語言，順序與意思保持一致。
 

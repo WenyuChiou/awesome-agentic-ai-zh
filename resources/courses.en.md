@@ -45,9 +45,9 @@ The lessons are free to read. Check whether each exercise needs an account, a ke
 ## 🧩 Courses and credentials
 
 - **Course** A series of videos, readings and exercises that teach you a skill.
-- **Certificate of Completion** Shows you finished the required work. It is not a degree.
+- **Certificate of Completion** Shows you finished the work. It is not a degree or proof you can deploy a working system.
 - **Skill Badge** A digital record of a short task or skill you practiced.
-- **Professional Certificate** Awarded by a school or platform after a series of related courses.
+- **Professional Certificate** A school or platform awards it for a series of courses. It rarely counts as a degree or a license.
 - **Certification Exam** A separate test that may involve a fee, an identity check or periodic renewal.
 
 ## 🎯 Selected courses and learning paths

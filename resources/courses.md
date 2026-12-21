@@ -45,9 +45,9 @@
 ## 🧩 課程與證書有什麼差別
 
 - **Course（課程）** 一系列影片、文章和練習，讓你逐步學會一件事。
-- **Certificate of Completion（完成證書）** 表示你完成了指定內容。完成證書不等於學位。
+- **Certificate of Completion（完成證書）** 完成指定內容，不等於學位，也不能單憑它判斷你能否讓系統上線。
 - **Skill Badge（技能徽章）** 平台用來記錄你完成哪個小任務或練過哪項技能。
-- **Professional Certificate（專業課程證書）** 完成一整組相關課程後，由學校或平台頒發。
+- **Professional Certificate（專業課程證書）** 修完一組課程後由學校或平台頒發，通常不等於學位或執照。
 - **Certification Exam（認證考試）** 另外報名的考試，可能要付費、確認身分或定期重考。
 
 ## 🎯 精選課程與學習路線

@@ -457,7 +457,7 @@ The full resource table always uses six separate `<tbody>` groups, with `scope="
 
 ### Resources tool-cabinet entrance
 
-`resources/README*` starts with a task. Let readers try a one-line edit in an existing assistant before offering a study plan, courses and Python. Link the GitHub primer below the table for readers new to open source. Define Reference, Guide, Cookbook, Catalog and Glossary in plain language with bold labels. Keep guide names, uses and return links visible. Collapse only further reading and maintainer notes. Keep counts out of headings and omit GitHub stars and line counts. Label former product names clearly.
+`resources/README*` starts with a task. Let readers try a one-line edit in an existing assistant before offering a study plan, courses and Python. Link the GitHub primer below the table for readers new to open source. Define Reference, Guide, Cookbook, Catalog and Glossary in plain language with bold labels. Keep guide names, uses, limits and return links visible. Collapse only further reading and maintainer notes. Keep counts out of headings and omit GitHub stars and line counts. Label former product names clearly.
 
 Use five `<tbody>` groups of `4／4／3／4／1` rows. Merge category labels with `scope="rowgroup"` and `rowspan`. Keep the order and meaning consistent and point each link to the matching language.
 

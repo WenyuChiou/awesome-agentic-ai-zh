@@ -45,9 +45,9 @@
 ## 🧩 课程与证书有什么差别
 
 - **Course（课程）** 一系列视频、文章和练习，让你逐步学会一件事。
-- **Certificate of Completion（完成证书）** 表示你完成了指定内容。完成证书不等于学位。
+- **Certificate of Completion（完成证书）** 完成指定内容，不等于学位，也不能单凭它判断你能否让系统上线。
 - **Skill Badge（技能徽章）** 平台用来记录你完成哪个小任务或练过哪项技能。
-- **Professional Certificate（专业课程证书）** 完成一整组相关课程后，由学校或平台颁发。
+- **Professional Certificate（专业课程证书）** 修完一组课程后由学校或平台颁发，通常不等于学位或执照。
 - **Certification Exam（认证考试）** 另外报名的考试，可能要付费、确认身份或定期重考。
 
 ## 🎯 精选课程与学习路线
