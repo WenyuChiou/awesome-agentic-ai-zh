@@ -6,11 +6,11 @@
 
 <a id="stage-6--rag-and-memory-find-the-source-first-then-remember-what-matters"></a>
 
-Your Taipei guide has hundreds of sources. How do you find one detail? Try a fictional venue. “When does Starlight Museum open on Tuesday?”
+Your Taipei guide cites hundreds of sources. Try this fictional case. “When does Starlight Museum open on Tuesday?”
 
-The notice says “Closed Mondays. Open from 9 a.m. Tuesday through Sunday.” The assistant answers “9 a.m. Tuesday, per the museum notice.”
+The notice says “Closed Mondays. Open from 9 a.m. Tuesday through Sunday.” The assistant replies, “9 a.m. Tuesday, per the notice.”
 
-Looking up information and using it to answer is called **Retrieval-Augmented Generation (RAG)**.
+Looking something up to answer a question is **Retrieval-Augmented Generation (RAG)**.
 
 “Next time, give the time first, then the source.” With permission, **Memory** saves this preference for reuse. Hours can change. Check the notice again.
 
@@ -57,7 +57,7 @@ Looking up information and using it to answer is called **Retrieval-Augmented Ge
 
 ![Index the document chunks. RAG retrieves evidence and cites the source. Memory saves only what the next conversation needs.](../resources/diagrams/rag-memory-map.en.png)
 
-If the hours change, update the notice (top left). RAG retrieves it (top right). Memory below keeps your approved preference to give the time first.
+Update the hours (top left). RAG finds the notice (top right). Below, Memory keeps your preference to see the time first.
 
 ### Choose the right method with one table
 
@@ -95,15 +95,15 @@ Read the first guide now, the rest as you practice.
 1. [LangChain Retrieval](https://docs.langchain.com/oss/python/deepagents/retrieval) — Follow a document from splitting to retrieval.
 2. [LlamaIndex concepts](https://developers.llamaindex.ai/python/framework/getting_started/concepts/) — Exercise 1. Prepare documents for search.
 3. [Chroma getting started](https://docs.trychroma.com/docs/overview/getting-started) — Exercise 2. Store a passage and find it again.
-4. [LangGraph Agentic RAG](https://docs.langchain.com/oss/python/langgraph/agentic-rag) — After Exercise 4. See how an assistant decides whether to search.
+4. [LangGraph Agentic RAG](https://docs.langchain.com/oss/python/langgraph/agentic-rag) — After Exercise 4, see how an assistant decides when to search.
 
 <a id="-hands-on-exercises-illustrative-basics"></a>
 
 ## 🛠 Hands-on exercises
 
-Open the project in PowerShell. Run one block at a time. Each starts at the project root, opens the exercise folder, installs packages and runs locally (Path A).
+In PowerShell, run one block at a time from the project root. It opens the exercise folder, installs packages and runs locally (Path A).
 
-**Use sample data.** Exercises 4 and 5 use Ollama to run a model locally. Follow their guides to start Ollama and download `qwen2.5:3b`.
+**Use sample data.** For Exercises 4 and 5, follow the guides to start Ollama locally and download `qwen2.5:3b`.
 
 <a id="stage6-practice"></a>
 
@@ -206,16 +206,16 @@ Use 3–5 short documents you have permission to use. Include Starlight Museum�
 
 **Before anyone asks**, the program prepares the data. Split the documents into passages and keep the source of each. If a passage says only “open Tuesday,” you can add the museum’s name.
 
-**At query time**, rephrase the question, combine results and rank passages. Answer with citations to the original text.
+**When a question arrives**, you can rephrase it, combine search results and put the most useful passages first. Answer using the original text as evidence and include citations.
 
 - **2-step RAG** always searches first and then answers. Start here so you can tell which step went wrong.
 - **Agentic RAG** lets the assistant decide whether to search or try another wording.
-- **Hybrid RAG** mixes rules with choices. Always check the notice, then let the assistant decide if it needs another search.
+- **Hybrid RAG** combines fixed steps with those decisions. For example, always look up the notice, then let the assistant decide whether to search again if information is missing.
 - **Hybrid Search** changes how you search. It combines keyword matches with matches based on meaning.
 
 ![RAG prepares data, then retrieves candidates, organizes evidence, and answers with sources](../resources/diagrams/rag-pipeline-overview.en.png)
 
-Top: store the notice. Bottom: retrieve it. Find the hours in the opening example. Skip the dashed box for now.
+The top row indexes the notice. Follow the bottom row to the evidence for “9 a.m. on Tuesday.” Skip dashed boxes at first.
 
 <div class="reader-table-picker" align="center" markdown="1">
 
@@ -277,7 +277,7 @@ Learn to update and delete memories, expire old information and keep users’ da
 
 ## 🎯 Curated projects and learning resources
 
-Store the notice in a new **Chroma** collection as in Exercise 2. Which line confirms 9 a.m. Tuesday? Ranked too low? Try [reranking](https://huggingface.co/learn/cookbook/en/advanced_rag).
+Add the notice to a new **Chroma** collection in Exercise 2. Which line confirms 9 a.m. Tuesday? If it ranks low, try [reranking](https://huggingface.co/learn/cookbook/en/advanced_rag).
 
 - For a museum name, **Best Matching 25 (BM25)** ranks documents by keyword matches.
 - For hours in a table, use **Structured Query Language (SQL)** to look up Tuesday’s row.
@@ -317,4 +317,4 @@ Store the notice in a new **Chroma** collection as in Exercise 2. Which line con
 - [ ] I compared two search methods on the same questions.
 - [ ] If I added memory, I verified that only approved information is saved and users can view, edit and delete it.
 
-Will both pass after a change? Bring both runs to [Stage 7](07-multi-agent-production.en.md).
+Will both still pass after a change? Check both runs in [Stage 7 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable](07-multi-agent-production.en.md).
