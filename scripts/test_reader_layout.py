@@ -306,3 +306,11 @@ def test_phone_comparisons_leave_room_for_both_column_headings():
     css = (ROOT / "docs/stylesheets/extra.css").read_text(encoding="utf8")
     rule = re.search(r'table\[data-reading-table="2"\]:not\(\[class\]\) :is\(th, td\) \{([^}]+)\}', css)
     assert rule and "min-inline-size: 6em" in rule[1]
+
+
+def test_stage_zero_prompts_wrap_clear_of_the_copy_button():
+    css = (ROOT / "docs/stylesheets/extra.css").read_text(encoding="utf8")
+    rule = re.search(r":has\(#expense-practice\) \.highlight pre > code \{([^}]+)\}", css)
+    assert rule and "white-space: pre-wrap" in rule[1]
+    assert "overflow-wrap: anywhere" in rule[1]
+    assert "padding-inline-end: 2.5rem" in rule[1]

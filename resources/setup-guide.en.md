@@ -159,6 +159,8 @@ This repo currently uses these practice tags: `gemma4:e4b` for Stages 1–2, `qw
 
 <a id="b--install-your-local-environment-about-10-minutes"></a>
 
+<a id="install-python"></a>
+
 ## 🛠 B — Set Up the Python Runtime
 
 Here `uv` manages both Python and packages. Install `uv` first:
@@ -183,7 +185,7 @@ uv python install 3.12
 uv run --python 3.12 python --version
 ```
 
-When the last line shows `Python 3.12`, B is complete. `uv` also supports other Python versions; this tutorial fixes 3.12 to reduce package-compatibility problems for beginners.
+When you see `Python 3.12`, skip to C for `hello-claude.py`. For Stage 3, set up the virtual environment below.
 
 <details markdown="1">
 <summary>View operating-system alternatives if installation fails</summary>
@@ -196,6 +198,24 @@ When the last line shows `Python 3.12`, B is complete. `uv` also supports other 
 Already having Python 3.10–3.14 is fine; `uv` will find an available Python. The commands above simply prepare a consistent 3.12 for this tutorial.
 
 </details>
+
+### Stage 3
+
+Open a terminal in the project root (the folder with `examples/stage-3`). If `.venv` is missing, create it with `pip` included. This virtual environment keeps packages local to the project.
+
+```bash
+uv venv --python 3.12 --seed .venv
+```
+
+In each new terminal, activate the environment from the project root.
+
+- macOS/Linux (bash or zsh) — `source .venv/bin/activate`
+- Windows PowerShell — `.\.venv\Scripts\Activate.ps1`
+- Windows Command Prompt (cmd) — `.venv\Scripts\activate.bat`
+
+If PowerShell blocks the script, open Command Prompt (cmd) in the project root and run the last line above.
+
+Run `python -m pip --version` in the same window. Look for `.venv` in the path and `python 3.12`. Keep using this window for [Stage 3](../stages/03-tool-use-and-hello-agent.en.md).
 
 <a id="c--run-your-first-hello-claudepy-about-5-minutes"></a>
 

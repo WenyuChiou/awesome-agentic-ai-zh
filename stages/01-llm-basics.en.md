@@ -251,18 +251,7 @@ On the left, the model learns and replies. On the right, the assistant uses tool
 
 ### What can an agent help you do?
 
-The same assistant can help with more than meetings.
-
-<div class="reader-route-table" role="region" tabindex="0" aria-label="Four common uses for AI agents" markdown="1">
-
-| Common use | How you might ask for help |
-| :--- | :--- |
-| **Personal Agent** | Find a time when everyone is free. Show me a draft first, then send it only after I agree. |
-| **Coding Agent** | Fix this error, then run the tests again. |
-| **Research Agent** | Find several sources, compare their claims, and include the original links. |
-| **Business Workflow Agent** | Route each customer question to the responsible team. Leave uncertain cases for a colleague. |
-
-</div>
+Scheduling a meeting is just one use. See <a href="00-foundations.en.md#agent-types" target="_self">four common uses in Stage 0</a>.
 
 ## How do I start the first exercise?
 
@@ -277,7 +266,7 @@ Get a reply, then [check specs](#user-content-model-reference) to switch models.
 
 ## 🚪 Entry Conditions
 
-Ollama needs no cloud key. New to Python? [Try Stage 0](00-foundations.en.md#first-local-exercise).
+Ollama needs no cloud key. New to Python? [Try the first Python example](../resources/first-python.en.md#first-local-exercise).
 
 <details markdown="1">
 <summary>What do I need to install, and how much time and money will it take?</summary>

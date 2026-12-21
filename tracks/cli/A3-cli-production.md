@@ -16,7 +16,7 @@
 第二版
 [Handout](notes.md)
 
-兩版的完整檔案清單都一樣
+兩版的完整檔案清單
 README.md
 notes.md
 
@@ -25,9 +25,9 @@ notes.md
 只看這些文字，不要改檔。
 ```
 
-**找不到 `handout.md`，改成 `notes.md` 就找到了。** 沒有清單就無法確認。檔案在，內容也可能有錯。
+**找不到 `handout.md`，改成 `notes.md` 就找到了。** 沒清單就無法確認。檔案內容也可能有錯。
 
-在 [GitHub](../../stages/00-foundations.md) 提出**合併請求（Pull Request，PR）**，請同學審查，讓 GitHub 自動檢查每次修改。
+在 [GitHub](../../resources/github-guide.md#share-changes) 提出**合併請求（Pull Request，PR）**，請同學審查，也能設定自動檢查。
 
 ## 📌 學習目標
 

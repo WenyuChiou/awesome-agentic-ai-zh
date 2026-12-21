@@ -6,7 +6,7 @@ Want to use an existing assistant? Choose **Track A** and use a chat app or a te
 
 **How to use this checklist**
 
-1. Using an app? [Check a draft reminder](branches/for-everyday-users.en.md#reminder-practice). For the terminal or coding lessons, try the [Stage 0 self-check](stages/00-foundations.en.md).
+1. New to AI agents? Start with [Stage 0](stages/00-foundations.en.md). To try an app right away, [check a reminder](branches/for-everyday-users.en.md#reminder-practice).
 2. Read the chapter’s **learning goals** and prerequisites, then try the first exercise.
 3. Once you pass the **self-check**, come back and tick the box. Copy this list or fork the project on GitHub. **This is your own record. You don’t need to submit it.**
 
@@ -23,13 +23,17 @@ Once you can check a draft, [try the quote project](CAPSTONE.en.md#track-a-proje
 
 <a id="shared-foundations-required-for-both-tracks"></a>
 
-## Foundations for terminal users and builders
+<a id="foundations-for-terminal-users-and-builders"></a>
 
-- [ ] **Stage 0 — Foundations** · [`stages/00-foundations.en.md`](stages/00-foundations.en.md)
-  Try the self-check to see which basics to review.
+## Shared foundations
+
+You can do the chat exercises in all three lessons on a phone. Try the code examples if you want to build your own tools.
+
+- [ ] **Stage 0 — What is an AI agent?** · [`stages/00-foundations.en.md`](stages/00-foundations.en.md)
+  Give an example of a personal agent. Use three meal costs to check what you spent and what you can claim.
 
 - [ ] **Stage 1 — LLM Basics** · [`stages/01-llm-basics.en.md`](stages/01-llm-basics.en.md)
-  Ask a model a question from your program, then try the self-check.
+  Compare the reply with the group chat. Who answered? Which times are still uncertain?
 
 - [ ] **Stage 2 — Prompt Design** · [`stages/02-prompt-engineering.en.md`](stages/02-prompt-engineering.en.md)
   Compare answers with and without an example, then try the self-check.
@@ -54,7 +58,8 @@ Once you can check a draft, [try the quote project](CAPSTONE.en.md#track-a-proje
 
 - [ ] **Stage 3 — Tool Use & Your First Agent Loop** ⭐ · [`stages/03-tool-use-and-hello-agent.en.md`](stages/03-tool-use-and-hello-agent.en.md)
 - [ ] **Stage 4 — Workflow Graphs & Agent Frameworks** · [`stages/04-agent-frameworks.en.md`](stages/04-agent-frameworks.en.md)
-- [ ] **Stage 5 — Claude Code Ecosystem** ⭐⭐(shared by both tracks)· [`stages/05-claude-code-ecosystem.en.md`](stages/05-claude-code-ecosystem.en.md)
+- [ ] **Stage 5 — Claude Code Ecosystem** ⭐⭐(shared by both tracks)· [`stages/05-claude-code-ecosystem.en.md`](stages/05-claude-code-ecosystem.en.md#track-b-start)
+  Start at 5.5. Split up the research on local attractions and check the sources.
 - [ ] **Stage 6 — Context Management: RAG and Memory** · [`stages/06-memory-rag.en.md`](stages/06-memory-rag.en.md)
 - [ ] **Stage 7 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable** · [`stages/07-multi-agent-production.en.md`](stages/07-multi-agent-production.en.md)
 - [ ] **Stage 7.5 — Advanced Agentic Concepts (optional)** · [`stages/07.5-advanced-agentic-concepts.en.md`](stages/07.5-advanced-agentic-concepts.en.md)

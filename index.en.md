@@ -18,17 +18,24 @@ hide:
 
 # The AI Agent learning map
 
-Learn to use or build an **AI Agent**. Each chapter explains one idea in plain language. Then try an exercise.
+Learn to use an **AI Agent** or build your own with plain language and short exercises.
 
-Explore [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-projects) or take a [**free course**](resources/courses.en.md) online to solve problems at work or at home.
+See how others solve problems at work or at home with [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-projects) and [**free courses**](resources/courses.en.md).
 
-**Use an AI agent or build your own?**<br>
-Choose **A** to use an app like [Meta Muse](https://muse.ai/) or **B** to build an assistant or design a workflow. New to coding? [Make an expense tracker in Stage 0](stages/00-foundations.en.md#expense-practice), then [try the Python example](stages/00-foundations.en.md#first-local-exercise).
+<div class="aaz-definition-anchor"><a id="-first-what-is-an-ai-agent"></a></div>
+
+## First: what is an AI Agent?
+
+An **AI Agent** works toward your goal in steps. It picks the next step and uses tools as needed. Each result tells it to keep going, try another approach or stop and ask you.
+
+Ask it to find a meeting time. With read-only permission for your calendar, it can list openings but can’t send invitations.
+
+**New here?** [Meet AI agents in Stage 0](stages/00-foundations.en.md){ target="_self" }. Choose A for apps like [Meta Muse](https://muse.ai/) or B to design a workflow.
 
 <div class="aaz-start-actions" markdown="1">
 
-[A · Draft a reminder (no code)](branches/for-everyday-users.en.md#-first-exercise-turn-a-fictional-message-into-a-checkable-reminder){ .aaz-primary }
-[B · Build with Python (Stage 1)](stages/01-llm-basics.en.md){ .aaz-build }
+[A · Use an agent (no code)](branches/for-everyday-users.en.md#-first-exercise-turn-a-fictional-message-into-a-checkable-reminder){ .aaz-primary }
+[B · Build an agent (Stage 3)](stages/03-tool-use-and-hello-agent.en.md){ .aaz-build }
 [View the map](#course-map)
 [Plan a lesson](resources/study-plan.en.md)
 
@@ -37,14 +44,14 @@ Choose **A** to use an app like [Meta Muse](https://muse.ai/) or **B** to build 
 
 ## Course map
 
-Track A has two starting points. Using an app? [Check a draft reminder](branches/for-everyday-users.en.md#reminder-practice) or [pick a task](#role-exercises). To edit files in a terminal or build your own tool on Track B, start with Stages 0–2. Know Python and Git? Try the Stage 0 self-check.
+Stages 0–2 cover the basics. Choose A to practice in an app. A1–A3 are optional terminal lessons. You can also [pick a role exercise](#role-exercises).
 
 <div class="aaz-map-foundation" markdown="1">
 
 ### Shared foundations
 
 <ol class="aaz-map-stops" role="list">
-<li><a href="stages/00-foundations.en.md"><span class="aaz-glyph aaz-glyph--setup" aria-hidden="true"></span><span><span class="aaz-map-number">0</span> Set up</span></a></li>
+<li><a href="stages/00-foundations.en.md" target="_self"><span class="aaz-glyph aaz-glyph--setup" aria-hidden="true"></span><span><span class="aaz-map-number">0</span> Meet AI agents</span></a></li>
 <li><a href="stages/01-llm-basics.en.md"><span class="aaz-glyph aaz-glyph--model" aria-hidden="true"></span><span><span class="aaz-map-number">1</span> Language models</span></a></li>
 <li><a href="stages/02-prompt-engineering.en.md"><span class="aaz-glyph aaz-glyph--prompt" aria-hidden="true"></span><span><span class="aaz-map-number">2</span> Prompts</span></a></li>
 </ol>
@@ -56,9 +63,9 @@ Track A has two starting points. Using an app? [Check a draft reminder](branches
 ## Pick a learning track
 
 <div class="aaz-map-lane aaz-map-lane-a">
-<a href="tracks/cli/A1-cli-intro.en.md" class="aaz-map-track">
+<a href="branches/for-everyday-users.en.md#reminder-practice" class="aaz-map-track">
   <span class="aaz-map-letter">Track A</span>
-  <strong>Use a terminal (optional)</strong>
+  <strong>Use an existing agent</strong>
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
 <ol class="aaz-map-stops" role="list">
@@ -70,7 +77,7 @@ Track A has two starting points. Using an app? [Check a draft reminder](branches
 </ol>
 </div>
 <div class="aaz-map-lane aaz-map-lane-b">
-<a href="stages/01-llm-basics.en.md" class="aaz-map-track">
+<a href="stages/03-tool-use-and-hello-agent.en.md" class="aaz-map-track">
   <span class="aaz-map-letter">Track B</span>
   <strong>Build your own agent</strong>
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
@@ -78,7 +85,7 @@ Track A has two starting points. Using an app? [Check a draft reminder](branches
 <ol class="aaz-map-stops" role="list">
 <li><a href="stages/03-tool-use-and-hello-agent.en.md" aria-label="3 · Tool Use &amp; Your First Agent Loop"><span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span>3</span></a></li>
 <li><a href="stages/04-agent-frameworks.en.md" aria-label="4 · Workflow Graphs &amp; Agent Frameworks"><span class="aaz-glyph aaz-glyph--branches" aria-hidden="true"></span><span>4</span></a></li>
-<li><a href="stages/05-claude-code-ecosystem.en.md" class="aaz-map-shared" aria-label="5 · Claude Code ecosystem · Shared stop"><span class="aaz-glyph aaz-glyph--ecosystem" aria-hidden="true"></span><span>5</span></a></li>
+<li><a href="stages/05-claude-code-ecosystem.en.md#track-b-start" class="aaz-map-shared" aria-label="5 · Claude Code ecosystem · Shared stop"><span class="aaz-glyph aaz-glyph--ecosystem" aria-hidden="true"></span><span>5</span></a></li>
 <li><a href="stages/06-memory-rag.en.md" aria-label="6 · Memory and document retrieval"><span class="aaz-glyph aaz-glyph--memory" aria-hidden="true"></span><span>6</span></a></li>
 <li><a href="stages/07-multi-agent-production.en.md" aria-label="7 · Agent Production Engineering"><span class="aaz-glyph aaz-glyph--launch" aria-hidden="true"></span><span>7</span></a></li>
 <li><a href="stages/07.5-advanced-agentic-concepts.en.md" class="aaz-map-reading" aria-label="7.5 · Advanced concepts (optional) · Advanced reading"><span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span><span>7.5</span></a></li>
@@ -88,9 +95,15 @@ Track A has two starting points. Using an app? [Check a draft reminder](branches
 
 </div>
 
-**Try the app.** A friend texts, “Poster due by Friday.” Ask your assistant to draft a reminder. Does it flag the missing time? Is it still unsent? [Check what your assistant can read or change before connecting a calendar.](branches/for-everyday-users.en.md#agent-permissions)
+[Try a meal expense report](stages/00-foundations.en.md#expense-practice){ target="_self" }　Give the agent three meal costs. Check what you spent and what you can claim.
 
-Your agent checks the temperature, drafts an alert and waits for your OK to send it. That’s a **workflow**.
+**An app is enough for Track A.** A friend says “Poster due by Friday.” [Check the draft reminder](branches/for-everyday-users.en.md#reminder-practice). Does it flag the missing time? Is it unsent?
+
+[Review calendar permissions](branches/for-everyday-users.en.md#agent-permissions), then [try one rule on two notices](tracks/cli/A2-cli-workflow.en.md#cli-5). If your app supports scheduling, try [recurring quote checks](examples/capstone/quotation-review/README.en.md#which-update-deserves-your-attention).
+
+Try A1 if you want to edit files with terminal commands.
+
+**New to coding?** [Meet the tools](resources/first-python.en.md#developer-tools){ target="_self" }, then [run the Python example](resources/first-python.en.md#first-local-exercise){ target="_self" }.
 
 **Choose one track for your capstone.**
 
@@ -106,7 +119,7 @@ Your agent checks the temperature, drafts an alert and waits for your OK to send
 
 ## What would you like to try first?
 
-For a literature review, ask for numbers and sources, then check the papers. Or turn meeting notes into a to-do list.
+Try a task from your own work at any point.
 
 <div class="aaz-role-links">
 <ul role="list">
@@ -135,85 +148,80 @@ For a literature review, ask for numbers and sources, then check the papers. Or 
 
 Compare the answer with the source. For example, if the meeting notes don’t say who owns a task, the assistant shouldn’t assign it to anyone.
 
-<div class="aaz-definition-anchor"><a id="-first-what-is-an-ai-agent"></a></div>
-
-## First: what is an AI Agent?
-
-Give an **AI Agent** a goal. It decides what to do next, uses tools when needed, and checks the result. It can keep going, try another approach, or stop and ask you.
-
-For example, ask it to find a time for a meeting. With permission to read your calendar only, it can list free times but can’t send invitations.
 
 <a id="stage-0-through-stage-8-plus-the-stage-75-reading-stop"></a>
 
 ## What will you do in Stages 0–8?
 
-Both terminal users and builders take Stage 5. On the terminal route, you can start the project after A3. Stage 8 is optional and covers browser use. If you’re building your own tool, go from Stage 7 to Stage 8. You can skip Stage 7.5.
+Learn to check information before connecting tools. Both tracks use Stage 5. On B, you can go straight from Stage 7 to Stage 8.
 
 <ul class="aaz-route-list aaz-catalog" role="list">
-<li><a href="stages/00-foundations.en.md" class="aaz-route-link">
+<li><a href="stages/00-foundations.en.md" target="_self" class="aaz-route-link">
     <span class="aaz-route-label">Stage 0</span>
-    <span class="aaz-route-title">Foundations</span>
-    <span class="aaz-route-result">Test an expense tracker with three meals. For coding practice, look up a GitHub follower count with Python.</span>
+    <span class="aaz-route-title">Meet AI agents</span>
+    <span class="aaz-route-result">Is a personal agent an AI agent? Explore common uses and see how models and tools work together.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/01-llm-basics.en.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 1</span>
     <span class="aaz-route-title">Language models</span>
-    <span class="aaz-route-result">Choose a model and write a few lines of code to ask it a question.</span>
+    <span class="aaz-route-result">What’s the “brain” of an AI agent? See what a model can learn from messages and what it still needs to ask.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/02-prompt-engineering.en.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 2</span>
-    <span class="aaz-route-title">Prompt design</span>
-    <span class="aaz-route-result">Add an example to the same question and compare the answers.</span>
+    <span class="aaz-route-title">Writing prompts</span>
+    <span class="aaz-route-result">How do I explain what I need? Ask for a one-line draft about the meeting. Specify what to use and how to reply.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 
 <li><a href="stages/03-tool-use-and-hello-agent.en.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 3</span>
     <span class="aaz-route-title">Tool Use &amp; Your First Agent Loop</span>
-    <span class="aaz-route-result">Build an assistant that checks the city before looking up the weather.</span>
+    <span class="aaz-route-result">Check the city and units against a practice response of 26°C.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/04-agent-frameworks.en.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 4</span>
     <span class="aaz-route-title">Workflow Graphs &amp; Agent Frameworks</span>
-    <span class="aaz-route-result">Decide whether to look up information before drafting a travel guide.</span>
+    <span class="aaz-route-result">Plan when to look up facts, draft and wait for approval.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/05-claude-code-ecosystem.en.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 5</span>
-    <span class="aaz-route-title">Claude Code ecosystem</span>
-    <span class="aaz-route-result">Write a reusable checklist (Skill) the assistant can follow next time.</span>
+    <span class="aaz-route-title">Tools, rules and teamwork</span>
+    <span class="aaz-route-result">A uses 5.1–5.4 to save a checklist. B uses 5.5–5.7 to split up research for a travel guide.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/06-memory-rag.en.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 6</span>
-    <span class="aaz-route-title">Memory and document retrieval</span>
-    <span class="aaz-route-result">Use a notice to answer a question about opening hours. Remember which detail the reader wants first.</span>
+    <span class="aaz-route-title">Look up facts and remember preferences</span>
+    <span class="aaz-route-result">Answer from a notice. Ask before saving preferences.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/07-multi-agent-production.en.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 7</span>
     <span class="aaz-route-title">Agent Production Engineering</span>
-    <span class="aaz-route-result">Check a summary for errors and wait for someone to approve it before sending.</span>
+    <span class="aaz-route-result">Test results, trace errors, ask for approval and resume.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/07.5-advanced-agentic-concepts.en.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 7.5</span>
-    <span class="aaz-route-title">Advanced concepts (optional)</span>
-    <span class="aaz-route-result">Add a check and try the same questions again. Count how many errors remain.</span>
+    <span class="aaz-route-title">Advanced design (optional)</span>
+    <span class="aaz-route-result">Compare errors, time and cost before and after a change.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/08-agent-interfaces.en.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 8</span>
-    <span class="aaz-route-title">Agent interfaces</span>
-    <span class="aaz-route-result">Have the assistant open a specific page and check its web address.</span>
+    <span class="aaz-route-title">Use a browser or desktop</span>
+    <span class="aaz-route-result">Limit pages and actions. Verify the results in the log.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 </ul>
 
 ## Learning resources
+
+Read the learning goal. Try the example. Change one thing and try again.
 
 Look up a term in the [glossary](resources/glossary.en.md), explore [open-source projects in Stage 4](stages/04-agent-frameworks.en.md#-curated-projects) or try a [free course](resources/courses.en.md).
 

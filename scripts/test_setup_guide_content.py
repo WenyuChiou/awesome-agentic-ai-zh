@@ -144,7 +144,33 @@ def test_legacy_chooser_and_all_published_a_to_e_anchors_remain_exact(
         "en": "-choose-one-door-first",
         "zh-Hans": "-先选一扇门",
     }
-    assert explicit == (chooser[locale], *LEGACY_ANCHORS[locale])
+    a, b, c, d, e = LEGACY_ANCHORS[locale]
+    assert explicit == (chooser[locale], a, b, "install-python", c, d, e)
+    assert re.search(r'<a id="install-python"></a>\s+## 🛠 B ', text)
+
+
+@pytest.mark.parametrize("page", PAGES.values())
+def test_stage_3_links_to_an_activated_python_with_pip(page: Path) -> None:
+    stage = ROOT / "stages" / page.name.replace("setup-guide", "03-tool-use-and-hello-agent")
+    lesson = _without_details(stage.read_text(encoding="utf-8"))
+    entry = lesson[lesson.index("## 🚪") : lesson.index("## 🧩")]
+    assert f"](../resources/{page.name}#install-python)" in entry
+    assert f"](../resources/{page.name}#stage-3)" in entry
+
+    guide = _without_details(page.read_text(encoding="utf-8"))
+    setup = guide[guide.index("### Stage 3\n") : guide.index("## 🛠 C")]
+    assert "examples/stage-3" in setup
+    create = setup.index("uv venv --python 3.12 --seed .venv")
+    verify = setup.index("python -m pip --version")
+    for activate in (
+        "source .venv/bin/activate",
+        r".\.venv\Scripts\Activate.ps1",
+        r".venv\Scripts\activate.bat",
+    ):
+        assert create < setup.index(activate) < verify
+    fallback = setup[setup.index("activate.bat") : verify]
+    assert "PowerShell" in fallback and "cmd" in fallback
+    assert "Stage 3" in setup[verify:]
 
 
 @pytest.mark.parametrize("page", PAGES.values())

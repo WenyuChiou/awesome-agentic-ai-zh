@@ -6,7 +6,7 @@
 
 **怎么用这份清单**
 
-1. 只用 App，先[核对提醒草稿](branches/for-everyday-users.zh-Hans.md#reminder-practice)。想用终端或自己写代码，先做 [Stage 0 自我检查](stages/00-foundations.zh-Hans.md)。
+1. 第一次接触 AI 智能体？从 [Stage 0](stages/00-foundations.zh-Hans.md) 开始。想直接试用 App？先[核对一条提醒](branches/for-everyday-users.zh-Hans.md#reminder-practice)。
 2. 看这一章的**学习目标**和前提条件，做第一个练习。
 3. 通过章末的**自我检查**，再回来打勾。可以复制这份清单，或在 GitHub 复制项目（Fork）。**进度留给自己看，不用交作业。**
 
@@ -23,13 +23,17 @@
 
 <a id="共用基础两条轨道都要"></a>
 
-## 共用基础（终端和开发课程）
+<a id="共用基础终端和开发课程"></a>
 
-- [ ] **Stage 0 — 基础准备** · [`stages/00-foundations.zh-Hans.md`](stages/00-foundations.zh-Hans.md)
-  先做自我检查，看看哪些基础需要补。
+## 共用基础
+
+用手机就能做完这三章的对话练习。想写代码，再看其中的代码示例。
+
+- [ ] **Stage 0 — 认识 AI 智能体** · [`stages/00-foundations.zh-Hans.md`](stages/00-foundations.zh-Hans.md)
+  举例说明什么是个人 AI 智能体。用三笔餐费算出花了多少、能报销多少。
 
 - [ ] **Stage 1 — LLM 基础** · [`stages/01-llm-basics.zh-Hans.md`](stages/01-llm-basics.zh-Hans.md)
-  试着用程序向模型提问，再做章末的自我检查。
+  对照群聊消息，找出哪些人已回复，哪些时间还不能确定。
 
 - [ ] **Stage 2 — Prompt 设计** · [`stages/02-prompt-engineering.zh-Hans.md`](stages/02-prompt-engineering.zh-Hans.md)
   比较有无示例时的回答，再做章末的自我检查。
@@ -54,7 +58,8 @@
 
 - [ ] **Stage 3 — 工具使用与第一个 Agent Loop** ⭐ · [`stages/03-tool-use-and-hello-agent.zh-Hans.md`](stages/03-tool-use-and-hello-agent.zh-Hans.md)
 - [ ] **Stage 4 — Workflow Graph 与 Agent 框架** · [`stages/04-agent-frameworks.zh-Hans.md`](stages/04-agent-frameworks.zh-Hans.md)
-- [ ] **Stage 5 — Claude Code 生态** ⭐⭐(两轨共用)· [`stages/05-claude-code-ecosystem.zh-Hans.md`](stages/05-claude-code-ecosystem.zh-Hans.md)
+- [ ] **Stage 5 — Claude Code 生态** ⭐⭐(两轨共用)· [`stages/05-claude-code-ecosystem.zh-Hans.md`](stages/05-claude-code-ecosystem.zh-Hans.md#track-b-start)
+  从 5.5 开始，分头查景点资料，核对来源。
 - [ ] **Stage 6 — 上下文管理：RAG 与 Memory** · [`stages/06-memory-rag.zh-Hans.md`](stages/06-memory-rag.zh-Hans.md)
 - [ ] **Stage 7 — Agent 上线工程：可测、可看、可停、可恢复** · [`stages/07-multi-agent-production.zh-Hans.md`](stages/07-multi-agent-production.zh-Hans.md)
 - [ ] **Stage 7.5 — 进阶 Agentic 概念（选修）** · [`stages/07.5-advanced-agentic-concepts.zh-Hans.md`](stages/07.5-advanced-agentic-concepts.zh-Hans.md)

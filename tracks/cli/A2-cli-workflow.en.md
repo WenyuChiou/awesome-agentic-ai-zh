@@ -170,7 +170,7 @@ Use a clean repo with a committed `README.md` and no `handout.md`. `git status -
 <details markdown="1">
 <summary>Only have the text file from A1? Make a Git practice project</summary>
 
-Run `git --version` in a terminal. If you don’t see a version, [install Git in Stage 0](../../stages/00-foundations.en.md#first-local-exercise) and try again.
+Run `git --version` in a terminal. If you don’t see a version, [see how to install Git](https://git-scm.com/downloads) and try again.
 
 Make an empty folder outside any existing project. Save the word `Demo` as `README.md` there, without a trailing `.txt`. Open a terminal in that folder. Run each line in order. Git saves a first version so you can compare later edits.
 
@@ -181,7 +181,7 @@ git commit -m "Add guide"
 git status --short
 ```
 
-Continue once the commit succeeds and the last command prints nothing. If Git asks who you are, [set your name and email in Stage 0](../../stages/00-foundations.en.md#first-commit-author) and retry the last two lines.
+Continue once the commit succeeds and the last command prints nothing. If Git asks who you are, [set your Git name and email](../../resources/first-python.en.md#first-commit-author) and retry the last two lines.
 
 </details>
 

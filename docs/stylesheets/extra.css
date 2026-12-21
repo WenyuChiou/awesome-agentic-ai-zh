@@ -1834,10 +1834,6 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
   .md-typeset .reader-resource-catalog table:has(thead th:nth-child(2)[width="300"]) thead th:nth-child(5) { width: 23%; }
 }
 
-@media (min-width: 901px) {
-  .md-typeset .reader-route-table table:not([class]) th[width="260"] { width: 300px; min-width: 300px; }
-}
-
 /* A local plan above the same three exercises available without scripts. */
 .md-typeset .study-card {
   background: var(--aaz-paper);
@@ -1895,4 +1891,94 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
 .md-typeset .study-card [role="status"] { color: var(--aaz-muted); font-size: .72rem; margin: .45rem 0 0; }
 @media (max-width: 56em) {
   .study-controls { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Stage 0 keeps a plain comparison table on GitHub. The site shows the three linked steps. */
+.md-typeset .agent-parts {
+  color: var(--aaz-ink);
+  margin: 1.3em auto;
+  max-width: 48rem;
+}
+.md-typeset .agent-parts .md-typeset__table { display: block; padding: 0; }
+.md-typeset .agent-parts .md-typeset__scrollwrap { margin: 0; }
+.md-typeset .agent-parts table:not([class]) {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font-size: inherit;
+}
+.md-typeset .agent-parts thead {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.md-typeset .agent-parts tbody {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: .65rem;
+}
+.md-typeset .agent-parts table:not([class]) tr {
+  --part: #6c978e;
+  display: flex;
+  flex-direction: column;
+  padding: .85rem .6rem .45rem;
+  background: color-mix(in srgb, var(--part) 10%, var(--aaz-card));
+  border: 1px solid color-mix(in srgb, var(--part) 56%, var(--aaz-line));
+  border-radius: .75rem;
+  box-shadow: none;
+}
+.md-typeset .agent-parts table:not([class]) tr:nth-child(2) { --part: #b68952; }
+.md-typeset .agent-parts table:not([class]) tr:nth-child(3) { --part: #8188b8; }
+.md-typeset .agent-parts table:not([class]) td {
+  display: block;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  text-align: center;
+  font-size: .75rem;
+  line-height: 1.55;
+}
+.md-typeset .agent-parts table:not([class]) tr:hover td { background: transparent; }
+.md-typeset .agent-parts td:first-child { margin-bottom: .3rem; }
+.md-typeset .agent-parts table:not([class]) td:last-child { display: flex; flex: 1; flex-direction: column; }
+.md-typeset .agent-parts td img.course-symbol {
+  display: block;
+  width: 2.6rem;
+  height: 2.6rem;
+  margin: 0 auto .4rem;
+}
+.md-typeset .agent-parts td a {
+  display: grid;
+  align-items: center;
+  min-height: 44px;
+  margin-top: auto;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+@media (max-width: 44rem) {
+  .md-typeset .agent-parts tbody { grid-template-columns: 1fr; gap: .4rem; }
+  .md-typeset .agent-parts table:not([class]) tr {
+    padding: .65rem .7rem .1rem 3.6rem;
+    position: relative;
+  }
+  .md-typeset .agent-parts table:not([class]) td { text-align: left; }
+  .md-typeset .agent-parts td:first-child { margin-bottom: 0; }
+  .md-typeset .agent-parts td img.course-symbol {
+    position: absolute;
+    left: .65rem;
+    top: .8rem;
+    width: 2.3rem;
+    height: 2.3rem;
+  }
+}
+
+/* The two copyable meal prompts should stay readable next to Material's copy control. */
+.md-typeset:has(#expense-practice) .highlight pre > code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding-inline-end: 2.5rem;
 }

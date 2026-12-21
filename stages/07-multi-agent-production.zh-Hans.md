@@ -149,6 +149,8 @@ Eval 可以让 Loop 重试、让 Graph 换路，或要求 Harness 停止。把 H
 学习顺序是 [Stage 3 的 Agent Loop](03-tool-use-and-hello-agent.zh-Hans.md) → [Stage 4 的 Workflow Graph／Agent Framework](04-agent-frameworks.zh-Hans.md) → 本章的安全上线集成。**Loop Engineering** 是 IBM 使用的新兴说法。**Graph Engineering** 的用法还不统一。
 
 <a id="-harness-engineering--production-agent-runtime-的工程设计--本-stage-核心概念"></a>
+<a id="agent-harness"></a>
+
 ## 🏗 Agent Harness：先把安全工作间准备好
 
 模型像会想办法的大脑，但它不能自己读档、寄信或保存进度。Agent Harness 把工具和规则接在模型旁边，也常负责运行 Agent Loop。外层调度器可以多次调用同一个 Harness，所以 Harness 不只代表一次很短的运行。正式设计这个环境的工作常叫 **Harness Engineering**。来源：[OpenAI — Harness engineering](https://openai.com/index/harness-engineering/)、[Anthropic — Agent harness 定义](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)、[Anthropic — Managed agents](https://www.anthropic.com/engineering/managed-agents)。

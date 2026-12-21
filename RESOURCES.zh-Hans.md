@@ -6,6 +6,8 @@
 
 ## 📌 先选你现在要做的事
 
+需要时再看　[开源项目入门](resources/github-guide.zh-Hans.md) · [第一次运行 Python 示例](resources/first-python.zh-Hans.md)
+
 不用把整份清单读完。先选择你现在要做的事：
 
 <div align="center" markdown="1" class="reader-table-picker reader-table-picker--task" role="region" tabindex="0" aria-label="按需求选资源">

@@ -1,5 +1,5 @@
 site_name: awesome-agentic-ai-zh
-site_description: A trilingual 10-stop learning roadmap for agentic AI (English / 繁中 / 简中) — 8 topic stages plus Stage 0 readiness and the Stage 7.5 reading stop, with hands-on exercises and curated projects.
+site_description: A trilingual 10-stop learning roadmap for agentic AI (English / 繁中 / 简中) — 8 topic stages plus an introduction to AI agents and the Stage 7.5 reading stop, with hands-on exercises and curated projects.
 site_url: https://wenyuchiou.github.io/awesome-agentic-ai-zh/
 repo_url: https://github.com/WenyuChiou/awesome-agentic-ai-zh
 repo_name: WenyuChiou/awesome-agentic-ai-zh
@@ -104,6 +104,9 @@ plugins:
             實作: Walkthroughs
             Agent 安全入門（選讀）: Agent Safety Basics (optional)
             資源: Resources
+            Stage 0 — 認識 AI 代理人: Stage 0 — What is an AI agent?
+            開源專案入門: Getting started with GitHub
+            第一次跑 Python 範例: Your first Python example
             貢獻: Contributing
         - locale: zh-Hans
           name: 简体中文
@@ -130,6 +133,9 @@ plugins:
             實作: 实作
             Agent 安全入門（選讀）: Agent 安全入门（选读）
             資源: 资源
+            Stage 0 — 認識 AI 代理人: Stage 0 — 认识 AI 智能体
+            開源專案入門: 开源项目入门
+            第一次跑 Python 範例: 第一次运行 Python 示例
             貢獻: 贡献
           # Material ships no `zh-Hans.html` UI partial (it predates strict
           # BCP-47 — uses `zh` for Simplified). Map this locale's chrome to
@@ -182,11 +188,13 @@ nav:
   - 學習指南:
       - 怎麼用: docs/HOW_TO_USE.md
       - AI 陪練: resources/study-plan.md
+      - 開源專案入門: resources/github-guide.md
+      - 第一次跑 Python 範例: resources/first-python.md
       - 專案說明: about.md
       - 路線圖: ROADMAP.md
       - 書本版: https://wenyuchiou.github.io/awesome-agentic-ai-zh/book/
   - 共用基礎:
-      - Stage 0 — Foundations: stages/00-foundations.md
+      - Stage 0 — 認識 AI 代理人: stages/00-foundations.md
       - Stage 1 — LLM Basics:
           - Overview: stages/01-llm-basics.md
           - Model Training & Adaptation: resources/model-training-guide.md

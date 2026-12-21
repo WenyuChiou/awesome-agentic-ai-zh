@@ -20,7 +20,7 @@
 
 | Stage | Maintainer | 加入日期 |
 |:---|:---|:---|
-| Stage 0 — 基礎準備 | （社群 PR 機會） | — |
+| Stage 0 — 認識 AI 代理人 | （社群 PR 機會） | — |
 | Stage 1 — LLM 入門 | （社群 PR 機會） | — |
 | Stage 2 — Prompt 設計 | （社群 PR 機會） | — |
 

@@ -6,7 +6,7 @@
 
 **怎麼用這份清單**
 
-1. 只用 App，先[核對提醒草稿](branches/for-everyday-users.md#reminder-practice)。想用終端機或自己寫程式，先做 [Stage 0 自我檢查](stages/00-foundations.md)。
+1. 第一次接觸 AI 代理人？從 [Stage 0](stages/00-foundations.md) 開始。想直接試用 App？先[核對一則提醒](branches/for-everyday-users.md#reminder-practice)。
 2. 看這一章的**學習目標**和進入條件，做第一個練習。
 3. 通過章末的**自我檢查**，再回來打勾。可以複製這份清單，或在 GitHub 複製專案（Fork）。**進度留給自己看，不用交作業。**
 
@@ -23,13 +23,17 @@
 
 <a id="共用基礎兩條軌道都要"></a>
 
-## 共用基礎（終端機和開發課程）
+<a id="共用基礎終端機和開發課程"></a>
 
-- [ ] **Stage 0 — 基礎準備** · [`stages/00-foundations.md`](stages/00-foundations.md)
-  先做自我檢查，看看哪些基礎需要補。
+## 共用基礎
+
+用手機就能做完這三章的對話練習。想寫程式，再看當中的程式範例。
+
+- [ ] **Stage 0 — 認識 AI 代理人** · [`stages/00-foundations.md`](stages/00-foundations.md)
+  舉例說明什麼是個人 AI 代理人。用三筆餐費算出花了多少、能報多少。
 
 - [ ] **Stage 1 — LLM 基礎** · [`stages/01-llm-basics.md`](stages/01-llm-basics.md)
-  試著用程式向模型提問，再做章末的自我檢查。
+  對照群組留言，找出哪些人已回覆，哪些時間還不能確定。
 
 - [ ] **Stage 2 — Prompt 設計** · [`stages/02-prompt-engineering.md`](stages/02-prompt-engineering.md)
   比較有無範例時的回答，再做章末的自我檢查。
@@ -54,7 +58,8 @@
 
 - [ ] **Stage 3 — 工具使用與第一個 Agent Loop** ⭐ · [`stages/03-tool-use-and-hello-agent.md`](stages/03-tool-use-and-hello-agent.md)
 - [ ] **Stage 4 — Workflow Graph 與 Agent 框架** · [`stages/04-agent-frameworks.md`](stages/04-agent-frameworks.md)
-- [ ] **Stage 5 — Claude Code 生態** ⭐⭐(兩軌共用)· [`stages/05-claude-code-ecosystem.md`](stages/05-claude-code-ecosystem.md)
+- [ ] **Stage 5 — Claude Code 生態** ⭐⭐(兩軌共用)· [`stages/05-claude-code-ecosystem.md`](stages/05-claude-code-ecosystem.md#track-b-start)
+  從 5.5 開始，分頭查景點資料，核對來源。
 - [ ] **Stage 6 — 上下文管理:RAG 與 Memory** · [`stages/06-memory-rag.md`](stages/06-memory-rag.md)
 - [ ] **Stage 7 — Agent 上線工程：可測、可看、可停、可恢復** · [`stages/07-multi-agent-production.md`](stages/07-multi-agent-production.md)
 - [ ] **Stage 7.5 — 進階 Agentic 概念（選修）** · [`stages/07.5-advanced-agentic-concepts.md`](stages/07.5-advanced-agentic-concepts.md)

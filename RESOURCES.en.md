@@ -6,6 +6,8 @@
 
 ## 📌 Choose what you want to do now
 
+Optional guides　[Getting started with GitHub](resources/github-guide.en.md) · [Your first Python example](resources/first-python.en.md)
+
 You do not need to read the whole list. Pick the task you want to do now:
 
 <div align="center" markdown="1" class="reader-table-picker reader-table-picker--task" role="region" tabindex="0" aria-label="Choose resources by need">

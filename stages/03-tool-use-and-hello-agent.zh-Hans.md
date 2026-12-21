@@ -20,7 +20,9 @@ Stage 2 提过，缺了数据就别让模型猜。这次，模型会请你的程
 
 ## 🚪 进入条件
 
-做过 [Stage 2](02-prompt-engineering.zh-Hans.md)，能运行 Python、看懂函数和字典（`dict`），就可以开始。需要安装 Python 时，先回 [Stage 0](00-foundations.zh-Hans.md)。
+做过 [Stage 2](02-prompt-engineering.zh-Hans.md)，看得懂 Python 的函数和字典（`dict`），就可以开始。
+
+还没有项目文件？到 [GitHub](https://github.com/WenyuChiou/awesome-agentic-ai-zh) 选择 **Code → Download ZIP** 并解压。先[安装 uv 和 Python 3.12](../resources/setup-guide.zh-Hans.md#install-python)，再[激活项目的虚拟环境](../resources/setup-guide.zh-Hans.md#stage-3)。本章的 `python` 和 `python -m pip` 都在同一个终端运行。
 
 ## 🧩 先认识八个核心词
 
@@ -164,7 +166,7 @@ macOS／Linux 的设置方式是 `export ANTHROPIC_API_KEY="贴上你的密钥"`
 
 ### 练习 1：Function Calling（一个工具、一次调用）
 
-**先试一次。** 在项目根目录打开终端，运行以下两行。安装软件包后，测试会用事先写好的回复模拟模型，不用密钥，也不用启动 Ollama。
+**先试一次。** 在已激活 `.venv` 的终端里，从项目根目录运行以下两行。安装软件包后，测试会用事先写好的回复模拟模型，不用密钥，也不用启动 Ollama。
 
 ```powershell
 python -m pip install "openai>=3.5,<4" "anthropic>=1.1,<2"

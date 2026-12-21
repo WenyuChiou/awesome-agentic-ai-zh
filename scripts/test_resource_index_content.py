@@ -181,7 +181,13 @@ def test_resource_hub_keeps_router_and_table_order_in_locale_parity() -> None:
             _locale_neutral_href(markdown_href or html_href)
             for markdown_href, html_href in re.findall(r'\]\(([^)]+\.md)\)|href="([^"]+\.md)"', router)
         ]
-        assert len(router_signatures[locale]) == 14
+        guides = ["../resources/github-guide.md", "../resources/first-python.md"]
+        assert router_signatures[locale][:2] == guides
+        assert len(router_signatures[locale][2:]) == 14
+        public = _without_details(PUBLIC_PAGES[locale].read_text(encoding="utf-8"))
+        for guide in guides:
+            localized = guide.removeprefix("../").replace(".md", f"{SUFFIXES[locale]}.md")
+            assert f"]({localized})" in public
         table_signatures[locale] = [
             _locale_neutral_href(href)
             for href in re.findall(r'href="([^"]+\.md)"', table)

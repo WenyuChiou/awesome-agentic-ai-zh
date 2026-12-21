@@ -178,7 +178,8 @@ def assert_in_order(text: str, needles: tuple[str, ...]) -> None:
 @pytest.mark.parametrize("locale,config", LOCALES.items())
 def test_readme_uses_one_track_a_order(locale: str, config: dict[str, object]) -> None:
     text = read(locale_path("README", str(config["suffix"])))
-    track_a = between(text, str(config["track_a"]), str(config["track_b"]))
+    # Check the terminal curriculum separately from the phone-friendly A2 exercise.
+    track_a = between(text, str(config["track_a"]), str(config["track_b"])).split("<table", 1)[1]
     assert_in_order(
         track_a,
         (
@@ -413,7 +414,8 @@ def test_walkthrough_returns_to_stage75_stage8_and_role_paths(
 def test_stage_design_matches_current_stage0_and_stage5_shapes() -> None:
     text = read(ROOT / "stages/DESIGN.md")
 
-    assert "1 個整合練習：公開 GitHub API → JSON → terminal → Git" in text
+    assert "認識 AI 代理人" in text
+    assert "resources/first-python.md" in text and "resources/github-guide.md" in text
     assert "九個核心詞、五題累加練習、5.1–5.8 延伸入口" in text
     assert "4 個 動手練習 self-test" not in text
     assert "4 個 sub-stage" not in text
@@ -841,7 +843,7 @@ def test_how_to_use_teaches_run_change_one_thing_and_retest() -> None:
 
 
 @pytest.mark.parametrize("suffix", ["", ".en", ".zh-Hans"])
-def test_stage0_explains_foundations_before_its_figure_and_practice(suffix):
+def test_optional_guides_explain_terms_before_their_figure_and_practice(suffix):
     import markdown
     from html.parser import HTMLParser
 
@@ -858,20 +860,32 @@ def test_stage0_explains_foundations_before_its_figure_and_practice(suffix):
         def handle_data(self, data):
             self.text.append(data)
 
-    source = (ROOT / f"stages/00-foundations{suffix}.md").read_text(encoding="utf-8")
+    source = read(locale_path("resources/first-python", suffix))
+    github = read(locale_path("resources/github-guide", suffix))
     core = source.index('<div class="reader-core-terms"')
-    image = source.index("../resources/diagrams/github-change-flow")
+    image = github.index("diagrams/github-change-flow")
     practice = source.index('id="first-local-exercise"')
-    assert source.index("goal.webp") < source.index("key.webp") < core < practice < image
+    assert source.index("terminal.webp") < core < practice
     explanation = source[core:practice]
     assert "<details" not in explanation
     for term in ("Python", "Terminal", "CLI", "Shell", "API", "JSON", "YAML",
-                 "API token", "GitHub", "Git", "Repository", "README", "License",
-                 "Issue", "Branch", "Commit", "Push", "Pull Request", "Merge",
-                 "History", "Diff"):
+                 "API token", "GitHub", "Git", "Repository"):
         assert term in explanation, term
+    # Readers who only want to run a program can skip the sharing vocabulary.
+    share = github.index('<a id="share-changes">')
+    assert github.index('id="find-a-project"') < share < image
+    glossary = github[share:image]
+    assert "<details" not in glossary
+    assert glossary.count('<div class="reader-core-terms"') == 1
+    terms = re.findall(r"<td><strong>([^<]+)</strong></td><td>(.*?)</td>", glossary)
+    assert [re.split(r"[（(]", label)[0].strip() for label, _ in terms] == [
+        "README", "License", "Issue", "Branch", "Commit", "Push", "Pull Request", "Merge"
+    ]
+    assert all(len(re.sub(r"<[^>]+>", "", definition)) >= 16 for _, definition in terms)
+    assert "**History" in glossary and "**Diff" in glossary
     rendered = VisibleText()
     rendered.feed(markdown.markdown(explanation))
+    rendered.feed(markdown.markdown(glossary.strip()))
     assert rendered.bold >= 21
     assert "**" not in "".join(rendered.text)
 

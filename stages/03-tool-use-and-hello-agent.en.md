@@ -20,7 +20,9 @@ In Stage 2, you learned to spot missing information. Here the model asks your pr
 
 ## 🚪 Entry Conditions
 
-After [Stage 2](02-prompt-engineering.en.md), you’re ready if you can run Python and recognize a function and a dictionary (`dict`). For help installing Python, see [Stage 0](00-foundations.en.md).
+After [Stage 2](02-prompt-engineering.en.md), you’re ready if you recognize Python functions and dictionaries (`dict`).
+
+Need the project files? On [GitHub](https://github.com/WenyuChiou/awesome-agentic-ai-zh), choose **Code → Download ZIP** and unzip the file. [Install uv and Python 3.12](../resources/setup-guide.en.md#install-python), then [activate the project’s virtual environment](../resources/setup-guide.en.md#stage-3). Run `python` and `python -m pip` in that same terminal throughout this chapter.
 
 ## 🧩 Eight Core Terms First
 
@@ -164,7 +166,7 @@ Start with Exercises 1–3. Call a tool, choose between tools, then decide when 
 
 ### Exercise 1: Function Calling (One Tool, One Call)
 
-**Try the test first.** Run these commands from the project root. Once the packages are installed, the test uses simulated replies. You don’t need an API key or a running Ollama server.
+**Try the test first.** In the terminal where you activated `.venv`, run these commands from the project root. Once the packages are installed, the test uses simulated replies. You don’t need an API key or a running Ollama server.
 
 ```powershell
 python -m pip install "openai>=3.5,<4" "anthropic>=1.1,<2"

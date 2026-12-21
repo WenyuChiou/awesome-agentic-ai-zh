@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import runpy
 import struct
+import unicodedata
 
 import pytest
 
@@ -17,7 +18,7 @@ GUIDES = json.loads((DIAGRAMS / "github-screenshot-guides.json").read_text(encod
 
 @pytest.mark.parametrize("suffix", ["", ".en", ".zh-Hans"])
 def test_document_workflow_keeps_local_and_remote_steps_visible(suffix: str) -> None:
-    source = (ROOT / f"stages/00-foundations{suffix}.md").read_text(encoding="utf-8")
+    source = (ROOT / f"resources/github-guide{suffix}.md").read_text(encoding="utf-8")
     start = source.index("### Put your edited" if suffix == ".en" else "### 把改好的文件")
     end = source.index('id="learning-resources"', start)
     guide = source[start:end]
@@ -42,9 +43,9 @@ def test_document_workflow_keeps_local_and_remote_steps_visible(suffix: str) -> 
 
 @pytest.mark.parametrize("suffix", ["", ".en", ".zh-Hans"])
 def test_each_screenshot_has_a_visible_source_and_numbered_explanation(suffix: str) -> None:
-    source = (ROOT / f"stages/00-foundations{suffix}.md").read_text(encoding="utf-8")
+    source = (ROOT / f"resources/github-guide{suffix}.md").read_text(encoding="utf-8")
     for guide in GUIDES["guides"]:
-        image = f"../resources/diagrams/{guide['stem']}{suffix}.png"
+        image = f"diagrams/{guide['stem']}{suffix}.png"
         assert source.count(image) == 1
         position = source.index(image)
         assert guide["source"] in source[:position]
@@ -80,12 +81,13 @@ def test_three_guides_keep_same_targets_and_real_localized_images() -> None:
 
 @pytest.mark.parametrize("suffix", ["", ".en", ".zh-Hans"])
 def test_first_commit_recovery_stays_in_the_practice_repository(suffix: str) -> None:
-    text = (ROOT / f"stages/00-foundations{suffix}.md").read_text(encoding="utf-8")
+    text = (ROOT / f"resources/first-python{suffix}.md").read_text(encoding="utf-8")
     before, after = text.split('<a id="first-commit-author"></a>')
     assert 'git commit -m "Add GitHub profile checker"' in before
-    commit = after.index('git commit -m "docs: clarify the introduction"\n```')
-    recovery = after.index("](#first-commit-author)")
-    assert commit < recovery < after.index("```bash\ngit push -u origin")
+    guide = (ROOT / f"resources/github-guide{suffix}.md").read_text(encoding="utf-8")
+    commit = guide.index('git commit -m "docs: clarify the introduction"\n```')
+    recovery = guide.index(f"](first-python{suffix}.md#first-commit-author)")
+    assert commit < recovery < guide.index("```bash\ngit push -u origin")
     tip, completion = after.split("</details>", 1)
     assert "Author identity unknown" in tip
     assert "`noreply`" in tip
@@ -95,43 +97,97 @@ def test_first_commit_recovery_stays_in_the_practice_repository(suffix: str) -> 
 
 
 @pytest.mark.parametrize(
-    "suffix,limit,terms,table,bank",
+    "suffix,terms,bank,report",
     [
-        ("", 1750, ("提示詞（Prompt）", "測試資料", "權限", "備份"), "表格", "銀行帳戶"),
-        (".zh-Hans", 1800, ("提示词（Prompt）", "测试数据", "权限", "备份"), "表格", "银行账户"),
-        (".en", 3400, ("prompt", "Test data", "Permissions", "backup"), "table", "bank account"),
+        ("", ("提示詞", "語言模型", "工具", "記憶", "權限"), "銀行帳戶", "報帳"),
+        (".zh-Hans", ("提示词", "语言模型", "工具", "记忆", "权限"), "银行账户", "报销"),
+        (".en", ("prompt", "language model", "tool", "Memory", "Permissions"), "bank account", "claim"),
     ],
 )
-def test_expense_practice_works_in_chat_before_programming(suffix, limit, terms, table, bank):
+def test_stage0_explains_agents_then_checks_meal_costs(suffix, terms, bank, report):
     analyze = runpy.run_path(str(ROOT / "scripts/check-reader-ux.py"))["analyze_markdown"]
     source = (ROOT / f"stages/00-foundations{suffix}.md").read_text(encoding="utf-8")
-    intro, coding = source.split('<a id="developer-tools"></a>')
-    metrics, errors = analyze(intro)
-    assert not errors and metrics.visible_chars <= limit
-    visible = metrics.visible_source
-    before, task = visible.split('<a id="expense-practice"></a>')
-    for term in terms:
-        assert f"**{term}**" in before
-    assert len(re.findall(r"^- (?:A )?\*\*", before.split("key.webp", 1)[1], re.M)) == 4
-    assert "Python" not in visible and "git init" in coding
-    prompt = re.search(r"```text\n(.*?)\n```", intro, re.S).group(1)
-    assert table in prompt
-    assert re.findall(r"\d+", prompt) == ["80", "120", "150"]
-    assert bank in task and "README" in task and "License" in task
-    assert re.findall(r"\|\s*(?:NT\$)?(\d+)(?: 元)?\s*\|$", task, re.M) == ["350", "360", "210"]
-    rows = [line.split("|")[1].strip() for line in task.splitlines() if line.startswith("| ")]
-    lunch, delete_dinner = {
-        "": ("午餐", "刪掉晚餐"),
-        ".zh-Hans": ("午餐", "删掉晚餐"),
-        ".en": ("lunch", "Delete dinner"),
-    }[suffix]
-    assert lunch in rows[-2] and re.findall(r"\d+", rows[-2]) == ["120", "130"]
-    assert delete_dinner in rows[-1]
-    assert task.count("- [ ] ") == 3
-    assert f"](01-llm-basics{suffix}.md)" in task
-    assert "](#learning-resources)" in task
-    assert 'id="program-check"' in coding
+    metrics, errors = analyze(source)
+    assert not errors
+    lesson, extras = metrics.visible_source.split('<a id="find-a-project">')
+    assert not any(word in lesson for word in ("GitHub", "Python", "git init", "CLI", "JSON"))
+    goals = lesson.split("goal.webp", 1)[1].split('id="agent-types"', 1)[0]
+    checks = [line for line in lesson.splitlines() if line.startswith("- [ ] ")]
+    assert bank in lesson
+    assert 4 <= len(checks) == sum(line.startswith("- ") for line in goals.splitlines()) <= 6
+    assert any("Harness" in line for line in checks)
+    assert lesson.index("goal.webp") < lesson.index('id="agent-types"') < lesson.index("key.webp")
+    types, terms_section = lesson.split("key.webp")
+    for role in ("Personal Agent", "Coding Agent", "Research Agent", "Business Workflow Agent"):
+        assert role in types
+    definitions, harness = terms_section.split('<a id="agent-harness">')
+    table = definitions.split('<div class="reader-core-terms"', 1)[1].split("</div>", 1)[0]
+    assert table.count('<th scope="col"') == 4
+    assert re.findall(r'scope="rowgroup" rowspan="(\d+)"', table) == ["2", "3"]
+    labels = re.findall(r"<td><strong>([^<]+)</strong></td>", table)
+    assert tuple(re.split(r"[（(]", label)[0].strip() for label in labels) == terms
+    explanation, exercise = harness.split('<a id="expense-practice">')
+    assert "Harness**" in explanation and "≈" in explanation
+    for stem in ("01-llm-basics", "03-tool-use-and-hello-agent", "06-memory-rag", "07-multi-agent-production"):
+        assert f"{stem}{suffix}.md" in explanation
+    # Material instant navigation sometimes changes the fragment without scrolling.
+    assert f'07-multi-agent-production{suffix}.md#agent-harness" target="_self"' in explanation
+    next_lesson = (ROOT / f"stages/01-llm-basics{suffix}.md").read_text(encoding="utf-8")
+    assert f'00-foundations{suffix}.md#agent-types" target="_self"' in next_lesson
+    first, correction = re.findall(r"`{3}text\n(.*?)\n`{3}", exercise, re.S)
+    # At 320px, GitHub leaves 178px for text beside the copy button.
+    # The English monospace font fits 23 characters. CJK glyphs use a different font.
+    max_columns = 23 if suffix == ".en" else 28
+    for line in (first + "\n" + correction).splitlines():
+        columns = sum(2 if unicodedata.east_asian_width(c) in ("F", "W") else 1 for c in line)
+        assert columns <= max_columns, line
+    original = [int(n) for n in re.findall(r"\d+", first)]
+    assert original == [80, 120, 150]
+    assert str(sum(original)) in exercise.split(first)[1].split(correction)[0]
+    assert re.findall(r"\d+", correction) == ["130"] and report in correction
+    breakfast, _, dinner = original
+    allowed = breakfast + 130
+    assert re.findall(r"\*\*(?:NT\$)?(\d+)(?: 元)?\*\*", exercise)[:3] == [
+        "350", str(allowed + dinner), str(allowed),
+    ]
+    assert f'href="01-llm-basics{suffix}.md" target="_self"' in exercise
+    for guide, resources in (("github-guide", 4), ("first-python", 14)):
+        target = f"resources/{guide}{suffix}.md"
+        assert f'href="../{target}" target="_self"' in extras
+        catalog = (ROOT / target).read_text(encoding="utf-8").split('id="learning-resources"')[1]
+        assert catalog.count('href="https://') == resources
     for stem in ("index", "README"):
         home = (ROOT / f"{stem}{suffix}.md").read_text(encoding="utf-8")
-        for anchor in ("expense-practice", "first-local-exercise"):
-            assert f"stages/00-foundations{suffix}.md#{anchor}" in home
+        assert f"stages/00-foundations{suffix}.md#expense-practice" in home
+        assert f"resources/first-python{suffix}.md#first-local-exercise" in home
+
+
+@pytest.mark.parametrize("suffix", ["", ".en", ".zh-Hans"])
+def test_cli_lessons_send_development_questions_to_the_right_guides(suffix: str) -> None:
+    folder = ROOT / "tracks/cli"
+    first = (folder / f"A1-cli-intro{suffix}.md").read_text(encoding="utf-8")
+    last = (folder / f"A3-cli-production{suffix}.md").read_text(encoding="utf-8")
+    assert "`cd practice`" in first
+    assert f"../../resources/github-guide{suffix}.md#share-changes" in last
+
+
+def test_book_and_contributor_list_match_the_stage_zero_title() -> None:
+    title = (ROOT / "stages/00-foundations.md").read_text(encoding="utf-8").splitlines()[0][2:]
+    book = (ROOT / "scripts/build-mdbook.sh").read_text(encoding="utf-8")
+    assert f"[{title}](stages/00-foundations.md)" in book
+    assert f"| {title} |" in (ROOT / "CONTRIBUTORS.md").read_text(encoding="utf-8")
+
+
+def test_intro_term_checks_follow_the_pages_that_teach_them() -> None:
+    import yaml
+
+    pages = yaml.safe_load((ROOT / "scripts/reader-ux-pages.yml").read_text(encoding="utf-8"))["pages"]
+    terms = {p["id"]: p["core_terms"]["terms"] for p in pages if "core_terms" in p}
+    assert len(terms["stage-00"]) == 5
+    assert [str(row["id"]) for row in terms["first-python"] + terms["github-guide"]] == [
+        str(i) for i in range(1, 20)
+    ]
+    for locale in ("zh-TW", "en", "zh-Hans"):
+        assert [row[locale]["term"] for row in terms["github-guide"]] == [
+            "README", "License", "Issue", "Branch", "Commit", "Push", "Pull Request", "Merge"
+        ]
