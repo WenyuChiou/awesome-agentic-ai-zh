@@ -25,8 +25,8 @@ Once you can check a draft, [try the quote project](CAPSTONE.en.md#track-a-proje
 
 ## Foundations for terminal users and builders
 
-- [ ] **Stage 0 — Foundations** · [`stages/00-foundations.en.md`](stages/00-foundations.en.md)
-  Decide what the assistant needs to see and do. Check the total for three meals.
+- [ ] **Stage 0 — What is an AI agent?** · [`stages/00-foundations.en.md`](stages/00-foundations.en.md)
+  Give an example of a personal agent. Check the draft report against what you spent and what you can claim.
 
 - [ ] **Stage 1 — LLM Basics** · [`stages/01-llm-basics.en.md`](stages/01-llm-basics.en.md)
   Compare the reply with the group chat. Who answered? Which times are still uncertain?

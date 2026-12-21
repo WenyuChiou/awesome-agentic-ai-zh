@@ -255,7 +255,7 @@ def test_visible_mainline_keeps_reader_decisions_and_resources(locale: str, page
     assert len(roles) == 5
     assert re.findall(r'href="([^"]+)"', table) == roles
     assert re.findall(r'href="([^"]+)"', start) == [
-        "https://muse.ai/", roles[-1], tracks[1], f"{foundation}#developer-tools",
+        "https://muse.ai/", roles[-1], tracks[1], f"resources/first-python{suffix}.md#developer-tools",
     ]
     personal = f"branches/for-everyday-users{suffix}.md#agent-permissions"
     opening = landing.split('class="aaz-map-foundation"', 1)[0]
@@ -264,7 +264,8 @@ def test_visible_mainline_keeps_reader_decisions_and_resources(locale: str, page
     assert "Meta Muse" in opening and "Stage 0" in opening and workflow in site_map
     for copy in (visible, site_map):
         for target in ("expense-practice", "first-local-exercise", "developer-tools"):
-            assert f"{foundation}#{target}" in copy
+            lesson = foundation if target == "expense-practice" else f"resources/first-python{suffix}.md"
+            assert f"{lesson}#{target}" in copy
     assert f"]({tracks[1]})" in opening
     import markdown
     rendered = markdown.markdown(visible, extensions=["extra"])
@@ -365,7 +366,7 @@ def test_docs_landing_exposes_the_localized_first_steps(locale: str, page: Path)
     )
     actions = html.split('<div class="aaz-start-actions">', 1)[1].split("</div>", 1)[0]
     assert f'class="aaz-primary" href="branches/for-everyday-users{suffix}.md#' in actions
-    assert f'href="stages/00-foundations{suffix}.md#first-local-exercise"' in html
+    assert f'href="resources/first-python{suffix}.md#first-local-exercise"' in html
     assert f'class="aaz-build" href="stages/03-tool-use-and-hello-agent{suffix}.md"' in actions
     assert 'href="#course-map"' in actions
     for scope, route in (
@@ -434,8 +435,10 @@ def test_stage_zero_links_to_the_existing_exercise_from_its_opening(locale: str)
     text = _without_details(_text(ROOT / "stages" / f"00-foundations{suffix}.md"))
     opening = text.split("\n## ", 1)[0]
     assert '<div class="aaz-stage-start" markdown="1">' in opening
-    assert '<a class="aaz-primary" href="#expense-practice">' in opening
-    assert "](#first-local-exercise)" in text.split('id="expense-practice"', 1)[0]
+    assert '<a class="aaz-primary" href="#expense-practice" target="_self">' in opening
+    assert "Python" not in text.split('id="expense-practice"', 1)[0]
+    assert f'href="../resources/first-python{suffix}.md" target="_self"' in text
+    assert f'href="../resources/github-guide{suffix}.md" target="_self"' in text
     for target in ("expense-practice", "first-local-exercise"):
         assert text.count(f'id="{target}"') == 1
 
@@ -684,7 +687,7 @@ def test_homepage_route_tables_keep_names_and_complete_visible_fields(page: Path
             assert len(actions) == rows
             assert [action.count('<a href=') for action in actions] == [2, 2]
             assert 'href="branches/for-everyday-users' in actions[0]
-            assert 'href="stages/00-foundations' in actions[1] and "#developer-tools" in actions[1]
+            assert 'href="resources/first-python' in actions[1] and "#developer-tools" in actions[1]
             assert 'href="stages/03-tool-use-and-hello-agent' in actions[1]
         assert len(re.findall(r'<tbody>.*?<tr>', table, re.DOTALL)) == 1
         assert len(re.findall(r'<tr>', table)) == rows + 1

@@ -159,6 +159,8 @@
 
 <a id="b--裝本機環境約-10-分鐘"></a>
 
+<a id="install-python"></a>
+
 ## 🛠 B — 裝好 Python 執行環境
 
 這裡用 `uv` 同時管理 Python 與套件。先安裝 `uv`：

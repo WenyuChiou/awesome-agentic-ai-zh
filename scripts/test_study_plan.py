@@ -88,7 +88,7 @@ def test_resume_links_and_weekly_report_order(suffix):
 
     home = page("README")
     build = home.split("<strong>B · ", 1)[1].split("</tr>", 1)[0]
-    assert f"00-foundations{suffix}.md#developer-tools" in build
+    assert f"resources/first-python{suffix}.md#developer-tools" in build
     assert f"03-tool-use-and-hello-agent{suffix}.md" in build
     assert "#expense-practice" not in build
     shared = home.split("</table>", 1)[1].split("### Track A", 1)[0]

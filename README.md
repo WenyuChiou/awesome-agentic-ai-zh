@@ -37,14 +37,14 @@
 
 <a id="-現在就開始"></a>
 ## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" alt=""> 我該從哪裡開始？
-**第一次接觸？** 先讀 [Stage 0](stages/00-foundations.md)，了解助手能看什麼、能做什麼，以及怎麼核對結果。用手機就能開始。
+**第一次接觸？** 先讀 [Stage 0](stages/00-foundations.md)，認識 AI 代理人和常見用途。用手機就能練習。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="你的選擇">
 <table align="center">
 <thead><tr><th scope="col" width="31%">我想…</th><th scope="col">從這裡開始</th></tr></thead>
 <tbody>
 <tr><td><strong>A · 用現成的助手</strong></td><td>用 <a href="https://muse.ai/">Meta Muse</a> 這類 App <a href="branches/for-everyday-users.md#-第一個練習把虛構訊息變成可核對的提醒">把一則訊息整理成提醒草稿</a>，免寫程式。</td></tr>
-<tr><td><strong>B · 自己做助手</strong></td><td>想自己設計工作流程？從 <a href="stages/03-tool-use-and-hello-agent.md">Stage 3 的模擬天氣工具</a> 開始。第一次寫程式，先看<a href="stages/00-foundations.md#developer-tools">開發前準備</a>。</td></tr>
+<tr><td><strong>B · 自己做助手</strong></td><td>想自己設計工作流程？從 <a href="stages/03-tool-use-and-hello-agent.md">Stage 3 的模擬天氣工具</a> 開始。第一次寫程式，先看<a href="resources/first-python.md#developer-tools">開發前準備</a>。</td></tr>
 </tbody>
 </table>
 </div>
@@ -60,14 +60,14 @@
 <table align="center">
 <thead><tr><th scope="col" width="31%">章節</th><th scope="col">這章學什麼</th></tr></thead>
 <tbody>
-<tr><td><strong>0</strong> · <a href="stages/00-foundations.md">使用前的準備</a></td><td><strong>助手要讀取檔案，我該同意嗎？</strong><br>判斷該給哪些權限，練習核對答案。</td></tr>
-<tr><td><strong>1</strong> · <a href="stages/01-llm-basics.md">認識語言模型</a></td><td><strong>它怎麼知道大家何時有空？</strong><br>了解模型怎麼回答，分清楚哪些事能從留言得知、哪些還得查證。</td></tr>
-<tr><td><strong>2</strong> · <a href="stages/02-prompt-engineering.md">提示詞設計</a></td><td><strong>怎麼說，助手才不會自己猜？</strong><br>說清楚要用的資料和回答方式。換個例子，看看哪種問法更有效。</td></tr>
+<tr><td><strong>0</strong> · <a href="stages/00-foundations.md">認識 AI 代理人</a></td><td><strong>個人 AI 代理人也是 AI Agent 嗎？</strong><br>認識常見用途，看看模型和工具怎麼一起完成任務。</td></tr>
+<tr><td><strong>1</strong> · <a href="stages/01-llm-basics.md">認識語言模型</a></td><td><strong>AI 代理人的「大腦」是什麼？</strong><br>看語言模型怎麼讀留言，分辨哪些事還得問本人。</td></tr>
+<tr><td><strong>2</strong> · <a href="stages/02-prompt-engineering.md">提示詞設計</a></td><td><strong>怎麼說，助手才知道我要什麼？</strong><br>請助手寫一句話問小安能不能開會。說清楚要用的資料和回覆方式。</td></tr>
 </tbody>
 </table>
 </div>
 
-想先試一次？[用三筆餐費練習核對結果](stages/00-foundations.md#expense-practice)，不用上傳帳單。
+[試一次餐費報帳](stages/00-foundations.md#expense-practice)　用三筆餐費，請助手分開算出花了多少、能報多少。
 
 <a id="track-a使用-cli-agent-把工作做完"></a>
 ### Track A：使用現成的 Agent
@@ -92,7 +92,7 @@
 ### Track B：從零打造 Agent
 先查氣溫，再寫通知，等你確認後才寄出。這一連串步驟就是**工作流程（Workflow）**。路線 B 會帶你用程式把它們接起來。
 
-[開發前準備](stages/00-foundations.md#developer-tools)　先[用 Python 跑一次範例](stages/00-foundations.md#first-local-exercise)。你會讀取一份用欄位和值整理的 JSON（JavaScript Object Notation）資料，再用 Git 保存版本。會了就直接看 Stage 3。
+[開發前準備](resources/first-python.md#developer-tools)　先[用 Python 跑一次範例](resources/first-python.md#first-local-exercise)。你會讀取一份用欄位和值整理的 JSON（JavaScript Object Notation）資料，再用 Git 保存版本。會了就直接看 Stage 3。
 
 <details markdown="1">
 <summary><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" alt=""> 展開：下載到本機</summary>
@@ -179,7 +179,7 @@ cd awesome-agentic-ai-zh
 <a id="-常用學習資源"></a>
 ## <img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" alt=""> 常用學習資源
 - 星星越多，越建議先讀。更多選擇見[完整資源清單](RESOURCES.md)。
-- 要安裝終端機助手（CLI Agent），或透過[應用程式介面（API）](stages/00-foundations.md)向[大型語言模型（LLM）](stages/01-llm-basics.md)提問，請看[設定指南](resources/setup-guide.md)。
+- 要安裝終端機助手（CLI Agent），或透過[應用程式介面（API）](resources/first-python.md)向[大型語言模型（LLM）](stages/01-llm-basics.md)提問，請看[設定指南](resources/setup-guide.md)。
 
 <div class="reader-reference-table" role="region" tabindex="0" aria-label="學習資源比較">
 <table align="center">

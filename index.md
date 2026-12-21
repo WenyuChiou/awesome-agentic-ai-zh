@@ -30,7 +30,7 @@ hide:
 
 例如，你請它找時間開會。如果你只給它讀取行事曆的權限，它就只能列出空檔，還不能寄出邀請。
 
-**第一次接觸？** [從 Stage 0 認識資料與權限](stages/00-foundations.md){ target="_self" }。想用 [Meta Muse](https://muse.ai/) 這類 App，選 A。想自己設計工作流程，選 B。
+**第一次接觸？** [從 Stage 0 認識 AI 代理人](stages/00-foundations.md){ target="_self" }。想用 [Meta Muse](https://muse.ai/) 這類 App，選 A。想自己設計工作流程，選 B。
 
 <div class="aaz-start-actions" markdown="1">
 
@@ -53,7 +53,7 @@ Stage 0–2 是共用基礎。點 A 就能用 App 練習，A1–A3 是終端機�
 ### 共用基礎
 
 <ol class="aaz-map-stops" role="list">
-<li><a href="stages/00-foundations.md" target="_self"><span class="aaz-glyph aaz-glyph--setup" aria-hidden="true"></span><span><span class="aaz-map-number">0</span> 使用前的準備</span></a></li>
+<li><a href="stages/00-foundations.md" target="_self"><span class="aaz-glyph aaz-glyph--setup" aria-hidden="true"></span><span><span class="aaz-map-number">0</span> 認識 AI 代理人</span></a></li>
 <li><a href="stages/01-llm-basics.md"><span class="aaz-glyph aaz-glyph--model" aria-hidden="true"></span><span><span class="aaz-map-number">1</span> 語言模型</span></a></li>
 <li><a href="stages/02-prompt-engineering.md"><span class="aaz-glyph aaz-glyph--prompt" aria-hidden="true"></span><span><span class="aaz-map-number">2</span> 提示設計</span></a></li>
 </ol>
@@ -97,7 +97,7 @@ Stage 0–2 是共用基礎。點 A 就能用 App 練習，A1–A3 是終端機�
 
 </div>
 
-想先試一次？[用三筆餐費練習核對結果](stages/00-foundations.md#expense-practice){ target="_self" }，不用上傳帳單。
+[試一次餐費報帳](stages/00-foundations.md#expense-practice){ target="_self" }　用三筆餐費，請助手分開算出花了多少、能報多少。
 
 **只用 App，也可以走完路線 A。** 朋友說「星期五前交海報」，沒說幾點。先[核對提醒草稿](branches/for-everyday-users.md#reminder-practice)，看時間有沒有標成「待確認」，再確認訊息還沒送出。
 
@@ -105,7 +105,7 @@ Stage 0–2 是共用基礎。點 A 就能用 App 練習，A1–A3 是終端機�
 
 想在終端機輸入指令、修改檔案，可以選修 A1。
 
-**想自己寫程式？** 先看[開發前準備](stages/00-foundations.md#developer-tools){ target="_self" }，再[用 Python 跑一次範例](stages/00-foundations.md#first-local-exercise){ target="_self" }。
+**想自己寫程式？** 先看[開發前準備](resources/first-python.md#developer-tools){ target="_self" }，再[用 Python 跑一次範例](resources/first-python.md#first-local-exercise){ target="_self" }。
 
 **結業專題選一條路線就好。**
 
@@ -160,20 +160,20 @@ Stage 0–2 是共用基礎。點 A 就能用 App 練習，A1–A3 是終端機�
 <ul class="aaz-route-list aaz-catalog" role="list">
 <li><a href="stages/00-foundations.md" target="_self" class="aaz-route-link">
     <span class="aaz-route-label">Stage 0</span>
-    <span class="aaz-route-title">使用前的準備</span>
-    <span class="aaz-route-result">分辨助手需要哪些資料、該給哪些權限，並核對結果。</span>
+    <span class="aaz-route-title">認識 AI 代理人</span>
+    <span class="aaz-route-result">個人 AI 代理人也是 AI Agent 嗎？ 認識常見用途，看看模型和工具怎麼一起完成任務。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/01-llm-basics.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 1</span>
     <span class="aaz-route-title">認識語言模型</span>
-    <span class="aaz-route-result">了解模型怎麼回答，分清楚哪些事能從留言得知、哪些還得查證。</span>
+    <span class="aaz-route-result">AI 代理人的「大腦」是什麼？ 看語言模型怎麼讀留言，分辨哪些事還得問本人。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/02-prompt-engineering.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 2</span>
     <span class="aaz-route-title">提示詞設計</span>
-    <span class="aaz-route-result">說清楚資料和要求，換個例子比較不同問法。</span>
+    <span class="aaz-route-result">怎麼說，助手才知道我要什麼？ 請助手寫一句話問小安能不能開會。說清楚要用的資料和回覆方式。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 

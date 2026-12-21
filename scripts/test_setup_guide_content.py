@@ -144,7 +144,9 @@ def test_legacy_chooser_and_all_published_a_to_e_anchors_remain_exact(
         "en": "-choose-one-door-first",
         "zh-Hans": "-先选一扇门",
     }
-    assert explicit == (chooser[locale], *LEGACY_ANCHORS[locale])
+    a, b, c, d, e = LEGACY_ANCHORS[locale]
+    assert explicit == (chooser[locale], a, b, "install-python", c, d, e)
+    assert re.search(r'<a id="install-python"></a>\s+## 🛠 B ', text)
 
 
 @pytest.mark.parametrize("page", PAGES.values())

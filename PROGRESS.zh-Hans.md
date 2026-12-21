@@ -25,8 +25,8 @@
 
 ## 共用基础（终端和开发课程）
 
-- [ ] **Stage 0 — 基础准备** · [`stages/00-foundations.zh-Hans.md`](stages/00-foundations.zh-Hans.md)
-  分清助手需要哪些数据、能做什么，再核对三笔餐费的总额。
+- [ ] **Stage 0 — 认识 AI 智能体** · [`stages/00-foundations.zh-Hans.md`](stages/00-foundations.zh-Hans.md)
+  举例说明什么是个人 AI 智能体。核对餐费草稿，分清实际花费和能报销的金额。
 
 - [ ] **Stage 1 — LLM 基础** · [`stages/01-llm-basics.zh-Hans.md`](stages/01-llm-basics.zh-Hans.md)
   对照群聊消息，找出哪些人已回复，哪些时间还不能确定。

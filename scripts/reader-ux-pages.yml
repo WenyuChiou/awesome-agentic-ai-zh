@@ -25,28 +25,23 @@ pages:
     mirrors:
       en: stages/00-foundations.en.md
       zh-Hans: stages/00-foundations.zh-Hans.md
-    # The first stop has its own smaller reading budget in test_stage00_github_guides.
-    # The full page also includes the optional Python exercise and screenshot guide.
     max_visible_chars:
-      zh-TW: 7150
-      en: 13200
-      zh-Hans: 7250
+      zh-TW: 2150
+      en: 4210
+      zh-Hans: 2180
     max_open_details: 0
     visible_section_order:
       - skip-check
       - learning-goals
+      - agent-types
       - core-terms
+      - harness
+      - permissions
       - expense-practice
       - verify-result
-      - permissions
       - completion
-      - find-project
-      - developer-tools
-      - technical-terms
-      - main-practice
-      - collaboration
-      - resources
       - next
+      - guides
     required_visible_sections:
       skip-check:
         zh-TW:
@@ -68,6 +63,16 @@ pages:
         zh-Hans:
           heading: "学习目标"
           anchor: 学习目标
+      agent-types:
+        zh-TW:
+          heading: "個人 AI 代理人也是 AI Agent 嗎？"
+          anchor: 個人-ai-代理人也是-ai-agent-嗎
+        en:
+          heading: "Is a personal agent an AI agent?"
+          anchor: is-a-personal-agent-an-ai-agent
+        zh-Hans:
+          heading: "个人 AI 智能体也是 AI Agent 吗？"
+          anchor: 个人-ai-智能体也是-ai-agent-吗
       core-terms:
         zh-TW:
           heading: "核心名詞"
@@ -78,26 +83,16 @@ pages:
         zh-Hans:
           heading: "核心名词"
           anchor: 核心名词
-      expense-practice:
+      harness:
         zh-TW:
-          heading: "動手練習：核對三筆餐費"
-          anchor: 動手練習核對三筆餐費
+          heading: "模型和工具怎麼分工？"
+          anchor: 模型和工具怎麼分工
         en:
-          heading: "Practice checking three expenses"
-          anchor: practice-checking-three-expenses
+          heading: "How do the model and tools work together?"
+          anchor: how-do-the-model-and-tools-work-together
         zh-Hans:
-          heading: "动手练习：核对三笔餐费"
-          anchor: 动手练习核对三笔餐费
-      verify-result:
-        zh-TW:
-          heading: "怎麼知道它算對了？"
-          anchor: 怎麼知道它算對了
-        en:
-          heading: "How do I know the total is right?"
-          anchor: how-do-i-know-the-total-is-right
-        zh-Hans:
-          heading: "怎么知道它算对了？"
-          anchor: 怎么知道它算对了
+          heading: "模型和工具怎么分工？"
+          anchor: 模型和工具怎么分工
       permissions:
         zh-TW:
           heading: "要讓助手讀取我的檔案嗎？"
@@ -108,16 +103,26 @@ pages:
         zh-Hans:
           heading: "要让助手读取我的文件吗？"
           anchor: 要让助手读取我的文件吗
-      find-project:
+      expense-practice:
         zh-TW:
-          heading: "選修：點開推薦的工具，怎麼看它適不適合我？"
-          anchor: 選修點開推薦的工具怎麼看它適不適合我
+          heading: "動手練習：試一次餐費報帳"
+          anchor: 動手練習試一次餐費報帳
         en:
-          heading: "Optional: Is this tool right for me?"
-          anchor: optional-is-this-tool-right-for-me
+          heading: "Practice with a meal expense report"
+          anchor: practice-with-a-meal-expense-report
         zh-Hans:
-          heading: "选修：点开推荐的工具，怎么看它适不适合我？"
-          anchor: 选修点开推荐的工具怎么看它适不适合我
+          heading: "动手练习：试着报销餐费"
+          anchor: 动手练习试着报销餐费
+      verify-result:
+        zh-TW:
+          heading: "怎麼知道它算對了？"
+          anchor: 怎麼知道它算對了
+        en:
+          heading: "How do I know the total is right?"
+          anchor: how-do-i-know-the-total-is-right
+        zh-Hans:
+          heading: "怎么知道它算对了？"
+          anchor: 怎么知道它算对了
       completion:
         zh-TW:
           heading: "完成檢查"
@@ -128,6 +133,50 @@ pages:
         zh-Hans:
           heading: "完成检查"
           anchor: 完成检查
+      next:
+        zh-TW:
+          heading: "下一步"
+          anchor: 下一步
+        en:
+          heading: "What’s next?"
+          anchor: whats-next
+        zh-Hans:
+          heading: "下一步"
+          anchor: 下一步
+      guides:
+        zh-TW:
+          heading: "需要時再看"
+          anchor: 需要時再看
+        en:
+          heading: "Optional guides"
+          anchor: optional-guides
+        zh-Hans:
+          heading: "需要时再看"
+          anchor: 需要时再看
+    visible_section_minimums:
+      harness: {min_links: 4}
+      guides: {min_links: 2}
+    parity:
+      literals: ["Personal Agent", "Coding Agent", "Research Agent", "Business Workflow Agent", "Harness", "350", "360", "210"]
+
+  - id: first-python
+    canonical: resources/first-python.md
+    mirrors:
+      en: resources/first-python.en.md
+      zh-Hans: resources/first-python.zh-Hans.md
+    max_visible_chars:
+      zh-TW: 3620
+      en: 6530
+      zh-Hans: 3660
+    max_open_details: 0
+    visible_section_order:
+      - developer-tools
+      - technical-terms
+      - main-practice
+      - program-check
+      - resources
+      - next
+    required_visible_sections:
       developer-tools:
         zh-TW:
           heading: "選修：在電腦上執行程式"
@@ -158,16 +207,16 @@ pages:
         zh-Hans:
           heading: "动手练习：做一个 GitHub 数据小工具"
           anchor: 动手练习做一个-github-数据小工具
-      collaboration:
+      program-check:
         zh-TW:
-          heading: "選修：和別人一起改文件"
-          anchor: 選修和別人一起改文件
+          heading: "程式練習完成檢查"
+          anchor: 程式練習完成檢查
         en:
-          heading: "Optional: Edit a document with others"
-          anchor: optional-edit-a-document-with-others
+          heading: "Check your program"
+          anchor: check-your-program
         zh-Hans:
-          heading: "选修：和别人一起改文档"
-          anchor: 选修和别人一起改文档
+          heading: "编程练习完成检查"
+          anchor: 编程练习完成检查
       resources:
         zh-TW:
           heading: "精選學習資源"
@@ -189,8 +238,8 @@ pages:
           heading: "下一步"
           anchor: 下一步
     visible_section_minimums:
-      resources: {min_links: 18, min_ratings: 18}
-    resource_group_rowspans: [5, 4, 3, 3, 3]
+      resources: {min_links: 14, min_ratings: 14}
+    resource_group_rowspans: [5, 3, 3, 3]
     core_terms:
       section_id: technical-terms
       first_exercise_section_id: main-practice
@@ -306,8 +355,91 @@ pages:
         zh-Hans:
           term: Repository
           label: Repository（Repo）
-      # The eight collaboration terms are checked at their point of use in
-      # test_site_route_coherence.py, after the optional local exercise.
+    parity:
+      ordered_external_urls: true
+      resource_url_ratings: true
+
+  - id: github-guide
+    canonical: resources/github-guide.md
+    mirrors:
+      en: resources/github-guide.en.md
+      zh-Hans: resources/github-guide.zh-Hans.md
+    max_visible_chars:
+      zh-TW: 2710
+      en: 4740
+      zh-Hans: 2800
+    max_open_details: 0
+    visible_section_order:
+      - find-project
+      - collaboration
+      - doc-practice
+      - real-change
+      - resources
+      - next
+    required_visible_sections:
+      find-project:
+        zh-TW:
+          heading: "選修：點開推薦的工具，怎麼看它適不適合我？"
+          anchor: 選修點開推薦的工具怎麼看它適不適合我
+        en:
+          heading: "Optional: Is this tool right for me?"
+          anchor: optional-is-this-tool-right-for-me
+        zh-Hans:
+          heading: "选修：点开推荐的工具，怎么看它适不适合我？"
+          anchor: 选修点开推荐的工具怎么看它适不适合我
+      collaboration:
+        zh-TW:
+          heading: "選修：和別人一起改文件"
+          anchor: 選修和別人一起改文件
+        en:
+          heading: "Optional: Edit a document with others"
+          anchor: optional-edit-a-document-with-others
+        zh-Hans:
+          heading: "选修：和别人一起改文档"
+          anchor: 选修和别人一起改文档
+      doc-practice:
+        zh-TW:
+          heading: "把改好的文件放上 GitHub"
+          anchor: 把改好的文件放上-github
+        en:
+          heading: "Put your edited document on GitHub"
+          anchor: put-your-edited-document-on-github
+        zh-Hans:
+          heading: "把改好的文件放上 GitHub"
+          anchor: 把改好的文件放上-github
+      real-change:
+        zh-TW:
+          heading: "看一筆真實修改"
+          anchor: 看一筆真實修改
+        en:
+          heading: "Read a real change"
+          anchor: read-a-real-change
+        zh-Hans:
+          heading: "看一笔真实修改"
+          anchor: 看一笔真实修改
+      resources:
+        zh-TW:
+          heading: "精選學習資源"
+          anchor: 精選學習資源
+        en:
+          heading: "Curated Learning Resources"
+          anchor: curated-learning-resources
+        zh-Hans:
+          heading: "精选学习资源"
+          anchor: 精选学习资源
+      next:
+        zh-TW:
+          heading: "下一步"
+          anchor: 下一步
+        en:
+          heading: "What’s next?"
+          anchor: whats-next
+        zh-Hans:
+          heading: "下一步"
+          anchor: 下一步
+    visible_section_minimums:
+      resources: {min_links: 4, min_ratings: 4}
+    resource_group_rowspans: [4]
     parity:
       ordered_external_urls: true
       resource_url_ratings: true

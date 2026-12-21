@@ -46,7 +46,7 @@ AUDITED_PAGES = {
     "resources/glossary.md": ("RLHF", "RL", "GRPO", "PEFT", "LoRA", "RAG", "MCP", "LLM", "API"),
     "stages/06-memory-rag.md": ("RAG",),
     "resources/advanced-rag.md": ("RAG", "CRAG", "LLM", "MRR", "nDCG", "HyDE", "RAPTOR"),
-    "stages/00-foundations.md": ("API", "JSON"),
+    "resources/first-python.md": ("API", "JSON"),
     "tracks/cli/A1-cli-intro.md": ("CLI", "LLM", "API"),
     "stages/03-tool-use-and-hello-agent.md": ("JSON",),
     # README is a navigation page: CLI/MCP teaching definitions remain in A1
@@ -185,7 +185,7 @@ def assert_first_reader_expansion(text: str, term: str, full_name: str) -> None:
 
 @pytest.mark.parametrize("locale", LOCALES)
 @pytest.mark.parametrize("term,chapter", [
-    ("API", "stages/00-foundations.md"),
+    ("API", "resources/first-python.md"),
     ("LLM", "stages/01-llm-basics.md"),
 ])
 def test_readme_first_route_links_to_the_term_definition(locale: str, term: str, chapter: str) -> None:

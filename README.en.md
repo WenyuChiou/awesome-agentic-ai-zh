@@ -35,14 +35,14 @@ Ask it to find a meeting time. With read-only permission for your calendar, it c
 
 <a id="-start-now"></a>
 ## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" alt=""> Where should I start?
-**New here?** [Stage 0](stages/00-foundations.en.md) covers what an assistant can see and do, and how to check its work. A phone is enough.
+**New here?** [Stage 0](stages/00-foundations.en.md) introduces AI agents and their uses. A phone is enough.
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Your choice">
 <table align="center">
 <thead><tr><th scope="col" width="31%">I want to…</th><th scope="col">Start here</th></tr></thead>
 <tbody>
 <tr><td><strong>A · Use an agent</strong></td><td>Try an app like <a href="https://muse.ai/">Meta Muse</a> to <a href="branches/for-everyday-users.en.md#-first-exercise-turn-a-fictional-message-into-a-checkable-reminder">draft a reminder from a message</a> (no code).</td></tr>
-<tr><td><strong>B · Build an agent</strong></td><td>Design a workflow with <a href="stages/03-tool-use-and-hello-agent.en.md">Stage 3’s mock weather tool</a>. New to coding? See <a href="stages/00-foundations.en.md#developer-tools">coding basics</a>.</td></tr>
+<tr><td><strong>B · Build an agent</strong></td><td>Design a workflow with <a href="stages/03-tool-use-and-hello-agent.en.md">Stage 3’s mock weather tool</a>. New to coding? See <a href="resources/first-python.en.md#developer-tools">coding basics</a>.</td></tr>
 </tbody>
 </table>
 </div>
@@ -58,14 +58,14 @@ Skip what you know. [Pick a task by role](#choose-an-exercise-for-work-or-home) 
 <table align="center">
 <thead><tr><th scope="col" width="31%">Lesson</th><th scope="col">What you’ll learn</th></tr></thead>
 <tbody>
-<tr><td><strong>0</strong> · <a href="stages/00-foundations.en.md">Before you start</a></td><td><strong>Should I share this file?</strong><br>Choose what access to allow and check the result.</td></tr>
-<tr><td><strong>1</strong> · <a href="stages/01-llm-basics.en.md">Language models</a></td><td><strong>Who’s free to meet?</strong><br>See how a model answers and what the messages leave out.</td></tr>
-<tr><td><strong>2</strong> · <a href="stages/02-prompt-engineering.en.md">Writing prompts</a></td><td><strong>How do I keep it from guessing?</strong><br>Specify the source and format. Test your wording on another example.</td></tr>
+<tr><td><strong>0</strong> · <a href="stages/00-foundations.en.md">Meet AI agents</a></td><td><strong>Is a personal agent an AI agent?</strong><br>Explore common uses and see how models and tools work together.</td></tr>
+<tr><td><strong>1</strong> · <a href="stages/01-llm-basics.en.md">Language models</a></td><td><strong>What’s the “brain” of an AI agent?</strong><br>See what a model can learn from messages and what it still needs to ask.</td></tr>
+<tr><td><strong>2</strong> · <a href="stages/02-prompt-engineering.en.md">Writing prompts</a></td><td><strong>How do I explain what I need?</strong><br>Ask for a one-line draft about the meeting. Specify what to use and how to reply.</td></tr>
 </tbody>
 </table>
 </div>
 
-[Check three meal costs](stages/00-foundations.en.md#expense-practice) without sharing a bill.
+[Try a meal expense report](stages/00-foundations.en.md#expense-practice)　Give the agent three meal costs. Check what you spent and what you can claim.
 
 <a id="track-a-get-work-done-with-a-cli-agent"></a>
 ### Track A: use an existing agent
@@ -90,7 +90,7 @@ Skip what you know. [Pick a task by role](#choose-an-exercise-for-work-or-home) 
 ### Track B: build an agent from scratch
 Check the weather, draft an alert, wait for approval, then send it. You’ll code this kind of **workflow**.
 
-[Coding basics](stages/00-foundations.en.md#developer-tools) · [Run Python](stages/00-foundations.en.md#first-local-exercise) to read JavaScript Object Notation (JSON) fields. Save a version with Git. Or skip to Stage 3.
+[Coding basics](resources/first-python.en.md#developer-tools) · [Run Python](resources/first-python.en.md#first-local-exercise) to read JavaScript Object Notation (JSON) fields. Save a version with Git. Or skip to Stage 3.
 
 <details markdown="1">
 <summary><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" alt=""> Expand: clone it to your machine</summary>
@@ -177,7 +177,7 @@ Save this chat for next time.
 <a id="-learning-resources"></a>
 ## <img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" alt=""> Learning resources
 - More stars mean higher priority. [All resources](RESOURCES.en.md).
-- Need a terminal assistant (CLI Agent) or an [application programming interface (API)](stages/00-foundations.en.md) to query a [large language model (LLM)](stages/01-llm-basics.en.md)? See the [setup guide](resources/setup-guide.en.md).
+- Need a terminal assistant (CLI Agent) or an [application programming interface (API)](resources/first-python.en.md) to query a [large language model (LLM)](stages/01-llm-basics.en.md)? See the [setup guide](resources/setup-guide.en.md).
 
 <div class="reader-reference-table" role="region" tabindex="0" aria-label="Learning resource comparison">
 <table align="center">

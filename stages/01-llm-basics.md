@@ -242,18 +242,7 @@
 
 ### Agent 可以幫你做哪些事？
 
-幫你約時間，是個人助理的用法。換個任務，同一個助手也能幫上別的忙。
-
-<div class="reader-route-table" role="region" tabindex="0" aria-label="四種常見的 Agent 用途" markdown="1">
-
-| 常見用途 | 你可以怎麼請它幫忙？ |
-| :--- | :--- |
-| **個人 Agent（Personal Agent）** | 找個大家都有空的時段。先給我看草稿，等我同意再寄。 |
-| **程式開發 Agent（Coding Agent）** | 幫我修好這個錯誤，再跑一次測試。 |
-| **研究 Agent（Research Agent）** | 幫我查幾份資料，比對說法，附上原文連結。 |
-| **業務流程 Agent（Business Workflow Agent）** | 把客服問題分給負責的團隊。拿不準的先留給同事看。 |
-
-</div>
+約開會只是其中一種用法。回到 <a href="00-foundations.md#agent-types" target="_self">Stage 0 的四種常見用途</a>，看看其他例子。
 
 ## 第一次練習怎麼開始？
 
@@ -268,7 +257,7 @@
 
 ## 🚪 進入條件
 
-用本機 Ollama 不需要雲端金鑰。第一次跑 Python，可以先試 [Stage 0 的小工具](00-foundations.md#first-local-exercise)。
+用本機 Ollama 不需要雲端金鑰。第一次跑 Python，可以先試 [用 Python 查資料的範例](../resources/first-python.md#first-local-exercise)。
 
 <details markdown="1">
 <summary>想知道要裝什麼、要花多少時間和錢？</summary>

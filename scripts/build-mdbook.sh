@@ -21,7 +21,7 @@ cat > "$SRC_DIR/SUMMARY.md" <<'EOF'
 
 # 共用基礎
 
-- [Stage 0 — 基礎準備](stages/00-foundations.md)
+- [Stage 0 — 認識 AI 代理人](stages/00-foundations.md)
 - [Stage 1 — LLM 入門](stages/01-llm-basics.md)
 - [Stage 2 — Prompt 設計](stages/02-prompt-engineering.md)
 

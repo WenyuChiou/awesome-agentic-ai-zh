@@ -25,8 +25,8 @@
 
 ## 共用基礎（終端機和開發課程）
 
-- [ ] **Stage 0 — 基礎準備** · [`stages/00-foundations.md`](stages/00-foundations.md)
-  分清楚助手需要哪些資料、能做什麼，再核對三筆餐費的總額。
+- [ ] **Stage 0 — 認識 AI 代理人** · [`stages/00-foundations.md`](stages/00-foundations.md)
+  舉例說明什麼是個人 AI 代理人。核對餐費草稿，分清實際花費和能報帳的金額。
 
 - [ ] **Stage 1 — LLM 基礎** · [`stages/01-llm-basics.md`](stages/01-llm-basics.md)
   對照群組留言，找出哪些人已回覆，哪些時間還不能確定。

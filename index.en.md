@@ -30,7 +30,7 @@ An **AI Agent** works toward your goal in steps. It picks the next step and uses
 
 Ask it to find a meeting time. With read-only permission for your calendar, it can list openings but can’t send invitations.
 
-**New here?** [Start with data and permissions in Stage 0](stages/00-foundations.en.md){ target="_self" }. Choose A for apps like [Meta Muse](https://muse.ai/) or B to design a workflow.
+**New here?** [Meet AI agents in Stage 0](stages/00-foundations.en.md){ target="_self" }. Choose A for apps like [Meta Muse](https://muse.ai/) or B to design a workflow.
 
 <div class="aaz-start-actions" markdown="1">
 
@@ -51,7 +51,7 @@ Stages 0–2 cover the basics. Choose A to practice in an app. A1–A3 are optio
 ### Shared foundations
 
 <ol class="aaz-map-stops" role="list">
-<li><a href="stages/00-foundations.en.md" target="_self"><span class="aaz-glyph aaz-glyph--setup" aria-hidden="true"></span><span><span class="aaz-map-number">0</span> Before you start</span></a></li>
+<li><a href="stages/00-foundations.en.md" target="_self"><span class="aaz-glyph aaz-glyph--setup" aria-hidden="true"></span><span><span class="aaz-map-number">0</span> Meet AI agents</span></a></li>
 <li><a href="stages/01-llm-basics.en.md"><span class="aaz-glyph aaz-glyph--model" aria-hidden="true"></span><span><span class="aaz-map-number">1</span> Language models</span></a></li>
 <li><a href="stages/02-prompt-engineering.en.md"><span class="aaz-glyph aaz-glyph--prompt" aria-hidden="true"></span><span><span class="aaz-map-number">2</span> Prompts</span></a></li>
 </ol>
@@ -95,7 +95,7 @@ Stages 0–2 cover the basics. Choose A to practice in an app. A1–A3 are optio
 
 </div>
 
-[Check three meal costs](stages/00-foundations.en.md#expense-practice){ target="_self" } without sharing a bill.
+[Try a meal expense report](stages/00-foundations.en.md#expense-practice){ target="_self" }　Give the agent three meal costs. Check what you spent and what you can claim.
 
 **An app is enough for Track A.** A friend says “Poster due by Friday.” [Check the draft reminder](branches/for-everyday-users.en.md#reminder-practice). Does it flag the missing time? Is it unsent?
 
@@ -103,7 +103,7 @@ Stages 0–2 cover the basics. Choose A to practice in an app. A1–A3 are optio
 
 Try A1 if you want to edit files with terminal commands.
 
-**New to coding?** [Meet the tools](stages/00-foundations.en.md#developer-tools){ target="_self" }, then [run the Python example](stages/00-foundations.en.md#first-local-exercise){ target="_self" }.
+**New to coding?** [Meet the tools](resources/first-python.en.md#developer-tools){ target="_self" }, then [run the Python example](resources/first-python.en.md#first-local-exercise){ target="_self" }.
 
 **Choose one track for your capstone.**
 
@@ -158,20 +158,20 @@ Learn to check information before connecting tools. Both tracks use Stage 5. On 
 <ul class="aaz-route-list aaz-catalog" role="list">
 <li><a href="stages/00-foundations.en.md" target="_self" class="aaz-route-link">
     <span class="aaz-route-label">Stage 0</span>
-    <span class="aaz-route-title">Before you start</span>
-    <span class="aaz-route-result">Decide what to share, what to allow and how to check results.</span>
+    <span class="aaz-route-title">Meet AI agents</span>
+    <span class="aaz-route-result">Is a personal agent an AI agent? Explore common uses and see how models and tools work together.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/01-llm-basics.en.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 1</span>
     <span class="aaz-route-title">Language models</span>
-    <span class="aaz-route-result">See how a model answers and what the messages leave out.</span>
+    <span class="aaz-route-result">What’s the “brain” of an AI agent? See what a model can learn from messages and what it still needs to ask.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/02-prompt-engineering.en.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 2</span>
     <span class="aaz-route-title">Writing prompts</span>
-    <span class="aaz-route-result">Specify the source and format. Test your wording on another example.</span>
+    <span class="aaz-route-result">How do I explain what I need? Ask for a one-line draft about the meeting. Specify what to use and how to reply.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 

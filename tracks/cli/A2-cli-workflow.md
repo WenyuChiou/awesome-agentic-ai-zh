@@ -161,7 +161,7 @@ CLI-5 用 [A1 的練習資料夾](A1-cli-intro.md#practice-copy)，不用 Git。
 <details markdown="1">
 <summary>只有 A1 的文字副本？先建立 Git 練習專案</summary>
 
-先在終端機輸入 `git --version`。沒看到版本號，就回 [Stage 0 安裝 Git](../../stages/00-foundations.md#first-local-exercise) 再試一次。
+先在終端機輸入 `git --version`。沒看到版本號，就先[查看 Git 安裝說明](https://git-scm.com/downloads) 再試一次。
 
 在其他專案外另開一個空資料夾。用文字編輯器把 `Demo` 存成 `README.md`。別讓檔名多了 `.txt`。在這個資料夾開終端機，逐行執行。Git 會先記下第一版，之後才能比對你改了哪裡。
 
@@ -172,7 +172,7 @@ git commit -m "Add guide"
 git status --short
 ```
 
-提交成功、最後一行沒有輸出，就能往下做。Git 問你是誰？照 [Stage 0 的姓名和信箱設定](../../stages/00-foundations.md#first-commit-author)處理，再重試最後兩行。
+提交成功、最後一行沒有輸出，就能往下做。Git 問你是誰？照 [姓名和信箱設定](../../resources/first-python.md#first-commit-author)處理，再重試最後兩行。
 
 </details>
 

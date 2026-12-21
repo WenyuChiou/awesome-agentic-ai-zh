@@ -20,7 +20,7 @@ In Stage 2, you learned to spot missing information. Here the model asks your pr
 
 ## 🚪 Entry Conditions
 
-After [Stage 2](02-prompt-engineering.en.md), you’re ready if you can run Python and recognize a function and a dictionary (`dict`). For help installing Python, see [Stage 0](00-foundations.en.md).
+After [Stage 2](02-prompt-engineering.en.md), you’re ready if you can run Python and recognize a function and a dictionary (`dict`). For help installing Python, see [the Python setup guide](../resources/setup-guide.en.md#install-python).
 
 ## 🧩 Eight Core Terms First
 

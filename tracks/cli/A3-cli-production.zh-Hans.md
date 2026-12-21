@@ -16,22 +16,22 @@
 第二版
 [Handout](notes.md)
 
-两版的完整文件清单都一样
+两版的完整文件清单
 README.md
 notes.md
 
 哪一版找不到讲义？说明原因。
 如果没有清单，能确定吗？
-只看这些文本，不要修改文件。
+只看文字，不改文件。
 ```
 
-**找不到 `handout.md`，改成 `notes.md` 就找到了。** 没有清单就无法确认。文件在，内容也可能有错。
+**找不到 `handout.md`，改成 `notes.md` 就找到了。** 没清单就无法确认。文件内容也可能有错。
 
-在 [GitHub](../../stages/00-foundations.zh-Hans.md) 提出**合并请求（Pull Request，PR）**，请同学审查，让 GitHub 自动检查每次修改。
+在 [GitHub](../../resources/github-guide.zh-Hans.md#share-changes) 提出**合并请求（Pull Request，PR）**，请同学审查，也能设置自动检查。
 
 ## 📌 学习目标
 
-- [只开放一个文件夹](#cli-9)，确认读文件的工具能读到哪里。
+- 确认[读文件的工具](#cli-9)只能访问一个文件夹。
 - [在 GitHub 查两版链接](#cli-10)，打开两份报告。
 - [记下结果和花费](#cli-11)，查不到的数字不猜。
 - [换同学试一次](#cli-12)，看看他能不能自己重做。

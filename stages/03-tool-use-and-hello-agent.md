@@ -20,7 +20,7 @@ Stage 2 提過，缺了資料就別讓模型猜。這次，模型會請你的程
 
 ## 🚪 進入條件
 
-做過 [Stage 2](02-prompt-engineering.md)，能執行 Python、看懂函式和字典（`dict`），就可以開始。需要安裝 Python 時，先回 [Stage 0](00-foundations.md)。
+做過 [Stage 2](02-prompt-engineering.md)，能執行 Python、看懂函式和字典（`dict`），就可以開始。需要安裝 Python 時，先回 [Python 設定指南](../resources/setup-guide.md#install-python)。
 
 ## 🧩 先認識八個核心詞
 

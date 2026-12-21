@@ -37,14 +37,14 @@
 
 <a id="-现在就开始"></a>
 ## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" alt=""> 我该从哪里开始？
-**第一次接触？** 先读 [Stage 0](stages/00-foundations.zh-Hans.md)，了解助手能看什么、能做什么，以及怎么核对结果。用手机就能开始。
+**第一次接触？** 先读 [Stage 0](stages/00-foundations.zh-Hans.md)，认识 AI 智能体和常见用途。用手机就能练习。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="你的选择">
 <table align="center">
 <thead><tr><th scope="col" width="31%">我想…</th><th scope="col">从这里开始</th></tr></thead>
 <tbody>
 <tr><td><strong>A · 用现成的助手</strong></td><td>用 <a href="https://muse.ai/">Meta Muse</a> 这类 App <a href="branches/for-everyday-users.zh-Hans.md#-第一个练习把虚构消息变成可核对的提醒">把一条消息整理成提醒草稿</a>，不用写代码。</td></tr>
-<tr><td><strong>B · 自己做助手</strong></td><td>想自己设计工作流程？从 <a href="stages/03-tool-use-and-hello-agent.zh-Hans.md">Stage 3 的模拟天气工具</a> 开始。第一次写代码，先看<a href="stages/00-foundations.zh-Hans.md#developer-tools">开发前准备</a>。</td></tr>
+<tr><td><strong>B · 自己做助手</strong></td><td>想自己设计工作流程？从 <a href="stages/03-tool-use-and-hello-agent.zh-Hans.md">Stage 3 的模拟天气工具</a> 开始。第一次写代码，先看<a href="resources/first-python.zh-Hans.md#developer-tools">开发前准备</a>。</td></tr>
 </tbody>
 </table>
 </div>
@@ -60,14 +60,14 @@
 <table align="center">
 <thead><tr><th scope="col" width="31%">章节</th><th scope="col">这章学什么</th></tr></thead>
 <tbody>
-<tr><td><strong>0</strong> · <a href="stages/00-foundations.zh-Hans.md">使用前的准备</a></td><td><strong>助手要读取文件，我该同意吗？</strong><br>判断该给哪些权限，练习核对答案。</td></tr>
-<tr><td><strong>1</strong> · <a href="stages/01-llm-basics.zh-Hans.md">认识语言模型</a></td><td><strong>它怎么知道大家何时有空？</strong><br>了解模型怎么回答，分清楚哪些事能从留言得知、哪些还得查证。</td></tr>
-<tr><td><strong>2</strong> · <a href="stages/02-prompt-engineering.zh-Hans.md">提示词设计</a></td><td><strong>怎么说，助手才不会自己猜？</strong><br>说清楚要用的信息和回答方式。换个例子，看看哪种问法更有效。</td></tr>
+<tr><td><strong>0</strong> · <a href="stages/00-foundations.zh-Hans.md">认识 AI 智能体</a></td><td><strong>个人 AI 智能体也是 AI Agent 吗？</strong><br>了解常见用途，看看模型和工具怎么一起完成任务。</td></tr>
+<tr><td><strong>1</strong> · <a href="stages/01-llm-basics.zh-Hans.md">认识语言模型</a></td><td><strong>AI 智能体的“大脑”是什么？</strong><br>看语言模型怎么读留言，分辨哪些事还得问本人。</td></tr>
+<tr><td><strong>2</strong> · <a href="stages/02-prompt-engineering.zh-Hans.md">提示词设计</a></td><td><strong>怎么说，助手才知道我要什么？</strong><br>请助手写一句话问小安能不能开会。说清楚要用的信息和回复方式。</td></tr>
 </tbody>
 </table>
 </div>
 
-想先试一次？[用三笔餐费练习核对结果](stages/00-foundations.zh-Hans.md#expense-practice)，不用上传账单。
+[试试报销餐费](stages/00-foundations.zh-Hans.md#expense-practice)　用三笔餐费，请助手分别算出花了多少、能报销多少。
 
 <a id="track-a使用-cli-agent-把工作做完"></a>
 ### Track A：使用现成的 Agent
@@ -92,7 +92,7 @@
 ### Track B：从零打造 Agent
 先查气温，再写通知，等你确认后再发送。这一连串步骤就是**工作流程（Workflow）**。路线 B 会带你用代码把这些步骤串起来。
 
-[开发前准备](stages/00-foundations.zh-Hans.md#developer-tools)　先[用 Python 运行示例](stages/00-foundations.zh-Hans.md#first-local-exercise)。你会读取一份用字段和值整理的 JSON（JavaScript Object Notation）数据，再用 Git 保存版本。已经会了就直接看 Stage 3。
+[开发前准备](resources/first-python.zh-Hans.md#developer-tools)　先[用 Python 运行示例](resources/first-python.zh-Hans.md#first-local-exercise)。你会读取一份用字段和值整理的 JSON（JavaScript Object Notation）数据，再用 Git 保存版本。已经会了就直接看 Stage 3。
 
 <details markdown="1">
 <summary><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" alt=""> 展开：下载到本机</summary>
@@ -179,7 +179,7 @@ cd awesome-agentic-ai-zh
 <a id="-常用学习资源"></a>
 ## <img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" alt=""> 常用学习资源
 - 星星越多，越建议先读。更多选择见[完整资源清单](RESOURCES.zh-Hans.md)。
-- 要安装终端助手（CLI Agent），或通过[应用程序编程接口（API）](stages/00-foundations.zh-Hans.md)向[大语言模型（LLM）](stages/01-llm-basics.zh-Hans.md)提问，请看[设置指南](resources/setup-guide.zh-Hans.md)。
+- 要安装终端助手（CLI Agent），或通过[应用程序编程接口（API）](resources/first-python.zh-Hans.md)向[大语言模型（LLM）](stages/01-llm-basics.zh-Hans.md)提问，请看[设置指南](resources/setup-guide.zh-Hans.md)。
 
 <div class="reader-reference-table" role="region" tabindex="0" aria-label="学习资源比较">
 <table align="center">

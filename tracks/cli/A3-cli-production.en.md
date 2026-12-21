@@ -27,7 +27,7 @@ Use only this text. No edits.
 
 **The first file is missing. The second, `notes.md`, is listed.** Without a list, you can’t tell. A file can exist and still be wrong.
 
-Open a **pull request (PR)** on [GitHub](../../stages/00-foundations.en.md) for a classmate’s review. GitHub can check each update.
+Open a **pull request (PR)** on [GitHub](../../resources/github-guide.en.md#share-changes) for a classmate’s review. GitHub can check each update.
 
 ## 📌 Learning Goals
 

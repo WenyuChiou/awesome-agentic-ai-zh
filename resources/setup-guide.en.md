@@ -159,6 +159,8 @@ This repo currently uses these practice tags: `gemma4:e4b` for Stages 1–2, `qw
 
 <a id="b--install-your-local-environment-about-10-minutes"></a>
 
+<a id="install-python"></a>
+
 ## 🛠 B — Set Up the Python Runtime
 
 Here `uv` manages both Python and packages. Install `uv` first:

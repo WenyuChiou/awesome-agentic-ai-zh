@@ -73,7 +73,7 @@ def test_landing_entry_destinations(tmp_path, suffix, personal, exercise):
     assert len(lesson_links) >= 3
     assert all('target="_self"' in link for link in lesson_links)
     assert "Python" not in intro
-    assert 'href="stages/00-foundations/#first-local-exercise"' in html
+    assert 'href="resources/first-python/#first-local-exercise"' in html
     assert f'href="{destination("everyday-users", personal)}"' in html.split('class="aaz-role-links"', 1)[0]
     choices = html.split('<div class="aaz-role-links">', 1)[1].split("</div>", 1)[0]
     links = ElementTree.fromstring(choices.strip()).findall("li/a")

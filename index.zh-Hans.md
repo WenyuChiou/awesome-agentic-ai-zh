@@ -30,7 +30,7 @@ hide:
 
 比如，你请它找个时间开会。如果你只给它读取日历的权限，它就只能列出空闲时段，还不能发送邀请。
 
-**第一次接触？** [从 Stage 0 了解数据和权限](stages/00-foundations.zh-Hans.md){ target="_self" }。想用 [Meta Muse](https://muse.ai/) 这类 App，选 A。想自己设计工作流程，选 B。
+**第一次接触？** [从 Stage 0 认识 AI 智能体](stages/00-foundations.zh-Hans.md){ target="_self" }。想用 [Meta Muse](https://muse.ai/) 这类 App，选 A。想自己设计工作流程，选 B。
 
 <div class="aaz-start-actions" markdown="1">
 
@@ -53,7 +53,7 @@ Stage 0–2 是共同基础。点 A 就能用 App 练习，A1–A3 是终端选�
 ### 共用基础
 
 <ol class="aaz-map-stops" role="list">
-<li><a href="stages/00-foundations.zh-Hans.md" target="_self"><span class="aaz-glyph aaz-glyph--setup" aria-hidden="true"></span><span><span class="aaz-map-number">0</span> 使用前的准备</span></a></li>
+<li><a href="stages/00-foundations.zh-Hans.md" target="_self"><span class="aaz-glyph aaz-glyph--setup" aria-hidden="true"></span><span><span class="aaz-map-number">0</span> 认识 AI 智能体</span></a></li>
 <li><a href="stages/01-llm-basics.zh-Hans.md"><span class="aaz-glyph aaz-glyph--model" aria-hidden="true"></span><span><span class="aaz-map-number">1</span> 语言模型</span></a></li>
 <li><a href="stages/02-prompt-engineering.zh-Hans.md"><span class="aaz-glyph aaz-glyph--prompt" aria-hidden="true"></span><span><span class="aaz-map-number">2</span> 提示设计</span></a></li>
 </ol>
@@ -97,7 +97,7 @@ Stage 0–2 是共同基础。点 A 就能用 App 练习，A1–A3 是终端选�
 
 </div>
 
-想先试一次？[用三笔餐费练习核对结果](stages/00-foundations.zh-Hans.md#expense-practice){ target="_self" }，不用上传账单。
+[试试报销餐费](stages/00-foundations.zh-Hans.md#expense-practice){ target="_self" }　用三笔餐费，请助手分别算出花了多少、能报销多少。
 
 **只用 App 也能完成路线 A。** 朋友说“星期五前交海报”，没说几点。先[核对提醒草稿](branches/for-everyday-users.zh-Hans.md#reminder-practice)，看时间有没有标成“待确认”，再确认消息还没发送。
 
@@ -105,7 +105,7 @@ Stage 0–2 是共同基础。点 A 就能用 App 练习，A1–A3 是终端选�
 
 想在终端输入命令、修改文件，可以选修 A1。
 
-**想自己写代码？** 先看[开发前准备](stages/00-foundations.zh-Hans.md#developer-tools){ target="_self" }，再[用 Python 运行示例](stages/00-foundations.zh-Hans.md#first-local-exercise){ target="_self" }。
+**想自己写代码？** 先看[开发前准备](resources/first-python.zh-Hans.md#developer-tools){ target="_self" }，再[用 Python 运行示例](resources/first-python.zh-Hans.md#first-local-exercise){ target="_self" }。
 
 **结业项目选一条路线就好。**
 
@@ -160,20 +160,20 @@ Stage 0–2 是共同基础。点 A 就能用 App 练习，A1–A3 是终端选�
 <ul class="aaz-route-list aaz-catalog" role="list">
 <li><a href="stages/00-foundations.zh-Hans.md" target="_self" class="aaz-route-link">
     <span class="aaz-route-label">Stage 0</span>
-    <span class="aaz-route-title">使用前的准备</span>
-    <span class="aaz-route-result">分辨助手需要哪些数据、该给哪些权限，并核对结果。</span>
+    <span class="aaz-route-title">认识 AI 智能体</span>
+    <span class="aaz-route-result">个人 AI 智能体也是 AI Agent 吗？ 了解常见用途，看看模型和工具怎么一起完成任务。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/01-llm-basics.zh-Hans.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 1</span>
     <span class="aaz-route-title">认识语言模型</span>
-    <span class="aaz-route-result">了解模型怎么回答，分清楚哪些事能从留言得知、哪些还得查证。</span>
+    <span class="aaz-route-result">AI 智能体的“大脑”是什么？ 看语言模型怎么读留言，分辨哪些事还得问本人。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/02-prompt-engineering.zh-Hans.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 2</span>
     <span class="aaz-route-title">提示词设计</span>
-    <span class="aaz-route-result">说清楚资料和要求，换个例子比较不同问法。</span>
+    <span class="aaz-route-result">怎么说，助手才知道我要什么？ 请助手写一句话问小安能不能开会。说清楚要用的信息和回复方式。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 

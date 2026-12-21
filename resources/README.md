@@ -8,6 +8,8 @@
 
 ## 🧭 你現在卡在哪裡？
 
+需要時再看　[開源專案入門](../resources/github-guide.md) · [第一次跑 Python 範例](../resources/first-python.md)
+
 <div class="reader-route-table" role="region" tabindex="0" aria-label="依需求選擇資源">
 <table align="center">
 <thead>

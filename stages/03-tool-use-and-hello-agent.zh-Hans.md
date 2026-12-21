@@ -20,7 +20,7 @@ Stage 2 提过，缺了数据就别让模型猜。这次，模型会请你的程
 
 ## 🚪 进入条件
 
-做过 [Stage 2](02-prompt-engineering.zh-Hans.md)，能运行 Python、看懂函数和字典（`dict`），就可以开始。需要安装 Python 时，先回 [Stage 0](00-foundations.zh-Hans.md)。
+做过 [Stage 2](02-prompt-engineering.zh-Hans.md)，能运行 Python、看懂函数和字典（`dict`），就可以开始。需要安装 Python 时，先回 [Python 安装指南](../resources/setup-guide.zh-Hans.md#install-python)。
 
 ## 🧩 先认识八个核心词
 

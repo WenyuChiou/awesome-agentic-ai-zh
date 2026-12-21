@@ -8,6 +8,8 @@ Where did you get stuck? Use the table to find setup instructions, look up a ter
 
 ## 🧭 What are you stuck on?
 
+Optional guides　[Getting started with GitHub](../resources/github-guide.en.md) · [Your first Python example](../resources/first-python.en.md)
+
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Choose a resource by need">
 <table align="center">
 <thead>
