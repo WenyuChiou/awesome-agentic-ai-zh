@@ -31,7 +31,7 @@ See how others solve problems at work or at home with [**open-source projects**]
 ## <img class="course-symbol" src="resources/ui/course/model.webp" width="28" height="28" alt=""> What is an AI agent?
 An **AI Agent** works toward your goal in steps. It picks the next step and uses tools as needed. Each result tells it to keep going, try another approach or stop and ask you.
 
-Rain changes your plans, so you ask the agent to find a museum instead of a park. It can check opening hours and prices. Even with permission to buy tickets, it should ask you before placing the order.
+Rain ruins your park plans. The agent can check museum hours and prices. Even with permission to buy tickets, it should ask you first.
 
 <a id="-start-now"></a>
 ## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" alt=""> Where should I start?
