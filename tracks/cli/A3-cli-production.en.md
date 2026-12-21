@@ -18,10 +18,10 @@ Both checks were green.
 
 First run
 [Handout](handout.md)
-Summary: MISSING handout.md
+MISSING handout.md
 Second run
 [Handout](notes.md)
-Summary: FOUND notes.md
+FOUND notes.md
 
 Which file was missing?
 How can you tell?
@@ -295,10 +295,11 @@ GitHub recommends pinning third-party Actions in production workflows to a full 
 **Compare the summaries.** Use the times from your runs. These results only tell you whether the file exists.
 
 ```text
-Run 1 | MISSING handout.md
-Run 2 | FOUND notes.md
-Record time, model, usage
-and cost for each.
+1. MISSING handout.md
+2. FOUND notes.md
+For each run, note
+the time, model, usage
+and cost.
 ```
 
 No model? Mark model cost “not applicable.” Used one but lack figures? Write “unknown.” Check Actions separately. Omit keys and handout text.
@@ -338,12 +339,14 @@ Prompt caching TTL, eligibility, and pricing vary by provider and model. Anthrop
 Give a classmate both summaries from CLI-10. Working alone? Check your usage allowance, open a new chat and paste this.
 
 ```text
-First run: MISSING handout.md
-Second run: FOUND notes.md
-Write two sentences for the
-person sharing the handout.
-Which link needs fixing?
-What should they still check?
+1. MISSING handout.md
+2. FOUND notes.md
+Write two sentences
+for the person sharing
+the handout.
+Which link needs a fix?
+What else should
+they check?
 ```
 
 They should know the first file was missing and the second still needs a content check. To let them repeat the check, share only the `review-changes` Skill you inspected. Leave out chats, keys and private files.

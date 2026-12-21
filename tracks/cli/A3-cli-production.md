@@ -17,10 +17,10 @@
 
 第一次
 [Handout](handout.md)
-摘要：MISSING handout.md
+MISSING handout.md
 第二次
 [Handout](notes.md)
-摘要：FOUND notes.md
+FOUND notes.md
 
 哪一次找不到檔案？
 你從哪裡看出來？
@@ -291,8 +291,8 @@ GitHub 建議 production workflow 把第三方 Action pin 到完整 commit SHA�
 **把兩份摘要排在一起。** 這是範例，秒數請看你自己的執行頁。`MISSING` 和 `FOUND` 都只說明檔案在不在。
 
 ```text
-第一次｜MISSING handout.md
-第二次｜FOUND notes.md
+1. MISSING handout.md
+2. FOUND notes.md
 記下每次的耗時、模型、
 用量和費用。
 ```
@@ -334,8 +334,8 @@ Prompt caching 的 TTL、資格與價格依 provider／model 而變。Anthropic 
 把 CLI-10 的兩份摘要交給同學。只有你一個人？另開對話，貼上這段。用助手前先看剩餘額度。
 
 ```text
-第一次：MISSING handout.md
-第二次：FOUND notes.md
+1. MISSING handout.md
+2. FOUND notes.md
 給要發講義的同學寫兩句話。
 哪個連結要改？
 分享前還要確認什麼？

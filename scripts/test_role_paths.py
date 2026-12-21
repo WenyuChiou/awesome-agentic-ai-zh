@@ -2011,5 +2011,7 @@ def test_handout_chat_prompts_fit_a_phone(suffix: str) -> None:
     assert len(reports) == 3
     for prompt in [opening, *reports]:
         for line in prompt.splitlines():
-            # GitHub leaves about 29 monospace columns at 320 px.
-            assert sum(2 if east_asian_width(c) in "WF" else 1 for c in line) <= 29, line
+            # At 320 px GitHub leaves about 178 px after padding in a copyable block.
+            # Estimate the observed CJK / Latin glyph widths with a little room to spare.
+            width = sum(13 if east_asian_width(c) in "WF" else 7.5 for c in line)
+            assert width <= 176, line

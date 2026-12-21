@@ -13,15 +13,17 @@ In A2, An forgot to include the handout, `handout.md`. Once An added it, a class
 An’s program lists what you still need to make scrambled eggs with tomatoes. Paste this into chat. Which step is missing?
 
 ```text
-Check these three lines.
-Count the purpose as line 1.
-Find the purpose, setup,
-a sample command to run it
+Check these 3 lines.
+Line 1 is the purpose.
+Find the purpose,
+setup instructions,
+a sample command
 and a license link.
-Cite line numbers. Flag gaps.
+Give line numbers.
+Note what's missing.
 Don't guess commands.
 
-List missing ingredients.
+List missing groceries.
 Install Python 3.
 [MIT](LICENSE)
 ```
@@ -120,7 +122,7 @@ Read 1 and 3 and check [file permissions](https://code.claude.com/docs/en/permis
 Save the three lines from the handout as `README.md` in a new folder. Leave your A2 files alone.
 
 ```text
-List missing ingredients.
+List missing groceries.
 Install Python 3.
 [MIT](LICENSE)
 ```
