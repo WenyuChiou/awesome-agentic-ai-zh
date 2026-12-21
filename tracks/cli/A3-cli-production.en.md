@@ -27,11 +27,11 @@ Use only this text. No edits.
 
 **The first file is missing. The second, `notes.md`, is listed.** Without a list, you can’t tell. A file can exist and still be wrong.
 
-Open a **pull request (PR)** on [GitHub](../../resources/github-guide.en.md#share-changes) for a classmate’s review. GitHub can check each update.
+Ask a classmate to review your [GitHub](../../resources/github-guide.en.md#share-changes) **pull request (PR)**. You can set up automatic checks.
 
 ## 📌 Learning Goals
 
-- [Limit a file-reading tool](#cli-9) to one folder.
+- [Limit a file-reading tool to one folder](#cli-9) and check what it can read.
 - [Check both links](#cli-10) and open both reports.
 - [Record results and costs](#cli-11) without guessing.
 - [Let a classmate repeat the check](#cli-12).
