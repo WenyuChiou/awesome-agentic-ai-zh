@@ -46,7 +46,7 @@ hide:
 
 ## 課程地圖
 
-Stage 0–2 是共用基礎。點 A 就能用 App 練習，A1–A3 是終端機選修。也可以[按情境挑練習](#role-exercises)。
+Stage 0–2 是共用基礎。點 A 就能用 App 練習，想練習改檔，再選 A1。也可以[按情境挑練習](#role-exercises)。
 
 <div class="aaz-map-foundation" markdown="1">
 
@@ -71,8 +71,8 @@ Stage 0–2 是共用基礎。點 A 就能用 App 練習，A1–A3 是終端機�
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
 <ol class="aaz-map-stops" role="list">
-<li><a href="tracks/cli/A1-cli-intro.md" aria-label="A1 · 選一個 CLI 幫手"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span>A1</span></a></li>
-<li><a href="tracks/cli/A2-cli-workflow.md" aria-label="A2 · 做可重複的工作流程"><span class="aaz-glyph aaz-glyph--workflow" aria-hidden="true"></span><span>A2</span></a></li>
+<li><a href="tracks/cli/A1-cli-intro.md" aria-label="A1 · 改一行，再還原"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span>A1</span></a></li>
+<li><a href="tracks/cli/A2-cli-workflow.md" aria-label="A2 · 換一則通知，沿用規則"><span class="aaz-glyph aaz-glyph--workflow" aria-hidden="true"></span><span>A2</span></a></li>
 <li><a href="stages/05-claude-code-ecosystem.md" class="aaz-map-shared" aria-label="5 · Claude Code 生態 · 兩條路共用的站"><span class="aaz-glyph aaz-glyph--ecosystem" aria-hidden="true"></span><span>5</span></a></li>
 <li><a href="tracks/cli/A3-cli-production.md" aria-label="A3 · 接進真實工作"><span class="aaz-glyph aaz-glyph--integrate" aria-hidden="true"></span><span>A3</span></a></li>
 <li><a href="stages/08-agent-interfaces.md" class="aaz-map-shared aaz-map-reading" aria-label="8 · Agent 介面 · Track A 選修"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span>8</span></a></li>
@@ -103,7 +103,7 @@ Stage 0–2 是共用基礎。點 A 就能用 App 練習，A1–A3 是終端機�
 
 接著[看懂行事曆權限](branches/for-everyday-users.md#agent-permissions)，試試[用同一條規則檢查兩則通知](tracks/cli/A2-cli-workflow.md#cli-5)。助手支援排程的話，還可以選讀[如何定時查看報價](examples/capstone/quotation-review/README.md#哪一封信值得提醒你)。
 
-想在終端機輸入指令、修改檔案，可以選修 A1。
+想試著改一行再還原？[到 A1 用副本練習](tracks/cli/A1-cli-intro.md)。桌面程式、編輯器或終端機都可以。
 
 **想自己寫程式？** 先看[開發前準備](resources/first-python.md#developer-tools){ target="_self" }，再[用 Python 跑一次範例](resources/first-python.md#first-local-exercise){ target="_self" }。
 

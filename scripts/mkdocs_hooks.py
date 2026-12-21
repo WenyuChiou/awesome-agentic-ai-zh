@@ -728,6 +728,10 @@ def on_page_content(html: str, *, page, config, files) -> str:
         stem, _ = _strip_locale_suffix(src)
         if stem == "index":
             html = _theme_roadmap_link(html)
+        if stem in {"tracks/cli/A1-cli-intro", "tracks/cli/A2-cli-workflow"}:
+            # Instant navigation can restore the old scroll position on the second jump.
+            # Match only plain same-page links, leaving links to other lessons alone.
+            html = re.sub(r'<a href="(#[^"]+)">', r'<a href="\1" target="_self">', html)
         if stem == "stages/01-llm-basics":
             # Let the browser reveal the nested details and scroll on repeat visits.
             # Material's instant navigation can restore the preceding heading instead.

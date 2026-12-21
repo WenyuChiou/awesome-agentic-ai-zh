@@ -2461,34 +2461,34 @@ pages:
           anchor: 动手练习-cli-1改一行再还原副本
       cli-2:
         zh-TW:
-          heading: "動手練習 CLI-2：讓專案規則被正確讀到"
-          anchor: 動手練習-cli-2讓專案規則被正確讀到
+          heading: "CLI-2：下次還要提醒它別猜時間嗎？"
+          anchor: cli-2下次還要提醒它別猜時間嗎
         en:
-          heading: "Hands-on CLI-2: Make sure the project rules are read correctly"
-          anchor: hands-on-cli-2-make-sure-the-project-rules-are-read-correctly
+          heading: "CLI-2: Will I have to repeat the rule next time?"
+          anchor: cli-2-will-i-have-to-repeat-the-rule-next-time
         zh-Hans:
-          heading: "动手练习 CLI-2：让项目规则被正确读取"
-          anchor: 动手练习-cli-2让项目规则被正确读取
+          heading: "CLI-2：下次还要提醒它别猜时间吗？"
+          anchor: cli-2下次还要提醒它别猜时间吗
       cli-3:
         zh-TW:
-          heading: "動手練習 CLI-3：用第二個 harness 重跑同一個請求"
-          anchor: 動手練習-cli-3用第二個-harness-重跑同一個請求
+          heading: "CLI-3：換個助手，它也會先問我嗎？"
+          anchor: cli-3換個助手它也會先問我嗎
         en:
-          heading: "Hands-on CLI-3: Run the same request again with a second harness"
-          anchor: hands-on-cli-3-run-the-same-request-again-with-a-second-harness
+          heading: "CLI-3: Will a different assistant ask me before editing?"
+          anchor: cli-3-will-a-different-assistant-ask-me-before-editing
         zh-Hans:
-          heading: "动手练习 CLI-3：用第二个 harness 重跑同一个请求"
-          anchor: 动手练习-cli-3用第二个-harness-重跑同一个请求
+          heading: "CLI-3：换个助手，它也会先问我吗？"
+          anchor: cli-3换个助手它也会先问我吗
       cli-4:
         zh-TW:
-          heading: "動手練習 CLI-4：用假憑證觀察認證失敗"
-          anchor: 動手練習-cli-4用假憑證觀察認證失敗
+          heading: "CLI-4：登入了，怎麼還是不能改檔？"
+          anchor: cli-4登入了怎麼還是不能改檔
         en:
-          heading: "Hands-on CLI-4: Observe authentication failure with fake credentials"
-          anchor: hands-on-cli-4-observe-authentication-failure-with-fake-credentials
+          heading: "CLI-4: I’m signed in. Why can’t I edit the file?"
+          anchor: cli-4-im-signed-in-why-cant-i-edit-the-file
         zh-Hans:
-          heading: "动手练习 CLI-4：用假凭证观察认证失败"
-          anchor: 动手练习-cli-4用假凭证观察认证失败
+          heading: "CLI-4：登录了，怎么还是不能修改文件？"
+          anchor: cli-4登录了怎么还是不能修改文件
       completion:
         zh-TW:
           heading: "✅ 進 A2 前的自我檢查"
@@ -2504,22 +2504,22 @@ pages:
       first_exercise_section_id: cli-1
       min_definition_chars: 20
       terms:
+        - id: coding-agent
+          zh-TW: {term: Coding agent, label: "Coding agent（程式開發代理人）"}
+          en: {term: Coding agent, label: "Coding agent"}
+          zh-Hans: {term: Coding agent, label: "Coding agent（编程智能体）"}
         - id: llm
-          zh-TW: {term: LLM, label: "LLM（大型語言模型）"}
+          zh-TW: {term: LLM, label: "大型語言模型（Large Language Model，LLM）"}
           en: {term: LLM, label: "LLM (Large Language Model)"}
-          zh-Hans: {term: LLM, label: "LLM（大型语言模型）"}
+          zh-Hans: {term: LLM, label: "大型语言模型（Large Language Model，LLM）"}
         - id: provider-api
-          zh-TW: {term: Provider API, label: "Provider API（模型服務入口）"}
-          en: {term: Provider API, label: "Provider API (model-service entry point)"}
-          zh-Hans: {term: Provider API, label: "Provider API（模型服务入口）"}
+          zh-TW: {term: Provider API, label: "Provider API"}
+          en: {term: Provider API, label: "Provider API"}
+          zh-Hans: {term: Provider API, label: "Provider API"}
         - id: router
           zh-TW: {term: Router, label: "Router（路由器）"}
           en: {term: Router, label: "Router"}
           zh-Hans: {term: Router, label: "Router（路由器）"}
-        - id: coding-agent
-          zh-TW: {term: Coding agent, label: "Coding agent（程式代理）"}
-          en: {term: Coding agent, label: "Coding agent"}
-          zh-Hans: {term: Coding agent, label: "Coding agent（程序代理）"}
         - id: local-runtime
           zh-TW: {term: Local runtime, label: "Local runtime（本機模型引擎）"}
           en: {term: Local runtime, label: "Local runtime (local model engine)"}
@@ -2542,7 +2542,7 @@ pages:
       en: 9638
       zh-Hans: 5637
     max_open_details: 0
-    visible_section_order: [core-terms, learning-goals, required-reading, hands-on, projects, completion]
+    visible_section_order: [learning-goals, core-terms, required-reading, hands-on, projects, completion]
     required_visible_sections:
       learning-goals:
         zh-TW:
@@ -2596,14 +2596,14 @@ pages:
           anchor: -精选-projects
       cli-5:
         zh-TW:
-          heading: "動手練習 CLI-5：做一張最小專案規則卡"
-          anchor: 動手練習-cli-5做一張最小專案規則卡
+          heading: "CLI-5：整理兩則通知"
+          anchor: cli-5整理兩則通知
         en:
-          heading: "Hands-on exercise CLI-5: Make a minimal project-rules card"
-          anchor: hands-on-exercise-cli-5-make-a-minimal-project-rules-card
+          heading: "CLI-5: Two notices"
+          anchor: cli-5-two-notices
         zh-Hans:
-          heading: "动手练习 CLI-5：做一张最小项目规则卡"
-          anchor: 动手练习-cli-5做一张最小项目规则卡
+          heading: "CLI-5：整理两则通知"
+          anchor: cli-5整理两则通知
       cli-6:
         zh-TW:
           heading: "動手練習 CLI-6：用 Skill 檢查講義連結"
@@ -2649,6 +2649,10 @@ pages:
       first_exercise_section_id: cli-5
       min_definition_chars: 20
       terms:
+        - id: one-off-prompt
+          zh-TW: {term: One-off prompt, label: "One-off prompt（單次提示）"}
+          en: {term: One-off prompt, label: "One-off prompt (single-task prompt)"}
+          zh-Hans: {term: One-off prompt, label: "One-off prompt（单次提示）"}
         - id: project-instructions
           zh-TW: {term: Project instructions, label: "Project instructions（專案規則）"}
           en: {term: Project instructions, label: "Project instructions (project rules)"}
@@ -2657,10 +2661,6 @@ pages:
           zh-TW: {term: Skill, label: "Skill（操作卡）"}
           en: {term: Skill, label: "Skill (reusable instruction card)"}
           zh-Hans: {term: Skill, label: "Skill（操作卡）"}
-        - id: one-off-prompt
-          zh-TW: {term: One-off prompt, label: "One-off prompt（單次提示）"}
-          en: {term: One-off prompt, label: "One-off prompt (single-task prompt)"}
-          zh-Hans: {term: One-off prompt, label: "One-off prompt（单次提示）"}
     visible_section_minimums:
       required-reading: {min_links: 8}
       projects: {min_links: 16, min_ratings: 16}

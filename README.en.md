@@ -72,13 +72,13 @@ Skip what you know. [Pick a task by role](#choose-an-exercise-for-work-or-home) 
 - **An app is enough for Track A.** A friend says “Poster due by Friday.” [Check the draft reminder](branches/for-everyday-users.en.md#reminder-practice). Does it flag the missing time? Is it unsent?
 - [Review calendar permissions](branches/for-everyday-users.en.md#agent-permissions), then [try one rule on two notices](tracks/cli/A2-cli-workflow.en.md#cli-5). If your app supports scheduling, try [recurring quote checks](examples/capstone/quotation-review/README.en.md#which-update-deserves-your-attention).
 
-**Editing files?** In optional [A1](tracks/cli/A1-cli-intro.en.md), type commands in a terminal using a command-line interface (CLI).
+**Editing files?** Try [A1](tracks/cli/A1-cli-intro.en.md) in a desktop app, an editor or a terminal’s command-line interface (CLI).
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track A route comparison">
 <table align="center">
 <thead><tr><th scope="col" width="31%">Lesson</th><th scope="col">What you’ll learn</th></tr></thead>
 <tbody>
-<tr><td><strong>A1</strong> · <a href="tracks/cli/A1-cli-intro.en.md">Terminal basics</a></td><td><strong>Can I undo an edit?</strong><br>Change one line in a copy, compare and undo.</td></tr>
+<tr><td><strong>A1</strong> · <a href="tracks/cli/A1-cli-intro.en.md">Edit and undo</a></td><td><strong>Can I undo an edit?</strong><br>Change one line in a copy, compare and undo.</td></tr>
 <tr><td><strong>A2</strong> · <a href="tracks/cli/A2-cli-workflow.en.md">Reuse rules</a></td><td><strong>Repeat the rules every time?</strong><br>Save a rule and try it on a new notice.</td></tr>
 <tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.en.md">Tools and skills</a></td><td><strong>How do I reuse steps?</strong><br>Save a checklist (<strong>Skill</strong>). Connect tools with Model Context Protocol (<strong>MCP</strong>). Read 5.1–5.4. 5.5–5.8 are optional.</td></tr>
 <tr><td><strong>A3</strong> · <a href="tracks/cli/A3-cli-production.en.md">Team checks</a></td><td><strong>Can someone repeat my check?</strong><br>Limit access to one folder. Share the log and repeat the check.</td></tr>

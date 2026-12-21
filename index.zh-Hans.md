@@ -46,7 +46,7 @@ hide:
 
 ## 课程地图
 
-Stage 0–2 是共同基础。点 A 就能用 App 练习，A1–A3 是终端选修课。也可以[按场景选练习](#role-exercises)。
+Stage 0–2 是共同基础。点 A 就能用 App 练习，想练习改文件，再选 A1。也可以[按场景选练习](#role-exercises)。
 
 <div class="aaz-map-foundation" markdown="1">
 
@@ -71,8 +71,8 @@ Stage 0–2 是共同基础。点 A 就能用 App 练习，A1–A3 是终端选�
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
 <ol class="aaz-map-stops" role="list">
-<li><a href="tracks/cli/A1-cli-intro.zh-Hans.md" aria-label="A1 · 选一个 CLI 帮手"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span>A1</span></a></li>
-<li><a href="tracks/cli/A2-cli-workflow.zh-Hans.md" aria-label="A2 · 做可重复的工作流程"><span class="aaz-glyph aaz-glyph--workflow" aria-hidden="true"></span><span>A2</span></a></li>
+<li><a href="tracks/cli/A1-cli-intro.zh-Hans.md" aria-label="A1 · 改一行，再还原"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span>A1</span></a></li>
+<li><a href="tracks/cli/A2-cli-workflow.zh-Hans.md" aria-label="A2 · 换一条通知，沿用规则"><span class="aaz-glyph aaz-glyph--workflow" aria-hidden="true"></span><span>A2</span></a></li>
 <li><a href="stages/05-claude-code-ecosystem.zh-Hans.md" class="aaz-map-shared" aria-label="5 · Claude Code 生态 · 两条路线共用的站"><span class="aaz-glyph aaz-glyph--ecosystem" aria-hidden="true"></span><span>5</span></a></li>
 <li><a href="tracks/cli/A3-cli-production.zh-Hans.md" aria-label="A3 · 接进真实工作"><span class="aaz-glyph aaz-glyph--integrate" aria-hidden="true"></span><span>A3</span></a></li>
 <li><a href="stages/08-agent-interfaces.zh-Hans.md" class="aaz-map-shared aaz-map-reading" aria-label="8 · Agent 界面 · Track A 选修"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span>8</span></a></li>
@@ -103,7 +103,7 @@ Stage 0–2 是共同基础。点 A 就能用 App 练习，A1–A3 是终端选�
 
 接着[了解日历权限](branches/for-everyday-users.zh-Hans.md#agent-permissions)，试试[用同一条规则检查两条通知](tracks/cli/A2-cli-workflow.zh-Hans.md#cli-5)。如果助手支持定时任务，还可以选读[如何定时查看报价](examples/capstone/quotation-review/README.zh-Hans.md#哪封邮件值得提醒你)。
 
-想在终端输入命令、修改文件，可以选修 A1。
+想试着改一行再还原？[到 A1 用副本练习](tracks/cli/A1-cli-intro.zh-Hans.md)。桌面应用、编辑器或终端都可以。
 
 **想自己写代码？** 先看[开发前准备](resources/first-python.zh-Hans.md#developer-tools){ target="_self" }，再[用 Python 运行示例](resources/first-python.zh-Hans.md#first-local-exercise){ target="_self" }。
 

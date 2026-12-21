@@ -1078,31 +1078,43 @@ def test_app_task_stands_alone_and_hands_the_same_example_to_a1(locale: str) -> 
     assert "](#reminder-practice)" in personal
     assert f"](../tracks/cli/{cli.name})" in exercise
     assert f"](../../branches/{page.name}#reminder-practice)" in visible
-    app = visible.split("## 📌", 1)[0]
-    (prompt,) = re.findall(r"```text\n(.*?)\n```", app, re.S)
-    assert "meeting-copy.txt" not in app
-    assert f"](../../branches/{page.name}#agent-permissions)" in app
-    assert f"](A2-cli-workflow{suffix}.md#style-practice)" in app
-    assert "](#practice-copy)" in app and "](#choose-cli)" in app
+    intro = visible.split("## 📌", 1)[0]
+    assert "```text" not in intro
+    assert "](#practice-copy)" in intro and "](#choose-cli)" in intro
+    assert f"](../../branches/{page.name}#agent-permissions)" in visible
+    assert f"](A2-cli-workflow{suffix}.md#style-practice)" in visible
+    entry = visible.split('id="choose-cli"', 1)[1].split("## 🧩", 1)[0]
+    for tool in ("ChatGPT", "Antigravity", "GitHub Copilot", "IntelliJ IDEA", "Codex CLI"):
+        assert tool in entry
+    assert entry.lower().index("command-line interface") < entry.index("Codex CLI")
     first = visible.split('id="practice-copy"', 1)[1].split('id="cli-1"', 1)[0]
     consent = visible.split('id="cli-1"', 1)[1].split('id="cli-2"', 1)[0]
-    source, plan = re.findall(r"```text\n(.*?)\n```", first, re.S)
-    assert prompt.startswith(source + "\n")
+    source, prompt, plan = re.findall(r"```text\n(.*?)\n```", first, re.S)
+    assert visible.count(source) == 1
     assert len(source.splitlines()) == 2 and "15:00" in source.splitlines()[1]
-    correction = {
-        "zh-TW": "星期五前交稿，時間待確認。",
-        "zh-Hans": "星期五前交稿，时间待确认。",
-        "en": "Due by Friday. Time unknown.",
+    assert "meeting-copy.txt" not in prompt
+    unknown, correction = {
+        "zh-TW": ("時間待確認", "提醒：星期五前交海報草稿，時間待確認。"),
+        "zh-Hans": ("时间待确认", "提醒：星期五前交海报草稿，时间待确认。"),
+        "en": ("Time unknown", "Reminder: poster draft by Friday. Time unknown."),
     }[locale]
-    assert correction in app.split("```", 2)[2] and correction in consent
+    edit = consent.split("```text", 1)[1].split("```", 1)[0]
+    assert unknown in prompt and unknown in edit and correction in consent
+    assert ("line 2" if locale == "en" else "第二行") in edit
     assert "meeting-copy.txt" in plan and "meeting-copy.txt" in consent
+    assert "](#practice-copy)" in consent
+    assert f"](A2-cli-workflow{suffix}.md#cli-5)" in visible.split('id="cli-2"', 1)[1]
+    assert f"](A2-cli-workflow{suffix}.md#cli-8)" in visible.split('id="cli-3"', 1)[1]
+    for name in ("AGENTS.md", "CLAUDE.md", "GEMINI.md"):
+        assert name not in cli.read_text(encoding="utf-8").split("## 🎯", 1)[0]
     terms = {
         "zh-TW": ("星期五", "海報"),
         "zh-Hans": ("星期五", "海报"),
         "en": ("Friday", "poster"),
     }[locale]
     for term in terms:
-        assert term in exercise and term in source
+        assert term in exercise
+        assert term.casefold() in source.casefold().replace("fri.", "friday")
     assert "15:00" in consent and "```text" in consent
 
 
@@ -1119,10 +1131,11 @@ def test_app_learner_can_practice_and_return_without_a_cli(locale: str) -> None:
     assert "https://github.com/f/prompts.chat" in lesson
     assert f"](../tracks/cli/{a2.name}#style-practice)" in lesson
     visible = _without_details(a2.read_text(encoding="utf-8"))
-    style = visible.split('id="style-practice"', 1)[1].split('id="cli-5"', 1)[0]
+    assert visible.index('id="cli-5"') < visible.index('id="style-practice"')
+    style = visible.split('id="style-practice"', 1)[1].split("## 🎯", 1)[0]
     prompt = style.split("```text", 1)[1].split("```", 1)[0]
     assert prompt.count("10:00") == 1
-    assert ("Friday" if locale == "en" else "星期五") in prompt
+    assert ("by Fri." if locale == "en" else "星期五") in prompt
     assert "https://learn.chatgpt.com/docs/personalize" in style
     assert f"](../../branches/{page.name}#learn-from-source)" in style
 
@@ -1134,13 +1147,16 @@ def test_a2_reuses_a1_and_changes_only_the_deadline(suffix: str) -> None:
         return _without_details(page.read_text(encoding="utf-8"))
 
     a2 = lesson("A2-cli-workflow")
-    first = a2.split('id="style-practice"', 1)[1].split("## 🧩", 1)[0]
+    first = a2.split('id="style-practice"', 1)[1].split("## 🎯", 1)[0]
+    assert a2.index("## 📌") < a2.index("## 🧩") < a2.index("## 📚") < a2.index("## 🛠")
+    assert "```text" not in a2.split('id="cli-5"')[0]
     source = {
-        "": "小安：星期五前交海報草稿。",
-        ".zh-Hans": "小安：星期五前交海报草稿。",
-        ".en": "An: poster draft by Friday.",
+        "": "星期五前交海報草稿。",
+        ".zh-Hans": "星期五前交海报草稿。",
+        ".en": "Poster draft by Fri.",
     }[suffix]
-    assert source in lesson("A1-cli-intro") and source in first.split("```text")[1].split("```")[0]
+    original = lesson("A1-cli-intro").split('id="practice-copy"', 1)[1].split("```text")[1]
+    assert original.splitlines()[1] == source and source in first.split("```text")[1].split("```")[0]
 
     rules, skill = a2.split('id="cli-5"', 1)[1].split('id="cli-6"', 1)
     card, missing, given = re.findall(r"```text\n(.+?)\n```", rules, re.S)
@@ -1148,7 +1164,17 @@ def test_a2_reuses_a1_and_changes_only_the_deadline(suffix: str) -> None:
         ("by Friday", "Friday at 10:00", "poster") if suffix == ".en"
         else ("星期五前交", "星期五 10:00 交", "海报" if suffix else "海報")
     )
+    # Keep the copyable lines short on GitHub where code blocks do not wrap.
+    a1 = lesson("A1-cli-intro").split('id="practice-copy"', 1)[1].split('id="cli-2"', 1)[0]
+    snippets = re.findall(r"```text\n(.+?)\n```", a1 + rules + first, re.S)
+    assert len(snippets) == 8
+    for line in "\n".join(snippets).splitlines():
+        assert len(line) <= 20 and sum(ord(c) > 255 for c in line) <= 11, line
     assert "10:00" not in card and poster in missing
+    assert "](#a2-check)" in rules and "](#style-practice)" in rules
+    target = f"](../../stages/05-claude-code-ecosystem{suffix}.md#handout-check)"
+    assert target in skill.split('id="cli-7"', 1)[0] and target in a2.split("## ✅", 1)[1]
+    assert "](#cli-6)" in a2.split('id="cli-8"', 1)[1].split('id="style-practice"', 1)[0]
     assert missing.count(deadline) == 1 and missing.replace(deadline, timed) == given
     assert re.findall(r"\d{1,2}:\d{2}", missing) == ["14:00"]
     skill = skill.split('id="cli-7"', 1)[0]
@@ -1880,7 +1906,7 @@ def test_track_a_handout_has_a_fresh_start_and_two_reports(suffix: str) -> None:
         return (ROOT / f"{stem}{suffix}.md").read_text(encoding="utf-8")
 
     a2 = lesson("tracks/cli/A2-cli-workflow")
-    assert "workflow" in _without_details(a2).lower().split("## 📌")[0].split("## 🧩")[1]
+    assert "workflow" in _without_details(a2).lower().split("## 🧩")[1].split("## 📚")[0]
     recipe, when = {
         "": ("食譜", "需要時"),
         ".zh-Hans": ("菜谱", "需要时"),

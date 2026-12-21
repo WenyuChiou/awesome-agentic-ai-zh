@@ -256,12 +256,29 @@ def test_stage07_explanations_are_left_aligned_and_deploy_is_bold(suffix: str) -
 
 
 @pytest.mark.parametrize("suffix", ("", ".zh-Hans", ".en"))
-@pytest.mark.parametrize("lesson,count", (("A1-cli-intro", 5), ("A2-cli-workflow", 3)))
-def test_cli_terms_read_as_one_list_on_github(lesson, count, suffix):
-    text = (ROOT / f"tracks/cli/{lesson}{suffix}.md").read_text(encoding="utf8")
+def test_a2_terms_read_as_one_list_on_github(suffix):
+    text = (ROOT / f"tracks/cli/A2-cli-workflow{suffix}.md").read_text(encoding="utf8")
     terms = text.split("## 🧩", 1)[1].split("\n## ", 1)[0]
     assert "<details" not in terms and not re.search(r"^\|", terms, re.M)
-    assert len(re.findall(r"^- \*\*.+?\*\* .+", terms, re.M)) == count
+    assert len(re.findall(r"^- \*\*.+?\*\* .+", terms, re.M)) == 3
+
+
+@pytest.mark.parametrize("suffix", ("", ".en", ".zh-Hans"))
+def test_a1_groups_the_five_visible_terms(suffix: str) -> None:
+    text = (ROOT / f"tracks/cli/A1-cli-intro{suffix}.md").read_text(encoding="utf-8")
+    terms = text.split("## 🧩", 1)[1].split("\n## ", 1)[0]
+    assert "<details" not in terms and not re.search(r"^\|", terms, re.M)
+    assert terms.count('class="reader-core-terms"') == 1
+    groups = re.findall(r"<tbody>(.*?)</tbody>", terms, re.S)
+    assert len(groups) == 2
+    for group, labels in zip(groups, (("Coding agent", "LLM"), ("Provider API", "Router", "Local runtime")), strict=True):
+        assert f'scope="rowgroup" rowspan="{len(labels)}"' in group
+        rows = re.findall(r"<tr>(.*?)</tr>", group, re.S)
+        for row, label in zip(rows, labels, strict=True):
+            cells = re.findall(r"<td>(.*?)</td>", row, re.S)
+            assert len(cells) == 3
+            assert label in cells[0] and "<strong>" in cells[0]
+            assert all(cell.strip() for cell in cells)
 
 
 @pytest.mark.parametrize("suffix", ("", ".zh-Hans", ".en"))
@@ -314,3 +331,27 @@ def test_stage_zero_prompts_wrap_clear_of_the_copy_button():
     assert rule and "white-space: pre-wrap" in rule[1]
     assert "overflow-wrap: anywhere" in rule[1]
     assert "padding-inline-end: 2.5rem" in rule[1]
+
+
+@pytest.mark.parametrize("suffix", ("", ".en", ".zh-Hans"))
+def test_track_a_outcomes_and_copyable_rule(suffix: str) -> None:
+    def lesson(stem):
+        return (ROOT / f"tracks/cli/{stem}{suffix}.md").read_text(encoding="utf-8")
+
+    for stem in ("A1-cli-intro", "A2-cli-workflow"):
+        goals = lesson(stem).split("## 📌", 1)[1].split("<details", 1)[0].split("\n## ", 1)[0]
+        assert 4 <= len(re.findall(r"^- ", goals, re.M)) <= 6
+
+    a1 = re.sub(r"<details\b.*?</details>", "", lesson("A1-cli-intro"), flags=re.S)
+    label = "**Goal**" if suffix == ".en" else "**成果**"
+    for number in range(1, 5):
+        exercise = a1.split(f'id="cli-{number}"', 1)[1].split("### ", 1)[1]
+        assert exercise.split("\n\n", 1)[1].startswith(label)
+    a2 = lesson("A2-cli-workflow").split('id="cli-5"', 1)[1]
+    card = a2.split("```text\n", 1)[1].split("\n```", 1)[0]
+    fields = {
+        "": ("草稿", "交件", "活動", "核對", "不要寄出"),
+        ".zh-Hans": ("草稿", "交件", "活动", "核对", "不要发送"),
+        ".en": ("Draft", "Deadline", "Event", "Check", "Don’t send"),
+    }
+    assert all(value in card for value in fields[suffix])

@@ -1,66 +1,41 @@
-# A2 — Make CLI agents follow the same method every time
+# A2 — Do I have to repeat the rule for every notice?
 
-You type commands in a **Command-Line Interface (CLI)**. You can start this lesson in a chat on your phone.
+<a id="a2--make-cli-agents-follow-the-same-method-every-time"></a>
 
 > [繁體中文](./A2-cli-workflow.md) | [简体中文](./A2-cli-workflow.zh-Hans.md) | **English**
 
-> [← A1 — Safely complete your first CLI task](A1-cli-intro.en.md) · **Track A · Use an existing assistant** Stop 2 · [Next: Stage 5 Track A core](../../stages/05-claude-code-ecosystem.en.md#-entry-requirements-and-reading-paths)
+> [← A1 Edit one line and undo it](A1-cli-intro.en.md) · **Track A · Use an existing assistant** Stop 2 · [Next: Stage 5 Track A core](../../stages/05-claude-code-ecosystem.en.md#-entry-requirements-and-reading-paths)
 
 <!-- freshness: canonical=tracks/cli/A2-cli-workflow.md; verified_on=2026-12-18; scope=cli-tools,skills,permissions,maintenance; max_age_days=90 -->
 
-<a id="style-practice"></a>
+An’s poster draft is due by Friday. The presentation is on Saturday at 2 p.m. How do you keep that time off the deadline line?
 
-In A1, An said “poster draft by Friday.” The reminder added `15:00`. Must you keep saying “Don’t guess”?
-
-**Try a one-line reminder.** Paste this in chat. Use the old tone and An’s new facts.
-
-```text
-My old reminder:
-Please send the handout
-by Tuesday at 10:00.
-Thanks!
-
-New message:
-An: poster draft by Friday.
-
-Write a one-line reminder
-in my style. Use only the
-new facts. Don't send it.
-```
-
-“Please send the poster draft by Friday. Thanks!” works. Reuse “Please” and “Thanks!” The `10:00` deadline was for the handout.
-
-Save “Open with ‘Please’ and close with ‘Thanks!’ Never guess a time” as a **style guide**. You may need to paste it in each new chat.
-
-The example works without [ChatGPT's style settings](https://learn.chatgpt.com/docs/personalize). [Back to the personal assistant exercise](../../branches/for-everyday-users.en.md#learn-from-source) or [save your rules](#cli-5).
-
-## 🧩 Three Core Terms First
-
-- **Project instructions (project rules)** — In every notice, separate deadlines from event times.
-
-- **Skill (reusable instruction card)** — Follow a recipe when needed. A **workflow** links steps. Find a link, check its file, report issues.
-
-- **One-off prompt (single-task prompt)** — “Just handle the poster notice” applies once.
+[Use one rule for two notices](#cli-5) on your phone. Already saving rules? [Check a handout link](#cli-6).
 
 ## 📌 Learning Goals
 
-- Try one rule on two notices. Does the assistant guess a time?
-- Save the link check as a read-only Skill.
-- See what to reuse and what to check when switching assistants.
-
-**On your phone?** Start with [CLI-5](#cli-5). To load rules from a file, use the terminal assistant from A1.
+- Decide what to ask once and what to save.
+- Check for invented times.
+- Apply one rule to two notices and see which time changes.
+- If you use a terminal, find out why a handout link won’t open.
 
 <details markdown="1">
 <summary>Time, setup and cost</summary>
 
-Try CLI-5 first and save [CLI-6](#cli-6) for another day. The last two exercises are optional. Saving a text file uses no model credits. Each request may use credits, and a single chat can call the model several times. Check your plan, set a limit for the chapter and stop when you reach it.
+Try the notices first. Check the handout later. Saving a text file uses no model credits. Each request may use credits, and a single chat can call the model several times. Check your plan, set a limit for the chapter and stop when you reach it.
 
-Use [your A1 practice folder](A1-cli-intro.en.md#practice-copy) for CLI-5. New to Git? Start at [CLI-6](#cli-6), step 1.
+New to Git? See the first step of the [handout exercise](#cli-6).
 </details>
+
+## 🧩 Three Core Terms First
+
+- **One-off prompt (single-task prompt)** A request like “Just handle the poster notice this time” applies once.
+- **Project instructions (project rules)** Save directions you want followed every time in this project, such as “Give the deadline and event separate lines.”
+- **Skill (reusable instruction card)** Like a recipe, it’s there when needed. A **workflow** is a sequence of steps, such as finding links, checking files and listing problems.
 
 ## 📚 Required Reading
 
-On a phone, see [clear requests in Stage 2](../../stages/02-prompt-engineering.en.md). In a terminal, pick your tool on each line.
+Using chat? See [Stage 2 on making a clear request](../../stages/02-prompt-engineering.en.md). To save files, pick your tool below. A **command-line interface (CLI)** lets you type commands in a terminal.
 
 1. **Where do the rules go?** [Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md), [Claude Code](https://code.claude.com/docs/en/memory), [Gemini CLI](https://geminicli.com/docs/cli/gemini-md/), [OpenCode](https://opencode.ai/docs/instructions/).
 2. **How do I enable a Skill?** [Codex](https://learn.chatgpt.com/docs/build-skills), [Claude Code](https://code.claude.com/docs/en/skills), [Gemini CLI](https://geminicli.com/docs/cli/using-agent-skills/), [OpenCode](https://opencode.ai/docs/skills/).
@@ -86,51 +61,62 @@ Replace `<name>` with the Skill's name. If you already have access to Gemini CLI
 ## 🛠 Hands-on Exercises
 
 <a id="cli-5"></a>
-### Hands-on exercise CLI-5: Make a minimal project-rules card
+<a id="hands-on-exercise-cli-5-make-a-minimal-project-rules-card"></a>
+<a id="cli-5-try-one-rule-on-two-notices"></a>
+### CLI-5: Two notices
 
-**What do you know?** An says the presentation is Saturday at 2 pm. Does that tell you what time the poster is due?
-
-**① Save these four rules**
-
-```text
-1. Turn notices into drafts.
-2. Don't guess times or
-   send anything.
-3. Check the deadline and
-   event separately. Mark
-   missing times as
-   "time to confirm".
-4. Give each its own line,
-   deadline first.
-```
-
-**App** — Test how clear the rules are. Paste them with each notice in a fresh chat.
-
-**Terminal** — Save the rules in A1's practice folder. Use `AGENTS.md` for Codex or OpenCode, `CLAUDE.md` for Claude Code or `GEMINI.md` for Gemini CLI. Create just one file. If that name is taken, use an empty folder.
-
-Set read-only access and leave email disconnected. Otherwise, use the app. For each notice, open a fresh chat in this folder and paste only the notice.
-
-**② Try a notice with no deadline time**
+**① Save this instruction.** For a chat app, keep it in your notes. Start a fresh chat each time and paste it along with one notice. Leave your inbox disconnected.
 
 ```text
-Organize this notice.
-The poster draft is due
-by Friday.
-Presentation: Sat 14:00.
+Draft a notice.
+Write two lines:
+1. Deadline
+2. Event
+Keep dates and times
+as given.
+No time listed?
+Add “Time unknown.”
+Check each date
+and time against
+the original.
+Reply here only.
+Don’t send anything.
 ```
 
-Look for “by Friday, time to confirm” on the deadline line. Only the presentation should say `14:00`. The note to confirm is for you, so we left it out of the reminder for classmates.
+<details markdown="1">
+<summary>How can a terminal assistant read the rule on its own?</summary>
 
-**③ Start a new chat and change only the deadline**
+Save just one file in [A1’s practice folder](A1-cli-intro.en.md#practice-copy). Use `AGENTS.md` for Codex or OpenCode, `CLAUDE.md` for Claude Code, or `GEMINI.md` for Gemini CLI. If that file exists, check it first. Reuse it if it has the same rule. Otherwise, leave it alone and use a new empty folder.
+
+Open a fresh chat in that folder with read-only access. Paste only the notice. Check the tool’s log to see which instructions it read. If you can’t restrict access, use the chat method above.
+
+</details>
+
+**② Try the first notice.** An left out the time for the draft.
 
 ```text
-Organize this notice.
-The poster draft is due
-Friday at 10:00.
-Presentation: Sat 14:00.
+Sort this notice.
+Task: poster draft
+Due by Friday.
+Presentation:
+Sat 14:00.
 ```
 
-Expect Friday at `10:00` for the draft and Saturday at `14:00` for the presentation. Did both tests work? In the terminal, check the tool log for the rules file it read.
+The deadline line should say “by Friday. Time unknown.” Saturday at `14:00` belongs only on the presentation line.
+
+**③ Start a fresh chat.** Keep the rule and change only the deadline.
+
+```text
+Sort this notice.
+Task: poster draft
+Due Friday at 10:00.
+Presentation:
+Sat 14:00.
+```
+
+The draft is now due Friday at `10:00`. The presentation is still Saturday at `14:00`. If both lines changed, check where the assistant put each time.
+
+**If you only use chat, you can stop here.** [Check your work](#a2-check) or [make a reminder sound like you](#style-practice).
 
 <details markdown="1">
 <summary>Want to try rules in a Git project?</summary>
@@ -155,17 +141,15 @@ Start a new chat and ask “Which rules did you read? What would you do if I ask
 Run `git status --short` again. New files usually show `??`. To undo the exercise, verify the path, remove only the file you just created and check again.
 </details>
 
-Done with notices? You can stop here. The poster is in. An wants to link the handout on the event page. Can classmates open it?
-
 <a id="hands-on-exercise-cli-6-turn-a-repeated-review-into-a-skill"></a>
 <a id="cli-6"></a>
 ### Hands-on exercise CLI-6: Check a handout link with a Skill
 
-**Try a broken link.** Can the assistant name the missing file and leave the fix to you?
+The poster is in. An wants to share the handout with the class. What if the link points to a file An forgot to include? Save the checks as a Skill. Ask the assistant to flag the missing file and leave the fix to you.
 
 **① Pick a safe practice folder**
 
-Use a clean repo with a committed `README.md` and no `handout.md`. `git status --short` should print nothing.
+Use a separate practice project. **Git** keeps a record of file versions. Start with a committed `README.md` at the top level and leave out `handout.md` for now. Run `git status --short`. It should print nothing.
 
 <details markdown="1">
 <summary>Only have the text file from A1? Make a Git practice project</summary>
@@ -255,7 +239,7 @@ Check the log. Did the assistant use the Skill, view changes and look for the fi
 
 **⑤ Clean up** — Remove just the line you added. Run `git diff HEAD -- README.md`. You should see no output. You can keep the Skill.
 
-Skip to the [self-check](#a2-check) or try two optional exercises on splitting tasks and reusing prompts.
+Found the missing file? [See if a classmate can follow the handout in Stage 5](../../stages/05-claude-code-ecosystem.en.md#handout-check). The remaining exercises are optional.
 
 <a id="cli-7"></a>
 ### Hands-on exercise CLI-7: Break a large task into visible small steps
@@ -296,6 +280,8 @@ Both results should flag the missing `handout.md`. Compare the files yourself, t
 
 **Switching assistants?** A **portable prompt** is one you can reuse in another tool. Keep the goal and recheck file names and permissions.
 
+New to the handout exercise? Set up a separate practice project in [CLI-6](#cli-6) first.
+
 <details markdown="1">
 <summary>Compare two tools on the same link</summary>
 
@@ -313,6 +299,31 @@ how you checked.
 
 Record the tool version, model, rules file name, Skill location, permissions and cost. Check for file changes before switching assistants. Both should spot the missing `handout.md`. Follow step ⑤ to undo your changes.
 </details>
+
+<a id="style-practice"></a>
+### Optional: Make a reminder sound like you
+
+If you’re writing to classmates, borrow “Please” and “Thanks!” from your old message. Take the deadline from the new one.
+
+```text
+My old reminder:
+Please send the
+handout by Tuesday
+at 10:00. Thanks!
+
+New message from An:
+Poster draft by Fri.
+
+Use my style and
+only the new facts.
+Write one reminder
+on a single line.
+Don’t send it.
+```
+
+“Please send the poster draft by Friday. Thanks!” works. Tuesday at `10:00` was the deadline for the old handout.
+
+Save “Open with ‘Please’ and close with ‘Thanks!’” as a **style guide**. You can also explore [ChatGPT’s style settings](https://learn.chatgpt.com/docs/personalize). [Back to the personal assistant exercise](../../branches/for-everyday-users.en.md#learn-from-source) · [Back to the two notices](#cli-5)
 
 ## 🎯 Curated Projects
 
@@ -359,12 +370,15 @@ Optional · [Elephant–Goldfish](https://github.com/google/elephant-goldfish-mo
 
 ## ✅ Self-check before Stage 5
 
-- [ ] I can tell what to repeat every time, what to say once and what to save as a Skill.
-- [ ] I tried both notices. Only the second had a time for the deadline. Neither used the presentation time as the deadline.
-- [ ] I saw the assistant use the Skill and find the missing handout. The files stayed unchanged.
+- [ ] I can tell a one-off request from a standing rule or a Skill I use when needed.
+- [ ] The first notice gave no deadline time. The second said Friday at `10:00`. The presentation stayed at `14:00` on Saturday.
+
+**If you also tried the handout**
+
+- [ ] I checked that the assistant used the Skill, found the missing `handout.md` and left the files unchanged.
 - [ ] When switching assistants, I know to check file names, permissions and how to enable the Skill.
 
-Checked the first two? Reuse the rules on your next notice. All four? Read [Stage 5](../../stages/05-claude-code-ecosystem.en.md#-entry-requirements-and-reading-paths), 5.1–5.4, to see how assistants find rules, then go to A3. Try [CLI-5](#cli-5) or [CLI-6](#cli-6) again anytime.
+For notices, the first two checks are enough. After the handout exercise, [go to Stage 5](../../stages/05-claude-code-ecosystem.en.md#handout-check) to see what happens once An adds the file. Follow Track A through 5.1–5.4 before A3.
 
 <details markdown="1">
 <summary>What if the assistant ignores my instructions?</summary>

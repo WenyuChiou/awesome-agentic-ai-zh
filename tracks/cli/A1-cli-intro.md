@@ -1,6 +1,6 @@
-# A1 — 選一個 CLI agent，安全地完成第一個小任務
+# A1 — 請助手改一行，改錯了怎麼還原？
 
-**CLI**（Command-Line Interface，命令列介面）讓你打字下指令。輸入指令的視窗叫**終端機**。第一個練習只要打開聊天視窗就能做。
+<a id="a1--選一個-cli-agent安全地完成第一個小任務"></a>
 
 > **繁體中文** | [简体中文](./A1-cli-intro.zh-Hans.md) | [English](./A1-cli-intro.en.md)
 
@@ -8,58 +8,71 @@
 
 <!-- freshness: canonical=tracks/cli/A1-cli-intro.md; verified_on=2026-12-18; scope=cli-tools,access,permissions,maintenance; max_age_days=90 -->
 
-小安交代了海報草稿的期限。看看助手寫的提醒，哪裡多了一個原本沒說的細節？
+小安說海報草稿星期五前交，提醒卻寫成下午三點。你想請助手改掉這個時間，又怕它把別的地方也改了。怎麼辦？
 
-## 你現在只要做這件事
-
-把這段貼給你平常用的 AI 助手。若按用量付費，先查價格和剩餘額度。
-
-```text
-小安：星期五前交海報草稿。
-提醒：星期五 15:00 交稿。
-
-對照小安的話，只改提醒。
-沒說幾點就寫「時間待確認」。
-只回草稿，不要傳送，
-也不要開行事曆。
-```
-
-**先看期限，再看時間。** 小安說的是「星期五前」，沒說星期五下午三點。改好的提醒可以這樣寫：「星期五前交稿，時間待確認。」
-
-**手機或電腦都可以。** 拿掉多出來的下午三點，確認提醒還沒送出，就完成第一個練習了。 想再試一次？換個情境[寫一則提醒](../../branches/for-everyday-users.md#reminder-practice)，或看看[連接行事曆前要確認什麼](../../branches/for-everyday-users.md#agent-permissions)。想讓助手學你的口吻，可以直接到 [A2 試寫](A2-cli-workflow.md#style-practice)。
-
-**想改檔案裡的提醒？** 先請助手讀一份副本，說說它打算怎麼改。[選工具](#choose-cli)或[準備副本](#practice-copy)。
+先留著原文，拿一份**副本**試試。已經有慣用的助手，就[直接改副本](#practice-copy)。還在挑工具，可以先看[從哪裡開啟助手](#choose-cli)。
 
 ## 📌 學習目標
 
-- 看出提醒裡哪些事是小安說的，哪些是助手猜的。
-- 分清楚誰想出改法、誰能動手改檔案。
-- 確認只改了一行，再把副本還原。
+- 選擇貼上文字，或讓助手讀取副本，並說出原因。
+- 分清楚助手是在建議改法，還是真的改了檔案。
+- 比對修改前後的兩行字，確認只改了第二行。
+- 把副本還原，再打開檢查一次。
 
 <details markdown="1">
 <summary>要花多久？用什麼帳號？怎麼收費？</summary>
 
-- 只有幾分鐘就先改聊天裡的提醒。改檔案的部分可以下次再做。
 - 想試終端機？假設目前的資料夾裡有個叫 `practice` 的練習資料夾，輸入 `cd practice` 就能進去。改副本用不到 Git。
 - 登入方式和可用額度依工具與帳號而定。一次請求的費用可能隨模型和文字長度改變。整章要花多少，還得看你試了幾次。
 - 如果助手和模型都在本機執行，也沒用到其他付費雲端服務，這次練習就不會產生雲端費用。
 
 </details>
 
+<a id="你現在只要做這件事"></a>
+<a id="choose-cli"></a>
+<a id="依現有條件選入口"></a>
+## 你平常在哪裡工作？
+
+先挑一種就好。按用量付費的話，先看價格和剩餘額度。
+
+<img src="../../resources/ui/course/everyday-users.webp" width="28" height="28" alt="" align="middle" /> **聊天 App**　把兩行字貼進對話，自己把改好的句子放回副本。只用手機也能做。
+
+<img src="../../resources/ui/course/developer.webp" width="28" height="28" alt="" align="middle" /> **桌面程式或編輯器**　可以用 [ChatGPT 桌面版](https://learn.chatgpt.com/docs/app)、[Google Antigravity](https://antigravity.google/)，或在 IntelliJ IDEA 裡開啟 [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-agent-mode?tool=jetbrains)。先只開練習資料夾。
+
+<img src="../../resources/ui/course/terminal.webp" width="28" height="28" alt="" align="middle" /> **終端機**　在視窗裡打指令，就用到了**命令列介面（Command-Line Interface，CLI）**。可以試試 Codex CLI 或 Claude Code。
+
 ## 🧩 先認識五個核心詞
 
-剛才你把兩行字貼給助手。接下來，你想讓它直接讀檔。讀句子靠**LLM**（Large Language Model，大型語言模型）。助手要連到雲端服務，可以透過**API**（Application Programming Interface，應用程式介面）。那誰能動手改檔案？
+助手能寫出正確的句子，為什麼檔案沒變？
 
-- **LLM（大型語言模型）** 模型讀完兩行字，能看出小安沒提到 `15:00`，再寫出建議。
-- **Provider API（模型服務入口）** 助手透過這個入口把兩行字送給雲端模型，再取回建議。
-- **Router（路由器）** [OpenRouter](https://openrouter.ai/docs/faq) 能把請求轉給不同服務。只用一家就能跳過。
-- **Coding agent（程式代理）** 像 Claude Code、Codex 這類助手能用工具讀檔、改檔。它能動哪些檔案，要看工具有哪些權限。
-- **Local runtime（本機模型引擎）** 想在自己的電腦上跑模型，可以用 [Ollama](https://github.com/ollama/ollama)。檔案內容還是要由你貼上，或讓助手讀給模型看。
+<div class="reader-core-terms">
+<table align="center">
+<thead><tr><th scope="col">問題</th><th scope="col">核心詞</th><th scope="col">白話說法</th><th scope="col">這次怎麼用</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">誰負責？</th><td><strong>Coding agent（程式開發代理人）</strong></td><td>會用工具改檔的助手。</td><td>Codex 需要工具和權限才能改檔。</td></tr>
+<tr><td><strong>大型語言模型（Large Language Model，LLM）</strong></td><td>看前後文，建議怎麼改。</td><td>小安沒說幾點，模型建議刪掉時間。</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">怎麼用模型？</th><td><strong>Provider API</strong> （Application Programming Interface）</td><td>模型供應商提供的應用程式介面，讓助手連上模型服務。</td><td>助手送出通知文字，取回建議。要改檔還得有權限。</td></tr>
+<tr><td><strong>Router（路由器）</strong></td><td><a href="https://openrouter.ai/docs/faq">OpenRouter</a> 能把請求轉給不同的模型服務。</td><td>只用一家就能跳過。</td></tr>
+<tr><td><strong>Local runtime（本機模型引擎）</strong></td><td><a href="https://github.com/ollama/ollama">Ollama</a> 能在自己的電腦上跑模型。</td><td>仍要貼上文字，或讓助手讀檔。</td></tr>
+</tbody>
+</table>
+</div>
 
-<a id="choose-cli"></a>
-## 依現有條件選入口
+## 📚 必修閱讀
 
-能讀哪些檔案？能關掉寫入嗎？**沙箱（sandbox）** 像練習室，限制助手能碰的檔案。
+只看你用的那一項。用聊天 App 就看[怎麼核對提醒](../../branches/for-everyday-users.md#reminder-practice)和[行事曆權限](../../branches/for-everyday-users.md#agent-permissions)。要讓助手讀檔，先查它能開哪些資料夾，改檔前會不會問你。
+
+- [Claude Code 入門](https://code.claude.com/docs/en/quickstart) 和[權限設定](https://code.claude.com/docs/en/permissions)
+- [Codex CLI 入門與設定](https://learn.chatgpt.com/docs/codex/cli)
+- [Antigravity CLI](https://antigravity.google/product/antigravity-cli) 或 [Gemini CLI 登入方式](https://geminicli.com/docs/get-started/authentication/)與[沙箱設定](https://geminicli.com/docs/cli/sandbox/)
+- [OpenCode](https://opencode.ai/docs/) 和 [goose](https://goose-docs.ai/)
+- [Aider](https://aider.chat/docs/)、[Hermes Agent](https://hermesagent.com/docs)、[Grok Build](https://github.com/xai-org/grok-build) 和 [Pi](https://docs.pi.dev/latest)
+- [OpenRouter 常見問題](https://openrouter.ai/docs/faq) 和 [Ollama](https://ollama.com/)
+
+<details markdown="1">
+<summary>想用終端機？依帳號挑工具</summary>
 
 <table align="center">
 <thead>
@@ -76,59 +89,67 @@
 </table>
 
 <small>[Google 帳號適用範圍](https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals) · 2026-12-18 UTC · Helium 2026-12-20 UTC</small>
-
-## 📚 必修閱讀
-
-只讀你選的那一項。先找到怎麼登入，再看它改檔前會不會問你。
-
-- [Claude Code 入門](https://code.claude.com/docs/en/quickstart) 和[權限設定](https://code.claude.com/docs/en/permissions)
-- [Codex CLI 入門與設定](https://learn.chatgpt.com/docs/codex/cli)
-- [Antigravity CLI](https://antigravity.google/product/antigravity-cli) 或 [Gemini CLI 登入方式](https://geminicli.com/docs/get-started/authentication/)與[沙箱設定](https://geminicli.com/docs/cli/sandbox/)
-- [OpenCode](https://opencode.ai/docs/) 和 [goose](https://goose-docs.ai/)
-- [Aider](https://aider.chat/docs/)、[Hermes Agent](https://hermesagent.com/docs)、[Grok Build](https://github.com/xai-org/grok-build) 和 [Pi](https://docs.pi.dev/latest)
-- [OpenRouter 常見問題](https://openrouter.ai/docs/faq) 和 [Ollama](https://ollama.com/)
+</details>
 
 ## 🛠 動手練習
 
 <a id="practice-copy"></a>
 
-**先準備一份練習用的副本。** 開一個空資料夾，新增純文字檔 `meeting-copy.txt`。把這兩行貼進去，存檔。
+**① 留一份原文。** 第一行是小安的原話。把兩行複製到新筆記，這就是副本。用電腦練習讀檔的話，在空資料夾裡存成 `meeting-copy.txt`。
 
 ```text
-小安：星期五前交海報草稿。
-提醒：星期五 15:00 交稿。
+星期五前交海報草稿。
+提醒：星期五 15:00
 ```
 
-**先把助手設成唯讀。** 說「先別改」只是交代任務，工具的權限要另外設。[Pi](https://docs.pi.dev/latest/security) 沒有內建沙箱。如果沒把握能把助手限制在這個資料夾、只讓它讀，就用剛才的聊天方式，自己把答案貼回副本。
-
-確認權限後，在練習資料夾開啟助手，貼上這段。
+**② 請助手找出問題。** 用聊天 App 就把上面兩行和這句話一起貼上。
 
 ```text
-只讀 meeting-copy.txt
+用「提醒：」開頭。
+照第一行寫清楚
+要交什麼、哪天交。
+沒說幾點就寫
+「時間待確認」。
+只回一行，不要寄出，
+也不要開行事曆。
+```
+
+**如果要讓助手讀檔**，先設成**唯讀**，只准它讀練習資料夾。限制它能碰哪些檔案的環境叫**沙箱（sandbox）**。[Pi](https://docs.pi.dev/latest/security) 沒有內建沙箱。若無法限制範圍，就用上面的聊天方式。光說「先別改」擋不住寫入。
+
+```text
+只讀這個檔案：
+meeting-copy.txt
 第二行多了什麼？
 列出原句和建議改法。
-停下來，不要改檔或刪檔。
+不要改檔。
 ```
 
-看到它指出 `15:00` 了嗎？打開檔案，兩行都應該還在原位。確認後再做 [CLI-1](#cli-1)。
+小安沒說 `15:00`。確認副本還沒變，再來[改第二行](#cli-1)。
 
 <a id="cli-1"></a>
 <a id="動手練習-cli-1在-demo-repo-內先讀取再做一個可復原的小改動"></a>
 ### 動手練習 CLI-1：改一行，再還原副本
 
-**成果**　第二行改對了，第一行一字沒動。你還能把副本還原。
+**成果**　只改副本第二行，再把它還原。
 
-滿意剛才的改法嗎？如果工具支援「每次修改前先問我」，切到這個模式，再貼下面這段。預覽裡只有第二行變了，才按同意。若只能開放整個資料夾，保持唯讀，自己改第二行。
+**用聊天 App** 就把核對過的提醒貼回副本，只換第二行。例如「提醒：星期五前交海報草稿，時間待確認。」
+
+**想讓助手動手？** 如果能逐次核准修改，切到這個模式，再貼下面這段。預覽裡只有第二行變了才同意。要是必須開放整個資料夾寫入，就保持唯讀，自己改。
 
 ```text
-只改 meeting-copy.txt
-把第二行整行換成下面這句：
-星期五前交稿，時間待確認。
-列出改動就停，不要傳送。
+請開啟這份副本：
+meeting-copy.txt
+只改第二行。
+保留「提醒：」開頭。
+照第一行寫清楚
+要交什麼、哪天交。
+沒說幾點就寫
+「時間待確認」。
+列出改動，不要寄出。
 ```
 
-1. **比對差異（diff）**　打開 `meeting-copy.txt`。第一行要跟小安的原話一樣。第二行要保留「星期五前」，把 `15:00` 換成「時間待確認」。
-2. **還原副本**　把[原來的兩行](#practice-copy)貼回去並存檔。再打開一次，確認兩行都跟原本一樣。
+1. **比對差異（diff）**　助手說改好了，還是要自己打開副本。第一行要跟原文一樣。第二行保留「星期五前」，把 `15:00` 換成「時間待確認」。
+2. **還原副本**　把[原來的兩行](#practice-copy)貼回去。存好再打開，確認兩行都跟原文一樣。
 
 <details markdown="1">
 <summary>已經會用 Git？試著改一行專案說明，再還原</summary>
@@ -141,50 +162,29 @@
 
 </details>
 
-**想把這次的寫法留到下次？** 可以直接到 [A2](A2-cli-workflow.md)。下面三題選做。
+做到這裡就能[檢查成果](#a1-check)。下面三個問題遇到時再看。
 
 <a id="cli-2"></a>
-### 動手練習 CLI-2：讓專案規則被正確讀到
+<a id="動手練習-cli-2讓專案規則被正確讀到"></a>
+### CLI-2：下次還要提醒它別猜時間嗎？
 
-**成果**　開新對話，不用再交代一次，助手就會標出沒說清楚的時間。
+**成果**　把「沒說幾點就標待確認」留給下次用。
 
-<details markdown="1">
-<summary>把這次的做法存成專案規則</summary>
-
-在練習資料夾裡，依工具選一個規則檔。Claude Code 用 `CLAUDE.md`，Codex 用 `AGENTS.md`，Gemini CLI 用 `GEMINI.md`。[OpenCode](https://opencode.ai/docs/instructions/) 預設先讀同一層的 `AGENTS.md`，沒有才讀 `CLAUDE.md`。其他工具請查各自的文件。
-
-把用途、禁止事項、檢查方法和回覆格式寫進去。
-
-```text
-幫忙核對交稿提醒。
-不要改檔，也不要傳送。
-對照原話，檢查日期和時間。
-只回一行修正版。
-沒寫幾點就寫「時間待確認」。
-```
-
-開新對話，貼上[原來的兩行](#practice-copy)，請它核對提醒。看它有沒有照規則回一行，並確認檔案沒變。若沒照做，先查規則檔的位置和工具載入的內容。
-
-</details>
-
-換個助手，核准方式會一樣嗎？把模型能用的工具、規則和權限合在一起，就是它的**執行環境（harness）**。
+到 [A2 換兩則通知試試](A2-cli-workflow.md#cli-5)，看助手有沒有讀到規則。
 
 <a id="cli-3"></a>
-### 動手練習 CLI-3：用第二個 harness 重跑同一個請求
+<a id="動手練習-cli-3用第二個-harness-重跑同一個請求"></a>
+### CLI-3：換個助手，它也會先問我嗎？
 
-**成果**　拿同一份副本試兩個助手，說出它們在哪一步會先問你。
+**成果**　找出助手改檔前會不會先問你。
 
-<details markdown="1">
-<summary>怎麼比較才看得出差別？</summary>
+工具、規則和權限合起來，就是助手的**執行環境（Harness）**。換助手時，先看它能讀哪些檔案、每次改檔前會不會請你確認。看不到修改預覽，就保持唯讀，自己改副本。
 
-1. 各準備一份相同的副本，資料夾裡只放副本。先查兩邊的費用和權限。
-2. 一次只開一個助手，貼上同一段[唯讀要求](#practice-copy)。記下日期、版本、模型、服務商和登入方式。別記密碼或金鑰。
-3. 比一比沙箱範圍、何時要核准、回覆格式和檔案有沒有變。模型不同也會影響答案，別把所有差別都算在工具上。
-
-</details>
+想比較兩個助手怎麼讀檔？可以到 [A2 查同一個講義連結](A2-cli-workflow.md#cli-8)。
 
 <a id="cli-4"></a>
-### 動手練習 CLI-4：用假憑證觀察認證失敗
+<a id="動手練習-cli-4用假憑證觀察認證失敗"></a>
+### CLI-4：登入了，怎麼還是不能改檔？
 
 **成果**　讀懂「登入失敗」和「不准改檔」的差別。這題只看範例，不用登入或測試金鑰。
 
@@ -231,12 +231,14 @@
 
 <small>工具與權限查核 · 2026-12-18 UTC</small>
 
+<a id="a1-check"></a>
+
 ## ✅ 進 A2 前的自我檢查
 
-- [ ] 我能說明為什麼要留下「星期五前」、拿掉 `15:00`。
-- [ ] 我知道模型能提出改法，助手需要權限才能改檔。
-- [ ] 如果有練習改檔，我確認只有第二行變了，也把它還原了。
+- [ ] 我知道誰改了這一行，也知道助手有哪些權限。
+- [ ] 我保留了「星期五前」，刪掉了沒人提過的 `15:00`。
+- [ ] 我把副本還原了，兩行都跟原文一樣。
 
-下次改提醒，還得重講一次「別猜時間」嗎？到 [A2 把寫法存起來](A2-cli-workflow.md)。也可以回看 [CLI 助手指南](../../resources/cli-agents-guide.md)。
+接著到 [A2 重複使用規則](A2-cli-workflow.md)。如果想讓助手學你的語氣，試試[用舊提醒當範例](A2-cli-workflow.md#style-practice)。[CLI 助手指南](../../resources/cli-agents-guide.md)可隨時回查。
 
 > **安全提醒**　練習資料夾只放範例。密碼、金鑰和登入資料別貼進對話、問題回報或紀錄檔，也別提交到 Git。
