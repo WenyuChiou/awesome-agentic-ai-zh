@@ -4,75 +4,60 @@
 
 <!-- freshness: canonical=stages/02-prompt-engineering.md; verified_on=2026-12-18; scope=models,pricing,availability,licenses,maintenance; max_age_days=90 -->
 
-An replies, “Let me check. I’ll reply later.” Would you tell the group, “Great, let’s meet on Wednesday”?
+On a five-day trip to Tokyo, two sights a day sounds just right to you. Your friend could happily visit four if you can sleep in. How can an assistant tell what you mean by “take it easy”?
 
-In Stage 1, you asked your assistant to summarize the messages. Now ask it to write a question for An. Paste this **prompt**, or request, into a new chat.
-
-```text
-Draft a message asking An
-if we can meet on Wednesday
-from 10 to 11 a.m.
-
-Mei and Wen are free on
-Wednesday morning.
-An will reply later.
-
-Just one sentence, please.
-Don't send it.
-```
-
-> An, are you free to meet on Wednesday from 10 to 11 a.m.?
-
-Any wording works if it asks An and leaves his answer open.
+<a href="#tokyo-practice" target="_self">Try planning the trip</a>
 
 ## 📌 Learning Goals
 
-- Tell the assistant what to do, what information to use, and how to reply.
-- Give it a few examples and see which answers change.
-- Change one sentence at a time. Use the same six questions to see if the change helped.
-- Learn when to reword a request and when to get more information first.
+- Describe the task, its limits and the result you want.
+- Check the itinerary against your request.
+- Decide when to reword a request, add details or check a fact.
 
 ## 🧩 Core Terms First
 
-Your **Prompt** is the whole message. Four questions can help you write it.
+The message you give your assistant is a **prompt**. Replace “take it easy” with “at most two sights a day and an hour off each afternoon.” Now you can check the plan.
 
-| What to ask yourself | In the prompt |
-|:---|:---|
-| **Goal** What do I want the assistant to do? | Ask An about joining the meeting. |
-| **Data** What do I already know? | Mei and Wen are free on Wednesday morning. An hasn’t confirmed yet. |
-| **Rules** What limits should I set? | Draft the message. Don’t send it. |
-| **Output** What do I want back? | One sentence I can send to An. |
+<table align="center">
+  <thead><tr><th scope="col">Part</th><th scope="col">Ask yourself</th><th scope="col">Tokyo trip</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Goal</th><td>What do I want to do?</td><td>Plan five days and four nights in Tokyo.</td></tr>
+    <tr><th scope="row">Data</th><td>What do I know?</td><td>Two travelers who like food, shopping and parks.</td></tr>
+    <tr><th scope="row">Rules</th><td>What limits apply?</td><td>Up to two sights a day. An hour off each afternoon. Stay indoors on day 3. TWD 30,000 each, excluding flights.</td></tr>
+    <tr><th scope="row">Output</th><td>What format works?</td><td>A table of daily plans, breaks and estimated costs per person.</td></tr>
+  </tbody>
+</table>
 
-- The **Instruction** tells the assistant what to do, like “Draft a message asking An.”
-- The **Input Data** is the information it works with. Here, that’s what An, Mei, and Wen each said.
+Want a particular format? Show the assistant one day and see how it writes the rest.
 
-Writing a clear request, trying it out, and adjusting it is called **Prompt Engineering**.
+<table align="center">
+  <thead><tr><th scope="col">Step</th><th scope="col">Term</th><th scope="col">Meaning</th><th scope="col">On this trip</th></tr></thead>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="3">Set the task</th><td><strong>Prompt</strong></td><td>Your whole message.</td><td>Include the four parts above.</td></tr>
+    <tr><td><strong>Instruction</strong></td><td>What to do.</td><td>“Plan five days and four nights in Tokyo.”</td></tr>
+    <tr><td><strong>Input Data</strong></td><td>Details to work with.</td><td>Two travelers who like food and shopping.</td></tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="2">Set expectations</th><td><strong>Example</strong></td><td>A sample answer.</td><td>Day 3 | Morning exhibit | Break from 2 to 3 p.m.</td></tr>
+    <tr><td><strong>Eval</strong></td><td>Evaluation against criteria you set in advance.</td><td>Is there a full hour off each day?</td></tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="3">Choose how much to show</th><td><strong>Zero-Shot</strong></td><td>No examples.</td><td>See how the assistant lays out the trip.</td></tr>
+    <tr><td><strong>One-Shot</strong></td><td>One example.</td><td>Show the row for day 3.</td></tr>
+    <tr><td><strong>Few-Shot</strong></td><td>Several examples.</td><td>Show a few days in the same format.</td></tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="1">Check evidence</th><td><strong>Chain-of-Thought (CoT)</strong></td><td>Intermediate steps in reasoning.</td><td>Check the plan and official opening hours. You don’t need to ask for hidden reasoning.</td></tr>
+  </tbody>
+</table>
 
-**How can you tell if a change helped?**
+Writing a request, trying it and revising it based on the result is **prompt engineering**. The diagram shows the four parts above and how to add examples, check and retry below.
 
-You can ask about a meeting in many ways. For a clear answer key, try sorting support messages. Who should handle “I was charged twice”?
-
-Use three **labels**. Pick `billing` for charges, `bug` for software problems and `other` for the rest. For a duplicate charge, reply `billing`.
-
-**How many examples should you give?**
-
-An **Example** pairs a message with the right label. It shows what a good answer looks like.
-
-To check whether examples help, run an evaluation, or **Eval**. Use the same messages and scoring rules each time.
-
-- **Zero-Shot** means giving no examples. Ask the assistant to sort the messages and see what it does on its own.
-- **One-Shot** means showing it one example first, like “My card was charged again → `billing`”.
-- **Few-Shot** means showing it a few examples. Exercise 2 gives one per label.
-
-Writing out the steps of a solution is called **Chain-of-Thought (CoT)**. Here, just ask “Which words point to billing?” Check “charged twice” against the original.
-
-Read the top four boxes first. After Exercise 1, see how the bottom half adds examples and tests one change at a time.
-
-![Write the goal, data, rules, and output, then decide how many examples to give. Check each change with the same questions.](../resources/diagrams/prompt-engineering-map.en.png)
+![Write the four parts, choose how many examples to give, then check and test one change at a time.](../resources/diagrams/prompt-engineering-map.en.png)
 
 ## 🚪 Entry Conditions
 
-If you can start a new chat, you can do all three exercises. Use the fictional messages below. Keep real customer data out of the chat.
+Use your usual chat assistant. Use only fictional customer messages.
 
 <details markdown="1">
 <summary>Time, setup, and costs</summary>
@@ -86,55 +71,65 @@ If you’d like to try the code too, set aside 2–3 hours. Get [one Python exam
 
 ## 📚 Required Reading
 
-Take a look at how others describe a task. Come back after the exercises to compare their prompts with yours.
-
-1. Read Chapter 1 of the [Anthropic Prompt Engineering Tutorial](https://github.com/anthropics/prompt-eng-interactive-tutorial). Find the instruction and the text it applies to. Before running an example, check that its model is still available.
+1. Read Chapter 1 of the [Anthropic Prompt Engineering Tutorial](https://github.com/anthropics/prompt-eng-interactive-tutorial). Find the instruction and data. Check model availability before running code.
 2. See how [OpenAI Prompt Engineering](https://developers.openai.com/api/docs/guides/prompt-engineering) pairs instructions with examples.
-3. Look at how [Google Prompt Design Strategies](https://aistudio.google.com/docs/prompting-strategies) specifies the answer format.
+3. See how [Google Prompt Design Strategies](https://aistudio.google.com/docs/prompting-strategies) specifies a format.
 
 ## 🛠 Hands-on Exercises
 
+<a id="tokyo-practice"></a>
 <a id="exercise-1-system-prompt-put-the-request-into-four-parts"></a>
 
 ### Exercise 1: Four-Part Prompt (put the request into four parts)
 
-Will “summarize this message” and “classify this message” get you the same reply?
-
-Use the same model in two fresh chats. Paste one prompt into each.
+Paste this into a new chat. Check day 3 first.
 
 ```text
-Summarize this message.
-I was charged twice.
-Please check.
+Plan a Tokyo trip for
+two people, five days
+and four nights.
+We like food, shopping
+and parks.
+Our budget is
+TWD 30,000 per person,
+excluding flights.
+
+Plan at most two
+sights a day.
+Leave one hour free
+each afternoon.
+Assume rain on day 3.
+Keep that day indoors.
+
+Show a table with
+each day’s itinerary,
+break time and
+estimated cost per
+person.
+We haven’t set dates
+yet. List what we’ll
+need to verify.
 ```
 
-If you just want to know where to send the message, try this wording.
+- **Missed a rule?** If day 3 includes a park, ask for an indoor visit instead. If a day has three sights, ask the assistant to cut it to two.
+- **Will the museum be open?** Add your dates and check the museum’s website. Compare estimates with actual prices.
 
-```text
-Goal: Classify a customer
-support message.
-Data:
-<input_data>
-I was charged twice.
-Please check.
-</input_data>
-Rules: Use only the message.
-Use billing for charges
-and bug for software issues.
-Use other for anything else
-or if you're unsure.
-Output: Reply with just one
-lowercase label.
-```
+**Try again.** Change “at most two sights a day” to “at most one sight a day.” Keep everything else the same. Paste the revised request into a new chat.
 
-The tags `<input_data>` and `</input_data>` bracket the message. The customer asks for help. You only asked the assistant to classify it.
+**Check** Is there at most one sight each day? Is day 3 indoors? Do you get an hour off each afternoon? Does the total fit the TWD 30,000 per person budget?
 
-**Check** Did you get just `billing`? Which line asks for a single label?
+Want a weather report? [Connect a tool in Stage 3](03-tool-use-and-hello-agent.en.md) or [choose another path](#next-steps).
+
+**Extension · Which change helps?** Many itineraries work. Support messages have fixed labels for this exercise. Exercises 2 and 3 compare examples with a new rule on the same six messages.
+
+**Optional code** Try the four-part request below. Does “I was charged twice” get the label `billing`?
 
 > **Exercise budget** Local API fees on Path A are `$0`. Path B uses Haiku 4.5 and charges by usage. Allow up to `$0.05` here and `$0.10` for the chapter. Read the upgrade notes before switching to Haiku 5.5.
 
 <details markdown="1">
 <summary>Run with Python using local Ollama or the Anthropic API</summary>
+
+The tags `<input_data>` and `</input_data>` mark the customer’s words. “Please check” is part of the message. The task is to classify it.
 
 In code, a **message role** identifies who is speaking. Here the entire prompt goes in a `user` message. Some services support `system` or `developer` for standing instructions. Roles affect which instructions take priority when they conflict.
 
@@ -187,7 +182,7 @@ print(reply.content[0].text)
 
 ### Exercise 2: Few-Shot (give examples, then test the same questions)
 
-You’ve tried one message. With six messages to sort, would three examples help?
+Use the same model for all six fictional messages. Round 2 adds examples. Round 3 adds one rule to Round 1.
 
 **Round 1 (Zero-Shot)** Open a new chat and paste the whole prompt. Save all six lines of the reply.
 
@@ -421,7 +416,7 @@ Already using Microsoft Prompt flow? Read the [official migration guide](https:/
 | What went wrong? | What can you try first? | Where can you learn more? |
 |:---|:---|:---|
 | You asked for one label and got a whole explanation. | Reword the output instructions (Prompt Engineering). | This chapter |
-| An replied, but the assistant missed it. | Give the assistant access to the latest messages (Context Engineering). | [Stage 6](06-memory-rag.en.md) |
+| The plan includes a closed museum. | Supply the latest closure notice (Context Engineering). | [Stage 6](06-memory-rag.en.md) |
 | You asked for a draft, but the assistant can send email directly. | Have the program ask for confirmation before sending (Harness Engineering). | [Stage 7](07-multi-agent-production.en.md) |
 
 </div>
@@ -434,13 +429,15 @@ You can use OpenRouter to send the same question to different models. For help e
 
 ## ✅ Self-Check: Am I Ready to Choose My Next Step?
 
-- [ ] When An says “Let me check,” I can get the assistant to ask whether the time works.
-- [ ] I can explain the four parts of a prompt in my own words.
-- [ ] I can explain what Round 2 added and why I compare Round 3 with Round 1.
-- [ ] I know when to reword a request and when to get more information first.
+- [ ] I can point to what fits my request and what needs fixing.
+- [ ] I can give an example of each part of a prompt.
+- [ ] I know when to reword a request, add dates or check a source.
+- [ ] If I tried the extension, I can compare the scores and errors in Rounds 2 and 3 with Round 1.
 
-**Pick one task to try next.**
+<a id="next-steps"></a>
 
-- Use an assistant → [Compare two schedules and decide what the assistant may do](../branches/for-everyday-users.en.md#agent-permissions).
+**What would you like to do next?**
+
+- Use an assistant → [Decide what it can check and when to ask you](../branches/for-everyday-users.en.md#agent-permissions).
 - Edit files in a terminal → [Change one line in A1 and undo it](../tracks/cli/A1-cli-intro.en.md).
 - Write code to check the weather → [Stage 3 — Tool Use & Your First Agent Loop](03-tool-use-and-hello-agent.en.md).

@@ -27,16 +27,16 @@ Once you can check a draft, [try the quote project](CAPSTONE.en.md#track-a-proje
 
 ## Shared foundations
 
-You can do the chat exercises in all three lessons on a phone. Try the code examples if you want to build your own tools.
+You can work through all three lessons on a phone. Try the code examples if you want to build your own tools.
 
 - [ ] **Stage 0 — What is an AI agent?** · [`stages/00-foundations.en.md`](stages/00-foundations.en.md)
   Give an example of a personal agent. Use three meal costs to check what you spent and what you can claim.
 
-- [ ] **Stage 1 — LLM Basics** · [`stages/01-llm-basics.en.md`](stages/01-llm-basics.en.md)
-  Compare the reply with the group chat. Who answered? Which times are still uncertain?
+- [ ] **Stage 1 — Language Models** · [`stages/01-llm-basics.en.md`](stages/01-llm-basics.en.md)
+  Explain why rain suggests an umbrella and where to verify a museum’s opening hours.
 
 - [ ] **Stage 2 — Prompt Design** · [`stages/02-prompt-engineering.en.md`](stages/02-prompt-engineering.en.md)
-  Compare answers with and without an example, then try the self-check.
+  Plan a trip to Tokyo, change one condition in the prompt and check the result.
 
 ---
 

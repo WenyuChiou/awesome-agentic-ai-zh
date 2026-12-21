@@ -97,6 +97,27 @@ def test_first_commit_recovery_stays_in_the_practice_repository(suffix: str) -> 
 
 
 @pytest.mark.parametrize(
+    "suffix,city,rain,closed,price,buy,approval,meals,pending",
+    [
+        ("", "東京", "下雨", "休館", "票價", "買票", "同意", ("早餐", "午餐", "晚餐"), "待確認"),
+        (".zh-Hans", "东京", "下雨", "闭馆", "票价", "买票", "同意", ("早餐", "午餐", "晚餐"), "待确认"),
+        (".en", "Tokyo", "rain", "closed", "price", "buy", "approval", ("breakfast", "lunch", "dinner"), "unconfirmed"),
+    ],
+)
+def test_stage0_trip_and_expense_rules(suffix, city, rain, closed, price, buy, approval, meals, pending):
+    source = (ROOT / f"stages/00-foundations{suffix}.md").read_text(encoding="utf-8")
+    opening, rest = source.split('id="agent-types"')
+    assert city in opening and rain in opening
+    example, rest = rest.split("key.webp")
+    assert example.index(closed) < example.index(price)
+    assert buy in example and approval in example
+    practice = rest.split('id="expense-practice"')[1].split("check.webp")[0]
+    _, correction = re.findall(r"`{3}text\n(.*?)\n`{3}", practice, re.S)
+    assert all(meal in correction.lower() for meal in meals)
+    assert pending in practice
+
+
+@pytest.mark.parametrize(
     "suffix,terms,bank,report",
     [
         ("", ("提示詞", "語言模型", "工具", "記憶", "權限"), "銀行帳戶", "報帳"),
@@ -113,8 +134,8 @@ def test_stage0_explains_agents_then_checks_meal_costs(suffix, terms, bank, repo
     assert not any(word in lesson for word in ("GitHub", "Python", "git init", "CLI", "JSON"))
     goals = lesson.split("goal.webp", 1)[1].split('id="agent-types"', 1)[0]
     checks = [line for line in lesson.splitlines() if line.startswith("- [ ] ")]
-    assert bank in lesson
-    assert 4 <= len(checks) == sum(line.startswith("- ") for line in goals.splitlines()) <= 6
+    assert bank in lesson.split('<a id="expense-practice">')[1]
+    assert len(checks) == sum(line.startswith("- ") for line in goals.splitlines()) == 4
     assert any("Harness" in line for line in checks)
     assert lesson.index("goal.webp") < lesson.index('id="agent-types"') < lesson.index("key.webp")
     types, terms_section = lesson.split("key.webp")
@@ -147,10 +168,12 @@ def test_stage0_explains_agents_then_checks_meal_costs(suffix, terms, bank, repo
     assert re.findall(r"\d+", correction) == ["130"] and report in correction
     breakfast, _, dinner = original
     allowed = breakfast + 130
-    assert re.findall(r"\*\*(?:NT\$)?(\d+)(?: 元)?\*\*", exercise)[:3] == [
+    amount = r"TWD (\d+)" if suffix == ".en" else r"(\d+) 元"
+    assert re.findall(rf"\*\*{amount}\*\*", exercise)[:3] == [
         "350", str(allowed + dinner), str(allowed),
     ]
     assert f'href="01-llm-basics{suffix}.md" target="_self"' in exercise
+    assert f'href="01-llm-basics{suffix}.md" target="_self"' in extras
     for guide, resources in (("github-guide", 4), ("first-python", 14)):
         target = f"resources/{guide}{suffix}.md"
         assert f'href="../{target}" target="_self"' in extras

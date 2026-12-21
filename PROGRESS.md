@@ -27,16 +27,16 @@
 
 ## 共用基礎
 
-用手機就能做完這三章的對話練習。想寫程式，再看當中的程式範例。
+這三章用手機就能學。想寫程式，再看當中的程式範例。
 
 - [ ] **Stage 0 — 認識 AI 代理人** · [`stages/00-foundations.md`](stages/00-foundations.md)
   舉例說明什麼是個人 AI 代理人。用三筆餐費算出花了多少、能報多少。
 
-- [ ] **Stage 1 — LLM 基礎** · [`stages/01-llm-basics.md`](stages/01-llm-basics.md)
-  對照群組留言，找出哪些人已回覆，哪些時間還不能確定。
+- [ ] **Stage 1 — 認識語言模型** · [`stages/01-llm-basics.md`](stages/01-llm-basics.md)
+  我能說明為什麼提到下雨，模型更容易想到雨傘，也知道休館日要去哪裡查。
 
 - [ ] **Stage 2 — Prompt 設計** · [`stages/02-prompt-engineering.md`](stages/02-prompt-engineering.md)
-  比較有無範例時的回答，再做章末的自我檢查。
+  用提示詞排東京行程，再改一個條件，核對結果。
 
 ---
 

@@ -8,7 +8,7 @@ A **CLI** (Command-Line Interface) lets you control your computer by typing comm
 
 <!-- freshness: canonical=tracks/cli/A1-cli-intro.md; verified_on=2026-12-18; scope=cli-tools,access,permissions,maintenance; max_age_days=90 -->
 
-Last time you asked the assistant to check with An about a meeting. This time, An gave you a deadline for a poster draft. Can you spot what the reminder gets wrong?
+An gave you a deadline for a poster draft. What detail did the assistant add to the reminder?
 
 ## Do only this for now
 

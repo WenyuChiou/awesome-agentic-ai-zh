@@ -4,245 +4,133 @@
 
 > [繁體中文](./01-llm-basics.md) | **English** | [简体中文](./01-llm-basics.zh-Hans.md)
 
-Remember the “brain” of an AI agent from Stage 0? That’s the **language model**. It reads what you write and builds a reply one piece at a time.
+Think of a language model as the “brain” of an AI agent. Assistants like ChatGPT, Claude and Gemini use a **Large Language Model (LLM)** to produce replies.
 
-An, Mei, and Wen want to meet, but only two have replied. Can the assistant tell who’s free and who still needs to confirm?
+Ask “It’s raining in Tokyo. What should I bring?” and you might get a suggestion to take an umbrella. Where did that answer come from?
 
 <!-- freshness: canonical=stages/01-llm-basics.md; verified_on=2026-12-20; scope=models,pricing,availability,deprecations,model-lifecycle; max_age_days=90 -->
 
 ## 📌 Learning Goals
 
-- Explain how a model writes a reply.
-- Check the answer against the messages.
-- Explain how much text fits at once and why the same question can get different answers.
-- Explain what you can learn from the messages and what a calendar can add.
-- Pick a model for your task.
+- Explain how a model builds a sentence.
+- Tell what information a model can use and how much fits at once.
+- Spot facts that need checking.
+- Decide when to use a cloud model or run one on your device.
 
 <a id="how-does-a-language-model-answer" name="user-content-how-does-a-language-model-answer"></a>
+<a id="try-it" name="user-content-try-it"></a>
+<a id="what-changed" name="user-content-what-changed"></a>
+<a id="what-can-the-model-use" name="user-content-what-can-the-model-use"></a>
 
-## Try it
+### “On your way out, remember to take…”
 
-Open an assistant you use, such as ChatGPT, Claude, or Gemini. Each uses a **large language model (LLM)**. Paste this in and see what it says.
+You might finish that sentence with “your keys,” “your phone” or “your wallet.” Add “It’s going to rain in Tokyo today.” Does “an umbrella” come to mind now?
 
-```text
-An, Mei, and Wen
-want to meet.
+A model generates text a bit like finishing that sentence. Each piece of text the model handles is called a **token**. Given the text so far, the model estimates the probability of each possible next token. The system picks one, adds it to the text and repeats the process.
 
-An: Tuesday afternoon
-works for me.
-Mei: Tuesday afternoon
-or Wednesday morning.
+<a id="three-core-terms" name="user-content-three-core-terms"></a>
+<a id="1-token" name="user-content-1-token"></a>
+<a id="2-context-window" name="user-content-2-context-window"></a>
+<a id="3-temperature" name="user-content-3-temperature"></a>
 
-When is everyone free?
-```
+## Six Core Terms
 
-- **If it asks about Wen**, skip to Wen’s reply.
-- **If it says all three are free Tuesday afternoon**, ask this follow-up first.
+If someone says “Change it to 130,” which expense should you edit? It helps if the line above says “I got the lunch amount wrong.”
 
-```text
-Which message says
-when Wen is free?
-```
+<div class="reader-core-terms" role="region" tabindex="0" aria-label="Six language model terms">
+<table align="center">
+  <thead><tr><th scope="col">Question</th><th scope="col">Term</th><th scope="col">What it means</th><th scope="col">Why it matters</th></tr></thead>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">What information can the model use?</th><td><strong>Token</strong></td><td>A small unit of text.</td><td>One word can take several tokens. Counting words alone won’t tell you the total.</td></tr>
+    <tr><td><strong>Context</strong></td><td>The information available for this reply.</td><td>The line about lunch tells you which expense to change.</td></tr>
+    <tr><td><strong>Context Window</strong></td><td>How many tokens fit at once. Think of the space on a desk.</td><td>Your question, the material you supply and the answer all take up space.</td></tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">How is the next token chosen?</th><td><strong>Temperature</strong></td><td>Lower values favor the likeliest tokens.</td><td>At higher values, less common wording has a better chance.</td></tr>
+    <tr><td><strong>Top-K</strong></td><td>Keep only the K most likely tokens.</td><td>With K set to 3, the system chooses from the top three at this step.</td></tr>
+    <tr><td><strong>Top-P</strong></td><td>Keep the likeliest tokens until their probabilities add up to at least P.</td><td>With chances of 60%, 30% and 10%, the first two add up to 90%. Setting P to 0.9 keeps those two.</td></tr>
+  </tbody>
+</table>
+</div>
 
-Add this in the **same chat**.
+You can use a chat assistant without changing these settings. Even a low temperature won't tell the model whether a museum is open today.
 
-```text
-Wen: Tuesday afternoon
-works for me too.
+### Can I rely on an answer that sounds right?
 
-Can we set a time now?
-```
+“The museum opens every day at 9 a.m.” sounds plausible. If the museum’s website says it’s closed today, you could end up at a locked door.
 
-### What changed?
+A model can invent something that sounds true. This is called a **hallucination**. For ticket prices and opening hours, check the source and the date you plan to visit.
 
-| Messages | Before Wen replies | After Wen replies |
-|---|---|---|
-| Who’s free Tuesday afternoon? | An and Mei | An, Mei, and Wen |
-| Do we know all three are free? | Not yet. Wen hasn’t replied. | Yes |
+### Cloud or local?
 
-Wen’s reply confirms the suggested time.
+- A **cloud model** runs on the provider’s computers. To try planning a trip, start with the assistant you already use.
+- A **local model** runs on your device. If you want to work offline, check that your computer can run it. You’ll still need a connection for the latest closure notices.
 
-### What can the model use?
+[Check model specifications](#user-content-model-reference) when you need to compare versions, usage limits or prices.
 
-A model’s **context** is what it can use to answer. Here that’s all three messages.
+## 📚 Required Reading
 
-## Three Core Terms
+Start with the first two readings on learning and tokenization. Use the rest as references when choosing a model or trying the exercises.
 
-### 1. **Token**
+1. [OpenAI: How models learn](https://openai.com/policies/how-chatgpt-and-our-foundation-models-are-developed/) — How does training data affect a model?
+2. [Hugging Face tokenization tutorial](https://huggingface.co/learn/llm-course/chapter6/1) — See how text is split into tokens.
+3. [Google: Adjusting language models](https://developers.google.com/machine-learning/crash-course/llm/tuning) — What is the difference between prompting, fine-tuning, and distillation?
+4. [Anthropic: Claude model overview](https://platform.claude.com/docs/en/models/overview) — How much can a model read, and how is it priced?
+5. [OpenAI model documentation](https://developers.openai.com/api/docs/models) — Check model names and rates.
+6. [Google Gemini model documentation](https://ai.google.dev/gemini-api/docs/models) — See which versions are still in preview and how much they can read.
+7. [Ollama website](https://ollama.com) — Install and start the local service.
 
-Is “Tuesday afternoon” two tokens?
-
-It depends. Each model’s **tokenizer** splits text into pieces called tokens. Models write one token at a time. Exercise 2 shows input and output counts.
-
-### 2. **Context Window**
-
-Will a month of messages fit?
-
-The context window limits total tokens. Paste only relevant messages so your instructions and the reply fit. The reply has its own length limit.
-
-### 3. **Temperature**
-
-Why can wording vary?
-
-Temperature affects the next token. Lower settings favor the likeliest token. Higher ones give others a better chance.
-
-Paste this into two new chats.
-
-```text
-An: Tuesday afternoon.
-Mei: Tuesday afternoon
-or Wednesday morning.
-Wen: Tuesday afternoon
-works for me too.
-
-When is everyone free?
-Answer in one sentence.
-If you can’t tell yet,
-who should I ask?
-```
-
-Expect “Tuesday afternoon” both times. Wording can vary at the same temperature.
-
-Try leaving out Wen’s message. Even at the lowest temperature, the model can’t tell when Wen is free.
+The assistant got the opening hours right but packed four stops into one day. You asked for a relaxed trip. What would make that clearer? [Try writing a prompt in Stage 2](02-prompt-engineering.en.md).
 
 <a id="how-a-model-moves-from-data-to-an-agent" name="user-content-how-a-model-moves-from-data-to-an-agent"></a>
+<a id="what-comes-after-on-tuesday-afternoon-i-have" name="user-content-what-comes-after-on-tuesday-afternoon-i-have"></a>
+<a id="will-the-model-answer-your-question" name="user-content-will-the-model-answer-your-question"></a>
+<a id="where-did-the-answer-tuesday-afternoon-come-from" name="user-content-where-did-the-answer-tuesday-afternoon-come-from"></a>
+<a id="what-if-wen-changes-his-answer" name="user-content-what-if-wen-changes-his-answer"></a>
+<a id="how-can-we-teach-the-model-to-ask-first" name="user-content-how-can-we-teach-the-model-to-ask-first"></a>
+<a id="how-does-an-agent-do-work" name="user-content-how-does-an-agent-do-work"></a>
 
 ## How does a model learn?
 
-The model answered “Tuesday afternoon.” Did it know everyone’s schedules or just read the messages?
+During **training**, a model learns from examples. Using what it has learned to answer your question is called **inference**.
 
-### What comes after “On Tuesday afternoon, I have…”?
+<details markdown="1" class="model-training-options">
+<summary>Optional · From training a model to building an agent</summary>
 
-Both “free time” and “class” would make sense.
-
-In “On Tuesday afternoon, I have free time,” the model uses the text so far to predict the next token.
-
-The training program checks that guess against the text and adjusts the numbers behind predictions, called **weights**.
-
-**Pre-training** gives the model this kind of practice on large amounts of text. The pretrained **Base Model** can now continue a passage.
+**Learning to continue text.** A model practices predicting the next token on large amounts of data. Training adjusts the values that shape its predictions, called **weights**, based on how far its predictions were from the original text. This is **Pre-training**. A pretrained **Base Model** can already continue a sentence.
 
 <!-- model-view:1-3 -->
 
-### Will the model answer your question?
+**Following instructions.** When you ask where to go on a rainy day, you want ideas for indoor activities. Developers use examples and feedback during **Post-training**. An **Instruct Model** has learned to follow instructions. Adjusting weights with a specific set of examples is called **Fine-tuning**.
 
-You ask, “When is everyone free? Answer in one sentence.” Which reply helps?
-
-| How the model replies | Example |
-| :--- | :--- |
-| Continues the dialogue | Mei says, “What time should we meet?” |
-| Answers your question | All three are free Tuesday afternoon. |
-
-**Post-training** can use examples and feedback. An **Instruct Model** learns to follow instructions.
-
-**Fine-tuning** updates weights using specific examples. It can be part of post-training.
+- **Supervised Fine-Tuning (SFT)** shows the model good answers to learn from.
+- **Direct Preference Optimization (DPO)** uses pairs of answers to teach the model to favor the preferred response.
+- **Reinforcement Learning (RL)** uses rewards. When human judgments guide that learning, it’s called **Reinforcement Learning from Human Feedback (RLHF)**.
 
 <!-- model-view:4-5 -->
 
-### Where did the answer “Tuesday afternoon” come from?
-
-Training helps the model follow instructions. **The meeting time comes from the messages you pasted.**
-
-**Inference** is using a trained model to answer you. Its weights usually stay the same.
+**What did you supply this time?** Training taught the model the link between rain and umbrellas. You supplied the information about rain in Tokyo today. **Inference** usually leaves the weights unchanged.
 
 <!-- model-view:6 -->
 
-### What if Wen changes his answer?
+**How can an agent check for closures?** Your **Prompt** describes the task. The model might suggest checking the museum website. The **Agent Harness** handles permissions, stopping if access is denied. It can use **Tools** such as a browser to carry out authorized actions. That’s how **Model + Harness** work together.
 
-Paste this into a new chat.
+Some agents use **Memory** to retain information about your preferences. Finding the museum’s notice and then answering from it is an example of **Retrieval-Augmented Generation (RAG)**.
 
-```text
-An: Tuesday afternoon.
-Mei: Tuesday afternoon
-or Wednesday morning.
-Wen: I have class on
-Tuesday afternoon.
-I’m free on
-Wednesday morning.
-
-When is everyone free?
-Answer in one sentence.
-If you can’t tell yet,
-who should I ask?
-```
-
-**Can we pick Wednesday now?** Mei and Wen can both make it that morning. Check An’s message to see what’s missing.
-
-> An only mentioned Tuesday afternoon, so we still need to ask if Wednesday morning works for him.
-
-Change just one message and the model can give a different answer without any retraining.
-
-### How can we teach the model to ask first?
-
-If a model keeps taking silence for a yes, here are three ways to teach it to check first during post-training.
-
-- **Show an example.** Training on good answers such as “Ask An about Wednesday morning” is **Supervised Fine-Tuning (SFT)**.
-- **Compare two replies.** Mark “Ask An first” as better than “Book Wednesday.” Training directly on such preferences is **Direct Preference Optimization (DPO)**.
-- **Score the reply.** Learning from rewards is **Reinforcement Learning (RL)**. Using human ratings to guide those rewards is one form of **Reinforcement Learning from Human Feedback (RLHF)**.
-
-Data → Pre-training → Base Model → Post-training → Instruct Model
-
-For more, read the optional [Model training guide](../resources/model-training-guide.en.md).
-
-<details markdown="1" class="model-training-options">
-<summary>Optional reading | Other ways to adapt a model</summary>
-
-- Having the model try the same question several times and comparing the answers is one use of **Group Relative Policy Optimization (GRPO)**.
-- **Parameter-Efficient Fine-Tuning (PEFT)** adjusts only a small number of parameters. **Low-Rank Adaptation (LoRA)** is one example. It trains only the small matrices added to the model.
-- A smaller model can learn from another model through **Distillation**. **Quantization** represents numbers with fewer bits.
-
-</details>
-
-## How does an agent do work?
-
-An only mentioned Tuesday afternoon. If he’s shared his calendar with you, try asking the agent, “Does An have any open slots on Wednesday morning?”
-
-- The **model** reads your request and suggests checking An’s calendar for Wednesday morning.
-- The **Harness** is the software that checks the connection and your access to the calendar, stopping if either is missing. Otherwise it looks up open slots and passes them back to the model.
-
-That’s **Model + Harness** at work. Your **Prompt** describes the task. **Tools** let it perform actions like checking a calendar.
-
-Some agents use **Memory** to store information like your preference for morning meetings. What if you ask how much notice your company requires? An agent can look up the policy and use it to answer. That’s **Retrieval-Augmented Generation (RAG)**.
-
-**Read from left to right.** Panels 1–5 show how the model learns. The three methods above appear under panel 4. In panel 6, the model reads your messages and replies. The far right shows what an agent can use.
+Read panels 1–5 to see how the model learns and panel 6 to see how it answers. The right column shows what an agent can use alongside the model.
 
 ![From data through pre-training and post-training to inference. The right panel lists the prompt, RAG, memory, tools, and harness used in an agent system.](../resources/diagrams/model-lifecycle-to-agent.en.png)
 
-Checking a calendar usually leaves the model’s weights unchanged.
+**Group Relative Policy Optimization (GRPO)** compares several answers to the same question. **Parameter-Efficient Fine-Tuning (PEFT)** updates only a small number of parameters. For example, **Low-Rank Adaptation (LoRA)** trains small additional matrices.
 
-**Check permission before acting.** Access to a calendar doesn’t automatically give an agent permission to send invitations.
+**Distillation** lets a smaller model learn from another model. **Quantization** represents numbers with fewer bits. Explore the [model training guide](../resources/model-training-guide.en.md).
 
-**An replied. Can we set a time now?** Paste this into your assistant and check its summary.
-
-```text
-Use only the mock data.
-Use no tools.
-Don’t open a calendar.
-
-Mei and Wen are free
-Wednesday morning.
-An’s calendar is open
-Wednesday, 10–11 a.m.
-An: Let me check.
-I’ll reply later.
-
-Summarize who can meet.
-Has An agreed?
-How can you tell?
-```
-
-> Mei and Wen can meet. An said he’d reply later, so he hasn’t agreed yet.
-
-The calendar tells you that hour is open. Only An can say if it works for him.
-
-**Just want to use a ready-made assistant?** Go straight to [Stage 2](02-prompt-engineering.en.md) and ask it to write a question for An. You can also [ask for a study plan](../resources/study-plan.en.md).
+</details>
 
 <a id="what-are-some-common-types-of-ai-agents" name="user-content-what-are-some-common-types-of-ai-agents"></a>
+<a id="what-can-an-agent-help-you-do" name="user-content-what-can-an-agent-help-you-do"></a>
 
-### What can an agent help you do?
-
-Scheduling a meeting is just one use. See <a href="00-foundations.en.md#agent-types" target="_self">four common uses in Stage 0</a>.
-
-[See how code checks the weather in Stage 3](./03-tool-use-and-hello-agent.en.md).
+See <a href="00-foundations.en.md#agent-types" target="_self">four common uses in Stage 0</a>, [ask your assistant for a study plan](../resources/study-plan.en.md) or [see how code checks the weather in Stage 3](./03-tool-use-and-hello-agent.en.md).
 
 <a id="how-do-i-start-the-first-exercise" name="user-content-how-do-i-start-the-first-exercise"></a>
 
@@ -252,8 +140,6 @@ Your program sends a question and receives the answer through an **Application P
 
 - [Exercise 1 · Local Ollama](#user-content-practice-1-local) runs on your computer with no model API fees.
 - [Exercise 1 · Anthropic cloud](#user-content-practice-1-cloud) needs an API key. Check prices first.
-
-First, check that you get a reply. If you want to try another model, [compare the specs](#user-content-model-reference).
 
 ## 🚪 Entry Conditions
 
@@ -270,18 +156,6 @@ The programming exercises take about 5–8 hours and can be spread across a week
 Each local model API call costs $0, though it still uses electricity and time. Cloud use is billed by usage. To estimate the cost of the whole chapter, count the requests each exercise sends, then add the exercise costs.
 
 </details>
-
-## 📚 Required Reading
-
-Start with 1–3. Use 4–7 as needed.
-
-1. [OpenAI: How models learn](https://openai.com/policies/how-chatgpt-and-our-foundation-models-are-developed/) — How does training data affect a model?
-2. [Google: Adjusting language models](https://developers.google.com/machine-learning/crash-course/llm/tuning) — What is the difference between prompting, fine-tuning, and distillation?
-3. [Anthropic: Claude model overview](https://platform.claude.com/docs/en/models/overview) — How much can a model read, and how is it priced?
-4. [OpenAI model documentation](https://developers.openai.com/api/docs/models) — Check model names and rates.
-5. [Google Gemini model documentation](https://ai.google.dev/gemini-api/docs/models) — See which versions are still in preview and how much they can read.
-6. [Hugging Face tokenization tutorial](https://huggingface.co/learn/llm-course/chapter6/1) — See how text is split into tokens.
-7. [Ollama website](https://ollama.com) — Install and start the local service.
 
 ## 🛠 Hands-On Exercises
 
@@ -573,22 +447,23 @@ print(f"\n✅ Exercise 3 passed (Anthropic) — this call is costed; cross-model
 
 ### Recommended Capstone: Personal document-summary cost/quality comparer
 
-This time, give the assistant just three messages. Does the summary catch that An hasn’t agreed yet?
+Can the assistant tell what’s confirmed from three travel notes?
 
 ```text
-Summarize the messages below
+Summarize these notes
 in two sentences.
-Separate who has confirmed
-from who is still uncertain.
-Do not add a meeting time.
+Mark missing facts
+as unconfirmed.
 
-Mei: Wednesday morning works.
-Wen: Wednesday morning works.
-An: Let me check. I’ll reply
-later.
+Day 3 is indoors.
+The art museum
+is closed that day.
+We haven't checked
+the history museum's
+hours yet.
 ```
 
-**Check the result** Mei and Wen can meet. A good summary says An hasn’t confirmed.
+**Check the result** The art museum is closed. The history museum’s hours are unconfirmed. A summary that says it’s open adds information the notes never gave.
 
 To build a summarizer, pick 3–5 texts you can use. List the facts each summary needs.
 
@@ -658,7 +533,7 @@ For code, try the official examples. For training, pick a Chinese tutorial or En
 Copy this question and use it in both places.
 
 ```text
-An: Maybe. Did he agree? Why?
+We haven't checked the museum's hours. Can we say it's open? Why?
 ```
 
 - **Path A (local Ollama)** In [Exercise 1](#user-content-practice-1-local), replace the request for an introduction with the question above. Keep the double quotes in the code.
@@ -1594,14 +1469,13 @@ The model chooses the next token each time. With a low temperature, it is more l
 
 ## Self-Check
 
-- [ ] After Wen changed his answer, why should I still ask whether Wednesday morning works for An?
-- [ ] If the calendar shows an open slot, can I send an invitation directly? Why?
-- [ ] I can explain in my own words what tokens, context windows, and temperature each affect.
-- [ ] I can say what a model learned during training and what it read from this message.
-
+- [ ] Why is “umbrella” more likely after a mention of rain?
+- [ ] Can I use an example to explain tokens, context and the context window?
+- [ ] Why should I check for closures even when the temperature is low?
+- [ ] Would I use a cloud model or a local model? Why?
 **If you also tried the code, check these two.**
 
 - [ ] I can use `usage` to find the input and output token counts.
 - [ ] I can estimate one cloud call and explain when I would choose local use.
 
-> ✅ In [Stage 2](02-prompt-engineering.en.md), ask your assistant to write a short message to An. Can he meet on Wednesday from 10 to 11 a.m.?
+> ✅ [Write a prompt in Stage 2](02-prompt-engineering.en.md). Turn “keep it relaxed” into something you can check on an itinerary.

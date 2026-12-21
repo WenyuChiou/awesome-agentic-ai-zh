@@ -528,3 +528,16 @@ def test_capstone_downloads_use_site_assets(tmp_path, locale, suffix, prefix):
         else:
             base = "https://example.org/docs/"
             assert urljoin(base + page, href) == base + folder + target
+
+
+@pytest.mark.parametrize("suffix", ("", ".en", ".zh-Hans"))
+def test_model_reference_uses_native_fragment_navigation(suffix: str) -> None:
+    page = SimpleNamespace(
+        url="stages/01-llm-basics/",
+        file=SimpleNamespace(src_path=f"stages/01-llm-basics{suffix}.md"),
+    )
+    jump = '<a href="#user-content-model-reference">Models</a>'
+    next_link = '<a href="../02-prompt-engineering/">Next</a>'
+    rendered = hooks.on_page_content(jump + next_link, page=page, config=None, files=None)
+    assert '<a href="#user-content-model-reference" target="_self">Models</a>' in rendered
+    assert next_link in rendered

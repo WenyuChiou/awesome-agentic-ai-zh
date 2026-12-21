@@ -8,7 +8,7 @@
 
 <!-- freshness: canonical=tracks/cli/A1-cli-intro.md; verified_on=2026-12-18; scope=cli-tools,access,permissions,maintenance; max_age_days=90 -->
 
-上一章，小安還沒答應開會，你請助手先問問他。這次，小安說了交稿期限。看看這則提醒，哪裡怪怪的？
+小安交代了海報草稿的期限。看看助手寫的提醒，哪裡多了一個原本沒說的細節？
 
 ## 你現在只要做這件事
 

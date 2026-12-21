@@ -148,19 +148,30 @@ def _adjacent_name(context: str, term: str, full_name: str) -> bool:
         return False
     name = re.escape(full_name)
     following = text[first.end() :]
+    # Chinese teaching copy can put both names in one pair of parentheses.
+    if re.search(rf"[（(]\s*{name}\s*[,，]\s*$", text[: first.start()], re.I):
+        return bool(re.match(r"\s*[）)]", following))
     if re.match(rf"\s*[（(]\s*{name}(?:\s*[,，:：;；]|\s*[）)])", following, re.I):
         return True
     return bool(re.search(rf"{name}\s*[（(]\s*$", text[: first.start()], re.I))
 
 
+def test_chinese_name_pair_must_be_complete_and_at_first_use() -> None:
+    name = FULL_NAMES["LLM"]
+    assert _adjacent_name(f"大型語言模型（{name}，LLM）", "LLM", name)
+    assert not _adjacent_name(f"模型（{name}，LLM 文件）", "LLM", name)
+    assert not _adjacent_name(f"LLM 和模型（{name}，LLM）", "LLM", name)
+
+
 def training_reader_view(text: str, term: str) -> str:
-    """Expand only the Stage 1 elective when auditing its three advanced terms."""
+    """Open the elective for the terms taught in it, keeping other details closed."""
     marker = '<details markdown="1" class="model-training-options">'
-    if term not in {"GRPO", "PEFT", "LoRA"} or marker not in text:
+    if term not in {"SFT", "DPO", "RL", "RLHF", "RAG", "GRPO", "PEFT", "LoRA"} or marker not in text:
         return text
     before, optional = text.split(marker, 1)
     body, after = optional.split("</details>", 1)
-    assert not _token(term).search(before + after), f"{term} belongs in the elective only"
+    if term in {"GRPO", "PEFT", "LoRA"}:
+        assert not _token(term).search(before + after), f"{term} belongs in the elective only"
     return before + '<details markdown="1" open>' + body + "</details>" + after
 
 
@@ -245,7 +256,8 @@ def test_model_and_agent_parts_are_explained_before_the_lifecycle_image(locale: 
     text = locale_path("stages/01-llm-basics.md", locale).read_text(encoding="utf-8")
     image = re.search(r"^!\[.*?\]\(.*model-lifecycle-to-agent.*\)", text, re.M)
     assert image is not None
-    parsed = reader_blocks(text[:image.start()])
+    expanded = training_reader_view(text, "SFT")
+    parsed = reader_blocks(expanded.split(image.group(0), 1)[0])
     terms = ("Base Model", "Instruct Model", "Prompt", "Memory", "Tools", "Harness")
     for term, meaning in zip(terms, meanings):
         first = next(block for block in parsed.blocks if _token(term).search(" ".join(block.parts)))

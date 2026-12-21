@@ -74,120 +74,56 @@ def _without_details(text: str) -> str:
 
 
 @pytest.mark.parametrize("locale,page", STAGE1.items())
-def test_stage1_keeps_the_model_lifecycle_visible(locale: str, page: Path) -> None:
-    visible = _without_details(page.read_text(encoding="utf-8"))
-    assert "Pre-training → Base Model → Post-training → Instruct Model" in visible
-    assert "Inference → Agent" not in visible
-    agent, result, speaker, same_chat, context = {
-        "zh-TW": ("## Agent 怎麼幫我做事？", "週二下午", "小文：", "**同一個對話**", "**上下文（Context）**"),
-        "en": ("## How does an agent do work?", "Tuesday afternoon", "Wen:", "**same chat**", "**context**"),
-        "zh-Hans": ("## Agent 怎样帮我做事？", "周二下午", "小文：", "**同一个对话**", "**上下文（Context）**"),
+def test_stage1_model_basics_before_optional_work(locale: str, page: Path) -> None:
+    main, elective = page.read_text(encoding="utf-8").split(
+        '<details markdown="1" class="model-training-options">'
+    )
+    brain, rain, umbrella, hallucination, previous_anchor = {
+        "zh-TW": ("大腦", "下雨", "雨傘", "幻覺", "三個核心詞"),
+        "zh-Hans": ("大脑", "下雨", "雨伞", "幻觉", "三个核心词"),
+        "en": ("brain", "rain", "umbrella", "hallucination", "three-core-terms"),
     }[locale]
-    opening, concepts = visible.split("### 1. **Token", 1)
-    question, follow_up, reply = re.findall(r"```text\n(.*?)\n```", opening, re.S)
-    name = speaker[:-1]  # Drop the colon after the sender’s name.
-    assert name in question and speaker not in question
-    assert name in follow_up
-    assert speaker in reply and result in " ".join(reply.split())
-    assert opening.index(follow_up) < opening.index(same_chat) < opening.index(reply) < opening.index(context)
-    assert concepts.index("**Pre-training") < concepts.index(agent)
-    before_agent, after_agent = visible.split(agent, 1)
-    assert result in before_agent and result in after_agent
-    assert "**Inference" in before_agent
-    assert after_agent.index("**Model + Harness**") < after_agent.index(IMAGE_NAMES[locale])
-    for term in ("Pre-training", "Post-training", "Fine-tuning", "Inference"):
-        assert f"**{term}" in visible
-    assert IMAGE_NAMES[locale] in visible
-    assert "model-training-guide" in visible
-    assert OFFICIAL_URLS[0] in visible and OFFICIAL_URLS[1] in visible
+    assert brain in main and "Large Language Model" in main
+    assert main.index(rain) < main.index(umbrella) < main.index('class="reader-core-terms"')
+    assert f'id="{previous_anchor}"' in main
+    assert "```" not in main and "<details" not in main
+    terms = main.split('class="reader-core-terms"', 1)[1].split("</table>", 1)[0]
+    assert terms.count('scope="col"') == 4
+    assert re.findall(r'<th scope="rowgroup" rowspan="(\d+)"', terms) == ["3", "3"]
+    labels = re.findall(r"<strong>([^<]+)</strong>", terms)
+    assert [label.split("（")[0] for label in labels] == [
+        "Token", "Context", "Context Window", "Temperature", "Top-K", "Top-P"
+    ]
+    assert "90%" in terms and "0.9" in terms
+    assert main.index(hallucination) < main.index("#user-content-model-reference")
+    next_page = page.name.replace("01-llm-basics", "02-prompt-engineering")
+    assert next_page in main and next_page in elective.split("</details>", 1)[1]
+    prose = re.sub(r"<[^>]+>", "", main)
+    assert not any(name in prose for name in ("小安", "小文", "Wednesday morning"))
 
 
 @pytest.mark.parametrize("locale,page", STAGE1.items())
-def test_temperature_prompt_stands_alone_in_a_new_chat(locale: str, page: Path) -> None:
-    senders, common_time, other_time, question_mark = {
-        "zh-TW": (("小安：", "小美：", "小文："), "週二下午", "週三上午", "？"),
-        "zh-Hans": (("小安：", "小美：", "小文："), "周二下午", "周三上午", "？"),
-        "en": (("An:", "Mei:", "Wen:"), "Tuesday afternoon", "Wednesday morning", "?"),
-    }[locale]
-    visible = _without_details(page.read_text(encoding="utf-8"))
-    section = visible.split("### 3. **Temperature", 1)[1].split("\n## ", 1)[0]
-    prompts = re.findall(r"^```text\n(.*?)\n```$", section, re.M | re.S)
-    assert len(prompts) == 1, "Keep the three messages and question in one visible copy block"
-    messages, question = prompts[0].split("\n\n", 1)
-    assert question_mark in question
-    instruction = {"zh-TW": "一句話", "zh-Hans": "一句话", "en": "one sentence"}[locale]
-    assert instruction in question
-    for sender in senders:
-        assert sender in messages
-    an, mei, wen = (messages.index(sender) for sender in senders)
-    assert an < mei < wen
-    assert other_time in " ".join(messages[mei:wen].split())
-    for message in (messages[an:mei], messages[mei:wen], messages[wen:]):
-        assert common_time in " ".join(message.split())
-
-
-@pytest.mark.parametrize("locale,page", STAGE1.items())
-def test_inference_changes_only_wens_message(locale: str, page: Path) -> None:
-    sender, busy, wed, follow_up = {
-        "zh-TW": ("小文：", "有課", "週三上午", "小安"),
-        "zh-Hans": ("小文：", "有课", "周三上午", "小安"),
-        "en": ("Wen:", "class", "Wednesday morning", "An"),
-    }[locale]
-    text = _without_details(page.read_text(encoding="utf-8"))
-    temperature, lesson = text.split("### 3. **Temperature", 1)[1].split("\n## ", 1)
-    lesson = lesson.split("\n## ", 1)[0]
+def test_model_lifecycle_is_a_self_contained_elective(locale: str, page: Path) -> None:
+    text = page.read_text(encoding="utf-8")
+    intro, rest = text.split('<details markdown="1" class="model-training-options">')
+    lesson, after = rest.split("</details>", 1)
+    assert IMAGE_NAMES[locale] not in intro + after
+    assert lesson.index("**Model + Harness**") < lesson.index(IMAGE_NAMES[locale])
     assert re.findall(r"<!-- model-view:(.*?) -->", lesson) == ["1-3", "4-5", "6"]
-    original = re.search(r"```text\n(.*?)\n```", temperature, re.S).group(1)
-    (prompt,) = re.findall(r"```text\n(.*?)\n```", lesson, re.S)
-    messages, question = prompt.split("\n\n", 1)
-    assert question == original.split("\n\n", 1)[1]
-    assert messages.count(sender) == 1
-    assert messages.split(sender)[0] == original.split(sender)[0]
-    reply = " ".join(messages.split(sender)[1].split())
-    tuesday = {"zh-TW": "週二下午", "zh-Hans": "周二下午", "en": "Tuesday afternoon"}[locale]
-    assert all(term in reply for term in (tuesday, busy, wed))
-    assert "?" in question or "？" in question
-    assert lesson.index("**Inference") < lesson.index(prompt)
-    answer = re.search(r"^> (.+)$", lesson.split(prompt)[1], re.M).group(1)
-    assert wed in answer and follow_up in answer
-    for term in ("SFT", "DPO", "RL", "RLHF"):
-        assert re.search(rf"\b{term}\b", lesson)
-    assert lesson.count("model-training-guide") == 1
-    assert page.read_text(encoding="utf-8").count('class="model-training-options"') == 1
+    for term in (*LIFECYCLE_TERMS, "Fine-tuning", *ADAPTATION_TERMS, "RAG"):
+        assert term in lesson
+    assert "model-training-guide" in lesson
+    assert OFFICIAL_URLS[0] in _without_details(text) and OFFICIAL_URLS[1] in _without_details(text)
+    assert "practice-1-local" in after and "practice-1-cloud" in after
 
 
 @pytest.mark.parametrize("locale,page", STAGE1.items())
-def test_agent_and_summary_can_be_tried_without_an_account_key(locale: str, page: Path) -> None:
-    wed, an, confirmed, simulated, tools, cue, old_id = {
-        "zh-TW": ("週三上午", "小安", "答應", "模擬", "不要使用工具", "第 4 格", "第一次練習怎麼開始"),
-        "zh-Hans": ("周三上午", "小安", "答应", "模拟", "不要使用工具", "第 4 格", "第一次练习怎样开始"),
-        "en": ("Wednesday morning", "An", "agreed", "mock", "no tools", "panel 4", "how-do-i-start-the-first-exercise"),
-    }[locale]
-    visible = _without_details(page.read_text(encoding="utf-8"))
-    intro, body = visible.split("## 📌", 1)
-    chat_prompts = re.findall(r"```text\n(.*?)\n```", body.split("## 🚪", 1)[0], re.S)
-    assert len(chat_prompts) == 6
-    for prompt in chat_prompts:
-        # Stage 1 checks the evidence. Asking the assistant to write a message belongs in Stage 2.
-        assert not re.search(r"草稿|寫句話|写句话|draft|write a question", prompt, re.I)
-        # GitHub's code blocks leave about 23 Latin or 13 CJK characters at 320 px.
-        assert all(len(line) <= (23 if locale == "en" else 13) for line in prompt.splitlines())
-    brain = {"zh-TW": "大腦", "zh-Hans": "大脑", "en": "brain"}[locale]
-    assert "Stage 0" in intro and brain in intro
-    explanation, rest = body.split("**Model + Harness**", 1)[1].split(IMAGE_NAMES[locale], 1)
-    guide, image_alt = explanation.rsplit("\n\n", 1)
-    assert image_alt.startswith("![") and cue in guide.rsplit("\n\n", 1)[-1]
-    assert "RAG" in explanation
-    chat, code = rest.split(f'<a id="{old_id}"', 1)
-    (calendar,) = re.findall(r"```text\n(.*?)\n```", chat, re.S)
-    calendar = " ".join(calendar.split())
-    for term in (wed, an, "10", "11", confirmed, simulated, tools):
-        assert term.casefold() in calendar.casefold()
-    assert "02-prompt-engineering" in chat
-    assert "practice-1-local" in code and "practice-1-cloud" in code
-    project = rest.split("### ", 1)[1].split("Capstone", 1)[1].split("\n### ", 1)[0]
+def test_stage1_project_preserves_the_limit_of_the_evidence(locale: str, page: Path) -> None:
+    text = page.read_text(encoding="utf-8")
+    project = text.split("## 🎯", 1)[1].split("\n### ", 2)[1]
     (summary,) = re.findall(r"```text\n(.*?)\n```", project, re.S)
-    assert an in summary and wed in " ".join(summary.split())
+    pending = {"zh-TW": "待確認", "zh-Hans": "待确认", "en": "unconfirmed"}[locale]
+    assert pending in summary and pending in project.split(summary, 1)[1]
     assert project.count('rowspan="') == 5
     assert project.count("<tr>") == 18  # Header plus 17 resources.
 

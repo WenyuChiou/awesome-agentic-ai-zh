@@ -4,73 +4,60 @@
 
 <!-- freshness: canonical=stages/02-prompt-engineering.md; verified_on=2026-12-18; scope=models,pricing,availability,licenses,maintenance; max_age_days=90 -->
 
-小安回了句“我先看看，晚一点再告诉你。”你会在群里说“好，那就约周三”吗？
+去东京玩五天，你觉得一天逛两个地方刚好，朋友觉得只要不用早起，逛四个也很轻松。只说“不要太赶”，助手怎么知道你想要哪一种？
 
-上一章，你请助手整理大家的留言。这次，请它帮你写一句话，问问小安。新建对话，粘贴这段 **Prompt（提示词）**，也就是你给助手的要求。
-
-```text
-帮我写一句话问小安，
-周三上午 10 点到 11 点
-方不方便开会。
-
-小美和小文周三上午可以。
-小安说他晚一点再回复。
-
-只写一句草稿，别发出去。
-```
-
-> 小安，周三上午 10 点到 11 点方便开会吗？
-
-问法可以不同。只要助手向小安确认了时间，也没把“晚一点再回复”写成“可以”，就抓住了重点。
+<a href="#tokyo-practice" target="_self">试着安排东京行程</a>
 
 ## 📌 学习目标
 
-- 把想请助手做的事说清楚，让它知道该看什么、怎么回答。
-- 先给几个例子，看看哪一题的答案变了。
-- 一次只改一句，用同样的六道题检查修改有没有帮助。
-- 看出什么时候该改问法，什么时候得先补充信息。
+- 说清楚要做什么、有哪些限制、想拿到什么。
+- 检查行程是否符合你的要求。
+- 分辨哪里要改问法，哪里要补充信息或查证。
 
 ## 🧩 先认识核心词
 
-刚才那段 **Prompt（提示）** 就是整份工作说明。要自己写，可以先想这四个问题。
+你给助手布置任务时写的那段话叫作 **提示词（Prompt）**。把“不要太赶”换成“每天最多两个景点，下午留一小时休息”，拿到行程就能核对。
 
-| 先想一想 | 刚才怎么说？ |
-|:---|:---|
-| **目标**　要做什么？ | 问小安能不能来开会。 |
-| **数据**　已经知道什么？ | 小美和小文周三上午可以，小安还没确定。 |
-| **规则**　有什么限制？ | 只写草稿，别发出去。 |
-| **输出**　希望收到什么？ | 一句可以发给小安的话。 |
+<table align="center">
+  <thead><tr><th scope="col">要说清楚的事</th><th scope="col">想一想</th><th scope="col">旅行的例子</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">目标</th><td>想完成什么？</td><td>规划东京五天四夜的行程。</td></tr>
+    <tr><th scope="row">数据</th><td>已经知道什么？</td><td>两人同行，喜欢美食、逛街和公园。</td></tr>
+    <tr><th scope="row">规则</th><td>有哪些限制？</td><td>每天最多两个景点，下午休息一小时。第三天只安排室内。每人新台币三万元，不含机票。</td></tr>
+    <tr><th scope="row">输出</th><td>想怎么看？</td><td>用表格列出每天的行程、休息时间和每人预计费用。</td></tr>
+  </tbody>
+</table>
 
-- **Instruction（指令）** 是你让助手做的事。比方说“帮我写一句话问小安”。
-- **Input Data（输入数据）** 是这次要处理的内容。这里就是三个人各自的回复。
+怎么让助手按你想要的格式回答？可以先示范一天，再看看它怎么安排其他几天。
 
-把要求写清楚，试过以后再调整，这就是 **Prompt Engineering（提示工程）**。
+<table align="center">
+  <thead><tr><th scope="col">先做什么</th><th scope="col">核心词</th><th scope="col">白话说法</th><th scope="col">这次怎么用</th></tr></thead>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="3">交代任务</th><td><strong>Prompt（提示词）</strong></td><td>你给助手的整段话。</td><td>用上面四个部分写出旅行需求。</td></tr>
+    <tr><td><strong>Instruction（指令）</strong></td><td>请助手做的事。</td><td>“帮我安排东京五天四夜的行程。”</td></tr>
+    <tr><td><strong>Input Data（输入数据）</strong></td><td>助手要用的信息。</td><td>两人同行，喜欢逛街、吃美食。</td></tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="2">说明期待</th><td><strong>Example（范例）</strong></td><td>示范你想要的格式。</td><td>第三天｜上午看展｜下午两点到三点休息</td></tr>
+    <tr><td><strong>Eval（评估）</strong></td><td>按事先定好的标准检查结果（Evaluation）。</td><td>每天都留出一小时休息了吗？</td></tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="3">决定示范几次</th><td><strong>Zero-Shot（零范例）</strong></td><td>只说要求，不给范例。</td><td>先看助手自己怎么安排行程。</td></tr>
+    <tr><td><strong>One-Shot（一个范例）</strong></td><td>只给一个范例。</td><td>用第三天示范一行该怎么写。</td></tr>
+    <tr><td><strong>Few-Shot（少量范例）</strong></td><td>示范几次。</td><td>多写几天，让助手看出共同格式。</td></tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="1">核对依据</th><td><strong>Chain-of-Thought（CoT，思维链）</strong></td><td>解题时一连串的中间推理。</td><td>核对行程和开馆公告就好，无须索取隐藏推理。</td></tr>
+  </tbody>
+</table>
 
-**怎么知道改了有没有用？**
+写好要求，试一次，对照结果再调整，这就是 **提示词设计（Prompt Engineering）**。图上方是四个部分，下方是怎么加范例、检查结果，再试一次。
 
-约时间时，问法有很多种。接下来换个容易对答案的任务。假设你在帮忙回客服留言，有人说“我被扣款两次”，该交给谁？
-
-用三个 **标签** 给留言分组。`billing` 是账务，`bug` 是软件故障，`other` 是其他。重复扣款就交给账务，回复 `billing` 就好。
-
-**要先示范几题？**
-
-**Example（范例）** 就是先给助手做个示范。把一条留言和正确标签放在一起，它就看得到你想要的答案格式。
-
-要知道示范有没有用，可以做个小测验。这叫 Evaluation，简称 **Eval（评估）**。每次用同一组留言、照同一套标准计分，才知道改了以后有哪些变化。
-
-- **Zero-Shot（零范例）**　直接请助手分类，先看看它自己会怎么回答。
-- **One-Shot（一个范例）**　先示范“信用卡重复扣款 → `billing`”，让它知道怎么回。
-- **Few-Shot（少量范例）**　先示范几题。练习 2 里，每个标签都有一个例子。
-
-有人会请助手一步步写出解题过程。这叫 **Chain-of-Thought（CoT，思维链）**。想核对分类，有个更简单的做法。另问一句“留言里哪几个字让你选账务？”看看“扣款两次”是不是真的出现在原文里。
-
-先看图上方的四个框。做完第一题，再回来看下方怎么加范例、改提示词、重新测试。
-
-![先写清楚目标、数据、规则与输出，再决定要给几个范例。用同一组题目评估结果，每次改一处再测。](../resources/diagrams/prompt-engineering-map.zh-Hans.png)
+![用四个部分交代任务，选择范例数量，检查结果后一次改一处再测。](../resources/diagrams/prompt-engineering-map.zh-Hans.png)
 
 ## 🚪 进入条件
 
-能新建对话，就能做完三个练习。请用下面的虚构留言，别粘贴真实客户的数据。
+用平常的聊天助手就能开始。客服练习只用虚构留言，别粘贴真实客户的数据。
 
 <details markdown="1">
 <summary>时间、程序设置与费用</summary>
@@ -84,50 +71,56 @@
 
 ## 📚 必修阅读
 
-先看别人怎么交代任务，做完练习再回来对照。
-
-1. [Anthropic Prompt Engineering Tutorial](https://github.com/anthropics/prompt-eng-interactive-tutorial)　读第一章，找出指令和要处理的文字。要执行范例，先确认模型还能用。
-2. [OpenAI Prompt Engineering](https://developers.openai.com/api/docs/guides/prompt-engineering)　看它怎么搭配指令和范例。
-3. [Google Prompt Design Strategies](https://aistudio.google.com/docs/prompting-strategies)　看它怎么指定答案格式。
+1. [Anthropic Prompt Engineering Tutorial](https://github.com/anthropics/prompt-eng-interactive-tutorial)　读第一章，找出指令和数据。运行范例前先确认模型可用。
+2. [OpenAI Prompt Engineering](https://developers.openai.com/api/docs/guides/prompt-engineering)　看指令怎么搭配范例。
+3. [Google Prompt Design Strategies](https://aistudio.google.com/docs/prompting-strategies)　看怎么指定答案格式。
 
 ## 🛠 动手练习
 
+<a id="tokyo-practice"></a>
 <a id="练习-1system-prompt把要求放进四部分"></a>
 
 ### 练习 1：Prompt 四部分（把要求放进四部分）
 
-同一条留言，请助手“整理”和请它“分类”，会拿到一样的答案吗？
-
-用同一个模型，新建两个对话，分别粘贴下面两段话。先试试平常会说的话。
+新建对话，粘贴整段话。拿到行程表，先看第三天。
 
 ```text
-帮我整理这条留言。
-我被扣款两次，请帮我查。
+我和朋友两个人
+想去东京玩五天四夜。
+我们喜欢美食、逛街和公园。
+每人预算是新台币三万元，
+不含机票。
+
+每天最多两个景点，
+下午留一小时休息。
+假设第三天会下雨，
+那天只安排室内活动。
+
+请用表格列出每天的行程、
+休息时间和每人预计费用。
+我们还没定好日期，
+请另外列出到时候要查的信息。
 ```
 
-如果你只想知道该把留言转给谁，换个说法试试。
+- **没按要求安排？** 第三天还安排了去公园，就请助手换成室内景点。哪天安排了三个景点，就请它最多保留两个。
+- **博物馆当天开门吗？** 先补上日期，再查官网的开馆公告。费用也要对照实际报价。
 
-```text
-目标：把客服留言分类。
-数据：
-<input_data>
-我被扣款两次，请帮我查。
-</input_data>
-规则：只看留言。
-账务用 billing
-软件故障用 bug
-其他或不确定就用 other。
-输出：只回复一个小写标签。
-```
+**再试一次**　只把“每天最多两个景点”改成“每天最多一个景点”，其他条件不变。新建对话，再粘贴一次。
 
-`<input_data>` 和 `</input_data>` 就像一对括号，标出客人说了什么。客人说“请帮我查”，你只让助手给留言分类。
+**完成条件**　现在每天最多安排一个景点吗？第三天都在室内吗？每天下午都休息一小时吗？每人预计总额有没有超过三万元？
 
-**完成条件**　第二次只回复 `billing`。你能指出哪一句让助手知道，这次只要回复一个标签吗？
+想让助手查天气？[到 Stage 3 自己接工具](03-tool-use-and-hello-agent.zh-Hans.md)，或[看看其他路线](#next-steps)。
+
+**延伸练习｜哪种改法有用？** 旅行有很多种安排，客服留言可以先定好标签，方便对答案。练习 2、3 用同样的六道题比较加范例和补规则的效果。
+
+**程序选读**　用程序里的四个部分写一段分类要求，看看“我被扣款两次”能不能分到账务（`billing`）。
 
 > **练习预算**　本地 Path A 的 API 费用是 `$0`。云端 Path B 用 Haiku 4.5，按用量计费。建议本题最多 `$0.05`，整章最多 `$0.10`。改用 Haiku 5.5 前请先看升级说明。
 
 <details markdown="1">
 <summary>用 Python 运行：本地 Ollama 或云端 Anthropic</summary>
+
+`<input_data>` 和 `</input_data>` 标出客人的原话。“请帮我查”是留言内容，助手只负责分类。
 
 写程序时，用**消息角色（Message Role）**标明谁在说话。这里把四部分都放进 `user`，也就是用户的消息。有些服务还支持用 `system` 或 `developer` 设置长期规则。角色会影响指令冲突时的优先顺序。
 
@@ -180,7 +173,7 @@ print(reply.content[0].text)
 
 ### 练习 2：Few-Shot（给范例，再测试同一组题目）
 
-刚才只试了一条。换成六条留言，先示范三题会有帮助吗？
+用同一个模型给六条虚构留言分类。第二轮只加范例，第三轮回到第一轮只加一条规则。
 
 **第一轮（Zero-Shot）**　新建对话，粘贴整段。先把六行答案留下来。
 
@@ -404,7 +397,7 @@ python starter.py
 | 遇到的问题 | 可以先做什么？ | 到哪里学？ |
 |:---|:---|:---|
 | 要一个标签，却收到一段解释 | 改写输出要求（Prompt Engineering） | 本章 |
-| 小安回复了，助手却没看到 | 让助手读到最新留言（Context Engineering，上下文工程） | [Stage 6](06-memory-rag.zh-Hans.md) |
+| 博物馆临时休馆，助手却照常安排参观 | 补上最新公告（Context Engineering，上下文工程） | [Stage 6](06-memory-rag.zh-Hans.md) |
 | 只请助手写草稿，它却能直接发邮件 | 在程序里加上发送前的确认步骤（Harness Engineering，运行架构设计） | [Stage 7](07-multi-agent-production.zh-Hans.md) |
 
 </div>
@@ -417,13 +410,15 @@ python starter.py
 
 ## ✅ 自我检查：我准备好选下一步了吗？
 
-- [ ] 小安只说“我先看看”，我能让助手先问清楚。
-- [ ] 我能用自己的话说出提示词的四个部分。
-- [ ] 我能说明第二轮多了什么，为什么第三轮要和第一轮比。
-- [ ] 我知道什么时候该改写要求，什么时候该先找数据。
+- [ ] 我能指出行程哪里符合要求，哪里需要改。
+- [ ] 我能说出提示词的四个部分，各举一例。
+- [ ] 我知道哪里要改问法，哪里要补日期、查公告。
+- [ ] 做过客服题的话，我能分别比较第二、三轮和第一轮的分数与错题。
 
-**选一件你想做的事，接着练习。**
+<a id="next-steps"></a>
 
-- 用现成的助手办事 → [比对两个人的空闲时间，决定能让助手做什么](../branches/for-everyday-users.zh-Hans.md#agent-permissions)。
+**接下来想做什么？**
+
+- 用现成的助手 → [先决定它能查什么、哪些事得先问我](../branches/for-everyday-users.zh-Hans.md#agent-permissions)。
 - 用终端改文件 → [到 A1 改一行，再还原](../tracks/cli/A1-cli-intro.zh-Hans.md)。
 - 写程序让助手查天气 → [Stage 3 — 工具使用与第一个 Agent Loop](03-tool-use-and-hello-agent.zh-Hans.md)。

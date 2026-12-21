@@ -508,8 +508,8 @@ def sanitize_theme_placeholders(output: str) -> str:
 # Pixel bounds of the existing localized artwork (x, y, width, height).
 # Only the lesson opts in. The optional training guide uses the same PNG.
 _MODEL_STEPS = {
-    "zh-TW": ("看整張圖", "1–3　學會接話", "4–5　照要求回答", "6　讀留言作答", "右欄　Agent 系統"),
-    "zh-Hans": ("看全图", "1–3　学会接话", "4–5　按要求回答", "6　读留言作答", "右栏　Agent 系统"),
+    "zh-TW": ("看整張圖", "1–3　學會接話", "4–5　照要求回答", "6　產生回答", "右欄　Agent 系統"),
+    "zh-Hans": ("看全图", "1–3　学会接话", "4–5　按要求回答", "6　生成回答", "右栏　Agent 系统"),
     "en": ("Full diagram", "1–3 · Predict", "4–5 · Instructions",
            "6 · Answer", "Agent system"),
 }
@@ -728,6 +728,13 @@ def on_page_content(html: str, *, page, config, files) -> str:
         stem, _ = _strip_locale_suffix(src)
         if stem == "index":
             html = _theme_roadmap_link(html)
+        if stem == "stages/01-llm-basics":
+            # Let the browser reveal the nested details and scroll on repeat visits.
+            # Material's instant navigation can restore the preceding heading instead.
+            html = html.replace(
+                '<a href="#user-content-model-reference">',
+                '<a href="#user-content-model-reference" target="_self">',
+            )
         if stem == _STAGE_5:
             html = _stage_5_cover(html, locale=locale, page_url=page.url)
         icon = _PAGE_TITLE_ICONS.get(stem)
