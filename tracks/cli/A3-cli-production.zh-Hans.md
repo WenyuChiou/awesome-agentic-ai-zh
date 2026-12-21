@@ -11,15 +11,21 @@
 **两次都亮绿灯，怎么只有一次找得到讲义？** 把下面两份摘要粘贴到聊天 App。
 
 ```text
-同学改了 README.md 里的讲义链接。
+同学改了 README.md
+里的讲义链接。
 两次检查都亮绿灯。
-第一次：[Handout](handout.md)
+
+第一次
+[Handout](handout.md)
 摘要：MISSING handout.md
-第二次：[Handout](notes.md)
+第二次
+[Handout](notes.md)
 摘要：FOUND notes.md
 
-哪一次找不到文件？你从哪里看出来？
-能确定文件里是这次的讲义吗？
+哪一次找不到文件？
+你从哪里看出来？
+找到的文件是这次的讲义吗？
+光看摘要能确定吗？
 ```
 
 **先看摘要。** 这个练习里，绿灯表示检查运行完了。`MISSING` 表示找不到文件。`FOUND` 表示有这个文件名，还得打开看看内容对不对。
@@ -287,7 +293,8 @@ GitHub 建议 production workflow 把第三方 Action pin 到完整 commit SHA�
 ```text
 第一次｜MISSING handout.md
 第二次｜FOUND notes.md
-各记下耗时、模型、用量和费用。
+记下每次的耗时、模型、
+用量和费用。
 ```
 
 这个检查没用模型，模型费填“不适用”。有用模型却查不到数字，填“未确认”。另外查 Actions 用量。不要记下密钥或讲义内容。
@@ -329,8 +336,9 @@ Prompt caching 的 TTL、资格和价格因 provider／model 而异。Anthropic 
 ```text
 第一次：MISSING handout.md
 第二次：FOUND notes.md
-请写两句话交给要发讲义的同学。
-哪个链接要改？分享前还要确认什么？
+给要发讲义的同学写两句话。
+哪个链接要改？
+分享前还要确认什么？
 ```
 
 能说出“第一次缺文件，第二次还要打开看内容”，交接就清楚了。想让同学自己复查？只分享你读过的 `review-changes` 操作卡，不附对话、密钥或私人文件。

@@ -1996,3 +1996,20 @@ def test_handout_demo_reports_only_fixed_examples(tmp_path: Path) -> None:
         subprocess.run([sys.executable, "-I", "-c", check["run"]], cwd=tmp_path, env=env, check=True, timeout=10)
         assert report.read_text(encoding="utf-8").splitlines() == [expected]
         assert guide.read_text(encoding="utf-8") == lines
+
+
+@pytest.mark.parametrize("suffix", ("", ".zh-Hans", ".en"))
+def test_handout_chat_prompts_fit_a_phone(suffix: str) -> None:
+    from unicodedata import east_asian_width
+
+    def prompts(page: str) -> list[str]:
+        text = (ROOT / f"{page}{suffix}.md").read_text(encoding="utf-8")
+        return re.findall(r"```text\n(.*?)\n```", _without_details(text), re.DOTALL)
+
+    opening = prompts("stages/05-claude-code-ecosystem")[0]
+    reports = [p for p in prompts("tracks/cli/A3-cli-production") if "MISSING handout.md" in p]
+    assert len(reports) == 3
+    for prompt in [opening, *reports]:
+        for line in prompt.splitlines():
+            # GitHub leaves about 29 monospace columns at 320 px.
+            assert sum(2 if east_asian_width(c) in "WF" else 1 for c in line) <= 29, line

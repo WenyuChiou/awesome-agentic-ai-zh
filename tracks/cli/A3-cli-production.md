@@ -11,15 +11,21 @@
 **兩次都亮綠燈，怎麼只有一次找得到講義？** 把下面兩份摘要貼進聊天 App。
 
 ```text
-同學改了 README.md 裡的講義連結。
+同學改了 README.md
+裡的講義連結。
 兩次檢查都亮綠燈。
-第一次：[Handout](handout.md)
+
+第一次
+[Handout](handout.md)
 摘要：MISSING handout.md
-第二次：[Handout](notes.md)
+第二次
+[Handout](notes.md)
 摘要：FOUND notes.md
 
-哪一次找不到檔案？你從哪裡看出來？
-能確定檔案裡是這次的講義嗎？
+哪一次找不到檔案？
+你從哪裡看出來？
+找到的檔案是這次的講義嗎？
+光看摘要能確定嗎？
 ```
 
 **先看摘要。** 這個練習裡，綠燈表示檢查跑完了。`MISSING` 表示找不到檔案。`FOUND` 表示有這個檔名，還得打開看看內容對不對。
@@ -287,7 +293,8 @@ GitHub 建議 production workflow 把第三方 Action pin 到完整 commit SHA�
 ```text
 第一次｜MISSING handout.md
 第二次｜FOUND notes.md
-各記下耗時、模型、用量和費用。
+記下每次的耗時、模型、
+用量和費用。
 ```
 
 這個檢查沒用模型，模型費填「不適用」。有用模型卻查不到數字，填「未確認」。另外查 Actions 用量。不要記下金鑰或講義內容。
@@ -329,8 +336,9 @@ Prompt caching 的 TTL、資格與價格依 provider／model 而變。Anthropic 
 ```text
 第一次：MISSING handout.md
 第二次：FOUND notes.md
-請寫兩句話交給要發講義的同學。
-哪個連結要改？分享前還要確認什麼？
+給要發講義的同學寫兩句話。
+哪個連結要改？
+分享前還要確認什麼？
 ```
 
 能說出「第一次缺檔，第二次還要打開看內容」，交接就清楚了。想讓同學自己重查？只分享你讀過的 `review-changes` 操作卡，不附對話、金鑰或私人檔案。

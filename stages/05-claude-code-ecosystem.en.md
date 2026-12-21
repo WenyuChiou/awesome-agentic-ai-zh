@@ -10,10 +10,10 @@ Coming from [Stage 4](04-agent-frameworks.en.md)? Continue your travel guide in 
 
 In A2, An forgot to include the handout, `handout.md`. Once An added it, a classmate asked, “I installed Python. What do I type next?”
 
-Last time you checked the link. Now paste this into chat to see which step the handout leaves out.
+An’s program lists what you still need to make scrambled eggs with tomatoes. Paste this into chat. Which step is missing?
 
 ```text
-Read only these three lines.
+Check these three lines.
 Count the purpose as line 1.
 Find the purpose, setup,
 a sample command to run it
@@ -21,7 +21,7 @@ and a license link.
 Cite line numbers. Flag gaps.
 Don't guess commands.
 
-List missing ingredients for tomato scrambled eggs.
+List missing ingredients.
 Install Python 3.
 [MIT](LICENSE)
 ```
@@ -120,7 +120,7 @@ Read 1 and 3 and check [file permissions](https://code.claude.com/docs/en/permis
 Save the three lines from the handout as `README.md` in a new folder. Leave your A2 files alone.
 
 ```text
-List missing ingredients for tomato scrambled eggs.
+List missing ingredients.
 Install Python 3.
 [MIT](LICENSE)
 ```

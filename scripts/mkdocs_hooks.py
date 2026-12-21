@@ -639,10 +639,27 @@ def enhance_diagram_html(content: str, *, locale: str) -> str:
 
 
 def on_nav(nav, *, config, files):
-    """Link Track A through the shared Stage 5 without registering a second page."""
+    """Keep lesson footers on the two learning paths while retaining optional pages."""
     from mkdocs.structure.nav import Link
 
     pages = {page.url.rstrip("/").split("/")[-1]: page for page in nav.pages}
+    # The sidebar also lists electives and role guides. Keep the core reading
+    # order in the footer without moving those pages or creating duplicates.
+    for source, target in (
+        ("01-llm-basics", "02-prompt-engineering"),
+        ("06-memory-rag", "07-multi-agent-production"),
+        ("07-multi-agent-production", "08-agent-interfaces"),
+    ):
+        if source in pages and target in pages:
+            pages[source].next_page = pages[target]
+            pages[target].previous_page = pages[source]
+
+    # Stage 2 and the capstone serve both tracks, so only change one direction.
+    if "03-tool-use-and-hello-agent" in pages and "02-prompt-engineering" in pages:
+        pages["03-tool-use-and-hello-agent"].previous_page = pages["02-prompt-engineering"]
+    if "08-agent-interfaces" in pages and "CAPSTONE" in pages:
+        pages["08-agent-interfaces"].next_page = pages["CAPSTONE"]
+
     if not {"A2-cli-workflow", "A3-cli-production", "05-claude-code-ecosystem", "CAPSTONE"} <= pages.keys():
         return nav
     a2, a3 = pages["A2-cli-workflow"], pages["A3-cli-production"]

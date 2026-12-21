@@ -8,7 +8,9 @@ Format: `YYYY-MM-DD · category · 1-line summary (commit-sha)`.
 
 ## 2026-12-21
 
-- **路線 A · 講義檢查與交接** · 三語進度表列出每站能做的事。Stage 5 用補上的講義找漏掉的步驟，先設定 Hook 再測寫入。A3 用兩份綠燈報告練習判斷缺檔與檔案內容，保留操作卡分享實作。文件站從 A2 連到共用的 Stage 5，A3 再連到結業專題。修正連點章內連結後畫面沒有捲動的問題。
+- **文件站導覽** · 三語頁尾從 Stage 1 接到 2、Stage 6 接到 7 再到 8，最後到結業專題。從 Stage 3 可以直接回 Stage 2 選路線。側欄保留模型訓練、進階 RAG、記憶、安全與 Stage 7.5 等選讀入口。
+
+- **路線 A · 講義檢查與交接** · 三語進度表列出每站能做的事。Stage 5 用補上的講義找漏掉的步驟，先設定 Hook 再測寫入。A3 用兩份綠燈報告練習判斷缺檔與檔案內容，保留操作卡分享實作。文件站從 A2 連到共用的 Stage 5，A3 再連到結業專題。修正連點章內連結後畫面沒有捲動的問題。講義與檢查摘要的提示詞在手機上分行顯示。
 
 - **Stage 0–1 代理人與模型** · 三語用 Meta Muse、Grok Bot、ChatGPT、Google Antigravity、Codex 和 Salesforce Agentforce 的圖示與對話說明四種用途，區分聊天與深度研究。把三份重複清單整合成四列索引，能直達的家族從 9 個增至 18 個。型號和費率留在各家詳表，分清 GPT 加速與持續推理適用的版本。補上 Gemini 3.5 Flash-Lite、Live Duplex 1 和本機模型容量。修正 Muse、Mistral、Kimi、GLM、Yi 的說明及 Grok 官方連結。
 

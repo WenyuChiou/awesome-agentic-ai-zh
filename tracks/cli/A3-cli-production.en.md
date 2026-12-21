@@ -11,15 +11,22 @@ In [A2](A2-cli-workflow.en.md#cli-6) you checked a link. In Stage 5 you checked 
 **Both runs are green. Why did only one find the handout?** Paste these summaries into chat.
 
 ```text
-A classmate changed the handout link in README.md.
+A classmate changed
+the handout link
+in README.md.
 Both checks were green.
-First link: [Handout](handout.md)
+
+First run
+[Handout](handout.md)
 Summary: MISSING handout.md
-Second link: [Handout](notes.md)
+Second run
+[Handout](notes.md)
 Summary: FOUND notes.md
 
-Which check found no file? How can you tell?
-Can you tell if the file contains the right handout?
+Which file was missing?
+How can you tell?
+Do the summaries prove
+it's the right handout?
 ```
 
 **Read the summary.** In this exercise, green means the check finished. `MISSING` means the file is missing. `FOUND` means the filename matches. Open the file to see if it’s the right handout.
@@ -333,8 +340,10 @@ Give a classmate both summaries from CLI-10. Working alone? Check your usage all
 ```text
 First run: MISSING handout.md
 Second run: FOUND notes.md
-Write two sentences for the person sharing the handout.
-Which link needs fixing? What should they still check?
+Write two sentences for the
+person sharing the handout.
+Which link needs fixing?
+What should they still check?
 ```
 
 They should know the first file was missing and the second still needs a content check. To let them repeat the check, share only the `review-changes` Skill you inspected. Leave out chats, keys and private files.

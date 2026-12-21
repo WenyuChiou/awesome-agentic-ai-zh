@@ -590,3 +590,32 @@ def test_track_a_visits_stage5_without_disrupting_track_b(prefix: str) -> None:
     assert a3.next_page.url == project.url + "#track-a-project"
     assert shared.previous_page.title == "stage4" and shared.next_page.title == "stage6"
     assert len(nav.pages) == 4
+
+
+@pytest.mark.parametrize("prefix", ("", "en/", "zh-Hans/"))
+def test_core_footers_keep_optional_lessons_in_the_sidebar(prefix: str) -> None:
+    paths = [
+        "stages/01-llm-basics", "resources/model-training-guide", "stages/02-prompt-engineering",
+        "tracks/cli/A1-cli-intro", "tracks/cli/A3-cli-production", "stages/03-tool-use-and-hello-agent",
+        "stages/06-memory-rag", "resources/advanced-rag", "resources/agent-memory",
+        "stages/07-multi-agent-production", "resources/agent-security",
+        "stages/07.5-advanced-agentic-concepts", "stages/08-agent-interfaces",
+        "branches/for-researcher", "CAPSTONE",
+    ]
+    pages = [SimpleNamespace(url=prefix + path + "/") for path in paths]
+    for current, following in zip(pages, pages[1:]):
+        current.next_page = following
+        following.previous_page = current
+    nav = SimpleNamespace(pages=pages.copy())
+    hooks.on_nav(nav, config={}, files=[])
+    (one, training, two, a1, _, three, six, rag, memory, seven,
+     safety, advanced, eight, researcher, project) = pages
+    assert nav.pages == pages
+    assert one.next_page is two and two.previous_page is one
+    assert two.next_page is a1 and three.previous_page is two
+    assert six.next_page is seven and seven.previous_page is six
+    assert seven.next_page is eight and eight.previous_page is seven
+    assert eight.next_page is project
+    assert training.next_page is two and rag.next_page is memory and memory.next_page is seven
+    assert safety.next_page is advanced and advanced.next_page is eight
+    assert researcher.next_page is project
