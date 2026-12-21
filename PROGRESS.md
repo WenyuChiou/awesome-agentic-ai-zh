@@ -40,15 +40,17 @@
 
 ---
 
-## Track A — CLI Power User
+<a id="track-a--cli-power-user"></a>
 
-> 這是 Track A 的終端機課程。學完 Stage 0–2，再從 A1 開始練習改檔、核對結果。只用 App 可以跳過這一段。
+## Track A — 讓助手讀檔和檢查修改
 
-- [ ] **A1 — CLI Agent 入門 + 選擇** · [`tracks/cli/A1-cli-intro.md`](tracks/cli/A1-cli-intro.md)
-- [ ] **A2 — CLI Workflow Patterns** · [`tracks/cli/A2-cli-workflow.md`](tracks/cli/A2-cli-workflow.md)
-- [ ] **Stage 5 — Claude Code 生態（核心 5.1–5.4）** · [`stages/05-claude-code-ecosystem.md`](stages/05-claude-code-ecosystem.md)
-- [ ] **A3 — Integration & Production** · [`tracks/cli/A3-cli-production.md`](tracks/cli/A3-cli-production.md)
-- [ ] **Stage 8 — Agent 操作介面（Track A 選修，建議在 A3 後學）** · [`stages/08-agent-interfaces.md`](stages/08-agent-interfaces.md)
+只用聊天 App？可以直接[做比價專題](CAPSTONE.md#track-a-project)。想讓助手讀檔，從 A1 開始。
+
+- [ ] **[A1](tracks/cli/A1-cli-intro.md)** 我能改一行提醒，再把它改回來。
+- [ ] **[A2](tracks/cli/A2-cli-workflow.md)** 我能用同一條規則整理兩則通知。
+- [ ] **[Stage 5 · 5.1–5.4](stages/05-claude-code-ecosystem.md)** 我能把檢查步驟寫成操作卡，讓同學找出講義少了哪一步。
+- [ ] **[A3](tracks/cli/A3-cli-production.md)** 我能看懂兩份檢查報告，說出哪個連結要改。
+- [ ] **[Stage 8](stages/08-agent-interfaces.md)**（選修，建議在 A3 後學）我能說出助手操作瀏覽器時，哪些步驟要先問我。
 
 ---
 

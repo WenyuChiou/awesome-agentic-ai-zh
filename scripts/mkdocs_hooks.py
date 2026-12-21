@@ -638,6 +638,48 @@ def enhance_diagram_html(content: str, *, locale: str) -> str:
     return content
 
 
+def on_nav(nav, *, config, files):
+    """Keep lesson footers on the two learning paths while retaining optional pages."""
+    from mkdocs.structure.nav import Link
+
+    pages = {page.url.rstrip("/").split("/")[-1]: page for page in nav.pages}
+    # The sidebar also lists electives and role guides. Keep the core reading
+    # order in the footer without moving those pages or creating duplicates.
+    for source, target in (
+        ("01-llm-basics", "02-prompt-engineering"),
+        ("06-memory-rag", "07-multi-agent-production"),
+        ("07-multi-agent-production", "08-agent-interfaces"),
+    ):
+        if source in pages and target in pages:
+            pages[source].next_page = pages[target]
+            pages[target].previous_page = pages[source]
+
+    # Stage 2 and the capstone serve both tracks, so only change one direction.
+    if "03-tool-use-and-hello-agent" in pages and "02-prompt-engineering" in pages:
+        pages["03-tool-use-and-hello-agent"].previous_page = pages["02-prompt-engineering"]
+    if "08-agent-interfaces" in pages and "CAPSTONE" in pages:
+        pages["08-agent-interfaces"].next_page = pages["CAPSTONE"]
+
+    if not {"A2-cli-workflow", "A3-cli-production", "05-claude-code-ecosystem", "CAPSTONE"} <= pages.keys():
+        return nav
+    a2, a3 = pages["A2-cli-workflow"], pages["A3-cli-production"]
+    stage, project = pages["05-claude-code-ecosystem"], pages["CAPSTONE"]
+    locale = _locale_for_page(a2.file.src_uri, a2.url)
+    title = {
+        "zh-TW": "Stage 5 — 檢查講義的步驟",
+        "zh-Hans": "Stage 5 — 检查讲义的步骤",
+        "en": "Stage 5 — Check the handout",
+    }[locale]
+    entry = Link(title, stage.url + "#handout-check")
+    siblings = a2.parent.children
+    if not any(item.url == entry.url for item in siblings if item.is_link):
+        siblings.insert(siblings.index(a3), entry)
+    a2.next_page = entry
+    a3.previous_page = Link(title, stage.url + "#track-a-check")
+    a3.next_page = Link(project.title, project.url + "#track-a-project")
+    return nav
+
+
 def on_page_markdown(markdown: str, *, page, config, files) -> str:
     src = (getattr(page.file, "src_path", "") or "").replace("\\", "/")
     basename = src.rsplit("/", 1)[-1]
@@ -728,10 +770,15 @@ def on_page_content(html: str, *, page, config, files) -> str:
         stem, _ = _strip_locale_suffix(src)
         if stem == "index":
             html = _theme_roadmap_link(html)
-        if stem in {"tracks/cli/A1-cli-intro", "tracks/cli/A2-cli-workflow"}:
+        if stem in {
+            "tracks/cli/A1-cli-intro",
+            "tracks/cli/A2-cli-workflow",
+            "stages/05-claude-code-ecosystem",
+            "tracks/cli/A3-cli-production",
+        }:
             # Instant navigation can restore the old scroll position on the second jump.
-            # Match only plain same-page links, leaving links to other lessons alone.
-            html = re.sub(r'<a href="(#[^"]+)">', r'<a href="\1" target="_self">', html)
+            # Keep heading permalinks, explicit targets and cross-page links intact.
+            html = re.sub(r'<a href="(#[^"]+)">(?!¶</a>)', r'<a href="\1" target="_self">', html)
         if stem == "stages/01-llm-basics":
             # Let the browser reveal the nested details and scroll on repeat visits.
             # Material's instant navigation can restore the preceding heading instead.

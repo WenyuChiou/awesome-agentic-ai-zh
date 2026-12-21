@@ -545,17 +545,77 @@ def test_model_reference_uses_native_fragment_navigation(suffix: str) -> None:
 
 @pytest.mark.parametrize("suffix", ("", ".en", ".zh-Hans"))
 @pytest.mark.parametrize(
-    "lesson,fragment", [("A1-cli-intro", "practice-copy"), ("A2-cli-workflow", "style-practice")]
+    "lesson,fragment",
+    [
+        ("tracks/cli/A1-cli-intro", "practice-copy"),
+        ("tracks/cli/A2-cli-workflow", "style-practice"),
+        ("stages/05-claude-code-ecosystem", "track-a-practice"),
+        ("tracks/cli/A3-cli-production", "cli-10"),
+    ],
 )
 def test_track_a_repeat_jumps_use_native_navigation(
     suffix: str, lesson: str, fragment: str
 ) -> None:
     page = SimpleNamespace(
-        url=f"tracks/cli/{lesson}/",
-        file=SimpleNamespace(src_path=f"tracks/cli/{lesson}{suffix}.md"),
+        url=f"{lesson}/",
+        file=SimpleNamespace(src_path=f"{lesson}{suffix}.md"),
     )
     jump = f'<a href="#{fragment}">Try it</a>'
-    other = '<a href="../next/#go">Next</a><a href="#keep" target="_blank">Keep</a>'
+    other = (
+        '<a href="../next/#go">Next</a><a href="#keep" target="_blank">Keep</a>'
+        '<h2 id="section">Section<a href="#section">¶</a></h2>'
+    )
     rendered = hooks.on_page_content(jump + other, page=page, config=None, files=None)
     assert f'<a href="#{fragment}" target="_self">Try it</a>' in rendered
     assert other in rendered
+
+
+@pytest.mark.parametrize("prefix", ("", "en/", "zh-Hans/"))
+def test_track_a_visits_stage5_without_disrupting_track_b(prefix: str) -> None:
+    def page(path):
+        return SimpleNamespace(url=prefix + path + "/", title=path, is_link=False,
+                               file=SimpleNamespace(src_uri=path + ".md"))
+
+    a2, a3 = page("tracks/cli/A2-cli-workflow"), page("tracks/cli/A3-cli-production")
+    a2.parent = a3.parent = SimpleNamespace(children=[a2, a3])
+    shared = page("stages/05-claude-code-ecosystem")
+    shared.previous_page, shared.next_page = page("stage4"), page("stage6")
+    project = page("CAPSTONE")
+    nav = SimpleNamespace(pages=[a2, a3, shared, project])
+    for _ in range(2):
+        hooks.on_nav(nav, config={}, files=[])
+    assert [p.url for p in a2.parent.children] == [a2.url, shared.url + "#handout-check", a3.url]
+    assert a2.next_page.url == shared.url + "#handout-check"
+    assert a3.previous_page.url == shared.url + "#track-a-check"
+    assert a3.next_page.url == project.url + "#track-a-project"
+    assert shared.previous_page.title == "stage4" and shared.next_page.title == "stage6"
+    assert len(nav.pages) == 4
+
+
+@pytest.mark.parametrize("prefix", ("", "en/", "zh-Hans/"))
+def test_core_footers_keep_optional_lessons_in_the_sidebar(prefix: str) -> None:
+    paths = [
+        "stages/01-llm-basics", "resources/model-training-guide", "stages/02-prompt-engineering",
+        "tracks/cli/A1-cli-intro", "tracks/cli/A3-cli-production", "stages/03-tool-use-and-hello-agent",
+        "stages/06-memory-rag", "resources/advanced-rag", "resources/agent-memory",
+        "stages/07-multi-agent-production", "resources/agent-security",
+        "stages/07.5-advanced-agentic-concepts", "stages/08-agent-interfaces",
+        "branches/for-researcher", "CAPSTONE",
+    ]
+    pages = [SimpleNamespace(url=prefix + path + "/") for path in paths]
+    for current, following in zip(pages, pages[1:]):
+        current.next_page = following
+        following.previous_page = current
+    nav = SimpleNamespace(pages=pages.copy())
+    hooks.on_nav(nav, config={}, files=[])
+    (one, training, two, a1, _, three, six, rag, memory, seven,
+     safety, advanced, eight, researcher, project) = pages
+    assert nav.pages == pages
+    assert one.next_page is two and two.previous_page is one
+    assert two.next_page is a1 and three.previous_page is two
+    assert six.next_page is seven and seven.previous_page is six
+    assert seven.next_page is eight and eight.previous_page is seven
+    assert eight.next_page is project
+    assert training.next_page is two and rag.next_page is memory and memory.next_page is seven
+    assert safety.next_page is advanced and advanced.next_page is eight
+    assert researcher.next_page is project

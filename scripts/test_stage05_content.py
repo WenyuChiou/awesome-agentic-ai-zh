@@ -309,5 +309,8 @@ def test_handout_check_transfers_without_chat_history(page: Path) -> None:
 def test_hook_smoke_test_is_distinct_from_a_real_write(page: Path) -> None:
     text = page.read_text(encoding="utf-8")
     demo = [line for line in text.splitlines() if ".claude/hooks/log-tool.py" in line and "|" in line]
+    lab = text.split("`/readme-check`", 1)[1].split("hook-demo.txt", 1)[0]
+    assert lab.index("PreToolUse") < lab.index("DemoWrite") < lab.index("`/hooks`")
+    assert "DemoWrite" in lab.split("</details>")[-1]
     assert len(demo) == 2
     assert all('"tool_name":"DemoWrite"' in line for line in demo)

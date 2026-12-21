@@ -1925,6 +1925,7 @@ def test_track_a_handout_has_a_fresh_start_and_two_reports(suffix: str) -> None:
     prompt = visible.split("## 📌")[0].split("```text\n")[1].split("```")[0]
     assert prompt.index("[Handout](handout.md)") < prompt.index("[Handout](notes.md)")
     assert "README.md" in prompt
+    assert prompt.index("MISSING handout.md") < prompt.index("FOUND notes.md")
     assert "Resolve-Path" in a3 and "pwd" in a3
     first_step = visible.split('id="cli-10"', 1)[1].split('id="cli-11"', 1)[0]
     assert "../../resources/examples/handout.yml" in first_step
@@ -1945,9 +1946,13 @@ def test_track_a_handout_has_a_fresh_start_and_two_reports(suffix: str) -> None:
         assert "$pkg@2.5.0" in block and "dist/index.js" in block
         assert block.index(installer) < block.index('node "$entry"') < block.index("--read-only")
         assert '--confine-roots "$root"' in block and "mcp-server-filesystem" not in block
-    repeat = visible.split('id="cli-12"', 1)[1].split("\n## ", 1)[0]
+    handoff = visible.split('id="cli-12"', 1)[1].split("\n## ", 1)[0]
+    assert "MISSING handout.md" in handoff and "FOUND notes.md" in handoff
+    assert "review-changes" in handoff and "git add" not in handoff
+    repeat = a3.split('id="cli-12"', 1)[1].split("<details", 1)[1].split("</details>", 1)[0]
     assert repeat.index("git add -- notes.md") < repeat.index("SKILL.md") < repeat.index("[Handout](handout.md)")
-    assert "skills/review-changes/SKILL.md" not in repeat
+    # The optional plugin note has a different install path. Only check the local setup.
+    assert "skills/review-changes/SKILL.md" not in repeat.split("```text", 1)[0]
     for label in ("Actions", "Handout check", "Summary", "MISSING", "FOUND", "UNCHECKED"):
         assert label in visible
     canonical = (ROOT / "tracks/cli/A3-cli-production.md").read_text(encoding="utf-8")
@@ -1991,3 +1996,22 @@ def test_handout_demo_reports_only_fixed_examples(tmp_path: Path) -> None:
         subprocess.run([sys.executable, "-I", "-c", check["run"]], cwd=tmp_path, env=env, check=True, timeout=10)
         assert report.read_text(encoding="utf-8").splitlines() == [expected]
         assert guide.read_text(encoding="utf-8") == lines
+
+
+@pytest.mark.parametrize("suffix", ("", ".zh-Hans", ".en"))
+def test_handout_chat_prompts_fit_a_phone(suffix: str) -> None:
+    from unicodedata import east_asian_width
+
+    def prompts(page: str) -> list[str]:
+        text = (ROOT / f"{page}{suffix}.md").read_text(encoding="utf-8")
+        return re.findall(r"```text\n(.*?)\n```", _without_details(text), re.DOTALL)
+
+    opening = prompts("stages/05-claude-code-ecosystem")[0]
+    reports = [p for p in prompts("tracks/cli/A3-cli-production") if "MISSING handout.md" in p]
+    assert len(reports) == 3
+    for prompt in [opening, *reports]:
+        for line in prompt.splitlines():
+            # At 320 px GitHub leaves about 178 px after padding in a copyable block.
+            # Estimate the observed CJK / Latin glyph widths with a little room to spare.
+            width = sum(14 if east_asian_width(c) in "WF" else 7.5 for c in line)
+            assert width <= 176, line

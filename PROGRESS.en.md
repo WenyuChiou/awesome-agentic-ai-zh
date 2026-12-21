@@ -40,15 +40,17 @@ You can work through all three lessons on a phone. Try the code examples if you 
 
 ---
 
-## Track A — CLI Power User
+<a id="track-a--cli-power-user"></a>
 
-> This is the terminal part of Track A. After Stages 0–2, start with A1 to edit a file and check the result. App users can skip this section.
+## Track A — Work with files and check changes
 
-- [ ] **A1 — CLI Agent Introduction + Selection** · [`tracks/cli/A1-cli-intro.en.md`](tracks/cli/A1-cli-intro.en.md)
-- [ ] **A2 — CLI Workflow Patterns** · [`tracks/cli/A2-cli-workflow.en.md`](tracks/cli/A2-cli-workflow.en.md)
-- [ ] **Stage 5 — Claude Code Ecosystem (core sections 5.1–5.4)** · [`stages/05-claude-code-ecosystem.en.md`](stages/05-claude-code-ecosystem.en.md)
-- [ ] **A3 — Integration & Production** · [`tracks/cli/A3-cli-production.en.md`](tracks/cli/A3-cli-production.en.md)
-- [ ] **Stage 8 — Agent Interfaces (optional for Track A, recommended after A3)** · [`stages/08-agent-interfaces.en.md`](stages/08-agent-interfaces.en.md)
+Only using a chat app? Go to the [price comparison project](CAPSTONE.en.md#track-a-project). To work with files, start at A1.
+
+- [ ] **[A1](tracks/cli/A1-cli-intro.en.md)** I can edit one line of a reminder and undo the change.
+- [ ] **[A2](tracks/cli/A2-cli-workflow.en.md)** I can apply the same rule to two notices.
+- [ ] **[Stage 5 · 5.1–5.4](stages/05-claude-code-ecosystem.en.md)** I can write a checklist that helps a classmate spot a missing step.
+- [ ] **[A3](tracks/cli/A3-cli-production.en.md)** I can compare two reports and tell which link needs fixing.
+- [ ] **[Stage 8](stages/08-agent-interfaces.en.md)** (optional, recommended after A3) I can name the browser actions that need my permission.
 
 ---
 

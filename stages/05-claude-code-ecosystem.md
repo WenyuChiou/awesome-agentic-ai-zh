@@ -4,28 +4,28 @@
 
 <!-- freshness: canonical=stages/05-claude-code-ecosystem.md; verified_on=2026-12-16; scope=claude-code,mcp,skills,plugins,subagents,workflows,agent-sdk,security; max_age_days=90 -->
 
+從 [Stage 4](04-agent-frameworks.md) 過來？直接到 [5.5](#track-b-start) 繼續整理旅遊簡介。
+
 <a id="handout-check"></a>
 
-A2 裡，小安貼了連結，卻漏了講義 `handout.md`。補上後，同學又問「要輸入什麼才能跑？」
+A2 裡，小安忘了附上講義 `handout.md`。後來他補上檔案，同學看完還是問「我裝好 Python 了，接下來要打什麼？」
 
-小安的程式會列出缺的食材。做番茄炒蛋，家裡只有蛋，就要買番茄。
-
-**貼到聊天 App 試試。** 助手能找出同學卡在哪裡嗎？
+想做番茄炒蛋，家裡還缺哪些食材？小安寫了個程式幫忙列清單。把下面這段貼到聊天 App，看看講義少了哪一步。
 
 ```text
 只看下面三行說明。
 從用途算第 1 行。
 逐項找出用途、安裝方法、
 執行範例和授權連結。
-有寫就附行號，沒寫就說缺哪項。
+列出行號和缺少的項目。
 不要猜指令。
 
-用途：列出做番茄炒蛋缺的食材。
-安裝：只要裝好 Python 3。
+用途：列出還缺哪些食材。
+安裝 Python 3。
 授權：[MIT](LICENSE)
 ```
 
-**少了執行範例。** 第 1 行講用途，第 2 行講安裝，第 3 行有[授權連結](https://opensource.org/license/mit)。裝好 Python 了，該輸入什麼？只查連結是否存在，不開 `LICENSE`。
+**少了執行範例。** 第 2 行只說要裝什麼。第 3 行有[授權連結](https://opensource.org/license/mit)，光看文字還不知道 `LICENSE` 能不能開。
 
 把檢查步驟寫成操作卡（**Skill**），像食譜一樣，下次誰都能照著做。
 
@@ -100,7 +100,7 @@ A2 裡，小安貼了連結，卻漏了講義 `handout.md`。補上後，同學�
 
 ## 📚 必修閱讀
 
-先用 [quickstart](https://code.claude.com/docs/en/quickstart) 開始第一次對話，再看[專案規則怎麼寫](https://code.claude.com/docs/en/memory)。其他文件用到再查。
+做練習前先讀第 1、3 項，確認[讀寫權限](https://code.claude.com/docs/en/permissions)。寫操作卡再看第 4 項。
 
 1. [Claude Code quickstart](https://code.claude.com/docs/en/quickstart) — 安裝與第一個工作階段。
 2. [Extend Claude Code](https://code.claude.com/docs/en/features-overview) — 一張官方表分清 CLAUDE.md、Skill、MCP、Hook、Plugin 與 Subagent。
@@ -116,11 +116,11 @@ A2 裡，小安貼了連結，卻漏了講義 `handout.md`。補上後，同學�
 
 ## 🛠 動手練習
 
-另開一個空資料夾。把講義裡這三行存成 `README.md`，也就是給新手看的使用說明。A2 的檔案留在原處。
+另開空資料夾，把開頭的三行說明存成 `README.md`。保留 A2 的檔案。
 
 ```text
-用途：列出做番茄炒蛋缺的食材。
-安裝：只要裝好 Python 3。
+用途：列出還缺哪些食材。
+安裝 Python 3。
 授權：[MIT](LICENSE)
 ```
 
@@ -211,18 +211,7 @@ mkdir -p .claude/skills/readme-check
 
 ### 練習 3：加一個只記錄、不阻擋的 Hook
 
-「我來寫」就算寫好了嗎？換到另一個空資料夾，照下方步驟測試 Hook。它會在工具執行前（`PreToolUse`）記下請求。
-
-貼給 Claude Code 前，先確認資料夾裡沒有同名檔案。只核准這一次指定的寫入。
-
-```text
-只用 Write 新建檔案
-hook-demo.txt，內容寫 OK。
-若檔案已存在或無法寫入，
-就停下來。
-```
-
-`DemoWrite` 表示記錄程式能跑。`Write` 表示助手要求寫入。打開 `hook-demo.txt` 看到 `OK`，才算寫成功。若被拒絕，保留原本的權限。
+在另一個空資料夾用 Python 3 設定 Hook。它會在工具執行前（`PreToolUse`）記下請求。
 
 <details markdown="1">
 <summary>展開練習 3：直接複製 Hook、設定與驗證步驟</summary>
@@ -308,6 +297,17 @@ cat .claude/hooks/events.jsonl
 - 找不到 `Write` 就還沒驗證真正的請求。確認紀錄裡沒有提示詞或檔案內容。
 
 </details>
+
+先照上面步驟設定。看到 `DemoWrite`，再用 `/hooks` 確認已載入。若已有 `hook-demo.txt` 就停。否則貼給 Claude Code，只核准這次寫入。
+
+```text
+只用 Write 新建檔案
+hook-demo.txt，內容寫 OK。
+若檔案已存在或無法寫入，
+就停下來。
+```
+
+`Write` 只代表收到請求。打開 `hook-demo.txt` 看到 `OK`，才算寫成功。若被拒絕，保留原本的權限。
 
 **Track A** 做完前三題，接著看 [5.1–5.4](#track-a-start)。練習 4、5 想試再做。
 
