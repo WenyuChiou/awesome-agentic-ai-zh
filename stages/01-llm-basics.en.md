@@ -4,9 +4,9 @@
 
 > [繁體中文](./01-llm-basics.md) | **English** | [简体中文](./01-llm-basics.zh-Hans.md)
 
-An, Mei, and Wen want to meet. Only two replied. Can you tell when all three are free?
+Remember the “brain” of an AI agent from Stage 0? That’s the **language model**. It reads what you write and builds a reply one piece at a time.
 
-In ChatGPT, Claude, or Gemini, a **large language model (LLM)** reads the text and replies one piece at a time.
+An, Mei, and Wen want to meet, but only two have replied. Can the assistant tell who’s free and who still needs to confirm?
 
 <!-- freshness: canonical=stages/01-llm-basics.md; verified_on=2026-12-20; scope=models,pricing,availability,deprecations,model-lifecycle; max_age_days=90 -->
 
@@ -15,14 +15,14 @@ In ChatGPT, Claude, or Gemini, a **large language model (LLM)** reads the text a
 - Explain how a model writes a reply.
 - Check the answer against the messages.
 - Explain how much text fits at once and why the same question can get different answers.
-- Tell when chat is enough and when an **AI agent** (an assistant with tools) should check calendars.
+- Explain what you can learn from the messages and what a calendar can add.
 - Pick a model for your task.
 
 <a id="how-does-a-language-model-answer" name="user-content-how-does-a-language-model-answer"></a>
 
 ## Try it
 
-Paste this into your AI chat.
+Open an assistant you use, such as ChatGPT, Claude, or Gemini. Each uses a **large language model (LLM)**. Paste this in and see what it says.
 
 ```text
 An, Mei, and Wen want to meet.
@@ -35,7 +35,7 @@ When are all three free?
 ```
 
 - **If it asks about Wen**, skip to Wen’s reply.
-- **If it says all three are free Tuesday afternoon**, ask it to point to the original message.
+- **If it says all three are free Tuesday afternoon**, ask this follow-up first.
 
 ```text
 Which message says
@@ -56,7 +56,7 @@ Can we now confirm a time?
 | Messages | Before Wen replies | After Wen replies |
 |---|---|---|
 | Who’s free Tuesday afternoon? | An and Mei | An, Mei, and Wen |
-| Can we meet then? | Ask Wen first | All three are free |
+| Do we know all three are free? | Not yet. Wen hasn’t replied. | Yes |
 
 Wen’s reply confirms the suggested time.
 
@@ -94,16 +94,13 @@ Wen: Tuesday afternoon too.
 
 When are all three free?
 Answer in one sentence.
-If unsure, draft a question
-for the person we still
-need to ask.
+If you can’t tell yet,
+who still needs to confirm?
 ```
 
 Expect “Tuesday afternoon” both times. Wording can vary at the same temperature.
 
-Until Wen replies, no setting can confirm Wen is free.
-
-How do models learn to predict the next token?
+Try leaving out Wen’s message. Even at the lowest temperature, the model can’t tell when Wen is free.
 
 <a id="how-a-model-moves-from-data-to-an-agent" name="user-content-how-a-model-moves-from-data-to-an-agent"></a>
 
@@ -160,26 +157,23 @@ Wednesday morning.
 
 When are all three free?
 Answer in one sentence.
-If unsure, draft a question
-for the person we still
-need to ask.
+If you can’t tell yet,
+who still needs to confirm?
 ```
 
-**Did the AI pick Wednesday too soon?** Mei and Wen are free Wednesday morning. An only mentioned Tuesday. Ask An.
+**Can we pick Wednesday now?** Mei and Wen can both make it that morning. Check An’s message to see what’s missing.
 
-> An, are you free Wednesday morning too?
+> An only mentioned Tuesday afternoon, so we still need to ask if Wednesday morning works for him.
 
-Changing one message changed the answer. No retraining was needed.
+Change just one message and the model can give a different answer without any retraining.
 
 ### How can we teach the model to ask first?
 
-If it keeps picking a time too soon, what can developers do? Look under panel 4.
+If a model keeps taking silence for a yes, here are three ways to teach it to check first during post-training.
 
 - **Show an example.** Training on good answers such as “Ask An about Wednesday morning” is **Supervised Fine-Tuning (SFT)**.
 - **Compare two replies.** Mark “Ask An first” as better than “Book Wednesday.” Training directly on such preferences is **Direct Preference Optimization (DPO)**.
 - **Score the reply.** Learning from rewards is **Reinforcement Learning (RL)**. Using human ratings to guide those rewards is one form of **Reinforcement Learning from Human Feedback (RLHF)**.
-
-Panels 1–5 show how the model learns. In panel 6, it reads your messages and replies.
 
 Data → Pre-training → Base Model → Post-training → Instruct Model
 
@@ -196,22 +190,24 @@ For more, read the optional [Model training guide](../resources/model-training-g
 
 ## How does an agent do work?
 
-Mei and Wen are free Wednesday morning. An mentioned only Tuesday afternoon. What next?
+An only mentioned Tuesday afternoon. If he’s shared his calendar with you, try asking the agent, “Does An have any open slots on Wednesday morning?”
 
-If An shared his calendar, find a free slot and ask him to confirm.
+- The **model** reads your request and suggests checking An’s calendar for Wednesday morning.
+- The **Harness** is the software that checks the connection and your access to the calendar, stopping if either is missing. Otherwise it looks up open slots and passes them back to the model.
 
-Give an **AI agent** a goal. It can choose the next step and use tools.
+That’s **Model + Harness** at work. Your **Prompt** describes the task. **Tools** let it perform actions like checking a calendar.
 
-**Whose calendar should it check?**
+Some agents use **Memory** to store information like your preference for morning meetings. What if you ask how much notice your company requires? An agent can look up the policy and use it to answer. That’s **Retrieval-Augmented Generation (RAG)**.
 
-- The **Model** reads the messages and suggests checking An’s calendar for Wednesday morning.
-- The **Harness** is software that checks access, stopping if it lacks permission or a connection. It returns free slots to the model.
+**Read from left to right.** Panels 1–5 show how the model learns. The three methods above appear under panel 4. In panel 6, the model reads your messages and replies. The far right shows what an agent can use.
 
-That’s **Model + Harness** at work. Even without access, the agent can draft a question for An.
+![From data through pre-training and post-training to inference. The right panel lists the prompt, RAG, memory, tools, and harness used in an agent system.](../resources/diagrams/model-lifecycle-to-agent.en.png)
 
-**Does a free calendar slot mean we can book it?**
+Checking a calendar usually leaves the model’s weights unchanged.
 
-Try this mock calendar result in your assistant.
+**Check permission before acting.** Access to a calendar doesn’t automatically give an agent permission to send invitations.
+
+**An replied. Can we set a time now?** Paste this into your assistant and check its summary.
 
 ```text
 Use only this mock data.
@@ -219,33 +215,20 @@ No tools or live calendars.
 
 Mei and Wen are free
 Wednesday morning.
-An hasn’t confirmed yet.
-His calendar shows no events
-on Wednesday, 10 to 11 a.m.
+An’s calendar is open
+Wednesday, 10 to 11 a.m.
+An: Let me check. I’ll reply
+later.
 
-Draft one sentence asking An
-if that time works for him.
-Don’t send the message or
-schedule a meeting.
+Summarize who can meet.
+Has An agreed? How can you tell?
 ```
 
-> An, would Wednesday morning from 10 to 11 work for a meeting?
+> Mei and Wen can meet. An said he’d reply later, so he hasn’t agreed yet.
 
-A free slot isn’t a yes. Wait for An’s reply.
+The calendar tells you that hour is open. Only An can say if it works for him.
 
-**Check permission before acting.** You asked for a draft. Sending it needs separate approval.
-
-**What did you use on the right of the diagram?**
-
-Your **Prompt** sets the task. **Tools** let agents take actions like checking a calendar.
-
-**Memory** stores information like your preference for mornings. How much notice does a meeting need? Looking up company policy to answer is **Retrieval-Augmented Generation (RAG)**.
-
-![From data through pre-training and post-training to inference. The right panel lists the prompt, RAG, memory, tools, and harness used in an agent system.](../resources/diagrams/model-lifecycle-to-agent.en.png)
-
-On the left, the model learns and replies. On the right, the assistant uses tools. A calendar lookup usually leaves the model’s weights unchanged.
-
-[See how code checks the weather in Stage 3](./03-tool-use-and-hello-agent.en.md).
+**Just want to use a ready-made assistant?** Go straight to [Stage 2](02-prompt-engineering.en.md) and ask it to write a question for An. You can also [ask for a study plan](../resources/study-plan.en.md).
 
 <a id="what-are-some-common-types-of-ai-agents" name="user-content-what-are-some-common-types-of-ai-agents"></a>
 
@@ -253,16 +236,18 @@ On the left, the model learns and replies. On the right, the assistant uses tool
 
 Scheduling a meeting is just one use. See <a href="00-foundations.en.md#agent-types" target="_self">four common uses in Stage 0</a>.
 
-## How do I start the first exercise?
+[See how code checks the weather in Stage 3](./03-tool-use-and-hello-agent.en.md).
 
-**Using an assistant?** If you know why An hasn’t confirmed, [try writing prompts in Stage 2](02-prompt-engineering.en.md) or [ask for a study plan](../resources/study-plan.en.md).
+<a id="how-do-i-start-the-first-exercise" name="user-content-how-do-i-start-the-first-exercise"></a>
 
-**Writing your own program?** An **Application Programming Interface (API)** lets it ask the model a question and get an answer. Pick one path.
+## Want to ask a model from your code? (optional)
+
+Your program sends a question and receives the answer through an **Application Programming Interface (API)**. Pick one path.
 
 - [Exercise 1 · Local Ollama](#user-content-practice-1-local) runs on your computer with no model API fees.
 - [Exercise 1 · Anthropic cloud](#user-content-practice-1-cloud) needs an API key. Check prices first.
 
-Get a reply, then [check specs](#user-content-model-reference) to switch models.
+First, check that you get a reply. If you want to try another model, [compare the specs](#user-content-model-reference).
 
 ## 🚪 Entry Conditions
 
@@ -582,7 +567,7 @@ print(f"\n✅ Exercise 3 passed (Anthropic) — this call is costed; cross-model
 
 ### Recommended Capstone: Personal document-summary cost/quality comparer
 
-An replied. Paste these messages into your assistant. Does the summary catch that he hasn’t agreed yet?
+This time, give the assistant just three messages. Does the summary catch that An hasn’t agreed yet?
 
 ```text
 Summarize the messages below
@@ -1613,4 +1598,4 @@ The model chooses the next token each time. With a low temperature, it is more l
 - [ ] I can use `usage` to find the input and output token counts.
 - [ ] I can estimate one cloud call and explain when I would choose local use.
 
-> ✅ Continue to [Stage 2: Practice writing prompts](02-prompt-engineering.en.md). Try asking the assistant to check with you when something’s missing.
+> ✅ In [Stage 2](02-prompt-engineering.en.md), ask your assistant to write a short message to An. Can he meet on Wednesday from 10 to 11 a.m.?

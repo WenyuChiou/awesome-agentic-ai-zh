@@ -619,14 +619,14 @@ pages:
           anchor: 模型怎样学会
       first-practice-paths:
         zh-TW:
-          heading: "第一次練習怎麼開始？"
-          anchor: 第一次練習怎麼開始
+          heading: "想用程式問模型嗎？（選讀）"
+          anchor: 想用程式問模型嗎選讀
         en:
-          heading: "How do I start the first exercise?"
-          anchor: how-do-i-start-the-first-exercise
+          heading: "Want to ask a model from your code? (optional)"
+          anchor: want-to-ask-a-model-from-your-code-optional
         zh-Hans:
-          heading: "第一次练习怎样开始？"
-          anchor: 第一次练习怎样开始
+          heading: "想用程序问模型吗？（选读）"
+          anchor: 想用程序问模型吗选读
       required-reading:
         zh-TW:
           heading: "📚 必修閱讀"

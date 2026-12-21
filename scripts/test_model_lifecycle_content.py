@@ -158,17 +158,26 @@ def test_inference_changes_only_wens_message(locale: str, page: Path) -> None:
 
 @pytest.mark.parametrize("locale,page", STAGE1.items())
 def test_agent_and_summary_can_be_tried_without_an_account_key(locale: str, page: Path) -> None:
-    wed, an, draft, simulated = {
-        "zh-TW": ("週三上午", "小安", "草稿", "模擬"),
-        "zh-Hans": ("周三上午", "小安", "草稿", "模拟"),
-        "en": ("Wednesday morning", "An", "draft", "mock"),
+    wed, an, confirmed, simulated, tools, cue, old_id = {
+        "zh-TW": ("週三上午", "小安", "答應", "模擬", "不要使用工具", "第 4 格", "第一次練習怎麼開始"),
+        "zh-Hans": ("周三上午", "小安", "答应", "模拟", "不要使用工具", "第 4 格", "第一次练习怎样开始"),
+        "en": ("Wednesday morning", "An", "agreed", "mock", "no tools", "panel 4", "how-do-i-start-the-first-exercise"),
     }[locale]
     visible = _without_details(page.read_text(encoding="utf-8"))
-    explanation, rest = visible.split("**Model + Harness**", 1)[1].split(IMAGE_NAMES[locale], 1)
-    (calendar,) = re.findall(r"```text\n(.*?)\n```", explanation, re.S)
+    intro, body = visible.split("## 📌", 1)
+    brain = {"zh-TW": "大腦", "zh-Hans": "大脑", "en": "brain"}[locale]
+    assert "Stage 0" in intro and brain in intro
+    explanation, rest = body.split("**Model + Harness**", 1)[1].split(IMAGE_NAMES[locale], 1)
+    guide, image_alt = explanation.rsplit("\n\n", 1)
+    assert image_alt.startswith("![") and cue in guide.rsplit("\n\n", 1)[-1]
+    assert "RAG" in explanation
+    chat, code = rest.split(f'<a id="{old_id}"', 1)
+    (calendar,) = re.findall(r"```text\n(.*?)\n```", chat, re.S)
     calendar = " ".join(calendar.split())
-    for term in (wed, an, "10", "11", draft, simulated):
+    for term in (wed, an, "10", "11", confirmed, simulated, tools):
         assert term.casefold() in calendar.casefold()
+    assert "02-prompt-engineering" in chat
+    assert "practice-1-local" in code and "practice-1-cloud" in code
     project = rest.split("### ", 1)[1].split("Capstone", 1)[1].split("\n### ", 1)[0]
     (summary,) = re.findall(r"```text\n(.*?)\n```", project, re.S)
     assert an in summary and wed in " ".join(summary.split())
