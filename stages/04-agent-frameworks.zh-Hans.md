@@ -2,11 +2,11 @@
 
 > [繁體中文](./04-agent-frameworks.md) | **简体中文** | [English](./04-agent-frameworks.en.md)
 
-“帮我写一段台北旅游简介，先给我看，等我同意再发布。”
+在 Stage 3，你让助手查了台北的天气。现在，请它写一篇台北旅游简介。
 
-Stage 3 的助手会查天气了。现在请它写一段简介。数据够了，还要再查吗？你还没同意，程序该停在哪里？
+假设景点的地址查到了，开放时间却还没查到。助手该继续找，还是可以动笔了？写完后，谁能决定要不要发布？
 
-先画出流程，就能看出哪些步骤交给模型判断，哪些规则要由程序守住。
+先把步骤画出来。助手可以判断还缺哪些信息，程序则要等你同意才能发布。
 
 <!-- freshness: canonical=stages/04-agent-frameworks.md; verified_on=2026-12-16; scope=frameworks,releases,maintenance,licenses,security; max_age_days=90 -->
 
@@ -68,7 +68,7 @@ Stage 3 的一次来回是 `model → tool call → execute → tool result → 
 
 ## 🚪 进入条件
 
-做完 Stage 3 练习 1–3，能解释一次成功查询和一次被拦下的请求，就可以开始。练习 4–6 可以回头补。看得懂 `async` 和 `await` 会有帮助，第一题还用不到。
+做完 Stage 3 练习 1–3，能说明为什么一次查得到、另一次被拦下，就可以开始。练习 4–6 选做。第一题用不到 `async` 和 `await`，等程序需要一边等数据、一边做别的事再学。
 
 <details markdown="1">
 <summary>⏱ 展开时间、环境与预算</summary>
@@ -156,7 +156,7 @@ Stage 3 的一次来回是 `model → tool call → execute → tool result → 
 - Sequential／Supervisor–Worker：[LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) 可以把 node、edge、state 与 checkpoint 明确画出。
 - Parallel：适合彼此独立的研究方向；若工作共享大量 context 或紧密依赖，分开反而会丢失信息。
 - Debate／Society：可延伸阅读 [AutoGen paper](https://arxiv.org/abs/2308.08155)、[CAMEL](https://arxiv.org/abs/2303.17760)、[ChatDev](https://arxiv.org/abs/2307.07924) 与 [Generative Agents](https://arxiv.org/abs/2304.03442)。论文证明一种设计能被研究，不代表它是你的 production 默认方案。
-- Claude Code subagent 是 runtime 内置的另一条路：用配置文件隔离 context 与工具，不必自己写 Python orchestration。完整比较留在 [Stage 5.5](05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能)。
+- 如果只想请另一个助手查开放时间，可以用 Claude Code 的子智能体（Subagent）。用配置文件指定它能用的工具，让它在自己的对话里查资料，不用自己写 Python 程序来分配任务。见 [Stage 5.5](05-claude-code-ecosystem.zh-Hans.md#track-b-start)。
 
 </details>
 
@@ -287,7 +287,9 @@ py -3.11 -m venv .venv
 
 </details>
 
-## 🎒 推荐小项目：有人先检查的研究摘要流程
+<a id="-推荐小项目有人先检查的研究摘要流程"></a>
+
+## 🎒 推荐小项目：写一篇台北旅游简介，确认后再发布
 
 用示例数据做一份台北简介，附上信息来源。先让一个助手完成，再试着把查数据和写稿分给两个助手。你能核对每一句话的来源吗？
 
@@ -347,14 +349,14 @@ py -3.11 -m venv .venv
 ## ✅ 进 Stage 5 前的自我检查
 
 - [ ] 我能分清 Agent Loop、Agent framework、Workflow Graph 与 Multi-Agent，不把它们当同一件事。
-- [ ] 我会先用最简单方案，只有看到可量化证据才增加 Agent。
-- [ ] 我能说明 State、Checkpoint、Handoff 与 HITL 各自保存或控制什么。
+- [ ] 我能用同一份简介比较一个助手和两个助手的成果，说明分工有没有帮上忙。
+- [ ] 我知道要记下哪些数据（State）、在哪里存进度（Checkpoint）、交给谁（Handoff），以及何时请人决定（HITL）。
 - [ ] 我跑过五题的离线测试，并完成至少一条 Ollama Path A。
-- [ ] 我知道 CodeAct 要隔离执行，type-safe output 也仍需检查内容。
+- [ ] 我知道 CodeAct 产生的程序要隔离运行。就算输出类型正确，景点的开放时间也可能写错。
 
 如果还分不清哪一步该由谁决定，回看上面的选择图就好，不用重读 19 行对比表。
 
-写旅游简介时，可以请另一个助手查景点的开放时间。走开发路线（Track B），接着读 [Stage 5 — Claude Code Ecosystem](05-claude-code-ecosystem.zh-Hans.md) 的 [5.5](05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能) 到 5.7，试试怎么分工。想把助手接入程序，再读 5.8。
+想一边写简介，一边请另一个助手查景点的开放时间？走开发路线（Track B），到 [Stage 5](05-claude-code-ecosystem.zh-Hans.md) 的 [5.5](05-claude-code-ecosystem.zh-Hans.md#track-b-start) 试试，接着读到 5.7。想把助手接入程序再读 5.8。
 
 <details markdown="1">
 <summary>💡 展开疑难排解与后续路由</summary>

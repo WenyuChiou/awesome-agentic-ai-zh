@@ -6,13 +6,13 @@
 
 <a id="stage-6--rag-and-memory-find-the-source-first-then-remember-what-matters"></a>
 
-The Taipei guide from Stage 5 has hundreds of entries. Imagine asking about a fictional museum. “When does Starlight Museum open on Tuesday?”
+Your Taipei guide has hundreds of sources. How do you find one detail? Try a fictional venue. “When does Starlight Museum open on Tuesday?”
 
-Here’s the notice the assistant finds. “Closed Mondays. Open from 9 a.m. Tuesday through Sunday.” It answers, “9 a.m. on Tuesday, according to the museum’s opening hours notice.”
+The notice says “Closed Mondays. Open from 9 a.m. Tuesday through Sunday.” The assistant answers “9 a.m. Tuesday, per the museum notice.”
 
 Looking up information and using it to answer is called **Retrieval-Augmented Generation (RAG)**.
 
-“Next time, give me the time first, then the source.” With permission, the assistant can save and reuse this preference. That’s **Memory**. Hours can change, so always check the notice again.
+“Next time, give the time first, then the source.” With permission, **Memory** saves this preference for reuse. Hours can change. Check the notice again.
 
 <a id="the-two-context-capabilities-an-agent-needs"></a>
 <a id="-what-is-context-engineering-positioning"></a>
@@ -74,8 +74,8 @@ If the hours change, update the notice (top left). RAG retrieves it (top right).
 
 ## 🚪 Entry requirements and reading paths
 
-- **New here?** Start at [Exercise 1](#stage6-practice). By Exercise 4 you’ll check an answer against its source.
-- **Want to save a preference?** Try [Exercise 5](#stage6-memory). For search alone, skip to the [self-check](#stage6-check).
+- **Search.** Try [Exercises 1–4](#stage6-practice). Check the answer against the handbook.
+- **[Museum project](#stage6-museum).** Check hours and prices. [Check your work](#stage6-check). To save a preference, try [Exercise 5](#stage6-memory).
 
 <details markdown="1">
 <summary>Time, environment, cost, and data safety</summary>
@@ -187,13 +187,15 @@ python starter.py
 
 The demo saves “I live in Taipei and I prefer Python over JavaScript.” Check `recalled` for this preference. Other messages aren’t saved automatically. See [Exercise 5](../examples/stage-6/05-long-term-memory/README.en.md) for the restart test. Optional Claude usage is billed.
 
+<a id="stage6-museum"></a>
+
 ### Recommended mini-project: an assistant that retrieves and remembers
 
 Use 3–5 short documents you have permission to use. Include Starlight Museum’s opening hours but no ticket prices.
 
-1. Ask “When does Starlight Museum open on Tuesday?” Request the time, notice title and exact line.
+1. Search by keyword. Ask “When does Starlight Museum open on Tuesday?” Get the time, title and exact quote.
 2. Ask “How much is a ticket?” The assistant should say it can’t find a price.
-3. Change search methods. Repeat both questions. Did each method find the notice? Did the assistant guess a price?
+3. Repeat both questions using similarity (Exercise 1). Save both sets of passages and answers. Which found the notice? Did either invent a price?
 
 **Optional memory project.** Have the assistant ask “Next time, should I give you the time before the source?” Save the preference only with permission. Add controls to view, edit and delete it yourself. Restart to check it’s there. Delete it and restart again to check it’s gone.
 
@@ -315,4 +317,4 @@ Exercise 2 uses **Chroma**. What else could you try?
 - [ ] I compared two search methods on the same questions.
 - [ ] If I added memory, I verified that only approved information is saved and users can view, edit and delete it.
 
-It worked today. Will it still work after a code change? Take those questions to [Stage 7 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable](07-multi-agent-production.en.md).
+Will both still pass after a code change? Bring both runs to [Stage 7 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable](07-multi-agent-production.en.md).

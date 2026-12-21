@@ -45,14 +45,14 @@ Reading the text was enough both times. **What if the site only shows times afte
 ## 🚪 Entry requirements
 
 - **Using an assistant (Track A)?** You checked the handout link in [A3](../tracks/cli/A3-cli-production.en.md). Now check a page. Read the key terms, then use the [four safety checks](#s8-checks) before [Exercise 1](#s8-read).
-- **Building an assistant (Track B)?** In [Stage 7](07-multi-agent-production.en.md) you checked for approval before sending a summary. Apply the same idea before a click. Read Exercise 1 and try [Exercise 2](#s8-decide). [Stage 7.5](./07.5-advanced-agentic-concepts.en.md) is optional.
+- **Building an assistant (Track B)?** Sending a summary required approval in [Stage 7](07-multi-agent-production.en.md). Can it click “Register” on its own? Read the limits in Exercise 1. Run [Exercise 2](#s8-decide) offline with Python 3.10 or later. [Stage 7.5](./07.5-advanced-agentic-concepts.en.md) is optional.
 
-**Only have chat?** Try both prompts above and read the examples. Save the browser test for a tool that can enforce limits. Exercises 3 and 4 are optional.
+**Chat only?** Try both prompts above, then read the examples. Test a live page once your tool can enforce limits. Exercises 3 and 4 are optional.
 
 <details markdown="1">
 <summary>Time and environment</summary>
 
-Allow 45–90 minutes for the basics and Exercise 1. Exercise 2 runs offline with Python 3.10 or later. Allow another half day to build controls or set up an isolated environment.
+Allow 45–90 minutes for the basics and Exercise 1. Allow another half day to build controls or set up an isolated environment.
 
 How does an assistant use a tool? [Stage 3](03-tool-use-and-hello-agent.en.md) shows how a model asks for an action, a program runs it and the model gets the result.
 
@@ -496,9 +496,9 @@ For speech, start with the first two links. For an example of how a model contro
 - [ ] I can explain why checking the time doesn’t allow registration.
 - [ ] I know when to say “Time not listed”.
 - [ ] I can name the tool, allowed actions and stopping point.
-- [ ] **Browser test** I checked `Example Domain` against the address, screenshot and log. I mark a skipped run “Not tested” and missing evidence “Unverified”.
+- [ ] **Browser test** If skipped, mark “Not tested”. Otherwise check `Example Domain` against the URL, screenshot and log. Mark incomplete evidence “Unverified”.
 - [ ] **For builders** I can explain `ALLOW`, `ASK` and `BLOCK` and ran Exercise 2.
-- [ ] I can check whether two OSWorld scores used the same tasks, scoring rules, step limit and harness.
+- [ ] **When comparing OSWorld scores**, I check the tasks, scoring rules, step limit and harness.
 
 Pick a task. Write down what the assistant may do, when it should stop and how you’ll check the result. Take those three notes to the [Capstone](../CAPSTONE.en.md) or choose a path below.
 

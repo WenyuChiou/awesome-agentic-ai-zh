@@ -4,25 +4,23 @@
 
 <!-- freshness: canonical=stages/07-multi-agent-production.md; verified_on=2026-12-16; scope=evals,observability,human-approval,persistence,recovery,orchestration,resources; max_age_days=90 -->
 
-You ask an AI assistant to check three sources, write a summary and wait for your approval before sending it. The program stops just before it sends the summary. What happens when you restart it?
+Ask about Starlight Museum again. To pass both questions, the assistant must say it opens at 9 a.m. on Tuesdays and the notice gives no ticket price.
 
 ## 🎯 What This Stage Does (Start Here)
 
-Even a small team needs to test the assistant, see what it did, stop it when necessary and **resume** interrupted work. That’s what **Agent Production Engineering** covers.
+Now ask it to email a summary to a colleague. It checks three sources and waits for your approval. If it stops and restarts, could it send the email twice?
 
-We’ll use that summary throughout the chapter. You’ll check which sources the assistant used, who approved the summary and whether a retry could send it twice.
-
-Work through these checks before sharing the assistant.
+Check the sources, approval and delivery records. **Agent Production Engineering** lets you test, observe, stop and **resume** the work.
 
 > **Define success → record each step → require approval for risky actions → verify that interrupted work can resume → share the assistant**
 
-Start with one Agent and check that it can do the job reliably. Consider adding another only when the work can be split up or needs an independent check.
+Start with one Agent. Add another to split the work or check it independently.
 
 <details markdown="1">
 <summary>⏱ Expand: time, environment, cost, and safety notes</summary>
 
 - Split this stage into several short practice sessions. You do not need to finish it at once.
-- You need Python and Git. The deployment exercise also uses Docker.
+- You need Python and Git. Install Docker only to try deploying in a container in Exercise 4.
 - Run the tests that need no API key first. Set a small budget before calling a paid model.
 - A work record may contain prompts, tool inputs, and model answers. Do not send passwords, personal data, or customer data directly to a tracing service.
 - Another Agent usually adds another model call, more latency, and more debugging. Do not assume Multi-Agent is automatically faster or more accurate.
@@ -42,10 +40,8 @@ Start with one Agent and check that it can do the job reliably. Consider adding 
 
 ## 📌 Learning Goals
 
-After this stage, you can:
-
 1. Explain where the assistant runs, when it should retry a step and how it chooses what to do next.
-2. Turn real failures into checks you can run again instead of trusting one pretty answer.
+2. Save failures as tests you can run again.
 3. Find every step, error, time, and cost from one task.
 4. Stop before risky actions and continue from the right saved point.
 5. Use the same evidence to decide whether the system is ready for other people.
@@ -86,17 +82,15 @@ Find the problem you want to solve in the left column. Read across the row to se
 </table>
 </div>
 
-A **Prompt** is the instruction and material you give the model. **Context** is the information needed for this step. They still matter; this chapter adds execution, checking, and recovery around them.
+The **Prompt** gives the model instructions and material. **Context** is what it needs for this step.
 
 ## 🚪 Entry Conditions
-
-You should have completed at least:
 
 - [Stage 4](04-agent-frameworks.en.md): know what Agents, Tools, and Workflows are.
 - [Stage 5](05-claude-code-ecosystem.en.md): have seen tool permissions, Subagents, and development workflows.
 - [Stage 6](06-memory-rag.en.md): know that Context, RAG, and Memory are different.
 
-You can start even if Docker is new to you. Do the four core exercises first and learn Docker for Core Exercise 4.
+Start with the four core exercises. Docker is optional in Exercise 4.
 
 ## 📚 Required Reading
 
@@ -339,11 +333,11 @@ Build cases from real failures first: for each error, keep a de-identified input
 
 ## 🛠 Hands-on Exercises
 
-On Windows, use Git Bash. Run the four blocks in order from inside this Git repository. The tests use simulated data and need no API key. Exercises 2 and 4 each create a Python virtual environment (`.venv`).
+Run the four blocks in order from the project. Use Git Bash on Windows. Tests use simulated data and need no API key. Exercises 2 and 4 each create a virtual environment (`.venv`).
 
 ### Core Exercise 1: Eval
 
-**Result:** fixed cases and rules reveal which behavior regressed.
+**Result:** compare old and new scores to spot a regression.
 
 ```bash
 cd "$(git rev-parse --show-toplevel)"
@@ -351,9 +345,11 @@ cd examples/stage-7/02-eval
 python test.py
 ```
 
+Search `test.py` for `def test_baseline_reports`. Compare the two `case_pass_rates` entries in that test. Which case went from 1 in the old scores (`baseline`) to 0 in the new ones (`report`)?
+
 ### Core Exercise 2: Observability
 
-**Result:** see the steps, latency, tokens, and errors in one run.
+**Result:** open `test.py` and find `req_1`. How long did the step take? How many input and output tokens did it use? Find `ValueError` to see how errors are recorded.
 
 ```bash
 cd "$(git rev-parse --show-toplevel)"
@@ -366,7 +362,7 @@ py=.venv/bin/python
 
 ### Core Exercise 3: Approval, Checkpoint, and Recovery
 
-**Result:** This exercise simulates publishing a draft. Reject it and the log stays empty. Approve it and the log gets one entry. Stop and resume the run, and there is still just one entry. Look for `8/8 passed` to confirm all eight checks passed. [Safety guide](../resources/agent-security.en.md)
+**Result:** simulate publishing a draft. Rejection blocks publication. With approval, the draft goes out only once, even after a restart. Look for `8/8 passed` to confirm all eight checks passed. [Safety guide](../resources/agent-security.en.md)
 
 ```bash
 cd "$(git rev-parse --show-toplevel)"
@@ -376,7 +372,7 @@ python test.py
 
 ### Core Exercise 4: Deploy
 
-**Result:** wrap an Agent in an API with `/health` and `/chat`, then test its error states.
+**Result:** test `/health` and `/chat`. Find `503` in `test.py` to see how the program responds when the upstream service is unavailable.
 
 ```bash
 cd "$(git rev-parse --show-toplevel)"
@@ -522,12 +518,12 @@ Choose by purpose. These ratings are separate from GitHub stars. Try OpenAI Resp
 
 ## ✅ Self-Check After Stage 7
 
-- [ ] I can distinguish Outcome and Trajectory and use both to check the same case.
-- [ ] I have fixed Eval cases built from real failures instead of one attractive output.
+- [ ] I can verify that the recipient got one email (Outcome) and that someone approved it before sending (Trajectory).
+- [ ] I saved real failures as repeatable Eval cases.
 - [ ] I can find the trace, error, latency, and token count for one run.
 - [ ] Risky tools have only the permissions they need. In Exercise 3, I simulate two attempts without human approval. Both stop (fail closed) and neither logs a publication.
 - [ ] After approval, I can resume from a checkpoint twice with the same idempotency key and see just one publication in the log.
-- [ ] I can show an execution receipt and explain when to stop, recover, or roll back.
+- [ ] I can show an execution receipt and explain when to stop, recover or roll back.
 - [ ] I can distinguish OpenRouter, an Agent runtime, and a Multi-Agent platform in one sentence, and I know a single Agent is the default.
 
-Once you can do the self-checks, pick your next step. To have your agent operate a webpage, go to [Stage 8 — Agent Interfaces](08-agent-interfaces.en.md). If the same mistake keeps coming back and you want to try a fix, take the optional [Stage 7.5 — Advanced Agentic Choices](07.5-advanced-agentic-concepts.en.md).
+To work with webpages, go to [Stage 8 — Agent Interfaces](08-agent-interfaces.en.md). If summaries keep losing links, try the optional [Stage 7.5 — Advanced Agentic Choices](07.5-advanced-agentic-concepts.en.md) first.

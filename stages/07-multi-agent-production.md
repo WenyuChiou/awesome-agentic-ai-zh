@@ -4,25 +4,23 @@
 
 <!-- freshness: canonical=stages/07-multi-agent-production.md; verified_on=2026-12-16; scope=evals,observability,human-approval,persistence,recovery,orchestration,resources; max_age_days=90 -->
 
-AI 助手查了三個來源，寫好摘要等你核准。送出前程式突然中斷，重開後會怎樣？
+再問一次星光館的開館時間和票價。助手答「週二上午 9 點開，公告沒寫票價」，才算兩題都對。
 
 ## 🎯 這一關在做什麼（先定位）
 
-哪怕只有幾個人用，也要讓助手可測、可看、可停、可恢復。這稱為 **Agent Production Engineering（Agent 上線工程）**。
+想把摘要寄給同事呢？助手查了三個來源，等你核准才寄。程式突然中斷，重跑會寄兩次嗎？
 
-你會核對來源和核准紀錄，確認重試時不會重複寄出摘要。
-
-先記住上線順序。
+核對來源、核准和寄送紀錄，讓助手可測、可看、可停、可恢復。這稱為 **Agent Production Engineering（Agent 上線工程）**。
 
 > **訂出成功標準 → 記錄步驟 → 高風險動作先請人核准 → 測試中斷後能否繼續 → 交給別人使用**
 
-先讓一個 Agent 穩定完成任務。需要分工或獨立檢查時，再增加 Agent。
+先用一個 Agent。需要分工或獨立檢查時再加。
 
 <details markdown="1">
 <summary>⏱ 展開：時間、環境、費用與安全提醒</summary>
 
 - 建議分成數次短練習，不必一次做完。
-- 需要 Python、Git；部署練習另需 Docker。
+- 需要 Python 和 Git。練習 4 想試容器部署，再安裝 Docker。
 - 每個練習都先跑不需 API 金鑰的測試。要呼叫付費模型時，先設小額預算。
 - 做事紀錄可能包含提示、工具輸入與模型回答。不要把密碼、個資或客戶資料直接送進追蹤平台。
 - 多一個 Agent 通常就多一份模型呼叫、延遲與除錯工作。不要假設多 Agent 一定比較快或比較準。
@@ -42,10 +40,8 @@ AI 助手查了三個來源，寫好摘要等你核准。送出前程式突然�
 
 ## 📌 學習目標
 
-完成本章後，你能：
-
 1. 說明助手在哪裡工作、何時重試，以及怎麼決定下一步。
-2. 把真實失敗寫成可重跑的測試，不只看一次漂亮回答。
+2. 把答錯的題目留著，改完再測。
 3. 找到一次任務裡的每一步、錯誤、時間與成本。
 4. 讓高風險動作先停下問人，並能從正確位置繼續。
 5. 用同一組證據判斷系統能不能交給別人使用。
@@ -86,17 +82,15 @@ AI 助手查了三個來源，寫好摘要等你核准。送出前程式突然�
 </table>
 </div>
 
-**Prompt（提示）** 是你交給模型的指令與材料。**Context（上下文）** 是這一步需要看的資料。它們仍然重要；本章是在外面補上執行、檢查和復原的系統。
+**Prompt（提示）** 是你給模型的指令和材料。**Context（上下文）** 是這一步用得到的資訊。
 
 ## 🚪 進入條件
-
-你至少應該完成：
 
 - [Stage 4](04-agent-frameworks.md)：知道 Agent、Tool 與 Workflow 是什麼。
 - [Stage 5](05-claude-code-ecosystem.md)：看過工具權限、Subagent 與開發流程。
 - [Stage 6](06-memory-rag.md)：知道 Context、RAG 與 Memory 不一樣。
 
-Docker 還不熟也可以開始；先做四個核心練習，再為核心練習 4 補 Docker。
+先做四個核心練習。練習 4 的 Docker 部分選做。
 
 ## 📚 必修閱讀
 
@@ -343,11 +337,11 @@ Anthropic 的 [Agent Eval 指南](https://www.anthropic.com/engineering/demystif
 
 ## 🛠 動手練習
 
-Windows 請用 Git Bash。在教材的 Git 專案裡依序貼上四段指令。測試用模擬資料，不用 API 金鑰。第 2、4 題各建一個 Python 虛擬環境（`.venv`）。
+在專案裡依序跑四段指令。Windows 用 Git Bash。模擬測試免 API 金鑰。第 2、4 題各建一個虛擬環境（`.venv`）。
 
 ### 核心練習 1：Eval
 
-**成果：** 用固定案例與規則檢查 Agent，看到哪一題退步。
+**成果：** 比較新舊分數，找出退步的題目。
 
 ```bash
 cd "$(git rev-parse --show-toplevel)"
@@ -355,9 +349,11 @@ cd examples/stage-7/02-eval
 python test.py
 ```
 
+在 `test.py` 搜尋 `def test_baseline_reports`。看兩組 `case_pass_rates`，哪題從舊版（`baseline`）的 1 掉到新版（`report`）的 0？
+
 ### 核心練習 2：Observability
 
-**成果：** 看到一次執行的步驟、延遲、token 與錯誤。
+**成果：** 打開 `test.py`，找 `req_1`。這一步花了多久？輸入、輸出各用了多少 token？再找 `ValueError` 看錯誤紀錄。
 
 ```bash
 cd "$(git rev-parse --show-toplevel)"
@@ -370,7 +366,7 @@ py=.venv/bin/python
 
 ### 核心練習 3：Approval、Checkpoint 與 Recovery
 
-**成果：** 這題模擬發布草稿。你拒絕，就沒有發布紀錄。你核准，才會留下 1 筆。中途停掉再繼續，仍然只有 1 筆。看到 `8/8 passed`，表示八項檢查都通過。 [安全入門](../resources/agent-security.md)
+**成果：** 模擬發布草稿。拒絕就不發布。核准後，即使中斷再繼續，也只發布一次。`8/8 passed` 代表八項檢查都通過。 [安全入門](../resources/agent-security.md)
 
 ```bash
 cd "$(git rev-parse --show-toplevel)"
@@ -380,7 +376,7 @@ python test.py
 
 ### 核心練習 4：Deploy
 
-**成果：** 把 Agent 包成有 `/health` 與 `/chat` 的 API，再用測試確認錯誤狀態。
+**成果：** 測試 `/health` 和 `/chat`。在 `test.py` 找 `503`，看上游服務中斷時的回應。
 
 ```bash
 cd "$(git rev-parse --show-toplevel)"
@@ -526,12 +522,12 @@ python test.py
 
 ## ✅ Stage 7 之後的自我檢查
 
-- [ ] 我能分清 Outcome 與 Trajectory，並用兩者檢查同一個 case。
-- [ ] 我有從真實失敗建立的固定 Eval cases，不只看一次漂亮輸出。
+- [ ] 我會查收件者是否只收到一封摘要（Outcome），也會查寄出前有沒有核准（Trajectory）。
+- [ ] 我把出錯的例子留作評測題。
 - [ ] 我能找到一次執行的 trace、錯誤、延遲與 token。
 - [ ] 高風險工具只有必要權限。在練習 3 模擬發布兩次，未經人工核准，兩次都會停下（fail closed），沒有發布紀錄。
 - [ ] 核准後，我能從 checkpoint 接續執行。用同一個重試識別碼（idempotency key）執行兩次，只有一筆發布紀錄。
-- [ ] 我能展示 execution receipt，並說明何時停止、復原或 rollback。
+- [ ] 我能拿出執行紀錄（execution receipt），解釋何時停止、復原或回到舊版。
 - [ ] 我能用一句話分清 OpenRouter、Agent runtime 與多 Agent 平台，也知道單一 Agent 是預設選擇。
 
-完成自我檢查後，想讓 Agent 操作網頁，就接著讀 [Stage 8 — Agent 操作介面](08-agent-interfaces.md)。如果同一個錯誤反覆出現，想試著修正，可以先看選讀的 [Stage 7.5 — 進階 Agentic 選擇](07.5-advanced-agentic-concepts.md)。
+要操作網頁，接著讀 [Stage 8 — Agent 操作介面](08-agent-interfaces.md)。摘要常漏連結？先讀選修的 [Stage 7.5 — 進階 Agentic 選擇](07.5-advanced-agentic-concepts.md)。

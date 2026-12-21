@@ -2,9 +2,9 @@
 
 🌐 **English** | [繁體中文](03-tool-use-and-hello-agent.md) | [简体中文](03-tool-use-and-hello-agent.zh-Hans.md)
 
-“What’s the temperature in Taipei right now?” You can ask a personal assistant with a weather tool. If you were building that assistant, where would it get the temperature?
+“How warm is it in Taipei right now?” Where can the model look if it has no current reading?
 
-In Stage 2, you learned to spot missing information. Here the model asks your program to look it up. Your program checks the city and unit, runs the tool, and returns the result so the model can answer. That’s **tool use**.
+The model asks your program to look up the temperature. The program checks the city and unit, calls the weather tool, then passes the result back to the model for its answer. That’s **Tool Use**.
 
 **This tool always returns 26°C** so you can check the answer. For the current temperature, you’d need a live weather source.
 
@@ -16,11 +16,11 @@ In Stage 2, you learned to spot missing information. Here the model asks your pr
 - Write a weather tool and reject requests with no city.
 - Let the assistant check again, with a cap on how many steps it can take.
 - Tell when the model needs new facts and when it can just format the facts you have.
-- Compare two tool descriptions or models on the same questions.
+- Optional practice — compare two tool descriptions or two models on the same questions.
 
 ## 🚪 Entry Conditions
 
-After [Stage 2](02-prompt-engineering.en.md), you’re ready if you recognize Python functions and dictionaries (`dict`).
+After [Stage 2](02-prompt-engineering.en.md), follow the Taipei example. You’ll need Python functions and dictionaries (`dict`) when you write the tool. New to Python? Try [your first Python program](../resources/first-python.en.md).
 
 Need the project files? On [GitHub](https://github.com/WenyuChiou/awesome-agentic-ai-zh), choose **Code → Download ZIP** and unzip the file. [Install uv and Python 3.12](../resources/setup-guide.en.md#install-python), then [activate the project’s virtual environment](../resources/setup-guide.en.md#stage-3). Run `python` and `python -m pip` in that same terminal throughout this chapter.
 
@@ -160,7 +160,7 @@ These terms describe different ways to solve problems, not the only test for whe
 
 ## 🛠 Hands-on Exercises
 
-Start with Exercises 1–3. Call a tool, choose between tools, then decide when to stop. Exercises 4–6 cover longer tasks, errors and clearer tool descriptions.
+In **Exercises 1–3**, make one call, choose a tool, then stop at the right time. **Exercises 4–6 are optional.** Try a multi-step lookup, handle errors and rewrite a tool description.
 
 **Track A and Track B describe what you want to learn.** The paths in each exercise tell you where the model runs. On Track B, you can build your own tools either way. Use Ollama on your computer (Path A) or the Anthropic API in the cloud (Path B).
 
@@ -565,10 +565,10 @@ Read the five-star official guides and complete Exercises 1–3. Then pick an ex
 
 ## ✅ Self-Check Before Stage 4
 
-- [ ] I can explain `schema → call → execute → result → answer` in my own words.
+- [ ] I can explain schema → call → execute → result → answer using Taipei. Who makes the request? Who gets the 26°C reading?
 - [ ] I can distinguish Tool Call, Tool Result, and Structured Output.
-- [ ] My program checks the arguments before running a tool, runs only tools on the allowlist, and stops when it reaches `MAX_STEPS`.
+- [ ] My program checks arguments, runs only tools on the allowlist and stops at the step limit (`MAX_STEPS`).
 - [ ] I completed Exercises 1–3 and saw at least one successful lookup and one example of how the program handles an error.
-- [ ] I compared models or schemas using the same questions and scoring rules, then recorded each score.
+- [ ] **Optional, Exercises 4 or 6** — I recorded the scores for each model or tool schema using the same questions and scoring rules.
 
 Can you explain where 26°C came from and which request was blocked? Continue to [Stage 4 — Workflow Graphs & Agent Frameworks](04-agent-frameworks.en.md). You’ll look up facts about Taipei, draft a short guide, and wait for approval before publishing.

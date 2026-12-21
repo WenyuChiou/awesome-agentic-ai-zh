@@ -1349,14 +1349,14 @@ pages:
           anchor: 练习-5类型安全-agent
       mini-project:
         zh-TW:
-          heading: "🎒 推薦小專案：有人先檢查的研究摘要流程"
-          anchor: -推薦小專案有人先檢查的研究摘要流程
+          heading: "🎒 推薦小專案：寫一篇台北旅遊簡介，確認後再發布"
+          anchor: -推薦小專案寫一篇台北旅遊簡介確認後再發布
         en:
-          heading: "🎒 Recommended Mini-Project: A Human-Checked Research-Summary Workflow"
-          anchor: -recommended-mini-project-a-human-checked-research-summary-workflow
+          heading: "🎒 Recommended mini-project: A Taipei travel guide with approval before publication"
+          anchor: -recommended-mini-project-a-taipei-travel-guide-with-approval-before-publication
         zh-Hans:
-          heading: "🎒 推荐小项目：有人先检查的研究摘要流程"
-          anchor: -推荐小项目有人先检查的研究摘要流程
+          heading: "🎒 推荐小项目：写一篇台北旅游简介，确认后再发布"
+          anchor: -推荐小项目写一篇台北旅游简介确认后再发布
       projects:
         zh-TW:
           heading: "🎯 精選 Projects"
@@ -1394,7 +1394,7 @@ pages:
           en: {term: Framework, label: Framework}
           zh-Hans: {term: Framework, label: "Framework（框架）"}
         - id: agent
-          zh-TW: {term: Agent, label: "Agent（代理程式）"}
+          zh-TW: {term: Agent, label: "Agent（代理人）"}
           en: {term: Agent, label: Agent}
           zh-Hans: {term: Agent, label: "Agent（智能体）"}
         - id: orchestration
