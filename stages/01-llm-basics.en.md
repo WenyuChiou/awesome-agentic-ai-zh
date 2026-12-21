@@ -1129,7 +1129,7 @@ A **Typed Decision Model** works with predefined answers. Which team should hand
   </tbody>
   <tbody data-field="limits">
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Limits</th><td>Thinking is always on. <code>reasoning_effort</code> supports <code>low</code>/<code>high</code>/<code>max</code>, default <code>max</code>. Preserve complete assistant messages in tool conversations.</td></tr>
-    <tr><td>K2.5 is deprecated. New accounts cannot use K2.6 or K2.7 Code, including the high-speed variants. Retirement is planned for late December 2026.</td></tr>
+    <tr><td>K2.5 is deprecated. New accounts cannot use K2.6 or K2.7 Code, including the high-speed variants. Planned retirement month: 2026-12 (end of month).</td></tr>
   </tbody>
   <tbody data-field="sources">
     <tr><th scope="row">Official source</th><td><a href="https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart">K3.1 Pro guide</a> · <a href="https://platform.kimi.ai/docs/models">Models and migration</a> · <a href="https://platform.kimi.ai/">International API pricing</a> · <a href="https://platform.kimi.ai/docs/pricing/chat">Billing guide</a> · <a href="https://platform.kimi.ai/docs/guide/context-caching">Cache billing</a></td></tr>

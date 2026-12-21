@@ -1478,7 +1478,14 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
   block-size: 24px;
   inline-size: 24px;
 }
-.md-typeset .agent-examples td:first-child span[lang="en"] {
+/* GitHub gets one readable column. The docs site pairs the role with its task. */
+.md-typeset .agent-examples td > br { display: none; }
+.md-typeset .agent-examples .agent-product { gap: 0; }
+.md-typeset .agent-examples .agent-task { font-weight: 400; }
+.md-typeset .agent-examples .product-break { display: none; }
+.md-typeset .agent-examples .product-break + a { margin-inline-start: .7em; }
+.md-typeset .agent-examples .agent-role span[lang="en"] {
+  display: block;
   color: var(--md-default-fg-color--light);
   font-size: .9em;
   font-weight: 500;
@@ -1490,7 +1497,12 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
     display: table;
     table-layout: fixed;
   }
-  .md-typeset .agent-examples thead th:first-child { width: 36%; }
+  .md-typeset .agent-examples table:not([class]) td {
+    display: grid;
+    grid-template-columns: 34% minmax(0, 1fr);
+    gap: 1em;
+    align-items: center;
+  }
   .md-typeset .reader-model-picker thead th:first-child { width: 24%; }
 }
 .md-typeset .reader-model-picker table:not([class]) td {
@@ -1810,6 +1822,7 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
     display: block; min-inline-size: 0; border: 0; padding: .35em .5em;
   }
   .md-typeset .reader-table-picker td:first-child { font-weight: 600; }
+  .md-typeset .agent-examples .agent-role { display: block; }
 }
 
 /* README references keep their real fields; no invented rating or limits column. */

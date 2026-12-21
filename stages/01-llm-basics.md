@@ -1242,7 +1242,7 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
   <tbody data-field="status">
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">狀態</th><td>5 Nano 和 5 Flash 的 API 是公開預覽版（Preview），權重可下載。</td></tr>
     <tr><td>Large 4 可透過 Mistral API 使用。權重已於 2026-10-29 釋出。Small 4 正式可用。</td></tr>
-    <tr><td>Large 3 和 Medium 3.5（<code>mistral-medium-3-5-26-04</code>）已於 2026-10-31 棄用。新專案建議用 Large 4。</td></tr>
+    <tr><td>Large 3 和 Medium 3.5（<code>mistral-medium-3-5-26-04</code>）已棄用（2026-10-31）。新專案建議用 Large 4。</td></tr>
   </tbody>
   <tbody data-field="context">
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Context</th><td>5 Nano 和 5 Flash 共用同一規格。上下文 1M，最多輸出 256K。</td></tr>

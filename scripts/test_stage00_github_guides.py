@@ -134,6 +134,10 @@ def test_agent_examples_pair_roles_with_products_before_model_details(suffix):
         "Business Workflow Agent": ("Salesforce Agentforce",),
     }.items():
         row = next(line for line in examples.splitlines() if line.startswith("|") and role in line)
+        # GitHub strips site CSS. Two columns pushed the logo away from its
+        # label at a 320 px viewport. Keep each complete example in one cell.
+        assert row.count("|") == 2
+        assert 'class="agent-role"' in row and 'class="agent-task"' in row
         for product in products:
             icon = {
                 "Meta Muse": "muse.webp", "Grok Bot": "grok-bot.png",
