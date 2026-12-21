@@ -113,7 +113,7 @@
 5. [LangGraph — Workflows and agents](https://docs.langchain.com/oss/python/langgraph/workflows-agents)：分清固定 Workflow 与会自己决定下一步的 Agent。
 6. [Microsoft Agent Framework — Workflow concepts](https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/)：看 executor、edge、event 与 state 怎么组成 Workflow Graph。
 7. [OpenAI — Harness engineering](https://openai.com/index/harness-engineering/)：看环境、回馈回路与机器规则如何帮 Agent 稳定工作。
-8. [OpenTelemetry — GenAI semantic conventions](https://github.com/open-telemetry/semantic-conventions-genai)：认识可携的追踪字段；规格仍在演进，不要假设所有平台都完整支持。
+8. [OpenTelemetry — Traces](https://opentelemetry.io/docs/concepts/signals/traces/) 看一封邮件从查资料到发送，哪些步骤要留下记录。不同工具记录的字段可能不同。
 
 </details>
 
@@ -134,9 +134,9 @@
 
 </div>
 
-看图下方的 **Eval**。**Grader** 检查两件事。摘要引用了三个来源吗（**Outcome**）？发送前有人批准吗（**Trajectory**）？每条路线都要先批准才能发送。
+摘要整理好了，能发了吗？沿着箭头走到“请人批准”。同意才发送，否则就停。图下方的 **Grader** 要核对三个来源（**Outcome**），也要查发邮件前有没有得到批准（**Trajectory**）。
 
-![Agent Harness 是工作环境，Agent Loop 是反复做与看的节奏，Workflow Graph 是带分支的路线，Eval 用 Grader 检查 Outcome 与 Trajectory](../resources/diagrams/agent-production-relationship.zh-Hans.png)
+![Agent Harness 是工作环境，Agent Loop 是反复做与看的节奏，Workflow Graph 是带分支的路线，Eval 用 Grader 检查 Outcome 与 Trajectory。同意才发送，拒绝或没回复就停。](../resources/diagrams/agent-production-relationship.zh-Hans.png)
 
 Eval 可以让 Loop 重试、让 Graph 换路，或要求 Harness 停止。把 Harness 和 Eval 放在一起，仍不会自动产生“何时重复、何时停止”的 Loop。
 
@@ -224,7 +224,7 @@ Agent Loop 负责“要不要再做一次”。Workflow Graph 负责“接下来
 
 <small>Responses Multi-agent 支持型号核查 · 2026-12-16 UTC</small>
 
-- [Google Managed Agents](https://aistudio.google.com/docs/antigravity-agent#model-selection) 的 Antigravity 是 Public Preview。`antigravity-preview-09-2026` 默认用 Gemini 4 Hydrogen。提供托管 Linux sandbox 与跨 interaction 保留的文件。也有程序运行、自定义 function 与 remote MCP。
+- [Google Managed Agents](https://aistudio.google.com/docs/antigravity-agent#model-selection) 的 Antigravity 是 Public Preview。这里说的是通过程序调用的云端助手。`antigravity-preview-09-2026` 默认用 Gemini 4 Hydrogen。助手在 Google 管理的 Linux 隔离环境工作，下一轮还能读到之前的文件。它能运行程序、调用自定义函数，也能连接远程 MCP 服务器。
 - 网络默认不限对外连接；先设 allowlist 与最小工具权限。搜索与 URL 获取不代表 GUI 浏览器控制；目前 `computer_use` 不支持。Sandbox 也不能取代本章的 Eval、批准与恢复。
 - Google 文档说明：以 managed credential ID 引用秘密。Egress proxy 注入秘密，不暴露在 sandbox。Agent 能使用所提供 credential 的完整权限范围；只授予任务需要的最小范围。
 
@@ -478,6 +478,8 @@ python test.py
 
 ## 🎯 精选 Projects（范本 / SDK / 工具 collection）
 
+助手没等批准就发了摘要。按 [Google Agent Development Kit（ADK）示例](https://adk.dev/evaluate/) 核对记录，少了哪一步？
+
 按用途选，星级不是 GitHub stars。先做好单 Agent 基准，再比较 OpenAI Responses Multi-agent 和 Google Antigravity。三星依文档教学价值，未实跑 API。
 
 <table align="center">
@@ -495,18 +497,18 @@ python test.py
     <tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">Eval／Observability</th><td><a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests">Anthropic — Develop tests and evaluations</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>建立成功标准和 grader</td><td>需要自己准备代表真实工作的案例</td></tr>
     <tr><td><a href="https://github.com/promptfoo/promptfoo">promptfoo</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>把 Eval 放进 CI</td><td>配置文件不能代替好的 rubric</td></tr>
     <tr><td><a href="https://pypi.org/project/autoevals/">AutoEvals</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>比较文本匹配规则和模型评分</td><td>MIT。部分评分器会调用模型，需查费用。</td></tr>
-    <tr><td><a href="https://github.com/open-telemetry/semantic-conventions-genai">OpenTelemetry GenAI conventions</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>学习可移植的 trace 字段</td><td>规范仍在演进，各平台支持度不同</td></tr>
+    <tr><td><a href="https://opentelemetry.io/docs/concepts/signals/traces/">OpenTelemetry · Traces</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>顺着一次请求，找出每一步的记录。</td><td>各工具支持的字段不同。</td></tr>
     <tr><td><a href="https://github.com/langfuse/langfuse">Langfuse</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>trace、Eval 和 prompt 管理</td><td>MIT 不含 ee/ 等企业目录；自行托管仍需运维和数据治理</td></tr>
     <tr><td><a href="https://github.com/Arize-ai/phoenix">Arize Phoenix</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>OpenTelemetry 和本地分析</td><td>ELv2 限制对外托管服务；先设计敏感数据遮盖</td></tr>
      <tr><td><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic — Demystifying evals for AI agents</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>一起检查 Outcome、Trajectory 与 grader</td><td>案例仍要从自己的真实工作与失败建立</td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">Harness／Sandbox／Deploy</th><td><a href="https://github.com/anthropics/claude-agent-sdk-python">Claude Agent SDK Python</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>阅读工具循环、权限和 subagent 实现</td><td>以 Claude runtime 为中心</td></tr>
-    <tr><td><a href="https://ai.google.dev/gemini-api/docs/antigravity-agent">Google Antigravity agent（官方文档）</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>已完成单 Agent 者选读：sandbox、持久文件与 code</td><td>Public Preview；网络与工具权限仍须限制，不能自动保证安全</td></tr>
+    <tr><td><a href="https://aistudio.google.com/docs/antigravity-agent">Google Antigravity（官方文档）</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>已完成单 Agent 者可看隔离环境如何保留文件。</td><td>Public Preview。仍需限制网络和工具权限。</td></tr>
     <tr><td><a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>阅读 plugin-based harness 架构</td><td>Developer preview；可能有破坏性变更</td></tr>
     <tr><td><a href="https://openai.github.io/openai-agents-python/human_in_the_loop/">OpenAI Agents SDK — Human-in-the-loop</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>暂停敏感工具、保存 RunState 并 resume</td><td>保存的 state 也可能含 context 与 runtime metadata，要按敏感资料管理</td></tr>
     <tr><td><a href="https://docs.langchain.com/oss/python/langgraph/interrupts">LangGraph — Interrupts</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>批准、checkpoint、resume 与幂等副作用</td><td>production 要使用 durable checkpointer，不能只靠记忆体</td></tr>
-    <tr><td><a href="https://github.com/sandbaseai/sandbase-harness">SandBase Harness</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>看 self-hosted runtime 怎样保存工作、接入 MCP、停下来等待人工批准，并留下 audit／replay 记录</td><td>仍是 v0.x；隔离强度取决于 local／Docker／Kubernetes／Worker backend 和部署设置，不是固定的 microVM 保证</td></tr>
+    <tr><td><a href="https://github.com/temporalio/sdk-python">Temporal Python SDK</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>找出工作流怎么等人回复，再接着做。</td><td>MIT。运行时要连上 Temporal 服务，批准规则得自己写。</td></tr>
     <tr><td><a href="https://github.com/bentoml/BentoML">BentoML</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>把应用打包成服务和容器</td><td>部署框架不会自动补齐 Eval 和 Guardrail</td></tr>
   </tbody>
   <tbody>

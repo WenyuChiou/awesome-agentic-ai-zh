@@ -329,7 +329,7 @@ GitHub stars 或其他容易漂移的指標。箭頭只能落在卡片／節點�
 
 內建圖片生成工具沒有暴露可選 model ID，因此只記錄實際使用的內建圖片生成工具，不宣稱手動指定某個模型版本。兩組圖皆以本專案既有的 `1672×941`、奶油白背景、深藍文字、亮色圓角卡、簡單代表性圖示與大留白為共同畫風。繁中先定稿，英文與簡中沿用相同格線、卡片位置、箭頭路徑與色彩角色，只替換文字。
 
-`agent-production-relationship` 只回答「Harness、Loop、Graph、Eval 各在哪裡」：Workflow Graph 是帶條件的分支路線，Harness 可以是路線中的工作環境，Harness 裡可以執行 Loop，Eval 則橫跨整套系統。三語固定同一組三分支與接線，只替換文字。Eval 區不再放「量尺／第四步」口號，改以 Outcome、Trajectory、Grader 三個實際評測元素說明它會看什麼。圖中不把四者畫成線性世代，也不宣稱 `Harness + Eval = Loop`。
+2026-12-21 · `agent-production-relationship` 改用「摘要整理好，能送出嗎？」串起四個概念。米白底、灰藍和鼠尾草綠，淡杏色標出反覆核對的 Agent Loop。Agent Harness 限制工具與權限。Workflow Graph 先查三個來源、整理、請人核准。同意才送出，拒絕或未回覆就停。下方的 Eval 分別核對 Outcome、Trajectory 和 Grader。三語以繁中圖為構圖參考，使用內建圖片生成工具，保留 1672 × 941 畫布，無損壓縮 PNG。
 
 `eval-case-anatomy` 只回答「完整 Eval Case 有哪些部分」：Input、Initial State、Success Criteria、Forbidden Actions、Optional Reference Answer、Grader 與 Case Metadata 是七個同層欄位。Input 只是完整 Eval Case 的其中一格。下方再整理 `Eval Suite → Reviewed Eval Set`，並註明 Golden／Reference Set 是需回到來源確認定義的外部名稱，不只是 input，也不等於訓練資料或 few-shot 範例。
 

@@ -206,16 +206,16 @@ Use 3–5 short documents you have permission to use. Include Starlight Museum�
 
 **Before anyone asks**, the program prepares the data. Split the documents into passages and keep the source of each. If a passage says only “open Tuesday,” you can add the museum’s name.
 
-**When a question arrives**, you can rephrase it, combine search results and put the most useful passages first. Answer using the original text as evidence and include citations.
+**At query time**, rephrase the question, combine results and rank passages. Answer with citations to the original text.
 
 - **2-step RAG** always searches first and then answers. Start here so you can tell which step went wrong.
 - **Agentic RAG** lets the assistant decide whether to search or try another wording.
-- **Hybrid RAG** combines fixed steps with those decisions. For example, always look up the notice, then let the assistant decide whether to search again if information is missing.
+- **Hybrid RAG** mixes rules with choices. Always check the notice, then let the assistant decide if it needs another search.
 - **Hybrid Search** changes how you search. It combines keyword matches with matches based on meaning.
 
 ![RAG prepares data, then retrieves candidates, organizes evidence, and answers with sources](../resources/diagrams/rag-pipeline-overview.en.png)
 
-The top row indexes the notice. Follow the bottom row to the evidence for “9 a.m. on Tuesday.” Skip dashed boxes at first.
+Top: store the notice. Bottom: retrieve it. Find the hours in the opening example. Skip the dashed box for now.
 
 <div class="reader-table-picker" align="center" markdown="1">
 
@@ -277,7 +277,7 @@ Learn to update and delete memories, expire old information and keep users’ da
 
 ## 🎯 Curated projects and learning resources
 
-Exercise 2 uses **Chroma**. What else could you try?
+Store the notice in a new **Chroma** collection as in Exercise 2. Which line confirms 9 a.m. Tuesday? Ranked too low? Try [reranking](https://huggingface.co/learn/cookbook/en/advanced_rag).
 
 - For a museum name, **Best Matching 25 (BM25)** ranks documents by keyword matches.
 - For hours in a table, use **Structured Query Language (SQL)** to look up Tuesday’s row.
@@ -317,4 +317,4 @@ Exercise 2 uses **Chroma**. What else could you try?
 - [ ] I compared two search methods on the same questions.
 - [ ] If I added memory, I verified that only approved information is saved and users can view, edit and delete it.
 
-Will both still pass after a code change? Bring both runs to [Stage 7 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable](07-multi-agent-production.en.md).
+Will both pass after a change? Bring both runs to [Stage 7](07-multi-agent-production.en.md).

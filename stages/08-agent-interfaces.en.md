@@ -413,13 +413,13 @@ In Amazon v. Perplexity, the [district court’s preliminary injunction](https:/
 
 ## 🎯 Featured Projects and Learning Resources
 
-Start with one question.
+Two “Register now” buttons? [Locate](https://playwright.dev/python/docs/locators) the date, then the button in that row. To check the time, don’t click.
 
-- How does an assistant use the desktop? See [Anthropic Computer Use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool).
-- Can it pick a class date? See [Anthropic Browser Use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool) or connect a browser with [Playwright MCP](https://github.com/microsoft/playwright-mcp).
-- How can I keep code away from my files? See [OpenAI’s sandbox guide](https://openai.github.io/openai-agents-python/sandbox/guide/) or [E2B](https://github.com/e2b-dev/E2B).
-- Can it finish a long sequence of tasks? See [OSWorld 2.0](https://osworld-v2.xlang.ai/).
-- Can text on a page mislead the assistant? See [Brave’s example](https://brave.com/blog/indirect-prompt-injection/).
+- Desktop controls [Anthropic Computer Use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool).
+- Choosing a class date [Anthropic Browser Use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool) or [Playwright MCP](https://github.com/microsoft/playwright-mcp).
+- Isolating code [OpenAI’s sandbox guide](https://openai.github.io/openai-agents-python/sandbox/guide/) or [E2B](https://github.com/e2b-dev/E2B).
+- Long tasks [OSWorld 2.0](https://osworld-v2.xlang.ai/).
+- Misleading web text [Brave’s example](https://brave.com/blog/indirect-prompt-injection/).
 
 Before comparing OSWorld scores, check the tasks, what counts as success, the step limit and the harness.
 

@@ -299,7 +299,9 @@ Write a short Taipei guide using the sample data and cite the sources. Try one a
 
 ## 🎯 Curated Projects
 
-Start with [LangGraph](https://github.com/langchain-ai/langgraph) ⭐⭐⭐⭐⭐: it lets you directly see state, edges, checkpoints, and interruption points. The other 18 entries are grouped by purpose below; the ratings indicate this chapter's learning order, not a popularity ranking.
+What makes Exercise 3 return `REJECTED`? Try tracing a different decision. Find `route_email` in [Hugging Face’s email example](https://huggingface.co/learn/agents-course/en/unit2/langgraph/first_graph) and see where spam goes.
+
+To change a rule yourself, explore [LangGraph](https://github.com/langchain-ai/langgraph) ⭐⭐⭐⭐⭐. Stars indicate reading priority.
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Selected projects and learning resources" data-stage-projects="true">
 <table align="center">

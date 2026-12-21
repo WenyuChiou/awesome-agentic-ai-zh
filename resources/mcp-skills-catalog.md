@@ -1561,7 +1561,7 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 
 **教什麼**：資安公司 Trail of Bits 官方的 Claude Code plugin marketplace，收的是他們自己在用的資安分析、測試與漏洞研究 skills。
 **適合誰**：想讓 agent 幫忙做 code audit、漏洞分析、安全測試的人；也適合想看「專業資安團隊怎麼把方法論寫成 skill」的人。
-**備註**：用 `/plugin marketplace add trailofbits/skills` 安裝，Codex 也直接支援同一套 marketplace。授權是 **CC-BY-SA-4.0**（share-alike），改作後要用相同授權釋出，商用整合前先確認。注意它跟 Stage 5 那張表裡的 [`trailofbits/skills-curated`](https://github.com/trailofbits/skills-curated) 是**兩個不同的 repo**：後者是由 Trail of Bits 審核、內容來自社群貢獻的策展 marketplace，這一個是 Trail of Bits 自家的資安 skills。
+**備註**：用 `/plugin marketplace add trailofbits/skills` 安裝，Codex 也直接支援同一套 marketplace。授權是 **CC-BY-SA-4.0**（share-alike），改作後要用相同授權釋出，商用整合前先確認。
 
 ### [stacklok/toolhive](https://github.com/stacklok/toolhive) ⭐⭐⭐⭐
 

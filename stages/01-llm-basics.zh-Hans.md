@@ -75,7 +75,7 @@
 先看前两份，了解模型怎么学、文本怎么切成词元。其余资料等到选模型或做练习时再查。
 
 1. [OpenAI：模型怎么学](https://openai.com/policies/how-chatgpt-and-our-foundation-models-are-developed/) — 训练数据怎么影响模型？
-2. [Hugging Face 分词教学](https://huggingface.co/learn/llm-course/chapter6/1) — 看文本怎么切成词元。
+2. [Hugging Face 分词示例](https://huggingface.co/learn/llm-course/chapter2/4) — 同一句话，按字、按词和按词的一部分来切，结果差在哪里？
 3. [Google：调整语言模型](https://developers.google.com/machine-learning/crash-course/llm/tuning) — 改提示词、微调和蒸馏有什么差别？
 4. [Anthropic：Claude 模型总览](https://platform.claude.com/docs/en/models/overview) — 一次能读多少？怎么算钱？
 5. [OpenAI 模型文档](https://developers.openai.com/api/docs/models) — 查型号和费率。

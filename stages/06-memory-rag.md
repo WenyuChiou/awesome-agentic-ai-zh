@@ -212,7 +212,7 @@ python starter.py
 
 ![RAG 先整理資料；問題來時再取回候選、整理證據並附來源回答](../resources/diagrams/rag-pipeline-overview.png)
 
-先沿著上排看公告怎麼存進資料庫，再沿著下排找出支持「週二上午 9 點」的原句。第一次練習可以先跳過虛線框。
+先看上排，公告怎麼存進去？再看下排，問題怎麼帶我們找回原文？回到章首的星光館公告，圈出寫著開館時間的那一句。虛線框可以留到下次再看。
 
 <div class="reader-table-picker" align="center" markdown="1">
 
@@ -267,7 +267,7 @@ python starter.py
 
 ## 🎯 精選 Projects 與學習資源
 
-練習 2 用的是 **Chroma**。想換工具，先想想你要怎麼找資料。
+照練習 2 的做法，在 **Chroma** 新建一組資料，存入章首公告。問「星光館週二幾點開？」哪一句能證明是 9 點？若答案排得太後面，看看 [Hugging Face 的重新排序範例](https://huggingface.co/learn/cookbook/en/advanced_rag)。
 
 - 有明確的館名，可以用 **Best Matching 25（BM25）**。它會把比較符合關鍵字的文件排在前面。
 - 時間存在表格裡？用**結構化查詢語言**，也就是 **Structured Query Language（SQL）** 查出星光館週二的開館時間。

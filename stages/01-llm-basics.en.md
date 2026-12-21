@@ -75,7 +75,7 @@ A model can invent something that sounds true. This is called a **hallucination*
 Start with the first two readings on learning and tokenization. Use the rest as references when choosing a model or trying the exercises.
 
 1. [OpenAI: How models learn](https://openai.com/policies/how-chatgpt-and-our-foundation-models-are-developed/) — How does training data affect a model?
-2. [Hugging Face tokenization tutorial](https://huggingface.co/learn/llm-course/chapter6/1) — See how text is split into tokens.
+2. [Hugging Face tokenization examples](https://huggingface.co/learn/llm-course/chapter2/4) — How do the pieces change when you split a sentence into characters, words or parts of words?
 3. [Google: Adjusting language models](https://developers.google.com/machine-learning/crash-course/llm/tuning) — What is the difference between prompting, fine-tuning, and distillation?
 4. [Anthropic: Claude model overview](https://platform.claude.com/docs/en/models/overview) — How much can a model read, and how is it priced?
 5. [OpenAI model documentation](https://developers.openai.com/api/docs/models) — Check model names and rates.
