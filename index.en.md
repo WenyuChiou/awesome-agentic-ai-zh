@@ -221,6 +221,8 @@ Learn to check information before connecting tools. Both tracks use Stage 5. On 
 
 ## Learning resources
 
+Read the learning goal. Try the example. Change one thing and try again.
+
 Look up a term in the [glossary](resources/glossary.en.md), explore [open-source projects in Stage 4](stages/04-agent-frameworks.en.md#-curated-projects) or try a [free course](resources/courses.en.md).
 
 ## AI tools and model providers

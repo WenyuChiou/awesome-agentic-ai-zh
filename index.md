@@ -223,6 +223,8 @@ Stage 0–2 是共用基礎。點 A 就能用 App 練習，A1–A3 是終端機�
 
 ## 常用學習資源
 
+先看學習目標，跟著範例做一次。接著只改一個地方再試，看看結果有什麼不同。
+
 查[核心名詞](resources/glossary.md)、讀 [Stage 4 的開源專案](stages/04-agent-frameworks.md#-精選-projects)，或從[免費課程](resources/courses.md)挑一門跟著做。
 
 ## 認識這些 AI 工具與模型

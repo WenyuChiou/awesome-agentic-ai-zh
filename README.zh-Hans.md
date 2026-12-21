@@ -165,7 +165,8 @@ cd awesome-agentic-ai-zh
 
 <a id="-怎么学才不容易卡住"></a>
 ## <img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" alt=""> 让 AI 陪你学习
-遇到陌生的术语，把原文和这段话一起发给助手。
+先看学习目标，跟着示例做一次。接着只改一个地方再试，看看结果有什么不同。<br>
+遇到不懂的词，可以把原文和这段话一起发给助手。
 
 ```text
 请用日常生活的例子解释这一段。

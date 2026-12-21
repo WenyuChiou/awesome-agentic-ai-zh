@@ -168,6 +168,9 @@ def test_stage_3_links_to_an_activated_python_with_pip(page: Path) -> None:
         r".venv\Scripts\activate.bat",
     ):
         assert create < setup.index(activate) < verify
+    fallback = setup[setup.index("activate.bat") : verify]
+    assert "PowerShell" in fallback and "cmd" in fallback
+    assert "Stage 3" in setup[verify:]
 
 
 @pytest.mark.parametrize("page", PAGES.values())

@@ -163,21 +163,22 @@ A single weather lookup can involve a Prompt, Context, a Harness, a Loop, and a 
 
 <a id="-how-do-you-learn-without-getting-stuck"></a>
 ## <img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" alt=""> Learn with an AI assistant
-Paste a tricky passage along with this request.
+Read the learning goal. Try the example. Change one thing and try again.<br>
+Stuck? Paste the text and ask:
 
 ```text
-Explain one term at a time with an everyday example.
-Ask me a question and wait for my reply.
-Use the text to show me what I misunderstood.
+Explain one term with an everyday example.
+Ask one question. Wait for my answer.
+Use the text to explain any mistakes.
 ```
 
-Save this chat for next time.
+Save this chat.
 
 <a id="-learning-entrances-to-bookmark"></a>
 <a id="-learning-resources"></a>
 ## <img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" alt=""> Learning resources
-- More stars mean higher priority. [All resources](RESOURCES.en.md).
-- Need a terminal assistant (CLI Agent) or an [application programming interface (API)](resources/first-python.en.md) to query a [large language model (LLM)](stages/01-llm-basics.en.md)? See the [setup guide](resources/setup-guide.en.md).
+- Try five-star picks first. [All resources](RESOURCES.en.md).
+- Using a terminal assistant (CLI Agent) or an [application programming interface (API)](resources/first-python.en.md) for a [large language model (LLM)](stages/01-llm-basics.en.md)? [Setup guide](resources/setup-guide.en.md).
 
 <div class="reader-reference-table" role="region" tabindex="0" aria-label="Learning resource comparison">
 <table align="center">

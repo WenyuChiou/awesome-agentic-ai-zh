@@ -223,6 +223,15 @@ def test_visible_mainline_keeps_reader_decisions_and_resources(locale: str, page
     assert f"]({foundation})" in start.split("<table", 1)[0]
     assert "Stage 0" in start and "Python" not in start
     assert "resources/setup-guide" in visible.split(HEADINGS[locale][4], 1)[1]
+    steps = {
+        "zh-TW": ("先看學習目標", "跟著範例做一次", "只改一個地方"),
+        "zh-Hans": ("先看学习目标", "跟着示例做一次", "只改一个地方"),
+        "en": ("Read the learning goal", "Try the example", "Change one thing"),
+    }[locale]
+    study = _section(visible, HEADINGS[locale][3], HEADINGS[locale][4])
+    for intro in (study.split("```", 1)[0], _without_details(_text(LANDING_PAGES[locale]))):
+        positions = [intro.index(step) for step in steps]
+        assert positions == sorted(positions)
     course = _section(visible, HEADINGS[locale][2], HEADINGS[locale][3])
     app_track = _section(course, "### Track A", "### Track B")
     landing = _text(LANDING_PAGES[locale])

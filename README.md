@@ -165,7 +165,8 @@ cd awesome-agentic-ai-zh
 
 <a id="-怎麼學才不容易卡住"></a>
 ## <img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" alt=""> 讓 AI 陪你學習
-讀到不熟的名詞，把原文和這段話一起貼給助手。
+先看學習目標，跟著範例做一次。接著只改一個地方再試，看看結果有什麼不同。<br>
+遇到不懂的詞，可以把原文和這段話一起貼給助手。
 
 ```text
 請用日常生活的例子解釋這一段。

@@ -213,7 +213,9 @@ uv venv --python 3.12 --seed .venv
 - Windows PowerShell 用 `.\.venv\Scripts\Activate.ps1`
 - Windows 命令提示字元（cmd）用 `.venv\Scripts\activate.bat`
 
-執行 `python -m pip --version`，確認路徑包含 `.venv`，版本顯示 `python 3.12`。回到 [Stage 3](../stages/03-tool-use-and-hello-agent.md)，用同一個終端機做練習。
+如果 PowerShell 不允許執行腳本，請改開命令提示字元（cmd）。回到專案根目錄，執行上面 cmd 那一行。
+
+在剛才的視窗執行 `python -m pip --version`，確認路徑包含 `.venv`，版本顯示 `python 3.12`。回到 [Stage 3](../stages/03-tool-use-and-hello-agent.md)，用同一個終端機做練習。
 
 <a id="c--跑第一個-hello-claudepy約-5-分鐘"></a>
 

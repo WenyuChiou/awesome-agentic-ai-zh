@@ -223,6 +223,8 @@ Stage 0–2 是共同基础。点 A 就能用 App 练习，A1–A3 是终端选�
 
 ## 常用学习资源
 
+先看学习目标，跟着示例做一次。接着只改一个地方再试，看看结果有什么不同。
+
 查[核心术语](resources/glossary.zh-Hans.md)、看 [Stage 4 的开源项目](stages/04-agent-frameworks.zh-Hans.md#-精选-projects)，或从[免费课程](resources/courses.zh-Hans.md)挑一门跟着做。
 
 ## 认识这些 AI 工具与模型
