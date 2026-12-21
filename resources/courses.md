@@ -1,45 +1,32 @@
-# AI Agent 課程地圖：先學會，再決定要不要拿證書
+# AI Agent 課程地圖
 
 > **繁體中文** | [简体中文](./courses.zh-Hans.md) | [English](./courses.en.md)
 
 <!-- freshness: canonical=resources/courses.md; verified_on=2026-12-16; scope=course-availability,cost,certificate,assessment,repository-status; max_age_days=90 -->
 
-**先選一門課，跟著做出一件能展示的作品。** 想學什麼？從下表找到適合的起點，再看看課程內容和證書是否符合你的需要。
+**第一次用助手？** 先到 [A1 改一行海報提醒](../tracks/cli/A1-cli-intro.md)，用平常的聊天視窗就能試。想繼續學，再從下面挑一門課。
 
-想照本專案一步一步實作，回到 [主學習路線](../README.md)；看到陌生名詞，可查 [用語小辭典](glossary.md)。
+<a href="../index.md#course-map">課程地圖</a> · [查名詞](glossary.md)
 
-## 🧩 先分清五個容易混在一起的詞
+<a id="-先選一條不要全部一起讀"></a>
 
-<div align="center" markdown="1">
-
-| 核心詞 | 白話解釋 | 正確意思 |
-|:---|:---|:---|
-| **Course（課程）** | 老師排好一條學習路。 | 一組依順序安排的影片、文章、練習或專案。 |
-| **Certificate of Completion（完成證書）** | 證明你把這門課走完了。 | 證明完成指定內容；不等於學位，也不單獨證明已能做 production 系統。 |
-| **Skill Badge（技能徽章）** | 一張小貼紙，表示你做過某項任務。 | 平台針對短模組或特定技能發出的數位徽章。 |
-| **Professional Certificate（專業課程證書）** | 好幾門課裝成一個比較大的學習包。 | 由公司或學校設計的系列課程證書；通常仍不是學位或執照。 |
-| **Certification Exam（認證考試）** | 不只上課，還要另外考試。 | 由供應商或考試機構驗證特定產品知識的考試；可能要付費、驗證身分或定期更新。 |
-
-</div>
-
-**最重要的規則：證書證明你完成一條路；作品才讓別人看到你會做什麼。**
-
-## ⚡ 先選一條，不要全部一起讀
+## ⚡ 你想先學什麼
 
 <div class="reader-course-picker" markdown="1">
 
 <div align="center" markdown="1">
 
-| 你現在想做什麼 | 先選這個 | 為什麼 |
+| 你的起點 | 推薦課程 | 先學什麼 |
 |:---|:---|:---|
-| 完全不知道從哪開始 | [Hugging Face AI Agents Course](https://huggingface.co/learn/agents-course) | 免費，先教 Agent、工具與基本框架，再做挑戰。 |
-| 想看大量可執行程式 | [Microsoft AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners) | 每課都有文字、影片與程式；但範例偏 Microsoft Agent Framework。 |
-| 想讀完整中文教材 | [Datawhale Hello-Agents](https://github.com/datawhalechina/hello-agents) | 從原理一路走到 RAG、Multi-Agent、MCP 與部署。 |
-| 想先學不綁框架的設計方法 | [DeepLearning.AI Agentic AI](https://www.deeplearning.ai/courses/agentic-ai) | 從零實作 reflection、tool use、planning、eval 與 multi-agent。 |
-| 已決定用 Claude／LangGraph | [Claude Academy](https://academy.claude.com/)／[LangChain Academy](https://academy.langchain.com/courses/intro-to-langgraph) | 直接學供應商的現行工具；記得把通用觀念和產品按鈕分開。 |
-| 想整理程式代理拿到的規則與工具 | [Hugging Face Context Course](https://huggingface.co/learn/context-course/unit0/introduction) | 用**情境工程（context engineering）** 整理知識，讓代理在需要時找到正確內容。 |
-| 已會 Agent 基礎，想練較深的工作拆分 | [LangChain Project: Deep Agents](https://academy.langchain.com/courses/deep-agents-with-langgraph) | 用工作清單、檔案與**子代理（Subagents）** 完成一個較完整的 Agent。 |
-| 主要目標是系列證書 | [IBM](https://www.coursera.org/professional-certificates/ibm-rag-and-agentic-ai)／[Vanderbilt](https://www.coursera.org/specializations/ai-agents) | 是較長的付費系列課；先確認費用、語言與專案是否符合需要。 |
+| 用好現成的助手 | [AI Fluency](https://academy.claude.com/courses/ai-fluency-framework-foundations) | 說清楚需求，再檢查回答。 |
+| 會一點 Python，也懂語言模型 | [Hugging Face Agents](https://huggingface.co/learn/agents-course) | 練習讓助手選工具、看結果。 |
+| 跟著程式範例練習 | [Microsoft AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners) | 對照影片，逐課讀程式。 |
+| 讀完整中文教材 | [Datawhale Hello-Agents](https://github.com/datawhalechina/hello-agents) | 從原理開始，動手做一個代理人。 |
+| 自己設計步驟 | [DeepLearning.AI Agentic AI](https://www.deeplearning.ai/courses/agentic-ai) | 拆解任務，檢查每一步。 |
+| 已選好工具 | [Claude Academy](https://academy.claude.com/) · [LangChain Academy](https://academy.langchain.com/courses/intro-to-langgraph) | 跟著 Claude 或 LangGraph 的範例做。 |
+| 讓助手找到規則 | [Hugging Face Context](https://huggingface.co/learn/context-course/unit0/introduction) | 讓助手在每一步都能找到需要的資料。 |
+| 分工處理大任務 | [LangChain Deep Agents](https://academy.langchain.com/courses/deep-agents-with-langgraph) | 先列清單，再把工作分給其他助手。 |
+| 想修系列課程 | [IBM](https://www.coursera.org/professional-certificates/ibm-rag-and-agentic-ai) · [Vanderbilt](https://www.coursera.org/specializations/ai-agents) | 先比較費用、語言和專題要求。 |
 
 </div>
 
@@ -47,19 +34,25 @@
 
 ### Hugging Face 免費單元
 
-教材免費閱讀。實作可能要帳號、金鑰或雲端費用。
+教材可以免費閱讀。動手做之前，先看要不要註冊帳號、申請金鑰或支付雲端費用。
 
-- **工具怎麼用**　[工具是什麼](https://huggingface.co/learn/agents-course/unit1/tools)
-- **讓助手按規則做事**　[Skills](https://huggingface.co/learn/context-course/en/unit1/introduction) · [MCP](https://huggingface.co/learn/context-course/en/unit2/introduction) · [Hooks](https://huggingface.co/learn/context-course/en/unit5/introduction)
-- **查答案和過程**　[Agentic RAG](https://huggingface.co/learn/agents-course/en/unit3/agentic-rag/agentic-rag) · [Observability & Evaluation](https://huggingface.co/learn/agents-course/en/bonus-unit2/introduction)
+- **工具怎麼用** [工具是什麼](https://huggingface.co/learn/agents-course/unit1/tools)
+- **讓助手按規則做事** [Skills](https://huggingface.co/learn/context-course/en/unit1/introduction) · [MCP](https://huggingface.co/learn/context-course/en/unit2/introduction) · [Hooks](https://huggingface.co/learn/context-course/en/unit5/introduction)
+- **查答案和過程** [Agentic RAG](https://huggingface.co/learn/agents-course/en/unit3/agentic-rag/agentic-rag) · [Observability & Evaluation](https://huggingface.co/learn/agents-course/en/bonus-unit2/introduction)
+
+<a id="-先分清五個容易混在一起的詞"></a>
+
+## 🧩 課程與證書有什麼差別
+
+- **Course（課程）** 一系列影片、文章和練習，讓你逐步學會一件事。
+- **Certificate of Completion（完成證書）** 表示你完成了指定內容。完成證書不等於學位。
+- **Skill Badge（技能徽章）** 平台用來記錄你完成哪個小任務或練過哪項技能。
+- **Professional Certificate（專業課程證書）** 完成一整組相關課程後，由學校或平台頒發。
+- **Certification Exam（認證考試）** 另外報名的考試，可能要付費、確認身分或定期重考。
 
 ## 🎯 精選課程與學習路線
 
-星等是本專案的**編輯推薦度**，不是證書排名：⭐⭐⭐⭐⭐ 適合當主線；⭐⭐⭐⭐ 很值得讀，但較偏特定工具或目的；⭐⭐⭐ 適合已確定使用該供應商的人。
-
-<small>新增課程查核：2026-10-15 UTC；範圍只含 Hugging Face Context Course 與 LangChain Project: Deep Agents。</small>
-
-<small>Hugging Face · 2026-12-03 UTC</small>
+**編輯推薦度**　⭐⭐⭐⭐⭐ 適合打基礎，⭐⭐⭐⭐ 適合特定任務，⭐⭐⭐ 適合已選定該平台的人。
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="課程與學習資源">
 <table align="center">
@@ -90,19 +83,25 @@
 
 想用中文伴讀 DeepLearning.AI，可接著看 [Datawhale 的開源整理](https://github.com/datawhalechina/agentic-ai)。
 
-## 🧪 每讀一門課，都留下同一份作品證據
+<a id="-每讀一門課都留下同一份作品證據"></a>
 
-不要只下載 PDF。直接複製這張小卡，替每門課留下可檢查的成果：
+## 🧪 怎麼知道自己學會了
+
+試著請助手把這段會議紀錄整理成待辦清單。直接複製到聊天視窗就能練習。
 
 ```text
-我解決的問題：
-Agent 可以使用的工具：
-我怎麼知道它做對：
-失敗時怎麼安全停止：
-可執行程式或 Demo 連結：
+請把這段會議紀錄整理成待辦清單。
+每項列出負責人、工作和期限。
+沒提到的期限請寫「未定」。
+小安週五前交海報草稿。
+小林負責訂會議室。
 ```
 
-最小作品可以只是一個會查資料、呼叫一個工具、留下 Eval 結果的小 Agent。完成後再回本專案對照 [Stage 3 工具使用](../stages/03-tool-use-and-hello-agent.md)、[Stage 4 Workflow Graph](../stages/04-agent-frameworks.md) 與 [Stage 7 上線工程](../stages/07-multi-agent-production.md)。
+看一下小林那一行。訂會議室的期限應該是 **未定**。 如果助手填了週五，請它找出原文哪一句提過這個期限。
+
+**用現成助手**　留下原文、清單和你改過的地方。到 [A2](../tracks/cli/A2-cli-workflow.md) 換一則通知，試試同一個做法。
+
+**自己開發**　保留程式或操作示範。先在 [Stage 3](../stages/03-tool-use-and-hello-agent.md) 接工具，到 [Stage 4](../stages/04-agent-frameworks.md) 安排步驟，再用 [Stage 7](../stages/07-multi-agent-production.md) 的評測（Eval）檢查助手會不會亂填期限。
 
 <details markdown="1">
 <summary>📜 展開：證書到底能證明什麼？</summary>
@@ -128,4 +127,6 @@ Agent 可以使用的工具：
 
 </details>
 
-<small>資料查核：2026-12-16 UTC。</small>
+<small>資料查核：2026-12-16 UTC。<br>
+Hugging Face · 2026-12-03 UTC<br>
+新增課程查核：2026-10-15 UTC；範圍只含 Hugging Face Context Course 與 LangChain Project: Deep Agents。</small>

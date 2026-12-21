@@ -1849,6 +1849,50 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
   .md-typeset .reader-reference-table th[scope="rowgroup"] { background: var(--md-code-bg-color); text-align: left; }
 }
 
+/* Resource index and course chooser. Material's inline table otherwise
+   leaves a gap after short rows, even with a full-width outer border. */
+@media (min-width: 901px) {
+  .md-typeset :is([data-guide-index], .reader-course-picker) table:not([class]) {
+    display: table;
+    width: 100%;
+  }
+  .md-typeset .reader-route-table[data-guide-index] th:first-child { width: 43%; }
+}
+@media (max-width: 900px) {
+  .md-typeset .reader-reference-table[data-guide-index] table:not([class]) td {
+    padding: 0 .75em .65em;
+    border: 0;
+  }
+  .md-typeset .reader-reference-table[data-guide-index] table:not([class]) td:first-of-type {
+    padding-block: 0;
+  }
+  .md-typeset .reader-reference-table[data-guide-index] a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+  }
+}
+.md-typeset:has(.reader-course-picker) .highlight {
+  margin-inline: 0;
+}
+.md-typeset:has(.reader-course-picker) .highlight pre > code {
+  white-space: pre-wrap;
+}
+@media (max-width: 440px) {
+  /* Keep bilingual term labels separate from their explanations. */
+  .md-typeset:has(.reader-course-picker, [data-guide-index]) > ul > li > strong:first-child {
+    display: block;
+  }
+  /* Keep long course names intact, with their stars directly below. */
+  .md-typeset:has(.reader-course-picker) .reader-resource-catalog tr:has(> td:nth-of-type(2) > [data-field="rating"]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .md-typeset:has(.reader-course-picker) .reader-resource-catalog table:not([class]) tr:has([data-field="rating"]) > td:nth-of-type(2) {
+    text-align: start;
+    padding-block-start: 0;
+  }
+}
+
 /* Give desktop resource comparisons room without widening unrelated pages. */
 @media (min-width: 1200px) {
   .md-main__inner.md-grid:has(.reader-resource-catalog, .reader-route-table) { max-width: 76rem; }

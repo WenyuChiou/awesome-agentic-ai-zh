@@ -399,29 +399,24 @@ Reader UX, strict anchors, mirror／locale checks, freshness, and the trilingual
 
 ### Resource hub index — task-first navigation covered
 
-`resources/README*` is a router, not another long catalog. Its visible path now asks what the
-learner is stuck on, defines five resource types in bold plain language, shows all 11 maintained
-reference files, points back to Stage 0／Track A1／Stage 3, and ends with a 30-second check. The
-complete reference table stays visible because it is the page's navigation. Only the explanation
-of why the files stay separate and the maintainer rules are in two closed disclosures.
+`resources/README*` opens with five tasks. Trying an assistant in A1 comes first.
+Python and GitHub have their own entry points. Five definitions lead into the visible
+directory. Readers can return to Stage 0, A1, Stage 3 or their language’s course map.
 
-`scripts/test_resource_index_content.py` locks the 11-file inventory, task-router links, five
-core labels, five accessible rowgroups (`4／2／2／2／1`), two closed disclosures, three-locale file
-coverage, and the absence of stale approximate line counts, the former seven-file claim, and the
-old NotebookLM product name. `scripts/check-reader-ux.py` enrolls this page group, keeps all five
-definitions before the visible table, and ratchets each locale to its measured
-mainline plus only 50 non-whitespace characters.
+`scripts/test_resource_index_content.py` checks both tables, five accessible rowgroups
+(`4／4／3／4／1`), localized files and links, the tool comparison and two closed disclosures.
+The reader UX gate checks term placement, groups, navigation and visible length.
 
 ### Course map — learn first, certificate second
 
-`resources/courses*` keeps five bold credential terms, a task-first chooser, 13 rated courses, a
-copyable five-line work-evidence card, and visible return links to Stages 3／4／7. The two disclosures
-hold only certificate caveats and maintainer rules. The main table uses four accessible rowgroups
-(`3／6／2／2`); each course row has one primary URL, while the Datawhale companion stays outside the
-table so category and rating semantics remain unambiguous.
+`resources/courses*` puts nine choices before five credential terms and 13 rated
+courses. Keep the meeting notes, expected result and links to A2 and Stages 3／4／7
+visible. The two disclosures hold certificate caveats and maintainer rules. Four
+rowgroups (`3／6／2／2`) each have one category heading. Keep one primary URL per row
+and the Datawhale companion outside the table.
 
-`scripts/test_courses_content.py` locks the 13 URL／rating pairs, full 24-link order, exact freshness
-marker, closed disclosure count, portfolio card, locale-correct stage links, and current facts such
+`scripts/test_courses_content.py` locks the 13 URL／rating pairs, external URL order, exact freshness
+marker, closed disclosure count, copyable task, locale-correct stage links, and current facts such
 as the Hugging Face 80% Unit 1 threshold, Microsoft／Datawhale no-certificate status, DeepLearning.AI
 Pro boundary, Claude quiz badge, and Alibaba identity
 condition. It rejects the former tier labels, Skilljar entrance, Edureka／Huawei rows, frozen prices,

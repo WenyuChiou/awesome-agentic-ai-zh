@@ -1,45 +1,32 @@
-# AI Agent Course Map: Learn First, Then Decide Whether to Get a Certificate
+# AI agent courses
 
 > [繁體中文](./courses.md) | [简体中文](./courses.zh-Hans.md) | **English**
 
 <!-- freshness: canonical=resources/courses.md; verified_on=2026-12-16; scope=course-availability,cost,certificate,assessment,repository-status; max_age_days=90 -->
 
-**Pick one course and build something you can show.** Find your goal in the table, then check the course content and any certificate it offers.
+**New to AI assistants?** Try [editing a poster reminder in A1](../tracks/cli/A1-cli-intro.en.md) in your usual chat window. Then choose a **course** below.
 
-Return to the [main learning path](../README.en.md) or look up terms in the [glossary](glossary.en.md).
+<a href="../index.en.md#course-map">Course map</a> · [Look up a term](glossary.en.md)
 
-## 🧩 First, separate five terms that are easy to mix up
+<a id="-pick-one-path-firstdo-not-read-everything-at-once"></a>
 
-<div align="center" markdown="1">
-
-| Core term | Plain explanation | What it actually means |
-|:---|:---|:---|
-| **Course** | A teacher maps out a route. | Videos, articles, exercises, or projects in sequence. |
-| **Certificate of Completion** | Proof you finished the course. | Shows completion of assigned work. A degree or production readiness requires other evidence. |
-| **Skill Badge** | A sticker for a task you finished. | A platform badge for a short lesson or specific skill. |
-| **Professional Certificate** | Several classes in one bundle. | A school or company certifies a series of courses. Degrees and licenses have separate requirements. |
-| **Certification Exam** | A separate exam. | A vendor or testing body checks specific knowledge. It may require fees, ID, or renewal. |
-
-</div>
-
-**The most important rule: a certificate proves that you completed a path; your work shows other people what you can do.**
-
-## ⚡ Pick one path first—do not read everything at once
+## ⚡ Where should I start?
 
 <div class="reader-course-picker" markdown="1">
 
 <div align="center" markdown="1">
 
-| What you want to do now | Start with this | Why |
+| Starting point | Course | What you’ll practice |
 |:---|:---|:---|
-| You have no idea where to start | [Hugging Face AI Agents Course](https://huggingface.co/learn/agents-course) | Learn Agent basics, then solve a challenge. |
-| You want lots of executable code | [Microsoft AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners) | Every lesson includes text, video, and code; the examples lean toward Microsoft Agent Framework. |
-| You want a complete Chinese-language textbook | [Datawhale Hello-Agents](https://github.com/datawhalechina/hello-agents) | Goes from principles all the way to RAG, Multi-Agent, MCP, and deployment. |
-| You want to learn framework-neutral design methods first | [DeepLearning.AI Agentic AI](https://www.deeplearning.ai/courses/agentic-ai) | Builds reflection, tool use, planning, eval, and multi-agent systems from scratch. |
-| You have decided to use Claude / LangGraph | [Claude Academy](https://academy.claude.com/) / [LangChain Academy](https://academy.langchain.com/courses/intro-to-langgraph) | Learn these vendors' tools. |
-| You want to organize the rules and tools given to a coding agent | [Hugging Face Context Course](https://huggingface.co/learn/context-course/unit0/introduction) | Use **context engineering**—organizing knowledge so an agent can find the right material when needed. |
-| You know Agent foundations and want deeper task decomposition | [LangChain Project: Deep Agents](https://academy.langchain.com/courses/deep-agents-with-langgraph) | Use a work list, files, and **Subagents**—agents assigned part of a larger job—to complete a fuller Agent. |
-| Your main goal is a certificate series | [IBM](https://www.coursera.org/professional-certificates/ibm-rag-and-agentic-ai) / [Vanderbilt](https://www.coursera.org/specializations/ai-agents) | Paid course series. Check cost, language, and projects. |
+| Use an assistant | [AI Fluency](https://academy.claude.com/courses/ai-fluency-framework-foundations) | Explain a task and check the answer. |
+| Know basic Python and language models | [Hugging Face Agents](https://huggingface.co/learn/agents-course) | Let an agent choose a tool and check the result. |
+| Learn from code | [Microsoft AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners) | Read each example alongside the video. |
+| Study in Chinese | [Datawhale Hello-Agents](https://github.com/datawhalechina/hello-agents) | Go from the basics to building an agent. |
+| Design a workflow | [DeepLearning.AI Agentic AI](https://www.deeplearning.ai/courses/agentic-ai) | Break down a task and check each step. |
+| Use a specific tool | [Claude Academy](https://academy.claude.com/) · [LangChain Academy](https://academy.langchain.com/courses/intro-to-langgraph) | Try the Claude or LangGraph examples. |
+| Give an agent the right instructions | [Hugging Face Context](https://huggingface.co/learn/context-course/unit0/introduction) | Help the agent find what it needs at each step. |
+| Split up a big job | [LangChain Deep Agents](https://academy.langchain.com/courses/deep-agents-with-langgraph) | List the tasks and share them among assistants. |
+| Take a series | [IBM](https://www.coursera.org/professional-certificates/ibm-rag-and-agentic-ai) · [Vanderbilt](https://www.coursera.org/specializations/ai-agents) | Compare fees, languages and projects first. |
 
 </div>
 
@@ -47,19 +34,25 @@ Return to the [main learning path](../README.en.md) or look up terms in the [glo
 
 ### Free Hugging Face lessons
 
-Free to read. Running a demo may require an account, API key, or paid compute.
+The lessons are free to read. Check whether each exercise needs an account, a key or paid cloud services.
 
 - **Use tools**　[What are Tools?](https://huggingface.co/learn/agents-course/unit1/tools)
 - **Set rules and connect tools**　[Skills](https://huggingface.co/learn/context-course/en/unit1/introduction) · [MCP](https://huggingface.co/learn/context-course/en/unit2/introduction) · [Hooks](https://huggingface.co/learn/context-course/en/unit5/introduction)
 - **Check answers and actions**　[Agentic RAG](https://huggingface.co/learn/agents-course/en/unit3/agentic-rag/agentic-rag) · [Observability & Evaluation](https://huggingface.co/learn/agents-course/en/bonus-unit2/introduction)
 
+<a id="-first-separate-five-terms-that-are-easy-to-mix-up"></a>
+
+## 🧩 Courses and credentials
+
+- **Course** A series of videos, readings and exercises that teach you a skill.
+- **Certificate of Completion** Shows you finished the required work. It is not a degree.
+- **Skill Badge** A digital record of a short task or skill you practiced.
+- **Professional Certificate** Awarded by a school or platform after a series of related courses.
+- **Certification Exam** A separate test that may involve a fee, an identity check or periodic renewal.
+
 ## 🎯 Selected courses and learning paths
 
-Stars indicate this project's **editorial recommendation**. ⭐⭐⭐⭐⭐ Main path. ⭐⭐⭐⭐ Focused topic or tool. ⭐⭐⭐ Vendor-specific.
-
-<small>New-course verification: 2026-10-15 UTC; scope limited to Hugging Face Context Course and LangChain Project: Deep Agents.</small>
-
-<small>Hugging Face · 2026-12-03 UTC</small>
+**Our recommendations**　⭐⭐⭐⭐⭐ for foundations, ⭐⭐⭐⭐ for a specific task, ⭐⭐⭐ if you already use the platform.
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Courses and learning resources">
 <table align="center">
@@ -90,19 +83,25 @@ Stars indicate this project's **editorial recommendation**. ⭐⭐⭐⭐⭐ Main
 
 For a Chinese companion to DeepLearning.AI, continue with the [open-source Datawhale guide](https://github.com/datawhalechina/agentic-ai).
 
-## 🧪 Leave the same piece of work evidence after every course
+<a id="-leave-the-same-piece-of-work-evidence-after-every-course"></a>
 
-Do not just download a PDF. Copy this small card and record checkable results for every course:
+## 🧪 Check what you learned
+
+Can your assistant turn meeting notes into a task list? Paste this into a chat.
 
 ```text
-The problem I solved:
-Tools my Agent can use:
-How I know it worked:
-How it stops safely when it fails:
-Runnable code or Demo link:
+Turn these notes into tasks.
+List who, what and when.
+Use “TBD” for missing dates.
+An will send the draft by Friday.
+Lin will book the room.
 ```
 
-The smallest project can be an Agent that looks up information, calls one tool, and records an Eval result. When you finish, return to this project and compare it with [Stage 3 Tool Use](../stages/03-tool-use-and-hello-agent.en.md), [Stage 4 Workflow Graph](../stages/04-agent-frameworks.en.md), and [Stage 7 Production Engineering](../stages/07-multi-agent-production.en.md).
+Check Lin’s row. **The room booking should say “TBD”.** If the assistant wrote Friday, ask which sentence gave that deadline.
+
+**Using an assistant**　Keep the notes, the list and your corrections. In [A2](../tracks/cli/A2-cli-workflow.en.md), try the same steps with another notice.
+
+**Building an agent**　Save your code or a demo. Connect a tool in [Stage 3](../stages/03-tool-use-and-hello-agent.en.md), plan the steps in [Stage 4](../stages/04-agent-frameworks.en.md) and use an evaluation (Eval) in [Stage 7](../stages/07-multi-agent-production.en.md) to check for invented deadlines.
 
 <details markdown="1">
 <summary>📜 Expand: What does a certificate actually prove?</summary>
@@ -128,4 +127,6 @@ The smallest project can be an Agent that looks up information, calls one tool, 
 
 </details>
 
-<small>Data verified: 2026-12-16 UTC.</small>
+<small>Data verified: 2026-12-16 UTC.<br>
+Hugging Face · 2026-12-03 UTC<br>
+New-course verification: 2026-10-15 UTC; scope limited to Hugging Face Context Course and LangChain Project: Deep Agents.</small>

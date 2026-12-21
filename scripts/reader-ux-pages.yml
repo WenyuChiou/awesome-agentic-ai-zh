@@ -3637,9 +3637,9 @@ pages:
         en: {heading: "🧩 Five words to know first", anchor: -five-words-to-know-first}
         zh-Hans: {heading: "🧩 先分清五个词", anchor: -先分清五个词}
       references:
-        zh-TW: {heading: "📚 全部 12 份參考資料", anchor: -全部-12-份參考資料}
-        en: {heading: "📚 All 12 references", anchor: -all-12-references}
-        zh-Hans: {heading: "📚 全部 12 份参考资料", anchor: -全部-12-份参考资料}
+        zh-TW: {heading: "📚 依用途找教材", anchor: -依用途找教材}
+        en: {heading: "📚 Find a guide by task", anchor: -find-a-guide-by-task}
+        zh-Hans: {heading: "📚 依用途找教材", anchor: -依用途找教材}
       return-route:
         zh-TW: {heading: "🔁 看完要回哪裡？", anchor: -看完要回哪裡}
         en: {heading: "🔁 Where do you return next?", anchor: -where-do-you-return-next}
@@ -3649,7 +3649,7 @@ pages:
         en: {heading: "✅ 30-second completion check", anchor: -30-second-completion-check}
         zh-Hans: {heading: "✅ 30 秒完成检查", anchor: -30-秒完成检查}
     visible_section_minimums:
-      references: {min_links: 12}
+      references: {min_links: 16}
     core_terms:
       section_id: core-terms
       first_exercise_section_id: references
@@ -3675,7 +3675,7 @@ pages:
           zh-TW: {term: Glossary, label: "Glossary（詞典）"}
           en: {term: Glossary, label: Glossary}
           zh-Hans: {term: Glossary, label: "Glossary（词典）"}
-    resource_group_rowspans: [4, 2, 3, 2, 1]
+    resource_group_rowspans: [4, 4, 3, 4, 1]
 
   - id: model-training-guide
     canonical: resources/model-training-guide.md
@@ -3846,8 +3846,8 @@ pages:
     max_open_details: 0
     required_details_count: 2
     visible_section_order:
-      - core-terms
       - chooser
+      - core-terms
       - courses
       - portfolio
     forbidden_terms:
@@ -3865,23 +3865,23 @@ pages:
         - "Eval"
     required_visible_sections:
       core-terms:
-        zh-TW: {heading: "🧩 先分清五個容易混在一起的詞", anchor: -先分清五個容易混在一起的詞}
-        en: {heading: "🧩 First, separate five terms that are easy to mix up", anchor: -first-separate-five-terms-that-are-easy-to-mix-up}
-        zh-Hans: {heading: "🧩 先分清五个容易混在一起的词", anchor: -先分清五个容易混在一起的词}
+        zh-TW: {heading: "🧩 課程與證書有什麼差別", anchor: -課程與證書有什麼差別}
+        en: {heading: "🧩 Courses and credentials", anchor: -courses-and-credentials}
+        zh-Hans: {heading: "🧩 课程与证书有什么差别", anchor: -课程与证书有什么差别}
       chooser:
-        zh-TW: {heading: "⚡ 先選一條，不要全部一起讀", anchor: -先選一條不要全部一起讀}
-        en: {heading: "⚡ Pick one path first—do not read everything at once", anchor: -pick-one-path-firstdo-not-read-everything-at-once}
-        zh-Hans: {heading: "⚡ 先选一条，不要全部一起读", anchor: -先选一条不要全部一起读}
+        zh-TW: {heading: "⚡ 你想先學什麼", anchor: -你想先學什麼}
+        en: {heading: "⚡ Where should I start?", anchor: -where-should-i-start}
+        zh-Hans: {heading: "⚡ 你想先学什么", anchor: -你想先学什么}
       courses:
         zh-TW: {heading: "🎯 精選課程與學習路線", anchor: -精選課程與學習路線}
         en: {heading: "🎯 Selected courses and learning paths", anchor: -selected-courses-and-learning-paths}
         zh-Hans: {heading: "🎯 精选课程与学习路线", anchor: -精选课程与学习路线}
       portfolio:
-        zh-TW: {heading: "🧪 每讀一門課，都留下同一份作品證據", anchor: -每讀一門課都留下同一份作品證據}
-        en: {heading: "🧪 Leave the same piece of work evidence after every course", anchor: -leave-the-same-piece-of-work-evidence-after-every-course}
-        zh-Hans: {heading: "🧪 每学完一门课，都留下同一份作品证据", anchor: -每学完一门课都留下同一份作品证据}
+        zh-TW: {heading: "🧪 怎麼知道自己學會了", anchor: -怎麼知道自己學會了}
+        en: {heading: "🧪 Check what you learned", anchor: -check-what-you-learned}
+        zh-Hans: {heading: "🧪 怎么知道自己学会了", anchor: -怎么知道自己学会了}
     visible_section_minimums:
-      chooser: {min_links: 10}
+      chooser: {min_links: 11}
       courses: {min_links: 14, min_ratings: 13}
       portfolio: {min_links: 3}
     core_terms:

@@ -48,6 +48,7 @@ COURSE_PAIRS = (
     ("https://edu.aliyun.com/certification/cldm02", "⭐⭐⭐"),
 )
 EXTERNAL_URLS = (
+    "https://academy.claude.com/courses/ai-fluency-framework-foundations",
     "https://huggingface.co/learn/agents-course",
     "https://github.com/microsoft/ai-agents-for-beginners",
     "https://github.com/datawhalechina/hello-agents",
@@ -90,27 +91,27 @@ CORE_LABELS = {
         "Certification Exam（认证考试）",
     ),
 }
-PORTFOLIO_LINES = {
+PRACTICE_LINES = {
     "zh-TW": (
-        "我解決的問題：",
-        "Agent 可以使用的工具：",
-        "我怎麼知道它做對：",
-        "失敗時怎麼安全停止：",
-        "可執行程式或 Demo 連結：",
+        "請把這段會議紀錄整理成待辦清單。",
+        "每項列出負責人、工作和期限。",
+        "沒提到的期限請寫「未定」。",
+        "小安週五前交海報草稿。",
+        "小林負責訂會議室。",
     ),
     "en": (
-        "The problem I solved:",
-        "Tools my Agent can use:",
-        "How I know it worked:",
-        "How it stops safely when it fails:",
-        "Runnable code or Demo link:",
+        "Turn these notes into tasks.",
+        "List who, what and when.",
+        "Use “TBD” for missing dates.",
+        "An will send the draft by Friday.",
+        "Lin will book the room.",
     ),
     "zh-Hans": (
-        "我解决的问题：",
-        "Agent 可以使用的工具：",
-        "我怎么知道它做对了：",
-        "失败时怎么安全停止：",
-        "可执行代码或 Demo 链接：",
+        "请把这段会议记录整理成待办清单。",
+        "每项列出负责人、工作和期限。",
+        "没提到的期限请写「未定」。",
+        "小安周五前交海报草稿。",
+        "小林负责预订会议室。",
     ),
 }
 
@@ -138,16 +139,20 @@ def test_visible_path_keeps_terms_chooser_courses_portfolio_and_return_route(
     for label in CORE_LABELS[locale]:
         token = f"**{label}**"
         assert token in visible
-        assert visible.index(token) < chooser
+        assert chooser < visible.index(token) < table
 
     assert chooser < table < portfolio
     assert tuple(
         line.strip()
         for line in re.search(r"```text\n(.*?)\n```", visible, re.DOTALL).group(1).splitlines()
-    ) == PORTFOLIO_LINES[locale]
+    ) == PRACTICE_LINES[locale]
 
     suffix = {"zh-TW": "", "en": ".en", "zh-Hans": ".zh-Hans"}[locale]
+    assert f'href="../index{suffix}.md#course-map"' in visible
+    assert visible.index("<small>") > portfolio
+    assert visible.index(f"../tracks/cli/A1-cli-intro{suffix}.md") < chooser
     for stage in (
+        f"../tracks/cli/A2-cli-workflow{suffix}.md",
         f"../stages/03-tool-use-and-hello-agent{suffix}.md",
         f"../stages/04-agent-frameworks{suffix}.md",
         f"../stages/07-multi-agent-production{suffix}.md",
@@ -330,13 +335,13 @@ def test_course_fact_pack_does_not_recommend_unavailable_wandb_portal() -> None:
 
     ux = yaml.safe_load((ROOT / "scripts/reader-ux-pages.yml").read_text(encoding="utf-8"))
     page = next(page for page in ux["pages"] if page["canonical"] == "resources/courses.md")
-    assert page["visible_section_minimums"]["chooser"] == {"min_links": 10}
+    assert page["visible_section_minimums"]["chooser"] == {"min_links": 11}
     assert page["visible_section_minimums"]["courses"] == {"min_links": 14, "min_ratings": 13}
     assert page["resource_group_rowspans"] == [3, 6, 2, 2]
 
 
 @pytest.mark.parametrize("locale", PAGES)
-def test_course_picker_renders_all_eight_choices_outside_disclosures(locale: str) -> None:
+def test_course_picker_renders_all_nine_choices_outside_disclosures(locale: str) -> None:
     """The phone layout must retain each complete choice and its original links."""
     import markdown
     import xml.etree.ElementTree as ET
@@ -355,7 +360,12 @@ def test_course_picker_renders_all_eight_choices_outside_disclosures(locale: str
     picker = ET.fromstring(rendered)
     assert len(picker.findall("./div[@align='center']/table/thead/tr/th")) == 3
     rows = picker.findall("./div[@align='center']/table/tbody/tr")
-    assert len(rows) == 8
+    assert len(rows) == 9
+    assert "AI Fluency" in "".join(rows[0].itertext())
+    prerequisites = "".join(rows[1].findall("td")[0].itertext())
+    assert "Python" in prerequisites
+    assert {"zh-TW": "語言模型", "zh-Hans": "语言模型", "en": "language models"}[locale] in prerequisites
+    assert "Hugging Face" in "".join(rows[1].itertext())
     for row in rows:
         cells = row.findall("td")
         assert len(cells) == 3
@@ -364,5 +374,16 @@ def test_course_picker_renders_all_eight_choices_outside_disclosures(locale: str
         assert row.find(".//br") is None
         assert row.find(".//details") is None
     assert [link.attrib["href"] for link in picker.findall(".//a[@href]")] == list(
-        EXTERNAL_URLS[:10]
+        EXTERNAL_URLS[:11]
+    )
+
+
+def test_narrow_course_table_has_room_for_course_names_and_the_prompt() -> None:
+    css = (ROOT / "docs/stylesheets/extra.css").read_text(encoding="utf-8")
+    narrow = "\n".join(re.findall(r"@media \(max-width: 440px\) \{(.*?)\n\}", css, re.S))
+    assert '.reader-resource-catalog tr:has(> td:nth-of-type(2) > [data-field="rating"])' in narrow
+    assert 'grid-template-columns: minmax(0, 1fr)' in narrow
+    assert re.search(
+        r":has\(\.reader-course-picker\) \.highlight pre > code\s*\{[^}]*white-space: pre-wrap",
+        css,
     )

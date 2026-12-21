@@ -1,146 +1,95 @@
-# `resources/` 工具柜
+# 学习资源
 
 <div align="right">
   <a href="./README.md">繁體中文</a> | <strong>简体中文</strong> | <a href="./README.en.md">English</a>
 </div>
 
-先想想你卡在哪一步。要安装工具、查名词，还是找个示例跟着做？从下表挑一份需要的指南就好。
+想用平常的聊天窗口试试看？从海报提醒开始就好。想自己写代码，再看 Python 示例。
 
 ## 🧭 你现在卡在哪里？
 
-需要时再看　[开源项目入门](../resources/github-guide.zh-Hans.md) · [第一次运行 Python 示例](../resources/first-python.zh-Hans.md)
-
-<div class="reader-route-table" role="region" tabindex="0" aria-label="依需求选择资源">
+<div class="reader-route-table" data-guide-index="true" role="region" tabindex="0" aria-label="你想做什么">
 <table align="center">
-<thead>
-<tr>
-<th scope="col" align="left">你现在想做什么</th>
-<th scope="col" align="left" width="340">先打开这一份</th>
-</tr>
-</thead>
+<thead><tr><th scope="col">你想做什么</th><th scope="col">从这里开始</th></tr></thead>
 <tbody>
-<tr>
-<td align="left">我完全没写过 code，不知道怎么开始</td>
-<td align="left"><a href="setup-guide.zh-Hans.md"><code>setup-guide.zh-Hans.md</code></a></td>
-</tr>
-<tr>
-<td align="left">我想按完整学习地图开始</td>
-<td align="left"><a href="../README.zh-Hans.md">主页</a> → <a href="../stages/00-foundations.zh-Hans.md">Stage 0</a></td>
-</tr>
-<tr>
-<td align="left">我分不清模型怎么学会、怎么被调整、什么时候只是在生成答案</td>
-<td align="left"><a href="model-training-guide.zh-Hans.md"><code>model-training-guide.zh-Hans.md</code></a></td>
-</tr>
-<tr>
-<td align="left">我看到一个词，但不知道意思</td>
-<td align="left"><a href="glossary.zh-Hans.md">查词卡</a></td>
-</tr>
-<tr>
-<td align="left">我分不清这四个名字：OpenRouter＝统一模型 API／router；Ollama＝本地模型 runtime；OpenCode／Pi＝coding agent／toolkit</td>
-<td align="left"><a href="cli-agents-guide.zh-Hans.md"><code>cli-agents-guide.zh-Hans.md</code></a></td>
-</tr>
-<tr>
-<td align="left">我想做出第一个操作卡（Skill）、工具接头（MCP server）或文档流程</td>
-<td align="left"><a href="cookbook.zh-Hans.md">实践食谱</a></td>
-</tr>
-<tr>
-<td align="left">我写了工具说明（tool schema），但模型一直选错工具</td>
-<td align="left"><a href="schema-design-cheatsheet.zh-Hans.md"><code>schema-design-cheatsheet.zh-Hans.md</code></a></td>
-</tr>
-<tr>
-<td align="left">我想找能接 Notion、Office、数据库或浏览器的工具</td>
-<td align="left"><a href="mcp-skills-catalog.zh-Hans.md"><code>mcp-skills-catalog.zh-Hans.md</code></a></td>
-</tr>
-<tr>
-<td align="left">我想选一门课，或先看证书有没有用</td>
-<td align="left"><a href="courses.zh-Hans.md"><code>courses.zh-Hans.md</code></a></td>
-</tr>
-<tr>
-<td align="left">我想知道 agent 是在终端、编辑器、云端还是自己的设备里工作</td>
-<td align="left"><a href="agent-paradigms.zh-Hans.md"><code>agent-paradigms.zh-Hans.md</code></a></td>
-</tr>
-<tr>
-<td align="left">我想直接复制一个小助手 agent（subagent）派遣范例</td>
-<td align="left"><a href="subagent-cookbook.zh-Hans.md"><code>subagent-cookbook.zh-Hans.md</code></a></td>
-</tr>
-<tr>
-<td align="left">我想自己设计、组合或排查小助手 agent（subagent）</td>
-<td align="left"><a href="subagent-advanced.zh-Hans.md"><code>subagent-advanced.zh-Hans.md</code></a></td>
-</tr>
-<tr>
-<td align="left">我想替这个项目写内容或提交 PR</td>
-<td align="left"><a href="style-guide.zh-Hans.md"><code>style-guide.zh-Hans.md</code></a></td>
-</tr>
+<tr><td align="left">试用现成的助手</td><td align="left"><a href="../tracks/cli/A1-cli-intro.zh-Hans.md">A1 改一行海报提醒</a></td></tr>
+<tr><td align="left">先弄懂 AI 智能体</td><td align="left"><a href="../stages/00-foundations.zh-Hans.md">Stage 0 认识智能体</a></td></tr>
+<tr><td align="left">请助手陪我学</td><td align="left"><a href="study-plan.zh-Hans.md">用食谱练习</a></td></tr>
+<tr><td align="left">找一门适合的课</td><td align="left"><a href="courses.zh-Hans.md">比较课程</a></td></tr>
+<tr><td align="left">自己写代码</td><td align="left"><a href="../resources/first-python.zh-Hans.md">第一次运行 Python</a></td></tr>
 </tbody>
 </table>
 </div>
 
+教材里常会连到 GitHub。想知道怎么找示例、看项目说明，可以先读[开源项目入门](../resources/github-guide.zh-Hans.md)。
+
 ## 🧩 先分清五个词
 
-- **Reference（参考资料）**：卡住时回来查的补充资料，不是另一条要从头读完的必修课。
-- **Guide（指南）**：带你沿着一条清楚路线做选择，告诉你先做什么、下一步去哪里。
-- **Cookbook（食谱）**：像食谱一样给你可以跟着做的完整小范例，目标是先做出成果。
-- **Catalog（目录）**：把很多工具放在同一处，方便搜索和比较。
-- **Glossary（词典）**：先给短定义，再把你送到讲得更完整的章节。
+- **Reference（参考资料）** 卡住时，可以翻回来查一个概念或一个做法。
+- **Guide（指南）** 跟着步骤准备工具，再试着完成第一个小任务。
+- **Cookbook（食谱）** 挑一个例子照着做，再对照结果看有没有做对。
+- **Catalog（目录）** 把能做类似工作的工具放在一起，方便你挑选。
+- **Glossary（词典）** 先查一个词的意思，再回到原来的章节继续读。
 
-## 📚 全部 12 份参考资料
+<a id="-全部-12-份参考资料"></a>
 
-想找课程、项目或工具？先找到想看的分类，再挑一项试试。
+## 📚 依用途找教材
 
-<div class="reader-reference-table" role="region" tabindex="0" aria-label="学习资源比较">
+<div class="reader-reference-table" data-guide-index="true" role="region" tabindex="0" aria-label="分类">
 <table align="center">
-<thead><tr><th scope="col">类型</th><th scope="col" width="340">文件</th><th scope="col">最适合什么时候看</th><th scope="col">它不负责什么</th></tr></thead>
+<thead><tr><th scope="col">分类</th><th scope="col">教材</th><th scope="col">你可以学到什么</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">开始与选择</th><td><a href="setup-guide.zh-Hans.md">setup-guide.zh-Hans.md</a></td><td>第一次选择 Web、Desktop、IDE、CLI 或 API</td><td>不取代每个产品的最新官方安装页</td></tr>
-<tr><td><a href="glossary.zh-Hans.md">glossary.zh-Hans.md</a></td><td>30 秒查一个名词</td><td>不取代完整章节与实践</td></tr>
-<tr><td><a href="cli-agents-guide.zh-Hans.md">cli-agents-guide.zh-Hans.md</a></td><td>分清模型、模型入口（router）、运行环境（runtime）与 coding agent</td><td>不替你自动开放权限或选择付费方案</td></tr>
-<tr><td><a href="courses.zh-Hans.md">courses.zh-Hans.md</a></td><td>比较课程、实践深度与证书限制</td><td>不保证证书能换到工作</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">入门</th><td align="left"><a href="study-plan.zh-Hans.md">学习计划</a></td><td align="left">用番茄炒蛋的例子，请助手一步步教你。</td></tr>
+<tr><td align="left"><a href="glossary.zh-Hans.md">名词表</a></td><td align="left">查一个看不懂的词，回原章看例子。</td></tr>
+<tr><td align="left"><a href="courses.zh-Hans.md">课程地图</a></td><td align="left">比较上课条件、费用和证书。</td></tr>
+<tr><td align="left"><a href="setup-guide.zh-Hans.md">环境设置</a></td><td align="left">选择网页版、桌面应用或配置开发工具。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">动手与排错</th><td><a href="cookbook.zh-Hans.md">cookbook.zh-Hans.md</a></td><td>制作 Skill、MCP、Office、Gemini Notebook、Zotero 或本地 CLI 工作流</td><td>不把每个主题写成一本长教材</td></tr>
-<tr><td><a href="schema-design-cheatsheet.zh-Hans.md">schema-design-cheatsheet.zh-Hans.md</a></td><td>工具选错或参数经常传错</td><td>不教完整 MCP server 安装</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">工具</th><td align="left"><a href="cli-agents-guide.zh-Hans.md">工具比较</a></td><td align="left">OpenRouter 转接模型，Ollama 在本地运行模型，OpenCode 和 Pi 能帮你改代码。</td></tr>
+<tr><td align="left"><a href="cookbook.zh-Hans.md">实用示例</a></td><td align="left">用 Office 做摘要，或用 Gemini Notebook、Zotero 核对资料。</td></tr>
+<tr><td align="left"><a href="mcp-skills-catalog.zh-Hans.md">工具与技能</a></td><td align="left">用 MCP 接数据库，用技能（Skill）让助手照固定步骤做事。</td></tr>
+<tr><td align="left"><a href="agent-security.zh-Hans.md">权限与安全</a></td><td align="left">让助手只能读指定数据，对外发送前先问你。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">搜索与定位</th><td><a href="model-training-guide.zh-Hans.md">model-training-guide.zh-Hans.md</a></td><td>分清 Pre-training、Post-training、Fine-tuning 与 Inference</td><td>不是从零训练模型的完整课程</td></tr>
-<tr><td><a href="mcp-skills-catalog.zh-Hans.md">mcp-skills-catalog.zh-Hans.md</a></td><td>按工作类型寻找工具接头（MCP server）或操作卡（Skill）</td><td>收录不代表零风险或永远可用</td></tr>
-<tr><td><a href="agent-paradigms.zh-Hans.md">agent-paradigms.zh-Hans.md</a></td><td>分清 agent 运行在终端、编辑器、云端还是自己的设备</td><td>不是产品排行榜</td></tr>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">原理</th><td align="left"><a href="model-training-guide.zh-Hans.md">模型训练</a></td><td align="left">分清楚模型何时在学习、何时在回答。</td></tr>
+<tr><td align="left"><a href="advanced-rag.zh-Hans.md">进阶检索（RAG）</a></td><td align="left">答案漏了关键资料，先查哪一步没找到原文。</td></tr>
+<tr><td align="left"><a href="agent-memory.zh-Hans.md">记忆</a></td><td align="left">决定哪些信息下次可以沿用、哪些该删掉。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Subagent 进阶</th><td><a href="subagent-cookbook.zh-Hans.md">subagent-cookbook.zh-Hans.md</a></td><td>先复制一个小助手 agent 的派遣范例</td><td>不解释全部设计原理</td></tr>
-<tr><td><a href="subagent-advanced.zh-Hans.md">subagent-advanced.zh-Hans.md</a></td><td>自己设计、组合与排查小助手 agent</td><td>不适合第一次使用 CLI agent 时先读</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">开发</th><td align="left"><a href="agent-paradigms.zh-Hans.md">运行环境</a></td><td align="left">比较在自己电脑和云端运行任务的差别。</td></tr>
+<tr><td align="left"><a href="schema-design-cheatsheet.zh-Hans.md">工具说明</a></td><td align="left">助手选错工具时，检查名称、用途和输入。</td></tr>
+<tr><td align="left"><a href="subagent-cookbook.zh-Hans.md">分工示例</a></td><td align="left">试着把一项小任务交给子代理（Subagent）。</td></tr>
+<tr><td align="left"><a href="subagent-advanced.zh-Hans.md">进阶分工</a></td><td align="left">两个助手重复做同一件事时，重新划分工作。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">维护项目</th><td><a href="style-guide.zh-Hans.md">style-guide.zh-Hans.md</a></td><td>写 entry、翻译、表格或提交 PR</td><td>不是普通读者的必读内容</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">协作</th><td align="left"><a href="style-guide.zh-Hans.md">撰写指南</a></td><td align="left">替这份教材补示例、翻译或修改表格。</td></tr>
 </tbody>
 </table>
 </div>
 
 ## 🔁 看完要回哪里？
 
-- 第一次学习：回到 [Stage 0](../stages/00-foundations.zh-Hans.md)。
-- 想用 CLI 完成工作：回到 [Track A1](../tracks/cli/A1-cli-intro.zh-Hans.md)。
-- 想自己写 Agent：回到 [Stage 3](../stages/03-tool-use-and-hello-agent.zh-Hans.md)。
-- 只想重新选择入口：回到 [主页](../README.zh-Hans.md)。
+- 想先弄懂原理，从 [Stage 0](../stages/00-foundations.zh-Hans.md) 开始。
+- 用现成助手，从 [A1 改一行提醒](../tracks/cli/A1-cli-intro.zh-Hans.md) 开始。
+- 想自己做 Agent，到 [Stage 3 接上第一个工具](../stages/03-tool-use-and-hello-agent.zh-Hans.md)。
+- <a href="../index.zh-Hans.md#course-map">回到课程地图</a>
 
 ## ✅ 30 秒完成检查
 
-- [ ] 我知道现在只要打开哪一份资料。
-- [ ] 我没有把 catalog 当成从头读到尾的课本。
-- [ ] 我看完后，知道要回主线的哪一站。
+- [ ] 我选好一份教材，知道第一步要试什么。
+- [ ] 我知道怎么检查结果，也找得到下一步。
 
 <details markdown="1">
-<summary>为什么不把 12 份资料合成一本书？</summary>
+<summary>想读更完整的中文教材？</summary>
 
-因为它们解决不同问题。Glossary 是 30 秒查词，Stage 是几分钟建立概念，Cookbook 是跟着做出成果，Catalog 则是需要时搜索工具。全部混成一本书，读者反而更难找到入口。
-
-想读章节长度的中文教材，可以接着看 [Hello-Agents](https://github.com/datawhalechina/hello-agents)。这个项目负责帮你找路，不重写另一套长教材。
+[Hello-Agents](https://github.com/datawhalechina/hello-agents) 从基本原理讲到实作。想深入某个主题时，可以挑对应的章节读。
 
 </details>
 
 <details markdown="1">
-<summary>Maintainer：三语覆盖与新增 reference 的规则</summary>
+<summary>给维护者的收录原则</summary>
 
-上表 12 份资料都有繁中、英文与简中版本。新增 reference 前要同时符合：
+添加教材前，先确认以下四点。
 
 1. 它有一个现有文件无法取代的工作。
 2. 至少三个 stage、track 或 branch 会需要它。
