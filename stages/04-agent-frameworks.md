@@ -2,11 +2,11 @@
 
 > **繁體中文** | [简体中文](./04-agent-frameworks.zh-Hans.md) | [English](./04-agent-frameworks.en.md)
 
-「幫我寫一段台北旅遊簡介，先給我看，等我點頭再發布。」
+在 Stage 3，你讓助手查了台北的天氣。現在，換你請它寫一篇台北旅遊簡介。
 
-Stage 3 的助手會查天氣了。現在換它寫簡介。資料夠了，還要再查嗎？你還沒點頭，程式該停在哪裡？
+假設景點的地址查到了，開放時間卻還沒查到。助手該繼續找，還是可以動筆了？寫完後，誰能決定要不要發布？
 
-先畫出流程，就能看出哪些步驟交給模型判斷，哪些規則要由程式守住。
+先把步驟畫出來。助手可以判斷還缺什麼資料，程式則要等你同意才能發布。
 
 <!-- freshness: canonical=stages/04-agent-frameworks.md; verified_on=2026-12-16; scope=frameworks,releases,maintenance,licenses,security; max_age_days=90 -->
 
@@ -27,7 +27,7 @@ Stage 3 的助手會查天氣了。現在換它寫簡介。資料夠了，還要
 <tr><td><strong>Framework（框架）</strong></td><td>現成的工具箱。</td><td>用它把查資料和寫草稿接起來，還能保存進度。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">誰來做</th><td><strong>Agent（代理程式）</strong></td><td>能按目標決定下一步的助手。</td><td>它可以判斷要不要再查，能不能發布由程式把關。</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">誰來做</th><td><strong>Agent（代理人）</strong></td><td>能按目標決定下一步的助手。</td><td>它可以判斷要不要再查，能不能發布由程式把關。</td></tr>
 <tr><td><strong>Orchestration（編排）</strong></td><td>像編輯分派工作。</td><td>安排誰查資料、誰寫稿、交接哪些資料，出錯時從哪一步繼續。</td></tr>
 </tbody>
 <tbody>
@@ -68,7 +68,7 @@ Stage 3 的一次來回是 `model → tool call → execute → tool result → 
 
 ## 🚪 進入條件
 
-做完 Stage 3 練習 1–3，能解釋一次成功查詢和一次被擋下的請求，就可以開始。練習 4–6 可以回頭補。看得懂 `async` 和 `await` 會有幫助，第一題還用不到。
+做完 Stage 3 練習 1–3，能說明為什麼一次查得到、另一次被擋下，就可以開始。練習 4–6 選做。第一題用不到 `async` 和 `await`，等程式需要一邊等資料、一邊做別的事再學。
 
 <details markdown="1">
 <summary>⏱ 展開時間、環境與預算</summary>
@@ -156,7 +156,7 @@ Stage 3 的一次來回是 `model → tool call → execute → tool result → 
 - Sequential／Supervisor–Worker：[LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) 可以把 node、edge、state 與 checkpoint 明確畫出。
 - Parallel：適合彼此獨立的研究方向；若工作共享大量 context 或緊密相依，分開反而會遺失資訊。
 - Debate／Society：可延伸閱讀 [AutoGen paper](https://arxiv.org/abs/2308.08155)、[CAMEL](https://arxiv.org/abs/2303.17760)、[ChatDev](https://arxiv.org/abs/2307.07924) 與 [Generative Agents](https://arxiv.org/abs/2304.03442)。論文證明一種設計能被研究，不代表它是你的 production 預設。
-- Claude Code subagent 是 runtime 內建的另一條路：用設定檔隔離 context 與工具，不必自己寫 Python orchestration。完整比較留在 [Stage 5.5](05-claude-code-ecosystem.md#55--subagentsclaude-code-原生-multi-agent-機制-2025-新功能)。
+- 如果只想請另一個助手查開放時間，可以用 Claude Code 的子代理人（Subagent）。用設定檔指定它能用的工具，讓它在自己的對話裡查資料，省下自己寫 Python 分派工作的步驟。見 [Stage 5.5](05-claude-code-ecosystem.md#track-b-start)。
 
 </details>
 
@@ -287,7 +287,9 @@ py -3.11 -m venv .venv
 
 </details>
 
-## 🎒 推薦小專案：有人先檢查的研究摘要流程
+<a id="-推薦小專案有人先檢查的研究摘要流程"></a>
+
+## 🎒 推薦小專案：寫一篇台北旅遊簡介，確認後再發布
 
 用範例資料做一份台北簡介，附上資料來源。先讓一個助手完成，再試著把查資料和寫稿分給兩個助手。你能核對每一句話的來源嗎？
 
@@ -347,14 +349,14 @@ py -3.11 -m venv .venv
 ## ✅ 進 Stage 5 前的自我檢查
 
 - [ ] 我能分清 Agent Loop、Agent framework、Workflow Graph 與 multi-agent，不把它們當同一件事。
-- [ ] 我會先用最簡單方案，只有看到可量測證據才增加 Agent。
-- [ ] 我能說明 State、Checkpoint、Handoff 與 HITL 各自保存或控制什麼。
+- [ ] 我能用同一份簡介比較一個助手和兩個助手的成果，說明分工有沒有幫上忙。
+- [ ] 我知道要記下哪些資料（State）、在哪裡存進度（Checkpoint）、交給誰（Handoff），以及何時請人決定（HITL）。
 - [ ] 我跑過五題的離線測試，並完成至少一條 Ollama Path A。
-- [ ] 我知道 CodeAct 要隔離執行，type-safe output 也仍需檢查內容。
+- [ ] 我知道 CodeAct 產生的程式要隔離執行。就算輸出型別正確，景點的開放時間也可能寫錯。
 
 如果還分不清哪一步該由誰決定，回看選擇圖就好，不用重讀 19 列比較表。
 
-寫旅遊簡介時，可以請另一個助手查景點的開放時間。走開發路線（Track B），接著讀 [Stage 5 — Claude Code Ecosystem](05-claude-code-ecosystem.md) 的 [5.5](05-claude-code-ecosystem.md#55--subagentsclaude-code-原生-multi-agent-機制-2025-新功能) 到 5.7，試著分工。想把助手接進程式，再讀 5.8。
+想一邊寫簡介，一邊請另一個助手查景點的開放時間？走開發路線（Track B），到 [Stage 5](05-claude-code-ecosystem.md) 的 [5.5](05-claude-code-ecosystem.md#track-b-start) 試試，接著讀到 5.7。想把助手接進程式再讀 5.8。
 
 <details markdown="1">
 <summary>💡 展開疑難排解與後續路由</summary>

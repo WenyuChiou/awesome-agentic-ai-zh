@@ -2,9 +2,9 @@
 
 🌐 [English](03-tool-use-and-hello-agent.en.md) | [简体中文](03-tool-use-and-hello-agent.zh-Hans.md) | **繁體中文**
 
-「台北現在幾度？」你可以直接問有天氣工具的個人助手。如果換你寫這個助手，它要去哪裡查？
+「台北現在幾度？」如果模型沒有最新的氣溫，要去哪裡查？
 
-Stage 2 提過，缺了資料就別讓模型猜。這次，模型會請你的程式查氣溫。程式檢查城市和單位，執行工具，再把結果交給模型回答。這就是 **工具使用（Tool Use）**。
+模型會請你的程式查氣溫。程式先檢查城市和單位，再呼叫天氣工具，把結果交給模型回答。這就是**工具使用（Tool Use）**。
 
 **這題固定回傳 26°C**，方便你核對。要查現在的氣溫，還得接上即時天氣資料。
 
@@ -16,11 +16,11 @@ Stage 2 提過，缺了資料就別讓模型猜。這次，模型會請你的程
 - 寫一個天氣工具，擋下缺少城市的請求。
 - 讓助手能再查一次，也知道何時該停。
 - 分清「請程式查資料」和「按固定欄位整理已有的資料」。
-- 用同一組題目比較兩種工具說明或兩個模型。
+- 選做：用同一組題目比較兩種工具說明或兩個模型。
 
 ## 🚪 進入條件
 
-做過 [Stage 2](02-prompt-engineering.md)，看得懂 Python 的函式和字典（`dict`），就可以開始。
+做完 [Stage 2](02-prompt-engineering.md)，先跟著台北的例子看一次。動手寫工具時會用到 Python 的函式和字典（`dict`）。第一次跑程式，可以先看[Python 入門](../resources/first-python.md)。
 
 還沒有專案檔案？到 [GitHub](https://github.com/WenyuChiou/awesome-agentic-ai-zh) 選 **Code → Download ZIP** 並解壓縮。先[安裝 uv 和 Python 3.12](../resources/setup-guide.md#install-python)，再[啟用專案的虛擬環境](../resources/setup-guide.md#stage-3)。本章的 `python` 和 `python -m pip` 都在同一個終端機執行。
 
@@ -160,7 +160,7 @@ macOS／Linux 設定方式是 `export ANTHROPIC_API_KEY="貼上你的金鑰"`。
 
 ## 🛠 動手練習
 
-先做練習 1–3，從查一次、選工具，到知道何時停。練習 4–6 再試多步查詢、處理錯誤和改寫工具說明。
+做完**練習 1–3**，你就知道怎麼查一次、選對工具、讓助手停下來。**練習 4–6 選做**，分別練習多步查詢、處理錯誤和改寫工具說明。
 
 **Track A、B 說的是你想學什麼。** 練習裡的 Path A、B 說的是模型在哪裡跑。就算選了 Track B 自己寫工具，也能在自己的電腦上用 Ollama（Path A），或在雲端用 Anthropic API（Path B）。
 
@@ -565,10 +565,10 @@ python examples/stage-3/06-schema-design/test_anthropic.py
 
 ## ✅ 進 Stage 4 前的自我檢查
 
-- [ ] 我能用自己的話說出 schema → call → execute → result → answer。
+- [ ] 我能拿台北的例子解釋 schema → call → execute → result → answer。誰提出請求？誰查到 26°C？
 - [ ] 我能分清 Tool Call、Tool Result 與 Structured Output。
-- [ ] 我的程式只執行允許清單（allowlist）上的工具，執行前會檢查參數，跑到 `MAX_STEPS` 設定的上限就會停。
+- [ ] 程式只用允許清單（allowlist）上的工具。它會先檢查參數，到了步數上限（`MAX_STEPS`）就停。
 - [ ] 我做完練習 1–3，至少看過一次查詢成功，也看過一次程式怎麼處理錯誤。
-- [ ] 我用同一組題目和同一套計分方式比較模型或 schema，並記下各自的分數。
+- [ ] **選做練習 4 或 6**　我用同一組題目和評分規則，記下不同模型或工具規格（schema）的分數。
 
 能說出 26°C 從哪裡來、哪次請求被擋下，就進入 [Stage 4 — Workflow Graph 與 Agent 框架](04-agent-frameworks.md)。下一章要查台北的資料、寫一段簡介，等你確認再發布。

@@ -2,9 +2,9 @@
 
 🌐 [English](03-tool-use-and-hello-agent.en.md) | **简体中文** | [繁體中文](03-tool-use-and-hello-agent.md)
 
-“台北现在多少度？”你可以直接问有天气工具的个人助手。如果换你写这个助手，它要去哪里查？
+“台北现在多少度？”如果模型没有最新的气温，要去哪里查？
 
-Stage 2 提过，缺了数据就别让模型猜。这次，模型会请你的程序查气温。程序检查城市和单位，运行工具，再把结果交给模型回答。这就是 **工具使用（Tool Use）**。
+模型会请你的程序查气温。程序先检查城市和单位，再调用天气工具，把结果交给模型回答。这就是**工具使用（Tool Use）**。
 
 **这题固定返回 26°C**，方便你核对。要查现在的气温，还得接上实时天气数据。
 
@@ -16,11 +16,11 @@ Stage 2 提过，缺了数据就别让模型猜。这次，模型会请你的程
 - 写一个天气工具，拦下缺少城市的请求。
 - 让助手能再查一次，也知道何时该停。
 - 分清“请程序查数据”和“按固定字段整理已有的数据”。
-- 用同一组题目比较两种工具说明或两个模型。
+- 选做：用同一组题目比较两种工具说明或两个模型。
 
 ## 🚪 进入条件
 
-做过 [Stage 2](02-prompt-engineering.zh-Hans.md)，看得懂 Python 的函数和字典（`dict`），就可以开始。
+做完 [Stage 2](02-prompt-engineering.zh-Hans.md)，先看看台北的例子。动手写工具时会用到 Python 的函数和字典（`dict`）。第一次运行程序，可以先看[Python 入门](../resources/first-python.zh-Hans.md)。
 
 还没有项目文件？到 [GitHub](https://github.com/WenyuChiou/awesome-agentic-ai-zh) 选择 **Code → Download ZIP** 并解压。先[安装 uv 和 Python 3.12](../resources/setup-guide.zh-Hans.md#install-python)，再[激活项目的虚拟环境](../resources/setup-guide.zh-Hans.md#stage-3)。本章的 `python` 和 `python -m pip` 都在同一个终端运行。
 
@@ -160,7 +160,7 @@ macOS／Linux 的设置方式是 `export ANTHROPIC_API_KEY="贴上你的密钥"`
 
 ## 🛠 动手练习
 
-先做练习 1–3，从查一次、选工具，到知道何时停。练习 4–6 再试多步查询、处理错误和改写工具说明。
+做完**练习 1–3**，你就知道怎么查一次、选对工具、让助手停下来。**练习 4–6 选做**，分别练习多步查询、处理错误和改写工具说明。
 
 **Track A、B 说的是你想学什么。** 练习里的 Path A、B 说的是模型在哪里运行。即使选了 Track B 自己写工具，也能在自己的电脑上用 Ollama（Path A），或在云端用 Anthropic API（Path B）。
 
@@ -565,10 +565,10 @@ python examples/stage-3/06-schema-design/test_anthropic.py
 
 ## ✅ 进 Stage 4 前的自我检查
 
-- [ ] 我能用自己的话说出 `schema → call → execute → result → answer`。
+- [ ] 我能用台北的例子解释 schema → call → execute → result → answer。谁提出请求？谁查到 26°C？
 - [ ] 我能分清 Tool Call、Tool Result 与 Structured Output。
-- [ ] 我的程序只运行允许清单（allowlist）上的工具，运行前会检查参数，达到 `MAX_STEPS` 设置的上限就会停。
+- [ ] 程序只用允许清单（allowlist）上的工具。它会先检查参数，到了步数上限（`MAX_STEPS`）就停。
 - [ ] 我做完练习 1–3，至少看过一次查询成功，也看过一次程序怎么处理错误。
-- [ ] 我用同一组题目和同一套计分方式比较模型或 schema，并记下各自的分数。
+- [ ] **选做练习 4 或 6**　我用同一组题目和评分规则，记下不同模型或工具规格（schema）的分数。
 
 能说出 26°C 从哪里来、哪次请求被拦下，就进入 [Stage 4 — Workflow Graph 与 Agent 框架](04-agent-frameworks.zh-Hans.md)。下一章要查台北的数据、写一段简介，等你确认再发布。

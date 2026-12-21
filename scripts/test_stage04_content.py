@@ -223,7 +223,11 @@ def test_tool_examples_lead_to_the_first_workflow(locale: str) -> None:
     assert "1–3" in entry and "4–6" in entry
     assert "stacked 04B" not in workflow
     assert "`PUBLISHED`" in visible and "`REJECTED`" in visible
-    assert ".md#55--" in visible.split("## ✅", 1)[1]
+    # Land just above the localized 5.5 heading, not at a legacy alias below it.
+    stage5 = STAGE4[locale].name.replace("04-agent-frameworks", "05-claude-code-ecosystem")
+    assert f"]({stage5}#track-b-start)" in visible.split("## ✅", 1)[1]
+    handoff = (ROOT / "stages" / stage5).read_text(encoding="utf-8")
+    assert handoff.split('<a id="track-b-start"></a>', 1)[1].lstrip().startswith("## 5.5")
 
 
 @pytest.mark.parametrize("page", STAGE4.values())

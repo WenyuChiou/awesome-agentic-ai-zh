@@ -443,9 +443,9 @@ def test_required_reading_and_featured_resources_are_visible(page: Path) -> None
 
 
 ENTRY_SENTENCES = {
-    "zh-TW": "先做四個核心練習，再為核心練習 4 補 Docker",
-    "en": "Do the four core exercises first and learn Docker for Core Exercise 4",
-    "zh-Hans": "先做四个核心练习，再为核心练习 4 补 Docker",
+    "zh-TW": "先做四個核心練習。練習 4 的 Docker 部分選做。",
+    "en": "Start with the four core exercises. Docker is optional in Exercise 4.",
+    "zh-Hans": "先做四个核心练习。练习 4 的 Docker 部分选做。",
 }
 
 
@@ -475,7 +475,17 @@ def test_six_real_exercises_exist_and_the_four_step_core_path_is_visible(
     assert "../examples/stage-7/04-sdk-advanced/README" in visible
     assert "cd examples/stage-7/01-multi-agent-debate" not in visible
     assert "cd examples/stage-7/04-sdk-advanced" not in visible
-    assert ENTRY_SENTENCES[locale] in visible
+    entry = visible.split("## 🚪", 1)[1].split("## 📚", 1)[0]
+    assert ENTRY_SENTENCES[locale] in entry
+    # The CLI reports passing tests. The per-case scores are in the fixture.
+    first_lab = visible[positions[0] : positions[1]]
+    locator = "def test_baseline_reports"
+    for field in (locator, "case_pass_rates", "baseline", "report"):
+        assert f"`{field}`" in first_lab
+    example = (ROOT / "examples/stage-7/02-eval/test.py").read_text(encoding="utf-8")
+    assert example.count(locator) == 1
+    comparison = example.split(locator, 1)[1].split("\ndef ", 1)[0]
+    assert comparison.count('"case_pass_rates":') == 2
 
 
 PRODUCTION_PATH_HEADINGS = {
@@ -772,8 +782,7 @@ def _modified_chinese_prose(text: str, locale: str, scope: str) -> str:
         return text[start:text.index("\n</details>", start)]
     if scope == "intro":
         start = text.index("-->", text.index("<!-- freshness:")) + 3
-        ending = "先記住上線順序" if locale == "zh-TW" else "先记住上线顺序"
-        return text[start:text.index(ending, start)]
+        return text[start:text.index("\n> **", start)]
     assert scope == "receipt"
     return next(paragraph for paragraph in text.split("\n\n") if "**execution receipt" in paragraph)
 
