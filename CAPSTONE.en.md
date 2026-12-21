@@ -11,9 +11,11 @@ You need **120 USB drives, 32 GB each**, by 5 pm Friday for a workshop next Wedn
 - [Track A · Use an assistant](#track-a-project) to check the emails and prices. Review the changes, update one Excel workbook and write a three-line report.
 - [Track B · Build a tool](#track-b-project) that lets a colleague check each proposed change before saving it.
 
-[Download the practice kit (ZIP)](examples/capstone/quotation-review/materials/en.zip) · [Read the instructions](examples/capstone/quotation-review/materials/en/start.txt) · [Last week’s workbook](examples/capstone/quotation-review/materials/en/quotes.xlsx)
+**Using an assistant**　[Download the practice kit (ZIP)](examples/capstone/quotation-review/materials/en.zip) · [Read the instructions](examples/capstone/quotation-review/materials/en/start.txt) · [Last week’s workbook](examples/capstone/quotation-review/materials/en/quotes.xlsx)
 
-On a GitHub file page, select **Download raw file**. Unzip the kit and copy `quotes.xlsx` to `work.xlsx`. Use this copy for both rounds. The emails, quotes and product pages are fictional. All you need is a spreadsheet app that can open Excel files. You can leave your work accounts disconnected.
+**Building a tool**　[Download instructions and local starter](examples/capstone/quotation-review/builder/README.en.md). Download the full project. Keep `builder` and `materials` side by side. The practice kit above contains only the data.
+
+On a GitHub file page, select **Download raw file** for a single file. All emails, quotes and product pages are fictional. Neither track needs a company account.
 
 Read the emails and check the product pages. Compare the numbers. Review the proposed changes before you update Excel and write the report.
 
@@ -26,7 +28,7 @@ Read the emails and check the product pages. Compare the numbers. Review the pro
 
 ## Track A · Compare quotes
 
-[Download the kit](examples/capstone/quotation-review/materials/en.zip), unzip it and copy `quotes.xlsx` to `work.xlsx`. Start with `batch-1`.
+[Download the kit](examples/capstone/quotation-review/materials/en.zip) and unzip it. Copy `quotes.xlsx` to `work.xlsx`. Update that same copy in both rounds. Any spreadsheet app that opens Excel files will do. Start with `batch-1`.
 
 **Just using an app?** Try the [reminder exercise](branches/for-everyday-users.en.md#reminder-practice). Can you point to the source, leave the missing time open and verify that nothing was sent? You’re ready to compare quotes. Leave your inbox disconnected.
 
@@ -85,6 +87,14 @@ In a chat app, **there’s no approval button to look for**. You decide which ce
 
 Keep the formulas in columns I through K and the delivery note in O. Save, reopen and check the totals. Copy the 9 am version to `0900.xlsx`, then keep working in `work.xlsx`. [Compare with round one](examples/capstone/quotation-review/materials/en/reference/round-1.xlsx)
 
+**Save your 9 am recommendation with the snapshot.** In E12 your manager asks for three lines and an update by 11:30. Try writing yours before reading this example.
+
+> If we decide now, I recommend A. The total is 10,500 including delivery. Order before noon today for delivery by 3 pm Friday.
+>
+> B costs 900 less but hasn’t confirmed arrival.
+>
+> C hasn’t quoted the 32 GB model. Wait for approval before replying or ordering.
+
 ### 5. Six more emails arrive at 11 am. What changes?
 
 Give your assistant the six messages in `batch-2` and the 9 am version of `work.xlsx`. For text only, paste the four sheets separately with their names and column headers. Then add this request.
@@ -115,7 +125,7 @@ In E18, B guarantees delivery by 16:00 Friday. Update B’s delivery terms, sour
 
 After updating the 11 am report, save `work.xlsx` and copy it to `1100.xlsx`. Keep both the 9 am and 11 am copies so you have both weekly reports. Give your assistant the 11 am workbook and the same six emails. Expect zero changes and three rows in Quote history. Reopen the file, check the original formulas and delivery note, then [compare with round two](examples/capstone/quotation-review/materials/en/reference/round-2.xlsx).
 
-**Done with Track A?** Keep the original workbook, both snapshots and both reports. Can you point a colleague to E18, explain the savings and show that a repeat run adds nothing? That’s enough. Sending mail, placing orders and scheduling a flow are outside this exercise.
+**Done with Track A?** Keep the original, the 9 am and 11 am snapshots and two three-line reports. If a colleague asks why you switched from A to B, show them E18, calculate the savings and repeat the run to show nothing gets counted twice. No need to send mail, place orders or schedule anything.
 
 [Optional · Save your rules as a Skill and practice approval with Outlook and Excel](examples/capstone/quotation-review/README.en.md)
 
@@ -151,7 +161,9 @@ Find the last price paid for USB32 in `history.csv`. The latest row by date is f
 
 ## Track B · Build the tool
 
-[Download instructions and local starter](examples/capstone/quotation-review/builder/README.en.md). Download the whole project so the sample data stays beside the code. Run the first batch and check why B has no total yet.
+Follow the [starter instructions](examples/capstone/quotation-review/builder/README.en.md) to download the full project. Run the first batch from `builder`. A has a total. Why is B still blank?
+
+**Run `python starter.py score --save` before editing to save the starter’s five answers.** The write demo changes only four cells for A in `.cache/practice.xlsx`. The commands below are for Windows. The starter includes macOS and Linux commands too.
 
 Start after the core self-checks for Stages 0–8. Stage 7.5 is optional. You can add more assistants or look up documents before answering if the task calls for it later.
 
@@ -159,8 +171,10 @@ Start after the core self-checks for Stages 0–8. Stage 7.5 is optional. You ca
 
 1. **Make a first version.** Let someone select the data with a command or a screen. Read the files and show the cell, old value, proposed value and source. Try rejecting the proposal. Check that the original hasn’t changed.
 2. **Try an approval.** Write only the reviewed changes to a practice copy. If someone edited it first, compare again. Recover from the last saved version if an update fails. Run the same batch twice and check for duplicates.
-3. **Practice on 5 cases.** Try a discount, box pricing, a dispatch date without an arrival date, mismatched capacity and a forwarded duplicate. Define what should happen before writing each check. These are your **development cases**.
-4. **Set aside 3 more cases for the end.** Wait until your code is ready to open the three cases in the starter. That way you can see how it handles quotes it hasn’t seen. Ask a colleague to replace any cases you’ve already read. This set of unseen cases is your **frozen holdout**. Record the data version. Compare your original approach (**baseline**) and your new one on the same cases. For each, record attempts, passes and failures. After a fix, rerun earlier checks and verify on fresh cases.
+3. **Practice on 5 cases.** Try a discount, box pricing, a dispatch date without an arrival date, mismatched capacity and a forwarded duplicate. These are your **development cases**. Define success for each one. After your edits, run `python starter.py score --compare`. The saved answers are your **baseline**.
+4. **Keep 3 cases for the end.** These unseen cases form the **frozen holdout**. Ask a colleague to replace any you’ve seen. Run `python starter.py score --split final`. This compares your results with reusing last week’s sheet. You can’t use `--compare` here. Record the data version, attempts, passes and errors for each case. After fixing an error, retest earlier cases and check fresh ones.
+
+**The eight cases test only the comparison rules.** Add writes for B, quote history and report updates. Ask a colleague to reject a change, approve one, then try recovering from an interruption. Repeat a batch and check for duplicates.
 
 **Done with Track B?** Share code, sample data, instructions, test results and a record of one recovery. Sketch or describe where data comes from, who can edit the sheet and when the tool waits for a person. A colleague should be able to repeat your results.
 
@@ -188,11 +202,13 @@ Start after the core self-checks for Stages 0–8. Stage 7.5 is optional. You ca
 
 ## Where else could you use this?
 
-- <img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" alt=""> **Researcher**　Which figures changed between versions of a paper?
-- <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" alt=""> **Developer**　Which failures are new in the second test report?
-- <img class="course-symbol" src="resources/ui/course/teacher.webp" width="28" height="28" alt=""> **Teacher**　Which answers need updating after a lesson changes?
-- <img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" alt=""> **Knowledge worker**　After two meetings, which tasks still have no owner?
-- <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" alt=""> **Everyday user**　Which store can deliver on time for less, including shipping?
+**Optional practice.** Pick a question that fits your work or daily life. You don’t need to submit a second project.
+
+- <img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" alt=""> **[Researcher](branches/for-researcher.en.md)**　Which figures changed between versions of a paper?
+- <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" alt=""> **[Developer](branches/for-developer.en.md)**　Which failures are new in the second test report?
+- <img class="course-symbol" src="resources/ui/course/teacher.webp" width="28" height="28" alt=""> **[Teacher](branches/for-teacher.en.md)**　Which answers need updating after a lesson changes?
+- <img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" alt=""> **[Knowledge worker](branches/for-knowledge-worker.en.md)**　After two meetings, which tasks still have no owner?
+- <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" alt=""> **[Everyday user](branches/for-everyday-users.en.md)**　Which store can deliver on time for less, including shipping?
 
 ## How to show your work
 

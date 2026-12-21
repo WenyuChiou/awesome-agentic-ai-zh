@@ -9,9 +9,9 @@
 <a id="use-cases-developer-scenarios--how-ai-helps"></a>
 ## 📌 What this path helps you do
 
-An AI coding assistant reads files, edits code, and runs commands. It is fast and can be wrong. This path teaches you to narrow the task, understand each change, and let a person decide whether to keep it.
+A teammate gets stuck following the installation steps in `README.md`, the file that explains the project. Ask your AI coding assistant to spot one confusing sentence. Can you make it clearer and keep every command intact?
 
-Start with [A1](../tracks/cli/A1-cli-intro.en.md) and [A2](../tracks/cli/A2-cli-workflow.en.md). Read sections 5.1–5.4 of [Stage 5](../stages/05-claude-code-ecosystem.en.md), then try the exercises in [A3](../tracks/cli/A3-cli-production.en.md). [Stage 8](../stages/08-agent-interfaces.en.md) is optional but recommended. If you’re on Track B, you can start with [Stage 7](../stages/07-multi-agent-production.en.md).
+New to coding assistants? Choose a tool in [A1](../tracks/cli/A1-cli-intro.en.md) and practice giving instructions in [A2](../tracks/cli/A2-cli-workflow.en.md). Read sections 5.1–5.4 of [Stage 5](../stages/05-claude-code-ecosystem.en.md), then review changes in [A3](../tracks/cli/A3-cli-production.en.md). Try [Stage 8](../stages/08-agent-interfaces.en.md) for other interfaces. If you’ve already built a tool, [Stage 7](../stages/07-multi-agent-production.en.md) covers testing it and deciding when to ask a person first.
 
 ## 🎯 Learning goals
 
@@ -52,22 +52,36 @@ After this exercise, try answering four questions.
 <a id="code-review"></a>
 ## 🛠 First exercise: make one small, reversible change
 
-Use a disposable demo repo or a new branch. Paste this to a Coding Agent:
+Use a practice Git repository that already tracks `README.md`. Run `git status --short` in the project folder. If it lists any files, switch to a clean practice copy. Then paste this into your assistant.
+
 ```text
-First make a read-only plan; do not modify any files.
-Task: find one sentence in README.md that could be clearer without changing its technical meaning.
-Report which sentence, why it is small scope, which test or documentation check to run, and how to rollback.
-Before my explicit human Approval, do not write files. After approval, modify only README.md.
-Show git diff -- README.md and report the Test result. Do not push, merge, or deploy.
+Read only README.md.
+Find one unclear sentence.
+Show it and your revision.
+Keep the meaning and
+every command intact.
+How can I test the change
+and undo it?
+
+Wait for my explicit
+approval before writing.
+Edit only the sentence
+I approve. Show the diff.
+Do not stage or commit.
+Do not push, merge, or deploy.
 ```
-Read the plan and approve it as a human. After the change, run:
+
+Give the **read-only plan** a human review. If the revision works for you, reply “Yes, change only that sentence.” Run these checks yourself.
 
 ```powershell
+git status --short
 git diff -- README.md
-# Then run this repository's documentation test or smallest relevant test
+git diff --check -- README.md
 ```
 
-If wrong, confirm README.md has no other work and Rollback only this exercise’s change; never clear the whole worktree.
+The first line should list only `README.md`. Use the second to compare the wording and check every command. The third checks for formatting issues such as trailing spaces. If the project has a documentation test, run that too.
+
+To **undo the change** (rollback), check that nobody else has edited that sentence. Put the original wording back in your editor, save and rerun the first command. Expect no output. Never clear the whole worktree.
 
 <a id="recommended-tools"></a><a id="tier-progression"></a>
 ## 📚 Choose an entry point
@@ -155,9 +169,9 @@ Read these six guides in order. Look for the answer to one question in each.
 <a id="other-branches-also-apply"></a>
 ## ✅ Completion check and next stop
 - [ ] I can explain Coding Agent／Harness, Router, and Local Model Runtime.
-- [ ] The tool gives a read-only plan and changes one file only after human Approval.
-- [ ] I read the complete Diff and ran the relevant Test.
-- [ ] I know how to Rollback only this change, and the tool did not push, merge, or deploy.
+- [ ] The assistant proposed a change and waited for my approval before editing that sentence.
+- [ ] I checked the diff and ran the formatting check.
+- [ ] I can undo just that edit. The assistant did not push, merge or deploy.
 
 Next stop: design Skills／MCP with [Stage 5](../stages/05-claude-code-ecosystem.en.md); build Eval, Observability, and production gates with [Stage 7](../stages/07-multi-agent-production.en.md); compare CLI agents in the [CLI agent guide](../resources/cli-agents-guide.en.md).
 

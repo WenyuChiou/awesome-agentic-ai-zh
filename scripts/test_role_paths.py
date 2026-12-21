@@ -261,17 +261,17 @@ EVERYDAY_USER_REQUIRED_READING_URLS = (
 
 DEVELOPER_EXERCISE_SAFETY = {
     "zh-TW": (
-        "在我明確人工批准前，不要寫檔。",
+        "等我明確同意才能寫檔。",
         "不要 push、merge 或 deploy。",
         "不要用會清掉整個工作區的指令。",
     ),
     "en": (
-        "Before my explicit human Approval, do not write files.",
+        "Wait for my explicit\napproval before writing.",
         "Do not push, merge, or deploy.",
         "never clear the whole worktree.",
     ),
     "zh-Hans": (
-        "在我明确人工 Approval 前不要写文件。",
+        "等我明确同意才能写入文件。",
         "不要 push、merge 或 deploy。",
         "不要清空整个工作区。",
     ),
@@ -927,8 +927,13 @@ def test_developer_copy_block_is_small_reviewable_and_human_gated(locale: str) -
     ):
         assert token.casefold() in exercise.casefold()
     assert re.search(r"human|人工", exercise, flags=re.IGNORECASE)
-    for sentence in DEVELOPER_EXERCISE_SAFETY[locale]:
-        assert sentence.casefold() in exercise.casefold(), (locale, sentence)
+    prompt = re.search(r"```text\n(.+?)\n```", exercise, re.DOTALL)
+    assert prompt
+    permission, no_publish, rollback = DEVELOPER_EXERCISE_SAFETY[locale]
+    for sentence in (permission, no_publish):
+        assert sentence.casefold() in prompt[1].casefold(), (locale, sentence)
+    assert rollback.casefold() in exercise.casefold()
+    assert "git status --short" in exercise and "git diff --check -- README.md" in exercise
     for sentence in DEVELOPER_NON_SYNONYM_TEXT[locale]:
         assert sentence.casefold() in visible.casefold(), (locale, sentence)
     assert PI_NO_BUILT_IN_SANDBOX[locale].casefold() in visible.casefold()
@@ -988,13 +993,15 @@ def test_knowledge_worker_first_exercise_is_copyable_grounded_and_human_gated(lo
     ):
         assert token.casefold() in exercise.casefold(), (locale, token)
     grounded_rules = {
-        "zh-TW": ("不要補猜沒有寫出的名字或日期", "填「未知」", "Needs confirmation 填「是」"),
+        "zh-TW": ("不要猜名字或日期。", "填「未知」", "Needs confirmation 填「是」"),
         "en": ("do not invent names or dates", "write “unknown”", "mark Needs confirmation “yes”"),
-        "zh-Hans": ("不要补猜没有写出的名字或日期", "填“未知”", "Needs confirmation 填“是”"),
+        "zh-Hans": ("不要猜名字或日期。", "填“未知”", "Needs confirmation 填“是”"),
     }[locale]
+    prompt = re.search(r"```text\n(.+?)\n```", exercise, re.DOTALL)
+    assert prompt
     for rule in grounded_rules:
-        assert rule.casefold() in exercise.casefold(), (locale, rule)
-    assert re.search(r"do not (send|post|write)|不要.{0,10}(寄出|發送|发送|寫回|写回)", exercise, re.IGNORECASE)
+        assert rule.casefold() in prompt[1].casefold(), (locale, rule)
+    assert re.search(r"do not (send|post|write)|不要.{0,10}(寄出|發送|发送|寫回|写回)", prompt[1], re.IGNORECASE)
 
 
 @pytest.mark.parametrize("locale", ("zh-TW", "en", "zh-Hans"))

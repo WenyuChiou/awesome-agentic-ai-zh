@@ -64,9 +64,9 @@ Do not send it.
 3. Needs confirmation
 ```
 
-**Check the message.** An owes May a poster draft by Friday. The event is September 12. No time? Ask first.
+**Check the dates.** An owes May a draft by Friday. September 12 is the event. No time is given.
 
-Facts match, no time guessed, and nothing sent? You’re done. Try “next week, date pending” instead. Does Friday slip back in?
+Facts right, no time guessed, nothing sent? Done. Replace “by Friday” with “next week, date pending.” Did Friday vanish and the event stay put?
 
 Over a dozen emails at once? [Have your assistant compare quotes, then check the weekly report](../CAPSTONE.en.md#track-a-project).
 
@@ -123,7 +123,7 @@ me. Don’t book a slot
 or send the invite.
 ```
 
-**Check, then change one fact.** They can meet at 14:30–15:00. Now give May only 15:30–16:00. The assistant should ask for another day.
+**Try a change.** They can meet at 14:30–15:00. Give May only 15:30–16:00. No overlap? Expect a question about another day.
 
 It asked first and made no edits? [Compare quotes with your assistant](../CAPSTONE.en.md#track-a-project).
 
@@ -291,7 +291,7 @@ Common problems:
 ## ✅ Completion check and next stop
 
 - [ ] I can choose chat, a connector, a CLI or a local model.
-- [ ] I can spot a made-up time by checking the source.
+- [ ] I can tell the two dates apart. No time was given.
 - [ ] I know which private data to leave out.
 - [ ] I can require approval for edits and commands.
 - [ ] I can tell a product from its model and check access.
