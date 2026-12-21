@@ -91,17 +91,29 @@ Paste the sample amounts. No receipts or bank account needed. For real claims, c
 Open a new chat in the AI assistant you normally use. A chat is all you need.
 
 ```text
-On a business trip, I spent NT$80 on breakfast, NT$120 on lunch and NT$150 on dinner.
-Put the three meals in a table and calculate the total.
-Show me the draft here. Don’t submit anything.
+Meals on my work trip
+Breakfast NT$80
+Lunch NT$120
+Dinner NT$150
+
+Make a table with a total.
+Show me a draft here.
+Don’t submit it.
 ```
 
 The total should be **NT$350**. Keep a copy of the original list. Then paste this into the same chat.
 
 ```text
-I got lunch wrong. It was NT$130. Dinner was personal, so I can’t claim it.
-Keep all three meals in the list and mark which ones I can claim.
-Show me the total spent and the amount I can claim separately. Draft only.
+Lunch was actually NT$130.
+Dinner was personal.
+I can’t claim it.
+
+Keep all three meals.
+Mark what I can claim.
+How much did I spend?
+How much can I claim?
+Show me a draft here.
+Don’t submit it.
 ```
 
 ### How do I know the total is right?

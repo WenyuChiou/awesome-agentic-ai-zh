@@ -1888,9 +1888,9 @@
       },
       "reference_count": 3,
       "sources": [
-        "stages/00-foundations.en.md",
-        "stages/00-foundations.md",
-        "stages/00-foundations.zh-Hans.md"
+        "resources/first-python.en.md",
+        "resources/first-python.md",
+        "resources/first-python.zh-Hans.md"
       ]
     },
     "ergut/mcp-logseq": {
@@ -2674,9 +2674,9 @@
       },
       "reference_count": 3,
       "sources": [
-        "stages/00-foundations.en.md",
-        "stages/00-foundations.md",
-        "stages/00-foundations.zh-Hans.md"
+        "resources/first-python.en.md",
+        "resources/first-python.md",
+        "resources/first-python.zh-Hans.md"
       ]
     },
     "huggingface/agents-course": {
@@ -2855,9 +2855,9 @@
       "latest_release": null,
       "reference_count": 3,
       "sources": [
-        "stages/00-foundations.en.md",
-        "stages/00-foundations.md",
-        "stages/00-foundations.zh-Hans.md"
+        "resources/first-python.en.md",
+        "resources/first-python.md",
+        "resources/first-python.zh-Hans.md"
       ]
     },
     "jqlang/jq": {
@@ -2880,9 +2880,9 @@
       },
       "reference_count": 3,
       "sources": [
-        "stages/00-foundations.en.md",
-        "stages/00-foundations.md",
-        "stages/00-foundations.zh-Hans.md"
+        "resources/first-python.en.md",
+        "resources/first-python.md",
+        "resources/first-python.zh-Hans.md"
       ]
     },
     "jupyterhub/repo2docker": {
@@ -2927,9 +2927,9 @@
       "latest_release": null,
       "reference_count": 3,
       "sources": [
-        "stages/00-foundations.en.md",
-        "stages/00-foundations.md",
-        "stages/00-foundations.zh-Hans.md"
+        "resources/github-guide.en.md",
+        "resources/github-guide.md",
+        "resources/github-guide.zh-Hans.md"
       ]
     },
     "kaixindelele/chatpaper": {
@@ -5995,9 +5995,9 @@
       "reference_count": 4,
       "sources": [
         "docs/plans/2026-08-27-stage00-retrospective-reader-ux.md",
-        "stages/00-foundations.en.md",
-        "stages/00-foundations.md",
-        "stages/00-foundations.zh-Hans.md"
+        "resources/first-python.en.md",
+        "resources/first-python.md",
+        "resources/first-python.zh-Hans.md"
       ]
     },
     "tobi/qmd": {
@@ -6694,15 +6694,18 @@
         "index.en.md",
         "index.md",
         "index.zh-Hans.md",
+        "resources/first-python.en.md",
+        "resources/first-python.md",
+        "resources/first-python.zh-Hans.md",
+        "resources/github-guide.en.md",
+        "resources/github-guide.md",
+        "resources/github-guide.zh-Hans.md",
         "resources/sponsorship.en.md",
         "resources/sponsorship.md",
         "resources/sponsorship.zh-Hans.md",
         "resources/style-guide.en.md",
         "resources/style-guide.md",
-        "resources/style-guide.zh-Hans.md",
-        "stages/00-foundations.en.md",
-        "stages/00-foundations.md",
-        "stages/00-foundations.zh-Hans.md"
+        "resources/style-guide.zh-Hans.md"
       ]
     },
     "wenyuchiou/awesome-mcp-servers": {
