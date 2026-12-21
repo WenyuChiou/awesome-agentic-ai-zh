@@ -123,6 +123,7 @@ def _without_details(text: str) -> str:
 
 
 def _course_table(text: str) -> str:
+    text = text.split("## 🎯", 1)[1]
     tables = re.findall(r"<table align=\"center\">.*?</table>", text, flags=re.DOTALL)
     assert len(tables) == 1
     return tables[0]
@@ -135,15 +136,28 @@ def test_visible_path_keeps_terms_chooser_courses_portfolio_and_return_route(
     text = PAGES[locale].read_text(encoding="utf-8")
     visible = _without_details(text)
     chooser = visible.index("## ⚡")
-    table = visible.index('<table align="center">')
+    import xml.etree.ElementTree as ET
+
+    terms = visible.index('<div class="reader-core-terms">')
+    courses = visible.index("## 🎯")
+    table = visible.index('<table align="center">', courses)
     portfolio = visible.index("## 🧪")
-
-    for label in CORE_LABELS[locale]:
-        token = f"**{label}**"
-        assert token in visible
-        assert chooser < visible.index(token) < table
-
-    assert chooser < table < portfolio
+    assert chooser < terms < courses < table < portfolio
+    matrix = ET.fromstring(visible[terms:courses].split("</div>", 1)[0] + "</div>")
+    assert len(matrix.findall("./table/thead/tr/th")) == 4
+    groups = matrix.findall("./table/tbody")
+    assert len(groups) == 2
+    for group, count in zip(groups, (3, 2)):
+        rows = group.findall("tr")
+        assert len(rows) == count
+        (label,) = group.findall("tr/th")
+        assert label.get("scope") == "rowgroup" and label.get("rowspan") == str(count)
+        for row in rows:
+            assert len(row.findall("td")) == 3
+            assert all("".join(cell.itertext()).strip() for cell in row.findall("td"))
+    assert [node.text for node in matrix.findall("./table/tbody/tr/td/strong")] == list(
+        CORE_LABELS[locale]
+    )
     assert tuple(
         line.strip()
         for line in re.search(r"```text\n(.*?)\n```", visible, re.DOTALL).group(1).splitlines()
@@ -213,9 +227,10 @@ def test_course_certificate_and_availability_facts_remain_honest(locale: str) ->
         "en": ("not a degree or proof you can deploy", "rarely counts as a degree or a license"),
     }[locale]
     visible = text.split("<details", 1)[0]
+    terms = visible[visible.index("## 🧩"):visible.index("## 🎯")]
     for term, limit in zip(("Certificate of Completion", "Professional Certificate"), limits):
-        line = next(s for s in visible.splitlines() if s.startswith(f"- **{term}"))
-        assert limit in line
+        row = next(r for r in re.findall(r"<tr>(.*?)</tr>", terms, re.S) if f"<strong>{term}" in r)
+        assert limit in re.findall(r"<td>(.*?)</td>", row, re.S)[-1]
     markers = {
         "zh-TW": (
             "Unit 1 測驗達 80%",
@@ -385,6 +400,9 @@ def test_course_picker_renders_all_nine_choices_outside_disclosures(locale: str)
     assert "Python" in prerequisites
     assert {"zh-TW": "語言模型", "zh-Hans": "语言模型", "en": "language models"}[locale] in prerequisites
     assert "Hugging Face" in "".join(rows[1].itertext())
+    for row in rows[2:]:
+        assert "Python" in "".join(row.itertext())
+    assert ".NET" in "".join(rows[2].itertext())
     for row in rows:
         cells = row.findall("td")
         assert len(cells) == 2

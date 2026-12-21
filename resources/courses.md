@@ -18,15 +18,15 @@
 
 | 你的起點 | 推薦課程與第一步 |
 |:---|:---|
-| 用好現成的助手 | [AI Fluency](https://academy.claude.com/courses/ai-fluency-framework-foundations)<br />說清楚需求，再檢查回答。 |
+| 用好現成的助手 | [AI Fluency](https://academy.claude.com/courses/ai-fluency-framework-foundations)<br />不用寫程式。說清楚需求，再檢查回答。 |
 | 會一點 Python，也懂語言模型 | [Hugging Face Agents](https://huggingface.co/learn/agents-course)<br />練習讓助手選工具、看結果。 |
-| 跟著程式範例練習 | [Microsoft AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners)<br />對照影片，逐課讀程式。 |
-| 讀完整中文教材 | [Datawhale Hello-Agents](https://github.com/datawhalechina/hello-agents)<br />從原理開始，動手做一個代理人。 |
-| 自己設計步驟 | [DeepLearning.AI Agentic AI](https://www.deeplearning.ai/courses/agentic-ai)<br />拆解任務，檢查每一步。 |
-| 已選好工具 | [Claude Academy](https://academy.claude.com/) · [LangChain Academy](https://academy.langchain.com/courses/intro-to-langgraph)<br />跟著 Claude 或 LangGraph 的範例做。 |
-| 讓助手找到規則 | [Hugging Face Context](https://huggingface.co/learn/context-course/unit0/introduction)<br />讓助手在每一步都能找到需要的資料。 |
-| 分工處理大任務 | [LangChain Deep Agents](https://academy.langchain.com/courses/deep-agents-with-langgraph)<br />先列清單，再把工作分給其他助手。 |
-| 想修系列課程 | [IBM](https://www.coursera.org/professional-certificates/ibm-rag-and-agentic-ai) · [Vanderbilt](https://www.coursera.org/specializations/ai-agents)<br />先比較費用、語言和專題要求。 |
+| 跟著程式範例練習 | [Microsoft AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners)<br />選 Python 或 .NET 範例，對照影片讀程式。 |
+| 讀完整中文教材 | [Datawhale Hello-Agents](https://github.com/datawhalechina/hello-agents)<br />會一點 Python 就能跟著寫自己的代理人。 |
+| 自己設計步驟 | [DeepLearning.AI Agentic AI](https://www.deeplearning.ai/courses/agentic-ai)<br />用 Python 拆解任務，逐步檢查結果。 |
+| 已選好工具 | [Claude Academy](https://academy.claude.com/) · [LangChain Academy](https://academy.langchain.com/courses/intro-to-langgraph)<br />學 Claude 可先看操作。學 LangGraph 要能讀 Python。 |
+| 讓助手找到規則 | [Hugging Face Context](https://huggingface.co/learn/context-course/unit0/introduction)<br />先備好 Python、終端機和程式助手，再試著讓助手找規則。 |
+| 分工處理大任務 | [LangChain Deep Agents](https://academy.langchain.com/courses/deep-agents-with-langgraph)<br />建議先會用 Python 呼叫模型，再練習分工。 |
+| 想修系列課程 | [IBM](https://www.coursera.org/professional-certificates/ibm-rag-and-agentic-ai) · [Vanderbilt](https://www.coursera.org/specializations/ai-agents)<br />兩套都用 Python。IBM 還需要網頁開發和 AI 基礎。 |
 
 </div>
 
@@ -46,17 +46,26 @@
 
 ## 🧩 課程與證書有什麼差別
 
-- **Course（課程）** 一系列影片、文章和練習，讓你逐步學會一件事。
-- **Certificate of Completion（完成證書）** 完成指定內容，不等於學位，也不能單憑它判斷你能否讓系統上線。
-- **Skill Badge（技能徽章）** 平台用來記錄你完成哪個小任務或練過哪項技能。
-- **Professional Certificate（專業課程證書）** 修完一組課程後由學校或平台頒發，通常不等於學位或執照。
-- **Certification Exam（認證考試）** 另外報名的考試，可能要付費、確認身分或定期重考。
+<div class="github-table-hint">用手機看 GitHub 時，左右滑動表格就能看到右邊的欄位。</div>
+
+<div class="reader-core-terms">
+<table align="center">
+<thead><tr><th scope="col">你想知道</th><th scope="col">名詞</th><th scope="col">白話說法</th><th scope="col">要留意什麼</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">學了什麼</th><td><strong>Course（課程）</strong></td><td>一系列影片、文章和練習。</td><td>先看會做出什麼作品。上完課不一定有證書。</td></tr>
+<tr><td><strong>Certificate of Completion（完成證書）</strong></td><td>你完成了指定內容。</td><td>它不等於學位，也不能單憑它判斷你能否讓系統上線。</td></tr>
+<tr><td><strong>Skill Badge（技能徽章）</strong></td><td>平台記錄你練過的技能。</td><td>看取得徽章要做哪項任務。</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">修課或考試</th><td><strong>Professional Certificate（專業課程證書）</strong></td><td>學校或平台在你修完一系列課程後頒發。</td><td>通常不等於學位或執照。</td></tr>
+<tr><td><strong>Certification Exam（認證考試）</strong></td><td>要另外報名的考試。</td><td>先查考試費、身分驗證和重考規定。</td></tr>
+</tbody>
+</table>
+</div>
 
 ## 🎯 精選課程與學習路線
 
 **編輯推薦度**　⭐⭐⭐⭐⭐ 適合打基礎，⭐⭐⭐⭐ 適合特定任務，⭐⭐⭐ 適合已選定該平台的人。
-
-<div class="github-table-hint">用手機看 GitHub 時，左右滑動表格就能看到右邊的欄位。</div>
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="課程與學習資源">
 <table align="center">

@@ -18,15 +18,15 @@
 
 | Starting point | Course and first step |
 |:---|:---|
-| Use an assistant | [AI Fluency](https://academy.claude.com/courses/ai-fluency-framework-foundations)<br />Explain a task and check the answer. |
+| Use an assistant | [AI Fluency](https://academy.claude.com/courses/ai-fluency-framework-foundations)<br />No coding needed. Explain a task and check the answer. |
 | Know basic Python and language models | [Hugging Face Agents](https://huggingface.co/learn/agents-course)<br />Let an agent choose a tool and check the result. |
-| Learn from code | [Microsoft AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners)<br />Read each example alongside the video. |
-| Study in Chinese | [Datawhale Hello-Agents](https://github.com/datawhalechina/hello-agents)<br />Go from the basics to building an agent. |
-| Design a workflow | [DeepLearning.AI Agentic AI](https://www.deeplearning.ai/courses/agentic-ai)<br />Break down a task and check each step. |
-| Use a specific tool | [Claude Academy](https://academy.claude.com/) · [LangChain Academy](https://academy.langchain.com/courses/intro-to-langgraph)<br />Try the Claude or LangGraph examples. |
-| Help an agent find rules | [Hugging Face Context](https://huggingface.co/learn/context-course/unit0/introduction)<br />Help the agent find what it needs at each step. |
-| Split up a big job | [LangChain Deep Agents](https://academy.langchain.com/courses/deep-agents-with-langgraph)<br />List the tasks and share them among assistants. |
-| Take a series | [IBM](https://www.coursera.org/professional-certificates/ibm-rag-and-agentic-ai) · [Vanderbilt](https://www.coursera.org/specializations/ai-agents)<br />Compare fees, languages and projects first. |
+| Learn from code | [Microsoft AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners)<br />Follow the video with a Python or .NET example. |
+| Study in Chinese | [Datawhale Hello-Agents](https://github.com/datawhalechina/hello-agents)<br />Use basic Python to build your own agent. |
+| Design a workflow | [DeepLearning.AI Agentic AI](https://www.deeplearning.ai/courses/agentic-ai)<br />Use Python to split a task into steps and check each result. |
+| Use a specific tool | [Claude Academy](https://academy.claude.com/) · [LangChain Academy](https://academy.langchain.com/courses/intro-to-langgraph)<br />Start with a Claude demo or read Python for LangGraph. |
+| Help an agent find rules | [Hugging Face Context](https://huggingface.co/learn/context-course/unit0/introduction)<br />Set up Python, a terminal and a coding agent. Help it find a rule. |
+| Split up a big job | [LangChain Deep Agents](https://academy.langchain.com/courses/deep-agents-with-langgraph)<br />Try calling a model from Python first. Then divide up a task. |
+| Take a series | [IBM](https://www.coursera.org/professional-certificates/ibm-rag-and-agentic-ai) · [Vanderbilt](https://www.coursera.org/specializations/ai-agents)<br />Both use Python. IBM also expects web development and AI basics. |
 
 </div>
 
@@ -46,17 +46,26 @@ The lessons are free to read. Check whether each exercise needs an account, a ke
 
 ## 🧩 Courses and credentials
 
-- **Course** A series of videos, readings and exercises that teach you a skill.
-- **Certificate of Completion** Shows you finished the work. It is not a degree or proof you can deploy a working system.
-- **Skill Badge** A digital record of a short task or skill you practiced.
-- **Professional Certificate** A school or platform awards it for a series of courses. It rarely counts as a degree or a license.
-- **Certification Exam** A separate test that may involve a fee, an identity check or periodic renewal.
+<div class="github-table-hint">On GitHub, swipe across the table to see the remaining columns on a phone.</div>
+
+<div class="reader-core-terms">
+<table align="center">
+<thead><tr><th scope="col">Question</th><th scope="col">Term</th><th scope="col">Meaning</th><th scope="col">What to check</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">What did I learn?</th><td><strong>Course</strong></td><td>Videos, readings and exercises.</td><td>Check what you will build. Some courses offer no certificate.</td></tr>
+<tr><td><strong>Certificate of Completion</strong></td><td>You finished the assigned work.</td><td>It is not a degree or proof you can deploy a working system.</td></tr>
+<tr><td><strong>Skill Badge</strong></td><td>A platform records a skill you practiced.</td><td>Look at the task you must complete to earn the badge.</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Coursework or exam?</th><td><strong>Professional Certificate</strong></td><td>A school or platform awards it for a series of courses.</td><td>It rarely counts as a degree or a license.</td></tr>
+<tr><td><strong>Certification Exam</strong></td><td>A test you register for separately.</td><td>Check fees, ID requirements and retake rules.</td></tr>
+</tbody>
+</table>
+</div>
 
 ## 🎯 Selected courses and learning paths
 
 **Our recommendations**　⭐⭐⭐⭐⭐ for foundations, ⭐⭐⭐⭐ for a specific task, ⭐⭐⭐ if you already use the platform.
-
-<div class="github-table-hint">On GitHub, swipe across the table to see the remaining columns on a phone.</div>
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Courses and learning resources">
 <table align="center">
