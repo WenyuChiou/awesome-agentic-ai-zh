@@ -541,3 +541,21 @@ def test_model_reference_uses_native_fragment_navigation(suffix: str) -> None:
     rendered = hooks.on_page_content(jump + next_link, page=page, config=None, files=None)
     assert '<a href="#user-content-model-reference" target="_self">Models</a>' in rendered
     assert next_link in rendered
+
+
+@pytest.mark.parametrize("suffix", ("", ".en", ".zh-Hans"))
+@pytest.mark.parametrize(
+    "lesson,fragment", [("A1-cli-intro", "practice-copy"), ("A2-cli-workflow", "style-practice")]
+)
+def test_track_a_repeat_jumps_use_native_navigation(
+    suffix: str, lesson: str, fragment: str
+) -> None:
+    page = SimpleNamespace(
+        url=f"tracks/cli/{lesson}/",
+        file=SimpleNamespace(src_path=f"tracks/cli/{lesson}{suffix}.md"),
+    )
+    jump = f'<a href="#{fragment}">Try it</a>'
+    other = '<a href="../next/#go">Next</a><a href="#keep" target="_blank">Keep</a>'
+    rendered = hooks.on_page_content(jump + other, page=page, config=None, files=None)
+    assert f'<a href="#{fragment}" target="_self">Try it</a>' in rendered
+    assert other in rendered

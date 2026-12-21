@@ -74,13 +74,13 @@
 - **只用 App，也可以走完路線 A。** 朋友說「星期五前交海報」，沒說幾點。先[核對提醒草稿](branches/for-everyday-users.md#reminder-practice)，看時間有沒有標成「待確認」，再確認訊息還沒送出。
 - 接著[看懂行事曆權限](branches/for-everyday-users.md#agent-permissions)，試試[用同一條規則檢查兩則通知](tracks/cli/A2-cli-workflow.md#cli-5)。助手支援排程的話，還可以選讀[如何定時查看報價](examples/capstone/quotation-review/README.md#哪一封信值得提醒你)。
 
-**想讓助手幫你改檔案？** 可以選修 [A1](tracks/cli/A1-cli-intro.md)，試著在終端機裡輸入文字指令。這種操作方式叫命令列介面（Command-Line Interface，CLI）。
+**想讓助手幫你改檔案？** 到 [A1](tracks/cli/A1-cli-intro.md) 用副本試改一行。用桌面程式或編輯器就能練。也可以在終端機打指令，這種操作方式叫命令列介面（Command-Line Interface，CLI）。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track A 路線比較">
 <table align="center">
 <thead><tr><th scope="col" width="31%">章節</th><th scope="col">這章學什麼</th></tr></thead>
 <tbody>
-<tr><td><strong>A1</strong> · <a href="tracks/cli/A1-cli-intro.md">用終端機操作助手</a></td><td><strong>改錯了，怎麼還原？</strong><br>用副本試改一行，比對前後差異，再還原。</td></tr>
+<tr><td><strong>A1</strong> · <a href="tracks/cli/A1-cli-intro.md">改一行，再還原</a></td><td><strong>改錯了，怎麼還原？</strong><br>用副本試改一行，比對前後差異，再還原。</td></tr>
 <tr><td><strong>A2</strong> · <a href="tracks/cli/A2-cli-workflow.md">重複使用規則</a></td><td><strong>每次都要重講一次嗎？</strong><br>把規則存下來，換一份通知再試。</td></tr>
 <tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.md">工具與技能</a></td><td><strong>怎麼讓助手照步驟做？</strong><br>把步驟寫成操作卡（<strong>Skill</strong>）。要接工具時再學模型上下文協定（Model Context Protocol，<strong>MCP</strong>）。先讀 5.1–5.4，5.5–5.8 選讀。</td></tr>
 <tr><td><strong>A3</strong> · <a href="tracks/cli/A3-cli-production.md">團隊協作</a></td><td><strong>能讓同事重做同一項檢查嗎？</strong><br>只開放要查的資料夾，留下檢查紀錄，讓同事再試一次。</td></tr>

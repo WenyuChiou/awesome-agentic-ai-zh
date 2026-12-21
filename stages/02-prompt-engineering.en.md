@@ -439,5 +439,5 @@ You can use OpenRouter to send the same question to different models. For help e
 **What would you like to do next?**
 
 - Use an assistant → [Decide what it can check and when to ask you](../branches/for-everyday-users.en.md#agent-permissions).
-- Edit files in a terminal → [Change one line in A1 and undo it](../tracks/cli/A1-cli-intro.en.md).
+- Edit a copy in a desktop app, editor or terminal → [Change one line in A1 and undo it](../tracks/cli/A1-cli-intro.en.md).
 - Write code to check the weather → [Stage 3 — Tool Use & Your First Agent Loop](03-tool-use-and-hello-agent.en.md).

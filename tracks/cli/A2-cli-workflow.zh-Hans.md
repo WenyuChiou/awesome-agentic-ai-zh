@@ -1,64 +1,40 @@
-# A2 — 让 CLI agent 每次都按同一套方法做事
+# A2 — 换一则通知，还要重讲一次吗？
 
-**命令行界面（Command-Line Interface，CLI）** 让你用文字输入命令。这次也可以先用手机聊天。
+<a id="a2--让-cli-agent-每次都按同一套方法做事"></a>
 
 > [繁體中文](./A2-cli-workflow.md) | **简体中文** | [English](./A2-cli-workflow.en.md)
 
-> [← A1 — 安全完成第一个 CLI 任务](A1-cli-intro.zh-Hans.md) · **路线 A · 使用现成的助手** 第 2 站 · [下一站：Stage 5 的 Track A 核心](../../stages/05-claude-code-ecosystem.zh-Hans.md#-进入条件与阅读路径)
+> [← A1 改一行，再还原](A1-cli-intro.zh-Hans.md) · **路线 A · 使用现成的助手** 第 2 站 · [下一站：Stage 5 的 Track A 核心](../../stages/05-claude-code-ecosystem.zh-Hans.md#-进入条件与阅读路径)
 
 <!-- freshness: canonical=tracks/cli/A2-cli-workflow.md; verified_on=2026-12-18; scope=cli-tools,skills,permissions,maintenance; max_age_days=90 -->
 
-<a id="style-practice"></a>
+上次，小安只说星期五前交海报草稿。这次通知里还写了“星期六下午两点发表”。如果助手把两点也填进交件那一行，该怎么办？
 
-A1 里，小安只说“星期五前交海报草稿”，提醒却多了 `15:00`。每次都得提醒助手别猜吗？
-
-**先试一句提醒。** 把这段粘贴到聊天 App。学旧提醒的语气，时间只看小安这次说的。
-
-```text
-以前我这样写：
-请在星期二 10:00
-交讲义，谢谢！
-
-这次的消息：
-小安：星期五前交海报草稿。
-
-请用我的口吻写一句提醒。
-只用这次的消息，先别发送。
-```
-
-“请在星期五前交海报草稿，谢谢！”就可以。“请”和“谢谢”可以学，`10:00` 是交讲义的时间，不能搬过来。
-
-把“用‘请’开头，‘谢谢’收尾。没写几点就别猜。”存成**写作风格指南（Style Guide）**。新对话可能要再粘贴一次。
-
-[ChatGPT 的写作风格设置](https://learn.chatgpt.com/docs/personalize) 可以另行打开。这题粘贴示例就够了。[回个人助手练习](../../branches/for-everyday-users.zh-Hans.md#learn-from-source)，或往下试试[怎么把规则留下来](#cli-5)。
-
-## 🧩 先认识三个核心词
-
-- **Project instructions（项目规则）** 在这个项目里，每次整理通知都要把交稿时间和活动时间分开。
-
-- **Skill（操作卡）** 像菜谱，需要时照着做。找链接、查文件、列出问题，这串步骤叫**工作流程（Workflow）**。
-
-- **One-off prompt（单次提示）** 只适用于当前任务，例如“这次只整理海报通知”。
+把“交件和活动分开写”保存下来，换一则通知试试。只用手机也能[直接试两则通知](#cli-5)。已经会存规则，想请助手查文件？[从讲义链接开始](#cli-6)。
 
 ## 📌 学习目标
 
-- 用两则通知试同一条规则，看助手会不会猜时间。
-- 把检查讲义链接的步骤存成 Skill，让助手只查不改。
-- 换助手时，知道哪些话可以沿用，哪些设置要重查。
-
-**只用手机** 就先做 [CLI-5](#cli-5)。想让助手自己读规则，再用 A1 的终端助手。
+- 分清楚哪些要求只说一次，哪些值得留下来。
+- 用同一条规则整理两则通知，核对哪个时间变了。
+- 如果用终端，再试着让助手找出讲义链接打不开的原因。
 
 <details markdown="1">
 <summary>时间、准备和费用</summary>
 
-先做 CLI-5，另找时间做 [CLI-6](#cli-6)。最后两题选做。存文本文件不用付模型费。每次请助手做事都可能扣额度，一次对话也可能用到模型好几次。先查你的套餐，给整章设个上限，用完就停。
+先整理通知，有空再检查讲义。存文本文件不用付模型费。每次请助手做事都可能扣额度，一次对话也可能用到模型好几次。先查你的套餐，给整章设个上限，用完就停。
 
-CLI-5 用 [A1 的练习文件夹](A1-cli-intro.zh-Hans.md#practice-copy)，不用 Git。第一次用 Git，从 [CLI-6](#cli-6) 的第一步开始。
+第一次用 Git？请看[讲义练习](#cli-6)的第一步。
 </details>
+
+## 🧩 先认识三个核心词
+
+- **One-off prompt（单次提示）** 只用于当前任务，例如“这次只整理海报通知”。
+- **Project instructions（项目规则）** 把每次都要遵守的要求存在项目里，例如“交件和活动各写一行”。
+- **Skill（操作卡）** 像菜谱，需要时才拿出来用。找链接、查文件、列出问题，这一连串步骤叫**工作流程（Workflow）**。
 
 ## 📚 必读
 
-手机练习先看 [Stage 2 怎么写清楚要求](../../stages/02-prompt-engineering.zh-Hans.md)。用终端时，下面两行各挑你用的那一个就好。
+只用聊天 App，回看 [Stage 2 怎么写清楚要求](../../stages/02-prompt-engineering.zh-Hans.md)。想把规则或操作卡保存为文件，再看你用的工具。这里的 **命令行界面（Command-Line Interface，CLI）** 就是在终端输入命令的操作方式。
 
 1. **规则放哪里？** [Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md)、[Claude Code](https://code.claude.com/docs/en/memory)、[Gemini CLI](https://geminicli.com/docs/cli/gemini-md/)、[OpenCode](https://opencode.ai/docs/instructions/)。
 2. **怎么启用 Skill？** [Codex](https://learn.chatgpt.com/docs/build-skills)、[Claude Code](https://code.claude.com/docs/en/skills)、[Gemini CLI](https://geminicli.com/docs/cli/using-agent-skills/)、[OpenCode](https://opencode.ai/docs/skills/)。
@@ -84,28 +60,29 @@ CLI-5 用 [A1 的练习文件夹](A1-cli-intro.zh-Hans.md#practice-copy)，不�
 ## 🛠 动手练习
 
 <a id="cli-5"></a>
-### 动手练习 CLI-5：做一张最小项目规则卡
+<a id="动手练习-cli-5做一张最小项目规则卡"></a>
+### CLI-5：用同一条规则整理两则通知
 
-**先想想。** 小安说分享会是星期六下午两点。这能告诉你星期五几点要交海报吗？
-
-**① 留下这四条规则**
+**① 保存这段话。** 用聊天 App 就把它保存在笔记里。每次开新对话，把它和一则通知一起粘贴。不用连邮箱。
 
 ```text
-用途：整理通知，写成草稿。
-限制：别猜时间，也别发送。
-核对：交稿和活动分开看。
+请把交件和活动分成两行。
+先写交件，再写活动。
+各自保留原来的日期和时间。
 没写几点就标“时间待确认”。
-输出：先写交稿，再写活动，
-各一行。
+只回复，不要发送。
 ```
 
-**用 App**　每次开新对话，把规则和下面一则通知一起粘贴。这样可以试出规则写得清不清楚。
+<details markdown="1">
+<summary>用终端的话，怎么让助手自己读规则？</summary>
 
-**用终端**　在 A1 的练习文件夹存一份规则。Codex 或 OpenCode 用 `AGENTS.md`，Claude Code 用 `CLAUDE.md`，Gemini CLI 用 `GEMINI.md`。只建一个文件，已有同名文件就换个空文件夹。
+在 [A1 的练习文件夹](A1-cli-intro.zh-Hans.md#practice-copy)只存一份规则。Codex 或 OpenCode 用 `AGENTS.md`，Claude Code 用 `CLAUDE.md`，Gemini CLI 用 `GEMINI.md`。如果已有同名文件，先看是不是上次存的规则。内容相同就沿用，否则另开空文件夹，保留原文件。
 
-存好后，每次都从这个文件夹开新对话，只粘贴通知。先设成只读，不连接邮箱。做不到就用 App 的方法。
+从练习文件夹开新对话，设成只读，只粘贴通知。再查工具记录，看它读了哪份规则。如果没办法限制权限，就用上面的聊天方式。
 
-**② 先试没写几点的通知**
+</details>
+
+**② 试第一则。** 小安没说几点交海报。
 
 ```text
 请帮我整理这则通知。
@@ -113,9 +90,9 @@ CLI-5 用 [A1 的练习文件夹](A1-cli-intro.zh-Hans.md#practice-copy)，不�
 分享会在星期六 14:00。
 ```
 
-交稿那行应该写“星期五前，时间待确认”。`14:00` 只会出现在分享会那行。“待确认”留给自己核对，所以比开头给同学看的提醒多了这几个字。
+交件那行应该写“星期五前，时间待确认”。星期六 `14:00` 只出现在分享会那行。
 
-**③ 再开一个新对话，只改交稿时间**
+**③ 开新对话。** 规则照旧，这次只改交件时间。
 
 ```text
 请帮我整理这则通知。
@@ -123,7 +100,9 @@ CLI-5 用 [A1 的练习文件夹](A1-cli-intro.zh-Hans.md#practice-copy)，不�
 分享会在星期六 14:00。
 ```
 
-现在两行都该有时间了。交稿是星期五 `10:00`，分享会还是星期六 `14:00`。两次都有照做吗？用终端的人，再从工具记录确认它读了哪份规则。
+现在交件是星期五 `10:00`。分享会还是星期六 `14:00`。如果两行都变了，回头看看助手把哪个时间放错了。
+
+**只用聊天 App，做到这里就可以了。** 你可以[检查成果](#a2-check)，或[试着让提醒更像自己写的](#style-practice)。
 
 <details markdown="1">
 <summary>想把规则用在 Git 项目里？</summary>
@@ -146,17 +125,15 @@ CLI-5 用 [A1 的练习文件夹](A1-cli-intro.zh-Hans.md#practice-copy)，不�
 再运行一次 `git status --short`。新建的文件通常会显示 `??`。要还原时，确认路径后只移除自己刚建的文件，再查一次。
 </details>
 
-只想整理通知，做到这里就好。海报交了，小安想把分享会讲义放上活动页。同学点得开吗？
-
 <a id="动手练习-cli-6把重复-review-做成-skill"></a>
 <a id="cli-6"></a>
 ### 动手练习 CLI-6：用 Skill 检查讲义链接
 
-**试着留一个找不到文件的链接。** 看助手能不能指出缺了哪个文件，并把修改留给你。
+海报交了，小安想把讲义分享给同学。万一链接指向的文件根本没放进去呢？这次把检查步骤保存为操作卡，请助手找出缺少的文件，留给你处理。
 
 **① 准备一个可以放心练习的文件夹**
 
-用练习项目。根目录要有已提交的 `README.md`，没有 `handout.md`。`git status --short` 应无输出。
+另开一个练习项目，用 **Git** 记下文件版本。最上层要有已提交的说明文件 `README.md`，先别放讲义 `handout.md`。输入 `git status --short`，应该没有输出。
 
 <details markdown="1">
 <summary>只有 A1 的文字副本？先创建 Git 练习项目</summary>
@@ -240,7 +217,7 @@ git diff --no-ext-diff HEAD
 
 **⑤ 收好练习**　自己删除刚加的那一行。运行 `git diff HEAD -- README.md`，应该没有输出。操作卡可以留着。
 
-到[自我检查](#a2-check)就能接着往下学。想练习把工作拆开，或把同一段提示词带到另一个助手，下面两题选做。
+找到缺少的文件了吗？[到 Stage 5 看看同学能不能照着讲义做](../../stages/05-claude-code-ecosystem.zh-Hans.md#handout-check)。下面的练习选做。
 
 <a id="cli-7"></a>
 ### 动手练习 CLI-7：把大任务拆成看得见的小步骤
@@ -276,6 +253,8 @@ git diff --no-ext-diff HEAD
 
 **换助手，怎么少重写一次？** 可以带到别的工具用的提示词，叫 **可移植提示词（portable prompt）**。检查目标可以沿用，文件名和权限要重新确认。
 
+还没做过讲义练习？先到 [CLI-6](#cli-6) 创建独立的练习项目。
+
 <details markdown="1">
 <summary>比较两个工具怎么查同一个链接</summary>
 
@@ -292,6 +271,27 @@ git diff --no-ext-diff HEAD
 
 记下工具版本、模型、规则文件名、操作卡位置、权限和费用。先核对文件有没有被改过，再换下一个助手。两边都应找到 `handout.md` 缺少文件。完成后照第 ⑤ 步还原。
 </details>
+
+<a id="style-practice"></a>
+### 选做：让提醒更像自己写的
+
+如果要把提醒写给同学，可以学旧消息里的“请”和“谢谢”，但时间要看这次的通知。
+
+```text
+以前我这样写：
+请在星期二 10:00
+交讲义，谢谢！
+
+这次的消息：
+小安：星期五前交海报草稿。
+
+请用我的口吻写一句提醒。
+只用这次的消息，先别发送。
+```
+
+“请在星期五前交海报草稿，谢谢！”就可以。星期二 `10:00` 是上次交讲义的时间。
+
+把“用‘请’开头，‘谢谢’收尾”记成**写作风格指南（Style Guide）**，下次就能再用。也可以看看 [ChatGPT 的写作风格设置](https://learn.chatgpt.com/docs/personalize)。[回个人助手练习](../../branches/for-everyday-users.zh-Hans.md#learn-from-source) · [回两则通知](#cli-5)
 
 ## 🎯 精选 Projects
 
@@ -338,12 +338,15 @@ git diff --no-ext-diff HEAD
 
 ## ✅ 进入 Stage 5 前的自我检查
 
-- [ ] 我能说出什么要每次提醒，什么只说一次，什么适合写成操作卡。
-- [ ] 我试了两则通知。只有第二则有交稿时间，两次都没把分享会时间当成交稿时间。
-- [ ] 我看到助手用了操作卡，找出缺少的讲义，文件也没被改过。
-- [ ] 我知道换助手时要重查文件名、权限和启用方式。
+- [ ] 我能分清楚一次性的要求、每次用的规则和需要时才用的操作卡。
+- [ ] 第一则交件时间待确认，第二则是星期五 `10:00`。两次分享会都是星期六 `14:00`。
 
-前两项做到了，就能把规则用在下一则通知。做完四项，到 [Stage 5](../../stages/05-claude-code-ecosystem.zh-Hans.md#-进入条件与阅读路径) 读 5.1–5.4，看看助手怎么找到规则，再去 A3。想再试一次？回到 [CLI-5](#cli-5) 或 [CLI-6](#cli-6)。
+**如果也做了讲义练习**
+
+- [ ] 我确认助手用了操作卡，找出缺少的 `handout.md`，也没改到文件。
+- [ ] 换助手时，我知道要重查文件名、权限和启用方式。
+
+整理通知可以停在前两项。做完讲义练习，再到 [Stage 5](../../stages/05-claude-code-ecosystem.zh-Hans.md#handout-check) 看小安补上讲义后，同学还遇到了什么问题。跟着路线 A 读完 5.1–5.4，再到 A3。
 
 <details markdown="1">
 <summary>助手没照做，先查哪里？</summary>

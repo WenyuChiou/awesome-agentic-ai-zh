@@ -1,6 +1,6 @@
-# A1 — Choose a CLI agent and safely complete your first small task
+# A1 — Ask for one edit and learn to undo it
 
-A **CLI** (Command-Line Interface) lets you control your computer by typing commands. The window you type in is called a **terminal**. For the first exercise, all you need is a chat window.
+<a id="a1--choose-a-cli-agent-and-safely-complete-your-first-small-task"></a>
 
 > [繁體中文](./A1-cli-intro.md) | [简体中文](./A1-cli-intro.zh-Hans.md) | **English**
 
@@ -8,58 +8,61 @@ A **CLI** (Command-Line Interface) lets you control your computer by typing comm
 
 <!-- freshness: canonical=tracks/cli/A1-cli-intro.md; verified_on=2026-12-18; scope=cli-tools,access,permissions,maintenance; max_age_days=90 -->
 
-An gave you a deadline for a poster draft. What detail did the assistant add to the reminder?
+An asked for a poster draft by Friday. Somehow the reminder says Friday at 3 p.m. How can you fix that line without changing anything else?
 
-## Do only this for now
-
-Paste this into your usual AI assistant. If you pay per request, check the price and your remaining credit first.
-
-```text
-An: poster draft by Friday.
-Reminder: Fri at 15:00.
-
-Fix only the reminder.
-No time? Say "Time unknown."
-Show your edit. Don't send
-it or open my calendar.
-```
-
-**Check the day and the time.** An said “by Friday” and never mentioned 3 p.m. on Friday. A better reminder would be “Due by Friday. Time unknown.”
-
-**You can use a phone or a computer.** Once you remove the invented 3 p.m. time and check that the draft is unsent, you’ve finished the first exercise. Try [another reminder](../../branches/for-everyday-users.en.md#reminder-practice), [check calendar access](../../branches/for-everyday-users.en.md#agent-permissions) or [practice your style in A2](A2-cli-workflow.en.md#style-practice).
-
-**Is the reminder in a file?** Have it read a copy and suggest edits first. [Pick a tool](#choose-cli) or [make the copy](#practice-copy).
+Keep the original and try it on a **copy**. If you already use an assistant, [start with the copy](#practice-copy). Otherwise, [pick a place to work](#choose-cli).
 
 ## 📌 Learning Goals
 
-- Tell what An actually said from what the assistant guessed.
-- Explain who suggests a change and who can edit the file.
-- Check that only one line changed, then restore the copy.
+- Tell a suggested edit from a change to a file.
+- Compare the two versions and check that only line 2 changed.
+- Restore the copy and open it again to check.
 
 <details markdown="1">
 <summary>Time, accounts and cost</summary>
 
-- Short on time? Try chat first.
 - Trying the terminal? If the current folder contains a folder named `practice`, type `cd practice` to enter it. You don’t need Git to edit a copy.
 - Sign-in and limits vary by account and tool. The cost of one request depends on the model and how much text you send and receive. The total for this chapter also depends on how many times you try each exercise.
 - To avoid cloud fees, run both model and assistant locally and skip paid cloud services.
 
 </details>
 
+<a id="do-only-this-for-now"></a>
+<a id="choose-cli"></a>
+<a id="choose-an-entry-point-from-what-you-already-have"></a>
+## Where do you usually work?
+
+Pick one option. If you pay by usage, check the price and your remaining credit first.
+
+<img src="../../resources/ui/course/everyday-users.webp" width="28" height="28" alt="" align="middle" /> **Chat app** Paste the two lines into chat. Put the suggested sentence back into your copy yourself. A phone is enough.
+
+<img src="../../resources/ui/course/developer.webp" width="28" height="28" alt="" align="middle" /> **Desktop app or editor** Try the [ChatGPT desktop app](https://learn.chatgpt.com/docs/app), [Google Antigravity](https://antigravity.google/), or [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-agent-mode?tool=jetbrains) in IntelliJ IDEA. Open only the practice folder.
+
+<img src="../../resources/ui/course/terminal.webp" width="28" height="28" alt="" align="middle" /> **Terminal** Type commands in this window using a **command-line interface (CLI)**. Try Codex CLI or Claude Code.
+
 ## 🧩 Five Core Terms First
 
-You pasted the text into chat. Now you want the assistant to read a file. An **LLM** (Large Language Model) reads text. An **API** (Application Programming Interface) lets apps use cloud services. Who edits files?
+The suggestion looks right. Why hasn’t the file changed?
 
-- **LLM (Large Language Model)** — Spots the added `15:00` and suggests a fix.
-- **Provider API (model-service entry point)** — Sends both lines to the cloud model and returns its fix.
-- **Router** — [OpenRouter](https://openrouter.ai/docs/faq) routes requests across providers. Skip it if you use just one.
-- **Coding agent** — Claude Code and Codex can read and edit files with permission.
-- **Local runtime (local model engine)** — [Ollama](https://github.com/ollama/ollama) runs models locally. Paste the text or let an assistant read it.
+- **Coding agent** An assistant like Codex can read or edit files if it has the tools and permission.
+- **LLM (Large Language Model)** The model can spot the time An never gave and suggest removing it.
+- **Application programming interface (API)** The assistant sends text to a cloud model and gets suggestions back through the **provider API**.
+- **Router** [OpenRouter](https://openrouter.ai/docs/faq) can forward requests to different model providers. You can skip this if you use just one.
+- **Local runtime (local model engine)** [Ollama](https://github.com/ollama/ollama) runs models on your computer. You still need to paste the text or let the assistant read it.
 
-<a id="choose-cli"></a>
-## Choose an entry point from what you already have
+## 📚 Required Reading
 
-What can the tool read? Can you turn off edits? A **sandbox** limits file access.
+Read only what applies to you. In chat, see how to [check a reminder](../../branches/for-everyday-users.en.md#reminder-practice) and [review calendar access](../../branches/for-everyday-users.en.md#agent-permissions). For file access, check which folders the assistant can open and whether it asks before editing.
+
+- [Claude Code](https://code.claude.com/docs/en/quickstart) and [permissions](https://code.claude.com/docs/en/permissions)
+- [Codex CLI setup](https://learn.chatgpt.com/docs/codex/cli)
+- [Antigravity CLI](https://antigravity.google/product/antigravity-cli) or Gemini CLI [sign-in](https://geminicli.com/docs/get-started/authentication/) and [sandbox](https://geminicli.com/docs/cli/sandbox/)
+- [OpenCode](https://opencode.ai/docs/) and [goose](https://goose-docs.ai/)
+- [Aider](https://aider.chat/docs/), [Hermes Agent](https://hermesagent.com/docs), [Grok Build](https://github.com/xai-org/grok-build) and [Pi](https://docs.pi.dev/latest)
+- [OpenRouter FAQ](https://openrouter.ai/docs/faq) and [Ollama](https://ollama.com/)
+
+<details markdown="1">
+<summary>Using a terminal? Pick a tool for your account</summary>
 
 <table align="center">
 <thead>
@@ -76,59 +79,57 @@ What can the tool read? Can you turn off edits? A **sandbox** limits file access
 </table>
 
 <small>[Eligible Google accounts](https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals) · 2026-12-18 UTC · Helium 2026-12-20 UTC</small>
-
-## 📚 Required Reading
-
-Read just the entry for your tool. Look for how to sign in and whether the tool will ask before editing a file.
-
-- [Claude Code](https://code.claude.com/docs/en/quickstart) and [permissions](https://code.claude.com/docs/en/permissions)
-- [Codex CLI setup](https://learn.chatgpt.com/docs/codex/cli)
-- [Antigravity CLI](https://antigravity.google/product/antigravity-cli) or Gemini CLI [sign-in](https://geminicli.com/docs/get-started/authentication/) and [sandbox](https://geminicli.com/docs/cli/sandbox/)
-- [OpenCode](https://opencode.ai/docs/) and [goose](https://goose-docs.ai/)
-- [Aider](https://aider.chat/docs/), [Hermes Agent](https://hermesagent.com/docs), [Grok Build](https://github.com/xai-org/grok-build) and [Pi](https://docs.pi.dev/latest)
-- [OpenRouter FAQ](https://openrouter.ai/docs/faq) and [Ollama](https://ollama.com/)
+</details>
 
 ## 🛠 Hands-on Exercises
 
 <a id="practice-copy"></a>
 
-**Make a copy.** In an empty folder, save these lines as plain text in `meeting-copy.txt`.
+**① Keep the original.** Copy these lines into a new note. To practice with a file, save them as `meeting-copy.txt` in an empty folder.
 
 ```text
 An: poster draft by Friday.
 Reminder: Fri at 15:00.
 ```
 
-**Set read-only access.** Prompts can't enforce it. [Pi](https://docs.pi.dev/latest/security) lacks a built-in sandbox. Can't limit reads to this folder and block writes? Use chat and paste the fix yourself.
-
-Once you’ve set those limits, start the assistant in the practice folder and paste this.
+**② Ask the assistant what’s wrong.** In a chat app, paste the two lines above along with this request.
 
 ```text
-Read meeting-copy.txt
-only. What's new on line 2?
-Show the line and your fix.
-Stop. No edits or deletions.
+Check the reminder against An’s words.
+Keep “Reminder:” and name the task.
+No time given? Say “Time unknown.”
+Reply with one line. Don’t send it
+or open my calendar.
 ```
 
-Did it spot `15:00`? Check both lines in the file are intact before [CLI-1](#cli-1).
+**If the assistant will read the file**, set **read-only** access and limit it to the practice folder. A **sandbox** restricts what it can access. [Pi](https://docs.pi.dev/latest/security) has no built-in sandbox. If you can’t set these limits, use chat instead. A request to wait can’t block writes.
+
+```text
+Read only meeting-copy.txt.
+What did line 2 add?
+Show the line and your suggested edit.
+Leave the file unchanged.
+```
+
+An never said `15:00`. Check that the copy is still intact before you [edit line 2](#cli-1).
 
 <a id="cli-1"></a>
 <a id="hands-on-cli-1-read-the-demo-repo-first-then-make-one-reversible-small-change"></a>
 ### Hands-on CLI-1: Edit one line and restore the copy
 
-**Goal** — Fix only line 2 and undo it.
+**In chat**, check the answer and paste it into your copy in place of line 2. It should read “Reminder: poster draft by Friday. Time unknown.”
 
-Happy with the suggestion? If the tool can ask before each edit, switch to that mode and paste this. Approve only if the preview shows just line 2 changing. If the tool needs write access to the whole folder, stay in read-only mode and make the edit yourself.
+**Want the assistant to edit the file?** If it can ask before each edit, turn that on and paste this request. Approve only if the preview changes just line 2. If it needs write access to the whole folder, stay in read-only mode and edit the copy yourself.
 
 ```text
-Edit meeting-copy.txt
-only. Replace line 2 with
-Due by Friday. Time unknown.
-Show edits. Don't send.
+Edit only line 2 of meeting-copy.txt.
+Replace it with this line:
+Reminder: poster draft by Friday. Time unknown.
+Show what changed. Don’t send it.
 ```
 
-1. **Compare the before and after (the diff).** In `meeting-copy.txt`, line 1 stays intact. Line 2 keeps “by Friday” and swaps `15:00` for “Time unknown.”
-2. **Undo.** Restore the [original lines](#practice-copy). Save, reopen and verify both.
+1. **Compare the versions (diff).** Even if the assistant says it’s done, open the copy. Line 1 should match the original. Line 2 should keep “by Friday” and replace `15:00` with “Time unknown.”
+2. **Undo the edit.** Paste the [original lines](#practice-copy) back in. Save, reopen and check both lines.
 
 <details markdown="1">
 <summary>Know Git? Try a README edit</summary>
@@ -141,50 +142,25 @@ Show edits. Don't send.
 
 </details>
 
-**Want to keep this rule for next time?** Go straight to [A2](A2-cli-workflow.en.md). The next three exercises are optional.
+You can [check your work](#a1-check) now. The next three questions are optional.
 
 <a id="cli-2"></a>
-### Hands-on CLI-2: Make sure the project rules are read correctly
+<a id="hands-on-cli-2-make-sure-the-project-rules-are-read-correctly"></a>
+### CLI-2: Will I have to repeat the rule next time?
 
-**Goal** — Flag missing times automatically in a new chat.
-
-<details markdown="1">
-<summary>Save project rules</summary>
-
-In this folder, use `CLAUDE.md` (Claude Code), `AGENTS.md` (Codex) or `GEMINI.md` (Gemini CLI). [OpenCode](https://opencode.ai/docs/instructions/) defaults to `AGENTS.md`, then `CLAUDE.md` if absent here. See other tools' docs.
-
-Give the task, limits, checks and format.
-
-```text
-Check due dates.
-No edits or sending.
-Check day and time against
-the note. One fixed line.
-No time? Say "Time unknown."
-```
-
-In a new chat, ask it to check the [original lines](#practice-copy). Verify a one-line reply and no edits. If needed, check the file location and loaded rules.
-
-</details>
-
-Would another assistant ask for permission at the same point? The model's tools, rules and permissions form its **harness**.
+Save “Mark missing times as unknown” for next time. [Try two notices in A2](A2-cli-workflow.en.md#cli-5) to see if the assistant picked up the rule.
 
 <a id="cli-3"></a>
-### Hands-on CLI-3: Run the same request again with a second harness
+<a id="hands-on-cli-3-run-the-same-request-again-with-a-second-harness"></a>
+### CLI-3: Will a different assistant ask me before editing?
 
-**Goal** — Compare two assistants' approval steps.
+It depends on the settings. The tools, rules and permissions form the assistant’s **harness**. Check what it can read and whether it asks before every edit. No preview? Keep access read-only and edit the copy yourself.
 
-<details markdown="1">
-<summary>Compare assistants</summary>
-
-1. Check costs and access. Put identical copies in separate empty folders.
-2. Use the same [read-only prompt](#practice-copy), one tool at a time. Log date, version, model, provider and sign-in method. Omit passwords and keys.
-3. Compare sandbox limits, approvals, reply format and edits. Models affect replies too.
-
-</details>
+To compare how two assistants read files, [check the same handout link in A2](A2-cli-workflow.en.md#cli-8).
 
 <a id="cli-4"></a>
-### Hands-on CLI-4: Observe authentication failure with fake credentials
+<a id="hands-on-cli-4-observe-authentication-failure-with-fake-credentials"></a>
+### CLI-4: I’m signed in. Why can’t I edit the file?
 
 **Goal** — Tell a sign-in problem from a file permission problem. Just read the examples. You don’t need to sign in or test a key.
 
@@ -231,12 +207,14 @@ The stars are our recommendations for this course. Start with the five-star entr
 
 <small>Tools and access checked · 2026-12-18 UTC</small>
 
+<a id="a1-check"></a>
+
 ## ✅ Self-check before A2
 
-- [ ] I know why “by Friday” stays and `15:00` goes.
-- [ ] Models suggest edits. Assistants need permission to edit.
-- [ ] If I edited the file, I checked that only line 2 changed, then undid the edit.
+- [ ] I know who edited the line and what the assistant had permission to do.
+- [ ] I kept “by Friday” and removed the invented `15:00`.
+- [ ] I restored the copy and checked both lines against the original.
 
-[Save “Don't guess times” in A2](A2-cli-workflow.en.md) or see the [CLI guide](../../resources/cli-agents-guide.en.md).
+Next, [reuse a rule in A2](A2-cli-workflow.en.md). Want the assistant to sound like you? [Give it an old reminder](A2-cli-workflow.en.md#style-practice). You can always look up tools in the [CLI guide](../../resources/cli-agents-guide.en.md).
 
 > **Safety** — Examples only in this folder. Keep passwords, keys and login details out of chats, issues, logs and Git.

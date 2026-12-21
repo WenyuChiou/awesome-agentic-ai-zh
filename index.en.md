@@ -44,7 +44,7 @@ Rain ruins your park plans. The agent can check museum hours and prices. Even wi
 
 ## Course map
 
-Stages 0–2 cover the basics. Choose A to practice in an app. A1–A3 are optional terminal lessons. You can also [pick a role exercise](#role-exercises).
+Stages 0–2 cover the basics. Choose A to practice in an app. Choose A1 to practice editing files. You can also [pick a role exercise](#role-exercises).
 
 <div class="aaz-map-foundation" markdown="1">
 
@@ -69,8 +69,8 @@ Stages 0–2 cover the basics. Choose A to practice in an app. A1–A3 are optio
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
 <ol class="aaz-map-stops" role="list">
-<li><a href="tracks/cli/A1-cli-intro.en.md" aria-label="A1 · Pick a CLI helper"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span>A1</span></a></li>
-<li><a href="tracks/cli/A2-cli-workflow.en.md" aria-label="A2 · Build a reusable workflow"><span class="aaz-glyph aaz-glyph--workflow" aria-hidden="true"></span><span>A2</span></a></li>
+<li><a href="tracks/cli/A1-cli-intro.en.md" aria-label="A1 · Edit one line and undo it"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span>A1</span></a></li>
+<li><a href="tracks/cli/A2-cli-workflow.en.md" aria-label="A2 · Use one rule on two notices"><span class="aaz-glyph aaz-glyph--workflow" aria-hidden="true"></span><span>A2</span></a></li>
 <li><a href="stages/05-claude-code-ecosystem.en.md" class="aaz-map-shared" aria-label="5 · Claude Code ecosystem · Shared stop"><span class="aaz-glyph aaz-glyph--ecosystem" aria-hidden="true"></span><span>5</span></a></li>
 <li><a href="tracks/cli/A3-cli-production.en.md" aria-label="A3 · Connect it to real work"><span class="aaz-glyph aaz-glyph--integrate" aria-hidden="true"></span><span>A3</span></a></li>
 <li><a href="stages/08-agent-interfaces.en.md" class="aaz-map-shared aaz-map-reading" aria-label="8 · Agent interfaces · Optional on Track A"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span>8</span></a></li>
@@ -101,7 +101,7 @@ Stages 0–2 cover the basics. Choose A to practice in an app. A1–A3 are optio
 
 [Review calendar permissions](branches/for-everyday-users.en.md#agent-permissions), then [try one rule on two notices](tracks/cli/A2-cli-workflow.en.md#cli-5). If your app supports scheduling, try [recurring quote checks](examples/capstone/quotation-review/README.en.md#which-update-deserves-your-attention).
 
-Try A1 if you want to edit files with terminal commands.
+Want to edit one line and undo it? [Practice on a copy in A1](tracks/cli/A1-cli-intro.en.md) in a desktop app, editor or terminal.
 
 **New to coding?** [Meet the tools](resources/first-python.en.md#developer-tools){ target="_self" }, then [run the Python example](resources/first-python.en.md#first-local-exercise){ target="_self" }.
 

@@ -97,7 +97,9 @@ plugins:
             路線圖: Roadmap
             書本版: Book (Traditional Chinese)
             共用基礎: Foundations
-            Track A — CLI: Track A — CLI power user
+            路線 A — 使用現成的助手: Track A — Use an assistant
+            A1 — 改一行，再還原: A1 — Edit and restore a copy
+            A2 — 重複使用同一條規則: A2 — Reuse a rule
             Track B — Agent: Track B — Agent builder
             Stage 7 — Agent 上線工程：可測、可看、可停、可恢復: "Stage 7 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable"
             讀者分流: Audience branches
@@ -126,7 +128,9 @@ plugins:
             路線圖: 路线图
             書本版: 书本版（繁体中文）
             共用基礎: 共用基础
-            Track A — CLI: Track A — CLI 高手
+            路線 A — 使用現成的助手: 路线 A — 使用现成的助手
+            A1 — 改一行，再還原: A1 — 改一行，再还原
+            A2 — 重複使用同一條規則: A2 — 重复使用同一条规则
             Track B — Agent: Track B — Agent 建构者
             Stage 7 — Agent 上線工程：可測、可看、可停、可恢復: "Stage 7 — Agent 上线工程：可测、可看、可停、可恢复"
             讀者分流: 读者分流
@@ -199,9 +203,9 @@ nav:
           - Overview: stages/01-llm-basics.md
           - Model Training & Adaptation: resources/model-training-guide.md
       - Stage 2 — Prompt Engineering: stages/02-prompt-engineering.md
-  - Track A — CLI:
-      - A1 — CLI Intro: tracks/cli/A1-cli-intro.md
-      - A2 — CLI Workflow: tracks/cli/A2-cli-workflow.md
+  - 路線 A — 使用現成的助手:
+      - A1 — 改一行，再還原: tracks/cli/A1-cli-intro.md
+      - A2 — 重複使用同一條規則: tracks/cli/A2-cli-workflow.md
       - A3 — CLI Production: tracks/cli/A3-cli-production.md
   - Track B — Agent:
       - Stage 3 — Tool Use & Your First Agent Loop: stages/03-tool-use-and-hello-agent.md

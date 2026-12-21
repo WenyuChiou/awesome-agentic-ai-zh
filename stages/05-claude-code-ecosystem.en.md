@@ -6,7 +6,7 @@
 
 <a id="handout-check"></a>
 
-An adds the missing `handout.md` from A2. A classmate asks, “What do I type to run this?”
+In A2, An shared a link but forgot the file, `handout.md`. Once An adds it, a classmate asks, “What do I type to run this?”
 
 An’s app lists missing ingredients. Making tomato scrambled eggs with only eggs? Buy tomatoes.
 

@@ -420,5 +420,5 @@ python starter.py
 **接下來想做什麼？**
 
 - 用現成助手 → [先決定它能查什麼、哪些事得先問我](../branches/for-everyday-users.md#agent-permissions)。
-- 用終端機改檔案 → [到 A1 改一行，再還原](../tracks/cli/A1-cli-intro.md)。
+- 用桌面程式、編輯器或終端機改副本 → [到 A1 改一行，再還原](../tracks/cli/A1-cli-intro.md)。
 - 寫程式讓助手查天氣 → [Stage 3 — 工具使用與第一個 Agent Loop](03-tool-use-and-hello-agent.md)。

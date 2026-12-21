@@ -74,13 +74,13 @@
 - **只用 App 也能完成路线 A。** 朋友说“星期五前交海报”，没说几点。先[核对提醒草稿](branches/for-everyday-users.zh-Hans.md#reminder-practice)，看时间有没有标成“待确认”，再确认消息还没发送。
 - 接着[了解日历权限](branches/for-everyday-users.zh-Hans.md#agent-permissions)，试试[用同一条规则检查两条通知](tracks/cli/A2-cli-workflow.zh-Hans.md#cli-5)。如果助手支持定时任务，还可以选读[如何定时查看报价](examples/capstone/quotation-review/README.zh-Hans.md#哪封邮件值得提醒你)。
 
-**想让助手帮你改文件？** 可以选修 [A1](tracks/cli/A1-cli-intro.zh-Hans.md)，试着在终端里输入文字命令。这种操作方式叫命令行界面（Command-Line Interface，CLI）。
+**想让助手帮你改文件？** 到 [A1](tracks/cli/A1-cli-intro.zh-Hans.md) 用副本试改一行。用桌面应用或编辑器就能练。也可以在终端输入命令，这种操作方式叫命令行界面（Command-Line Interface，CLI）。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track A 路线比较">
 <table align="center">
 <thead><tr><th scope="col" width="31%">章节</th><th scope="col">这章学什么</th></tr></thead>
 <tbody>
-<tr><td><strong>A1</strong> · <a href="tracks/cli/A1-cli-intro.zh-Hans.md">用终端操作助手</a></td><td><strong>改错了，怎么还原？</strong><br>用副本试改一行，对比修改前后，再还原。</td></tr>
+<tr><td><strong>A1</strong> · <a href="tracks/cli/A1-cli-intro.zh-Hans.md">改一行，再还原</a></td><td><strong>改错了，怎么还原？</strong><br>用副本试改一行，对比修改前后，再还原。</td></tr>
 <tr><td><strong>A2</strong> · <a href="tracks/cli/A2-cli-workflow.zh-Hans.md">重复使用规则</a></td><td><strong>每次都要再说一遍吗？</strong><br>把规则存下来，换一份通知再试。</td></tr>
 <tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.zh-Hans.md">工具与技能</a></td><td><strong>怎么让助手照步骤做？</strong><br>把步骤写成操作卡（<strong>Skill</strong>）。要连接工具时再学模型上下文协议（Model Context Protocol，<strong>MCP</strong>）。先读 5.1–5.4，5.5–5.8 选读。</td></tr>
 <tr><td><strong>A3</strong> · <a href="tracks/cli/A3-cli-production.zh-Hans.md">团队协作</a></td><td><strong>能让同事重做同一项检查吗？</strong><br>只允许访问指定的文件夹，留下检查记录，让同事再试一次。</td></tr>
