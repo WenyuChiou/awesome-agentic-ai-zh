@@ -84,9 +84,11 @@
 貼上練習資料就夠了，不必上傳收據或連銀行帳戶。真的要報帳，先到設定裡看助手能讀什麼、能不能送出申請。
 
 <a id="expense-practice"></a>
+<a id="動手練習試一次餐費報帳"></a>
+<a id="-動手練習試一次餐費報帳"></a>
 <a id="-動手練習做一個記帳本"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" alt=""> 動手練習：試一次餐費報帳
+## <img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" alt=""> 動手練習：餐費報帳
 
 打開平常用的 AI 助手，把這段話貼進新對話。這次只練習整理和核對，用能聊天的助手就能做。
 

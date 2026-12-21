@@ -105,14 +105,14 @@ pages:
           anchor: 要让助手读取我的文件吗
       expense-practice:
         zh-TW:
-          heading: "動手練習：試一次餐費報帳"
-          anchor: 動手練習試一次餐費報帳
+          heading: "動手練習：餐費報帳"
+          anchor: 動手練習餐費報帳
         en:
-          heading: "Practice with a meal expense report"
-          anchor: practice-with-a-meal-expense-report
+          heading: "Practice: Meal costs"
+          anchor: practice-meal-costs
         zh-Hans:
-          heading: "动手练习：试着报销餐费"
-          anchor: 动手练习试着报销餐费
+          heading: "动手练习：餐费报销"
+          anchor: 动手练习餐费报销
       verify-result:
         zh-TW:
           heading: "怎麼知道它算對了？"

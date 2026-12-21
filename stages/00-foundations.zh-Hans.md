@@ -84,9 +84,11 @@
 粘贴示例数据就够了，不必上传收据或连接银行账户。真的要报销，先到设置里看助手能读取什么、能不能提交申请。
 
 <a id="expense-practice"></a>
+<a id="动手练习试着报销餐费"></a>
+<a id="-动手练习试着报销餐费"></a>
 <a id="-动手练习做一个记账本"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" alt=""> 动手练习：试着报销餐费
+## <img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" alt=""> 动手练习：餐费报销
 
 打开平常用的 AI 助手，把这段话贴进新对话。这次只练习整理和核对，用能聊天的助手就能做。
 

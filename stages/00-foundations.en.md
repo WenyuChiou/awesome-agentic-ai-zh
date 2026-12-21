@@ -84,9 +84,11 @@ Want it to remember your report format? Save <a href="06-memory-rag.en.md" targe
 Paste the sample amounts. No receipts or bank account needed. For real claims, check the app settings for file access and submission rights.
 
 <a id="expense-practice"></a>
+<a id="practice-with-a-meal-expense-report"></a>
+<a id="-practice-with-a-meal-expense-report"></a>
 <a id="-make-an-expense-tracker"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" alt=""> Practice with a meal expense report
+## <img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" alt=""> Practice: Meal costs
 
 Open a new chat in the AI assistant you normally use. A chat is all you need.
 
