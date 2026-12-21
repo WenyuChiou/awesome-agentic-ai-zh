@@ -735,7 +735,7 @@ The SDK can execute commands and retain session state, so it is not an ordinary 
 
 Five stars mark this chapter’s top picks.
 
-The assistant reported a temperature without checking. Read <code>description</code> in <a href="https://github.com/WenyuChiou/awesome-agentic-ai-zh/blob/main/examples/stage-5/tool-calling-tutor/SKILL.md"><code>SKILL.md</code></a>. Would this Skill help?
+The assistant reported a temperature without checking. Read <code>description</code> in [`SKILL.md`](../examples/stage-5/tool-calling-tutor/translations/SKILL.en.md). Would this Skill help?
 
 Try the [`tool-calling-tutor`](../examples/stage-5/tool-calling-tutor/README.en.md) ⭐⭐⭐⭐⭐. For releases and issues, see [Claude Code](https://github.com/anthropics/claude-code) ⭐⭐⭐⭐⭐.
 

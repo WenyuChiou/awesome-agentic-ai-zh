@@ -724,7 +724,7 @@ SDK 會執行命令並保存 session state，不能把它當成普通 stateless 
 
 五星代表本章優先推薦。
 
-助手沒查就報氣溫？讀 <a href="https://github.com/WenyuChiou/awesome-agentic-ai-zh/blob/main/examples/stage-5/tool-calling-tutor/SKILL.md"><code>SKILL.md</code></a> 的 <code>description</code>，這個 Skill 能幫忙嗎？
+助手沒查就報氣溫？讀 [`SKILL.md`](../examples/stage-5/tool-calling-tutor/SKILL.md) 的 <code>description</code>，這個 Skill 能幫忙嗎？
 
 照著 [`tool-calling-tutor`](../examples/stage-5/tool-calling-tutor/README.md) ⭐⭐⭐⭐⭐ 試一次。查版本看 [Claude Code](https://github.com/anthropics/claude-code) ⭐⭐⭐⭐⭐。
 

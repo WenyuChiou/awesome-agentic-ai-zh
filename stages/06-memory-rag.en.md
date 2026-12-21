@@ -6,13 +6,13 @@
 
 <a id="stage-6--rag-and-memory-find-the-source-first-then-remember-what-matters"></a>
 
-Your Taipei guide cites hundreds of sources. Try this fictional case. “When does Starlight Museum open on Tuesday?”
+Writing a Taipei guide? Checking one notice is easy. How do you find the right passage in hundreds of files? Try a fictional museum. “When does Starlight Museum open on Tuesday?”
 
-The notice says “Closed Mondays. Open from 9 a.m. Tuesday through Sunday.” The assistant replies, “9 a.m. Tuesday, per the notice.”
+The assistant finds “Closed Mondays. Open from 9 a.m. Tuesday through Sunday.” It replies, “9 a.m. Tuesday, according to the museum’s notice.”
 
-Looking something up to answer a question is **Retrieval-Augmented Generation (RAG)**.
+Finding a source and generating an answer from it is **Retrieval-Augmented Generation (RAG)**.
 
-“Next time, give the time first, then the source.” With permission, **Memory** saves this preference for reuse. Hours can change. Check the notice again.
+“Next time, give the time first, then the source.” With permission, **Memory** saves that preference. Recheck the hours. They may change.
 
 <a id="the-two-context-capabilities-an-agent-needs"></a>
 <a id="-what-is-context-engineering-positioning"></a>
@@ -30,7 +30,7 @@ Looking something up to answer a question is **Retrieval-Augmented Generation (R
 ## 📌 Learning goals
 
 1. Decide what to look up again and what to remember.
-2. Split a long document into passages and find the one that answers your question.
+2. Split a document into passages and find the one with the answer.
 3. Check the answer against the original text.
 4. Compare two ways of searching with the same questions.
 
@@ -101,7 +101,7 @@ Read the first guide now, the rest as you practice.
 
 ## 🛠 Hands-on exercises
 
-In PowerShell, run one block at a time from the project root. It opens the exercise folder, installs packages and runs locally (Path A).
+In PowerShell, run each block from the project root. It opens the folder, installs packages and runs locally (Path A).
 
 **Use sample data.** For Exercises 4 and 5, follow the guides to start Ollama locally and download `qwen2.5:3b`.
 

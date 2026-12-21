@@ -724,7 +724,7 @@ SDK 会执行命令并保存 session state，不能把它当普通 stateless tex
 
 五星代表本章优先推荐。
 
-助手没查就报气温？读 <a href="https://github.com/WenyuChiou/awesome-agentic-ai-zh/blob/main/examples/stage-5/tool-calling-tutor/SKILL.md"><code>SKILL.md</code></a> 的 <code>description</code>，这个 Skill 能帮忙吗？
+没查就报气温？看 [`SKILL.md`](../examples/stage-5/tool-calling-tutor/translations/SKILL.zh-Hans.md) 的 <code>description</code>，能用这个 Skill 吗？
 
 照着 [`tool-calling-tutor`](../examples/stage-5/tool-calling-tutor/README.zh-Hans.md) ⭐⭐⭐⭐⭐ 试一次。查版本看 [Claude Code](https://github.com/anthropics/claude-code) ⭐⭐⭐⭐⭐。
 

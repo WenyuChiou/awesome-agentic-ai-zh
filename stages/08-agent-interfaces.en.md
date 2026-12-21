@@ -37,10 +37,10 @@ Reading the text was enough both times. **What if the site only shows times afte
 
 ## 📌 Learning goals
 
-- Decide when the assistant can just read and when it needs to use the screen.
+- Decide when reading is enough and when to use the screen.
 - Name the actions you allow and the point where it must stop.
-- Check what it actually did against a screenshot and an activity log.
-- Before comparing scores, check the tasks, scoring rules, step limit and rules for using tools.
+- Verify actions with a screenshot and a log.
+- Before comparing scores, check tasks, scoring, step limits and tool rules.
 
 ## 🚪 Entry requirements
 
@@ -62,19 +62,19 @@ How does an assistant use a tool? [Stage 3](03-tool-use-and-hello-agent.en.md) s
 
 ### **Agent Interface**
 
-An interface gives an assistant a way to get information or do something. It could search for a timetable or use a browser to pick a date.
+An interface lets an assistant get information or act. It might look up a timetable or pick a date in a browser.
 
 ### **Browser Use**
 
-The assistant can select a date on a page and read the times. Some tools find “Saturday” by the button's name. Others locate it in a screenshot.
+The assistant can pick a date and read the times. Some tools find “Saturday” by its name. Others find it by its position in a screenshot.
 
 ### **Computer Use**
 
-To switch to a desktop calendar, the assistant can look at a screenshot and ask a program to move the mouse or type. A website alone rarely needs this much access.
+For a desktop calendar, the assistant can use a screenshot to tell a program where to click or type. Websites rarely need this much access.
 
 ### **Sandbox**
 
-Think of a classroom stocked only with practice supplies. You can run a browser or program inside a sandbox and restrict its files and network access. The settings determine what it can actually reach.
+Picture a classroom with only practice supplies. A sandbox lets you limit the files and networks a browser or program can reach. Check its settings to see what it can access.
 
 ### **Accessibility Tree**
 
@@ -103,7 +103,7 @@ When the model suggests a click, who checks it and carries it out?
 
 ## 🧭 Choose the smallest interface first
 
-What information is missing? If the notice gives the time, stop there. Otherwise, choose the least access you need.
+Does the notice give the time? If so, stop. If not, use the least access needed.
 
 <div align="center" markdown="1">
 
@@ -120,7 +120,7 @@ A built-in lookup tool or **Application Programming Interface (API)** lets a pro
 
 ![Choose by task. Use Search or Fetch for public data, Browser Use for webpages, Computer Use across desktop apps and a Sandbox to run code or edit files.](../resources/diagrams/interface-choice-map.en.png)
 
-Read the first three options as ways to do the task. A sandbox answers a separate question. Where will the work run? A browser can run inside a sandbox.
+The first three options describe how to do the task. A sandbox describes where it runs. A browser can run inside one.
 
 The [**Model Context Protocol (MCP)**](https://modelcontextprotocol.io/specification) lets assistants communicate with tools. [**Playwright MCP**](https://github.com/microsoft/playwright-mcp) connects an assistant to a browser this way. You can follow this lesson without installing it.
 
@@ -415,11 +415,11 @@ In Amazon v. Perplexity, the [district court’s preliminary injunction](https:/
 
 Two “Register now” buttons? [Locate](https://playwright.dev/python/docs/locators) the date, then the button in that row. To check the time, don’t click.
 
-- Desktop controls [Anthropic Computer Use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool).
-- Choosing a class date [Anthropic Browser Use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool) or [Playwright MCP](https://github.com/microsoft/playwright-mcp).
-- Isolating code [OpenAI’s sandbox guide](https://openai.github.io/openai-agents-python/sandbox/guide/) or [E2B](https://github.com/e2b-dev/E2B).
-- Long tasks [OSWorld 2.0](https://osworld-v2.xlang.ai/).
-- Misleading web text [Brave’s example](https://brave.com/blog/indirect-prompt-injection/).
+- How does an assistant use a desktop? See [Anthropic Computer Use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool).
+- Want it to pick a class date? Start with [Anthropic Browser Use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool) or connect a browser with [Playwright MCP](https://github.com/microsoft/playwright-mcp).
+- How can you keep code away from your files? See [OpenAI’s sandbox guide](https://openai.github.io/openai-agents-python/sandbox/guide/) or [E2B](https://github.com/e2b-dev/E2B).
+- Can the assistant finish a series of tasks? See [OSWorld 2.0](https://osworld-v2.xlang.ai/).
+- Can text on a page mislead the assistant? See [Brave’s example](https://brave.com/blog/indirect-prompt-injection/).
 
 Before comparing OSWorld scores, check the tasks, what counts as success, the step limit and the harness.
 
