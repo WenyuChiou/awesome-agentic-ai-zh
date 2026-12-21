@@ -51,16 +51,19 @@
 負責人（Owner）
 期限（Due date）
 原話（Source sentence）
-待確認（Needs confirmation）
+待確認
+（Needs confirmation）
 
-名字或期限沒寫就填「未知」，
-Needs confirmation 填「是」。
+名字或期限沒寫，
+就填「未知」，
+並在 Needs confirmation
+填「是」。
 不要猜名字或日期。
 不要寄出、發到群組
 或寫回其他系統。
 
 會議紀錄
-團隊決定週五先發布說明頁。
+團隊決定週五發布說明頁。
 小林會整理常見問題。
 客服主管要在 9 月 3 日前
 確認回覆範本。

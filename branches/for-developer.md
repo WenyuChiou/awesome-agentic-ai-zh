@@ -1,4 +1,4 @@
-# 開發者延伸路線（For Developers）
+# 開發者延伸路線(For Developers)
 
 > **繁體中文** | [简体中文](./for-developer.zh-Hans.md) | [English](./for-developer.en.md)
 
@@ -12,7 +12,7 @@
 
 新同事照著專案的說明檔 `README.md` 安裝，讀到一半就卡住了。你可以請 AI 程式助手找出容易讓人誤會的地方。這次只改一句，看看改完有沒有更清楚，也檢查指令有沒有被改動。
 
-還沒用過程式助手？從 [A1](../tracks/cli/A1-cli-intro.md) 選工具，到 [A2](../tracks/cli/A2-cli-workflow.md) 練習交代工作。讀完 [Stage 5](../stages/05-claude-code-ecosystem.md) 的 5.1–5.4，再到 [A3](../tracks/cli/A3-cli-production.md) 練習檢查改動。想換操作介面，可選讀 [Stage 8](../stages/08-agent-interfaces.md)。如果你已經做出自己的工具，[Stage 7](../stages/07-multi-agent-production.md) 會帶你測試它，並設定哪些動作要先經人核准。
+還沒用過程式助手？從 [A1](../tracks/cli/A1-cli-intro.md) 選工具，到 [A2](../tracks/cli/A2-cli-workflow.md) 練習交代工作。讀完 [Stage 5](../stages/05-claude-code-ecosystem.md) 的 5.1–5.4，再到 [A3](../tracks/cli/A3-cli-production.md) 練習檢查改動。想換操作介面，建議選修 [Stage 8](../stages/08-agent-interfaces.md)。如果你已經做出自己的工具，[Stage 7](../stages/07-multi-agent-production.md) 會帶你測試它，並設定哪些動作要先經人核准。
 
 ## 🎯 學習目標
 
@@ -62,13 +62,14 @@
 找一句容易誤會的說明。
 列出原句和建議改法，
 保留原意和所有指令。
-告訴我怎麼檢查、怎麼復原。
+怎麼檢查？怎麼復原？
 
 等我明確同意才能寫檔。
 只改我同意的那一句。
 改完列出差異。
 不要暫存或提交。
-不要 push、merge 或 deploy。
+不要 push、merge
+或 deploy。
 ```
 
 先由人工確認助手的**修改計畫**（read-only plan）。覺得改法合適，再回覆「同意，只改剛才那一句」。改完後，自己跑這三行。
@@ -76,7 +77,7 @@
 ```powershell
 git status --short
 git diff -- README.md
-git diff --check -- README.md
+git diff --check
 ```
 
 第一行應該只列出 `README.md`。第二行用來逐字比對，尤其要看指令有沒有變。第三行檢查多餘的空白等格式問題。專案如果有文件測試（test），也跑一次。

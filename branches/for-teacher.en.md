@@ -55,31 +55,35 @@ The two brief questions at the end make up an **Exit Ticket**. Use the answers t
 Use a **fictional** classroom and no student data. Paste this into a school-approved AI tool.
 
 ```text
-Plan a 15-minute activity
-for upper elementary
-students. Explore changes
-in shadow length with
-only paper, a pencil
-and a flashlight.
+Plan a 15-minute
+activity for upper
+elementary students.
+Explore shadow length.
+Use only paper,
+a pencil and
+a flashlight.
 
 1. What should students
    be able to explain?
 2. Describe two trials.
    What stays still?
    Move just one thing.
-3. Give a small hint, then
-   a more specific one.
+3. Give a small hint,
+   then a clearer one.
    Let students answer.
-4. Ask one question midway
-   to check understanding.
+4. Ask one question
+   midway to check
+   understanding.
 5. End with two short
    questions.
-6. List three science facts
+6. List three facts
+   about the science
    for me to verify.
 
 Use short sentences.
-Do not grade students or
-guess abilities or needs.
+Do not grade students
+or guess their skills
+or needs.
 ```
 
 Pick up a flashlight and try the activity yourself. Before class, do a **Human Review**.

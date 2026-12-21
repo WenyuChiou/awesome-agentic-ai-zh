@@ -35,10 +35,11 @@ You can use the same approach to sort email, draft weekly reports, organize prod
 Copy these **fictional** notes into a chat. Leave out private data.
 
 ```text
-Use only the notes below.
-Make a table of decisions
-and tasks. Quote the notes
-briefly in each row.
+Use only these notes.
+List decisions and
+tasks in a table.
+Quote a short passage
+in each row.
 
 Use these six columns
 in this order.
@@ -49,22 +50,29 @@ Due date
 Source sentence
 Needs confirmation
 
-If a name or date is missing,
+If a name or date
+is missing,
 write “unknown” and
-mark Needs confirmation “yes”.
-Do not invent names or dates.
-Do not send, post to a group
-or update any system.
+mark Needs confirmation
+“yes”.
+Do not invent names
+or dates.
+Do not send, post to
+a group or update
+any system.
 
 Meeting notes
-We agreed to publish the
-help page Friday.
-Lin will organize the FAQs.
-The support lead must check
-the reply template by
+We agreed to publish
+the help page Friday.
+Lin will organize
+the FAQs.
+The support lead must
+check the reply
+template by
 September 3.
-We’ll decide after the meeting
-whether to email all customers.
+After the meeting,
+we’ll decide whether
+to email all customers.
 ```
 
 **Check the draft yourself (Human Review).** Friday applies to the page. Lin’s deadline is “unknown.” The support lead has until September 3 to check the template. No one has decided whether to send the email. Before sharing, check for sensitive details and verify the recipients.

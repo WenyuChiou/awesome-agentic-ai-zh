@@ -266,12 +266,12 @@ DEVELOPER_EXERCISE_SAFETY = {
         "不要用會清掉整個工作區的指令。",
     ),
     "en": (
-        "Wait for my explicit\napproval before writing.",
+        "Wait for my explicit approval to write.",
         "Do not push, merge, or deploy.",
         "never clear the whole worktree.",
     ),
     "zh-Hans": (
-        "等我明确同意才能写入文件。",
+        "等我明确同意才能写文件。",
         "不要 push、merge 或 deploy。",
         "不要清空整个工作区。",
     ),
@@ -930,10 +930,11 @@ def test_developer_copy_block_is_small_reviewable_and_human_gated(locale: str) -
     prompt = re.search(r"```text\n(.+?)\n```", exercise, re.DOTALL)
     assert prompt
     permission, no_publish, rollback = DEVELOPER_EXERCISE_SAFETY[locale]
+    copied = " ".join(prompt[1].split()).casefold()
     for sentence in (permission, no_publish):
-        assert sentence.casefold() in prompt[1].casefold(), (locale, sentence)
+        assert sentence.casefold() in copied, (locale, sentence)
     assert rollback.casefold() in exercise.casefold()
-    assert "git status --short" in exercise and "git diff --check -- README.md" in exercise
+    assert "git status --short" in exercise and "git diff --check" in exercise
     for sentence in DEVELOPER_NON_SYNONYM_TEXT[locale]:
         assert sentence.casefold() in visible.casefold(), (locale, sentence)
     assert PI_NO_BUILT_IN_SANDBOX[locale].casefold() in visible.casefold()
@@ -999,8 +1000,9 @@ def test_knowledge_worker_first_exercise_is_copyable_grounded_and_human_gated(lo
     }[locale]
     prompt = re.search(r"```text\n(.+?)\n```", exercise, re.DOTALL)
     assert prompt
+    copied = " ".join(prompt[1].split()).casefold()
     for rule in grounded_rules:
-        assert rule.casefold() in prompt[1].casefold(), (locale, rule)
+        assert rule.casefold() in copied, (locale, rule)
     assert re.search(r"do not (send|post|write)|不要.{0,10}(寄出|發送|发送|寫回|写回)", prompt[1], re.IGNORECASE)
 
 
@@ -1063,9 +1065,9 @@ def test_everyday_user_first_exercise_is_copyable_grounded_and_does_not_act(loca
     # Copyable examples wrap at phrase boundaries on narrow screens.
     exercise = " ".join(visible[visible.index("## 🛠"):visible.index("## 🚪")].split())
     localized = {
-        "zh-TW": ("虛構", "只能使用來源訊息裡的事實", "不要猜", "不要替我傳送"),
+        "zh-TW": ("虛構", "只用原文裡的事實", "不要猜", "不要替我傳送"),
         "en": ("fictional", "Use only facts in the source message", "Do not guess", "Do not send"),
-        "zh-Hans": ("虚构", "只能使用来源消息里的事实", "不要猜", "不要替我发送"),
+        "zh-Hans": ("虚构", "只用原文里的事实", "不要猜", "不要替我发送"),
     }[locale]
     for token in (*localized, "Draft", "Facts copied", "Needs confirmation"):
         assert token.casefold() in exercise.casefold(), (locale, token)
@@ -2006,7 +2008,7 @@ def test_handout_demo_reports_only_fixed_examples(tmp_path: Path) -> None:
 
 
 @pytest.mark.parametrize("suffix", ("", ".zh-Hans", ".en"))
-def test_handout_chat_prompts_fit_a_phone(suffix: str) -> None:
+def test_handout_role_and_capstone_prompts_fit_a_phone(suffix: str) -> None:
     from unicodedata import east_asian_width
 
     def prompts(page: str) -> list[str]:
@@ -2016,7 +2018,19 @@ def test_handout_chat_prompts_fit_a_phone(suffix: str) -> None:
     opening = prompts("stages/05-claude-code-ecosystem")[0]
     reports = [p for p in prompts("tracks/cli/A3-cli-production") if "MISSING handout.md" in p]
     assert len(reports) == 3
-    for prompt in [opening, *reports]:
+    exercises = []
+    for role in ("researcher", "developer", "teacher", "knowledge-worker", "everyday-users"):
+        path = ROOT / f"branches/for-{role}{suffix}.md"
+        visible = _without_details(path.read_text(encoding="utf-8"))
+        exercise = visible.split("## 🛠", 1)[1].split("\n## ", 1)[0]
+        blocks = re.findall(r"```text\n(.*?)\n```", exercise, re.DOTALL)
+        assert blocks, path
+        exercises.extend(blocks)
+
+    capstone = (ROOT / f"CAPSTONE{suffix}.md").read_text(encoding="utf-8")
+    quotes = re.findall(r"~~~text\n(.*?)\n~~~", _without_details(capstone), re.DOTALL)
+    assert len(quotes) >= 3
+    for prompt in [opening, *reports, *exercises, *quotes]:
         for line in prompt.splitlines():
             # At 320 px GitHub leaves about 178 px after padding in a copyable block.
             # Estimate the observed CJK / Latin glyph widths with a little room to spare.

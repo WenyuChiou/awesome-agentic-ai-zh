@@ -45,20 +45,23 @@
 负责人（Owner）
 期限（Due date）
 原话（Source sentence）
-待确认（Needs confirmation）
+待确认
+（Needs confirmation）
 
-名字或期限没写就填“未知”，
-Needs confirmation 填“是”。
+名字或期限没写，
+就填“未知”，
+并在 Needs confirmation
+填“是”。
 不要猜名字或日期。
 不要发送、发到群里
 或写回其他系统。
 
 会议记录
-团队决定周五先发布说明页。
+团队决定周五发布说明页。
 小林会整理常见问题。
 客服主管要在 9 月 3 日前
 确认回复模板。
-要不要寄信给所有客户，
+要不要发邮件给所有客户，
 会后再决定。
 ```
 

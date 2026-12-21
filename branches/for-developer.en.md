@@ -11,7 +11,7 @@
 
 A teammate gets stuck following the installation steps in `README.md`, the file that explains the project. Ask your AI coding assistant to spot one confusing sentence. Can you make it clearer and keep every command intact?
 
-New to coding assistants? Choose a tool in [A1](../tracks/cli/A1-cli-intro.en.md) and practice giving instructions in [A2](../tracks/cli/A2-cli-workflow.en.md). Read sections 5.1–5.4 of [Stage 5](../stages/05-claude-code-ecosystem.en.md), then review changes in [A3](../tracks/cli/A3-cli-production.en.md). Try [Stage 8](../stages/08-agent-interfaces.en.md) for other interfaces. If you’ve already built a tool, [Stage 7](../stages/07-multi-agent-production.en.md) covers testing it and deciding when to ask a person first.
+New to coding assistants? Choose a tool in [A1](../tracks/cli/A1-cli-intro.en.md) and practice giving instructions in [A2](../tracks/cli/A2-cli-workflow.en.md). Read sections 5.1–5.4 of [Stage 5](../stages/05-claude-code-ecosystem.en.md), then review changes in [A3](../tracks/cli/A3-cli-production.en.md). [Stage 8](../stages/08-agent-interfaces.en.md) is optional and recommended if you want to try other interfaces. If you’ve already built a tool, [Stage 7](../stages/07-multi-agent-production.en.md) covers testing it and deciding when to ask a person first.
 
 ## 🎯 Learning goals
 
@@ -56,19 +56,21 @@ Use a practice Git repository that already tracks `README.md`. Run `git status -
 
 ```text
 Read only README.md.
-Find one unclear sentence.
-Show it and your revision.
+Find a vague sentence.
+Show it and your edit.
 Keep the meaning and
 every command intact.
-How can I test the change
-and undo it?
+How can I test it
+and undo the change?
 
 Wait for my explicit
-approval before writing.
+approval to write.
 Edit only the sentence
-I approve. Show the diff.
+I approve.
+Show the diff.
 Do not stage or commit.
-Do not push, merge, or deploy.
+Do not push, merge,
+or deploy.
 ```
 
 Give the **read-only plan** a human review. If the revision works for you, reply “Yes, change only that sentence.” Run these checks yourself.
@@ -76,7 +78,7 @@ Give the **read-only plan** a human review. If the revision works for you, reply
 ```powershell
 git status --short
 git diff -- README.md
-git diff --check -- README.md
+git diff --check
 ```
 
 The first line should list only `README.md`. Use the second to compare the wording and check every command. The third checks for formatting issues such as trailing spaces. If the project has a documentation test, run that too.

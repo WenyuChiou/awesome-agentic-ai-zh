@@ -1,4 +1,4 @@
-# 开发者延伸路线（For Developers）
+# 开发者延伸路线(For Developers)
 
 > [繁體中文](./for-developer.md) | **简体中文** | [English](./for-developer.en.md)
 
@@ -11,7 +11,7 @@
 
 新同事照着项目的说明文件 `README.md` 安装，读到一半就卡住了。你可以请 AI 编程助手找出容易让人误会的地方。这次只改一句，看看改完有没有更清楚，也检查命令有没有被改动。
 
-还没用过编程助手？从 [A1](../tracks/cli/A1-cli-intro.zh-Hans.md) 选工具，到 [A2](../tracks/cli/A2-cli-workflow.zh-Hans.md) 练习交代工作。读完 [Stage 5](../stages/05-claude-code-ecosystem.zh-Hans.md) 的 5.1–5.4，再到 [A3](../tracks/cli/A3-cli-production.zh-Hans.md) 练习检查改动。想换操作界面，可选读 [Stage 8](../stages/08-agent-interfaces.zh-Hans.md)。如果你已经做出自己的工具，[Stage 7](../stages/07-multi-agent-production.zh-Hans.md) 会带你测试它，并设置哪些动作要先经人批准。
+还没用过编程助手？从 [A1](../tracks/cli/A1-cli-intro.zh-Hans.md) 选工具，到 [A2](../tracks/cli/A2-cli-workflow.zh-Hans.md) 练习交代工作。读完 [Stage 5](../stages/05-claude-code-ecosystem.zh-Hans.md) 的 5.1–5.4，再到 [A3](../tracks/cli/A3-cli-production.zh-Hans.md) 练习检查改动。想换操作界面，建议选修 [Stage 8](../stages/08-agent-interfaces.zh-Hans.md)。如果你已经做出自己的工具，[Stage 7](../stages/07-multi-agent-production.zh-Hans.md) 会带你测试它，并设置哪些动作要先经人批准。
 
 ## 🎯 学习目标
 
@@ -59,13 +59,14 @@
 找一句容易误会的说明。
 列出原句和建议改法，
 保留原意和所有命令。
-告诉我怎么检查、怎么还原。
+怎么检查？怎么还原？
 
-等我明确同意才能写入文件。
+等我明确同意才能写文件。
 只改我同意的那一句。
 改完列出差异。
 不要暂存或提交。
-不要 push、merge 或 deploy。
+不要 push、merge
+或 deploy。
 ```
 
 先由人工检查助手的**修改计划**（read-only plan）。觉得改法合适，再回复“同意，只改刚才那一句”。改完后，自己运行这三行。
@@ -73,7 +74,7 @@
 ```powershell
 git status --short
 git diff -- README.md
-git diff --check -- README.md
+git diff --check
 ```
 
 第一行应该只列出 `README.md`。第二行用来逐字比对，尤其要看命令有没有变。第三行检查多余的空白等格式问题。项目如果有文档测试（test），也跑一次。
