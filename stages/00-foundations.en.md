@@ -26,7 +26,7 @@ Read on, [draft a reminder](../branches/for-everyday-users.en.md#reminder-practi
 ## <img class="course-symbol" src="../resources/ui/course/goal.webp" width="28" height="28" alt=""> Learning Goals
 
 - Explain what an AI agent is and give an everyday example.
-- Tell the difference between permission to prepare a draft and permission to submit it.
+- Explain why an assistant that can read receipts may still need permission to submit a claim.
 - Check how much you spent on three meals and how much you can claim.
 
 <a id="agent-types"></a>
@@ -39,7 +39,7 @@ People often name agents after the work they do. One agent can fill several role
 
 | Common use | What you could ask it to do |
 | :--- | :--- |
-| **Personal Agent** | Organize my meal expenses. Show me a draft before submitting anything. |
+| **Personal Agent** | List my meal expenses in a table and add them up. |
 | **Coding Agent** | Fix this error and run the tests again. |
 | **Research Agent** | Find studies that support this claim and link to the original papers. |
 | **Business Workflow Agent** | Route each customer question to the right team. Ask a colleague if you’re unsure. |
@@ -50,7 +50,7 @@ People often name agents after the work they do. One agent can fill several role
 
 You’re back from a business trip. How does your agent know which meals you can claim? How far can it go on your behalf?
 
-- A **prompt** is what you ask the agent to do, such as “List my meal expenses. Don’t submit anything yet.”
+- A **prompt** is what you ask the agent to do, such as “How much did I spend on meals during this trip?”
 - A **language model** is like the agent’s brain. It reads the request and the expenses, then suggests what to do next.
 - A **tool** is a function the agent can use, such as a calculator that adds up expenses.
 - **Memory** lets an agent reuse information you agreed to save, such as your preferred report format.
@@ -60,7 +60,7 @@ You’re back from a business trip. How does your agent know which meals you can
 
 ## <img class="course-symbol" src="../resources/ui/course/workflow.webp" width="28" height="28" alt=""> How do the model and tools work together?
 
-Suppose an expense assistant has a calculator and needs your approval to submit claims. The model picks the meals. The system checks permissions, runs the calculator, returns the total to the model and waits for you to approve the draft.
+The model picks out the meal expenses to add up. The system checks permissions, uses a calculator and sends the total back to the model. If your company requires your approval, the system waits for it before submitting the claim.
 
 The code and rules that handle these steps form the **Agent Harness**.
 
@@ -81,7 +81,7 @@ Want it to remember your report format? Save <a href="06-memory-rag.en.md" targe
 
 ### Does the assistant need my files?
 
-Paste the sample amounts. No receipts or bank account needed. For real claims, check the app settings for file access and submission rights. Saying “don’t submit yet” leaves those permissions unchanged.
+Paste the sample amounts. No receipts or bank account needed. For real claims, check the app settings for file access and submission rights.
 
 <a id="expense-practice"></a>
 <a id="-make-an-expense-tracker"></a>
@@ -97,8 +97,6 @@ Lunch NT$120
 Dinner NT$150
 
 Make a table with a total.
-Show me a draft here.
-Don’t submit it.
 ```
 
 The total should be **NT$350**. Keep a copy of the original list. Then paste this into the same chat.
@@ -112,8 +110,6 @@ Keep all three meals.
 Mark what I can claim.
 How much did I spend?
 How much can I claim?
-Show me a draft here.
-Don’t submit it.
 ```
 
 ### How do I know the total is right?
