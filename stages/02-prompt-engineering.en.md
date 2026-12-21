@@ -6,7 +6,7 @@
 
 An replies, “Let me check. I’ll reply later.” Would you tell the group, “Great, let’s meet on Wednesday”?
 
-In Stage 1, you summarized the messages. Now ask your assistant to draft a question for An. Paste this **prompt**, or request, into a new chat.
+In Stage 1, you asked your assistant to summarize the messages. Now ask it to write a question for An. Paste this **prompt**, or request, into a new chat.
 
 ```text
 Draft a message asking An
