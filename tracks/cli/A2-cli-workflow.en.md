@@ -67,13 +67,17 @@ Replace `<name>` with the Skill's name. If you already have access to Gemini CLI
 **① Save this instruction.** For a chat app, keep it in your notes. Start a fresh chat each time and paste it along with one notice. Leave your inbox disconnected.
 
 ```text
+Draft a notice.
 Write two lines:
 1. Deadline
 2. Event
-Keep the dates
-and times as given.
+Keep dates and times
+as given.
 No time listed?
 Add “Time unknown.”
+Check each date
+and time against
+the original.
 Reply here only.
 Don’t send anything.
 ```

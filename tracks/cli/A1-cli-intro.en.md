@@ -132,6 +132,8 @@ An never said `15:00`. Check that the copy is still intact before you [edit line
 <a id="hands-on-cli-1-read-the-demo-repo-first-then-make-one-reversible-small-change"></a>
 ### Hands-on CLI-1: Edit one line and restore the copy
 
+**Goal** — Edit only line 2 of the copy, then undo it.
+
 **In chat**, check the answer and paste it into your copy in place of line 2. For example, “Reminder: poster draft by Friday. Time unknown.”
 
 **Want the assistant to edit the file?** If it can ask before each edit, turn that on and paste this request. Approve only if the preview changes just line 2. If it needs write access to the whole folder, stay in read-only mode and edit the copy yourself.
@@ -169,13 +171,17 @@ You can [check your work](#a1-check) now. The next three questions are optional.
 <a id="hands-on-cli-2-make-sure-the-project-rules-are-read-correctly"></a>
 ### CLI-2: Will I have to repeat the rule next time?
 
-Save “Mark missing times as unknown” for next time. [Try two notices in A2](A2-cli-workflow.en.md#cli-5) to see if the assistant picked up the rule.
+**Goal** — Save “Mark missing times as unknown” for next time.
+
+[Try two notices in A2](A2-cli-workflow.en.md#cli-5) to see if the assistant picked up the rule.
 
 <a id="cli-3"></a>
 <a id="hands-on-cli-3-run-the-same-request-again-with-a-second-harness"></a>
 ### CLI-3: Will a different assistant ask me before editing?
 
-It depends on the settings. The tools, rules and permissions form the assistant’s **harness**. Check what it can read and whether it asks before every edit. No preview? Keep access read-only and edit the copy yourself.
+**Goal** — Find out whether the assistant asks before editing.
+
+The tools, rules and permissions form the assistant’s **harness**. Check what it can read and whether it asks before every edit. No preview? Keep access read-only and edit the copy yourself.
 
 To compare how two assistants read files, [check the same handout link in A2](A2-cli-workflow.en.md#cli-8).
 

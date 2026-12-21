@@ -331,3 +331,23 @@ def test_stage_zero_prompts_wrap_clear_of_the_copy_button():
     assert rule and "white-space: pre-wrap" in rule[1]
     assert "overflow-wrap: anywhere" in rule[1]
     assert "padding-inline-end: 2.5rem" in rule[1]
+
+
+@pytest.mark.parametrize("suffix", ("", ".en", ".zh-Hans"))
+def test_track_a_outcomes_and_copyable_rule(suffix: str) -> None:
+    def lesson(stem):
+        return (ROOT / f"tracks/cli/{stem}{suffix}.md").read_text(encoding="utf-8")
+
+    a1 = re.sub(r"<details\b.*?</details>", "", lesson("A1-cli-intro"), flags=re.S)
+    label = "**Goal**" if suffix == ".en" else "**成果**"
+    for number in range(1, 5):
+        exercise = a1.split(f'id="cli-{number}"', 1)[1].split("### ", 1)[1]
+        assert exercise.split("\n\n", 1)[1].startswith(label)
+    a2 = lesson("A2-cli-workflow").split('id="cli-5"', 1)[1]
+    card = a2.split("```text\n", 1)[1].split("\n```", 1)[0]
+    fields = {
+        "": ("草稿", "交件", "活動", "核對", "不要寄出"),
+        ".zh-Hans": ("草稿", "交件", "活动", "核对", "不要发送"),
+        ".en": ("Draft", "Deadline", "Event", "Check", "Don’t send"),
+    }
+    assert all(value in card for value in fields[suffix])
