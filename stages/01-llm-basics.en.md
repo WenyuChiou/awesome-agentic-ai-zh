@@ -25,10 +25,12 @@ An, Mei, and Wen want to meet, but only two have replied. Can the assistant tell
 Open an assistant you use, such as ChatGPT, Claude, or Gemini. Each uses a **large language model (LLM)**. Paste this in and see what it says.
 
 ```text
-An, Mei, and Wen want to meet.
+An, Mei, and Wen
+want to meet.
 
-An: I'm free Tuesday afternoon.
-Mei: I'm free Tuesday afternoon
+An: Tuesday afternoon
+works for me.
+Mei: Tuesday afternoon
 or Wednesday morning.
 
 When are all three free?
@@ -48,7 +50,7 @@ Add this in the **same chat**.
 Wen: Tuesday afternoon
 works for me too.
 
-Can we now confirm a time?
+Can we set a time now?
 ```
 
 ### What changed?
@@ -88,14 +90,15 @@ Paste this into two new chats.
 
 ```text
 An: Tuesday afternoon.
-Mei: Tuesday afternoon or
-Wednesday morning.
-Wen: Tuesday afternoon too.
+Mei: Tuesday afternoon
+or Wednesday morning.
+Wen: Tuesday afternoon
+works for me too.
 
 When are all three free?
 Answer in one sentence.
 If you can’t tell yet,
-who still needs to confirm?
+who should I ask?
 ```
 
 Expect “Tuesday afternoon” both times. Wording can vary at the same temperature.
@@ -149,16 +152,17 @@ Paste this into a new chat.
 
 ```text
 An: Tuesday afternoon.
-Mei: Tuesday afternoon or
-Wednesday morning.
+Mei: Tuesday afternoon
+or Wednesday morning.
 Wen: I have class on
-Tuesday afternoon. I’m free
+Tuesday afternoon.
+I’m free on
 Wednesday morning.
 
 When are all three free?
 Answer in one sentence.
 If you can’t tell yet,
-who still needs to confirm?
+who should I ask?
 ```
 
 **Can we pick Wednesday now?** Mei and Wen can both make it that morning. Check An’s message to see what’s missing.
@@ -211,17 +215,19 @@ Checking a calendar usually leaves the model’s weights unchanged.
 
 ```text
 Use only this mock data.
-No tools or live calendars.
+Use no tools.
+Don’t open a calendar.
 
 Mei and Wen are free
 Wednesday morning.
 An’s calendar is open
 Wednesday, 10 to 11 a.m.
-An: Let me check. I’ll reply
-later.
+An: Let me check.
+I’ll reply later.
 
 Summarize who can meet.
-Has An agreed? How can you tell?
+Has An agreed?
+How can you tell?
 ```
 
 > Mei and Wen can meet. An said he’d reply later, so he hasn’t agreed yet.

@@ -165,6 +165,13 @@ def test_agent_and_summary_can_be_tried_without_an_account_key(locale: str, page
     }[locale]
     visible = _without_details(page.read_text(encoding="utf-8"))
     intro, body = visible.split("## 📌", 1)
+    chat_prompts = re.findall(r"```text\n(.*?)\n```", body.split("## 🚪", 1)[0], re.S)
+    assert len(chat_prompts) == 6
+    for prompt in chat_prompts:
+        # Stage 1 checks the evidence. Asking the assistant to write a message belongs in Stage 2.
+        assert not re.search(r"草稿|寫句話|写句话|draft|write a question", prompt, re.I)
+        # GitHub's code blocks leave about 24 Latin or 13 CJK characters at 320 px.
+        assert all(len(line) <= (24 if locale == "en" else 13) for line in prompt.splitlines())
     brain = {"zh-TW": "大腦", "zh-Hans": "大脑", "en": "brain"}[locale]
     assert "Stage 0" in intro and brain in intro
     explanation, rest = body.split("**Model + Harness**", 1)[1].split(IMAGE_NAMES[locale], 1)
