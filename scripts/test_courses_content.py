@@ -95,7 +95,7 @@ CORE_LABELS = {
 PRACTICE_LINES = {
     "zh-TW": (
         "請整理待辦清單。",
-        "列出負責人、事項和期限。",
+        "誰負責什麼？何時完成？",
         "沒給期限就填「未定」。",
         "小安週五前交海報草稿。",
         "小林負責訂會議室。",
@@ -110,7 +110,7 @@ PRACTICE_LINES = {
     ),
     "zh-Hans": (
         "请整理待办清单。",
-        "列出负责人、事项和期限。",
+        "谁负责什么？何时完成？",
         "没给期限就填「未定」。",
         "小安周五前交海报草稿。",
         "小林负责预订会议室。",
@@ -171,8 +171,10 @@ def test_two_secondary_disclosures_are_closed_and_render_markdown(page: Path) ->
 
 
 def test_course_table_has_thirteen_rated_rows_and_four_real_rowgroups() -> None:
-    for page in PAGES.values():
+    for locale, page in PAGES.items():
         table = _course_table(page.read_text(encoding="utf-8"))
+        title = {"zh-TW": "課程", "zh-Hans": "课程", "en": "Course"}[locale]
+        assert f'<th scope="col">{title}</th>' in table
         groups = re.findall(r"<tbody>(.*?)</tbody>", table, flags=re.DOTALL)
         assert len(groups) == 4
         for group, row_count in zip(groups, (3, 6, 2, 2)):
@@ -385,13 +387,13 @@ def test_course_picker_renders_all_nine_choices_outside_disclosures(locale: str)
 
 @pytest.mark.parametrize("locale", PAGES)
 def test_github_prompt_fits_a_narrow_code_block(locale: str) -> None:
-    # GitHub keeps code on a single line. Allow roughly 12 full-width characters.
+    # GitHub keeps code on a single line. Allow roughly 11 full-width characters.
     text = PAGES[locale].read_text(encoding="utf-8")
     prompt = re.search(r"`{3}text\n(.*?)\n`{3}", _without_details(text), re.S)
     assert prompt is not None
     for line in prompt.group(1).splitlines():
         width = sum(2 if unicodedata.east_asian_width(c) in "WF" else 1 for c in line)
-        assert width <= 24, line
+        assert width <= 22, line
 
 
 def test_narrow_course_table_has_room_for_course_names_and_the_prompt() -> None:
@@ -403,3 +405,16 @@ def test_narrow_course_table_has_room_for_course_names_and_the_prompt() -> None:
         r":has\(\.reader-course-picker\) \.highlight pre > code\s*\{[^}]*white-space: pre-wrap",
         css,
     )
+
+
+def test_swipe_hint_is_github_only_and_empty_sidebar_has_no_frame() -> None:
+    for page in PAGES.values():
+        for source in (page, page.with_name(page.name.replace("courses", "README"))):
+            visible = _without_details(source.read_text(encoding="utf-8"))
+            assert visible.count('<div class="github-table-hint">') == 1
+            assert visible.index('class="github-table-hint"') < visible.index(
+                'scope="rowgroup"'
+            )
+    css = (ROOT / "docs/stylesheets/extra.css").read_text(encoding="utf-8")
+    assert ".md-typeset .github-table-hint { display: none; }" in css
+    assert ".md-nav__list:not(:has(.md-nav__item--active))" in css

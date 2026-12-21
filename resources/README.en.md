@@ -35,7 +35,7 @@ You’ll find many of the examples on GitHub. [Get started with GitHub](../resou
 
 ## 📚 Find a guide by task
 
-On GitHub, swipe across the table to see the remaining columns on a phone.
+<div class="github-table-hint">On GitHub, swipe across the table to see the remaining columns on a phone.</div>
 
 <div class="reader-reference-table" data-guide-index="true" role="region" tabindex="0" aria-label="Topic">
 <table align="center">

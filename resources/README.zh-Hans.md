@@ -35,7 +35,7 @@
 
 ## 📚 依用途找教材
 
-用手机看 GitHub 时，左右滑动表格就能看到右边的栏目。
+<div class="github-table-hint">用手机看 GitHub 时，左右滑动表格就能看到右边的栏目。</div>
 
 <div class="reader-reference-table" data-guide-index="true" role="region" tabindex="0" aria-label="分类">
 <table align="center">

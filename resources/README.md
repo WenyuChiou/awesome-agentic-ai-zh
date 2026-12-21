@@ -35,7 +35,7 @@
 
 ## 📚 依用途找教材
 
-用手機看 GitHub 時，左右滑動表格就能看到右邊的欄位。
+<div class="github-table-hint">用手機看 GitHub 時，左右滑動表格就能看到右邊的欄位。</div>
 
 <div class="reader-reference-table" data-guide-index="true" role="region" tabindex="0" aria-label="分類">
 <table align="center">

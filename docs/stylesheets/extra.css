@@ -1872,6 +1872,17 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
     min-block-size: 44px;
   }
 }
+/* These tables reflow on the site. The scroll tip is for GitHub Markdown. */
+.md-typeset .github-table-hint { display: none; }
+@media (min-width: 76.25em) {
+  /* With no current nav section the theme leaves an empty desktop frame. */
+  .md-main:has(.reader-course-picker, [data-guide-index])
+    .md-sidebar--primary .md-nav--primary > .md-nav__list:not(:has(.md-nav__item--active)) {
+    background: none;
+    border: 0;
+    padding: 0;
+  }
+}
 .md-typeset:has(.reader-course-picker) .highlight {
   margin-inline: 0;
 }
