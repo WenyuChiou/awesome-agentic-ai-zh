@@ -1,31 +1,28 @@
-# A3 — 把 CLI agent 接進安全的團隊流程
+# A3 — 讓 GitHub 自動檢查連結
+
+<a id="a3--把-cli-agent-接進安全的團隊流程"></a>
 
 > **繁體中文** | [简体中文](./A3-cli-production.zh-Hans.md) | [English](./A3-cli-production.en.md)
 
-> [← Stage 5 — Track A 核心](../../stages/05-claude-code-ecosystem.md#-進入條件與閱讀路線) · **Track A: CLI Power User** 第 3 站（核心最後一站）
+> [← Stage 5 — Track A 核心](../../stages/05-claude-code-ecosystem.md#-進入條件與閱讀路線) · **A1 → A2 → Stage 5 → A3**
 
-[A2](A2-cli-workflow.md#cli-6) 用 `review-changes` 查連結，Stage 5 查漏掉的步驟。小安又改了講義連結，誰來查？
+[A2](A2-cli-workflow.md#cli-6) 查講義連結，Stage 5 看步驟有沒有寫清楚。如果同學又改了連結，誰來檢查？這次讓 GitHub 自動核對檔名。
 
-**把整段貼進聊天 App。** `README.md` 是活動說明，`Handout` 是講義。
+**兩次都亮綠燈，怎麼只有一次找得到講義？** 把下面兩份摘要貼進聊天 App。
 
 ```text
-活動說明改了兩次。
-每次都只改了下面這一行。
-第一版
-[Handout](handout.md)
-第二版
-[Handout](notes.md)
+同學改了 README.md 裡的講義連結。
+兩次檢查都亮綠燈。
+第一次：[Handout](handout.md)
+摘要：MISSING handout.md
+第二次：[Handout](notes.md)
+摘要：FOUND notes.md
 
-兩版的完整檔案清單
-README.md
-notes.md
-
-哪一版找不到講義？說明原因。
-如果沒有清單，能確定嗎？
-只看這些文字，不要改檔。
+哪一次找不到檔案？你從哪裡看出來？
+能確定檔案裡是這次的講義嗎？
 ```
 
-**找不到 `handout.md`，改成 `notes.md` 就找到了。** 沒清單就無法確認。檔案內容也可能有錯。
+**先看摘要。** 這個練習裡，綠燈表示檢查跑完了。`MISSING` 表示找不到檔案。`FOUND` 表示有這個檔名，還得打開看看內容對不對。
 
 在 [GitHub](../../resources/github-guide.md#share-changes) 提出**合併請求（Pull Request，PR）**，請同學審查，也能設定自動檢查。
 
@@ -34,7 +31,7 @@ notes.md
 - [只開放一個資料夾](#cli-9)，確認讀檔工具能讀到哪裡。
 - [在 GitHub 查兩版連結](#cli-10)，打開兩份報告。
 - [記下結果和花費](#cli-11)，查不到的數字不猜。
-- [換同學試一次](#cli-12)，看看他能不能自己重做。
+- [交給同學核對](#cli-12)，看看他能不能從摘要找出問題。
 
 ## 🧩 先認識三個核心詞
 
@@ -42,9 +39,11 @@ notes.md
 - **持續整合（Continuous Integration，CI）** 每次修改都會自動檢查。這裡用 **GitHub Actions** 查連結，由人看**執行摘要**決定是否合併。
 - **可觀測性（Observability）** 讓你從紀錄查出哪一步出了問題。這次要分清「找不到講義」和「檢查根本沒跑完」。
 
-想先試自動檢查？[CLI-10](#cli-10) 不用接 MCP。完成終端機課程前要回來做 [CLI-9](#cli-9)，確認工具拒讀練習資料夾外的檔案。
+[CLI-9](#cli-9) 要用 Claude Code 和 Node.js 24 以上，先看用量。只有 GitHub 帳號也能先做 [CLI-10](#cli-10)。先[建一個練習專案](https://docs.github.com/en/get-started/using-github/hello-world)，做完再回來驗證讀檔範圍。
 
-## 先走安全階梯
+<a id="先走安全階梯"></a>
+
+## 開始前，助手可以讀哪些檔案？
 
 1. 先用**唯讀**，讓助手只能看資料。
 2. 只開這次需要的資料夾和工具，這叫**最小權限**。
@@ -60,7 +59,7 @@ notes.md
 - **環境**：一個沒有真實 secrets 的 demo repo；第一輪使用 GitHub-hosted Linux runner，較容易套用 sandbox。
 - **費用**：GitHub Actions、CLI 訂閱與模型 API 可能分開計費。執行前先看自己使用的方案，不要把別人的價格當成自己的價格。
 
-這裡只用 [A2](A2-cli-workflow.md#cli-6) 的 `review-changes` 查連結。Stage 5 的 `readme-check` 查的是說明有沒有漏掉步驟。
+想讓同學自己查連結，就分享 [A2](A2-cli-workflow.md#cli-6) 的 `review-changes`。Stage 5 的 `readme-check` 負責找漏寫的步驟。
 </details>
 
 ## 📚 必修閱讀
@@ -205,7 +204,7 @@ npm install \
 3. 到 **Actions → Handout check**，點最新一次執行，往下看 **Summary（摘要）**。應看到 `MISSING handout.md`，也就是缺檔。
 4. 在同一分支把那行換成 `[Handout](notes.md)`，再提交一次。回到 Actions 點新的一次，應看到 `FOUND notes.md`。
 
-**兩次都可能亮綠燈。** 綠燈代表程式跑完了。`UNCHECKED` 表示資料不符合這個範例，不能算通過。
+看到 `UNCHECKED`？檢查程式沒認出這次的修改。先核對檔名和連結格式，再重跑一次。
 
 這套步驟叫**工作流程（Workflow）**。`types: [opened, synchronize]` 讓它在開 PR 或推送更新時執行。`contents: read` 只准讀取專案內容。
 
@@ -325,6 +324,20 @@ Prompt caching 的 TTL、資格與價格依 provider／model 而變。Anthropic 
 <a id="cli-12"></a>
 ### 動手練習 CLI-12：把 Skill 安全交給隊友
 
+把 CLI-10 的兩份摘要交給同學。只有你一個人？另開對話，貼上這段。用助手前先看剩餘額度。
+
+```text
+第一次：MISSING handout.md
+第二次：FOUND notes.md
+請寫兩句話交給要發講義的同學。
+哪個連結要改？分享前還要確認什麼？
+```
+
+能說出「第一次缺檔，第二次還要打開看內容」，交接就清楚了。想讓同學自己重查？只分享你讀過的 `review-changes` 操作卡，不附對話、金鑰或私人檔案。
+
+<details markdown="1">
+<summary>展開 CLI-12 的分享、安裝與撤銷步驟</summary>
+
 **換同學試一次。** 只分享讀過的 `review-changes` 操作卡。請同學先看過卡片和用量限制。下面只用他自己的一個練習專案，不用裝外掛。
 
 1. 照 [A2 練習 6 的第 ① 步](A2-cli-workflow.md#cli-6) 建立專案，先提交 `README.md`。
@@ -349,9 +362,6 @@ git status --short
 
 第一次應該缺 `handout.md`，第二次應該找到 `notes.md`。每次檢查前後都要確認助手沒有改檔。
 
-<details markdown="1">
-<summary>展開 CLI-12 的分享、安裝與撤銷步驟</summary>
-
 只分享卡片和四件事。放哪裡、能讀什麼、怎麼試、怎麼移除。不要附上聊天紀錄、專案規則或金鑰。
 
 每次詢問前後，比對 `git status --short` 和 `git diff --no-ext-diff HEAD` 的結果。自己打開卡片看內容有沒有變。發現意外改動就停。記下卡片版本，更新前先比較差異。要停用時只移除這次新增的卡片，另開對話確認找不到它。
@@ -361,7 +371,9 @@ git status --short
 **費用提醒**　分享檔案通常不收模型費。同學執行時可能用到自己的訂閱或 API 額度。
 </details>
 
-## 只記得這個 production 安全迴圈
+<a id="只記得這個-production-安全迴圈"></a>
+
+## 要多開一項權限嗎？先問三個問題
 
 `圈定範圍 → 只讀執行 → 留下紀錄 → 人工判斷 → 能夠復原`
 
@@ -444,6 +456,6 @@ git status --short
 - [ ] 我打開兩份 PR 摘要。第一次是 `MISSING handout.md`，改好連結後是 `FOUND notes.md`。
 - [ ] 我沒把機密放進資料或紀錄，也沒讓助手推送、合併或部署。
 - [ ] 我知道何時填「不適用」，何時填「未確認」。
-- [ ] 同學能重做兩次檢查。助手檢查前後，檔案沒有被改動。
+- [ ] 同學或新對話能指出哪次缺檔、哪份講義還要打開看。
 
 五項都通過，就完成 Track A 的終端機課程，可以直接做 [Track A Capstone](../../CAPSTONE.md#track-a-project)。想讓助手操作網頁或電腦，建議選修 [Stage 8](../../stages/08-agent-interfaces.md)，了解沙箱的限制和 Playwright MCP。想自己寫 Agent，再看 [Stage 3](../../stages/03-tool-use-and-hello-agent.md)。

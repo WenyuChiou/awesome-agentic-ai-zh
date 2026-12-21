@@ -638,6 +638,31 @@ def enhance_diagram_html(content: str, *, locale: str) -> str:
     return content
 
 
+def on_nav(nav, *, config, files):
+    """Link Track A through the shared Stage 5 without registering a second page."""
+    from mkdocs.structure.nav import Link
+
+    pages = {page.url.rstrip("/").split("/")[-1]: page for page in nav.pages}
+    if not {"A2-cli-workflow", "A3-cli-production", "05-claude-code-ecosystem", "CAPSTONE"} <= pages.keys():
+        return nav
+    a2, a3 = pages["A2-cli-workflow"], pages["A3-cli-production"]
+    stage, project = pages["05-claude-code-ecosystem"], pages["CAPSTONE"]
+    locale = _locale_for_page(a2.file.src_uri, a2.url)
+    title = {
+        "zh-TW": "Stage 5 — 檢查講義的步驟",
+        "zh-Hans": "Stage 5 — 检查讲义的步骤",
+        "en": "Stage 5 — Check the handout",
+    }[locale]
+    entry = Link(title, stage.url + "#handout-check")
+    siblings = a2.parent.children
+    if not any(item.url == entry.url for item in siblings if item.is_link):
+        siblings.insert(siblings.index(a3), entry)
+    a2.next_page = entry
+    a3.previous_page = Link(title, stage.url + "#track-a-check")
+    a3.next_page = Link(project.title, project.url + "#track-a-project")
+    return nav
+
+
 def on_page_markdown(markdown: str, *, page, config, files) -> str:
     src = (getattr(page.file, "src_path", "") or "").replace("\\", "/")
     basename = src.rsplit("/", 1)[-1]
@@ -728,7 +753,12 @@ def on_page_content(html: str, *, page, config, files) -> str:
         stem, _ = _strip_locale_suffix(src)
         if stem == "index":
             html = _theme_roadmap_link(html)
-        if stem in {"tracks/cli/A1-cli-intro", "tracks/cli/A2-cli-workflow"}:
+        if stem in {
+            "tracks/cli/A1-cli-intro",
+            "tracks/cli/A2-cli-workflow",
+            "stages/05-claude-code-ecosystem",
+            "tracks/cli/A3-cli-production",
+        }:
             # Instant navigation can restore the old scroll position on the second jump.
             # Match only plain same-page links, leaving links to other lessons alone.
             html = re.sub(r'<a href="(#[^"]+)">', r'<a href="\1" target="_self">', html)

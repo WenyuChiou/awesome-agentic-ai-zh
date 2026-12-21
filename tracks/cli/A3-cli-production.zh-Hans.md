@@ -1,31 +1,28 @@
-# A3 — 把 CLI agent 接入安全的团队流程
+# A3 — 让 GitHub 自动检查链接
+
+<a id="a3--把-cli-agent-接入安全的团队流程"></a>
 
 > [繁體中文](./A3-cli-production.md) | **简体中文** | [English](./A3-cli-production.en.md)
 
-> [← Stage 5 — Track A 核心](../../stages/05-claude-code-ecosystem.zh-Hans.md#-进入条件与阅读路径) · **Track A: CLI Power User** 第 3 站（核心最后一站）
+> [← Stage 5 — Track A 核心](../../stages/05-claude-code-ecosystem.zh-Hans.md#-进入条件与阅读路径) · **A1 → A2 → Stage 5 → A3**
 
-[A2](A2-cli-workflow.zh-Hans.md#cli-6) 用 `review-changes` 查链接，Stage 5 查漏了哪一步。小安又改了链接，谁来查？
+[A2](A2-cli-workflow.zh-Hans.md#cli-6) 查讲义链接，Stage 5 看步骤有没有写清楚。如果同学又改了链接，谁来检查？这次让 GitHub 自动核对文件名。
 
-**把整段粘贴到聊天 App。** `README.md` 是活动说明，`Handout` 是讲义。
+**两次都亮绿灯，怎么只有一次找得到讲义？** 把下面两份摘要粘贴到聊天 App。
 
 ```text
-活动说明改了两次。
-每次都只改了下面这一行。
-第一版
-[Handout](handout.md)
-第二版
-[Handout](notes.md)
+同学改了 README.md 里的讲义链接。
+两次检查都亮绿灯。
+第一次：[Handout](handout.md)
+摘要：MISSING handout.md
+第二次：[Handout](notes.md)
+摘要：FOUND notes.md
 
-两版的完整文件清单
-README.md
-notes.md
-
-哪一版找不到讲义？说明原因。
-如果没有清单，能确定吗？
-只看文字，不改文件。
+哪一次找不到文件？你从哪里看出来？
+能确定文件里是这次的讲义吗？
 ```
 
-**找不到 `handout.md`，改成 `notes.md` 就找到了。** 没清单就无法确认。文件内容也可能有错。
+**先看摘要。** 这个练习里，绿灯表示检查运行完了。`MISSING` 表示找不到文件。`FOUND` 表示有这个文件名，还得打开看看内容对不对。
 
 在 [GitHub](../../resources/github-guide.zh-Hans.md#share-changes) 提出**合并请求（Pull Request，PR）**，请同学审查，也能设置自动检查。
 
@@ -34,7 +31,7 @@ notes.md
 - [只开放一个文件夹](#cli-9)，确认读文件的工具能读到哪里。
 - [在 GitHub 查两版链接](#cli-10)，打开两份报告。
 - [记下结果和花费](#cli-11)，查不到的数字不猜。
-- [换同学试一次](#cli-12)，看看他能不能自己重做。
+- [交给同学核对](#cli-12)，看看他能不能从摘要找出问题。
 
 ## 🧩 先认识三个核心词
 
@@ -42,9 +39,11 @@ notes.md
 - **持续集成（Continuous Integration，CI）** 每次修改都会自动检查。这里用 **GitHub Actions** 查链接，由人看**运行摘要**决定是否合并。
 - **可观测性（Observability）** 让你从记录查出哪一步出了问题。这次要分清“找不到讲义”和“检查根本没跑完”。
 
-想先试自动检查？[CLI-10](#cli-10) 不用接 MCP。完成终端课程前要回来做 [CLI-9](#cli-9)，确认工具拒绝读取练习文件夹外的文件。
+[CLI-9](#cli-9) 需要 Claude Code 和 Node.js 24 或更高版本，先看用量。只有 GitHub 账号也能先做 [CLI-10](#cli-10)。先[建一个练习项目](https://docs.github.com/en/get-started/using-github/hello-world)，做完再回来验证读取范围。
 
-## 先走安全阶梯
+<a id="先走安全阶梯"></a>
+
+## 开始前，助手可以读哪些文件？
 
 1. 先用**只读**，让助手只能看数据。
 2. 只开放这次需要的文件夹和工具，这叫**最小权限**。
@@ -60,7 +59,7 @@ notes.md
 - **环境**：一个没有真实 secrets 的 demo repo；第一轮使用 GitHub-hosted Linux runner，更容易套用 sandbox。
 - **费用**：GitHub Actions、CLI 订阅和模型 API 可能分别计费。运行前先查看自己使用的方案，不要把别人的价格当成自己的价格。
 
-这里只用 [A2](A2-cli-workflow.zh-Hans.md#cli-6) 的 `review-changes` 查链接。Stage 5 的 `readme-check` 查的是说明有没有漏掉步骤。
+想让同学自己查链接，就分享 [A2](A2-cli-workflow.zh-Hans.md#cli-6) 的 `review-changes`。Stage 5 的 `readme-check` 负责找漏写的步骤。
 </details>
 
 ## 📚 必读
@@ -205,7 +204,7 @@ npm install \
 3. 到 **Actions → Handout check**，点最新一次运行，往下看 **Summary（摘要）**。应看到 `MISSING handout.md`，也就是缺少文件。
 4. 在同一分支把那行换成 `[Handout](notes.md)`，再提交一次。回到 Actions 点新的一次，应看到 `FOUND notes.md`。
 
-**两次都可能亮绿灯。** 绿灯代表程序跑完了。`UNCHECKED` 表示数据不符合这个示例，不能算通过。
+看到 `UNCHECKED`？检查程序没识别出这次的修改。先核对文件名和链接格式，再运行一次。
 
 这套步骤叫**工作流程（Workflow）**。`types: [opened, synchronize]` 让它在开 PR 或推送更新时运行。`contents: read` 只准读取项目内容。
 
@@ -325,6 +324,20 @@ Prompt caching 的 TTL、资格和价格因 provider／model 而异。Anthropic 
 <a id="cli-12"></a>
 ### 动手练习 CLI-12：安全地把 Skill 交给队友
 
+把 CLI-10 的两份摘要交给同学。只有你一个人？另开对话，粘贴这段。用助手前先看剩余额度。
+
+```text
+第一次：MISSING handout.md
+第二次：FOUND notes.md
+请写两句话交给要发讲义的同学。
+哪个链接要改？分享前还要确认什么？
+```
+
+能说出“第一次缺文件，第二次还要打开看内容”，交接就清楚了。想让同学自己复查？只分享你读过的 `review-changes` 操作卡，不附对话、密钥或私人文件。
+
+<details markdown="1">
+<summary>展开 CLI-12 的分享、安装与撤销步骤</summary>
+
 **换同学试一次。** 只分享读过的 `review-changes` 操作卡。请同学先看过卡片和用量限制。下面只用他自己的一个练习项目，不用装插件。
 
 1. 按 [A2 练习 6 的第 ① 步](A2-cli-workflow.zh-Hans.md#cli-6) 创建项目，先提交 `README.md`。
@@ -349,9 +362,6 @@ git status --short
 
 第一次应该缺 `handout.md`，第二次应该找到 `notes.md`。每次检查前后都要确认助手没有修改文件。
 
-<details markdown="1">
-<summary>展开 CLI-12 的分享、安装与撤销步骤</summary>
-
 只分享卡片和四件事。放哪里、能读什么、怎么试、怎么移除。不要附上聊天记录、项目规则或密钥。
 
 每次提问前后，对比 `git status --short` 和 `git diff --no-ext-diff HEAD` 的结果。自己打开卡片看内容有没有变化。发现意外改动就停。记下卡片版本，更新前先比较差异。要停用时只移除这次新增的卡片，另开对话确认找不到它。
@@ -361,7 +371,9 @@ git status --short
 **费用提醒**　分享文件通常不收模型费。同学运行时可能用到自己的订阅或 API 额度。
 </details>
 
-## 只记住这个 production 安全循环
+<a id="只记住这个-production-安全循环"></a>
+
+## 要多开一项权限吗？先问三个问题
 
 `圈定范围 → 只读运行 → 留下记录 → 人工判断 → 能够恢复`
 
@@ -444,6 +456,6 @@ git status --short
 - [ ] 我打开两份 PR 摘要。第一次是 `MISSING handout.md`，改好链接后是 `FOUND notes.md`。
 - [ ] 我没把机密放进数据或记录，也没让助手推送、合并或部署。
 - [ ] 我知道何时填“不适用”，何时填“未确认”。
-- [ ] 同学能重做两次检查。助手检查前后，文件没有被改动。
+- [ ] 同学或新对话能指出哪次缺文件、哪份讲义还要打开看。
 
 五项都通过，就完成 Track A 的终端课程，可以直接做 [Track A Capstone](../../CAPSTONE.zh-Hans.md#track-a-project)。想让助手操作网页或电脑，建议选修 [Stage 8](../../stages/08-agent-interfaces.zh-Hans.md)，了解沙箱的限制和 Playwright MCP。想自己写 Agent，再看 [Stage 3](../../stages/03-tool-use-and-hello-agent.zh-Hans.md)。

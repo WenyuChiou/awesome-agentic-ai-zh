@@ -4,13 +4,13 @@
 
 <!-- freshness: canonical=stages/05-claude-code-ecosystem.md; verified_on=2026-12-16; scope=claude-code,mcp,skills,plugins,subagents,workflows,agent-sdk,security; max_age_days=90 -->
 
+Coming from [Stage 4](04-agent-frameworks.en.md)? Continue your travel guide in [5.5](#track-b-start).
+
 <a id="handout-check"></a>
 
-In A2, An shared a link but forgot the file, `handout.md`. Once An adds it, a classmate asks, “What do I type to run this?”
+In A2, An forgot to include the handout, `handout.md`. Once An added it, a classmate asked, “I installed Python. What do I type next?”
 
-An’s app lists missing ingredients. Making tomato scrambled eggs with only eggs? Buy tomatoes.
-
-**Try it in chat.** Can the assistant spot what’s missing?
+Last time you checked the link. Now paste this into chat to see which step the handout leaves out.
 
 ```text
 Read only these three lines.
@@ -21,12 +21,12 @@ and a license link.
 Cite line numbers. Flag gaps.
 Don't guess commands.
 
-List missing recipe items.
+List missing ingredients for tomato scrambled eggs.
 Install Python 3.
 [MIT](LICENSE)
 ```
 
-**No sample command.** Line 1 explains the app, 2 covers setup and 3 has a [license link](https://opensource.org/license/mit). What do you type after installing Python? Check for the link without opening `LICENSE`.
+**The sample command is missing.** Line 2 only says what to install. Line 3 has a [license link](https://opensource.org/license/mit). The text alone can’t tell you whether `LICENSE` opens.
 
 Save the steps as a **Skill**, a card others can follow like a recipe.
 
@@ -101,7 +101,7 @@ Start with three rows. Return for more when you need extra tools or help.
 
 ## 📚 Required reading
 
-Start a session with the [quickstart](https://code.claude.com/docs/en/quickstart), then [write project rules](https://code.claude.com/docs/en/memory). Use the rest as needed.
+Read 1 and 3 and check [file permissions](https://code.claude.com/docs/en/permissions). See 4 for Skills.
 
 1. [Claude Code quickstart](https://code.claude.com/docs/en/quickstart) — installation and your first session.
 2. [Extend Claude Code](https://code.claude.com/docs/en/features-overview) — one official table distinguishing CLAUDE.md, Skills, MCP, Hooks, Plugins, and Subagents.
@@ -117,10 +117,10 @@ Start a session with the [quickstart](https://code.claude.com/docs/en/quickstart
 
 ## 🛠 Hands-on exercises
 
-In an empty folder, save all three lines as `README.md`, a guide for first-time users. Leave A2 intact.
+Save the three lines from the handout as `README.md` in a new folder. Leave your A2 files alone.
 
 ```text
-List missing recipe items.
+List missing ingredients for tomato scrambled eggs.
 Install Python 3.
 [MIT](LICENSE)
 ```
@@ -214,18 +214,7 @@ Want to try a working Skill? If your Stage 3 model answers the weather question 
 
 ### Exercise 3: Add an observation-only, non-blocking Hook
 
-“I’ll write it.” Did it work? Test the Hook in another empty folder. It logs requests before tools act (`PreToolUse`).
-
-Before pasting into Claude Code, check that the file doesn’t already exist. Approve only this write.
-
-```text
-Use only Write to create
-hook-demo.txt containing OK.
-Stop if it exists or you
-can't write it.
-```
-
-`DemoWrite` confirms the logger works. `Write` signals a write request. Check for `OK` in `hook-demo.txt` to confirm success. If denied, keep permissions as is.
+Use Python 3 in a fresh folder. The Hook logs requests before a tool runs (`PreToolUse`).
 
 <details markdown="1">
 <summary>Expand Exercise 3: copy the Hook, configuration, and verification steps</summary>
@@ -311,6 +300,17 @@ Look for `DemoWrite` in the log. Use `/hooks` to check that the Hook loaded. The
 - Without `Write`, the actual request is unverified. Check that the log contains no prompts or file contents.
 
 </details>
+
+Follow the setup above. Check for `DemoWrite` and confirm the Hook is loaded with `/hooks`. Stop if `hook-demo.txt` exists. Otherwise paste this into Claude Code and allow only this write.
+
+```text
+Use only Write to create
+hook-demo.txt containing OK.
+Stop if it exists or you
+can't write it.
+```
+
+`Write` records a request. Open `hook-demo.txt` and look for `OK` to confirm the write. If denied, keep permissions as they are.
 
 **Track A** continues at [5.1–5.4](#track-a-start). Exercises 4 and 5 are optional.
 

@@ -100,6 +100,7 @@ plugins:
             路線 A — 使用現成的助手: Track A — Use an assistant
             A1 — 改一行，再還原: A1 — Edit and restore a copy
             A2 — 重複使用同一條規則: A2 — Reuse a rule
+            A3 — 讓 GitHub 自動檢查連結: A3 — Check links with GitHub
             Track B — Agent: Track B — Agent builder
             Stage 7 — Agent 上線工程：可測、可看、可停、可恢復: "Stage 7 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable"
             讀者分流: Audience branches
@@ -131,6 +132,7 @@ plugins:
             路線 A — 使用現成的助手: 路线 A — 使用现成的助手
             A1 — 改一行，再還原: A1 — 改一行，再还原
             A2 — 重複使用同一條規則: A2 — 重复使用同一条规则
+            A3 — 讓 GitHub 自動檢查連結: A3 — 让 GitHub 自动检查链接
             Track B — Agent: Track B — Agent 建构者
             Stage 7 — Agent 上線工程：可測、可看、可停、可恢復: "Stage 7 — Agent 上线工程：可测、可看、可停、可恢复"
             讀者分流: 读者分流
@@ -206,7 +208,7 @@ nav:
   - 路線 A — 使用現成的助手:
       - A1 — 改一行，再還原: tracks/cli/A1-cli-intro.md
       - A2 — 重複使用同一條規則: tracks/cli/A2-cli-workflow.md
-      - A3 — CLI Production: tracks/cli/A3-cli-production.md
+      - A3 — 讓 GitHub 自動檢查連結: tracks/cli/A3-cli-production.md
   - Track B — Agent:
       - Stage 3 — Tool Use & Your First Agent Loop: stages/03-tool-use-and-hello-agent.md
       - Stage 4 — Workflow Graphs & Agent Frameworks: stages/04-agent-frameworks.md

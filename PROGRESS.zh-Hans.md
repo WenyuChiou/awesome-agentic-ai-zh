@@ -40,15 +40,17 @@
 
 ---
 
-## Track A — CLI Power User
+<a id="track-a--cli-power-user"></a>
 
-> 这是 Track A 的终端课程。学完 Stage 0–2，再从 A1 开始练习修改文件、核对结果。只用 App 可以跳过这一段。
+## Track A — 让助手读文件、检查修改
 
-- [ ] **A1 — CLI Agent 入门 + 选择** · [`tracks/cli/A1-cli-intro.zh-Hans.md`](tracks/cli/A1-cli-intro.zh-Hans.md)
-- [ ] **A2 — CLI Workflow Patterns** · [`tracks/cli/A2-cli-workflow.zh-Hans.md`](tracks/cli/A2-cli-workflow.zh-Hans.md)
-- [ ] **Stage 5 — Claude Code 生态（核心 5.1–5.4）** · [`stages/05-claude-code-ecosystem.zh-Hans.md`](stages/05-claude-code-ecosystem.zh-Hans.md)
-- [ ] **A3 — Integration & Production** · [`tracks/cli/A3-cli-production.zh-Hans.md`](tracks/cli/A3-cli-production.zh-Hans.md)
-- [ ] **Stage 8 — Agent 操作界面（Track A 选修，建议在 A3 后学）** · [`stages/08-agent-interfaces.zh-Hans.md`](stages/08-agent-interfaces.zh-Hans.md)
+只用聊天 App？可以直接[做比价项目](CAPSTONE.zh-Hans.md#track-a-project)。想让助手读文件，从 A1 开始。
+
+- [ ] **[A1](tracks/cli/A1-cli-intro.zh-Hans.md)** 我能改一行提醒，再把它改回去。
+- [ ] **[A2](tracks/cli/A2-cli-workflow.zh-Hans.md)** 我能用同一条规则整理两条通知。
+- [ ] **[Stage 5 · 5.1–5.4](stages/05-claude-code-ecosystem.zh-Hans.md)** 我能把检查步骤写成操作卡，让同学找出讲义少了哪一步。
+- [ ] **[A3](tracks/cli/A3-cli-production.zh-Hans.md)** 我能看懂两份检查报告，说出哪个链接要改。
+- [ ] **[Stage 8](stages/08-agent-interfaces.zh-Hans.md)**（选修，建议在 A3 后学）我能说出助手操作浏览器时，哪些步骤要先问我。
 
 ---
 

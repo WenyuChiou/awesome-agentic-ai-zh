@@ -1,31 +1,28 @@
-# A3 — Connect a CLI agent to a safe team workflow
+# A3 — Check links with GitHub
+
+<a id="a3--connect-a-cli-agent-to-a-safe-team-workflow"></a>
 
 > [繁體中文](./A3-cli-production.md) | [简体中文](./A3-cli-production.zh-Hans.md) | **English**
 
-> [← Stage 5 — Track A core](../../stages/05-claude-code-ecosystem.en.md#-entry-requirements-and-reading-paths) · **Track A: CLI Power User** Stop 3 (final core stop)
+> [← Stage 5 — Track A core](../../stages/05-claude-code-ecosystem.en.md#-entry-requirements-and-reading-paths) · **A1 → A2 → Stage 5 → A3**
 
-[A2](A2-cli-workflow.en.md#cli-6) used `review-changes` to check links. Stage 5 checked for missing steps. An changed the handout link again. Who’ll check it?
+In [A2](A2-cli-workflow.en.md#cli-6) you checked a link. In Stage 5 you checked the instructions. What if a classmate changes the link again? Let GitHub check the filename for you.
 
-**Paste this in chat.** `README.md` has the event instructions.
+**Both runs are green. Why did only one find the handout?** Paste these summaries into chat.
 
 ```text
-Only this line changed.
-First version
-[Handout](handout.md)
-Second version
-[Handout](notes.md)
+A classmate changed the handout link in README.md.
+Both checks were green.
+First link: [Handout](handout.md)
+Summary: MISSING handout.md
+Second link: [Handout](notes.md)
+Summary: FOUND notes.md
 
-All files in both versions
-README.md
-notes.md
-
-Which link fails? Why?
-Could you tell without
-the file list?
-Use only this text. No edits.
+Which check found no file? How can you tell?
+Can you tell if the file contains the right handout?
 ```
 
-**The first file is missing. The second, `notes.md`, is listed.** Without a list, you can’t tell. A file can exist and still be wrong.
+**Read the summary.** In this exercise, green means the check finished. `MISSING` means the file is missing. `FOUND` means the filename matches. Open the file to see if it’s the right handout.
 
 Ask a classmate to review your [GitHub](../../resources/github-guide.en.md#share-changes) **pull request (PR)**. You can set up automatic checks.
 
@@ -34,7 +31,7 @@ Ask a classmate to review your [GitHub](../../resources/github-guide.en.md#share
 - [Limit a file-reading tool to one folder](#cli-9) and check what it can read.
 - [Check both links](#cli-10) and open both reports.
 - [Record results and costs](#cli-11) without guessing.
-- [Let a classmate repeat the check](#cli-12).
+- [Hand off the summaries](#cli-12) and see if a classmate can spot the problem.
 
 ## 🧩 Three Core Terms First
 
@@ -42,9 +39,11 @@ Ask a classmate to review your [GitHub](../../resources/github-guide.en.md#share
 - **Continuous Integration (CI)** checks each update. Here **GitHub Actions** checks links. Read the **job summary** before deciding whether to merge.
 - **Observability** helps you see what happened. Did the file go missing or did the check stop early?
 
-Try automated checks in [CLI-10](#cli-10) first if you like. No MCP needed there. To finish the terminal course, return to [CLI-9](#cli-9) and verify that the tool refuses to read outside the practice folder.
+For [CLI-9](#cli-9), check your Claude Code usage and install Node.js 24 or later. Only have a GitHub account? [Create a practice repository](https://docs.github.com/en/get-started/using-github/hello-world) for [CLI-10](#cli-10), then return to test the file access limits.
 
-## Follow the safety ladder first
+<a id="follow-the-safety-ladder-first"></a>
+
+## Which files can the assistant read?
 
 1. Start with **read-only** access.
 2. Give access only to the folders and tools needed for this task (**least privilege**).
@@ -60,7 +59,7 @@ Try automated checks in [CLI-10](#cli-10) first if you like. No MCP needed there
 - **Environment**: a demo repo with no real secrets; use a GitHub-hosted Linux runner for the first round because a sandbox is easier to apply there.
 - **Cost**: GitHub Actions, a CLI subscription, and model APIs may be billed separately. Check your own plan before running; do not treat someone else’s prices as yours.
 
-Use [A2](A2-cli-workflow.en.md#cli-6)’s `review-changes` for links. Stage 5’s `readme-check` looks for missing instructions.
+To let a classmate check links locally, share `review-changes` from [A2](A2-cli-workflow.en.md#cli-6). Stage 5’s `readme-check` looks for missing instructions.
 </details>
 
 ## 📚 Required Reading
@@ -207,7 +206,7 @@ Enable Actions in your GitHub practice repo. Put `Demo` in both `README.md` and 
 3. Open **Actions → Handout check**. Click the latest run and look under **Summary** for `MISSING handout.md`.
 4. On that branch replace the line with `[Handout](notes.md)` and commit again. Open the new run for `FOUND notes.md`.
 
-**Both runs can be green.** Green means the check ran. `UNCHECKED` means the input didn’t match the exercise. Don’t count that as success.
+Got `UNCHECKED`? The checker couldn’t assess this change. Check the filename and link format, then run it again.
 
 These steps form a **workflow**. `types: [opened, synchronize]` runs it on opening a PR or pushing updates. `contents: read` grants read-only access to repo contents.
 
@@ -329,6 +328,20 @@ Prompt caching TTL, eligibility, and pricing vary by provider and model. Anthrop
 <a id="cli-12"></a>
 ### Hands-on exercise CLI-12: Safely hand a Skill to a teammate
 
+Give a classmate both summaries from CLI-10. Working alone? Check your usage allowance, open a new chat and paste this.
+
+```text
+First run: MISSING handout.md
+Second run: FOUND notes.md
+Write two sentences for the person sharing the handout.
+Which link needs fixing? What should they still check?
+```
+
+They should know the first file was missing and the second still needs a content check. To let them repeat the check, share only the `review-changes` Skill you inspected. Leave out chats, keys and private files.
+
+<details markdown="1">
+<summary>Expand for CLI-12 sharing, installation, and revocation steps</summary>
+
 **Can a classmate repeat the check?** Share only the `review-changes` card you reviewed. Have them check the card and their usage limits first. They need one practice project and no plugin.
 
 1. Follow [step 1 of A2 exercise CLI-6](A2-cli-workflow.en.md#cli-6) to create the project and commit `README.md`.
@@ -353,9 +366,6 @@ Report only. No edits.
 
 The first check should flag a missing `handout.md`. The second should find `notes.md`. Compare the files before and after each check to make sure the assistant made no changes.
 
-<details markdown="1">
-<summary>Expand for CLI-12 sharing, installation, and revocation steps</summary>
-
 Include where to put the card, what it can read, how to test it and how to remove it. Leave out chat history, project rules and keys.
 
 Compare `git status --short` and `git diff --no-ext-diff HEAD` before and after each request. Open the card to check its contents too. Stop on unexpected edits. Record the card version and compare changes before updating. To disable it, remove only the card you just added. Check in a new chat that it is gone.
@@ -365,7 +375,9 @@ Compare `git status --short` and `git diff --no-ext-diff HEAD` before and after 
 **Cost reminder.** Sharing files usually incurs no model fee. Running a Skill may use your classmate’s subscription or API allowance.
 </details>
 
-## Remember only this production safety loop
+<a id="remember-only-this-production-safety-loop"></a>
+
+## Three questions before you grant more access
 
 `Define the scope → run read-only → leave a record → human judgment → recoverable`
 
@@ -449,6 +461,6 @@ Before installing any MCP server, Action, Skill, or plugin in the directory, che
 - [ ] I opened both PR summaries. I saw `MISSING handout.md` first and `FOUND notes.md` after fixing the link.
 - [ ] No secrets in files or logs. The assistant can’t push, merge or deploy.
 - [ ] I can distinguish “not applicable” from “unknown.”
-- [ ] A classmate repeated both checks without the assistant changing any files.
+- [ ] A classmate or a fresh chat can tell which file was missing and which still needs a look inside.
 
 Pass all five checks to finish the terminal course and start the [Track A Capstone](../../CAPSTONE.en.md#track-a-project). Optional [Stage 8](../../stages/08-agent-interfaces.en.md) covers browser and computer use, sandbox limits and Playwright MCP. To build an agent, see [Stage 3](../../stages/03-tool-use-and-hello-agent.en.md).

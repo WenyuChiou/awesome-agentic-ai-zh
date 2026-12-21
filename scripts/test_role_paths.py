@@ -1925,6 +1925,7 @@ def test_track_a_handout_has_a_fresh_start_and_two_reports(suffix: str) -> None:
     prompt = visible.split("## 📌")[0].split("```text\n")[1].split("```")[0]
     assert prompt.index("[Handout](handout.md)") < prompt.index("[Handout](notes.md)")
     assert "README.md" in prompt
+    assert prompt.index("MISSING handout.md") < prompt.index("FOUND notes.md")
     assert "Resolve-Path" in a3 and "pwd" in a3
     first_step = visible.split('id="cli-10"', 1)[1].split('id="cli-11"', 1)[0]
     assert "../../resources/examples/handout.yml" in first_step
@@ -1945,9 +1946,13 @@ def test_track_a_handout_has_a_fresh_start_and_two_reports(suffix: str) -> None:
         assert "$pkg@2.5.0" in block and "dist/index.js" in block
         assert block.index(installer) < block.index('node "$entry"') < block.index("--read-only")
         assert '--confine-roots "$root"' in block and "mcp-server-filesystem" not in block
-    repeat = visible.split('id="cli-12"', 1)[1].split("\n## ", 1)[0]
+    handoff = visible.split('id="cli-12"', 1)[1].split("\n## ", 1)[0]
+    assert "MISSING handout.md" in handoff and "FOUND notes.md" in handoff
+    assert "review-changes" in handoff and "git add" not in handoff
+    repeat = a3.split('id="cli-12"', 1)[1].split("<details", 1)[1].split("</details>", 1)[0]
     assert repeat.index("git add -- notes.md") < repeat.index("SKILL.md") < repeat.index("[Handout](handout.md)")
-    assert "skills/review-changes/SKILL.md" not in repeat
+    # The optional plugin note has a different install path. Only check the local setup.
+    assert "skills/review-changes/SKILL.md" not in repeat.split("```text", 1)[0]
     for label in ("Actions", "Handout check", "Summary", "MISSING", "FOUND", "UNCHECKED"):
         assert label in visible
     canonical = (ROOT / "tracks/cli/A3-cli-production.md").read_text(encoding="utf-8")
