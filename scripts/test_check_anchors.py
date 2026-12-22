@@ -50,6 +50,75 @@ def _visible(md: str) -> set[str]:
     return ca.collect_anchors(ca.strip_code_blocks(md))
 
 
+def test_nested_quote_indent_budget_per_level() -> None:
+    from md_fences import code_line_flags, fence_marker_count
+
+    for outer in range(4):
+        for gap in range(5):
+            prefix = " " * outer + ">" + " " * gap + "> "
+            lines = [prefix + "```py", ">> print(1)", ">> ```", "## After"]
+            md = "\n".join(lines)
+            assert code_line_flags(md) == [True, True, True, False], prefix
+            assert fence_marker_count(md) == 2, prefix
+            assert _visible(md) == {"after"}, prefix
+
+
+def test_indented_literal_quote_does_not_mask_following_quote() -> None:
+    from md_fences import code_line_flags, fence_marker_count
+
+    for indent in ("    ", "\t", "  \t", "\u00a0"):
+        md = f"{indent}> ~~~\n> [real](#missing)"
+        assert code_line_flags(md) == [False, False], indent
+        assert fence_marker_count(md) == 0, indent
+        assert ca.strip_code_blocks(md) == md, indent
+
+
+def test_nested_quote_preserves_content_indent() -> None:
+    from md_fences import code_line_flags
+
+    # After the optional space there can be three more, but not four.
+    for prefix in (">   >", ">    >   >"):
+        valid = f"{prefix}    ~~~\n{prefix} text\n{prefix} ~~~"
+        assert code_line_flags(valid) == [True, True, True]
+        literal = f"{prefix}     ~~~\n{prefix} text"
+        assert code_line_flags(literal) == [False, False]
+
+
+def test_nested_quote_tab_stops_use_original_columns() -> None:
+    from md_fences import code_line_flags
+
+    # Both tabs end at column four but consume different amounts of space.
+    for prefix in (">\t >", "  >\t   >"):
+        md = f"{prefix} ~~~\n>> text\n>> ~~~"
+        assert code_line_flags(md) == [True, True, True], prefix
+        too_far = prefix[:-1] + " >"
+        assert code_line_flags(too_far + " ~~~") == [False]
+
+
+def test_nested_quote_exit_reprocesses_outer_opener() -> None:
+    from md_fences import code_line_flags, fence_marker_count
+
+    md = "\n".join([
+        ">   > ```python",
+        ">> print(1)",
+        "> ~~~",
+        "> example",
+        "> ~~~",
+        "> [real](#missing)",
+    ])
+    assert code_line_flags(md) == [True] * 5 + [False]
+    assert fence_marker_count(md) == 3
+    assert ca.strip_code_blocks(md) == "\n" * 5 + "> [real](#missing)"
+
+
+def test_deeper_quote_marker_is_literal_inside_outer_fence() -> None:
+    from md_fences import fence_marker_count
+
+    md = "> ~~~\n>   > ~~~\n> text\n> ~~~\n## After"
+    assert fence_marker_count(md) == 2
+    assert _visible(md) == {"after"}
+
+
 def test_course_illustration_preserves_visible_heading_and_old_link() -> None:
     markdown = (
         '<a id="-personal-agents"></a>\n'
