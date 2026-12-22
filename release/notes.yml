@@ -59,3 +59,6 @@ changes:
   en: Stage 1 updates the API model IDs, cost examples and official links for Claude Opus 5.6 and Sonnet 5.6, including data retention conditions for Opus. The setup guide uses Sonnet 5.6. The seven-step walkthrough keeps the Sonnet 5 example and explains how to upgrade.
   links:
   - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/502
+  - https://platform.claude.com/docs/en/models/opus-5-6/overview
+  - https://platform.claude.com/docs/en/models/sonnet-5-6/overview
+  - https://platform.claude.com/docs/en/about-claude/pricing

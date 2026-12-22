@@ -89,9 +89,16 @@ def test_current_notes_cover_the_release_window(locale: str) -> None:
     for change, (_, prs, terms) in zip(notes["changes"], expected_changes, strict=True):
         for term in terms:
             assert term in change[locale], (locale, change["id"], term)
-        assert change["links"] == [
+        expected_links = [
             f"https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/{pr}" for pr in prs
         ]
+        if change["id"] == "claude-56-reference":
+            expected_links.extend([
+                "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+                "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+                "https://platform.claude.com/docs/en/about-claude/pricing",
+            ])
+        assert change["links"] == expected_links
 
 
 def test_validate_version_uses_utc_date(monkeypatch: pytest.MonkeyPatch) -> None:
