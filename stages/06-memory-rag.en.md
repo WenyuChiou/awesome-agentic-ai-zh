@@ -90,9 +90,9 @@ Update the hours (top left). RAG finds the notice (top right). Below, Memory kee
 
 ## 📚 Required reading
 
-Read the first guide now, the rest as you practice.
+Read the first now, the rest as you practice.
 
-1. [LangChain Retrieval](https://docs.langchain.com/oss/python/deepagents/retrieval) — Follow a document from splitting to retrieval.
+1. [LangChain Retrieval](https://docs.langchain.com/oss/python/deepagents/retrieval) — Follow a document into search.
 2. [LlamaIndex concepts](https://developers.llamaindex.ai/python/framework/getting_started/concepts/) — Exercise 1. Prepare documents for search.
 3. [Chroma getting started](https://docs.trychroma.com/docs/overview/getting-started) — Exercise 2. Store a passage and find it again.
 4. [LangGraph Agentic RAG](https://docs.langchain.com/oss/python/langgraph/agentic-rag) — After Exercise 4, see how an assistant decides when to search.
@@ -101,9 +101,9 @@ Read the first guide now, the rest as you practice.
 
 ## 🛠 Hands-on exercises
 
-Open PowerShell in the folder with `examples`. Run one block at a time to open, install and run an exercise locally (Path A).
+Open PowerShell in the project folder (with `README.md` and `examples`). Run one block at a time. Each returns there first, then runs the exercise locally (Path A).
 
-**Use sample data.** For Exercises 4 and 5, follow the guides to start Ollama locally and download `qwen2.5:3b`.
+**Use sample data.** For Exercises 4 and 5, start Ollama and download `qwen2.5:3b` first.
 
 <a id="stage6-practice"></a>
 

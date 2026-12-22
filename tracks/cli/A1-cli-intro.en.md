@@ -62,7 +62,7 @@ The suggestion looks right. Why hasn’t the file changed?
 
 ## 📚 Required Reading
 
-Read only what applies to you. In chat, see how to [check a reminder](../../branches/for-everyday-users.en.md#reminder-practice) and [review calendar access](../../branches/for-everyday-users.en.md#agent-permissions). For file access, check which folders the assistant can open and whether it asks before editing.
+In chat, see how to [check a reminder](../../branches/for-everyday-users.en.md#reminder-practice) and [review calendar access](../../branches/for-everyday-users.en.md#agent-permissions). For file access, check which folders the assistant can open and whether it asks before editing.
 
 - [Claude Code](https://code.claude.com/docs/en/quickstart) and [permissions](https://code.claude.com/docs/en/permissions)
 - [Codex CLI setup](https://learn.chatgpt.com/docs/codex/cli)
@@ -102,7 +102,7 @@ Poster draft by Fri.
 Reminder: Fri 15:00
 ```
 
-**② Ask the assistant what’s wrong.** In a chat app, paste the two lines above along with this request.
+**② Ask the assistant what’s wrong.** In chat, paste both lines and this request.
 
 ```text
 Use the first line
@@ -141,15 +141,15 @@ Access is set when the assistant starts, so go to your practice folder first. Th
 | Ask before editing files | Codex | `codex --sandbox read-only --ask-for-approval on-request` |
 
 - **Recent Claude Code versions start in `auto`**, which doesn’t ask before every edit, so choose a mode when you start. You can also press `Shift+Tab` to switch. Check which mode the screen shows before you continue.
-- **`plan` blocks the file-editing tools**, but a command it runs while looking around can still change files. Keep using a copy. When it shows a plan and asks whether to start, choose to keep planning. Approving ends read-only mode and starts the edits, and pressing `Shift+Tab` at that point also approves.
-- **Codex `read-only` only blocks writing.** It can still read files outside your practice folder. If your computer holds anything it shouldn’t see, use chat instead.
-- **One approval can cover several changes.** Before you approve, read which files and lines it wants to change.
+- **`plan` blocks the file-editing tools**, but a command it runs while looking around can still change files. When it shows a plan and asks whether to start, choose to keep planning. Approving ends read-only mode and starts the edits, and pressing `Shift+Tab` at that point also approves.
 
 For another assistant, check its official permission guide first. Commands checked on 2026-12-22: [Claude Code permission modes](https://code.claude.com/docs/en/permission-modes) and `codex --help` in Codex 0.179.0.
 
 </details>
 
-An never said `15:00`. Check that the copy is still intact before you [edit line 2](#cli-1).
+**Even in read-only mode, practice on a copy.** Claude Code’s commands can still change files, and Codex can read other folders. One approval can cover several changes.
+
+An never said `15:00`. Check the copy, then [edit line 2](#cli-1).
 
 <a id="cli-1"></a>
 <a id="hands-on-cli-1-read-the-demo-repo-first-then-make-one-reversible-small-change"></a>
@@ -159,7 +159,7 @@ An never said `15:00`. Check that the copy is still intact before you [edit line
 
 **In chat**, check the answer and paste it into your copy in place of line 2. For example, “Reminder: poster draft by Friday. Time unknown.”
 
-**Want the assistant to edit the file?** First [make it ask before each edit](#permission-modes), then paste this request. Approve only if the preview changes just line 2. If it needs write access to the whole folder, stay in read-only mode and edit the copy yourself.
+**Want the assistant to edit the file?** First [make it ask before editing](#permission-modes), then paste this request. Approve only if the preview changes just line 2. If it needs write access to the whole folder, edit the copy yourself.
 
 ```text
 Open the copy:
@@ -174,7 +174,7 @@ Show the changes.
 Don’t send it.
 ```
 
-1. **Compare the versions (diff).** Even if the assistant says it’s done, open the copy. Line 1 should match the original. Line 2 should keep “by Friday” and replace `15:00` with “Time unknown.”
+1. **Compare the versions (diff).** Open the copy. Line 1 should match the original. Line 2 should keep “by Friday” and replace `15:00` with “Time unknown.”
 2. **Undo the edit.** Paste the [original lines](#practice-copy) back in. Save, reopen and check both lines.
 
 <details markdown="1">
