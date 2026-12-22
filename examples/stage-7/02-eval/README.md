@@ -6,7 +6,7 @@
 
 **Eval（評測）** 像一張固定考卷：每次改 Prompt、模型或程式後，都用同一批題目再考一次。
 
-對應 [Stage 7 — Agent 上線工程：可測、可看、可停、可恢復](../../../stages/07-multi-agent-production.md) 核心練習 1。
+對應 [C4 — Agent 上線工程：可測、可看、可停、可恢復](../../../stages/07-multi-agent-production.md) 核心練習 1。
 
 ## 🎯 學習目標
 
@@ -157,6 +157,6 @@ Haiku 4.5 的單價是 input `$1 / 1M` tokens、output `$5 / 1M` tokens：
 - ⭐⭐⭐⭐ [Weights & Biases Weave](https://wandb.ai/site/weave)：把 traces、資料與評測放在同一套工作流。
 - ⭐⭐⭐⭐ [Braintrust](https://www.braintrust.dev/)：適合做多版本實驗與結果追蹤。
 
-完整清單見 [Stage 7 精選 Projects](../../../stages/07-multi-agent-production.md#-精選-projects範本--sdk--工具-collection)。
+完整清單見 [C4 精選 Projects](../../../stages/07-multi-agent-production.md#-精選-projects範本--sdk--工具-collection)。
 
 <small>模型、價格、套件與連結查核：2026-09-13 UTC。</small>

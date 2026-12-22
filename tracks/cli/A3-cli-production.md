@@ -1,12 +1,12 @@
-# A3 — 讓 GitHub 自動檢查連結
+# B5 — 讓 GitHub 自動檢查連結
 
 <a id="a3--把-cli-agent-接進安全的團隊流程"></a>
 
 > **繁體中文** | [简体中文](./A3-cli-production.zh-Hans.md) | [English](./A3-cli-production.en.md)
 
-> [← Stage 5 — Track A 核心](../../stages/05-claude-code-ecosystem.md#-進入條件與閱讀路線) · **A1 → A2 → Stage 5 → A3**
+> [← B4 — Track B 核心](../../stages/05-claude-code-ecosystem.md#-進入條件與閱讀路線) · **B1 → B3 → B4 → B5**
 
-[A2](A2-cli-workflow.md#cli-6) 查講義連結，Stage 5 看步驟有沒有寫清楚。如果同學又改了連結，誰來檢查？這次讓 GitHub 自動核對檔名。
+[B3](A2-cli-workflow.md#cli-6) 查講義連結，B4 看步驟有沒有寫清楚。如果同學又改了連結，誰來檢查？這次讓 GitHub 自動核對檔名。
 
 **兩次都亮綠燈，怎麼只有一次找得到講義？** 把下面兩份摘要貼進聊天 App。
 
@@ -61,11 +61,11 @@ FOUND notes.md
 <summary>展開時間、先備條件、環境與費用</summary>
 
 - **時間**：先完成四個最小成果，通常可拆成數次短練習；不要為了趕時間一次接很多服務。
-- **先備條件**：完成 [A1](A1-cli-intro.md)、[A2](A2-cli-workflow.md) 與 [Stage 5 的 Track A 核心 5.1–5.4](../../stages/05-claude-code-ecosystem.md#-進入條件與閱讀路線)，並能看懂 `git status`、PR 與 GitHub Actions 的基本畫面。
+- **先備條件**：完成 [B1](A1-cli-intro.md)、[B3](A2-cli-workflow.md) 與 [B4 的 Track B 核心 5.1–5.4](../../stages/05-claude-code-ecosystem.md#-進入條件與閱讀路線)，並能看懂 `git status`、PR 與 GitHub Actions 的基本畫面。
 - **環境**：一個沒有真實 secrets 的 demo repo；第一輪使用 GitHub-hosted Linux runner，較容易套用 sandbox。
 - **費用**：GitHub Actions、CLI 訂閱與模型 API 可能分開計費。執行前先看自己使用的方案，不要把別人的價格當成自己的價格。
 
-想讓同學自己查連結，就分享 [A2](A2-cli-workflow.md#cli-6) 的 `review-changes`。Stage 5 的 `readme-check` 負責找漏寫的步驟。
+想讓同學自己查連結，就分享 [B3](A2-cli-workflow.md#cli-6) 的 `review-changes`。B4 的 `readme-check` 負責找漏寫的步驟。
 </details>
 
 ## 📚 必修閱讀
@@ -75,7 +75,7 @@ FOUND notes.md
 3. 想把 AI 接進 GitHub 時，再選一份官方說明。
    - Claude Code：[官方 GitHub Actions 文件](https://code.claude.com/docs/en/github-actions)
    - Codex：[官方 GitHub Action 文件](https://learn.chatgpt.com/docs/github-action)
-4. 想追蹤每次執行的步驟（trace）、評估結果（eval），或了解正式上線前還要準備什麼，再讀 [Stage 7](../../stages/07-multi-agent-production.md) 和 [Stage 7.5](../../stages/07.5-advanced-agentic-concepts.md)。
+4. 想追蹤每次執行的步驟（trace）、評估結果（eval），或了解正式上線前還要準備什麼，再讀 [C4](../../stages/07-multi-agent-production.md) 和 [C5](../../stages/07.5-advanced-agentic-concepts.md)。
 
 <small>必讀資料與學習資源查核：2026-08-27 UTC</small>
 
@@ -214,7 +214,7 @@ npm install \
 
 這套步驟叫**工作流程（Workflow）**。`types: [opened, synchronize]` 讓它在開 PR 或推送更新時執行。`contents: read` 只准讀取專案內容。
 
-[A2 的操作卡](A2-cli-workflow.md#cli-6) 用 `git diff HEAD` 看還沒提交的修改。PR 裡的修改已經提交，要比對兩個版本。想用 [codex-action](https://github.com/openai/codex-action) 輔助檢查，再看選做步驟。
+[B3 的操作卡](A2-cli-workflow.md#cli-6) 用 `git diff HEAD` 看還沒提交的修改。PR 裡的修改已經提交，要比對兩個版本。想用 [codex-action](https://github.com/openai/codex-action) 輔助檢查，再看選做步驟。
 
 <details markdown="1">
 <summary>直接複製檢查檔、看 GitHub 操作步驟，或選做 AI 檢查</summary>
@@ -348,7 +348,7 @@ Prompt caching 的 TTL、資格與價格依 provider／model 而變。Anthropic 
 
 **換同學試一次。** 只分享讀過的 `review-changes` 操作卡。請同學先看過卡片和用量限制。下面只用他自己的一個練習專案，不用裝外掛。
 
-1. 照 [A2 練習 6 的第 ① 步](A2-cli-workflow.md#cli-6) 建立專案，先提交 `README.md`。
+1. 照 [B3 練習 6 的第 ① 步](A2-cli-workflow.md#cli-6) 建立專案，先提交 `README.md`。
 2. 在旁邊把 `Demo` 存成 `notes.md`。逐行執行下面的指令。最後一行沒有輸出再繼續。
 
 ```sh
@@ -357,7 +357,7 @@ git commit -m "Add notes"
 git status --short
 ```
 
-接著照 A2 第 ② 步放好 `SKILL.md`。這張新卡可能出現在 Git 清單裡，留著就好。
+接著照 B3 第 ② 步放好 `SKILL.md`。這張新卡可能出現在 Git 清單裡，留著就好。
 
 請同學在 `README.md` 末尾另起一行，加上 `[Handout](handout.md)`。存檔後貼下面這段。再把那一行換成 `[Handout](notes.md)`，存檔後再問一次。兩次都先別提交。
 
@@ -374,7 +374,7 @@ git status --short
 
 每次詢問前後，比對 `git status --short` 和 `git diff --no-ext-diff HEAD` 的結果。自己打開卡片看內容有沒有變。發現意外改動就停。記下卡片版本，更新前先比較差異。要停用時只移除這次新增的卡片，另開對話確認找不到它。
 
-**選讀。** 想把多張操作卡包成外掛，以後再看 [Plugins 文件](https://code.claude.com/docs/en/plugins) 與 [`anthropics/claude-plugins-official`](https://github.com/anthropics/claude-plugins-official)。外掛裡的路徑是 `skills/review-changes/SKILL.md`，這題沿用 A2 的位置。不同工具的權限和安裝方法可能不同。
+**選讀。** 想把多張操作卡包成外掛，以後再看 [Plugins 文件](https://code.claude.com/docs/en/plugins) 與 [`anthropics/claude-plugins-official`](https://github.com/anthropics/claude-plugins-official)。外掛裡的路徑是 `skills/review-changes/SKILL.md`，這題沿用 B3 的位置。不同工具的權限和安裝方法可能不同。
 
 **費用提醒**　分享檔案通常不收模型費。同學執行時可能用到自己的訂閱或 API 額度。
 </details>
@@ -398,7 +398,7 @@ git status --short
 
 **Playbook 4 — subagent：** subagent 是主 session 派出去的獨立小幫手。Claude Code 目前有 `Explore`、`Plan`、`general-purpose` 等 built-in subagent；可用清單仍會受版本、session 與設定影響。`code-reviewer` 是官方文件提供的**自訂範例**，不是每個安裝都固定存在。先問 Claude 現在可以派哪些 subagent，再選 read-only agent 或建立受限 reviewer。
 
-其餘情況只記一個動作，理論放在 [Stage 7.5](../../stages/07.5-advanced-agentic-concepts.md)：
+其餘情況只記一個動作，理論放在 [C5](../../stages/07.5-advanced-agentic-concepts.md)：
 
 - **範圍不清：** 明寫可動與不可動的路徑，先要求計畫，不先改檔。
 - **多人／多 agent 平行：** 分開 ownership 與 commit，最後再整合；不要同時改同一批檔案。
@@ -407,7 +407,7 @@ git status --short
 - **控制成本：** 用實際 usage、timeout、重試與 provider limit；拿不到資料就說拿不到。
 - **防止規則 drift：** 故意做一個安全的小失敗，確認 gate 真的會擋；規則文字本身不是證據。
 
-延伸閱讀：[`resources/subagent-cookbook.md`](../../resources/subagent-cookbook.md)與 [Stage 5.5](../../stages/05-claude-code-ecosystem.md#55--subagentsclaude-code-原生-multi-agent-機制-2025-新功能)。這些頁面之後會在自己的 layer 重新查證；使用 agent 名稱前仍以你當下的官方文件與實際清單為準。
+延伸閱讀：[`resources/subagent-cookbook.md`](../../resources/subagent-cookbook.md)與 [B4 的 5.5](../../stages/05-claude-code-ecosystem.md#55--subagentsclaude-code-原生-multi-agent-機制-2025-新功能)。這些頁面之後會在自己的 layer 重新查證；使用 agent 名稱前仍以你當下的官方文件與實際清單為準。
 
 > **升級後重驗安全界線：** 在一次性 demo repo 重跑負向案例：資料夾已關閉的 MCP 在 headless session 切換目錄或重新載入 plugin 後仍不啟動；
 > 管理者設定（managed settings）中的 `PreToolUse`（執行工具前）hook 拒絕工具呼叫時，應擋住該呼叫；若也回傳 `"continue": false`，這一回合（turn）必須停止。
@@ -458,7 +458,8 @@ git status --short
 找到想用的工具後，先別急著安裝。清單上的 MCP、Action、Skill 和外掛（plugin）都要自己確認來源、所需權限、最近的維護情況和移除方式。
 <a id="a3-check"></a>
 
-## ✅ Track A 完成檢查
+<a id="-track-a-完成檢查"></a>
+## ✅ Track B 完成檢查
 
 - [ ] 我讀到 `hello.txt` 裡的 `hello from A3`。工具明確拒絕讀取資料夾外的 `outside.txt`。
 - [ ] 我打開兩份 PR 摘要。第一次是 `MISSING handout.md`，改好連結後是 `FOUND notes.md`。
@@ -466,4 +467,4 @@ git status --short
 - [ ] 我知道何時填「不適用」，何時填「未確認」。
 - [ ] 同學或新對話能指出哪次缺檔、哪份講義還要打開看。
 
-五項都通過，就完成 Track A 的終端機課程，可以直接做 [Track A Capstone](../../CAPSTONE.md#track-a-project)。想讓助手操作網頁或電腦，建議選修 [Stage 8](../../stages/08-agent-interfaces.md)，了解沙箱的限制和 Playwright MCP。想自己寫 Agent，再看 [Stage 3](../../stages/03-tool-use-and-hello-agent.md)。
+五項都通過，就完成 Track B 的終端機課程，可以直接做 [Track B Capstone](../../CAPSTONE.md#track-a-project)。想讓助手操作網頁或電腦，建議選修 [操作網頁那章](../../stages/08-agent-interfaces.md)，了解沙箱的限制和 Playwright MCP。想自己寫 Agent，再看 [C1](../../stages/03-tool-use-and-hello-agent.md)。

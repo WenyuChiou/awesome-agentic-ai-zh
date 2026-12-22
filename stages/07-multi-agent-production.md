@@ -1,4 +1,4 @@
-# Stage 7 — Agent 上線工程：可測、可看、可停、可恢復
+# C4 — Agent 上線工程：可測、可看、可停、可恢復
 
 > **繁體中文** | [简体中文](./07-multi-agent-production.zh-Hans.md) | [English](./07-multi-agent-production.en.md)
 
@@ -86,9 +86,9 @@
 
 ## 🚪 進入條件
 
-- [Stage 4](04-agent-frameworks.md)：知道 Agent、Tool 與 Workflow 是什麼。
-- [Stage 5](05-claude-code-ecosystem.md)：看過工具權限、Subagent 與開發流程。
-- [Stage 6](06-memory-rag.md)：知道 Context、RAG 與 Memory 不一樣。
+- [C2](04-agent-frameworks.md)：知道 Agent、Tool 與 Workflow 是什麼。
+- [B4](05-claude-code-ecosystem.md)：看過工具權限、Subagent 與開發流程。
+- [C3](06-memory-rag.md)：知道 Context、RAG 與 Memory 不一樣。
 
 先做四個核心練習。練習 4 的 Docker 部分選做。
 
@@ -140,7 +140,7 @@
 
 Eval 可以讓 Loop 重試、讓 Graph 換路，或要求 Harness 停止。把 Harness 和 Eval 放在一起，仍不會自動產生「何時重複、何時停止」的 Loop。
 
-學習順序是 [Stage 3 的 Agent Loop](03-tool-use-and-hello-agent.md) → [Stage 4 的 Workflow Graph／Agent Framework](04-agent-frameworks.md) → 本章的安全上線整合。**Loop Engineering** 是 IBM 使用的新興說法。**Graph Engineering** 的用法還不統一。
+學習順序是 [C1 的 Agent Loop](03-tool-use-and-hello-agent.md) → [C2 的 Workflow Graph／Agent Framework](04-agent-frameworks.md) → 本章的安全上線整合。**Loop Engineering** 是 IBM 使用的新興說法。**Graph Engineering** 的用法還不統一。
 
 <a id="-harness-engineering--production-agent-runtime-的工程設計--本-stage-核心概念"></a>
 <a id="agent-harness"></a>
@@ -158,7 +158,7 @@ Eval 可以讓 Loop 重試、讓 Graph 換路，或要求 Harness 停止。把 H
 | 元件 | 白話解釋 | 上線前要問 |
 |:---|:---|:---|
 | **1. Orchestration／Run loop** | 決定下一步做什麼 | 誰開始、誰停止、交接失敗怎麼辦？ |
-| **2. Tool／Permission boundary** | 只給它需要的鑰匙 | 哪些工具能讀、能寫、能刪？派 Subagent 前見 [Stage 5.5 的三個檢查](05-claude-code-ecosystem.md#subagent-preflight-checks)。 |
+| **2. Tool／Permission boundary** | 只給它需要的鑰匙 | 哪些工具能讀、能寫、能刪？派 Subagent 前見 [B4 5.5 的三個檢查](05-claude-code-ecosystem.md#subagent-preflight-checks)。 |
 | **3. Context／State／Checkpoint** | 保存它現在做到哪裡 | 中斷後能不能從正確位置繼續？ |
 | **4. Retry／Recovery／Idempotency** | 跌倒能重來，又不會重複扣款 | 重試會不會重複寄信、付款或寫資料？ |
 | **5. Guardrail／Human approval** | 危險動作先問大人 | 哪些操作一定要人按核准？ |
@@ -199,7 +199,7 @@ IBM 用 `Goal → Action → Observation → Adjustment` 說明較外層的 **Lo
 
 因此，Loop Engineering **不是 Harness 的下一代產品，也不會自動淘汰 Harness**。在 Anthropic 的用語裡，Harness 本身就包含呼叫模型與路由工具的 loop；IBM 的 Loop Engineering 則把目標、檢查、工具、hooks、context、subagent 與持久狀態放進更大的反覆工作設計。不同文件切邊界的方法不同，所以請記責任，不要硬背一張唯一的層級圖。來源：[IBM — Loop Engineering](https://www.ibm.com/think/topics/loop-engineering)、[Anthropic — Managed Agents](https://www.anthropic.com/engineering/managed-agents)。
 
-模型變強時，某個補丁可能可以刪掉。例如 Anthropic 在較新模型上移除了先前 harness 使用的 context reset。但這只表示**一個 workaround 經同一組 Eval 證明不再需要**，不表示權限、安全、log、eval 或 recovery 自動過時。來源：[Anthropic — Harness design for long-running applications](https://www.anthropic.com/engineering/harness-design-long-running-apps)。如何逐項保留、簡化或移除，放在 [Stage 7.5 的 Model–Harness Fit](07.5-advanced-agentic-concepts.md)。
+模型變強時，某個補丁可能可以刪掉。例如 Anthropic 在較新模型上移除了先前 harness 使用的 context reset。但這只表示**一個 workaround 經同一組 Eval 證明不再需要**，不表示權限、安全、log、eval 或 recovery 自動過時。來源：[Anthropic — Harness design for long-running applications](https://www.anthropic.com/engineering/harness-design-long-running-apps)。如何逐項保留、簡化或移除，放在 [C5 的 Model–Harness Fit](07.5-advanced-agentic-concepts.md)。
 
 <a id="-graph-engineering--把步驟loop-與核准排成完整路線"></a>
 ## 🗺 Workflow Graph：遇到岔路時知道往哪走
@@ -522,7 +522,8 @@ python test.py
 
 <small>官方文件與專案狀態查核於 2026-12-16 UTC。</small>
 
-## ✅ Stage 7 之後的自我檢查
+<a id="-stage-7-之後的自我檢查"></a>
+## ✅ C4 之後的自我檢查
 
 - [ ] 我會查收件者是否只收到一封摘要（Outcome），也會查寄出前有沒有核准（Trajectory）。
 - [ ] 我把出錯的例子留作評測題。
@@ -532,4 +533,4 @@ python test.py
 - [ ] 我能拿出執行紀錄（execution receipt），解釋何時停止、復原或回到舊版。
 - [ ] 我能用一句話分清 OpenRouter、Agent runtime 與多 Agent 平台，也知道單一 Agent 是預設選擇。
 
-要操作網頁，接著讀 [Stage 8 — Agent 操作介面](08-agent-interfaces.md)。摘要常漏連結？先讀選修的 [Stage 7.5 — 進階 Agentic 選擇](07.5-advanced-agentic-concepts.md)。
+要操作網頁，接著讀 [選修章 — Agent 操作介面](08-agent-interfaces.md)。摘要常漏連結？先讀選修的 [C5 — 進階 Agentic 選擇](07.5-advanced-agentic-concepts.md)。

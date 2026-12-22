@@ -4,7 +4,7 @@
 
 # 練習 3：比較三種 Chunking
 
-← 回到 [Stage 6 — Memory & RAG](../../../stages/06-memory-rag.md#練習-3chunking-對照)
+← 回到 [C3 — Memory & RAG](../../../stages/06-memory-rag.md#練習-3chunking-對照)
 
 **切塊（Chunking）**是把長文件分成幾段。每段太長，細節容易被忽略。每段太短，一句話可能只剩一半。這次試試不同長度，看看哪一種比較容易找到完整答案。
 

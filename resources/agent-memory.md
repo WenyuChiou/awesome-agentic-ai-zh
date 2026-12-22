@@ -4,7 +4,7 @@
 
 <!-- freshness: canonical=resources/agent-memory.md; verified_on=2026-12-16; scope=memory,privacy,retention,isolation,project-status; max_age_days=90 -->
 
-← [回到 Stage 6：RAG 與 Memory](../stages/06-memory-rag.md)
+← [回到 C3：RAG 與 Memory](../stages/06-memory-rag.md)
 
 假設你習慣用攝氏看氣溫。下次問天氣時，助手怎麼記得這件事？這就是**代理記憶（Agent Memory）**的用途。設計時，只保存使用者同意、之後還用得上的資料，並讓使用者能查看、修改和刪除。
 
@@ -181,4 +181,4 @@ OpenViking 整合前先讀 [LICENSE](https://github.com/volcengine/OpenViking/bl
 - [ ] 我測過更新、刪除、過期與跨使用者隔離，不只測寫入和搜尋。
 - [ ] 敏感資料預設不寫入，使用者能看見並控制被保存的內容。
 
-← [回到 Stage 6：RAG 與 Memory](../stages/06-memory-rag.md)
+← [回到 C3：RAG 與 Memory](../stages/06-memory-rag.md)

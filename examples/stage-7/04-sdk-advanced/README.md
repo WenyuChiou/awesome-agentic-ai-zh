@@ -6,7 +6,7 @@
 
 **串流輸出（Streaming）**讓你在回答寫完前就能讀到前幾個字。**提示詞快取（Prompt caching）**則讓模型服務有機會重用先前處理過的相同開頭，例如一大段重複的指令。
 
-對應 [Stage 7 — Agent 上線工程：可測、可看、可停、可恢復](../../../stages/07-multi-agent-production.md) 選修 B。Streaming 與 Cache 是體驗／成本技巧，不取代 Approval、Checkpoint 或 Recovery。
+對應 [C4 — Agent 上線工程：可測、可看、可停、可恢復](../../../stages/07-multi-agent-production.md) 選修 B。Streaming 與 Cache 是體驗／成本技巧，不取代 Approval、Checkpoint 或 Recovery。
 
 ## 🎯 學習目標
 
@@ -115,6 +115,6 @@ Haiku 4.5 的一般 input/output 單價是 `$1 / 1M` 與 `$5 / 1M` tokens。5 �
 - ⭐⭐⭐⭐ [Anthropic Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing)：非即時大量工作可再研究 batch。
 - ⭐⭐⭐⭐⭐ [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)：需要章節式背景時使用。
 
-完整清單見 [Stage 7 精選 Projects](../../../stages/07-multi-agent-production.md#-精選-projects範本--sdk--工具-collection)。
+完整清單見 [C4 精選 Projects](../../../stages/07-multi-agent-production.md#-精選-projects範本--sdk--工具-collection)。
 
 <small>模型、價格、套件、cache 條件與連結查核：2026-08-28 UTC。</small>

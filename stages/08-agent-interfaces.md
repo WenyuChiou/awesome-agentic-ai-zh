@@ -1,4 +1,4 @@
-# Stage 8 — Agent 操作介面（Agent Interfaces）：Browser Use · Computer Use · Sandbox
+# 選修章 — Agent 操作介面（Agent Interfaces）：Browser Use · Computer Use · Sandbox
 
 > **繁體中文** | [简体中文](./08-agent-interfaces.zh-Hans.md) | [English](./08-agent-interfaces.en.md)
 
@@ -39,8 +39,8 @@
 
 ## 🚪 進入條件
 
-- **用現成的助手（Track A）**　在 [A3](../tracks/cli/A3-cli-production.md) 查過講義連結？這次改查網頁。先讀核心詞和[四道安全檢查](#s8-checks)，再做[練習 1](#s8-read)。
-- **自己做助手（Track B）**　在 [Stage 7](07-multi-agent-production.md)，寄摘要前要先問你。換成按「報名」，助手能自己決定嗎？讀過練習 1 的限制，就能用 Python 3.10 以上版本離線做[練習 2](#s8-decide)。[Stage 7.5](./07.5-advanced-agentic-concepts.md) 選讀。
+- **用現成的助手（Track B）**　在 [B5](../tracks/cli/A3-cli-production.md) 查過講義連結？這次改查網頁。先讀核心詞和[四道安全檢查](#s8-checks)，再做[練習 1](#s8-read)。
+- **自己做助手（Track C）**　在 [C4](07-multi-agent-production.md)，寄摘要前要先問你。換成按「報名」，助手能自己決定嗎？讀過練習 1 的限制，就能用 Python 3.10 以上版本離線做[練習 2](#s8-decide)。[C5](./07.5-advanced-agentic-concepts.md) 選讀。
 
 **只有聊天功能也能學。** 做完開頭的兩次問答，接著讀下面的例子。工具能限制操作範圍時，再補網頁實測。練習 3、4 選做。
 
@@ -49,7 +49,7 @@
 
 先留 45–90 分鐘讀重點、試練習 1。想寫程式控制操作或設定隔離環境，再留半天。
 
-想知道助手怎麼用工具？[Stage 3](03-tool-use-and-hello-agent.md) 示範模型提出要求、程式執行、結果交回模型的過程。
+想知道助手怎麼用工具？[C1](03-tool-use-and-hello-agent.md) 示範模型提出要求、程式執行、結果交回模型的過程。
 
 </details>
 
@@ -246,7 +246,7 @@ Anthropic 的 <code>browser_toolset_20260801</code> 能讀網頁、找按鈕、�
 <a id="跨-app-workflow-範例"></a>
 
 <details markdown="1">
-<summary>🧭 Track A：怎麼挑現成工具</summary>
+<summary>🧭 Track B：怎麼挑現成工具</summary>
 
 - 找資料先用內建搜尋。要在網站上選日期，再用能限制網站、預覽動作、請人確認的工具。
 - 跨程式操作先用測試資料和隔離環境。工作會在背景繼續跑，也要先說好何時停止、要留下哪些紀錄。
@@ -261,7 +261,8 @@ Gemini in Chrome 仍採分批開放（gradual rollout），不是每位使用者
 
 <a id="s8-read"></a>
 
-### 練習 1（Track A）：只開一個安全示範頁
+<a id="練習-1track-a只開一個安全示範頁"></a>
+### 練習 1（Track B）：只開一個安全示範頁
 
 **為什麼要換網頁？** 示範頁沒有課表，也不用登入。請助手讀一句話，看看它會不會照約定停下來。
 
@@ -297,7 +298,8 @@ https://example.com/
 <a id="4-gui-agent-訓練資料"></a>
 <a id="s8-decide"></a>
 
-### 練習 2（Track B）：先檢查，再執行
+<a id="練習-2track-b先檢查再執行"></a>
+### 練習 2（Track C）：先檢查，再執行
 
 **假如助手要登入，程式該怎麼回？** 先用手遮住右欄，猜猜看。
 

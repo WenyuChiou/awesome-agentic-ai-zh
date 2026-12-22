@@ -4,7 +4,7 @@
 
 # 練習 1：Embeddings 與相似內容搜尋
 
-← 回到 [Stage 6 — Memory & RAG](../../../stages/06-memory-rag.md#練習-1embeddings)
+← 回到 [C3 — Memory & RAG](../../../stages/06-memory-rag.md#練習-1embeddings)
 
 想像你把每句話放到一張大地圖上。意思接近的句子會站得比較近。**Embedding（嵌入向量）**，就是每句話在這張地圖上的數字座標。
 

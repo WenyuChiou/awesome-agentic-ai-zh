@@ -148,7 +148,7 @@ AI 的說法有沒有
 
 先查是否有人做過。需要協助時，用 `gap-to-topic` 整理還沒解答的問題，再用 `research-design-helper` 設計比較方式。
 
-想把這些步驟串起來，再看 [Track A 的 A3](../tracks/cli/A3-cli-production.md) 或 [Track B 的 Stage 7](../stages/07-multi-agent-production.md)。
+想把這些步驟串起來，再看 [Track B 的 B5](../tracks/cli/A3-cli-production.md) 或 [Track C 的 C4](../stages/07-multi-agent-production.md)。
 
 <a id="文獻-rag--qa"></a>
 ## 🛠 第一個練習：核對一篇 paper 的三個答案
@@ -270,7 +270,7 @@ Gemini Notebook 是 Google 在 2026-07-16 對 NotebookLM 使用的現行名稱�
 - [ ] 我沒有上傳未獲允許的私人資料。
 - [ ] 我保存了來源、問題、工具名稱、日期與自己的判斷。
 
-下一站：想做文獻 RAG，走 [Stage 6](../stages/06-memory-rag.md)；想學怎麼評測結果、讓人確認後再送出，走 [Stage 7](../stages/07-multi-agent-production.md)；想把流程接到外部工具，再看 [MCP／Skills catalog](../resources/mcp-skills-catalog.md)。
+下一站：想做文獻 RAG，走 [C3](../stages/06-memory-rag.md)；想學怎麼評測結果、讓人確認後再送出，走 [C4](../stages/07-multi-agent-production.md)；想把流程接到外部工具，再看 [MCP／Skills catalog](../resources/mcp-skills-catalog.md)。
 
 <details markdown="1">
 <summary>⏱ 展開：時間、帳號、費用與資料安全</summary>
@@ -320,7 +320,7 @@ Gemini Notebook 是 Google 在 2026-07-16 對 NotebookLM 使用的現行名稱�
 | citation 點開後沒有支持答案 | 把句子標成未支持；縮小問題；不要換一個看似相關的引用硬補 |
 | 工具讀不到掃描 PDF | 先做 OCR，再抽查頁碼與公式有沒有壞掉 |
 | 多篇 paper 的結論被混在一起 | 要求每個 claim 都列 paper 名稱、頁碼或段落，再做 synthesis |
-| 資料不能上傳雲端 | 使用機構核准環境；必要時看 [Stage 6](../stages/06-memory-rag.md) 的本機 RAG 路線 |
+| 資料不能上傳雲端 | 使用機構核准環境；必要時看 [C3](../stages/06-memory-rag.md) 的本機 RAG 路線 |
 | 自動化太複雜 | 回到「一篇 paper、三個問題、逐條核對」，確認小流程可靠後再加工具 |
 
 </div>

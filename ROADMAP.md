@@ -18,12 +18,12 @@
 
 ### 1. 把整站接成同一條路
 
-**Track A · 只用 App**　先[核對提醒草稿](branches/for-everyday-users.md#reminder-practice)，確認助手沒猜時間、沒送出，就能[用助手比價](CAPSTONE.md#track-a-project)。不用先學終端機。
+**路線 A · 直接用助手**　先[核對提醒草稿](branches/for-everyday-users.md#reminder-practice)，確認助手沒猜時間、沒送出，就能[用助手比價](CAPSTONE.md#track-a-project)。不用先學終端機。
 
-**想用終端機或自己做工具？** 先學共用基礎 `Stage 0 → Stage 1 → Stage 2`。
+三條路線共用 `Stage 0 → 1 → 2 → 3`。
 
-- **Track A · 用終端機**　`A1 → A2 → Stage 5 → A3`。通過 A3 就能做同一個比價專題。想讓助手操作網頁，再選修 Stage 8。
-- **Track B · 自己做工具**　`Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 8`。Stage 7.5 選修。通過主線自評後，[做一個比價工具](CAPSTONE.md#track-b-project)。
+- **路線 B · 請助手改檔案、寫程式**　`B1 → B3 → B4 → B5`。通過 B5 就能做同一個比價專題。B2「改程式」還在寫。
+- **路線 C · 自己建一套流程**　`C1 → C2 → C3 → C4`。C5 選修。通過主線自評後，[做一個比價工具](CAPSTONE.md#track-b-project)。
 
 調整課程順序時，請一起更新首頁地圖、文字和測試。
 
@@ -48,10 +48,10 @@
 
 ## ✅ 最近完成
 
-- Stage 0–8 與 A1–A3 已完成第一輪漸進式揭露、三語一致性、核心詞與資源表整理。
+- 共用基礎、B 和 C 的現有章節已完成第一輪漸進式揭露、三語一致性、核心詞與資源表整理。
 - Stage 2 保留 zero-shot、one-shot、few-shot、Chain of Thought 等必要名詞，並加入三語 Prompt Engineering 概念圖。
-- Stage 3 用三語圖教第一個 Agent Loop；Stage 4 用 framework 教 Workflow Graph；Stage 7 以 Agent Production Engineering 整合 Harness、Loop、Graph 與跨系統的 Eval。Stage 6 重畫兩條路的 RAG pipeline；Stage 8 補上介面選擇與安全檢查圖。
-- Stage 0 有整合練習；Stage 7.5 本來就是 reading map，不強迫新增程式資料夾；Stage 8 已有可複製的安全練習，獨立 end-to-end 範例仍可貢獻。
+- C1 用三語圖教第一個 Agent Loop；C2 用 framework 教 Workflow Graph；C4 以 Agent Production Engineering 整合 Harness、Loop、Graph 與跨系統的 Eval。C3 重畫兩條路的 RAG pipeline；選修章補上介面選擇與安全檢查圖。
+- Stage 0 有整合練習；C5 本來就是 reading map，不強迫新增程式資料夾；選修章已有可複製的安全練習，獨立 end-to-end 範例仍可貢獻。
 - MkDocs build、三語 mirror／anchor／locale gate、reader-UX gate、freshness gate 與 repository snapshot 都已納入維護流程。
 
 ---
@@ -74,6 +74,6 @@
 
 - 是否需要第三條正式軌道，例如 no-code／web-only 路線；目前日常使用者可直接走 role path，不必先多造一條主幹。
 - 是否加入最小影音 walkthrough；需要先衡量字幕、三語同步與長期維護成本。
-- Voice Agent 與 VLA 應放在既有 Stage 8／研究或開發者延伸，還是需要新的專題頁；先避免為新名詞增加主線負擔。
+- Voice Agent 與 VLA 應放在既有的選修章、研究或開發者延伸，還是需要新的專題頁；先避免為新名詞增加主線負擔。
 
 要提想法請開 [Discussion](https://github.com/WenyuChiou/awesome-agentic-ai-zh/discussions)；issue 留給缺陷、過時資訊或明確的新資源。

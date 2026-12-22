@@ -58,7 +58,7 @@ python test.py
 
 測試通過，代表程式能處理這些固定案例。模型會怎麼回答，還要實際試一次。
 
-**Track A／B** 是你想學什麼。**Path A／B** 是模型在哪裡跑。選 Track B 自己做工具，也可以用本機 Ollama（Path A）。想比較雲端模型的回答，再用雲端 API（Path B）。
+**Track A／B／C** 是你想學什麼。**Path A／B** 是模型在哪裡跑。選 Track C 自己做工具，也可以用本機 Ollama（Path A）。想比較雲端模型的回答，再用雲端 API（Path B）。
 
 <div align="center" markdown="1">
 
@@ -107,12 +107,12 @@ python starter_anthropic.py
 |:---|:---|:---|
 | [Stage 1](../stages/01-llm-basics.md) | LLM 基礎與錯誤處理 | `stage-1/`：2 個 |
 | [Stage 2](../stages/02-prompt-engineering.md) | Prompt 設計與小型評測迴圈 | `stage-2/`：1 個 |
-| [Stage 3](../stages/03-tool-use-and-hello-agent.md) | **工具使用與第一個 Agent Loop** | `stage-3/`：6 個 |
-| [Stage 4](../stages/04-agent-frameworks.md) | **Workflow Graph 與 Agent 框架** | `stage-4/`：5 個；各用自己的 Python 3.11 環境 |
-| [Stage 5](../stages/05-claude-code-ecosystem.md) | Claude Code 生態與 Skill | `stage-5/`：1 個；其餘是章內練習 |
-| [Stage 6](../stages/06-memory-rag.md) | Embedding、RAG 與 Memory | `stage-6/`：5 個 |
-| [Stage 7](../stages/07-multi-agent-production.md) | **Agent Production Engineering** | `stage-7/`：6 個；核心順序是 Eval → Observability → Safe Execution → Deploy |
-| [Track A1–A3](../tracks/cli/A1-cli-intro.md) | CLI 工作流 | 章內練習；沒有 `examples/track-a/` |
+| [C1](../stages/03-tool-use-and-hello-agent.md) | **工具使用與第一個 Agent Loop** | `stage-3/`：6 個 |
+| [C2](../stages/04-agent-frameworks.md) | **Workflow Graph 與 Agent 框架** | `stage-4/`：5 個；各用自己的 Python 3.11 環境 |
+| [B4](../stages/05-claude-code-ecosystem.md) | Claude Code 生態與 Skill | `stage-5/`：1 個；其餘是章內練習 |
+| [C3](../stages/06-memory-rag.md) | Embedding、RAG 與 Memory | `stage-6/`：5 個 |
+| [C4](../stages/07-multi-agent-production.md) | **Agent Production Engineering** | `stage-7/`：6 個；核心順序是 Eval → Observability → Safe Execution → Deploy |
+| [Track B1–B5](../tracks/cli/A1-cli-intro.md) | CLI 工作流 | 章內練習；沒有 `examples/track-a/` |
 
 </div>
 
@@ -125,12 +125,12 @@ python starter_anthropic.py
 | 範圍 | 預設 tag | 官方顯示下載大小 | 為什麼 |
 |:---|:---|---:|:---|
 | Stage 1–2 | [`gemma4:e4b`](https://ollama.com/library/gemma4:e4b) | 9.5 GB | 純對話與 Prompt 練習 |
-| Stage 3–6 | [`qwen2.5:3b`](https://ollama.com/library/qwen2.5:3b) | 1.9 GB | 目前範例的工具呼叫練習預設 |
-| Stage 7 | [`qwen3.5:4b`](https://ollama.com/library/qwen3.5:4b) | 4.0 GB | 評測、觀測與部署的模型路徑；`06-safe-execution` 不需要模型 |
+| B4、C1–C3 | [`qwen2.5:3b`](https://ollama.com/library/qwen2.5:3b) | 1.9 GB | 目前範例的工具呼叫練習預設 |
+| C4 | [`qwen3.5:4b`](https://ollama.com/library/qwen3.5:4b) | 4.0 GB | 評測、觀測與部署的模型路徑；`06-safe-execution` 不需要模型 |
 
 </div>
 
-**Stage 6 前三題**練習文字向量、檢索與切分，第 4 題才用語言模型生成答案。第 1 題的 Path B 用 OpenAI 向量 API，請先看該題的金鑰和費用說明。
+**C3 前三題**練習文字向量、檢索與切分，第 4 題才用語言模型生成答案。第 1 題的 Path B 用 OpenAI 向量 API，請先看該題的金鑰和費用說明。
 
 完整的現行模型、價格、Context 與替代方案只在 [Stage 1](../stages/01-llm-basics.md) 維護，避免兩頁講成不同版本。
 

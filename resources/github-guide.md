@@ -161,4 +161,4 @@ git pull --ff-only
 
 ## 下一步
 
-想自己查資料？試試[用 Python 查 GitHub 帳號的追蹤者人數](first-python.md#first-local-exercise)。也可以[回到 Stage 0](../stages/00-foundations.md)，或到 [Stage 3](../stages/03-tool-use-and-hello-agent.md) 看助手怎麼使用天氣工具。
+想自己查資料？試試[用 Python 查 GitHub 帳號的追蹤者人數](first-python.md#first-local-exercise)。也可以[回到 Stage 0](../stages/00-foundations.md)，或到 [C1](../stages/03-tool-use-and-hello-agent.md) 看助手怎麼使用天氣工具。

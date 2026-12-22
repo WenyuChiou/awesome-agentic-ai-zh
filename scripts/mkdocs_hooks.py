@@ -78,6 +78,7 @@ _PAGE_TITLE_ICONS = {
     "stages/00-foundations": "setup",
     "stages/01-llm-basics": "model",
     "stages/02-prompt-engineering": "prompt",
+    "stages/tools-and-skills": "tools",
     "stages/03-tool-use-and-hello-agent": "tools",
     "stages/04-agent-frameworks": "branches",
     "stages/05-claude-code-ecosystem": "ecosystem",

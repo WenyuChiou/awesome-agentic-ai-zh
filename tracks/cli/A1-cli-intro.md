@@ -1,10 +1,10 @@
-# A1 — 請助手改一行，改錯了怎麼還原？
+# B1 — 請助手改一行，改錯了怎麼還原？
 
 <a id="a1--選一個-cli-agent安全地完成第一個小任務"></a>
 
 > **繁體中文** | [简体中文](./A1-cli-intro.zh-Hans.md) | [English](./A1-cli-intro.en.md)
 
-> [← 回主路線 README](../../README.md) · **路線 A · 使用現成的助手** 第 1 站 · [下一站：A2](A2-cli-workflow.md)
+> [← 回主路線 README](../../README.md) · **路線 B · 用 Coding agent 開發** · [下一站：B3](A2-cli-workflow.md)
 
 <!-- freshness: canonical=tracks/cli/A1-cli-intro.md; verified_on=2026-12-18; scope=cli-tools,access,permissions,maintenance; max_age_days=90 -->
 
@@ -193,7 +193,7 @@ meeting-copy.txt
 
 **成果**　把「沒說幾點就標待確認」留給下次用。
 
-到 [A2 換兩則通知試試](A2-cli-workflow.md#cli-5)，看助手有沒有讀到規則。
+到 [B3 換兩則通知試試](A2-cli-workflow.md#cli-5)，看助手有沒有讀到規則。
 
 <a id="cli-3"></a>
 <a id="動手練習-cli-3用第二個-harness-重跑同一個請求"></a>
@@ -203,7 +203,7 @@ meeting-copy.txt
 
 工具、規則和權限合起來，就是助手的**執行環境（Harness）**。換助手時，先看它能讀哪些檔案、每次改檔前會不會請你確認。看不到修改預覽，就保持唯讀，自己改副本。
 
-想比較兩個助手怎麼讀檔？可以到 [A2 查同一個講義連結](A2-cli-workflow.md#cli-8)。
+想比較兩個助手怎麼讀檔？可以到 [B3 查同一個講義連結](A2-cli-workflow.md#cli-8)。
 
 <a id="cli-4"></a>
 <a id="動手練習-cli-4用假憑證觀察認證失敗"></a>
@@ -256,12 +256,13 @@ meeting-copy.txt
 
 <a id="a1-check"></a>
 
-## ✅ 進 A2 前的自我檢查
+<a id="-進-a2-前的自我檢查"></a>
+## ✅ 進 B3 前的自我檢查
 
 - [ ] 我知道誰改了這一行，也知道助手有哪些權限。
 - [ ] 我保留了「星期五前」，刪掉了沒人提過的 `15:00`。
 - [ ] 我把副本還原了，兩行都跟原文一樣。
 
-接著到 [A2 重複使用規則](A2-cli-workflow.md)。如果想讓助手學你的語氣，試試[用舊提醒當範例](A2-cli-workflow.md#style-practice)。[CLI 助手指南](../../resources/cli-agents-guide.md)可隨時回查。
+接著到 [B3 重複使用規則](A2-cli-workflow.md)。如果想讓助手學你的語氣，試試[用舊提醒當範例](A2-cli-workflow.md#style-practice)。[CLI 助手指南](../../resources/cli-agents-guide.md)可隨時回查。
 
 > **安全提醒**　練習資料夾只放範例。密碼、金鑰和登入資料別貼進對話、問題回報或紀錄檔，也別提交到 Git。

@@ -67,9 +67,9 @@
 ## 📚 必讀閱讀
 
 1. [CLI Agents 指南](cli-agents-guide.md)：比較登入、Provider、Sandbox、project rules 與權限。
-2. [Stage 4：Workflow Graph 與 Agent 框架](../stages/04-agent-frameworks.md)：學 Framework 與 Workflow Graph。
-3. [Stage 5：Claude Code 生態](../stages/05-claude-code-ecosystem.md)：學 Skills、MCP、Hooks 與 Subagents。
-4. [Stage 7：Agent Production Engineering](../stages/07-multi-agent-production.md)：學 Harness、Loop、Graph、跨系統 Eval 與上線邊界。
+2. [C2：Workflow Graph 與 Agent 框架](../stages/04-agent-frameworks.md)：學 Framework 與 Workflow Graph。
+3. [B4：Claude Code 生態](../stages/05-claude-code-ecosystem.md)：學 Skills、MCP、Hooks 與 Subagents。
+4. [C4：Agent Production Engineering](../stages/07-multi-agent-production.md)：學 Harness、Loop、Graph、跨系統 Eval 與上線邊界。
 
 ## 🪜 三步選擇法
 
@@ -114,7 +114,7 @@ Hermes Agent 這類工具可以接 Messaging Gateway。你仍要處理主機更�
 
 不論哪條路，都要給子代理明確範圍、輸出格式、預算、停止條件與驗證方式。主代理仍要讀結果；「用了多個 Agent」不是正確性的證明。
 
-延伸：[Stage 5 的 Subagents](../stages/05-claude-code-ecosystem.md)與[可直接複製的 Subagent Cookbook](subagent-cookbook.md)。
+延伸：[B4 的 Subagents](../stages/05-claude-code-ecosystem.md)與[可直接複製的 Subagent Cookbook](subagent-cookbook.md)。
 
 ## 🎯 精選 Projects 與學習資源
 

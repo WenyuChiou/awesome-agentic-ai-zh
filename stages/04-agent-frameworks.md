@@ -1,8 +1,8 @@
-# Stage 4 — Workflow Graph 與 Agent 框架
+# C2 — Workflow Graph 與 Agent 框架
 
 > **繁體中文** | [简体中文](./04-agent-frameworks.zh-Hans.md) | [English](./04-agent-frameworks.en.md)
 
-在 Stage 3，你讓助手查了台北的天氣。現在，換你請它寫一篇台北旅遊簡介。
+在 C1，你讓助手查了台北的天氣。現在，換你請它寫一篇台北旅遊簡介。
 
 假設景點的地址查到了，開放時間卻還沒查到。助手該繼續找，還是可以動筆了？寫完後，誰能決定要不要發布？
 
@@ -52,11 +52,11 @@
 | **Workflow Graph** | 接下來往哪走？ | 看目前的狀態（state）選分支（branch）。資料夠就寫稿，缺資料就先查 |
 | **Agent Framework** | 有哪些現成工具能用？ | 用框架保存草稿和進度 |
 | **Loop Engineering** | 試幾次就該停？ | 查不到就停，說明缺了什麼 |
-| **Production orchestration（上線編排）** | 交給別人用前，還要做什麼？ | Stage 7 會教你設預算、檢查結果、監看每一步，發布前要有人同意。斷線後要能復原，確認同一篇不會發兩次。 |
+| **Production orchestration（上線編排）** | 交給別人用前，還要做什麼？ | C4 會教你設預算、檢查結果、監看每一步，發布前要有人同意。斷線後要能復原，確認同一篇不會發兩次。 |
 
 </div>
 
-Stage 3 的一次來回是 `model → tool call → execute → tool result → model`。流程圖裡的「查資料」就可以包含這段迴圈。
+C1 的一次來回是 `model → tool call → execute → tool result → model`。流程圖裡的「查資料」就可以包含這段迴圈。
 
 先從一個 Agent 開始。需要多個助手分工（**Multi-Agent**）時，再設計交接。你也可能看到 **Graph Engineering** 這個說法，各家用法不同。
 
@@ -68,7 +68,7 @@ Stage 3 的一次來回是 `model → tool call → execute → tool result → 
 
 ## 🚪 進入條件
 
-做完 Stage 3 練習 1–3，能說明為什麼一次查得到、另一次被擋下，就可以開始。練習 4–6 選做。第一題用不到 `async` 和 `await`，等程式需要一邊等資料、一邊做別的事再學。
+做完 C1 練習 1–3，能說明為什麼一次查得到、另一次被擋下，就可以開始。練習 4–6 選做。第一題用不到 `async` 和 `await`，等程式需要一邊等資料、一邊做別的事再學。
 
 <details markdown="1">
 <summary>⏱ 展開時間、環境與預算</summary>
@@ -95,7 +95,7 @@ Stage 3 的一次來回是 `model → tool call → execute → tool result → 
 <a id="-什麼是-agent-framework"></a>
 ## <img class="course-symbol" src="../resources/ui/course/branches.webp" width="28" height="28" alt=""> 什麼是 Agent framework？
 
-只查一次氣溫，沿用 Stage 3 的程式就好。如果每天都要寫簡介，還要等人確認、保留進度，框架就能省下反覆寫這些步驟的時間。**一個 Agent 也能用框架。**
+只查一次氣溫，沿用 C1 的程式就好。如果每天都要寫簡介，還要等人確認、保留進度，框架就能省下反覆寫這些步驟的時間。**一個 Agent 也能用框架。**
 
 <a id="兩個維度先分清楚workflow-vs-agent--single-vs-multi"></a>
 ### 兩個維度先分清楚（workflow vs agent / single vs multi）
@@ -104,7 +104,7 @@ Stage 3 的一次來回是 `model → tool call → execute → tool result → 
 
 | | **Workflow**：程式先寫好路線 | **Agent**：模型動態選下一步 |
 |:---|:---|:---|
-| **一個 Agent** | 線性流程或固定分支 | Stage 3 寫過的工具迴圈 |
+| **一個 Agent** | 線性流程或固定分支 | C1 寫過的工具迴圈 |
 | **多個 Agent** | 固定角色與順序 | 動態 handoff、supervisor 或辯論 |
 
 </div>
@@ -156,7 +156,7 @@ Stage 3 的一次來回是 `model → tool call → execute → tool result → 
 - Sequential／Supervisor–Worker：[LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) 可以把 node、edge、state 與 checkpoint 明確畫出。
 - Parallel：適合彼此獨立的研究方向；若工作共享大量 context 或緊密相依，分開反而會遺失資訊。
 - Debate／Society：可延伸閱讀 [AutoGen paper](https://arxiv.org/abs/2308.08155)、[CAMEL](https://arxiv.org/abs/2303.17760)、[ChatDev](https://arxiv.org/abs/2307.07924) 與 [Generative Agents](https://arxiv.org/abs/2304.03442)。論文證明一種設計能被研究，不代表它是你的 production 預設。
-- 如果只想請另一個助手查開放時間，可以用 Claude Code 的子代理人（Subagent）。用設定檔指定它能用的工具，讓它在自己的對話裡查資料，省下自己寫 Python 分派工作的步驟。見 [Stage 5.5](05-claude-code-ecosystem.md#track-b-start)。
+- 如果只想請另一個助手查開放時間，可以用 Claude Code 的子代理人（Subagent）。用設定檔指定它能用的工具，讓它在自己的對話裡查資料，省下自己寫 Python 分派工作的步驟。見 [B4 的 5.5](05-claude-code-ecosystem.md#track-b-start)。
 
 </details>
 
@@ -166,7 +166,7 @@ Stage 3 的一次來回是 `model → tool call → execute → tool result → 
 
 | 你現在的情況 | 先看什麼 | 為什麼 |
 |:---|:---|:---|
-| 一個簡單工具迴圈已經夠用 | Raw SDK／Stage 3 寫法 | 最透明、最容易除錯 |
+| 一個簡單工具迴圈已經夠用 | Raw SDK／C1 寫法 | 最透明、最容易除錯 |
 | 要圖式 state、checkpoint、HITL | **LangGraph** | 低階 orchestration runtime，控制清楚 |
 | 要快速做角色式雛形 | **CrewAI** | Agent、Task、Crew 容易上手；Flows 也支援 persistence 與 human feedback |
 | 已使用 OpenAI 生態、需要 handoff 與 tracing | **OpenAI Agents SDK** | 需要在工作目錄中操作檔案時，再看 Sandbox Agents |
@@ -181,7 +181,7 @@ Stage 3 的一次來回是 `model → tool call → execute → tool result → 
 
 - **Dynamic tool selection**：先搜尋或路由出少量相關工具，再交給模型。可看 [LlamaIndex tools](https://docs.llamaindex.ai/en/stable/module_guides/deploying/agents/tools/)。
 - **Tool composition**：把 A 的輸出直接接到 B 的輸入，減少不必要的中間文字。
-- **Tool-augmented retrieval**：把 retriever 當工具，再讓 Agent 根據結果決定下一步；完整 RAG 留到 Stage 6。
+- **Tool-augmented retrieval**：把 retriever 當工具，再讓 Agent 根據結果決定下一步；完整 RAG 留到 C3。
 
 這三種做法不一定要用 framework。Framework 的價值是少寫重複程式、留下 state 與 trace；raw SDK 也能實作。
 
@@ -295,7 +295,7 @@ py -3.11 -m venv .venv
 
 **完成條件**是拒絕時不發布，同意後才繼續。練習 3 的檢查點只存在記憶體裡。想關掉程式再接著做，還要把進度存到檔案或資料庫。
 
-**先畫出權限**：讓研究助理只讀指定資料。發布工具要等人確認內容和目的地後，才由程式放行。先看 [Agent 安全入門](../resources/agent-security.md)，再到 Stage 7 測試模擬流程會不會等人核准。
+**先畫出權限**：讓研究助理只讀指定資料。發布工具要等人確認內容和目的地後，才由程式放行。先看 [Agent 安全入門](../resources/agent-security.md)，再到 C4 測試模擬流程會不會等人核准。
 
 ## 🎯 精選 Projects
 
@@ -331,7 +331,7 @@ py -3.11 -m venv .venv
   <tbody>
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">特殊路線</th><td><a href="https://github.com/huggingface/smolagents">Hugging Face Smolagents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想比較 CodeAct 與 tool calling，或使用 Hugging Face 生態。</td><td>維護中；Apache-2.0。模型生成 code 必須隔離執行。</td></tr>
     <tr><td><a href="https://github.com/pydantic/pydantic-ai">Pydantic AI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>需要為相依項目指定型別，並自動驗證結構化輸出。</td><td>維護中，MIT。假設城市欄只要求文字，你問台北，助手填了高雄，仍能通過格式檢查（Schema 驗證）。還要核對內容。</td></tr>
-    <tr><td><a href="https://github.com/letta-ai/letta-code">Letta</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>長 session、跨日記憶與 persona-stable 助手。</td><td>現行程式碼在 <code>letta-code</code>，採 Apache-2.0。舊版 V1 API 伺服器已退役。記憶設計見 Stage 6。</td></tr>
+    <tr><td><a href="https://github.com/letta-ai/letta-code">Letta</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>長 session、跨日記憶與 persona-stable 助手。</td><td>現行程式碼在 <code>letta-code</code>，採 Apache-2.0。舊版 V1 API 伺服器已退役。記憶設計見 C3。</td></tr>
     <tr><td><a href="https://github.com/vercel/eve">Vercel Eve</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>TypeScript／Vercel 團隊，需要 durable workflow、sandbox 與 approvals。</td><td>Apache-2.0。2026-06 開放 Public Preview，2026-11-17 正式推出 1.0。舊專案先看升級指南。</td></tr>
   </tbody>
   <tbody>
@@ -348,7 +348,8 @@ py -3.11 -m venv .venv
 
 <small>框架、版本與授權查核（含 Bifrost 和 AutoGen）於 2026-12-16 UTC 完成。</small>
 
-## ✅ 進 Stage 5 前的自我檢查
+<a id="-進-stage-5-前的自我檢查"></a>
+## ✅ 進 C3 前的自我檢查
 
 - [ ] 我能分清 Agent Loop、Agent framework、Workflow Graph 與 multi-agent，不把它們當同一件事。
 - [ ] 我能用同一份簡介比較一個助手和兩個助手的成果，說明分工有沒有幫上忙。
@@ -358,15 +359,15 @@ py -3.11 -m venv .venv
 
 如果還分不清哪一步該由誰決定，回看選擇圖就好，不用重讀 19 列比較表。
 
-想一邊寫簡介，一邊請另一個助手查景點的開放時間？走開發路線（Track B），到 [Stage 5](05-claude-code-ecosystem.md) 的 [5.5](05-claude-code-ecosystem.md#track-b-start) 試試，接著讀到 5.7。想把助手接進程式再讀 5.8。
+想一邊寫簡介，一邊請另一個助手查景點的開放時間？這題可以先借用路線 B，到 [B4](05-claude-code-ecosystem.md) 的 [5.5](05-claude-code-ecosystem.md#track-b-start) 試試，讀到 5.7。想把助手接進程式再讀 5.8。讀完回來接著學 [C3](06-memory-rag.md)。
 
 <details markdown="1">
 <summary>💡 展開疑難排解與後續路由</summary>
 
-- 想了解 Claude Code subagent：到 Stage 5.5。
-- 想了解 checkpoint 與長期記憶：到 Stage 6。
-- 想把 multi-agent 上線、做 eval 與 observability：到 Stage 7。
-- 想看更前沿的 harness、dynamic workflow 與失敗研究：到 Stage 7.5。
-- 想讓 Agent 操作瀏覽器、電腦或 sandbox：到 Stage 8。
+- 想了解 Claude Code subagent：到 B4 的 5.5。
+- 想了解 checkpoint 與長期記憶：到 C3。
+- 想把 multi-agent 上線、做 eval 與 observability：到 C4。
+- 想看更前沿的 harness、dynamic workflow 與失敗研究：到 C5。
+- 想讓 Agent 操作瀏覽器、電腦或 sandbox：到選修章。
 
 </details>

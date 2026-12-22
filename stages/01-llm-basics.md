@@ -571,7 +571,7 @@ print(f"\n✅ 練習 3 通過（Anthropic）— 已計算本次成本；跨模�
 
 **Path A（本機 Ollama）**
 
-沿用練習 1 的 `gemma4:e4b`。到 Stage 3 練習呼叫工具時，再換 `qwen2.5:3b`。
+沿用練習 1 的 `gemma4:e4b`。到 C1 練習呼叫工具時，再換 `qwen2.5:3b`。
 
 已經裝好 Gemma，也啟動了 [Ollama](https://ollama.com)？直接看 Python 程式就好。
 

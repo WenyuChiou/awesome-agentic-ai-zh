@@ -47,7 +47,7 @@ audience 切太細會：
 | <img class="course-symbol" src="../resources/ui/course/developer.webp" width="28" height="28" alt=""> 開發者 | 「我有 10 個 PR 要 review、每個 codebase 都不同 convention」 | git-native CLI、IDE coding agent、code review skill |
 | <img class="course-symbol" src="../resources/ui/course/teacher.webp" width="28" height="28" alt=""> 教師 | 「備課要花 4 小時、我手上的 prompt 都太通用」 | 學科特化 prompt、課程素材、評量自動化 |
 | <img class="course-symbol" src="../resources/ui/course/knowledge-worker.webp" width="28" height="28" alt=""> 知識工作者 | 「每天信箱 100 封、會議紀錄要轉成 action items、隔天還要寫 weekly report」 | Email triage、會議紀錄、自動化 workflow |
-| <img class="course-symbol" src="../resources/ui/course/everyday-users.webp" width="28" height="28" alt=""> 日常使用者 | 「我不寫 code，但想用 AI 改善生活，不知道從哪開始」 | 按工作選 Chat surface、App／Connector、CLI Agent 或 Local LLM Runtime |
+| <img class="course-symbol" src="../resources/ui/course/everyday-users.webp" width="28" height="28" alt=""> 日常使用者 | 「我不寫 code，但想用 AI 改善生活，不知道從哪開始」 | 走路線 A 的四站：交代事情、管好權限、記住習慣、定時與停止 |
 
 每個 branch 的 entry 選入都應該回到「能不能解決核心 pain」這個問題。如果不能，就是 entry 該放別的地方。
 
@@ -65,11 +65,15 @@ audience 切太細會：
 
 教師頁的安全線與新圖都不能暗示 AI 可以自行評分、診斷學生、推測特殊教育需求或用單次輸出判定能力。圖只表達教師把關循環，不取代 Human Review、校方政策或所在地規則；三語版本必須保持相同五步、同一箭頭方向與各自語系文字。
 
-日常使用者頁的九個核心詞固定為 **Prompt**、**Source**、**Private Data**、**Hallucination**、**Human Review**、**App／Connector**、**CLI Agent**、**Local LLM／Runtime** 與 **Approval Gate**。第一題只用虛構訊息，固定輸出 `Draft | Facts copied | Needs confirmation`，不能猜測或自行傳送。Chat surface、App／Connector、CLI Agent、Local LLM Runtime 是按工作選的四扇門，不是由低到高的 Tier；desktop 只是 surface，不代表功能等級。App／Connector 的能力取決於方案、地區、workspace 與原服務權限；CLI Agent 在寫檔／執行命令前要有 preview／diff／approval；Local Runtime 啟用 cloud model、web search 或雲端功能時，不能再宣稱所有資料都留在裝置。
+日常使用者頁就是**路線 A**，A1–A4 放在同一頁，用同一場聚餐串起來。每一站教一種本事：A1 不多猜、A2 只給用得到的權限、A3 記住也能刪掉、A4 找得到也停得掉。核心詞固定六個：**個人助手**、**幻覺**、**人工核准關卡**、**提示注入**、**記憶**、**排程**，按站分組。提示詞、工具、連接器、MCP 和 Skill 在共用的 Stage 3 教，這頁不重複定義。
 
-連接前的「讀什麼、送去哪、能改什麼、怎麼收回」四問放在核心詞後，保持展開。個人 Agent 的資格、候補狀態與重要資料限制也不能只藏在補充選單。Claude Duet 是產品，不是新的模型家族；只更新它自己的查核日期，不重標未複查的其他產品。來源與星等說明必須明示文件查核不等於實測。
+第一題只用虛構訊息，固定輸出 `Draft`、`Facts copied`、`Needs confirmation`，不能猜測或自行傳送。每一站都要能在沒連帳號、沒有該功能時做完。用手機和網頁就能走完，不要求命令列。CLI Agent 留在路線 B，本機模型與「資料是否留在裝置」的說明放在設定指南。
 
-日常使用者的完整資源表採兩欄：「分類」與「資源、用途與限制」。每筆依序顯示名稱與星等、工具身分、用途、狀態／授權、限制；只搬排，不刪除原有欄位資訊。分類仍以六個 `<tbody>` 和真正 `rowspan` 合併。外層 `reader-resource-catalog` 使用有名稱、可鍵盤聚焦的 region；手機直接向下讀，不把重要資訊藏進收合區，也不把七欄硬縮成窄字柱。
+例子要挑日常小事，比喻一次只講一件事，例如給權限像給鑰匙、排程像鬧鐘。語氣用「建議先…」「可以…」，安全底線仍要說清楚不能做什麼。各家設定只列官方說明連結，沒讀過原文就不寫按鈕位置。
+
+連接前的「讀什麼、送去哪、能改什麼、怎麼收回」四問放在 A2，保持展開。個人 Agent 的資格、候補狀態與重要資料限制也不能只藏在補充選單。Claude Duet 是產品，不是新的模型家族；只更新它自己的查核日期，不重標未複查的其他產品。來源與星等說明必須明示文件查核不等於實測。
+
+日常使用者的完整資源表採兩欄：「分類」與「資源、用途與限制」。每筆依序顯示名稱與星等、工具身分、用途、狀態／授權、限制；只搬排，不刪除原有欄位資訊。分類以四個 `<tbody>`（4／8／4／1）和真正 `rowspan` 合併。外層 `reader-resource-catalog` 使用有名稱、可鍵盤聚焦的 region；手機直接向下讀，不把重要資訊藏進收合區，也不把七欄硬縮成窄字柱。
 
 其餘四條角色路線沿用相同兩欄容器。研究人員、教師與知識工作者每筆依序保留名稱與星等、用途、狀態／授權、限制；開發者另外保留有標籤的「核心身分」與「主要 Surface」兩段，最後一段保留原有狀態、授權與限制，不拆出未查證的新結論。四頁各自的分類名稱、資源順序與分組數量維持上列契約；不能用刪列、藏欄、縮小字體或重複星等來假裝變短。搬排時逐格比較原始內容，三語核對 URL、星等、欄位順序與安全限制，再以手機與桌面實際建置頁確認。
 
@@ -116,8 +120,8 @@ audience 切太細會：
 
 ## 兩種 entry 結構：job-based doors vs flat
 
-### Job-based doors（用在 for-everyday-users）
-**使用條件**：入口的能力、風險與使用目的不同，但不是由低到高的升級關係。Everyday users 固定按工作選 Chat surface、App／Connector、CLI Agent 或 Local LLM Runtime；每扇門都在表中先說用途與動手前的安全檢查。四列短表比流程圖更容易讀，也避免讀者把箭頭誤認成必走順序，因此不再使用 `branch-tier-progression.png`。
+### Job-based doors（目前沒有頁面使用）
+**使用條件**：入口的能力、風險與使用目的不同，但不是由低到高的升級關係。日常使用者頁原本用四扇門，改成路線 A 後換成依序走的 A1–A4，因為每一站都接著上一站交出更多權限。
 
 ### Flat 結構（其他 4 個 branch 都用這個）
 單一個 list，照子主題分類（Coding Agents / Code Review / Workflow Tools 等）。

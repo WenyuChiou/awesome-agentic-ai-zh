@@ -4,7 +4,7 @@
 
 <!-- freshness: canonical=branches/for-knowledge-worker.md; verified_on=2026-08-29; scope=apps,connectors,mcp,workflow-automation,permissions,project-status; max_age_days=90 -->
 
-> [← 回主路線](../README.md) · 第一次用助手？可以直接試試下面的會議紀錄練習。學過 **Track A 的 A3** 或 **Track B 的 Stage 7**，也可以從這裡接著練。先試做一次，經常要做的事再考慮接工具。
+> [← 回主路線](../README.md) · 第一次用助手？可以直接試試下面的會議紀錄練習。學過 **Track B 的 B5** 或 **Track C 的 C4**，也可以從這裡接著練。先試做一次，經常要做的事再考慮接工具。
 
 <a id="使用情境辦公場景--ai-怎麼幫"></a>
 ## 📌 這條路幫你做什麼
@@ -106,7 +106,7 @@
 </table>
 </div>
 
-不要因為看見 MCP 就先裝 MCP。先問：「現有服務內的 App／Connector 能不能安全完成？」只有需要自訂工具或跨 client 重用時，才往 [Stage 5.2 — MCP 基礎](../stages/05-claude-code-ecosystem.md#52--mcpmodel-context-protocol-基礎)前進。
+不要因為看見 MCP 就先裝 MCP。先問：「現有服務內的 App／Connector 能不能安全完成？」只有需要自訂工具或跨 client 重用時，才往 [B4 5.2 — MCP 基礎](../stages/05-claude-code-ecosystem.md#52--mcpmodel-context-protocol-基礎)前進。
 
 <a id="閱讀"></a>
 ## 📖 必修閱讀
@@ -220,4 +220,4 @@
 
 **想用手機接著練嗎？** 挑小林的待辦，[請助手寫成提醒草稿](./for-everyday-users.md#reminder-practice)。期限還沒定，請助手先問你。想一次核對多封信，就試試[報價專題](../CAPSTONE.md#track-a-project)。
 
-想接自己的工具？看 [Stage 5.2 — MCP](../stages/05-claude-code-ecosystem.md#52--mcpmodel-context-protocol-基礎)。想讓工作中斷後能接著做？看 [Stage 7](../stages/07-multi-agent-production.md)。想自己寫程式或檢查程式碼？看[開發者路線](./for-developer.md)。
+想接自己的工具？看 [B4 5.2 — MCP](../stages/05-claude-code-ecosystem.md#52--mcpmodel-context-protocol-基礎)。想讓工作中斷後能接著做？看 [C4](../stages/07-multi-agent-production.md)。想自己寫程式或檢查程式碼？看[開發者路線](./for-developer.md)。

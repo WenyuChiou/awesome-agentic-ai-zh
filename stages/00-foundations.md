@@ -93,13 +93,13 @@
 <thead><tr><th scope="col">誰負責？</th><th scope="col">這一步做什麼？</th></tr></thead>
 <tbody>
 <tr><td><img class="course-symbol" src="../resources/ui/course/model.webp" width="32" height="32" alt=""> <strong>模型</strong></td><td>提議查開館時間 <a href="01-llm-basics.md" target="_self">Stage 1</a></td></tr>
-<tr><td><img class="course-symbol" src="../resources/ui/course/tools.webp" width="32" height="32" alt=""> <strong>Harness · 工具</strong></td><td>用瀏覽器查公告 <a href="03-tool-use-and-hello-agent.md" target="_self">Stage 3</a></td></tr>
-<tr><td><img class="course-symbol" src="../resources/ui/course/check.webp" width="32" height="32" alt=""> <strong>Harness · 確認</strong></td><td>買票前等你同意 <a href="07-multi-agent-production.md#agent-harness" target="_self">Stage 7</a></td></tr>
+<tr><td><img class="course-symbol" src="../resources/ui/course/tools.webp" width="32" height="32" alt=""> <strong>Harness · 工具</strong></td><td>用瀏覽器查公告 <a href="03-tool-use-and-hello-agent.md" target="_self">C1</a></td></tr>
+<tr><td><img class="course-symbol" src="../resources/ui/course/check.webp" width="32" height="32" alt=""> <strong>Harness · 確認</strong></td><td>買票前等你同意 <a href="07-multi-agent-production.md#agent-harness" target="_self">C4</a></td></tr>
 </tbody>
 </table>
 </div>
 
-想讓它記住偏好？看 <a href="06-memory-rag.md" target="_self">Stage 6 的記憶</a>。
+想讓它記住偏好？看 <a href="06-memory-rag.md" target="_self">C3 的記憶</a>。
 
 ### 要讓助手讀取我的檔案嗎？
 

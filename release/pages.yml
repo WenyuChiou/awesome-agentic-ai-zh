@@ -25,6 +25,8 @@ pages:
     path: stages/01-llm-basics.md
   - id: stage-02
     path: stages/02-prompt-engineering.md
+  - id: stage-tools-and-skills
+    path: stages/tools-and-skills.md
   - id: stage-03
     path: stages/03-tool-use-and-hello-agent.md
   - id: stage-04

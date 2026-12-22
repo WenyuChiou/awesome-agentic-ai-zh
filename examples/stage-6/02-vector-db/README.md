@@ -4,7 +4,7 @@
 
 # 練習 2：Vector DB 與兩種搜尋
 
-← 回到 [Stage 6 — Memory & RAG](../../../stages/06-memory-rag.md#練習-2vector-db)
+← 回到 [C3 — Memory & RAG](../../../stages/06-memory-rag.md#練習-2vector-db)
 
 用不同的字問同一個問題，還能找到同一份文件嗎？把文件和代表它們的向量存進**向量資料庫（Vector DB）**，再試著用意思相近的問題搜尋。
 
@@ -71,7 +71,7 @@ python test_anthropic.py
 | 要簡單、快速 | 很適合 | 要先做 embedding |
 | 實際 RAG | 常和 BM25 搭配 | 常和 keyword 結果合併 |
 
-把 keyword 與 vector 結果合併，叫做 **hybrid search（混合搜尋）**。這份練習先把兩者分開，讓差別看得清楚；Stage 6 主章再連到 Qdrant 與 Weaviate 的正式 hybrid search 文件。
+把 keyword 與 vector 結果合併，叫做 **hybrid search（混合搜尋）**。這份練習先把兩者分開，讓差別看得清楚；C3 主章再連到 Qdrant 與 Weaviate 的正式 hybrid search 文件。
 
 ## Chroma 的兩種儲存方式
 
@@ -104,7 +104,7 @@ results = semantic_query(collection, "where to drink coffee", top_k=3)
 - 建立與查詢必須使用相同 embedding function。
 - `top_k` 太大會帶回雜訊；先用真實問題測 `3`、`5`、`10`。
 - 需要磁碟保存時，把 `build_collection(path="./chroma_db")` 傳入清楚的資料夾。
-- 需要真正的 BM25 + vector hybrid search 時，參考 Stage 6 的 Qdrant 或 Weaviate 路徑。
+- 需要真正的 BM25 + vector hybrid search 時，參考 C3 的 Qdrant 或 Weaviate 路徑。
 
 </details>
 

@@ -88,16 +88,16 @@ When the user mentions tool calling problems, first infer the route from an expl
 
 這個 skill **不**處理：
 
-- **LangChain / LangGraph / CrewAI / Pydantic AI** 等 framework 問題 → 路 Stage 4
+- **LangChain / LangGraph / CrewAI / Pydantic AI** 等 framework 問題 → 路 C2
 - **MCP server / client** 設計 → 路 [cookbook 2：寫你的第一個 MCP server](https://github.com/WenyuChiou/awesome-agentic-ai-zh/blob/main/resources/cookbook.md)
-- **Production 監控 / observability / cost tracking** → 路 Stage 7
+- **Production 監控 / observability / cost tracking** → 路 C4
 - **Prompt engineering 一般技巧** → 路 Stage 2
 
 碰到這些情境、直接告訴使用者「這個 skill 處理 tool-use mechanics、你這個問題需要 Stage X、建議去看 ...」、不要硬吃下去。
 
 ## Don't
 
-- **不要直接幫使用者寫一整份 starter.py**——他們需要練 mental model、不是拿到答案 copy-paste。指他們 fork [Stage 3 starters](https://github.com/WenyuChiou/awesome-agentic-ai-zh/tree/main/examples/stage-3) 後改 `TOOLS_SPEC`。
+- **不要直接幫使用者寫一整份 starter.py**——他們需要練 mental model、不是拿到答案 copy-paste。指他們 fork [C1 starters](https://github.com/WenyuChiou/awesome-agentic-ai-zh/tree/main/examples/stage-3) 後改 `TOOLS_SPEC`。
 - **不要在症狀已明確時重問 Step 1**——確認 route 後繼續；不明確才提問。
 - **不要假設 user 用哪個 SDK 或 model**——先確認目前 tool-calling 支援。
 - **不要把 schema-design 規則背一遍**——[schema cheatsheet](https://github.com/WenyuChiou/awesome-agentic-ai-zh/blob/main/resources/schema-design-cheatsheet.md) 已經寫好，指過去就行。

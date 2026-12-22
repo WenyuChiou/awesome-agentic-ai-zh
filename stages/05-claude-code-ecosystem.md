@@ -1,14 +1,14 @@
-# Stage 5 — Claude Code 生態系（Claude Code Ecosystem）⭐⭐
+# B4 — Claude Code 生態系（Claude Code Ecosystem）⭐⭐
 
 > **繁體中文** | [简体中文](./05-claude-code-ecosystem.zh-Hans.md) | [English](./05-claude-code-ecosystem.en.md)
 
 <!-- freshness: canonical=stages/05-claude-code-ecosystem.md; verified_on=2026-12-16; scope=claude-code,mcp,skills,plugins,subagents,workflows,agent-sdk,security; max_age_days=90 -->
 
-從 [Stage 4](04-agent-frameworks.md) 過來？直接到 [5.5](#track-b-start) 繼續整理旅遊簡介。
+從 [C2](04-agent-frameworks.md) 過來？直接到 [5.5](#track-b-start) 繼續整理旅遊簡介。
 
 <a id="handout-check"></a>
 
-A2 裡，小安忘了附上講義 `handout.md`。後來他補上檔案，同學看完還是問「我裝好 Python 了，接下來要打什麼？」
+B3 裡，小安忘了附上講義 `handout.md`。後來他補上檔案，同學看完還是問「我裝好 Python 了，接下來要打什麼？」
 
 想做番茄炒蛋，家裡還缺哪些食材？小安寫了個程式幫忙列清單。把下面這段貼到聊天 App，看看講義少了哪一步。
 
@@ -80,12 +80,12 @@ A2 裡，小安忘了附上講義 `handout.md`。後來他補上檔案，同學�
 
 </div>
 
-> Claude Code、OpenCode 和 Pi 都是能動手改程式的助手。OpenRouter 幫你把請求送到模型，Ollama 讓你在自己的電腦跑模型。選工具時可回看 [Track A1](../tracks/cli/A1-cli-intro.md)。
+> Claude Code、OpenCode 和 Pi 都是能動手改程式的助手。OpenRouter 幫你把請求送到模型，Ollama 讓你在自己的電腦跑模型。選工具時可回看 [Track B1](../tracks/cli/A1-cli-intro.md)。
 
 ## 🚪 進入條件與閱讀路線
 
-- **Track A｜使用助手**　接著 [A2](../tracks/cli/A2-cli-workflow.md#cli-6)，先在聊天裡[試試三行講義](#handout-check)。再讀本章必修第 1、3 項，做[練習 1–3](#track-a-practice)，再看 [5.1–5.4](#track-a-start)。通過[自我檢查](#track-a-check)就到 [A3](../tracks/cli/A3-cli-production.md)。
-- **Track B｜打造助手**　在 [Stage 3](03-tool-use-and-hello-agent.md) 查過天氣、[Stage 4](04-agent-frameworks.md) 寫過旅遊簡介？直接從 [5.5](#track-b-start) 讀到 5.7，試著分工查資料。想把助手接進程式再看 5.8。
+- **Track B｜使用助手**　接著 [B3](../tracks/cli/A2-cli-workflow.md#cli-6)，先在聊天裡[試試三行講義](#handout-check)。再讀本章必修第 1、3 項，做[練習 1–3](#track-a-practice)，再看 [5.1–5.4](#track-a-start)。通過[自我檢查](#track-a-check)就到 [B5](../tracks/cli/A3-cli-production.md)。
+- **Track C｜打造助手**　在 [C1](03-tool-use-and-hello-agent.md) 查過天氣、[C2](04-agent-frameworks.md) 寫過旅遊簡介？直接從 [5.5](#track-b-start) 讀到 5.7，試著分工查資料。想把助手接進程式再看 5.8。
 
 <details markdown="1">
 <summary>⏱ 開始前先看：時間、環境、認證與費用</summary>
@@ -116,7 +116,7 @@ A2 裡，小安忘了附上講義 `handout.md`。後來他補上檔案，同學�
 
 ## 🛠 動手練習
 
-另開空資料夾，把開頭的三行說明存成 `README.md`。保留 A2 的檔案。
+另開空資料夾，把開頭的三行說明存成 `README.md`。保留 B3 的檔案。
 
 ```text
 用途：列出還缺哪些食材。
@@ -203,7 +203,7 @@ mkdir -p .claude/skills/readme-check
 
 檔案開頭兩條 `---` 之間是設定（YAML frontmatter）。`disable-model-invocation: true` 表示這張卡要由你親自啟動。
 
-想看一張真的能用的操作卡？如果 Stage 3 的模型直接回答天氣，卻沒呼叫工具，可以跟著[工具呼叫助教的安裝步驟](../examples/stage-5/tool-calling-tutor/README.md)試一次。
+想看一張真的能用的操作卡？如果 C1 的模型直接回答天氣，卻沒呼叫工具，可以跟著[工具呼叫助教的安裝步驟](../examples/stage-5/tool-calling-tutor/README.md)試一次。
 
 </details>
 
@@ -309,11 +309,11 @@ hook-demo.txt，內容寫 OK。
 
 `Write` 只代表收到請求。打開 `hook-demo.txt` 看到 `OK`，才算寫成功。若被拒絕，保留原本的權限。
 
-**Track A** 做完前三題，接著看 [5.1–5.4](#track-a-start)。練習 4、5 想試再做。
+**Track B** 做完前三題，接著看 [5.1–5.4](#track-a-start)。練習 4、5 想試再做。
 
 ### 練習 4：接一個受限 MCP server
 
-這題可以留到 A3。講義搬到另一個服務時，先問清楚它能讀哪裡。其他工具的權限要分開設。
+這題可以留到 B5。講義搬到另一個服務時，先問清楚它能讀哪裡。其他工具的權限要分開設。
 
 ```text
 我想用 MCP 連接檔案服務。
@@ -326,7 +326,7 @@ hook-demo.txt，內容寫 OK。
 <summary>展開練習 4 與 MCP 2026 補充</summary>
 
 1. 準備兩份假講義。一份放在指定資料夾，另一份放在旁邊的資料夾。先確認兩份都在。
-2. 按 [Claude Code MCP 文件](https://code.claude.com/docs/en/mcp) 連接。依 [A3 的檔案測試](../tracks/cli/A3-cli-production.md#cli-9) 分別限制目錄和寫入。
+2. 按 [Claude Code MCP 文件](https://code.claude.com/docs/en/mcp) 連接。依 [B5 的檔案測試](../tracks/cli/A3-cli-production.md#cli-9) 分別限制目錄和寫入。
 3. 確認只開了讀取工具。用同一個服務分別讀兩份假講義，別換工具。
 4. 指定的那份應能讀到，另一份應被拒絕。結果不符就停。測完移除服務。
 
@@ -446,7 +446,7 @@ Claude Code 透過 `Agent` 工具把工作交給 Subagent。它有自己的對�
 <a id="53--skillsclaude-code-的行為層-claude-code-生態最關鍵的一層"></a>
 <a id="-skillmd-設計-prompts含-skill-creator-替代"></a>
 
-檢查講義連結時，像 A2 那樣找檔案。檢查同學能不能照著做，才用 `/readme-check`。換成查天氣呢？看看[工具呼叫助教](../examples/stage-5/tool-calling-tutor/README.md)的 `SKILL.md`。模型沒查就報出台北氣溫時，用它找原因。只改錯字時就用不到。
+檢查講義連結時，像 B3 那樣找檔案。檢查同學能不能照著做，才用 `/readme-check`。換成查天氣呢？看看[工具呼叫助教](../examples/stage-5/tool-calling-tutor/README.md)的 `SKILL.md`。模型沒查就報出台北氣溫時，用它找原因。只改錯字時就用不到。
 
 **加入別人的 Skill 前**：先打開 `SKILL.md` 和附帶的腳本。看它會請 AI 做什麼、需要哪些權限，以及有沒有把資料送出去的步驟。先在沒有私人檔案和正式帳號的測試環境，用範例資料試。
 
@@ -496,7 +496,7 @@ my-plugin/
 
 </details>
 
-**Track A** 讀到這裡，先做[自我檢查](#track-a-check)。5.5–5.8 留到需要時再讀。
+**Track B** 讀到這裡，先做[自我檢查](#track-a-check)。5.5–5.8 留到需要時再讀。
 
 <a id="track-b-start"></a>
 
@@ -505,7 +505,7 @@ my-plugin/
 <a id="55--subagentsclaude-code-原生-multi-agent-機制-2025-新功能"></a>
 <a id="可派遣的-subagent-有哪些"></a>
 
-**從 Stage 4 接著讀**　寫台北旅遊簡介時，你可以請另一個助手查資料，自己留在原本的對話裡寫稿。這個分頭工作的助手叫 **Subagent**。想先看其他名詞，回到[核心詞表](#stage5-terms)。
+**從 C2 接著讀**　寫台北旅遊簡介時，你可以請另一個助手查資料，自己留在原本的對話裡寫稿。這個分頭工作的助手叫 **Subagent**。想先看其他名詞，回到[核心詞表](#stage5-terms)。
 
 交代任務時，說清楚要查哪裡、帶回什麼、何時停。例如「只讀這兩份景點介紹，列出開放時間和出處。找不到就停，別猜，也不要發布。」
 
@@ -519,7 +519,7 @@ my-plugin/
 2. **權限模式**：主對話開著 `bypassPermissions`、`acceptEdits` 或 auto 模式時，Subagent 會用同一個模式。Claude Code 會忽略它自己設定的 `permissionMode`。
 3. **回合上限**：用 `maxTurns` 限制它最多跑幾個回合。到上限時它會停下來。Claude Code v2.1.246 起會把這時交回的結果標為「未完成」。接手前，先確認任務做到哪裡。
 
-只給讀取工具也不等於安全。`Read`、`Grep`、`Glob` 仍讀得到專案裡和任務無關的檔案，例如 `.env`。要限制讀取範圍，得靠權限規則或沙箱，可以對照 [Stage 7 的 Harness 檢查表](07-multi-agent-production.md#harness-的-8-個核心元件)。
+只給讀取工具也不等於安全。`Read`、`Grep`、`Glob` 仍讀得到專案裡和任務無關的檔案，例如 `.env`。要限制讀取範圍，得靠權限規則或沙箱，可以對照 [C4 的 Harness 檢查表](07-multi-agent-production.md#harness-的-8-個核心元件)。
 
 <details markdown="1">
 <summary>展開 5.5：設定寫法、實測案例、其他 SDK、內建類型、Skill 差異、權限、成本與常見錯誤</summary>
@@ -674,7 +674,7 @@ Anthropic 的 [Code Review](https://code.claude.com/docs/en/code-review) 可讀 
 4. Loop 在成功、錯誤、拒絕或達到限制時如何停止？
 5. Hook、MCP、Skill 和 Subagent 各插在哪一段？
 
-把答案畫成六格箭頭圖，再用 100–150 字比較 [Stage 3 的最小 ReAct loop](03-tool-use-and-hello-agent.md) 多了哪些控制邊界。
+把答案畫成六格箭頭圖，再用 100–150 字比較 [C1 的最小 ReAct loop](03-tool-use-and-hello-agent.md) 多了哪些控制邊界。
 
 `anthropics/claude-agent-sdk-python` 值得讀，但它是 SDK client／wrapper，不是 Claude Code 完整 runtime source。可以讀 message types、transport、query options 與 error handling；不要在 `_internal/client.py` 找不到完整 LLM loop 時誤以為自己漏看。
 
@@ -791,18 +791,18 @@ SDK 會執行命令並保存 session state，不能把它當成普通 stateless 
 
 ## ✅ 進入下一站前的自我檢查
 
-**Track A 先看這兩項。**
+**Track B 先看這兩項。**
 
 - [ ] 不給同學看對話，他也能用卡片看出說明少了執行範例。我能分清規則、Skill 和 Hook 各幫了什麼忙。
 - [ ] 我會比對請求紀錄和檔案，也知道何時才需要 MCP 或 Plugin。
 
-到 [A3](../tracks/cli/A3-cli-production.md) 試試看。講義每次更新，能不能在分享前就找出打不開的連結？
+到 [B5](../tracks/cli/A3-cli-production.md) 試試看。講義每次更新，能不能在分享前就找出打不開的連結？
 
-**Track B 用旅遊簡介試試看。**
+**Track C 用旅遊簡介試試看。**
 
 - [ ] 要分頭查資料或分開改檔時，能選對 Subagent 或 Worktree。
 - [ ] 我能指出景點開放時間的來源。兩份介紹說法不同時，助手應該先停下來，請人確認。
 - [ ] 能分清寫程式的助手、轉送請求的服務和在本機跑模型的工具。
 - [ ] 能說出什麼時候用終端機就夠了，什麼時候才需要 SDK。
 
-景點介紹有幾百份，每次都要從頭翻嗎？到 [Stage 6 — Memory & RAG](06-memory-rag.md) 學怎麼找出相關段落，並決定哪些資訊值得留下來。
+景點介紹有幾百份，每次都要從頭翻嗎？到 [C3 — Memory & RAG](06-memory-rag.md) 學怎麼找出相關段落，並決定哪些資訊值得留下來。

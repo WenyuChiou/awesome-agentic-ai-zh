@@ -127,4 +127,4 @@ def call_ollama(prompt: str) -> Reply | None:
 
 - **成本對照** → 接 [Stage 1 的計價練習](../../../stages/01-llm-basics.md) 的 PRICING dict、印 dollar cost column
 - **同 prompt 跑 N 次取平均** → 在 `compare()` 內加 for-loop、看 latency stdev
-- **加 quality eval** → 加第四家 LLM 當 judge、給每家回應打分（這在 Stage 7 練習 2 會教）
+- **加 quality eval** → 加第四家 LLM 當 judge、給每家回應打分（這在 C4 練習 2 會教）

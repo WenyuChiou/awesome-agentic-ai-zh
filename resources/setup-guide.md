@@ -16,7 +16,7 @@
 - 知道 **API Key（API 金鑰）** 為什麼像密碼，以及不能放在哪裡。
 - 用 `uv` 準備 Python 3.12，不必先學一大堆套件管理。
 - 複製一份 Python 程式，真的收到模型回覆。
-- 知道何時該去 Stage 1，何時該去 Stage 5。
+- 知道何時該去 Stage 1，何時該去 B4。
 
 <details markdown="1">
 <summary>查看時間、裝置與先備條件</summary>
@@ -153,7 +153,12 @@
 
 本機推理沒有供應商模型 API 帳單，但硬體、電力、下載時間、裝置安全、檔案與 log 仍由你負責。完整路徑看 [Cookbook 的本機 LLM walkthrough](cookbook.md#6-本機-llm--cli-agent-快速-walkthrough)。
 
-這個 repo 的目前練習標籤是：Stage 1–2 用 `gemma4:e4b`，Stage 3–6 的 Tool Use／ReAct 用 `qwen2.5:3b`，Stage 7 的 Eval／Observability／Streaming／Deploy 用 `qwen3.5:4b`。這是教材預設，不是通用模型排名。
+**想確定資料只留在自己的電腦？** 建議先看這兩份說明。
+
+- Ollama 也有[雲端模型](https://docs.ollama.com/cloud)。只想用本機，依[常見問題](https://docs.ollama.com/faq)設定 `disable_ollama_cloud` 或 `OLLAMA_NO_CLOUD=1`。
+- LM Studio 下載好模型後可以[離線使用](https://lmstudio.ai/docs/app/offline)。哪些功能會連網，看[隱私說明](https://lmstudio.ai/app-privacy)。
+
+這個 repo 的目前練習標籤是：Stage 1–2 用 `gemma4:e4b`，B4 和 C1–C3 的 Tool Use／ReAct 用 `qwen2.5:3b`，C4 的 Eval／Observability／Streaming／Deploy 用 `qwen3.5:4b`。這是教材預設，不是通用模型排名。
 
 </details>
 
@@ -185,7 +190,7 @@ uv python install 3.12
 uv run --python 3.12 python --version
 ```
 
-最後一行看到 `Python 3.12`，就可以跳到 C 跑 `hello-claude.py`。要做 Stage 3 練習，請接著設定下方的虛擬環境。
+最後一行看到 `Python 3.12`，就可以跳到 C 跑 `hello-claude.py`。要做 C1 練習，請接著設定下方的虛擬環境。
 
 <details markdown="1">
 <summary>安裝失敗時，查看各作業系統替代方式</summary>
@@ -199,7 +204,8 @@ uv run --python 3.12 python --version
 
 </details>
 
-### Stage 3
+<a id="stage-3"></a>
+### C1
 
 在專案根目錄（看得到 `examples/stage-3` 的資料夾）開啟終端機。如果還沒有 `.venv`，執行一次這行指令，建立含有 `pip` 的虛擬環境，讓練習用的套件只裝在專案裡。
 
@@ -215,7 +221,7 @@ uv venv --python 3.12 --seed .venv
 
 如果 PowerShell 不允許執行腳本，請改開命令提示字元（cmd）。回到專案根目錄，執行上面 cmd 那一行。
 
-在剛才的視窗執行 `python -m pip --version`，確認路徑包含 `.venv`，版本顯示 `python 3.12`。回到 [Stage 3](../stages/03-tool-use-and-hello-agent.md)，用同一個終端機做練習。
+在剛才的視窗執行 `python -m pip --version`，確認路徑包含 `.venv`，版本顯示 `python 3.12`。回到 [C1](../stages/03-tool-use-and-hello-agent.md)，用同一個終端機做練習。
 
 <a id="c--跑第一個-hello-claudepy約-5-分鐘"></a>
 
@@ -305,7 +311,7 @@ uv run --python 3.12 --with anthropic --with python-dotenv python hello-claude.p
 
 ## 🛠 D — 第一次開 Claude Code
 
-這是 Stage 5 的入口，不是完成 API quick start 的必修。Claude Code 現在優先使用 native installer，不必先裝 Node.js。
+這是 B4 的入口，不是完成 API quick start 的必修。Claude Code 現在優先使用 native installer，不必先裝 Node.js。
 
 macOS、Linux 或 WSL：
 
@@ -353,7 +359,7 @@ Claude Code 目前需要符合官方列出的 Claude plan、Console account 或�
 
 ## 🛠 E — 建立第一個 Skill
 
-這是 Stage 5.3 的延伸。**Skill（技能包）** 是有名稱、描述與操作指示的可重用資料夾；它不會自動變成安全權限。
+這是 B4 5.3 的延伸。**Skill（技能包）** 是有名稱、描述與操作指示的可重用資料夾；它不會自動變成安全權限。
 
 第一個動作：建立 `.claude/skills/hello-skill/SKILL.md`。
 
@@ -375,7 +381,7 @@ description: 當使用者明確請你打招呼時，用兩種語言回覆。
 
 在該 project 開啟 `claude`，輸入「請打招呼」。看到兩種語言，而且沒有多做其他動作，就完成了。
 
-更完整的責任邊界看 [Stage 5.3 — Skills](../stages/05-claude-code-ecosystem.md#53--skillsclaude-code-的行為層-claude-code-生態最關鍵的一層)，更多範例看 [Cookbook](cookbook.md)。
+更完整的責任邊界看 [B4 5.3 — Skills](../stages/05-claude-code-ecosystem.md#53--skillsclaude-code-的行為層-claude-code-生態最關鍵的一層)，更多範例看 [Cookbook](cookbook.md)。
 
 </details>
 
@@ -401,8 +407,8 @@ description: 當使用者明確請你打招呼時，用兩種語言回覆。
 |:---|:---|
 | 理解模型、Token、Context Window 與 API | [Stage 1 — LLM 基礎](../stages/01-llm-basics.md) |
 | 直接學 Prompt | [Stage 2 — Prompt Engineering](../stages/02-prompt-engineering.md) |
-| 用 CLI Agent 工作 | [Track A1 — CLI 入門](../tracks/cli/A1-cli-intro.md) |
-| 理解 Claude Code、MCP、Skills、Plugins 與 Subagents | [Stage 5 — Claude Code 生態系](../stages/05-claude-code-ecosystem.md) |
+| 用 CLI Agent 工作 | [Track B1 — CLI 入門](../tracks/cli/A1-cli-intro.md) |
+| 理解 Claude Code、MCP、Skills、Plugins 與 Subagents | [B4 — Claude Code 生態系](../stages/05-claude-code-ecosystem.md) |
 | 使用本機模型 | [Cookbook：本機 LLM walkthrough](cookbook.md#6-本機-llm--cli-agent-快速-walkthrough) |
 | 還分不清 OpenRouter、Ollama、OpenCode 或 Pi | [Glossary：先分清五種工具身分](glossary.md#-先分清五種工具身分) |
 

@@ -12,7 +12,7 @@
 
 新同事照著專案的說明檔 `README.md` 安裝，讀到一半就卡住了。你可以請 AI 程式助手找出容易讓人誤會的地方。這次只改一句，看看改完有沒有更清楚，也檢查指令有沒有被改動。
 
-還沒用過程式助手？從 [A1](../tracks/cli/A1-cli-intro.md) 選工具，到 [A2](../tracks/cli/A2-cli-workflow.md) 練習交代工作。讀完 [Stage 5](../stages/05-claude-code-ecosystem.md) 的 5.1–5.4，再到 [A3](../tracks/cli/A3-cli-production.md) 練習檢查改動。想換操作介面，建議選修 [Stage 8](../stages/08-agent-interfaces.md)。如果你已經做出自己的工具，[Stage 7](../stages/07-multi-agent-production.md) 會帶你測試它，並設定哪些動作要先經人核准。
+還沒用過程式助手？從 [B1](../tracks/cli/A1-cli-intro.md) 選工具，到 [B3](../tracks/cli/A2-cli-workflow.md) 練習交代工作。讀完 [B4](../stages/05-claude-code-ecosystem.md) 的 5.1–5.4，再到 [B5](../tracks/cli/A3-cli-production.md) 練習檢查改動。想換操作介面，建議選修 [操作網頁那章](../stages/08-agent-interfaces.md)。如果你已經做出自己的工具，[C4](../stages/07-multi-agent-production.md) 會帶你測試它，並設定哪些動作要先經人核准。
 
 ## 🎯 學習目標
 
@@ -185,7 +185,7 @@ git diff --check
 - [ ] 我檢查過修改前後的差異，也跑過格式檢查。
 - [ ] 我能只復原這一句。助手沒有推送、合併或部署。
 
-下一站：要設計 Skills／MCP，走 [Stage 5](../stages/05-claude-code-ecosystem.md)；要做 Eval、Observability 與 production gate，走 [Stage 7](../stages/07-multi-agent-production.md)；要比較 CLI agents，打開 [CLI agent 指南](../resources/cli-agents-guide.md)。
+下一站：要設計 Skills／MCP，走 [B4](../stages/05-claude-code-ecosystem.md)；要做 Eval、Observability 與 production gate，走 [C4](../stages/07-multi-agent-production.md)；要比較 CLI agents，打開 [CLI agent 指南](../resources/cli-agents-guide.md)。
 
 <details markdown="1">
 <summary>⏱ 展開：時間、環境、費用與 secret 邊界</summary>

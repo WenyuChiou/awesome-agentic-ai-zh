@@ -6,7 +6,7 @@
 
 **Observability（可觀測性）** 像幫 Agent 裝儀表板：它慢了、錯了或花太多 token 時，你知道是哪一步。
 
-對應 [Stage 7 — Agent 上線工程：可測、可看、可停、可恢復](../../../stages/07-multi-agent-production.md) 核心練習 2。
+對應 [C4 — Agent 上線工程：可測、可看、可停、可恢復](../../../stages/07-multi-agent-production.md) 核心練習 2。
 
 ## 🎯 學習目標
 
@@ -116,6 +116,6 @@ request_id
 - ⭐⭐⭐⭐ [Datadog LLM Observability](https://www.datadoghq.com/product/llm-observability/)：適合已使用 Datadog APM 的團隊。
 - ⭐⭐⭐⭐ [Anthropic Console](https://console.anthropic.com/)：查看 Claude API usage 與帳務資料。
 
-完整清單見 [Stage 7 精選 Projects](../../../stages/07-multi-agent-production.md#-精選-projects範本--sdk--工具-collection)。
+完整清單見 [C4 精選 Projects](../../../stages/07-multi-agent-production.md#-精選-projects範本--sdk--工具-collection)。
 
 <small>模型、價格、套件與連結查核：2026-08-28 UTC。</small>

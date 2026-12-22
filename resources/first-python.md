@@ -262,4 +262,4 @@ Token 就像程式使用的臨時鑰匙。拿到它的人可能以你的身分�
 
 ## 下一步
 
-想和別人一起改文件？看[怎麼把修改放上 GitHub](github-guide.md#share-changes)。準備好寫助手時，到 [Stage 3](../stages/03-tool-use-and-hello-agent.md) 試著寫一個天氣工具。也可以[回到 Stage 0](../stages/00-foundations.md)。
+想和別人一起改文件？看[怎麼把修改放上 GitHub](github-guide.md#share-changes)。準備好寫助手時，到 [C1](../stages/03-tool-use-and-hello-agent.md) 試著寫一個天氣工具。也可以[回到 Stage 0](../stages/00-foundations.md)。

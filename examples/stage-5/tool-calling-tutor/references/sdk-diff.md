@@ -128,4 +128,4 @@ else:
 3. 每個結果必須帶回對應的 `tool_call_id` 或 `tool_use_id`。
 4. Loop 必須保留完整 assistant history，並設 `MAX_STEPS`。
 
-可跑對照：[Stage 3 multi-tool selection](https://github.com/WenyuChiou/awesome-agentic-ai-zh/tree/main/examples/stage-3/02-multi-tool-selection) 到 [schema design](https://github.com/WenyuChiou/awesome-agentic-ai-zh/tree/main/examples/stage-3/06-schema-design)。
+可跑對照：[C1 multi-tool selection](https://github.com/WenyuChiou/awesome-agentic-ai-zh/tree/main/examples/stage-3/02-multi-tool-selection) 到 [schema design](https://github.com/WenyuChiou/awesome-agentic-ai-zh/tree/main/examples/stage-3/06-schema-design)。

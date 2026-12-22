@@ -47,50 +47,50 @@
 </thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">輸入與資訊</th><td>Prompt Engineering</td><td>Prompt 設計</td><td>Stage 2</td></tr>
-<tr><td>Context Engineering</td><td>上下文管理</td><td>Stage 6／7</td></tr>
+<tr><td>Context Engineering</td><td>上下文管理</td><td>C3／7</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="17" align="center" valign="middle">Agent 執行</th><td>Agent Production Engineering</td><td>Agent 可用化工程</td><td>Stage 7</td></tr>
-<tr><td>Harness Engineering</td><td>Agent 執行系統設計</td><td>Stage 7</td></tr>
-<tr><td>Loop Engineering</td><td>Agent 迴圈設計</td><td>Stage 7</td></tr>
-<tr><td>Graph Engineering</td><td>Workflow Graph 工程</td><td>Stage 4／7</td></tr>
-<tr><td>Tool Use</td><td>工具使用</td><td>Stage 3</td></tr>
-<tr><td>Function Calling</td><td>函式／工具呼叫</td><td>Stage 3</td></tr>
-<tr><td>Tool Schema</td><td>工具綱要／工具說明卡</td><td>Stage 3</td></tr>
-<tr><td>Tool Call</td><td>工具請求</td><td>Stage 3</td></tr>
-<tr><td>Tool Result</td><td>工具結果</td><td>Stage 3</td></tr>
-<tr><td>Structured Output</td><td>結構化輸出</td><td>Stage 3</td></tr>
-<tr><td>Agent Loop</td><td>Agent 執行迴圈</td><td>Stage 3</td></tr>
-<tr><td>Framework</td><td>框架／工具箱</td><td>Stage 4</td></tr>
-<tr><td>Orchestration</td><td>協調與編排</td><td>Stage 4／7</td></tr>
-<tr><td>Handoff</td><td>任務交接</td><td>Stage 7</td></tr>
-<tr><td>Supervisor／Worker</td><td>協調者／執行者</td><td>Stage 7</td></tr>
-<tr><td>Runtime</td><td>執行層</td><td>Stage 7</td></tr>
-<tr><td>Scaffolding</td><td>支撐架構</td><td>Stage 7</td></tr>
+<tr><th scope="rowgroup" rowspan="17" align="center" valign="middle">Agent 執行</th><td>Agent Production Engineering</td><td>Agent 可用化工程</td><td>C4</td></tr>
+<tr><td>Harness Engineering</td><td>Agent 執行系統設計</td><td>C4</td></tr>
+<tr><td>Loop Engineering</td><td>Agent 迴圈設計</td><td>C4</td></tr>
+<tr><td>Graph Engineering</td><td>Workflow Graph 工程</td><td>C2／7</td></tr>
+<tr><td>Tool Use</td><td>工具使用</td><td>C1</td></tr>
+<tr><td>Function Calling</td><td>函式／工具呼叫</td><td>C1</td></tr>
+<tr><td>Tool Schema</td><td>工具綱要／工具說明卡</td><td>C1</td></tr>
+<tr><td>Tool Call</td><td>工具請求</td><td>C1</td></tr>
+<tr><td>Tool Result</td><td>工具結果</td><td>C1</td></tr>
+<tr><td>Structured Output</td><td>結構化輸出</td><td>C1</td></tr>
+<tr><td>Agent Loop</td><td>Agent 執行迴圈</td><td>C1</td></tr>
+<tr><td>Framework</td><td>框架／工具箱</td><td>C2</td></tr>
+<tr><td>Orchestration</td><td>協調與編排</td><td>C2／7</td></tr>
+<tr><td>Handoff</td><td>任務交接</td><td>C4</td></tr>
+<tr><td>Supervisor／Worker</td><td>協調者／執行者</td><td>C4</td></tr>
+<tr><td>Runtime</td><td>執行層</td><td>C4</td></tr>
+<tr><td>Scaffolding</td><td>支撐架構</td><td>C4</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="9" align="center" valign="middle">品質與上線</th><td>Observability</td><td>觀測與紀錄</td><td>Stage 7</td></tr>
-<tr><td>Telemetry</td><td>運行紀錄</td><td>Stage 7</td></tr>
-<tr><td>Eval</td><td>效果評估</td><td>Stage 7</td></tr>
-<tr><td>Evaluation Harness</td><td>評估框架</td><td>Stage 7</td></tr>
-<tr><td>Production</td><td>可穩定使用／上線化</td><td>Stage 7</td></tr>
-<tr><td>Production-grade</td><td>可長期穩定使用的</td><td>Stage 7</td></tr>
-<tr><td>Deployment</td><td>部署</td><td>Stage 7</td></tr>
-<tr><td>Cost Tracking</td><td>成本追蹤</td><td>Stage 7</td></tr>
-<tr><td>Latency</td><td>延遲／等待時間</td><td>Stage 7</td></tr>
+<tr><th scope="rowgroup" rowspan="9" align="center" valign="middle">品質與上線</th><td>Observability</td><td>觀測與紀錄</td><td>C4</td></tr>
+<tr><td>Telemetry</td><td>運行紀錄</td><td>C4</td></tr>
+<tr><td>Eval</td><td>效果評估</td><td>C4</td></tr>
+<tr><td>Evaluation Harness</td><td>評估框架</td><td>C4</td></tr>
+<tr><td>Production</td><td>可穩定使用／上線化</td><td>C4</td></tr>
+<tr><td>Production-grade</td><td>可長期穩定使用的</td><td>C4</td></tr>
+<tr><td>Deployment</td><td>部署</td><td>C4</td></tr>
+<tr><td>Cost Tracking</td><td>成本追蹤</td><td>C4</td></tr>
+<tr><td>Latency</td><td>延遲／等待時間</td><td>C4</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">檢索與模型</th><td>Vector DB</td><td>向量資料庫</td><td>Stage 6</td></tr>
-<tr><td>Retrieval</td><td>檢索</td><td>Stage 6</td></tr>
-<tr><td>Reranking</td><td>重排序</td><td>Stage 6</td></tr>
-<tr><td>Long Context</td><td>長上下文</td><td>Stage 6</td></tr>
-<tr><td>Fine-tuning</td><td>模型微調</td><td>Stage 6</td></tr>
+<tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">檢索與模型</th><td>Vector DB</td><td>向量資料庫</td><td>C3</td></tr>
+<tr><td>Retrieval</td><td>檢索</td><td>C3</td></tr>
+<tr><td>Reranking</td><td>重排序</td><td>C3</td></tr>
+<tr><td>Long Context</td><td>長上下文</td><td>C3</td></tr>
+<tr><td>Fine-tuning</td><td>模型微調</td><td>C3</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">操作介面</th><td>Agent Interfaces</td><td>Agent 操作介面</td><td>Stage 8</td></tr>
-<tr><td>Code Sandbox</td><td>隔離程式執行環境</td><td>Stage 8</td></tr>
-<tr><td>Cold Start</td><td>啟動延遲</td><td>Stage 8</td></tr>
-<tr><td>Reward Hacking</td><td>鑽評分漏洞</td><td>Stage 7／8</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">操作介面</th><td>Agent Interfaces</td><td>Agent 操作介面</td><td>選修章</td></tr>
+<tr><td>Code Sandbox</td><td>隔離程式執行環境</td><td>選修章</td></tr>
+<tr><td>Cold Start</td><td>啟動延遲</td><td>選修章</td></tr>
+<tr><td>Reward Hacking</td><td>鑽評分漏洞</td><td>C4／8</td></tr>
 </tbody>
 </table>
 
@@ -206,7 +206,7 @@
 
 **Tool Use／Function Calling** 是模型提出結構化工具請求的機制。模型只是在說「想呼叫什麼」；你的程式仍要檢查工具名稱、參數與權限後才執行。
 
-📍 詳細：[Stage 3](../stages/03-tool-use-and-hello-agent.md)
+📍 詳細：[C1](../stages/03-tool-use-and-hello-agent.md)
 
 ### Tool Schema（工具綱要）
 
@@ -236,7 +236,7 @@
 
 **Workflow Graph** 用 node、edge、branch 與 state 明確排出工作路線。一個 node 可以放 Agent Loop、一般程式、工具或人工核准；它不是每個 Agent 都必須使用的形狀。
 
-📍 詳細：[Stage 4](../stages/04-agent-frameworks.md)
+📍 詳細：[C2](../stages/04-agent-frameworks.md)
 
 ### Self-Refine（基本版反思 / 無記憶）
 
@@ -256,7 +256,7 @@
 
 **RAG** 是「先檢索證據，再讓模型根據證據回答」。原始方法見 [RAG paper](https://arxiv.org/abs/2005.11401)。它不會自動保證正確；還要測資料品質、檢索命中、引用與回答忠實度。
 
-📍 詳細：[Stage 6](../stages/06-memory-rag.md)
+📍 詳細：[C3](../stages/06-memory-rag.md)
 
 ### Reflexion（完整版反思 / 帶 episodic memory）
 
@@ -310,13 +310,13 @@
 
 **MCP** 是 AI 應用連接外部資料與能力的開放協定。Server 可提供 **Prompts**、**Resources** 與 **Tools**；Host／Client 決定如何呈現、授權與傳遞。完整欄位、transport 與安全規則以[現行規格](https://modelcontextprotocol.io/specification)為準。
 
-📍 詳細：[Stage 5.2](../stages/05-claude-code-ecosystem.md#52--mcpmodel-context-protocol-基礎)
+📍 詳細：[B4 的 5.2](../stages/05-claude-code-ecosystem.md#52--mcpmodel-context-protocol-基礎)
 
 ### Project Instructions（專案規則）
 
 **Project Instructions** 是工具在專案中讀取的共同守則，適合放用途、禁止事項、驗證指令與交付格式。各工具的檔名和載入順序不同，不能假設一份設定在所有 CLI 都完全相同。
 
-📍 入門：[Track A A2](../tracks/cli/A2-cli-workflow.md)
+📍 入門：[Track B B3](../tracks/cli/A2-cli-workflow.md)
 
 ### Skills / SKILL.md
 
@@ -350,7 +350,7 @@
 
 **Subagent** 是主 Agent 委派出去的隔離工作者，通常有自己的 context，完成後把結果交回。Claude Code 的現行設定、繼承與權限邊界見[官方文件](https://code.claude.com/docs/en/sub-agents)；Subagent 不是自動正確，也要有明確任務與驗證。
 
-📍 教學：[Stage 5.5](../stages/05-claude-code-ecosystem.md#55--subagentsclaude-code-原生-multi-agent-機制-2025-新功能) · [可複製 recipes](./subagent-cookbook.md) · [進階組合](./subagent-advanced.md)
+📍 教學：[B4 的 5.5](../stages/05-claude-code-ecosystem.md#55--subagentsclaude-code-原生-multi-agent-機制-2025-新功能) · [可複製 recipes](./subagent-cookbook.md) · [進階組合](./subagent-advanced.md)
 
 ## 6. Production / Eval / Cost
 
@@ -362,7 +362,7 @@
 
 **Eval** 用固定輸入、成功條件與記錄方式比較 Prompt、模型或 Agent。先從少量代表題開始；改動前後跑同一組，才知道品質、成本與延遲怎麼變。
 
-📍 入門：[Stage 2](../stages/02-prompt-engineering.md)；Agent 系統：[Stage 7](../stages/07-multi-agent-production.md)
+📍 入門：[Stage 2](../stages/02-prompt-engineering.md)；Agent 系統：[C4](../stages/07-multi-agent-production.md)
 
 ### Case／Task（案例／任務）
 
@@ -466,9 +466,9 @@
 
 **Agent Production Engineering** 是本學習地圖對「讓 Agent 可以長期、安全、可觀察地運作」的上位名稱。它把 Harness、Loop、Workflow Graph、Eval、Guardrails、成本、復原與人工核准放在同一章討論。
 
-學習順序是 [Stage 3 的 Agent Loop](../stages/03-tool-use-and-hello-agent.md) → [Stage 4 的 Workflow Graph／Agent Framework](../stages/04-agent-frameworks.md) → [Stage 7 的 Agent Production Engineering](../stages/07-multi-agent-production.md)。Prompt、Context、Harness、Loop、Graph 會一起工作；它們不是五層，也不是互相取代的產品世代。
+學習順序是 [C1 的 Agent Loop](../stages/03-tool-use-and-hello-agent.md) → [C2 的 Workflow Graph／Agent Framework](../stages/04-agent-frameworks.md) → [C4 的 Agent Production Engineering](../stages/07-multi-agent-production.md)。Prompt、Context、Harness、Loop、Graph 會一起工作；它們不是五層，也不是互相取代的產品世代。
 
-📍 完整章節：[Stage 7](../stages/07-multi-agent-production.md)
+📍 完整章節：[C4](../stages/07-multi-agent-production.md)
 
 ### Agent Harness（執行工作台）
 
@@ -488,7 +488,7 @@
 
 **Graph Engineering** 是有人用來描述 Workflow Graph 設計的新興名稱，但不是所有供應商共同採用的標準。穩定的學習物件仍是 node、edge、branch、state 與 checkpoint；研究用法可看[目前的 survey preprint](https://arxiv.org/abs/2608.21156)。
 
-這裡的 graph 是執行流程，不是 Stage 6 的 GraphRAG 知識圖譜。先在 [Stage 4](../stages/04-agent-frameworks.md)學基本 Workflow Graph，再到 [Stage 7](../stages/07-multi-agent-production.md)加入上線邊界。
+這裡的 graph 是執行流程，不是 C3 的 GraphRAG 知識圖譜。先在 [C2](../stages/04-agent-frameworks.md)學基本 Workflow Graph，再到 [C4](../stages/07-multi-agent-production.md)加入上線邊界。
 
 ## 8. Agent Interfaces
 
@@ -504,7 +504,7 @@
 
 **Sandbox** 是限制程式能看到和能做什麼的隔離環境。真正的邊界要看檔案、網路、程序、secret、CPU／記憶體與生命週期設定，不能只因為用了容器就宣稱安全。
 
-要比較 Search／Fetch、Browser Use、Computer Use 與 Sandbox，回到 [Stage 8](../stages/08-agent-interfaces.md)。
+要比較 Search／Fetch、Browser Use、Computer Use 與 Sandbox，回到 [操作網頁那章](../stages/08-agent-interfaces.md)。
 
 ### microVM（micro Virtual Machine）
 
@@ -521,7 +521,7 @@
 ## 找不到的詞？
 
 - 先回到你正在讀的 Stage；重要詞第一次出現時也應有一句白話定義。
-- 看 [Stage 5.2 的 MCP](../stages/05-claude-code-ecosystem.md#52--mcpmodel-context-protocol-基礎)、[Stage 5.3 的 Skills](../stages/05-claude-code-ecosystem.md#53--skillsclaude-code-的行為層-claude-code-生態最關鍵的一層)或 [Stage 7 的 production 邊界](../stages/07-multi-agent-production.md)。
+- 看 [B4 5.2 的 MCP](../stages/05-claude-code-ecosystem.md#52--mcpmodel-context-protocol-基礎)、[B4 5.3 的 Skills](../stages/05-claude-code-ecosystem.md#53--skillsclaude-code-的行為層-claude-code-生態最關鍵的一層)或 [C4 的 production 邊界](../stages/07-multi-agent-production.md)。
 - 找不到時開 issue；請附上「在哪一頁看到」與「哪一句不懂」。
 
 <details markdown="1">

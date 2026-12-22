@@ -32,7 +32,7 @@
 
 **Plugin**：某個 host 提供的安裝包。它可以一起帶入 Skill、指令、hook 或 MCP 設定；Plugin 不是 MCP 規格的一部分，各產品的格式也不一定相同。
 
-想親手做一次，前往 [Stage 5](stages/05-claude-code-ecosystem.md)。想先分清 App／Connector、CLI Agent 與 MCP Server，查看 [CLI Agents Guide](resources/cli-agents-guide.md)。
+想親手做一次，前往 [B4](stages/05-claude-code-ecosystem.md)。想先分清 App／Connector、CLI Agent 與 MCP Server，查看 [CLI Agents Guide](resources/cli-agents-guide.md)。
 
 ## 📚 五個安全起點
 

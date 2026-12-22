@@ -804,8 +804,8 @@ pages:
           anchor: 练习-3iterative-refinement一次只改一件事
       completion:
         zh-TW:
-          heading: "✅ 自我檢查：我準備好選下一步了嗎？"
-          anchor: -自我檢查我準備好選下一步了嗎
+          heading: "✅ 自我檢查：我準備好往下走了嗎？"
+          anchor: -自我檢查我準備好往下走了嗎
         en:
           heading: "✅ Self-Check: Am I Ready to Choose My Next Step?"
           anchor: -self-check-am-i-ready-to-choose-my-next-step
@@ -1075,8 +1075,8 @@ pages:
           anchor: -精选-projects
       completion:
         zh-TW:
-          heading: "✅ 進 Stage 4 前的自我檢查"
-          anchor: -進-stage-4-前的自我檢查
+          heading: "✅ 進 C2 前的自我檢查"
+          anchor: -進-c2-前的自我檢查
         en:
           heading: "✅ Self-Check Before Stage 4"
           anchor: -self-check-before-stage-4
@@ -1369,8 +1369,8 @@ pages:
           anchor: -精选-projects
       completion:
         zh-TW:
-          heading: "✅ 進 Stage 5 前的自我檢查"
-          anchor: -進-stage-5-前的自我檢查
+          heading: "✅ 進 C3 前的自我檢查"
+          anchor: -進-c3-前的自我檢查
         en:
           heading: "✅ Self-Check Before Stage 5"
           anchor: -self-check-before-stage-5
@@ -1704,7 +1704,7 @@ pages:
         en: {heading: "🎯 Curated projects and learning resources", anchor: -curated-projects-and-learning-resources}
         zh-Hans: {heading: "🎯 精选项目与学习资源", anchor: -精选项目与学习资源}
       completion:
-        zh-TW: {heading: "✅ 進入 Stage 7 前的自我檢查", anchor: -進入-stage-7-前的自我檢查}
+        zh-TW: {heading: "✅ 進入 C4 前的自我檢查", anchor: -進入-c4-前的自我檢查}
         en: {heading: "✅ Self-check before Stage 7", anchor: -self-check-before-stage-7}
         zh-Hans: {heading: "✅ 进入 Stage 7 前的自我检查", anchor: -进入-stage-7-前的自我检查}
     visible_section_minimums:
@@ -2061,7 +2061,7 @@ pages:
         en: {heading: "🎯 Featured Projects (Templates / SDKs / Tool Collections)", anchor: -featured-projects-templates--sdks--tool-collections}
         zh-Hans: {heading: "🎯 精选 Projects（范本 / SDK / 工具 collection）", anchor: -精选-projects范本--sdk--工具-collection}
       completion:
-        zh-TW: {heading: "✅ Stage 7 之後的自我檢查", anchor: -stage-7-之後的自我檢查}
+        zh-TW: {heading: "✅ C4 之後的自我檢查", anchor: -c4-之後的自我檢查}
         en: {heading: "✅ Self-Check After Stage 7", anchor: -self-check-after-stage-7}
         zh-Hans: {heading: "✅ Stage 7 之后的自我检查", anchor: -stage-7-之后的自我检查}
     visible_section_minimums:
@@ -2491,8 +2491,8 @@ pages:
           anchor: cli-4登录了怎么还是不能修改文件
       completion:
         zh-TW:
-          heading: "✅ 進 A2 前的自我檢查"
-          anchor: -進-a2-前的自我檢查
+          heading: "✅ 進 B3 前的自我檢查"
+          anchor: -進-b3-前的自我檢查
         en:
           heading: "✅ Self-check before A2"
           anchor: -self-check-before-a2
@@ -2636,8 +2636,8 @@ pages:
           anchor: 动手练习-cli-8做一张-portable-prompt-对照卡
       completion:
         zh-TW:
-          heading: "✅ 進 Stage 5 前的自我檢查"
-          anchor: -進-stage-5-前的自我檢查
+          heading: "✅ 進 B4 前的自我檢查"
+          anchor: -進-b4-前的自我檢查
         en:
           heading: "✅ Self-check before Stage 5"
           anchor: -self-check-before-stage-5
@@ -2803,8 +2803,8 @@ pages:
           anchor: -playbook-4派遣-subagent-跑独立任务
       completion:
         zh-TW:
-          heading: "✅ Track A 完成檢查"
-          anchor: -track-a-完成檢查
+          heading: "✅ Track B 完成檢查"
+          anchor: -track-b-完成檢查
         en:
           heading: "✅ Track A Completion Check"
           anchor: -track-a-completion-check
@@ -2868,8 +2868,8 @@ pages:
           anchor: prompt-在-cli-之间搬移时保留四件事
       return:
         zh-TW:
-          heading: "回到 Track A"
-          anchor: 回到-track-a
+          heading: "回到 Track B"
+          anchor: 回到-track-b
         en:
           heading: "Return to Track A"
           anchor: return-to-track-a

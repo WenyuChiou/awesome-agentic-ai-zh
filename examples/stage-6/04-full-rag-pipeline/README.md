@@ -4,7 +4,7 @@
 
 # 練習 4：把完整 RAG 接起來
 
-← 回到 [Stage 6 — Memory & RAG](../../../stages/06-memory-rag.md#練習-4完整-rag-流水線)
+← 回到 [C3 — Memory & RAG](../../../stages/06-memory-rag.md#練習-4完整-rag-流水線)
 
 **RAG（Retrieval-Augmented Generation，檢索增強生成）** 會先找資料，再讓模型看著資料回答。它像開卷考試：先翻到對的頁，再作答。
 

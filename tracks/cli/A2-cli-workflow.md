@@ -1,10 +1,10 @@
-# A2 — 換一則通知，還要重講一次嗎？
+# B3 — 換一則通知，還要重講一次嗎？
 
 <a id="a2--讓-cli-agent-每次都照同一套方法做事"></a>
 
 > **繁體中文** | [简体中文](./A2-cli-workflow.zh-Hans.md) | [English](./A2-cli-workflow.en.md)
 
-> [← A1 改一行，再還原](A1-cli-intro.md) · **路線 A · 使用現成的助手** 第 2 站 · [下一站：Stage 5 的 Track A 核心](../../stages/05-claude-code-ecosystem.md#-進入條件與閱讀路線)
+> [← B1 改一行，再還原](A1-cli-intro.md) · **路線 B · 用 Coding agent 開發** · [下一站：B4 的 Track B 核心](../../stages/05-claude-code-ecosystem.md#-進入條件與閱讀路線)
 
 <!-- freshness: canonical=tracks/cli/A2-cli-workflow.md; verified_on=2026-12-18; scope=cli-tools,skills,permissions,maintenance; max_age_days=90 -->
 
@@ -55,7 +55,7 @@
 </tbody>
 </table>
 
-`<name>` 換成操作卡的名字。已經能用 Gemini CLI 的人可以沿用，個人帳號的使用條件請先看 [A1](A1-cli-intro.md)。
+`<name>` 換成操作卡的名字。已經能用 Gemini CLI 的人可以沿用，個人帳號的使用條件請先看 [B1](A1-cli-intro.md)。
 </details>
 
 ## 🛠 動手練習
@@ -82,7 +82,7 @@
 <details markdown="1">
 <summary>用終端機的話，怎麼讓助手自己讀規則？</summary>
 
-在 [A1 的練習資料夾](A1-cli-intro.md#practice-copy)只存一份規則。Codex 或 OpenCode 用 `AGENTS.md`，Claude Code 用 `CLAUDE.md`，Gemini CLI 用 `GEMINI.md`。如果已有同名檔，先看是不是上次存的規則。內容相同就沿用，否則另開空資料夾，保留原檔。
+在 [B1 的練習資料夾](A1-cli-intro.md#practice-copy)只存一份規則。Codex 或 OpenCode 用 `AGENTS.md`，Claude Code 用 `CLAUDE.md`，Gemini CLI 用 `GEMINI.md`。如果已有同名檔，先看是不是上次存的規則。內容相同就沿用，否則另開空資料夾，保留原檔。
 
 從練習資料夾開新對話，[設成唯讀](A1-cli-intro.md#permission-modes)，只貼通知。再查工具紀錄，看它讀了哪份規則。如果沒辦法限制權限，就用上面的聊天方式。
 
@@ -144,7 +144,7 @@
 另開一個練習專案，用 **Git** 記下檔案版本。最上層要有已提交的說明檔 `README.md`，先別放講義 `handout.md`。輸入 `git status --short`，應該沒有輸出。
 
 <details markdown="1">
-<summary>只有 A1 的文字副本？先建立 Git 練習專案</summary>
+<summary>只有 B1 的文字副本？先建立 Git 練習專案</summary>
 
 先在終端機輸入 `git --version`。沒看到版本號，就先[查看 Git 安裝說明](https://git-scm.com/downloads) 再試一次。
 
@@ -225,7 +225,7 @@ git diff --no-ext-diff HEAD
 
 **⑤ 收好練習**　自己刪掉剛加的那一行。執行 `git diff HEAD -- README.md`，應該沒有輸出。操作卡可以留著。
 
-找到缺檔了嗎？[到 Stage 5 看看同學能不能照著講義做](../../stages/05-claude-code-ecosystem.md#handout-check)。下面的練習選做。
+找到缺檔了嗎？[到 B4 看看同學能不能照著講義做](../../stages/05-claude-code-ecosystem.md#handout-check)。下面的練習選做。
 
 <a id="cli-7"></a>
 ### 動手練習 CLI-7：把大任務切成看得見的小步驟
@@ -253,7 +253,7 @@ git diff --no-ext-diff HEAD
 沒查的請說明原因。別改檔。
 ```
 
-兩份都應指出缺少 `handout.md`。自己比對檔案，再移除這次新增的兩份練習檔。若工作互相牽連，先交給同一個助手。可以分開做時，再看 [Stage 5.5 的分工例子](../../stages/05-claude-code-ecosystem.md#55--subagentsclaude-code-原生-multi-agent-機制-2025-新功能)。
+兩份都應指出缺少 `handout.md`。自己比對檔案，再移除這次新增的兩份練習檔。若工作互相牽連，先交給同一個助手。可以分開做時，再看 [B4 5.5 的分工例子](../../stages/05-claude-code-ecosystem.md#55--subagentsclaude-code-原生-multi-agent-機制-2025-新功能)。
 </details>
 
 <a id="cli-8"></a>
@@ -344,7 +344,8 @@ git diff --no-ext-diff HEAD
 <a id="-進-a3-前的自我檢查"></a>
 <a id="a2-check"></a>
 
-## ✅ 進 Stage 5 前的自我檢查
+<a id="-進-stage-5-前的自我檢查"></a>
+## ✅ 進 B4 前的自我檢查
 
 - [ ] 我能分清楚一次性的要求、每次用的規則和需要時才用的操作卡。
 - [ ] 第一則交件時間待確認，第二則是星期五 `10:00`。兩次發表會都是星期六 `14:00`。
@@ -354,7 +355,7 @@ git diff --no-ext-diff HEAD
 - [ ] 我確認助手用了操作卡，找出缺少的 `handout.md`，也沒改到檔案。
 - [ ] 換助手時，我知道要重查檔名、權限和啟用方式。
 
-整理通知可以停在前兩項。做完講義練習，再到 [Stage 5](../../stages/05-claude-code-ecosystem.md#handout-check) 看小安補上講義後，同學還遇到了什麼問題。跟著路線 A 讀完 5.1–5.4，再到 A3。
+整理通知可以停在前兩項。做完講義練習，再到 [B4](../../stages/05-claude-code-ecosystem.md#handout-check) 看小安補上講義後，同學還遇到了什麼問題。跟著路線 B 讀完 5.1–5.4，再到 B5。
 
 <details markdown="1">
 <summary>助手沒照做，先查哪裡？</summary>

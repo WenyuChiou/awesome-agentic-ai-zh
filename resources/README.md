@@ -12,7 +12,7 @@
 <table align="center">
 <thead><tr><th scope="col">你想做什麼</th><th scope="col">從這裡開始</th></tr></thead>
 <tbody>
-<tr><td align="left">試用助手</td><td align="left"><a href="../tracks/cli/A1-cli-intro.md">A1 改海報提醒</a></td></tr>
+<tr><td align="left">試用助手</td><td align="left"><a href="../tracks/cli/A1-cli-intro.md">B1 改海報提醒</a></td></tr>
 <tr><td align="left">認識代理人</td><td align="left"><a href="../stages/00-foundations.md">Stage 0 入門</a></td></tr>
 <tr><td align="left">讓助手教我</td><td align="left"><a href="study-plan.md">用食譜練習</a></td></tr>
 <tr><td align="left">挑一門課</td><td align="left"><a href="courses.md">比較課程</a></td></tr>
@@ -72,8 +72,8 @@
 ## 🔁 看完要回哪裡？
 
 - 想先弄懂原理，從 [Stage 0](../stages/00-foundations.md) 開始。
-- 用現成助手，從 [A1 改一行提醒](../tracks/cli/A1-cli-intro.md) 開始。
-- 想自己做 Agent，到 [Stage 3 接上第一個工具](../stages/03-tool-use-and-hello-agent.md)。
+- 用現成助手，從 [B1 改一行提醒](../tracks/cli/A1-cli-intro.md) 開始。
+- 想自己做 Agent，到 [C1 接上第一個工具](../stages/03-tool-use-and-hello-agent.md)。
 - <a href="../index.md#course-map">回到課程地圖</a>
 
 ## ✅ 30 秒完成檢查

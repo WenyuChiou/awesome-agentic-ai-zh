@@ -1,4 +1,4 @@
-# Stage 3 — 工具使用與第一個 Agent Loop ⭐
+# C1 — 工具使用與第一個 Agent Loop ⭐
 
 🌐 [English](03-tool-use-and-hello-agent.en.md) | [简体中文](03-tool-use-and-hello-agent.zh-Hans.md) | **繁體中文**
 
@@ -162,7 +162,7 @@ macOS／Linux 設定方式是 `export ANTHROPIC_API_KEY="貼上你的金鑰"`。
 
 做完**練習 1–3**，你就知道怎麼查一次、選對工具、讓助手停下來。**練習 4–6 選做**，分別練習多步查詢、處理錯誤和改寫工具說明。
 
-**Track A、B 說的是你想學什麼。** 練習裡的 Path A、B 說的是模型在哪裡跑。就算選了 Track B 自己寫工具，也能在自己的電腦上用 Ollama（Path A），或在雲端用 Anthropic API（Path B）。
+**Track A、B、C 說的是你想學什麼。** 練習裡的 Path A、B 說的是模型在哪裡跑。就算選了 Track C 自己寫工具，也能在自己的電腦上用 Ollama（Path A），或在雲端用 Anthropic API（Path B）。
 
 ### 練習 1：Function Calling（一個工具、一次呼叫）
 
@@ -569,7 +569,8 @@ python examples/stage-3/06-schema-design/test_anthropic.py
 
 <small>資源查核：2026-12-16 UTC</small>
 
-## ✅ 進 Stage 4 前的自我檢查
+<a id="-進-stage-4-前的自我檢查"></a>
+## ✅ 進 C2 前的自我檢查
 
 - [ ] 我能拿台北的例子解釋 schema → call → execute → result → answer。誰提出請求？誰查到 26°C？
 - [ ] 我能分清 Tool Call、Tool Result 與 Structured Output。
@@ -577,4 +578,4 @@ python examples/stage-3/06-schema-design/test_anthropic.py
 - [ ] 我做完練習 1–3，至少看過一次查詢成功，也看過一次程式怎麼處理錯誤。
 - [ ] **選做練習 4 或 6**　我用同一組題目和評分規則，記下不同模型或工具規格（schema）的分數。
 
-能說出 26°C 從哪裡來、哪次請求被擋下，就進入 [Stage 4 — Workflow Graph 與 Agent 框架](04-agent-frameworks.md)。下一章要查台北的資料、寫一段簡介，等你確認再發布。
+能說出 26°C 從哪裡來、哪次請求被擋下，就進入 [C2 — Workflow Graph 與 Agent 框架](04-agent-frameworks.md)。下一章要查台北的資料、寫一段簡介，等你確認再發布。

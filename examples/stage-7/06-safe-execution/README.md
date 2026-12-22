@@ -6,7 +6,7 @@
 
 你按下拒絕後，助手還會送出訊息嗎？這題不用模型，也不會真的寄信或修改外部資料。程式會把模擬動作記在本機的 JSON 檔，讓你核對哪些動作真的執行了。
 
-對應 [Stage 7 — Agent 上線工程：可測、可看、可停、可恢復](../../../stages/07-multi-agent-production.md) 核心練習 3。
+對應 [C4 — Agent 上線工程：可測、可看、可停、可恢復](../../../stages/07-multi-agent-production.md) 核心練習 3。
 
 ## 🎯 學習目標
 
@@ -99,4 +99,4 @@ py -3.11 starter.py resume --decision reject
 
 </details>
 
-下一步：回到 [Stage 7 上線四步](../../../stages/07-multi-agent-production.md#-上線四步eval--observability--approvalrecovery--deploy)，再做 Deploy 練習。
+下一步：回到 [C4 上線四步](../../../stages/07-multi-agent-production.md#-上線四步eval--observability--approvalrecovery--deploy)，再做 Deploy 練習。

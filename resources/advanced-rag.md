@@ -6,7 +6,7 @@
 
 <!-- freshness: canonical=resources/advanced-rag.md; verified_on=2026-12-16; scope=rag,retrieval,reranking,graph-rag,evaluation,project-status; max_age_days=90 -->
 
-← [回到 Stage 6：RAG 與 Memory](../stages/06-memory-rag.md)
+← [回到 C3：RAG 與 Memory](../stages/06-memory-rag.md)
 
 用**檢索增強生成（RAG）**回答問題，就像先翻書找到相關段落，再根據內容作答。答案不對時，先看找來的段落有沒有答案，再決定要改哪一步。
 
@@ -204,4 +204,4 @@
 - [ ] 我能說出 GraphRAG 適合的問題，也能說出不該用它的情況。
 - [ ] 我的評測同時記錄品質、延遲、成本與失敗案例。
 
-← [回到 Stage 6：RAG 與 Memory](../stages/06-memory-rag.md)
+← [回到 C3：RAG 與 Memory](../stages/06-memory-rag.md)
