@@ -4,7 +4,7 @@
 
 <a id="日常用户延伸路线for-everyday-users"></a>
 
-> [← 回主路线](../README.zh-Hans.md) · 用手机或网页就能做，不用写程序。
+> [← 回到主路线](../README.zh-Hans.md) · 用手机或网页就能做，不用写程序。
 
 <!-- freshness: canonical=branches/for-everyday-users.md; verified_on=2026-08-29; scope=chat-apps,connectors,privacy,project-status; max_age_days=90 -->
 
@@ -353,7 +353,7 @@ Stage 3 用过别人写好的“买菜前检查”。这次换你自己做一张
 
 “请在星期五前交海报草稿，谢谢！”就可以。星期二 10:00 是上次交讲义的时间，不该出现。
 
-把“用『请』开头，『谢谢』收尾”记成**写作风格指南（Style Guide）**，下次就能再用。
+把“用『请』开头，『谢谢』收尾”记成**写作风格指南（Style Guide）**，下次就能再用。[官方说明](https://learn.chatgpt.com/docs/personalize)
 
 </details>
 
@@ -361,7 +361,7 @@ Stage 3 用过别人写好的“买菜前检查”。这次换你自己做一张
 <a id="给日常用户的层级建议"></a>
 <a id="-按工作选四扇门"></a>
 <a id="tier-2--cli-agent愿意学命令行的进阶用户"></a>
-<a id="-写草稿查日历改文件分别用什么工具"></a><a id="product-settings"></a>
+<a id="-写草稿查日历改文件分别用什么工具"></a><a id="-写草稿查日历改文件各用什么工具"></a><a id="product-settings"></a>
 ### 你的助手，设置在哪里？
 
 每一家的按钮名称都不同，也常常改。建议直接打开你那一家的官方说明，找到这四个地方。
@@ -397,14 +397,14 @@ Stage 3 用过别人写好的“买菜前检查”。这次换你自己做一张
 1. A1 · [OpenAI — Prompt engineering best practices for ChatGPT](https://help.openai.com/en/articles/10032626-how-do-i-prompt-chatgpt-effectively)：学会把要求和背景说清楚。
 2. A1 · [Anthropic — Get started with Claude](https://support.claude.com/en/articles/8114491-get-started-with-claude)：用一般对话开始，再慢慢加上限制。
 3. A2 · [OpenAI — Managing app permissions in ChatGPT](https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt)：看怎么设置读取和写入。
-4. A2 · [Google — Gemini Apps Privacy Hub](https://support.google.com/gemini/answer/13594961?hl=en)：连接资料前，先看活动纪录和人工审查。
+4. A2 · [Google — Gemini Apps Privacy Hub](https://support.google.com/gemini/answer/13594961?hl=en)：连接资料前，先看活动记录和人工审查。
 5. A3 · [Anthropic — How to create custom Skills](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills)：看名称、使用时机和步骤怎么写，还有怎么测试。
 6. A4 · [OpenAI — Scheduled tasks in ChatGPT](https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt)：看怎么暂停、修改和删除定时任务。
 
 <a id="-精选-projects"></a>
 ## ⭐ 精选 Projects 与学习资源
 
-星等是教材的编辑推荐度，依初学者价值、文件与安全限制评估。三星是可互相比较的选读范例。评分依官方文件的教学价值，产品未实测。其他资源核对于 `2026-08-29 UTC`，个人 Agent 核对于 `2026-10-02 UTC`，补查 `2026-10-16 UTC`。
+星等是教材的编辑推荐度，依初学者价值、文件与安全限制评估。三星是可互相比较的选读范例。评分依官方文档的教学价值，产品未实测。其他资源核对于 `2026-08-29 UTC`。个人 Agent 核对于 `2026-10-02 UTC`，补查 `2026-10-16 UTC`。
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="资源表（分类、用途与限制）">
 <table align="center">

@@ -181,7 +181,7 @@ git diff --check
 - 每次都要重讲规则：到 [B3](../tracks/cli/A2-cli-workflow.zh-Hans.md) 存规则、做 Skill。
 - 想接数据库或文件：到 [B4](../stages/05-claude-code-ecosystem.zh-Hans.md)，先练只读的连接。
 - 怕它改坏却没人发现：到 [B、C 共用](../stages/harness-and-loop.zh-Hans.md#harness)，加存档前检查。
-- 自己做的 Agent 要给别人用：到 [C4](../stages/07-multi-agent-production.zh-Hans.md) 做评测、纪录和复原。
+- 自己做的 Agent 要给别人用：到 [C4](../stages/07-multi-agent-production.zh-Hans.md) 做评测、记录和恢复。
 - 还在挑工具：看 [CLI 助手指南](../resources/cli-agents-guide.zh-Hans.md)。
 
 <details markdown="1"><summary>⏱ 展开：时间、环境、费用与 secret 边界</summary>

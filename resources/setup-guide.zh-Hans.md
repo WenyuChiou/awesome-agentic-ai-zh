@@ -408,7 +408,7 @@ description: 当使用者明确请你打招呼时，用两种语言回复。
 | 理解模型、Token、Context Window 与 API | [Stage 1 — LLM 基础](../stages/01-llm-basics.zh-Hans.md) |
 | 直接学 Prompt | [Stage 2 — Prompt Engineering](../stages/02-prompt-engineering.zh-Hans.md) |
 | 用 CLI Agent 工作 | [B1 — CLI 入门](../tracks/cli/A1-cli-intro.zh-Hans.md) |
-| 理解 Claude Code、MCP、Skills、Plugins 与 Subagents | [B4 — Claude Code 生态系](../stages/05-claude-code-ecosystem.zh-Hans.md) |
+| 理解 Claude Code、MCP、Skills、Plugins 与 Subagents | [B4 — 接工具，后半有 Claude Code 零件](../stages/05-claude-code-ecosystem.zh-Hans.md) |
 | 使用本地模型 | [Cookbook：本地 LLM walkthrough](cookbook.zh-Hans.md#6-本地-llm--cli-agent-快速-walkthrough) |
 | 还分不清 OpenRouter、Ollama、OpenCode 或 Pi | [Glossary：先分清五种工具身份](glossary.zh-Hans.md#-先分清五种工具身份) |
 

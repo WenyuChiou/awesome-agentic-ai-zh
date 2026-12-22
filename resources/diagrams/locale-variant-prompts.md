@@ -267,7 +267,23 @@ python scripts/check-image-locale.py
 - 18 秒循環依序標示共用基礎、A 和 B。收尾時五個角色一起淡亮，表示可以直接任選。文字與接線保持固定。使用者選擇減少動態時，圖上的所有資訊仍可閱讀。
 - 課程圖只寫站號和長期適用的學習目標。產品名、工具清單、練習情境和結業條件留在正文。深淺色圖共用 `scripts/roadmap-labels.json` 的三語站名。改練習不用重畫路線。若站名有變，除了上述封面重建步驟，還要執行 `python scripts/build-dark-roadmap.py`，檢查三語深色圖。
 
-## 2026-08-30：首頁學習路徑 Banner
+## 2026-08-30：首頁學習路徑 Banner（2026-12-22 改成三條路線）
+
+三語 `banner*.svg`／`.png` 改由 `scripts/build-banner.py` 和 `scripts/roadmap-labels.json` 產生，畫布 `1672×1012`。
+沿用奶油紙質感、深藍字和原本的插圖風格。路徑固定為：
+
+- 共用基礎 `Stage 0–3` 畫成一個大圓，再分成三條路線。
+- 路線 A：`A1 → A2 → A3 → A4`。
+- 路線 B：`B1 → B2 → B3 → B4 → B、C 共用 → B5`。
+- 路線 C：`C1 → C2 → C3 → B、C 共用 → C4`。
+- 最後匯到選修與結業專題。五個角色可直接選讀。
+
+圖上把「B、C 共用」寫成「B＋C」。不得放週數、月份、每週時數、價格、版本、年份、GitHub stars 或其他容易漂移的指標。箭頭不得穿過文字、icon 或框線。
+附時程的社群分享圖另由 `scripts/build-social-card.cjs` 產生。
+
+下面是改版前的記錄，只供查閱。
+
+## 改版前的首頁 Banner（2026-08-30）
 
 `banner.png`、`.en.png`、`.zh-Hans.png` 以 Image 2.0 重新產生，取代含固定週數的舊版。
 

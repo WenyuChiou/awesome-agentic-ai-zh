@@ -73,26 +73,44 @@ def test_shared_environment_examples_use_the_same_sdk_majors() -> None:
     assert seen == {"openai": {"3-4"}, "anthropic": {"1-2"}}
 
 
-# Codex asks to leave its sandbox, not once per edit, so its row says so.
-PERMISSION_GOALS = {
-    "": ("只讀，不改檔", "改檔前先問你", "要離開唯讀時先問你，同意一次可能改好幾處"),
-    ".en": ("Read only, no edits", "Ask before editing files", "Ask before leaving read-only. One yes can cover several edits"),
-    ".zh-Hans": ("只读，不改文件", "改文件前先问你", "要离开只读时先问你，同意一次可能改好几处"),
+READ_ONLY_COMMANDS = {
+    "Claude Code": "claude --permission-mode plan",
+    "Codex CLI": "codex --sandbox read-only --ask-for-approval never",
+    "Antigravity CLI": "agy --mode=plan",
+    "Gemini CLI": "gemini --approval-mode=plan",
+}
+# Codex asks to leave its sandbox, not once per edit, so the page has to say so.
+ASK_FIRST = {
+    "": ("**改之前先問你。**", "同意一次可能改好幾處"),
+    ".en": ("**Asks before it edits.**", "one yes can cover several edits"),
+    ".zh-Hans": ("**改之前先问你。**", "同意一次可能改好几处"),
 }
 
 
 @pytest.mark.parametrize("suffix", LOCALES)
-def test_a1_shows_how_to_start_read_only_and_ask_first(suffix: str) -> None:
-    box = _page("tracks/cli/A1-cli-intro", suffix).split('<a id="permission-modes"></a>', 1)[1].split("</details>", 1)[0]
-    read_only, ask_first, ask_to_leave = PERMISSION_GOALS[suffix]
-    assert re.findall(r"^\| ([^|]+) \| ([^|]+) \| `([^`]+)` \|$", box, re.M) == [
-        (read_only, "Claude Code", "claude --permission-mode plan"),
-        (read_only, "Codex", "codex --sandbox read-only --ask-for-approval never"),
-        (ask_first, "Claude Code", "claude --permission-mode manual"),
-        (ask_to_leave, "Codex", "codex --sandbox read-only --ask-for-approval on-request"),
+def test_b1_shows_how_to_start_read_only_and_ask_first(suffix: str) -> None:
+    page = _page("tracks/cli/A1-cli-intro", suffix)
+    look, edit = page.split('<a id="permission-modes"></a>', 1)[1].split('<a id="cli-1"></a>', 1)
+    _heading, *rows = re.findall(r"^\| ([^|]+) \| ([^|]+) \|$", look.split("```", 1)[0], re.M)
+    assert len(rows) == 8
+    commands = {tool: how.strip("`") for tool, how in rows if how.startswith("`")}
+    assert commands == READ_ONLY_COMMANDS
+    # The other tools switch inside the app, so their row names the mode to pick.
+    for tool, how in rows:
+        assert tool in commands or re.search(r"\*\*(?:Ask|Plan)\*\*|plan mode", how), tool
+
+    label, covers_several = ASK_FIRST[suffix]
+    ask_first = next(line for line in edit.splitlines() if line.startswith(f"- {label}"))
+    assert re.findall(r"`([^`]+)`", ask_first) == [
+        "claude --permission-mode manual",
+        "codex --sandbox read-only --ask-for-approval on-request",
     ]
-    for page in ("A2-cli-workflow", "A3-cli-production"):
-        assert f"A1-cli-intro{suffix}.md#permission-modes" in _page(f"tracks/cli/{page}", suffix)
+    # Later lessons send readers back here for both modes instead of repeating the commands.
+    for lesson in ("code-and-test", "A3-cli-production"):
+        for anchor in ("permission-modes", "cli-1"):
+            assert f"A1-cli-intro{suffix}.md#{anchor}" in _page(f"tracks/cli/{lesson}", suffix)
+    assert f"A1-cli-intro{suffix}.md#cli-1" in _page("tracks/cli/A2-cli-workflow", suffix)
+    assert covers_several in ask_first
 
 
 @pytest.mark.parametrize("suffix", LOCALES)

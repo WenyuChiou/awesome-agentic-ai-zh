@@ -13,7 +13,7 @@
 - 跑一次測試，看懂它在抱怨什麼。
 - 先問原因，再讓助手動手改。
 - 用測試和差異，確認它沒有偷改考題。
-- 用 Git 存檔，改壞了能回到上一個存檔點。
+- 用 **Git** 存檔，改壞了能回到上一個存檔點。
 
 ## 🚪 進入條件
 
@@ -48,7 +48,7 @@
 
 1. [Git 怎麼保存版本](../../resources/github-guide.md)　先看懂存檔點和差異。
 2. [Claude Code：讓助手能自己檢查](https://code.claude.com/docs/en/best-practices)　看為什麼要給它測試。換成別家助手，道理一樣。
-3. [Python：unittest](https://docs.python.org/zh-tw/3/library/unittest.html)　只看開頭的範例，知道考題長什麼樣子就好。
+3. [Python：unittest](https://docs.python.org/3/library/unittest.html)　只看開頭的範例，知道考題長什麼樣子就好。
 
 ## 🛠 動手練習
 

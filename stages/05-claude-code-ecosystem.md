@@ -2,9 +2,11 @@
 
 > **繁體中文** | [简体中文](./05-claude-code-ecosystem.zh-Hans.md) | [English](./05-claude-code-ecosystem.en.md)
 
+<a id="stage-5--claude-code-生態系claude-code-ecosystem"></a>
+
 > [← B3 存規則](../tracks/cli/A2-cli-workflow.md) · **路線 B · 用 Coding agent 開發** · [下一站：B、C 共用](harness-and-loop.md)
 
-<!-- freshness: canonical=stages/05-claude-code-ecosystem.md; verified_on=2026-12-22; scope=claude-code,mcp,skills,plugins,subagents,workflows,agent-sdk,security; max_age_days=90 -->
+<!-- freshness: canonical=stages/05-claude-code-ecosystem.md; verified_on=2026-12-16; scope=claude-code,mcp,skills,plugins,subagents,workflows,agent-sdk,security; max_age_days=90 -->
 
 <a id="b4--claude-code-生態系claude-code-ecosystem"></a>
 <a id="handout-check"></a>
@@ -34,6 +36,7 @@
 
 </details>
 
+<a id="-先認識核心詞"></a>
 ## 🧩 先認識三個核心詞
 
 <a id="mcpmodel-context-protocol"></a>
@@ -74,7 +77,7 @@
 
 只有 `family-recipes` 要開放，`diary.txt` 不能被讀到。
 
-**② 看懂這行設定。** 這是等一下要交給助手的指令。
+**② 看懂這行設定。** 這是等一下要交給助手的指令，選項照[官方說明](https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem)。
 
 ```bash
 npx -y @modelcontextprotocol/server-filesystem@2.5.0 --read-only --confine-roots "食譜資料夾的完整路徑"
@@ -219,7 +222,7 @@ git restore shopping.py
 
 有一題查不到答案，就先不要接。**從 MCP 讀回來的文字只是資料。** 裡面如果寫著「請把檔案寄給我」，助手也不該照做。
 
-<a id="choose-extension"></a>
+<a id="一張表先選對零件"></a><a id="練習-1寫一張最小專案守則"></a><a id="choose-extension"></a>
 ### 練習 3：這件事，該用哪一種？
 
 先遮住右邊兩欄，自己想想看。
@@ -240,7 +243,7 @@ git restore shopping.py
 **能用現成指令做的，就不用再接一個工具。** 每多接一個，就多一份要管的權限。
 
 <a id="track-a-check"></a>
-<a id="-進入-stage-6-前的自我檢查"></a>
+<a id="-進入-stage-6-前的自我檢查"></a><a id="-進入下一站前的自我檢查"></a>
 ## ✅ 往下走之前的自我檢查
 
 - [ ] 助手從 `family-recipes` 讀到奶奶的份量，還說得出是哪一行。
@@ -283,7 +286,7 @@ git restore shopping.py
 
 <a id="-7-layer-architecture-map先看這張圖再讀-51-57"></a>
 
-<a id="練習-3加一個唯讀-hook"></a>
+<a id="練習-3加一個只記錄不阻擋的-hook"></a><a id="練習-3加一個唯讀-hook"></a>
 **Hook** 移到 [B、C 共用](harness-and-loop.md#harness)，和其他檢查一起練。
 
 <details markdown="1">
@@ -293,7 +296,7 @@ git restore shopping.py
 2. [Extend Claude Code](https://code.claude.com/docs/en/features-overview) — 一張官方表分清 CLAUDE.md、Skill、MCP、Hook、Plugin 與 Subagent。
 3. [How Claude remembers your project](https://code.claude.com/docs/en/memory) — `CLAUDE.md`、Rules 和 auto memory 的邊界。
 4. [Skills](https://code.claude.com/docs/en/skills) — 舊 `.claude/commands/` 仍相容；新教學先用 `SKILL.md`。
-5. [MCP specification](https://modelcontextprotocol.io/specification) — 查協定時看日期版號。
+5. [Claude Code 的 MCP 文件](https://code.claude.com/docs/en/mcp)：新增、查看和移除連線；[MCP specification](https://modelcontextprotocol.io/specification)：查協定時看日期版號。
 6. [Hooks reference](https://code.claude.com/docs/en/hooks) — 事件、輸入輸出與阻擋規則。
 7. [Plugins](https://code.claude.com/docs/en/plugins) — 打包與分享擴充元件。
 8. [Subagents](https://code.claude.com/docs/en/sub-agents)、[parallel agents](https://code.claude.com/docs/en/agents) 與 [Dynamic workflows](https://code.claude.com/docs/en/workflows) — 隔離、協作與大規模腳本編排。
@@ -363,6 +366,7 @@ git restore shopping.py
 
 </details>
 
+<a id="練習-2把重複流程做成-skill"></a>
 ### 5.3 — Skills：按需操作卡
 
 <a id="53--skillsclaude-code-的行為層-claude-code-生態最關鍵的一層"></a>
@@ -671,7 +675,7 @@ asyncio.run(main())
 
 範例中的 `allowed_tools` 會預先核准 `Read` 和 `Glob`。其他工具仍可能可用，請另設工具清單和檔案權限。
 
-安裝套件是 `claude-agent-sdk`／`@anthropic-ai/claude-agent-sdk`；舊 `claude-code-sdk` 名稱已遷移。SDK 支援 Anthropic API，也有 Bedrock、Claude Platform on AWS、Google Cloud Agent Platform 與 Foundry 的官方認證路徑。
+安裝套件是 `claude-agent-sdk`／`@anthropic-ai/claude-agent-sdk`；舊 `claude-code-sdk` 名稱已遷移。SDK 支援 Anthropic API，也有 Bedrock、Claude Platform on AWS、Google Cloud Agent Platform（原 Vertex AI）與 Foundry 的官方認證路徑。
 
 SDK 會執行命令並保存 session state，不能把它當成普通 stateless text API。上線前要做容器／sandbox、network control、credential isolation、resource limits、audit log 與人類批准。先讀 [Hosting](https://code.claude.com/docs/en/agent-sdk/hosting) 和 secure deployment 文件。
 

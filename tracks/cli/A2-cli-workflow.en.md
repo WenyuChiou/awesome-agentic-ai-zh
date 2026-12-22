@@ -7,6 +7,8 @@
 
 > [← B2 Change code](code-and-test.en.md) · **Track B · Develop with a coding agent** · [Next: B4 Connect a tool](../../stages/05-claude-code-ecosystem.en.md)
 
+<!-- freshness: canonical=tracks/cli/A2-cli-workflow.md; verified_on=2026-12-18; scope=cli-tools,skills,permissions,maintenance; max_age_days=90 -->
+
 In B2, you told the assistant “run the tests when you finish.” Open a new chat tomorrow, and it has forgotten.
 
 Now you **save those words in the project**. Rules you always use go in one file. Steps you use now and then go in another.
@@ -15,7 +17,7 @@ Now you **save those words in the project**. Rules you always use go in one file
 
 - Tell which instructions you say once and which are worth saving.
 - Save a rules file, and check that the assistant still knows the rules in a new chat.
-- Turn “check before sharing” into a Skill that comes out only when you need it.
+- Turn “check before sharing” into a **Skill** that comes out only when you need it.
 - Keep the same way of working when you switch to another assistant.
 
 ## 🚪 Entry Conditions
@@ -31,9 +33,9 @@ About 45 minutes. Saving files is free. When you ask the assistant to do the wor
 
 ## 🧩 Three Core Terms First
 
-- **One-off prompt:** Only for the task in front of you, such as “make it dinner for three tonight.”
-- **Project instructions:** A file the assistant reads every time before it starts work, such as “run the tests after every change.”
-- **Skill:** Like a recipe card. You keep it put away and follow it only when you need it, such as “check before sharing.”
+- **One-off prompt** is only for the task in front of you, such as “make it dinner for three tonight.”
+- **Project instructions** are a file the assistant reads every time before it starts work, such as “run the tests after every change.”
+- **Skill** works like a recipe card. You keep it put away and follow it only when you need it, such as “check before sharing.”
 
 **How do you sort them?** If it applies every time, put it in the rules. If it has several steps and you only use it now and then, make it a Skill. If you need it only today, just say it.
 

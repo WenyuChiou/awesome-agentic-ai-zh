@@ -188,10 +188,13 @@ def test_stage0_explains_agents_then_checks_meal_costs(suffix, terms, bank, repo
     assert tuple(re.split(r"[（(]", label)[0].strip() for label in labels) == terms
     explanation, exercise = harness.split('<a id="expense-practice">')
     assert "Harness**" in explanation and "≈" in explanation
-    for stem in ("01-llm-basics", "03-tool-use-and-hello-agent", "06-memory-rag", "07-multi-agent-production"):
-        assert f"{stem}{suffix}.md" in explanation
+    assert f'href="01-llm-basics{suffix}.md" target="_self"' in explanation
+    assert f'href="tools-and-skills{suffix}.md" target="_self"' in explanation
     # Material instant navigation sometimes changes the fragment without scrolling.
-    assert f'07-multi-agent-production{suffix}.md#agent-harness" target="_self"' in explanation
+    tools = (ROOT / f"stages/tools-and-skills{suffix}.md").read_text(encoding="utf-8")
+    for anchor in ("tool-or-ask", "remember-and-forget"):
+        assert f'href="tools-and-skills{suffix}.md#{anchor}" target="_self"' in explanation
+        assert tools.count(f'<a id="{anchor}"></a>') == 1
     next_lesson = (ROOT / f"stages/01-llm-basics{suffix}.md").read_text(encoding="utf-8")
     assert f'00-foundations{suffix}.md#agent-types" target="_self"' in next_lesson
     first, correction = re.findall(r"`{3}text\n(.*?)\n`{3}", exercise, re.S)
@@ -229,8 +232,11 @@ def test_cli_lessons_send_development_questions_to_the_right_guides(suffix: str)
     folder = ROOT / "tracks/cli"
     first = (folder / f"A1-cli-intro{suffix}.md").read_text(encoding="utf-8")
     last = (folder / f"A3-cli-production{suffix}.md").read_text(encoding="utf-8")
-    assert "`cd practice`" in first
-    assert f"../../resources/github-guide{suffix}.md#share-changes" in last
+    # Terminal users must enter the practice folder before they start an assistant.
+    step = first.split('<a id="permission-modes"></a>', 1)[1].split("```", 1)[0]
+    assert step.index("`cd`") < step.index("`claude --permission-mode plan`")
+    link = f"](../../resources/github-guide{suffix}.md)"
+    assert last.index(link) < last.index("git push -u origin main")
 
 
 def test_book_and_contributor_list_match_the_stage_zero_title() -> None:
@@ -263,7 +269,8 @@ def test_harness_table_keeps_each_role_in_a_row(suffix: str) -> None:
     rows = re.findall(r"<tr>(.*?)</tr>", body, re.S)
     assert len(rows) == 3
     assert not re.sub(r"<tr>.*?</tr>", "", body, flags=re.S).strip()
-    for row, stage in zip(rows, ("01-llm-basics", "03-tool-use-and-hello-agent", "07-multi-agent-production")):
+    lessons = (("01-llm-basics", ""), ("tools-and-skills", ""), ("tools-and-skills", "#tool-or-ask"))
+    for row, (stem, anchor) in zip(rows, lessons):
         cells = re.findall(r"<td>(.*?)</td>", row, re.S)
         assert len(cells) == 2
-        assert f'href="{stage}{suffix}.md' in cells[1]
+        assert f'href="{stem}{suffix}.md{anchor}"' in cells[1]

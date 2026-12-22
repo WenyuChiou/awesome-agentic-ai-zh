@@ -219,7 +219,30 @@ Try the shared Stages 0–3 first, then pick a track to follow.
     <span class="aaz-route-result">Cook dinner to learn about Model Context Protocol (MCP), Skills and memory, then use a step card once.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
-
+<li><a href="branches/for-everyday-users.en.md" class="aaz-route-link">
+    <span class="aaz-route-label">A1–A4</span>
+    <span class="aaz-route-title">Use an AI agent directly</span>
+    <span class="aaz-route-result">Plan one dinner in four stops: hand over a task, check permissions, make a Skill, build a workflow.</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
+<li><a href="tracks/cli/A1-cli-intro.en.md" class="aaz-route-link">
+    <span class="aaz-route-label">B1</span>
+    <span class="aaz-route-title">Change one line, then undo it</span>
+    <span class="aaz-route-result">Let the assistant find a wrong file name in a folder. Change one line, then put it back.</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
+<li><a href="tracks/cli/code-and-test.en.md" class="aaz-route-link">
+    <span class="aaz-route-label">B2</span>
+    <span class="aaz-route-title">Change code</span>
+    <span class="aaz-route-result">The shopping list missed expired eggs. Get it fixed, then check with tests and Git.</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
+<li><a href="tracks/cli/A2-cli-workflow.en.md" class="aaz-route-link">
+    <span class="aaz-route-label">B3</span>
+    <span class="aaz-route-title">Save rules</span>
+    <span class="aaz-route-result">Save “run the tests” as a rule, so you don’t repeat it in every new chat.</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
 <li><a href="stages/05-claude-code-ecosystem.en.md" class="aaz-route-link">
     <span class="aaz-route-label">B4</span>
     <span class="aaz-route-title">Connect a tool</span>
@@ -248,6 +271,12 @@ Try the shared Stages 0–3 first, then pick a track to follow.
     <span class="aaz-route-label">Shared</span>
     <span class="aaz-route-title">Boundaries, harness, and loop (shared by B and C)</span>
     <span class="aaz-route-result">Decide what it should ask you first, add a check and set how many tries to allow before it stops.</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
+<li><a href="tracks/cli/A3-cli-production.en.md" class="aaz-route-link">
+    <span class="aaz-route-label">B5</span>
+    <span class="aaz-route-title">Run the full flow</span>
+    <span class="aaz-route-result">Approve a plan, let GitHub test the change, then decide whether to merge.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/07-multi-agent-production.en.md" class="aaz-route-link">

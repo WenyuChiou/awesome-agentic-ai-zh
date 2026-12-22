@@ -43,17 +43,17 @@ Finding a source and generating an answer from it is **Retrieval-Augmented Gener
 <table align="center">
 <thead><tr><th scope="col" width="128" align="center" nowrap="nowrap">Question</th><th scope="col" nowrap="nowrap">Core term</th><th scope="col" nowrap="nowrap">Meaning</th><th scope="col" nowrap="nowrap">In this chapter</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Answer</th><td><strong>Retrieval</strong></td><td>Find passages that could help answer a question.</td><td>Find the museum’s opening hours notice.</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Answer</th><td><strong>Retrieval</strong></td><td>Find passages that could answer a question.</td><td>Find the opening hours notice.</td></tr>
 <tr><td><strong>Retrieval-Augmented Generation (RAG)</strong></td><td>Give those passages to the model so it can answer from the text.</td><td>Use the notice to answer “9 a.m. on Tuesday.”</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Search</th><td><strong>Embedding</strong></td><td>A list of numbers for a passage’s meaning.</td><td>“When do the doors open?” and “opening hours” use different words for similar ideas.</td></tr>
 <tr><td><strong>Vector Store / Vector Database</strong></td><td>Store those numbers so you can compare meanings.</td><td>Find passages close in meaning to the question.</td></tr>
 <tr><td><strong>Chunk</strong></td><td>One short passage cut from a longer document. Splitting is called chunking.</td><td>Keep the museum name and hours together.</td></tr>
-<tr><td><strong>Reranking</strong></td><td>Score results again to put useful ones first.</td><td>For a question about hours, put the notice ahead of directions.</td></tr>
+<tr><td><strong>Reranking</strong></td><td>Score results again to put useful ones first.</td><td>Put the hours notice ahead of directions.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Remember</th><td><strong>Memory</strong></td><td>Save something you’ll need again and read it back later.</td><td>Keep the preferred answer order, not the whole chat.</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Remember</th><td><strong>Memory</strong></td><td>Save something you’ll need again.</td><td>Keep the preferred answer order, not the whole chat.</td></tr>
 </tbody>
 </table>
 </div>
@@ -318,9 +318,9 @@ Add the notice to a new **Chroma** collection in Exercise 2. Which line confirms
 ## ✅ Self-check before C3
 
 - [ ] I can tell finding, answering and remembering apart.
-- [ ] I can explain why we split documents.
+- [ ] I can explain why we split documents and how numbers help match meaning.
 - [ ] I checked the hours against the notice and tested a question about a missing price.
-- [ ] I compared two search methods.
+- [ ] I compared two search methods on the same questions.
 - [ ] If I added memory, I verified that only approved information is saved and users can view, edit and delete it.
 
 Next, ask for a short travel guide. Which step comes first? Who decides whether to publish? Draw the steps in [C3](04-agent-frameworks.en.md).

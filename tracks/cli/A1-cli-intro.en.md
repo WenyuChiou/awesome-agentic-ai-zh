@@ -18,7 +18,7 @@ An assistant finds the cause and changes one line. Then you undo it. **You don�
 - Let the assistant look at one folder without changing files.
 - Understand its suggestion before you let it edit.
 - Check that only one line changed.
-- Restore the file.
+- Put the file back the way it was.
 
 <details markdown="1">
 <summary>How long does it take? Does it cost anything?</summary>
@@ -154,7 +154,7 @@ So keep only sample files in the practice folder, with no passwords or real data
 
 **① Switch back to a mode that can edit files.** See which kind yours is.
 
-- **Asks before it edits.** Start Claude Code with `claude --permission-mode manual`. Start Codex CLI with `codex --sandbox read-only --ask-for-approval on-request`. Copilot CLI, Antigravity CLI and Gemini CLI also ask first in their default mode. Check that only one line changes, then approve.
+- **Asks before it edits.** Start Claude Code with `claude --permission-mode manual`. Start Codex CLI with `codex --sandbox read-only --ask-for-approval on-request`. It asks before leaving read-only, and one yes can cover several edits. Copilot CLI, Antigravity CLI and Gemini CLI ask first by default. If only one line changes, approve.
 - **Edits first, then lets you decide what to keep.** Cursor, Copilot in VS Code and OpenCode work this way. Check the marked changes and undo anything wrong.
 
 **② Paste this.**

@@ -48,6 +48,7 @@
 
 <a id="track-a--cli-power-user"></a>
 
+<a id="track-a--讓助手讀檔和檢查修改"></a>
 ## 路線 B — 請助手改檔案、檢查修改
 
 想讓助手讀檔、改檔，從 B1 開始。
@@ -62,6 +63,7 @@
 
 ---
 
+<a id="track-b--agent-builder"></a>
 ## 路線 C — 自己建一套 Agentic Workflow
 
 > 想自己打造助手？先讓它用一個工具，再試著把幾個步驟接成工作流程。

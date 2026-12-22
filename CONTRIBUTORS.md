@@ -44,11 +44,11 @@
 
 | Stage | Maintainer | 加入日期 |
 |:---|:---|:---|
-| Stage 3 — 工具使用與第一個 Agent Loop ⭐ | （社群 PR 機會） | — |
-| Stage 4 — Workflow Graph 與 Agent 框架 | （社群 PR 機會） | — |
-| Stage 5 — Claude Code 生態 ⭐⭐（兩條軌共用） | （社群 PR 機會） | — |
-| Stage 6 — Memory · RAG · 進階 | （社群 PR 機會） | — |
-| Stage 7 — Agent 上線工程：可測、可看、可停、可恢復 | （社群 PR 機會） | — |
+| C1 — 工具使用與第一個 Agent Loop ⭐ | （社群 PR 機會） | — |
+| C3 — 排流程：Workflow Graph 與 Agent 框架 | （社群 PR 機會） | — |
+| B4 — 接工具 | （社群 PR 機會） | — |
+| C2 — 查資料、記偏好 | （社群 PR 機會） | — |
+| C4 — Agent 上線工程：可測、可看、可停、可恢復 | （社群 PR 機會） | — |
 
 </div>
 

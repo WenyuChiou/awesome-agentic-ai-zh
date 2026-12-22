@@ -2,11 +2,11 @@
 
 > [繁體中文](./A2-cli-workflow.md) | **简体中文** | [English](./A2-cli-workflow.en.md)
 
-<a id="a2--换一则通知还要重讲一次吗"></a>
-
-<a id="a2--让-cli-agent-每次都按同一套方法做事"></a>
+<a id="a2--让-cli-agent-每次都按同一套方法做事"></a><a id="a2--换一则通知还要重讲一次吗"></a><a id="a2--让-cli-agent-每次都照同一套方法做事"></a>
 
 > [← B2 改程序](code-and-test.zh-Hans.md) · **路线 B · 用 Coding agent 开发** · [下一站：B4 接工具](../../stages/05-claude-code-ecosystem.zh-Hans.md)
+
+<!-- freshness: canonical=tracks/cli/A2-cli-workflow.md; verified_on=2026-12-18; scope=cli-tools,skills,permissions,maintenance; max_age_days=90 -->
 
 在 B2，你跟助手说过“不要改测试文件”“改完跑一次测试”。明天开新对话，它就忘了。
 
@@ -16,7 +16,7 @@
 
 - 分清楚哪些话只讲一次，哪些值得存下来。
 - 存一份规则文件，确认开新对话后助手还记得。
-- 把“分享前检查”做成 Skill，需要时才拿出来用。
+- 把“分享前检查”做成 **Skill**，需要时才拿出来用。
 - 换另一家助手，也能沿用同一套做法。
 
 ## 🚪 进入条件
@@ -109,7 +109,7 @@
 
 家里的番茄够两颗，再买两颗。蛋过期了，五颗都要买。
 
-**⑤ 数字对，还不够。** 看它的工具纪录，再执行 `git status --short`。
+**⑤ 数字对，还不够。** 看它的工具记录，再执行 `git status --short`。
 
 - [ ] 它自己跑过测试，你没有提醒。
 - [ ] 改到的只有 `shopping.py`。新的规则文件会显示 `??`，那是你加的。
@@ -151,7 +151,7 @@ git commit -m "Add project rules"
 name: share-check
 description: >-
   要把项目分享给别人前，
-  检查文件案齐不齐、
+  检查文件齐不齐、
   有没有私人资料。
 ---
 
@@ -231,7 +231,7 @@ git commit -m "Add share-check skill"
 
 </details>
 
-<a id="动手练习-cli-7把大任务拆成看得见的小步骤"></a><a id="选做让提醒更像自己写的"></a><a id="cli-7"></a>
+<a id="动手练习-cli-7把大任务拆成看得见的小步骤"></a><a id="动手练习-cli-7把大任务切成看得见的小步骤"></a><a id="选做让提醒更像自己写的"></a><a id="cli-7"></a>
 ### 还想学什么？
 
 - **事情很大，想先看计划**　[B5 的练习 3](A3-cli-production.zh-Hans.md#plan-first) 会先列计划，你同意了才动手。

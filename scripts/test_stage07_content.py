@@ -1,4 +1,4 @@
-"""Stage 07 reader path, current-fact, diagram, and locale regression checks."""
+"""C4 reader path, current-fact, diagram, and locale regression checks."""
 
 from __future__ import annotations
 
@@ -174,9 +174,9 @@ EVAL_TEACHING_TERMS = (
     "Holdout Set",
 )
 PAGE_TITLES = {
-    "zh-TW": "# Stage 7 — Agent 上線工程：可測、可看、可停、可恢復",
-    "en": "# Stage 7 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable",
-    "zh-Hans": "# Stage 7 — Agent 上线工程：可测、可看、可停、可恢复",
+    "zh-TW": "# C4 — Agent 上線工程：可測、可看、可停、可恢復",
+    "en": "# C4 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable",
+    "zh-Hans": "# C4 — Agent 上线工程：可测、可看、可停、可恢复",
 }
 OLD_PAGE_TITLES = {
     "zh-TW": "# Stage 7 — Loop／Graph Engineering：多 Agent 與穩定運作",
@@ -238,18 +238,18 @@ FORBIDDEN_TERMINOLOGY = (
 )
 ROUTE_MARKERS = {
     "zh-TW": (
-        "Stage 3 的 Agent Loop",
-        "Stage 4 的 Workflow Graph",
+        "C1 的 Agent Loop",
+        "C3 的 Workflow Graph",
         "本章的安全上線整合",
     ),
     "en": (
-        "Stage 3 Agent Loop",
-        "Stage 4 Workflow Graph / Agent Framework",
+        "Agent Loop in C1",
+        "Workflow Graph / Agent Framework in C3",
         "safe production integration in this chapter",
     ),
     "zh-Hans": (
-        "Stage 3 的 Agent Loop",
-        "Stage 4 的 Workflow Graph",
+        "C1 的 Agent Loop",
+        "C3 的 Workflow Graph",
         "本章的安全上线集成",
     ),
 }
@@ -302,8 +302,12 @@ def test_reader_path_has_seven_closed_disclosures(locale: str, page: Path) -> No
     assert len(re.findall(r'<details markdown="1">', text)) == 7
     assert not re.search(r"<details[^>]*\bopen\b", text)
     visible = _without_closed_details(text)
-    assert "Stage 7" in visible
+    assert "Stage 7" not in visible
     assert "python test.py" in visible
+    completion = visible.split("## ✅", 1)[1]
+    assert "C4" in completion.split("\n", 1)[0]
+    suffix = page.name.removeprefix("07-multi-agent-production")
+    assert f"](../CAPSTONE{suffix}#track-b-project)" in completion
 
 
 @pytest.mark.parametrize("locale,page", PAGES.items())
@@ -443,9 +447,14 @@ def test_required_reading_and_featured_resources_are_visible(page: Path) -> None
 
 
 ENTRY_SENTENCES = {
-    "zh-TW": "先做四個核心練習。練習 4 的 Docker 部分選做。",
-    "en": "Start with the four core exercises. Docker is optional in Exercise 4.",
-    "zh-Hans": "先做四个核心练习。练习 4 的 Docker 部分选做。",
+    "zh-TW": "先做四個核心練習。",
+    "en": "Start with the four core exercises.",
+    "zh-Hans": "先做四个核心练习。",
+}
+DOCKER_NOTES = {
+    "zh-TW": "練習 4 想試容器部署，再安裝 Docker。",
+    "en": "Install Docker only to try deploying in a container in Exercise 4.",
+    "zh-Hans": "练习 4 想试容器部署，再安装 Docker。",
 }
 
 
@@ -477,6 +486,11 @@ def test_six_real_exercises_exist_and_the_four_step_core_path_is_visible(
     assert "cd examples/stage-7/04-sdk-advanced" not in visible
     entry = visible.split("## 🚪", 1)[1].split("## 📚", 1)[0]
     assert ENTRY_SENTENCES[locale] in entry
+    suffix = page.name.removeprefix("07-multi-agent-production")
+    for lesson in ("03-tool-use-and-hello-agent", "06-memory-rag", "04-agent-frameworks", "harness-and-loop"):
+        assert f"]({lesson}{suffix})" in entry
+    # Say that Docker is optional before the reader starts installing things.
+    assert DOCKER_NOTES[locale] in text.split("## 🧩", 1)[0]
     # The CLI reports passing tests. The per-case scores are in the fixture.
     first_lab = visible[positions[0] : positions[1]]
     locator = "def test_baseline_reports"

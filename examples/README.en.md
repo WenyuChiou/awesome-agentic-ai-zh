@@ -109,7 +109,7 @@ This table lists folders that actually exist. Short exercises still live directl
 | [Stage 2](../stages/02-prompt-engineering.en.md) | Prompt design and a small evaluation loop | `stage-2/`: 1 |
 | [C1](../stages/03-tool-use-and-hello-agent.en.md) | **Tool Use & Your First Agent Loop** | `stage-3/`: 6 |
 | [C3](../stages/04-agent-frameworks.en.md) | **Workflow Graphs & Agent Frameworks** | `stage-4/`: 5; use a separate Python 3.11 environment for each |
-| [B4](../stages/05-claude-code-ecosystem.en.md) | Claude Code ecosystem and Skills | `stage-5/`: 1; the others stay in the Stage page |
+| [B4](../stages/05-claude-code-ecosystem.en.md) | Connecting tools, Claude Code parts and Skills | `stage-5/`: 1; the others stay in the Stage page |
 | [C2](../stages/06-memory-rag.en.md) | Embeddings, RAG, and Memory | `stage-6/`: 5 |
 | [C4](../stages/07-multi-agent-production.en.md) | **Agent Production Engineering** | `stage-7/`: 6; core order is Eval → Observability → Safe Execution → Deploy |
 | [B1–B5](../tracks/cli/A1-cli-intro.en.md) | CLI workflows | Inline exercises that share one [shopping list](shopping-list/shopping-list.en.zip) |

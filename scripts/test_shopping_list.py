@@ -1,20 +1,42 @@
 """The B1 and B2 practice project must break, and be fixable, exactly as the lessons say."""
 from pathlib import Path
+import importlib.util
 import re
 import subprocess
 import sys
 import zipfile
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "examples/shopping-list"
-B1 = (ROOT / "tracks/cli/A1-cli-intro.md").read_text(encoding="utf-8")
-B2 = (ROOT / "tracks/cli/code-and-test.md").read_text(encoding="utf-8")
+SPEC = importlib.util.spec_from_file_location("build_shopping_list", Path(__file__).with_name("build-shopping-list.py"))
+build = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(build)
+
 BUG = '            have = fridge[food]["count"]\n'
 FIX = '            if fridge[food]["expires"] >= today:\n                have = fridge[food]["count"]\n'
+# What each language's lesson quotes: the wrong line, the output before the fix, and the output after it.
+QUOTES = {
+    "zh-TW": ("**第 4 行**", "它說「{}」", "都夠了，不用買", "應該看到「{}」", "要買：蛋 3 顆"),
+    "en": ("**line 4**", "It says “{}”", "You have enough. Nothing to buy.", "You should see `{}`", "Buy: egg x 3"),
+    "zh-Hans": ("**第 4 行**", "它说“{}”", "都够了，不用买", "应该看到“{}”", "要买：蛋 3 颗"),
+}
+every_kit = pytest.mark.parametrize("language", QUOTES)
 
 
-def unpack(tmp_path):
-    with zipfile.ZipFile(FOLDER / "shopping-list.zip") as kit:
+def lesson(stem, language):
+    suffix = "" if language == "zh-TW" else f".{language}"
+    return (ROOT / f"{stem}{suffix}.md").read_text(encoding="utf-8")
+
+
+def quoted_output(text, anchor):
+    """The first plain-text block after an exercise anchor."""
+    return text.split(f'<a id="{anchor}"></a>', 1)[1].split("```text\n", 1)[1].split("```", 1)[0]
+
+
+def unpack(tmp_path, language):
+    with zipfile.ZipFile(FOLDER / build.KITS[language]) as kit:
         kit.extractall(tmp_path)
     return tmp_path / "shopping-list"
 
@@ -24,41 +46,71 @@ def run(folder, *args):
     return result.returncode, result.stdout + result.stderr
 
 
-def test_download_matches_the_folder_in_the_repository(tmp_path):
-    folder = unpack(tmp_path)
+def test_every_language_has_one_kit():
+    assert set(build.KITS) == set(QUOTES) == {path.name for path in FOLDER.iterdir() if path.is_dir()}
+    assert set(build.KITS.values()) == {path.name for path in FOLDER.glob("*.zip")}
+
+
+@every_kit
+def test_download_matches_the_folder_in_the_repository(tmp_path, language):
+    folder = unpack(tmp_path, language)
     names = sorted(path.name for path in folder.iterdir())
-    assert names == sorted(path.name for path in (FOLDER / "zh-TW").iterdir() if path.name != "__pycache__")
+    assert names == sorted(build.FILES)
+    assert names == sorted(path.name for path in (FOLDER / language).iterdir() if path.name != "__pycache__")
     for name in names:
-        assert (folder / name).read_bytes() == (FOLDER / "zh-TW" / name).read_bytes()
+        assert (folder / name).read_bytes() == (FOLDER / language / name).read_bytes()
+    assert f"`{len(names)} files changed`" in lesson("tracks/cli/code-and-test", language)
 
 
-def test_b1_points_at_the_only_wrong_line(tmp_path):
-    folder = unpack(tmp_path)
+@every_kit
+def test_b1_points_at_the_only_wrong_line(tmp_path, language):
+    folder = unpack(tmp_path, language)
+    b1 = lesson("tracks/cli/A1-cli-intro", language)
     lines = (folder / "README.txt").read_text(encoding="utf-8").splitlines()
     wrong = [number for number, line in enumerate(lines, 1)
              for name in re.findall(r"\w+\.py", line) if not (folder / name).is_file()]
-    assert wrong == [4] and "**第 4 行**" in B1
-    assert lines[3] == "python shoping.py" and "`python shopping.py`" in B1
-    assert "](../../examples/shopping-list/shopping-list.zip)" in B1
+    assert wrong == [4] and QUOTES[language][0] in b1
+    assert lines[3] == "python shoping.py" and "`python shopping.py`" in b1
+    assert f"](../../examples/shopping-list/{build.KITS[language]})" in b1
 
 
-def test_b2_starts_red_and_turns_green_after_the_described_fix(tmp_path):
-    folder = unpack(tmp_path)
-    assert run(folder, "shopping.py") == (0, "都夠了，不用買\n")
+@every_kit
+def test_b2_starts_red_and_turns_green_after_the_described_fix(tmp_path, language):
+    folder = unpack(tmp_path, language)
+    b2 = lesson("tracks/cli/code-and-test", language)
+    _line, before, enough, after, buy_eggs = QUOTES[language]
+    assert run(folder, "shopping.py") == (0, enough + "\n") and before.format(enough) in b2
     code, output = run(folder, "-m", "unittest")
-    assert code == 1
-    shown = B2.split("畫面很長，先找這幾行。", 1)[1].split("```text\n", 1)[1].split("\n```", 1)[0]
-    for line in shown.splitlines():
-        assert line in output, line
+    assert code == 1 and "Ran 4 tests" in output
+    shown = quoted_output(b2, "red-light").splitlines()
+    assert shown[-1] == "FAILED (failures=1)"
+    for line in shown:
+        assert line in output.splitlines() or f"{line} (" in output, line
 
     program = folder / "shopping.py"
     source = program.read_text(encoding="utf-8")
     assert source.count(BUG) == 1
     program.write_text(source.replace(BUG, FIX), encoding="utf-8")
     code, output = run(folder, "-m", "unittest")
-    assert code == 0 and output.rstrip().endswith("OK")
-    assert run(folder, "shopping.py")[1] == "要買：蛋 3 顆\n"
+    assert code == 0 and "Ran 4 tests" in output and output.rstrip().endswith("OK")
+    assert run(folder, "shopping.py")[1] == buy_eggs + "\n" and after.format(buy_eggs) in b2
 
+    # Exercise 6 changes only the tomato's date.
+    assert source.count("2026-10-12") == 1 and "`2026-10-01`" in b2
     program.write_text(program.read_text(encoding="utf-8").replace("2026-10-12", "2026-10-01"), encoding="utf-8")
-    answer = B2.split("把番茄的到期日改成 `2026-10-01`", 1)[1].split("```text\n", 1)[1].split("```", 1)[0]
-    assert run(folder, "shopping.py")[1] == answer
+    assert run(folder, "shopping.py")[1] == quoted_output(b2, "try-another")
+
+
+@every_kit
+def test_track_c_gets_the_same_folder_ready_by_replacing_one_line(tmp_path, language):
+    folder = unpack(tmp_path, language)
+    shared = lesson("stages/harness-and-loop", language)
+    assert f"](../examples/shopping-list/{build.KITS[language]})" in shared
+    old = "if food in fridge:"
+    new = shared.split(f"`{old}`", 1)[1].split("```python\n", 1)[1].split("\n```", 1)[0]
+    program = folder / "shopping.py"
+    source = program.read_text(encoding="utf-8")
+    assert source.count(old) == 1
+    program.write_text(source.replace(old, new), encoding="utf-8")
+    code, output = run(folder, "-m", "unittest")
+    assert code == 0 and "Ran 4 tests" in output and output.rstrip().endswith("OK")

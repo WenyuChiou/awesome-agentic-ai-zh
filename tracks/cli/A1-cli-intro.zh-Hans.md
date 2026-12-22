@@ -2,9 +2,7 @@
 
 > [繁體中文](./A1-cli-intro.md) | **简体中文** | [English](./A1-cli-intro.en.md)
 
-<a id="a1--请助手改一行改错了怎么还原"></a>
-
-<a id="a1--选一个-cli-agent安全地完成第一个小任务"></a>
+<a id="a1--请助手改一行改错了怎么还原"></a><a id="a1--选一个-cli-agent安全地完成第一个小任务"></a>
 
 > [← 回主路线 README](../../README.zh-Hans.md) · **路线 B · 用 Coding agent 开发** · [下一站：B2](code-and-test.zh-Hans.md)
 
@@ -32,7 +30,7 @@
 
 <a id="你现在只要做这件事"></a>
 <a id="choose-cli"></a>
-<a id="根据已有条件选择入口"></a><a id="你平常在哪里工作"></a>
+<a id="根据已有条件选择入口"></a><a id="依现有条件选入口"></a><a id="你平常在哪里工作"></a>
 ## 你想在哪里用？
 
 挑你已经有账号的那一家就好。这一站的做法，换哪一家都一样。
@@ -41,11 +39,11 @@
 
 <img src="../../resources/ui/course/terminal.webp" width="28" height="28" alt="" align="middle" /> **终端**　在窗口里打指令，叫**命令行界面（Command-Line Interface，CLI）**。例如 Claude Code、Codex CLI、OpenCode、Copilot CLI、Antigravity CLI。
 
-只有手机或聊天 App？建议走[路线 A](../../branches/for-everyday-users.zh-Hans.md)，不用改文件案。
+只有手机或聊天 App？建议走[路线 A](../../branches/for-everyday-users.zh-Hans.md)，不用改文件。
 
 ## 🧩 先认识五个核心词
 
-请人来家里修水龙头，会先说好能进哪个房间，修完再检查。请助手改文件案也一样。
+请人来家里修水龙头，会先说好能进哪个房间，修完再检查。请助手改文件也一样。
 
 <div class="reader-core-terms">
 <table align="center">
@@ -57,7 +55,7 @@
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">改完后</th><td><strong>差异（Diff）</strong></td><td>改前、改后摆在一起，看哪里不一样。</td><td>应该只有一行不同。</td></tr>
-<tr><td><strong>还原（Restore）</strong></td><td>放回原来的样子。</td><td>用留着的原文件盖回去。</td></tr>
+<tr><td><strong>还原（Restore）</strong></td><td>把文件放回原来的样子。</td><td>用留着的原文件盖回去。</td></tr>
 </tbody>
 </table>
 </div>
@@ -81,7 +79,7 @@
 <tr><th scope="col">你手边有什么</th><th scope="col">先试哪个工具</th></tr>
 </thead>
 <tbody>
-<tr><th scope="row">Anthropic 账号或应用程序界面（Application Programming Interface，API）</th><td><a href="https://code.claude.com/docs/en/quickstart">Claude Code</a></td></tr>
+<tr><th scope="row">Anthropic 账号或应用程序接口（Application Programming Interface，API）</th><td><a href="https://code.claude.com/docs/en/quickstart">Claude Code</a></td></tr>
 <tr><th scope="row">ChatGPT 或 OpenAI API</th><td><a href="https://learn.chatgpt.com/docs/codex/cli">Codex</a></td></tr>
 <tr><th scope="row">GitHub 账号</th><td><a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli">GitHub Copilot</a>，先确认你的方案能不能用。</td></tr>
 <tr><th scope="row">个人 Google 账号</th><td><a href="https://antigravity.google/product/antigravity-cli">Antigravity CLI</a><br>免费版、Plus、Google AI Pro 和 Ultra 都能选 <a href="https://antigravity.google/docs/models/">Gemini Helium</a>。先试默认的 High。</td></tr>
@@ -99,7 +97,7 @@
 <a id="practice-copy"></a>
 ### 练习 1：先看，不改
 
-**① 拿到练习文件夹。** 下载 [shopping-list.zip](../../examples/shopping-list/shopping-list.zh-Hans.zip)，解压缩后放到桌面。**压缩包先别删**，等一下要靠它还原。
+**① 拿到练习文件夹。** 下载 [shopping-list.zh-Hans.zip](../../examples/shopping-list/shopping-list.zh-Hans.zip)，解压缩后放到桌面。**压缩包先别删**，等一下要靠它还原。
 
 里面有说明文件 `README.txt`、程序 `shopping.py` 和测试 `test_shopping.py`。这一站只会改说明文件。
 
@@ -146,12 +144,12 @@ README.txt 哪一行
 </details>
 
 <a id="cli-1"></a>
-<a id="动手练习-cli-1在-demo-repo-里先读取再做一个可撤销的小改动"></a><a id="动手练习-cli-1改一行再还原副本"></a>
+<a id="动手练习-cli-1在-demo-repo-里先读取再做一个可撤销的小改动"></a><a id="动手练习-cli-1在-demo-repo-内先读取再做一个可复原的小改动"></a><a id="动手练习-cli-1改一行再还原副本"></a>
 ### 练习 2：改一行，再还原
 
 **① 切回可以改文件的模式。** 助手大致分两种，先弄清楚你的是哪一种。
 
-- **改之前先问你。** Claude Code 用 `claude --permission-mode manual` 打开。Codex CLI 用 `codex --sandbox read-only --ask-for-approval on-request`。Copilot CLI、Antigravity CLI 和 Gemini CLI 的默认模式也会先问。看清楚只有一行，再按同意。
+- **改之前先问你。** Claude Code 用 `claude --permission-mode manual` 打开。Codex CLI 用 `codex --sandbox read-only --ask-for-approval on-request`。它要离开只读时才问，同意一次可能改好几处。Copilot CLI、Antigravity CLI 和 Gemini CLI 的默认模式也会先问。看清楚只有一行，再按同意。
 - **先改，再让你决定留不留。** Cursor、VS Code 里的 Copilot 和 OpenCode 属于这种。改完先看标出来的地方，不对就撤销。
 
 **② 粘贴这段。**
@@ -174,10 +172,10 @@ README.txt 哪一行
 **⑤ 再改一次，这次留着。** 重贴第 ② 步的那段，再检查一次。下一站会接着用。
 
 <a id="cli-2下次还要提醒它别猜时间吗"></a><a id="cli-2"></a>
-<a id="动手练习-cli-2让项目规则被正确读取"></a>
+<a id="动手练习-cli-2让项目规则被正确读取"></a><a id="动手练习-cli-2让项目规则被正确读到"></a>
 <a id="cli-3换个助手它也会先问我吗"></a><a id="cli-3"></a>
 <a id="动手练习-cli-3用第二个-harness-重跑同一个请求"></a>
-<a id="cli-4登录了怎么还是不能修改文件"></a><a id="cli-4"></a>
+<a id="cli-4登录了怎么还是不能修改文件"></a><a id="cli-4登录了怎么还是不能改文件"></a><a id="cli-4"></a>
 <a id="动手练习-cli-4用假凭证观察认证失败"></a>
 ### 卡住了？先看是哪一种
 

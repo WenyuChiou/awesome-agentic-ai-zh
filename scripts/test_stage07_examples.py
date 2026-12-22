@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regression contract for the six runnable Stage 07 examples."""
+"""Regression contract for the six runnable C4 examples."""
 
 from __future__ import annotations
 
@@ -167,8 +167,8 @@ def test_shared_model_guide_separates_stage7_from_function_calling() -> None:
             for line in guide.splitlines()
             if "`qwen3.5:4b`" in line and "4.0 GB" in line
         )
-        assert "3–6" in qwen25_row, path
-        assert "Stage 7" in qwen35_row, path
+        assert re.match(r"\| B4(?:、|, )C1–C3 \|", qwen25_row), path
+        assert qwen35_row.startswith("| C4 |"), path
 
     repo_contract = (ROOT / "CLAUDE.md").read_text(encoding="utf-8")
     assert "Stages 3–6" in repo_contract

@@ -1,4 +1,4 @@
-"""Stage 7.5 reader-path, fact, diagram, and locale-mirror contracts."""
+"""Advanced design reader-path, fact, diagram, and locale-mirror contracts."""
 
 from __future__ import annotations
 
@@ -123,11 +123,15 @@ def _detail_depth_at(text: str, offset: int) -> int:
 
 
 @pytest.mark.parametrize("locale", PAGES)
-def test_visible_path_starts_with_stage7_and_keeps_the_advanced_choices(locale: str) -> None:
+def test_visible_path_starts_with_the_prerequisites_and_keeps_the_advanced_choices(locale: str) -> None:
     text = PAGES[locale].read_text(encoding="utf-8")
     visible = _without_details(text)
-    first_heading = visible.index("## ")
-    assert "Stage 7" in visible[:first_heading]
+    label = "Optional for B and C" if locale == "en" else "B、C "
+    assert text.startswith(f"# {label}")
+    entry = visible.split("## 🚪", 1)[1].split("## 📚", 1)[0]
+    suffix = PAGES[locale].name.removeprefix("07.5-advanced-agentic-concepts")
+    assert f"](harness-and-loop{suffix})" in entry
+    assert "B5" in entry and f"[C4](07-multi-agent-production{suffix})" in entry
     for concept in FEATURED_CONCEPTS:
         assert f"**{concept}" in visible
     for pattern in SELECTION_PATTERNS:

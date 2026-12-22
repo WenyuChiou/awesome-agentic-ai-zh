@@ -51,9 +51,9 @@ Rain ruins your park plans. The agent can check museum hours and prices. Even wi
 <a id="stage-0-through-stage-8-plus-the-stage-75-reading-stop"></a>
 <a id="-course-map"></a>
 ## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" alt=""> Course map
-All three tracks use the first four chapters. Skip what you know, [pick a task by role](#choose-an-exercise-for-work-or-home) or [plan your study time](resources/study-plan.en.md).
+All three tracks use the first four chapters. Skip what you know, [pick a task by role](#choose-an-exercise-for-work-or-home) or [plan your time](resources/study-plan.en.md).
 
-**How long?** At 5–8 hours a week, **Track A takes about 2 weeks, B 8–10 and C 16–22**. Each includes the shared foundation.
+**How long?** At 5–8 hours a week, **Track A takes about 2 weeks, B 8–10 and C 16–22**, foundation included. A guide, not a deadline.
 
 <a id="shared-foundations-stages-02"></a>
 ### Shared foundation: Stages 0–3
@@ -117,8 +117,8 @@ Check the temperature, write an alert, send it once you approve. Those steps are
 <thead><tr><th scope="col" width="31%">Chapter</th><th scope="col">What you’ll learn</th></tr></thead>
 <tbody>
 <tr><td><strong>C1</strong> · <a href="stages/03-tool-use-and-hello-agent.en.md">Tools and the loop</a></td><td><strong>How does it check Taipei’s temperature?</strong><br>Check the city and units. The practice tool always returns 26°C, so it’s easy to verify.</td></tr>
-<tr><td><strong>C2</strong> · <a href="stages/06-memory-rag.en.md">Memory and RAG</a></td><td><strong>Opening hours or your preferences: which should it look up again?</strong><br>Checking first is Retrieval-Augmented Generation (<strong>RAG</strong>). Preferences need your consent.</td></tr>
-<tr><td><strong>C3</strong> · <a href="stages/04-agent-frameworks.en.md">Arrange the workflow</a></td><td><strong>Does a draft need research?</strong><br>Map two paths. Either look up facts or draft directly. Pause both for human review.</td></tr>
+<tr><td><strong>C2</strong> · <a href="stages/06-memory-rag.en.md">Memory and lookups</a></td><td><strong>Opening hours or your preferences: which should it look up again?</strong><br>Checking first is Retrieval-Augmented Generation (<strong>RAG</strong>). Preferences need your consent.</td></tr>
+<tr><td><strong>C3</strong> · <a href="stages/04-agent-frameworks.en.md">Arrange the workflow</a></td><td><strong>Does a draft need research?</strong><br>Map two paths: look up facts or draft directly. Pause both for human review.</td></tr>
 <tr><td><strong>Shared by B and C</strong> · <a href="stages/harness-and-loop.en.md">Boundaries, harness, loop</a></td><td><strong>It keeps retrying. When should it stop?</strong><br>Write these rules yourself.</td></tr>
 <tr><td><strong>C4</strong> · <a href="stages/07-multi-agent-production.en.md">Go live</a></td><td><strong>Is the new version better?</strong><br>Use evaluation (<strong>Eval</strong>) to find errors. A retry won’t send an email twice.</td></tr>
 </tbody>
@@ -148,11 +148,13 @@ After B4 or C3, both tracks meet here. **Track B adjusts existing settings. Trac
 
 - Stage 2 · Your instruction is the **Prompt**. It has no examples (Zero-Shot), one (One-Shot) or several (Few-Shot).
 - C1 · Ask, read the result, decide again. That’s an **Agent Loop**.
-- C3 · Draw the **Workflow Graph**, then build it.
+- C2 · Choosing what the model needs is **Context Engineering**. Use long-term memory for your preferred unit. Contextual retrieval adds a place name to text.
+- C3 · Draw the **Workflow Graph**, then use a framework.
 - Shared by B and C · Its tools and rules are the **Harness**.
-- C2 · Choosing what the model needs is **Context Engineering**. Use long-term memory for your preferred unit. Contextual retrieval can add a place name to a passage.
 - C4 · A person approves the alert (Human-in-the-loop).
 - Advanced design · Plan, act, reflect (PAR loop), or let another agent score it (agent-as-judge).
+
+These work together. They are not five layers.
 </details>
 
 <a id="keep-going-by-who-you-are"></a>
@@ -166,7 +168,7 @@ After B4 or C3, both tracks meet here. **Track B adjusts existing settings. Trac
 <tr><td>Researchers</td><td><a href="branches/for-researcher.en.md#-what-this-path-helps-you-do">Check a number in a literature review</a></td><td>What does the number measure?</td></tr>
 <tr><td>Developers</td><td><a href="branches/for-developer.en.md#first-exercise">Edit a sentence in the README</a></td><td>Did anything else change?</td></tr>
 <tr><td>Teachers</td><td><a href="branches/for-teacher.en.md#first-exercise">Plan a 15-minute shadow experiment</a></td><td>Is the science correct?</td></tr>
-<tr><td>Knowledge workers</td><td><a href="branches/for-knowledge-worker.en.md#first-exercise">Turn meeting notes into tasks</a></td><td>Who does each task, and by when?</td></tr>
+<tr><td>Knowledge workers</td><td><a href="branches/for-knowledge-worker.en.md#first-exercise">Turn meeting notes into tasks</a></td><td>Who does each task, by when?</td></tr>
 <tr><td>Everyday users</td><td><a href="branches/for-everyday-users.en.md#reminder-practice">Draft a reminder</a></td><td>Did the agent invent a time?</td></tr>
 </tbody>
 </table>
@@ -202,12 +204,12 @@ Save this chat.
   <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Learn</th><td><a href="resources/glossary.en.md">Core glossary</a></td><td>Look up terms like Chain-of-Thought (CoT)</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
     <tr><td><a href="examples/README.en.md">Runnable examples</a></td><td>Run offline tests</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="resources/cookbook.en.md">Hands-on cookbook</a></td><td>Follow an example to create a Skill</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="resources/cookbook.en.md">Hands-on cookbook</a></td><td>Create a Skill from an example</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Look it up</th><td><a href="resources/README.en.md">Resource toolbox</a></td><td>Find guides and examples by task</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="RESOURCES.en.md">Full resource list</a></td><td>Find docs, courses and communities</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="resources/cli-agents-guide.en.md">CLI agent selection guide</a></td><td>Compare command-line tools</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Look it up</th><td><a href="resources/README.en.md">Resource toolbox</a></td><td>Find guides by task</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="RESOURCES.en.md">Full resource list</a></td><td>Find docs and communities</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="resources/cli-agents-guide.en.md">CLI agent selection guide</a></td><td>Compare CLI tools</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
     <tr><td><a href="resources/courses.en.md">Course and certification map</a></td><td>Find free courses. Tell certificates, badges and exams apart</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
   </tbody>
 </table>
@@ -221,13 +223,13 @@ Save this chat.
 <li><a href="https://openai.com/codex/"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="resources/ui/brands/openai-dark.svg"><img class="aaz-brand-icon" src="resources/ui/brands/openai.svg" alt="" width="24" height="24"></picture> <strong>OpenAI</strong></a> · GPT models and Codex.</li>
 <li><a href="https://www.deepseek.com/"><img class="aaz-brand-icon" src="resources/ui/brands/deepseek.svg" alt="" width="24" height="24"> <strong>DeepSeek</strong></a> · Language models via API.</li>
 <li><a href="https://hermes-agent.nousresearch.com/docs/"><img class="aaz-brand-icon" src="resources/ui/brands/hermes-agent.svg" alt="" width="24" height="24"> <strong>Hermes Agent</strong></a> · Local AI assistant.</li>
-<li><a href="https://muse.ai/"><img class="aaz-brand-icon" src="resources/ui/brands/muse.webp" alt="" width="24" height="24" /> <strong>Meta Muse</strong></a> · A personal assistant that connects to other apps.</li>
+<li><a href="https://muse.ai/"><img class="aaz-brand-icon" src="resources/ui/brands/muse.webp" alt="" width="24" height="24" /> <strong>Meta Muse</strong></a> · A personal assistant that uses other apps.</li>
 <li><a href="https://grok.com/product/bot"><img class="aaz-brand-icon" src="resources/ui/brands/grok-bot.png" alt="" width="24" height="24" /> <strong>Grok Bot</strong></a> · Agent for multi-step work.</li>
 </ul>
 
 <a id="-help-improve-this-map"></a>
 ## <img class="course-symbol" src="resources/ui/course/integrate.webp" width="28" height="28" alt=""> Help improve this map
-- Spotted an error or a broken link? Check [recent changes](CHANGELOG.md) or [open an issue](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues).
+- Spotted an error or broken link? Check [recent changes](CHANGELOG.md) or [open an issue](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues).
 - To recommend a project, name a chapter and what readers can practice.
 - To edit, translate or [adopt a chapter](CONTRIBUTORS.md), read the [contribution guide](CONTRIBUTING.en.md) and [style guide](resources/style-guide.en.md).
 

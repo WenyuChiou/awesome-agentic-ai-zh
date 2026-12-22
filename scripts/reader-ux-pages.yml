@@ -618,15 +618,9 @@ pages:
           heading: "模型怎样学会？"
           anchor: 模型怎样学会
       first-practice-paths:
-        zh-TW:
-          heading: "想用程式問模型嗎？（路線 C 建議先做）"
-          anchor: 想用程式問模型嗎路線-c-建議先做
-        en:
-          heading: "Want to ask a model from your code? (optional)"
-          anchor: want-to-ask-a-model-from-your-code-optional
-        zh-Hans:
-          heading: "想用程序问模型吗？（选读）"
-          anchor: 想用程序问模型吗选读
+        zh-TW: {heading: "想用程式問模型嗎？（路線 C 建議先做）", anchor: 想用程式問模型嗎路線-c-建議先做}
+        en: {heading: "Want to ask a model from your code? (Suggested first for Track C)", anchor: want-to-ask-a-model-from-your-code-suggested-first-for-track-c}
+        zh-Hans: {heading: "想用程序问模型吗？（路线 C 建议先做）", anchor: 想用程序问模型吗路线-c-建议先做}
       required-reading:
         zh-TW:
           heading: "📚 必修閱讀"
@@ -803,15 +797,9 @@ pages:
           heading: "练习 3：Iterative Refinement（一次只改一件事）"
           anchor: 练习-3iterative-refinement一次只改一件事
       completion:
-        zh-TW:
-          heading: "✅ 自我檢查：我準備好往下走了嗎？"
-          anchor: -自我檢查我準備好往下走了嗎
-        en:
-          heading: "✅ Self-Check: Am I Ready to Choose My Next Step?"
-          anchor: -self-check-am-i-ready-to-choose-my-next-step
-        zh-Hans:
-          heading: "✅ 自我检查：我准备好选下一步了吗？"
-          anchor: -自我检查我准备好选下一步了吗
+        zh-TW: {heading: "✅ 自我檢查：我準備好往下走了嗎？", anchor: -自我檢查我準備好往下走了嗎}
+        en: {heading: "✅ Self-Check: Am I Ready to Move On?", anchor: -self-check-am-i-ready-to-move-on}
+        zh-Hans: {heading: "✅ 自我检查：我准备好往下走了吗？", anchor: -自我检查我准备好往下走了吗}
       projects:
         zh-TW:
           heading: "🎯 精選 Projects"
@@ -868,6 +856,123 @@ pages:
           zh-Hans: {term: Chain-of-Thought, label: "Chain-of-Thought（CoT，思维链）"}
     resource_group_rowspans: [5, 4, 4, 4, 1]
 
+  - id: stage-03-tools
+    canonical: stages/tools-and-skills.md
+    mirrors:
+      en: stages/tools-and-skills.en.md
+      zh-Hans: stages/tools-and-skills.zh-Hans.md
+    max_visible_chars:
+      zh-TW: 4100
+      en: 9900
+      zh-Hans: 4150
+    max_open_details: 0
+    required_details_count: 0
+    visible_section_order:
+      - learning-goals
+      - core-terms
+      - which-one
+      - required-reading
+      - hands-on
+      - exercise-1
+      - exercise-2
+      - exercise-3
+      - resources
+      - completion
+      - next-track
+    required_visible_sections:
+      learning-goals:
+        zh-TW: {heading: "📌 學習目標", anchor: -學習目標}
+        en: {heading: "📌 Learning Goals", anchor: -learning-goals}
+        zh-Hans: {heading: "📌 学习目标", anchor: -学习目标}
+      core-terms:
+        zh-TW: {heading: "🧩 先認識九個核心詞", anchor: -先認識九個核心詞}
+        en: {heading: "🧩 Nine Core Terms First", anchor: -nine-core-terms-first}
+        zh-Hans: {heading: "🧩 先认识九个核心词", anchor: -先认识九个核心词}
+      which-one:
+        zh-TW: {heading: "🗺️ 什麼時候用哪一個？", anchor: -什麼時候用哪一個}
+        en: {heading: "🗺️ Which One Do You Need?", anchor: -which-one-do-you-need}
+        zh-Hans: {heading: "🗺️ 什么时候用哪一个？", anchor: -什么时候用哪一个}
+      required-reading:
+        zh-TW: {heading: "📚 必修閱讀", anchor: -必修閱讀}
+        en: {heading: "📚 Required Reading", anchor: -required-reading}
+        zh-Hans: {heading: "📚 必读", anchor: -必读}
+      hands-on:
+        zh-TW: {heading: "🛠 動手練習", anchor: -動手練習}
+        en: {heading: "🛠 Hands-on Exercises", anchor: -hands-on-exercises}
+        zh-Hans: {heading: "🛠 动手练习", anchor: -动手练习}
+      exercise-1:
+        zh-TW: {heading: "練習 1：哪些事要用工具，哪些要先問我？", anchor: 練習-1哪些事要用工具哪些要先問我}
+        en: {heading: "Exercise 1: Which tasks need a tool, and which should wait for me?", anchor: exercise-1-which-tasks-need-a-tool-and-which-should-wait-for-me}
+        zh-Hans: {heading: "练习 1：哪些事要用工具，哪些要先问我？", anchor: 练习-1哪些事要用工具哪些要先问我}
+      exercise-2:
+        zh-TW: {heading: "練習 2：請它記住一件小事，再請它忘掉", anchor: 練習-2請它記住一件小事再請它忘掉}
+        en: {heading: "Exercise 2: Ask it to remember one small thing, then to forget it", anchor: exercise-2-ask-it-to-remember-one-small-thing-then-to-forget-it}
+        zh-Hans: {heading: "练习 2：请它记住一件小事，再请它忘掉", anchor: 练习-2请它记住一件小事再请它忘掉}
+      exercise-3:
+        zh-TW: {heading: "練習 3：用一張步驟卡，再看 Skill 長什麼樣子", anchor: 練習-3用一張步驟卡再看-skill-長什麼樣子}
+        en: {heading: "Exercise 3: Use a step card, then see what a Skill looks like", anchor: exercise-3-use-a-step-card-then-see-what-a-skill-looks-like}
+        zh-Hans: {heading: "练习 3：用一张步骤卡，再看 Skill 长什么样子", anchor: 练习-3用一张步骤卡再看-skill-长什么样子}
+      resources:
+        zh-TW: {heading: "🎯 精選資源", anchor: -精選資源}
+        en: {heading: "🎯 Curated Resources", anchor: -curated-resources}
+        zh-Hans: {heading: "🎯 精选资源", anchor: -精选资源}
+      completion:
+        zh-TW: {heading: "✅ 自我檢查", anchor: -自我檢查}
+        en: {heading: "✅ Self-check", anchor: -self-check}
+        zh-Hans: {heading: "✅ 自我检查", anchor: -自我检查}
+      next-track:
+        zh-TW: {heading: "接下來走哪一條？", anchor: 接下來走哪一條}
+        en: {heading: "Which Track Is Next?", anchor: which-track-is-next}
+        zh-Hans: {heading: "接下来走哪一条？", anchor: 接下来走哪一条}
+    core_terms:
+      section_id: core-terms
+      first_exercise_section_id: exercise-1
+      min_definition_chars: 20
+      terms:
+        - id: tool
+          zh-TW: {term: "Tool", label: "工具（Tool）"}
+          en: {term: "Tool", label: "Tool"}
+          zh-Hans: {term: "Tool", label: "工具（Tool）"}
+        - id: connector
+          zh-TW: {term: "Connector", label: "連接器（App／Connector）"}
+          en: {term: "Connector", label: "Connector"}
+          zh-Hans: {term: "Connector", label: "连接器（App／Connector）"}
+        - id: mcp
+          zh-TW: {term: "MCP", label: "MCP（Model Context Protocol，模型上下文協定）"}
+          en: {term: "MCP", label: "MCP (Model Context Protocol)"}
+          zh-Hans: {term: "MCP", label: "MCP（Model Context Protocol，模型上下文协议）"}
+        - id: memory
+          zh-TW: {term: "Memory", label: "記憶（Memory）"}
+          en: {term: "Memory", label: "Memory"}
+          zh-Hans: {term: "Memory", label: "记忆（Memory）"}
+        - id: rules
+          zh-TW: {term: "Rules", label: "規則（Rules）"}
+          en: {term: "Rules", label: "Rules"}
+          zh-Hans: {term: "Rules", label: "规则（Rules）"}
+        - id: skill
+          zh-TW: {term: "Skill", label: "技能（Skill）"}
+          en: {term: "Skill", label: "Skill"}
+          zh-Hans: {term: "Skill", label: "技能（Skill）"}
+        - id: approval
+          zh-TW: {term: "Approval", label: "核准（Approval）"}
+          en: {term: "Approval", label: "Approval"}
+          zh-Hans: {term: "Approval", label: "批准（Approval）"}
+        - id: schedule
+          zh-TW: {term: "Schedule", label: "排程（Schedule）"}
+          en: {term: "Schedule", label: "Schedule"}
+          zh-Hans: {term: "Schedule", label: "定时任务（Schedule）"}
+        - id: workflow
+          zh-TW: {term: "Workflow", label: "工作流程（Workflow）"}
+          en: {term: "Workflow", label: "Workflow"}
+          zh-Hans: {term: "Workflow", label: "工作流程（Workflow）"}
+    visible_section_minimums:
+      required-reading: {min_links: 2}
+      resources: {min_links: 3, min_ratings: 3}
+    resource_group_rowspans: [2, 1]
+    parity:
+      ordered_external_urls: true
+      resource_url_ratings: true
+
   - id: stage-03
     canonical: stages/03-tool-use-and-hello-agent.md
     mirrors:
@@ -878,7 +983,7 @@ pages:
       en: 13722
       zh-Hans: 9023
     max_open_details: 0
-    required_details_count: 12
+    required_details_count: 13
     visible_section_order:
       - learning-goals
       - entry-conditions
@@ -1074,15 +1179,9 @@ pages:
           heading: "🎯 精选 Projects"
           anchor: -精选-projects
       completion:
-        zh-TW:
-          heading: "✅ 進 C2 前的自我檢查"
-          anchor: -進-c2-前的自我檢查
-        en:
-          heading: "✅ Self-Check Before Stage 4"
-          anchor: -self-check-before-stage-4
-        zh-Hans:
-          heading: "✅ 进 Stage 4 前的自我检查"
-          anchor: -进-stage-4-前的自我检查
+        zh-TW: {heading: "✅ 進 C2 前的自我檢查", anchor: -進-c2-前的自我檢查}
+        en: {heading: "✅ Self-Check Before C2", anchor: -self-check-before-c2}
+        zh-Hans: {heading: "✅ 进 C2 前的自我检查", anchor: -进-c2-前的自我检查}
     visible_section_minimums:
       required-reading: {min_links: 3}
       projects: {min_links: 21, min_ratings: 21}
@@ -1368,15 +1467,9 @@ pages:
           heading: "🎯 精选 Projects"
           anchor: -精选-projects
       completion:
-        zh-TW:
-          heading: "✅ 進 C3 前的自我檢查"
-          anchor: -進-c3-前的自我檢查
-        en:
-          heading: "✅ Self-Check Before Stage 5"
-          anchor: -self-check-before-stage-5
-        zh-Hans:
-          heading: "✅ 进 Stage 5 前的自我检查"
-          anchor: -进-stage-5-前的自我检查
+        zh-TW: {heading: "✅ 往下走之前的自我檢查", anchor: -往下走之前的自我檢查}
+        en: {heading: "✅ Self-Check Before You Move On", anchor: -self-check-before-you-move-on}
+        zh-Hans: {heading: "✅ 往下走之前的自我检查", anchor: -往下走之前的自我检查}
     visible_section_minimums:
       required-reading: {min_links: 5}
       projects: {min_links: 19, min_ratings: 19}
@@ -1419,6 +1512,116 @@ pages:
           zh-Hans: {term: Human-in-the-loop, label: "Human-in-the-loop（HITL，人在循环中）"}
     resource_group_rowspans: [4, 6, 4, 3, 2]
 
+  - id: track-b-c-shared
+    canonical: stages/harness-and-loop.md
+    mirrors:
+      en: stages/harness-and-loop.en.md
+      zh-Hans: stages/harness-and-loop.zh-Hans.md
+    max_visible_chars:
+      zh-TW: 4000
+      en: 8200
+      zh-Hans: 4100
+    max_open_details: 0
+    required_details_count: 5
+    visible_section_order:
+      - learning-goals
+      - entry-requirements
+      - core-terms
+      - required-reading
+      - hands-on
+      - boundaries
+      - harness
+      - loop
+      - side-by-side
+      - optional
+      - projects
+      - completion
+    required_visible_sections:
+      learning-goals:
+        zh-TW: {heading: "📌 學習目標", anchor: -學習目標}
+        en: {heading: "📌 Learning goals", anchor: -learning-goals}
+        zh-Hans: {heading: "📌 学习目标", anchor: -学习目标}
+      entry-requirements:
+        zh-TW: {heading: "🚪 進入條件", anchor: -進入條件}
+        en: {heading: "🚪 Entry requirements", anchor: -entry-requirements}
+        zh-Hans: {heading: "🚪 进入条件", anchor: -进入条件}
+      core-terms:
+        zh-TW: {heading: "🧩 先認識六個核心詞", anchor: -先認識六個核心詞}
+        en: {heading: "🧩 Six core terms first", anchor: -six-core-terms-first}
+        zh-Hans: {heading: "🧩 先认识六个核心词", anchor: -先认识六个核心词}
+      required-reading:
+        zh-TW: {heading: "📚 必修閱讀", anchor: -必修閱讀}
+        en: {heading: "📚 Required reading", anchor: -required-reading}
+        zh-Hans: {heading: "📚 必读", anchor: -必读}
+      hands-on:
+        zh-TW: {heading: "🛠 動手練習", anchor: -動手練習}
+        en: {heading: "🛠 Hands-on exercises", anchor: -hands-on-exercises}
+        zh-Hans: {heading: "🛠 动手练习", anchor: -动手练习}
+      boundaries:
+        zh-TW: {heading: "練習 1：設邊界，再試試擋不擋得住", anchor: 練習-1設邊界再試試擋不擋得住}
+        en: {heading: "Exercise 1: Set boundaries, then test whether they hold", anchor: exercise-1-set-boundaries-then-test-whether-they-hold}
+        zh-Hans: {heading: "练习 1：设边界，再试试挡不挡得住", anchor: 练习-1设边界再试试挡不挡得住}
+      harness:
+        zh-TW: {heading: "練習 2：調 Harness，加一道檢查", anchor: 練習-2調-harness加一道檢查}
+        en: {heading: "Exercise 2: Tune the harness by adding a check", anchor: exercise-2-tune-the-harness-by-adding-a-check}
+        zh-Hans: {heading: "练习 2：调 Harness，加一道检查", anchor: 练习-2调-harness加一道检查}
+      loop:
+        zh-TW: {heading: "練習 3：跑 Loop，試三次就停", anchor: 練習-3跑-loop試三次就停}
+        en: {heading: "Exercise 3: Run the loop and stop after three tries", anchor: exercise-3-run-the-loop-and-stop-after-three-tries}
+        zh-Hans: {heading: "练习 3：跑 Loop，试三次就停", anchor: 练习-3跑-loop试三次就停}
+      side-by-side:
+        zh-TW: {heading: "三件事放在一起看", anchor: 三件事放在一起看}
+        en: {heading: "All three side by side", anchor: all-three-side-by-side}
+        zh-Hans: {heading: "三件事放在一起看", anchor: 三件事放在一起看}
+      optional:
+        zh-TW: {heading: "選修：還要再加東西嗎？", anchor: 選修還要再加東西嗎}
+        en: {heading: "Optional: Should you add anything else?", anchor: optional-should-you-add-anything-else}
+        zh-Hans: {heading: "选修：还要再加东西吗？", anchor: 选修还要再加东西吗}
+      projects:
+        zh-TW: {heading: "🎯 精選 Projects", anchor: -精選-projects}
+        en: {heading: "🎯 Curated projects", anchor: -curated-projects}
+        zh-Hans: {heading: "🎯 精选 Projects", anchor: -精选-projects}
+      completion:
+        zh-TW: {heading: "✅ 往下走之前的自我檢查", anchor: -往下走之前的自我檢查}
+        en: {heading: "✅ Self-check before you move on", anchor: -self-check-before-you-move-on}
+        zh-Hans: {heading: "✅ 往下走之前的自我检查", anchor: -往下走之前的自我检查}
+    core_terms:
+      section_id: core-terms
+      first_exercise_section_id: boundaries
+      min_definition_chars: 20
+      terms:
+        - id: boundary
+          zh-TW: {term: "Boundary", label: "邊界（Boundary）"}
+          en: {term: "Boundary", label: "Boundary"}
+          zh-Hans: {term: "Boundary", label: "边界（Boundary）"}
+        - id: human-approval
+          zh-TW: {term: "Human Approval", label: "人工核准（Human Approval）"}
+          en: {term: "Human Approval", label: "Human Approval"}
+          zh-Hans: {term: "Human Approval", label: "人工批准（Human Approval）"}
+        - id: harness
+          zh-TW: {term: "Harness", label: "Harness（執行環境）"}
+          en: {term: "Harness", label: "Harness"}
+          zh-Hans: {term: "Harness", label: "Harness（执行环境）"}
+        - id: hook
+          zh-TW: {term: "Hook", label: "Hook（自動檢查點）"}
+          en: {term: "Hook", label: "Hook"}
+          zh-Hans: {term: "Hook", label: "Hook（自动检查点）"}
+        - id: agent-loop
+          zh-TW: {term: "Agent Loop", label: "Agent Loop（代理人迴圈）"}
+          en: {term: "Agent Loop", label: "Agent Loop"}
+          zh-Hans: {term: "Agent Loop", label: "Agent Loop（智能体循环）"}
+        - id: stop-condition
+          zh-TW: {term: "Stop Condition", label: "停止條件（Stop Condition）"}
+          en: {term: "Stop Condition", label: "Stop Condition"}
+          zh-Hans: {term: "Stop Condition", label: "停止条件（Stop Condition）"}
+    visible_section_minimums:
+      required-reading: {min_links: 2}
+      projects: {min_links: 2, min_ratings: 2}
+    resource_group_rowspans: [1, 1]
+    parity:
+      ordered_external_urls: true
+      resource_url_ratings: true
+
   - id: stage-05
     canonical: stages/05-claude-code-ecosystem.md
     mirrors:
@@ -1429,19 +1632,18 @@ pages:
       en: 17585
       zh-Hans: 10383
     max_open_details: 0
-    required_details_count: 14
+    required_details_count: 13
     visible_section_order:
       - learning-goals
+      - entry-requirements
       - core-terms
-      - component-table
-      - entry-paths
       - required-reading
       - hands-on
       - exercise-1
       - exercise-2
       - exercise-3
-      - exercise-4
-      - exercise-5
+      - completion
+      - reference
       - system-flow
       - section-5-1
       - section-5-2
@@ -1452,7 +1654,6 @@ pages:
       - section-5-7
       - section-5-8
       - projects
-      - completion
     forbidden_terms:
       zh-TW: [Task tool, Opus 4.8, A1-cli-agents-basics, ★]
       en: [Task tool, Opus 4.8, A1-cli-agents-basics, ★]
@@ -1477,50 +1678,46 @@ pages:
         zh-TW: {heading: "📌 學習目標", anchor: -學習目標}
         en: {heading: "📌 Learning goals", anchor: -learning-goals}
         zh-Hans: {heading: "📌 学习目标", anchor: -学习目标}
+      entry-requirements:
+        zh-TW: {heading: "🚪 進入條件", anchor: -進入條件}
+        en: {heading: "🚪 Entry requirements", anchor: -entry-requirements}
+        zh-Hans: {heading: "🚪 进入条件", anchor: -进入条件}
       core-terms:
-        zh-TW: {heading: "🧩 先認識核心詞", anchor: -先認識核心詞}
-        en: {heading: "🧩 Meet the core terms first", anchor: -meet-the-core-terms-first}
-        zh-Hans: {heading: "🧩 先认识核心术语", anchor: -先认识核心术语}
-      component-table:
-        zh-TW: {heading: "一張表先選對零件", anchor: 一張表先選對零件}
-        en: {heading: "Choose the right component with one table", anchor: choose-the-right-component-with-one-table}
-        zh-Hans: {heading: "一张表先选对组件", anchor: 一张表先选对组件}
-      entry-paths:
-        zh-TW: {heading: "🚪 進入條件與閱讀路線", anchor: -進入條件與閱讀路線}
-        en: {heading: "🚪 Entry requirements and reading paths", anchor: -entry-requirements-and-reading-paths}
-        zh-Hans: {heading: "🚪 进入条件与阅读路径", anchor: -进入条件与阅读路径}
+        zh-TW: {heading: "🧩 先認識三個核心詞", anchor: -先認識三個核心詞}
+        en: {heading: "🧩 Meet three core terms first", anchor: -meet-three-core-terms-first}
+        zh-Hans: {heading: "🧩 先认识三个核心词", anchor: -先认识三个核心词}
       required-reading:
         zh-TW: {heading: "📚 必修閱讀", anchor: -必修閱讀}
         en: {heading: "📚 Required reading", anchor: -required-reading}
-        zh-Hans: {heading: "📚 必修阅读", anchor: -必修阅读}
+        zh-Hans: {heading: "📚 必读", anchor: -必读}
       hands-on:
         zh-TW: {heading: "🛠 動手練習", anchor: -動手練習}
         en: {heading: "🛠 Hands-on exercises", anchor: -hands-on-exercises}
         zh-Hans: {heading: "🛠 动手练习", anchor: -动手练习}
       exercise-1:
-        zh-TW: {heading: "練習 1：寫一張最小專案守則", anchor: 練習-1寫一張最小專案守則}
-        en: {heading: "Exercise 1: Write a minimal project rulebook", anchor: exercise-1-write-a-minimal-project-rulebook}
-        zh-Hans: {heading: "练习 1：写一张最小项目守则", anchor: 练习-1写一张最小项目守则}
+        zh-TW: {heading: "練習 1：接上家人的食譜，只能讀", anchor: 練習-1接上家人的食譜只能讀}
+        en: {heading: "Exercise 1: Connect the family recipes, read-only", anchor: exercise-1-connect-the-family-recipes-read-only}
+        zh-Hans: {heading: "练习 1：接上家人的食谱，只能读", anchor: 练习-1接上家人的食谱只能读}
       exercise-2:
-        zh-TW: {heading: "練習 2：把重複流程做成 Skill", anchor: 練習-2把重複流程做成-skill}
-        en: {heading: "Exercise 2: Turn a repeated workflow into a Skill", anchor: exercise-2-turn-a-repeated-workflow-into-a-skill}
-        zh-Hans: {heading: "练习 2：把重复流程做成 Skill", anchor: 练习-2把重复流程做成-skill}
+        zh-TW: {heading: "練習 2：接任何工具前，先問五件事", anchor: 練習-2接任何工具前先問五件事}
+        en: {heading: "Exercise 2: Ask five questions before you connect any tool", anchor: exercise-2-ask-five-questions-before-you-connect-any-tool}
+        zh-Hans: {heading: "练习 2：接任何工具前，先问五件事", anchor: 练习-2接任何工具前先问五件事}
       exercise-3:
-        zh-TW: {heading: "練習 3：加一個只記錄、不阻擋的 Hook", anchor: 練習-3加一個只記錄不阻擋的-hook}
-        en: {heading: "Exercise 3: Add an observation-only, non-blocking Hook", anchor: exercise-3-add-an-observation-only-non-blocking-hook}
-        zh-Hans: {heading: "练习 3：添加一个只观察、不拦截的 Hook", anchor: 练习-3添加一个只观察不拦截的-hook}
-      exercise-4:
-        zh-TW: {heading: "練習 4：接一個受限 MCP server", anchor: 練習-4接一個受限-mcp-server}
-        en: {heading: "Exercise 4: Connect a restricted MCP server", anchor: exercise-4-connect-a-restricted-mcp-server}
-        zh-Hans: {heading: "练习 4：连接受限的 MCP server", anchor: 练习-4连接受限的-mcp-server}
-      exercise-5:
-        zh-TW: {heading: "練習 5：用一個 Subagent 做唯讀檢查", anchor: 練習-5用一個-subagent-做唯讀檢查}
-        en: {heading: "Exercise 5: Use a Subagent for a read-only check", anchor: exercise-5-use-a-subagent-for-a-read-only-check}
-        zh-Hans: {heading: "练习 5：用 Subagent 做只读检查", anchor: 练习-5用-subagent-做只读检查}
+        zh-TW: {heading: "練習 3：這件事，該用哪一種？", anchor: 練習-3這件事該用哪一種}
+        en: {heading: "Exercise 3: Which one fits this job?", anchor: exercise-3-which-one-fits-this-job}
+        zh-Hans: {heading: "练习 3：这件事，该用哪一种？", anchor: 练习-3这件事该用哪一种}
+      completion:
+        zh-TW: {heading: "✅ 往下走之前的自我檢查", anchor: -往下走之前的自我檢查}
+        en: {heading: "✅ Self-check before your next stop", anchor: -self-check-before-your-next-stop}
+        zh-Hans: {heading: "✅ 往下走之前的自我检查", anchor: -往下走之前的自我检查}
+      reference:
+        zh-TW: {heading: "📖 查閱：Claude Code 的零件，用到再看", anchor: -查閱claude-code-的零件用到再看}
+        en: {heading: "📖 Reference: the parts of Claude Code, for when you need them", anchor: -reference-the-parts-of-claude-code-for-when-you-need-them}
+        zh-Hans: {heading: "📖 查阅：Claude Code 的零件，用到再看", anchor: -查阅claude-code-的零件用到再看}
       system-flow:
         zh-TW: {heading: "先看 5.1–5.7 怎麼接在一起", anchor: 先看-5157-怎麼接在一起}
         en: {heading: "See how 5.1–5.7 fit together", anchor: see-how-5157-fit-together}
-        zh-Hans: {heading: "先看 5.1–5.7 怎样连在一起", anchor: 先看-5157-怎样连在一起}
+        zh-Hans: {heading: "先看 5.1–5.7 怎么接在一起", anchor: 先看-5157-怎么接在一起}
       section-5-1:
         zh-TW: {heading: "5.1 — Claude Code 基礎", anchor: 51--claude-code-基礎}
         en: {heading: "5.1 — Claude Code fundamentals", anchor: 51--claude-code-fundamentals}
@@ -1540,7 +1737,7 @@ pages:
       section-5-5:
         zh-TW: {heading: "5.5 — Subagents：把大段工作隔離出去", anchor: 55--subagents把大段工作隔離出去}
         en: {heading: "5.5 — Subagents: isolate the bulky work", anchor: 55--subagents-isolate-the-bulky-work}
-        zh-Hans: {heading: "5.5 — Subagents：隔离大段工作", anchor: 55--subagents隔离大段工作}
+        zh-Hans: {heading: "5.5 — Subagents：把大段工作隔离出去", anchor: 55--subagents把大段工作隔离出去}
       section-5-6:
         zh-TW: {heading: "5.6 — 平行工作與 Worktree", anchor: 56--平行工作與-worktree}
         en: {heading: "5.6 — Parallel work and Worktrees", anchor: 56--parallel-work-and-worktrees}
@@ -1548,7 +1745,7 @@ pages:
       section-5-7:
         zh-TW: {heading: "5.7 — Agent loop 解剖", anchor: 57--agent-loop-解剖}
         en: {heading: "5.7 — Dissecting the agent loop", anchor: 57--dissecting-the-agent-loop}
-        zh-Hans: {heading: "5.7 — 剖析 agent loop", anchor: 57--剖析-agent-loop}
+        zh-Hans: {heading: "5.7 — Agent loop 解剖", anchor: 57--agent-loop-解剖}
       section-5-8:
         zh-TW: {heading: "5.8 — Claude Agent SDK（選修）", anchor: 58--claude-agent-sdk選修}
         en: {heading: "5.8 — Claude Agent SDK (optional)", anchor: 58--claude-agent-sdk-optional}
@@ -1557,54 +1754,26 @@ pages:
         zh-TW: {heading: "🎯 精選 Projects 與學習資源", anchor: -精選-projects-與學習資源}
         en: {heading: "🎯 Curated projects and learning resources", anchor: -curated-projects-and-learning-resources}
         zh-Hans: {heading: "🎯 精选项目与学习资源", anchor: -精选项目与学习资源}
-      completion:
-        zh-TW: {heading: "✅ 進入下一站前的自我檢查", anchor: -進入下一站前的自我檢查}
-        en: {heading: "✅ Self-check before your next stop", anchor: -self-check-before-your-next-stop}
-        zh-Hans: {heading: "✅ 进入下一站前的自我检查", anchor: -进入下一站前的自我检查}
     visible_section_minimums:
-      required-reading: {min_links: 12}
+      required-reading: {min_links: 2}
       projects: {min_links: 35, min_ratings: 35}
     core_terms:
       section_id: core-terms
       first_exercise_section_id: exercise-1
       min_definition_chars: 20
       terms:
-        - id: claude-code
-          zh-TW: {term: Claude Code, label: Claude Code}
-          en: {term: Claude Code, label: Claude Code}
-          zh-Hans: {term: Claude Code, label: Claude Code}
-        - id: claude-md
-          zh-TW: {term: CLAUDE.md, label: CLAUDE.md}
-          en: {term: CLAUDE.md, label: CLAUDE.md}
-          zh-Hans: {term: CLAUDE.md, label: CLAUDE.md}
-        - id: skill
-          zh-TW: {term: Skill, label: "Skill（SKILL.md）"}
-          en: {term: Skill, label: "Skill (SKILL.md)"}
-          zh-Hans: {term: Skill, label: "Skill（SKILL.md）"}
         - id: mcp
-          zh-TW: {term: MCP, label: "MCP（Model Context Protocol）"}
-          en: {term: MCP, label: "MCP (Model Context Protocol)"}
-          zh-Hans: {term: MCP, label: "MCP（Model Context Protocol）"}
-        - id: hook
-          zh-TW: {term: Hook, label: Hook}
-          en: {term: Hook, label: Hook}
-          zh-Hans: {term: Hook, label: Hook}
-        - id: plugin
-          zh-TW: {term: Plugin, label: "Plugin 與 Marketplace"}
-          en: {term: Plugin, label: "Plugin and Marketplace"}
-          zh-Hans: {term: Plugin, label: "Plugin 与 Marketplace"}
-        - id: subagent
-          zh-TW: {term: Subagent, label: Subagent}
-          en: {term: Subagent, label: Subagent}
-          zh-Hans: {term: Subagent, label: Subagent}
-        - id: worktree
-          zh-TW: {term: Worktree, label: Worktree}
-          en: {term: Worktree, label: Worktree}
-          zh-Hans: {term: Worktree, label: Worktree}
-        - id: agent-sdk
-          zh-TW: {term: Claude Agent SDK, label: Claude Agent SDK}
-          en: {term: Claude Agent SDK, label: Claude Agent SDK}
-          zh-Hans: {term: Claude Agent SDK, label: Claude Agent SDK}
+          zh-TW: {term: "MCP", label: "模型上下文協定（Model Context Protocol，MCP）"}
+          en: {term: "MCP", label: "Model Context Protocol (MCP)"}
+          zh-Hans: {term: "MCP", label: "模型上下文协议（Model Context Protocol，MCP）"}
+        - id: mcp-server
+          zh-TW: {term: "MCP Server", label: "MCP 伺服器（MCP Server）"}
+          en: {term: "MCP server", label: "MCP server"}
+          zh-Hans: {term: "MCP Server", label: "MCP 服务器（MCP Server）"}
+        - id: connector
+          zh-TW: {term: "Connector", label: "連接器（Connector）"}
+          en: {term: "Connector", label: "Connector"}
+          zh-Hans: {term: "Connector", label: "连接器（Connector）"}
     resource_group_rowspans: [4, 8, 8, 7, 4, 4]
 
   - id: stage-06
@@ -1704,9 +1873,9 @@ pages:
         en: {heading: "🎯 Curated projects and learning resources", anchor: -curated-projects-and-learning-resources}
         zh-Hans: {heading: "🎯 精选项目与学习资源", anchor: -精选项目与学习资源}
       completion:
-        zh-TW: {heading: "✅ 進入 C4 前的自我檢查", anchor: -進入-c4-前的自我檢查}
-        en: {heading: "✅ Self-check before Stage 7", anchor: -self-check-before-stage-7}
-        zh-Hans: {heading: "✅ 进入 Stage 7 前的自我检查", anchor: -进入-stage-7-前的自我检查}
+        zh-TW: {heading: "✅ 進 C3 前的自我檢查", anchor: -進-c3-前的自我檢查}
+        en: {heading: "✅ Self-check before C3", anchor: -self-check-before-c3}
+        zh-Hans: {heading: "✅ 进 C3 前的自我检查", anchor: -进-c3-前的自我检查}
     visible_section_minimums:
       required-reading: {min_links: 4}
       projects: {min_links: 9, min_ratings: 9}
@@ -2062,8 +2231,8 @@ pages:
         zh-Hans: {heading: "🎯 精选 Projects（范本 / SDK / 工具 collection）", anchor: -精选-projects范本--sdk--工具-collection}
       completion:
         zh-TW: {heading: "✅ C4 之後的自我檢查", anchor: -c4-之後的自我檢查}
-        en: {heading: "✅ Self-Check After Stage 7", anchor: -self-check-after-stage-7}
-        zh-Hans: {heading: "✅ Stage 7 之后的自我检查", anchor: -stage-7-之后的自我检查}
+        en: {heading: "✅ Self-Check After C4", anchor: -self-check-after-c4}
+        zh-Hans: {heading: "✅ C4 之后的自我检查", anchor: -c4-之后的自我检查}
     visible_section_minimums:
       required-reading: {min_links: 6}
       projects: {min_links: 24, min_ratings: 24}
@@ -2397,137 +2566,185 @@ pages:
       en: 7170
       zh-Hans: 4534
     max_open_details: 0
-    visible_section_order: [learning-goals, core-terms, required-reading, hands-on, projects, completion]
+    visible_section_order: [learning-goals, core-terms, required-reading, hands-on, exercise-1, exercise-2, projects, completion]
     required_visible_sections:
       learning-goals:
-        zh-TW:
-          heading: "📌 學習目標"
-          anchor: -學習目標
-        en:
-          heading: "📌 Learning Goals"
-          anchor: -learning-goals
-        zh-Hans:
-          heading: "📌 学习目标"
-          anchor: -学习目标
+        zh-TW: {heading: "📌 學習目標", anchor: -學習目標}
+        en: {heading: "📌 Learning Goals", anchor: -learning-goals}
+        zh-Hans: {heading: "📌 学习目标", anchor: -学习目标}
       core-terms:
-        zh-TW:
-          heading: "🧩 先認識五個核心詞"
-          anchor: -先認識五個核心詞
-        en:
-          heading: "🧩 Five Core Terms First"
-          anchor: -five-core-terms-first
-        zh-Hans:
-          heading: "🧩 先认识五个核心词"
-          anchor: -先认识五个核心词
+        zh-TW: {heading: "🧩 先認識五個核心詞", anchor: -先認識五個核心詞}
+        en: {heading: "🧩 Five Core Terms First", anchor: -five-core-terms-first}
+        zh-Hans: {heading: "🧩 先认识五个核心词", anchor: -先认识五个核心词}
       required-reading:
-        zh-TW:
-          heading: "📚 必修閱讀"
-          anchor: -必修閱讀
-        en:
-          heading: "📚 Required Reading"
-          anchor: -required-reading
-        zh-Hans:
-          heading: "📚 必读"
-          anchor: -必读
+        zh-TW: {heading: "📚 必修閱讀", anchor: -必修閱讀}
+        en: {heading: "📚 Required Reading", anchor: -required-reading}
+        zh-Hans: {heading: "📚 必读", anchor: -必读}
       hands-on:
-        zh-TW:
-          heading: "🛠 動手練習"
-          anchor: -動手練習
-        en:
-          heading: "🛠 Hands-on Exercises"
-          anchor: -hands-on-exercises
-        zh-Hans:
-          heading: "🛠 动手练习"
-          anchor: -动手练习
+        zh-TW: {heading: "🛠 動手練習", anchor: -動手練習}
+        en: {heading: "🛠 Hands-on Exercises", anchor: -hands-on-exercises}
+        zh-Hans: {heading: "🛠 动手练习", anchor: -动手练习}
+      exercise-1:
+        zh-TW: {heading: "練習 1：先看，不改", anchor: 練習-1先看不改}
+        en: {heading: "Exercise 1: Look, don’t edit", anchor: exercise-1-look-dont-edit}
+        zh-Hans: {heading: "练习 1：先看，不改", anchor: 练习-1先看不改}
+      exercise-2:
+        zh-TW: {heading: "練習 2：改一行，再還原", anchor: 練習-2改一行再還原}
+        en: {heading: "Exercise 2: Change one line, then undo it", anchor: exercise-2-change-one-line-then-undo-it}
+        zh-Hans: {heading: "练习 2：改一行，再还原", anchor: 练习-2改一行再还原}
       projects:
-        zh-TW:
-          heading: "🎯 精選 Projects"
-          anchor: -精選-projects
-        en:
-          heading: "🎯 Curated Projects"
-          anchor: -curated-projects
-        zh-Hans:
-          heading: "🎯 精选 Projects"
-          anchor: -精选-projects
-      cli-1:
-        zh-TW:
-          heading: "動手練習 CLI-1：改一行，再還原副本"
-          anchor: 動手練習-cli-1改一行再還原副本
-        en:
-          heading: "Hands-on CLI-1: Edit one line and restore the copy"
-          anchor: hands-on-cli-1-edit-one-line-and-restore-the-copy
-        zh-Hans:
-          heading: "动手练习 CLI-1：改一行，再还原副本"
-          anchor: 动手练习-cli-1改一行再还原副本
-      cli-2:
-        zh-TW:
-          heading: "CLI-2：下次還要提醒它別猜時間嗎？"
-          anchor: cli-2下次還要提醒它別猜時間嗎
-        en:
-          heading: "CLI-2: Will I have to repeat the rule next time?"
-          anchor: cli-2-will-i-have-to-repeat-the-rule-next-time
-        zh-Hans:
-          heading: "CLI-2：下次还要提醒它别猜时间吗？"
-          anchor: cli-2下次还要提醒它别猜时间吗
-      cli-3:
-        zh-TW:
-          heading: "CLI-3：換個助手，它也會先問我嗎？"
-          anchor: cli-3換個助手它也會先問我嗎
-        en:
-          heading: "CLI-3: Will a different assistant ask me before editing?"
-          anchor: cli-3-will-a-different-assistant-ask-me-before-editing
-        zh-Hans:
-          heading: "CLI-3：换个助手，它也会先问我吗？"
-          anchor: cli-3换个助手它也会先问我吗
-      cli-4:
-        zh-TW:
-          heading: "CLI-4：登入了，怎麼還是不能改檔？"
-          anchor: cli-4登入了怎麼還是不能改檔
-        en:
-          heading: "CLI-4: I’m signed in. Why can’t I edit the file?"
-          anchor: cli-4-im-signed-in-why-cant-i-edit-the-file
-        zh-Hans:
-          heading: "CLI-4：登录了，怎么还是不能修改文件？"
-          anchor: cli-4登录了怎么还是不能修改文件
+        zh-TW: {heading: "🎯 精選 Projects", anchor: -精選-projects}
+        en: {heading: "🎯 Curated Projects", anchor: -curated-projects}
+        zh-Hans: {heading: "🎯 精选 Projects", anchor: -精选-projects}
       completion:
-        zh-TW:
-          heading: "✅ 進 B3 前的自我檢查"
-          anchor: -進-b3-前的自我檢查
-        en:
-          heading: "✅ Self-check before A2"
-          anchor: -self-check-before-a2
-        zh-Hans:
-          heading: "✅ 进 A2 前的自我检查"
-          anchor: -进-a2-前的自我检查
+        zh-TW: {heading: "✅ 進 B2 前的自我檢查", anchor: -進-b2-前的自我檢查}
+        en: {heading: "✅ Self-check before B2", anchor: -self-check-before-b2}
+        zh-Hans: {heading: "✅ 进 B2 前的自我检查", anchor: -进-b2-前的自我检查}
     core_terms:
       section_id: core-terms
-      first_exercise_section_id: cli-1
+      first_exercise_section_id: exercise-1
       min_definition_chars: 20
       terms:
         - id: coding-agent
-          zh-TW: {term: Coding agent, label: "Coding agent（程式開發代理人）"}
-          en: {term: Coding agent, label: "Coding agent"}
-          zh-Hans: {term: Coding agent, label: "Coding agent（编程智能体）"}
-        - id: llm
-          zh-TW: {term: LLM, label: "大型語言模型（Large Language Model，LLM）"}
-          en: {term: LLM, label: "LLM (Large Language Model)"}
-          zh-Hans: {term: LLM, label: "大型语言模型（Large Language Model，LLM）"}
-        - id: provider-api
-          zh-TW: {term: Provider API, label: "Provider API"}
-          en: {term: Provider API, label: "Provider API"}
-          zh-Hans: {term: Provider API, label: "Provider API"}
-        - id: router
-          zh-TW: {term: Router, label: "Router（路由器）"}
-          en: {term: Router, label: "Router"}
-          zh-Hans: {term: Router, label: "Router（路由器）"}
-        - id: local-runtime
-          zh-TW: {term: Local runtime, label: "Local runtime（本機模型引擎）"}
-          en: {term: Local runtime, label: "Local runtime (local model engine)"}
-          zh-Hans: {term: Local runtime, label: "Local runtime（本地模型引擎）"}
+          zh-TW: {term: "Coding agent", label: "Coding agent（程式開發助手）"}
+          en: {term: "Coding agent", label: "Coding agent"}
+          zh-Hans: {term: "Coding agent", label: "Coding agent（程序开发助手）"}
+        - id: workspace
+          zh-TW: {term: "Workspace", label: "工作資料夾（Workspace）"}
+          en: {term: "Workspace", label: "Workspace"}
+          zh-Hans: {term: "Workspace", label: "工作文件夹（Workspace）"}
+        - id: read-only
+          zh-TW: {term: "Read-only", label: "唯讀（Read-only）"}
+          en: {term: "Read-only", label: "Read-only"}
+          zh-Hans: {term: "Read-only", label: "只读（Read-only）"}
+        - id: diff
+          zh-TW: {term: "Diff", label: "差異（Diff）"}
+          en: {term: "Diff", label: "Diff"}
+          zh-Hans: {term: "Diff", label: "差异（Diff）"}
+        - id: restore
+          zh-TW: {term: "Restore", label: "還原（Restore）"}
+          en: {term: "Restore", label: "Restore"}
+          zh-Hans: {term: "Restore", label: "还原（Restore）"}
     visible_section_minimums:
-      required-reading: {min_links: 13}
+      required-reading: {min_links: 9}
       projects: {min_links: 11, min_ratings: 11}
     resource_group_rowspans: [4, 5, 2]
+    parity:
+      ordered_external_urls: true
+      resource_url_ratings: true
+
+  - id: track-b2
+    canonical: tracks/cli/code-and-test.md
+    mirrors:
+      en: tracks/cli/code-and-test.en.md
+      zh-Hans: tracks/cli/code-and-test.zh-Hans.md
+    max_visible_chars:
+      zh-TW: 3150
+      en: 6400
+      zh-Hans: 3250
+    max_open_details: 0
+    required_details_count: 2
+    visible_section_order:
+      - learning-goals
+      - entry-requirements
+      - core-terms
+      - required-reading
+      - hands-on
+      - exercise-1
+      - exercise-2
+      - exercise-3
+      - exercise-4
+      - exercise-5
+      - exercise-6
+      - stuck
+      - projects
+      - completion
+    required_visible_sections:
+      learning-goals:
+        zh-TW: {heading: "📌 學習目標", anchor: -學習目標}
+        en: {heading: "📌 Learning Goals", anchor: -learning-goals}
+        zh-Hans: {heading: "📌 学习目标", anchor: -学习目标}
+      entry-requirements:
+        zh-TW: {heading: "🚪 進入條件", anchor: -進入條件}
+        en: {heading: "🚪 Entry Conditions", anchor: -entry-conditions}
+        zh-Hans: {heading: "🚪 进入条件", anchor: -进入条件}
+      core-terms:
+        zh-TW: {heading: "🧩 先認識五個核心詞", anchor: -先認識五個核心詞}
+        en: {heading: "🧩 Five Core Terms First", anchor: -five-core-terms-first}
+        zh-Hans: {heading: "🧩 先认识五个核心词", anchor: -先认识五个核心词}
+      required-reading:
+        zh-TW: {heading: "📚 必修閱讀", anchor: -必修閱讀}
+        en: {heading: "📚 Required Reading", anchor: -required-reading}
+        zh-Hans: {heading: "📚 必读", anchor: -必读}
+      hands-on:
+        zh-TW: {heading: "🛠 動手練習", anchor: -動手練習}
+        en: {heading: "🛠 Hands-on Exercises", anchor: -hands-on-exercises}
+        zh-Hans: {heading: "🛠 动手练习", anchor: -动手练习}
+      exercise-1:
+        zh-TW: {heading: "練習 1：先存檔，再動手", anchor: 練習-1先存檔再動手}
+        en: {heading: "Exercise 1: Save first, then edit", anchor: exercise-1-save-first-then-edit}
+        zh-Hans: {heading: "练习 1：先保存，再动手", anchor: 练习-1先保存再动手}
+      exercise-2:
+        zh-TW: {heading: "練習 2：跑測試，看見紅燈", anchor: 練習-2跑測試看見紅燈}
+        en: {heading: "Exercise 2: Run the tests and see a red light", anchor: exercise-2-run-the-tests-and-see-a-red-light}
+        zh-Hans: {heading: "练习 2：跑测试，看见红灯", anchor: 练习-2跑测试看见红灯}
+      exercise-3:
+        zh-TW: {heading: "練習 3：先問原因，還不要改", anchor: 練習-3先問原因還不要改}
+        en: {heading: "Exercise 3: Ask for the cause first, and don’t change anything yet", anchor: exercise-3-ask-for-the-cause-first-and-dont-change-anything-yet}
+        zh-Hans: {heading: "练习 3：先问原因，还不要改", anchor: 练习-3先问原因还不要改}
+      exercise-4:
+        zh-TW: {heading: "練習 4：讓它修", anchor: 練習-4讓它修}
+        en: {heading: "Exercise 4: Let it fix the program", anchor: exercise-4-let-it-fix-the-program}
+        zh-Hans: {heading: "练习 4：让它修", anchor: 练习-4让它修}
+      exercise-5:
+        zh-TW: {heading: "練習 5：自己驗收四件事", anchor: 練習-5自己驗收四件事}
+        en: {heading: "Exercise 5: Check four things yourself", anchor: exercise-5-check-four-things-yourself}
+        zh-Hans: {heading: "练习 5：自己验收四件事", anchor: 练习-5自己验收四件事}
+      exercise-6:
+        zh-TW: {heading: "練習 6：換一種食材，再還原", anchor: 練習-6換一種食材再還原}
+        en: {heading: "Exercise 6: Try another food, then undo it", anchor: exercise-6-try-another-food-then-undo-it}
+        zh-Hans: {heading: "练习 6：换一种食材，再还原", anchor: 练习-6换一种食材再还原}
+      stuck:
+        zh-TW: {heading: "卡住了？先看是哪一種", anchor: 卡住了先看是哪一種}
+        en: {heading: "Stuck? See which kind of problem it is", anchor: stuck-see-which-kind-of-problem-it-is}
+        zh-Hans: {heading: "卡住了？先看是哪一种", anchor: 卡住了先看是哪一种}
+      projects:
+        zh-TW: {heading: "🎯 精選 Projects", anchor: -精選-projects}
+        en: {heading: "🎯 Curated Projects", anchor: -curated-projects}
+        zh-Hans: {heading: "🎯 精选 Projects", anchor: -精选-projects}
+      completion:
+        zh-TW: {heading: "✅ 進 B3 前的自我檢查", anchor: -進-b3-前的自我檢查}
+        en: {heading: "✅ Self-check before B3", anchor: -self-check-before-b3}
+        zh-Hans: {heading: "✅ 进 B3 前的自我检查", anchor: -进-b3-前的自我检查}
+    core_terms:
+      section_id: core-terms
+      first_exercise_section_id: exercise-1
+      min_definition_chars: 20
+      terms:
+        - id: bug
+          zh-TW: {term: "Bug", label: "Bug（程式錯誤）"}
+          en: {term: "Bug", label: "Bug"}
+          zh-Hans: {term: "Bug", label: "Bug（程序错误）"}
+        - id: test
+          zh-TW: {term: "Test", label: "測試（Test）"}
+          en: {term: "Test", label: "Test"}
+          zh-Hans: {term: "Test", label: "测试（Test）"}
+        - id: fail-pass
+          zh-TW: {term: "Fail／Pass", label: "紅燈、綠燈（Fail／Pass）"}
+          en: {term: "Red light, green light", label: "Red light, green light (fail/pass)"}
+          zh-Hans: {term: "Fail／Pass", label: "红灯、绿灯（Fail／Pass）"}
+        - id: git
+          zh-TW: {term: "Git", label: "Git（版本管理）"}
+          en: {term: "Git", label: "Git (version control)"}
+          zh-Hans: {term: "Git", label: "Git（版本管理）"}
+        - id: commit
+          zh-TW: {term: "Commit", label: "Commit（提交）"}
+          en: {term: "Commit", label: "Commit"}
+          zh-Hans: {term: "Commit", label: "Commit（提交）"}
+    visible_section_minimums:
+      required-reading: {min_links: 2}
+      projects: {min_links: 2, min_ratings: 2}
+    resource_group_rowspans: [1, 1]
     parity:
       ordered_external_urls: true
       resource_url_ratings: true
@@ -2542,125 +2759,61 @@ pages:
       en: 9638
       zh-Hans: 5637
     max_open_details: 0
-    visible_section_order: [learning-goals, core-terms, required-reading, hands-on, projects, completion]
+    visible_section_order: [learning-goals, core-terms, required-reading, hands-on, exercise-1, exercise-2, exercise-3, projects, completion]
     required_visible_sections:
       learning-goals:
-        zh-TW:
-          heading: "📌 學習目標"
-          anchor: -學習目標
-        en:
-          heading: "📌 Learning Goals"
-          anchor: -learning-goals
-        zh-Hans:
-          heading: "📌 学习目标"
-          anchor: -学习目标
+        zh-TW: {heading: "📌 學習目標", anchor: -學習目標}
+        en: {heading: "📌 Learning Goals", anchor: -learning-goals}
+        zh-Hans: {heading: "📌 学习目标", anchor: -学习目标}
       core-terms:
-        zh-TW:
-          heading: "🧩 先認識三個核心詞"
-          anchor: -先認識三個核心詞
-        en:
-          heading: "🧩 Three Core Terms First"
-          anchor: -three-core-terms-first
-        zh-Hans:
-          heading: "🧩 先认识三个核心词"
-          anchor: -先认识三个核心词
+        zh-TW: {heading: "🧩 先認識三個核心詞", anchor: -先認識三個核心詞}
+        en: {heading: "🧩 Three Core Terms First", anchor: -three-core-terms-first}
+        zh-Hans: {heading: "🧩 先认识三个核心词", anchor: -先认识三个核心词}
       required-reading:
-        zh-TW:
-          heading: "📚 必修閱讀"
-          anchor: -必修閱讀
-        en:
-          heading: "📚 Required Reading"
-          anchor: -required-reading
-        zh-Hans:
-          heading: "📚 必读"
-          anchor: -必读
+        zh-TW: {heading: "📚 必修閱讀", anchor: -必修閱讀}
+        en: {heading: "📚 Required Reading", anchor: -required-reading}
+        zh-Hans: {heading: "📚 必读", anchor: -必读}
       hands-on:
-        zh-TW:
-          heading: "🛠 動手練習"
-          anchor: -動手練習
-        en:
-          heading: "🛠 Hands-on Exercises"
-          anchor: -hands-on-exercises
-        zh-Hans:
-          heading: "🛠 动手练习"
-          anchor: -动手练习
+        zh-TW: {heading: "🛠 動手練習", anchor: -動手練習}
+        en: {heading: "🛠 Hands-on Exercises", anchor: -hands-on-exercises}
+        zh-Hans: {heading: "🛠 动手练习", anchor: -动手练习}
+      exercise-1:
+        zh-TW: {heading: "練習 1：存一份規則，開新對話試試", anchor: 練習-1存一份規則開新對話試試}
+        en: {heading: "Exercise 1: Save the rules, then try a new chat", anchor: exercise-1-save-the-rules-then-try-a-new-chat}
+        zh-Hans: {heading: "练习 1：存一份规则，开新对话试试", anchor: 练习-1存一份规则开新对话试试}
+      exercise-2:
+        zh-TW: {heading: "練習 2：把「分享前檢查」做成 Skill", anchor: 練習-2把分享前檢查做成-skill}
+        en: {heading: "Exercise 2: Turn “check before sharing” into a Skill", anchor: exercise-2-turn-check-before-sharing-into-a-skill}
+        zh-Hans: {heading: "练习 2：把“分享前检查”做成 Skill", anchor: 练习-2把分享前检查做成-skill}
+      exercise-3:
+        zh-TW: {heading: "練習 3：換一個助手，做法帶著走", anchor: 練習-3換一個助手做法帶著走}
+        en: {heading: "Exercise 3: Switch assistants, keep your way of working", anchor: exercise-3-switch-assistants-keep-your-way-of-working}
+        zh-Hans: {heading: "练习 3：换一个助手，做法带着走", anchor: 练习-3换一个助手做法带着走}
       projects:
-        zh-TW:
-          heading: "🎯 精選 Projects"
-          anchor: -精選-projects
-        en:
-          heading: "🎯 Curated Projects"
-          anchor: -curated-projects
-        zh-Hans:
-          heading: "🎯 精选 Projects"
-          anchor: -精选-projects
-      cli-5:
-        zh-TW:
-          heading: "CLI-5：整理兩則通知"
-          anchor: cli-5整理兩則通知
-        en:
-          heading: "CLI-5: Two notices"
-          anchor: cli-5-two-notices
-        zh-Hans:
-          heading: "CLI-5：整理两则通知"
-          anchor: cli-5整理两则通知
-      cli-6:
-        zh-TW:
-          heading: "動手練習 CLI-6：用 Skill 檢查講義連結"
-          anchor: 動手練習-cli-6用-skill-檢查講義連結
-        en:
-          heading: "Hands-on exercise CLI-6: Check a handout link with a Skill"
-          anchor: hands-on-exercise-cli-6-check-a-handout-link-with-a-skill
-        zh-Hans:
-          heading: "动手练习 CLI-6：用 Skill 检查讲义链接"
-          anchor: 动手练习-cli-6用-skill-检查讲义链接
-      cli-7:
-        zh-TW:
-          heading: "動手練習 CLI-7：把大任務切成看得見的小步驟"
-          anchor: 動手練習-cli-7把大任務切成看得見的小步驟
-        en:
-          heading: "Hands-on exercise CLI-7: Break a large task into visible small steps"
-          anchor: hands-on-exercise-cli-7-break-a-large-task-into-visible-small-steps
-        zh-Hans:
-          heading: "动手练习 CLI-7：把大任务拆成看得见的小步骤"
-          anchor: 动手练习-cli-7把大任务拆成看得见的小步骤
-      cli-8:
-        zh-TW:
-          heading: "動手練習 CLI-8：做一張 portable prompt 對照卡"
-          anchor: 動手練習-cli-8做一張-portable-prompt-對照卡
-        en:
-          heading: "Hands-on exercise CLI-8: Make a portable prompt comparison card"
-          anchor: hands-on-exercise-cli-8-make-a-portable-prompt-comparison-card
-        zh-Hans:
-          heading: "动手练习 CLI-8：做一张 portable prompt 对照卡"
-          anchor: 动手练习-cli-8做一张-portable-prompt-对照卡
+        zh-TW: {heading: "🎯 精選 Projects", anchor: -精選-projects}
+        en: {heading: "🎯 Curated Projects", anchor: -curated-projects}
+        zh-Hans: {heading: "🎯 精选 Projects", anchor: -精选-projects}
       completion:
-        zh-TW:
-          heading: "✅ 進 B4 前的自我檢查"
-          anchor: -進-b4-前的自我檢查
-        en:
-          heading: "✅ Self-check before Stage 5"
-          anchor: -self-check-before-stage-5
-        zh-Hans:
-          heading: "✅ 进入 Stage 5 前的自我检查"
-          anchor: -进入-stage-5-前的自我检查
+        zh-TW: {heading: "✅ 進 B4 前的自我檢查", anchor: -進-b4-前的自我檢查}
+        en: {heading: "✅ Self-check before B4", anchor: -self-check-before-b4}
+        zh-Hans: {heading: "✅ 进 B4 前的自我检查", anchor: -进-b4-前的自我检查}
     core_terms:
       section_id: core-terms
-      first_exercise_section_id: cli-5
+      first_exercise_section_id: exercise-1
       min_definition_chars: 20
       terms:
         - id: one-off-prompt
-          zh-TW: {term: One-off prompt, label: "One-off prompt（單次提示）"}
-          en: {term: One-off prompt, label: "One-off prompt (single-task prompt)"}
-          zh-Hans: {term: One-off prompt, label: "One-off prompt（单次提示）"}
+          zh-TW: {term: "One-off Prompt", label: "單次提示（One-off Prompt）"}
+          en: {term: "One-off prompt", label: "One-off prompt"}
+          zh-Hans: {term: "One-off Prompt", label: "单次提示（One-off Prompt）"}
         - id: project-instructions
-          zh-TW: {term: Project instructions, label: "Project instructions（專案規則）"}
-          en: {term: Project instructions, label: "Project instructions (project rules)"}
-          zh-Hans: {term: Project instructions, label: "Project instructions（项目规则）"}
+          zh-TW: {term: "Project Instructions", label: "專案規則（Project Instructions）"}
+          en: {term: "Project instructions", label: "Project instructions"}
+          zh-Hans: {term: "Project Instructions", label: "项目规则（Project Instructions）"}
         - id: skill
-          zh-TW: {term: Skill, label: "Skill（操作卡）"}
-          en: {term: Skill, label: "Skill (reusable instruction card)"}
-          zh-Hans: {term: Skill, label: "Skill（操作卡）"}
+          zh-TW: {term: "Skill", label: "技能（Skill）"}
+          en: {term: "Skill", label: "Skill"}
+          zh-Hans: {term: "Skill", label: "技能（Skill）"}
     visible_section_minimums:
       required-reading: {min_links: 8}
       projects: {min_links: 16, min_ratings: 16}
@@ -2679,8 +2832,8 @@ pages:
       en: 11263
       zh-Hans: 7017
     max_open_details: 0
-    required_details_count: 6
-    visible_section_order: [learning-goals, core-terms, required-reading, hands-on, projects, completion]
+    required_details_count: 3
+    visible_section_order: [learning-goals, core-terms, required-reading, hands-on, exercise-1, exercise-2, exercise-3, exercise-4, exercise-5, exercise-6, exercise-7, exercise-8, three-questions, ai-review, projects, completion]
     forbidden_terms:
       zh-TW: [plan.yml, max_cost_usd, CLAUDE.zh-Hans.md, ★, 1-2 分鐘, 1–2 分鐘]
       en: [plan.yml, max_cost_usd, CLAUDE.zh-Hans.md, ★, 1-2 minutes, 1–2 minutes]
@@ -2690,146 +2843,97 @@ pages:
       ordered_external_urls: true
       resource_url_ratings: true
       literals:
-        - "2026-08-27"
         - "2026-07-28"
         - "--read-only"
         - "pull_request_target"
-        - "GITHUB_TOKEN"
-        - 'permission-profile: ":read-only"'
-        - "@v1"
-        - "(input tokens ÷ 1,000,000 × input price) + (output tokens ÷ 1,000,000 × output price)"
-        - "provider spend limit"
-        - "job timeout"
+        - "3d3c42e5aac5ba805825da76410c181273ba90b1"
+        - "persist-credentials: false"
+        - "contents: read"
+        - "timeout-minutes"
     required_visible_sections:
       learning-goals:
-        zh-TW:
-          heading: "📌 學習目標"
-          anchor: -學習目標
-        en:
-          heading: "📌 Learning Goals"
-          anchor: -learning-goals
-        zh-Hans:
-          heading: "📌 学习目标"
-          anchor: -学习目标
+        zh-TW: {heading: "📌 學習目標", anchor: -學習目標}
+        en: {heading: "📌 Learning Goals", anchor: -learning-goals}
+        zh-Hans: {heading: "📌 学习目标", anchor: -学习目标}
       core-terms:
-        zh-TW:
-          heading: "🧩 先認識三個核心詞"
-          anchor: -先認識三個核心詞
-        en:
-          heading: "🧩 Three Core Terms First"
-          anchor: -three-core-terms-first
-        zh-Hans:
-          heading: "🧩 先认识三个核心词"
-          anchor: -先认识三个核心词
+        zh-TW: {heading: "🧩 先認識三個核心詞", anchor: -先認識三個核心詞}
+        en: {heading: "🧩 Three Core Terms First", anchor: -three-core-terms-first}
+        zh-Hans: {heading: "🧩 先认识三个核心词", anchor: -先认识三个核心词}
       required-reading:
-        zh-TW:
-          heading: "📚 必修閱讀"
-          anchor: -必修閱讀
-        en:
-          heading: "📚 Required Reading"
-          anchor: -required-reading
-        zh-Hans:
-          heading: "📚 必读"
-          anchor: -必读
+        zh-TW: {heading: "📚 必修閱讀", anchor: -必修閱讀}
+        en: {heading: "📚 Required Reading", anchor: -required-reading}
+        zh-Hans: {heading: "📚 必读", anchor: -必读}
       hands-on:
-        zh-TW:
-          heading: "🛠 動手練習"
-          anchor: -動手練習
-        en:
-          heading: "🛠 Hands-on Exercises"
-          anchor: -hands-on-exercises
-        zh-Hans:
-          heading: "🛠 动手练习"
-          anchor: -动手练习
+        zh-TW: {heading: "🛠 動手練習", anchor: -動手練習}
+        en: {heading: "🛠 Hands-on Exercises", anchor: -hands-on-exercises}
+        zh-Hans: {heading: "🛠 动手练习", anchor: -动手练习}
+      exercise-1:
+        zh-TW: {heading: "練習 1：把專案放上 GitHub", anchor: 練習-1把專案放上-github}
+        en: {heading: "Exercise 1: Put the project on GitHub", anchor: exercise-1-put-the-project-on-github}
+        zh-Hans: {heading: "练习 1：把项目放上 GitHub", anchor: 练习-1把项目放上-github}
+      exercise-2:
+        zh-TW: {heading: "練習 2：請 GitHub 也跑一次測試", anchor: 練習-2請-github-也跑一次測試}
+        en: {heading: "Exercise 2: Ask GitHub to run the tests too", anchor: exercise-2-ask-github-to-run-the-tests-too}
+        zh-Hans: {heading: "练习 2：请 GitHub 也跑一次测试", anchor: 练习-2请-github-也跑一次测试}
+      exercise-3:
+        zh-TW: {heading: "練習 3：先看計畫，再同意動手", anchor: 練習-3先看計畫再同意動手}
+        en: {heading: "Exercise 3: Read the plan before you say yes", anchor: exercise-3-read-the-plan-before-you-say-yes}
+        zh-Hans: {heading: "练习 3：先看计划，再同意动手", anchor: 练习-3先看计划再同意动手}
+      exercise-4:
+        zh-TW: {heading: "練習 4：放手讓它做完，再交給你", anchor: 練習-4放手讓它做完再交給你}
+        en: {heading: "Exercise 4: Let it finish, then take over", anchor: exercise-4-let-it-finish-then-take-over}
+        zh-Hans: {heading: "练习 4：放手让它做完，再交给你", anchor: 练习-4放手让它做完再交给你}
+      exercise-5:
+        zh-TW: {heading: "練習 5：開 PR，確認檢查真的有用", anchor: 練習-5開-pr確認檢查真的有用}
+        en: {heading: "Exercise 5: Open a PR and confirm the check really works", anchor: exercise-5-open-a-pr-and-confirm-the-check-really-works}
+        zh-Hans: {heading: "练习 5：开 PR，确认检查真的有用", anchor: 练习-5开-pr确认检查真的有用}
+      exercise-6:
+        zh-TW: {heading: "練習 6：由你決定要不要合併", anchor: 練習-6由你決定要不要合併}
+        en: {heading: "Exercise 6: You decide whether to merge", anchor: exercise-6-you-decide-whether-to-merge}
+        zh-Hans: {heading: "练习 6：由你决定要不要合并", anchor: 练习-6由你决定要不要合并}
+      exercise-7:
+        zh-TW: {heading: "練習 7：留一張收據", anchor: 練習-7留一張收據}
+        en: {heading: "Exercise 7: Keep a receipt", anchor: exercise-7-keep-a-receipt}
+        zh-Hans: {heading: "练习 7：留一张收据", anchor: 练习-7留一张收据}
+      exercise-8:
+        zh-TW: {heading: "練習 8：交給另一個人試試", anchor: 練習-8交給另一個人試試}
+        en: {heading: "Exercise 8: Hand it to someone else", anchor: exercise-8-hand-it-to-someone-else}
+        zh-Hans: {heading: "练习 8：交给另一个人试试", anchor: 练习-8交给另一个人试试}
+      three-questions:
+        zh-TW: {heading: "想讓它做更多？先問三個問題", anchor: 想讓它做更多先問三個問題}
+        en: {heading: "Want it to do more? Ask three questions first", anchor: want-it-to-do-more-ask-three-questions-first}
+        zh-Hans: {heading: "想让它做更多？先问三个问题", anchor: 想让它做更多先问三个问题}
+      ai-review:
+        zh-TW: {heading: "選做：讓 AI 也看一次 PR", anchor: 選做讓-ai-也看一次-pr}
+        en: {heading: "Optional: let AI look at the PR too", anchor: optional-let-ai-look-at-the-pr-too}
+        zh-Hans: {heading: "选做：让 AI 也看一次 PR", anchor: 选做让-ai-也看一次-pr}
       projects:
-        zh-TW:
-          heading: "🎯 精選 Projects"
-          anchor: -精選-projects
-        en:
-          heading: "🎯 Curated Projects"
-          anchor: -curated-projects
-        zh-Hans:
-          heading: "🎯 精选 Projects"
-          anchor: -精选-projects
-      cli-9:
-        zh-TW:
-          heading: "動手練習 CLI-9：只連一個 MCP server"
-          anchor: 動手練習-cli-9只連一個-mcp-server
-        en:
-          heading: "Hands-on exercise CLI-9: Connect only one MCP server"
-          anchor: hands-on-exercise-cli-9-connect-only-one-mcp-server
-        zh-Hans:
-          heading: "动手练习 CLI-9：只连接一个 MCP server"
-          anchor: 动手练习-cli-9只连接一个-mcp-server
-      cli-10:
-        zh-TW:
-          heading: "動手練習 CLI-10：讓 PR 多一個只讀檢查員"
-          anchor: 動手練習-cli-10讓-pr-多一個只讀檢查員
-        en:
-          heading: "Hands-on exercise CLI-10: Give a PR one more read-only checker"
-          anchor: hands-on-exercise-cli-10-give-a-pr-one-more-read-only-checker
-        zh-Hans:
-          heading: "动手练习 CLI-10：让 PR 多一个只读检查员"
-          anchor: 动手练习-cli-10让-pr-多一个只读检查员
-      cli-11:
-        zh-TW:
-          heading: "動手練習 CLI-11：看一次執行的收據"
-          anchor: 動手練習-cli-11看一次執行的收據
-        en:
-          heading: "Hands-on exercise CLI-11: Read the receipt for one run"
-          anchor: hands-on-exercise-cli-11-read-the-receipt-for-one-run
-        zh-Hans:
-          heading: "动手练习 CLI-11：看一次运行的收据"
-          anchor: 动手练习-cli-11看一次运行的收据
-      cli-12:
-        zh-TW:
-          heading: "動手練習 CLI-12：把 Skill 安全交給隊友"
-          anchor: 動手練習-cli-12把-skill-安全交給隊友
-        en:
-          heading: "Hands-on exercise CLI-12: Safely hand a Skill to a teammate"
-          anchor: hands-on-exercise-cli-12-safely-hand-a-skill-to-a-teammate
-        zh-Hans:
-          heading: "动手练习 CLI-12：安全地把 Skill 交给队友"
-          anchor: 动手练习-cli-12安全地把-skill-交给队友
-      playbook-4:
-        zh-TW:
-          heading: "📋 Playbook 4：派遣 subagent 跑獨立任務"
-          anchor: -playbook-4派遣-subagent-跑獨立任務
-        en:
-          heading: "📋 Playbook 4: Dispatching subagents for independent tasks"
-          anchor: -playbook-4-dispatching-subagents-for-independent-tasks
-        zh-Hans:
-          heading: "📋 Playbook 4：派遣 subagent 跑独立任务"
-          anchor: -playbook-4派遣-subagent-跑独立任务
+        zh-TW: {heading: "🎯 精選 Projects", anchor: -精選-projects}
+        en: {heading: "🎯 Curated Projects", anchor: -curated-projects}
+        zh-Hans: {heading: "🎯 精选 Projects", anchor: -精选-projects}
       completion:
-        zh-TW:
-          heading: "✅ Track B 完成檢查"
-          anchor: -track-b-完成檢查
-        en:
-          heading: "✅ Track A Completion Check"
-          anchor: -track-a-completion-check
-        zh-Hans:
-          heading: "✅ Track A 完成检查"
-          anchor: -track-a-完成检查
+        zh-TW: {heading: "✅ 路線 B 完成檢查", anchor: -路線-b-完成檢查}
+        en: {heading: "✅ Track B Completion Check", anchor: -track-b-completion-check}
+        zh-Hans: {heading: "✅ 路线 B 完成检查", anchor: -路线-b-完成检查}
     core_terms:
       section_id: core-terms
-      first_exercise_section_id: cli-9
+      first_exercise_section_id: exercise-1
       min_definition_chars: 20
       terms:
-        - id: mcp
-          zh-TW: {term: MCP, label: "模型上下文協定（Model Context Protocol，MCP）"}
-          en: {term: MCP, label: "Model Context Protocol (MCP)"}
-          zh-Hans: {term: MCP, label: "模型上下文协议（Model Context Protocol，MCP）"}
+        - id: pull-request
+          zh-TW: {term: "Pull Request", label: "合併請求（Pull Request，PR）"}
+          en: {term: "Pull request", label: "Pull request (PR)"}
+          zh-Hans: {term: "Pull Request", label: "合并请求（Pull Request，PR）"}
         - id: ci
-          zh-TW: {term: CI, label: "持續整合（Continuous Integration，CI）"}
-          en: {term: CI, label: "Continuous Integration (CI)"}
-          zh-Hans: {term: CI, label: "持续集成（Continuous Integration，CI）"}
-        - id: observability
-          zh-TW: {term: Observability, label: "可觀測性（Observability）"}
-          en: {term: Observability, label: "Observability"}
-          zh-Hans: {term: Observability, label: "可观测性（Observability）"}
+          zh-TW: {term: "Continuous Integration", label: "持續整合（Continuous Integration，CI）"}
+          en: {term: "Continuous integration", label: "Continuous integration (CI)"}
+          zh-Hans: {term: "Continuous Integration", label: "持续集成（Continuous Integration，CI）"}
+        - id: review
+          zh-TW: {term: "Review", label: "審查（Review）"}
+          en: {term: "Review", label: "Review"}
+          zh-Hans: {term: "Review", label: "审查（Review）"}
     visible_section_minimums:
-      required-reading: {min_links: 4}
+      required-reading: {min_links: 2}
       projects: {min_links: 19, min_ratings: 19}
     resource_group_rowspans: [4, 6, 4, 3, 2]
 
@@ -2867,15 +2971,9 @@ pages:
           heading: "Prompt 在 CLI 之间搬移时保留四件事"
           anchor: prompt-在-cli-之间搬移时保留四件事
       return:
-        zh-TW:
-          heading: "回到 Track B"
-          anchor: 回到-track-b
-        en:
-          heading: "Return to Track A"
-          anchor: return-to-track-a
-        zh-Hans:
-          heading: "回到 Track A"
-          anchor: 回到-track-a
+        zh-TW: {heading: "回到路線 B", anchor: 回到路線-b}
+        en: {heading: "Return to Track B", anchor: return-to-track-b}
+        zh-Hans: {heading: "回到路线 B", anchor: 回到路线-b}
     resource_group_rowspans: [4, 5]
 
   - id: researcher-path
@@ -3441,14 +3539,17 @@ pages:
       en: 12500
       zh-Hans: 9000
     max_open_details: 0
-    required_details_count: 3
+    required_details_count: 6
     visible_section_order:
       - purpose
       - learning-goals
       - core-terms
-      - first-exercise
-      - four-doors
-      - personal-agents
+      - hands-on
+      - hand-over
+      - permissions
+      - make-a-skill
+      - build-a-workflow
+      - settings
       - required-reading
       - resources
       - completion
@@ -3477,21 +3578,33 @@ pages:
         en: {heading: "🎯 Learning goals", anchor: -learning-goals}
         zh-Hans: {heading: "🎯 学习目标", anchor: -学习目标}
       core-terms:
-        zh-TW: {heading: "🧩 九個核心詞", anchor: -九個核心詞}
-        en: {heading: "🧩 Nine core terms", anchor: -nine-core-terms}
-        zh-Hans: {heading: "🧩 九个核心词", anchor: -九个核心词}
-      first-exercise:
-        zh-TW: {heading: "🛠 第一個練習：把虛構訊息變成可核對的提醒", anchor: -第一個練習把虛構訊息變成可核對的提醒}
-        en: {heading: "🛠 First exercise: turn a fictional message into a checkable reminder", anchor: -first-exercise-turn-a-fictional-message-into-a-checkable-reminder}
-        zh-Hans: {heading: "🛠 第一个练习：把虚构消息变成可核对的提醒", anchor: -第一个练习把虚构消息变成可核对的提醒}
-      four-doors:
-        zh-TW: {heading: "🚪 寫草稿、查行事曆、改檔案，各用什麼工具？", anchor: -寫草稿查行事曆改檔案各用什麼工具}
-        en: {heading: "🚪 Which tool should I use to draft a message, check a calendar or edit a file?", anchor: -which-tool-should-i-use-to-draft-a-message-check-a-calendar-or-edit-a-file}
-        zh-Hans: {heading: "🚪 写草稿、查日历、改文件，分别用什么工具？", anchor: -写草稿查日历改文件分别用什么工具}
-      personal-agents:
-        zh-TW: {heading: "個人 Agent：先交代目標與邊界", anchor: 個人-agent先交代目標與邊界}
-        en: {heading: "Personal Agents: define the goal and boundaries first", anchor: personal-agents-define-the-goal-and-boundaries-first}
-        zh-Hans: {heading: "个人 Agent：先说明目标与边界", anchor: 个人-agent先说明目标与边界}
+        zh-TW: {heading: "🧩 先認識四個核心詞", anchor: -先認識四個核心詞}
+        en: {heading: "🧩 Four core terms first", anchor: -four-core-terms-first}
+        zh-Hans: {heading: "🧩 先认识四个核心词", anchor: -先认识四个核心词}
+      hands-on:
+        zh-TW: {heading: "🛠 動手練習", anchor: -動手練習}
+        en: {heading: "🛠 Hands-on exercises", anchor: -hands-on-exercises}
+        zh-Hans: {heading: "🛠 动手练习", anchor: -动手练习}
+      hand-over:
+        zh-TW: {heading: "A1 · 朋友沒說幾點，助手會自己猜嗎？", anchor: a1--朋友沒說幾點助手會自己猜嗎}
+        en: {heading: "A1 · Your friend didn’t say what time. Will the assistant guess?", anchor: a1--your-friend-didnt-say-what-time-will-the-assistant-guess}
+        zh-Hans: {heading: "A1 · 朋友没说几点，助手会自己猜吗？", anchor: a1--朋友没说几点助手会自己猜吗}
+      permissions:
+        zh-TW: {heading: "A2 · 它想看我的行事曆，要按「允許」嗎？", anchor: a2--它想看我的行事曆要按允許嗎}
+        en: {heading: "A2 · The assistant wants to see my calendar. Should I tap “Allow”?", anchor: a2--the-assistant-wants-to-see-my-calendar-should-i-tap-allow}
+        zh-Hans: {heading: "A2 · 它想看我的日历，要按“允许”吗？", anchor: a2--它想看我的日历要按允许吗}
+      make-a-skill:
+        zh-TW: {heading: "A3 · 每次約飯，都要從頭講一遍嗎？", anchor: a3--每次約飯都要從頭講一遍嗎}
+        en: {heading: "A3 · Do I have to explain it all again every time we plan a meal?", anchor: a3--do-i-have-to-explain-it-all-again-every-time-we-plan-a-meal}
+        zh-Hans: {heading: "A3 · 每次约饭，都要从头讲一遍吗？", anchor: a3--每次约饭都要从头讲一遍吗}
+      build-a-workflow:
+        zh-TW: {heading: "A4 · 約一次聚餐，怎麼從頭接到尾？", anchor: a4--約一次聚餐怎麼從頭接到尾}
+        en: {heading: "A4 · How do you plan one dinner from start to finish?", anchor: a4--how-do-you-plan-one-dinner-from-start-to-finish}
+        zh-Hans: {heading: "A4 · 约一次聚餐，怎么从头接到尾？", anchor: a4--约一次聚餐怎么从头接到尾}
+      settings:
+        zh-TW: {heading: "你的助手，設定在哪裡？", anchor: 你的助手設定在哪裡}
+        en: {heading: "Where are the settings in your assistant?", anchor: where-are-the-settings-in-your-assistant}
+        zh-Hans: {heading: "你的助手，设置在哪里？", anchor: 你的助手设置在哪里}
       required-reading:
         zh-TW: {heading: "📖 必修閱讀", anchor: -必修閱讀}
         en: {heading: "📖 Required reading", anchor: -required-reading}
@@ -3509,46 +3622,26 @@ pages:
       resources: {min_links: 18, min_ratings: 18}
     core_terms:
       section_id: core-terms
-      first_exercise_section_id: first-exercise
+      first_exercise_section_id: hand-over
       min_definition_chars: 20
       terms:
-        - id: prompt
-          zh-TW: {term: Prompt, label: "Prompt（提示）"}
-          en: {term: Prompt, label: Prompt}
-          zh-Hans: {term: Prompt, label: "Prompt（提示）"}
-        - id: source
-          zh-TW: {term: Source, label: "Source（來源）"}
-          en: {term: Source, label: Source}
-          zh-Hans: {term: Source, label: "Source（来源）"}
-        - id: private-data
-          zh-TW: {term: Private Data, label: "Private Data（私人資料）"}
-          en: {term: Private Data, label: Private Data}
-          zh-Hans: {term: Private Data, label: "Private Data（私人数据）"}
-        - id: hallucination
-          zh-TW: {term: Hallucination, label: "Hallucination（幻覺）"}
-          en: {term: Hallucination, label: Hallucination}
-          zh-Hans: {term: Hallucination, label: "Hallucination（幻觉）"}
-        - id: human-review
-          zh-TW: {term: Human Review, label: "Human Review（人工審查）"}
-          en: {term: Human Review, label: Human Review}
-          zh-Hans: {term: Human Review, label: "Human Review（人工审查）"}
-        - id: app-connector
-          zh-TW: {term: App／Connector, label: "App／Connector（服務連接器）"}
-          en: {term: App／Connector, label: App／Connector}
-          zh-Hans: {term: App／Connector, label: "App／Connector（服务连接器）"}
-        - id: cli-agent
-          zh-TW: {term: CLI Agent, label: "CLI Agent"}
-          en: {term: CLI Agent, label: CLI Agent}
-          zh-Hans: {term: CLI Agent, label: "CLI Agent"}
-        - id: local-runtime
-          zh-TW: {term: Local LLM／Runtime, label: "Local LLM／Runtime"}
-          en: {term: Local LLM／Runtime, label: Local LLM／Runtime}
-          zh-Hans: {term: Local LLM／Runtime, label: "Local LLM／Runtime"}
+        - id: personal-agent
+          zh-TW: {term: "Personal Agent", label: "個人助手（Personal Agent）"}
+          en: {term: "Personal Agent", label: "Personal Agent"}
+          zh-Hans: {term: "Personal Agent", label: "个人助手（Personal Agent）"}
         - id: approval-gate
-          zh-TW: {term: Approval Gate, label: "Approval Gate（人工核准關卡）"}
-          en: {term: Approval Gate, label: Approval Gate}
-          zh-Hans: {term: Approval Gate, label: "Approval Gate（人工批准关卡）"}
-    resource_group_rowspans: [4, 8, 4, 4, 2, 1]
+          zh-TW: {term: "Approval Gate", label: "人工核准關卡（Approval Gate）"}
+          en: {term: "Approval Gate", label: "Approval Gate"}
+          zh-Hans: {term: "Approval Gate", label: "人工批准关卡（Approval Gate）"}
+        - id: prompt-injection
+          zh-TW: {term: "Prompt Injection", label: "提示注入（Prompt Injection）"}
+          en: {term: "Prompt Injection", label: "Prompt Injection"}
+          zh-Hans: {term: "Prompt Injection", label: "提示注入（Prompt Injection）"}
+        - id: trigger
+          zh-TW: {term: "Trigger", label: "觸發條件（Trigger）"}
+          en: {term: "Trigger", label: "Trigger"}
+          zh-Hans: {term: "Trigger", label: "触发条件（Trigger）"}
+    resource_group_rowspans: [4, 8, 4, 1]
 
   - id: public-resources
     canonical: RESOURCES.md

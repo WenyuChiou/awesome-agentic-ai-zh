@@ -44,7 +44,7 @@
 <thead><tr><th scope="col" width="31%">我想…</th><th scope="col">从这里开始</th></tr></thead>
 <tbody>
 <tr><td><strong>A · 直接用 AI Agent</strong></td><td>用 <a href="https://muse.ai/">Meta Muse</a> 这类 App <a href="branches/for-everyday-users.zh-Hans.md#reminder-practice">把一则消息整理成提醒草稿</a>，免写程序。</td></tr>
-<tr><td><strong>B · 开发或写程序</strong></td><td>请 <strong>Coding agent</strong> 在你的文件夹里改文件案。先<a href="tracks/cli/A1-cli-intro.zh-Hans.md">改一行，再还原</a>。</td></tr>
+<tr><td><strong>B · 开发或写程序</strong></td><td>请 <strong>Coding agent</strong> 在你的文件夹里改文件。先<a href="tracks/cli/A1-cli-intro.zh-Hans.md">改一行，再还原</a>。</td></tr>
 <tr><td><strong>C · 自己建一套 Agentic Workflow</strong></td><td>想自己设计工作流程？从 <a href="stages/03-tool-use-and-hello-agent.zh-Hans.md">C1 的模拟天气工具</a> 开始。第一次写程序，先看<a href="resources/first-python.zh-Hans.md#developer-tools">开发前准备</a>。</td></tr>
 </tbody>
 </table>
@@ -55,9 +55,8 @@
 ## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" alt=""> 课程地图
 三条路线都会用到前面四章。熟悉的部分可以跳过，也可以[按情境挑练习](#按工作或日常需求选练习)，或[安排学习计划](resources/study-plan.zh-Hans.md)。
 
-**要花多久？** 每周学 5–8 小时，**路线 A 约 2 周、B 约 8–10 周、C 约 16–22 周**，都包含共用基础。
+<a id="共用基础stage-02"></a>**要花多久？** 每周学 5–8 小时，**路线 A 约 2 周、B 约 8–10 周、C 约 16–22 周**，都包含共用基础。这是安排参考，不是截止日期。
 
-<a id="共用基础stage-02"></a>
 ### 共用基础：Stage 0–3
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="共用基础路线比较">
@@ -67,7 +66,7 @@
 <tr><td><strong>0</strong> · <a href="stages/00-foundations.zh-Hans.md">认识 AI 智能体</a></td><td><strong>个人 AI 智能体也是 AI Agent 吗？</strong><br>看看它怎么调整行程，什么事该先问你。</td></tr>
 <tr><td><strong>1</strong> · <a href="stages/01-llm-basics.zh-Hans.md">认识语言模型</a></td><td><strong>AI 智能体的“大脑”是什么？</strong><br>看看语言模型如何回答，哪些信息需要另外查。</td></tr>
 <tr><td><strong>2</strong> · <a href="stages/02-prompt-engineering.zh-Hans.md">提示词设计</a></td><td><strong>怎么说，助手才知道我要什么？</strong><br>用东京行程练习写提示词，检查每天的安排会不会太赶。</td></tr>
-<tr><td><strong>3</strong> · <a href="stages/tools-and-skills.zh-Hans.md">工具、连接、技能与记忆</a></td><td><strong>助手怎么知道家里还有没有蛋？</strong><br>用煮晚餐认识工具、<strong>MCP</strong>、<strong>Skill</strong> 和<strong>记忆</strong>，再用步骤卡检查买菜清单。</td></tr>
+<tr><td><strong>3</strong> · <a href="stages/tools-and-skills.zh-Hans.md">工具、连接、技能与记忆</a></td><td><strong>助手怎么知道家里还有没有蛋？</strong><br>用煮晚餐认识工具、连接、<strong>Skill</strong> 和<strong>记忆</strong>，再用步骤卡检查买菜清单。</td></tr>
 </tbody>
 </table>
 </div>
@@ -131,7 +130,7 @@
 ### B、C 共用：设边界、调 Harness、跑 Loop
 做完 B4 或 C3，两条路线在这里会合。**路线 B 调整现成的设置，路线 C 自己写。**
 
-- [设边界](stages/harness-and-loop.zh-Hans.md#boundaries)　它想删文件案，会先问我吗？
+- [设边界](stages/harness-and-loop.zh-Hans.md#boundaries)　它想删文件，会先问我吗？
 - [调 Harness](stages/harness-and-loop.zh-Hans.md#harness)　怎么让检查每次都跑，不靠它记得？
 - [跑 Loop](stages/harness-and-loop.zh-Hans.md#loop)　没做好，要让它再试几次？
 
@@ -150,9 +149,9 @@
 
 - Stage 2 · “查台北气温，用摄氏度回答”就是任务说明（**Prompt**）。不给示例、给一个、给几个，分别叫 Zero-Shot、One-Shot、Few-Shot。
 - C1 · 查一次、看结果，再决定要不要继续。这是 **Agent Loop**。
+- C2 · 选出这次要给模型的资料，叫 **Context Engineering**。长期记忆（long-term memory）可以保存你偏好的单位。替文件片段补上地名再建立索引，是情境检索（contextual retrieval）的一种做法。
 - C3 · 先画工作流程图（**Workflow Graph**），再用框架实作。知道城市就查天气，没写城市就先问。
 - B、C 共用 · 可用的工具和必须遵守的规则，都是执行环境（**Harness**）的一部分。
-- C2 · 选出这次要给模型的资料，叫 **Context Engineering**。长期记忆（long-term memory）可以保存你偏好的单位。替文件片段补上地名再建立索引，是情境检索（contextual retrieval）的一种做法。
 - C4 · 寄出天气通知前，先等人确认（Human-in-the-loop）。
 - 进阶设计 · 可以先规划、执行、回看结果（Plan–Act–Reflect，简称 PAR loop），也可以请另一个 Agent 按标准评分（agent-as-judge）。
 
@@ -170,7 +169,7 @@
 <tr><td>研究人员</td><td><a href="branches/for-researcher.zh-Hans.md#-这条路帮你做什么">核对文献综述里的一个数字</a></td><td>原文的数字代表什么？</td></tr>
 <tr><td>开发者</td><td><a href="branches/for-developer.zh-Hans.md#first-exercise">改一句项目说明</a></td><td>只改了那一句吗？</td></tr>
 <tr><td>教师</td><td><a href="branches/for-teacher.zh-Hans.md#first-exercise">设计 15 分钟的影子实验</a></td><td>科学解释正确吗？</td></tr>
-<tr><td>知识工作者</td><td><a href="branches/for-knowledge-worker.zh-Hans.md#first-exercise">从会议纪录列出待办事项</a></td><td>谁负责？何时完成？</td></tr>
+<tr><td>知识工作者</td><td><a href="branches/for-knowledge-worker.zh-Hans.md#first-exercise">从会议记录列出待办事项</a></td><td>谁负责？何时完成？</td></tr>
 <tr><td>日常用户</td><td><a href="branches/for-everyday-users.zh-Hans.md#reminder-practice">写一则提醒草稿</a></td><td>有没有猜测时间？</td></tr>
 </tbody>
 </table>

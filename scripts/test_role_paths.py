@@ -83,15 +83,10 @@ CORE_TERMS = {
         "Approval Gate",
     ),
     "everyday-user": (
-        "Prompt",
-        "Source",
-        "Private Data",
-        "Hallucination",
-        "Human Review",
-        "App／Connector",
-        "CLI Agent",
-        "Local LLM／Runtime",
+        "Personal Agent",
         "Approval Gate",
+        "Prompt Injection",
+        "Trigger",
     ),
 }
 
@@ -177,12 +172,6 @@ RESOURCE_PAIRS = {
         ("https://support.claude.com/en/articles/8114491-get-started-with-claude", "⭐⭐⭐⭐⭐"),
         ("https://help.openai.com/en/articles/11487775-connectors-in", "⭐⭐⭐⭐⭐"),
         ("https://support.google.com/gemini/answer/13594961?hl=en", "⭐⭐⭐⭐⭐"),
-        ("https://github.com/anthropics/claude-code", "⭐⭐⭐⭐⭐"),
-        ("https://github.com/openai/codex", "⭐⭐⭐⭐⭐"),
-        ("https://github.com/anomalyco/opencode", "⭐⭐⭐⭐⭐"),
-        ("https://github.com/google-gemini/gemini-cli", "⭐⭐⭐⭐"),
-        ("https://github.com/ollama/ollama", "⭐⭐⭐⭐⭐"),
-        ("https://lmstudio.ai/", "⭐⭐⭐⭐"),
         ("https://github.com/f/prompts.chat", "⭐⭐⭐⭐"),
     ),
 }
@@ -192,7 +181,7 @@ ROWGROUPS = {
     "developer": (4, 6, 2, 2),
     "teacher": (3, 3, 3, 3),
     "knowledge-worker": (4, 4, 2, 3, 2),
-    "everyday-user": (4, 8, 4, 4, 2, 1),
+    "everyday-user": (4, 8, 4, 1),
 }
 
 VISIBLE_STARTING_URLS = {
@@ -212,7 +201,7 @@ VISIBLE_FIVE_STAR_COUNTS = {
     "developer": 8,
     "teacher": 10,
     "knowledge-worker": 7,
-    "everyday-user": 10,
+    "everyday-user": 6,
 }
 
 DETAIL_COUNTS = {
@@ -220,7 +209,7 @@ DETAIL_COUNTS = {
     "developer": 3,
     "teacher": 5,
     "knowledge-worker": 3,
-    "everyday-user": 3,
+    "everyday-user": 6,
 }
 
 RESEARCHER_REQUIRED_READING_URLS = (
@@ -253,10 +242,10 @@ KNOWLEDGE_WORKER_REQUIRED_READING_URLS = (
 EVERYDAY_USER_REQUIRED_READING_URLS = (
     "https://help.openai.com/en/articles/10032626-how-do-i-prompt-chatgpt-effectively",
     "https://support.claude.com/en/articles/8114491-get-started-with-claude",
-    "https://help.openai.com/en/articles/11487775-connectors-in",
-    "https://support.claude.com/en/articles/11725091-when-to-use-desktop-and-web-connectors",
+    "https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt",
     "https://support.google.com/gemini/answer/13594961?hl=en",
-    "https://docs.ollama.com/faq",
+    "https://support.claude.com/en/articles/12512198-how-to-create-custom-skills",
+    "https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt",
 )
 
 DEVELOPER_EXERCISE_SAFETY = {
@@ -304,14 +293,17 @@ PI_NO_BUILT_IN_SANDBOX = {
     "zh-Hans": "没有内置 sandbox，需自行隔离",
 }
 
-PERSONAL_HEADING = '## <img class="course-symbol" src="../resources/ui/course/everyday-users.webp" width="28" height="28" alt="">'
+TRACK_A_STOPS = ("reminder-practice", "agent-permissions", "make-a-skill", "build-a-workflow")
 
 VISIBLE_LANDMARKS = {
     "researcher": ("## 📌", "## 🎯", "## 🧩", "## 🛠", "## 📚", "## 📖", "## ⭐", "## ✅"),
     "developer": ("## 📌", "## 🎯", "## 🧩", "## 🛠", "## 📚", "## 📖", "## ⭐", "## ✅"),
     "teacher": ("## 📌", "## 🎯", "## 🧩", "## 🛡", "## 🛠", "## 📚", "## ⭐", "## ✅"),
     "knowledge-worker": ("## 📌", "## 🎯", "## 🧩", "## 🛠", "## 📚", "## 📖", "## ⭐", "## ✅"),
-    "everyday-user": ("## 📌", "## 🎯", "## 🧩", "## 🛠", "## 🚪", PERSONAL_HEADING, "## 📖", "## ⭐", "## ✅"),
+    "everyday-user": (
+        "## 📌", "## 🎯", "## 🧩", "## 🛠", *(f'id="{stop}"' for stop in TRACK_A_STOPS),
+        'id="product-settings"', "## 📖", "## ⭐", "## ✅",
+    ),
 }
 
 RESOURCE_STATUS = {
@@ -384,10 +376,6 @@ RESOURCE_STATUS = {
     "https://help.openai.com/en/articles/10032626-how-do-i-prompt-chatgpt-effectively": "current",
     "https://support.claude.com/en/articles/8114491-get-started-with-claude": "current",
     "https://support.google.com/gemini/answer/13594961?hl=en": "current",
-    "https://github.com/anthropics/claude-code": "active",
-    "https://github.com/google-gemini/gemini-cli": "active",
-    "https://github.com/ollama/ollama": "active",
-    "https://lmstudio.ai/": "commercial",
 }
 
 STATUS_TOKENS = {
@@ -479,10 +467,6 @@ RESOURCE_LICENSE_OR_SERVICE = {
     "https://help.openai.com/en/articles/10032626-how-do-i-prompt-chatgpt-effectively": {"zh-TW": "官方指引", "en": "official guidance", "zh-Hans": "官方指南"},
     "https://support.claude.com/en/articles/8114491-get-started-with-claude": {"zh-TW": "官方指引", "en": "official guidance", "zh-Hans": "官方指南"},
     "https://support.google.com/gemini/answer/13594961?hl=en": {"zh-TW": "官方隱私指引", "en": "official privacy guidance", "zh-Hans": "官方隐私指南"},
-    "https://github.com/anthropics/claude-code": {"zh-TW": "商業服務；repo 未標示標準開源授權", "en": "commercial service; repository has no standard open-source license", "zh-Hans": "商业服务；repo 未标示标准开源许可证"},
-    "https://github.com/google-gemini/gemini-cli": "Apache-2.0",
-    "https://github.com/ollama/ollama": "MIT",
-    "https://lmstudio.ai/": {"zh-TW": "商業桌面應用程式", "en": "commercial desktop application", "zh-Hans": "商业桌面应用程序"},
 }
 
 RESOURCE_LIMIT_TOKENS = {
@@ -555,10 +539,6 @@ RESOURCE_LIMIT_TOKENS = {
     "https://help.openai.com/en/articles/10032626-how-do-i-prompt-chatgpt-effectively": {"zh-TW": "仍要查證", "en": "still verify", "zh-Hans": "仍要查证"},
     "https://support.claude.com/en/articles/8114491-get-started-with-claude": {"zh-TW": "使用限制", "en": "usage limits", "zh-Hans": "使用限制"},
     "https://support.google.com/gemini/answer/13594961?hl=en": {"zh-TW": "機密資料", "en": "confidential data", "zh-Hans": "机密数据"},
-    "https://github.com/anthropics/claude-code": {"zh-TW": "permission", "en": "permissions", "zh-Hans": "permission"},
-    "https://github.com/google-gemini/gemini-cli": {"zh-TW": "sandbox", "en": "sandbox", "zh-Hans": "sandbox"},
-    "https://github.com/ollama/ollama": {"zh-TW": "cloud model", "en": "cloud models", "zh-Hans": "cloud model"},
-    "https://lmstudio.ai/": {"zh-TW": "雲端功能", "en": "cloud features", "zh-Hans": "云功能"},
 }
 
 DEVELOPER_ROW_FACTS = {
@@ -605,7 +585,7 @@ FRESHNESS = {
     "everyday-user": (
         "<!-- freshness: canonical=branches/for-everyday-users.md; "
         "verified_on=2026-08-29; "
-        "scope=chat-apps,connectors,cli-agents,local-runtimes,privacy,project-status; "
+        "scope=chat-apps,connectors,privacy,project-status; "
         "max_age_days=90 -->"
     ),
 }
@@ -829,6 +809,12 @@ def _without_details(text: str) -> str:
     return re.sub(r"<details\b[^>]*>.*?</details>", "", text, flags=re.DOTALL)
 
 
+def _between(page: Path, start: str, end: str) -> str:
+    """Visible text from one anchor to the next."""
+    visible = _without_details(page.read_text(encoding="utf-8"))
+    return visible.split(f'<a id="{start}"></a>', 1)[1].split(f'<a id="{end}"></a>', 1)[0]
+
+
 def _catalog_tables(text: str) -> list[str]:
     return re.findall(
         r'<div class="reader-resource-catalog"[^>]*>\s*(<table\b[^>]*>.*?</table>)\s*</div>',
@@ -870,9 +856,11 @@ def test_visible_path_is_progressive_and_keeps_core_terms(role: str, locale: str
     landmarks = VISIBLE_LANDMARKS[role]
     positions = [visible.index(icon) for icon in landmarks]
     assert positions == sorted(positions)
+    terms = visible.split("## 🧩", 1)[1].split("\n## ", 1)[0]
     for term in CORE_TERMS[role]:
-        assert f"**{term}" in visible
-        assert visible.index(f"**{term}") < visible.index("## 🛠")
+        # A term is bold in a list, or alone in a bold table cell after its Chinese name.
+        cell = rf"<td><strong>(?:[\u4e00-\u9fff]+（{re.escape(term)}）|{re.escape(term)})</strong></td>"
+        assert f"**{term}" in terms or re.search(cell, terms), term
     for url in VISIBLE_STARTING_URLS[role]:
         assert url in visible
     assert visible.count("⭐⭐⭐⭐⭐") == VISIBLE_FIVE_STAR_COUNTS[role]
@@ -1061,207 +1049,227 @@ def test_knowledge_worker_page_drops_stale_counts_unsafe_defaults_and_archived_f
 
 @pytest.mark.parametrize("locale", ("zh-TW", "en", "zh-Hans"))
 def test_everyday_user_first_exercise_is_copyable_grounded_and_does_not_act(locale: str) -> None:
-    visible = _without_details(PAGES["everyday-user"][locale].read_text(encoding="utf-8"))
+    exercise = _between(PAGES["everyday-user"][locale], "reminder-practice", "agent-permissions")
     # Copyable examples wrap at phrase boundaries on narrow screens.
-    exercise = " ".join(visible[visible.index("## 🛠"):visible.index("## 🚪")].split())
-    localized = {
-        "zh-TW": ("虛構", "只用原文裡的事實", "不要猜", "不要替我傳送"),
-        "en": ("fictional", "Use only facts in the source message", "Do not guess", "Do not send"),
-        "zh-Hans": ("虚构", "只用原文里的事实", "不要猜", "不要替我发送"),
+    prompt = " ".join(re.search(r"```text\n(.+?)\n```", exercise, re.S)[1].split())
+    fictional, *rules = {
+        "zh-TW": ("虛構", "只用原文裡的事實", "不要猜", "不要替我傳送", "週六", "星期五前"),
+        "en": ("fictional", "Use only facts in the source message", "Do not guess", "Do not send",
+               "on Saturday", "by Friday"),
+        "zh-Hans": ("虚构", "只用原文里的事实", "不要猜", "不要替我发送", "周六", "星期五前"),
     }[locale]
-    for token in (*localized, "Draft", "Facts copied", "Needs confirmation"):
-        assert token.casefold() in exercise.casefold(), (locale, token)
-    assert ("September 12" if locale == "en" else "9 月 12 日") in exercise
+    assert f"**{fictional}**" in exercise
+    for token in (*rules, "Draft", "Facts copied", "Needs confirmation"):
+        assert token.casefold() in prompt.casefold(), (locale, token)
+    # The message gives two days but no time, so any time in the reminder is a guess.
+    assert not re.search(r"\d:\d|\d\s*(?:點|点|[ap]\.?m)", prompt)
 
 
 @pytest.mark.parametrize("locale", ("zh-TW", "en", "zh-Hans"))
-def test_app_task_stands_alone_and_hands_the_same_example_to_a1(locale: str) -> None:
+def test_app_task_stands_alone_and_b1_starts_with_a_real_file(locale: str) -> None:
     page = PAGES["everyday-user"][locale]
     text = _without_details(page.read_text(encoding="utf-8"))
     suffix = "" if locale == "zh-TW" else f".{locale}"
     cli = ROOT / f"tracks/cli/A1-cli-intro{suffix}.md"
     visible = _without_details(cli.read_text(encoding="utf-8"))
-    exercise = text.split("## 🛠", 1)[1].split("## 🚪", 1)[0]
-    personal = text.split(PERSONAL_HEADING, 1)[1].split("## 📖", 1)[0]
-    assert text.count('id="reminder-practice"') == 1
-    assert "](#reminder-practice)" in personal
-    assert f"](../tracks/cli/{cli.name})" in exercise
-    assert f"](../../branches/{page.name}#reminder-practice)" in visible
+    goals = text.split("## 📌", 1)[1].split("## 🎯", 1)[0]
+    assert re.findall(r"\]\(#([\w-]+)\)", goals) == list(TRACK_A_STOPS)
+    assert all(text.count(f'id="{stop}"') == 1 for stop in TRACK_A_STOPS)
+    assert f"](../tracks/cli/{cli.name})" in text.split("## ✅", 1)[1]
+    assert "tracks/cli" not in text.split("## 🛠", 1)[1].split("## 📖", 1)[0]
+
     intro = visible.split("## 📌", 1)[0]
     assert "```text" not in intro
     assert "](#practice-copy)" in intro and "](#choose-cli)" in intro
-    assert f"](../../branches/{page.name}#agent-permissions)" in visible
-    assert f"](A2-cli-workflow{suffix}.md#style-practice)" in visible
     entry = visible.split('id="choose-cli"', 1)[1].split("## 🧩", 1)[0]
-    for tool in ("ChatGPT", "Antigravity", "GitHub Copilot", "IntelliJ IDEA", "Codex CLI"):
+    for tool in ("ChatGPT", "Antigravity", "GitHub Copilot", "Cursor", "Codex CLI"):
         assert tool in entry
     assert entry.lower().index("command-line interface") < entry.index("Codex CLI")
-    first = visible.split('id="practice-copy"', 1)[1].split('id="cli-1"', 1)[0]
-    consent = visible.split('id="cli-1"', 1)[1].split('id="cli-2"', 1)[0]
-    source, prompt, plan = re.findall(r"```text\n(.*?)\n```", first, re.S)
-    assert visible.count(source) == 1
-    assert len(source.splitlines()) == 2 and "15:00" in source.splitlines()[1]
-    assert "meeting-copy.txt" not in prompt
-    unknown, correction = {
-        "zh-TW": ("時間待確認", "提醒：星期五前交海報草稿，時間待確認。"),
-        "zh-Hans": ("时间待确认", "提醒：星期五前交海报草稿，时间待确认。"),
-        "en": ("Time unknown", "Reminder: poster draft by Friday. Time unknown."),
+    assert f"](../../branches/{page.name})" in entry
+
+    first = _between(cli, "practice-copy", "cli-1")
+    consent = _between(cli, "cli-1", "cli-2")
+    find, = re.findall(r"```text\n(.*?)\n```", first, re.S)
+    edit, = re.findall(r"```text\n(.*?)\n```", consent, re.S)
+    line, look_only, nothing_else, kit = {
+        "zh-TW": ("第 4 行", "先不要改檔", "其他地方都不要動", "壓縮檔"),
+        "zh-Hans": ("第 4 行", "先不要改文件", "其他地方都不要动", "压缩包"),
+        "en": ("line 4", "Don't edit files yet", "Change nothing else", "zip file"),
     }[locale]
-    edit = consent.split("```text", 1)[1].split("```", 1)[0]
-    assert unknown in prompt and unknown in edit and correction in consent
-    assert ("line 2" if locale == "en" else "第二行") in edit
-    assert "meeting-copy.txt" in plan and "meeting-copy.txt" in consent
-    assert "](#practice-copy)" in consent
-    assert f"](A2-cli-workflow{suffix}.md#cli-5)" in visible.split('id="cli-2"', 1)[1]
-    assert f"](A2-cli-workflow{suffix}.md#cli-8)" in visible.split('id="cli-3"', 1)[1]
+    # The learner finds the line first. Neither prompt gives the correct name away.
+    assert "README.txt" in find and look_only in find and line not in find
+    assert "shoping.py" not in find + edit and "shopping.py" not in find + edit
+    assert f"**{line}**" in first.split(find, 1)[1]
+    assert "README.txt" in edit and line in " ".join(edit.split()) and nothing_else in edit
+    # Check the real file, then restore it from the copy kept in exercise 1.
+    check = consent.split(edit, 1)[1]
+    assert kit in first and check.index("`python shopping.py`") < check.index(kit) < check.index("`shoping.py`")
+    rules = visible.split('id="cli-2"', 1)[1].split("## 🎯", 1)[0]
+    assert f"](A2-cli-workflow{suffix}.md#cli-5)" in rules
     for name in ("AGENTS.md", "CLAUDE.md", "GEMINI.md"):
         assert name not in cli.read_text(encoding="utf-8").split("## 🎯", 1)[0]
-    terms = {
-        "zh-TW": ("星期五", "海報"),
-        "zh-Hans": ("星期五", "海报"),
-        "en": ("Friday", "poster"),
-    }[locale]
-    for term in terms:
-        assert term in exercise
-        assert term.casefold() in source.casefold().replace("fri.", "friday")
-    assert "15:00" in consent and "```text" in consent
 
 
 @pytest.mark.parametrize("locale", ("zh-TW", "en", "zh-Hans"))
 def test_app_learner_can_practice_and_return_without_a_cli(locale: str) -> None:
     page = PAGES["everyday-user"][locale]
     suffix = "" if locale == "zh-TW" else f".{locale}"
-    a2 = ROOT / f"tracks/cli/A2-cli-workflow{suffix}.md"
     personal = _personal_agent_section(locale)
-    example = personal.split("```text", 1)[1].split("```", 1)[0]
-    assert "14:00–15:00" in example and "14:30–16:00" in example
-    assert "14:30–15:00" in personal and "15:30–16:00" in personal
-    lesson = personal.split('id="learn-from-source"', 1)[1]
+    _, example, after = re.split(r"```(?:text)?\n", personal, maxsplit=2)
+    slot = r"(\d\d:\d\d)–(\d\d:\d\d)"
+    mine, friend = re.findall(slot, example)
+    shared, changed = re.findall(slot, after.replace(" to ", "–"))[:2]
+    assert shared == (max(mine[0], friend[0]), min(mine[1], friend[1]))
+    assert changed[0] > mine[1]
+
+    lesson = page.read_text(encoding="utf-8").split('id="learn-from-source"', 1)[1]
+    lesson = lesson.split('id="product-settings"', 1)[0]
     assert "https://github.com/f/prompts.chat" in lesson
-    assert f"](../tracks/cli/{a2.name}#style-practice)" in lesson
-    visible = _without_details(a2.read_text(encoding="utf-8"))
-    assert visible.index('id="cli-5"') < visible.index('id="style-practice"')
-    style = visible.split('id="style-practice"', 1)[1].split("## 🎯", 1)[0]
-    prompt = style.split("```text", 1)[1].split("```", 1)[0]
+    prompt, answer = lesson.split("```text", 2)[2].split("```", 1)
     assert prompt.count("10:00") == 1
-    assert ("by Fri." if locale == "en" else "星期五") in prompt
-    assert "https://learn.chatgpt.com/docs/personalize" in style
+    deadline = "by Friday" if locale == "en" else "星期五前"
+    good = re.search(r"[「“](.+?)[」”]", answer)[1]
+    assert deadline in prompt and deadline in good and "10:00" not in good
+    a2 = _without_details((ROOT / f"tracks/cli/A2-cli-workflow{suffix}.md").read_text(encoding="utf-8"))
+    style = next(line for line in a2.splitlines() if 'id="style-practice"' in line)
     assert f"](../../branches/{page.name}#learn-from-source)" in style
-
-
-@pytest.mark.parametrize("suffix", ("", ".zh-Hans", ".en"))
-def test_a2_reuses_a1_and_changes_only_the_deadline(suffix: str) -> None:
-    def lesson(stem: str) -> str:
-        page = ROOT / f"tracks/cli/{stem}{suffix}.md"
-        return _without_details(page.read_text(encoding="utf-8"))
-
-    a2 = lesson("A2-cli-workflow")
-    first = a2.split('id="style-practice"', 1)[1].split("## 🎯", 1)[0]
-    assert a2.index("## 📌") < a2.index("## 🧩") < a2.index("## 📚") < a2.index("## 🛠")
-    assert "```text" not in a2.split('id="cli-5"')[0]
-    source = {
-        "": "星期五前交海報草稿。",
-        ".zh-Hans": "星期五前交海报草稿。",
-        ".en": "Poster draft by Fri.",
-    }[suffix]
-    original = lesson("A1-cli-intro").split('id="practice-copy"', 1)[1].split("```text")[1]
-    assert original.splitlines()[1] == source and source in first.split("```text")[1].split("```")[0]
-
-    rules, skill = a2.split('id="cli-5"', 1)[1].split('id="cli-6"', 1)
-    card, missing, given = re.findall(r"```text\n(.+?)\n```", rules, re.S)
-    deadline, timed, poster = (
-        ("by Friday", "Friday at 10:00", "poster") if suffix == ".en"
-        else ("星期五前交", "星期五 10:00 交", "海报" if suffix else "海報")
-    )
-    # Keep the copyable lines short on GitHub where code blocks do not wrap.
-    a1 = lesson("A1-cli-intro").split('id="practice-copy"', 1)[1].split('id="cli-2"', 1)[0]
-    snippets = re.findall(r"```text\n(.+?)\n```", a1 + rules + first, re.S)
-    assert len(snippets) == 8
-    for line in "\n".join(snippets).splitlines():
-        assert len(line) <= 20 and sum(ord(c) > 255 for c in line) <= 11, line
-    assert "10:00" not in card and poster in missing
-    assert "](#a2-check)" in rules and "](#style-practice)" in rules
-    target = f"](../../stages/05-claude-code-ecosystem{suffix}.md#handout-check)"
-    assert target in skill.split('id="cli-7"', 1)[0] and target in a2.split("## ✅", 1)[1]
-    assert "](#cli-6)" in a2.split('id="cli-8"', 1)[1].split('id="style-practice"', 1)[0]
-    assert missing.count(deadline) == 1 and missing.replace(deadline, timed) == given
-    assert re.findall(r"\d{1,2}:\d{2}", missing) == ["14:00"]
-    skill = skill.split('id="cli-7"', 1)[0]
-    assert "name: review-changes" in skill and "](handout.md)" in skill
-    assert "git status --short" in skill and "git diff --no-ext-diff HEAD" in skill
-    assert "Test-Path -LiteralPath ./handout.md -PathType Leaf" in skill
-    assert "test -f ./handout.md" in skill
+    # The saved style needs an official page that says where to keep it.
+    assert "https://learn.chatgpt.com/docs/personalize" in lesson
 
 
 @pytest.mark.parametrize("suffix", ("", ".en", ".zh-Hans"))
-def test_track_a_handoff_uses_real_files_and_two_different_comparisons(suffix: str) -> None:
+def test_b3_saves_the_rules_so_the_request_names_only_the_change(suffix: str) -> None:
+    b3 = ROOT / f"tracks/cli/A2-cli-workflow{suffix}.md"
+    text = _without_details(b3.read_text(encoding="utf-8"))
+    order = [text.index(mark) for mark in ("## 📌", "## 🚪", "## 🧩", "## 📚", "## 🛠")]
+    assert order == sorted(order)
+    assert "```text" not in text.split('id="cli-5"')[0]
+
+    rules = _between(b3, "cli-5", "cli-6")
+    card, = re.findall(r"```markdown\n(.+?)\n```", rules, re.S)
+    request, output = re.findall(r"```text\n(.+?)\n```", rules, re.S)
+    tests, commit = {
+        "": ("測試", "不要自己提交"),
+        ".zh-Hans": ("测试", "不要自己提交"),
+        ".en": ("test", "Don't commit"),
+    }[suffix]
+    assert re.findall(r"^(\d)\. ", card, re.M) == list("12345")
+    assert "`python -m unittest`" in card and tests in card and commit in card
+    # The saved rules do their job only if the request does not repeat them.
+    assert not any(token in request for token in ("unittest", tests, commit, "commit", "提交"))
+    assert re.findall(r"\d+", request) == ["4", "5"]
+    # Two good tomatoes are at home. All the eggs have expired.
+    assert re.findall(r"\d+", output) == ["2", "5"]
+    assert "git status --short" in rules and "git restore shopping.py" in rules
+
+    skill = _between(b3, "cli-6", "cli-8")
+    card, = re.findall(r"```markdown\n(.+?)\n```", skill, re.S)
+    read_only = {"": "只讀，不改檔、不上傳", ".zh-Hans": "只读，不改文件、不上传", ".en": "Read only. Don't edit"}[suffix]
+    assert card.startswith("---\nname: share-check\ndescription: ")
+    assert read_only in card and "README.txt" in card and "git status --short" in card
+    broken, question = re.findall(r"```text\n(.+?)\n```", skill, re.S)
+    assert "menu.txt" in broken and "share-check" not in question and "menu.txt" not in question
+    assert skill.index(broken) < skill.index(question) < skill.index("git restore README.txt")
+    again = _between(b3, "cli-8", "cli-7")
+    assert "`menu.txt`" in again
+    b4 = f"](../../stages/05-claude-code-ecosystem{suffix}.md)"
+    assert b4 in text.split("## ✅", 1)[1]
+    assert f"](../../stages/harness-and-loop{suffix}.md#harness)" in text.split('id="cli-7"', 1)[1]
+
+
+@pytest.mark.parametrize("suffix", ("", ".en", ".zh-Hans"))
+def test_track_b_handoff_uses_real_files_and_a_check_that_has_failed(suffix: str) -> None:
     def visible(stem: str) -> str:
         return _without_details((ROOT / f"{stem}{suffix}.md").read_text(encoding="utf-8"))
 
     stage = visible("stages/05-claude-code-ecosystem")
     for target in ("track-a-practice", "track-a-start", "track-a-check"):
-        assert f"](#{target})" in stage and f'id="{target}"' in stage
+        assert stage.count(f'id="{target}"') == 1
     assert f"../examples/stage-5/tool-calling-tutor/README{suffix}.md" in stage
-    checks = stage.split('id="track-a-check"', 1)[1]
-    assert f"../tracks/cli/A3-cli-production{suffix}.md" in checks.split("5.5–5.8", 1)[0]
+    checks = stage.split('id="track-a-check"', 1)[1].split('id="reference"', 1)[0]
+    assert f"](harness-and-loop{suffix}.md)" in checks and "diary.txt" in checks
+    shared = visible("stages/harness-and-loop").split("## ✅", 1)[1]
+    assert f"](../tracks/cli/A3-cli-production{suffix}.md)" in shared
+    # One tool is confined to one folder, and a file outside it proves the limit.
+    files = stage.split('id="connect-recipes"', 1)[1].split('id="before-you-connect"', 1)[0]
+    assert all(item in files for item in ("--read-only", "--confine-roots", "diary.txt", "tomato-egg.txt"))
+    assert "mkdir -p" not in files and "-Force" not in files
 
-    a3 = visible("tracks/cli/A3-cli-production")
-    # CLI-9 confines a single tool. CLI-10 reports in Actions, without a comment job.
-    overview = a3.split('id="cli-9"', 1)[0]
-    tool, summary = {
-        "": ("讀檔工具", "執行摘要"),
-        ".zh-Hans": ("读文件的工具", "运行摘要"),
-        ".en": ("file-reading tool", "job summary"),
-    }[suffix]
-    goals = overview.split("## 🧩", 1)[0]
-    assert tool in goals
+    b5 = visible("tracks/cli/A3-cli-production")
+    overview = b5.split('id="put-online"', 1)[0]
+    assert "GitHub" in overview.split("## 📌", 1)[1].split("## 🚪", 1)[0]
     ci_definition = next(
         line for line in overview.splitlines()
-        if line.startswith("- **") and "Continuous Integration" in line
+        if line.startswith("- **") and "Continuous Integration".casefold() in line.casefold()
     )
-    assert summary in ci_definition
-    files = a3.split('id="cli-9"', 1)[1].split('id="cli-10"', 1)[0]
-    assert all(item in files for item in ("--read-only", "--confine-roots", "outside.txt", "hello.txt"))
-    assert "mkdir -p" not in files and "-Force" not in files
-    pr = a3.split('id="cli-10"', 1)[1].split('id="cli-11"', 1)[0]
-    assert "contents: read" in pr and "git diff HEAD" in pr
-    assert "types: [opened, synchronize]" in pr and "openai/codex-action" in pr
-    assert "id-token: write" not in pr
-    assert pr.index("](handout.md)") < pr.index("](notes.md)")
-    assert f"../../CAPSTONE{suffix}.md#track-a-project" in a3
-    capstone = visible("CAPSTONE").split('id="track-a-project"', 1)[1]
-    assert f"tracks/cli/A3-cli-production{suffix}.md#cli-10" in capstone
+    every_change = {"": "自動檢查一次", ".zh-Hans": "自动检查一次", ".en": "every submitted change automatically"}[suffix]
+    assert "**GitHub Actions**" in ci_definition and every_change in ci_definition
+    check = b5.split('id="cli-10"', 1)[1].split('id="plan-first"', 1)[0]
+    assert "contents: read" in check and "pull_request_target" not in check
+    assert "id-token: write" not in b5 and "contents: write" not in b5
+    # The learner sees the check fail before trusting a pass.
+    red, proof = {
+        "": ("**紅色叉叉**", "看過它亮紅燈"),
+        ".zh-Hans": ("**红色叉叉**", "看过它亮红灯"),
+        ".en": ("**red cross**", "turned red"),
+    }[suffix]
+    pr = b5.split('id="open-pr"', 1)[1].split('id="you-decide"', 1)[0]
+    steps = [pr.index(step) for step in ("**Tests**", "`oops`", red, "`NameError`", proof)]
+    assert steps == sorted(steps)
+    decide = b5.split('id="you-decide"', 1)[1].split('id="cli-11"', 1)[0]
+    assert decide.index("**Files changed**") < decide.index("- [ ]") < decide.index("**Merge pull request**")
+    assert f"../../CAPSTONE{suffix}.md#track-a-project" in b5
+
+
+@pytest.mark.parametrize("suffix", ("", ".en", ".zh-Hans"))
+def test_capstone_links_back_to_the_track_b_flow(suffix: str) -> None:
+    capstone = _without_details((ROOT / f"CAPSTONE{suffix}.md").read_text(encoding="utf-8"))
+    project = capstone.split('id="track-a-project"', 1)[1].split('id="track-b-project"', 1)[0]
+    assert f"](tracks/cli/A3-cli-production{suffix}.md" in project
 
 
 @pytest.mark.parametrize("locale", ("zh-TW", "en", "zh-Hans"))
-def test_everyday_user_chooses_among_four_tools_by_task(locale: str) -> None:
-    text = PAGES["everyday-user"][locale].read_text(encoding="utf-8")
+def test_everyday_user_finds_settings_and_chooses_the_next_stop_by_task(locale: str) -> None:
+    page = PAGES["everyday-user"][locale]
+    text = page.read_text(encoding="utf-8")
     visible = _without_details(text)
-    for term in ("Chat surface", "App／Connector", "CLI Agent", "Local LLM／Runtime"):
-        assert term in visible
-    choice_by_task = {
-        "zh-TW": "按需要選一種就好",
-        "en": "Pick the tool that fits the job",
-        "zh-Hans": "按需要选一种就好",
-    }[locale]
-    assert choice_by_task in visible
-    # A closing punctuation mark before ** and a CJK letter after it leave
-    # visible asterisks in GitHub Markdown. Keep the comparison narrow too.
-    model = next(line for line in visible.splitlines() if "Large Language Model" in line or "large language model (LLM)" in line)
-    assert not re.search(r"）\*\*[\u4e00-\u9fff]", model)
-    entries = re.findall(r'<div class="reader-route-table"[^>]*>(.*?)</table>', visible, re.S)
-    assert len(entries) == 2
-    for section in entries:
-        assert section.count("<th>") == 2 and section.count("<td>") == 4
-    assert "Tier 0" not in visible and "Tier 1" not in visible
-    assert "Tier 2" not in visible and "Tier 3" not in visible
-    for url in EVERYDAY_USER_REQUIRED_READING_URLS:
-        assert url in visible
+    suffix = "" if locale == "zh-TW" else f".{locale}"
+    settings = text.split('id="product-settings"', 1)[1].split("## 📖", 1)[0]
+    assert "](#product-settings)" in _between(page, "make-a-skill", "build-a-workflow")
+    rows = re.findall(r"<tr><td>(.*?)</td><td>(.*?)</td><td>(.*?)</td><td>(.*?)</td><td>(.*?)</td></tr>", settings)
+    assert len(rows) == 6 and settings.count('<th scope="col">') == 5
+    no_skill_page = {"zh-TW": "先貼步驟卡", "en": "Paste the step card instead", "zh-Hans": "先贴步骤卡"}[locale]
+    for _name, permissions, skills, schedules, memory in rows:
+        for cell in (permissions, schedules, memory):
+            assert re.match(r'<a href="https://[^"]+">', cell), cell
+        assert '<a href="https://' in skills or no_skill_page in skills, skills
+
+    next_stop = visible.split("## ✅", 1)[1]
+    for target in (
+        f"../stages/08-agent-interfaces{suffix}.md", f"../CAPSTONE{suffix}.md#track-a-project",
+        f"./for-knowledge-worker{suffix}.md", f"../tracks/cli/A1-cli-intro{suffix}.md",
+        f"../stages/03-tool-use-and-hello-agent{suffix}.md",
+    ):
+        assert f"]({target})" in next_stop, target
+    # Punctuation just inside ** next to a CJK letter outside leaves visible
+    # asterisks in GitHub Markdown.
+    for line in visible.splitlines():
+        for bold in re.finditer(r"\*\*([^*]+)\*\*", line):
+            before, after = line[:bold.start()], line[bold.end():]
+            assert not (re.search(r"[）」”。！？：，]$", bold[1]) and re.match(r"[\u4e00-\u9fff]", after)), line
+            assert not (re.match(r"[（「“]", bold[1]) and re.search(r"[\u4e00-\u9fff]$", before)), line
+    assert not re.search(r"Tier [0-3]", visible)
+    reading = visible.split("## 📖", 1)[1].split("## ⭐", 1)[0]
+    assert tuple(re.findall(r"\]\((https?://[^)]+)\)", reading)) == EVERYDAY_USER_REQUIRED_READING_URLS
 
 
 def _personal_agent_section(locale: str) -> str:
+    return _between(PAGES["everyday-user"][locale], "agent-permissions", "make-a-skill")
+
+
+def _resource_intro(locale: str) -> str:
     visible = _without_details(PAGES["everyday-user"][locale].read_text(encoding="utf-8"))
-    return visible[visible.index(PERSONAL_HEADING):visible.index("## 📖")]
+    return visible.split("## ⭐", 1)[1].split('<table align="center">', 1)[0]
 
 
 def _personal_agent_details(locale: str) -> str:
@@ -1290,8 +1298,9 @@ def test_everyday_user_personal_agents_are_visible_products_with_scoped_verifica
     text = PAGES["everyday-user"][locale].read_text(encoding="utf-8")
     section = _personal_agent_section(locale)
     details = _personal_agent_details(locale)
-    for term in ("Personal Agent", "Approval Gate", "2026-10-02 UTC", "2026-10-16 UTC"):
-        assert term in section, (locale, term)
+    assert "**Approval Gate**" in section
+    for term in ("2026-10-02 UTC", "2026-10-16 UTC"):
+        assert term in _resource_intro(locale), (locale, term)
     visible = _without_details(text)
     for url in PERSONAL_AGENT_RESOURCE_URLS:
         assert _row_for_url(visible, url), (locale, url)
@@ -1310,12 +1319,14 @@ def test_everyday_user_personal_agents_are_visible_products_with_scoped_verifica
     assert FRESHNESS["everyday-user"] in text
     assert "2026-09-22" not in text
     assert "GraphBOT" not in text and "GraphBot" not in text
-    localized = {
-        "zh-TW": ("產品", "模型", "虛構", "先不要連接帳號"),
-        "en": ("products", "model", "fictional", "without connecting accounts"),
-        "zh-Hans": ("产品", "模型", "虚构", "先不要连接账号"),
+    product, model, fictional, no_account = {
+        "zh-TW": ("Muse 是個人 Agent", "Muse Spark 是模型", "虛構", "**先不要連帳號。**"),
+        "en": ("Muse is the personal Agent", "Muse Spark is the model", "fictional", "**Don’t connect an account yet.**"),
+        "zh-Hans": ("Muse 是个人 Agent", "Muse Spark 是模型", "虚构", "**先不要连账号。**"),
     }[locale]
-    assert all(term in section for term in localized)
+    assert product in details and model in details
+    assert fictional in visible.split("## 🎯", 1)[0]
+    assert section.index(no_account) < section.index("```text")
 
 
 @pytest.mark.parametrize("locale", ("zh-TW", "en", "zh-Hans"))
@@ -1462,7 +1473,7 @@ def test_personal_agent_resource_rows_name_an_audience_and_teaching_role(locale:
         assert term in row, (locale, url, term)
     if url in OFFICIAL_PERSONAL_AGENT_RESOURCE_URLS:
         for term in (ordinary_users, official_form):
-            assert term in row, (locale, url, term)
+            assert term in row.casefold(), (locale, url, term)
     if "muse-personal" in url:
         assert {"zh-TW": "小商家", "en": "small-business owners", "zh-Hans": "小商家"}[locale] in row
     assert row.count("⭐") == 3
@@ -1470,21 +1481,23 @@ def test_personal_agent_resource_rows_name_an_audience_and_teaching_role(locale:
 
 @pytest.mark.parametrize("locale", ("zh-TW", "en", "zh-Hans"))
 def test_personal_agent_ratings_disclose_untested_comparisons_and_documented_teaching_value(locale: str) -> None:
-    text = _without_details(PAGES["everyday-user"][locale].read_text(encoding="utf-8"))
-    intro = text[text.index("## ⭐"):text.index('<table align="center">', text.index("## ⭐"))]
+    intro = _resource_intro(locale)
     required = {
         "zh-TW": ("三星是可互相比較的選讀範例", "產品未實測", "評分依官方文件的教學價值"),
-        "en": ("Three stars mark optional examples to compare", "We have not tested these products hands-on", "Ratings reflect documented teaching value"),
-        "zh-Hans": ("三星是可互相比较的选读示例", "产品未实测", "评分依官方文档的教学价值"),
+        "en": ("Three stars mark optional examples to compare", "We haven’t tested these products",
+               "Stars show teaching value, based on documentation"),
+        "zh-Hans": ("三星是可互相比较的选读范例", "产品未实测", "评分依官方文档的教学价值"),
     }[locale]
-    assert all(term in intro for term in required), locale
+    for term in required:
+        assert term in intro, (locale, term)
 
 
 @pytest.mark.parametrize("locale", ("zh-TW", "zh-Hans"))
 def test_introduced_personal_agent_chinese_sentences_stay_within_sixty_visible_characters(locale: str) -> None:
     text = PAGES["everyday-user"][locale].read_text(encoding="utf-8")
-    resource_intro = text[text.index("## ⭐"):text.index('<table align="center">', text.index("## ⭐"))]
-    prose = [_personal_agent_section(locale), resource_intro]
+    # Prompts in the section are copied, not read as prose.
+    section = re.sub(r"```text\n.*?\n```", "", _personal_agent_section(locale), flags=re.DOTALL)
+    prose = [section, _resource_intro(locale)]
     for url in PERSONAL_AGENT_RESOURCE_URLS:
         row = _row_for_url(text, url)
         prose.extend(re.findall(r"<t[dh]\b[^>]*>(.*?)</t[dh]>", row, re.DOTALL))
@@ -1497,14 +1510,29 @@ def test_introduced_personal_agent_chinese_sentences_stay_within_sixty_visible_c
 def test_everyday_user_teaches_permission_and_local_cloud_boundaries(locale: str) -> None:
     text = PAGES["everyday-user"][locale].read_text(encoding="utf-8")
     required = {
-        "zh-TW": ("方案、地區、workspace", "寫入動作", "人工確認", "cloud model", "local-only", "雲端功能"),
-        "en": ("plan, region, and workspace", "write action", "human confirmation", "cloud models", "local-only", "cloud features"),
-        "zh-Hans": ("方案、地区、workspace", "写入动作", "人工确认", "cloud model", "local-only", "云功能"),
+        "zh-TW": ("方案、地區、workspace", "寫入動作", "人工確認"),
+        "en": ("plan, region, and workspace", "write action", "human confirmation"),
+        "zh-Hans": ("方案、地区、workspace", "写入动作", "人工确认"),
     }[locale]
     for token in required:
         assert token.casefold() in text.casefold(), (locale, token)
-    assert re.search(r"Ollama.{0,700}cloud", text, re.DOTALL | re.IGNORECASE)
-    assert re.search(r"LM Studio.{0,500}(cloud|雲端|云)", text, re.DOTALL | re.IGNORECASE)
+
+    # Command-line assistants and local runtimes moved to the pages that install them.
+    suffix = "" if locale == "zh-TW" else f".{locale}"
+    b1 = (ROOT / f"tracks/cli/A1-cli-intro{suffix}.md").read_text(encoding="utf-8")
+    approval, sandbox = {
+        "zh-TW": ("開啟操作前確認", "沙箱"),
+        "en": ("Turn on approval prompts", "sandbox"),
+        "zh-Hans": ("启用操作前确认", "沙箱"),
+    }[locale]
+    assert approval in _row_for_url(b1, "https://github.com/anthropics/claude-code")
+    assert sandbox in _row_for_url(b1, "https://github.com/google-gemini/gemini-cli")
+    setup = (ROOT / f"resources/setup-guide{suffix}.md").read_text(encoding="utf-8")
+    ollama = next(line for line in setup.splitlines() if "https://docs.ollama.com/cloud" in line)
+    assert "https://docs.ollama.com/faq" in ollama
+    assert "`disable_ollama_cloud`" in ollama and "`OLLAMA_NO_CLOUD=1`" in ollama
+    studio = next(line for line in setup.splitlines() if "https://lmstudio.ai/app-privacy" in line)
+    assert "https://lmstudio.ai/docs/app/offline" in studio
 
 
 def test_everyday_user_drops_stale_rankings_counts_times_and_high_risk_starters() -> None:
@@ -1631,8 +1659,8 @@ def test_freshness_urls_and_legacy_landings_are_mirrored(role: str) -> None:
                 "<strong>知识管理", "<strong>MCP", "<summary>🧪", "## 📚", "## 📖",
             ),
             "everyday-user": (
-                "## 📌", "## 🚪", "## ⭐", "<strong>CLI Agent",
-                "## 📖", "<summary>🧰", "## 🚪", "## ✅",
+                "## 📌", "### ", "## ⭐", "### ",
+                "## 📖", "<summary>🧰", "### ", "## ✅",
             ),
         }[role]
         anchor_positions = []
@@ -1646,6 +1674,8 @@ def test_freshness_urls_and_legacy_landings_are_mirrored(role: str) -> None:
                 r'<div class="reader-route-table" role="region" tabindex="0" aria-label="[^"]+">',
                 '', text[anchor_at:marker_at],
             )
+            # Neither do other old addresses stacked on the same heading.
+            landing_gap = re.sub(r'(?<=</a>)\s*<a id="[^"]+"></a>', '', landing_gap)
             assert 0 < len(landing_gap) < 240, (anchor, marker, len(landing_gap))
             anchor_positions.append(anchor_at)
         assert min(anchor_positions) > text.index("<!-- freshness:")
@@ -1733,7 +1763,7 @@ def test_research_question_has_sources_a_comparison_and_a_copyable_prompt(locale
     ):
         assert f"https://aclanthology.org/{paper}/" in row and section in row
     assert re.search(r"^> .*\b10\b.*[?？]$", warmup, re.MULTILINE)
-    goal = {"zh-TW": "一句能驗證的研究問題", "en": "one testable research question",
+    goal = {"zh-TW": "一句能驗證的研究問題", "en": "one testable question",
             "zh-Hans": "一句能验证的研究问题"}
     assert any(line.startswith("- [ ]") and goal[locale] in line for line in exercise.splitlines())
 
@@ -1860,25 +1890,25 @@ def test_role_pages_drop_known_stale_or_unsafe_claims(page: Path) -> None:
         '""',
         "“”",
     )
-    # A decorative image has an empty alt attribute, not stray quotation marks.
-    prose = text.replace(PERSONAL_HEADING, "##")
-    assert not any(token in prose for token in forbidden)
+    assert not any(token in text for token in forbidden)
 
 
 def _assert_new_personal_agent_english_sentences_fit_written_style(text: str) -> None:
-    start = text.index(PERSONAL_HEADING + " Personal Agent")
+    start = text.index('<a id="reminder-practice">')
     end = text.index('<a id="required-reading">', start)
-    intro_start = text.index("The stars are this project's")
+    intro_start = text.index("Stars show teaching value")
     intro_end = text.index("\n\n", intro_start)
     blocks = [text[start:end], text[intro_start:intro_end]]
     for block in blocks:
-        visible = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", block)
+        visible = re.sub(r"```text\n.*?\n```", "", block, flags=re.DOTALL)
+        visible = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", visible)
         visible = visible.replace("**", "").replace("`", "")
+        # Every heading, table cell and list item is a block of its own.
+        visible = re.sub(r"</t[dh]>|\||\n(?=#|- |\d\. )", "\n\n", visible)
         visible = re.sub(r"<[^>]+>", "", visible)
         # Markdown line wrapping does not start a new rendered sentence.
         for paragraph in re.split(r"\n\s*\n", visible):
-            lines = [line.lstrip("- ").strip() for line in paragraph.splitlines() if not line.startswith("## ")]
-            joined = " ".join(lines)
+            joined = " ".join(paragraph.split())
             for sentence in re.split(r"(?<=[.!?])\s+", joined):
                 assert len(re.findall(r"\S+", sentence)) <= 30, sentence
 
@@ -1891,7 +1921,7 @@ def test_new_personal_agent_english_sentences_fit_written_style() -> None:
 @pytest.mark.parametrize("separator", (" ", "\n"))
 def test_personal_agent_english_length_guard_rejects_wrapped_review_sentence(separator: str) -> None:
     text = PAGES["everyday-user"]["en"].read_text(encoding="utf-8")
-    fixed = "Other resources were checked on `2026-08-29 UTC`. The original Personal Agent review was on `2026-10-16 UTC`."
+    fixed = "Personal Agents checked `2026-10-02 UTC` and `2026-10-16 UTC`, others `2026-08-29 UTC`."
     overlong = "Other resources retain their `2026-08-29 UTC` status check; Personal Agent entries were added or re-verified on `2026-10-16 UTC`" + separator + "and receive three stars as optional concrete product examples to compare, rather than required tools."
     assert fixed in text
     with pytest.raises(AssertionError):
@@ -1909,119 +1939,120 @@ def test_resource_lookup_does_not_confuse_a_chooser_with_its_catalog() -> None:
         _row_for_url(chooser + catalog.replace(target, "https://example.com/other"), target)
 
 
-@pytest.mark.parametrize("suffix", ["", ".zh-Hans", ".en"])
-def test_track_a_handout_has_a_fresh_start_and_two_reports(suffix: str) -> None:
+@pytest.mark.parametrize("suffix", ("", ".en", ".zh-Hans"))
+def test_track_b_project_has_a_fresh_start_and_a_safe_handover(suffix: str) -> None:
     def lesson(stem: str) -> str:
         return (ROOT / f"{stem}{suffix}.md").read_text(encoding="utf-8")
 
-    a2 = lesson("tracks/cli/A2-cli-workflow")
-    assert "workflow" in _without_details(a2).lower().split("## 🧩")[1].split("## 📚")[0]
     recipe, when = {
         "": ("食譜", "需要時"),
-        ".zh-Hans": ("菜谱", "需要时"),
-        ".en": ("recipe", "when needed"),
+        ".zh-Hans": ("食谱", "需要时"),
+        ".en": ("recipe", "when you need it"),
     }[suffix]
-    card = next(line for line in a2.splitlines() if line.startswith("- **Skill"))
+    card = next(line for line in lesson("tracks/cli/A2-cli-workflow").splitlines()
+                if line.startswith("- **") and "Skill" in line)
     assert recipe in card and when in card
-    setup = a2.split('id="cli-6"', 1)[1].split("/skills/review-changes/", 1)[0]
-    assert setup.index("git --version") < setup.index("git init") < setup.index("git commit")
-    assert "git add -- README.md" in setup
-    stage5 = lesson("stages/05-claude-code-ecosystem")
-    assert "```text\n.claude/hooks/events.jsonl\n```" in stage5
+    b2 = lesson("tracks/cli/code-and-test")
+    install = f"](../../resources/first-python{suffix}.md#developer-tools)"
+    steps = [b2.index(step) for step in (install, "git init\n", "git add .\n", 'git commit -m "Start"')]
+    assert steps == sorted(steps)
+    assert "git --version" in lesson("resources/first-python").split('id="developer-tools"', 1)[1]
+    # The hook log is written next to the hook, so keep it out of the shared project.
+    separate = {"": "另開一個空資料夾", ".zh-Hans": "另开一个空文件夹", ".en": "a separate empty folder"}[suffix]
+    hook = next(line for line in lesson("stages/harness-and-loop").splitlines() if "`.claude/hooks/log-tool.py`" in line)
+    assert separate in hook
 
-    a3 = lesson("tracks/cli/A3-cli-production")
-    visible = _without_details(a3)
-    prompt = visible.split("## 📌")[0].split("```text\n")[1].split("```")[0]
-    assert prompt.index("[Handout](handout.md)") < prompt.index("[Handout](notes.md)")
-    assert "README.md" in prompt
-    assert prompt.index("MISSING handout.md") < prompt.index("FOUND notes.md")
-    assert "Resolve-Path" in a3 and "pwd" in a3
-    first_step = visible.split('id="cli-10"', 1)[1].split('id="cli-11"', 1)[0]
-    assert "../../resources/examples/handout.yml" in first_step
-    assert ".github/workflows/handout.yml" in first_step
-    assert first_step.index("handout.yml") < first_step.index("codex-action")
+    b4 = lesson("stages/05-claude-code-ecosystem").split('id="reference"', 1)[0]
+    assert "`pwd`" in b4
+    servers = [line for line in b4.splitlines() if "npx -y @modelcontextprotocol" in line]
+    assert len(servers) == 2
+    assert all("/server-filesystem@2.5.0 --read-only --confine-roots " in line for line in servers)
+
+    b5 = lesson("tracks/cli/A3-cli-production")
+    visible = _without_details(b5)
+    assert "```text" not in visible.split('id="cli-10"', 1)[0]
+    first_step = visible.split('id="cli-10"', 1)[1].split('id="plan-first"', 1)[0]
+    assert first_step.index("`.github/workflows/tests.yml`") < first_step.index("```yaml")
     assert "```text" not in first_step
-    example = (ROOT / "resources/examples/handout.yml").read_text(encoding="utf-8")
-    assert example == a3.split("```yaml\n")[1].split("```")[0]
-    assert "BASH_ARGV0" in visible
+    # A model joins the review only after the plain tests, and only as an option.
+    assert b5.index("```yaml") < b5.index('id="ai-in-ci"') < b5.index("codex-action")
+    upgrade = {"": "助手升級後", ".zh-Hans": "助手升级后", ".en": "After an assistant upgrade"}[suffix]
+    assert upgrade in visible.split('id="cli-12"', 1)[1].split('id="ai-in-ci"', 1)[0]
     finish = visible.split("## ✅", 1)[1]
-    for expected in ("hello from A3", "MISSING handout.md", "FOUND notes.md"):
-        assert expected in finish
-    setup_blocks = re.findall(r"```(?:powershell|bash)\n(.*?)\n```", a3, re.S)
-    assert len(setup_blocks) == 4
-    for installer, block in zip(("npm.cmd install", "npm install"), setup_blocks[2:], strict=True):
-        assert installer in block and "--ignore-scripts" in block
-        assert "@modelcontextprotocol" in block and "/server-filesystem" in block
-        assert "$pkg@2.5.0" in block and "dist/index.js" in block
-        assert block.index(installer) < block.index('node "$entry"') < block.index("--read-only")
-        assert '--confine-roots "$root"' in block and "mcp-server-filesystem" not in block
+    red, green = {"": ("紅燈", "綠燈"), ".zh-Hans": ("红灯", "绿灯"), ".en": ("red", "green")}[suffix]
+    assert any(line.startswith("- [ ]") and red in line and green in line for line in finish.splitlines())
+
     handoff = visible.split('id="cli-12"', 1)[1].split("\n## ", 1)[0]
-    assert "MISSING handout.md" in handoff and "FOUND notes.md" in handoff
-    assert "review-changes" in handoff and "git add" not in handoff
-    repeat = a3.split('id="cli-12"', 1)[1].split("<details", 1)[1].split("</details>", 1)[0]
-    assert repeat.index("git add -- notes.md") < repeat.index("SKILL.md") < repeat.index("[Handout](handout.md)")
-    # The optional plugin note has a different install path. Only check the local setup.
-    assert "skills/review-changes/SKILL.md" not in repeat.split("```text", 1)[0]
-    for label in ("Actions", "Handout check", "Summary", "MISSING", "FOUND", "UNCHECKED"):
+    look_only = {"": "只回答，不要改檔", ".zh-Hans": "只回答，不要改文件", ".en": "Don't edit files."}[suffix]
+    steps = [handoff.index(step) for step in ("git clone", "git config core.hooksPath hooks", "```text", look_only)]
+    assert steps == sorted(steps) and "git add" not in handoff
+    for label in ("GitHub Actions", "**Tests**", "**Files changed**", "**Merge pull request**"):
         assert label in visible
-    canonical = (ROOT / "tracks/cli/A3-cli-production.md").read_text(encoding="utf-8")
-    assert a3.split("```yaml\n")[1].split("```")[0] == canonical.split("```yaml\n")[1].split("```")[0]
 
 
-def test_handout_demo_reports_only_fixed_examples(tmp_path: Path) -> None:
-    import hashlib
-    import os
+@pytest.mark.parametrize("suffix", ("", ".en", ".zh-Hans"))
+def test_b5_workflow_is_read_only_pinned_and_really_fails(suffix: str, tmp_path: Path) -> None:
+    import shutil
     import subprocess
     import sys
 
     import yaml
 
-    source = (ROOT / "tracks/cli/A3-cli-production.md").read_text(encoding="utf-8")
-    workflow = yaml.load(source.split("```yaml\n")[1].split("```")[0], Loader=yaml.BaseLoader)
-    assert workflow["on"] == {"pull_request": {"types": ["opened", "synchronize"]}}
+    def embedded(page: str) -> str:
+        block, = re.findall(r"```yaml\n(.*?)```", (ROOT / page).read_text(encoding="utf-8"), re.S)
+        return block
+
+    source = embedded(f"tracks/cli/A3-cli-production{suffix}.md")
+    assert source == embedded("tracks/cli/A3-cli-production.md")
+    workflow = yaml.load(source, Loader=yaml.BaseLoader)
+    assert workflow["name"] == "Tests" and workflow["on"] == "pull_request"
     assert workflow["permissions"] == {"contents": "read"}
-    checkout, check = workflow["jobs"]["handout"]["steps"]
+    assert list(workflow["jobs"]) == ["test"]
+    job = workflow["jobs"]["test"]
+    # A job may not widen the permissions or bring in secrets.
+    assert set(job) == {"runs-on", "timeout-minutes", "steps"} and job["timeout-minutes"] == "5"
+    checkout, check = job["steps"]
     assert re.fullmatch(r"actions/checkout@[0-9a-f]{40}", checkout["uses"])
-    assert checkout["with"] == {
-        "ref": "${{ github.event.pull_request.head.sha }}",
-        "persist-credentials": "false",
-    }
-    assert check["shell"] == "python -I {0}"
-    # Review the embedded program before executing a changed lesson.
-    assert hashlib.sha256(check["run"].encode()).hexdigest() == "41dd0972475914f077702845ba92f366c71399f2caf77ace1148d45d987f9e31"
-    report = tmp_path / "summary"
-    env = {**os.environ, "GITHUB_STEP_SUMMARY": str(report)}
-    (tmp_path / "notes.md").write_text("demo", encoding="utf-8")
-    guide = tmp_path / "README.md"
-    for lines, expected in [
-        ("[Handout](handout.md)", "MISSING handout.md"),
-        ("[Handout](notes.md)", "FOUND notes.md"),
-        ("[Handout](other.md)", "UNCHECKED"),
-        ("[Handout](handout.md)\n[Handout](notes.md)", "UNCHECKED"),
-        ("No links", "UNCHECKED"),
-    ]:
-        guide.write_text(lines, encoding="utf-8")
-        report.unlink(missing_ok=True)
-        subprocess.run([sys.executable, "-I", "-c", check["run"]], cwd=tmp_path, env=env, check=True, timeout=10)
-        assert report.read_text(encoding="utf-8").splitlines() == [expected]
-        assert guide.read_text(encoding="utf-8") == lines
+    assert checkout == {"uses": checkout["uses"], "with": {"persist-credentials": "false"}}
+    assert check == {"run": "python3 -m unittest"}
+
+    # Run the same command on the practice project. The lesson adds one bad line, then removes it.
+    project = tmp_path / "shopping-list"
+    language = suffix.lstrip(".") or "zh-TW"
+    shutil.copytree(ROOT / "examples/shopping-list" / language, project, ignore=shutil.ignore_patterns("__pycache__"))
+    program = project / "shopping.py"
+    broken = program.read_text(encoding="utf-8")
+    fixed = broken.replace("if food in fridge:", 'if food in fridge and fridge[food]["expires"] >= today:')
+    assert fixed != broken
+    for content, passed, shown in ((fixed, True, "OK"), (fixed + "oops\n", False, "NameError"), (fixed, True, "OK")):
+        program.write_text(content, encoding="utf-8")
+        command = [sys.executable, "-B", *check["run"].split()[1:]]
+        result = subprocess.run(command, cwd=project, capture_output=True, text=True, encoding="utf-8", timeout=30)
+        assert (result.returncode == 0) == passed and shown in result.stderr
 
 
-@pytest.mark.parametrize("suffix", ("", ".zh-Hans", ".en"))
-def test_handout_role_and_capstone_prompts_fit_a_phone(suffix: str) -> None:
+@pytest.mark.parametrize("suffix", ("", ".en", ".zh-Hans"))
+def test_track_role_and_capstone_prompts_fit_a_phone(suffix: str) -> None:
     from unicodedata import east_asian_width
 
-    def prompts(page: str) -> list[str]:
+    def prompts(page: str, end: str) -> list[str]:
         text = (ROOT / f"{page}{suffix}.md").read_text(encoding="utf-8")
-        return re.findall(r"```text\n(.*?)\n```", _without_details(text), re.DOTALL)
+        blocks = re.findall(r"```(?:text|markdown)\n(.*?)\n```", _without_details(text).split(end, 1)[0], re.DOTALL)
+        assert blocks, page
+        return blocks
 
-    opening = prompts("stages/05-claude-code-ecosystem")[0]
-    reports = [p for p in prompts("tracks/cli/A3-cli-production") if "MISSING handout.md" in p]
-    assert len(reports) == 3
+    lessons = [
+        *prompts("tracks/cli/A1-cli-intro", "## 🎯"),
+        *prompts("tracks/cli/A2-cli-workflow", "## 🎯"),
+        *prompts("stages/05-claude-code-ecosystem", 'id="reference"'),
+        *prompts("tracks/cli/A3-cli-production", "## 🎯"),
+    ]
     exercises = []
     for role in ("researcher", "developer", "teacher", "knowledge-worker", "everyday-users"):
         path = ROOT / f"branches/for-{role}{suffix}.md"
-        visible = _without_details(path.read_text(encoding="utf-8"))
+        # The everyday page keeps two optional prompts in a folded block.
+        text = path.read_text(encoding="utf-8")
+        visible = text if role == "everyday-users" else _without_details(text)
         exercise = visible.split("## 🛠", 1)[1].split("\n## ", 1)[0]
         blocks = re.findall(r"```text\n(.*?)\n```", exercise, re.DOTALL)
         assert blocks, path
@@ -2030,7 +2061,7 @@ def test_handout_role_and_capstone_prompts_fit_a_phone(suffix: str) -> None:
     capstone = (ROOT / f"CAPSTONE{suffix}.md").read_text(encoding="utf-8")
     quotes = re.findall(r"~~~text\n(.*?)\n~~~", _without_details(capstone), re.DOTALL)
     assert len(quotes) >= 3
-    for prompt in [opening, *reports, *exercises, *quotes]:
+    for prompt in [*lessons, *exercises, *quotes]:
         for line in prompt.splitlines():
             # At 320 px GitHub leaves about 178 px after padding in a copyable block.
             # Estimate the observed CJK / Latin glyph widths with a little room to spare.

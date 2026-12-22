@@ -475,7 +475,7 @@ Glossary 的快速地图、工具身份表、每个词的 heading 和一句白�
 
 ### 内部链接
 - 章节之间：相对路径 `[C3](04-agent-frameworks.md)`
-- Branch ↔ README：`[← 回主路线](../README.zh-Hans.md)`
+- Branch ↔ README：`[← 回到主路线](../README.zh-Hans.md)`
 - 跨 stage 引用同一 repo：用全名 + 链接，不要只写“之前提过”
 
 ### 外部链接

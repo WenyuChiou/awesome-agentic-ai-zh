@@ -14,10 +14,10 @@ Think of the assistant as someone who comes to your home to help cook. They know
 
 ## 📌 Learning Goals
 
-- Tell which tasks the assistant can do on its own, and which need a tool, a connected account or a question to you first.
-- Explain how a connector differs from MCP.
+- Tell which tasks the assistant can do on its own, and which need a **tool**, a connected account or a question to you first.
+- Explain how a **connector** differs from **MCP** (Model Context Protocol).
 - Ask the assistant to remember one small habit, and to forget it again.
-- Use a step card once, and see what it looks like saved as a Skill.
+- Use a step card once, and see what it looks like saved as a **Skill**.
 
 ## 🧩 Nine Core Terms First
 
@@ -27,7 +27,7 @@ No need to memorize these. Start with the kitchen column, then come back when yo
 <table align="center">
 <thead><tr><th scope="col">What it helps with</th><th scope="col">Core term</th><th scope="col">In the kitchen</th><th scope="col">What the assistant does</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Doing things</th><td><strong>Tool</strong></td><td>Pots and a stove. Without a pot, you can only talk about cooking.</td><td>Looks online for today’s supermarket closing time. Without a tool, it can only answer from memory, which may be long out of date.</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Doing things</th><td><strong>Tool</strong></td><td>Pots and a stove. Without a pot, you can only talk about cooking.</td><td>Looks online for today’s supermarket closing time. Without a tool, it can only answer from what it already knows, which may be long out of date.</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Opening your things</th><td><strong>Connector</strong> (some products call it an App)</td><td>The key to one cupboard. Your helper can open it only if you hand over the key.</td><td>Connects to your cloud notes and reads the shopping list.</td></tr>

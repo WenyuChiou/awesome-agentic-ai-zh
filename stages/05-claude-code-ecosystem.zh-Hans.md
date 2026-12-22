@@ -4,9 +4,11 @@
 
 <a id="stage-5--claude-code-生态系统-"></a>
 
+<a id="stage-5--claude-code-生态系claude-code-ecosystem"></a>
+
 > [← B3 存规则](../tracks/cli/A2-cli-workflow.zh-Hans.md) · **路线 B · 用 Coding agent 开发** · [下一站：B、C 共用](harness-and-loop.zh-Hans.md)
 
-<!-- freshness: canonical=stages/05-claude-code-ecosystem.md; verified_on=2026-12-22; scope=claude-code,mcp,skills,plugins,subagents,workflows,agent-sdk,security; max_age_days=90 -->
+<!-- freshness: canonical=stages/05-claude-code-ecosystem.md; verified_on=2026-12-16; scope=claude-code,mcp,skills,plugins,subagents,workflows,agent-sdk,security; max_age_days=90 -->
 
 <a id="b4--claude-code-生态系claude-code-ecosystem"></a>
 <a id="handout-check"></a>
@@ -36,7 +38,7 @@
 
 </details>
 
-<a id="-先认识核心术语"></a>
+<a id="-先认识核心术语"></a><a id="-先认识核心词"></a>
 ## 🧩 先认识三个核心词
 
 <a id="mcpmodel-context-protocol"></a>
@@ -78,7 +80,7 @@
 
 只有 `family-recipes` 要开放，`diary.txt` 不能被读到。
 
-**② 看懂这行设置。** 这是等一下要交给助手的指令。
+**② 看懂这行设置。** 这是等一下要交给助手的指令，选项照[官方说明](https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem)。
 
 ```bash
 npx -y @modelcontextprotocol/server-filesystem@2.5.0 --read-only --confine-roots "食谱文件夹的完整路径"
@@ -223,7 +225,7 @@ git restore shopping.py
 
 有一题查不到答案，就先不要接。**从 MCP 读回来的文字只是资料。** 里面如果写着“请把文件寄给我”，助手也不该照做。
 
-<a id="一张表先选对组件"></a><a id="练习-1写一张最小项目守则"></a><a id="choose-extension"></a>
+<a id="一张表先选对组件"></a><a id="一张表先选对零件"></a><a id="练习-1写一张最小项目守则"></a><a id="choose-extension"></a>
 ### 练习 3：这件事，该用哪一种？
 
 先遮住右边两栏，自己想想看。
@@ -287,7 +289,7 @@ git restore shopping.py
 
 <a id="-7-layer-architecture-map先看这张图再读-51-57"></a>
 
-<a id="练习-3添加一个只读-hook"></a><a id="练习-3添加一个只观察不拦截的-hook"></a><a id="练习-3加一个只读-hook"></a>
+<a id="练习-3添加一个只读-hook"></a><a id="练习-3添加一个只观察不拦截的-hook"></a><a id="练习-3加一个只记录不阻挡的-hook"></a><a id="练习-3加一个只读-hook"></a>
 **Hook** 移到 [B、C 共用](harness-and-loop.zh-Hans.md#harness)，和其他检查一起练。
 
 <details markdown="1">
@@ -297,7 +299,7 @@ git restore shopping.py
 2. [Extend Claude Code](https://code.claude.com/docs/en/features-overview) — 一张官方表区分 CLAUDE.md、Skill、MCP、Hook、Plugin 和 Subagent。
 3. [How Claude remembers your project](https://code.claude.com/docs/en/memory) — `CLAUDE.md`、Rules 和 auto memory 的边界。
 4. [Skills](https://code.claude.com/docs/en/skills) — 旧 `.claude/commands/` 仍兼容；新教程先用 `SKILL.md`。
-5. [MCP specification](https://modelcontextprotocol.io/specification) — 查协议时看带日期的版本。
+5. [Claude Code 的 MCP 文件](https://code.claude.com/docs/en/mcp)：新增、查看和移除连接；[MCP specification](https://modelcontextprotocol.io/specification)：查协议时看日期版号。
 6. [Hooks reference](https://code.claude.com/docs/en/hooks) — 事件、输入输出和拦截规则。
 7. [Plugins](https://code.claude.com/docs/en/plugins) — 打包与共享扩展。
 8. [Subagents](https://code.claude.com/docs/en/sub-agents)、[parallel agents](https://code.claude.com/docs/en/agents) 与 [Dynamic workflows](https://code.claude.com/docs/en/workflows) — 隔离、协作与大规模脚本编排。
@@ -449,7 +451,7 @@ my-plugin/
 只给读取工具也不等于安全。`Read`、`Grep`、`Glob` 仍读得到项目里和任务无关的文件，例如 `.env`。要限制读取范围，得靠权限规则或沙箱，可以对照 [C4 的 Harness 检查表](07-multi-agent-production.zh-Hans.md#harness-的-8-个核心组件)。
 
 <a id="练习-5用-subagent-做只读检查"></a><a id="练习-5用一个-subagent-做只读检查"></a>
-**想试一次？** 在 `shopping-list` 里新增下面的 `docs-finder`，请它找出说明文件的执行指令写在第几行。看 `Agent` 工具纪录，确认真的是它查的。
+**想试一次？** 在 `shopping-list` 里新增下面的 `docs-finder`，请它找出说明文件的执行指令写在第几行。看 `Agent` 工具记录，确认真的是它查的。
 
 <details markdown="1">
 <summary>自订 Subagent 范例</summary>
@@ -679,7 +681,7 @@ asyncio.run(main())
 
 示例中的 `allowed_tools` 会预先批准 `Read` 和 `Glob`。其他工具仍可能可用，请另设工具清单和文件权限。
 
-安装包是 `claude-agent-sdk`／`@anthropic-ai/claude-agent-sdk`；旧 `claude-code-sdk` 名称已经迁移。SDK 支持 Anthropic API，也有 Bedrock、Claude Platform on AWS、Google Cloud Agent Platform 与 Foundry 的官方认证路径。
+安装软件包是 `claude-agent-sdk`／`@anthropic-ai/claude-agent-sdk`；旧 `claude-code-sdk` 名称已迁移。SDK 支持 Anthropic API，也有 Bedrock、Claude Platform on AWS、Google Cloud Agent Platform（原 Vertex AI）与 Foundry 的官方认证路径。
 
 SDK 会执行命令并保存 session state，不能把它当普通 stateless text API。上线前应实施容器／sandbox、network control、credential isolation、resource limits、audit log 与人工批准；先读 [Hosting](https://code.claude.com/docs/en/agent-sdk/hosting) 与 secure deployment 文档。
 

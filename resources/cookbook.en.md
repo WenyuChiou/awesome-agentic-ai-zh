@@ -6,7 +6,7 @@
 
 Pick an example you want to try and follow the first step. Expand the instructions when you need more detail.
 
-If these terms are new to you, first return to [B4: Claude Code Ecosystem](../stages/05-claude-code-ecosystem.en.md). To compare OpenRouter, Pi, OpenCode, and Ollama, open the [Complete CLI Agent Guide](cli-agents-guide.en.md).
+If these terms are new to you, first return to [B4: Connect a tool](../stages/05-claude-code-ecosystem.en.md). To compare OpenRouter, Pi, OpenCode, and Ollama, open the [Complete CLI Agent Guide](cli-agents-guide.en.md).
 
 ## 📌 What this Cookbook helps you do
 

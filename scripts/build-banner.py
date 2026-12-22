@@ -255,7 +255,9 @@ def icon_boxes(locale):
         cx, cy = x + 74, y + h // 2
         boxes[f"card-{route}"] = {"a": (cx-17, cy-25, 34, 50), "b": (cx-3, cy+4, 26, 14), "c": (cx-47, cy-47, 94, 94)}[route]
     for name, (cx, cy) in circle_icons(locale).items():
-        boxes[name] = (cx-20, cy-20, 40, 40)
+        # Crop only the icon, so its movement never cuts the circle outline.
+        half = CIRCLES[name.partition("-")[0]]["size"] // 2 + 1
+        boxes[name] = (cx-half, cy-half, 2*half, 2*half)
     nodes, _ = geometry(locale)
     for name in STATIONS:
         x, y, w, h, _ = nodes[name]

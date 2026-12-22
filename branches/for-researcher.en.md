@@ -27,8 +27,6 @@ The number is real. What did the authors count?
 <a id="choose-your-route"></a>
 ### Which track next?
 
-After the first exercise, pick a track.
-
 <div class="reader-table-picker" align="center" markdown="1">
 
 | What you want to do | Track | Start here |
@@ -236,7 +234,7 @@ Check numbers, datasets and scope. For question 3, find the results. Did the aut
 </table>
 </div>
 
-Google renamed NotebookLM on 2026-07-16. Follow each citation to check the claim.
+Google renamed NotebookLM to Gemini Notebook on 2026-07-16. Follow each citation to check it.
 
 <a id="required-reading"></a>
 ## 📖 Required reading

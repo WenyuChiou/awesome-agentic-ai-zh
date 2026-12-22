@@ -109,7 +109,7 @@ python starter_anthropic.py
 | [Stage 2](../stages/02-prompt-engineering.md) | Prompt 設計與小型評測迴圈 | `stage-2/`：1 個 |
 | [C1](../stages/03-tool-use-and-hello-agent.md) | **工具使用與第一個 Agent Loop** | `stage-3/`：6 個 |
 | [C3](../stages/04-agent-frameworks.md) | **Workflow Graph 與 Agent 框架** | `stage-4/`：5 個；各用自己的 Python 3.11 環境 |
-| [B4](../stages/05-claude-code-ecosystem.md) | Claude Code 生態與 Skill | `stage-5/`：1 個；其餘是章內練習 |
+| [B4](../stages/05-claude-code-ecosystem.md) | 接工具、Claude Code 零件與 Skill | `stage-5/`：1 個；其餘是章內練習 |
 | [C2](../stages/06-memory-rag.md) | Embedding、RAG 與 Memory | `stage-6/`：5 個 |
 | [C4](../stages/07-multi-agent-production.md) | **Agent Production Engineering** | `stage-7/`：6 個；核心順序是 Eval → Observability → Safe Execution → Deploy |
 | [B1–B5](../tracks/cli/A1-cli-intro.md) | CLI 工作流 | 章內練習，用同一份[買菜清單](shopping-list/shopping-list.zip) |

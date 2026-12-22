@@ -265,7 +265,6 @@ track_a2_fact_pack:
     gemini_cli_skills: 'https://geminicli.com/docs/cli/using-agent-skills/'
     opencode_skills: 'https://opencode.ai/docs/skills/'
     specification: 'https://agentskills.io/specification'
-    writing_style: 'https://learn.chatgpt.com/docs/personalize'
     design_review: 'https://github.com/google/elephant-goldfish-model'
 
 track_a1_fact_pack:

@@ -45,7 +45,7 @@ CORE_LABELS = {
     ),
 }
 QUICK_START = (
-    "../tracks/cli/A1-cli-intro.md",
+    "../branches/for-everyday-users.md#reminder-practice",
     "../stages/00-foundations.md",
     "study-plan.md",
     "courses.md",
@@ -170,7 +170,7 @@ def test_resource_hub_keeps_router_and_table_order_in_locale_parity() -> None:
         table = visible.split("## 📚", 1)[1].split("## 🔁", 1)[0]
         router_signatures[locale] = [
             _locale_neutral_href(markdown_href or html_href)
-            for markdown_href, html_href in re.findall(r'\]\(([^)]+\.md)\)|href="([^"]+\.md)"', router)
+            for markdown_href, html_href in re.findall(r'\]\(([^)]+\.md(?:#[^)]*)?)\)|href="([^"]+\.md(?:#[^"]*)?)"', router)
         ]
         guides = ["../resources/github-guide.md", "../resources/first-python.md"]
         assert tuple(router_signatures[locale]) == QUICK_START

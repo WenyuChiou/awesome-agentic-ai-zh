@@ -45,7 +45,7 @@ def test_study_plan_is_readable_without_scripting(suffix, tmp_path):
     topics = re.findall(r"<h2\b[^>]*>.*?</h2>\s*<p>(.*?)</p>\s*<ol>(.*?)</ol>", guide, re.S)
     assert len(topics) == guide.count("<h2") == 4
     for (example, tasks), slug in zip(topics, (
-        "../stages/05-claude-code-ecosystem",
+        "../stages/tools-and-skills",
         "../stages/01-llm-basics",
         "../branches/for-everyday-users",
         "../stages/03-tool-use-and-hello-agent",
@@ -53,8 +53,8 @@ def test_study_plan_is_readable_without_scripting(suffix, tmp_path):
         assert example and tasks.count("<li>") == 3
         assert f'href="{slug}{suffix}.md' in tasks
     assert "Skill" in topics[0][0]
-    assert all(t in topics[2][0] for t in ("14:00–15:00", "14:30–16:00"))
-    assert "15:30–16:00" in topics[2][1] and "26°C" in topics[3][0]
+    assert all(t in topics[2][0] for t in ("17:00–20:00", "18:00–21:00"))
+    assert "20:30–22:00" in topics[2][1] and "26°C" in topics[3][0]
     assert guide.count("<pre>") == 0 and instructions.count("<pre>") == 1
     lines = text.split("```text", 1)[1].split("```", 1)[0].strip().splitlines()
     # GitHub code blocks do not wrap. Leave room for padding on a 320px screen.
@@ -87,14 +87,16 @@ def test_resume_links_and_weekly_report_order(suffix):
         return (ROOT / f"{stem}{suffix}.md").read_text(encoding="utf-8")
 
     home = page("README")
-    build = home.split("<strong>B · ", 1)[1].split("</tr>", 1)[0]
+    build = home.split("<strong>C · ", 1)[1].split("</tr>", 1)[0]
     assert f"resources/first-python{suffix}.md#developer-tools" in build
     assert f"03-tool-use-and-hello-agent{suffix}.md" in build
     assert "#expense-practice" not in build
-    shared = home.split("</table>", 1)[1].split("### Track A", 1)[0]
+    shared = home.split("</table>", 1)[1].split("<strong>A1</strong>", 1)[0]
     assert f"00-foundations{suffix}.md#expense-practice" in shared
     assert f"01-llm-basics{suffix}.md" in shared
-    assert f"A2-cli-workflow{suffix}.md#cli-6" in page("tracks/cli/A3-cli-production").split("<details", 1)[0]
+    production = page("tracks/cli/A3-cli-production")
+    assert f"](../../stages/harness-and-loop{suffix}.md)" in production.split("<details", 1)[0].split("## 🚪", 1)[1]
+    assert f"](A2-cli-workflow{suffix}.md#cli-5)" in production
     assert "#reminder-practice" in page("branches/for-knowledge-worker")
     text = page("CAPSTONE")
     assert "E01" in text and "E12" in text

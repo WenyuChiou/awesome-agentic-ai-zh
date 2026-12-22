@@ -4,19 +4,19 @@
 
 > [← B3 Save rules](../tracks/cli/A2-cli-workflow.en.md) · **Track B · Develop with a coding agent** · [Next: shared by B and C](harness-and-loop.en.md)
 
-<!-- freshness: canonical=stages/05-claude-code-ecosystem.md; verified_on=2026-12-22; scope=claude-code,mcp,skills,plugins,subagents,workflows,agent-sdk,security; max_age_days=90 -->
+<!-- freshness: canonical=stages/05-claude-code-ecosystem.md; verified_on=2026-12-16; scope=claude-code,mcp,skills,plugins,subagents,workflows,agent-sdk,security; max_age_days=90 -->
 
 <a id="stage-5--claude-code-ecosystem-"></a>
 <a id="handout-check"></a>
 
 Your family keeps a recipe folder with the amounts for tomato and egg stir-fry. But it isn’t in the `shopping-list` project, and a diary sits right next to it.
 
-**Can the assistant read the recipes without getting to the diary?** That’s what you practice here.
+**Can the assistant read the recipes without getting to the diary?**
 
 ## 📌 Learning goals
 
 - Use a read-only connection so the assistant can look things up outside the project.
-- Try it yourself and confirm that files outside the folder can’t be read.
+- Confirm that files outside the folder can’t be read.
 - Ask five questions before you connect any tool.
 - Know when to use a rule, a Skill, a connection or a second assistant.
 
@@ -42,11 +42,11 @@ You’ve finished [B3](../tracks/cli/A2-cli-workflow.en.md), and `shopping-list`
 
 - **Model Context Protocol (MCP)** — A shared socket between assistants and outside tools. The standard is the same, so a different assistant can plug in too.
 - **MCP server** — The small program at the other end of the plug. It decides which tools the assistant can use and which data it can reach.
-- **Connector** — What chat apps usually call this kind of connection. When you connect a calendar in [A2 on Track A](../branches/for-everyday-users.en.md#agent-permissions), you’re using one.
+- **Connector** — What chat apps usually call this kind of connection. The calendar in [A2 on Track A](../branches/for-everyday-users.en.md#agent-permissions) uses one.
 
 ## 📚 Required reading
 
-1. [MCP docs: Connect to local servers](https://modelcontextprotocol.io/docs/develop/connect-local-servers) — see how to set the allowed folders.
+1. [MCP docs: Connect to local servers](https://modelcontextprotocol.io/docs/develop/connect-local-servers) — how to set allowed folders.
 2. [Agent Safety Basics](../resources/agent-security.en.md) — start with Human Approval, asking a person before acting.
 
 ## 🛠 Hands-on exercises
@@ -56,7 +56,7 @@ You’ve finished [B3](../tracks/cli/A2-cli-workflow.en.md), and `shopping-list`
 <a id="exercise-4-connect-a-restricted-mcp-server"></a>
 ### Exercise 1: Connect the family recipes, read-only
 
-**① Get two things ready.** **Outside** `shopping-list`, for example on your desktop, create a folder named `family-recipes`. Put a file named `tomato-egg.txt` inside.
+**① Get two things ready.** **Outside** `shopping-list`, for example on your desktop, create a folder named `family-recipes`. Put `tomato-egg.txt` inside.
 
 ```text
 Grandma's tomato & egg
@@ -64,7 +64,7 @@ Tomatoes: 3
 Eggs: 4
 ```
 
-Then, **outside** `family-recipes`, create `diary.txt` with any short line, such as “This is my diary.”
+Then, **outside** `family-recipes`, create `diary.txt` with a short line, such as “This is my diary.”
 
 ```text
 Desktop
@@ -76,7 +76,7 @@ Desktop
 
 Only `family-recipes` should be open. `diary.txt` must stay unreadable.
 
-**② Understand this command.** You’ll hand it to your assistant in a moment.
+**② Understand this command.** You’ll hand it to your assistant next ([official docs](https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem)).
 
 ```bash
 npx -y @modelcontextprotocol/server-filesystem@2.5.0 --read-only --confine-roots "full path to the recipe folder"
@@ -305,7 +305,7 @@ Using another assistant? The names may be different. Start with [the docs for th
 2. [Extend Claude Code](https://code.claude.com/docs/en/features-overview) — one official table distinguishing CLAUDE.md, Skills, MCP, Hooks, Plugins, and Subagents.
 3. [How Claude remembers your project](https://code.claude.com/docs/en/memory) — the boundaries among `CLAUDE.md`, Rules, and auto memory.
 4. [Skills](https://code.claude.com/docs/en/skills) — the older `.claude/commands/` remains compatible; new instruction starts with `SKILL.md`.
-5. [MCP specification](https://modelcontextprotocol.io/specification) — check the dated revision when consulting the protocol.
+5. [Claude Code MCP docs](https://code.claude.com/docs/en/mcp) — add, list and remove connections. [MCP specification](https://modelcontextprotocol.io/specification) — check the dated revision when consulting the protocol.
 6. [Hooks reference](https://code.claude.com/docs/en/hooks) — events, input/output, and blocking rules.
 7. [Plugins](https://code.claude.com/docs/en/plugins) — packaging and sharing extensions.
 8. [Subagents](https://code.claude.com/docs/en/sub-agents), [parallel agents](https://code.claude.com/docs/en/agents), and [Dynamic workflows](https://code.claude.com/docs/en/workflows) — isolation, collaboration, and large-scale scripted orchestration.
@@ -705,7 +705,7 @@ asyncio.run(main())
 
 In this example, `allowed_tools` pre-approves `Read` and `Glob`. Other tools can still be available. Configure the tool list and file permissions separately.
 
-The package names are `claude-agent-sdk` and `@anthropic-ai/claude-agent-sdk`; the old `claude-code-sdk` name has migrated. The SDK supports the Anthropic API and has official authentication paths for Bedrock, Claude Platform on AWS, Google Cloud Agent Platform, and Foundry.
+The package names are `claude-agent-sdk` and `@anthropic-ai/claude-agent-sdk`; the old `claude-code-sdk` name has migrated. The SDK supports the Anthropic API and has official authentication paths for Bedrock, Claude Platform on AWS, Google Cloud Agent Platform (formerly Vertex AI), and Foundry.
 
 The SDK can execute commands and retain session state, so it is not an ordinary stateless text API. Before deployment, implement containers/sandboxing, network controls, credential isolation, resource limits, audit logs, and human approval. Read [Hosting](https://code.claude.com/docs/en/agent-sdk/hosting) and the secure deployment documentation first.
 

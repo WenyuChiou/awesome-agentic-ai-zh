@@ -408,7 +408,7 @@ Also confirm:
 | Understand models, Tokens, Context Windows, and APIs | [Stage 1 — LLM Basics](../stages/01-llm-basics.en.md) |
 | Learn Prompt directly | [Stage 2 — Prompt Engineering](../stages/02-prompt-engineering.en.md) |
 | Work with a CLI Agent | [B1 — CLI Basics](../tracks/cli/A1-cli-intro.en.md) |
-| Understand Claude Code, MCP, Skills, Plugins, and Subagents | [B4 — Claude Code Ecosystem](../stages/05-claude-code-ecosystem.en.md) |
+| Understand Claude Code, MCP, Skills, Plugins, and Subagents | [B4 — Connect a tool, with Claude Code parts in the second half](../stages/05-claude-code-ecosystem.en.md) |
 | Use local models | [Cookbook: local LLM walkthrough](cookbook.en.md#6-local-llm--cli-agent-quick-walkthrough) |
 | Still cannot distinguish OpenRouter, Ollama, OpenCode, or Pi | [Glossary: distinguish five tool identities](glossary.en.md#-separate-five-tool-identities-first) |
 

@@ -337,10 +337,6 @@ body :is(.md-header, .md-tabs) {
 .aaz-glyph--everyday-users { background-image: url("../../resources/ui/course/everyday-users.webp"); }
 .aaz-glyph--check { background-image: url("../../resources/ui/course/check.webp"); }
 .aaz-glyph--key { background-image: url("../../resources/ui/course/key.webp"); }
-.md-typeset .aaz-glyph--ecosystem {
-  background-image: url("../../resources/ui/brands/claude.svg");
-}
-
 .md-typeset .aaz-section-glyph,
 .md-typeset img.course-symbol {
   --aaz-glyph-size: 1.28em;

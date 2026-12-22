@@ -2,7 +2,7 @@
 
 > **繁體中文** | [简体中文](./A1-cli-intro.zh-Hans.md) | [English](./A1-cli-intro.en.md)
 
-<a id="a1--選一個-cli-agent安全地完成第一個小任務"></a>
+<a id="a1--請助手改一行改錯了怎麼還原"></a><a id="a1--選一個-cli-agent安全地完成第一個小任務"></a>
 
 > [← 回主路線 README](../../README.md) · **路線 B · 用 Coding agent 開發** · [下一站：B2](code-and-test.md)
 
@@ -30,7 +30,7 @@
 
 <a id="你現在只要做這件事"></a>
 <a id="choose-cli"></a>
-<a id="依現有條件選入口"></a>
+<a id="依現有條件選入口"></a><a id="你平常在哪裡工作"></a>
 ## 你想在哪裡用？
 
 挑你已經有帳號的那一家就好。這一站的做法，換哪一家都一樣。
@@ -55,7 +55,7 @@
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">改完後</th><td><strong>差異（Diff）</strong></td><td>改前、改後擺在一起，看哪裡不一樣。</td><td>應該只有一行不同。</td></tr>
-<tr><td><strong>還原（Restore）</strong></td><td>放回原來的樣子。</td><td>用留著的原檔蓋回去。</td></tr>
+<tr><td><strong>還原（Restore）</strong></td><td>把檔案放回原來的樣子。</td><td>用留著的原檔蓋回去。</td></tr>
 </tbody>
 </table>
 </div>
@@ -144,12 +144,12 @@ README.txt 哪一行
 </details>
 
 <a id="cli-1"></a>
-<a id="動手練習-cli-1在-demo-repo-內先讀取再做一個可復原的小改動"></a>
+<a id="動手練習-cli-1在-demo-repo-內先讀取再做一個可復原的小改動"></a><a id="動手練習-cli-1改一行再還原副本"></a>
 ### 練習 2：改一行，再還原
 
 **① 切回可以改檔的模式。** 助手大致分兩種，先弄清楚你的是哪一種。
 
-- **改之前先問你。** Claude Code 用 `claude --permission-mode manual` 開啟。Codex CLI 用 `codex --sandbox read-only --ask-for-approval on-request`。Copilot CLI、Antigravity CLI 和 Gemini CLI 的預設模式也會先問。看清楚只有一行，再按同意。
+- **改之前先問你。** Claude Code 用 `claude --permission-mode manual` 開啟。Codex CLI 用 `codex --sandbox read-only --ask-for-approval on-request`。它要離開唯讀時才問，同意一次可能改好幾處。Copilot CLI、Antigravity CLI 和 Gemini CLI 的預設模式也會先問。看清楚只有一行，再按同意。
 - **先改，再讓你決定留不留。** Cursor、VS Code 裡的 Copilot 和 OpenCode 屬於這種。改完先看標出來的地方，不對就撤銷。
 
 **② 貼上這段。**
@@ -171,11 +171,11 @@ README.txt 哪一行
 
 **⑤ 再改一次，這次留著。** 重貼第 ② 步的那段，再檢查一次。下一站會接著用。
 
-<a id="cli-2"></a>
+<a id="cli-2下次還要提醒它別猜時間嗎"></a><a id="cli-2"></a>
 <a id="動手練習-cli-2讓專案規則被正確讀到"></a>
-<a id="cli-3"></a>
+<a id="cli-3換個助手它也會先問我嗎"></a><a id="cli-3"></a>
 <a id="動手練習-cli-3用第二個-harness-重跑同一個請求"></a>
-<a id="cli-4"></a>
+<a id="cli-4登入了怎麼還是不能改檔"></a><a id="cli-4"></a>
 <a id="動手練習-cli-4用假憑證觀察認證失敗"></a>
 ### 卡住了？先看是哪一種
 

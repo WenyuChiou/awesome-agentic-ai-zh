@@ -4,8 +4,6 @@
 
 **RAG**（Retrieval-Augmented Generation）：先找相关资料，再依资料回答。
 
-[繁體中文](advanced-rag.md) | [English](advanced-rag.en.md) | [简体中文](advanced-rag.zh-Hans.md)
-
 <!-- freshness: canonical=resources/advanced-rag.md; verified_on=2026-12-16; scope=rag,retrieval,reranking,graph-rag,evaluation,project-status; max_age_days=90 -->
 
 ← [回到 C2：RAG 与 Memory](../stages/06-memory-rag.zh-Hans.md)

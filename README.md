@@ -55,7 +55,7 @@
 ## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" alt=""> 課程地圖
 三條路線都會用到前面四章。熟悉的部分可以跳過，也可以[按情境挑練習](#依工作或日常需要挑練習)，或[安排學習計畫](resources/study-plan.md)。
 
-**要花多久？** 每週學 5–8 小時，**路線 A 約 2 週、B 約 8–10 週、C 約 16–22 週**，都包含共用基礎。
+<a id="共用基礎stage-02"></a>**要花多久？** 每週學 5–8 小時，**路線 A 約 2 週、B 約 8–10 週、C 約 16–22 週**，都包含共用基礎。這是安排參考，不是截止日期。
 
 ### 共用基礎：Stage 0–3
 
@@ -66,7 +66,7 @@
 <tr><td><strong>0</strong> · <a href="stages/00-foundations.md">認識 AI 代理人</a></td><td><strong>個人 AI 代理人也是 AI Agent 嗎？</strong><br>看看它怎麼改行程，什麼事該先問你。</td></tr>
 <tr><td><strong>1</strong> · <a href="stages/01-llm-basics.md">認識語言模型</a></td><td><strong>AI 代理人的「大腦」是什麼？</strong><br>看語言模型怎麼回答，哪些資訊得另外查。</td></tr>
 <tr><td><strong>2</strong> · <a href="stages/02-prompt-engineering.md">提示詞設計</a></td><td><strong>怎麼說，助手才知道我要什麼？</strong><br>用東京行程練習寫提示詞，檢查每天安排得會不會太趕。</td></tr>
-<tr><td><strong>3</strong> · <a href="stages/tools-and-skills.md">工具、連接、技能與記憶</a></td><td><strong>助手怎麼知道家裡還有沒有蛋？</strong><br>用煮晚餐認識工具、<strong>MCP</strong>、<strong>Skill</strong> 和<strong>記憶</strong>，再用步驟卡檢查買菜清單。</td></tr>
+<tr><td><strong>3</strong> · <a href="stages/tools-and-skills.md">工具、連接、技能與記憶</a></td><td><strong>助手怎麼知道家裡還有沒有蛋？</strong><br>用煮晚餐認識工具、連接、<strong>Skill</strong> 和<strong>記憶</strong>，再用步驟卡檢查買菜清單。</td></tr>
 </tbody>
 </table>
 </div>
@@ -149,9 +149,9 @@
 
 - Stage 2 · 「查台北氣溫，用攝氏回答」就是工作說明（**Prompt**）。不給範例、給一個、給幾個，分別叫 Zero-Shot、One-Shot、Few-Shot。
 - C1 · 查一次、看結果，再決定要不要繼續。這是 **Agent Loop**。
+- C2 · 選出這次要給模型的資料，叫 **Context Engineering**。長期記憶（long-term memory）可以保存你偏好的單位。替文件片段補上地名再建立索引，是情境檢索（contextual retrieval）的一種做法。
 - C3 · 先畫工作流程圖（**Workflow Graph**），再用框架實作。知道城市就查天氣，沒寫城市就先問。
 - B、C 共用 · 可用的工具和必須遵守的規則，都是執行環境（**Harness**）的一部分。
-- C2 · 選出這次要給模型的資料，叫 **Context Engineering**。長期記憶（long-term memory）可以保存你偏好的單位。替文件片段補上地名再建立索引，是情境檢索（contextual retrieval）的一種做法。
 - C4 · 寄出天氣通知前，先等人確認（Human-in-the-loop）。
 - 進階設計 · 可以先規劃、執行、回看結果（Plan–Act–Reflect，簡稱 PAR loop），也可以請另一個 Agent 按標準評分（agent-as-judge）。
 

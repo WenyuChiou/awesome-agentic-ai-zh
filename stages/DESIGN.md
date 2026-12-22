@@ -8,25 +8,61 @@
 
 ## 全站唯一學習順序
 
-- 共用基礎：`Stage 0 → Stage 1 → Stage 2`。
-- Track A 可以直接用 App 做提醒練習。終端機路線是 `A1 → A2 → Stage 5 → A3`。Stage 5 只需讀 5.1–5.4。A3 之後可選修 Stage 8。
-- Track B 主線是 `Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 8`。想比較進階設計，可在 Stage 7 後選修 Stage 7.5。
-- Track A 只用 App 的讀者，先做提醒練習，核對原句、缺漏、權限和未送出狀態。用終端機則先通過共用基礎、A1、A2、Stage 5 核心和 A3 自評。兩種方式都能做同一份 Capstone，Stage 8 建議選修。
+- 共用基礎：`Stage 0 → 1 → 2 → 3`。Stage 3 是 `tools-and-skills.md`，教工具、連接器、MCP、記憶、規則、Skill、核准、排程和工作流程。
+- 路線 A（直接使用 AI Agent）：`A1 → A2 → A3 → A4`，四站都在 `branches/for-everyday-users.md`，不用終端機。
+- 路線 B（用 Coding agent 開發）：`B1 → B2 → B3 → B4 → B、C 共用 → B5`。
+- 路線 C（自己建一套 Agentic Workflow）：`C1 → C2 → C3 → B、C 共用 → C4`。
+- B、C 共用是 `harness-and-loop.md`，依序教設邊界、調 Harness、跑 Loop。
+- 選修：操作網頁（`08`）三條都能讀，進階設計（`07.5`）給 B、C。兩者都不是結業條件。
+- 結業專題：A、B 做 `#track-a-project`，C 做 `#track-b-project`。
 
-README、PROGRESS、CAPSTONE、章節頁首、章末下一站與路線圖必須使用同一順序。先改可存取的文字與測試，再重畫圖片；圖片不能成為唯一導航。
+檔名沿用舊的，只改讀者看到的站名。對照如下：
+
+<div align="center" markdown="1">
+
+| 站名 | 檔案 |
+|:---|:---|
+| B1、B2、B3、B5 | `tracks/cli/A1-cli-intro.md`、`code-and-test.md`、`A2-cli-workflow.md`、`A3-cli-production.md` |
+| B4 | `stages/05-claude-code-ecosystem.md` |
+| C1、C2、C3、C4 | `stages/03-…`、`06-…`、`04-…`、`07-…` |
+
+</div>
+
+README、PROGRESS、CAPSTONE、章節頁首、章末下一站與路線圖必須使用同一順序。先改可存取的文字與測試，再重畫圖片；圖片不能成為唯一導航。舊標題的錨點要留著，舊連結才不會斷。
+
+### 三條路線怎麼分
+
+- **先找共同點，再由淺到深。** 不管用哪家助手，都會碰到工具、連接、記憶、規則、Skill 和核准，所以放在 Stage 3，用煮晚餐當例子。
+- **A 不寫程式。** 每站只多加一樣東西：交代一件事、開一項權限、存一張步驟卡、把步驟串起來。
+- **B 不綁廠商。** 練習用任何 Coding agent 都能做。Claude Code 專屬的零件留在 B4 後半，當查閱資料。
+- **C 才需要 RAG。** 要自己寫迴圈、自己接資料的人，才會用到 C1 的 Agent Loop 和 C2 的檢索。A、B 不教 RAG。
+- **邊界、Harness、Loop 由 B、C 一起學。** B 調整助手現成的設定，C 自己寫程式，觀念和練習資料夾相同。
+- **B1–B5 用同一個 `shopping-list` 小專案。** 三語練習包由 `scripts/build-shopping-list.py` 產生，專案裡故意留一個錯，修好後四題測試都會過。
 
 ### 主 README 的固定閱讀形狀
 
-- README 幫讀者選擇起點。可見主線固定為「AI Agent 定義與學習目標 → 選擇使用或打造 Agent → 課程地圖 → 五個角色練習 → 三步學法（先看目標、跑一次、只改一處再試）→ 常用學習資源 → 貢獻、重要啟發、支持與聯絡、Star 歷史、License」。圖片只整理關係，不能取代文字導航。
-- 首頁要直接列出只用 App 的起點、共用基礎 `Stage 0 → 1 → 2` 和上述兩條路線。Track A 的 Stage 8 與 Track B 的 Stage 7.5 要標為選修。Stage 4 與 Stage 7 使用本文件固定的完整章名。
-- README 不重複章節內的五層工程解釋、完整工具清單或易變的 project／練習數量。Stage 0 介紹 AI 代理人，熟悉概念的讀者可直接自評。Stage 1–8 是八個主題。Stage 7.5 選修。結業專題二選一。Track A 完成 App 提醒核對練習或終端機課程 A3 後，用助手查價、更新同一份 Excel 和兩版週報。Track B 在 Stage 8 後，用程式比價並驗證核准和復原。信箱串接、排程、資料庫與進階分工都不列為結業條件。首頁和進度表分別連至 `#track-a-project` 與 `#track-b-project`。
-- Track、Stage、角色路線、Capstone、學習方法、10 個精選學習入口、五星優先順序、重要啟發與聯絡保持可見。10 個入口使用三個真正的 HTML rowgroup，`rowspan` 為 `3／3／4`；星等表示學習優先順序，不是 GitHub 排名。
-- 只有下載到本機、查天氣的跨章例子、時間估算、完整貢獻方式與自動檢查、貢獻者與引用格式使用五個預設關閉的 `<details markdown="1">`。重複內容要合併或移到專門頁面。
+- README 幫讀者選擇起點。可見主線固定為「AI Agent 定義與學習目標 → 三選一（A、B、C）→ 課程地圖 → 五個角色練習 → 三步學法（先看目標、跑一次、只改一處再試）→ 常用學習資源 → 貢獻、重要啟發、支持與聯絡、Star 歷史、License」。圖片只整理關係，不能取代文字導航。
+- 課程地圖開頭直接寫三條路線的總時間，都包含共用基礎。接著是共用基礎、路線 A、B、C 各一張表，再來是「B、C 共用」和「選修」兩份短清單。
+- 首頁要直接列出只用 App 的起點。章名使用本文件固定的站名。
+- README 不重複章節內的五層工程解釋、完整工具清單或易變的 project／練習數量。結業專題依路線二選一。信箱串接、排程、資料庫與進階分工都不列為結業條件。首頁和進度表分別連至 `#track-a-project` 與 `#track-b-project`。
+- 路線、章節、角色、Capstone、學習方法、10 個精選學習入口、五星優先順序、重要啟發與聯絡保持可見。10 個入口使用三個真正的 HTML rowgroup，`rowspan` 為 `3／3／4`；星等表示學習優先順序，不是 GitHub 排名。
+- 只有查天氣的名詞例子、貢獻者與引用格式使用預設關閉的 `<details markdown="1">`。下載方式在 C1 說明。重複內容要合併或移到專門頁面。
 - 繁中先定稿，再同步英文與簡中。三語的順序、連結、星等、時程、安全邊界與服務承諾一致；主 README 不先放尚未驗證的付費服務入口。
+
+### B1 到 B5 與共用頁的固定閱讀形狀
+
+- 每站開頭先講一個會遇到的狀況，再列學習目標、進入條件、核心詞、必修閱讀、練習、精選專案和自我檢查。時間與費用收合。
+- 練習標題、成果與可複製的提示詞保持可見。提示詞每行不超過 11 個全形字，手機上才不會換行。
+- B1 先唯讀、再改一行、最後還原。B2 看紅燈、修到綠燈，再用 Git 存檔。B3 存規則和 Skill。B4 用唯讀 MCP 連線讀食譜資料夾。B5 從需求走到合併。
+- 工具依來源查核唯讀設定、規則檔位置與 `mcp add` 指令。做法不同的助手列成一張表，不替任何一家排名。
+- B5 的工作流程只給 `contents: read`，固定 commit 編號，`persist-credentials: false`，並設定時間上限。自動合併、推送、部署都不是初學者的第一步。
+- 共用頁的三個練習順序固定：設邊界、調 Harness、跑 Loop。Loop 一定有次數上限，助手不能改測試檔。
 
 ---
 
-## Track A 跟 Track B 的 2-track 結構
+## 歷史：兩條軌道時期的設計（2026-12-22 前）
+
+以下保留當時的決定和理由。這一節的 A1–A3 是現在的 B1、B3、B5，Track B 是現在的路線 C。新的順序以本文件最前面為準。
 
 從 Phase 7 開始 catalog 拆成兩條軌道。原本的線性 Stage 結構**還在**（現為 Stage 1-8，後來補了 Stage 7.5 進階概念 reading-map 跟 Stage 8 Agent Interfaces），但定位變成「**Track B — Agent Builder**」（從零打造 agent 的路線）。新增的 `tracks/cli/A1-A3` 是「**Track A — CLI Power User**」（在終端機練習使用現成的 Agent）。結業時可用聊天或終端機助手整理報價，核對原信後再改表。Track B 要交出同事也能操作的比價工具，依需求選用多助手或文件檢索。
 
@@ -165,7 +201,7 @@ stage 的價值 = 讀者學完後**能回答這個問題**。
 | **2** Prompt 設計 | 「怎麼說，助手才知道行程怎樣算太趕？」 | 先把東京行程的要求寫清楚，再用六筆客服留言比較提示詞的效果。 |
 | **3** ⭐ 工具使用與第一個 Agent Loop | 「怎麼讓 LLM 呼叫外部工具，並重複做完一個有界 loop？」 | 完整 tool round trip + 有界 ReAct loop + 6 個動手練習 |
 | **4** Workflow Graph 與 Agent 框架 | 「怎麼選 framework，把多個步驟接成看得見的 graph？」 | LangGraph / AutoGen / CrewAI / Smolagents 對比 |
-| **5** ⭐⭐ Claude Code 生態 | 「Claude Code 生態系怎麼用？」 | 九個核心詞、五題累加練習、5.1–5.8 延伸入口 |
+| **5** ⭐⭐ Claude Code 生態 | 「Claude Code 生態系怎麼用？」 | 九個核心詞、三題練習、5.1–5.8 延伸入口 |
 | **6** Memory · RAG | 「怎麼讓 agent 記得事情？怎麼讓它能查自家文件？」 | embedding / vector DB / RAG / contextual retrieval |
 | **7** Agent 上線工程 | 「怎麼讓 Agent 可測、可看、可停、可恢復？」 | Harness / Loop / Graph / Eval / observability / approval / recovery |
 | **7.5** 進階概念地圖 | 「multi-agent 之後還有哪些進階 pattern 要認得？」 | 12 個進階概念 + reading path（不寫 code）|
@@ -203,7 +239,7 @@ Stage 4 使用兩層 stacked PR：第一層只定稿三語教材、官方事實�
 
 Stage 4 的五個可執行資料夾必須各自建立 Python 3.11 `.venv`，不能把不同 framework 的 `requirements.txt` 合併安裝。每題的 Path A 與 Path B 測試都要實際走過核心行為；只確認 import 成功不算驗收。LangGraph 要測分支、checkpoint、`interrupt()` 與 `Command(resume=...)`；CrewAI 要測角色、handoff 與有界停止；CodeAct 只在受限 Docker executor 示範模型程式碼，Jupyter 控制埠只綁 loopback，並明說一般 bridge 仍可對外連線、不是 production sandbox；typed output 要明說格式正確不等於內容真實。
 
-Stage 5 的固定主線是「九個可見核心詞 → 依問題選最小零件 → Track A／B 閱讀路線 → 五題累加式練習 → 5.1–5.8 延伸入口」。九個核心詞是 **Claude Code**、**CLAUDE.md**、**Skill**、**MCP**、**Hook**、**Plugin／Marketplace**、**Subagent**、**Worktree** 與 **Claude Agent SDK**。5.1–5.8 heading、練習標題、成果、第一個可複製動作、完整必修閱讀、推薦專案與 35 筆五星資源保持可見；時間、認證、費用、語法、prompt、排錯與補充原理預設收合。不得用「精簡」刪掉 MCP 的 Tools／Resources／Prompts、Skill／Subagent 差異、Hook 阻擋邊界、Worktree 檔案隔離或 Agent SDK hosting 安全。
+B4 的前半是三個練習：接上食譜資料夾、接工具前先問五件事、判斷該用哪一種。後半是「查閱：Claude Code 的零件」，保留 5.1–5.8。後半介紹的零件有 **Claude Code**、**CLAUDE.md**、**Skill**、**MCP**、**Hook**、**Plugin／Marketplace**、**Subagent**、**Worktree** 與 **Claude Agent SDK**。5.1–5.8 heading、練習標題、成果、第一個可複製動作、必修閱讀、推薦專案與 35 筆五星資源保持可見；時間、認證、費用、語法、prompt、排錯與補充原理預設收合。不得用「精簡」刪掉 MCP 的 Tools／Resources／Prompts、Skill／Subagent 差異、Hook 阻擋邊界、Worktree 檔案隔離或 Agent SDK hosting 安全。
 
 Stage 5 的 35 筆學習資源固定分成 `4／8／8／7／4／4` 六組，使用真正 HTML `rowspan`；三語保留相同 URL、順序與五星編輯評分，移除會變動的 GitHub stars。Claude Code、MCP、Skills、Plugins、Subagents、Dynamic workflows、Agent SDK 與 security 使用 90 天 freshness marker；查核日期以小字放在對應可見資源區附近。
 
@@ -275,20 +311,22 @@ Stage 7.5 保留兩組低文字密度三語圖：第一組從「已重現的失�
 
 ### 公開入口固定結構
 
-三語 `README*` 與 `index*` 必須把真實路線說成「8 個主題 Stage，加上 Stage 0 入門介紹與
-Stage 7.5 進階閱讀站」，合計 10 個學習站；不能只寫 8 stages 後又突然出現 0 或 7.5。
-首頁卡片依序顯示 Stage 0、1、2、3、4、5、6、7、7.5、8。README 的路線表把最後一欄
-用來回答「做完會得到什麼」，不在首屏排滿週數；Track A／B 的完整估算保留在一個預設
-關閉的 `<details markdown="1">`，方便需要規劃的人查看。
+三語 `README*` 與 `index*` 都從共用基礎 Stage 0–3 開始，再分成路線 A、B、C，並標出 B、C 共用與選修。
+README 的路線表用最後一欄回答「做完會得到什麼」。每條路線的總時間寫在課程地圖開頭，
+每週時數和分站估算放在 `resources/study-plan*`。
 
-README 的必讀入口、精選專案、相關資源與兩條 track 保持可見。練習說明先讓讀者直接
+README 的必讀入口、精選專案、相關資源與三條路線保持可見。練習說明先讓讀者直接
 複製／執行 `starter.py`，一次只改一件事並重跑測試；不要求先抄空白檔案或整份重寫。
-三語 banner 是本次明確核准的動畫 SVG 試版例外；同一 `1672×941` 版面顯示 Stage 0–1–2 後分流。圖上包含選修站，完成條件以兩條主線為準。Track A
-完整路線是 `A1 → A2 → Stage 5 → A3 → Stage 8`，Track B 完整路線是
-`3 → 4 → Stage 5 → 6 → 7 → 7.5 → Stage 8`，最後才接五條角色路線。圖上不放週數、
-月份、每週時數、價格、版本、年份或 stars；箭頭、文字、icon 與框線不得重疊。
 
-Banner 沿用原有的插圖、配色與 13 個代表性圖示。A 是用現成的 Agent，B 是打造自己的 Agent。兩條路線保留原本的學習順序。18 秒循環中，光點依序標示共同基礎、A 和 B，收尾時五個角色同時淡亮，提醒讀者可按需求選讀。標題、卡片和接線固定。
+三語 banner 是本次明確核准的動畫 SVG 例外，畫布是 `1672×1012`。共用基礎畫成一個大圓，拉出三條路線。
+B 和 C 中間匯進「B＋C」圓圈，再各自接到 B5 和 C4。每一站有圖示和編號，最後匯到選修與結業專題。
+圖上不放週數、月份、每週時數、價格、版本、年份或 stars；箭頭、文字、icon 與框線不得重疊。
+
+Banner 沿用原有的紙張質感、插圖風格與配色，由 `scripts/build-banner.py` 和 `scripts/roadmap-labels.json` 產生。
+18 秒循環中，光點依序走過共用基礎、A、B 和 C，收尾時五個角色同時淡亮，提醒讀者可按需求選讀。標題、卡片和接線固定。
+
+**社群分享圖另外畫。** `resources/ui/social/social-preview*.png` 由 `scripts/build-social-card.cjs` 產生，只留三條路線、
+站號、圖示和時程，縮成小圖也看得清楚。分享圖可以放週數，README 主圖不放。上傳到 GitHub 的 Social preview 要由維護者手動操作。
 
 三份 PNG 從同版 SVG 內嵌的原圖解碼輸出，沿用原檔名；減少動態模式只顯示這張原圖。README 的 banner 下方不再放靜態圖或文件站捷徑，避免首屏重複入口；文件站仍可從下方徽章與手機閱讀提示進入。PNG 繼續供文件站的停止／播放控制、無 JavaScript 或系統偏好減少動態時的 fallback，以及 PDF 組稿。GitHub 是否播放必須以 README 嵌入實測，不能把檔案預覽等同 README；不支援時 SVG 本身仍須呈現完整靜態內容，不轉 GIF，也不提高圖片容量上限。
 

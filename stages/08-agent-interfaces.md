@@ -2,6 +2,8 @@
 
 > **繁體中文** | [简体中文](./08-agent-interfaces.zh-Hans.md) | [English](./08-agent-interfaces.en.md)
 
+<a id="stage-8--agent-操作介面agent-interfacesbrowser-use--computer-use--sandbox"></a>
+
 **這一章是共用選修，三條路線都能學。**
 
 小安想上手作課，卻忘了幾點開始。他把活動公告貼給助手。公告上有個「立即報名」的按鈕。**只想查時間，助手該按嗎？**

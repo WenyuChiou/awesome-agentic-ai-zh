@@ -35,18 +35,18 @@ REQUIRED_URLS = (
 HEADINGS = {
     "zh-TW": (
         "## 📚 先讀這五份",
-        "## Stage 7 — Eval → Observability → Approval／Recovery → Deploy",
-        "## Stage 8 — 選最小介面，先留安全出口",
+        "## C4 — Eval → Observability → Approval／Recovery → Deploy",
+        "## 選修章 — 選最小介面，先留安全出口",
     ),
     "en": (
         "## 📚 Read these five first",
-        "## Stage 7 — Eval → Observability → Approval/Recovery → Deploy",
-        "## Stage 8 — Choose the Smallest Interface and Keep a Safe Exit",
+        "## C4 — Eval → Observability → Approval/Recovery → Deploy",
+        "## Optional chapter — Choose the Smallest Interface and Keep a Safe Exit",
     ),
     "zh-Hans": (
         "## 📚 先读这五份",
-        "## Stage 7 — Eval → Observability → Approval／Recovery → Deploy",
-        "## Stage 8 — 选择最小界面，先留安全出口",
+        "## C4 — Eval → Observability → Approval／Recovery → Deploy",
+        "## 选修章 — 选最小界面，先留安全出口",
     ),
 }
 SAFE_EXAMPLE_LINKS = {

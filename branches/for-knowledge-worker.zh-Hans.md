@@ -4,7 +4,7 @@
 
 <!-- freshness: canonical=branches/for-knowledge-worker.md; verified_on=2026-08-29; scope=apps,connectors,mcp,workflow-automation,permissions,project-status; max_age_days=90 -->
 
-> [← 回主路线](../README.zh-Hans.md) · 第一次用助手，也可以直接试下面的会议纪录练习。先试做一次，经常要做的事再考虑接工具。
+> [← 回到主路线](../README.zh-Hans.md) · 第一次用助手，也可以直接试下面的会议记录练习。先试做一次，经常要做的事再考虑接工具。
 
 <a id="使用场景办公场景--ai-怎么帮"></a>
 ## 📌 这条路帮你做什么
@@ -21,7 +21,7 @@
 
 | 你想做的事 | 走哪一条 | 从这里开始 |
 |:---|:---|:---|
-| 整理会议纪录、信件和周报 | **路线 A** | [A1 交代事情](./for-everyday-users.zh-Hans.md#reminder-practice) |
+| 整理会议记录、信件和周报 | **路线 A** | [A1 交代事情](./for-everyday-users.zh-Hans.md#reminder-practice) |
 | 连上日历或云端硬盘 | **路线 A** | [A2 连接与权限](./for-everyday-users.zh-Hans.md#agent-permissions) |
 | 每周都做的事，串成一套流程 | **路线 A** | [A4 串成流程](./for-everyday-users.zh-Hans.md#build-a-workflow) |
 | 一次改很多份文件，或改小工具 | **路线 B** | [B1 改一行，再还原](../tracks/cli/A1-cli-intro.zh-Hans.md) |

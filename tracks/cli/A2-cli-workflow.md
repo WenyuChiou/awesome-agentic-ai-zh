@@ -2,9 +2,11 @@
 
 > **繁體中文** | [简体中文](./A2-cli-workflow.zh-Hans.md) | [English](./A2-cli-workflow.en.md)
 
-<a id="a2--讓-cli-agent-每次都照同一套方法做事"></a>
+<a id="a2--換一則通知還要重講一次嗎"></a><a id="a2--讓-cli-agent-每次都照同一套方法做事"></a>
 
 > [← B2 改程式](code-and-test.md) · **路線 B · 用 Coding agent 開發** · [下一站：B4 接工具](../../stages/05-claude-code-ecosystem.md)
+
+<!-- freshness: canonical=tracks/cli/A2-cli-workflow.md; verified_on=2026-12-18; scope=cli-tools,skills,permissions,maintenance; max_age_days=90 -->
 
 在 B2，你跟助手說過「不要改測試檔」「改完跑一次測試」。明天開新對話，它就忘了。
 
@@ -14,7 +16,7 @@
 
 - 分清楚哪些話只講一次，哪些值得存下來。
 - 存一份規則檔，確認開新對話後助手還記得。
-- 把「分享前檢查」做成 Skill，需要時才拿出來用。
+- 把「分享前檢查」做成 **Skill**，需要時才拿出來用。
 - 換另一家助手，也能沿用同一套做法。
 
 ## 🚪 進入條件
@@ -51,7 +53,7 @@
 
 <a id="cli-5"></a>
 <a id="動手練習-cli-5做一張最小專案規則卡"></a>
-<a id="cli-5用同一條規則整理兩則通知"></a>
+<a id="cli-5整理兩則通知"></a><a id="cli-5用同一條規則整理兩則通知"></a>
 ### 練習 1：存一份規則，開新對話試試
 
 **① 看你的助手讀哪個檔名。**
@@ -135,7 +137,7 @@ git commit -m "Add project rules"
 </details>
 
 <a id="cli-6"></a>
-<a id="動手練習-cli-6把重複-review-做成-skill"></a>
+<a id="動手練習-cli-6用-skill-檢查講義連結"></a><a id="動手練習-cli-6把重複-review-做成-skill"></a>
 ### 練習 2：把「分享前檢查」做成 Skill
 
 想把 `shopping-list` 傳給家人。傳之前要看三件事：說明檔提到的檔案都在嗎？有沒有放到私人資料？有沒有改了卻忘記存檔？
@@ -203,7 +205,7 @@ git commit -m "Add share-check skill"
 
 **⑤ 試一次不該用的時候。** 問「蛋為什麼要買三顆？」。它直接回答就好，不必跑完整套檢查。**該用時會用，不該用時不用，這個 Skill 才算寫好。**
 
-<a id="cli-8"></a>
+<a id="動手練習-cli-8做一張-portable-prompt-對照卡"></a><a id="cli-8"></a>
 ### 練習 3：換一個助手，做法帶著走
 
 換工具時，**內容可以沿用，檔名和位置要換**。這種能帶著走的寫法，叫**可攜式提示詞（Portable Prompt）**。
@@ -229,7 +231,7 @@ git commit -m "Add share-check skill"
 
 </details>
 
-<a id="cli-7"></a>
+<a id="動手練習-cli-7把大任務切成看得見的小步驟"></a><a id="選做讓提醒更像自己寫的"></a><a id="cli-7"></a>
 ### 還想學什麼？
 
 - **事情很大，想先看計畫**　[B5 的練習 3](A3-cli-production.md#plan-first) 會先列計畫，你同意了才動手。

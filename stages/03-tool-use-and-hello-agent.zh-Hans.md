@@ -366,7 +366,7 @@ Path A 的 API 费用是 `$0`；Path B 一轮先预留 `$0.05`。
 
 ### 结构化输出（Structured Outputs / JSON mode）⭐ function calling 的孪生兄弟
 
-想查台北的气温，模型可以用 Function Calling 请程序运行天气工具。已经拿到 26°C，想把城市、温度和单位分栏列出，就用 Structured Output。两者都用 schema，前者规定调用工具时要填什么，后者规定回答要有哪些字段。
+想查台北的气温，模型可以用 Function Calling 请程序运行天气工具。已经拿到 26°C，想把城市、温度和单位分列列出，就用 Structured Output。两者都用 schema，前者规定调用工具时要填什么，后者规定回答要有哪些字段。
 
 <details markdown="1">
 <summary>展开 strict mode、JSON mode 与常见限制</summary>

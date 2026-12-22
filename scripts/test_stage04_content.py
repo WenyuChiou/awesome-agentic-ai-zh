@@ -1,4 +1,4 @@
-"""Stage 03→04 Agent Loop, framework, and workflow-graph route checks."""
+"""C1→C3 Agent Loop, framework, and workflow-graph route checks."""
 
 from __future__ import annotations
 
@@ -20,14 +20,14 @@ STAGE4 = {
     "zh-Hans": ROOT / "stages/04-agent-frameworks.zh-Hans.md",
 }
 STAGE3_TITLES = {
-    "zh-TW": "# Stage 3 — 工具使用與第一個 Agent Loop ⭐",
-    "en": "# Stage 3 — Tool Use & Your First Agent Loop ⭐",
-    "zh-Hans": "# Stage 3 — 工具使用与第一个 Agent Loop ⭐",
+    "zh-TW": "# C1 — 工具使用與第一個 Agent Loop ⭐",
+    "en": "# C1 — Tool Use & Your First Agent Loop ⭐",
+    "zh-Hans": "# C1 — 工具使用与第一个 Agent Loop ⭐",
 }
 STAGE4_TITLES = {
-    "zh-TW": "# Stage 4 — Workflow Graph 與 Agent 框架",
-    "en": "# Stage 4 — Workflow Graphs & Agent Frameworks",
-    "zh-Hans": "# Stage 4 — Workflow Graph 与 Agent 框架",
+    "zh-TW": "# C3 — 排流程：Workflow Graph 與 Agent 框架",
+    "en": "# C3 — Arrange the workflow: Workflow Graphs & Agent Frameworks",
+    "zh-Hans": "# C3 — 排流程：Workflow Graph 与 Agent 框架",
 }
 STAGE4_LEGACY_FRAMEWORK_ANCHORS = {
     "zh-TW": '-什麼是-multi-agent-framework',
@@ -60,16 +60,16 @@ BRIDGE_LABELS = (
 )
 EXAMPLE_LINK_LABELS = {
     "zh-TW": (
-        "Stage 3 — 工具使用與第一個 Agent Loop",
-        "Stage 4 — Workflow Graph 與 Agent 框架",
+        "C1 — 工具使用與第一個 Agent Loop",
+        "C3 — Workflow Graph 與 Agent 框架",
     ),
     "en": (
-        "Stage 3 — Tool Use & Your First Agent Loop",
-        "Stage 4 — Workflow Graphs & Agent Frameworks",
+        "C1 — Tool Use & Your First Agent Loop",
+        "C3 — Workflow Graphs & Agent Frameworks",
     ),
     "zh-Hans": (
-        "Stage 3 — 工具使用与第一个 Agent Loop",
-        "Stage 4 — Workflow Graph 与 Agent 框架",
+        "C1 — 工具使用与第一个 Agent Loop",
+        "C3 — Workflow Graph 与 Agent 框架",
     ),
 }
 
@@ -165,10 +165,11 @@ def test_direct_example_return_labels_match_localized_stage_titles(
 
 def test_mdbook_summary_generator_uses_current_canonical_titles() -> None:
     script = (ROOT / "scripts/build-mdbook.sh").read_text(encoding="utf-8")
-    assert "[Stage 3 — 工具使用與第一個 Agent Loop](stages/03-tool-use-and-hello-agent.md)" in script
-    assert "[Stage 4 — Workflow Graph 與 Agent 框架](stages/04-agent-frameworks.md)" in script
-    assert "Stage 3 — Tool Use & Hello Agent" not in script
-    assert "[Stage 4 — Agent 框架](stages/04-agent-frameworks.md)" not in script
+    assert "[C1 — 工具使用與第一個 Agent Loop](stages/03-tool-use-and-hello-agent.md)" in script
+    assert "[C3 — 排流程：Workflow Graph 與 Agent 框架](stages/04-agent-frameworks.md)" in script
+    # Stage 3 now names the shared page on tools and skills, not this one.
+    assert "[Stage 3 — 工具使用與第一個 Agent Loop]" not in script
+    assert "[Stage 4 — " not in script
 
 
 @pytest.mark.parametrize("page", STAGE4.values())
@@ -220,14 +221,20 @@ def test_tool_examples_lead_to_the_first_workflow(locale: str) -> None:
         assert all(f"`{name}`" in section for name in names)
     assert "celsius_to_fahrenheit" not in STAGE3[locale].read_text(encoding="utf-8")
     entry = visible.split("## 🚪", 1)[1].split("## 📚", 1)[0]
-    assert "1–3" in entry and "4–6" in entry
+    assert "1–3" in entry
+    assert re.search(r"4–7 (?:選做|选做|are optional)", tasks.split("### ", 1)[0])
+    memory = STAGE4[locale].name.replace("04-agent-frameworks", "06-memory-rag")
+    assert f"]({memory})" in entry
     assert "stacked 04B" not in workflow
     assert "`PUBLISHED`" in visible and "`REJECTED`" in visible
+    shared = STAGE4[locale].name.replace("04-agent-frameworks", "harness-and-loop")
+    assert f"]({shared})" in visible.split("## ✅", 1)[1]
     # Land just above the localized 5.5 heading, not at a legacy alias below it.
     stage5 = STAGE4[locale].name.replace("04-agent-frameworks", "05-claude-code-ecosystem")
-    assert f"]({stage5}#track-b-start)" in visible.split("## ✅", 1)[1]
+    assert f"]({stage5}#track-b-start)" in workflow.split("## ✅", 1)[1]
     handoff = (ROOT / "stages" / stage5).read_text(encoding="utf-8")
-    assert handoff.split('<a id="track-b-start"></a>', 1)[1].lstrip().startswith("## 5.5")
+    landing = re.sub(r'<a id="[^"]+"></a>', "", handoff.split('<a id="track-b-start"></a>', 1)[1])
+    assert landing.lstrip().startswith("### 5.5")
 
 
 @pytest.mark.parametrize("page", STAGE4.values())
@@ -293,6 +300,6 @@ def test_terms_are_grouped_before_the_diagram(page: Path) -> None:
         assert re.findall(r'<a id="([^"]+)"></a>', table) == expected[locale].split()
     else:
         bridge = next(s for s in section.splitlines() if s.startswith("| **Production orchestration"))
-        assert "Stage 7" in bridge
+        assert "C4" in bridge
         for term in ("預算|预算|budget", "檢查|检查|check", "監看|监看|monitor", "復原|恢复|recover", "同意|approve"):
             assert re.search(term, bridge, re.I)

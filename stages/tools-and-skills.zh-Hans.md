@@ -15,9 +15,9 @@
 ## 📌 学习目标
 
 - 分清哪些事助手自己就能做，哪些要用工具、连账号，或先问你。
-- 说出连接器和 MCP 差在哪里。
+- 说出连接器和 **MCP**（Model Context Protocol，模型上下文协议）差在哪里。
 - 请助手记住一个小习惯，也会请它忘掉。
-- 用一次步骤卡，看懂它存成 Skill 是什么样子。
+- 用一次步骤卡，看懂它存成 **Skill** 是什么样子。
 
 ## 🧩 先认识九个核心词
 
@@ -235,7 +235,7 @@ description: >-
 观念都一样，只是动手的地方不同。每条路线最后，都会串成一套工作流程。
 
 - **[A · 让助手处理小事](../branches/for-everyday-users.zh-Hans.md)**　选连接器、管好权限，把常做的事存成 Skill。最后串出“约一次聚餐”。
-- **[B · 请助手改文件案、写程序](../tracks/cli/A1-cli-intro.zh-Hans.md)**　替 Coding agent 设置 MCP，写 `SKILL.md` 分给同事。最后串出“改文件、检查、交给同事看”。
+- **[B · 请助手改文件、写程序](../tracks/cli/A1-cli-intro.zh-Hans.md)**　替 Coding agent 设置 MCP，写 `SKILL.md` 分给同事。最后串出“改文件、检查、交给同事看”。
 - **[C · 自己写一套工作流程](03-tool-use-and-hello-agent.zh-Hans.md)**　用程序做工具，再接 MCP。最后自己决定每一步何时跑、何时停。
 
 还没想好的话，建议先走 A。不用安装，做完也比较清楚自己想要什么。

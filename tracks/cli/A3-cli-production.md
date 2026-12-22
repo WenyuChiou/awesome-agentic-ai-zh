@@ -2,7 +2,7 @@
 
 > **繁體中文** | [简体中文](./A3-cli-production.zh-Hans.md) | [English](./A3-cli-production.en.md)
 
-<a id="a3--把-cli-agent-接進安全的團隊流程"></a>
+<a id="a3--讓-github-自動檢查連結"></a><a id="a3--把-cli-agent-接進安全的團隊流程"></a>
 
 > [← B、C 共用](../../stages/harness-and-loop.md) · **路線 B · 用 Coding agent 開發** · 下一站：[結業專題](../../CAPSTONE.md#track-a-project)
 
@@ -19,6 +19,7 @@
 - 看完差異和檢查結果，再由你決定要不要合併。
 - 讓另一個人拿到專案，就能用同一套規則和檢查。
 
+<a id="開始前助手可以讀哪些檔案"></a>
 ## 🚪 進入條件
 
 - 做完 [B、C 共用](../../stages/harness-and-loop.md)，`shopping-list` 裡有規則檔、Skill 和存檔前檢查。
@@ -39,7 +40,7 @@
 
 ## 📚 必修閱讀
 
-1. [GitHub：關於合併請求](https://docs.github.com/zh/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests)　知道 PR 頁面上每個分頁在看什麼。
+1. [GitHub：關於合併請求](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests)　知道 PR 頁面上每個分頁在看什麼。
 2. [GitHub Actions 安全使用](https://docs.github.com/en/actions/reference/security/secure-use)　先看「只給需要的權限」。
 
 ## 🛠 動手練習
@@ -203,7 +204,7 @@ git switch main
 git pull
 ```
 
-<a id="cli-11"></a>
+<a id="動手練習-cli-11看一次執行的收據"></a><a id="cli-11"></a>
 ### 練習 7：留一張收據
 
 下次想知道「這樣做划不划算」，要有紀錄才能比較。照這張卡記一次。
@@ -218,7 +219,7 @@ git pull
 
 查不到的就寫「未確認」，不要猜。同一種工作記三次，就看得出哪一步最花時間。
 
-<a id="cli-12"></a>
+<a id="動手練習-cli-12把-skill-安全交給隊友"></a><a id="cli-12"></a>
 ### 練習 8：交給另一個人試試
 
 規則、Skill 和檢查都存在專案裡，拿到專案的人就有同一套。
@@ -247,7 +248,7 @@ git config core.hooksPath hooks
 
 三題都答得出來，交接就完成了。答不出來，代表說明還缺了什麼，回去補上。
 
-<a id="只記得這個-production-安全迴圈"></a>
+<a id="先走安全階梯"></a><a id="只記得這個-production-安全迴圈"></a><a id="要多開一項權限嗎先問三個問題"></a>
 ## 想讓它做更多？先問三個問題
 
 - **它能碰到什麼？** 多開一個資料夾、一個帳號，都算。
@@ -256,7 +257,7 @@ git config core.hooksPath hooks
 
 有一題答不出來，就先維持原來的權限。助手升級後，也建議先在練習專案重跑一次練習 5，確認檢查還擋得住。
 
-<a id="ai-in-ci"></a>
+<a id="動手練習-cli-10讓-pr-多一個只讀檢查員"></a><a id="ai-in-ci"></a>
 ### 選做：讓 AI 也看一次 PR
 
 測試只會抓到考過的題目。可以再請另一個助手讀差異，挑出可疑的地方。它只提供意見，決定的還是你。
@@ -287,7 +288,7 @@ Claude Code 和 Codex 都有官方的 GitHub Action，可以在 PR 上留言。�
 </details>
 
 <a id="-playbook-4派遣-subagent-跑獨立任務"></a>
-<a id="cli-9"></a>
+<a id="動手練習-cli-9只連一個-mcp-server"></a><a id="cli-9"></a>
 ### 還想學什麼？
 
 - **接外部資料**　回到 [B4](../../stages/05-claude-code-ecosystem.md#connect-recipes)，練習只讀一個資料夾。

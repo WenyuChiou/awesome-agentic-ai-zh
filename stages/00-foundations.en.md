@@ -86,7 +86,7 @@ How does the agent get from your request to a ticket price?
 
 The model suggests checking opening hours. The system checks permissions, runs the browser tool and gives the result to the model. If the gallery is closed, the model can suggest checking another venue.
 
-The code and rules that coordinate these steps form the **Agent Harness**. To block an action, turn off its permission in the settings.
+The code and rules behind these steps form the **Agent Harness**. Saying “ask me first” isn’t enough. Turn permissions off in settings.
 
 **AI Agent ≈ Model + Harness**
 

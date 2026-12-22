@@ -3,6 +3,8 @@ from __future__ import annotations
 import importlib.util
 from pathlib import Path
 
+import pytest
+
 from mkdocs_hooks import _quick_guide, _theme_roadmap_link, enhance_diagram_html
 
 
@@ -47,25 +49,26 @@ def test_book_keeps_chapters_and_assets_working(tmp_path: Path) -> None:
     assert f'href="{book_links._GITHUB_BLOB_ROOT}.github/checks.md#checks"' in result
 
 
-def test_book_ships_the_a3_handout_but_not_arbitrary_yaml(tmp_path: Path) -> None:
+@pytest.mark.parametrize("suffix", ("", ".en", ".zh-Hans"))
+def test_book_links_the_practice_download_to_the_repository(tmp_path: Path, suffix: str) -> None:
     repo = Path(__file__).resolve().parents[1]
-    chapter = Path("tracks/cli/A3-cli-production.md")
-    handout = Path("resources/examples/handout.yml")
-    link = "../../" + handout.as_posix()
-    assert f"]({link})" in (repo / chapter).read_text(encoding="utf-8")
+    chapter = Path(f"tracks/cli/A1-cli-intro{suffix}.md")
+    kit = f"examples/shopping-list/shopping-list{suffix}.zip"
+    assert f"](../../{kit})" in (repo / chapter).read_text(encoding="utf-8")
+    assert (repo / kit).is_file()
 
     page = tmp_path / chapter.with_suffix(".html")
     page.parent.mkdir(parents=True)
     page.write_text(
-        f'<a href="{link}">Handout</a><a href="../../mkdocs.yml">Config</a>',
+        f'<a href="../../{kit}">Practice folder</a><a href="../../mkdocs.yml">Config</a>',
         encoding="utf-8",
     )
     book_links.finish_book(tmp_path, repo)
     rendered = page.read_text(encoding="utf-8")
-    assert f'href="{link}"' in rendered
-    assert (page.parent / link).read_bytes() == (repo / handout).read_bytes()
-    assert not (tmp_path / "mkdocs.yml").exists()
-    assert f'href="{book_links._GITHUB_BLOB_ROOT}mkdocs.yml"' in rendered
+    # The book carries images only, so any other file has to open from the repository.
+    for relative in (kit, "mkdocs.yml"):
+        assert not (tmp_path / relative).exists()
+        assert f'href="{book_links._GITHUB_BLOB_ROOT}{relative}"' in rendered
 
 
 def test_quick_guide_keeps_locale_and_existing_fragments() -> None:

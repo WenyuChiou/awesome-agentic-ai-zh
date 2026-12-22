@@ -69,8 +69,8 @@
 <tr><td>Scaffolding</td><td>支撑架构</td><td>C4</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="9" align="center" valign="middle">质量与上线</th><td>Observability</td><td>观测与纪录</td><td>C4</td></tr>
-<tr><td>Telemetry</td><td>运行纪录</td><td>C4</td></tr>
+<tr><th scope="rowgroup" rowspan="9" align="center" valign="middle">质量与上线</th><td>Observability</td><td>观测与记录</td><td>C4</td></tr>
+<tr><td>Telemetry</td><td>运行记录</td><td>C4</td></tr>
 <tr><td>Eval</td><td>效果评估</td><td>C4</td></tr>
 <tr><td>Evaluation Harness</td><td>评估框架</td><td>C4</td></tr>
 <tr><td>Production</td><td>可稳定使用／上线化</td><td>C4</td></tr>

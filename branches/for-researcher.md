@@ -27,14 +27,12 @@
 <a id="choose-your-route"></a>
 ### 接下來走哪一條？
 
-做完第一個練習，再挑一條。
-
 <div class="reader-table-picker" align="center" markdown="1">
 
 | 你想做的事 | 走哪一條 | 從這裡開始 |
 |:---|:---|:---|
 | 找論文、做筆記 | **路線 A** | [A1 交代事情](./for-everyday-users.md#reminder-practice) |
-| 讓助手整理資料檔、改分析程式 | **路線 B** | [B1 改一行，再還原](../tracks/cli/A1-cli-intro.md) |
+| 整理資料檔、改分析程式 | **路線 B** | [B1 改一行，再還原](../tracks/cli/A1-cli-intro.md) |
 | 對幾百篇論文提問 | **路線 C** | [C1 工具與迴圈](../stages/03-tool-use-and-hello-agent.md)，再到 [C2](../stages/06-memory-rag.md) |
 
 </div>

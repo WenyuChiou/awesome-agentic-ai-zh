@@ -13,7 +13,7 @@ Allow about 10 minutes per step. Start at step 1 the first time. Finished step 2
 You need eggs and tomatoes to make tomato scrambled eggs. Check what you have, then list what’s missing. When you write down those steps so an assistant can reuse them, you’ve made a simple **Skill**.
 
 1. You only have eggs. Ask the assistant to quiz you on what to buy. Answer before checking the recipe.
-2. Now you only have tomatoes. The shopping list changes. Which two steps stay the same? See [B4](../stages/05-claude-code-ecosystem.en.md).
+2. Now you only have tomatoes. The shopping list changes. Which two steps stay the same? See [Stage 3](../stages/tools-and-skills.en.md#step-card).
 3. Pick another dish. List the ingredients and what you have at home. Can the assistant follow the same steps to find what’s missing?
 
 ## Read my own passage

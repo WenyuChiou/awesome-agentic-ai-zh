@@ -1,4 +1,4 @@
-"""Stage 06 reader-path, fact, and locale-mirror regression checks."""
+"""C2 reader-path, fact, and locale-mirror regression checks."""
 
 from __future__ import annotations
 
@@ -62,6 +62,8 @@ path-1prompt-based-reflection--reasoning傳統做法
 path-2trained-in-reasoning--reflection2024-2026-大轉折
 兩條路怎麼選
 -精選-projects範本--spec--範例-collection
+stage-6--查資料記偏好
+-進入-stage-7-前的自我檢查
 """.split(),
     "en": """
 the-two-context-capabilities-an-agent-needs
@@ -107,6 +109,8 @@ how-to-choose-between-the-two-paths
 advanced-coala-framework--a-4-layer-taxonomy-for-agent-memory
 -advanced-full-reflexion-with-persistent-memory--track-b-elective
 -self-check-before-entering-stage-7
+stage-6--looking-things-up-and-remembering-preferences
+-self-check-before-stage-7
 """.split(),
     "zh-Hans": """
 agent-需要的两种-context-能力
@@ -144,6 +148,8 @@ path-2-trained-in-reasoning--reflection2024-2026-年重大转变
 两条路径如何选择
 -精选-projects模板--规范--示例合集
 进阶coala-framework--agent-memory-的-4-层分类法
+stage-6--查资料记偏好
+-进入-stage-7-前的自我检查
 """.split(),
 }
 
@@ -155,7 +161,7 @@ SECTION_HEADINGS = {
         "## 📚 必修閱讀",
         "## 🛠 動手練習",
         "## 🎯 精選 Projects 與學習資源",
-        "## ✅ 進入 Stage 7 前的自我檢查",
+        "## ✅ 進 C3 前的自我檢查",
     ],
     "en": [
         "## 📌 Learning goals",
@@ -164,7 +170,7 @@ SECTION_HEADINGS = {
         "## 📚 Required reading",
         "## 🛠 Hands-on exercises",
         "## 🎯 Curated projects and learning resources",
-        "## ✅ Self-check before Stage 7",
+        "## ✅ Self-check before C3",
     ],
     "zh-Hans": [
         "## 📌 学习目标",
@@ -173,7 +179,7 @@ SECTION_HEADINGS = {
         "## 📚 必修阅读",
         "## 🛠 动手练习",
         "## 🎯 精选项目与学习资源",
-        "## ✅ 进入 Stage 7 前的自我检查",
+        "## ✅ 进 C3 前的自我检查",
     ],
 }
 

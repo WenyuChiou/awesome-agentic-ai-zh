@@ -16,7 +16,7 @@ Join the earlier steps into one flow.
 ## 📌 Learning Goals
 
 - Turn a one-sentence request into a plan you can read and check.
-- Have GitHub run every test.
+- Have GitHub test every change.
 - Read the results, then decide whether to merge.
 - Share the project with the same rules and checks.
 

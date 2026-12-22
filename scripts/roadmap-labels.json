@@ -15,11 +15,6 @@
         "做一套 Agentic Workflow"
       ]
     },
-    "steps": [
-      "說明目標",
-      "先試一小步",
-      "核對結果"
-    ],
     "roles": "也可從角色開始",
     "stops": {
       "a1": "交代事情",
@@ -36,7 +31,6 @@
       "c3": "排流程",
       "c4": "上線"
     },
-    "shared": "三條共用",
     "base": {
       "title": "共用基礎",
       "note": "Stage 0–3",
@@ -63,15 +57,7 @@
         "調 Harness",
         "跑 Loop"
       ]
-    },
-    "s5": [
-      "工具與技能",
-      "讓助手照步驟做事"
-    ],
-    "s8": [
-      "操作介面",
-      "先確認再執行"
-    ]
+    }
   },
   "zh-Hans": {
     "subtitle": "三条路线，找到你的路",
@@ -89,11 +75,6 @@
         "做一套 Agentic Workflow"
       ]
     },
-    "steps": [
-      "说明目标",
-      "先试一小步",
-      "核对结果"
-    ],
     "roles": "也可从角色开始",
     "stops": {
       "a1": "交代事情",
@@ -110,15 +91,6 @@
       "c3": "排流程",
       "c4": "上线"
     },
-    "shared": "三条共用",
-    "s5": [
-      "工具与技能",
-      "让助手按步骤做事"
-    ],
-    "s8": [
-      "操作界面",
-      "先确认再执行"
-    ],
     "base": {
       "title": "共用基础",
       "note": "Stage 0–3",
@@ -163,11 +135,6 @@
         "Plan each step yourself"
       ]
     },
-    "steps": [
-      "Set a goal",
-      "Try one step",
-      "Check the result"
-    ],
     "roles": "Or start by role",
     "stops": {
       "a1": "Hand over",
@@ -184,15 +151,6 @@
       "c3": "Plan flow",
       "c4": "Go live"
     },
-    "shared": "For all tracks",
-    "s5": [
-      "Tools & skills",
-      "Follow set steps"
-    ],
-    "s8": [
-      "Interfaces",
-      "Confirm actions"
-    ],
     "base": {
       "title": "Start here",
       "note": "Stages 0–3",

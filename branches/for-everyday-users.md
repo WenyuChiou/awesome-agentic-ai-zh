@@ -2,6 +2,8 @@
 
 > **繁體中文** | [简体中文](./for-everyday-users.zh-Hans.md) | [English](./for-everyday-users.en.md)
 
+<a id="日常使用者延伸路線for-everyday-users"></a>
+
 > [← 回主路線](../README.md) · 用手機或網頁就能做，不用寫程式。
 
 <!-- freshness: canonical=branches/for-everyday-users.md; verified_on=2026-08-29; scope=chat-apps,connectors,privacy,project-status; max_age_days=90 -->
@@ -351,7 +353,7 @@ Stage 3 用過別人寫好的「買菜前檢查」。這次換你自己做一張
 
 「請在星期五前交海報草稿，謝謝！」就可以。星期二 10:00 是上次交講義的時間，不該出現。
 
-把「用『請』開頭，『謝謝』收尾」記成**寫作風格指南（Style Guide）**，下次就能再用。
+把「用『請』開頭，『謝謝』收尾」記成**寫作風格指南（Style Guide）**，下次就能再用。[官方說明](https://learn.chatgpt.com/docs/personalize)
 
 </details>
 
@@ -359,7 +361,7 @@ Stage 3 用過別人寫好的「買菜前檢查」。這次換你自己做一張
 <a id="給日常使用者的層級建議"></a>
 <a id="-按工作選四扇門"></a>
 <a id="tier-2--cli-agent願意學命令列的進階使用者"></a>
-<a id="product-settings"></a>
+<a id="-寫草稿查行事曆改檔案各用什麼工具"></a><a id="product-settings"></a>
 ### 你的助手，設定在哪裡？
 
 每一家的按鈕名稱都不同，也常常改。建議直接打開你那一家的官方說明，找到這四個地方。
@@ -402,7 +404,7 @@ Stage 3 用過別人寫好的「買菜前檢查」。這次換你自己做一張
 <a id="-精選-projects"></a>
 ## ⭐ 精選 Projects 與學習資源
 
-星等是教材的編輯推薦度，依初學者價值、文件與安全限制評估。三星是可互相比較的選讀範例。評分依官方文件的教學價值，產品未實測。其他資源查核於 `2026-08-29 UTC`，個人 Agent 查核於 `2026-10-02 UTC`，補查 `2026-10-16 UTC`。
+星等是教材的編輯推薦度，依初學者價值、文件與安全限制評估。三星是可互相比較的選讀範例。評分依官方文件的教學價值，產品未實測。其他資源查核於 `2026-08-29 UTC`。個人 Agent 查核於 `2026-10-02 UTC`，補查 `2026-10-16 UTC`。
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="資源表（分類、用途與限制）">
 <table align="center">

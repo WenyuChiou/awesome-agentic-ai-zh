@@ -155,4 +155,4 @@ python3 test_anthropic.py
 
 </details>
 
-`python test.py` 和 `python test_anthropic.py` 用模拟回复检查格式，无法判断真实模型质量。回到[专题要求](../../../../CAPSTONE.zh-Hans.md#track-b-project)或参考 [C4 批准与复原](../../../stage-7/06-safe-execution/README.zh-Hans.md)。
+`python test.py` 和 `python test_anthropic.py` 用模拟回复检查格式，无法判断真实模型质量。回到[专题要求](../../../../CAPSTONE.zh-Hans.md#track-b-project)或参考 [C4 批准与恢复](../../../stage-7/06-safe-execution/README.zh-Hans.md)。

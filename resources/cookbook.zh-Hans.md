@@ -6,7 +6,7 @@
 
 先挑一个你想做的示例，照着第一步试一次。需要更完整的做法时，再展开后面的步骤。
 
-如果名词还不熟，先回 [B4：Claude Code 生态系](../stages/05-claude-code-ecosystem.zh-Hans.md)。想比较 OpenRouter、Pi、OpenCode 与 Ollama，直接看[完整 CLI Agent 指南](cli-agents-guide.zh-Hans.md)。
+如果名词还不熟，先回 [B4：接工具](../stages/05-claude-code-ecosystem.zh-Hans.md)。想比较 OpenRouter、Pi、OpenCode 与 Ollama，直接看[完整 CLI Agent 指南](cli-agents-guide.zh-Hans.md)。
 
 ## 📌 这份 Cookbook 帮你做什么
 

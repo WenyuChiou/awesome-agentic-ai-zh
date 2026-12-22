@@ -34,7 +34,7 @@ const roles = {
     ["日常使用者", "把一則訊息<br>寫成提醒草稿"],
   ],
   "zh-Hans": [
-    "角色选读", "你想先试哪件事？", "挑一个练习就好，不用等到 Stage 8。",
+    "角色选读", "你想先试哪件事？", "挑一个练习就好，不用等到最后一章。",
     "AI 做完后，记得自己检查一次。",
     ["研究人员", "读一篇论文，<br>核对 AI 的回答"],
     ["开发者", "改一句项目说明，<br>对比修改前后"],
@@ -43,7 +43,7 @@ const roles = {
     ["日常用户", "把一条消息<br>写成提醒草稿"],
   ],
   en: [
-    "Choose a role", "What would you like to try first?", "Pick one exercise. You can start before Stage 8.",
+    "Choose a role", "What would you like to try first?", "Pick one exercise. No need to wait for the last chapter.",
     "Check the AI’s work before you use it.",
     ["Researchers", "Check AI answers against a paper."],
     ["Developers", "Edit a line in the README and check what changed."],

@@ -55,7 +55,7 @@ git commit -m "Start"
 <table align="center">
 <thead><tr><th scope="col">先想什么</th><th scope="col">核心词</th><th scope="col">白话说法</th><th scope="col">这次怎么用</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">能做什么</th><td><strong>边界（Boundary）</strong></td><td>哪些事能做、哪些事不能碰。</td><td>可以改清单，不能删文件案。</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">能做什么</th><td><strong>边界（Boundary）</strong></td><td>哪些事能做、哪些事不能碰。</td><td>可以改清单，不能删文件。</td></tr>
 <tr><td><strong>人工批准（Human Approval）</strong></td><td>做之前先停下来问人。</td><td>要传给家人，得先给你看过。</td></tr>
 </tbody>
 <tbody>
@@ -63,7 +63,7 @@ git commit -m "Start"
 <tr><td><strong>Hook（自动检查点）</strong></td><td>做到某一步，就自动执行你设好的程序。</td><td>每次存档前，先跑一次测试。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">何时该停</th><td><strong>Agent Loop（代理人循环）</strong></td><td>做一步、看结果，再决定下一步。</td><td>改完看测试，没过就再改。</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">何时该停</th><td><strong>Agent Loop（智能体循环）</strong></td><td>做一步、看结果，再决定下一步。</td><td>改完看测试，没过就再改。</td></tr>
 <tr><td><strong>停止条件（Stop Condition）</strong></td><td>先讲好什么情况就不再试。</td><td>全部通过就停，试满三次也停。</td></tr>
 </tbody>
 </table>
@@ -254,11 +254,11 @@ with log_path.open("a", encoding="utf-8") as handle:
 五题都过就停。
 改满 3 次没过也停，
 说你卡在哪里。
-每次留一行纪录：
+每次留一行记录：
 改了什么、过了几题。
 ```
 
-**② 看纪录，不要只看结论。** 纪录大概长这样，次数可能跟你的不同。
+**② 看记录，不要只看结论。** 记录大概长这样，次数可能跟你的不同。
 
 ```text
 加考题　过 4 题，错 1 题
@@ -342,7 +342,7 @@ else:
 |:---|:---|:---|
 | **它能碰什么？** | 权限模式、开哪个文件夹 | 只把需要的函数交给模型 |
 | **谁来检查？** | 测试、Git 的 `pre-commit` | 每次拿到结果，先验证再用 |
-| **什么时候停？** | 写在提示词里，自己看纪录 | `for` 循环的次数上限 |
+| **什么时候停？** | 写在提示词里，自己看记录 | `for` 循环的次数上限 |
 
 </div>
 
@@ -377,7 +377,7 @@ else:
 
 - [ ] 我列出了三类事，也试过一次被挡下来的动作。
 - [ ] 我故意弄坏程序，Git 没让它存进去。
-- [ ] 助手自己试到绿灯，纪录和我跑的结果一样。
+- [ ] 助手自己试到绿灯，记录和我跑的结果一样。
 - [ ] 遇到做不到的事，它停下来告诉我原因。
 
 **路线 B** 到 [B5](../tracks/cli/A3-cli-production.zh-Hans.md)，把改、查、交接成一条流程。

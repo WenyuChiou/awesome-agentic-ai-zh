@@ -113,7 +113,7 @@
 
 想让助手自己上网查？[下一章](#next-steps)会讲工具。
 
-**延伸练习｜哪种改法有用？** 旅行有很多种排法，客服留言可以先订好标签，方便对答案。练习 2、3 用同样六题比较加范例和补规则。走路线 B 或 C，建议做完。走路线 A，可以直接去[下一章](#next-steps)。
+**延伸练习｜哪种改法有用？** 旅行有很多种排法，客服留言可以先定好标签，方便对答案。练习 2、3 用同样六题比较加范例和补规则。走路线 B 或 C，建议做完。走路线 A，可以直接去[下一章](#next-steps)。
 
 **程序选读**　用程序里的四个部分写一段分类要求，看看“我被扣款两次”能不能分到账务（`billing`）。
 
@@ -335,7 +335,7 @@ python starter.py
 
 ### 选修 3：需要严格 JSON
 
-程序要把答案分栏读进来时，可以用 **JavaScript Object Notation（JSON，一种资料格式）**。例如 `{"label":"billing"}`。先检查能不能读取，再确认字段和标签是否符合要求。有错就报错。需要固定格式时，看 [C1](03-tool-use-and-hello-agent.zh-Hans.md) 的结构化输出（Structured Outputs）和工具字段规格（tool schema）。
+程序要把答案分列读进来时，可以用 **JavaScript Object Notation（JSON，一种资料格式）**。例如 `{"label":"billing"}`。先检查能不能读取，再确认字段和标签是否符合要求。有错就报错。需要固定格式时，看 [C1](03-tool-use-and-hello-agent.zh-Hans.md) 的结构化输出（Structured Outputs）和工具字段规格（tool schema）。
 
 </details>
 

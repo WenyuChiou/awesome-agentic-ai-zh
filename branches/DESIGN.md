@@ -10,15 +10,14 @@
 
 ### Branch 跟 Track 的關係
 
-5 條 branch 設計成 **兩條軌道走完都接得上**：
+五頁裡有四頁是角色頁，一頁是路線 A：
 
-- Track A 完成 A3 → 從 branches 選一條繼續
-- Track B 完成 Stage 7 → 從 branches 選一條繼續
-- Branch entry 的 curation 標準**不依軌道區分**——同一個工具不論是 Track A 用法（用現成 CLI）還是 Track B 用法（自己接 SDK），都放在對應 audience 的 branch 內
+- `for-everyday-users` 就是路線 A 的本文，A1–A4 四站都在這一頁。讀者可以從首頁直接進來，不用先走完別的路線。
+- `for-researcher`、`for-developer`、`for-teacher`、`for-knowledge-worker` 用自己的工作情境帶一個練習，再用一張小表告訴讀者接下來走 A、B 還是 C。
+- Branch entry 的 curation 標準**不依路線區分**。同一個工具不論是現成拿來用，還是自己接 SDK，都放在對應讀者的頁面。
+- 四個角色頁的第一個練習都有 `#first-exercise` 錨點，日常使用者用 `#reminder-practice`。首頁和文件站連到這裡，換標題也不會斷。
 
-**例外：for-everyday-users branch 可以直接進入**——不一定要走完軌道。這條 branch 的目標讀者是「Claude.ai / ChatGPT 重度使用者，想用 AI 但不一定想 build」，他們可能根本不需要碰 Track A 或 B；branch 內也明確標示「不一定要走完整條主幹」。其他 4 條 branch（researcher / developer / teacher / knowledge-worker）預設讀者已走完一條軌道。
-
-Branch maintainer 應該意識到：**進來看 branch 的讀者背景可能差很多**——剛走完 Track A 的人對 framework 內部不熟、剛走完 Track B 的人對 CLI 操作可能不熟、直接進 everyday-users 的人對 Stage 0-2 都可能跳過。Branch entry 的 prose 要盡量讓這幾種讀者都看得懂。
+Branch maintainer 應該意識到：**進來的讀者背景可能差很多**。有人第一次用助手，有人剛做完 B5，有人已經會寫程式。頁面要讓這幾種讀者都看得懂，第一次用助手的人先導回共用基礎 Stage 0–3。
 
 ### 太少（≤3）的問題
 3 個會強行把多個 audience 塞同一條，譬如「professional」涵蓋 dev + researcher + knowledge worker——但他們的 pain point 完全不同。研究者要 grounded citation，開發者要 git-native，知識工作者要 email triage——硬擠成一條 branch 會讓 entry 互相 dilute。
@@ -120,6 +119,7 @@ audience 切太細會：
 
 ## 兩種 entry 結構：job-based doors vs flat
 
+<a id="job-based-doors用在-for-everyday-users"></a>
 ### Job-based doors（目前沒有頁面使用）
 **使用條件**：入口的能力、風險與使用目的不同，但不是由低到高的升級關係。日常使用者頁原本用四扇門，改成路線 A 後換成依序走的 A1–A4，因為每一站都接著上一站交出更多權限。
 

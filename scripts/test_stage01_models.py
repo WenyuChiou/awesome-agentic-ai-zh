@@ -83,7 +83,7 @@ def test_stage01_qwen4_max_does_not_replace_local_models(page: Path) -> None:
     assert "qwen4-max" not in outside_reference[0]
     assert "qwen4-max" not in outside_reference[1].split("</details>", 1)[1]
     assert 'model="qwen2.5:3b"' not in text
-    assert any('Stage 3' in line and 'qwen2.5:3b' in line for line in text.splitlines())
+    assert any('C1' in line and 'qwen2.5:3b' in line for line in text.splitlines())
     assert "ollama pull gemma4:e4b" in text
 
 

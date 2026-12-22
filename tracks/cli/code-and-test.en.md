@@ -13,7 +13,7 @@ At this stop, you ask an assistant to fix it. **You don’t need to know how to 
 - Run the tests once and understand what they complain about.
 - Ask for the cause first, then let the assistant edit.
 - Use the tests and the diff to check that it didn’t quietly change the exam.
-- Save your work with Git, so you can go back to the last save point if something breaks.
+- Save your work with **Git**, so you can go back to the last save point if something breaks.
 
 ## 🚪 Entry Conditions
 

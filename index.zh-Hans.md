@@ -36,7 +36,7 @@ hide:
 
 ## 课程地图
 
-Stage 0–3 是共用基础。想直接用助手就选 A，想改文件案或写程序选 B，想自己建流程选 C。也可以[按情境挑练习](#role-exercises)。
+Stage 0–3 是共用基础。想直接用助手就选 A，想改文件或写程序选 B，想自己建流程选 C。也可以[按情境挑练习](#role-exercises)。
 
 <div class="aaz-map-foundation" markdown="1">
 
@@ -114,7 +114,7 @@ Stage 0–3 是共用基础。想直接用助手就选 A，想改文件案或写
 
 下雨了，你想把逛公园改成参观博物馆。助手可以查哪几家开放、票价多少。即使有购票权限，也得先问你要不要买票。
 
-**第一次接触？** [从 Stage 0 认识 AI 代理人](stages/00-foundations.zh-Hans.md){ target="_self" }。想直接用 [Meta Muse](https://muse.ai/) 这类 App，选 A。想开发或写程序，选 B。想自己建一套 Agentic Workflow，选 C。
+**第一次接触？** [从 Stage 0 认识 AI 智能体](stages/00-foundations.zh-Hans.md){ target="_self" }。想直接用 [Meta Muse](https://muse.ai/) 这类 App，选 A。想开发或写程序，选 B。想自己建一套 Agentic Workflow，选 C。
 
 [试试报销餐费](stages/00-foundations.zh-Hans.md#expense-practice){ target="_self" }　用三笔餐费，请助手分别算出花了多少、能报销多少。
 
@@ -132,7 +132,7 @@ Stage 0–3 是共用基础。想直接用助手就选 A，想改文件案或写
 
 <div class="aaz-next-b" markdown="1">
 
-**想让助手改文件案？** [到 B1 修好买菜清单的说明文件](tracks/cli/A1-cli-intro.zh-Hans.md)，试着改一行再还原。桌面程序、编辑器或终端都可以。
+**想让助手改文件？** [到 B1 修好买菜清单的说明文件](tracks/cli/A1-cli-intro.zh-Hans.md)，试着改一行再还原。桌面程序、编辑器或终端都可以。
 
 [路线 B · 用助手整理报价](CAPSTONE.zh-Hans.md#track-a-project)　先通过共用基础、B1–B5 和 B、C 共用的自评。操作网页是选修。
 
@@ -221,7 +221,30 @@ Stage 0–3 是共用基础。想直接用助手就选 A，想改文件案或写
     <span class="aaz-route-result">用煮晚餐认识 MCP、Skill 和记忆，再用一次步骤卡。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
-
+<li><a href="branches/for-everyday-users.zh-Hans.md" class="aaz-route-link">
+    <span class="aaz-route-label">A1–A4</span>
+    <span class="aaz-route-title">直接用 AI Agent</span>
+    <span class="aaz-route-result">用一场聚餐走完四站：交代事情、看懂权限、做成 Skill、串成流程。</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
+<li><a href="tracks/cli/A1-cli-intro.zh-Hans.md" class="aaz-route-link">
+    <span class="aaz-route-label">B1</span>
+    <span class="aaz-route-title">改一行，再还原</span>
+    <span class="aaz-route-result">让助手进文件夹找出打错的文件名，只改一行，再放回原样。</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
+<li><a href="tracks/cli/code-and-test.zh-Hans.md" class="aaz-route-link">
+    <span class="aaz-route-label">B2</span>
+    <span class="aaz-route-title">改程序</span>
+    <span class="aaz-route-result">买菜清单漏了过期的蛋。请助手修好，用测试和 Git 自己验收。</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
+<li><a href="tracks/cli/A2-cli-workflow.zh-Hans.md" class="aaz-route-link">
+    <span class="aaz-route-label">B3</span>
+    <span class="aaz-route-title">存规则</span>
+    <span class="aaz-route-result">把“改完跑测试”存起来，开新对话也不用重讲。</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
 <li><a href="stages/05-claude-code-ecosystem.zh-Hans.md" class="aaz-route-link">
     <span class="aaz-route-label">B4</span>
     <span class="aaz-route-title">接工具</span>
@@ -250,6 +273,12 @@ Stage 0–3 是共用基础。想直接用助手就选 A，想改文件案或写
     <span class="aaz-route-label">共用</span>
     <span class="aaz-route-title">边界、Harness 与 Loop（B、C 共用）</span>
     <span class="aaz-route-result">分好哪些事要先问你，加一道检查，再设好试几次该停。</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
+<li><a href="tracks/cli/A3-cli-production.zh-Hans.md" class="aaz-route-link">
+    <span class="aaz-route-label">B5</span>
+    <span class="aaz-route-title">跑完整流程</span>
+    <span class="aaz-route-result">先看计划，再让助手改。GitHub 测过后，由你决定要不要合并。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/07-multi-agent-production.zh-Hans.md" class="aaz-route-link">

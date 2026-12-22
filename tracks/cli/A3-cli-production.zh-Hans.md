@@ -2,9 +2,7 @@
 
 > [繁體中文](./A3-cli-production.md) | **简体中文** | [English](./A3-cli-production.en.md)
 
-<a id="a3--让-github-自动检查链接"></a>
-
-<a id="a3--把-cli-agent-接入安全的团队流程"></a>
+<a id="a3--把-cli-agent-接入安全的团队流程"></a><a id="a3--让-github-自动检查链接"></a><a id="a3--把-cli-agent-接进安全的团队流程"></a>
 
 > [← B、C 共用](../../stages/harness-and-loop.zh-Hans.md) · **路线 B · 用 Coding agent 开发** · 下一站：[结业专题](../../CAPSTONE.zh-Hans.md#track-a-project)
 
@@ -42,7 +40,7 @@
 
 ## 📚 必读
 
-1. [GitHub：关于合并请求](https://docs.github.com/zh/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests)　知道 PR 页面上每个标签页在看什么。
+1. [GitHub：关于合并请求](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests)　知道 PR 页面上每个标签页在看什么。
 2. [GitHub Actions 安全使用](https://docs.github.com/en/actions/reference/security/secure-use)　先看“只给需要的权限”。
 
 ## 🛠 动手练习
@@ -95,7 +93,7 @@ jobs:
 git pull
 ```
 
-这段的意思是：有人开 PR，就在一台干净的电脑上跑测试。`contents: read` 只让它读文件案，`timeout-minutes` 让它最多跑五分钟。
+这段的意思是：有人开 PR，就在一台干净的电脑上跑测试。`contents: read` 只让它读文件，`timeout-minutes` 让它最多跑五分钟。
 
 <a id="plan-first"></a>
 ### 练习 3：先看计划，再同意动手
@@ -206,10 +204,10 @@ git switch main
 git pull
 ```
 
-<a id="动手练习-cli-11看一次运行的收据"></a><a id="cli-11"></a>
+<a id="动手练习-cli-11看一次运行的收据"></a><a id="动手练习-cli-11看一次执行的收据"></a><a id="cli-11"></a>
 ### 练习 7：留一张收据
 
-下次想知道“这样做划不划算”，要有纪录才能比较。照这张卡记一次。
+下次想知道“这样做划不划算”，要有记录才能比较。照这张卡记一次。
 
 ```text
 需求：提醒先用掉快到期的
@@ -221,7 +219,7 @@ git pull
 
 查不到的就写“未确认”，不要猜。同一种工作记三次，就看得出哪一步最花时间。
 
-<a id="动手练习-cli-12安全地把-skill-交给队友"></a><a id="cli-12"></a>
+<a id="动手练习-cli-12安全地把-skill-交给队友"></a><a id="动手练习-cli-12把-skill-安全交给队友"></a><a id="cli-12"></a>
 ### 练习 8：交给另一个人试试
 
 规则、Skill 和检查都存在项目里，拿到项目的人就有同一套。
@@ -250,11 +248,11 @@ git config core.hooksPath hooks
 
 三题都答得出来，交接就完成了。答不出来，代表说明还缺了什么，回去补上。
 
-<a id="先走安全阶梯"></a><a id="只记住这个-production-安全循环"></a><a id="只记得这个-production-安全循环"></a><a id="要多开一项权限吗先问三个问题"></a>
+<a id="只记住这个-production-安全循环"></a><a id="先走安全阶梯"></a><a id="只记得这个-production-安全循环"></a><a id="要多开一项权限吗先问三个问题"></a>
 ## 想让它做更多？先问三个问题
 
 - **它能碰到什么？** 多开一个文件夹、一个账号，都算。
-- **从哪里查它做过什么？** 差异、测试结果和 PR 都是纪录。
+- **从哪里查它做过什么？** 差异、测试结果和 PR 都是记录。
 - **做错了怎么还原？**
 
 有一题答不出来，就先维持原来的权限。助手升级后，也建议先在练习项目重跑一次练习 5，确认检查还挡得住。
@@ -281,7 +279,7 @@ git config core.hooksPath hooks
 Claude Code 和 Codex 都有官方的 GitHub Action，可以在 PR 上留言。设置方式请看[Claude Code 官方文件](https://code.claude.com/docs/en/github-actions)或 [Codex 官方文件](https://learn.chatgpt.com/docs/github-action)。动手前先确认这几件事。
 
 - 只在自己的练习项目和自己开的分支测试。别人送来的 PR 可能藏着要助手照做的指令。
-- 密钥存在 GitHub 的 **Secrets**，不写进文件、提示词或纪录。
+- 密钥存在 GitHub 的 **Secrets**，不写进文件、提示词或记录。
 - 工作流程只给 `contents: read`。需要留言时，再单独加上那一项权限。
 - 不要用 `pull_request_target` 去下载陌生人的程序来执行。
 - 把第三方 Action 固定在完整的 commit SHA。版本标签可能会被移到别的内容。
@@ -290,12 +288,12 @@ Claude Code 和 Codex 都有官方的 GitHub Action，可以在 PR 上留言。�
 </details>
 
 <a id="-playbook-4派遣-subagent-跑独立任务"></a>
-<a id="动手练习-cli-9只连接一个-mcp-server"></a><a id="cli-9"></a>
+<a id="动手练习-cli-9只连接一个-mcp-server"></a><a id="动手练习-cli-9只连一个-mcp-server"></a><a id="cli-9"></a>
 ### 还想学什么？
 
 - **接外部资料**　回到 [B4](../../stages/05-claude-code-ecosystem.zh-Hans.md#connect-recipes)，练习只读一个文件夹。
-- **请两个助手分工**　一个查资料、一个改文件案，看 [B4 的 5.5](../../stages/05-claude-code-ecosystem.zh-Hans.md#track-b-start) 和 [Subagent 食谱](../../resources/subagent-cookbook.zh-Hans.md)。
-- **比较很多次的结果**　先看 [C4 的评测和纪录](../../stages/07-multi-agent-production.zh-Hans.md)，再挑下面的工具。
+- **请两个助手分工**　一个查资料、一个改文件，看 [B4 的 5.5](../../stages/05-claude-code-ecosystem.zh-Hans.md#track-b-start) 和 [Subagent 食谱](../../resources/subagent-cookbook.zh-Hans.md)。
+- **比较很多次的结果**　先看 [C4 的评测和记录](../../stages/07-multi-agent-production.zh-Hans.md)，再挑下面的工具。
 
 ## 🎯 精选 Projects
 

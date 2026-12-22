@@ -2,6 +2,8 @@
 
 > **繁體中文** | [简体中文](./07-multi-agent-production.zh-Hans.md) | [English](./07-multi-agent-production.en.md)
 
+<a id="stage-7--agent-上線工程可測可看可停可恢復"></a>
+
 > [← B、C 共用](harness-and-loop.md) · **路線 C · 自己建一套流程** · 下一站：[結業專題](../CAPSTONE.md#track-b-project)
 
 <!-- freshness: canonical=stages/07-multi-agent-production.md; verified_on=2026-12-16; scope=evals,observability,human-approval,persistence,recovery,orchestration,resources; max_age_days=90 -->

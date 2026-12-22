@@ -190,7 +190,7 @@ Stage 0–3 是共用基礎。想直接用助手就選 A，想改檔案或寫程
 拿助手的回答對照原文。例如，會議紀錄沒寫負責人，待辦清單就不該多出一個名字。
 
 
-<a id="從-stage-0-到-stage-8另有-stage-75-閱讀站"></a>
+<a id="從-stage-0-到-stage-8各章會做什麼"></a><a id="從-stage-0-到-stage-8另有-stage-75-閱讀站"></a>
 
 ## 各章會做什麼？
 
@@ -221,7 +221,30 @@ Stage 0–3 是共用基礎。想直接用助手就選 A，想改檔案或寫程
     <span class="aaz-route-result">用煮晚餐認識 MCP、Skill 和記憶，再用一次步驟卡。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
-
+<li><a href="branches/for-everyday-users.md" class="aaz-route-link">
+    <span class="aaz-route-label">A1–A4</span>
+    <span class="aaz-route-title">直接用 AI Agent</span>
+    <span class="aaz-route-result">用一場聚餐走完四站：交代事情、看懂權限、做成 Skill、串成流程。</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
+<li><a href="tracks/cli/A1-cli-intro.md" class="aaz-route-link">
+    <span class="aaz-route-label">B1</span>
+    <span class="aaz-route-title">改一行，再還原</span>
+    <span class="aaz-route-result">讓助手進資料夾找出打錯的檔名，只改一行，再放回原樣。</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
+<li><a href="tracks/cli/code-and-test.md" class="aaz-route-link">
+    <span class="aaz-route-label">B2</span>
+    <span class="aaz-route-title">改程式</span>
+    <span class="aaz-route-result">買菜清單漏了過期的蛋。請助手修好，用測試和 Git 自己驗收。</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
+<li><a href="tracks/cli/A2-cli-workflow.md" class="aaz-route-link">
+    <span class="aaz-route-label">B3</span>
+    <span class="aaz-route-title">存規則</span>
+    <span class="aaz-route-result">把「改完跑測試」存起來，開新對話也不用重講。</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
 <li><a href="stages/05-claude-code-ecosystem.md" class="aaz-route-link">
     <span class="aaz-route-label">B4</span>
     <span class="aaz-route-title">接工具</span>
@@ -250,6 +273,12 @@ Stage 0–3 是共用基礎。想直接用助手就選 A，想改檔案或寫程
     <span class="aaz-route-label">共用</span>
     <span class="aaz-route-title">邊界、Harness 與 Loop（B、C 共用）</span>
     <span class="aaz-route-result">分好哪些事要先問你，加一道檢查，再設好試幾次該停。</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
+<li><a href="tracks/cli/A3-cli-production.md" class="aaz-route-link">
+    <span class="aaz-route-label">B5</span>
+    <span class="aaz-route-title">跑完整流程</span>
+    <span class="aaz-route-result">先看計畫，再讓助手改。GitHub 測過後，由你決定要不要合併。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/07-multi-agent-production.md" class="aaz-route-link">

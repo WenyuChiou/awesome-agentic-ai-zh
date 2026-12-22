@@ -2,6 +2,8 @@
 
 > **繁體中文** | [简体中文](./03-tool-use-and-hello-agent.zh-Hans.md) | [English](./03-tool-use-and-hello-agent.en.md)
 
+<a id="stage-3--工具使用與第一個-agent-loop-"></a>
+
 > [← Stage 3 工具與技能](tools-and-skills.md) · **路線 C · 自己建一套流程** · [下一站：C2 記憶與 RAG](06-memory-rag.md)
 
 「台北現在幾度？」如果模型沒有最新的氣溫，要去哪裡查？

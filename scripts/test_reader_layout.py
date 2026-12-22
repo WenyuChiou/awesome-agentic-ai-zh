@@ -19,7 +19,7 @@ ROLE_LAYOUTS = {
 
 def compact_catalog(
     text: str,
-    group_sizes: tuple[int, ...] = (4, 8, 4, 4, 2, 1),
+    group_sizes: tuple[int, ...] = (4, 8, 4, 1),
     field_names: tuple[str, ...] = FIELDS,
 ) -> str:
     match = re.search(
@@ -146,9 +146,17 @@ def test_developer_identity_and_surface_are_visibly_distinct(
 def test_everyday_catalog_is_compact_complete_and_visible(suffix: str) -> None:
     text = (ROOT / f"branches/for-everyday-users{suffix}.md").read_text(encoding="utf-8")
     table = compact_catalog(text)
-    assert len(re.findall(r'<div data-field="entry">', table)) == 23
-    assert len(re.findall(r'<a href="', table)) == 23
+    assert len(re.findall(r'<div data-field="entry">', table)) == 17
+    assert len(re.findall(r'<a href="', table)) == 17
     assert text.index("## ⭐") < text.index(table) < text.index("<details", text.index(table))
+    # Track A stays in apps. Terminal assistants and Ollama are in B1, LM Studio in the setup guide.
+    b1 = (ROOT / f"tracks/cli/A1-cli-intro{suffix}.md").read_text(encoding="utf-8")
+    projects = b1.split('data-stage-projects="true"', 1)[1].split("</table>", 1)[0]
+    for repo in ("anthropics/claude-code", "openai/codex", "anomalyco/opencode", "google-gemini/gemini-cli"):
+        assert f'<a href="https://github.com/{repo}">' in projects
+    setup = (ROOT / f"resources/setup-guide{suffix}.md").read_text(encoding="utf-8")
+    assert '<a href="https://ollama.com/">Ollama</a>' in b1
+    assert '<a href="https://lmstudio.ai/download">LM Studio</a>' in setup
 
 
 @pytest.mark.parametrize("field", ("identity", "use", "status", "limits"))
@@ -272,7 +280,7 @@ def test_stage07_explanations_are_left_aligned_and_deploy_is_bold(suffix: str) -
 
 
 @pytest.mark.parametrize("suffix", ("", ".zh-Hans", ".en"))
-def test_a2_terms_read_as_one_list_on_github(suffix):
+def test_b3_terms_read_as_one_list_on_github(suffix):
     text = (ROOT / f"tracks/cli/A2-cli-workflow{suffix}.md").read_text(encoding="utf8")
     terms = text.split("## 🧩", 1)[1].split("\n## ", 1)[0]
     assert "<details" not in terms and not re.search(r"^\|", terms, re.M)
@@ -280,14 +288,14 @@ def test_a2_terms_read_as_one_list_on_github(suffix):
 
 
 @pytest.mark.parametrize("suffix", ("", ".en", ".zh-Hans"))
-def test_a1_groups_the_five_visible_terms(suffix: str) -> None:
+def test_b1_groups_the_five_visible_terms(suffix: str) -> None:
     text = (ROOT / f"tracks/cli/A1-cli-intro{suffix}.md").read_text(encoding="utf-8")
     terms = text.split("## 🧩", 1)[1].split("\n## ", 1)[0]
     assert "<details" not in terms and not re.search(r"^\|", terms, re.M)
     assert terms.count('class="reader-core-terms"') == 1
     groups = re.findall(r"<tbody>(.*?)</tbody>", terms, re.S)
     assert len(groups) == 2
-    for group, labels in zip(groups, (("Coding agent", "LLM"), ("Provider API", "Router", "Local runtime")), strict=True):
+    for group, labels in zip(groups, (("Coding agent", "Workspace", "Read-only"), ("Diff", "Restore")), strict=True):
         assert f'scope="rowgroup" rowspan="{len(labels)}"' in group
         rows = re.findall(r"<tr>(.*?)</tr>", group, re.S)
         for row, label in zip(rows, labels, strict=True):
@@ -295,10 +303,17 @@ def test_a1_groups_the_five_visible_terms(suffix: str) -> None:
             assert len(cells) == 3
             assert label in cells[0] and "<strong>" in cells[0]
             assert all(cell.strip() for cell in cells)
+    # The guide linked from B1 now separates the assistant from the model behind it.
+    assert f"resources/cli-agents-guide{suffix}.md" in text
+    guide = (ROOT / f"resources/cli-agents-guide{suffix}.md").read_text(encoding="utf-8")
+    for label in ("LLM", "Provider API", "Router", "Local runtime"):
+        row = re.search(rf'<tr><th scope="row">{label}</th>(.*?)</tr>', guide)
+        assert row and all(cell.strip() for cell in re.findall(r"<td>(.*?)</td>", row[1]))
+        assert len(re.findall(r"<td>", row[1])) == 3
 
 
 @pytest.mark.parametrize("suffix", ("", ".zh-Hans", ".en"))
-def test_a1_uses_the_responsive_project_table_for_each_rating(suffix):
+def test_b1_uses_the_responsive_project_table_for_each_rating(suffix):
     text = (ROOT / f"tracks/cli/A1-cli-intro{suffix}.md").read_text(encoding="utf8")
     projects = text.split("## 🎯", 1)[1].split("## ✅", 1)[0]
     assert 'class="reader-resource-catalog"' in projects and 'data-stage-projects="true"' in projects
@@ -350,24 +365,38 @@ def test_stage_zero_prompts_wrap_clear_of_the_copy_button():
 
 
 @pytest.mark.parametrize("suffix", ("", ".en", ".zh-Hans"))
-def test_track_a_outcomes_and_copyable_rule(suffix: str) -> None:
+def test_track_b_outcomes_and_copyable_rules(suffix: str) -> None:
     def lesson(stem):
-        return (ROOT / f"tracks/cli/{stem}{suffix}.md").read_text(encoding="utf-8")
+        return (ROOT / f"{stem}{suffix}.md").read_text(encoding="utf-8")
 
-    for stem in ("A1-cli-intro", "A2-cli-workflow"):
-        goals = lesson(stem).split("## 📌", 1)[1].split("<details", 1)[0].split("\n## ", 1)[0]
+    for stem in ("A1-cli-intro", "code-and-test", "A2-cli-workflow", "A3-cli-production"):
+        goals = lesson(f"tracks/cli/{stem}").split("## 📌", 1)[1].split("<details", 1)[0].split("\n## ", 1)[0]
         assert 4 <= len(re.findall(r"^- ", goals, re.M)) <= 6
 
-    a1 = re.sub(r"<details\b.*?</details>", "", lesson("A1-cli-intro"), flags=re.S)
-    label = "**Goal**" if suffix == ".en" else "**成果**"
-    for number in range(1, 5):
-        exercise = a1.split(f'id="cli-{number}"', 1)[1].split("### ", 1)[1]
-        assert exercise.split("\n\n", 1)[1].startswith(label)
-    a2 = lesson("A2-cli-workflow").split('id="cli-5"', 1)[1]
-    card = a2.split("```text\n", 1)[1].split("\n```", 1)[0]
-    fields = {
-        "": ("草稿", "交件", "活動", "核對", "不要寄出"),
-        ".zh-Hans": ("草稿", "交件", "活动", "核对", "不要发送"),
-        ".en": ("Draft", "Deadline", "Event", "Check", "Don’t send"),
+    # Each B1 exercise shows, outside every fold, what the reader should end up seeing.
+    b1 = re.sub(r"<details\b.*?</details>", "", lesson("tracks/cli/A1-cli-intro"), flags=re.S)
+    found = {"": "**第 4 行**", ".zh-Hans": "**第 4 行**", ".en": "**line 4**"}[suffix]
+    outcomes = {"practice-copy": (found, "`shoping.py`", "`shopping.py`"),
+                "cli-1": ("`python shopping.py`", "`shoping.py`")}
+    for anchor, results in outcomes.items():
+        exercise = b1.split(f'id="{anchor}"', 1)[1].split("### ", 1)[1].split("\n### ", 1)[0]
+        prose = re.sub(r"```.*?```", "", exercise, flags=re.S)
+        assert all(result in prose for result in results)
+
+    # The notice rule became the A3 step card. The B3 rules file keeps the project safe.
+    cards = {
+        ("branches/for-everyday-users", "make-a-skill", "text"): {
+            "": ("空檔", "日期、時間、地點", "待確認", "停下來問我", "只寫草稿，不要傳送"),
+            ".zh-Hans": ("空档", "日期、时间、地点", "待确认", "停下来问我", "只写草稿，不要发送"),
+            ".en": ("free", "date, time\n   and place", "Needs confirmation", "stop and ask me", "Draft only. Don’t send."),
+        },
+        ("tracks/cli/A2-cli-workflow", "cli-5", "markdown"): {
+            "": ("只改我說到的地方", "不要動測試檔", "python -m unittest", "沒有全部通過就停", "不要自己提交"),
+            ".zh-Hans": ("只改我说到的地方", "不要动测试文件", "python -m unittest", "没有全部通过就停", "不要自己提交"),
+            ".en": ("Change only what I", "Leave the test file", "python -m unittest", "If any test fails,\n   stop", "Don't commit"),
+        },
     }
-    assert all(value in card for value in fields[suffix])
+    for (stem, anchor, language), fields in cards.items():
+        section = lesson(stem).split(f'id="{anchor}"', 1)[1]
+        card = section.split(f"```{language}\n", 1)[1].split("\n```", 1)[0]
+        assert all(value in card for value in fields[suffix])

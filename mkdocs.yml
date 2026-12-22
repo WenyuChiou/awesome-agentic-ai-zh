@@ -1,5 +1,5 @@
 site_name: awesome-agentic-ai-zh
-site_description: A trilingual 10-stop learning roadmap for agentic AI (English / 繁中 / 简中) — 8 topic stages plus an introduction to AI agents and the Stage 7.5 reading stop, with hands-on exercises and curated projects.
+site_description: A trilingual learning roadmap for agentic AI (English / 繁中 / 简中) — a shared foundation and three tracks to use an AI agent, develop with a coding agent, or build your own agentic workflow, with hands-on exercises and curated projects.
 site_url: https://wenyuchiou.github.io/awesome-agentic-ai-zh/
 repo_url: https://github.com/WenyuChiou/awesome-agentic-ai-zh
 repo_name: WenyuChiou/awesome-agentic-ai-zh
@@ -108,7 +108,7 @@ plugins:
             Stage 1 — 認識語言模型: Stage 1 — Language Models
             模型訓練與調整（選讀）: Model Training & Adaptation (optional)
             Stage 2 — 提示詞設計: Stage 2 — Prompt Engineering
-            Stage 3 — 工具、連接、技能與記憶: Stage 3 — Tools, connections, and skills
+            Stage 3 — 工具、連接、技能與記憶: Stage 3 — Tools, connections, skills, and memory
             B、C 共用: Shared by B and C
             路線 C — 自己建 Agentic Workflow: Track C — Build an agentic workflow
             C1 — 工具使用與第一個 Agent Loop: C1 — Tool Use & Your First Agent Loop
@@ -159,7 +159,7 @@ plugins:
             Stage 1 — 認識語言模型: Stage 1 — 认识语言模型
             模型訓練與調整（選讀）: 模型训练与调整（选读）
             Stage 2 — 提示詞設計: Stage 2 — 提示词设计
-            Stage 3 — 工具、連接、技能與記憶: Stage 3 — 工具、连接与技能
+            Stage 3 — 工具、連接、技能與記憶: Stage 3 — 工具、连接、技能与记忆
             B、C 共用: B、C 共用
             路線 C — 自己建 Agentic Workflow: 路线 C — 自己搭建 Agentic Workflow
             C1 — 工具使用與第一個 Agent Loop: C1 — 工具使用与第一个 Agent Loop

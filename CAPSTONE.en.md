@@ -35,7 +35,7 @@ Read the emails and check the product pages. Compare the numbers. Review the pro
 
 **On Track A?** Pass the self-checks for A1–A4, then use the group dinner workflow from A4 to compare quotes instead.
 
-**On Track B?** Start once you pass the self-checks for Stages 0–3, B1–B5, and [Shared by B and C](stages/harness-and-loop.en.md). In B5, you read the plan first, checked the result next, and decided whether to merge last. Today, swap the shopping list for a quote sheet. The order stays the same. The chapter on operating web pages is optional.
+**On Track B?** Start once you pass the self-checks for Stages 0–3, B1–B5, and [Shared by B and C](stages/harness-and-loop.en.md). In [B5](tracks/cli/A3-cli-production.en.md), you read the plan first, checked the result next, and decided whether to merge last. Today, swap the shopping list for a quote sheet. The order stays the same. The chapter on operating web pages is optional.
 
 ### 1. Start with the 9 am emails
 
@@ -206,7 +206,7 @@ Follow the [starter instructions](examples/capstone/quotation-review/builder/REA
 
 The write demo changes only four cells for A in `.cache/practice.xlsx`. The commands below are for Windows. The starter includes macOS and Linux commands too.
 
-Start after the self-checks for Stages 0–3 and C1–C4. Advanced design and operating web pages are optional. You can add more assistants or look up documents before answering if the task calls for it later.
+Start after the self-checks for Stages 0–3, C1–C4, and [Shared by B and C](stages/harness-and-loop.en.md). Advanced design and operating web pages are optional. You can add more assistants or look up documents before answering if the task calls for it later.
 
 **If someone imports the same message twice, will it count twice?** You can start by putting the numbers from the emails into fields, then have the program check them against the product pages and last week’s workbook.
 
