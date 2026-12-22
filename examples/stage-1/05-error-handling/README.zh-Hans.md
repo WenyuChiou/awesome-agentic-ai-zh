@@ -9,7 +9,7 @@
 
 ## 为什么这题重要
 
-在 Stage 3–8，助手可能要多次调用 API。遇到错误时，先找出原因，再决定要不要重试。
+在 C1 之后的章节，助手可能要多次调用 API。遇到错误时，先找出原因，再决定要不要重试。
 
 - 请求过于频繁（Rate limit，429）。先查看服务的用量限制。
 - 连接突然中断（connection reset）。先确认网络已恢复。
@@ -114,4 +114,4 @@ python test_anthropic.py  # 验 Path B (Anthropic) retry wrapper 逻辑
 - **加 circuit breaker**：连续 N 次 retry 失败、暂时 stop call
 - **改用 [tenacity](https://github.com/jd/tenacity)** library：production 不要自己写 retry、用成熟 lib
 - **错误分类更细**：依 status code（429 / 503 / 502 / 500）给不同 backoff strategy
-- **Stage 3 tool-level 错误**：看 [`../../stage-3/05-error-handling/`](../../stage-3/05-error-handling/)、结构化 tool error 让 LLM 在 ReAct loop 里决策
+- **C1 tool-level 错误**：看 [`../../stage-3/05-error-handling/`](../../stage-3/05-error-handling/)、结构化 tool error 让 LLM 在 ReAct loop 里决策

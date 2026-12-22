@@ -47,50 +47,50 @@ This table keeps names consistent across Stages. General readers do not need to 
 </thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Input and information</th><td>Prompt Engineering</td><td>Prompt design</td><td>Stage 2</td></tr>
-<tr><td>Context Engineering</td><td>Context management</td><td>Stage 6 / 7</td></tr>
+<tr><td>Context Engineering</td><td>Context management</td><td>C2 / C4</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="17" align="center" valign="middle">Agent execution</th><td>Agent Production Engineering</td><td>Making Agents dependable</td><td>Stage 7</td></tr>
-<tr><td>Harness Engineering</td><td>Agent execution-system design</td><td>Stage 7</td></tr>
-<tr><td>Loop Engineering</td><td>Agent loop design</td><td>Stage 7</td></tr>
-<tr><td>Graph Engineering</td><td>Workflow Graph engineering</td><td>Stage 4 / 7</td></tr>
-<tr><td>Tool Use</td><td>Using tools</td><td>Stage 3</td></tr>
-<tr><td>Function Calling</td><td>Function / tool calling</td><td>Stage 3</td></tr>
-<tr><td>Tool Schema</td><td>Tool description card</td><td>Stage 3</td></tr>
-<tr><td>Tool Call</td><td>Tool request</td><td>Stage 3</td></tr>
-<tr><td>Tool Result</td><td>Tool result</td><td>Stage 3</td></tr>
-<tr><td>Structured Output</td><td>Machine-readable output</td><td>Stage 3</td></tr>
-<tr><td>Agent Loop</td><td>Agent execution loop</td><td>Stage 3</td></tr>
-<tr><td>Framework</td><td>Toolkit</td><td>Stage 4</td></tr>
-<tr><td>Orchestration</td><td>Coordination and scheduling</td><td>Stage 4 / 7</td></tr>
-<tr><td>Handoff</td><td>Task handoff</td><td>Stage 7</td></tr>
-<tr><td>Supervisor / Worker</td><td>Coordinator / executor</td><td>Stage 7</td></tr>
-<tr><td>Runtime</td><td>Execution layer</td><td>Stage 7</td></tr>
-<tr><td>Scaffolding</td><td>Supporting structure</td><td>Stage 7</td></tr>
+<tr><th scope="rowgroup" rowspan="17" align="center" valign="middle">Agent execution</th><td>Agent Production Engineering</td><td>Making Agents dependable</td><td>C4</td></tr>
+<tr><td>Harness Engineering</td><td>Agent execution-system design</td><td>C4</td></tr>
+<tr><td>Loop Engineering</td><td>Agent loop design</td><td>C4</td></tr>
+<tr><td>Graph Engineering</td><td>Workflow Graph engineering</td><td>C3 / C4</td></tr>
+<tr><td>Tool Use</td><td>Using tools</td><td>C1</td></tr>
+<tr><td>Function Calling</td><td>Function / tool calling</td><td>C1</td></tr>
+<tr><td>Tool Schema</td><td>Tool description card</td><td>C1</td></tr>
+<tr><td>Tool Call</td><td>Tool request</td><td>C1</td></tr>
+<tr><td>Tool Result</td><td>Tool result</td><td>C1</td></tr>
+<tr><td>Structured Output</td><td>Machine-readable output</td><td>C1</td></tr>
+<tr><td>Agent Loop</td><td>Agent execution loop</td><td>C1</td></tr>
+<tr><td>Framework</td><td>Toolkit</td><td>C3</td></tr>
+<tr><td>Orchestration</td><td>Coordination and scheduling</td><td>C3 / C4</td></tr>
+<tr><td>Handoff</td><td>Task handoff</td><td>C4</td></tr>
+<tr><td>Supervisor / Worker</td><td>Coordinator / executor</td><td>C4</td></tr>
+<tr><td>Runtime</td><td>Execution layer</td><td>C4</td></tr>
+<tr><td>Scaffolding</td><td>Supporting structure</td><td>C4</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="9" align="center" valign="middle">Quality and production</th><td>Observability</td><td>Inspectable operation records</td><td>Stage 7</td></tr>
-<tr><td>Telemetry</td><td>Runtime records</td><td>Stage 7</td></tr>
-<tr><td>Eval</td><td>Outcome evaluation</td><td>Stage 7</td></tr>
-<tr><td>Evaluation Harness</td><td>Evaluation system</td><td>Stage 7</td></tr>
-<tr><td>Production</td><td>Dependable use / going live</td><td>Stage 7</td></tr>
-<tr><td>Production-grade</td><td>Dependable over time</td><td>Stage 7</td></tr>
-<tr><td>Deployment</td><td>Deployment</td><td>Stage 7</td></tr>
-<tr><td>Cost Tracking</td><td>Cost tracking</td><td>Stage 7</td></tr>
-<tr><td>Latency</td><td>Waiting time</td><td>Stage 7</td></tr>
+<tr><th scope="rowgroup" rowspan="9" align="center" valign="middle">Quality and production</th><td>Observability</td><td>Inspectable operation records</td><td>C4</td></tr>
+<tr><td>Telemetry</td><td>Runtime records</td><td>C4</td></tr>
+<tr><td>Eval</td><td>Outcome evaluation</td><td>C4</td></tr>
+<tr><td>Evaluation Harness</td><td>Evaluation system</td><td>C4</td></tr>
+<tr><td>Production</td><td>Dependable use / going live</td><td>C4</td></tr>
+<tr><td>Production-grade</td><td>Dependable over time</td><td>C4</td></tr>
+<tr><td>Deployment</td><td>Deployment</td><td>C4</td></tr>
+<tr><td>Cost Tracking</td><td>Cost tracking</td><td>C4</td></tr>
+<tr><td>Latency</td><td>Waiting time</td><td>C4</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Retrieval and models</th><td>Vector DB</td><td>Vector database</td><td>Stage 6</td></tr>
-<tr><td>Retrieval</td><td>Retrieval</td><td>Stage 6</td></tr>
-<tr><td>Reranking</td><td>Reordering candidates</td><td>Stage 6</td></tr>
-<tr><td>Long Context</td><td>Long context</td><td>Stage 6</td></tr>
-<tr><td>Fine-tuning</td><td>Adjusting model weights</td><td>Stage 6</td></tr>
+<tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Retrieval and models</th><td>Vector DB</td><td>Vector database</td><td>C2</td></tr>
+<tr><td>Retrieval</td><td>Retrieval</td><td>C2</td></tr>
+<tr><td>Reranking</td><td>Reordering candidates</td><td>C2</td></tr>
+<tr><td>Long Context</td><td>Long context</td><td>C2</td></tr>
+<tr><td>Fine-tuning</td><td>Adjusting model weights</td><td>C2</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Interfaces</th><td>Agent Interfaces</td><td>Ways an Agent acts</td><td>Stage 8</td></tr>
-<tr><td>Code Sandbox</td><td>Isolated code environment</td><td>Stage 8</td></tr>
-<tr><td>Cold Start</td><td>Startup delay</td><td>Stage 8</td></tr>
-<tr><td>Reward Hacking</td><td>Gaming the score</td><td>Stage 7 / 8</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Interfaces</th><td>Agent Interfaces</td><td>Ways an Agent acts</td><td>Optional chapter</td></tr>
+<tr><td>Code Sandbox</td><td>Isolated code environment</td><td>Optional chapter</td></tr>
+<tr><td>Cold Start</td><td>Startup delay</td><td>Optional chapter</td></tr>
+<tr><td>Reward Hacking</td><td>Gaming the score</td><td>C4 / Optional chapter</td></tr>
 </tbody>
 </table>
 
@@ -206,7 +206,7 @@ A one-shot chatbot or a fixed script with every step hard-coded in advance is no
 
 **Tool Use / Function Calling** lets a model produce a structured tool request. The model only says what it wants to call; your program must still validate the tool name, arguments, and permissions before execution.
 
-📍 Details: [Stage 3](../stages/03-tool-use-and-hello-agent.en.md)
+📍 Details: [C1](../stages/03-tool-use-and-hello-agent.en.md)
 
 ### Tool Schema
 
@@ -236,7 +236,7 @@ An **Agent Loop** is the cycle that actually runs: the model chooses an action, 
 
 A **Workflow Graph** uses nodes, edges, branches, and state to make a route explicit. A node may contain an Agent Loop, ordinary code, a tool, or human approval; not every Agent needs this shape.
 
-📍 Details: [Stage 4](../stages/04-agent-frameworks.en.md)
+📍 Details: [C3](../stages/04-agent-frameworks.en.md)
 
 ### Self-Refine (basic reflection / no memory)
 
@@ -256,7 +256,7 @@ A museum lookup is an event (episodic), a preference for brief answers is a fact
 
 **RAG** means retrieving evidence before asking a model to answer from it. The original method appears in the [RAG paper](https://arxiv.org/abs/2005.11401). It does not guarantee correctness; data quality, retrieval, citations, and answer faithfulness still need tests.
 
-📍 Details: [Stage 6](../stages/06-memory-rag.en.md)
+📍 Details: [C2](../stages/06-memory-rag.en.md)
 
 ### Reflexion (full reflection / episodic memory)
 
@@ -310,13 +310,13 @@ A **Handoff** moves a task and the required context from one Agent to another. A
 
 **MCP** is an open protocol that connects AI applications to external data and capabilities. A Server may expose **Prompts**, **Resources**, and **Tools**, while the Host / Client decides presentation, consent, and transport. Use the [current specification](https://modelcontextprotocol.io/specification) for fields, transports, and security rules.
 
-📍 Details: [Stage 5.2](../stages/05-claude-code-ecosystem.en.md#52--mcp-model-context-protocol--foundation)
+📍 Details: [5.2 in B4](../stages/05-claude-code-ecosystem.en.md#52--mcp-model-context-protocol--foundation)
 
 ### Project Instructions
 
 **Project Instructions** are shared rules a tool reads for a project, such as purpose, prohibited actions, verification commands, and delivery format. File names and loading order vary by tool, so one configuration is not automatically portable to every CLI.
 
-📍 Start: [Track A A2](../tracks/cli/A2-cli-workflow.en.md)
+📍 Start: [B3](../tracks/cli/A2-cli-workflow.en.md)
 
 ### Skills / SKILL.md
 
@@ -350,7 +350,7 @@ A **Slash Command** begins with `/` and is supplied by an application. It may op
 
 A **Subagent** is an isolated worker that receives delegated work from a main Agent and usually has its own context. Current Claude Code configuration, inheritance, and permission boundaries are in the [official documentation](https://code.claude.com/docs/en/sub-agents); a Subagent still needs a clear task and verification.
 
-📍 Learn: [Stage 5.5](../stages/05-claude-code-ecosystem.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature) · [copyable recipes](./subagent-cookbook.en.md) · [advanced composition](./subagent-advanced.en.md)
+📍 Learn: [5.5 in B4](../stages/05-claude-code-ecosystem.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature) · [copyable recipes](./subagent-cookbook.en.md) · [advanced composition](./subagent-advanced.en.md)
 
 ## 6. Production / eval / cost
 
@@ -362,7 +362,7 @@ A **Subagent** is an isolated worker that receives delegated work from a main Ag
 
 An **Eval** compares a Prompt, model, or Agent with fixed inputs, success criteria, and records. Start with a small representative set and rerun the same cases before and after a change to compare quality, cost, and latency.
 
-📍 Start: [Stage 2](../stages/02-prompt-engineering.en.md); Agent systems: [Stage 7](../stages/07-multi-agent-production.en.md)
+📍 Start: [Stage 2](../stages/02-prompt-engineering.en.md); Agent systems: [C4](../stages/07-multi-agent-production.en.md)
 
 ### Case/Task
 
@@ -466,9 +466,9 @@ A **Frontier Model** is among the most capable models of its time. Check the ID,
 
 **Agent Production Engineering** is this roadmap's umbrella name for making an Agent dependable, safe, and observable over time. It brings Harnesses, Loops, Workflow Graphs, Evals, Guardrails, cost, recovery, and human approval into one chapter.
 
-The learning order is [Stage 3 Agent Loop](../stages/03-tool-use-and-hello-agent.en.md) → [Stage 4 Workflow Graph / Agent Framework](../stages/04-agent-frameworks.en.md) → [Stage 7 Agent Production Engineering](../stages/07-multi-agent-production.en.md). Prompt, Context, Harness, Loop, and Graph work together; they are not five layers or product generations that replace one another.
+The learning order is [C1 Agent Loop](../stages/03-tool-use-and-hello-agent.en.md) → [C3 Workflow Graph / Agent Framework](../stages/04-agent-frameworks.en.md) → [C4 Agent Production Engineering](../stages/07-multi-agent-production.en.md). Prompt, Context, Harness, Loop, and Graph work together; they are not five layers or product generations that replace one another.
 
-📍 Full chapter: [Stage 7](../stages/07-multi-agent-production.en.md)
+📍 Full chapter: [C4](../stages/07-multi-agent-production.en.md)
 
 ### Agent Harness
 
@@ -488,7 +488,7 @@ An **Agent Loop** is the cycle that runs. **Loop Engineering** is the work of de
 
 **Graph Engineering** is an emerging label some authors use for Workflow Graph design, not a cross-vendor standard. The stable learning objects are nodes, edges, branches, state, and checkpoints; see the current [survey preprint](https://arxiv.org/abs/2608.21156) for one research use of the label.
 
-Here, graph means an execution flow rather than the GraphRAG knowledge graph in Stage 6. Learn a basic Workflow Graph in [Stage 4](../stages/04-agent-frameworks.en.md), then add production boundaries in [Stage 7](../stages/07-multi-agent-production.en.md).
+Here, graph means an execution flow rather than the GraphRAG knowledge graph in C2. Learn a basic Workflow Graph in [C3](../stages/04-agent-frameworks.en.md), then add production boundaries in [C4](../stages/07-multi-agent-production.en.md).
 
 ## 8. Agent Interfaces
 
@@ -504,7 +504,7 @@ Here, graph means an execution flow rather than the GraphRAG knowledge graph in 
 
 A **Sandbox** limits what running code can see and do. Its real boundary depends on file, network, process, secret, CPU / memory, and lifecycle controls; using a container alone does not prove safety.
 
-To compare Search / Fetch, Browser Use, Computer Use, and Sandboxes, return to [Stage 8](../stages/08-agent-interfaces.en.md).
+To compare Search / Fetch, Browser Use, Computer Use, and Sandboxes, return to [Operate web pages](../stages/08-agent-interfaces.en.md).
 
 ### microVM (micro Virtual Machine)
 
@@ -521,7 +521,7 @@ A **microVM** is a streamlined execution environment that still uses a virtual-m
 ## Cannot find a term?
 
 - Return to the Stage you were reading; an important term should also have a plain-language definition at first use.
-- See [Stage 5.2 on MCP](../stages/05-claude-code-ecosystem.en.md#52--mcp-model-context-protocol--foundation), [Stage 5.3 on Skills](../stages/05-claude-code-ecosystem.en.md#53--skills-claude-codes-behavior-layer--the-most-critical-layer-of-the-claude-code-ecosystem), or [Stage 7 production boundaries](../stages/07-multi-agent-production.en.md).
+- See [B4 5.2 on MCP](../stages/05-claude-code-ecosystem.en.md#52--mcp-model-context-protocol--foundation), [B4 5.3 on Skills](../stages/05-claude-code-ecosystem.en.md#53--skills-claude-codes-behavior-layer--the-most-critical-layer-of-the-claude-code-ecosystem), or [C4 production boundaries](../stages/07-multi-agent-production.en.md).
 - If it is still missing, open an issue and include where the term appeared and which sentence was unclear.
 
 <details markdown="1">

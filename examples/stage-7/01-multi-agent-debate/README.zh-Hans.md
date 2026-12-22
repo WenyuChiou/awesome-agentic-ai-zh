@@ -6,7 +6,7 @@
 
 你会做出三个角色：PRO 说“赞成”、CON 说“反对”，Judge 看完两边再选一边。
 
-对应 [Stage 7 — Agent 上线工程：可测、可看、可停、可恢复](../../../stages/07-multi-agent-production.zh-Hans.md) 选修 A。先完成单一 Agent 的 Eval、安全执行与 Deploy 核心路线，再比较 Multi-Agent 是否真的更好。
+对应 [C4 — Agent 上线工程：可测、可看、可停、可恢复](../../../stages/07-multi-agent-production.zh-Hans.md) 选修 A。先完成单一 Agent 的 Eval、安全执行与 Deploy 核心路线，再比较多 Agent 是否真的更好。
 
 ## 🎯 学习目标
 
@@ -115,6 +115,6 @@ PRO 与 CON 都只看原题。Judge 才会看到原题和两份论点：
 - ⭐⭐⭐⭐⭐ [Anthropic：Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)：先判断单 Agent 是否已足够，再增加协作。
 - ⭐⭐⭐⭐ [Microsoft AutoGen](https://github.com/microsoft/autogen)：已归档，适合查旧有多 Agent 设计。
 
-完整清单见 [Stage 7 精选 Projects](../../../stages/07-multi-agent-production.zh-Hans.md#-精选-projects范本--sdk--工具-collection)。
+完整清单见 [C4 精选 Projects](../../../stages/07-multi-agent-production.zh-Hans.md#-精选-projects模板--sdk--工具-collection)。
 
 <small>模型、价格、套件与连结查核：2026-08-28 UTC。AutoGen：2026-11-21 UTC。</small>

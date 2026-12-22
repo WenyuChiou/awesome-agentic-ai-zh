@@ -4,13 +4,13 @@
 
 # 练习 5：型别安全 agent（Pydantic AI structured output）
 
-对应 [Stage 4 — Workflow Graph 与 Agent 框架](../../../stages/04-agent-frameworks.zh-Hans.md) 练习 5。
+对应 [C3 — Workflow Graph 与 Agent 框架](../../../stages/04-agent-frameworks.zh-Hans.md) 练习 5。
 > 🎓 **学习模式**：先运行提供的 `starter.py`（`python starter.py`），然后只改一个小地方，再重新运行现有测试 `python test.py`。如果测试失败，就撤销或修正这一个改动，再试一次。不需要重命名文件，也不需要重写整份解答。完整方法见 [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md)。
 
 > 📚 **想要 chapter-length 深入版？** 本 folder 的 starter 是 illustrative 版、聚焦核心 pattern + 两条 SDK path，不是进阶深度教材。深度教材推荐：
 > - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ 中文圈最完整、章节式 + 16 种 production 能力。**本练习对应 hello-agents 的 structured output / type-safe 章节**
 > - [Pydantic AI 官方 docs](https://ai.pydantic.dev/) + [Instructor library](https://github.com/567-labs/instructor)（另一条 typed-output 路线）
-> - 完整 references 见 [Stage 4 精选 Projects](../../../stages/04-agent-frameworks.zh-Hans.md#-精选-projects)
+> - 完整 references 见 [C3 精选 Projects](../../../stages/04-agent-frameworks.zh-Hans.md#-精选-projects)
 
 
 ## 任务
@@ -78,10 +78,10 @@ export ANTHROPIC_API_KEY="sk-ant-..."
 ## 为什么 type-safe agent 重要
 
 ```
-Stage 3 练习 6：schema = JSON Schema in prompt
+C1 练习 6：schema = JSON Schema in prompt
     LLM 看到、但回什么是 LLM 决定（可能违反）
 
-Stage 4 练习 5：schema = Pydantic model in code
+C3 练习 5：schema = Pydantic model in code
     LLM 违反 → framework 自动 raise → retry / 修
     成功回传的 output 已通过 runtime 格式检查
     内容是否正确仍要另外验证
@@ -96,7 +96,7 @@ Stage 4 练习 5：schema = Pydantic model in code
 | 边界错（confidence=1.5） | 下游用错误值 | 拒绝、retry |
 | 多余栏位 | 依你的 parser 而定 | 依 Pydantic model 设定处理 |
 
-**结论**：下游程序需要固定栏位时，typed output 很有用。Stage 3 练习 6 教 schema 设计；这题把 schema 变成 runtime contract，再提醒你补上事实查核。
+**结论**：下游程序需要固定字段时，typed output 很有用。C1 练习 6 教 schema 设计；这题把 schema 变成 runtime contract，再提醒你补上事实核对。
 
 ## Pydantic AI 核心观念
 

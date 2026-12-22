@@ -4,7 +4,7 @@
 
 # 练习 5：让 Agent 下次还记得
 
-← 回到 [Stage 6 — Memory & RAG](../../../stages/06-memory-rag.zh-Hans.md#练习-5long-term-memory)
+← 回到 [C2 — Memory & RAG](../../../stages/06-memory-rag.zh-Hans.md#练习-5long-term-memory)
 
 普通聊天记录像写在白板上：程序关掉，白板可能就擦掉了。**Long-term memory（长期记忆）** 会把值得保留的事写进磁盘，下次开程序还能找回来。
 
@@ -58,7 +58,7 @@ python starter_anthropic.py
 
 </details>
 
-**Stage 06 总预算**：五个 Path A 全部跑完，API 费用仍是 **$0**（不含下载、磁盘与电费）。选跑云端 Path 时，费用依 embedding／输入／输出 token 实际用量计算；先设小额账户上限，成功跑一次就停。
+**C2 总预算**：五个 Path A 全部跑完，API 费用仍是 **$0**（不含下载、磁碟与电费）。选跑云端 Path 时，费用依 embedding／输入／输出 token 实际用量计算；先设小额帐户上限，成功跑一次就停。
 
 ## ✅ 不写入项目文件夹、不连 API 的检查
 
@@ -108,4 +108,4 @@ recalled = memory.recall("Which language should I learn?")
 
 </details>
 
-完成后，回到 [Stage 6](../../../stages/06-memory-rag.zh-Hans.md)做成功检查，再前往 Stage 7。
+完成后，回到 [C2](../../../stages/06-memory-rag.zh-Hans.md)做成功检查，再前往 C4。

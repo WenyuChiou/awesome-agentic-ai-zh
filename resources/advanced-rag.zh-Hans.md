@@ -1,12 +1,14 @@
 # 进阶 RAG：先找出哪一步坏了，再加新技巧
 
+> [繁體中文](./advanced-rag.md) | **简体中文** | [English](./advanced-rag.en.md)
+
 **RAG**（Retrieval-Augmented Generation）：先找相关资料，再依资料回答。
 
 [繁體中文](advanced-rag.md) | [English](advanced-rag.en.md) | [简体中文](advanced-rag.zh-Hans.md)
 
 <!-- freshness: canonical=resources/advanced-rag.md; verified_on=2026-12-16; scope=rag,retrieval,reranking,graph-rag,evaluation,project-status; max_age_days=90 -->
 
-← [回到 Stage 6：RAG 与 Memory](../stages/06-memory-rag.zh-Hans.md)
+← [回到 C2：RAG 与 Memory](../stages/06-memory-rag.zh-Hans.md)
 
 用**检索增强生成（RAG）**回答问题，就像先翻书找到相关段落，再根据内容作答。答案不对时，先看找来的段落有没有答案，再决定要改哪一步。
 
@@ -204,4 +206,4 @@
 - [ ] 我能说出 GraphRAG 适合的问题，也能说出不该用它的情况。
 - [ ] 我的评测同时记录质量、延迟、成本与失败案例。
 
-← [回到 Stage 6：RAG 与 Memory](../stages/06-memory-rag.zh-Hans.md)
+← [回到 C2：RAG 与 Memory](../stages/06-memory-rag.zh-Hans.md)

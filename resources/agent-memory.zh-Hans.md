@@ -1,10 +1,10 @@
 # Agent Memory：只记值得记、允许记、能删掉的事
 
-[繁體中文](agent-memory.md) | [English](agent-memory.en.md) | [简体中文](agent-memory.zh-Hans.md)
+> [繁體中文](./agent-memory.md) | **简体中文** | [English](./agent-memory.en.md)
 
 <!-- freshness: canonical=resources/agent-memory.md; verified_on=2026-12-16; scope=memory,privacy,retention,isolation,project-status; max_age_days=90 -->
 
-← [回到 Stage 6：RAG 与 Memory](../stages/06-memory-rag.zh-Hans.md)
+← [回到 C2：RAG 与 Memory](../stages/06-memory-rag.zh-Hans.md)
 
 假设你习惯用摄氏看气温。下次问天气时，助手怎么记得这件事？这就是**代理记忆（Agent Memory）**的用途。设计时，只保存用户同意、之后还用得上的数据，并让用户能查看、修改和删除。
 
@@ -181,4 +181,4 @@
 - [ ] 我测过更新、删除、过期与跨用户隔离，不只测写入和搜索。
 - [ ] 敏感资料默认不写入，用户能看见并控制被保存的内容。
 
-← [回到 Stage 6：RAG 与 Memory](../stages/06-memory-rag.zh-Hans.md)
+← [回到 C2：RAG 与 Memory](../stages/06-memory-rag.zh-Hans.md)

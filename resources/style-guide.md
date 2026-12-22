@@ -78,8 +78,8 @@ PR 之前請先讀完本文。專案維護者也會用這份指南做 review。
 - `備註`、`怎麼跑`
 
 ### 標題格式
-- Stage 1-4 / 6 用 `### [Repo](url)`
-- Stage 5 / 7 / branches 用 `#### [Repo](url)`（已有上層 H3 分類時）
+- `stages/01`–`04`、`06` 用 `### [Repo](url)`
+- `stages/05`、`07`、`branches/` 用 `#### [Repo](url)`（已有上層 H3 分類時）
 - 標題後可接星等：`### [Repo](url) ⭐⭐⭐⭐⭐` 或副標：`### [Repo](url) ⭐ 官方`
 
 ---
@@ -220,8 +220,8 @@ PR 之前請先讀完本文。專案維護者也會用這份指南做 review。
 ## 6. Stage 頁面模板
 
 > 同一個模板適用於兩個位置：
-> - `stages/0X-*.md` — 共用基礎（0-2）+ 路線 B（Stage 3-8）
-> - `tracks/cli/AX-*.md` — 路線 A（A1-A3）的 sub-stage，也照同一模板，只是 cross-link 比例較高（多數 entry 引用既有 Stage 5 / 7 / cli-agents-guide）
+> - `stages/` — 共用基礎（`00`–`02`、`tools-and-skills`）、B4（`05`）、路線 C（`03`、`04`、`06`、`07`）、B、C 共用（`harness-and-loop`）和選修（`07.5`、`08`）
+> - `tracks/cli/` — 路線 B 的 B1、B2、B3、B5，也照同一模板。檔名還是舊的 `A1`–`A3`，頁面標題以 B1–B5 為準
 
 每個 stage（Stage 0 除外）都應該有：
 
@@ -386,7 +386,7 @@ PR 之前請先讀完本文。專案維護者也會用這份指南做 review。
 
 > [English](./for-X.en.md) | **繁體中文**
 
-> [← 回主路線 README](../README.md) · 從 Stage 7 結尾分支出來
+> [← 回主路線 README](../README.md) · 三條路線都可以從這裡開始
 
 ## 使用情境
 - bullet 1
@@ -471,7 +471,7 @@ Glossary 的快速地圖、工具身分表、每個詞的 heading 與一句白�
 工具身分表要直接分清 Provider API、Router、Model Runtime、Coding Agent／Agent Harness 與 Agent Framework。型號、價格、context、固定 token 換算等易變快照不要複製到 Glossary；改連到有 freshness gate 的章節或官方文件。
 
 ### 內部連結
-- Stage 之間：相對路徑 `[Stage 4](04-agent-frameworks.md)`
+- 章節之間：相對路徑 `[C3](04-agent-frameworks.md)`
 - Branch ↔ README：`[← 回主路線](../README.md)`
 - 跨 stage 引用同一 repo：用全名 + 連結，不要只寫「之前提過」
 

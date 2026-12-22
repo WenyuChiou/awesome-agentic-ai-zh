@@ -2,7 +2,7 @@
 
 # CLI Agents Reference Guide
 
-> [← Back to the main path README](../README.en.md) · [A1: Safely run your first small task](../tracks/cli/A1-cli-intro.en.md)
+> [← Back to the main path README](../README.en.md) · [B1: Safely run your first small task](../tracks/cli/A1-cli-intro.en.md)
 
 Want help writing code in a terminal? This guide uses official documentation to compare 9 command-line tools (CLIs) by task. Check which model providers each supports, how you sign in and which actions you can restrict. The tools are grouped by use, with no popularity ranking.
 
@@ -95,7 +95,7 @@ OpenRouter is a Router, so it is not one of the 9 coding CLIs above; it provides
 
 - [Claude Code overview](https://code.claude.com/docs/en/overview) · [permissions](https://code.claude.com/docs/en/permissions)
 - [OpenAI Codex CLI](https://learn.chatgpt.com/docs/codex/cli)
-- [OpenCode](https://opencode.ai/docs/) · [canonical repository](https://github.com/anomalyco/opencode)
+- [OpenCode](https://opencode.ai/docs/) · [permission settings](https://opencode.ai/docs/agents/) · [canonical repository](https://github.com/anomalyco/opencode)
 - [Antigravity CLI](https://antigravity.google/product/antigravity-cli) · Use this for free accounts, Google AI Pro and Ultra.
 - [Gemini CLI](https://geminicli.com/docs/) <small>Google account eligibility checked · 2026-12-16 UTC</small>
 - [goose](https://block.github.io/goose/) · [canonical repository](https://github.com/aaif-goose/goose)
@@ -106,10 +106,11 @@ OpenRouter is a Router, so it is not one of the 9 coding CLIs above; it provides
 - [OpenRouter FAQ](https://openrouter.ai/docs/faq) · [Ollama](https://ollama.com/)
 </details>
 
-## Return to Track A
+<a id="return-to-track-a"></a>
+## Return to Track B
 
-- For your first safe operation, return to [A1](../tracks/cli/A1-cli-intro.en.md).
-- To fix rules files and repeatable workflows in place, go to [A2](../tracks/cli/A2-cli-workflow.en.md).
-- To work on MCP, CI, and usage traces, go to [A3](../tracks/cli/A3-cli-production.en.md).
+- For your first safe operation, return to [B1](../tracks/cli/A1-cli-intro.en.md).
+- To fix rules files and repeatable workflows in place, go to [B3](../tracks/cli/A2-cli-workflow.en.md).
+- To work on MCP, CI, and usage traces, go to [B5](../tracks/cli/A3-cli-production.en.md).
 
 > Maintenance principle: tools, sign-in, pricing, sandbox, and providers change. Recheck official docs and update the checked-on date before editing the table. Keep this table factual; do not maintain popularity or subjective ratings.

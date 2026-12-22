@@ -78,10 +78,10 @@ export ANTHROPIC_API_KEY="sk-ant-..."
 ## 為什麼 type-safe agent 重要
 
 ```
-Stage 3 練習 6：schema = JSON Schema in prompt
+C1 練習 6：schema = JSON Schema in prompt
     LLM 看到、但回什麼是 LLM 決定（可能違反）
 
-Stage 4 練習 5：schema = Pydantic model in code
+C3 練習 5：schema = Pydantic model in code
     LLM 違反 → framework 自動 raise → retry / 修
     成功回傳的 output 已通過 runtime 格式檢查
     內容是否正確仍要另外驗證

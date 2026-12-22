@@ -1,8 +1,8 @@
 # Stage 1 — Language Models
 
-<a id="stage-1--llm-basics" name="user-content-stage-1--llm-basics"></a>
+> [繁體中文](./01-llm-basics.md) | [简体中文](./01-llm-basics.zh-Hans.md) | **English**
 
-> [繁體中文](./01-llm-basics.md) | **English** | [简体中文](./01-llm-basics.zh-Hans.md)
+<a id="stage-1--llm-basics" name="user-content-stage-1--llm-basics"></a>
 
 If you ask <a class="agent-product" href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt="" width="24" height="24" align="middle" /> <strong>Meta Muse</strong></a> “It’s going to rain in Tokyo. What should I pack?” it might suggest an umbrella.
 
@@ -36,6 +36,8 @@ A model generates text a bit like finishing that sentence. Each piece of text th
 ## Six Core Terms
 
 If someone says “Change it to 130,” which expense should you edit? It helps if the line above says “I got the lunch amount wrong.”
+
+Start with the first three terms. The last three are settings that adjust the model. You can come back to them when you write code.
 
 <div class="reader-core-terms" role="region" tabindex="0" aria-label="Six language model terms">
 <table align="center">
@@ -83,6 +85,8 @@ Start with the first two readings on learning and tokenization. Use the rest as 
 7. [Ollama website](https://ollama.com) — Install and start the local service.
 
 The assistant got the opening hours right but packed four stops into one day. You asked for a relaxed trip. What would make that clearer? [Try writing a prompt in Stage 2](02-prompt-engineering.en.md).
+
+**The part all three tracks share ends here.** On Track A or B, you can go to Stage 2 now. Planning to take Track C? Try [the first coding exercise](#how-do-i-start-the-first-exercise) first.
 
 <a id="how-a-model-moves-from-data-to-an-agent" name="user-content-how-a-model-moves-from-data-to-an-agent"></a>
 <a id="what-comes-after-on-tuesday-afternoon-i-have" name="user-content-what-comes-after-on-tuesday-afternoon-i-have"></a>
@@ -136,7 +140,9 @@ See <a href="00-foundations.en.md#agent-types" target="_self">what other assista
 
 <a id="how-do-i-start-the-first-exercise" name="user-content-how-do-i-start-the-first-exercise"></a>
 
-## Want to ask a model from your code? (optional)
+<a id="want-to-ask-a-model-from-your-code-optional" name="user-content-want-to-ask-a-model-from-your-code-optional"></a>
+
+## Want to ask a model from your code? (Suggested first for Track C)
 
 Your program sends a question and receives the answer through an **Application Programming Interface (API)**. Pick one path.
 
@@ -576,7 +582,7 @@ The term is **ReAct (Reasoning and Acting)**. For example, decide what to look u
 
 **Path A (local Ollama)**
 
-Keep `gemma4:e4b` from Exercise 1. Switch to `qwen2.5:3b` for tool calls in Stage 3.
+Keep `gemma4:e4b` from Exercise 1. Switch to `qwen2.5:3b` for tool calls in C1.
 
 If [Ollama](https://ollama.com) is running and Gemma is installed, skip to the Python code.
 

@@ -4,13 +4,32 @@
 
 <!-- freshness: canonical=branches/for-knowledge-worker.md; verified_on=2026-08-29; scope=apps,connectors,mcp,workflow-automation,permissions,project-status; max_age_days=90 -->
 
-> [← 回到主路线](../README.zh-Hans.md) · 第一次用助手？可以直接试试下面的会议记录练习。学过 **Track A 的 A3** 或 **Track B 的 Stage 7**，也可以从这里接着练。先试做一次，经常要做的事再考虑接工具。
+> [← 回主路线](../README.zh-Hans.md) · 第一次用助手，也可以直接试下面的会议纪录练习。先试做一次，经常要做的事再考虑接工具。
 
 <a id="使用场景办公场景--ai-怎么帮"></a>
 ## 📌 这条路帮你做什么
 会议上说，星期五要发布说明页。那小林整理的常见问题，也要在星期五前交吗？请助手列出待办事项，再回头看看原话。换成真正的会议记录前，先确认你有权把内容交给这个工具。
 
 你也可以用同样的方法整理电子邮件、周报、产品需求、研究摘要和**知识库**。
+
+<a id="choose-your-route"></a>
+### 接下来走哪一条？
+
+先做这一页的第一个练习。想再往下学，照你要做的事挑一条。
+
+<div class="reader-table-picker" align="center" markdown="1">
+
+| 你想做的事 | 走哪一条 | 从这里开始 |
+|:---|:---|:---|
+| 整理会议纪录、信件和周报 | **路线 A** | [A1 交代事情](./for-everyday-users.zh-Hans.md#reminder-practice) |
+| 连上日历或云端硬盘 | **路线 A** | [A2 连接与权限](./for-everyday-users.zh-Hans.md#agent-permissions) |
+| 每周都做的事，串成一套流程 | **路线 A** | [A4 串成流程](./for-everyday-users.zh-Hans.md#build-a-workflow) |
+| 一次改很多份文件，或改小工具 | **路线 B** | [B1 改一行，再还原](../tracks/cli/A1-cli-intro.zh-Hans.md) |
+| 做一个同事也能用的工具 | **路线 C** | [C1 工具与循环](../stages/03-tool-use-and-hello-agent.zh-Hans.md) |
+
+</div>
+
+第一次用 AI 助手？三条路都建议先读[共用基础 Stage 0–3](../README.zh-Hans.md#共用基础stage-03)，约一周。
 
 ## 🎯 学习目标
 1. 从原文找出决定、负责人、期限与证据，不让 AI 猜空白。
@@ -99,7 +118,7 @@
 </table>
 </div>
 
-不要因为看见 MCP 就先安装 MCP。先问：“现有服务里的 App／Connector 能不能安全完成？”只有需要自定义工具或跨 client 复用时，才进入 [Stage 5.2 — MCP 基础](../stages/05-claude-code-ecosystem.zh-Hans.md#52--mcpmodel-context-protocol-基础)。
+不要因为看见 MCP 就先装 MCP。先问：“现有服务内的 App／Connector 能不能安全完成？”只有需要自订工具，或要换助手也能用时，才到 [B4](../stages/05-claude-code-ecosystem.zh-Hans.md) 练习接 MCP。
 
 <a id="阅读"></a>
 ## 📖 必读
@@ -165,4 +184,9 @@
 
 **想用手机接着练吗？** 挑小林的待办，[请助手写成提醒草稿](./for-everyday-users.zh-Hans.md#reminder-practice)。期限还没定，请助手先问你。想一次核对多封邮件，就试试[报价项目](../CAPSTONE.zh-Hans.md#track-a-project)。
 
-想接自己的工具？看 [Stage 5.2 — MCP](../stages/05-claude-code-ecosystem.zh-Hans.md#52--mcpmodel-context-protocol-基础)。想让工作中断后能接着做？看 [Stage 7](../stages/07-multi-agent-production.zh-Hans.md)。想自己写程序或检查代码？看[开发者路线](./for-developer.zh-Hans.md)。
+**下一站，挑一个。**
+
+- 每周会议都要整理一次：把步骤[做成 Skill](./for-everyday-users.zh-Hans.md#make-a-skill)。
+- 想从信件一路做到日历：看 [A4 串成流程](./for-everyday-users.zh-Hans.md#build-a-workflow)，寄出前先停下来问你。
+- 想接公司的资料：先问[五个问题](../stages/05-claude-code-ecosystem.zh-Hans.md#before-you-connect)，再到 [B4](../stages/05-claude-code-ecosystem.zh-Hans.md) 练只读的连接。
+- 想做成同事也能用的工具：走路线 C，从 [C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md) 开始。

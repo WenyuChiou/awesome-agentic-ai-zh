@@ -4,7 +4,7 @@
 
 # Exercise 5: Making an Agent Remember Next Time
 
-← Back to [Stage 6 — Memory & RAG](../../../stages/06-memory-rag.en.md#exercise-5-long-term-memory)
+← Back to [C2 — Memory & RAG](../../../stages/06-memory-rag.en.md#exercise-5-long-term-memory)
 
 Ordinary chat history is like writing on a whiteboard: close the program, and the whiteboard may well get erased. **Long-term memory** writes what's worth keeping to disk, so it can be found again next time you open the program.
 
@@ -58,7 +58,7 @@ python starter_anthropic.py
 
 </details>
 
-**Total Stage 06 budget**: Running all five Path A exercises keeps API fees at **$0** (downloads, disk space, and electricity excluded). Optional cloud paths are billed from actual embedding, input, and output token usage; set a small account cap and stop after one successful run.
+**Total C2 budget**: Running all five Path A exercises keeps API fees at **$0** (downloads, disk space, and electricity excluded). Optional cloud paths are billed from actual embedding, input, and output token usage; set a small account cap and stop after one successful run.
 
 ## ✅ Check without writing to the project folder or calling an API
 
@@ -108,4 +108,4 @@ This exercise uses simple rules to catch sentences like "I am", "I like", "I pre
 
 </details>
 
-Once you're done, go back to [Stage 6](../../../stages/06-memory-rag.en.md) for the success check, then move on to Stage 7.
+Once you're done, go back to [C2](../../../stages/06-memory-rag.en.md) for the success check, then move on to C4.

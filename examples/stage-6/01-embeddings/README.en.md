@@ -4,7 +4,7 @@
 
 # Exercise 1: Embeddings and Similarity Search
 
-← Back to [Stage 6 — Memory & RAG](../../../stages/06-memory-rag.en.md#exercise-1-embeddings)
+← Back to [C2 — Memory & RAG](../../../stages/06-memory-rag.en.md#exercise-1-embeddings)
 
 Imagine placing every sentence on a big map. Sentences that mean similar things end up standing close together. An **embedding** is just the numeric coordinates of a sentence on that map.
 
@@ -61,7 +61,7 @@ Check the official model page for current pricing before you run it, and set a s
 
 </details>
 
-**Total Stage 06 budget**: Running all five Path A exercises keeps API fees at **$0** (downloads, disk space, and electricity excluded). Optional cloud paths are billed from actual embedding, input, and output token usage; set a small account cap and stop after one successful run.
+**Total C2 budget**: Running all five Path A exercises keeps API fees at **$0** (downloads, disk space, and electricity excluded). Optional cloud paths are billed from actual embedding, input, and output token usage; set a small account cap and stop after one successful run.
 
 ## ✅ Verify without downloading a model
 

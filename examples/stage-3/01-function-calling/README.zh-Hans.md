@@ -4,7 +4,7 @@
 
 # 练习 1：一个工具、一次完整来回
 
-对应 [Stage 3 — 工具使用与第一个 Agent Loop](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md) 练习 1。
+对应 [C1 — 工具使用与第一个 Agent Loop](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md) 练习 1。
 
 这题只做一件事：模型说“请调用 `get_weather`”，你的 Python 程序检查参数、执行工具，再把结果交回模型。跑完后，你会亲眼看到：
 
@@ -103,4 +103,4 @@ python test_anthropic.py
 > 📚 **想看完整章节？** 这里仅教学第一个最小循环。接着读：
 > - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)：章节式中文 Agent 课程；把这题当成 tool calling 的起点。
 > - [Anthropic Tool Use Cookbook](https://github.com/anthropics/claude-cookbooks/tree/main/tool_use)：从单一工具走到多工具的官方 notebook。
-> - [Stage 3 精选 Projects](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md#-精选-projects)：回到学习地图选择下一个资源。
+> - [C1 精选 Projects](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md#-精选-projects)：回到学习地图挑下一个资源。

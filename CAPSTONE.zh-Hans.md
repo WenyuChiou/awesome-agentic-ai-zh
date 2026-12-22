@@ -8,8 +8,8 @@
 
 **选一条路线就能结业。** 两条路用同一批数据，交的作品不同。
 
-- [Track A · 用现成的助手](#track-a-project)　请助手核对邮件和价格。你核对后更新同一份 Excel，写三行周报。
-- [Track B · 自己做工具](#track-b-project)　把这套做法写成程序。换同事操作，也能检查每笔改动。
+- [路线 A、B · 用现成的助手](#track-a-project)　请助手对信、查价。你核对后更新同一份 Excel，写三行周报。
+- [路线 C · 自己做工具](#track-b-project)　把这套做法写成程序。换同事操作，也能检查每笔改动。
 
 **用现成助手**　[下载练习包（ZIP）](examples/capstone/quotation-review/materials/zh-Hans.zip) · [先看文件说明](examples/capstone/quotation-review/materials/zh-Hans/start.txt) · [上周的 Excel](examples/capstone/quotation-review/materials/zh-Hans/quotes.xlsx)
 
@@ -24,15 +24,17 @@
 <a id="track-a-project"></a>
 <a id="track-a-capstone--cli-power-user"></a>
 
-<a id="track-a--用助手整理两批报价邮件"></a>
+<a id="track-a--用助手比价"></a><a id="track-a--用助手整理两批报价邮件"></a>
 
-## Track A · 用助手比价
+## 路线 A、B · 用助手比价
 
 [下载练习包](examples/capstone/quotation-review/materials/zh-Hans.zip)，解压后把 `quotes.xlsx` 复制成 `work.xlsx`。两轮都改这份副本。用能打开 Excel 文件的电子表格软件就行。先看 `batch-1`。
 
 **只用 App？** 先试着[写一条提醒](branches/for-everyday-users.zh-Hans.md#reminder-practice)。能指出原句、把没写的时间留空，也确认提醒还没发出，就能来比价。这次不用连接邮箱。
 
-**想用终端？** 通过 Stage 0–2、A1、A2、Stage 5 核心（5.1–5.4）和 A3 的自我检查，就能开始。在 A3 [检查讲义链接](tracks/cli/A3-cli-production.zh-Hans.md#cli-10)时，你先找出问题，改完再查一次。今天换成报价表。Stage 8 建议选修。
+**走路线 A？** 通过 A1–A4 的自我检查，把约聚餐的流程换成比价。
+
+**走路线 B？** 通过 Stage 0–3、B1–B5 和 [B、C 共用](stages/harness-and-loop.zh-Hans.md)的自我检查，就能开始。在 B5，你先看计划、再验收、最后才决定合并。今天把买菜清单换成报价表，顺序一样。操作网页那章是选修。
 
 ### 1. 早上九点，先读第一批信
 
@@ -148,7 +150,7 @@ E18 确认乙家周五 16:00 前能送到。更新乙家的到货条件、来源
 
 十一点更新完周报后，保存 `work.xlsx`，再复制一份，命名为 `1100.xlsx`。九点和十一点各留一份，两版周报就都在了。再把十一点的表和第二批邮件一起交给助手。这次应该不用改任何单元格，历次报价仍是三笔。重新打开文件，核对原本的公式和收货备注，再[对照第二轮示例](examples/capstone/quotation-review/materials/zh-Hans/reference/round-2.xlsx)。
 
-**Track A 完成了吗？** 留下原表、九点和十一点的表格副本，以及两份三行周报。同事问“怎么从甲家换成乙家？”你能找出 E18、算出省了多少，并示范重跑不会多算一笔，就完成了。练习不用真的寄信、下单或设置定时任务。
+**路线 A、B 完成了吗？** 留下原表、九点和十一点的保存，以及两份三行周报。同事问“怎么从甲家换成乙家？”你能找出 E18、算出省了多少，并示范重跑不会多算一笔，就完成了。练习不用真的寄信、下单或设置定时任务。
 
 [选做 · 把比价规则存成 Skill，再用 Outlook 和 Excel 练习审批](examples/capstone/quotation-review/README.zh-Hans.md)
 
@@ -159,9 +161,9 @@ E18 确认乙家周五 16:00 前能送到。更新乙家的到货条件、来源
 
 </details>
 
-<a id="track-a-评分-rubric自评四级"></a>
+<a id="track-a-自评"></a><a id="track-a-评分-rubric自评四级"></a>
 
-### Track A 自评
+### 路线 A、B 自评
 
 1 未达、2 基本、3 良好、4 优秀。每一项分开看，找出下次想改进的地方。
 
@@ -180,9 +182,9 @@ E18 确认乙家周五 16:00 前能送到。更新乙家的到货条件、来源
 <a id="track-b-project"></a>
 <a id="track-b-capstone--agent-builder"></a>
 
-<a id="track-b--做一个同事也能用的比价工具"></a>
+<a id="track-b--做比价工具"></a><a id="track-b--做一个同事也能用的比价工具"></a>
 
-## Track B · 做比价工具
+## 路线 C · 做比价工具
 
 跟着[起始示例](examples/capstone/quotation-review/builder/README.zh-Hans.md)下载完整项目，在 `builder` 文件夹运行第一批。甲家有总价，为什么乙家还是空的？
 
@@ -190,7 +192,7 @@ E18 确认乙家周五 16:00 前能送到。更新乙家的到货条件、来源
 
 写入示范只会改练习副本 `.cache/practice.xlsx` 里甲家的四格。 下面以 Windows 为例。macOS 和 Linux 的命令也在示例里。
 
-通过 Stage 0–8 主线的自我检查就能开始。Stage 7.5 选修。想试着让多个助手分工，或先找文件再回答问题，都可以之后再加。
+通过 Stage 0–3 和 C1–C4 的自我检查就能开始。进阶设计和操作网页是选修。想试着让多个助手分工，或先找文件再回答问题，都可以之后再加。
 
 **同事把同一封邮件导入两次，会不会多算一笔？** 你可以先把信里的数字整理成字段，再让程序比对商品页和上周的表。
 
@@ -201,11 +203,11 @@ E18 确认乙家周五 16:00 前能送到。更新乙家的到货条件、来源
 
 **八题只检查比价规则。** 还要自己补上乙家的写入、历次报价和周报更新。请同事试一次拒绝、一次批准、一次中途失败，再看能不能还原。最后重跑同一批，确认没有重复记账。
 
-**Track B 完成了吗？** 交出程序、练习数据、操作说明、测试报告和一次失败后的恢复纪录。画一张小图或写几句话，说明数据从哪里进来、谁能改表、哪一步会停下来等人。换一位同事照着做，能重现结果才算完成。
+**路线 C 完成了吗？** 交出程序、练习资料、操作说明、测试报告和一次失败后的复原纪录。画一张小图或写几句话，说明资料从哪里进来、谁能改表、哪一步会停下来等人。换一位同事照着做，能重现结果才算完成。
 
-<a id="track-b-评分-rubric自评四级"></a>
+<a id="track-b-自评"></a><a id="track-b-评分-rubric自评四级"></a>
 
-### Track B 自评
+### 路线 C 自评
 
 1 未达、2 基本、3 良好、4 优秀。每一项分开看，找出下次想改进的地方。
 

@@ -12,7 +12,25 @@
 
 “The shadow got longer.” You ask, “What did you move?” Your student isn’t sure. Ask an assistant to plan a short activity where students can try twice and describe what changed.
 
-Try the exercise below with a **school-approved AI tool**. No coding is required. If you later want to automate routine tasks, see [Track A](../tracks/cli/A1-cli-intro.en.md).
+Try the exercise below with a **school-approved AI tool**. No coding is required.
+
+<a id="choose-your-route"></a>
+### Which track next?
+
+Try the first exercise on this page. To learn more after that, pick a track for what you want to do.
+
+<div class="reader-table-picker" align="center" markdown="1">
+
+| What you want to do | Track | Start here |
+|:---|:---|:---|
+| Plan lessons, write questions or reword instructions | **Track A** | [A1 Hand over a task](./for-everyday-users.en.md#reminder-practice) |
+| Turn a worksheet you make every week into fixed steps | **Track A** | [A3 Make a Skill](./for-everyday-users.en.md#make-a-skill) |
+| Organize many files at once | **Track B** | [B1 Change one line, then undo it](../tracks/cli/A1-cli-intro.en.md) |
+| Let students ask questions about your materials | **Track C** | [C1 Tools and the loop](../stages/03-tool-use-and-hello-agent.en.md), then [C2](../stages/06-memory-rag.en.md) |
+
+</div>
+
+New to AI assistants? Whichever track you pick, try the [shared foundation, Stages 0–3](../README.en.md#shared-foundation-stages-03) first. It takes about a week.
 
 ## 🎯 Learning goals
 
@@ -150,7 +168,12 @@ Read your own school policy first, then the three documents above. Official guid
 - [ ] I drafted an activity for a fictional class and tried the steps myself.
 - [ ] I shared no student data. Teachers keep control of grades and other important decisions.
 
-Next stop: use [Track A](../tracks/cli/A1-cli-intro.en.md) for daily automation; use [Stage 3](../stages/03-tool-use-and-hello-agent.en.md) to build a teaching Agent; use [Stage 6](../stages/06-memory-rag.en.md) for a materials knowledge base; and see the [Researcher path](./for-researcher.en.md) if you also do research.
+**Next stop: pick one.**
+
+- You’ll do this again for the next unit. [Turn the steps for drafting an activity into a Skill](./for-everyday-users.en.md#make-a-skill).
+- You want to connect the school calendar or cloud drive. Read [Connections and permissions](./for-everyday-users.en.md#agent-permissions) first, then ask your school if you can turn it on.
+- You want students to ask questions about your materials. Take Track C, from [C1](../stages/03-tool-use-and-hello-agent.en.md) to [C2](../stages/06-memory-rag.en.md).
+- You also do research. See the [Researcher path](./for-researcher.en.md).
 
 <a id="tier-recommendations-for-teachers"></a>
 <a id="time-tools-cost-and-how-to-start"></a>
@@ -161,7 +184,7 @@ Allow 20–30 minutes for the first exercise. Want a quick warm-up? In a school-
 
 - For one-off lesson prep: stay with a web tool.
 - When using your own sources: first check your school account’s file, sharing, retention, and training terms, then use a source-based notebook.
-- When repeating the same workflow weekly: read [Track A](../tracks/cli/A1-cli-intro.en.md), but confirm account, permission, and data boundaries with school IT first.
+- When repeating the same workflow weekly: practice with [A4 Build a workflow](./for-everyday-users.en.md#build-a-workflow) first, then confirm accounts, permissions, and data scope with school IT.
 - Prices and plans change; this page does not preserve fixed costs or promises that something will always take a certain number of minutes.
 
 </details>
@@ -216,8 +239,8 @@ Do not infer student identity, ability, health, or special-education needs.
 When processing many materials, emails, or forms, first split the workflow into: `select data → remove unnecessary information → AI draft → human check → approve → publish`. Every step must be stoppable.
 
 - Documents and slides: first read the folder boundaries and individual licenses in [anthropics/skills](https://github.com/anthropics/skills).
-- Course Agents: complete [Stage 3](../stages/03-tool-use-and-hello-agent.en.md) before adding tools; do not connect LMS write permissions at the start.
-- Private materials knowledge bases: see [Stage 6](../stages/06-memory-rag.en.md), and first confirm materials licensing, retention location, and deletion method.
+- Course Agents: complete [C1](../stages/03-tool-use-and-hello-agent.en.md) before adding tools; do not connect LMS write permissions at the start.
+- Private materials knowledge bases: see [C2](../stages/06-memory-rag.en.md), and first confirm materials licensing, retention location, and deletion method.
 - If no approved cloud tool is available: use an offline drafting workflow without student data, or ask school IT for a compliant environment.
 </details>
 

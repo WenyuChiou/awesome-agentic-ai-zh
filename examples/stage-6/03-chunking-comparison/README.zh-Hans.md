@@ -4,7 +4,7 @@
 
 # 练习 3：比较三种 Chunking
 
-← 回到 [Stage 6 — Memory & RAG](../../../stages/06-memory-rag.zh-Hans.md#练习-3chunking-对照)
+← 回到 [C2 — Memory & RAG](../../../stages/06-memory-rag.zh-Hans.md#练习-3chunking-对照)
 
 **切块（Chunking）**是把长文档分成几段。每段太长，细节容易被忽略。每段太短，一句话可能只剩一半。这次试试不同长度，看看哪一种比较容易找到完整答案。
 
@@ -53,7 +53,7 @@ python starter_anthropic.py
 
 </details>
 
-**Stage 06 总预算**：五个 Path A 全部跑完，API 费用仍是 **$0**（不含下载、磁盘与电费）。选跑云端 Path 时，费用依 embedding／输入／输出 token 实际用量计算；先设小额账户上限，成功跑一次就停。
+**C2 总预算**：五个 Path A 全部跑完，API 费用仍是 **$0**（不含下载、磁碟与电费）。选跑云端 Path 时，费用依 embedding／输入／输出 token 实际用量计算；先设小额帐户上限，成功跑一次就停。
 
 ```powershell
 python test.py

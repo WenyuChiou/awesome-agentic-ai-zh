@@ -1,10 +1,14 @@
-# Stage 7 — Agent 上线工程：可测、可看、可停、可恢复
+# C4 — Agent 上线工程：可测、可看、可停、可恢复
 
 > [繁體中文](./07-multi-agent-production.md) | **简体中文** | [English](./07-multi-agent-production.en.md)
 
+<a id="stage-7--agent-上线工程可测可看可停可恢复"></a>
+
+> [← B、C 共用](harness-and-loop.zh-Hans.md) · **路线 C · 自己建一套流程** · 下一站：[结业专题](../CAPSTONE.zh-Hans.md#track-b-project)
+
 <!-- freshness: canonical=stages/07-multi-agent-production.md; verified_on=2026-12-16; scope=evals,observability,human-approval,persistence,recovery,orchestration,resources; max_age_days=90 -->
 
-再问一次星光馆的开馆时间和票价。助手答“周二上午 9 点开，公告没写票价”，才算两题都对。
+还记得 C2 的星光馆吗？再问一次开馆时间和票价。助手答“周二上午 9 点开，公告没写票价”，才算两题都对。
 
 ## 🎯 这一关在做什么（先定位）
 
@@ -49,7 +53,7 @@
 <a id="-先认识核心词"></a>
 ## 🧩 先认识十九个核心词
 
-在左栏找到要解决的问题，再往右看相关术语的含义和用法。
+先看“再证明有做对”那一组就好。
 
 <div class="reader-core-terms">
 <table align="center">
@@ -86,11 +90,9 @@
 
 ## 🚪 进入条件
 
-- [Stage 4](04-agent-frameworks.zh-Hans.md)：知道 Agent、Tool 与 Workflow 是什么。
-- [Stage 5](05-claude-code-ecosystem.zh-Hans.md)：看过工具权限、Subagent 与开发流程。
-- [Stage 6](06-memory-rag.zh-Hans.md)：知道 Context、RAG 与 Memory 不一样。
+做完 [C1](03-tool-use-and-hello-agent.zh-Hans.md)、[C2](06-memory-rag.zh-Hans.md)、[C3](04-agent-frameworks.zh-Hans.md) 和 [B、C 共用](harness-and-loop.zh-Hans.md)。
 
-先做四个核心练习。练习 4 的 Docker 部分选做。
+先做四个核心练习。
 
 ## 📚 必修阅读
 
@@ -140,7 +142,7 @@
 
 Eval 可以让 Loop 重试、让 Graph 换路，或要求 Harness 停止。把 Harness 和 Eval 放在一起，仍不会自动产生“何时重复、何时停止”的 Loop。
 
-学习顺序是 [Stage 3 的 Agent Loop](03-tool-use-and-hello-agent.zh-Hans.md) → [Stage 4 的 Workflow Graph／Agent Framework](04-agent-frameworks.zh-Hans.md) → 本章的安全上线集成。**Loop Engineering** 是 IBM 使用的新兴说法。**Graph Engineering** 的用法还不统一。
+学习顺序是 [C1 的 Agent Loop](03-tool-use-and-hello-agent.zh-Hans.md) → [C3 的 Workflow Graph／Agent Framework](04-agent-frameworks.zh-Hans.md) → 本章的安全上线集成。**Loop Engineering** 是 IBM 使用的新兴说法。**Graph Engineering** 的用法还不统一。
 
 <a id="-harness-engineering--production-agent-runtime-的工程设计--本-stage-核心概念"></a>
 <a id="agent-harness"></a>
@@ -158,7 +160,7 @@ Eval 可以让 Loop 重试、让 Graph 换路，或要求 Harness 停止。把 H
 | 组件 | 通俗解释 | 上线前要问 |
 |:---|:---|:---|
 | **1. Orchestration／Run loop** | 决定下一步做什么 | 谁开始、谁停止、交接失败怎么办？ |
-| **2. Tool／Permission boundary** | 只给它需要的钥匙 | 哪些工具能读、能写、能删？派 Subagent 前见 [Stage 5.5 的三个检查](05-claude-code-ecosystem.zh-Hans.md#subagent-preflight-checks)。 |
+| **2. Tool／Permission boundary** | 只给它需要的钥匙 | 哪些工具能读、能写、能删？派 Subagent 前见 [B4 5.5 的三个检查](05-claude-code-ecosystem.zh-Hans.md#subagent-preflight-checks)。 |
 | **3. Context／State／Checkpoint** | 保存它现在做到哪里 | 中断后能不能从正确位置继续？ |
 | **4. Retry／Recovery／Idempotency** | 跌倒能重来，又不会重复扣款 | 重试会不会重复寄信、付款或写数据？ |
 | **5. Guardrail／Human approval** | 危险动作先问大人 | 哪些操作一定要人按批准？ |
@@ -199,7 +201,7 @@ IBM 用 `Goal → Action → Observation → Adjustment` 说明较外层的 **Lo
 
 因此，Loop Engineering **不是 Harness 的下一代产品，也不会自动淘汰 Harness**。在 Anthropic 的用语里，Harness 本身就包含调用模型与路由工具的 loop；IBM 的 Loop Engineering 则把目标、检查、工具、hooks、context、subagent 与持久状态放进更大的反复工作设计。不同文档切边界的方法不同，所以请记责任，不要硬背一张唯一的层级图。来源：[IBM — Loop Engineering](https://www.ibm.com/think/topics/loop-engineering)、[Anthropic — Managed Agents](https://www.anthropic.com/engineering/managed-agents)。
 
-模型变强时，某个补丁可能可以删掉。例如 Anthropic 在较新模型上移除了先前 harness 使用的 context reset。但这只表示**一个 workaround 经同一组 Eval 证明不再需要**，不表示权限、安全、log、eval 或 recovery 自动过时。来源：[Anthropic — Harness design for long-running applications](https://www.anthropic.com/engineering/harness-design-long-running-apps)。如何逐项保留、简化或移除，放在 [Stage 7.5 的 Model–Harness Fit](07.5-advanced-agentic-concepts.zh-Hans.md)。
+模型变强时，某个补丁可能可以删掉。例如 Anthropic 在较新模型上移除了先前 harness 使用的 context reset。但这只表示**一个 workaround 经同一组 Eval 证明不再需要**，不表示权限、安全、log、eval 或 recovery 自动过时。来源：[Anthropic — Harness design for long-running applications](https://www.anthropic.com/engineering/harness-design-long-running-apps)。如何逐项保留、简化或移除，放在 [进阶设计的 Model–Harness Fit](07.5-advanced-agentic-concepts.zh-Hans.md)。
 
 <a id="-graph-engineering--把步骤loop-与批准排成完整路线"></a>
 ## 🗺 Workflow Graph：遇到岔路时知道往哪走
@@ -522,7 +524,8 @@ python test.py
 
 <small>官方文档和项目状态核查于 2026-12-16 UTC。</small>
 
-## ✅ Stage 7 之后的自我检查
+<a id="-stage-7-之后的自我检查"></a>
+## ✅ C4 之后的自我检查
 
 - [ ] 我会查收件人是否只收到一封摘要（Outcome），也会查发出前有没有人批准（Trajectory）。
 - [ ] 我把出错的例子留作评测题。
@@ -532,4 +535,4 @@ python test.py
 - [ ] 我能拿出执行记录（execution receipt），解释何时停止、恢复或回到旧版。
 - [ ] 我能用一句话分清 OpenRouter、Agent runtime 和多 Agent 平台，也知道单一 Agent 是默认选择。
 
-要操作网页，接着读 [Stage 8 — Agent 操作界面](08-agent-interfaces.zh-Hans.md)。摘要常漏链接？先读选修的 [Stage 7.5 — 进阶 Agentic 选择](07.5-advanced-agentic-concepts.zh-Hans.md)。
+到[结业专题](../CAPSTONE.zh-Hans.md#track-b-project)做一个比价工具。选修：[进阶设计](07.5-advanced-agentic-concepts.zh-Hans.md)、[操作网页](08-agent-interfaces.zh-Hans.md)。

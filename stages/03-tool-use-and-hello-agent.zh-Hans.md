@@ -1,6 +1,10 @@
-# Stage 3 — 工具使用与第一个 Agent Loop ⭐
+# C1 — 工具使用与第一个 Agent Loop ⭐
 
-🌐 [English](03-tool-use-and-hello-agent.en.md) | **简体中文** | [繁體中文](03-tool-use-and-hello-agent.md)
+> [繁體中文](./03-tool-use-and-hello-agent.md) | **简体中文** | [English](./03-tool-use-and-hello-agent.en.md)
+
+<a id="stage-3--工具使用与第一个-agent-loop-"></a>
+
+> [← Stage 3 工具与技能](tools-and-skills.zh-Hans.md) · **路线 C · 自己建一套流程** · [下一站：C2 记忆与 RAG](06-memory-rag.zh-Hans.md)
 
 “台北现在多少度？”如果模型没有最新的气温，要去哪里查？
 
@@ -20,7 +24,12 @@
 
 ## 🚪 进入条件
 
-做完 [Stage 2](02-prompt-engineering.zh-Hans.md)，先看看台北的例子。动手写工具时会用到 Python 的函数和字典（`dict`）。第一次运行程序，可以先看[Python 入门](../resources/first-python.zh-Hans.md)。
+做完[共用基础 Stage 0–3](../README.zh-Hans.md#共用基础stage-03)，再做这两件事。
+
+1. 跑过 [Python 入门](../resources/first-python.zh-Hans.md)的范例，看得懂函数和字典（`dict`）。
+2. 做完 [Stage 1 的程序练习 1](01-llm-basics.zh-Hans.md#练习-1llm-apihello-world)，自己调用过一次模型。
+
+在 Stage 3，你看过别人做好的工具怎么帮助手查资料。这一站换你写那个工具。
 
 还没有项目文件？到 [GitHub](https://github.com/WenyuChiou/awesome-agentic-ai-zh) 选择 **Code → Download ZIP** 并解压。先[安装 uv 和 Python 3.12](../resources/setup-guide.zh-Hans.md#install-python)，再[激活项目的虚拟环境](../resources/setup-guide.zh-Hans.md#stage-3)。本章的 `python` 和 `python -m pip` 都在同一个终端运行。
 
@@ -160,9 +169,9 @@ macOS／Linux 的设置方式是 `export ANTHROPIC_API_KEY="贴上你的密钥"`
 
 ## 🛠 动手练习
 
-做完**练习 1–3**，你就知道怎么查一次、选对工具、让助手停下来。**练习 4–6 选做**，分别练习多步查询、处理错误和改写工具说明。
+做完**练习 1–3**，你就知道怎么查一次、选对工具、让助手停下来。**练习 4–7 选做**，分别练习多步查询、处理错误、改写工具说明，还有把工具接给别的助手。
 
-**Track A、B 说的是你想学什么。** 练习里的 Path A、B 说的是模型在哪里运行。即使选了 Track B 自己写工具，也能在自己的电脑上用 Ollama（Path A），或在云端用 Anthropic API（Path B）。
+**路线 A、B、C 说的是你想学什么。** 练习里的 Path A、B 说的是模型在哪里跑。走路线 C，可以在自己的电脑上用 Ollama（Path A），也可以在云端用 Anthropic API（Path B）。
 
 ### 练习 1：Function Calling（一个工具、一次调用）
 
@@ -488,6 +497,81 @@ python examples/stage-3/06-schema-design/test_anthropic.py
 
 </details>
 
+<a id="weather-mcp"></a>
+### 练习 7：把天气工具接成 MCP
+
+练习 1 的工具只有你的程序能用。改成**模型上下文协议（Model Context Protocol，MCP）**的规格后，别的助手也能接上来用。
+
+这题不调用模型，不用密钥，也不收费。
+
+<details markdown="1">
+<summary>展开两个文件和执行步骤</summary>
+
+**① 安装软件包。** 在已启用 `.venv` 的终端执行。
+
+```powershell
+python -m pip install "mcp>=2.4,<3"
+```
+
+**② 把工具写成服务器。** 另开一个空文件夹，存成 `weather_server.py`。
+
+```python
+from mcp.server import MCPServer
+
+server = MCPServer("weather")
+
+
+@server.tool()
+def get_weather(city: str) -> str:
+    """查一个城市的气温（摄氏）。"""
+    if not city.strip():
+        return "请先说是哪个城市"
+    return f"{city} 26°C（示范资料）"
+
+
+if __name__ == "__main__":
+    server.run()
+```
+
+函数名称、类型和说明文字，会自动变成别人看到的工具说明。写清楚，助手才知道什么时候该用。
+
+**③ 假装是助手，试着连上去。** 在同一个文件夹存成 `try_server.py`，再执行 `python try_server.py`。
+
+```python
+import asyncio
+import sys
+
+from mcp import Client, StdioServerParameters
+
+SERVER = StdioServerParameters(
+    command=sys.executable, args=["weather_server.py"])
+
+
+async def main():
+    async with Client(SERVER) as client:
+        for tool in (await client.list_tools()).tools:
+            print("工具：", tool.name)
+        for city in ("台北", " "):
+            result = await client.call_tool(
+                "get_weather", {"city": city})
+            print(result.content[0].text)
+
+
+asyncio.run(main())
+```
+
+```text
+工具： get_weather
+台北 26°C（示范资料）
+请先说是哪个城市
+```
+
+第三行最重要。**没说城市，工具自己会挡下来，不靠模型记得。**
+
+**④ 接到现成的助手。** 想看真的助手怎么用它，照 [B4 的设置表](05-claude-code-ecosystem.zh-Hans.md#connect-recipes)，把指令换成执行 `weather_server.py`。
+
+</details>
+
 ## 🎒 推荐小项目：安全的天气小助手
 
 把 `get_weather`（查气温）和 `convert_temperature`（换算单位）放进允许清单。只给读取权限，检查参数，设好 `MAX_STEPS` 和超时限制。
@@ -569,7 +653,8 @@ python examples/stage-3/06-schema-design/test_anthropic.py
 
 <small>资源核查：2026-12-16 UTC</small>
 
-## ✅ 进 Stage 4 前的自我检查
+<a id="-进-stage-4-前的自我检查"></a>
+## ✅ 进 C2 前的自我检查
 
 - [ ] 我能用台北的例子解释 schema → call → execute → result → answer。谁提出请求？谁查到 26°C？
 - [ ] 我能分清 Tool Call、Tool Result 与 Structured Output。
@@ -577,4 +662,4 @@ python examples/stage-3/06-schema-design/test_anthropic.py
 - [ ] 我做完练习 1–3，至少看过一次查询成功，也看过一次程序怎么处理错误。
 - [ ] **选做练习 4 或 6**　我用同一组题目和评分规则，记下不同模型或工具规格（schema）的分数。
 
-能说出 26°C 从哪里来、哪次请求被拦下，就进入 [Stage 4 — Workflow Graph 与 Agent 框架](04-agent-frameworks.zh-Hans.md)。下一章要查台北的数据、写一段简介，等你确认再发布。
+能说出 26°C 从哪里来、哪次请求被挡下，就进入 [C2 — 查资料、记偏好](06-memory-rag.zh-Hans.md)。气温有工具可以查，开馆时间却写在公告里。资料有几百份时，要怎么找到那一段？

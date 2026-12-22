@@ -1,6 +1,6 @@
 # C1 — 工具使用與第一個 Agent Loop ⭐
 
-🌐 [English](03-tool-use-and-hello-agent.en.md) | [简体中文](03-tool-use-and-hello-agent.zh-Hans.md) | **繁體中文**
+> **繁體中文** | [简体中文](./03-tool-use-and-hello-agent.zh-Hans.md) | [English](./03-tool-use-and-hello-agent.en.md)
 
 > [← Stage 3 工具與技能](tools-and-skills.md) · **路線 C · 自己建一套流程** · [下一站：C2 記憶與 RAG](06-memory-rag.md)
 

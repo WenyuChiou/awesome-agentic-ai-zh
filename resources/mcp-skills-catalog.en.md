@@ -10,7 +10,7 @@
 2. Start with an officially hosted service or reference implementation. Check who maintains it, what the license allows and which permissions it needs.
 3. Use test data and grant only the read-only access you need. Require human approval before writing, sending or deleting data.
 
-Installation and testing belong in [Stage 5](../stages/05-claude-code-ecosystem.en.md); this page only helps you find candidates.
+Installation and testing belong in [B4](../stages/05-claude-code-ecosystem.en.md); this page only helps you find candidates.
 
 ## 🧩 Five terms to separate first
 
@@ -255,7 +255,7 @@ Before an Agent creates or edits documents, back up the originals and check the 
 
 **What it does**: a React slide framework built for coding agents — describe a deck in natural language and let Claude Code / Codex / Cursor write the React; ships two Claude Code Skills (`/create-slide`, `/slide-authoring`).
 **Audience**: people who want agents to produce decks as code (git-versionable) — a different route from PowerPoint-MCP's .pptx output.
-**Notes**: TypeScript / React / Vite; scaffold with `npx @open-slide/cli init`. It's an agent-native tool (agents author with it), not a Stage 4 agent-building / orchestration framework.
+**Notes**: TypeScript / React / Vite; scaffold with `npx @open-slide/cli init`. It's an agent-native tool (agents author with it), not an agent-building / orchestration framework like the ones in C3.
 
 ### [tfriedel/claude-office-skills](https://github.com/tfriedel/claude-office-skills) ⭐⭐⭐
 
@@ -420,7 +420,7 @@ Collaboration tools may create issues, update PRs, or send messages; keep human 
 
 **What it does**: GitHub's official MCP — issues / PRs / repos / Actions / Codespaces.
 **Audience**: GitHub users who need to look up repositories, organize issues, or assist with PR review.
-**Notes**: prefer OAuth or a least-privilege token. Keep human approval before creating an issue, changing a PR, or triggering a workflow. Track A exercise CLI-9 in A3 uses this entry point.
+**Notes**: prefer OAuth or a least-privilege token. Keep human approval before creating an issue, changing a PR, or triggering a workflow. Exercise CLI-9 in B5 on Track B uses this entry point.
 
 ### [sooperset/mcp-atlassian](https://github.com/sooperset/mcp-atlassian) ⭐⭐⭐⭐⭐
 
@@ -1307,7 +1307,7 @@ Research Skills can organize literature and writing workflows; the researcher re
 
 **What it does**: Uses a set of research Skills to cover literature triage, research design, project context, manuscript writing, and multi-AI delegation, distributed through a marketplace.
 **Audience**: grad students / postdocs wanting a complete "research workflow" skill set in one drop.
-**Notes**: marketplace format, aligns with the plugin/marketplace concept taught in Stage 5.4.
+**Notes**: marketplace format, aligns with the plugin/marketplace concept taught in 5.4 of B4.
 
 ### [WenyuChiou/academic-writing-skills](https://github.com/WenyuChiou/academic-writing-skills) ⭐⭐⭐
 
@@ -1364,7 +1364,7 @@ Delegation tools need clear files, budgets, acceptance checks, and stop conditio
 <details markdown="1">
 <summary>Expand selected entries for category 14</summary>
 
-> ⚠️ **Maintainer's own projects**: these delegation skills come from the maintainer's daily workflow. Inclusion depends on whether each entry can bound responsibility, inputs, outputs, and acceptance—not popularity. Multi-LLM tools change quickly; evaluate them with the production framework in Stage 7.
+> ⚠️ **Maintainer's own projects**: these delegation skills come from the maintainer's daily workflow. Inclusion depends on whether each entry can bound responsibility, inputs, outputs, and acceptance—not popularity. Multi-LLM tools change quickly; evaluate them with the production framework in C4.
 
 <!-- not-an-entry -->
 ### How delegation skills compose
@@ -1422,7 +1422,7 @@ Do not turn model names into permanent job titles. First check the current model
 
 **What it does**: Claude Code marketplace for multi-agent collaboration — task splitter, output reconciler, adversarial debate, shared memory, acceptance gate.
 **Audience**: people coordinating multiple delegates who want to see one way of packaging multi-agent coordination into a marketplace.
-**Notes**: **experimental** — don't treat this as a framework ready for production use. It's the maintainer's own setup made public as a reference. For multi-agent frameworks built for production, see LangGraph / Microsoft Agent Framework / CrewAI in Stage 7.
+**Notes**: **experimental** — don't treat this as a framework ready for production use. It's the maintainer's own setup made public as a reference. For multi-agent frameworks built for production, see LangGraph / Microsoft Agent Framework / CrewAI in C4.
 
 ---
 
@@ -1463,7 +1463,7 @@ Finance tools may touch real assets and high-risk decisions; this catalog only o
 </div>
 
 **What it does**: a multi-role AI hedge-fund simulation where bull / bear / fundamentals / technicals / risk agents collaborate to produce trade recommendations.
-**Audience**: Stage 7 multi-agent learners wanting a complete application example; people interested in the agent × finance crossover.
+**Audience**: C4 multi-agent learners wanting a complete application example; people interested in the agent × finance crossover.
 **Notes**: MIT-licensed; same caveat as above. **Simulation only — not investment advice.**
 
 ---

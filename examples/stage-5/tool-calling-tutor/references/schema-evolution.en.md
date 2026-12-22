@@ -101,4 +101,4 @@ This tells the model that both fields are needed. The application must still han
 
 **Conclusion:** a clearer schema removes guesswork, but model output is still untrusted input. Validate it before calling a real tool.
 
-Runnable version: [Stage 3 schema design](https://github.com/WenyuChiou/awesome-agentic-ai-zh/tree/main/examples/stage-3/06-schema-design), with bad/good starters and trilingual READMEs.
+Runnable version: [C1 schema design](https://github.com/WenyuChiou/awesome-agentic-ai-zh/tree/main/examples/stage-3/06-schema-design), with bad/good starters and trilingual READMEs.

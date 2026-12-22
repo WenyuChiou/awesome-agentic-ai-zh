@@ -1,6 +1,6 @@
 # Agent 安全入門：重要動作先問人
 
-[繁體中文](agent-security.md) | [English](agent-security.en.md) | [简体中文](agent-security.zh-Hans.md)
+> **繁體中文** | [简体中文](./agent-security.zh-Hans.md) | [English](./agent-security.en.md)
 
 假設 AI 幫你找三份資料、寫一份摘要。它可以讀資料和寫草稿。要把摘要發出去，先讓你看過並同意。
 

@@ -223,8 +223,8 @@ Technical writing has terms that **read more naturally in English** than transla
 ## 6. Stage page template
 
 > The same template applies to two locations:
-> - `stages/0X-*.md` — shared foundations (0-2) + Track B (Stage 3-8)
-> - `tracks/cli/AX-*.md` — Track A (A1-A3) sub-stages also follow this template, with a higher proportion of cross-links (most entries reference existing Stage 5 / 7 / cli-agents-guide content)
+> - `stages/0X-*.md` — shared foundation (`00`–`02`, `tools-and-skills`), B4 (`05`), Track C (`03`, `04`, `06`, `07`) the page shared by B and C (`harness-and-loop`) and the optional chapters (`07.5`, `08`)
+> - `tracks/cli/AX-*.md` — Track B pages (B1, B3 and B5) also follow this template, with a higher proportion of cross-links (most entries reference existing B4 / C4 / cli-agents-guide content)
 
 Every stage (except Stage 0) should have:
 

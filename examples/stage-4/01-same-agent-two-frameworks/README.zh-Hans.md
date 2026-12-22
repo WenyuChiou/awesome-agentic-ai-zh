@@ -4,13 +4,13 @@
 
 # 练习 1：同一个 agent、两个 framework（LangGraph + CrewAI）
 
-对应 [Stage 4 — Workflow Graph 与 Agent 框架](../../../stages/04-agent-frameworks.zh-Hans.md) 练习 1。
+对应 [C3 — Workflow Graph 与 Agent 框架](../../../stages/04-agent-frameworks.zh-Hans.md) 练习 1。
 > 🎓 先运行两个离线测试。只改一个地方，再重新运行测试。文件不需要重命名，也不需要重写整份代码。想看两套框架写的摘要，再启动本地模型。[教材使用说明](../../../docs/HOW_TO_USE.md)
 
 > 📚 **想要 chapter-length 深入版？** 本 folder 的 starter 是 illustrative 版、聚焦核心 pattern + 两条 SDK path，不是进阶深度教材。深度教材推荐：
 > - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ 中文圈最完整、章节式 + 16 种 production 能力。**本练习对应 hello-agents 的 framework 对照 / orchestration 章节**
 > - [LangGraph Quickstart](https://docs.langchain.com/oss/python/langgraph/quickstart) + [CrewAI 官方 docs](https://docs.crewai.com/)
-> - 完整 references 见 [Stage 4 精选 Projects](../../../stages/04-agent-frameworks.zh-Hans.md#-精选-projects)
+> - 完整 references 见 [C3 精选 Projects](../../../stages/04-agent-frameworks.zh-Hans.md#-精选-projects)
 
 
 ## 任务

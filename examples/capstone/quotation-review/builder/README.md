@@ -4,7 +4,7 @@
 
 # 路線 C｜同事敢用你做的比價工具嗎？
 
-在 GitHub 打開這份教材的專案首頁，選你正在讀的分支，再按 **Code → Download ZIP**。解壓縮後找到 `examples/capstone/quotation-review`。保留並排的 `materials` 和 `builder` 兩個資料夾。路線 B 的練習包只有資料。
+在 GitHub 打開這份教材的專案首頁，選你正在讀的分支，再按 **Code → Download ZIP**。解壓縮後找到 `examples/capstone/quotation-review`。保留並排的 `materials` 和 `builder` 兩個資料夾。路線 A、B 的練習包只有資料。
 
 三種語言的程式都讀 `materials/zh-TW` 裡的模擬信和丙家商品頁。Q17 原始條件由人抄錄。讀不到商品頁就標記 `unavailable`。寫入示範只改甲家四格，歷史、週報、乙家的寫入與異常復原紀錄留給你完成。程式沒有信箱、排程、寄信或下單功能。
 

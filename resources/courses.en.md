@@ -4,7 +4,7 @@
 
 <!-- freshness: canonical=resources/courses.md; verified_on=2026-12-16; scope=course-availability,cost,certificate,assessment,repository-status; max_age_days=90 -->
 
-**New to AI assistants?** Try [editing a poster reminder in A1](../tracks/cli/A1-cli-intro.en.md) in your usual chat window. Then choose a **course** below.
+**New to AI assistants?** Try [writing a reminder in A1](../branches/for-everyday-users.en.md#reminder-practice) in your usual chat window. Then choose a **course** below.
 
 <a href="../index.en.md#course-map">Course map</a> · [Look up a term](glossary.en.md)
 
@@ -116,9 +116,9 @@ Lin will book a room.
 
 Check Lin’s row. **The room booking should say “TBD”.** If the assistant wrote Friday, ask which sentence gave that deadline.
 
-**Using an assistant**　Keep the notes, the list and your corrections. In [A2](../tracks/cli/A2-cli-workflow.en.md), try the same steps with another notice.
+**Using an assistant**　Keep the notes, the list and your corrections. In [A3](../branches/for-everyday-users.en.md#make-a-skill), turn the steps into a Skill and try it on another message.
 
-**Building an agent**　Save your code or a demo. Connect a tool in [Stage 3](../stages/03-tool-use-and-hello-agent.en.md), plan the steps in [Stage 4](../stages/04-agent-frameworks.en.md) and use an evaluation (Eval) in [Stage 7](../stages/07-multi-agent-production.en.md) to check for invented deadlines.
+**Building an agent**　Save your code or a demo. Connect a tool in [C1](../stages/03-tool-use-and-hello-agent.en.md), plan the steps in [C3](../stages/04-agent-frameworks.en.md) and use an evaluation (Eval) in [C4](../stages/07-multi-agent-production.en.md) to check for invented deadlines.
 
 <details markdown="1">
 <summary>📜 Expand: What does a certificate actually prove?</summary>

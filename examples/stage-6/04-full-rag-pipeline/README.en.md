@@ -4,7 +4,7 @@
 
 # Exercise 4: Wiring Up a Full RAG Pipeline
 
-← Back to [Stage 6 — Memory & RAG](../../../stages/06-memory-rag.en.md#exercise-4-full-rag-pipeline)
+← Back to [C2 — Memory & RAG](../../../stages/06-memory-rag.en.md#exercise-4-full-rag-pipeline)
 
 **RAG (Retrieval-Augmented Generation)** looks things up first, then has the model answer while looking at what it found. It's like an open-book exam: flip to the right page first, then answer.
 
@@ -64,7 +64,7 @@ Check the [official Anthropic pricing page](https://platform.claude.com/docs/en/
 
 </details>
 
-**Total Stage 06 budget**: Running all five Path A exercises keeps API fees at **$0** (downloads, disk space, and electricity excluded). Optional cloud paths are billed from actual embedding, input, and output token usage; set a small account cap and stop after one successful run.
+**Total C2 budget**: Running all five Path A exercises keeps API fees at **$0** (downloads, disk space, and electricity excluded). Optional cloud paths are billed from actual embedding, input, and output token usage; set a small account cap and stop after one successful run.
 
 ## ✅ Full check without hitting the API
 

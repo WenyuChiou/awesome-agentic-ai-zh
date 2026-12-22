@@ -87,4 +87,4 @@ For example, the model divides two numbers but forgets to convert the ratio to a
 2. State ordering in the description, such as `Call this last after dividing.`
 3. Ask for a short, observable tool plan containing only steps and tool names. Do not request, store, or reveal hidden reasoning.
 
-Runnable multi-step example: [Stage 3 multi-step reasoning](https://github.com/WenyuChiou/awesome-agentic-ai-zh/tree/main/examples/stage-3/04-multi-step-reasoning).
+Runnable multi-step example: [C1 multi-step reasoning](https://github.com/WenyuChiou/awesome-agentic-ai-zh/tree/main/examples/stage-3/04-multi-step-reasoning).

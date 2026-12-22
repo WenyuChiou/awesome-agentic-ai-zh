@@ -12,7 +12,25 @@
 
 学生说“影子变长了”。你再问“刚才移动了什么？”他却说不清楚。试着请助手设计一个小活动，让学生动手做两次，再说出两次有什么不同。
 
-先用**学校批准的 AI 工具**试做下面的练习，不用写程序。之后想把重复的工作自动化，再看 [Track A](../tracks/cli/A1-cli-intro.zh-Hans.md)。
+先用**学校批准的 AI 工具**试做下面的练习，不用写程序。
+
+<a id="choose-your-route"></a>
+### 接下来走哪一条？
+
+先做这一页的第一个练习。想再往下学，照你要做的事挑一条。
+
+<div class="reader-table-picker" align="center" markdown="1">
+
+| 你想做的事 | 走哪一条 | 从这里开始 |
+|:---|:---|:---|
+| 备课、出题、改写说明 | **路线 A** | [A1 交代事情](./for-everyday-users.zh-Hans.md#reminder-practice) |
+| 每周都要出的作业单，做成固定步骤 | **路线 A** | [A3 做成 Skill](./for-everyday-users.zh-Hans.md#make-a-skill) |
+| 一次整理很多份文件 | **路线 B** | [B1 改一行，再还原](../tracks/cli/A1-cli-intro.zh-Hans.md) |
+| 让学生对着教材提问 | **路线 C** | [C1 工具与循环](../stages/03-tool-use-and-hello-agent.zh-Hans.md)，再到 [C2](../stages/06-memory-rag.zh-Hans.md) |
+
+</div>
+
+第一次用 AI 助手？三条路都建议先读[共用基础 Stage 0–3](../README.zh-Hans.md#共用基础stage-03)，约一周。
 
 ## 🎯 学习目标
 
@@ -144,7 +162,12 @@
 - [ ] 我用虚构情境做了一份活动草稿，也亲自试过步骤。
 - [ ] 我没有上传学生数据，评分和重要决定都由老师负责。
 
-下一站：做日常自动化可走 [Track A](../tracks/cli/A1-cli-intro.zh-Hans.md)；自己建立教学 Agent 可走 [Stage 3](../stages/03-tool-use-and-hello-agent.zh-Hans.md)；要做教材知识库可走 [Stage 6](../stages/06-memory-rag.zh-Hans.md)；也做研究则看[研究人员路线](./for-researcher.zh-Hans.md)。
+**下一站，挑一个。**
+
+- 下次换单元还要再做一次：把活动草稿的步骤[做成 Skill](./for-everyday-users.zh-Hans.md#make-a-skill)。
+- 想连学校的日历或云端硬盘：先看[连接与权限](./for-everyday-users.zh-Hans.md#agent-permissions)，再问校方能不能开。
+- 想让学生对着教材提问：走路线 C，从 [C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md) 学到 [C2](../stages/06-memory-rag.zh-Hans.md)。
+- 也做研究：看[研究人员路线](./for-researcher.zh-Hans.md)。
 
 <a id="给教师的层级建议"></a>
 <a id="时间工具费用与如何开始"></a>
@@ -155,7 +178,7 @@
 
 - 只做一次备课：停留在网页工具即可。
 - 需要用自己的来源：先确认学校账号的文件、分享、保存与训练条款，再使用来源型 notebook。
-- 每周重跑相同流程：阅读 [Track A](../tracks/cli/A1-cli-intro.zh-Hans.md)，但先和校方 IT 确认账号、权限与数据边界。
+- 每周重跑相同流程：先用[A4 串成流程](./for-everyday-users.zh-Hans.md#build-a-workflow)练习，再和校方信息人员确认账号、权限和资料范围。
 - 价格与方案会变化；本页不保存固定费用或“几分钟一定完成”的承诺。
 
 </details>
@@ -211,8 +234,8 @@ AI 可以草拟家长信、会议摘要与常见问题。寄出前删除不必�
 大量处理教材、Email 或表单时，先把流程切成：`选择数据 → 移除不必要信息 → AI 草拟 → 人工检查 → 批准 → 发布`。每一步都要能停下。
 
 - 文件与投影片：先看 [anthropics/skills](https://github.com/anthropics/skills) 的文件夹边界和个别授权。
-- 课程 Agent：先完成 [Stage 3](../stages/03-tool-use-and-hello-agent.zh-Hans.md)，再加工具；不要一开始就接 LMS 写入权限。
-- 私有教材知识库：看 [Stage 6](../stages/06-memory-rag.zh-Hans.md)，并先确认教材授权、保存位置与删除方式。
+- 课程 Agent：先完成 [C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md)，再加工具；不要一开始就接 LMS 写入权限。
+- 私有教材知识库：看 [C2](../stages/06-memory-rag.zh-Hans.md)，并先确认教材授权、保存位置与删除方式。
 - 找不到核准的云端工具：改用不含学生数据的离线草稿流程，或请校方 IT 提供合规环境。
 </details>
 

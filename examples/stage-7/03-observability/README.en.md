@@ -6,7 +6,7 @@
 
 **Observability** is like adding an instrument panel to an agent: when it becomes slow, fails, or uses too many tokens, you can find the responsible step.
 
-Pairs with Core Exercise 2 in [Stage 7 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable](../../../stages/07-multi-agent-production.en.md).
+Pairs with Core Exercise 2 in [C4 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable](../../../stages/07-multi-agent-production.en.md).
 
 ## 🎯 Learning goals
 
@@ -116,6 +116,6 @@ Common problems:
 - ⭐⭐⭐⭐ [Datadog LLM Observability](https://www.datadoghq.com/product/llm-observability/): useful for teams already using Datadog APM.
 - ⭐⭐⭐⭐ [Anthropic Console](https://console.anthropic.com/): inspect Claude API usage and billing data.
 
-See the full list in [Stage 7 Featured Projects](../../../stages/07-multi-agent-production.en.md#-featured-projects-templates--sdks--tool-collections).
+See the full list in [C4 Featured Projects](../../../stages/07-multi-agent-production.en.md#-featured-projects-templates--sdks--tool-collections).
 
 <small>Models, prices, packages, and links checked: 2026-08-28 UTC.</small>

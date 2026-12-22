@@ -12,7 +12,7 @@
 <table align="center">
 <thead><tr><th scope="col">你想做什么</th><th scope="col">从这里开始</th></tr></thead>
 <tbody>
-<tr><td align="left">试用助手</td><td align="left"><a href="../tracks/cli/A1-cli-intro.zh-Hans.md">A1 改海报提醒</a></td></tr>
+<tr><td align="left">试用助手</td><td align="left"><a href="../branches/for-everyday-users.zh-Hans.md#reminder-practice">A1 写一则提醒</a></td></tr>
 <tr><td align="left">认识智能体</td><td align="left"><a href="../stages/00-foundations.zh-Hans.md">Stage 0 入门</a></td></tr>
 <tr><td align="left">让助手教我</td><td align="left"><a href="study-plan.zh-Hans.md">用食谱练习</a></td></tr>
 <tr><td align="left">挑一门课</td><td align="left"><a href="courses.zh-Hans.md">比较课程</a></td></tr>
@@ -72,8 +72,8 @@
 ## 🔁 看完要回哪里？
 
 - 想先弄懂原理，从 [Stage 0](../stages/00-foundations.zh-Hans.md) 开始。
-- 用现成助手，从 [A1 改一行提醒](../tracks/cli/A1-cli-intro.zh-Hans.md) 开始。
-- 想自己做 Agent，到 [Stage 3 接上第一个工具](../stages/03-tool-use-and-hello-agent.zh-Hans.md)。
+- 用现成助手，从 [A1 写一则提醒](../branches/for-everyday-users.zh-Hans.md#reminder-practice) 开始。
+- 想自己做 Agent，到 [C1 接上第一个工具](../stages/03-tool-use-and-hello-agent.zh-Hans.md)。
 - <a href="../index.zh-Hans.md#course-map">回到课程地图</a>
 
 ## ✅ 30 秒完成检查

@@ -1,10 +1,10 @@
 # Agent Memory: save only what is useful, permitted, and removable
 
-[繁體中文](agent-memory.md) | [English](agent-memory.en.md) | [简体中文](agent-memory.zh-Hans.md)
+> [繁體中文](./agent-memory.md) | [简体中文](./agent-memory.zh-Hans.md) | **English**
 
 <!-- freshness: canonical=resources/agent-memory.md; verified_on=2026-12-16; scope=memory,privacy,retention,isolation,project-status; max_age_days=90 -->
 
-← [Back to Stage 6: RAG and Memory](../stages/06-memory-rag.en.md)
+← [Back to C2: RAG and Memory](../stages/06-memory-rag.en.md)
 
 How can an assistant remember you prefer Celsius? With **Agent Memory**, store only useful details the user agrees to keep. Let them view, edit and delete those details.
 
@@ -181,4 +181,4 @@ Read OpenViking's <a href="https://github.com/volcengine/OpenViking/blob/main/LI
 - [ ] I have tested updates, deletion, expiry, and cross-user isolation, not only writing and search.
 - [ ] Sensitive data is not written by default, and users can see and control what is saved.
 
-← [Back to Stage 6: RAG and Memory](../stages/06-memory-rag.en.md)
+← [Back to C2: RAG and Memory](../stages/06-memory-rag.en.md)

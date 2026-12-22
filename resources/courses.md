@@ -4,7 +4,7 @@
 
 <!-- freshness: canonical=resources/courses.md; verified_on=2026-12-16; scope=course-availability,cost,certificate,assessment,repository-status; max_age_days=90 -->
 
-**第一次用助手？** 先到 [B1 改一行海報提醒](../tracks/cli/A1-cli-intro.md)，用平常的聊天視窗就能試。想繼續學，再從下面挑一門課。
+**第一次用助手？** 先到 [A1 寫一則提醒](../branches/for-everyday-users.md#reminder-practice)，用平常的聊天視窗就能試。想繼續學，再從下面挑一門課。
 
 <a href="../index.md#course-map">課程地圖</a> · [查名詞](glossary.md)
 
@@ -115,7 +115,7 @@
 
 看一下小林那一行。訂會議室的期限應該是 **未定**。 如果助手填了週五，請它找出原文哪一句提過這個期限。
 
-**用現成助手**　留下原文、清單和你改過的地方。到 [B3](../tracks/cli/A2-cli-workflow.md) 換一則通知，試試同一個做法。
+**用現成助手**　留下原文、清單和你改過的地方。到 [A3](../branches/for-everyday-users.md#make-a-skill) 把它做成 Skill，下次換一則訊息再試。
 
 **自己開發**　保留程式或操作示範。先在 [C1](../stages/03-tool-use-and-hello-agent.md) 接工具，到 [C3](../stages/04-agent-frameworks.md) 安排步驟，再用 [C4](../stages/07-multi-agent-production.md) 的評測（Eval）檢查助手會不會亂填期限。
 

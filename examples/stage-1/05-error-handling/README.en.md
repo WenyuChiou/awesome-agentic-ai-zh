@@ -9,7 +9,7 @@ Corresponds to [Stage 1 — LLM Basics](../../../stages/01-llm-basics.en.md) Exe
 
 ## Why this matters
 
-In Stages 3–8, an assistant may call an API several times. If a call fails, find out why before deciding whether to retry.
+In the chapters from C1 onward, an assistant may call an API several times. If a call fails, find out why before deciding whether to retry.
 
 - Rate limit (429). Check the service’s usage limits.
 - Connection reset. Check that the network is back up.
@@ -114,4 +114,4 @@ The two SDKs use nearly identical class names; the retry logic is **fully backen
 - **Circuit breaker** — after N consecutive failures, stop calling for a while
 - **Use [tenacity](https://github.com/jd/tenacity)** — production code shouldn't roll its own retry; this starter is just to show what's inside
 - **Finer error classification** — different backoffs for 429 / 503 / 502 / 500
-- **Stage 3 tool-level errors** — see [`../../stage-3/05-error-handling/`](../../stage-3/05-error-handling/) for structured tool errors that let the LLM decide within a ReAct loop
+- **C1 tool-level errors** — see [`../../stage-3/05-error-handling/`](../../stage-3/05-error-handling/) for structured tool errors that let the LLM decide within a ReAct loop

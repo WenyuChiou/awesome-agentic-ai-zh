@@ -1,6 +1,6 @@
 # Stage 0 — What is an AI agent?
 
-> [繁體中文](./00-foundations.md) | **English** | [简体中文](./00-foundations.zh-Hans.md)
+> [繁體中文](./00-foundations.md) | [简体中文](./00-foundations.zh-Hans.md) | **English**
 
 <a id="stage-0--foundations"></a>
 
@@ -55,6 +55,8 @@ How might Meta Muse change your itinerary?
 2. Find a museum that’s open but charges admission.
 3. Show you the ticket price and ask if you want to pay it.
 
+The agent takes a step, looks at the result and decides what to do next. Going around like this is called an **agent loop**.
+
 **Checking a price doesn’t authorize a purchase.** Even with booking access, the agent needs your approval to buy a ticket.
 
 <a id="-core-terms"></a>
@@ -84,7 +86,7 @@ How does the agent get from your request to a ticket price?
 
 The model suggests checking opening hours. The system checks permissions, runs the browser tool and gives the result to the model. If the gallery is closed, the model can suggest checking another venue.
 
-The code and rules that coordinate these steps form the **Agent Harness**.
+The code and rules that coordinate these steps form the **Agent Harness**. Saying “ask me first” in the chat isn’t enough. To block an action, turn off its permission in the settings.
 
 **AI Agent ≈ Model + Harness**
 
@@ -93,13 +95,13 @@ The code and rules that coordinate these steps form the **Agent Harness**.
 <thead><tr><th scope="col">Which part?</th><th scope="col">What happens?</th></tr></thead>
 <tbody>
 <tr><td><img class="course-symbol" src="../resources/ui/course/model.webp" width="32" height="32" alt=""> <strong>Model</strong></td><td>Suggest checking hours <a href="01-llm-basics.en.md" target="_self">Stage 1</a></td></tr>
-<tr><td><img class="course-symbol" src="../resources/ui/course/tools.webp" width="32" height="32" alt=""> <strong>Harness · Tools</strong></td><td>Check the website <a href="03-tool-use-and-hello-agent.en.md" target="_self">Stage 3</a></td></tr>
-<tr><td><img class="course-symbol" src="../resources/ui/course/check.webp" width="32" height="32" alt=""> <strong>Harness · Approval</strong></td><td>Wait for your approval to buy <a href="07-multi-agent-production.en.md#agent-harness" target="_self">Stage 7</a></td></tr>
+<tr><td><img class="course-symbol" src="../resources/ui/course/tools.webp" width="32" height="32" alt=""> <strong>Harness · Tools</strong></td><td>Check the website <a href="tools-and-skills.en.md" target="_self">Stage 3</a></td></tr>
+<tr><td><img class="course-symbol" src="../resources/ui/course/check.webp" width="32" height="32" alt=""> <strong>Harness · Approval</strong></td><td>Wait for your approval to buy <a href="tools-and-skills.en.md#tool-or-ask" target="_self">Stage 3</a></td></tr>
 </tbody>
 </table>
 </div>
 
-Want it to remember your preferences? See <a href="06-memory-rag.en.md" target="_self">Stage 6 on memory</a> for later.
+Want it to remember your preferences? See the <a href="tools-and-skills.en.md#remember-and-forget" target="_self">memory exercise in Stage 3</a>.
 
 ### Does the assistant need my files?
 

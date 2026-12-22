@@ -24,6 +24,23 @@ The number is real. What did the authors count?
 
 **Step 4, “Verify claims.”** Does 51.5% count questions or sentences? Flag missing papers. Revise or remove unsupported claims.
 
+<a id="choose-your-route"></a>
+### Which track next?
+
+Try the first exercise on this page. To learn more after that, pick a track for what you want to do.
+
+<div class="reader-table-picker" align="center" markdown="1">
+
+| What you want to do | Track | Start here |
+|:---|:---|:---|
+| Find papers and take notes with a ready-made assistant | **Track A** | [A1 Hand over a task](./for-everyday-users.en.md#reminder-practice) |
+| Have an assistant organize data files or change analysis code | **Track B** | [B1 Change one line, then undo it](../tracks/cli/A1-cli-intro.en.md) |
+| Ask questions across hundreds of papers, with sources | **Track C** | [C1 Tools and the loop](../stages/03-tool-use-and-hello-agent.en.md), then [C2](../stages/06-memory-rag.en.md) |
+
+</div>
+
+New to AI assistants? Whichever track you pick, try the [shared foundation, Stages 0–3](../README.en.md#shared-foundation-stages-03) first. It takes about a week.
+
 ## 🎯 Learning goals
 
 1. Verify two papers in a browser.
@@ -150,7 +167,7 @@ The percentage applies to those four systems. It tells us nothing about overall 
 
 Check for prior work. Use `gap-to-topic` to find open questions and `research-design-helper` to plan a test.
 
-Connect the steps in [A3](../tracks/cli/A3-cli-production.en.md) or [Stage 7](../stages/07-multi-agent-production.en.md).
+To link these steps together, start with [Which track next?](#choose-your-route).
 
 <a id="literature-rag--qa"></a>
 ## 🛠 First exercise: verify three answers about one paper
@@ -253,7 +270,12 @@ Use the first guide to verify citations. Before uploading files, check the secon
 - [ ] I did not upload unapproved Private Data.
 - [ ] I saved sources, questions, tool name, date, and my judgment.
 
-Next: use [Stage 6](../stages/06-memory-rag.en.md) for literature RAG; [Stage 7](../stages/07-multi-agent-production.en.md) to learn evaluation and human approval before sending; and the [MCP / Skills catalog](../resources/mcp-skills-catalog.en.md) for external tools.
+**Next stop: pick one.**
+
+- You organize new papers every week. [Turn the checking steps into a Skill](./for-everyday-users.en.md#make-a-skill).
+- You have too many papers and want answers with sources. Take Track C, from [C1](../stages/03-tool-use-and-hello-agent.en.md) to [C2](../stages/06-memory-rag.en.md).
+- You want to know how many answers the assistant got right. See [evaluation in C4](../stages/07-multi-agent-production.en.md).
+- You want to connect a reference manager or database. Ask [five questions](../stages/05-claude-code-ecosystem.en.md#before-you-connect) first, then check the [MCP / Skills catalog](../resources/mcp-skills-catalog.en.md).
 
 <details markdown="1"><summary>⏱ Expand: time, accounts, cost, and data safety</summary>
 The first exercise takes about 20–40 minutes. Before using private data, check the requirements of your Institutional Review Board (IRB), institutional policies, contracts and the tool’s terms. Confirm that the data owner has agreed to this use. [Gemini Notebook privacy guidance](https://support.google.com/gemininotebook/answer/17004255) says Google does not directly train foundation models on personal account content by default. Sending feedback can make related prompts, uploads and answers available for human review and training. Google Workspace and Education accounts have separate protections for uploads, prompts and answers. You still need approval to upload research data. Plans, quotas, and account rules change, so check official pages rather than preserving fixed prices.
@@ -275,7 +297,7 @@ Check every claim, citation, table, figure, program, and journal rule. Authors m
 | Citation does not support the answer | Mark unsupported, narrow the question, and do not force a related citation |
 | Tool cannot read a scanned PDF | OCR first, then spot-check pages and formulas |
 | Conclusions from papers are mixed | Require paper name and page/paragraph for each claim before synthesis |
-| Data cannot go to the cloud | Use an institutional environment; consider the local RAG route in [Stage 6](../stages/06-memory-rag.en.md) |
+| Data cannot go to the cloud | Use an institutional environment; consider the local RAG route in [C2](../stages/06-memory-rag.en.md) |
 | Automation is too complex | Return to one paper, three questions, and one-by-one checking |
 
 Tools can help organize the evidence. You still need to follow IRB and data governance rules, use subject expertise to judge the conclusions and take responsibility for what you publish.

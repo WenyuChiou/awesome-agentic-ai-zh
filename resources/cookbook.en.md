@@ -6,7 +6,7 @@
 
 Pick an example you want to try and follow the first step. Expand the instructions when you need more detail.
 
-If these terms are new to you, first return to [Stage 5: Claude Code Ecosystem](../stages/05-claude-code-ecosystem.en.md). To compare OpenRouter, Pi, OpenCode, and Ollama, open the [Complete CLI Agent Guide](cli-agents-guide.en.md).
+If these terms are new to you, first return to [B4: Claude Code Ecosystem](../stages/05-claude-code-ecosystem.en.md). To compare OpenRouter, Pi, OpenCode, and Ollama, open the [Complete CLI Agent Guide](cli-agents-guide.en.md).
 
 ## 📌 What this Cookbook helps you do
 
@@ -424,7 +424,7 @@ FAQ:
 | Ollama model not found | Run `ollama list` and make sure the tag is exactly `gemma4:e4b` |
 | Slow answer or out of memory | Use `gemma4:e2b` instead and narrow the task and context |
 | Agent changed too many files | Stop immediately and inspect `git diff`; shrink the task to one change in one file |
-| Tool calling is unstable | Use a Stage 3 model that officially supports tool calling |
+| Tool calling is unstable | Use a model that C1 suggests and that officially supports tool calling |
 
 </div>
 
@@ -495,4 +495,4 @@ The rating measures teaching usefulness in this project. It is not a GitHub star
 - [ ] I know whether I'm using the official feature or Community Integration.
 - [ ] Any write or bulk changes have preview, diff or manual approval.
 
-Then return to [Stage 5](../stages/05-claude-code-ecosystem.en.md) to choose the next skill. To find more tools, open the [MCP／Skills Catalog](mcp-skills-catalog.en.md).
+Then return to [B4](../stages/05-claude-code-ecosystem.en.md) to choose the next skill. To find more tools, open the [MCP／Skills Catalog](mcp-skills-catalog.en.md).

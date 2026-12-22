@@ -2,7 +2,7 @@
 
 # CLI Agents 参考指南
 
-> [← 回主线路 README](../README.zh-Hans.md) · [A1：安全地跑第一个小任务](../tracks/cli/A1-cli-intro.zh-Hans.md)
+> [← 回主路线 README](../README.zh-Hans.md) · [B1：安全地跑第一个小任务](../tracks/cli/A1-cli-intro.zh-Hans.md)
 
 想在终端里用 AI 写程序？这里依官方文档比较 9 款命令行工具（CLI）。先看各自能做什么，再确认支持哪些模型供应商、怎么登录，以及可以限制哪些操作。工具依用途整理，没有按人气排名。
 
@@ -94,7 +94,7 @@ OpenRouter 是 Router，不列入上面的 9 个 coding CLI；它提供统一 AP
 
 - [Claude Code overview](https://code.claude.com/docs/en/overview) · [permissions](https://code.claude.com/docs/en/permissions)
 - [OpenAI Codex CLI](https://learn.chatgpt.com/docs/codex/cli)
-- [OpenCode](https://opencode.ai/docs/) · [canonical repository](https://github.com/anomalyco/opencode)
+- [OpenCode](https://opencode.ai/docs/) · [权限设置](https://opencode.ai/docs/agents/) · [canonical repository](https://github.com/anomalyco/opencode)
 - [Antigravity CLI](https://antigravity.google/product/antigravity-cli) · 免费账号、Google AI Pro 和 Ultra 请用这个入口。
 - [Gemini CLI](https://geminicli.com/docs/) <small>Google 账号适用范围核查 · 2026-12-16 UTC</small>
 - [goose](https://block.github.io/goose/) · [canonical repository](https://github.com/aaif-goose/goose)
@@ -105,10 +105,11 @@ OpenRouter 是 Router，不列入上面的 9 个 coding CLI；它提供统一 AP
 - [OpenRouter FAQ](https://openrouter.ai/docs/faq) · [Ollama](https://ollama.com/)
 </details>
 
-## 回到 Track A
+<a id="回到-track-a"></a>
+## 回到路线 B
 
-- 要第一次安全操作：回到 [A1](../tracks/cli/A1-cli-intro.zh-Hans.md)。
-- 要把规则文件和可重复流程固定下来：进入 [A2](../tracks/cli/A2-cli-workflow.zh-Hans.md)。
-- 要做 MCP、CI 和 usage trace：进入 [A3](../tracks/cli/A3-cli-production.zh-Hans.md)。
+- 要第一次安全操作：回到 [B1](../tracks/cli/A1-cli-intro.zh-Hans.md)。
+- 要把规则文件与重复流程固定下来：进入 [B3](../tracks/cli/A2-cli-workflow.zh-Hans.md)。
+- 要做 MCP、CI 与 usage trace：进入 [B5](../tracks/cli/A3-cli-production.zh-Hans.md)。
 
 > 维护原则：工具、登录、价格、sandbox 和 provider 都会变化；每次改表前重新查看官方文档，并更新查核日。这份表保持事实字段，不维护热门度或主观评分。

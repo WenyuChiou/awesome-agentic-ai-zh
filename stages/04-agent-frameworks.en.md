@@ -1,8 +1,12 @@
-# Stage 4 — Workflow Graphs & Agent Frameworks
+# C3 — Arrange the workflow: Workflow Graphs & Agent Frameworks
 
-> [Traditional Chinese](./04-agent-frameworks.md) | [Simplified Chinese](./04-agent-frameworks.zh-Hans.md) | **English**
+> [繁體中文](./04-agent-frameworks.md) | [简体中文](./04-agent-frameworks.zh-Hans.md) | **English**
 
-In Stage 3 your assistant checked the weather in Taipei. Now ask it to write a short travel guide to the city.
+> [← C2 Memory and RAG](06-memory-rag.en.md) · **Track C · Build your own agentic workflow** · [Next: Shared by B and C](harness-and-loop.en.md)
+
+<a id="stage-4--workflow-graphs--agent-frameworks"></a>
+
+In C1, your assistant looked up the temperature in Taipei. In C2, it looked up a museum’s opening hours. Now connect the two and ask it to write a short travel guide to the city.
 
 It found an address but no opening hours. Should it keep looking or start writing? Who decides when to publish?
 
@@ -52,11 +56,11 @@ Sketch the steps. The assistant can decide what else to look up. The program mus
 | **Workflow Graph** | Which step comes next? | Pick a branch based on the current state. Draft if you have enough facts, otherwise search first |
 | **Agent Framework** | What can I reuse? | Use built-in tools to save the draft and progress |
 | **Loop Engineering** | When should I stop trying? | Stop and explain what’s missing |
-| **Production orchestration** | What else matters when others use it? | In Stage 7, set a budget, check the result, and monitor each step. Ask a person to approve publication. Recover after a lost connection without publishing twice. |
+| **Production orchestration** | What else matters when others use it? | In C4, set a budget, check the result, and monitor each step. Ask a person to approve publication. Recover after a lost connection without publishing twice. |
 
 </div>
 
-One round trip in Stage 3 was `model → tool call → execute → tool result → model`. The lookup step in your graph can contain that whole loop.
+One round trip in C1 was `model → tool call → execute → tool result → model`. The lookup step in your graph can contain that whole loop.
 
 Start with one Agent. If you split the work across assistants (**Multi-Agent**), plan their handoffs. You may also see the term **Graph Engineering**. Its meaning varies.
 
@@ -68,7 +72,10 @@ For the Taipei guide, start at the top left if you always research first and the
 
 ## 🚪 Entry Conditions
 
-After Stage 3 Exercises 1–3, explain why one lookup succeeded and another was blocked. That’s enough to start. Exercises 4–6 are optional. Save `async` and `await` for when your program needs to do other work while waiting for data.
+- You finished Exercises 1–3 in [C1](03-tool-use-and-hello-agent.en.md) and can explain why one lookup succeeded and another was blocked.
+- You finished [C2](06-memory-rag.en.md) and know that notices need a fresh lookup, while preferences can be remembered.
+
+The first exercise does not use `async` or `await`. Save them for when your program needs to do other work while waiting for data.
 
 <details markdown="1">
 <summary>⏱ Expand time, environment, and budget</summary>
@@ -95,7 +102,7 @@ Third-party rankings can offer a candidate list, but they cannot prove a version
 <a id="-what-is-an-agent-framework"></a>
 ## <img class="course-symbol" src="../resources/ui/course/branches.webp" width="28" height="28" alt=""> What Is an Agent Framework?
 
-For a single temperature lookup, stick with the code from Stage 3. If you draft guides every day, a framework can save you from repeatedly writing the code to pause for approval and save progress. **Even one Agent can use a framework.**
+For a single temperature lookup, stick with the code from C1. If you draft guides every day, a framework can save you from repeatedly writing the code to pause for approval and save progress. **Even one Agent can use a framework.**
 
 <a id="two-dimensions-to-clarify-first-workflow-vs-agent--single-vs-multi"></a>
 ### Two Dimensions to Clarify First (workflow vs agent / single vs multi)
@@ -104,7 +111,7 @@ For a single temperature lookup, stick with the code from Stage 3. If you draft 
 
 | | **Workflow**: the program writes the route first | **Agent**: the model chooses the next step dynamically |
 |:---|:---|:---|
-| **One Agent** | A linear process or fixed branches | The tool loop you wrote in Stage 3 |
+| **One Agent** | A linear process or fixed branches | The tool loop you wrote in C1 |
 | **Multiple Agents** | Fixed roles and order | Dynamic handoffs, a supervisor, or debate |
 
 </div>
@@ -156,7 +163,7 @@ If you’re unsure what you’d gain by splitting up the work, give one Agent th
 - Sequential / Supervisor–Worker: [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) can make nodes, edges, state, and checkpoints explicit.
 - Parallel: suitable for independent research directions; if tasks share substantial context or depend closely on one another, separating them can instead lose information.
 - Debate / Society: further reading includes the [AutoGen paper](https://arxiv.org/abs/2308.08155), [CAMEL](https://arxiv.org/abs/2303.17760), [ChatDev](https://arxiv.org/abs/2307.07924), and [Generative Agents](https://arxiv.org/abs/2304.03442). A paper shows that one design can be studied; it does not make that design your production default.
-- Want another assistant to check opening hours? A Claude Code subagent can look them up in its own conversation. Set its tools in a configuration file and let Claude Code assign the work. No Python needed. See [Stage 5.5](05-claude-code-ecosystem.en.md#track-b-start).
+- Want another assistant to check opening hours? A Claude Code subagent can look them up in its own conversation. Set its tools in a configuration file and let Claude Code assign the work. No Python needed. See [5.5 in B4](05-claude-code-ecosystem.en.md#track-b-start).
 
 </details>
 
@@ -166,7 +173,7 @@ If you’re unsure what you’d gain by splitting up the work, give one Agent th
 
 | Your current situation | Look at first | Why |
 |:---|:---|:---|
-| A simple tool loop is already enough | Raw SDK / the Stage 3 approach | Most transparent and easiest to debug |
+| A simple tool loop is already enough | Raw SDK / the C1 approach | Most transparent and easiest to debug |
 | You need graph-based state, checkpoints, and HITL | **LangGraph** | A low-level orchestration runtime with clear control |
 | You want a quick role-based prototype | **CrewAI** | Agents, Tasks, and Crews are easy to start; Flows also support persistence and human feedback |
 | You already use the OpenAI ecosystem and need handoffs and tracing | **OpenAI Agents SDK** | Look at Sandbox Agents when you need to work with files in a workspace |
@@ -181,7 +188,7 @@ For the Ollama exercises, start with LangGraph or CrewAI. After adding tools, re
 
 - **Dynamic tool selection**: search or route to a small set of relevant tools first, then give them to the model. See [LlamaIndex tools](https://docs.llamaindex.ai/en/stable/module_guides/deploying/agents/tools/).
 - **Tool composition**: connect A's output directly to B's input, reducing unnecessary intermediate prose.
-- **Tool-augmented retrieval**: treat a retriever as a tool, then let the Agent decide the next step from the result; full RAG comes in Stage 6.
+- **Tool-augmented retrieval**: treat a retriever as a tool, then let the Agent decide the next step from the result; for the full method, go back to C2.
 
 These three approaches do not necessarily require a framework. A framework's value is writing less repeated code and retaining state and traces; a raw SDK can implement them too.
 
@@ -295,7 +302,7 @@ Write a short Taipei guide using the sample data and cite the sources. Try one a
 
 **Check the result.** A rejection must block publication. Only approval lets it proceed. Exercise 3 keeps checkpoints in memory. To resume after closing the program, save progress to a file or database.
 
-**Set permissions first.** Let the research helper read only the chosen sources. The program only enables publishing after a person checks the content and destination. Read [Agent Safety Basics](../resources/agent-security.en.md), then test whether the simulated workflow waits for approval in Stage 7.
+**Set permissions first.** Let the research helper read only the chosen sources. The program only enables publishing after a person checks the content and destination. Read [Agent Safety Basics](../resources/agent-security.en.md), then test whether the simulated workflow waits for approval in C4.
 
 ## 🎯 Curated Projects
 
@@ -331,7 +338,7 @@ To change a rule yourself, explore [LangGraph](https://github.com/langchain-ai/l
   <tbody>
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Special paths</th><td><a href="https://github.com/huggingface/smolagents">Hugging Face Smolagents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Those comparing CodeAct and tool calling, or using the Hugging Face ecosystem.</td><td>Maintained; Apache-2.0. Model-generated code must run in isolation.</td></tr>
     <tr><td><a href="https://github.com/pydantic/pydantic-ai">Pydantic AI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>You want typed dependencies and automatic validation of structured output.</td><td>Maintained, MIT. If the city field only requires text, “Kaohsiung” passes schema validation even when you asked about Taipei. Check the content too.</td></tr>
-    <tr><td><a href="https://github.com/letta-ai/letta-code">Letta</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Long sessions, cross-day memory, and persona-stable assistants.</td><td>Active source in <code>letta-code</code>, Apache-2.0. The V1 API server is retired. See Stage 6 for memory design.</td></tr>
+    <tr><td><a href="https://github.com/letta-ai/letta-code">Letta</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Long sessions, cross-day memory, and persona-stable assistants.</td><td>Active source in <code>letta-code</code>, Apache-2.0. The V1 API server is retired. See C2 for memory design.</td></tr>
     <tr><td><a href="https://github.com/vercel/eve">Vercel Eve</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>TypeScript / Vercel teams that need durable workflows, sandboxes, and approvals.</td><td>Apache-2.0. Public Preview began in 2026-06. Version 1.0 became generally available on 2026-11-17. Check the upgrade guide for older projects.</td></tr>
   </tbody>
   <tbody>
@@ -348,7 +355,8 @@ To change a rule yourself, explore [LangGraph](https://github.com/langchain-ai/l
 
 <small>Frameworks, releases and licenses checked on 2026-12-16 UTC, including Bifrost and AutoGen.</small>
 
-## ✅ Self-Check Before Stage 5
+<a id="-self-check-before-stage-5"></a>
+## ✅ Self-Check Before You Move On
 
 - [ ] I can distinguish an Agent Loop, an Agent framework, a Workflow Graph, and a multi-agent system instead of treating them as the same thing.
 - [ ] I can compare one assistant with two on the same guide and explain whether splitting the work helped.
@@ -358,15 +366,15 @@ To change a rule yourself, explore [LangGraph](https://github.com/langchain-ai/l
 
 Who decides what happens next? If you’re unsure, revisit the diagram. You can skip rereading the 19-row table.
 
-Want another assistant to look up opening hours while you write? On Track B, start [Stage 5](05-claude-code-ecosystem.en.md) at [5.5](05-claude-code-ecosystem.en.md#track-b-start) and read through 5.7. Try 5.8 to connect the assistant to your program.
+Your workflow is in place. When the assistant runs on its own, who checks the work? How many tries before it stops? Go to [Shared by B and C](harness-and-loop.en.md) to set boundaries, checks, and stop conditions. Then move on to C4.
 
 <details markdown="1">
 <summary>💡 Expand troubleshooting and next steps</summary>
 
-- To learn about Claude Code subagents, go to Stage 5.5.
-- To learn about checkpoints and long-term memory, go to Stage 6.
-- To put multi-agent systems into production and add evals and observability, go to Stage 7.
-- To see more frontier harnesses, dynamic workflows, and failure research, go to Stage 7.5.
-- To let an Agent operate a browser, computer, or sandbox, go to Stage 8.
+- To split up research with a ready-made assistant (optional), see [5.5 in B4](05-claude-code-ecosystem.en.md#track-b-start).
+- To learn about long-term memory, go back to [C2](06-memory-rag.en.md).
+- To put multi-agent systems into production and add evals and observability, go to [C4](07-multi-agent-production.en.md).
+- To see more frontier harnesses, dynamic workflows, and failure research, read the optional [Advanced design](07.5-advanced-agentic-concepts.en.md) page.
+- To let an Agent operate a browser, computer, or sandbox, go to the optional chapter.
 
 </details>

@@ -6,7 +6,7 @@
 
 这个服务有两个可以通过 HTTP 调用的网址（端点）。用 `/health` 检查服务有没有在运行。用 `/chat` 送出问题，取得模型的回答。
 
-对应 [Stage 7 — Agent 上线工程：可测、可看、可停、可恢复](../../../stages/07-multi-agent-production.zh-Hans.md) 核心练习 4。先完成 Eval、Observability 与 Safe Execution，再把服务交给别人使用。
+对应 [C4 — Agent 上线工程：可测、可看、可停、可恢复](../../../stages/07-multi-agent-production.zh-Hans.md) 核心练习 4。先完成 Eval、Observability 与 Safe Execution，再把服务交给别人使用。
 
 ## 🎯 学习目标
 
@@ -150,6 +150,6 @@ docker run --rm --read-only --tmpfs /tmp `
 - ⭐⭐⭐⭐ [`awesome-harness-engineering`](https://github.com/ai-boost/awesome-harness-engineering)：需要更多 harness pattern 时使用。
 - ⭐⭐⭐⭐⭐ [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)：章节式 Agent production 背景。
 
-完整清单见 [Stage 7 精选 Projects](../../../stages/07-multi-agent-production.zh-Hans.md#-精选-projects范本--sdk--工具-collection)。
+完整清单见 [C4 精选 Projects](../../../stages/07-multi-agent-production.zh-Hans.md#-精选-projects模板--sdk--工具-collection)。
 
 <small>模型、价格、套件、部署文件与连结查核：2026-08-28 UTC。</small>

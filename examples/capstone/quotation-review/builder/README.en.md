@@ -2,9 +2,9 @@
   <a href="./README.md">繁體中文</a> | <a href="./README.zh-Hans.md">简体中文</a> | <strong>English</strong>
 </div>
 
-# Track B | Would a colleague trust your quote comparison?
+# Track C | Would a colleague trust your quote comparison?
 
-On GitHub, open the repository home, select the branch you’re reading and choose **Code → Download ZIP**. Unzip it and find `examples/capstone/quotation-review`. Keep `materials` and `builder` side by side. The Track A kit contains only data.
+On GitHub, open the repository home, select the branch you’re reading and choose **Code → Download ZIP**. Unzip it and find `examples/capstone/quotation-review`. Keep `materials` and `builder` side by side. The kit for Tracks A and B contains only data.
 
 All three editions use the synthetic messages and C's archived product page in `materials/zh-TW`. Q17's original terms were transcribed by hand. A failed page lookup shows `unavailable`. The demo updates four cells for A. You still need to handle history, the weekly report, B's edits and recovery logs. The program has no mailbox, schedule, sending or ordering tools.
 
@@ -153,4 +153,4 @@ python3 test_anthropic.py
 
 </details>
 
-`python test.py` and `python test_anthropic.py` use mock replies to check formats. They cannot establish live model quality. Return to the [project requirements](../../../../CAPSTONE.en.md#track-b-project) or see [Stage 7 approval and recovery](../../../stage-7/06-safe-execution/README.en.md).
+`python test.py` and `python test_anthropic.py` use mock replies to check formats. They cannot establish live model quality. Return to the [project requirements](../../../../CAPSTONE.en.md#track-b-project) or see [C4 approval and recovery](../../../stage-7/06-safe-execution/README.en.md).

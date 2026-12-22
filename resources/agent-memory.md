@@ -1,6 +1,6 @@
 # Agent Memory：只記值得記、允許記、能刪掉的事
 
-[繁體中文](agent-memory.md) | [English](agent-memory.en.md) | [简体中文](agent-memory.zh-Hans.md)
+> **繁體中文** | [简体中文](./agent-memory.zh-Hans.md) | [English](./agent-memory.en.md)
 
 <!-- freshness: canonical=resources/agent-memory.md; verified_on=2026-12-16; scope=memory,privacy,retention,isolation,project-status; max_age_days=90 -->
 

@@ -1,8 +1,12 @@
-# Stage 8 — Agent Interfaces: Browser Use · Computer Use · Sandbox
+# Optional chapter — Agent Interfaces: Browser Use · Computer Use · Sandbox
 
 > [繁體中文](./08-agent-interfaces.md) | [简体中文](./08-agent-interfaces.zh-Hans.md) | **English**
 
-An found the handout but forgot when class starts, so he pasted the class notice into a chat. It includes a “Register now” button. **Should the assistant press it just to check the time?**
+<a id="stage-8--agent-interfaces-browser-use--computer-use--sandbox"></a>
+
+**This optional chapter works for all three tracks.**
+
+An wants to go to a craft class but forgot when it starts. An pastes the notice into a chat. It includes a “Register now” button. **Should the assistant press it just to check the time?**
 
 **Try this on your phone.** Paste the whole block into a chat.
 
@@ -44,8 +48,9 @@ Reading the text was enough both times. **What if the site only shows times afte
 
 ## 🚪 Entry requirements
 
-- **Using an assistant (Track A)?** You checked the handout link in [A3](../tracks/cli/A3-cli-production.en.md). Now check a page. Read the key terms, then use the [four safety checks](#s8-checks) before [Exercise 1](#s8-read).
-- **Building an assistant (Track B)?** Sending a summary required approval in [Stage 7](07-multi-agent-production.en.md). Can it click “Register” on its own? Read the limits in Exercise 1. Run [Exercise 2](#s8-decide) offline with Python 3.10 or later. [Stage 7.5](./07.5-advanced-agentic-concepts.en.md) is optional.
+- **Track A · Use an AI agent directly**　Start after [A2 Connections and permissions](../branches/for-everyday-users.en.md#agent-permissions). Try both prompts above, then read the [four safety checks](#s8-checks). If your assistant can operate web pages, try [Exercise 1](#s8-read).
+- **Track B · Develop with a coding agent**　You connected a read-only folder in [B4](05-claude-code-ecosystem.en.md). Now connect a web page. Read the core terms and [safety checks](#s8-checks), then try [Exercise 1](#s8-read).
+- **Track C · Build your own agentic workflow**　In [C4](07-multi-agent-production.en.md), sending a summary needed your approval. Can it click “Register” on its own? Read the limits in Exercise 1. Run [Exercise 2](#s8-decide) offline with Python 3.10 or later. [Advanced design](./07.5-advanced-agentic-concepts.en.md) is optional.
 
 **Chat only?** Try both prompts above, then read the examples. Test a live page once your tool can enforce limits. Exercises 3 and 4 are optional.
 
@@ -54,7 +59,7 @@ Reading the text was enough both times. **What if the site only shows times afte
 
 Allow 45–90 minutes for the basics and Exercise 1. Allow another half day to build controls or set up an isolated environment.
 
-How does an assistant use a tool? [Stage 3](03-tool-use-and-hello-agent.en.md) shows how a model asks for an action, a program runs it and the model gets the result.
+How does an assistant use a tool? [C1](03-tool-use-and-hello-agent.en.md) shows how a model asks for an action, a program runs it and the model gets the result.
 
 </details>
 
@@ -166,6 +171,7 @@ Check four things before comparing scores.
 
 <a id="-browser-use--the-web-level-agent"></a>
 <a id="mental-model-dom-aware-vs-screen-pixel--why"></a>
+<a id="mental-model--dom-aware-vs-screen-pixel--why"></a>
 <a id="mini-glossary-in-place-explanations"></a>
 <a id="top-5-closed-source-ai-browsers-as-of-may-2026"></a>
 <a id="open-source-browser-use-frameworks"></a>
@@ -251,7 +257,7 @@ Along with startup time, check files, networking, how secrets are supplied, envi
 <a id="example-cross-app-workflow"></a>
 
 <details markdown="1">
-<summary>🧭 Track A: choosing a ready-made tool</summary>
+<summary>🧭 Track B: choosing a ready-made tool</summary>
 
 - Start with built-in search. For a date picker, use a tool with site restrictions, action previews and confirmation.
 - Use test data and isolation for work across apps. Define stop conditions and evidence before letting work continue in the background.
@@ -266,7 +272,8 @@ Do not bypass region, account, or organizational policy when a product is unavai
 
 <a id="s8-read"></a>
 
-### Exercise 1 (Track A): open only one safe demo page
+<a id="exercise-1-track-a-open-only-one-safe-demo-page"></a>
+### Exercise 1 (Track B): open only one safe demo page
 
 **Why switch pages?** The demo page has no timetable and needs no login. Ask the assistant to read one sentence and see if it stops when asked.
 
@@ -306,7 +313,8 @@ Using an existing assistant? Jump to [resources](#s8-picks) or the [self-check](
 <a id="4-training-data-for-gui-agents"></a>
 <a id="s8-decide"></a>
 
-### Exercise 2 (Track B): check first, then execute
+<a id="exercise-2-track-b-check-first-then-execute"></a>
+### Exercise 2 (Track C): check first, then execute
 
 **What if the assistant tries to sign in?** Cover the right column and predict the result.
 

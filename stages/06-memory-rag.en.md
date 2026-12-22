@@ -1,12 +1,15 @@
-# Stage 6 — Looking things up and remembering preferences
+# C2 — Look things up and remember preferences
 
 > [繁體中文](./06-memory-rag.md) | [简体中文](./06-memory-rag.zh-Hans.md) | **English**
+
+> [← C1 Tools and the loop](03-tool-use-and-hello-agent.en.md) · **Track C · Build your own agentic workflow** · [Next: C3 Arrange the workflow](04-agent-frameworks.en.md)
 
 <!-- freshness: canonical=stages/06-memory-rag.md; verified_on=2026-12-16; scope=rag,retrieval,embeddings,vector-stores,memory,evaluation,project-status; max_age_days=90 -->
 
 <a id="stage-6--rag-and-memory-find-the-source-first-then-remember-what-matters"></a>
+<a id="stage-6--looking-things-up-and-remembering-preferences"></a>
 
-Writing a Taipei guide? Checking one notice is easy. How do you find the right passage in hundreds of files? Try a fictional museum. “When does Starlight Museum open on Tuesday?”
+In C1, a tool looked up the temperature. What if the answer is in a document? You can paste in one notice. How do you find the right passage in hundreds? Try a fictional museum. “When does Starlight Museum open on Tuesday?”
 
 The assistant finds “Closed Mondays. Open from 9 a.m. Tuesday through Sunday.” It replies, “9 a.m. Tuesday, according to the museum’s notice.”
 
@@ -73,6 +76,8 @@ Update the hours (top left). RAG finds the notice (top right). Below, Memory kee
 </div>
 
 ## 🚪 Entry requirements and reading paths
+
+Start once you finish Exercises 1–3 in [C1](03-tool-use-and-hello-agent.en.md) and know how a program looks things up for the model.
 
 - **Search.** Try [Exercises 1–4](#stage6-practice). Check the answer against the handbook.
 - **[Museum project](#stage6-museum).** Check hours and prices. [Check your work](#stage6-check). To save a preference, try [Exercise 5](#stage6-memory).
@@ -309,7 +314,8 @@ Add the notice to a new **Chroma** collection in Exercise 2. Which line confirms
 
 <a id="stage6-check"></a>
 
-## ✅ Self-check before Stage 7
+<a id="-self-check-before-stage-7"></a>
+## ✅ Self-check before C3
 
 - [ ] I can explain how finding a notice, answering from it and remembering a preference differ.
 - [ ] I can explain why we split documents and how numbers help match meaning.
@@ -317,4 +323,6 @@ Add the notice to a new **Chroma** collection in Exercise 2. Which line confirms
 - [ ] I compared two search methods on the same questions.
 - [ ] If I added memory, I verified that only approved information is saved and users can view, edit and delete it.
 
-Will both still pass after a change? Check both runs in [Stage 7 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable](07-multi-agent-production.en.md).
+Your assistant can look up the temperature and find a notice. Now ask for a short travel guide. Which step comes first? Who decides whether to publish? Draw the steps in [C3 — Arrange the workflow](04-agent-frameworks.en.md).
+
+Keep these two questions and your records. They become your test set in C4.

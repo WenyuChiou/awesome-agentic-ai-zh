@@ -2,9 +2,9 @@
 
 > [繁體中文](./subagent-cookbook.md) | [简体中文](./subagent-cookbook.zh-Hans.md) | **English**
 
-> 📋 [Stage 5.5](../stages/05-claude-code-ecosystem.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature) introduces subagents. Each of these **15 scenarios** explains which subagent to use and when to skip it, with a prompt you can copy.
+> 📋 [B4, section 5.5](../stages/05-claude-code-ecosystem.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature) introduces subagents. Each of these **15 scenarios** explains which subagent to use and when to skip it, with a prompt you can copy.
 >
-> ⚠️ **New to subagents?** Start with the list and decision table in Stage 5.5 to see what each built-in Claude Code subagent can do.
+> ⚠️ **New to subagents?** Start with the list and decision table in B4, section 5.5, to see what each built-in Claude Code subagent can do.
 
 ---
 
@@ -25,7 +25,7 @@ Each recipe uses the same 4-part structure:
 
 > 💡 **How to actually dispatch a subagent**: in your Claude Code terminal conversation, **type or paste the prompt template directly**. That is all. Claude sees the instruction, automatically uses the **Agent tool** (Claude Code’s internal dispatch mechanism) to find the right subagent, runs it, and returns a short summary to the main session. **No slash command or special syntax is required**.
 >
-> 📌 Not sure which assistant to use? Compare your options in [Stage 5.5 §Common Confusing Concepts Clarified](../stages/05-claude-code-ecosystem.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature). Then pick one of the 15 examples here to try.
+> 📌 Not sure which assistant to use? Compare your options in [B4 5.5 §Common Confusing Concepts Clarified](../stages/05-claude-code-ecosystem.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature). Then pick one of the 15 examples here to try.
 
 ---
 
@@ -51,7 +51,7 @@ suggested fix. Do not edit files.
 
 If you would rather not add a file, ask Claude to use `general-purpose` with the same prompt.
 
-> 📌 The [official list](https://code.claude.com/docs/en/sub-agents) explains each built-in subagent. To decide what is worth handing off, see [Stage 5.5](../stages/05-claude-code-ecosystem.en.md#which-subagents-can-you-dispatch). To match a task with a subagent, use the index at the end of this page.
+> 📌 The [official list](https://code.claude.com/docs/en/sub-agents) explains each built-in subagent. To decide what is worth handing off, see [B4, section 5.5](../stages/05-claude-code-ecosystem.en.md#which-subagents-can-you-dispatch). To match a task with a subagent, use the index at the end of this page.
 
 > 💡 **If the names Claude lists do not match this cookbook**: you may have installed plugins, or your Claude Code version may differ. **When a recipe name does not match, use the closest available subagent**. For example, if you do not have `Explore`, `general-purpose` can still run a search task.
 
@@ -384,7 +384,7 @@ Subagents are not free. Every dispatch **spends tokens and adds latency**. In th
 
 ## Next Steps
 
-- **Understand the full theory** (how subagents differ from skills / MCP, and the 3 multi-agent mechanisms) → [Stage 5.5](../stages/05-claude-code-ecosystem.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature)
+- **Understand the full theory** (how subagents differ from skills / MCP, and the 3 multi-agent mechanisms) → [B4, section 5.5](../stages/05-claude-code-ecosystem.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature)
 - **CLI daily-use playbook** → [`tracks/cli/A3-cli-production.en.md` Playbook 4](../tracks/cli/A3-cli-production.en.md#-playbook-4-dispatching-subagents-for-independent-tasks)
 - **See where subagents fit in the agent paradigm map** → [`resources/agent-paradigms.en.md`](./agent-paradigms.en.md#subagent--spawning-an-agent-inside-an-agent-runtime)
 - **Glossary lookup** → [`resources/glossary.en.md` § 5. Claude Code Ecosystem — Subagent](./glossary.en.md#subagent)

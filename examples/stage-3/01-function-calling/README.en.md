@@ -4,7 +4,7 @@
 
 # Exercise 1: One Tool, One Complete Round Trip
 
-Corresponds to Exercise 1 in [Stage 3 — Tool Use & Your First Agent Loop](../../../stages/03-tool-use-and-hello-agent.en.md).
+Corresponds to Exercise 1 in [C1 — Tool Use & Your First Agent Loop](../../../stages/03-tool-use-and-hello-agent.en.md).
 
 This exercise does one thing: the model says “call `get_weather`,” your Python program validates the arguments, executes the tool, and returns the result to the model. After running it, you will see:
 
@@ -103,4 +103,4 @@ Docs and SDKs checked on `2026-08-27`.
 > 📚 **Want the chapter-length version?** This folder teaches only the smallest first loop. Continue with:
 > - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents): a chapter-based Chinese Agent course; use this exercise as the tool-calling starting point.
 > - [Anthropic Tool Use Cookbook](https://github.com/anthropics/claude-cookbooks/tree/main/tool_use): official notebooks that grow from one tool to multiple tools.
-> - [Stage 3 Curated Projects](../../../stages/03-tool-use-and-hello-agent.en.md#-curated-projects): return to the learning map and choose the next resource.
+> - [C1 Curated Projects](../../../stages/03-tool-use-and-hello-agent.en.md#-curated-projects): return to the learning map and choose the next resource.

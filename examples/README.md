@@ -58,7 +58,7 @@ python test.py
 
 測試通過，代表程式能處理這些固定案例。模型會怎麼回答，還要實際試一次。
 
-**路線 A／B／C** 是你想學什麼。**Path A／B** 是模型在哪裡跑。選 路線 C 自己做工具，也可以用本機 Ollama（Path A）。想比較雲端模型的回答，再用雲端 API（Path B）。
+**路線 A／B／C** 是你想學什麼。**Path A／B** 是模型在哪裡跑。選路線 C 自己做工具，也可以用本機 Ollama（Path A）。想比較雲端模型的回答，再用雲端 API（Path B）。
 
 <div align="center" markdown="1">
 
@@ -112,7 +112,7 @@ python starter_anthropic.py
 | [B4](../stages/05-claude-code-ecosystem.md) | Claude Code 生態與 Skill | `stage-5/`：1 個；其餘是章內練習 |
 | [C2](../stages/06-memory-rag.md) | Embedding、RAG 與 Memory | `stage-6/`：5 個 |
 | [C4](../stages/07-multi-agent-production.md) | **Agent Production Engineering** | `stage-7/`：6 個；核心順序是 Eval → Observability → Safe Execution → Deploy |
-| [B1–B5](../tracks/cli/A1-cli-intro.md) | CLI 工作流 | 章內練習；沒有 `examples/track-a/` |
+| [B1–B5](../tracks/cli/A1-cli-intro.md) | CLI 工作流 | 章內練習，用同一份[買菜清單](shopping-list/shopping-list.zip) |
 
 </div>
 

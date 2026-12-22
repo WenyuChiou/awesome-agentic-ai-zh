@@ -6,7 +6,7 @@
 
 > 你问台北多少度，模型却没查天气就回答了？先按下方步骤安装助教，再到 Claude Code 输入 `/tool-calling-tutor`，告诉它你看到了什么。
 
-对应 [Stage 3 — 工具使用与第一个 Agent Loop](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md)，也可以在 [Stage 5](../../../stages/05-claude-code-ecosystem.zh-Hans.md) 的 5.3 节学怎么写自己的 Skill。
+对应 [C1 — 工具使用与第一个 Agent Loop](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md)，也可以在 [B4](../../../stages/05-claude-code-ecosystem.zh-Hans.md) 的 5.3 节学怎么写自己的 Skill。
 
 ## 为什么这个 skill 存在
 
@@ -117,7 +117,7 @@ python examples/stage-5/tool-calling-tutor/evals/check_evals.py
 
 ## 跟其他资源的关系
 
-1. 在 [Stage 3 的天气示例](../../stage-3/01-function-calling/README.zh-Hans.md)选择本机路线，运行 `python starter.py`。
+1. 在 [C1 的天气范例](../../stage-3/01-function-calling/README.zh-Hans.md)选本机路线，执行 `python starter.py`。
 2. 如果看到 `Expected exactly one tool call; received 0.`，说明模型没有请程序查天气。安装助教后，在 Claude Code 输入 `/tool-calling-tutor`，贴上这行消息，问：“我该先检查哪里？”
 3. 按建议改一处，再运行 `python starter.py`。看到 `Stage 3 Exercise 1 Ollama check passed`，就表示这次成功了。
 
@@ -127,16 +127,16 @@ python examples/stage-5/tool-calling-tutor/evals/check_evals.py
 
 | 情境 | 路 |
 |---|---|
-| LangChain / LangGraph / CrewAI / Pydantic AI | Stage 4 |
+| LangChain / LangGraph / CrewAI / Pydantic AI | C3 |
 | 写 MCP server / client | `resources/cookbook.zh-Hans.md` 2 |
-| Production observability / cost tracking | Stage 7 |
+| Production observability / cost tracking | C4 |
 | 一般 prompt engineering | Stage 2 |
 
 ## 延伸
 
 - **改 trigger phrases**：在 SKILL.md frontmatter `description` 加你自己常用的触发句
 - **加你的 case 到 references/**：debug-flowchart 里开新 Section、把你碰到的 weird case 记下来
-- **fork 成你的版本**：这个 skill 设计就是 Stage 5 5.3 的 meta-example、欢迎 fork
+- **fork 成你的版本**：这个 skill 设计就是 B4 5.3 的 meta-example、欢迎 fork
 
 <details markdown="1">
 <summary>当前来源</summary>

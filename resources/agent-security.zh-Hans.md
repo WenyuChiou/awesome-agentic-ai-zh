@@ -1,6 +1,6 @@
 # Agent 安全入门：重要动作先问人
 
-[繁體中文](agent-security.md) | [English](agent-security.en.md) | [简体中文](agent-security.zh-Hans.md)
+> [繁體中文](./agent-security.md) | **简体中文** | [English](./agent-security.en.md)
 
 假设 AI 帮你找三份资料、写一份摘要。它可以读资料和写草稿。要把摘要发出去，先让你看过并同意。
 
@@ -18,11 +18,11 @@
 
 ## 🧭 跟着同一个例子走
 
-1. [Stage 4：设计工具权限](../stages/04-agent-frameworks.zh-Hans.md)。让 AI 读指定资料，发布前由程序停下来等你。
-2. [Stage 5：接工具前先检查](../stages/05-claude-code-ecosystem.zh-Hans.md)。<strong>MCP（Model Context Protocol）</strong> 像工具的插座，<strong>Skill</strong> 像操作卡。接上别人的工具或放进别人的操作卡前，先查它会用到什么数据和命令。
-3. [Stage 7：动手验证](../stages/07-multi-agent-production.zh-Hans.md)。运行核心练习 3，看到 `8/8 passed` 就表示离线测试通过。想知道模拟发布了几次，可以照着[手动步骤](../examples/stage-7/06-safe-execution/README.zh-Hans.md)核对纪录。两种做法都不需要模型或密钥。
+1. [C3：设计工具权限](../stages/04-agent-frameworks.zh-Hans.md)。让 AI 读指定资料，发布前由程序停下来等你。
+2. [B4：接工具前先检查](../stages/05-claude-code-ecosystem.zh-Hans.md)。<strong>MCP（Model Context Protocol）</strong> 像工具的插座，<strong>Skill</strong> 像操作卡。接上别人的工具或放进别人的操作卡前，先查它会用到什么资料和指令。
+3. [C4：动手验证](../stages/07-multi-agent-production.zh-Hans.md)。执行核心练习 3，看到 `8/8 passed` 就表示离线测试通过。想知道模拟发布了几次，可以照着[手动步骤](../examples/stage-7/06-safe-execution/README.zh-Hans.md)核对纪录。两种做法都不需要模型或密钥。
 
-**关键习惯**：网页、文档和工具返回的内容都当作数据。要执行什么，仍由程序依权限和批准结果决定。参考 [Stage 8：提示注入](../stages/08-agent-interfaces.zh-Hans.md)。
+**关键习惯**：网页、文件和工具传回的内容都当成资料。要执行什么，仍由程序依权限和批准结果决定。参考 [选修章：提示注入](../stages/08-agent-interfaces.zh-Hans.md)。
 
 ## 📚 建议阅读
 

@@ -16,7 +16,7 @@ Already familiar with Python, Git, the terminal and how to protect an **API Key*
 - Understand why an **API Key** is like a password and where it must not be placed.
 - Use `uv` to prepare Python 3.12 without first learning a pile of package-management details.
 - Copy a Python program and actually receive a model response.
-- Know when to go to Stage 1 and when to go to Stage 5.
+- Know when to go to Stage 1 and when to go to B4.
 
 <details markdown="1">
 <summary>View time, device, and prerequisites</summary>
@@ -153,7 +153,12 @@ The table below lists only current official entry points. Click the official pag
 
 Local inference has no provider model API bill, but you remain responsible for hardware, electricity, download time, device security, files, and logs. For the complete path, see the [Cookbook local LLM walkthrough](cookbook.en.md#6-local-llm--cli-agent-quick-walkthrough).
 
-This repo currently uses these practice tags: `gemma4:e4b` for Stages 1–2, `qwen2.5:3b` for Tool Use／ReAct in Stages 3–6, and `qwen3.5:4b` for Eval／Observability／Streaming／Deploy in Stage 7. These are curriculum defaults, not a universal model ranking.
+**Want to be sure your data stays on your own computer?** Try reading these two notes first.
+
+- Ollama also offers [cloud models](https://docs.ollama.com/cloud). To use only local models, follow the [FAQ](https://docs.ollama.com/faq) and set `disable_ollama_cloud` or `OLLAMA_NO_CLOUD=1`.
+- Once you’ve downloaded a model, LM Studio can [work offline](https://lmstudio.ai/docs/app/offline). To see which features connect to the internet, read the [privacy page](https://lmstudio.ai/app-privacy).
+
+This repo currently uses these practice tags: `gemma4:e4b` for Stages 1–2, `qwen2.5:3b` for Tool Use／ReAct in B4 and C1–C3, and `qwen3.5:4b` for Eval／Observability／Streaming／Deploy in C4. These are curriculum defaults, not a universal model ranking.
 
 </details>
 
@@ -185,7 +190,7 @@ uv python install 3.12
 uv run --python 3.12 python --version
 ```
 
-When you see `Python 3.12`, skip to C for `hello-claude.py`. For Stage 3, set up the virtual environment below.
+When you see `Python 3.12`, skip to C for `hello-claude.py`. For the C1 exercises, set up the virtual environment below.
 
 <details markdown="1">
 <summary>View operating-system alternatives if installation fails</summary>
@@ -199,7 +204,8 @@ Already having Python 3.10–3.14 is fine; `uv` will find an available Python. T
 
 </details>
 
-### Stage 3
+<a id="stage-3"></a>
+### C1
 
 Open a terminal in the project root (the folder with `examples/stage-3`). If `.venv` is missing, create it with `pip` included. This virtual environment keeps packages local to the project.
 
@@ -215,7 +221,7 @@ In each new terminal, activate the environment from the project root.
 
 If PowerShell blocks the script, open Command Prompt (cmd) in the project root and run the last line above.
 
-Run `python -m pip --version` in the same window. Look for `.venv` in the path and `python 3.12`. Keep using this window for [Stage 3](../stages/03-tool-use-and-hello-agent.en.md).
+Run `python -m pip --version` in the same window. Look for `.venv` in the path and `python 3.12`. Keep using this window for [C1](../stages/03-tool-use-and-hello-agent.en.md).
 
 <a id="c--run-your-first-hello-claudepy-about-5-minutes"></a>
 
@@ -305,7 +311,7 @@ If a key has appeared in Git, chat, a screenshot, or a public log, deleting the 
 
 ## 🛠 D — Open Claude Code for the First Time
 
-This is the entry point for Stage 5, not a requirement for completing the API quick start. Claude Code now prefers the native installer; you do not need to install Node.js first.
+This is the entry point for B4, not a requirement for completing the API quick start. Claude Code now prefers the native installer; you do not need to install Node.js first.
 
 macOS, Linux, or WSL:
 
@@ -353,7 +359,7 @@ This is a small learning project.
 
 ## 🛠 E — Create Your First Skill
 
-This is an extension for Stage 5.3. A **Skill** is a reusable folder with a name, description, and operating instructions; it does not automatically become a security permission.
+This is an extension for B4 5.3. A **Skill** is a reusable folder with a name, description, and operating instructions; it does not automatically become a security permission.
 
 First action: create `.claude/skills/hello-skill/SKILL.md`.
 
@@ -375,7 +381,7 @@ When the user asks for a greeting:
 
 Open `claude` in that project and enter “Please say hello.” Seeing both languages, with no extra actions, means you are done.
 
-For fuller responsibility boundaries, see [Stage 5.3 — Skills](../stages/05-claude-code-ecosystem.en.md#53--skills-on-demand-procedure-cards); for more examples, see the [Cookbook](cookbook.en.md).
+For fuller responsibility boundaries, see [B4 5.3 — Skills](../stages/05-claude-code-ecosystem.en.md#53--skills-on-demand-procedure-cards); for more examples, see the [Cookbook](cookbook.en.md).
 
 </details>
 
@@ -401,8 +407,8 @@ Also confirm:
 |:---|:---|
 | Understand models, Tokens, Context Windows, and APIs | [Stage 1 — LLM Basics](../stages/01-llm-basics.en.md) |
 | Learn Prompt directly | [Stage 2 — Prompt Engineering](../stages/02-prompt-engineering.en.md) |
-| Work with a CLI Agent | [Track A1 — CLI Basics](../tracks/cli/A1-cli-intro.en.md) |
-| Understand Claude Code, MCP, Skills, Plugins, and Subagents | [Stage 5 — Claude Code Ecosystem](../stages/05-claude-code-ecosystem.en.md) |
+| Work with a CLI Agent | [B1 — CLI Basics](../tracks/cli/A1-cli-intro.en.md) |
+| Understand Claude Code, MCP, Skills, Plugins, and Subagents | [B4 — Claude Code Ecosystem](../stages/05-claude-code-ecosystem.en.md) |
 | Use local models | [Cookbook: local LLM walkthrough](cookbook.en.md#6-local-llm--cli-agent-quick-walkthrough) |
 | Still cannot distinguish OpenRouter, Ollama, OpenCode, or Pi | [Glossary: distinguish five tool identities](glossary.en.md#-separate-five-tool-identities-first) |
 

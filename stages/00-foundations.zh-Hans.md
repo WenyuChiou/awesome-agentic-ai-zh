@@ -1,6 +1,6 @@
 # Stage 0 — 认识 AI 智能体
 
-> [繁體中文](./00-foundations.md) | [English](./00-foundations.en.md) | **简体中文**
+> [繁體中文](./00-foundations.md) | **简体中文** | [English](./00-foundations.en.md)
 
 <a id="stage-0--基础准备foundations"></a>
 
@@ -55,6 +55,8 @@
 2. 再查另一家博物馆。当天开放，但要买票。
 3. 列出票价，问你愿不愿意花这笔钱。
 
+做一步、看结果，再决定下一步。这样一圈一圈做下去，叫 **代理人循环（Agent Loop）**。
+
 **查票价不等于买票。** 即使有购票权限，助手也要先问你同不同意。
 
 <a id="-核心名词"></a>
@@ -84,7 +86,7 @@
 
 模型建议查开馆时间。系统先检查权限，用浏览器查公告，再把结果交回模型。看到“闭馆”，模型就能提议再查别家。
 
-安排这些步骤的程序和规则，合起来叫 **智能体执行架构（Agent Harness）**。
+安排这些步骤的程序和规则，合起来叫 **代理人执行架构（Agent Harness）**。只在对话里说“先问我”不够，权限要在设置里关。
 
 **AI Agent ≈ 模型 + Harness**
 
@@ -93,13 +95,13 @@
 <thead><tr><th scope="col">谁负责？</th><th scope="col">这一步做什么？</th></tr></thead>
 <tbody>
 <tr><td><img class="course-symbol" src="../resources/ui/course/model.webp" width="32" height="32" alt=""> <strong>模型</strong></td><td>提议查开馆时间 <a href="01-llm-basics.zh-Hans.md" target="_self">Stage 1</a></td></tr>
-<tr><td><img class="course-symbol" src="../resources/ui/course/tools.webp" width="32" height="32" alt=""> <strong>Harness · 工具</strong></td><td>用浏览器查公告 <a href="03-tool-use-and-hello-agent.zh-Hans.md" target="_self">Stage 3</a></td></tr>
-<tr><td><img class="course-symbol" src="../resources/ui/course/check.webp" width="32" height="32" alt=""> <strong>Harness · 确认</strong></td><td>买票前等你同意 <a href="07-multi-agent-production.zh-Hans.md#agent-harness" target="_self">Stage 7</a></td></tr>
+<tr><td><img class="course-symbol" src="../resources/ui/course/tools.webp" width="32" height="32" alt=""> <strong>Harness · 工具</strong></td><td>用浏览器查公告 <a href="tools-and-skills.zh-Hans.md" target="_self">Stage 3</a></td></tr>
+<tr><td><img class="course-symbol" src="../resources/ui/course/check.webp" width="32" height="32" alt=""> <strong>Harness · 确认</strong></td><td>买票前等你同意 <a href="tools-and-skills.zh-Hans.md#tool-or-ask" target="_self">Stage 3</a></td></tr>
 </tbody>
 </table>
 </div>
 
-想让它记住偏好？看 <a href="06-memory-rag.zh-Hans.md" target="_self">Stage 6 的记忆</a>。
+想让它记住偏好？看 <a href="tools-and-skills.zh-Hans.md#remember-and-forget" target="_self">Stage 3 的记忆练习</a>。
 
 ### 要让助手读取我的文件吗？
 

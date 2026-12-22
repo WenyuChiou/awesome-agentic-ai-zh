@@ -4,7 +4,7 @@
 
 # 练习 2：Vector DB 与两种搜索
 
-← 回到 [Stage 6 — Memory & RAG](../../../stages/06-memory-rag.zh-Hans.md#练习-2vector-db)
+← 回到 [C2 — Memory & RAG](../../../stages/06-memory-rag.zh-Hans.md#练习-2vector-db)
 
 用不同的字问同一个问题，还能找到同一份文档吗？把文档和代表它们的向量存进**向量数据库（Vector DB）**，再试着用意思相近的问题搜索。
 
@@ -53,7 +53,7 @@ python starter_anthropic.py
 
 </details>
 
-**Stage 06 总预算**：五个 Path A 全部跑完，API 费用仍是 **$0**（不含下载、磁盘与电费）。选跑云端 Path 时，费用依 embedding／输入／输出 token 实际用量计算；先设小额账户上限，成功跑一次就停。
+**C2 总预算**：五个 Path A 全部跑完，API 费用仍是 **$0**（不含下载、磁碟与电费）。选跑云端 Path 时，费用依 embedding／输入／输出 token 实际用量计算；先设小额帐户上限，成功跑一次就停。
 
 ```powershell
 python test.py
@@ -71,7 +71,7 @@ python test_anthropic.py
 | 要简单、快速 | 很适合 | 要先做 embedding |
 | 实际 RAG | 常和 BM25 搭配 | 常和 keyword 结果合并 |
 
-把 keyword 与 vector 结果合并，叫做 **hybrid search（混合搜索）**。这份练习先把两者分开，让差别看得清楚；Stage 6 主章再连到 Qdrant 与 Weaviate 的正式 hybrid search 文档。
+把 keyword 与 vector 结果合并，叫做 **hybrid search（混合搜索）**。这份练习先把两者分开，让差别看得清楚；C2 主章再连到 Qdrant 与 Weaviate 的正式 hybrid search 文件。
 
 ## Chroma 的两种存储方式
 
@@ -104,7 +104,7 @@ results = semantic_query(collection, "where to drink coffee", top_k=3)
 - 创建与查询必须使用相同 embedding function。
 - `top_k` 太大会带回噪声；先用真实问题测 `3`、`5`、`10`。
 - 需要磁盘保存时，把 `build_collection(path="./chroma_db")` 传入清楚的文件夹。
-- 需要真正的 BM25 + vector hybrid search 时，参考 Stage 6 的 Qdrant 或 Weaviate 路径。
+- 需要真正的 BM25 + vector hybrid search 时，参考 C2 的 Qdrant 或 Weaviate 路径。
 
 </details>
 

@@ -24,8 +24,8 @@ SOURCE_COMMIT = "46f80af72075f8eb9d2344879385a0792fe63800"
 SVG_NS = "{http://www.w3.org/2000/svg}"
 LOCALES = {
     "zh-TW": dict(suffix="", title="AI Agent 學習路徑", desc="先讀共用基礎 Stage 0–3：認識 Agent、語言模型、提示詞、工具與技能。再選一條路線。路線 A 用手機或網頁直接用助手，A1 到 A4 是交代事情、連接與權限、做成 Skill、串成流程。路線 B 用 Coding agent 開發，B1 到 B4 是改檔案、改程式、存規則、接工具。路線 C 自己建一套 Agentic Workflow，C1 到 C3 是工具與迴圈、記憶與 RAG、排流程。B 和 C 接著走同一段路：設邊界、調 Harness、跑 Loop。之後 B5 跑流程，C4 上線。三條路線最後匯集到共用選修：操作網頁、結業專題。也可直接選角色。"),
-    "en": dict(suffix=".en", title="AI Agent Learning Paths", desc="Start with the shared Stages 0–2, then pick a track. Track A uses an agent on your phone or the web in four stops: hand off a task, set access, save a habit, schedule and stop. Track B edits files with a coding agent: B1, B2, Stage 5, B3. Track C builds your own agentic workflow: 3, 4, 6, 7, with 7.5 optional. Stage 8 is optional on every track. You can also start by role."),
-    "zh-Hans": dict(suffix=".zh-Hans", title="AI Agent 学习路径", desc="先读共用基础 Stage 0–2，再选一条路线。路线 A 用手机或网页直接用助手，四站是交代事情、管好权限、记住习惯、定时与停止。路线 B 用 Coding agent 改文件，顺序是 B1、B2、Stage 5、B3。路线 C 自己建一套 Agentic Workflow，顺序是 3、4、6、7，7.5 选修。三条路线都可以选修 Stage 8。也可直接选角色。"),
+    "en": dict(suffix=".en", title="AI Agent Learning Paths", desc="Start with the shared Stages 0–3: agents, language models, prompts, tools and skills. Then pick a track. Track A uses an agent on your phone or the web, from A1 to A4: hand over a task, connections and permissions, make a Skill, build a workflow. Track B develops with a coding agent, from B1 to B4: edit a file, edit code, save rules, connect a tool. Track C builds your own agentic workflow, from C1 to C3: tools and the loop, memory and RAG, arrange the workflow. B and C then share one stretch: set boundaries, tune the harness, run the loop. After that, B5 runs the full flow and C4 goes live. All three tracks end at the shared optional stops: operate web pages and the capstone. You can also start by role."),
+    "zh-Hans": dict(suffix=".zh-Hans", title="AI Agent 学习路径", desc="先读共用基础 Stage 0–3：认识 Agent、语言模型、提示词、工具与技能。再选一条路线。路线 A 用手机或网页直接用助手，A1 到 A4 是交代事情、连接与权限、做成 Skill、串成流程。路线 B 用 Coding agent 开发，B1 到 B4 是改文件、改程序、存规则、接工具。路线 C 自己建一套 Agentic Workflow，C1 到 C3 是工具与循环、记忆与 RAG、排流程。B 和 C 接着走同一段路：设边界、调 Harness、跑 Loop。之后 B5 跑流程，C4 上线。三条路线最后汇集到共用选修：操作网页、结业专题。也可直接选角色。"),
 }
 COLORS = {"common": "#626b79", "a": "#0668ff", "b": "#00965a", "c": "#ff8500", "hub": "#5820bd"}
 # B and C walk the same stretch in the middle: limits, the harness and the loop.
@@ -65,19 +65,19 @@ ROLE_DROP, STRIP_DROP = 43, 70
 # Both big nodes are circles (x, y, width, height, radius). The shared stages are
 # the start of every route, and the hub meets the original role lines on its right.
 # strip: the part that is redrawn. wrench: centre-aligned square crop.
-def place(*, paper, right, wrench, subtitle, strip):
+def place(*, paper, right, wrench, subtitle, strip, top=738):
     x, y, size = wrench
     return dict(paper=paper, base=(22, 368, 264, 264, 132), hub=(right - 216, 392, 216, 216, 108),
-        wrench=(x, y + STRIP_DROP, size), subtitle=subtitle, strip=(36, 738 + STRIP_DROP, strip - 38, 158))
+        wrench=(x, y + STRIP_DROP, size), subtitle=subtitle, strip=(36, top + STRIP_DROP, strip - 38, 896 - top))
 
 
 PLACES = {
     "zh-TW": place(paper="#fefefe", right=1334, wrench=(454, 766, 98), strip=1155,
         subtitle=dict(x=135.5, y=236, size=33, replace=1, clear=(133, 204, 36, 38))),
-    "zh-Hans": place(paper="#fefefe", right=1361, wrench=(475, 773, 92), strip=1155,
+    "zh-Hans": place(paper="#fefefe", right=1361, wrench=(475, 773, 92), strip=1155, top=746,
         subtitle=dict(x=131.5, y=242, size=33, replace=1, clear=(129, 210, 36, 38))),
     "en": place(paper="#fdfdfc", right=1348, wrench=(488, 761, 101), strip=1155,
-        subtitle=dict(x=118, y=244, size=30, replace=0, clear=(116, 214, 392, 40))),
+        subtitle=dict(x=118, y=243, size=28, replace=0, clear=(116, 214, 392, 40))),
 }
 
 
@@ -202,8 +202,8 @@ BADGE = 45  # Radius of the round route icons in the strip.
 ART_QUALITY = 92
 ART_HASHES = {
     "zh-TW": "c21dfbb05079d3f23a8136c6220f636b69f15be7c7b66f80f50c3f95f9ac8d6a",
-    "en": "",
-    "zh-Hans": "",
+    "en": "869eb4e95996b27f84e2f86ac03634bfc68b552d332d24bd37aabe8a3524e62b",
+    "zh-Hans": "67dd7c0cee488fd806a2916364e887aa8d499f05a774d8893bdaeca7b8d19b18",
 }
 
 

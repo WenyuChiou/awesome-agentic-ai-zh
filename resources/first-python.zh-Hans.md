@@ -1,6 +1,6 @@
 # 第一次用 Python 查询 GitHub 的公开数据
 
-> [繁體中文](./first-python.md) | [English](./first-python.en.md) | **简体中文**
+> [繁體中文](./first-python.md) | **简体中文** | [English](./first-python.en.md)
 
 <a id="developer-tools"></a>
 
@@ -262,4 +262,4 @@ Token 就像程序使用的临时钥匙。拿到它的人可能以你的身份�
 
 ## 下一步
 
-想和别人一起改文档？看[怎么把修改放上 GitHub](github-guide.zh-Hans.md#share-changes)。准备好写助手时，到 [Stage 3](../stages/03-tool-use-and-hello-agent.zh-Hans.md) 试着写一个天气工具。也可以[回到 Stage 0](../stages/00-foundations.zh-Hans.md)。
+想和别人一起改文件？看[怎么把修改放上 GitHub](github-guide.zh-Hans.md#share-changes)。准备好写助手时，到 [C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md) 试着写一个天气工具。也可以[回到 Stage 0](../stages/00-foundations.zh-Hans.md)。

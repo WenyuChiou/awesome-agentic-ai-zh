@@ -1,8 +1,8 @@
 # B1 — 請助手改一行，改錯了怎麼還原？
 
-<a id="a1--選一個-cli-agent安全地完成第一個小任務"></a>
-
 > **繁體中文** | [简体中文](./A1-cli-intro.zh-Hans.md) | [English](./A1-cli-intro.en.md)
+
+<a id="a1--選一個-cli-agent安全地完成第一個小任務"></a>
 
 > [← 回主路線 README](../../README.md) · **路線 B · 用 Coding agent 開發** · [下一站：B2](code-and-test.md)
 

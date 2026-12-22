@@ -126,4 +126,4 @@ Add `call_ollama` to the caller list in `compare()` to see a four-provider compa
 
 - **Cost comparison** → wire in the PRICING dict from [the Stage 1 pricing exercise](../../../stages/01-llm-basics.en.md) and print a dollar-cost column
 - **Run the same prompt N times and average** → add a for-loop inside `compare()` and look at the latency stdev
-- **Add a quality eval** → bring in a fourth LLM as a judge and score each reply (Stage 7 Exercise 2 covers this)
+- **Add a quality eval** → bring in a fourth LLM as a judge and score each reply (C4 Exercise 2 covers this)

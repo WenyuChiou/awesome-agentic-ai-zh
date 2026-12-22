@@ -6,7 +6,7 @@
 
 > You ask for the temperature in Taipei, but the model answers without checking the weather. Follow the steps below to install the tutor. Then type `/tool-calling-tutor` in Claude Code and describe what you saw.
 
-Use this with [Stage 3 — Tool Use & Your First Agent Loop](../../../stages/03-tool-use-and-hello-agent.en.md). To write your own Skill, see section 5.3 in [Stage 5](../../../stages/05-claude-code-ecosystem.en.md).
+Use this with [C1 — Tool Use & Your First Agent Loop](../../../stages/03-tool-use-and-hello-agent.en.md). To write your own Skill, see section 5.3 in [B4](../../../stages/05-claude-code-ecosystem.en.md).
 
 ## Why this skill exists
 
@@ -117,7 +117,7 @@ If you see `PASS: 5/5`, all five cases describe the expected behavior and the re
 
 ## Relationship to other resources
 
-1. Open the [Stage 3 weather example](../../stage-3/01-function-calling/README.en.md), choose the local path, and run `python starter.py`.
+1. Open the [C1 weather example](../../stage-3/01-function-calling/README.en.md), choose the local path, and run `python starter.py`.
 2. If you see `Expected exactly one tool call; received 0.`, the model didn’t ask the program to check the weather. After installing the tutor, type `/tool-calling-tutor` in Claude Code, paste the message, and ask, “What should I check first?”
 3. Make one change and run `python starter.py` again. Look for `Stage 3 Exercise 1 Ollama check passed` to confirm it worked.
 
@@ -127,16 +127,16 @@ To check what data a tool can accept, use the [schema design cheat sheet](../../
 
 | Situation | Route to |
 |---|---|
-| LangChain / LangGraph / CrewAI / Pydantic AI | Stage 4 |
+| LangChain / LangGraph / CrewAI / Pydantic AI | C3 |
 | Building MCP server / client | `resources/cookbook.en.md` 2 |
-| Production observability / cost tracking | Stage 7 |
+| Production observability / cost tracking | C4 |
 | General prompt engineering | Stage 2 |
 
 ## Extensions
 
 - **Customize trigger phrases**: add your own catch phrases to SKILL.md frontmatter `description`
 - **Add your cases to references/**: open new sections in debug-flowchart for weird cases you've hit
-- **Fork it**: this skill is designed as a Stage 5 5.3 meta-example — forking welcome
+- **Fork it**: this skill is designed as the meta-example for B4, section 5.3 — forking welcome
 
 <details markdown="1">
 <summary>Current sources</summary>

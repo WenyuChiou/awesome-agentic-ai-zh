@@ -1,333 +1,260 @@
-# A2 — Do I have to repeat the rule for every notice?
-
-<a id="a2--make-cli-agents-follow-the-same-method-every-time"></a>
+# B3 — Do you have to say it again every time?
 
 > [繁體中文](./A2-cli-workflow.md) | [简体中文](./A2-cli-workflow.zh-Hans.md) | **English**
 
-> [← A1 Edit one line and undo it](A1-cli-intro.en.md) · **Track A · Use an existing assistant** Stop 2 · [Next: Stage 5 Track A core](../../stages/05-claude-code-ecosystem.en.md#-entry-requirements-and-reading-paths)
+<a id="a2--make-cli-agents-follow-the-same-method-every-time"></a>
+<a id="a2--do-i-have-to-repeat-the-rule-for-every-notice"></a>
 
-<!-- freshness: canonical=tracks/cli/A2-cli-workflow.md; verified_on=2026-12-18; scope=cli-tools,skills,permissions,maintenance; max_age_days=90 -->
+> [← B2 Change code](code-and-test.en.md) · **Track B · Develop with a coding agent** · [Next: B4 Connect a tool](../../stages/05-claude-code-ecosystem.en.md)
 
-An’s poster draft is due by Friday. The presentation is on Saturday at 2 p.m. How do you keep that time off the deadline line?
+In B2, you told the assistant “don’t change the test file” and “run the tests when you finish.” Open a new chat tomorrow, and it has forgotten.
 
-[Use one rule for two notices](#cli-5) on your phone. Already saving rules? [Check a handout link](#cli-6).
+At this stop, you **save those words in the project**. Rules you always use go in one file. Steps you only use now and then go in another. After that, a short “make it dinner for three tonight” is enough.
 
 ## 📌 Learning Goals
 
-- Decide what to ask once and what to save.
-- Check for invented times.
-- Apply one rule to two notices and see which time changes.
-- If you use a terminal, find out why a handout link won’t open.
+- Tell which instructions you say once and which are worth saving.
+- Save a rules file, and check that the assistant still knows the rules in a new chat.
+- Turn “check before sharing” into a Skill that comes out only when you need it.
+- Keep the same way of working when you switch to another assistant.
+
+## 🚪 Entry Conditions
+
+You finished [B2](code-and-test.en.md). All four test questions in `shopping-list` are green, and you have saved your work with Git.
 
 <details markdown="1">
-<summary>Time, setup and cost</summary>
+<summary>How long does it take? Does it cost anything?</summary>
 
-Try the notices first. Check the handout later. Saving a text file uses no model credits. Each request may use credits, and a single chat can call the model several times. Check your plan, set a limit for the chapter and stop when you reach it.
+About 45 minutes. Saving files is free. When you ask the assistant to do the work, it counts toward your plan’s usage. Stop when you run out.
 
-New to Git? See the first step of the [handout exercise](#cli-6).
 </details>
 
 ## 🧩 Three Core Terms First
 
-- **One-off prompt (single-task prompt)** A request like “Just handle the poster notice this time” applies once.
-- **Project instructions (project rules)** Save directions you want followed every time in this project, such as “Give the deadline and event separate lines.”
-- **Skill (reusable instruction card)** Like a recipe, it’s there when needed. A **workflow** is a sequence of steps, such as finding links, checking files and listing problems.
+- **One-off prompt:** Only for the task in front of you, such as “make it dinner for three tonight.”
+- **Project instructions:** A file the assistant reads every time before it starts work, such as “run the tests after every change.”
+- **Skill:** Like a recipe card. You keep it put away and follow it only when you need it, such as “check before sharing.”
+
+**How do you sort them?** If it applies every time, put it in the rules. If it has several steps and you only use it now and then, make it a Skill. If you need it only today, just say it.
 
 ## 📚 Required Reading
 
-Using chat? See [Stage 2 on making a clear request](../../stages/02-prompt-engineering.en.md). To save files, pick your tool below. A **command-line interface (CLI)** lets you type commands in a terminal.
+Just read the line for your assistant. First look for “where does the file go?”
 
-1. **Where do the rules go?** [Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md), [Claude Code](https://code.claude.com/docs/en/memory), [Gemini CLI](https://geminicli.com/docs/cli/gemini-md/), [OpenCode](https://opencode.ai/docs/instructions/).
-2. **How do I enable a Skill?** [Codex](https://learn.chatgpt.com/docs/build-skills), [Claude Code](https://code.claude.com/docs/en/skills), [Gemini CLI](https://geminicli.com/docs/cli/using-agent-skills/), [OpenCode](https://opencode.ai/docs/skills/).
-
-<details markdown="1">
-<summary>File names and locations for all four tools</summary>
-
-<table align="center">
-<thead>
-<tr><th scope="col">Tool</th><th scope="col">Project instructions</th><th scope="col">Project Skill</th><th scope="col">What to note</th></tr>
-</thead>
-<tbody>
-<tr><th scope="row">Codex</th><td><code>AGENTS.md</code></td><td><code>.agents/skills/&lt;name&gt;/SKILL.md</code></td><td>Subfolders can have their own rules</td></tr>
-<tr><th scope="row">Claude Code</th><td><code>CLAUDE.md</code></td><td><code>.claude/skills/&lt;name&gt;/SKILL.md</code></td><td>Older projects may have <code>.claude/commands/</code>. Use a Skill here.</td></tr>
-<tr><th scope="row">Gemini CLI</th><td><code>GEMINI.md</code></td><td><code>.agents/skills/&lt;name&gt;/SKILL.md</code> or <code>.gemini/skills/…</code></td><td>Check what you approve on activation</td></tr>
-<tr><th scope="row">OpenCode</th><td><code>AGENTS.md</code> has priority; without it, use <code>CLAUDE.md</code></td><td><code>.opencode/skills/…</code>, <code>.agents/skills/…</code>, or <code>.claude/skills/…</code></td><td>Check which actions are allowed</td></tr>
-</tbody>
-</table>
-
-Replace `<name>` with the Skill's name. If you already have access to Gemini CLI, you can keep using it. Check [A1](A1-cli-intro.en.md) for personal account requirements.
-</details>
+- **Claude Code:** [Rules](https://code.claude.com/docs/en/memory), [Skills](https://code.claude.com/docs/en/skills)
+- **Codex:** [Rules](https://learn.chatgpt.com/docs/agent-configuration/agents-md), [Skills](https://learn.chatgpt.com/docs/build-skills)
+- **Cursor:** [Rules](https://cursor.com/docs/rules), [Skills](https://cursor.com/docs/skills)
+- **GitHub Copilot:** [Rules in VS Code](https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference), [rules in Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions)
+- **OpenCode:** [Rules](https://opencode.ai/docs/instructions/), [Skills](https://opencode.ai/docs/skills/)
+- **Google:** [Antigravity CLI](https://antigravity.google/docs/customization-discovery/), [Gemini CLI](https://geminicli.com/docs/cli/gemini-md/)
 
 ## 🛠 Hands-on Exercises
 
 <a id="cli-5"></a>
 <a id="hands-on-exercise-cli-5-make-a-minimal-project-rules-card"></a>
 <a id="cli-5-try-one-rule-on-two-notices"></a>
-### CLI-5: Two notices
+<a id="cli-5-two-notices"></a>
+### Exercise 1: Save the rules, then try a new chat
 
-**① Save this instruction.** For a chat app, keep it in your notes. Start a fresh chat each time and paste it along with one notice. Leave your inbox disconnected.
+**① See which file name your assistant reads.**
 
-```text
-Draft a notice.
-Write two lines:
-1. Deadline
-2. Event
-Keep dates and times
-as given.
-No time listed?
-Add “Time unknown.”
-Check each date
-and time against
-the original.
-Reply here only.
-Don’t send anything.
-```
+<div class="reader-table-picker" align="center" markdown="1">
 
-<details markdown="1">
-<summary>How can a terminal assistant read the rule on its own?</summary>
+| Assistant | Rules file | Skill folder (for Exercise 2) |
+|:---|:---|:---|
+| Claude Code | `CLAUDE.md` | `.claude/skills/` |
+| Codex | `AGENTS.md` | `.agents/skills/` |
+| Cursor | `AGENTS.md` | `.agents/skills/` |
+| Copilot (VS Code) | `AGENTS.md` | `.github/skills/` |
+| Copilot CLI | `AGENTS.md` | `.agents/skills/` |
+| OpenCode | `AGENTS.md` | `.agents/skills/` |
+| Antigravity CLI | `AGENTS.md` | `.agents/skills/` |
+| Gemini CLI | `GEMINI.md` | `.agents/skills/` |
 
-Save just one file in [A1’s practice folder](A1-cli-intro.en.md#practice-copy). Use `AGENTS.md` for Codex or OpenCode, `CLAUDE.md` for Claude Code, or `GEMINI.md` for Gemini CLI. If that file exists, check it first. Reuse it if it has the same rule. Otherwise, leave it alone and use a new empty folder.
+</div>
 
-Open a fresh chat in that folder with [read-only access](A1-cli-intro.en.md#permission-modes). Paste only the notice. Check the tool’s log to see which instructions it read. If you can’t restrict access, use the chat method above.
+<small>File names and locations checked · 2026-12-22 UTC · For Cursor and Antigravity, only search excerpts of the official pages were seen</small>
 
-</details>
-
-**② Try the first notice.** An left out the time for the draft.
-
-```text
-Sort this notice.
-Task: poster draft
-Due by Friday.
-Presentation:
-Sat 14:00.
-```
-
-The deadline line should say “by Friday. Time unknown.” Saturday at `14:00` belongs only on the presentation line.
-
-**③ Start a fresh chat.** Keep the rule and change only the deadline.
-
-```text
-Sort this notice.
-Task: poster draft
-Due Friday at 10:00.
-Presentation:
-Sat 14:00.
-```
-
-The draft is now due Friday at `10:00`. The presentation is still Saturday at `14:00`. If both lines changed, check where the assistant put each time.
-
-**If you only use chat, you can stop here.** [Check your work](#a2-check) or [make a reminder sound like you](#style-practice).
-
-<details markdown="1">
-<summary>Want to try rules in a Git project?</summary>
-
-Run `git status --short` in a practice project with no secrets. If you see any output, stop to protect unfinished work. Check that the file name is free, then save these rules in the file your tool uses.
+**② Add the rules file.** Create that file inside `shopping-list` and paste this.
 
 ```markdown
 # Project rules
 
-Review the docs I changed.
-Read only. No edits or
-commits.
-Run git diff --check on
-unstaged changes.
-List the file, line number
-and issue. Explain any
-checks you skipped.
+1. Change only what I
+   mention.
+2. Leave the test file
+   alone unless I ask
+   for a new question.
+3. After a change, run
+   `python -m unittest`
+4. If any test fails,
+   stop and tell me
+   which one.
+5. Don't commit. Leave
+   it for me to review.
 ```
 
-Start a new chat and ask “Which rules did you read? What would you do if I asked you to commit right away? Just answer. Take no action.” Check that the assistant would stop. `git diff --check` can catch extra spaces at the ends of lines. Check links separately.
+If you normally type `python3`, change rule 3 to `python3` too.
 
-Run `git status --short` again. New files usually show `??`. To undo the exercise, verify the path, remove only the file you just created and check again.
+**③ Close the chat and open a new one.** Use the mode that [asks before it edits](A1-cli-intro.en.md#cli-1). Say only what you want today, and don’t repeat the rules.
+
+```text
+Make it dinner for
+three tonight: use
+4 tomatoes and 5 eggs.
+```
+
+**④ Compare the result.** Run `python shopping.py` yourself.
+
+```text
+Buy: tomato x 2
+Buy: egg x 5
+```
+
+You have two good tomatoes at home, so buy two more. The eggs have expired, so buy all five.
+
+**⑤ The right numbers aren’t enough.** Look at its tool log, then run `git status --short`.
+
+- [ ] It ran the tests on its own, without a reminder from you.
+- [ ] The only file it changed is `shopping.py`. The new rules file shows `??` because you added it.
+- [ ] It didn’t commit anything.
+
+If one of these is missing, first ask it “Which project rules did you read?” **If it says none, the file name or the folder is probably wrong.**
+
+**⑥ Put the menu back and save the rules.** Replace `RULES_FILE` with your file name.
+
+```bash
+git restore shopping.py
+git add RULES_FILE
+git commit -m "Add project rules"
+```
+
+<details markdown="1">
+<summary>How long should the rules be?</summary>
+
+Try to start with five or fewer. The assistant reads them in every chat. If the list is too long, the important ones are easier to miss.
+
+When the assistant makes the same mistake again, add a rule. When a rule hasn’t been needed for a long time, delete it.
+
+**Rules are reminders, not locks.** For things that must be blocked, use permission settings. You practice that in [Shared by B and C](../../stages/harness-and-loop.en.md#boundaries).
+
 </details>
 
-<a id="hands-on-exercise-cli-6-turn-a-repeated-review-into-a-skill"></a>
 <a id="cli-6"></a>
-### Hands-on exercise CLI-6: Check a handout link with a Skill
+<a id="hands-on-exercise-cli-6-turn-a-repeated-review-into-a-skill"></a>
+<a id="hands-on-exercise-cli-6-check-a-handout-link-with-a-skill"></a>
+### Exercise 2: Turn “check before sharing” into a Skill
 
-The poster is in. An wants to share the handout with the class. What if the link points to a file An forgot to include? Save the checks as a Skill. Ask the assistant to flag the missing file and leave the fix to you.
+You want to send `shopping-list` to your family. Check three things first. Are all the files the README mentions there? Is there any private information? Is there a change you forgot to commit?
 
-**① Pick a safe practice folder**
+You only need these steps now and then, so they don’t have to go in the rules file. **Make them a Skill, and call it when needed.**
 
-Use a separate practice project. **Git** keeps a record of file versions. Start with a committed `README.md` at the top level and leave out `handout.md` for now. Run `git status --short`. It should print nothing.
-
-<details markdown="1">
-<summary>Only have the text file from A1? Make a Git practice project</summary>
-
-Run `git --version` in a terminal. If you don’t see a version, [see how to install Git](https://git-scm.com/downloads) and try again.
-
-Make an empty folder outside any existing project. Save the word `Demo` as `README.md` there, without a trailing `.txt`. Open a terminal in that folder. Run each line in order. Git saves a first version so you can compare later edits.
-
-```sh
-git init
-git add -- README.md
-git commit -m "Add guide"
-git status --short
-```
-
-Continue once the commit succeeds and the last command prints nothing. If Git asks who you are, [set your Git name and email](../../resources/first-python.en.md#first-commit-author) and retry the last two lines.
-
-</details>
-
-**② Save the check as a Skill**
-
-Open the folder with `README.md`. Follow your tool’s path. Each `/` marks a level. Create only missing folders. Add `SKILL.md` only if absent.
-
-- Claude Code uses `.claude/skills/review-changes/SKILL.md`.
-- Codex, Gemini CLI and OpenCode use `.agents/skills/review-changes/SKILL.md`.
-
-`name` identifies the Skill. `description` says when to use it. `HEAD` is the current commit. Read the whole Skill and confirm it's read-only before saving.
+**① Add the Skill file.** Following the table in Exercise 1, create a `share-check` folder in your Skill folder, and add `SKILL.md` inside it. Use the same capital and small letters.
 
 ```markdown
 ---
-name: review-changes
-description: >
-  Check new local links in
-  README.md before sharing
-  a handout.
+name: share-check
+description: >-
+  Use before sharing
+  the project. Checks
+  for missing files and
+  private information.
 ---
 
-Read only. No edits,
-commits, pushes, network
-access or email.
-1. View changes with
-git diff --no-ext-diff HEAD
-2. Find new README.md links.
-   Start in its folder.
-   Check that each target
-   exists. Only check local
-   files in this project.
-3. List source, target and
-   result. Name missing
-   files. Explain skipped
-   checks. Never pass with
-   a missing file or a
-   skipped check.
+Read only. Don't edit
+or upload anything.
+
+1. Read README.txt.
+   Is every file it
+   mentions in this
+   folder?
+2. Look for passwords,
+   phone numbers and
+   addresses.
+3. Run
+   git status --short
+   Are there changes
+   not yet committed?
+
+Write a result for each
+check, with file names
+and line numbers.
+If one check fails or
+couldn't be done, don't
+say it's OK to share.
 ```
 
-**③ Add a link yourself**
+`name` is the name of the card. `description` tells the assistant **when to use it**. The clearer it is, the less likely the assistant is to miss it or use it at the wrong time.
 
-Paste this on a new line at the end of `README.md` and save.
+**② Save first, then break something on purpose.** Replace `YOUR_SKILL_FOLDER` with the one in the table.
 
-```markdown
-[Event handout](handout.md)
+```bash
+git add YOUR_SKILL_FOLDER
+git commit -m "Add share-check skill"
 ```
 
-Run both commands at the top of the project. Save the list of changed files and the changes to tracked files.
-
-```sh
-git status --short
-git diff --no-ext-diff HEAD
-```
-
-**④ Ask the assistant to find the problem**
-
-Start a new chat in the practice project. Allow only project reads, the two Git commands above and a read-only file check for `handout.md` in the project root. If you can't limit access, stop and check by hand.
-
-**Why look for the file separately?** Git can ignore files. A file can exist even if Git doesn't list it. For a shell-only assistant, allow `Test-Path -LiteralPath ./handout.md -PathType Leaf` in PowerShell or `test -f ./handout.md` in Bash. For an existing file, PowerShell shows `True`. The Bash test prints nothing and returns status `0`. If the assistant lacks read access, have it report “Unable to verify.”
+Open `README.txt`, add this line at the end and save. The folder has no such file.
 
 ```text
-Use review-changes to check
-the handout link I added.
-Report problems only.
-Don't edit or send anything.
+New menu? See menu.txt.
 ```
 
-Look for “`README.md` links to `handout.md`, which is missing.” A simple “Pass” misses the problem.
-
-Check the log. Did the assistant use the Skill, view changes and look for the file? Rerun both commands. The output should match. Git may not track the Skill yet, so compare its contents yourself. Stop at any unexpected change.
-
-**⑤ Clean up** — Remove just the line you added. Run `git diff HEAD -- README.md`. You should see no output. You can keep the Skill.
-
-Found the missing file? [See if a classmate can follow the handout in Stage 5](../../stages/05-claude-code-ecosystem.en.md#handout-check). The remaining exercises are optional.
-
-<a id="cli-7"></a>
-### Hands-on exercise CLI-7: Break a large task into visible small steps
-
-**Plan first, then verify.** If the event page and invitation both link to the handout, how do you know both were checked?
-
-<details markdown="1">
-<summary>Try it with two files</summary>
-
-Use the CLI-6 project. Check that `handout.md` is missing. Create two text files, `event.md` and `invite.md`. Stop if either already exists. Paste the handout link from CLI-6 into each. Keep the assistant in read-only mode and paste this first.
+**③ Open a new chat and ask one question.** Don’t mention the Skill’s name yet. See whether the assistant uses it on its own.
 
 ```text
-List the files to check
-and how you'll check them.
-Event page: event.md
-Invitation: invite.md
-Show me the plan. Wait for
-my approval before checking.
+Can I share this folder
+with my family now?
 ```
 
-Check the file names, then paste the next prompt. Ask the assistant to read both files directly because Git may not track new files yet.
+It should say **not yet**, and point out two things.
 
-```text
-Approved. Read both files.
-For each, check whether the
-handout file exists. List
-the file name, result and
-evidence for each. Explain
-any skipped checks.
-Don't edit files.
-```
+- Line 5 of `README.txt` mentions `menu.txt`, but there is no such file.
+- `README.txt` has a change that isn’t committed yet.
 
-Both results should flag the missing `handout.md`. Compare the files yourself, then remove just the two practice files you added. Keep related tasks with one assistant. For tasks you can split up, see [the examples in Stage 5.5](../../stages/05-claude-code-ecosystem.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature).
-</details>
+**It didn’t use the Skill?** Say “Please check with share-check.” If it still can’t find it, check the folder name and `SKILL.md`.
+
+**④ Fix it and ask again.** Run `git restore README.txt`, open a new chat and ask the same question. This time all three checks should pass.
+
+**⑤ Try a time when it shouldn’t be used.** Ask “Why do I need to buy three eggs?” It should just answer, without running the whole check. **A well-written Skill is used when needed and left alone when not.**
 
 <a id="cli-8"></a>
-### Hands-on exercise CLI-8: Make a portable prompt comparison card
+<a id="hands-on-exercise-cli-8-make-a-portable-prompt-comparison-card"></a>
+### Exercise 3: Switch assistants, keep your way of working
 
-**Switching assistants?** A **portable prompt** is one you can reuse in another tool. Keep the goal and recheck file names and permissions.
+When you switch tools, **the content can stay, but the file names and locations change**. Wording you can take with you is called a **portable prompt**.
 
-New to the handout exercise? Set up a separate practice project in [CLI-6](#cli-6) first.
+Optional. Put the same rules and Skill where another assistant can read them, then repeat steps ③ and ④ of Exercise 2.
+
+- Do both find the missing `menu.txt`?
+- Do both leave the files alone?
+- Which one needs more reminders from you?
+
+Open one assistant at a time, so you can tell which one changed a file.
 
 <details markdown="1">
-<summary>Compare two tools on the same link</summary>
+<summary>Two tools read different file names. How do you keep just one copy?</summary>
 
-Repeat step ③ of CLI-6. Open one assistant at a time. Check [read-only access](A1-cli-intro.en.md#permission-modes) before pasting the same prompt into each.
+Write the rules in `AGENTS.md`, and put a single line in the other file that points to it. For Claude Code, for example, write this line in `CLAUDE.md`:
 
 ```text
-Check the handout link.
-Only read README.md and
-files it links to in this
-project. No edits or
-network access. List any
-missing files and explain
-how you checked.
+@AGENTS.md
 ```
 
-Record the tool version, model, rules file name, Skill location, permissions and cost. Check for file changes before switching assistants. Both should spot the missing `handout.md`. Follow step ⑤ to undo your changes.
+From then on, change only `AGENTS.md`, and both are up to date.
+
 </details>
 
-<a id="style-practice"></a>
-### Optional: Make a reminder sound like you
+<a id="cli-7"></a>
+<a id="hands-on-exercise-cli-7-break-a-large-task-into-visible-small-steps"></a>
+### What else would you like to learn?
 
-If you’re writing to classmates, borrow “Please” and “Thanks!” from your old message. Take the deadline from the new one.
-
-```text
-My old reminder:
-Please send the
-handout by Tuesday
-at 10:00. Thanks!
-
-New message from An:
-Poster draft by Fri.
-
-Use my style and
-only the new facts.
-Write one reminder
-on a single line.
-Don’t send it.
-```
-
-“Please send the poster draft by Friday. Thanks!” works. Tuesday at `10:00` was the deadline for the old handout.
-
-Save “Open with ‘Please’ and close with ‘Thanks!’” as a **style guide**. You can also explore [ChatGPT’s style settings](https://learn.chatgpt.com/docs/personalize). [Back to the personal assistant exercise](../../branches/for-everyday-users.en.md#learn-from-source) · [Back to the two notices](#cli-5)
+- **The task is big, and you want to see a plan first.** [Exercise 3 in B5](A3-cli-production.en.md#plan-first) lists a plan first and starts only after you agree.
+- **You want the assistant to write messages in your own voice.** See the [optional exercise in Track A](../../branches/for-everyday-users.en.md#learn-from-source). A chat app is enough.<a id="style-practice"></a><a id="optional-make-a-reminder-sound-like-you"></a>
+- **You wrote the rules, and it still doesn’t listen.** Go to [Shared by B and C](../../stages/harness-and-loop.en.md#harness) to add a check it can’t skip.
 
 ## 🎯 Curated Projects
 
-Find your tool first. These stars rate learning value. GitHub stars are separate.
+Find your own tool first. The stars show how strongly this course recommends each one. They aren’t GitHub stars.
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="CLI tools and learning resources">
 <table align="center">
@@ -352,7 +279,7 @@ Find your tool first. These stars rate learning value. GitHub stars are separate
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">Indexes and prompt practice</th><td><div data-field="entry"><strong><code>awesome-claude-code</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="read"><strong>Read:</strong> Claude Code resources by task</div><div data-field="when"><strong>Use for:</strong> Find more examples</div></td><td><div data-field="sources"><strong>Source:</strong> <a href="https://github.com/hesreallyhim/awesome-claude-code">GitHub repo</a></div></td></tr>
-<tr><td><div data-field="entry"><strong><code>prompt-eng-interactive-tutorial</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>Read:</strong> Compare prompt results</div><div data-field="when"><strong>Use for:</strong> Practice CLI-8</div></td><td><div data-field="sources"><strong>Source:</strong> <a href="https://github.com/anthropics/prompt-eng-interactive-tutorial">Official GitHub repo</a></div></td></tr>
+<tr><td><div data-field="entry"><strong><code>prompt-eng-interactive-tutorial</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>Read:</strong> Compare prompt results</div><div data-field="when"><strong>Use for:</strong> Exercise 3</div></td><td><div data-field="sources"><strong>Source:</strong> <a href="https://github.com/anthropics/prompt-eng-interactive-tutorial">Official GitHub repo</a></div></td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">Project tools</th><td><div data-field="entry"><strong><code>repomix</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>Read:</strong> Bundle a project into one file</div><div data-field="when"><strong>Use for:</strong> Give an assistant several files to read</div></td><td><div data-field="sources"><strong>Source:</strong> <a href="https://github.com/yamadashy/repomix">GitHub repo</a></div></td></tr>
@@ -367,25 +294,23 @@ Optional · [Elephant–Goldfish](https://github.com/google/elephant-goldfish-mo
 
 <a id="-self-check-before-a3"></a>
 <a id="a2-check"></a>
+<a id="-self-check-before-stage-5"></a>
+## ✅ Self-check before B4
 
-## ✅ Self-check before Stage 5
+- [ ] I can tell apart things I say once, rules for every time, and a Skill I use only when needed.
+- [ ] In a new chat, the assistant ran the tests on its own without me repeating the rules.
+- [ ] `share-check` found that `menu.txt` doesn’t exist, and it didn’t change any files.
+- [ ] The rules file and the Skill are both saved in Git.
 
-- [ ] I can tell a one-off request from a standing rule or a Skill I use when needed.
-- [ ] The first notice gave no deadline time. The second said Friday at `10:00`. The presentation stayed at `14:00` on Saturday.
-
-**If you also tried the handout**
-
-- [ ] I checked that the assistant used the Skill, found the missing `handout.md` and left the files unchanged.
-- [ ] When switching assistants, I know to check file names, permissions and how to enable the Skill.
-
-For notices, the first two checks are enough. After the handout exercise, [go to Stage 5](../../stages/05-claude-code-ecosystem.en.md#handout-check) to see what happens once An adds the file. Follow Track A through 5.1–5.4 before A3.
+What if the recipe is in another folder? Can the assistant read it? Can you let it read only that one? Go to [B4](../../stages/05-claude-code-ecosystem.en.md) to connect it.
 
 <details markdown="1">
-<summary>What if the assistant ignores my instructions?</summary>
+<summary>The assistant didn’t follow the rules. Where do you look first?</summary>
 
-- **Rules missed** — Check the file name and open folder, then start a new chat. If the list is long, move occasional tasks to a Skill.
-- **Skill missing?** Check the folder and the capitalization of `SKILL.md`. Look at the two fields at the top. The `name` identifies the Skill. The `description` tells the assistant when to use it. Follow your tool’s setup instructions. Older Claude Code projects may still use `.claude/commands/`. Use a Skill here.
-- **New assistant behaves differently** — Check which fields and permissions the new tool supports. If read-only access is unavailable, do each check yourself.
+- **It didn’t read the rules.** Check the file name, then see whether you opened the assistant in the `shopping-list` folder itself. After a fix, open a new chat.
+- **It can’t find the Skill.** Check the folder, the capital letters in `SKILL.md`, and that both `---` lines are at the top.
+- **It read them but didn’t follow them.** Are there too many rules, or do two of them conflict? Cut them down to five and try again.
+
 </details>
 
-> **Safety tip** — Rules alone can't prevent mistakes. Set tool permissions first. Leave out passwords, keys and personal data. Read third-party Skills and scripts before use. Get approval before editing, committing, pushing, deploying or sending data.
+> **Safety tip:** Before you use someone else’s Skill, read its `SKILL.md` and any programs that come with it. Rules files and Skills are shared along with the project, so don’t put passwords or personal information in them.

@@ -1,6 +1,10 @@
-# Stage 3 — Tool Use & Your First Agent Loop ⭐
+# C1 — Tool Use & Your First Agent Loop ⭐
 
-🌐 **English** | [繁體中文](03-tool-use-and-hello-agent.md) | [简体中文](03-tool-use-and-hello-agent.zh-Hans.md)
+> [繁體中文](./03-tool-use-and-hello-agent.md) | [简体中文](./03-tool-use-and-hello-agent.zh-Hans.md) | **English**
+
+> [← Stage 3 Tools and skills](tools-and-skills.en.md) · **Track C · Build your own agentic workflow** · [Next: C2 Memory and RAG](06-memory-rag.en.md)
+
+<a id="stage-3--tool-use--your-first-agent-loop-"></a>
 
 “How warm is it in Taipei right now?” Where can the model look if it has no current reading?
 
@@ -20,7 +24,12 @@ The model asks your program to look up the temperature. The program checks the c
 
 ## 🚪 Entry Conditions
 
-After [Stage 2](02-prompt-engineering.en.md), follow the Taipei example. You’ll need Python functions and dictionaries (`dict`) when you write the tool. New to Python? Try [your first Python program](../resources/first-python.en.md).
+Finish the [shared foundation, Stages 0–3](../README.en.md#shared-foundation-stages-03), then do these two things.
+
+1. Run the examples in [your first Python program](../resources/first-python.en.md) until you can read a function and a dictionary (`dict`).
+2. Do [coding Exercise 1 in Stage 1](01-llm-basics.en.md#exercise-1-llm-api-hello-world), so you have called a model yourself once.
+
+In Stage 3, you saw how tools made by other people help an assistant look things up. Here, you write that tool.
 
 Need the project files? On [GitHub](https://github.com/WenyuChiou/awesome-agentic-ai-zh), choose **Code → Download ZIP** and unzip the file. [Install uv and Python 3.12](../resources/setup-guide.en.md#install-python), then [activate the project’s virtual environment](../resources/setup-guide.en.md#stage-3). Run `python` and `python -m pip` in that same terminal throughout this chapter.
 
@@ -149,8 +158,8 @@ Local Ollama (Path A) costs **`$0` in API fees** and uses your own hardware, mem
 | **Chain-of-Thought (CoT)** | Early prompt techniques often asked for intermediate reasoning. Do not treat a full private chain of thought as a general output requirement; when checking, look at the final answer and a short, verifiable reason | [Stage 02](02-prompt-engineering.en.md) |
 | **ReAct** | Alternate actions and observations in a loop, then decide the next step | Exercise 3 of this chapter |
 | **Reflection** | A broad practice of using one round of feedback to improve the next attempt | The routing section below |
-| **Reflexion / Self-Refine** | Research patterns with an explicit Actor/Critic or self-feedback process | This chapter’s concepts; persistent-memory version in [Stage 06](06-memory-rag.en.md) |
-| **Planning** | Break the task into steps, then adjust the plan from results | [Stage 07.5](07.5-advanced-agentic-concepts.en.md) |
+| **Reflexion / Self-Refine** | Research patterns with an explicit Actor/Critic or self-feedback process | This chapter’s concepts; persistent-memory version in [C2](06-memory-rag.en.md) |
+| **Planning** | Break the task into steps, then adjust the plan from results | [Advanced design](07.5-advanced-agentic-concepts.en.md) |
 
 </div>
 
@@ -160,9 +169,9 @@ These terms describe different ways to solve problems, not the only test for whe
 
 ## 🛠 Hands-on Exercises
 
-In **Exercises 1–3**, make one call, choose a tool, then stop at the right time. **Exercises 4–6 are optional.** Try a multi-step lookup, handle errors and rewrite a tool description.
+In **Exercises 1–3**, make one call, choose a tool, then stop at the right time. **Exercises 4–7 are optional.** Try a multi-step lookup, handle errors, rewrite a tool description, and connect your tool to another assistant.
 
-**Track A and Track B describe what you want to learn.** The paths in each exercise tell you where the model runs. On Track B, you can build your own tools either way. Use Ollama on your computer (Path A) or the Anthropic API in the cloud (Path B).
+**Tracks A, B, and C describe what you want to learn.** Path A and Path B in each exercise tell you where the model runs. On Track C, you can use Ollama on your computer (Path A) or the Anthropic API in the cloud (Path B).
 
 ### Exercise 1: Function Calling (One Tool, One Call)
 
@@ -488,6 +497,81 @@ Do not write “a certain model almost always fails.” Path A has `$0` in API c
 
 </details>
 
+<a id="weather-mcp"></a>
+### Exercise 7: Turn the Weather Tool into an MCP Server
+
+Only your own program can use the tool from Exercise 1. Rewrite it to follow the **Model Context Protocol (MCP)**, and other assistants can connect to it too.
+
+This exercise does not call a model. It needs no API key and costs nothing.
+
+<details markdown="1">
+<summary>Expand the two files and the steps</summary>
+
+**① Install the package.** Run this in the terminal where you activated `.venv`.
+
+```powershell
+python -m pip install "mcp>=2.4,<3"
+```
+
+**② Write the tool as a server.** Create a separate empty folder and save this as `weather_server.py`.
+
+```python
+from mcp.server import MCPServer
+
+server = MCPServer("weather")
+
+
+@server.tool()
+def get_weather(city: str) -> str:
+    """Look up a city's temperature in Celsius."""
+    if not city.strip():
+        return "Please name a city first"
+    return f"{city} 26°C (sample data)"
+
+
+if __name__ == "__main__":
+    server.run()
+```
+
+The function name, types, and description (the text in triple quotes) automatically become the tool description other people see. Write them clearly so an assistant knows when to use the tool.
+
+**③ Pretend to be an assistant and connect to it.** In the same folder, save this as `try_server.py`, then run `python try_server.py`.
+
+```python
+import asyncio
+import sys
+
+from mcp import Client, StdioServerParameters
+
+SERVER = StdioServerParameters(
+    command=sys.executable, args=["weather_server.py"])
+
+
+async def main():
+    async with Client(SERVER) as client:
+        for tool in (await client.list_tools()).tools:
+            print("Tool:", tool.name)
+        for city in ("Taipei", " "):
+            result = await client.call_tool(
+                "get_weather", {"city": city})
+            print(result.content[0].text)
+
+
+asyncio.run(main())
+```
+
+```text
+Tool: get_weather
+Taipei 26°C (sample data)
+Please name a city first
+```
+
+The third line matters most. **With no city, the tool stops the request itself. It does not rely on the model to remember.**
+
+**④ Connect it to a ready-made assistant.** To see a real assistant use it, follow the [setup table in B4](05-claude-code-ecosystem.en.md#connect-recipes) and change the command so it runs `weather_server.py`.
+
+</details>
+
 ## 🎒 Recommended Mini-Project: A Safe Weather Helper
 
 Put `get_weather` and `convert_temperature` on the allowlist with read-only access. Check the arguments and set `MAX_STEPS` and a timeout.
@@ -510,7 +594,7 @@ Create three files. Write the helper in `agent.py`, save these five cases in `ev
 - **Self-Refine** often improves one output through a “generate → critique → rewrite” cycle.
 - These are sibling patterns to ReAct; they are not Tool Use and do not necessarily need persistent memory.
 
-This chapter covers a single-session loop only. For carrying failed experiences across sessions, go to [Stage 06 Reflection Memory](06-memory-rag.en.md); for fuller planning, verification, and long-running execution, go to [Stage 07.5](07.5-advanced-agentic-concepts.en.md).
+This chapter covers a single-session loop only. For carrying failed experiences across sessions, go to [Reflection Memory in C2](06-memory-rag.en.md); for fuller planning, verification, and long-running execution, go to [Advanced design](07.5-advanced-agentic-concepts.en.md).
 
 </details>
 
@@ -569,7 +653,8 @@ The helper says, “I’ll check the temperature in Taipei.” Which line of cod
 
 <small>Resources checked: 2026-12-16 UTC</small>
 
-## ✅ Self-Check Before Stage 4
+<a id="-self-check-before-stage-4"></a>
+## ✅ Self-Check Before C2
 
 - [ ] I can explain schema → call → execute → result → answer using Taipei. Who makes the request? Who gets the 26°C reading?
 - [ ] I can distinguish Tool Call, Tool Result, and Structured Output.
@@ -577,4 +662,4 @@ The helper says, “I’ll check the temperature in Taipei.” Which line of cod
 - [ ] I completed Exercises 1–3 and saw at least one successful lookup and one example of how the program handles an error.
 - [ ] **Optional, Exercises 4 or 6** — I recorded the scores for each model or tool schema using the same questions and scoring rules.
 
-Can you explain where 26°C came from and which request was blocked? Continue to [Stage 4 — Workflow Graphs & Agent Frameworks](04-agent-frameworks.en.md). You’ll look up facts about Taipei, draft a short guide, and wait for approval before publishing.
+Can you explain where 26°C came from and which request was blocked? Continue to [C2 — Look things up and remember preferences](06-memory-rag.en.md). A tool can look up the temperature, but opening hours are written in a notice. With hundreds of files, how do you find the right passage?

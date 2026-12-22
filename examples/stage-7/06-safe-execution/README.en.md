@@ -6,7 +6,7 @@
 
 If you say no, does the assistant still send the message? This exercise uses no model, sends no email and changes no external data. Check the local JSON log to see which simulated actions ran.
 
-Pairs with Core Exercise 3 in [Stage 7 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable](../../../stages/07-multi-agent-production.en.md).
+Pairs with Core Exercise 3 in [C4 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable](../../../stages/07-multi-agent-production.en.md).
 
 ## 🎯 Learning goals
 
@@ -99,4 +99,4 @@ If the program stops between the two writes, the next resume first checks the le
 
 </details>
 
-Next: return to [Stage 7’s four-step release route](../../../stages/07-multi-agent-production.en.md#-four-release-steps-eval--observability--approval--recovery--deploy), then do the Deploy exercise.
+Next: return to [C4’s four-step release route](../../../stages/07-multi-agent-production.en.md#-four-release-steps-eval--observability--approval--recovery--deploy), then do the Deploy exercise.

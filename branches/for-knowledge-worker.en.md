@@ -4,13 +4,32 @@
 
 <!-- freshness: canonical=branches/for-knowledge-worker.md; verified_on=2026-08-29; scope=apps,connectors,mcp,workflow-automation,permissions,project-status; max_age_days=90 -->
 
-> [← Back to the main route](../README.en.md) · New to AI assistants? Try the meeting notes exercise below. You can also pick up here after **A3 on Track A** or **Stage 7 on Track B**. Try the task once before connecting tools for repeat work.
+> [← Back to the main route](../README.en.md) · New to AI assistants? Try the meeting notes exercise below. Try the task once before connecting tools for repeat work.
 
 <a id="use-cases-office-scenarios--how-ai-helps"></a>
 ## 📌 What this path helps you do
 The help page goes live on Friday. Does Lin have to finish the FAQs by Friday too? Ask your assistant for a task list, then check what people actually said. Before using real meeting notes, make sure you can share them with the tool.
 
 You can use the same approach to sort email, draft weekly reports, organize product requirements, summarize research and maintain a **knowledge base**.
+
+<a id="choose-your-route"></a>
+### Which track next?
+
+Try the first exercise on this page. To learn more after that, pick a track for what you want to do.
+
+<div class="reader-table-picker" align="center" markdown="1">
+
+| What you want to do | Track | Start here |
+|:---|:---|:---|
+| Organize meeting notes, emails and weekly reports | **Track A** | [A1 Hand over a task](./for-everyday-users.en.md#reminder-practice) |
+| Connect a calendar or cloud drive | **Track A** | [A2 Connections and permissions](./for-everyday-users.en.md#agent-permissions) |
+| Turn something you do every week into one workflow | **Track A** | [A4 Build a workflow](./for-everyday-users.en.md#build-a-workflow) |
+| Change many files at once, or edit a small tool | **Track B** | [B1 Change one line, then undo it](../tracks/cli/A1-cli-intro.en.md) |
+| Build a tool your colleagues can use too | **Track C** | [C1 Tools and the loop](../stages/03-tool-use-and-hello-agent.en.md) |
+
+</div>
+
+New to AI assistants? Whichever track you pick, try the [shared foundation, Stages 0–3](../README.en.md#shared-foundation-stages-03) first. It takes about a week.
 
 ## 🎯 Learning goals
 1. Find decisions, owners, deadlines, and evidence in the original text without letting AI fill gaps.
@@ -112,7 +131,7 @@ to email all customers.
 </table>
 </div>
 
-Do not install MCP just because you see it. Ask whether an in-service App／Connector is safe enough; use [Stage 5.2 — MCP](../stages/05-claude-code-ecosystem.en.md#52--mcp-model-context-protocol--foundation) only for custom tools or reuse across clients.
+Do not install MCP just because you see it. Ask whether an in-service App／Connector is safe enough; go to [B4](../stages/05-claude-code-ecosystem.en.md) to practice connecting MCP only if you need a custom tool or want to use the same tool with another assistant.
 
 <a id="reading"></a>
 ## 📖 Required reading
@@ -178,4 +197,9 @@ Stars are this project’s teaching-fit ratings, not GitHub stars. Ask an admini
 
 **On your phone?** Take Lin’s task and [ask for a reminder draft](./for-everyday-users.en.md#reminder-practice). Ask the assistant to check with you about the missing deadline. For practice with several emails, try the [quote comparison project](../CAPSTONE.en.md#track-a-project).
 
-To connect a custom tool, see [Stage 5.2 — MCP](../stages/05-claude-code-ecosystem.en.md#52--mcp-model-context-protocol--foundation). To resume interrupted work, see [Stage 7](../stages/07-multi-agent-production.en.md). To write or review code, follow the [Developer path](./for-developer.en.md).
+**Next stop: pick one.**
+
+- You tidy up notes after every weekly meeting. [Turn the steps into a Skill](./for-everyday-users.en.md#make-a-skill).
+- You want to go all the way from an email to the calendar. See [A4 Build a workflow](./for-everyday-users.en.md#build-a-workflow). It stops to ask you before sending anything.
+- You want to connect company data. Ask [five questions](../stages/05-claude-code-ecosystem.en.md#before-you-connect) first, then practice a read-only connection in [B4](../stages/05-claude-code-ecosystem.en.md).
+- You want to build a tool your colleagues can use too. Take Track C, starting with [C1](../stages/03-tool-use-and-hello-agent.en.md).

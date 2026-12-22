@@ -1,12 +1,12 @@
 # Advanced RAG: find the broken step before adding new techniques
 
-**RAG** (Retrieval-Augmented Generation): retrieve relevant material, then answer using it.
+> [繁體中文](./advanced-rag.md) | [简体中文](./advanced-rag.zh-Hans.md) | **English**
 
-[繁體中文](advanced-rag.md) | [English](advanced-rag.en.md) | [简体中文](advanced-rag.zh-Hans.md)
+**RAG** (Retrieval-Augmented Generation): retrieve relevant material, then answer using it.
 
 <!-- freshness: canonical=resources/advanced-rag.md; verified_on=2026-12-16; scope=rag,retrieval,reranking,graph-rag,evaluation,project-status; max_age_days=90 -->
 
-← [Back to Stage 6: RAG and Memory](../stages/06-memory-rag.en.md)
+← [Back to C2: RAG and Memory](../stages/06-memory-rag.en.md)
 
 If a RAG answer is wrong, first check whether the retrieved passage had the answer.
 
@@ -204,4 +204,4 @@ Ratings represent educational value for this learning map, not a project-quality
 - [ ] I can name questions GraphRAG fits and cases where I should not use it.
 - [ ] My evaluation records quality, latency, cost, and failure cases together.
 
-← [Back to Stage 6: RAG and Memory](../stages/06-memory-rag.en.md)
+← [Back to C2: RAG and Memory](../stages/06-memory-rag.en.md)

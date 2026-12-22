@@ -11,7 +11,25 @@
 
 A teammate gets stuck following the installation steps in `README.md`, the file that explains the project. Ask your AI coding assistant to spot one confusing sentence. Can you make it clearer and keep every command intact?
 
-New to coding assistants? Choose a tool in [A1](../tracks/cli/A1-cli-intro.en.md) and practice giving instructions in [A2](../tracks/cli/A2-cli-workflow.en.md). Read sections 5.1–5.4 of [Stage 5](../stages/05-claude-code-ecosystem.en.md), then review changes in [A3](../tracks/cli/A3-cli-production.en.md). [Stage 8](../stages/08-agent-interfaces.en.md) is optional and recommended if you want to try other interfaces. If you’ve already built a tool, [Stage 7](../stages/07-multi-agent-production.en.md) covers testing it and deciding when to ask a person first.
+<a id="choose-your-route"></a>
+### Which track next?
+
+Try the first exercise on this page. To learn more after that, pick a track for what you want to do.
+
+<div class="reader-table-picker" align="center" markdown="1">
+
+| What you want to do | Track | Start here |
+|:---|:---|:---|
+| Have an assistant change code, fix bugs or write tests | **Track B** | [B1 Change one line, then undo it](../tracks/cli/A1-cli-intro.en.md) |
+| Have an assistant follow your team’s rules | **Track B** | [B3 Save rules](../tracks/cli/A2-cli-workflow.en.md), then [Shared by B and C](../stages/harness-and-loop.en.md) |
+| Write your own agent for other people to use | **Track C** | [C1 Tools and the loop](../stages/03-tool-use-and-hello-agent.en.md) |
+| Just get messages and documents right first | **Track A** | [A1 Hand over a task](./for-everyday-users.en.md#reminder-practice) |
+
+</div>
+
+New to AI assistants? Whichever track you pick, try the [shared foundation, Stages 0–3](../README.en.md#shared-foundation-stages-03) first. It takes about a week.
+
+Already use a coding agent every day? Go straight to [adding a check](../stages/harness-and-loop.en.md#harness) and [the full flow in B5](../tracks/cli/A3-cli-production.en.md).
 
 ## 🎯 Learning goals
 
@@ -175,7 +193,13 @@ Read these six guides in order. Look for the answer to one question in each.
 - [ ] I checked the diff and ran the formatting check.
 - [ ] I can undo just that edit. The assistant did not push, merge or deploy.
 
-Next stop: design Skills／MCP with [Stage 5](../stages/05-claude-code-ecosystem.en.md); build Eval, Observability, and production gates with [Stage 7](../stages/07-multi-agent-production.en.md); compare CLI agents in the [CLI agent guide](../resources/cli-agents-guide.en.md).
+**Next stop: pick one.**
+
+- You explain the same rules every time. Go to [B3](../tracks/cli/A2-cli-workflow.en.md) to save them and make a Skill.
+- You want to connect a database or documents. Go to [B4](../stages/05-claude-code-ecosystem.en.md) and practice with a read-only connection first.
+- You worry it could break something and nobody would notice. Go to [Shared by B and C](../stages/harness-and-loop.en.md#harness) and add a check before each commit.
+- You want other people to use the agent you built. Go to [C4](../stages/07-multi-agent-production.en.md) for evaluation, logs and recovery.
+- You’re still choosing a tool. See the [CLI agent guide](../resources/cli-agents-guide.en.md).
 
 <details markdown="1"><summary>⏱ Expand: time, environment, cost, and secret boundaries</summary>
 The first exercise takes about 20–40 minutes. Use a disposable repo or new branch, check `git status`, and do not let an agent overwrite work from a colleague or another tool. Keep API keys in environment variables or a secret store, not prompts, README files, or commits. Disable unnecessary network, external-directory, and shell access. Cost varies with Model, Provider, input, and retries. A sandbox can limit which files a program can read or change. Check which services it can reach, whose account and credentials it can use, and which actions need human approval.

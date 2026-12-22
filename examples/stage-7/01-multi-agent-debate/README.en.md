@@ -6,7 +6,7 @@
 
 You will make three roles: PRO argues yes, CON argues no, and a Judge reads both sides before choosing one.
 
-Pairs with Option A in [Stage 7 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable](../../../stages/07-multi-agent-production.en.md). Complete the single-Agent Eval, safe execution, and Deploy core route first, then compare whether Multi-Agent is actually better.
+Pairs with Option A in [C4 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable](../../../stages/07-multi-agent-production.en.md). Complete the single-Agent Eval, safe execution, and Deploy core route first, then compare whether Multi-Agent is actually better.
 
 ## 🎯 Learning goals
 
@@ -115,6 +115,6 @@ Next, replace the roles with “engineer/user,” add human approval, or evaluat
 - ⭐⭐⭐⭐⭐ [Anthropic: Building effective agents](https://www.anthropic.com/engineering/building-effective-agents): decide whether one agent is enough before adding collaboration.
 - ⭐⭐⭐⭐ [Microsoft AutoGen](https://github.com/microsoft/autogen): archived reference for older multi-agent designs.
 
-See the full list in [Stage 7 Featured Projects](../../../stages/07-multi-agent-production.en.md#-featured-projects-templates--sdks--tool-collections).
+See the full list in [C4 Featured Projects](../../../stages/07-multi-agent-production.en.md#-featured-projects-templates--sdks--tool-collections).
 
 <small>Models, prices, packages, and links checked: 2026-08-28 UTC. AutoGen: 2026-11-21 UTC.</small>

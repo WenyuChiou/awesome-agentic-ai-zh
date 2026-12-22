@@ -1,90 +1,93 @@
-# A1 — Ask for one edit and learn to undo it
-
-<a id="a1--choose-a-cli-agent-and-safely-complete-your-first-small-task"></a>
+# B1 — Change one line. How do you undo it if it goes wrong?
 
 > [繁體中文](./A1-cli-intro.md) | [简体中文](./A1-cli-intro.zh-Hans.md) | **English**
 
-> [← Back to the main path README](../../README.en.md) · **Track A · Use an existing assistant** — Stop 1 · [Next: A2](A2-cli-workflow.en.md)
+<a id="a1--choose-a-cli-agent-and-safely-complete-your-first-small-task"></a>
+<a id="a1--ask-for-one-edit-and-learn-to-undo-it"></a>
+
+> [← Back to the main path README](../../README.en.md) · **Track B · Develop with a coding agent** · [Next: B2](code-and-test.en.md)
 
 <!-- freshness: canonical=tracks/cli/A1-cli-intro.md; verified_on=2026-12-18; scope=cli-tools,access,permissions,maintenance; max_age_days=90 -->
 
-An asked for a poster draft by Friday. Somehow the reminder says Friday at 3 p.m. How can you fix only that line?
+Your friend An wrote a small shopping list program. You type the command from its README, and the screen says the file can’t be found. Where is the mistake?
 
-Keep the original and try it on a **copy**. If you already use an assistant, [start with the copy](#practice-copy). Otherwise, [pick a place to work](#choose-cli).
+At this stop, an assistant looks in the folder, finds the cause and changes only that line. Then you practice undoing it. **You don’t need to know how to code.** B1 and B2 use the same small project. [Get the practice folder](#practice-copy), or first see [where to open an assistant](#choose-cli).
 
 ## 📌 Learning Goals
 
-- Choose whether to paste the text or let the assistant read a copy, and explain why.
-- Tell a suggested edit from a change to a file.
-- Compare the two versions and check that only line 2 changed.
-- Restore the copy and open it again to check.
+- Let the assistant look at one folder only, without changing any files yet.
+- Understand its suggestion before you decide whether to let it edit.
+- Compare before and after, and check that only one line changed.
+- Restore the file, then open it again to check.
 
 <details markdown="1">
-<summary>Time, accounts and cost</summary>
+<summary>How long does it take? Does it cost anything?</summary>
 
-- Trying the terminal? If the current folder contains a folder named `practice`, type `cd practice` to enter it. You don’t need Git to edit a copy.
-- Sign-in and limits vary by account and tool. The cost of one request depends on the model and how much text you send and receive. The total for this chapter also depends on how many times you try each exercise.
-- To avoid cloud fees, run both model and assistant locally and skip paid cloud services.
+- About 30 minutes the first time, not counting the time to install an assistant.
+- Sign-in and usage limits depend on the assistant you use. This stop takes only a few short chats. If you pay by usage, check your remaining credit first.
+- If both the assistant and the model run on your own computer, there are no cloud fees.
 
 </details>
 
 <a id="do-only-this-for-now"></a>
 <a id="choose-cli"></a>
 <a id="choose-an-entry-point-from-what-you-already-have"></a>
-## Where do you usually work?
+<a id="where-do-you-usually-work"></a>
+## Where do you want to use it?
 
-Pick one option. If you pay by usage, check the price and your remaining credit first.
+Pick one you already have an account for. The steps are the same with any of them.
 
-<img src="../../resources/ui/course/everyday-users.webp" width="28" height="28" alt="" align="middle" /> **Chat app** Paste the two lines into chat. Put the suggested sentence back into your copy yourself. A phone is enough.
+<img src="../../resources/ui/course/developer.webp" width="28" height="28" alt="" align="middle" /> **Desktop app or editor.** For example, Codex in the [ChatGPT desktop app](https://learn.chatgpt.com/docs/app), [Cursor](https://cursor.com/docs/agent/overview), [GitHub Copilot](https://code.visualstudio.com/docs/agents/overview) in VS Code, or [Google Antigravity](https://antigravity.google/). First time? Try starting here.
 
-<img src="../../resources/ui/course/developer.webp" width="28" height="28" alt="" align="middle" /> **Desktop app or editor** Try the [ChatGPT desktop app](https://learn.chatgpt.com/docs/app), [Google Antigravity](https://antigravity.google/), or [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-agent-mode?tool=jetbrains) in IntelliJ IDEA. Open only the practice folder.
+<img src="../../resources/ui/course/terminal.webp" width="28" height="28" alt="" align="middle" /> **Terminal.** A window where you type commands. This is called a **command-line interface (CLI)**. Examples are Claude Code, Codex CLI, OpenCode, Copilot CLI and Antigravity CLI.
 
-<img src="../../resources/ui/course/terminal.webp" width="28" height="28" alt="" align="middle" /> **Terminal** Type commands in this window using a **command-line interface (CLI)**. Try Codex CLI or Claude Code.
+Only have a phone or a chat app? Try [Track A](../../branches/for-everyday-users.en.md). You don’t edit any files there.
 
 ## 🧩 Five Core Terms First
 
-The suggestion looks right. Why hasn’t the file changed?
+When someone comes to fix your tap, you agree on which room they can enter, and you check the work afterward. Asking an assistant to change files is the same.
 
 <div class="reader-core-terms">
 <table align="center">
-<thead><tr><th scope="col">Question</th><th scope="col">Term</th><th scope="col">What it means</th><th scope="col">In this example</th></tr></thead>
+<thead><tr><th scope="col">When you use it</th><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">How you use it here</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Who does what?</th><td><strong>Coding agent</strong></td><td>An assistant that can use tools to edit files.</td><td>Codex needs a tool and permission to edit your file.</td></tr>
-<tr><td><strong>LLM (Large Language Model)</strong></td><td>It suggests an edit based on the text.</td><td>An gave no time, so the model suggests removing it.</td></tr>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Before the work</th><td><strong>Coding agent</strong></td><td>A repair person who comes in and does the work, not just gives advice over the phone.</td><td>It can read files, edit files and run commands.</td></tr>
+<tr><td><strong>Workspace</strong></td><td>The room you let it into this time.</td><td>Open only <code>shopping-list</code>, not your whole desktop.</td></tr>
+<tr><td><strong>Read-only</strong></td><td>It can look but not touch.</td><td>First have it find the line with the mistake.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">How do you use a model?</th><td><strong>Provider API</strong> (Application Programming Interface)</td><td>Lets the assistant contact the provider’s model service.</td><td>The assistant sends the notice and gets a suggestion. Editing still requires permission.</td></tr>
-<tr><td><strong>Router</strong></td><td><a href="https://openrouter.ai/docs/faq">OpenRouter</a> routes requests to different providers.</td><td>You can skip this with one provider.</td></tr>
-<tr><td><strong>Local runtime (local model engine)</strong></td><td><a href="https://github.com/ollama/ollama">Ollama</a> runs a model on your computer.</td><td>You still need to paste text or let the assistant read the file.</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">After the edit</th><td><strong>Diff</strong></td><td>Before and after side by side, to see what is different.</td><td>Only one line should be different.</td></tr>
+<tr><td><strong>Restore</strong></td><td>Put it back the way it was.</td><td>Replace the file with the original you kept.</td></tr>
 </tbody>
 </table>
 </div>
 
 ## 📚 Required Reading
 
-Read only what applies to you. In chat, see how to [check a reminder](../../branches/for-everyday-users.en.md#reminder-practice) and [review calendar access](../../branches/for-everyday-users.en.md#agent-permissions). For file access, check which folders the assistant can open and whether it asks before editing.
+Just read the line for your assistant. Look for two things first: which files it can read, and whether it asks before it edits.
 
-- [Claude Code](https://code.claude.com/docs/en/quickstart) and [permissions](https://code.claude.com/docs/en/permissions)
-- [Codex CLI setup](https://learn.chatgpt.com/docs/codex/cli)
-- [Antigravity CLI](https://antigravity.google/product/antigravity-cli) or Gemini CLI [sign-in](https://geminicli.com/docs/get-started/authentication/) and [sandbox](https://geminicli.com/docs/cli/sandbox/)
-- [OpenCode](https://opencode.ai/docs/) and [goose](https://goose-docs.ai/)
-- [Aider](https://aider.chat/docs/), [Hermes Agent](https://hermesagent.com/docs), [Grok Build](https://github.com/xai-org/grok-build) and [Pi](https://docs.pi.dev/latest)
-- [OpenRouter FAQ](https://openrouter.ai/docs/faq) and [Ollama](https://ollama.com/)
+- **Claude Code:** [Quickstart](https://code.claude.com/docs/en/quickstart), [permission modes](https://code.claude.com/docs/en/permission-modes)
+- **Codex:** [CLI quickstart and setup](https://learn.chatgpt.com/docs/codex/cli)
+- **Cursor:** [Agent modes](https://cursor.com/help/ai-features/agent)
+- **GitHub Copilot:** [Review edits in VS Code](https://code.visualstudio.com/docs/agents/run/review-code-edits), [Copilot CLI](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli)
+- **OpenCode:** [Built-in agents](https://opencode.ai/docs/agents/)
+- **Google:** [Antigravity CLI modes](https://antigravity.google/docs/cli/modes/), [Gemini CLI plan mode](https://geminicli.com/docs/cli/plan-mode/)
 
 <details markdown="1">
-<summary>Using a terminal? Pick a tool for your account</summary>
+<summary>No tool yet? Pick one for the account you have</summary>
 
 <table align="center">
 <thead>
-<tr><th scope="col">What you have</th><th scope="col">What to try first</th></tr>
+<tr><th scope="col">What you have</th><th scope="col">Which tool to try first</th></tr>
 </thead>
 <tbody>
-<tr><th scope="row">Anthropic account or API access</th><td><a href="https://code.claude.com/docs/en/quickstart">Claude Code</a><br>Check which actions need approval.</td></tr>
-<tr><th scope="row">ChatGPT or OpenAI API access</th><td><a href="https://learn.chatgpt.com/docs/codex/cli">Codex CLI</a><br>Check the working folder and sandbox limits.</td></tr>
-<tr><th scope="row">Personal Google account</th><td><a href="https://antigravity.google/product/antigravity-cli">Antigravity CLI</a><br>Select <a href="https://antigravity.google/docs/models/">Gemini Helium</a> on Free, Plus, Google AI Pro or Ultra. Try the default High setting.</td></tr>
-<tr><th scope="row">Existing Gemini CLI access</th><td><a href="https://geminicli.com/docs/">Gemini CLI</a><br>Check your company's Code Assist license or confirm your paid API key or Vertex AI setup still works.</td></tr>
-<tr><th scope="row">You want to pick a provider</th><td><a href="https://opencode.ai/docs/">OpenCode</a>, <a href="https://goose-docs.ai/">goose</a>, <a href="https://aider.chat/docs/">Aider</a>, <a href="https://docs.pi.dev/latest">Pi</a><br>Check available models, then file permissions.</td></tr>
-<tr><th scope="row">You want to route requests or run models locally</th><td><a href="https://openrouter.ai/docs/faq">OpenRouter</a> or <a href="https://ollama.com/">Ollama</a><br>The first routes requests. The second runs models locally. Add an assistant to edit files.</td></tr>
+<tr><th scope="row">Anthropic account or application programming interface (API) access</th><td><a href="https://code.claude.com/docs/en/quickstart">Claude Code</a></td></tr>
+<tr><th scope="row">ChatGPT or OpenAI API access</th><td><a href="https://learn.chatgpt.com/docs/codex/cli">Codex</a></td></tr>
+<tr><th scope="row">GitHub account</th><td><a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli">GitHub Copilot</a>. First check that your plan includes it.</td></tr>
+<tr><th scope="row">Personal Google account</th><td><a href="https://antigravity.google/product/antigravity-cli">Antigravity CLI</a><br>You can select <a href="https://antigravity.google/docs/models/">Gemini Helium</a> on Free, Plus, Google AI Pro or Ultra. Try the default High setting first.</td></tr>
+<tr><th scope="row">Existing Gemini CLI access</th><td><a href="https://geminicli.com/docs/">Gemini CLI</a><br>First check that your company’s Code Assist license, or your existing paid API key or Vertex AI setup, still works.</td></tr>
+<tr><th scope="row">You want to pick a model provider yourself</th><td><a href="https://opencode.ai/docs/">OpenCode</a>, <a href="https://goose-docs.ai/">goose</a>, <a href="https://aider.chat/docs/">Aider</a>, <a href="https://docs.pi.dev/latest">Pi</a></td></tr>
+<tr><th scope="row">You want to run a model on your own computer</th><td><a href="https://ollama.com/">Ollama</a>. You also need one of the assistants above to edit files.</td></tr>
 </tbody>
 </table>
 
@@ -94,178 +97,146 @@ Read only what applies to you. In chat, see how to [check a reminder](../../bran
 ## 🛠 Hands-on Exercises
 
 <a id="practice-copy"></a>
+### Exercise 1: Look, don’t edit
 
-**① Keep the original.** An wrote the first line. Copy both lines into a new note. To practice with a file, save them as `meeting-copy.txt` in an empty folder.
+**① Get the practice folder.** Download [shopping-list.en.zip](../../examples/shopping-list/shopping-list.en.zip), unzip it and put the `shopping-list` folder on your desktop. **Don’t delete the zip file yet.** You need it later to restore a file.
 
-```text
-Poster draft by Fri.
-Reminder: Fri 15:00
-```
-
-**② Ask the assistant what’s wrong.** In chat, paste both lines and this request.
-
-```text
-Use the first line
-to fix the reminder.
-Keep “Reminder:”.
-Name the task.
-No time given?
-Add “Time unknown.”
-Reply in one line.
-Don’t send it or
-open my calendar.
-```
-
-**If the assistant will read the file**, set [**read-only** access](#permission-modes) and limit it to the practice folder. A **sandbox** restricts what it can access. [Pi](https://docs.pi.dev/latest/security) has no built-in sandbox. If you can’t set these limits, use chat instead. A request to wait can’t block writes.
-
-```text
-Read only this file:
-meeting-copy.txt
-What did line 2 add?
-Show that line and
-suggest a fix.
-Don’t edit the file.
-```
+Inside are the README file `README.txt`, the program `shopping.py` and the tests `test_shopping.py`. At this stop you change only `README.txt`.
 
 <a id="permission-modes"></a>
+**② Open only this folder and make it read-only.** Saying “don’t edit yet” won’t stop it, so choose this in the settings. In a terminal, first type `cd` and a space, drag the folder into the window, and press Enter to go in.
+
+| Assistant | How to choose “look, don’t edit” |
+|:---|:---|
+| Claude Code | `claude --permission-mode plan` |
+| Codex CLI | `codex --sandbox read-only --ask-for-approval never` |
+| Cursor | Choose **Ask** in the chat box |
+| Copilot (VS Code) | Choose **Ask** as the agent |
+| Copilot CLI | Press `Shift+Tab` to switch to plan mode |
+| OpenCode | Press `Tab` to switch to **Plan** |
+| Antigravity CLI | `agy --mode=plan` |
+| Gemini CLI | `gemini --approval-mode=plan` |
+
+<small>Settings checked · 2026-12-22 UTC · Codex from `codex --help` in 0.179.0</small>
+
+**③ Ask it to find the cause.**
+
+```text
+Read the files here.
+Which README.txt line
+gives a command that
+can't find its file?
+Tell me the line number
+and what it says. Then
+suggest a fix.
+Don't edit files yet.
+```
+
+It should say **line 4**. The README says `shoping.py`, but the file in the folder is `shopping.py`. One p is missing.
+
+Reading the text alone won’t show this mistake. You have to open the folder and compare the file names. That’s what a coding agent can do beyond a chat app.
+
 <details markdown="1">
-<summary>In a terminal: set read-only access or make it ask first</summary>
+<summary>Does read-only have gaps too?</summary>
 
-Access is set when the assistant starts, so go to your practice folder first. Then start with one of these lines.
+- **Claude Code**: `plan` blocks the file-editing tools, but the commands it runs while looking around may still change files. When it shows you a plan and asks whether to start, saying yes ends read-only mode.
+- **Codex**: read-only blocks writing, but it can still read other folders.
+- **OpenCode**: by default, it can read and write outside the workspace.
 
-| You want | Assistant | Start with |
-|:---|:---|:---|
-| Read only, no edits | Claude Code | `claude --permission-mode plan` |
-| Read only, no edits | Codex | `codex --sandbox read-only --ask-for-approval never` |
-| Ask before editing files | Claude Code | `claude --permission-mode manual` |
-| Ask before leaving read-only. One yes can cover several edits | Codex | `codex --sandbox read-only --ask-for-approval on-request` |
-
-- **Recent Claude Code versions start in `auto`**, which doesn’t ask before every edit, so choose a mode when you start. You can also press `Shift+Tab` to switch. Check which mode the screen shows before you continue.
-- **`plan` blocks the file-editing tools**, but a command it runs while looking around can still change files. When it shows a plan and asks whether to start, choose to keep planning. Approving ends read-only mode and starts the edits, and pressing `Shift+Tab` at that point also approves.
-- **Codex asks when it needs to go beyond read-only**, not once per line. If it doesn’t show the exact change, say no and edit the copy yourself.
-
-For another assistant, check its official permission guide first. Commands checked on 2026-12-22: [Claude Code permission modes](https://code.claude.com/docs/en/permission-modes) and `codex --help` in Codex 0.179.0.
+So keep only sample files in the practice folder, with no passwords or real data. An environment that limits which files an assistant can touch is called a **sandbox**.
 
 </details>
-
-**Even in read-only mode, use a copy.** Claude Code’s commands can still change files. Codex can read other folders. One approval can cover several changes.
-
-An never said `15:00`. Check that the copy is still intact before you [edit line 2](#cli-1).
 
 <a id="cli-1"></a>
 <a id="hands-on-cli-1-read-the-demo-repo-first-then-make-one-reversible-small-change"></a>
-### Hands-on CLI-1: Edit one line and restore the copy
+<a id="hands-on-cli-1-edit-one-line-and-restore-the-copy"></a>
+### Exercise 2: Change one line, then undo it
 
-**Goal** — Edit only line 2 of the copy, then undo it.
+**① Switch back to a mode that can edit files.** There are roughly two kinds of assistants. First see which kind yours is.
 
-**In chat**, check the answer and paste it into your copy in place of line 2. For example, “Reminder: poster draft by Friday. Time unknown.”
+- **Asks before it edits.** Start Claude Code with `claude --permission-mode manual`. Start Codex CLI with `codex --sandbox read-only --ask-for-approval on-request`. Copilot CLI, Antigravity CLI and Gemini CLI also ask first in their default mode. Check that only one line changes, then approve.
+- **Edits first, then lets you decide what to keep.** Cursor, Copilot in VS Code and OpenCode work this way. When it finishes, look at the marked changes and undo anything that’s wrong.
 
-**Want the assistant to edit the file?** First [make it ask before editing](#permission-modes), then paste this request. Approve only if the preview changes just line 2. If it needs write access to the whole folder, stay read-only and edit the copy yourself.
+**② Paste this.**
 
 ```text
-Open the copy:
-meeting-copy.txt
-Edit line 2 only.
-Keep “Reminder:”.
-Use the task and
-date from line 1.
-No time given?
-Add “Time unknown.”
-Show the changes.
-Don’t send it.
+In README.txt, change
+only the file name on
+line 4. Use the name of
+the file that is really
+in this folder.
+Change nothing else.
+Then show the line
+before and after.
 ```
 
-1. **Compare the versions (diff).** Even if the assistant says it’s done, open the copy. Line 1 should match the original. Line 2 should keep “by Friday” and replace `15:00` with “Time unknown.”
-2. **Undo the edit.** Paste the [original lines](#practice-copy) back in. Save, reopen and check both lines.
+**③ Open the file and look for yourself.** The first three lines should be the same as before, and line 4 should now be `python shopping.py`. “Done” from the assistant doesn’t count. Seeing it in the file does.
 
-<details markdown="1">
-<summary>Know Git? Try a README edit</summary>
+**④ Practice restoring.** Take another copy of the original `README.txt` from the zip file and replace the edited one. Open it. If line 4 says `shoping.py` again, the restore worked.
 
-1. Use a disposable repo with `README.md` tracked and no `git status --short` output. Start [Aider](https://aider.chat/docs/git.html) with `--no-auto-commits` to prevent auto-commits.
-2. In read-only mode, ask for the test command and a proposed `README.md` line. No command? Stop.
-3. Verify it. Edit one line. Don't stage, commit or allow other tools to edit.
-4. Run `git diff -- README.md`. If only that line changed and nothing is staged, run `git restore -- README.md`. Otherwise stop.
-5. Expect no output from `git status --short`.
+Many assistants also have an undo button. It usually brings back only the files the assistant edited itself. It can’t take back commands that already ran.
 
-</details>
-
-You can [check your work](#a1-check) now. The next three questions are optional.
+**⑤ Change it again, and keep it this time.** Paste the text from step ② again, then check once more. You use this version at the next stop.
 
 <a id="cli-2"></a>
 <a id="hands-on-cli-2-make-sure-the-project-rules-are-read-correctly"></a>
-### CLI-2: Will I have to repeat the rule next time?
-
-**Goal** — Save “Mark missing times as unknown” for next time.
-
-[Try two notices in A2](A2-cli-workflow.en.md#cli-5) to see if the assistant picked up the rule.
-
+<a id="cli-2-will-i-have-to-repeat-the-rule-next-time"></a>
 <a id="cli-3"></a>
 <a id="hands-on-cli-3-run-the-same-request-again-with-a-second-harness"></a>
-### CLI-3: Will a different assistant ask me before editing?
-
-**Goal** — Find out whether the assistant asks before editing.
-
-The tools, rules and permissions form the assistant’s **harness**. Check what it can read and whether it asks before every edit. No preview? Keep access read-only and edit the copy yourself.
-
-To compare how two assistants read files, [check the same handout link in A2](A2-cli-workflow.en.md#cli-8).
-
+<a id="cli-3-will-a-different-assistant-ask-me-before-editing"></a>
 <a id="cli-4"></a>
 <a id="hands-on-cli-4-observe-authentication-failure-with-fake-credentials"></a>
-### CLI-4: I’m signed in. Why can’t I edit the file?
+<a id="cli-4-im-signed-in-why-cant-i-edit-the-file"></a>
+### Stuck? See which kind of problem it is
 
-**Goal** — Tell a sign-in problem from a file permission problem. Just read the examples. No sign-in or key needed.
-
-<details markdown="1">
-<summary>Four sample errors</summary>
-
-- “Signed out” — Check your account.
-- The provider rejected the fake key `not-a-real-key`.
-- “Model not found” — Check its name and your model list.
-- “Write denied” — Check folder and sandbox permissions. Keep limits and edit by hand.
-
-</details>
+- **It says you’re not signed in.** Check your account first. You don’t need to change permissions.
+- **It says writing isn’t allowed.** You may still be in read-only mode. Switch to the mode in Exercise 2. There’s no need to open up everything.
+- **It changed something else too.** Restore the file first. Then say clearly which file and which line to change, and try again.
+- **It wants to read another folder.** Say no, and check that you opened only `shopping-list`.
+- **You have to repeat the rules every time.** Go to [B3](A2-cli-workflow.en.md#cli-5) to save them.
 
 ## 🎯 Curated Projects
 
-See [CLI models and permissions](../../resources/cli-agents-guide.en.md).
+Want to know which models a tool can use, or how to set its permissions? Find your tool in the [CLI agents guide](../../resources/cli-agents-guide.en.md).
 
-Stars are our recommendations for this course. Start with the five-star entries (`⭐⭐⭐⭐⭐`) that match your tool.
+Stars show how strongly this course recommends each one. Just start with the `⭐⭐⭐⭐⭐` entries that fit you.
 
-<div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Featured assistants and model tools" data-stage-projects="true">
+<div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Featured coding agents" data-stage-projects="true">
 <table align="center">
 <thead>
 <tr><th scope="col">Category</th><th scope="col">Project</th><th scope="col">Rating</th><th scope="col">Best for</th><th scope="col">Watch first</th></tr>
 </thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Official tools</th><td><a href="https://github.com/anthropics/claude-code">claude-code</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>You use Anthropic</td><td>Turn on approval prompts</td></tr>
-<tr><td><a href="https://github.com/openai/codex">codex</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>You have ChatGPT or OpenAI API access</td><td>Check approvals and sandbox limits</td></tr>
+<tr><td><a href="https://github.com/openai/codex">codex</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>You have a ChatGPT or OpenAI account</td><td>Check approvals and sandbox limits</td></tr>
 <tr><td><a href="https://github.com/google-gemini/gemini-cli">gemini-cli</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>You already use Gemini CLI</td><td>Check sign-in and sandbox settings</td></tr>
-<tr><td><a href="https://github.com/xai-org/grok-build">grok-build</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>You want to try xAI's developer tools</td><td>Start in a practice folder</td></tr>
+<tr><td><a href="https://github.com/xai-org/grok-build">grok-build</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>You want to try xAI’s developer tools</td><td>Start in a practice folder</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Assistants with a choice of providers</th><td><a href="https://github.com/anomalyco/opencode">opencode</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>You want to switch providers</td><td>Set rules and permissions separately</td></tr>
 <tr><td><a href="https://github.com/aaif-goose/goose">goose</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>You want terminal and desktop access</td><td>Enable only the extensions you need</td></tr>
 <tr><td><a href="https://github.com/Aider-AI/aider">aider</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>You use Git to compare edits</td><td>Auto-commits by default</td></tr>
 <tr><td><a href="https://github.com/earendil-works/pi">pi</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>You want to add extensions</td><td>No built-in sandbox</td></tr>
-<tr><td><a href="https://github.com/NousResearch/hermes-agent">hermes-agent</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>You want an assistant in a chat app</td><td>Check each tool's permissions</td></tr>
+<tr><td><a href="https://github.com/NousResearch/hermes-agent">hermes-agent</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>You want an assistant in a chat app</td><td>Check each tool’s permissions</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Routing and running models</th><td><a href="https://openrouter.ai/docs/faq">OpenRouter</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>You want one way to reach multiple providers</td><td>Set file permissions separately</td></tr>
-<tr><td><a href="https://github.com/ollama/ollama">ollama</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>You want to run a model on your computer</td><td>Check that you picked a local model</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Assistants inside an editor</th><td><a href="https://cursor.com/docs">Cursor</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>You want to watch the edits in your editor</td><td>Start with Ask to look without editing</td></tr>
+<tr><td><a href="https://docs.github.com/en/copilot">GitHub Copilot</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>You have a GitHub account</td><td>Agent edits files directly</td></tr>
 </tbody>
 </table>
 </div>
 
-<small>Tools and access checked · 2026-12-18 UTC</small>
+<small>Tools and permissions checked · 2026-12-18 UTC</small>
 
 <a id="a1-check"></a>
 
-## ✅ Self-check before A2
+<a id="-self-check-before-a2"></a>
+## ✅ Self-check before B2
 
-- [ ] I know who edited the line and what the assistant had permission to do.
-- [ ] I kept “by Friday” and removed the invented `15:00`.
-- [ ] I restored the copy and checked both lines against the original.
+- [ ] I let the assistant look only at `shopping-list`, and it told me about the mistake on line 4.
+- [ ] I opened the file and checked that only line 4 changed.
+- [ ] I restored the file once, then kept the correct version.
 
-Next, [reuse a rule in A2](A2-cli-workflow.en.md). Want the assistant to sound like you? [Give it an old reminder](A2-cli-workflow.en.md#style-practice). Look up tools in the [CLI guide](../../resources/cli-agents-guide.en.md).
+The README is fixed. Is the list the program makes correct? Go to [B2](code-and-test.en.md) and check it with tests. You can come back to the [CLI agents guide](../../resources/cli-agents-guide.en.md) at any time.
 
-> **Safety** — Examples only in this folder. Keep passwords, keys and login details out of chats, issues, logs and Git.
+> **Safety tip:** Keep only sample files in the practice folder. Don’t paste passwords, keys or login details into chats, and don’t save them in the project.

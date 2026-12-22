@@ -4,7 +4,7 @@
 
 # 练习 4：把完整 RAG 接起来
 
-← 回到 [Stage 6 — Memory & RAG](../../../stages/06-memory-rag.zh-Hans.md#练习-4完整-rag-流水线)
+← 回到 [C2 — Memory & RAG](../../../stages/06-memory-rag.zh-Hans.md#练习-4完整-rag-流水线)
 
 **RAG（Retrieval-Augmented Generation，检索增强生成）** 会先找数据，再让模型看着数据回答。它像开卷考试：先翻到对的页，再作答。
 
@@ -64,7 +64,7 @@ python starter_anthropic.py
 
 </details>
 
-**Stage 06 总预算**：五个 Path A 全部跑完，API 费用仍是 **$0**（不含下载、磁盘与电费）。选跑云端 Path 时，费用依 embedding／输入／输出 token 实际用量计算；先设小额账户上限，成功跑一次就停。
+**C2 总预算**：五个 Path A 全部跑完，API 费用仍是 **$0**（不含下载、磁碟与电费）。选跑云端 Path 时，费用依 embedding／输入／输出 token 实际用量计算；先设小额帐户上限，成功跑一次就停。
 
 ## ✅ 不连 API 的完整检查
 

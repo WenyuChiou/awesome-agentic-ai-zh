@@ -4,7 +4,7 @@
 
 # Exercise 3: Comparing Three Chunking Methods
 
-← Back to [Stage 6 — Memory & RAG](../../../stages/06-memory-rag.en.md#exercise-3-chunking-comparison)
+← Back to [C2 — Memory & RAG](../../../stages/06-memory-rag.en.md#exercise-3-chunking-comparison)
 
 **Chunking** splits a long document into passages. Long passages can bury details. Short ones may cut a sentence in half. Try different lengths and see which helps you find a complete answer.
 
@@ -53,7 +53,7 @@ python starter_anthropic.py
 
 </details>
 
-**Total Stage 06 budget**: Running all five Path A exercises keeps API fees at **$0** (downloads, disk space, and electricity excluded). Optional cloud paths are billed from actual embedding, input, and output token usage; set a small account cap and stop after one successful run.
+**Total C2 budget**: Running all five Path A exercises keeps API fees at **$0** (downloads, disk space, and electricity excluded). Optional cloud paths are billed from actual embedding, input, and output token usage; set a small account cap and stop after one successful run.
 
 ```powershell
 python test.py

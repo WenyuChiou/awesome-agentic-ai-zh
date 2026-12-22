@@ -2,9 +2,9 @@
 
 > [繁體中文](./subagent-advanced.md) | **简体中文** | [English](./subagent-advanced.en.md)
 
-> 📋 学过 [Stage 5.5](../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能) 和[cookbook](./subagent-cookbook.zh-Hans.md)，已经会用内置的子助手（subagent）了吗？接下来，你可以**自己写一个子助手**、**让几个子助手分工**，或**找出运行失败的原因**。
+> 📋 学过 [B4 的 5.5](../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能) 和[cookbook](./subagent-cookbook.zh-Hans.md)，已经会用内置的子助手（subagent）了吗？接下来，你可以**自己写一个子助手**、**让几个子助手分工**，或**找出执行失败的原因**。
 >
-> ⚠️ **开始前**，先读 Stage 5.5 的易混淆观念，再看示例集的 15 个情境，确认你知道什么时候该用内置的子助手。
+> ⚠️ **开始前**，先读 B4 5.5 的易混淆观念，再看范例集的 15 个情境，确认你知道什么时候该用内置的子助手。
 
 ---
 
@@ -176,7 +176,7 @@ description: Use PROACTIVELY before commits touching auth or payment code. Check
 
 ## §3 自制 subagent 的 debug 工具
 
-> 📌 **跟 [Stage 5.5 §易混淆 5 条 Gotcha](../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能) 角度不同**——
+> 📌 **跟 [B4 5.5 §易混淆 5 条 Gotcha](../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能) 角度不同**——
 > 5.5 Gotcha 是 "**best-practice-oriented**"：写 subagent 时就要注意的事
 > 子助手运行失败时，先检查下面 **5 个地方**。
 > 内容有 3 条重叠（tools / model / memory）但视角不同，可分开读
@@ -289,6 +289,6 @@ issues, error handling gaps. Per-issue: file:line + suggested fix.
 ## 接下来
 
 - **想看更多 dispatch recipe** → [`subagent-cookbook.zh-Hans.md`](./subagent-cookbook.zh-Hans.md)（15 个复制粘贴即用的派遣 prompt）
-- **想理解 subagent 跟 skill / MCP 的层次关系** → [Stage 5.5](../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能)
+- **想理解 subagent 跟 skill / MCP 的层次关系** → [B4 的 5.5](../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能)
 - **想跑 multi-agent coordination**（Pattern B）→ [agent-collab-skills](https://github.com/WenyuChiou/agent-collab-skills) plugin
 - **词汇快查** → [`glossary.zh-Hans.md` § 5. Claude Code 生态](./glossary.zh-Hans.md#subagent子-agent)

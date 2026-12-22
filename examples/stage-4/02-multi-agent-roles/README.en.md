@@ -1,16 +1,16 @@
 <div align="right">
-  <a href="./README.md">Traditional Chinese</a> | <a href="./README.zh-Hans.md">Simplified Chinese</a> | <strong>English</strong>
+  <a href="./README.md">繁體中文</a> | <a href="./README.zh-Hans.md">简体中文</a> | <strong>English</strong>
 </div>
 
 # Exercise 2: Multi-Agent Role Allocation (CrewAI)
 
-Pairs with [Stage 4 — Workflow Graphs & Agent Frameworks](../../../stages/04-agent-frameworks.en.md) Exercise 2.
+Pairs with [C3 — Workflow Graphs & Agent Frameworks](../../../stages/04-agent-frameworks.en.md) Exercise 2.
 > 🎓 **How to use this**: First run the provided `starter.py` (`python starter.py`), then change exactly one small thing and run the existing test again: `python test.py`. If the test fails, undo or fix that one change and try again. You do not need to rename the file or rewrite the whole solution. See [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md) for the full method.
 
 > 📚 **Want the chapter-length version?** The starter in this folder is an illustrative build focused on the core pattern plus two SDK paths — it is not in-depth teaching material. Recommended for depth:
 > - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ the most complete Chinese-language course out there — chapter by chapter, plus 16 production capabilities. **This exercise maps to hello-agents' multi-agent roles / Crew chapter**
 > - [CrewAI Examples repo](https://github.com/crewAIInc/crewAI-examples) (official sequential / hierarchical templates; ⚠️ archived 2026-04, still worth reading as reference)
-> - Full references in [Stage 4 Curated Projects](../../../stages/04-agent-frameworks.en.md#-curated-projects)
+> - Full references in [C3 Curated Projects](../../../stages/04-agent-frameworks.en.md#-curated-projects)
 
 
 ## Task
@@ -26,7 +26,7 @@ This is a **role-based pipeline**: describe each role, goal, and task, then Crew
 
 ## How to run — two paths
 
-> ⚠️ **Give each exercise its own Python 3.11 `.venv`.** Do not mix the five Stage 4 `requirements.txt` files.
+> ⚠️ **Give each exercise its own Python 3.11 `.venv`.** Do not mix the five C3 `requirements.txt` files.
 
 ### Path A (default, free, local)
 

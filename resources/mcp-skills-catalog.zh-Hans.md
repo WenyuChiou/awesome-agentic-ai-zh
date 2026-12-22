@@ -10,7 +10,7 @@
 2. 先看官方代管的服务或参考示例，再查谁在维护、授权怎么规定，以及工具需要哪些权限。
 3. 先用测试数据，只开放必要的读取权限（read-only）。要写入、发送或删除数据时，必须先让人批准。
 
-完整安装与测试放在 [Stage 5](../stages/05-claude-code-ecosystem.zh-Hans.md)；这一页只帮你找到候选项目。
+完整安装与测试放在 [B4](../stages/05-claude-code-ecosystem.zh-Hans.md)；这一页只帮你找到候选项目。
 
 ## 🧩 先分清五个词
 
@@ -254,7 +254,7 @@
 
 **教什么**：为 coding agent 打造的 React 简报框架——用自然语言描述简报、让 Claude Code / Codex / Cursor 写出 React slides；内附 `/create-slide`、`/slide-authoring` 两个 Claude Code Skill。
 **适合谁**：想让 agent 直接产出“代码即简报、可进 git 版控”的人，跟 PowerPoint-MCP 走 .pptx 不同路。
-**备注**：TypeScript / React / Vite，`npx @open-slide/cli init` 起手。它是 agent-native 工具（agent 来写），不是 Stage 4 那种构建 agent 的编排框架。
+**备注**：TypeScript / React / Vite，`npx @open-slide/cli init` 起手。它是 agent-native 工具（agent 来写），不是 C3 那种建构 agent 的编排框架。
 
 ### [tfriedel/claude-office-skills](https://github.com/tfriedel/claude-office-skills) ⭐⭐⭐
 
@@ -419,7 +419,7 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 
 **教什么**：GitHub 官方 MCP——issue / PR / repo / Actions / Codespaces 操作。
 **适合谁**：需要查 repository、整理 issue 或协助 PR review 的 GitHub 用户。
-**备注**：优先使用 OAuth 或最小权限 token；创建 issue、修改 PR 和触发 workflow 前保留人工批准。Track A 的 A3 动手练习 CLI-9 会使用这个入口。
+**备注**：优先使用 OAuth 或最小权限 token；建立 issue、修改 PR 与触发 workflow 前保留人工批准。路线 B 的 B5 动手练习 CLI-9 会使用这个入口。
 
 ### [sooperset/mcp-atlassian](https://github.com/sooperset/mcp-atlassian) ⭐⭐⭐⭐⭐
 
@@ -1307,7 +1307,7 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 
 **教什么**：用一组研究 Skills 涵盖文献分流、研究设计、project context、论文写作与 multi-AI delegation，并以 marketplace 方式提供。
 **适合谁**：研究生 / 博后想一次获取“研究全流程”skill set。
-**备注**：marketplace 形式，跟 Stage 5.4 教的 plugin/marketplace 概念对齐。
+**备注**：marketplace 形式，跟 B4 的 5.4 教的 plugin/marketplace 概念对位。
 
 ### [WenyuChiou/academic-writing-skills](https://github.com/WenyuChiou/academic-writing-skills) ⭐⭐⭐
 
@@ -1364,7 +1364,7 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 <details markdown="1">
 <summary>展开第 14 类精选项目</summary>
 
-> ⚠️ **maintainer 自家项目区**：以下是维护者把 daily workflow 抽出来公开的 delegation skills。选收标准是能否锁定责任、输入、输出与验收，不看 popularity。Multi-LLM 工具变化快，请和 Stage 7 的 production framework 一起评估。
+> ⚠️ **maintainer 自家项目区**：以下是维护者把 daily workflow 抽出来公开的 delegation skills。选收标准是能否锁定责任、输入、输出与验收，不看 popularity。Multi-LLM 工具变化快，请和 C4 的 production framework 一起评估。
 
 <!-- not-an-entry -->
 ### Delegation skills 的组合（composition）
@@ -1422,7 +1422,7 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 
 **教什么**：Claude Code marketplace for multi-agent collaboration——task splitter、output reconciler、adversarial debate、shared memory、acceptance gate。
 **适合谁**：要协调多个 delegate、想看 multi-agent coordination 怎么打包成 marketplace 的人。
-**备注**：experimental——别把它当作生产级 framework，当作维护者把自己 setup 公开的 reference 看就好。要可上线部署的请看 Stage 7 的 LangGraph / Microsoft Agent Framework / CrewAI。
+**备注**：experimental——别把它当生产级 framework，当作维护者把自己 setup 公开的 reference 看就好。要可上线部署的请看 C4 的 LangGraph / Microsoft Agent Framework / CrewAI。
 
 ---
 
@@ -1463,7 +1463,7 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 </div>
 
 **教什么**：多角色 AI hedge fund 模拟，bull / bear / 基本面 / 技术面 / 风控 agent 协作产生 trade recommendation。
-**适合谁**：看过 Stage 7 multi-agent 想要一个完整应用案例的学习者；对 agent + 金融交叉领域有兴趣的人。
+**适合谁**：看过 C4 multi-agent 想要一个完整应用案例的学习者；对 agent + 金融交叉领域有兴趣的人。
 **备注**：MIT 授权；**模拟性质、非投资建议**。
 
 ---

@@ -1,6 +1,6 @@
 # Read a GitHub project page and edit a document with others
 
-> [繁體中文](./github-guide.md) | **English** | [简体中文](./github-guide.zh-Hans.md)
+> [繁體中文](./github-guide.md) | [简体中文](./github-guide.zh-Hans.md) | **English**
 
 <a id="find-a-project"></a>
 <a id="-find-an-open-source-tool"></a>
@@ -161,4 +161,4 @@ Stars show reading priority. ⭐⭐⭐⭐⭐ essential, ⭐⭐⭐⭐ recommended
 
 ## What’s next?
 
-Want to look up data yourself? [Use Python to check a GitHub follower count](first-python.en.md#first-local-exercise). You can also [return to Stage 0](../stages/00-foundations.en.md) or see how an assistant uses a weather tool in [Stage 3](../stages/03-tool-use-and-hello-agent.en.md).
+Want to look up data yourself? [Use Python to check a GitHub follower count](first-python.en.md#first-local-exercise). You can also [return to Stage 0](../stages/00-foundations.en.md) or see how an assistant uses a weather tool in [C1](../stages/03-tool-use-and-hello-agent.en.md).

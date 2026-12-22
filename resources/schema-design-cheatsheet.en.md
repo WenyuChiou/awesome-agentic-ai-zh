@@ -2,7 +2,7 @@
 
 > [繁體中文](./schema-design-cheatsheet.md) | [简体中文](./schema-design-cheatsheet.zh-Hans.md) | **English**
 
-> In [Stage 3 — Tool Use & Your First Agent Loop](../stages/03-tool-use-and-hello-agent.en.md), how do you tell a model which inputs a tool needs? These 5 rules and 5 common mistakes show you how to write a tool or function schema.
+> In [C1 — Tool Use & Your First Agent Loop](../stages/03-tool-use-and-hello-agent.en.md), how do you tell a model which inputs a tool needs? These 5 rules and 5 common mistakes show you how to write a tool or function schema.
 
 > Both the model and the program use the schema. Even with a clear schema, validate inputs in the application and run evaluations on a fixed set of cases. Specification checked on 2026-08-27 UTC.
 
@@ -163,5 +163,5 @@ This JSON shape is an application convention, not a mandatory format for every A
 - [Anthropic — Define Tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools) — official schema and description guidance
 - [Anthropic — Handle Tool Calls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls) — Tool Result and `is_error`
 - [OpenAI — Function Calling](https://developers.openai.com/api/docs/guides/function-calling) — strict mode and function schema specification
-- [Stage 3 — Tool Use & Your First Agent Loop](../stages/03-tool-use-and-hello-agent.en.md) — main exercises
-- [Stage 5.2 — MCP foundation](../stages/05-claude-code-ecosystem.en.md#52--mcp-model-context-protocol--foundation) — MCP servers also use tool schemas, but host, permissions, and protocol layers differ
+- [C1 — Tool Use & Your First Agent Loop](../stages/03-tool-use-and-hello-agent.en.md) — main exercises
+- [B4, section 5.2 — MCP foundation](../stages/05-claude-code-ecosystem.en.md#52--mcp-model-context-protocol--foundation) — MCP servers also use tool schemas, but host, permissions, and protocol layers differ

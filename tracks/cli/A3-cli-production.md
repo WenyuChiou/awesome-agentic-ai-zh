@@ -1,8 +1,8 @@
 # B5 — 從一個需求，跑到可以合併
 
-<a id="a3--把-cli-agent-接進安全的團隊流程"></a>
-
 > **繁體中文** | [简体中文](./A3-cli-production.zh-Hans.md) | [English](./A3-cli-production.en.md)
+
+<a id="a3--把-cli-agent-接進安全的團隊流程"></a>
 
 > [← B、C 共用](../../stages/harness-and-loop.md) · **路線 B · 用 Coding agent 開發** · 下一站：[結業專題](../../CAPSTONE.md#track-a-project)
 

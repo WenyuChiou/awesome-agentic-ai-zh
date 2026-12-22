@@ -2,9 +2,9 @@
 
 > [繁體中文](./subagent-advanced.md) | [简体中文](./subagent-advanced.zh-Hans.md) | **English**
 
-> 📋 Have you tried the built-in subagents in [Stage 5.5](../stages/05-claude-code-ecosystem.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature) and the [cookbook](./subagent-cookbook.en.md)? Here you’ll learn to **write a subagent**, **split work across several subagents** and **debug a failed run**.
+> 📋 Have you tried the built-in subagents in [B4, section 5.5](../stages/05-claude-code-ecosystem.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature) and the [cookbook](./subagent-cookbook.en.md)? Here you’ll learn to **write a subagent**, **split work across several subagents** and **debug a failed run**.
 >
-> ⚠️ **Before you start**, review the common misconceptions in Stage 5.5 and the 15 cookbook scenarios. Check that you know when to use a built-in subagent.
+> ⚠️ **Before you start**, review the common misconceptions in B4, section 5.5, and the 15 cookbook scenarios. Check that you know when to use a built-in subagent.
 
 ---
 
@@ -176,8 +176,8 @@ When you want to run 2+ subagents together, how should you compose them? The 3 p
 
 ## §3 Debugging Tools for Custom Subagents
 
-> 📌 **Different angle from [Stage 5.5 §Clarifying 5 Gotchas](../stages/05-claude-code-ecosystem.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature)**:
-> Stage 5.5 Gotchas are **best-practice-oriented**: things to pay attention to when writing a subagent
+> 📌 **Different angle from [B4 5.5 §Clarifying 5 Gotchas](../stages/05-claude-code-ecosystem.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature)**:
+> The 5.5 Gotchas are **best-practice-oriented**: things to pay attention to when writing a subagent
 > If a subagent fails, check these **5 places** first.
 > 3 topics overlap (tools / model / memory), but the angle differs; read both for full coverage
 
@@ -289,6 +289,6 @@ This is fully self-contained. The subagent can run from this prompt without any 
 ## Next Steps
 
 - **More dispatch recipes** → [`subagent-cookbook.en.md`](./subagent-cookbook.en.md) (15 copy-paste dispatch prompts)
-- **Understand how subagents relate to skills / MCP** → [Stage 5.5](../stages/05-claude-code-ecosystem.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature)
+- **Understand how subagents relate to skills / MCP** → [B4, section 5.5](../stages/05-claude-code-ecosystem.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature)
 - **Run multi-agent coordination** (Pattern B) → the [agent-collab-skills](https://github.com/WenyuChiou/agent-collab-skills) plugin
 - **Vocabulary quick lookup** → [`glossary.en.md` § 5. Claude Code ecosystem](./glossary.en.md#5-claude-code-ecosystem)

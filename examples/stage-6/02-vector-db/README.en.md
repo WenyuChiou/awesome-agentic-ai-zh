@@ -4,7 +4,7 @@
 
 # Exercise 2: Vector DB and Two Kinds of Search
 
-← Back to [Stage 6 — Memory & RAG](../../../stages/06-memory-rag.en.md#exercise-2-vector-db)
+← Back to [C2 — Memory & RAG](../../../stages/06-memory-rag.en.md#exercise-2-vector-db)
 
 Can you find the same document if you rephrase a question? Save the documents and their vectors in a **vector database (Vector DB)**, then search with two questions that mean the same thing.
 
@@ -53,7 +53,7 @@ python starter_anthropic.py
 
 </details>
 
-**Total Stage 06 budget**: Running all five Path A exercises keeps API fees at **$0** (downloads, disk space, and electricity excluded). Optional cloud paths are billed from actual embedding, input, and output token usage; set a small account cap and stop after one successful run.
+**Total C2 budget**: Running all five Path A exercises keeps API fees at **$0** (downloads, disk space, and electricity excluded). Optional cloud paths are billed from actual embedding, input, and output token usage; set a small account cap and stop after one successful run.
 
 ```powershell
 python test.py
@@ -71,7 +71,7 @@ The tests don't download a model. The vector DB isn't tied to Claude, OpenAI, or
 | Simple and fast | A great fit | Needs embedding first |
 | Real-world RAG | Often paired with BM25 | Often merged with keyword results |
 
-Merging keyword and vector results is called **hybrid search**. This exercise keeps the two separate first so the difference is clear; the Stage 6 main chapter links out to Qdrant's and Weaviate's official hybrid search docs.
+Merging keyword and vector results is called **hybrid search**. This exercise keeps the two separate first so the difference is clear; the C2 main chapter links out to Qdrant's and Weaviate's official hybrid search docs.
 
 ## Chroma's two storage modes
 
@@ -104,7 +104,7 @@ results = semantic_query(collection, "where to drink coffee", top_k=3)
 - Indexing and querying must use the same embedding function.
 - Too large a `top_k` brings back noise; test `3`, `5`, and `10` with real questions first.
 - When you need the data to persist on disk, pass `build_collection(path="./chroma_db")` a clear folder.
-- When you need real BM25 + vector hybrid search, see Stage 6's Qdrant or Weaviate path.
+- When you need real BM25 + vector hybrid search, see C2's Qdrant or Weaviate path.
 
 </details>
 

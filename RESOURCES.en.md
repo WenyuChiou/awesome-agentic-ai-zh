@@ -32,7 +32,7 @@ A **Skill** is like a recipe an assistant can follow again. Along with the instr
 
 **Plugin**: an installable package provided by a host. It may bundle Skills, commands, hooks, or MCP configuration; Plugins are not part of the MCP specification.
 
-For a hands-on example, go to [Stage 5](stages/05-claude-code-ecosystem.en.md). To separate Apps / Connectors, CLI Agents, and MCP Servers, see the [CLI Agents Guide](resources/cli-agents-guide.en.md).
+For a hands-on example, go to [B4](stages/05-claude-code-ecosystem.en.md). To separate Apps / Connectors, CLI Agents, and MCP Servers, see the [CLI Agents Guide](resources/cli-agents-guide.en.md).
 
 ## 📚 Five safe starting points
 

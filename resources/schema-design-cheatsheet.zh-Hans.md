@@ -2,7 +2,7 @@
 
 > [繁體中文](./schema-design-cheatsheet.md) | **简体中文** | [English](./schema-design-cheatsheet.en.md)
 
-> 做 [Stage 3 — 工具使用与第一个 Agent Loop](../stages/03-tool-use-and-hello-agent.zh-Hans.md) 的练习时，怎么告诉模型一个工具需要哪些数据？这里用 5 条原则和 5 个常见错误，带你写工具或函数的规格（Schema）。
+> 做 [C1 — 工具使用与第一个 Agent Loop](../stages/03-tool-use-and-hello-agent.zh-Hans.md) 的练习时，怎么告诉模型一个工具需要哪些资料？这里用 5 条原则和 5 个常见错误，带你写工具或函数的规格（Schema）。
 
 > 模型和程序都会参考这份规格。即使规格写得清楚，程序仍要检查输入，也要用固定案例评测。规格查核于 2026-08-27 UTC。
 
@@ -163,5 +163,5 @@ Tool 失败只回 `null` 或 `{}`，模型可能把空数据当成功。返回�
 - [Anthropic — Define Tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools) — 官方 schema 与 description 指南
 - [Anthropic — Handle Tool Calls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls) — Tool Result 与 `is_error`
 - [OpenAI — Function Calling](https://developers.openai.com/api/docs/guides/function-calling) — strict mode 与 function schema 规格
-- [Stage 3 — 工具使用与第一个 Agent Loop](../stages/03-tool-use-and-hello-agent.zh-Hans.md) — 主要动手练习
-- [Stage 5.2 — MCP 基础](../stages/05-claude-code-ecosystem.zh-Hans.md#52--mcpmodel-context-protocol-基础) — MCP server 也使用 tool schema，但 host、权限与协议层不同
+- [C1 — 工具使用与第一个 Agent Loop](../stages/03-tool-use-and-hello-agent.zh-Hans.md) — 主要动手练习
+- [B4 5.2 — MCP 基础](../stages/05-claude-code-ecosystem.zh-Hans.md#52--mcpmodel-context-protocol-基础) — MCP server 也使用 tool schema，但 host、权限与协议层不同

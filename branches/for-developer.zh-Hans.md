@@ -11,7 +11,25 @@
 
 新同事照着项目的说明文件 `README.md` 安装，读到一半就卡住了。你可以请 AI 编程助手找出容易让人误会的地方。这次只改一句，看看改完有没有更清楚，也检查命令有没有被改动。
 
-还没用过编程助手？从 [A1](../tracks/cli/A1-cli-intro.zh-Hans.md) 选工具，到 [A2](../tracks/cli/A2-cli-workflow.zh-Hans.md) 练习交代工作。读完 [Stage 5](../stages/05-claude-code-ecosystem.zh-Hans.md) 的 5.1–5.4，再到 [A3](../tracks/cli/A3-cli-production.zh-Hans.md) 练习检查改动。想换操作界面，建议选修 [Stage 8](../stages/08-agent-interfaces.zh-Hans.md)。如果你已经做出自己的工具，[Stage 7](../stages/07-multi-agent-production.zh-Hans.md) 会带你测试它，并设置哪些动作要先经人批准。
+<a id="choose-your-route"></a>
+### 接下来走哪一条？
+
+先做这一页的第一个练习。想再往下学，照你要做的事挑一条。
+
+<div class="reader-table-picker" align="center" markdown="1">
+
+| 你想做的事 | 走哪一条 | 从这里开始 |
+|:---|:---|:---|
+| 请助手改程序、修错、写测试 | **路线 B** | [B1 改一行，再还原](../tracks/cli/A1-cli-intro.zh-Hans.md) |
+| 让助手照团队的规则做事 | **路线 B** | [B3 存规则](../tracks/cli/A2-cli-workflow.zh-Hans.md)，再到 [B、C 共用](../stages/harness-and-loop.zh-Hans.md) |
+| 自己写一个 Agent 给别人用 | **路线 C** | [C1 工具与循环](../stages/03-tool-use-and-hello-agent.zh-Hans.md) |
+| 只想先写好消息和文件 | **路线 A** | [A1 交代事情](./for-everyday-users.zh-Hans.md#reminder-practice) |
+
+</div>
+
+第一次用 AI 助手？三条路都建议先读[共用基础 Stage 0–3](../README.zh-Hans.md#共用基础stage-03)，约一周。
+
+已经天天在用 Coding agent？直接看[加一道检查](../stages/harness-and-loop.zh-Hans.md#harness)和 [B5 的完整流程](../tracks/cli/A3-cli-production.zh-Hans.md)。
 
 ## 🎯 学习目标
 
@@ -156,7 +174,13 @@ git diff --check
 - [ ] 我检查过修改前后的差异，也跑过格式检查。
 - [ ] 我能只还原这一句。助手没有推送、合并或部署。
 
-下一站：设计 Skills／MCP 走 [Stage 5](../stages/05-claude-code-ecosystem.zh-Hans.md)；做 Eval、Observability 与 production gate 走 [Stage 7](../stages/07-multi-agent-production.zh-Hans.md)；比较 CLI agents 看 [CLI agent 指南](../resources/cli-agents-guide.zh-Hans.md)。
+**下一站，挑一个。**
+
+- 每次都要重讲规则：到 [B3](../tracks/cli/A2-cli-workflow.zh-Hans.md) 存规则、做 Skill。
+- 想接数据库或文件：到 [B4](../stages/05-claude-code-ecosystem.zh-Hans.md)，先练只读的连接。
+- 怕它改坏却没人发现：到 [B、C 共用](../stages/harness-and-loop.zh-Hans.md#harness)，加存档前检查。
+- 自己做的 Agent 要给别人用：到 [C4](../stages/07-multi-agent-production.zh-Hans.md) 做评测、纪录和复原。
+- 还在挑工具：看 [CLI 助手指南](../resources/cli-agents-guide.zh-Hans.md)。
 
 <details markdown="1"><summary>⏱ 展开：时间、环境、费用与 secret 边界</summary>
 第一个练习约需 20–40 分钟。使用可丢弃 repo 或新 branch，先看 `git status`，不要让代理覆盖同事或其他工具正在修改的文件。API key 放环境变量或 secret store，不放进 prompt、README 或 commit；关闭不需要的网络、外部目录与 shell 权限。费用随 Model、Provider、输入量和重试次数变化。沙箱（Sandbox）可以限制程序能读写哪些文件。再检查它能连接哪些服务、能用谁的账号和凭证，以及哪些操作要等人批准。

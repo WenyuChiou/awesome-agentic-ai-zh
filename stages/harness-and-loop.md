@@ -23,7 +23,7 @@
 <details markdown="1">
 <summary>路線 C：五分鐘準備好練習資料夾</summary>
 
-1. [下載買菜清單](https://github.com/WenyuChiou/awesome-agentic-ai-zh/raw/main/examples/shopping-list/shopping-list.zip)，解壓縮，在資料夾裡開終端機。
+1. [下載買菜清單](../examples/shopping-list/shopping-list.zip)，解壓縮，在資料夾裡開終端機。
 2. 打開 `shopping.py`，把 `if food in fridge:` 換成下面這行，前面的空格留著。
 
 ```python

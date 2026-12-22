@@ -4,7 +4,7 @@
 
 # 练习 1：Embeddings 与相似内容搜索
 
-← 回到 [Stage 6 — Memory & RAG](../../../stages/06-memory-rag.zh-Hans.md#练习-1embeddings)
+← 回到 [C2 — Memory & RAG](../../../stages/06-memory-rag.zh-Hans.md#练习-1embeddings)
 
 想象你把每句话放到一张大地图上。意思接近的句子会站得比较近。**Embedding（嵌入向量）**，就是每句话在这张地图上的数字坐标。
 
@@ -61,7 +61,7 @@ Anthropic 目前没有自家的 embedding API；[Anthropic 官方 embedding 指�
 
 </details>
 
-**Stage 06 总预算**：五个 Path A 全部跑完，API 费用仍是 **$0**（不含下载、磁盘与电费）。选跑云端 Path 时，费用依 embedding／输入／输出 token 实际用量计算；先设小额账户上限，成功跑一次就停。
+**C2 总预算**：五个 Path A 全部跑完，API 费用仍是 **$0**（不含下载、磁碟与电费）。选跑云端 Path 时，费用依 embedding／输入／输出 token 实际用量计算；先设小额帐户上限，成功跑一次就停。
 
 ## ✅ 不下载模型也能验证
 

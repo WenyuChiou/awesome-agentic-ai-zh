@@ -1,6 +1,6 @@
 # 看懂 GitHub 项目页，和别人一起改文档
 
-> [繁體中文](./github-guide.md) | [English](./github-guide.en.md) | **简体中文**
+> [繁體中文](./github-guide.md) | **简体中文** | [English](./github-guide.en.md)
 
 <a id="find-a-project"></a>
 <a id="-怎么找现成的开源工具"></a>
@@ -161,4 +161,4 @@ git pull --ff-only
 
 ## 下一步
 
-想自己查数据？试试[用 Python 查询 GitHub 账号的关注者人数](first-python.zh-Hans.md#first-local-exercise)。也可以[回到 Stage 0](../stages/00-foundations.zh-Hans.md)，或到 [Stage 3](../stages/03-tool-use-and-hello-agent.zh-Hans.md) 看助手怎么使用天气工具。
+想自己查资料？试试[用 Python 查 GitHub 账号的追踪者人数](first-python.zh-Hans.md#first-local-exercise)。也可以[回到 Stage 0](../stages/00-foundations.zh-Hans.md)，或到 [C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md) 看助手怎么使用天气工具。

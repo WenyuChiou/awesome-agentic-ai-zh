@@ -1,8 +1,8 @@
 # Stage 1 — 认识语言模型
 
-<a id="stage-1--llm-基础llm-basics" name="user-content-stage-1--llm-基础llm-basics"></a>
+> [繁體中文](./01-llm-basics.md) | **简体中文** | [English](./01-llm-basics.en.md)
 
-> [繁體中文](./01-llm-basics.md) | [English](./01-llm-basics.en.md) | **简体中文**
+<a id="stage-1--llm-基础llm-basics" name="user-content-stage-1--llm-基础llm-basics"></a>
 
 如果你问 <a class="agent-product" href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt="" width="24" height="24" align="middle" /> <strong>Meta Muse</strong></a>“东京今天会下雨，出门要带什么？”它可能会提醒你带伞。
 
@@ -36,6 +36,8 @@
 ## 先认识六个核心词
 
 整理餐费时，光看“改成 130 元”，很难知道要改哪一笔。如果前面还有“午餐记错了”，意思就清楚多了。
+
+建议先看懂前三个词。后三个是调整模型的设置，写程序时再回来看就好。
 
 <div class="reader-core-terms" role="region" tabindex="0" aria-label="语言模型的六个核心词">
 <table align="center">
@@ -83,6 +85,8 @@
 7. [Ollama 官网](https://ollama.com) — 安装并启动本地服务。
 
 助手查对了开馆时间，却一天排了四个景点。明明说好“不要太赶”，怎么还是这么赶？到 [Stage 2 练习写提示词](02-prompt-engineering.zh-Hans.md)，把想法说得更具体。
+
+**三条路线共用的部分到这里。** 走路线 A 或 B，现在就可以去 Stage 2。打算走路线 C，建议先做完[第一个程序练习](#第一次练习怎样开始)。
 
 <a id="模型如何从数据走到-agent" name="user-content-模型如何从数据走到-agent"></a>
 <a id="我周二下午有怎么接" name="user-content-我周二下午有怎么接"></a>
@@ -136,7 +140,9 @@
 
 <a id="第一次练习怎样开始" name="user-content-第一次练习怎样开始"></a>
 
-## 想用程序问模型吗？（选读）
+<a id="想用程序问模型吗选读" name="user-content-想用程序问模型吗选读"></a>
+
+## 想用程序问模型吗？（路线 C 建议先做）
 
 程序通过**应用程序接口（Application Programming Interface，API）** 向模型提问、接收回答。想试着写程序时，选一条路就好。
 
@@ -571,7 +577,7 @@ print("\n✅ 练习 3 通过（Anthropic）— 已计算本次成本；跨模型
 
 **Path A（本地 Ollama）**
 
-沿用练习 1 的 `gemma4:e4b`。到 Stage 3 练习调用工具时，再换 `qwen2.5:3b`。
+沿用练习 1 的 `gemma4:e4b`。到 C1 练习调用工具时，再换 `qwen2.5:3b`。
 
 已经装好 Gemma，也启动了 [Ollama](https://ollama.com)？直接看 Python 程序就好。
 

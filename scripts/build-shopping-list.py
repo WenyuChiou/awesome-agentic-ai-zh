@@ -5,6 +5,7 @@ import zipfile
 
 FOLDER = Path(__file__).resolve().parents[1] / "examples/shopping-list"
 FILES = (".gitignore", "README.txt", "shopping.py", "test_shopping.py")
+KITS = {"zh-TW": "shopping-list.zip", "zh-Hans": "shopping-list.zh-Hans.zip", "en": "shopping-list.en.zip"}
 
 
 def pack(source: Path, target: Path) -> None:
@@ -17,4 +18,5 @@ def pack(source: Path, target: Path) -> None:
 
 
 if __name__ == "__main__":
-    pack(FOLDER / "zh-TW", FOLDER / "shopping-list.zip")
+    for language, name in KITS.items():
+        pack(FOLDER / language, FOLDER / name)

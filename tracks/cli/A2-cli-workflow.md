@@ -1,8 +1,8 @@
 # B3 — 每次都要重講一次嗎？
 
-<a id="a2--讓-cli-agent-每次都照同一套方法做事"></a>
-
 > **繁體中文** | [简体中文](./A2-cli-workflow.zh-Hans.md) | [English](./A2-cli-workflow.en.md)
+
+<a id="a2--讓-cli-agent-每次都照同一套方法做事"></a>
 
 > [← B2 改程式](code-and-test.md) · **路線 B · 用 Coding agent 開發** · [下一站：B4 接工具](../../stages/05-claude-code-ecosystem.md)
 

@@ -1,12 +1,16 @@
-# Stage 6 — 查资料、记偏好
+# C2 — 查资料、记偏好
 
 > [繁體中文](./06-memory-rag.md) | **简体中文** | [English](./06-memory-rag.en.md)
+
+<a id="stage-6--查资料记偏好"></a>
+
+> [← C1 工具与循环](03-tool-use-and-hello-agent.zh-Hans.md) · **路线 C · 自己建一套流程** · [下一站：C3 排流程](04-agent-frameworks.zh-Hans.md)
 
 <!-- freshness: canonical=stages/06-memory-rag.md; verified_on=2026-12-16; scope=rag,retrieval,embeddings,vector-stores,memory,evaluation,project-status; max_age_days=90 -->
 
 <a id="stage-6--rag-与-memory先找数据再记住重要的事"></a>
 
-写台北旅游简介时，查一个景点，翻开公告就好。手上有几百份资料时，怎么找到要看的那一段？拿虚构的星光馆来试试。你问“星光馆周二几点开？”
+在 C1，气温有工具可以查。如果答案写在文件里呢？只有一份公告，贴给助手就好。有几百份时，怎么找到要看的那一段？拿虚构的星光馆来试试。你问“星光馆周二几点开？”
 
 助手先找到星光馆的公告“周一休馆，周二至周日上午 9 点开馆”，再回答“周二上午 9 点。出处是星光馆的开馆公告。”
 
@@ -72,6 +76,8 @@
 </div>
 
 ## 🚪 进入条件与阅读路径
+
+做完 [C1](03-tool-use-and-hello-agent.zh-Hans.md) 练习 1–3，知道程序怎么替模型查资料，就可以开始。
 
 - **先练习查资料。** 从[练习 1](#stage6-practice)做到第 4 题，对照新人手册核对答案。
 - **再换你试。** 到[星光馆小项目](#stage6-museum)查开馆时间和票价，做完再[自我检查](#stage6-check)。想让助手记住偏好，再做[练习 5](#stage6-memory)。
@@ -300,7 +306,8 @@ python starter.py
 
 <a id="stage6-check"></a>
 
-## ✅ 进入 Stage 7 前的自我检查
+<a id="-进入-stage-7-前的自我检查"></a>
+## ✅ 进 C3 前的自我检查
 
 - [ ] 我能说出找公告、依公告回答和记住偏好有什么不同。
 - [ ] 我能解释为什么要分段，以及怎么用数字找出意思相近的段落。
@@ -308,4 +315,6 @@ python starter.py
 - [ ] 我用同一组问题比较过两种找法。
 - [ ] 如果有做记忆功能，我确认只存获准的数据，用户也能查看、修改和删除。
 
-改完程序，这两题还能答对吗？带着两次的记录，到 [Stage 7 — Agent 上线工程：可测、可看、可停、可恢复](07-multi-agent-production.zh-Hans.md) 再试一次。
+会查气温，也会查公告了。想请助手写一篇旅游简介，哪一步先做？谁来决定能不能发布？到 [C3 — 排流程](04-agent-frameworks.zh-Hans.md) 把步骤画出来。
+
+把这两题和你的纪录留着，到 C4 会拿来出考卷。

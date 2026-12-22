@@ -6,7 +6,7 @@
 
 這個 repo **本來就是設計給社群一起改良的**——一個人 curate 永遠跟不上 AI agent 生態的變化速度。Maintainer 一個季度跑 1 次 review 不夠，需要更多眼睛看。
 
-這份 catalog 分**兩條軌道**：**路線 A**（CLI Power User，`tracks/cli/A1-A3`）跟 **路線 B**（Agent Builder，`stages/03-08`，包含 Stage 7.5）。貢獻時請註明你動的是哪條軌道——兩條的 audience 不一樣。
+這份教材分**三條路線**：**路線 A** 直接用 AI Agent（`branches/for-everyday-users.md`）、**路線 B** 用 Coding agent 開發（`tracks/cli/` 和 `stages/05`）、**路線 C** 自己建一套 Agentic Workflow（`stages/03`、`04`、`06`、`07`）。貢獻時請註明你動的是哪條路線，三條的讀者不一樣。
 
 ## 🚪 第一次貢獻：好上手的 5 個切入點
 

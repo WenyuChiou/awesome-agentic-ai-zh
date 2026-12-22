@@ -6,7 +6,7 @@
 
 先挑一个你想做的示例，照着第一步试一次。需要更完整的做法时，再展开后面的步骤。
 
-如果名词还不熟，先回 [Stage 5：Claude Code 生态系统](../stages/05-claude-code-ecosystem.zh-Hans.md)。想比较 OpenRouter、Pi、OpenCode 与 Ollama，直接看[完整 CLI Agent 指南](cli-agents-guide.zh-Hans.md)。
+如果名词还不熟，先回 [B4：Claude Code 生态系](../stages/05-claude-code-ecosystem.zh-Hans.md)。想比较 OpenRouter、Pi、OpenCode 与 Ollama，直接看[完整 CLI Agent 指南](cli-agents-guide.zh-Hans.md)。
 
 ## 📌 这份 Cookbook 帮你做什么
 
@@ -424,7 +424,7 @@ aider --model ollama_chat/gemma4:e4b
 | 找不到 Ollama model | 跑 `ollama list`，确认 tag 正好是 `gemma4:e4b` |
 | 回答很慢或内存不足 | 改用 `gemma4:e2b`，并缩小任务与 context |
 | Agent 改太多文件 | 立即停止，查看 `git diff`；把任务缩成一个文件的一处改动 |
-| tool calling 不稳 | 改用 Stage 3 建议、且确认支持 tool calling 的模型 |
+| tool calling 不稳 | 改用 C1 建议、且确认支持 tool calling 的模型 |
 
 </div>
 
@@ -495,4 +495,4 @@ aider --model ollama_chat/gemma4:e4b
 - [ ] 我知道使用的是官方功能还是 Community Integration。
 - [ ] 任何写入或大量改动都有 preview、diff 或人工批准。
 
-接着回 [Stage 5](../stages/05-claude-code-ecosystem.zh-Hans.md) 选下一个能力；要找更多工具，进入 [MCP／Skills Catalog](mcp-skills-catalog.zh-Hans.md)。
+接着回 [B4](../stages/05-claude-code-ecosystem.zh-Hans.md) 选下一个能力；要找更多工具，进入 [MCP／Skills Catalog](mcp-skills-catalog.zh-Hans.md)。

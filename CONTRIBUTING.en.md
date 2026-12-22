@@ -7,7 +7,7 @@ Thanks for considering a contribution. **This is a curated learning roadmap, not
 
 This repo is **designed for community-driven improvement** — one person can't keep pace with the AI agent ecosystem alone. The maintainer's quarterly review isn't enough; more eyes are needed.
 
-The catalog is split into **two tracks**: **Track A** (CLI Power User, `tracks/cli/A1-A3`) and **Track B** (Agent Builder, `stages/03-08`, including Stage 7.5). When contributing, please indicate which track you're modifying — the two have different audiences.
+After the shared foundation (Stages 0–3), the catalog is split into **three tracks**: **Track A** (Use an AI agent directly, `branches/for-everyday-users`), **Track B** (Develop with a coding agent, `tracks/cli/` and `stages/05`), and **Track C** (Build your own agentic workflow, `stages/03`, `04`, `06` and `07`). When contributing, please say which track you're changing — each one has a different audience.
 
 ## 🚪 First-time contribution: 5 easy starting points
 

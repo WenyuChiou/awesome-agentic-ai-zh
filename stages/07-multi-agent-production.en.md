@@ -1,10 +1,14 @@
-# Stage 7 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable
+# C4 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable
 
 > [繁體中文](./07-multi-agent-production.md) | [简体中文](./07-multi-agent-production.zh-Hans.md) | **English**
 
+> [← Shared by B and C](harness-and-loop.en.md) · **Track C · Build your own agentic workflow** · Next: [Capstone](../CAPSTONE.en.md#track-b-project)
+
+<a id="stage-7--agent-production-engineering-testable-observable-stoppable-and-recoverable"></a>
+
 <!-- freshness: canonical=stages/07-multi-agent-production.md; verified_on=2026-12-16; scope=evals,observability,human-approval,persistence,recovery,orchestration,resources; max_age_days=90 -->
 
-Ask about Starlight Museum again. To pass both questions, the assistant must say it opens at 9 a.m. on Tuesdays and the notice gives no ticket price.
+Remember Starlight Museum from C2? Ask about its opening hours and ticket price again. To pass both questions, the assistant must say it opens at 9 a.m. on Tuesdays and the notice gives no ticket price.
 
 ## 🎯 What This Stage Does (Start Here)
 
@@ -49,7 +53,7 @@ Start with one Agent. Add another to split the work or check it independently.
 <a id="-meet-the-core-terms-first"></a>
 ## 🧩 Meet Nineteen Core Terms First
 
-Find the problem you want to solve in the left column. Read across the row to see what each term means and how you’ll use it in this chapter.
+You can start with just the “Prove it did the right thing” group.
 
 <div class="reader-core-terms">
 <table align="center">
@@ -86,11 +90,9 @@ The **Prompt** gives the model instructions and material. **Context** is what it
 
 ## 🚪 Entry Conditions
 
-- [Stage 4](04-agent-frameworks.en.md): know what Agents, Tools, and Workflows are.
-- [Stage 5](05-claude-code-ecosystem.en.md): have seen tool permissions, Subagents, and development workflows.
-- [Stage 6](06-memory-rag.en.md): know that Context, RAG, and Memory are different.
+Finish [C1](03-tool-use-and-hello-agent.en.md), [C2](06-memory-rag.en.md), [C3](04-agent-frameworks.en.md), and [Shared by B and C](harness-and-loop.en.md).
 
-Start with the four core exercises. Docker is optional in Exercise 4.
+Start with the four core exercises.
 
 ## 📚 Required Reading
 
@@ -139,7 +141,7 @@ Can the assistant send the summary now? Follow the arrows to “Ask for approval
 
 Eval can make the Loop retry, make the Graph choose another route, or make the Harness stop. Putting a Harness and Eval together still does not create the Loop's rules for repeating and stopping.
 
-The learning order is [Stage 3 Agent Loop](03-tool-use-and-hello-agent.en.md) → [Stage 4 Workflow Graph / Agent Framework](04-agent-frameworks.en.md) → safe production integration in this chapter. **Loop Engineering** is an emerging label used by IBM. Usage of **Graph Engineering** still varies.
+The learning order is [Agent Loop in C1](03-tool-use-and-hello-agent.en.md) → [Workflow Graph / Agent Framework in C3](04-agent-frameworks.en.md) → safe production integration in this chapter. **Loop Engineering** is an emerging label used by IBM. Usage of **Graph Engineering** still varies.
 
 <a id="agent-harness"></a>
 
@@ -156,7 +158,7 @@ These eight items are this project’s production checklist, not the world’s o
 | Component | Plain-language meaning | Question before release |
 |:---|:---|:---|
 | **1. Orchestration / Run loop** | Decide what happens next | Who starts, who stops, and what if a handoff fails? |
-| **2. Tool / Permission boundary** | Give it only the keys it needs | Which tools may read, write, or delete? Before dispatching a Subagent, see [the three checks in Stage 5.5](05-claude-code-ecosystem.en.md#subagent-preflight-checks). |
+| **2. Tool / Permission boundary** | Give it only the keys it needs | Which tools may read, write, or delete? Before dispatching a Subagent, see [the three checks in 5.5 of B4](05-claude-code-ecosystem.en.md#subagent-preflight-checks). |
 | **3. Context / State / Checkpoint** | Save where it is now | Can it resume from the correct point? |
 | **4. Retry / Recovery / Idempotency** | Try again without charging twice | Could a retry repeat an email, payment, or database write? |
 | **5. Guardrail / Human approval** | Ask an adult before a risky action | Which actions always require approval? |
@@ -196,7 +198,7 @@ IBM explains Loop Engineering as `Goal → Action → Observation → Adjustment
 
 Therefore, Loop Engineering **is not the next Harness product generation and does not automatically replace a Harness**. In Anthropic's terminology, the Harness itself includes the loop that calls the model and routes tools. IBM's broader Loop Engineering practice includes goals, checking, tools, hooks, context, subagents, and persistent state. Sources draw the boundary differently, so remember the responsibilities instead of memorizing one universal layer diagram. Sources: [IBM — Loop Engineering](https://www.ibm.com/think/topics/loop-engineering) and [Anthropic — Managed Agents](https://www.anthropic.com/engineering/managed-agents).
 
-When models improve, a particular patch may be removable. For example, Anthropic removed context resets used by an earlier harness for newer models. That only means **the same Evals showed one workaround was no longer needed**. It does not mean permissions, safety, logs, evals, or recovery automatically became obsolete. Source: [Anthropic — Harness design for long-running applications](https://www.anthropic.com/engineering/harness-design-long-running-apps). Stage 7.5 explains how to keep, simplify, or remove each part under [Model–Harness Fit](07.5-advanced-agentic-concepts.en.md).
+When models improve, a particular patch may be removable. For example, Anthropic removed context resets used by an earlier harness for newer models. That only means **the same Evals showed one workaround was no longer needed**. It does not mean permissions, safety, logs, evals, or recovery automatically became obsolete. Source: [Anthropic — Harness design for long-running applications](https://www.anthropic.com/engineering/harness-design-long-running-apps). To keep, simplify, or remove each part, see [Model–Harness Fit in Advanced design](07.5-advanced-agentic-concepts.en.md).
 
 <a id="-graph-engineering--arrange-steps-loops-and-approvals-into-a-complete-route"></a>
 ## 🗺 Workflow Graph: Know Where to Go at a Branch
@@ -518,7 +520,8 @@ Choose by purpose. These ratings are separate from GitHub stars. Try OpenAI Resp
 
 <small>Official documentation and project status checked on 2026-12-16 UTC.</small>
 
-## ✅ Self-Check After Stage 7
+<a id="-self-check-after-stage-7"></a>
+## ✅ Self-Check After C4
 
 - [ ] I can verify that the recipient got one email (Outcome) and that someone approved it before sending (Trajectory).
 - [ ] I saved real failures as repeatable Eval cases.
@@ -528,4 +531,4 @@ Choose by purpose. These ratings are separate from GitHub stars. Try OpenAI Resp
 - [ ] I can show an execution receipt and explain when to stop, recover or roll back.
 - [ ] I can distinguish OpenRouter, an Agent runtime, and a Multi-Agent platform in one sentence, and I know a single Agent is the default.
 
-To work with webpages, go to [Stage 8 — Agent Interfaces](08-agent-interfaces.en.md). If summaries keep losing links, try the optional [Stage 7.5 — Advanced Agentic Choices](07.5-advanced-agentic-concepts.en.md) first.
+Go to the [Capstone](../CAPSTONE.en.md#track-b-project) and build a price comparison tool. Optional: [Advanced design](07.5-advanced-agentic-concepts.en.md) and [Operate web pages](08-agent-interfaces.en.md).

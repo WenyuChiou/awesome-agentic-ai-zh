@@ -6,16 +6,16 @@
 
 You need **120 USB drives, 32 GB each**, by 5 pm Friday for a workshop next Wednesday. You contacted three suppliers. More than a dozen messages later, your manager has two questions. Who can deliver on time? How much could you save?
 
-**Choose one track to graduate.** You’ll use the same files for either project.
+**Choose one project to graduate.** Both use the same files, but you hand in different work.
 
-- [Track A · Use an assistant](#track-a-project) to check the emails and prices. Review the changes, update one Excel workbook and write a three-line report.
-- [Track B · Build a tool](#track-b-project) that lets a colleague check each proposed change before saving it.
+- [Tracks A and B · Use an assistant](#track-a-project) to check the emails and prices. Review the changes, update one Excel workbook and write a three-line report.
+- [Track C · Build a tool](#track-b-project) that lets a colleague check each proposed change before saving it.
 
 **Using an assistant**　[Download the practice kit (ZIP)](examples/capstone/quotation-review/materials/en.zip) · [Read the instructions](examples/capstone/quotation-review/materials/en/start.txt) · [Last week’s workbook](examples/capstone/quotation-review/materials/en/quotes.xlsx)
 
 **Building a tool**　[Download instructions and local starter](examples/capstone/quotation-review/builder/README.en.md). Download the full project. Keep `builder` and `materials` side by side. The practice kit above contains only the data.
 
-On a GitHub file page, select **Download raw file** for a single file. All emails, quotes and product pages are fictional. Neither track needs a company account.
+On a GitHub file page, select **Download raw file** for a single file. All emails, quotes and product pages are fictional. Neither project needs a company account.
 
 Read the emails and check the product pages. Compare the numbers. Review the proposed changes before you update Excel and write the report.
 
@@ -26,13 +26,16 @@ Read the emails and check the product pages. Compare the numbers. Review the pro
 
 <a id="track-a--work-through-two-batches-of-quotes-with-an-assistant"></a>
 
-## Track A · Compare quotes
+<a id="track-a--compare-quotes"></a>
+## Tracks A and B · Compare quotes
 
 [Download the kit](examples/capstone/quotation-review/materials/en.zip) and unzip it. Copy `quotes.xlsx` to `work.xlsx`. Update that same copy in both rounds. Any spreadsheet app that opens Excel files will do. Start with `batch-1`.
 
 **Just using an app?** Try the [reminder exercise](branches/for-everyday-users.en.md#reminder-practice). Can you point to the source, leave the missing time open and verify that nothing was sent? You’re ready to compare quotes. Leave your inbox disconnected.
 
-**Using a terminal?** Start once you pass the self-checks for Stage 0 through Stage 2, A1, A2, the core of Stage 5 (5.1–5.4) and A3. In A3 you [checked the links in a handout](tracks/cli/A3-cli-production.en.md#cli-10), fixed a problem and checked again. Try that with a spreadsheet this time. Stage 8 is recommended but optional.
+**On Track A?** Pass the self-checks for A1–A4, then use the group dinner workflow from A4 to compare quotes instead.
+
+**On Track B?** Start once you pass the self-checks for Stages 0–3, B1–B5, and [Shared by B and C](stages/harness-and-loop.en.md). In B5, you read the plan first, checked the result next, and decided whether to merge last. Today, swap the shopping list for a quote sheet. The order stays the same. The chapter on operating web pages is optional.
 
 ### 1. Start with the 9 am emails
 
@@ -159,7 +162,7 @@ In E18, B guarantees delivery by 16:00 Friday. Update B’s delivery terms, sour
 
 After updating the 11 am report, save `work.xlsx` and copy it to `1100.xlsx`. Keep both the 9 am and 11 am copies so you have both weekly reports. Give your assistant the 11 am workbook and the same six emails. Expect zero changes and three rows in Quote history. Reopen the file, check the original formulas and delivery note, then [compare with round two](examples/capstone/quotation-review/materials/en/reference/round-2.xlsx).
 
-**Done with Track A?** Keep the original, the 9 am and 11 am snapshots and two three-line reports. If a colleague asks why you switched from A to B, show them E18, calculate the savings and repeat the run to show nothing gets counted twice. No need to send mail, place orders or schedule anything.
+**Done with Tracks A and B?** Keep the original, the 9 am and 11 am snapshots and two three-line reports. If a colleague asks why you switched from A to B, show them E18, calculate the savings and repeat the run to show nothing gets counted twice. No need to send mail, place orders or schedule anything.
 
 [Optional · Save your rules as a Skill and practice approval with Outlook and Excel](examples/capstone/quotation-review/README.en.md)
 
@@ -172,7 +175,8 @@ Find the last price paid for USB32 in `history.csv`. The latest row by date is f
 
 <a id="track-a-scoring-rubric-self-assessed-4-levels"></a>
 
-### Track A self-check
+<a id="track-a-self-check"></a>
+### Tracks A and B self-check
 
 1 means not yet, 2 basic, 3 good and 4 excellent. Rate each area separately to see what to improve.
 
@@ -193,7 +197,8 @@ Find the last price paid for USB32 in `history.csv`. The latest row by date is f
 
 <a id="track-b--build-a-tool-a-colleague-can-use"></a>
 
-## Track B · Build the tool
+<a id="track-b--build-the-tool"></a>
+## Track C · Build the tool
 
 Follow the [starter instructions](examples/capstone/quotation-review/builder/README.en.md) to download the full project. Run the first batch from `builder`. A has a total. Why is B still blank?
 
@@ -201,7 +206,7 @@ Follow the [starter instructions](examples/capstone/quotation-review/builder/REA
 
 The write demo changes only four cells for A in `.cache/practice.xlsx`. The commands below are for Windows. The starter includes macOS and Linux commands too.
 
-Start after the core self-checks for Stages 0–8. Stage 7.5 is optional. You can add more assistants or look up documents before answering if the task calls for it later.
+Start after the self-checks for Stages 0–3 and C1–C4. Advanced design and operating web pages are optional. You can add more assistants or look up documents before answering if the task calls for it later.
 
 **If someone imports the same message twice, will it count twice?** You can start by putting the numbers from the emails into fields, then have the program check them against the product pages and last week’s workbook.
 
@@ -212,11 +217,12 @@ Start after the core self-checks for Stages 0–8. Stage 7.5 is optional. You ca
 
 **The eight cases test only the comparison rules.** Add writes for B, quote history and report updates. Ask a colleague to reject a change, approve one, then try recovering from an interruption. Repeat a batch and check for duplicates.
 
-**Done with Track B?** Share code, sample data, instructions, test results and a record of one recovery. Sketch or describe where data comes from, who can edit the sheet and when the tool waits for a person. A colleague should be able to repeat your results.
+**Done with Track C?** Share code, sample data, instructions, test results and a record of one recovery. Sketch or describe where data comes from, who can edit the sheet and when the tool waits for a person. A colleague should be able to repeat your results.
 
 <a id="track-b-scoring-rubric-self-assessed-4-levels"></a>
 
-### Track B self-check
+<a id="track-b-self-check"></a>
+### Track C self-check
 
 1 means not yet, 2 basic, 3 good and 4 excellent. Rate each area separately to see what to improve.
 

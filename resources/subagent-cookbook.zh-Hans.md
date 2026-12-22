@@ -2,9 +2,9 @@
 
 > [繁體中文](./subagent-cookbook.md) | **简体中文** | [English](./subagent-cookbook.en.md)
 
-> 📋 [Stage 5.5](../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能) 介绍子助手（subagent）。这里整理了 **15 个情境**。每个情境都会说明适合用哪个子助手、什么时候用不到，并附上可以直接复制的提示词（Prompt）。
+> 📋 [B4 的 5.5](../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能) 介绍子助手（subagent）。这里整理了 **15 个情境**。每个情境都会说明适合用哪个子助手、什么时候用不到，并附上可以直接复制的提示词（Prompt）。
 >
-> ⚠️ **第一次用子助手？** 先看 Stage 5.5 的内置子助手清单和选择表，了解 Claude Code 里的子助手各能做什么。
+> ⚠️ **第一次用子助手？** 先看 B4 5.5 的内置子助手清单和选择表，了解 Claude Code 里的子助手各能做什么。
 
 ---
 
@@ -25,7 +25,7 @@
 
 > 💡 **怎么实际派遣 subagent**：在你的 Claude Code 终端对话框里，**直接输入（或粘贴）prompt 模板**——就这样。Claude 看到指令，会自动通过 **Agent tool**（内部派遣机制）找到对应 subagent 跑，跑完后向主 session 回报一段摘要。**不需要 slash command，不需要特殊语法**。
 >
-> 📌 不知道该把任务交给哪个助手？先看 [Stage 5.5 §易混淆观念厘清](../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能)。选好后，再从这里的 15 个例子里挑一个试试。
+> 📌 不知道该把任务交给哪个助手？先看 [B4 5.5 §易混淆观念厘清](../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能)。选好后，再从这里的 15 个例子找一个试试。
 
 ---
 
@@ -51,7 +51,7 @@ suggested fix. Do not edit files.
 
 不想建文件，就请 Claude 改派 `general-purpose`，提示词照用。
 
-> 📌 每个内置 subagent 的用途以[官方清单](https://code.claude.com/docs/en/sub-agents)为准。什么工作值得分出去，看 [Stage 5.5](../stages/05-claude-code-ecosystem.zh-Hans.md#可派遣的-subagent-有哪些)。哪种任务用哪一个，看本页最后的索引。
+> 📌 每个内置 subagent 的用途以[官方清单](https://code.claude.com/docs/en/sub-agents)为准。什么工作值得分出去，看 [B4 的 5.5](../stages/05-claude-code-ecosystem.zh-Hans.md#可派遣的-subagent-有哪些)。哪种任务用哪一个，看本页最后的索引。
 
 > 💡 **如果 Claude 列出的名称跟这份 cookbook 不一致**：表示你装了 plugin，或 Claude Code 版本不同。**recipe 名字对不上时，找最接近的 subagent 用就好**（例如没有 `Explore`，用 `general-purpose` 也能跑搜索）。
 
@@ -384,7 +384,8 @@ Subagent 不是免费的——每次派遣**会烧 token，也有延迟**。下�
 
 ## 接下来
 
-- **想理解完整理论**（subagent 跟 skill / MCP 的差别、3 种 multi-agent 机制）→ [Stage 5.5](../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能)
+- **想理解完整理论**（subagent 跟 skill / MCP 的差别、3 种 multi-agent 机制）→ [B4 的 5.5](../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能)
+- **想自己写 / 组合 / debug subagent**（进阶主题）→ [`subagent-advanced.md`](./subagent-advanced.zh-Hans.md)（description 写法 / composition pattern / debug 工具）
 - **CLI 日常用法 playbook** → [`tracks/cli/A3-cli-production.zh-Hans.md` Playbook 4](../tracks/cli/A3-cli-production.zh-Hans.md#-playbook-4派遣-subagent-跑独立任务)
 - **想看 subagent 在 agent paradigm 体系内的定位** → [`resources/agent-paradigms.zh-Hans.md`](./agent-paradigms.zh-Hans.md#subagent--在-agent-runtime-里再-spawn-agent)
 - **词汇快查** → [`resources/glossary.zh-Hans.md` § 5. Claude Code 生态 — Subagent](./glossary.zh-Hans.md#subagent子-agent)

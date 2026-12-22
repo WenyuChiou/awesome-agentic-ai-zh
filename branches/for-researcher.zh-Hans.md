@@ -24,6 +24,23 @@
 
 **第 4 步“对原文”**，先圈出 51.5%，再看作者数的是“题目”还是“句子”。找不到论文就标成“待查”。原文不支持的句子，改写或删掉。
 
+<a id="choose-your-route"></a>
+### 接下来走哪一条？
+
+先做这一页的第一个练习。想再往下学，照你要做的事挑一条。
+
+<div class="reader-table-picker" align="center" markdown="1">
+
+| 你想做的事 | 走哪一条 | 从这里开始 |
+|:---|:---|:---|
+| 用现成助手找论文、做笔记 | **路线 A** | [A1 交代事情](./for-everyday-users.zh-Hans.md#reminder-practice) |
+| 让助手整理资料文件、改分析程序 | **路线 B** | [B1 改一行，再还原](../tracks/cli/A1-cli-intro.zh-Hans.md) |
+| 对几百篇论文提问，附上出处 | **路线 C** | [C1 工具与循环](../stages/03-tool-use-and-hello-agent.zh-Hans.md)，再到 [C2](../stages/06-memory-rag.zh-Hans.md) |
+
+</div>
+
+第一次用 AI 助手？三条路都建议先读[共用基础 Stage 0–3](../README.zh-Hans.md#共用基础stage-03)，约一周。
+
 ## 🎯 学习目标
 
 1. 用浏览器找到两篇论文，核对标题、作者和年份。
@@ -148,7 +165,7 @@ AI 的说法有没有
 
 先查是否有人做过。需要协助时，用 `gap-to-topic` 整理还没解答的问题，再用 `research-design-helper` 设计比较方式。
 
-想把这些步骤串起来，再看 [Track A 的 A3](../tracks/cli/A3-cli-production.zh-Hans.md) 或 [Track B 的 Stage 7](../stages/07-multi-agent-production.zh-Hans.md)。
+想把这些步骤串起来，先看[接下来走哪一条](#choose-your-route)。
 
 <a id="文献-rag--qa"></a>
 ## 🛠 第一个练习：核对一篇 paper 的三个答案
@@ -242,7 +259,12 @@ Gemini Notebook 是 Google 于 2026-07-16 为 NotebookLM 使用的现行名称�
 - [ ] 我没有上传未获允许的 Private Data。
 - [ ] 我保存了来源、问题、工具名称、日期与自己的判断。
 
-下一站：想做文献 RAG，走 [Stage 6](../stages/06-memory-rag.zh-Hans.md)；想学习怎样评测结果、让人确认后再发送，走 [Stage 7](../stages/07-multi-agent-production.zh-Hans.md)；想连接外部工具，看 [MCP／Skills catalog](../resources/mcp-skills-catalog.zh-Hans.md)。
+**下一站，挑一个。**
+
+- 每周都要整理新论文：把核对步骤[做成 Skill](./for-everyday-users.zh-Hans.md#make-a-skill)。
+- 文献太多，想问了就有出处：走路线 C，从 [C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md) 学到 [C2](../stages/06-memory-rag.zh-Hans.md)。
+- 想知道助手答对几题：看 [C4 的评测](../stages/07-multi-agent-production.zh-Hans.md)。
+- 想接书目软件或数据库：先问[五个问题](../stages/05-claude-code-ecosystem.zh-Hans.md#before-you-connect)，再查 [MCP／Skills 目录](../resources/mcp-skills-catalog.zh-Hans.md)。
 
 <details markdown="1"><summary>⏱ 展开：时间、账号、费用与数据安全</summary>
 第一个练习约需 20–40 分钟。使用私人数据前，请先查看机构审查委员会（Institutional Review Board，IRB）的要求、机构政策、合同和工具条款，并确认数据所有者已同意。[Gemini Notebook 隐私说明](https://support.google.com/gemininotebook/answer/17004255)指出，个人账号的内容默认不直接用于训练基础模型。提交反馈时，相关提问、文件和回答可能交由人工审核并用于训练。Google Workspace 和教育版账号的上传内容、提问和回答另有保护。这不等于研究资料自动获准上传。付费功能、配额与机构账号规则会变化，开始前查看官方页面，不保存容易过期的固定价格。
@@ -264,7 +286,7 @@ Gemini Notebook 是 Google 于 2026-07-16 为 NotebookLM 使用的现行名称�
 | citation 不支持答案 | 标为未支持，缩小问题，不要硬补相关引用 |
 | 工具读不到扫描 PDF | 先做 OCR，再抽查页码与公式 |
 | 多篇 paper 结论混在一起 | 要求每个 claim 列 paper 名称、页码或段落，再 synthesis |
-| 数据不能上传云端 | 使用机构核准环境；必要时看 [Stage 6](../stages/06-memory-rag.zh-Hans.md) 的本机 RAG 路线 |
+| 资料不能上传云端 | 使用机构批准环境；必要时看 [C2](../stages/06-memory-rag.zh-Hans.md) 的本机 RAG 路线 |
 | 自动化太复杂 | 回到“一篇 paper、三个问题、逐条核对” |
 
 工具可以协助整理数据。你仍要遵守 IRB 和数据管理规定，用专业知识判断研究结论，并为自己署名的内容负责。

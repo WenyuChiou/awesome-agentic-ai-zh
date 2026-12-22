@@ -87,4 +87,4 @@ Loop 一定要有 `MAX_STEPS`。到上限时停止并报告，不可无限重试
 2. 在 description 写清楚顺序，例如 `Call this last after dividing.`。
 3. 要求一份短而可检查的工具计划，只列步骤和工具名称；不要要求、保存或公开模型的隐藏推理。
 
-可运行的多步范例：[Stage 3 multi-step reasoning](https://github.com/WenyuChiou/awesome-agentic-ai-zh/tree/main/examples/stage-3/04-multi-step-reasoning)。
+可跑的多步范例：[C1 multi-step reasoning](https://github.com/WenyuChiou/awesome-agentic-ai-zh/tree/main/examples/stage-3/04-multi-step-reasoning)。

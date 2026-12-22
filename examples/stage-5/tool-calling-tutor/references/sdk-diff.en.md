@@ -123,4 +123,4 @@ else:
 3. Every result must carry the matching `tool_call_id` or `tool_use_id`.
 4. The loop must preserve complete assistant history and enforce `MAX_STEPS`.
 
-Runnable comparisons: [Stage 3 multi-tool selection](https://github.com/WenyuChiou/awesome-agentic-ai-zh/tree/main/examples/stage-3/02-multi-tool-selection) through [schema design](https://github.com/WenyuChiou/awesome-agentic-ai-zh/tree/main/examples/stage-3/06-schema-design).
+Runnable comparisons: [C1 multi-tool selection](https://github.com/WenyuChiou/awesome-agentic-ai-zh/tree/main/examples/stage-3/02-multi-tool-selection) through [schema design](https://github.com/WenyuChiou/awesome-agentic-ai-zh/tree/main/examples/stage-3/06-schema-design).

@@ -58,7 +58,7 @@ python test.py
 
 A passing test shows that your code handles these fixed cases. To see how a model answers, try a live call.
 
-**Track A or B** tells you what you’re learning. **Path A or B** tells you where the model runs. On Track B you can build a tool using Ollama on your computer (Path A). To compare answers, try a cloud API (Path B).
+**Track A, B or C** tells you what you’re learning. **Path A or B** tells you where the model runs. On Track C you can build a tool using Ollama on your computer (Path A). To compare answers, try a cloud API (Path B).
 
 <div align="center" markdown="1">
 
@@ -107,12 +107,12 @@ This table lists folders that actually exist. Short exercises still live directl
 |:---|:---|:---|
 | [Stage 1](../stages/01-llm-basics.en.md) | LLM basics and error handling | `stage-1/`: 2 |
 | [Stage 2](../stages/02-prompt-engineering.en.md) | Prompt design and a small evaluation loop | `stage-2/`: 1 |
-| [Stage 3](../stages/03-tool-use-and-hello-agent.en.md) | **Tool Use & Your First Agent Loop** | `stage-3/`: 6 |
-| [Stage 4](../stages/04-agent-frameworks.en.md) | **Workflow Graphs & Agent Frameworks** | `stage-4/`: 5; use a separate Python 3.11 environment for each |
-| [Stage 5](../stages/05-claude-code-ecosystem.en.md) | Claude Code ecosystem and Skills | `stage-5/`: 1; the others stay in the Stage page |
-| [Stage 6](../stages/06-memory-rag.en.md) | Embeddings, RAG, and Memory | `stage-6/`: 5 |
-| [Stage 7](../stages/07-multi-agent-production.en.md) | **Agent Production Engineering** | `stage-7/`: 6; core order is Eval → Observability → Safe Execution → Deploy |
-| [Track A1–A3](../tracks/cli/A1-cli-intro.en.md) | CLI workflows | Inline exercises; there is no `examples/track-a/` |
+| [C1](../stages/03-tool-use-and-hello-agent.en.md) | **Tool Use & Your First Agent Loop** | `stage-3/`: 6 |
+| [C3](../stages/04-agent-frameworks.en.md) | **Workflow Graphs & Agent Frameworks** | `stage-4/`: 5; use a separate Python 3.11 environment for each |
+| [B4](../stages/05-claude-code-ecosystem.en.md) | Claude Code ecosystem and Skills | `stage-5/`: 1; the others stay in the Stage page |
+| [C2](../stages/06-memory-rag.en.md) | Embeddings, RAG, and Memory | `stage-6/`: 5 |
+| [C4](../stages/07-multi-agent-production.en.md) | **Agent Production Engineering** | `stage-7/`: 6; core order is Eval → Observability → Safe Execution → Deploy |
+| [B1–B5](../tracks/cli/A1-cli-intro.en.md) | CLI workflows | Inline exercises that share one [shopping list](shopping-list/shopping-list.en.zip) |
 
 </div>
 
@@ -125,12 +125,12 @@ Start with the tag in the exercise. The table shows download sizes from Ollama�
 | Range | Default tag | Official download size | Why |
 |:---|:---|---:|:---|
 | Stages 1–2 | [`gemma4:e4b`](https://ollama.com/library/gemma4:e4b) | 9.5 GB | Chat and Prompt exercises |
-| Stages 3–6 | [`qwen2.5:3b`](https://ollama.com/library/qwen2.5:3b) | 1.9 GB | Current default for tool-use examples |
-| Stage 7 | [`qwen3.5:4b`](https://ollama.com/library/qwen3.5:4b) | 4.0 GB | Evaluation, observability, and deployment model path; `06-safe-execution` needs no model |
+| B4, C1–C3 | [`qwen2.5:3b`](https://ollama.com/library/qwen2.5:3b) | 1.9 GB | Current default for tool-use examples |
+| C4 | [`qwen3.5:4b`](https://ollama.com/library/qwen3.5:4b) | 4.0 GB | Evaluation, observability, and deployment model path; `06-safe-execution` needs no model |
 
 </div>
 
-**Stage 6 starts with embeddings, retrieval and chunking.** Exercise 4 introduces answer generation. Path B in exercise 1 uses the OpenAI embeddings API. Check its key and cost instructions first.
+**C2 starts with embeddings, retrieval and chunking.** Exercise 4 introduces answer generation. Path B in exercise 1 uses the OpenAI embeddings API. Check its key and cost instructions first.
 
 Current models, prices, Context, and alternatives are maintained only in [Stage 1](../stages/01-llm-basics.en.md), so two pages do not tell two different stories.
 

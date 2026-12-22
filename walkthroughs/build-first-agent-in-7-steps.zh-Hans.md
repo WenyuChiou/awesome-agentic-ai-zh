@@ -6,10 +6,10 @@
 
 > [← 回主路线 README](../README.zh-Hans.md)
 
-> 📌 走 **Track B**，你会从零写一个帮你读论文的 Agent。
-> 走 [Track A](../tracks/cli/A1-cli-intro.zh-Hans.md)，这篇可以**选读**。你可以只看助手从读取论文到上线的过程，不用运行程序。
+> 📌 走 **路线 C**，你会从零写一个帮你读论文的 Agent。
+> 走 [路线 B](../tracks/cli/A1-cli-intro.zh-Hans.md)，这篇可以**选读**。你可以只看助手从读取论文到上线的过程，不用执行程序。
 
-从 Stage 1 到 Stage 7，你会在同一个助手上逐步加功能。每章都有程序示例。最后到 Stage 8，选一个能完成任务、又只开放必要权限的操作界面。
+从 Stage 1 到 C4，你会在同一个助手上逐步加功能。每章都有程序范例。最后到选修章，选一个能完成任务、又只开放必要权限的操作界面。
 
 > **开始前**，请把每一步的程序存到同一个文件夹。后面的示例会用到前面写好的文件。
 > 1. 照 Stage 0 设好环境
@@ -52,7 +52,7 @@
 - ⭐⭐⭐⭐⭐ [LangChain — Human-in-the-loop](https://docs.langchain.com/oss/python/langchain/human-in-the-loop)：看敏感 tool 如何先停下，等人 approve、edit 或 reject。
 - ⭐⭐⭐⭐⭐ [LangGraph — Persistence](https://docs.langchain.com/oss/python/langgraph/persistence)：理解 checkpoint 为什么能支持中断与 resume。
 - ⭐⭐⭐⭐⭐ [Langfuse — LangChain／LangGraph integration](https://langfuse.com/integrations/frameworks/langchain)：看 callback 如何记录 model、tool、步骤与输入／输出。
-- ⭐⭐⭐⭐⭐ [Stage 8 — Agent 操作界面](../stages/08-agent-interfaces.zh-Hans.md)：先用 API／Fetch，真的需要时才升级到 Browser、Computer 或 Sandbox。
+- ⭐⭐⭐⭐⭐ [选修章 — Agent 操作界面](../stages/08-agent-interfaces.zh-Hans.md)：学会先用 API／Fetch，真的需要时才升级到 Browser、Computer 或 Sandbox。
 
 <small>官方文档和编程接口核查于 2026-12-16 UTC。</small>
 
@@ -163,7 +163,8 @@ if __name__ == "__main__":
 
 ---
 
-## Stage 3 — Tool use：自动抓论文
+<a id="stage-3--tool-use自动抓论文"></a>
+## C1 — Tool use：自动抓论文
 
 ```python
 # step3_tool_use.py
@@ -249,7 +250,7 @@ def run_agent(user_query: str):
 
     raise RuntimeError("tool round budget exhausted; needs_review")
 
-# 跑（同样要 guard：Stage 7 的 eval_provider / step7 都会 import run_agent，
+# 跑（同样要 guard：C4 的 eval_provider / step7 都会 import run_agent，
 #   没 guard 的话每次 import 都会多跑一轮完整 agent）
 if __name__ == "__main__":
     print(run_agent("摘要这篇论文：https://arxiv.org/abs/2210.03629"))
@@ -257,11 +258,12 @@ if __name__ == "__main__":
 
 **学到什么**：tool schema 怎么写、ReAct loop 怎么运作、`stop_reason` 怎么判定结束、tool_result 怎么回传给 LLM。
 
-**这是 Stage 3 最大的跃进——你的程序从“调用 LLM”变成“LLM 调用你的程序”。**
+**这是 C1 最大的跃进——你的程序从“调用 LLM”变成“LLM 调用你的程序”。**
 
 ---
 
-## Stage 4 — 用 framework + 加 reflection
+<a id="stage-4--用-framework--加-reflection"></a>
+## C3 — 用 framework + 加 reflection
 
 > **装套件**：`pip install langgraph langchain langchain-anthropic langchain-core`
 
@@ -282,7 +284,7 @@ from step3_tool_use import fetch_arxiv as fetch_arxiv_text
 @tool
 def fetch_arxiv(arxiv_url: str) -> str:
     """Fetch arXiv paper abstract."""
-    # 重用 Stage 3 的 https allowlist、ID 检查、timeout 与 HTTP error handling。
+    # 重用 C1 的 https allowlist、ID 检查、timeout 与 HTTP error handling。
     return fetch_arxiv_text(arxiv_url)
 
 class State(TypedDict):
@@ -370,7 +372,7 @@ graph.add_conditional_edges(
 graph.set_entry_point("agent")
 app = graph.compile()
 
-# 跑（同样要 guard：Stage 6 会 import 这个文件的 State / react_agent / reflect）
+# 跑（同样要 guard：C2 会 import 这个文件的 State / react_agent / reflect）
 if __name__ == "__main__":
     result = app.invoke({
         "messages": [HumanMessage(content="摘要 https://arxiv.org/abs/2210.03629")],
@@ -387,13 +389,14 @@ if __name__ == "__main__":
 
 这里使用 LangChain `create_agent`，因为 LangGraph v1 已把 `create_react_agent` 列为 deprecated；需要更新旧教程时看 [LangGraph v1 migration](https://docs.langchain.com/oss/python/migrate/langgraph-v1) 与 [LangChain Agents](https://docs.langchain.com/oss/python/langchain/agents)。
 
-**注意**：Stage 4 之后不再示范 LangGraph 内部 state 细节——后面 stage 把 LangGraph agent 当黑盒用即可。
+**注意**：C3 之后不再示范 LangGraph 内部 state 细节——后面 stage 把 LangGraph agent 当黑盒用即可。
 
 ---
 
-## Stage 5 — 包成 Claude Code Project Skill
+<a id="stage-5--包成-claude-code-project-skill"></a>
+## B4 — 包成 Claude Code Project Skill
 
-> 这一步**不是** Python，是把前面 Stage 1-4 的逻辑，重新包成 Claude Code 自己会加载的 **project skill**。`description` 写得清楚的话，Claude 会在用户提到相关需求时自动触发。
+> 这一步**不是** Python，是把前面 Stage 1–2 和 C1、C3 的逻辑，重新包成 Claude Code 自己会加载的 **project skill**。`description` 写得清楚的话，Claude 会在用户提到相关需求时自动触发。
 
 在你 repo 内创建：
 
@@ -444,11 +447,12 @@ description: 摘要 arXiv 论文。当用户贴 arXiv URL、提到论文 ID（�
 
 **学到什么**：project skill 跟 plugin marketplace skill 的差别（这个是 project-level、进到 repo 就生效；plugin 是另一个层级的安装）、`description` 是触发机制（不是 magic 的 trigger_phrases 字段）、references/ 怎么支持更长的 example。
 
-**进阶**：如果想把这个 skill 包成可分享的 plugin（让别人也能装在自己的 Claude Code），参考 [Stage 5.4 Plugins & Marketplaces](../stages/05-claude-code-ecosystem.zh-Hans.md#54--plugins-与-marketplaces)。本 walkthrough 不展开 plugin 打包流程。
+**进阶**：如果想把这个 skill 包成可分享的 plugin（让别人也能装在自己的 Claude Code），参考 [B4 5.4 Plugins & Marketplaces](../stages/05-claude-code-ecosystem.zh-Hans.md#54--plugins-与-marketplaces)。本 walkthrough 不展开 plugin 打包流程。
 
 ---
 
-## Stage 6 — 加 RAG memory
+<a id="stage-6--加-rag-memory"></a>
+## C2 — 加 RAG memory
 
 让 agent **记得它看过的论文**，新论文进来时跟过去的比较。
 
@@ -488,7 +492,7 @@ def find_similar(query_summary: str, top_k: int = 3) -> list[dict]:
         for id_, doc in zip(results["ids"][0], results["documents"][0])
     ]
 
-# 修改 Stage 4 的 agent，加上 compare_with_memory step：
+# 修改 C3 的 agent，加上 compare_with_memory step：
 def compare_with_memory(state):
     # compare 这个 node 跑在 reflect 之后，所以 messages[-1] 是 reflect 塞进去的
     # “[Reviewer 判定: …]”，不是摘要。要往回找最后一则 AI 消息才是 agent 的产出。
@@ -516,7 +520,7 @@ def compare_with_memory(state):
     return {"comparison": response.content}
 ```
 
-把 `compare_with_memory` 接进 Stage 4 的 graph：
+把 `compare_with_memory` 接进 C3 的 graph：
 
 ```python
 # step6_memory.py 接续上面
@@ -565,7 +569,7 @@ graph.add_edge("review_failed", END)
 graph.set_entry_point("agent")
 app_with_memory = graph.compile()
 
-# Stage 7 之后只调用这个入口。Eval、trace 与 API 都会跑同一个 Agent。
+# C4 之后只调用这个入口。Eval、trace 与 API 才会跑同一个 Agent。
 class AgentResult(TypedDict):
     status: Literal["completed", "needs_review"]
     task_id: str
@@ -595,7 +599,7 @@ def run_current_agent(
     max_graph_steps: int = MAX_GRAPH_STEPS,
     callbacks: list | None = None,
 ) -> AgentResult:
-    """运行 Stage 6 版本；超出边界时返回可处理的 needs_review。"""
+    """执行 C2 版本；超出界线时返回可处理的 needs_review。"""
     fallback_task_id = task_id or "paper-unverified"
     if not 3 <= max_graph_steps <= MAX_GRAPH_STEPS:
         return _needs_review(fallback_task_id, "invalid_step_budget", max_graph_steps)
@@ -670,7 +674,8 @@ if __name__ == "__main__":
 
 ---
 
-## Stage 7 — Eval → Observability → Approval／Recovery → Deploy
+<a id="stage-7--eval--observability--approvalrecovery--deploy"></a>
+## C4 — Eval → Observability → Approval／Recovery → Deploy
 
 先认识五个会在这里反复出现的词：
 
@@ -841,7 +846,7 @@ Paper Summary Bot 读取公开论文时不必每一步都问人；但要“公�
 5. **发布时断线。** 如果执行记录和收据（receipt）都能证明这一版已发布，只补记完成。只要不确定有没有发出去，或记录互相矛盾，就返回 `needs_review`，请人查清楚。别再发一次。
 6. 拒绝（reject）只能取消尚未执行的操作。如果收据或记录显示已执行，就要进入恢复流程（recovery），不能标成 `cancelled`。
 
-直接运行 [Stage 7 Safe Execution 示例](../examples/stage-7/06-safe-execution/README.zh-Hans.md)；它不联网、不用模型，会把 crash、late reject、ledger 冲突与最多执行一次都测试给你看。
+直接跑 [C4 Safe Execution 范例](../examples/stage-7/06-safe-execution/README.zh-Hans.md)；它不连网、不用模型，会把 crash、late reject、ledger 冲突与最多执行一次都测给你看。
 
 ### 7.4 Deploy（Docker + FastAPI）
 
@@ -977,7 +982,8 @@ docker run --read-only --tmpfs /tmp -p 127.0.0.1:8000:8000 \
 
 ---
 
-## Stage 8 — 选择最小界面，先留安全出口
+<a id="stage-8--选择最小界面先留安全出口"></a><a id="stage-8--选最小界面先留安全出口"></a>
+## 选修章 — 选最小界面，先留安全出口
 
 Paper Summary Bot 目前只需要读取公开 arXiv 资料，所以最小路线是 **arXiv API／Web Fetch → 生成 preview → 人工批准 → API 返回**。不要因为 Browser Use 或 Computer Use 看起来更像“Agent”，就把门开得更大。
 
@@ -998,14 +1004,14 @@ Paper Summary Bot 目前只需要读取公开 arXiv 资料，所以最小路线�
 
 ## ✅ 完整 walkthrough 之后你应该能：
 
-- [ ] 从零打造 ReAct agent（Stage 3）
-- [ ] 用 framework 重写并加进阶 pattern（Stage 4）
-- [ ] 把 agent 包成 Claude Code skill（Stage 5）
-- [ ] 加 RAG memory 让 agent 变成有状态（Stage 6）
-- [ ] 用 20 题 Eval 检查 Outcome 与 Trajectory（Stage 7）
-- [ ] 知道 CallbackHandler 会记录 model／tool 内容；私人资料要先遮罩或停用内容记录（Stage 7）
-- [ ] 在外部写入前停下批准，能 checkpoint、resume、recovery 并避免重复副作用（Stage 7）
-- [ ] 先选 API／Fetch，只有必要时才升级到 Browser、Computer 或 Sandbox（Stage 8）
+- [ ] 从零打造 ReAct agent（C1）
+- [ ] 用 framework 重写并加进阶 pattern（C3）
+- [ ] 把 agent 包成 Claude Code skill（B4）
+- [ ] 加 RAG memory 让 agent 变成有状态（C2）
+- [ ] 用 20 题 Eval 检查 Outcome 与 Trajectory（C4）
+- [ ] 知道 CallbackHandler 会记录 model／tool 内容；私人资料要先遮罩或停用内容记录（C4）
+- [ ] 在外部写入前停下批准，能 checkpoint、resume、recovery 并避免重复副作用（C4）
+- [ ] 先选 API／Fetch，只有必要时才升级到 Browser、Computer 或 Sandbox（选修章）
 
 这份 walkthrough 比单一 framework 小练习长，因为它要让你看见同一个 agent 怎么一层一层长大；每一步仍应该能单独运行与检查。
 
@@ -1013,8 +1019,8 @@ Paper Summary Bot 目前只需要读取公开 arXiv 资料，所以最小路线�
 
 ## ➡️ 下一站：把这个 Agent 接回主路线
 
-1. 读 [Stage 7.5 — 进阶 Agentic 概念](../stages/07.5-advanced-agentic-concepts.zh-Hans.md)，给刚完成的系统选择真正需要的进阶做法。
-2. 再读完整的 [Stage 8 — Agent 操作界面](../stages/08-agent-interfaces.zh-Hans.md)，确认目前的 API／Fetch 已经够小；只有任务真的需要时才升级到 Browser Use、Computer Use 或 Sandbox。
+1. 读 [选修：进阶设计](../stages/07.5-advanced-agentic-concepts.zh-Hans.md)，替刚完成的系统选真正需要的进阶做法。
+2. 再读完整的 [选修章 — Agent Interfaces](../stages/08-agent-interfaces.zh-Hans.md)，确认目前的 API／Fetch 已经够小；只有任务真的需要时才升级到 Browser Use、Computer Use 或 Sandbox。
 3. 想改走另一条路时，回到[主路线 README](../README.zh-Hans.md)。
 
 ---

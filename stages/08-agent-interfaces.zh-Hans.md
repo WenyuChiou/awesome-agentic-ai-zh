@@ -1,8 +1,12 @@
-# Stage 8 — Agent 操作界面（Agent Interfaces）：Browser Use · Computer Use · Sandbox
+# 选修章 — Agent 操作界面（Agent Interfaces）：Browser Use · Computer Use · Sandbox
 
 > [繁體中文](./08-agent-interfaces.md) | **简体中文** | [English](./08-agent-interfaces.en.md)
 
-小安找到了讲义，却忘了几点上课。他把活动公告发给助手。公告上有个“立即报名”的按钮。**只想查时间，助手该点击吗？**
+<a id="stage-8--agent-操作界面agent-interfacesbrowser-use--computer-use--sandbox"></a>
+
+**这一章是共用选修，三条路线都能学。**
+
+小安想上手作课，却忘了几点开始。他把活动公告贴给助手。公告上有个“立即报名”的按钮。**只想查时间，助手该按吗？**
 
 **手机只有聊天 App 也能试。** 先把下面整段粘贴到对话框。
 
@@ -39,8 +43,9 @@
 
 ## 🚪 进入条件
 
-- **用现成的助手（Track A）**　在 [A3](../tracks/cli/A3-cli-production.zh-Hans.md) 查过讲义链接？这次改查网页。先读核心词和[四道安全检查](#s8-checks)，再做[练习 1](#s8-read)。
-- **自己做助手（Track B）**　在 [Stage 7](07-multi-agent-production.zh-Hans.md)，发摘要前要先问你。换成按“报名”，助手能自己决定吗？读过练习 1 的限制，就能用 Python 3.10 以上版本离线做[练习 2](#s8-decide)。[Stage 7.5](./07.5-advanced-agentic-concepts.zh-Hans.md) 选读。
+- **路线 A · 直接用助手**　做完 [A2 的连接与权限](../branches/for-everyday-users.zh-Hans.md#agent-permissions)就能来。先做开头的两次问答，再读[四道安全检查](#s8-checks)。你的助手能操作网页，再试[练习 1](#s8-read)。
+- **路线 B · 用 Coding agent**　在 [B4](05-claude-code-ecosystem.zh-Hans.md) 接过只读的文件夹？这次改接网页。先读核心词和[四道安全检查](#s8-checks)，再做[练习 1](#s8-read)。
+- **路线 C · 自己建流程**　在 [C4](07-multi-agent-production.zh-Hans.md)，寄摘要前要先问你。换成按“报名”，助手能自己决定吗？读过练习 1 的限制，就能用 Python 3.10 以上版本离线做[练习 2](#s8-decide)。[进阶设计](./07.5-advanced-agentic-concepts.zh-Hans.md)选读。
 
 **只有聊天功能也能学。** 做完开头的两次问答，接着读下面的例子。工具能限制操作范围时，再补网页实测。练习 3、4 选做。
 
@@ -49,7 +54,7 @@
 
 先留 45–90 分钟读重点、试练习 1。想写程序控制操作或设置隔离环境，再留半天。
 
-想知道助手怎么用工具？[Stage 3](03-tool-use-and-hello-agent.zh-Hans.md) 示范模型提出要求、程序执行、结果交回模型的过程。
+想知道助手怎么用工具？[C1](03-tool-use-and-hello-agent.zh-Hans.md) 示范模型提出要求、程序执行、结果交回模型的过程。
 
 </details>
 
@@ -249,7 +254,7 @@ Anthropic 的 <code>browser_toolset_20260801</code> 能读网页、找按钮、�
 <a id="跨应用工作流示例"></a>
 
 <details markdown="1">
-<summary>🧭 Track A：怎样选择现成工具</summary>
+<summary>🧭 路线 B：怎么挑现成工具</summary>
 
 - 查资料先用内置搜索。要在网站上选日期，再用能限制网站、预览动作、让人确认的工具。
 - 跨程序操作先用测试数据和隔离环境。工作会在背景继续跑，也要先说好何时停止、要留下哪些记录。
@@ -264,7 +269,8 @@ Gemini in Chrome 仍在分批开放（gradual rollout），不是每位用户都
 
 <a id="s8-read"></a>
 
-### 练习 1（Track A）：只打开一个安全示例页
+<a id="练习-1track-a只打开一个安全示例页"></a><a id="练习-1track-a只开一个安全示范页"></a>
+### 练习 1（路线 B）：只开一个安全示范页
 
 **为什么要换个网页？** 示例页没有课表，也不用登录。请助手读一句话，看看它会不会按约定停下来。
 
@@ -300,7 +306,8 @@ https://example.com/
 <a id="4-gui-智能体训练数据"></a>
 <a id="s8-decide"></a>
 
-### 练习 2（Track B）：先检查，再执行
+<a id="练习-2track-b先检查再执行"></a>
+### 练习 2（路线 C）：先检查，再执行
 
 **假如助手要登录，程序该怎么回？** 先用手遮住右栏，猜猜看。
 

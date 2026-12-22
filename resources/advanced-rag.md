@@ -1,5 +1,7 @@
 # 進階 RAG：先找出哪一步壞了，再加新技巧
 
+> **繁體中文** | [简体中文](./advanced-rag.zh-Hans.md) | [English](./advanced-rag.en.md)
+
 **RAG**（Retrieval-Augmented Generation）：先找相關資料，再依資料回答。
 
 [繁體中文](advanced-rag.md) | [English](advanced-rag.en.md) | [简体中文](advanced-rag.zh-Hans.md)

@@ -1,6 +1,6 @@
 # Use Python to look up a public GitHub account
 
-> [繁體中文](./first-python.md) | **English** | [简体中文](./first-python.zh-Hans.md)
+> [繁體中文](./first-python.md) | [简体中文](./first-python.zh-Hans.md) | **English**
 
 <a id="developer-tools"></a>
 
@@ -262,4 +262,4 @@ The `Recommendation` column tells you what to read first, regardless of GitHub p
 
 ## What’s next?
 
-Want to edit a document with others? Learn [how to share a change on GitHub](github-guide.en.md#share-changes). When you’re ready to build an assistant, try writing a weather tool in [Stage 3](../stages/03-tool-use-and-hello-agent.en.md). You can also [return to Stage 0](../stages/00-foundations.en.md).
+Want to edit a document with others? Learn [how to share a change on GitHub](github-guide.en.md#share-changes). When you’re ready to build an assistant, try writing a weather tool in [C1](../stages/03-tool-use-and-hello-agent.en.md). You can also [return to Stage 0](../stages/00-foundations.en.md).

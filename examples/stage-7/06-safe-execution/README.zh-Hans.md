@@ -6,7 +6,7 @@
 
 你按下拒绝后，助手还会送出消息吗？这题不用模型，也不会真的寄信或修改外部数据。程序会把模拟动作记在本机的 JSON 文件，让你核对执行了哪些操作。
 
-对应 [Stage 7 — Agent 上线工程：可测、可看、可停、可恢复](../../../stages/07-multi-agent-production.zh-Hans.md) 核心练习 3。
+对应 [C4 — Agent 上线工程：可测、可看、可停、可恢复](../../../stages/07-multi-agent-production.zh-Hans.md) 核心练习 3。
 
 ## 🎯 学习目标
 
@@ -99,4 +99,4 @@ py -3.11 starter.py resume --decision reject
 
 </details>
 
-下一步：回到 [Stage 7 上线四步](../../../stages/07-multi-agent-production.zh-Hans.md#-上线四步eval--observability--approvalrecovery--deploy)，再做 Deploy 练习。
+下一步：回到 [C4 上线四步](../../../stages/07-multi-agent-production.zh-Hans.md#-上线四步eval--observability--approvalrecovery--deploy)，再做 Deploy 练习。

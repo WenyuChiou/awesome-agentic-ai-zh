@@ -4,13 +4,13 @@
 
 # Exercise 4: Multi-Step Reasoning
 
-Corresponds to [Stage 3 — Tool Use & Your First Agent Loop](../../../stages/03-tool-use-and-hello-agent.en.md) Exercise 4.
+Corresponds to [C1 — Tool Use & Your First Agent Loop](../../../stages/03-tool-use-and-hello-agent.en.md) Exercise 4.
 > 🎓 **How to use this**: First run the provided `starter.py` (`python starter.py`), then change exactly one small thing and run the existing test again: `python test.py`. If the test fails, undo or fix that one change and try again. You do not need to rename the file or rewrite the whole solution. See [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md) for the full method.
 
 > 📚 **Follow the two population figures.** Find the two results from `lookup_population` and compare them with the inputs to `divide`. Which number is the denominator?
 > - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ the most complete Chinese-language course out there — chapter-based, covering 16 production capabilities. **this exercise maps to hello-agents' planning / multi-step workflow chapter**
 > - [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) (when to break a task into steps, and when not to)
-> - Full references in [Stage 3 Curated Projects](../../../stages/03-tool-use-and-hello-agent.en.md#-curated-projects)
+> - Full references in [C1 Curated Projects](../../../stages/03-tool-use-and-hello-agent.en.md#-curated-projects)
 
 
 ## Why this matters
@@ -84,7 +84,7 @@ The core of multi-step tasks isn't "the model is good at math" — it's breaking
 | End-turn detection | Measure with a fixed eval | Measure with a fixed eval |
 | Budget reserve | $0.05 | $0 API cost |
 
-This is precisely the teaching point of Exercise 4 — **same ReAct loop, different model, which step breaks first**. For production, measure behavior and cost with a fixed eval.
+This is precisely the teaching point of C1 Exercise 4 — **same ReAct loop, different model, which step breaks first**. For production, measure behavior and cost with a fixed eval.
 
 ## Want smarter answers?
 

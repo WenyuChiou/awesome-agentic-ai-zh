@@ -2,9 +2,11 @@
   <a href="./README.md">繁體中文</a> | <strong>简体中文</strong> | <a href="./README.en.md">English</a>
 </div>
 
-# 路线 B｜同事敢用你做的比价工具吗？
+# 路线 C｜同事敢用你做的比价工具吗？
 
-在 GitHub 打开这份教材的项目主页，选择正在阅读的分支，再点 **Code → Download ZIP**。解压后找到 `examples/capstone/quotation-review`。保留同一级的 `materials` 和 `builder` 两个文件夹。路线 A 的练习包只有数据。
+<a id="路线-b同事敢用你做的比价工具吗"></a>
+
+在 GitHub 打开这份教材的项目首页，选你正在读的分支，再按 **Code → Download ZIP**。解压缩后找到 `examples/capstone/quotation-review`。保留并排的 `materials` 和 `builder` 两个文件夹。路线 A、B 的练习包只有资料。
 
 三个语言版本的程序都读 `materials/zh-TW` 里的模拟邮件和丙家商品页。Q17 原始条件由人工录入。读不到商品页就标记 `unavailable`。写入示范只改甲家四格，历史、周报、乙家的写入与异常恢复记录留给你完成。程序没有邮箱、定时运行、发信或下单功能。
 
@@ -153,4 +155,4 @@ python3 test_anthropic.py
 
 </details>
 
-`python test.py` 和 `python test_anthropic.py` 用模拟回复检查格式，无法判断真实模型质量。回到[项目要求](../../../../CAPSTONE.zh-Hans.md#track-b-project)或参考 [Stage 7 审批与恢复](../../../stage-7/06-safe-execution/README.zh-Hans.md)。
+`python test.py` 和 `python test_anthropic.py` 用模拟回复检查格式，无法判断真实模型质量。回到[专题要求](../../../../CAPSTONE.zh-Hans.md#track-b-project)或参考 [C4 批准与复原](../../../stage-7/06-safe-execution/README.zh-Hans.md)。

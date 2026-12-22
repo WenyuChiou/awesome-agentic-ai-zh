@@ -6,10 +6,10 @@
 
 > [← Back to main path README](../README.en.md)
 
-> 📌 On **Track B**, you’ll build an agent that helps you read papers.
-> On [Track A](../tracks/cli/A1-cli-intro.en.md), this guide is **optional**. You can follow the assistant from reading a paper to deployment without running the code.
+> 📌 On **Track C**, you’ll build an agent that helps you read papers.
+> On [Track B](../tracks/cli/A1-cli-intro.en.md), this guide is **optional**. You can follow the assistant from reading a paper to deployment without running the code.
 
-In Stages 1 through 7, you’ll add features to the same assistant using each chapter’s code examples. In Stage 8, choose an interface that can handle the task with only the permissions it needs.
+From Stage 1 through C4, you’ll add features to the same assistant using each chapter’s code examples. In the optional chapter at the end, choose an interface that can handle the task with only the permissions it needs.
 
 > **Before you start**, choose one folder for all your files. Later examples use code from earlier steps.
 > 1. Set up the environment in Stage 0
@@ -28,7 +28,7 @@ Next, you’ll help the assistant remember relevant information, check the summa
 
 <div align="center" markdown="1">
 
-| Stage | Capability you add | Size of this step |
+| Step | Capability you add | Size of this step |
 |:---|:---|:---|
 | 0 | Environment (Python, API key, git) | Setup |
 | 1 | First LLM API call | Small |
@@ -52,7 +52,7 @@ Next, you’ll help the assistant remember relevant information, check the summa
 - ⭐⭐⭐⭐⭐ [LangChain — Human-in-the-loop](https://docs.langchain.com/oss/python/langchain/human-in-the-loop): see how a sensitive tool pauses for a person to approve, edit, or reject.
 - ⭐⭐⭐⭐⭐ [LangGraph — Persistence](https://docs.langchain.com/oss/python/langgraph/persistence): understand why checkpoints support interruption and resume.
 - ⭐⭐⭐⭐⭐ [Langfuse — LangChain/LangGraph integration](https://langfuse.com/integrations/frameworks/langchain): see callbacks record the model, tools, steps, and inputs/outputs.
-- ⭐⭐⭐⭐⭐ [Stage 8 — Agent Interfaces](../stages/08-agent-interfaces.en.md): start with API/Fetch and upgrade to Browser, Computer, or Sandbox only when needed.
+- ⭐⭐⭐⭐⭐ [Optional chapter — Agent Interfaces](../stages/08-agent-interfaces.en.md): start with API/Fetch and upgrade to Browser, Computer, or Sandbox only when needed.
 
 <small>Official documentation and APIs checked on 2026-12-16 UTC.</small>
 
@@ -164,7 +164,8 @@ if __name__ == "__main__":
 
 ---
 
-## Stage 3 — Tool Use: Auto-Fetch Papers
+<a id="stage-3--tool-use-auto-fetch-papers"></a>
+## C1 — Tool Use: Auto-Fetch Papers
 
 ```python
 # step3_tool_use.py
@@ -250,7 +251,7 @@ def run_agent(user_query: str):
 
     raise RuntimeError("tool round budget exhausted; needs_review")
 
-# Run it (same guard: Stage 7's eval_provider and step7 both import
+# Run it (same guard: C4's eval_provider and step7 both import
 #   run_agent, and without it every import runs a full agent turn)
 if __name__ == "__main__":
     print(run_agent("Summarize this paper: https://arxiv.org/abs/2210.03629"))
@@ -258,11 +259,12 @@ if __name__ == "__main__":
 
 **What you learn**: tool schema syntax, ReAct loop mechanics, `stop_reason` for termination, `tool_result` round-trip.
 
-**This is the biggest Stage 3 leap — your code goes from "calling LLM" to "LLM calling your code."**
+**This is the biggest C1 leap — your code goes from "calling LLM" to "LLM calling your code."**
 
 ---
 
-## Stage 4 — Framework + Reflection
+<a id="stage-4--framework--reflection"></a>
+## C3 — Framework + Reflection
 
 > **Install**: `pip install langgraph langchain langchain-anthropic langchain-core`
 
@@ -283,7 +285,7 @@ from step3_tool_use import fetch_arxiv as fetch_arxiv_text
 @tool
 def fetch_arxiv(arxiv_url: str) -> str:
     """Fetch arXiv paper abstract."""
-    # Reuse Stage 3's HTTPS allowlist, ID check, timeout, and HTTP error handling.
+    # Reuse C1's HTTPS allowlist, ID check, timeout, and HTTP error handling.
     return fetch_arxiv_text(arxiv_url)
 
 class State(TypedDict):
@@ -371,7 +373,7 @@ graph.add_conditional_edges(
 graph.set_entry_point("agent")
 app = graph.compile()
 
-# Run it (same guard: Stage 6 imports State / react_agent / reflect from here)
+# Run it (same guard: C2 imports State / react_agent / reflect from here)
 if __name__ == "__main__":
     result = app.invoke({
         "messages": [HumanMessage(content="Summarize https://arxiv.org/abs/2210.03629")],
@@ -388,13 +390,14 @@ if __name__ == "__main__":
 
 This uses LangChain `create_agent` because LangGraph v1 marks `create_react_agent` as deprecated; for updates to older tutorials, see [LangGraph v1 migration](https://docs.langchain.com/oss/python/migrate/langgraph-v1) and [LangChain Agents](https://docs.langchain.com/oss/python/langchain/agents).
 
-**Note**: After Stage 4 we don't show LangGraph state internals again — later stages treat the LangGraph agent as a black box.
+**Note**: After C3, this guide doesn't show LangGraph state internals again — later stages treat the LangGraph agent as a black box.
 
 ---
 
-## Stage 5 — Claude Code Project Skill
+<a id="stage-5--claude-code-project-skill"></a>
+## B4 — Claude Code Project Skill
 
-> This step is **not** Python — it's repackaging the logic from Stages 1-4 as a Claude Code **project skill** that Claude loads natively. With a clear `description`, Claude will auto-trigger it when the user mentions a relevant request.
+> This step is **not** Python — it's repackaging the logic from Stages 1–2, C1 and C3 as a Claude Code **project skill** that Claude loads natively. With a clear `description`, Claude will auto-trigger it when the user mentions a relevant request.
 
 In your repo, create:
 
@@ -445,11 +448,12 @@ To verify it works: paste `https://arxiv.org/abs/2210.03629` in a Claude Code se
 
 **What you learn**: the difference between project skills and plugin marketplace skills (this one is project-level, active as soon as you're in the repo; plugins are a separate distribution layer); `description` is the discovery mechanism (not a magic `trigger_phrases` field); how `references/` extends a skill with longer examples.
 
-**Going further**: if you want to package this skill as a shareable plugin (so others can install it in their own Claude Code), see [Stage 5.4 Plugins & Marketplaces](../stages/05-claude-code-ecosystem.en.md#54--plugins--marketplaces). This walkthrough doesn't cover plugin packaging.
+**Going further**: if you want to package this skill as a shareable plugin (so others can install it in their own Claude Code), see [B4 5.4 Plugins & Marketplaces](../stages/05-claude-code-ecosystem.en.md#54--plugins--marketplaces). This walkthrough doesn't cover plugin packaging.
 
 ---
 
-## Stage 6 — RAG Memory
+<a id="stage-6--rag-memory"></a>
+## C2 — RAG Memory
 
 Make the agent **remember papers it has seen**, comparing new ones against the past.
 
@@ -489,7 +493,7 @@ def find_similar(query_summary: str, top_k: int = 3) -> list[dict]:
         for id_, doc in zip(results["ids"][0], results["documents"][0])
     ]
 
-# Modify Stage 4's agent — add a compare_with_memory step:
+# Modify C3's agent — add a compare_with_memory step:
 def compare_with_memory(state):
     # This node runs after reflect, so messages[-1] is reflect's "[Reviewer verdict: …]"
     # message, not the summary. Walk back to the last AI message for the agent output.
@@ -518,7 +522,7 @@ List 2-3 unique contributions of the new paper not covered above."""
     return {"comparison": response.content}
 ```
 
-Wire `compare_with_memory` into the Stage 4 graph:
+Wire `compare_with_memory` into the C3 graph:
 
 ```python
 # step6_memory.py (continued)
@@ -567,7 +571,7 @@ graph.add_edge("review_failed", END)
 graph.set_entry_point("agent")
 app_with_memory = graph.compile()
 
-# Stage 7 and later call only this entry point. Eval, traces, and the API use the same Agent.
+# C4 and later call only this entry point. Eval, traces, and the API use the same Agent.
 class AgentResult(TypedDict):
     status: Literal["completed", "needs_review"]
     task_id: str
@@ -597,7 +601,7 @@ def run_current_agent(
     max_graph_steps: int = MAX_GRAPH_STEPS,
     callbacks: list | None = None,
 ) -> AgentResult:
-    """Run the Stage 6 version; return a handleable needs_review at a boundary."""
+    """Run the C2 version; return a handleable needs_review at a boundary."""
     fallback_task_id = task_id or "paper-unverified"
     if not 3 <= max_graph_steps <= MAX_GRAPH_STEPS:
         return _needs_review(fallback_task_id, "invalid_step_budget", max_graph_steps)
@@ -672,7 +676,8 @@ if __name__ == "__main__":
 
 ---
 
-## Stage 7 — Eval → Observability → Approval/Recovery → Deploy
+<a id="stage-7--eval--observability--approvalrecovery--deploy"></a>
+## C4 — Eval → Observability → Approval/Recovery → Deploy
 
 First learn five terms that will keep appearing here:
 
@@ -843,7 +848,7 @@ If the program stops during publication, how can it tell whether to publish agai
 5. **Connection lost during publication.** If the ledger and receipt both confirm that this version went out, just mark it complete. If the outcome is unclear or the records conflict, return `needs_review` and ask someone to check. Don’t publish again.
 6. A rejection can cancel only an action that hasn’t run. If the receipt or ledger shows it ran, start recovery. Never mark it `cancelled`.
 
-Run the [Stage 7 Safe Execution example](../examples/stage-7/06-safe-execution/README.en.md) directly; it uses no network or model and tests crashes, late rejection, ledger conflicts, and at-most-once execution.
+Run the [C4 Safe Execution example](../examples/stage-7/06-safe-execution/README.en.md) directly; it uses no network or model and tests crashes, late rejection, ledger conflicts, and at-most-once execution.
 
 ### 7.4 Deploy (Docker + FastAPI)
 
@@ -980,7 +985,8 @@ docker run --read-only --tmpfs /tmp -p 127.0.0.1:8000:8000 \
 
 ---
 
-## Stage 8 — Choose the Smallest Interface and Keep a Safe Exit
+<a id="stage-8--choose-the-smallest-interface-and-keep-a-safe-exit"></a>
+## Optional chapter — Choose the Smallest Interface and Keep a Safe Exit
 
 Paper Summary Bot only needs to read public arXiv data, so its smallest route is **arXiv API/Web Fetch → generate preview → human approval → API response**. Do not open a wider door merely because Browser Use or Computer Use looks more like an “Agent.”
 
@@ -1001,14 +1007,14 @@ Paper Summary Bot only needs to read public arXiv data, so its smallest route is
 
 ## ✅ After the full walkthrough you should be able to:
 
-- [ ] Build a ReAct agent from scratch (Stage 3)
-- [ ] Rewrite with a framework and add advanced patterns (Stage 4)
-- [ ] Package an agent as a Claude Code skill (Stage 5)
-- [ ] Add RAG memory to make the agent stateful (Stage 6)
-- [ ] Use 20 Eval cases to check Outcome and Trajectory (Stage 7)
-- [ ] Know that CallbackHandler records model/tool content; redact or disable content recording for private data (Stage 7)
-- [ ] Pause for approval before external writes, then checkpoint, resume, recover, and avoid duplicate side effects (Stage 7)
-- [ ] Start with API/Fetch and upgrade to Browser, Computer, or Sandbox only when necessary (Stage 8)
+- [ ] Build a ReAct agent from scratch (C1)
+- [ ] Rewrite with a framework and add advanced patterns (C3)
+- [ ] Package an agent as a Claude Code skill (B4)
+- [ ] Add RAG memory to make the agent stateful (C2)
+- [ ] Use 20 Eval cases to check Outcome and Trajectory (C4)
+- [ ] Know that CallbackHandler records model/tool content; redact or disable content recording for private data (C4)
+- [ ] Pause for approval before external writes, then checkpoint, resume, recover, and avoid duplicate side effects (C4)
+- [ ] Start with API/Fetch and upgrade to Browser, Computer, or Sandbox only when necessary (optional chapter)
 
 This walkthrough is longer than a single framework exercise because it shows the same agent growing one layer at a time. Each step should still run and be checkable on its own.
 
@@ -1016,8 +1022,8 @@ This walkthrough is longer than a single framework exercise because it shows the
 
 ## ➡️ Next: return this Agent to the main route
 
-1. Read [Stage 7.5 — Advanced Agentic Concepts](../stages/07.5-advanced-agentic-concepts.en.md) and choose only the advanced ideas this system actually needs.
-2. Then read the full [Stage 8 — Agent Interfaces](../stages/08-agent-interfaces.en.md) to confirm the current API/Fetch is small enough; upgrade to Browser Use, Computer Use, or Sandbox only when the task truly needs it.
+1. Read [Optional: Advanced design](../stages/07.5-advanced-agentic-concepts.en.md) and choose only the advanced ideas this system actually needs.
+2. Then read the full [Optional chapter — Agent Interfaces](../stages/08-agent-interfaces.en.md) to confirm the current API/Fetch is small enough; upgrade to Browser Use, Computer Use, or Sandbox only when the task truly needs it.
 3. To choose a different route, return to the [main-path README](../README.en.md).
 
 ---
