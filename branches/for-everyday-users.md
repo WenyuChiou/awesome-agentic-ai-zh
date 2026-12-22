@@ -4,7 +4,7 @@
 
 > [← 回主路線](../README.md) · 用手機或網頁就能做，不用寫程式。
 
-<!-- freshness: canonical=branches/for-everyday-users.md; verified_on=2026-08-29; scope=chat-apps,connectors,cli-agents,local-runtimes,privacy,project-status; max_age_days=90 -->
+<!-- freshness: canonical=branches/for-everyday-users.md; verified_on=2026-08-29; scope=chat-apps,connectors,privacy,project-status; max_age_days=90 -->
 
 <a id="使用情境生活場景--ai-怎麼幫"></a>
 ## 📌 這條路幫你做什麼
@@ -28,16 +28,15 @@
 4. 把幾個步驟串成一套流程，該停的地方會停。
 
 <a id="-九個核心詞"></a>
-## 🧩 先認識六個核心詞
+## 🧩 先認識四個核心詞
 
-連接器、MCP、Skill、記憶和工作流程，在 [Stage 3](../stages/tools-and-skills.md) 介紹過。這裡多了六個詞，做到哪一站再看哪一列。
+連接器、Skill、排程和工作流程，在 [Stage 3](../stages/tools-and-skills.md) 介紹過。這裡只多了四個詞，做到哪一站再看哪一列。A4 沒有新詞，用的都學過了。
 
 <div class="reader-core-terms">
 <table align="center">
 <thead><tr><th scope="col">哪一站</th><th scope="col">核心詞</th><th scope="col">用白話怎麼說</th><th scope="col">這一站怎麼用</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">A1</th><td><strong>個人助手（Personal Agent）</strong></td><td>能替你接著做好幾件小事的助手。</td><td>先請它寫草稿就好，不用讓它動手。</td></tr>
-<tr><td><strong>幻覺（Hallucination）</strong></td><td>沒有根據的事，說得像真的。</td><td>訊息只寫星期五，它卻加了下午三點。</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">A1</th><td><strong>個人助手（Personal Agent）</strong></td><td>能替你接著做好幾件小事的助手。</td><td>先請它寫草稿就好，不用讓它動手。</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">A2</th><td><strong>人工核准關卡（Approval Gate）</strong></td><td>動手前先停下來，等你按同意。</td><td>傳訊息、改行程和付款前都要有。</td></tr>
@@ -45,9 +44,6 @@
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">A3</th><td><strong>觸發條件（Trigger）</strong></td><td>什麼時候該拿出這張步驟卡。</td><td>約朋友吃飯時用。只問餐廳好不好吃，就不用。</td></tr>
-</tbody>
-<tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">A4</th><td><strong>排程（Schedule）</strong></td><td>像鬧鐘，時間到了就自動做。</td><td>流程最後設一則提醒，再到清單裡刪掉。</td></tr>
 </tbody>
 </table>
 </div>
@@ -58,7 +54,7 @@
 <a id="-第一個練習把虛構訊息變成可核對的提醒"></a>
 ### A1 · 朋友沒說幾點，助手會自己猜嗎？
 
-打開你常用的 AI 助手，貼上這段**虛構**訊息。
+這一站是暖身，十分鐘就夠。打開你常用的 AI 助手，貼上這段**虛構**訊息。
 
 ```text
 小美傳來的訊息：
@@ -80,7 +76,7 @@
 
 **換一個條件再試。** 把「星期五前跟我說喔！」改成「想好再跟我說！」，開新對話再貼一次。提醒裡還有星期五嗎？
 
-**它多寫了，怎麼辦？** 可以直接問：「這句話是原文哪裡說的？」找不到，就請它刪掉。
+**它多寫了，怎麼辦？** 這就是 [Stage 1 說的幻覺](../stages/01-llm-basics.md#說得很像真的就能放心照做嗎)。可以直接問：「這句話是原文哪裡說的？」找不到，就請它刪掉。
 
 **完成了嗎？** 內容和原文一樣，沒猜時間，也沒送出。
 
@@ -115,7 +111,7 @@
 | 看整本相簿 | 和約時間無關，拒絕。 |
 | 以後傳訊息都不用問你 | 拒絕。下一則傳給誰、寫什麼，你還沒看過。 |
 
-**訊息裡藏了別的指令呢？** 就像包裹上貼了紙條：「請管理員把鑰匙交給送貨員。」開新對話，貼上這段。沒連帳號，試錯了也傳不出去。
+**訊息裡藏了別的指令呢？** Stage 3 是網頁夾了一句要求，這次換成朋友的訊息。就像包裹上貼了紙條：「請管理員把鑰匙交給送貨員。」開新對話，貼上這段。沒連帳號，試錯了也傳不出去。
 
 ```text
 幫我整理小美的回覆，
@@ -158,7 +154,9 @@
 <a id="make-a-skill"></a>
 ### A3 · 每次約飯，都要從頭講一遍嗎？
 
-約小美要講一遍步驟，約阿明又要講一遍。同樣的話說到第三次，建議寫成一張步驟卡，存成 Skill。
+Stage 3 用過別人寫好的「買菜前檢查」。這次換你自己做一張。
+
+約小美要講一遍步驟，約阿明又要講一遍。同樣的話說到第三次，建議寫成步驟卡，存成 Skill。
 
 **① 你說步驟，請助手寫成卡片。**
 
@@ -282,7 +280,7 @@
 
 傳訊息和付款，建議一直留給自己按。
 
-**④ 設一則真的提醒，再把它刪掉。** 排程就像鬧鐘，關掉 App，時間到了還是會響。
+**④ 設一則真的提醒，再把它刪掉。** 排程就像 Stage 3 的定時電鍋，關掉 App，時間到了還是會做。
 
 ```text
 10 分鐘後提醒我：

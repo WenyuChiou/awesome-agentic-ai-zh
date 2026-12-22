@@ -619,8 +619,8 @@ pages:
           anchor: 模型怎样学会
       first-practice-paths:
         zh-TW:
-          heading: "想用程式問模型嗎？（選讀）"
-          anchor: 想用程式問模型嗎選讀
+          heading: "想用程式問模型嗎？（路線 C 建議先做）"
+          anchor: 想用程式問模型嗎路線-c-建議先做
         en:
           heading: "Want to ask a model from your code? (optional)"
           anchor: want-to-ask-a-model-from-your-code-optional

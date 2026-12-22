@@ -64,7 +64,7 @@
 <tr><td><strong>0</strong> · <a href="stages/00-foundations.md">認識 AI 代理人</a></td><td><strong>個人 AI 代理人也是 AI Agent 嗎？</strong><br>看看它怎麼改行程，什麼事該先問你。</td></tr>
 <tr><td><strong>1</strong> · <a href="stages/01-llm-basics.md">認識語言模型</a></td><td><strong>AI 代理人的「大腦」是什麼？</strong><br>看語言模型怎麼回答，哪些資訊得另外查。</td></tr>
 <tr><td><strong>2</strong> · <a href="stages/02-prompt-engineering.md">提示詞設計</a></td><td><strong>怎麼說，助手才知道我要什麼？</strong><br>用東京行程練習寫提示詞，檢查每天安排得會不會太趕。</td></tr>
-<tr><td><strong>3</strong> · <a href="stages/tools-and-skills.md">工具、連接、技能與記憶</a></td><td><strong>助手怎麼知道家裡還有沒有蛋？</strong><br>用煮晚餐認識工具、<strong>MCP</strong>、<strong>Skill</strong> 和<strong>記憶</strong>，再寫一張買菜前的步驟卡。</td></tr>
+<tr><td><strong>3</strong> · <a href="stages/tools-and-skills.md">工具、連接、技能與記憶</a></td><td><strong>助手怎麼知道家裡還有沒有蛋？</strong><br>用煮晚餐認識工具、<strong>MCP</strong>、<strong>Skill</strong> 和<strong>記憶</strong>，再用步驟卡檢查買菜清單。</td></tr>
 </tbody>
 </table>
 </div>

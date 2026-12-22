@@ -37,6 +37,8 @@
 
 整理餐費時，光看「改成 130 元」，很難知道要改哪一筆。如果前面還有「午餐記錯了」，意思就清楚多了。
 
+建議先看懂前三個詞。後三個是調整模型的設定，寫程式時再回來看就好。
+
 <div class="reader-core-terms" role="region" tabindex="0" aria-label="語言模型的六個核心詞">
 <table align="center">
   <thead><tr><th scope="col">先看什麼？</th><th scope="col">正式核心詞</th><th scope="col">白話說法</th><th scope="col">這次有什麼用？</th></tr></thead>
@@ -83,6 +85,8 @@
 7. [Ollama 官網](https://ollama.com) — 安裝並啟動本機服務。
 
 助手查對了開館時間，卻一天排了四個景點。明明說好「不要太趕」，怎麼還是這麼趕？到 [Stage 2 練習寫提示詞](02-prompt-engineering.md)，把想法說得更具體。
+
+**三條路線共用的部分到這裡。** 走路線 A 或 B，現在就可以去 Stage 2。打算走路線 C，建議先做完[第一個程式練習](#第一次練習怎麼開始)。
 
 <a id="模型怎麼從資料走到-agent" name="user-content-模型怎麼從資料走到-agent"></a>
 <a id="我週二下午有怎麼接" name="user-content-我週二下午有怎麼接"></a>
@@ -136,7 +140,9 @@
 
 <a id="第一次練習怎麼開始" name="user-content-第一次練習怎麼開始"></a>
 
-## 想用程式問模型嗎？（選讀）
+<a id="想用程式問模型嗎選讀" name="user-content-想用程式問模型嗎選讀"></a>
+
+## 想用程式問模型嗎？（路線 C 建議先做）
 
 程式透過**應用程式介面（Application Programming Interface，API）** 向模型提問、接收回答。想試寫程式時，選一條路就好。
 

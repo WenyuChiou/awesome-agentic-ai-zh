@@ -216,7 +216,7 @@ Stage 0–3 是共用基礎。想直接用助手就選 A，想改檔案或寫程
 <li><a href="stages/tools-and-skills.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 3</span>
     <span class="aaz-route-title">工具、連接、技能與記憶</span>
-    <span class="aaz-route-result">用煮晚餐認識 MCP、Skill 和記憶，再寫一張步驟卡。</span>
+    <span class="aaz-route-result">用煮晚餐認識 MCP、Skill 和記憶，再用一次步驟卡。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 

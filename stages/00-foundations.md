@@ -55,6 +55,8 @@
 2. 再查另一間博物館。當天有開，但要買票。
 3. 列出票價，問你願不願意花這筆錢。
 
+做一步、看結果，再決定下一步。這樣一圈一圈做下去，叫 **代理人迴圈（Agent Loop）**。
+
 **查票價不等於買票。** 即使有購票權限，助手也要先問你同不同意。
 
 <a id="-核心名詞"></a>
@@ -84,7 +86,7 @@
 
 模型建議查開館時間。系統先檢查權限，用瀏覽器查公告，再把結果交回模型。看到「休館」，模型就能提議再查別家。
 
-安排這些步驟的程式和規則，合起來叫 **代理人執行架構（Agent Harness）**。
+安排這些步驟的程式和規則，合起來叫 **代理人執行架構（Agent Harness）**。只在對話裡說「先問我」不夠，權限要在設定裡關。
 
 **AI Agent ≈ 模型 + Harness**
 
@@ -93,13 +95,13 @@
 <thead><tr><th scope="col">誰負責？</th><th scope="col">這一步做什麼？</th></tr></thead>
 <tbody>
 <tr><td><img class="course-symbol" src="../resources/ui/course/model.webp" width="32" height="32" alt=""> <strong>模型</strong></td><td>提議查開館時間 <a href="01-llm-basics.md" target="_self">Stage 1</a></td></tr>
-<tr><td><img class="course-symbol" src="../resources/ui/course/tools.webp" width="32" height="32" alt=""> <strong>Harness · 工具</strong></td><td>用瀏覽器查公告 <a href="03-tool-use-and-hello-agent.md" target="_self">C1</a></td></tr>
-<tr><td><img class="course-symbol" src="../resources/ui/course/check.webp" width="32" height="32" alt=""> <strong>Harness · 確認</strong></td><td>買票前等你同意 <a href="07-multi-agent-production.md#agent-harness" target="_self">C4</a></td></tr>
+<tr><td><img class="course-symbol" src="../resources/ui/course/tools.webp" width="32" height="32" alt=""> <strong>Harness · 工具</strong></td><td>用瀏覽器查公告 <a href="tools-and-skills.md" target="_self">Stage 3</a></td></tr>
+<tr><td><img class="course-symbol" src="../resources/ui/course/check.webp" width="32" height="32" alt=""> <strong>Harness · 確認</strong></td><td>買票前等你同意 <a href="tools-and-skills.md#tool-or-ask" target="_self">Stage 3</a></td></tr>
 </tbody>
 </table>
 </div>
 
-想讓它記住偏好？看 <a href="06-memory-rag.md" target="_self">C3 的記憶</a>。
+想讓它記住偏好？看 <a href="tools-and-skills.md#remember-and-forget" target="_self">Stage 3 的記憶練習</a>。
 
 ### 要讓助手讀取我的檔案嗎？
 
