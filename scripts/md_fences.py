@@ -70,9 +70,10 @@ __all__ = [
     "BLOCKQUOTE_PREFIX_RE",
 ]
 
-# Leading blockquote markers, e.g. "> ", ">> ", "  > > ". Captured separately so
-# a fence inside a quote is recognised and only closed at the same quote depth.
-BLOCKQUOTE_PREFIX_RE = re.compile(r"^(\s*(?:>\s?)*)(.*)$")
+# Each level gets its own indentation budget. The optional space AFTER
+# a marker belongs to that marker, not to the next level's indentation.
+# Match against tab-expanded lines (see _split_quote).
+BLOCKQUOTE_PREFIX_RE = re.compile(r"^((?: {0,3}> ?)*)(.*)$")
 
 # A fence marker: 3+ backticks or tildes, up to 3 leading spaces, then the info
 # string (which must be empty for a closer).
@@ -80,21 +81,20 @@ FENCE_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 
 
 def _split_quote(line: str) -> tuple[int, str]:
-    """Return (blockquote depth, the line with its quote markers removed).
+    """Return quote depth and the body used for fence recognition only.
 
-    When there is no quote marker the line is returned UNCHANGED, indentation
-    included. BLOCKQUOTE_PREFIX_RE's leading whitespace class matches even with
-    zero `>`, so stripping unconditionally would hand FENCE_RE a left-trimmed
-    line and its up-to-3-space bound would never fire — a lone fence indented
-    four spaces (an indented code block, not a fence) would then open a block
-    and swallow the rest of the document.
+    Expand tabs before splitting: a tab advances to the next multiple of
+    four in the original line, not in the substring after each marker.
+    For example, a tab immediately after the first `>` spans three columns:
+    one optional quote space and two columns of content indentation.
+
+    Preserve all remaining indentation for FENCE_RE. In particular, if a
+    candidate nested marker is too deeply indented, its spaces are part
+    of the body, not a continuation of the matched prefix. The original
+    source is never rewritten by this normalization.
     """
-    m = BLOCKQUOTE_PREFIX_RE.match(line)
-    prefix, body = m.group(1), m.group(2)
-    depth = prefix.count(">")
-    if depth == 0:
-        return 0, line
-    return depth, body
+    prefix, body = BLOCKQUOTE_PREFIX_RE.match(line.expandtabs(4)).groups()
+    return prefix.count(">"), body
 
 
 class _Walk:
