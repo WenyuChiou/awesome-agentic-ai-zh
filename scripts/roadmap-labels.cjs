@@ -7,22 +7,23 @@ const { chromium } = require("playwright");
 // where to start and what each station teaches, even if an example changes.
 const banner = require("./roadmap-labels.json");
 
-// Locations in each source illustration. Station labels follow the animation
-// bounds from build-banner.py so they stay centered as the artwork varies.
-const layout = {
-  "zh-TW": {
-    terminal: [87, 526, 214, 63, "#f4f9fe"], build: [87, 627, 214, 63, "#fefbf7"],
-    footer: [[172, 236], [568, 229], [951, 194]], roles: 1524, chat: [107, 814],
-  },
-  "zh-Hans": {
-    terminal: [91, 541, 211, 66, "#f5fafd"], build: [90, 638, 213, 66, "#fefbf7"],
-    footer: [[177, 246], [585, 226], [971, 172]], roles: 1540, chat: [112, 820],
-  },
-  en: {
-    terminal: [87, 541, 203, 58, "#fdfdfc"], build: [86, 632, 202, 70, "#fdfdfc"],
-    footer: [[173, 255], [598, 204], [961, 204]], roles: 1537, chat: [109, 814],
-  },
+// Every position comes from build-banner.py, so the printed lines are exactly
+// the lines the animated dots follow.
+const colors = {
+  a: { line: "#0668ff", label: "#07559e", title: "#005cbf", paper: "#f4f9fe" },
+  b: { line: "#00965a", label: "#00693f", title: "#007a49", paper: "#f2fbf6" },
+  c: { line: "#ff8500", label: "#984605", title: "#c55300", paper: "#fefbf7" },
 };
+const NAVY = "#0b1f44";
+// Route A has no chapter numbers, so its stops use line icons on a 24px grid.
+const symbols = {
+  a1: "M4 5h16v11H10l-4 4v-4H4z",
+  a2: "M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3M12 14.5v2.5",
+  a3: "M7 4h10v16l-5-4-5 4z",
+  a4: "M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 8v4.5l3 2",
+};
+const cardSymbols = { a: "M8 3h8v18H8zM11 18h2", b: "M5 7l4 4-4 4M12 16h7" };
+const numbers = { b1: "B1", b2: "B2", b3: "B3", s3: "3", s4: "4", s6: "6", s7: "7", s75: "7.5" };
 
 const roles = {
   "zh-TW": [
@@ -58,54 +59,91 @@ function box([x, y, w, h, fill], style, content) {
   return '<div style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px;background:'+fill+';'+style+'">'+content+'</div>';
 }
 
-function chatIcon([x, y]) {
-  // Animate just the three dots, keeping the speech bubble fixed.
-  return box([x-54, y-54, 108, 108, "#fefefe"], "",
-    '<svg viewBox="0 0 100 100" width="100" height="100">' +
-    '<circle cx="50" cy="50" r="45.5" fill="#0069e0"/>' +
-    '<path d="M33 28H67Q78 28 78 39V56Q78 67 67 67H47L33 78V67Q22 67 22 56V39Q22 28 33 28" fill="white"/>' +
-    [38, 50, 62].map(cx => '<circle cx="'+cx+'" cy="48" r="3.7" fill="#0069e0"/>').join("") + '</svg>');
+function routeOf(id) {
+  return id[0] === "s" ? (id === "s5" ? "b" : "c") : id[0];
 }
 
-function bannerText(lang, {nodes, icons}) {
+function bannerText(lang, { art, nodes, paths, cards, clear, subtitle, hubLabel }) {
   const b = banner[lang];
-  const l = layout[lang];
   const en = lang === "en";
-  const left = "align-items:start;padding-left:6px;text-align:left;white-space:nowrap;";
-  const lane = (key, color) => box(l[key], left+"font-size:"+(en ? 18 : 19)+"px;line-height:1.5",
-    '<span style="color:'+color+'">'+b[key][0]+'</span><span>'+b[key][1]+'</span>');
+  const out = [];
+  const esc = value => value.replace(/&/g, "&amp;");
+  const text = (x, y, value, size, fill, weight = 700, anchor = "middle") => out.push(
+    `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" font-weight="${weight}" text-anchor="${anchor}">${esc(value)}</text>`);
+  const symbol = (d, cx, cy, scale, color, width) => out.push(
+    `<g transform="translate(${cx - 12 * scale} ${cy - 12 * scale}) scale(${scale})"><path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round"/></g>`);
 
-  const stops = Object.entries(b.stops).map(([id, label]) => {
-    const [x,y,w,h] = nodes[id];
-    const width = id === "a3" ? 166 : en ? 100 : 80;
-    const color = id.startsWith("a") ? "#07559e" : "#984605";
-    return box([x+(w-width)/2, y+h+6, width, 32, "transparent"],
-      "white-space:nowrap;font-size:"+(en ? 19 : 22)+"px;color:"+color, label);
-  }).join("");
+  for (const [x, y, w, h, fill] of clear) out.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"/>`);
+  text(subtitle.x, subtitle.y, b.subtitle.slice(0, subtitle.replace || undefined), subtitle.size, "#0b1138", 700, "start");
 
-  const hubs = ["s5","s8"].map(id => {
-    const [x,y,w,h] = nodes[id];
-    const [ix,iy,iw,ih] = icons["hub"+id.slice(1)];
-    const paper = lang === "zh-TW" ? "#faf9ff" : "#fefefe";
-    const purple = "color:#4216a8;white-space:nowrap;font-size:";
-    const right = ix+iw+1;
-    return box([x+6, y+18, w-12, iy-y-22, paper], purple+"26px;line-height:1.36;gap:2px",
-      "Stage "+id.slice(1)+"<span>"+b[id][0]+"</span>") +
-      box([right, iy-1, x+w-right-6, ih+2, paper], purple+(en ? 19 : 22)+"px", b.shared) +
-      box([x+6, y+h-92, w-12, 76, paper], "font-size:"+(en ? 18 : 21)+"px", b[id][1]);
-  }).join("");
+  for (const [id, route, d] of paths)
+    out.push(`<path data-edge="${id}" d="${d}" fill="none" stroke="${colors[route].line}" stroke-width="3.6" marker-end="url(#tip-${route})"/>`);
 
-  // The original raster repeats the route names here. Cover all three captions
-  // without touching the animated icons or the vertical rules between them.
-  const colors = ["#005cbf", "#ac4900", "#006e51"];
-  const footer = l.footer.map(([x, width], i) =>
-    box([x, l.chat[1]-61, width, 122, en ? "#fdfcfb" : "#fefefe"],
-      left+"font-size:"+(en ? 23 : 27)+"px;color:"+colors[i], b.steps[i])
-  ).join("");
+  for (const [id, label] of Object.entries(b.stops)) {
+    const [x, y, w, h, r] = nodes[id];
+    const { line, label: ink } = colors[routeOf(id)];
+    const cx = x + w / 2;
+    out.push(`<rect data-box="${id}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="#fff" stroke="${line}" stroke-width="2.6"/>`);
+    if (symbols[id]) symbol(symbols[id], cx, y + h / 2, 1.5, NAVY, 1.9);
+    else text(cx, y + h / 2 + 10, numbers[id], numbers[id].length > 2 ? 21 : 28, NAVY);
+    text(cx, y + h + 27, label, en ? 18 : 21, ink, 700);
+  }
 
-  return lane("terminal", "#005cbf") + lane("build", "#c55300") + stops + hubs +
-    chatIcon(l.chat) + footer +
-    box([l.roles-116,118,232,43,"transparent"], "font-size:"+(en ? 24 : 29)+"px", b.roles);
+  const [x, y, w, h, r] = nodes.s5;
+  const mid = x + w / 2;
+  out.push(`<rect data-box="s5" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${colors.b.paper}" stroke="${colors.b.line}" stroke-width="3"/>`);
+  text(mid, y + 42, `Stage 5${en ? " · " : "　"}${b.s5[0]}`, en ? 23 : 25, colors.b.label);
+  out.push(`<path d="M${x + 24} ${y + 62}H${x + w - 24}" stroke="${colors.b.line}" stroke-opacity=".5" stroke-width="1.6"/>`);
+  text(mid, y + 101, b.s5[1], en ? 19 : 21, "#081c3a");
+
+  for (const [id, [cx0, cy0, cw, ch]] of Object.entries(cards.boxes)) {
+    const { line, title, paper } = colors[id];
+    const cx = cx0 + 36, cy = cy0 + ch / 2;
+    out.push(`<rect data-box="card-${id}" x="${cx0}" y="${cy0}" width="${cw}" height="${ch}" rx="13" fill="${paper}" stroke="${line}" stroke-opacity=".42" stroke-width="1.6"/>`);
+    if (id === "c") {
+      // Reuse the wrench badge from the original artwork.
+      const [sx, sy, side] = cards.wrench;
+      out.push(`<clipPath id="badge"><circle cx="${cx}" cy="${cy}" r="23"/></clipPath>` +
+        `<g clip-path="url(#badge)"><image href="${art}" width="1672" height="941" transform="translate(${cx - sx - side / 2} ${cy - sy - side / 2})"/></g>`);
+    } else {
+      out.push(`<circle cx="${cx}" cy="${cy}" r="23" fill="${line}"/>`);
+      symbol(cardSymbols[id], cx, cy, 1.12, "#fff", 2.1);
+    }
+    text(cx0 + 68, cy0 + 27, b.cards[id][0], en ? 17.5 : 18.5, title, 700, "start");
+    text(cx0 + 68, cy0 + 50, b.cards[id][1], en ? 16 : 17, "#081c3a", 700, "start");
+  }
+
+  text(hubLabel.x, hubLabel.y, b.shared, en ? 19 : 21, "#4216a8");
+  const tips = Object.entries(colors).map(([id, { line }]) =>
+    `<marker id="tip-${id}" viewBox="0 0 12 12" refX="3" refY="6" markerWidth="17" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L12 6L0 12z" fill="${line}"/></marker>`);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" style="position:absolute;left:0;top:0"><defs>${tips.join("")}</defs>${out.join("")}</svg>`;
+}
+
+// Labels must stay clear of each other, of every line, and inside their box.
+function overlaps() {
+  const svg = document.querySelector("svg");
+  const hit = (a, b, gap = 0) => a[0] < b[2] + gap && b[0] < a[2] + gap && a[1] < b[3] + gap && b[1] < a[3] + gap;
+  // Trim the font's empty ascent and descent.
+  const edges = (e, trim = 0) => { const r = e.getBBox(); return [r.x, r.y + r.height * trim, r.x + r.width, r.y + r.height * (1 - trim)]; };
+  const texts = [...svg.querySelectorAll(":scope > text")].map(e => [e.textContent, edges(e, .16)]);
+  const boxes = [...svg.querySelectorAll("[data-box]")].map(e => [e.dataset.box, edges(e)]);
+  const lines = [...svg.querySelectorAll("[data-edge]")].map(e => {
+    const points = [], length = e.getTotalLength();
+    for (let d = 0; d <= length; d += 2) { const p = e.getPointAtLength(d); points.push([p.x, p.y]); }
+    return [e.dataset.edge, points];
+  });
+  const found = [];
+  texts.forEach(([name, a], i) => {
+    for (const [other, b] of texts.slice(i + 1)) if (hit(a, b)) found.push(`${name} / ${other}`);
+    for (const [id, b] of boxes) if (hit(a, b) && !(a[0] >= b[0] + 5 && a[2] <= b[2] - 5 && a[1] >= b[1] + 3 && a[3] <= b[3] - 3)) found.push(`${name} crosses ${id}`);
+    for (const [id, points] of lines) if (points.some(([x, y]) => hit(a, [x, y, x, y], 5))) found.push(`${name} / line ${id}`);
+  });
+  lines.forEach(([id, a], i) => lines.slice(i + 1).forEach(([other, b]) => {
+    // Routes share one start point, then must never touch again.
+    const start = a[0][0] === b[0][0] && a[0][1] === b[0][1] ? 45 : 0;
+    if (a.some(([x, y]) => x > a[0][0] + start && b.some(([u, v]) => Math.hypot(x - u, y - v) < 5))) found.push(`${id} meets ${other}`);
+  }));
+  return found;
 }
 
 function roleText(lang) {
@@ -136,10 +174,12 @@ async function render(kind, lang, geometry) {
     const hero = kind === "banner";
     const page = await browser.newPage({viewport: hero ? {width:1672,height:941} : {width:1600,height:900}});
     const art = readFileSync(0).toString("base64");
-    await page.setContent('<html lang="'+lang+'"><style>body{margin:0;font:700 22px/1.2 "Segoe UI","Microsoft JhengHei",sans-serif;color:#081c3a}'+
-      ':lang(zh-Hans){font-family:"Microsoft YaHei",sans-serif}div,span{display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box}'+
+    const family = lang === "zh-Hans" ? "Noto Sans CJK SC" : "Noto Sans CJK TC";
+    const font = hero ? '"'+family+'"' : '"Segoe UI","Microsoft JhengHei",sans-serif';
+    await page.setContent('<html lang="'+lang+'"><style>body{margin:0;font:700 22px/1.2 '+font+';color:#081c3a}'+
+      (hero ? '' : ':lang(zh-Hans){font-family:"Microsoft YaHei",sans-serif}')+'div,span{display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box}'+
       'div{position:absolute;flex-direction:column}span{flex-shrink:0;text-wrap:balance}</style>'+
-      '<img src="data:image/png;base64,'+art+'">'+(hero ? bannerText(lang, JSON.parse(geometry)) : roleText(lang))+'</html>');
+      '<img src="data:image/png;base64,'+art+'">'+(hero ? bannerText(lang, {...JSON.parse(geometry), art: "data:image/png;base64,"+art}) : roleText(lang))+'</html>');
     await page.evaluate(async () => {
       await document.images[0].decode();
       await document.fonts.ready;
@@ -150,6 +190,10 @@ async function render(kind, lang, geometry) {
           throw new Error("Label overflow: "+el.textContent+" "+[el.scrollWidth,el.clientWidth,el.scrollHeight,el.clientHeight]);
       }
     });
+    if (hero) {
+      const problems = await page.evaluate(overlaps);
+      if (problems.length) throw new Error("Overlapping artwork:\n" + problems.join("\n"));
+    }
     process.stdout.write(await page.screenshot());
   } finally {
     await browser.close();

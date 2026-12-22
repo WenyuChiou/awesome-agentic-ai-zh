@@ -81,7 +81,8 @@
 <tr><td><strong>第 1 站</strong> · <a href="branches/for-everyday-users.md#reminder-practice">交代事情</a></td><td><strong>朋友沒說幾點，助手會自己猜嗎？</strong><br>核對提醒草稿，看時間有沒有標成「待確認」，再確認訊息還沒送出。</td></tr>
 <tr><td><strong>第 2 站</strong> · <a href="branches/for-everyday-users.md#agent-permissions">管好權限</a></td><td><strong>助手想看行事曆，該讓它做什麼？</strong><br>替兩個人找空檔，看懂哪些權限用不到。</td></tr>
 <tr><td><strong>第 3 站</strong> · <a href="tracks/cli/A2-cli-workflow.md#cli-5">記住習慣</a></td><td><strong>換一則通知，助手還會照做嗎？</strong><br>用同一條規則檢查兩則通知。</td></tr>
-<tr><td><strong>第 4 站</strong> · <a href="examples/capstone/quotation-review/README.md#哪一封信值得提醒你">定時停止（選讀）</a></td><td><strong>哪一封信值得提醒你？</strong><br>助手支援排程的話，再試定時查看，最後把排程關掉。</td></tr>
+<tr><td><strong>第 4 站</strong> · <a href="examples/capstone/quotation-review/README.md#哪一封信值得提醒你">定時與停止</a></td><td><strong>哪一封信值得提醒你？</strong><br>助手支援排程的話，再試定時查看，最後把排程關掉。</td></tr>
+<tr><td><strong>8</strong> · <a href="stages/08-agent-interfaces.md">操作網頁（選修）</a></td><td><strong>只想查上課時間，助手該按「立即報名」嗎？</strong><br>手機就能試開頭的公告練習。</td></tr>
 </tbody>
 </table>
 </div>
