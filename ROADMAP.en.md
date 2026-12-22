@@ -22,7 +22,7 @@
 
 All three tracks share `Stage 0 → 1 → 2 → 3`.
 
-- **Track B · Have an assistant edit files and write code** · `B1 → B3 → B4 → B5`. Start the same quote project once you pass B5. B2, “Change code”, is still being written.
+- **Track B · Have an assistant edit files and write code** · `B1 → B2 → B3 → B4 → Shared by B and C → B5`. Start the same quote project once you pass B5.
 - **Track C · Build your own workflow** · `C1 → C2 → C3 → Shared by B and C → C4`. Advanced design is optional. After the core self-checks, [build a quote comparison tool](CAPSTONE.en.md#track-b-project).
 
 When the order changes, update the homepage map, text and tests together.
@@ -72,7 +72,6 @@ Start with [`CONTRIBUTING.en.md`](CONTRIBUTING.en.md). For long-term chapter mai
 
 ## 🔵 Still under discussion
 
-- Whether a third formal no-code/web-only track is needed; everyday users can already enter through their role path.
 - Whether to add a minimal video walkthrough, including subtitle, trilingual, and maintenance cost.
 - Whether Voice Agents and VLA belong in the existing optional chapter, in the research or developer extensions, or need a separate topic page.
 

@@ -9,7 +9,7 @@
 <a id="stage-6--rag-and-memory-find-the-source-first-then-remember-what-matters"></a>
 <a id="stage-6--looking-things-up-and-remembering-preferences"></a>
 
-In C1, a tool looked up the temperature. What if the answer is in a document? You can paste in one notice. How do you find the right passage in hundreds? Try a fictional museum. “When does Starlight Museum open on Tuesday?”
+In C1, a tool looked up the temperature. What if the answer is in one of hundreds of documents? Ask about a fictional museum. “When does Starlight Museum open on Tuesday?”
 
 The assistant finds “Closed Mondays. Open from 9 a.m. Tuesday through Sunday.” It replies, “9 a.m. Tuesday, according to the museum’s notice.”
 
@@ -47,20 +47,20 @@ Finding a source and generating an answer from it is **Retrieval-Augmented Gener
 <tr><td><strong>Retrieval-Augmented Generation (RAG)</strong></td><td>Give those passages to the model so it can answer from the text.</td><td>Use the notice to answer “9 a.m. on Tuesday.”</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Search</th><td><strong>Embedding</strong></td><td>Represent the meaning of a passage with a list of numbers.</td><td>“When do the doors open?” and “opening hours” use different words for similar ideas.</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Search</th><td><strong>Embedding</strong></td><td>A list of numbers for a passage’s meaning.</td><td>“When do the doors open?” and “opening hours” use different words for similar ideas.</td></tr>
 <tr><td><strong>Vector Store / Vector Database</strong></td><td>Store those numbers so you can compare meanings.</td><td>Find passages close in meaning to the question.</td></tr>
-<tr><td><strong>Chunk</strong></td><td>One short passage cut from a longer document. Splitting it up is called chunking.</td><td>Keep the museum name and hours together.</td></tr>
-<tr><td><strong>Reranking</strong></td><td>Score the results again to put more useful passages first.</td><td>For a question about hours, put the notice ahead of directions.</td></tr>
+<tr><td><strong>Chunk</strong></td><td>One short passage cut from a longer document. Splitting is called chunking.</td><td>Keep the museum name and hours together.</td></tr>
+<tr><td><strong>Reranking</strong></td><td>Score results again to put useful ones first.</td><td>For a question about hours, put the notice ahead of directions.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Remember</th><td><strong>Memory</strong></td><td>Save something you’ll need again and read it back later.</td><td>Keep the preferred answer order. Avoid saving the whole chat.</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Remember</th><td><strong>Memory</strong></td><td>Save something you’ll need again and read it back later.</td><td>Keep the preferred answer order, not the whole chat.</td></tr>
 </tbody>
 </table>
 </div>
 
 ![Index the document chunks. RAG retrieves evidence and cites the source. Memory saves only what the next conversation needs.](../resources/diagrams/rag-memory-map.en.png)
 
-Update the hours (top left). RAG finds the notice (top right). Below, Memory keeps your preference to see the time first.
+RAG finds the notice. Memory keeps your preference to see the time first.
 
 ### Choose the right method with one table
 
@@ -68,16 +68,16 @@ Update the hours (top left). RAG finds the notice (top right). Below, Memory kee
 
 | What you have | What to try | When it helps |
 |:---|:---|:---|
-| One notice | Paste it into the chat | You only need it once. For a long document, check whether the model can read it all at once (**long context**). |
+| One notice | Paste it into the chat | You need it once. Can the model read a long one all at once (**long context**)? |
 | Hundreds of entries | Look up the relevant passages first (**RAG**) | Each question is about a different place. |
 | A preference to reuse | Ask before saving it (**Memory**) | You always want to see the time first. |
-| Many sample answers | [**Fine-tuning**](../resources/model-training-guide.en.md) | Train the model to follow a particular response pattern. You still need to look up the hours. |
+| Many sample answers | [**Fine-tuning**](../resources/model-training-guide.en.md) | Teach a response style. You still look up the hours. |
 
 </div>
 
 ## 🚪 Entry requirements and reading paths
 
-Start once you finish Exercises 1–3 in [C1](03-tool-use-and-hello-agent.en.md) and know how a program looks things up for the model.
+Finish Exercises 1–3 in [C1](03-tool-use-and-hello-agent.en.md) first.
 
 - **Search.** Try [Exercises 1–4](#stage6-practice). Check the answer against the handbook.
 - **[Museum project](#stage6-museum).** Check hours and prices. [Check your work](#stage6-check). To save a preference, try [Exercise 5](#stage6-memory).
@@ -317,12 +317,12 @@ Add the notice to a new **Chroma** collection in Exercise 2. Which line confirms
 <a id="-self-check-before-stage-7"></a>
 ## ✅ Self-check before C3
 
-- [ ] I can explain how finding a notice, answering from it and remembering a preference differ.
-- [ ] I can explain why we split documents and how numbers help match meaning.
+- [ ] I can tell finding, answering and remembering apart.
+- [ ] I can explain why we split documents.
 - [ ] I checked the hours against the notice and tested a question about a missing price.
-- [ ] I compared two search methods on the same questions.
+- [ ] I compared two search methods.
 - [ ] If I added memory, I verified that only approved information is saved and users can view, edit and delete it.
 
-Your assistant can look up the temperature and find a notice. Now ask for a short travel guide. Which step comes first? Who decides whether to publish? Draw the steps in [C3 — Arrange the workflow](04-agent-frameworks.en.md).
+Next, ask for a short travel guide. Which step comes first? Who decides whether to publish? Draw the steps in [C3](04-agent-frameworks.en.md).
 
-Keep these two questions and your records. They become your test set in C4.
+Keep your two questions (hours and ticket price) and your records for C4.

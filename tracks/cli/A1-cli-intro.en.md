@@ -9,16 +9,16 @@
 
 <!-- freshness: canonical=tracks/cli/A1-cli-intro.md; verified_on=2026-12-18; scope=cli-tools,access,permissions,maintenance; max_age_days=90 -->
 
-Your friend An wrote a small shopping list program. You type the command from its README, and the screen says the file can’t be found. Where is the mistake?
+Your friend An wrote a small shopping list program. The command in its README can’t find the file. Where is the mistake?
 
-At this stop, an assistant looks in the folder, finds the cause and changes only that line. Then you practice undoing it. **You don’t need to know how to code.** B1 and B2 use the same small project. [Get the practice folder](#practice-copy), or first see [where to open an assistant](#choose-cli).
+An assistant finds the cause and changes one line. Then you undo it. **You don’t need to know how to code.** B1 and B2 use the same small project. [Get the practice folder](#practice-copy), or first see [where to open an assistant](#choose-cli).
 
 ## 📌 Learning Goals
 
-- Let the assistant look at one folder only, without changing any files yet.
-- Understand its suggestion before you decide whether to let it edit.
-- Compare before and after, and check that only one line changed.
-- Restore the file, then open it again to check.
+- Let the assistant look at one folder without changing files.
+- Understand its suggestion before you let it edit.
+- Check that only one line changed.
+- Restore the file.
 
 <details markdown="1">
 <summary>How long does it take? Does it cost anything?</summary>
@@ -35,28 +35,28 @@ At this stop, an assistant looks in the folder, finds the cause and changes only
 <a id="where-do-you-usually-work"></a>
 ## Where do you want to use it?
 
-Pick one you already have an account for. The steps are the same with any of them.
+Pick one you already have an account for. The steps are the same.
 
-<img src="../../resources/ui/course/developer.webp" width="28" height="28" alt="" align="middle" /> **Desktop app or editor.** For example, Codex in the [ChatGPT desktop app](https://learn.chatgpt.com/docs/app), [Cursor](https://cursor.com/docs/agent/overview), [GitHub Copilot](https://code.visualstudio.com/docs/agents/overview) in VS Code, or [Google Antigravity](https://antigravity.google/). First time? Try starting here.
+<img src="../../resources/ui/course/developer.webp" width="28" height="28" alt="" align="middle" /> **Desktop app or editor.** For example, Codex in the [ChatGPT desktop app](https://learn.chatgpt.com/docs/app), [Cursor](https://cursor.com/docs/agent/overview), [GitHub Copilot](https://code.visualstudio.com/docs/agents/overview) in VS Code, or [Google Antigravity](https://antigravity.google/). New to this? Start here.
 
-<img src="../../resources/ui/course/terminal.webp" width="28" height="28" alt="" align="middle" /> **Terminal.** A window where you type commands. This is called a **command-line interface (CLI)**. Examples are Claude Code, Codex CLI, OpenCode, Copilot CLI and Antigravity CLI.
+<img src="../../resources/ui/course/terminal.webp" width="28" height="28" alt="" align="middle" /> **Terminal.** You type commands here. It’s a **command-line interface (CLI)**, such as Claude Code, Codex CLI, OpenCode, Copilot CLI and Antigravity CLI.
 
-Only have a phone or a chat app? Try [Track A](../../branches/for-everyday-users.en.md). You don’t edit any files there.
+Only have a phone or a chat app? Try [Track A](../../branches/for-everyday-users.en.md).
 
 ## 🧩 Five Core Terms First
 
-When someone comes to fix your tap, you agree on which room they can enter, and you check the work afterward. Asking an assistant to change files is the same.
+Someone comes to fix your tap. You agree on the room, then check the work. Asking an assistant to change files is the same.
 
 <div class="reader-core-terms">
 <table align="center">
 <thead><tr><th scope="col">When you use it</th><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">How you use it here</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Before the work</th><td><strong>Coding agent</strong></td><td>A repair person who comes in and does the work, not just gives advice over the phone.</td><td>It can read files, edit files and run commands.</td></tr>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Before the work</th><td><strong>Coding agent</strong></td><td>A repair person who does the work, not just gives advice.</td><td>It can read files, edit files and run commands.</td></tr>
 <tr><td><strong>Workspace</strong></td><td>The room you let it into this time.</td><td>Open only <code>shopping-list</code>, not your whole desktop.</td></tr>
 <tr><td><strong>Read-only</strong></td><td>It can look but not touch.</td><td>First have it find the line with the mistake.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">After the edit</th><td><strong>Diff</strong></td><td>Before and after side by side, to see what is different.</td><td>Only one line should be different.</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">After the edit</th><td><strong>Diff</strong></td><td>Before and after, side by side.</td><td>Only one line should be different.</td></tr>
 <tr><td><strong>Restore</strong></td><td>Put it back the way it was.</td><td>Replace the file with the original you kept.</td></tr>
 </tbody>
 </table>
@@ -64,7 +64,7 @@ When someone comes to fix your tap, you agree on which room they can enter, and 
 
 ## 📚 Required Reading
 
-Just read the line for your assistant. Look for two things first: which files it can read, and whether it asks before it edits.
+Read the line for your assistant. Which files can it read? Does it ask before it edits?
 
 - **Claude Code:** [Quickstart](https://code.claude.com/docs/en/quickstart), [permission modes](https://code.claude.com/docs/en/permission-modes)
 - **Codex:** [CLI quickstart and setup](https://learn.chatgpt.com/docs/codex/cli)
@@ -99,12 +99,12 @@ Just read the line for your assistant. Look for two things first: which files it
 <a id="practice-copy"></a>
 ### Exercise 1: Look, don’t edit
 
-**① Get the practice folder.** Download [shopping-list.en.zip](../../examples/shopping-list/shopping-list.en.zip), unzip it and put the `shopping-list` folder on your desktop. **Don’t delete the zip file yet.** You need it later to restore a file.
+**① Get the practice folder.** Download [shopping-list.en.zip](../../examples/shopping-list/shopping-list.en.zip), unzip it and put the `shopping-list` folder on your desktop. **Keep the zip file.** You need it to restore a file.
 
-Inside are the README file `README.txt`, the program `shopping.py` and the tests `test_shopping.py`. At this stop you change only `README.txt`.
+Inside are `README.txt`, the program `shopping.py` and the tests `test_shopping.py`. Here you change only `README.txt`.
 
 <a id="permission-modes"></a>
-**② Open only this folder and make it read-only.** Saying “don’t edit yet” won’t stop it, so choose this in the settings. In a terminal, first type `cd` and a space, drag the folder into the window, and press Enter to go in.
+**② Open only this folder and make it read-only.** Saying “don’t edit yet” won’t stop it. Use the setting. In a terminal, first type `cd` and a space, drag the folder into the window, and press Enter to go in.
 
 | Assistant | How to choose “look, don’t edit” |
 |:---|:---|
@@ -134,7 +134,7 @@ Don't edit files yet.
 
 It should say **line 4**. The README says `shoping.py`, but the file in the folder is `shopping.py`. One p is missing.
 
-Reading the text alone won’t show this mistake. You have to open the folder and compare the file names. That’s what a coding agent can do beyond a chat app.
+You only see this mistake by comparing the file names in the folder. That’s what a coding agent adds to a chat app.
 
 <details markdown="1">
 <summary>Does read-only have gaps too?</summary>
@@ -152,10 +152,10 @@ So keep only sample files in the practice folder, with no passwords or real data
 <a id="hands-on-cli-1-edit-one-line-and-restore-the-copy"></a>
 ### Exercise 2: Change one line, then undo it
 
-**① Switch back to a mode that can edit files.** There are roughly two kinds of assistants. First see which kind yours is.
+**① Switch back to a mode that can edit files.** See which kind yours is.
 
 - **Asks before it edits.** Start Claude Code with `claude --permission-mode manual`. Start Codex CLI with `codex --sandbox read-only --ask-for-approval on-request`. Copilot CLI, Antigravity CLI and Gemini CLI also ask first in their default mode. Check that only one line changes, then approve.
-- **Edits first, then lets you decide what to keep.** Cursor, Copilot in VS Code and OpenCode work this way. When it finishes, look at the marked changes and undo anything that’s wrong.
+- **Edits first, then lets you decide what to keep.** Cursor, Copilot in VS Code and OpenCode work this way. Check the marked changes and undo anything wrong.
 
 **② Paste this.**
 
@@ -170,13 +170,13 @@ Then show the line
 before and after.
 ```
 
-**③ Open the file and look for yourself.** The first three lines should be the same as before, and line 4 should now be `python shopping.py`. “Done” from the assistant doesn’t count. Seeing it in the file does.
+**③ Open the file and look for yourself.** Line 4 should now be `python shopping.py`, and nothing else has changed. “Done” from the assistant doesn’t count.
 
 **④ Practice restoring.** Take another copy of the original `README.txt` from the zip file and replace the edited one. Open it. If line 4 says `shoping.py` again, the restore worked.
 
-Many assistants also have an undo button. It usually brings back only the files the assistant edited itself. It can’t take back commands that already ran.
+An undo button usually restores only files the assistant edited. It can’t take back commands that already ran.
 
-**⑤ Change it again, and keep it this time.** Paste the text from step ② again, then check once more. You use this version at the next stop.
+**⑤ Change it again, and keep it this time.** Paste the text from ② again and check. B2 uses this version.
 
 <a id="cli-2"></a>
 <a id="hands-on-cli-2-make-sure-the-project-rules-are-read-correctly"></a>
@@ -189,9 +189,9 @@ Many assistants also have an undo button. It usually brings back only the files 
 <a id="cli-4-im-signed-in-why-cant-i-edit-the-file"></a>
 ### Stuck? See which kind of problem it is
 
-- **It says you’re not signed in.** Check your account first. You don’t need to change permissions.
-- **It says writing isn’t allowed.** You may still be in read-only mode. Switch to the mode in Exercise 2. There’s no need to open up everything.
-- **It changed something else too.** Restore the file first. Then say clearly which file and which line to change, and try again.
+- **It says you’re not signed in.** Check your account, not the permissions.
+- **It says writing isn’t allowed.** You may still be in read-only mode. Switch to the mode in Exercise 2.
+- **It changed something else too.** Restore the file. Name the file and line, then try again.
 - **It wants to read another folder.** Say no, and check that you opened only `shopping-list`.
 - **You have to repeat the rules every time.** Go to [B3](A2-cli-workflow.en.md#cli-5) to save them.
 
@@ -199,7 +199,7 @@ Many assistants also have an undo button. It usually brings back only the files 
 
 Want to know which models a tool can use, or how to set its permissions? Find your tool in the [CLI agents guide](../../resources/cli-agents-guide.en.md).
 
-Stars show how strongly this course recommends each one. Just start with the `⭐⭐⭐⭐⭐` entries that fit you.
+Stars show how strongly this course recommends each one.
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Featured coding agents" data-stage-projects="true">
 <table align="center">

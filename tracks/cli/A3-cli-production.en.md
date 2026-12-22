@@ -7,23 +7,23 @@
 
 > [← Shared by B and C](../../stages/harness-and-loop.en.md) · **Track B · Develop with a coding agent** · Next: [Capstone](../../CAPSTONE.en.md#track-a-project)
 
-Someone at home says, “The tomatoes expire tomorrow. Can the list remind us to use them first?”
+“The tomatoes expire tomorrow. Can the list remind us to use them first?”
 
-This stop joins the earlier steps into one flow, from a one-sentence request to a version everyone can use.
+Join the earlier steps into one flow.
 
 **Request → plan first → change → test → check before sharing → open a pull request (PR) → GitHub checks again → you decide**
 
 ## 📌 Learning Goals
 
 - Turn a one-sentence request into a plan you can read and check.
-- Have GitHub run the tests every time, even if you forget to on your computer.
-- Look at the differences and check results, then decide whether to merge.
-- Let someone else use the project with the same rules and checks.
+- Have GitHub run every test.
+- Read the results, then decide whether to merge.
+- Share the project with the same rules and checks.
 
 ## 🚪 Entry Requirements
 
 - You’ve finished [Shared by B and C](../../stages/harness-and-loop.en.md), and `shopping-list` has a rules file, a Skill and a check before each save.
-- You have a GitHub account. First time? Start with the [GitHub guide](../../resources/github-guide.en.md).
+- You have a GitHub account. New to GitHub? Start with the [GitHub guide](../../resources/github-guide.en.md).
 
 <details markdown="1">
 <summary>How long does it take? Does it cost anything?</summary>
@@ -234,13 +234,13 @@ Allowance it used:
 Problems I caught:
 ```
 
-If you can’t find a number, write “unknown.” Don’t guess. After three records of the same kind of work, you’ll see which step takes longest.
+Can’t find a number? Write “unknown.” After three records, you’ll see which step takes longest.
 
 <a id="cli-12"></a>
 <a id="hands-on-exercise-cli-12-safely-hand-a-skill-to-a-teammate"></a>
 ### Exercise 8: Hand it to someone else
 
-The rules, Skill and checks are saved in the project, so anyone who gets it has the same set.
+The rules, Skill and checks travel with the project.
 
 Ask a relative or colleague to help. First invite them under **Settings → Collaborators** in the GitHub project. On your own? Use a different folder and pretend you’re new.
 
@@ -285,9 +285,7 @@ If you can’t answer one, keep the permissions as they are for now. After an as
 <a id="ai-in-ci"></a>
 ### Optional: let AI look at the PR too
 
-Tests only catch what they ask about. Another assistant can read the differences and point out anything suspicious. It only gives an opinion. You still decide.
-
-The simplest way is a separate, read-only chat.
+Tests only catch what they ask about. Another assistant can point out anything suspicious. You still decide. Use a separate, read-only chat.
 
 ```text
 Compare the use-soon
@@ -326,7 +324,7 @@ Claude Code and Codex both have official GitHub Actions that can comment on a PR
 
 ## 🎯 Curated Projects
 
-Stars show this course’s recommendations. Start with five-star entries. Check sources and permissions before installing.
+Stars show this course’s recommendations. Start with five-star entries.
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="CLI tools and learning resources">
 <table align="center">
@@ -357,15 +355,13 @@ Stars show this course’s recommendations. Start with five-star entries. Check 
 <tr><td><div data-field="entry"><strong><code>superpowers-marketplace</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="read"><strong>Read first:</strong> Minimal marketplace shell</div><div data-field="when"><strong>When to use:</strong> Understanding curator-only structure</div></td><td><div data-field="sources"><strong>Source:</strong> <a href="https://github.com/obra/superpowers-marketplace">GitHub repo</a></div></td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">Directories and complete examples</th><td><div data-field="entry"><strong><code>awesome-mcp-servers</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>Read first:</strong> Classify first, then check sources and permissions one by one</div><div data-field="when"><strong>When to use:</strong> When official resources lack the server you need</div></td><td><div data-field="sources"><strong>Source:</strong> <a href="https://github.com/wong2/awesome-mcp-servers">GitHub repo</a></div></td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">Directories and complete examples</th><td><div data-field="entry"><strong><code>awesome-mcp-servers</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>Read first:</strong> Check sources and permissions one by one</div><div data-field="when"><strong>When to use:</strong> When official resources lack the server you need</div></td><td><div data-field="sources"><strong>Source:</strong> <a href="https://github.com/wong2/awesome-mcp-servers">GitHub repo</a></div></td></tr>
 <tr><td><div data-field="entry"><strong><code>superpowers</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>Read first:</strong> How Skills, rules, and workflows fit together</div><div data-field="when"><strong>When to use:</strong> Looking at a complete example after the minimal workflow works</div></td><td><div data-field="sources"><strong>Source:</strong> <a href="https://github.com/obra/superpowers">GitHub repo</a></div></td></tr>
 </tbody>
 </table>
 </div>
 
-Found a tool you like? Don’t install it right away. Check each MCP server, Action, Skill and plugin yourself.
-
-Before installing, confirm the source, the permissions it needs, recent updates and how to remove it.
+Found a tool you like? Before installing, confirm the source, the permissions it needs, recent updates and how to remove it.
 
 <a id="a3-check"></a>
 

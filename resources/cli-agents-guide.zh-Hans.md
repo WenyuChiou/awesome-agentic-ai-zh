@@ -110,6 +110,7 @@ OpenRouter 是 Router，不列入上面的 9 个 coding CLI；它提供统一 AP
 
 - 要第一次安全操作：回到 [B1](../tracks/cli/A1-cli-intro.zh-Hans.md)。
 - 要把规则文件与重复流程固定下来：进入 [B3](../tracks/cli/A2-cli-workflow.zh-Hans.md)。
-- 要做 MCP、CI 与 usage trace：进入 [B5](../tracks/cli/A3-cli-production.zh-Hans.md)。
+- 要接 MCP 工具：进入 [B4](../stages/05-claude-code-ecosystem.zh-Hans.md)。
+- 要让 GitHub 自动检查、看懂用量：进入 [B5](../tracks/cli/A3-cli-production.zh-Hans.md)。
 
 > 维护原则：工具、登录、价格、sandbox 和 provider 都会变化；每次改表前重新查看官方文档，并更新查核日。这份表保持事实字段，不维护热门度或主观评分。

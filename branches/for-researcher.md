@@ -27,19 +27,19 @@
 <a id="choose-your-route"></a>
 ### 接下來走哪一條？
 
-先做這一頁的第一個練習。想再往下學，照你要做的事挑一條。
+做完第一個練習，再挑一條。
 
 <div class="reader-table-picker" align="center" markdown="1">
 
 | 你想做的事 | 走哪一條 | 從這裡開始 |
 |:---|:---|:---|
-| 用現成助手找論文、做筆記 | **路線 A** | [A1 交代事情](./for-everyday-users.md#reminder-practice) |
+| 找論文、做筆記 | **路線 A** | [A1 交代事情](./for-everyday-users.md#reminder-practice) |
 | 讓助手整理資料檔、改分析程式 | **路線 B** | [B1 改一行，再還原](../tracks/cli/A1-cli-intro.md) |
-| 對幾百篇論文提問，附上出處 | **路線 C** | [C1 工具與迴圈](../stages/03-tool-use-and-hello-agent.md)，再到 [C2](../stages/06-memory-rag.md) |
+| 對幾百篇論文提問 | **路線 C** | [C1 工具與迴圈](../stages/03-tool-use-and-hello-agent.md)，再到 [C2](../stages/06-memory-rag.md) |
 
 </div>
 
-第一次用 AI 助手？三條路都建議先讀[共用基礎 Stage 0–3](../README.md#共用基礎stage-03)，約一週。
+第一次用 AI 助手？先讀[共用基礎 Stage 0–3](../README.md#共用基礎stage-03)，約一週。
 
 ## 🎯 學習目標
 
@@ -231,7 +231,7 @@ Gemini Notebook 是 Google 在 2026-07-16 對 NotebookLM 使用的現行名稱�
 <a id="必修閱讀"></a>
 ## 📖 必修閱讀
 
-第一份教你回到原文核對引用。上傳檔案前，先看第二份，了解平台會怎麼使用你的資料。後四份介紹如何整理文獻、保存程式碼和資料，並分享研究成果。
+上傳檔案前，建議先讀前兩份。
 
 1. [Gemini Notebook citation 說明](https://support.google.com/gemininotebook/answer/16179559)：點 citation 回到原文，讀完整上下文。
 2. [Gemini Notebook 隱私與使用條款](https://support.google.com/gemininotebook/answer/17004255)：上傳前先知道資料會怎麼被處理。
@@ -283,16 +283,16 @@ Gemini Notebook 是 Google 在 2026-07-16 對 NotebookLM 使用的現行名稱�
 - [ ] 我能說明 51.5% 在算什麼，並指出原文位置。
 - [ ] 我用一張表比較兩篇論文，寫出一句能驗證的研究問題。
 - [ ] 我逐一核對了三個答案和引用的原文。
-- [ ] 我能指出哪一句支持哪個說法，也能分出哪些只是助手的推測。
+- [ ] 我能分出哪些是作者說的，哪些只是助手的推測。
 - [ ] 我沒有上傳未獲允許的私人資料。
-- [ ] 我保存了來源、問題、工具名稱、日期與自己的判斷。
+- [ ] 我保存了來源、問題、工具、日期與自己的判斷。
 
 **下一站，挑一個。**
 
-- 每週都要整理新論文：把核對步驟[做成 Skill](./for-everyday-users.md#make-a-skill)。
-- 文獻太多，想問了就有出處：走路線 C，從 [C1](../stages/03-tool-use-and-hello-agent.md) 學到 [C2](../stages/06-memory-rag.md)。
-- 想知道助手答對幾題：看 [C4 的評測](../stages/07-multi-agent-production.md)。
-- 想接書目軟體或資料庫：先問[五個問題](../stages/05-claude-code-ecosystem.md#before-you-connect)，再查 [MCP／Skills 目錄](../resources/mcp-skills-catalog.md)。
+- 每週都有新論文：把核對步驟[做成 Skill](./for-everyday-users.md#make-a-skill)。
+- 文獻太多：走路線 C，從 [C1](../stages/03-tool-use-and-hello-agent.md) 學到 [C2](../stages/06-memory-rag.md)。
+- 想知道答對幾題：看 [C4 的評測](../stages/07-multi-agent-production.md)。
+- 想接書目軟體：先問[五個問題](../stages/05-claude-code-ecosystem.md#before-you-connect)，再查 [MCP／Skills 目錄](../resources/mcp-skills-catalog.md)。
 
 <details markdown="1">
 <summary>⏱ 展開：時間、帳號、費用與資料安全</summary>

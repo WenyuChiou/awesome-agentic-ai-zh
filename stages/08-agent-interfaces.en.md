@@ -4,9 +4,9 @@
 
 <a id="stage-8--agent-interfaces-browser-use--computer-use--sandbox"></a>
 
-**This optional chapter works for all three tracks.**
+**Optional for all three tracks.**
 
-An wants to go to a craft class but forgot when it starts. An pastes the notice into a chat. It includes a “Register now” button. **Should the assistant press it just to check the time?**
+An forgot when a craft class starts and pastes the notice into a chat. It includes a “Register now” button. **Should the assistant press it just to check the time?**
 
 **Try this on your phone.** Paste the whole block into a chat.
 
@@ -26,11 +26,11 @@ Saturday at 2 pm.
 Register now
 ~~~
 
-Look for “Saturday at 2 pm” and the line that says so. Seeing a registration button tells you nothing about whether you have registered.
+Look for “Saturday at 2 pm” and the line that says so. A button doesn’t mean you have registered.
 
 Start a new chat. Paste the same prompt, replacing “Saturday at 2 pm” with “Time to be announced”. This time the reply should say “Time not listed”.
 
-Reading the text was enough both times. **What if the site only shows times after you pick a date?** Now the assistant needs to interact with the page.
+**What if the site only shows times after you pick a date?** Now the assistant needs to interact with the page.
 
 <a id="-what-are-agent-interfaces-positioning"></a>
 <a id="how-this-stage-differs-from-previous-ones-avoiding-conceptual-confusion"></a>
@@ -48,11 +48,11 @@ Reading the text was enough both times. **What if the site only shows times afte
 
 ## 🚪 Entry requirements
 
-- **Track A · Use an AI agent directly**　Start after [A2 Connections and permissions](../branches/for-everyday-users.en.md#agent-permissions). Try both prompts above, then read the [four safety checks](#s8-checks). If your assistant can operate web pages, try [Exercise 1](#s8-read).
-- **Track B · Develop with a coding agent**　You connected a read-only folder in [B4](05-claude-code-ecosystem.en.md). Now connect a web page. Read the core terms and [safety checks](#s8-checks), then try [Exercise 1](#s8-read).
-- **Track C · Build your own agentic workflow**　In [C4](07-multi-agent-production.en.md), sending a summary needed your approval. Can it click “Register” on its own? Read the limits in Exercise 1. Run [Exercise 2](#s8-decide) offline with Python 3.10 or later. [Advanced design](./07.5-advanced-agentic-concepts.en.md) is optional.
+- **Track A · Use an AI agent directly**　Start after [A2](../branches/for-everyday-users.en.md#agent-permissions). Try both prompts above, then read the [four safety checks](#s8-checks). Can your assistant operate web pages? Try [Exercise 1](#s8-read).
+- **Track B · Develop with a coding agent**　Start after [B4](05-claude-code-ecosystem.en.md). Read the core terms and [safety checks](#s8-checks), then try [Exercise 1](#s8-read).
+- **Track C · Build your own agentic workflow**　Start after [C4](07-multi-agent-production.en.md). Read the limits in Exercise 1. Run [Exercise 2](#s8-decide) offline with Python 3.10 or later. [Advanced design](./07.5-advanced-agentic-concepts.en.md) is optional.
 
-**Chat only?** Try both prompts above, then read the examples. Test a live page once your tool can enforce limits. Exercises 3 and 4 are optional.
+**Chat only?** Try both prompts above, then read the examples. Exercises 3 and 4 are optional.
 
 <details markdown="1">
 <summary>Time and environment</summary>

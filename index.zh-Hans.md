@@ -22,7 +22,7 @@ hide:
 
 <div class="aaz-start-actions" markdown="1">
 
-[<span class="aaz-glyph aaz-glyph--setup" aria-hidden="true"></span><span class="aaz-choice"><strong>A · 直接用 AI Agent</strong> <span class="aaz-choice-task">把一则消息变成提醒，免写程序。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](branches/for-everyday-users.zh-Hans.md#-第一个练习把虚构消息变成可核对的提醒){ .aaz-primary }
+[<span class="aaz-glyph aaz-glyph--setup" aria-hidden="true"></span><span class="aaz-choice"><strong>A · 直接用 AI Agent</strong> <span class="aaz-choice-task">把一则消息变成提醒，免写程序。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](branches/for-everyday-users.zh-Hans.md#reminder-practice){ .aaz-primary }
 [<span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · 开发或写程序</strong> <span class="aaz-choice-task">请 Coding agent 改一行，再还原。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](tracks/cli/A1-cli-intro.zh-Hans.md){ .aaz-coding }
 [<span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>C · 自己建一套 Agentic Workflow</strong> <span class="aaz-choice-task">从 C1 开始，教它使用工具。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](stages/03-tool-use-and-hello-agent.zh-Hans.md){ .aaz-build }
 
@@ -134,7 +134,7 @@ Stage 0–3 是共用基础。想直接用助手就选 A，想改文件案或写
 
 **想让助手改文件案？** [到 B1 修好买菜清单的说明文件](tracks/cli/A1-cli-intro.zh-Hans.md)，试着改一行再还原。桌面程序、编辑器或终端都可以。
 
-[路线 B · 用助手整理报价](CAPSTONE.zh-Hans.md#track-a-project)　先通过共用基础和 B1–B5 的自评。操作网页是选修。
+[路线 B · 用助手整理报价](CAPSTONE.zh-Hans.md#track-a-project)　先通过共用基础、B1–B5 和 B、C 共用的自评。操作网页是选修。
 
 </div>
 
@@ -142,13 +142,13 @@ Stage 0–3 是共用基础。想直接用助手就选 A，想改文件案或写
 
 **想自己写代码？** 先看[开发前准备](resources/first-python.zh-Hans.md#developer-tools){ target="_self" }，再[用 Python 运行示例](resources/first-python.zh-Hans.md#first-local-exercise){ target="_self" }。
 
-[路线 C · 做一个比价工具](CAPSTONE.zh-Hans.md#track-b-project)　完成 Stage 0–3 和 C1–C4 就可以开始。进阶设计和操作网页是选修。
+[路线 C · 做一个比价工具](CAPSTONE.zh-Hans.md#track-b-project)　完成 Stage 0–3、C1–C4 和 B、C 共用就可以开始。进阶设计和操作网页是选修。
 
 </div>
 
 </div>
 
-**结业项目选一条路线就好。**
+**结业专题选一个就好。**
 
 ## 常用学习资源
 
@@ -168,19 +168,19 @@ Stage 0–3 是共用基础。想直接用助手就选 A，想改文件案或写
     <span class="aaz-glyph aaz-glyph--researcher" aria-hidden="true"></span>
     <span><strong>研究人员</strong> <span class="aaz-role-task">核对文献综述中的一句话</span></span>
   </a></li>
-<li><a href="branches/for-developer.zh-Hans.md#-第一个练习完成一次可回滚的小改">
+<li><a href="branches/for-developer.zh-Hans.md#first-exercise">
     <span class="aaz-glyph aaz-glyph--developer" aria-hidden="true"></span>
     <span><strong>开发者</strong> <span class="aaz-role-task">改一句项目说明，对比修改前后</span></span>
   </a></li>
-<li><a href="branches/for-teacher.zh-Hans.md#-第一个练习做一份可检查的课堂活动草稿">
+<li><a href="branches/for-teacher.zh-Hans.md#first-exercise">
     <span class="aaz-glyph aaz-glyph--teacher" aria-hidden="true"></span>
     <span><strong>教师</strong> <span class="aaz-role-task">设计 15 分钟的影子实验</span></span>
   </a></li>
-<li><a href="branches/for-knowledge-worker.zh-Hans.md#-第一个练习把会议记录变成可核对的行动表">
+<li><a href="branches/for-knowledge-worker.zh-Hans.md#first-exercise">
     <span class="aaz-glyph aaz-glyph--knowledge-worker" aria-hidden="true"></span>
     <span><strong>知识工作者</strong> <span class="aaz-role-task">把会议记录整理成待办清单</span></span>
   </a></li>
-<li><a href="branches/for-everyday-users.zh-Hans.md#-第一个练习把虚构消息变成可核对的提醒">
+<li><a href="branches/for-everyday-users.zh-Hans.md#reminder-practice">
     <span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span>
     <span><strong>日常用户</strong> <span class="aaz-role-task">把一条消息写成提醒草稿</span></span>
   </a></li>

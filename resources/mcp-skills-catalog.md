@@ -423,7 +423,7 @@ Microsoft 365 整合會沿用組織權限；公司帳號先問管理員的政策
 
 **教什麼**：GitHub 官方 MCP——issue / PR / repo / Actions / Codespaces 操作。
 **適合誰**：需要查 repository、整理 issue 或協助 PR review 的 GitHub 使用者。
-**備註**：優先使用 OAuth 或最小權限 token；建立 issue、修改 PR 與觸發 workflow 前保留人工核准。路線 B 的 B5 動手練習 CLI-9 會使用這個入口。
+**備註**：優先使用 OAuth 或最小權限 token；建立 issue、修改 PR 與觸發 workflow 前保留人工核准。想先練習接 MCP，可以從[路線 B 的 B4](../stages/05-claude-code-ecosystem.md)開始。
 
 ### [sooperset/mcp-atlassian](https://github.com/sooperset/mcp-atlassian) ⭐⭐⭐⭐⭐
 

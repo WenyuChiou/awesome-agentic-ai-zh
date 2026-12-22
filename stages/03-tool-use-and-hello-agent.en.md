@@ -131,7 +131,7 @@ python -m pip install "anthropic>=1.1,<2"
 
 On macOS/Linux, set it with `export ANTHROPIC_API_KEY="paste-your-key-here"`. Do not put the key in code or commit it.
 
-**Time**: Plan about 2–3 hours for Exercises 1–3, about 3–5 hours for Exercises 4–6, and 5–8 hours for the full active path.
+**Time**: Plan about 2–3 hours for Exercises 1–3, and about 3–5 hours for Exercises 4–6. That’s 5–8 hours in all. Exercise 7 is optional.
 
 **Cost calculation**:
 

@@ -22,7 +22,7 @@ Learn to use an **AI Agent** or build your own with plain language and short exe
 
 <div class="aaz-start-actions" markdown="1">
 
-[<span class="aaz-glyph aaz-glyph--setup" aria-hidden="true"></span><span class="aaz-choice"><strong>A · Use an AI agent directly</strong> <span class="aaz-choice-task">Turn a message into a reminder with no code.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](branches/for-everyday-users.en.md#-first-exercise-turn-a-fictional-message-into-a-checkable-reminder){ .aaz-primary }
+[<span class="aaz-glyph aaz-glyph--setup" aria-hidden="true"></span><span class="aaz-choice"><strong>A · Use an AI agent directly</strong> <span class="aaz-choice-task">Turn a message into a reminder with no code.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](branches/for-everyday-users.en.md#reminder-practice){ .aaz-primary }
 [<span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · Develop or write code</strong> <span class="aaz-choice-task">Ask a coding agent to change one line, then undo it.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](tracks/cli/A1-cli-intro.en.md){ .aaz-coding }
 [<span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>C · Build your own agentic workflow</strong> <span class="aaz-choice-task">Start at C1 and teach it to use a tool.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](stages/03-tool-use-and-hello-agent.en.md){ .aaz-build }
 
@@ -132,7 +132,7 @@ Next, [review calendar permissions](branches/for-everyday-users.en.md#agent-perm
 
 **Want an assistant to edit files?** [Fix the shopping list’s instructions in B1](tracks/cli/A1-cli-intro.en.md). Try changing one line, then undo it. A desktop app, an editor or a terminal all work.
 
-[Track B · Use an assistant to compare quotes](CAPSTONE.en.md#track-a-project)　Pass the self-checks for the shared foundation and B1–B5 first. Operate web pages is optional.
+[Track B · Use an assistant to compare quotes](CAPSTONE.en.md#track-a-project)　Pass the self-checks for the shared foundation, B1–B5 and the part shared by B and C first. Operate web pages is optional.
 
 </div>
 
@@ -140,13 +140,13 @@ Next, [review calendar permissions](branches/for-everyday-users.en.md#agent-perm
 
 **New to coding?** [Meet the tools](resources/first-python.en.md#developer-tools){ target="_self" }, then [run the Python example](resources/first-python.en.md#first-local-exercise){ target="_self" }.
 
-[Track C · Build a price comparison tool](CAPSTONE.en.md#track-b-project)　You can start once you finish Stages 0–3 and C1–C4. Advanced design and Operate web pages are optional.
+[Track C · Build a price comparison tool](CAPSTONE.en.md#track-b-project)　You can start once you finish Stages 0–3, C1–C4 and the part shared by B and C. Advanced design and Operate web pages are optional.
 
 </div>
 
 </div>
 
-**Choose one track for your capstone.**
+**Choose one capstone project.**
 
 ## Learning resources
 
@@ -166,19 +166,19 @@ Try a task from your own work at any point.
     <span class="aaz-glyph aaz-glyph--researcher" aria-hidden="true"></span>
     <span><strong>Researchers</strong> <span class="aaz-role-task">Check a claim in a literature review</span></span>
   </a></li>
-<li><a href="branches/for-developer.en.md#-first-exercise-make-one-small-reversible-change">
+<li><a href="branches/for-developer.en.md#first-exercise">
     <span class="aaz-glyph aaz-glyph--developer" aria-hidden="true"></span>
     <span><strong>Developers</strong> <span class="aaz-role-task">Edit a line in the README and check what changed.</span></span>
   </a></li>
-<li><a href="branches/for-teacher.en.md#-first-exercise-draft-a-classroom-activity-you-can-check">
+<li><a href="branches/for-teacher.en.md#first-exercise">
     <span class="aaz-glyph aaz-glyph--teacher" aria-hidden="true"></span>
     <span><strong>Teachers</strong> <span class="aaz-role-task">Plan a 15-minute shadow experiment.</span></span>
   </a></li>
-<li><a href="branches/for-knowledge-worker.en.md#-first-exercise-turn-meeting-notes-into-a-checkable-action-table">
+<li><a href="branches/for-knowledge-worker.en.md#first-exercise">
     <span class="aaz-glyph aaz-glyph--knowledge-worker" aria-hidden="true"></span>
     <span><strong>Knowledge Workers</strong> <span class="aaz-role-task">Turn meeting notes into a to-do list.</span></span>
   </a></li>
-<li><a href="branches/for-everyday-users.en.md#-first-exercise-turn-a-fictional-message-into-a-checkable-reminder">
+<li><a href="branches/for-everyday-users.en.md#reminder-practice">
     <span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span>
     <span><strong>Everyday Users</strong> <span class="aaz-role-task">Turn a message into a draft reminder.</span></span>
   </a></li>

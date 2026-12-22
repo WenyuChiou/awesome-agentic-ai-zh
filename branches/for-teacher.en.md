@@ -66,6 +66,7 @@ After completing this page, you can:
 ![Five-step teacher review loop for AI-assisted materials](../resources/diagrams/teacher-ai-review-loop.en.png)
 
 <a id="first-exercise-draft-a-classroom-activity-you-can-check"></a>
+<a id="first-exercise"></a>
 ## 🛠 First exercise: draft a classroom activity you can check
 
 The two brief questions at the end make up an **Exit Ticket**. Use the answers to decide where to start next time.

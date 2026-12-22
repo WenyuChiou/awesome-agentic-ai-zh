@@ -43,7 +43,7 @@
 <table align="center">
 <thead><tr><th scope="col" width="31%">我想…</th><th scope="col">从这里开始</th></tr></thead>
 <tbody>
-<tr><td><strong>A · 直接用 AI Agent</strong></td><td>用 <a href="https://muse.ai/">Meta Muse</a> 这类 App <a href="branches/for-everyday-users.zh-Hans.md#-第一个练习把虚构消息变成可核对的提醒">把一则消息整理成提醒草稿</a>，免写程序。</td></tr>
+<tr><td><strong>A · 直接用 AI Agent</strong></td><td>用 <a href="https://muse.ai/">Meta Muse</a> 这类 App <a href="branches/for-everyday-users.zh-Hans.md#reminder-practice">把一则消息整理成提醒草稿</a>，免写程序。</td></tr>
 <tr><td><strong>B · 开发或写程序</strong></td><td>请 <strong>Coding agent</strong> 在你的文件夹里改文件案。先<a href="tracks/cli/A1-cli-intro.zh-Hans.md">改一行，再还原</a>。</td></tr>
 <tr><td><strong>C · 自己建一套 Agentic Workflow</strong></td><td>想自己设计工作流程？从 <a href="stages/03-tool-use-and-hello-agent.zh-Hans.md">C1 的模拟天气工具</a> 开始。第一次写程序，先看<a href="resources/first-python.zh-Hans.md#developer-tools">开发前准备</a>。</td></tr>
 </tbody>
@@ -54,6 +54,8 @@
 <a id="-课程地图"></a>
 ## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" alt=""> 课程地图
 三条路线都会用到前面四章。熟悉的部分可以跳过，也可以[按情境挑练习](#按工作或日常需求选练习)，或[安排学习计划](resources/study-plan.zh-Hans.md)。
+
+**要花多久？** 每周学 5–8 小时，**路线 A 约 2 周、B 约 8–10 周、C 约 16–22 周**，都包含共用基础。
 
 <a id="共用基础stage-02"></a>
 ### 共用基础：Stage 0–3
@@ -72,8 +74,7 @@
 
 [试试报销餐费](stages/00-foundations.zh-Hans.md#expense-practice)　用三笔餐费，请助手分别算出花了多少、能报销多少。
 
-<a id="track-a使用现成的-agent"></a>
-<a id="track-a直接使用-ai-agent"></a>
+<a id="track-a使用现成的-agent"></a><a id="track-a直接使用-ai-agent"></a>
 ### 路线 A：直接使用 AI Agent
 用手机或网页就能做，不用学终端。
 
@@ -83,15 +84,13 @@
 <tbody>
 <tr><td><strong>A1</strong> · <a href="branches/for-everyday-users.zh-Hans.md#reminder-practice">交代事情</a></td><td><strong>朋友没说几点，助手会自己猜吗？</strong><br>核对提醒草稿，看时间有没有标成“待确认”，再确认消息还没送出。</td></tr>
 <tr><td><strong>A2</strong> · <a href="branches/for-everyday-users.zh-Hans.md#agent-permissions">连接与权限</a></td><td><strong>助手想看日历，该让它做什么？</strong><br>替两个人找聚餐时间，看懂哪些权限用不到。</td></tr>
-<tr><td><strong>A3</strong> · <a href="branches/for-everyday-users.zh-Hans.md#make-a-skill">做成 Skill</a></td><td><strong>每次约饭，都要从头讲一遍吗？</strong><br>把约饭的步骤存成 Skill，换人换时间再试四次。</td></tr>
+<tr><td><strong>A3</strong> · <a href="branches/for-everyday-users.zh-Hans.md#make-a-skill">做成 Skill</a></td><td><strong>每次约饭，都要从头讲一遍吗？</strong><br>把约饭的步骤存成 Skill，换人、换时间都试试看。</td></tr>
 <tr><td><strong>A4</strong> · <a href="branches/for-everyday-users.zh-Hans.md#build-a-workflow">串成流程</a></td><td><strong>约一次聚餐，怎么从头接到尾？</strong><br>把读消息、找时段、写邀请和设提醒接起来，该问你时会停。</td></tr>
-<tr><td><strong>选修</strong> · <a href="stages/08-agent-interfaces.zh-Hans.md">操作网页</a></td><td><strong>只想查上课时间，助手该按“立即报名”吗？</strong><br>手机就能试开头的公告练习。</td></tr>
 </tbody>
 </table>
 </div>
 
-<a id="track-a使用-cli-agent-把工作做完"></a>
-<a id="track-b用-coding-agent-开发"></a>
+<a id="track-a使用-cli-agent-把工作做完"></a><a id="track-b用-coding-agent-开发"></a>
 ### 路线 B：用 Coding agent 开发
 **Coding agent** 是能读文件、改文件、执行指令的助手。到 [B1](tracks/cli/A1-cli-intro.zh-Hans.md) 试改一行，桌面程序或编辑器都能练。你也可以在终端打指令，这种操作方式叫命令行界面（Command-Line Interface，CLI）。
 
@@ -105,27 +104,15 @@
 <tr><td><strong>B4</strong> · <a href="stages/05-claude-code-ecosystem.zh-Hans.md">接工具</a></td><td><strong>食谱放在别的文件夹，助手读得到吗？</strong><br>用模型上下文协议（Model Context Protocol，<strong>MCP</strong>）接上食谱，只开放读取，再确认它读不到旁边的日记。</td></tr>
 <tr><td><strong>B、C 共用</strong> · <a href="stages/harness-and-loop.zh-Hans.md">边界、Harness、Loop</a></td><td><strong>哪些事它可以自己做，哪些要先问我？</strong><br>路线 B 改助手现成的设置。</td></tr>
 <tr><td><strong>B5</strong> · <a href="tracks/cli/A3-cli-production.zh-Hans.md">跑完整流程</a></td><td><strong>从一句话的需求，怎么走到新版本？</strong><br>先看计划，再让助手改。上传后由 GitHub 再测一次，最后由你决定要不要合并。</td></tr>
-<tr><td><strong>选修</strong> · <a href="stages/08-agent-interfaces.zh-Hans.md">操作网页</a></td><td><strong>怎么知道助手开对网页了？</strong><br>对照网址、画面和操作纪录。</td></tr>
 </tbody>
 </table>
 </div>
 
-<a id="track-b从零打造-agent"></a>
-<a id="track-c自己建一套-agentic-workflow"></a>
+<a id="track-b从零打造-agent"></a><a id="track-c自己建一套-agentic-workflow"></a>
 ### 路线 C：自己建一套 Agentic Workflow
 先查气温，再写通知，等你确认后才寄出。这一连串步骤就是**工作流程（Workflow）**。路线 C 会带你用程序把它们接起来。
 
 [开发前准备](resources/first-python.zh-Hans.md#developer-tools)　先[用 Python 跑一次范例](resources/first-python.zh-Hans.md#first-local-exercise)。你会读取一份用字段和值整理的 JSON（JavaScript Object Notation）资料，再用 Git 保存版本。会了就直接看 C1。
-
-<details markdown="1">
-<summary><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" alt=""> 展开：下载到本机</summary>
-
-```powershell
-git clone https://github.com/WenyuChiou/awesome-agentic-ai-zh.git
-cd awesome-agentic-ai-zh
-```
-
-</details>
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="路线 C 各章比较">
 <table align="center">
@@ -136,32 +123,27 @@ cd awesome-agentic-ai-zh
 <tr><td><strong>C3</strong> · <a href="stages/04-agent-frameworks.zh-Hans.md">排流程</a></td><td><strong>写简介前一定要查资料吗？</strong><br>画出“先查再写”和“直接写”两条路。两条路都要等人确认。</td></tr>
 <tr><td><strong>B、C 共用</strong> · <a href="stages/harness-and-loop.zh-Hans.md">边界、Harness、Loop</a></td><td><strong>助手一直重试，什么时候该停？</strong><br>路线 C 自己写这些规则。</td></tr>
 <tr><td><strong>C4</strong> · <a href="stages/07-multi-agent-production.zh-Hans.md">上线</a></td><td><strong>改了一版，怎么知道有变好？</strong><br>用评测（Evaluation，<strong>Eval</strong>）找出哪里错。中断后再试，也不会重复寄信。</td></tr>
-<tr><td><strong>选修</strong> · <a href="stages/08-agent-interfaces.zh-Hans.md">操作网页与电脑</a></td><td><strong>只想查时间，怎么避免误按报名？</strong><br>限制可操作的页面和按钮，从纪录确认助手做了什么。</td></tr>
 </tbody>
 </table>
 </div>
 
 <a id="bc-shared"></a>
 ### B、C 共用：设边界、调 Harness、跑 Loop
-做完 B4 或 C3，两条路线都到[这一页](stages/harness-and-loop.zh-Hans.md)会合。**路线 B 调整现成的设置，路线 C 自己写。**
+做完 B4 或 C3，两条路线在这里会合。**路线 B 调整现成的设置，路线 C 自己写。**
 
-<div class="reader-route-table" role="region" tabindex="0" aria-label="B、C 共用观念">
-<table align="center">
-<thead><tr><th scope="col" width="31%">观念</th><th scope="col">这一段学什么</th></tr></thead>
-<tbody>
-<tr><td><a href="stages/harness-and-loop.zh-Hans.md#boundaries">设边界</a></td><td><strong>它想删文件案，会先问我吗？</strong><br>先把事情分成“自己做、先问我、不能做”，再试一次挡不挡得住。</td></tr>
-<tr><td><a href="stages/harness-and-loop.zh-Hans.md#harness">调 Harness</a></td><td><strong>怎么让检查每次都跑，不靠它记得？</strong><br>规则、工具、权限和检查，合起来叫 <strong>Harness</strong>。这里加一道存档前检查。</td></tr>
-<tr><td><a href="stages/harness-and-loop.zh-Hans.md#loop">跑 Loop</a></td><td><strong>没做好，要让它再试几次？</strong><br>做完先检查，不对就改，最多试三次就停下来。</td></tr>
-<tr><td><strong>选修</strong> · <a href="stages/07.5-advanced-agentic-concepts.zh-Hans.md">进阶设计</a></td><td><strong>多一道检查值得吗？</strong><br>用同一组题目比较改动前后的错误、花费和时间。</td></tr>
-</tbody>
-</table>
-</div>
+- [设边界](stages/harness-and-loop.zh-Hans.md#boundaries)　它想删文件案，会先问我吗？
+- [调 Harness](stages/harness-and-loop.zh-Hans.md#harness)　怎么让检查每次都跑，不靠它记得？
+- [跑 Loop](stages/harness-and-loop.zh-Hans.md#loop)　没做好，要让它再试几次？
+
+### 选修：学完再挑
+- [操作网页](stages/08-agent-interfaces.zh-Hans.md)　三条路线都能学。只想查上课时间，助手该按“立即报名”吗？
+- [进阶设计](stages/07.5-advanced-agentic-concepts.zh-Hans.md)　适合路线 B、C。多加一道检查，真的值得吗？
 
 **什么时候能开始做[结业项目（Capstone）](CAPSTONE.zh-Hans.md)？**　[记录学习进度](PROGRESS.zh-Hans.md)
 
 - **路线 A** 核对过一则提醒草稿，就能[整理报价和周报](CAPSTONE.zh-Hans.md#track-a-project)。
-- **路线 B** 完成 Stage 0–3、B1–B5 和 B、C 共用，就能做同一个专题。想让助手操作网页，建议接着学[操作网页](stages/08-agent-interfaces.zh-Hans.md)（选修）。
-- **路线 C** 通过 Stage 0–3、C1–C4 和 B、C 共用的自我检查，就能[做一个比价工具](CAPSTONE.zh-Hans.md#track-b-project)。想把自己的工具接给别的助手，试试 [C1 的练习 7](stages/03-tool-use-and-hello-agent.zh-Hans.md#weather-mcp)（选做）。想请另一个助手分工查资料，看 [B4 的 5.5](stages/05-claude-code-ecosystem.zh-Hans.md#track-b-start)（选修）。进阶设计和操作网页也是选修。
+- **路线 B** 完成 Stage 0–3、B1–B5 和 B、C 共用，就能做同一个专题。
+- **路线 C** 通过 Stage 0–3、C1–C4 和 B、C 共用的自我检查，就能[做一个比价工具](CAPSTONE.zh-Hans.md#track-b-project)。
 
 <details markdown="1">
 <summary><img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" alt=""> 用“查天气”看懂各章的名词</summary>
@@ -177,18 +159,6 @@ cd awesome-agentic-ai-zh
 查一次天气，就能同时用到 Prompt、Context、Harness、Loop 和 Graph。它们各有用途，并不是五层固定的架构。
 </details>
 
-<details markdown="1">
-<summary><img class="course-symbol" src="resources/ui/course/workflow.webp" width="28" height="28" alt=""> 查看时间估算（安排参考，不是截止日期）</summary>
-
-下面的时间都包含共用基础（约 1 周）。
-
-- **路线 A** 约 2 周。
-- **路线 B** 约 8–10 周。
-- **路线 C** 主线约 16–22 周。每周学 5–8 小时，通常要 5–7 个月。
-- 先学共用的 Stage 0–3，再走一条路线。A 有四站。B 有五站、C 有四站，中间一起学边界、Harness 和 Loop。操作网页和进阶设计是选修。
-
-</details>
-
 <a id="依你的身份继续走"></a>
 ### 按工作或日常需求选练习
 ![你想先试哪件事？挑一个练习就好，不用等到最后一章。](resources/diagrams/branch-decision-tree.zh-Hans.svg)
@@ -198,10 +168,10 @@ cd awesome-agentic-ai-zh
 <thead><tr><th scope="col">角色</th><th scope="col">第一个练习</th><th scope="col">做完检查什么？</th></tr></thead>
 <tbody>
 <tr><td>研究人员</td><td><a href="branches/for-researcher.zh-Hans.md#-这条路帮你做什么">核对文献综述里的一个数字</a></td><td>原文的数字代表什么？</td></tr>
-<tr><td>开发者</td><td><a href="branches/for-developer.zh-Hans.md#-第一个练习完成一次可回滚的小改">改一句项目说明</a></td><td>只改了那一句吗？</td></tr>
-<tr><td>教师</td><td><a href="branches/for-teacher.zh-Hans.md#-第一个练习做一份可检查的课堂活动草稿">设计 15 分钟的影子实验</a></td><td>科学解释正确吗？</td></tr>
-<tr><td>知识工作者</td><td><a href="branches/for-knowledge-worker.zh-Hans.md#-第一个练习把会议记录变成可核对的行动表">从会议记录列出待办事项</a></td><td>谁负责？何时完成？</td></tr>
-<tr><td>日常用户</td><td><a href="branches/for-everyday-users.zh-Hans.md#-第一个练习把虚构消息变成可核对的提醒">写一条提醒草稿</a></td><td>有没有猜测时间？</td></tr>
+<tr><td>开发者</td><td><a href="branches/for-developer.zh-Hans.md#first-exercise">改一句项目说明</a></td><td>只改了那一句吗？</td></tr>
+<tr><td>教师</td><td><a href="branches/for-teacher.zh-Hans.md#first-exercise">设计 15 分钟的影子实验</a></td><td>科学解释正确吗？</td></tr>
+<tr><td>知识工作者</td><td><a href="branches/for-knowledge-worker.zh-Hans.md#first-exercise">从会议纪录列出待办事项</a></td><td>谁负责？何时完成？</td></tr>
+<tr><td>日常用户</td><td><a href="branches/for-everyday-users.zh-Hans.md#reminder-practice">写一则提醒草稿</a></td><td>有没有猜测时间？</td></tr>
 </tbody>
 </table>
 </div>
@@ -262,15 +232,8 @@ cd awesome-agentic-ai-zh
 <a id="-一起改进这张地图"></a>
 ## <img class="course-symbol" src="resources/ui/course/integrate.webp" width="28" height="28" alt=""> 一起改进这张地图
 - 发现错字、过时信息或失效链接？可以先看[最近更新](CHANGELOG.md)，再[反馈问题](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues)。
-- 想推荐项目或教材，请说明它适合放在哪一章，读者能跟着练习什么。
-- 想提交修改？先看[投稿指南](CONTRIBUTING.zh-Hans.md)和[写作规范](resources/style-guide.zh-Hans.md)。
-
-<details markdown="1">
-<summary><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" alt=""> 展开：完整贡献方式与自动检查</summary>
-
-你可以修改文字、补充翻译，或参与[章节维护](CONTRIBUTORS.md)。推荐 GitHub 项目时，系统会检查许可、归档状态和最近更新。维护者会看它能帮读者学到什么，再决定是否收录。
-
-</details>
+- 想推荐项目或教材，请说明它适合放在哪一章，读者能跟着练习什么。系统会先检查授权、封存状态和最近更新，再由维护者决定是否收录。
+- 想提交修改、补翻译，或[认领章节](CONTRIBUTORS.md)？先看[投稿指南](CONTRIBUTING.zh-Hans.md)和[写作规范](resources/style-guide.zh-Hans.md)。
 
 <a id="-重要启发与相关项目"></a>
 ## <img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" alt=""> 重要启发与相关项目

@@ -111,6 +111,7 @@ OpenRouter is a Router, so it is not one of the 9 coding CLIs above; it provides
 
 - For your first safe operation, return to [B1](../tracks/cli/A1-cli-intro.en.md).
 - To fix rules files and repeatable workflows in place, go to [B3](../tracks/cli/A2-cli-workflow.en.md).
-- To work on MCP, CI, and usage traces, go to [B5](../tracks/cli/A3-cli-production.en.md).
+- To connect an MCP tool, go to [B4](../stages/05-claude-code-ecosystem.en.md).
+- To have GitHub run checks and to read usage records, go to [B5](../tracks/cli/A3-cli-production.en.md).
 
 > Maintenance principle: tools, sign-in, pricing, sandbox, and providers change. Recheck official docs and update the checked-on date before editing the table. Keep this table factual; do not maintain popularity or subjective ratings.

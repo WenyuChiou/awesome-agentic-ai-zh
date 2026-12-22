@@ -7,9 +7,9 @@
 
 > [← B2 Change code](code-and-test.en.md) · **Track B · Develop with a coding agent** · [Next: B4 Connect a tool](../../stages/05-claude-code-ecosystem.en.md)
 
-In B2, you told the assistant “don’t change the test file” and “run the tests when you finish.” Open a new chat tomorrow, and it has forgotten.
+In B2, you told the assistant “run the tests when you finish.” Open a new chat tomorrow, and it has forgotten.
 
-At this stop, you **save those words in the project**. Rules you always use go in one file. Steps you only use now and then go in another. After that, a short “make it dinner for three tonight” is enough.
+Now you **save those words in the project**. Rules you always use go in one file. Steps you use now and then go in another.
 
 ## 📌 Learning Goals
 
@@ -39,7 +39,7 @@ About 45 minutes. Saving files is free. When you ask the assistant to do the wor
 
 ## 📚 Required Reading
 
-Just read the line for your assistant. First look for “where does the file go?”
+Read the line for your assistant. Where does the file go?
 
 - **Claude Code:** [Rules](https://code.claude.com/docs/en/memory), [Skills](https://code.claude.com/docs/en/skills)
 - **Codex:** [Rules](https://learn.chatgpt.com/docs/agent-configuration/agents-md), [Skills](https://learn.chatgpt.com/docs/build-skills)
@@ -147,7 +147,7 @@ When the assistant makes the same mistake again, add a rule. When a rule hasn’
 
 You want to send `shopping-list` to your family. Check three things first. Are all the files the README mentions there? Is there any private information? Is there a change you forgot to commit?
 
-You only need these steps now and then, so they don’t have to go in the rules file. **Make them a Skill, and call it when needed.**
+You only need these steps now and then. **Make them a Skill.**
 
 **① Add the Skill file.** Following the table in Exercise 1, create a `share-check` folder in your Skill folder, and add `SKILL.md` inside it. Use the same capital and small letters.
 
@@ -254,7 +254,7 @@ From then on, change only `AGENTS.md`, and both are up to date.
 
 ## 🎯 Curated Projects
 
-Find your own tool first. The stars show how strongly this course recommends each one. They aren’t GitHub stars.
+Find your own tool first. Stars are this course’s ratings, not GitHub stars.
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="CLI tools and learning resources">
 <table align="center">

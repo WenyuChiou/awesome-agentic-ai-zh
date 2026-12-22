@@ -63,6 +63,7 @@
 
 ![教師把關 AI 教材的五步循環](../resources/diagrams/teacher-ai-review-loop.png)
 
+<a id="first-exercise"></a>
 ## 🛠 第一個練習：做一份可檢查的課堂活動草稿
 
 下課前的兩個短問題叫**離堂單（Exit Ticket）**。看學生怎麼答，就知道下次上課要從哪裡接著教。

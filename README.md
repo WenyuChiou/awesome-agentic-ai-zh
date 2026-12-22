@@ -43,7 +43,7 @@
 <table align="center">
 <thead><tr><th scope="col" width="31%">我想…</th><th scope="col">從這裡開始</th></tr></thead>
 <tbody>
-<tr><td><strong>A · 直接用 AI Agent</strong></td><td>用 <a href="https://muse.ai/">Meta Muse</a> 這類 App <a href="branches/for-everyday-users.md#-第一個練習把虛構訊息變成可核對的提醒">把一則訊息整理成提醒草稿</a>，免寫程式。</td></tr>
+<tr><td><strong>A · 直接用 AI Agent</strong></td><td>用 <a href="https://muse.ai/">Meta Muse</a> 這類 App <a href="branches/for-everyday-users.md#reminder-practice">把一則訊息整理成提醒草稿</a>，免寫程式。</td></tr>
 <tr><td><strong>B · 開發或寫程式</strong></td><td>請 <strong>Coding agent</strong> 在你的資料夾裡改檔案。先<a href="tracks/cli/A1-cli-intro.md">改一行，再還原</a>。</td></tr>
 <tr><td><strong>C · 自己建一套 Agentic Workflow</strong></td><td>想自己設計工作流程？從 <a href="stages/03-tool-use-and-hello-agent.md">C1 的模擬天氣工具</a> 開始。第一次寫程式，先看<a href="resources/first-python.md#developer-tools">開發前準備</a>。</td></tr>
 </tbody>
@@ -54,6 +54,8 @@
 <a id="-課程地圖"></a>
 ## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" alt=""> 課程地圖
 三條路線都會用到前面四章。熟悉的部分可以跳過，也可以[按情境挑練習](#依工作或日常需要挑練習)，或[安排學習計畫](resources/study-plan.md)。
+
+**要花多久？** 每週學 5–8 小時，**路線 A 約 2 週、B 約 8–10 週、C 約 16–22 週**，都包含共用基礎。
 
 ### 共用基礎：Stage 0–3
 
@@ -71,8 +73,7 @@
 
 [試一次餐費報帳](stages/00-foundations.md#expense-practice)　用三筆餐費，請助手分開算出花了多少、能報多少。
 
-<a id="track-a使用現成的-agent"></a>
-<a id="track-a直接使用-ai-agent"></a>
+<a id="track-a使用現成的-agent"></a><a id="track-a直接使用-ai-agent"></a>
 ### 路線 A：直接使用 AI Agent
 用手機或網頁就能做，不用學終端機。
 
@@ -82,15 +83,13 @@
 <tbody>
 <tr><td><strong>A1</strong> · <a href="branches/for-everyday-users.md#reminder-practice">交代事情</a></td><td><strong>朋友沒說幾點，助手會自己猜嗎？</strong><br>核對提醒草稿，看時間有沒有標成「待確認」，再確認訊息還沒送出。</td></tr>
 <tr><td><strong>A2</strong> · <a href="branches/for-everyday-users.md#agent-permissions">連接與權限</a></td><td><strong>助手想看行事曆，該讓它做什麼？</strong><br>替兩個人找聚餐時間，看懂哪些權限用不到。</td></tr>
-<tr><td><strong>A3</strong> · <a href="branches/for-everyday-users.md#make-a-skill">做成 Skill</a></td><td><strong>每次約飯，都要從頭講一遍嗎？</strong><br>把約飯的步驟存成 Skill，換人換時間再試四次。</td></tr>
+<tr><td><strong>A3</strong> · <a href="branches/for-everyday-users.md#make-a-skill">做成 Skill</a></td><td><strong>每次約飯，都要從頭講一遍嗎？</strong><br>把約飯的步驟存成 Skill，換人、換時間都試試看。</td></tr>
 <tr><td><strong>A4</strong> · <a href="branches/for-everyday-users.md#build-a-workflow">串成流程</a></td><td><strong>約一次聚餐，怎麼從頭接到尾？</strong><br>把讀訊息、找時段、寫邀請和設提醒接起來，該問你時會停。</td></tr>
-<tr><td><strong>選修</strong> · <a href="stages/08-agent-interfaces.md">操作網頁</a></td><td><strong>只想查上課時間，助手該按「立即報名」嗎？</strong><br>手機就能試開頭的公告練習。</td></tr>
 </tbody>
 </table>
 </div>
 
-<a id="track-a使用-cli-agent-把工作做完"></a>
-<a id="track-b用-coding-agent-開發"></a>
+<a id="track-a使用-cli-agent-把工作做完"></a><a id="track-b用-coding-agent-開發"></a>
 ### 路線 B：用 Coding agent 開發
 **Coding agent** 是能讀檔、改檔、執行指令的助手。到 [B1](tracks/cli/A1-cli-intro.md) 試改一行，桌面程式或編輯器都能練。你也可以在終端機打指令，這種操作方式叫命令列介面（Command-Line Interface，CLI）。
 
@@ -104,27 +103,15 @@
 <tr><td><strong>B4</strong> · <a href="stages/05-claude-code-ecosystem.md">接工具</a></td><td><strong>食譜放在別的資料夾，助手讀得到嗎？</strong><br>用模型上下文協定（Model Context Protocol，<strong>MCP</strong>）接上食譜，只開放讀取，再確認它讀不到旁邊的日記。</td></tr>
 <tr><td><strong>B、C 共用</strong> · <a href="stages/harness-and-loop.md">邊界、Harness、Loop</a></td><td><strong>哪些事它可以自己做，哪些要先問我？</strong><br>路線 B 改助手現成的設定。</td></tr>
 <tr><td><strong>B5</strong> · <a href="tracks/cli/A3-cli-production.md">跑完整流程</a></td><td><strong>從一句話的需求，怎麼走到新版本？</strong><br>先看計畫，再讓助手改。上傳後由 GitHub 再測一次，最後由你決定要不要合併。</td></tr>
-<tr><td><strong>選修</strong> · <a href="stages/08-agent-interfaces.md">操作網頁</a></td><td><strong>怎麼知道助手開對網頁了？</strong><br>對照網址、畫面和操作紀錄。</td></tr>
 </tbody>
 </table>
 </div>
 
-<a id="track-b從零打造-agent"></a>
-<a id="track-c自己建一套-agentic-workflow"></a>
+<a id="track-b從零打造-agent"></a><a id="track-c自己建一套-agentic-workflow"></a>
 ### 路線 C：自己建一套 Agentic Workflow
 先查氣溫，再寫通知，等你確認後才寄出。這一連串步驟就是**工作流程（Workflow）**。路線 C 會帶你用程式把它們接起來。
 
 [開發前準備](resources/first-python.md#developer-tools)　先[用 Python 跑一次範例](resources/first-python.md#first-local-exercise)。你會讀取一份用欄位和值整理的 JSON（JavaScript Object Notation）資料，再用 Git 保存版本。會了就直接看 C1。
-
-<details markdown="1">
-<summary><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" alt=""> 展開：下載到本機</summary>
-
-```powershell
-git clone https://github.com/WenyuChiou/awesome-agentic-ai-zh.git
-cd awesome-agentic-ai-zh
-```
-
-</details>
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="路線 C 各章比較">
 <table align="center">
@@ -135,32 +122,27 @@ cd awesome-agentic-ai-zh
 <tr><td><strong>C3</strong> · <a href="stages/04-agent-frameworks.md">排流程</a></td><td><strong>寫簡介前一定要查資料嗎？</strong><br>畫出「先查再寫」和「直接寫」兩條路。兩條路都要等人確認。</td></tr>
 <tr><td><strong>B、C 共用</strong> · <a href="stages/harness-and-loop.md">邊界、Harness、Loop</a></td><td><strong>助手一直重試，什麼時候該停？</strong><br>路線 C 自己寫這些規則。</td></tr>
 <tr><td><strong>C4</strong> · <a href="stages/07-multi-agent-production.md">上線</a></td><td><strong>改了一版，怎麼知道有變好？</strong><br>用評測（Evaluation，<strong>Eval</strong>）找出哪裡錯。中斷後再試，也不會重複寄信。</td></tr>
-<tr><td><strong>選修</strong> · <a href="stages/08-agent-interfaces.md">操作網頁與電腦</a></td><td><strong>只想查時間，怎麼避免誤按報名？</strong><br>限制可操作的頁面和按鈕，從紀錄確認助手做了什麼。</td></tr>
 </tbody>
 </table>
 </div>
 
 <a id="bc-shared"></a>
 ### B、C 共用：設邊界、調 Harness、跑 Loop
-做完 B4 或 C3，兩條路線都到[這一頁](stages/harness-and-loop.md)會合。**路線 B 調整現成的設定，路線 C 自己寫。**
+做完 B4 或 C3，兩條路線在這裡會合。**路線 B 調整現成的設定，路線 C 自己寫。**
 
-<div class="reader-route-table" role="region" tabindex="0" aria-label="B、C 共用觀念">
-<table align="center">
-<thead><tr><th scope="col" width="31%">觀念</th><th scope="col">這一段學什麼</th></tr></thead>
-<tbody>
-<tr><td><a href="stages/harness-and-loop.md#boundaries">設邊界</a></td><td><strong>它想刪檔案，會先問我嗎？</strong><br>先把事情分成「自己做、先問我、不能做」，再試一次擋不擋得住。</td></tr>
-<tr><td><a href="stages/harness-and-loop.md#harness">調 Harness</a></td><td><strong>怎麼讓檢查每次都跑，不靠它記得？</strong><br>規則、工具、權限和檢查，合起來叫 <strong>Harness</strong>。這裡加一道存檔前檢查。</td></tr>
-<tr><td><a href="stages/harness-and-loop.md#loop">跑 Loop</a></td><td><strong>沒做好，要讓它再試幾次？</strong><br>做完先檢查，不對就改，最多試三次就停下來。</td></tr>
-<tr><td><strong>選修</strong> · <a href="stages/07.5-advanced-agentic-concepts.md">進階設計</a></td><td><strong>多一道檢查值得嗎？</strong><br>用同一組題目比較改動前後的錯誤、花費和時間。</td></tr>
-</tbody>
-</table>
-</div>
+- [設邊界](stages/harness-and-loop.md#boundaries)　它想刪檔案，會先問我嗎？
+- [調 Harness](stages/harness-and-loop.md#harness)　怎麼讓檢查每次都跑，不靠它記得？
+- [跑 Loop](stages/harness-and-loop.md#loop)　沒做好，要讓它再試幾次？
+
+### 選修：學完再挑
+- [操作網頁](stages/08-agent-interfaces.md)　三條路線都能學。只想查上課時間，助手該按「立即報名」嗎？
+- [進階設計](stages/07.5-advanced-agentic-concepts.md)　適合路線 B、C。多加一道檢查，真的值得嗎？
 
 **什麼時候能開始做[結業專題（Capstone）](CAPSTONE.md)？**　[記錄學習進度](PROGRESS.md)
 
 - **路線 A** 核對過一則提醒草稿，就能[整理報價和週報](CAPSTONE.md#track-a-project)。
-- **路線 B** 完成 Stage 0–3、B1–B5 和 B、C 共用，就能做同一個專題。想讓助手操作網頁，建議接著學[操作網頁](stages/08-agent-interfaces.md)（選修）。
-- **路線 C** 通過 Stage 0–3、C1–C4 和 B、C 共用的自我檢查，就能[做一個比價工具](CAPSTONE.md#track-b-project)。想把自己的工具接給別的助手，試試 [C1 的練習 7](stages/03-tool-use-and-hello-agent.md#weather-mcp)（選做）。想請另一個助手分工查資料，看 [B4 的 5.5](stages/05-claude-code-ecosystem.md#track-b-start)（選修）。進階設計和操作網頁也是選修。
+- **路線 B** 完成 Stage 0–3、B1–B5 和 B、C 共用，就能做同一個專題。
+- **路線 C** 通過 Stage 0–3、C1–C4 和 B、C 共用的自我檢查，就能[做一個比價工具](CAPSTONE.md#track-b-project)。
 
 <details markdown="1">
 <summary><img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" alt=""> 用「查天氣」看懂各章的名詞</summary>
@@ -176,18 +158,6 @@ cd awesome-agentic-ai-zh
 查一次天氣，就能同時用到 Prompt、Context、Harness、Loop 和 Graph。它們各有用途，並不是五層固定的架構。
 </details>
 
-<details markdown="1">
-<summary><img class="course-symbol" src="resources/ui/course/workflow.webp" width="28" height="28" alt=""> 查看時間估算（安排參考，不是截止日期）</summary>
-
-下面的時間都包含共用基礎（約 1 週）。
-
-- **路線 A** 約 2 週。
-- **路線 B** 約 8–10 週。
-- **路線 C** 主線約 16–22 週。每週學 5–8 小時，通常要 5–7 個月。
-- 先學共用的 Stage 0–3，再走一條路線。A 有四站。B 有五站、C 有四站，中間一起學邊界、Harness 和 Loop。操作網頁和進階設計是選修。
-
-</details>
-
 <a id="依你的身分繼續走"></a>
 ### 依工作或日常需要挑練習
 ![你想先試哪件事？挑一個練習就好，不用等到最後一章。](resources/diagrams/branch-decision-tree.svg)
@@ -197,10 +167,10 @@ cd awesome-agentic-ai-zh
 <thead><tr><th scope="col">角色</th><th scope="col">第一個練習</th><th scope="col">做完檢查什麼？</th></tr></thead>
 <tbody>
 <tr><td>研究人員</td><td><a href="branches/for-researcher.md#-這條路幫你做什麼">核對文獻回顧裡的一個數字</a></td><td>原文的數字代表什麼？</td></tr>
-<tr><td>開發者</td><td><a href="branches/for-developer.md#-第一個練習完成一次可回復的小改">改一句專案說明</a></td><td>只改了那一句嗎？</td></tr>
-<tr><td>教師</td><td><a href="branches/for-teacher.md#-第一個練習做一份可檢查的課堂活動草稿">設計 15 分鐘的影子實驗</a></td><td>科學解釋正確嗎？</td></tr>
-<tr><td>知識工作者</td><td><a href="branches/for-knowledge-worker.md#-第一個練習把會議紀錄變成可核對的行動表">從會議紀錄列出待辦事項</a></td><td>誰負責？何時完成？</td></tr>
-<tr><td>日常使用者</td><td><a href="branches/for-everyday-users.md#-第一個練習把虛構訊息變成可核對的提醒">寫一則提醒草稿</a></td><td>有沒有猜測時間？</td></tr>
+<tr><td>開發者</td><td><a href="branches/for-developer.md#first-exercise">改一句專案說明</a></td><td>只改了那一句嗎？</td></tr>
+<tr><td>教師</td><td><a href="branches/for-teacher.md#first-exercise">設計 15 分鐘的影子實驗</a></td><td>科學解釋正確嗎？</td></tr>
+<tr><td>知識工作者</td><td><a href="branches/for-knowledge-worker.md#first-exercise">從會議紀錄列出待辦事項</a></td><td>誰負責？何時完成？</td></tr>
+<tr><td>日常使用者</td><td><a href="branches/for-everyday-users.md#reminder-practice">寫一則提醒草稿</a></td><td>有沒有猜測時間？</td></tr>
 </tbody>
 </table>
 </div>
@@ -261,15 +231,8 @@ cd awesome-agentic-ai-zh
 <a id="-一起改進這張地圖"></a>
 ## <img class="course-symbol" src="resources/ui/course/integrate.webp" width="28" height="28" alt=""> 一起改進這張地圖
 - 發現錯字、過時資訊或失效連結？可以先看[最近更新](CHANGELOG.md)，再[回報問題](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues)。
-- 想推薦專案或教材，請說明它適合放在哪一章，讀者能跟著練習什麼。
-- 想提交修改？先看[投稿指南](CONTRIBUTING.md)和[寫作規範](resources/style-guide.md)。
-
-<details markdown="1">
-<summary><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" alt=""> 展開：完整貢獻方式與自動檢查</summary>
-
-你可以修正文句、補翻譯，或參與[章節維護](CONTRIBUTORS.md)。推薦 GitHub 專案時，系統會檢查授權、封存狀態和最近更新。維護者會看它能幫讀者學到什麼，再決定是否收錄。
-
-</details>
+- 想推薦專案或教材，請說明它適合放在哪一章，讀者能跟著練習什麼。系統會先檢查授權、封存狀態和最近更新，再由維護者決定是否收錄。
+- 想提交修改、補翻譯，或[認領章節](CONTRIBUTORS.md)？先看[投稿指南](CONTRIBUTING.md)和[寫作規範](resources/style-guide.md)。
 
 <a id="-重要啟發與相關專案"></a>
 ## <img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" alt=""> 重要啟發與相關專案

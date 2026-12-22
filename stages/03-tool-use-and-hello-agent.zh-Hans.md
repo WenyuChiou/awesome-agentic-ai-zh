@@ -131,7 +131,7 @@ python -m pip install "anthropic>=1.1,<2"
 
 macOS／Linux 的设置方式是 `export ANTHROPIC_API_KEY="贴上你的密钥"`。不要把密钥写进程序或 commit。
 
-**时间**：先跑练习 1–3 约 2–3 小时；练习 4–6 约 3–5 小时；完整 active path 约 5–8 小时。
+**时间**：先跑练习 1–3 约 2–3 小时；再做练习 4–6 约 3–5 小时，合计约 5–8 小时。练习 7 是选修。
 
 **费用计算方式**：
 
@@ -158,8 +158,8 @@ macOS／Linux 的设置方式是 `export ANTHROPIC_API_KEY="贴上你的密钥"`
 | **Chain-of-Thought（CoT）** | 早期 prompt 技巧常要求写出中间推理。现在不把完整私有思维链当成通用输出要求；需要检查时，看最终答案与简短、可验证的理由 | [Stage 02](02-prompt-engineering.zh-Hans.md) |
 | **ReAct** | 在循环中交替采取 action、读 observation，再决定下一步 | 本章练习 3 |
 | **Reflection** | 用一轮反馈改进下一次尝试的广义做法 | 本章下方路由 |
-| **Reflexion／Self-Refine** | 有明确 Actor／Critic 或自我反馈流程的研究 pattern | 本章概念；持久记忆版见 [Stage 06](06-memory-rag.zh-Hans.md) |
-| **Planning** | 先拆成多步，再根据结果调整计划 | [Stage 07.5](07.5-advanced-agentic-concepts.zh-Hans.md) |
+| **Reflexion／Self-Refine** | 有明确 Actor／Critic 或自我回馈流程的研究 pattern | 本章概念；持久记忆版到 [C2](06-memory-rag.zh-Hans.md) |
+| **Planning** | 先拆成多步，再依结果调整计划 | [进阶设计](07.5-advanced-agentic-concepts.zh-Hans.md) |
 
 </div>
 
@@ -594,7 +594,7 @@ asyncio.run(main())
 - **Self-Refine** 常用“生成 → 批评 → 重写”循环改善同一份输出。
 - 这些都是 ReAct 的 sibling patterns，不等于 Tool Use，也不一定需要持久记忆。
 
-本章只理解 single-session loop。需要跨 session 保存失败经验时，进入 [Stage 06 的 Reflection Memory](06-memory-rag.zh-Hans.md)；需要更完整的 planning、verification 与长时间执行时，进入 [Stage 07.5](07.5-advanced-agentic-concepts.zh-Hans.md)。
+本章只理解 single-session loop。需要跨 session 保存失败经验时，进 [C2 的 Reflection Memory](06-memory-rag.zh-Hans.md)；需要更完整的 planning、verification 与长时执行，进 [进阶设计](07.5-advanced-agentic-concepts.zh-Hans.md)。
 
 </details>
 

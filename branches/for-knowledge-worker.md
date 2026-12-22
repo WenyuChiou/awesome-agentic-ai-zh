@@ -55,6 +55,7 @@
 
 **三者不要混在一起：App／Connector 是服務裡的橋；MCP Server 是協定端點；Workflow Automation 是會反覆執行 trigger、條件與 action 的流程。** 同一產品可以同時包含它們，但名稱不能互換。
 
+<a id="first-exercise"></a>
 ## 🛠 第一個練習：把會議紀錄變成可核對的行動表
 
 下面是**虛構**（fictional）的會議紀錄。直接複製到聊天工具就好，別貼私人資料（Private Data）。

@@ -50,6 +50,7 @@ New to AI assistants? Whichever track you pick, try the [shared foundation, Stag
 
 **Do not conflate them: App／Connector is a service bridge; MCP Server is a protocol endpoint; Workflow Automation repeats triggers, conditions, and actions.** One product may include more than one of them, but the names are not interchangeable.
 
+<a id="first-exercise"></a>
 ## 🛠 First exercise: turn meeting notes into a checkable action table
 Copy these **fictional** notes into a chat. Leave out private data.
 

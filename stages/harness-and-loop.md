@@ -175,7 +175,7 @@ git commit -m "Check before commit"
 </details>
 
 <details markdown="1">
-<summary>選做｜用助手自己的 Hook，記下它想改哪些檔案</summary>
+<summary>選做｜用助手自己的 Hook，記下它想用哪些工具</summary>
 
 Git 的檢查只在存檔時發生。有些助手也有自己的 Hook，可以在每次動手前後執行程式。下面用 Claude Code 示範，其他助手請看它的官方文件。
 

@@ -68,6 +68,8 @@
 **OpenCode／Pi 负责做事，OpenRouter 负责带路，Ollama 负责运行本地模型。**
 
 <a id="code-review"></a>
+
+<a id="first-exercise"></a>
 ## 🛠 第一个练习：完成一次可回滚的小改
 
 找一个练习用的 Git 项目，确认 `README.md` 已经纳入版本管理。在项目文件夹里运行 `git status --short`。如果列出任何文件，先换一份干净的练习项目。再把这段贴给助手。

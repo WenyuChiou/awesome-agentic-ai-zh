@@ -6,7 +6,7 @@
 
 <!-- freshness: canonical=stages/07-multi-agent-production.md; verified_on=2026-12-16; scope=evals,observability,human-approval,persistence,recovery,orchestration,resources; max_age_days=90 -->
 
-還記得 C2 的星光館嗎？再問一次開館時間和票價。助手答「週二上午 9 點開，公告沒寫票價」，才算兩題都對。
+再問一次 C2 星光館的開館時間和票價。答「週二上午 9 點開，公告沒寫票價」，才算兩題都對。
 
 ## 🎯 這一關在做什麼（先定位）
 
@@ -199,7 +199,7 @@ IBM 用 `Goal → Action → Observation → Adjustment` 說明較外層的 **Lo
 
 因此，Loop Engineering **不是 Harness 的下一代產品，也不會自動淘汰 Harness**。在 Anthropic 的用語裡，Harness 本身就包含呼叫模型與路由工具的 loop；IBM 的 Loop Engineering 則把目標、檢查、工具、hooks、context、subagent 與持久狀態放進更大的反覆工作設計。不同文件切邊界的方法不同，所以請記責任，不要硬背一張唯一的層級圖。來源：[IBM — Loop Engineering](https://www.ibm.com/think/topics/loop-engineering)、[Anthropic — Managed Agents](https://www.anthropic.com/engineering/managed-agents)。
 
-模型變強時，某個補丁可能可以刪掉。例如 Anthropic 在較新模型上移除了先前 harness 使用的 context reset。但這只表示**一個 workaround 經同一組 Eval 證明不再需要**，不表示權限、安全、log、eval 或 recovery 自動過時。來源：[Anthropic — Harness design for long-running applications](https://www.anthropic.com/engineering/harness-design-long-running-apps)。如何逐項保留、簡化或移除，放在 [進階設計的 Model–Harness Fit](07.5-advanced-agentic-concepts.md)。
+模型變強時，某個補丁可能可以刪掉。例如 Anthropic 在較新模型上移除了先前使用的 context reset。這只表示**這個補丁經同一組 Eval 證明不再需要**，權限、安全、log 和 recovery 還是要留。來源：[Anthropic — Harness design for long-running applications](https://www.anthropic.com/engineering/harness-design-long-running-apps)。如何逐項保留、簡化或移除，放在 [進階設計的 Model–Harness Fit](07.5-advanced-agentic-concepts.md)。
 
 <a id="-graph-engineering--把步驟loop-與核准排成完整路線"></a>
 ## 🗺 Workflow Graph：遇到岔路時知道往哪走

@@ -25,9 +25,9 @@ Read on, <a href="../branches/for-everyday-users.en.md#reminder-practice">draft 
 
 ## <img class="course-symbol" src="../resources/ui/course/goal.webp" width="28" height="28" alt=""> Learning Goals
 
-- Give an example of a personal agent changing plans based on what it finds.
+- Give an example of an agent changing plans.
 - Name a **tool** that can check opening hours and explain who checks **permissions**.
-- Explain why the agent should ask before buying a ticket.
+- Explain why it should ask before buying a ticket.
 - Check how much you spent on three meals and how much you can claim.
 
 <a id="agent-types"></a>
@@ -55,7 +55,7 @@ How might Meta Muse change your itinerary?
 2. Find a museum that’s open but charges admission.
 3. Show you the ticket price and ask if you want to pay it.
 
-The agent takes a step, looks at the result and decides what to do next. Going around like this is called an **agent loop**.
+Take a step, look at the result, decide what’s next. That’s an **agent loop**.
 
 **Checking a price doesn’t authorize a purchase.** Even with booking access, the agent needs your approval to buy a ticket.
 
@@ -86,7 +86,7 @@ How does the agent get from your request to a ticket price?
 
 The model suggests checking opening hours. The system checks permissions, runs the browser tool and gives the result to the model. If the gallery is closed, the model can suggest checking another venue.
 
-The code and rules that coordinate these steps form the **Agent Harness**. Saying “ask me first” in the chat isn’t enough. To block an action, turn off its permission in the settings.
+The code and rules that coordinate these steps form the **Agent Harness**. To block an action, turn off its permission in the settings.
 
 **AI Agent ≈ Model + Harness**
 

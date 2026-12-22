@@ -449,7 +449,7 @@ my-plugin/
 
 Claude Code 內建的主要 Subagents 是 `Explore`、`Plan` 和 `general-purpose`。其他名稱可能來自 plugin、組織設定或你自己寫的 `.claude/agents/<name>.md`，不能假設每台機器都有。
 
-需要自訂助手時，把這段存成 `.claude/agents/docs-finder.md`，重新開啟對話。再貼上這段話。
+想自己做一個，先把下面第二段存成 `.claude/agents/docs-finder.md`，重新開啟對話。再貼上第一段。
 
 ```text
 請交給 docs-finder。
@@ -458,7 +458,6 @@ Claude Code 內建的主要 Subagents 是 `Explore`、`Plan` 和 `general-purpos
 有寫就附行號，
 沒有就說沒找到。
 ```
-
 
 ```markdown
 ---

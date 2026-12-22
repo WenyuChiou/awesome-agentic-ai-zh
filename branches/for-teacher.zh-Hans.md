@@ -65,7 +65,7 @@
 
 ![教师把关 AI 教材的五步循环](../resources/diagrams/teacher-ai-review-loop.zh-Hans.png)
 
-<a id="第一个练习做一份可检查的课堂活动草稿"></a>
+<a id="first-exercise"></a><a id="第一个练习做一份可检查的课堂活动草稿"></a>
 ## 🛠 第一个练习：做一份可检查的课堂活动草稿
 
 下课前的两个简短问题组成一张**离堂卡（Exit Ticket）**。看看学生怎么回答，就知道下节课要从哪里接着讲。

@@ -28,7 +28,7 @@
 
 <div align="center" markdown="1">
 
-| Stage | 你會加的能力 | 這一步有多大 |
+| 步驟 | 你會加的能力 | 這一步有多大 |
 |:---|:---|:---|
 | 0 | 環境準備（Python、API key、git） | 準備工作 |
 | 1 | 第一次呼叫 LLM API | 小 |

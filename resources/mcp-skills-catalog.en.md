@@ -420,7 +420,7 @@ Collaboration tools may create issues, update PRs, or send messages; keep human 
 
 **What it does**: GitHub's official MCP — issues / PRs / repos / Actions / Codespaces.
 **Audience**: GitHub users who need to look up repositories, organize issues, or assist with PR review.
-**Notes**: prefer OAuth or a least-privilege token. Keep human approval before creating an issue, changing a PR, or triggering a workflow. Exercise CLI-9 in B5 on Track B uses this entry point.
+**Notes**: prefer OAuth or a least-privilege token. Keep human approval before creating an issue, changing a PR, or triggering a workflow. To practice connecting an MCP server first, start with [B4 on Track B](../stages/05-claude-code-ecosystem.en.md).
 
 ### [sooperset/mcp-atlassian](https://github.com/sooperset/mcp-atlassian) ⭐⭐⭐⭐⭐
 

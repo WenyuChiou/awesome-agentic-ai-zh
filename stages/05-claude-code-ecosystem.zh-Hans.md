@@ -244,8 +244,7 @@ git restore shopping.py
 **能用现成指令做的，就不用再接一个工具。** 每多接一个，就多一份要管的权限。
 
 <a id="track-a-check"></a>
-<a id="-进入-stage-6-前的自我检查"></a>
-<a id="-进入下一站前的自我检查"></a>
+<a id="-进入-stage-6-前的自我检查"></a><a id="-进入下一站前的自我检查"></a>
 ## ✅ 往下走之前的自我检查
 
 - [ ] 助手从 `family-recipes` 读到奶奶的份量，还说得出是哪一行。
@@ -457,7 +456,7 @@ my-plugin/
 
 Claude Code 内置的主要 Subagents 是 `Explore`、`Plan` 和 `general-purpose`。其他名称可能来自 plugin、组织设置或你自己写的 `.claude/agents/<name>.md`，不能假设每台机器都有。
 
-需要自订助手时，把这段存成 `.claude/agents/docs-finder.md`，重新打开对话。再粘贴这段话。
+想自己做一个，先把下面第二段存成 `.claude/agents/docs-finder.md`，重新打开对话。再粘贴第一段。
 
 ```text
 请交给 docs-finder。
@@ -466,7 +465,6 @@ Claude Code 内置的主要 Subagents 是 `Explore`、`Plan` 和 `general-purpos
 有写就附行号，
 没有就说没找到。
 ```
-
 
 ```markdown
 ---

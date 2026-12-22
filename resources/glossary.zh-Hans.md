@@ -47,13 +47,13 @@
 </thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">输入和信息</th><td>Prompt Engineering</td><td>Prompt 设计</td><td>Stage 2</td></tr>
-<tr><td>Context Engineering</td><td>上下文管理</td><td>C2／7</td></tr>
+<tr><td>Context Engineering</td><td>上下文管理</td><td>C2／C4</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="17" align="center" valign="middle">Agent 执行</th><td>Agent Production Engineering</td><td>Agent 可用化工程</td><td>C4</td></tr>
 <tr><td>Harness Engineering</td><td>Agent 执行系统设计</td><td>C4</td></tr>
 <tr><td>Loop Engineering</td><td>Agent 循环设计</td><td>C4</td></tr>
-<tr><td>Graph Engineering</td><td>Workflow Graph 工程</td><td>C3／7</td></tr>
+<tr><td>Graph Engineering</td><td>Workflow Graph 工程</td><td>C3／C4</td></tr>
 <tr><td>Tool Use</td><td>工具使用</td><td>C1</td></tr>
 <tr><td>Function Calling</td><td>函数／工具调用</td><td>C1</td></tr>
 <tr><td>Tool Schema</td><td>工具纲要／工具说明卡</td><td>C1</td></tr>
@@ -62,7 +62,7 @@
 <tr><td>Structured Output</td><td>结构化输出</td><td>C1</td></tr>
 <tr><td>Agent Loop</td><td>Agent 执行循环</td><td>C1</td></tr>
 <tr><td>Framework</td><td>框架／工具箱</td><td>C3</td></tr>
-<tr><td>Orchestration</td><td>协调与编排</td><td>C3／7</td></tr>
+<tr><td>Orchestration</td><td>协调与编排</td><td>C3／C4</td></tr>
 <tr><td>Handoff</td><td>任务交接</td><td>C4</td></tr>
 <tr><td>Supervisor／Worker</td><td>协调者／执行者</td><td>C4</td></tr>
 <tr><td>Runtime</td><td>执行层</td><td>C4</td></tr>
@@ -90,7 +90,7 @@
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">操作界面</th><td>Agent Interfaces</td><td>Agent 操作界面</td><td>选修章</td></tr>
 <tr><td>Code Sandbox</td><td>隔离程序执行环境</td><td>选修章</td></tr>
 <tr><td>Cold Start</td><td>启动延迟</td><td>选修章</td></tr>
-<tr><td>Reward Hacking</td><td>钻评分漏洞</td><td>C4／8</td></tr>
+<tr><td>Reward Hacking</td><td>钻评分漏洞</td><td>C4／选修</td></tr>
 </tbody>
 </table>
 

@@ -22,7 +22,7 @@ hide:
 
 <div class="aaz-start-actions" markdown="1">
 
-[<span class="aaz-glyph aaz-glyph--setup" aria-hidden="true"></span><span class="aaz-choice"><strong>A · 直接用 AI Agent</strong> <span class="aaz-choice-task">把一則訊息變成提醒，免寫程式。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](branches/for-everyday-users.md#-第一個練習把虛構訊息變成可核對的提醒){ .aaz-primary }
+[<span class="aaz-glyph aaz-glyph--setup" aria-hidden="true"></span><span class="aaz-choice"><strong>A · 直接用 AI Agent</strong> <span class="aaz-choice-task">把一則訊息變成提醒，免寫程式。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](branches/for-everyday-users.md#reminder-practice){ .aaz-primary }
 [<span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · 開發或寫程式</strong> <span class="aaz-choice-task">請 Coding agent 改一行，再還原。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](tracks/cli/A1-cli-intro.md){ .aaz-coding }
 [<span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>C · 自己建一套 Agentic Workflow</strong> <span class="aaz-choice-task">從 C1 開始，教它使用工具。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](stages/03-tool-use-and-hello-agent.md){ .aaz-build }
 
@@ -134,7 +134,7 @@ Stage 0–3 是共用基礎。想直接用助手就選 A，想改檔案或寫程
 
 **想讓助手改檔案？** [到 B1 修好買菜清單的說明檔](tracks/cli/A1-cli-intro.md)，試著改一行再還原。桌面程式、編輯器或終端機都可以。
 
-[路線 B · 用助手整理報價](CAPSTONE.md#track-a-project)　先通過共用基礎和 B1–B5 的自評。操作網頁是選修。
+[路線 B · 用助手整理報價](CAPSTONE.md#track-a-project)　先通過共用基礎、B1–B5 和 B、C 共用的自評。操作網頁是選修。
 
 </div>
 
@@ -142,13 +142,13 @@ Stage 0–3 是共用基礎。想直接用助手就選 A，想改檔案或寫程
 
 **想自己寫程式？** 先看[開發前準備](resources/first-python.md#developer-tools){ target="_self" }，再[用 Python 跑一次範例](resources/first-python.md#first-local-exercise){ target="_self" }。
 
-[路線 C · 做一個比價工具](CAPSTONE.md#track-b-project)　完成 Stage 0–3 和 C1–C4 就可以開始。進階設計和操作網頁是選修。
+[路線 C · 做一個比價工具](CAPSTONE.md#track-b-project)　完成 Stage 0–3、C1–C4 和 B、C 共用就可以開始。進階設計和操作網頁是選修。
 
 </div>
 
 </div>
 
-**結業專題選一條路線就好。**
+**結業專題選一個就好。**
 
 ## 常用學習資源
 
@@ -168,19 +168,19 @@ Stage 0–3 是共用基礎。想直接用助手就選 A，想改檔案或寫程
     <span class="aaz-glyph aaz-glyph--researcher" aria-hidden="true"></span>
     <span><strong>研究人員</strong> <span class="aaz-role-task">核對文獻回顧中的一句話</span></span>
   </a></li>
-<li><a href="branches/for-developer.md#-第一個練習完成一次可回復的小改">
+<li><a href="branches/for-developer.md#first-exercise">
     <span class="aaz-glyph aaz-glyph--developer" aria-hidden="true"></span>
     <span><strong>開發者</strong> <span class="aaz-role-task">改一句專案說明，比對前後差異</span></span>
   </a></li>
-<li><a href="branches/for-teacher.md#-第一個練習做一份可檢查的課堂活動草稿">
+<li><a href="branches/for-teacher.md#first-exercise">
     <span class="aaz-glyph aaz-glyph--teacher" aria-hidden="true"></span>
     <span><strong>教師</strong> <span class="aaz-role-task">設計 15 分鐘的影子實驗</span></span>
   </a></li>
-<li><a href="branches/for-knowledge-worker.md#-第一個練習把會議紀錄變成可核對的行動表">
+<li><a href="branches/for-knowledge-worker.md#first-exercise">
     <span class="aaz-glyph aaz-glyph--knowledge-worker" aria-hidden="true"></span>
     <span><strong>知識工作者</strong> <span class="aaz-role-task">把會議紀錄整理成待辦清單</span></span>
   </a></li>
-<li><a href="branches/for-everyday-users.md#-第一個練習把虛構訊息變成可核對的提醒">
+<li><a href="branches/for-everyday-users.md#reminder-practice">
     <span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span>
     <span><strong>日常使用者</strong> <span class="aaz-role-task">把一則訊息寫成提醒草稿</span></span>
   </a></li>

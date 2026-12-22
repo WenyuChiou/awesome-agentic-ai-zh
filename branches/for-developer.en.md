@@ -68,6 +68,7 @@ After this exercise, try answering four questions.
 **OpenCode／Pi do the work, OpenRouter routes requests, and Ollama runs local models.**
 
 <a id="code-review"></a>
+<a id="first-exercise"></a>
 ## 🛠 First exercise: make one small, reversible change
 
 Use a practice Git repository that already tracks `README.md`. Run `git status --short` in the project folder. If it lists any files, switch to a clean practice copy. Then paste this into your assistant.

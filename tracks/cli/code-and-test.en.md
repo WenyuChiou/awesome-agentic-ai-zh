@@ -23,7 +23,7 @@ At this stop, you ask an assistant to fix it. **You don’t need to know how to 
 <details markdown="1">
 <summary>How long does it take? Does it cost anything?</summary>
 
-About 40 minutes. The tests and Git run on your own computer for free. Only Exercises 3 and 4 use the assistant, and they count toward your plan’s usage.
+About 40 minutes. The tests and Git run on your own computer for free. Exercises 3 and 4 and the last step of Exercise 5 use the assistant, and they count toward your plan’s usage.
 
 </details>
 
@@ -183,7 +183,7 @@ Buy: tomato x 2
 Buy: egg x 3
 ```
 
-**Only eggs?** The fix may work for “egg” and nothing else. Go back to [Exercise 4](#fix-it) and fix it again.
+**Only eggs?** The fix may work for “egg” and nothing else. Undo your date change with `git restore shopping.py`, then go back to [Exercise 4](#fix-it).
 
 When you’re done, undo the change with `git restore shopping.py`. Run the program again, and only `Buy: egg x 3` is left. You went back to the “fixed” save point, so your earlier work is still there.
 

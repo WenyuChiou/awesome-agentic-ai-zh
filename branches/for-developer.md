@@ -71,6 +71,7 @@
 
 <a id="code-review"></a>
 
+<a id="first-exercise"></a>
 ## 🛠 第一個練習：完成一次可回復的小改
 
 找一個練習用的 Git 專案，確認 `README.md` 已經納入版本管理。在專案資料夾執行 `git status --short`。如果列出任何檔案，先換一份乾淨的練習專案。再把這段貼給助手。
