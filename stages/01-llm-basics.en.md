@@ -410,8 +410,8 @@ import anthropic
 # Anthropic public pricing (USD per 1M tokens) — recheck before running: https://www.anthropic.com/pricing
 PRICING = {
     "claude-haiku-5-5":   {"input": 0.10, "output":  0.50},
-    "claude-sonnet-5-5":  {"input": 2.00, "output": 10.00},
-    "claude-opus-5-5":    {"input": 4.00, "output": 20.00},
+    "claude-sonnet-5-6":  {"input": 2.00, "output": 10.00},
+    "claude-opus-5-6":    {"input": 4.00, "output": 20.00},
     "claude-fable-5-2":   {"input": 8.00, "output": 40.00},
 }
 
@@ -784,8 +784,8 @@ If an official source gives no reliable public number, the table says “Not pub
   <tbody data-field="models">
     <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Models</th><td>Fable 5.2 (<code>claude-fable-5-2</code>)</td></tr>
     <tr><td>Mythos 5.2 (<code>claude-mythos-5-2</code>)</td></tr>
-    <tr><td>Opus 5.5 (<code>claude-opus-5-5</code>)</td></tr>
-    <tr><td>Sonnet 5.5 (<code>claude-sonnet-5-5</code>)</td></tr>
+    <tr><td>Opus 5.6 (<code>claude-opus-5-6</code>)</td></tr>
+    <tr><td>Sonnet 5.6 (<code>claude-sonnet-5-6</code>)</td></tr>
     <tr><td>Haiku 5.5 (<code>claude-haiku-5-5</code>)</td></tr>
   </tbody>
   <tbody data-field="status">
@@ -801,10 +801,10 @@ If an official source gives no reliable public number, the table says “Not pub
     <tr><th scope="row">Good for</th><td>Long-form, coding, long-running agent workflows</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="row">Limits</th><td>Fable 5.2 requires 30-day data retention; zero data retention (ZDR) requires explicit Anthropic authorization. Do not change workspace privacy settings just to run an exercise. Mythos 5.2 is limited to vetted cybersecurity and life-science users; Sonnet 5.5 changes forced tool choice and temperature settings, so read the migration guide before upgrading existing code; cloud-partner prices differ</td></tr>
+    <tr><th scope="row">Limits</th><td>Opus 5.6 and Fable 5.2 require 30 days of data retention. Only organizations that qualify with Anthropic can use zero data retention (ZDR). Keep your workspace privacy settings unchanged for these exercises.<br />Mythos 5.2 is limited to vetted cybersecurity and life-science users.<br />When switching to Opus or Sonnet 5.6, remove <code>temperature</code>, <code>top_p</code> and <code>top_k</code>. Only <code>auto</code> and <code>none</code> are supported for <code>tool_choice</code>. Other cloud providers may charge different prices.</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">Official source</th><td><a href="https://www.anthropic.com/claude-fable-and-mythos-5-2">Fable / Mythos 5.2 release</a> · <a href="https://platform.claude.com/docs/en/models/fable-5-2/overview">Fable 5.2</a> · <a href="https://platform.claude.com/docs/en/models/mythos-5-2/overview">Mythos 5.2</a> · <a href="https://platform.claude.com/docs/en/models/fable-5-2/migration-guide">5.2 migration</a> · <a href="https://platform.claude.com/docs/en/models/overview">Claude model overview</a> · <a href="https://platform.claude.com/docs/en/models/opus-5-5/overview">Opus 5.5</a> · <a href="https://platform.claude.com/docs/en/models/sonnet-5-5/overview">Sonnet 5.5</a> · <a href="https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide">Migration guide</a> · <a href="https://platform.claude.com/docs/en/models/haiku-5-5/overview">Haiku 5.5</a> · <a href="https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide">Haiku 5.5 migration</a> · <a href="https://platform.claude.com/docs/en/about-claude/pricing">Claude API pricing</a></td></tr>
+    <tr><th scope="row">Official source</th><td><a href="https://www.anthropic.com/claude-fable-and-mythos-5-2">Fable / Mythos 5.2 release</a> · <a href="https://platform.claude.com/docs/en/models/fable-5-2/overview">Fable 5.2</a> · <a href="https://platform.claude.com/docs/en/models/mythos-5-2/overview">Mythos 5.2</a> · <a href="https://platform.claude.com/docs/en/models/fable-5-2/migration-guide">5.2 migration</a> · <a href="https://platform.claude.com/docs/en/models/overview">Claude model overview</a> · <a href="https://platform.claude.com/docs/en/models/opus-5-6/overview">Opus 5.6</a> · <a href="https://platform.claude.com/docs/en/models/sonnet-5-6/overview">Sonnet 5.6</a> · <a href="https://platform.claude.com/docs/en/models/opus-5-6/migration-guide">Opus 5.6 migration guide</a> · <a href="https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide">Sonnet 5.6 migration guide</a> · <a href="https://platform.claude.com/docs/en/models/haiku-5-5/overview">Haiku 5.5</a> · <a href="https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide">Haiku 5.5 migration</a> · <a href="https://platform.claude.com/docs/en/about-claude/pricing">Claude API pricing</a></td></tr>
   </tbody>
 </table>
 
@@ -812,7 +812,7 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 
 **Haiku 5.5 (released 2026-10-07)** suits classification, summarization, and narrowly scoped subagents; evaluate Sonnet/Opus for complex coding agents. Its fixed API ID is `claude-haiku-5-5`, without a date suffix or separate alias. Exercises 1 and 3 use 5.5; the temperature exercise and cross-stage examples retain a Haiku 4.5 compatibility baseline. With adaptive thinking enabled by default, select text by block `type`, preserve thinking blocks, and recount tokens; an ID-only swap is insufficient. See the [announcement](https://www.anthropic.com/claude-haiku-5-5) and [Haiku 5.5 migration guide](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide).
 
-<small>Checked · 2026-10-08 UTC · 2026-11-09 UTC</small>
+<small>Checked · Haiku · 2026-10-08 UTC · Fable / Mythos · 2026-11-09 UTC · Opus / Sonnet 5.6 · 2026-12-22 UTC</small>
 
 </details>
 

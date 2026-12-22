@@ -6,6 +6,10 @@ Format: `YYYY-MM-DD · category · 1-line summary (commit-sha)`.
 
 ---
 
+## 2026-12-22
+
+- **Claude Opus 5.6 與 Sonnet 5.6** · 三語 Stage 1 更新模型編號、費用試算和官方連結，補上 Opus 的資料保留條件。設定指南改用 Sonnet 5.6。七步教學保留原本的 Sonnet 5 範例，另說明升級後如何請模型使用工具。只更新這兩款模型的查核日期。
+
 ## 2026-12-21
 
 - **從章節練習讀開源專案** · 三語 Stage 1–8（含 7.5）補上每章可以對照的問題。從東京行程、台北氣溫到摘要核准，連到 Hugging Face、Google ADK、Microsoft 和 Playwright 的免費教材。更換八個低於收錄門檻的專案連結，保留評分欄，也清掉 Stage 4 範例和技能目錄裡的舊引用。Stage 7 重畫核准分支與評測圖，更新 Google 雲端助手說明。同步查核全站 267 個 GitHub 專案並更新清單。
