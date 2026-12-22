@@ -20,6 +20,30 @@ const cards = {
     ],
     note: "每週 5–8 小時，已含共用基礎",
   },
+  en: {
+    file: "social-preview.en.png", font: "Noto Sans CJK TC",
+    title: "AI Agent Learning Path", subtitle: "Three tracks, find your path", subtitleWidth: 372, weekSize: 33,
+    base: ["Start here", "Stages 0–3"],
+    shared: ["B + C", ["key", "Boundaries"], ["developer", "Harness"], ["workflow", "Loop"]],
+    routes: [
+      { name: "A", purpose: "Use an agent", weeks: "2 weeks", stops: [["prompt", "Hand over"], ["key", "Connect"], ["reading", "Make a Skill"], ["workflow", "Workflow"]] },
+      { name: "B", purpose: "Code with one", weeks: "8–10 wks", stops: [["knowledge-worker", "Files"], ["terminal", "Code"], ["reading", "Rules"], ["integrate", "Tools"], ["check", "Full flow"]] },
+      { name: "C", purpose: "Build your own", weeks: "16–22 wks", stops: [["tools", "Tool loop"], ["memory", "Memory, RAG"], ["branches", "Plan flow"], ["launch", "Go live"]] },
+    ],
+    note: "5–8 hours a week, Stages 0–3 included",
+  },
+  "zh-Hans": {
+    file: "social-preview.zh-Hans.png", font: "Noto Sans CJK SC",
+    title: "AI Agent 学习路径", subtitle: "三条路线，找到你的路",
+    base: ["共用基础", "Stage 0–3"],
+    shared: ["B、C 共用", ["key", "设边界"], ["developer", "调 Harness"], ["workflow", "跑 Loop"]],
+    routes: [
+      { name: "A", purpose: "直接用助手", weeks: "约 2 周", stops: [["prompt", "交代事情"], ["key", "连接权限"], ["reading", "做成 Skill"], ["workflow", "串成流程"]] },
+      { name: "B", purpose: "开发写程序", weeks: "8–10 周", stops: [["knowledge-worker", "改文件"], ["terminal", "改程序"], ["reading", "存规则"], ["integrate", "接工具"], ["check", "跑流程"]] },
+      { name: "C", purpose: "自己建流程", weeks: "16–22 周", stops: [["tools", "工具循环"], ["memory", "记忆与 RAG"], ["branches", "排流程"], ["launch", "上线"]] },
+    ],
+    note: "每周 5–8 小时，已含共用基础",
+  },
 };
 const styles = [
   { line: "#0668ff", ink: "#005cbf", paper: "#f4f9fe" },
@@ -41,8 +65,9 @@ function draw(card) {
   const first = 304, before = 600, last = 892, panel = 986, wide = 254, tall = 108;
 
   text(42, 96, card.title, 64, NAVY, 900, "start");
-  out.push(`<path d="M46 142H86" stroke="${styles[0].line}" stroke-width="3.6"/><path d="M382 142H422" stroke="${styles[2].line}" stroke-width="3.6"/>`);
-  text(234, 151, card.subtitle, 27, NAVY);
+  const words = card.subtitleWidth ?? 270, right = 99 + words + 13;
+  out.push(`<path data-rule="1" d="M46 142H86" stroke="${styles[0].line}" stroke-width="3.6"/><path data-rule="1" d="M${right} 142H${right + 40}" stroke="${styles[2].line}" stroke-width="3.6"/>`);
+  text(99 + words / 2, 151, card.subtitle, 27, NAVY);
   text(954, 82, "awesome-agentic-ai-zh", 25, NAVY, 700, "start");
   out.push(`<path transform="translate(902 54) scale(2.4)" d="${MARK}" fill="${NAVY}"/>`);
 
@@ -65,12 +90,12 @@ function draw(card) {
       text(x, y - half + 6, `${name}${index + 1}`, 17, "#fff");
       text(x, y + half + 27, label, 22, ink);
     });
-    out.push(`<rect x="${panel}" y="${y - tall / 2}" width="${wide}" height="${tall}" rx="18" fill="${paper}" stroke="${line}" stroke-width="2.8"/>`);
+    out.push(`<rect data-card="1" x="${panel}" y="${y - tall / 2}" width="${wide}" height="${tall}" rx="18" fill="${paper}" stroke="${line}" stroke-width="2.8"/>`);
     out.push(`<circle data-badge="1" cx="${panel + 33}" cy="${y - 23}" r="17" fill="${line}"/>`);
     text(panel + 33, y - 15.5, name, 22, "#fff", 900);
     text(panel + 60, y - 14, purpose, 25, NAVY, 700, "start");
     out.push(`<g transform="translate(${panel + 33} ${y + 24})" fill="none" stroke="${line}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><circle r="15"/><path d="M0 -8.5V1L6.5 5.5"/></g>`);
-    text(panel + 60, y + 38, weeks, 39, ink, 900, "start");
+    text(panel + 60, y + 38, weeks, card.weekSize ?? 39, ink, 900, "start");
   });
   for (const { x, y, r } of [base, bc])
     out.push(`<circle data-node="1" cx="${x}" cy="${y}" r="${r}" fill="#f9f9fd" stroke="${RING}" stroke-width="3.4"/>`);
@@ -99,6 +124,14 @@ function draw(card) {
         const words = [...document.querySelectorAll("text")].map(e => [e.textContent, box(e, .16)]);
         const pictures = [...document.querySelectorAll("image")].map(e => ["icon", box(e, 0)]);
         const found = words.flatMap(([a, p], i) => [...words.slice(i + 1), ...pictures].filter(([, q]) => hit(p, q)).map(([b]) => `${a} / ${b}`));
+        // Neighbouring words need a gap, and nothing may touch the rules or leave a card.
+        for (const [i, [a, p]] of words.entries()) for (const [b, q] of words.slice(i + 1))
+          if (p.y < q.b && q.y < p.b && Math.max(p.x - q.r, q.x - p.r) < 8) found.push(`${a} / ${b} too close`);
+        for (const e of document.querySelectorAll("[data-rule]")) for (const [a, p] of words) if (hit(p, box(e, 0))) found.push(`${a} / rule`);
+        for (const e of document.querySelectorAll("[data-card]")) {
+          const c = box(e, 0);
+          for (const [a, p] of words) if (hit(p, c) && (p.x < c.x + 8 || p.r > c.r - 8)) found.push(`${a} / card edge`);
+        }
         // Words and icons in a circle must stay inside it; the others must stay outside.
         for (const c of document.querySelectorAll("circle[data-node]")) {
           const [cx, cy, r] = ["cx", "cy", "r"].map(k => +c.getAttribute(k));
