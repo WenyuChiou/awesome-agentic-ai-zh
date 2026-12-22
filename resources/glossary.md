@@ -482,7 +482,7 @@
 
 ### CLI Agent
 
-**CLI Agent** 是依權限在終端機讀檔、改檔或執行指令的助手，例如 Claude Code、Codex、OpenCode、Pi 和 Aider。Gemini CLI 主打企業版 Code Assist，個人用戶可看 Antigravity CLI。
+**CLI Agent** 是依權限在終端機讀檔、改檔或執行指令的助手，例如 Claude Code、Codex、OpenCode、Pi 和 Aider。Gemini CLI 主打企業版 Code Assist，個人使用者可看 Antigravity CLI。
 
 ### BYO API Key（Bring Your Own）
 

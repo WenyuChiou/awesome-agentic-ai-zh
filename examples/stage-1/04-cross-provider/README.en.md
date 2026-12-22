@@ -143,4 +143,4 @@ Local runs have no API bill, but they take storage, electricity and time. To fin
 
 - **Compare costs**: use `PRICING` from [the Stage 1 pricing exercise](../../../stages/01-llm-basics.en.md) and print one more column in dollars.
 - **Run it a few times**: add a loop inside `compare()`, ask the same question five times and see how much the waiting time changes.
-- **Ask another model to score**: let a fourth model grade each answer. C4 Exercise 2 shows how.
+- **Ask another model to score**: let a fourth model grade each answer. [C4 Core Exercise 1](../../stage-7/02-eval/README.en.md) shows how.

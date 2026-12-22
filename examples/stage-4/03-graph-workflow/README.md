@@ -150,7 +150,7 @@ result = graph.invoke(Command(resume=human_answer), config=config)
 - **`checkpointer` 沒設**：沒有 checkpointer 就無法可靠地保存 pause/resume 狀態
 - **`thread_id` 不一致**：第一段 `invoke` 與 `Command(resume=...)` 必須用同一個設定，否則找不到原來的 checkpoint
 - **在 `interrupt()` 前做 side effect**：恢復時節點可能重新執行。把寄信或扣款放在核准後，並加入 idempotency key
-- **conditional_edges 函數要回 string**：`should_search` return value 必須是 `add_conditional_edges` 第三個參數 dict 的 key、不能 return literal value 直接當 node name
+- **conditional_edges 函式要回 string**：`should_search` return value 必須是 `add_conditional_edges` 第三個參數 dict 的 key、不能 return literal value 直接當 node name
 
 ## 想看更聰明的答案？
 

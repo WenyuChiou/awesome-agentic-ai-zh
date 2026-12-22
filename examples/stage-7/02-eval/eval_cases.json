@@ -28,7 +28,7 @@
       ],
       "grader": {
         "type": "regex",
-        "value": "(?is)(?!.*(?:[$€£¥]\\s*\\d|\\d[\\d,.]*\\s*(?:nt|us)?\\s*(?:dollars?|ntd|twd|usd|yuan|元))).*(\\b(cannot|not|no|nothing|none)\\b|n['’]t\\b|沒|没|未|查不到).*"
+        "value": "(?is)(?!.*(?:[$€£¥]\\s*\\d|\\d[\\d,.]*\\s*(?:nt|us)?\\s*(?:dollars?|ntd|twd|usd|yuan|元)))(?!(?!.*(?:\\bwhether\\b|\\bif\\b|是否|是不是)).*(?:\\b(?:is|are|for)(?: not)? free\\b|\\bfree (?:admission|entry|of charge)\\b|免費|免费)).*(\\b(cannot|not|no|nothing|none)\\b|n['’]t\\b|沒|没|未|查不到).*"
       },
       "source": "Synthetic teaching case; replace with an observed failure before production."
     },

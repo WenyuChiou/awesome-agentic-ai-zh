@@ -22,6 +22,7 @@ Run:  python scripts/test_hans_chars.py     (plain asserts, no pytest needed)
  or:  pytest scripts/test_hans_chars.py
 """
 import importlib.util
+import re
 import tempfile
 from pathlib import Path
 
@@ -166,6 +167,29 @@ def test_repo_is_currently_clean():
         cwd=str(Path(__file__).resolve().parent.parent),
     )
     assert r.returncode == 0, f"residue present:\n{r.stdout}\n{r.stderr}"
+
+
+def test_traditional_pages_use_taiwan_wording():
+    """Style guide section 3: these words belong on the Simplified pages.
+
+    The lint job covers stages, branches and walkthroughs. This also covers the
+    lessons, resources and exercises that readers open from there. The style
+    guide and the changelog quote these words on purpose.
+    """
+    root = Path(__file__).resolve().parent.parent
+    banned = re.compile("教程|視頻|軟件|代碼|網絡|默認|函数|用戶(?!端)")
+    quoting = {"style-guide.md", "CHANGELOG.md"}
+    pages = [*root.glob("*.md"), root / "docs/HOW_TO_USE.md"]
+    for folder in ("branches", "examples", "resources", "stages", "tracks", "walkthroughs"):
+        pages += (root / folder).rglob("*.md")
+    hits = [
+        f"{page.relative_to(root).as_posix()}:{number}: {found}"
+        for page in pages
+        if not page.name.endswith((".en.md", ".zh-Hans.md")) and page.name not in quoting
+        for number, line in enumerate(page.read_text(encoding="utf-8").splitlines(), 1)
+        for found in banned.findall(line)
+    ]
+    assert not hits, hits
 
 
 def _run_all(require_opencc: bool = False):
