@@ -270,7 +270,8 @@ def test_visible_mainline_keeps_reader_decisions_and_resources(locale: str, page
     opening = landing.split('class="aaz-map-foundation"', 1)[0]
     site_map = _section(landing, 'class="aaz-start"', 'class="aaz-role-links"')
     assert f"]({personal})" in app_track and f"]({personal})" in site_map
-    assert "Meta Muse" in opening and "Stage 0" in opening and workflow in site_map
+    assert "Stage 3" in opening
+    assert all(term in site_map for term in ("Stage 0", "Meta Muse", workflow))
     for copy in (visible, site_map):
         for target in ("expense-practice", "first-local-exercise", "developer-tools"):
             lesson = foundation if target == "expense-practice" else f"resources/first-python{suffix}.md"
@@ -320,14 +321,22 @@ def test_readme_and_site_explain_the_roadmap_and_link_to_learning_material(
     audience = {"zh-TW": "初學者", "zh-Hans": "初学者", "en": "beginner"}
     assert "ai agent" in subtitle.lower() and audience[locale] in subtitle.lower()
     assert "Meta Muse" not in subtitle and "Python" not in subtitle
-    # Let the reader understand the roadmap before choosing a route on either surface.
+    # The site says what the roadmap is, offers both routes and the map, and only
+    # then explains the term and lists resources. Each paragraph appears once.
     definition = _section(_without_details(_text(page)), _section_icon("model"), HEADINGS[locale][1])
-    opening = _without_details(landing).split('class="aaz-start-actions"', 1)[0]
-    assert opening.index(intro) < opening.index(LANDING_AGENT_HEADINGS[locale]) < opening.index("Stage 0")
-    assert f"](stages/00-foundations{suffix}.md)" in opening
+    site = _without_details(landing)
+    lead, resources = intro.split("\n\n")
+    heading = LANDING_AGENT_HEADINGS[locale]
+    order = [lead, 'class="aaz-start-actions"', 'class="aaz-map-foundation"',
+             'class="aaz-map-tracks"', heading, resources]
+    positions = [site.index(part) for part in order]
+    assert positions == sorted(positions)
+    explanation = _section(site, heading, "\n## ")
+    assert f"](stages/00-foundations{suffix}.md)" in explanation
     body = definition.split("\n", 1)[1].split("<a id=", 1)[0].strip().split("\n\n")
     assert len(body) == 2 and "**AI Agent**" in body[0]
-    assert all(paragraph in opening for paragraph in body)
+    assert all(paragraph in explanation for paragraph in body)
+    assert all(site.count(paragraph) == 1 for paragraph in (lead, resources, *body))
     assert "**" not in html
     assert not re.search(r"<(?:ul|ol|table|details|blockquote)\b", html)
     for paragraph, terms in zip(paragraphs, README_INTRO[locale], strict=True):
@@ -340,7 +349,7 @@ def test_readme_and_site_explain_the_roadmap_and_link_to_learning_material(
 def test_docs_landing_keeps_the_agent_definition_visible(locale: str, page: Path) -> None:
     visible = _without_details(_text(page))
     heading = LANDING_AGENT_HEADINGS[locale]
-    section = _section(visible, heading, 'class="aaz-start-actions"')
+    section = _section(visible, heading, "\n## ")
     assert "**AI Agent**" in section
     for copy in (section, _without_details(_text(PAGES[locale]))):
         assert all(marker in copy for marker in LANDING_AGENT_MARKERS[locale])
@@ -432,7 +441,10 @@ def test_cover_uses_the_same_course_and_role_icons_in_each_locale(page: Path) ->
         **{role: role for role in roles},
     }
     glyphs = re.findall(r'aaz-glyph--([\w-]+)" aria-hidden="true"', source)
-    assert len(glyphs) == 20  # 15 course nodes (two shared repeats) and five roles.
+    choices = source.split('class="aaz-start-actions"', 1)[1].split("</div>", 1)[0]
+    assert re.findall(r'aaz-glyph--([\w-]+)" aria-hidden="true"', choices) == ["setup", "tools"]
+    assert choices.count('class="aaz-choice-task"') == 2
+    assert len(glyphs) == 22  # Two route choices, 15 course nodes (two shared repeats) and five roles.
     # Stage 5 keeps the official product mark. Checklists and keys are lesson-only.
     assert set(glyphs) == (icon_ids - {"goal", "check", "key"}) | {"ecosystem"}
     assert "resources/ui/brands/claude.svg" in css

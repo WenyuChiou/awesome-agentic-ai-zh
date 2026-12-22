@@ -179,6 +179,17 @@ def test_english_model_labels_keep_short_equivalent_names() -> None:
             assert header and unescape(header[1]) == label
 
 
+def test_enhanced_palette_hides_material_label_even_after_radio_change() -> None:
+    css = (ROOT / "docs/stylesheets/extra.css").read_text(encoding="utf-8")
+    # Material uses .md-option:checked + label:not([hidden]) after a theme switch.
+    # Only the enhanced palette should suppress that fallback button.
+    assert re.search(
+        r"\.md-header \[data-aaz-palette\] \.md-option \+ label\.md-header__button\s*"
+        r"\{\s*display:\s*none;",
+        css,
+    )
+
+
 def test_layout_rules_do_not_shrink_or_hide_important_content() -> None:
     css = (ROOT / "docs/stylesheets/extra.css").read_text(encoding="utf-8")
     assert '.md-typeset .reader-resource-catalog' in css

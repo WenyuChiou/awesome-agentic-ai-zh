@@ -20,22 +20,11 @@ hide:
 
 每章先用通俗的话解释一个概念，再带你动手练习。你可以从使用现成的 **AI Agent** 开始，也可以一步步学会自己做。
 
-这里也整理了[**开源项目**](stages/04-agent-frameworks.zh-Hans.md#-精选-projects)和[**免费课程**](resources/courses.zh-Hans.md)，让你参考别人的做法，解决工作或生活中遇到的问题。
-
-<div class="aaz-definition-anchor"><a id="-先懂一件事ai-agent-是什么"></a></div>
-
-## 先懂一件事：AI Agent 是什么？
-
-**AI Agent**（AI 智能体）是能一步步帮你完成任务的 AI 助手。你说明目标，它会判断下一步，需要时会用工具。看过结果，再决定要继续、换个做法，还是停下来问你。
-
-下雨了，你想把逛公园改成参观博物馆。助手可以查哪几家开放、票价多少。即使有购票权限，也得先问你要不要买票。
-
-**第一次接触？** [从 Stage 0 认识 AI 智能体](stages/00-foundations.zh-Hans.md){ target="_self" }。想用 [Meta Muse](https://muse.ai/) 这类 App，选 A。想自己设计工作流程，选 B。
-
 <div class="aaz-start-actions" markdown="1">
 
-[A · 用现成的助手（不用写代码）](branches/for-everyday-users.zh-Hans.md#-第一个练习把虚构消息变成可核对的提醒){ .aaz-primary }
-[B · 自己做助手（Stage 3）](stages/03-tool-use-and-hello-agent.zh-Hans.md){ .aaz-build }
+[<span class="aaz-glyph aaz-glyph--setup" aria-hidden="true"></span><span class="aaz-choice"><strong>A · 用现成的助手</strong> <span class="aaz-choice-task">把一条消息变成提醒，不用写代码。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](branches/for-everyday-users.zh-Hans.md#-第一个练习把虚构消息变成可核对的提醒){ .aaz-primary }
+[<span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>B · 自己构建助手</strong> <span class="aaz-choice-task">从 Stage 3 开始，教它使用工具。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](stages/03-tool-use-and-hello-agent.zh-Hans.md){ .aaz-build }
+
 [看课程地图](#course-map)
 [安排学习计划](resources/study-plan.zh-Hans.md)
 
@@ -97,7 +86,25 @@ Stage 0–2 是共同基础。点 A 就能用 App 练习，想练习改文件，
 
 </div>
 
+[看完整插图](resources/diagrams/banner.zh-Hans.png)
+
+</div>
+
+<div class="aaz-definition-anchor"><a id="-先懂一件事ai-agent-是什么"></a></div>
+
+## 先懂一件事：AI Agent 是什么？
+
+**AI Agent**（AI 智能体）是能一步步帮你完成任务的 AI 助手。你说明目标，它会判断下一步，需要时会用工具。看过结果，再决定要继续、换个做法，还是停下来问你。
+
+下雨了，你想把逛公园改成参观博物馆。助手可以查哪几家开放、票价多少。即使有购票权限，也得先问你要不要买票。
+
+**第一次接触？** [从 Stage 0 认识 AI 智能体](stages/00-foundations.zh-Hans.md){ target="_self" }。想用 [Meta Muse](https://muse.ai/) 这类 App，选 A。想自己设计工作流程，选 B。
+
 [试试报销餐费](stages/00-foundations.zh-Hans.md#expense-practice){ target="_self" }　用三笔餐费，请助手分别算出花了多少、能报销多少。
+
+<div class="aaz-next-steps" markdown="1">
+
+<div class="aaz-next-a" markdown="1">
 
 **只用 App 也能完成路线 A。** 朋友说“星期五前交海报”，没说几点。先[核对提醒草稿](branches/for-everyday-users.zh-Hans.md#reminder-practice)，看时间有没有标成“待确认”，再确认消息还没发送。
 
@@ -105,17 +112,27 @@ Stage 0–2 是共同基础。点 A 就能用 App 练习，想练习改文件，
 
 想试着改一行再还原？[到 A1 用副本练习](tracks/cli/A1-cli-intro.zh-Hans.md)。桌面应用、编辑器或终端都可以。
 
-**想自己写代码？** 先看[开发前准备](resources/first-python.zh-Hans.md#developer-tools){ target="_self" }，再[用 Python 运行示例](resources/first-python.zh-Hans.md#first-local-exercise){ target="_self" }。
-
-**结业项目选一条路线就好。**
-
 [Track A · 用助手整理报价](CAPSTONE.zh-Hans.md#track-a-project)　用 App 做完提醒练习，就能开始。用终端则先通过共用基础、A1、A2、Stage 5 核心和 A3 的自评。Stage 8 选修。
+
+</div>
+
+<div class="aaz-next-b" markdown="1">
+
+**想自己写代码？** 先看[开发前准备](resources/first-python.zh-Hans.md#developer-tools){ target="_self" }，再[用 Python 运行示例](resources/first-python.zh-Hans.md#first-local-exercise){ target="_self" }。
 
 [Track B · 做一个比价工具](CAPSTONE.zh-Hans.md#track-b-project)　完成 Stage 0–8 主线就可以开始。Stage 7.5 选修。
 
-[看完整插图](resources/diagrams/banner.zh-Hans.png)
+</div>
 
 </div>
+
+**结业项目选一条路线就好。**
+
+## 常用学习资源
+
+这里也整理了[**开源项目**](stages/04-agent-frameworks.zh-Hans.md#-精选-projects)和[**免费课程**](resources/courses.zh-Hans.md)，让你参考别人的做法，解决工作或生活中遇到的问题。
+
+先看学习目标，跟着示例做一次。接着只改一个地方再试，看看结果有什么不同。遇到不懂的词，就查[核心术语](resources/glossary.zh-Hans.md)。
 
 <a id="role-exercises"></a>
 
@@ -220,12 +237,6 @@ Stage 0–2 是共同基础。点 A 就能用 App 练习，想练习改文件，
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 </ul>
-
-## 常用学习资源
-
-先看学习目标，跟着示例做一次。接着只改一个地方再试，看看结果有什么不同。
-
-查[核心术语](resources/glossary.zh-Hans.md)、看 [Stage 4 的开源项目](stages/04-agent-frameworks.zh-Hans.md#-精选-projects)，或从[免费课程](resources/courses.zh-Hans.md)挑一门跟着做。
 
 ## 认识这些 AI 工具与模型
 

@@ -2,119 +2,155 @@
    Loaded via mkdocs.yml `extra_css`. Material defaults stay intact;
    this refines brand color, the home hero, grid cards, and tables. */
 
-/* ---- Brand color (indigo) ---- */
-:root {
-  --md-primary-fg-color:        #4f46e5;
-  --md-primary-fg-color--light: #6366f1;
-  --md-primary-fg-color--dark:  #4338ca;
-  --md-accent-fg-color:         #4f46e5;
-}
-body[data-md-color-scheme="slate"] {
-  --md-default-fg-color: #f5f5f4;
-  --md-default-fg-color--light: #e0e3e9;
-  --md-typeset-a-color: #aebfff;
-  --md-accent-fg-color: #a5b4fc;
-}
+/* ---- One palette for the cover, the lessons and the navigation ----
+   Warm paper, green for Track A and links, clay for Track B.
+   The scheme and primary attributes together outrank Material's indigo. */
+body[data-md-color-scheme][data-md-color-primary] {
+  --aaz-paper: #faf6ec;
+  --aaz-card: #fffdf7;
+  --aaz-ink: #2f3a35;
+  --aaz-heading: #24382f;
+  --aaz-muted: #55605a;
+  --aaz-link: #2f6254;
+  --aaz-link-strong: #1f4a3e;
+  --aaz-line: #dadccd;
+  --aaz-rail: #84897a;
+  --aaz-track-a: #ebf3ec;
+  --aaz-track-a-edge: #c6dbcd;
+  --aaz-track-b: #faeee5;
+  --aaz-track-b-edge: #ebd0c3;
+  --aaz-track-b-ink: #8a4b3c;
+  --aaz-code: #f1ecdf;
 
-.md-content__inner h1 { font-weight: 750; }
-.md-content__inner > h2 { font-weight: 700; }
-.md-content__inner > h3 { font-weight: 650; }
+  --aaz-button: var(--aaz-link);
+  --aaz-button-ink: var(--aaz-card);
+  --aaz-nav-paper: var(--aaz-card);
+  --aaz-nav-border: var(--aaz-line);
+  --aaz-nav-ink: var(--aaz-ink);
+  --aaz-nav-active: var(--aaz-track-a);
+  --aaz-nav-accent: var(--aaz-link);
 
-[data-md-color-scheme="slate"] .md-content__inner :is(h1, h2, h3, h4) {
-  color: #fff;
-}
-
-/* ---- Learning-map pilot: homepage and the Stage 0 entry ---- */
-.md-typeset:has(> .aaz-stage-start) {
-  --aaz-paper: #faf7ef;
-  --aaz-card: #fffcf6;
-  --aaz-ink: #172641;
-  --aaz-muted: #405269;
-  --aaz-link: #2353a5;
-  --aaz-button: #2353a5;
-  --aaz-button-ink: #fff;
-  --aaz-line: #d6dce3;
-}
-
-[data-md-color-scheme="slate"] .md-typeset:has(> .aaz-stage-start) {
-  --aaz-paper: #182232;
-  --aaz-card: #222f42;
-  --aaz-ink: #e7edf8;
-  --aaz-muted: #bdc9dc;
-  --aaz-link: #afc7ff;
-  --aaz-button: #afc7ff;
-  --aaz-button-ink: #182232;
-  --aaz-line: #53647c;
-}
-
-/* Warm paper and quiet pigments for the cover and the study planner. */
-.md-typeset > :is(.aaz-landing, .study-guide) {
-  --aaz-paper: #eee8dc;
-  --aaz-card: #fffcf5;
-  --aaz-ink: #303a36;
-  --aaz-muted: #545b53;
-  --aaz-link: #40584f;
-  --aaz-button: #465c52;
-  --aaz-button-ink: #fffaf0;
-  --aaz-line: #cbc4b6;
-  --aaz-rail: #8b8c76;
-  --aaz-track-a: #e9eee6;
-  --aaz-track-a-edge: #7a927c;
-  --aaz-track-b: #f0e9e1;
-  --aaz-track-b-edge: #a58473;
-  --aaz-track-b-ink: #6a5146;
-  --aaz-shared: #eae6ec;
-  --aaz-shared-ink: #5c5065;
+  --md-default-bg-color: var(--aaz-paper);
+  --md-default-fg-color: var(--aaz-ink);
+  --md-default-fg-color--light: var(--aaz-muted);
+  --md-default-fg-color--lighter: color-mix(in srgb, var(--aaz-ink) 45%, transparent);
+  --md-default-fg-color--lightest: color-mix(in srgb, var(--aaz-ink) 14%, transparent);
+  --md-primary-fg-color: var(--aaz-link);
+  --md-primary-fg-color--light: var(--aaz-link);
+  --md-primary-fg-color--dark: var(--aaz-link-strong);
+  --md-primary-bg-color: var(--aaz-card);
+  --md-accent-fg-color: var(--aaz-link-strong);
+  --md-accent-fg-color--transparent: color-mix(in srgb, var(--aaz-link) 12%, transparent);
+  --md-accent-bg-color: var(--aaz-card);
+  --md-code-bg-color: var(--aaz-code);
+  --md-code-bg-color--light: color-mix(in srgb, var(--aaz-code) 70%, transparent);
+  --md-code-bg-color--lighter: color-mix(in srgb, var(--aaz-code) 30%, transparent);
+  --md-typeset-color: var(--aaz-ink);
+  --md-typeset-a-color: var(--aaz-link);
+  --md-typeset-table-color: var(--aaz-line);
+  --md-typeset-table-color--light: color-mix(in srgb, var(--aaz-track-a) 45%, transparent);
+  --md-admonition-bg-color: var(--aaz-card);
+  --md-admonition-fg-color: var(--aaz-ink);
+  --md-footer-bg-color: var(--aaz-code);
+  --md-footer-bg-color--dark: transparent;
+  --md-footer-fg-color: var(--aaz-ink);
+  --md-footer-fg-color--light: var(--aaz-muted);
+  --md-footer-fg-color--lighter: var(--aaz-muted);
 }
 
-[data-md-color-scheme="slate"] .md-typeset > :is(.aaz-landing, .study-guide) {
-  --aaz-paper: #272d29;
-  --aaz-card: #303632;
-  --aaz-ink: #ede9de;
-  --aaz-muted: #c9c7bc;
-  --aaz-link: #c4d3c6;
-  --aaz-button: #c9d5c7;
-  --aaz-button-ink: #27342d;
-  --aaz-line: #656b60;
-  --aaz-rail: #a4a893;
-  --aaz-track-a: #333e36;
-  --aaz-track-a-edge: #9db19a;
-  --aaz-track-b: #403732;
-  --aaz-track-b-edge: #bf9b86;
-  --aaz-track-b-ink: #e1c4b2;
-  --aaz-shared: #3f3846;
-  --aaz-shared-ink: #e1d6e6;
+/* Material prints both schemes on white, so the dark pigments are screen-only. */
+@media screen {
+  body[data-md-color-scheme="slate"][data-md-color-primary] {
+    --aaz-paper: #1e2421;
+    --aaz-card: #28302c;
+    --aaz-ink: #e6e1d5;
+    --aaz-heading: #f6f2e8;
+    --aaz-muted: #b9beb2;
+    --aaz-link: #9cc9b5;
+    --aaz-link-strong: #bfe0d0;
+    --aaz-line: #3d4a43;
+    --aaz-rail: #87958b;
+    --aaz-track-a: #263d36;
+    --aaz-track-a-edge: #3f6156;
+    --aaz-track-b: #3b2e2a;
+    --aaz-track-b-edge: #664b42;
+    --aaz-track-b-ink: #e0a898;
+    --aaz-button-ink: #1e2421;
+    --aaz-code: #2b342f;
+    --md-primary-bg-color: #1e2421;
+    --md-accent-bg-color: #1e2421;
+  }
 }
 
+/* ---- Reading measure and heading order ---- */
+.md-content__inner.md-typeset {
+  font-size: .8rem;
+  line-height: 1.75;
+}
+@media (min-width: 60em) {
+  .md-content__inner.md-typeset {
+    font-size: .85rem;
+    line-height: 1.8;
+  }
+}
+/* Full-width tables and figures stay wide. Only running text is measured. */
+.md-typeset.md-content__inner > :is(p:not([align], :has(> img:not(.course-symbol))), ul, ol, blockquote) {
+  max-inline-size: 44em;
+}
+
+.md-content__inner :is(h1, h2, h3, h4) {
+  color: var(--aaz-heading);
+  letter-spacing: 0;
+}
+.md-content__inner h1 {
+  font-size: clamp(1.4rem, 1.15rem + 1.2vw, 1.8rem);
+  font-weight: 750;
+  line-height: 1.3;
+  margin-block-end: 1.1rem;
+  text-wrap: balance;
+}
+.md-content__inner h2 {
+  font-size: clamp(1.1rem, 1rem + .5vw, 1.3rem);
+  font-weight: 700;
+  line-height: 1.4;
+  margin-block: clamp(2rem, 1.6rem + 1.6vw, 2.8rem) .8rem;
+}
+.md-content__inner h3 {
+  font-size: clamp(.95rem, .9rem + .25vw, 1.05rem);
+  font-weight: 650;
+  line-height: 1.45;
+  margin-block: 1.8rem .6rem;
+}
+
+/* Links in running text are recognizable without relying on color.
+   Navigation cards and image links keep their own treatment. */
+.md-content__inner :where(p, li) :where(a:not([class], :has(> img, > picture, > span))) {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .22em;
+}
+.md-content__inner :where(p, li) :where(a:not([class])):hover { text-decoration-color: currentColor; }
+.md-typeset .md-content__button { color: var(--aaz-link); }
+
+.md-typeset.md-content__inner blockquote {
+  background: var(--aaz-nav-active);
+  border-inline-start: 3px solid var(--aaz-track-a-edge);
+  border-radius: 0 .4rem .4rem 0;
+  color: var(--aaz-ink);
+  padding: .7rem .9rem;
+}
+.md-typeset blockquote > :first-child { margin-block-start: 0; }
+.md-typeset blockquote > :last-child { margin-block-end: 0; }
+
+/* ---- Navigation: page tabs, chapter list, headings on this page ---- */
 body :is(.md-header, .md-tabs) {
-  --md-primary-fg-color: #f1ede3;
-  --md-primary-fg-color--dark: #e6e1d5;
-  --md-primary-bg-color: #303a36;
-  --md-primary-bg-color--light: #51594f;
+  --md-primary-fg-color: var(--aaz-card);
+  --md-primary-fg-color--dark: var(--aaz-nav-active);
+  --md-primary-bg-color: var(--aaz-ink);
+  --md-primary-bg-color--light: var(--aaz-muted);
 }
-
-body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
-  --md-primary-fg-color: #292f2b;
-  --md-primary-fg-color--dark: #353c35;
-  --md-primary-bg-color: #ede9de;
-  --md-primary-bg-color--light: #c9c7bc;
-}
-
-/* Give the current section and chapter a visible place in the navigation. */
-:root {
-  --aaz-nav-paper: #f7f4ec;
-  --aaz-nav-border: #d8d2c4;
-  --aaz-nav-ink: #3c4841;
-  --aaz-nav-active: #e7ece3;
-  --aaz-nav-accent: #647e69;
-}
-[data-md-color-scheme="slate"] {
-  --aaz-nav-paper: #262d29;
-  --aaz-nav-border: #4a554d;
-  --aaz-nav-ink: #edece2;
-  --aaz-nav-active: #3a483f;
-  --aaz-nav-accent: #a1bba5;
-}
+.md-tabs { border-block-end: 1px solid var(--aaz-line); }
 
 .md-tabs .md-tabs__link {
   align-items: center;
@@ -124,19 +160,18 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
   opacity: 1;
   padding-inline: .32rem;
 }
+.md-tabs .md-tabs__link:hover { border-block-end-color: var(--aaz-track-a-edge); }
 .md-tabs .md-tabs__item--active .md-tabs__link {
-  background: var(--aaz-nav-active);
   border-block-end-color: var(--aaz-nav-accent);
-  border-radius: .26rem .26rem 0 0;
-  color: var(--aaz-nav-ink);
+  color: var(--aaz-link);
   font-weight: 650;
 }
 
 .md-sidebar--primary .md-nav--primary .md-nav__link--active {
   background: var(--aaz-nav-active);
-  border-inline-start: 2px solid var(--aaz-nav-accent);
-  border-radius: .32rem;
-  color: var(--aaz-nav-ink);
+  border-inline-start: 3px solid var(--aaz-nav-accent);
+  border-radius: 0 .32rem .32rem 0;
+  color: var(--aaz-link);
   font-weight: 650;
 }
 .md-sidebar--primary .md-nav--primary .md-nav__link:focus-visible {
@@ -179,7 +214,9 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
 }
 
 @media (max-width: 76.234375em) {
+  .md-header { border-block-end: 1px solid var(--aaz-line); }
   .md-sidebar--primary .md-nav__title,
+  .md-sidebar--primary .md-nav--primary .md-nav__title[for="__drawer"],
   .md-sidebar--primary .md-nav__source {
     background: var(--aaz-nav-paper);
     color: var(--aaz-nav-ink);
@@ -195,20 +232,50 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
   margin-block-end: .45rem;
   padding-block-end: .45rem;
 }
-.md-sidebar--secondary .md-nav--secondary > .md-nav__list > .md-nav__item > .md-nav__link {
-  font-weight: 680;
+.md-sidebar--secondary .md-nav__link {
+  border-inline-start: 2px solid transparent;
+  color: var(--aaz-muted);
+  line-height: 1.5;
+  margin-block-start: .3rem;
+  padding: .12rem .3rem .12rem .45rem;
 }
+.md-sidebar--secondary .md-nav__link:is(:hover, :focus-visible) { color: var(--aaz-link); }
 .md-sidebar--secondary .md-nav__item > .md-nav {
   border-inline-start: 1px solid var(--aaz-nav-border);
-  margin-inline-start: .2rem;
-  padding-inline-start: .4rem;
+  margin-inline-start: .45rem;
+  padding-inline-start: .3rem;
 }
-.md-sidebar--secondary .md-nav__link--active {
-  background: var(--aaz-nav-active);
-  border-radius: .25rem;
-  color: var(--aaz-nav-ink);
-  padding: .2rem .3rem;
+/* A subsection keeps its parent heading in view of the reader. */
+.md-sidebar--secondary .md-nav__item:has(> .md-nav .md-nav__link--active) > .md-nav__link {
+  color: var(--aaz-ink);
+  font-weight: 600;
 }
+.md-sidebar--secondary .md-nav__item .md-nav__link--active {
+  border-inline-start-color: var(--aaz-nav-accent);
+  color: var(--aaz-link);
+  font-weight: 650;
+}
+
+/* The previous and next lesson read as two places to continue. */
+.md-footer { border-block-start: 1px solid var(--aaz-line); }
+.md-footer__inner { gap: .6rem; padding-block: .8rem; }
+.md-footer .md-footer__link {
+  align-items: center;
+  background: var(--aaz-card);
+  border: 1px solid var(--aaz-line);
+  border-radius: .5rem;
+  inline-size: auto;
+  margin-block: 0;
+  min-block-size: 3rem;
+  padding: .3rem .4rem;
+}
+.md-footer .md-footer__link:is(:hover, :focus-visible) {
+  border-color: var(--aaz-link);
+  color: var(--aaz-link);
+  opacity: 1;
+}
+.md-footer__title { margin-block-end: 0; white-space: normal; }
+.md-footer__direction { color: var(--aaz-muted); opacity: 1; }
 
 .md-typeset .aaz-quick-guide {
   background: var(--aaz-nav-paper);
@@ -232,9 +299,6 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
   min-block-size: 44px;
   padding-inline: .48rem;
 }
-
-.md-main:has(.aaz-landing) { background-color: #f8f4eb; }
-[data-md-color-scheme="slate"] .md-main:has(.aaz-landing) { background-color: #222722; }
 
 .md-typeset .aaz-glyph {
   --aaz-glyph-size: clamp(1.45rem, 3.8vw, 2.2rem);
@@ -288,8 +352,17 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
   display: none;
 }
 
-[data-md-color-scheme="slate"] :is(.aaz-glyph, img.course-symbol) {
-  filter: drop-shadow(0 0 1px #fff9);
+/* The drawings have dark outlines. A scrap of light paper keeps them legible. */
+@media screen {
+  [data-md-color-scheme="slate"] .md-typeset :is(.aaz-glyph, img.course-symbol) {
+    background-color: #f8f1e1;
+    background-size: 88%;
+    border-radius: 24%;
+  }
+  [data-md-color-scheme="slate"] .md-typeset img.course-symbol {
+    box-sizing: border-box;
+    padding: .1em;
+  }
 }
 
 .md-typeset h1:has(> .aaz-title-glyph) {
@@ -312,6 +385,36 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
   inset-block-start: .04em;
   inset-inline-start: 0;
   position: absolute;
+}
+
+.md-typeset h1 > .aaz-chapter-number {
+  display: block;
+  color: var(--aaz-link);
+  font-size: .75rem;
+  font-weight: 700;
+  line-height: 1.5;
+  margin-block-end: .12rem;
+}
+
+.md-typeset h1 > .aaz-chapter-subtitle {
+  color: var(--aaz-muted);
+  font-size: .58em;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+/* Let the permalink sit beside the subtitle instead of on a line by itself. */
+.aaz-chapter-subtitle::before {
+  content: "";
+  display: block;
+  margin-block-start: .16rem;
+}
+
+.md-typeset h1:has(.aaz-chapter-subtitle) .headerlink { font-size: .55em; }
+.md-typeset h1:has(.aaz-chapter-number) > .aaz-title-glyph { inset-block-start: 1.1rem; }
+@media (max-width: 30em) {
+  .md-typeset h1:has(.aaz-chapter-number) { font-size: 1.2rem; }
+  .md-typeset h1 > .aaz-chapter-subtitle { font-size: .8rem; }
 }
 
 /* Give the Skills chapter a recognizable cover within the reader layout. */
@@ -376,6 +479,7 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
   white-space: nowrap;
 }
 
+.aaz-title-separator,
 .aaz-stage-cover__sr-only {
   block-size: 1px;
   clip-path: inset(50%);
@@ -515,82 +619,56 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
   max-inline-size: 58rem;
 }
 
-/* The cover map is one flow: shared start, two routes, then the chapter index. */
+/* The cover reads in one line: what this is, which route, the map, then the terms. */
 .md-typeset .aaz-start {
-  isolation: isolate;
-  padding-block: clamp(1.1rem, 3vw, 2.35rem) clamp(.8rem, 2vw, 1.5rem);
-  position: relative;
-}
-
-.md-typeset .aaz-start::before {
-  background: var(--aaz-paper);
   border-block-end: 1px solid var(--aaz-line);
-  /* Carry the cover color into both gutters without widening the reading column. */
-  box-shadow: 0 0 0 100vmax var(--aaz-paper);
-  clip-path: inset(0 -100vmax);
-  content: "";
-  inset: 0;
-  position: absolute;
-  z-index: -1;
+  padding-block: clamp(.7rem, 2.6vw, 2rem) clamp(.8rem, 2vw, 1.2rem);
 }
 
 .md-typeset .aaz-intro h1 {
-  color: var(--aaz-ink);
-  font-size: clamp(1.55rem, 1.06rem + 2.1vw, 3.15rem);
-  font-weight: 750;
-  letter-spacing: -.025em;
-  line-height: 1.12;
+  font-size: clamp(1.4rem, 1.1rem + 2vw, 2rem);
+  line-height: 1.25;
   margin: 0;
-  text-wrap: balance;
   word-break: keep-all;
 }
 
+/* A quiet signature above the title, still a full-size link to the repository. */
 .md-typeset .aaz-intro .aaz-project {
   align-items: center;
-  background: var(--aaz-card);
-  border: 1px solid var(--aaz-rail);
-  border-radius: .4rem;
-  color: var(--aaz-link);
+  color: var(--aaz-muted);
   display: inline-flex;
-  font-size: .75rem;
-  font-weight: 750;
-  gap: .4rem;
-  inline-size: fit-content;
+  font-size: .7rem;
+  font-weight: 600;
+  gap: .35rem;
   line-height: 1.2;
-  margin-block-end: .4rem;
   min-block-size: 44px;
-  padding-inline: .28rem .64rem;
 }
 
 .md-typeset .aaz-project-id > p { margin: 0; }
-.md-typeset .aaz-project:hover { text-decoration: underline; }
+.md-typeset .aaz-project:hover { color: var(--aaz-link); text-decoration: underline; }
 
 /* The wordless project mark is site branding shared across all locales. */
 .md-typeset .aaz-project::before {
   background: url("../../resources/ui/learning-map-mark.webp") center / contain no-repeat;
-  block-size: 2.25rem;
+  block-size: 1.3rem;
   content: "";
   flex: none;
-  inline-size: 2.25rem;
+  inline-size: 1.3rem;
 }
 
 .md-typeset .aaz-intro > p {
-  color: var(--aaz-muted);
-  font-size: clamp(.8rem, .75rem + .3vw, 1rem);
-  line-height: 1.5;
-  margin: .35rem 0;
-  text-wrap: balance;
+  line-height: 1.8;
+  margin: .6rem 0 .9rem;
+  max-inline-size: 32em;
+  text-wrap: pretty;
 }
 
 .md-typeset .aaz-start #course-map { display: block; scroll-margin-top: 4rem; }
 .md-typeset .aaz-definition-anchor > a { display: block; scroll-margin-top: 4rem; }
 
-.md-typeset .aaz-start :is(h2, h3) {
-  color: var(--aaz-ink);
-  font-size: clamp(1rem, .94rem + .3vw, 1.2rem);
-  font-weight: 700;
-  letter-spacing: 0;
-  margin: .65rem 0 .25rem;
+.md-typeset .aaz-start h2 {
+  font-size: clamp(1.05rem, .95rem + .4vw, 1.2rem);
+  margin: clamp(1.4rem, 3vw, 1.9rem) 0 .3rem;
 }
 
 .md-typeset .aaz-start h3 {
@@ -602,30 +680,32 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
 .md-typeset .aaz-map-lane {
   background: var(--aaz-card);
   border: 1px solid var(--aaz-line);
-  border-radius: .45rem;
+  border-radius: .7rem;
   min-inline-size: 0;
-  padding: .3rem .42rem;
+  padding: .6rem;
 }
+.md-typeset .aaz-map-foundation { margin-block-start: .8rem; }
 
 .md-typeset .aaz-map-tracks {
   display: grid;
-  gap: .4rem;
-  padding-block-start: .65rem;
+  gap: .6rem;
+  padding-block-start: 1rem;
 }
 
 .md-typeset .aaz-map-tracks h2 {
+  font-size: clamp(1rem, .94rem + .3vw, 1.1rem);
   grid-column: 1 / -1;
   margin: 0;
 }
 
-.md-typeset .aaz-map-lane-a {
+.md-typeset :is(.aaz-map-lane-a, .aaz-next-a) {
   background: var(--aaz-track-a);
-  border-block-start: 2px solid var(--aaz-track-a-edge);
+  border-color: var(--aaz-track-a-edge);
 }
 
-.md-typeset .aaz-map-lane-b {
+.md-typeset :is(.aaz-map-lane-b, .aaz-next-b) {
   background: var(--aaz-track-b);
-  border-block-start: 2px solid var(--aaz-track-b-edge);
+  border-color: var(--aaz-track-b-edge);
 }
 
 .md-typeset .aaz-map-track {
@@ -635,9 +715,12 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
   gap: .4rem;
   grid-template-columns: auto 1fr auto;
   line-height: 1.2;
+  margin-block-end: .3rem;
   min-block-size: 44px;
 }
 
+.md-typeset .aaz-map-track strong { color: var(--aaz-link); font-size: .9rem; }
+.md-typeset .aaz-map-lane-b .aaz-map-track strong { color: var(--aaz-track-b-ink); }
 .md-typeset .aaz-map-track:hover strong { text-decoration: underline; }
 
 .aaz-map-letter {
@@ -667,7 +750,7 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
 }
 
 /* Wrap the longest route evenly when seven touch targets cannot fit. */
-@media (width < 390px) {
+@media (width < 420px) {
   .md-typeset .aaz-start .aaz-map-lane-b .aaz-map-stops {
     grid-auto-flow: row;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -677,30 +760,45 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
 .md-typeset .aaz-map-stops a {
   align-items: center;
   background: var(--aaz-card);
-  border: 1px solid var(--aaz-line);
-  border-radius: .3rem;
+  border: 1px solid transparent;
+  border-radius: .45rem;
   color: var(--aaz-ink);
   display: inline-flex;
   flex: 1;
   flex-direction: column;
-  font-size: .75rem;
+  font-size: .72rem;
   font-weight: 650;
-  gap: .1rem;
+  gap: .15rem;
   justify-content: center;
   line-height: 1.2;
-  min-block-size: 58px;
+  min-block-size: 64px;
   min-inline-size: 44px;
-  padding: .2rem .1rem;
+  padding: .3rem .1rem;
   text-align: center;
 }
 
+/* The three shared chapters sit in a row on one sheet, or in a list on phones. */
 .md-typeset .aaz-map-foundation .aaz-map-stops a {
+  flex-direction: row;
+  font-size: .8rem;
+  gap: .6rem;
   overflow-wrap: normal;
+  text-align: start;
   word-break: keep-all;
 }
+.md-typeset .aaz-map-foundation .aaz-map-stops li + li { border-inline-start: 1px solid var(--aaz-line); }
+.md-typeset .aaz-map-foundation .aaz-glyph { --aaz-glyph-size: clamp(1.9rem, 4vw, 2.3rem); }
 
-.md-typeset .aaz-map-stops a > span:last-child {
-  font-size: .72rem;
+@media (max-width: 36rem) {
+  .md-typeset .aaz-start .aaz-map-foundation .aaz-map-stops {
+    gap: 0;
+    grid-auto-flow: row;
+  }
+  .md-typeset .aaz-map-foundation .aaz-map-stops a { justify-content: start; }
+  .md-typeset .aaz-map-foundation .aaz-map-stops li + li {
+    border-block-start: 1px solid var(--aaz-line);
+    border-inline-start: 0;
+  }
 }
 
 .md-typeset .aaz-map-stops a:hover {
@@ -708,12 +806,8 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
   text-decoration: underline;
 }
 
-.md-typeset .aaz-map-stops .aaz-map-shared {
-  background: var(--aaz-shared);
-  color: var(--aaz-shared-ink);
-}
-
-.md-typeset .aaz-map-stops .aaz-map-reading { border-style: dashed; }
+/* A dashed edge marks the optional stops on each track. */
+.md-typeset .aaz-map-stops .aaz-map-reading { border: 1px dashed var(--aaz-rail); }
 
 /* Trace the common steps once, then both alternatives in parallel.
    Only the illustrations move. Text and touch targets stay in place. */
@@ -749,29 +843,39 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
 
 .md-typeset .aaz-start > p {
   color: var(--aaz-muted);
-  font-size: .75rem;
-  line-height: 1.55;
+  font-size: .8rem;
+  line-height: 1.65;
   margin: .45rem 0 0;
 }
 
-@media (min-width: 43rem) {
+/* Title and purpose on the left, both routes on the right. */
+@media (min-width: 48rem) {
   .md-typeset .aaz-intro {
+    column-gap: clamp(1.4rem, 5vw, 3.5rem);
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(15rem, 32%);
-    column-gap: 1rem;
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 42%);
+    grid-template-rows: auto auto auto 1fr;
   }
 
   .md-typeset .aaz-intro > :is(h1, p, .aaz-project-id) { grid-column: 1; }
 
-  .md-typeset .aaz-intro .aaz-start-actions {
+  /* Let the two routes and the two smaller links take separate places. */
+  .md-typeset .aaz-intro .aaz-start-actions { display: contents; }
+  .md-typeset .aaz-intro .aaz-start-actions > p:first-child {
     align-self: center;
-    grid-area: 2 / 2 / 6 / 3;
+    grid-area: 1 / 2 / 5 / 3;
+    margin-block: 1.4rem 0;
+  }
+  .md-typeset .aaz-intro .aaz-start-actions > p + p {
+    align-self: start;
+    grid-area: 4 / 1;
+    margin: 0;
   }
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 52rem) {
   .md-typeset .aaz-map-tracks {
-    --aaz-branch-gap: .55rem;
+    --aaz-branch-gap: .7rem;
     gap: var(--aaz-branch-gap) .75rem;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     padding-block-start: var(--aaz-branch-gap);
@@ -805,6 +909,11 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
   }
 }
 
+/* Seven stops need the wider card before the sheet can take a full margin. */
+@media (min-width: 62rem) {
+  .md-typeset :is(.aaz-map-foundation, .aaz-map-lane) { padding: .7rem .9rem .8rem; }
+}
+
 .md-typeset .aaz-start-actions p {
   align-items: center;
   display: flex;
@@ -832,26 +941,24 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
   text-decoration: none;
 }
 
-/* Keep the two home page choices aligned with their routes on the map. */
-.md-typeset .aaz-intro .aaz-start-actions p {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+/* The two home page choices use the colors of their routes on the map. */
+.md-typeset .aaz-intro .aaz-start-actions > p:first-child {
   align-items: stretch;
-}
-
-.md-typeset .aaz-intro .aaz-start-actions a {
-  justify-content: center;
-  text-align: center;
+  display: grid;
+  gap: .6rem;
 }
 
 .md-typeset .aaz-intro .aaz-start-actions :is(.aaz-primary, .aaz-build) {
-  grid-column: 1 / -1;
   background: var(--aaz-track-a);
   border: 1px solid var(--aaz-track-a-edge);
-  border-radius: .35rem;
-  color: var(--aaz-ink);
-  font-weight: 700;
-  padding: .25rem .45rem;
+  border-radius: .5rem;
+  color: var(--aaz-link);
+  column-gap: clamp(.6rem, 2vw, 1rem);
+  display: grid;
+  font-weight: 400;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  min-block-size: 4.2rem;
+  padding: .7rem clamp(.7rem, 2vw, 1.1rem);
   text-decoration: none;
 }
 
@@ -860,12 +967,75 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
   border-color: var(--aaz-track-b-edge);
   color: var(--aaz-track-b-ink);
 }
+.md-typeset .aaz-intro .aaz-start-actions :is(.aaz-primary, .aaz-build):hover {
+  border-color: currentColor;
+  text-decoration: none;
+}
+.md-typeset .aaz-start-actions a:hover .aaz-choice > strong { text-decoration: underline; text-underline-offset: .2em; }
+.md-typeset .aaz-start-actions .aaz-glyph { --aaz-glyph-size: clamp(2rem, 4.5vw, 2.4rem); }
 
-.md-typeset .aaz-intro > p a strong {
-  white-space: nowrap;
+.md-typeset .aaz-choice > strong {
+  display: block;
+  font-size: .95rem;
+  line-height: 1.4;
+}
+.md-typeset .aaz-choice-task {
+  color: var(--aaz-ink);
+  display: block;
+  font-size: .75rem;
+  line-height: 1.55;
+  margin-block-start: .15rem;
+  text-wrap: pretty;
+}
+.md-typeset .aaz-start-actions .aaz-map-arrow {
+  color: inherit;
+  font-size: 1.1rem;
+  transition: transform .18s ease-out;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .md-typeset .aaz-start-actions a:hover .aaz-map-arrow { transform: translateX(3px); }
 }
 
-.md-typeset .aaz-intro .aaz-start-actions :is(.aaz-primary, .aaz-build):hover,
+.md-typeset .aaz-intro .aaz-start-actions > p + p {
+  gap: 0 1.4rem;
+  margin-block-start: .3rem;
+}
+.md-typeset .aaz-intro .aaz-start-actions > p + p a {
+  font-size: .75rem;
+  font-weight: 600;
+  gap: .4rem;
+  text-decoration: none;
+}
+.md-typeset .aaz-intro .aaz-start-actions > p + p a:hover { text-decoration: underline; }
+.md-typeset .aaz-intro .aaz-start-actions > p + p a::after { content: "→" / ""; }
+.md-typeset .aaz-intro .aaz-start-actions > p + p a[href$="#course-map"]::after { content: "↓" / ""; }
+
+/* After the definition, the first tasks for each track stay in its color. */
+.md-typeset .aaz-next-steps {
+  display: grid;
+  gap: .75rem;
+  margin-block: 1rem;
+}
+.md-typeset :is(.aaz-next-a, .aaz-next-b) {
+  border-radius: .6rem;
+  border-style: solid;
+  border-width: 1px;
+  min-inline-size: 0;
+  padding: .9rem 1rem;
+}
+.md-typeset :is(.aaz-next-a, .aaz-next-b) > p {
+  font-size: .8rem;
+  line-height: 1.7;
+  margin: 0;
+}
+.md-typeset :is(.aaz-next-a, .aaz-next-b) > p + p { margin-block-start: .65rem; }
+@media (min-width: 52rem) {
+  .md-typeset .aaz-next-steps {
+    align-items: start;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .md-typeset .aaz-start-actions .aaz-primary:hover,
 .md-typeset .aaz-route-link:hover .aaz-route-title {
   text-decoration: underline;
@@ -877,18 +1047,11 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
   outline-offset: 3px;
 }
 
-.md-typeset .aaz-landing > h2 {
-  color: var(--aaz-ink);
-  font-size: clamp(1.05rem, .9rem + .55vw, 1.45rem);
-  font-weight: 700;
-  letter-spacing: 0;
-  margin: clamp(1.6rem, 4vw, 2.6rem) 0 .4rem;
-}
+.md-typeset .aaz-landing > h2 { margin: clamp(1.8rem, 4vw, 2.6rem) 0 .6rem; }
 
 .md-typeset .aaz-landing > p {
-  line-height: 1.65;
-  margin: 0 0 .6rem;
-  max-inline-size: 68ch;
+  margin: 0 0 .8rem;
+  max-inline-size: 44em;
 }
 
 .md-typeset .aaz-landing .aaz-route-list {
@@ -995,9 +1158,9 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
 }
 
 .md-typeset .aaz-stage-start {
-  background: var(--aaz-paper);
+  background: var(--aaz-card);
   border: 1px solid var(--aaz-line);
-  border-radius: .4rem;
+  border-radius: .5rem;
   color: var(--aaz-ink);
   display: flex;
   flex-wrap: wrap;
@@ -1009,7 +1172,7 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
 
 .md-typeset .aaz-stage-start > p {
   flex: 1 1 15rem;
-  line-height: 1.55;
+  line-height: 1.7;
   margin: 0;
 }
 
@@ -1190,11 +1353,57 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
   min-height: 44px;
   padding: 0 .5rem;
 }
+/* Optional detail stays on a paper card, at the same size as the lesson. */
+.md-typeset details {
+  border: 1px solid var(--aaz-track-a-edge);
+  border-radius: .45rem;
+  box-shadow: none;
+  font-size: .8rem;
+  margin-block: 1.1rem;
+}
+.md-typeset details:focus-within { box-shadow: none; }
 .md-typeset details > summary {
   align-items: center;
+  background: transparent;
+  border-radius: .4rem;
   box-sizing: border-box;
+  font-weight: 650;
+  line-height: 1.5;
   min-height: 44px;
+  padding-block: .55rem;
 }
+.md-typeset details > summary::before,
+.md-typeset details > summary::after {
+  background-color: var(--aaz-link);
+  inset-block-start: calc(50% - .5rem);
+}
+.md-typeset details > summary:hover { background: var(--aaz-nav-active); }
+.md-typeset details[open] > summary {
+  background: var(--aaz-nav-active);
+  border-radius: .4rem .4rem 0 0;
+  margin-block-end: .6rem;
+}
+.md-typeset details > summary:focus-visible {
+  outline: 2px solid var(--aaz-link);
+  outline-offset: 2px;
+}
+
+/* A checklist reads as rows. Only a box the learner marked is filled in. */
+.md-typeset .task-list-item {
+  border-block-end: 1px solid var(--aaz-line);
+  margin-block-end: 0;
+  padding-block: .55em;
+}
+.md-typeset .task-list-control .task-list-indicator::before { inset-block-start: .75em; }
+.md-typeset .task-list-control :not(:checked) + .task-list-indicator::before {
+  background-color: var(--aaz-card);
+  border: 1.5px solid var(--aaz-rail);
+  border-radius: .28em;
+  box-sizing: border-box;
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+.md-typeset .task-list-control :checked + .task-list-indicator::before { background-color: var(--aaz-link); }
 /* ---- Mobile reading and touch targets ---- */
 .md-header__button {
   align-items: center;
@@ -1257,6 +1466,20 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
   .md-header .md-header__source { margin-inline: 0; }
   .md-header .md-header__title { min-inline-size: 0; }
 }
+/* The full project name stays on the home page and the logo. Only show a
+   short wordmark when it fits between the controls, including at text zoom. */
+@media (max-width: 640px) {
+  .md-header .md-header__title { container-type: inline-size; }
+  .md-header .md-header__topic { display: none; }
+  @container (min-width: 2.8rem) {
+    .md-header__ellipsis::before {
+      content: "AI Agent";
+      font-size: .65rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+  }
+}
 /* Allow a scrollbar beside seven touch targets on narrow windows. */
 @media (max-width: 335px) {
   .md-header .md-header__inner { padding-inline: 0; }
@@ -1266,7 +1489,7 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
 .md-header .md-header__button[hidden],
 .md-header #aaz-search-panel[hidden],
 .md-header .md-select[data-aaz-disclosure] .md-select__inner[hidden],
-.md-header [data-aaz-palette] label {
+.md-header [data-aaz-palette] .md-option + label.md-header__button {
   display: none;
 }
 
@@ -1379,17 +1602,23 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
   margin-inline: auto;
 }
 .md-typeset table:not([class]) {
+  background: var(--aaz-card);
+  border-color: var(--aaz-line);
   border-radius: 10px;
   /* Keep scrolling available for complex tables and browsers without scripts. */
   overflow: auto;
   font-size: .80rem;
+  line-height: 1.65;
 }
 .md-typeset table:not([class]) th {
-  background: var(--md-default-fg-color--lightest);
-  font-weight: 600;
+  background: var(--aaz-track-a);
+  color: var(--aaz-heading);
+  font-weight: 650;
 }
+/* A category beside its rows is quieter than the column headings. */
+.md-typeset table:not([class]) th[scope="rowgroup"] { background: var(--md-code-bg-color); }
 .md-typeset table:not([class]) tr:hover td {
-  background: var(--md-default-fg-color--lightest);
+  background: var(--md-typeset-table-color--light);
 }
 
 @media (min-width: 901px) {
@@ -1605,7 +1834,7 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
     overflow: hidden;
   }
   .md-typeset table[data-reading-table]:not([data-reading-table="2"]) tbody tr {
-    padding-block: .45em;
+    padding-block: .7em;
   }
   .md-typeset table[data-reading-table]:not([data-reading-table="2"]) tbody tr + tr {
     border-block-start: 1px solid var(--md-typeset-table-color);
@@ -1621,8 +1850,8 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
     display: inline-block;
     max-width: 100%;
     margin-inline-end: .6em;
-    color: var(--md-default-fg-color);
-    font-size: .92em;
+    color: var(--aaz-muted);
+    font-size: .88em;
     font-weight: 600;
   }
 }
@@ -1942,7 +2171,7 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
 
 /* A local plan above the same three exercises available without scripts. */
 .md-typeset .study-card {
-  background: var(--aaz-paper);
+  background: var(--aaz-card);
   border: 1px solid var(--aaz-line);
   border-radius: .7rem;
   color: var(--aaz-ink);
@@ -1958,7 +2187,7 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
 
 .study-controls label { display: flex; flex-direction: column; justify-content: end; font-weight: 700; min-width: 0; }
 .study-card :is(select, textarea, button) {
-  background: var(--aaz-card);
+  background: var(--aaz-paper);
   border: 1px solid var(--aaz-rail);
   border-radius: .35rem;
   color: inherit;
@@ -1987,12 +2216,15 @@ body[data-md-color-scheme="slate"] :is(.md-header, .md-tabs) {
 .study-handoff label textarea { display: block; font-size: max(16px, .76rem); height: 4.2rem; }
 .study-handoff button { background: var(--aaz-card); border-color: var(--aaz-rail); color: var(--aaz-link); }
 .md-typeset .study-result {
-  background: var(--aaz-card);
-  border-inline-start: .18rem solid var(--aaz-track-a-edge);
+  background: var(--aaz-track-a);
+  border-inline-start: 3px solid var(--aaz-link);
+  border-radius: 0 .4rem .4rem 0;
   margin-block: .8rem;
-  padding: .7rem;
+  padding: .8rem .9rem;
 }
 .md-typeset .study-result :is(p, ol) { margin: .35rem 0 0; }
+/* Step numbers show where today's practice starts, so make them easy to find. */
+.md-typeset .study-guide ol > li::marker { color: var(--aaz-link); font-weight: 700; }
 .md-typeset .study-card .study-scope { font-size: .75rem; margin-block: .4rem; }
 .md-typeset .study-card [role="status"] { color: var(--aaz-muted); font-size: .72rem; margin: .45rem 0 0; }
 @media (max-width: 56em) {

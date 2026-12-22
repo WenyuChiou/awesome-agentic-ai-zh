@@ -64,9 +64,11 @@ def test_landing_entry_destinations(tmp_path, suffix, personal, exercise):
     intro = html.split('class="aaz-map-foundation"', 1)[0]
     primary = re.findall(r'<a class="aaz-primary" href="([^"]+)">', intro)
     assert primary == [destination("everyday-users", exercise)]
-    assert '<a href="https://muse.ai/">Meta Muse</a>' in intro
     assert 'class="aaz-build" href="stages/03-tool-use-and-hello-agent/"' in intro
-    assert 'href="stages/00-foundations/"' in intro
+    # The route choice leads. Its explanation and Stage 0 link follow the map.
+    explanation = route.split('class="aaz-map-tracks"', 1)[1]
+    assert '<a href="https://muse.ai/">Meta Muse</a>' in explanation
+    assert 'href="stages/00-foundations/"' in explanation
     # Instant navigation can change a Stage 0 hash without scrolling to it
     # after entry from the homepage. Load the lesson in the same tab natively.
     lesson_links = re.findall(r'<a [^>]*href="stages/00-foundations/[^"]*"[^>]*>', html)
