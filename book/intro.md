@@ -10,7 +10,7 @@
 - **B、C 共用**　B4 和 C3 之後，都建議先學[設邊界](resources/agent-security.md)、[調 Harness](stages/07-multi-agent-production.md#agent-harness)和[跑 Loop](stages/07-multi-agent-production.md#-loop-engineering--讓-agent-做看改而且知道何時停)。
 - **路線 C · 自己建一套流程**　[從 C1 開始](stages/03-tool-use-and-hello-agent.md)，讀到 C4。進階設計和操作網頁是選修。
 
-<img class="book-roadmap-light" src="resources/diagrams/banner.png" alt="學習路線圖，共用基礎分到 A、B、C 三條路線" width="1672" height="941">
+<img class="book-roadmap-light" src="resources/diagrams/banner.png" alt="學習路線圖，共用基礎分到 A、B、C 三條路線" width="1672" height="1012">
 <img class="book-roadmap-dark" src="resources/ui/roadmaps/roadmap-dark.png" alt="學習路線圖，共用基礎分到 A、B、C 三條路線" width="1600" height="870" loading="lazy">
 
 [回線上課程](https://wenyuchiou.github.io/awesome-agentic-ai-zh/) · [简体中文](https://wenyuchiou.github.io/awesome-agentic-ai-zh/zh-Hans/) · [English](https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/)

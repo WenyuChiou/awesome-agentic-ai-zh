@@ -61,7 +61,7 @@ function routeOf(id) {
   return id[0];
 }
 
-function bannerText(lang, { art, nodes, paths, cards, clear, subtitle, circles, stations }) {
+function bannerText(lang, { art, size: [width, height], nodes, paths, cards, clear, subtitle, circles, stations }) {
   const b = banner[lang];
   const en = lang === "en";
   const out = [];
@@ -112,7 +112,7 @@ function bannerText(lang, { art, nodes, paths, cards, clear, subtitle, circles, 
     if (id === "c") {
       const [sx, sy, side] = cards.wrench;
       out.push(`<clipPath id="badge"><circle cx="${cx}" cy="${cy}" r="${cards.badge + 1}"/></clipPath>` +
-        `<g clip-path="url(#badge)"><image href="${art}" width="1672" height="941" transform="translate(${cx - sx - side / 2} ${cy - sy - side / 2})"/></g>`);
+        `<g clip-path="url(#badge)"><image href="${art}" width="${width}" height="${height}" transform="translate(${cx - sx - side / 2} ${cy - sy - side / 2})"/></g>`);
     } else {
       out.push(`<circle cx="${cx}" cy="${cy}" r="${cards.badge}" fill="${line}"/>`);
       symbol(cardSymbols[id], cx, cy, 2.05, "#fff", 2);
@@ -125,7 +125,7 @@ function bannerText(lang, { art, nodes, paths, cards, clear, subtitle, circles, 
 
   const tips = Object.entries(colors).map(([id, { line }]) =>
     `<marker id="tip-${id}" viewBox="0 0 12 12" refX="3" refY="6" markerWidth="17" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L12 6L0 12z" fill="${line}"/></marker>`);
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" style="position:absolute;left:0;top:0"><defs>${tips.join("")}</defs>${out.join("")}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" style="position:absolute;left:0;top:0"><defs>${tips.join("")}</defs>${out.join("")}</svg>`;
 }
 
 // Labels must stay clear of each other, of every line, and inside their box.
@@ -189,10 +189,11 @@ async function render(kind, lang) {
   const browser = await chromium.launch();
   try {
     const hero = kind === "banner";
-    const page = await browser.newPage({viewport: hero ? {width:1672,height:941} : {width:1600,height:900}});
     const input = readFileSync(0);
     // The banner also receives the drawing plan. The role map receives only its picture.
     const { art, geometry } = hero ? JSON.parse(input) : { art: input.toString("base64") };
+    const [width, height] = hero ? geometry.size : [1600, 900];
+    const page = await browser.newPage({viewport: {width, height}});
     const family = lang === "zh-Hans" ? "Noto Sans CJK SC" : "Noto Sans CJK TC";
     const font = hero ? '"'+family+'"' : '"Segoe UI","Microsoft JhengHei",sans-serif';
     await page.setContent('<html lang="'+lang+'"><style>body{margin:0;font:700 22px/1.2 '+font+';color:#081c3a}'+

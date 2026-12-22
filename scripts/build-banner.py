@@ -56,27 +56,56 @@ def timeline():
 
 EDGES, WINDOWS = timeline()
 
-# What stays in the original illustration, and where the route area may be redrawn.
+# The original illustration is 941 high. Its role cards and bottom strip move
+# down on a taller canvas, so the three lanes and their labels can breathe.
+WIDTH, HEIGHT = 1672, 1012
+ROLE_DROP, STRIP_DROP = 43, 70
+
+
 # Both big nodes are circles (x, y, width, height, radius). The shared stages are
 # the start of every route, and the hub meets the original role lines on its right.
-# area/strip: the parts that are redrawn. wrench: centre-aligned square crop.
-def place(*, paper, hub, wrench, subtitle, right):
-    return dict(paper=paper, base=(24, 308, 276, 276, 138), hub=hub, wrench=wrench, subtitle=subtitle,
-        area=(20, 262, hub[0] + hub[2] - 21, 464), strip=(36, 738, right - 38, 158),
-        # The old hub outline, above and below the point where the role lines start.
-        rest=[(hub[0] + hub[2] - 4, 330, 7, 120), (hub[0] + hub[2] - 4, 466, 7, 160)])
+# strip: the part that is redrawn. wrench: centre-aligned square crop.
+def place(*, paper, right, wrench, subtitle, strip):
+    x, y, size = wrench
+    return dict(paper=paper, base=(22, 368, 264, 264, 132), hub=(right - 216, 392, 216, 216, 108),
+        wrench=(x, y + STRIP_DROP, size), subtitle=subtitle, strip=(36, 738 + STRIP_DROP, strip - 38, 158))
 
 
 PLACES = {
-    "zh-TW": place(paper="#fefefe", hub=(1090, 338, 240, 240, 120), wrench=(454, 766, 98), right=1155,
+    "zh-TW": place(paper="#fefefe", right=1334, wrench=(454, 766, 98), strip=1155,
         subtitle=dict(x=135.5, y=236, size=33, replace=1, clear=(133, 204, 36, 38))),
-    "zh-Hans": place(paper="#fefefe", hub=(1117, 338, 240, 240, 120), wrench=(475, 773, 92), right=1155,
+    "zh-Hans": place(paper="#fefefe", right=1361, wrench=(475, 773, 92), strip=1155,
         subtitle=dict(x=131.5, y=242, size=33, replace=1, clear=(129, 210, 36, 38))),
-    "en": place(paper="#fdfdfc", hub=(1104, 338, 240, 240, 120), wrench=(488, 761, 101), right=1155,
+    "en": place(paper="#fdfdfc", right=1348, wrench=(488, 761, 101), strip=1155,
         subtitle=dict(x=118, y=244, size=30, replace=0, clear=(116, 214, 392, 40))),
 }
-LANES = {"a": 306, "b": 446, "c": 586}
-BOX = 64
+
+
+def spread(original, locale):
+    """Move the original title, role cards and strip apart on the taller canvas."""
+    from PIL import Image, ImageDraw
+
+    place = PLACES[locale]
+    hub = place["hub"][0] + place["hub"][2]
+    with Image.open(io.BytesIO(original)) as image:
+        source = image.convert("RGB")
+    if source.size != (WIDTH, 941):
+        raise ValueError("Original canvas changed")
+    canvas = Image.new("RGB", (WIDTH, HEIGHT), place["paper"])
+    for box, drop in (((2, 2, hub, 262), 0), ((hub, 100, WIDTH - 2, 716), ROLE_DROP), ((20, 720, WIDTH - 20, 916), STRIP_DROP)):
+        canvas.paste(source.crop(box), (box[0], box[1] + drop))
+    # Remove the soft edge of the old hub, but keep the line that leaves it.
+    draw, middle = ImageDraw.Draw(canvas), place["hub"][1] + place["hub"][3] // 2
+    for top, bottom in ((250, middle - 7), (middle + 7, 716 + ROLE_DROP)):
+        draw.rectangle((hub, top, hub + 9, bottom), fill=place["paper"])
+    draw.rectangle((0, 0, WIDTH - 1, HEIGHT - 1), outline="#bdc0c4")
+    buffer = io.BytesIO()
+    canvas.save(buffer, format="PNG")
+    return buffer.getvalue()
+
+
+LANES = {"a": 330, "b": 500, "c": 670}
+BOX = 62
 
 
 def geometry(locale):
@@ -85,19 +114,19 @@ def geometry(locale):
     bx, by, bw, bh, _ = place["base"]
     fx, fy = bx + bw, by + bh // 2
     hx, hy, hw, hh, hr = place["hub"]
-    half, first, last = BOX // 2, 424, hx - 90
+    half, first, last = BOX // 2, 392, hx - 86
     nodes = {"base": place["base"]}
 
     def station(name, x, lane):
         nodes[name] = (round(x) - half, LANES[lane] - half, BOX, BOX, 15)
 
     # The shared stretch sits between lanes B and C, before each route's last stop.
-    middle, radius = last - 152, 100
+    middle, radius = last - 164, 106
     nodes["bc"] = (middle - radius, (LANES["b"] + LANES["c"]) // 2 - radius, 2 * radius, 2 * radius, radius)
     for lane, stops in ROUTES.items():
         own = stops[:-1]
         before = own[:own.index("bc")] if "bc" in own else own
-        end = last if before == own else middle - 154
+        end = last if before == own else middle - 174
         for index, name in enumerate(before):
             station(name, first + (end - first) * index / (len(before) - 1), lane)
         if before != own:
@@ -105,7 +134,7 @@ def geometry(locale):
     nodes["s8"] = place["hub"]
 
     enter = first - half - 9  # Leave room for the arrowhead.
-    turn = fx + 34
+    turn = fx + 30
     paths = {
         "a-entry": f"M{fx} {fy}H{turn-18}Q{turn} {fy} {turn} {fy-18}V{LANES['a']+20}Q{turn} {LANES['a']} {turn+20} {LANES['a']}H{enter}",
         "b-entry": f"M{fx} {fy}H{enter}",
@@ -139,9 +168,9 @@ def geometry(locale):
 
 # Course icons beside each line inside the two big circles: size, first row and step.
 CIRCLES = {
-    "base": dict(icons=["setup", "model", "prompt", "tools"], left=-80, top=-37, step=38, size=36, text=20, title=27),
-    "bc": dict(icons=["key", "developer", "workflow"], left=-70, top=-20, step=36, size=32, text=19, title=22),
-    "hub": dict(icons=["interface", "goal"], left=-76, top=-12, step=54, size=44, text=22, title=28),
+    "base": dict(icons=["setup", "model", "prompt", "tools"], left=-82, top=-28, step=37, size=33, text=20.5, title=26),
+    "bc": dict(icons=["key", "developer", "workflow"], left=-72, top=-18, step=38, size=32, text=19.5, title=23),
+    "hub": dict(icons=["interface", "goal"], left=-74, top=-8, step=50, size=40, text=21, title=27),
 }
 STATIONS = {
     "a1": "prompt", "a2": "key", "a3": "reading", "a4": "workflow",
@@ -172,7 +201,7 @@ BADGE = 45  # Radius of the round route icons in the strip.
 # Pin the compressed artwork payloads independently of overlay generation.
 ART_QUALITY = 92
 ART_HASHES = {
-    "zh-TW": "e2f2a4db2e86a33d40b31c6ca60c5c5f0df0891d8a4e043a37007981f37c308e",
+    "zh-TW": "c21dfbb05079d3f23a8136c6220f636b69f15be7c7b66f80f50c3f95f9ac8d6a",
     "en": "",
     "zh-Hans": "",
 }
@@ -221,7 +250,7 @@ FIXED_ICONS = {
 
 
 def icon_boxes(locale):
-    boxes = dict(FIXED_ICONS[locale])
+    boxes = {name: (x, y + ROLE_DROP, w, h) for name, (x, y, w, h) in FIXED_ICONS[locale].items()}
     for route, (x, y, _, h) in card_boxes(locale).items():
         cx, cy = x + 74, y + h // 2
         boxes[f"card-{route}"] = {"a": (cx-17, cy-25, 34, 50), "b": (cx-3, cy+4, 26, 14), "c": (cx-47, cy-47, 94, 94)}[route]
@@ -305,9 +334,9 @@ def role_highlights(locale):
     centre, x, width, boxes = ROLE_CARDS[locale]
     colours = ("#0462f1", "#00a965", "#ef3662", "#782ccc", "#f98a17")
     for (y, height), colour in zip(boxes, colours, strict=True):
-        yield (f'<rect class="role-tint" opacity="0" x="{x}" y="{y}" width="{width}" '
+        yield (f'<rect class="role-tint" opacity="0" x="{x}" y="{y + ROLE_DROP}" width="{width}" '
                f'height="{height}" rx="14" fill="{colour}"/>')
-    yield (f'<rect class="role-line" x="{centre-34}" y="171" width="68" height="4" rx="2" '
+    yield (f'<rect class="role-line" x="{centre-34}" y="{171 + ROLE_DROP}" width="68" height="4" rx="2" '
            'fill="#0f66b3" opacity=".46"/>')
 
 
@@ -376,19 +405,20 @@ def import_original(locale):
         "nodes": nodes,
         "paths": [(name, route, paths[name]) for name, route, *_ in EDGES],
         "cards": {"boxes": card_boxes(locale), "wrench": place["wrench"], "badge": BADGE},
-        # The older route area and the three general tips are being replaced.
-        "clear": [(*box, place["paper"]) for box in (place["area"], place["strip"], *place["rest"], place["subtitle"]["clear"])],
+        # The three general tips and the first words of the subtitle are being replaced.
+        "clear": [(*box, place["paper"]) for box in (place["strip"], place["subtitle"]["clear"])],
+        "size": (WIDTH, HEIGHT),
         "subtitle": place["subtitle"],
         "circles": {name: {**spec, "icons": [course_icon(icon) for icon in spec["icons"]]} for name, spec in CIRCLES.items()},
         "stations": {name: course_icon(icon) for name, icon in STATIONS.items()},
     }
     labelled = subprocess.check_output(
         ["node", ROOT / "scripts/roadmap-labels.cjs", "banner", locale],
-        input=json.dumps({"art": base64.b64encode(original).decode("ascii"), "geometry": drawing}).encode(),
+        input=json.dumps({"art": base64.b64encode(spread(original, locale)).decode("ascii"), "geometry": drawing}).encode(),
     )
     with Image.open(io.BytesIO(labelled)) as image:
-        if image.size != (1672, 941):
-            raise ValueError("Original canvas changed")
+        if image.size != (WIDTH, HEIGHT):
+            raise ValueError("Unexpected canvas")
         buffer = io.BytesIO()
         # High-quality compression preserves the artwork, not pixel identity.
         image.save(buffer, format="WEBP", quality=ART_QUALITY, method=6)
@@ -399,11 +429,11 @@ def build_svg(locale, art=None):
     art = read_art(locale) if art is None else art
     t = LOCALES[locale]
     encoded = base64.b64encode(art).decode("ascii")
-    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" lang="{locale}" role="img" aria-labelledby="title desc">',
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}" lang="{locale}" role="img" aria-labelledby="title desc">',
         f'<title id="title">{escape(t["title"])}</title><desc id="desc">{escape(t["desc"])}</desc>',
         f'<metadata>Original artwork: {SOURCE_COMMIT}; WebP quality {ART_QUALITY}; labels from roadmap-labels.cjs.</metadata>',
         f'<style>{animation_css(locale)}</style>',
-        f'<image id="original-art" width="1672" height="941" href="data:image/webp;base64,{encoded}"/>',
+        f'<image id="original-art" width="{WIDTH}" height="{HEIGHT}" href="data:image/webp;base64,{encoded}"/>',
         icon_layers(locale, art)]
     nodes, paths = geometry(locale)
     for name in WINDOWS:
