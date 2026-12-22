@@ -38,6 +38,14 @@ phi.svg: microsoft-color.svg
 qwen.svg: qwen-color.svg
 yi.svg: yi-color.svg
 codex.svg: codex-color.svg
+openhands.svg: openhands-color.svg
+
+These single-color marks sit in white on a dark tile, so one file reads on light and dark pages.
+github-copilot.svg: githubcopilot.svg
+opencode.svg: opencode.svg
+goose.svg: goose.svg
+cline.svg: cline.svg
+pi.svg: pi.svg (Pi Agent, https://pi.dev)
 
 salesforce.svg
 Salesforce company mark shown next to Salesforce Agentforce.

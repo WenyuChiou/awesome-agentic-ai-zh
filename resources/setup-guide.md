@@ -56,32 +56,32 @@
 <table align="center">
 <thead><tr><th scope="col">類型</th><th scope="col">官方入口／專案</th><th scope="col">先知道什麼</th><th scope="col">推薦度</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Web Chat</th><td><a href="https://claude.ai">Claude</a></td><td>雲端聊天介面；方案與功能依帳號、地區而異</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://chatgpt.com">ChatGPT</a></td><td>雲端聊天介面；ChatGPT 訂閱不等於 OpenAI API 額度</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://gemini.google.com">Gemini</a></td><td>雲端聊天介面；連接服務前先看資料權限</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Web Chat</th><td><a href="https://claude.ai"><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt='' width="24" height="24" align="middle" /> Claude</a></td><td>雲端聊天介面；方案與功能依帳號、地區而異</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://chatgpt.com"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt='' width="24" height="24" align="middle" /></picture> ChatGPT</a></td><td>雲端聊天介面；ChatGPT 訂閱不等於 OpenAI API 額度</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://gemini.google.com"><img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt='' width="24" height="24" align="middle" /> Gemini</a></td><td>雲端聊天介面；連接服務前先看資料權限</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://chat.mistral.ai">Mistral Vibe</a></td><td>原名 Le Chat。想先和模型聊幾句，可以從 Vibe Work 開始。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Desktop</th><td><a href="https://claude.com/download">Claude Desktop</a></td><td>Windows、macOS 和 Linux。Linux 版仍在測試，支援 Ubuntu 與 Debian</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://chatgpt.com/download">ChatGPT Desktop</a></td><td>平台需求以官方下載頁為準</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://gemini.google/mac">Gemini for desktop</a></td><td>可下載 Windows 或 macOS 版，也可用瀏覽器開啟</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Desktop</th><td><a href="https://claude.com/download"><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt='' width="24" height="24" align="middle" /> Claude Desktop</a></td><td>Windows、macOS 和 Linux。Linux 版仍在測試，支援 Ubuntu 與 Debian</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://chatgpt.com/download"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt='' width="24" height="24" align="middle" /></picture> ChatGPT Desktop</a></td><td>平台需求以官方下載頁為準</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://gemini.google/mac"><img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt='' width="24" height="24" align="middle" /> Gemini for desktop</a></td><td>可下載 Windows 或 macOS 版，也可用瀏覽器開啟</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://lmstudio.ai/download">LM Studio</a></td><td>本機模型 runtime 與圖形介面；仍要管理模型、硬體與檔案權限</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">IDE／Editor</th><td><a href="https://docs.grok.com/build">Grok Build（原 Cursor）</a></td><td>AI editor；確認每次修改與 terminal 動作</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+<tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">IDE／Editor</th><td><a href="https://docs.grok.com/build"><img class="aaz-brand-icon" src="../resources/ui/brands/grok.png" alt='' width="24" height="24" align="middle" /> Grok Build（原 Cursor）</a></td><td>AI editor；確認每次修改與 terminal 動作</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://devin.ai/desktop">Devin Desktop（原 Windsurf）</a></td><td>Windsurf 更名後的桌面 Coding Agent／IDE；仍要確認工具權限與方案</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://cline.bot">Cline</a></td><td>VS Code coding agent；從低權限開始</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://cline.bot"><img class="aaz-brand-icon" src="../resources/ui/brands/cline.svg" alt='' width="24" height="24" align="middle" /> Cline</a></td><td>VS Code coding agent；從低權限開始</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://zed.dev/ai">Zed AI</a></td><td>Zed editor 的 AI 功能</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://github.com/features/copilot">GitHub Copilot</a></td><td>可在 GitHub、IDE 與其他介面使用；各介面的權限不同</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://github.com/features/copilot"><img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt='' width="24" height="24" align="middle" /> GitHub Copilot</a></td><td>可在 GitHub、IDE 與其他介面使用；各介面的權限不同</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">CLI Agent</th><td><a href="https://code.claude.com/docs/en/quickstart">Claude Code</a></td><td>先保留 permission prompt；從小資料夾開始</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://github.com/openai/codex">OpenAI Codex</a></td><td>coding agent；確認 sandbox、approval 與 diff</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a></td><td>主要供企業使用 Gemini Code Assist。個人免費帳號和 Google AI Pro／Ultra 用戶請看 Antigravity CLI</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://github.com/anomalyco/opencode">OpenCode</a></td><td>多 Provider coding agent／harness，不是模型 Router</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://github.com/aaif-goose/goose">goose</a></td><td>可連 Provider 與 extensions；先縮小工具權限</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+<tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">CLI Agent</th><td><a href="https://code.claude.com/docs/en/quickstart"><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt='' width="24" height="24" align="middle" /> Claude Code</a></td><td>先保留 permission prompt；從小資料夾開始</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://github.com/openai/codex"><img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt='' width="24" height="24" align="middle" /> OpenAI Codex</a></td><td>coding agent；確認 sandbox、approval 與 diff</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://github.com/google-gemini/gemini-cli"><img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt='' width="24" height="24" align="middle" /> Gemini CLI</a></td><td>主要供企業使用 Gemini Code Assist。個人免費帳號和 Google AI Pro／Ultra 用戶請看 Antigravity CLI</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://github.com/anomalyco/opencode"><img class="aaz-brand-icon" src="../resources/ui/brands/opencode.svg" alt='' width="24" height="24" align="middle" /> OpenCode</a></td><td>多 Provider coding agent／harness，不是模型 Router</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://github.com/aaif-goose/goose"><img class="aaz-brand-icon" src="../resources/ui/brands/goose.svg" alt='' width="24" height="24" align="middle" /> goose</a></td><td>可連 Provider 與 extensions；先縮小工具權限</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://aider.chat/docs/">Aider</a></td><td>Git-first pair programmer；auto-commit 不代表可跳過 review</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a></td><td>一般用途 agent；先在隔離環境試小任務</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://github.com/NousResearch/hermes-agent"><img class="aaz-brand-icon" src="../resources/ui/brands/hermes-agent.svg" alt='' width="24" height="24" align="middle" /> Hermes Agent</a></td><td>一般用途 agent；先在隔離環境試小任務</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 </tbody>
 </table>
 

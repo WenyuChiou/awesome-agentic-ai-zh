@@ -134,7 +134,7 @@
 <details markdown="1">
 <summary>電腦操作的每一步由誰執行？</summary>
 
-**想直接用現成的？** Skydive 在 ChatGPT 桌面版裡。用說的或打字，它就看著你的桌面替你操作。建議先關掉私人視窗，拿不重要的檔案試。想接手就移動滑鼠。它要送出訊息或分享資料時，請在旁邊看著。能不能用，要看方案、地區和系統版本。[使用說明](https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows)（2026-12-22 UTC 查核，沒有實測）
+**想直接用現成的？** Skydive 在 ChatGPT 桌面版裡。用說的或打字，它就看著你的桌面替你操作。建議先關掉私人視窗，拿不重要的檔案試。要停就按 **Stop**。動滑鼠只會讓它暫停，你停手後它可能接著做。它要送出訊息或分享資料時，請在旁邊看著。能不能用，要看方案、地區和系統版本。[使用說明](https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows)（2026-12-22 UTC 查核，沒有實測）
 
 **想自己寫程式控制？** 負責操作的程式叫**執行器（executor）**。它先截圖給模型看。模型可以一次提出好幾個動作。
 

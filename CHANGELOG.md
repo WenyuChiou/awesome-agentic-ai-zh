@@ -26,7 +26,7 @@ Format: `YYYY-MM-DD · category · 1-line summary (commit-sha)`.
 
 - **網站的上一頁、下一頁** · 頁尾和側欄改成照新路線走。C2 之後接 C3，B4 和 C3 之後都接「B、C 共用」。側欄拿掉舊的「檢查講義的步驟」。
 
-- **各家助手的生態系（三語）** · B4 的查閱段先比較 Claude Code、Codex、Antigravity、Grok Build 和 GitHub Copilot：怎麼一次派多個幫手、各有什麼特別的功能、Plugin 和 Hook 的官方文件在哪裡。操作網頁那章和路線 A 補上 OpenAI Skydive，CLI 指南新增 Antigravity CLI。Cursor 已改名 Grok Build，教材跟著改名。這些功能只看官方頁面查核，沒有實測。
+- **各家助手的生態系（三語）** · B4 的查閱段先比較 Claude Code、Codex、Antigravity、Grok Build 和 GitHub Copilot：怎麼一次派多個幫手、各有什麼特別的功能、Plugin 和 Hook 的官方文件在哪裡。操作網頁那章和路線 A 補上 OpenAI Skydive，CLI 指南新增 Antigravity CLI。Cursor 已改名 Grok Build，教材跟著改名。這些功能讀官方文件查核，沒有實測。各頁的助手表格配上產品圖示。Antigravity CLI 的預設模式和 Skydive 的停止方式照官方文件改正。
 
 - **移除的內容** · 刪掉舊 B5 的講義檢查範例 `resources/examples/handout.yml`，新練習改用買菜清單的測試。舊章的離線寫檔示範也一起拿掉。書本版目錄、閱讀檢查和測試已對上新路線。
 

@@ -93,6 +93,7 @@ def test_b1_shows_how_to_start_read_only_and_ask_first(suffix: str) -> None:
     look, edit = page.split('<a id="permission-modes"></a>', 1)[1].split('<a id="cli-1"></a>', 1)
     _heading, *rows = re.findall(r"^\| ([^|]+) \| ([^|]+) \|$", look.split("```", 1)[0], re.M)
     assert len(rows) == 8
+    rows = [(re.sub(r"<img\b[^>]*> ", "", tool), how) for tool, how in rows]
     commands = {tool: how.strip("`") for tool, how in rows if how.startswith("`")}
     assert commands == READ_ONLY_COMMANDS
     # The other tools switch inside the app, so their row names the mode to pick.
@@ -104,7 +105,11 @@ def test_b1_shows_how_to_start_read_only_and_ask_first(suffix: str) -> None:
     assert re.findall(r"`([^`]+)`", ask_first) == [
         "claude --permission-mode manual",
         "codex --sandbox read-only --ask-for-approval on-request",
+        "/config",
+        "default",
     ]
+    # Antigravity CLI starts in auto mode where it can, so it needs a setting before it asks.
+    assert ask_first.index("Antigravity CLI") > ask_first.index("Gemini CLI")
     # Later lessons send readers back here for both modes instead of repeating the commands.
     for lesson in ("code-and-test", "A3-cli-production"):
         for anchor in ("permission-modes", "cli-1"):

@@ -400,3 +400,31 @@ def test_track_b_outcomes_and_copyable_rules(suffix: str) -> None:
         section = lesson(stem).split(f'id="{anchor}"', 1)[1]
         card = section.split(f"```{language}\n", 1)[1].split("\n```", 1)[0]
         assert all(value in card for value in fields[suffix])
+
+
+BRAND_ICON_PAGES = {
+    "tracks/cli/A1-cli-intro": 30,
+    "tracks/cli/A2-cli-workflow": 23,
+    "stages/05-claude-code-ecosystem": 13,
+    "resources/cli-agents-guide": 9,
+    "resources/setup-guide": 15,
+    "branches/for-developer": 14,
+    "branches/for-everyday-users": 13,
+}
+
+
+@pytest.mark.parametrize(("stem", "count"), BRAND_ICON_PAGES.items())
+def test_assistant_names_keep_the_same_brand_icons_in_every_locale(stem: str, count: int) -> None:
+    sources = (ROOT / "resources/ui/brands/product-icon-sources.txt").read_text(encoding="utf-8")
+    seen = []
+    for suffix in ("", ".en", ".zh-Hans"):
+        path = ROOT / f"{stem}{suffix}.md"
+        tags = re.findall(r'<img class="aaz-brand-icon"[^>]*>', path.read_text(encoding="utf-8"))
+        icons = [re.search(r'src="([^"]+)"', tag)[1] for tag in tags]
+        # The name is right next to the icon, so a screen reader should not hear it twice.
+        assert all(re.search(r"alt=(?:\"\"|'')", tag) for tag in tags)
+        assert all((path.parent / icon).resolve().is_file() for icon in icons)
+        seen.append(icons)
+    assert len(seen[0]) == count and seen[0] == seen[1] == seen[2]
+    for icon in ("github-copilot", "opencode", "goose", "cline", "pi", "openhands"):
+        assert f"{icon}.svg: " in sources

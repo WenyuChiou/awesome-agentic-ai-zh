@@ -290,7 +290,9 @@ def test_reference_compares_mainstream_assistants_before_the_claude_code_detail(
     reference = page.read_text(encoding="utf-8").split('<a id="reference"></a>', 1)[1]
     section = reference.split('<a id="ecosystems"></a>', 1)[1].split('<a id="stage5-terms"></a>', 1)[0]
     assert "<details" not in section
-    rows = re.findall(r"<tr><td><strong>(.*?)</strong></td>(.*?)</tr>", section)
+    rows = re.findall(
+        r'<tr><td><strong><img class="aaz-brand-icon" [^>]*> (.*?)</strong></td>(.*?)</tr>', section
+    )
     hosts = {
         "Claude Code": {"code.claude.com"},
         "Codex": {"developers.openai.com", "learn.chatgpt.com"},

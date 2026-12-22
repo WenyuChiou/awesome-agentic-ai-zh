@@ -139,7 +139,7 @@ Think back to “Saturday”. The **accessibility tree** helps find the button, 
 <details markdown="1">
 <summary>Who performs each step on a computer?</summary>
 
-**Want one that is ready to use?** Skydive is in the ChatGPT desktop app. Speak or type, and it watches your desktop and does the task. Close private windows first and try it on unimportant files. Move the mouse to take over. Watch when it sends a message or shares data. Access depends on your plan, region and system version. [Instructions](https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows) (checked 2026-12-22 UTC, not tested)
+**Want one that is ready to use?** Skydive is in the ChatGPT desktop app. Speak or type, and it watches your desktop and does the task. Close private windows first and try it on unimportant files. Press **Stop** to end it. Moving the mouse only pauses it, and it may carry on when you stop. Watch when it sends a message or shares data. Access depends on your plan, region and system version. [Instructions](https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows) (checked 2026-12-22 UTC, not tested)
 
 **Want to control it from your own code?** The program that acts is the **executor**. It takes a screenshot for the model. The model can propose several actions at once.
 

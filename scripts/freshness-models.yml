@@ -389,7 +389,7 @@ stage05_fact_pack:
     codex_skydive: 'https://learn.chatgpt.com/docs/features/skydive'
     antigravity_swarm: 'https://antigravity.google/docs/swarm/'
     grok_build_multitask: 'https://docs.grok.com/build/agents-window/help/ai-features/multi-agent'
-    copilot_fleet: 'https://docs.github.com/en/copilot/concepts/agents/copilot-cli/fleet'
+    copilot_fleet: 'https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/speed-up-task-completion'
 
 stage06_fact_pack:
   canonical: 'stages/06-memory-rag.md'

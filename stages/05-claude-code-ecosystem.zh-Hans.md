@@ -106,14 +106,14 @@ claude mcp add recipes -- npx -y @modelcontextprotocol/server-filesystem@2.5.0 -
 
 | 助手 | 加进去 | 移除 |
 |:---|:---|:---|
-| Claude Code | `claude mcp add recipes -- …` | `claude mcp remove recipes` |
-| Codex | `codex mcp add recipes -- …` | `codex mcp remove recipes` |
-| Copilot CLI | `copilot mcp add recipes -- …` | `copilot mcp remove recipes` |
-| Antigravity CLI | `agy mcp add recipes -- …` | `agy mcp remove recipes` |
-| Gemini CLI | `gemini mcp add recipes …` | `gemini mcp remove recipes` |
-| OpenCode | `opencode mcp add recipes -- …` | 删掉 `opencode.json` 里的 `recipes` |
-| Grok Build（原 Cursor） | 新增 `.cursor/mcp.json` | 删掉文件里的 `recipes` |
-| Copilot（VS Code） | 新增 `.mcp.json` | 删掉文件里的 `recipes` |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="middle" /> Claude Code | `claude mcp add recipes -- …` | `claude mcp remove recipes` |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> Codex | `codex mcp add recipes -- …` | `codex mcp remove recipes` |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="middle" /> Copilot CLI | `copilot mcp add recipes -- …` | `copilot mcp remove recipes` |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> Antigravity CLI | `agy mcp add recipes -- …` | `agy mcp remove recipes` |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="middle" /> Gemini CLI | `gemini mcp add recipes …` | `gemini mcp remove recipes` |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="middle" /> OpenCode | `opencode mcp add recipes -- …` | 删掉 `opencode.json` 里的 `recipes` |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/grok.png" alt="" width="24" height="24" align="middle" /> Grok Build（原 Cursor） | 新增 `.cursor/mcp.json` | 删掉文件里的 `recipes` |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="middle" /> Copilot（VS Code） | 新增 `.mcp.json` | 删掉文件里的 `recipes` |
 
 </div>
 
@@ -271,11 +271,11 @@ git restore shopping.py
 <table align="center">
 <thead><tr><th scope="col">助手</th><th scope="col">一次派多个帮手</th><th scope="col">特别的地方</th><th scope="col">打包和 Hook</th></tr></thead>
 <tbody>
-<tr><td><strong>Claude Code</strong></td><td><a href="https://code.claude.com/docs/en/agents">Subagent、agent teams</a>：帮手分头做</td><td><a href="https://code.claude.com/docs/en/workflows">Dynamic workflows</a>：把分工写成能重跑的程序</td><td><a href="https://code.claude.com/docs/en/plugins">Plugin</a>、<a href="https://code.claude.com/docs/en/hooks">Hook</a></td></tr>
-<tr><td><strong>Codex</strong></td><td><a href="https://developers.openai.com/codex/subagents">Subagent</a>：帮手分头做</td><td><a href="https://learn.chatgpt.com/docs/features/skydive">Skydive</a>：看着你的桌面，替你操作电脑</td><td><a href="https://developers.openai.com/codex/plugins">Plugin</a>、<a href="https://developers.openai.com/codex/hooks">Hook</a></td></tr>
-<tr><td><strong>Antigravity</strong></td><td><a href="https://antigravity.google/docs/swarm/"><code>/swarm</code></a>：帮手共用一块留言板</td><td><a href="https://antigravity.google/docs/browser/">内置浏览器</a>：助手可以自己开网页</td><td><a href="https://antigravity.google/docs/plugins/">Plugin</a>、<a href="https://antigravity.google/docs/hooks/">Hook</a></td></tr>
-<tr><td><strong>Grok Build（原 Cursor）</strong></td><td><a href="https://docs.grok.com/build/agents-window/help/ai-features/multi-agent"><code>/multitask</code></a>：几个帮手同时做</td><td><a href="https://docs.grok.com/build/agents-window/cloud-agent">Cloud Agent</a>：关掉自己的电脑，它也能继续做</td><td><a href="https://docs.grok.com/build/agents-window/plugins">Plugin</a>、<a href="https://docs.grok.com/build/agents-window/hooks">Hook</a></td></tr>
-<tr><td><strong>GitHub Copilot</strong></td><td><a href="https://docs.github.com/en/copilot/concepts/agents/copilot-cli/fleet"><code>/fleet</code></a>：把工作拆给几个帮手</td><td><a href="https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent">Cloud agent</a>：把 issue 交给它，做好开 PR 等你看</td><td><a href="https://docs.github.com/en/copilot/concepts/customizations/plugins">Plugin</a>、<a href="https://docs.github.com/en/copilot/reference/hooks-reference">Hook</a></td></tr>
+<tr><td><strong><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="middle" /> Claude Code</strong></td><td><a href="https://code.claude.com/docs/en/agents">Subagent、agent teams</a>：帮手分头做</td><td><a href="https://code.claude.com/docs/en/workflows">Dynamic workflows</a>：把分工写成能重跑的程序</td><td><a href="https://code.claude.com/docs/en/plugins">Plugin</a>、<a href="https://code.claude.com/docs/en/hooks">Hook</a></td></tr>
+<tr><td><strong><img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> Codex</strong></td><td><a href="https://developers.openai.com/codex/subagents">Subagent</a>：帮手分头做</td><td><a href="https://learn.chatgpt.com/docs/features/skydive">Skydive</a>（在 ChatGPT 桌面版）：看着你的桌面，替你操作电脑</td><td><a href="https://developers.openai.com/codex/plugins">Plugin</a>、<a href="https://developers.openai.com/codex/hooks">Hook</a></td></tr>
+<tr><td><strong><img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> Antigravity</strong></td><td><a href="https://antigravity.google/docs/swarm/"><code>/swarm</code></a>：帮手共用一块留言板</td><td><a href="https://antigravity.google/docs/browser/">内置浏览器</a>：助手可以自己开网页</td><td><a href="https://antigravity.google/docs/plugins/">Plugin</a>、<a href="https://antigravity.google/docs/hooks/">Hook</a></td></tr>
+<tr><td><strong><img class="aaz-brand-icon" src="../resources/ui/brands/grok.png" alt="" width="24" height="24" align="middle" /> Grok Build（原 Cursor）</strong></td><td><a href="https://docs.grok.com/build/agents-window/help/ai-features/multi-agent"><code>/multitask</code></a>：几个帮手同时做</td><td><a href="https://docs.grok.com/build/agents-window/cloud-agent">Cloud Agent</a>：关掉自己的电脑，它也能继续做</td><td><a href="https://docs.grok.com/build/agents-window/plugins">Plugin</a>、<a href="https://docs.grok.com/build/agents-window/hooks">Hook</a></td></tr>
+<tr><td><strong><img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="middle" /> GitHub Copilot</strong></td><td><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/speed-up-task-completion"><code>/fleet</code></a>：把工作拆给几个帮手</td><td><a href="https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent">Cloud agent</a>：把 issue 交给它，做好开 PR 等你看</td><td><a href="https://docs.github.com/en/copilot/concepts/customizations/plugins">Plugin</a>、<a href="https://docs.github.com/en/copilot/reference/hooks-reference">Hook</a></td></tr>
 </tbody>
 </table>
 </div>
@@ -284,7 +284,7 @@ git restore shopping.py
 - **有些还没定案。** `/swarm` 是预览版，agent teams 还在实验，做法可能会改。
 - **Skydive 看得到整个桌面。** 建议先关掉私人窗口。它要送出消息时，请在旁边看着。能不能用，要看套餐和地区。
 
-<small>各家功能核对 · 2026-12-22 UTC · 只看到官方页面的搜索摘要，没有实测</small>
+<small>各家功能核对 · 2026-12-22 UTC · 读过官方文档，没有实测</small>
 
 ### 以 Claude Code 为例，看每个零件
 

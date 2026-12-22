@@ -102,14 +102,14 @@ With another assistant, only the first half changes. Run it in the `shopping-lis
 
 | Assistant | Add | Remove |
 |:---|:---|:---|
-| Claude Code | `claude mcp add recipes -- …` | `claude mcp remove recipes` |
-| Codex | `codex mcp add recipes -- …` | `codex mcp remove recipes` |
-| Copilot CLI | `copilot mcp add recipes -- …` | `copilot mcp remove recipes` |
-| Antigravity CLI | `agy mcp add recipes -- …` | `agy mcp remove recipes` |
-| Gemini CLI | `gemini mcp add recipes …` | `gemini mcp remove recipes` |
-| OpenCode | `opencode mcp add recipes -- …` | Delete `recipes` from `opencode.json` |
-| Grok Build | Create `.cursor/mcp.json` | Delete `recipes` from the file |
-| Copilot (VS Code) | Create `.mcp.json` | Delete `recipes` from the file |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="middle" /> Claude Code | `claude mcp add recipes -- …` | `claude mcp remove recipes` |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> Codex | `codex mcp add recipes -- …` | `codex mcp remove recipes` |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="middle" /> Copilot CLI | `copilot mcp add recipes -- …` | `copilot mcp remove recipes` |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> Antigravity CLI | `agy mcp add recipes -- …` | `agy mcp remove recipes` |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="middle" /> Gemini CLI | `gemini mcp add recipes …` | `gemini mcp remove recipes` |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="middle" /> OpenCode | `opencode mcp add recipes -- …` | Delete `recipes` from `opencode.json` |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/grok.png" alt="" width="24" height="24" align="middle" /> Grok Build | Create `.cursor/mcp.json` | Delete `recipes` from the file |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="middle" /> Copilot (VS Code) | Create `.mcp.json` | Delete `recipes` from the file |
 
 </div>
 
@@ -276,11 +276,11 @@ Find your row.
 <table align="center">
 <thead><tr><th scope="col">Assistant</th><th scope="col">Several helpers at once</th><th scope="col">What stands out</th><th scope="col">Packages and hooks</th></tr></thead>
 <tbody>
-<tr><td><strong>Claude Code</strong></td><td><a href="https://code.claude.com/docs/en/agents">Subagents, agent teams</a>: split up the work</td><td><a href="https://code.claude.com/docs/en/workflows">Dynamic workflows</a>: a plan you can rerun as code</td><td><a href="https://code.claude.com/docs/en/plugins">Plugins</a>, <a href="https://code.claude.com/docs/en/hooks">hooks</a></td></tr>
-<tr><td><strong>Codex</strong></td><td><a href="https://developers.openai.com/codex/subagents">Subagents</a>: split up the work</td><td><a href="https://learn.chatgpt.com/docs/features/skydive">Skydive</a>: sees your desktop and uses it for you</td><td><a href="https://developers.openai.com/codex/plugins">Plugins</a>, <a href="https://developers.openai.com/codex/hooks">hooks</a></td></tr>
-<tr><td><strong>Antigravity</strong></td><td><a href="https://antigravity.google/docs/swarm/"><code>/swarm</code></a>: helpers share a board</td><td><a href="https://antigravity.google/docs/browser/">Built-in browser</a>: opens web pages itself</td><td><a href="https://antigravity.google/docs/plugins/">Plugins</a>, <a href="https://antigravity.google/docs/hooks/">hooks</a></td></tr>
-<tr><td><strong>Grok Build (formerly Cursor)</strong></td><td><a href="https://docs.grok.com/build/agents-window/help/ai-features/multi-agent"><code>/multitask</code></a>: work side by side</td><td><a href="https://docs.grok.com/build/agents-window/cloud-agent">Cloud Agents</a>: keep working with your computer off</td><td><a href="https://docs.grok.com/build/agents-window/plugins">Plugins</a>, <a href="https://docs.grok.com/build/agents-window/hooks">hooks</a></td></tr>
-<tr><td><strong>GitHub Copilot</strong></td><td><a href="https://docs.github.com/en/copilot/concepts/agents/copilot-cli/fleet"><code>/fleet</code></a>: split up the work</td><td><a href="https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent">Cloud agent</a>: give it an issue, get a PR to review</td><td><a href="https://docs.github.com/en/copilot/concepts/customizations/plugins">Plugins</a>, <a href="https://docs.github.com/en/copilot/reference/hooks-reference">hooks</a></td></tr>
+<tr><td><strong><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="middle" /> Claude Code</strong></td><td><a href="https://code.claude.com/docs/en/agents">Subagents, agent teams</a>: split up the work</td><td><a href="https://code.claude.com/docs/en/workflows">Dynamic workflows</a>: a plan you can rerun as code</td><td><a href="https://code.claude.com/docs/en/plugins">Plugins</a>, <a href="https://code.claude.com/docs/en/hooks">hooks</a></td></tr>
+<tr><td><strong><img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> Codex</strong></td><td><a href="https://developers.openai.com/codex/subagents">Subagents</a>: split up the work</td><td><a href="https://learn.chatgpt.com/docs/features/skydive">Skydive</a> (ChatGPT desktop app): sees and uses your desktop</td><td><a href="https://developers.openai.com/codex/plugins">Plugins</a>, <a href="https://developers.openai.com/codex/hooks">hooks</a></td></tr>
+<tr><td><strong><img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> Antigravity</strong></td><td><a href="https://antigravity.google/docs/swarm/"><code>/swarm</code></a>: helpers share a board</td><td><a href="https://antigravity.google/docs/browser/">Built-in browser</a>: opens web pages itself</td><td><a href="https://antigravity.google/docs/plugins/">Plugins</a>, <a href="https://antigravity.google/docs/hooks/">hooks</a></td></tr>
+<tr><td><strong><img class="aaz-brand-icon" src="../resources/ui/brands/grok.png" alt="" width="24" height="24" align="middle" /> Grok Build (formerly Cursor)</strong></td><td><a href="https://docs.grok.com/build/agents-window/help/ai-features/multi-agent"><code>/multitask</code></a>: work side by side</td><td><a href="https://docs.grok.com/build/agents-window/cloud-agent">Cloud Agents</a>: keep working with your computer off</td><td><a href="https://docs.grok.com/build/agents-window/plugins">Plugins</a>, <a href="https://docs.grok.com/build/agents-window/hooks">hooks</a></td></tr>
+<tr><td><strong><img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="middle" /> GitHub Copilot</strong></td><td><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/speed-up-task-completion"><code>/fleet</code></a>: split up the work</td><td><a href="https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent">Cloud agent</a>: give it an issue, get a PR to review</td><td><a href="https://docs.github.com/en/copilot/concepts/customizations/plugins">Plugins</a>, <a href="https://docs.github.com/en/copilot/reference/hooks-reference">hooks</a></td></tr>
 </tbody>
 </table>
 </div>
@@ -289,7 +289,7 @@ Find your row.
 - **Some may still change.** `/swarm` is a preview and agent teams are experimental.
 - **Skydive sees your whole desktop.** Close private windows first, and watch when it sends a message. Check your plan and region.
 
-<small>Checked · 2026-12-22 UTC · Official search excerpts only, not tested</small>
+<small>Checked · 2026-12-22 UTC · Official docs read, not tested</small>
 
 ### Each piece, using Claude Code as the example
 
