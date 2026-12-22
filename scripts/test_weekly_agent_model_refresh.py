@@ -23,7 +23,7 @@ def visible_text(text: str) -> str:
 def test_duet_access_and_memory_limits_are_visible(locale: str) -> None:
     text = (ROOT / f"branches/for-everyday-users{locale}.md").read_text(encoding="utf-8")
     visible = visible_text(text)
-    row = next(row for row in re.findall(r"<tr>.*?</tr>", visible, re.S) if DUET in row)
+    row = next(row for row in re.findall(r"<tr>.*?</tr>", visible, re.S) if DUET in row and "⭐" in row)
     assert "Claude Duet" in row and row.count("⭐") == 3
     assert all(token in row for token in ("Pro", "Max", "Ultra", "Team", "Enterprise"))
     assert 'rowspan="8"' in visible

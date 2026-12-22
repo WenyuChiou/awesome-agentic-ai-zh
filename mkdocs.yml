@@ -98,7 +98,7 @@ plugins:
             書本版: Book (Traditional Chinese)
             共用基礎: Foundations
             路線 A — 直接用 AI Agent: Track A — Use an AI Agent
-            A1–A4 — 交代、權限、習慣、停止: A1–A4 — Tasks, access, habits, stopping
+            A1–A4 — 交代、連接、Skill、流程: A1–A4 — Tasks, access, skills, workflows
             路線 B — 開發或寫程式: Track B — Develop with a coding agent
             B1 — 改一行，再還原: B1 — Edit and restore a copy
             B3 — 重複使用同一條規則: B3 — Reuse a rule
@@ -107,7 +107,7 @@ plugins:
             Stage 1 — 認識語言模型: Stage 1 — Language Models
             模型訓練與調整（選讀）: Model Training & Adaptation (optional)
             Stage 2 — 提示詞設計: Stage 2 — Prompt Engineering
-            Stage 3 — 工具、連接與技能: Stage 3 — Tools, connections, and skills
+            Stage 3 — 工具、連接、技能與記憶: Stage 3 — Tools, connections, and skills
             路線 C — 自己建 Agentic Workflow: Track C — Build an agentic workflow
             C1 — 工具使用與第一個 Agent Loop: C1 — Tool Use & Your First Agent Loop
             C2 — Workflow Graph 與 Agent 框架: C2 — Workflow Graphs & Agent Frameworks
@@ -146,7 +146,7 @@ plugins:
             書本版: 书本版（繁体中文）
             共用基礎: 共用基础
             路線 A — 直接用 AI Agent: 路线 A — 直接用 AI Agent
-            A1–A4 — 交代、權限、習慣、停止: A1–A4 — 交代、权限、习惯、停止
+            A1–A4 — 交代、連接、Skill、流程: A1–A4 — 交代、连接、Skill、流程
             路線 B — 開發或寫程式: 路线 B — 开发或写程序
             B1 — 改一行，再還原: B1 — 改一行，再还原
             B3 — 重複使用同一條規則: B3 — 重复使用同一条规则
@@ -155,7 +155,7 @@ plugins:
             Stage 1 — 認識語言模型: Stage 1 — 认识语言模型
             模型訓練與調整（選讀）: 模型训练与调整（选读）
             Stage 2 — 提示詞設計: Stage 2 — 提示词设计
-            Stage 3 — 工具、連接與技能: Stage 3 — 工具、连接与技能
+            Stage 3 — 工具、連接、技能與記憶: Stage 3 — 工具、连接与技能
             路線 C — 自己建 Agentic Workflow: 路线 C — 自己搭建 Agentic Workflow
             C1 — 工具使用與第一個 Agent Loop: C1 — 工具使用与第一个 Agent Loop
             C2 — Workflow Graph 與 Agent 框架: C2 — Workflow Graph 与 Agent 框架
@@ -237,9 +237,9 @@ nav:
           - Stage 1 — 認識語言模型: stages/01-llm-basics.md
           - 模型訓練與調整（選讀）: resources/model-training-guide.md
       - Stage 2 — 提示詞設計: stages/02-prompt-engineering.md
-      - Stage 3 — 工具、連接與技能: stages/tools-and-skills.md
+      - Stage 3 — 工具、連接、技能與記憶: stages/tools-and-skills.md
   - 路線 A — 直接用 AI Agent:
-      - A1–A4 — 交代、權限、習慣、停止: branches/for-everyday-users.md
+      - A1–A4 — 交代、連接、Skill、流程: branches/for-everyday-users.md
   - 路線 B — 開發或寫程式:
       - B1 — 改一行，再還原: tracks/cli/A1-cli-intro.md
       - B3 — 重複使用同一條規則: tracks/cli/A2-cli-workflow.md

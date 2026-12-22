@@ -64,7 +64,7 @@
 <tr><td><strong>0</strong> · <a href="stages/00-foundations.md">認識 AI 代理人</a></td><td><strong>個人 AI 代理人也是 AI Agent 嗎？</strong><br>看看它怎麼改行程，什麼事該先問你。</td></tr>
 <tr><td><strong>1</strong> · <a href="stages/01-llm-basics.md">認識語言模型</a></td><td><strong>AI 代理人的「大腦」是什麼？</strong><br>看語言模型怎麼回答，哪些資訊得另外查。</td></tr>
 <tr><td><strong>2</strong> · <a href="stages/02-prompt-engineering.md">提示詞設計</a></td><td><strong>怎麼說，助手才知道我要什麼？</strong><br>用東京行程練習寫提示詞，檢查每天安排得會不會太趕。</td></tr>
-<tr><td><strong>3</strong> · <a href="stages/tools-and-skills.md">工具、連接與技能</a></td><td><strong>助手怎麼知道家裡還有沒有蛋？</strong><br>用煮晚餐分清工具、連接器、<strong>MCP</strong> 和 <strong>Skill</strong>，再寫一張買菜前的步驟卡。</td></tr>
+<tr><td><strong>3</strong> · <a href="stages/tools-and-skills.md">工具、連接、技能與記憶</a></td><td><strong>助手怎麼知道家裡還有沒有蛋？</strong><br>用煮晚餐認識工具、<strong>MCP</strong>、<strong>Skill</strong> 和<strong>記憶</strong>，再寫一張買菜前的步驟卡。</td></tr>
 </tbody>
 </table>
 </div>
@@ -80,9 +80,9 @@
 <thead><tr><th scope="col" width="31%">練習</th><th scope="col">這一站學什麼</th></tr></thead>
 <tbody>
 <tr><td><strong>A1</strong> · <a href="branches/for-everyday-users.md#reminder-practice">交代事情</a></td><td><strong>朋友沒說幾點，助手會自己猜嗎？</strong><br>核對提醒草稿，看時間有沒有標成「待確認」，再確認訊息還沒送出。</td></tr>
-<tr><td><strong>A2</strong> · <a href="branches/for-everyday-users.md#agent-permissions">管好權限</a></td><td><strong>助手想看行事曆，該讓它做什麼？</strong><br>替兩個人找聚餐時間，看懂哪些權限用不到。</td></tr>
-<tr><td><strong>A3</strong> · <a href="branches/for-everyday-users.md#save-a-habit">記住習慣</a></td><td><strong>開新對話，它還記得我不吃辣嗎？</strong><br>請它記住一個習慣，換一份菜單試試，再請它忘掉。</td></tr>
-<tr><td><strong>A4</strong> · <a href="branches/for-everyday-users.md#schedule-and-stop">定時與停止</a></td><td><strong>沒開 App，它還在做什麼？</strong><br>設一個倒垃圾提醒，找到排程清單，再把它刪掉。</td></tr>
+<tr><td><strong>A2</strong> · <a href="branches/for-everyday-users.md#agent-permissions">連接與權限</a></td><td><strong>助手想看行事曆，該讓它做什麼？</strong><br>替兩個人找聚餐時間，看懂哪些權限用不到。</td></tr>
+<tr><td><strong>A3</strong> · <a href="branches/for-everyday-users.md#make-a-skill">做成 Skill</a></td><td><strong>每次約飯，都要從頭講一遍嗎？</strong><br>把約飯的步驟存成 Skill，換人換時間再試四次。</td></tr>
+<tr><td><strong>A4</strong> · <a href="branches/for-everyday-users.md#build-a-workflow">串成流程</a></td><td><strong>約一次聚餐，怎麼從頭接到尾？</strong><br>把讀訊息、找時段、寫邀請和設提醒接起來，該問你時會停。</td></tr>
 <tr><td><strong>選修</strong> · <a href="stages/08-agent-interfaces.md">操作網頁</a></td><td><strong>只想查上課時間，助手該按「立即報名」嗎？</strong><br>手機就能試開頭的公告練習。</td></tr>
 </tbody>
 </table>

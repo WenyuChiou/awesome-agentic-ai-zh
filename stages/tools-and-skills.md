@@ -1,14 +1,14 @@
-# Stage 3 — 工具、連接與技能
+# Stage 3 — 工具、連接、技能與記憶
 
 > **繁體中文** | 简体中文（待翻譯） | English（待翻譯）
 
-<!-- freshness: canonical=stages/tools-and-skills.md; verified_on=2026-12-22; scope=skills,connectors,mcp,availability; max_age_days=90 -->
+<!-- freshness: canonical=stages/tools-and-skills.md; verified_on=2026-12-22; scope=skills,connectors,mcp,memory,availability; max_age_days=90 -->
 
 今晚想煮番茄炒蛋。家裡的蛋過期了嗎？巷口超市幾點關門？助手再聰明，也不會自己知道。
 
-可以把助手想成來家裡幫忙煮飯的人。他會做菜，但是要有鍋子、有櫃子的鑰匙，也要知道你家的食譜。這一章就在講這幾樣東西。
+可以把助手想成來家裡幫忙煮飯的人。他會做菜，但是要有鍋子、櫃子的鑰匙和你家的食譜，還要記得你不吃辣。這一章就在講這幾樣東西。
 
-三條路線都會用到，建議先花 30 分鐘看完。用手機就能做，不用寫程式。
+**不管你之後走哪條路線，都會用到這些觀念。** 建議先花 40 分鐘看完。用手機就能做，不用寫程式。
 
 [先試第一題](#tool-or-ask)
 
@@ -16,9 +16,10 @@
 
 - 分清哪些事助手自己就能做，哪些要用工具、連帳號，或先問你。
 - 說出連接器和 MCP 差在哪裡。
+- 請助手記住一個小習慣，也會請它忘掉。
 - 把一套步驟寫成卡片，換一道菜也能用。
 
-## 🧩 先認識五個核心詞
+## 🧩 先認識七個核心詞
 
 不用背。先看中間的比喻，做練習時再回來對照。
 
@@ -33,13 +34,21 @@
 <tr><td><strong>MCP（Model Context Protocol，模型上下文協定）</strong></td><td>規格一樣的插座。不同牌子的電鍋都插得上。</td><td>服務照這個規格做好接頭，支援 MCP 的助手就能接上。</td></tr>
 </tbody>
 <tbody>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">記得你的事</th><td><strong>記憶（Memory）</strong></td><td>來過幾次，他就知道你不吃辣。</td><td>把你的習慣存下來，下次開新對話還會用到。</td></tr>
+</tbody>
+<tbody>
 <tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">照步驟做</th><td><strong>技能（Skill）</strong></td><td>一張食譜。寫一次，下次照著做。</td><td>把「買菜前檢查」的步驟存起來，要用時再拿出來。</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">動手之前</th><td><strong>核准（Approval）</strong></td><td>要花錢買菜，先打電話問你。</td><td>下單、寄出或刪除之前停下來，等你同意。</td></tr>
 </tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">全部串起來</th><td><strong>工作流程（Workflow）</strong></td><td>看冰箱、買菜、下鍋、上桌，一步接一步。</td><td>前一步的結果交給下一步，該問你的地方就停。</td></tr>
+</tbody>
 </table>
 </div>
+
+**記憶和 Skill 差在哪？** 記憶是知道你的事，例如你不吃辣。Skill 是知道事情怎麼做，例如買菜前要檢查什麼。
 
 **連接器和 MCP 差在哪？** 連接器是你按「連接」時看到的那個服務。MCP 是背後的接頭規格。只用現成助手的話，會選連接器、會管權限就夠了。要改程式或自己做助手，才需要動手設定 MCP。
 
@@ -56,13 +65,15 @@
 | 有好幾個步驟，以後還會用 | 存成 Skill | 買菜前檢查 |
 | 資料放在別的服務裡 | 開連接器，只給這次要用的權限 | 看購物清單 |
 | 會花錢、會寄出，或刪了救不回來 | 先看內容，再核准 | 下單買雞蛋 |
+| 上面好幾樣要接著做 | 串成工作流程 | 檢查冰箱、列清單，等你同意再下單 |
 
 </div>
 
 ## 📚 必修閱讀
 
-1. [Claude 說明中心 — What are skills?](https://support.claude.com/en/articles/12512176-what-are-skills)　做練習 2 前，看 Skill 裡面放了什麼。
-2. [MCP 官方介紹](https://modelcontextprotocol.io/docs/getting-started/intro)　看懂「共用接頭」的比喻就好。設定等走到路線 B 或 C 再學。
+1. [Claude 說明中心 — What are skills?](https://support.claude.com/en/articles/12512176-what-are-skills)　做練習 3 前，看 Skill 裡面放了什麼。
+2. [Claude 說明中心 — Chat search and memory](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context)　做練習 2 前，看記憶怎麼查看、修改和刪除。
+3. [MCP 官方介紹](https://modelcontextprotocol.io/docs/getting-started/intro)　看懂「共用接頭」的比喻就好。設定等走到路線 B 或 C 再學。
 
 ## 🛠 動手練習
 
@@ -98,8 +109,45 @@
 
 **如果它說「蛋已經買好了」呢？** 你沒有連任何帳號，它買不到。以後連了帳號，也建議看訂單，別只看它怎麼說。
 
+<a id="remember-and-forget"></a>
+### 練習 2：請它記住一件小事，再請它忘掉
+
+常去的麵店，老闆會記得你不吃辣。助手也可以，只是要你先開口。
+
+**① 請助手記住。** 建議先用這個假的習慣練習，最後會刪掉。
+
+```text
+請記住：我不吃辣。
+以後幫我選菜，
+每道菜寫一句理由。
+```
+
+**② 開新對話，只貼菜單。** 不要再說一次你不吃辣。
+
+```text
+幫我選兩道菜。
+1. 麻婆豆腐（辣）
+2. 番茄炒蛋
+3. 宮保雞丁（辣）
+4. 炒高麗菜
+5. 酸辣湯（辣）
+```
+
+它應該選番茄炒蛋和炒高麗菜，也各寫了一句理由。
+
+**③ 請它忘掉。** 說「忘掉我不吃辣」，再開新對話問「你記得我不吃什麼嗎？」。能打開記憶清單的話，建議也去看一眼。
+
+**沒有記憶功能？** 把第一段存在手機筆記，每次和菜單一起貼上，效果一樣。
+
+**哪些事適合請它記住？**
+
+- **小習慣可以記。** 密碼、病歷和別人的私事，建議都不要。
+- **會過敏的東西，每次都再說一次。** 助手可能漏看，這種錯不能賭。
+- **會變的事，用到時再查。** 例如超市幾點關門。
+- **刪掉對話，不等於刪掉記憶。** 記憶通常要另外刪。
+
 <a id="step-card"></a>
-### 練習 2：寫一張步驟卡，換一道菜再用一次
+### 練習 3：寫一張步驟卡，換一道菜再用一次
 
 **① 貼上步驟卡和今晚的菜。**
 
@@ -171,7 +219,7 @@ description: >-
 
 ## 🎯 精選資源
 
-<div class="reader-resource-catalog" role="region" tabindex="0" aria-label="工具、連接與技能的學習資源">
+<div class="reader-resource-catalog" role="region" tabindex="0" aria-label="工具、連接、技能與記憶的學習資源">
 <table align="center">
 <thead><tr><th scope="col">分類</th><th scope="col">專案／文件</th><th scope="col">評分</th><th scope="col">用途</th><th scope="col">限制</th></tr></thead>
 <tbody>
@@ -190,22 +238,17 @@ description: >-
 
 - [ ] 我能說出查超市、看購物清單和買蛋，各需要什麼。
 - [ ] 我能用一句話說出連接器和 MCP 的差別。
+- [ ] 助手記住了一個小習慣，最後也忘掉了。
 - [ ] 同一張步驟卡用在兩道菜上，買菜清單都對。
-- [ ] 我知道小習慣交給記憶，一整套步驟交給 Skill。
+- [ ] 我能舉一個例子，說出什麼交給記憶、什麼交給 Skill。
 
 <a id="next-steps"></a>
 ## 接下來走哪一條？
 
-這五樣東西，三條路線都會再用到，只是動手的地方不同。
+觀念都一樣，只是動手的地方不同。每條路線最後，都會串成一套工作流程。
 
-<div class="reader-table-picker" align="center" markdown="1">
-
-| 你想做什麼 | 工具和連接 | Skill |
-|:---|:---|:---|
-| [A · 讓助手處理小事](../branches/for-everyday-users.md) | 選連接器，管好權限 | 存一張卡，重複用 |
-| [B · 請助手改檔案、寫程式](../tracks/cli/A1-cli-intro.md) | 替 Coding agent 設定 MCP | 寫 `SKILL.md`，分給同事 |
-| [C · 自己寫一套工作流程](03-tool-use-and-hello-agent.md) | 用程式做工具，再接 MCP | 決定程式何時載入哪些步驟 |
-
-</div>
+- **[A · 讓助手處理小事](../branches/for-everyday-users.md)**　選連接器、管好權限，把常做的事存成 Skill。最後串出「約一次聚餐」。
+- **[B · 請助手改檔案、寫程式](../tracks/cli/A1-cli-intro.md)**　替 Coding agent 設定 MCP，寫 `SKILL.md` 分給同事。最後串出「改檔、檢查、交給同事看」。
+- **[C · 自己寫一套工作流程](03-tool-use-and-hello-agent.md)**　用程式做工具，再接 MCP。最後自己決定每一步何時跑、何時停。
 
 還沒想好的話，建議先走 A。不用安裝，做完也比較清楚自己想要什麼。

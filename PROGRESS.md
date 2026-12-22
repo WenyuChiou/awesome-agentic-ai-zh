@@ -19,8 +19,8 @@
 
 - [ ] 我能[核對提醒草稿](branches/for-everyday-users.md#reminder-practice)，確認助手沒猜時間、沒送出。（A1）
 - [ ] 我能說出[哪些權限這次用不到](branches/for-everyday-users.md#agent-permissions)。時間對不上時，助手會問我。（A2）
-- [ ] 我請助手[記住一個習慣](branches/for-everyday-users.md#save-a-habit)，改過一次，最後也刪掉了。（A3）
-- [ ] 我找得到[排程清單](branches/for-everyday-users.md#schedule-and-stop)，也刪掉了用不到的提醒。（A4）
+- [ ] 我把一件常做的事[做成 Skill](branches/for-everyday-users.md#make-a-skill)，換人換時間也做得對。（A3）
+- [ ] 我把幾個步驟[串成一套流程](branches/for-everyday-users.md#build-a-workflow)，該問我時會停下來。（A4）
 
 做完 A1 就可以[做比價專題](CAPSTONE.md#track-a-project)，不用學終端機。
 
@@ -41,7 +41,7 @@
 - [ ] **Stage 2 — Prompt 設計** · [`stages/02-prompt-engineering.md`](stages/02-prompt-engineering.md)
   用提示詞排東京行程，再改一個條件，核對結果。
 
-- [ ] **Stage 3 — 工具、連接與技能** · [`stages/tools-and-skills.md`](stages/tools-and-skills.md)
+- [ ] **Stage 3 — 工具、連接、技能與記憶** · [`stages/tools-and-skills.md`](stages/tools-and-skills.md)
   我能分清哪些事要用工具、連帳號或先問我，也寫過一張換道菜也能用的步驟卡。
 
 ---

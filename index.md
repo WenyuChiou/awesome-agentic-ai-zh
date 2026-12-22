@@ -63,9 +63,9 @@ Stage 0–3 是共用基礎。想直接用助手就選 A，想改檔案或寫程
 </a>
 <ol class="aaz-map-stops" role="list">
 <li><a href="branches/for-everyday-users.md#reminder-practice" aria-label="A1 · 交代事情"><span class="aaz-glyph aaz-glyph--prompt" aria-hidden="true"></span><span>交代事情</span></a></li>
-<li><a href="branches/for-everyday-users.md#agent-permissions" aria-label="A2 · 管好權限"><span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span><span>管好權限</span></a></li>
-<li><a href="branches/for-everyday-users.md#save-a-habit" aria-label="A3 · 記住習慣"><span class="aaz-glyph aaz-glyph--memory" aria-hidden="true"></span><span>記住習慣</span></a></li>
-<li><a href="branches/for-everyday-users.md#schedule-and-stop" aria-label="A4 · 定時與停止"><span class="aaz-glyph aaz-glyph--check" aria-hidden="true"></span><span>定時停止</span></a></li>
+<li><a href="branches/for-everyday-users.md#agent-permissions" aria-label="A2 · 連接與權限"><span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span><span>連接權限</span></a></li>
+<li><a href="branches/for-everyday-users.md#make-a-skill" aria-label="A3 · 做成 Skill"><span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span><span>做成 Skill</span></a></li>
+<li><a href="branches/for-everyday-users.md#build-a-workflow" aria-label="A4 · 串成流程"><span class="aaz-glyph aaz-glyph--workflow" aria-hidden="true"></span><span>串成流程</span></a></li>
 </ol>
 </div>
 <div class="aaz-map-lane aaz-map-lane-b">
@@ -122,7 +122,7 @@ Stage 0–3 是共用基礎。想直接用助手就選 A，想改檔案或寫程
 
 **只用 App，就能走完路線 A。** 朋友約聚餐，請你星期五前回覆，沒說幾點。先[核對提醒草稿](branches/for-everyday-users.md#reminder-practice)，看時間有沒有標成「待確認」，再確認訊息還沒送出。
 
-接著[看懂行事曆權限](branches/for-everyday-users.md#agent-permissions)、[請它記住你不吃辣](branches/for-everyday-users.md#save-a-habit)，最後[把用不到的提醒刪掉](branches/for-everyday-users.md#schedule-and-stop)。
+接著[看懂行事曆權限](branches/for-everyday-users.md#agent-permissions)，再[把約飯的步驟做成 Skill](branches/for-everyday-users.md#make-a-skill)。最後[串成一套流程](branches/for-everyday-users.md#build-a-workflow)，從讀訊息做到設提醒。
 
 [Track A · 用助手整理報價](CAPSTONE.md#track-a-project)　做完提醒練習，就能開始。
 
@@ -215,8 +215,8 @@ Stage 0–3 是共用基礎。想直接用助手就選 A，想改檔案或寫程
   </a></li>
 <li><a href="stages/tools-and-skills.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 3</span>
-    <span class="aaz-route-title">工具、連接與技能</span>
-    <span class="aaz-route-result">用煮晚餐分清工具、連接器、MCP 和 Skill，再寫一張步驟卡。</span>
+    <span class="aaz-route-title">工具、連接、技能與記憶</span>
+    <span class="aaz-route-result">用煮晚餐認識 MCP、Skill 和記憶，再寫一張步驟卡。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 

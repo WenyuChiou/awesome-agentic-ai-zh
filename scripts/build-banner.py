@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE_COMMIT = "46f80af72075f8eb9d2344879385a0792fe63800"
 SVG_NS = "{http://www.w3.org/2000/svg}"
 LOCALES = {
-    "zh-TW": dict(suffix="", title="AI Agent 學習路徑", desc="先讀共用基礎 Stage 0–3，再選一條路線。路線 A 用手機或網頁直接用助手，A1 到 A4 是交代事情、管好權限、記住習慣、定時與停止。路線 B 用 Coding agent 開發，B1 到 B5 是改檔案、改程式、存規則、接工具、團隊協作。路線 C 自己建一套 Agentic Workflow，C1 到 C4 是用工具、排流程、找資料、做測試，C5 選修。三條路線都可以選修操作介面。也可直接選角色。"),
+    "zh-TW": dict(suffix="", title="AI Agent 學習路徑", desc="先讀共用基礎 Stage 0–3，再選一條路線。路線 A 用手機或網頁直接用助手，A1 到 A4 是交代事情、連接與權限、做成 Skill、串成流程。路線 B 用 Coding agent 開發，B1 到 B5 是改檔案、改程式、存規則、接工具、團隊協作。路線 C 自己建一套 Agentic Workflow，C1 到 C4 是用工具、排流程、找資料、做測試，C5 選修。三條路線都可以選修操作介面。也可直接選角色。"),
     "en": dict(suffix=".en", title="AI Agent Learning Paths", desc="Start with the shared Stages 0–2, then pick a track. Track A uses an agent on your phone or the web in four stops: hand off a task, set access, save a habit, schedule and stop. Track B edits files with a coding agent: B1, B2, Stage 5, B3. Track C builds your own agentic workflow: 3, 4, 6, 7, with 7.5 optional. Stage 8 is optional on every track. You can also start by role."),
     "zh-Hans": dict(suffix=".zh-Hans", title="AI Agent 学习路径", desc="先读共用基础 Stage 0–2，再选一条路线。路线 A 用手机或网页直接用助手，四站是交代事情、管好权限、记住习惯、定时与停止。路线 B 用 Coding agent 改文件，顺序是 B1、B2、Stage 5、B3。路线 C 自己建一套 Agentic Workflow，顺序是 3、4、6、7，7.5 选修。三条路线都可以选修 Stage 8。也可直接选角色。"),
 }
@@ -118,7 +118,7 @@ def card_boxes(locale):
 # Pin the compressed artwork payloads independently of overlay generation.
 ART_QUALITY = 92
 ART_HASHES = {
-    "zh-TW": "2cd491a0fac5aeda6cb703533ac23b333ec6d5c18fa4972cd32500b6d58c6327",
+    "zh-TW": "7c039fe07f8de5560e9e85991642c37dc7f2baa473a5ee1240f09cfd7d87b40c",
     "en": "",
     "zh-Hans": "",
 }

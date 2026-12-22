@@ -417,6 +417,6 @@ python starter.py
 
 <a id="next-steps"></a>
 
-**下一站：[Stage 3 — 工具、連接與技能](tools-and-skills.md)**
+**下一站：[Stage 3 — 工具、連接、技能與記憶](tools-and-skills.md)**
 
 話說清楚了，助手還是不知道超市幾點關門。建議先花 30 分鐘認識工具和 Skill，再選 A、B 或 C。

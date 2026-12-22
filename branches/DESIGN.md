@@ -47,7 +47,7 @@ audience 切太細會：
 | <img class="course-symbol" src="../resources/ui/course/developer.webp" width="28" height="28" alt=""> 開發者 | 「我有 10 個 PR 要 review、每個 codebase 都不同 convention」 | git-native CLI、IDE coding agent、code review skill |
 | <img class="course-symbol" src="../resources/ui/course/teacher.webp" width="28" height="28" alt=""> 教師 | 「備課要花 4 小時、我手上的 prompt 都太通用」 | 學科特化 prompt、課程素材、評量自動化 |
 | <img class="course-symbol" src="../resources/ui/course/knowledge-worker.webp" width="28" height="28" alt=""> 知識工作者 | 「每天信箱 100 封、會議紀錄要轉成 action items、隔天還要寫 weekly report」 | Email triage、會議紀錄、自動化 workflow |
-| <img class="course-symbol" src="../resources/ui/course/everyday-users.webp" width="28" height="28" alt=""> 日常使用者 | 「我不寫 code，但想用 AI 改善生活，不知道從哪開始」 | 走路線 A 的四站：交代事情、管好權限、記住習慣、定時與停止 |
+| <img class="course-symbol" src="../resources/ui/course/everyday-users.webp" width="28" height="28" alt=""> 日常使用者 | 「我不寫 code，但想用 AI 改善生活，不知道從哪開始」 | 走路線 A 的四站：交代事情、連接與權限、做成 Skill、串成流程 |
 
 每個 branch 的 entry 選入都應該回到「能不能解決核心 pain」這個問題。如果不能，就是 entry 該放別的地方。
 
@@ -65,7 +65,7 @@ audience 切太細會：
 
 教師頁的安全線與新圖都不能暗示 AI 可以自行評分、診斷學生、推測特殊教育需求或用單次輸出判定能力。圖只表達教師把關循環，不取代 Human Review、校方政策或所在地規則；三語版本必須保持相同五步、同一箭頭方向與各自語系文字。
 
-日常使用者頁就是**路線 A**，A1–A4 放在同一頁，用同一場聚餐串起來。每一站教一種本事：A1 不多猜、A2 只給用得到的權限、A3 記住也能刪掉、A4 找得到也停得掉。核心詞固定六個：**個人助手**、**幻覺**、**人工核准關卡**、**提示注入**、**記憶**、**排程**，按站分組。提示詞、工具、連接器、MCP 和 Skill 在共用的 Stage 3 教，這頁不重複定義。
+日常使用者頁就是**路線 A**，A1–A4 放在同一頁，用同一場聚餐串起來。每一站比上一站多一樣東西：A1 只有一則訊息，A2 多了行事曆和權限，A3 多了一張做成 Skill 的步驟卡，A4 把前三站串成流程，並設提醒。核心詞固定六個：**個人助手**、**幻覺**、**人工核准關卡**、**提示注入**、**觸發條件**、**排程**，按站分組。工具、連接器、MCP、Skill、記憶、核准和工作流程在共用的 Stage 3 教觀念，三條路線都要先讀。Stage 3 只看懂和試用步驟卡，A3 才從頭做一個，還要測該用、缺資料、該停和不該用四種情況。
 
 第一題只用虛構訊息，固定輸出 `Draft`、`Facts copied`、`Needs confirmation`，不能猜測或自行傳送。每一站都要能在沒連帳號、沒有該功能時做完。用手機和網頁就能走完，不要求命令列。CLI Agent 留在路線 B，本機模型與「資料是否留在裝置」的說明放在設定指南。
 
