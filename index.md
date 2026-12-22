@@ -22,8 +22,9 @@ hide:
 
 <div class="aaz-start-actions" markdown="1">
 
-[<span class="aaz-glyph aaz-glyph--setup" aria-hidden="true"></span><span class="aaz-choice"><strong>A · 用現成的助手</strong> <span class="aaz-choice-task">把一則訊息變成提醒，免寫程式。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](branches/for-everyday-users.md#-第一個練習把虛構訊息變成可核對的提醒){ .aaz-primary }
-[<span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>B · 自己打造助手</strong> <span class="aaz-choice-task">從 Stage 3 開始，教它使用工具。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](stages/03-tool-use-and-hello-agent.md){ .aaz-build }
+[<span class="aaz-glyph aaz-glyph--setup" aria-hidden="true"></span><span class="aaz-choice"><strong>A · 直接用 AI Agent</strong> <span class="aaz-choice-task">把一則訊息變成提醒，免寫程式。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](branches/for-everyday-users.md#-第一個練習把虛構訊息變成可核對的提醒){ .aaz-primary }
+[<span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · 開發或寫程式</strong> <span class="aaz-choice-task">請 Coding agent 改一行，再還原。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](tracks/cli/A1-cli-intro.md){ .aaz-coding }
+[<span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>C · 自己建一套 Agentic Workflow</strong> <span class="aaz-choice-task">從 Stage 3 開始，教它使用工具。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](stages/03-tool-use-and-hello-agent.md){ .aaz-build }
 
 [看課程地圖](#course-map)
 [排學習計畫](resources/study-plan.md)
@@ -35,7 +36,7 @@ hide:
 
 ## 課程地圖
 
-Stage 0–2 是共用基礎。點 A 就能用 App 練習，想練習改檔，再選 A1。也可以[按情境挑練習](#role-exercises)。
+Stage 0–2 是共用基礎。想直接用助手就選 A，想改檔案或寫程式選 B，想自己建流程選 C。也可以[按情境挑練習](#role-exercises)。
 
 <div class="aaz-map-foundation" markdown="1">
 
@@ -56,31 +57,43 @@ Stage 0–2 是共用基礎。點 A 就能用 App 練習，想練習改檔，再
 <div class="aaz-map-lane aaz-map-lane-a">
 <a href="branches/for-everyday-users.md#reminder-practice" class="aaz-map-track">
   <span class="aaz-map-letter">Track A</span>
-  <strong>用現成的助手</strong>
+  <strong>直接用 AI Agent</strong>
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
 <ol class="aaz-map-stops" role="list">
-<li><a href="tracks/cli/A1-cli-intro.md" aria-label="A1 · 改一行，再還原"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span>A1</span></a></li>
-<li><a href="tracks/cli/A2-cli-workflow.md" aria-label="A2 · 換一則通知，沿用規則"><span class="aaz-glyph aaz-glyph--workflow" aria-hidden="true"></span><span>A2</span></a></li>
-<li><a href="stages/05-claude-code-ecosystem.md" class="aaz-map-shared" aria-label="5 · Claude Code 生態 · 兩條路共用的站"><span class="aaz-glyph aaz-glyph--ecosystem" aria-hidden="true"></span><span>5</span></a></li>
-<li><a href="tracks/cli/A3-cli-production.md" aria-label="A3 · 接進真實工作"><span class="aaz-glyph aaz-glyph--integrate" aria-hidden="true"></span><span>A3</span></a></li>
-<li><a href="stages/08-agent-interfaces.md" class="aaz-map-shared aaz-map-reading" aria-label="8 · Agent 介面 · Track A 選修"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span>8</span></a></li>
+<li><a href="branches/for-everyday-users.md#reminder-practice" aria-label="第 1 站 · 交代事情"><span class="aaz-glyph aaz-glyph--prompt" aria-hidden="true"></span><span>交代事情</span></a></li>
+<li><a href="branches/for-everyday-users.md#agent-permissions" aria-label="第 2 站 · 管好權限"><span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span><span>管好權限</span></a></li>
+<li><a href="tracks/cli/A2-cli-workflow.md#cli-5" aria-label="第 3 站 · 記住習慣"><span class="aaz-glyph aaz-glyph--memory" aria-hidden="true"></span><span>記住習慣</span></a></li>
+<li><a href="examples/capstone/quotation-review/README.md#哪一封信值得提醒你" class="aaz-map-reading" aria-label="第 4 站 · 定時停止 · 選讀"><span class="aaz-glyph aaz-glyph--check" aria-hidden="true"></span><span>定時停止</span></a></li>
 </ol>
 </div>
 <div class="aaz-map-lane aaz-map-lane-b">
-<a href="stages/03-tool-use-and-hello-agent.md" class="aaz-map-track">
+<a href="tracks/cli/A1-cli-intro.md" class="aaz-map-track">
   <span class="aaz-map-letter">Track B</span>
-  <strong>打造自己的 Agent</strong>
+  <strong>用 Coding agent 開發</strong>
+  <span class="aaz-map-arrow" aria-hidden="true">→</span>
+</a>
+<ol class="aaz-map-stops" role="list">
+<li><a href="tracks/cli/A1-cli-intro.md" aria-label="B1 · 改一行，再還原"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span>B1</span></a></li>
+<li><a href="tracks/cli/A2-cli-workflow.md" aria-label="B2 · 換一則通知，沿用規則"><span class="aaz-glyph aaz-glyph--workflow" aria-hidden="true"></span><span>B2</span></a></li>
+<li><a href="stages/05-claude-code-ecosystem.md" aria-label="5 · Claude Code 生態"><span class="aaz-glyph aaz-glyph--ecosystem" aria-hidden="true"></span><span>5</span></a></li>
+<li><a href="tracks/cli/A3-cli-production.md" aria-label="B3 · 接進真實工作"><span class="aaz-glyph aaz-glyph--integrate" aria-hidden="true"></span><span>B3</span></a></li>
+<li><a href="stages/08-agent-interfaces.md" class="aaz-map-reading" aria-label="8 · Agent 介面 · Track B 選修"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span>8</span></a></li>
+</ol>
+</div>
+<div class="aaz-map-lane aaz-map-lane-c">
+<a href="stages/03-tool-use-and-hello-agent.md" class="aaz-map-track">
+  <span class="aaz-map-letter">Track C</span>
+  <strong>自己建 Agentic Workflow</strong>
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
 <ol class="aaz-map-stops" role="list">
 <li><a href="stages/03-tool-use-and-hello-agent.md" aria-label="3 · 工具使用與第一個 Agent Loop"><span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span>3</span></a></li>
 <li><a href="stages/04-agent-frameworks.md" aria-label="4 · Workflow Graph 與 Agent 框架"><span class="aaz-glyph aaz-glyph--branches" aria-hidden="true"></span><span>4</span></a></li>
-<li><a href="stages/05-claude-code-ecosystem.md#track-b-start" class="aaz-map-shared" aria-label="5 · Claude Code 生態 · 兩條路共用的站"><span class="aaz-glyph aaz-glyph--ecosystem" aria-hidden="true"></span><span>5</span></a></li>
 <li><a href="stages/06-memory-rag.md" aria-label="6 · 記憶與文件檢索"><span class="aaz-glyph aaz-glyph--memory" aria-hidden="true"></span><span>6</span></a></li>
 <li><a href="stages/07-multi-agent-production.md" aria-label="7 · Agent Production Engineering"><span class="aaz-glyph aaz-glyph--launch" aria-hidden="true"></span><span>7</span></a></li>
 <li><a href="stages/07.5-advanced-agentic-concepts.md" class="aaz-map-reading" aria-label="7.5 · 進階概念（選讀） · 進階選讀"><span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span><span>7.5</span></a></li>
-<li><a href="stages/08-agent-interfaces.md" class="aaz-map-shared" aria-label="8 · Agent 介面 · Track B 主線"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span>8</span></a></li>
+<li><a href="stages/08-agent-interfaces.md" class="aaz-map-reading" aria-label="8 · Agent 介面 · Track C 選修"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span>8</span></a></li>
 </ol>
 </div>
 
@@ -98,7 +111,7 @@ Stage 0–2 是共用基礎。點 A 就能用 App 練習，想練習改檔，再
 
 下雨了，你想把逛公園改成逛博物館。助手可以查哪幾間有開、票價多少。就算有購票權限，也得先問你要不要買票。
 
-**第一次接觸？** [從 Stage 0 認識 AI 代理人](stages/00-foundations.md){ target="_self" }。想用 [Meta Muse](https://muse.ai/) 這類 App，選 A。想自己設計工作流程，選 B。
+**第一次接觸？** [從 Stage 0 認識 AI 代理人](stages/00-foundations.md){ target="_self" }。想直接用 [Meta Muse](https://muse.ai/) 這類 App，選 A。想開發或寫程式，選 B。想自己建一套 Agentic Workflow，選 C。
 
 [試一次餐費報帳](stages/00-foundations.md#expense-practice){ target="_self" }　用三筆餐費，請助手分開算出花了多少、能報多少。
 
@@ -106,21 +119,27 @@ Stage 0–2 是共用基礎。點 A 就能用 App 練習，想練習改檔，再
 
 <div class="aaz-next-a" markdown="1">
 
-**只用 App，也可以走完路線 A。** 朋友說「星期五前交海報」，沒說幾點。先[核對提醒草稿](branches/for-everyday-users.md#reminder-practice)，看時間有沒有標成「待確認」，再確認訊息還沒送出。
+**只用 App，就能走完路線 A。** 朋友說「星期五前交海報」，沒說幾點。先[核對提醒草稿](branches/for-everyday-users.md#reminder-practice)，看時間有沒有標成「待確認」，再確認訊息還沒送出。
 
 接著[看懂行事曆權限](branches/for-everyday-users.md#agent-permissions)，試試[用同一條規則檢查兩則通知](tracks/cli/A2-cli-workflow.md#cli-5)。助手支援排程的話，還可以選讀[如何定時查看報價](examples/capstone/quotation-review/README.md#哪一封信值得提醒你)。
 
-想試著改一行再還原？[到 A1 用副本練習](tracks/cli/A1-cli-intro.md)。桌面程式、編輯器或終端機都可以。
-
-[Track A · 用助手整理報價](CAPSTONE.md#track-a-project)　用 App 做完提醒練習，就能開始。用終端機則先通過共用基礎、A1、A2、Stage 5 核心和 A3 的自評。Stage 8 選修。
+[Track A · 用助手整理報價](CAPSTONE.md#track-a-project)　做完提醒練習，就能開始。
 
 </div>
 
 <div class="aaz-next-b" markdown="1">
 
+**想讓助手改檔案？** [到 B1 用副本練習](tracks/cli/A1-cli-intro.md)，試著改一行再還原。桌面程式、編輯器或終端機都可以。
+
+[Track B · 用助手整理報價](CAPSTONE.md#track-a-project)　先通過共用基礎、B1、B2、Stage 5 核心和 B3 的自評。Stage 8 選修。
+
+</div>
+
+<div class="aaz-next-c" markdown="1">
+
 **想自己寫程式？** 先看[開發前準備](resources/first-python.md#developer-tools){ target="_self" }，再[用 Python 跑一次範例](resources/first-python.md#first-local-exercise){ target="_self" }。
 
-[Track B · 做一個比價工具](CAPSTONE.md#track-b-project)　完成 Stage 0–8 主線就可以開始。Stage 7.5 選修。
+[Track C · 做一個比價工具](CAPSTONE.md#track-b-project)　完成 Stage 0–4、6、7 就可以開始。Stage 5、7.5 和 8 選修。
 
 </div>
 
@@ -172,7 +191,7 @@ Stage 0–2 是共用基礎。點 A 就能用 App 練習，想練習改檔，再
 
 ## 從 Stage 0 到 Stage 8，各章會做什麼？
 
-先學會核對資料，再把工具接起來。Stage 5 兩條路線都用得到。走 B 可以從 Stage 7 直接到 Stage 8。
+先學會核對資料，再把工具接起來。Stage 5 在路線 B。走 C 可以從 Stage 4 直接到 Stage 6。
 
 <ul class="aaz-route-list aaz-catalog" role="list">
 <li><a href="stages/00-foundations.md" target="_self" class="aaz-route-link">

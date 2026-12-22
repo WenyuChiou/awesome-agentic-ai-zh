@@ -3,7 +3,7 @@
    this refines brand color, the home hero, grid cards, and tables. */
 
 /* ---- One palette for the cover, the lessons and the navigation ----
-   Warm paper, green for Track A and links, clay for Track B.
+   Warm paper, blue for Track A, green for Track B and links, clay for Track C.
    The scheme and primary attributes together outrank Material's indigo. */
 body[data-md-color-scheme][data-md-color-primary] {
   --aaz-paper: #faf6ec;
@@ -15,11 +15,14 @@ body[data-md-color-scheme][data-md-color-primary] {
   --aaz-link-strong: #1f4a3e;
   --aaz-line: #dadccd;
   --aaz-rail: #84897a;
-  --aaz-track-a: #ebf3ec;
-  --aaz-track-a-edge: #c6dbcd;
-  --aaz-track-b: #faeee5;
-  --aaz-track-b-edge: #ebd0c3;
-  --aaz-track-b-ink: #8a4b3c;
+  --aaz-track-a: #e9f1fa;
+  --aaz-track-a-edge: #c3d6ea;
+  --aaz-track-a-ink: #24588c;
+  --aaz-track-b: #ebf3ec;
+  --aaz-track-b-edge: #c6dbcd;
+  --aaz-track-c: #faeee5;
+  --aaz-track-c-edge: #ebd0c3;
+  --aaz-track-c-ink: #8a4b3c;
   --aaz-code: #f1ecdf;
 
   --aaz-button: var(--aaz-link);
@@ -27,7 +30,7 @@ body[data-md-color-scheme][data-md-color-primary] {
   --aaz-nav-paper: var(--aaz-card);
   --aaz-nav-border: var(--aaz-line);
   --aaz-nav-ink: var(--aaz-ink);
-  --aaz-nav-active: var(--aaz-track-a);
+  --aaz-nav-active: var(--aaz-track-b);
   --aaz-nav-accent: var(--aaz-link);
 
   --md-default-bg-color: var(--aaz-paper);
@@ -48,7 +51,7 @@ body[data-md-color-scheme][data-md-color-primary] {
   --md-typeset-color: var(--aaz-ink);
   --md-typeset-a-color: var(--aaz-link);
   --md-typeset-table-color: var(--aaz-line);
-  --md-typeset-table-color--light: color-mix(in srgb, var(--aaz-track-a) 45%, transparent);
+  --md-typeset-table-color--light: color-mix(in srgb, var(--aaz-track-b) 45%, transparent);
   --md-admonition-bg-color: var(--aaz-card);
   --md-admonition-fg-color: var(--aaz-ink);
   --md-footer-bg-color: var(--aaz-code);
@@ -70,11 +73,14 @@ body[data-md-color-scheme][data-md-color-primary] {
     --aaz-link-strong: #bfe0d0;
     --aaz-line: #3d4a43;
     --aaz-rail: #87958b;
-    --aaz-track-a: #263d36;
-    --aaz-track-a-edge: #3f6156;
-    --aaz-track-b: #3b2e2a;
-    --aaz-track-b-edge: #664b42;
-    --aaz-track-b-ink: #e0a898;
+    --aaz-track-a: #24344a;
+    --aaz-track-a-edge: #41597a;
+    --aaz-track-a-ink: #a6c8ee;
+    --aaz-track-b: #263d36;
+    --aaz-track-b-edge: #3f6156;
+    --aaz-track-c: #3b2e2a;
+    --aaz-track-c-edge: #664b42;
+    --aaz-track-c-ink: #e0a898;
     --aaz-button-ink: #1e2421;
     --aaz-code: #2b342f;
     --md-primary-bg-color: #1e2421;
@@ -135,7 +141,7 @@ body[data-md-color-scheme][data-md-color-primary] {
 
 .md-typeset.md-content__inner blockquote {
   background: var(--aaz-nav-active);
-  border-inline-start: 3px solid var(--aaz-track-a-edge);
+  border-inline-start: 3px solid var(--aaz-track-b-edge);
   border-radius: 0 .4rem .4rem 0;
   color: var(--aaz-ink);
   padding: .7rem .9rem;
@@ -160,7 +166,7 @@ body :is(.md-header, .md-tabs) {
   opacity: 1;
   padding-inline: .32rem;
 }
-.md-tabs .md-tabs__link:hover { border-block-end-color: var(--aaz-track-a-edge); }
+.md-tabs .md-tabs__link:hover { border-block-end-color: var(--aaz-track-b-edge); }
 .md-tabs .md-tabs__item--active .md-tabs__link {
   border-block-end-color: var(--aaz-nav-accent);
   color: var(--aaz-link);
@@ -708,6 +714,11 @@ body :is(.md-header, .md-tabs) {
   border-color: var(--aaz-track-b-edge);
 }
 
+.md-typeset :is(.aaz-map-lane-c, .aaz-next-c) {
+  background: var(--aaz-track-c);
+  border-color: var(--aaz-track-c-edge);
+}
+
 .md-typeset .aaz-map-track {
   align-items: center;
   color: var(--aaz-ink);
@@ -720,7 +731,8 @@ body :is(.md-header, .md-tabs) {
 }
 
 .md-typeset .aaz-map-track strong { color: var(--aaz-link); font-size: .9rem; }
-.md-typeset .aaz-map-lane-b .aaz-map-track strong { color: var(--aaz-track-b-ink); }
+.md-typeset .aaz-map-lane-a .aaz-map-track strong { color: var(--aaz-track-a-ink); }
+.md-typeset .aaz-map-lane-c .aaz-map-track strong { color: var(--aaz-track-c-ink); }
 .md-typeset .aaz-map-track:hover strong { text-decoration: underline; }
 
 .aaz-map-letter {
@@ -730,7 +742,8 @@ body :is(.md-header, .md-tabs) {
   white-space: nowrap;
 }
 
-.aaz-map-lane-b .aaz-map-letter { color: var(--aaz-track-b-ink); }
+.aaz-map-lane-a .aaz-map-letter { color: var(--aaz-track-a-ink); }
+.aaz-map-lane-c .aaz-map-letter { color: var(--aaz-track-c-ink); }
 .aaz-map-arrow { color: var(--aaz-muted); }
 
 .md-typeset .aaz-start .aaz-map-stops {
@@ -749,11 +762,11 @@ body :is(.md-header, .md-tabs) {
   min-inline-size: 0;
 }
 
-/* Wrap the longest route evenly when seven touch targets cannot fit. */
+/* Wrap the longest route evenly when six touch targets cannot fit. */
 @media (width < 420px) {
-  .md-typeset .aaz-start .aaz-map-lane-b .aaz-map-stops {
+  .md-typeset .aaz-start .aaz-map-lane-c .aaz-map-stops {
     grid-auto-flow: row;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -809,7 +822,7 @@ body :is(.md-header, .md-tabs) {
 /* A dashed edge marks the optional stops on each track. */
 .md-typeset .aaz-map-stops .aaz-map-reading { border: 1px dashed var(--aaz-rail); }
 
-/* Trace the common steps once, then both alternatives in parallel.
+/* Trace the common steps once, then all three routes in parallel.
    Only the illustrations move. Text and touch targets stay in place. */
 @media (prefers-reduced-motion: no-preference) {
   @keyframes aaz-map-step {
@@ -848,7 +861,7 @@ body :is(.md-header, .md-tabs) {
   margin: .45rem 0 0;
 }
 
-/* Title and purpose on the left, both routes on the right. */
+/* Title and purpose on the left, the three routes on the right. */
 @media (min-width: 48rem) {
   .md-typeset .aaz-intro {
     column-gap: clamp(1.4rem, 5vw, 3.5rem);
@@ -859,7 +872,7 @@ body :is(.md-header, .md-tabs) {
 
   .md-typeset .aaz-intro > :is(h1, p, .aaz-project-id) { grid-column: 1; }
 
-  /* Let the two routes and the two smaller links take separate places. */
+  /* Let the three routes and the two smaller links take separate places. */
   .md-typeset .aaz-intro .aaz-start-actions { display: contents; }
   .md-typeset .aaz-intro .aaz-start-actions > p:first-child {
     align-self: center;
@@ -877,13 +890,14 @@ body :is(.md-header, .md-tabs) {
   .md-typeset .aaz-map-tracks {
     --aaz-branch-gap: .7rem;
     gap: var(--aaz-branch-gap) .75rem;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     padding-block-start: var(--aaz-branch-gap);
   }
 
   .md-typeset .aaz-map-tracks h2 { grid-area: 1 / 1 / 2 / -1; }
   .md-typeset .aaz-map-tracks .aaz-map-lane-a { grid-area: 2 / 1; }
   .md-typeset .aaz-map-tracks .aaz-map-lane-b { grid-area: 2 / 2; }
+  .md-typeset .aaz-map-tracks .aaz-map-lane-c { grid-area: 2 / 3; }
 
   .md-typeset .aaz-map-tracks::before {
     background: var(--aaz-rail);
@@ -891,7 +905,7 @@ body :is(.md-header, .md-tabs) {
     grid-area: 1 / 1 / 2 / -1;
     inline-size: 1px;
     justify-self: center;
-    margin-block-start: calc(-1 * var(--aaz-branch-gap));
+    margin-block: calc(-1 * var(--aaz-branch-gap));
     pointer-events: none;
   }
 
@@ -902,14 +916,14 @@ body :is(.md-header, .md-tabs) {
     block-size: var(--aaz-branch-gap);
     content: "";
     grid-area: 2 / 1 / 3 / -1;
-    inline-size: 50%;
+    inline-size: calc((200% + 1.5rem) / 3);
     justify-self: center;
     margin-block-start: calc(-1 * var(--aaz-branch-gap));
     pointer-events: none;
   }
 }
 
-/* Seven stops need the wider card before the sheet can take a full margin. */
+/* Six stops need the wider card before the sheet can take a full margin. */
 @media (min-width: 62rem) {
   .md-typeset :is(.aaz-map-foundation, .aaz-map-lane) { padding: .7rem .9rem .8rem; }
 }
@@ -941,16 +955,16 @@ body :is(.md-header, .md-tabs) {
   text-decoration: none;
 }
 
-/* The two home page choices use the colors of their routes on the map. */
+/* The three home page choices use the colors of their routes on the map. */
 .md-typeset .aaz-intro .aaz-start-actions > p:first-child {
   align-items: stretch;
   display: grid;
   gap: .6rem;
 }
 
-.md-typeset .aaz-intro .aaz-start-actions :is(.aaz-primary, .aaz-build) {
-  background: var(--aaz-track-a);
-  border: 1px solid var(--aaz-track-a-edge);
+.md-typeset .aaz-intro .aaz-start-actions :is(.aaz-primary, .aaz-coding, .aaz-build) {
+  background: var(--aaz-track-b);
+  border: 1px solid var(--aaz-track-b-edge);
   border-radius: .5rem;
   color: var(--aaz-link);
   column-gap: clamp(.6rem, 2vw, 1rem);
@@ -962,12 +976,17 @@ body :is(.md-header, .md-tabs) {
   text-decoration: none;
 }
 
-.md-typeset .aaz-intro .aaz-start-actions .aaz-build {
-  background: var(--aaz-track-b);
-  border-color: var(--aaz-track-b-edge);
-  color: var(--aaz-track-b-ink);
+.md-typeset .aaz-intro .aaz-start-actions .aaz-primary {
+  background: var(--aaz-track-a);
+  border-color: var(--aaz-track-a-edge);
+  color: var(--aaz-track-a-ink);
 }
-.md-typeset .aaz-intro .aaz-start-actions :is(.aaz-primary, .aaz-build):hover {
+.md-typeset .aaz-intro .aaz-start-actions .aaz-build {
+  background: var(--aaz-track-c);
+  border-color: var(--aaz-track-c-edge);
+  color: var(--aaz-track-c-ink);
+}
+.md-typeset .aaz-intro .aaz-start-actions :is(.aaz-primary, .aaz-coding, .aaz-build):hover {
   border-color: currentColor;
   text-decoration: none;
 }
@@ -1016,23 +1035,23 @@ body :is(.md-header, .md-tabs) {
   gap: .75rem;
   margin-block: 1rem;
 }
-.md-typeset :is(.aaz-next-a, .aaz-next-b) {
+.md-typeset :is(.aaz-next-a, .aaz-next-b, .aaz-next-c) {
   border-radius: .6rem;
   border-style: solid;
   border-width: 1px;
   min-inline-size: 0;
   padding: .9rem 1rem;
 }
-.md-typeset :is(.aaz-next-a, .aaz-next-b) > p {
+.md-typeset :is(.aaz-next-a, .aaz-next-b, .aaz-next-c) > p {
   font-size: .8rem;
   line-height: 1.7;
   margin: 0;
 }
-.md-typeset :is(.aaz-next-a, .aaz-next-b) > p + p { margin-block-start: .65rem; }
+.md-typeset :is(.aaz-next-a, .aaz-next-b, .aaz-next-c) > p + p { margin-block-start: .65rem; }
 @media (min-width: 52rem) {
   .md-typeset .aaz-next-steps {
     align-items: start;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -1355,7 +1374,7 @@ body :is(.md-header, .md-tabs) {
 }
 /* Optional detail stays on a paper card, at the same size as the lesson. */
 .md-typeset details {
-  border: 1px solid var(--aaz-track-a-edge);
+  border: 1px solid var(--aaz-track-b-edge);
   border-radius: .45rem;
   box-shadow: none;
   font-size: .8rem;
@@ -1611,7 +1630,7 @@ body :is(.md-header, .md-tabs) {
   line-height: 1.65;
 }
 .md-typeset table:not([class]) th {
-  background: var(--aaz-track-a);
+  background: var(--aaz-track-b);
   color: var(--aaz-heading);
   font-weight: 650;
 }
@@ -2216,7 +2235,7 @@ body :is(.md-header, .md-tabs) {
 .study-handoff label textarea { display: block; font-size: max(16px, .76rem); height: 4.2rem; }
 .study-handoff button { background: var(--aaz-card); border-color: var(--aaz-rail); color: var(--aaz-link); }
 .md-typeset .study-result {
-  background: var(--aaz-track-a);
+  background: var(--aaz-track-b);
   border-inline-start: 3px solid var(--aaz-link);
   border-radius: 0 .4rem .4rem 0;
   margin-block: .8rem;

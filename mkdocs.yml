@@ -97,15 +97,17 @@ plugins:
             路線圖: Roadmap
             書本版: Book (Traditional Chinese)
             共用基礎: Foundations
-            路線 A — 使用現成的助手: Track A — Use an assistant
-            A1 — 改一行，再還原: A1 — Edit and restore a copy
-            A2 — 重複使用同一條規則: A2 — Reuse a rule
-            A3 — 讓 GitHub 自動檢查連結: A3 — Check links with GitHub
+            路線 A — 直接用 AI Agent: Track A — Use an AI Agent
+            第 1、2 站 — 交代事情、管好權限: Stops 1–2 — Give a task, manage permissions
+            路線 B — 開發或寫程式: Track B — Develop with a coding agent
+            B1 — 改一行，再還原: B1 — Edit and restore a copy
+            B2 — 重複使用同一條規則: B2 — Reuse a rule
+            B3 — 讓 GitHub 自動檢查連結: B3 — Check links with GitHub
             Stage 1 — 語言模型: Stage 1 — Models
             Stage 1 — 認識語言模型: Stage 1 — Language Models
             模型訓練與調整（選讀）: Model Training & Adaptation (optional)
             Stage 2 — 提示詞設計: Stage 2 — Prompt Engineering
-            路線 B — 自己打造助手: Track B — Build an agent
+            路線 C — 自己建 Agentic Workflow: Track C — Build an agentic workflow
             Stage 3 — 工具使用與第一個 Agent Loop: Stage 3 — Tool Use & Your First Agent Loop
             Stage 4 — Workflow Graph 與 Agent 框架: Stage 4 — Workflow Graphs & Agent Frameworks
             Stage 5 — Claude Code 生態系: Stage 5 — Claude Code Ecosystem
@@ -142,15 +144,17 @@ plugins:
             路線圖: 路线图
             書本版: 书本版（繁体中文）
             共用基礎: 共用基础
-            路線 A — 使用現成的助手: 路线 A — 使用现成的助手
-            A1 — 改一行，再還原: A1 — 改一行，再还原
-            A2 — 重複使用同一條規則: A2 — 重复使用同一条规则
-            A3 — 讓 GitHub 自動檢查連結: A3 — 让 GitHub 自动检查链接
+            路線 A — 直接用 AI Agent: 路线 A — 直接用 AI Agent
+            第 1、2 站 — 交代事情、管好權限: 第 1、2 站 — 交代事情、管好权限
+            路線 B — 開發或寫程式: 路线 B — 开发或写程序
+            B1 — 改一行，再還原: B1 — 改一行，再还原
+            B2 — 重複使用同一條規則: B2 — 重复使用同一条规则
+            B3 — 讓 GitHub 自動檢查連結: B3 — 让 GitHub 自动检查链接
             Stage 1 — 語言模型: Stage 1 — 语言模型
             Stage 1 — 認識語言模型: Stage 1 — 认识语言模型
             模型訓練與調整（選讀）: 模型训练与调整（选读）
             Stage 2 — 提示詞設計: Stage 2 — 提示词设计
-            路線 B — 自己打造助手: 路线 B — 自己构建助手
+            路線 C — 自己建 Agentic Workflow: 路线 C — 自己搭建 Agentic Workflow
             Stage 3 — 工具使用與第一個 Agent Loop: Stage 3 — 工具使用与第一个 Agent Loop
             Stage 4 — Workflow Graph 與 Agent 框架: Stage 4 — Workflow Graph 与 Agent 框架
             Stage 5 — Claude Code 生態系: Stage 5 — Claude Code 生态系统
@@ -231,14 +235,16 @@ nav:
           - Stage 1 — 認識語言模型: stages/01-llm-basics.md
           - 模型訓練與調整（選讀）: resources/model-training-guide.md
       - Stage 2 — 提示詞設計: stages/02-prompt-engineering.md
-  - 路線 A — 使用現成的助手:
-      - A1 — 改一行，再還原: tracks/cli/A1-cli-intro.md
-      - A2 — 重複使用同一條規則: tracks/cli/A2-cli-workflow.md
-      - A3 — 讓 GitHub 自動檢查連結: tracks/cli/A3-cli-production.md
-  - 路線 B — 自己打造助手:
+  - 路線 A — 直接用 AI Agent:
+      - 第 1、2 站 — 交代事情、管好權限: branches/for-everyday-users.md
+  - 路線 B — 開發或寫程式:
+      - B1 — 改一行，再還原: tracks/cli/A1-cli-intro.md
+      - B2 — 重複使用同一條規則: tracks/cli/A2-cli-workflow.md
+      - Stage 5 — Claude Code 生態系: stages/05-claude-code-ecosystem.md
+      - B3 — 讓 GitHub 自動檢查連結: tracks/cli/A3-cli-production.md
+  - 路線 C — 自己建 Agentic Workflow:
       - Stage 3 — 工具使用與第一個 Agent Loop: stages/03-tool-use-and-hello-agent.md
       - Stage 4 — Workflow Graph 與 Agent 框架: stages/04-agent-frameworks.md
-      - Stage 5 — Claude Code 生態系: stages/05-claude-code-ecosystem.md
       - Stage 6 — 記憶與 RAG:
           - Stage 6 — 查資料、記偏好: stages/06-memory-rag.md
           - 進階 RAG（選讀）: resources/advanced-rag.md
