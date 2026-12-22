@@ -47,13 +47,13 @@
 </thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">輸入與資訊</th><td>Prompt Engineering</td><td>Prompt 設計</td><td>Stage 2</td></tr>
-<tr><td>Context Engineering</td><td>上下文管理</td><td>C3／7</td></tr>
+<tr><td>Context Engineering</td><td>上下文管理</td><td>C2／7</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="17" align="center" valign="middle">Agent 執行</th><td>Agent Production Engineering</td><td>Agent 可用化工程</td><td>C4</td></tr>
 <tr><td>Harness Engineering</td><td>Agent 執行系統設計</td><td>C4</td></tr>
 <tr><td>Loop Engineering</td><td>Agent 迴圈設計</td><td>C4</td></tr>
-<tr><td>Graph Engineering</td><td>Workflow Graph 工程</td><td>C2／7</td></tr>
+<tr><td>Graph Engineering</td><td>Workflow Graph 工程</td><td>C3／7</td></tr>
 <tr><td>Tool Use</td><td>工具使用</td><td>C1</td></tr>
 <tr><td>Function Calling</td><td>函式／工具呼叫</td><td>C1</td></tr>
 <tr><td>Tool Schema</td><td>工具綱要／工具說明卡</td><td>C1</td></tr>
@@ -61,8 +61,8 @@
 <tr><td>Tool Result</td><td>工具結果</td><td>C1</td></tr>
 <tr><td>Structured Output</td><td>結構化輸出</td><td>C1</td></tr>
 <tr><td>Agent Loop</td><td>Agent 執行迴圈</td><td>C1</td></tr>
-<tr><td>Framework</td><td>框架／工具箱</td><td>C2</td></tr>
-<tr><td>Orchestration</td><td>協調與編排</td><td>C2／7</td></tr>
+<tr><td>Framework</td><td>框架／工具箱</td><td>C3</td></tr>
+<tr><td>Orchestration</td><td>協調與編排</td><td>C3／7</td></tr>
 <tr><td>Handoff</td><td>任務交接</td><td>C4</td></tr>
 <tr><td>Supervisor／Worker</td><td>協調者／執行者</td><td>C4</td></tr>
 <tr><td>Runtime</td><td>執行層</td><td>C4</td></tr>
@@ -80,11 +80,11 @@
 <tr><td>Latency</td><td>延遲／等待時間</td><td>C4</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">檢索與模型</th><td>Vector DB</td><td>向量資料庫</td><td>C3</td></tr>
-<tr><td>Retrieval</td><td>檢索</td><td>C3</td></tr>
-<tr><td>Reranking</td><td>重排序</td><td>C3</td></tr>
-<tr><td>Long Context</td><td>長上下文</td><td>C3</td></tr>
-<tr><td>Fine-tuning</td><td>模型微調</td><td>C3</td></tr>
+<tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">檢索與模型</th><td>Vector DB</td><td>向量資料庫</td><td>C2</td></tr>
+<tr><td>Retrieval</td><td>檢索</td><td>C2</td></tr>
+<tr><td>Reranking</td><td>重排序</td><td>C2</td></tr>
+<tr><td>Long Context</td><td>長上下文</td><td>C2</td></tr>
+<tr><td>Fine-tuning</td><td>模型微調</td><td>C2</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">操作介面</th><td>Agent Interfaces</td><td>Agent 操作介面</td><td>選修章</td></tr>
@@ -236,7 +236,7 @@
 
 **Workflow Graph** 用 node、edge、branch 與 state 明確排出工作路線。一個 node 可以放 Agent Loop、一般程式、工具或人工核准；它不是每個 Agent 都必須使用的形狀。
 
-📍 詳細：[C2](../stages/04-agent-frameworks.md)
+📍 詳細：[C3](../stages/04-agent-frameworks.md)
 
 ### Self-Refine（基本版反思 / 無記憶）
 
@@ -256,7 +256,7 @@
 
 **RAG** 是「先檢索證據，再讓模型根據證據回答」。原始方法見 [RAG paper](https://arxiv.org/abs/2005.11401)。它不會自動保證正確；還要測資料品質、檢索命中、引用與回答忠實度。
 
-📍 詳細：[C3](../stages/06-memory-rag.md)
+📍 詳細：[C2](../stages/06-memory-rag.md)
 
 ### Reflexion（完整版反思 / 帶 episodic memory）
 
@@ -316,7 +316,7 @@
 
 **Project Instructions** 是工具在專案中讀取的共同守則，適合放用途、禁止事項、驗證指令與交付格式。各工具的檔名和載入順序不同，不能假設一份設定在所有 CLI 都完全相同。
 
-📍 入門：[Track B B3](../tracks/cli/A2-cli-workflow.md)
+📍 入門：[B3](../tracks/cli/A2-cli-workflow.md)
 
 ### Skills / SKILL.md
 
@@ -466,7 +466,7 @@
 
 **Agent Production Engineering** 是本學習地圖對「讓 Agent 可以長期、安全、可觀察地運作」的上位名稱。它把 Harness、Loop、Workflow Graph、Eval、Guardrails、成本、復原與人工核准放在同一章討論。
 
-學習順序是 [C1 的 Agent Loop](../stages/03-tool-use-and-hello-agent.md) → [C2 的 Workflow Graph／Agent Framework](../stages/04-agent-frameworks.md) → [C4 的 Agent Production Engineering](../stages/07-multi-agent-production.md)。Prompt、Context、Harness、Loop、Graph 會一起工作；它們不是五層，也不是互相取代的產品世代。
+學習順序是 [C1 的 Agent Loop](../stages/03-tool-use-and-hello-agent.md) → [C3 的 Workflow Graph／Agent Framework](../stages/04-agent-frameworks.md) → [C4 的 Agent Production Engineering](../stages/07-multi-agent-production.md)。Prompt、Context、Harness、Loop、Graph 會一起工作；它們不是五層，也不是互相取代的產品世代。
 
 📍 完整章節：[C4](../stages/07-multi-agent-production.md)
 
@@ -488,7 +488,7 @@
 
 **Graph Engineering** 是有人用來描述 Workflow Graph 設計的新興名稱，但不是所有供應商共同採用的標準。穩定的學習物件仍是 node、edge、branch、state 與 checkpoint；研究用法可看[目前的 survey preprint](https://arxiv.org/abs/2608.21156)。
 
-這裡的 graph 是執行流程，不是 C3 的 GraphRAG 知識圖譜。先在 [C2](../stages/04-agent-frameworks.md)學基本 Workflow Graph，再到 [C4](../stages/07-multi-agent-production.md)加入上線邊界。
+這裡的 graph 是執行流程，不是 C2 的 GraphRAG 知識圖譜。先在 [C3](../stages/04-agent-frameworks.md)學基本 Workflow Graph，再到 [C4](../stages/07-multi-agent-production.md)加入上線邊界。
 
 ## 8. Agent Interfaces
 

@@ -57,7 +57,7 @@ Stage 0–3 是共用基礎。想直接用助手就選 A，想改檔案或寫程
 
 <div class="aaz-map-lane aaz-map-lane-a">
 <a href="branches/for-everyday-users.md#reminder-practice" class="aaz-map-track">
-  <span class="aaz-map-letter">Track A</span>
+  <span class="aaz-map-letter">路線 A</span>
   <strong>直接用 AI Agent</strong>
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
@@ -70,7 +70,7 @@ Stage 0–3 是共用基礎。想直接用助手就選 A，想改檔案或寫程
 </div>
 <div class="aaz-map-lane aaz-map-lane-b">
 <a href="tracks/cli/A1-cli-intro.md" class="aaz-map-track">
-  <span class="aaz-map-letter">Track B</span>
+  <span class="aaz-map-letter">路線 B</span>
   <strong>用 Coding agent 開發</strong>
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
@@ -79,14 +79,14 @@ Stage 0–3 是共用基礎。想直接用助手就選 A，想改檔案或寫程
 <li><a href="tracks/cli/code-and-test.md" aria-label="B2 · 改程式"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span>B2</span></a></li>
 <li><a href="tracks/cli/A2-cli-workflow.md" aria-label="B3 · 存規則"><span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span><span>B3</span></a></li>
 <li><a href="stages/05-claude-code-ecosystem.md" aria-label="B4 · 接工具"><span class="aaz-glyph aaz-glyph--integrate" aria-hidden="true"></span><span>B4</span></a></li>
-<li><a href="stages/07-multi-agent-production.md#agent-harness" aria-label="B、C 共用 · 邊界、Harness、Loop"><span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span><span>共用</span></a></li>
+<li><a href="stages/harness-and-loop.md" aria-label="B、C 共用 · 邊界、Harness、Loop"><span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span><span>共用</span></a></li>
 <li><a href="tracks/cli/A3-cli-production.md" aria-label="B5 · 跑完整流程"><span class="aaz-glyph aaz-glyph--check" aria-hidden="true"></span><span>B5</span></a></li>
-<li><a href="stages/08-agent-interfaces.md" class="aaz-map-reading" aria-label="操作網頁 · Track B 選修"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span>選修</span></a></li>
+<li><a href="stages/08-agent-interfaces.md" class="aaz-map-reading" aria-label="操作網頁 · 路線 B 選修"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span>選修</span></a></li>
 </ol>
 </div>
 <div class="aaz-map-lane aaz-map-lane-c">
 <a href="stages/03-tool-use-and-hello-agent.md" class="aaz-map-track">
-  <span class="aaz-map-letter">Track C</span>
+  <span class="aaz-map-letter">路線 C</span>
   <strong>自己建 Agentic Workflow</strong>
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
@@ -94,9 +94,9 @@ Stage 0–3 是共用基礎。想直接用助手就選 A，想改檔案或寫程
 <li><a href="stages/03-tool-use-and-hello-agent.md" aria-label="C1 · 工具與迴圈"><span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span>C1</span></a></li>
 <li><a href="stages/06-memory-rag.md" aria-label="C2 · 記憶與 RAG"><span class="aaz-glyph aaz-glyph--memory" aria-hidden="true"></span><span>C2</span></a></li>
 <li><a href="stages/04-agent-frameworks.md" aria-label="C3 · 排流程"><span class="aaz-glyph aaz-glyph--branches" aria-hidden="true"></span><span>C3</span></a></li>
-<li><a href="stages/07-multi-agent-production.md#agent-harness" aria-label="B、C 共用 · 邊界、Harness、Loop"><span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span><span>共用</span></a></li>
+<li><a href="stages/harness-and-loop.md" aria-label="B、C 共用 · 邊界、Harness、Loop"><span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span><span>共用</span></a></li>
 <li><a href="stages/07-multi-agent-production.md" aria-label="C4 · 上線"><span class="aaz-glyph aaz-glyph--launch" aria-hidden="true"></span><span>C4</span></a></li>
-<li><a href="stages/08-agent-interfaces.md" class="aaz-map-reading" aria-label="操作網頁 · Track C 選修"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span>選修</span></a></li>
+<li><a href="stages/08-agent-interfaces.md" class="aaz-map-reading" aria-label="操作網頁 · 路線 C 選修"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span>選修</span></a></li>
 </ol>
 </div>
 
@@ -126,7 +126,7 @@ Stage 0–3 是共用基礎。想直接用助手就選 A，想改檔案或寫程
 
 接著[看懂行事曆權限](branches/for-everyday-users.md#agent-permissions)，再[把約飯的步驟做成 Skill](branches/for-everyday-users.md#make-a-skill)。最後[串成一套流程](branches/for-everyday-users.md#build-a-workflow)，從讀訊息做到設提醒。
 
-[Track A · 用助手整理報價](CAPSTONE.md#track-a-project)　做完提醒練習，就能開始。
+[路線 A · 用助手整理報價](CAPSTONE.md#track-a-project)　做完提醒練習，就能開始。
 
 </div>
 
@@ -134,7 +134,7 @@ Stage 0–3 是共用基礎。想直接用助手就選 A，想改檔案或寫程
 
 **想讓助手改檔案？** [到 B1 修好買菜清單的說明檔](tracks/cli/A1-cli-intro.md)，試著改一行再還原。桌面程式、編輯器或終端機都可以。
 
-[Track B · 用助手整理報價](CAPSTONE.md#track-a-project)　先通過共用基礎和 B1–B5 的自評。操作網頁是選修。
+[路線 B · 用助手整理報價](CAPSTONE.md#track-a-project)　先通過共用基礎和 B1–B5 的自評。操作網頁是選修。
 
 </div>
 
@@ -142,7 +142,7 @@ Stage 0–3 是共用基礎。想直接用助手就選 A，想改檔案或寫程
 
 **想自己寫程式？** 先看[開發前準備](resources/first-python.md#developer-tools){ target="_self" }，再[用 Python 跑一次範例](resources/first-python.md#first-local-exercise){ target="_self" }。
 
-[Track C · 做一個比價工具](CAPSTONE.md#track-b-project)　完成 Stage 0–3 和 C1–C4 就可以開始。進階設計和操作網頁是選修。
+[路線 C · 做一個比價工具](CAPSTONE.md#track-b-project)　完成 Stage 0–3 和 C1–C4 就可以開始。進階設計和操作網頁是選修。
 
 </div>
 
@@ -224,8 +224,8 @@ Stage 0–3 是共用基礎。想直接用助手就選 A，想改檔案或寫程
 
 <li><a href="stages/05-claude-code-ecosystem.md" class="aaz-route-link">
     <span class="aaz-route-label">B4</span>
-    <span class="aaz-route-title">工具、規則與分工</span>
-    <span class="aaz-route-result">先讀 5.1–5.4，把步驟寫成操作卡。5.5–5.7 分工查景點資料，可以之後再看。</span>
+    <span class="aaz-route-title">接工具</span>
+    <span class="aaz-route-result">接上家人的食譜，只開放讀取，再確認它讀不到旁邊的日記。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/03-tool-use-and-hello-agent.md" class="aaz-route-link">
@@ -242,8 +242,14 @@ Stage 0–3 是共用基礎。想直接用助手就選 A，想改檔案或寫程
   </a></li>
 <li><a href="stages/04-agent-frameworks.md" class="aaz-route-link">
     <span class="aaz-route-label">C3</span>
-    <span class="aaz-route-title">Workflow Graph 與 Agent 框架</span>
+    <span class="aaz-route-title">排流程</span>
     <span class="aaz-route-result">安排查資料、寫草稿和等人確認的順序。</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
+<li><a href="stages/harness-and-loop.md" class="aaz-route-link">
+    <span class="aaz-route-label">共用</span>
+    <span class="aaz-route-title">邊界、Harness 與 Loop（B、C 共用）</span>
+    <span class="aaz-route-result">分好哪些事要先問你，加一道檢查，再設好試幾次該停。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/07-multi-agent-production.md" class="aaz-route-link">

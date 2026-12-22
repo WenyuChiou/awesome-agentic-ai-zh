@@ -7,7 +7,7 @@
 - **路線 A · 直接用助手**　到[日常使用者路線](branches/for-everyday-users.md)，先[核對提醒草稿](branches/for-everyday-users.md#reminder-practice)，確認沒猜時間、沒送出，就能[做比價專題](CAPSTONE.md#track-a-project)。
 - **共用基礎**　[從 Stage 0 開始](stages/00-foundations.md)，讀到 [Stage 3](stages/tools-and-skills.md)。
 - **路線 B · 請助手改檔案、寫程式**　[從 B1 開始](tracks/cli/A1-cli-intro.md)，接著讀到 B5，就能做比價專題。操作網頁是選修。
-- **B、C 共用**　B4 和 C3 之後，都建議先學[設邊界](resources/agent-security.md)、[調 Harness](stages/07-multi-agent-production.md#agent-harness)和[跑 Loop](stages/07-multi-agent-production.md#-loop-engineering--讓-agent-做看改而且知道何時停)。
+- **B、C 共用**　B4 和 C3 之後，都到[這一頁](stages/harness-and-loop.md)學設邊界、調 Harness 和跑 Loop。
 - **路線 C · 自己建一套流程**　[從 C1 開始](stages/03-tool-use-and-hello-agent.md)，讀到 C4。進階設計和操作網頁是選修。
 
 <img class="book-roadmap-light" src="resources/diagrams/banner.png" alt="學習路線圖，共用基礎分到 A、B、C 三條路線" width="1672" height="1012">

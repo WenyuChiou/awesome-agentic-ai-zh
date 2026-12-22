@@ -4,7 +4,7 @@
 
 <!-- freshness: canonical=branches/for-knowledge-worker.md; verified_on=2026-08-29; scope=apps,connectors,mcp,workflow-automation,permissions,project-status; max_age_days=90 -->
 
-> [← 回主路線](../README.md) · 第一次用助手？可以直接試試下面的會議紀錄練習。學過 **Track B 的 B5** 或 **Track C 的 C4**，也可以從這裡接著練。先試做一次，經常要做的事再考慮接工具。
+> [← 回主路線](../README.md) · 第一次用助手，也可以直接試下面的會議紀錄練習。先試做一次，經常要做的事再考慮接工具。
 
 <a id="使用情境辦公場景--ai-怎麼幫"></a>
 ## 📌 這條路幫你做什麼
@@ -12,6 +12,25 @@
 會議上說，星期五要發布說明頁。那小林整理的常見問題，也要在星期五前交嗎？請助手列出待辦事項，再回頭看看原話。換成真正的會議紀錄前，先確認你有權把內容交給這個工具。
 
 你也可以用同樣的方法整理電子郵件、週報、產品需求、研究摘要和**知識庫**。
+
+<a id="choose-your-route"></a>
+### 接下來走哪一條？
+
+先做這一頁的第一個練習。想再往下學，照你要做的事挑一條。
+
+<div class="reader-table-picker" align="center" markdown="1">
+
+| 你想做的事 | 走哪一條 | 從這裡開始 |
+|:---|:---|:---|
+| 整理會議紀錄、信件和週報 | **路線 A** | [A1 交代事情](./for-everyday-users.md#reminder-practice) |
+| 連上行事曆或雲端硬碟 | **路線 A** | [A2 連接與權限](./for-everyday-users.md#agent-permissions) |
+| 每週都做的事，串成一套流程 | **路線 A** | [A4 串成流程](./for-everyday-users.md#build-a-workflow) |
+| 一次改很多份檔案，或改小工具 | **路線 B** | [B1 改一行，再還原](../tracks/cli/A1-cli-intro.md) |
+| 做一個同事也能用的工具 | **路線 C** | [C1 工具與迴圈](../stages/03-tool-use-and-hello-agent.md) |
+
+</div>
+
+第一次用 AI 助手？三條路都建議先讀[共用基礎 Stage 0–3](../README.md#共用基礎stage-03)，約一週。
 
 ## 🎯 學習目標
 
@@ -106,7 +125,7 @@
 </table>
 </div>
 
-不要因為看見 MCP 就先裝 MCP。先問：「現有服務內的 App／Connector 能不能安全完成？」只有需要自訂工具或跨 client 重用時，才往 [B4 5.2 — MCP 基礎](../stages/05-claude-code-ecosystem.md#52--mcpmodel-context-protocol-基礎)前進。
+不要因為看見 MCP 就先裝 MCP。先問：「現有服務內的 App／Connector 能不能安全完成？」只有需要自訂工具，或要換助手也能用時，才到 [B4](../stages/05-claude-code-ecosystem.md) 練習接 MCP。
 
 <a id="閱讀"></a>
 ## 📖 必修閱讀
@@ -220,4 +239,9 @@
 
 **想用手機接著練嗎？** 挑小林的待辦，[請助手寫成提醒草稿](./for-everyday-users.md#reminder-practice)。期限還沒定，請助手先問你。想一次核對多封信，就試試[報價專題](../CAPSTONE.md#track-a-project)。
 
-想接自己的工具？看 [B4 5.2 — MCP](../stages/05-claude-code-ecosystem.md#52--mcpmodel-context-protocol-基礎)。想讓工作中斷後能接著做？看 [C4](../stages/07-multi-agent-production.md)。想自己寫程式或檢查程式碼？看[開發者路線](./for-developer.md)。
+**下一站，挑一個。**
+
+- 每週會議都要整理一次：把步驟[做成 Skill](./for-everyday-users.md#make-a-skill)。
+- 想從信件一路做到行事曆：看 [A4 串成流程](./for-everyday-users.md#build-a-workflow)，寄出前先停下來問你。
+- 想接公司的資料：先問[五個問題](../stages/05-claude-code-ecosystem.md#before-you-connect)，再到 [B4](../stages/05-claude-code-ecosystem.md) 練只讀的連接。
+- 想做成同事也能用的工具：走路線 C，從 [C1](../stages/03-tool-use-and-hello-agent.md) 開始。

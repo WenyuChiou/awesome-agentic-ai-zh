@@ -12,7 +12,25 @@
 
 新同事照著專案的說明檔 `README.md` 安裝，讀到一半就卡住了。你可以請 AI 程式助手找出容易讓人誤會的地方。這次只改一句，看看改完有沒有更清楚，也檢查指令有沒有被改動。
 
-還沒用過程式助手？從 [B1](../tracks/cli/A1-cli-intro.md) 選工具，到 [B3](../tracks/cli/A2-cli-workflow.md) 練習交代工作。讀完 [B4](../stages/05-claude-code-ecosystem.md) 的 5.1–5.4，再到 [B5](../tracks/cli/A3-cli-production.md) 練習檢查改動。想換操作介面，建議選修 [操作網頁那章](../stages/08-agent-interfaces.md)。如果你已經做出自己的工具，[C4](../stages/07-multi-agent-production.md) 會帶你測試它，並設定哪些動作要先經人核准。
+<a id="choose-your-route"></a>
+### 接下來走哪一條？
+
+先做這一頁的第一個練習。想再往下學，照你要做的事挑一條。
+
+<div class="reader-table-picker" align="center" markdown="1">
+
+| 你想做的事 | 走哪一條 | 從這裡開始 |
+|:---|:---|:---|
+| 請助手改程式、修錯、寫測試 | **路線 B** | [B1 改一行，再還原](../tracks/cli/A1-cli-intro.md) |
+| 讓助手照團隊的規則做事 | **路線 B** | [B3 存規則](../tracks/cli/A2-cli-workflow.md)，再到 [B、C 共用](../stages/harness-and-loop.md) |
+| 自己寫一個 Agent 給別人用 | **路線 C** | [C1 工具與迴圈](../stages/03-tool-use-and-hello-agent.md) |
+| 只想先寫好訊息和文件 | **路線 A** | [A1 交代事情](./for-everyday-users.md#reminder-practice) |
+
+</div>
+
+第一次用 AI 助手？三條路都建議先讀[共用基礎 Stage 0–3](../README.md#共用基礎stage-03)，約一週。
+
+已經天天在用 Coding agent？直接看[加一道檢查](../stages/harness-and-loop.md#harness)和 [B5 的完整流程](../tracks/cli/A3-cli-production.md)。
 
 ## 🎯 學習目標
 
@@ -185,7 +203,13 @@ git diff --check
 - [ ] 我檢查過修改前後的差異，也跑過格式檢查。
 - [ ] 我能只復原這一句。助手沒有推送、合併或部署。
 
-下一站：要設計 Skills／MCP，走 [B4](../stages/05-claude-code-ecosystem.md)；要做 Eval、Observability 與 production gate，走 [C4](../stages/07-multi-agent-production.md)；要比較 CLI agents，打開 [CLI agent 指南](../resources/cli-agents-guide.md)。
+**下一站，挑一個。**
+
+- 每次都要重講規則：到 [B3](../tracks/cli/A2-cli-workflow.md) 存規則、做 Skill。
+- 想接資料庫或文件：到 [B4](../stages/05-claude-code-ecosystem.md)，先練只讀的連接。
+- 怕它改壞卻沒人發現：到 [B、C 共用](../stages/harness-and-loop.md#harness)，加存檔前檢查。
+- 自己做的 Agent 要給別人用：到 [C4](../stages/07-multi-agent-production.md) 做評測、紀錄和復原。
+- 還在挑工具：看 [CLI 助手指南](../resources/cli-agents-guide.md)。
 
 <details markdown="1">
 <summary>⏱ 展開：時間、環境、費用與 secret 邊界</summary>

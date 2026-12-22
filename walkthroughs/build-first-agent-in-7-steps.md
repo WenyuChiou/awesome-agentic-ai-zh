@@ -6,8 +6,8 @@
 
 > [← 回主路線 README](../README.md)
 
-> 📌 走 **Track C**，你會從零寫一個幫你讀論文的 Agent。
-> 走 [Track B](../tracks/cli/A1-cli-intro.md)，這篇可以**選讀**。你可以只看助手從讀取論文到上線的過程，不用執行程式。
+> 📌 走 **路線 C**，你會從零寫一個幫你讀論文的 Agent。
+> 走 [路線 B](../tracks/cli/A1-cli-intro.md)，這篇可以**選讀**。你可以只看助手從讀取論文到上線的過程，不用執行程式。
 
 從 Stage 1 到 C4，你會在同一個助手上逐步加功能。每章都有程式範例。最後到選修章，選一個能完成任務、又只開放必要權限的操作介面。
 
@@ -263,7 +263,7 @@ if __name__ == "__main__":
 ---
 
 <a id="stage-4--用-framework--加-reflection"></a>
-## C2 — 用 framework + 加 reflection
+## C3 — 用 framework + 加 reflection
 
 > **裝套件**：`pip install langgraph langchain langchain-anthropic langchain-core`
 
@@ -372,7 +372,7 @@ graph.add_conditional_edges(
 graph.set_entry_point("agent")
 app = graph.compile()
 
-# 跑（同樣要 guard：C3 會 import 這個檔案的 State / react_agent / reflect）
+# 跑（同樣要 guard：C2 會 import 這個檔案的 State / react_agent / reflect）
 if __name__ == "__main__":
     result = app.invoke({
         "messages": [HumanMessage(content="摘要 https://arxiv.org/abs/2210.03629")],
@@ -389,14 +389,14 @@ if __name__ == "__main__":
 
 這裡使用 LangChain `create_agent`，因為 LangGraph v1 已把 `create_react_agent` 列為 deprecated；需要更新舊教學時看 [LangGraph v1 migration](https://docs.langchain.com/oss/python/migrate/langgraph-v1) 與 [LangChain Agents](https://docs.langchain.com/oss/python/langchain/agents)。
 
-**注意**：C2 之後不再示範 LangGraph 內部 state 細節——後面 stage 把 LangGraph agent 當黑盒用即可。
+**注意**：C3 之後不再示範 LangGraph 內部 state 細節——後面 stage 把 LangGraph agent 當黑盒用即可。
 
 ---
 
 <a id="stage-5--包成-claude-code-project-skill"></a>
 ## B4 — 包成 Claude Code Project Skill
 
-> 這一步**不是** Python，是把前面 Stage 1–2 和 C1–C2 的邏輯，重新包成 Claude Code 自己會載入的 **project skill**。`description` 寫得清楚的話，Claude 會在使用者提到相關需求時自動觸發。
+> 這一步**不是** Python，是把前面 Stage 1–2 和 C1、C3 的邏輯，重新包成 Claude Code 自己會載入的 **project skill**。`description` 寫得清楚的話，Claude 會在使用者提到相關需求時自動觸發。
 
 在你 repo 內建立：
 
@@ -452,7 +452,7 @@ description: 摘要 arXiv 論文。當使用者貼 arXiv URL、提到論文 ID�
 ---
 
 <a id="stage-6--加-rag-memory"></a>
-## C3 — 加 RAG memory
+## C2 — 加 RAG memory
 
 讓 agent **記得它看過的論文**，新論文進來時跟過去的比較。
 
@@ -492,7 +492,7 @@ def find_similar(query_summary: str, top_k: int = 3) -> list[dict]:
         for id_, doc in zip(results["ids"][0], results["documents"][0])
     ]
 
-# 修改 C2 的 agent，加上 compare_with_memory step：
+# 修改 C3 的 agent，加上 compare_with_memory step：
 def compare_with_memory(state):
     # compare 這個 node 跑在 reflect 之後，所以 messages[-1] 是 reflect 塞進去的
     # 「[Reviewer 判定: …]」，不是摘要。要往回找最後一則 AI 訊息才是 agent 的產出。
@@ -520,7 +520,7 @@ def compare_with_memory(state):
     return {"comparison": response.content}
 ```
 
-把 `compare_with_memory` 接進 C2 的 graph：
+把 `compare_with_memory` 接進 C3 的 graph：
 
 ```python
 # step6_memory.py 接續上面
@@ -599,7 +599,7 @@ def run_current_agent(
     max_graph_steps: int = MAX_GRAPH_STEPS,
     callbacks: list | None = None,
 ) -> AgentResult:
-    """執行 C3 版本；超出界線時回傳可處理的 needs_review。"""
+    """執行 C2 版本；超出界線時回傳可處理的 needs_review。"""
     fallback_task_id = task_id or "paper-unverified"
     if not 3 <= max_graph_steps <= MAX_GRAPH_STEPS:
         return _needs_review(fallback_task_id, "invalid_step_budget", max_graph_steps)
@@ -1004,9 +1004,9 @@ Paper Summary Bot 目前只需要讀公開 arXiv 資料，所以最小路線是 
 ## ✅ 完整 walkthrough 之後你應該能：
 
 - [ ] 從零打造 ReAct agent（C1）
-- [ ] 用 framework 重寫並加進階 pattern（C2）
+- [ ] 用 framework 重寫並加進階 pattern（C3）
 - [ ] 把 agent 包成 Claude Code skill（B4）
-- [ ] 加 RAG memory 讓 agent 變成有狀態（C3）
+- [ ] 加 RAG memory 讓 agent 變成有狀態（C2）
 - [ ] 用 20 題 Eval 檢查 Outcome 與 Trajectory（C4）
 - [ ] 知道 CallbackHandler 會記錄 model／tool 內容；私人資料要先遮罩或停用內容記錄（C4）
 - [ ] 在外部寫入前停下核准，能 checkpoint、resume、recovery 並避免重複副作用（C4）
@@ -1018,7 +1018,7 @@ Paper Summary Bot 目前只需要讀公開 arXiv 資料，所以最小路線是 
 
 ## ➡️ 下一站：把這個 Agent 接回主路線
 
-1. 讀 [C5 — 進階 Agentic 概念](../stages/07.5-advanced-agentic-concepts.md)，替剛完成的系統選真正需要的進階做法。
+1. 讀 [選修：進階設計](../stages/07.5-advanced-agentic-concepts.md)，替剛完成的系統選真正需要的進階做法。
 2. 再讀完整的 [選修章 — Agent Interfaces](../stages/08-agent-interfaces.md)，確認目前的 API／Fetch 已經夠小；只有任務真的需要時才升級到 Browser Use、Computer Use 或 Sandbox。
 3. 想改走另一條路時，回到[主路線 README](../README.md)。
 

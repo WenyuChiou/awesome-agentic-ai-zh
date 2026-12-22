@@ -1,8 +1,10 @@
-# C2 — Workflow Graph 與 Agent 框架
+# C3 — 排流程：Workflow Graph 與 Agent 框架
 
 > **繁體中文** | [简体中文](./04-agent-frameworks.zh-Hans.md) | [English](./04-agent-frameworks.en.md)
 
-在 C1，你讓助手查了台北的天氣。現在，換你請它寫一篇台北旅遊簡介。
+> [← C2 記憶與 RAG](06-memory-rag.md) · **路線 C · 自己建一套流程** · [下一站：B、C 共用](harness-and-loop.md)
+
+在 C1，助手會查台北的氣溫。在 C2，它會查景點的開館時間。現在把兩件事接起來，請它寫一篇台北旅遊簡介。
 
 假設景點的地址查到了，開放時間卻還沒查到。助手該繼續找，還是可以動筆了？寫完後，誰能決定要不要發布？
 
@@ -68,7 +70,10 @@ C1 的一次來回是 `model → tool call → execute → tool result → model
 
 ## 🚪 進入條件
 
-做完 C1 練習 1–3，能說明為什麼一次查得到、另一次被擋下，就可以開始。練習 4–6 選做。第一題用不到 `async` 和 `await`，等程式需要一邊等資料、一邊做別的事再學。
+- 做完 [C1](03-tool-use-and-hello-agent.md) 練習 1–3，能說明為什麼一次查得到、另一次被擋下。
+- 做完 [C2](06-memory-rag.md)，知道公告要重新查，偏好可以記住。
+
+第一題用不到 `async` 和 `await`，等程式需要一邊等資料、一邊做別的事再學。
 
 <details markdown="1">
 <summary>⏱ 展開時間、環境與預算</summary>
@@ -181,7 +186,7 @@ C1 的一次來回是 `model → tool call → execute → tool result → model
 
 - **Dynamic tool selection**：先搜尋或路由出少量相關工具，再交給模型。可看 [LlamaIndex tools](https://docs.llamaindex.ai/en/stable/module_guides/deploying/agents/tools/)。
 - **Tool composition**：把 A 的輸出直接接到 B 的輸入，減少不必要的中間文字。
-- **Tool-augmented retrieval**：把 retriever 當工具，再讓 Agent 根據結果決定下一步；完整 RAG 留到 C3。
+- **Tool-augmented retrieval**：把 retriever 當工具，再讓 Agent 根據結果決定下一步；完整做法回看 C2。
 
 這三種做法不一定要用 framework。Framework 的價值是少寫重複程式、留下 state 與 trace；raw SDK 也能實作。
 
@@ -331,7 +336,7 @@ py -3.11 -m venv .venv
   <tbody>
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">特殊路線</th><td><a href="https://github.com/huggingface/smolagents">Hugging Face Smolagents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想比較 CodeAct 與 tool calling，或使用 Hugging Face 生態。</td><td>維護中；Apache-2.0。模型生成 code 必須隔離執行。</td></tr>
     <tr><td><a href="https://github.com/pydantic/pydantic-ai">Pydantic AI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>需要為相依項目指定型別，並自動驗證結構化輸出。</td><td>維護中，MIT。假設城市欄只要求文字，你問台北，助手填了高雄，仍能通過格式檢查（Schema 驗證）。還要核對內容。</td></tr>
-    <tr><td><a href="https://github.com/letta-ai/letta-code">Letta</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>長 session、跨日記憶與 persona-stable 助手。</td><td>現行程式碼在 <code>letta-code</code>，採 Apache-2.0。舊版 V1 API 伺服器已退役。記憶設計見 C3。</td></tr>
+    <tr><td><a href="https://github.com/letta-ai/letta-code">Letta</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>長 session、跨日記憶與 persona-stable 助手。</td><td>現行程式碼在 <code>letta-code</code>，採 Apache-2.0。舊版 V1 API 伺服器已退役。記憶設計見 C2。</td></tr>
     <tr><td><a href="https://github.com/vercel/eve">Vercel Eve</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>TypeScript／Vercel 團隊，需要 durable workflow、sandbox 與 approvals。</td><td>Apache-2.0。2026-06 開放 Public Preview，2026-11-17 正式推出 1.0。舊專案先看升級指南。</td></tr>
   </tbody>
   <tbody>
@@ -349,7 +354,7 @@ py -3.11 -m venv .venv
 <small>框架、版本與授權查核（含 Bifrost 和 AutoGen）於 2026-12-16 UTC 完成。</small>
 
 <a id="-進-stage-5-前的自我檢查"></a>
-## ✅ 進 C3 前的自我檢查
+## ✅ 往下走之前的自我檢查
 
 - [ ] 我能分清 Agent Loop、Agent framework、Workflow Graph 與 multi-agent，不把它們當同一件事。
 - [ ] 我能用同一份簡介比較一個助手和兩個助手的成果，說明分工有沒有幫上忙。
@@ -359,15 +364,15 @@ py -3.11 -m venv .venv
 
 如果還分不清哪一步該由誰決定，回看選擇圖就好，不用重讀 19 列比較表。
 
-想一邊寫簡介，一邊請另一個助手查景點的開放時間？這題可以先借用路線 B，到 [B4](05-claude-code-ecosystem.md) 的 [5.5](05-claude-code-ecosystem.md#track-b-start) 試試，讀到 5.7。想把助手接進程式再讀 5.8。讀完回來接著學 [C3](06-memory-rag.md)。
+流程排好了，助手自己跑的時候，誰來檢查？試幾次該停？到 [B、C 共用](harness-and-loop.md) 設好邊界、檢查和停止條件，再進 C4。
 
 <details markdown="1">
 <summary>💡 展開疑難排解與後續路由</summary>
 
-- 想了解 Claude Code subagent：到 B4 的 5.5。
-- 想了解 checkpoint 與長期記憶：到 C3。
-- 想把 multi-agent 上線、做 eval 與 observability：到 C4。
-- 想看更前沿的 harness、dynamic workflow 與失敗研究：到 C5。
+- 想用現成的助手分工查資料（選讀）：看 [B4 的 5.5](05-claude-code-ecosystem.md#track-b-start)。
+- 想了解長期記憶：回看 [C2](06-memory-rag.md)。
+- 想把 multi-agent 上線、做 eval 與 observability：到 [C4](07-multi-agent-production.md)。
+- 想看更前沿的 harness、dynamic workflow 與失敗研究：看選修的[進階設計](07.5-advanced-agentic-concepts.md)。
 - 想讓 Agent 操作瀏覽器、電腦或 sandbox：到選修章。
 
 </details>

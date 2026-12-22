@@ -54,10 +54,10 @@
 
 - [ ] **[B1](tracks/cli/A1-cli-intro.md)** 我能讓助手只改一行，再把檔案還原。
 - [ ] **[B2](tracks/cli/code-and-test.md)** 我能用測試確認程式修好了，也能回到存檔點。
-- [ ] **[B3](tracks/cli/A2-cli-workflow.md)** 我能用同一條規則整理兩則通知。
-- [ ] **[B4 · 5.1–5.4](stages/05-claude-code-ecosystem.md)** 我能把檢查步驟寫成操作卡，讓同學找出講義少了哪一步。
-- [ ] **B、C 共用** 我說得出哪些動作要先問我（[設邊界](resources/agent-security.md)），也知道試到第幾次該停（[跑 Loop](stages/07-multi-agent-production.md#-loop-engineering--讓-agent-做看改而且知道何時停)）。
-- [ ] **[B5](tracks/cli/A3-cli-production.md)** 我能看懂兩份檢查報告，說出哪個連結要改。
+- [ ] **[B3](tracks/cli/A2-cli-workflow.md)** 我開新對話沒重講規則，助手還是會自己跑測試。我也做了一個分享前檢查的 Skill。
+- [ ] **[B4](stages/05-claude-code-ecosystem.md)** 我能讓助手只讀食譜資料夾，也試過它讀不到旁邊的日記。
+- [ ] **[B、C 共用](stages/harness-and-loop.md)** 我說得出哪些動作要先問我，看過檢查擋下錯誤，也設好試幾次該停。
+- [ ] **[B5](tracks/cli/A3-cli-production.md)** 我能先看計畫、再驗收，最後看過差異和綠燈才合併。
 - [ ] **[操作網頁](stages/08-agent-interfaces.md)**（選修，建議在 B5 後學）我能說出助手操作瀏覽器時，哪些步驟要先問我。
 
 ---
@@ -68,8 +68,8 @@
 
 - [ ] **C1 — 工具使用與第一個 Agent Loop** ⭐ · [`stages/03-tool-use-and-hello-agent.md`](stages/03-tool-use-and-hello-agent.md)
 - [ ] **C2 — 記憶與 RAG** · [`stages/06-memory-rag.md`](stages/06-memory-rag.md)
-- [ ] **C3 — Workflow Graph 與 Agent 框架** · [`stages/04-agent-frameworks.md`](stages/04-agent-frameworks.md)
-- [ ] **B、C 共用** 我能替自己的流程寫好[邊界](resources/agent-security.md)、[Harness](stages/07-multi-agent-production.md#agent-harness)和[停下來的條件](stages/07-multi-agent-production.md#-loop-engineering--讓-agent-做看改而且知道何時停)。
+- [ ] **C3 — 排流程：Workflow Graph 與 Agent 框架** · [`stages/04-agent-frameworks.md`](stages/04-agent-frameworks.md)
+- [ ] **[B、C 共用](stages/harness-and-loop.md)** 我能替自己的流程寫好邊界、檢查和停下來的條件。
 - [ ] **C4 — Agent 上線工程：可測、可看、可停、可恢復** · [`stages/07-multi-agent-production.md`](stages/07-multi-agent-production.md)
 - [ ] **B4 — 分工查資料（選修，和路線 B 共用）** · [`stages/05-claude-code-ecosystem.md`](stages/05-claude-code-ecosystem.md#track-b-start)
   從 5.5 開始，分頭查景點資料，核對來源。
@@ -108,8 +108,8 @@
 先學共用基礎 `Stage 0 → 1 → 2 → 3`，再選一條路線。
 
 - **路線 A**（直接用助手）　`A1 → A2 → A3 → A4`。做完 A1 就能做比價專題。
-- **路線 B**（請助手改檔案、寫程式）　`B1 → B3 → B4 → B5`。通過 B5 就能做比價專題。B2 還在寫。
-- **路線 C**（自己做一套流程）　`C1 → C2 → C3 → C4`。C5 選修。
+- **路線 B**（請助手改檔案、寫程式）　`B1 → B2 → B3 → B4 → B、C 共用 → B5`。通過 B5 就能做比價專題。
+- **路線 C**（自己做一套流程）　`C1 → C2 → C3 → B、C 共用 → C4`。進階設計選修。
 
 想讓助手操作網頁，三條路線都可以選修[最後一章](stages/08-agent-interfaces.md)。
 

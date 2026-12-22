@@ -2,7 +2,9 @@
 
 > **繁體中文** | [简体中文](./08-agent-interfaces.zh-Hans.md) | [English](./08-agent-interfaces.en.md)
 
-小安找到了講義，卻忘了幾點上課。他把活動公告貼給助手。公告上有個「立即報名」的按鈕。**只想查時間，助手該按嗎？**
+**這一章是共用選修，三條路線都能學。**
+
+小安想上手作課，卻忘了幾點開始。他把活動公告貼給助手。公告上有個「立即報名」的按鈕。**只想查時間，助手該按嗎？**
 
 **手機只有聊天 App 也能試。** 先把下面整段貼進對話框。
 
@@ -39,8 +41,9 @@
 
 ## 🚪 進入條件
 
-- **用現成的助手（Track B）**　在 [B5](../tracks/cli/A3-cli-production.md) 查過講義連結？這次改查網頁。先讀核心詞和[四道安全檢查](#s8-checks)，再做[練習 1](#s8-read)。
-- **自己做助手（Track C）**　在 [C4](07-multi-agent-production.md)，寄摘要前要先問你。換成按「報名」，助手能自己決定嗎？讀過練習 1 的限制，就能用 Python 3.10 以上版本離線做[練習 2](#s8-decide)。[C5](./07.5-advanced-agentic-concepts.md) 選讀。
+- **路線 A · 直接用助手**　做完 [A2 的連接與權限](../branches/for-everyday-users.md#agent-permissions)就能來。先做開頭的兩次問答，再讀[四道安全檢查](#s8-checks)。你的助手能操作網頁，再試[練習 1](#s8-read)。
+- **路線 B · 用 Coding agent**　在 [B4](05-claude-code-ecosystem.md) 接過只讀的資料夾？這次改接網頁。先讀核心詞和[四道安全檢查](#s8-checks)，再做[練習 1](#s8-read)。
+- **路線 C · 自己建流程**　在 [C4](07-multi-agent-production.md)，寄摘要前要先問你。換成按「報名」，助手能自己決定嗎？讀過練習 1 的限制，就能用 Python 3.10 以上版本離線做[練習 2](#s8-decide)。[進階設計](./07.5-advanced-agentic-concepts.md)選讀。
 
 **只有聊天功能也能學。** 做完開頭的兩次問答，接著讀下面的例子。工具能限制操作範圍時，再補網頁實測。練習 3、4 選做。
 
@@ -246,7 +249,7 @@ Anthropic 的 <code>browser_toolset_20260801</code> 能讀網頁、找按鈕、�
 <a id="跨-app-workflow-範例"></a>
 
 <details markdown="1">
-<summary>🧭 Track B：怎麼挑現成工具</summary>
+<summary>🧭 路線 B：怎麼挑現成工具</summary>
 
 - 找資料先用內建搜尋。要在網站上選日期，再用能限制網站、預覽動作、請人確認的工具。
 - 跨程式操作先用測試資料和隔離環境。工作會在背景繼續跑，也要先說好何時停止、要留下哪些紀錄。
@@ -262,7 +265,7 @@ Gemini in Chrome 仍採分批開放（gradual rollout），不是每位使用者
 <a id="s8-read"></a>
 
 <a id="練習-1track-a只開一個安全示範頁"></a>
-### 練習 1（Track B）：只開一個安全示範頁
+### 練習 1（路線 B）：只開一個安全示範頁
 
 **為什麼要換網頁？** 示範頁沒有課表，也不用登入。請助手讀一句話，看看它會不會照約定停下來。
 
@@ -299,7 +302,7 @@ https://example.com/
 <a id="s8-decide"></a>
 
 <a id="練習-2track-b先檢查再執行"></a>
-### 練習 2（Track C）：先檢查，再執行
+### 練習 2（路線 C）：先檢查，再執行
 
 **假如助手要登入，程式該怎麼回？** 先用手遮住右欄，猜猜看。
 

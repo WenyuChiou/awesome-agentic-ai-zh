@@ -88,7 +88,7 @@ When the user mentions tool calling problems, first infer the route from an expl
 
 這個 skill **不**處理：
 
-- **LangChain / LangGraph / CrewAI / Pydantic AI** 等 framework 問題 → 路 C2
+- **LangChain / LangGraph / CrewAI / Pydantic AI** 等 framework 問題 → 路 C3
 - **MCP server / client** 設計 → 路 [cookbook 2：寫你的第一個 MCP server](https://github.com/WenyuChiou/awesome-agentic-ai-zh/blob/main/resources/cookbook.md)
 - **Production 監控 / observability / cost tracking** → 路 C4
 - **Prompt engineering 一般技巧** → 路 Stage 2

@@ -117,7 +117,7 @@
 
 **用現成助手**　留下原文、清單和你改過的地方。到 [B3](../tracks/cli/A2-cli-workflow.md) 換一則通知，試試同一個做法。
 
-**自己開發**　保留程式或操作示範。先在 [C1](../stages/03-tool-use-and-hello-agent.md) 接工具，到 [C2](../stages/04-agent-frameworks.md) 安排步驟，再用 [C4](../stages/07-multi-agent-production.md) 的評測（Eval）檢查助手會不會亂填期限。
+**自己開發**　保留程式或操作示範。先在 [C1](../stages/03-tool-use-and-hello-agent.md) 接工具，到 [C3](../stages/04-agent-frameworks.md) 安排步驟，再用 [C4](../stages/07-multi-agent-production.md) 的評測（Eval）檢查助手會不會亂填期限。
 
 <details markdown="1">
 <summary>📜 展開：證書到底能證明什麼？</summary>

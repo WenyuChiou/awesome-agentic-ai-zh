@@ -11,7 +11,25 @@
 
 學生說「影子變長了」。你再問「剛才移動了什麼？」他卻說不清楚。試著請助手設計一個小活動，讓學生動手做兩次，再說出兩次有什麼不同。
 
-先用**學校核准的 AI 工具**試做下面的練習，不用寫程式。之後想把重複的工作自動化，再看 [Track B](../tracks/cli/A1-cli-intro.md)。
+先用**學校核准的 AI 工具**試做下面的練習，不用寫程式。
+
+<a id="choose-your-route"></a>
+### 接下來走哪一條？
+
+先做這一頁的第一個練習。想再往下學，照你要做的事挑一條。
+
+<div class="reader-table-picker" align="center" markdown="1">
+
+| 你想做的事 | 走哪一條 | 從這裡開始 |
+|:---|:---|:---|
+| 備課、出題、改寫說明 | **路線 A** | [A1 交代事情](./for-everyday-users.md#reminder-practice) |
+| 每週都要出的作業單，做成固定步驟 | **路線 A** | [A3 做成 Skill](./for-everyday-users.md#make-a-skill) |
+| 一次整理很多份檔案 | **路線 B** | [B1 改一行，再還原](../tracks/cli/A1-cli-intro.md) |
+| 讓學生對著教材提問 | **路線 C** | [C1 工具與迴圈](../stages/03-tool-use-and-hello-agent.md)，再到 [C2](../stages/06-memory-rag.md) |
+
+</div>
+
+第一次用 AI 助手？三條路都建議先讀[共用基礎 Stage 0–3](../README.md#共用基礎stage-03)，約一週。
 
 ## 🎯 學習目標
 
@@ -138,7 +156,12 @@
 - [ ] 我用虛構情境做了一份活動草稿，也親自試過步驟。
 - [ ] 我沒有上傳學生資料，評分和重要決定都由老師負責。
 
-下一站：做日常自動化可走 [Track B](../tracks/cli/A1-cli-intro.md)；自己建立教學 Agent 可走 [C1](../stages/03-tool-use-and-hello-agent.md)；要做教材知識庫可走 [C3](../stages/06-memory-rag.md)；也做研究則看 [研究人員路線](./for-researcher.md)。
+**下一站，挑一個。**
+
+- 下次換單元還要再做一次：把活動草稿的步驟[做成 Skill](./for-everyday-users.md#make-a-skill)。
+- 想連學校的行事曆或雲端硬碟：先看[連接與權限](./for-everyday-users.md#agent-permissions)，再問校方能不能開。
+- 想讓學生對著教材提問：走路線 C，從 [C1](../stages/03-tool-use-and-hello-agent.md) 學到 [C2](../stages/06-memory-rag.md)。
+- 也做研究：看[研究人員路線](./for-researcher.md)。
 
 <a id="給教師的層級建議"></a>
 <details markdown="1">
@@ -148,7 +171,7 @@
 
 - 只做一次備課：停在網頁工具即可。
 - 需要用自己的來源：先確認學校帳號的檔案、分享、保存與訓練條款，再使用來源型 notebook。
-- 每週重跑相同流程：讀 [Track B](../tracks/cli/A1-cli-intro.md)，但先和校方 IT 確認帳號、權限與資料邊界。
+- 每週重跑相同流程：先用[A4 串成流程](./for-everyday-users.md#build-a-workflow)練習，再和校方資訊人員確認帳號、權限和資料範圍。
 - 價格與方案會變；本頁不保存固定費用或「幾分鐘一定完成」的承諾。
 
 </details>
@@ -206,7 +229,7 @@ AI 可以草擬家長信、會議摘要與常見問題。寄出前刪除不必�
 
 - 文件與投影片：先看 [anthropics/skills](https://github.com/anthropics/skills) 的資料夾邊界和個別授權。
 - 課程 Agent：先完成 [C1](../stages/03-tool-use-and-hello-agent.md)，再加工具；不要一開始就接 LMS 寫入權限。
-- 私有教材知識庫：看 [C3](../stages/06-memory-rag.md)，並先確認教材授權、保存位置與刪除方式。
+- 私有教材知識庫：看 [C2](../stages/06-memory-rag.md)，並先確認教材授權、保存位置與刪除方式。
 - 找不到核准的雲端工具：改用不含學生資料的離線草稿流程，或請校方 IT 提供合規環境。
 
 </details>

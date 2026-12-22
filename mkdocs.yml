@@ -102,8 +102,8 @@ plugins:
             路線 B — 開發或寫程式: Track B — Develop with a coding agent
             B1 — 改一行，再還原: B1 — Edit and restore a copy
             B2 — 改程式，跑測試: B2 — Change code and run tests
-            B3 — 重複使用同一條規則: B3 — Reuse a rule
-            B5 — 讓 GitHub 自動檢查連結: B5 — Check links with GitHub
+            B3 — 存規則，做 Skill: B3 — Save rules, make a Skill
+            B5 — 從需求跑到合併: B5 — From request to merge
             Stage 1 — 語言模型: Stage 1 — Models
             Stage 1 — 認識語言模型: Stage 1 — Language Models
             模型訓練與調整（選讀）: Model Training & Adaptation (optional)
@@ -112,13 +112,14 @@ plugins:
             B、C 共用: Shared by B and C
             路線 C — 自己建 Agentic Workflow: Track C — Build an agentic workflow
             C1 — 工具使用與第一個 Agent Loop: C1 — Tool Use & Your First Agent Loop
-            C3 — Workflow Graph 與 Agent 框架: C3 — Workflow Graphs & Agent Frameworks
-            B4 — 工具、技能與分工: B4 — Tools, skills, and teamwork
+            C3 — 排流程: C3 — Arrange the workflow
+            B4 — 接工具: B4 — Connect a tool
             C2 — 記憶與 RAG: C2 — Memory & RAG
             C2 — 查資料、記偏好: C2 — Looking things up and remembering preferences
             進階 RAG（選讀）: Advanced RAG (optional)
             Agent 記憶（選讀）: Agent Memory (optional)
             進階設計（選讀）: Advanced patterns (optional)
+            邊界、Harness 與 Loop: Boundaries, harness, and loops
             選修 — 操作網頁與電腦: Optional — Web pages and computers
             C4 — Agent 上線工程：可測、可看、可停、可恢復: "C4 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable"
             讀者分流: Audience branches
@@ -152,8 +153,8 @@ plugins:
             路線 B — 開發或寫程式: 路线 B — 开发或写程序
             B1 — 改一行，再還原: B1 — 改一行，再还原
             B2 — 改程式，跑測試: B2 — 改程序，跑测试
-            B3 — 重複使用同一條規則: B3 — 重复使用同一条规则
-            B5 — 讓 GitHub 自動檢查連結: B5 — 让 GitHub 自动检查链接
+            B3 — 存規則，做 Skill: B3 — 存规则，做 Skill
+            B5 — 從需求跑到合併: B5 — 从需求跑到合并
             Stage 1 — 語言模型: Stage 1 — 语言模型
             Stage 1 — 認識語言模型: Stage 1 — 认识语言模型
             模型訓練與調整（選讀）: 模型训练与调整（选读）
@@ -162,13 +163,14 @@ plugins:
             B、C 共用: B、C 共用
             路線 C — 自己建 Agentic Workflow: 路线 C — 自己搭建 Agentic Workflow
             C1 — 工具使用與第一個 Agent Loop: C1 — 工具使用与第一个 Agent Loop
-            C3 — Workflow Graph 與 Agent 框架: C3 — Workflow Graph 与 Agent 框架
-            B4 — 工具、技能與分工: B4 — 工具、技能与分工
+            C3 — 排流程: C3 — 排流程
+            B4 — 接工具: B4 — 接工具
             C2 — 記憶與 RAG: C2 — 记忆与 RAG
             C2 — 查資料、記偏好: C2 — 查资料、记偏好
             進階 RAG（選讀）: 进阶 RAG（选读）
             Agent 記憶（選讀）: Agent 记忆（选读）
             進階設計（選讀）: 进阶设计（选读）
+            邊界、Harness 與 Loop: 边界、Harness 与 Loop
             選修 — 操作網頁與電腦: 选修 — 操作网页与电脑
             C4 — Agent 上線工程：可測、可看、可停、可恢復: "C4 — Agent 上线工程：可测、可看、可停、可恢复"
             讀者分流: 读者分流
@@ -247,19 +249,20 @@ nav:
   - 路線 B — 開發或寫程式:
       - B1 — 改一行，再還原: tracks/cli/A1-cli-intro.md
       - B2 — 改程式，跑測試: tracks/cli/code-and-test.md
-      - B3 — 重複使用同一條規則: tracks/cli/A2-cli-workflow.md
-      - B4 — 工具、技能與分工: stages/05-claude-code-ecosystem.md
-      - B5 — 讓 GitHub 自動檢查連結: tracks/cli/A3-cli-production.md
+      - B3 — 存規則，做 Skill: tracks/cli/A2-cli-workflow.md
+      - B4 — 接工具: stages/05-claude-code-ecosystem.md
+      - B5 — 從需求跑到合併: tracks/cli/A3-cli-production.md
   - 路線 C — 自己建 Agentic Workflow:
       - C1 — 工具使用與第一個 Agent Loop: stages/03-tool-use-and-hello-agent.md
       - C2 — 記憶與 RAG:
           - C2 — 查資料、記偏好: stages/06-memory-rag.md
           - 進階 RAG（選讀）: resources/advanced-rag.md
           - Agent 記憶（選讀）: resources/agent-memory.md
-      - C3 — Workflow Graph 與 Agent 框架: stages/04-agent-frameworks.md
+      - C3 — 排流程: stages/04-agent-frameworks.md
       - C4 — Agent 上線工程：可測、可看、可停、可恢復: stages/07-multi-agent-production.md
       - 選修 — 操作網頁與電腦: stages/08-agent-interfaces.md
   - B、C 共用:
+      - 邊界、Harness 與 Loop: stages/harness-and-loop.md
       - Agent 安全入門（選讀）: resources/agent-security.md
       - 進階設計（選讀）: stages/07.5-advanced-agentic-concepts.md
   - 讀者分流:

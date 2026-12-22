@@ -127,7 +127,7 @@ python examples/stage-5/tool-calling-tutor/evals/check_evals.py
 
 | 情境 | 路 |
 |---|---|
-| LangChain / LangGraph / CrewAI / Pydantic AI | C2 |
+| LangChain / LangGraph / CrewAI / Pydantic AI | C3 |
 | 寫 MCP server / client | `resources/cookbook.md` 2 |
 | Production observability / cost tracking | C4 |
 | 一般 prompt engineering | Stage 2 |

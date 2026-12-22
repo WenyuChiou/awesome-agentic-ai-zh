@@ -24,6 +24,23 @@
 
 **第 4 步「對原文」**，先圈出 51.5%，再看作者數的是「題目」還是「句子」。找不到論文就標成「待查」。原文不支持的句子，改寫或刪掉。
 
+<a id="choose-your-route"></a>
+### 接下來走哪一條？
+
+先做這一頁的第一個練習。想再往下學，照你要做的事挑一條。
+
+<div class="reader-table-picker" align="center" markdown="1">
+
+| 你想做的事 | 走哪一條 | 從這裡開始 |
+|:---|:---|:---|
+| 用現成助手找論文、做筆記 | **路線 A** | [A1 交代事情](./for-everyday-users.md#reminder-practice) |
+| 讓助手整理資料檔、改分析程式 | **路線 B** | [B1 改一行，再還原](../tracks/cli/A1-cli-intro.md) |
+| 對幾百篇論文提問，附上出處 | **路線 C** | [C1 工具與迴圈](../stages/03-tool-use-and-hello-agent.md)，再到 [C2](../stages/06-memory-rag.md) |
+
+</div>
+
+第一次用 AI 助手？三條路都建議先讀[共用基礎 Stage 0–3](../README.md#共用基礎stage-03)，約一週。
+
 ## 🎯 學習目標
 
 1. 用瀏覽器找到兩篇論文，核對篇名、作者和年份。
@@ -148,7 +165,7 @@ AI 的說法有沒有
 
 先查是否有人做過。需要協助時，用 `gap-to-topic` 整理還沒解答的問題，再用 `research-design-helper` 設計比較方式。
 
-想把這些步驟串起來，再看 [Track B 的 B5](../tracks/cli/A3-cli-production.md) 或 [Track C 的 C4](../stages/07-multi-agent-production.md)。
+想把這些步驟串起來，先看[接下來走哪一條](#choose-your-route)。
 
 <a id="文獻-rag--qa"></a>
 ## 🛠 第一個練習：核對一篇 paper 的三個答案
@@ -270,7 +287,12 @@ Gemini Notebook 是 Google 在 2026-07-16 對 NotebookLM 使用的現行名稱�
 - [ ] 我沒有上傳未獲允許的私人資料。
 - [ ] 我保存了來源、問題、工具名稱、日期與自己的判斷。
 
-下一站：想做文獻 RAG，走 [C3](../stages/06-memory-rag.md)；想學怎麼評測結果、讓人確認後再送出，走 [C4](../stages/07-multi-agent-production.md)；想把流程接到外部工具，再看 [MCP／Skills catalog](../resources/mcp-skills-catalog.md)。
+**下一站，挑一個。**
+
+- 每週都要整理新論文：把核對步驟[做成 Skill](./for-everyday-users.md#make-a-skill)。
+- 文獻太多，想問了就有出處：走路線 C，從 [C1](../stages/03-tool-use-and-hello-agent.md) 學到 [C2](../stages/06-memory-rag.md)。
+- 想知道助手答對幾題：看 [C4 的評測](../stages/07-multi-agent-production.md)。
+- 想接書目軟體或資料庫：先問[五個問題](../stages/05-claude-code-ecosystem.md#before-you-connect)，再查 [MCP／Skills 目錄](../resources/mcp-skills-catalog.md)。
 
 <details markdown="1">
 <summary>⏱ 展開：時間、帳號、費用與資料安全</summary>
@@ -320,7 +342,7 @@ Gemini Notebook 是 Google 在 2026-07-16 對 NotebookLM 使用的現行名稱�
 | citation 點開後沒有支持答案 | 把句子標成未支持；縮小問題；不要換一個看似相關的引用硬補 |
 | 工具讀不到掃描 PDF | 先做 OCR，再抽查頁碼與公式有沒有壞掉 |
 | 多篇 paper 的結論被混在一起 | 要求每個 claim 都列 paper 名稱、頁碼或段落，再做 synthesis |
-| 資料不能上傳雲端 | 使用機構核准環境；必要時看 [C3](../stages/06-memory-rag.md) 的本機 RAG 路線 |
+| 資料不能上傳雲端 | 使用機構核准環境；必要時看 [C2](../stages/06-memory-rag.md) 的本機 RAG 路線 |
 | 自動化太複雜 | 回到「一篇 paper、三個問題、逐條核對」，確認小流程可靠後再加工具 |
 
 </div>

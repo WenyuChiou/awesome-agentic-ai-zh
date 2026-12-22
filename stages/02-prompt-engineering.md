@@ -399,7 +399,7 @@ python starter.py
 | 遇到的問題 | 可以先做什麼？ | 到哪裡學？ |
 |:---|:---|:---|
 | 要一個標籤，卻收到一段解釋 | 改寫輸出要求（Prompt Engineering） | 本章 |
-| 博物館臨時休館，助手卻照排 | 補上最新公告（Context Engineering，上下文工程） | [C3](06-memory-rag.md) |
+| 博物館臨時休館，助手卻照排 | 補上最新公告（Context Engineering，上下文工程） | [C2](06-memory-rag.md) |
 | 只請助手寫草稿，它卻能直接寄信 | 在執行程式加上寄出前的確認步驟（Harness Engineering，執行架構設計） | [C4](07-multi-agent-production.md) |
 
 </div>

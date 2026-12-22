@@ -23,7 +23,7 @@
 三條路線共用 `Stage 0 → 1 → 2 → 3`。
 
 - **路線 B · 請助手改檔案、寫程式**　`B1 → B3 → B4 → B5`。通過 B5 就能做同一個比價專題。B2「改程式」還在寫。
-- **路線 C · 自己建一套流程**　`C1 → C2 → C3 → C4`。C5 選修。通過主線自評後，[做一個比價工具](CAPSTONE.md#track-b-project)。
+- **路線 C · 自己建一套流程**　`C1 → C2 → C3 → B、C 共用 → C4`。進階設計選修。通過主線自評後，[做一個比價工具](CAPSTONE.md#track-b-project)。
 
 調整課程順序時，請一起更新首頁地圖、文字和測試。
 
@@ -50,8 +50,8 @@
 
 - 共用基礎、B 和 C 的現有章節已完成第一輪漸進式揭露、三語一致性、核心詞與資源表整理。
 - Stage 2 保留 zero-shot、one-shot、few-shot、Chain of Thought 等必要名詞，並加入三語 Prompt Engineering 概念圖。
-- C1 用三語圖教第一個 Agent Loop；C2 用 framework 教 Workflow Graph；C4 以 Agent Production Engineering 整合 Harness、Loop、Graph 與跨系統的 Eval。C3 重畫兩條路的 RAG pipeline；選修章補上介面選擇與安全檢查圖。
-- Stage 0 有整合練習；C5 本來就是 reading map，不強迫新增程式資料夾；選修章已有可複製的安全練習，獨立 end-to-end 範例仍可貢獻。
+- C1 用三語圖教第一個 Agent Loop；C3 用 framework 教 Workflow Graph；C4 以 Agent Production Engineering 整合 Harness、Loop、Graph 與跨系統的 Eval。C2 重畫兩條路的 RAG pipeline；選修章補上介面選擇與安全檢查圖。
+- Stage 0 有整合練習；進階設計本來就是 reading map，不強迫新增程式資料夾；選修章已有可複製的安全練習，獨立 end-to-end 範例仍可貢獻。
 - MkDocs build、三語 mirror／anchor／locale gate、reader-UX gate、freshness gate 與 repository snapshot 都已納入維護流程。
 
 ---

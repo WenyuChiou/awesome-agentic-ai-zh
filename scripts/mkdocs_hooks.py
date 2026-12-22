@@ -83,6 +83,7 @@ _PAGE_TITLE_ICONS = {
     "stages/04-agent-frameworks": "branches",
     "stages/05-claude-code-ecosystem": "ecosystem",
     "stages/06-memory-rag": "memory",
+    "stages/harness-and-loop": "key",
     "stages/07-multi-agent-production": "launch",
     "stages/07.5-advanced-agentic-concepts": "reading",
     "stages/08-agent-interfaces": "interface",
@@ -793,6 +794,7 @@ def on_page_content(html: str, *, page, config, files) -> str:
             "tracks/cli/code-and-test",
             "tracks/cli/A2-cli-workflow",
             "stages/05-claude-code-ecosystem",
+            "stages/harness-and-loop",
             "tracks/cli/A3-cli-production",
         }:
             # Instant navigation can restore the old scroll position on the second jump.

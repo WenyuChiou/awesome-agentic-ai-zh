@@ -2,6 +2,8 @@
 
 🌐 [English](03-tool-use-and-hello-agent.en.md) | [简体中文](03-tool-use-and-hello-agent.zh-Hans.md) | **繁體中文**
 
+> [← Stage 3 工具與技能](tools-and-skills.md) · **路線 C · 自己建一套流程** · [下一站：C2 記憶與 RAG](06-memory-rag.md)
+
 「台北現在幾度？」如果模型沒有最新的氣溫，要去哪裡查？
 
 模型會請你的程式查氣溫。程式先檢查城市和單位，再呼叫天氣工具，把結果交給模型回答。這就是**工具使用（Tool Use）**。
@@ -20,7 +22,12 @@
 
 ## 🚪 進入條件
 
-做完 [Stage 2](02-prompt-engineering.md)，先跟著台北的例子看一次。動手寫工具時會用到 Python 的函式和字典（`dict`）。第一次跑程式，可以先看[Python 入門](../resources/first-python.md)。
+做完[共用基礎 Stage 0–3](../README.md#共用基礎stage-03)，再做這兩件事。
+
+1. 跑過 [Python 入門](../resources/first-python.md)的範例，看得懂函式和字典（`dict`）。
+2. 做完 [Stage 1 的程式練習 1](01-llm-basics.md#練習-1llm-apihello-world)，自己呼叫過一次模型。
+
+在 Stage 3，你看過別人做好的工具怎麼幫助手查資料。這一站換你寫那個工具。
 
 還沒有專案檔案？到 [GitHub](https://github.com/WenyuChiou/awesome-agentic-ai-zh) 選 **Code → Download ZIP** 並解壓縮。先[安裝 uv 和 Python 3.12](../resources/setup-guide.md#install-python)，再[啟用專案的虛擬環境](../resources/setup-guide.md#stage-3)。本章的 `python` 和 `python -m pip` 都在同一個終端機執行。
 
@@ -160,9 +167,9 @@ macOS／Linux 設定方式是 `export ANTHROPIC_API_KEY="貼上你的金鑰"`。
 
 ## 🛠 動手練習
 
-做完**練習 1–3**，你就知道怎麼查一次、選對工具、讓助手停下來。**練習 4–6 選做**，分別練習多步查詢、處理錯誤和改寫工具說明。
+做完**練習 1–3**，你就知道怎麼查一次、選對工具、讓助手停下來。**練習 4–7 選做**，分別練習多步查詢、處理錯誤、改寫工具說明，還有把工具接給別的助手。
 
-**Track A、B、C 說的是你想學什麼。** 練習裡的 Path A、B 說的是模型在哪裡跑。就算選了 Track C 自己寫工具，也能在自己的電腦上用 Ollama（Path A），或在雲端用 Anthropic API（Path B）。
+**路線 A、B、C 說的是你想學什麼。** 練習裡的 Path A、B 說的是模型在哪裡跑。走路線 C，可以在自己的電腦上用 Ollama（Path A），也可以在雲端用 Anthropic API（Path B）。
 
 ### 練習 1：Function Calling（一個工具、一次呼叫）
 
@@ -488,6 +495,81 @@ python examples/stage-3/06-schema-design/test_anthropic.py
 
 </details>
 
+<a id="weather-mcp"></a>
+### 練習 7：把天氣工具接成 MCP
+
+練習 1 的工具只有你的程式能用。改成**模型上下文協定（Model Context Protocol，MCP）**的規格後，別的助手也能接上來用。
+
+這題不呼叫模型，不用金鑰，也不收費。
+
+<details markdown="1">
+<summary>展開兩個檔案和執行步驟</summary>
+
+**① 安裝套件。** 在已啟用 `.venv` 的終端機執行。
+
+```powershell
+python -m pip install "mcp>=2.4,<3"
+```
+
+**② 把工具寫成伺服器。** 另開一個空資料夾，存成 `weather_server.py`。
+
+```python
+from mcp.server import MCPServer
+
+server = MCPServer("weather")
+
+
+@server.tool()
+def get_weather(city: str) -> str:
+    """查一個城市的氣溫（攝氏）。"""
+    if not city.strip():
+        return "請先說是哪個城市"
+    return f"{city} 26°C（示範資料）"
+
+
+if __name__ == "__main__":
+    server.run()
+```
+
+函式名稱、型別和說明文字，會自動變成別人看到的工具說明。寫清楚，助手才知道什麼時候該用。
+
+**③ 假裝是助手，試著連上去。** 在同一個資料夾存成 `try_server.py`，再執行 `python try_server.py`。
+
+```python
+import asyncio
+import sys
+
+from mcp import Client, StdioServerParameters
+
+SERVER = StdioServerParameters(
+    command=sys.executable, args=["weather_server.py"])
+
+
+async def main():
+    async with Client(SERVER) as client:
+        for tool in (await client.list_tools()).tools:
+            print("工具：", tool.name)
+        for city in ("台北", " "):
+            result = await client.call_tool(
+                "get_weather", {"city": city})
+            print(result.content[0].text)
+
+
+asyncio.run(main())
+```
+
+```text
+工具： get_weather
+台北 26°C（示範資料）
+請先說是哪個城市
+```
+
+第三行最重要。**沒說城市，工具自己會擋下來，不靠模型記得。**
+
+**④ 接到現成的助手。** 想看真的助手怎麼用它，照 [B4 的設定表](05-claude-code-ecosystem.md#connect-recipes)，把指令換成執行 `weather_server.py`。
+
+</details>
+
 ## 🎒 推薦小專案：安全的天氣小幫手
 
 把 `get_weather`（查氣溫）和 `convert_temperature`（換算單位）放進允許清單。只給讀取權限，檢查參數，設好 `MAX_STEPS` 和逾時限制。
@@ -578,4 +660,4 @@ python examples/stage-3/06-schema-design/test_anthropic.py
 - [ ] 我做完練習 1–3，至少看過一次查詢成功，也看過一次程式怎麼處理錯誤。
 - [ ] **選做練習 4 或 6**　我用同一組題目和評分規則，記下不同模型或工具規格（schema）的分數。
 
-能說出 26°C 從哪裡來、哪次請求被擋下，就進入 [C2 — Workflow Graph 與 Agent 框架](04-agent-frameworks.md)。下一章要查台北的資料、寫一段簡介，等你確認再發布。
+能說出 26°C 從哪裡來、哪次請求被擋下，就進入 [C2 — 查資料、記偏好](06-memory-rag.md)。氣溫有工具可以查，開館時間卻寫在公告裡。資料有幾百份時，要怎麼找到那一段？

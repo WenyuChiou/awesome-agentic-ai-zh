@@ -106,7 +106,7 @@ OpenRouter 是 Router，不列入上表的 9 個 coding CLI；它提供統一 AP
 </details>
 
 <a id="回到-track-a"></a>
-## 回到 Track B
+## 回到 路線 B
 
 - 要第一次安全操作：回到 [B1](../tracks/cli/A1-cli-intro.md)。
 - 要把規則檔與重複流程固定下來：進入 [B3](../tracks/cli/A2-cli-workflow.md)。
