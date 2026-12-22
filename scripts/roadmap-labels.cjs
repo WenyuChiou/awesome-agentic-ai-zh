@@ -15,19 +15,12 @@ const colors = {
   c: { line: "#ff8500", label: "#984605", title: "#c55300", paper: "#fefbf7" },
 };
 const NAVY = "#0b1f44";
-// Route A has no chapter numbers, so its stops use line icons on a 24px grid.
-const symbols = {
-  a1: "M4 5h16v11H10l-4 4v-4H4z",
-  a2: "M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3M12 14.5v2.5",
-  a3: "M7 4h10v16l-5-4-5 4z",
-  a4: "M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 8v4.5l3 2",
-};
+// Card badges are line icons on a 24px grid.
 const cardSymbols = { a: "M8 3h8v18H8zM11 18h2", b: "M5 7l4 4-4 4M12 16h7" };
-const numbers = { b1: "B1", b2: "B2", s5: "5", b3: "B3", s3: "3", s4: "4", s6: "6", s7: "7", s75: "7.5" };
 
 const roles = {
   "zh-TW": [
-    "角色選讀", "你想先試哪件事？", "挑一個練習就好，不用等到 Stage 8。",
+    "角色選讀", "你想先試哪件事？", "挑一個練習就好，不用等到最後一章。",
     "AI 做完後，記得自己檢查一次。",
     ["研究人員", "讀一篇論文，<br>核對 AI 的回答"],
     ["開發者", "改一句專案說明，<br>比對前後差異"],
@@ -60,10 +53,10 @@ function box([x, y, w, h, fill], style, content) {
 }
 
 function routeOf(id) {
-  return id[0] === "s" ? (id === "s5" ? "b" : "c") : id[0];
+  return id[0];
 }
 
-function bannerText(lang, { art, nodes, paths, cards, clear, subtitle, hubLabel }) {
+function bannerText(lang, { art, nodes, paths, cards, clear, subtitle, hubLabel, foundation }) {
   const b = banner[lang];
   const en = lang === "en";
   const out = [];
@@ -79,13 +72,12 @@ function bannerText(lang, { art, nodes, paths, cards, clear, subtitle, hubLabel 
   for (const [id, route, d] of paths)
     out.push(`<path data-edge="${id}" d="${d}" fill="none" stroke="${colors[route].line}" stroke-width="3.6" marker-end="url(#tip-${route})"/>`);
 
-  for (const [id, label] of Object.entries({ ...b.stops, s5: b.s5[0] })) {
+  for (const [id, label] of Object.entries(b.stops)) {
     const [x, y, w, h, r] = nodes[id];
     const { line, label: ink } = colors[routeOf(id)];
     const cx = x + w / 2;
     out.push(`<rect data-box="${id}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="#fff" stroke="${line}" stroke-width="2.6"/>`);
-    if (symbols[id]) symbol(symbols[id], cx, y + h / 2, 1.65, NAVY, 1.8);
-    else text(cx, y + h / 2 + 11, numbers[id], numbers[id].length > 2 ? 25 : 31, NAVY);
+    text(cx, y + h / 2 + 11, id.toUpperCase(), 29, NAVY);
     text(cx, y + h + 30, label, en ? 20 : 23, ink, 700);
   }
 
@@ -106,6 +98,8 @@ function bannerText(lang, { art, nodes, paths, cards, clear, subtitle, hubLabel 
     text(cx0 + 68, cy0 + 53, b.cards[id][1], en ? 16.5 : 17, "#081c3a", 700, "start");
   }
 
+  if (foundation) text(foundation.x, foundation.y, foundation.text, foundation.size, "#0b1138");
+  text(1216, 411, "選修", 27, "#4216a8", 700);
   text(hubLabel.x, hubLabel.y, b.shared, en ? 19 : 21, "#4216a8");
   const tips = Object.entries(colors).map(([id, { line }]) =>
     `<marker id="tip-${id}" viewBox="0 0 12 12" refX="3" refY="6" markerWidth="17" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L12 6L0 12z" fill="${line}"/></marker>`);

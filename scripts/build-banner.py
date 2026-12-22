@@ -23,15 +23,15 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE_COMMIT = "46f80af72075f8eb9d2344879385a0792fe63800"
 SVG_NS = "{http://www.w3.org/2000/svg}"
 LOCALES = {
-    "zh-TW": dict(suffix="", title="AI Agent 學習路徑", desc="先讀共用基礎 Stage 0–2，再選一條路線。路線 A 用手機或網頁直接用助手，四站是交代事情、管好權限、記住習慣、定時與停止。路線 B 用 Coding agent 改檔案，順序是 B1、B2、Stage 5、B3。路線 C 自己建一套 Agentic Workflow，順序是 3、4、6、7，7.5 選修。三條路線都可以選修 Stage 8。也可直接選角色。"),
+    "zh-TW": dict(suffix="", title="AI Agent 學習路徑", desc="先讀共用基礎 Stage 0–3，再選一條路線。路線 A 用手機或網頁直接用助手，A1 到 A4 是交代事情、管好權限、記住習慣、定時與停止。路線 B 用 Coding agent 開發，B1 到 B5 是改檔案、改程式、存規則、接工具、團隊協作。路線 C 自己建一套 Agentic Workflow，C1 到 C4 是用工具、排流程、找資料、做測試，C5 選修。三條路線都可以選修操作介面。也可直接選角色。"),
     "en": dict(suffix=".en", title="AI Agent Learning Paths", desc="Start with the shared Stages 0–2, then pick a track. Track A uses an agent on your phone or the web in four stops: hand off a task, set access, save a habit, schedule and stop. Track B edits files with a coding agent: B1, B2, Stage 5, B3. Track C builds your own agentic workflow: 3, 4, 6, 7, with 7.5 optional. Stage 8 is optional on every track. You can also start by role."),
     "zh-Hans": dict(suffix=".zh-Hans", title="AI Agent 学习路径", desc="先读共用基础 Stage 0–2，再选一条路线。路线 A 用手机或网页直接用助手，四站是交代事情、管好权限、记住习惯、定时与停止。路线 B 用 Coding agent 改文件，顺序是 B1、B2、Stage 5、B3。路线 C 自己建一套 Agentic Workflow，顺序是 3、4、6、7，7.5 选修。三条路线都可以选修 Stage 8。也可直接选角色。"),
 }
 COLORS = {"common": "#626b79", "a": "#0668ff", "b": "#00965a", "c": "#ff8500", "hub": "#5820bd"}
 ROUTES = {
     "a": ["a1", "a2", "a3", "a4", "s8"],
-    "b": ["b1", "b2", "s5", "b3", "s8"],
-    "c": ["s3", "s4", "s6", "s7", "s75", "s8"],
+    "b": ["b1", "b2", "b3", "b4", "b5", "s8"],
+    "c": ["c1", "c2", "c3", "c4", "c5", "s8"],
 }
 # One dot walks A, then B, then C. 16-18 seconds belongs to the role cards.
 ROUTE_TIMES = {"a": (2, 6.4), "b": (6.4, 10.8), "c": (10.8, 16)}
@@ -61,7 +61,8 @@ PLACES = {
     "zh-TW": dict(paper="#fefefe", base=(39, 343, 159, 144, 15), arrow="M210 398H280", fork=(285, 398),
         hub=(1102, 362, 228, 253, 22), cards=(27, 281), wrench=(36, 631, 49),
         subtitle=dict(x=135.5, y=236, size=33, replace=1, clear=(133, 204, 36, 38)),
-        shared=dict(x=1254, y=487, clear=(1186, 463, 134, 36), fill="#f9f8ff")),
+        shared=dict(x=1254, y=487, clear=(1186, 463, 134, 36), fill="#f9f8ff"),
+        foundation=dict(x=118.5, y=431, size=23, text="Stage 0–3", clear=(50, 409, 136, 30))),
     "zh-Hans": dict(paper="#fefefe", base=(32, 353, 159, 153, 16), arrow="M208 412H285", fork=(289, 412),
         hub=(1165, 371, 192, 241, 22), cards=(27, 281), wrench=(38, 645, 49),
         subtitle=dict(x=131.5, y=242, size=33, replace=1, clear=(129, 210, 36, 38)),
@@ -117,7 +118,7 @@ def card_boxes(locale):
 # Pin the compressed artwork payloads independently of overlay generation.
 ART_QUALITY = 92
 ART_HASHES = {
-    "zh-TW": "f10e1123f2ad8911fe056da0892751dd6a0918c63e04dc40ad66077a24f6b1c2",
+    "zh-TW": "2cd491a0fac5aeda6cb703533ac23b333ec6d5c18fa4972cd32500b6d58c6327",
     "en": "",
     "zh-Hans": "",
 }
@@ -138,7 +139,7 @@ ICON_MOTION = {
     "stop-a1": ("check", during("a1")),
     "stop-a2": ("check", during("a2")),
     "stop-a3": ("check", during("a3")),
-    "stop-a4": ("turn", during("a4")),
+    "stop-a4": ("check", during("a4")),
     "tip-goal": ("type", [(2.1, 3), (6.5, 7.4), (10.9, 11.8)]),
     "tip-step": ("turn", [(3.6, 4.5), (8.1, 9), (12.6, 13.5)]),
     "tip-check": ("check", [(5.75, 6.4), (10.15, 10.8), (15.3, 15.95)]),
@@ -322,7 +323,10 @@ def import_original(locale):
         "clear": [(*box, place["paper"]) for box in (
             (fx, 270, hx - fx, 148), (fx + 25, 410, hx - fx - 25, 316),
             (cx - 5, 496, cw + 8, 228), place["subtitle"]["clear"])]
-            + [(*place["shared"]["clear"], place["shared"]["fill"])],
+            + [(*place["shared"]["clear"], place["shared"]["fill"]), (1160, 384, 112, 36, "#f9f8ff")]
+            # The other languages keep their old label until their own redraw.
+            + ([(*place["foundation"]["clear"], place["paper"])] if "foundation" in place else []),
+        "foundation": place.get("foundation"),
         "subtitle": place["subtitle"],
         "hubLabel": place["shared"],
     }

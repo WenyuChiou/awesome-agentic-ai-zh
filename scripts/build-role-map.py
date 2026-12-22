@@ -23,7 +23,7 @@ LOCALES = {
 }
 SOURCE_HASH = "3a20cc84ee4b3cb0d415e3f8cf8a2778a97ac7c92c72db7c8b44248338fec50c"
 ART_HASHES = {
-    "zh-TW": "7acdae1eef5d200070c7d7917a789247d0d8617360957e099329d653aa5db168",
+    "zh-TW": "98c7df21673cc5189f5e97d04a2259ba7a8cb6207b4e1683afce87416d2c6eb5",
     "en": "c83bf63e585587f1d7bbe614db7766cbb1ee9321e8215eabc931cd6841cbb1cc",
     "zh-Hans": "349d166b181cbdaba2b752ae9fbab30eecb1a525cca49c1c3c71e567942651f6",
 }
