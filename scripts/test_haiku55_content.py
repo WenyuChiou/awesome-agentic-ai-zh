@@ -82,7 +82,8 @@ def test_haiku_price_boundary_and_other_model_rates(locale):
     rates_for = namespace['rates_for']
     assert rates_for('claude-haiku-5-5', 100_000) == {'input': .10, 'output': .50}
     assert rates_for('claude-haiku-5-5', 100_001) == {'input': .50, 'output': 2.50}
-    assert rates_for('claude-sonnet-5-5', 100_001) == {'input': 2., 'output': 10.}
+    assert rates_for('claude-sonnet-5-6', 100_001) == {'input': 2., 'output': 10.}
+    assert rates_for('claude-opus-5-6', 100_001) == {'input': 4., 'output': 20.}
     assert 'rates = rates_for(MODEL, in_tok)' in cost
     assert 'r = rates_for(name, in_tok)' in cost
     assert 'not measured cross-model costs' in cost

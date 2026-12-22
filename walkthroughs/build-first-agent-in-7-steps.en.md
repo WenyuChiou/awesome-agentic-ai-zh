@@ -112,7 +112,7 @@ Run: `python step1_hello_llm.py`
 
 **What you learn**: API call shape, `messages` structure, how `usage` counts tokens.
 
-This walkthrough pins `claude-sonnet-5`. Before switching to `claude-sonnet-5-5`, read the [Sonnet 5.5 migration guide](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide). For example, forcing a specific tool with `tool_choice` returns HTTP 400 on Sonnet 5.5. Review the tool settings and request parameters when you upgrade.
+This walkthrough uses `claude-sonnet-5`. To try `claude-sonnet-5-6`, read the [Sonnet 5.6 migration guide](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide) first. Forcing a tool with `tool_choice` returns HTTP 400. Set it to `auto` and name the tool in your prompt. The model still decides whether to call it.
 
 ---
 
