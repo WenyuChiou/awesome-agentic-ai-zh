@@ -8,7 +8,7 @@
 
 <!-- freshness: canonical=tracks/cli/A1-cli-intro.md; verified_on=2026-12-18; scope=cli-tools,access,permissions,maintenance; max_age_days=90 -->
 
-An asked for a poster draft by Friday. Somehow the reminder says Friday at 3 p.m. How can you fix that line without changing anything else?
+An asked for a poster draft by Friday. Somehow the reminder says Friday at 3 p.m. How can you fix only that line?
 
 Keep the original and try it on a **copy**. If you already use an assistant, [start with the copy](#practice-copy). Otherwise, [pick a place to work](#choose-cli).
 
@@ -53,7 +53,7 @@ The suggestion looks right. Why hasn’t the file changed?
 <tr><td><strong>LLM (Large Language Model)</strong></td><td>It suggests an edit based on the text.</td><td>An gave no time, so the model suggests removing it.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">How do you use a model?</th><td><strong>Provider API</strong> (Application Programming Interface)</td><td>The provider gives the assistant a way to contact its model service.</td><td>The assistant sends the notice and gets a suggestion. Editing still requires permission.</td></tr>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">How do you use a model?</th><td><strong>Provider API</strong> (Application Programming Interface)</td><td>Lets the assistant contact the provider’s model service.</td><td>The assistant sends the notice and gets a suggestion. Editing still requires permission.</td></tr>
 <tr><td><strong>Router</strong></td><td><a href="https://openrouter.ai/docs/faq">OpenRouter</a> routes requests to different providers.</td><td>You can skip this with one provider.</td></tr>
 <tr><td><strong>Local runtime (local model engine)</strong></td><td><a href="https://github.com/ollama/ollama">Ollama</a> runs a model on your computer.</td><td>You still need to paste text or let the assistant read the file.</td></tr>
 </tbody>
@@ -62,7 +62,7 @@ The suggestion looks right. Why hasn’t the file changed?
 
 ## 📚 Required Reading
 
-In chat, see how to [check a reminder](../../branches/for-everyday-users.en.md#reminder-practice) and [review calendar access](../../branches/for-everyday-users.en.md#agent-permissions). For file access, check which folders the assistant can open and whether it asks before editing.
+Read only what applies to you. In chat, see how to [check a reminder](../../branches/for-everyday-users.en.md#reminder-practice) and [review calendar access](../../branches/for-everyday-users.en.md#agent-permissions). For file access, check which folders the assistant can open and whether it asks before editing.
 
 - [Claude Code](https://code.claude.com/docs/en/quickstart) and [permissions](https://code.claude.com/docs/en/permissions)
 - [Codex CLI setup](https://learn.chatgpt.com/docs/codex/cli)
@@ -129,7 +129,7 @@ Don’t edit the file.
 
 <a id="permission-modes"></a>
 <details markdown="1">
-<summary>In a terminal, how do I set read-only access or make it ask before editing files?</summary>
+<summary>In a terminal: set read-only access or make it ask first</summary>
 
 Access is set when the assistant starts, so go to your practice folder first. Then start with one of these lines.
 
@@ -142,14 +142,15 @@ Access is set when the assistant starts, so go to your practice folder first. Th
 
 - **Recent Claude Code versions start in `auto`**, which doesn’t ask before every edit, so choose a mode when you start. You can also press `Shift+Tab` to switch. Check which mode the screen shows before you continue.
 - **`plan` blocks the file-editing tools**, but a command it runs while looking around can still change files. When it shows a plan and asks whether to start, choose to keep planning. Approving ends read-only mode and starts the edits, and pressing `Shift+Tab` at that point also approves.
+- **Codex asks when it needs to go beyond read-only**, not once per line. If it doesn’t show the exact change, say no and edit the copy yourself.
 
 For another assistant, check its official permission guide first. Commands checked on 2026-12-22: [Claude Code permission modes](https://code.claude.com/docs/en/permission-modes) and `codex --help` in Codex 0.179.0.
 
 </details>
 
-**Even in read-only mode, practice on a copy.** Claude Code’s commands can still change files, and Codex can read other folders. One approval can cover several changes.
+**Even in read-only mode, use a copy.** Claude Code’s commands can still change files. Codex can read other folders. One approval can cover several changes.
 
-An never said `15:00`. Check the copy, then [edit line 2](#cli-1).
+An never said `15:00`. Check that the copy is still intact before you [edit line 2](#cli-1).
 
 <a id="cli-1"></a>
 <a id="hands-on-cli-1-read-the-demo-repo-first-then-make-one-reversible-small-change"></a>
@@ -159,7 +160,7 @@ An never said `15:00`. Check the copy, then [edit line 2](#cli-1).
 
 **In chat**, check the answer and paste it into your copy in place of line 2. For example, “Reminder: poster draft by Friday. Time unknown.”
 
-**Want the assistant to edit the file?** First [make it ask before editing](#permission-modes), then paste this request. Approve only if the preview changes just line 2. If it needs write access to the whole folder, edit the copy yourself.
+**Want the assistant to edit the file?** First [make it ask before editing](#permission-modes), then paste this request. Approve only if the preview changes just line 2. If it needs write access to the whole folder, stay read-only and edit the copy yourself.
 
 ```text
 Open the copy:
@@ -174,7 +175,7 @@ Show the changes.
 Don’t send it.
 ```
 
-1. **Compare the versions (diff).** Open the copy. Line 1 should match the original. Line 2 should keep “by Friday” and replace `15:00` with “Time unknown.”
+1. **Compare the versions (diff).** Even if the assistant says it’s done, open the copy. Line 1 should match the original. Line 2 should keep “by Friday” and replace `15:00` with “Time unknown.”
 2. **Undo the edit.** Paste the [original lines](#practice-copy) back in. Save, reopen and check both lines.
 
 <details markdown="1">
@@ -212,7 +213,7 @@ To compare how two assistants read files, [check the same handout link in A2](A2
 <a id="hands-on-cli-4-observe-authentication-failure-with-fake-credentials"></a>
 ### CLI-4: I’m signed in. Why can’t I edit the file?
 
-**Goal** — Tell a sign-in problem from a file permission problem. Just read the examples. You don’t need to sign in or test a key.
+**Goal** — Tell a sign-in problem from a file permission problem. Just read the examples. No sign-in or key needed.
 
 <details markdown="1">
 <summary>Four sample errors</summary>
@@ -228,7 +229,7 @@ To compare how two assistants read files, [check the same handout link in A2](A2
 
 See [CLI models and permissions](../../resources/cli-agents-guide.en.md).
 
-The stars are our recommendations for this course. Start with the five-star entries (`⭐⭐⭐⭐⭐`) that match the tool you picked.
+Stars are our recommendations for this course. Start with the five-star entries (`⭐⭐⭐⭐⭐`) that match your tool.
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Featured assistants and model tools" data-stage-projects="true">
 <table align="center">
@@ -265,6 +266,6 @@ The stars are our recommendations for this course. Start with the five-star entr
 - [ ] I kept “by Friday” and removed the invented `15:00`.
 - [ ] I restored the copy and checked both lines against the original.
 
-Next, [reuse a rule in A2](A2-cli-workflow.en.md). Want the assistant to sound like you? [Give it an old reminder](A2-cli-workflow.en.md#style-practice). You can always look up tools in the [CLI guide](../../resources/cli-agents-guide.en.md).
+Next, [reuse a rule in A2](A2-cli-workflow.en.md). Want the assistant to sound like you? [Give it an old reminder](A2-cli-workflow.en.md#style-practice). Look up tools in the [CLI guide](../../resources/cli-agents-guide.en.md).
 
 > **Safety** — Examples only in this folder. Keep passwords, keys and login details out of chats, issues, logs and Git.

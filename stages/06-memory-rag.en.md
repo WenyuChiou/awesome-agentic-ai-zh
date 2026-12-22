@@ -90,9 +90,9 @@ Update the hours (top left). RAG finds the notice (top right). Below, Memory kee
 
 ## 📚 Required reading
 
-Read the first now, the rest as you practice.
+Read the first guide now, the rest as you practice.
 
-1. [LangChain Retrieval](https://docs.langchain.com/oss/python/deepagents/retrieval) — Follow a document into search.
+1. [LangChain Retrieval](https://docs.langchain.com/oss/python/deepagents/retrieval) — Follow a document from splitting to retrieval.
 2. [LlamaIndex concepts](https://developers.llamaindex.ai/python/framework/getting_started/concepts/) — Exercise 1. Prepare documents for search.
 3. [Chroma getting started](https://docs.trychroma.com/docs/overview/getting-started) — Exercise 2. Store a passage and find it again.
 4. [LangGraph Agentic RAG](https://docs.langchain.com/oss/python/langgraph/agentic-rag) — After Exercise 4, see how an assistant decides when to search.
@@ -114,7 +114,7 @@ Open PowerShell in the project folder (with `README.md` and `examples`). Run one
 
 **Which sentences mean something similar?** The program converts 100 sentences to numbers and finds the 5 closest to “I love programming in Python.” Higher **similarity** (`sim`) means a closer match.
 
-The first run downloads the model. No cloud key or model usage fees.
+The first run downloads the model. No cloud key or model fees.
 
 ```powershell
 if (Test-Path ../../../examples) { cd ../../.. }
@@ -123,7 +123,7 @@ python -m pip install -r requirements.txt
 python starter.py
 ```
 
-Is the first match about Python or programming? To try another approach, see the [cloud example and its results](../examples/stage-6/01-embeddings/README.en.md). It uses OpenAI, which charges by the number of text units (tokens) you send.
+Is the first match about Python or programming? Or see the [cloud example and its results](../examples/stage-6/01-embeddings/README.en.md). It uses OpenAI, which charges by the number of text units (tokens) you send.
 
 <a id="exercise-2-vector-db"></a>
 
