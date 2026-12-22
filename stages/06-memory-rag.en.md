@@ -101,7 +101,7 @@ Read the first guide now, the rest as you practice.
 
 ## 🛠 Hands-on exercises
 
-In PowerShell, run each block from the project root. It opens the folder, installs packages and runs locally (Path A).
+Open PowerShell in the folder with `examples`. Run one block at a time to open, install and run an exercise locally (Path A).
 
 **Use sample data.** For Exercises 4 and 5, follow the guides to start Ollama locally and download `qwen2.5:3b`.
 
@@ -117,7 +117,7 @@ In PowerShell, run each block from the project root. It opens the folder, instal
 The first run downloads the model. No cloud key or model usage fees.
 
 ```powershell
-Set-Location (git rev-parse --show-toplevel)
+if (Test-Path ../../../examples) { cd ../../.. }
 cd examples/stage-6/01-embeddings
 python -m pip install -r requirements.txt
 python starter.py
@@ -132,7 +132,7 @@ Is the first match about Python or programming? To try another approach, see the
 **Same question, same results?** Chroma, a vector database, stores 8 short texts. After `Indexed 8 docs`, compare the two lists. One matches meaning, the other keywords.
 
 ```powershell
-Set-Location (git rev-parse --show-toplevel)
+if (Test-Path ../../../examples) { cd ../../.. }
 cd examples/stage-6/02-vector-db
 python -m pip install -r requirements.txt
 python starter.py
@@ -147,7 +147,7 @@ The question includes `coffee`. Which texts appear in both lists? In what order?
 **What about long documents?** Split one travel guide by character count, paragraph and heading. The program asks the same 5 questions for each split.
 
 ```powershell
-Set-Location (git rev-parse --show-toplevel)
+if (Test-Path ../../../examples) { cd ../../.. }
 cd examples/stage-6/03-chunking-comparison
 python -m pip install -r requirements.txt
 python starter.py
@@ -162,7 +162,7 @@ You’ll see the start of the top passage. Pick one question and check the origi
 **Is the answer right?** For 3 questions about an employee handbook, you’ll see the answer and how many passages came back. You won’t see the passages themselves.
 
 ```powershell
-Set-Location (git rev-parse --show-toplevel)
+if (Test-Path ../../../examples) { cd ../../.. }
 cd examples/stage-6/04-full-rag-pipeline
 python -m pip install -r requirements.txt
 python starter.py
@@ -179,7 +179,7 @@ Find `15 days` in `starter.py`. Do the vacation days match? See [Exercise 4](../
 **Result:** Save one preference and read it back in the same run. Then use the README test to read it back after restarting. The default folder is `.stage06-memory`.
 
 ```powershell
-Set-Location (git rev-parse --show-toplevel)
+if (Test-Path ../../../examples) { cd ../../.. }
 cd examples/stage-6/05-long-term-memory
 python -m pip install -r requirements.txt
 python starter.py

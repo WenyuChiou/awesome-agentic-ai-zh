@@ -185,11 +185,12 @@ You wrote `.claude/agents/<name>.md`, but the result is not what you expected. H
 
 ### Debug entry point 1: Confirm Claude Code can see your agent
 
-```bash
-# Run inside the Claude Code conversation:
-/agents
+Ask in the Claude Code conversation:
+
+```text
+Which subagents can you use right now?
 ```
-**Expected**: The list includes the name you wrote. If it does **not**:
+**Expected**: The answer includes the name you wrote. If it does **not**:
 
 - The file is in the wrong location (it should be in `~/.claude/agents/<name>.md` for global or `<repo>/.claude/agents/<name>.md` for project-level; **when names collide, project-level overrides global**)
 - YAML frontmatter syntax is invalid (for example, `---` is not wrapped correctly or the `name:` field is misspelled)
@@ -275,7 +276,7 @@ This is fully self-contained. The subagent can run from this prompt without any 
 
 | Symptom | Debug entry point |
 |:---|:---|
-| `/agents` does not show it | Entry point 1 (file location / YAML syntax) |
+| Claude does not list your subagent | Entry point 1 (file location / YAML syntax) |
 | Claude does not dispatch it proactively | Entry point 2 (description wording) |
 | The subagent reports “no access to X tool” | Entry point 3 (`tools:` allowlist) |
 | Token bill spikes | Entry point 4 (`model:` not specified) |

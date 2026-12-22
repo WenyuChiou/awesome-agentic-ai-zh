@@ -52,7 +52,7 @@ For [CLI-9](#cli-9), check your Claude Code usage and install Node.js 24 or late
 
 ## Which files can the assistant read?
 
-1. Start with **read-only** access.
+1. Start with [**read-only** access](A1-cli-intro.en.md#permission-modes).
 2. Give access only to the folders and tools needed for this task (**least privilege**).
 3. Use your own **practice project** and dummy files.
 4. Review edits before pushing. Open the report and check the result.
@@ -404,7 +404,7 @@ Before granting more access, ask what data the assistant can use, where you can 
 <details markdown="1">
 <summary>Expand for Playbook 4 and the other six advanced playbooks</summary>
 
-**Playbook 4 — subagent:** a subagent is an independent helper dispatched by the main session. Claude Code currently has built-in subagents such as `Explore`, `Plan`, and `general-purpose`; the available list still depends on the version, session, and settings. `code-reviewer` is a **custom example** in the official documentation, not a built-in agent that every installation has. First run the tool’s agent list, then choose a read-only agent or create a restricted reviewer.
+**Playbook 4 — subagent:** a subagent is an independent helper dispatched by the main session. Claude Code currently has built-in subagents such as `Explore`, `Plan`, and `general-purpose`; the available list still depends on the version, session, and settings. `code-reviewer` is a **custom example** in the official documentation, not a built-in agent that every installation has. First ask Claude which subagents it can use, then choose a read-only agent or create a restricted reviewer.
 
 For other situations, remember one action and keep the theory in [Stage 7.5](../../stages/07.5-advanced-agentic-concepts.en.md):
 

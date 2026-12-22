@@ -415,7 +415,7 @@ You can use Claude Code in the CLI, Desktop, VS Code, or JetBrains. Permissions,
 
 `.claude/rules/*.md` can be loaded later based on `paths`. `.claude/skills/<name>/SKILL.md` is knowledge or a workflow loaded on demand. The old `.claude/commands/*.md` can still create slash commands, but new material should teach Skills first.
 
-Refer to the current [Commands reference](https://code.claude.com/docs/en/commands) for common entry points. At first, remember only `/help`, `/model`, `/permissions`, `/memory`, `/agents`, and `/usage`; features change, so do not treat a fixed “top ten commands” list as a lasting standard.
+Refer to the current [Commands reference](https://code.claude.com/docs/en/commands) for common entry points. At first, remember only `/help`, `/model`, `/permissions`, `/memory`, and `/usage`; features change, so do not treat a fixed “top ten commands” list as a lasting standard.
 
 </details>
 

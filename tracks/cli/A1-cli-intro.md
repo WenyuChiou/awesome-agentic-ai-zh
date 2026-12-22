@@ -114,7 +114,7 @@
 也不要開行事曆。
 ```
 
-**如果要讓助手讀檔**，先設成**唯讀**，只准它讀練習資料夾。限制它能碰哪些檔案的環境叫**沙箱（sandbox）**。[Pi](https://docs.pi.dev/latest/security) 沒有內建沙箱。若無法限制範圍，就用上面的聊天方式。光說「先別改」擋不住寫入。
+**如果要讓助手讀檔**，先[設成**唯讀**](#permission-modes)，只准它讀練習資料夾。限制它能碰哪些檔案的環境叫**沙箱（sandbox）**。[Pi](https://docs.pi.dev/latest/security) 沒有內建沙箱。若無法限制範圍，就用上面的聊天方式。光說「先別改」擋不住寫入。
 
 ```text
 只讀這個檔案：
@@ -123,6 +123,27 @@ meeting-copy.txt
 列出原句和建議改法。
 不要改檔。
 ```
+
+<a id="permission-modes"></a>
+<details markdown="1">
+<summary>用終端機的話，怎麼設成唯讀？怎麼讓它改檔前先問？</summary>
+
+權限在啟動助手時就決定了，所以先切到練習資料夾，再選一行啟動。
+
+| 你想要 | 助手 | 啟動指令 |
+|:---|:---|:---|
+| 只讀，不改檔 | Claude Code | `claude --permission-mode plan` |
+| 只讀，不改檔 | Codex | `codex --sandbox read-only --ask-for-approval never` |
+| 改檔前先問你 | Claude Code | `claude --permission-mode manual` |
+| 改檔前先問你 | Codex | `codex --sandbox read-only --ask-for-approval on-request` |
+
+- **Claude Code 新版預設用 `auto`**，改檔時不會每次都問你，所以啟動時要自己指定。開始後也能按 `Shift+Tab` 切換，切完先看畫面上顯示哪個模式。
+- **`plan` 會擋下改檔工具**，但它查資料時執行的指令仍可能動到檔案，所以還是只用副本練習。它拿出計畫問你要不要開始時，選擇繼續規劃。一旦同意就會離開唯讀、開始改檔，這時按 `Shift+Tab` 也算同意。
+- **Codex 的 `read-only` 只擋寫入**，仍讀得到練習資料夾以外的檔案。電腦裡有不能給它看的資料，就用聊天方式。
+
+用別的助手，就先查它的官方權限說明。指令查核日 2026-12-22：[Claude Code 權限模式](https://code.claude.com/docs/en/permission-modes)、Codex 0.179.0 的 `codex --help`。
+
+</details>
 
 小安沒說 `15:00`。確認副本還沒變，再來[改第二行](#cli-1)。
 
@@ -134,7 +155,7 @@ meeting-copy.txt
 
 **用聊天 App** 就把核對過的提醒貼回副本，只換第二行。例如「提醒：星期五前交海報草稿，時間待確認。」
 
-**想讓助手動手？** 如果能逐次核准修改，切到這個模式，再貼下面這段。預覽裡只有第二行變了才同意。要是必須開放整個資料夾寫入，就保持唯讀，自己改。
+**想讓助手動手？** 先[讓它改檔前都要問你](#permission-modes)，再貼下面這段。預覽裡只有第二行變了才同意。要是必須開放整個資料夾寫入，就保持唯讀，自己改。
 
 ```text
 請開啟這份副本：

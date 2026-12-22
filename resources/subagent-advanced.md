@@ -185,11 +185,12 @@ description: Use PROACTIVELY before commits touching auth or payment code. Check
 
 ### 切點 1: 確認 Claude Code 看得到你的 agent
 
-```bash
-# 在 Claude Code 對話框內跑：
-/agents
+在 Claude Code 對話裡問：
+
+```text
+你現在可以派哪些 subagent？
 ```
-**期待**：列表裡有你寫的那個 name。**沒有**：
+**期待**：回答裡有你寫的那個 name。**沒有**：
 
 - 檔案位置錯（應該在 `~/.claude/agents/<name>.md` global 或 `<repo>/.claude/agents/<name>.md` project-level；**同名時 project-level 覆蓋 global**）
 - YAML frontmatter 語法錯（譬如 `---` 沒包好、`name:` 欄位拼錯）
@@ -275,7 +276,7 @@ issues, error handling gaps. Per-issue: file:line + suggested fix.
 
 | 症狀 | 切點 |
 |:---|:---|
-| `/agents` 看不到 | 切點 1（檔案位置 / YAML 語法）|
+| Claude 列不出你的 subagent | 切點 1（檔案位置 / YAML 語法）|
 | Claude 不主動派 | 切點 2（description 寫法）|
 | Subagent 報「no access to X tool」 | 切點 3（tools 白名單）|
 | Token 帳單暴增 | 切點 4（model 沒指定）|

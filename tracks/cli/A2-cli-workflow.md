@@ -84,7 +84,7 @@
 
 在 [A1 的練習資料夾](A1-cli-intro.md#practice-copy)只存一份規則。Codex 或 OpenCode 用 `AGENTS.md`，Claude Code 用 `CLAUDE.md`，Gemini CLI 用 `GEMINI.md`。如果已有同名檔，先看是不是上次存的規則。內容相同就沿用，否則另開空資料夾，保留原檔。
 
-從練習資料夾開新對話，設成唯讀，只貼通知。再查工具紀錄，看它讀了哪份規則。如果沒辦法限制權限，就用上面的聊天方式。
+從練習資料夾開新對話，[設成唯讀](A1-cli-intro.md#permission-modes)，只貼通知。再查工具紀錄，看它讀了哪份規則。如果沒辦法限制權限，就用上面的聊天方式。
 
 </details>
 
@@ -266,7 +266,7 @@ git diff --no-ext-diff HEAD
 <details markdown="1">
 <summary>比較兩個工具怎麼查同一個連結</summary>
 
-重做 CLI-6 的第 ③ 步。每次只開一個助手，先確認唯讀權限，再貼同一段話。
+重做 CLI-6 的第 ③ 步。每次只開一個助手，先[確認唯讀權限](A1-cli-intro.md#permission-modes)，再貼同一段話。
 
 ```text
 任務：檢查講義連結。

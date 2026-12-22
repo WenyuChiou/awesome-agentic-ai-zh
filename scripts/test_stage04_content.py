@@ -238,6 +238,8 @@ def test_each_framework_lab_has_its_own_python_environment(page: Path) -> None:
     python = r".\.venv\Scripts\python.exe"
     for index, block in enumerate(blocks, 1):
         lines = block.splitlines()
+        # ZIP downloads have no .git, so leaving the last exercise cannot rely on Git.
+        assert lines[0] == "if (Test-Path ../../../examples) { Set-Location ../../.. }"
         assert lines[1].startswith(f"Set-Location examples/stage-4/{index:02d}-")
         assert lines[2:5] == [
             "py -3.11 -m venv .venv",

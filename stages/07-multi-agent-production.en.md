@@ -333,14 +333,14 @@ Build cases from real failures first: for each error, keep a de-identified input
 
 ## 🛠 Hands-on Exercises
 
-Run the four blocks in order from the project. Use Git Bash on Windows. Tests use simulated data and need no API key. Exercises 2 and 4 each create a virtual environment (`.venv`).
+Open a terminal in the folder with `examples` and run the four blocks in order. Use Git Bash on Windows. Tests use simulated data and need no API key. Exercises 2 and 4 each create a virtual environment (`.venv`).
 
 ### Core Exercise 1: Eval
 
 **Result:** compare old and new scores to spot a regression.
 
 ```bash
-cd "$(git rev-parse --show-toplevel)"
+[ -d ../../../examples ] && cd ../../..
 cd examples/stage-7/02-eval
 python test.py
 ```
@@ -352,7 +352,7 @@ Search `test.py` for `def test_baseline_reports`. Compare the two `case_pass_rat
 **Result:** open `test.py` and find `req_1`. How long did the step take? How many input and output tokens did it use? Find `ValueError` to see how errors are recorded.
 
 ```bash
-cd "$(git rev-parse --show-toplevel)"
+[ -d ../../../examples ] && cd ../../..
 cd examples/stage-7/03-observability
 python -m venv .venv
 py=.venv/bin/python
@@ -365,7 +365,7 @@ py=.venv/bin/python
 **Result:** simulate publishing a draft. Rejection blocks publication. With approval, the draft goes out only once, even after a restart. Look for `8/8 passed` to confirm all eight checks passed. [Safety guide](../resources/agent-security.en.md)
 
 ```bash
-cd "$(git rev-parse --show-toplevel)"
+[ -d ../../../examples ] && cd ../../..
 cd examples/stage-7/06-safe-execution
 python test.py
 ```
@@ -375,7 +375,7 @@ python test.py
 **Result:** test `/health` and `/chat`. Find `503` in `test.py` to see how the program responds when the upstream service is unavailable.
 
 ```bash
-cd "$(git rev-parse --show-toplevel)"
+[ -d ../../../examples ] && cd ../../..
 cd examples/stage-7/05-deploy
 python -m venv .venv
 py=.venv/bin/python

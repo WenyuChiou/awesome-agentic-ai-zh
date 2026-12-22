@@ -116,7 +116,7 @@ Don’t send it or
 open my calendar.
 ```
 
-**If the assistant will read the file**, set **read-only** access and limit it to the practice folder. A **sandbox** restricts what it can access. [Pi](https://docs.pi.dev/latest/security) has no built-in sandbox. If you can’t set these limits, use chat instead. A request to wait can’t block writes.
+**If the assistant will read the file**, set [**read-only** access](#permission-modes) and limit it to the practice folder. A **sandbox** restricts what it can access. [Pi](https://docs.pi.dev/latest/security) has no built-in sandbox. If you can’t set these limits, use chat instead. A request to wait can’t block writes.
 
 ```text
 Read only this file:
@@ -126,6 +126,27 @@ Show that line and
 suggest a fix.
 Don’t edit the file.
 ```
+
+<a id="permission-modes"></a>
+<details markdown="1">
+<summary>In a terminal, how do I set read-only access or make it ask before each edit?</summary>
+
+Access is set when the assistant starts, so go to your practice folder first. Then start with one of these lines.
+
+| You want | Assistant | Start with |
+|:---|:---|:---|
+| Read only, no edits | Claude Code | `claude --permission-mode plan` |
+| Read only, no edits | Codex | `codex --sandbox read-only --ask-for-approval never` |
+| Ask before each edit | Claude Code | `claude --permission-mode manual` |
+| Ask before each edit | Codex | `codex --sandbox read-only --ask-for-approval on-request` |
+
+- **Recent Claude Code versions start in `auto`**, which doesn’t ask before every edit, so choose a mode when you start. You can also press `Shift+Tab` to switch. Check which mode the screen shows before you continue.
+- **`plan` blocks the file-editing tools**, but a command it runs while looking around can still change files. Keep using a copy. When it shows a plan and asks whether to start, choose to keep planning. Approving ends read-only mode and starts the edits, and pressing `Shift+Tab` at that point also approves.
+- **Codex `read-only` only blocks writing.** It can still read files outside your practice folder. If your computer holds anything it shouldn’t see, use chat instead.
+
+For another assistant, check its official permission guide first. Commands checked on 2026-12-22: [Claude Code permission modes](https://code.claude.com/docs/en/permission-modes) and `codex --help` in Codex 0.179.0.
+
+</details>
 
 An never said `15:00`. Check that the copy is still intact before you [edit line 2](#cli-1).
 
@@ -137,7 +158,7 @@ An never said `15:00`. Check that the copy is still intact before you [edit line
 
 **In chat**, check the answer and paste it into your copy in place of line 2. For example, “Reminder: poster draft by Friday. Time unknown.”
 
-**Want the assistant to edit the file?** If it can ask before each edit, turn that on and paste this request. Approve only if the preview changes just line 2. If it needs write access to the whole folder, stay in read-only mode and edit the copy yourself.
+**Want the assistant to edit the file?** First [make it ask before each edit](#permission-modes), then paste this request. Approve only if the preview changes just line 2. If it needs write access to the whole folder, stay in read-only mode and edit the copy yourself.
 
 ```text
 Open the copy:

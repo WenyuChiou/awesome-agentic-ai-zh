@@ -337,14 +337,14 @@ Anthropic 的 [Agent Eval 指南](https://www.anthropic.com/engineering/demystif
 
 ## 🛠 动手练习
 
-在项目里依次运行四段命令。Windows 用 Git Bash。模拟测试免 API 密钥。第 2、4 题各建一个虚拟环境（`.venv`）。
+在有 `examples` 的文件夹开终端，依次运行四段命令。Windows 用 Git Bash。测试免 API 密钥。第 2、4 题会建 `.venv`。
 
 ### 核心练习 1：Eval
 
 **成果：** 比较新旧分数，找出退步的题目。
 
 ```bash
-cd "$(git rev-parse --show-toplevel)"
+[ -d ../../../examples ] && cd ../../..
 cd examples/stage-7/02-eval
 python test.py
 ```
@@ -356,7 +356,7 @@ python test.py
 **成果：** 打开 `test.py`，找 `req_1`。这一步花了多久？输入、输出各用了多少 token？再找 `ValueError` 看错误记录。
 
 ```bash
-cd "$(git rev-parse --show-toplevel)"
+[ -d ../../../examples ] && cd ../../..
 cd examples/stage-7/03-observability
 python -m venv .venv
 py=.venv/bin/python
@@ -369,7 +369,7 @@ py=.venv/bin/python
 **成果：** 模拟发布草稿。拒绝就不发布。批准后，即使中断再继续，也只发布一次。`8/8 passed` 表示八项检查都通过。 [安全入门](../resources/agent-security.zh-Hans.md)
 
 ```bash
-cd "$(git rev-parse --show-toplevel)"
+[ -d ../../../examples ] && cd ../../..
 cd examples/stage-7/06-safe-execution
 python test.py
 ```
@@ -379,7 +379,7 @@ python test.py
 **成果：** 测试 `/health` 和 `/chat`。在 `test.py` 找 `503`，看上游服务中断时的响应。
 
 ```bash
-cd "$(git rev-parse --show-toplevel)"
+[ -d ../../../examples ] && cd ../../..
 cd examples/stage-7/05-deploy
 python -m venv .venv
 py=.venv/bin/python

@@ -17,7 +17,7 @@
 | 段 | 內容 | 為什麼有這段 |
 |:---|:---|:---|
 | **情境** | 你今天工作會遇到的具體場景 | 從「我有 X 問題」找到 recipe、不從「我想用 subagent」找 |
-| **Subagent** | 用哪一個（Claude Code 內建名稱） | 直接 copy 名字、不用想 |
+| **Subagent** | 用哪一個（`code-reviewer` 要先自己建立，其他是內建） | 直接 copy 名字、不用想 |
 | **Prompt 範本** | 複製貼上即可用的指令文字 | 不用自己想怎麼寫 |
 | **何時不用** | 比用 subagent 更好的替代方案 | 避免「殺雞用牛刀」 |
 
@@ -31,13 +31,29 @@
 
 ## 先確認你有哪些 subagent 可用
 
-在你的 Claude Code session 內跑 `/agents` 一個指令、會列出全部當前可用的 subagent（內建 + plugin + 自訂）。
+在 Claude Code 裡直接問：「你現在可以派哪些 subagent？」它會列出內建、plugin 和你自己寫的。新版的 `/agents` 不再顯示清單。
 
-**Claude Code 預設內建 7 個** subagent：`general-purpose` / `code-reviewer` / `Explore` / `Plan` / `frontend-developer` / `claude-code-guide` / `statusline-setup`（截至 2025-11、可能會變動）。
+這份 cookbook 會用到四個**內建** subagent：`Explore`、`Plan`、`general-purpose` 和 `claude-code-guide`（2026-12-22 查核[官方文件](https://code.claude.com/docs/en/sub-agents)）。
 
-> 📌 **每個內建 subagent 的功能說明 + 「遇到 X 任務用 Y」decision table 的 canonical 在 [Stage 5.5 §可派遣的 subagent 有哪些](../stages/05-claude-code-ecosystem.md#可派遣的-subagent-有哪些)**——本 cookbook 聚焦「怎麼派遣」的 15 個 recipe，內建清單與選用邏輯以 Stage 5.5 為準。
+**`code-reviewer` 不是內建的，要先自己建立。** Recipe 1、4、8 會用到它。在專案裡新增 `.claude/agents/code-reviewer.md`，貼上這段，再開新對話：
 
-> 💡 **如果 `/agents` 列表跟這份 cookbook 不一致**：表示你裝了 plugin 或 Claude Code 版本不同。**recipe 名字對不上時、找最接近的 subagent 用就好**（例如沒有 `Explore`、用 `general-purpose` 也能跑搜尋）。
+```markdown
+---
+name: code-reviewer
+description: Reviews code changes for bugs, security issues, and missing tests.
+tools: Read, Glob, Grep, Bash
+---
+
+You review code changes. Use git diff or git log to find what changed,
+then read the related files. Report each problem with file:line and a
+suggested fix. Do not edit files.
+```
+
+不想建檔案，就請 Claude 改派 `general-purpose`，提示詞照用。
+
+> 📌 每個內建 subagent 的用途以[官方清單](https://code.claude.com/docs/en/sub-agents)為準。什麼工作值得分出去，看 [Stage 5.5](../stages/05-claude-code-ecosystem.md#可派遣的-subagent-有哪些)。哪種任務用哪一個，看本頁最後的索引。
+
+> 💡 **如果 Claude 列出的名稱跟這份 cookbook 不一致**：表示你裝了 plugin 或 Claude Code 版本不同。**recipe 名字對不上時、找最接近的 subagent 用就好**（例如沒有 `Explore`、用 `general-purpose` 也能跑搜尋）。
 
 確認完當前可用清單之後、就可以照下面 15 個 recipe 派遣了——**找到符合你情境的 recipe、複製 Prompt 範本貼進 Claude Code 對話框即可**。
 
@@ -282,7 +298,7 @@ Output as structured JSON: {"case_id": "...", "verdict": "PASS|FAIL",
 
 **情境**：寫了一個 React component、想確認 ARIA + keyboard nav + responsive 都做對
 
-**Subagent**：`frontend-developer`
+**Subagent**：`general-purpose`
 
 **Prompt 範本**：
 ```
@@ -319,7 +335,7 @@ config in settings.json, (2) example hook script (Python or shell),
 
 **情境**：要做一個 sign-up form、要 email format / password strength / real-time validation
 
-**Subagent**：`frontend-developer`
+**Subagent**：`general-purpose`
 
 **Prompt 範本**：
 ```
@@ -331,7 +347,7 @@ React Hook Form + Zod>. Include: component code, validation schema,
 1 happy-path test, 1 error-path test.
 ```
 
-**何時不用**：非 React stack（用 Vue / Svelte 對應的 subagent、或 `general-purpose`）
+**何時不用**：非 React stack（先把提示詞裡的 React 和套件名稱換成你用的）
 
 ---
 
@@ -346,8 +362,7 @@ React Hook Form + Zod>. Include: component code, validation schema,
 | `code-reviewer` | **1**（pre-commit review）/ **4**（cross-locale parity）/ **8**（release security audit）|
 | `Explore` | **2**（new codebase）/ **6**（find symbol）/ **11**（cross-repo similar code）|
 | `Plan` | **3**（refactor plan）/ **9**（blast radius）|
-| `general-purpose` | **5**（fact-check）/ **7**（multi-paper compare）/ **10**（parallel multi-target）/ **12**（LLM-as-judge eval）|
-| `frontend-developer` | **13**（a11y audit）/ **15**（React form）|
+| `general-purpose` | **5**（fact-check）/ **7**（multi-paper compare）/ **10**（parallel multi-target）/ **12**（LLM-as-judge eval）/ **13**（a11y audit）/ **15**（React form）|
 | `claude-code-guide` | **14**（Claude Code feature 查詢）|
 
 </div>
