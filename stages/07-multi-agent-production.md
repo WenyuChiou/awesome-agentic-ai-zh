@@ -51,9 +51,7 @@
 <a id="-先認識核心詞"></a>
 ## 🧩 先認識十九個核心詞
 
-**不用一次背完。** 做練習前先看這八個就好：Agent Harness、Eval、Outcome、Trajectory、Trace、人工核准、Checkpoint、Idempotency。其他的用到再查。
-
-在左欄找到要解決的問題，再往右看相關名詞的意思和用法。
+先看「再證明有做對」那一組就好。
 
 <div class="reader-core-terms">
 <table align="center">
@@ -90,12 +88,9 @@
 
 ## 🚪 進入條件
 
-- [C1](03-tool-use-and-hello-agent.md)：會寫工具，也會讓迴圈停下來。
-- [C2](06-memory-rag.md)：知道 Context、RAG 與 Memory 不一樣。
-- [C3](04-agent-frameworks.md)：知道 Agent、Tool 與 Workflow 是什麼。
-- [B、C 共用](harness-and-loop.md)：分得清邊界、檢查和停止條件。
+做完 [C1](03-tool-use-and-hello-agent.md)、[C2](06-memory-rag.md)、[C3](04-agent-frameworks.md) 和 [B、C 共用](harness-and-loop.md)。
 
-先做四個核心練習。練習 4 的 Docker 部分選做。
+先做四個核心練習。Docker 選做。
 
 ## 📚 必修閱讀
 
@@ -145,7 +140,7 @@
 
 Eval 可以讓 Loop 重試、讓 Graph 換路，或要求 Harness 停止。把 Harness 和 Eval 放在一起，仍不會自動產生「何時重複、何時停止」的 Loop。
 
-學習順序是 [C1 的 Agent Loop](03-tool-use-and-hello-agent.md) → [C3 的 Workflow Graph／Agent Framework](04-agent-frameworks.md) → [B、C 共用的 Harness](harness-and-loop.md#harness) → 本章的安全上線整合。**Loop Engineering** 是 IBM 使用的新興說法。**Graph Engineering** 的用法還不統一。
+學習順序是 [C1 的 Agent Loop](03-tool-use-and-hello-agent.md) → [C3 的 Workflow Graph／Agent Framework](04-agent-frameworks.md) → 本章的安全上線整合。**Loop Engineering** 是 IBM 使用的新興說法。**Graph Engineering** 的用法還不統一。
 
 <a id="-harness-engineering--production-agent-runtime-的工程設計--本-stage-核心概念"></a>
 <a id="agent-harness"></a>
@@ -538,7 +533,4 @@ python test.py
 - [ ] 我能拿出執行紀錄（execution receipt），解釋何時停止、復原或回到舊版。
 - [ ] 我能用一句話分清 OpenRouter、Agent runtime 與多 Agent 平台，也知道單一 Agent 是預設選擇。
 
-四個核心練習都跑過，路線 C 就走完了。帶著這套做法，到[結業專題](../CAPSTONE.md#track-b-project)做一個同事也能用的比價工具。
-
-- 摘要常漏連結？選修[進階設計](07.5-advanced-agentic-concepts.md)，看多一道檢查值不值得。
-- 想讓助手操作網頁？選修[操作網頁](08-agent-interfaces.md)。
+到[結業專題](../CAPSTONE.md#track-b-project)做一個比價工具。選修：[進階設計](07.5-advanced-agentic-concepts.md)、[操作網頁](08-agent-interfaces.md)。

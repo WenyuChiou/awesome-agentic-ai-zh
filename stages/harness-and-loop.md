@@ -1,5 +1,7 @@
 # B、C 共用 — 怎麼放心讓助手自己做？
 
+> **繁體中文** | [简体中文](./harness-and-loop.zh-Hans.md) | [English](./harness-and-loop.en.md)
+
 > [← B4 接工具](05-claude-code-ecosystem.md) · [← C3 排流程](04-agent-frameworks.md) · **路線 B、C 共用** · 下一站：[B5 跑流程](../tracks/cli/A3-cli-production.md) · [C4 上線](07-multi-agent-production.md)
 
 你請助手改買菜清單，自己去洗碗。回來一看，它把測試刪了，還說「全部通過」。

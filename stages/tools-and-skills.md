@@ -1,6 +1,6 @@
 # Stage 3 — 工具、連接、技能與記憶
 
-> **繁體中文** | 简体中文（待翻譯） | English（待翻譯）
+> **繁體中文** | [简体中文](./tools-and-skills.zh-Hans.md) | [English](./tools-and-skills.en.md)
 
 <!-- freshness: canonical=stages/tools-and-skills.md; verified_on=2026-12-22; scope=skills,connectors,mcp,memory,availability; max_age_days=90 -->
 

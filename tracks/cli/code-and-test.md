@@ -1,5 +1,7 @@
 # B2 — 改完程式，怎麼知道沒弄壞？
 
+> **繁體中文** | [简体中文](./code-and-test.zh-Hans.md) | [English](./code-and-test.en.md)
+
 > [← B1 改一行，再還原](A1-cli-intro.md) · **路線 B · 用 Coding agent 開發** · [下一站：B3](A2-cli-workflow.md)
 
 家裡有 6 顆蛋，10 月 5 日就到期了。今天是 10 月 8 日，買菜清單卻說「都夠了，不用買」。
