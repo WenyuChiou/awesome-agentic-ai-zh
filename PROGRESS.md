@@ -50,11 +50,13 @@
 
 ## 路線 B — 請助手改檔案、檢查修改
 
-想讓助手讀檔、改檔，從 B1 開始。B2「改程式」還在寫，可以先跳到 B3。
+想讓助手讀檔、改檔，從 B1 開始。
 
-- [ ] **[B1](tracks/cli/A1-cli-intro.md)** 我能改一行提醒，再把它改回來。
+- [ ] **[B1](tracks/cli/A1-cli-intro.md)** 我能讓助手只改一行，再把檔案還原。
+- [ ] **[B2](tracks/cli/code-and-test.md)** 我能用測試確認程式修好了，也能回到存檔點。
 - [ ] **[B3](tracks/cli/A2-cli-workflow.md)** 我能用同一條規則整理兩則通知。
 - [ ] **[B4 · 5.1–5.4](stages/05-claude-code-ecosystem.md)** 我能把檢查步驟寫成操作卡，讓同學找出講義少了哪一步。
+- [ ] **B、C 共用** 我說得出哪些動作要先問我（[設邊界](resources/agent-security.md)），也知道試到第幾次該停（[跑 Loop](stages/07-multi-agent-production.md#-loop-engineering--讓-agent-做看改而且知道何時停)）。
 - [ ] **[B5](tracks/cli/A3-cli-production.md)** 我能看懂兩份檢查報告，說出哪個連結要改。
 - [ ] **[操作網頁](stages/08-agent-interfaces.md)**（選修，建議在 B5 後學）我能說出助手操作瀏覽器時，哪些步驟要先問我。
 
@@ -65,12 +67,13 @@
 > 想自己打造助手？先讓它用一個工具，再試著把幾個步驟接成工作流程。
 
 - [ ] **C1 — 工具使用與第一個 Agent Loop** ⭐ · [`stages/03-tool-use-and-hello-agent.md`](stages/03-tool-use-and-hello-agent.md)
-- [ ] **C2 — Workflow Graph 與 Agent 框架** · [`stages/04-agent-frameworks.md`](stages/04-agent-frameworks.md)
+- [ ] **C2 — 記憶與 RAG** · [`stages/06-memory-rag.md`](stages/06-memory-rag.md)
+- [ ] **C3 — Workflow Graph 與 Agent 框架** · [`stages/04-agent-frameworks.md`](stages/04-agent-frameworks.md)
+- [ ] **B、C 共用** 我能替自己的流程寫好[邊界](resources/agent-security.md)、[Harness](stages/07-multi-agent-production.md#agent-harness)和[停下來的條件](stages/07-multi-agent-production.md#-loop-engineering--讓-agent-做看改而且知道何時停)。
+- [ ] **C4 — Agent 上線工程：可測、可看、可停、可恢復** · [`stages/07-multi-agent-production.md`](stages/07-multi-agent-production.md)
 - [ ] **B4 — 分工查資料（選修，和路線 B 共用）** · [`stages/05-claude-code-ecosystem.md`](stages/05-claude-code-ecosystem.md#track-b-start)
   從 5.5 開始，分頭查景點資料，核對來源。
-- [ ] **C3 — 上下文管理:RAG 與 Memory** · [`stages/06-memory-rag.md`](stages/06-memory-rag.md)
-- [ ] **C4 — Agent 上線工程：可測、可看、可停、可恢復** · [`stages/07-multi-agent-production.md`](stages/07-multi-agent-production.md)
-- [ ] **C5 — 進階 Agentic 概念（選修）** · [`stages/07.5-advanced-agentic-concepts.md`](stages/07.5-advanced-agentic-concepts.md)
+- [ ] **進階設計（選修，B、C 共用）** · [`stages/07.5-advanced-agentic-concepts.md`](stages/07.5-advanced-agentic-concepts.md)
 - [ ] **操作網頁與電腦（選修）** · [`stages/08-agent-interfaces.md`](stages/08-agent-interfaces.md)
 
 ---

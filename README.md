@@ -4,7 +4,7 @@
 
 <div align="center" markdown="1">
 
-![先認識使用 AI 助手的基本觀念，再選 A 直接用助手、B 開發寫程式，或 C 自己建流程。也能直接挑選角色練習。](resources/diagrams/banner.svg)
+![先讀共用基礎 Stage 0–3，再選 A 直接用助手、B 開發寫程式，或 C 自己建流程。B 和 C 中間共用一段，三條路線最後匯集到共用選修。也能直接挑選角色練習。](resources/diagrams/banner.svg)
 
 # awesome-agentic-ai-zh
 
@@ -44,7 +44,7 @@
 <thead><tr><th scope="col" width="31%">我想…</th><th scope="col">從這裡開始</th></tr></thead>
 <tbody>
 <tr><td><strong>A · 直接用 AI Agent</strong></td><td>用 <a href="https://muse.ai/">Meta Muse</a> 這類 App <a href="branches/for-everyday-users.md#-第一個練習把虛構訊息變成可核對的提醒">把一則訊息整理成提醒草稿</a>，免寫程式。</td></tr>
-<tr><td><strong>B · 開發或寫程式</strong></td><td>請 <strong>Coding agent</strong> 在你的資料夾裡改檔案。先<a href="tracks/cli/A1-cli-intro.md">用副本改一行，再還原</a>。</td></tr>
+<tr><td><strong>B · 開發或寫程式</strong></td><td>請 <strong>Coding agent</strong> 在你的資料夾裡改檔案。先<a href="tracks/cli/A1-cli-intro.md">改一行，再還原</a>。</td></tr>
 <tr><td><strong>C · 自己建一套 Agentic Workflow</strong></td><td>想自己設計工作流程？從 <a href="stages/03-tool-use-and-hello-agent.md">C1 的模擬天氣工具</a> 開始。第一次寫程式，先看<a href="resources/first-python.md#developer-tools">開發前準備</a>。</td></tr>
 </tbody>
 </table>
@@ -90,17 +90,18 @@
 
 <a id="track-a使用-cli-agent-把工作做完"></a>
 ### Track B：用 Coding agent 開發
-**Coding agent** 是能讀檔、改檔、執行指令的助手。到 [B1](tracks/cli/A1-cli-intro.md) 用副本試改一行，桌面程式或編輯器都能練。你也可以在終端機打指令，這種操作方式叫命令列介面（Command-Line Interface，CLI）。
+**Coding agent** 是能讀檔、改檔、執行指令的助手。到 [B1](tracks/cli/A1-cli-intro.md) 試改一行，桌面程式或編輯器都能練。你也可以在終端機打指令，這種操作方式叫命令列介面（Command-Line Interface，CLI）。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track B 路線比較">
 <table align="center">
 <thead><tr><th scope="col" width="31%">章節</th><th scope="col">這章學什麼</th></tr></thead>
 <tbody>
-<tr><td><strong>B1</strong> · <a href="tracks/cli/A1-cli-intro.md">改一行，再還原</a></td><td><strong>改錯了，怎麼還原？</strong><br>用副本試改一行，比對前後差異，再還原。</td></tr>
-<tr><td><strong>B2</strong> · 改程式（撰寫中）</td><td><strong>改完程式，怎麼知道沒弄壞？</strong><br>這一章還在寫。可以先到開發者練習，試著<a href="branches/for-developer.md#-第一個練習完成一次可回復的小改">改一句專案說明</a>。</td></tr>
-<tr><td><strong>B3</strong> · <a href="tracks/cli/A2-cli-workflow.md">重複使用規則</a></td><td><strong>每次都要重講一次嗎？</strong><br>把規則存下來，換一份通知再試。</td></tr>
-<tr><td><strong>B4</strong> · <a href="stages/05-claude-code-ecosystem.md">工具與技能</a></td><td><strong>怎麼讓助手照步驟做？</strong><br>把步驟寫成操作卡（<strong>Skill</strong>）。要接工具時再學模型上下文協定（Model Context Protocol，<strong>MCP</strong>）。先讀 5.1–5.4，5.5–5.8 選讀。</td></tr>
-<tr><td><strong>B5</strong> · <a href="tracks/cli/A3-cli-production.md">團隊協作</a></td><td><strong>能讓同事重做同一項檢查嗎？</strong><br>只開放要查的資料夾，留下檢查紀錄，讓同事再試一次。</td></tr>
+<tr><td><strong>B1</strong> · <a href="tracks/cli/A1-cli-intro.md">改一行，再還原</a></td><td><strong>照著說明打指令，怎麼找不到檔案？</strong><br>讓助手進資料夾找原因，只改一行，再練習還原。</td></tr>
+<tr><td><strong>B2</strong> · <a href="tracks/cli/code-and-test.md">改程式</a></td><td><strong>改完程式，怎麼知道沒弄壞？</strong><br>買菜清單漏了過期的蛋。請助手修好，用測試和 Git 自己驗收。</td></tr>
+<tr><td><strong>B3</strong> · <a href="tracks/cli/A2-cli-workflow.md">存規則</a></td><td><strong>每次都要重講一次嗎？</strong><br>把規則存下來，換一份通知再試。</td></tr>
+<tr><td><strong>B4</strong> · <a href="stages/05-claude-code-ecosystem.md">接工具</a></td><td><strong>怎麼讓助手照步驟做？</strong><br>把步驟寫成操作卡（<strong>Skill</strong>）。要接工具時再學模型上下文協定（Model Context Protocol，<strong>MCP</strong>）。先讀 5.1–5.4，5.5–5.8 選讀。</td></tr>
+<tr><td><strong>B、C 共用</strong> · <a href="#bc-shared">邊界、Harness、Loop</a></td><td><strong>哪些事它可以自己做，哪些要先問我？</strong><br>路線 B 改助手現成的設定。</td></tr>
+<tr><td><strong>B5</strong> · <a href="tracks/cli/A3-cli-production.md">跑完整流程</a></td><td><strong>能讓同事重做同一項檢查嗎？</strong><br>只開放要查的資料夾，留下檢查紀錄，讓同事再試一次。</td></tr>
 <tr><td><strong>選修</strong> · <a href="stages/08-agent-interfaces.md">操作網頁</a></td><td><strong>怎麼知道助手開對網頁了？</strong><br>對照網址、畫面和操作紀錄。</td></tr>
 </tbody>
 </table>
@@ -126,31 +127,48 @@ cd awesome-agentic-ai-zh
 <table align="center">
 <thead><tr><th scope="col" width="31%">章節</th><th scope="col">這章學什麼</th></tr></thead>
 <tbody>
-<tr><td><strong>C1</strong> · <a href="stages/03-tool-use-and-hello-agent.md">工具使用與第一個 Agent Loop</a></td><td><strong>助手怎麼查到台北的氣溫？</strong><br>先檢查城市和單位。練習工具固定回傳 26°C，方便核對，查即時氣溫才需要接天氣資料。</td></tr>
-<tr><td><strong>C2</strong> · <a href="stages/04-agent-frameworks.md">Workflow Graph 與 Agent 框架</a></td><td><strong>寫簡介前一定要查資料嗎？</strong><br>畫出「先查再寫」和「直接寫」兩條路。兩條路都要等人確認。</td></tr>
-<tr><td><strong>C3</strong> · <a href="stages/06-memory-rag.md">查資料、記偏好</a></td><td><strong>開館時間和我的偏好，哪個要重新查？</strong><br>先查公告再回答，這叫檢索增強生成 <strong>RAG</strong>（Retrieval-Augmented Generation）。偏好經同意後才記住。</td></tr>
-<tr><td><strong>C4</strong> · <a href="stages/07-multi-agent-production.md">Agent 上線工程：可測、可看、可停、可恢復</a></td><td><strong>中斷後再試，會重複寄信嗎？</strong><br>用評測（Evaluation，<strong>Eval</strong>）檢查結果和過程。練習追查錯誤、等人核准和接續工作。</td></tr>
-<tr><td><strong>C5</strong> · <a href="stages/07.5-advanced-agentic-concepts.md">進階設計（選修）</a></td><td><strong>多一道檢查值得嗎？</strong><br>用同一組題目比較改動前後的錯誤、花費和時間。</td></tr>
+<tr><td><strong>C1</strong> · <a href="stages/03-tool-use-and-hello-agent.md">工具與迴圈</a></td><td><strong>助手怎麼查到台北的氣溫？</strong><br>先檢查城市和單位。練習工具固定回傳 26°C，方便核對，查即時氣溫才需要接天氣資料。</td></tr>
+<tr><td><strong>C2</strong> · <a href="stages/06-memory-rag.md">記憶與查資料</a></td><td><strong>開館時間和我的偏好，哪個要重新查？</strong><br>先查公告再回答，這叫檢索增強生成 <strong>RAG</strong>（Retrieval-Augmented Generation）。偏好經同意後才記住。</td></tr>
+<tr><td><strong>C3</strong> · <a href="stages/04-agent-frameworks.md">排流程</a></td><td><strong>寫簡介前一定要查資料嗎？</strong><br>畫出「先查再寫」和「直接寫」兩條路。兩條路都要等人確認。</td></tr>
+<tr><td><strong>B、C 共用</strong> · <a href="#bc-shared">邊界、Harness、Loop</a></td><td><strong>助手一直重試，什麼時候該停？</strong><br>路線 C 自己寫這些規則。</td></tr>
+<tr><td><strong>C4</strong> · <a href="stages/07-multi-agent-production.md">上線</a></td><td><strong>改了一版，怎麼知道有變好？</strong><br>用評測（Evaluation，<strong>Eval</strong>）找出哪裡錯。中斷後再試，也不會重複寄信。</td></tr>
 <tr><td><strong>選修</strong> · <a href="stages/08-agent-interfaces.md">操作網頁與電腦</a></td><td><strong>只想查時間，怎麼避免誤按報名？</strong><br>限制可操作的頁面和按鈕，從紀錄確認助手做了什麼。</td></tr>
 </tbody>
 </table>
 </div>
 
+<a id="bc-shared"></a>
+### B、C 共用：設邊界、調 Harness、跑 Loop
+兩條路線走到這裡，要懂的觀念一樣。**路線 B 調整現成的設定，路線 C 自己寫。**
+
+<div class="reader-route-table" role="region" tabindex="0" aria-label="B、C 共用觀念">
+<table align="center">
+<thead><tr><th scope="col" width="31%">觀念</th><th scope="col">這一段學什麼</th></tr></thead>
+<tbody>
+<tr><td><a href="resources/agent-security.md">設邊界</a></td><td><strong>助手想按「送出」，要先問誰？</strong><br>先決定它能看什麼、能改什麼，重要的動作先問人。</td></tr>
+<tr><td><a href="stages/07-multi-agent-production.md#agent-harness">調 Harness</a></td><td><strong>規則、工具和檢查要放在哪裡？</strong><br>這些圍在模型外面的東西，合起來叫 <strong>Harness</strong>。路線 B 先試<a href="stages/05-claude-code-ecosystem.md#練習-3加一個唯讀-hook">加一個 Hook</a>。</td></tr>
+<tr><td><a href="stages/07-multi-agent-production.md#-loop-engineering--讓-agent-做看改而且知道何時停">跑 Loop</a></td><td><strong>沒做好，要讓它再試幾次？</strong><br>做完先檢查，不對就改，試到上限就停下來。</td></tr>
+<tr><td><strong>選修</strong> · <a href="stages/07.5-advanced-agentic-concepts.md">進階設計</a></td><td><strong>多一道檢查值得嗎？</strong><br>用同一組題目比較改動前後的錯誤、花費和時間。</td></tr>
+</tbody>
+</table>
+</div>
+
 **什麼時候能開始做[結業專題（Capstone）](CAPSTONE.md)？**　[記錄學習進度](PROGRESS.md)
+
 - **Track A** 核對過一則提醒草稿，就能[整理報價和週報](CAPSTONE.md#track-a-project)。
-- **Track B** 完成 Stage 0–3、B1、B3、B4 核心和 B5，就能做同一個專題。想讓助手操作網頁，建議接著學[操作網頁](stages/08-agent-interfaces.md)（選修）。
-- **Track C** 通過 Stage 0–3 和 C1–C4 的自我檢查，就能[做一個比價工具](CAPSTONE.md#track-b-project)。想接別人寫好的工具，看 [B4 5.2 的 MCP](stages/05-claude-code-ecosystem.md#52--mcpmodel-context-protocol-基礎)。想請另一個助手分工查資料，看 [B4 的 5.5](stages/05-claude-code-ecosystem.md#track-b-start)（選修）。C5 和操作網頁也是選修。
+- **Track B** 完成 Stage 0–3 和 B1–B5，就能做同一個專題。想讓助手操作網頁，建議接著學[操作網頁](stages/08-agent-interfaces.md)（選修）。
+- **Track C** 通過 Stage 0–3 和 C1–C4 的自我檢查，就能[做一個比價工具](CAPSTONE.md#track-b-project)。想接別人寫好的工具，看 [B4 5.2 的 MCP](stages/05-claude-code-ecosystem.md#52--mcpmodel-context-protocol-基礎)。想請另一個助手分工查資料，看 [B4 的 5.5](stages/05-claude-code-ecosystem.md#track-b-start)（選修）。進階設計和操作網頁也是選修。
 
 <details markdown="1">
 <summary><img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" alt=""> 用「查天氣」看懂各章的名詞</summary>
 
 - Stage 2 · 「查台北氣溫，用攝氏回答」就是工作說明（**Prompt**）。不給範例、給一個、給幾個，分別叫 Zero-Shot、One-Shot、Few-Shot。
 - C1 · 查一次、看結果，再決定要不要繼續。這是 **Agent Loop**。
-- C2 · 先畫工作流程圖（**Workflow Graph**），再用框架實作。知道城市就查天氣，沒寫城市就先問。
-- B4 · 可用的工具和必須遵守的規則，都是執行環境（**Harness**）的一部分。
-- C3 · 選出這次要給模型的資料，叫 **Context Engineering**。長期記憶（long-term memory）可以保存你偏好的單位。替文件片段補上地名再建立索引，是情境檢索（contextual retrieval）的一種做法。
+- C3 · 先畫工作流程圖（**Workflow Graph**），再用框架實作。知道城市就查天氣，沒寫城市就先問。
+- B、C 共用 · 可用的工具和必須遵守的規則，都是執行環境（**Harness**）的一部分。
+- C2 · 選出這次要給模型的資料，叫 **Context Engineering**。長期記憶（long-term memory）可以保存你偏好的單位。替文件片段補上地名再建立索引，是情境檢索（contextual retrieval）的一種做法。
 - C4 · 寄出天氣通知前，先等人確認（Human-in-the-loop）。
-- C5 · 可以先規劃、執行、回看結果（Plan–Act–Reflect，簡稱 PAR loop），也可以請另一個 Agent 按標準評分（agent-as-judge）。
+- 進階設計 · 可以先規劃、執行、回看結果（Plan–Act–Reflect，簡稱 PAR loop），也可以請另一個 Agent 按標準評分（agent-as-judge）。
 
 查一次天氣，就能同時用到 Prompt、Context、Harness、Loop 和 Graph。它們各有用途，並不是五層固定的架構。
 </details>
@@ -158,9 +176,11 @@ cd awesome-agentic-ai-zh
 <details markdown="1">
 <summary><img class="course-symbol" src="resources/ui/course/workflow.webp" width="28" height="28" alt=""> 查看時間估算（安排參考，不是截止日期）</summary>
 
+- **共用基礎** 約 1 週。
+- **Track A** 約 1 週。
 - **Track B** 約 8–10 週。
 - **Track C** 主線約 16–22 週。每週學 5–8 小時，通常要 5–7 個月。
-- 先學共用的 Stage 0–3，再走一條路線。A 有四站，B 和 C 各有五站，操作網頁是選修。
+- 先學共用的 Stage 0–3，再走一條路線。A 有四站。B 有五站、C 有四站，中間一起學邊界、Harness 和 Loop。操作網頁和進階設計是選修。
 
 </details>
 

@@ -43,6 +43,8 @@ pages:
     path: stages/08-agent-interfaces.md
   - id: cli-a1
     path: tracks/cli/A1-cli-intro.md
+  - id: cli-code-and-test
+    path: tracks/cli/code-and-test.md
   - id: cli-a2
     path: tracks/cli/A2-cli-workflow.md
   - id: cli-a3

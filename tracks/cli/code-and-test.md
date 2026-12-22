@@ -1,0 +1,227 @@
+# B2 — 改完程式，怎麼知道沒弄壞？
+
+> [← B1 改一行，再還原](A1-cli-intro.md) · **路線 B · 用 Coding agent 開發** · [下一站：B3](A2-cli-workflow.md)
+
+家裡有 6 顆蛋，10 月 5 日就到期了。今天是 10 月 8 日，買菜清單卻說「都夠了，不用買」。
+
+這一站請助手修好它。**你不用會寫程式**，要學的是怎麼確認它真的修對了。
+
+## 📌 學習目標
+
+- 跑一次測試，看懂它在抱怨什麼。
+- 先問原因，再讓助手動手改。
+- 用測試和差異，確認它沒有偷改考題。
+- 用 Git 存檔，改壞了能回到上一個存檔點。
+
+## 🚪 進入條件
+
+- 做完 [B1](A1-cli-intro.md)，桌面上有 `shopping-list` 資料夾。
+- 電腦裝好 Python 和 Git。還沒裝？看[第一次跑 Python](../../resources/first-python.md#developer-tools)。
+
+<details markdown="1">
+<summary>要花多久？會收費嗎？</summary>
+
+大約 40 分鐘。測試和 Git 在自己的電腦上跑，不收費。會用到助手的只有練習 3 和 4，照你的方案計算額度。
+
+</details>
+
+## 🧩 先認識五個核心詞
+
+<div class="reader-core-terms">
+<table align="center">
+<thead><tr><th scope="col">什麼時候用</th><th scope="col">核心詞</th><th scope="col">白話說法</th><th scope="col">這次怎麼用</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">找出哪裡錯</th><td><strong>Bug（程式錯誤）</strong></td><td>程式照著寫的做，但寫的不是你要的。</td><td>只數有幾顆蛋，沒看到期日。</td></tr>
+<tr><td><strong>測試（Test）</strong></td><td>一張考卷，題目和正確答案都先寫好。</td><td>四題買菜情況，跑一行指令就對完答案。</td></tr>
+<tr><td><strong>紅燈、綠燈（Fail／Pass）</strong></td><td>有一題答錯就是紅燈，全對才是綠燈。</td><td>一開始是紅燈，修好後變綠燈。</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">留一條後路</th><td><strong>Git（版本管理）</strong></td><td>像遊戲的存檔功能。</td><td>比對改了哪裡，也能回到之前的樣子。</td></tr>
+<tr><td><strong>Commit（提交）</strong></td><td>一個存檔點。</td><td>修之前存一次，修好後再存一次。</td></tr>
+</tbody>
+</table>
+</div>
+
+## 📚 必修閱讀
+
+1. [Git 怎麼保存版本](../../resources/github-guide.md)　先看懂存檔點和差異。
+2. [Claude Code：讓助手能自己檢查](https://code.claude.com/docs/en/best-practices)　看為什麼要給它測試。換成別家助手，道理一樣。
+3. [Python：unittest](https://docs.python.org/zh-tw/3/library/unittest.html)　只看開頭的範例，知道考題長什麼樣子就好。
+
+## 🛠 動手練習
+
+指令都在 `shopping-list` 資料夾裡執行。用編輯器的話，打開它的「終端機」分頁。如果電腦只有 `python3`，就用它代替 `python`。
+
+<a id="save-point"></a>
+### 練習 1：先存檔，再動手
+
+```bash
+git init
+git add .
+git commit -m "Start"
+```
+
+看到 `4 files changed`，就存好了。
+
+如果出現 `Author identity unknown`，照[這裡的說明](../../resources/first-python.md#first-commit-author)填名字，再執行最後一行。
+
+<a id="red-light"></a>
+### 練習 2：跑測試，看見紅燈
+
+先執行程式。
+
+```bash
+python shopping.py
+```
+
+它說「都夠了，不用買」。再讓測試對答案。
+
+```bash
+python -m unittest
+```
+
+畫面很長，先找這幾行。
+
+```text
+FAIL: test_3_expired
+- {}
++ {'蛋': 3} : 過期重買
+FAILED (failures=1)
+```
+
+`-` 後面是程式給的答案，`{}` 表示什麼都不買。`+` 後面是正確答案，要買 3 顆蛋。四題錯了一題，就是紅燈。
+
+<a id="ask-why"></a>
+### 練習 3：先問原因，還不要改
+
+把助手[設成唯讀](A1-cli-intro.md#permission-modes)，貼上這段。
+
+```text
+請執行這行測試，
+會有一題沒過：
+python -m unittest
+再讀 shopping.py
+和 test_shopping.py。
+用一句話說原因，
+再說你打算改哪裡。
+先不要改檔。
+```
+
+它應該說：**程式只看數量，沒看到期日。** 如果它想改的是測試，先別同意。考題沒有錯，錯的是程式。
+
+<a id="fix-it"></a>
+### 練習 4：讓它修
+
+[切回可以改檔的模式](A1-cli-intro.md#cli-1)，在**同一個對話**裡貼上這段。
+
+```text
+照你剛才說的修。
+只改 shopping.py，
+不要改測試，
+也不要寫死「蛋」。
+到期日當天還能用。
+改完跑一次
+python -m unittest
+```
+
+它要執行指令時，看清楚是 `python -m unittest` 再同意。
+
+**還是紅燈？** 把錯誤訊息貼回去，請它再修。**建議最多試三次。** 三次都不行就停，用下面這行回到存檔點，換個說法重來。
+
+```bash
+git restore shopping.py
+```
+
+這行會丟掉 `shopping.py` 還沒存檔的修改，執行前先看清楚檔名。
+
+<a id="check-it"></a>
+### 練習 5：自己驗收四件事
+
+助手說「測試通過」還不夠，建議自己再看一次。
+
+**① 真的綠燈嗎？** 自己跑 `python -m unittest`，最後一行要是 `OK`。
+
+**② 只改了該改的檔案嗎？**
+
+```bash
+git status --short
+```
+
+應該只列出 `shopping.py`。如果多了 `test_shopping.py`，代表它動了考題。執行 `git restore test_shopping.py`，再跑一次測試。
+
+**③ 改了什麼？**
+
+```bash
+git diff
+```
+
+看不懂程式也沒關係。請助手逐行用白話說明，再找找新加的那幾行有沒有直接寫「蛋」。
+
+**④ 清單對了嗎？** 執行 `python shopping.py`，應該看到「要買：蛋 3 顆」。
+
+四件事都對，就存檔。
+
+```bash
+git add shopping.py
+git commit -m "Rebuy expired food"
+```
+
+<a id="try-another"></a>
+### 練習 6：換一種食材，再還原
+
+綠燈只代表考過的題目答對了。換一題沒考過的試試。
+
+打開 `shopping.py`，把番茄的到期日改成 `2026-10-01`，存檔後再執行。
+
+```text
+要買：番茄 2 顆
+要買：蛋 3 顆
+```
+
+**只有蛋？** 它可能把「蛋」寫死了，回[練習 4](#fix-it) 再修。
+
+試完用 `git restore shopping.py` 還原。再執行一次，又只剩蛋 3 顆。它回到的是「修好」的存檔點，剛才的成果還在。
+
+<details markdown="1">
+<summary>選做｜先加一題考題，再改程式</summary>
+
+蔥沒寫要幾根，買菜清單該怎麼辦？[Stage 3 的步驟卡](../../stages/tools-and-skills.md#step-card)會標「待確認」，這支程式還不會。
+
+請助手**先加第五題考題**，寫清楚蔥要標「待確認」。跑一次測試，看它變紅燈。再請它改程式，讓五題都變綠燈。
+
+先寫考題再改程式，叫**測試驅動開發（Test-Driven Development，TDD）**。
+
+</details>
+
+### 卡住了？先看是哪一種
+
+- **`Ran 0 tests`**　你可能不在 `shopping-list` 資料夾裡。
+- **找不到 `python`**　改用 `python3`。還是不行，回去檢查安裝。
+- **找不到 `git`**　裝好後，關掉終端機再重開。
+- **一開始就是綠燈**　檔案可能已經改過了。從壓縮檔重新解壓一份。
+
+## 🎯 精選 Projects
+
+<div class="reader-resource-catalog" role="region" tabindex="0" aria-label="測試與版本管理的練習資源" data-stage-projects="true">
+<table align="center">
+<thead>
+<tr><th scope="col">分類</th><th scope="col">Project</th><th scope="col">推薦度</th><th scope="col">適合誰</th><th scope="col">先注意什麼</th></tr>
+</thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">練 Git</th><td><a href="https://github.com/pcottle/learnGitBranching">learnGitBranching</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想用動畫看懂存檔點</td><td>先做前兩關，有繁體中文</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">寫測試</th><td><a href="https://github.com/pytest-dev/pytest">pytest</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想自己寫更多考題</td><td>要另外安裝，這一站用不到</td></tr>
+</tbody>
+</table>
+</div>
+
+<a id="b2-check"></a>
+## ✅ 進 B3 前的自我檢查
+
+- [ ] 我看過紅燈，說得出是哪一題錯、為什麼錯。
+- [ ] 我自己跑過測試，也確認測試檔沒有被改。
+- [ ] 我換了番茄的到期日，清單跟著變。
+- [ ] 我還原過一次，修好的版本還在。
+
+「不要改測試」「改完跑一次測試」，每次都要重講嗎？到 [B3](A2-cli-workflow.md) 把規則存下來。

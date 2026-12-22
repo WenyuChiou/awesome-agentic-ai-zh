@@ -87,6 +87,7 @@ _PAGE_TITLE_ICONS = {
     "stages/07.5-advanced-agentic-concepts": "reading",
     "stages/08-agent-interfaces": "interface",
     "tracks/cli/A1-cli-intro": "terminal",
+    "tracks/cli/code-and-test": "check",
     "tracks/cli/A2-cli-workflow": "workflow",
     "tracks/cli/A3-cli-production": "integrate",
     "branches/for-researcher": "researcher",
@@ -441,7 +442,7 @@ def rewrite_local_html_links(
                 rewritten += f"#{parsed.fragment}"
         elif (
             repo_target.is_file()
-            and target.startswith("examples/capstone/quotation-review/")
+            and target.startswith(("examples/capstone/quotation-review/", "examples/shopping-list/"))
             and repo_target.suffix in {".zip", ".txt"}
         ):
             # These lesson downloads ship once at the root of the multilingual
@@ -789,6 +790,7 @@ def on_page_content(html: str, *, page, config, files) -> str:
             html = _theme_roadmap_link(html)
         if stem in {
             "tracks/cli/A1-cli-intro",
+            "tracks/cli/code-and-test",
             "tracks/cli/A2-cli-workflow",
             "stages/05-claude-code-ecosystem",
             "tracks/cli/A3-cli-production",

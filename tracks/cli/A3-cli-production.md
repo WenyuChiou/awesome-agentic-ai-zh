@@ -4,7 +4,7 @@
 
 > **繁體中文** | [简体中文](./A3-cli-production.zh-Hans.md) | [English](./A3-cli-production.en.md)
 
-> [← B4 — Track B 核心](../../stages/05-claude-code-ecosystem.md#-進入條件與閱讀路線) · **B1 → B3 → B4 → B5**
+> [← B4 — Track B 核心](../../stages/05-claude-code-ecosystem.md#-進入條件與閱讀路線) · **B1 → B2 → B3 → B4 → B5**
 
 [B3](A2-cli-workflow.md#cli-6) 查講義連結，B4 看步驟有沒有寫清楚。如果同學又改了連結，誰來檢查？這次讓 GitHub 自動核對檔名。
 

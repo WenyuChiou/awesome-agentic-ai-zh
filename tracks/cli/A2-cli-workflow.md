@@ -4,11 +4,11 @@
 
 > **繁體中文** | [简体中文](./A2-cli-workflow.zh-Hans.md) | [English](./A2-cli-workflow.en.md)
 
-> [← B1 改一行，再還原](A1-cli-intro.md) · **路線 B · 用 Coding agent 開發** · [下一站：B4 的 Track B 核心](../../stages/05-claude-code-ecosystem.md#-進入條件與閱讀路線)
+> [← B2 改程式](code-and-test.md) · **路線 B · 用 Coding agent 開發** · [下一站：B4 的 Track B 核心](../../stages/05-claude-code-ecosystem.md#-進入條件與閱讀路線)
 
 <!-- freshness: canonical=tracks/cli/A2-cli-workflow.md; verified_on=2026-12-18; scope=cli-tools,skills,permissions,maintenance; max_age_days=90 -->
 
-上次，小安只說星期五前交海報草稿。這次通知裡還寫了「星期六下午兩點發表」。如果助手把兩點也填進交件那一行，該怎麼辦？
+小安請你星期五前交海報草稿。過幾天又來一則通知，還寫了「星期六下午兩點發表」。如果助手把兩點也填進交件那一行，該怎麼辦？
 
 把「交件和活動分開寫」存下來，換一則通知試試。只用手機也能[直接試兩則通知](#cli-5)。已經會存規則，想請助手查檔案？[從講義連結開始](#cli-6)。
 
@@ -144,7 +144,7 @@
 另開一個練習專案，用 **Git** 記下檔案版本。最上層要有已提交的說明檔 `README.md`，先別放講義 `handout.md`。輸入 `git status --short`，應該沒有輸出。
 
 <details markdown="1">
-<summary>只有 B1 的文字副本？先建立 Git 練習專案</summary>
+<summary>還沒有這個練習專案？先建一個</summary>
 
 先在終端機輸入 `git --version`。沒看到版本號，就先[查看 Git 安裝說明](https://git-scm.com/downloads) 再試一次。
 

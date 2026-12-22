@@ -15,8 +15,13 @@ const colors = {
   c: { line: "#ff8500", label: "#984605", title: "#c55300", paper: "#fefbf7" },
 };
 const NAVY = "#0b1f44";
-// Card badges are line icons on a 24px grid.
+// Route badges are line icons on a 24px grid. Route C reuses the original wrench.
 const cardSymbols = { a: "M8 3h8v18H8zM11 18h2", b: "M5 7l4 4-4 4M12 16h7" };
+const circleColors = {
+  base: { line: "#626b79", paper: "#f7f9fc", title: "#0b1138", ink: "#0b1f44" },
+  bc: { line: "#626b79", paper: "#f7f9fc", title: "#0b1138", ink: "#0b1f44" },
+  hub: { line: "#5820bd", paper: "#f9f8ff", title: "#4216a8", ink: "#33137f" },
+};
 
 const roles = {
   "zh-TW": [
@@ -56,13 +61,13 @@ function routeOf(id) {
   return id[0];
 }
 
-function bannerText(lang, { art, nodes, paths, cards, clear, subtitle, hubLabel, foundation }) {
+function bannerText(lang, { art, nodes, paths, cards, clear, subtitle, circles, stations }) {
   const b = banner[lang];
   const en = lang === "en";
   const out = [];
   const esc = value => value.replace(/&/g, "&amp;");
-  const text = (x, y, value, size, fill, weight = 700, anchor = "middle") => out.push(
-    `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" font-weight="${weight}" text-anchor="${anchor}">${esc(value)}</text>`);
+  const text = (x, y, value, size, fill, weight = 700, anchor = "middle", own = "") => out.push(
+    `<text data-own="${own}" x="${x}" y="${y}" font-size="${size}" fill="${fill}" font-weight="${weight}" text-anchor="${anchor}">${esc(value)}</text>`);
   const symbol = (d, cx, cy, scale, color, width) => out.push(
     `<g transform="translate(${cx - 12 * scale} ${cy - 12 * scale}) scale(${scale})"><path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round"/></g>`);
 
@@ -77,30 +82,47 @@ function bannerText(lang, { art, nodes, paths, cards, clear, subtitle, hubLabel,
     const { line, label: ink } = colors[routeOf(id)];
     const cx = x + w / 2;
     out.push(`<rect data-box="${id}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="#fff" stroke="${line}" stroke-width="2.6"/>`);
-    text(cx, y + h / 2 + 11, id.toUpperCase(), 29, NAVY);
-    text(cx, y + h + 30, label, en ? 20 : 23, ink, 700);
+    out.push(`<image href="${stations[id]}" x="${cx - 22}" y="${y + h / 2 - 17}" width="44" height="44"/>`);
+    // The number sits on the top edge, so the icon has the box to itself.
+    out.push(`<rect x="${cx - 21}" y="${y - 12}" width="42" height="24" rx="12" fill="${ink}"/>`);
+    text(cx, y + 6, id.toUpperCase(), 17, "#fff", 700, "middle", id);
+    text(cx, y + h + 28, label, en ? 20 : 23, ink, 700);
   }
 
-  for (const [id, [cx0, cy0, cw, ch]] of Object.entries(cards.boxes)) {
-    const { line, title, paper } = colors[id];
-    const cx = cx0 + 36, cy = cy0 + ch / 2;
-    out.push(`<rect data-box="card-${id}" x="${cx0}" y="${cy0}" width="${cw}" height="${ch}" rx="13" fill="${paper}" stroke="${line}" stroke-opacity=".42" stroke-width="1.6"/>`);
+  for (const [id, { icons, left, top, step, size }] of Object.entries(circles)) {
+    const spec = circles[id];
+    const [x, y, , , r] = nodes[id === "hub" ? "s8" : id];
+    const cx = x + r, cy = y + r;
+    const { line, paper, title, ink } = circleColors[id];
+    const words = b[id];
+    out.push(`<circle data-box="${id}" cx="${cx}" cy="${cy}" r="${r}" fill="${paper}" stroke="${line}" stroke-width="3.2"/>`);
+    text(cx, cy + top - (words.note ? 50 : size / 2 + 16), words.title, en ? spec.title - 4 : spec.title, title);
+    if (words.note) text(cx, cy + top - 27, words.note, 17, title, 500);
+    words.rows.forEach((row, i) => {
+      const middle = cy + top + i * step;
+      out.push(`<image href="${icons[i]}" x="${cx + left}" y="${middle - size / 2}" width="${size}" height="${size}"/>`);
+      text(cx + left + size + 10, middle + 7, row, en ? spec.text - 2 : spec.text, ink, 700, "start");
+    });
+  }
+
+  Object.entries(cards.boxes).forEach(([id, [x, y, w, h]], i) => {
+    const { line, title } = colors[id];
+    const cx = x + 74, cy = y + h / 2, left = cx + cards.badge + 22;
+    if (i) out.push(`<path d="M${x} ${y + 20}V${y + h - 22}" stroke="#d6dce1" stroke-width="1.6"/>`);
     if (id === "c") {
-      // Reuse the wrench badge from the original artwork.
       const [sx, sy, side] = cards.wrench;
-      out.push(`<clipPath id="badge"><circle cx="${cx}" cy="${cy}" r="23"/></clipPath>` +
+      out.push(`<clipPath id="badge"><circle cx="${cx}" cy="${cy}" r="${cards.badge + 1}"/></clipPath>` +
         `<g clip-path="url(#badge)"><image href="${art}" width="1672" height="941" transform="translate(${cx - sx - side / 2} ${cy - sy - side / 2})"/></g>`);
     } else {
-      out.push(`<circle cx="${cx}" cy="${cy}" r="23" fill="${line}"/>`);
-      symbol(cardSymbols[id], cx, cy, 1.12, "#fff", 2.1);
+      out.push(`<circle cx="${cx}" cy="${cy}" r="${cards.badge}" fill="${line}"/>`);
+      symbol(cardSymbols[id], cx, cy, 2.05, "#fff", 2);
     }
-    text(cx0 + 68, cy0 + 29, b.cards[id][0], en ? 18 : 19.5, title, 700, "start");
-    text(cx0 + 68, cy0 + 53, b.cards[id][1], en ? 16.5 : 17, "#081c3a", 700, "start");
-  }
+    const [route, purpose] = b.cards[id][0].split(" — ");
+    text(left, cy - 23, route, en ? 20 : 21, title, 700, "start");
+    text(left, cy + 9, purpose, en ? 23 : 26, NAVY, 700, "start");
+    text(left, cy + 37, b.cards[id][1], en ? 16.5 : 18, "#33435c", 500, "start");
+  });
 
-  if (foundation) text(foundation.x, foundation.y, foundation.text, foundation.size, "#0b1138");
-  text(1216, 411, "選修", 27, "#4216a8", 700);
-  text(hubLabel.x, hubLabel.y, b.shared, en ? 19 : 21, "#4216a8");
   const tips = Object.entries(colors).map(([id, { line }]) =>
     `<marker id="tip-${id}" viewBox="0 0 12 12" refX="3" refY="6" markerWidth="17" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L12 6L0 12z" fill="${line}"/></marker>`);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" style="position:absolute;left:0;top:0"><defs>${tips.join("")}</defs>${out.join("")}</svg>`;
@@ -112,17 +134,25 @@ function overlaps() {
   const hit = (a, b, gap = 0) => a[0] < b[2] + gap && b[0] < a[2] + gap && a[1] < b[3] + gap && b[1] < a[3] + gap;
   // Trim the font's empty ascent and descent.
   const edges = (e, trim = 0) => { const r = e.getBBox(); return [r.x, r.y + r.height * trim, r.x + r.width, r.y + r.height * (1 - trim)]; };
-  const texts = [...svg.querySelectorAll(":scope > text")].map(e => [e.textContent, edges(e, .16)]);
-  const boxes = [...svg.querySelectorAll("[data-box]")].map(e => [e.dataset.box, edges(e)]);
+  const texts = [...svg.querySelectorAll(":scope > text")].map(e => [e.textContent, edges(e, .16), e.dataset.own]);
+  const rounds = [...svg.querySelectorAll("circle[data-box]")].map(e => [e.dataset.box, e.cx.baseVal.value, e.cy.baseVal.value, e.r.baseVal.value]);
+  const boxes = [...svg.querySelectorAll("rect[data-box]")].map(e => [e.dataset.box, edges(e)]);
+  const pictures = [...svg.querySelectorAll(":scope > image")].map(e => edges(e));
   const lines = [...svg.querySelectorAll("[data-edge]")].map(e => {
     const points = [], length = e.getTotalLength();
     for (let d = 0; d <= length; d += 2) { const p = e.getPointAtLength(d); points.push([p.x, p.y]); }
     return [e.dataset.edge, points];
   });
   const found = [];
-  texts.forEach(([name, a], i) => {
+  texts.forEach(([name, a, own], i) => {
     for (const [other, b] of texts.slice(i + 1)) if (hit(a, b)) found.push(`${name} / ${other}`);
-    for (const [id, b] of boxes) if (hit(a, b) && !(a[0] >= b[0] + 5 && a[2] <= b[2] - 5 && a[1] >= b[1] + 3 && a[3] <= b[3] - 3)) found.push(`${name} crosses ${id}`);
+    for (const [id, b] of boxes) if (id !== own && hit(a, b) && !(a[0] >= b[0] + 5 && a[2] <= b[2] - 5 && a[1] >= b[1] + 3 && a[3] <= b[3] - 3)) found.push(`${name} crosses ${id}`);
+    for (const picture of pictures) if (hit(a, picture)) found.push(`${name} covers an icon`);
+    for (const [id, cx, cy, r] of rounds) {
+      const far = Math.max(...[a[0], a[2]].flatMap(x => [a[1], a[3]].map(y => Math.hypot(x - cx, y - cy))));
+      const near = Math.hypot(Math.max(a[0] - cx, 0, cx - a[2]), Math.max(a[1] - cy, 0, cy - a[3]));
+      if (near < r && far > r - 6) found.push(`${name} crosses ${id}`);
+    }
     for (const [id, points] of lines) if (points.some(([x, y]) => hit(a, [x, y, x, y], 5))) found.push(`${name} / line ${id}`);
   });
   lines.forEach(([id, a], i) => lines.slice(i + 1).forEach(([other, b]) => {
@@ -155,21 +185,24 @@ function roleText(lang) {
     }).join("");
 }
 
-async function render(kind, lang, geometry) {
+async function render(kind, lang) {
   const browser = await chromium.launch();
   try {
     const hero = kind === "banner";
     const page = await browser.newPage({viewport: hero ? {width:1672,height:941} : {width:1600,height:900}});
-    const art = readFileSync(0).toString("base64");
+    const input = readFileSync(0);
+    // The banner also receives the drawing plan. The role map receives only its picture.
+    const { art, geometry } = hero ? JSON.parse(input) : { art: input.toString("base64") };
     const family = lang === "zh-Hans" ? "Noto Sans CJK SC" : "Noto Sans CJK TC";
     const font = hero ? '"'+family+'"' : '"Segoe UI","Microsoft JhengHei",sans-serif';
     await page.setContent('<html lang="'+lang+'"><style>body{margin:0;font:700 22px/1.2 '+font+';color:#081c3a}'+
       (hero ? '' : ':lang(zh-Hans){font-family:"Microsoft YaHei",sans-serif}')+'div,span{display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box}'+
       'div{position:absolute;flex-direction:column}span{flex-shrink:0;text-wrap:balance}</style>'+
-      '<img src="data:image/png;base64,'+art+'">'+(hero ? bannerText(lang, {...JSON.parse(geometry), art: "data:image/png;base64,"+art}) : roleText(lang))+'</html>');
+      '<img src="data:image/png;base64,'+art+'">'+(hero ? bannerText(lang, {...geometry, art: "data:image/png;base64,"+art}) : roleText(lang))+'</html>');
     await page.evaluate(async () => {
       await document.images[0].decode();
       await document.fonts.ready;
+      await Promise.all([...document.querySelectorAll("svg image")].map(e => e.decode ? e.decode() : null));
       if (document.images[0].naturalWidth !== innerWidth || document.images[0].naturalHeight !== innerHeight)
         throw new Error("Unexpected illustration size");
       for (const el of document.querySelectorAll("div,span")) {

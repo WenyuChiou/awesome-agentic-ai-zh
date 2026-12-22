@@ -4,87 +4,88 @@
 
 > **繁體中文** | [简体中文](./A1-cli-intro.zh-Hans.md) | [English](./A1-cli-intro.en.md)
 
-> [← 回主路線 README](../../README.md) · **路線 B · 用 Coding agent 開發** · [下一站：B3](A2-cli-workflow.md)
+> [← 回主路線 README](../../README.md) · **路線 B · 用 Coding agent 開發** · [下一站：B2](code-and-test.md)
 
 <!-- freshness: canonical=tracks/cli/A1-cli-intro.md; verified_on=2026-12-18; scope=cli-tools,access,permissions,maintenance; max_age_days=90 -->
 
-小安說海報草稿星期五前交，提醒卻寫成下午三點。你想請助手改掉這個時間，又怕它把別的地方也改了。怎麼辦？
+小安寫了一支買菜清單小程式。照著說明檔打指令，畫面卻說找不到檔案。哪裡寫錯了？
 
-先留著原文，拿一份**副本**試試。已經有慣用的助手，就[直接改副本](#practice-copy)。還在挑工具，可以先看[從哪裡開啟助手](#choose-cli)。
+這一站請助手進資料夾找原因，只改那一行，再練習還原。**不用會寫程式。** B1 和 B2 都用同一個小專案。先[拿到練習資料夾](#practice-copy)，或先看[從哪裡開啟助手](#choose-cli)。
 
 ## 📌 學習目標
 
-- 選擇貼上文字，或讓助手讀取副本，並說出原因。
-- 分清楚助手是在建議改法，還是真的改了檔案。
-- 比對修改前後的兩行字，確認只改了第二行。
-- 把副本還原，再打開檢查一次。
+- 讓助手只看一個資料夾，先不改檔。
+- 看懂它的建議，再決定要不要讓它改。
+- 比對前後差異，確認只改了一行。
+- 把檔案還原，再打開檢查一次。
 
 <details markdown="1">
-<summary>要花多久？用什麼帳號？怎麼收費？</summary>
+<summary>要花多久？會收費嗎？</summary>
 
-- 想試終端機？假設目前的資料夾裡有個叫 `practice` 的練習資料夾，輸入 `cd practice` 就能進去。改副本用不到 Git。
-- 登入方式和可用額度依工具與帳號而定。一次請求的費用可能隨模型和文字長度改變。整章要花多少，還得看你試了幾次。
-- 如果助手和模型都在本機執行，也沒用到其他付費雲端服務，這次練習就不會產生雲端費用。
+- 第一次大約 30 分鐘，不含安裝助手。
+- 登入方式和額度看你用的助手。這一站只有幾次短對話，按用量付費的話，先看剩餘額度。
+- 助手和模型都在自己電腦上跑，就不會有雲端費用。
 
 </details>
 
 <a id="你現在只要做這件事"></a>
 <a id="choose-cli"></a>
 <a id="依現有條件選入口"></a>
-## 你平常在哪裡工作？
+## 你想在哪裡用？
 
-先挑一種就好。按用量付費的話，先看價格和剩餘額度。
+挑你已經有帳號的那一家就好。這一站的做法，換哪一家都一樣。
 
-<img src="../../resources/ui/course/everyday-users.webp" width="28" height="28" alt="" align="middle" /> **聊天 App**　把兩行字貼進對話，自己把改好的句子放回副本。只用手機也能做。
+<img src="../../resources/ui/course/developer.webp" width="28" height="28" alt="" align="middle" /> **桌面程式或編輯器**　例如 [ChatGPT 桌面版](https://learn.chatgpt.com/docs/app)裡的 Codex、[Cursor](https://cursor.com/docs/agent/overview)、VS Code 裡的 [GitHub Copilot](https://code.visualstudio.com/docs/agents/overview)、[Google Antigravity](https://antigravity.google/)。第一次用，建議從這裡開始。
 
-<img src="../../resources/ui/course/developer.webp" width="28" height="28" alt="" align="middle" /> **桌面程式或編輯器**　可以用 [ChatGPT 桌面版](https://learn.chatgpt.com/docs/app)、[Google Antigravity](https://antigravity.google/)，或在 IntelliJ IDEA 裡開啟 [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-agent-mode?tool=jetbrains)。先只開練習資料夾。
+<img src="../../resources/ui/course/terminal.webp" width="28" height="28" alt="" align="middle" /> **終端機**　在視窗裡打指令，叫**命令列介面（Command-Line Interface，CLI）**。例如 Claude Code、Codex CLI、OpenCode、Copilot CLI、Antigravity CLI。
 
-<img src="../../resources/ui/course/terminal.webp" width="28" height="28" alt="" align="middle" /> **終端機**　在視窗裡打指令，就用到了**命令列介面（Command-Line Interface，CLI）**。可以試試 Codex CLI 或 Claude Code。
+只有手機或聊天 App？建議走[路線 A](../../branches/for-everyday-users.md)，不用改檔案。
 
 ## 🧩 先認識五個核心詞
 
-助手能寫出正確的句子，為什麼檔案沒變？
+請人來家裡修水龍頭，會先說好能進哪個房間，修完再檢查。請助手改檔案也一樣。
 
 <div class="reader-core-terms">
 <table align="center">
-<thead><tr><th scope="col">問題</th><th scope="col">核心詞</th><th scope="col">白話說法</th><th scope="col">這次怎麼用</th></tr></thead>
+<thead><tr><th scope="col">什麼時候用</th><th scope="col">核心詞</th><th scope="col">白話說法</th><th scope="col">這次怎麼用</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">誰負責？</th><td><strong>Coding agent（程式開發代理人）</strong></td><td>會用工具改檔的助手。</td><td>Codex 需要工具和權限才能改檔。</td></tr>
-<tr><td><strong>大型語言模型（Large Language Model，LLM）</strong></td><td>看前後文，建議怎麼改。</td><td>小安沒說幾點，模型建議刪掉時間。</td></tr>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">動手前</th><td><strong>Coding agent（程式開發助手）</strong></td><td>會進門動手的師傅，不只在電話裡給建議。</td><td>它能讀檔、改檔、執行指令。</td></tr>
+<tr><td><strong>工作資料夾（Workspace）</strong></td><td>這次讓它進哪個房間。</td><td>只開 <code>shopping-list</code>，別開整個桌面。</td></tr>
+<tr><td><strong>唯讀（Read-only）</strong></td><td>可以看，不能動。</td><td>先讓它找出錯在哪一行。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">怎麼用模型？</th><td><strong>Provider API</strong> （Application Programming Interface）</td><td>模型供應商提供的應用程式介面，讓助手連上模型服務。</td><td>助手送出通知文字，取回建議。要改檔還得有權限。</td></tr>
-<tr><td><strong>Router（路由器）</strong></td><td><a href="https://openrouter.ai/docs/faq">OpenRouter</a> 能把請求轉給不同的模型服務。</td><td>只用一家就能跳過。</td></tr>
-<tr><td><strong>Local runtime（本機模型引擎）</strong></td><td><a href="https://github.com/ollama/ollama">Ollama</a> 能在自己的電腦上跑模型。</td><td>仍要貼上文字，或讓助手讀檔。</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">改完後</th><td><strong>差異（Diff）</strong></td><td>改前、改後擺在一起，看哪裡不一樣。</td><td>應該只有一行不同。</td></tr>
+<tr><td><strong>還原（Restore）</strong></td><td>放回原來的樣子。</td><td>用留著的原檔蓋回去。</td></tr>
 </tbody>
 </table>
 </div>
 
 ## 📚 必修閱讀
 
-只看你用的那一項。用聊天 App 就看[怎麼核對提醒](../../branches/for-everyday-users.md#reminder-practice)和[行事曆權限](../../branches/for-everyday-users.md#agent-permissions)。要讓助手讀檔，先查它能開哪些資料夾，改檔前會不會問你。
+只看你用的那一項。先找兩件事：它能讀哪些檔案，改檔前會不會問你。
 
-- [Claude Code 入門](https://code.claude.com/docs/en/quickstart) 和[權限設定](https://code.claude.com/docs/en/permissions)
-- [Codex CLI 入門與設定](https://learn.chatgpt.com/docs/codex/cli)
-- [Antigravity CLI](https://antigravity.google/product/antigravity-cli) 或 [Gemini CLI 登入方式](https://geminicli.com/docs/get-started/authentication/)與[沙箱設定](https://geminicli.com/docs/cli/sandbox/)
-- [OpenCode](https://opencode.ai/docs/) 和 [goose](https://goose-docs.ai/)
-- [Aider](https://aider.chat/docs/)、[Hermes Agent](https://hermesagent.com/docs)、[Grok Build](https://github.com/xai-org/grok-build) 和 [Pi](https://docs.pi.dev/latest)
-- [OpenRouter 常見問題](https://openrouter.ai/docs/faq) 和 [Ollama](https://ollama.com/)
+- **Claude Code**　[入門](https://code.claude.com/docs/en/quickstart)、[權限模式](https://code.claude.com/docs/en/permission-modes)
+- **Codex**　[CLI 入門與設定](https://learn.chatgpt.com/docs/codex/cli)
+- **Cursor**　[助手模式](https://cursor.com/help/ai-features/agent)
+- **GitHub Copilot**　[在 VS Code 看改動](https://code.visualstudio.com/docs/agents/run/review-code-edits)、[Copilot CLI](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli)
+- **OpenCode**　[內建助手](https://opencode.ai/docs/agents/)
+- **Google**　[Antigravity CLI 模式](https://antigravity.google/docs/cli/modes/)、[Gemini CLI 規劃模式](https://geminicli.com/docs/cli/plan-mode/)
 
 <details markdown="1">
-<summary>想用終端機？依帳號挑工具</summary>
+<summary>還沒選工具？依帳號挑一個</summary>
 
 <table align="center">
 <thead>
 <tr><th scope="col">你手邊有什麼</th><th scope="col">先試哪個工具</th></tr>
 </thead>
 <tbody>
-<tr><th scope="row">Anthropic 帳號或 API</th><td><a href="https://code.claude.com/docs/en/quickstart">Claude Code</a><br>先看哪些操作會請你確認。</td></tr>
-<tr><th scope="row">ChatGPT 或 OpenAI API</th><td><a href="https://learn.chatgpt.com/docs/codex/cli">Codex CLI</a><br>先確認工作資料夾和沙箱範圍。</td></tr>
+<tr><th scope="row">Anthropic 帳號或應用程式介面（Application Programming Interface，API）</th><td><a href="https://code.claude.com/docs/en/quickstart">Claude Code</a></td></tr>
+<tr><th scope="row">ChatGPT 或 OpenAI API</th><td><a href="https://learn.chatgpt.com/docs/codex/cli">Codex</a></td></tr>
+<tr><th scope="row">GitHub 帳號</th><td><a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli">GitHub Copilot</a>，先確認你的方案能不能用。</td></tr>
 <tr><th scope="row">個人 Google 帳號</th><td><a href="https://antigravity.google/product/antigravity-cli">Antigravity CLI</a><br>免費版、Plus、Google AI Pro 和 Ultra 都能選 <a href="https://antigravity.google/docs/models/">Gemini Helium</a>。先試預設的 High。</td></tr>
 <tr><th scope="row">已有 Gemini CLI 使用權</th><td><a href="https://geminicli.com/docs/">Gemini CLI</a><br>先確認公司的 Code Assist 授權，或原有的付費 API 金鑰、Vertex AI 設定是否仍可用。</td></tr>
-<tr><th scope="row">想自己選模型服務</th><td><a href="https://opencode.ai/docs/">OpenCode</a>、<a href="https://goose-docs.ai/">goose</a>、<a href="https://aider.chat/docs/">Aider</a>、<a href="https://docs.pi.dev/latest">Pi</a><br>先查能用哪些模型，再看檔案權限。</td></tr>
-<tr><th scope="row">想轉送請求或在自己電腦跑模型</th><td><a href="https://openrouter.ai/docs/faq">OpenRouter</a> 或 <a href="https://ollama.com/">Ollama</a><br>前者幫你轉送，後者能在本機跑模型。改檔還要搭配助手。</td></tr>
+<tr><th scope="row">想自己選模型服務</th><td><a href="https://opencode.ai/docs/">OpenCode</a>、<a href="https://goose-docs.ai/">goose</a>、<a href="https://aider.chat/docs/">Aider</a>、<a href="https://docs.pi.dev/latest">Pi</a></td></tr>
+<tr><th scope="row">想在自己電腦跑模型</th><td><a href="https://ollama.com/">Ollama</a>，還要搭配上面的助手才能改檔。</td></tr>
 </tbody>
 </table>
 
@@ -94,132 +95,95 @@
 ## 🛠 動手練習
 
 <a id="practice-copy"></a>
+### 練習 1：先看，不改
 
-**① 留一份原文。** 第一行是小安的原話。把兩行複製到新筆記，這就是副本。用電腦練習讀檔的話，在空資料夾裡存成 `meeting-copy.txt`。
+**① 拿到練習資料夾。** 下載 [shopping-list.zip](../../examples/shopping-list/shopping-list.zip)，解壓縮後放到桌面。**壓縮檔先別刪**，等一下要靠它還原。
 
-```text
-星期五前交海報草稿。
-提醒：星期五 15:00
-```
-
-**② 請助手找出問題。** 用聊天 App 就把上面兩行和這句話一起貼上。
-
-```text
-用「提醒：」開頭。
-照第一行寫清楚
-要交什麼、哪天交。
-沒說幾點就寫
-「時間待確認」。
-只回一行，不要寄出，
-也不要開行事曆。
-```
-
-**如果要讓助手讀檔**，先[設成**唯讀**](#permission-modes)，只准它讀練習資料夾。限制它能碰哪些檔案的環境叫**沙箱（sandbox）**。[Pi](https://docs.pi.dev/latest/security) 沒有內建沙箱。若無法限制範圍，就用上面的聊天方式。光說「先別改」擋不住寫入。
-
-```text
-只讀這個檔案：
-meeting-copy.txt
-第二行多了什麼？
-列出原句和建議改法。
-不要改檔。
-```
+裡面有說明檔 `README.txt`、程式 `shopping.py` 和測試 `test_shopping.py`。這一站只會改說明檔。
 
 <a id="permission-modes"></a>
+**② 只開這個資料夾，設成唯讀。** 光說「先別改」擋不住它，要在設定裡選。用終端機的話，先輸入 `cd` 和一個空格，把資料夾拖進視窗，按 Enter 進去。
+
+| 助手 | 怎麼選「只看，不改」 |
+|:---|:---|
+| Claude Code | `claude --permission-mode plan` |
+| Codex CLI | `codex --sandbox read-only --ask-for-approval never` |
+| Cursor | 對話框選 **Ask** |
+| Copilot（VS Code） | 助手選 **Ask** |
+| Copilot CLI | 按 `Shift+Tab`，切到 plan mode |
+| OpenCode | 按 `Tab`，切到 **Plan** |
+| Antigravity CLI | `agy --mode=plan` |
+| Gemini CLI | `gemini --approval-mode=plan` |
+
+<small>設定方式查核 · 2026-12-22 UTC · Codex 看 0.179.0 的 `codex --help`</small>
+
+**③ 請它找原因。**
+
+```text
+讀這個資料夾的檔案。
+README.txt 哪一行
+照著打會找不到檔案？
+說出行號和原句，
+再說你建議怎麼改。
+先不要改檔。
+```
+
+它應該說**第 4 行**。說明檔寫 `shoping.py`，資料夾裡的檔名是 `shopping.py`，少了一個 p。
+
+只看文字找不出這個錯，要打開資料夾對照檔名。這就是 Coding agent 比聊天 App 多做的事。
+
 <details markdown="1">
-<summary>用終端機的話，怎麼設成唯讀？怎麼讓它改檔前先問？</summary>
+<summary>唯讀也有漏洞嗎？</summary>
 
-權限在啟動助手時就決定了，所以先切到練習資料夾，再選一行啟動。
+- **Claude Code** 的 `plan` 會擋下改檔工具，但它查資料時執行的指令仍可能動到檔案。它拿出計畫問你要不要開始時，一同意就會離開唯讀。
+- **Codex** 的唯讀擋得住寫入，但它仍讀得到其他資料夾。
+- **OpenCode** 預設可以讀寫工作資料夾以外的地方。
 
-| 你想要 | 助手 | 啟動指令 |
-|:---|:---|:---|
-| 只讀，不改檔 | Claude Code | `claude --permission-mode plan` |
-| 只讀，不改檔 | Codex | `codex --sandbox read-only --ask-for-approval never` |
-| 改檔前先問你 | Claude Code | `claude --permission-mode manual` |
-| 要離開唯讀時先問你，同意一次可能改好幾處 | Codex | `codex --sandbox read-only --ask-for-approval on-request` |
-
-- **Claude Code 新版預設用 `auto`**，改檔時不會每次都問你，所以啟動時要自己指定。開始後也能按 `Shift+Tab` 切換，切完先看畫面上顯示哪個模式。
-- **`plan` 會擋下改檔工具**，但它查資料時執行的指令仍可能動到檔案。它拿出計畫問你要不要開始時，選擇繼續規劃。一旦同意就會離開唯讀、開始改檔，這時按 `Shift+Tab` 也算同意。
-- **Codex 要超出唯讀範圍時才會問你**，不是每改一行問一次。畫面沒列出要改的內容，就不要同意，自己改副本。
-
-用別的助手，就先查它的官方權限說明。指令查核日 2026-12-22：[Claude Code 權限模式](https://code.claude.com/docs/en/permission-modes)、Codex 0.179.0 的 `codex --help`。
+所以練習資料夾只放範例，別放密碼和真實資料。限制助手能碰哪些檔案的環境叫**沙箱（Sandbox）**。
 
 </details>
-
-**設成唯讀，也只用副本練習。** Claude Code 執行的指令仍可能動到檔案，Codex 仍讀得到其他資料夾。一次同意可能包含好幾處修改，先看清楚再按。
-
-小安沒說 `15:00`。確認副本還沒變，再來[改第二行](#cli-1)。
 
 <a id="cli-1"></a>
 <a id="動手練習-cli-1在-demo-repo-內先讀取再做一個可復原的小改動"></a>
-### 動手練習 CLI-1：改一行，再還原副本
+### 練習 2：改一行，再還原
 
-**成果**　只改副本第二行，再把它還原。
+**① 切回可以改檔的模式。** 助手大致分兩種，先弄清楚你的是哪一種。
 
-**用聊天 App** 就把核對過的提醒貼回副本，只換第二行。例如「提醒：星期五前交海報草稿，時間待確認。」
+- **改之前先問你。** Claude Code 用 `claude --permission-mode manual` 開啟。Codex CLI 用 `codex --sandbox read-only --ask-for-approval on-request`。Copilot CLI、Antigravity CLI 和 Gemini CLI 的預設模式也會先問。看清楚只有一行，再按同意。
+- **先改，再讓你決定留不留。** Cursor、VS Code 裡的 Copilot 和 OpenCode 屬於這種。改完先看標出來的地方，不對就撤銷。
 
-**想讓助手動手？** 先[讓它改檔前都要問你](#permission-modes)，再貼下面這段。預覽裡只有第二行變了才同意。要是必須開放整個資料夾寫入，就保持唯讀，自己改。
+**② 貼上這段。**
 
 ```text
-請開啟這份副本：
-meeting-copy.txt
-只改第二行。
-保留「提醒：」開頭。
-照第一行寫清楚
-要交什麼、哪天交。
-沒說幾點就寫
-「時間待確認」。
-列出改動，不要寄出。
+只改 README.txt
+第 4 行的檔名。
+改成資料夾裡
+真正有的那個檔案。
+其他地方都不要動。
+改完列出前後差異。
 ```
 
-1. **比對差異（diff）**　助手說改好了，還是要自己打開副本。第一行要跟原文一樣。第二行保留「星期五前」，把 `15:00` 換成「時間待確認」。
-2. **還原副本**　把[原來的兩行](#practice-copy)貼回去。存好再打開，確認兩行都跟原文一樣。
+**③ 自己打開檔案看。** 前三行要跟原來一樣，第 4 行變成 `python shopping.py`。助手說「改好了」不算數，檔案裡看到才算。
 
-<details markdown="1">
-<summary>已經會用 Git？試著改一行專案說明，再還原</summary>
+**④ 練習還原。** 從壓縮檔再拿一份原來的 `README.txt`，蓋掉改過的。打開看，第 4 行又變回 `shoping.py`，就還原成功了。
 
-1. 只用能丟掉的練習專案（demo repo）。確認 Git 已追蹤 `README.md`，而且 `git status --short` 沒有輸出。用 [Aider](https://aider.chat/docs/git.html) 的話，啟動時加 `--no-auto-commits`，避免自動提交。
-2. 先讓助手只讀專案，找到測試指令，提議在 `README.md` 補一行說明。找不到指令就停。
-3. 核對指令後，只改那一行。不要暫存或提交，也別讓其他工具同時修改檔案。
-4. 執行 `git diff -- README.md`。只有這一行改過，而且沒有暫存，才用 `git restore -- README.md` 還原。看到別的改動就停。
-5. 再用 `git status --short` 確認沒有輸出。
+很多助手也有撤銷按鈕。它通常只救得回助手自己改的檔案，執行過的指令救不回來。
 
-</details>
-
-做到這裡就能[檢查成果](#a1-check)。下面三個問題遇到時再看。
+**⑤ 再改一次，這次留著。** 重貼第 ② 步的那段，再檢查一次。下一站會接著用。
 
 <a id="cli-2"></a>
 <a id="動手練習-cli-2讓專案規則被正確讀到"></a>
-### CLI-2：下次還要提醒它別猜時間嗎？
-
-**成果**　把「沒說幾點就標待確認」留給下次用。
-
-到 [B3 換兩則通知試試](A2-cli-workflow.md#cli-5)，看助手有沒有讀到規則。
-
 <a id="cli-3"></a>
 <a id="動手練習-cli-3用第二個-harness-重跑同一個請求"></a>
-### CLI-3：換個助手，它也會先問我嗎？
-
-**成果**　找出助手改檔前會不會先問你。
-
-工具、規則和權限合起來，就是助手的**執行環境（Harness）**。換助手時，先看它能讀哪些檔案、每次改檔前會不會請你確認。看不到修改預覽，就保持唯讀，自己改副本。
-
-想比較兩個助手怎麼讀檔？可以到 [B3 查同一個講義連結](A2-cli-workflow.md#cli-8)。
-
 <a id="cli-4"></a>
 <a id="動手練習-cli-4用假憑證觀察認證失敗"></a>
-### CLI-4：登入了，怎麼還是不能改檔？
+### 卡住了？先看是哪一種
 
-**成果**　讀懂「登入失敗」和「不准改檔」的差別。這題只看範例，不用登入或測試金鑰。
-
-<details markdown="1">
-<summary>看四則模擬訊息，找出該檢查哪裡</summary>
-
-- 顯示「尚未登入」就先看帳號。
-- 假金鑰 `not-a-real-key` 被拒絕，表示服務商不接受這把金鑰。
-- 顯示「找不到模型」就查模型名稱和帳號能用的清單。
-- 顯示「不允許寫入」就查資料夾權限和沙箱設定。保留限制，自己改副本。
-
-</details>
+- **說「尚未登入」**　先檢查帳號，不用動權限。
+- **說「不允許寫入」**　你可能還在唯讀。切回練習 2 的模式，別急著全部開放。
+- **多改了別的地方**　先還原，把「只改哪個檔案、哪一行」說清楚，再試一次。
+- **想讀別的資料夾**　按拒絕，確認你只開了 `shopping-list`。
+- **每次都要重講規則**　到 [B3](A2-cli-workflow.md#cli-5) 把規則存下來。
 
 ## 🎯 精選 Projects
 
@@ -227,14 +191,14 @@ meeting-copy.txt
 
 星號代表這份教材的推薦度。先看跟你有關的 `⭐⭐⭐⭐⭐` 項目就好。
 
-<div class="reader-resource-catalog" role="region" tabindex="0" aria-label="精選助手與模型工具" data-stage-projects="true">
+<div class="reader-resource-catalog" role="region" tabindex="0" aria-label="精選 Coding agent" data-stage-projects="true">
 <table align="center">
 <thead>
 <tr><th scope="col">分類</th><th scope="col">Project</th><th scope="col">推薦度</th><th scope="col">適合誰</th><th scope="col">先注意什麼</th></tr>
 </thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">官方工具</th><td><a href="https://github.com/anthropics/claude-code">claude-code</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>使用 Anthropic 服務</td><td>開啟操作前確認</td></tr>
-<tr><td><a href="https://github.com/openai/codex">codex</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>已有 ChatGPT 或 OpenAI API</td><td>查核准方式與沙箱</td></tr>
+<tr><td><a href="https://github.com/openai/codex">codex</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>已有 ChatGPT 或 OpenAI 帳號</td><td>查核准方式與沙箱</td></tr>
 <tr><td><a href="https://github.com/google-gemini/gemini-cli">gemini-cli</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>已有 Gemini CLI 使用權</td><td>先查登入方式與沙箱</td></tr>
 <tr><td><a href="https://github.com/xai-org/grok-build">grok-build</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想試試 xAI 的開發工具</td><td>先在練習資料夾試用</td></tr>
 </tbody>
@@ -246,8 +210,8 @@ meeting-copy.txt
 <tr><td><a href="https://github.com/NousResearch/hermes-agent">hermes-agent</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想在聊天平台使用助手</td><td>逐項檢查工具權限</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">轉送與執行模型</th><td><a href="https://openrouter.ai/docs/faq">OpenRouter</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想從同一入口換模型服務</td><td>檔案權限要另外設</td></tr>
-<tr><td><a href="https://github.com/ollama/ollama">ollama</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想在電腦上跑模型</td><td>確認選的是本機模型</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">編輯器裡的助手</th><td><a href="https://cursor.com/docs">Cursor</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想在編輯器裡看著它改</td><td>先用 Ask 只看不改</td></tr>
+<tr><td><a href="https://docs.github.com/en/copilot">GitHub Copilot</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>已有 GitHub 帳號</td><td>Agent 會直接改檔</td></tr>
 </tbody>
 </table>
 </div>
@@ -257,12 +221,12 @@ meeting-copy.txt
 <a id="a1-check"></a>
 
 <a id="-進-a2-前的自我檢查"></a>
-## ✅ 進 B3 前的自我檢查
+## ✅ 進 B2 前的自我檢查
 
-- [ ] 我知道誰改了這一行，也知道助手有哪些權限。
-- [ ] 我保留了「星期五前」，刪掉了沒人提過的 `15:00`。
-- [ ] 我把副本還原了，兩行都跟原文一樣。
+- [ ] 我讓助手只看 `shopping-list`，它說出了第 4 行的錯。
+- [ ] 我打開檔案，確認只有第 4 行變了。
+- [ ] 我還原過一次，再把正確的版本留下來。
 
-接著到 [B3 重複使用規則](A2-cli-workflow.md)。如果想讓助手學你的語氣，試試[用舊提醒當範例](A2-cli-workflow.md#style-practice)。[CLI 助手指南](../../resources/cli-agents-guide.md)可隨時回查。
+說明檔修好了，程式算出來的清單對嗎？到 [B2](code-and-test.md) 用測試檢查。[CLI 助手指南](../../resources/cli-agents-guide.md)可隨時回查。
 
-> **安全提醒**　練習資料夾只放範例。密碼、金鑰和登入資料別貼進對話、問題回報或紀錄檔，也別提交到 Git。
+> **安全提醒**　練習資料夾只放範例。密碼、金鑰和登入資料別貼進對話，也別存進專案。

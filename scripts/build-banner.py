@@ -23,15 +23,16 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE_COMMIT = "46f80af72075f8eb9d2344879385a0792fe63800"
 SVG_NS = "{http://www.w3.org/2000/svg}"
 LOCALES = {
-    "zh-TW": dict(suffix="", title="AI Agent 學習路徑", desc="先讀共用基礎 Stage 0–3，再選一條路線。路線 A 用手機或網頁直接用助手，A1 到 A4 是交代事情、連接與權限、做成 Skill、串成流程。路線 B 用 Coding agent 開發，B1 到 B5 是改檔案、改程式、存規則、接工具、團隊協作。路線 C 自己建一套 Agentic Workflow，C1 到 C4 是用工具、排流程、找資料、做測試，C5 選修。三條路線都可以選修操作介面。也可直接選角色。"),
+    "zh-TW": dict(suffix="", title="AI Agent 學習路徑", desc="先讀共用基礎 Stage 0–3：認識 Agent、語言模型、提示詞、工具與技能。再選一條路線。路線 A 用手機或網頁直接用助手，A1 到 A4 是交代事情、連接與權限、做成 Skill、串成流程。路線 B 用 Coding agent 開發，B1 到 B4 是改檔案、改程式、存規則、接工具。路線 C 自己建一套 Agentic Workflow，C1 到 C3 是工具與迴圈、記憶與 RAG、排流程。B 和 C 接著走同一段路：設邊界、調 Harness、跑 Loop。之後 B5 跑流程，C4 上線。三條路線最後匯集到共用選修：操作網頁、結業專題。也可直接選角色。"),
     "en": dict(suffix=".en", title="AI Agent Learning Paths", desc="Start with the shared Stages 0–2, then pick a track. Track A uses an agent on your phone or the web in four stops: hand off a task, set access, save a habit, schedule and stop. Track B edits files with a coding agent: B1, B2, Stage 5, B3. Track C builds your own agentic workflow: 3, 4, 6, 7, with 7.5 optional. Stage 8 is optional on every track. You can also start by role."),
     "zh-Hans": dict(suffix=".zh-Hans", title="AI Agent 学习路径", desc="先读共用基础 Stage 0–2，再选一条路线。路线 A 用手机或网页直接用助手，四站是交代事情、管好权限、记住习惯、定时与停止。路线 B 用 Coding agent 改文件，顺序是 B1、B2、Stage 5、B3。路线 C 自己建一套 Agentic Workflow，顺序是 3、4、6、7，7.5 选修。三条路线都可以选修 Stage 8。也可直接选角色。"),
 }
 COLORS = {"common": "#626b79", "a": "#0668ff", "b": "#00965a", "c": "#ff8500", "hub": "#5820bd"}
+# B and C walk the same stretch in the middle: limits, the harness and the loop.
 ROUTES = {
     "a": ["a1", "a2", "a3", "a4", "s8"],
-    "b": ["b1", "b2", "b3", "b4", "b5", "s8"],
-    "c": ["c1", "c2", "c3", "c4", "c5", "s8"],
+    "b": ["b1", "b2", "b3", "b4", "bc", "b5", "s8"],
+    "c": ["c1", "c2", "c3", "bc", "c4", "s8"],
 }
 # One dot walks A, then B, then C. 16-18 seconds belongs to the role cards.
 ROUTE_TIMES = {"a": (2, 6.4), "b": (6.4, 10.8), "c": (10.8, 16)}
@@ -39,7 +40,7 @@ GLOW = .6
 
 
 def timeline():
-    edges = [("foundation", "common", 1.1, 2)]
+    edges = []
     windows = {"base": [(0, 2)]}
     for route, stops in ROUTES.items():
         start, end = ROUTE_TIMES[route]
@@ -56,21 +57,23 @@ def timeline():
 EDGES, WINDOWS = timeline()
 
 # What stays in the original illustration, and where the route area may be redrawn.
-# base/hub: x, y, width, height, corner radius. wrench: centre-aligned square crop.
+# Both big nodes are circles (x, y, width, height, radius). The shared stages are
+# the start of every route, and the hub meets the original role lines on its right.
+# area/strip: the parts that are redrawn. wrench: centre-aligned square crop.
+def place(*, paper, hub, wrench, subtitle, right):
+    return dict(paper=paper, base=(24, 308, 276, 276, 138), hub=hub, wrench=wrench, subtitle=subtitle,
+        area=(20, 262, hub[0] + hub[2] - 21, 464), strip=(36, 738, right - 38, 158),
+        # The old hub outline, above and below the point where the role lines start.
+        rest=[(hub[0] + hub[2] - 4, 330, 7, 120), (hub[0] + hub[2] - 4, 466, 7, 160)])
+
+
 PLACES = {
-    "zh-TW": dict(paper="#fefefe", base=(39, 343, 159, 144, 15), arrow="M210 398H280", fork=(285, 398),
-        hub=(1102, 362, 228, 253, 22), cards=(27, 281), wrench=(36, 631, 49),
-        subtitle=dict(x=135.5, y=236, size=33, replace=1, clear=(133, 204, 36, 38)),
-        shared=dict(x=1254, y=487, clear=(1186, 463, 134, 36), fill="#f9f8ff"),
-        foundation=dict(x=118.5, y=431, size=23, text="Stage 0–3", clear=(50, 409, 136, 30))),
-    "zh-Hans": dict(paper="#fefefe", base=(32, 353, 159, 153, 16), arrow="M208 412H285", fork=(289, 412),
-        hub=(1165, 371, 192, 241, 22), cards=(27, 281), wrench=(38, 645, 49),
-        subtitle=dict(x=131.5, y=242, size=33, replace=1, clear=(129, 210, 36, 38)),
-        shared=dict(x=1293, y=494, clear=(1240, 470, 108, 34), fill="#fefefe")),
-    "en": dict(paper="#fdfdfc", base=(25, 352, 171, 147, 15), arrow="M209 411H285", fork=(288, 411),
-        hub=(1151, 361, 193, 252, 22), cards=(24, 284), wrench=(35, 641, 49),
-        subtitle=dict(x=118, y=244, size=30, replace=0, clear=(116, 214, 392, 40)),
-        shared=dict(x=1274, y=489, clear=(1212, 467, 124, 32), fill="#fefefe")),
+    "zh-TW": place(paper="#fefefe", hub=(1090, 338, 240, 240, 120), wrench=(454, 766, 98), right=1155,
+        subtitle=dict(x=135.5, y=236, size=33, replace=1, clear=(133, 204, 36, 38))),
+    "zh-Hans": place(paper="#fefefe", hub=(1117, 338, 240, 240, 120), wrench=(475, 773, 92), right=1155,
+        subtitle=dict(x=131.5, y=242, size=33, replace=1, clear=(129, 210, 36, 38))),
+    "en": place(paper="#fdfdfc", hub=(1104, 338, 240, 240, 120), wrench=(488, 761, 101), right=1155,
+        subtitle=dict(x=118, y=244, size=30, replace=0, clear=(116, 214, 392, 40))),
 }
 LANES = {"a": 306, "b": 446, "c": 586}
 BOX = 64
@@ -79,46 +82,97 @@ BOX = 64
 def geometry(locale):
     """Return every node and path once, for both the printed art and the motion."""
     place = PLACES[locale]
-    fx, fy = place["fork"]
-    hx, hy, hw, hh, _ = place["hub"]
-    half, first, last = BOX // 2, 414, hx - 84
+    bx, by, bw, bh, _ = place["base"]
+    fx, fy = bx + bw, by + bh // 2
+    hx, hy, hw, hh, hr = place["hub"]
+    half, first, last = BOX // 2, 424, hx - 90
     nodes = {"base": place["base"]}
 
     def station(name, x, lane):
-        nodes[name] = (x - half, LANES[lane] - half, BOX, BOX, 15)
+        nodes[name] = (round(x) - half, LANES[lane] - half, BOX, BOX, 15)
 
+    # The shared stretch sits between lanes B and C, before each route's last stop.
+    middle, radius = last - 152, 100
+    nodes["bc"] = (middle - radius, (LANES["b"] + LANES["c"]) // 2 - radius, 2 * radius, 2 * radius, radius)
     for lane, stops in ROUTES.items():
-        for index, name in enumerate(stops[:-1]):
-            station(name, round(first + (last - first) * index / (len(stops) - 2)), lane)
+        own = stops[:-1]
+        before = own[:own.index("bc")] if "bc" in own else own
+        end = last if before == own else middle - 154
+        for index, name in enumerate(before):
+            station(name, first + (end - first) * index / (len(before) - 1), lane)
+        if before != own:
+            station(own[-1], last, lane)
     nodes["s8"] = place["hub"]
 
     enter = first - half - 9  # Leave room for the arrowhead.
+    turn = fx + 34
     paths = {
-        "foundation": place["arrow"],
-        "a-entry": f"M{fx} {fy}H{fx+12}Q{fx+30} {fy} {fx+30} {fy-18}V{LANES['a']+20}Q{fx+30} {LANES['a']} {fx+50} {LANES['a']}H{enter}",
-        "b-entry": f"M{fx} {fy}H{fx+38}Q{fx+56} {fy} {fx+56} {fy+18}V{LANES['b']-18}Q{fx+56} {LANES['b']} {fx+72} {LANES['b']}H{enter}",
-        "c-entry": f"M{fx} {fy}H{fx+16}Q{fx+34} {fy} {fx+34} {fy+18}V{LANES['c']-20}Q{fx+34} {LANES['c']} {fx+54} {LANES['c']}H{enter}",
+        "a-entry": f"M{fx} {fy}H{turn-18}Q{turn} {fy} {turn} {fy-18}V{LANES['a']+20}Q{turn} {LANES['a']} {turn+20} {LANES['a']}H{enter}",
+        "b-entry": f"M{fx} {fy}H{enter}",
+        "c-entry": f"M{fx} {fy}H{turn-18}Q{turn} {fy} {turn} {fy+18}V{LANES['c']-20}Q{turn} {LANES['c']} {turn+20} {LANES['c']}H{enter}",
     }
+    # All three routes meet at the hub: A from above, B straight, C from below.
+    cx, cy = hx + hr, hy + hr
+    bend = hx + 32
+    rim = round((hr ** 2 - (cx - bend) ** 2) ** .5)
     for route, stops in ROUTES.items():
         y = LANES[route]
         for before, after in zip(stops, stops[1:]):
             x = nodes[before][0] + nodes[before][2]
-            if (before, after) == ("a4", "s8"):  # Route A enters the shared stop from above.
-                paths["a4-s8"] = f"M{x} {y}H{hx-4}Q{hx+22} {y} {hx+26} {hy-10}"
+            # Lanes B and C cross the shared circle above and below its centre.
+            chord = round((radius ** 2 - (y - nodes["bc"][1] - radius) ** 2) ** .5) if "bc" in (before, after) else 0
+            if before == "bc":
+                x = middle + chord
+            if after == "bc":
+                paths[f"{before}-bc"] = f"M{x} {y}H{middle-chord-14}"
+                continue
+            if after == "s8" and route != "b":
+                down = 1 if route == "a" else -1
+                paths[f"{before}-s8"] = f"M{x} {y}H{bend-26}Q{bend} {y} {bend} {y+26*down}V{cy-down*(rim+9)}"
+            elif after == "s8":
+                edge = cx - round((hr ** 2 - (cy - y) ** 2) ** .5)
+                paths[f"{before}-s8"] = f"M{x} {y}H{edge-9}"
             else:
-                paths[f"{before}-{after}"] = f"M{x} {y}H{nodes[after][0]-9-(after == 's8')}"
+                paths[f"{before}-{after}"] = f"M{x} {y}H{nodes[after][0]-9}"
     return nodes, {name: paths[name] for name, *_ in EDGES}
 
 
+# Course icons beside each line inside the two big circles: size, first row and step.
+CIRCLES = {
+    "base": dict(icons=["setup", "model", "prompt", "tools"], left=-80, top=-37, step=38, size=36, text=20, title=27),
+    "bc": dict(icons=["key", "developer", "workflow"], left=-70, top=-20, step=36, size=32, text=19, title=22),
+    "hub": dict(icons=["interface", "goal"], left=-76, top=-12, step=54, size=44, text=22, title=28),
+}
+STATIONS = {
+    "a1": "prompt", "a2": "key", "a3": "reading", "a4": "workflow",
+    "b1": "knowledge-worker", "b2": "terminal", "b3": "reading", "b4": "integrate", "b5": "check",
+    "c1": "tools", "c2": "memory", "c3": "branches", "c4": "launch",
+}
+
+
+def circle_icons(locale):
+    """Return each icon with its centre, for the art and for its small movement."""
+    found = {}
+    for node, spec in CIRCLES.items():
+        x, y, _, _, r = geometry(locale)[0]["s8" if node == "hub" else node]
+        for index, icon in enumerate(spec["icons"]):
+            found[f"{node}-{icon}"] = (x + r + spec["left"] + spec["size"] // 2, y + r + spec["top"] + index * spec["step"])
+    return found
+
+
 def card_boxes(locale):
-    x, width = PLACES[locale]["cards"]
-    return {route: (x, 500 + index * 75, width, 66) for index, route in enumerate(ROUTES)}
+    """Three equal sections in the bottom strip, one for each route."""
+    x, y, width, height = PLACES[locale]["strip"]
+    return {route: (round(x + width * index / 3), y, round(width / 3), height) for index, route in enumerate(ROUTES)}
+
+
+BADGE = 45  # Radius of the round route icons in the strip.
 
 
 # Pin the compressed artwork payloads independently of overlay generation.
 ART_QUALITY = 92
 ART_HASHES = {
-    "zh-TW": "7c039fe07f8de5560e9e85991642c37dc7f2baa473a5ee1240f09cfd7d87b40c",
+    "zh-TW": "e2f2a4db2e86a33d40b31c6ca60c5c5f0df0891d8a4e043a37007981f37c308e",
     "en": "",
     "zh-Hans": "",
 }
@@ -132,18 +186,19 @@ def during(name, *, before=.05, length=.9):
 # Animate the printed pixels, not replacement emoji or a different icon set.
 # Windows are shared across languages; 16–18 seconds stays completely still.
 ICON_MOTION = {
-    "foundation": ("lift", [(0.15, 1.1)]),
+    "base-setup": ("lift", [(0.1, .7)]),
+    "base-model": ("turn", [(0.5, 1.1)]),
+    "base-prompt": ("check", [(0.9, 1.5)]),
+    "base-tools": ("turn", [(1.3, 1.9)]),
     "card-a": ("lift", [(2.1, 3), (4.2, 5.1)]),
     "card-b": ("type", [(6.5, 7.4), (8.6, 9.5)]),
     "card-c": ("turn", [(10.9, 11.8), (13.2, 14.1)]),
-    "stop-a1": ("check", during("a1")),
-    "stop-a2": ("check", during("a2")),
-    "stop-a3": ("check", during("a3")),
-    "stop-a4": ("check", during("a4")),
-    "tip-goal": ("type", [(2.1, 3), (6.5, 7.4), (10.9, 11.8)]),
-    "tip-step": ("turn", [(3.6, 4.5), (8.1, 9), (12.6, 13.5)]),
-    "tip-check": ("check", [(5.75, 6.4), (10.15, 10.8), (15.3, 15.95)]),
-    "hub8": ("cycle", [(start, round(start + .6, 2)) for start, _ in WINDOWS["s8"]]),
+    **{f"stop-{name}": ("check", during(name)) for name in STATIONS},
+    "bc-key": ("turn", during("bc")),
+    "bc-developer": ("check", during("bc")),
+    "bc-workflow": ("cycle", during("bc")),
+    "hub-interface": ("check", [(start, round(start + .6, 2)) for start, _ in WINDOWS["s8"]]),
+    "hub-goal": ("check", [(start, round(start + .6, 2)) for start, _ in WINDOWS["s8"]]),
     "research": ("experiment", [(15.25, 15.95)]),
     "developer": ("check", [(15.25, 15.95)]),
     "teacher": ("turn", [(15.25, 15.95)]),
@@ -153,16 +208,13 @@ ICON_MOTION = {
 # x, y, width, height, with a small paper margin. Typing crops contain only
 # the terminal cursor or the three dots inside the chat bubble.
 FIXED_ICONS = {
-    "zh-TW": {"foundation": (93,361,44,41), "tip-goal": (89,805,36,14), "tip-step": (454,766,98,96),
-        "tip-check": (851,766,79,99), "hub8": (1146,462,37,35), "research": (1435,217,46,54),
+    "zh-TW": {"research": (1435,217,46,54),
         "developer": (1432,320,51,51), "teacher": (1432,424,53,45), "knowledge": (1432,524,46,45),
         "everyday": (1432,623,52,44)},
-    "en": {"foundation": (89,369,42,44), "tip-goal": (91,805,36,14), "tip-step": (488,761,101,107),
-        "tip-check": (854,762,99,107), "hub8": (1171,465,35,34), "research": (1443,207,38,48),
+    "en": {"research": (1443,207,38,48),
         "developer": (1440,304,44,47), "teacher": (1440,400,45,42), "knowledge": (1441,501,42,50),
         "everyday": (1438,607,49,51)},
-    "zh-Hans": {"foundation": (87,371,49,43), "tip-goal": (94,811,36,14), "tip-step": (475,773,91,94),
-        "tip-check": (869,773,76,95), "hub8": (1201,470,34,32), "research": (1457,214,41,49),
+    "zh-Hans": {"research": (1457,214,41,49),
         "developer": (1457,317,44,45), "teacher": (1456,421,46,43), "knowledge": (1456,523,44,45),
         "everyday": (1455,623,48,44)},
 }
@@ -171,12 +223,14 @@ FIXED_ICONS = {
 def icon_boxes(locale):
     boxes = dict(FIXED_ICONS[locale])
     for route, (x, y, _, h) in card_boxes(locale).items():
-        cx, cy = x + 36, y + h // 2
-        boxes[f"card-{route}"] = {"a": (cx-8, cy-13, 16, 26), "b": (cx-2, cy+1, 12, 8), "c": (cx-24, cy-24, 48, 48)}[route]
+        cx, cy = x + 74, y + h // 2
+        boxes[f"card-{route}"] = {"a": (cx-17, cy-25, 34, 50), "b": (cx-3, cy+4, 26, 14), "c": (cx-47, cy-47, 94, 94)}[route]
+    for name, (cx, cy) in circle_icons(locale).items():
+        boxes[name] = (cx-20, cy-20, 40, 40)
     nodes, _ = geometry(locale)
-    for name in ROUTES["a"][:-1]:
+    for name in STATIONS:
         x, y, w, h, _ = nodes[name]
-        boxes[f"stop-{name}"] = (x + w//2 - 22, y + h//2 - 22, 44, 44)
+        boxes[f"stop-{name}"] = (x + w//2 - 23, y + h//2 - 18, 46, 46)
     return [boxes[name] for name in ICON_MOTION]
 
 
@@ -306,6 +360,11 @@ def read_art(locale):
     return data
 
 
+def course_icon(name):
+    data = (ROOT / f"resources/ui/course/{name}.webp").read_bytes()
+    return "data:image/webp;base64," + base64.b64encode(data).decode("ascii")
+
+
 def import_original(locale):
     from PIL import Image
 
@@ -313,26 +372,19 @@ def import_original(locale):
     original = subprocess.check_output(["git", "show", f"{SOURCE_COMMIT}:{relative}"], cwd=ROOT)
     place = PLACES[locale]
     nodes, paths = geometry(locale)
-    fx, hx = place["fork"][0] + 1, place["hub"][0] - 2
-    cx, cw = place["cards"]
     drawing = {
         "nodes": nodes,
-        "paths": [(name, route, paths[name]) for name, route, *_ in EDGES if route != "common"],
-        "cards": {"boxes": card_boxes(locale), "wrench": place["wrench"]},
-        # The two-route lines, stations, captions and cards that are being replaced.
-        "clear": [(*box, place["paper"]) for box in (
-            (fx, 270, hx - fx, 148), (fx + 25, 410, hx - fx - 25, 316),
-            (cx - 5, 496, cw + 8, 228), place["subtitle"]["clear"])]
-            + [(*place["shared"]["clear"], place["shared"]["fill"]), (1160, 384, 112, 36, "#f9f8ff")]
-            # The other languages keep their old label until their own redraw.
-            + ([(*place["foundation"]["clear"], place["paper"])] if "foundation" in place else []),
-        "foundation": place.get("foundation"),
+        "paths": [(name, route, paths[name]) for name, route, *_ in EDGES],
+        "cards": {"boxes": card_boxes(locale), "wrench": place["wrench"], "badge": BADGE},
+        # The older route area and the three general tips are being replaced.
+        "clear": [(*box, place["paper"]) for box in (place["area"], place["strip"], *place["rest"], place["subtitle"]["clear"])],
         "subtitle": place["subtitle"],
-        "hubLabel": place["shared"],
+        "circles": {name: {**spec, "icons": [course_icon(icon) for icon in spec["icons"]]} for name, spec in CIRCLES.items()},
+        "stations": {name: course_icon(icon) for name, icon in STATIONS.items()},
     }
     labelled = subprocess.check_output(
-        ["node", ROOT / "scripts/roadmap-labels.cjs", "banner", locale, json.dumps(drawing)],
-        input=original,
+        ["node", ROOT / "scripts/roadmap-labels.cjs", "banner", locale],
+        input=json.dumps({"art": base64.b64encode(original).decode("ascii"), "geometry": drawing}).encode(),
     )
     with Image.open(io.BytesIO(labelled)) as image:
         if image.size != (1672, 941):
@@ -356,7 +408,7 @@ def build_svg(locale, art=None):
     nodes, paths = geometry(locale)
     for name in WINDOWS:
         x, y, w, h, radius = nodes[name]
-        route = "common" if name=="base" else "hub" if name=="s8" else next(key for key, stops in ROUTES.items() if name in stops)
+        route = "common" if name in ("base", "bc") else "hub" if name=="s8" else next(key for key, stops in ROUTES.items() if name in stops)
         parts.append(f'<rect id="node-{name}" pathLength="1" stroke-dasharray="1" class="halo halo-{name}" x="{x-3}" y="{y-3}" width="{w+6}" height="{h+6}" rx="{radius+3}" fill="none" stroke="{COLORS[route]}" stroke-width="3"/>')
     for name, route, *_ in EDGES:
         path = paths[name]
