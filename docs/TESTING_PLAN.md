@@ -231,7 +231,7 @@ C3 is titled “Arrange the workflow” and teaches **Workflow Graphs** before *
 ### B4 (file `05`) and the part shared by B and C
 
 B4 has three exercises about connecting a tool, then a clearly marked “look it up when you need it” section
-with the eight references (5.1–5.8). All 35 rated learning resources stay visible. Thirteen disclosures hold
+with the eight references (5.1–5.8). All 35 rated learning resources stay visible. Fourteen disclosures hold
 syntax, optional depth, and troubleshooting. The Hook example moved to `stages/harness-and-loop*`, where it is
 optional and follows a Git check that works with any agent.
 

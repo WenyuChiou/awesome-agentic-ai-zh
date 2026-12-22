@@ -112,7 +112,7 @@ RESOURCE_PAIRS = {
         ("https://code.claude.com/docs/en/overview", "⭐⭐⭐⭐⭐"),
         ("https://github.com/openai/codex", "⭐⭐⭐⭐⭐"),
         ("https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent", "⭐⭐⭐⭐⭐"),
-        ("https://cursor.com/docs", "⭐⭐⭐⭐⭐"),
+        ("https://docs.grok.com/build", "⭐⭐⭐⭐⭐"),
         ("https://github.com/anomalyco/opencode", "⭐⭐⭐⭐⭐"),
         ("https://github.com/earendil-works/pi", "⭐⭐⭐⭐"),
         ("https://github.com/Aider-AI/aider", "⭐⭐⭐⭐⭐"),
@@ -337,7 +337,7 @@ RESOURCE_STATUS = {
     "https://github.com/earendil-works/pi": "active",
     "https://github.com/Aider-AI/aider": "usable",
     "https://github.com/aaif-goose/goose": "active",
-    "https://cursor.com/docs": "commercial",
+    "https://docs.grok.com/build": "commercial",
     "https://github.com/cline/cline": "active",
     "https://github.com/continuedev/continue": "read-only",
     "https://github.com/OpenHands/OpenHands": "active",
@@ -428,7 +428,7 @@ RESOURCE_LICENSE_OR_SERVICE = {
     "https://github.com/earendil-works/pi": "MIT",
     "https://github.com/Aider-AI/aider": "Apache-2.0",
     "https://github.com/aaif-goose/goose": "Apache-2.0",
-    "https://cursor.com/docs": {"zh-TW": "商業", "en": "Commercial", "zh-Hans": "商业"},
+    "https://docs.grok.com/build": {"zh-TW": "商業", "en": "Commercial", "zh-Hans": "商业"},
     "https://github.com/cline/cline": "Apache-2.0",
     "https://github.com/continuedev/continue": "Apache-2.0",
     "https://github.com/OpenHands/OpenHands": "MIT",
@@ -500,7 +500,7 @@ RESOURCE_LIMIT_TOKENS = {
     "https://github.com/earendil-works/pi": {"zh-TW": "sandbox", "en": "sandbox", "zh-Hans": "sandbox"},
     "https://github.com/Aider-AI/aider": {"zh-TW": "hook", "en": "hooks", "zh-Hans": "hook"},
     "https://github.com/aaif-goose/goose": {"zh-TW": "權限", "en": "privilege", "zh-Hans": "权限"},
-    "https://cursor.com/docs": {"zh-TW": "權限", "en": "permissions", "zh-Hans": "权限"},
+    "https://docs.grok.com/build": {"zh-TW": "權限", "en": "permissions", "zh-Hans": "权限"},
     "https://github.com/cline/cline": {"zh-TW": "安全", "en": "safety", "zh-Hans": "安全"},
     "https://github.com/continuedev/continue": {"zh-TW": "2.0.0", "en": "2.0.0", "zh-Hans": "2.0.0"},
     "https://github.com/OpenHands/OpenHands": {"zh-TW": "人工", "en": "human", "zh-Hans": "人工"},
@@ -545,7 +545,7 @@ DEVELOPER_ROW_FACTS = {
     "https://code.claude.com/docs/en/overview": (("coding agent",), ("CLI", "IDE", "desktop", "cloud")),
     "https://github.com/openai/codex": (("coding agent",), ("app", "CLI", "IDE", "cloud")),
     "https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent": (("coding agent", "code assistant"), ("GitHub", "IDE", "CLI", "app")),
-    "https://cursor.com/docs": (("coding agent", "AI editor"), ("IDE", "CLI", "cloud", "SDK")),
+    "https://docs.grok.com/build": (("coding agent", "AI editor"), ("IDE", "CLI", "cloud", "SDK")),
     "https://github.com/anomalyco/opencode": (("coding agent", "harness"), ("terminal", "desktop")),
     "https://github.com/earendil-works/pi": (("coding agent", "harness"), ("terminal", "SDK", "RPC")),
     "https://github.com/Aider-AI/aider": (("coding agent", "pair programmer"), ("CLI",)),
@@ -1082,7 +1082,7 @@ def test_app_task_stands_alone_and_b1_starts_with_a_real_file(locale: str) -> No
     assert "```text" not in intro
     assert "](#practice-copy)" in intro and "](#choose-cli)" in intro
     entry = visible.split('id="choose-cli"', 1)[1].split("## 🧩", 1)[0]
-    for tool in ("ChatGPT", "Antigravity", "GitHub Copilot", "Cursor", "Codex CLI"):
+    for tool in ("ChatGPT", "Antigravity", "GitHub Copilot", "Grok Build", "Codex CLI"):
         assert tool in entry
     assert entry.lower().index("command-line interface") < entry.index("Codex CLI")
     assert f"](../../branches/{page.name})" in entry
@@ -1854,7 +1854,7 @@ def test_developer_identity_and_surface_are_separate_axes() -> None:
         assert "核心身分" in text or "Core identity" in text or "核心身份" in text
         assert "surface" in text.casefold()
         for url, surfaces in (
-            ("https://cursor.com/docs", ("IDE", "CLI", "cloud", "SDK")),
+            ("https://docs.grok.com/build", ("IDE", "CLI", "cloud", "SDK")),
             ("https://github.com/cline/cline", ("IDE", "CLI", "SDK")),
             ("https://github.com/continuedev/continue", ("CLI", "VS Code", "JetBrains")),
         ):

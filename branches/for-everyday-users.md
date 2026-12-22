@@ -453,6 +453,7 @@ Stage 3 用過別人寫好的「買菜前檢查」。這次換你自己做一張
 - [Claude Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet) 在自己的雲端電腦工作，沿用 Claude 的記憶、Skills 和連接器，也計入方案用量。台灣等支援地區已免候補。檢查它準備對外寄出的內容，再決定是否批准。([開放公告](https://claude.com/changelog/claude-duet-out-of-research-preview))
 
 - [OpenAI dots](https://learn.chatgpt.com/docs/dots) 是能在背景繼續做事的雲端助手。先用虛構資料試一項任務，查看它做了什麼，再決定是否讓它接觸私人資料。Pro 100、Pro 200、Pro 500 適用於支援地區的 18 歲以上使用者，包含歐洲經濟區、英國與瑞士。Plus 正向同樣符合年齡和地區資格的帳號逐步開放。工作區另有方案和管理員設定。 可用性查核：2026-12-03 UTC。
+- [OpenAI Skydive](https://learn.chatgpt.com/docs/features/skydive) 看著你的電腦桌面，照你說的或打的字動手操作。它在 ChatGPT 桌面版裡，2026-12-14 推出。目前開放 Pro（歐洲經濟區、英國和瑞士除外）與 Business Premium，Mac 要 macOS 26 以上，Windows 要 10 的 2004 版以上。它看得到整個桌面，建議先關掉私人視窗，拿不重要的檔案試。移動滑鼠就能接手。送出訊息或分享資料時，請在旁邊看著。可用性查核：2026-12-22 UTC，沒有實測。
 - [Meta Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) 可跨 App 工作。台灣於 **2026-12-10** 上線，香港、南韓、紐西蘭和歐盟也在支援名單。可先請它整理三家餐廳，再由你確認是否訂位。Meta 說明發布、傳送與花費前須請你批准。Muse 是個人 Agent，Muse Spark 是模型，Muse Code 是在終端機工作的程式開發 Agent。([支援市場及商務連接器](https://www.facebook.com/business/news/more-ways-to-grow-your-small-business-with-muse))
 - [Grok Bot](https://docs.x.ai/grok-bot/overview) 能在雲端電腦用瀏覽器、檔案與終端機工作。同帳號的 Bots 共用檔案、瀏覽器工作階段與 App 登入。[Grok Bot 1.0](https://grok.com/news/grok-bot-1-0) 的 Team、Enterprise 可在 Slack 或 Microsoft Teams 共用 Bot。The X Subscription 的 Premium、Super 和 Ultra 包含 Grok Bot，Grok、Grok Bot 和 Grok Build 共用每週用量。要寫程式可另看 [Grok Build](https://docs.x.ai/build/overview)。([方案文件](https://docs.grok.com/x-subscription/grok-bot))
 

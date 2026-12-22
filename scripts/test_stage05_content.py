@@ -286,6 +286,37 @@ def test_any_agent_exercise_comes_before_the_claude_code_reference(page: Path, s
 
 
 @pytest.mark.parametrize("page", PAGES)
+def test_reference_compares_mainstream_assistants_before_the_claude_code_detail(page: Path) -> None:
+    reference = page.read_text(encoding="utf-8").split('<a id="reference"></a>', 1)[1]
+    section = reference.split('<a id="ecosystems"></a>', 1)[1].split('<a id="stage5-terms"></a>', 1)[0]
+    assert "<details" not in section
+    rows = re.findall(r"<tr><td><strong>(.*?)</strong></td>(.*?)</tr>", section)
+    hosts = {
+        "Claude Code": {"code.claude.com"},
+        "Codex": {"developers.openai.com", "learn.chatgpt.com"},
+        "Antigravity": {"antigravity.google"},
+        "Grok Build": {"docs.grok.com"},
+        "GitHub Copilot": {"docs.github.com"},
+    }
+    assert len(rows) == len(hosts)
+    for (name, cells), (label, official) in zip(rows, hosts.items()):
+        assert name.startswith(label)
+        links = re.findall(r'href="https://([^/"]+)/', cells)
+        # Helpers, the standout feature, plugins and hooks each go to the vendor's own docs.
+        assert len(links) == 4 and set(links) <= official
+    for feature in ("Skydive", "/swarm", "/multitask", "/fleet", "Dynamic workflows"):
+        assert feature in section
+    # Say what is still a preview, what sees the whole desktop, and how this was checked.
+    preview, desktop, untested = {
+        "": ("`/swarm` 是預覽版", "看得到整個桌面", "沒有實測"),
+        ".en": ("`/swarm` is a preview", "sees your whole desktop", "not tested"),
+        ".zh-Hans": ("`/swarm` 是预览版", "看得到整个桌面", "没有实测"),
+    }[page.name.removeprefix("05-claude-code-ecosystem").removesuffix(".md")]
+    assert preview in section and desktop in section
+    assert "2026-12-22 UTC" in section and untested in section
+
+
+@pytest.mark.parametrize("page", PAGES)
 def test_first_reading_and_recommended_project_stay_visible(page: Path) -> None:
     text = page.read_text(encoding="utf-8")
 

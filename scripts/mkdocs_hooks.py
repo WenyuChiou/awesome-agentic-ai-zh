@@ -641,8 +641,19 @@ def enhance_diagram_html(content: str, *, locale: str) -> str:
     return content
 
 
+_SHARED_BC_TITLES = {
+    "zh-TW": "B、C 共用 — 邊界、Harness 與 Loop",
+    "zh-Hans": "B、C 共用 — 边界、Harness 与 Loop",
+    "en": "Shared by B and C — Boundaries, harness, and loops",
+}
+
+
+# A link keeps the title it is given, so use the localized name from mkdocs.yml.
+_CAPSTONE_TITLES = {"zh-TW": "結業專題", "zh-Hans": "结业专题", "en": "Capstone"}
+
+
 def on_nav(nav, *, config, files):
-    """Keep lesson footers on the two learning paths while retaining optional pages."""
+    """Make the footers and the sidebar follow the lesson order of each track."""
     from mkdocs.structure.nav import Link
 
     pages = {page.url.rstrip("/").split("/")[-1]: page for page in nav.pages}
@@ -650,36 +661,42 @@ def on_nav(nav, *, config, files):
     # order in the footer without moving those pages or creating duplicates.
     for source, target in (
         ("01-llm-basics", "02-prompt-engineering"),
-        ("06-memory-rag", "07-multi-agent-production"),
+        ("06-memory-rag", "04-agent-frameworks"),
         ("07-multi-agent-production", "08-agent-interfaces"),
     ):
         if source in pages and target in pages:
             pages[source].next_page = pages[target]
             pages[target].previous_page = pages[source]
 
-    # Stage 2 and the capstone serve both tracks, so only change one direction.
-    if "03-tool-use-and-hello-agent" in pages and "02-prompt-engineering" in pages:
-        pages["03-tool-use-and-hello-agent"].previous_page = pages["02-prompt-engineering"]
+    # Every track starts after Stage 3, and the capstone serves them all, so only
+    # change one direction.
+    for first in ("A1-cli-intro", "03-tool-use-and-hello-agent"):
+        if first in pages and "tools-and-skills" in pages:
+            pages[first].previous_page = pages["tools-and-skills"]
     if "08-agent-interfaces" in pages and "CAPSTONE" in pages:
         pages["08-agent-interfaces"].next_page = pages["CAPSTONE"]
+    if "A3-cli-production" in pages and "CAPSTONE" in pages:
+        project = pages["CAPSTONE"]
+        title = _CAPSTONE_TITLES[_locale_for_page(project.file.src_uri, project.url)]
+        pages["A3-cli-production"].next_page = Link(title, project.url + "#track-a-project")
 
-    if not {"A2-cli-workflow", "A3-cli-production", "05-claude-code-ecosystem", "CAPSTONE"} <= pages.keys():
+    # Tracks B and C both pass through the shared page: B4 to B5, and C3 to C4.
+    shared = pages.get("harness-and-loop")
+    if shared is None:
         return nav
-    a2, a3 = pages["A2-cli-workflow"], pages["A3-cli-production"]
-    stage, project = pages["05-claude-code-ecosystem"], pages["CAPSTONE"]
-    locale = _locale_for_page(a2.file.src_uri, a2.url)
-    title = {
-        "zh-TW": "Stage 5 — 檢查講義的步驟",
-        "zh-Hans": "Stage 5 — 检查讲义的步骤",
-        "en": "Stage 5 — Check the handout",
-    }[locale]
-    entry = Link(title, stage.url + "#handout-check")
-    siblings = a2.parent.children
-    if not any(item.url == entry.url for item in siblings if item.is_link):
-        siblings.insert(siblings.index(a3), entry)
-    a2.next_page = entry
-    a3.previous_page = Link(title, stage.url + "#track-a-check")
-    a3.next_page = Link(project.title, project.url + "#track-a-project")
+    title = _SHARED_BC_TITLES[_locale_for_page(shared.file.src_uri, shared.url)]
+    for before, after in (
+        ("05-claude-code-ecosystem", "A3-cli-production"),
+        ("04-agent-frameworks", "07-multi-agent-production"),
+    ):
+        if before not in pages or after not in pages:
+            continue
+        pages[before].next_page = pages[after].previous_page = shared
+        siblings = pages[after].parent.children
+        if not any(item.is_link and item.url == shared.url for item in siblings):
+            siblings.insert(siblings.index(pages[after]), Link(title, shared.url))
+    # Its own next page depends on the track, so the page text gives both links.
+    shared.previous_page = shared.next_page = None
     return nav
 
 

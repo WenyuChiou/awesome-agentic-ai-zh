@@ -44,7 +44,7 @@
 
 - **Claude Code**　[规则](https://code.claude.com/docs/en/memory)、[Skill](https://code.claude.com/docs/en/skills)
 - **Codex**　[规则](https://learn.chatgpt.com/docs/agent-configuration/agents-md)、[Skill](https://learn.chatgpt.com/docs/build-skills)
-- **Cursor**　[规则](https://cursor.com/docs/rules)、[Skill](https://cursor.com/docs/skills)
+- **Grok Build（原 Cursor）**　[规则](https://docs.grok.com/build/agents-window/rules)、[Skill](https://docs.grok.com/build/agents-window/skills)
 - **GitHub Copilot**　[VS Code 的规则](https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference)、[Copilot CLI 的规则](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions)
 - **OpenCode**　[规则](https://opencode.ai/docs/instructions/)、[Skill](https://opencode.ai/docs/skills/)
 - **Google**　[Antigravity CLI](https://antigravity.google/docs/customization-discovery/)、[Gemini CLI](https://geminicli.com/docs/cli/gemini-md/)
@@ -64,7 +64,7 @@
 |:---|:---|:---|
 | Claude Code | `CLAUDE.md` | `.claude/skills/` |
 | Codex | `AGENTS.md` | `.agents/skills/` |
-| Cursor | `AGENTS.md` | `.agents/skills/` |
+| Grok Build（原 Cursor） | `AGENTS.md` | `.agents/skills/` |
 | Copilot（VS Code） | `AGENTS.md` | `.github/skills/` |
 | Copilot CLI | `AGENTS.md` | `.agents/skills/` |
 | OpenCode | `AGENTS.md` | `.agents/skills/` |
@@ -73,7 +73,7 @@
 
 </div>
 
-<small>文件名和位置核对 · 2026-12-22 UTC · Cursor 和 Antigravity 只看到官方页面的搜索摘要</small>
+<small>文件名和位置核对 · 2026-12-22 UTC · Grok Build 和 Antigravity 只看到官方页面的搜索摘要</small>
 
 **② 新增规则文件。** 在 `shopping-list` 里新增那个文件，粘贴这段。
 

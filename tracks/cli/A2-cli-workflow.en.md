@@ -15,7 +15,7 @@ Now you **save those words in the project**. Rules you always use go in one file
 
 ## 📌 Learning Goals
 
-- Tell which instructions you say once and which are worth saving.
+- Tell which instructions to say once and which to save.
 - Save a rules file, and check that the assistant still knows the rules in a new chat.
 - Turn “check before sharing” into a **Skill** that comes out only when you need it.
 - Keep the same way of working when you switch to another assistant.
@@ -37,7 +37,7 @@ About 45 minutes. Saving files is free. When you ask the assistant to do the wor
 - **Project instructions** are a file the assistant reads every time before it starts work, such as “run the tests after every change.”
 - **Skill** works like a recipe card. You keep it put away and follow it only when you need it, such as “check before sharing.”
 
-**How do you sort them?** If it applies every time, put it in the rules. If it has several steps and you only use it now and then, make it a Skill. If you need it only today, just say it.
+**How do you sort them?** If it applies every time, put it in the rules. Several steps you only use now and then? Make it a Skill. If you need it only today, just say it.
 
 ## 📚 Required Reading
 
@@ -45,7 +45,7 @@ Read the line for your assistant. Where does the file go?
 
 - **Claude Code:** [Rules](https://code.claude.com/docs/en/memory), [Skills](https://code.claude.com/docs/en/skills)
 - **Codex:** [Rules](https://learn.chatgpt.com/docs/agent-configuration/agents-md), [Skills](https://learn.chatgpt.com/docs/build-skills)
-- **Cursor:** [Rules](https://cursor.com/docs/rules), [Skills](https://cursor.com/docs/skills)
+- **Grok Build (formerly Cursor):** [Rules](https://docs.grok.com/build/agents-window/rules), [Skills](https://docs.grok.com/build/agents-window/skills)
 - **GitHub Copilot:** [Rules in VS Code](https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference), [rules in Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions)
 - **OpenCode:** [Rules](https://opencode.ai/docs/instructions/), [Skills](https://opencode.ai/docs/skills/)
 - **Google:** [Antigravity CLI](https://antigravity.google/docs/customization-discovery/), [Gemini CLI](https://geminicli.com/docs/cli/gemini-md/)
@@ -66,7 +66,7 @@ Read the line for your assistant. Where does the file go?
 |:---|:---|:---|
 | Claude Code | `CLAUDE.md` | `.claude/skills/` |
 | Codex | `AGENTS.md` | `.agents/skills/` |
-| Cursor | `AGENTS.md` | `.agents/skills/` |
+| Grok Build | `AGENTS.md` | `.agents/skills/` |
 | Copilot (VS Code) | `AGENTS.md` | `.github/skills/` |
 | Copilot CLI | `AGENTS.md` | `.agents/skills/` |
 | OpenCode | `AGENTS.md` | `.agents/skills/` |
@@ -75,7 +75,7 @@ Read the line for your assistant. Where does the file go?
 
 </div>
 
-<small>File names and locations checked · 2026-12-22 UTC · For Cursor and Antigravity, only search excerpts of the official pages were seen</small>
+<small>File names and locations checked · 2026-12-22 UTC · For Grok Build and Antigravity, only official search excerpts were seen</small>
 
 **② Add the rules file.** Create that file inside `shopping-list` and paste this.
 
@@ -121,7 +121,7 @@ You have two good tomatoes at home, so buy two more. The eggs have expired, so b
 - [ ] The only file it changed is `shopping.py`. The new rules file shows `??` because you added it.
 - [ ] It didn’t commit anything.
 
-If one of these is missing, first ask it “Which project rules did you read?” **If it says none, the file name or the folder is probably wrong.**
+If one is missing, first ask it “Which project rules did you read?” **If it says none, the file name or the folder is probably wrong.**
 
 **⑥ Put the menu back and save the rules.** Replace `RULES_FILE` with your file name.
 
@@ -217,7 +217,7 @@ It should say **not yet**, and point out two things.
 
 **④ Fix it and ask again.** Run `git restore README.txt`, open a new chat and ask the same question. This time all three checks should pass.
 
-**⑤ Try a time when it shouldn’t be used.** Ask “Why do I need to buy three eggs?” It should just answer, without running the whole check. **A well-written Skill is used when needed and left alone when not.**
+**⑤ Try a time when it shouldn’t be used.** Ask “Why do I need to buy three eggs?” It should just answer, without running the check. **A well-written Skill is used when needed and left alone when not.**
 
 <a id="cli-8"></a>
 <a id="hands-on-exercise-cli-8-make-a-portable-prompt-comparison-card"></a>
@@ -315,4 +315,4 @@ What if the recipe is in another folder? Can the assistant read it? Can you let 
 
 </details>
 
-> **Safety tip:** Before you use someone else’s Skill, read its `SKILL.md` and any programs that come with it. Rules files and Skills are shared along with the project, so don’t put passwords or personal information in them.
+> **Safety tip:** Before you use someone else’s Skill, read its `SKILL.md` and any programs that come with it. Rules files and Skills are shared with the project, so don’t put passwords or personal information in them.

@@ -1632,7 +1632,7 @@ pages:
       en: 17585
       zh-Hans: 10383
     max_open_details: 0
-    required_details_count: 13
+    required_details_count: 14
     visible_section_order:
       - learning-goals
       - entry-requirements
@@ -1644,6 +1644,7 @@ pages:
       - exercise-3
       - completion
       - reference
+      - ecosystems
       - system-flow
       - section-5-1
       - section-5-2
@@ -1711,9 +1712,13 @@ pages:
         en: {heading: "✅ Self-check before your next stop", anchor: -self-check-before-your-next-stop}
         zh-Hans: {heading: "✅ 往下走之前的自我检查", anchor: -往下走之前的自我检查}
       reference:
-        zh-TW: {heading: "📖 查閱：Claude Code 的零件，用到再看", anchor: -查閱claude-code-的零件用到再看}
-        en: {heading: "📖 Reference: the parts of Claude Code, for when you need them", anchor: -reference-the-parts-of-claude-code-for-when-you-need-them}
-        zh-Hans: {heading: "📖 查阅：Claude Code 的零件，用到再看", anchor: -查阅claude-code-的零件用到再看}
+        zh-TW: {heading: "📖 查閱：各家助手的生態系，用到再看", anchor: -查閱各家助手的生態系用到再看}
+        en: {heading: "📖 Reference: what each assistant offers, for when you need it", anchor: -reference-what-each-assistant-offers-for-when-you-need-it}
+        zh-Hans: {heading: "📖 查阅：各家助手的生态系，用到再看", anchor: -查阅各家助手的生态系用到再看}
+      ecosystems:
+        zh-TW: {heading: "你用的那一家，還能做什麼？", anchor: 你用的那一家還能做什麼}
+        en: {heading: "What else can yours do?", anchor: what-else-can-yours-do}
+        zh-Hans: {heading: "你用的那一家，还能做什么？", anchor: 你用的那一家还能做什么}
       system-flow:
         zh-TW: {heading: "先看 5.1–5.7 怎麼接在一起", anchor: 先看-5157-怎麼接在一起}
         en: {heading: "See how 5.1–5.7 fit together", anchor: see-how-5157-fit-together}
@@ -2952,14 +2957,14 @@ pages:
     required_visible_sections:
       comparison:
         zh-TW:
-          heading: "9 個 CLI 工具"
-          anchor: 9-個-cli-工具
+          heading: "10 個 CLI 工具"
+          anchor: 10-個-cli-工具
         en:
-          heading: "9 CLI tools"
-          anchor: 9-cli-tools
+          heading: "10 CLI tools"
+          anchor: 10-cli-tools
         zh-Hans:
-          heading: "9 个 CLI 工具"
-          anchor: 9-个-cli-工具
+          heading: "10 个 CLI 工具"
+          anchor: 10-个-cli-工具
       portable-prompt:
         zh-TW:
           heading: "Prompt 跨 CLI 搬移時保留四件事"
@@ -2974,7 +2979,7 @@ pages:
         zh-TW: {heading: "回到路線 B", anchor: 回到路線-b}
         en: {heading: "Return to Track B", anchor: return-to-track-b}
         zh-Hans: {heading: "回到路线 B", anchor: 回到路线-b}
-    resource_group_rowspans: [4, 5]
+    resource_group_rowspans: [5, 5]
 
   - id: researcher-path
     canonical: branches/for-researcher.md

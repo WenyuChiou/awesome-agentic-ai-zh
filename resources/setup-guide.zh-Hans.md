@@ -34,7 +34,7 @@
 
 ## 🚪 先选你想做的事
 
-下表列出五种用法。找到你想做的事，照着那一列的“第一个动作”试一次就好。
+下表列出五种用法。找到你想做的事，照着那一行的“第一个动作”试一次就好。
 
 <div align="center" markdown="1">
 
@@ -68,7 +68,7 @@
 <tr><td><a href="https://lmstudio.ai/download">LM Studio</a></td><td>本地模型 runtime 和图形界面；仍要管理模型、硬件和文件权限</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">IDE／Editor</th><td><a href="https://cursor.com">Cursor</a></td><td>AI editor；确认每次修改和 terminal 操作</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+<tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">IDE／Editor</th><td><a href="https://docs.grok.com/build">Grok Build（原 Cursor）</a></td><td>AI editor；确认每次修改与 terminal 动作</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://devin.ai/desktop">Devin Desktop（原 Windsurf）</a></td><td>Windsurf 更名后的桌面 Coding Agent／IDE；仍要确认工具权限和方案</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://cline.bot">Cline</a></td><td>VS Code coding agent；从低权限开始</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://zed.dev/ai">Zed AI</a></td><td>Zed editor 的 AI 功能</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>

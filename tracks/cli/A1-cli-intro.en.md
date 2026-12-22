@@ -37,9 +37,9 @@ An assistant finds the cause and changes one line. Then you undo it. **You don�
 
 Pick one you already have an account for. The steps are the same.
 
-<img src="../../resources/ui/course/developer.webp" width="28" height="28" alt="" align="middle" /> **Desktop app or editor.** For example, Codex in the [ChatGPT desktop app](https://learn.chatgpt.com/docs/app), [Cursor](https://cursor.com/docs/agent/overview), [GitHub Copilot](https://code.visualstudio.com/docs/agents/overview) in VS Code, or [Google Antigravity](https://antigravity.google/). New to this? Start here.
+<img src="../../resources/ui/course/developer.webp" width="28" height="28" alt="" align="middle" /> **Desktop app or editor.** For example, Codex in the [ChatGPT desktop app](https://learn.chatgpt.com/docs/app), [Grok Build](https://docs.grok.com/build) (formerly Cursor), [GitHub Copilot](https://code.visualstudio.com/docs/agents/overview) in VS Code, or [Google Antigravity](https://antigravity.google/). New to this? Start here.
 
-<img src="../../resources/ui/course/terminal.webp" width="28" height="28" alt="" align="middle" /> **Terminal.** You type commands here. It’s a **command-line interface (CLI)**, such as Claude Code, Codex CLI, OpenCode, Copilot CLI and Antigravity CLI.
+<img src="../../resources/ui/course/terminal.webp" width="28" height="28" alt="" align="middle" /> **Terminal.** You type commands in a **command-line interface (CLI)**, such as Claude Code, Codex CLI, OpenCode, Copilot CLI and Antigravity CLI.
 
 Only have a phone or a chat app? Try [Track A](../../branches/for-everyday-users.en.md).
 
@@ -68,7 +68,7 @@ Read the line for your assistant. Which files can it read? Does it ask before it
 
 - **Claude Code:** [Quickstart](https://code.claude.com/docs/en/quickstart), [permission modes](https://code.claude.com/docs/en/permission-modes)
 - **Codex:** [CLI quickstart and setup](https://learn.chatgpt.com/docs/codex/cli)
-- **Cursor:** [Agent modes](https://cursor.com/help/ai-features/agent)
+- **Grok Build:** [Agent modes](https://docs.grok.com/build/agents-window/help/ai-features/agent)
 - **GitHub Copilot:** [Review edits in VS Code](https://code.visualstudio.com/docs/agents/run/review-code-edits), [Copilot CLI](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli)
 - **OpenCode:** [Built-in agents](https://opencode.ai/docs/agents/)
 - **Google:** [Antigravity CLI modes](https://antigravity.google/docs/cli/modes/), [Gemini CLI plan mode](https://geminicli.com/docs/cli/plan-mode/)
@@ -110,7 +110,7 @@ Inside are `README.txt`, the program `shopping.py` and the tests `test_shopping.
 |:---|:---|
 | Claude Code | `claude --permission-mode plan` |
 | Codex CLI | `codex --sandbox read-only --ask-for-approval never` |
-| Cursor | Choose **Ask** in the chat box |
+| Grok Build | Choose **Ask** in the chat box |
 | Copilot (VS Code) | Choose **Ask** as the agent |
 | Copilot CLI | Press `Shift+Tab` to switch to plan mode |
 | OpenCode | Press `Tab` to switch to **Plan** |
@@ -155,7 +155,7 @@ So keep only sample files in the practice folder, with no passwords or real data
 **① Switch back to a mode that can edit files.** See which kind yours is.
 
 - **Asks before it edits.** Start Claude Code with `claude --permission-mode manual`. Start Codex CLI with `codex --sandbox read-only --ask-for-approval on-request`. It asks before leaving read-only, and one yes can cover several edits. Copilot CLI, Antigravity CLI and Gemini CLI ask first by default. If only one line changes, approve.
-- **Edits first, then lets you decide what to keep.** Cursor, Copilot in VS Code and OpenCode work this way. Check the marked changes and undo anything wrong.
+- **Edits first, then lets you decide what to keep.** Grok Build, Copilot in VS Code and OpenCode work this way. Check the marks and undo anything wrong.
 
 **② Paste this.**
 
@@ -197,9 +197,9 @@ An undo button usually restores only files the assistant edited. It can’t take
 
 ## 🎯 Curated Projects
 
-Want to know which models a tool can use, or how to set its permissions? Find your tool in the [CLI agents guide](../../resources/cli-agents-guide.en.md).
+Which models can it use, and how do you set permissions? Find your tool in the [CLI agents guide](../../resources/cli-agents-guide.en.md).
 
-Stars show how strongly this course recommends each one.
+Stars show how strongly this course recommends it.
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Featured coding agents" data-stage-projects="true">
 <table align="center">
@@ -220,7 +220,7 @@ Stars show how strongly this course recommends each one.
 <tr><td><a href="https://github.com/NousResearch/hermes-agent">hermes-agent</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>You want an assistant in a chat app</td><td>Check each tool’s permissions</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Assistants inside an editor</th><td><a href="https://cursor.com/docs">Cursor</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>You want to watch the edits in your editor</td><td>Start with Ask to look without editing</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Assistants inside an editor</th><td><a href="https://docs.grok.com/build">Grok Build</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>You want to watch edits in your editor</td><td>Start with Ask, which won’t edit</td></tr>
 <tr><td><a href="https://docs.github.com/en/copilot">GitHub Copilot</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>You have a GitHub account</td><td>Agent edits files directly</td></tr>
 </tbody>
 </table>

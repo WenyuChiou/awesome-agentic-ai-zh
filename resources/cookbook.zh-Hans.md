@@ -434,7 +434,7 @@ aider --model ollama_chat/gemma4:e4b
 
 ## 📚 必读
 
-这些是上面指令的事实来源，不需要一次读完；做哪份 recipe，就先读那一列。
+这些是上面指令的事实来源，不需要一次读完；做哪份 recipe，就先读那一行。
 
 <small>资料核查：2026-12-16 UTC</small>
 

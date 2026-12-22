@@ -68,7 +68,7 @@ The table below is an entry-point list, not a ranking. The recommendation rating
 <tr><td><a href="https://lmstudio.ai/download">LM Studio</a></td><td>Local-model runtime and graphical interface; you still manage models, hardware, and file permissions</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">IDE／Editor</th><td><a href="https://cursor.com">Cursor</a></td><td>AI editor; confirm every modification and terminal action</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+<tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">IDE／Editor</th><td><a href="https://docs.grok.com/build">Grok Build (formerly Cursor)</a></td><td>AI editor; confirm every edit and terminal action</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://devin.ai/desktop">Devin Desktop (formerly Windsurf)</a></td><td>Windsurf's current desktop coding-agent / IDE surface; still check tool permissions and plans</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://cline.bot">Cline</a></td><td>VS Code coding agent; start with low permissions</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://zed.dev/ai">Zed AI</a></td><td>AI features in the Zed editor</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>

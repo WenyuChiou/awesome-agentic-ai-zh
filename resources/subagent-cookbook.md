@@ -5,6 +5,8 @@
 > 📋 [B4 的 5.5](../stages/05-claude-code-ecosystem.md#55--subagentsclaude-code-原生-multi-agent-機制-2025-新功能) 介紹子助手（subagent）。這裡整理了 **15 個情境**。每個情境都會說明適合用哪個子助手、什麼時候用不到，並附上可以直接複製的提示詞（Prompt）。
 >
 > ⚠️ **第一次用子助手？** 先看 B4 5.5 的內建子助手清單和選擇表，了解 Claude Code 裡的子助手各能做什麼。
+>
+> **用別家助手？** Codex、Antigravity、Grok Build 和 Copilot 也能分工，做法見 [B4 的對照表](../stages/05-claude-code-ecosystem.md#ecosystems)。
 
 ---
 

@@ -35,7 +35,7 @@
 
 挑你已經有帳號的那一家就好。這一站的做法，換哪一家都一樣。
 
-<img src="../../resources/ui/course/developer.webp" width="28" height="28" alt="" align="middle" /> **桌面程式或編輯器**　例如 [ChatGPT 桌面版](https://learn.chatgpt.com/docs/app)裡的 Codex、[Cursor](https://cursor.com/docs/agent/overview)、VS Code 裡的 [GitHub Copilot](https://code.visualstudio.com/docs/agents/overview)、[Google Antigravity](https://antigravity.google/)。第一次用，建議從這裡開始。
+<img src="../../resources/ui/course/developer.webp" width="28" height="28" alt="" align="middle" /> **桌面程式或編輯器**　例如 [ChatGPT 桌面版](https://learn.chatgpt.com/docs/app)裡的 Codex、[Grok Build](https://docs.grok.com/build)（原 Cursor）、VS Code 裡的 [GitHub Copilot](https://code.visualstudio.com/docs/agents/overview)、[Google Antigravity](https://antigravity.google/)。第一次用，建議從這裡開始。
 
 <img src="../../resources/ui/course/terminal.webp" width="28" height="28" alt="" align="middle" /> **終端機**　在視窗裡打指令，叫**命令列介面（Command-Line Interface，CLI）**。例如 Claude Code、Codex CLI、OpenCode、Copilot CLI、Antigravity CLI。
 
@@ -66,7 +66,7 @@
 
 - **Claude Code**　[入門](https://code.claude.com/docs/en/quickstart)、[權限模式](https://code.claude.com/docs/en/permission-modes)
 - **Codex**　[CLI 入門與設定](https://learn.chatgpt.com/docs/codex/cli)
-- **Cursor**　[助手模式](https://cursor.com/help/ai-features/agent)
+- **Grok Build（原 Cursor）**　[助手模式](https://docs.grok.com/build/agents-window/help/ai-features/agent)
 - **GitHub Copilot**　[在 VS Code 看改動](https://code.visualstudio.com/docs/agents/run/review-code-edits)、[Copilot CLI](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli)
 - **OpenCode**　[內建助手](https://opencode.ai/docs/agents/)
 - **Google**　[Antigravity CLI 模式](https://antigravity.google/docs/cli/modes/)、[Gemini CLI 規劃模式](https://geminicli.com/docs/cli/plan-mode/)
@@ -108,7 +108,7 @@
 |:---|:---|
 | Claude Code | `claude --permission-mode plan` |
 | Codex CLI | `codex --sandbox read-only --ask-for-approval never` |
-| Cursor | 對話框選 **Ask** |
+| Grok Build（原 Cursor） | 對話框選 **Ask** |
 | Copilot（VS Code） | 助手選 **Ask** |
 | Copilot CLI | 按 `Shift+Tab`，切到 plan mode |
 | OpenCode | 按 `Tab`，切到 **Plan** |
@@ -150,7 +150,7 @@ README.txt 哪一行
 **① 切回可以改檔的模式。** 助手大致分兩種，先弄清楚你的是哪一種。
 
 - **改之前先問你。** Claude Code 用 `claude --permission-mode manual` 開啟。Codex CLI 用 `codex --sandbox read-only --ask-for-approval on-request`。它要離開唯讀時才問，同意一次可能改好幾處。Copilot CLI、Antigravity CLI 和 Gemini CLI 的預設模式也會先問。看清楚只有一行，再按同意。
-- **先改，再讓你決定留不留。** Cursor、VS Code 裡的 Copilot 和 OpenCode 屬於這種。改完先看標出來的地方，不對就撤銷。
+- **先改，再讓你決定留不留。** Grok Build、VS Code 裡的 Copilot 和 OpenCode 屬於這種。改完先看標出來的地方，不對就撤銷。
 
 **② 貼上這段。**
 
@@ -210,7 +210,7 @@ README.txt 哪一行
 <tr><td><a href="https://github.com/NousResearch/hermes-agent">hermes-agent</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想在聊天平台使用助手</td><td>逐項檢查工具權限</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">編輯器裡的助手</th><td><a href="https://cursor.com/docs">Cursor</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想在編輯器裡看著它改</td><td>先用 Ask 只看不改</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">編輯器裡的助手</th><td><a href="https://docs.grok.com/build">Grok Build（原 Cursor）</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想在編輯器裡看著它改</td><td>先用 Ask 只看不改</td></tr>
 <tr><td><a href="https://docs.github.com/en/copilot">GitHub Copilot</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>已有 GitHub 帳號</td><td>Agent 會直接改檔</td></tr>
 </tbody>
 </table>

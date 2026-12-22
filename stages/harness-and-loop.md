@@ -177,7 +177,7 @@ git commit -m "Check before commit"
 <details markdown="1">
 <summary>選做｜用助手自己的 Hook，記下它想用哪些工具</summary>
 
-Git 的檢查只在存檔時發生。有些助手也有自己的 Hook，可以在每次動手前後執行程式。下面用 Claude Code 示範，其他助手請看它的官方文件。
+Git 的檢查只在存檔時發生。有些助手也有自己的 Hook，可以在每次動手前後執行程式。下面用 Claude Code 示範。其他助手的 Hook 說明，連結都在 [B4 的對照表](05-claude-code-ecosystem.md#ecosystems)。
 
 另開一個空資料夾練習。把這段存成 `.claude/hooks/log-tool.py`。
 

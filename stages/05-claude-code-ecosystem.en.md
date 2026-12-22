@@ -108,7 +108,7 @@ With another assistant, only the first half changes. Run it in the `shopping-lis
 | Antigravity CLI | `agy mcp add recipes -- …` | `agy mcp remove recipes` |
 | Gemini CLI | `gemini mcp add recipes …` | `gemini mcp remove recipes` |
 | OpenCode | `opencode mcp add recipes -- …` | Delete `recipes` from `opencode.json` |
-| Cursor | Create `.cursor/mcp.json` | Delete `recipes` from the file |
+| Grok Build | Create `.cursor/mcp.json` | Delete `recipes` from the file |
 | Copilot (VS Code) | Create `.mcp.json` | Delete `recipes` from the file |
 
 </div>
@@ -116,7 +116,7 @@ With another assistant, only the first half changes. Run it in the `shopping-lis
 The Gemini CLI line has no `--`. That’s not a typo.
 
 <details markdown="1">
-<summary>Cursor and VS Code: what goes in the file?</summary>
+<summary>Grok Build (formerly Cursor) and VS Code: what goes in the file?</summary>
 
 In `shopping-list`, create the file named in the table, paste this and replace the path with yours. On Windows, write the path as `C:\\Users\\...`, with each backslash typed twice.
 
@@ -142,7 +142,7 @@ The first time your assistant sees this file, it asks whether you trust it. Read
 
 </details>
 
-<small>Commands checked · 2026-12-22 UTC · Claude Code and OpenCode were actually connected. For Codex, Copilot CLI and Gemini CLI, only saving the setting was confirmed. Cursor, VS Code and Antigravity were checked in the docs only, not tested.</small>
+<small>Commands checked · 2026-12-22 UTC · Claude Code and OpenCode were actually connected. For Codex, Copilot CLI and Gemini CLI, only saving the setting was confirmed. Grok Build, VS Code and Antigravity were checked in the docs only.</small>
 
 **④ Start a new chat and first see which tools it got.**
 
@@ -262,11 +262,38 @@ Cover the two columns on the right and try to answer first.
 The rules are written and the tool is connected. **When the assistant works on its own, who checks it? When should it stop?** Go to [Shared by B and C](harness-and-loop.en.md) to learn how to let it work without worrying.
 
 <a id="reference"></a>
-## 📖 Reference: the parts of Claude Code, for when you need them
+<a id="-reference-the-parts-of-claude-code-for-when-you-need-them"></a>
+## 📖 Reference: what each assistant offers, for when you need it
 
-The steps above work with any assistant. This part uses Claude Code to explain each piece in detail. **First time here? You can skip it. The next stop doesn’t depend on it.**
+All use rules files, Skills and MCP. Each has its own extras too. **First time here? You can skip it. The next stop doesn’t depend on it.**
 
-Using another assistant? The names may be different. Start with [the docs for the one you use](../tracks/cli/A1-cli-intro.en.md).
+<a id="ecosystems"></a>
+### What else can yours do?
+
+Find your row.
+
+<div class="reader-table-picker">
+<table align="center">
+<thead><tr><th scope="col">Assistant</th><th scope="col">Several helpers at once</th><th scope="col">What stands out</th><th scope="col">Packages and hooks</th></tr></thead>
+<tbody>
+<tr><td><strong>Claude Code</strong></td><td><a href="https://code.claude.com/docs/en/agents">Subagents, agent teams</a>: split up the work</td><td><a href="https://code.claude.com/docs/en/workflows">Dynamic workflows</a>: a plan you can rerun as code</td><td><a href="https://code.claude.com/docs/en/plugins">Plugins</a>, <a href="https://code.claude.com/docs/en/hooks">hooks</a></td></tr>
+<tr><td><strong>Codex</strong></td><td><a href="https://developers.openai.com/codex/subagents">Subagents</a>: split up the work</td><td><a href="https://learn.chatgpt.com/docs/features/skydive">Skydive</a>: sees your desktop and uses it for you</td><td><a href="https://developers.openai.com/codex/plugins">Plugins</a>, <a href="https://developers.openai.com/codex/hooks">hooks</a></td></tr>
+<tr><td><strong>Antigravity</strong></td><td><a href="https://antigravity.google/docs/swarm/"><code>/swarm</code></a>: helpers share a board</td><td><a href="https://antigravity.google/docs/browser/">Built-in browser</a>: opens web pages itself</td><td><a href="https://antigravity.google/docs/plugins/">Plugins</a>, <a href="https://antigravity.google/docs/hooks/">hooks</a></td></tr>
+<tr><td><strong>Grok Build (formerly Cursor)</strong></td><td><a href="https://docs.grok.com/build/agents-window/help/ai-features/multi-agent"><code>/multitask</code></a>: work side by side</td><td><a href="https://docs.grok.com/build/agents-window/cloud-agent">Cloud Agents</a>: keep working with your computer off</td><td><a href="https://docs.grok.com/build/agents-window/plugins">Plugins</a>, <a href="https://docs.grok.com/build/agents-window/hooks">hooks</a></td></tr>
+<tr><td><strong>GitHub Copilot</strong></td><td><a href="https://docs.github.com/en/copilot/concepts/agents/copilot-cli/fleet"><code>/fleet</code></a>: split up the work</td><td><a href="https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent">Cloud agent</a>: give it an issue, get a PR to review</td><td><a href="https://docs.github.com/en/copilot/concepts/customizations/plugins">Plugins</a>, <a href="https://docs.github.com/en/copilot/reference/hooks-reference">hooks</a></td></tr>
+</tbody>
+</table>
+</div>
+
+- **Start with one helper.** More helpers use up your quota faster. Antigravity suggests two or three for `/swarm`.
+- **Some may still change.** `/swarm` is a preview and agent teams are experimental.
+- **Skydive sees your whole desktop.** Close private windows first, and watch when it sends a message. Check your plan and region.
+
+<small>Checked · 2026-12-22 UTC · Official search excerpts only, not tested</small>
+
+### Each piece, using Claude Code as the example
+
+Using another one? Start with [its docs](../tracks/cli/A1-cli-intro.en.md).
 
 <a id="stage5-terms"></a>
 <div class="reader-core-terms">
@@ -315,7 +342,7 @@ Using another assistant? The names may be different. Start with [the docs for th
 
 ### See how 5.1–5.7 fit together
 
-The arrows show how data moves. You can ignore installation order here. Start at the **Agent loop** and follow the two green arrows. The assistant requests external data through MCP, reads the result and decides whether to continue. The Hook at the lower left can log the request. To check whether a file changed, compare its contents.
+The arrows show how data moves, not installation order. Start at the **Agent loop** and follow the two green arrows. The assistant requests external data through MCP, reads the result and decides whether to continue. The Hook at the lower left can log the request. To check a file, compare its contents.
 
 ![Claude Code 5.1–5.7 relationship map: CLAUDE.md and Skills supply context, the Agent loop uses external tools through MCP, Hooks check matching events, Subagents and Worktrees isolate context and files respectively, and Plugins only package extensions](../resources/diagrams/claude-code-system-flow.en.png)
 
@@ -357,7 +384,7 @@ Refer to the current [Commands reference](https://code.claude.com/docs/en/comman
 
 <a id="52--mcp-model-context-protocol--foundation"></a>
 
-Connecting MCP for the first time? Just follow [exercise 1 above](#connect-recipes). This section adds how it works and which version applies.
+New to MCP? Follow [exercise 1 above](#connect-recipes). This section adds how it works and which version applies.
 
 Before you connect, answer all [five questions](#before-you-connect). When you sign in, keep two keys apart: the one your assistant uses to reach the MCP server, and the one the server uses to reach other services. Give each only the permissions it needs.
 
@@ -430,7 +457,7 @@ Current Skills follow the open Agent Skills standard; Claude Code additionally p
 
 <a id="54--plugins--marketplaces"></a>
 
-Sharing just one Skill? Giving the other person the file is enough. Don’t send keys or private settings along with it. You can bundle several cards and tools as a **Plugin**, and find such packages in a **Marketplace** directory.
+Sharing just one Skill? Send the file. Don’t send keys or private settings along with it. You can bundle several cards and tools as a **Plugin**, and find such packages in a **Marketplace** directory.
 
 <details markdown="1">
 <summary>Expand 5.4: plugin structure, installation, sharing, and supply-chain safety</summary>
@@ -633,19 +660,25 @@ When you use Subagents or a team, agree on who will edit which files. If several
 
 #### Optional: Let AI review a change
 
-**Agent-assisted review** asks a separate AI helper to read a change and point to possible problems. Think of a classmate checking your work. Try the suggestion on a small example before a person decides whether to accept it.
+**Agent-assisted review** asks a separate AI helper to read a change and point to possible problems. Think of a classmate checking your work. Test the suggestion on a small example, then decide. Four of the five can do this.
 
-Anthropic's [Code Review](https://code.claude.com/docs/en/code-review) reads a GitHub PR diff and related code and leaves findings. [REVIEW.md](https://code.claude.com/docs/en/code-review-customize) states what to check. CI or a person still runs the tests.
+<details markdown="1">
+<summary>How do you start with each one?</summary>
 
-[Claude Ship](https://claude.com/resources/articles/introducing-claude-ship) brings review, fixes and approval together.
+Once your change is a GitHub PR, any of these can read it and leave comments:
 
-- **Code Review** is generally available. It finds issues and provides evidence.
-- **PR Steward (Beta)** responds to CI failures, merge conflicts, or review feedback and may push fixes.
-- **Claude Approvals (Beta)** approves or hands off to a person under team policy. Repository rules and permissions control merging.
+- [Claude Code Review](https://code.claude.com/docs/en/code-review). Say what to check in [REVIEW.md](https://code.claude.com/docs/en/code-review-customize).
+- [Codex](https://learn.chatgpt.com/docs/third-party/github). Comment `@codex review` on the PR.
+- [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/copilot-code-review). Pick it under Reviewers.
+- [Bugbot in Grok Build](https://docs.grok.com/build/agents-window/bugbot).
 
-Start with read-only review. Ask for one verifiable finding and check it yourself. The hosted service requires GitHub and an eligible Claude plan. See the official docs for usage charges.
+CI or a person still runs the tests. Start read-only, ask for one finding and check it yourself. Fees vary, so read the official docs first.
 
-<small>2026-12-03 UTC</small>
+[Claude Ship](https://claude.com/resources/articles/introducing-claude-ship) can also fix and approve. **PR Steward (Beta)** may push fixes. **Claude Approvals (Beta)** follows team policy. Repository rules control merging.
+
+<small>Claude Ship checked · 2026-12-03 UTC · Others · 2026-12-22 UTC</small>
+
+</details>
 
 ### 5.7 — Dissecting the agent loop
 
@@ -713,9 +746,9 @@ The SDK can execute commands and retain session state, so it is not an ordinary 
 
 ## 🎯 Curated projects and learning resources
 
-Five stars mark this chapter’s top picks.
+Five stars mark top picks.
 
-The assistant reported a temperature without checking. Read <code>description</code> in [`SKILL.md`](../examples/stage-5/tool-calling-tutor/translations/SKILL.en.md). Would this Skill help?
+The assistant reported a temperature without checking. Read <code>description</code> in [`SKILL.md`](../examples/stage-5/tool-calling-tutor/translations/SKILL.en.md). Would it help?
 
 Try the [`tool-calling-tutor`](../examples/stage-5/tool-calling-tutor/README.en.md) ⭐⭐⭐⭐⭐. For releases and issues, see [Claude Code](https://github.com/anthropics/claude-code) ⭐⭐⭐⭐⭐.
 

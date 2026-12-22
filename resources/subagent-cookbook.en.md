@@ -5,6 +5,8 @@
 > 📋 [B4, section 5.5](../stages/05-claude-code-ecosystem.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature) introduces subagents. Each of these **15 scenarios** explains which subagent to use and when to skip it, with a prompt you can copy.
 >
 > ⚠️ **New to subagents?** Start with the list and decision table in B4, section 5.5, to see what each built-in Claude Code subagent can do.
+>
+> **Using another assistant?** Codex, Antigravity, Grok Build and Copilot can split up work too. See [the table in B4](../stages/05-claude-code-ecosystem.en.md#ecosystems).
 
 ---
 

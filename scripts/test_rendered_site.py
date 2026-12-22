@@ -592,36 +592,47 @@ def test_track_a_repeat_jumps_use_native_navigation(
 
 
 @pytest.mark.parametrize("prefix", ("", "en/", "zh-Hans/"))
-def test_track_a_visits_stage5_without_disrupting_track_b(prefix: str) -> None:
+def test_tracks_b_and_c_pass_through_the_shared_page(prefix: str) -> None:
     def page(path):
         return SimpleNamespace(url=prefix + path + "/", title=path, is_link=False,
-                               file=SimpleNamespace(src_uri=path + ".md"))
+                               file=SimpleNamespace(src_uri=path + ".md"),
+                               previous_page=None, next_page=None)
 
-    a2, a3 = page("tracks/cli/A2-cli-workflow"), page("tracks/cli/A3-cli-production")
-    a2.parent = a3.parent = SimpleNamespace(children=[a2, a3])
-    shared = page("stages/05-claude-code-ecosystem")
-    shared.previous_page, shared.next_page = page("stage4"), page("stage6")
-    project = page("CAPSTONE")
-    nav = SimpleNamespace(pages=[a2, a3, shared, project])
+    b3, b4, b5 = (page(path) for path in (
+        "tracks/cli/A2-cli-workflow", "stages/05-claude-code-ecosystem", "tracks/cli/A3-cli-production"))
+    c3, c4 = page("stages/04-agent-frameworks"), page("stages/07-multi-agent-production")
+    shared, security, project = (page(path) for path in (
+        "stages/harness-and-loop", "resources/agent-security", "CAPSTONE"))
+    track_b, track_c = SimpleNamespace(children=[b3, b4, b5]), SimpleNamespace(children=[c3, c4])
+    for item in track_b.children:
+        item.parent = track_b
+    for item in track_c.children:
+        item.parent = track_c
+    nav = SimpleNamespace(pages=[b3, b4, b5, c3, c4, shared, security, project])
+    for current, following in zip(nav.pages, nav.pages[1:]):
+        current.next_page, following.previous_page = following, current
     for _ in range(2):
         hooks.on_nav(nav, config={}, files=[])
-    assert [p.url for p in a2.parent.children] == [a2.url, shared.url + "#handout-check", a3.url]
-    assert a2.next_page.url == shared.url + "#handout-check"
-    assert a3.previous_page.url == shared.url + "#track-a-check"
-    assert a3.next_page.url == project.url + "#track-a-project"
-    assert shared.previous_page.title == "stage4" and shared.next_page.title == "stage6"
-    assert len(nav.pages) == 4
+    assert b3.next_page is b4 and b4.previous_page is b3
+    for before, after, track in ((b4, b5, track_b), (c3, c4, track_c)):
+        assert before.next_page is shared and after.previous_page is shared
+        urls = [item.url for item in track.children]
+        assert urls[urls.index(before.url):] == [before.url, shared.url, after.url]
+    assert b5.next_page.url == project.url + "#track-a-project"
+    assert b5.next_page.title == {"": "結業專題", "en/": "Capstone", "zh-Hans/": "结业专题"}[prefix]
+    # The shared page has two possible next lessons. Its text links to both.
+    assert shared.previous_page is None and shared.next_page is None
+    assert len(nav.pages) == 8
 
 
 @pytest.mark.parametrize("prefix", ("", "en/", "zh-Hans/"))
 def test_core_footers_keep_optional_lessons_in_the_sidebar(prefix: str) -> None:
     paths = [
         "stages/01-llm-basics", "resources/model-training-guide", "stages/02-prompt-engineering",
-        "tracks/cli/A1-cli-intro", "tracks/cli/A3-cli-production", "stages/03-tool-use-and-hello-agent",
-        "stages/06-memory-rag", "resources/advanced-rag", "resources/agent-memory",
-        "stages/07-multi-agent-production", "resources/agent-security",
-        "stages/07.5-advanced-agentic-concepts", "stages/08-agent-interfaces",
-        "branches/for-researcher", "CAPSTONE",
+        "stages/tools-and-skills", "branches/for-everyday-users", "tracks/cli/A1-cli-intro",
+        "stages/03-tool-use-and-hello-agent", "stages/06-memory-rag", "resources/advanced-rag",
+        "resources/agent-memory", "stages/04-agent-frameworks", "stages/07-multi-agent-production",
+        "stages/08-agent-interfaces", "branches/for-researcher", "CAPSTONE",
     ]
     pages = [SimpleNamespace(url=prefix + path + "/") for path in paths]
     for current, following in zip(pages, pages[1:]):
@@ -629,14 +640,13 @@ def test_core_footers_keep_optional_lessons_in_the_sidebar(prefix: str) -> None:
         following.previous_page = current
     nav = SimpleNamespace(pages=pages.copy())
     hooks.on_nav(nav, config={}, files=[])
-    (one, training, two, a1, _, three, six, rag, memory, seven,
-     safety, advanced, eight, researcher, project) = pages
+    (one, training, two, skills, track_a, b1, c1, c2, rag, memory, c3, c4,
+     web, researcher, project) = pages
     assert nav.pages == pages
     assert one.next_page is two and two.previous_page is one
-    assert two.next_page is a1 and three.previous_page is two
-    assert six.next_page is seven and seven.previous_page is six
-    assert seven.next_page is eight and eight.previous_page is seven
-    assert eight.next_page is project
-    assert training.next_page is two and rag.next_page is memory and memory.next_page is seven
-    assert safety.next_page is advanced and advanced.next_page is eight
+    assert two.next_page is skills and skills.next_page is track_a
+    assert b1.previous_page is skills and c1.previous_page is skills
+    assert c1.next_page is c2 and c2.next_page is c3 and c3.previous_page is c2
+    assert c4.next_page is web and web.previous_page is c4 and web.next_page is project
+    assert training.next_page is two and rag.next_page is memory and memory.next_page is c3
     assert researcher.next_page is project

@@ -44,7 +44,7 @@ Start a new chat. Paste the same prompt, replacing “Saturday at 2 pm” with �
 - Decide when reading is enough and when to use the screen.
 - Name the actions you allow and the point where it must stop.
 - Verify actions with a screenshot and a log.
-- Before comparing scores, check tasks, scoring, step limits and tool rules.
+- Before comparing scores, check tasks, step limits and tool rules.
 
 ## 🚪 Entry requirements
 
@@ -67,23 +67,23 @@ How does an assistant use a tool? [C1](03-tool-use-and-hello-agent.en.md) shows 
 
 ### **Agent Interface**
 
-An interface lets an assistant get information or act. It might look up a timetable or pick a date in a browser.
+An interface lets an assistant get information or act. It might look up a timetable or pick a date.
 
 ### **Browser Use**
 
-The assistant can pick a date and read the times. Some tools find “Saturday” by its name. Others find it by its position in a screenshot.
+The assistant can pick a date and read the times. Some tools find “Saturday” by name, others by its place in a screenshot. Antigravity has a [built-in browser](https://antigravity.google/docs/browser/).
 
 ### **Computer Use**
 
-For a desktop calendar, the assistant can use a screenshot to tell a program where to click or type. Websites rarely need this much access.
+For a desktop calendar, the assistant can use a screenshot to tell a program where to click or type. Websites rarely need this much. OpenAI’s [Skydive](https://learn.chatgpt.com/docs/features/skydive) works this way.
 
 ### **Sandbox**
 
-Picture a classroom with only practice supplies. A sandbox lets you limit the files and networks a browser or program can reach. Check its settings to see what it can access.
+Picture a classroom with only practice supplies. A sandbox limits the files and networks a program can reach. Check its settings.
 
 ### **Accessibility Tree**
 
-The browser lists controls, their names and their states. The assistant can check whether the “Saturday” button is available. Some visual details may be missing.
+The browser lists controls, their names and their states. The assistant can check whether the “Saturday” button is available. Visual details may be missing.
 
 ### **Harness**
 
@@ -125,9 +125,9 @@ A built-in lookup tool or **Application Programming Interface (API)** lets a pro
 
 ![Choose by task. Use Search or Fetch for public data, Browser Use for webpages, Computer Use across desktop apps and a Sandbox to run code or edit files.](../resources/diagrams/interface-choice-map.en.png)
 
-The first three options describe how to do the task. A sandbox describes where it runs. A browser can run inside one.
+The first three are ways to do the task. A sandbox is where it runs. A browser can run inside one.
 
-The [**Model Context Protocol (MCP)**](https://modelcontextprotocol.io/specification) lets assistants communicate with tools. [**Playwright MCP**](https://github.com/microsoft/playwright-mcp) connects an assistant to a browser this way. You can follow this lesson without installing it.
+The [**Model Context Protocol (MCP)**](https://modelcontextprotocol.io/specification) lets assistants communicate with tools. [**Playwright MCP**](https://github.com/microsoft/playwright-mcp) connects an assistant to a browser this way. You don’t need it for this lesson.
 
 Think back to “Saturday”. The **accessibility tree** helps find the button, the **harness** decides if a click is allowed, and the **sandbox** limits what the browser can access.
 
@@ -139,7 +139,9 @@ Think back to “Saturday”. The **accessibility tree** helps find the button, 
 <details markdown="1">
 <summary>Who performs each step on a computer?</summary>
 
-The program that acts is the **executor**. It takes a screenshot for the model. The model can propose several actions at once.
+**Want one that is ready to use?** Skydive is in the ChatGPT desktop app. Speak or type, and it watches your desktop and does the task. Close private windows first and try it on unimportant files. Move the mouse to take over. Watch when it sends a message or shares data. Access depends on your plan, region and system version. [Instructions](https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows) (checked 2026-12-22 UTC, not tested)
+
+**Want to control it from your own code?** The program that acts is the **executor**. It takes a screenshot for the model. The model can propose several actions at once.
 
 Before each action the harness checks permissions and any required approval. After acting, the executor returns the new screen. Stop when done, blocked or out of steps. Looking at results and deciding what to do next forms a **loop**.
 
@@ -151,7 +153,7 @@ The OpenAI Responses API uses <code>tools=[{"type": "computer"}]</code> and can 
 
 <a id="why-the-osworld-numbers-vary-so-much-understanding-benchmark-discipline"></a>
 
-How can you compare two assistants on a computer? Give them the same tasks and check how well they do. This kind of test is a **benchmark**. [**OSWorld**](https://github.com/xlang-ai/OSWorld) is one for desktop tasks.
+To compare two assistants on a computer, give them the same tasks. This test is a **benchmark**. [**OSWorld**](https://github.com/xlang-ai/OSWorld) is one for desktop tasks.
 
 <details markdown="1">
 <summary>📏 What does an OSWorld score tell you?</summary>
@@ -248,7 +250,7 @@ Along with startup time, check files, networking, how secrets are supplied, envi
 
 ![Isolate the environment, limit sites, files and actions, get approval for sensitive steps, then verify and log results.](../resources/diagrams/agent-guardrail-patterns.en.png)
 
-**Back up “don’t register” with tool controls.** A fresh browser profile keeps sign-ins separate. By itself it still lets the assistant visit other sites.
+**Back up “don’t register” with tool controls.** A fresh browser profile keeps sign-ins separate. It still lets the assistant visit other sites.
 
 <a id="-how-track-a-uses-it-cli-power-user-perspective"></a>
 <a id="1-connect-to-computer-use--browser-mcps-in-claude-code"></a>

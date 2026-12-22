@@ -177,7 +177,7 @@ Adding `--no-verify` skips this check. Do not let the assistant auto-approve com
 <details markdown="1">
 <summary>Optional | Use the assistant’s own hook to log which tools it wants to use</summary>
 
-The Git check runs only when you commit. Some assistants also have their own hooks, which can run a program before or after each action. This example uses Claude Code. For other assistants, see their official docs.
+The Git check runs only when you commit. Some assistants also have their own hooks, which can run a program before or after each action. This example uses Claude Code. For other assistants, follow the hook links in [B4’s table](05-claude-code-ecosystem.en.md#ecosystems).
 
 Practice in a separate empty folder. Save this as `.claude/hooks/log-tool.py`.
 

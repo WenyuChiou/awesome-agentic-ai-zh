@@ -109,7 +109,7 @@ claude mcp add recipes -- npx -y @modelcontextprotocol/server-filesystem@2.5.0 -
 | Antigravity CLI | `agy mcp add recipes -- …` | `agy mcp remove recipes` |
 | Gemini CLI | `gemini mcp add recipes …` | `gemini mcp remove recipes` |
 | OpenCode | `opencode mcp add recipes -- …` | 刪掉 `opencode.json` 裡的 `recipes` |
-| Cursor | 新增 `.cursor/mcp.json` | 刪掉檔案裡的 `recipes` |
+| Grok Build（原 Cursor） | 新增 `.cursor/mcp.json` | 刪掉檔案裡的 `recipes` |
 | Copilot（VS Code） | 新增 `.mcp.json` | 刪掉檔案裡的 `recipes` |
 
 </div>
@@ -117,7 +117,7 @@ claude mcp add recipes -- npx -y @modelcontextprotocol/server-filesystem@2.5.0 -
 Gemini CLI 那行沒有 `--`，不是漏打。
 
 <details markdown="1">
-<summary>Cursor 和 VS Code：檔案裡要寫什麼？</summary>
+<summary>Grok Build 和 VS Code：檔案裡要寫什麼？</summary>
 
 在 `shopping-list` 裡新增表上的檔案，貼上這段，再把路徑換成你的。Windows 的路徑要寫成 `C:\\Users\\...`，反斜線打兩次。
 
@@ -143,7 +143,7 @@ Gemini CLI 那行沒有 `--`，不是漏打。
 
 </details>
 
-<small>指令查核 · 2026-12-22 UTC · Claude Code 和 OpenCode 實際連上過。Codex、Copilot CLI、Gemini CLI 只確認寫得進設定。Cursor、VS Code、Antigravity 只看文件，沒有實測。</small>
+<small>指令查核 · 2026-12-22 UTC · Claude Code 和 OpenCode 實際連上過。Codex、Copilot CLI、Gemini CLI 只確認寫得進設定。Grok Build、VS Code、Antigravity 只看文件，沒有實測。</small>
 
 **④ 開新對話，先看它拿到哪些工具。**
 
@@ -254,9 +254,36 @@ git restore shopping.py
 規則寫好了，工具也接上了。**助手自己跑的時候，誰來檢查？什麼時候該停？** 到 [B、C 共用](harness-and-loop.md) 學怎麼放心讓它自己做。
 
 <a id="reference"></a>
-## 📖 查閱：Claude Code 的零件，用到再看
+<a id="-查閱claude-code-的零件用到再看"></a>
+## 📖 查閱：各家助手的生態系，用到再看
 
-上面的做法，換哪一家助手都適用。以下以 Claude Code 為例，說明每個零件的細節。**第一次學可以跳過，不影響下一站。**
+規則檔、Skill 和 MCP，各家助手都能用。除了這些，每一家還有自己的一套功能。**第一次學可以跳過，不影響下一站。**
+
+<a id="ecosystems"></a>
+### 你用的那一家，還能做什麼？
+
+看你用的那一列就好。
+
+<div class="reader-table-picker">
+<table align="center">
+<thead><tr><th scope="col">助手</th><th scope="col">一次派多個幫手</th><th scope="col">特別的地方</th><th scope="col">打包和 Hook</th></tr></thead>
+<tbody>
+<tr><td><strong>Claude Code</strong></td><td><a href="https://code.claude.com/docs/en/agents">Subagent、agent teams</a>：幫手分頭做</td><td><a href="https://code.claude.com/docs/en/workflows">Dynamic workflows</a>：把分工寫成能重跑的程式</td><td><a href="https://code.claude.com/docs/en/plugins">Plugin</a>、<a href="https://code.claude.com/docs/en/hooks">Hook</a></td></tr>
+<tr><td><strong>Codex</strong></td><td><a href="https://developers.openai.com/codex/subagents">Subagent</a>：幫手分頭做</td><td><a href="https://learn.chatgpt.com/docs/features/skydive">Skydive</a>：看著你的桌面，替你操作電腦</td><td><a href="https://developers.openai.com/codex/plugins">Plugin</a>、<a href="https://developers.openai.com/codex/hooks">Hook</a></td></tr>
+<tr><td><strong>Antigravity</strong></td><td><a href="https://antigravity.google/docs/swarm/"><code>/swarm</code></a>：幫手共用一塊留言板</td><td><a href="https://antigravity.google/docs/browser/">內建瀏覽器</a>：助手可以自己開網頁</td><td><a href="https://antigravity.google/docs/plugins/">Plugin</a>、<a href="https://antigravity.google/docs/hooks/">Hook</a></td></tr>
+<tr><td><strong>Grok Build（原 Cursor）</strong></td><td><a href="https://docs.grok.com/build/agents-window/help/ai-features/multi-agent"><code>/multitask</code></a>：幾個幫手同時做</td><td><a href="https://docs.grok.com/build/agents-window/cloud-agent">Cloud Agent</a>：關掉自己的電腦，它也能繼續做</td><td><a href="https://docs.grok.com/build/agents-window/plugins">Plugin</a>、<a href="https://docs.grok.com/build/agents-window/hooks">Hook</a></td></tr>
+<tr><td><strong>GitHub Copilot</strong></td><td><a href="https://docs.github.com/en/copilot/concepts/agents/copilot-cli/fleet"><code>/fleet</code></a>：把工作拆給幾個幫手</td><td><a href="https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent">Cloud agent</a>：把 issue 交給它，做好開 PR 等你看</td><td><a href="https://docs.github.com/en/copilot/concepts/customizations/plugins">Plugin</a>、<a href="https://docs.github.com/en/copilot/reference/hooks-reference">Hook</a></td></tr>
+</tbody>
+</table>
+</div>
+
+- **先派一個幫手，不夠再加。** 幫手越多，額度用得越快。Antigravity 官方建議 `/swarm` 先用兩三個。
+- **有些還沒定案。** `/swarm` 是預覽版，agent teams 還在實驗，做法可能會改。
+- **Skydive 看得到整個桌面。** 建議先關掉私人視窗。它要送出訊息時，請在旁邊看著。能不能用，要看方案和地區。
+
+<small>各家功能查核 · 2026-12-22 UTC · 只看到官方頁面的搜尋摘要，沒有實測</small>
+
+### 以 Claude Code 為例，看每個零件
 
 用別家助手？名稱可能不同，先看[你用的那一家的文件](../tracks/cli/A1-cli-intro.md)。
 
@@ -604,19 +631,25 @@ maxTurns: 10
 
 #### 選讀：讓 AI 幫忙審查修改
 
-**Agent 輔助審查（Agent-assisted review）**：讓另一位 AI 幫手讀這次的修改，指出可能的問題和位置。像同學幫忙看作業。先用自己的小範例驗證建議，再由人決定採不採用。
+**Agent 輔助審查（Agent-assisted review）**：讓另一位 AI 幫手讀這次的修改，指出可能的問題和位置。像同學幫忙看作業。先用自己的小範例驗證建議，再由人決定採不採用。上表五家裡，有四家能這樣做。
 
-Anthropic 的 [Code Review](https://code.claude.com/docs/en/code-review) 可讀 GitHub PR 的差異和相關程式，留下意見。[REVIEW.md](https://code.claude.com/docs/en/code-review-customize) 可以寫清楚要檢查什麼。測試仍由 CI 或人執行。
+<details markdown="1">
+<summary>四家怎麼開始？</summary>
 
-[Claude Ship](https://claude.com/resources/articles/introducing-claude-ship) 把審查、修正和核准串在一起。
+把修改開成 GitHub PR 後，這幾家都能讀差異、留下意見：
 
-- **Code Review** 已正式推出，負責找問題並留下證據。
-- **PR Steward（Beta）** 處理 CI 失敗、合併衝突或審查意見，可能推送修正。
-- **Claude Approvals（Beta）** 依團隊政策核准或轉交人。能否合併由儲存庫規則與權限決定。
+- [Claude Code Review](https://code.claude.com/docs/en/code-review)。要檢查什麼，可以寫在 [REVIEW.md](https://code.claude.com/docs/en/code-review-customize)。
+- [Codex](https://learn.chatgpt.com/docs/third-party/github)。在 PR 留言 `@codex review` 就會開始。
+- [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/copilot-code-review)。在 Reviewers 選 Copilot。
+- [Grok Build 的 Bugbot](https://docs.grok.com/build/agents-window/bugbot)。
 
-第一次先讓審查者唯讀，提出一個可驗證的問題，再由你檢查。正式服務需 GitHub 和適用的 Claude 方案，使用費見官方文件。
+測試仍由 CI 或人執行。第一次先讓審查者唯讀，提出一個可驗證的問題，再由你檢查。各家的方案和費用不同，先看官方文件。
 
-<small>2026-12-03 UTC</small>
+[Claude Ship](https://claude.com/resources/articles/introducing-claude-ship) 還能接著修正和核准。**PR Steward（Beta）** 可能推送修正，**Claude Approvals（Beta）** 依團隊政策核准或轉交人。能否合併由儲存庫規則與權限決定。
+
+<small>Claude Ship 查核 · 2026-12-03 UTC · 其他查核 · 2026-12-22 UTC</small>
+
+</details>
 
 ### 5.7 — Agent loop 解剖
 
