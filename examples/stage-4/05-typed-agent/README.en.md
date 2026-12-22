@@ -5,10 +5,11 @@
 # Exercise 5: Type-Safe Agent (Pydantic AI structured output)
 
 Pairs with [C3 — Workflow Graphs & Agent Frameworks](../../../stages/04-agent-frameworks.en.md) Exercise 5.
-> 🎓 **How to use this**: First run the provided `starter.py` (`python starter.py`), then change exactly one small thing and run the existing test again: `python test.py`. If the test fails, undo or fix that one change and try again. You do not need to rename the file or rewrite the whole solution. See [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md) for the full method.
+> 🎓 **How to use this**: First run the provided `starter.py` (`python starter.py`), then change exactly one small thing and run the existing test again: `python test.py`. If the test fails, undo or fix that one change and try again. You do not need to rename the file or rewrite the whole solution. See [`docs/HOW_TO_USE.en.md`](../../../docs/HOW_TO_USE.en.md) for the full method.
 
-> 📚 **Want the chapter-length version?** The starter in this folder is an illustrative build focused on the core pattern plus two SDK paths — it is not in-depth teaching material. Recommended for depth:
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ the most complete Chinese-language course out there — chapter by chapter, plus 16 production capabilities. **This exercise maps to hello-agents' structured output / type-safe chapter**
+> 📚 **Want to go deeper?** This folder shows only the main idea. For full chapters, continue with:
+>
+> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) — a chapter-by-chapter course in Chinese. **This exercise maps to hello-agents' structured output / type-safe chapter**
 > - [Pydantic AI official docs](https://ai.pydantic.dev/) + [Instructor library](https://github.com/567-labs/instructor) (another route to typed output)
 > - Full references in [C3 Curated Projects](../../../stages/04-agent-frameworks.en.md#-curated-projects)
 
@@ -32,11 +33,12 @@ Pydantic AI puts **schema validation**—rules about data shape—into the progr
 
 ### Path A (default, free, local)
 
+Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
+
 ```powershell
-py -3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ollama pull qwen2.5:3b
-ollama serve
 .\.venv\Scripts\python.exe starter.py
 ```
 
@@ -55,10 +57,15 @@ Pinned default: `claude-haiku-4-5-20251001`. A request with 2,000 input + 1,000 
 <summary>macOS/Linux commands and verification information</summary>
 
 ```bash
-python3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 ./.venv/bin/python -m pip install -r requirements.txt
-export ANTHROPIC_API_KEY="sk-ant-..."
 ./.venv/bin/python test.py
+ollama pull qwen2.5:3b
+./.venv/bin/python starter.py
+
+# Only if you want to compare Claude
+export ANTHROPIC_API_KEY="sk-ant-..."
+./.venv/bin/python starter_anthropic.py
 ```
 
 Official sources: [Pydantic AI output](https://ai.pydantic.dev/output/) | [Pydantic AI testing](https://ai.pydantic.dev/testing/) | [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing)
@@ -81,7 +88,7 @@ Official sources: [Pydantic AI output](https://ai.pydantic.dev/output/) | [Pydan
 C1 Exercise 6: schema = JSON Schema in the prompt
     LLM sees it, but what it returns is up to the LLM (may violate)
 
-Stage 4 Exercise 5: schema = Pydantic model in code
+C3 Exercise 5: schema = Pydantic model in code
     LLM violates → framework auto-raises → retry / fix
     A successful output has passed runtime shape checks
     Factual truth still needs a separate check
@@ -155,6 +162,8 @@ When Pydantic AI sees a ValidationError, it appends the error message back into 
 $env:MODEL="claude-sonnet-5"; .\.venv\Scripts\python.exe starter_anthropic.py
 $env:MODEL="qwen2.5:7b"; .\.venv\Scripts\python.exe starter.py
 ```
+
+`MODEL` stays set in this terminal. To go back to the default, run `Remove-Item Env:MODEL` (`unset MODEL` on macOS or Linux).
 
 ## Extensions
 

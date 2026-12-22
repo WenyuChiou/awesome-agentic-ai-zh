@@ -6,9 +6,9 @@
 
 今晚想煮番茄炒蛋。家裡的蛋過期了嗎？巷口超市幾點關門？助手再聰明，也不會自己知道。
 
-可以把助手想成來家裡幫忙煮飯的人。他會做菜，但是要有鍋子、櫃子的鑰匙和你家的食譜，還要記得你不吃辣。這一章就在講這幾樣東西。
+可以把助手想成來家裡幫忙煮飯的人。他會做菜，但要有鍋子、櫃子的鑰匙和你家的食譜，還要記得你不吃辣。這一章就在講這幾樣東西。
 
-**不管你之後走哪條路線，都會用到這些觀念。**
+**三條路線都會用到這些觀念。**
 
 [先試第一題](#tool-or-ask)
 
@@ -21,7 +21,7 @@
 
 ## 🚪 進入條件
 
-- 看過 [Stage 1](01-llm-basics.md) 和 [Stage 2](02-prompt-engineering.md)，知道助手會猜錯，也會把要求說清楚。
+- 看過 [Stage 1](01-llm-basics.md) 和 [Stage 2](02-prompt-engineering.md)，知道助手會猜錯，自己也會把要求說清楚。
 - 用手機和平常的 AI 助手就能做，不用寫程式。
 - 大約 40 分鐘，免費版就夠，花費 $0。
 
@@ -33,7 +33,7 @@
 <table align="center">
 <thead><tr><th scope="col">先處理什麼</th><th scope="col">核心詞</th><th scope="col">想成煮飯</th><th scope="col">助手實際怎麼用</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">動手做</th><td><strong>工具（Tool）</strong></td><td>鍋子和爐子。沒有鍋子，只能用說的。</td><td>上網查超市今天幾點關門。沒有工具，它只能憑印象回答，可能早就過期。</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">動手做</th><td><strong>工具（Tool）</strong></td><td>鍋子和爐子。沒有鍋子，只能用說的。</td><td>上網查超市今天幾點關門。沒有工具，它只能憑印象回答，答案可能早就不準了。</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">打開你的東西</th><td><strong>連接器（App／Connector）</strong></td><td>一把櫃子的鑰匙。你給了，他才打得開。</td><td>連上你的雲端筆記，看裡面的購物清單。</td></tr>
@@ -41,7 +41,7 @@
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">記得你的事</th><td><strong>記憶（Memory）</strong></td><td>來過幾次，他就知道你不吃辣。</td><td>把你的習慣存下來，下次開新對話還會用到。</td></tr>
-<tr><td><strong>規則（Rules）</strong></td><td>貼在冰箱上的家規：進廚房先洗手。</td><td>每次都要守的事，寫進助手的自訂指示，不用每次提醒。</td></tr>
+<tr><td><strong>規則（Rules）</strong></td><td>貼在冰箱上的家規：進廚房先洗手。</td><td>每次都要守的事，寫進助手設定裡的「自訂指示」或「個人化」，不用每次提醒。</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">照步驟做</th><td><strong>技能（Skill）</strong></td><td>一張食譜。寫一次，下次照著做。</td><td>把「買菜前檢查」的步驟存起來，要用時再拿出來。</td></tr>
@@ -58,13 +58,13 @@
 </table>
 </div>
 
-**記憶、規則和 Skill 差在哪？** 記憶是你的事，例如你不吃辣。規則是每次都要守的事，例如份量一律用公克。Skill 是一件事怎麼做，例如買菜前要檢查什麼。
+**記憶、規則和 Skill 差在哪？** 記憶是關於你的事。規則是每次都要守的事。Skill 是做一件事的步驟。下一張表各有一個例子。
 
-**連接器和 MCP 差在哪？** 連接器是你按「連接」時看到的那個服務。MCP 是背後的接頭規格。只用現成助手的話，會選連接器、會管權限就夠了。要改程式或自己做助手，才需要動手設定 MCP。
+**連接器和 MCP 差在哪？** 連接器是你按「連接」時看到的那個服務。MCP 是很多連接器背後共用的接頭規格。只用現成的助手，會選連接器、會管權限就夠了。要改程式或自己做助手，才要動手設定 MCP。
 
 ## 🗺️ 什麼時候用哪一個？
 
-遇到事情，建議從最上面往下看，能簡單就先簡單。
+建議從最上面往下看，能簡單就先簡單。
 
 <div class="reader-table-picker" align="center" markdown="1">
 
@@ -83,9 +83,11 @@
 
 ## 📚 必修閱讀
 
-1. [Claude 說明中心 — What are skills?](https://support.claude.com/en/articles/12512176-what-are-skills)　做練習 3 前，看 Skill 裡面放了什麼。
-2. [Claude 說明中心 — Chat search and memory](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context)　做練習 2 前，看記憶怎麼查看、修改和刪除。
-3. [MCP 官方介紹](https://modelcontextprotocol.io/docs/getting-started/intro)　看懂「共用接頭」的比喻就好。設定等走到路線 B 或 C 再學。
+三份都是英文，前兩份講的是 Claude。不讀也做得完練習，想多了解再看。
+
+1. [What are skills?](https://support.claude.com/en/articles/12512176)　看 Skill 裡面放了什麼。
+2. [Chat search and memory](https://support.claude.com/en/articles/11817273)　看記憶怎麼查看、修改和刪除。
+3. [MCP 官方介紹](https://modelcontextprotocol.io/docs/getting-started/intro)　看懂「共用接頭」的比喻就好。
 
 ## 🛠 動手練習
 
@@ -132,14 +134,13 @@
 
 ```text
 請記住：我不吃辣。
-以後幫我選菜，
-每道菜寫一句理由。
 ```
 
 **② 開新對話，只貼菜單。** 不要再說一次你不吃辣。
 
 ```text
-幫我選兩道菜。
+幫我選兩道菜，
+每道寫一句理由。
 1. 麻婆豆腐（辣）
 2. 番茄炒蛋
 3. 宮保雞丁（辣）
@@ -147,11 +148,11 @@
 5. 酸辣湯（辣）
 ```
 
-它應該選番茄炒蛋和炒高麗菜，也各寫了一句理由。
+它應該選番茄炒蛋和炒高麗菜，各寫一句理由。
+
+**它選了辣的菜？** 多半是這個助手沒有記憶功能，或這次沒存到。可以把第一段存在手機筆記，每次和菜單一起貼上。
 
 **③ 請它忘掉。** 說「忘掉我不吃辣」，再開新對話問「你記得我不吃什麼嗎？」。能打開記憶清單的話，建議也去看一眼。
-
-**沒有記憶功能？** 把第一段存在手機筆記，每次和菜單一起貼上，效果一樣。
 
 **哪些事適合請它記住？**
 
@@ -204,9 +205,9 @@ description: >-
 只列清單，不要下單。
 ```
 
-有些助手能在對話裡幫你存，有些要上傳檔案，也有些還沒開放。沒有這個功能，建議把步驟卡存在手機筆記，要用時再貼。
+`>-` 只是讓說明可以換行寫。有些助手能在對話裡幫你存，有些要上傳檔案。還沒有這個功能的話，可以把步驟卡存在手機筆記，要用時再貼。
 
-換一道菜還對嗎？哪裡不對，怎麼改？走路線 A 的 [A3](../branches/for-everyday-users.md#make-a-skill)，會自己做一張，再多試幾次。
+想再試？換一道菜再貼一次，看清單還對不對。走路線 A 的 [A3](../branches/for-everyday-users.md#make-a-skill)，會自己做一張，再多試幾次。
 
 **用別人分享的 Skill 前，建議先打開看過。** 就像陌生人給的食譜，裡面寫什麼，助手都可能照做。
 
@@ -216,8 +217,8 @@ description: >-
 <table align="center">
 <thead><tr><th scope="col">分類</th><th scope="col">專案／文件</th><th scope="col">評分</th><th scope="col">用途</th><th scope="col">限制</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">技能</th><td><div data-field="entry"><strong><a href="https://agentskills.io/">Agent Skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">查 <code>SKILL.md</code> 要寫什麼，同一張卡怎麼給不同助手用</div></td><td><div data-field="limits">格式相同，各家放檔案的位置不一樣</div></td></tr>
-<tr><td><div data-field="entry"><strong><a href="https://github.com/anthropics/skills">Anthropic Skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">打開現成的 Skill，看別人怎麼寫步驟</div></td><td><div data-field="limits">每個 Skill 的授權不同，使用前先看資料夾裡的說明</div></td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">技能</th><td><div data-field="entry"><strong><a href="https://agentskills.io/">Agent Skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">查 <code>SKILL.md</code> 要寫什麼，同一張卡怎麼給不同助手用</div></td><td><div data-field="limits">格式相同，各家放檔案的位置不一樣</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://github.com/anthropics/skills">Anthropic Skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">打開現成的 Skill，看別人怎麼寫步驟</div></td><td><div data-field="limits">每個 Skill 的授權不同，使用前先看資料夾裡的說明</div></td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" width="80">連接</th><td><div data-field="entry"><strong><a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities">Claude 連接器說明</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">看連接器能讀什麼、能改什麼，怎麼解除</div></td><td><div data-field="limits">只講 Claude。其他助手的按鈕和權限名稱會不同</div></td></tr>
@@ -238,10 +239,10 @@ description: >-
 <a id="next-steps"></a>
 ## 接下來走哪一條？
 
-觀念都一樣，只是動手的地方不同。每條路線最後，都會串成一套工作流程。
+觀念都一樣，只是動手的地方不同。
 
-- **[A · 讓助手處理小事](../branches/for-everyday-users.md)**　選連接器、管好權限，把常做的事存成 Skill。最後串出「約一次聚餐」。
-- **[B · 請助手改檔案、寫程式](../tracks/cli/A1-cli-intro.md)**　替 Coding agent 設定 MCP，寫 `SKILL.md` 分給同事。最後串出「改檔、檢查、交給同事看」。
-- **[C · 自己寫一套工作流程](03-tool-use-and-hello-agent.md)**　用程式做工具，再接 MCP。最後自己決定每一步何時跑、何時停。
+- **[路線 A · 直接用 AI Agent](../branches/for-everyday-users.md)**　用手機就能做，約 2 週。選連接器、管好權限，把常做的事存成 Skill。最後串出「約一次聚餐」。
+- **[路線 B · 用 Coding agent 開發](../tracks/cli/A1-cli-intro.md)**　要用電腦，不用先會寫程式，約 8–10 週。請助手改檔、跑測試、接工具。最後把一個需求做到可以合併。
+- **[路線 C · 自己建一套 Agentic Workflow](03-tool-use-and-hello-agent.md)**　要用電腦，也要寫 Python，約 16–22 週。自己決定每一步何時跑、何時停。第一次寫程式，建議先看[開發前準備](../resources/first-python.md#developer-tools)。
 
-還沒想好的話，建議先走 A。不用安裝，做完也比較清楚自己想要什麼。
+週數以每週 5–8 小時計算，包含前面四章。還沒想好的話，建議先走 A，不用安裝任何東西。

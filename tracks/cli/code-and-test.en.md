@@ -18,7 +18,7 @@ At this stop, you ask an assistant to fix it. **You don’t need to know how to 
 ## 🚪 Entry Conditions
 
 - You finished [B1](A1-cli-intro.en.md), and the `shopping-list` folder is on your desktop.
-- Python and Git are installed on your computer. Not yet? See [Run Python for the first time](../../resources/first-python.en.md#developer-tools).
+- Python and Git are installed on your computer. Not yet? See [Run Python for the first time](../../resources/first-python.en.md#first-local-exercise).
 
 <details markdown="1">
 <summary>How long does it take? Does it cost anything?</summary>
@@ -46,13 +46,15 @@ About 40 minutes. The tests and Git run on your own computer for free. Exercises
 
 ## 📚 Required Reading
 
-1. [How Git keeps versions](../../resources/github-guide.en.md). First understand save points and diffs.
-2. [Claude Code: let the assistant check its own work](https://code.claude.com/docs/en/best-practices). See why it helps to give it tests. The same idea works with other assistants.
-3. [Python: unittest](https://docs.python.org/3/library/unittest.html). Just look at the example at the start to see what the questions look like.
+1. [How Git keeps versions](../../resources/github-guide.en.md#share-changes). First understand save points and diffs.
+2. [Claude Code: let the assistant check its own work](https://code.claude.com/docs/en/best-practices). See why it helps to give any assistant tests.
+3. [Python: unittest](https://docs.python.org/3/library/unittest.html). Just look at the first example.
 
 ## 🛠 Hands-on Exercises
 
-Run all the commands in the `shopping-list` folder. If you use an editor, open its “Terminal” tab. If your computer only has `python3`, use it in place of `python`.
+Run all the commands in the `shopping-list` folder. If you use an editor, open its “Terminal” tab. If not, open PowerShell on Windows or Terminal on macOS. Type `cd` and a space, drag the folder in, and press Enter.
+
+Run `pwd` first. It should end in `shopping-list`. If your computer only has `python3`, use it in place of `python`.
 
 <a id="save-point"></a>
 ### Exercise 1: Save first, then edit
@@ -112,10 +114,12 @@ Don't edit files yet.
 
 It should say: **the program looks only at how many there are, not at the expiry date.** If it wants to change the tests, don’t agree yet. The exam is right. The program is wrong.
 
+**Does it say it can’t run commands in read-only mode?** Paste the red-light message from Exercise 2 and ask again.
+
 <a id="fix-it"></a>
 ### Exercise 4: Let it fix the program
 
-[Switch back to a mode that can edit files](A1-cli-intro.en.md#cli-1), and paste this in the **same chat**.
+[Switch back to a mode that can edit files](A1-cli-intro.en.md#switch-mode), and paste this in the **same chat**. If switching starts a new chat, copy its last answer first and paste that in too.
 
 ```text
 Go ahead with that fix.
@@ -131,7 +135,7 @@ python -m unittest
 
 When it wants to run a command, check that it is `python -m unittest` before you approve.
 
-**Still red?** Paste the error message back and ask it to fix it again. **A good limit is three tries.** If all three fail, stop. Go back to the save point with the line below, then start over and ask in a different way.
+**Still red?** Paste the error message back and ask it to fix it again. **A good limit is three tries.** If all three fail, stop. Go back to the save point with the line below, then ask in a different way.
 
 ```bash
 git restore shopping.py
@@ -142,7 +146,7 @@ This line throws away any changes in `shopping.py` that you haven’t committed.
 <a id="check-it"></a>
 ### Exercise 5: Check four things yourself
 
-“The tests passed” from the assistant isn’t enough. It’s worth taking a look yourself.
+“The tests passed” from the assistant isn’t enough. Look for yourself.
 
 **① Is the light really green?** Run `python -m unittest` yourself. The last line should be `OK`.
 
@@ -160,7 +164,7 @@ It should list only `shopping.py`. If `test_shopping.py` is there too, the assis
 git diff
 ```
 
-It’s fine if you can’t read the code. Ask the assistant to explain it line by line in plain words. Then see whether any of the new lines mention “egg” directly.
+Can’t read the code? Ask the assistant to explain it line by line in plain words. Then see whether any new line mentions “egg.”
 
 **④ Is the list correct?** Run `python shopping.py`. You should see `Buy: egg x 3`.
 
@@ -174,7 +178,7 @@ git commit -m "Rebuy expired food"
 <a id="try-another"></a>
 ### Exercise 6: Try another food, then undo it
 
-A green light only means the questions on the exam were answered correctly. Try one that wasn’t on it.
+A green light covers only the questions on the exam. Try one that wasn’t on it.
 
 Open `shopping.py`, change the tomato’s expiry date to `2026-10-01`, save the file and run it again.
 
@@ -183,9 +187,9 @@ Buy: tomato x 2
 Buy: egg x 3
 ```
 
-**Only eggs?** The fix may work for “egg” and nothing else. Undo your date change with `git restore shopping.py`, then go back to [Exercise 4](#fix-it).
+**Only eggs?** The fix may work for “egg” and nothing else. Undo your date change with `git restore shopping.py`. Ask for a fix that works for any expired food, not just “egg.” Then repeat Exercise 5.
 
-When you’re done, undo the change with `git restore shopping.py`. Run the program again, and only `Buy: egg x 3` is left. You went back to the “fixed” save point, so your earlier work is still there.
+When you’re done, undo the change with `git restore shopping.py`. Run the program again, and only `Buy: egg x 3` is left. Your fix is still there.
 
 <details markdown="1">
 <summary>Optional | Add a question first, then change the program</summary>
@@ -196,14 +200,16 @@ Ask the assistant to **add a fifth question first**, saying that green onions sh
 
 Writing the question before you change the program is called **test-driven development (TDD)**.
 
+When you’re done, run `git restore shopping.py test_shopping.py`. The next stations all start from four questions.
+
 </details>
 
 ### Stuck? See which kind of problem it is
 
 - **It says `Ran 0 tests`.** You may not be in the `shopping-list` folder.
-- **`python` isn’t found.** Use `python3` instead. If that doesn’t work either, go back and check the installation.
+- **`python` isn’t found.** Use `python3`, or try `py` on Windows. If neither works, check the installation.
 - **`git` isn’t found.** After you install it, close the terminal and open it again.
-- **The light is green from the start.** The files may already have been changed. Unzip a fresh copy from the zip file.
+- **The light is green from the start.** The files may already have been changed. Unzip a fresh copy.
 
 ## 🎯 Curated Projects
 
@@ -213,10 +219,10 @@ Writing the question before you change the program is called **test-driven devel
 <tr><th scope="col">Category</th><th scope="col">Project</th><th scope="col">Rating</th><th scope="col">Best for</th><th scope="col">Watch first</th></tr>
 </thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Practice Git</th><td><a href="https://github.com/pcottle/learnGitBranching">learnGitBranching</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>You want to see save points in animations</td><td>Start with the first two levels</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Practice Git</th><td><a href="https://github.com/pcottle/learnGitBranching">learnGitBranching</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>You want to see save points in animations</td><td>MIT license. Start with the first two levels</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Write tests</th><td><a href="https://github.com/pytest-dev/pytest">pytest</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>You want to write more questions yourself</td><td>Needs a separate install. You don’t need it at this stop</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Write tests</th><td><a href="https://github.com/pytest-dev/pytest">pytest</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>You want to write more questions yourself</td><td>MIT license. Needs a separate install</td></tr>
 </tbody>
 </table>
 </div>

@@ -32,6 +32,8 @@
 
 </div>
 
+想看大公司自己怎麼做？[Agent 審查和規則檔的公開報告](../stages/review-and-trim.md#reports)整理了 Anthropic、OpenAI、LangChain 的做法和數字。
+
 ### Hugging Face 免費單元
 
 教材可以免費閱讀。動手做之前，先看要不要註冊帳號、申請金鑰或支付雲端費用。
@@ -72,7 +74,7 @@
   <thead><tr><th scope="col">分類</th><th scope="col">課程</th><th scope="col">評分</th><th scope="col">用途</th><th scope="col">限制</th></tr></thead>
   <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="144">免費打底</th><td><div data-field="entry"><strong><a href="https://huggingface.co/learn/agents-course">Hugging Face — AI Agents Course</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>語言與費用：</strong> 英文為主；免費</div><div data-field="outcome"><strong>學習或實作：</strong> 認識 Agent Loop，實作 smolagents、LlamaIndex、LangGraph、Agentic RAG 與 Eval。</div></td><td><div data-field="limits"><strong>證書／限制：</strong> Unit 1 測驗達 80% 可取得基礎完成證書；完整路徑另含作業與最終挑戰。</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://github.com/microsoft/ai-agents-for-beginners">Microsoft — AI Agents for Beginners</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>語言與費用：</strong> 多語；免費開源</div><div data-field="outcome"><strong>學習或實作：</strong> 用文字、影片與 Python／.NET 範例做工具、記憶、規劃、RAG、Multi-Agent 與部署。</div></td><td><div data-field="limits"><strong>證書／限制：</strong> 沒有完成證書；現行範例偏 Microsoft Agent Framework 與 Foundry。</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://github.com/microsoft/ai-agents-for-beginners">Microsoft — AI Agents for Beginners</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>語言與費用：</strong> 多語；免費開源</div><div data-field="outcome"><strong>學習或實作：</strong> 用文字、影片與 Python／.NET 範例做工具、記憶、規劃、RAG、Multi-Agent 與部署。</div></td><td><div data-field="limits"><strong>證書／限制：</strong> 沒有完成證書；現行範例偏 Microsoft Agent Framework 與 Foundry。</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://github.com/datawhalechina/hello-agents">Datawhale — Hello-Agents</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>語言與費用：</strong> 簡體中文；免費閱讀，教材採 CC BY-NC-SA 4.0</div><div data-field="outcome"><strong>學習或實作：</strong> 從 Agent 原理與經典 pattern，一路做到 RAG、記憶、Multi-Agent、MCP 與完整專案。</div></td><td><div data-field="limits"><strong>證書／限制：</strong> 沒有完成證書；章節很多，請按自己的問題選讀，不必一次讀完。</div></td></tr>
   </tbody>
   <tbody>

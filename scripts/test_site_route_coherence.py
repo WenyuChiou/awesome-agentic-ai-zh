@@ -322,7 +322,8 @@ def test_tracks_b_and_c_meet_on_the_shared_page_then_split(
         "03-tool-use-and-hello-agent": ("06-memory-rag",),
         "06-memory-rag": ("04-agent-frameworks",),
         "04-agent-frameworks": ("harness-and-loop",),
-        "harness-and-loop": ("../tracks/cli/A3-cli-production", "07-multi-agent-production"),
+        "harness-and-loop": ("review-and-trim",),
+        "review-and-trim": ("../tracks/cli/A3-cli-production", "07-multi-agent-production"),
     }
     for stem, targets in next_stops.items():
         for target in targets:
@@ -412,8 +413,10 @@ def test_roadmap_states_the_exact_canonical_routes(
     reminder = f"(branches/for-everyday-users{suffix}.md#reminder-practice)"
     app_check = f"(CAPSTONE{suffix}.md#track-a-project)"
     tool_check = f"(CAPSTONE{suffix}.md#track-b-project)"
-    assert text.index(reminder) < text.index(app_check) < text.index(str(config["foundation_route"]))
-    assert tool_check in text
+    # Everyone starts with the shared stages, then each track leads to its own project.
+    assert text.index(str(config["foundation_route"])) < text.index(reminder) < text.index(app_check)
+    assert text.index(app_check) < text.index(tool_check)
+    assert str(config["track_a_route"]) in text
 
 
 @pytest.mark.parametrize("locale,config", LOCALES.items())
@@ -481,7 +484,7 @@ def test_stage_design_matches_current_stage0_and_stage5_shapes() -> None:
 
     assert "認識 AI 代理人" in text
     assert "resources/first-python.md" in text and "resources/github-guide.md" in text
-    for page in ("tools-and-skills", "code-and-test", "harness-and-loop"):
+    for page in ("tools-and-skills", "code-and-test", "harness-and-loop", "review-and-trim"):
         assert page in text, page
     # The five notice exercises became three on connecting a tool.
     assert "五題累加練習、5.1–5.8" not in text and "5.1–5.8" in text
@@ -533,7 +536,8 @@ def test_stage3_stage4_titles_match_across_reader_entry_points(
     assert any(foundation3_topic in title for title in _rendered_link_titles(index))
     assert str(config["stage3_short"]) in _rendered_link_titles(readme)
     assert str(config["stage4_short"]) in _rendered_link_titles(readme)
-    assert any(stage3_topic in title for title in _rendered_link_titles(index))
+    # The home page uses the same short station names as the README.
+    assert any(str(config["stage3_short"]) in title for title in _rendered_link_titles(index))
     assert any(str(config["stage4_short"]) in title for title in _rendered_link_titles(index))
     assert f"[{foundation3_title}](tools-and-skills{suffix}.md)" in stage2
     assert stage3_topic in examples_index
@@ -572,12 +576,12 @@ def test_stage7_umbrella_title_matches_all_direct_reader_routes(
     readme = read(locale_path("README", suffix))
     index = read(locale_path("index", suffix))
     progress = read(locale_path("PROGRESS", suffix))
-    shared = read(locale_path("stages/harness-and-loop", suffix))
+    shared = read(locale_path("stages/review-and-trim", suffix))
     examples_index = read(locale_path("examples/README", suffix))
 
     assert stage7.startswith(f"# {stage7_title}\n")
     assert stage7_short in _rendered_link_titles(readme)
-    assert any(umbrella in title for title in _rendered_link_titles(index))
+    assert any(stage7_short in title for title in _rendered_link_titles(index))
     assert f"**{stage7_title}**" in progress
     assert f"[C4 {stage7_short}](07-multi-agent-production{suffix}.md)" in shared
     assert umbrella in examples_index
@@ -703,7 +707,7 @@ ENTRY_ROUTE = {
         "time": "**要花多久？**",
         "estimate": "**路線 A 約 2 週、B 約 8–10 週、C 約 16–22 週**",
         "heading": "## 各章會做什麼？",
-        "shared": "共用",
+        "shared": "B、C 共用",
         "optional": "選修",
         "banner": "banner.png",
     },
@@ -712,7 +716,7 @@ ENTRY_ROUTE = {
         "time": "**How long?**",
         "estimate": "**Track A takes about 2 weeks, B 8–10 and C 16–22**",
         "heading": "## What will you do in each chapter?",
-        "shared": "Shared",
+        "shared": "Shared by B and C",
         "optional": "Optional",
         "banner": "banner.en.png",
     },
@@ -721,7 +725,7 @@ ENTRY_ROUTE = {
         "time": "**要花多久？**",
         "estimate": "**路线 A 约 2 周、B 约 8–10 周、C 约 16–22 周**",
         "heading": "## 各章会做什么？",
-        "shared": "共用",
+        "shared": "B、C 共用",
         "optional": "选修",
         "banner": "banner.zh-Hans.png",
     },
@@ -837,7 +841,7 @@ def test_exercise_callouts_teach_run_change_one_thing_and_retest(
     for page in pages:
         text = read(page)
         callout = next(line for line in text.splitlines() if line.startswith("> 🎓"))
-        assert "docs/HOW_TO_USE.md" in callout, page
+        assert f"docs/HOW_TO_USE{suffix}.md" in callout, page
         for marker in required:
             assert marker in callout, (page, marker)
         for marker in forbidden:
@@ -875,11 +879,13 @@ def test_landing_page_shows_every_stop_in_track_order(
             ("tracks/cli/code-and-test", "B2"),
             ("tracks/cli/A2-cli-workflow", "B3"),
             ("stages/05-claude-code-ecosystem", "B4"),
+            ("stages/harness-and-loop", config["shared"]),
+            ("stages/review-and-trim", config["shared"]),
+            ("tracks/cli/A3-cli-production", "B5"),
             ("stages/03-tool-use-and-hello-agent", "C1"),
             ("stages/06-memory-rag", "C2"),
             ("stages/04-agent-frameworks", "C3"),
             ("stages/harness-and-loop", config["shared"]),
-            ("tracks/cli/A3-cli-production", "B5"),
             ("stages/07-multi-agent-production", "C4"),
             ("stages/07.5-advanced-agentic-concepts", config["optional"]),
             ("stages/08-agent-interfaces", config["optional"]),
@@ -924,6 +930,22 @@ def test_banner_regeneration_contract_avoids_mutable_metrics() -> None:
         assert marker in section
     for forbidden in ("週數", "月份", "每週時數", "價格", "版本", "年份", "stars"):
         assert forbidden in section
+
+
+@pytest.mark.parametrize("suffix", ["", ".en", ".zh-Hans"])
+def test_every_how_to_use_jump_link_has_a_heading(suffix: str) -> None:
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("hooks", ROOT / "scripts/mkdocs_hooks.py")
+    hooks = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(hooks)
+    text = read(ROOT / f"docs/HOW_TO_USE{suffix}.md")
+    slugs = [
+        re.sub(r"[^\w -]", "", heading.lower()).strip().replace(" ", "-")
+        for heading in re.findall(r"^## (.+)$", text, re.M)
+    ]
+    assert len(slugs) == 6
+    assert set(hooks._GUIDE_FRAGMENTS[suffix.lstrip(".") or "zh-TW"]) <= set(slugs)
 
 
 def test_how_to_use_teaches_run_change_one_thing_and_retest() -> None:

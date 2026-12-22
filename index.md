@@ -24,10 +24,12 @@ hide:
 
 [<span class="aaz-glyph aaz-glyph--setup" aria-hidden="true"></span><span class="aaz-choice"><strong>A · 直接用 AI Agent</strong> <span class="aaz-choice-task">把一則訊息變成提醒，免寫程式。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](branches/for-everyday-users.md#reminder-practice){ .aaz-primary }
 [<span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · 開發或寫程式</strong> <span class="aaz-choice-task">請 Coding agent 改一行，再還原。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](tracks/cli/A1-cli-intro.md){ .aaz-coding }
-[<span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>C · 自己建一套 Agentic Workflow</strong> <span class="aaz-choice-task">從 C1 開始，教它使用工具。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](stages/03-tool-use-and-hello-agent.md){ .aaz-build }
+[<span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>C · 自己建一套 Agentic Workflow</strong> <span class="aaz-choice-task">從&nbsp;C1&nbsp;開始，寫程式教它查氣溫。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](stages/03-tool-use-and-hello-agent.md){ .aaz-build }
+
+每週學 5–8 小時：A 約 2 週、B 約 8–10 週、C 約 16–22 週。
 
 [看課程地圖](#course-map)
-[排學習計畫](resources/study-plan.md)
+[請 AI 陪你練](resources/study-plan.md)
 
 </div>
 </div>
@@ -45,7 +47,7 @@ Stage 0–3 是共用基礎。想直接用助手就選 A，想改檔案或寫程
 <ol class="aaz-map-stops" role="list">
 <li><a href="stages/00-foundations.md" target="_self"><span class="aaz-glyph aaz-glyph--setup" aria-hidden="true"></span><span><span class="aaz-map-number">0</span> 認識 AI 代理人</span></a></li>
 <li><a href="stages/01-llm-basics.md"><span class="aaz-glyph aaz-glyph--model" aria-hidden="true"></span><span><span class="aaz-map-number">1</span> 語言模型</span></a></li>
-<li><a href="stages/02-prompt-engineering.md"><span class="aaz-glyph aaz-glyph--prompt" aria-hidden="true"></span><span><span class="aaz-map-number">2</span> 提示設計</span></a></li>
+<li><a href="stages/02-prompt-engineering.md"><span class="aaz-glyph aaz-glyph--prompt" aria-hidden="true"></span><span><span class="aaz-map-number">2</span> 提示詞設計</span></a></li>
 <li><a href="stages/tools-and-skills.md"><span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span><span class="aaz-map-number">3</span> 工具與技能</span></a></li>
 </ol>
 
@@ -62,10 +64,10 @@ Stage 0–3 是共用基礎。想直接用助手就選 A，想改檔案或寫程
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
 <ol class="aaz-map-stops" role="list">
-<li><a href="branches/for-everyday-users.md#reminder-practice" aria-label="A1 · 交代事情"><span class="aaz-glyph aaz-glyph--prompt" aria-hidden="true"></span><span>交代事情</span></a></li>
-<li><a href="branches/for-everyday-users.md#agent-permissions" aria-label="A2 · 連接與權限"><span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span><span>連接權限</span></a></li>
-<li><a href="branches/for-everyday-users.md#make-a-skill" aria-label="A3 · 做成 Skill"><span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span><span>做成 Skill</span></a></li>
-<li><a href="branches/for-everyday-users.md#build-a-workflow" aria-label="A4 · 串成流程"><span class="aaz-glyph aaz-glyph--workflow" aria-hidden="true"></span><span>串成流程</span></a></li>
+<li><a href="branches/for-everyday-users.md#reminder-practice"><span class="aaz-glyph aaz-glyph--prompt" aria-hidden="true"></span><span><span class="aaz-map-number">A1</span> 交代事情</span></a></li>
+<li><a href="branches/for-everyday-users.md#agent-permissions"><span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span><span><span class="aaz-map-number">A2</span> 連接權限</span></a></li>
+<li><a href="branches/for-everyday-users.md#make-a-skill"><span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span><span><span class="aaz-map-number">A3</span> 做成 Skill</span></a></li>
+<li><a href="branches/for-everyday-users.md#build-a-workflow"><span class="aaz-glyph aaz-glyph--workflow" aria-hidden="true"></span><span><span class="aaz-map-number">A4</span> 串成流程</span></a></li>
 </ol>
 </div>
 <div class="aaz-map-lane aaz-map-lane-b">
@@ -75,13 +77,13 @@ Stage 0–3 是共用基礎。想直接用助手就選 A，想改檔案或寫程
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
 <ol class="aaz-map-stops" role="list">
-<li><a href="tracks/cli/A1-cli-intro.md" aria-label="B1 · 改一行，再還原"><span class="aaz-glyph aaz-glyph--knowledge-worker" aria-hidden="true"></span><span>B1</span></a></li>
-<li><a href="tracks/cli/code-and-test.md" aria-label="B2 · 改程式"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span>B2</span></a></li>
-<li><a href="tracks/cli/A2-cli-workflow.md" aria-label="B3 · 存規則"><span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span><span>B3</span></a></li>
-<li><a href="stages/05-claude-code-ecosystem.md" aria-label="B4 · 接工具"><span class="aaz-glyph aaz-glyph--integrate" aria-hidden="true"></span><span>B4</span></a></li>
-<li><a href="stages/harness-and-loop.md" aria-label="B、C 共用 · 邊界、Harness、Loop"><span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span><span>共用</span></a></li>
-<li><a href="tracks/cli/A3-cli-production.md" aria-label="B5 · 跑完整流程"><span class="aaz-glyph aaz-glyph--check" aria-hidden="true"></span><span>B5</span></a></li>
-<li><a href="stages/08-agent-interfaces.md" class="aaz-map-reading" aria-label="操作網頁 · 路線 B 選修"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span>選修</span></a></li>
+<li><a href="tracks/cli/A1-cli-intro.md"><span class="aaz-glyph aaz-glyph--knowledge-worker" aria-hidden="true"></span><span><span class="aaz-map-number">B1</span> 改一行，再還原</span></a></li>
+<li><a href="tracks/cli/code-and-test.md"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span><span class="aaz-map-number">B2</span> 改程式，跑測試</span></a></li>
+<li><a href="tracks/cli/A2-cli-workflow.md"><span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span><span><span class="aaz-map-number">B3</span> 存規則，做 Skill</span></a></li>
+<li><a href="stages/05-claude-code-ecosystem.md"><span class="aaz-glyph aaz-glyph--integrate" aria-hidden="true"></span><span><span class="aaz-map-number">B4</span> 接工具</span></a></li>
+<li><a href="stages/harness-and-loop.md"><span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span><span><span class="aaz-map-number">共用</span> B、C 都要</span></a></li>
+<li><a href="tracks/cli/A3-cli-production.md"><span class="aaz-glyph aaz-glyph--check" aria-hidden="true"></span><span><span class="aaz-map-number">B5</span> 從需求<wbr>跑到合併</span></a></li>
+<li><a href="stages/08-agent-interfaces.md" class="aaz-map-reading"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span><span class="aaz-map-number">選修</span> 操作網頁</span></a></li>
 </ol>
 </div>
 <div class="aaz-map-lane aaz-map-lane-c">
@@ -91,12 +93,12 @@ Stage 0–3 是共用基礎。想直接用助手就選 A，想改檔案或寫程
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
 <ol class="aaz-map-stops" role="list">
-<li><a href="stages/03-tool-use-and-hello-agent.md" aria-label="C1 · 工具與迴圈"><span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span>C1</span></a></li>
-<li><a href="stages/06-memory-rag.md" aria-label="C2 · 記憶與 RAG"><span class="aaz-glyph aaz-glyph--memory" aria-hidden="true"></span><span>C2</span></a></li>
-<li><a href="stages/04-agent-frameworks.md" aria-label="C3 · 排流程"><span class="aaz-glyph aaz-glyph--branches" aria-hidden="true"></span><span>C3</span></a></li>
-<li><a href="stages/harness-and-loop.md" aria-label="B、C 共用 · 邊界、Harness、Loop"><span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span><span>共用</span></a></li>
-<li><a href="stages/07-multi-agent-production.md" aria-label="C4 · 上線"><span class="aaz-glyph aaz-glyph--launch" aria-hidden="true"></span><span>C4</span></a></li>
-<li><a href="stages/08-agent-interfaces.md" class="aaz-map-reading" aria-label="操作網頁 · 路線 C 選修"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span>選修</span></a></li>
+<li><a href="stages/03-tool-use-and-hello-agent.md"><span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span><span class="aaz-map-number">C1</span> 工具<wbr>與迴圈</span></a></li>
+<li><a href="stages/06-memory-rag.md"><span class="aaz-glyph aaz-glyph--memory" aria-hidden="true"></span><span><span class="aaz-map-number">C2</span> 查資料、記偏好</span></a></li>
+<li><a href="stages/04-agent-frameworks.md"><span class="aaz-glyph aaz-glyph--branches" aria-hidden="true"></span><span><span class="aaz-map-number">C3</span> 排流程</span></a></li>
+<li><a href="stages/harness-and-loop.md"><span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span><span><span class="aaz-map-number">共用</span> B、C 都要</span></a></li>
+<li><a href="stages/07-multi-agent-production.md"><span class="aaz-glyph aaz-glyph--launch" aria-hidden="true"></span><span><span class="aaz-map-number">C4</span> 上線</span></a></li>
+<li><a href="stages/08-agent-interfaces.md" class="aaz-map-reading"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span><span class="aaz-map-number">選修</span> 操作網頁</span></a></li>
 </ol>
 </div>
 
@@ -126,7 +128,7 @@ Stage 0–3 是共用基礎。想直接用助手就選 A，想改檔案或寫程
 
 接著[看懂行事曆權限](branches/for-everyday-users.md#agent-permissions)，再[把約飯的步驟做成 Skill](branches/for-everyday-users.md#make-a-skill)。最後[串成一套流程](branches/for-everyday-users.md#build-a-workflow)，從讀訊息做到設提醒。
 
-[路線 A · 用助手整理報價](CAPSTONE.md#track-a-project)　做完提醒練習，就能開始。
+[路線 A · 用助手比價](CAPSTONE.md#track-a-project)　做完提醒練習，就能開始。
 
 </div>
 
@@ -134,7 +136,7 @@ Stage 0–3 是共用基礎。想直接用助手就選 A，想改檔案或寫程
 
 **想讓助手改檔案？** [到 B1 修好買菜清單的說明檔](tracks/cli/A1-cli-intro.md)，試著改一行再還原。桌面程式、編輯器或終端機都可以。
 
-[路線 B · 用助手整理報價](CAPSTONE.md#track-a-project)　先通過共用基礎、B1–B5 和 B、C 共用的自評。操作網頁是選修。
+[路線 B · 用助手比價](CAPSTONE.md#track-a-project)　先通過共用基礎、B1–B5 和 B、C 共用的自評。操作網頁是選修。
 
 </div>
 
@@ -166,7 +168,7 @@ Stage 0–3 是共用基礎。想直接用助手就選 A，想改檔案或寫程
 <ul role="list">
 <li><a href="branches/for-researcher.md#-這條路幫你做什麼">
     <span class="aaz-glyph aaz-glyph--researcher" aria-hidden="true"></span>
-    <span><strong>研究人員</strong> <span class="aaz-role-task">核對文獻回顧中的一句話</span></span>
+    <span><strong>研究人員</strong> <span class="aaz-role-task">核對文獻回顧裡的一個數字</span></span>
   </a></li>
 <li><a href="branches/for-developer.md#first-exercise">
     <span class="aaz-glyph aaz-glyph--developer" aria-hidden="true"></span>
@@ -235,13 +237,13 @@ Stage 0–3 是共用基礎。想直接用助手就選 A，想改檔案或寫程
   </a></li>
 <li><a href="tracks/cli/code-and-test.md" class="aaz-route-link">
     <span class="aaz-route-label">B2</span>
-    <span class="aaz-route-title">改程式</span>
+    <span class="aaz-route-title">改程式，跑測試</span>
     <span class="aaz-route-result">買菜清單漏了過期的蛋。請助手修好，用測試和 Git 自己驗收。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="tracks/cli/A2-cli-workflow.md" class="aaz-route-link">
     <span class="aaz-route-label">B3</span>
-    <span class="aaz-route-title">存規則</span>
+    <span class="aaz-route-title">存規則，做 Skill</span>
     <span class="aaz-route-result">把「改完跑測試」存起來，開新對話也不用重講。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
@@ -251,9 +253,27 @@ Stage 0–3 是共用基礎。想直接用助手就選 A，想改檔案或寫程
     <span class="aaz-route-result">接上家人的食譜，只開放讀取，再確認它讀不到旁邊的日記。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
+<li><a href="stages/harness-and-loop.md" class="aaz-route-link">
+    <span class="aaz-route-label">B、C 共用</span>
+    <span class="aaz-route-title">邊界、Harness 與 Loop</span>
+    <span class="aaz-route-result">分好哪些事要先問你，加一道檢查，再設好試幾次該停。</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
+<li><a href="stages/review-and-trim.md" class="aaz-route-link">
+    <span class="aaz-route-label">B、C 共用</span>
+    <span class="aaz-route-title">挑錯與精簡規則</span>
+    <span class="aaz-route-result">請另一個助手挑錯，把找到的錯寫成考題，再刪掉過時的規則。</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
+<li><a href="tracks/cli/A3-cli-production.md" class="aaz-route-link">
+    <span class="aaz-route-label">B5</span>
+    <span class="aaz-route-title">從需求跑到合併</span>
+    <span class="aaz-route-result">先看計畫，再讓助手改。GitHub 測過後，由你決定要不要合併。</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
 <li><a href="stages/03-tool-use-and-hello-agent.md" class="aaz-route-link">
     <span class="aaz-route-label">C1</span>
-    <span class="aaz-route-title">工具使用與第一個 Agent Loop</span>
+    <span class="aaz-route-title">工具與迴圈</span>
     <span class="aaz-route-result">檢查城市和單位，用固定的 26°C 練習核對工具回覆。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
@@ -270,26 +290,20 @@ Stage 0–3 是共用基礎。想直接用助手就選 A，想改檔案或寫程
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/harness-and-loop.md" class="aaz-route-link">
-    <span class="aaz-route-label">共用</span>
-    <span class="aaz-route-title">邊界、Harness 與 Loop（B、C 共用）</span>
-    <span class="aaz-route-result">分好哪些事要先問你，加一道檢查，再設好試幾次該停。</span>
-    <span class="aaz-route-arrow" aria-hidden="true">→</span>
-  </a></li>
-<li><a href="tracks/cli/A3-cli-production.md" class="aaz-route-link">
-    <span class="aaz-route-label">B5</span>
-    <span class="aaz-route-title">跑完整流程</span>
-    <span class="aaz-route-result">先看計畫，再讓助手改。GitHub 測過後，由你決定要不要合併。</span>
+    <span class="aaz-route-label">B、C 共用</span>
+    <span class="aaz-route-title">邊界、Harness 與 Loop</span>
+    <span class="aaz-route-result">做完 C3，先設好邊界、檢查和停止條件，再請另一個助手挑錯。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/07-multi-agent-production.md" class="aaz-route-link">
     <span class="aaz-route-label">C4</span>
-    <span class="aaz-route-title">Agent 上線工程（Agent Production Engineering）</span>
+    <span class="aaz-route-title">上線</span>
     <span class="aaz-route-result">測試結果、追查錯誤，練習核准和中斷後接續。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/07.5-advanced-agentic-concepts.md" class="aaz-route-link">
     <span class="aaz-route-label">選修</span>
-    <span class="aaz-route-title">進階設計（B、C 共用）</span>
+    <span class="aaz-route-title">進階設計（給 B、C）</span>
     <span class="aaz-route-result">比較改動前後的錯誤、時間和費用。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>

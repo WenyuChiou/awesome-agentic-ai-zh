@@ -10,7 +10,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 FIELDS = ("entry", "identity", "use", "status", "limits")
 ROLE_LAYOUTS = {
-    "developer": ((4, 6, 2, 2), ("entry", "identity", "surface", "use", "status")),
+    "developer": ((5, 6, 2, 1), ("entry", "identity", "surface", "use", "status")),
     "researcher": ((3, 4, 5, 2, 1), ("entry", "use", "status", "limits")),
     "teacher": ((3, 3, 3, 3), ("entry", "use", "status", "limits")),
     "knowledge-worker": ((4, 4, 2, 3, 2), ("entry", "use", "status", "limits")),
@@ -350,10 +350,52 @@ def test_google_cli_guide_and_first_lesson_distinguish_accounts(suffix):
         assert "https://geminicli.com/docs/" in text
 
 
+def test_resource_table_columns_add_up_to_the_table_width():
+    """Above 100%, the browser takes the extra from the last column, which holds the most text."""
+    css = (ROOT / "docs/stylesheets/extra.css").read_text(encoding="utf-8")
+    table = ".md-typeset .reader-resource-catalog"
+
+    def width(selector: str) -> float:
+        rule = re.search(re.escape(selector) + r"(?:,[^{}]*)?\s*\{\s*width: ([\d.]+)%", css)
+        assert rule, selector
+        return float(rule[1])
+
+    first, second, third, fourth, fifth = (
+        width(f"{table} thead th:{place}")
+        for place in ("first-child", "nth-child(2)", "nth-child(3)", "nth-child(4)", "nth-child(5)")
+    )
+    assert first + second + third + fourth + fifth == 100
+    # Four columns, without a rating.
+    assert first + second + 2 * width(f"{table} table:has(thead th:nth-child(4):last-child) thead th:nth-child(n+3)") == 100
+    # Long document names.
+    named = f'{table} table:has(thead th:nth-child(2)[width="300"]) thead th:nth-child'
+    assert first + width(f"{named}(2)") + third + width(f"{named}(4)") + width(f"{named}(5)") == 100
+    # Stage 3 and 4 projects.
+    staged = f"{table}[data-stage-projects] thead th"
+    assert width(f"{staged}:first-child") + sum(width(f"{staged}:nth-child({n})") for n in (2, 3, 4, 5)) == 100
+
+
 def test_phone_comparisons_leave_room_for_both_column_headings():
     css = (ROOT / "docs/stylesheets/extra.css").read_text(encoding="utf8")
     rule = re.search(r'table\[data-reading-table="2"\]:not\(\[class\]\) :is\(th, td\) \{([^}]+)\}', css)
     assert rule and "min-inline-size: 6em" in rule[1]
+
+
+def test_code_colours_stay_readable_in_both_schemes():
+    def luminance(colour):
+        parts = [int(colour[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        red, green, blue = (c / 12.92 if c <= .03928 else ((c + .055) / 1.055) ** 2.4 for c in parts)
+        return .2126 * red + .7152 * green + .0722 * blue
+
+    css = (ROOT / "docs/stylesheets/extra.css").read_text(encoding="utf8")
+    light, dark = css.split('body[data-md-color-scheme="slate"][data-md-color-primary] {', 1)
+    for scheme in (light, dark.split("}", 1)[0]):
+        paper = luminance(re.search(r"--aaz-code: (#\w{6});", scheme)[1])
+        colours = re.findall(r"--md-code-hl-\w+-color: (#\w{6});", scheme)
+        assert len(colours) == 6
+        for colour in colours:
+            low, high = sorted((luminance(colour), paper))
+            assert (high + .05) / (low + .05) >= 4.5, colour
 
 
 def test_stage_zero_prompts_wrap_clear_of_the_copy_button():
@@ -403,12 +445,12 @@ def test_track_b_outcomes_and_copyable_rules(suffix: str) -> None:
 
 
 BRAND_ICON_PAGES = {
-    "tracks/cli/A1-cli-intro": 30,
+    "tracks/cli/A1-cli-intro": 42,
     "tracks/cli/A2-cli-workflow": 23,
-    "stages/05-claude-code-ecosystem": 13,
-    "resources/cli-agents-guide": 9,
+    "stages/05-claude-code-ecosystem": 16,
+    "resources/cli-agents-guide": 17,
     "resources/setup-guide": 16,
-    "branches/for-developer": 14,
+    "branches/for-developer": 16,
     "branches/for-everyday-users": 13,
 }
 

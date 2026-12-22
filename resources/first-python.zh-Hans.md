@@ -4,7 +4,7 @@
 
 <a id="developer-tools"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/terminal.webp" width="28" height="28" alt=""> 选修：在电脑上运行程序
+## <img class="course-symbol" src="../resources/ui/course/terminal.webp" width="28" height="28" alt=""> 开发前准备：在电脑上运行程序
 
 **GitHub** 上的关注者人数会变动。试着让 **Python** 查一次，把结果保存为文件，再对照屏幕和文件里的数字。
 
@@ -18,7 +18,7 @@
 
 <div class="reader-core-terms" role="region" tabindex="0" aria-label="基础核心名词">
 <table align="center">
-  <thead><tr><th scope="col">分类</th><th scope="col">名词</th><th scope="col">白话解释</th><th scope="col">本章用途或界线</th></tr></thead>
+  <thead><tr><th scope="col">分类</th><th scope="col">名词</th><th scope="col">白话解释</th><th scope="col">在这一页怎么用</th></tr></thead>
   <tbody>
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">程序与执行</th><td><strong>Python</strong></td><td>编程语言；用它写出指令，再执行程序。</td><td>编程练习用 Python 取得数据。</td></tr>
     <tr><td><strong>Terminal（终端）</strong></td><td>让你输入和查看文字指令的窗口。</td><td>在这里执行编程练习。</td></tr>
@@ -47,17 +47,15 @@
 
 用程序查公开账号 `torvalds` 有多少位关注者，存进 `result.txt`，再用 Git 保存版本。查询时不用 API token。
 
-先用 `python --version` 和 `git --version` 检查工具。如果只有 `python3`，就用它代替 `python`。
+先打开终端。Windows 在开始菜单搜索“PowerShell”，macOS 用聚焦搜索找“终端”。输入 `python --version` 和 `git --version`，看工具装好了没。如果只有 `python3`，就用它代替 `python`。
 
-缺少 Python？按[设置指南的 B 部分](setup-guide.zh-Hans.md#install-python)用 `uv` 安装，完成 B 部分就可以回来。也可以从 [Python 官网](https://www.python.org/downloads/)安装。第 3 步会用到 [Git](https://git-scm.com/install/)。
+缺少 Python？按[设置指南的步骤 2](setup-guide.zh-Hans.md#install-python) 用 `uv` 安装，做完就可以回来。也可以从 [Python 官网](https://www.python.org/downloads/)安装。第 3 步会用到 [Git](https://git-scm.com/install/)。
 
 **Commit** 是一条保存在电脑上的版本记录。下次改了程序，就有上一版可以对照。
 
-先看[项目历史](https://github.com/WenyuChiou/awesome-agentic-ai-zh/commits/main/)，找一条 commit 的作者、时间和修改内容。等一下你也会留下一条记录。
-
 ### 1. 创建程序
 
-创建一个新文件夹。把下面内容保存为 `github_profile.py`：
+创建一个新文件夹。用文本编辑器（例如 VS Code）粘贴下面内容，保存到文件夹里。文件名写 `github_profile.py`，别加 `.txt`。
 
 ```python
 import json
@@ -69,7 +67,7 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 url = "https://api.github.com/users/torvalds"
-request = Request(url, headers={"User-Agent": "stage-0-practice"})
+request = Request(url, headers={"User-Agent": "first-python-practice"})
 
 with urlopen(request, timeout=10) as response:
     profile = json.load(response)
@@ -83,7 +81,7 @@ GitHub 返回一份 JSON 数据。程序读取 `login`（账号）和 `followers
 
 ### 2. 运行程序
 
-在终端进入该文件夹，然后运行：
+在终端输入 `cd` 和一个空格，把文件夹拖进窗口，再按 Enter。接着运行：
 
 ```bash
 python github_profile.py
@@ -92,6 +90,13 @@ python github_profile.py
 如果按设置指南用 `uv` 装了 Python，改用 `uv run --python 3.12 python github_profile.py`。
 
 屏幕和 `result.txt` 会显示账号与关注者数。人数会变动。
+
+<details markdown="1">
+<summary>看到 <code>HTTP Error 403</code>？</summary>
+
+同一个网络短时间查询太多次，GitHub 会暂时拦下。建议等一小时，或换个网络再试。文件夹里还没有 `result.txt` 时，先别做第 3 步。
+
+</details>
 
 ### 3. 用 Git 保存成果
 
@@ -218,7 +223,7 @@ Token 就像程序使用的临时钥匙。拿到它的人可能以你的身份�
 - **JSON／YAML：** 用文本保存结构化数据的两种格式。JSON 常见于 API。YAML 常见于配置文件。
 - **Git：** 记录文件版本的工具。commit 是一次带说明的版本快照。
 
-看到其他不懂的词，先查[术语表](glossary.zh-Hans.md)。想知道 agent 为什么可能出现在终端、聊天软件或设备上，再看[Agent 全景地图](agent-paradigms.zh-Hans.md)。这两份都不是开始主要练习前的必读内容。
+看到其他不懂的词，先查[术语表](glossary.zh-Hans.md)。想知道 agent 为什么可能出现在终端、聊天软件或设备上，再看 [Agent 全景地图](agent-paradigms.zh-Hans.md)。这两份都不是开始主要练习前的必读内容。
 
 </details>
 
@@ -239,7 +244,7 @@ Token 就像程序使用的临时钥匙。拿到它的人可能以你的身份�
     <tr><td><a href="https://realpython.com/">Real Python</a></td><td>学过一点，想查一个问题</td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>文章按主题分开，遇到问题时容易查找。</td></tr>
     <tr><td><a href="https://www.youtube.com/c/Coreyms">Corey Schafer YouTube</a></td><td>喜欢看英文视频</td><td align="center" valign="middle">⭐⭐⭐</td><td>用视频从基础语法讲到实际应用。</td></tr>
     <tr><td><a href="https://www.boot.dev/">Boot.dev</a></td><td>喜欢一边操作一边学</td><td align="center" valign="middle">⭐⭐⭐</td><td>部分内容免费；完整后端路线需要付费。</td></tr>
-    <tr><td><a href="https://docs.python.org/zh-tw/3/tutorial/">Python 官方繁体中文教程</a></td><td>做完第一次练习，想查正确语法</td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>官方教程，适合有一点编程基础的读者。</td></tr>
+    <tr><td><a href="https://docs.python.org/zh-cn/3/tutorial/">Python 官方简体中文教程</a></td><td>做完第一次练习，想查正确语法</td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>官方教程，适合有一点编程基础的读者。</td></tr>
   </tbody>
 <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">CLI／Shell</th><td><a href="https://github.com/jlevy/the-art-of-command-line">The Art of Command Line</a></td><td>想有顺序地学命令行</td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>从新手指令一路介绍到较进阶的操作。</td></tr>
@@ -262,4 +267,4 @@ Token 就像程序使用的临时钥匙。拿到它的人可能以你的身份�
 
 ## 下一步
 
-想和别人一起改文件？看[怎么把修改放上 GitHub](github-guide.zh-Hans.md#share-changes)。准备好写助手时，到 [C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md) 试着写一个天气工具。也可以[回到 Stage 0](../stages/00-foundations.zh-Hans.md)。
+想和别人一起改文件？看[怎么把修改放上 GitHub](github-guide.zh-Hans.md#share-changes)。从 Stage 1 过来的，回去做[练习 1](../stages/01-llm-basics.zh-Hans.md#练习-1llm-apihello-world)。准备好写助手时，到 [C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md) 试着写一个天气工具。

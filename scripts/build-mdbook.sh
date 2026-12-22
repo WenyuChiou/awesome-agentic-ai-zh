@@ -23,21 +23,22 @@ cat > "$SRC_DIR/SUMMARY.md" <<'EOF'
 
 - [Stage 0 — 認識 AI 代理人](stages/00-foundations.md)
 - [Stage 1 — 認識語言模型](stages/01-llm-basics.md)
-- [Stage 2 — Prompt 設計](stages/02-prompt-engineering.md)
+- [Stage 2 — 提示詞設計](stages/02-prompt-engineering.md)
 - [Stage 3 — 工具、連接、技能與記憶](stages/tools-and-skills.md)
 
-# 路線 A — 直接使用 AI Agent
+# 路線 A — 直接用 AI Agent
 
-- [A1–A4 — 把小事交給個人助手](branches/for-everyday-users.md)
+- [A1–A4 — 交代、連接、Skill、流程](branches/for-everyday-users.md)
 
 # 路線 B — 用 Coding agent 開發
 
 - [B1 — 改一行，再還原](tracks/cli/A1-cli-intro.md)
 - [B2 — 改程式，跑測試](tracks/cli/code-and-test.md)
-- [B3 — 存規則](tracks/cli/A2-cli-workflow.md)
+- [B3 — 存規則，做 Skill](tracks/cli/A2-cli-workflow.md)
 - [B4 — 接工具](stages/05-claude-code-ecosystem.md)
-- [B、C 共用 — 設邊界、調 Harness、跑 Loop](stages/harness-and-loop.md)
-- [B5 — 跑流程](tracks/cli/A3-cli-production.md)
+- [B、C 共用 — 邊界、Harness 與 Loop](stages/harness-and-loop.md)
+- [B、C 共用 — 挑錯與精簡規則](stages/review-and-trim.md)
+- [B5 — 從需求跑到合併](tracks/cli/A3-cli-production.md)
 
 # 路線 C — 自己建一套 Agentic Workflow
 
@@ -46,14 +47,14 @@ cat > "$SRC_DIR/SUMMARY.md" <<'EOF'
 - [C3 — 排流程：Workflow Graph 與 Agent 框架](stages/04-agent-frameworks.md)
 - [C4 — Agent 上線工程：可測、可看、可停、可恢復](stages/07-multi-agent-production.md)
 
-# 選修與實作
+# 選修與專題
 
 - [選修 — 操作網頁](stages/08-agent-interfaces.md)
 - [B、C 選修 — 進階設計](stages/07.5-advanced-agentic-concepts.md)
 - [結業專題](CAPSTONE.md)
 - [7 步打造你的第一個 AI Agent](walkthroughs/build-first-agent-in-7-steps.md)
 
-# 按角色選讀
+# 角色練習
 
 - [研究人員](branches/for-researcher.md)
 - [開發者](branches/for-developer.md)

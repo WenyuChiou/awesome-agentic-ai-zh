@@ -4,7 +4,7 @@
 
 # 練習 4：Cross-Provider 比較（Claude / GPT / Gemini）
 
-對應 [Stage 1 — LLM 基礎](../../../stages/01-llm-basics.md) 練習 4。
+對應 [Stage 1 — 認識語言模型](../../../stages/01-llm-basics.md) 練習 4。
 > 🎓 **學習模式**：先執行提供的 `starter.py`（`python starter.py`），再只改一個小地方，然後重新執行既有測試 `python test.py`。如果測試失敗，就撤銷或修正這一個改動，再試一次。不需要改名檔案，也不需要整份解答重寫。完整方法看 [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md)。
 
 
@@ -20,10 +20,14 @@
 
 ## 怎麼跑
 
+**單次與整章預算**　本機每次和整章都是 $0。雲端每家先跑 1 次短問答，按各家用量計費。先看官方價格頁，設一個自己能接受的上限。
+
+下面用雲端模型（Path B）。沒有雲端金鑰的話，可以先做後面的 [Path A](#path-a)，用自己電腦上的 Ollama。
+
 ```bash
 pip install -r requirements.txt
 
-# 至少設一個。沒設的會 skip、不會 crash
+# 至少設一個。沒設金鑰的那一家會跳過
 export ANTHROPIC_API_KEY=sk-ant-...
 export OPENAI_API_KEY=sk-...
 export GOOGLE_API_KEY=...
@@ -31,12 +35,15 @@ export GOOGLE_API_KEY=...
 python starter.py
 ```
 
+- **用 PowerShell** 金鑰改成這樣設：`$env:ANTHROPIC_API_KEY = "sk-ant-..."`。其他兩家把名稱換掉就好。
+- **用 `uv` 裝 Python** 跳過 `pip` 那行，最後一行換成 `uv run --python 3.12 --with-requirements requirements.txt python starter.py`。
+
 預期看到（樣本）：
 
 ```
 prompt: 用 1-2 句話解釋 AGI 跟 narrow AI 的差別。
 ============================================================
-⚠ skip call_gemini（沒有對應 API key）
+⚠ skip call_gemini（沒有設定這一家的金鑰）
 
 [Anthropic / claude-haiku-4-5]  latency=823ms  in=21 out=58
 AGI（通用人工智慧）能跨領域學習與解題；narrow AI 只擅長單一任務...
@@ -44,7 +51,7 @@ AGI（通用人工智慧）能跨領域學習與解題；narrow AI 只擅長單�
 [OpenAI / gpt-5-mini]  latency=612ms  in=24 out=49
 Narrow AI 專精於特定任務（如下棋、辨識）、AGI 則具備...
 
-✅ 練習 4 通過 — 收到 2 家 provider 回應、可比較風格 / 長度 / 成本
+✅ 練習 4 完成：收到 2 家的回答，可以比較說法、長度和費用
 ```
 
 ## 不花錢驗證程式邏輯
@@ -53,36 +60,37 @@ Narrow AI 專精於特定任務（如下棋、辨識）、AGI 則具備...
 python test.py
 ```
 
-4 個 test 都用 `unittest.mock.patch` 取代 SDK：
+5 個 test 都用 `unittest.mock.patch` 取代 SDK。中間幾行 `⚠ skip` 是測試故意不給金鑰，不用處理。
 
 ```
 ✅ test_skip_when_no_key
 ✅ test_compare_returns_only_valid_replies
 ✅ test_reply_dataclass_shape
 ✅ test_compare_one_provider_set
+✅ test_openai_request_uses_reasoning_model_limit
 
-🎉 全部通過 — Cross-provider 邏輯正確（skip-on-missing-key 已驗）
+🎉 all pass — 沒設金鑰的那家會跳過，其他家照樣比較
 ```
 
-## 程式結構走查
+## 程式在做什麼
 
 | 段 | 在做什麼 |
 |---|---|
-| `Reply` dataclass | 統一三家 SDK 各自 Response 物件、抽出 4 個共通欄位（text/in/out/latency） |
-| `call_claude / call_openai / call_gemini` | 各家 SDK 包裝、沒 key 就 return `None` |
-| `compare(prompt)` | 跑三個 caller、跳過 None、回 valid replies list |
-| `__main__` | 印對照表、自我驗證 |
+| `Reply` | 三家回傳的格式都不同。這裡整理成同樣幾欄，例如回答、用了多少詞元、等了多久 |
+| `call_claude / call_openai / call_gemini` | 各問一家。沒有金鑰就回傳 `None` |
+| `compare(prompt)` | 三家各問一次，跳過 `None`，把收到的回答排成清單 |
+| `__main__` | 印出對照表，再做自我驗證 |
 
 ## 常見坑
 
-1. **三家 SDK API shape 差很多**：Anthropic 用 `messages.create`、OpenAI 用 `chat.completions.create`、Google 用 `models.generate_content`。**用 dataclass 統一才能比較**
-2. **Token 計算欄位名不一樣**：Anthropic 是 `input_tokens / output_tokens`、OpenAI 是 `prompt_tokens / completion_tokens`、Google 是 `prompt_token_count / candidates_token_count`
-3. **沒設 key 應該 skip 而非 raise**：production code 一定要做這層 guard、production agent 不能因為一家 down 就全死
-4. **沒抓 latency**：跑完才知道哪家慢、production routing 需要這 data
+1. **三家的寫法不一樣**：Anthropic 用 `messages.create`、OpenAI 用 `chat.completions.create`、Google 用 `models.generate_content`。先整理成同樣的欄位，才能放在一起比。
+2. **詞元（token）的欄位名稱不同**：Anthropic 是 `input_tokens / output_tokens`，OpenAI 是 `prompt_tokens / completion_tokens`，Google 是 `prompt_token_count / candidates_token_count`。
+3. **少一把金鑰就整個停掉**：沒設金鑰的那家跳過就好。正式上線時也一樣，一家連不上，其他家還要能回答。
+4. **沒記下等待時間**：跑完才想比誰快，已經來不及。正式上線後，可以靠這個數字決定先問哪一家。
 
 ## 想加更多家？
 
-OpenRouter、Mistral、Cohere、Groq 等服務可提供 OpenAI-compatible endpoint，但不能假設只改 `base_url` 就完全相容。至少還要確認 model ID、認證、支援的參數、tool schema、response／usage 欄位、rate limit 與錯誤格式：
+OpenRouter、Mistral、Cohere、Groq 等服務也有和 OpenAI 相容的網址，但不是換掉 `base_url` 就一定能用。還要核對型號、登入方式、支援的參數、工具格式（tool schema）、回傳欄位（response／usage）、速率限制和錯誤訊息：
 
 ```python
 client = OpenAI(
@@ -91,13 +99,17 @@ client = OpenAI(
 )
 ```
 
-## 🦙 Path B — 加上本機 Ollama 當第 4 家對照
+<a id="path-a"></a>
 
-`call_openai` 已經使用 OpenAI-compatible client。換成 Ollama 時要改 `base_url` 與 `model`，也要用本題測試確認 response、usage 與 tool support：
+## 🦙 Path A — 加上本機 Ollama 當第 4 家對照
+
+先打開 Ollama，再執行 `ollama pull gemma4:e4b` 下載模型。
+
+打開 `starter.py`，把下面這段貼在 `def compare` 的上面。它和 `call_openai` 很像，只是換了網址、模型和回答長度的設定。
 
 ```python
 def call_ollama(prompt: str) -> Reply | None:
-    """本機 Ollama (gemma4:e4b 或 qwen2.5:3b)。沒裝就 return None、不 crash。"""
+    """問本機的 Ollama。沒打開就回傳 None，程式會跳過它。"""
     import requests
     try:
         requests.get("http://localhost:11434/api/tags", timeout=2)
@@ -109,6 +121,7 @@ def call_ollama(prompt: str) -> Reply | None:
     r = client.chat.completions.create(
         model="gemma4:e4b",
         max_tokens=200,
+        reasoning_effort="none",  # 先關掉思考，不然 200 個 token 可能在回答前就用完
         messages=[{"role": "user", "content": prompt}],
     )
     return Reply(
@@ -121,10 +134,14 @@ def call_ollama(prompt: str) -> Reply | None:
     )
 ```
 
-把 `call_ollama` 加進 `compare()` 的 caller list，就能看 4 家對照。本機路徑沒有供應商模型 API 帳單，但仍有下載、硬體、電力與等待成本；latency 與品質要用同一組固定測試在你的電腦實測。
+接著在 `compare()` 找到 `for fn in (call_claude, call_openai, call_gemini):`，在 `call_gemini` 後面加上 `, call_ollama`。存檔後再跑一次 `python starter.py`。
+
+一把雲端金鑰都沒有，也會看到 Ollama 的回答。看到 `⚠ skip call_ollama`，代表 Ollama 還沒打開。
+
+本機不用付 API 費用，但會花下載空間、電力和等待時間。哪個比較快、答得比較好，要在你的電腦上用同一題試過才知道。
 
 ## 延伸
 
-- **成本對照** → 接 [Stage 1 的計價練習](../../../stages/01-llm-basics.md) 的 PRICING dict、印 dollar cost column
-- **同 prompt 跑 N 次取平均** → 在 `compare()` 內加 for-loop、看 latency stdev
-- **加 quality eval** → 加第四家 LLM 當 judge、給每家回應打分（這在 C4 練習 2 會教）
+- **比較費用**：拿 [Stage 1 計價練習](../../../stages/01-llm-basics.md)裡的 `PRICING`，多印一欄花了多少美元。
+- **多跑幾次再比**：在 `compare()` 裡加一個迴圈，同一題問五次，看等待時間差多少。
+- **請另一個模型打分**：讓第四個模型替每份回答評分。C4 練習 2 會教。

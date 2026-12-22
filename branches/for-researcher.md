@@ -20,12 +20,14 @@
 
 [找文獻](#research-question) · [做閱讀筆記](#research-notes) · [核對一句話](#research-check)
 
-![找論文、查書目、做摘要、對原文，最後寫段落並標註出處。](../resources/diagrams/research-citation.png)
+![五步：找論文、查書目、做筆記、對原文、寫段落。找不到論文就先標「待查」。原文不支持這句話，就改寫或刪掉。](../resources/diagrams/research-citation.png)
 
-**第 4 步「對原文」**，先圈出 51.5%，再看作者數的是「題目」還是「句子」。找不到論文就標成「待查」。原文不支持的句子，改寫或刪掉。
+**第 4 步「對原文」**，先圈出 51.5%，再看作者數的是「題目」還是「句子」。
 
 <a id="choose-your-route"></a>
 ### 接下來走哪一條？
+
+先做[第一個練習](#first-exercise)，查出 51.5% 在算什麼。想再往下學，照你要做的事挑一條。
 
 <div class="reader-table-picker" align="center" markdown="1">
 
@@ -53,9 +55,9 @@
 - **Citation（引用）**：帶你回到來源位置的路標。它只說「去這裡看」，不保證那裡真的支持主張。
 - **Source Verification（來源核對）**：打開原文，檢查作者寫的內容、範圍與限制是否和答案一致。
 - **Literature RAG（文獻 RAG）**：先從你允許使用的文獻找片段，再把片段交給模型回答。像先翻書再作答。
-- **Reproducibility（可重現性）**：別人拿到你的資料、步驟、版本與設定後，可以重新跑出可比較的結果。
+- **Reproducibility（可重現性）**：別人拿到同樣的資料、步驟和設定，能重新跑出差不多的結果。
 - **Private Data（私人資料）**：不能任意公開或上傳的內容，例如受試者資料、病歷、未公開手稿與公司機密。
-- **Human Review（人工審查）**：由人對 claim、citation、程式、表格與最後決定負責。AI 不能替你簽名或承擔責任。
+- **Human Review（人工審查）**：由人檢查文字、引用、程式和表格，也由人負責。AI 不能替你簽名。
 
 <a id="research-question"></a>
 
@@ -82,7 +84,7 @@
 
 書目對了，還要看作者怎麼做。先讀摘要，再到原文找方法和結果。只有摘要時，把還不能確認的細節標為「待查」。
 
-**Skill（技能）** 是助手能重複使用的一套步驟。試試維護者的 [AI Research Skills 與 Zotero Skills](../resources/mcp-skills-catalog.md#13-研究工作流-skills學術--paper--文獻)。文獻已存進 Zotero，就用 `zotero-skills` 找出來。
+**Skill（技能）** 是助手能重複使用的一套步驟。試試維護者的 [AI Research Skills 與 Zotero Skills](../resources/mcp-skills-catalog.md#13-研究工作流-skills學術--paper--文獻)。裝好後，助手才認得下面 `paper-summarize` 這類名稱。沒裝也能做，照著貼提示詞就好。文獻已存進 Zotero，就用 `zotero-skills` 找出來。
 
 先確認授權和工具條款允許分享。未公開的資料只留在獲准的環境。把允許分享的段落交給 `paper-summarize` 做單篇筆記，或在一般聊天工具貼上這段。
 
@@ -100,6 +102,7 @@ Liu 和 Gao 的論文
 
 把筆記並排，或用 `literature-triage-matrix` 做比較表。每個結果都要能回到原文。
 
+<a id="first-exercise"></a>
 <a id="research-check"></a>
 
 ### 4. 對原文，找出草稿錯在哪裡
@@ -163,10 +166,8 @@ AI 的說法有沒有
 
 先查是否有人做過。需要協助時，用 `gap-to-topic` 整理還沒解答的問題，再用 `research-design-helper` 設計比較方式。
 
-想把這些步驟串起來，先看[接下來走哪一條](#choose-your-route)。
-
-<a id="文獻-rag--qa"></a>
-## 🛠 第一個練習：核對一篇 paper 的三個答案
+<a id="文獻-rag--qa"></a><a id="-第一個練習核對一篇-paper-的三個答案"></a>
+## 🛠 再練一次：核對一篇 paper 的三個答案
 
 剛才你查的是「51.5% 在算什麼？」想複習，可以[回看兩篇研究](#research-question)。這次換一篇論文。助手答了三題，你能替每個回答找到原文嗎？
 
@@ -224,7 +225,7 @@ AI 的說法有沒有
 </table>
 </div>
 
-Gemini Notebook 是 Google 在 2026-07-16 對 NotebookLM 使用的現行名稱；舊名稱只保留來幫你辨識。citation 是查證入口，不是「答案一定正確」的保證。
+引用只是查證的入口。點回原文，確認它真的支持答案。
 
 <a id="必修閱讀"></a>
 ## 📖 必修閱讀
@@ -295,7 +296,7 @@ Gemini Notebook 是 Google 在 2026-07-16 對 NotebookLM 使用的現行名稱�
 <details markdown="1">
 <summary>⏱ 展開：時間、帳號、費用與資料安全</summary>
 
-第一個練習約需 20–40 分鐘。使用私人資料前，請先確認機構審查委員會（Institutional Review Board，IRB）的要求、機構政策、合約和工具條款，並確認資料擁有者已同意。
+查 51.5% 只要幾分鐘，再練一次約需 20–40 分鐘。使用私人資料前，請先確認機構審查委員會（Institutional Review Board，IRB）的要求、機構政策、合約和工具條款，並確認資料擁有者已同意。
 
 [Gemini Notebook 隱私說明](https://support.google.com/gemininotebook/answer/17004255)指出，個人帳號的內容預設不直接用於訓練基礎模型。送出意見回饋時，相關提問、檔案與回答可能交由人員檢視並用於訓練。Google Workspace 和教育版帳號的上傳內容、提問與回答另受保護。這不等於你的研究資料自動獲准上傳。病歷、受試者資料、未公開稿件與公司機密仍要遵守自己的治理規則。
 

@@ -1,4 +1,4 @@
-"""Stage 7 練習 4：SDK 進階 — Path A（Ollama streaming）。
+"""C4 選修 B：SDK 進階 — Path A（Ollama streaming）。
 
 Production agent 兩個必備 SDK 進階 feature：
 1. **Streaming**：答案還在生成時，就把已到達的文字先顯示給使用者。
@@ -6,8 +6,8 @@ Production agent 兩個必備 SDK 進階 feature：
 
 跑法：
     pip install -r requirements.txt
+    ollama serve             # 另開一個終端機執行，視窗保持開著
     ollama pull qwen3.5:4b
-    ollama serve
     python starter.py
 """
 

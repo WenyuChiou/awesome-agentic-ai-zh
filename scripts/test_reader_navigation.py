@@ -89,8 +89,7 @@ def test_book_arrows_follow_each_track() -> None:
     assert arrows("tracks/cli/A3-cli-production")["next"] == f"../../{project}"
     assert arrows("stages/03-tool-use-and-hello-agent")["prev"] == "tools-and-skills.html"
     assert arrows("stages/04-agent-frameworks")["next"] == "harness-and-loop.html"
-    assert arrows("stages/07-multi-agent-production")["prev"] == "harness-and-loop.html"
-    assert arrows("stages/harness-and-loop") == {}
+    assert arrows("stages/07-multi-agent-production")["prev"] == "review-and-trim.html"
     assert arrows("stages/06-memory-rag") == {"prev": "../before.html", "next": "../after.html"}
 
     summary = Path(__file__).with_name("build-mdbook.sh").read_text(encoding="utf-8")
@@ -102,22 +101,22 @@ def test_book_arrows_follow_each_track() -> None:
 def test_quick_guide_keeps_locale_and_existing_fragments() -> None:
     html = (
         '<h1 id="guide">Guide</h1><p>Introduction.</p>'
-        '<h2 id="先認識-starterpy">Starter</h2>'
-        '<h2 id="六步學習循環">Steps</h2>'
-        '<h2 id="如果卡住">Troubleshooting</h2>'
+        '<h2 id="meet-starterpy">Starter</h2>'
+        '<h2 id="six-steps-to-learn">Steps</h2>'
+        '<h2 id="if-you-get-stuck">Troubleshooting</h2>'
     )
     english = _quick_guide(html, locale="en", page_url="en/docs/HOW_TO_USE/")
     assert '<h1 id="guide">How to use this curriculum</h1>' in english
-    assert 'href="#六步學習循環">Six steps</a>' in english
+    assert 'href="#six-steps-to-learn">Six steps</a>' in english
     assert 'href="../../PROGRESS/">Personal checklist</a>' in english
-    missing_section = html.replace("如果卡住", "other")
+    missing_section = html.replace("if-you-get-stuck", "other")
     assert _quick_guide(missing_section, locale="en", page_url="en/docs/HOW_TO_USE/") == missing_section
 
 
 def test_role_diagram_starts_closed() -> None:
     original = '<p><img src="../resources/diagrams/branch-decision-tree.en.svg" alt="Role diagram"></p>'
     result = enhance_diagram_html(original, locale="en")
-    assert result.startswith("<details><summary>Open the reader route diagram</summary>")
+    assert result.startswith("<details><summary>Open the diagram of role exercises</summary>")
     assert 'loading="lazy"' in result
     assert result.endswith("</figure></details>")
 

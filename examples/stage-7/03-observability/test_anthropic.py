@@ -1,4 +1,4 @@
-"""Stage 7 練習 3 — Anthropic mock test。"""
+"""C4 核心練習 2 — Anthropic mock test。"""
 
 from __future__ import annotations
 
@@ -46,4 +46,4 @@ def test_observable_anthropic_records_empty_output_as_error():
 if __name__ == "__main__":
     test_observable_anthropic_records_provider_tokens()
     test_observable_anthropic_records_empty_output_as_error()
-    print("\n🎉 通過")
+    print("\n🎉 all pass")

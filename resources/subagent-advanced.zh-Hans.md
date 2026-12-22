@@ -1,221 +1,244 @@
-# Subagent 进阶使用 — Description 写法 / Composition / Debug
+# 子助手（Subagent）进阶使用：写说明、排分工、找问题
 
 > [繁體中文](./subagent-advanced.md) | **简体中文** | [English](./subagent-advanced.en.md)
 
-> 📋 学过 [B4 的 5.5](../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能) 和[cookbook](./subagent-cookbook.zh-Hans.md)，已经会用内置的子助手（subagent）了吗？接下来，你可以**自己写一个子助手**、**让几个子助手分工**，或**找出执行失败的原因**。
+> 📋 学过 [B4 的 5.5](../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能) 和[派工示例集](./subagent-cookbook.zh-Hans.md)，已经会用内置的子助手（subagent）了吗？接下来，你可以**自己写一个子助手**、**让几个子助手分工**，或**找出运行失败的原因**。
 >
-> ⚠️ **开始前**，先读 B4 5.5 的易混淆观念，再看范例集的 15 个情境，确认你知道什么时候该用内置的子助手。
+> ⚠️ **开始前**，先读 B4 5.5 的[派 Subagent 前的三个检查](../stages/05-claude-code-ecosystem.zh-Hans.md#subagent-preflight-checks)，再看示例集的 15 个情境，确认你知道什么时候该用内置的子助手。
 
 ---
 
-## 怎么读这份文件
+## 这一页怎么用
 
-3 个独立的进阶主题，按需要查：
+三个主题各自独立，挑你需要的看就好：
 
 <div align="center" markdown="1">
 
-| 你的问题 | 看哪节 |
+| 你的问题 | 看哪一节 |
 |:---|:---|
-| 写了一个 subagent，但 Claude 从来不主动派遣它——为什么？ | [§1 Description 怎么写才会被主 session 主动 spawn](#1-description-怎么写才会被主-session-主动-spawn) |
-| 想跑 2-3 个 subagent 串成 pipeline / parallel——怎么设计？ | [§2 Composition pattern 怎么设计](#2-composition-pattern-怎么设计) |
-| 子助手出错或没有按设置运行，该从哪里查起？ | [§3 自制 subagent 的 debug 工具](#3-自制-subagent-的-debug-工具) |
+| 写了一个子助手，但 Claude 从来不主动派它 | [§1 说明怎么写](#description) |
+| 想让两三个子助手一起做事 | [§2 怎么分工](#patterns) |
+| 子助手出错，或没有照设置做 | [§3 从哪里查起](#debug) |
 
 </div>
 
-每节独立，可以跳读。
-
 ---
 
-## §1 Description 怎么写才会被主 session 主动 spawn
+<a id="description"></a>
+<a id="1-description-怎么写才会被主-session-主动-spawn"></a>
 
-主 session 怎么决定派遣哪个 subagent？看 `.claude/agents/<name>.md` 开头 frontmatter（**frontmatter** = 文件最开头的 YAML 设置区，用 `---` 包起来）的 **`description`** 字段。**写法影响被选概率**——下面是 4 个常见 bug + 修正：
+## §1 说明（description）怎么写，Claude 才会主动派它
 
-### Bug 1: Description 太抽象，Claude 不知道何时派遣
+子助手的配置文件放在 `.claude/agents/<名称>.md`。文件最上面、用两行 `---` 包起来的那一段是设置区（frontmatter）。Claude 主要看里面的 **`description`**（说明），决定要不要派它。
 
-❌ **坏写法**：
+下面是四种常见的问题，以及怎么改：
+
+### 问题 1：写得太空泛，Claude 不知道何时该派
+
+❌ **原本**：
+
 ```yaml
 description: A helpful code reviewer.
 ```
-**问题**：“helpful”是空词，reviewer 是泛词。Claude 看不到“什么情境下我该派遣这个”，只能等用户明说名字。
 
-✅ **改成**（具体触发条件 + 范围）：
+**问题在哪**：只说它是“有帮助的检查员”，没说什么情况要找它。Claude 只能等你点名。
+
+✅ **改成**（写出什么时候用、会做什么）：
+
 ```yaml
-description: Use PROACTIVELY when the user has staged ≥ 50 lines of changes and is about to commit. Reviews staged diff for security issues, style violations, missing error handling, and test gaps. Returns per-category PASS/FAIL + concrete fix list.
+description: Use proactively when the user has staged ≥ 50 lines of changes and is about to commit. Reviews staged diff for security issues, style violations, missing error handling, and test gaps. Returns per-category PASS/FAIL + concrete fix list.
 ```
-**为什么好**：(1) `PROACTIVELY` 是强信号词，(2) 明确触发条件“staged ≥ 50 lines + about to commit”，(3) 列了会做的 4 件事，(4) 讲清楚返回格式。
+
+**好在哪**：有主动出手的提示（`proactively`），有明确的时机，列出会检查的四件事，也说了会交回什么。
 
 ---
 
-### Bug 2: 用了 `PROACTIVELY`，但条件太宽
+### 问题 2：写了 `proactively`，但范围太大
 
-❌ **坏写法**：
-```yaml
-description: Use PROACTIVELY for all code-related tasks.
-```
-**问题**：“all code-related”太宽，Claude 会在每个 coding task 都派遣——用户输入“fix this typo”也派 = 打扰。
+❌ **原本**：
 
-✅ **改成**（缩窄条件）：
 ```yaml
-description: Use PROACTIVELY when a commit is about to land that modifies authentication, database queries, or API routes — these are high-risk surface areas needing extra review.
+description: Use proactively for all code-related tasks.
 ```
-**为什么好**：限定**高风险范围**（auth / DB / API），避免 over-trigger。
+
+**问题在哪**：“所有跟代码有关的工作”太广了。你只是请 Claude 改一个错字，它也可能被派出来。
+
+✅ **改成**（缩小范围）：
+
+```yaml
+description: Use proactively when a commit is about to land that modifies authentication, database queries, or API routes — these are high-risk surface areas needing extra review.
+```
+
+**好在哪**：只在登录、数据库、API 这些改错会很麻烦的地方出手。
 
 ---
 
-### Bug 3: 完全没写 `PROACTIVELY`，只能被动等
+### 问题 3：没写 `proactively`，只能等你开口
 
-❌ **坏写法**：
+❌ **原本**：
+
 ```yaml
 description: Reviews code when asked.
 ```
-**问题**：没有 `PROACTIVELY`——Claude 只会在用户明说“review this”时才派遣；如果用户没想到要 review，就漏掉了。
 
-✅ **改成**（加 PROACTIVELY + 触发场景）：
+**问题在哪**：只写“有人要求时才检查”。你没想到要检查的时候，它就不会出现。
+
+✅ **改成**（加上 `proactively` 和时机）：
+
 ```yaml
-description: Code reviewer. Use PROACTIVELY when staged changes touch test files but the test count didn't increase — likely missing test coverage for new logic.
+description: Code reviewer. Use proactively when staged changes touch test files but the test count didn't increase — likely missing test coverage for new logic.
 ```
 
-> 💡 **被动 vs 主动的选择**：
-> - **想 always-on safety net**（例如安全 review）→ 用 `PROACTIVELY` + 明确 trigger
-> - **只在用户明说要求才跑**（例如比较费 token 的 deep research）→ 不写 `PROACTIVELY`，改用 `use when user asks for ...`
+> 💡 **要它主动，还是等你开口？**
+>
+> - **希望它主动出来检查**（例如安全问题）：写上 `proactively`，再说清楚什么时候要用。
+> - **你开口才做就好**（例如比较花额度的深入研究）：不写 `proactively`，改写 `Use when the user asks for ...`。
 
 ---
 
-### Bug 4: Description 过长，超过 picker 偏好
+### 问题 4：写太长，重点被盖掉
 
-❌ **坏写法**（500+ 字，讲太多无关细节）：
+❌ **原本**（什么都写进去）：
+
 ```yaml
 description: This subagent performs comprehensive code review including security analysis, performance profiling, style enforcement, type checking, dependency auditing, license compliance, documentation completeness verification, test coverage assessment, accessibility validation, internationalization checks... (continues for paragraphs)
 ```
-**问题**：虽然 Anthropic **目前没公告字符上限**（截至 2026-05），但 description 过长：(1) 占 context budget，(2) Claude 在 dispatch 决策时读到后段已经失去重点，(3) 多个 subagent 竞争时，长的反而输给短而精准的。
 
-✅ **改成**（精简到 2-3 句，留最重要的 trigger + 范围）：
+**问题在哪**：每个子助手的说明都会占掉主对话的空间。你自己加的子助手，说明加起来超过 15,000 token，[Claude Code 就会跳出警告](https://code.claude.com/docs/en/sub-agents#understand-automatic-delegation)。写太长，也看不出它跟别的子助手差在哪。
+
+✅ **改成**（两三句，只留时机和范围）：
+
 ```yaml
-description: Use PROACTIVELY before commits touching auth or payment code. Checks: hardcoded secrets, missing input validation, SQL injection risk. Returns issue list with file:line.
+description: Use proactively before commits touching auth or payment code. Checks: hardcoded secrets, missing input validation, SQL injection risk. Returns issue list with file:line.
 ```
 
-> 📌 **Description 写法 cheatsheet**：
-> 1. 开头 `Use PROACTIVELY when X` 或 `Use when user asks for Y`
-> 2. 列 2-4 个**具体会做的事**（不是“helpful”“comprehensive”这种空词）
-> 3. 讲**返回格式**（让主 session 知道接到的会是什么形状）
-> 4. **2-3 句就好**——精准 > 完整
-> 5. **Description 是语义匹配，不是精确关键词匹配**——关键词有帮助，但触发条件要写清楚
+> 📌 **写说明的五个重点**：
 >
-> 💡 **语言选择**：description 字段**建议用英文**——Claude 用英文训练，英文 trigger keyword（`PROACTIVELY` 等）效果最稳定。
+> 1. 开头写时机：`Use proactively when ...` 或 `Use when the user asks for ...`。
+> 2. 列出两到四件**具体会做的事**，不要只写“helpful”“comprehensive”。
+> 3. 写出它会交回什么，例如问题清单和行号。
+> 4. 两三句就好。
+> 5. 跟别的子助手分得开，一看就知道这件事该找谁。
+>
+> 💡 **中文还是英文？** 都可以。官方示例是英文，照着写比较好对照。重点是把时机写清楚。
 
 ---
 
-## §2 Composition pattern 怎么设计
+<a id="patterns"></a>
+<a id="2-composition-pattern-怎么设计"></a>
 
-要跑 2+ subagent 一起时，怎么组合？下面 3 种 pattern 是社群归纳的常见组合：
+## §2 几个子助手怎么分工
 
-![Subagent Composition — 3 种组合 Pattern](../resources/diagrams/subagent-composition-patterns.zh-Hans.png)
+要用两个以上的子助手，可以先看这三种排法：
 
-> 📊 **上图**：A 并行（最常用）/ B Pipeline（多 LLM 编排）/ C Meta-Agent（不推荐避坑）—— 先看全貌再读细节。
+![三种排法。Pattern A 不用等，几个助手同时各查各的。Pattern B 要等，前一步做完才换下一步。Pattern C 是一个助手把手上的工作再拆开，派给下一层的助手。](../resources/diagrams/subagent-composition-patterns.zh-Hans.png)
 
-### Pattern A — 平行隔离（最常用、最简单）
+> 先问一句：下一步要等谁的结果吗？不用等就用 A，要等就用 B。交出去的那件事还要再拆，才用 C。
 
-**何时用**：3 个任务**独立**，不需要互相沟通。例：
+### Pattern A：同时做（最常用，也最简单）
 
-- 4 个 file 都要做同样的 audit（spawn 4 个 `general-purpose`）
-- 同时跑“code review”+“找相关 paper”+“写 changelog”3 个独立任务
+**什么时候用**：几件事**各做各的**，不用等对方。例如：
 
-**怎么跑**：在同一条 prompt 列出独立任务，请 Claude 用不同 subagent 并行处理。再查看运行状态，确认是否真的同时进行。连续发送多条消息不保证并行；能同时运行多少个，取决于工具和设置。
+- 出门前，同时查餐厅、交通和天气。
+- 四个文件都要做同样的检查，一个文件派一个。
 
-**成本**：低（不需要 coordination）
+**怎么做**：在同一条提示词列出这几件事，请 Claude 分给不同的子助手同时做。发出后看一下运行状态，确认是不是真的同时在跑。分成好几条消息发，不保证会同时做。
 
-**陷阱**：3 个 subagent 看不到对方结果——如果有依赖关系要走 Pattern B；另外**也不能让多个 subagent 同时写到同一份文件**，会造成 write conflict / 文件损坏。
+**花费**：不用另外安排顺序，但每个子助手都会用掉自己的一份额度。
 
----
-
-### Pattern B — Pipeline 串接（多步骤协作）
-
-**何时用**：任务需要**步骤顺序**，前一个的 output 是后一个的 input。例：
-
-- Multi-LLM workflow：Claude planner → Codex implementer → Gemini reviewer
-- 文献研究 pipeline：splitter 切题 → 多 researcher 跑各 sub-query → reconciler 合稿
-
-**怎么跑**：写一个 skill / orchestrator（例如 [agent-collab-workspace](https://github.com/WenyuChiou/agent-collab-skills) plugin），它帮你按序派遣 subagent。**主 session 自己一个一个叫太累，也会出错**。
-
-**成本**：中（要 coordination 逻辑，要管 `.coord/` 中介文件）
-
-**陷阱**：(1) 每多一步，容错 surface 变大，(2) 一个 subagent 出错，整个 pipeline 卡住——所以每步都要写 acceptance criteria。
+**要注意**：子助手看不到彼此的结果。一件事要等另一件，就改用 Pattern B。也**不要让两个子助手同时改同一个文件**，后写的可能会盖掉先写的。
 
 ---
 
-### Pattern C — Meta-Agent（**不推荐**，列出来避坑）
+### Pattern B：接力做（一步接一步）
 
-**为什么存在**：理论上“一个 subagent 写出更多 subagent”听起来很 elegant。
+**什么时候用**：后一步要用到前一步的结果。例如：
 
-**为什么不推荐**：
+- 先整理书单，再写摘要，最后检查。
+- 一个列计划，一个照计划改代码，最后一个检查。
 
-1. **Context explosion 风险**——subagent 写的 subagent 写的 subagent... 失控
-2. **没人 audit 新建的 agent**——可能写出危险的 tools allowlist
-3. **Anthropic 官方示例都不这样用**——社群也未发展出可靠 pattern
-4. **debug 噩梦**——出错时不知道该怪原始 prompt、meta-agent，还是被生成的 agent
+**怎么做**：把顺序写成一个 Skill，让 Claude 照着一步一步派。[agent-collab-skills](https://github.com/WenyuChiou/agent-collab-skills) 是现成的例子。每次都自己一个一个叫，很容易漏掉步骤。
 
-**该怎么办**：你发现 task 重复很多，觉得“该写个 meta”——**请用 skill 或 template 取代**，不要走 meta-agent 路线。
+**花费**：除了每一步的额度，还要把中间的结果存下来，下一步才拿得到。
+
+**容易出错的地方**：步骤越多，越容易有一步做错。前面一步错了，后面会跟着卡住。所以每一步都要写清楚，做到什么才算完成。
 
 ---
 
-### 3 个 pattern 怎么选
+<a id="pattern-c--meta-agent不推荐列出来避坑"></a>
+
+### Pattern C：子助手再派子助手
+
+**什么时候用**：交出去的那件事，还可以再拆。例如检查代码的子助手找到两个可疑的地方，再各派一个去确认是不是真的有错。
+
+**怎么做**：Claude Code 的子助手默认就能再派子助手，从主对话往下[最多三层](https://code.claude.com/docs/en/sub-agents#let-subagents-spawn-their-own-subagents)（2026-12-22 查核）。有写 `tools` 清单的子助手，清单里要有 `Agent` 才派得出去。
+
+**要注意**：
+
+- 层数越多，用掉的额度越多，出错时也越难找是哪一个。能用 Pattern A 直接分开做，就先用 A。
+- 不想让某个子助手再往下派，它的 `tools` 清单就不要放 `Agent`。
+- 想全部关掉，把环境变量 `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` 设成 `1`。
+- 常用的子助手，先自己写好配置文件、看过它能用哪些工具。别让助手边做边帮你加新的。
+
+---
+
+### 三种排法怎么选
 
 <div align="center" markdown="1">
 
-| 你的情境 | 用哪个 |
+| 你的情况 | 用哪个 |
 |:---|:---|
-| 3 个独立任务，结果各回主 session | **Pattern A** |
-| 多步骤协作，有 input → output 依赖 | **Pattern B** |
-| 想“自动生成 subagent” | **不要做**（去想为什么，通常 skill / template 更合适）|
+| 几件事互不相关，各自交回结果 | **Pattern A** |
+| 后一步要用到前一步的结果 | **Pattern B** |
+| 交出去的那件事还要再拆 | **Pattern C**（先限制工具和层数） |
 
 </div>
 
-**下一步要等谁的结果？** 三个助手能各查一份数据，就同时查（Pattern A）。如果下一步要等书单整理好才能写摘要，就照顺序做（Pattern B）。
-
 ---
 
-## §3 自制 subagent 的 debug 工具
+<a id="debug"></a>
+<a id="3-自制-subagent-的-debug-工具"></a>
 
-> 📌 **跟 [B4 5.5 §易混淆 5 条 Gotcha](../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能) 角度不同**——
-> 5.5 Gotcha 是 "**best-practice-oriented**"：写 subagent 时就要注意的事
-> 子助手运行失败时，先检查下面 **5 个地方**。
-> 内容有 3 条重叠（tools / model / memory）但视角不同，可分开读
+## §3 子助手没照预期做，从哪里查起
 
-写了 `.claude/agents/<name>.md`，结果不如预期——下面是 debug 的 5 个切点：
+> 📌 派工前，先看 [B4 5.5 的三个检查](../stages/05-claude-code-ecosystem.zh-Hans.md#subagent-preflight-checks)。
+> 子助手没照预期做，就依序查下面 **5 个地方**。
 
-### 切点 1: 确认 Claude Code 看得到你的 agent
+### 检查 1：Claude Code 看得到它吗？
 
 在 Claude Code 对话里问：
 
 ```text
 你现在可以派哪些 subagent？
 ```
-**预期**：回答里有你写的那个 name。**没有**：
 
-- 文件位置错（应该在 `~/.claude/agents/<name>.md` global 或 `<repo>/.claude/agents/<name>.md` project-level；**同名时 project-level 覆盖 global**）
-- YAML frontmatter 语法错（例如 `---` 没包好、`name:` 字段拼错）
-- 名字冲突（同名 agent 被覆盖）
+回答里应该有你写的名称。没有的话，看看是不是：
 
----
-
-### 切点 2: 确认 description 写得会被选
-
-跑这个 prompt 测 Claude 会不会自主派遣：
-```
-描述 1 个会触发你 subagent 的情境（不要直接叫名字），看 Claude 派的是谁。
-```
-
-**Claude 没派遣你 agent**：description 写得让 Claude 看不出“我该派遣这个”。
-
-- 缺 `PROACTIVELY` keyword → 加上
-- 条件太抽象 → 改成具体 trigger
-- 跟其他 agent 描述重叠 → 写出**独特性**
+- **放错位置**：只给这个项目用，放 `.claude/agents/<名称>.md`。所有项目都要用，放 `~/.claude/agents/<名称>.md`。两边同名时，Claude Code 会用项目里的那一份。
+- **设置区写错**：`---` 要在文件的第一行，`name` 和 `description` 都要填。
+- **名称重复**：跟别的子助手同名，换一个名称。
 
 ---
 
-### 切点 3: 确认工具权限正确
+### 检查 2：说明有写“什么时候用”吗？
 
-subagent 派完报“I don't have access to X tool”——`tools:` 白名单漏写。
+讲一个应该用到它的情况，但不要说出它的名字，看 Claude 派的是谁。例如你写的是检查代码的子助手，就在改完代码后说：
+
+```text
+我改好了，准备 commit。
+```
+
+没派到它，就回头改 [§1 的说明](#description)：
+
+- 没写 `proactively`：加上去。
+- 时机太笼统：改成具体的情况。
+- 跟别的子助手很像：写出不一样的地方。
+
+---
+
+### 检查 3：它有需要的工具吗？
+
+它回报“I don't have access to X tool”，就是 `tools:` 清单漏了。
 
 ```yaml
 # 常忘的工具：
@@ -226,15 +249,16 @@ tools:
   - Bash       # 跑 git / pytest
   - WebFetch   # 读外部 URL
   - WebSearch  # 上网搜
+  - Agent      # 要让它再派子助手才加
 ```
 
-> ⚠️ **陷阱**：`tools:` 写**空字符串** `tools: ""` 或**省略整个字段**，都不等于“没工具”——两种情况都**继承主 session 全部工具**。要限制就**明写清单**。
+> ⚠️ **没写 `tools:`，不代表没有工具。** 它会拿到主对话能用的工具。想限制，就把清单写出来。
 
 ---
 
-### 切点 4: 确认 model 不会默默烧大钱
+### 检查 4：它用了比较贵的模型吗？
 
-subagent 没指定 `model:` = 跟主 session 用同一个。主 session 是 Opus，subagent 也 Opus，token 烧 4x。
+没写 `model`，就跟主对话用同一个模型。简单的查找工作，可以指定较小的模型，再用用量记录比较。
 
 ```yaml
 # 大多数任务 sonnet 就够：
@@ -247,40 +271,44 @@ model: haiku
 # model: opus
 ```
 
-看 session 结束后 Claude Code 显示的 token 统计（右下角 status bar 或 session summary），或用 `/clear` 后对比前后用量。
+想知道这次用了多少，在 Claude Code 输入 `/usage`。
 
 ---
 
-### 切点 5: 确认 prompt 是 self-contained
+### 检查 5：任务有没有写完整？
 
-subagent **看不到主 session 对话**——每次派遣都是**全新 context**。
+子助手**看不到你们前面的对话**，每次都从头开始。
 
-❌ **错的 prompt**：
+❌ **它看不懂的写法**：
+
 ```
 Review the changes we discussed.
 ```
-subagent 看不到“我们讨论的”是什么，会自己乱猜。
 
-✅ **对的 prompt**：
+它不知道“刚刚讨论的”是哪些，只能猜。
+
+✅ **它看得懂的写法**：
+
 ```
 Review the staged changes in this repo (git diff --cached). Focus: security
 issues, error handling gaps. Per-issue: file:line + suggested fix.
 ```
-**全 self-contained**——subagent 可以靠这段 prompt 跑起来，不需要“之前的 context”。
+
+这段话自己就说完了：看哪里、找什么、怎么回报。
 
 ---
 
-### 5 切点 quick check
+### 快速对照
 
 <div align="center" markdown="1">
 
-| 症状 | 切点 |
+| 你看到什么 | 先查哪里 |
 |:---|:---|
-| Claude 列不出你的 subagent | 切点 1（文件位置 / YAML 语法）|
-| Claude 不主动派遣 | 切点 2（description 写法）|
-| subagent 报“no access to X tool” | 切点 3（tools 白名单）|
-| Token 账单暴增 | 切点 4（model 没指定）|
-| subagent 跑乱、行为怪 | 切点 5（prompt 不 self-contained）|
+| Claude 没列出你的子助手 | 检查 1（位置和设置区） |
+| Claude 不会主动派它 | 检查 2（说明） |
+| 它说没有某个工具 | 检查 3（工具清单） |
+| 额度用得特别快 | 检查 4（模型） |
+| 做的事跟你想的不一样 | 检查 5（任务写完整） |
 
 </div>
 
@@ -288,7 +316,7 @@ issues, error handling gaps. Per-issue: file:line + suggested fix.
 
 ## 接下来
 
-- **想看更多 dispatch recipe** → [`subagent-cookbook.zh-Hans.md`](./subagent-cookbook.zh-Hans.md)（15 个复制粘贴即用的派遣 prompt）
-- **想理解 subagent 跟 skill / MCP 的层次关系** → [B4 的 5.5](../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能)
-- **想跑 multi-agent coordination**（Pattern B）→ [agent-collab-skills](https://github.com/WenyuChiou/agent-collab-skills) plugin
-- **词汇快查** → [`glossary.zh-Hans.md` § 5. Claude Code 生态](./glossary.zh-Hans.md#subagent子-agent)
+- **想看更多可以直接复制的提示词** → [派工示例集](./subagent-cookbook.zh-Hans.md)
+- **想弄懂子助手、Skill 和 MCP 差在哪里** → [B4 的 5.5](../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能)
+- **想让好几个助手接力** → [agent-collab-skills](https://github.com/WenyuChiou/agent-collab-skills)
+- **查名词** → [词汇表的 Subagent](./glossary.zh-Hans.md#subagent子助手)

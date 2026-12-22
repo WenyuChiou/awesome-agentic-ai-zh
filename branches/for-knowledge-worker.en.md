@@ -2,7 +2,7 @@
 
 > [繁體中文](./for-knowledge-worker.md) | [简体中文](./for-knowledge-worker.zh-Hans.md) | **English**
 
-<!-- freshness: canonical=branches/for-knowledge-worker.md; verified_on=2026-08-29; scope=apps,connectors,mcp,workflow-automation,permissions,project-status; max_age_days=90 -->
+<!-- freshness: canonical=branches/for-knowledge-worker.md; verified_on=2026-12-22; scope=apps,connectors,mcp,workflow-automation,permissions,project-status; max_age_days=90 -->
 
 > [← Back to the main route](../README.en.md) · New to AI assistants? Try the meeting notes exercise below. Try the task once before connecting tools for repeat work.
 
@@ -23,7 +23,7 @@ Try the first exercise on this page. To learn more after that, pick a track for 
 |:---|:---|:---|
 | Organize meeting notes, emails and weekly reports | **Track A** | [A1 Hand over a task](./for-everyday-users.en.md#reminder-practice) |
 | Connect a calendar or cloud drive | **Track A** | [A2 Connections and permissions](./for-everyday-users.en.md#agent-permissions) |
-| Turn something you do every week into one workflow | **Track A** | [A4 Build a workflow](./for-everyday-users.en.md#build-a-workflow) |
+| Turn something you do every week into one workflow | **Track A** | [A3 Make a Skill](./for-everyday-users.en.md#make-a-skill), then [A4 Build a workflow](./for-everyday-users.en.md#build-a-workflow) |
 | Change many files at once, or edit a small tool | **Track B** | [B1 Change one line, then undo it](../tracks/cli/A1-cli-intro.en.md) |
 | Build a tool your colleagues can use too | **Track C** | [C1 Tools and the loop](../stages/03-tool-use-and-hello-agent.en.md) |
 
@@ -44,11 +44,11 @@ New to AI assistants? Whichever track you pick, try the [shared foundation, Stag
 - **Private Data**: company, customer, employee, or personal data; do not give it to a new tool without policy and permission.
 - **Human Review**: compare with the Source, check content, tone, recipients, and omissions before use.
 - **App／Connector**: a bridge from an AI service to Gmail, Drive, Slack, and similar sources. ChatGPT renamed Connectors to Apps; other services may still use Connector.
-- **MCP Server**: a service exposing data or tools to compatible clients through MCP; it is not a ChatGPT App or automatic approval.
-- **Workflow Automation** — When someone submits a form, the system creates a task. The form submission is the trigger. Creating the task is the action.
+- **MCP Server**: a small program built to the shared MCP standard. Assistants that support MCP can plug into it to get data or use tools. It is not a ChatGPT App, and it does not mean your company has approved it.
+- **Workflow Automation**: the system acts when something happens. When someone submits a form, it creates a task. The form submission is the trigger. Creating the task is the action.
 - **Approval Gate**: a pause for human confirmation before sending, posting, editing, or deleting.
 
-**Do not conflate them: App／Connector is a service bridge; MCP Server is a protocol endpoint; Workflow Automation repeats triggers, conditions, and actions.** One product may include more than one of them, but the names are not interchangeable.
+**These three names mean different things.** An App or Connector is a bridge inside an AI service. An MCP Server is a small program you connect. Workflow Automation runs by itself when a condition is met. One product may include all three.
 
 <a id="first-exercise"></a>
 ## 🛠 First exercise: turn meeting notes into a checkable action table
@@ -76,9 +76,8 @@ If the owner or due
 date is missing,
 write “unknown” only
 in the missing field
-and
-mark Needs confirmation
-“yes”.
+and mark Needs
+confirmation “yes”.
 Do not invent names
 or dates.
 Do not send, post to
@@ -99,7 +98,7 @@ we’ll decide whether
 to email all customers.
 ```
 
-**Check the draft yourself (Human Review).** Friday applies to the page. Lin’s deadline is “unknown.” The support lead has until September 3 to check the template. No one has decided whether to send the email. Before sharing, check for sensitive details and verify the recipients.
+**Check the draft yourself (Human Review).** Friday applies to the page. Lin’s deadline is “unknown.” The notes don’t say who publishes the page, so that owner is “unknown” too. The support lead has until September 3 to check the template. No one has decided whether to send the email. Before sharing, check for sensitive details and verify the recipients.
 
 <a id="tier-recommendations"></a>
 ## 📚 Choose an entry point
@@ -132,16 +131,16 @@ to email all customers.
 </table>
 </div>
 
-Do not install MCP just because you see it. Ask whether an in-service App／Connector is safe enough; go to [B4](../stages/05-claude-code-ecosystem.en.md) to practice connecting MCP only if you need a custom tool or want to use the same tool with another assistant.
+Do not install MCP just because you see it. First ask whether an in-service App／Connector is safe enough. Need a custom tool, or the same tool in another assistant? Then take Track B and practice connecting MCP in [B4](../stages/05-claude-code-ecosystem.en.md).
 
 <a id="reading"></a>
 ## 📖 Required reading
-1. [OpenAI — Apps in ChatGPT](https://help.openai.com/en/articles/11487775-connectors-in): capabilities, plans, regions, and admin limits.
+1. [OpenAI — Connected apps in ChatGPT](https://help.openai.com/en/articles/11487775-connectors-in): capabilities, plans, regions, and admin limits.
 2. [Anthropic — Skills, Connectors and Plugins directory](https://support.claude.com/en/articles/14328846-browse-skills-connectors-and-plugins-in-one-directory): distinguish the three and do not treat installation as approval.
 3. [Google — Gemini Connected Apps](https://support.google.com/gemini/answer/14959807?co=GENIE.Platform%3DDesktop&hl=en): admin, account, and source limits.
 4. [Microsoft — Understand Copilot connectors](https://support.microsoft.com/en-us/microsoft-365-copilot/understand-copilot-connectors): connectors should see only content the user already may access.
 5. [Model Context Protocol — Registry](https://modelcontextprotocol.io/registry/about): Preview metadata is not code security review.
-6. [Zapier — workflow quick start](https://help.zapier.com/hc/en-us/articles/22234847450893-Zap-workflows-quick-start-guide): triggers, actions, testing, and publishing.
+6. [Zapier — Classic Zaps quick start guide](https://help.zapier.com/hc/en-us/articles/22234847450893-Zap-workflows-quick-start-guide): triggers, actions, testing, and publishing.
 
 **Optional · Gemini agent for business** runs multi-step tasks from Google Workspace. For example, ask it to gather action items from Gmail into Sheets for you to check. The global rollout began on 2026-12-09 and timing varies by account and organization. **Minis**, configurable agents for repeated tasks, are still in preview. ([Google Cloud documentation](https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent)) <small>Access checked · 2026-12-11 UTC</small>
 
@@ -149,7 +148,7 @@ Do not install MCP just because you see it. Ask whether an in-service App／Conn
 ## ⭐ Curated tools, projects, and official entry points
 Stars are this project’s teaching-fit ratings, not GitHub stars. Ask an administrator before using a cloud service; self-hosted tools still need updates, backups, permissions, and data-flow checks.
 
-<small>Data verified: 2026-08-29 UTC</small>
+<small>Data verified: 2026-12-22 UTC</small>
 
 <a id="workflow-tools"></a><strong>Workflow tools:</strong> use for repeated work; keep the first version at draft or Approval Gate.<br>
 <a id="knowledge-worker-skills"></a><strong>Knowledge-worker Skills:</strong> reusable methods do not grant company-system access.<br>
@@ -167,6 +166,7 @@ Stars are this project’s teaching-fit ratings, not GitHub stars. Ask an admini
 
 <a id="workflows-you-can-build-by-frequency"></a>
 <details markdown="1"><summary>🧪 Expand: advanced office workflows and product-manager use</summary>
+
 | Work | Safe first version | Automate later |
 |---|---|---|
 | Email triage | De-identified test messages; draft classifications/replies | Admin-approved inbox; Approval Gate before sending |
@@ -176,6 +176,7 @@ Stars are this project’s teaching-fit ratings, not GitHub stars. Ask an admini
 | Knowledge Base | Classify a few documents | Back up and sample-check before batch retagging |
 </details>
 <details markdown="1"><summary>🔐 Expand: account, data, permission, and cost checks</summary>
+
 - Ask whether the organization approves the tool, account, region, and data use.
 - Grant minimum permissions; approve reading and writing separately.
 - Keep secrets in credential stores or environment variables, never prompts, documents, or screenshots.
@@ -183,6 +184,7 @@ Stars are this project’s teaching-fit ratings, not GitHub stars. Ask an admini
 - Check plans, runs, models, and storage; set budget alerts. When finished, stop workflows, revoke connections, and delete test data.
 </details>
 <details markdown="1"><summary>🧯 Expand: alternatives and troubleshooting</summary>
+
 - Missing data: confirm direct Source access, then account, dates, sync, and admin settings.
 - Duplicate tasks: check whether an action retriggers itself; add unique IDs or deduplication.
 - Invented Owner/Due date: require Source sentence and Needs confirmation.
@@ -201,6 +203,6 @@ Stars are this project’s teaching-fit ratings, not GitHub stars. Ask an admini
 **Next stop: pick one.**
 
 - You tidy up notes after every weekly meeting. [Turn the steps into a Skill](./for-everyday-users.en.md#make-a-skill).
-- You want to go all the way from an email to the calendar. See [A4 Build a workflow](./for-everyday-users.en.md#build-a-workflow). It stops to ask you before sending anything.
-- You want to connect company data. Ask [five questions](../stages/05-claude-code-ecosystem.en.md#before-you-connect) first, then practice a read-only connection in [B4](../stages/05-claude-code-ecosystem.en.md).
+- You want to go all the way from an email to the calendar. Do A3 first, then see [A4 Build a workflow](./for-everyday-users.en.md#build-a-workflow). It stops to ask you before sending anything.
+- You want to connect company data. Ask [five questions](../stages/05-claude-code-ecosystem.en.md#before-you-connect) first. To connect it yourself, finish B1–B3 on Track B. Then practice a read-only connection in [B4](../stages/05-claude-code-ecosystem.en.md).
 - You want to build a tool your colleagues can use too. Take Track C, starting with [C1](../stages/03-tool-use-and-hello-agent.en.md).

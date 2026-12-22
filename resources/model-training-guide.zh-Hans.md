@@ -24,11 +24,11 @@
 
 **RAG**（Retrieval-Augmented Generation）：先找相关资料，再依资料回答。
 
-回到请假的问题。让助手先查最新规章，再引用条文回答，就能用到新数据。图右边的 **Agent 系统**可以想成 **Model + Harness**。模型判断下一步，**Harness（运行架构）**提供工具、检查权限并决定何时停下。提示词、查到的文档和记忆都能帮助模型回答，通常不会改变权重。
+回到请假的问题。让助手先查最新规章，再引用条文回答，就能用到新数据。图左下角的 **Agent 系统**可以想成 **Model + Harness**。模型判断下一步，**Harness（执行架构）** 提供工具、检查权限并决定何时停下。提示词、查到的文档和记忆都能帮助模型回答，通常不会改变权重。
 
-![从数据、预训练、后训练到推理。右侧列出 Agent 系统可搭配的提示词、RAG、记忆、工具与执行架构。](./diagrams/model-lifecycle-to-agent.zh-Hans.png)
+![上排第 1 到 3 格是数据、预训练和基础模型。第 4 格是后训练，用 SFT、DPO、RLHF 三种方法教。第 5 格是指令模型。右下第 6 格是推理，读这次的问题，写出回答。左下是 Agent 系统，有提示词、先查再答（RAG）、记忆、工具和执行架构，箭头指向推理。](./diagrams/model-lifecycle-to-agent.zh-Hans.png)
 
-## 🧩 先认识方法，不必先实作
+## 🧩 先认识方法，不必先动手
 
 <table align="center">
 <thead><tr><th scope="col">目的</th><th scope="col">方法</th><th scope="col">白话意思</th><th scope="col">会改变权重吗？</th></tr></thead>
@@ -72,7 +72,7 @@
 <thead><tr><th scope="col">分类</th><th scope="col">资源</th><th scope="col">推荐度</th><th scope="col">你会学到什么</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">先分清主线</th><td><a href="https://openai.com/policies/how-chatgpt-and-our-foundation-models-are-developed/">OpenAI：模型如何开发</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>数据、训练与模型之间的关系。</td></tr>
-<tr><td><a href="https://developers.google.com/machine-learning/crash-course/llm/tuning">Google：LLM（Large Language Model，能读写语言的模型） 调整</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Prompt Engineering、Fine-tuning 与 Distillation 的边界。</td></tr>
+<tr><td><a href="https://developers.google.com/machine-learning/crash-course/llm/tuning">Google：怎么调整语言模型</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Prompt Engineering、Fine-tuning 与 Distillation 的边界。</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">学习 Post-training</th><td><a href="https://openai.com/index/introducing-gpt-oss/">OpenAI：gpt-oss</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>一个模型家族如何描述 Pre-training、SFT 与 RL。</td></tr>
@@ -118,6 +118,6 @@
 - [ ] 我知道 LoRA/PEFT、Distillation 与 Quantization 解决的问题不同。
 - [ ] 我不会因为看到一个新名词，就立刻开始昂贵的训练工作。
 
-> [← 回到 Stage 1，继续第一次模型调用](../stages/01-llm-basics.zh-Hans.md)
+> [← 回到 Stage 1](../stages/01-llm-basics.zh-Hans.md)　读完可以接 [Stage 2 · 提示词](../stages/02-prompt-engineering.zh-Hans.md)。
 
 <small>模型训练、调整与部署方法查核于 2026-12-16 UTC。</small>

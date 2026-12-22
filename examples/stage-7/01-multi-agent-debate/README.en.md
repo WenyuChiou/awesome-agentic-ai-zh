@@ -16,10 +16,10 @@ Pairs with Option A in [C4 — Agent Production Engineering: Testable, Observabl
 
 ## Run the model-free tests first
 
-Open PowerShell in this folder and copy:
+Open PowerShell in this folder and copy. On macOS or Linux, use the [other set of commands](#macos-linux).
 
 ```powershell
-py -3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe test.py
 .\.venv\Scripts\python.exe test_anthropic.py
@@ -30,16 +30,11 @@ Two `🎉` messages mean the three calls, empty-output checks, and Judge format 
 <details markdown="1">
 <summary>Path A: Run a real debate with Ollama</summary>
 
-1. Install [Ollama](https://ollama.com/), then prepare the model:
+1. Install [Ollama](https://ollama.com/) and open it. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open.
+2. Back in the first window, download the model and run the example:
 
    ```powershell
    ollama pull qwen3.5:4b
-   ollama serve
-   ```
-
-2. Open another PowerShell window:
-
-   ```powershell
    .\.venv\Scripts\python.exe starter.py
    ```
 
@@ -52,17 +47,40 @@ Ollama does not charge a provider model API fee. Downloads, electricity, hardwar
 
 ```powershell
 $env:ANTHROPIC_API_KEY = "paste-your-key"
-$env:MODEL = "claude-haiku-4-5-20251001"
 .\.venv\Scripts\python.exe starter_anthropic.py
 ```
 
-This exercise calls the model three times. Haiku 4.5 costs `$1 / 1M` input tokens and `$5 / 1M` output tokens:
+This exercise calls the model three times. The program uses `claude-haiku-4-5-20251001` by default. Haiku 4.5 costs `$1 / 1M` input tokens and `$5 / 1M` output tokens:
 
 ```text
 estimated cost = (input_tokens × $1 / 1M) + (output_tokens × $5 / 1M)
 ```
 
 This formula is an estimate, not a billing guarantee. Before your first run, set a `$1` provider spend limit in the Anthropic Console. Remove the key from PowerShell when you finish.
+
+</details>
+
+<a id="macos-linux"></a>
+<details markdown="1">
+<summary>Commands for macOS and Linux</summary>
+
+Run the tests, then try it with Ollama. This path has no model fees.
+
+```bash
+uv venv --python 3.11 --seed .venv
+./.venv/bin/python -m pip install -r requirements.txt
+./.venv/bin/python test.py
+./.venv/bin/python test_anthropic.py
+ollama pull qwen3.5:4b
+./.venv/bin/python starter.py
+```
+
+To compare Claude, run these two lines. It charges by usage.
+
+```bash
+export ANTHROPIC_API_KEY="paste-your-key-here"
+./.venv/bin/python starter_anthropic.py
+```
 
 </details>
 

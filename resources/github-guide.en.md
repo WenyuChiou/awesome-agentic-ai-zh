@@ -39,13 +39,15 @@ Found a typo? Here’s where to report it and how to suggest a fix.
 
 Find a commit in **History**. Its **Diff** shows which lines changed. The author’s name alone doesn’t prove identity.
 
-![Commit locally, push a branch, open a PR, then merge](diagrams/github-change-flow.en.png)
+![On your computer, create a branch and commit the change, then push it to GitHub. Open a pull request, merge it after a review, and pull the new main back to your computer.](diagrams/github-change-flow.en.png)
 
 For more, see [GitHub's introduction](https://docs.github.com/en/get-started/using-github/hello-world), [licensing guidance](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository), and [Git version history](https://git-scm.com/book/en/v2/Git-Basics-Viewing-the-Commit-History).
 
 ### Put your edited document on GitHub
 
-1. <strong>Branch</strong> — Create a branch so you can fix the typo without changing `main`.
+The picture shows five key steps. Here they are split into seven.
+
+1. <strong>Branch</strong>: create a branch so you can fix the typo without changing `main`.
 2. <strong>Edit and save</strong>: change the document, save it, and check it.
 3. <strong>git add / Staging Area</strong>: select changes for the next record.
 4. <strong>Commit</strong>: save a version record on your computer.
@@ -56,7 +58,7 @@ For more, see [GitHub's introduction](https://docs.github.com/en/get-started/usi
 <details markdown="1">
 <summary>Want to try it? See the commands</summary>
 
-Use your own [practice repository](https://docs.github.com/en/get-started/using-github/hello-world). Follow the [setup guide](https://docs.github.com/en/get-started/git-basics/set-up-git) to install Git and connect to GitHub.
+Use your own [practice repository](https://docs.github.com/en/get-started/using-github/hello-world). Follow [GitHub’s own guide](https://docs.github.com/en/get-started/git-basics/set-up-git) to install Git and connect to GitHub.
 
 <strong>Clone</strong>: download the files and version history to your computer; follow the [official steps](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository).
 
@@ -148,7 +150,7 @@ Find the numbered red boxes in our project screenshots. On a phone, open the ful
 Stars show reading priority. ⭐⭐⭐⭐⭐ essential, ⭐⭐⭐⭐ recommended, ⭐⭐⭐ reference.
 
 <table align="center">
-  <thead><tr><th scope="col">Topic</th><th scope="col">Resource</th><th scope="col">Who it's for</th><th scope="col">Recommendation</th><th scope="col">Why recommended / Notes</th></tr></thead>
+  <thead><tr><th scope="col">Topic</th><th scope="col">Resource</th><th scope="col">Who it's for</th><th scope="col">Rating</th><th scope="col">Why recommended / Notes</th></tr></thead>
 <tbody>
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Git</th><td><a href="https://git-scm.com/book/en/v2">Pro Git book</a></td><td>Want to understand Git fully</td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Free, complete reference book.</td></tr>
     <tr><td><a href="https://www.atlassian.com/git/tutorials">Atlassian Git Tutorials</a></td><td>Want to understand branch, merge, and work order with pictures</td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Common workflows explained with diagrams.</td></tr>

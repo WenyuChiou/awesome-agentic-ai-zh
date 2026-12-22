@@ -44,7 +44,10 @@ def test_connector_questions_precede_first_connector_action(locale: str) -> None
     block = re.search(r'<!-- connector-safety:start -->(.*?)<!-- connector-safety:end -->', visible, re.S)
     assert block is not None
     assert len(re.findall(r"^\d\. ", block[1], re.M)) == 4
-    assert "Approval Gate" in block[1]
+    # The term table above the questions pairs this name with "Approval Gate".
+    gate = {"": "人工核准關卡", ".en": "Approval Gate", ".zh-Hans": "人工批准关卡"}[locale]
+    assert f"**{gate}**" in block[1]
+    assert visible.index("Approval Gate") < block.start()
     # The four questions come before any link that opens a connector, and before the optional try-out.
     assert "https://" not in visible[: block.start()]
     try_out = {"": "選做：真的連一次行事曆", ".en": "Optional: try a real connection", ".zh-Hans": "选做：真的连一次日历"}[locale]

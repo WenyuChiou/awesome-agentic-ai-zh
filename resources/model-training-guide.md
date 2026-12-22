@@ -24,9 +24,9 @@
 
 **RAG**（Retrieval-Augmented Generation）：先找相關資料，再依資料回答。
 
-回到請假的問題。讓助手先查最新規章，再引用條文回答，就能用到新資料。圖右邊的 **Agent 系統**可以想成 **Model + Harness**。模型判斷下一步，**Harness（執行架構）**提供工具、檢查權限並決定何時停下。提示詞、查到的文件和記憶都能幫助模型回答，通常不會改變權重。
+回到請假的問題。讓助手先查最新規章，再引用條文回答，就能用到新資料。圖左下角的 **Agent 系統**可以想成 **Model + Harness**。模型判斷下一步，**Harness（執行架構）** 提供工具、檢查權限並決定何時停下。提示詞、查到的文件和記憶都能幫助模型回答，通常不會改變權重。
 
-![從資料、預訓練、後訓練到推論。右側列出 Agent 系統可搭配的提示詞、RAG、記憶、工具與執行架構。](./diagrams/model-lifecycle-to-agent.png)
+![上排第 1 到 3 格是資料、預訓練和基礎模型。第 4 格是後訓練，用 SFT、DPO、RLHF 三種方法教。第 5 格是指令模型。右下第 6 格是推論，讀這次的問題，寫出回答。左下是 Agent 系統，有提示詞、先查再答（RAG）、記憶、工具和執行架構，箭頭指向推論。](./diagrams/model-lifecycle-to-agent.png)
 
 ## 🧩 先認識方法，不必先實作
 
@@ -72,7 +72,7 @@
 <thead><tr><th scope="col">分類</th><th scope="col">資源</th><th scope="col">推薦度</th><th scope="col">你會學到什麼</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">先分清主線</th><td><a href="https://openai.com/policies/how-chatgpt-and-our-foundation-models-are-developed/">OpenAI：模型如何開發</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>資料、訓練與模型之間的關係。</td></tr>
-<tr><td><a href="https://developers.google.com/machine-learning/crash-course/llm/tuning">Google：LLM（Large Language Model，能讀寫語言的模型） 調整</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Prompt Engineering、Fine-tuning 與 Distillation 的邊界。</td></tr>
+<tr><td><a href="https://developers.google.com/machine-learning/crash-course/llm/tuning">Google：怎麼調整語言模型</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Prompt Engineering、Fine-tuning 與 Distillation 的邊界。</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">學 Post-training</th><td><a href="https://openai.com/index/introducing-gpt-oss/">OpenAI：gpt-oss</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>一個模型家族如何描述 Pre-training、SFT 與 RL。</td></tr>
@@ -118,6 +118,6 @@
 - [ ] 我知道 LoRA／PEFT、Distillation 與 Quantization 解決的問題不同。
 - [ ] 我不會因為看到一個新名詞，就立刻開始昂貴的訓練工作。
 
-> [← 回到 Stage 1，繼續第一次模型呼叫](../stages/01-llm-basics.md)
+> [← 回到 Stage 1](../stages/01-llm-basics.md)　讀完可以接 [Stage 2 · 提示詞](../stages/02-prompt-engineering.md)。
 
 <small>模型訓練、調整與部署方法查核於 2026-12-16 UTC。</small>

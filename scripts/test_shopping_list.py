@@ -1,6 +1,7 @@
 """The B1 and B2 practice project must break, and be fixable, exactly as the lessons say."""
 from pathlib import Path
 import importlib.util
+import os
 import re
 import subprocess
 import sys
@@ -42,7 +43,8 @@ def unpack(tmp_path, language):
 
 
 def run(folder, *args):
-    result = subprocess.run([sys.executable, "-B", *args], cwd=folder, capture_output=True, text=True, encoding="utf-8")
+    result = subprocess.run([sys.executable, "-B", *args], cwd=folder, capture_output=True, text=True, encoding="utf-8",
+                            env={**os.environ, "PYTHONIOENCODING": "utf-8"})
     return result.returncode, result.stdout + result.stderr
 
 
@@ -114,3 +116,45 @@ def test_track_c_gets_the_same_folder_ready_by_replacing_one_line(tmp_path, lang
     program.write_text(source.replace(old, new), encoding="utf-8")
     code, output = run(folder, "-m", "unittest")
     assert code == 0 and "Ran 4 tests" in output and output.rstrip().endswith("OK")
+
+
+@every_kit
+def test_review_exercise_hides_one_mistake_that_the_four_tests_miss(tmp_path, language):
+    folder = unpack(tmp_path, language)
+    page = lesson("stages/review-and-trim", language)
+    assert f"](../examples/shopping-list/{build.KITS[language]})" in page
+    exercise = page.split('<a id="review"></a>', 1)[1].split('<a id="trim"></a>', 1)[0]
+    change, recipe, question, fix = re.findall(r"```python\n(.*?)```", exercise, re.S)
+    buy_eggs = QUOTES[language][-1]
+    program, tests = folder / "shopping.py", folder / "test_shopping.py"
+    source = program.read_text(encoding="utf-8")
+    end = "return result\n"
+    before, after = source.split("def to_buy", 1)
+    program.write_text(before + change + after.split(end, 1)[1], encoding="utf-8")
+
+    # It looks finished: every test passes and the list is right.
+    code, output = run(folder, "-m", "unittest")
+    assert code == 0 and "Ran 4 tests" in output and output.rstrip().endswith("OK")
+    assert run(folder, "shopping.py")[1] == buy_eggs + "\n" and buy_eggs in exercise
+
+    # The reader's own example: a third food that is not at home never reaches the list.
+    old = re.search(r"^RECIPE = .*\n", source, re.M)[0]
+    wrong = program.read_text(encoding="utf-8").replace(old, recipe)
+    program.write_text(wrong, encoding="utf-8")
+    food = re.findall(r'"([^"]+)": \d', recipe)[-1]
+    assert food not in run(folder, "shopping.py")[1]
+
+    # The new question fails first, then the printed fix turns all five green.
+    existing = tests.read_text(encoding="utf-8")
+    assert existing.count("\n\n\nif __name__") == 1
+    tests.write_text(existing.replace("\n\n\nif __name__", f"\n\n{question}\n\nif __name__"), encoding="utf-8")
+    code, output = run(folder, "-m", "unittest")
+    assert code == 1 and "Ran 5 tests" in output and "failures=1" in output and "Ran 5 tests" in exercise
+    first, last = "        if food not in fridge:\n", "            have = 0\n"
+    head, rest = wrong.split(first, 1)
+    middle, tail = rest.split(last, 1)
+    assert (first + middle + last).count("\n") == 5
+    program.write_text(head + fix + tail, encoding="utf-8")
+    code, output = run(folder, "-m", "unittest")
+    assert code == 0 and "Ran 5 tests" in output and output.rstrip().endswith("OK")
+    assert food in run(folder, "shopping.py")[1]

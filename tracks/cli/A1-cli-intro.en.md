@@ -11,7 +11,7 @@
 
 Your friend An wrote a small shopping list program. The command in its README can’t find the file. Where is the mistake?
 
-An assistant finds the cause and changes one line. Then you undo it. **You don’t need to know how to code.** B1 and B2 use the same small project. [Get the practice folder](#practice-copy), or first see [where to open an assistant](#choose-cli).
+An assistant finds the cause and changes one line. Then you undo it. **You don’t need to know how to code.** [Get the practice folder](#practice-copy), or first see [where to open an assistant](#choose-cli).
 
 ## 📌 Learning Goals
 
@@ -45,7 +45,7 @@ Only have a phone or a chat app? Try [Track A](../../branches/for-everyday-users
 
 ## 🧩 Five Core Terms First
 
-Someone comes to fix your tap. You agree on the room, then check the work. Asking an assistant to change files is the same.
+When someone fixes your tap, you agree on the room, then check the work. An assistant is the same.
 
 <div class="reader-core-terms">
 <table align="center">
@@ -104,20 +104,22 @@ Read the line for your assistant. Which files can it read? Does it ask before it
 Inside are `README.txt`, the program `shopping.py` and the tests `test_shopping.py`. Here you change only `README.txt`.
 
 <a id="permission-modes"></a>
-**② Open only this folder and make it read-only.** Saying “don’t edit yet” won’t stop it. Use the setting. In a terminal, first type `cd` and a space, drag the folder into the window, and press Enter to go in.
+**② Open only this folder and make it read-only.** Saying “don’t edit yet” won’t stop it. Use the setting. In a terminal, type `cd` and a space, drag the folder in, and press Enter.
 
 | Assistant | How to choose “look, don’t edit” |
 |:---|:---|
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="middle" /> Claude Code | `claude --permission-mode plan` |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> Codex CLI | `codex --sandbox read-only --ask-for-approval never` |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> Codex in the ChatGPT app | Enter `/plan` for plan mode |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/grok.png" alt="" width="24" height="24" align="middle" /> Grok Build | Choose **Ask** in the chat box |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="middle" /> Copilot (VS Code) | Choose **Ask** as the agent |
-| <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="middle" /> Copilot CLI | Press `Shift+Tab` to switch to plan mode |
-| <img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="middle" /> OpenCode | Press `Tab` to switch to **Plan** |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="middle" /> Copilot CLI | `Shift+Tab` to plan mode |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="middle" /> OpenCode | `Shift+Tab` to **Plan** (`Tab` in 1.x) |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> Antigravity app | Type `/plan` before the question in ③ |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> Antigravity CLI | `agy --mode=plan` |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="middle" /> Gemini CLI | `gemini --approval-mode=plan` |
 
-<small>Settings checked · 2026-12-22 UTC · Codex from `codex --help` in 0.179.0</small>
+<small>Settings checked · 2026-12-22 UTC</small>
 
 **③ Ask it to find the cause.**
 
@@ -134,7 +136,7 @@ Don't edit files yet.
 
 It should say **line 4**. The README says `shoping.py`, but the file in the folder is `shopping.py`. One p is missing.
 
-You only see this by comparing the file names. A chat app can’t do that.
+You only find it by comparing file names. A chat app can’t do that.
 
 <details markdown="1">
 <summary>Does read-only have gaps too?</summary>
@@ -142,8 +144,9 @@ You only see this by comparing the file names. A chat app can’t do that.
 - **Claude Code**: `plan` blocks the file-editing tools, but the commands it runs while looking around may still change files. When it shows you a plan and asks whether to start, saying yes ends read-only mode.
 - **Codex**: read-only blocks writing, but it can still read other folders.
 - **OpenCode**: by default, it can read and write outside the workspace.
+- **Codex in the ChatGPT app** and **Antigravity**: `/plan` asks it to suggest an approach before it edits. The [ChatGPT](https://learn.chatgpt.com/docs/reference/slash-commands) and [Antigravity](https://antigravity.google/docs/plan) docs do not say that it locks your files.
 
-So keep only sample files in the practice folder, with no passwords or real data. An environment that limits which files an assistant can touch is called a **sandbox**.
+So keep only sample files in the practice folder, with no passwords or real data.
 
 </details>
 
@@ -152,10 +155,33 @@ So keep only sample files in the practice folder, with no passwords or real data
 <a id="hands-on-cli-1-edit-one-line-and-restore-the-copy"></a>
 ### Exercise 2: Change one line, then undo it
 
-**① Switch back to a mode that can edit files.** See which kind yours is.
+<a id="switch-mode"></a>
+**① Switch back to a mode that can edit files.**
 
-- **Asks before it edits.** Use `claude --permission-mode manual` or `codex --sandbox read-only --ask-for-approval on-request`. Codex asks before leaving read-only, and one yes can cover several edits. Copilot CLI and Gemini CLI ask by default. Antigravity CLI may edit right away, so in `/config`, set **Agent Mode** to `default`. If only one line changes, approve.
-- **Edits first, then lets you decide what to keep.** Grok Build, Copilot in VS Code and OpenCode work this way. Check the marks and undo anything wrong.
+| Assistant | How to switch | Asks before it edits? |
+|:---|:---|:---|
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="middle" /> Claude Code | If it asks about a plan, press `Esc` first. Then `Shift+Tab` until you see `manual mode on` | Yes |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> Codex CLI | `/permissions`, then **Read Only** (edits after approval) | Yes, but one yes can cover several edits |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> Codex in the ChatGPT app | Enter `/plan` again | No |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/grok.png" alt="" width="24" height="24" align="middle" /> Grok Build | Choose **Agent** | No |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="middle" /> Copilot (VS Code) | Choose **Agent** | No |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="middle" /> Copilot CLI | `Shift+Tab` to normal mode, not Autopilot | Yes |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="middle" /> OpenCode | `Shift+Tab` to **Build** | No |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> Antigravity app | Leave out `/plan`. If it shows a plan, click **Proceed** | No |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> Antigravity CLI | `Shift+Tab` until no mode shows at the bottom right | Yes |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="middle" /> Gemini CLI | `Shift+Tab` to Default | Yes |
+
+If it asks, approve only a one-line change. If not, check in ③ and restore in ④ if needed.
+
+<details markdown="1">
+<summary>Want to start a new chat instead?</summary>
+
+- Start Claude Code with `claude --permission-mode manual`.
+- Start Codex CLI with `codex --sandbox read-only --ask-for-approval on-request`. This was checked against `codex --help` in 0.179.0.
+- To make Antigravity CLI ask first every time you open it, enter `/config` and set **Agent Mode** to `default`.
+- Grok Build starts from a new chat when you change modes. To carry on, copy its last answer first, switch, then paste the answer back.
+
+</details>
 
 **② Paste this.**
 
@@ -172,9 +198,9 @@ before and after.
 
 **③ Open the file and look for yourself.** Line 4 should now be `python shopping.py`, and nothing else has changed. “Done” from the assistant doesn’t count.
 
-**④ Practice restoring.** Take another copy of the original `README.txt` from the zip file and replace the edited one. Open it. If line 4 says `shoping.py` again, the restore worked.
+**④ Practice restoring.** Take another copy of the original `README.txt` from the zip file and replace the edited one. If line 4 says `shoping.py` again, it worked.
 
-An undo button usually restores only files the assistant edited. It can’t take back commands that already ran.
+An undo button can’t take back commands that already ran.
 
 **⑤ Change it again, and keep it this time.** Paste the text from ② again and check. B2 uses this version.
 
@@ -190,16 +216,16 @@ An undo button usually restores only files the assistant edited. It can’t take
 ### Stuck? See which kind of problem it is
 
 - **It says you’re not signed in.** Check your account, not the permissions.
-- **It says writing isn’t allowed.** You may still be in read-only mode. Switch to the mode in Exercise 2.
+- **It says writing isn’t allowed.** You may still be in read-only mode. Switch as in Exercise 2.
 - **It changed something else too.** Restore the file. Name the file and line, then try again.
 - **It wants to read another folder.** Say no, and check that you opened only `shopping-list`.
 - **You have to repeat the rules every time.** Go to [B3](A2-cli-workflow.en.md#cli-5) to save them.
 
 ## 🎯 Curated Projects
 
-Which models can it use, and how do you set permissions? Find your tool in the [CLI agents guide](../../resources/cli-agents-guide.en.md).
+For models and permissions, see the [CLI agents guide](../../resources/cli-agents-guide.en.md).
 
-Stars show how strongly this course recommends it.
+Stars show how strongly this course recommends it. A **sandbox** limits what an assistant can touch.
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Featured coding agents" data-stage-projects="true">
 <table align="center">
@@ -210,14 +236,14 @@ Stars show how strongly this course recommends it.
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Official tools</th><td><a href="https://github.com/anthropics/claude-code"><img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="middle" /> claude-code</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>You use Anthropic</td><td>Turn on approval prompts</td></tr>
 <tr><td><a href="https://github.com/openai/codex"><img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> codex</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>You have a ChatGPT or OpenAI account</td><td>Check approvals and sandbox limits</td></tr>
 <tr><td><a href="https://github.com/google-gemini/gemini-cli"><img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="middle" /> gemini-cli</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>You already use Gemini CLI</td><td>Check sign-in and sandbox settings</td></tr>
-<tr><td><a href="https://github.com/xai-org/grok-build"><img class="aaz-brand-icon" src="../../resources/ui/brands/grok.png" alt="" width="24" height="24" align="middle" /> grok-build</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>You want to try Grok’s developer tools</td><td>Start in a practice folder</td></tr>
+<tr><td><a href="https://github.com/xai-org/grok-build"><img class="aaz-brand-icon" src="../../resources/ui/brands/grok.png" alt="" width="24" height="24" align="middle" /> grok-build</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>You want Grok Build in a terminal</td><td>Start in a practice folder</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Assistants with a choice of providers</th><td><a href="https://github.com/anomalyco/opencode"><img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="middle" /> opencode</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>You want to switch providers</td><td>Set rules and permissions separately</td></tr>
 <tr><td><a href="https://github.com/aaif-goose/goose"><img class="aaz-brand-icon" src="../../resources/ui/brands/goose.svg" alt="" width="24" height="24" align="middle" /> goose</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>You want terminal and desktop access</td><td>Enable only the extensions you need</td></tr>
 <tr><td><a href="https://github.com/Aider-AI/aider">aider</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>You use Git to compare edits</td><td>Auto-commits by default</td></tr>
 <tr><td><a href="https://github.com/earendil-works/pi"><img class="aaz-brand-icon" src="../../resources/ui/brands/pi.svg" alt="" width="24" height="24" align="middle" /> pi</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>You want to add extensions</td><td>No built-in sandbox</td></tr>
-<tr><td><a href="https://github.com/NousResearch/hermes-agent"><img class="aaz-brand-icon" src="../../resources/ui/brands/hermes-agent.svg" alt="" width="24" height="24" align="middle" /> hermes-agent</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>You want an assistant in a chat app</td><td>Check each tool’s permissions</td></tr>
+<tr><td><a href="https://github.com/NousResearch/hermes-agent"><img class="aaz-brand-icon" src="../../resources/ui/brands/hermes-agent.svg" alt="" width="24" height="24" align="middle" /> hermes-agent</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>You want an assistant in a chat app</td><td>Check each tool’s permissions</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Assistants inside an editor</th><td><a href="https://docs.grok.com/build"><img class="aaz-brand-icon" src="../../resources/ui/brands/grok.png" alt="" width="24" height="24" align="middle" /> Grok Build</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>You want to watch edits in your editor</td><td>Start with Ask, which won’t edit</td></tr>
@@ -233,10 +259,10 @@ Stars show how strongly this course recommends it.
 <a id="-self-check-before-a2"></a>
 ## ✅ Self-check before B2
 
-- [ ] I let the assistant look only at `shopping-list`, and it told me about the mistake on line 4.
+- [ ] The assistant looked only at `shopping-list` and found the mistake on line 4.
 - [ ] I opened the file and checked that only line 4 changed.
 - [ ] I restored the file once, then kept the correct version.
 
-The README is fixed. Is the list the program makes correct? Go to [B2](code-and-test.en.md) and check it with tests. You can come back to the [CLI agents guide](../../resources/cli-agents-guide.en.md) at any time.
+The README is fixed. Is the shopping list correct? Check it with tests in [B2](code-and-test.en.md).
 
-> **Safety tip:** Keep only sample files in the practice folder. Don’t paste passwords, keys or login details into chats, and don’t save them in the project.
+> **Safety tip:** Don’t paste passwords, keys or login details into chats or save them in the project.

@@ -58,7 +58,7 @@ Finding a source and generating an answer from it is **Retrieval-Augmented Gener
 </table>
 </div>
 
-![Index the document chunks. RAG retrieves evidence and cites the source. Memory saves only what the next conversation needs.](../resources/diagrams/rag-memory-map.en.png)
+![The knowledge base loads, splits, embeds and stores the notice. RAG retrieves and reranks parts, then cites the source. Memory saves a habit only after you agree.](../resources/diagrams/rag-memory-map.en.png)
 
 RAG finds the notice. Memory keeps your preference to see the time first.
 
@@ -69,7 +69,7 @@ RAG finds the notice. Memory keeps your preference to see the time first.
 | What you have | What to try | When it helps |
 |:---|:---|:---|
 | One notice | Paste it into the chat | You need it once. Can the model read a long one all at once (**long context**)? |
-| Hundreds of entries | Look up the relevant passages first (**RAG**) | Each question is about a different place. |
+| Hundreds of entries | Find the relevant passages first (**RAG**) | Each question is about a different place. |
 | A preference to reuse | Ask before saving it (**Memory**) | You always want to see the time first. |
 | Many sample answers | [**Fine-tuning**](../resources/model-training-guide.en.md) | Teach a response style. You still look up the hours. |
 
@@ -79,13 +79,14 @@ RAG finds the notice. Memory keeps your preference to see the time first.
 
 Finish Exercises 1–3 in [C1](03-tool-use-and-hello-agent.en.md) first.
 
-- **Search.** Try [Exercises 1–4](#stage6-practice). Check the answer against the handbook.
+- **Search.** Try [Exercises 1–4](#stage6-practice). Check each answer against its source.
 - **[Museum project](#stage6-museum).** Check hours and prices. [Check your work](#stage6-check). To save a preference, try [Exercise 5](#stage6-memory).
 
 <details markdown="1">
 <summary>Time, environment, cost, and data safety</summary>
 
-- Have Python, Git and PowerShell ready. Try one exercise at a time. Each guide covers setup.
+- Plan 5–6 sessions of 1–2 hours.
+- Use the `.venv` from C1. Try one exercise at a time. Each guide covers setup.
 - All five local exercises (Path A) have no model usage fees. The initial model downloads use bandwidth and disk space.
 - The optional version (Path B) uses OpenAI in Exercise 1 and Claude in Exercises 4 and 5. Exercises 2 and 3 stay local. Cloud providers charge by usage.
 - Use approved test data. Keep passwords, credentials, medical records and unauthorized company files out of external services.
@@ -106,7 +107,9 @@ Read the first guide now, the rest as you practice.
 
 ## 🛠 Hands-on exercises
 
-Open PowerShell in the project folder (with `README.md` and `examples`). Run one block at a time. Each returns there first, then runs the exercise locally (Path A).
+Open a terminal in the project folder (with `README.md` and `examples`) and [activate the `.venv` from C1](../resources/setup-guide.en.md#stage-3).
+
+Paste one block at a time (Path A). It works on every system, and the last line returns to the project folder. The first install is large (PyTorch), so use Wi-Fi.
 
 **Use sample data.** For Exercises 4 and 5, start Ollama and download `qwen2.5:3b` first.
 
@@ -121,14 +124,14 @@ Open PowerShell in the project folder (with `README.md` and `examples`). Run one
 
 The first run downloads the model. No cloud key or model fees.
 
-```powershell
-if (Test-Path ../../../examples) { cd ../../.. }
+```bash
 cd examples/stage-6/01-embeddings
 python -m pip install -r requirements.txt
 python starter.py
+cd ../../..
 ```
 
-Is the first match about Python or programming? Or see the [cloud example and its results](../examples/stage-6/01-embeddings/README.en.md). It uses OpenAI, which charges by the number of text units (tokens) you send.
+Is the first match about Python or programming? The [cloud example](../examples/stage-6/01-embeddings/README.en.md) uses OpenAI, which charges by the number of text units (tokens) you send.
 
 <a id="exercise-2-vector-db"></a>
 
@@ -136,14 +139,14 @@ Is the first match about Python or programming? Or see the [cloud example and it
 
 **Same question, same results?** Chroma, a vector database, stores 8 short texts. After `Indexed 8 docs`, compare the two lists. One matches meaning, the other keywords.
 
-```powershell
-if (Test-Path ../../../examples) { cd ../../.. }
+```bash
 cd examples/stage-6/02-vector-db
 python -m pip install -r requirements.txt
 python starter.py
+cd ../../..
 ```
 
-The question includes `coffee`. Which texts appear in both lists? In what order? Both [Exercise 2](../examples/stage-6/02-vector-db/README.en.md) versions run locally with no model fees. Leave out personal data.
+The question includes `coffee`. Which texts appear in both lists? In the same order? Both [Exercise 2](../examples/stage-6/02-vector-db/README.en.md) versions are local and free. Leave out personal data.
 
 <a id="exercise-3-chunking-comparison"></a>
 
@@ -151,26 +154,26 @@ The question includes `coffee`. Which texts appear in both lists? In what order?
 
 **What about long documents?** Split one travel guide by character count, paragraph and heading. The program asks the same 5 questions for each split.
 
-```powershell
-if (Test-Path ../../../examples) { cd ../../.. }
+```bash
 cd examples/stage-6/03-chunking-comparison
 python -m pip install -r requirements.txt
 python starter.py
+cd ../../..
 ```
 
-You’ll see the start of the top passage. Pick one question and check the original guide. Which split kept the answer together? Both [Exercise 3](../examples/stage-6/03-chunking-comparison/README.en.md) versions run locally with no model fees.
+You’ll see the start of the top passage. Pick one question and check the original guide. Which split kept the answer together? Both [Exercise 3](../examples/stage-6/03-chunking-comparison/README.en.md) versions are local and free.
 
 <a id="exercise-4-full-rag-pipeline"></a>
 
 ### Exercise 4: Connect a complete RAG pipeline
 
-**Is the answer right?** For 3 questions about an employee handbook, you’ll see the answer and how many passages came back. You won’t see the passages themselves.
+**Is the answer right?** The program asks 3 questions about an employee handbook. It prints each answer and how many passages it found.
 
-```powershell
-if (Test-Path ../../../examples) { cd ../../.. }
+```bash
 cd examples/stage-6/04-full-rag-pipeline
 python -m pip install -r requirements.txt
 python starter.py
+cd ../../..
 ```
 
 Find `15 days` in `starter.py`. Do the vacation days match? See [Exercise 4](../examples/stage-6/04-full-rag-pipeline/README.en.md) for setup. Optional Claude usage is billed.
@@ -181,28 +184,30 @@ Find `15 days` in `starter.py`. Do the vacation days match? See [Exercise 4](../
 
 ### Exercise 5: Remember a preference
 
-**Result:** Save one preference and read it back in the same run. Then use the README test to read it back after restarting. The default folder is `.stage06-memory`.
+**Result:** Save one preference in `.stage06-memory` and read it back in the same run. To read it back after restarting, see [Exercise 5](../examples/stage-6/05-long-term-memory/README.en.md).
 
-```powershell
-if (Test-Path ../../../examples) { cd ../../.. }
+```bash
 cd examples/stage-6/05-long-term-memory
 python -m pip install -r requirements.txt
 python starter.py
+cd ../../..
 ```
 
-The demo saves “I live in Taipei and I prefer Python over JavaScript.” Check `recalled` for this preference. Other messages aren’t saved automatically. See [Exercise 5](../examples/stage-6/05-long-term-memory/README.en.md) for the restart test. Optional Claude usage is billed.
+The demo saves “I live in Taipei and I prefer Python over JavaScript.” Look for it on the `recalled` line. Other messages aren’t saved. Optional Claude usage is billed.
 
 <a id="stage6-museum"></a>
 
 ### Recommended mini-project: an assistant that retrieves and remembers
 
-Use 3–5 short documents you have permission to use. Include Starlight Museum’s opening hours but no ticket prices.
+Use 3–5 short documents you’re allowed to use. Include Starlight Museum’s opening hours but no ticket prices.
 
-1. Search by keyword. Ask “When does Starlight Museum open on Tuesday?” Get the time, title and exact quote.
+**Start from Exercise 4.** Copy its `starter.py`. Put your notices in `KB_DOC`, each under a `## Title` line, and ask the two questions below. Delete the self-check at the end. For other languages, set `EMBED_MODEL` to `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`, one more download.
+
+1. This file searches by meaning. Ask “When does Starlight Museum open on Tuesday?” In the `generate()` prompt, also ask for the title and exact quote.
 2. Ask “How much is a ticket?” The assistant should say it can’t find a price.
-3. Repeat both questions using similarity (Exercise 1). Save both sets of passages and answers. Which found the notice? Did either invent a price?
+3. Search by keyword. In `rag()`, change the `contexts =` line to `contexts = keyword_retrieve(doc, query, top_k)` and ask both again. Which found the notice? Did either invent a price?
 
-**Optional memory project.** Have the assistant ask “Next time, should I give you the time before the source?” Save the preference only with permission. Add controls to view, edit and delete it yourself. Restart to check it’s there. Delete it and restart again to check it’s gone.
+**Optional memory project.** Have the assistant ask “Next time, should I give you the time before the source?” Save it only with permission. Let people view, edit and delete it. Restart to check it’s still there. Delete it, then check again.
 
 ## 🌐 Basic RAG pipeline
 
@@ -218,16 +223,16 @@ Use 3–5 short documents you have permission to use. Include Starlight Museum�
 - **Hybrid RAG** combines fixed steps with those decisions. For example, always look up the notice, then let the assistant decide whether to search again if information is missing.
 - **Hybrid Search** changes how you search. It combines keyword matches with matches based on meaning.
 
-![RAG prepares data, then retrieves candidates, organizes evidence, and answers with sources](../resources/diagrams/rag-pipeline-overview.en.png)
+![The top row runs once. It loads, splits, embeds and stores the notice with its source. The bottom row runs for every question. It retrieves parts, answers and cites. Dashed steps are optional.](../resources/diagrams/rag-pipeline-overview.en.png)
 
-The top row indexes the notice. Follow the bottom row to the evidence for “9 a.m. on Tuesday.” Skip dashed boxes at first.
+The top row stores the notice. Follow the bottom row to the evidence for “9 a.m. on Tuesday.” Skip dashed boxes at first.
 
 <div class="reader-table-picker" align="center" markdown="1">
 
 | Step | What happens | Museum example |
 |:---|:---|:---|
 | Load | Read the document | Open the guide |
-| Split | Cut it into passages | Separate the opening hours notice |
+| Split (or chunk) | Cut it into passages | Separate the opening hours notice |
 | Embed | Turn the text into numbers | Match different ways of asking about hours |
 | Store | Keep the text, numbers and source together | Save the museum name and notice title |
 | Retrieve | Find relevant passages | Find the notice and directions |
@@ -268,7 +273,7 @@ The part that finds information is the **Retriever**. It can search a vector dat
 
 ## 🧭 Want to go deeper? Learn RAG and Memory separately
 
-After the exercises, choose the problem you want to solve.
+Where did your assistant get stuck?
 
 ### [Advanced RAG: find the broken step before adding new techniques](../resources/advanced-rag.en.md)
 
@@ -276,16 +281,16 @@ After the exercises, choose the problem you want to solve.
 
 ### [Agent Memory: save only what is useful, permitted, and removable](../resources/agent-memory.en.md)
 
-**What should carry over to a new chat?** Your preference for short answers is **Semantic Memory**. Remembering your last search for Starlight Museum is **Episodic Memory**. **Procedural Memory** is knowing how. For example, find the notice, then check the hours.
+**What should carry over to a new chat?** Liking short answers is **Semantic Memory**. Your last search for Starlight Museum is **Episodic Memory**. Knowing how to find a notice and check the hours is **Procedural Memory**.
 
-Learn to update and delete memories, expire old information and keep users’ data separate.
+Next, learn to update, expire and delete memories, and keep users’ data separate.
 
 ## 🎯 Curated projects and learning resources
 
 Add the notice to a new **Chroma** collection in Exercise 2. Which line confirms 9 a.m. Tuesday? If it ranks low, try [reranking](https://huggingface.co/learn/cookbook/en/advanced_rag).
 
-- For a museum name, **Best Matching 25 (BM25)** ranks documents by keyword matches.
-- For hours in a table, use **Structured Query Language (SQL)** to look up Tuesday’s row.
+- **Best Matching 25 (BM25)** ranks keyword matches, such as a museum name.
+- **Structured Query Language (SQL)** finds a table row, such as Tuesday’s hours.
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Selected projects and learning resources">
 <table align="center">
@@ -298,7 +303,7 @@ Add the notice to a new **Chroma** collection in Exercise 2. Which line confirms
   <tbody>
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">Vector databases</th><td><div data-field="entry"><strong><a href="https://github.com/chroma-core/chroma">Chroma</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>Best for:</strong> First local search by meaning</div><div data-field="learn"><strong>What you can learn:</strong> Group, store and retrieve text</div></td><td><div data-field="status"><strong>Status/limits:</strong> Apache-2.0. Check settings before deployment</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://github.com/qdrant/qdrant">Qdrant</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>Best for:</strong> Self-hosted or managed search</div><div data-field="learn"><strong>What you can learn:</strong> Combine keyword and meaning-based matches</div></td><td><div data-field="status"><strong>Status/limits:</strong> Apache-2.0. Plan for operations and backups</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://github.com/weaviate/weaviate">Weaviate</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>Best for:</strong> Defining fields in advance</div><div data-field="learn"><strong>What you can learn:</strong> Combine BM25 and vector search</div></td><td><div data-field="status"><strong>Status/limits:</strong> The wl/ directory requires a separate enterprise license. BSD-3-Clause elsewhere. Start small</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://github.com/weaviate/weaviate">Weaviate</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>Best for:</strong> Defining fields in advance</div><div data-field="learn"><strong>What you can learn:</strong> Combine BM25 and vector search</div></td><td><div data-field="status"><strong>Status/limits:</strong> BSD-3-Clause. The wl/ directory needs an enterprise license. Start small</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://github.com/pgvector/pgvector">pgvector</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>Best for:</strong> PostgreSQL users</div><div data-field="learn"><strong>What you can learn:</strong> Query tables and vectors with SQL</div></td><td><div data-field="status"><strong>Status/limits:</strong> PostgreSQL extension. Tune indexes and queries</div></td></tr>
   </tbody>
   <tbody>
@@ -321,8 +326,8 @@ Add the notice to a new **Chroma** collection in Exercise 2. Which line confirms
 - [ ] I can explain why we split documents and how numbers help match meaning.
 - [ ] I checked the hours against the notice and tested a question about a missing price.
 - [ ] I compared two search methods on the same questions.
-- [ ] If I added memory, I verified that only approved information is saved and users can view, edit and delete it.
+- [ ] If I added memory, it saves only approved information, and users can view, edit and delete it.
 
-Next, ask for a short travel guide. Which step comes first? Who decides whether to publish? Draw the steps in [C3](04-agent-frameworks.en.md).
+Next, ask for a short travel guide. Which step comes first? Who decides to publish it? Draw the steps in [C3](04-agent-frameworks.en.md).
 
-Keep your two questions (hours and ticket price) and your records for C4.
+Keep your two questions (hours, ticket price) and records for C4.

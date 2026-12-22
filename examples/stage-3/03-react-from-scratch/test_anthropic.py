@@ -97,13 +97,13 @@ def test_react_loop_multi_step():
                   block_tool_use("t2", "lookup_fact", {"query": "紐約人口"})),
         make_resp("tool_use", block_text("算比例。"),
                   block_tool_use("t3", "calculator", {"expression": "2602000 / 8336000"})),
-        make_resp("end_turn", block_text("台北 / 紐約 約 0.3122。")),
+        make_resp("end_turn", block_text("台北 / 紐約 約 0.3121。")),
     ]
 
     result = react_loop("台北 / 紐約 人口比？", max_iter=6, client=client)
 
     assert result["final"] is not None
-    assert "0.3122" in result["final"]
+    assert "0.3121" in result["final"]
     assert result["steps"] == 4
     tool_seq = [t["tool"] for t in result["trace"] if t["tool"]]
     assert tool_seq == ["lookup_fact", "lookup_fact", "calculator"]
@@ -167,4 +167,4 @@ if __name__ == "__main__":
     test_react_loop_respects_max_iter()
     test_invalid_tool_call_is_marked_as_error()
     test_non_end_turn_is_not_a_final_answer()
-    print("\n🎉 全部通過 — 你的 ReAct loop 邏輯正確")
+    print("\n🎉 all pass — 你的 ReAct loop 邏輯正確")

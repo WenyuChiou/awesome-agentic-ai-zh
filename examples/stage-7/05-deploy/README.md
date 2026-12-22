@@ -16,10 +16,10 @@
 
 ## 先跑不開 Server 的測試
 
-在這個資料夾開 PowerShell，直接複製：
+在這個資料夾開 PowerShell，直接複製。macOS／Linux 用[另一組指令](#macos-linux)。
 
 ```powershell
-py -3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe test.py
 .\.venv\Scripts\python.exe test_anthropic.py
@@ -30,18 +30,14 @@ py -3.11 -m venv .venv
 <details markdown="1">
 <summary>Path A：在本機啟動 Ollama API</summary>
 
+先打開 Ollama。需要手動啟動時，**另開一個終端機**執行 `ollama serve`，讓那個視窗保持開著，再回到原來的視窗。
+
 ```powershell
 ollama pull qwen3.5:4b
-ollama serve
-```
-
-另開 PowerShell：
-
-```powershell
 .\.venv\Scripts\python.exe -m uvicorn starter:app --host 127.0.0.1 --port 8000
 ```
 
-再開第三個 PowerShell：
+服務會一直開著。另開一個 PowerShell，送出問題：
 
 ```powershell
 Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/chat `
@@ -58,17 +54,48 @@ Ollama 不收模型 API 費，但硬體、電力和時間仍有成本。
 
 ```powershell
 $env:ANTHROPIC_API_KEY = "貼上你的金鑰"
-$env:MODEL = "claude-haiku-4-5-20251001"
 .\.venv\Scripts\python.exe -m uvicorn starter_anthropic:app --host 127.0.0.1 --port 8000
 ```
 
-Haiku 4.5 的單價是 input `$1 / 1M` tokens、output `$5 / 1M` tokens：
+程式預設用 `claude-haiku-4-5-20251001`。Haiku 4.5 的單價是 input `$1 / 1M` tokens、output `$5 / 1M` tokens：
 
 ```text
 估算費用 = (input_tokens × $1 / 1M) + (output_tokens × $5 / 1M)
 ```
 
 先在供應商 Console 設 `$1` spend limit。API 回覆裡的 input/output tokens 可用來估算，不要把短 Prompt 的固定金額寫成永久價格。
+
+</details>
+
+<a id="macos-linux"></a>
+<details markdown="1">
+<summary>macOS／Linux 指令</summary>
+
+先跑測試，再用 Ollama 試一次。這條路不花模型費。
+
+```bash
+uv venv --python 3.11 --seed .venv
+./.venv/bin/python -m pip install -r requirements.txt
+./.venv/bin/python test.py
+./.venv/bin/python test_anthropic.py
+ollama pull qwen3.5:4b
+./.venv/bin/python -m uvicorn starter:app --host 127.0.0.1 --port 8000
+```
+
+服務會一直開著。另開一個終端機，送出問題：
+
+```bash
+curl -s -X POST http://127.0.0.1:8000/chat \
+  -H "Content-Type: application/json" \
+  -d '{"message":"請用一句話解釋 Agent。","max_tokens":100}'
+```
+
+想用 Claude，先設定金鑰，再啟動另一個檔案，會依用量計費。
+
+```bash
+export ANTHROPIC_API_KEY="貼上你的金鑰"
+./.venv/bin/python -m uvicorn starter_anthropic:app --host 127.0.0.1 --port 8000
+```
 
 </details>
 
@@ -125,6 +152,26 @@ docker run --rm --read-only --tmpfs /tmp `
   stage7-agent-api `
   uvicorn starter_anthropic:app --host 0.0.0.0 --port 8000
 ```
+
+macOS／Linux 用這兩段。第一段連到本機的 Ollama，第二段用 Claude。
+
+```bash
+docker run --rm --read-only --tmpfs /tmp \
+  --add-host=host.docker.internal:host-gateway \
+  -p 127.0.0.1:8000:8000 \
+  -e OLLAMA_API_BASE=http://host.docker.internal:11434/v1 \
+  stage7-agent-api
+```
+
+```bash
+docker run --rm --read-only --tmpfs /tmp \
+  -p 127.0.0.1:8000:8000 \
+  -e ANTHROPIC_API_KEY="$ANTHROPIC_API_KEY" \
+  stage7-agent-api \
+  uvicorn starter_anthropic:app --host 0.0.0.0 --port 8000
+```
+
+在 Linux 上，Ollama 預設只收本機連線，容器會連不到。先照 [Ollama 說明](https://docs.ollama.com/faq)設定 `OLLAMA_HOST`，並用防火牆擋住外面的連線。
 
 這些設定提供非 root、loopback port 與 read-only filesystem。仍不能把它當成 sandbox，也沒有替你加入 TLS、authentication、authorization、rate limit、egress policy 或 secret manager。
 

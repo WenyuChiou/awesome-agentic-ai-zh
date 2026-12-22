@@ -107,7 +107,7 @@
 **適合誰**：Obsidian 重度使用者，想用 Claude Code 整理 daily note、自動 link、跨檔搜尋。
 **備註**：要先在 Obsidian 裝 [Local REST API](https://github.com/coddingtonbear/obsidian-local-rest-api) plugin。
 
-### [PleasePrompto/notebooklm-skill](https://github.com/PleasePrompto/notebooklm-skill) ⭐⭐⭐⭐
+### [PleasePrompto/notebooklm-skill](https://github.com/PleasePrompto/notebooklm-skill) ⭐⭐⭐
 
 **狀態（2026-09-10 UTC）**：已封存，作者不再提供更新或支援。保留作歷史學習範例；新流程不要從它開始。
 
@@ -116,7 +116,7 @@
 | 欄位 | 內容 |
 |:---|:---|
 | License | MIT |
-| 推薦度 | ⭐⭐⭐⭐ |
+| 推薦度 | ⭐⭐⭐ |
 
 </div>
 
@@ -253,7 +253,7 @@
 
 </div>
 
-**教什麼**：為 coding agent 打造的 React 簡報框架——用自然語言描述簡報、讓 Claude Code / Codex / Cursor 寫出 React slides；內附 `/create-slide`、`/slide-authoring` 兩個 Claude Code Skill。
+**教什麼**：為 coding agent 打造的 React 簡報框架——用自然語言描述簡報、讓 Claude Code / Codex / Grok Build（原名 Cursor）寫出 React slides；內附 `/create-slide`、`/slide-authoring` 兩個 Claude Code Skill。
 **適合誰**：想讓 agent 直接產出「程式碼即簡報、可進 git 版控」的人，跟 PowerPoint-MCP 走 .pptx 不同路。
 **備註**：TypeScript / React / Vite，`npx @open-slide/cli init` 起手。它是 agent-native 工具（agent 來寫），不是 C3 那種建構 agent 的編排框架。
 
@@ -511,7 +511,7 @@ Microsoft 365 整合會沿用組織權限；公司帳號先問管理員的政策
 
 </div>
 
-**教什麼**：把 codebase / SQL schemas / R scripts / shell scripts / docs / papers / images / videos 變成 queryable knowledge graph 的 AI coding skill。Claude Code、Codex、OpenCode、Cursor、Gemini CLI 都能接。
+**教什麼**：把 codebase / SQL schemas / R scripts / shell scripts / docs / papers / images / videos 變成 queryable knowledge graph 的 AI coding skill。Claude Code、Codex、OpenCode、Grok Build、Gemini CLI 都能接。
 **適合誰**：要對大型 codebase 做架構分析、跨檔追 reference、把「app code + DB schema + infra」放一起問的工程師 / 研究者。
 **備註**：跨界——既是 dev collab tool（理解既有 codebase）也算 research workflow（把任意素材轉成 graph）。撞牆時用 graphify 抽結構、再丟回 Claude 推論。
 
@@ -786,7 +786,7 @@ Microsoft 365 整合會沿用組織權限；公司帳號先問管理員的政策
 
 </div>
 
-**教什麼**：把 Figma layout 資訊送給 coding agent——讀設計稿、提元件結構，給 Cursor / Claude Code 寫對應的 React component。
+**教什麼**：把 Figma layout 資訊送給 coding agent——讀設計稿、提元件結構，給 Grok Build（原名 Cursor）/ Claude Code 寫對應的 React component。
 **適合誰**：前端開發者，要 LLM 從 Figma 設計稿生成 component code。
 **備註**：要 Figma access token；先用測試檔案與最小權限評估是否符合你的 design-to-code workflow。
 
@@ -1383,20 +1383,18 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 <!-- not-an-entry -->
 ### Delegation skills 的組合（composition）
 
-底下的 skill 可以組合，但每一個都要有清楚的任務邊界與驗收：
-
-![Claude + 3 delegate skill 分工](../resources/diagrams/multi-llm-delegation-composition.png)
+底下的 skill 可以組合，但每一個都要有清楚的任務邊界與驗收。先請一個寫好交代單，另一個照單做，第三個對照驗收表檢查。有一項不符，就退回去改。檢查那一步怎麼做，可以先練[請另一個助手挑錯](../stages/review-and-trim.md#review)。
 
 不要把模型名稱當固定職位。先看當下模型、工具與成本，再把 **design／review、implementation、long-form synthesis** 分給適合的執行者；最後仍由同一份 acceptance criteria 驗收。
 
-### [WenyuChiou/codex-delegate](https://github.com/WenyuChiou/codex-delegate) ⭐⭐⭐⭐⭐
+### [WenyuChiou/codex-delegate](https://github.com/WenyuChiou/codex-delegate) ⭐⭐⭐⭐
 
 <div align="center" markdown="1">
 
 | 欄位 | 內容 |
 |:---|:---|
 | License | MIT |
-| 推薦度 | ⭐⭐⭐⭐⭐ |
+| 推薦度 | ⭐⭐⭐⭐ |
 
 </div>
 

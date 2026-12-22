@@ -5,10 +5,11 @@
 # Exercise 5: Tool Error Handling
 
 Corresponds to [C1 — Tool Use & Your First Agent Loop](../../../stages/03-tool-use-and-hello-agent.en.md) Exercise 5.
-> 🎓 **How to use this**: First run the provided `starter.py` (`python starter.py`), then change exactly one small thing and run the existing test again: `python test.py`. If the test fails, undo or fix that one change and try again. You do not need to rename the file or rewrite the whole solution. See [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md) for the full method.
+> 🎓 **How to use this**: First run the provided `starter.py` (`python starter.py`), then change exactly one small thing and run the existing test again: `python test.py`. If the test fails, undo or fix that one change and try again. You do not need to rename the file or rewrite the whole solution. See [`docs/HOW_TO_USE.en.md`](../../../docs/HOW_TO_USE.en.md) for the full method.
 
 > 📚 **Start with the first weather lookup.** Read `error` and `retry_hint`, then check what the assistant did next.
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ the most complete Chinese-language course out there — chapter-based, covering 16 production capabilities. **this exercise maps to hello-agents' Extra Chapter on error handling / circuit breakers**
+>
+> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) — a chapter-by-chapter course in Chinese. **This exercise maps to hello-agents' Extra Chapter on error handling / circuit breakers**
 > - [Rule 5 — structured error returns](../../../resources/schema-design-cheatsheet.en.md) (the cheatsheet already in this repo)
 > - Full references in [C1 Curated Projects](../../../stages/03-tool-use-and-hello-agent.en.md#-curated-projects)
 
@@ -23,10 +24,11 @@ What happens when a weather request times out? In this exercise, `fetch_weather(
 
 ### Path A (default, free, local)
 
+Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
+
 ```powershell
 pip install -r requirements.txt
 ollama pull qwen2.5:3b
-ollama serve
 python starter.py
 ```
 
@@ -40,9 +42,9 @@ $env:ANTHROPIC_API_KEY = "your-key"
 python starter_anthropic.py
 ```
 
-Budget: reserve **$0.05** per run. Actual cost is `input tokens × $1 / 1,000,000 + output tokens × $5 / 1,000,000`; Tool Use also adds prompt tokens. Prices checked on `2026-08-27`.
+Budget: reserve **$0.10** per run. Actual cost is `input tokens × $1 / 1,000,000 + output tokens × $5 / 1,000,000`; Tool Use also adds prompt tokens. Prices checked on `2026-08-27`.
 
-Expected output (Path A, local, ideal retry-then-succeed path):
+Expected output (Path A, local, ideal retry-then-succeed path). The program prints in Chinese, so this is a translation:
 
 ```
 ❓ Question: Will it rain in Taipei today? (using Ollama qwen2.5:3b)
@@ -51,7 +53,7 @@ Expected output (Path A, local, ideal retry-then-succeed path):
 [step 1] tool: fetch_weather({'city': 'Taipei'}) → {'city': 'Taipei', 'forecast': 'rain', 'temperature_c': 24}
 ------------------------------------------------------------
 ✅ Final answer: It will rain in Taipei today (24°C).
-✅ Exercise 5 passed — tool errors are data, not exceptions, $0/run
+✅ Exercise 5 passed — on local qwen2.5:3b, you saw a tool error arrive in the ReAct loop as data, not as an exception, $0/run
 ```
 
 ## Validate the logic without API credits (mock-based)
@@ -98,6 +100,8 @@ Or on the Ollama path, swap to a larger model:
 ```powershell
 $env:MODEL = "qwen2.5:7b"; python starter.py
 ```
+
+`MODEL` stays set in this terminal. To go back to the default, run `Remove-Item Env:MODEL` (`unset MODEL` on macOS or Linux).
 
 ## Extensions
 

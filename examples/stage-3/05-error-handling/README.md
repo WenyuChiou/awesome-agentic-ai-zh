@@ -8,7 +8,8 @@
 > 🎓 **學習模式**：先執行提供的 `starter.py`（`python starter.py`），再只改一個小地方，然後重新執行既有測試 `python test.py`。如果測試失敗，就撤銷或修正這一個改動，再試一次。不需要改名檔案，也不需要整份解答重寫。完整方法看 [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md)。
 
 > 📚 **先找第一次查天氣的結果。** 讀讀 `error` 和 `retry_hint`，再看助手下一步做了什麼。
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ 中文圈最完整、章節式 + 16 種 production 能力。**本練習對應 hello-agents 的 Extra Chapter 錯誤處理 / circuit breaker**
+>
+> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章節的中文教材。**本練習對應 hello-agents 的 Extra Chapter 錯誤處理 / circuit breaker**
 > - [規則 5 結構化錯誤回傳](../../../resources/schema-design-cheatsheet.md)（本 repo 既有 cheatsheet）
 > - 完整 references 見 [C1 精選 Projects](../../../stages/03-tool-use-and-hello-agent.md#-精選-projects)
 
@@ -21,12 +22,13 @@
 
 ## 怎麼跑 — 兩條路徑
 
-### Path A（默認、本機免費）
+### Path A（預設、本機免費）
+
+先打開 Ollama。需要手動啟動時，**另開一個終端機**執行 `ollama serve`，讓那個視窗保持開著，再回到原來的視窗。
 
 ```powershell
 pip install -r requirements.txt
 ollama pull qwen2.5:3b
-ollama serve
 python starter.py
 ```
 
@@ -40,7 +42,7 @@ $env:ANTHROPIC_API_KEY = "your-key"
 python starter_anthropic.py
 ```
 
-預算：每次先保留 **$0.05**。實際費用依 `輸入 tokens × $1 / 1,000,000 + 輸出 tokens × $5 / 1,000,000` 計算，Tool Use 還會加入 prompt tokens；價格查核日：`2026-08-27`。
+預算：每次先保留 **$0.10**。實際費用依 `輸入 tokens × $1 / 1,000,000 + 輸出 tokens × $5 / 1,000,000` 計算，Tool Use 還會加入 prompt tokens；價格查核日：`2026-08-27`。
 
 預期看到（Path A、本機，理想 retry 走法）：
 
@@ -51,7 +53,7 @@ python starter_anthropic.py
 [step 1] tool: fetch_weather({'city': 'Taipei'}) → {'city': 'Taipei', 'forecast': 'rain', 'temperature_c': 24}
 ------------------------------------------------------------
 ✅ 最終答案：It will rain in Taipei today (24°C).
-✅ 練習 5 通過 — tool error 是 data 不是 exception、$0/run
+✅ 練習 5 通過 — 你已用本機 qwen2.5:3b 看見 tool error 在 ReAct loop 裡是 data 不是 exception、$0/run
 ```
 
 ## 不花錢驗證程式邏輯（mock-based）
@@ -98,6 +100,8 @@ $env:MODEL = "claude-sonnet-5"; python starter_anthropic.py
 ```powershell
 $env:MODEL = "qwen2.5:7b"; python starter.py
 ```
+
+`MODEL` 會一直留在這個終端機。想換回預設，執行 `Remove-Item Env:MODEL`（macOS／Linux 用 `unset MODEL`）。
 
 ## 延伸
 

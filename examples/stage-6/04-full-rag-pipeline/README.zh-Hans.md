@@ -4,7 +4,7 @@
 
 # 练习 4：把完整 RAG 接起来
 
-← 回到 [C2 — Memory & RAG](../../../stages/06-memory-rag.zh-Hans.md#练习-4完整-rag-流水线)
+← 回到 [C2 — 查资料、记偏好](../../../stages/06-memory-rag.zh-Hans.md#练习-4完整-rag-流水线)
 
 **RAG（Retrieval-Augmented Generation，检索增强生成）** 会先找数据，再让模型看着数据回答。它像开卷考试：先翻到对的页，再作答。
 
@@ -31,14 +31,15 @@
 - ★★★★★ [LangChain RAG 官方教程](https://docs.langchain.com/oss/python/langchain/rag)：比较 two-step 与 agentic RAG。
 - ★★★★☆ [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)：较完整的 RAG 流水线教材。
 
-<sub>资料查核：2026-08-30 UTC。</sub>
+<sub>资料核查：2026-08-30 UTC。</sub>
 
 ## ▶️ Path A（Ollama、本机免费）
+
+先打开 Ollama。需要手动启动时，**另开一个终端**运行 `ollama serve`，让那个窗口保持打开，再回到原来的窗口。
 
 ```powershell
 pip install -r requirements.txt
 ollama pull qwen2.5:3b
-ollama serve
 python starter.py
 ```
 

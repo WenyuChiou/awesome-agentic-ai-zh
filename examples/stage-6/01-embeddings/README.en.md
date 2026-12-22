@@ -4,7 +4,7 @@
 
 # Exercise 1: Embeddings and Similarity Search
 
-← Back to [C2 — Memory & RAG](../../../stages/06-memory-rag.en.md#exercise-1-embeddings)
+← Back to [C2 — Look things up and remember preferences](../../../stages/06-memory-rag.en.md#exercise-1-embeddings)
 
 Imagine placing every sentence on a big map. Sentences that mean similar things end up standing close together. An **embedding** is just the numeric coordinates of a sentence on that map.
 

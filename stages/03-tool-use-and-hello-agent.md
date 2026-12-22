@@ -4,7 +4,7 @@
 
 <a id="stage-3--工具使用與第一個-agent-loop-"></a>
 
-> [← Stage 3 工具與技能](tools-and-skills.md) · **路線 C · 自己建一套流程** · [下一站：C2 記憶與 RAG](06-memory-rag.md)
+> [← Stage 3 工具與技能](tools-and-skills.md) · **路線 C · 自己建一套 Agentic Workflow** · [下一站：C2 查資料、記偏好](06-memory-rag.md)
 
 「台北現在幾度？」如果模型沒有最新的氣溫，要去哪裡查？
 
@@ -61,9 +61,9 @@
 
 一次來回是 `model → tool call → execute → tool result → model`。
 
-![Tool Use 六步圖：模型提出 Tool Call，程式驗證並執行，再把 Tool Result 送回模型。](../resources/diagrams/tool-use-loop.png)
+![查一次天氣的六步。模型發現缺資料，填好請求。你的程式檢查請求、執行 get_weather，把結果送回去。模型再寫成回答。](../resources/diagrams/tool-use-loop.png)
 
-看盾牌下的第 3、4 步。程式先檢查工具名稱和城市欄位，再執行 `get_weather`。如果城市是空白，第 3 步就會擋下請求。範例中的 26°C 是示範資料。
+上排的模型只提出請求，下排的程式才真的動手。程式先檢查工具名稱和城市（第 3 步），再執行 `get_weather`（第 4 步）。城市空白，第 3 步就會擋下。
 
 ## 先選對方法
 
@@ -102,7 +102,7 @@ DeepSeek 於 2026-11-13 公告託管工具。讓模型決定何時搜尋，用�
 
 ## 📚 必修閱讀
 
-依序讀：
+建議依序讀：
 
 1. [Ollama Tool Calling](https://docs.ollama.com/capabilities/tool-calling) ⭐⭐⭐⭐⭐ — 先看模型怎麼請程式用一次工具，再看它怎麼根據結果決定要不要繼續查。
 2. [Anthropic — How Tool Use Works](https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works) ⭐⭐⭐⭐⭐ — 找出模型在哪一步提出請求、程式在哪一步執行工具，以及工具結果（tool result）怎麼回到模型手上。
@@ -131,7 +131,7 @@ python -m pip install "anthropic>=1.1,<2"
 
 macOS／Linux 設定方式是 `export ANTHROPIC_API_KEY="貼上你的金鑰"`。金鑰不要寫進程式或 commit。
 
-**時間**：先跑練習 1–3 約 2–3 小時；再做練習 4–6 約 3–5 小時，合計約 5–8 小時。練習 7 是選修。
+**時間**：先跑練習 1–3，約 2–3 小時。練習 4–7 選做，全做約再 3–5 小時。
 
 **費用計算方式**：
 
@@ -273,7 +273,14 @@ python hello_tool.py
 <details markdown="1">
 <summary>Path B：Anthropic 完整來回（每次先保留 <code>$0.05</code>）</summary>
 
-> **雲端範例相容性**：現有 Anthropic 範例刻意保留 **Haiku 4.5 相容性基準**，不代表最新或最低價模型。改用固定 ID `claude-haiku-5-5` 前，先依 [Haiku 5.5 遷移指南](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide) 調整程式，不能只換 model ID：處理預設 adaptive thinking（自適應思考）、依 `type == "text"` 擷取文字、移除 `temperature`／`top_p`／`top_k`，並重新計算 tokens、輸出上限與預算。工具迴圈須原樣保留 thinking 區塊並只追加歷史；離線測試通過不代表已驗證真實模型品質。
+> **想換成 Haiku 5.5？** 範例先用 **Haiku 4.5**，它是相容性基準，不代表最新或最低價的型號。新型號的固定 ID 是 `claude-haiku-5-5`。不能只換 ID，先看 [Haiku 5.5 遷移指南](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide)，再改這幾處。
+>
+> - 它預設會先思考（adaptive thinking，自適應思考）。只取 `type == "text"` 的內容當回答。
+> - 拿掉 `temperature`、`top_p`、`top_k`。
+> - 重新計算詞元（tokens）、輸出上限和預算。
+> - 有工具的迴圈，要原樣保留 thinking 區塊，歷史只往後加。
+>
+> 離線測試通過，不代表真的模型也答得好。
 
 ```python
 import json
@@ -287,15 +294,18 @@ tools = [{
     "description": "取得指定城市的示範天氣資料",
     "input_schema": {
         "type": "object",
-        "properties": {"city": {"type": "string"}},
-        "required": ["city"],
+        "properties": {
+            "city": {"type": "string"},
+            "unit": {"type": "string", "enum": ["celsius"]},
+        },
+        "required": ["city", "unit"],
         "additionalProperties": False,
     },
 }]
 
 
-def get_weather(city: str) -> dict:
-    return {"city": city, "temperature": 26, "unit": "celsius"}
+def get_weather(city: str, unit: str) -> dict:
+    return {"city": city, "temperature": 26, "unit": unit}
 
 
 messages = [{"role": "user", "content": "台北現在幾度？"}]
@@ -313,12 +323,13 @@ for block in first.content:
         if block.name != "get_weather":
             raise ValueError(f"不允許的工具：{block.name}")
         if (
-            set(block.input) != {"city"}
+            set(block.input) != {"city", "unit"}
             or not isinstance(block.input["city"], str)
             or not block.input["city"].strip()
+            or block.input["unit"] != "celsius"
         ):
-            raise ValueError("get_weather 需要一個字串 city")
-        result = get_weather(block.input["city"])
+            raise ValueError("city 必須是非空字串，unit 必須是 celsius")
+        result = get_weather(block.input["city"], block.input["unit"])
         tool_results.append({
             "type": "tool_result",
             "tool_use_id": block.id,
@@ -346,11 +357,13 @@ Anthropic client tool 的失敗結果要使用對應 `tool_use_id`，並加上 `
 
 「明天有行程嗎？」用 `calendar_lookup`。「20 除以 5 呢？」用 `calculator`。查新聞則用 `web_search`。這題用模擬資料，不會讀你的行事曆。
 
-**第一步**，在專案根目錄跑測試，看看程式能否把三個問題交給對的工具。
+在專案根目錄跑測試，看看程式能否把三個問題交給對的工具。
 
 ```powershell
 python examples/stage-3/02-multi-tool-selection/test.py
 ```
+
+看到 `all pass` 就過關。
 
 <details markdown="1">
 <summary>展開 Path A／Path B、觀察重點與預算</summary>
@@ -375,7 +388,7 @@ Path A 的 API 費用是 `$0`；Path B 一輪先保留 `$0.05`。
 - **Structured Output** 會依供應商支援限制 schema 外形；仍可能遇到 refusal、截斷或語意錯誤。
 - **OpenAI strict mode** 要求每個 object 設 `additionalProperties: false`，並把 properties 全列為 required；Chat Completions 預設仍不是 strict。
 - **Anthropic strict tool use** 也用 `strict: true`。在 Anthropic 工具定義裡，參數格式寫在 `input_schema`。執行前仍要檢查權限。
-- **Ollama／其他 compatible endpoint** 支援範圍取決於模型與版本。以固定 eval 驗證，不以「compatible」推論完全相同。
+- **Ollama／其他 compatible endpoint** 支援範圍取決於模型與版本。用固定的 **eval**（同一組題目反覆測）驗證，不以「compatible」推論完全相同。
 
 想用 Python model 管理 schema，可看 [567-labs/instructor](https://github.com/567-labs/instructor)；想研究 constrained decoding，可看 [dottxt-ai/outlines](https://github.com/dottxt-ai/outlines)。不論使用哪一個，程式都要處理解析與語意錯誤。
 
@@ -389,8 +402,10 @@ Path A 的 API 費用是 `$0`；Path B 一輪先保留 `$0.05`。
 python examples/stage-3/03-react-from-scratch/test.py
 ```
 
+看到 `all pass` 就過關。
+
 <details markdown="1">
-<summary>展開 13 行 loop、雙路徑與完成條件</summary>
+<summary>展開 loop 骨架（示意，不能直接執行）、雙路徑與完成條件</summary>
 
 ```python
 for step in range(MAX_STEPS):
@@ -415,11 +430,13 @@ raise RuntimeError(f"Agent 超過 {MAX_STEPS} 步，已停止")
 
 ### 練習 4：多步驟推理任務
 
-接著，請助手把剛才的人口比換成百分比。跑完測試，對照每一步的請求編號和結果。
+接著，請助手把剛才的人口比換成百分比。
 
 ```powershell
 python examples/stage-3/04-multi-step-reasoning/test.py
 ```
+
+看到 `all pass` 就過關。想看每一步，打開 `test.py`，找到請求編號 `t1` 到 `t4`。上一步的結果，會變成下一步要用的數字。
 
 <details markdown="1">
 <summary>展開任務、比較方法與預算</summary>
@@ -428,7 +445,7 @@ python examples/stage-3/04-multi-step-reasoning/test.py
 
 兩種做法都在 [`04-multi-step-reasoning`](../examples/stage-3/04-multi-step-reasoning/README.md)。用相同的提示詞、工具、規格、`MAX_STEPS` 和測試題比較模型。每個模型至少重跑五次，記下成功率和出錯的原因。
 
-Path A 的 API 費用是 `$0`；Path B 多輪請求先保留 `$0.10`。較大的模型可能比較穩，也可能只是更貴；用 eval 決定。
+Path A 的 API 費用是 `$0`；Path B 多輪請求先保留 `$0.10`。較大的模型可能比較穩，也可能只是更貴。用同一組題目測過再決定。
 
 </details>
 
@@ -440,6 +457,8 @@ Path A 的 API 費用是 `$0`；Path B 多輪請求先保留 `$0.10`。較大的
 python examples/stage-3/05-error-handling/test.py
 python examples/stage-3/05-error-handling/test_anthropic.py
 ```
+
+兩個都看到 `all pass` 就過關。
 
 <details markdown="1">
 <summary>展開錯誤分類、bounded retry 與預算</summary>
@@ -471,8 +490,10 @@ python examples/stage-3/06-schema-design/test.py
 python examples/stage-3/06-schema-design/test_anthropic.py
 ```
 
+兩個都看到 `all pass` 就過關。兩份說明分別在 `starter_bad.py` 和 `starter_good.py`，可以打開對照。
+
 <details markdown="1">
-<summary>展開五條規則、eval 卡與預算</summary>
+<summary>展開五條規則、結果卡與預算</summary>
 
 1. 工具名稱用清楚的動詞加名詞，例如 `get_weather`。
 2. Description 說明何時用，也說明何時不要用。
@@ -582,13 +603,35 @@ claude mcp add weather -- "第一行的路徑" "第二行的路徑"
 
 用別家助手，照 [B4 的設定表](05-claude-code-ecosystem.md#connect-recipes)換掉前半段，名稱改成 `weather`。
 
+表上寫「新增」檔案的助手（例如 VS Code），要把兩行分開填。第一行放 `command`，第二行放 `args` 的方括號裡。
+
+```json
+{
+  "mcpServers": {
+    "weather": {
+      "type": "stdio",
+      "command": "第一行的路徑",
+      "args": ["第二行的路徑"]
+    }
+  }
+}
+```
+
+Windows 的路徑要寫成 `C:\\Users\\...`，反斜線打兩次。
+
 </details>
 
 ## 🎒 推薦小專案：安全的天氣小幫手
 
 把 `get_weather`（查氣溫）和 `convert_temperature`（換算單位）放進允許清單。只給讀取權限，檢查參數，設好 `MAX_STEPS` 和逾時限制。
 
-自己建三個檔案。把助手寫在 `agent.py`，把下面五題存進 `eval_cases.json`，再寫 `test_agent.py` 逐題核對。先用模擬資料，通過後再換本機模型。
+自己建三個檔案。
+
+- `agent.py`：複製 `examples/stage-3/03-react-from-scratch/starter.py` 來改。把兩個工具換成上面這兩個，要改工具函式、`TOOLS_SPEC`、`TOOL_IMPL` 和 `TOOL_FIELDS` 四處。
+- `eval_cases.json`：放一份固定考題（**eval**，同一組題目反覆測）。每題寫問題和預期結果，例如 `{"question": "台北幾度？", "expect": "26"}`。
+- `test_agent.py`：一題一題核對。
+
+這份範例的每個工具只收一個文字參數，所以溫度也傳文字，例如 `"26"`。建議先用模擬資料，通過後再換本機模型。五題考題：
 
 1. 查台北的氣溫，模擬工具回傳 26°C。助手答幾度？
 2. 換成華氏，結果是 78.8°F 嗎？
@@ -606,7 +649,7 @@ claude mcp add weather -- "第一行的路徑" "第二行的路徑"
 - **Self-Refine** 常用「產生 → 批評 → 改寫」循環改善同一份輸出。
 - 這些都是 ReAct 的 sibling patterns，不等於 Tool Use，也不一定需要持久記憶。
 
-本章只理解 single-session loop。需要跨 session 保存失敗經驗時，進 [C2 的 Reflection Memory](06-memory-rag.md)；需要更完整的 planning、verification 與長時執行，進 [進階設計](07.5-advanced-agentic-concepts.md)。
+本章只理解 single-session loop。需要跨 session 保存失敗經驗時，看[怎麼把失敗經驗留到下一次](../resources/agent-memory.md)；需要更完整的 planning、verification 與長時執行，進 [進階設計](07.5-advanced-agentic-concepts.md)。
 
 </details>
 

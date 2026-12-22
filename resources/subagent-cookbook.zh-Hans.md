@@ -1,43 +1,43 @@
-# Subagent Cookbook — 15 个复制粘贴就能用的派遣 recipe
+# Subagent Cookbook — 15 个派工示例，复制就能用
 
 > [繁體中文](./subagent-cookbook.md) | **简体中文** | [English](./subagent-cookbook.en.md)
 
 > 📋 [B4 的 5.5](../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能) 介绍子助手（subagent）。这里整理了 **15 个情境**。每个情境都会说明适合用哪个子助手、什么时候用不到，并附上可以直接复制的提示词（Prompt）。
 >
-> ⚠️ **第一次用子助手？** 先看 B4 5.5 的内置子助手清单和选择表，了解 Claude Code 里的子助手各能做什么。
+> ⚠️ **第一次用子助手？** 先看 B4 5.5 的[派 Subagent 前的三个检查](../stages/05-claude-code-ecosystem.zh-Hans.md#subagent-preflight-checks)，把工具和回合数限制好再开始。
 >
 > **用别家助手？** Codex、Antigravity、Grok Build 和 Copilot 也能分工，做法见 [B4 的对照表](../stages/05-claude-code-ecosystem.zh-Hans.md#ecosystems)。
 
 ---
 
-## 怎么读这份 cookbook
+## 怎么读这份示例集
 
-每个 recipe 都用同样的 4 段结构：
+每个示例（Recipe）都分成同样的 4 段：
 
 <div align="center" markdown="1">
 
 | 段 | 内容 | 为什么有这段 |
 |:---|:---|:---|
-| **场景** | 你今天工作会遇到的具体场景 | 从“我有 X 问题”找到 recipe，而不是从“我想用 subagent”找 |
-| **Subagent** | 用哪一个（`code-reviewer` 要先自己创建，其他是内置） | 直接 copy 名字，不用想 |
-| **Prompt 模板** | 复制粘贴即可用的指令文字 | 不用自己想怎么写 |
-| **何时不用** | 比用 subagent 更好的替代方案 | 避免“大材小用” |
+| **情境** | 你今天可能会碰到的状况 | 从“我遇到什么问题”开始找就好 |
+| **Subagent** | 用哪一个子助手（`code-reviewer` 要先自己创建，其他是内置） | 名字直接复制，不用猜 |
+| **Prompt 模板** | 可以直接粘贴的提示词 | 不用自己从头想 |
+| **何时不用** | 有更简单的做法时 | 小事自己做比较快 |
 
 </div>
 
-> 💡 **怎么实际派遣 subagent**：在你的 Claude Code 终端对话框里，**直接输入（或粘贴）prompt 模板**——就这样。Claude 看到指令，会自动通过 **Agent tool**（内部派遣机制）找到对应 subagent 跑，跑完后向主 session 回报一段摘要。**不需要 slash command，不需要特殊语法**。
+> 💡 **怎么派子助手**：把提示词**直接贴进 Claude Code 的对话框**就好，不用记命令，也没有特别的格式。Claude 会找对应的子助手去做，做完再把重点带回来。想指定哪一个，就在开头加一句“请派 `Explore` 去做”。
 >
-> 📌 不知道该把任务交给哪个助手？先看 [B4 5.5 §易混淆观念厘清](../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能)。选好后，再从这里的 15 个例子找一个试试。
+> 📌 不知道该把任务交给哪个助手？先看本页最后的 [Recipe 索引](#recipe-索引按子助手找)。选好后，再从这里的 15 个例子找一个试试。
 
 ---
 
-## 先确认你有哪些 subagent 可用
+## 先确认你有哪些子助手可用
 
-在 Claude Code 里直接问：“你现在可以派哪些 subagent？”它会列出内置、plugin 和你自己写的。新版的 `/agents` 不再显示清单。
+在 Claude Code 里直接问：“你现在可以派哪些 subagent？”它会列出内置的、插件（plugin）带来的，还有你自己写的。新版的 `/agents` 不再显示清单。
 
-这份 cookbook 会用到四个**内置** subagent：`Explore`、`Plan`、`general-purpose` 和 `claude-code-guide`（2026-12-22 核对[官方文档](https://code.claude.com/docs/en/sub-agents)）。
+这份示例集会用到四个**内置**的子助手：`Explore`、`Plan`、`general-purpose` 和 `claude-code-guide`（2026-12-22 查核[官方文档](https://code.claude.com/docs/en/sub-agents)）。
 
-**`code-reviewer` 不是内置的，要先自己创建。** Recipe 1、4、8 会用到它。在项目里新建 `.claude/agents/code-reviewer.md`，粘贴这段，再开新对话：
+**`code-reviewer` 不是内置的，要先自己创建。** Recipe 1、4、8 会用到它。在项目里新建 `.claude/agents/code-reviewer.md`，粘贴这段再保存，等几秒就能用：
 
 ```markdown
 ---
@@ -51,21 +51,21 @@ then read the related files. Report each problem with file:line and a
 suggested fix. Do not edit files.
 ```
 
-不想建文件，就请 Claude 改派 `general-purpose`，提示词照用。
+Claude 找不到它时，再重开一次 Claude Code。不想建文件，就请 Claude 改派 `general-purpose`，提示词照用。
 
-> 📌 每个内置 subagent 的用途以[官方清单](https://code.claude.com/docs/en/sub-agents)为准。什么工作值得分出去，看 [B4 的 5.5](../stages/05-claude-code-ecosystem.zh-Hans.md#可派遣的-subagent-有哪些)。哪种任务用哪一个，看本页最后的索引。
+> 📌 每个内置子助手的用途，以[官方清单](https://code.claude.com/docs/en/sub-agents)为准。什么工作值得分出去，看 [B4 的 5.5](../stages/05-claude-code-ecosystem.zh-Hans.md#可派遣的-subagent-有哪些)。哪种任务用哪一个，看本页最后的索引。
 
-> 💡 **如果 Claude 列出的名称跟这份 cookbook 不一致**：表示你装了 plugin，或 Claude Code 版本不同。**recipe 名字对不上时，找最接近的 subagent 用就好**（例如没有 `Explore`，用 `general-purpose` 也能跑搜索）。
+> 💡 **Claude 列出的名称跟这一页不一样？** 可能是你装了插件，或 Claude Code 的版本不同。找用途最接近的来用就好。例如没有 `Explore`，用 `general-purpose` 也能找文件。
 
-确认完当前可用清单之后，就可以照下面 15 个 recipe 派遣了——**找到符合你场景的 recipe，把 Prompt 模板复制到 Claude Code 对话框即可**。
+都确认好了，就从下面 15 个示例挑一个符合你情况的，把 Prompt 模板贴进 Claude Code。
 
 ---
 
-## 15 个 Recipe
+## 15 个示例
 
-### Recipe 1: 写完一批新 code，要 commit 前的 review
+### Recipe 1：写完一批代码，commit 前先检查
 
-**场景**：你刚写了 ≥ 50 行新 code，想 commit 但怕有 bug / security 问题没看到
+**情境**：你刚写了 50 行以上的新代码，想在 commit 之前，先看看有没有错误或安全问题。
 
 **Subagent**：`code-reviewer`
 
@@ -78,13 +78,13 @@ conventions. Per-category PASS/FAIL + concrete fix for each issue with
 file:line reference + overall verdict (APPROVE / REQUEST CHANGES).
 ```
 
-**何时不用**：< 20 行的 typo / formatting fix（直接 `git diff` 自己扫就好，不用花 subagent token）
+**何时不用**：只改错字或排版，不到 20 行。自己看一下 `git diff` 就好，不用多花额度。
 
 ---
 
-### Recipe 2: 进入新 repo，不知道该从哪个 file 开始读
+### Recipe 2：第一次看别人的项目，不知道从哪个文件开始
 
-**场景**：复制完一个别人的 repo，`README.md` 讲不清楚程序入口在哪，不想随便挖
+**情境**：你刚复制一份别人的项目，`README.md` 没写清楚该从哪里开始看。
 
 **Subagent**：`Explore`
 
@@ -98,13 +98,13 @@ Map the entry points and core structure of this codebase. Report:
 Under 300 words with file paths.
 ```
 
-**何时不用**：你已经知道要看的 file 路径（直接用 Read tool）
+**何时不用**：你已经知道要看哪个文件，直接请 Claude 读它就好。
 
 ---
 
-### Recipe 3: 设计 refactor / migration plan（先想清楚再动手）
+### Recipe 3：要大改代码，先列计划再动手
 
-**场景**：要重构一个大 module 或做 framework migration，不确定步骤，想先有 plan 再开始
+**情境**：你要重新整理一大块代码，或换成另一套框架，想先有一份步骤再开始。
 
 **Subagent**：`Plan`
 
@@ -117,13 +117,13 @@ touched per phase, (3) what tests gate each phase, (4) rollback strategy
 if a phase fails. Don't write code — just the plan.
 ```
 
-**何时不用**：refactor 只动 1-2 个 file（直接动手，不需要 plan overhead）
+**何时不用**：只改一两个文件。直接动手就好，不用先请它列计划。
 
 ---
 
-### Recipe 4: 多文件 / 跨 locale parity 审查
+### Recipe 4：好几种语言的版本，内容有没有对上
 
-**场景**：你改了 zh-TW + zh-Hans + en 三个 mirror，想确认三边内容一致
+**情境**：你改了繁中、简中、英文三个版本，想确认三边讲的是同一件事。
 
 **Subagent**：`code-reviewer`
 
@@ -137,13 +137,13 @@ correct (zh-Hans uses "" not 「」; en uses English). Report per-file
 PASS/FAIL.
 ```
 
-**何时不用**：只改 1 个 locale（没有 parity 问题）
+**何时不用**：项目只有一种语言，没有东西要对。
 
 ---
 
-### Recipe 5: 多 source fact-check / research
+### Recipe 5：查好几个来源，确认一件事是不是真的
 
-**场景**：要写一段引用，不确定多个 source 讲的是不是同一件事，需要交叉验证
+**情境**：你要引用一个说法，但不确定几个来源讲的是不是同一件事，想互相比对。
 
 **Subagent**：`general-purpose`
 
@@ -155,13 +155,13 @@ or version differences. Report: confirmed / contradicted / nuanced, with
 direct quotes and URLs. Under 400 words.
 ```
 
-**何时不用**：你已经有 1 个权威 source（直接读那一个就好）
+**何时不用**：你已经有一个可靠的官方来源，直接读它就好。
 
 ---
 
-### Recipe 6: 找某个 symbol / function 在哪定义
+### Recipe 6：找一个函数写在哪里
 
-**场景**：codebase 里到处都在导入 `parse_config`，想知道实作在哪个 file
+**情境**：程序里到处都用到 `parse_config`，你想知道它写在哪个文件。
 
 **Subagent**：`Explore`
 
@@ -172,13 +172,13 @@ file:line where it's defined, (2) what it does (1-line summary), (3) which
 files import / use it (top 5). Use Grep, not full file reads.
 ```
 
-**何时不用**：你已经用 IDE 的 "Go to definition" 可以跳过去（IDE 比 subagent 快）
+**何时不用**：你的编辑器可以直接跳到定义（Go to definition），那样更快。
 
 ---
 
-### Recipe 7: 比较多篇 paper / source 的 claim 是否一致
+### Recipe 7：几篇论文说法不同，差在哪里
 
-**场景**：写文献回顾，3 篇 paper 对同一件事说法不同，不知道该信谁
+**情境**：你在写文献回顾，三篇论文对同一件事说法不同，不知道该相信哪一篇。
 
 **Subagent**：`general-purpose`
 
@@ -192,13 +192,13 @@ summarize the consensus. Flag if a key source is behind a paywall and
 unreadable.
 ```
 
-**何时不用**：3 篇都是同一个作者 / 同 lab（没有“多 perspective”可比）
+**何时不用**：三篇都出自同一个作者或同一个研究团队，比不出不同的看法。
 
 ---
 
-### Recipe 8: Release commit security audit
+### Recipe 8：发布新版本前，再扫一次安全问题
 
-**场景**：要发 v1.0 / 升 major version，想最后做一次安全扫描
+**情境**：你要发布 v1.0 或升级大版本，想在发布前做最后一次安全检查。
 
 **Subagent**：`code-reviewer`
 
@@ -213,13 +213,13 @@ handling changes since last release, (5) public API surface changes
 finding.
 ```
 
-**何时不用**：patch release（hotfix）只动 1 行（人工扫 < 1 分钟）
+**何时不用**：只改一行的小修正，自己看一眼就好。
 
 ---
 
-### Recipe 9: 评估架构变动的 blast radius
+### Recipe 9：改一个共用的地方，会影响多少文件
 
-**场景**：想改一个 base class / 共用 utility，不确定会影响多少 file
+**情境**：你想改一个很多地方都在用的类或工具函数，不确定会牵动多少文件。
 
 **Subagent**：`Plan`
 
@@ -232,17 +232,17 @@ imports), (3) tests that gate the change, (4) suggested rollout order
 Don't make the change yet — just the impact analysis.
 ```
 
-**何时不用**：只影响 1 个 file 内部（没有 blast radius 概念）
+**何时不用**：只改一个文件内部，影响不到别处，就不用评估。
 
 ---
 
-### Recipe 10: Spawn 并行 subagent 跑同一任务 × 多目标
+### Recipe 10：同时派几个子助手，各做一份同样的工作
 
-**场景**：4 个 branches file 都要做同样的“academic-style audit”，想一次跑 4 个 parallel
+**情境**：有四个文件要做同样的检查，你想让四份同时进行。
 
-**Subagent**：`general-purpose` × N（同时 spawn 多个）
+**Subagent**：`general-purpose`（一个文件派一个）
 
-> 💡 **怎么并行处理**：把四个文件放在同一条 prompt，请 Claude 分给不同 subagent。发送后查看运行状态；提出要求不代表已经并行运行。
+> 💡 **怎么同时做**：把四个文件写在同一则提示词，请 Claude 分给不同的子助手。送出后看一下运行状态，确认是不是真的同时在跑。
 
 **Prompt 模板**（换成你的四个文件路径）：
 ```
@@ -255,13 +255,13 @@ file's banner / intro callout for who it's for). Report 4-category
 PASS/FAIL + fix-list with line numbers. Under 500 words.
 ```
 
-**何时不用**：1 个目标就够（直接调用 1 次，不要 over-orchestrate）
+**何时不用**：只有一个文件，派一个就够了。
 
 ---
 
-### Recipe 11: 找跨 repo 的相似 implementation
+### Recipe 11：另一个项目里，有没有类似的写法
 
-**场景**：你在某个 repo 看到一个 pattern，想知道另一个 repo 有没有类似实作
+**情境**：你在一个项目看到不错的写法，想知道另一个项目有没有类似的。
 
 **Subagent**：`Explore`
 
@@ -273,13 +273,13 @@ pattern, e.g., "retry decorator with exponential backoff">. Report:
 (3) which is most idiomatic for this codebase's style.
 ```
 
-**何时不用**：你有具体 function 名要找（用 Recipe 6 / `Explore` 加精确 grep 更快）
+**何时不用**：你已经知道函数名称。用 Recipe 6 直接找比较快。
 
 ---
 
-### Recipe 12: LLM-as-judge eval（structured PASS / FAIL）
+### Recipe 12：请子助手当评审，逐题判断有没有过
 
-**场景**：跑了 100 个 test case，要评每个 output 是否符合 spec，不想人工看
+**情境**：你跑了 100 题测试，要判断每一题的输出符不符合规格，不想一题一题看。
 
 **Subagent**：`general-purpose`
 
@@ -292,13 +292,13 @@ Output as structured JSON: {"case_id": "...", "verdict": "PASS|FAIL",
 "reason": "..."}.
 ```
 
-**何时不用**：< 5 个 case（自己看更快）；evaluation 涉及主观判断（LLM judge 不可靠）
+**何时不用**：不到 5 题，自己看比较快。答案好不好要靠个人感觉的，也先不要交给模型评。
 
 ---
 
-### Recipe 13: UI component design / accessibility audit
+### Recipe 13：检查网页组件，手机、键盘和读屏软件都能用吗
 
-**场景**：写了一个 React component，想确认 ARIA + keyboard nav + responsive 都做对
+**情境**：你写好一个 React 组件，想确认读屏软件读得懂、只用键盘也能操作、手机上不会错位。
 
 **Subagent**：`general-purpose`
 
@@ -311,13 +311,13 @@ desktop 1280px), (4) color contrast (WCAG AA), (5) touch target size
 (≥ 44px). Report per-category findings + fixes.
 ```
 
-**何时不用**：纯后端 / CLI 工具（没有 UI 可 audit）
+**何时不用**：后端程序或终端工具，没有画面可以检查。
 
 ---
 
-### Recipe 14: 问 Claude Code feature 怎么用
+### Recipe 14：问 Claude Code 的功能怎么用
 
-**场景**：忘了 hooks 怎么设、忘了 slash command 的 frontmatter 字段，想查文件
+**情境**：你忘了 hooks 怎么设置，或忘了某个配置文件要填哪些字段，想查文档。
 
 **Subagent**：`claude-code-guide`
 
@@ -329,13 +329,13 @@ config in settings.json, (2) example hook script (Python or shell),
 (3) 1 common gotcha, (4) where in the official docs to read more.
 ```
 
-**何时不用**：你已经写过几次（直接看自己 `~/.claude/settings.json` 范例更快）
+**何时不用**：你以前设置过。直接看自己的 `~/.claude/settings.json` 比较快。
 
 ---
 
-### Recipe 15: 写 React form validation 逻辑
+### Recipe 15：写一个会检查输入内容的 React 表单
 
-**场景**：要做一个 sign-up form，要 email format / password strength / real-time validation
+**情境**：你要做一个注册表单，用户一边打字，画面就一边检查 Email 格式和密码强度。
 
 **Subagent**：`general-purpose`
 
@@ -349,45 +349,46 @@ React Hook Form + Zod>. Include: component code, validation schema,
 1 happy-path test, 1 error-path test.
 ```
 
-**何时不用**：非 React stack（先把提示词里的 React 和库名称换成你用的）
+**何时不用**：你的项目不是用 React。先把提示词里的 React 和依赖包名称换成你用的。
 
 ---
 
-## Recipe 索引（按 subagent type 找）
+<a id="recipe-索引按-subagent-type-找"></a>
 
-不确定该用哪个 subagent？从**任务类型**反查：
+## Recipe 索引（按子助手找）
+
+不确定该用哪个子助手？看右栏，找最像你的任务：
 
 <div align="center" markdown="1">
 
-| Subagent | Recipes |
+| Subagent | 适合的示例 |
 |:---|:---|
-| `code-reviewer` | **1**（pre-commit review）/ **4**（cross-locale parity）/ **8**（release security audit）|
-| `Explore` | **2**（new codebase）/ **6**（find symbol）/ **11**（cross-repo similar code）|
-| `Plan` | **3**（refactor plan）/ **9**（blast radius）|
-| `general-purpose` | **5**（fact-check）/ **7**（multi-paper compare）/ **10**（parallel multi-target）/ **12**（LLM-as-judge eval）/ **13**（a11y audit）/ **15**（React form）|
-| `claude-code-guide` | **14**（Claude Code feature 查询）|
+| `code-reviewer` | **1**（commit 前检查）、**4**（比对多语言版本）、**8**（发布前的安全检查） |
+| `Explore` | **2**（看懂别人的项目）、**6**（找函数）、**11**（找类似的写法） |
+| `Plan` | **3**（大改前的计划）、**9**（改动会影响多少文件） |
+| `general-purpose` | **5**（查证说法）、**7**（比较论文）、**10**（同时做几份）、**12**（当评审）、**13**（检查网页组件）、**15**（写表单） |
+| `claude-code-guide` | **14**（问 Claude Code 的功能） |
 
 </div>
 
 ---
 
-## 何时 NOT 该用 subagent
+## 什么时候不该派子助手
 
-Subagent 不是免费的——每次派遣**会烧 token，也有延迟**。下面 4 种场景**不该用 subagent**，自己跑更划算：
+派子助手要多花额度，也要等。下面四种事，留在原本的对话做比较好：
 
-1. **任务 < 5 分钟可自己完成** — 大材小用；subagent overhead 不划算
-2. **结果需要逐步 user feedback** — subagent 是“派出去、跑完回报一次”，不能中间问你；要逐步确认的任务直接在主 session 跑
-3. **任务需要主 session 的 context memory** — subagent 是**独立 context window**，看不到主 session 前面的对话；要用“我们刚刚讨论的 X...”这种 reference 的任务，不适合
-4. **任务涉及 conversation-level judgment** — 像“这个 architecture 决策该怎么权衡”，需要对话协作，不适合丢给 subagent
+1. **自己 5 分钟内做得完的事**：派子助手还要交代背景、等它回报，反而更慢。
+2. **做到一半要问你意见的事**：子助手做完才回报一次，中间没办法停下来问你。
+3. **要靠前面对话才懂的事**：子助手看不到你们前面聊过什么。会用到“刚刚讨论的那个”，就别派出去。
+4. **需要来回讨论的决定**：例如“架构该怎么选”，要一起权衡，不适合丢出去等答案。
 
-> 💡 **判断的快速办法**：如果任务可以用“**写一份完整 brief 给陌生人接手做**”描述清楚 → 适合 subagent；如果需要“**我跟你讨论一下**”→ 留在主 session。
+> 💡 **快速判断**：能写成一份说明，让没参与过的人照着做，就适合派子助手。需要“我跟你讨论一下”的，就留在原本的对话。
 
 ---
 
 ## 接下来
 
-- **想理解完整理论**（subagent 跟 skill / MCP 的差别、3 种 multi-agent 机制）→ [B4 的 5.5](../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能)
-- **想自己写 / 组合 / debug subagent**（进阶主题）→ [`subagent-advanced.md`](./subagent-advanced.zh-Hans.md)（description 写法 / composition pattern / debug 工具）
-- **CLI 日常用法 playbook** → [`tracks/cli/A3-cli-production.zh-Hans.md` Playbook 4](../tracks/cli/A3-cli-production.zh-Hans.md#-playbook-4派遣-subagent-跑独立任务)
-- **想看 subagent 在 agent paradigm 体系内的定位** → [`resources/agent-paradigms.zh-Hans.md`](./agent-paradigms.zh-Hans.md#subagent--在-agent-runtime-里再-spawn-agent)
-- **词汇快查** → [`resources/glossary.zh-Hans.md` § 5. Claude Code 生态 — Subagent](./glossary.zh-Hans.md#subagent子-agent)
+- **想弄懂子助手、Skill 和 MCP 差在哪里** → [B4 的 5.5](../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能)
+- **想自己写子助手、让几个分工，或找出问题** → [子助手进阶使用](./subagent-advanced.zh-Hans.md)
+- **想看子助手跟其他 Agent 做法的差别** → [Agent 运作方式比较](./agent-paradigms.zh-Hans.md#subagent--在-agent-runtime-里再-spawn-agent)
+- **查名词** → [词汇表的 Subagent](./glossary.zh-Hans.md#subagent子助手)

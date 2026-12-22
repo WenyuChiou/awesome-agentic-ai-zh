@@ -4,7 +4,7 @@
 
 # Exercise 4: Wiring Up a Full RAG Pipeline
 
-← Back to [C2 — Memory & RAG](../../../stages/06-memory-rag.en.md#exercise-4-full-rag-pipeline)
+← Back to [C2 — Look things up and remember preferences](../../../stages/06-memory-rag.en.md#exercise-4-full-rag-pipeline)
 
 **RAG (Retrieval-Augmented Generation)** looks things up first, then has the model answer while looking at what it found. It's like an open-book exam: flip to the right page first, then answer.
 
@@ -35,10 +35,11 @@
 
 ## ▶️ Path A (Ollama, local and free)
 
+Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
+
 ```powershell
 pip install -r requirements.txt
 ollama pull qwen2.5:3b
-ollama serve
 python starter.py
 ```
 

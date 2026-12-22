@@ -33,7 +33,7 @@ Already use a coding agent every day? Go straight to [adding a check](../stages/
 
 ## 🎯 Learning goals
 
-After this exercise, try answering four questions.
+Read the page, do the exercise, then try answering four questions.
 
 1. Which tool did you choose, and where do you use it?
 2. How do you limit the files it can read, commands it can run and sites it can reach?
@@ -128,9 +128,14 @@ To **undo the change** (rollback), check that nobody else has edited that senten
 <td align="left">One Coding Agent works across multiple entry points</td>
 </tr>
 <tr>
-<td align="left">Give a GitHub issue to a cloud agent</td>
-<td align="left"><a href="https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent"><img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt='' width="24" height="24" align="middle" /> GitHub Copilot cloud agent</a></td>
-<td align="left">Understand cloud-agent versus IDE-agent mode</td>
+<td align="left">Give a GitHub issue to Copilot in the cloud</td>
+<td align="left"><a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github"><img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt='' width="24" height="24" align="middle" /> GitHub Copilot in the cloud</a></td>
+<td align="left">Say how cloud runs differ from runs in your editor</td>
+</tr>
+<tr>
+<td align="left">Use a personal Google account and see a plan first</td>
+<td align="left"><a href="https://antigravity.google/docs/getting-started/"><img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt='' width="24" height="24" align="middle" /> Google Antigravity</a></td>
+<td align="left">Plan mode reads files and lists steps; it edits after you agree</td>
 </tr>
 <tr>
 <td align="left">Use an open, Provider-flexible tool</td>
@@ -154,23 +159,24 @@ Read these six guides in order. Look for the answer to one question in each.
 
 1. [Claude Code permissions](https://code.claude.com/docs/en/permissions): what do `allow`, `ask`, and `deny` mean?
 2. [OpenAI Codex agent approvals & security](https://learn.chatgpt.com/docs/agent-approvals-security): how do Sandbox, Approval, and network controls work together?
-3. [GitHub Copilot cloud agent](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent): where do cloud and IDE agent modes run?
+3. [GitHub Copilot in the cloud](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github): what changes when work runs in the cloud, not in your editor?
 4. [Pi — Permissions & Containerization](https://github.com/earendil-works/pi#permissions--containerization): who is responsible without a built-in permission Sandbox?
 5. [OpenRouter provider selection](https://openrouter.ai/docs/guides/routing/provider-selection): how does a Router select a Provider?
 6. [Ollama docs](https://docs.ollama.com/): what does a Local Model Runtime provide, and what does it not provide?
 
 <a id="curated-projects"></a><a id="community-note"></a>
 ## ⭐ Curated tools and projects
-<small>Tool identity, Surface, license, and repository status were checked against official documentation and the GitHub API on 2026-12-16 UTC. Ratings are editorial ratings for this map, not GitHub stars or performance rankings.</small>
+<small>Tool identity, Surface, license, and repository status were checked against official documentation and the GitHub API on 2026-12-16 UTC. Google Antigravity was checked on 2026-12-22. Ratings are editorial ratings for this map, not GitHub stars or performance rankings.</small>
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Resources by category, use and limits">
 <table align="center">
 <thead><tr><th scope="col">Group</th><th scope="col">Project / document</th><th scope="col">Rating</th><th scope="col">Use</th><th scope="col">Limits</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">Official / commercial Coding Agents</th><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt='' width="24" height="24" align="middle" /> <strong><a href="https://code.claude.com/docs/en/overview">Claude Code</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>Core identity:</strong> coding agent</div><div data-field="surface"><strong>Main Surface:</strong>  CLI／IDE／desktop／cloud</div><div data-field="use">Permissions, sandbox, project rules, and workflow</div></td><td><div data-field="status">Commercial; keep permission prompts and start with a small repo</div></td></tr>
+<tr><th scope="rowgroup" rowspan="5" align="center" valign="middle" width="80">Official / commercial Coding Agents</th><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt='' width="24" height="24" align="middle" /> <strong><a href="https://code.claude.com/docs/en/overview">Claude Code</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>Core identity:</strong> coding agent</div><div data-field="surface"><strong>Main Surface:</strong>  CLI／IDE／desktop／cloud</div><div data-field="use">Permissions, sandbox, project rules, and workflow</div></td><td><div data-field="status">Commercial; keep permission prompts and start with a small repo</div></td></tr>
 <tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt='' width="24" height="24" align="middle" /> <strong><a href="https://github.com/openai/codex">codex</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>Core identity:</strong> coding agent</div><div data-field="surface"><strong>Main Surface:</strong>  app／CLI／IDE／cloud</div><div data-field="use">Compare local and remote operation</div></td><td><div data-field="status">Active; repository code is Apache-2.0, while app/cloud follow their service terms; do not disable required Approval or expand workspace permissions</div></td></tr>
-<tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt='' width="24" height="24" align="middle" /> <strong><a href="https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent">GitHub Copilot</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>Core identity:</strong> coding agent／code assistant</div><div data-field="surface"><strong>Main Surface:</strong>  GitHub／IDE／CLI／app</div><div data-field="use">Move from IDE collaboration to issues, branches, and PRs</div></td><td><div data-field="status">Commercial; Cloud Agent and IDE mode have different permissions; output needs human review</div></td></tr>
+<tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt='' width="24" height="24" align="middle" /> <strong><a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github">GitHub Copilot</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>Core identity:</strong> coding agent／code assistant</div><div data-field="surface"><strong>Main Surface:</strong>  GitHub／IDE／CLI／app</div><div data-field="use">Move from IDE collaboration to issues, branches, and PRs</div></td><td><div data-field="status">Commercial; permissions differ between the cloud and your editor; output needs human review</div></td></tr>
 <tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/grok.png" alt='' width="24" height="24" align="middle" /> <strong><a href="https://docs.grok.com/build">Grok Build (formerly Cursor)</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>Core identity:</strong> coding agent + AI editor</div><div data-field="surface"><strong>Main Surface:</strong>  IDE／CLI／cloud／SDK</div><div data-field="use">Compare editor, background agent, and other Surfaces</div></td><td><div data-field="status">Commercial; check permissions and data boundaries per Surface</div></td></tr>
+<tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt='' width="24" height="24" align="middle" /> <strong><a href="https://antigravity.google/docs/getting-started/">Google Antigravity</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>Core identity:</strong> coding agent</div><div data-field="surface"><strong>Main Surface:</strong> app／IDE／CLI／cloud</div><div data-field="use">See a plan before edits; split work across agents</div></td><td><div data-field="status">Commercial; the CLI and cloud agents may edit files without asking by default, so check permissions first</div></td></tr>
 </tbody><tbody>
 <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle" width="80">Open-source Coding Agents／Harnesses</th><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/opencode.svg" alt='' width="24" height="24" align="middle" /> <strong><a href="https://github.com/anomalyco/opencode">opencode</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>Core identity:</strong> coding agent／harness</div><div data-field="surface"><strong>Main Surface:</strong>  terminal／desktop</div><div data-field="use">Switch Provider or compatible endpoint</div></td><td><div data-field="status">Active; MIT; <code>AGENTS.md</code> has priority, with <code>CLAUDE.md</code> used only when absent</div></td></tr>
 <tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/pi.svg" alt='' width="24" height="24" align="middle" /> <strong><a href="https://github.com/earendil-works/pi">pi</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>Core identity:</strong> coding agent／harness</div><div data-field="surface"><strong>Main Surface:</strong>  terminal／SDK／RPC</div><div data-field="use">Add extensions, skills, and custom workflows to a small core</div></td><td><div data-field="status">Active; MIT; no built-in Sandbox, so isolate it yourself</div></td></tr>
@@ -182,8 +188,7 @@ Read these six guides in order. Look for the answer to one question in each.
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">Workflow support</th><td><div data-field="entry"><strong><a href="https://github.com/obra/superpowers">superpowers</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>Core identity:</strong> workflow collection</div><div data-field="surface"><strong>Main Surface:</strong>  agent plugin／skills</div><div data-field="use">Planning, TDD, debugging, and review workflows</div></td><td><div data-field="status">Active; MIT; adapt templates to your repo gate</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://github.com/yamadashy/repomix">repomix</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>Core identity:</strong> repo context packer</div><div data-field="surface"><strong>Main Surface:</strong>  CLI／MCP</div><div data-field="use">Prepare one-time codebase context</div></td><td><div data-field="status">Active; MIT; exclude secrets and unnecessary files before output</div></td></tr>
 </tbody><tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">Maintenance / history</th><td><div data-field="entry"><strong><a href="https://github.com/continuedev/continue">continue</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>Core identity:</strong> coding agent</div><div data-field="surface"><strong>Main Surface:</strong>  CLI／VS Code／JetBrains</div><div data-field="use">Study the history of open-source editor-agent integration</div></td><td><div data-field="status">Read-only; Apache-2.0; official 2.0.0 is the last version and it is no longer actively maintained</div></td></tr>
-<tr><td><div data-field="entry"><strong><a href="https://github.com/RooCodeInc/Roo-Code">Roo Code</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity"><strong>Core identity:</strong> coding agent</div><div data-field="surface"><strong>Main Surface:</strong>  VS Code extension</div><div data-field="use">Study multi-mode agent design history</div></td><td><div data-field="status">Archived; Apache-2.0; use a maintained tool for new projects</div></td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" width="80">Maintenance / history</th><td><div data-field="entry"><strong><a href="https://github.com/continuedev/continue">continue</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>Core identity:</strong> coding agent</div><div data-field="surface"><strong>Main Surface:</strong>  CLI／VS Code／JetBrains</div><div data-field="use">Study the history of open-source editor-agent integration</div></td><td><div data-field="status">Read-only; Apache-2.0; official 2.0.0 is the last version and it is no longer actively maintained</div></td></tr>
 </tbody></table>
 </div>
 
@@ -198,15 +203,17 @@ Read these six guides in order. Look for the answer to one question in each.
 
 - You explain the same rules every time. Go to [B3](../tracks/cli/A2-cli-workflow.en.md) to save them and make a Skill.
 - You want to connect a database or documents. Go to [B4](../stages/05-claude-code-ecosystem.en.md) and practice with a read-only connection first.
-- You worry it could break something and nobody would notice. Go to [Shared by B and C](../stages/harness-and-loop.en.md#harness) and add a check before each commit.
+- You worry it could break something and nobody would notice. Go to [Shared by B and C](../stages/harness-and-loop.en.md#harness) and add a check before each commit. Then [ask a second assistant to find mistakes](../stages/review-and-trim.en.md#review).
 - You want other people to use the agent you built. Go to [C4](../stages/07-multi-agent-production.en.md) for evaluation, logs and recovery.
 - You’re still choosing a tool. See the [CLI agent guide](../resources/cli-agents-guide.en.md).
 
 <details markdown="1"><summary>⏱ Expand: time, environment, cost, and secret boundaries</summary>
+
 The first exercise takes about 20–40 minutes. Use a disposable repo or new branch, check `git status`, and do not let an agent overwrite work from a colleague or another tool. Keep API keys in environment variables or a secret store, not prompts, README files, or commits. Disable unnecessary network, external-directory, and shell access. Cost varies with Model, Provider, input, and retries. A sandbox can limit which files a program can read or change. Check which services it can reach, whose account and credentials it can use, and which actions need human approval.
 </details>
 <a id="workflows-to-master-by-frequency"></a><a id="3-concrete-workflow-recipes"></a>
 <details markdown="1"><summary>🧪 Expand: from daily changes to team workflows</summary>
+
 ### Daily development
 `plan → human Approval → small change → diff → test → review → commit`. Every step should be stoppable.
 ### PR review

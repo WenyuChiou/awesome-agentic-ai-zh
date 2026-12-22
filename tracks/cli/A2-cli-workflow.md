@@ -4,13 +4,13 @@
 
 <a id="a2--換一則通知還要重講一次嗎"></a><a id="a2--讓-cli-agent-每次都照同一套方法做事"></a>
 
-> [← B2 改程式](code-and-test.md) · **路線 B · 用 Coding agent 開發** · [下一站：B4 接工具](../../stages/05-claude-code-ecosystem.md)
+> [← B2 改程式，跑測試](code-and-test.md) · **路線 B · 用 Coding agent 開發** · [下一站：B4 接工具](../../stages/05-claude-code-ecosystem.md)
 
 <!-- freshness: canonical=tracks/cli/A2-cli-workflow.md; verified_on=2026-12-18; scope=cli-tools,skills,permissions,maintenance; max_age_days=90 -->
 
 在 B2，你跟助手說過「不要改測試檔」「改完跑一次測試」。明天開新對話，它就忘了。
 
-這一站把這些話**存進專案**。常用的規則存一份，偶爾才用的步驟另外存一份。以後說一句「今晚改三人份」就好。
+這一站把這些話**存進專案**。常用的規則存一份，偶爾才用的步驟另外存一份。
 
 ## 📌 學習目標
 
@@ -36,7 +36,7 @@
 - **專案規則（Project Instructions）** 每次開始工作前，助手都會先讀的一份檔案。例如「改完要跑測試」。
 - **技能（Skill）** 像一張食譜，平常收著，需要時才拿出來照做。例如「分享前檢查」。
 
-**怎麼分？** 每次都要守的，放規則。有好幾個步驟、偶爾才用的，做成 Skill。只有今天用得到的，直接說就好。
+**怎麼分？** 每次都要守的，放規則。有好幾個步驟、偶爾才用的，做成 Skill。只有今天要用的，直接說就好。
 
 ## 📚 必修閱讀
 
@@ -47,7 +47,7 @@
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/grok.png" alt="" width="24" height="24" align="middle" /> **Grok Build（原 Cursor）**　[規則](https://docs.grok.com/build/agents-window/rules)、[Skill](https://docs.grok.com/build/agents-window/skills)
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="middle" /> **GitHub Copilot**　[VS Code 的規則](https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference)、[Copilot CLI 的規則](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions)
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="middle" /> **OpenCode**　[規則](https://opencode.ai/docs/instructions/)、[Skill](https://opencode.ai/docs/skills/)
-- **Google**　<img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> [Antigravity CLI](https://antigravity.google/docs/customization-discovery/)、<img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="middle" /> [Gemini CLI](https://geminicli.com/docs/cli/gemini-md/)
+- **Google**　<img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> [Antigravity](https://antigravity.google/docs/customization-discovery/)、<img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="middle" /> [Gemini CLI](https://geminicli.com/docs/cli/gemini-md/)
 
 ## 🛠 動手練習
 
@@ -68,7 +68,7 @@
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="middle" /> Copilot（VS Code） | `AGENTS.md` | `.github/skills/` |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="middle" /> Copilot CLI | `AGENTS.md` | `.agents/skills/` |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="middle" /> OpenCode | `AGENTS.md` | `.agents/skills/` |
-| <img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> Antigravity CLI | `AGENTS.md` | `.agents/skills/` |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> Antigravity | `AGENTS.md` | `.agents/skills/` |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="middle" /> Gemini CLI | `GEMINI.md` | `.agents/skills/` |
 
 </div>
@@ -93,7 +93,7 @@
 
 你平常打 `python3`，就把第 3 條也改成 `python3`。
 
-**③ 關掉對話，再開一個新的。** 用[改之前先問你](A1-cli-intro.md#cli-1)的模式，只說今天的事，不要重講規則。
+**③ 關掉對話，再開一個新的。** [切到可以改檔的模式](A1-cli-intro.md#switch-mode)，只說今天的事，不要重講規則。
 
 ```text
 今晚改成三人份：
@@ -109,13 +109,13 @@
 
 家裡的番茄夠兩顆，再買兩顆。蛋過期了，五顆都要買。
 
-**⑤ 數字對，還不夠。** 看它的工具紀錄，再執行 `git status --short`。
+**⑤ 數字對，還不夠。** 先在對話裡找它跑過哪些指令，再執行 `git status --short`。
 
 - [ ] 它自己跑過測試，你沒有提醒。
 - [ ] 改到的只有 `shopping.py`。新的規則檔會顯示 `??`，那是你加的。
 - [ ] 它沒有自己提交。
 
-少了哪一項，先問它「你讀到哪些專案規則？」。**它說沒讀到，多半是檔名或資料夾放錯了。**
+少了哪一項，問它「你讀到哪些專案規則？」。**它說沒讀到，多半是檔名或資料夾放錯了。**
 
 **⑥ 還原菜單，把規則存起來。** 把 `規則檔` 換成你的檔名。
 
@@ -130,7 +130,7 @@ git commit -m "Add project rules"
 
 建議先寫五條以內。每次開對話都會讀一遍，寫太長，重要的反而容易被忽略。
 
-助手又犯同樣的錯，再補一條。那條規則很久沒用到，就刪掉。
+助手又犯同樣的錯，再補一條。那條規則很久沒用到，就刪掉。換了新模型，也可以[把規則變短](../../stages/review-and-trim.md#trim)。
 
 **規則只是提醒，不是門鎖。** 一定要擋住的事，要靠權限設定。這部分在 [B、C 共用](../../stages/harness-and-loop.md#boundaries)會練到。
 
@@ -140,11 +140,17 @@ git commit -m "Add project rules"
 <a id="動手練習-cli-6用-skill-檢查講義連結"></a><a id="動手練習-cli-6把重複-review-做成-skill"></a>
 ### 練習 2：把「分享前檢查」做成 Skill
 
-想把 `shopping-list` 傳給家人。傳之前要看三件事：說明檔提到的檔案都在嗎？有沒有放到私人資料？有沒有改了卻忘記存檔？
+想把 `shopping-list` 傳給家人，要先看三件事。說明檔提到的檔案都在嗎？有沒有私人資料？有沒有改了忘記存檔？
 
-這些步驟偶爾才用，不必放進規則檔。**做成 Skill，要用時再叫它。**
+這些步驟偶爾才用，**可以做成 Skill**。
 
-**① 新增 Skill 檔。** 照練習 1 的表，建立 `share-check` 資料夾，在裡面新增 `SKILL.md`。大小寫要一樣。
+**① 新增 Skill 檔。** 先建資料夾，`.agents/skills` 換成練習 1 表上你的位置。
+
+```bash
+mkdir -p .agents/skills/share-check
+```
+
+檔案總管可能看不到它，請從編輯器打開，在裡面新增 `SKILL.md`。大小寫要一樣。
 
 ```markdown
 ---
@@ -172,7 +178,7 @@ description: >-
 就不能說可以分享。
 ```
 
-`name` 是卡片的名字。`description` 告訴助手**什麼時候該用**，寫得越清楚，它越不會漏用或亂用。
+`name` 要和資料夾同名。`description` 告訴助手**什麼時候該用**。寫清楚，它才不會漏用或亂用。
 
 **② 先存檔，再故意弄壞。** 把 `你的Skill資料夾` 換成表上的位置。
 
@@ -187,7 +193,7 @@ git commit -m "Add share-check skill"
 想換菜單，看 menu.txt。
 ```
 
-**③ 開新對話，問一句話。** 先不要提 Skill 的名字，看它會不會自己拿出來用。
+**③ 開新對話，問一句話。** 先不提 Skill 的名字，看它會不會自己用。
 
 ```text
 這個資料夾
@@ -199,11 +205,11 @@ git commit -m "Add share-check skill"
 - `README.txt` 第 5 行提到 `menu.txt`，但找不到這個檔案。
 - `README.txt` 有還沒存檔的修改。
 
-**沒用到 Skill？** 直接說「請用 share-check 檢查」。還是找不到，就核對資料夾名稱和 `SKILL.md`。
+**沒用到 Skill？** 直接說「請用 share-check 檢查」。還是找不到，就核對資料夾和檔名。
 
 **④ 修好再問一次。** 執行 `git restore README.txt`，開新對話，問同一句話。這次三項都該通過。
 
-**⑤ 試一次不該用的時候。** 問「蛋為什麼要買三顆？」。它直接回答就好，不必跑完整套檢查。**該用時會用，不該用時不用，這個 Skill 才算寫好。**
+**⑤ 試一次不該用的時候。** 問「蛋為什麼要買三顆？」。它應該直接回答，不跑檢查。**該用時會用，不該用時不用，這個 Skill 才算寫好。**
 
 <a id="動手練習-cli-8做一張-portable-prompt-對照卡"></a><a id="cli-8"></a>
 ### 練習 3：換一個助手，做法帶著走
@@ -216,7 +222,7 @@ git commit -m "Add share-check skill"
 - 都沒有動到檔案嗎？
 - 哪一個比較需要你提醒？
 
-一次只開一個助手，這樣才分得清是誰改了檔案。
+一次只開一個助手，才分得清是誰改的。
 
 <details markdown="1">
 <summary>兩個工具要讀不同的檔名，怎麼只維護一份？</summary>
@@ -234,13 +240,13 @@ git commit -m "Add share-check skill"
 <a id="動手練習-cli-7把大任務切成看得見的小步驟"></a><a id="選做讓提醒更像自己寫的"></a><a id="cli-7"></a>
 ### 還想學什麼？
 
-- **事情很大，想先看計畫**　[B5 的練習 3](A3-cli-production.md#plan-first) 會先列計畫，你同意了才動手。
+- **想先看計畫**　[B5 的練習 3](A3-cli-production.md#plan-first) 會先列計畫，你同意了才動手。
 - **想讓助手用我的語氣寫訊息**　看[路線 A 的選做題](../../branches/for-everyday-users.md#learn-from-source)，用聊天 App 就能做。<a id="style-practice"></a>
 - **規則寫了，它還是不聽**　到 [B、C 共用](../../stages/harness-and-loop.md#harness)，加一道跑不掉的檢查。
 
 ## 🎯 精選 Projects
 
-先找自己用的工具。星星是教材推薦度，跟 GitHub 的星數無關。
+先找自己用的工具。星星是教材推薦度，不是 GitHub 星數。
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="CLI 工具與學習資源">
 <table align="center">
@@ -252,16 +258,16 @@ git commit -m "Add share-check skill"
 <tr><td><div data-field="entry"><strong><img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="middle" /> OpenCode <code>AGENTS.md</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 找不到規則時讀哪個檔案</div><div data-field="when"><strong>適用：</strong> 設定 OpenCode 的規則</div></td><td><div data-field="sources"><strong>來源：</strong> <a href="https://opencode.ai/docs/instructions/">官方文件</a></div></td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">官方 Skill 文件</th><td><div data-field="entry"><strong><img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> Codex／ChatGPT Build skills</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> SKILL.md 放哪裡、怎麼寫</div><div data-field="when"><strong>適用：</strong> 第一次用 Codex 做操作卡</div></td><td><div data-field="sources"><strong>來源：</strong> <a href="https://learn.chatgpt.com/docs/build-skills">官方文件</a></div></td></tr>
-<tr><td><div data-field="entry"><strong><img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="middle" /> Claude Code Skills</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 怎麼啟用和限制權限</div><div data-field="when"><strong>適用：</strong> 建立 Claude Code 操作卡</div></td><td><div data-field="sources"><strong>來源：</strong> <a href="https://code.claude.com/docs/en/skills">官方文件</a></div></td></tr>
-<tr><td><div data-field="entry"><strong><img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="middle" /> Gemini CLI Agent Skills</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 安裝和啟用時要同意什麼</div><div data-field="when"><strong>適用：</strong> 管理 Gemini CLI 操作卡</div></td><td><div data-field="sources"><strong>來源：</strong> <a href="https://geminicli.com/docs/cli/using-agent-skills/">官方文件</a></div></td></tr>
-<tr><td><div data-field="entry"><strong><img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="middle" /> OpenCode Agent Skills</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 卡片位置、欄位和權限</div><div data-field="when"><strong>適用：</strong> 建立 OpenCode 操作卡</div></td><td><div data-field="sources"><strong>來源：</strong> <a href="https://opencode.ai/docs/skills/">官方文件</a></div></td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">官方 Skill 文件</th><td><div data-field="entry"><strong><img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> Codex／ChatGPT Build skills</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> SKILL.md 放哪裡、怎麼寫</div><div data-field="when"><strong>適用：</strong> 第一次幫 Codex 寫 Skill</div></td><td><div data-field="sources"><strong>來源：</strong> <a href="https://learn.chatgpt.com/docs/build-skills">官方文件</a></div></td></tr>
+<tr><td><div data-field="entry"><strong><img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="middle" /> Claude Code Skills</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 怎麼啟用和限制權限</div><div data-field="when"><strong>適用：</strong> 建立 Claude Code 的 Skill</div></td><td><div data-field="sources"><strong>來源：</strong> <a href="https://code.claude.com/docs/en/skills">官方文件</a></div></td></tr>
+<tr><td><div data-field="entry"><strong><img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="middle" /> Gemini CLI Agent Skills</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 安裝和啟用時要同意什麼</div><div data-field="when"><strong>適用：</strong> 管理 Gemini CLI 的 Skill</div></td><td><div data-field="sources"><strong>來源：</strong> <a href="https://geminicli.com/docs/cli/using-agent-skills/">官方文件</a></div></td></tr>
+<tr><td><div data-field="entry"><strong><img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="middle" /> OpenCode Agent Skills</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 檔案位置、欄位和權限</div><div data-field="when"><strong>適用：</strong> 建立 OpenCode 的 Skill</div></td><td><div data-field="sources"><strong>來源：</strong> <a href="https://opencode.ai/docs/skills/">官方文件</a></div></td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">標準與可讀範例</th><td><div data-field="entry"><strong>Agent Skills specification</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 一張卡要有哪些欄位</div><div data-field="when"><strong>適用：</strong> 想在別的工具沿用步驟</div></td><td><div data-field="sources"><strong>來源：</strong> <a href="https://agentskills.io/specification">標準</a></div></td></tr>
-<tr><td><div data-field="entry"><strong><code>claude-plugins-official</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 官方外掛怎麼收錄操作卡</div><div data-field="when"><strong>適用：</strong> 想分享自己的操作卡</div></td><td><div data-field="sources"><strong>來源：</strong> <a href="https://github.com/anthropics/claude-plugins-official">GitHub repo</a></div></td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">標準與可讀範例</th><td><div data-field="entry"><strong>Agent Skills specification</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 一個 Skill 要有哪些欄位</div><div data-field="when"><strong>適用：</strong> 想在別的工具沿用步驟</div></td><td><div data-field="sources"><strong>來源：</strong> <a href="https://agentskills.io/specification">標準</a></div></td></tr>
+<tr><td><div data-field="entry"><strong><code>claude-plugins-official</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 官方外掛怎麼收錄 Skill</div><div data-field="when"><strong>適用：</strong> 想分享自己的 Skill</div></td><td><div data-field="sources"><strong>來源：</strong> <a href="https://github.com/anthropics/claude-plugins-official">GitHub repo</a></div></td></tr>
 <tr><td><div data-field="entry"><strong><code>skills</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 開發者怎麼寫短步驟</div><div data-field="when"><strong>適用：</strong> 比較不同寫法</div></td><td><div data-field="sources"><strong>來源：</strong> <a href="https://github.com/mattpocock/skills">GitHub repo</a></div></td></tr>
-<tr><td><div data-field="entry"><strong><code>superpowers</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 怎麼把工作拆成幾張卡</div><div data-field="when"><strong>適用：</strong> 已經做過第一張卡</div></td><td><div data-field="sources"><strong>來源：</strong> <a href="https://github.com/obra/superpowers">GitHub repo</a></div></td></tr>
+<tr><td><div data-field="entry"><strong><code>superpowers</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 怎麼把工作拆成幾個 Skill</div><div data-field="when"><strong>適用：</strong> 已經做過第一個 Skill</div></td><td><div data-field="sources"><strong>來源：</strong> <a href="https://github.com/obra/superpowers">GitHub repo</a></div></td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">索引與提示詞練習</th><td><div data-field="entry"><strong><code>awesome-claude-code</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 依用途找 Claude Code 資源</div><div data-field="when"><strong>適用：</strong> 想多看幾個例子</div></td><td><div data-field="sources"><strong>來源：</strong> <a href="https://github.com/hesreallyhim/awesome-claude-code">GitHub repo</a></div></td></tr>
@@ -288,7 +294,7 @@ git commit -m "Add share-check skill"
 - [ ] `share-check` 找出了不存在的 `menu.txt`，也沒有改到檔案。
 - [ ] 規則檔和 Skill 都用 Git 存好了。
 
-食譜如果放在別的資料夾，助手讀得到嗎？能不能只讓它讀那一個？到 [B4](../../stages/05-claude-code-ecosystem.md) 接上去。
+家裡的食譜檔放在別的資料夾，助手讀得到嗎？能不能只讓它讀那一個？到 [B4](../../stages/05-claude-code-ecosystem.md) 接上去。
 
 <details markdown="1">
 <summary>助手沒照做，先查哪裡？</summary>

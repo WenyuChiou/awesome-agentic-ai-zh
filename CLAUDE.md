@@ -21,11 +21,11 @@
 
 **One-line summary**: **route → depth, not reinvent**. Every exercise folder includes a visible route back to its Stage resources or to suitable deeper material.
 
-**Existing examples of this pattern** (verified 2026-09-13):
+**Existing examples of this pattern** (verified 2026-12-22):
 
-- Stage 3 / 4 / 6 / 7 example READMEs include visible learning resources and a Stage return route
+- The example READMEs for C1–C4 (`examples/stage-3`, `4`, `6`, `7`) include visible learning resources and a route back to their chapter
 - Main README and both locale mirrors state the roadmap position near the purpose section
-- `tracks/cli/` is outline-only on purpose (CLI exercises are bash/markdown/config, not Python SDK; doesn't fit the dual-path frame — that's correct)
+- Track B (`tracks/cli/`, `stages/05`) has no dual-path SDK starter on purpose: its exercises use the model-free `examples/shopping-list/` kit with any coding agent
 
 ## Canonical Ollama models (verified against the user's `ollama list` and the official Ollama library)
 
@@ -33,8 +33,8 @@
 |---|---|---|
 | **`gemma4:e4b`** | Stage 1 + 2 (plain chat, prompt engineering) | Effective 4B params; the official Ollama tag page showed a 9.5 GB download on 2026-12-16. **The `:e4b` tag matters** — NOT `gemma3n:e4b`, NOT `gemma3:4b`, NOT `gemma4:latest`. |
 | **`gemma4:e2b`** | Smaller Stage 1+2 alternative | The official Ollama tag page showed a 7.2 GB download on 2026-08-30; actual memory needs vary by runtime and hardware, so do not promise it runs on every 4 GB machine. |
-| **`qwen2.5:3b`** | Stages 3–6 (tool use / agent / ReAct) | 1.9 GB, **reliable tool-use support** (OpenAI function-calling format), default for the current function-calling exercises |
-| **`qwen3.5:4b`** | Stage 7 (debate / eval / observability / streaming / deploy mechanics) | The official Ollama tag page showed a 4.0 GB download on 2026-12-16. These exercises do not depend on function calling; this row does not replace the Stage 3–6 tool-use default. |
+| **`qwen2.5:3b`** | C1–C3 (files `stages/03`, `06`, `04`): tool use / agent / ReAct | 1.9 GB, **reliable tool-use support** (OpenAI function-calling format), default for the current function-calling exercises |
+| **`qwen3.5:4b`** | C4 (stages/07): debate / eval / observability / streaming / deploy mechanics | The official Ollama tag page showed a 4.0 GB download on 2026-12-16. These exercises do not depend on function calling; this row does not replace the C1–C3 tool-use default. |
 | **`llama3.2:3b`** | `qwen2.5:3b` alternative for tool use | 2.0 GB, similar capability |
 | **`mistral-nemo:12b`** | Higher-quality local fallback | 7.1 GB, closer-to-cloud quality |
 
@@ -103,11 +103,11 @@ If unsure, ask the user to run `ollama list` and verify.
 
 | Component | Status |
 |---|---|
-| Public curriculum | Shared foundation (Stage 0–3), Track A (A1–A4), Track B (B1–B5), Track C (C1–C4), the part shared by B and C, electives, four role pages, walkthrough, Capstone, Glossary, and core resource pages have Traditional Chinese, Simplified Chinese, and English routes. File names predate the station names; `stages/DESIGN.md` maps them. |
+| Public curriculum | Shared foundation (Stage 0–3), Track A (A1–A4), Track B (B1–B5), Track C (C1–C4), the two pages B and C share (`stages/harness-and-loop`, `stages/review-and-trim`), electives, four role pages, walkthrough, Capstone, Glossary, and core resource pages have Traditional Chinese, Simplified Chinese, and English routes. File names predate the station names; `stages/DESIGN.md` maps them. |
 | Reader path | Enrolled pages keep goals, bold core terms, required reading, rated projects/resources, exercise outcomes, and completion checks visible; setup, long code, alternatives, and troubleshooting may be collapsed. |
 | Examples | Model-backed teaching folders keep a free/local Ollama path, an optional Anthropic path, budget guidance, and offline behavior tests unless the exercise is deliberately model-free. |
 | B4 (`stages/05`) | The chapter contains three exercises on connecting a tool, a comparison of what five mainstream assistants offer, and 5.1–5.8 reference entrances that use Claude Code as the example; the tool-calling tutor remains the installable meta-example. |
 | C2 (`stages/06`) | The reader path, advanced RAG/Memory pages, isolated collections, chunk-overlap guard, persistent memory, and offline behavior tests are present. Live model output quality is not claimed. |
 | C4 (`stages/07`) | The main order is Eval → Observability → Approval/Recovery → Deploy; Multi-Agent remains optional. Six example folders cover the production mechanics. |
-| Automated checks | On 2026-12-22, 86 `scripts/test_*.py` modules collect 2,315 tests. Counts are a dated observation; CI and `pytest --collect-only` are the current source of truth. |
+| Automated checks | On 2026-12-22, 87 `scripts/test_*.py` modules collect 2,497 tests. Counts are a dated observation; CI and `pytest --collect-only` are the current source of truth. |
 | Merge gate | `Required / pr-gate` is the stable required check. A green machine gate does not replace maintainer review. |

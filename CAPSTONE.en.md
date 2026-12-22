@@ -19,7 +19,9 @@ On a GitHub file page, select **Download raw file** for a single file. All email
 
 Read the emails and check the product pages. Compare the numbers. Review the proposed changes before you update Excel and write the report.
 
-![Read mail, check prices and compare offers. A person approves the changes before the workbook and report are updated.](resources/diagrams/quote-to-report.en.png)
+![The assistant reads the emails, checks the product pages and compares totals with shipping. You check the numbers. Only then does it update the Excel file and write a three-line report. If the numbers do not match, the sheet stays as it is.](resources/diagrams/quote-to-report.en.png)
+
+Can’t your assistant edit files? Then do the “Edit sheet” step yourself.
 
 <a id="track-a-project"></a>
 <a id="track-a-capstone--cli-power-user"></a>
@@ -33,9 +35,9 @@ Read the emails and check the product pages. Compare the numbers. Review the pro
 
 **Just using an app?** Try the [reminder exercise](branches/for-everyday-users.en.md#reminder-practice). Can you point to the source, leave the missing time open and verify that nothing was sent? You’re ready to compare quotes. Leave your inbox disconnected.
 
-**On Track A?** Pass the self-checks for A1–A4, then use the group dinner workflow from A4 to compare quotes instead.
+**On Track A?** You can start after A1. If you’ve done all of A1–A4, reuse the group dinner workflow to compare quotes.
 
-**On Track B?** Start once you pass the self-checks for Stages 0–3, B1–B5, and [Shared by B and C](stages/harness-and-loop.en.md). In [B5](tracks/cli/A3-cli-production.en.md), you read the plan first, checked the result next, and decided whether to merge last. Today, swap the shopping list for a quote sheet. The order stays the same. The chapter on operating web pages is optional.
+**On Track B?** Start once you pass the self-checks for Stages 0–3, B1–B5, and Shared by B and C ([page one](stages/harness-and-loop.en.md), [page two](stages/review-and-trim.en.md)). In [B5](tracks/cli/A3-cli-production.en.md), you read the plan first, checked the result next, and decided whether to merge last. Today, swap the shopping list for a quote sheet. The order stays the same. The chapter on operating web pages is optional.
 
 ### 1. Start with the 9 am emails
 
@@ -109,14 +111,14 @@ B costs **900 less**. If you have to decide now, only A has confirmed delivery i
 
 In a chat app, **there’s no approval button to look for**. You decide which cells to update and paste those values yourself. Use the same `work.xlsx` throughout.
 
-- **Comparison**　Enter 1 drive per pack at 85 plus 300 shipping for A. For B, enter 10 per pack at 800 and 0 shipping. Add sources and times. Record public prices separately, 95 for A and 88 for B. Leave C blank.
+- **Comparison**　For A, enter 1 drive per pack at 85 plus 300 shipping, and change its version to 2. For B, enter 10 per pack at 800 and 0 shipping. B’s quote is Q28, version 1. For its delivery terms, write “Ships Dec 17. Arrival unconfirmed”. Add sources and times for both. Record public prices separately, 95 for A and 88 for B. Leave C blank.
 - **Quote history**　Keep A’s original offer. Add version 2 for A and version 1 for B. Skip forwards.
 - **Open items**　Note what to ask B about arrival and what’s missing from C.
 - **Weekly report**　A goes in row 8, B in row 9 and C in row 10. In column D, say whether delivery is on time and what you still need to ask. Put email IDs in column E. Keep the formulas in C8:C11.
 
-Keep the formulas in columns I through K and the delivery note in O. Save, reopen and check the totals. Copy the 9 am version to `0900.xlsx`, then keep working in `work.xlsx`. [Compare with round one](examples/capstone/quotation-review/materials/en/reference/round-1.xlsx)
+Keep the formulas in columns I through K and the delivery note in O. Save, reopen and check the totals. Copy the 9 am version to `0900.xlsx`, then keep working in `work.xlsx`. [Compare with round one](examples/capstone/quotation-review/materials/en/reference/round-1.xlsx). The example also updates the time at the top of each sheet and adds an email number for supplier C. Yours doesn’t have to match cell for cell. Check the amounts, versions and email numbers.
 
-**Save your 9 am recommendation with the snapshot.** In E12 your manager asks for three lines and an update by 11:30. Try writing yours before reading this example.
+**Write a three-line report for your manager.** In email E12, your manager asks for a three-line summary now and an update by 11:30. Try writing yours before reading this example. Save it from Notepad or another text editor as `0900.txt`, next to `0900.xlsx`.
 
 > If we decide now, I recommend A. The total is 10,500 including delivery. Order before noon today for delivery by 3 pm Friday.
 >
@@ -146,11 +148,11 @@ In E18, B guarantees delivery by 16:00 Friday. Update B’s delivery terms, sour
 
 **In Excel, keep the order A, B, C.** On the Weekly report tab, update the status in column D and check the email IDs in column E.
 
-- A · E8　`E02 + E08`
-- B · E9　`E10 + E18`
-- C · E10　`E07 + E16`
+- A (row 8, column E)　`E02 + E08`
+- B (row 9)　`E10 + E18`
+- C (row 10)　`E07 + E16`
 
-**When you brief your manager, lead with your recommendation.** This time that’s B. The summary below is for your manager. Don’t paste it into the spreadsheet in this order.
+**When you brief your manager, lead with your recommendation.** This time that’s B. The three lines below are for your manager. Save yours as `1100.txt`. Don’t paste them into the spreadsheet in this order.
 
 > B guarantees delivery by 4 pm Friday for 9,600. I recommend B, pending your approval.
 >
@@ -160,9 +162,11 @@ In E18, B guarantees delivery by 16:00 Friday. Update B’s delivery terms, sour
 
 ### 6. Run the same batch again
 
-After updating the 11 am report, save `work.xlsx` and copy it to `1100.xlsx`. Keep both the 9 am and 11 am copies so you have both weekly reports. Give your assistant the 11 am workbook and the same six emails. Expect zero changes and three rows in Quote history. Reopen the file, check the original formulas and delivery note, then [compare with round two](examples/capstone/quotation-review/materials/en/reference/round-2.xlsx).
+After the 11 am update, save `work.xlsx` and copy it to `1100.xlsx`. You now have a workbook and a three-line report for both 9 am and 11 am.
 
-**Done with Tracks A and B?** Keep the original, the 9 am and 11 am snapshots and two three-line reports. If a colleague asks why you switched from A to B, show them E18, calculate the savings and repeat the run to show nothing gets counted twice. No need to send mail, place orders or schedule anything.
+Next, give your assistant the 11 am workbook and the same six emails. Paste the step 5 request again, but change “9 am” to “11 am”. Expect zero changes and three rows in Quote history. Reopen the file, check the original formulas and delivery note, then [compare with round two](examples/capstone/quotation-review/materials/en/reference/round-2.xlsx).
+
+**Done with Tracks A and B?** Keep the original workbook, `0900.xlsx` and `1100.xlsx`. Add both three-line reports, `0900.txt` and `1100.txt`. If a colleague asks why you switched from A to B, show them E18, calculate the savings and repeat the run to show nothing gets counted twice. No need to send mail, place orders or schedule anything.
 
 [Optional · Save your rules as a Skill and practice approval with Outlook and Excel](examples/capstone/quotation-review/README.en.md)
 
@@ -200,13 +204,13 @@ Find the last price paid for USB32 in `history.csv`. The latest row by date is f
 <a id="track-b--build-the-tool"></a>
 ## Track C · Build the tool
 
+Start after the self-checks for Stages 0–3, C1–C4, and Shared by B and C ([page one](stages/harness-and-loop.en.md), [page two](stages/review-and-trim.en.md)). Advanced design and operating web pages are optional. You can add more assistants or look up documents before answering if the task calls for it later.
+
 Follow the [starter instructions](examples/capstone/quotation-review/builder/README.en.md) to download the full project. Run the first batch from `builder`. A has a total. Why is B still blank?
 
 **Save the five answers once before editing.** Skip `python starter.py score --save` if you already ran it in the starter guide. Otherwise, run it now.
 
 The write demo changes only four cells for A in `.cache/practice.xlsx`. The commands below are for Windows. The starter includes macOS and Linux commands too.
-
-Start after the self-checks for Stages 0–3, C1–C4, and [Shared by B and C](stages/harness-and-loop.en.md). Advanced design and operating web pages are optional. You can add more assistants or look up documents before answering if the task calls for it later.
 
 **If someone imports the same message twice, will it count twice?** You can start by putting the numbers from the emails into fields, then have the program check them against the product pages and last week’s workbook.
 

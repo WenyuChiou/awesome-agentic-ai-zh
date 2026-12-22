@@ -5,10 +5,11 @@
 # Exercise 6: Function Schema Design (bad vs good)
 
 Corresponds to [C1 — Tool Use & Your First Agent Loop](../../../stages/03-tool-use-and-hello-agent.en.md) Exercise 6.
-> 🎓 **How to use this**: First run the provided `starter_bad.py` and `starter_good.py` (`python starter_bad.py`, `python starter_good.py`), then change exactly one small thing and run the existing tests again: `python test.py` and `python test_anthropic.py`. If a test fails, undo or fix that one change and try again. You do not need to rename the files or rewrite the whole solution. See [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md) for the full method.
+> 🎓 **How to use this**: First run the provided `starter_bad.py` and `starter_good.py` (`python starter_bad.py`, `python starter_good.py`), then change exactly one small thing and run the existing tests again: `python test.py` and `python test_anthropic.py`. If a test fails, undo or fix that one change and try again. You do not need to rename the files or rewrite the whole solution. See [`docs/HOW_TO_USE.en.md`](../../../docs/HOW_TO_USE.en.md) for the full method.
 
 > 📚 **Compare the tool descriptions.** Find `convert_temperature` in `starter_bad.py` and `starter_good.py`. Which version tells you how to supply the temperature and unit?
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ the most complete Chinese-language course out there — chapter-based, covering 16 production capabilities. **this exercise maps to hello-agents' [Extra08 — How to Write a Good Skill](https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra08-如何写出好的Skill.md)**
+>
+> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) — a chapter-by-chapter course in Chinese. **This exercise maps to hello-agents' [Extra08 — How to Write a Good Skill](https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra08-如何写出好的Skill.md)**
 > - [OpenAI Function Calling guide](https://developers.openai.com/api/docs/guides/function-calling) + [the schema design cheatsheet](../../../resources/schema-design-cheatsheet.en.md)
 > - Full references in [C1 Curated Projects](../../../stages/03-tool-use-and-hello-agent.en.md#-curated-projects)
 
@@ -25,12 +26,13 @@ Test both versions on the same questions. Count how often the assistant chooses 
 
 ## How to run — two paths
 
-### Path A (default, free, local, 4 starters)
+### Path A (default, free, local)
+
+Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
 
 ```powershell
 pip install -r requirements.txt
 ollama pull qwen2.5:3b
-ollama serve
 
 python starter_bad.py    # watch a bad schema mislead qwen
 python starter_good.py   # watch a good schema lead qwen to the right tool

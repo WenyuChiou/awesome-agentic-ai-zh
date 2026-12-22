@@ -8,7 +8,7 @@
 
 可以把助手想成来家里帮忙煮饭的人。他会做菜，但是要有锅子、柜子的钥匙和你家的食谱，还要记得你不吃辣。这一章就在讲这几样东西。
 
-**不管你之后走哪条路线，都会用到这些观念。**
+**三条路线都会用到这些观念。**
 
 [先试第一题](#tool-or-ask)
 
@@ -21,7 +21,7 @@
 
 ## 🚪 进入条件
 
-- 看过 [Stage 1](01-llm-basics.zh-Hans.md) 和 [Stage 2](02-prompt-engineering.zh-Hans.md)，知道助手会猜错，也会把要求说清楚。
+- 看过 [Stage 1](01-llm-basics.zh-Hans.md) 和 [Stage 2](02-prompt-engineering.zh-Hans.md)，知道助手会猜错，自己也会把要求说清楚。
 - 用手机和平常的 AI 助手就能做，不用写程序。
 - 大约 40 分钟，免费版就够，花费 $0。
 
@@ -33,15 +33,15 @@
 <table align="center">
 <thead><tr><th scope="col">先处理什么</th><th scope="col">核心词</th><th scope="col">想成煮饭</th><th scope="col">助手实际怎么用</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">动手做</th><td><strong>工具（Tool）</strong></td><td>锅子和炉子。没有锅子，只能用说的。</td><td>上网查超市今天几点关门。没有工具，它只能凭印象回答，可能早就过期。</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">动手做</th><td><strong>工具（Tool）</strong></td><td>锅子和炉子。没有锅子，只能用说的。</td><td>上网查超市今天几点关门。没有工具，它只能凭印象回答，答案可能早就不准了。</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">打开你的东西</th><td><strong>连接器（App／Connector）</strong></td><td>一把柜子的钥匙。你给了，他才打得开。</td><td>连上你的云端笔记，看里面的购物清单。</td></tr>
-<tr><td><strong>MCP（Model Context Protocol，模型上下文协议）</strong></td><td>规格一样的插座。不同牌子的电锅都插得上。</td><td>服务照这个规格做好接头，支持 MCP 的助手就能接上。</td></tr>
+<tr><td><strong>MCP（Model Context Protocol，模型上下文协议）</strong></td><td>规格一样的插座。哪家的电饭煲都插得上。</td><td>服务照这个规格做好接头，支持 MCP 的助手就能接上。</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">记得你的事</th><td><strong>记忆（Memory）</strong></td><td>来过几次，他就知道你不吃辣。</td><td>把你的习惯存下来，下次开新对话还会用到。</td></tr>
-<tr><td><strong>规则（Rules）</strong></td><td>贴在冰箱上的家规：进厨房先洗手。</td><td>每次都要守的事，写进助手的自订指示，不用每次提醒。</td></tr>
+<tr><td><strong>规则（Rules）</strong></td><td>贴在冰箱上的家规：进厨房先洗手。</td><td>每次都要守的事，写进助手设置里的“自定义指令”或“个性化”，不用每次提醒。</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">照步骤做</th><td><strong>技能（Skill）</strong></td><td>一张食谱。写一次，下次照着做。</td><td>把“买菜前检查”的步骤存起来，要用时再拿出来。</td></tr>
@@ -50,7 +50,7 @@
 <tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">动手之前</th><td><strong>批准（Approval）</strong></td><td>要花钱买菜，先打电话问你。</td><td>下单、寄出或删除之前停下来，等你同意。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">时间到了</th><td><strong>定时任务（Schedule）</strong></td><td>定时电锅。晚上设好，早上就有饭。</td><td>每周四晚上提醒你买菜，没开 App 也会做。</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">时间到了</th><td><strong>定时任务（Schedule）</strong></td><td>定时电饭煲。晚上设好，早上就有饭。</td><td>每周四晚上提醒你买菜，没开 App 也会做。</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">全部串起来</th><td><strong>工作流程（Workflow）</strong></td><td>看冰箱、买菜、下锅、上桌，一步接一步。</td><td>前一步的结果交给下一步，该问你的地方就停。</td></tr>
@@ -58,13 +58,13 @@
 </table>
 </div>
 
-**记忆、规则和 Skill 差在哪？** 记忆是你的事，例如你不吃辣。规则是每次都要守的事，例如份量一律用公克。Skill 是一件事怎么做，例如买菜前要检查什么。
+**记忆、规则和 Skill 差在哪？** 记忆是关于你的事。规则是每次都要守的事。Skill 是做一件事的步骤。下一张表各有一个例子。
 
-**连接器和 MCP 差在哪？** 连接器是你按“连接”时看到的那个服务。MCP 是背后的接头规格。只用现成助手的话，会选连接器、会管权限就够了。要改程序或自己做助手，才需要动手设置 MCP。
+**连接器和 MCP 差在哪？** 连接器是你按“连接”时看到的那个服务。MCP 是很多连接器背后共用的接头规格。只用现成的助手，会选连接器、会管权限就够了。要改程序或自己做助手，才要动手设置 MCP。
 
 ## 🗺️ 什么时候用哪一个？
 
-遇到事情，建议从最上面往下看，能简单就先简单。
+建议从最上面往下看，能简单就先简单。
 
 <div class="reader-table-picker" align="center" markdown="1">
 
@@ -72,7 +72,7 @@
 |:---|:---|:---|
 | 只做这一次 | 直接说 | 今晚煮两人份 |
 | 每次都一样的小习惯 | 请助手记住 | 我不吃辣 |
-| 每次都要守的事 | 写成规则，放进自订指示 | 份量一律用公克 |
+| 每次都要守的事 | 写成规则，放进自定义指令 | 份量一律用公克 |
 | 有好几个步骤，以后还会用 | 存成 Skill | 买菜前检查 |
 | 资料放在别的服务里 | 开连接器，只给这次要用的权限 | 看购物清单 |
 | 会花钱、会寄出，或删了救不回来 | 先看内容，再批准 | 下单买鸡蛋 |
@@ -83,9 +83,11 @@
 
 ## 📚 必读
 
-1. [Claude 说明中心 — What are skills?](https://support.claude.com/en/articles/12512176-what-are-skills)　做练习 3 前，看 Skill 里面放了什么。
-2. [Claude 说明中心 — Chat search and memory](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context)　做练习 2 前，看记忆怎么查看、修改和删除。
-3. [MCP 官方介绍](https://modelcontextprotocol.io/docs/getting-started/intro)　看懂“共用接头”的比喻就好。设置等走到路线 B 或 C 再学。
+三份都是英文，前两份讲的是 Claude。不读也做得完练习，想多了解再看。
+
+1. [What are skills?](https://support.claude.com/en/articles/12512176)　看 Skill 里面放了什么。
+2. [Chat search and memory](https://support.claude.com/en/articles/11817273)　看记忆怎么查看、修改和删除。
+3. [MCP 官方介绍](https://modelcontextprotocol.io/docs/getting-started/intro)　看懂“共用接头”的比喻就好。
 
 ## 🛠 动手练习
 
@@ -132,14 +134,13 @@
 
 ```text
 请记住：我不吃辣。
-以后帮我选菜，
-每道菜写一句理由。
 ```
 
 **② 开新对话，只贴菜单。** 不要再说一次你不吃辣。
 
 ```text
-帮我选两道菜。
+帮我选两道菜，
+每道写一句理由。
 1. 麻婆豆腐（辣）
 2. 番茄炒蛋
 3. 宫保鸡丁（辣）
@@ -147,11 +148,11 @@
 5. 酸辣汤（辣）
 ```
 
-它应该选番茄炒蛋和炒卷心菜，也各写了一句理由。
+它应该选番茄炒蛋和炒卷心菜，各写一句理由。
+
+**它选了辣的菜？** 多半是这个助手没有记忆功能，或这次没存到。可以把第一段存在手机笔记，每次和菜单一起粘贴。
 
 **③ 请它忘掉。** 说“忘掉我不吃辣”，再开新对话问“你记得我不吃什么吗？”。能打开记忆清单的话，建议也去看一眼。
-
-**没有记忆功能？** 把第一段存在手机笔记，每次和菜单一起粘贴，效果一样。
 
 **哪些事适合请它记住？**
 
@@ -204,9 +205,9 @@ description: >-
 只列清单，不要下单。
 ```
 
-有些助手能在对话里帮你存，有些要上传文件，也有些还没开放。没有这个功能，建议把步骤卡存在手机笔记，要用时再贴。
+`>-` 只是让说明可以换行写。有些助手能在对话里帮你存，有些要上传文件。还没有这个功能，可以把步骤卡存在手机笔记，要用时再贴。
 
-换一道菜还对吗？哪里不对，怎么改？走路线 A 的 [A3](../branches/for-everyday-users.zh-Hans.md#make-a-skill)，会自己做一张，再多试几次。
+想再试？换一道菜再贴一次，看清单还对不对。走路线 A 的 [A3](../branches/for-everyday-users.zh-Hans.md#make-a-skill)，会自己做一张，再多试几次。
 
 **用别人分享的 Skill 前，建议先打开看过。** 就像陌生人给的食谱，里面写什么，助手都可能照做。
 
@@ -216,8 +217,8 @@ description: >-
 <table align="center">
 <thead><tr><th scope="col">分类</th><th scope="col">项目／文件</th><th scope="col">评分</th><th scope="col">用途</th><th scope="col">限制</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">技能</th><td><div data-field="entry"><strong><a href="https://agentskills.io/">Agent Skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">查 <code>SKILL.md</code> 要写什么，同一张卡怎么给不同助手用</div></td><td><div data-field="limits">格式相同，各家放文件的位置不一样</div></td></tr>
-<tr><td><div data-field="entry"><strong><a href="https://github.com/anthropics/skills">Anthropic Skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">打开现成的 Skill，看别人怎么写步骤</div></td><td><div data-field="limits">每个 Skill 的授权不同，使用前先看文件夹里的说明</div></td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">技能</th><td><div data-field="entry"><strong><a href="https://agentskills.io/">Agent Skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">查 <code>SKILL.md</code> 要写什么，同一张卡怎么给不同助手用</div></td><td><div data-field="limits">格式相同，各家放文件的位置不一样</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://github.com/anthropics/skills">Anthropic Skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">打开现成的 Skill，看别人怎么写步骤</div></td><td><div data-field="limits">每个 Skill 的授权不同，使用前先看文件夹里的说明</div></td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" width="80">连接</th><td><div data-field="entry"><strong><a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities">Claude 连接器说明</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">看连接器能读什么、能改什么，怎么解除</div></td><td><div data-field="limits">只讲 Claude。其他助手的按钮和权限名称会不同</div></td></tr>
@@ -238,10 +239,10 @@ description: >-
 <a id="next-steps"></a>
 ## 接下来走哪一条？
 
-观念都一样，只是动手的地方不同。每条路线最后，都会串成一套工作流程。
+观念都一样，只是动手的地方不同。
 
-- **[A · 让助手处理小事](../branches/for-everyday-users.zh-Hans.md)**　选连接器、管好权限，把常做的事存成 Skill。最后串出“约一次聚餐”。
-- **[B · 请助手改文件、写程序](../tracks/cli/A1-cli-intro.zh-Hans.md)**　替 Coding agent 设置 MCP，写 `SKILL.md` 分给同事。最后串出“改文件、检查、交给同事看”。
-- **[C · 自己写一套工作流程](03-tool-use-and-hello-agent.zh-Hans.md)**　用程序做工具，再接 MCP。最后自己决定每一步何时跑、何时停。
+- **[路线 A · 直接用 AI Agent](../branches/for-everyday-users.zh-Hans.md)**　用手机就能做，约 2 周。选连接器、管好权限，把常做的事存成 Skill。最后串出“约一次聚餐”。
+- **[路线 B · 用 Coding agent 开发](../tracks/cli/A1-cli-intro.zh-Hans.md)**　要用电脑，不用先会写程序，约 8–10 周。请助手改文件、跑测试、接工具。最后把一个需求做到可以合并。
+- **[路线 C · 自己建一套 Agentic Workflow](03-tool-use-and-hello-agent.zh-Hans.md)**　要用电脑，也要写 Python，约 16–22 周。自己决定每一步何时跑、何时停。第一次写程序，建议先看[开发前准备](../resources/first-python.zh-Hans.md#developer-tools)。
 
-还没想好的话，建议先走 A。不用安装，做完也比较清楚自己想要什么。
+周数以每周 5–8 小时计算，包含前面四章。还没想好的话，建议先走 A，不用安装东西。

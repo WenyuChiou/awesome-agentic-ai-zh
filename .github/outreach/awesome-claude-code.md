@@ -13,7 +13,7 @@
 
 **Why this target**: We already cite their list in our README's "Related projects" section (and in zh-Hans / zh-TW counterparts). Their Learning Resources section makes a reciprocal listing relevant.
 
-**Pitch angle**: We're a **structured learning roadmap** complement to their flat catalog. Stage 5 of our roadmap is dedicated to the Claude Code ecosystem (MCP, Skills, Plugins).
+**Pitch angle**: We're a **structured learning roadmap** complement to their flat catalog. Station B4 has a reference section on Claude Code (MCP, Skills, Plugins, Subagents), next to a comparison of five mainstream assistants.
 
 **Their counter-value**: Reciprocal cross-link; their readers get a learning order; we get exposure to Claude Code power users.
 
@@ -23,8 +23,8 @@
 
 ```
 For folks browsing @hesreallyhim's awesome-claude-code list — just published
-a trilingual 10-stop learning roadmap (8 topic stages + Stage 0 readiness + Stage 7.5 reading) that walks Stage 0 (foundations) → Stage 5
-(Claude Code: MCP / Skills / Plugins) → Stage 7 (multi-agent production) → Stage 8 (Agent Interfaces).
+a trilingual learning roadmap. Shared basics first, then a track for developing with a coding agent: undo a change → run tests → rules and Skills → MCP → merge.
+Claude Code has its own reference section.
 
 curated projects · zh-TW / zh-Hans / en
 🔗 github.com/WenyuChiou/awesome-agentic-ai-zh
@@ -45,10 +45,10 @@ TOC had drifted hard. Holding off on opening a PR until the new TOC lands.
 Wanted to surface a proposal for when you're ready:
 
 I maintain [awesome-agentic-ai-zh](https://github.com/WenyuChiou/awesome-agentic-ai-zh)
-— a trilingual (zh-TW canonical · zh-Hans · English) 10-stop learning roadmap
-for agentic AI. **Stage 5 is dedicated entirely to the Claude Code ecosystem**
-(MCP, Skills, Plugins, Hello-World walkthroughs, an integration catalog
-by use case).
+— a trilingual (zh-TW canonical · zh-Hans · English) learning roadmap for
+agentic AI. **Track B teaches people to develop with a coding agent**, and
+station B4 has a Claude Code reference section (MCP, Skills, Plugins,
+Subagents) plus an integration catalog by use case.
 
 awesome-claude-code is already in our `Related projects` section
 ([our README](https://github.com/WenyuChiou/awesome-agentic-ai-zh/blob/main/README.md))
@@ -74,8 +74,8 @@ MIT licensed, with trilingual maintenance and CI lint on every PR. Popularity an
 ```
 Hey @hesreallyhim — your awesome-claude-code list is already in our README's
 "Related projects". Built a complement: a trilingual (zh-TW / zh-Hans / en)
-10-stop learning roadmap, with Stage 5 dedicated to Claude Code (MCP, Skills,
-Plugins, walkthroughs, integrations grouped by use case).
+learning roadmap with a track for coding agents and a Claude Code reference
+section (MCP, Skills, Plugins, integrations grouped by use case).
 
 MIT licensed. If a reciprocal link in awesome-claude-code's
 Learning Resources section makes sense, just opened a PR

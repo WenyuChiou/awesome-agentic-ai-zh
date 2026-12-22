@@ -106,6 +106,7 @@ def classify_ollama(message: str, improved: bool, client: Any = None) -> str:
         messages=[{"role": "user", "content": build_prompt(message, improved)}],
         temperature=0,
         max_tokens=10,
+        reasoning_effort="none",  # 先關掉思考，不然 10 個 token 可能在回答前就用完
     )
     return reply.choices[0].message.content or ""
 
@@ -114,8 +115,8 @@ def print_report(title: str, report: EvalReport) -> None:
     print(f"\n{title}")
     for row in report.rows:
         mark = "PASS" if row.passed else "MISS"
-        print(f"  {mark:4}  {row.message} -> {row.actual} (answer: {row.expected})")
-    print(f"  score: {report.score}/{len(report.rows)}")
+        print(f"  {mark:4}  {row.message} -> {row.actual}（正解：{row.expected}）")
+    print(f"  答對 {report.score}/{len(report.rows)}")
 
 
 def run_fixture() -> tuple[EvalReport, EvalReport]:
@@ -139,9 +140,9 @@ if __name__ == "__main__":
                         help="call local Ollama; otherwise use the free deterministic fixture")
     args = parser.parse_args()
     before_report, after_report = run_live() if args.live else run_fixture()
-    print_report("Before: four-part prompt", before_report)
-    print_report("After: same prompt plus three examples", after_report)
-    print("\nDone: same six cases, one prompt change, two visible scores.")
+    print_report("改之前：四格提示詞", before_report)
+    print_report("改之後：同一份提示詞，再加三個範例", after_report)
+    print("\n完成：同樣六題，只改一處，前後兩次的分數都看得到。")
 
     # === 自我驗證 ===
     assert len(before_report.rows) == len(after_report.rows) == len(CASES)

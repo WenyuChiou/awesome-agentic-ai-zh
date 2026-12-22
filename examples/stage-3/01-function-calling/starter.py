@@ -1,4 +1,4 @@
-"""Stage 3 Exercise 1: one Ollama tool call and one tool result.
+"""C1 Exercise 1: one Ollama tool call and one tool result.
 
 PowerShell:
     python -m pip install -r requirements.txt
@@ -99,4 +99,4 @@ if __name__ == "__main__":
     assert result["tool"] == "get_weather"
     assert result["tool_result"]["ok"] is True
     assert any(message.get("role") == "tool" for message in result["messages"])
-    print("Stage 3 Exercise 1 Ollama check passed")
+    print("C1 Exercise 1 Ollama check passed")

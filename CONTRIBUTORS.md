@@ -8,47 +8,81 @@
 
 - [@WenyuChiou](https://github.com/WenyuChiou) — 創立、整體 curation、phase 1-5 主要作者
 
-## 🌱 Stage 維護者 / Stage maintainers
+## 🌱 章節維護者 / Chapter maintainers
 
-> 每個 stage 都歡迎社群志願者掛名**長期維護者**——有空時 review 一輪、處理該 stage 的 issue、把關 PR。沒有強制節奏。
+> 每一章都歡迎社群志願者掛名**長期維護者**——有空時 review 一輪、處理那一章的 issue、把關 PR。沒有強制節奏。
 >
 > 想擔任 maintainer？開個 issue 自薦就好，不用承諾固定 review 期程——能做幾次就幾次。
 
-### 共用基礎（Stage 0-2）
+### 共用基礎（Stage 0–3）
 
 <div align="center" markdown="1">
 
-| Stage | Maintainer | 加入日期 |
+| 章節 | Maintainer | 加入日期 |
 |:---|:---|:---|
 | Stage 0 — 認識 AI 代理人 | （社群 PR 機會） | — |
-| Stage 1 — LLM 入門 | （社群 PR 機會） | — |
-| Stage 2 — Prompt 設計 | （社群 PR 機會） | — |
+| Stage 1 — 認識語言模型 | （社群 PR 機會） | — |
+| Stage 2 — 提示詞設計 | （社群 PR 機會） | — |
+| Stage 3 — 工具、連接、技能與記憶 | （社群 PR 機會） | — |
 
 </div>
 
-### Track A — CLI Power User
+### 路線 A · 直接用 AI Agent
 
 <div align="center" markdown="1">
 
-| Stage | Maintainer | 加入日期 |
+| 站 | Maintainer | 加入日期 |
 |:---|:---|:---|
-| A1 — CLI Agent 入門 + 選擇 | （社群 PR 機會） | — |
-| A2 — CLI Workflow Patterns | （社群 PR 機會） | — |
-| A3 — Integration & Production | （社群 PR 機會） | — |
+| A1–A4 — 交代事情、連接與權限、做成 Skill、串成流程 | （社群 PR 機會） | — |
 
 </div>
 
-### Track B — Agent Builder
+### 路線 B · 用 Coding agent 開發
 
 <div align="center" markdown="1">
 
-| Stage | Maintainer | 加入日期 |
+| 站 | Maintainer | 加入日期 |
 |:---|:---|:---|
-| C1 — 工具使用與第一個 Agent Loop ⭐ | （社群 PR 機會） | — |
-| C3 — 排流程：Workflow Graph 與 Agent 框架 | （社群 PR 機會） | — |
+| B1 — 改一行，再還原 | （社群 PR 機會） | — |
+| B2 — 改程式，跑測試 | （社群 PR 機會） | — |
+| B3 — 存規則，做 Skill | （社群 PR 機會） | — |
 | B4 — 接工具 | （社群 PR 機會） | — |
+| B5 — 從需求跑到合併 | （社群 PR 機會） | — |
+
+</div>
+
+### B、C 共用
+
+<div align="center" markdown="1">
+
+| 頁 | Maintainer | 加入日期 |
+|:---|:---|:---|
+| 第一頁 — 邊界、Harness 與 Loop | （社群 PR 機會） | — |
+| 第二頁 — 請助手挑錯，精簡規則檔 | （社群 PR 機會） | — |
+
+</div>
+
+### 路線 C · 自己建一套 Agentic Workflow
+
+<div align="center" markdown="1">
+
+| 站 | Maintainer | 加入日期 |
+|:---|:---|:---|
+| C1 — 工具與迴圈 ⭐ | （社群 PR 機會） | — |
 | C2 — 查資料、記偏好 | （社群 PR 機會） | — |
-| C4 — Agent 上線工程：可測、可看、可停、可恢復 | （社群 PR 機會） | — |
+| C3 — 排流程 | （社群 PR 機會） | — |
+| C4 — 上線 | （社群 PR 機會） | — |
+
+</div>
+
+### 選修
+
+<div align="center" markdown="1">
+
+| 頁 | Maintainer | 加入日期 |
+|:---|:---|:---|
+| 操作網頁 | （社群 PR 機會） | — |
+| 進階設計 | （社群 PR 機會） | — |
 
 </div>
 

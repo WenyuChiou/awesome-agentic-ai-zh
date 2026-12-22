@@ -8,7 +8,7 @@
 
 **Why this target**: We already cite both in our README's "Related projects" section (mutual benefit baked in). punkpeye is the canonical large MCP catalog and **has an explicit `## Tutorials` section** that fits us. wong2 is a stricter server-only fork — we'll skip that one to respect their list shape.
 
-**Pitch angle**: Their readers want to use MCP servers; we teach them how MCP works first (Stage 5.2 of our roadmap). Our §5.2 walkthrough → their flat catalog is a natural funnel.
+**Pitch angle**: Their readers want to use MCP servers; we teach them to connect one read-only server first (station B4 of our roadmap). Our B4 exercise → their flat catalog is a natural funnel.
 
 **Their counter-value**: Reciprocal cross-link and a clearer beginner route for readers using the server list.
 
@@ -17,10 +17,10 @@
 ## Variant 1 — Social post (X, ~280 chars)
 
 ```
-Browsing the awesome-mcp-servers catalog and unsure where to start? Stage 5.2
-of awesome-agentic-ai-zh walks through MCP from concept to first install in
-~2 hours, then hands you off to wong2/awesome-mcp-servers for the actual
-catalog browsing.
+Browsing the awesome-mcp-servers catalog and unsure where to start? Station B4
+of awesome-agentic-ai-zh connects one read-only server, checks what it can't
+see, and shows how to remove it. Then come back here for the actual catalog
+browsing.
 
 MIT
 🔗 github.com/WenyuChiou/awesome-agentic-ai-zh
@@ -29,15 +29,15 @@ MIT
 ## Variant 2 — GitHub PR (200-300 words)
 
 **Target file**: `README.md` — `## Tutorials` section
-**PR title**: Add awesome-agentic-ai-zh to Tutorials — trilingual 10-stop learning roadmap
+**PR title**: Add awesome-agentic-ai-zh to Tutorials — trilingual learning roadmap
 
 **Diff** (insert in alphabetical or chronological position within `## Tutorials`):
 
 ```diff
 + - [awesome-agentic-ai-zh](https://github.com/WenyuChiou/awesome-agentic-ai-zh)
-+   — Trilingual (zh-TW · zh-Hans · en) 10-stop learning roadmap. Stage 5.2 is
-+   a dedicated walkthrough of MCP (concept → first install → writing your
-+   own server), with prerequisites and safe first steps. The catalog groups
++   — Trilingual (zh-TW · zh-Hans · en) learning roadmap. Station B4 connects one
++   read-only MCP server, checks what it cannot see, and removes it again, with
++   five questions to ask before connecting anything. The catalog groups
 +   official and community integrations by reader task, status, and permissions.
 ```
 
@@ -52,10 +52,10 @@ awesome-mcp-servers is already in our `Related projects` section
 
 Our repo is the **structured learning complement**:
 
-- Stage 5.2 of our roadmap is a **dedicated MCP walkthrough**: concept →
-  first install → writing your own server, with hands-on exercises and time
-  estimates
-- After Stage 5.2, readers are sent to your catalog to find specific servers
+- Station B4 of our roadmap is a **hands-on first MCP connection**: connect a
+  read-only server, check what it cannot see, remove it. Section 5.2 then
+  explains how the protocol works
+- After B4, readers are sent to your catalog to find specific servers
   for their stack
 - Trilingual (zh-TW / zh-Hans / en), MIT
 
@@ -72,11 +72,11 @@ Popularity and traffic totals are intentionally omitted because they drift. CI r
 
 ```
 @punkpeye — your awesome-mcp-servers list is already in our README's
-"Related projects". I run awesome-agentic-ai-zh: a trilingual 10-stop
-learning roadmap with Stage 5.2 dedicated to MCP (walkthrough → install →
-writing your own server, with cost/time estimates).
+"Related projects". I run awesome-agentic-ai-zh: a trilingual
+learning roadmap whose station B4 is a first, read-only MCP connection
+(connect → check what it can't see → remove).
 
-After Stage 5.2 our readers are sent to your catalog. Reciprocal link in
+After B4 our readers are sent to your catalog. Reciprocal link in
 your Tutorials section would be natural — opened a PR (<link>). Close it
 if it doesn't fit.
 

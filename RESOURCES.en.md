@@ -69,7 +69,7 @@ The table below shows selected projects and official entry points directly. Star
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">Office Documents</th><td><div data-field="entry"><strong><a href="https://github.com/anthropics/skills">skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use"><strong>Use:</strong> Read Agent Skill examples and document workflows</div></td><td><div data-field="limits"><strong>Status / limits:</strong> Official examples; built-in Skills vary by Claude surface</div></td></tr>
-<tr><td><div data-field="entry"><strong><a href="https://github.com/tfriedel/claude-office-skills">claude-office-skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use"><strong>Use:</strong> Extend Office document automation workflows</div></td><td><div data-field="limits"><strong>Status / limits:</strong> Community Skills; back up files and verify outputs</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://github.com/tfriedel/claude-office-skills">claude-office-skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="use"><strong>Use:</strong> Extend Office document automation workflows</div></td><td><div data-field="limits"><strong>Status / limits:</strong> Community Skills; back up files and verify outputs</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://developers.google.com/workspace/guides/configure-mcp-servers">Google Workspace MCP</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use"><strong>Use:</strong> Connect Gmail, Drive, Docs, Sheets, Slides, Calendar, and Chat</div></td><td><div data-field="limits"><strong>Status / limits:</strong> Official <strong>Developer Preview</strong>; each product has a dedicated server, with OAuth 2.0 and user / organization governance</div></td></tr>
 </tbody>
 <tbody>
@@ -80,12 +80,12 @@ The table below shows selected projects and official entry points directly. Star
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">Research Workflow</th><td><div data-field="entry"><strong><a href="https://github.com/WenyuChiou/ai-research-skills">ai-research-skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use"><strong>Use:</strong> Turn research steps into reusable Skills</div></td><td><div data-field="limits"><strong>Status / limits:</strong> Community project; install only Skills relevant to the current task</div></td></tr>
-<tr><td><div data-field="entry"><strong><a href="https://github.com/WenyuChiou/research-hub">research-hub</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use"><strong>Use:</strong> Connect Zotero, Obsidian, and research workflows</div></td><td><div data-field="limits"><strong>Status / limits:</strong> Community workspace; check data location, backups, and permissions</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://github.com/WenyuChiou/research-hub">research-hub</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use"><strong>Use:</strong> Connect Zotero, Obsidian, and research workflows</div></td><td><div data-field="limits"><strong>Status / limits:</strong> Community workspace; check data location, backups, and permissions</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://github.com/WenyuChiou/zotero-skills">zotero-skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use"><strong>Use:</strong> Organize Zotero data with Skills</div></td><td><div data-field="limits"><strong>Status / limits:</strong> Community Skill; back up the library before batch changes</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://github.com/WenyuChiou/codex-delegate">codex-delegate</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use"><strong>Use:</strong> Delegate clearly scoped repetitive work to another Agent</div></td><td><div data-field="limits"><strong>Status / limits:</strong> Community tool; lock files, acceptance criteria, and stop conditions first</div></td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" width="80">Chinese Ecosystem</th><td><div data-field="entry"><strong><a href="https://github.com/leemysw/feishu-docx">feishu-docx</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use"><strong>Use:</strong> Convert between Feishu (Lark) documents and Markdown</div></td><td><div data-field="limits"><strong>Status / limits:</strong> Community tool; confirm sharing and write permissions</div></td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" width="80">Chinese Ecosystem</th><td><div data-field="entry"><strong><a href="https://github.com/leemysw/feishu-docx">feishu-docx</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="use"><strong>Use:</strong> Convert between Feishu (Lark) documents and Markdown</div></td><td><div data-field="limits"><strong>Status / limits:</strong> Community tool; confirm sharing and write permissions</div></td></tr>
 </tbody>
 </table>
 </div>
@@ -110,7 +110,7 @@ The table below shows selected projects and official entry points directly. Star
 <a id="what-else"></a>
 ## ✅ Next stop
 
-- Unclear term: open [`resources/glossary.en.md`](resources/glossary.en.md).
-- Want to build now: open [`resources/cookbook.en.md`](resources/cookbook.en.md).
-- Want to understand training choices: open [`resources/model-training-guide.en.md`](resources/model-training-guide.en.md).
-- Want to contribute or translate: read [`resources/style-guide.en.md`](resources/style-guide.en.md) and [`CONTRIBUTING.en.md`](CONTRIBUTING.en.md).
+- Don’t know a word? Look it up in the [glossary](resources/glossary.en.md).
+- Want to start building? Pick one small project from the [Cookbook](resources/cookbook.en.md).
+- Curious how models are trained? Read the [model training guide](resources/model-training-guide.en.md).
+- Want to help or translate? Start with the [contributing guide](CONTRIBUTING.en.md) and the [style guide](resources/style-guide.en.md).

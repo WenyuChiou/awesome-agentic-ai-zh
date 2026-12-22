@@ -4,7 +4,7 @@
 
 # 练习 2：Vector DB 与两种搜索
 
-← 回到 [C2 — Memory & RAG](../../../stages/06-memory-rag.zh-Hans.md#练习-2vector-db)
+← 回到 [C2 — 查资料、记偏好](../../../stages/06-memory-rag.zh-Hans.md#练习-2vector-db)
 
 用不同的字问同一个问题，还能找到同一份文档吗？把文档和代表它们的向量存进**向量数据库（Vector DB）**，再试着用意思相近的问题搜索。
 
@@ -31,7 +31,7 @@
 - ★★★★☆ [VectorDBBench](https://github.com/zilliztech/VectorDBBench)：需要比较大型部署时，再用自己的负载做 benchmark。
 - ★★★★☆ [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)：较完整的 vector store 教材。
 
-<sub>资料查核：2026-08-30 UTC。</sub>
+<sub>资料核查：2026-08-30 UTC。</sub>
 
 ## ▶️ 先直接跑 Path A（本机、与厂商无关、免费）
 
@@ -45,7 +45,7 @@ python starter.py
 <details markdown="1">
 <summary>Path B（预览：这一步之后怎么接到 Claude）</summary>
 
-Vector DB 这一步只负责“存数据、找数据”，跟之后用哪一家模型生成答案无关。这里跑一次 `starter_anthropic.py`，只是先让你看到同一套存储与搜索程序，之后会原封不动接到[练习 4](../04-full-rag-pipeline/README.zh-Hans.md)的 Claude 生成步骤前面。这一步没有调用任何 API，费用是 **$0**。
+Vector DB 这一步只负责“存数据、找数据”，跟之后用哪一家模型生成答案无关。这里跑一次 `starter_anthropic.py`，只是先让你看到同一套存储与搜索程序，之后会原封不动接到[练习 4](../04-full-rag-pipeline/README.zh-Hans.md) 的 Claude 生成步骤前面。这一步没有调用任何 API，费用是 **$0**。
 
 ```powershell
 python starter_anthropic.py
@@ -108,4 +108,4 @@ results = semantic_query(collection, "where to drink coffee", top_k=3)
 
 </details>
 
-下一步：先在 [练习 3：Chunking](../03-chunking-comparison/README.zh-Hans.md)学会怎么切文档，再组成完整 RAG。
+下一步：先在 [练习 3：Chunking](../03-chunking-comparison/README.zh-Hans.md) 学会怎么切文档，再组成完整 RAG。

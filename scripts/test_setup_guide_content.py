@@ -40,6 +40,17 @@ NATIVE_INSTALLERS = (
     "curl -fsSL https://claude.ai/install.sh | bash",
     "irm https://claude.ai/install.ps1 | iex",
 )
+# Tracks are A, B and C, so the setup steps use numbers.
+STEPS = {
+    "zh-TW": ("步驟 1", "步驟 2", "步驟 3", "選做 — 第一次開 Claude Code", "選做 — 建立第一個 Skill"),
+    "en": ("Step 1", "Step 2", "Step 3", "Optional — Open Claude Code", "Optional — Create Your First Skill"),
+    "zh-Hans": ("步骤 1", "步骤 2", "步骤 3", "选做 — 第一次打开 Claude Code", "选做 — 建立第一个 Skill"),
+}
+VENV_HEADINGS = {
+    "zh-TW": "### 做 C1 之前：建立虛擬環境\n",
+    "en": "### Before C1: Create a Virtual Environment\n",
+    "zh-Hans": "### 做 C1 之前：建立虚拟环境\n",
+}
 LEGACY_ANCHORS = {
     "zh-TW": (
         "a--申請第一個-api-key約-10-分鐘",
@@ -63,6 +74,10 @@ LEGACY_ANCHORS = {
         "e--第一个-skill-示例约-5-分钟stage-53-会用到",
     ),
 }
+
+
+def _step(locale: str, number: int) -> str:
+    return f"## 🛠 {STEPS[locale][number - 1]} "
 
 
 def _without_details(text: str) -> str:
@@ -103,14 +118,12 @@ def test_visible_beginner_path_keeps_choices_terms_practice_and_exit(
         visible.index("## 🚪"),
         visible.index("## 🧩"),
         visible.index("## 📚"),
-        visible.index("## 🛠 A"),
-        visible.index("## 🛠 B"),
-        visible.index("## 🛠 C"),
-        visible.index("## 🛠 D"),
-        visible.index("## 🛠 E"),
+        *(visible.index(f"## 🛠 {step}") for step in STEPS[locale]),
         visible.index("## ✅"),
     ]
     assert positions == sorted(positions)
+    assert not re.search(r"^#+ (?:🛠 )?[A-E](?:\d)?(?: —|$)", text, flags=re.MULTILINE)
+    assert "A → B" not in text
     for term in CORE_TERMS:
         assert f"**{term}" in visible
         assert visible.index(f"**{term}") < positions[4]
@@ -146,12 +159,12 @@ def test_legacy_chooser_and_all_published_a_to_e_anchors_remain_exact(
     }
     a, b, c, d, e = LEGACY_ANCHORS[locale]
     assert explicit == (chooser[locale], a, b, "install-python", "stage-3", c, d, e)
-    assert re.search(r'<a id="install-python"></a>\s+## 🛠 B ', text)
-    assert re.search(r'<a id="stage-3"></a>\s+### C1\n', text)
+    assert re.search(r'<a id="install-python"></a>\s+' + re.escape(_step(locale, 2)), text)
+    assert re.search(r'<a id="stage-3"></a>\s+' + re.escape(VENV_HEADINGS[locale]), text)
 
 
-@pytest.mark.parametrize("page", PAGES.values())
-def test_c1_links_to_an_activated_python_with_pip(page: Path) -> None:
+@pytest.mark.parametrize("locale,page", PAGES.items())
+def test_c1_links_to_an_activated_python_with_pip(locale: str, page: Path) -> None:
     stage = ROOT / "stages" / page.name.replace("setup-guide", "03-tool-use-and-hello-agent")
     lesson = _without_details(stage.read_text(encoding="utf-8"))
     entry = lesson[lesson.index("## 🚪") : lesson.index("## 🧩")]
@@ -159,7 +172,7 @@ def test_c1_links_to_an_activated_python_with_pip(page: Path) -> None:
     assert f"](../resources/{page.name}#stage-3)" in entry
 
     guide = _without_details(page.read_text(encoding="utf-8"))
-    setup = guide[guide.index("### C1\n") : guide.index("## 🛠 C")]
+    setup = guide[guide.index(VENV_HEADINGS[locale]) : guide.index(_step(locale, 3))]
     assert "examples/stage-3" in setup
     create = setup.index("uv venv --python 3.12 --seed .venv")
     verify = setup.index("python -m pip --version")
@@ -209,10 +222,12 @@ def test_devin_desktop_replaces_the_retired_windsurf_entry() -> None:
         assert "https://windsurf.com/editor" not in text
 
 
-@pytest.mark.parametrize("page", PAGES.values())
-def test_secret_setup_is_copyable_and_gitignore_precedes_env_creation(page: Path) -> None:
+@pytest.mark.parametrize("locale,page", PAGES.items())
+def test_secret_setup_is_copyable_and_gitignore_precedes_env_creation(
+    locale: str, page: Path
+) -> None:
     text = page.read_text(encoding="utf-8")
-    exercise = text[text.index("## 🛠 C") : text.index("## 🛠 D")]
+    exercise = text[text.index(_step(locale, 3)) : text.index(f"## 🛠 {STEPS[locale][3]}")]
     assert exercise.index(".gitignore") < exercise.index("PASTE_YOUR_KEY_HERE")
     assert "ANTHROPIC_API_KEY=PASTE_YOUR_KEY_HERE" in exercise
     assert "uv run --python 3.12 --with anthropic --with python-dotenv" in exercise
@@ -221,7 +236,7 @@ def test_secret_setup_is_copyable_and_gitignore_precedes_env_creation(page: Path
 
 def test_copyable_examples_are_localized_without_changing_the_commands() -> None:
     english = PAGES["en"].read_text(encoding="utf-8")
-    english_examples = english[english.index("## 🛠 C") : english.index("## ✅")]
+    english_examples = english[english.index(_step("en", 3)) : english.index("## ✅")]
     assert not re.search(r"[\u3400-\u9fff]", english_examples)
     assert "Introduce yourself in one sentence." in english_examples
     assert "# What this project does" in english_examples
@@ -229,13 +244,13 @@ def test_copyable_examples_are_localized_without_changing_the_commands() -> None
 
     simplified = PAGES["zh-Hans"].read_text(encoding="utf-8")
     simplified_examples = simplified[
-        simplified.index("## 🛠 C") : simplified.index("## ✅")
+        simplified.index(_step("zh-Hans", 3)) : simplified.index("## ✅")
     ]
-    for traditional in ("從", "讀取", "請用", "這個", "規則", "條件", "當使用者", "回覆"):
+    for traditional in ("從", "讀取", "請用", "這個", "規則", "條件", "當使用者", "使用者", "回覆"):
         assert traditional not in simplified_examples
     assert "请用一句话介绍你自己。" in simplified_examples
-    assert "# 这个 project 要做什么" in simplified_examples
-    assert "当使用者请你打招呼时：" in simplified_examples
+    assert "# 这个项目要做什么" in simplified_examples
+    assert "当用户请你打招呼时：" in simplified_examples
 
 
 @pytest.mark.parametrize("page", PAGES.values())

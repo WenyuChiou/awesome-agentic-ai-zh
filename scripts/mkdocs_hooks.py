@@ -73,6 +73,7 @@ _LANGUAGE_ALTERNATE_LINK = re.compile(
     re.IGNORECASE,
 )
 _PAGE_TITLE = re.compile(r"<h1\b[^>]*>")
+# Same icon as the station has on the home page map.
 _PAGE_TITLE_ICONS = {
     "resources/study-plan": "reading",
     "stages/00-foundations": "setup",
@@ -81,35 +82,22 @@ _PAGE_TITLE_ICONS = {
     "stages/tools-and-skills": "tools",
     "stages/03-tool-use-and-hello-agent": "tools",
     "stages/04-agent-frameworks": "branches",
-    "stages/05-claude-code-ecosystem": "ecosystem",
+    "stages/05-claude-code-ecosystem": "integrate",
     "stages/06-memory-rag": "memory",
     "stages/harness-and-loop": "key",
+    "stages/review-and-trim": "check",
     "stages/07-multi-agent-production": "launch",
     "stages/07.5-advanced-agentic-concepts": "reading",
     "stages/08-agent-interfaces": "interface",
-    "tracks/cli/A1-cli-intro": "terminal",
-    "tracks/cli/code-and-test": "check",
-    "tracks/cli/A2-cli-workflow": "workflow",
-    "tracks/cli/A3-cli-production": "integrate",
+    "tracks/cli/A1-cli-intro": "knowledge-worker",
+    "tracks/cli/code-and-test": "terminal",
+    "tracks/cli/A2-cli-workflow": "reading",
+    "tracks/cli/A3-cli-production": "check",
     "branches/for-researcher": "researcher",
     "branches/for-developer": "developer",
     "branches/for-teacher": "teacher",
     "branches/for-knowledge-worker": "knowledge-worker",
     "branches/for-everyday-users": "everyday-users",
-}
-
-_STAGE_5 = "stages/05-claude-code-ecosystem"
-_STAGE_5_OPENING = re.compile(
-    r"\A\s*(?P<title><h1\b[^>]*>.*?</h1>)"
-    r"(?P<metadata>\s*(?:<!--.*?-->\s*)*)"
-    r"(?P<lead><p>.*?</p>)",
-    re.DOTALL,
-)
-_STAGE_5_LINKS = {
-    "zh-TW": ("skillskillmd", "認識 Skill", "練習-2把重複流程做成-skill", "動手做 Skill"),
-    "zh-Hans": ("skillskillmd", "认识 Skill", "练习-2把重复流程做成-skill", "动手做 Skill"),
-    "en": ("skill-skillmd", "Learn about Skills",
-           "exercise-2-turn-a-repeated-workflow-into-a-skill", "Build a Skill"),
 }
 
 # Markdown renders a standalone image as ``<p><img ...></p>``.  Diagram text is
@@ -137,16 +125,16 @@ _ANIMATED_ROLE_DIAGRAMS = {
 _EAGER_DIAGRAMS = {
     "banner.png", "banner.en.png", "banner.zh-Hans.png", *_ANIMATED_BANNERS
 }
-_RESEARCH_STEPS = {
-    "zh-TW": ("找論文", "查書目", "做摘要", "對原文", "寫段落"),
-    "zh-Hans": ("找论文", "查书目", "做摘要", "对原文", "写段落"),
-    "en": ("Find papers", "Check details", "Take notes", "Verify claims", "Write & cite"),
-}
-
 _FULL_SIZE_LABELS = {
     "zh-TW": "開啟原圖（新分頁）",
     "en": "Open full-size image (new tab)",
     "zh-Hans": "打开原图（新标签页）",
+}
+# On a phone the words in a picture stay readable because it keeps its width and slides sideways.
+_SWIPE_LABELS = {
+    "zh-TW": "左右滑動，看完整張圖",
+    "en": "Swipe sideways to see it all",
+    "zh-Hans": "左右滑动，看完整张图",
 }
 _BANNER_MOTION_LABELS = {
     "zh-TW": ("播放動畫", "停止動畫", "動畫已停用：系統偏好減少動態效果"),
@@ -154,9 +142,10 @@ _BANNER_MOTION_LABELS = {
     "zh-Hans": ("播放动画", "停止动画", "动画已停用：系统偏好减少动态效果"),
 }
 _BANNER_ROUTE_HINTS = {
-    "zh-TW": "先走共用基礎，再選 A：用 CLI 做事，或 B：打造 Agent。",
-    "en": "Start with shared foundations. Choose A: use CLI tools, or B: build an Agent.",
-    "zh-Hans": "先走共用基础，再选 A：用 CLI 做事，或 B：打造 Agent。",
+    "zh-TW": "先學共用基礎，再選一條：A 直接用 AI Agent，B 用 Coding agent 開發，C 自己建一套 Agentic Workflow。",
+    "en": "Start with the shared foundation. Then choose A: use an AI agent directly, "
+    "B: develop with a coding agent, or C: build your own agentic workflow.",
+    "zh-Hans": "先学共用基础，再选一条：A 直接用 AI Agent，B 用 Coding agent 开发，C 自己建一套 Agentic Workflow。",
 }
 _ROLE_ROUTE_HINTS = {
     "zh-TW": "依需求選一條延伸路線，不必全部走完。",
@@ -244,10 +233,10 @@ def _banner_html(image: str, src: str, locale: str, *, role_diagram: bool = Fals
         alt = _attribute(image, "alt") or "diagram"
         aria_label = html_lib.escape(f"{label}: {alt}", quote=True)
         summary = {
-            "zh-TW": "展開讀者分流圖",
-            "zh-Hans": "展开读者分流图",
-            "en": "Open the reader route diagram",
-        }.get(locale, "展開讀者分流圖")
+            "zh-TW": "展開角色練習圖",
+            "zh-Hans": "展开角色练习图",
+            "en": "Open the diagram of role exercises",
+        }.get(locale, "展開角色練習圖")
         return (
             f"<details><summary>{summary}</summary>\n"
             f'<figure class="aaz-diagram aaz-banner" {attributes}>\n'
@@ -350,9 +339,12 @@ def _resolve_source_target(src_path: str, href_path: str) -> str:
     return target
 
 
+_HOW_TO_USE = re.compile(r"docs/HOW_TO_USE(?:\.en|\.zh-Hans)?\.md")
+
+
 def _is_public_markdown(path: str) -> bool:
     normalized = path.replace("\\", "/")
-    if normalized == "docs/HOW_TO_USE.md":
+    if _HOW_TO_USE.fullmatch(normalized):
         return True
     if normalized.startswith("docs/"):
         return False
@@ -511,8 +503,8 @@ def sanitize_theme_placeholders(output: str) -> str:
 # Pixel bounds of the existing localized artwork (x, y, width, height).
 # Only the lesson opts in. The optional training guide uses the same PNG.
 _MODEL_STEPS = {
-    "zh-TW": ("看整張圖", "1–3　學會接話", "4–5　照要求回答", "6　產生回答", "右欄　Agent 系統"),
-    "zh-Hans": ("看全图", "1–3　学会接话", "4–5　按要求回答", "6　生成回答", "右栏　Agent 系统"),
+    "zh-TW": ("看整張圖", "1–3　學會接話", "4–5　照要求回答", "6　產生回答", "左下　Agent 系統"),
+    "zh-Hans": ("看全图", "1–3　学会接话", "4–5　按要求回答", "6　生成回答", "左下　Agent 系统"),
     "en": ("Full diagram", "1–3 · Predict", "4–5 · Instructions",
            "6 · Answer", "Agent system"),
 }
@@ -537,16 +529,13 @@ _MODEL_DESCRIPTIONS = {
         "These usually leave the model weights unchanged.",
     ),
 }
-_MODEL_CARDS = ((19, 183, 633, 369), (684, 183, 400, 369),
-                (1116, 183, 196, 375), (1354, 176, 304, 515))
-_MODEL_CARDS_EN = ((15, 181, 636, 381), (683, 181, 403, 376),
-                   (1117, 181, 197, 381), (1358, 176, 298, 526))
+# The four coloured areas of the picture, the same in every language.
+_MODEL_CARDS = ((40, 193, 918, 423), (974, 193, 659, 423), (1135, 655, 497, 264), (40, 655, 1026, 264))
 
 
 def _model_views(content: str, src: str, locale: str) -> str:
     """Offer native, keyboard-friendly close-ups without duplicating the PNG."""
     labels = _MODEL_STEPS[locale]
-    width, cards = (1671, _MODEL_CARDS_EN) if locale == "en" else (1672, _MODEL_CARDS)
     choices = []
     for index, label in enumerate(labels):
         checked = " checked" if index == 0 else ""
@@ -555,11 +544,11 @@ def _model_views(content: str, src: str, locale: str) -> str:
         )
         if not index:
             continue
-        x, y, w, h = cards[index - 1]
+        x, y, w, h = _MODEL_CARDS[index - 1]
         style = (
             f"max-width:{w}px;aspect-ratio:{w}/{h};background-image:url('{src}');"
-            f"background-size:{100 * width / w:.4f}% auto;"
-            f"background-position:{100 * x / (width - w):.4f}% {100 * y / (941 - h):.4f}%"
+            f"background-size:{100 * 1672 / w:.4f}% auto;"
+            f"background-position:{100 * x / (1672 - w):.4f}% {100 * y / (941 - h):.4f}%"
         )
         description = html_lib.escape(_MODEL_DESCRIPTIONS[locale][index - 1], quote=True)
         view = f'<span class="model-card" role="img" aria-label="{description}" style="{style}"></span>'
@@ -602,16 +591,12 @@ def enhance_diagram_html(content: str, *, locale: str) -> str:
 
         alt = _attribute(image, "alt") or "diagram"
         aria_label = html_lib.escape(f"{label}: {alt}", quote=True)
-        # On narrow screens the five labels in the bitmap would be tiny.
-        mobile_steps = ""
-        if basename == "research-citation.png" and locale in _RESEARCH_STEPS:
-            labels = "".join(f"<span>{html_lib.escape(step)}</span>" for step in _RESEARCH_STEPS[locale])
-            mobile_steps = f'<span class="aaz-research-steps" aria-hidden="true">{labels}</span>'
+        swipe = _SWIPE_LABELS.get(locale, _SWIPE_LABELS["zh-TW"])
         return (
             '<figure class="aaz-diagram">\n'
             f'<a class="aaz-diagram__image-link" href="{src}" target="_blank" '
-            f'rel="noopener" aria-label="{aria_label}">{image}{mobile_steps}</a>\n'
-            '<figcaption class="aaz-diagram__caption">'
+            f'rel="noopener" aria-label="{aria_label}">{image}</a>\n'
+            f'<figcaption class="aaz-diagram__caption"><span class="aaz-diagram__swipe">{swipe}</span>'
             f'<a href="{src}" target="_blank" rel="noopener">{label}</a>'
             "</figcaption>\n"
             "</figure>"
@@ -641,10 +626,18 @@ def enhance_diagram_html(content: str, *, locale: str) -> str:
     return content
 
 
+# The pages Tracks B and C both read, in lesson order.
 _SHARED_BC_TITLES = {
-    "zh-TW": "B、C 共用 — 邊界、Harness 與 Loop",
-    "zh-Hans": "B、C 共用 — 边界、Harness 与 Loop",
-    "en": "Shared by B and C — Boundaries, harness, and loops",
+    "harness-and-loop": {
+        "zh-TW": "B、C 共用 — 邊界、Harness 與 Loop",
+        "zh-Hans": "B、C 共用 — 边界、Harness 与 Loop",
+        "en": "Shared by B and C — Boundaries, harness, and loop",
+    },
+    "review-and-trim": {
+        "zh-TW": "B、C 共用 — 挑錯與精簡規則",
+        "zh-Hans": "B、C 共用 — 挑错与精简规则",
+        "en": "Shared by B and C — Reviews and shorter rules",
+    },
 }
 
 
@@ -675,29 +668,46 @@ def on_nav(nav, *, config, files):
             pages[first].previous_page = pages["tools-and-skills"]
     if "08-agent-interfaces" in pages and "CAPSTONE" in pages:
         pages["08-agent-interfaces"].next_page = pages["CAPSTONE"]
-    for last in ("for-everyday-users", "A3-cli-production"):
+    for last, section in (
+        ("for-everyday-users", "track-a-project"),
+        ("A3-cli-production", "track-a-project"),
+        ("07-multi-agent-production", "track-b-project"),
+    ):
         if last in pages and "CAPSTONE" in pages:
             project = pages["CAPSTONE"]
             title = _CAPSTONE_TITLES[_locale_for_page(project.file.src_uri, project.url)]
-            pages[last].next_page = Link(title, project.url + "#track-a-project")
+            pages[last].next_page = Link(title, f"{project.url}#{section}")
 
-    # Tracks B and C both pass through the shared page: B4 to B5, and C3 to C4.
-    shared = pages.get("harness-and-loop")
-    if shared is None:
+    # Stage 0 opens the course, and advanced design is optional. The pages next to them
+    # in the menu (the roadmap and a role guide) are not a step before or after.
+    if "00-foundations" in pages:
+        pages["00-foundations"].previous_page = None
+    if "07.5-advanced-agentic-concepts" in pages:
+        pages["07.5-advanced-agentic-concepts"].next_page = None
+
+    # Tracks B and C both pass through the shared pages: B4 to B5, and C3 to C4.
+    shared = [pages[name] for name in _SHARED_BC_TITLES if name in pages]
+    if len(shared) != len(_SHARED_BC_TITLES):
         return nav
-    title = _SHARED_BC_TITLES[_locale_for_page(shared.file.src_uri, shared.url)]
+    links = [
+        Link(titles[_locale_for_page(page.file.src_uri, page.url)], page.url)
+        for page, titles in zip(shared, _SHARED_BC_TITLES.values(), strict=True)
+    ]
     for before, after in (
         ("05-claude-code-ecosystem", "A3-cli-production"),
         ("04-agent-frameworks", "07-multi-agent-production"),
     ):
         if before not in pages or after not in pages:
             continue
-        pages[before].next_page = pages[after].previous_page = shared
+        pages[before].next_page, pages[after].previous_page = shared[0], shared[-1]
         siblings = pages[after].parent.children
-        if not any(item.is_link and item.url == shared.url for item in siblings):
-            siblings.insert(siblings.index(pages[after]), Link(title, shared.url))
-    # Its own next page depends on the track, so the page text gives both links.
-    shared.previous_page = shared.next_page = None
+        for link in links:
+            if not any(item.is_link and item.url == link.url for item in siblings):
+                siblings.insert(siblings.index(pages[after]), link)
+    # The way in and the way out depend on the track, so the page text gives both links.
+    shared[0].previous_page = shared[-1].next_page = None
+    for page, following in zip(shared, shared[1:]):
+        page.next_page, following.previous_page = following, page
     return nav
 
 
@@ -709,48 +719,17 @@ def on_page_markdown(markdown: str, *, page, config, files) -> str:
     return strip_github_language_switcher(markdown)
 
 
-def _stage_5_cover(content: str, *, locale: str, page_url: str) -> str:
-    from mkdocs.utils import get_relative_url
-
-    match = _STAGE_5_OPENING.match(content)
-    overview, overview_label, exercise, exercise_label = _STAGE_5_LINKS[locale]
-    if not match or not all(f'<h3 id="{fragment}">' in content for fragment in (overview, exercise)):
-        return content
-
-    title = match["title"]
-    number = '<span class="aaz-stage-cover__number">Stage 5'
-    if ">Stage 5 — " in title and "⭐⭐" in title:
-        number += ' <span class="aaz-stage-cover__rating">⭐⭐</span>'
-        title = title.replace("⭐⭐", "", 1)
-    title = title.replace(
-        ">Stage 5 — ",
-        f'>{number}</span><span class="aaz-stage-cover__sr-only"> — </span>',
-        1,
-    ).replace(
-        "（Claude Code Ecosystem）",
-        '<span class="aaz-stage-cover__sr-only">（Claude Code Ecosystem）</span>',
-        1,
-    )
-    art = get_relative_url("resources/ui/brands/claude.svg", page_url)
-    return (
-        '<header class="aaz-stage-cover">'
-        f'{title}{match["metadata"]}{match["lead"]}'
-        f'<img class="aaz-stage-cover__art" src="{art}" alt="" width="94" height="94" decoding="async">'
-        '<div class="aaz-stage-cover__links">'
-        f'<a href="#{overview}">{overview_label}</a>'
-        f'<a href="#{exercise}">{exercise_label}</a>'
-        '</div></header>'
-        + content[match.end():]
-    )
-
-
 _GUIDE_TITLES = {"zh-TW": "怎麼用這份教材", "zh-Hans": "怎么用这份教材", "en": "How to use this curriculum"}
 _GUIDE_LINKS = {
     "zh-TW": ("快速掃讀", "先跑範例", "六步練習", "卡住時", "個人進度清單"),
     "zh-Hans": ("快速浏览", "先跑示例", "六步练习", "卡住时", "个人进度清单"),
     "en": ("Quick guide", "Run the starter", "Six steps", "Get unstuck", "Personal checklist"),
 }
-_GUIDE_FRAGMENTS = ("先認識-starterpy", "六步學習循環", "如果卡住")
+_GUIDE_FRAGMENTS = {
+    "zh-TW": ("先認識-starterpy", "六步學習循環", "如果卡住"),
+    "zh-Hans": ("先认识-starterpy", "六步学习循环", "如果卡住"),
+    "en": ("meet-starterpy", "six-steps-to-learn", "if-you-get-stuck"),
+}
 
 
 def _quick_guide(content: str, *, locale: str, page_url: str) -> str:
@@ -758,10 +737,11 @@ def _quick_guide(content: str, *, locale: str, page_url: str) -> str:
     from mkdocs.utils import get_relative_url
 
     opening = re.match(r"\s*<h1\b[^>]*>.*?</h1>\s*<p>.*?</p>", content, re.DOTALL)
-    if not opening or not all(f'id="{key}"' in content for key in _GUIDE_FRAGMENTS):
+    fragments = _GUIDE_FRAGMENTS[locale]
+    if not opening or not all(f'id="{key}"' in content for key in fragments):
         return content
     title, *labels, checklist = _GUIDE_LINKS[locale]
-    jump_links = zip((f"#{key}" for key in _GUIDE_FRAGMENTS), labels, strict=True)
+    jump_links = zip((f"#{key}" for key in fragments), labels, strict=True)
     progress = get_relative_url(_site_path_for_source("PROGRESS.md", locale=locale), page_url)
     links = [*jump_links, (progress, checklist)]
     items = "".join(f'<li><a href="{href}">{label}</a></li>' for href, label in links)
@@ -791,6 +771,117 @@ def _chapter_title(match: re.Match) -> str:
     return heading
 
 
+def name_kit_downloads(html: str, *, locale: str) -> str:
+    """Save a translated practice kit under the name its lesson tells readers to keep.
+
+    The multilingual build serves shopping-list.en.zip as en/…/shopping-list.zip.
+    """
+    if locale == "zh-TW":
+        return html
+    return re.sub(
+        r'(<a href="[^"]*examples/shopping-list/shopping-list\.zip")',
+        rf'\1 download="shopping-list.{locale}.zip"',
+        html,
+    )
+
+
+_INLINE_CODE = re.compile(r"(<pre\b.*?</pre>)|<code>([^<]+)</code>", re.S)
+# One flag, file name or short path. Longer ones may still wrap on a phone.
+_CODE_WORD = re.compile(r"(?<!\S)(?=\S*[^\w\s])\S{2,20}(?!\S)")
+
+
+def keep_code_words_whole(html: str) -> str:
+    """Let `git restore --staged` wrap at its spaces, never inside `--staged`."""
+
+    def replace(match: re.Match[str]) -> str:
+        if match[1]:
+            return match[1]
+        words = _CODE_WORD.sub(r'<span class="aaz-code-word">\g<0></span>', match[2])
+        return f"<code>{words}</code>"
+
+    return _INLINE_CODE.sub(replace, html)
+
+
+# Tags, code and scripts match first and pass through, so only running text changes.
+_TEXT_RUN = re.compile(
+    r"(<!--.*?-->|<(pre|code|script|style|svg|textarea)\b.*?</\2>"
+    r"""|<(?:"[^"]*"|'[^']*'|[^>"'])*>)|([^<]+)""",
+    re.S,
+)
+_DATE = re.compile(r"(?<![\w-])\d{4}-\d{2}-\d{2}(?: UTC)?(?![\w-])")
+_NUMBER_AND_UNIT = re.compile(r"(?:(第) )?(?<![A-Za-z0-9_.])(\d[\d,.–-]*) (?=[\u4e00-\u9fff])")
+_STARS = re.compile("⭐{2,}")
+
+
+def keep_numbers_with_units(html: str) -> str:
+    """Never end a line between the "4" and the "行" of 第 4 行, inside a date or a star rating."""
+
+    def replace(match: re.Match[str]) -> str:
+        if match[1]:
+            return match[1]
+        text = _NUMBER_AND_UNIT.sub(
+            lambda unit: ("第\u00a0" if unit[1] else "") + unit[2] + "\u00a0", match[3]
+        )
+        text = _DATE.sub(r'<span class="aaz-date">\g<0></span>', text)
+        return _STARS.sub(r'<span class="aaz-whole">\g<0></span>', text)
+
+    return _TEXT_RUN.sub(replace, html)
+
+
+_TABLE_LABEL = re.compile(r"(<th\b[^>]*>|<tr>\s*<td\b[^>]*>)([^<\n]+)(?=</t[hd]>)")
+# Browsers may break Chinese after any character. These words from our longer labels stay whole.
+_LABEL_WORD = re.compile(
+    "文獻庫|文献库|供應商|供应商|提示詞|提示词|第一個|第一个|真正的|自己的"
+    "|知識|知识|工作|空間|空间|官方|模型|生態|生态|介面|界面|文件|文档|執行|执行|运行|工具|框架"
+    "|研究|回應|响应|專案|项目|規則|规则|索引|練習|练习|整理|安全|連接|连接|中文|路線|路线"
+    "|產生|产生|答案|顯示|显示|下載|下载|大小|決定|决定|示範|示范|幾次|几次|找出|問題|问题"
+    "|更小|更省|少量|參數|参数|定時|定时|任務|任务|自動|自动|進階|进阶|完整|評測|评测|環境|环境"
+    "|系列|權重|权重|如何|動手|动手|數據|数据|生成|易读|[\u4e00-\u9fff]{2}／"
+)
+
+
+def keep_short_labels_whole(html: str) -> str:
+    """Keep a short table label such as 推薦度 on one line instead of 推薦 / 度.
+
+    Six Chinese characters for a column heading, five for a row label. Longer
+    ones still wrap, so a narrow column never pushes the table past the page,
+    but between words: 官方模型 / 生態, not 官方模 / 型生態.
+    """
+
+    def replace(match: re.Match[str]) -> str:
+        label = html_lib.unescape(match[2]).strip()
+        width = sum(2 if ord(char) > 0x2E7F else 1 for char in label)
+        row_label = 'scope="row' in match[1] or "<td" in match[1]
+        if not label or width > (10 if row_label else 12):
+            words = _LABEL_WORD.sub(r'<span class="aaz-whole">\g<0></span>', match[2])
+            # "Framework/Workflow" may continue on the next line after its slash.
+            return match[1] + re.sub(r"(?<=[A-Za-z])/(?=[A-Za-z])", "/<wbr>", words)
+        return f'{match[1]}<span class="aaz-whole">{match[2]}</span>'
+
+    return _TABLE_LABEL.sub(replace, html)
+
+
+_HEADING_NAME = re.compile(r"(Claude|AI|Coding|Agentic|Prompt) (Code|Agent|Workflow|Engineering)", re.I)
+
+
+def keep_heading_marks_on_their_line(html: str) -> str:
+    """Never start a heading line with the dash or slash before it, or split a name such as Claude Code."""
+
+    def tidy(match: re.Match[str]) -> str:
+        # A chapter title hides its separator, " — ", and puts the subtitle on the next line.
+        if match[1] or match[3] == " — ":
+            return match[0]
+        text = _HEADING_NAME.sub("\\1\u00a0\\2", match[3].replace(" — ", "\u00a0— "))
+        return re.sub(r"[A-Za-z]+／", r'<span class="aaz-whole">\g<0></span>', text)
+
+    return re.sub(
+        r"(<h[1-4]\b[^>]*>)(.*?)(?=</h[1-4]>)",
+        lambda heading: heading[1] + _TEXT_RUN.sub(tidy, heading[2]),
+        html,
+        flags=re.S,
+    )
+
+
 def on_page_content(html: str, *, page, config, files) -> str:
     from mkdocs.utils import get_relative_url
 
@@ -801,7 +892,8 @@ def on_page_content(html: str, *, page, config, files) -> str:
         lambda match: match["attr"] + get_relative_url(match["path"], page.url), html
     )
     locale = _locale_for_page(src, page.url)
-    if src == "docs/HOW_TO_USE.md":
+    html = name_kit_downloads(html, locale=locale)
+    if _HOW_TO_USE.fullmatch(src):
         html = _quick_guide(html, locale=locale, page_url=page.url)
     if src.endswith(".md"):
         stem, _ = _strip_locale_suffix(src)
@@ -813,6 +905,7 @@ def on_page_content(html: str, *, page, config, files) -> str:
             "tracks/cli/A2-cli-workflow",
             "stages/05-claude-code-ecosystem",
             "stages/harness-and-loop",
+            "stages/review-and-trim",
             "tracks/cli/A3-cli-production",
         }:
             # Instant navigation can restore the old scroll position on the second jump.
@@ -825,12 +918,11 @@ def on_page_content(html: str, *, page, config, files) -> str:
                 '<a href="#user-content-model-reference">',
                 '<a href="#user-content-model-reference" target="_self">',
             )
-        if stem == _STAGE_5:
-            html = _stage_5_cover(html, locale=locale, page_url=page.url)
-        elif stem.startswith(("stages/", "tracks/cli/")):
+        if stem.startswith(("stages/", "tracks/cli/")):
+            # The station comes first: "Stage 2", "B4", "Shared by B and C", "Optional".
             # Leave headings with inline markup alone. Material owns their permalink.
             html = re.sub(
-                r'(<h1\b[^>]*>)(Stage \d+(?:\.\d+)?|A[1-3]) — ([^<]+)(?=<a class="headerlink"|</h1>)',
+                r'(<h1\b[^>]*>)([^<—]{1,40}) — ([^<]+)(?=<a class="headerlink"|</h1>)',
                 _chapter_title,
                 html,
                 count=1,
@@ -839,6 +931,8 @@ def on_page_content(html: str, *, page, config, files) -> str:
         if icon:
             badge = f'<span class="aaz-glyph aaz-title-glyph aaz-glyph--{icon}" aria-hidden="true"></span>'
             html = _PAGE_TITLE.sub(lambda match: match[0] + badge, html, count=1)
+    html = keep_heading_marks_on_their_line(html)
+    html = keep_numbers_with_units(keep_short_labels_whole(keep_code_words_whole(html)))
     return enhance_diagram_html(html, locale=locale)
 
 
@@ -888,9 +982,20 @@ def illustrate_sections(html: str) -> str:
     return _NOTE_MARK.sub(replace, _SECTION_MARK.sub(replace, html))
 
 
+# The tab row has to fit on a laptop, so it shows "Track B" and keeps the rest as a tooltip.
+# The sidebar and the page itself still give the full name.
+_TRACK_TAB = re.compile(
+    r'(<a href="[^"]*" class="md-tabs__link")(>\s*)((?:路線|路线|Track) [ABC]) — ([^<]+?)(\s*</a>)'
+)
+
+
+def shorten_track_tabs(output: str) -> str:
+    return _TRACK_TAB.sub(r'\1 title="\4"\2\3\5', output)
+
+
 def on_post_page(output: str, *, page, config) -> str:
     src = (getattr(page.file, "src_path", "") or "").replace("\\", "/")
-    output = illustrate_sections(sanitize_theme_placeholders(output))
+    output = shorten_track_tabs(illustrate_sections(sanitize_theme_placeholders(output)))
     return add_locale_metadata(
         output, src_path=src, site_url=config.site_url, page_url=page.url
     )

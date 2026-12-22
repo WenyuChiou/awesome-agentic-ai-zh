@@ -33,22 +33,54 @@ def test_walkthrough_gitignore_command_really_ignores_the_key_file(suffix: str, 
     assert "`git check-ignore .env`" in text
 
 
+TRACK_C_EXERCISES = {
+    "stages/06-memory-rag": 5,
+    "stages/04-agent-frameworks": 5,
+    "stages/07-multi-agent-production": 5,
+}
+
+
+def _exercise_blocks(stem: str, suffix: str) -> list[list[str]]:
+    blocks = re.findall(r"```(\w+)\n(cd examples/.*?)\n```", _page(stem, suffix), re.S)
+    # One block for every system: PowerShell, bash and zsh all accept these lines.
+    assert {language for language, _ in blocks} == {"bash"}
+    return [block.splitlines() for _, block in blocks]
+
+
 @needs_bash
+@pytest.mark.parametrize("stem", TRACK_C_EXERCISES)
 @pytest.mark.parametrize("suffix", LOCALES)
-def test_stage7_blocks_open_each_exercise_in_turn_without_git(suffix: str, tmp_path: Path) -> None:
-    blocks = re.findall(r"```bash\n(\[ -d .*?)```", _page("stages/07-multi-agent-production", suffix), re.S)
-    assert len(blocks) == 4
-    folders = [re.search(r"^cd (examples/\S+)$", block, re.M).group(1) for block in blocks]
+def test_exercise_blocks_can_be_pasted_one_after_another(stem: str, suffix: str, tmp_path: Path) -> None:
+    blocks = _exercise_blocks(stem, suffix)
+    assert len(blocks) == TRACK_C_EXERCISES[stem]
+    folders = [line.removeprefix("cd ") for block in blocks for line in block if line.startswith("cd examples/")]
     for folder in folders:
         assert (ROOT / folder).is_dir()
         (tmp_path / folder).mkdir(parents=True)
         (tmp_path / folder / "here.txt").write_text(f"{folder}\n", encoding="utf-8", newline="\n")
-    # Keep the two navigation lines of every block, and run them in one shell.
-    script = "\n".join("\n".join([*block.splitlines()[:2], "cat here.txt"]) for block in blocks)
+    (tmp_path / "examples/stage-7/04-sdk-advanced").mkdir(parents=True, exist_ok=True)
+    (tmp_path / "home.txt").write_text("project folder\n", encoding="utf-8", newline="\n")
+    # Keep the navigation lines of every block, and run them in one shell.
+    script = "\n".join(
+        "\n".join([block[0], "cat here.txt", *(line for line in block[1:] if line.startswith("cd ")), "cat home.txt"])
+        for block in blocks
+    )
     run = subprocess.run([BASH, "-c", script], cwd=tmp_path, capture_output=True, text=True, check=True)
     # A marker file, because Git Bash and Python spell the same Windows path differently.
-    assert run.stdout.splitlines() == folders
+    assert run.stdout.splitlines() == [line for folder in folders for line in (folder, "project folder")]
     assert run.stderr == ""
+
+
+@pytest.mark.parametrize("stem", TRACK_C_EXERCISES)
+@pytest.mark.parametrize("suffix", LOCALES)
+def test_exercise_commands_only_use_tools_the_setup_guide_installs(stem: str, suffix: str) -> None:
+    text = _page(stem, suffix)
+    # The setup guide installs uv, which gives no `py` launcher and no Git Bash.
+    assert not re.search(r"^\s*py -|^\s*python3|Test-Path|Set-Location|Git Bash", text, re.M)
+    for block in _exercise_blocks(stem, suffix):
+        for line in block:
+            assert re.match(r"cd |uv run --python 3\.11 |python -m pip install -r requirements\.txt$|python starter\.py$", line), line
+    assert re.search(r"setup-guide\S*#(?:install-python|stage-3)", text)
 
 
 @pytest.mark.parametrize("stem", ["stages/04-agent-frameworks", "stages/06-memory-rag", "stages/07-multi-agent-production"])
@@ -79,43 +111,61 @@ READ_ONLY_COMMANDS = {
     "Antigravity CLI": "agy --mode=plan",
     "Gemini CLI": "gemini --approval-mode=plan",
 }
+# These ask before each edit once the reader switches back. The others edit first.
+ASKS_BEFORE_EDITING = ["Claude Code", "Codex CLI", "Copilot CLI", "Antigravity CLI", "Gemini CLI"]
 # Codex asks to leave its sandbox, not once per edit, so the page has to say so.
 ASK_FIRST = {
-    "": ("**改之前先問你。**", "同意一次可能改好幾處"),
-    ".en": ("**Asks before it edits.**", "one yes can cover several edits"),
-    ".zh-Hans": ("**改之前先问你。**", "同意一次可能改好几处"),
+    "": ("會", "不會", "同意一次可能改好幾處"),
+    ".en": ("Yes", "No", "one yes can cover several edits"),
+    ".zh-Hans": ("会", "不会", "同意一次可能改好几处"),
 }
+
+
+def _table_rows(text: str, columns: int) -> list[tuple[str, ...]]:
+    _heading, *rows = re.findall(r"^\| " + r" \| ".join([r"([^|]+)"] * columns) + r" \|$", text, re.M)
+    return [(re.sub(r"<img\b[^>]*> ", "", tool), *cells) for tool, *cells in rows]
 
 
 @pytest.mark.parametrize("suffix", LOCALES)
 def test_b1_shows_how_to_start_read_only_and_ask_first(suffix: str) -> None:
     page = _page("tracks/cli/A1-cli-intro", suffix)
     look, edit = page.split('<a id="permission-modes"></a>', 1)[1].split('<a id="cli-1"></a>', 1)
-    _heading, *rows = re.findall(r"^\| ([^|]+) \| ([^|]+) \|$", look.split("```", 1)[0], re.M)
-    assert len(rows) == 8
-    rows = [(re.sub(r"<img\b[^>]*> ", "", tool), how) for tool, how in rows]
-    commands = {tool: how.strip("`") for tool, how in rows if how.startswith("`")}
+    rows = _table_rows(look.split("```", 1)[0], 2)
+    assert len(rows) == 10
+    commands = {tool: how.strip("`") for tool, how in rows if re.fullmatch(r"`[a-z]+ [^`]+`", how)}
     assert commands == READ_ONLY_COMMANDS
-    # The other tools switch inside the app, so their row names the mode to pick.
+    # The other tools switch inside the app, so their row names the mode or what to type.
     for tool, how in rows:
-        assert tool in commands or re.search(r"\*\*(?:Ask|Plan)\*\*|plan mode", how), tool
+        assert tool in commands or re.search(r"\*\*(?:Ask|Plan)\*\*|plan mode|`/plan`", how), tool
 
-    label, covers_several = ASK_FIRST[suffix]
-    ask_first = next(line for line in edit.splitlines() if line.startswith(f"- {label}"))
-    assert re.findall(r"`([^`]+)`", ask_first) == [
+    # Reading and editing happen in one chat, so every tool also says how to switch back.
+    switch = edit.split('<a id="switch-mode"></a>', 1)[1].split("```", 1)[0]
+    switches = _table_rows(switch, 3)
+    assert [tool for tool, *_ in switches] == [tool for tool, _ in rows]
+    yes, no, covers_several = ASK_FIRST[suffix]
+    for tool, how, asks in switches:
+        assert "`" in how or "**" in how, tool
+        assert asks.startswith(yes if tool in ASKS_BEFORE_EDITING else no), tool
+        if tool == "Codex CLI":
+            assert covers_several in asks
+        if tool == "Claude Code":
+            # Shift+Tab on the plan screen would accept the plan, so Esc comes first.
+            assert how.index("`Esc`") < how.index("`Shift+Tab`") and "`manual mode on`" in how
+
+    # Antigravity CLI starts in auto mode where it can, so it needs a setting before it asks.
+    restart, = re.findall(r'<details markdown="1">(.*?)</details>', switch, re.S)
+    assert re.findall(r"`([^`]+)`", restart) == [
         "claude --permission-mode manual",
         "codex --sandbox read-only --ask-for-approval on-request",
+        "codex --help",
         "/config",
         "default",
     ]
-    # Antigravity CLI starts in auto mode where it can, so it needs a setting before it asks.
-    assert ask_first.index("Antigravity CLI") > ask_first.index("Gemini CLI")
     # Later lessons send readers back here for both modes instead of repeating the commands.
     for lesson in ("code-and-test", "A3-cli-production"):
-        for anchor in ("permission-modes", "cli-1"):
+        for anchor in ("permission-modes", "switch-mode"):
             assert f"A1-cli-intro{suffix}.md#{anchor}" in _page(f"tracks/cli/{lesson}", suffix)
-    assert f"A1-cli-intro{suffix}.md#cli-1" in _page("tracks/cli/A2-cli-workflow", suffix)
-    assert covers_several in ask_first
+    assert f"A1-cli-intro{suffix}.md#switch-mode" in _page("tracks/cli/A2-cli-workflow", suffix)
 
 
 @pytest.mark.parametrize("suffix", LOCALES)

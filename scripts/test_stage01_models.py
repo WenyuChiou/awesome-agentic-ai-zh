@@ -666,17 +666,24 @@ def test_model_index_links_point_inside_family_disclosures(page: Path) -> None:
 
 
 @pytest.mark.parametrize("page", [item[0] for item in PAGES])
-def test_beginner_entry_links_to_only_the_two_practice_paths(page: Path) -> None:
+def test_beginner_entry_sends_both_choices_to_the_first_exercise(page: Path) -> None:
     text = page.read_text(encoding="utf-8")
-    # The training elective precedes the two routes. Its body cannot supply a link.
+    # The training elective precedes the two choices. Its body cannot supply a link.
     intro = re.sub(
         r'<details markdown="1" class="model-training-options">.*?</details>',
         "", text, count=1, flags=re.S,
     )
     visible_intro = intro.split("<details", 1)[0]
-    assert re.findall(r"\]\(#user-content-(practice-1-[a-z]+)\)", visible_intro) == [
-        "practice-1-local", "practice-1-cloud",
-    ]
+    # The tools and the command to run come before the code, so no link skips past them.
+    exercise = {
+        "01-llm-basics.md": "#練習-1llm-apihello-world",
+        "01-llm-basics.en.md": "#exercise-1-llm-api-hello-world",
+        "01-llm-basics.zh-Hans.md": "#练习-1llm-apihello-world",
+    }[page.name]
+    assert visible_intro.count(f"]({exercise})") == 1
+    assert "practice-1-local" not in visible_intro and "practice-1-cloud" not in visible_intro
+    tools = visible_intro[visible_intro.index(exercise):]
+    assert tools.index("#install-python") < tools.index("https://ollama.com")
     assert visible_intro.count("](#user-content-model-reference)") == 1
     assert "reader-model-picker" not in visible_intro
     for route, disclosure in (

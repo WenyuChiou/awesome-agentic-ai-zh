@@ -1,4 +1,4 @@
-"""Stage 6 練習 5 — Path B mock test。
+"""C2 練習 5 — Path B mock test。
 """
 
 from __future__ import annotations

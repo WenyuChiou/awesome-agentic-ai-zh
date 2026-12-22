@@ -72,6 +72,9 @@ class PageMetrics:
 
 
 EXTERNAL_URL_RE = re.compile(r"https://[^\s<>)\"']+")
+# The Python docs keep one page per language. Each locale may link to its own.
+PYTHON_DOCS = "https://docs.python.org/"
+PYTHON_DOCS_LANGUAGE = {"zh-TW": "zh-tw/", "zh-Hans": "zh-cn/", "en": ""}
 RATING_RE = re.compile(r"(?<!⭐)(⭐{1,5})(?!⭐)")
 RAW_HTML_TAG_RE = re.compile(
     r'''</?[A-Za-z][A-Za-z0-9:-]*(?:\s+(?:"[^"]*"|'[^']*'|[^'"<>])*)?\s*/?>'''
@@ -1106,6 +1109,10 @@ def check(config_path: Path) -> list[str]:
 
         parity = page.get("parity") or {}
         if len(localized_text) == len(LOCALES):
+            localized_text = {
+                locale: text.replace(PYTHON_DOCS + PYTHON_DOCS_LANGUAGE[locale], PYTHON_DOCS)
+                for locale, text in localized_text.items()
+            }
             canonical_text = _without_all_html_comments(localized_text["zh-TW"])
             if parity.get("ordered_external_urls"):
                 expected_urls = EXTERNAL_URL_RE.findall(canonical_text)

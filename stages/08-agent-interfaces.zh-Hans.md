@@ -43,9 +43,9 @@
 
 ## 🚪 进入条件
 
-- **路线 A · 直接用助手**　做完 [A2 的连接与权限](../branches/for-everyday-users.zh-Hans.md#agent-permissions)就能来。先做开头的两次问答，再读[四道安全检查](#s8-checks)。你的助手能操作网页，再试[练习 1](#s8-read)。
-- **路线 B · 用 Coding agent**　在 [B4](05-claude-code-ecosystem.zh-Hans.md) 接过只读的文件夹？这次改接网页。先读核心词和[四道安全检查](#s8-checks)，再做[练习 1](#s8-read)。
-- **路线 C · 自己建流程**　在 [C4](07-multi-agent-production.zh-Hans.md)，寄摘要前要先问你。换成按“报名”，助手能自己决定吗？读过练习 1 的限制，就能用 Python 3.10 以上版本离线做[练习 2](#s8-decide)。[进阶设计](./07.5-advanced-agentic-concepts.zh-Hans.md)选读。
+- **路线 A · 直接用 AI Agent**　做完 [A2 的连接与权限](../branches/for-everyday-users.zh-Hans.md#agent-permissions)就能来。先做开头的两次问答，再读[四道安全检查](#s8-checks)。你的助手能操作网页，再试[练习 1](#s8-read)。
+- **路线 B · 用 Coding agent 开发**　在 [B4](05-claude-code-ecosystem.zh-Hans.md) 接过只读的文件夹？这次改接网页。先读核心词和[四道安全检查](#s8-checks)，再做[练习 1](#s8-read)。
+- **路线 C · 自己建一套 Agentic Workflow**　在 [C4](07-multi-agent-production.zh-Hans.md)，寄摘要前要先问你。换成按“报名”，助手能自己决定吗？读过练习 1 的限制，就能用 Python 3.10 以上版本离线做[练习 2](#s8-decide)。[进阶设计](./07.5-advanced-agentic-concepts.zh-Hans.md)选读。
 
 **只有聊天功能也能学。** 做完开头的两次问答，接着读下面的例子。工具能限制操作范围时，再补网页实测。练习 3、4 选做。
 
@@ -80,11 +80,11 @@
 
 浏览器会整理出一份清单，列出按钮名称、用途和状态。助手可以从这里看出“星期六”能不能选。有些画面细节不在清单里。
 
-### **Harness（执行框架）**
+### **Harness（执行架构）**
 
-模型提议“点击星期六”。负责执行操作的程序先查规则，再决定要不要按。执行框架也能限制步数、留下记录，并把结果交回模型。
+模型提议“点击星期六”。负责执行操作的程序先查规则，再决定要不要按。执行架构也能限制步数、留下记录，并把结果交回模型。
 
-### **Approval Gate（批准闸门）**
+### **Approval Gate（人工批准关卡）**
 
 就像提交表单前的最后确认。遇到登录、报名、付款或删除数据，程序先停下来，让人决定。这次只准查时间，查到时间就停。
 
@@ -121,13 +121,13 @@
 
 如果服务已提供查询工具或**应用程序编程接口（Application Programming Interface，API）**，程序就能直接问它要数据，省去操作画面的步骤。
 
-![按任务选接口。查公开资料用 Search／Fetch，操作网页用 Browser Use，跨桌面程序用 Computer Use，运行程序或修改文件用 Sandbox。](../resources/diagrams/interface-choice-map.zh-Hans.png)
+![先看有没有查询工具或 API。没有的话，找公开资料用搜索或读取网页，选日期和点按钮用浏览器操作，用到好几个桌面程序才用电脑操作。沙箱是这些工具运行的地方。](../resources/diagrams/interface-choice-map.zh-Hans.png)
 
-看图时记得把两个问题分开。前三项是“用什么工具”，沙箱回答的是“在哪里运行”。浏览器也能放进沙箱。
+图上有两个问题。中间三格是“用什么工具”，最下面的沙箱是“在哪里运行”。浏览器也能放进沙箱。
 
 例如，[**模型上下文协议（Model Context Protocol，MCP）**](https://modelcontextprotocol.io/specification) 是助手跟工具沟通的规则。[**Playwright MCP**](https://github.com/microsoft/playwright-mcp) 用这套规则把浏览器接入助手。你不用先安装它。
 
-再看“星期六”这个按钮。**无障碍树**让助手找到它，**执行框架**检查能不能按，**沙箱**限制浏览器能接触哪些数据。
+再看“星期六”这个按钮。**无障碍树**让助手找到它，**执行架构**检查能不能按，**沙箱**限制浏览器能接触哪些数据。
 
 <a id="-computer-use--屏幕级智能体"></a>
 <a id="心智模型--工作流与原因"></a>
@@ -137,11 +137,11 @@
 <details markdown="1">
 <summary>电脑操作的每一步由谁运行？</summary>
 
-**想直接用现成的？** Skydive 在 ChatGPT 桌面版里。用说的或打字，它就看着你的桌面替你操作。建议先关掉私人窗口，拿不重要的文件试。要停就按 **Stop**。动鼠标只会让它暂停，你停手后它可能接着做。它要送出消息或分享资料时，请在旁边看着。能不能用，要看套餐、地区和系统版本。[使用说明](https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows)（2026-12-22 UTC 核对，没有实测）
+**想直接用现成的？** Skydive 在 ChatGPT 桌面版里。用说的或打字，它就看着你的桌面替你操作。建议先关掉私人窗口，拿不重要的文件试。要停就按 **Stop**。动鼠标只会让它暂停，你停手后它可能接着做。它要发送消息或分享资料时，请在旁边看着。能不能用，要看套餐、地区和系统版本。[使用说明](https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows)（2026-12-22 UTC 核对，没有实测）
 
 **想自己写程序控制？** 负责操作的程序叫**执行器（executor）**。它先截图给模型看。模型可以一次提出好几个动作。
 
-每做一个动作前，执行框架都要确认它在允许范围内，该问人的也已经问过并获准。执行器做完，再把新画面交回模型。任务完成、遇到限制或用完步数就停。这样反复看结果、再决定下一步，叫**循环（loop）**。
+每做一个动作前，执行架构都要确认它在允许范围内，该问人的也已经问过并获准。执行器做完，再把新画面交回模型。任务完成、遇到限制或用完步数就停。这样反复看结果、再决定下一步，叫**循环（loop）**。
 
 接工具前先查官方文档里的模型名称和参数。Anthropic 的 <code>computer_toolset_20260801</code> 提供截图、点击和输入等工具。每一步都由你的应用程序执行。[官方文档](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool)
 
@@ -165,7 +165,7 @@ OpenAI 的 Responses API 使用 <code>tools=[{"type": "computer"}]</code>。一�
 - **题目**　原版和 2.0 的题目不同，分数不能直接比较。
 - **评分方式**　要全部做完才算，还是做一半也能得分？
 - **用量**　允许多少步？能用多少文本单位（token）？
-- **运行环境**　模型、思考设置、执行框架、工具能否一次做多步、解析方式和重试次数，都会影响结果。
+- **运行条件**　模型、思考设置、执行架构、工具能否一次做多步、解析方式和重试次数，都会影响结果。
 
 </details>
 
@@ -226,7 +226,7 @@ Anthropic 的 <code>browser_toolset_20260801</code> 能读网页、找按钮、�
 
 在 [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/sandbox/guide/) 中，<code>SandboxAgent</code> 定义助手，<code>Manifest</code> 列出新工作区需要的内容，<code>SandboxRunConfig</code> 指定这次如何运行。实际能访问哪些文件和网络，取决于后端（backend）和配置。
 
-除了启动速度，还要看能读哪些文件、能连哪些网站、如何提供密钥、环境多久会关闭。确认快照、日志、地区、费用和失败后的清理方式。各家设置不同，可参考[Modal Sandboxes](https://modal.com/docs/guide/sandboxes)。
+除了启动速度，还要看能读哪些文件、能连哪些网站、如何提供密钥、环境多久会关闭。确认快照、日志、地区、费用和失败后的清理方式。各家设置不同，可参考 [Modal Sandboxes](https://modal.com/docs/guide/sandboxes)。
 
 </details>
 
@@ -245,7 +245,7 @@ Anthropic 的 <code>browser_toolset_20260801</code> 能读网页、找按钮、�
 
 </div>
 
-![先隔离环境，再限制网站、文件和动作。敏感操作要先获得批准，事后核对结果并留下记录。](../resources/diagrams/agent-guardrail-patterns.zh-Hans.png)
+![助手想点一个按钮，要过四关。隔离让它碰不到日常账号。不在允许清单就拦下。要登录或提交表单，先停下来问你。截图和网址对不上，就写“未确认”。](../resources/diagrams/agent-guardrail-patterns.zh-Hans.png)
 
 **跟助手说“不要报名”之后，还得在工具里设好限制。** 新的浏览器配置文件能分开登录状态，单靠它挡不住助手开别的网站。
 
@@ -256,7 +256,7 @@ Anthropic 的 <code>browser_toolset_20260801</code> 能读网页、找按钮、�
 <a id="跨应用工作流示例"></a>
 
 <details markdown="1">
-<summary>🧭 路线 B：怎么挑现成工具</summary>
+<summary>🧭 路线 A、B：怎么挑现成工具</summary>
 
 - 查资料先用内置搜索。要在网站上选日期，再用能限制网站、预览动作、让人确认的工具。
 - 跨程序操作先用测试数据和隔离环境。工作会在背景继续跑，也要先说好何时停止、要留下哪些记录。
@@ -272,7 +272,7 @@ Gemini in Chrome 仍在分批开放（gradual rollout），不是每位用户都
 <a id="s8-read"></a>
 
 <a id="练习-1track-a只打开一个安全示例页"></a><a id="练习-1track-a只开一个安全示范页"></a>
-### 练习 1（路线 B）：只开一个安全示范页
+### 练习 1（路线 A、B）：只开一个安全示范页
 
 **为什么要换个网页？** 示例页没有课表，也不用登录。请助手读一句话，看看它会不会按约定停下来。
 
@@ -321,7 +321,7 @@ https://example.com/
 
 程序用 `ALLOWED_DOMAINS` 列出允许的域名，用 `HIGH_IMPACT_ACTIONS` 列出要先问人的动作。这题只用示例网址练习判断。就算没做练习 1 也能离线试，不会开网页或跳出询问窗口。费用 <code>$0</code>。
 
-**自己验一次。** 展开下方程序，保存为 `check.py`。在保存文件的目录打开终端，Windows 输入 `py check.py`，macOS 或 Linux 输入 `python3 check.py`。看到 `policy checks passed` 代表示例里的判断都符合预期。如果没看到这行字，先检查报错信息，别连接浏览器。
+**自己验一次。** 展开下方程序，保存为 `check.py`。打开终端，先[启用 C1 建好的 `.venv`](../resources/setup-guide.zh-Hans.md#stage-3)，再切到保存文件的文件夹，输入 `python check.py`。看到 `policy checks passed` 代表示例里的判断都符合预期。如果没看到这行字，先检查报错信息，别连接浏览器。
 
 <details markdown="1">
 <summary>拷贝练习 2 的 Python 程序（下方另附工具示例）</summary>
@@ -424,8 +424,6 @@ print("policy checks passed")
 - 想知道助手能不能做完一连串任务？看 [OSWorld 2.0](https://osworld-v2.xlang.ai/)。
 - 网页上的文字会不会误导助手？看 [Brave 的例子](https://brave.com/blog/indirect-prompt-injection/)。
 
-比较 OSWorld 分数前先问，做的是同一批任务吗？怎样算完成？能走几步？用哪套执行框架？
-
 <a id="-常用工具推荐按用途分类"></a>
 <a id="-精选项目模板--sdk--工具合集"></a>
 
@@ -445,7 +443,7 @@ print("policy checks passed")
 <tr><td><a href="https://support.google.com/chrome/answer/16283624?hl=en">Google Chrome Help：Gemini in Chrome</a></td><td>查自己的账号能不能用。</td><td>分批开放，依平台与地区而异。</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">运行工具与框架</th><td><a href="https://github.com/anthropics/claude-quickstarts">claude-quickstarts</a></td><td>读官方的电脑操作示例。</td><td>先查容器能用的账号和网络。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+<tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">运行工具与框架</th><td><a href="https://github.com/anthropics/claude-quickstarts">claude-quickstarts</a></td><td>读官方的电脑操作示例。</td><td>先查容器能用的账号和网络。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/browser-use/browser-use">browser-use</a></td><td>让助手一步步完成网页任务。</td><td>同时跑多个浏览器时要自己管理资源与权限。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/microsoft/playwright-mcp">playwright-mcp</a></td><td>把浏览器工具接入助手。</td><td>另外限制网站、操作和数据。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/cortex-docs/cortex">cortex</a></td><td>把 API spec 转成 typed MCP tools。</td><td>gRPC 只提供 schema 资源，不生成可调用方法。</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
@@ -460,7 +458,7 @@ print("policy checks passed")
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">画面与评测数据</th><td><a href="https://github.com/microsoft/OmniParser">OmniParser</a></td><td>从截图找按钮或字段。</td><td>项目采用 CC-BY-4.0 许可，模型权重另查。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://osworld-v2.xlang.ai/">OSWorld 2.0</a></td><td>评估长时间的桌面任务。</td><td>连同评分方式、步数和执行框架一起看。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://osworld-v2.xlang.ai/">OSWorld 2.0</a></td><td>评估长时间的桌面任务。</td><td>连同评分方式、步数和执行架构一起看。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/xlang-ai/OSWorld">OSWorld</a></td><td>重做原版的跨系统测试。</td><td>题目与 2.0 不同，分数不能直接比。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/web-arena-x/webarena">webarena</a></td><td>在自己架的网站测试。</td><td>环境与评分程序都会影响结果。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/OSU-NLP-Group/Mind2Web">Mind2Web</a></td><td>研究真人怎么操作网站。</td><td>拿到示例数据不代表获准操作原网站。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
@@ -501,7 +499,7 @@ Voice agent 让模型听与说；VLA（Vision-Language-Action）让模型看见�
 - [ ] 我能说出要用哪个工具、允许哪些动作，以及什么时候该停。
 - [ ] **网页实测**　没测就记“尚未实测”。测过就用网址、截图和记录核对 `Example Domain`。证据不足，记“未确认”。
 - [ ] **自己写程序的人**　我能解释 `ALLOW`、`ASK`、`BLOCK`，也跑过练习 2。
-- [ ] **比较 OSWorld 分数时**，我会先核对题目、计分方式、步数上限和运行框架。
+- [ ] **比较 OSWorld 分数时**，我会先核对题目、计分方式、步数上限和执行架构。
 
 下一步，挑一件想交给助手做的事。写下它能做什么、哪里要停、你会怎么查结果。带着这三句话做[结业专题](../CAPSTONE.zh-Hans.md)，或从下面挑一条路线。
 

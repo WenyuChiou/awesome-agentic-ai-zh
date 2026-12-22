@@ -24,10 +24,12 @@ Learn to use an **AI Agent** or build your own with plain language and short exe
 
 [<span class="aaz-glyph aaz-glyph--setup" aria-hidden="true"></span><span class="aaz-choice"><strong>A · Use an AI agent directly</strong> <span class="aaz-choice-task">Turn a message into a reminder with no code.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](branches/for-everyday-users.en.md#reminder-practice){ .aaz-primary }
 [<span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · Develop or write code</strong> <span class="aaz-choice-task">Ask a coding agent to change one line, then undo it.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](tracks/cli/A1-cli-intro.en.md){ .aaz-coding }
-[<span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>C · Build your own agentic workflow</strong> <span class="aaz-choice-task">Start at C1 and teach it to use a tool.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](stages/03-tool-use-and-hello-agent.en.md){ .aaz-build }
+[<span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>C · Build your own agentic workflow</strong> <span class="aaz-choice-task">Start at C1: write code that lets it check the temperature.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](stages/03-tool-use-and-hello-agent.en.md){ .aaz-build }
+
+At 5–8 hours a week: A takes about 2 weeks, B 8–10 and C 16–22.
 
 [View the map](#course-map)
-[Plan a lesson](resources/study-plan.en.md)
+[Practice with AI](resources/study-plan.en.md)
 
 </div>
 </div>
@@ -60,10 +62,10 @@ Stages 0–3 are the shared foundation. Choose A to use an assistant directly, B
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
 <ol class="aaz-map-stops" role="list">
-<li><a href="branches/for-everyday-users.en.md#reminder-practice" aria-label="A1 · Hand over a task"><span class="aaz-glyph aaz-glyph--prompt" aria-hidden="true"></span><span>Hand over</span></a></li>
-<li><a href="branches/for-everyday-users.en.md#agent-permissions" aria-label="A2 · Connections and permissions"><span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span><span>Connect</span></a></li>
-<li><a href="branches/for-everyday-users.en.md#make-a-skill" aria-label="A3 · Make a Skill"><span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span><span>Skill</span></a></li>
-<li><a href="branches/for-everyday-users.en.md#build-a-workflow" aria-label="A4 · Build a workflow"><span class="aaz-glyph aaz-glyph--workflow" aria-hidden="true"></span><span>Workflow</span></a></li>
+<li><a href="branches/for-everyday-users.en.md#reminder-practice"><span class="aaz-glyph aaz-glyph--prompt" aria-hidden="true"></span><span><span class="aaz-map-number">A1</span> Hand over</span></a></li>
+<li><a href="branches/for-everyday-users.en.md#agent-permissions"><span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span><span><span class="aaz-map-number">A2</span> Connect</span></a></li>
+<li><a href="branches/for-everyday-users.en.md#make-a-skill"><span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span><span><span class="aaz-map-number">A3</span> Skill</span></a></li>
+<li><a href="branches/for-everyday-users.en.md#build-a-workflow"><span class="aaz-glyph aaz-glyph--workflow" aria-hidden="true"></span><span><span class="aaz-map-number">A4</span> Workflow</span></a></li>
 </ol>
 </div>
 <div class="aaz-map-lane aaz-map-lane-b">
@@ -73,13 +75,13 @@ Stages 0–3 are the shared foundation. Choose A to use an assistant directly, B
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
 <ol class="aaz-map-stops" role="list">
-<li><a href="tracks/cli/A1-cli-intro.en.md" aria-label="B1 · Change one line, then undo it"><span class="aaz-glyph aaz-glyph--knowledge-worker" aria-hidden="true"></span><span>B1</span></a></li>
-<li><a href="tracks/cli/code-and-test.en.md" aria-label="B2 · Change code"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span>B2</span></a></li>
-<li><a href="tracks/cli/A2-cli-workflow.en.md" aria-label="B3 · Save rules"><span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span><span>B3</span></a></li>
-<li><a href="stages/05-claude-code-ecosystem.en.md" aria-label="B4 · Connect a tool"><span class="aaz-glyph aaz-glyph--integrate" aria-hidden="true"></span><span>B4</span></a></li>
-<li><a href="stages/harness-and-loop.en.md" aria-label="B+C · Shared by B and C: boundaries, harness, loop"><span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span><span>B+C</span></a></li>
-<li><a href="tracks/cli/A3-cli-production.en.md" aria-label="B5 · Run the full flow"><span class="aaz-glyph aaz-glyph--check" aria-hidden="true"></span><span>B5</span></a></li>
-<li><a href="stages/08-agent-interfaces.en.md" class="aaz-map-reading" aria-label="Operate web pages · Optional on Track B"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span>Web</span></a></li>
+<li><a href="tracks/cli/A1-cli-intro.en.md"><span class="aaz-glyph aaz-glyph--knowledge-worker" aria-hidden="true"></span><span><span class="aaz-map-number">B1</span> Change one line</span></a></li>
+<li><a href="tracks/cli/code-and-test.en.md"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span><span class="aaz-map-number">B2</span> Run tests</span></a></li>
+<li><a href="tracks/cli/A2-cli-workflow.en.md"><span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span><span><span class="aaz-map-number">B3</span> Save rules</span></a></li>
+<li><a href="stages/05-claude-code-ecosystem.en.md"><span class="aaz-glyph aaz-glyph--integrate" aria-hidden="true"></span><span><span class="aaz-map-number">B4</span> Connect a tool</span></a></li>
+<li><a href="stages/harness-and-loop.en.md"><span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span><span><span class="aaz-map-number">B + C</span> Shared</span></a></li>
+<li><a href="tracks/cli/A3-cli-production.en.md"><span class="aaz-glyph aaz-glyph--check" aria-hidden="true"></span><span><span class="aaz-map-number">B5</span> Request to merge</span></a></li>
+<li><a href="stages/08-agent-interfaces.en.md" class="aaz-map-reading"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span><span class="aaz-map-number">Optional</span> Web pages</span></a></li>
 </ol>
 </div>
 <div class="aaz-map-lane aaz-map-lane-c">
@@ -89,12 +91,12 @@ Stages 0–3 are the shared foundation. Choose A to use an assistant directly, B
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
 <ol class="aaz-map-stops" role="list">
-<li><a href="stages/03-tool-use-and-hello-agent.en.md" aria-label="C1 · Tools and the loop"><span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span>C1</span></a></li>
-<li><a href="stages/06-memory-rag.en.md" aria-label="C2 · Memory and RAG"><span class="aaz-glyph aaz-glyph--memory" aria-hidden="true"></span><span>C2</span></a></li>
-<li><a href="stages/04-agent-frameworks.en.md" aria-label="C3 · Arrange the workflow"><span class="aaz-glyph aaz-glyph--branches" aria-hidden="true"></span><span>C3</span></a></li>
-<li><a href="stages/harness-and-loop.en.md" aria-label="B+C · Shared by B and C: boundaries, harness, loop"><span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span><span>B+C</span></a></li>
-<li><a href="stages/07-multi-agent-production.en.md" aria-label="C4 · Go live"><span class="aaz-glyph aaz-glyph--launch" aria-hidden="true"></span><span>C4</span></a></li>
-<li><a href="stages/08-agent-interfaces.en.md" class="aaz-map-reading" aria-label="Operate web pages · Optional on Track C"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span>Web</span></a></li>
+<li><a href="stages/03-tool-use-and-hello-agent.en.md"><span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span><span class="aaz-map-number">C1</span> Tools and the loop</span></a></li>
+<li><a href="stages/06-memory-rag.en.md"><span class="aaz-glyph aaz-glyph--memory" aria-hidden="true"></span><span><span class="aaz-map-number">C2</span> Look up, remember</span></a></li>
+<li><a href="stages/04-agent-frameworks.en.md"><span class="aaz-glyph aaz-glyph--branches" aria-hidden="true"></span><span><span class="aaz-map-number">C3</span> Arrange the workflow</span></a></li>
+<li><a href="stages/harness-and-loop.en.md"><span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span><span><span class="aaz-map-number">B + C</span> Shared</span></a></li>
+<li><a href="stages/07-multi-agent-production.en.md"><span class="aaz-glyph aaz-glyph--launch" aria-hidden="true"></span><span><span class="aaz-map-number">C4</span> Go live</span></a></li>
+<li><a href="stages/08-agent-interfaces.en.md" class="aaz-map-reading"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span><span class="aaz-map-number">Optional</span> Web pages</span></a></li>
 </ol>
 </div>
 
@@ -150,7 +152,7 @@ Next, [review calendar permissions](branches/for-everyday-users.en.md#agent-perm
 
 ## Learning resources
 
-See how others solve problems at work or at home with [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-projects) and [**free courses**](resources/courses.en.md).
+See what others build with [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-projects) and [**free courses**](resources/courses.en.md).
 
 Read the learning goal. Try the example. Change one thing and try again. Look up unfamiliar terms in the [glossary](resources/glossary.en.md).
 
@@ -164,7 +166,7 @@ Try a task from your own work at any point.
 <ul role="list">
 <li><a href="branches/for-researcher.en.md#-what-this-path-helps-you-do">
     <span class="aaz-glyph aaz-glyph--researcher" aria-hidden="true"></span>
-    <span><strong>Researchers</strong> <span class="aaz-role-task">Check a claim in a literature review</span></span>
+    <span><strong>Researchers</strong> <span class="aaz-role-task">Check a number in a literature review</span></span>
   </a></li>
 <li><a href="branches/for-developer.en.md#first-exercise">
     <span class="aaz-glyph aaz-glyph--developer" aria-hidden="true"></span>
@@ -233,13 +235,13 @@ Try the shared Stages 0–3 first, then pick a track to follow.
   </a></li>
 <li><a href="tracks/cli/code-and-test.en.md" class="aaz-route-link">
     <span class="aaz-route-label">B2</span>
-    <span class="aaz-route-title">Change code</span>
+    <span class="aaz-route-title">Change code, run tests</span>
     <span class="aaz-route-result">The shopping list missed expired eggs. Get it fixed, then check with tests and Git.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="tracks/cli/A2-cli-workflow.en.md" class="aaz-route-link">
     <span class="aaz-route-label">B3</span>
-    <span class="aaz-route-title">Save rules</span>
+    <span class="aaz-route-title">Save rules, make a Skill</span>
     <span class="aaz-route-result">Save “run the tests” as a rule, so you don’t repeat it in every new chat.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
@@ -249,15 +251,33 @@ Try the shared Stages 0–3 first, then pick a track to follow.
     <span class="aaz-route-result">Connect your family’s recipes and allow reading only. Then confirm it can’t read the diary next to them.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
+<li><a href="stages/harness-and-loop.en.md" class="aaz-route-link">
+    <span class="aaz-route-label">Shared by B and C</span>
+    <span class="aaz-route-title">Boundaries, harness, and loop</span>
+    <span class="aaz-route-result">Decide what it should ask you first, add a check and set how many tries to allow before it stops.</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
+<li><a href="stages/review-and-trim.en.md" class="aaz-route-link">
+    <span class="aaz-route-label">Shared by B and C</span>
+    <span class="aaz-route-title">Reviews and shorter rules</span>
+    <span class="aaz-route-result">Ask a second assistant to find mistakes, turn them into tests, and delete old rules.</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
+<li><a href="tracks/cli/A3-cli-production.en.md" class="aaz-route-link">
+    <span class="aaz-route-label">B5</span>
+    <span class="aaz-route-title">From request to merge</span>
+    <span class="aaz-route-result">Approve a plan, let GitHub test the change, then decide whether to merge.</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
 <li><a href="stages/03-tool-use-and-hello-agent.en.md" class="aaz-route-link">
     <span class="aaz-route-label">C1</span>
-    <span class="aaz-route-title">Tool Use &amp; Your First Agent Loop</span>
+    <span class="aaz-route-title">Tools and the loop</span>
     <span class="aaz-route-result">Check the city and units against a practice response of 26°C.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/06-memory-rag.en.md" class="aaz-route-link">
     <span class="aaz-route-label">C2</span>
-    <span class="aaz-route-title">Look up facts and remember preferences</span>
+    <span class="aaz-route-title">Look things up and remember preferences</span>
     <span class="aaz-route-result">Answer from a notice. Ask before saving preferences.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
@@ -268,26 +288,20 @@ Try the shared Stages 0–3 first, then pick a track to follow.
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/harness-and-loop.en.md" class="aaz-route-link">
-    <span class="aaz-route-label">Shared</span>
-    <span class="aaz-route-title">Boundaries, harness, and loop (shared by B and C)</span>
-    <span class="aaz-route-result">Decide what it should ask you first, add a check and set how many tries to allow before it stops.</span>
-    <span class="aaz-route-arrow" aria-hidden="true">→</span>
-  </a></li>
-<li><a href="tracks/cli/A3-cli-production.en.md" class="aaz-route-link">
-    <span class="aaz-route-label">B5</span>
-    <span class="aaz-route-title">Run the full flow</span>
-    <span class="aaz-route-result">Approve a plan, let GitHub test the change, then decide whether to merge.</span>
+    <span class="aaz-route-label">Shared by B and C</span>
+    <span class="aaz-route-title">Boundaries, harness, and loop</span>
+    <span class="aaz-route-result">After C3, set boundaries, checks and a stop, then ask a second assistant to find mistakes.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/07-multi-agent-production.en.md" class="aaz-route-link">
     <span class="aaz-route-label">C4</span>
-    <span class="aaz-route-title">Agent Production Engineering</span>
+    <span class="aaz-route-title">Go live</span>
     <span class="aaz-route-result">Test results, trace errors, ask for approval and resume.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/07.5-advanced-agentic-concepts.en.md" class="aaz-route-link">
     <span class="aaz-route-label">Optional</span>
-    <span class="aaz-route-title">Advanced design (shared by B and C)</span>
+    <span class="aaz-route-title">Advanced design (for B and C)</span>
     <span class="aaz-route-result">Compare errors, time and cost before and after a change.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>

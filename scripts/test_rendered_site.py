@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import re
 import sys
 from pathlib import Path
 from types import SimpleNamespace
@@ -129,6 +130,29 @@ def test_visible_literal_markdown_emphasis_fails_but_code_is_allowed(
     problems = audit.audit_site(site, base_path="/docs/", site_url=SITE_URL)
 
     assert sum("visible literal Markdown emphasis" in item for item in problems) == 1
+
+
+@pytest.mark.parametrize(
+    ("body", "count"),
+    (
+        ("<p>先做兩件事：\n1. 打開檔案\n2. 存檔</p>", 1),
+        ("<p><strong>接著讀</strong>\n- <a href=\"asset.txt\">教材</a></p>", 1),
+        ("<p>價目表\n| 項目 | 價格 |</p>", 1),
+        ("<p>先做兩件事：</p>\n<ol><li>打開檔案</li><li>存檔</li></ol>", 0),
+        ("<p>溫度是\n-5 度</p>", 0),
+        ("<pre><code>清單\n- 蛋\n- 番茄</code></pre>", 0),
+    ),
+)
+def test_list_stuck_to_the_paragraph_above_fails(
+    tmp_path: Path, body: str, count: int
+) -> None:
+    site = _good_site(tmp_path)
+    page = _page("zh-TW").replace("</body>", f"{body}</body>")
+    (site / "index.html").write_text(page, encoding="utf-8")
+
+    problems = audit.audit_site(site, base_path="/docs/", site_url=SITE_URL)
+
+    assert sum("add a blank line in the source" in item for item in problems) == count
 
 
 @pytest.mark.parametrize(
@@ -399,10 +423,12 @@ def test_diagram_caption_uses_rendered_fallback_locale(page_url: str, label: str
 @pytest.mark.parametrize(
     ("stem", "suffix", "title", "subtitle"),
     [
-        ("stages/07-multi-agent-production", "", "Stage 7 — Agent 上線工程：可測、可看", "可測、可看"),
-        ("stages/07.5-advanced-agentic-concepts", ".zh-Hans", "Stage 7.5 — 进阶选择：看证据", "看证据"),
-        ("stages/08-agent-interfaces", ".en", "Stage 8 — Agent Interfaces: Browser Use", "Browser Use"),
-        ("tracks/cli/A2-cli-workflow", ".en", "A2 — Reuse a rule", None),
+        ("stages/07-multi-agent-production", "", "C4 — Agent 上線工程：可測、可看", "可測、可看"),
+        ("stages/07.5-advanced-agentic-concepts", ".zh-Hans", "B、C 选修 — 进阶设计：多加一步", "多加一步"),
+        ("stages/08-agent-interfaces", ".en", "Optional chapter — Agent Interfaces: Browser Use", "Browser Use"),
+        ("stages/review-and-trim", ".en", "Shared by B and C — Your model got better", None),
+        ("stages/02-prompt-engineering", "", "Stage 2 — 提示詞設計", None),
+        ("tracks/cli/A2-cli-workflow", ".en", "B3 — Reuse a rule", None),
     ],
 )
 def test_chapter_heading_keeps_words_and_permalink(stem, suffix, title, subtitle):
@@ -423,7 +449,8 @@ def test_chapter_heading_keeps_words_and_permalink(stem, suffix, title, subtitle
     (
         ("stages/06-memory-rag", "memory"),
         ("stages/07.5-advanced-agentic-concepts", "reading"),
-        ("tracks/cli/A2-cli-workflow", "workflow"),
+        ("tracks/cli/A2-cli-workflow", "reading"),
+        ("stages/05-claude-code-ecosystem", "integrate"),
         ("branches/for-researcher", "researcher"),
         ("index", None),
         ("examples/stage-6/README", None),
@@ -442,43 +469,45 @@ def test_reader_title_icon_preserves_heading_and_fragment(stem, suffix, icon):
         assert rendered.startswith(f'<h1 id="example">{badge}')
 
 
+def test_every_title_icon_is_on_disk_and_matches_the_home_page_map():
+    home = (ROOT / "index.md").read_text(encoding="utf-8")
+    css = (ROOT / "docs/stylesheets/extra.css").read_text(encoding="utf-8")
+    for stem, icon in hooks._PAGE_TITLE_ICONS.items():
+        assert (ROOT / f"resources/ui/course/{icon}.webp").exists(), stem
+        assert f".aaz-glyph--{icon} {{" in css, stem
+        if stem.startswith(("stages/", "tracks/cli/")):
+            on_map = re.search(rf'<li><a href="{re.escape(stem)}\.md"[^>]*><span class="aaz-glyph aaz-glyph--([a-z-]+)"', home)
+            assert on_map is None or on_map[1] == icon, stem
+
+
+def test_track_tabs_are_short_and_keep_the_full_name_as_a_tooltip():
+    tab = '<a href="../x/" class="md-tabs__link">\n  {}\n</a>'
+    for full, short, rest in (
+        ("路線 B — 用 Coding agent 開發", "路線 B", "用 Coding agent 開發"),
+        ("路线 C — 自己建一套 Agentic Workflow", "路线 C", "自己建一套 Agentic Workflow"),
+        ("Track A — Use an AI agent directly", "Track A", "Use an AI agent directly"),
+    ):
+        assert hooks.shorten_track_tabs(tab.format(full)) == tab.format(short).replace(
+            'class="md-tabs__link"', f'class="md-tabs__link" title="{rest}"'
+        )
+    # Other tabs and the sidebar are left alone.
+    for other in (tab.format("B、C 共用"), '<span class="md-ellipsis">路線 B — 用 Coding agent 開發</span>'):
+        assert hooks.shorten_track_tabs(other) == other
+
+
 @pytest.mark.parametrize(
-    ("locale", "suffix", "definition", "exercise", "labels"),
-    [
-        ("zh-TW", "", "skillskillmd", "練習-2把重複流程做成-skill", ("認識 Skill", "動手做 Skill")),
-        ("zh-Hans", ".zh-Hans", "skillskillmd", "练习-2把重复流程做成-skill", ("认识 Skill", "动手做 Skill")),
-        ("en", ".en", "skill-skillmd", "exercise-2-turn-a-repeated-workflow-into-a-skill",
-         ("Learn about Skills", "Build a Skill")),
-    ],
+    ("locale", "name"),
+    [("zh-TW", None), ("en", "shopping-list.en.zip"), ("zh-Hans", "shopping-list.zh-Hans.zip")],
 )
-def test_stage_5_cover_reuses_heading_and_links_to_local_fragments(
-    locale, suffix, definition, exercise, labels
-):
-    stem = "stages/05-claude-code-ecosystem"
-    prefix = "" if locale == "zh-TW" else f"{locale}/"
-    page = SimpleNamespace(url=f"{prefix}{stem}/", file=SimpleNamespace(src_path=f"{stem}{suffix}.md"))
-    opening = (
-        '<h1 id="stage-5">Stage 5 — Claude Code ⭐⭐<a href="#stage-5">¶</a></h1>\n'
-        '<!-- freshness marker -->\n'
-    )
-    lead = "<p><strong>Claude Code</strong> uses files.</p>"
-    body = f'<h2>Goals</h2><h3 id="{definition}">Skill</h3><h3 id="{exercise}">Exercise</h3>'
-
-    rendered = hooks.on_page_content(opening + lead + body, page=page, config=None, files=None)
-
-    assert rendered.count("<h1 ") == 1
-    assert 'id="stage-5"' in rendered
-    assert 'class="aaz-stage-cover__number">Stage 5 <span class="aaz-stage-cover__rating">⭐⭐</span></span>' in rendered
-    assert rendered.count("⭐⭐") == 1
-    assert 'href="#stage-5">¶</a></h1>\n<!-- freshness marker -->\n' + lead in rendered
-    assert f'src="{"../" * (3 if prefix else 2)}resources/ui/brands/claude.svg" alt=""' in rendered
-    assert f'<a href="#{definition}">{labels[0]}</a>' in rendered
-    assert f'<a href="#{exercise}">{labels[1]}</a>' in rendered
-    assert rendered.endswith('</header>' + body)
-    without_exercise = hooks.on_page_content(
-        opening + lead + f'<h3 id="{definition}">Skill</h3>', page=page, config=None, files=None
-    )
-    assert 'class="aaz-stage-cover"' not in without_exercise
+def test_translated_practice_kits_keep_their_source_name_when_saved(locale, name):
+    # The multilingual build serves every translated kit as shopping-list.zip.
+    link = '<a href="../../../examples/shopping-list/shopping-list.zip">kit</a>'
+    other = '<a href="../examples/capstone/quotation-review/materials/en.zip">kit</a>'
+    saved = hooks.name_kit_downloads(link + other, locale=locale)
+    assert saved.endswith(other)
+    assert (f'.zip" download="{name}">' in saved) if name else saved == link + other
+    if name:
+        assert (ROOT / "examples/shopping-list" / name).is_file()
 
 
 @pytest.mark.parametrize(
@@ -524,6 +553,90 @@ def test_brand_assets_in_body_follow_nested_site_urls(path, url, asset, relative
     result = hooks.on_page_content(raw, page=page, config=None, files=None)
 
     assert f'src="{relative_prefix}resources/ui/brands/{asset}"' in result
+
+
+@pytest.mark.parametrize("code,expected", [
+    # A command wraps at its spaces, and each flag or file name stays whole.
+    ("git restore --staged a-b.txt",
+     'git restore <span class="aaz-code-word">--staged</span> <span class="aaz-code-word">a-b.txt</span>'),
+    ("&#39;--&#39;", '<span class="aaz-code-word">&#39;--&#39;</span>'),
+    # Plain words have nowhere to break. Long paths must still fit on a phone.
+    ("recipes", "recipes"),
+    ("@modelcontextprotocol/server-filesystem@2.5.0", "@modelcontextprotocol/server-filesystem@2.5.0"),
+])
+def test_short_inline_code_never_breaks_inside_a_word(code, expected):
+    assert hooks.keep_code_words_whole(f"<p><code>{code}</code></p>") == f"<p><code>{expected}</code></p>"
+    block = f"<pre><span></span><code>{code}</code></pre>"
+    assert hooks.keep_code_words_whole(block) == block
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("說出第 4 行的錯", "說出第\u00a04\u00a0行的錯"),
+    ("從 100 句話找出 5 句", "從 100\u00a0句話找出 5\u00a0句"),
+    ("約 1,000 行", "約 1,000\u00a0行"),
+    ("查核日 2026-12-22 UTC。", '查核日 <span class="aaz-date">2026-12-22 UTC</span>。'),
+    ("先看 ⭐⭐⭐⭐ 的", '先看 <span class="aaz-whole">⭐⭐⭐⭐</span> 的'),
+    # A station code, a version and an English unit keep their ordinary space.
+    ("A1 交代事情", "A1 交代事情"),
+    ("v2.5 版", "v2.5 版"),
+    ("about 4 lines", "about 4 lines"),
+])
+def test_a_number_stays_on_the_line_of_its_unit(text, expected):
+    assert hooks.keep_numbers_with_units(f"<p>{text}</p>") == f"<p>{expected}</p>"
+    # Commands and attributes must be copied exactly as written.
+    for untouched in (
+        f"<pre><code>{text}</code></pre>",
+        f"<code>{text}</code>",
+        f'<img alt="{text}">',
+        f'<img alt="A > B {text}">',
+        f"<!-- A > B {text} -->",
+        f"<svg><title>{text}</title><text>{text}</text></svg>",
+    ):
+        assert hooks.keep_numbers_with_units(untouched) == untouched
+
+
+@pytest.mark.parametrize("cell,kept", [
+    ('<th scope="col">推薦度</th>', True),
+    ('<th scope="col">什麼時候再用</th>', True),
+    ('<th scope="row">本機模型</th>', True),
+    ("<tr><td>研究人員</td>", True),
+    # Later cells, cells with markup and longer labels without a listed word wrap as usual.
+    ('<th scope="col">在這一頁會怎麼用</th>', False),
+    ('<th scope="row">查資料和記偏好</th>', False),
+    ("<tr><td><strong>研究</strong></td>", False),
+    ("<td>推薦度</td>", False),
+])
+def test_a_short_table_label_stays_on_one_line(cell, kept):
+    result = hooks.keep_short_labels_whole(cell)
+    assert (result != cell) is kept
+    assert re.sub(r'<span class="aaz-whole">|</span>', "", result) == cell
+
+
+def test_no_heading_line_starts_with_a_dash_or_a_slash():
+    tidy = hooks.keep_heading_marks_on_their_line
+    assert tidy('<h1 id="a — b">Cookbook — 15 個範例</h1>') == '<h1 id="a — b">Cookbook\u00a0— 15 個範例</h1>'
+    assert '<span class="aaz-whole">Approval／</span>Recovery' in tidy("<h3>Eval → Approval／Recovery</h3>")
+    assert tidy("<p>先看 — 再做</p>") == "<p>先看 — 再做</p>"
+    # A product name stays whole too.
+    assert tidy("<h3>問 Claude Code 的功能</h3>") == "<h3>問 Claude\u00a0Code 的功能</h3>"
+    # An icon or a command in front does not switch this off. Code stays as written.
+    assert tidy("<h1><span></span>直接用 AI Agent，把小事交給它</h1>") == (
+        "<h1><span></span>直接用 AI\u00a0Agent，把小事交給它</h1>"
+    )
+    assert tidy("<h3><code>a — b</code> — 說明</h3>") == "<h3><code>a — b</code>\u00a0— 說明</h3>"
+
+
+def test_a_longer_table_label_only_breaks_between_words():
+    def words(label):
+        html = hooks.keep_short_labels_whole(f'<th scope="rowgroup">{label}</th>')
+        return re.sub("<[^>]+>", "", re.sub(r'<span class="aaz-whole">(.*?)</span>', r"[\1]", html))
+
+    assert words("官方模型生態") == "[官方][模型][生態]"
+    assert words("知识工作空间") == "[知识][工作][空间]"
+    # The slash stays at the end of the line above.
+    assert words("為什麼推薦／備註") == "為什麼[推薦／]備註"
+    # A long English pair must not push the last column off the page.
+    assert "Framework/<wbr>Workflow" in hooks.keep_short_labels_whole("<th>Framework/Workflow</th>")
 
 
 @pytest.mark.parametrize("locale,suffix,prefix", [
@@ -592,7 +705,7 @@ def test_track_a_repeat_jumps_use_native_navigation(
 
 
 @pytest.mark.parametrize("prefix", ("", "en/", "zh-Hans/"))
-def test_tracks_b_and_c_pass_through_the_shared_page(prefix: str) -> None:
+def test_tracks_b_and_c_pass_through_the_shared_pages(prefix: str) -> None:
     def page(path):
         return SimpleNamespace(url=prefix + path + "/", title=path, is_link=False,
                                file=SimpleNamespace(src_uri=path + ".md"),
@@ -601,28 +714,32 @@ def test_tracks_b_and_c_pass_through_the_shared_page(prefix: str) -> None:
     b3, b4, b5 = (page(path) for path in (
         "tracks/cli/A2-cli-workflow", "stages/05-claude-code-ecosystem", "tracks/cli/A3-cli-production"))
     c3, c4 = page("stages/04-agent-frameworks"), page("stages/07-multi-agent-production")
-    shared, security, project = (page(path) for path in (
-        "stages/harness-and-loop", "resources/agent-security", "CAPSTONE"))
+    shared, second, security, project = (page(path) for path in (
+        "stages/harness-and-loop", "stages/review-and-trim", "resources/agent-security", "CAPSTONE"))
     track_b, track_c = SimpleNamespace(children=[b3, b4, b5]), SimpleNamespace(children=[c3, c4])
     for item in track_b.children:
         item.parent = track_b
     for item in track_c.children:
         item.parent = track_c
-    nav = SimpleNamespace(pages=[b3, b4, b5, c3, c4, shared, security, project])
+    nav = SimpleNamespace(pages=[b3, b4, b5, c3, c4, shared, second, security, project])
     for current, following in zip(nav.pages, nav.pages[1:]):
         current.next_page, following.previous_page = following, current
     for _ in range(2):
         hooks.on_nav(nav, config={}, files=[])
     assert b3.next_page is b4 and b4.previous_page is b3
     for before, after, track in ((b4, b5, track_b), (c3, c4, track_c)):
-        assert before.next_page is shared and after.previous_page is shared
+        assert before.next_page is shared and after.previous_page is second
         urls = [item.url for item in track.children]
-        assert urls[urls.index(before.url):] == [before.url, shared.url, after.url]
+        assert urls[urls.index(before.url):] == [before.url, shared.url, second.url, after.url]
     assert b5.next_page.url == project.url + "#track-a-project"
-    assert b5.next_page.title == {"": "結業專題", "en/": "Capstone", "zh-Hans/": "结业专题"}[prefix]
-    # The shared page has two possible next lessons. Its text links to both.
-    assert shared.previous_page is None and shared.next_page is None
-    assert len(nav.pages) == 8
+    assert c4.next_page.url == project.url + "#track-b-project"
+    assert b5.next_page.title == c4.next_page.title == {
+        "": "結業專題", "en/": "Capstone", "zh-Hans/": "结业专题"}[prefix]
+    # The two shared pages follow each other. The way in and the way out depend on the track,
+    # so the text links to both.
+    assert shared.next_page is second and second.previous_page is shared
+    assert shared.previous_page is None and second.next_page is None
+    assert len(nav.pages) == 9
 
 
 @pytest.mark.parametrize("prefix", ("", "en/", "zh-Hans/"))
@@ -632,24 +749,33 @@ def test_core_footers_keep_optional_lessons_in_the_sidebar(prefix: str) -> None:
         "stages/tools-and-skills", "branches/for-everyday-users", "tracks/cli/A1-cli-intro",
         "stages/03-tool-use-and-hello-agent", "stages/06-memory-rag", "resources/advanced-rag",
         "resources/agent-memory", "stages/04-agent-frameworks", "stages/07-multi-agent-production",
-        "stages/08-agent-interfaces", "branches/for-researcher", "CAPSTONE",
+        "stages/08-agent-interfaces", "stages/07.5-advanced-agentic-concepts",
+        "branches/for-researcher", "CAPSTONE",
     ]
-    pages = [SimpleNamespace(url=prefix + path + "/", file=SimpleNamespace(src_uri=path + ".md"))
+    paths.insert(0, "stages/00-foundations")
+    paths.insert(0, "ROADMAP")
+    pages = [SimpleNamespace(url=prefix + path + "/", file=SimpleNamespace(src_uri=path + ".md"),
+                             previous_page=None, next_page=None)
              for path in paths]
     for current, following in zip(pages, pages[1:]):
         current.next_page = following
         following.previous_page = current
     nav = SimpleNamespace(pages=pages.copy())
     hooks.on_nav(nav, config={}, files=[])
-    (one, training, two, skills, track_a, b1, c1, c2, rag, memory, c3, c4,
-     web, researcher, project) = pages
+    (_, zero, one, training, two, skills, track_a, b1, c1, c2, rag, memory, c3, c4,
+     web, advanced, researcher, project) = pages
     assert nav.pages == pages
+    # The course opens at Stage 0, so the roadmap in front of it is not a previous step.
+    assert zero.previous_page is None and zero.next_page is one
     assert one.next_page is two and two.previous_page is one
     assert two.next_page is skills and skills.next_page is track_a
     # Track A ends at the capstone, not at the first lesson of the coding track.
     assert track_a.next_page.url == project.url + "#track-a-project"
     assert b1.previous_page is skills and c1.previous_page is skills
     assert c1.next_page is c2 and c2.next_page is c3 and c3.previous_page is c2
-    assert c4.next_page is web and web.previous_page is c4 and web.next_page is project
+    # Every track ends at the capstone. Operating web pages stays an elective in the menu.
+    assert c4.next_page.url == project.url + "#track-b-project"
+    assert web.previous_page is c4 and web.next_page is project
+    assert advanced.next_page is None
     assert training.next_page is two and rag.next_page is memory and memory.next_page is c3
     assert researcher.next_page is project

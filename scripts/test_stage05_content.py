@@ -31,15 +31,15 @@ HOOK_PAGES = tuple(
 )
 
 SYSTEM_FLOW_IMAGES = {
-    PAGES[0]: ROOT / "resources/diagrams/claude-code-system-flow.png",
-    PAGES[1]: ROOT / "resources/diagrams/claude-code-system-flow.en.png",
-    PAGES[2]: ROOT / "resources/diagrams/claude-code-system-flow.zh-Hans.png",
+    PAGES[0]: ROOT / "resources/diagrams/coding-agent-parts.png",
+    PAGES[1]: ROOT / "resources/diagrams/coding-agent-parts.en.png",
+    PAGES[2]: ROOT / "resources/diagrams/coding-agent-parts.zh-Hans.png",
 }
 
 SYSTEM_FLOW_HEADINGS = {
-    PAGES[0]: "### 先看 5.1–5.7 怎麼接在一起",
-    PAGES[1]: "### See how 5.1–5.7 fit together",
-    PAGES[2]: "### 先看 5.1–5.7 怎么接在一起",
+    PAGES[0]: "### 先看 5.1–5.8 怎麼接在一起",
+    PAGES[1]: "### See how 5.1–5.8 fit together",
+    PAGES[2]: "### 先看 5.1–5.8 怎么接在一起",
 }
 
 REQUIRED_READING_HEADINGS = {
@@ -242,7 +242,10 @@ def test_system_flow_contract_keeps_plugin_separate_from_worktree() -> None:
     testing_plan = TESTING_CONTRACT.read_text(encoding="utf-8")
 
     assert "**Plugin 不連到 Worktree**" in prompt_record
-    assert "Plugin 點線不接觸 Worktree" in prompt_record
+    pictures = json.loads((ROOT / "scripts/lesson-diagrams.json").read_text(encoding="utf-8"))
+    for words in pictures["coding-agent-parts"].values():
+        plugin = next(note for row in words["rows"] for name, note in row[1:] if name == "Plugin")
+        assert "Skill" in plugin and "Hook" in plugin and "Worktree" not in plugin
     assert "**Plugin 不連到 Worktree**" in design
     assert "Plugin packaging into a connection with Worktree" in testing_plan
 

@@ -1,4 +1,4 @@
-"""Stage 7 練習 4：SDK 進階 — Path B（Anthropic streaming + prompt caching）。
+"""C4 選修 B：SDK 進階 — Path B（Anthropic streaming + prompt caching）。
 
 這份小程式示範兩個 SDK 功能：
 1. **Streaming**：答案還在生成時，先顯示已到達的文字。

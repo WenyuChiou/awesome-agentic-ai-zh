@@ -1,4 +1,4 @@
-"""Stage 7 練習 4 — Anthropic streaming + cached_query mock."""
+"""C4 選修 B — Anthropic streaming + cached_query mock."""
 
 from __future__ import annotations
 
@@ -95,4 +95,4 @@ if __name__ == "__main__":
     test_cached_query_passes_cache_control()
     test_cache_demo_is_deliberately_long()
     test_cached_query_rejects_empty_text()
-    print("\n🎉 通過 — streaming + caching API contract 正確")
+    print("\n🎉 all pass — streaming + caching API contract 正確")

@@ -18,10 +18,10 @@
 
 ## 先跑不花模型費的測試
 
-在這個資料夾開 PowerShell，直接複製：
+在這個資料夾開終端機，直接複製。Windows、macOS、Linux 都一樣：
 
 ```powershell
-py -3.11 test.py
+uv run --python 3.11 python test.py
 ```
 
 看到 `8/8 passed`，代表暫停、拒絕、核准、重開續跑、ledger 對帳、損壞狀態與「最多執行一次」都有離線測試。
@@ -31,7 +31,7 @@ py -3.11 test.py
 第一步只建立 checkpoint，**不執行假動作**：
 
 ```powershell
-py -3.11 starter.py start --action "publish draft" --key demo-001
+uv run --python 3.11 python starter.py start --action "publish draft" --key demo-001
 ```
 
 你會看到 `status` 是 `waiting_for_approval`。現在關掉終端機也沒關係；狀態在 `.cache/safe-execution-state.json`。
@@ -39,15 +39,22 @@ py -3.11 starter.py start --action "publish draft" --key demo-001
 第二步由人決定。核准：
 
 ```powershell
-py -3.11 starter.py resume --decision approve
+uv run --python 3.11 python starter.py resume --decision approve
 ```
 
 再次執行同一行，ledger 仍只有一筆 `demo-001`。這就是最小的 idempotency 證據。
 
-要練拒絕，先刪除這個練習自己建立的兩個 `.cache/safe-execution-*.json`，再用新 key start，最後執行：
+要練拒絕，先刪掉上一輪的進度檔。ledger 留著，才看得出有沒有多一筆。
 
 ```powershell
-py -3.11 starter.py resume --decision reject
+Remove-Item .cache\safe-execution-state.json
+```
+
+macOS／Linux 用 `rm .cache/safe-execution-state.json`。再換一個新的 key，最後拒絕：
+
+```powershell
+uv run --python 3.11 python starter.py start --action "publish draft" --key demo-002
+uv run --python 3.11 python starter.py resume --decision reject
 ```
 
 ## 看懂兩份檔案
@@ -61,7 +68,10 @@ py -3.11 starter.py resume --decision reject
 
 ## 只改一件事
 
-把 `publish draft` 改成 `send reviewed summary`，並換一個新的 key。先 reject，再確認 ledger 沒增加；重新 start 後 approve，再確認只增加一筆。
+把 `publish draft` 改成 `send reviewed summary`，做兩輪。每一輪都先刪掉進度檔，再換新的 key。
+
+1. 用 `demo-003` start，再 reject。打開 `.cache/safe-execution-ledger.json`，應該沒有 `demo-003`。
+2. 用 `demo-004` start，再 approve。這次只多一筆 `demo-004`。
 
 ## 成功檢查
 

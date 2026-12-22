@@ -16,10 +16,10 @@
 
 ## 先跑不花模型費的測試
 
-在這個資料夾開 PowerShell，直接複製：
+在這個資料夾開 PowerShell，直接複製。macOS／Linux 用[另一組指令](#macos-linux)。
 
 ```powershell
-py -3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe test.py
 .\.venv\Scripts\python.exe test_anthropic.py
@@ -30,14 +30,10 @@ py -3.11 -m venv .venv
 <details markdown="1">
 <summary>Path A：用 Ollama 看 Streaming</summary>
 
+先打開 Ollama。需要手動啟動時，**另開一個終端機**執行 `ollama serve`，讓那個視窗保持開著，再回到原來的視窗。
+
 ```powershell
 ollama pull qwen3.5:4b
-ollama serve
-```
-
-另開 PowerShell：
-
-```powershell
 .\.venv\Scripts\python.exe starter.py
 ```
 
@@ -50,11 +46,10 @@ Ollama 不收模型 API 費，但硬體、電力與時間仍有成本。記下�
 
 ```powershell
 $env:ANTHROPIC_API_KEY = "貼上你的金鑰"
-$env:MODEL = "claude-haiku-4-5-20251001"
 .\.venv\Scripts\python.exe starter_anthropic.py
 ```
 
-Haiku 4.5 的一般 input/output 單價是 `$1 / 1M` 與 `$5 / 1M` tokens。5 分鐘 cache write 為一般 input 的 1.25 倍，cache read 為 0.1 倍：
+程式預設用 `claude-haiku-4-5-20251001`。Haiku 4.5 的一般 input/output 單價是 `$1 / 1M` 與 `$5 / 1M` tokens。5 分鐘 cache write 為一般 input 的 1.25 倍，cache read 為 0.1 倍：
 
 ```text
 估算費用 =
@@ -65,6 +60,30 @@ Haiku 4.5 的一般 input/output 單價是 `$1 / 1M` 與 `$5 / 1M` tokens。5 �
 ```
 
 先在供應商 Console 設 `$1` spend limit。實際是否建立或讀到 cache，以 usage 欄位為準，不以「第二次呼叫」猜測。
+
+</details>
+
+<a id="macos-linux"></a>
+<details markdown="1">
+<summary>macOS／Linux 指令</summary>
+
+先跑測試，再用 Ollama 試一次。這條路不花模型費。
+
+```bash
+uv venv --python 3.11 --seed .venv
+./.venv/bin/python -m pip install -r requirements.txt
+./.venv/bin/python test.py
+./.venv/bin/python test_anthropic.py
+ollama pull qwen3.5:4b
+./.venv/bin/python starter.py
+```
+
+想比較 Claude，再執行這兩行，會依用量計費。
+
+```bash
+export ANTHROPIC_API_KEY="貼上你的金鑰"
+./.venv/bin/python starter_anthropic.py
+```
 
 </details>
 

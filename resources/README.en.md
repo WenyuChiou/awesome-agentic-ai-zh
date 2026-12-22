@@ -41,7 +41,7 @@ You’ll find many of the examples on GitHub. [Get started with GitHub](../resou
 <table align="center">
 <thead><tr><th scope="col">Topic</th><th scope="col">Guide</th><th scope="col">What you can learn</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Basics</th><td align="left"><a href="study-plan.en.md">Study plan</a></td><td align="left">Ask an assistant to teach you one step at a time with a tomato and egg recipe.</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Basics</th><td align="left"><a href="study-plan.en.md">Practice with AI</a></td><td align="left">Ask an assistant to teach you one step at a time with a tomato and egg recipe.</td></tr>
 <tr><td align="left"><a href="glossary.en.md">Glossary</a></td><td align="left">Look up a term and follow the link back to an example.</td></tr>
 <tr><td align="left"><a href="courses.en.md">Courses</a></td><td align="left">Compare prerequisites, fees and certificates.</td></tr>
 <tr><td align="left"><a href="setup-guide.en.md">Setup</a></td><td align="left">Choose a browser or desktop app, or set up your development tools.</td></tr>

@@ -4,7 +4,7 @@
 
 [← 回主路線](../README.md)
 
-<!-- freshness: canonical=branches/for-teacher.md; verified_on=2026-08-29; scope=education-guidance,student-data,assessment,tool-availability,project-status; max_age_days=90 -->
+<!-- freshness: canonical=branches/for-teacher.md; verified_on=2026-12-22; scope=education-guidance,student-data,assessment,tool-availability,project-status; max_age_days=90 -->
 
 <a id="使用情境"></a>
 ## 📌 這條路幫你做什麼
@@ -61,7 +61,7 @@
 4. **每次都要 Human Review**：核對事實、引用、偏見、年齡適切性、無障礙需求與課程目標。
 5. **把使用規則說清楚**：讓學生知道什麼可以用、如何揭露，以及哪些學習證據必須自己完成。
 
-![教師把關 AI 教材的五步循環](../resources/diagrams/teacher-ai-review-loop.png)
+![五步循環。老師寫清楚學習目標，AI 只做草稿，老師檢查隱私、事實和偏見。學生在課堂上試用後，老師看反應，再修改教材。](../resources/diagrams/teacher-ai-review-loop.png)
 
 <a id="first-exercise"></a>
 ## 🛠 第一個練習：做一份可檢查的課堂活動草稿
@@ -121,7 +121,7 @@
 <a id="prompt-素材庫"></a>
 ## ⭐ 精選 Projects 與學習資源
 
-<small>指引、服務可用性、repository 狀態與授權於 2026-08-29 UTC 依官方頁面與 GitHub API 查核。推薦度是本學習地圖的編輯評分，不是 GitHub stars 或效能排名。</small>
+<small>指引、服務可用性、專案狀態與授權，2026-12-22 UTC 依官方資料和專案在 GitHub 上的檔案查核。推薦度是本學習地圖的編輯評分，不是 GitHub stars 或效能排名。</small>
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="資源表（分類、用途與限制）">
 <table align="center">
@@ -143,7 +143,7 @@
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">模板與進階流程</th><td><div data-field="entry"><strong><a href="https://github.com/anthropics/skills">skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">參考文件、投影片與 spreadsheet Skills</div></td><td><div data-field="status">活躍；各資料夾授權</div><div data-field="limits">不是整個 repository 一張授權；重用前逐資料夾讀授權</div></td></tr>
-<tr><td><div data-field="entry"><strong><a href="https://github.com/obra/superpowers">superpowers</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">參考 planning、寫作與 review 工作流</div></td><td><div data-field="status">活躍；MIT</div><div data-field="limits">通用 workflow 仍要加校方政策與人工 gate</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://github.com/obra/superpowers">superpowers</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">參考 planning、寫作與 review 工作流</div></td><td><div data-field="status">活躍；MIT</div><div data-field="limits">流程是通用的，要再加上校方政策和人工核准關卡</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://github.com/f/prompts.chat">prompts.chat</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="use">比較不同 prompt 寫法</div></td><td><div data-field="status">活躍；MIT／CC0 雙軌</div><div data-field="limits">社群內容品質不一；先挑選、核對，再拿進課堂</div></td></tr>
 </tbody>
 </table>
@@ -172,7 +172,7 @@
 
 - 只做一次備課：停在網頁工具即可。
 - 需要用自己的來源：先確認學校帳號的檔案、分享、保存與訓練條款，再使用來源型 notebook。
-- 每週重跑相同流程：先用[A4 串成流程](./for-everyday-users.md#build-a-workflow)練習，再和校方資訊人員確認帳號、權限和資料範圍。
+- 每週重跑相同流程：先用 [A3 做成 Skill](./for-everyday-users.md#make-a-skill) 和 [A4 串成流程](./for-everyday-users.md#build-a-workflow) 練習，再和校方資訊人員確認帳號、權限和資料範圍。
 - 價格與方案會變；本頁不保存固定費用或「幾分鐘一定完成」的承諾。
 
 </details>
@@ -182,8 +182,6 @@
 <a id="其他應用場景"></a>
 <details markdown="1">
 <summary>🧪 展開：三類教學使用情境</summary>
-
-![教師與 AI agent 使用情境總覽](../resources/diagrams/teacher-ai-use-cases-overview.png)
 
 ### 備課與教材
 

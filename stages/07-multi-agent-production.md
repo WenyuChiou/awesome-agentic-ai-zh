@@ -4,7 +4,7 @@
 
 <a id="stage-7--agent-上線工程可測可看可停可恢復"></a>
 
-> [← B、C 共用](harness-and-loop.md) · **路線 C · 自己建一套流程** · 下一站：[結業專題](../CAPSTONE.md#track-b-project)
+> [← B、C 共用](review-and-trim.md) · **路線 C · 自己建一套 Agentic Workflow** · 下一站：[結業專題](../CAPSTONE.md#track-b-project)
 
 <!-- freshness: canonical=stages/07-multi-agent-production.md; verified_on=2026-12-16; scope=evals,observability,human-approval,persistence,recovery,orchestration,resources; max_age_days=90 -->
 
@@ -12,7 +12,7 @@
 
 ## 🎯 這一關在做什麼（先定位）
 
-想把摘要寄給同事呢？助手查了三個來源，等你核准才寄。程式突然中斷，重跑會寄兩次嗎？
+接著換一個例子：**研究助理**。它查三個來源，寫成摘要，等你核准才寄給同事。程式突然中斷，重跑會寄兩次嗎？
 
 核對來源、核准和寄送紀錄，讓助手可測、可看、可停、可恢復。這稱為 **Agent Production Engineering（Agent 上線工程）**。
 
@@ -23,8 +23,9 @@
 <details markdown="1">
 <summary>⏱ 展開：時間、環境、費用與安全提醒</summary>
 
-- 建議分成數次短練習，不必一次做完。
-- 需要 Python 和 Git。練習 4 想試容器部署，再安裝 Docker。
+- 建議分 4–6 次做，每次 1–2 小時。
+- 需要 `uv`（[怎麼裝](../resources/setup-guide.md#install-python)）。練習 4 想試容器部署，再安裝 Docker。
+- 只跑離線測試不用下載模型。想用 Ollama 實跑，這一站改用 `qwen3.5:4b`，要再下載約 4 GB。
 - 每個練習都先跑不需 API 金鑰的測試。要呼叫付費模型時，先設小額預算。
 - 做事紀錄可能包含提示、工具輸入與模型回答。不要把密碼、個資或客戶資料直接送進追蹤平台。
 - 多一個 Agent 通常就多一份模型呼叫、延遲與除錯工作。不要假設多 Agent 一定比較快或比較準。
@@ -57,9 +58,9 @@
 
 <div class="reader-core-terms">
 <table align="center">
-<thead><tr><th scope="col">先解決什麼</th><th scope="col">核心詞</th><th scope="col">白話解釋</th><th scope="col">本章用途／技術界線</th></tr></thead>
+<thead><tr><th scope="col">先解決什麼</th><th scope="col">核心詞</th><th scope="col">白話解釋</th><th scope="col">這一章怎麼用</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">先讓任務跑得動</th><td><strong>Agent Harness（Agent 執行架構）</strong></td><td>AI 幫手工作的房間</td><td>放入模型、工具、權限、狀態、錯誤處理與紀錄的執行環境；本章用它安全地查資料與準備摘要</td></tr>
+<tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">先讓任務跑得動</th><td><strong>Agent Harness（執行架構）</strong></td><td>模型是廚師，這是整間廚房</td><td>把工具、權限、狀態、錯誤處理與紀錄接到模型外面；本章用它安全地查資料與準備摘要</td></tr>
 <tr><td><strong>Agent Loop（Agent 迴圈）</strong></td><td>做一步、看結果，再決定下一步</td><td>模型在一次任務裡反覆選動作、讀取工具結果，直到完成、超出限制或需要問人</td></tr>
 <tr><td><strong>Workflow Graph（工作流程圖）</strong></td><td>有岔路的路線圖</td><td>用步驟、連線、條件與狀態排出不同情況該走的路；本章用它安排查資料、檢查與送出前核准</td></tr>
 <tr><td><strong>Orchestration（編排）</strong></td><td>安排誰先做、誰後做</td><td>控制步驟、資料流、角色、重試與停止條件</td></tr>
@@ -92,7 +93,7 @@
 
 做完 [C1](03-tool-use-and-hello-agent.md)、[C2](06-memory-rag.md)、[C3](04-agent-frameworks.md) 和 [B、C 共用](harness-and-loop.md)。
 
-先做四個核心練習。
+先做四個核心練習。想先動手，直接跳到[核心練習 1](#核心練習-1eval)，看到不懂的詞再回來查。
 
 ## 📚 必修閱讀
 
@@ -138,7 +139,7 @@
 
 摘要整理好了，能寄了嗎？沿著箭頭走到「請人核准」。同意才送出，否則就停。圖下方的 **Grader** 要核對三個來源（**Outcome**），也要查寄信前有沒有拿到核准（**Trajectory**）。
 
-![Agent Harness 是工作環境，Agent Loop 是反覆做與看的節奏，Workflow Graph 是帶分支的路線，Eval 用 Grader 檢查 Outcome 與 Trajectory。同意才送出，拒絕或沒回覆就停。](../resources/diagrams/agent-production-relationship.png)
+![虛線框是 Agent Harness，助手在核准前只能讀資料。少一個來源就回頭再查，這是 Agent Loop。請人核准後，Workflow Graph 分成兩路，同意才送出，拒絕或沒回覆就停。最下排的 Grader 檢查結果（Outcome）與過程（Trajectory）。](../resources/diagrams/agent-production-relationship.png)
 
 Eval 可以讓 Loop 重試、讓 Graph 換路，或要求 Harness 停止。把 Harness 和 Eval 放在一起，仍不會自動產生「何時重複、何時停止」的 Loop。
 
@@ -199,9 +200,7 @@ Eval 可以讓 Loop 重試、讓 Graph 換路，或要求 Harness 停止。把 H
 
 IBM 用 `Goal → Action → Observation → Adjustment` 說明較外層的 **Loop Engineering**。重點不是讓 Agent 永遠自己跑，而是每一輪都能回答：**目標還成立嗎？證據夠了嗎？要繼續、停止，還是交給人？**
 
-因此，Loop Engineering **不是 Harness 的下一代產品，也不會自動淘汰 Harness**。在 Anthropic 的用語裡，Harness 本身就包含呼叫模型與路由工具的 loop；IBM 的 Loop Engineering 則把目標、檢查、工具、hooks、context、subagent 與持久狀態放進更大的反覆工作設計。不同文件切邊界的方法不同，所以請記責任，不要硬背一張唯一的層級圖。來源：[IBM — Loop Engineering](https://www.ibm.com/think/topics/loop-engineering)、[Anthropic — Managed Agents](https://www.anthropic.com/engineering/managed-agents)。
-
-模型變強時，某個補丁可能可以刪掉。例如 Anthropic 在較新模型上移除了先前使用的 context reset。這只表示**這個補丁經同一組 Eval 證明不再需要**，權限、安全、log 和 recovery 還是要留。來源：[Anthropic — Harness design for long-running applications](https://www.anthropic.com/engineering/harness-design-long-running-apps)。如何逐項保留、簡化或移除，放在 [進階設計的 Model–Harness Fit](07.5-advanced-agentic-concepts.md)。
+模型變強時，某個補丁可能可以刪掉。例如 Anthropic 在較新模型上移除了先前使用的 context reset。這只表示**這個補丁經同一組 Eval 證明不再需要**，權限、安全、log 和 recovery 還是要留。來源：[Anthropic — Harness design for long-running applications](https://www.anthropic.com/research/harness-design-long-running-apps)。如何逐項保留、簡化或移除，放在 [進階設計的 Model–Harness Fit](07.5-advanced-agentic-concepts.md)。
 
 <a id="-graph-engineering--把步驟loop-與核准排成完整路線"></a>
 ## 🗺 Workflow Graph：遇到岔路時知道往哪走
@@ -232,6 +231,8 @@ Agent Loop 負責「要不要再做一次」。Workflow Graph 負責「接下來
 
 **工程名稱的用法**
 
+Loop Engineering **不是 Harness 的下一代產品，也不會自動淘汰 Harness**。Anthropic 說的 Harness，本身就包含呼叫模型與路由工具的 loop。IBM 的 Loop Engineering 範圍更大，連目標、檢查、subagent 與持久狀態都算進去。各家劃分的界線不同，記住每一層負責什麼就好。來源：[IBM — Loop Engineering](https://www.ibm.com/think/topics/loop-engineering)、[Anthropic — Managed Agents](https://www.anthropic.com/engineering/managed-agents)。
+
 - [IBM — Loop Engineering](https://www.ibm.com/think/topics/loop-engineering)
 - [Anthropic — Agent harness 與 eval](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
 - [Microsoft Agent Framework — graph-based workflows](https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/builder-and-execution)
@@ -241,7 +242,7 @@ Agent Loop 負責「要不要再做一次」。Workflow Graph 負責「接下來
 <a id="-九個-eval-基礎積木先學會怎麼出考卷"></a>
 ## 🧪 Eval：先說要什麼，再決定怎麼評
 
-Eval 不是一個分數，也不是等系統做完才補的報表。它先寫清楚「怎樣才算成功」，再用同一套方法檢查不同版本。
+Eval 不是一個分數，也不是最後才補的報表。先寫清楚「怎樣才算成功」，再用同一套方法檢查不同版本。
 
 先看 **Outcome（結果）**。打開摘要，核對是否用了三個合格來源、引用連結能否開啟，以及送出前是否經過人工核准。
 
@@ -261,9 +262,9 @@ Eval 不是一個分數，也不是等系統做完才補的報表。它先寫清
 
 </div>
 
-![完整 Eval Case 包含 Input、Initial State、Success Criteria、Forbidden Actions、Optional Reference Answer、Grader 與 Case Metadata。Input 只是其中一格](../resources/diagrams/eval-case-anatomy.png)
+![一題完整的 Eval Case 有七格，分成三排。出題要寫輸入和初始狀態，怎樣算對要寫成功條件、禁止行為和選用的參考答案，怎麼評要寫評分方法和案例資訊。最下排把一題變成很多題，再由人檢查。](../resources/diagrams/eval-case-anatomy.png)
 
-試著對照上排的「成功條件」和「禁止行為」。摘要附齊了三個來源，卻擅自送出，這一題仍然不合格。下排把多個完整案例組成 **Eval Suite（評測組）**。記下版本，才能確認兩次用的是同一組題目。
+看中間「怎樣算對」那一排。摘要附齊了三個來源，卻擅自送出，這一題仍然不合格。最下面一排把很多題組成 **Eval Suite（評測組）**。記下版本，才能確認兩次用的是同一組題目。
 
 經人檢查、可重複使用的完整案例集合，本專案稱為 **Reviewed Eval Set（已審查評測集）**。外部資料有時寫 **Golden Set** 或 **Reference Set**，但這些名稱沒有跨供應商一致定義。看到它們時，要回到來源確認它是在說題目、答案、標準，還是整套資料。
 
@@ -283,11 +284,13 @@ Eval 不是一個分數，也不是等系統做完才補的報表。它先寫清
 
 </div>
 
-Anthropic 的 [Agent Eval 指南](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)把 task、trial、grader、trajectory 與 outcome 分開；OpenAI 的 [Graders API](https://platform.openai.com/docs/api-reference/graders?api-mode=chat)列出多種 grader。工具可以不同，但每份報告都應留下 dataset version、split、case ID、trial 次數、grader、Outcome、Trajectory 與 baseline。
+Anthropic 的 [Agent Eval 指南](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)把 task、trial、grader、trajectory 與 outcome 分開；OpenAI 的 [Graders API](https://platform.openai.com/docs/api-reference/graders?api-mode=chat) 列出多種 grader。工具可以不同，但每份報告都應留下 dataset version、split、case ID、trial 次數、grader、Outcome、Trajectory 與 baseline。
 
 負責載入 cases、重跑 Agent、呼叫 grader 並保存結果的系統，是前面定義過的 Evaluation Harness。它可以呼叫 Agent Harness，但兩者的責任不同：一個讓工作安全執行，一個讓測試可以重複比較。
 
 ## 🔎 Observability：出錯時看得見是哪一步
+
+考題都過了，上線就不會變差嗎？[LangChain 2026 年底的調查](https://www.langchain.com/state-of-agent-engineering)裡，87% 會用考題測 Agent，只有 12% 很有把握能很快發現上線後變差。
 
 助手花了很久才交出摘要，時間都花在哪裡？可觀測性（Observability）讓你透過追蹤紀錄（trace）、日誌（log）和指標（metrics）找出原因。記錄時要遮蔽密碼、個資和客戶資料。
 
@@ -321,79 +324,67 @@ Anthropic 的 [Agent Eval 指南](https://www.anthropic.com/engineering/demystif
 
 案例先從真實失敗建立：每遇到一次錯誤，就留下去識別化的輸入、預期 Outcome、禁止動作與重現步驟。正式資料不能直接複製進公開 repo；必要時改成結構相同的假資料。
 
-## 🧭 OpenRouter、Pi、OpenCode、Orca、QM 到底差在哪？
-
-<div align="center" markdown="1">
-
-| 名稱 | 它是什麼 | 一句話記法 |
-|:---|:---|:---|
-| [OpenRouter](https://openrouter.ai/docs/quickstart) | 模型 API 入口／Router | 幫程式連到不同模型，本身不是幫你改程式的 Agent |
-| [Pi](https://github.com/earendil-works/pi) | Agent toolkit 與 coding-agent CLI | 會呼叫模型和工具，把任務做完 |
-| [OpenCode](https://github.com/anomalyco/opencode) | 開源 coding agent | 在程式碼專案裡讀、改、測 |
-| [Orca](https://github.com/stablyai/orca) | 多 Agent 開發環境 | 讓多個 coding agent 在隔離 worktree 平行工作與比較 |
-| [QM](https://github.com/yc-software/qm) | 團隊用的多 Agent harness | 管理多人、workspace、權限、排程與協作 |
-
-</div>
-
-> **模型入口 → Agent runtime → 多 Agent 協作平台**各有用途，也能互相搭配。
-
 ## 🛠 動手練習
 
-在有 `examples` 的資料夾打開終端機，依序跑四段指令。Windows 用 Git Bash。測試免 API 金鑰。第 2、4 題會建立 `.venv`。
+在看得到 `README.md` 和 `examples` 的資料夾打開終端機，依序貼上四段指令。Windows、macOS、Linux 都一樣，最後一行會回到原處。
+
+測試用模擬資料，不用 API 金鑰。套件由 `uv` 準備，不會動到 C1 的 `.venv`。
 
 ### 核心練習 1：Eval
 
-**成果：** 比較新舊分數，找出退步的題目。
+**成果：** 用固定考題檢查助手，找出退步的題目。
+
+先打開 `examples/stage-7/02-eval/eval_cases.json`。前兩題就是 C2 留下的星光館開館時間和票價。看看票價那一題：答「公告沒寫」才給分，自己編一個價錢就不給。
 
 ```bash
-[ -d ../../../examples ] && cd ../../..
 cd examples/stage-7/02-eval
-python test.py
+uv run --python 3.11 python test.py
+cd ../../..
 ```
 
-在 `test.py` 搜尋 `def test_baseline_reports`。看兩組 `case_pass_rates`，哪題從舊版（`baseline`）的 1 掉到新版（`report`）的 0？
+看到 `🎉 15/15 passed` 就過關。再到 `test.py` 搜尋 `def test_baseline_reports`。看兩組 `case_pass_rates`，哪題從舊版（`baseline`）的 1 掉到新版（`report`）的 0？
 
 ### 核心練習 2：Observability
 
-**成果：** 打開 `test.py`，找 `req_1`。這一步花了多久？輸入、輸出各用了多少 token？再找 `ValueError` 看錯誤紀錄。
+**成果：** 從紀錄看出每一步花了多久、錯在哪裡。看到 `🎉 all pass` 就過關。
+
+打開 `test.py`，找 `req_1`。這一步花了多久？輸入、輸出各用了多少 token？再找 `ValueError` 看錯誤紀錄。
 
 ```bash
-[ -d ../../../examples ] && cd ../../..
 cd examples/stage-7/03-observability
-python -m venv .venv
-py=.venv/bin/python
-[ -f .venv/Scripts/python.exe ] && py=.venv/Scripts/python.exe
-"$py" -m pip install -r requirements.txt && "$py" test.py
+uv run --python 3.11 --with-requirements requirements.txt python test.py
+cd ../../..
 ```
 
 ### 核心練習 3：Approval、Checkpoint 與 Recovery
 
-**成果：** 模擬發布草稿。拒絕就不發布。核准後，即使中斷再繼續，也只發布一次。`8/8 passed` 代表八項檢查都通過。 [安全入門](../resources/agent-security.md)
+**成果：** 模擬把草稿送出去，程式裡把這一步叫「發布」。拒絕就不發布。核准後，即使中斷再繼續，也只發布一次。
+
+看到 `🎉 8/8 passed` 就過關。想親手核准一次，照[這份說明](../examples/stage-7/06-safe-execution/README.md)做。怎麼擋危險動作，看[安全入門](../resources/agent-security.md)。
 
 ```bash
-[ -d ../../../examples ] && cd ../../..
 cd examples/stage-7/06-safe-execution
-python test.py
+uv run --python 3.11 python test.py
+cd ../../..
 ```
 
 ### 核心練習 4：Deploy
 
-**成果：** 測試 `/health` 和 `/chat`。在 `test.py` 找 `503`，看上游服務中斷時的回應。
+**成果：** 測試 `/health` 和 `/chat` 兩個入口。看到 `🎉 all pass` 就過關。
+
+在 `test.py` 找 `503`，看模型服務中斷時，程式怎麼回應。
 
 ```bash
-[ -d ../../../examples ] && cd ../../..
 cd examples/stage-7/05-deploy
-python -m venv .venv
-py=.venv/bin/python
-[ -f .venv/Scripts/python.exe ] && py=.venv/Scripts/python.exe
-"$py" -m pip install -r requirements.txt && "$py" test.py
+uv run --python 3.11 --with-requirements requirements.txt python test.py
+cd ../../..
 ```
 
 <details markdown="1">
 <summary>🛠 展開：練習順序、付費路徑與觀察重點</summary>
 
 1. 先照上面四段指令做。測試用的是模擬資料，不用 API 金鑰。
-2. Eval、Observability 與 Deploy 測試通過後，才依 README 選本機 Ollama 或 Anthropic 路徑；Safe Execution 全程使用假動作，不需要模型。
+2. [Eval](../examples/stage-7/02-eval/README.md)、[Observability](../examples/stage-7/03-observability/README.md) 與 [Deploy](../examples/stage-7/05-deploy/README.md) 測試通過後，才照各自的說明選本機 Ollama 或 Anthropic 路徑；[Safe Execution](../examples/stage-7/06-safe-execution/README.md) 全程使用假動作，不需要模型。
 3. 只改一件事：評分規則、trace 欄位、核准結果、checkpoint 損壞情境或 API 錯誤處理。
 4. 再跑測試，寫下「改了什麼、哪個結果變了、是否超過預算」。
 5. 核心練習 4 的 Docker 是加分項；先用 FastAPI 測試確認行為，再啟動服務。
@@ -421,10 +412,10 @@ py=.venv/bin/python
 
 ```bash
 cd examples/stage-7/01-multi-agent-debate
-python test.py
-
+uv run --python 3.11 --with-requirements requirements.txt python test.py
 cd ../04-sdk-advanced
-python test.py
+uv run --python 3.11 --with-requirements requirements.txt python test.py
+cd ../../..
 ```
 
 </details>
@@ -478,11 +469,27 @@ python test.py
 
 </details>
 
+## 🧭 OpenRouter、Pi、OpenCode、Orca、QM 到底差在哪？
+
+<div align="center" markdown="1">
+
+| 名稱 | 它是什麼 | 一句話記法 |
+|:---|:---|:---|
+| [OpenRouter](https://openrouter.ai/docs/quickstart) | 模型 API 入口／Router | 幫程式連到不同模型，本身不是幫你改程式的 Agent |
+| [Pi](https://github.com/earendil-works/pi) | Agent toolkit 與 coding-agent CLI | 會呼叫模型和工具，把任務做完 |
+| [OpenCode](https://github.com/anomalyco/opencode) | 開源 coding agent | 在程式碼專案裡讀、改、測 |
+| [Orca](https://github.com/stablyai/orca) | 多 Agent 開發環境 | 讓多個 coding agent 在隔離 worktree 平行工作與比較 |
+| [QM](https://github.com/yc-software/qm) | 團隊用的多 Agent harness | 管理多人、workspace、權限、排程與協作 |
+
+</div>
+
+> **模型入口 → Agent runtime → 多 Agent 協作平台**各有用途，也能互相搭配。
+
 ## 🎯 精選 Projects（範本 / SDK / 工具 collection）
 
 助手沒等核准就寄出摘要。照 [Google Agent Development Kit（ADK）範例](https://adk.dev/evaluate/) 比對紀錄，少了哪一步？
 
-按用途選，星等不是 GitHub stars。先做好單 Agent 基準，再比較 OpenAI Responses Multi-agent 和 Google Antigravity。三星依文件教學價值，未實跑 API。
+按用途選，星等不是 GitHub stars。先做好單 Agent 基準，再比較 OpenAI Responses Multi-agent 和 Google Antigravity。這兩項的三星依文件教學價值評分，未實跑 API。
 
 <table align="center">
   <thead>
@@ -533,6 +540,8 @@ python test.py
 - [ ] 高風險工具只有必要權限。在練習 3 模擬發布兩次，未經人工核准，兩次都會停下（fail closed），沒有發布紀錄。
 - [ ] 核准後，我能從 checkpoint 接續執行。用同一個重試識別碼（idempotency key）執行兩次，只有一筆發布紀錄。
 - [ ] 我能拿出執行紀錄（execution receipt），解釋何時停止、復原或回到舊版。
-- [ ] 我能用一句話分清 OpenRouter、Agent runtime 與多 Agent 平台，也知道單一 Agent 是預設選擇。
+- [ ] 我知道先用一個 Agent，真的需要分工時才加第二個。
 
 到[結業專題](../CAPSTONE.md#track-b-project)做一個比價工具。選修：[進階設計](07.5-advanced-agentic-concepts.md)、[操作網頁](08-agent-interfaces.md)。
+
+想看同一個助手從第一行程式長到上線，可以讀[七步做出第一個 Agent](../walkthroughs/build-first-agent-in-7-steps.md)，會用到付費 API。

@@ -4,7 +4,7 @@
 
 [← 回到主路线](../README.zh-Hans.md)
 
-<!-- freshness: canonical=branches/for-teacher.md; verified_on=2026-08-29; scope=education-guidance,student-data,assessment,tool-availability,project-status; max_age_days=90 -->
+<!-- freshness: canonical=branches/for-teacher.md; verified_on=2026-12-22; scope=education-guidance,student-data,assessment,tool-availability,project-status; max_age_days=90 -->
 
 <a id="使用场景"></a>
 <a id="这条路帮你做什么"></a>
@@ -63,7 +63,7 @@
 4. **每次都要 Human Review**：核对事实、引用、偏见、年龄适切性、无障碍需求与课程目标。
 5. **把使用规则说清楚**：让学生知道什么可以用、如何披露，以及哪些学习证据必须自己完成。
 
-![教师把关 AI 教材的五步循环](../resources/diagrams/teacher-ai-review-loop.zh-Hans.png)
+![五步循环。老师写清楚学习目标，AI 只做草稿，老师检查隐私、事实和偏见。学生在课堂上试用后，老师看反应，再修改教材。](../resources/diagrams/teacher-ai-review-loop.zh-Hans.png)
 
 <a id="first-exercise"></a><a id="第一个练习做一份可检查的课堂活动草稿"></a>
 ## 🛠 第一个练习：做一份可检查的课堂活动草稿
@@ -125,7 +125,7 @@
 <a id="精选-projects-与学习资源"></a>
 ## ⭐ 精选 Projects 与学习资源
 
-<small>指引、服务可用性、repository 状态与授权于 2026-08-29 UTC 依据官方页面与 GitHub API 查核。推荐度是本学习地图的编辑评分，不是 GitHub stars 或性能排名。</small>
+<small>指引、服务可用性、项目状态与许可证，2026-12-22 UTC 依据官方资料和项目在 GitHub 上的文件核查。推荐度是本学习地图的编辑评分，不是 GitHub stars 或性能排名。</small>
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="资源表（分类、用途与限制）">
 <table align="center">
@@ -142,12 +142,12 @@
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">可改编课程</th><td><div data-field="entry"><strong><a href="https://github.com/huggingface/agents-course">agents-course</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">改编成 Agent 入门课或工作坊</div></td><td><div data-field="status">活跃；Apache-2.0</div><div data-field="limits">它教人建立 Agent，不是教师日常工具</div></td></tr>
-<tr><td><div data-field="entry"><strong><a href="https://github.com/datawhalechina/hello-agents">hello-agents</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">使用中文章节与实作教 Agent</div></td><td><div data-field="status">活跃；CC BY-NC-SA 4.0</div><div data-field="limits">非商业授权；改编与散布前先读完整条款</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://github.com/datawhalechina/hello-agents">hello-agents</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">使用中文章节与练习教 Agent</div></td><td><div data-field="status">活跃；CC BY-NC-SA 4.0</div><div data-field="limits">非商业授权；改编与散布前先读完整条款</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://github.com/microsoft/ai-agents-for-beginners">ai-agents-for-beginners</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">挑选短课程、notebook 与练习</div></td><td><div data-field="status">活跃；MIT</div><div data-field="limits">工具与 SDK 版本变动快，授课前先重跑范例</div></td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">模板与进阶流程</th><td><div data-field="entry"><strong><a href="https://github.com/anthropics/skills">skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">参考文件、投影片与 spreadsheet Skills</div></td><td><div data-field="status">活跃；各文件夹授权不同</div><div data-field="limits">不是整个 repository 一张授权；重用前逐文件夹读授权</div></td></tr>
-<tr><td><div data-field="entry"><strong><a href="https://github.com/obra/superpowers">superpowers</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">参考 planning、写作与 review 工作流</div></td><td><div data-field="status">活跃；MIT</div><div data-field="limits">通用 workflow 仍要加校方政策与人工 gate</div></td></tr>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">模板与进阶流程</th><td><div data-field="entry"><strong><a href="https://github.com/anthropics/skills">skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">参考文件、幻灯片与 spreadsheet Skills</div></td><td><div data-field="status">活跃；各文件夹授权不同</div><div data-field="limits">不是整个 repository 一张授权；重用前逐文件夹读授权</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://github.com/obra/superpowers">superpowers</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">参考 planning、写作与 review 工作流</div></td><td><div data-field="status">活跃；MIT</div><div data-field="limits">流程是通用的，还要加上校方政策和人工批准关卡</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://github.com/f/prompts.chat">prompts.chat</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="use">比较不同 prompt 写法</div></td><td><div data-field="status">活跃；MIT／CC0 双轨</div><div data-field="limits">社群内容质量不一；先挑选、核对，再拿进课堂</div></td></tr>
 </tbody>
 </table>
@@ -178,7 +178,7 @@
 
 - 只做一次备课：停留在网页工具即可。
 - 需要用自己的来源：先确认学校账号的文件、分享、保存与训练条款，再使用来源型 notebook。
-- 每周重跑相同流程：先用[A4 串成流程](./for-everyday-users.zh-Hans.md#build-a-workflow)练习，再和校方信息人员确认账号、权限和资料范围。
+- 每周重跑相同流程：先用 [A3 做成 Skill](./for-everyday-users.zh-Hans.md#make-a-skill) 和 [A4 串成流程](./for-everyday-users.zh-Hans.md#build-a-workflow) 练习，再和校方信息人员确认账号、权限和数据范围。
 - 价格与方案会变化；本页不保存固定费用或“几分钟一定完成”的承诺。
 
 </details>
@@ -192,12 +192,10 @@
 <details markdown="1">
 <summary>🧪 展开：三类教学使用场景</summary>
 
-![教师与 AI agent 使用场景总览](../resources/diagrams/teacher-ai-use-cases-overview.zh-Hans.png)
-
 ### 备课与教材
-AI 可以草拟教案、题目、Rubric、投影片大纲与多语版本。教师要核对课纲、事实、难度、授权与无障碍需求。
+AI 可以草拟教案、题目、Rubric、幻灯片大纲与多语版本。教师要核对课纲、事实、难度、授权与无障碍需求。
 
-### 课堂与学习支援
+### 课堂与学习支持
 AI 可以扮演练习对象、提出苏格拉底式问题、提供分层提示或整理常见错误。不要让它假装诊断学生，也不要因一次回答就决定能力、需求或成绩。
 
 ### 行政与沟通
@@ -215,14 +213,14 @@ AI 可以草拟家长信、会议摘要与常见问题。寄出前删除不必�
 ### Rubric 草稿
 ```text
 这是虚构作业，不含学生数据。
-学习目标：[贴上 2–3 条]
+学习目标：[粘贴 2–3 条]
 请草拟一份四级 Rubric。每一级都要使用可观察的行为，不要只写“很好”或“不好”。
 最后列出教师需要自己决定的地方，不要替学生评分。
 ```
 
 ### 常见错误整理
 ```text
-以下是我自己写的三个虚构错误例子：[贴上例子]
+以下是我自己写的三个虚构错误例子：[粘贴例子]
 请把错误分组，说明每组可能缺少哪个概念，并各给一个不直接说答案的提示。
 不要推测学生身份、能力、健康或特殊教育需求。
 ```
@@ -231,9 +229,10 @@ AI 可以草拟家长信、会议摘要与常见问题。寄出前删除不必�
 
 <details markdown="1">
 <summary>⚙️ 展开：进阶自动化与替代方案</summary>
+
 大量处理教材、Email 或表单时，先把流程切成：`选择数据 → 移除不必要信息 → AI 草拟 → 人工检查 → 批准 → 发布`。每一步都要能停下。
 
-- 文件与投影片：先看 [anthropics/skills](https://github.com/anthropics/skills) 的文件夹边界和个别授权。
+- 文件与幻灯片：先看 [anthropics/skills](https://github.com/anthropics/skills) 的文件夹边界和个别授权。
 - 课程 Agent：先完成 [C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md)，再加工具；不要一开始就接 LMS 写入权限。
 - 私有教材知识库：看 [C2](../stages/06-memory-rag.zh-Hans.md)，并先确认教材授权、保存位置与删除方式。
 - 找不到核准的云端工具：改用不含学生数据的离线草稿流程，或请校方 IT 提供合规环境。
@@ -242,6 +241,7 @@ AI 可以草拟家长信、会议摘要与常见问题。寄出前删除不必�
 <a id="社群备注"></a>
 <details markdown="1">
 <summary>🤝 展开：法规提示、排错与社群贡献</summary>
+
 法规与政策依地区、年龄、机构和工具合约不同。FERPA、GDPR、台湾《个人资料保护法》或其他规则是否适用，应由校方与合格人员判断；本页不是法律意见。
 
 <div align="center" markdown="1">

@@ -21,7 +21,7 @@
 
 <div class="reader-core-terms" role="region" tabindex="0" aria-label="GitHub 协作术语">
 <table align="center">
-  <thead><tr><th scope="col">先处理什么</th><th scope="col">正式核心词</th><th scope="col">通俗解释</th><th scope="col">本章用途与技术界限</th></tr></thead>
+  <thead><tr><th scope="col">先处理什么</th><th scope="col">正式核心词</th><th scope="col">通俗解释</th><th scope="col">这里怎么用</th></tr></thead>
   <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">看懂项目</th><td><strong>README</strong></td><td>介绍项目的用途和开始使用的方法。</td><td>找不用写代码的路线。</td></tr>
     <tr><td><strong>License</strong></td><td>列出使用、修改和分享作品的条件。</td><td>公开不一定等于开源。</td></tr>
@@ -39,11 +39,13 @@
 
 在 **History（版本历史）** 找到一条 Commit，点开看 **Diff（差异）**，就知道改了哪几行。作者名称无法证明身份。
 
-![本地提交 → 上传分支 → 提出 PR → 合并](diagrams/github-change-flow.zh-Hans.png)
+![先在电脑开分支（Branch），记下修改（Commit），再上传（Push）到 GitHub。请人看过修改（PR）才合并（Merge），最后把更新拿回电脑（Pull）。](diagrams/github-change-flow.zh-Hans.png)
 
 想继续查阅，可看 [GitHub 官方入门](https://docs.github.com/en/get-started/using-github/hello-world)、[授权说明](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)与 [Git 版本历史](https://git-scm.com/book/en/v2/Git-Basics-Viewing-the-Commit-History)。
 
 ### 把改好的文件放上 GitHub
+
+图上是五个重点，这里拆成七步。
 
 1. <strong>Branch（分支）</strong>　先创建自己的分支，这样改错字时就不会动到 `main`。
 2. <strong>修改与保存</strong>：改好文件，保存并检查。
@@ -56,7 +58,7 @@
 <details markdown="1">
 <summary>想自己试一次？看命令</summary>
 
-先在自己的[练习项目](https://docs.github.com/en/get-started/using-github/hello-world)操作，按[设置指南](https://docs.github.com/en/get-started/git-basics/set-up-git)装好 Git 并连上 GitHub。
+先在自己的[练习项目](https://docs.github.com/en/get-started/using-github/hello-world)操作，照 [GitHub 官方的说明](https://docs.github.com/en/get-started/git-basics/set-up-git)装好 Git 并连上 GitHub。
 
 <strong>Clone（克隆项目）</strong>：把文件与版本历史下载到电脑，见[官方步骤](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository)。
 

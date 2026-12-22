@@ -35,7 +35,7 @@ ollama pull qwen2.5:3b
 python starter.py
 ```
 
-天气工具固定返回 26°C，方便你核对结果。最后看到 `Stage 3 Exercise 1 Ollama check passed`，就表示模型这次让程序调用了天气工具。
+天气工具固定返回 26°C，方便你核对结果。最后看到 `C1 Exercise 1 Ollama check passed`，就表示模型这次让程序调用了天气工具。
 
 这条路径使用 OpenAI Python SDK 连接到 `http://localhost:11434/v1`，数据不会发送到 OpenAI 云端。
 
@@ -54,7 +54,7 @@ python starter_anthropic.py
 
 `输入 token × $1 / 1,000,000 + 输出 token × $5 / 1,000,000`
 
-Tool Use 还会加入系统提示 token；不要把基于无 token 假设的小数写成保证价格。价格查核日：`2026-08-27`。
+Tool Use 还会加入系统提示 token；不要把基于无 token 假设的小数写成保证价格。价格核查日：`2026-08-27`。
 
 <details markdown="1">
 <summary>macOS/Linux 命令</summary>
@@ -98,9 +98,10 @@ python test_anthropic.py
 - [Anthropic：Handle tool calls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls)
 - [Ollama OpenAI compatibility](https://docs.ollama.com/api/openai-compatibility)
 
-文档与 SDK 查核日：`2026-08-27`。
+文档与 SDK 核查日：`2026-08-27`。
 
 > 📚 **想看完整章节？** 这里仅教学第一个最小循环。接着读：
+>
 > - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)：章节式中文 Agent 课程；把这题当成 tool calling 的起点。
 > - [Anthropic Tool Use Cookbook](https://github.com/anthropics/claude-cookbooks/tree/main/tool_use)：从单一工具走到多工具的官方 notebook。
 > - [C1 精选 Projects](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md#-精选-projects)：回到学习地图挑下一个资源。

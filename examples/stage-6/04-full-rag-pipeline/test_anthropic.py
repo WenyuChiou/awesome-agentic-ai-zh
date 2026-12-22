@@ -1,4 +1,4 @@
-"""Stage 6 練習 4 — Path B 自我驗證（mock Anthropic client）。
+"""C2 練習 4 — Path B 自我驗證（mock Anthropic client）。
 """
 
 from __future__ import annotations

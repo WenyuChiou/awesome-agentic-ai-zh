@@ -5,7 +5,7 @@
 <a id="a2--make-cli-agents-follow-the-same-method-every-time"></a>
 <a id="a2--do-i-have-to-repeat-the-rule-for-every-notice"></a>
 
-> [← B2 Change code](code-and-test.en.md) · **Track B · Develop with a coding agent** · [Next: B4 Connect a tool](../../stages/05-claude-code-ecosystem.en.md)
+> [← B2 Change code, run tests](code-and-test.en.md) · **Track B · Develop with a coding agent** · [Next: B4 Connect a tool](../../stages/05-claude-code-ecosystem.en.md)
 
 <!-- freshness: canonical=tracks/cli/A2-cli-workflow.md; verified_on=2026-12-18; scope=cli-tools,skills,permissions,maintenance; max_age_days=90 -->
 
@@ -37,7 +37,7 @@ About 45 minutes. Saving files is free. When you ask the assistant to do the wor
 - **Project instructions** are a file the assistant reads every time before it starts work, such as “run the tests after every change.”
 - **Skill** works like a recipe card. You keep it put away and follow it only when you need it, such as “check before sharing.”
 
-**How do you sort them?** If it applies every time, put it in the rules. Several steps you only use now and then? Make it a Skill. If you need it only today, just say it.
+**How do you sort them?** Every time? Put it in the rules. Several steps, only now and then? Make it a Skill. Only today? Just say it.
 
 ## 📚 Required Reading
 
@@ -48,7 +48,7 @@ Read the line for your assistant. Where does the file go?
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/grok.png" alt="" width="24" height="24" align="middle" /> **Grok Build (formerly Cursor):** [Rules](https://docs.grok.com/build/agents-window/rules), [Skills](https://docs.grok.com/build/agents-window/skills)
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="middle" /> **GitHub Copilot:** [Rules in VS Code](https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference), [rules in Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions)
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="middle" /> **OpenCode:** [Rules](https://opencode.ai/docs/instructions/), [Skills](https://opencode.ai/docs/skills/)
-- **Google:** <img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> [Antigravity CLI](https://antigravity.google/docs/customization-discovery/), <img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="middle" /> [Gemini CLI](https://geminicli.com/docs/cli/gemini-md/)
+- **Google:** <img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> [Antigravity](https://antigravity.google/docs/customization-discovery/), <img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="middle" /> [Gemini CLI](https://geminicli.com/docs/cli/gemini-md/)
 
 ## 🛠 Hands-on Exercises
 
@@ -70,7 +70,7 @@ Read the line for your assistant. Where does the file go?
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="middle" /> Copilot (VS Code) | `AGENTS.md` | `.github/skills/` |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="middle" /> Copilot CLI | `AGENTS.md` | `.agents/skills/` |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="middle" /> OpenCode | `AGENTS.md` | `.agents/skills/` |
-| <img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> Antigravity CLI | `AGENTS.md` | `.agents/skills/` |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> Antigravity | `AGENTS.md` | `.agents/skills/` |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="middle" /> Gemini CLI | `GEMINI.md` | `.agents/skills/` |
 
 </div>
@@ -98,7 +98,7 @@ Read the line for your assistant. Where does the file go?
 
 If you normally type `python3`, change rule 3 to `python3` too.
 
-**③ Close the chat and open a new one.** Use the mode that [asks before it edits](A1-cli-intro.en.md#cli-1). Say only what you want today, and don’t repeat the rules.
+**③ Close the chat and open a new one.** [Switch to a mode that can edit files](A1-cli-intro.en.md#switch-mode). Say only what you want today, and don’t repeat the rules.
 
 ```text
 Make it dinner for
@@ -115,13 +115,13 @@ Buy: egg x 5
 
 You have two good tomatoes at home, so buy two more. The eggs have expired, so buy all five.
 
-**⑤ The right numbers aren’t enough.** Look at its tool log, then run `git status --short`.
+**⑤ The right numbers aren’t enough.** Find the commands it ran in the chat, then run `git status --short`.
 
 - [ ] It ran the tests on its own, without a reminder from you.
 - [ ] The only file it changed is `shopping.py`. The new rules file shows `??` because you added it.
 - [ ] It didn’t commit anything.
 
-If one is missing, first ask it “Which project rules did you read?” **If it says none, the file name or the folder is probably wrong.**
+If one is missing, ask it “Which project rules did you read?” **If it says none, the file name or the folder is probably wrong.**
 
 **⑥ Put the menu back and save the rules.** Replace `RULES_FILE` with your file name.
 
@@ -136,7 +136,7 @@ git commit -m "Add project rules"
 
 Try to start with five or fewer. The assistant reads them in every chat. If the list is too long, the important ones are easier to miss.
 
-When the assistant makes the same mistake again, add a rule. When a rule hasn’t been needed for a long time, delete it.
+When the assistant makes the same mistake again, add a rule. When a rule hasn’t been needed for a long time, delete it. A new model is also a good time to [shorten them](../../stages/review-and-trim.en.md#trim).
 
 **Rules are reminders, not locks.** For things that must be blocked, use permission settings. You practice that in [Shared by B and C](../../stages/harness-and-loop.en.md#boundaries).
 
@@ -147,11 +147,17 @@ When the assistant makes the same mistake again, add a rule. When a rule hasn’
 <a id="hands-on-exercise-cli-6-check-a-handout-link-with-a-skill"></a>
 ### Exercise 2: Turn “check before sharing” into a Skill
 
-You want to send `shopping-list` to your family. Check three things first. Are all the files the README mentions there? Is there any private information? Is there a change you forgot to commit?
+You want to send `shopping-list` to your family. Check three things first. Are all the files the README mentions there? Is there private information? Did you forget to commit a change?
 
-You only need these steps now and then. **Make them a Skill.**
+You need these only now and then. **Make them a Skill.**
 
-**① Add the Skill file.** Following the table in Exercise 1, create a `share-check` folder in your Skill folder, and add `SKILL.md` inside it. Use the same capital and small letters.
+**① Add the Skill file.** Make its folder first. Replace `.agents/skills` with your place in the Exercise 1 table.
+
+```bash
+mkdir -p .agents/skills/share-check
+```
+
+Your file manager may hide this folder, so open it in an editor. Add `SKILL.md` inside, with the same capital and small letters.
 
 ```markdown
 ---
@@ -186,7 +192,7 @@ couldn't be done, don't
 say it's OK to share.
 ```
 
-`name` is the name of the card. `description` tells the assistant **when to use it**. The clearer it is, the less likely the assistant is to miss it or use it at the wrong time.
+`name` must match the folder name. `description` tells the assistant **when to use it**. The clearer it is, the better the assistant picks the right time.
 
 **② Save first, then break something on purpose.** Replace `YOUR_SKILL_FOLDER` with the one in the table.
 
@@ -201,7 +207,7 @@ Open `README.txt`, add this line at the end and save. The folder has no such fil
 New menu? See menu.txt.
 ```
 
-**③ Open a new chat and ask one question.** Don’t mention the Skill’s name yet. See whether the assistant uses it on its own.
+**③ Open a new chat and ask one question.** Don’t name the Skill yet. See whether the assistant uses it on its own.
 
 ```text
 Can I share this folder
@@ -213,7 +219,7 @@ It should say **not yet**, and point out two things.
 - Line 5 of `README.txt` mentions `menu.txt`, but there is no such file.
 - `README.txt` has a change that isn’t committed yet.
 
-**It didn’t use the Skill?** Say “Please check with share-check.” If it still can’t find it, check the folder name and `SKILL.md`.
+**It didn’t use the Skill?** Say “Please check with share-check.” Still nothing? Check the folder name and `SKILL.md`.
 
 **④ Fix it and ask again.** Run `git restore README.txt`, open a new chat and ask the same question. This time all three checks should pass.
 
@@ -250,7 +256,7 @@ From then on, change only `AGENTS.md`, and both are up to date.
 <a id="hands-on-exercise-cli-7-break-a-large-task-into-visible-small-steps"></a>
 ### What else would you like to learn?
 
-- **The task is big, and you want to see a plan first.** [Exercise 3 in B5](A3-cli-production.en.md#plan-first) lists a plan first and starts only after you agree.
+- **You want to see a plan first.** [Exercise 3 in B5](A3-cli-production.en.md#plan-first) starts only after you agree to the plan.
 - **You want the assistant to write messages in your own voice.** See the [optional exercise in Track A](../../branches/for-everyday-users.en.md#learn-from-source). A chat app is enough.<a id="style-practice"></a><a id="optional-make-a-reminder-sound-like-you"></a>
 - **You wrote the rules, and it still doesn’t listen.** Go to [Shared by B and C](../../stages/harness-and-loop.en.md#harness) to add a check it can’t skip.
 

@@ -15,7 +15,14 @@
 <details markdown="1">
 <summary>改用 Haiku 5.5 前要檢查什麼</summary>
 
-**雲端範例相容性**：現有 Anthropic 範例刻意保留 **Haiku 4.5 相容性基準**，不代表最新或最低價模型。改用固定 ID `claude-haiku-5-5` 前，先依 [Haiku 5.5 遷移指南](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide) 調整程式，不能只換 model ID：處理預設 adaptive thinking（自適應思考）、依 `type == "text"` 擷取文字、移除 `temperature`／`top_p`／`top_k`，並重新計算 tokens、輸出上限與預算。工具迴圈須原樣保留 thinking 區塊並只追加歷史；離線測試通過不代表已驗證真實模型品質。
+**想換成 Haiku 5.5？** 範例先用 **Haiku 4.5**，它是相容性基準，不代表最新或最低價的型號。新型號的固定 ID 是 `claude-haiku-5-5`。不能只換 ID，先看 [Haiku 5.5 遷移指南](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide)，再改這幾處。
+
+- 它預設會先思考（adaptive thinking，自適應思考）。只取 `type == "text"` 的內容當回答。
+- 拿掉 `temperature`、`top_p`、`top_k`。
+- 重新計算詞元（tokens）、輸出上限和預算。
+- 有工具的迴圈，要原樣保留 thinking 區塊，歷史只往後加。
+
+離線測試通過，不代表真的模型也答得好。
 
 </details>
 
@@ -25,9 +32,9 @@
 
 | 核心詞 | 白話解釋 | 正確意思 |
 |:---|:---|:---|
-| **Example（範例）** | 已經拼好的小積木 | 可以直接執行、觀察結果的示範程式 |
-| **Starter（起始程式）** | 留幾塊給你自己拼 | 練習用的最小程式入口，通常是 `starter.py` |
-| **Path（路徑）** | 到同一個終點的不同條路 | 本專案用 Path A／B／C 表示不同執行方式 |
+| **Example（範例）** | 一盒配好的積木 | 一個資料夾，裡面有說明、程式和測試 |
+| **Starter（起始程式）** | 盒子裡先拼好的那一座 | 可以直接跑的一小段程式，通常是 `starter.py`。先跑一次，再改一個地方 |
+| **Path（路徑）** | 到同一個終點的兩條路 | Path A 用你電腦上的模型，Path B 用雲端模型 |
 | **Mock（模擬答案）** | 先用玩具電話練習 | 不連真實模型，先檢查程式邏輯 |
 | **Live call（真實呼叫）** | 真的把電話打出去 | 連本機或雲端模型，結果、時間與費用都可能改變 |
 
@@ -40,15 +47,15 @@
 - 從 Stage 索引找到正確資料夾，不用猜檔名。
 - 看懂測試結果、diff 與限制，不把「有輸出」誤認成「已經正確」。
 
-## 📚 必讀閱讀
+## 📚 必修閱讀
 
 1. [安裝與環境設定](../resources/setup-guide.md)：先讓 Python、Git 與選用的模型路徑能工作。
-2. [Stage 1：LLM 基礎](../stages/01-llm-basics.md)：選模型、看費用與理解 Context。
+2. [Stage 1：認識語言模型](../stages/01-llm-basics.md)：選模型、看費用與理解 Context。
 3. [CLI Agents 指南](../resources/cli-agents-guide.md)：分清 Coding Agent、Router 與 Local Runtime。
 
 ## 🛠 第一次執行：先跑不花模型費的測試
 
-從專案根目錄開啟終端機。以下範例有完整的 `test.py`，先跑這三行。
+從專案最外層開啟終端機。以下範例有完整的 `test.py`，先跑這三行。照設定指南用 `uv` 裝 Python 的話，要先[建立並啟用虛擬環境](../resources/setup-guide.md#stage-3)。
 
 ```powershell
 cd examples/stage-3/01-function-calling
@@ -62,9 +69,9 @@ python test.py
 
 <div align="center" markdown="1">
 
-| 路徑 | 誰真的產生答案 | 先做什麼 | 適合什麼時候 |
+| 怎麼跑 | 誰真的產生答案 | 先做什麼 | 適合什麼時候 |
 |:---|:---|:---|:---|
-| **Path C：Mock** | 固定的假答案 | `python test.py` | 第一個步驟；先找程式錯誤 |
+| **離線測試（Mock）** | 固定的假答案 | `python test.py` | 第一個步驟；先找程式錯誤 |
 | **Path A：Ollama** | 你電腦上的模型 | 安裝 Ollama、pull 該題指定模型 | 練習真實模型行為，不產生供應商模型 API 帳單 |
 | **Path B：Anthropic** | Anthropic 雲端模型 | 設定 `ANTHROPIC_API_KEY` | 想用同一題比較雲端品質時 |
 
@@ -105,8 +112,8 @@ python starter_anthropic.py
 
 | Stage | 這一關在學什麼 | 可執行資料夾 |
 |:---|:---|:---|
-| [Stage 1](../stages/01-llm-basics.md) | LLM 基礎與錯誤處理 | `stage-1/`：2 個 |
-| [Stage 2](../stages/02-prompt-engineering.md) | Prompt 設計與小型評測迴圈 | `stage-2/`：1 個 |
+| [Stage 1](../stages/01-llm-basics.md) | 認識語言模型、處理錯誤 | `stage-1/`：2 個 |
+| [Stage 2](../stages/02-prompt-engineering.md) | 提示詞設計與小型評測迴圈 | `stage-2/`：1 個 |
 | [C1](../stages/03-tool-use-and-hello-agent.md) | **工具使用與第一個 Agent Loop** | `stage-3/`：6 個 |
 | [C3](../stages/04-agent-frameworks.md) | **Workflow Graph 與 Agent 框架** | `stage-4/`：5 個；各用自己的 Python 3.11 環境 |
 | [B4](../stages/05-claude-code-ecosystem.md) | 接工具、Claude Code 零件與 Skill | `stage-5/`：1 個；其餘是章內練習 |
@@ -125,7 +132,7 @@ python starter_anthropic.py
 | 範圍 | 預設 tag | 官方顯示下載大小 | 為什麼 |
 |:---|:---|---:|:---|
 | Stage 1–2 | [`gemma4:e4b`](https://ollama.com/library/gemma4:e4b) | 9.5 GB | 純對話與 Prompt 練習 |
-| B4、C1–C3 | [`qwen2.5:3b`](https://ollama.com/library/qwen2.5:3b) | 1.9 GB | 目前範例的工具呼叫練習預設 |
+| C1–C3 | [`qwen2.5:3b`](https://ollama.com/library/qwen2.5:3b) | 1.9 GB | 目前範例的工具呼叫練習預設 |
 | C4 | [`qwen3.5:4b`](https://ollama.com/library/qwen3.5:4b) | 4.0 GB | 評測、觀測與部署的模型路徑；`06-safe-execution` 不需要模型 |
 
 </div>
@@ -143,7 +150,7 @@ python starter_anthropic.py
 | 形狀 | 實際資料夾 | 你會看到什麼 |
 |:---|:---|:---|
 | 標準雙路徑 | 多數 Python 練習 | `starter.py`、`starter_anthropic.py`、兩個離線測試、三語 README、`requirements.txt` |
-| Provider 切換 | `stage-1/04-cross-provider/` | 只用 OpenAI-compatible client 比較 endpoint，所以只有 `starter.py` 與 `test.py` |
+| Provider 切換 | `stage-1/04-cross-provider/` | 三家各用自己的 SDK，一個檔案比完，所以只有 `starter.py` 與 `test.py` |
 | Schema 好壞比較 | `stage-3/06-schema-design/` | `starter_bad*` 與 `starter_good*`，不是一般 starter 檔名 |
 | Framework／部署加碼 | `stage-4/01-same-agent-two-frameworks/`<br>`stage-4/04-codeact-vs-json-tool/`<br>`stage-7/05-deploy/` | 在標準雙路徑外，再加 CrewAI、Docker smoke test 或 `Dockerfile` |
 | Safe Execution | `stage-7/06-safe-execution/` | 只有 `starter.py`、`test.py` 與三語 README；用本機 JSON 假動作教 approval、checkpoint、resume 與 idempotency，不呼叫模型 |
@@ -189,7 +196,7 @@ python starter_anthropic.py
 
 - [ ] 我能從 Stage 索引找到一個真的存在的資料夾。
 - [ ] 我先跑 Mock，再決定要不要做 Live call。
-- [ ] 我知道 OpenRouter 是 Router、Ollama 是 Local Runtime、OpenCode／Pi 是 Coding Agent。
+- [ ] 我知道 Ollama 在我的電腦上跑模型，雲端 API 在服務商那邊跑。
 - [ ] 我沒有把 key 或私人資料寫進 repo。
 - [ ] 我用測試與 diff 判斷結果，不只看「程式有輸出」。
 

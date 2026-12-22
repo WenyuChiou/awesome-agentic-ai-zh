@@ -26,7 +26,7 @@
 
 在專案最外層（放著 `stages` 和 `examples` 的資料夾）開啟終端機。下面兩種安裝方式選一種就好。
 
-### Option A：user 級（所有 project 共用）
+### 做法 A：裝在個人資料夾（所有專案都能用）
 
 ```powershell
 $repoRoot = Get-Location
@@ -40,7 +40,7 @@ Copy-Item -Recurse -Force -LiteralPath (Join-Path $skillSource "evals") -Destina
 
 English 請改複製 `translations/SKILL.en.md`；簡體中文請改複製 `translations/SKILL.zh-Hans.md`。
 
-### Option B：project 級（只在這個 repo 觸發）
+### 做法 B：裝在專案裡（只有這個專案能用）
 
 ```powershell
 $repoRoot = Get-Location
@@ -119,13 +119,13 @@ python examples/stage-5/tool-calling-tutor/evals/check_evals.py
 
 1. 在 [C1 的天氣範例](../../stage-3/01-function-calling/README.md)選本機路線，執行 `python starter.py`。
 2. 如果看到 `Expected exactly one tool call; received 0.`，表示模型沒有請程式查天氣。安裝助教後，在 Claude Code 輸入 `/tool-calling-tutor`，貼上這行訊息，問：「我該先檢查哪裡？」
-3. 按建議改一處，再執行 `python starter.py`。看到 `Stage 3 Exercise 1 Ollama check passed`，就表示這次成功了。
+3. 按建議改一處，再執行 `python starter.py`。看到 `C1 Exercise 1 Ollama check passed`，就表示這次成功了。
 
 想查工具可以收哪些資料，請看[工具規格速查表](../../../resources/schema-design-cheatsheet.md)。遇到不熟的詞，可以查[名詞表](../../../resources/glossary.md)。
 
 ## 不處理什麼
 
-| 情境 | 路 |
+| 情境 | 去哪裡 |
 |---|---|
 | LangChain / LangGraph / CrewAI / Pydantic AI | C3 |
 | 寫 MCP server / client | `resources/cookbook.md` 2 |
@@ -134,9 +134,9 @@ python examples/stage-5/tool-calling-tutor/evals/check_evals.py
 
 ## 延伸
 
-- **改 trigger phrases**：在 SKILL.md frontmatter `description` 加你自己常用的觸發句
-- **加你的 case 到 references/**：debug-flowchart 裡開新 Section、把你碰到的 weird case 記下來
-- **fork 成你的版本**：這個 skill 設計就是 B4 5.3 的 meta-example、歡迎 fork
+- **換成你習慣的說法**：在 SKILL.md 最上面的 `description` 加上你常用的句子，它會比較容易被叫出來。
+- **記下你碰到的怪狀況**：在 `references/` 的 debug-flowchart 裡新增一節。
+- **改成你的版本**：這個 Skill 就是 B4 5.3 的示範，歡迎複製一份來改。
 
 <details markdown="1">
 <summary>目前來源</summary>
@@ -146,4 +146,4 @@ python examples/stage-5/tool-calling-tutor/evals/check_evals.py
 
 ## License
 
-跟 repo 一致（MIT）。Skill body 改寫、fork、商用都 OK。
+授權和這個 repo 一樣是 MIT，使用前先讀 [LICENSE](../../../LICENSE)。

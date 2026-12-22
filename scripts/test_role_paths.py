@@ -111,8 +111,9 @@ RESOURCE_PAIRS = {
     "developer": (
         ("https://code.claude.com/docs/en/overview", "⭐⭐⭐⭐⭐"),
         ("https://github.com/openai/codex", "⭐⭐⭐⭐⭐"),
-        ("https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent", "⭐⭐⭐⭐⭐"),
+        ("https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github", "⭐⭐⭐⭐⭐"),
         ("https://docs.grok.com/build", "⭐⭐⭐⭐⭐"),
+        ("https://antigravity.google/docs/getting-started/", "⭐⭐⭐⭐"),
         ("https://github.com/anomalyco/opencode", "⭐⭐⭐⭐⭐"),
         ("https://github.com/earendil-works/pi", "⭐⭐⭐⭐"),
         ("https://github.com/Aider-AI/aider", "⭐⭐⭐⭐⭐"),
@@ -122,7 +123,6 @@ RESOURCE_PAIRS = {
         ("https://github.com/obra/superpowers", "⭐⭐⭐⭐"),
         ("https://github.com/yamadashy/repomix", "⭐⭐⭐⭐⭐"),
         ("https://github.com/continuedev/continue", "⭐⭐⭐⭐"),
-        ("https://github.com/RooCodeInc/Roo-Code", "⭐⭐⭐"),
     ),
     "teacher": (
         ("https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research?hub=387", "⭐⭐⭐⭐⭐"),
@@ -163,7 +163,7 @@ RESOURCE_PAIRS = {
         ("https://learn.chatgpt.com/docs/dots", "⭐⭐⭐"),
         ("https://support.claude.com/en/articles/17631495-get-started-with-claude-duet", "⭐⭐⭐"),
         ("https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/", "⭐⭐⭐"),
-        ("https://docs.x.ai/grok-bot/overview", "⭐⭐⭐"),
+        ("https://docs.grok.com/grok-bot/overview", "⭐⭐⭐"),
         ("https://instinct.com/", "⭐⭐⭐"),
         ("https://tab.bot/", "⭐⭐⭐"),
         ("https://www.tomo.ai/about", "⭐⭐⭐"),
@@ -178,7 +178,7 @@ RESOURCE_PAIRS = {
 
 ROWGROUPS = {
     "researcher": (3, 4, 5, 2, 1),
-    "developer": (4, 6, 2, 2),
+    "developer": (5, 6, 2, 1),
     "teacher": (3, 3, 3, 3),
     "knowledge-worker": (4, 4, 2, 3, 2),
     "everyday-user": (4, 8, 4, 1),
@@ -224,7 +224,7 @@ RESEARCHER_REQUIRED_READING_URLS = (
 DEVELOPER_REQUIRED_READING_URLS = (
     "https://code.claude.com/docs/en/permissions",
     "https://learn.chatgpt.com/docs/agent-approvals-security",
-    "https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent",
+    "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github",
     "https://github.com/earendil-works/pi#permissions--containerization",
     "https://openrouter.ai/docs/guides/routing/provider-selection",
     "https://docs.ollama.com/",
@@ -314,7 +314,7 @@ RESOURCE_STATUS = {
     "https://poke.com/": "free-paid-plans",
     "https://learn.chatgpt.com/docs/dots": "commercial",
     "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/": "limited",
-    "https://docs.x.ai/grok-bot/overview": "commercial",
+    "https://docs.grok.com/grok-bot/overview": "commercial",
     "https://notebooklm.google.com/": "available",
     "https://www.zotero.org/": "available",
     "https://github.com/Future-House/paper-qa": "active",
@@ -332,18 +332,18 @@ RESOURCE_STATUS = {
     "https://github.com/langchain-ai/open_deep_research": "archived",
     "https://code.claude.com/docs/en/overview": "commercial",
     "https://github.com/openai/codex": "active",
-    "https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent": "commercial",
+    "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github": "commercial",
     "https://github.com/anomalyco/opencode": "active",
     "https://github.com/earendil-works/pi": "active",
     "https://github.com/Aider-AI/aider": "usable",
     "https://github.com/aaif-goose/goose": "active",
     "https://docs.grok.com/build": "commercial",
+    "https://antigravity.google/docs/getting-started/": "commercial",
     "https://github.com/cline/cline": "active",
     "https://github.com/continuedev/continue": "read-only",
     "https://github.com/OpenHands/OpenHands": "active",
     "https://github.com/obra/superpowers": "active",
     "https://github.com/yamadashy/repomix": "active",
-    "https://github.com/RooCodeInc/Roo-Code": "archived",
     "https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research?hub=387": "current",
     "https://education.ec.europa.eu/focus-topics/digital-education/actions/plan/ethical-guidelines-for-educators-on-using-artificial-intelligence": "current",
     "https://www.teachai.org/toolkit": "current",
@@ -401,7 +401,7 @@ RESOURCE_LICENSE_OR_SERVICE = {
     "https://poke.com/": {"zh-TW": "訊息式個人代理", "en": "messaging personal agent", "zh-Hans": "消息式个人代理"},
     "https://learn.chatgpt.com/docs/dots": {"zh-TW": "商業雲端服務", "en": "commercial cloud service", "zh-Hans": "商业云服务"},
     "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/": {"zh-TW": "商業雲端服務", "en": "commercial cloud service", "zh-Hans": "商业云服务"},
-    "https://docs.x.ai/grok-bot/overview": {"zh-TW": "商業雲端服務", "en": "commercial cloud service", "zh-Hans": "商业云服务"},
+    "https://docs.grok.com/grok-bot/overview": {"zh-TW": "商業雲端服務", "en": "commercial cloud service", "zh-Hans": "商业云服务"},
     "https://notebooklm.google.com/": {"zh-TW": "雲端服務", "en": "cloud service", "zh-Hans": "云服务"},
     "https://www.zotero.org/": {"zh-TW": "桌面", "en": "desktop", "zh-Hans": "桌面"},
     "https://github.com/Future-House/paper-qa": "Apache-2.0",
@@ -423,18 +423,18 @@ RESOURCE_LICENSE_OR_SERVICE = {
         "en": "repository code is Apache-2.0, while app/cloud follow their service terms",
         "zh-Hans": "repo 代码为 Apache-2.0，app／cloud 依服务条款",
     },
-    "https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent": {"zh-TW": "商業", "en": "Commercial", "zh-Hans": "商业"},
+    "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github": {"zh-TW": "商業", "en": "Commercial", "zh-Hans": "商业"},
     "https://github.com/anomalyco/opencode": "MIT",
     "https://github.com/earendil-works/pi": "MIT",
     "https://github.com/Aider-AI/aider": "Apache-2.0",
     "https://github.com/aaif-goose/goose": "Apache-2.0",
     "https://docs.grok.com/build": {"zh-TW": "商業", "en": "Commercial", "zh-Hans": "商业"},
+    "https://antigravity.google/docs/getting-started/": {"zh-TW": "商業", "en": "Commercial", "zh-Hans": "商业"},
     "https://github.com/cline/cline": "Apache-2.0",
     "https://github.com/continuedev/continue": "Apache-2.0",
     "https://github.com/OpenHands/OpenHands": "MIT",
     "https://github.com/obra/superpowers": "MIT",
     "https://github.com/yamadashy/repomix": "MIT",
-    "https://github.com/RooCodeInc/Roo-Code": "Apache-2.0",
     "https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research?hub=387": {"zh-TW": "官方指引", "en": "official guidance", "zh-Hans": "官方指南"},
     "https://education.ec.europa.eu/focus-topics/digital-education/actions/plan/ethical-guidelines-for-educators-on-using-artificial-intelligence": {"zh-TW": "官方指引", "en": "official guidance", "zh-Hans": "官方指南"},
     "https://www.teachai.org/toolkit": {"zh-TW": "教育工具包", "en": "education toolkit", "zh-Hans": "教育工具包"},
@@ -477,7 +477,7 @@ RESOURCE_LIMIT_TOKENS = {
     "https://poke.com/": {"zh-TW": "Maximum Privacy", "en": "Maximum Privacy", "zh-Hans": "Maximum Privacy"},
     "https://learn.chatgpt.com/docs/dots": {"zh-TW": "方案", "en": "plan", "zh-Hans": "方案"},
     "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/": {"zh-TW": "批准", "en": "approval", "zh-Hans": "批准"},
-    "https://docs.x.ai/grok-bot/overview": {"zh-TW": "共用", "en": "share", "zh-Hans": "共享"},
+    "https://docs.grok.com/grok-bot/overview": {"zh-TW": "共用", "en": "share", "zh-Hans": "共享"},
     "https://notebooklm.google.com/": {"zh-TW": "citation", "en": "citations", "zh-Hans": "引用"},
     "https://www.zotero.org/": {"zh-TW": "研究品質", "en": "research quality", "zh-Hans": "研究质量"},
     "https://github.com/Future-House/paper-qa": {"zh-TW": "評測", "en": "evaluate", "zh-Hans": "评测"},
@@ -495,18 +495,18 @@ RESOURCE_LIMIT_TOKENS = {
     "https://github.com/langchain-ai/open_deep_research": {"zh-TW": "現行預設", "en": "current default", "zh-Hans": "现行默认"},
     "https://code.claude.com/docs/en/overview": {"zh-TW": "permission", "en": "permission", "zh-Hans": "permission"},
     "https://github.com/openai/codex": {"zh-TW": "approval", "en": "approval", "zh-Hans": "approval"},
-    "https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent": {"zh-TW": "人工", "en": "human", "zh-Hans": "人工"},
+    "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github": {"zh-TW": "人工", "en": "human", "zh-Hans": "人工"},
     "https://github.com/anomalyco/opencode": {"zh-TW": "AGENTS.md", "en": "AGENTS.md", "zh-Hans": "AGENTS.md"},
     "https://github.com/earendil-works/pi": {"zh-TW": "sandbox", "en": "sandbox", "zh-Hans": "sandbox"},
     "https://github.com/Aider-AI/aider": {"zh-TW": "hook", "en": "hooks", "zh-Hans": "hook"},
     "https://github.com/aaif-goose/goose": {"zh-TW": "權限", "en": "privilege", "zh-Hans": "权限"},
     "https://docs.grok.com/build": {"zh-TW": "權限", "en": "permissions", "zh-Hans": "权限"},
+    "https://antigravity.google/docs/getting-started/": {"zh-TW": "預設可能不問就改檔", "en": "may edit files without asking by default", "zh-Hans": "默认可能不问就改文件"},
     "https://github.com/cline/cline": {"zh-TW": "安全", "en": "safety", "zh-Hans": "安全"},
     "https://github.com/continuedev/continue": {"zh-TW": "2.0.0", "en": "2.0.0", "zh-Hans": "2.0.0"},
     "https://github.com/OpenHands/OpenHands": {"zh-TW": "人工", "en": "human", "zh-Hans": "人工"},
-    "https://github.com/obra/superpowers": {"zh-TW": "gate", "en": "gate", "zh-Hans": "gate"},
+    "https://github.com/obra/superpowers": {"zh-TW": "關卡", "en": "gate", "zh-Hans": "关卡"},
     "https://github.com/yamadashy/repomix": {"zh-TW": "secret", "en": "secrets", "zh-Hans": "secrets"},
-    "https://github.com/RooCodeInc/Roo-Code": {"zh-TW": "仍在維護", "en": "maintained", "zh-Hans": "仍在维护"},
     "https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research?hub=387": {"zh-TW": "年齡", "en": "age", "zh-Hans": "年龄"},
     "https://education.ec.europa.eu/focus-topics/digital-education/actions/plan/ethical-guidelines-for-educators-on-using-artificial-intelligence": {"zh-TW": "AI Act", "en": "AI Act", "zh-Hans": "AI Act"},
     "https://www.teachai.org/toolkit": {"zh-TW": "校方政策", "en": "school policy", "zh-Hans": "校方政策"},
@@ -544,8 +544,9 @@ RESOURCE_LIMIT_TOKENS = {
 DEVELOPER_ROW_FACTS = {
     "https://code.claude.com/docs/en/overview": (("coding agent",), ("CLI", "IDE", "desktop", "cloud")),
     "https://github.com/openai/codex": (("coding agent",), ("app", "CLI", "IDE", "cloud")),
-    "https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent": (("coding agent", "code assistant"), ("GitHub", "IDE", "CLI", "app")),
+    "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github": (("coding agent", "code assistant"), ("GitHub", "IDE", "CLI", "app")),
     "https://docs.grok.com/build": (("coding agent", "AI editor"), ("IDE", "CLI", "cloud", "SDK")),
+    "https://antigravity.google/docs/getting-started/": (("coding agent",), ("app", "IDE", "CLI", "cloud")),
     "https://github.com/anomalyco/opencode": (("coding agent", "harness"), ("terminal", "desktop")),
     "https://github.com/earendil-works/pi": (("coding agent", "harness"), ("terminal", "SDK", "RPC")),
     "https://github.com/Aider-AI/aider": (("coding agent", "pair programmer"), ("CLI",)),
@@ -555,7 +556,6 @@ DEVELOPER_ROW_FACTS = {
     "https://github.com/OpenHands/OpenHands": (("software-development agent platform",), ("web", "CLI", "SDK", "cloud")),
     "https://github.com/obra/superpowers": (("workflow collection",), ("agent plugin", "skills")),
     "https://github.com/yamadashy/repomix": (("repo context packer",), ("CLI", "MCP")),
-    "https://github.com/RooCodeInc/Roo-Code": (("coding agent",), ("VS Code extension",)),
 }
 FRESHNESS = {
     "researcher": (
@@ -572,19 +572,19 @@ FRESHNESS = {
     ),
     "teacher": (
         "<!-- freshness: canonical=branches/for-teacher.md; "
-        "verified_on=2026-08-29; "
+        "verified_on=2026-12-22; "
         "scope=education-guidance,student-data,assessment,tool-availability,project-status; "
         "max_age_days=90 -->"
     ),
     "knowledge-worker": (
         "<!-- freshness: canonical=branches/for-knowledge-worker.md; "
-        "verified_on=2026-08-29; "
+        "verified_on=2026-12-22; "
         "scope=apps,connectors,mcp,workflow-automation,permissions,project-status; "
         "max_age_days=90 -->"
     ),
     "everyday-user": (
         "<!-- freshness: canonical=branches/for-everyday-users.md; "
-        "verified_on=2026-08-29; "
+        "verified_on=2026-12-22; "
         "scope=chat-apps,connectors,privacy,project-status; "
         "max_age_days=90 -->"
     ),
@@ -1006,7 +1006,7 @@ def test_knowledge_worker_distinguishes_apps_mcp_and_automation(locale: str) -> 
     assert re.search(r"connector.{0,120}(app|renam)|連接器.{0,120}(App|改稱)|连接器.{0,120}(App|改称)", visible, re.DOTALL | re.IGNORECASE)
     non_interchangeable = {
         "zh-TW": "名稱不能互換",
-        "en": "names are not interchangeable",
+        "en": "these three names mean different things",
         "zh-Hans": "名称不能互换",
     }[locale]
     assert non_interchangeable.casefold() in visible.casefold(), (locale, non_interchangeable)
@@ -1188,8 +1188,8 @@ def test_track_b_handoff_uses_real_files_and_a_check_that_has_failed(suffix: str
     assert f"../examples/stage-5/tool-calling-tutor/README{suffix}.md" in stage
     checks = stage.split('id="track-a-check"', 1)[1].split('id="reference"', 1)[0]
     assert f"](harness-and-loop{suffix}.md)" in checks and "diary.txt" in checks
-    shared = visible("stages/harness-and-loop").split("## ✅", 1)[1]
-    assert f"](../tracks/cli/A3-cli-production{suffix}.md)" in shared
+    assert f"](review-and-trim{suffix}.md)" in visible("stages/harness-and-loop").split("## ✅", 1)[1]
+    assert f"](../tracks/cli/A3-cli-production{suffix}.md)" in visible("stages/review-and-trim").split("## ✅", 1)[1]
     # One tool is confined to one folder, and a file outside it proves the limit.
     files = stage.split('id="connect-recipes"', 1)[1].split('id="before-you-connect"', 1)[0]
     assert all(item in files for item in ("--read-only", "--confine-roots", "diary.txt", "tomato-egg.txt"))
@@ -1298,7 +1298,8 @@ def test_everyday_user_personal_agents_are_visible_products_with_scoped_verifica
     text = PAGES["everyday-user"][locale].read_text(encoding="utf-8")
     section = _personal_agent_section(locale)
     details = _personal_agent_details(locale)
-    assert "**Approval Gate**" in section
+    gate = {"zh-TW": "**人工核准關卡**", "en": "**Approval Gate**", "zh-Hans": "**人工批准关卡**"}[locale]
+    assert gate in section
     for term in ("2026-10-02 UTC", "2026-10-16 UTC"):
         assert term in _resource_intro(locale), (locale, term)
     visible = _without_details(text)
@@ -1310,8 +1311,8 @@ def test_everyday_user_personal_agents_are_visible_products_with_scoped_verifica
         "https://learn.chatgpt.com/docs/dots",
         "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/",
         "https://www.facebook.com/business/news/more-ways-to-grow-your-small-business-with-muse",
-        "https://docs.x.ai/grok-bot/overview",
-        "https://docs.x.ai/build/overview",
+        "https://docs.grok.com/grok-bot/overview",
+        "https://docs.grok.com/build/overview",
         "https://grok.com/news/grok-bot-1-0",
         "https://docs.grok.com/x-subscription/grok-bot",
     ):
@@ -1359,7 +1360,7 @@ def test_everyday_user_muse_shows_taiwan_and_keeps_action_approval(locale: str) 
 
 @pytest.mark.parametrize("locale", ("zh-TW", "en", "zh-Hans"))
 def test_everyday_user_grok_bot_keeps_shared_workspace_and_plan_boundaries(locale: str) -> None:
-    bullet = _personal_agent_bullet(locale, "https://docs.x.ai/grok-bot/overview")
+    bullet = _personal_agent_bullet(locale, "https://docs.grok.com/grok-bot/overview")
     assert all(term in bullet for term in (
         "Grok Bot 1.0", "Slack", "Microsoft Teams", "Team", "Enterprise", "Premium", "Super", "Ultra",
         "Grok Build", "https://docs.grok.com/x-subscription/grok-bot",
@@ -1376,7 +1377,7 @@ def test_everyday_user_grok_bot_keeps_shared_workspace_and_plan_boundaries(local
 OFFICIAL_PERSONAL_AGENT_RESOURCE_URLS = (
     "https://learn.chatgpt.com/docs/dots",
     "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/",
-    "https://docs.x.ai/grok-bot/overview",
+    "https://docs.grok.com/grok-bot/overview",
 )
 PERSONAL_AGENT_RESOURCE_URLS = OFFICIAL_PERSONAL_AGENT_RESOURCE_URLS + (
     "https://instinct.com/",
@@ -1774,7 +1775,7 @@ def test_research_question_has_sources_a_comparison_and_a_copyable_prompt(locale
     prompt = re.search(r"```text\n(.+?)\n```", warmup, re.DOTALL)
     assert prompt and all(name in prompt[1] for name in ("Liu", "Gao"))
     terms = {"zh-TW": "工具條款", "en": "terms", "zh-Hans": "工具条款"}
-    chat = {"zh-TW": "一般聊天工具", "en": "regular chat tool", "zh-Hans": "一般聊天工具"}
+    chat = {"zh-TW": "一般聊天工具", "en": "into a chat", "zh-Hans": "一般聊天工具"}
     for token in (terms[locale], chat[locale]):
         assert token in warmup[:prompt.start()]
 
@@ -1862,11 +1863,12 @@ def test_developer_identity_and_surface_are_separate_axes() -> None:
             assert "coding agent" in row.casefold()
             for surface in surfaces:
                 assert surface.casefold() in row.casefold()
-        assert re.search(
-            r"Roo Code.{0,300}(archived|封存|历史|歷史)",
-            re.sub(r"<[^>]*>", "", text),
-            re.DOTALL | re.IGNORECASE,
-        )
+        # An archived tool gives a new reader nothing to pick. Its row went to a
+        # maintained one, and the tool must not come back as a suggestion.
+        assert "roo code" not in text.casefold() and "roocodeinc" not in text.casefold()
+        entries = _without_details(text).split("## 📚", 1)[1].split("## 📖", 1)[0]
+        for tool in ("Claude Code", "OpenAI Codex", "GitHub Copilot", "Google Antigravity", "OpenCode", "Cline"):
+            assert f"/> {tool}" in entries, tool
         assert re.search(
             r"continuedev/continue.{0,500}(read-only|不再積極維護|不再积极维护)",
             text,
@@ -1921,8 +1923,8 @@ def test_new_personal_agent_english_sentences_fit_written_style() -> None:
 @pytest.mark.parametrize("separator", (" ", "\n"))
 def test_personal_agent_english_length_guard_rejects_wrapped_review_sentence(separator: str) -> None:
     text = PAGES["everyday-user"]["en"].read_text(encoding="utf-8")
-    fixed = "Personal Agents checked `2026-10-02 UTC` and `2026-10-16 UTC`, others `2026-08-29 UTC`."
-    overlong = "Other resources retain their `2026-08-29 UTC` status check; Personal Agent entries were added or re-verified on `2026-10-16 UTC`" + separator + "and receive three stars as optional concrete product examples to compare, rather than required tools."
+    fixed = "Personal Agents checked `2026-10-02 UTC` and `2026-10-16 UTC`, others `2026-12-22 UTC`."
+    overlong = "Other resources retain their `2026-12-22 UTC` status check; Personal Agent entries were added or re-verified on `2026-10-16 UTC`" + separator + "and receive three stars as optional concrete product examples to compare, rather than required tools."
     assert fixed in text
     with pytest.raises(AssertionError):
         _assert_new_personal_agent_english_sentences_fit_written_style(text.replace(fixed, overlong))
@@ -1953,10 +1955,10 @@ def test_track_b_project_has_a_fresh_start_and_a_safe_handover(suffix: str) -> N
                 if line.startswith("- **") and "Skill" in line)
     assert recipe in card and when in card
     b2 = lesson("tracks/cli/code-and-test")
-    install = f"](../../resources/first-python{suffix}.md#developer-tools)"
+    install = f"](../../resources/first-python{suffix}.md#first-local-exercise)"
     steps = [b2.index(step) for step in (install, "git init\n", "git add .\n", 'git commit -m "Start"')]
     assert steps == sorted(steps)
-    assert "git --version" in lesson("resources/first-python").split('id="developer-tools"', 1)[1]
+    assert "git --version" in lesson("resources/first-python").split('id="first-local-exercise"', 1)[1]
     # The hook log is written next to the hook, so keep it out of the shared project.
     separate = {"": "另開一個空資料夾", ".zh-Hans": "另开一个空文件夹", ".en": "a separate empty folder"}[suffix]
     hook = next(line for line in lesson("stages/harness-and-loop").splitlines() if "`.claude/hooks/log-tool.py`" in line)
@@ -1992,6 +1994,7 @@ def test_track_b_project_has_a_fresh_start_and_a_safe_handover(suffix: str) -> N
 
 @pytest.mark.parametrize("suffix", ("", ".en", ".zh-Hans"))
 def test_b5_workflow_is_read_only_pinned_and_really_fails(suffix: str, tmp_path: Path) -> None:
+    import os
     import shutil
     import subprocess
     import sys
@@ -2027,7 +2030,10 @@ def test_b5_workflow_is_read_only_pinned_and_really_fails(suffix: str, tmp_path:
     for content, passed, shown in ((fixed, True, "OK"), (fixed + "oops\n", False, "NameError"), (fixed, True, "OK")):
         program.write_text(content, encoding="utf-8")
         command = [sys.executable, "-B", *check["run"].split()[1:]]
-        result = subprocess.run(command, cwd=project, capture_output=True, text=True, encoding="utf-8", timeout=30)
+        result = subprocess.run(
+            command, cwd=project, capture_output=True, text=True, encoding="utf-8", timeout=30,
+            env={**os.environ, "PYTHONIOENCODING": "utf-8"},
+        )
         assert (result.returncode == 0) == passed and shown in result.stderr
 
 

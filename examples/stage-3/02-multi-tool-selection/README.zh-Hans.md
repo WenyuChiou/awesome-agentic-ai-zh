@@ -5,10 +5,11 @@
 # 练习 2：多工具选择
 
 对应 [C1 — 工具使用与第一个 Agent Loop](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md) 练习 2。
-> 🎓 **学习模式**：先运行提供的 `starter.py`（`python starter.py`），然后只改一个小地方，再重新运行现有测试 `python test.py`。如果测试失败，就撤销或修正这一个改动，再试一次。不需要重命名文件，也不需要重写整份解答。完整方法见 [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md)。
+> 🎓 **学习模式**：先运行提供的 `starter.py`（`python starter.py`），然后只改一个小地方，再重新运行现有测试 `python test.py`。如果测试失败，就撤销或修正这一个改动，再试一次。不需要重命名文件，也不需要重写整份解答。完整方法见 [`docs/HOW_TO_USE.zh-Hans.md`](../../../docs/HOW_TO_USE.zh-Hans.md)。
 
 > 📚 **先看助手怎么选工具。** 找出三个工具的说明。哪一句让你知道该用 `calculator` 算这道题？
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ 中文圈最完整、章节式 + 16 种 production 能力。**本练习对应 hello-agents 的 tool-calling / multi-tool dispatch 章节**
+>
+> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章节的中文教材。**本练习对应 hello-agents 的 tool-calling / multi-tool dispatch 章节**
 > - [Anthropic Tool Use Cookbook](https://github.com/anthropics/claude-cookbooks/tree/main/tool_use)（单工具→多工具→parallel 完整 notebook）
 > - 完整 references 见 [C1 精选 Projects](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md#-精选-projects)
 
@@ -21,10 +22,11 @@
 
 ### Path A（默认、本机免费）
 
+先打开 Ollama。需要手动启动时，**另开一个终端**运行 `ollama serve`，让那个窗口保持打开，再回到原来的窗口。
+
 ```powershell
 pip install -r requirements.txt
 ollama pull qwen2.5:3b
-ollama serve
 python starter.py
 ```
 
@@ -38,7 +40,7 @@ $env:ANTHROPIC_API_KEY = "your-key"
 python starter_anthropic.py
 ```
 
-预算：每次先预留 **$0.05**。实际费用按 `输入 tokens × $1 / 1,000,000 + 输出 tokens × $5 / 1,000,000` 计算，Tool Use 还会加入 prompt tokens；价格查核日：`2026-08-27`。
+预算：每次先预留 **$0.05**。实际费用按 `输入 tokens × $1 / 1,000,000 + 输出 tokens × $5 / 1,000,000` 计算，Tool Use 还会加入 prompt tokens；价格核查日：`2026-08-27`。
 
 预期看到（Path A、本机）：
 
@@ -77,11 +79,11 @@ python test_anthropic.py  # 验 Path B (Anthropic) starter_anthropic.py 逻辑
 
 - `calendar_lookup` 描述只说“行事历”就会跟 `web_search` 边界模糊；明写“查特定日期事件”才好
 - `web_search` 适合“外部 / 近期 / 不确定信息”、`calculator` 只处理算式；边界写越清楚、模型越少误判
-- 不同模型对 description 质量的反应可能不同；不要预设哪一个一定更稳，用同一组固定 eval 实测
+- 不同模型对 description 质量的反应可能不同；不要认定哪一个一定更稳，用同一组固定 eval 实测
 
 ## 想看更聪明的答案？
 
-预设用固定 ID `claude-haiku-4-5-20251001`。想比较 sonnet 时：
+默认用固定 ID `claude-haiku-4-5-20251001`。想比较 sonnet 时：
 
 ```powershell
 $env:MODEL = "claude-sonnet-5"; python starter_anthropic.py
@@ -93,8 +95,10 @@ $env:MODEL = "claude-sonnet-5"; python starter_anthropic.py
 $env:MODEL = "qwen2.5:7b"; python starter.py
 ```
 
+`MODEL` 会一直留在这个终端。想换回默认，执行 `Remove-Item Env:MODEL`（macOS／Linux 用 `unset MODEL`）。
+
 ## 延伸
 
-- **加更多 tool**：在 `TOOLS_SPEC` + `TOOL_IMPL` 补一个 entry 即可
+- **加更多 tool**：在 `TOOLS_SPEC`、`TOOL_IMPL` 和 `TOOL_FIELDS` 各补一笔
 - **改成多轮 ReAct**：把单轮 call 包进 while loop，看 [`../03-react-from-scratch/`](../03-react-from-scratch/)
 - **schema 细节**：看 [`../06-schema-design/`](../06-schema-design/) 比较 bad / good schema 对选择正确率的影响

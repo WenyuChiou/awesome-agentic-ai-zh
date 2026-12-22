@@ -1,221 +1,244 @@
-# Advanced subagent usage — Description Patterns / Composition / Debug
+# Going Further with Subagents: Descriptions, Teamwork and Debugging
 
 > [繁體中文](./subagent-advanced.md) | [简体中文](./subagent-advanced.zh-Hans.md) | **English**
 
 > 📋 Have you tried the built-in subagents in [B4, section 5.5](../stages/05-claude-code-ecosystem.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature) and the [cookbook](./subagent-cookbook.en.md)? Here you’ll learn to **write a subagent**, **split work across several subagents** and **debug a failed run**.
 >
-> ⚠️ **Before you start**, review the common misconceptions in B4, section 5.5, and the 15 cookbook scenarios. Check that you know when to use a built-in subagent.
+> ⚠️ **Before you start**, read [Three Checks Before Dispatching a Subagent](../stages/05-claude-code-ecosystem.en.md#subagent-preflight-checks) in B4, section 5.5, and the 15 cookbook scenarios. Check that you know when to use a built-in subagent.
 
 ---
 
-## How to Read This Doc
+## How to use this page
 
-Three independent advanced topics. Jump to the section you need:
+The three topics stand alone. Go straight to the one you need:
 
 <div align="center" markdown="1">
 
-| Your question | Read |
+| Your question | Go to |
 |:---|:---|
-| I wrote a subagent, but Claude never dispatches it proactively. Why? | [§1 How to Write a Description That Triggers Proactive Dispatch](#1-how-to-write-a-description-that-triggers-proactive-dispatch) |
-| I want to run 2-3 subagents as a pipeline or in parallel. How should I design that? | [§2 How to Design Composition Patterns](#2-how-to-design-composition-patterns) |
-| A subagent fails or ignores its settings. Where should I look first? | [§3 Debugging Tools for Custom Subagents](#3-debugging-tools-for-custom-subagents) |
+| I wrote a subagent, but Claude never uses it on its own | [§1 Write the description](#description) |
+| I want two or three subagents to work together | [§2 Split up the work](#patterns) |
+| A subagent fails or ignores its settings | [§3 Where to look first](#debug) |
 
 </div>
 
-Each section stands alone; skim or jump around as needed.
-
 ---
 
-## §1 How to Write a Description That Triggers Proactive Dispatch
+<a id="description"></a>
+<a id="1-how-to-write-a-description-that-triggers-proactive-dispatch"></a>
 
-How does the main session decide which subagent to dispatch? It reads the frontmatter at the top of `.claude/agents/<name>.md` (**frontmatter** = the YAML settings block at the very top of the file, wrapped in `---`) and specifically the **`description`** field. **The wording affects dispatch probability**. Below are 4 common bugs and fixes:
+## §1 Write a description so Claude picks your subagent on its own
 
-### Bug 1: The description is too abstract, so Claude does not know when to dispatch it
+A subagent’s settings file goes in `.claude/agents/<name>.md`. The block at the very top, wrapped in two `---` lines, is the settings block (frontmatter). Claude mostly reads the **`description`** in it to decide whether to use the subagent.
 
-❌ **Bad pattern**:
+Here are four common problems and how to fix them:
+
+### Problem 1: Too vague, so Claude can’t tell when to use it
+
+❌ **Before**:
+
 ```yaml
 description: A helpful code reviewer.
 ```
-**Problem**: “helpful” is empty, and “reviewer” is generic. Claude cannot see “under what condition should I dispatch this,” so it waits until the user explicitly names it.
 
-✅ **Better** (specific trigger condition + scope):
+**What’s wrong**: It says the reviewer is “helpful,” but not when to call it. Claude can only wait for you to ask by name.
+
+✅ **After** (say when to use it and what it does):
+
 ```yaml
-description: Use PROACTIVELY when the user has staged ≥ 50 lines of changes and is about to commit. Reviews staged diff for security issues, style violations, missing error handling, and test gaps. Returns per-category PASS/FAIL + concrete fix list.
+description: Use proactively when the user has staged ≥ 50 lines of changes and is about to commit. Reviews staged diff for security issues, style violations, missing error handling, and test gaps. Returns per-category PASS/FAIL + concrete fix list.
 ```
-**Why this is better**: (1) `PROACTIVELY` is a strong signal word, (2) the trigger is explicit: “staged ≥ 50 lines + about to commit,” (3) it lists the 4 things the subagent checks, and (4) it states the return format.
+
+**Why it works**: It tells Claude to step in (`proactively`), names a clear moment, lists the four things it checks, and says what it hands back.
 
 ---
 
-### Bug 2: `PROACTIVELY` is present, but the condition is too broad
+### Problem 2: It says `proactively`, but covers too much
 
-❌ **Bad pattern**:
-```yaml
-description: Use PROACTIVELY for all code-related tasks.
-```
-**Problem**: “all code-related” is too broad. Claude will dispatch it for every coding task; even “fix this typo” triggers it, which becomes noise.
+❌ **Before**:
 
-✅ **Better** (narrow the condition):
 ```yaml
-description: Use PROACTIVELY when a commit is about to land that modifies authentication, database queries, or API routes — these are high-risk surface areas needing extra review.
+description: Use proactively for all code-related tasks.
 ```
-**Why this is better**: It limits dispatch to **high-risk surfaces** (auth / DB / API) and avoids over-triggering.
+
+**What’s wrong**: “All code-related tasks” is too broad. It may step in when you only asked Claude to fix a typo.
+
+✅ **After** (narrow it down):
+
+```yaml
+description: Use proactively when a commit is about to land that modifies authentication, database queries, or API routes — these are high-risk surface areas needing extra review.
+```
+
+**Why it works**: It steps in only where a mistake would hurt: sign-in, the database and the API.
 
 ---
 
-### Bug 3: `PROACTIVELY` is missing, so the subagent can only wait passively
+### Problem 3: No `proactively`, so it waits for you
 
-❌ **Bad pattern**:
+❌ **Before**:
+
 ```yaml
 description: Reviews code when asked.
 ```
-**Problem**: Without `PROACTIVELY`, Claude only dispatches it when the user explicitly says “review this.” If the user does not think to ask for a review, the review never happens.
 
-✅ **Better** (add PROACTIVELY + a trigger scenario):
+**What’s wrong**: It only reviews when someone asks. If you forget to ask, it never shows up.
+
+✅ **After** (add `proactively` and a clear moment):
+
 ```yaml
-description: Code reviewer. Use PROACTIVELY when staged changes touch test files but the test count didn't increase — likely missing test coverage for new logic.
+description: Code reviewer. Use proactively when staged changes touch test files but the test count didn't increase — likely missing test coverage for new logic.
 ```
 
-> 💡 **Passive vs proactive**:
-> - **Need an always-on safety net** (for example, security review) → use `PROACTIVELY` + a clear trigger
-> - **Run only when the user explicitly asks** (for example, token-heavy deep research) → skip `PROACTIVELY` and use `use when user asks for ...`
+> 💡 **Should it step in, or wait for you?**
+>
+> - **You want it to check on its own** (security problems, for example): write `proactively`, then say exactly when to use it.
+> - **You’ll ask when you need it** (deep research that uses a lot of quota, for example): leave out `proactively` and write `Use when the user asks for ...`.
 
 ---
 
-### Bug 4: The description is too long for the picker’s preferences
+### Problem 4: So long that the point gets lost
 
-❌ **Bad pattern** (500+ words and too many irrelevant details):
+❌ **Before** (everything goes in):
+
 ```yaml
 description: This subagent performs comprehensive code review including security analysis, performance profiling, style enforcement, type checking, dependency auditing, license compliance, documentation completeness verification, test coverage assessment, accessibility validation, internationalization checks... (continues for paragraphs)
 ```
-**Problem**: Anthropic has **not announced a character limit** (as of 2026-05), but an overly long description still hurts: (1) it consumes context budget, (2) by the time Claude reaches the later text during dispatch decisions, the key point is diluted, and (3) when multiple subagents compete, a short precise description often beats a long exhaustive one.
 
-✅ **Better** (compress to 2-3 sentences with the most important trigger + scope):
+**What’s wrong**: Every description takes up room in your main conversation. Once the subagents you added pass 15,000 tokens of descriptions in total, [Claude Code shows a warning](https://code.claude.com/docs/en/sub-agents#understand-automatic-delegation). A long description also hides how this subagent differs from the others.
+
+✅ **After** (two or three sentences: when to use it, and what it covers):
+
 ```yaml
-description: Use PROACTIVELY before commits touching auth or payment code. Checks: hardcoded secrets, missing input validation, SQL injection risk. Returns issue list with file:line.
+description: Use proactively before commits touching auth or payment code. Checks: hardcoded secrets, missing input validation, SQL injection risk. Returns issue list with file:line.
 ```
 
-> 📌 **Description cheatsheet**:
-> 1. Start with `Use PROACTIVELY when X` or `Use when user asks for Y`
-> 2. List 2-4 **specific things it does** (not empty words like “helpful” or “comprehensive”)
-> 3. State the **return format** so the main session knows what shape it will receive
-> 4. **2-3 sentences is enough**: precise > complete
-> 5. **Description matching is semantic, not exact keyword matching**. Keywords help, but the trigger condition still has to be clear.
+> 📌 **Five tips for a good description**:
 >
-> 💡 **Language choice**: the `description` field is **best written in English**. Claude is trained heavily on English, and English trigger keywords such as `PROACTIVELY` are the most reliable.
+> 1. Open with when to use it: `Use proactively when ...` or `Use when the user asks for ...`.
+> 2. List two to four **specific things it does**. “Helpful” and “comprehensive” don’t count.
+> 3. Say what it hands back, such as a list of issues with line numbers.
+> 4. Two or three sentences are enough.
+> 5. Keep it distinct from your other subagents, so it’s clear which one fits the job.
+>
+> 💡 **Which language?** Any language you like. The official examples are in English, so English is easier to compare with them. What matters is a clear “when.”
 
 ---
 
-## §2 How to Design Composition Patterns
+<a id="patterns"></a>
+<a id="2-how-to-design-composition-patterns"></a>
 
-When you want to run 2+ subagents together, how should you compose them? The 3 patterns below are common community patterns:
+## §2 Split up the work between subagents
 
-![Subagent Composition — 3 Patterns](../resources/diagrams/subagent-composition-patterns.en.png)
+When you want to use two or more subagents, start with these three setups:
 
-> 📊 **The diagram above**: A — Parallel (most common) / B — Pipeline (multi-LLM orchestration) / C — Meta-Agent (NOT recommended, listed to avoid). See the full picture first, then read the details.
+![Three ways to split up work. In Pattern A nobody waits, so each helper looks up one thing at the same time. In Pattern B a step starts after the last one is done. In Pattern C a helper splits its own job again and hands the pieces to the next layer of helpers.](../resources/diagrams/subagent-composition-patterns.en.png)
 
-### Pattern A — Parallel Isolation (most common and simplest)
+> Ask one question first: does the next step wait for a result? If not, use A. If it does, use B. Use C only when the job you handed off has to be split again.
 
-**When to use it**: 3 tasks are **independent** and do not need to communicate. Examples:
+### Pattern A: At the same time (most common and simplest)
 
-- 4 files need the same audit (spawn 4 `general-purpose` subagents)
-- Run “code review” + “find related papers” + “write a changelog” as 3 independent tasks
+**When to use it**: The jobs are **separate** and don’t wait for each other. For example:
 
-**How to run it**: List independent tasks in one prompt and ask Claude to use separate subagents in parallel. Check the run status to see whether they actually overlap. Sending several messages does not guarantee parallel execution; concurrency depends on the tool and settings.
+- Before a day out, look up restaurants, trains and the weather at the same time.
+- Four files need the same check, so each file gets one subagent.
 
-**Cost**: Low (no coordination needed)
+**How to do it**: List the jobs in one prompt and ask Claude to give each one to a separate subagent. Then look at the run status to see whether they really overlap. Sending several messages does not guarantee that.
 
-**Trap**: The 3 subagents cannot see each other’s results. If there is a dependency, use Pattern B. Also, **do not let multiple subagents write to the same file at the same time**; that can cause write conflicts or file corruption.
+**Cost**: There’s no order to arrange, but every subagent uses its own share of your quota.
 
----
-
-### Pattern B — Pipeline Chaining (multi-step collaboration)
-
-**When to use it**: The task needs a **step order**, and the previous step’s output is the next step’s input. Examples:
-
-- Multi-LLM workflow: Claude planner → Codex implementer → Gemini reviewer
-- Literature-research pipeline: splitter divides the topic → multiple researchers run sub-queries → reconciler merges the draft
-
-**How to run it**: write a skill / orchestrator, such as the [agent-collab-workspace](https://github.com/WenyuChiou/agent-collab-skills) plugin, and let it dispatch subagents in order. **Having the main session call each one manually is tedious and error-prone**.
-
-**Cost**: Medium (requires coordination logic and `.coord/` intermediate files)
-
-**Trap**: (1) Every added step increases the failure surface, and (2) one subagent failure can block the whole pipeline, so every step needs acceptance criteria.
+**Watch out for**: Subagents can’t see each other’s results. If one job has to wait for another, use Pattern B. Also, **don’t let two subagents edit the same file at the same time**. The later one may overwrite the earlier one.
 
 ---
 
-### Pattern C — Meta-Agent (**not recommended**, included as a pitfall)
+### Pattern B: One after another
 
-**Why it exists**: In theory, “one subagent writes more subagents” sounds elegant.
+**When to use it**: A step needs the result of the step before it. For example:
 
-**Why it is not recommended**:
+- Put a reading list together, write up the notes, then check them.
+- One makes a plan, one changes the code to match it, and the last one checks.
 
-1. **Context explosion risk**: a subagent writes a subagent that writes a subagent... and it gets out of control
-2. **No one audits the newly created agent**: it may create a dangerous tools allowlist
-3. **Anthropic’s official examples do not use this pattern**: the community has not developed a reliable pattern either
-4. **Debugging nightmare**: when something fails, it is unclear whether the original prompt, the meta-agent, or the generated agent is at fault
+**How to do it**: Write the order down as a Skill, so Claude can send out one step at a time. [agent-collab-skills](https://github.com/WenyuChiou/agent-collab-skills) is a ready-made example. If you call each one by hand every time, it’s easy to miss a step.
 
-**What to do instead**: When you notice a repeated task and think “I should write a meta-agent,” **use a skill or template instead**. Do not take the meta-agent route.
+**Cost**: Besides the quota for each step, you need to save the results in between so the next step can use them.
+
+**Where it goes wrong**: the more steps there are, the more likely one goes wrong. One bad step holds up the rest. For every step, write down what “done” means.
 
 ---
 
-### How to choose among the 3 patterns
+<a id="pattern-c--meta-agent-not-recommended-included-as-a-pitfall"></a>
+
+### Pattern C: A subagent sends out more subagents
+
+**When to use it**: The job you handed off can be split again. For example, a code-review subagent finds two suspicious spots, then sends one subagent to check each of them.
+
+**How to do it**: In Claude Code, a subagent can start its own subagents by default, [up to three layers below the main conversation](https://code.claude.com/docs/en/sub-agents#let-subagents-spawn-their-own-subagents) (checked 2026-12-22). If a subagent has a `tools` list, `Agent` must be on it, or it can’t send out others.
+
+**Watch out for**:
+
+- More layers use more quota and make it harder to find which one went wrong. If Pattern A can do the job, use A first.
+- To stop one subagent from sending out others, leave `Agent` out of its `tools` list.
+- To turn this off everywhere, set the environment variable `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` to `1`.
+- For subagents you use often, write the settings file yourself and check which tools it can use. Don’t let an agent add new ones as it works.
+
+---
+
+### Which setup fits?
 
 <div align="center" markdown="1">
 
 | Your situation | Use |
 |:---|:---|
-| 3 independent tasks, each returning to the main session | **Pattern A** |
-| Multi-step collaboration with input → output dependencies | **Pattern B** |
-| You want to “automatically generate subagents” | **Do not do this** (ask why; usually a skill / template is a better fit) |
+| Several separate jobs, each handing back a result | **Pattern A** |
+| A step needs the result of the step before it | **Pattern B** |
+| The job you handed off has to be split again | **Pattern C** (limit the tools and layers first) |
 
 </div>
 
-**Does one task depend on another?** Three assistants can each check a different source at the same time (Pattern A). If one needs the reading list before writing a summary, do those steps in order (Pattern B).
-
 ---
 
-## §3 Debugging Tools for Custom Subagents
+<a id="debug"></a>
+<a id="3-debugging-tools-for-custom-subagents"></a>
 
-> 📌 **Different angle from [B4 5.5 §Clarifying 5 Gotchas](../stages/05-claude-code-ecosystem.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature)**:
-> The 5.5 Gotchas are **best-practice-oriented**: things to pay attention to when writing a subagent
-> If a subagent fails, check these **5 places** first.
-> 3 topics overlap (tools / model / memory), but the angle differs; read both for full coverage
+## §3 When a subagent goes off track, where to look first
 
-You wrote `.claude/agents/<name>.md`, but the result is not what you expected. Here are 5 debug entry points:
+> 📌 Before you hand off work, go through the [three checks in B4, section 5.5](../stages/05-claude-code-ecosystem.en.md#subagent-preflight-checks).
+> If a subagent doesn’t do what you expected, check these **5 places** in order.
 
-### Debug entry point 1: Confirm Claude Code can see your agent
+### Check 1: Can Claude Code see it?
 
 Ask in the Claude Code conversation:
 
 ```text
 Which subagents can you use right now?
 ```
-**Expected**: The answer includes the name you wrote. If it does **not**:
 
-- The file is in the wrong location (it should be in `~/.claude/agents/<name>.md` for global or `<repo>/.claude/agents/<name>.md` for project-level; **when names collide, project-level overrides global**)
-- YAML frontmatter syntax is invalid (for example, `---` is not wrapped correctly or the `name:` field is misspelled)
-- There is a name conflict (an agent with the same name was overridden)
+The answer should include the name you wrote. If it doesn’t, look for one of these:
 
----
-
-### Debug entry point 2: Confirm the description can be selected
-
-Run this prompt to test whether Claude dispatches the subagent on its own:
-```
-Describe one scenario that should trigger your subagent (without explicitly naming it), and see which agent Claude dispatches.
-```
-
-**Claude did not dispatch your agent**: the description does not make Claude see “I should dispatch this.”
-
-- Missing the `PROACTIVELY` keyword → add it
-- Condition is too abstract → rewrite it as a concrete trigger
-- Overlaps with another agent’s description → write the **distinctive** part
+- **It’s in the wrong place**: use `.claude/agents/<name>.md` for this project only, or `~/.claude/agents/<name>.md` for all your projects. If both have the same name, Claude Code uses the one in the project.
+- **The settings block has a mistake**: `---` must be on the first line of the file, and both `name` and `description` must be filled in.
+- **The name is taken**: another subagent has the same name. Pick a new one.
 
 ---
 
-### Debug entry point 3: Confirm tool permissions are correct
+### Check 2: Does the description say when to use it?
 
-The subagent is dispatched, then reports “I don't have access to X tool” — the `tools:` allowlist is missing an entry.
+Describe a moment when it should step in, but don’t say its name. See which one Claude picks. If yours checks code, for example, finish a change and say:
+
+```text
+I’m done with the change and ready to commit.
+```
+
+If Claude didn’t pick it, go back to [the description in §1](#description):
+
+- No `proactively`: add it.
+- The moment is too vague: name a specific one.
+- It sounds like another subagent: write down what’s different.
+
+---
+
+### Check 3: Does it have the tools it needs?
+
+If it reports “I don’t have access to X tool,” something is missing from the `tools:` list.
 
 ```yaml
 # Commonly forgotten tools:
@@ -226,15 +249,16 @@ tools:
   - Bash       # Run git / pytest
   - WebFetch   # Read external URLs
   - WebSearch  # Search the web
+  - Agent      # Only if it should send out subagents
 ```
 
-> ⚠️ **Trap**: Writing `tools:` as an **empty string** (`tools: ""`) or **omitting the field entirely** does not mean “no tools.” In both cases, the subagent **inherits every tool from the main session**. To restrict tools, **write the allowlist explicitly**.
+> ⚠️ **Leaving out `tools:` doesn’t mean “no tools.”** The subagent gets the tools your main conversation can use. To limit it, write the list.
 
 ---
 
-### Debug entry point 4: Confirm the model is not silently burning money
+### Check 4: Is it using a more expensive model?
 
-If a subagent does not specify `model:`, it uses the same model as the main session. If the main session is Opus, the subagent is also Opus, and token cost can burn 4x faster.
+Without `model`, a subagent uses the same model as the main conversation. For simple lookups, you can choose a smaller model, then compare the usage records.
 
 ```yaml
 # sonnet is enough for most tasks:
@@ -247,48 +271,52 @@ model: haiku
 # model: opus
 ```
 
-Check the token statistics Claude Code shows after the session ends (in the lower-right status bar or session summary), or use `/clear` and compare usage before and after.
+To see how much you’ve used, type `/usage` in Claude Code.
 
 ---
 
-### Debug entry point 5: Confirm the prompt is self-contained
+### Check 5: Is the task written out in full?
 
-A subagent **cannot see the main session conversation**. Every dispatch starts with a **fresh context**.
+A subagent **can’t see your earlier conversation**. It starts from scratch every time.
 
-❌ **Wrong prompt**:
+❌ **It can’t follow this**:
+
 ```
 Review the changes we discussed.
 ```
-The subagent cannot see what “we discussed” refers to, so it will guess.
 
-✅ **Correct prompt**:
+It doesn’t know what “we discussed” means, so it has to guess.
+
+✅ **It can follow this**:
+
 ```
 Review the staged changes in this repo (git diff --cached). Focus: security
 issues, error handling gaps. Per-issue: file:line + suggested fix.
 ```
-This is fully self-contained. The subagent can run from this prompt without any “previous context.”
+
+This one says it all: where to look, what to look for and how to report back.
 
 ---
 
-### 5-Point Quick Check
+### Quick lookup
 
 <div align="center" markdown="1">
 
-| Symptom | Debug entry point |
+| What you see | Check first |
 |:---|:---|
-| Claude does not list your subagent | Entry point 1 (file location / YAML syntax) |
-| Claude does not dispatch it proactively | Entry point 2 (description wording) |
-| The subagent reports “no access to X tool” | Entry point 3 (`tools:` allowlist) |
-| Token bill spikes | Entry point 4 (`model:` not specified) |
-| The subagent behaves strangely or goes off track | Entry point 5 (prompt is not self-contained) |
+| Claude doesn’t list your subagent | Check 1 (place and settings block) |
+| Claude never picks it on its own | Check 2 (description) |
+| It says a tool is missing | Check 3 (tool list) |
+| Your quota runs out fast | Check 4 (model) |
+| It does something you didn’t ask for | Check 5 (the full task) |
 
 </div>
 
 ---
 
-## Next Steps
+## Next steps
 
-- **More dispatch recipes** → [`subagent-cookbook.en.md`](./subagent-cookbook.en.md) (15 copy-paste dispatch prompts)
-- **Understand how subagents relate to skills / MCP** → [B4, section 5.5](../stages/05-claude-code-ecosystem.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature)
-- **Run multi-agent coordination** (Pattern B) → the [agent-collab-skills](https://github.com/WenyuChiou/agent-collab-skills) plugin
-- **Vocabulary quick lookup** → [`glossary.en.md` § 5. Claude Code ecosystem](./glossary.en.md#5-claude-code-ecosystem)
+- **More prompts you can copy** → [the cookbook](./subagent-cookbook.en.md)
+- **How subagents, Skills and MCP differ** → [B4, section 5.5](../stages/05-claude-code-ecosystem.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature)
+- **Several assistants, one after another** → [agent-collab-skills](https://github.com/WenyuChiou/agent-collab-skills)
+- **Look up a term** → [Subagent in the glossary](./glossary.en.md#subagent)

@@ -16,10 +16,10 @@
 
 ## 先跑不花模型费的测试
 
-在这个文件夹打开 PowerShell，直接复制：
+在这个文件夹打开 PowerShell，直接复制。macOS／Linux 用[另一组指令](#macos-linux)。
 
 ```powershell
-py -3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe test.py
 .\.venv\Scripts\python.exe test_anthropic.py
@@ -30,14 +30,10 @@ py -3.11 -m venv .venv
 <details markdown="1">
 <summary>Path A：用 Ollama 产生一条真 Trace</summary>
 
+先打开 Ollama。需要手动启动时，**另开一个终端**运行 `ollama serve`，让那个窗口保持打开，再回到原来的窗口。
+
 ```powershell
 ollama pull qwen3.5:4b
-ollama serve
-```
-
-另开 PowerShell：
-
-```powershell
 .\.venv\Scripts\python.exe starter.py
 ```
 
@@ -49,18 +45,41 @@ Ollama 不收模型 API 费，但硬件、电力与时间仍有成本。某些�
 <summary>Path B：记录 Anthropic 返回的 Usage</summary>
 
 ```powershell
-$env:ANTHROPIC_API_KEY = "贴上你的金钥"
-$env:MODEL = "claude-haiku-4-5-20251001"
+$env:ANTHROPIC_API_KEY = "粘贴你的密钥"
 .\.venv\Scripts\python.exe starter_anthropic.py
 ```
 
-Haiku 4.5 的单价是 input `$1 / 1M` tokens、output `$5 / 1M` tokens：
+程序默认用 `claude-haiku-4-5-20251001`。Haiku 4.5 的单价是 input `$1 / 1M` tokens、output `$5 / 1M` tokens：
 
 ```text
 估算费用 = (input_tokens × $1 / 1M) + (output_tokens × $5 / 1M)
 ```
 
-先设 `$1` provider spend limit。usage 是供应商对该次回复的计数栏位；不同 API 的栏位名称与涵盖范围可能不同。
+先设 `$1` provider spend limit。usage 是供应商对该次回复的计数字段；不同 API 的字段名称与涵盖范围可能不同。
+
+</details>
+
+<a id="macos-linux"></a>
+<details markdown="1">
+<summary>macOS／Linux 指令</summary>
+
+先跑测试，再用 Ollama 试一次。这条路不花模型费。
+
+```bash
+uv venv --python 3.11 --seed .venv
+./.venv/bin/python -m pip install -r requirements.txt
+./.venv/bin/python test.py
+./.venv/bin/python test_anthropic.py
+ollama pull qwen3.5:4b
+./.venv/bin/python starter.py
+```
+
+想比较 Claude，再执行这两行，会按用量计费。
+
+```bash
+export ANTHROPIC_API_KEY="粘贴你的密钥"
+./.venv/bin/python starter_anthropic.py
+```
 
 </details>
 
@@ -102,14 +121,14 @@ request_id
 - 吞掉 exception：外层误以为成功。应该“记录后再 raise”。
 - 把 Prompt 或原始 exception 信息全写入 log：可能泄漏个人信息、文件或 secret。先记录安全的错误类别，再做 redaction 与访问控制。
 - 每笔 trace 永久保存：成本与隐私风险会增加。先定 sampling、retention 和删除规则。
-- 自行换算 token 却标成 provider usage：估算与供应商栏位要分开命名。
+- 自行换算 token 却标成 provider usage：估算与供应商字段要分开命名。
 
 </details>
 
 ## 📚 必读与学习资源
 
 - ⭐⭐⭐⭐⭐ [Langfuse](https://github.com/langfuse/langfuse)：开源 traces、evals 与 prompt 管理。
-- ⭐⭐⭐⭐⭐ [Arize Phoenix](https://github.com/Arize-ai/phoenix)：OpenTelemetry 导向的观测工具；Elastic License 2.0（ELv2）限制对外提供托管服务。
+- ⭐⭐⭐⭐ [Arize Phoenix](https://github.com/Arize-ai/phoenix)：OpenTelemetry 导向的观测工具；Elastic License 2.0（ELv2）限制对外提供托管服务。
 - ⭐⭐⭐⭐⭐ [datawhalechina/hello-agents](https://github.com/datawhalechina/hello-agents)：章节式中文 Agent 教材，适合补完整背景。
 - ⭐⭐⭐⭐ [LangSmith](https://smith.langchain.com/)：适合 LangChain／LangGraph 生态。
 - ⭐⭐⭐⭐ [Helicone](https://www.helicone.ai/)：可用 proxy 方式收集 LLM 请求数据。
@@ -118,4 +137,4 @@ request_id
 
 完整清单见 [C4 精选 Projects](../../../stages/07-multi-agent-production.zh-Hans.md#-精选-projects范本--sdk--工具-collection)。
 
-<small>模型、价格、套件与连结查核：2026-08-28 UTC。</small>
+<small>模型、价格、依赖包与链接核查：2026-08-28 UTC。</small>

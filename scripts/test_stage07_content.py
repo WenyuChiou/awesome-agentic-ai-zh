@@ -31,30 +31,33 @@ DIAGRAMS = {
     ),
 }
 EVAL_DIAGRAM_ALT_MARKERS = {
-    "zh-TW": ("完整 Eval Case", "Input 只是其中一格"),
-    "en": ("complete Eval Case", "Input is only one part"),
-    "zh-Hans": ("完整 Eval Case", "Input 只是其中一格"),
+    "zh-TW": ("一題完整的 Eval Case 有七格，分成三排", "成功條件、禁止行為和選用的參考答案"),
+    "en": (
+        "A complete Eval Case has seven parts in three rows",
+        "success criteria, forbidden actions and an optional reference",
+    ),
+    "zh-Hans": ("一题完整的 Eval Case 有七格，分成三排", "成功条件、禁止行为和选用的参考答案"),
 }
 CONTROL_DIAGRAM_ALT_MARKERS = {
     "zh-TW": (
-        "Agent Harness 是工作環境",
-        "Workflow Graph 是帶分支的路線",
-        "Eval 用 Grader 檢查 Outcome 與 Trajectory",
+        "虛線框是 Agent Harness",
+        "請人核准後，Workflow Graph 分成兩路",
+        "Grader 檢查結果（Outcome）與過程（Trajectory）",
     ),
     "en": (
-        "Agent Harness is the work environment",
-        "Workflow Graph is the branching route",
-        "Eval uses a Grader to check Outcome and Trajectory",
+        "The dashed box is the Agent Harness",
+        "After approval the Workflow Graph splits",
+        "the Grader checks Outcome and Trajectory",
     ),
     "zh-Hans": (
-        "Agent Harness 是工作环境",
-        "Workflow Graph 是带分支的路线",
-        "Eval 用 Grader 检查 Outcome 与 Trajectory",
+        "虚线框是 Agent Harness",
+        "请人批准后，Workflow Graph 分成两路",
+        "Grader 检查结果（Outcome）与过程（Trajectory）",
     ),
 }
 CORE_LABELS = {
     "zh-TW": (
-        "Agent Harness（Agent 執行架構）",
+        "Agent Harness（執行架構）",
         "Agent Loop（Agent 迴圈）",
         "Workflow Graph（工作流程圖）",
         "Orchestration（編排）",
@@ -96,7 +99,7 @@ CORE_LABELS = {
         "Idempotency",
     ),
     "zh-Hans": (
-        "Agent Harness（Agent 执行架构）",
+        "Agent Harness（执行架构）",
         "Agent Loop（Agent 循环）",
         "Workflow Graph（工作流程图）",
         "Orchestration（编排）",
@@ -132,19 +135,19 @@ CORE_TABLE_HEADERS = {
         "先解決什麼",
         "核心詞",
         "白話解釋",
-        "本章用途／技術界線",
+        "這一章怎麼用",
     ),
     "en": (
         "What to solve first",
         "Core term",
         "Plain-language meaning",
-        "How this chapter uses it / technical boundary",
+        "In this chapter",
     ),
     "zh-Hans": (
         "先解决什么",
         "核心词",
         "通俗解释",
-        "本章用途／技术边界",
+        "这一章怎么用",
     ),
 }
 EVAL_SECTION_HEADINGS = {
@@ -212,7 +215,7 @@ CURRENT_FACT_URLS = {
     "https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/builder-and-execution",
     "https://openai.com/index/harness-engineering/",
     "https://www.anthropic.com/engineering/managed-agents",
-    "https://www.anthropic.com/engineering/harness-design-long-running-apps",
+    "https://www.anthropic.com/research/harness-design-long-running-apps",
     "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
     "https://opentelemetry.io/docs/concepts/signals/traces/",
     "https://github.com/earendil-works/pi",
@@ -469,15 +472,10 @@ def test_six_real_exercises_exist_and_the_four_step_core_path_is_visible(
     positions = []
     for folder in CORE_EXERCISE_DIRS:
         command = f"cd examples/stage-7/{folder}"
-        block_prefix = f"[ -d ../../../examples ] && cd ../../..\n{command}\n"
-        commands = visible.split(block_prefix, 1)[1].split("```", 1)[0]
-        if folder in ("03-observability", "05-deploy"):
-            assert commands.startswith("python -m venv .venv\n")
-            assert "py=.venv/Scripts/python.exe" in commands
-            assert "py=.venv/bin/python" in commands
-            assert '"$py" -m pip install -r requirements.txt && "$py" test.py' in commands
-        else:
-            assert commands.strip() == "python test.py"
+        block = visible.split(f"```bash\n{command}\n", 1)[1].split("```", 1)[0]
+        packages = "--with-requirements requirements.txt " if folder in ("03-observability", "05-deploy") else ""
+        # The same lines work in PowerShell, bash and zsh, and return to the project folder.
+        assert block.splitlines() == [f"uv run --python 3.11 {packages}python test.py", "cd ../../.."]
         positions.append(visible.index(command))
     assert positions == sorted(positions)
     assert "../examples/stage-7/01-multi-agent-debate/README" in visible

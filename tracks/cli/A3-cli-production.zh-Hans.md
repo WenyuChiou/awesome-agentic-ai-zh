@@ -4,7 +4,7 @@
 
 <a id="a3--把-cli-agent-接入安全的团队流程"></a><a id="a3--让-github-自动检查链接"></a><a id="a3--把-cli-agent-接进安全的团队流程"></a>
 
-> [← B、C 共用](../../stages/harness-and-loop.zh-Hans.md) · **路线 B · 用 Coding agent 开发** · 下一站：[结业专题](../../CAPSTONE.zh-Hans.md#track-a-project)
+> [← B、C 共用](../../stages/review-and-trim.zh-Hans.md) · **路线 B · 用 Coding agent 开发** · 下一站：[结业专题](../../CAPSTONE.zh-Hans.md#track-a-project)
 
 家人说：“番茄明天就到期了，清单能不能提醒先用掉？”
 
@@ -32,15 +32,17 @@
 
 </details>
 
-## 🧩 先认识三个核心词
+<a id="-先认识三个核心词"></a>
+## 🧩 先认识四个核心词
 
+- **分支（Branch）** 项目的一份分身。在上面改，不会动到正式版 `main`。
 - **合并请求（Pull Request，PR）** 把修改摊开来给人看，同意了才放进正式版本。
-- **持续集成（Continuous Integration，CI）** 每次有人送出修改，就自动检查一次。这里用 **GitHub Actions** 跑测试。
+- **持续集成（Continuous Integration，CI）** 每次有人提交修改，就自动检查一次。这里用 **GitHub Actions** 跑测试。
 - **审查（Review）** 合并前，由人看过差异和检查结果，再决定要不要收。
 
 ## 📚 必读
 
-1. [GitHub：关于合并请求](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests)　知道 PR 页面上每个标签页在看什么。
+1. [GitHub：关于合并请求](https://docs.github.com/en/pull-requests/get-started/about-pull-requests)　知道 PR 页面上每个标签页在看什么。
 2. [GitHub Actions 安全使用](https://docs.github.com/en/actions/reference/security/secure-use)　先看“只给需要的权限”。
 
 ## 🛠 动手练习
@@ -60,7 +62,7 @@ git remote add origin 你的网址
 git push -u origin main
 ```
 
-刷新页面，看到 `shopping.py` 就成功了。
+刷新页面，看到 `shopping.py` 就成功了。要你登录？做法在页尾的“卡住了”。
 
 <a id="cli-10"></a>
 ### 练习 2：请 GitHub 也跑一次测试
@@ -85,6 +87,8 @@ jobs:
       - run: python3 -m unittest
 ```
 
+意思是：有人开 PR，就在一台干净的电脑上跑测试。`contents: read` 只让它读文件，`timeout-minutes` 让它最多跑五分钟。
+
 **② 按 Commit changes**，直接存到 `main`。
 
 **③ 抓回自己的电脑。**
@@ -92,8 +96,6 @@ jobs:
 ```bash
 git pull
 ```
-
-这段的意思是：有人开 PR，就在一台干净的电脑上跑测试。`contents: read` 只让它读文件，`timeout-minutes` 让它最多跑五分钟。
 
 <a id="plan-first"></a>
 ### 练习 3：先看计划，再同意动手
@@ -123,7 +125,7 @@ git pull
 <a id="run-the-flow"></a>
 ### 练习 4：放手让它做完，再交给你
 
-计划没问题，就[切回可以改文件的模式](A1-cli-intro.zh-Hans.md#cli-1)，在**同一个对话**粘贴这段。
+计划没问题，就[切回可以改文件的模式](A1-cli-intro.zh-Hans.md#switch-mode)，在**同一个对话**粘贴这段。换模式会重开对话的话，先复制计划，再一起粘贴。
 
 ```text
 照计划做。
@@ -139,6 +141,8 @@ git pull
 不要提交，也不要上传。
 ```
 
+分享前检查的第 3 项会说“还有两个文件没存档”。这是正常的，因为你还没验收。
+
 **它停下来之后，换你验收。** 先执行 `python -m unittest`。再打开 `shopping.py`，把番茄的到期日改成 `2026-10-09`，保存后执行一次。
 
 ```bash
@@ -150,9 +154,9 @@ python shopping.py
 先用掉：番茄
 ```
 
-用词可能不太一样，有提醒番茄就好。看完把日期改回 `2026-10-12`，再用 `git diff` 确认差异里只剩新功能。
+用词和数量可能不太一样，有提醒番茄就好。看完把日期改回 `2026-10-12`，再用 `git diff` 确认差异里只剩新功能。
 
-**都对了，再存档上传。**
+**都对了，再存档上传。** 先执行 `git branch --show-current`，要看到 `use-soon`。看到 `main` 的话，先执行 `git switch -c use-soon`。
 
 ```bash
 git add shopping.py test_shopping.py
@@ -170,14 +174,14 @@ git push -u origin use-soon
 今天或明天到期的食材，
 会提醒先用掉。
 怎么确认：
-加了一题考题，全部通过。
+加了考题，全部通过。
 请帮我看：
 提醒的文字清楚吗？
 ```
 
 往下卷，等到 **Tests** 旁边出现绿色勾勾。
 
-**② 故意弄坏一次。** 在 PR 页切到 `use-soon` 分支，直接用网页编辑 `shopping.py`，最后加一行 `oops`，存到同一个分支。
+**② 故意弄坏一次。** 在 PR 页切到 `use-soon` 分支，直接用网页编辑 `shopping.py`，最后加一行 `oops`，前面不要有空格，存到同一个分支。
 
 你电脑上的检查管不到网页，所以存得进去。但是过一会儿，PR 会变成**红色叉叉**。点进去看，能找到 `NameError`。
 
@@ -224,7 +228,7 @@ git pull
 
 规则、Skill 和检查都存在项目里，拿到项目的人就有同一套。
 
-请家人或同事帮忙，先在 GitHub 项目的 **Settings → Collaborators** 邀请他。只有自己一个人？换一个文件夹，假装是新来的人。
+请家人或同事帮忙，先在 GitHub 项目的 **Settings → Collaborators** 邀请他。只有自己一个人？先执行 `cd ..` 离开这个文件夹，再假装是新来的人。
 
 ```bash
 git clone 你的网址 new-friend
@@ -255,14 +259,14 @@ git config core.hooksPath hooks
 - **从哪里查它做过什么？** 差异、测试结果和 PR 都是记录。
 - **做错了怎么还原？**
 
-有一题答不出来，就先维持原来的权限。助手升级后，也建议先在练习项目重跑一次练习 5，确认检查还挡得住。
+有一题答不出来，就先维持原来的权限。助手升级后，也建议先在练习项目重跑一次练习 5，确认检查还挡得住，再看看[规则能不能删短](../../stages/review-and-trim.zh-Hans.md#trim)。
 
 <a id="动手练习-cli-10让-pr-多一个只读检查员"></a><a id="ai-in-ci"></a>
 ### 选做：让 AI 也看一次 PR
 
 测试只会抓到考过的题目。可以再请另一个助手读差异，挑出可疑的地方。它只提供意见，决定的还是你。
 
-最简单的做法，是另开一个只读的新对话。
+最简单的做法，是另开一个只读的新对话，跟[上一页的练习 1](../../stages/review-and-trim.zh-Hans.md#review) 一样。
 
 ```text
 请看 use-soon 分支
@@ -276,7 +280,7 @@ git config core.hooksPath hooks
 <details markdown="1">
 <summary>想让 AI 在 GitHub 上自动审查？先看风险</summary>
 
-Claude Code 和 Codex 都有官方的 GitHub Action，可以在 PR 上留言。设置方式请看[Claude Code 官方文件](https://code.claude.com/docs/en/github-actions)或 [Codex 官方文件](https://learn.chatgpt.com/docs/github-action)。动手前先确认这几件事。
+Claude Code 和 Codex 都有官方的 GitHub Action，可以在 PR 上留言。设置方式请看 [Claude Code 官方文档](https://code.claude.com/docs/en/github-actions)或 [Codex 官方文档](https://learn.chatgpt.com/docs/github-action)。用 GitHub Copilot 或 Grok Build 的话，入口在[上一页](../../stages/review-and-trim.zh-Hans.md#review)。动手前先确认这几件事。
 
 - 只在自己的练习项目和自己开的分支测试。别人送来的 PR 可能藏着要助手照做的指令。
 - 密钥存在 GitHub 的 **Secrets**，不写进文件、提示词或记录。
@@ -303,33 +307,33 @@ Claude Code 和 Codex 都有官方的 GitHub Action，可以在 PR 上留言。�
 <table align="center">
 <thead><tr><th scope="col">分类</th><th scope="col">项目／文档</th><th scope="col">评分</th><th scope="col">用途</th><th scope="col">来源</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">安全连接 MCP</th><td><div data-field="entry"><strong>MCP Connect to local servers</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看什么：</strong> allowed directories 和明确授权</div><div data-field="when"><strong>何时使用：</strong> 第一次连接本地 server</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-local-servers">官方文档</a></div></td></tr>
-<tr><td><div data-field="entry"><strong>MCP Security Best Practices</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看什么：</strong> least privilege、scope 和 token handling</div><div data-field="when"><strong>何时使用：</strong> 要连接账户或远程服务前</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices">官方文档</a></div></td></tr>
-<tr><td><div data-field="entry"><strong><code>github-mcp-server</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看什么：</strong> <code>--read-only</code>、toolsets 和 tools allow-list</div><div data-field="when"><strong>何时使用：</strong> 要读取 GitHub PR／issue</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/github/github-mcp-server">GitHub repo</a></div></td></tr>
-<tr><td><div data-field="entry"><strong><code>servers</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看什么：</strong> reference implementation 和非 production-ready 警告</div><div data-field="when"><strong>何时使用：</strong> 学习协议或阅读示例代码</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/modelcontextprotocol/servers">GitHub repo</a></div></td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">安全连接 MCP</th><td><div data-field="entry"><strong>MCP Connect to local servers</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 怎么只开放指定的文件夹</div><div data-field="when"><strong>适用：</strong> 第一次接自己电脑上的工具</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-local-servers">官方文档</a></div></td></tr>
+<tr><td><div data-field="entry"><strong>MCP Security Best Practices</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 只给需要的权限，保护登录凭证</div><div data-field="when"><strong>适用：</strong> 要连账号或远程服务前</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices">官方文档</a></div></td></tr>
+<tr><td><div data-field="entry"><strong><code>github-mcp-server</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> <code>--read-only</code>，还有怎么挑要开的工具</div><div data-field="when"><strong>适用：</strong> 让助手读 GitHub 的 PR 和 issue</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/github/github-mcp-server">GitHub repo</a></div></td></tr>
+<tr><td><div data-field="entry"><strong><code>servers</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 官方示范用的服务器，写明不适合直接上线</div><div data-field="when"><strong>适用：</strong> 想看 MCP 服务器怎么写</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/modelcontextprotocol/servers">GitHub repo</a></div></td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="6" align="center" valign="middle" width="80">验证与审查</th><td><div data-field="entry"><strong>GitHub Actions Secure Use</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看什么：</strong> 最小权限、不可信输入、pin SHA</div><div data-field="when"><strong>何时使用：</strong> 编写任何带 secrets 的 workflow 前</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://docs.github.com/en/actions/reference/security/secure-use">官方文档</a></div></td></tr>
-<tr><td><div data-field="entry"><strong>Claude Code GitHub Actions</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看什么：</strong> 官方 setup、permissions 和 troubleshooting</div><div data-field="when"><strong>何时使用：</strong> 使用 Claude Code 运行 CI</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://code.claude.com/docs/en/github-actions">官方文档</a></div></td></tr>
-<tr><td><div data-field="entry"><strong><code>claude-code-action</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看什么：</strong> 官方示例和 action inputs</div><div data-field="when"><strong>何时使用：</strong> 从可执行模板开始</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/anthropics/claude-code-action">GitHub repo</a></div></td></tr>
-<tr><td><div data-field="entry"><strong>Codex GitHub Action</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看什么：</strong> permission profile、trigger 和输出</div><div data-field="when"><strong>何时使用：</strong> 使用 Codex 运行 CI</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://learn.chatgpt.com/docs/github-action">OpenAI 官方文档</a></div></td></tr>
-<tr><td><div data-field="entry"><strong><code>codex-action</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看什么：</strong> <code>:read-only</code> 和 safety strategy</div><div data-field="when"><strong>何时使用：</strong> 核对最新 inputs 和示例</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/openai/codex-action">GitHub repo</a></div></td></tr>
-<tr><td><div data-field="entry"><strong>Playwright CLI</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看什么：</strong> 从终端机打开网页、点按钮与截图</div><div data-field="when"><strong>何时使用：</strong> 改完本地测试页，验证按钮结果</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/microsoft/playwright-cli">GitHub repo</a> · Apache-2.0<br><small>核查：2026-11-19 UTC</small></div></td></tr>
+<tr><th scope="rowgroup" rowspan="6" align="center" valign="middle" width="80">验证与审查</th><td><div data-field="entry"><strong>GitHub Actions Secure Use</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 权限给最少、小心外人写的内容、固定版本</div><div data-field="when"><strong>适用：</strong> 检查流程要用到密钥前</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://docs.github.com/en/actions/reference/security/secure-use">官方文档</a></div></td></tr>
+<tr><td><div data-field="entry"><strong>Claude Code GitHub Actions</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 怎么设置、要给哪些权限</div><div data-field="when"><strong>适用：</strong> 在 GitHub 上用 Claude Code 检查</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://code.claude.com/docs/en/github-actions">官方文档</a></div></td></tr>
+<tr><td><div data-field="entry"><strong><code>claude-code-action</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 官方范例和可以填的字段</div><div data-field="when"><strong>适用：</strong> 想从现成范本开始</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/anthropics/claude-code-action">GitHub repo</a></div></td></tr>
+<tr><td><div data-field="entry"><strong>Codex GitHub Action</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 权限、什么时候启动、结果在哪里看</div><div data-field="when"><strong>适用：</strong> 在 GitHub 上用 Codex 检查</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://learn.chatgpt.com/docs/github-action">OpenAI 官方文档</a></div></td></tr>
+<tr><td><div data-field="entry"><strong><code>codex-action</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> <code>:read-only</code> 和安全设置</div><div data-field="when"><strong>适用：</strong> 查最新的字段和范例</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/openai/codex-action">GitHub repo</a></div></td></tr>
+<tr><td><div data-field="entry"><strong>Playwright CLI</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 从终端开网页、点按钮、截图</div><div data-field="when"><strong>适用：</strong> 改完网页，确认按钮还能用</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/microsoft/playwright-cli">GitHub repo</a> · Apache-2.0<br><small>核查：2026-11-19 UTC</small></div></td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">观察与评估</th><td><div data-field="entry"><strong><code>langfuse</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看什么：</strong> traces、usage 和 eval</div><div data-field="when"><strong>何时使用：</strong> 想把多次运行放在一起看</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/langfuse/langfuse">GitHub repo</a></div></td></tr>
-<tr><td><div data-field="entry"><strong><code>phoenix</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看什么：</strong> tracing 和 evaluation</div><div data-field="when"><strong>何时使用：</strong> 想在本机观察 AI 系统</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/Arize-ai/phoenix">GitHub repo</a></div></td></tr>
-<tr><td><div data-field="entry"><strong><code>helicone</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看什么：</strong> proxy／gateway 的数据流与隐私边界</div><div data-field="when"><strong>何时使用：</strong> 想从 gateway 收集 request 记录</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/Helicone/helicone">GitHub repo</a></div></td></tr>
-<tr><td><div data-field="entry"><strong><code>promptfoo</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看什么：</strong> eval cases 和 CI regression</div><div data-field="when"><strong>何时使用：</strong> 要比较改动前后是否退步</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/promptfoo/promptfoo">GitHub repo</a></div></td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">观察与评估</th><td><div data-field="entry"><strong><code>langfuse</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 每次执行的步骤、用量和分数</div><div data-field="when"><strong>适用：</strong> 想把多次执行放在一起看</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/langfuse/langfuse">GitHub repo</a></div></td></tr>
+<tr><td><div data-field="entry"><strong><code>phoenix</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 怎么记录步骤、怎么打分数</div><div data-field="when"><strong>适用：</strong> 想在本机观察执行过程</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/Arize-ai/phoenix">GitHub repo</a></div></td></tr>
+<tr><td><div data-field="entry"><strong><code>helicone</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 请求会先经过它，看清楚数据送去哪里</div><div data-field="when"><strong>适用：</strong> 想记录每一次模型调用</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/Helicone/helicone">GitHub repo</a></div></td></tr>
+<tr><td><div data-field="entry"><strong><code>promptfoo</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 怎么写考题、怎么每次自动跑</div><div data-field="when"><strong>适用：</strong> 比较修改前后有没有退步</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/promptfoo/promptfoo">GitHub repo</a></div></td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">分享 Skill／plugin</th><td><div data-field="entry"><strong>Claude Code Plugins</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看什么：</strong> plugin 结构、安装和 marketplace</div><div data-field="when"><strong>何时使用：</strong> 要为 Claude Code 打包</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://code.claude.com/docs/en/plugins">官方文档</a></div></td></tr>
-<tr><td><div data-field="entry"><strong><code>claude-plugins-official</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看什么：</strong> 官方管理的 plugin 目录</div><div data-field="when"><strong>何时使用：</strong> 寻找可读的正式示例</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/anthropics/claude-plugins-official">GitHub repo</a></div></td></tr>
-<tr><td><div data-field="entry"><strong><code>superpowers-marketplace</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="read"><strong>先看什么：</strong> 最小 marketplace 外壳</div><div data-field="when"><strong>何时使用：</strong> 理解 curator-only 结构</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/obra/superpowers-marketplace">GitHub repo</a></div></td></tr>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">分享 Skill／plugin</th><td><div data-field="entry"><strong>Claude Code Plugins</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 插件的结构、安装和上架</div><div data-field="when"><strong>适用：</strong> 把 Skill 打包给 Claude Code 用户</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://code.claude.com/docs/en/plugins/overview">官方文档</a></div></td></tr>
+<tr><td><div data-field="entry"><strong><code>claude-plugins-official</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 官方管理的插件目录</div><div data-field="when"><strong>适用：</strong> 想看正式的范例</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/anthropics/claude-plugins-official">GitHub repo</a></div></td></tr>
+<tr><td><div data-field="entry"><strong><code>superpowers-marketplace</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 一个插件市场最少要有什么</div><div data-field="when"><strong>适用：</strong> 想自己整理插件清单</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/obra/superpowers-marketplace">GitHub repo</a></div></td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">目录与完整示例</th><td><div data-field="entry"><strong><code>awesome-mcp-servers</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看什么：</strong> 先分类，再逐一检查来源和权限</div><div data-field="when"><strong>何时使用：</strong> 官方资源没有需要的 server 时</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/wong2/awesome-mcp-servers">GitHub repo</a></div></td></tr>
-<tr><td><div data-field="entry"><strong><code>superpowers</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看什么：</strong> Skill、规则和 workflow 如何组合</div><div data-field="when"><strong>何时使用：</strong> 完成最小流程后看完整示例</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/obra/superpowers">GitHub repo</a></div></td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">目录与完整示例</th><td><div data-field="entry"><strong><code>awesome-mcp-servers</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 照分类找，再逐一查来源和权限</div><div data-field="when"><strong>适用：</strong> 官方清单没有你要的工具时</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/wong2/awesome-mcp-servers">GitHub repo</a></div></td></tr>
+<tr><td><div data-field="entry"><strong><code>superpowers</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> Skill、规则和步骤怎么搭在一起</div><div data-field="when"><strong>适用：</strong> 做完这一站，想看完整例子</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/obra/superpowers">GitHub repo</a></div></td></tr>
 </tbody>
 </table>
 </div>
@@ -348,14 +352,14 @@ Claude Code 和 Codex 都有官方的 GitHub Action，可以在 PR 上留言。�
 
 四项都做到，路线 B 就走完了。
 
-- 想把整套流程用在工作上，就做[结业专题](../../CAPSTONE.zh-Hans.md#track-a-project)，整理报价和周报。
+- 想把整套流程用在工作上，就做[结业专题](../../CAPSTONE.zh-Hans.md#track-a-project)“用助手比价”。
 - 想让助手操作网页，看[选修：操作网页](../../stages/08-agent-interfaces.zh-Hans.md)。
 - 想自己写一个助手，从 [C1](../../stages/03-tool-use-and-hello-agent.zh-Hans.md) 开始。
 
 <details markdown="1">
 <summary>卡住了？先看是哪一种</summary>
 
-- **`git push` 要你登录**　照画面用浏览器登录。密码和密钥不要贴给助手。
+- **`git push` 要你登录**　跳出浏览器，就照画面登录。终端只问 Username 和 Password 的话，GitHub 不收账号密码。建议装 [GitHub CLI](https://cli.github.com/)，执行 `gh auth login` 照画面做，再 push 一次。密码和密钥不要贴给助手。
 - **看不到 Tests**　检查文件要在 `main` 里，路径是 `.github/workflows/tests.yml`。先存好检查文件，再开 PR。
 - **本机绿灯、GitHub 红灯**　点进去看是哪一题。常见原因是忘了把某个文件存进去。
 - **助手自己提交了**　回 [B3](A2-cli-workflow.zh-Hans.md#cli-5) 看规则，再把提交改成要先问你。

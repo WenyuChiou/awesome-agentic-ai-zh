@@ -41,7 +41,7 @@
 - **MCP Server（工具转接站）**：把程序、资料或服务包装成 Agent 能看懂的 tool、resource 或 prompt。
 - **Community Integration（社区集成）**：不是产品官方提供的桥接工具。可以很好用，但上游一改就可能坏。
 - **Model Runtime（模型运行环境）**：真正加载并运行模型的程序，例如 Ollama；它不是 Coding Agent。
-- **Coding Agent（程序代理）**：读档、改档、跑指令并反复检查结果的助手，例如 Claude Code、OpenCode、Pi 或 Aider。
+- **Coding Agent（程序代理）**：读文件、改文件、运行命令，再反复检查结果的助手，例如 Claude Code、OpenCode、Pi 或 Aider。
 
 <details markdown="1">
 <summary>⏱️ 展开：时间、环境与安全底线</summary>
@@ -49,7 +49,7 @@
 - 每份 recipe 约 20–50 分钟；先完成最短路径，再做进阶选项。
 - 用到 Git、Python 3.11+ 或 Node.js 时再安装。Node.js 请选择仍受支持的 LTS（长期支持）版本。
 - 练习只用测试资料。不要把密码、API key、未公开论文或私人文件贴进不信任的工具。
-- 任何会删除、寄送、发布或大量改档的动作，都要先看 diff 或 preview。
+- 任何会删除、寄送、发布或大量改文件的动作，都要先看 diff 或 preview。
 
 </details>
 
@@ -256,7 +256,7 @@ Copy-Item -Recurse anthropic-skills-reference/skills/docx .claude/skills/docx
 
 **成果：** 放入自己的来源，取得有引用、可以回头核对的答案。
 
-Google 已把 NotebookLM 更名为 **Gemini Notebook**；部分套件与网址仍保留旧名。先从官方网页完成一次：
+Google 已把 NotebookLM 更名为 **Gemini Notebook**；部分依赖包和网址仍保留旧名。先从官方网页完成一次：
 
 ```bash
 python -m webbrowser https://notebooklm.google.com
@@ -372,7 +372,7 @@ ollama pull gemma4:e4b
 |:---|:---|:---|
 | **Ollama** | 在本地加载并运行模型的 runtime | 不会自己读 repo、改文件或跑测试 |
 | **OpenRouter** | 用一个 API 账号路由多家云端模型与 provider | 不是本地模型，也不是终端 Coding Agent |
-| **OpenCode／Pi／Aider** | 读文件、改文件、跑指令的 Coding Agent | 本身不是模型；仍要接本地或云端模型 |
+| **OpenCode／Pi／Aider** | 读文件、改文件、运行命令的 Coding Agent | 本身不是模型；仍要接本地或云端模型 |
 | **Claude Code** | 使用 Claude 的 Coding Agent | [Ollama 也能连接 Claude Code](https://docs.ollama.com/integrations/claude-code)。先确认选的是本地模型，并检查工具支持 |
 
 </div>
@@ -442,7 +442,7 @@ aider --model ollama_chat/gemma4:e4b
 
 | 来源 | 先看什么 | 编辑评分 |
 |:---|:---|:---|
-| [Claude Code — Skills](https://code.claude.com/docs/en/slash-commands) | 路径、触发方式与 live change detection | ⭐⭐⭐⭐⭐ |
+| [Claude Code — Skills](https://code.claude.com/docs/en/skills) | 路径、触发方式与 live change detection | ⭐⭐⭐⭐⭐ |
 | [MCP Python SDK v2 — What’s new](https://github.com/modelcontextprotocol/python-sdk/blob/main/docs/whats-new.md) | `MCPServer` import 与 v1→v2 差异 | ⭐⭐⭐⭐⭐ |
 | [Anthropic Skills](https://github.com/anthropics/skills) | Skill 结构与文件 skill 的授权 | ⭐⭐⭐⭐⭐ |
 | [Google — NotebookLM is now Gemini Notebook](https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/) | 产品新名称与延续关系 | ⭐⭐⭐⭐⭐ |
@@ -478,19 +478,19 @@ aider --model ollama_chat/gemma4:e4b
   <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Zotero</th><td><a href="https://github.com/WenyuChiou/zotero-skills">zotero-skills</a></td><td>从 Agent 搜索与整理 Zotero</td><td>写入前一定先 preview</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
     <tr><td><a href="https://github.com/WenyuChiou/research-hub">research-hub</a></td><td>串接 Zotero、Obsidian 与研究流程</td><td>比单一 recipe 更进阶</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/MuiseDestiny/zotero-gpt">zotero-gpt</a></td><td>在 Zotero 内阅读时对话</td><td>plugin 路径和外部 Agent 不同</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
+    <tr><td><a href="https://github.com/MuiseDestiny/zotero-gpt">zotero-gpt</a></td><td>在 Zotero 内阅读时对话</td><td>plugin 路径和外部 Agent 不同</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">本地／CLI</th><td><a href="https://github.com/anomalyco/opencode">OpenCode</a></td><td>连接本地或云端模型修改程序</td><td>先检查 provider 和 permission 设置</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">本地／CLI</th><td><a href="https://github.com/anomalyco/opencode">OpenCode</a></td><td>连接本地或云端模型修改程序</td><td>先检查 provider 和 permission 设置</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
     <tr><td><a href="https://github.com/earendil-works/pi">Pi</a></td><td>可扩展的 coding harness／CLI</td><td>默认没有内置权限隔离</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/Aider-AI/aider">Aider</a></td><td>以 Git 为中心结对编程</td><td>小模型的编码质量可能不足</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="https://github.com/Aider-AI/aider">Aider</a></td><td>以 Git 为中心结对编程</td><td>小模型的编码质量可能不足</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
   </tbody>
 </table>
 
 ## ✅ 完成检查与下一站
 
 - [ ] 我完成至少一份 recipe，而且能指出生成的文件、tool 或回答。
-- [ ] 我看过成功路径，也看过一次失败讯息或错误输出。
+- [ ] 我看过成功路径，也看过一次失败消息或错误输出。
 - [ ] 我没有提交 token、cookie、个人文件或未公开资料。
 - [ ] 我知道使用的是官方功能还是 Community Integration。
 - [ ] 任何写入或大量改动都有 preview、diff 或人工批准。

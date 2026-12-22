@@ -1,4 +1,4 @@
-"""Stage 4 練習 4：比較有界 CodeAct 與安全的 JSON tool 算術路徑。
+"""C3 練習 4：比較有界 CodeAct 與安全的 JSON tool 算術路徑。
 
 JSON tool 只允許固定工具與固定參數；算式先轉成 AST，再逐節點檢查。
 CodeAct 會執行模型產生的 Python，所以只在受限制的 Docker 容器裡示範。

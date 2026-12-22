@@ -6,7 +6,7 @@
 
 <!-- freshness: canonical=resources/advanced-rag.md; verified_on=2026-12-16; scope=rag,retrieval,reranking,graph-rag,evaluation,project-status; max_age_days=90 -->
 
-← [回到 C2：RAG 与 Memory](../stages/06-memory-rag.zh-Hans.md)
+← [回到 C2：查资料、记偏好](../stages/06-memory-rag.zh-Hans.md)
 
 用**检索增强生成（RAG）**回答问题，就像先翻书找到相关段落，再根据内容作答。答案不对时，先看找来的段落有没有答案，再决定要改哪一步。
 
@@ -47,7 +47,7 @@
 
 例如：一题该找回四份资料，前五条找到两份，Recall@5 就是 50%；这题也算命中。
 
-例如搜索 AB-123 的保固，却只找到其他产品？先看正确资料有没有被找回，再试 BM25。若已找回却排很后面，再试 Reranking。两者都正常，才检查答案是否照着证据写。
+例如搜索 AB-123 的保修，却只找到其他产品？先看正确资料有没有被找回，再试 BM25。若已找回却排很后面，再试 Reranking。两者都正常，才检查答案是否照着证据写。
 
 <div align="center" markdown="1">
 
@@ -66,14 +66,14 @@
 
 ## 📚 必读材料
 
-请照顺序读；它们是学习主线，不藏在选单里。
+建议按顺序读。
 
 1. [LangChain：Retrieval 概念](https://docs.langchain.com/oss/python/deepagents/retrieval) — 分清楚保存资料、找资料与决定下一步的零件。
 2. [Anthropic：Contextual Retrieval（情境化检索）](https://www.anthropic.com/engineering/contextual-retrieval) — 先替片段补来源背景，再建立搜索用的目录（索引）。
 3. [Qdrant：Hybrid Queries](https://qdrant.tech/documentation/search/hybrid-queries/) — 看两路搜索结果如何合并与重新排序。
-4. [Weaviate：Hybrid Search](https://docs.weaviate.io/weaviate/concepts/search/hybrid-search) — 看另一种关键字与向量搜索的合并方式。
+4. [Weaviate：Hybrid Search](https://docs.weaviate.io/weaviate/concepts/search/hybrid-search) — 看另一种关键词与向量搜索的合并方式。
 5. [LangGraph：Agentic RAG（由 Agent 决定何时搜索）](https://docs.langchain.com/oss/python/langgraph/agentic-rag) — 先完成固定的“找资料 → 回答”，再看如何加入判断。
-6. [Ragas](https://github.com/vibrantlabsai/ragas) — 把“看起来不错”改成可重跑的数据集与评测回圈。
+6. [Ragas](https://github.com/vibrantlabsai/ragas) — 把“看起来不错”改成可重跑的数据集与评测循环。
 
 ## 🪜 从基础到进阶的顺序
 
@@ -118,7 +118,7 @@
 - **Self-RAG**：模型学习何时检索，并对证据与回答做反思。
 - **CRAG**（Corrective Retrieval Augmented Generation，也叫 Corrective RAG）：先判断候选是否够好，不够时改查询或改来源。
 - **Adaptive RAG**：依问题难度选择不同流程。
-- **Agentic RAG**：让 agent 决定何时调用 retriever；必须设定步数、时间、成本与可用来源上限。
+- **Agentic RAG**：让 agent 决定何时调用 retriever；必须限制步数、时间、成本与可用来源。
 
 原始入口：[Self-RAG](https://arxiv.org/abs/2310.11511)、[CRAG](https://arxiv.org/abs/2401.15884)、[Adaptive-RAG](https://arxiv.org/abs/2403.14403)。
 
@@ -136,7 +136,7 @@
 2. **A：基线**。只用向量搜索，保存前五条结果与答案。
 3. **B：混合搜索**。保留 A，只加入 BM25 并合并结果，重跑同一批题目。
 4. **C：再加排序**。保留 B，只加入重新排序，重跑同一批题目。
-5. 三组都记录 Recall@5、命中率、延迟与成本。其余设定相同，写下哪几题变好或变差。
+5. 三组都记录 Recall@5、命中率、延迟与成本。其余设置相同，写下哪几题变好或变差。
 
 **完成条件：** 你能拿出同一份测试集的三组结果，而不是只展示一题成功案例。
 
@@ -175,7 +175,7 @@
 <table align="center">
   <thead><tr><th scope="col">分类</th><th scope="col">项目／文档</th><th scope="col">评分</th><th scope="col">用途</th><th scope="col">限制</th></tr></thead>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">流程与示例</th><td><div data-field="entry"><strong><a href="https://github.com/run-llama/llama_index">LlamaIndex</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>适合谁：</strong> 文档型应用开发者</div><div data-field="learn"><strong>能学什么：</strong> 找资料、组织回答与评测</div></td><td><div data-field="status"><strong>状态／限制：</strong> MIT；套件多，先跟官方 starter</div></td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">流程与示例</th><td><div data-field="entry"><strong><a href="https://github.com/run-llama/llama_index">LlamaIndex</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>适合谁：</strong> 文档型应用开发者</div><div data-field="learn"><strong>能学什么：</strong> 找资料、组织回答与评测</div></td><td><div data-field="status"><strong>状态／限制：</strong> MIT；依赖包多，先跟官方 starter</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://github.com/deepset-ai/haystack">Haystack</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>适合谁：</strong> 想把处理步骤拆成小组件</div><div data-field="learn"><strong>能学什么：</strong> 拆分组件、选路与搜索</div></td><td><div data-field="status"><strong>状态／限制：</strong> Apache-2.0；先做小型流程</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://github.com/NirDiamant/RAG_Techniques">RAG_Techniques</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>适合谁：</strong> 想比较技术的读者</div><div data-field="learn"><strong>能学什么：</strong> 可运行 notebooks 与技术对照</div></td><td><div data-field="status"><strong>状态／限制：</strong> 自定义非商业授权；商用须书面许可；事实回官方文档核对</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://github.com/infiniflow/ragflow">RAGFlow</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>适合谁：</strong> 想读完整产品架构的团队</div><div data-field="learn"><strong>能学什么：</strong> 读取文档、混合搜索与操作界面</div></td><td><div data-field="status"><strong>状态／限制：</strong> Apache-2.0；不适合当第一个 starter</div></td></tr>
@@ -190,7 +190,7 @@
   <tbody>
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">评测与优化</th><td><div data-field="entry"><strong><a href="https://github.com/vibrantlabsai/ragas">Ragas</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>适合谁：</strong> 要重跑评测的团队</div><div data-field="learn"><strong>能学什么：</strong> 测试数据、评分与实验比较</div></td><td><div data-field="status"><strong>状态／限制：</strong> Apache-2.0；模型评分仍需人工校准</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://github.com/truera/trulens">TruLens</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>适合谁：</strong> 想追查执行过程并评测</div><div data-field="learn"><strong>能学什么：</strong> 自定义评分、记录与比较</div></td><td><div data-field="status"><strong>状态／限制：</strong> 先确认集成与资料保存方式</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://github.com/stanfordnlp/dspy">DSPy</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>适合谁：</strong> 已有测试数据与评分规则的开发者</div><div data-field="learn"><strong>能学什么：</strong> 改善模型的工作流程</div></td><td><div data-field="status"><strong>状态／限制：</strong> MIT；不是初学 RAG 的第一步</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://github.com/stanfordnlp/dspy">DSPy</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>适合谁：</strong> 已有测试数据与评分规则的开发者</div><div data-field="learn"><strong>能学什么：</strong> 改善模型的工作流程</div></td><td><div data-field="status"><strong>状态／限制：</strong> MIT；不是初学 RAG 的第一步</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://platform.claude.com/cookbook/capabilities-contextual-embeddings-guide">Anthropic Contextual Retrieval cookbook</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>适合谁：</strong> 已完成 baseline 的读者</div><div data-field="learn"><strong>能学什么：</strong> 片段补背景与评测</div></td><td><div data-field="status"><strong>状态／限制：</strong> 供应商示例；数字只适用其设置</div></td></tr>
   </tbody>
 </table>
@@ -204,4 +204,4 @@
 - [ ] 我能说出 GraphRAG 适合的问题，也能说出不该用它的情况。
 - [ ] 我的评测同时记录质量、延迟、成本与失败案例。
 
-← [回到 C2：RAG 与 Memory](../stages/06-memory-rag.zh-Hans.md)
+← [回到 C2：查资料、记偏好](../stages/06-memory-rag.zh-Hans.md)

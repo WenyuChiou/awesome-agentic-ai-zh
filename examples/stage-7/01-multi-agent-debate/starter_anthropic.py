@@ -1,4 +1,4 @@
-"""Stage 7 練習 1：Multi-Agent 辯論 — Path B（Anthropic Claude）。
+"""C4 選修 A：Multi-Agent 辯論 — Path B（Anthropic Claude）。
 
 這條路只更換模型供應商，不證明 Claude 一定比 Qwen 穩定或正確。
 請用同一組固定案例比較兩條路，再由人檢查重要結論。

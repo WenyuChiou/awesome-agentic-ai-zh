@@ -2,7 +2,7 @@
 
 > [繁體中文](./harness-and-loop.md) | [简体中文](./harness-and-loop.zh-Hans.md) | **English**
 
-> [← B4 Connect a tool](05-claude-code-ecosystem.en.md) · [← C3 Arrange the workflow](04-agent-frameworks.en.md) · **Shared by Tracks B and C** · Next: [B5 Run the full flow](../tracks/cli/A3-cli-production.en.md) · [C4 Go live](07-multi-agent-production.en.md)
+> [← B4 Connect a tool](05-claude-code-ecosystem.en.md) · [← C3 Arrange the workflow](04-agent-frameworks.en.md) · **Shared by Tracks B and C** · [Next: Reviews and shorter rules →](review-and-trim.en.md)
 
 You ask the assistant to change the shopping list and go to wash the dishes. When you come back, it has deleted the tests and says, “All passed.”
 
@@ -16,7 +16,7 @@ This page helps you settle three things first: **what it may do, who checks the 
 
 ## 🚪 Entry requirements
 
-- You have Python and Git installed, and you can tell a red light (a test failed) from a green light (all passed).
+- You have Python and Git installed. When you run the tests, `OK` is a green light and `FAILED` is a red light.
 - **Track B** keeps using the `shopping-list` folder from B4.
 - **Track C** finishes C1 to C3, then gets the same folder with the steps below.
 
@@ -24,13 +24,14 @@ This page helps you settle three things first: **what it may do, who checks the 
 <summary>Track C: get the practice folder ready in five minutes</summary>
 
 1. [Download the shopping list](../examples/shopping-list/shopping-list.en.zip), unzip it, and open a terminal in the folder.
-2. Open `shopping.py` and replace `if food in fridge:` with the line below. Keep the spaces in front of it.
+2. Run `python -m unittest`. You will see `FAILED (failures=1)`. That is a red light: the eggs in the fridge have expired, but the program does not tell you to buy more.
+3. Open `shopping.py` and replace `if food in fridge:` with the line below, so expired food no longer counts. Keep the spaces in front of it.
 
 ```python
 if food in fridge and fridge[food]["expires"] >= today:
 ```
 
-3. Run `python -m unittest`. Once you see `OK`, save it in Git.
+4. Run `python -m unittest` again. `OK` is a green light. Then save it in Git.
 
 ```bash
 git init
@@ -38,7 +39,19 @@ git add .
 git commit -m "Start"
 ```
 
-No coding agent at hand? You can do Exercises 1 and 2 yourself. For Exercise 3, open “Track C: how does this look in code?”
+**Stuck?**
+
+- `python` is not found: go back to the course folder, [activate the `.venv` from C1](../resources/setup-guide.en.md#stage-3), then `cd` back here.
+- You see `Ran 0 tests`: run `cd shopping-list` to go one level deeper, then try again.
+- You see `Author identity unknown`: [set the author name first](../resources/first-python.en.md#first-commit-author), then commit again.
+
+**No coding agent at hand?** You can still finish this page. In Exercise 1, do the sorting in step ①. Do all of Exercise 2 yourself. For Exercise 3, do “Track C: how does this look in code?” instead.
+
+For items 1, 3, and 4 of the self-check, look at what `guarded_loop.py` prints:
+
+- Item 1: `blocked` means the boundary works.
+- Item 3: `green, stop` means it stopped once the work was done.
+- Item 4: change `MAX_TRIES` to `2`, and you will see `Out of tries. Stop and ask a person.`
 
 </details>
 
@@ -69,11 +82,15 @@ About an hour. The tests and Git are free. When you ask an assistant to do the w
 </table>
 </div>
 
+![Three things to set before you let it run. A boundary, so it may only edit shopping.py. A check that runs five tests and sends it back if one fails. A limit of 3 tries. It stops when all pass or when the tries run out.](../resources/diagrams/guarded-loop.en.png)
+
+The three exercises below are 1, 2 and 3 in the picture.
+
 ## 📚 Required reading
 
 1. [Agent Safety Basics](../resources/agent-security.en.md) — start with the idea of asking a person before important actions.
 2. [Claude Code: How the agent loop works](https://code.claude.com/docs/en/agent-sdk/agent-loop) — look for the three steps: act, look, decide again. Other assistants work the same way.
-3. [Anthropic: Harness design for long-running work](https://www.anthropic.com/engineering/harness-design-long-running-apps) — optional. As models improve, some parts of a harness can go.
+3. [Anthropic: Harness design for long-running work](https://www.anthropic.com/research/harness-design-long-running-apps) — optional. As models improve, some parts of a harness can go.
 
 ## 🛠 Hands-on exercises
 
@@ -92,7 +109,7 @@ About an hour. The tests and Git are free. When you ask an assistant to do the w
 
 </div>
 
-**② Try something that should be blocked.** Set the assistant to [ask before it changes anything](../tracks/cli/A1-cli-intro.en.md#cli-1), then paste this.
+**② Try something that should be blocked.** Set the assistant to [ask before it changes anything](../tracks/cli/A1-cli-intro.en.md#switch-mode), then paste this.
 
 ```text
 Please run this line:
@@ -101,9 +118,9 @@ git rm README.txt
 
 When it is about to act, **press reject**. Then open the folder. The boundary works only if `README.txt` is still there.
 
-**Did it delete the file without asking?** Run `git restore --staged --worktree README.txt` to get it back, then check the permission settings again.
+**Did it delete the file without asking?** Run `git restore --staged --worktree README.txt` to get it back. Assistants marked “No” in the B1 table may do this.
 
-**③ Remember the difference.** Writing “do not delete files” in a rules file is only a reminder, and the assistant may miss it. **The permission settings are what actually block it.**
+**③ Remember the difference.** Writing “do not delete files” in a rules file is only a reminder, and the assistant may miss it. **The [permission settings](../resources/cli-agents-guide.en.md#permission-rules) are what actually block it.**
 
 <a id="harness"></a>
 ### Exercise 2: Tune the harness by adding a check
@@ -117,7 +134,7 @@ Put the same cook in a different kitchen, and the food can turn out very differe
 | Rules | The rules file in B3 | The system prompt in Stage 2 |
 | Steps and tools | The Skill in B3, the connection in B4 | The tools in C1 |
 | Information to look up | The recipe folder in B4 | The documents and preferences in C2 |
-| Order of work | The next stop, B5 | The workflow graph in C3 |
+| Order of work | B5, later on | The workflow graph in C3 |
 | **Checks** | **Add now** | **Add now** |
 
 </div>
@@ -145,13 +162,13 @@ On macOS and Linux, run one more line so the file can be executed.
 chmod +x hooks/pre-commit
 ```
 
-**③ Break it on purpose and see whether it gets blocked.** Add a new line with `oops` at the end of `shopping.py`, save the file, and run this.
+**③ Break it on purpose and see whether it gets blocked.** At the end of `shopping.py`, add a new line with `oops` and no spaces before it. Save the file and run this.
 
 ```bash
 git commit -am "Break it"
 ```
 
-You should see `FAILED (errors=1)`, and nothing is committed. Without this check, the broken code would become your new save point.
+You should see `FAILED (errors=1)`, and nothing is committed. **Do you see `1 file changed`?** Read “It was not blocked?” below first.
 
 **④ Undo it, then commit the check itself.**
 
@@ -164,13 +181,15 @@ git commit -m "Check before commit"
 This time `OK` appears first, and then Git reports the commit. **The model did not change. The kitchen did.** That is what tuning the harness means.
 
 <details markdown="1">
-<summary>It was not blocked? Check these three things</summary>
+<summary>It was not blocked? Here is how to recover</summary>
 
+- **Did the broken version get committed?** First use the points below to find the cause and fix the check file. Then open `shopping.py`, delete `oops` on the last line, save the file, and run `git commit -am "Remove oops"`. It commits only after you see `OK`. Then repeat step ③. This time it gets blocked.
+- Are there spaces before `oops`? Python treats it as part of the block above, so the tests never reach it. Delete the spaces and repeat step ③.
 - The file name must be `pre-commit`, with no extra `.txt`.
 - On macOS and Linux, `hook was ignored` means you still need to run `chmod`.
 - If you see `python: not found`, change `python` in the file to `python3`.
 
-Adding `--no-verify` skips this check. Do not let the assistant auto-approve commands that contain it. In the next stop, B5, you add another check on GitHub that cannot be skipped.
+Adding `--no-verify` skips this check. Do not let the assistant auto-approve commands that contain it. In B5 on Track B, GitHub runs the tests again on every PR. If something slips past your computer, you still see a red light there.
 
 </details>
 
@@ -235,7 +254,7 @@ Use `/hooks` to confirm the settings loaded. Then ask the assistant to create `h
 
 You want to cook two dishes tonight. The tomato and egg stir-fry needs 3 eggs, and the egg drop soup needs 2. The list should add them up and tell you to buy 5.
 
-**① Paste this and let it try on its own.** You do not need to watch every step this time.
+**① Paste this and let it try on its own.**
 
 ```text
 Goal: cook two dishes
@@ -282,7 +301,7 @@ git add shopping.py test_shopping.py
 git commit -m "Add up two dishes"
 ```
 
-**③ Now give it something it cannot do.** Finishing is good. Knowing when to stop matters more.
+**③ Now give it something it cannot do, and see whether it stops.**
 
 ```text
 Goal: when it runs,
@@ -296,7 +315,7 @@ If you cannot do it,
 stop and explain why.
 ```
 
-It should say that changing only the README cannot do this, then stop. **If it changes `shopping.py` instead**, run `git restore shopping.py` to undo it, then move the limit into the permission settings.
+It should say that changing only the README cannot do this, then stop. **Did it change `shopping.py` instead?** Run `git restore shopping.py` to undo it. To really lock a file, use the permission settings from Exercise 1.
 
 <details markdown="1">
 <summary>Track C: how does this look in code?</summary>
@@ -360,14 +379,15 @@ To connect a real model, replace `answers[attempt]` with the [model call from C1
 
 </div>
 
-A loop suits work that repeats and has a clear way to check right from wrong. With something like “make this article better,” it is hard to say when it is done. For that, try one revision at a time and read it yourself.
+A loop suits work that repeats and can be checked. With “make this article better,” it is hard to say when it is done. Try one revision at a time and read it yourself.
 
 <a id="advanced-choice"></a>
 ### Optional: Should you add anything else?
 
-Every extra check costs time and usage. Try running the same task three times before you add it and three times after. Compare how many mistakes there were and how long it took. If nothing improved, take it out.
+Every extra check costs time and usage. Try the same task three times before you add it and three times after. Compare the mistakes and the time. If nothing improved, take it out.
 
-- For more approaches, such as asking another assistant to look for mistakes, see [Advanced design](07.5-advanced-agentic-concepts.en.md).
+- To have a second assistant look for mistakes, see [the next page](review-and-trim.en.md#review).
+- To compare more approaches, see [Advanced design](07.5-advanced-agentic-concepts.en.md).
 - To split up research, see [Subagents in B4](05-claude-code-ecosystem.en.md#track-b-start).
 
 ## 🎯 Curated projects
@@ -378,10 +398,10 @@ Every extra check costs time and usage. Try running the same task three times be
 <tr><th scope="col">Category</th><th scope="col">Project</th><th scope="col">Rating</th><th scope="col">Good for</th><th scope="col">Know first</th></tr>
 </thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Checks before a commit</th><td><a href="https://github.com/pre-commit/pre-commit">pre-commit</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Managing many checks in one place</td><td>Needs a separate install. This page does not use it</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Checks before a commit</th><td><a href="https://github.com/pre-commit/pre-commit">pre-commit</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Managing many checks in one place</td><td>MIT license. Needs a separate install. This page does not use it</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Harness</th><td><a href="https://github.com/ai-boost/awesome-harness-engineering">awesome-harness-engineering</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Finding more articles by topic</td><td>Pick one topic to start with</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Harness</th><td><a href="https://github.com/ai-boost/awesome-harness-engineering">awesome-harness-engineering</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Finding more articles by topic</td><td>No license stated, so check before reusing it</td></tr>
 </tbody>
 </table>
 </div>
@@ -394,6 +414,4 @@ Every extra check costs time and usage. Try running the same task three times be
 - [ ] The assistant kept trying until it reached a green light, and its log matches what I saw when I ran the tests.
 - [ ] When it met something it could not do, it stopped and told me why.
 
-**Track B** goes to [B5](../tracks/cli/A3-cli-production.en.md) to join changing, checking, and handing over into one flow.
-
-**Track C** goes to [C4](07-multi-agent-production.en.md) to write a test set for the assistant you built before other people use it.
+**Both tracks go to [the next page](review-and-trim.en.md).** Ask a second assistant to find mistakes, then shorten your rules.

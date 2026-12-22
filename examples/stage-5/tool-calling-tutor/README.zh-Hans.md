@@ -19,14 +19,14 @@
 
 ## 双重用途
 
-- **想找出练习哪里出错**：安装后输入 `/tool-calling-tutor`，贴上你看到的结果。
+- **想找出练习哪里出错**：安装后输入 `/tool-calling-tutor`，粘贴你看到的结果。
 - **想写自己的助教**：打开 [SKILL.md](./translations/SKILL.zh-Hans.md)，看它怎么说明何时使用、何时跳过。`references/` 放补充资料，`evals/evals.json` 放检查案例。
 
 ## 怎么安装
 
 在项目最外层（包含 `stages` 和 `examples` 的文件夹）打开终端。下面两种安装方式选一种就好。
 
-### Option A：user 级（所有 project 共用）
+### 做法 A：装在个人文件夹（所有项目都能用）
 
 ```powershell
 $repoRoot = Get-Location
@@ -40,7 +40,7 @@ Copy-Item -Recurse -Force -LiteralPath (Join-Path $skillSource "evals") -Destina
 
 繁体中文请改为复制 `SKILL.md`；英文请改为复制 `translations/SKILL.en.md`。
 
-### Option B：project 级（只在这个 repo 触发）
+### 做法 B：装在项目里（只有这个项目能用）
 
 ```powershell
 $repoRoot = Get-Location
@@ -118,14 +118,14 @@ python examples/stage-5/tool-calling-tutor/evals/check_evals.py
 ## 跟其他资源的关系
 
 1. 在 [C1 的天气范例](../../stage-3/01-function-calling/README.zh-Hans.md)选本机路线，执行 `python starter.py`。
-2. 如果看到 `Expected exactly one tool call; received 0.`，说明模型没有请程序查天气。安装助教后，在 Claude Code 输入 `/tool-calling-tutor`，贴上这行消息，问：“我该先检查哪里？”
-3. 按建议改一处，再运行 `python starter.py`。看到 `Stage 3 Exercise 1 Ollama check passed`，就表示这次成功了。
+2. 如果看到 `Expected exactly one tool call; received 0.`，说明模型没有请程序查天气。安装助教后，在 Claude Code 输入 `/tool-calling-tutor`，粘贴这行消息，问：“我该先检查哪里？”
+3. 按建议改一处，再运行 `python starter.py`。看到 `C1 Exercise 1 Ollama check passed`，就表示这次成功了。
 
 想查工具可以接收哪些数据，请看[工具规格速查表](../../../resources/schema-design-cheatsheet.zh-Hans.md)。遇到不熟悉的词，可以查[术语表](../../../resources/glossary.zh-Hans.md)。
 
 ## 不处理什么
 
-| 情境 | 路 |
+| 情境 | 去哪里 |
 |---|---|
 | LangChain / LangGraph / CrewAI / Pydantic AI | C3 |
 | 写 MCP server / client | `resources/cookbook.zh-Hans.md` 2 |
@@ -134,9 +134,9 @@ python examples/stage-5/tool-calling-tutor/evals/check_evals.py
 
 ## 延伸
 
-- **改 trigger phrases**：在 SKILL.md frontmatter `description` 加你自己常用的触发句
-- **加你的 case 到 references/**：debug-flowchart 里开新 Section、把你碰到的 weird case 记下来
-- **fork 成你的版本**：这个 skill 设计就是 B4 5.3 的 meta-example、欢迎 fork
+- **换成你习惯的说法**：在 SKILL.md 最上面的 `description` 加上你常用的句子，它会更容易被叫出来。
+- **记下你碰到的怪情况**：在 `references/` 的 debug-flowchart 里新增一节。
+- **改成你的版本**：这个 Skill 就是 B4 5.3 的示范，欢迎复制一份来改。
 
 <details markdown="1">
 <summary>当前来源</summary>
@@ -146,4 +146,4 @@ python examples/stage-5/tool-calling-tutor/evals/check_evals.py
 
 ## License
 
-跟 repo 一致（MIT）。Skill body 改写、fork、商用都 OK。
+授权和这个 repo 一样是 MIT，使用前先读 [LICENSE](../../../LICENSE)。

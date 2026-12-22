@@ -1,4 +1,4 @@
-"""Stage 7 Eval example — Path A (Ollama)."""
+"""C4 core exercise 1: Eval — Path A (Ollama)."""
 
 from __future__ import annotations
 

@@ -1,17 +1,86 @@
-# 語系變體圖 — 生成流程與教訓
+# 教材圖怎麼做，三種語言怎麼對齊
 
-## 研究人員路線的文獻查證圖
+先看前三節，那是現在的做法。後面標了日期的是改版前的記錄，只供查閱。同名的圖以這裡為準。
 
-- `research-citation.png` 採用繁中試讀第二版。Codex 內建圖像工具以同一張繁中圖製作 `.en.png` 和 `.zh-Hans.png`。三張圖以相同尺寸與調色盤設定輸出，保留可點開的原圖。
-- 奶油白底，五張細框卡片依序是找論文、查書目、做摘要、對原文、寫段落。上方放淡色數字，中間用搜尋視窗、書目、筆記、放大鏡和引文圖示，底部只留短標籤。標題與兩個例外情況由正文說明。
-- 翻譯時維持圖示中心和箭頭間距。文件站小螢幕只顯示圖示列，文字由頁面語言決定。調整構圖時一起檢查 320 px 的圖示與字距，並確認點圖後看得到完整五步。
+## 2026-12-22：教材圖改用產生器，和主頁主圖同一套設計
+
+讀者先看到主頁 README 的主圖，再看到各章的圖。兩邊長得一樣，才知道是同一套教材。
+
+- 白底，粗體深藍標題。副標題左右各有一條短線，左藍右橘。
+- 彩色路線接實心箭頭。每一站是白色圓角方框，編號放在上緣的深色膠囊裡。
+- 圖示用彩色卡通，和 `resources/ui/course/` 同一套。小機器人代表助手，人物代表你。
+- 一張圖只回答一個問題。留白要夠，中文和英文分行寫，或中間空一格。
+
+```bash
+node scripts/build-lesson-diagrams.cjs
+```
+
+- 後面加圖名，就只重畫那一張。文字在 `scripts/lesson-diagrams.json`，版面在 `scripts/build-lesson-diagrams.cjs`，自己畫的圖示在 `scripts/lesson-art.cjs`。
+- 三種語言共用同一個版面，輸出 `1672×941` 的 PNG，再用 Pillow 轉成 256 色。需要 Playwright 和 Noto Sans CJK 字型。
+- 腳本會檢查：文字重疊、碰到圖示或箭頭、超出框、字太小、最後一行只剩一兩個字。
+- 畫完逐張用原尺寸看過，再跑 `python -m pytest scripts/test_lesson_diagrams.py -q`。
+
+| 圖 | 用在哪裡 | 回答什麼 |
+|:---|:---|:---|
+| `model-lifecycle-to-agent` | Stage 1、模型訓練指南 | 模型怎麼學會，又怎麼幫你做事 |
+| `prompt-engineering-map` | Stage 2 | 交代哪四件事，再怎麼一次改一處 |
+| `dinner-workflow` | A4 | 約一次聚餐，助手做哪幾步，你決定哪一步 |
+| `coding-agent-parts` | B4 | 什麼時候用到規則檔、Skill、MCP、Hook 等零件 |
+| `guarded-loop` | B、C 共用 | 放手之前，先畫範圍、加檢查、限制次數 |
+| `agent-review-loop` | B、C 共用 | 另一個助手挑錯，誰決定要不要改 |
+| `model-harness-fit` | B、C 共用、進階設計 | 換了模型，這一步還需要嗎 |
+| `tool-use-loop` | C1 | 模型只提出請求，程式才動手 |
+| `rag-memory-map`、`rag-pipeline-overview` | C2 | 哪些事每次查，哪些事記起來；公告怎麼存，答案怎麼找回來 |
+| `agent-framework-choice-map` | C3 | 先選哪一種流程 |
+| `agent-production-relationship`、`eval-case-anatomy` | C4 | 摘要能不能送出；一題評測要寫好哪七件事 |
+| `interface-choice-map`、`agent-guardrail-patterns` | 選修：操作網頁 | 先用哪個工具；每一關沒過會怎樣 |
+| `advanced-agentic-decision-map` | 選修：進階設計 | 同一個錯又出現，加哪一種做法 |
+| `research-citation` | 研究人員 | 一句話寫進文獻回顧前要核對什麼 |
+| `teacher-ai-review-loop` | 教師 | AI 幫忙，老師決定 |
+| `github-change-flow` | 開源專案入門 | 改一個錯字，怎麼放上 GitHub |
+| `agent-tool-axes` | Agent 工具怎麼分 | 遇到新工具，先問哪三件事 |
+| `subagent-composition-patterns` | Subagent 進階 | 下一步要不要等結果 |
+| `branch-decision-tree` | 首頁 README | 依角色挑第一個練習 |
+| `quote-to-report` | 結業專題 | 助手對信、查價，你在哪裡確認 |
+
+改圖時留意這兩件事：
+
+- **Plugin 不連到 Worktree**。Plugin 打包的是 Skill 和 Hook，Worktree 只是另一個資料夾，圖上不能寫成一起打包。
+- `github-commit-example`、`github-pr-example`、`github-issue-example` 是真實畫面的截圖，不用這個產生器。取景和標註在 `github-screenshot-guides.json`。
 
 ## 首頁動畫與角色練習
 
-- 上圖沿用原先的兩條路線。下圖共用繁中原畫的五個圖示、接線與 1600×900 畫布，分別排入三種語言的文字。原始圖檔取自 `20dc3fb50e3cc605c28d1847701b467f7300e477` 的 `branch-decision-tree.png`。
+- 上圖畫三條路線，規則在下一節。下圖是角色圖，和教材圖用同一個產生器、同一套圖示與 `1672×941` 畫布，三種語言的卡片位置相同。
 - 角色名稱及練習分別對照五頁的第一個練習。一次只動一個圖示，最後兩秒全圖靜止。角色之間沒有先後順序。
-- 日常重建用 `python scripts/build-role-map.py --png` 或 `python scripts/build-banner.py --png`。把 `--png` 換成 `--check` 可核對 SVG。兩支腳本會驗證內嵌 WebP 的 SHA-256。靜態 PNG 直接解碼同一份底圖。
-- 修改圖中文字時才需要用到 `scripts/roadmap-labels.cjs`、原畫所在的 Git 歷史、Node.js、Playwright Chromium、Pillow，以及 Segoe UI、微軟正黑體和微軟雅黑。先確認 Node 能載入 `playwright`，再對相應的腳本加上 `--import-original --png`。逐張檢查字形、留白和語意後，更新產生器的 `ART_HASHES` 和首圖測試中的 PNG 指紋。字型和編碼器差異可能影響輸出。
+- 改角色圖的字，先改 `scripts/lesson-diagrams.json`，再跑 `node scripts/build-lesson-diagrams.cjs branch-decision-tree` 和 `python scripts/build-role-map.py`。前者畫 PNG，後者用同一張圖做出會動的 SVG。
+- 主圖日常重建用 `python scripts/build-banner.py --png`，靜態 PNG 直接解碼同一份底圖。兩支 Python 腳本都能加 `--check` 核對 SVG。
+- 修改主圖文字時才需要用到 `scripts/roadmap-labels.cjs`、原畫所在的 Git 歷史、Node.js、Playwright Chromium、Pillow，以及字型。字型一律用 Noto Sans CJK TC／SC。`--import-original` 會讀 Git 歷史，淺層 clone 要先補抓完整歷史。先確認 Node 能載入 `playwright`，再對 `build-banner.py` 加上 `--import-original --png`。逐張檢查字形、留白和語意後，更新產生器的 `ART_HASHES` 和首圖測試中的 PNG 指紋。字型和編碼器差異可能影響輸出。
+
+## 首頁 Banner 動畫
+
+- 原畫取自 `ca75de9814a321fb3a3e8db606f082b2c2422124` 的三語 Banner。保留各語言原有的 1672×941 版面、箭頭與 13 處動畫。A、B、C 只在分岔處標示一次。底列三張卡片各寫一條路線。
+- 18 秒循環依序標示共用基礎、A、B 和 C。收尾時五個角色一起淡亮，表示可以直接任選。文字與接線保持固定。使用者選擇減少動態時，圖上的所有資訊仍可閱讀。
+- 課程圖只寫站號和長期適用的學習目標。產品名、工具清單、練習情境和結業條件留在正文。深淺色圖共用 `scripts/roadmap-labels.json` 的三語站名。改練習不用重畫路線。若站名有變，除了上述封面重建步驟，還要執行 `python scripts/build-dark-roadmap.py`，檢查三語深色圖。
+
+## 2026-08-30：首頁學習路徑 Banner（2026-12-22 改成三條路線）
+
+三語 `banner*.svg`／`.png` 改由 `scripts/build-banner.py` 和 `scripts/roadmap-labels.json` 產生，畫布 `1672×1012`。
+沿用近白的底色、深藍字和原本的插圖風格。路徑固定為：
+
+- 共用基礎 `Stage 0–3` 畫成一個大圓，再分成三條路線。
+- 路線 A：`A1 → A2 → A3 → A4`。
+- 路線 B：`B1 → B2 → B3 → B4 → B、C 共用 → B5`。
+- 路線 C：`C1 → C2 → C3 → B、C 共用 → C4`。
+- 最後匯到選修與結業專題。五個角色可直接選讀。
+
+圖上把「B、C 共用」寫成「B＋C」。不得放週數、月份、每週時數、價格、版本、年份、GitHub stars 或其他容易漂移的指標。箭頭不得穿過文字、icon 或框線。
+附時程的社群分享圖另由 `scripts/build-social-card.cjs` 產生。
+
+---
+
+# 改版前的記錄（只供查閱）
+
+下面各節寫的是 2026-12-22 以前的畫法。提到的部分圖檔已經移除，可以從 Git 歷史取回。
 
 > 姊妹檔：[`concept-prompts.md`](concept-prompts.md)（Stage 7.5 兩組三語概念圖的可重產文字與構圖規格）。
 > 這份記錄的是 **2026-08-02 那批 5 張圖 × 3 語系** 是怎麼產出來的，以及過程中踩到的坑。
@@ -260,28 +329,6 @@ python scripts/check-image-locale.py
 > verbatim locale text. AI drafts; the teacher checks privacy, facts, and bias;
 > the teacher observes and revises. No autonomous grading, diagnosis, learner
 > score, product logo, badge, extra caption, mixed language, or watermark.
-
-## 首頁 Banner 動畫
-
-- 原畫取自 `ca75de9814a321fb3a3e8db606f082b2c2422124` 的三語 Banner。保留各語言原有的 1672×941 版面、箭頭與 13 處動畫。A、B 只在分岔處標示一次。底列三個圖示依序提醒讀者說明目標、先試一小步、核對結果。深色圖把相同提示放在標題下。
-- 18 秒循環依序標示共用基礎、A 和 B。收尾時五個角色一起淡亮，表示可以直接任選。文字與接線保持固定。使用者選擇減少動態時，圖上的所有資訊仍可閱讀。
-- 課程圖只寫站號和長期適用的學習目標。產品名、工具清單、練習情境和結業條件留在正文。深淺色圖共用 `scripts/roadmap-labels.json` 的三語站名。改練習不用重畫路線。若站名有變，除了上述封面重建步驟，還要執行 `python scripts/build-dark-roadmap.py`，檢查三語深色圖。
-
-## 2026-08-30：首頁學習路徑 Banner（2026-12-22 改成三條路線）
-
-三語 `banner*.svg`／`.png` 改由 `scripts/build-banner.py` 和 `scripts/roadmap-labels.json` 產生，畫布 `1672×1012`。
-沿用奶油紙質感、深藍字和原本的插圖風格。路徑固定為：
-
-- 共用基礎 `Stage 0–3` 畫成一個大圓，再分成三條路線。
-- 路線 A：`A1 → A2 → A3 → A4`。
-- 路線 B：`B1 → B2 → B3 → B4 → B、C 共用 → B5`。
-- 路線 C：`C1 → C2 → C3 → B、C 共用 → C4`。
-- 最後匯到選修與結業專題。五個角色可直接選讀。
-
-圖上把「B、C 共用」寫成「B＋C」。不得放週數、月份、每週時數、價格、版本、年份、GitHub stars 或其他容易漂移的指標。箭頭不得穿過文字、icon 或框線。
-附時程的社群分享圖另由 `scripts/build-social-card.cjs` 產生。
-
-下面是改版前的記錄，只供查閱。
 
 ## 改版前的首頁 Banner（2026-08-30）
 

@@ -66,7 +66,7 @@ python3 starter.py approve
 
 </details>
 
-這個練習同時只讓一個人操作。`stage` 會把甲家的版本、單價、來源和查核時間列在 `.cache/review.json`。
+這個練習同時只讓一個人操作。`stage` 會把甲家的版本、單價、來源和查核時間列在 `.cache/review.json`。清單裡的 `E8 版本` 是表格的一格，`E08` 才是信件編號。
 
 1. 先按 Enter 拒絕。檢查原表有沒有變。
 2. **試一次中斷。** 把 `.cache/review.json` 改名為 `paused.json`，再跑 `python starter.py approve`。找不到原清單時，程式應該停下來，不能寫表。記下錯誤訊息。

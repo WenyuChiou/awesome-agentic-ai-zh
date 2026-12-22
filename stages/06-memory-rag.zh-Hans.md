@@ -4,13 +4,13 @@
 
 <a id="stage-6--查资料记偏好"></a>
 
-> [← C1 工具与循环](03-tool-use-and-hello-agent.zh-Hans.md) · **路线 C · 自己建一套流程** · [下一站：C3 排流程](04-agent-frameworks.zh-Hans.md)
+> [← C1 工具与循环](03-tool-use-and-hello-agent.zh-Hans.md) · **路线 C · 自己建一套 Agentic Workflow** · [下一站：C3 排流程](04-agent-frameworks.zh-Hans.md)
 
 <!-- freshness: canonical=stages/06-memory-rag.md; verified_on=2026-12-16; scope=rag,retrieval,embeddings,vector-stores,memory,evaluation,project-status; max_age_days=90 -->
 
 <a id="stage-6--rag-与-memory先找数据再记住重要的事"></a>
 
-在 C1，气温有工具可以查。答案写在文件里，还有几百份时，怎么找到要看的那一段？拿虚构的星光馆来试试。你问“星光馆周二几点开？”
+在 C1，气温有工具可以查。要是答案写在几百份文件里，怎么找到要看的那一段？拿虚构的星光馆来试试。你问“星光馆周二几点开？”
 
 助手先找到星光馆的公告“周一休馆，周二至周日上午 9 点开馆”，再回答“周二上午 9 点。出处是星光馆的开馆公告。”
 
@@ -58,9 +58,9 @@
 </table>
 </div>
 
-![先把文档切分成段、建立索引。RAG 找出证据并附上来源，Memory 只保留下次会用到的信息。](../resources/diagrams/rag-memory-map.zh-Hans.png)
+![分成三块。知识库先把公告读进来、切小段再存好。RAG 遇到问题就找段落、排顺序、附上出处。Memory 经你同意才记下偏好，下次用得上。](../resources/diagrams/rag-memory-map.zh-Hans.png)
 
-假设星光馆改了开馆时间。左上方的知识库要更新公告，右上方的 RAG 要查新公告。下方的 Memory 仍可沿用你同意保存的偏好“先说时间，再列出处”。
+假设星光馆改了开馆时间。左上方的知识库要更新，右上方的 RAG 才查得到新公告。下方的 Memory 照样记得“先说时间，再列出处”。
 
 ### 一张表先选对方法
 
@@ -79,13 +79,14 @@
 
 先做完 [C1](03-tool-use-and-hello-agent.zh-Hans.md) 练习 1–3。
 
-- **先练习查资料。** 从[练习 1](#stage6-practice)做到第 4 题，对照新人手册核对答案。
+- **先练习查资料。** 从[练习 1](#stage6-practice) 做到第 4 题，看答案跟原文对不对得上。
 - **再换你试。** 到[星光馆小项目](#stage6-museum)查开馆时间和票价，做完再[自我检查](#stage6-check)。想让助手记住偏好，再做[练习 5](#stage6-memory)。
 
 <details markdown="1">
 <summary>时间、环境、费用与资料安全</summary>
 
-- 准备 Python、Git 和 PowerShell。每次做一题，安装步骤见该题的说明文档。
+- 建议分 5–6 次做，每次 1–2 小时。
+- 用 C1 建好的 `.venv`。每次做一题，安装步骤见该题的说明文档。
 - 五题的本地版（Path A）都不收取模型调用费。第一次运行需要下载模型，会用到网络和硬盘空间。
 - 选用版（Path B）第 1 题用 OpenAI，第 2、3 题仍在本地，第 4、5 题用 Claude。云端按用量计费。
 - 只用获准的测试数据。别把密码、访问凭证、医疗数据或未经授权的公司文档发送到外部服务。
@@ -106,9 +107,11 @@
 
 ## 🛠 动手练习
 
-在项目文件夹打开 PowerShell，也就是看得到 `README.md` 和 `examples` 的那一层。一次做一题，每题的命令都可以整段复制运行。如果你还在上一题的文件夹，它会先回到项目文件夹，再切换到该题的文件夹，安装依赖包并运行本地版（Path A）。
+在项目文件夹打开终端，也就是看得到 `README.md` 和 `examples` 的那一层。先[启用 C1 建好的 `.venv`](../resources/setup-guide.zh-Hans.md#stage-3)。
 
-**先用示例数据。** 练习 4、5 需要 Ollama。它能在电脑上运行模型。开始前，先照该题说明启动 Ollama 并下载 `qwen2.5:3b`。
+一次做一题，整段复制就能运行本地版（Path A）。Windows、macOS、Linux 都一样，最后一行会回到项目文件夹。第一次安装会下载 PyTorch，文件很大，建议连 Wi-Fi。
+
+**先用示例数据。** 练习 4、5 需要 Ollama。开始前，先照该题说明启动 Ollama 并下载 `qwen2.5:3b`。
 
 <a id="stage6-practice"></a>
 
@@ -117,33 +120,33 @@
 
 ### 练习 1：从 100 句话找出意思最接近的 5 句
 
-**先找意思相近的句子。** 程序把 100 句话转成数字，再用“I love programming in Python”找出最相近的 5 句。看每行的相似度（**similarity**，屏幕上写成 `sim`），分数越高，表示模型认为两句越像。
+**先找意思相近的句子。** 程序把 100 句话转成数字，再用“I love programming in Python”找出最相近的 5 句。每行的相似度（**similarity**，屏幕上写成 `sim`）越高，表示模型认为两句越像。
 
-第一次会下载模型。本地版免密钥、免模型调用费。
+第一次会下载模型。本地版免密钥，不用付费。
 
-```powershell
-if (Test-Path ../../../examples) { cd ../../.. }
+```bash
 cd examples/stage-6/01-embeddings
 python -m pip install -r requirements.txt
 python starter.py
+cd ../../..
 ```
 
-排第一的句子跟 Python 或编程有关吗？想换个方法试试，可以看[云端版示例和结果说明](../examples/stage-6/01-embeddings/README.zh-Hans.md)。这个版本用 OpenAI，费用按输入的文本单位（token）数量计算。
+排第一的句子跟 Python 或编程有关吗？[云端版示例](../examples/stage-6/01-embeddings/README.zh-Hans.md)改用 OpenAI，费用按输入的文本单位（token）数量计算。
 
 <a id="练习-2vector-db"></a>
 
 ### 练习 2：把 Embedding 放进 Vector Database
 
-**换个找法，结果一样吗？** 程序会把 8 篇短文存进向量数据库 Chroma。看到 `Indexed 8 docs` 后，比较两份清单。一种方法找出意思相近的短文，另一种方法找出含有问题中关键词的短文。
+**换个找法，结果一样吗？** 程序会把 8 篇短文存进向量数据库 Chroma。看到 `Indexed 8 docs` 后，比较两份清单。一份按意思找，一份按关键词找。
 
-```powershell
-if (Test-Path ../../../examples) { cd ../../.. }
+```bash
 cd examples/stage-6/02-vector-db
 python -m pip install -r requirements.txt
 python starter.py
+cd ../../..
 ```
 
-问题里有 `coffee`。两组都找到了哪一篇？顺序一样吗？[练习 2 说明](../examples/stage-6/02-vector-db/README.zh-Hans.md)的两种做法都在本地运行，不收取模型调用费。请勿放入个人信息。
+问题里有 `coffee`。哪一篇两份清单都有？顺序一样吗？[练习 2 说明](../examples/stage-6/02-vector-db/README.zh-Hans.md)的两种做法都在本地运行，不用付费。请勿放入个人信息。
 
 <a id="练习-3chunking-对照"></a>
 
@@ -151,26 +154,26 @@ python starter.py
 
 **如果文档很长呢？** 程序把同一份旅游指南按固定字数、段落、标题各切一次，再问相同的 5 个问题。
 
-```powershell
-if (Test-Path ../../../examples) { cd ../../.. }
+```bash
 cd examples/stage-6/03-chunking-comparison
 python -m pip install -r requirements.txt
 python starter.py
+cd ../../..
 ```
 
-每题会显示排名第一的片段开头。选一题，对照原文，看哪种切法保留了完整答案。[练习 3 说明](../examples/stage-6/03-chunking-comparison/README.zh-Hans.md)的两种做法都在本地运行，不收取模型调用费。
+每题会显示排名第一的片段开头。选一题，对照原文，看哪种切法保留了完整答案。[练习 3 说明](../examples/stage-6/03-chunking-comparison/README.zh-Hans.md)的两种做法都在本地运行，不用付费。
 
 <a id="练习-4完整-rag-流水线"></a>
 
 ### 练习 4：串起完整 RAG
 
-**找到了，答对了吗？** 这次换成新人手册。程序会问 3 个问题，显示每题找回几段资料和模型的答案。屏幕只列段数，没有逐段列出原文。
+**找到了，答对了吗？** 这次换成新人手册。程序会问 3 个问题，每题显示找到几段资料，再显示模型的答案。
 
-```powershell
-if (Test-Path ../../../examples) { cd ../../.. }
+```bash
 cd examples/stage-6/04-full-rag-pipeline
 python -m pip install -r requirements.txt
 python starter.py
+cd ../../..
 ```
 
 打开 `starter.py`，找到 `15 days`。模型回答的休假天数跟原文一样吗？[练习 4 说明](../examples/stage-6/04-full-rag-pipeline/README.zh-Hans.md)列出本地版的准备步骤。选用 Claude 会按用量计费。
@@ -181,28 +184,30 @@ python starter.py
 
 ### 练习 5：记住一项偏好
 
-**成果：** 存入一项偏好，并在同一次运行中搜索、读回它。默认会把数据保存在本地的 `.stage06-memory`。要检查关闭程序再打开时能否读回，请运行下方 README 指出的测试。
+**成果：** 把一项偏好存进 `.stage06-memory`，在同一次运行中读回来。想试试重开程序后还在不在，看[练习 5 说明](../examples/stage-6/05-long-term-memory/README.zh-Hans.md)。
 
-```powershell
-if (Test-Path ../../../examples) { cd ../../.. }
+```bash
 cd examples/stage-6/05-long-term-memory
 python -m pip install -r requirements.txt
 python starter.py
+cd ../../..
 ```
 
-这个示例会保存“我住在台北，比起 JavaScript 更喜欢 Python”这句话，不会自动记住每句话。看看 `recalled` 那一行有没有这项偏好。重启程序的测试见[练习 5 说明](../examples/stage-6/05-long-term-memory/README.zh-Hans.md)。选用 Claude 会按用量计费。
+示例会存下 `I live in Taipei and I prefer Python over JavaScript.`，意思是住在台北、喜欢 Python。其他句子不会记住。看看 `recalled` 那一行有没有它。选用 Claude 会按用量计费。
 
 <a id="stage6-museum"></a>
 
 ### 推荐小项目：会查资料、也会记偏好的助理
 
-回到星光馆。准备 3–5 份获准使用的小文档，其中一份是开馆公告，先别放票价。
+准备 3–5 份获准使用的小文档，其中一份是星光馆的开馆公告，先别放票价。
 
-1. 先用关键词找资料。问“星光馆周二几点开？”让助手给出时间，并列出公告名称和原句。
+**不用从零开始。** 复制练习 4 的 `starter.py`，把 `KB_DOC` 换成你的公告，每份前面加一行 `## 公告名称`。再把问题换成下面两题。最后的自我验证请先删掉。公告写中文的话，`EMBED_MODEL` 建议换成 `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`，会再下载一个模型。
+
+1. 先按意思找。问“星光馆周二几点开？”，在 `generate()` 的提示里加一句，请助手列出公告名称和原句。
 2. 再问“票价多少？”数据里没写，助手就该说“查不到票价”。
-3. 再用练习 1 的方法找意思相近的段落，重新问这两题。记下两次找到的原文和答案。哪次找到公告？有没有乱猜票价？
+3. 改用关键词找。把 `rag()` 里 `contexts =` 那一行换成 `contexts = keyword_retrieve(doc, query, top_k)`，重问这两题。中文要用空格隔开关键词，例如“星光馆 开馆”。记下两次的结果。哪次找到公告？有没有乱猜？
 
-**选做记忆功能。** 让助手问“下次也先告诉你时间，再列出处，好吗？”用户同意后再保存。请自己加上查看、修改、删除偏好的功能。重新打开程序，确认偏好还在。删除后再打开，确认它已经消失。
+**选做记忆功能。** 让助手问“下次也先告诉你时间，再列出处，好吗？”用户同意后再保存。请自己加上查看、修改、删除的功能。重开程序，确认偏好还在。删除后再重开，确认它不见了。
 
 ## 🌐 RAG 基础流水线
 
@@ -218,16 +223,16 @@ python starter.py
 - **Hybrid RAG** 把固定步骤和助手的判断接起来。例如先查公告，数据不足才由助手决定是否再查。
 - **Hybrid Search（混合搜索）** 只管怎么找。它把按字词找和按意思找的结果合起来。
 
-![RAG 先整理资料；问题来时再取回候选、整理证据并附来源回答](../resources/diagrams/rag-pipeline-overview.zh-Hans.png)
+![上排先做一次，把公告读入、切段、转成数字，再连同出处存好。下排每次提问都走，先找相关段落，照原文回答，再附上出处。虚线框的三步可以晚点再加。](../resources/diagrams/rag-pipeline-overview.zh-Hans.png)
 
-先看上排，公告怎么存进去？再看下排，问题怎么带我们找回原文？回到章首的星光馆公告，圈出写着开馆时间的那一句。虚线框可以留到下次再看。
+先看上排，公告怎么存进去？再看下排，问题怎么找回原文？回到章首的星光馆公告，圈出写着开馆时间的那一句。虚线框可以留到下次再看。
 
 <div class="reader-table-picker" align="center" markdown="1">
 
 | 步骤 | 要做什么 | 以星光馆为例 |
 |:---|:---|:---|
 | Load | 读入文档 | 打开景点指南 |
-| Split | 切成段落 | 把开馆公告切出来 |
+| Split（也叫 Chunking） | 切成段落 | 把开馆公告切出来 |
 | Embed | 把文本转成数字 | 让用词不同的问题也有机会找到公告 |
 | Store | 一起保存内容、数字与出处 | 留下馆名和公告名称 |
 | Retrieve | 找相关段落 | 找到公告和交通信息 |
@@ -313,8 +318,8 @@ python starter.py
 - [ ] 我能解释为什么要分段，以及怎么用数字找出意思相近的段落。
 - [ ] 我会对照原文检查时间，也会测试公告没写票价时助手怎么答。
 - [ ] 我用同一组问题比较过两种找法。
-- [ ] 如果有做记忆功能，我确认只存获准的数据，用户也能查看、修改和删除。
+- [ ] 做了记忆功能的话，只存获准的数据，用户也能查看、修改和删除。
 
 想请助手写一篇旅游简介，哪一步先做？谁来决定能不能发布？到 [C3 — 排流程](04-agent-frameworks.zh-Hans.md) 把步骤画出来。
 
-把开馆时间、票价这两题和你的记录留着，到 C4 会拿来出考卷。
+把这两题和你的记录留着，C4 会拿来出考卷。

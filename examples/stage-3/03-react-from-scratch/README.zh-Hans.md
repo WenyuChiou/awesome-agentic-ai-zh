@@ -5,10 +5,11 @@
 # 练习 3：从零实现 ReAct（不用 framework）
 
 对应 [C1 — 工具使用与第一个 Agent Loop](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md) 练习 3。
-> 🎓 **学习模式**：先运行提供的 `starter.py`（`python starter.py`），然后只改一个小地方，再重新运行现有测试 `python test.py`。如果测试失败，就撤销或修正这一个改动，再试一次。不需要重命名文件，也不需要重写整份解答。完整方法见 [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md)。
+> 🎓 **学习模式**：先运行提供的 `starter.py`（`python starter.py`），然后只改一个小地方，再重新运行现有测试 `python test.py`。如果测试失败，就撤销或修正这一个改动，再试一次。不需要重命名文件，也不需要重写整份解答。完整方法见 [`docs/HOW_TO_USE.zh-Hans.md`](../../../docs/HOW_TO_USE.zh-Hans.md)。
 
 > 📚 **第一次读程序，先找三个地方。** 助手怎么请求使用工具？程序怎么把结果交回去？循环什么时候会停？
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ 中文圈最完整、章节式 + 16 种 production 能力。**本练习对应 hello-agents 的 ReAct 章节（搭配 [`learn_version` 分支](https://github.com/jjyaoao/HelloAgents/tree/learn_version)）**
+>
+> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章节的中文教材。**本练习对应 hello-agents 的 ReAct 章节（搭配 [`learn_version` 分支](https://github.com/jjyaoao/HelloAgents/tree/learn_version)）**
 > - [ReAct 原论文](https://arxiv.org/abs/2210.03629)（Yao et al. 2022 第 3 节） + [pguso/ai-agents-from-scratch](https://github.com/pguso/ai-agents-from-scratch)（本机 LLM 从零实现）
 > - 完整 references 见 [C1 精选 Projects](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md#-精选-projects)
 
@@ -37,10 +38,11 @@ LangGraph / CrewAI 把这个 loop 藏起来了。你**自己写过一次**才知
 
 ### Path A（默认、本机免费）
 
+先打开 Ollama。需要手动启动时，**另开一个终端**运行 `ollama serve`，让那个窗口保持打开，再回到原来的窗口。
+
 ```powershell
 pip install -r requirements.txt
 ollama pull qwen2.5:3b
-ollama serve
 python starter.py
 ```
 
@@ -54,24 +56,24 @@ $env:ANTHROPIC_API_KEY = "your-key"
 python starter_anthropic.py
 ```
 
-预算：每次先预留 **$0.05**。实际费用按 `输入 tokens × $1 / 1,000,000 + 输出 tokens × $5 / 1,000,000` 计算，Tool Use 还会加入 prompt tokens；价格查核日：`2026-08-27`。
+预算：每次先预留 **$0.05**。实际费用按 `输入 tokens × $1 / 1,000,000 + 输出 tokens × $5 / 1,000,000` 计算，Tool Use 还会加入 prompt tokens；价格核查日：`2026-08-27`。
 
-预期看到（Path A、本机）：
+预期看到（Path A、本机）。程序显示繁体字，模型每次用的句子也可能不同：
 
 ```
-❓ 问题：'台北人口' 除以 '纽约人口'、答案保留 4 位小数。
+❓ 问题：'台北人口' 除以 '纽约人口'、答案保留 4 位小数。（using Ollama qwen2.5:3b）
 ------------------------------------------------------------
-[step 0] thought: 我先查台北人口...
+[step 0] assistant: 我先查台北人口...
            tool: lookup_fact({'query': '台北人口'}) → 2602000
-[step 1] thought: 接着查纽约人口...
+[step 1] assistant: 接着查纽约人口...
            tool: lookup_fact({'query': '纽约人口'}) → 8336000
-[step 2] thought: 计算比例...
+[step 2] assistant: 计算比例...
            tool: calculator({'expression': '2602000 / 8336000'}) → 0.3121...
-[step 3] thought: 答案是 0.3122
+[step 3] assistant: 答案是 0.3121...
 ------------------------------------------------------------
-✅ 最终答案：台北人口除以纽约人口约 0.3122
+✅ 最终答案：台北人口除以纽约人口约 0.3121
    共 4 轮
-✅ 练习 3 通过 — ReAct loop 自己连用了 lookup_fact 跟 calculator
+✅ 练习 3 通过 — 你已用本机 qwen2.5:3b 跑通 ReAct + tool use、$0/run
 ```
 
 ## 不花钱验证程序逻辑
@@ -83,28 +85,32 @@ python test_anthropic.py  # 验 Path B (Anthropic) starter_anthropic.py 逻辑
 
 两条 test 都用 `unittest.mock`、不打真 API、$0/run。Path A 用 OpenAI-compat response shape、Path B 用 Anthropic content blocks。
 
-`test.py` 用 `unittest.mock.MagicMock` 取代 Anthropic client、塞固定 response、验证你的 loop 逻辑。预期：
+`test.py` 不会连上 Ollama。它用 `unittest.mock.MagicMock` 换掉连线的那一段，拿写好的回复检查你的循环。运行 `test.py` 会看到：
 
 ```
 ✅ test_calculator_basic
-✅ test_calculator_rejects_eval_injection
+✅ test_calculator_rejects_unsafe_expressions
 ✅ test_lookup_fact
 ✅ test_react_loop_single_tool_call
 ✅ test_react_loop_multi_step
 ✅ test_react_loop_respects_max_iter
 
-🎉 全部通过 — 你的 ReAct loop 逻辑正确
+🎉 all pass — Ollama path ReAct loop 逻辑正确
 ```
 
 ## 程序结构走查
 
-| 段 | 行 | 在做什么 |
-|---|---|---|
-| `tool_calculator` | ~30-40 | 安全的计算器（whitelist 过滤、避免 `eval` 漏洞） |
-| `tool_lookup_fact` | ~42-50 | 假事实库（教学用、避免依赖外部 API） |
-| `TOOLS_SPEC` | ~52-75 | tool schema 给 LLM 看 |
-| `TOOL_IMPL` | ~77-80 | name → callable 对应表（dispatch） |
-| `react_loop` | ~85-130 | 主循环、含 max_iter safety、`messages` 累积、tool result 接回去 |
+打开 `starter.py`，照这个顺序找：
+
+| 段 | 在做什么 |
+|---|---|
+| `tool_calculator` | 计算器。只收数字和 `+ - * /`，不用 `eval` |
+| `tool_lookup_fact` | 假的数据库，不用联网 |
+| `TOOLS_SPEC` | 给模型看的工具说明 |
+| `TOOL_IMPL` | 工具名称对应到哪个函数 |
+| `TOOL_FIELDS` | 每个工具只收哪个字段 |
+| `execute_tool` | 先检查名称和参数，通过才执行 |
+| `react_loop` | 主循环。把工具结果放回 `messages`，到 `max_iter` 就停 |
 
 ## 常见坑
 
@@ -115,7 +121,7 @@ python test_anthropic.py  # 验 Path B (Anthropic) starter_anthropic.py 逻辑
 
 ## 想看更聪明的答案？
 
-预设用固定 ID `claude-haiku-4-5-20251001`。想比较 sonnet 时：
+默认用固定 ID `claude-haiku-4-5-20251001`。想比较 sonnet 时：
 
 ```powershell
 $env:MODEL = "claude-sonnet-5"; python starter_anthropic.py
@@ -123,9 +129,11 @@ $env:MODEL = "claude-sonnet-5"; python starter_anthropic.py
 
 或在 `starter_anthropic.py` 改 `MODEL = ...` 那行。
 
+`MODEL` 会一直留在这个终端。想换回默认，执行 `Remove-Item Env:MODEL`（macOS／Linux 用 `unset MODEL`）。
+
 ## 延伸
 
-- **加更多 tool**：在 `TOOLS_SPEC` + `TOOL_IMPL` 补一个 entry 即可
+- **加更多 tool**：在 `TOOLS_SPEC`、`TOOL_IMPL` 和 `TOOL_FIELDS` 各补一笔
 - **加 streaming**：把 `client.messages.create(...)` 换成 `with client.messages.stream(...) as s:`、边跑边印
 - **加 prompt cache**：在 `system=` 或 `tools=` 带 `cache_control={"type":"ephemeral"}` 重复 call 省 90% token
 - **试用 [LangGraph](https://langchain-ai.github.io/langgraph/) 或 [Pydantic AI](https://ai.pydantic.dev/)**，看看框架会帮你处理循环里的哪些步骤。

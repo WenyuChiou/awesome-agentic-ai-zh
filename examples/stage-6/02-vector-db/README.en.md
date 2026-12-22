@@ -4,7 +4,7 @@
 
 # Exercise 2: Vector DB and Two Kinds of Search
 
-← Back to [C2 — Memory & RAG](../../../stages/06-memory-rag.en.md#exercise-2-vector-db)
+← Back to [C2 — Look things up and remember preferences](../../../stages/06-memory-rag.en.md#exercise-2-vector-db)
 
 Can you find the same document if you rephrase a question? Save the documents and their vectors in a **vector database (Vector DB)**, then search with two questions that mean the same thing.
 

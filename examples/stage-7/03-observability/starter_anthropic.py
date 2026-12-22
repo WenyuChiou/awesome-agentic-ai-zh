@@ -1,4 +1,4 @@
-"""Stage 7 練習 3：Observability — Path B（Anthropic usage 欄位）。
+"""C4 核心練習 2：Observability — Path B（Anthropic usage 欄位）。
 
 這條路記錄供應商回傳的 input_tokens 與 output_tokens，不自行猜 token 數。
 

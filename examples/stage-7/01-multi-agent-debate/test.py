@@ -1,4 +1,4 @@
-"""Stage 7 練習 1 自我驗證 — mock 3 個 LLM call。"""
+"""C4 選修 A 自我驗證 — mock 3 個 LLM call。"""
 
 from __future__ import annotations
 
@@ -89,4 +89,4 @@ if __name__ == "__main__":
     test_parse_winner_requires_the_whole_contract()
     test_debate_3_calls()
     test_debate_independent_pro_con()
-    print("\n🎉 全部通過 — multi-agent debate 邏輯正確")
+    print("\n🎉 all pass — multi-agent debate 邏輯正確")

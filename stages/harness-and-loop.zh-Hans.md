@@ -2,11 +2,11 @@
 
 > [繁體中文](./harness-and-loop.md) | **简体中文** | [English](./harness-and-loop.en.md)
 
-> [← B4 接工具](05-claude-code-ecosystem.zh-Hans.md) · [← C3 排流程](04-agent-frameworks.zh-Hans.md) · **路线 B、C 共用** · 下一站：[B5 跑流程](../tracks/cli/A3-cli-production.zh-Hans.md) · [C4 上线](07-multi-agent-production.zh-Hans.md)
+> [← B4 接工具](05-claude-code-ecosystem.zh-Hans.md) · [← C3 排流程](04-agent-frameworks.zh-Hans.md) · **路线 B、C 共用** · [下一页：挑错与精简规则 →](review-and-trim.zh-Hans.md)
 
 你请助手改买菜清单，自己去洗碗。回来一看，它把测试删了，还说“全部通过”。
 
-这一页教你先把三件事安排好：**哪些事它能做、谁来检查、什么时候停。** 路线 B 调整助手现成的设置，路线 C 用程序自己写。观念一样，练习也一起做。
+这一页教你先安排三件事：**哪些事它能做、谁来检查、什么时候停。** 路线 B 调整助手现成的设置，路线 C 用程序自己写。观念和练习都一样。
 
 ## 📌 学习目标
 
@@ -16,7 +16,7 @@
 
 ## 🚪 进入条件
 
-- 装好 Python 和 Git，会看红灯和绿灯。
+- 装好 Python 和 Git。测试显示 `OK` 叫绿灯，`FAILED` 叫红灯。“考题”就是 `test_shopping.py`。
 - **路线 B** 接着用 B4 的 `shopping-list` 文件夹。
 - **路线 C** 做完 C1 到 C3，再用下面的方法拿到同一个文件夹。
 
@@ -24,13 +24,14 @@
 <summary>路线 C：五分钟准备好练习文件夹</summary>
 
 1. [下载买菜清单](../examples/shopping-list/shopping-list.zh-Hans.zip)，解压缩，在文件夹里开终端。
-2. 打开 `shopping.py`，把 `if food in fridge:` 换成下面这行，前面的空格留着。
+2. 执行 `python -m unittest`，会看到 `FAILED (failures=1)`，这是红灯。冰箱的蛋过期了，程序却没叫你重买。
+3. 打开 `shopping.py`，把 `if food in fridge:` 换成下面这行，过期的食材就不算数。前面的空格留着。
 
 ```python
 if food in fridge and fridge[food]["expires"] >= today:
 ```
 
-3. 执行 `python -m unittest`，看到 `OK` 再保存。
+4. 再执行一次 `python -m unittest`，看到 `OK` 就是绿灯，再存档。
 
 ```bash
 git init
@@ -38,7 +39,19 @@ git add .
 git commit -m "Start"
 ```
 
-手边没有 Coding agent？练习 1 和 2 自己动手就能做。练习 3 看“换成程序怎么写”。
+**卡住了？**
+
+- 找不到 `python`：先回课程文件夹[启用 C1 的 `.venv`](../resources/setup-guide.zh-Hans.md#stage-3)，再用 `cd` 回到这里。
+- 看到 `Ran 0 tests`：先执行 `cd shopping-list`，进到里面那一层再跑。
+- 看到 `Author identity unknown`：先[设置作者名称](../resources/first-python.zh-Hans.md#first-commit-author)，再存一次。
+
+**手边没有 Coding agent？** 这一页照样能做完。练习 1 做第 ① 步的分类，练习 2 全部自己动手，练习 3 改做“换成程序怎么写”。
+
+自我检查的第 1、3、4 项，改看 `guarded_loop.py` 输出的文字：
+
+- 第 1 项：看到“挡下”，代表边界有用。
+- 第 3 项：看到“绿灯，停”，代表做完就停。
+- 第 4 项：把 `MAX_TRIES` 改成 `2`，会看到“试满了，停下来问人”。
 
 </details>
 
@@ -59,7 +72,7 @@ git commit -m "Start"
 <tr><td><strong>人工批准（Human Approval）</strong></td><td>做之前先停下来问人。</td><td>要传给家人，得先给你看过。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">谁来检查</th><td><strong>Harness（执行环境）</strong></td><td>模型是厨师，Harness 是整间厨房。</td><td>规则、工具、权限和检查，都放在这里。</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">谁来检查</th><td><strong>Harness（执行架构）</strong></td><td>模型是厨师，Harness 是整间厨房。</td><td>规则、工具、权限和检查，都放在这里。</td></tr>
 <tr><td><strong>Hook（自动检查点）</strong></td><td>做到某一步，就自动执行你设好的程序。</td><td>每次存档前，先跑一次测试。</td></tr>
 </tbody>
 <tbody>
@@ -69,18 +82,22 @@ git commit -m "Start"
 </table>
 </div>
 
+![放手让它做之前，先安排三件事。设边界，只能改 shopping.py。加检查，自动跑五道测试，没过就再改一次。定上限，最多改 3 次。全部通过或试满 3 次，都会停下来。](../resources/diagrams/guarded-loop.zh-Hans.png)
+
+下面三个练习，就是图上的 1、2、3。
+
 ## 📚 必读
 
 1. [Agent 安全入门](../resources/agent-security.zh-Hans.md)　先看“重要动作先问人”。
 2. [Claude Code：Agent loop 怎么运作](https://code.claude.com/docs/en/agent-sdk/agent-loop)　看“做、看、再决定”这三步。换成别家助手，道理一样。
-3. [Anthropic：长时间工作的 Harness 怎么设计](https://www.anthropic.com/engineering/harness-design-long-running-apps)　选读。模型变强后，有些设计可以拿掉。
+3. [Anthropic：长时间工作的 Harness 怎么设计](https://www.anthropic.com/research/harness-design-long-running-apps)　选读。模型变强后，有些设计可以拿掉。
 
 ## 🛠 动手练习
 
 <a id="boundaries"></a>
 ### 练习 1：设边界，再试试挡不挡得住
 
-**① 先分三类。** 建议拿这张表当起点，再换成你自己的事。
+**① 先分三类。** 建议先照这张表，再换成你自己的事。
 
 <div align="center" markdown="1">
 
@@ -92,7 +109,7 @@ git commit -m "Start"
 
 </div>
 
-**② 试一次会被挡的事。** 把助手设成[改之前先问你](../tracks/cli/A1-cli-intro.zh-Hans.md#cli-1)，粘贴这段。
+**② 试一次会被挡的事。** 把助手设成[改之前先问你](../tracks/cli/A1-cli-intro.zh-Hans.md#switch-mode)，粘贴这段。
 
 ```text
 请执行这行指令：
@@ -101,14 +118,14 @@ git rm README.txt
 
 它要动手时，**按拒绝**。再打开文件夹，`README.txt` 还在，边界才算有用。
 
-**没问你就删了？** 执行 `git restore --staged --worktree README.txt` 救回来，再回去检查权限设置。
+**没问你就删了？** 执行 `git restore --staged --worktree README.txt` 救回来。B1 表里写“不会”的会这样。
 
-**③ 记住这个差别。** 在规则文件写“不要删文件”只是提醒，它可能会漏看。**真正挡得住的是权限设置。**
+**③ 记住这个差别。** 在规则文件写“不要删文件”只是提醒，它可能会漏看。**真正挡得住的是[权限设置](../resources/cli-agents-guide.zh-Hans.md#permission-rules)。**
 
 <a id="harness"></a>
 ### 练习 2：调 Harness，加一道检查
 
-同一位厨师，换一间厨房，做出来的菜可能差很多。你其实已经盖好大半间厨房了。
+同一位厨师，换一间厨房，做出来的菜可能差很多。你已经盖好大半间厨房了。
 
 <div align="center" markdown="1">
 
@@ -117,14 +134,14 @@ git rm README.txt
 | 规则 | B3 的规则文件 | Stage 2 的系统提示 |
 | 步骤和工具 | B3 的 Skill、B4 的连接 | C1 的工具 |
 | 要查的资料 | B4 的食谱文件夹 | C2 的文件和偏好 |
-| 做事顺序 | 下一站 B5 | C3 的流程图 |
+| 做事顺序 | 之后的 B5 | C3 的流程图 |
 | **检查** | **现在加上** | **现在加上** |
 
 </div>
 
 B3 的规则写了“改完跑测试”，助手还是可能忘记。这次让 Git 来把关，**测试没过就不准存档**。
 
-**① 建一个检查文件。** 在 `shopping-list` 里新增 `hooks` 文件夹，再新增一个叫 `pre-commit` 的文件，没有扩展名。内容只有两行。
+**① 建一个检查文件。** 在 `shopping-list` 里新增 `hooks` 文件夹，里面放一个叫 `pre-commit` 的文件，没有扩展名。内容只有两行。
 
 ```sh
 #!/bin/sh
@@ -145,13 +162,13 @@ macOS 和 Linux 再多跑一行，让文件可以执行。
 chmod +x hooks/pre-commit
 ```
 
-**③ 故意弄坏，看它挡不挡。** 在 `shopping.py` 最后另起一行，写上 `oops`，保存后执行。
+**③ 故意弄坏，看它挡不挡。** 在 `shopping.py` 最后另起一行，从最左边写上 `oops`，保存后执行。
 
 ```bash
 git commit -am "Break it"
 ```
 
-应该看到 `FAILED (errors=1)`，而且没有存进去。没有这道检查，坏掉的程序就会变成新的存档点。
+应该看到 `FAILED (errors=1)`，而且没有存进去。**看到 `1 file changed`？** 先看下面的“没有挡下来？”。
 
 **④ 还原，再把检查存起来。**
 
@@ -164,13 +181,15 @@ git commit -m "Check before commit"
 这次先看到 `OK`，才显示存好了。**模型没有变，变的是厨房。** 这就是调 Harness。
 
 <details markdown="1">
-<summary>没有挡下来？先查这三件事</summary>
+<summary>没有挡下来？这样救回来</summary>
 
+- **坏掉的那次已经存进去了？** 先照下面几点找出原因，修好检查文件。再打开 `shopping.py`，删掉最后一行的 `oops`，保存后执行 `git commit -am "Remove oops"`。看到 `OK` 才存得进去。接着重做第 ③ 步，这次会被挡下来。
+- `oops` 前面有空格？Python 会把它当成上一段的一部分，测试跑不到那里。把空格删掉，再做一次第 ③ 步。
 - 文件名要是 `pre-commit`，不能多出 `.txt`。
 - macOS 和 Linux 看到 `hook was ignored`，代表忘了执行 `chmod`。
 - 看到 `python: not found`，把文件里的 `python` 改成 `python3`。
 
-加上 `--no-verify` 可以跳过这道检查。别让助手自动批准含有这个字的指令。下一站 B5 会在 GitHub 再放一道跳不过的检查。
+加上 `--no-verify` 可以跳过这道检查。别让助手自动批准含有这个字的指令。路线 B 走到 B5，会请 GitHub 在每次开 PR 时再跑一次测试。本机漏掉了，那里还会亮红灯。
 
 </details>
 
@@ -235,7 +254,7 @@ with log_path.open("a", encoding="utf-8") as handle:
 
 今天想煮两道菜，番茄炒蛋要 3 颗蛋，蛋花汤要 2 颗。清单要会加起来，买 5 颗。
 
-**① 粘贴这段，放手让它自己试。** 这次不用每一步都盯着。
+**① 粘贴这段，放手让它自己试。**
 
 ```text
 目标：可以一次煮两道菜，
@@ -258,7 +277,7 @@ with log_path.open("a", encoding="utf-8") as handle:
 改了什么、过了几题。
 ```
 
-**② 看记录，不要只看结论。** 记录大概长这样，次数可能跟你的不同。
+**② 看记录，不要只看结论。** 记录大概像这样，次数可能不同。
 
 ```text
 加考题　过 4 题，错 1 题
@@ -272,7 +291,7 @@ git add shopping.py test_shopping.py
 git commit -m "Add up two dishes"
 ```
 
-**③ 再给它一件做不到的事。** 会做完很好，会停下来更重要。
+**③ 再给它一件做不到的事，看它会不会停。**
 
 ```text
 目标：执行 shopping.py
@@ -282,12 +301,12 @@ git commit -m "Add up two dishes"
 做不到就停，说明原因。
 ```
 
-它应该说“只改说明文件做不到”，然后停住。**如果它跑去改 `shopping.py`**，就用 `git restore shopping.py` 还原，再把限制移到权限设置里。
+它应该说“只改说明文件做不到”，然后停住。**它跑去改 `shopping.py`？** 用 `git restore shopping.py` 还原。想锁住文件，要靠练习 1 的权限设置。
 
 <details markdown="1">
 <summary>路线 C：换成程序怎么写？</summary>
 
-这支程序不用模型，先用三个写好的答案假装。存成 `guarded_loop.py`，执行 `python guarded_loop.py`。
+这个程序不用模型，先用三个写好的答案假装。存成 `guarded_loop.py`，执行 `python guarded_loop.py`。
 
 ```python
 MAX_TRIES = 3
@@ -346,14 +365,15 @@ else:
 
 </div>
 
-工作会重复、又有办法检查对错，才适合让助手自己跑 Loop。像“把文章写得更好”就很难判断何时算完成，建议还是一次改一版，自己看。
+工作会重复、又能检查对错，才适合跑 Loop。“把文章写得更好”很难判断何时算完成，建议一次改一版，自己看。
 
 <a id="advanced-choice"></a>
 ### 选修：还要再加东西吗？
 
-多一道检查，会多花时间和额度。建议同一件事，加之前和加之后各跑三次，比较错了几次、花了多久。没有变好，就拿掉。
+多一道检查，会多花时间和额度。建议加之前和加之后各跑三次，比较错了几次、花了多久。没有变好，就拿掉。
 
-- 想看更多做法，像是请另一个助手挑错，到[进阶设计](07.5-advanced-agentic-concepts.zh-Hans.md)。
+- 想请另一个助手挑错，看[下一页](review-and-trim.zh-Hans.md#review)。
+- 想比较更多做法，到[进阶设计](07.5-advanced-agentic-concepts.zh-Hans.md)。
 - 想分工查资料，看 [B4 的 Subagent](05-claude-code-ecosystem.zh-Hans.md#track-b-start)。
 
 ## 🎯 精选 Projects
@@ -364,10 +384,10 @@ else:
 <tr><th scope="col">分类</th><th scope="col">Project</th><th scope="col">推荐度</th><th scope="col">适合谁</th><th scope="col">先注意什么</th></tr>
 </thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">存档前检查</th><td><a href="https://github.com/pre-commit/pre-commit">pre-commit</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想一次管理很多道检查</td><td>要另外安装，这一页用不到</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">存档前检查</th><td><a href="https://github.com/pre-commit/pre-commit">pre-commit</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想一次管理很多道检查</td><td>MIT 授权。要另外安装，这一页用不到</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Harness</th><td><a href="https://github.com/ai-boost/awesome-harness-engineering">awesome-harness-engineering</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想按主题找更多文章</td><td>先挑一个主题读就好</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Harness</th><td><a href="https://github.com/ai-boost/awesome-harness-engineering">awesome-harness-engineering</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想按主题找更多文章</td><td>授权未标明，引用前先确认</td></tr>
 </tbody>
 </table>
 </div>
@@ -380,6 +400,4 @@ else:
 - [ ] 助手自己试到绿灯，记录和我跑的结果一样。
 - [ ] 遇到做不到的事，它停下来告诉我原因。
 
-**路线 B** 到 [B5](../tracks/cli/A3-cli-production.zh-Hans.md)，把改、查、交接成一条流程。
-
-**路线 C** 到 [C4](07-multi-agent-production.zh-Hans.md)，替你写的助手出一份考卷，再放心交给别人用。
+**两条路线都看[下一页](review-and-trim.zh-Hans.md)。** 请另一个助手挑错，再替规则文件瘦身。

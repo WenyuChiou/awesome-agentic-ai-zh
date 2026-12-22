@@ -16,10 +16,10 @@
 
 ## 先跑不花模型费的测试
 
-在这个文件夹打开 PowerShell，直接复制：
+在这个文件夹打开 PowerShell，直接复制。macOS／Linux 用[另一组指令](#macos-linux)。
 
 ```powershell
-py -3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe test.py
 .\.venv\Scripts\python.exe test_anthropic.py
@@ -30,16 +30,11 @@ py -3.11 -m venv .venv
 <details markdown="1">
 <summary>Path A：用 Ollama 实际辩论</summary>
 
-1. 安装 [Ollama](https://ollama.com/) 后，先准备模型：
+1. 安装 [Ollama](https://ollama.com/) 并打开。需要手动启动时，**另开一个终端**运行 `ollama serve`，让那个窗口保持打开。
+2. 回到原来的窗口，下载模型并运行：
 
    ```powershell
    ollama pull qwen3.5:4b
-   ollama serve
-   ```
-
-2. 另开一个 PowerShell：
-
-   ```powershell
    .\.venv\Scripts\python.exe starter.py
    ```
 
@@ -51,18 +46,41 @@ Ollama 不收模型 API 费，但下载时间、电力与电脑硬件仍有成�
 <summary>Path B：用 Anthropic 比较结果与预算</summary>
 
 ```powershell
-$env:ANTHROPIC_API_KEY = "贴上你的金钥"
-$env:MODEL = "claude-haiku-4-5-20251001"
+$env:ANTHROPIC_API_KEY = "粘贴你的密钥"
 .\.venv\Scripts\python.exe starter_anthropic.py
 ```
 
-这题会调用三次模型。Haiku 4.5 的单价是 input `$1 / 1M` tokens、output `$5 / 1M` tokens：
+这题会调用三次模型。程序默认用 `claude-haiku-4-5-20251001`。Haiku 4.5 的单价是 input `$1 / 1M` tokens、output `$5 / 1M` tokens：
 
 ```text
 估算费用 = (input_tokens × $1 / 1M) + (output_tokens × $5 / 1M)
 ```
 
-这是估算公式，不是帐单保证。第一次练习前，可在 Anthropic Console 把供应商 spend limit 设成 `$1`；完成后移除 PowerShell 内的金钥。
+这是估算公式，不是帐单保证。第一次练习前，可在 Anthropic Console 把供应商 spend limit 设成 `$1`；完成后移除 PowerShell 内的密钥。
+
+</details>
+
+<a id="macos-linux"></a>
+<details markdown="1">
+<summary>macOS／Linux 指令</summary>
+
+先跑测试，再用 Ollama 试一次。这条路不花模型费。
+
+```bash
+uv venv --python 3.11 --seed .venv
+./.venv/bin/python -m pip install -r requirements.txt
+./.venv/bin/python test.py
+./.venv/bin/python test_anthropic.py
+ollama pull qwen3.5:4b
+./.venv/bin/python starter.py
+```
+
+想比较 Claude，再执行这两行，会按用量计费。
+
+```bash
+export ANTHROPIC_API_KEY="粘贴你的密钥"
+./.venv/bin/python starter_anthropic.py
+```
 
 </details>
 
@@ -117,4 +135,4 @@ PRO 与 CON 都只看原题。Judge 才会看到原题和两份论点：
 
 完整清单见 [C4 精选 Projects](../../../stages/07-multi-agent-production.zh-Hans.md#-精选-projects范本--sdk--工具-collection)。
 
-<small>模型、价格、套件与连结查核：2026-08-28 UTC。AutoGen：2026-11-21 UTC。</small>
+<small>模型、价格、依赖包与链接核查：2026-08-28 UTC。AutoGen：2026-11-21 UTC。</small>

@@ -1,4 +1,4 @@
-"""Stage 6 練習 2：Vector DB — Path B 概念展示。
+"""C2 練習 2：Vector DB — Path B 概念展示。
 
 Chroma 本身是本機 vector DB、不依賴 LLM provider。Path B 跟 Path A 跑出來一樣。
 RAG 流水線裡的 LLM 步驟（generation）會在練習 4 才出現——這題只測 retrieval。

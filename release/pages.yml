@@ -41,6 +41,8 @@ pages:
     path: stages/05-claude-code-ecosystem.md
   - id: harness-and-loop
     path: stages/harness-and-loop.md
+  - id: review-and-trim
+    path: stages/review-and-trim.md
   - id: cli-a3
     path: tracks/cli/A3-cli-production.md
   - id: stage-03

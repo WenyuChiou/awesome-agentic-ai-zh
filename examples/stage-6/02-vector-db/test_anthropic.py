@@ -1,4 +1,4 @@
-"""Stage 6 練習 2 — Path B 載入檢查。
+"""C2 練習 2 — Path B 載入檢查。
 
 Vector DB 跨 LLM provider 一致、Path B 跟 Path A 跑出來相同。
 """
@@ -20,4 +20,4 @@ def test_path_b_reuses_vector_db_code():
 
 if __name__ == "__main__":
     test_path_b_reuses_vector_db_code()
-    print("\n🎉 通過 — Path B concept demo 可載入")
+    print("\n🎉 all pass — Path B concept demo 可載入")

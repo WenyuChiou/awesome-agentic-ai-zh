@@ -20,12 +20,14 @@
 
 [找文献](#research-question) · [做阅读笔记](#research-notes) · [核对一句话](#research-check)
 
-![找论文、查书目、做摘要、对照原文，最后写段落并注明出处。](../resources/diagrams/research-citation.zh-Hans.png)
+![五步：找论文、查书目、做笔记、对原文、写段落。找不到论文就先标“待查”。原文不支持这句话，就改写或删掉。](../resources/diagrams/research-citation.zh-Hans.png)
 
-**第 4 步“对原文”**，先圈出 51.5%，再看作者数的是“题目”还是“句子”。找不到论文就标成“待查”。原文不支持的句子，改写或删掉。
+**第 4 步“对原文”**，先圈出 51.5%，再看作者数的是“题目”还是“句子”。
 
 <a id="choose-your-route"></a>
 ### 接下来走哪一条？
+
+先做[第一个练习](#first-exercise)，查出 51.5% 在算什么。想再往下学，照你要做的事挑一条。
 
 <div class="reader-table-picker" align="center" markdown="1">
 
@@ -53,9 +55,9 @@
 - **Citation（引用）**：带你回到来源位置的路标，不保证来源真的支持主张。
 - **Source Verification（来源核对）**：打开原文，检查内容、范围与限制是否和答案一致。
 - **Literature RAG（文献 RAG）**：先从获准使用的文献找片段，再交给模型回答。
-- **Reproducibility（可重复性）**：别人拿到数据、步骤、版本与设置后，可以重新跑出可比较结果。
+- **Reproducibility（可重复性）**：别人拿到同样的数据、步骤和设置，能重新跑出差不多的结果。
 - **Private Data（私人资料）**：不能任意公开或上传的内容，如受试者数据、病历、未公开手稿和公司机密。
-- **Human Review（人工审查）**：由人对 claim、citation、代码、表格和最终决定负责；AI 不能替你签名或承担责任。
+- **Human Review（人工审查）**：由人检查文字、引用、代码和表格，也由人负责。AI 不能替你签名。
 
 <a id="research-question"></a>
 
@@ -82,7 +84,7 @@
 
 书目对了，还要看作者怎么做。先读摘要，再到原文找方法和结果。只有摘要时，把还不能确认的细节标为“待查”。
 
-**Skill（技能）** 是助手能重复使用的一套步骤。试试维护者的 [AI Research Skills 与 Zotero Skills](../resources/mcp-skills-catalog.zh-Hans.md#13-研究工作流-skills学术--paper--文献)。文献已存进 Zotero，就用 `zotero-skills` 找出来。
+**Skill（技能）** 是助手能重复使用的一套步骤。试试维护者的 [AI Research Skills 与 Zotero Skills](../resources/mcp-skills-catalog.zh-Hans.md#13-研究工作流-skills学术--paper--文献)。装好后，助手才认得下面 `paper-summarize` 这类名称。没装也能做，照着贴提示词就好。文献已存进 Zotero，就用 `zotero-skills` 找出来。
 
 先确认授权和工具条款允许分享。未公开的资料只留在获准的环境。把允许分享的段落交给 `paper-summarize` 做单篇笔记，或在一般聊天工具中粘贴这段。
 
@@ -100,6 +102,7 @@ Liu 和 Gao 的论文
 
 把笔记并排，或用 `literature-triage-matrix` 做比较表。每个结果都要能回到原文。
 
+<a id="first-exercise"></a>
 <a id="research-check"></a>
 
 ### 4. 对原文，找出草稿错在哪里
@@ -163,16 +166,14 @@ AI 的说法有没有
 
 先查是否有人做过。需要协助时，用 `gap-to-topic` 整理还没解答的问题，再用 `research-design-helper` 设计比较方式。
 
-想把这些步骤串起来，先看[接下来走哪一条](#choose-your-route)。
-
-<a id="文献-rag--qa"></a>
-## 🛠 第一个练习：核对一篇 paper 的三个答案
+<a id="文献-rag--qa"></a><a id="-第一个练习核对一篇-paper-的三个答案"></a>
+## 🛠 再练一次：核对一篇 paper 的三个答案
 
 刚才你查的是“51.5% 在算什么？”想复习，可以[回看两篇研究](#research-question)。这次换一篇论文。助手答了三题，你能替每个回答找到原文吗？
 
 上传前先确认**许可或版权**与**工具条款**都允许。论文公开可读，不代表可以交给另一个服务。
 
-这次用 [Attention Is All You Need](https://arxiv.org/abs/1706.03762)。把论文加到工具后，贴上这段。
+这次用 [Attention Is All You Need](https://arxiv.org/abs/1706.03762)。把论文加到工具后，粘贴这段。
 
 ```text
 只根据这篇论文回答。
@@ -223,7 +224,7 @@ AI 的说法有没有
 </table>
 </div>
 
-Gemini Notebook 是 Google 于 2026-07-16 为 NotebookLM 使用的现行名称；旧名称仅用于辨识。citation 是查证入口，不保证答案正确。
+引用只是查证的入口。点回原文，确认它真的支持答案。
 
 <a id="必修阅读"></a>
 ## 📖 必读材料
@@ -266,10 +267,12 @@ Gemini Notebook 是 Google 于 2026-07-16 为 NotebookLM 使用的现行名称�
 - 想接书目软件：先问[五个问题](../stages/05-claude-code-ecosystem.zh-Hans.md#before-you-connect)，再查 [MCP／Skills 目录](../resources/mcp-skills-catalog.zh-Hans.md)。
 
 <details markdown="1"><summary>⏱ 展开：时间、账号、费用与数据安全</summary>
-第一个练习约需 20–40 分钟。使用私人数据前，请先查看机构审查委员会（Institutional Review Board，IRB）的要求、机构政策、合同和工具条款，并确认数据所有者已同意。[Gemini Notebook 隐私说明](https://support.google.com/gemininotebook/answer/17004255)指出，个人账号的内容默认不直接用于训练基础模型。提交反馈时，相关提问、文件和回答可能交由人工审核并用于训练。Google Workspace 和教育版账号的上传内容、提问和回答另有保护。这不等于研究资料自动获准上传。付费功能、配额与机构账号规则会变化，开始前查看官方页面，不保存容易过期的固定价格。
+
+查 51.5% 只要几分钟，再练一次约需 20–40 分钟。使用私人数据前，请先查看机构审查委员会（Institutional Review Board，IRB）的要求、机构政策、合同和工具条款，并确认数据所有者已同意。[Gemini Notebook 隐私说明](https://support.google.com/gemininotebook/answer/17004255)指出，个人账号的内容默认不直接用于训练基础模型。提交反馈时，相关提问、文件和回答可能交由人工审核并用于训练。Google Workspace 和教育版账号的上传内容、提问和回答另有保护。这不等于研究资料自动获准上传。付费功能、配额与机构账号规则会变化，开始前查看官方页面，不保存容易过期的固定价格。
 </details>
 <a id="研究流程-marketplace"></a><a id="multi-llm-研究组合本-repo-维护者的研究-setup"></a><a id="multi-agent-for-research"></a><a id="必练流程按使用频率"></a>
 <details markdown="1"><summary>🧪 展开：把单篇练习变成可重跑研究流程</summary>
+
 ### 文献 inbox
 保存 DOI、URL、作者、年份与取得日期；让工具生成摘要但把每个 claim 连回原文；由人工决定“阅读、排除、待确认”并记录理由。
 ### 跨 paper synthesis
@@ -280,6 +283,7 @@ Gemini Notebook 是 Google 于 2026-07-16 为 NotebookLM 使用的现行名称�
 逐一核对 claim、citation、表格、图、代码与期刊规范；作者仍须最后判断并按期刊政策披露 AI 使用。
 </details>
 <details markdown="1"><summary>🧯 展开：常见错误、替代方案与排错</summary>
+
 | 问题 | 先怎么做 |
 |---|---|
 | citation 不支持答案 | 标为未支持，缩小问题，不要硬补相关引用 |

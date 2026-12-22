@@ -5,10 +5,11 @@
 # 练习 1：同一个 agent、两个 framework（LangGraph + CrewAI）
 
 对应 [C3 — Workflow Graph 与 Agent 框架](../../../stages/04-agent-frameworks.zh-Hans.md) 练习 1。
-> 🎓 先运行两个离线测试。只改一个地方，再重新运行测试。文件不需要重命名，也不需要重写整份代码。想看两套框架写的摘要，再启动本地模型。[教材使用说明](../../../docs/HOW_TO_USE.md)
+> 🎓 先运行两个离线测试。只改一个地方，再重新运行测试。文件不需要重命名，也不需要重写整份代码。想看两套框架写的摘要，再启动本地模型。[教材使用说明](../../../docs/HOW_TO_USE.zh-Hans.md)
 
-> 📚 **想要 chapter-length 深入版？** 本 folder 的 starter 是 illustrative 版、聚焦核心 pattern + 两条 SDK path，不是进阶深度教材。深度教材推荐：
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ 中文圈最完整、章节式 + 16 种 production 能力。**本练习对应 hello-agents 的 framework 对照 / orchestration 章节**
+> 📚 **想学得更深？** 这里只示范重点。想看分章节的教材，可以接着读：
+>
+> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章节的中文教材。**本练习对应 hello-agents 的 framework 对照 / orchestration 章节**
 > - [LangGraph Quickstart](https://docs.langchain.com/oss/python/langgraph/quickstart) + [CrewAI 官方 docs](https://docs.crewai.com/)
 > - 完整 references 见 [C3 精选 Projects](../../../stages/04-agent-frameworks.zh-Hans.md#-精选-projects)
 
@@ -25,7 +26,7 @@
 
 ## 怎么跑 — 两条路径 + 两个 framework
 
-> ⚠️ **每个练习都要有自己的 Python 3.11 `.venv`。** 不要把五个 `requirements.txt` 混在一起安装；它们示范不同 framework，套件需求可能互相冲突。
+> ⚠️ **每个练习都要有自己的 Python 3.11 `.venv`。** 不要把五个 `requirements.txt` 混在一起安装；它们示范不同 framework，依赖包需求可能互相冲突。
 
 <a id="local-comparison"></a>
 
@@ -34,7 +35,7 @@
 在本题的文件夹先跑两个离线测试。两次都看到 `all pass` 再往下做。
 
 ```powershell
-py -3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe test.py
 .\.venv\Scripts\python.exe test_crewai.py
@@ -49,7 +50,7 @@ ollama pull qwen2.5:3b
 .\.venv\Scripts\python.exe starter_crewai.py # CrewAI + Ollama（对照）
 ```
 
-预算：模型 API 是 **$0**；电脑记忆体、电力与下载时间仍有成本。
+预算：模型 API 是 **$0**；电脑内存、电力与下载时间仍有成本。
 
 ### Path B（Anthropic、比较云端结果）
 
@@ -58,13 +59,13 @@ $env:ANTHROPIC_API_KEY="sk-ant-..."
 .\.venv\Scripts\python.exe starter_anthropic.py # LangGraph + Claude
 ```
 
-预设固定型号：`claude-haiku-4-5-20251001`。Haiku 4.5 为每百万 input tokens **$1**、output tokens **$5**。若一次请求用 2,000 input + 1,000 output tokens，算式是 `2,000 / 1,000,000 × $1 + 1,000 / 1,000,000 × $5 = $0.007`。Framework 可能调用多次；本练习先把供应商支出上限设为 **$0.05**，不要把估算当帐单保证。
+默认固定型号：`claude-haiku-4-5-20251001`。Haiku 4.5 为每百万 input tokens **$1**、output tokens **$5**。若一次请求用 2,000 input + 1,000 output tokens，算式是 `2,000 / 1,000,000 × $1 + 1,000 / 1,000,000 × $5 = $0.007`。Framework 可能调用多次；本练习先把供应商支出上限设为 **$0.05**，不要把估算当帐单保证。
 
 <details markdown="1">
-<summary>macOS／Linux 指令与查核资讯</summary>
+<summary>macOS／Linux 命令与核查信息</summary>
 
 ```bash
-python3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 ./.venv/bin/python -m pip install -r requirements.txt
 ./.venv/bin/python test.py
 ./.venv/bin/python test_crewai.py
@@ -75,7 +76,7 @@ ollama pull qwen2.5:3b
 
 官方来源：[LangGraph overview](https://docs.langchain.com/oss/python/langgraph/overview)｜[CrewAI docs](https://docs.crewai.com/)｜[Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing)
 
-<small>套件、model ID、价格与官方连结查核：2026-08-28 UTC。</small>
+<small>依赖包、model ID、价格与官方链接核查：2026-08-28 UTC。</small>
 </details>
 
 ## 不花钱验证程序逻辑（mock-based）
@@ -139,6 +140,8 @@ crew.kickoff()
 $env:MODEL="claude-sonnet-5"; .\.venv\Scripts\python.exe starter_anthropic.py
 $env:MODEL="qwen2.5:7b"; .\.venv\Scripts\python.exe starter.py
 ```
+
+`MODEL` 会一直留在这个终端。想换回默认，执行 `Remove-Item Env:MODEL`（macOS／Linux 用 `unset MODEL`）。
 
 ## 延伸
 

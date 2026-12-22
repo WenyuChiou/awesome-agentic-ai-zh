@@ -5,10 +5,11 @@
 # Exercise 1: Same Agent, Two Frameworks (LangGraph + CrewAI)
 
 Pairs with [C3 — Workflow Graphs & Agent Frameworks](../../../stages/04-agent-frameworks.en.md) Exercise 1.
-> 🎓 First run both offline tests. Then change exactly one thing and run the existing tests again. You do not need to rename the file or rewrite the whole solution. To compare the two summaries, start the local model. [How to use this curriculum](../../../docs/HOW_TO_USE.md)
+> 🎓 First run both offline tests. Then change exactly one thing and run the existing tests again. You do not need to rename the file or rewrite the whole solution. To compare the two summaries, start the local model. [How to use this curriculum](../../../docs/HOW_TO_USE.en.md)
 
-> 📚 **Want the chapter-length version?** The starter in this folder is an illustrative build focused on the core pattern plus two SDK paths — it is not in-depth teaching material. Recommended for depth:
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ the most complete Chinese-language course out there — chapter by chapter, plus 16 production capabilities. **This exercise maps to hello-agents' framework comparison / orchestration chapter**
+> 📚 **Want to go deeper?** This folder shows only the main idea. For full chapters, continue with:
+>
+> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) — a chapter-by-chapter course in Chinese. **This exercise maps to hello-agents' framework comparison / orchestration chapter**
 > - [LangGraph Quickstart](https://docs.langchain.com/oss/python/langgraph/quickstart) + [CrewAI official docs](https://docs.crewai.com/)
 > - Full references in [C3 Curated Projects](../../../stages/04-agent-frameworks.en.md#-curated-projects)
 
@@ -34,7 +35,7 @@ Try this in **LangGraph** and **CrewAI**. Compare how each framework organizes t
 Run both offline checks from the exercise folder. Look for `all pass` twice before continuing.
 
 ```powershell
-py -3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe test.py
 .\.venv\Scripts\python.exe test_crewai.py
@@ -64,7 +65,7 @@ Pinned default: `claude-haiku-4-5-20251001`. Haiku 4.5 costs **$1** per million 
 <summary>macOS/Linux commands and verification information</summary>
 
 ```bash
-python3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 ./.venv/bin/python -m pip install -r requirements.txt
 ./.venv/bin/python test.py
 ./.venv/bin/python test_crewai.py
@@ -139,6 +140,8 @@ crew.kickoff()
 $env:MODEL="claude-sonnet-5"; .\.venv\Scripts\python.exe starter_anthropic.py
 $env:MODEL="qwen2.5:7b"; .\.venv\Scripts\python.exe starter.py
 ```
+
+`MODEL` stays set in this terminal. To go back to the default, run `Remove-Item Env:MODEL` (`unset MODEL` on macOS or Linux).
 
 ## Extensions
 

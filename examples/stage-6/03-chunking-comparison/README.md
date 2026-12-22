@@ -4,7 +4,7 @@
 
 # 練習 3：比較三種 Chunking
 
-← 回到 [C2 — Memory & RAG](../../../stages/06-memory-rag.md#練習-3chunking-對照)
+← 回到 [C2 — 查資料、記偏好](../../../stages/06-memory-rag.md#練習-3chunking-對照)
 
 **切塊（Chunking）**是把長文件分成幾段。每段太長，細節容易被忽略。每段太短，一句話可能只剩一半。這次試試不同長度，看看哪一種比較容易找到完整答案。
 
@@ -45,7 +45,7 @@ python starter.py
 <details markdown="1">
 <summary>Path B（預覽：這一步之後怎麼接到 Claude）</summary>
 
-Chunking 這一步只負責「怎麼切文件」，跟之後用哪一家模型生成答案無關。這裡跑一次 `starter_anthropic.py`，只是先讓你看到同一套切塊程式，之後會原封不動接到[練習 4](../04-full-rag-pipeline/README.md)的 Claude 生成步驟前面。這一步沒有呼叫任何 API，費用是 **$0**。
+Chunking 這一步只負責「怎麼切文件」，跟之後用哪一家模型生成答案無關。這裡跑一次 `starter_anthropic.py`，只是先讓你看到同一套切塊程式，之後會原封不動接到[練習 4](../04-full-rag-pipeline/README.md) 的 Claude 生成步驟前面。這一步沒有呼叫任何 API，費用是 **$0**。
 
 ```powershell
 python starter_anthropic.py

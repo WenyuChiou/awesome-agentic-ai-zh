@@ -190,15 +190,16 @@ def test_visible_resource_copy_does_not_claim_visible_lists_are_collapsed(
 @pytest.mark.parametrize("page", STAGE4.values())
 def test_first_comparison_runs_both_offline_checks_before_the_local_examples(page: Path) -> None:
     text = page.read_text(encoding="utf-8")
-    setup = text.index("Set-Location examples/stage-4/01-same-agent-two-frameworks")
+    setup = text.index("cd examples/stage-4/01-same-agent-two-frameworks")
     block = text[setup:text.index("```", setup)].splitlines()
-    python = r".\.venv\Scripts\python.exe"
-    assert block[-2:] == [f"{python} test.py", f"{python} test_crewai.py"]
+    run = "uv run --python 3.11 --with-requirements requirements.txt python"
+    assert block[1:] == [f"{run} test.py", f"{run} test_crewai.py", "cd ../../.."]
     suffix = page.name.removeprefix("04-agent-frameworks")
     guide = f"../examples/stage-4/01-same-agent-two-frameworks/README{suffix}#local-comparison"
     assert guide in text[text.index("```", setup):].split("### ", 1)[0]
     readme = (page.parent / guide.split("#")[0]).read_text(encoding="utf-8")
     local = readme.split('id="local-comparison"', 1)[1].split("### Path B", 1)[0]
+    python = r".\.venv\Scripts\python.exe"
     commands = [f"{python} test.py", f"{python} test_crewai.py", "ollama pull", f"{python} starter.py", f"{python} starter_crewai.py"]
     positions = [local.index(command) for command in commands]
     assert positions == sorted(positions)
@@ -240,19 +241,17 @@ def test_tool_examples_lead_to_the_first_workflow(locale: str) -> None:
 @pytest.mark.parametrize("page", STAGE4.values())
 def test_each_framework_lab_has_its_own_python_environment(page: Path) -> None:
     text = _without_closed_details(page.read_text(encoding="utf-8"))
-    blocks = re.findall(r"```powershell\n(.*?)\n```", text, flags=re.DOTALL)
+    blocks = re.findall(r"```bash\n(cd examples/stage-4/.*?)\n```", text, flags=re.DOTALL)
     assert len(blocks) == 5
-    python = r".\.venv\Scripts\python.exe"
+    # uv builds one throwaway environment per requirements.txt and never touches C1's .venv.
+    run = "uv run --python 3.11 --with-requirements requirements.txt python"
     for index, block in enumerate(blocks, 1):
         lines = block.splitlines()
-        # ZIP downloads have no .git, so leaving the last exercise cannot rely on Git.
-        assert lines[0] == "if (Test-Path ../../../examples) { Set-Location ../../.. }"
-        assert lines[1].startswith(f"Set-Location examples/stage-4/{index:02d}-")
-        assert lines[2:5] == [
-            "py -3.11 -m venv .venv",
-            f"{python} -m pip install -r requirements.txt",
-            f"{python} test.py",
-        ]
+        assert lines[0].startswith(f"cd examples/stage-4/{index:02d}-")
+        tests = ["test.py", "test_crewai.py"] if index == 1 else ["test.py"]
+        assert lines[1:-1] == [f"{run} {name}" for name in tests]
+        # ZIP downloads have no .git, so going back cannot rely on Git.
+        assert lines[-1] == "cd ../../.."
 
 
 @pytest.mark.parametrize("page", [*STAGE3.values(), *STAGE4.values()])

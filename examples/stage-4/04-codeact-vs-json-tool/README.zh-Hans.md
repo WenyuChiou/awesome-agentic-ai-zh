@@ -5,10 +5,11 @@
 # 练习 4：CodeAct vs JSON tool（Smolagents）
 
 对应 [C3 — Workflow Graph 与 Agent 框架](../../../stages/04-agent-frameworks.zh-Hans.md) 练习 4。
-> 🎓 **学习模式**：先运行提供的 `starter.py`（`python starter.py`），然后只改一个小地方，再重新运行现有测试 `python test.py`。如果测试失败，就撤销或修正这一个改动，再试一次。不需要重命名文件，也不需要重写整份解答。完整方法见 [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md)。
+> 🎓 **学习模式**：先运行提供的 `starter.py`（`python starter.py`），然后只改一个小地方，再重新运行现有测试 `python test.py`。如果测试失败，就撤销或修正这一个改动，再试一次。不需要重命名文件，也不需要重写整份解答。完整方法见 [`docs/HOW_TO_USE.zh-Hans.md`](../../../docs/HOW_TO_USE.zh-Hans.md)。
 
-> 📚 **想要 chapter-length 深入版？** 本 folder 的 starter 是 illustrative 版、聚焦核心 pattern + 两条 SDK path，不是进阶深度教材。深度教材推荐：
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ 中文圈最完整、章节式 + 16 种 production 能力。**本练习对应 hello-agents 的 CodeAct vs JSON tool 章节**
+> 📚 **想学得更深？** 这里只示范重点。想看分章节的教材，可以接着读：
+>
+> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章节的中文教材。**本练习对应 hello-agents 的 CodeAct vs JSON tool 章节**
 > - [Smolagents 官方 cookbook](https://github.com/huggingface/smolagents/tree/main/examples)
 > - 完整 references 见 [C3 精选 Projects](../../../stages/04-agent-frameworks.zh-Hans.md#-精选-projects)
 
@@ -28,17 +29,18 @@
 
 ### Path A（默认、本机免费）
 
+先打开 Ollama。需要手动启动时，**另开一个终端**运行 `ollama serve`，让那个窗口保持打开，再回到原来的窗口。
+
 ```powershell
-py -3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ollama pull qwen2.5:3b
-ollama serve
 docker version
 .\.venv\Scripts\python.exe test_docker_smoke.py
 .\.venv\Scripts\python.exe starter.py
 ```
 
-预算：模型 API 是 **$0**；本机硬体、电力与 Docker 资源仍有成本。小模型可能需要更多修正步骤，所以程序把 `max_steps` 限制为 4。
+预算：模型 API 是 **$0**；本机硬件、电力与 Docker 资源仍有成本。小模型可能需要更多修正步骤，所以程序把 `max_steps` 限制为 4。
 
 ### Path B（Anthropic、比较云端结果）
 
@@ -47,25 +49,30 @@ $env:ANTHROPIC_API_KEY="sk-ant-..."
 .\.venv\Scripts\python.exe starter_anthropic.py
 ```
 
-预设固定型号：`anthropic/claude-haiku-4-5-20251001`。单次 2,000 input + 1,000 output tokens 的例子为 `$0.007`；CodeAct 可能多轮调用，因此先设供应商支出上限 **$0.10**。实际费用看 tokens 与步数。
+默认固定型号：`anthropic/claude-haiku-4-5-20251001`。单次 2,000 input + 1,000 output tokens 的例子为 `$0.007`；CodeAct 可能多轮调用，因此先设供应商支出上限 **$0.10**。实际费用看 tokens 与步数。
 
 <details markdown="1">
-<summary>macOS／Linux 指令与查核资讯</summary>
+<summary>macOS／Linux 命令与核查信息</summary>
 
 ```bash
-python3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 ./.venv/bin/python -m pip install -r requirements.txt
-export ANTHROPIC_API_KEY="sk-ant-..."
 docker version
 ./.venv/bin/python test.py
 ./.venv/bin/python test_docker_smoke.py
+ollama pull qwen2.5:3b
+./.venv/bin/python starter.py
+
+# 只有想比较 Claude 时才需要下面两行
+export ANTHROPIC_API_KEY="sk-ant-..."
+./.venv/bin/python starter_anthropic.py
 ```
 
 价格公式：`input_tokens / 1,000,000 × $1 + output_tokens / 1,000,000 × $5`。
 
 官方来源：[Secure code execution](https://huggingface.co/docs/smolagents/tutorials/secure_code_execution)｜[Python executors](https://huggingface.co/docs/smolagents/reference/python_executors)｜[Docker port publishing](https://docs.docker.com/engine/network/port-publishing/)｜[Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing)
 
-<small>套件、model ID、价格与官方连结查核：2026-08-28 UTC。</small>
+<small>依赖包、model ID、价格与官方链接核查：2026-08-28 UTC。</small>
 </details>
 
 ## 不花钱验证程序逻辑
@@ -88,7 +95,7 @@ LLM 不回 JSON、而是**回 Python code block**：
 ```python
 pop_taipei = lookup_fact(query="Taipei population") # 2602000
 pop_nyc = lookup_fact(query="New York population") # 8336000
-ratio = calculator(expression=f"{pop_taipei}/{pop_nyc}") # 0.3122
+ratio = calculator(expression=f"{pop_taipei}/{pop_nyc}") # 0.3121
 print(ratio)
 ```
 
@@ -102,7 +109,7 @@ print(ratio)
 | 维度 | JSON tool | CodeAct |
 |---|---|---|
 | LLM 输出形式 | 结构化 JSON | Python 程序码 |
-| 变数绑定 | LLM 要自己记得 / 重复调用 | 自然有 variable（`pop_taipei = ...`） |
+| 变量绑定 | LLM 要自己记得 / 重复调用 | 自然有 variable（`pop_taipei = ...`） |
 | 多步运算 | 每步一次 LLM call | 一次写好几行 code |
 | 一轮 token 数 | 较少 | 较多（code 较长） |
 | 对小 model | 较友善（稳定的 JSON） | 较吃力（要产正确 Python） |
@@ -110,14 +117,14 @@ print(ratio)
 | 安全考量 | allowlist + 参数验证 | 不可信程序码，必须隔离、限权、限资源 |
 | 哪些题目擅长 | 单步、边界明确 | 多步运算、需要中间 variable |
 
-**HuggingFace 的观点**：CodeAct 更贴近“人类怎么解问题”——你也是用变数记中间结果、不是每步都重新查。
+**HuggingFace 的观点**：CodeAct 更贴近“人类怎么解问题”——你也是用变量记中间结果、不是每步都重新查。
 
 ## 两个 path 观察重点
 
 | 观察项 | Anthropic Claude haiku | Ollama qwen2.5:3b |
 |---|---|---|
-| 产出可执行 Python | 用相同测试题量测 | 用相同测试题量测 |
-| 变数命名 / 重用 | 看 execution log | 看 execution log |
+| 产出可执行 Python | 用相同测试题测量 | 用相同测试题测量 |
+| 变量命名 / 重用 | 看 execution log | 看 execution log |
 | 比例是否算对 | 验证最终值 | 验证最终值 |
 | 步数 | 由 `max_steps=4` 限制 | 由 `max_steps=4` 限制 |
 | 模型 API 成本 | 依 tokens 与步数 | $0 |
@@ -137,6 +144,8 @@ print(ratio)
 $env:MODEL="anthropic/claude-sonnet-5"; .\.venv\Scripts\python.exe starter_anthropic.py
 $env:MODEL="qwen2.5:7b"; .\.venv\Scripts\python.exe starter.py
 ```
+
+`MODEL` 会一直留在这个终端。想换回默认，执行 `Remove-Item Env:MODEL`（macOS／Linux 用 `unset MODEL`）。
 
 ## 延伸
 

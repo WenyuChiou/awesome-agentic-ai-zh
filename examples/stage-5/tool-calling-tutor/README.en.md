@@ -119,7 +119,7 @@ If you see `PASS: 5/5`, all five cases describe the expected behavior and the re
 
 1. Open the [C1 weather example](../../stage-3/01-function-calling/README.en.md), choose the local path, and run `python starter.py`.
 2. If you see `Expected exactly one tool call; received 0.`, the model didn’t ask the program to check the weather. After installing the tutor, type `/tool-calling-tutor` in Claude Code, paste the message, and ask, “What should I check first?”
-3. Make one change and run `python starter.py` again. Look for `Stage 3 Exercise 1 Ollama check passed` to confirm it worked.
+3. Make one change and run `python starter.py` again. Look for `C1 Exercise 1 Ollama check passed` to confirm it worked.
 
 To check what data a tool can accept, use the [schema design cheat sheet](../../../resources/schema-design-cheatsheet.en.md). Look up unfamiliar terms in the [glossary](../../../resources/glossary.en.md).
 
@@ -134,9 +134,9 @@ To check what data a tool can accept, use the [schema design cheat sheet](../../
 
 ## Extensions
 
-- **Customize trigger phrases**: add your own catch phrases to SKILL.md frontmatter `description`
-- **Add your cases to references/**: open new sections in debug-flowchart for weird cases you've hit
-- **Fork it**: this skill is designed as the meta-example for B4, section 5.3 — forking welcome
+- **Use your own words**: add phrases you often use to the `description` at the top of SKILL.md, so it gets picked up more easily.
+- **Note the odd cases you hit**: add a section to debug-flowchart in `references/`.
+- **Make it yours**: this Skill is the example for B4, section 5.3. Copy it and change it.
 
 <details markdown="1">
 <summary>Current sources</summary>
@@ -146,4 +146,4 @@ Small, current references (checked 2026-08-28 UTC): [Claude Code skills](https:/
 
 ## License
 
-Same as repo (MIT). Free to rewrite, fork, use commercially.
+MIT, the same as this repo. Read the [LICENSE](../../../LICENSE) before you use it.

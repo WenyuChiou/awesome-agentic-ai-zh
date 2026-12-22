@@ -16,10 +16,10 @@ Pairs with Core Exercise 4 in [C4 — Agent Production Engineering: Testable, Ob
 
 ## Run the tests without starting a server
 
-Open PowerShell in this folder and copy:
+Open PowerShell in this folder and copy. On macOS or Linux, use the [other set of commands](#macos-linux).
 
 ```powershell
-py -3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe test.py
 .\.venv\Scripts\python.exe test_anthropic.py
@@ -30,18 +30,14 @@ Two `🎉` messages mean the offline tests cover 200, 422, 429, 502, 503, and in
 <details markdown="1">
 <summary>Path A: Start the Ollama API locally</summary>
 
+Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
+
 ```powershell
 ollama pull qwen3.5:4b
-ollama serve
-```
-
-Open another PowerShell window:
-
-```powershell
 .\.venv\Scripts\python.exe -m uvicorn starter:app --host 127.0.0.1 --port 8000
 ```
 
-Open a third PowerShell window:
+The server keeps running. Open another PowerShell window and send a question:
 
 ```powershell
 Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/chat `
@@ -58,17 +54,48 @@ Ollama does not charge a provider model API fee. Hardware, electricity, and time
 
 ```powershell
 $env:ANTHROPIC_API_KEY = "paste-your-key"
-$env:MODEL = "claude-haiku-4-5-20251001"
 .\.venv\Scripts\python.exe -m uvicorn starter_anthropic:app --host 127.0.0.1 --port 8000
 ```
 
-Haiku 4.5 costs `$1 / 1M` input tokens and `$5 / 1M` output tokens:
+The program uses `claude-haiku-4-5-20251001` by default. Haiku 4.5 costs `$1 / 1M` input tokens and `$5 / 1M` output tokens:
 
 ```text
 estimated cost = (input_tokens × $1 / 1M) + (output_tokens × $5 / 1M)
 ```
 
 Set a `$1` provider spend limit first. Use returned input/output tokens for an estimate; do not turn one short prompt's cost into a permanent price.
+
+</details>
+
+<a id="macos-linux"></a>
+<details markdown="1">
+<summary>Commands for macOS and Linux</summary>
+
+Run the tests, then try it with Ollama. This path has no model fees.
+
+```bash
+uv venv --python 3.11 --seed .venv
+./.venv/bin/python -m pip install -r requirements.txt
+./.venv/bin/python test.py
+./.venv/bin/python test_anthropic.py
+ollama pull qwen3.5:4b
+./.venv/bin/python -m uvicorn starter:app --host 127.0.0.1 --port 8000
+```
+
+The service keeps running. Open another terminal and send a question:
+
+```bash
+curl -s -X POST http://127.0.0.1:8000/chat \
+  -H "Content-Type: application/json" \
+  -d '{"message":"Explain an agent in one sentence.","max_tokens":100}'
+```
+
+To use Claude, set your key, then start the other file. It charges by usage.
+
+```bash
+export ANTHROPIC_API_KEY="paste-your-key-here"
+./.venv/bin/python -m uvicorn starter_anthropic:app --host 127.0.0.1 --port 8000
+```
 
 </details>
 
@@ -125,6 +152,26 @@ docker run --rm --read-only --tmpfs /tmp `
   stage7-agent-api `
   uvicorn starter_anthropic:app --host 0.0.0.0 --port 8000
 ```
+
+On macOS or Linux, use these two blocks. The first connects to Ollama on your computer. The second uses Claude.
+
+```bash
+docker run --rm --read-only --tmpfs /tmp \
+  --add-host=host.docker.internal:host-gateway \
+  -p 127.0.0.1:8000:8000 \
+  -e OLLAMA_API_BASE=http://host.docker.internal:11434/v1 \
+  stage7-agent-api
+```
+
+```bash
+docker run --rm --read-only --tmpfs /tmp \
+  -p 127.0.0.1:8000:8000 \
+  -e ANTHROPIC_API_KEY="$ANTHROPIC_API_KEY" \
+  stage7-agent-api \
+  uvicorn starter_anthropic:app --host 0.0.0.0 --port 8000
+```
+
+On Linux, Ollama accepts only local connections by default, so the container can’t reach it. First set `OLLAMA_HOST` as described in the [Ollama FAQ](https://docs.ollama.com/faq), and block outside connections with a firewall.
 
 These settings provide a non-root user, loopback port, and read-only filesystem. Do not treat them as a sandbox; they do not add TLS, authentication, authorization, rate limiting, egress policy, or a secret manager.
 

@@ -119,3 +119,33 @@ def test_missing_pages_and_bad_root_redirects_fail() -> None:
         "https://docs.example.com/old/tool",
         "https://docs.example.com/new/tool",
     )
+
+
+def test_broken_links_are_named_in_the_log_and_on_the_pull_request(
+    tmp_path: Path, monkeypatch, capsys,
+) -> None:
+    probes = {
+        "https://example.com/100%25": cl.Probe("https://example.com/100%25", 404),
+        "https://example.com/deep/page": cl.Probe(
+            "https://example.com/deep/page", 200, final_url="https://example.com/"
+        ),
+        "https://example.com/fine": cl.Probe("https://example.com/fine", 200),
+        "https://example.com/refused": cl.Probe("https://example.com/refused", 403),
+    }
+    monkeypatch.setattr(cl, "new_urls_from_git", lambda base, head: list(probes))
+    monkeypatch.setattr(cl._links, "check_url", probes.__getitem__)
+    monkeypatch.setattr("sys.argv", ["check", "--markdown", str(tmp_path / "links.md")])
+
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
+    assert cl.main() == 1
+    assert capsys.readouterr().out.splitlines() == [
+        "Broken link: https://example.com/100%25 (404)",
+        "Broken link: https://example.com/deep/page -> https://example.com/ (200)",
+    ]
+
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    assert cl.main() == 1
+    assert capsys.readouterr().out.splitlines() == [
+        "::error title=Broken link::https://example.com/100%2525 (404)",
+        "::error title=Broken link::https://example.com/deep/page -> https://example.com/ (200)",
+    ]

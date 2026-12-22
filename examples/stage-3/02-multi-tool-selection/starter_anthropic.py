@@ -173,4 +173,4 @@ if __name__ == "__main__":
     # === 自我檢查 ===
     assert result["tool"] == "calculator", f"expected calculator, got {result['tool']}"
     assert result["observation"] and not result["observation"].startswith("error:")
-    print("Stage 3 exercise 2 starter check passed")
+    print("C1 exercise 2 starter check passed")

@@ -18,7 +18,7 @@
 ## 🚪 進入條件
 
 - 做完 [B1](A1-cli-intro.md)，桌面上有 `shopping-list` 資料夾。
-- 電腦裝好 Python 和 Git。還沒裝？看[第一次跑 Python](../../resources/first-python.md#developer-tools)。
+- 裝好 Python 和 Git。還沒裝？看[怎麼裝](../../resources/first-python.md#first-local-exercise)。
 
 <details markdown="1">
 <summary>要花多久？會收費嗎？</summary>
@@ -46,13 +46,15 @@
 
 ## 📚 必修閱讀
 
-1. [Git 怎麼保存版本](../../resources/github-guide.md)　先看懂存檔點和差異。
-2. [Claude Code：讓助手能自己檢查](https://code.claude.com/docs/en/best-practices)　看為什麼要給它測試。換成別家助手，道理一樣。
-3. [Python：unittest](https://docs.python.org/3/library/unittest.html)　只看開頭的範例，知道考題長什麼樣子就好。
+1. [Git 怎麼保存版本](../../resources/github-guide.md#share-changes)　先看懂存檔點和差異。
+2. [Claude Code：讓助手能自己檢查](https://code.claude.com/docs/en/best-practices)　看為什麼要給助手測試。
+3. [Python：unittest](https://docs.python.org/3/library/unittest.html)　只看開頭的範例就好。
 
 ## 🛠 動手練習
 
-指令都在 `shopping-list` 資料夾裡執行。用編輯器的話，打開它的「終端機」分頁。如果電腦只有 `python3`，就用它代替 `python`。
+指令都在 `shopping-list` 資料夾裡執行。用編輯器的話，打開它的「終端機」分頁。沒有的話，Windows 開 PowerShell，macOS 開「終端機」。輸入 `cd` 和一個空格，把資料夾拖進去，按 Enter。
+
+先執行 `pwd`，結尾是 `shopping-list` 再往下。電腦只有 `python3`，就用它代替 `python`。
 
 <a id="save-point"></a>
 ### 練習 1：先存檔，再動手
@@ -65,7 +67,7 @@ git commit -m "Start"
 
 看到 `4 files changed`，就存好了。
 
-如果出現 `Author identity unknown`，照[這裡的說明](../../resources/first-python.md#first-commit-author)填名字，再執行最後一行。
+出現 `Author identity unknown` 的話，照[這裡的說明](../../resources/first-python.md#first-commit-author)填名字，再執行最後一行。
 
 <a id="red-light"></a>
 ### 練習 2：跑測試，看見紅燈
@@ -91,7 +93,7 @@ FAIL: test_3_expired
 FAILED (failures=1)
 ```
 
-`-` 後面是程式給的答案，`{}` 表示什麼都不買。`+` 後面是正確答案，要買 3 顆蛋。四題錯了一題，就是紅燈。
+`-` 後面是程式給的答案，`{}` 表示什麼都不買。`+` 後面是正確答案，要買 3 顆蛋。四題錯一題，就是紅燈。
 
 <a id="ask-why"></a>
 ### 練習 3：先問原因，還不要改
@@ -109,12 +111,14 @@ python -m unittest
 先不要改檔。
 ```
 
-它應該說：**程式只看數量，沒看到期日。** 如果它想改的是測試，先別同意。考題沒有錯，錯的是程式。
+它應該說：**程式只看數量，沒看到期日。** 它想改測試的話，先別同意。考題沒有錯，錯的是程式。
+
+**它說唯讀時不能執行指令？** 把練習 2 的紅燈訊息貼給它，一樣問原因。
 
 <a id="fix-it"></a>
 ### 練習 4：讓它修
 
-[切回可以改檔的模式](A1-cli-intro.md#cli-1)，在**同一個對話**裡貼上這段。
+[切回可以改檔的模式](A1-cli-intro.md#switch-mode)，在**同一個對話**裡貼上這段。換模式會重開對話的話，先複製它剛才的回答，再一起貼上。
 
 ```text
 照你剛才說的修。
@@ -128,18 +132,18 @@ python -m unittest
 
 它要執行指令時，看清楚是 `python -m unittest` 再同意。
 
-**還是紅燈？** 把錯誤訊息貼回去，請它再修。**建議最多試三次。** 三次都不行就停，用下面這行回到存檔點，換個說法重來。
+**還是紅燈？** 把錯誤訊息貼回去，請它再修。**建議最多試三次。** 都不行就停，用下面這行回到存檔點，換個說法重來。
 
 ```bash
 git restore shopping.py
 ```
 
-這行會丟掉 `shopping.py` 還沒存檔的修改，執行前先看清楚檔名。
+這行會丟掉 `shopping.py` 還沒存檔的修改，先看清楚檔名。
 
 <a id="check-it"></a>
 ### 練習 5：自己驗收四件事
 
-助手說「測試通過」還不夠，建議自己再看一次。
+助手說「測試通過」還不夠，建議自己看一次。
 
 **① 真的綠燈嗎？** 自己跑 `python -m unittest`，最後一行要是 `OK`。
 
@@ -149,7 +153,7 @@ git restore shopping.py
 git status --short
 ```
 
-應該只列出 `shopping.py`。如果多了 `test_shopping.py`，代表它動了考題。執行 `git restore test_shopping.py`，再跑一次測試。
+只會列出 `shopping.py`。多了 `test_shopping.py`，代表它動了考題。執行 `git restore test_shopping.py`，再跑一次測試。
 
 **③ 改了什麼？**
 
@@ -157,7 +161,7 @@ git status --short
 git diff
 ```
 
-看不懂程式也沒關係。請助手逐行用白話說明，再找找新加的那幾行有沒有直接寫「蛋」。
+看不懂就請助手逐行用白話說明。再看新加的那幾行有沒有直接寫「蛋」。
 
 **④ 清單對了嗎？** 執行 `python shopping.py`，應該看到「要買：蛋 3 顆」。
 
@@ -171,7 +175,7 @@ git commit -m "Rebuy expired food"
 <a id="try-another"></a>
 ### 練習 6：換一種食材，再還原
 
-綠燈只代表考過的題目答對了。換一題沒考過的試試。
+綠燈只代表考過的題目答對了。再試一題沒考過的。
 
 打開 `shopping.py`，把番茄的到期日改成 `2026-10-01`，存檔後再執行。
 
@@ -180,9 +184,9 @@ git commit -m "Rebuy expired food"
 要買：蛋 3 顆
 ```
 
-**只有蛋？** 它可能把「蛋」寫死了，先用 `git restore shopping.py` 還原，再回[練習 4](#fix-it) 修一次。
+**只有蛋？** 它可能把「蛋」寫死了。先用 `git restore shopping.py` 還原，再跟助手說「別的食材過期也要重買，不要寫死蛋」。改好後重做練習 5。
 
-試完用 `git restore shopping.py` 還原。再執行一次，又只剩蛋 3 顆。它回到的是「修好」的存檔點，剛才的成果還在。
+試完用 `git restore shopping.py` 還原。再執行一次，只剩蛋 3 顆，修好的成果還在。
 
 <details markdown="1">
 <summary>選做｜先加一題考題，再改程式</summary>
@@ -193,14 +197,16 @@ git commit -m "Rebuy expired food"
 
 先寫考題再改程式，叫**測試驅動開發（Test-Driven Development，TDD）**。
 
+試完執行 `git restore shopping.py test_shopping.py`。後面幾站都從四題開始。
+
 </details>
 
 ### 卡住了？先看是哪一種
 
 - **`Ran 0 tests`**　你可能不在 `shopping-list` 資料夾裡。
-- **找不到 `python`**　改用 `python3`。還是不行，回去檢查安裝。
-- **找不到 `git`**　裝好後，關掉終端機再重開。
-- **一開始就是綠燈**　檔案可能已經改過了。從壓縮檔重新解壓一份。
+- **找不到 `python`**　改用 `python3`，Windows 也可以試 `py`。都不行就檢查安裝。
+- **找不到 `git`**　裝好後，重開終端機。
+- **一開始就是綠燈**　檔案可能改過了。重新解壓一份。
 
 ## 🎯 精選 Projects
 
@@ -210,10 +216,10 @@ git commit -m "Rebuy expired food"
 <tr><th scope="col">分類</th><th scope="col">Project</th><th scope="col">推薦度</th><th scope="col">適合誰</th><th scope="col">先注意什麼</th></tr>
 </thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">練 Git</th><td><a href="https://github.com/pcottle/learnGitBranching">learnGitBranching</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想用動畫看懂存檔點</td><td>先做前兩關，有繁體中文</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">練 Git</th><td><a href="https://github.com/pcottle/learnGitBranching">learnGitBranching</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想用動畫看懂存檔點</td><td>MIT 授權。先做前兩關，有繁體中文</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">寫測試</th><td><a href="https://github.com/pytest-dev/pytest">pytest</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想自己寫更多考題</td><td>要另外安裝，這一站用不到</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">寫測試</th><td><a href="https://github.com/pytest-dev/pytest">pytest</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想自己寫更多考題</td><td>MIT 授權。要另外安裝</td></tr>
 </tbody>
 </table>
 </div>

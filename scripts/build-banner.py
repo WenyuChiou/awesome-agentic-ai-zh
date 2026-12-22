@@ -415,7 +415,7 @@ def import_original(locale):
         "stations": {name: course_icon(icon) for name, icon in STATIONS.items()},
     }
     labelled = subprocess.check_output(
-        ["node", ROOT / "scripts/roadmap-labels.cjs", "banner", locale],
+        ["node", ROOT / "scripts/roadmap-labels.cjs", locale],
         input=json.dumps({"art": base64.b64encode(spread(original, locale)).decode("ascii"), "geometry": drawing}).encode(),
     )
     with Image.open(io.BytesIO(labelled)) as image:

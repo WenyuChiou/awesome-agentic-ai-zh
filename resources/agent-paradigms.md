@@ -35,7 +35,7 @@
 
 | 核心詞 | 白話定義 | 例子 | 它不負責什麼 |
 |:---|:---|:---|:---|
-| **Coding Agent／Harness（程式代理／工作台）** | 能在允許範圍內讀檔、改檔、跑命令，再回來報告 | Claude Code、Codex、OpenCode、Pi、Aider、goose | 不一定包含模型、Router 或 Sandbox |
+| **Coding Agent／Harness（程式代理／執行架構）** | 能在允許範圍內讀檔、改檔、跑命令，再回來報告 | Claude Code、Codex、OpenCode、Pi、Aider、goose | 不一定包含模型、Router 或 Sandbox |
 | **Router（路由器）** | 把模型請求轉送到不同 Provider | OpenRouter | 不會自己改 repo，也不管理檔案權限 |
 | **Local Runtime（本機模型引擎）** | 在自己的電腦載入並執行模型 | Ollama、vLLM | 不會自己理解任務或操作工作目錄 |
 | **Agent Framework（代理框架）** | 給開發者寫狀態、步驟、Handoff 與 Workflow 的工具箱 | LangGraph、CrewAI、Microsoft Agent Framework | 不是裝好就會替你完成工作的成品 Agent |
@@ -45,7 +45,7 @@
 
 看圖下方的例子。你可以用 OpenCode 或 Pi 改檔，透過 OpenRouter 選雲端服務，也可以搭配 Ollama 在本機執行模型。選好助手後，還要確認它實際連到哪個模型。
 
-![從左到右，先看工具能做什麼，再看操作介面，最後確認程式和模型各在哪裡執行。](diagrams/agent-tool-axes.png)
+![遇到新工具，先問三件事。它負責什麼，從哪裡使用，在哪裡執行。下方是例子，OpenCode 和 Pi 會改檔案，OpenRouter 轉送請求，Ollama 在本機跑模型。](diagrams/agent-tool-axes.png)
 
 ## 🧭 常見工具放在哪裡
 
@@ -58,7 +58,7 @@
 | [OpenRouter](https://openrouter.ai/docs/faq) | Router | API | 受管雲端服務 | 它不會自己讀檔或執行命令 |
 | [Ollama](https://ollama.com/) | Local Runtime | CLI、API | 本機、自己的伺服器或[雲端服務](https://docs.ollama.com/cloud) | 選雲端模型時，請求會送到雲端。若資料不能外傳，先確認模型和連線設定 |
 | [Aider](https://aider.chat/docs/) | Coding Agent／pair programmer | Terminal | 本機 | Git auto-commit／`--no-verify` 行為要先看清楚 |
-| [goose](https://block.github.io/goose/) | Coding／general Agent | CLI、Desktop、API | 本機 | Extension 的權限要分開審查 |
+| [goose](https://goose-docs.ai/) | Coding／general Agent | CLI、Desktop、API | 本機 | Extension 的權限要分開審查 |
 | [Hermes Agent](https://github.com/NousResearch/hermes-agent) | Agent runtime＋Chat Gateway | CLI、Messaging | 本機或自己的主機 | Chat 入口不等於 24/7、安全或零維護 |
 | [OpenClaw](https://github.com/openclaw/openclaw) | 可自架的 Agent／assistant 平台 | Web、Chat、CLI，依部署而定 | 本機、雲端或 edge | 在 edge 跑不代表沒有網路、工具或資料外流風險 |
 
@@ -69,7 +69,7 @@
 1. [CLI Agents 指南](cli-agents-guide.md)：比較登入、Provider、Sandbox、project rules 與權限。
 2. [C3：Workflow Graph 與 Agent 框架](../stages/04-agent-frameworks.md)：學 Framework 與 Workflow Graph。
 3. [B4：接工具](../stages/05-claude-code-ecosystem.md)：學 Skills、MCP、Hooks 與 Subagents。
-4. [C4：Agent Production Engineering](../stages/07-multi-agent-production.md)：學 Harness、Loop、Graph、跨系統 Eval 與上線邊界。
+4. [C4：Agent 上線工程](../stages/07-multi-agent-production.md)：學 Harness、Loop、Graph、跨系統 Eval 與上線邊界。
 
 ## 🪜 三步選擇法
 
@@ -99,22 +99,22 @@ Hermes Agent 這類工具可以接 Messaging Gateway。你仍要處理主機更�
 </details>
 
 <a id="subagent--在-agent-runtime-裡再-spawn-agent"></a>
-## Subagent：助手怎麼把一部分工作交給另一個助手？
+## Subagent：怎麼把一部分工作交給別的助手？
 
-**Subagent（子代理）** 是主 Agent 把一小塊任務交給另一個隔離工作者。它回答的是「工作怎麼分」，不是「產品跑在哪裡」。
+**Subagent（子助手）** 是主 Agent 把一小塊任務交給另一個隔離工作者。它回答的是「工作怎麼分」，不是「產品跑在哪裡」。
 
 <div align="center" markdown="1">
 
-| 路徑 | 誰負責建立子代理 | 適合什麼 |
+| 路徑 | 誰負責建立子助手 | 適合什麼 |
 |:---|:---|:---|
 | **Framework-based** | 你的 Python／TypeScript orchestration 程式 | 要自己控制狀態、Provider、Handoff 與 Workflow |
 | **Coding-Agent native** | Claude Code、Codex 等 Agent runtime | 在同一個 repo 內，把研究、實作或審查拆成小任務 |
 
 </div>
 
-不論哪條路，都要給子代理明確範圍、輸出格式、預算、停止條件與驗證方式。主代理仍要讀結果；「用了多個 Agent」不是正確性的證明。
+不論哪條路，都要給子助手明確範圍、輸出格式、預算、停止條件與驗證方式。主助手仍要讀結果；「用了多個 Agent」不是正確性的證明。
 
-延伸：[B4 的 Subagents](../stages/05-claude-code-ecosystem.md)與[可直接複製的 Subagent Cookbook](subagent-cookbook.md)。
+延伸：[B4 的 Subagents](../stages/05-claude-code-ecosystem.md) 與[可直接複製的 Subagent Cookbook](subagent-cookbook.md)。
 
 ## 🎯 精選 Projects 與學習資源
 

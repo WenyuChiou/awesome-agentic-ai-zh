@@ -4,7 +4,7 @@
 
 # Exercise 5: Making an Agent Remember Next Time
 
-← Back to [C2 — Memory & RAG](../../../stages/06-memory-rag.en.md#exercise-5-long-term-memory)
+← Back to [C2 — Look things up and remember preferences](../../../stages/06-memory-rag.en.md#exercise-5-long-term-memory)
 
 Ordinary chat history is like writing on a whiteboard: close the program, and the whiteboard may well get erased. **Long-term memory** writes what's worth keeping to disk, so it can be found again next time you open the program.
 
@@ -36,10 +36,11 @@ Ordinary chat history is like writing on a whiteboard: close the program, and th
 
 ## ▶️ Path A (Ollama, local and free)
 
+Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
+
 ```powershell
 pip install -r requirements.txt
 ollama pull qwen2.5:3b
-ollama serve
 python starter.py
 ```
 

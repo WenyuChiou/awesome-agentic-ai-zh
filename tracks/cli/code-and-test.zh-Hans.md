@@ -18,7 +18,7 @@
 ## 🚪 进入条件
 
 - 做完 [B1](A1-cli-intro.zh-Hans.md)，桌面上有 `shopping-list` 文件夹。
-- 电脑装好 Python 和 Git。还没装？看[第一次跑 Python](../../resources/first-python.zh-Hans.md#developer-tools)。
+- 装好 Python 和 Git。还没装？看[怎么装](../../resources/first-python.zh-Hans.md#first-local-exercise)。
 
 <details markdown="1">
 <summary>要花多久？会收费吗？</summary>
@@ -46,13 +46,15 @@
 
 ## 📚 必读
 
-1. [Git 怎么保存版本](../../resources/github-guide.zh-Hans.md)　先看懂存档点和差异。
-2. [Claude Code：让助手能自己检查](https://code.claude.com/docs/en/best-practices)　看为什么要给它测试。换成别家助手，道理一样。
-3. [Python：unittest](https://docs.python.org/3/library/unittest.html)　只看开头的范例，知道考题长什么样子就好。
+1. [Git 怎么保存版本](../../resources/github-guide.zh-Hans.md#share-changes)　先看懂存档点和差异。
+2. [Claude Code：让助手能自己检查](https://code.claude.com/docs/en/best-practices)　看为什么要给助手测试。
+3. [Python：unittest](https://docs.python.org/3/library/unittest.html)　只看开头的范例就好。
 
 ## 🛠 动手练习
 
-指令都在 `shopping-list` 文件夹里执行。用编辑器的话，打开它的“终端”标签页。如果电脑只有 `python3`，就用它代替 `python`。
+指令都在 `shopping-list` 文件夹里执行。用编辑器的话，打开它的“终端”标签页。没有的话，Windows 开 PowerShell，macOS 开“终端”。输入 `cd` 和一个空格，把文件夹拖进去，按 Enter。
+
+先执行 `pwd`，结尾是 `shopping-list` 再往下。电脑只有 `python3`，就用它代替 `python`。
 
 <a id="save-point"></a>
 ### 练习 1：先保存，再动手
@@ -109,12 +111,14 @@ python -m unittest
 先不要改文件。
 ```
 
-它应该说：**程序只看数量，没看到期日。** 如果它想改的是测试，先别同意。考题没有错，错的是程序。
+它应该说：**程序只看数量，没看到期日。** 它想改测试的话，先别同意。考题没有错，错的是程序。
+
+**它说只读时不能执行指令？** 把练习 2 的红灯消息贴给它，一样问原因。
 
 <a id="fix-it"></a>
 ### 练习 4：让它修
 
-[切回可以改文件的模式](A1-cli-intro.zh-Hans.md#cli-1)，在**同一个对话**里粘贴这段。
+[切回可以改文件的模式](A1-cli-intro.zh-Hans.md#switch-mode)，在**同一个对话**里粘贴这段。换模式会重开对话的话，先复制它刚才的回答，再一起粘贴。
 
 ```text
 照你刚才说的修。
@@ -128,18 +132,18 @@ python -m unittest
 
 它要执行指令时，看清楚是 `python -m unittest` 再同意。
 
-**还是红灯？** 把错误消息贴回去，请它再修。**建议最多试三次。** 三次都不行就停，用下面这行回到存档点，换个说法重来。
+**还是红灯？** 把错误信息贴回去，请它再修。**建议最多试三次。** 都不行就停，用下面这行回到存档点，换个说法重来。
 
 ```bash
 git restore shopping.py
 ```
 
-这行会丢掉 `shopping.py` 还没保存的修改，执行前先看清楚文件名。
+这行会丢掉 `shopping.py` 还没保存的修改，先看清楚文件名。
 
 <a id="check-it"></a>
 ### 练习 5：自己验收四件事
 
-助手说“测试通过”还不够，建议自己再看一次。
+助手说“测试通过”还不够，建议自己看一次。
 
 **① 真的绿灯吗？** 自己跑 `python -m unittest`，最后一行要是 `OK`。
 
@@ -149,7 +153,7 @@ git restore shopping.py
 git status --short
 ```
 
-应该只列出 `shopping.py`。如果多了 `test_shopping.py`，代表它动了考题。执行 `git restore test_shopping.py`，再跑一次测试。
+应该只列出 `shopping.py`。多了 `test_shopping.py`，代表它动了考题。执行 `git restore test_shopping.py`，再跑一次测试。
 
 **③ 改了什么？**
 
@@ -157,7 +161,7 @@ git status --short
 git diff
 ```
 
-看不懂程序也没关系。请助手逐行用白话说明，再找找新加的那几行有没有直接写“蛋”。
+看不懂就请助手逐行用白话说明。再看新加的那几行有没有直接写“蛋”。
 
 **④ 清单对了吗？** 执行 `python shopping.py`，应该看到“要买：蛋 3 颗”。
 
@@ -171,7 +175,7 @@ git commit -m "Rebuy expired food"
 <a id="try-another"></a>
 ### 练习 6：换一种食材，再还原
 
-绿灯只代表考过的题目答对了。换一题没考过的试试。
+绿灯只代表考过的题目答对了。再试一题没考过的。
 
 打开 `shopping.py`，把番茄的到期日改成 `2026-10-01`，保存后再执行。
 
@@ -180,27 +184,29 @@ git commit -m "Rebuy expired food"
 要买：蛋 3 颗
 ```
 
-**只有蛋？** 它可能把“蛋”写死了，先用 `git restore shopping.py` 还原，再回[练习 4](#fix-it) 修一次。
+**只有蛋？** 它可能把“蛋”写死了。先用 `git restore shopping.py` 还原，再跟助手说“别的食材过期也要重买，不要写死蛋”。改好后重做练习 5。
 
-试完用 `git restore shopping.py` 还原。再执行一次，又只剩蛋 3 颗。它回到的是“修好”的存档点，刚才的成果还在。
+试完用 `git restore shopping.py` 还原。再执行一次，只剩蛋 3 颗，修好的成果还在。
 
 <details markdown="1">
 <summary>选做｜先加一题考题，再改程序</summary>
 
-葱没写要几根，买菜清单该怎么办？[Stage 3 的步骤卡](../../stages/tools-and-skills.zh-Hans.md#step-card)会标“待确认”，这支程序还不会。
+葱没写要几根，买菜清单该怎么办？[Stage 3 的步骤卡](../../stages/tools-and-skills.zh-Hans.md#step-card)会标“待确认”，这个程序还不会。
 
 请助手**先加第五题考题**，写清楚葱要标“待确认”。跑一次测试，看它变红灯。再请它改程序，让五题都变绿灯。
 
 先写考题再改程序，叫**测试驱动开发（Test-Driven Development，TDD）**。
+
+试完执行 `git restore shopping.py test_shopping.py`。后面几站都从四题开始。
 
 </details>
 
 ### 卡住了？先看是哪一种
 
 - **`Ran 0 tests`**　你可能不在 `shopping-list` 文件夹里。
-- **找不到 `python`**　改用 `python3`。还是不行，回去检查安装。
-- **找不到 `git`**　装好后，关掉终端再重开。
-- **一开始就是绿灯**　文件可能已经改过了。从压缩包重新解压一份。
+- **找不到 `python`**　改用 `python3`，Windows 也可以试 `py`。都不行就检查安装。
+- **找不到 `git`**　装好后，重开终端。
+- **一开始就是绿灯**　文件可能改过了。重新解压一份。
 
 ## 🎯 精选 Projects
 
@@ -210,10 +216,10 @@ git commit -m "Rebuy expired food"
 <tr><th scope="col">分类</th><th scope="col">Project</th><th scope="col">推荐度</th><th scope="col">适合谁</th><th scope="col">先注意什么</th></tr>
 </thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">练 Git</th><td><a href="https://github.com/pcottle/learnGitBranching">learnGitBranching</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想用动画看懂存档点</td><td>先做前两关，有繁体中文</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">练 Git</th><td><a href="https://github.com/pcottle/learnGitBranching">learnGitBranching</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想用动画看懂存档点</td><td>MIT 授权。先做前两关，有简体中文</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">写测试</th><td><a href="https://github.com/pytest-dev/pytest">pytest</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想自己写更多考题</td><td>要另外安装，这一站用不到</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">写测试</th><td><a href="https://github.com/pytest-dev/pytest">pytest</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想自己写更多考题</td><td>MIT 授权。要另外安装</td></tr>
 </tbody>
 </table>
 </div>

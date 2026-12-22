@@ -1,4 +1,4 @@
-r"""Stage 4 練習 2：用 CrewAI + Ollama 做有界的三角色交接。
+r"""C3 練習 2：用 CrewAI + Ollama 做有界的三角色交接。
 
 3 個 agent 各有角色：
 - Researcher 找資料（用 search tool）
@@ -8,10 +8,10 @@ r"""Stage 4 練習 2：用 CrewAI + Ollama 做有界的三角色交接。
 這裡使用 ``Process.sequential``，讓三個角色像接力一樣依序交接。
 
 跑法：
-    py -3.11 -m venv .venv
+    uv venv --python 3.11 --seed .venv
     .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+    ollama serve             # 另開一個終端機執行，視窗保持開著
     ollama pull qwen2.5:3b
-    ollama serve
     .\.venv\Scripts\python.exe starter.py
 
 驗證：

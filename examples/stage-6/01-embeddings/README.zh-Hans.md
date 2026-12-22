@@ -4,7 +4,7 @@
 
 # 练习 1：Embeddings 与相似内容搜索
 
-← 回到 [C2 — Memory & RAG](../../../stages/06-memory-rag.zh-Hans.md#练习-1embeddings)
+← 回到 [C2 — 查资料、记偏好](../../../stages/06-memory-rag.zh-Hans.md#练习-1embeddings)
 
 想象你把每句话放到一张大地图上。意思接近的句子会站得比较近。**Embedding（嵌入向量）**，就是每句话在这张地图上的数字坐标。
 
@@ -29,7 +29,7 @@
 - ★★★★★ [OpenAI `text-embedding-3-small` 官方模型页](https://developers.openai.com/api/docs/models/text-embedding-3-small)：云端模型、用途与现行价格。
 - ★★★★☆ [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)：适合读完本练习后，再看较完整的 embedding 与 RAG 章节。
 
-<sub>资料查核：2026-08-30 UTC。</sub>
+<sub>资料核查：2026-08-30 UTC。</sub>
 
 ## ▶️ 先直接跑 Path A（本机、免费）
 

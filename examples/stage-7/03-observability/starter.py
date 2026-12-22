@@ -1,4 +1,4 @@
-"""Stage 7 練習 3：Observability — Path A（Ollama）。
+"""C4 核心練習 2：Observability — Path A（Ollama）。
 
 Production agent 必備 4 個 telemetry：
 1. **Latency**：每個 LLM call 多久（追 p50/p95/p99）
@@ -8,8 +8,8 @@ Production agent 必備 4 個 telemetry：
 
 跑法：
     pip install -r requirements.txt
+    ollama serve             # 另開一個終端機執行，視窗保持開著
     ollama pull qwen3.5:4b
-    ollama serve
     python starter.py
 """
 

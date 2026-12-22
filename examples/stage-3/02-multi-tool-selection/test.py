@@ -140,4 +140,4 @@ if __name__ == "__main__":
     test_no_tool_call_returns_none()
     test_untrusted_arguments_are_rejected()
     test_multiple_calls_are_not_silently_partially_executed()
-    print("\n🎉 全部通過 — Ollama path tool selection 邏輯正確")
+    print("\n🎉 all pass — Ollama path tool selection 邏輯正確")

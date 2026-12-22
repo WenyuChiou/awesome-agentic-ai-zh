@@ -1,4 +1,4 @@
-"""Stage 6 練習 1：Embeddings — Path A（本機 sentence-transformers、$0）。
+"""C2 練習 1：Embeddings — Path A（本機 sentence-transformers、$0）。
 
 把 100 個句子轉成 vector、查 nearest neighbors。理解 cosine similarity / distance。
 

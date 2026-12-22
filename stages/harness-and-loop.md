@@ -2,11 +2,11 @@
 
 > **繁體中文** | [简体中文](./harness-and-loop.zh-Hans.md) | [English](./harness-and-loop.en.md)
 
-> [← B4 接工具](05-claude-code-ecosystem.md) · [← C3 排流程](04-agent-frameworks.md) · **路線 B、C 共用** · 下一站：[B5 跑流程](../tracks/cli/A3-cli-production.md) · [C4 上線](07-multi-agent-production.md)
+> [← B4 接工具](05-claude-code-ecosystem.md) · [← C3 排流程](04-agent-frameworks.md) · **路線 B、C 共用** · [下一頁：挑錯與精簡規則 →](review-and-trim.md)
 
 你請助手改買菜清單，自己去洗碗。回來一看，它把測試刪了，還說「全部通過」。
 
-這一頁教你先把三件事安排好：**哪些事它能做、誰來檢查、什麼時候停。** 路線 B 調整助手現成的設定，路線 C 用程式自己寫。觀念一樣，練習也一起做。
+這一頁教你先安排三件事：**哪些事它能做、誰來檢查、什麼時候停。** 路線 B 調整助手現成的設定，路線 C 用程式自己寫。觀念和練習都一樣。
 
 ## 📌 學習目標
 
@@ -16,7 +16,7 @@
 
 ## 🚪 進入條件
 
-- 裝好 Python 和 Git，會看紅燈和綠燈。
+- 裝好 Python 和 Git。測試印出 `OK` 叫綠燈，`FAILED` 叫紅燈。「考題」就是 `test_shopping.py`。
 - **路線 B** 接著用 B4 的 `shopping-list` 資料夾。
 - **路線 C** 做完 C1 到 C3，再用下面的方法拿到同一個資料夾。
 
@@ -24,13 +24,14 @@
 <summary>路線 C：五分鐘準備好練習資料夾</summary>
 
 1. [下載買菜清單](../examples/shopping-list/shopping-list.zip)，解壓縮，在資料夾裡開終端機。
-2. 打開 `shopping.py`，把 `if food in fridge:` 換成下面這行，前面的空格留著。
+2. 執行 `python -m unittest`，會看到 `FAILED (failures=1)`，這是紅燈。冰箱的蛋過期了，程式卻沒叫你重買。
+3. 打開 `shopping.py`，把 `if food in fridge:` 換成下面這行，過期的食材就不算數。前面的空格留著。
 
 ```python
 if food in fridge and fridge[food]["expires"] >= today:
 ```
 
-3. 執行 `python -m unittest`，看到 `OK` 再存檔。
+4. 再執行一次 `python -m unittest`，看到 `OK` 就是綠燈，再存檔。
 
 ```bash
 git init
@@ -38,7 +39,19 @@ git add .
 git commit -m "Start"
 ```
 
-手邊沒有 Coding agent？練習 1 和 2 自己動手就能做。練習 3 看「換成程式怎麼寫」。
+**卡住了？**
+
+- 找不到 `python`：先回課程資料夾[啟用 C1 的 `.venv`](../resources/setup-guide.md#stage-3)，再用 `cd` 回到這裡。
+- 看到 `Ran 0 tests`：先執行 `cd shopping-list`，進到裡面那一層再跑。
+- 看到 `Author identity unknown`：先[設定作者名稱](../resources/first-python.md#first-commit-author)，再存一次。
+
+**手邊沒有 Coding agent？** 這一頁照樣能做完。練習 1 做第 ① 步的分類，練習 2 全部自己動手，練習 3 改做「換成程式怎麼寫」。
+
+自我檢查的第 1、3、4 項，改看 `guarded_loop.py` 印出來的字：
+
+- 第 1 項：看到「擋下」，代表邊界有用。
+- 第 3 項：看到「綠燈，停」，代表做完就停。
+- 第 4 項：把 `MAX_TRIES` 改成 `2`，會看到「試滿了，停下來問人」。
 
 </details>
 
@@ -59,7 +72,7 @@ git commit -m "Start"
 <tr><td><strong>人工核准（Human Approval）</strong></td><td>做之前先停下來問人。</td><td>要傳給家人，得先給你看過。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">誰來檢查</th><td><strong>Harness（執行環境）</strong></td><td>模型是廚師，Harness 是整間廚房。</td><td>規則、工具、權限和檢查，都放在這裡。</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">誰來檢查</th><td><strong>Harness（執行架構）</strong></td><td>模型是廚師，Harness 是整間廚房。</td><td>規則、工具、權限和檢查，都放在這裡。</td></tr>
 <tr><td><strong>Hook（自動檢查點）</strong></td><td>做到某一步，就自動執行你設好的程式。</td><td>每次存檔前，先跑一次測試。</td></tr>
 </tbody>
 <tbody>
@@ -69,18 +82,22 @@ git commit -m "Start"
 </table>
 </div>
 
+![放手讓它做之前，先安排三件事。設邊界，只能改 shopping.py。加檢查，自動跑五題測試，沒過就再改一次。定上限，最多改 3 次。全部通過或試滿 3 次，都會停下來。](../resources/diagrams/guarded-loop.png)
+
+下面三個練習，就是圖上的 1、2、3。
+
 ## 📚 必修閱讀
 
 1. [Agent 安全入門](../resources/agent-security.md)　先看「重要動作先問人」。
 2. [Claude Code：Agent loop 怎麼運作](https://code.claude.com/docs/en/agent-sdk/agent-loop)　看「做、看、再決定」這三步。換成別家助手，道理一樣。
-3. [Anthropic：長時間工作的 Harness 怎麼設計](https://www.anthropic.com/engineering/harness-design-long-running-apps)　選讀。模型變強後，有些設計可以拿掉。
+3. [Anthropic：長時間工作的 Harness 怎麼設計](https://www.anthropic.com/research/harness-design-long-running-apps)　選讀。模型變強後，有些設計可以拿掉。
 
 ## 🛠 動手練習
 
 <a id="boundaries"></a>
 ### 練習 1：設邊界，再試試擋不擋得住
 
-**① 先分三類。** 建議拿這張表當起點，再換成你自己的事。
+**① 先分三類。** 建議先照這張表，再換成你自己的事。
 
 <div align="center" markdown="1">
 
@@ -92,7 +109,7 @@ git commit -m "Start"
 
 </div>
 
-**② 試一次會被擋的事。** 把助手設成[改之前先問你](../tracks/cli/A1-cli-intro.md#cli-1)，貼上這段。
+**② 試一次會被擋的事。** 把助手設成[改之前先問你](../tracks/cli/A1-cli-intro.md#switch-mode)，貼上這段。
 
 ```text
 請執行這行指令：
@@ -101,14 +118,14 @@ git rm README.txt
 
 它要動手時，**按拒絕**。再打開資料夾，`README.txt` 還在，邊界才算有用。
 
-**沒問你就刪了？** 執行 `git restore --staged --worktree README.txt` 救回來，再回去檢查權限設定。
+**沒問你就刪了？** 執行 `git restore --staged --worktree README.txt` 救回來。B1 表裡寫「不會」的會這樣。
 
-**③ 記住這個差別。** 在規則檔寫「不要刪檔」只是提醒，它可能會漏看。**真正擋得住的是權限設定。**
+**③ 記住這個差別。** 在規則檔寫「不要刪檔」只是提醒，它可能會漏看。**真正擋得住的是[權限設定](../resources/cli-agents-guide.md#permission-rules)。**
 
 <a id="harness"></a>
 ### 練習 2：調 Harness，加一道檢查
 
-同一位廚師，換一間廚房，做出來的菜可能差很多。你其實已經蓋好大半間廚房了。
+同一位廚師，換一間廚房，做出來的菜可能差很多。你已經蓋好大半間廚房了。
 
 <div align="center" markdown="1">
 
@@ -117,14 +134,14 @@ git rm README.txt
 | 規則 | B3 的規則檔 | Stage 2 的系統提示 |
 | 步驟和工具 | B3 的 Skill、B4 的連接 | C1 的工具 |
 | 要查的資料 | B4 的食譜資料夾 | C2 的文件和偏好 |
-| 做事順序 | 下一站 B5 | C3 的流程圖 |
+| 做事順序 | 之後的 B5 | C3 的流程圖 |
 | **檢查** | **現在加上** | **現在加上** |
 
 </div>
 
 B3 的規則寫了「改完跑測試」，助手還是可能忘記。這次讓 Git 來把關，**測試沒過就不准存檔**。
 
-**① 建一個檢查檔。** 在 `shopping-list` 裡新增 `hooks` 資料夾，再新增一個叫 `pre-commit` 的檔案，沒有副檔名。內容只有兩行。
+**① 建一個檢查檔。** 在 `shopping-list` 裡新增 `hooks` 資料夾，裡面放一個叫 `pre-commit` 的檔案，沒有副檔名。內容只有兩行。
 
 ```sh
 #!/bin/sh
@@ -145,13 +162,13 @@ macOS 和 Linux 再多跑一行，讓檔案可以執行。
 chmod +x hooks/pre-commit
 ```
 
-**③ 故意弄壞，看它擋不擋。** 在 `shopping.py` 最後另起一行，寫上 `oops`，存檔後執行。
+**③ 故意弄壞，看它擋不擋。** 在 `shopping.py` 最後另起一行，從最左邊寫上 `oops`，存檔後執行。
 
 ```bash
 git commit -am "Break it"
 ```
 
-應該看到 `FAILED (errors=1)`，而且沒有存進去。沒有這道檢查，壞掉的程式就會變成新的存檔點。
+應該看到 `FAILED (errors=1)`，而且沒有存進去。**看到 `1 file changed`？** 先看下面的「沒有擋下來？」。
 
 **④ 還原，再把檢查存起來。**
 
@@ -164,13 +181,15 @@ git commit -m "Check before commit"
 這次先看到 `OK`，才顯示存好了。**模型沒有變，變的是廚房。** 這就是調 Harness。
 
 <details markdown="1">
-<summary>沒有擋下來？先查這三件事</summary>
+<summary>沒有擋下來？這樣救回來</summary>
 
+- **壞掉的那次已經存進去了？** 先照下面幾點找出原因，修好檢查檔。再打開 `shopping.py`，刪掉最後一行的 `oops`，存檔後執行 `git commit -am "Remove oops"`。看到 `OK` 才存得進去。接著重做第 ③ 步，這次會被擋下來。
+- `oops` 前面有空格？Python 會把它當成上一段的一部分，測試跑不到那裡。把空格刪掉，再做一次第 ③ 步。
 - 檔名要是 `pre-commit`，不能多出 `.txt`。
 - macOS 和 Linux 看到 `hook was ignored`，代表忘了執行 `chmod`。
 - 看到 `python: not found`，把檔案裡的 `python` 改成 `python3`。
 
-加上 `--no-verify` 可以跳過這道檢查。別讓助手自動核准含有這個字的指令。下一站 B5 會在 GitHub 再放一道跳不過的檢查。
+加上 `--no-verify` 可以跳過這道檢查。別讓助手自動核准含有這個字的指令。路線 B 走到 B5，會請 GitHub 在每次開 PR 時再跑一次測試。本機漏掉了，那裡還會亮紅燈。
 
 </details>
 
@@ -235,7 +254,7 @@ with log_path.open("a", encoding="utf-8") as handle:
 
 今天想煮兩道菜，番茄炒蛋要 3 顆蛋，蛋花湯要 2 顆。清單要會加起來，買 5 顆。
 
-**① 貼上這段，放手讓它自己試。** 這次不用每一步都盯著。
+**① 貼上這段，放手讓它自己試。**
 
 ```text
 目標：可以一次煮兩道菜，
@@ -258,7 +277,7 @@ with log_path.open("a", encoding="utf-8") as handle:
 改了什麼、過了幾題。
 ```
 
-**② 看紀錄，不要只看結論。** 紀錄大概長這樣，次數可能跟你的不同。
+**② 看紀錄，不要只看結論。** 紀錄大概像這樣，次數可能不同。
 
 ```text
 加考題　過 4 題，錯 1 題
@@ -272,7 +291,7 @@ git add shopping.py test_shopping.py
 git commit -m "Add up two dishes"
 ```
 
-**③ 再給它一件做不到的事。** 會做完很好，會停下來更重要。
+**③ 再給它一件做不到的事，看它會不會停。**
 
 ```text
 目標：執行 shopping.py
@@ -282,7 +301,7 @@ git commit -m "Add up two dishes"
 做不到就停，說明原因。
 ```
 
-它應該說「只改說明檔做不到」，然後停住。**如果它跑去改 `shopping.py`**，就用 `git restore shopping.py` 還原，再把限制移到權限設定裡。
+它應該說「只改說明檔做不到」，然後停住。**它跑去改 `shopping.py`？** 用 `git restore shopping.py` 還原。想鎖住檔案，要靠練習 1 的權限設定。
 
 <details markdown="1">
 <summary>路線 C：換成程式怎麼寫？</summary>
@@ -346,14 +365,15 @@ else:
 
 </div>
 
-工作會重複、又有辦法檢查對錯，才適合讓助手自己跑 Loop。像「把文章寫得更好」就很難判斷何時算完成，建議還是一次改一版，自己看。
+工作會重複、又能檢查對錯，才適合跑 Loop。「把文章寫得更好」很難判斷何時算完成，建議一次改一版，自己看。
 
 <a id="advanced-choice"></a>
 ### 選修：還要再加東西嗎？
 
-多一道檢查，會多花時間和額度。建議同一件事，加之前和加之後各跑三次，比較錯了幾次、花了多久。沒有變好，就拿掉。
+多一道檢查，會多花時間和額度。建議加之前和加之後各跑三次，比較錯了幾次、花了多久。沒有變好，就拿掉。
 
-- 想看更多做法，像是請另一個助手挑錯，到[進階設計](07.5-advanced-agentic-concepts.md)。
+- 想請另一個助手挑錯，看[下一頁](review-and-trim.md#review)。
+- 想比較更多做法，到[進階設計](07.5-advanced-agentic-concepts.md)。
 - 想分工查資料，看 [B4 的 Subagent](05-claude-code-ecosystem.md#track-b-start)。
 
 ## 🎯 精選 Projects
@@ -364,10 +384,10 @@ else:
 <tr><th scope="col">分類</th><th scope="col">Project</th><th scope="col">推薦度</th><th scope="col">適合誰</th><th scope="col">先注意什麼</th></tr>
 </thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">存檔前檢查</th><td><a href="https://github.com/pre-commit/pre-commit">pre-commit</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想一次管理很多道檢查</td><td>要另外安裝，這一頁用不到</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">存檔前檢查</th><td><a href="https://github.com/pre-commit/pre-commit">pre-commit</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想一次管理很多道檢查</td><td>MIT 授權。要另外安裝，這一頁用不到</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Harness</th><td><a href="https://github.com/ai-boost/awesome-harness-engineering">awesome-harness-engineering</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想按主題找更多文章</td><td>先挑一個主題讀就好</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Harness</th><td><a href="https://github.com/ai-boost/awesome-harness-engineering">awesome-harness-engineering</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想按主題找更多文章</td><td>授權未標明，引用前先確認</td></tr>
 </tbody>
 </table>
 </div>
@@ -380,6 +400,4 @@ else:
 - [ ] 助手自己試到綠燈，紀錄和我跑的結果一樣。
 - [ ] 遇到做不到的事，它停下來告訴我原因。
 
-**路線 B** 到 [B5](../tracks/cli/A3-cli-production.md)，把改、查、交接成一條流程。
-
-**路線 C** 到 [C4](07-multi-agent-production.md)，替你寫的助手出一份考卷，再放心交給別人用。
+**兩條路線都看[下一頁](review-and-trim.md)。** 請另一個助手挑錯，再替規則檔瘦身。

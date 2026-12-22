@@ -67,7 +67,7 @@
 
 <div class="reader-core-terms" role="region" tabindex="0" aria-label="安排行程的五个名词">
 <table align="center">
-  <thead><tr><th scope="col">先处理什么</th><th scope="col">正式核心词</th><th scope="col">通俗解释</th><th scope="col">本章用途与技术界限</th></tr></thead>
+  <thead><tr><th scope="col">先处理什么</th><th scope="col">正式核心词</th><th scope="col">通俗解释</th><th scope="col">在这一章怎么用</th></tr></thead>
   <tbody>
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">你想做什么？</th><td><strong>提示词（Prompt）</strong></td><td>你交代助手的话。</td><td>“下雨的话，帮我找室内景点。”</td></tr>
     <tr><td><strong>语言模型（Language Model）</strong></td><td>像智能体的大脑，读懂你的话，想出下一步。</td><td>它能建议去美术馆，开馆时间还得另外查。</td></tr>
@@ -86,7 +86,7 @@
 
 模型建议查开馆时间。系统先检查权限，用浏览器查公告，再把结果交回模型。看到“闭馆”，模型就能提议再查别家。
 
-安排这些步骤的程序和规则，合起来叫 **智能体执行架构（Agent Harness）**。只在对话里说“先问我”不够，权限要在设置里关。
+安排这些步骤的程序和规则，合起来叫 **执行架构（Harness）**。只在对话里说“先问我”不够，权限要在设置里关。
 
 **AI Agent ≈ 模型 + Harness**
 

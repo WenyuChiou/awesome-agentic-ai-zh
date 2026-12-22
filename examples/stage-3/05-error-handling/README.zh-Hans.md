@@ -5,17 +5,18 @@
 # 练习 5：Tool 错误处理
 
 对应 [C1 — 工具使用与第一个 Agent Loop](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md) 练习 5。
-> 🎓 **学习模式**：先运行提供的 `starter.py`（`python starter.py`），然后只改一个小地方，再重新运行现有测试 `python test.py`。如果测试失败，就撤销或修正这一个改动，再试一次。不需要重命名文件，也不需要重写整份解答。完整方法见 [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md)。
+> 🎓 **学习模式**：先运行提供的 `starter.py`（`python starter.py`），然后只改一个小地方，再重新运行现有测试 `python test.py`。如果测试失败，就撤销或修正这一个改动，再试一次。不需要重命名文件，也不需要重写整份解答。完整方法见 [`docs/HOW_TO_USE.zh-Hans.md`](../../../docs/HOW_TO_USE.zh-Hans.md)。
 
 > 📚 **先找第一次查天气的结果。** 读读 `error` 和 `retry_hint`，再看助手下一步做了什么。
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ 中文圈最完整、章节式 + 16 种 production 能力。**本练习对应 hello-agents 的 Extra Chapter 错误处理 / circuit breaker**
-> - [规则 5 结构化错误回传](../../../resources/schema-design-cheatsheet.zh-Hans.md)（本 repo 既有的 cheatsheet）
+>
+> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章节的中文教材。**本练习对应 hello-agents 的 Extra Chapter 错误处理 / circuit breaker**
+> - [规则 5 结构化错误返回](../../../resources/schema-design-cheatsheet.zh-Hans.md)（本 repo 既有的 cheatsheet）
 > - 完整 references 见 [C1 精选 Projects](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md#-精选-projects)
 
 
 ## 为什么这题重要
 
-查天气时连接超时，助手会怎么做？这题让 `fetch_weather(city)` 第一次返回**错误消息和重试建议**（`{"error": "network timeout", "retry_hint": "try again in 1s"}`），第二次才成功。观察 ReAct 循环把消息交给模型后，模型会重试、改问法，还是停止。
+查天气时连接超时，助手会怎么做？这题让 `fetch_weather(city)` 第一次返回**错误信息和重试建议**（`{"error": "network timeout", "retry_hint": "try again in 1s"}`），第二次才成功。观察 ReAct 循环把消息交给模型后，模型会重试、改问法，还是停止。
 
 **这题把预期的工具错误放进字典（dict）返回**，让模型看得到原因。直接抛出例外（raise）却没有处理，程序就会中断。
 
@@ -23,10 +24,11 @@
 
 ### Path A（默认、本机免费）
 
+先打开 Ollama。需要手动启动时，**另开一个终端**运行 `ollama serve`，让那个窗口保持打开，再回到原来的窗口。
+
 ```powershell
 pip install -r requirements.txt
 ollama pull qwen2.5:3b
-ollama serve
 python starter.py
 ```
 
@@ -40,7 +42,7 @@ $env:ANTHROPIC_API_KEY = "your-key"
 python starter_anthropic.py
 ```
 
-预算：每次先预留 **$0.05**。实际费用按 `输入 tokens × $1 / 1,000,000 + 输出 tokens × $5 / 1,000,000` 计算，Tool Use 还会加入 prompt tokens；价格查核日：`2026-08-27`。
+预算：每次先预留 **$0.10**。实际费用按 `输入 tokens × $1 / 1,000,000 + 输出 tokens × $5 / 1,000,000` 计算，Tool Use 还会加入 prompt tokens；价格核查日：`2026-08-27`。
 
 预期看到（Path A、本机，理想 retry 走法）：
 
@@ -51,7 +53,7 @@ python starter_anthropic.py
 [step 1] tool: fetch_weather({'city': 'Taipei'}) → {'city': 'Taipei', 'forecast': 'rain', 'temperature_c': 24}
 ------------------------------------------------------------
 ✅ 最终答案：It will rain in Taipei today (24°C).
-✅ 练习 5 通过 — tool error 是 data 不是 exception、$0/run
+✅ 练习 5 通过 — 你已用本机 qwen2.5:3b 看见 tool error 在 ReAct loop 里是 data 不是 exception、$0/run
 ```
 
 ## 不花钱验证程序逻辑（mock-based）
@@ -73,11 +75,11 @@ python test_anthropic.py  # 验 Path B (Anthropic) starter_anthropic.py 逻辑
 | `return "failed"` | `return {"error": "...", "category": "transient", "retry_hint": "..."}` |
 | 无限 retry | `max_iter` safety + 业务层 retry quota |
 
-只回传 `"failed"` 让模型不知道下一步；加入 `retry_hint`、错误类型与可恢复建议，模型才有足够 context 做决策。retry 次数也要有限制，否则 agent 会在坏掉的工具前面无限打转。
+只返回 `"failed"` 让模型不知道下一步；加入 `retry_hint`、错误类型与可恢复建议，模型才有足够 context 做决策。retry 次数也要有限制，否则 agent 会在坏掉的工具前面无限打转。
 
 ## 两个 path 观察重点
 
-**模型收到 `retry_hint` 后做了什么？** 用相同的提示词、错误消息和测试题，记录它是照建议重试、忽略提示，还是直接停止。C4 会说明如何用这些评测结果挑选上线的模型。
+**模型收到 `retry_hint` 后做了什么？** 用相同的提示词、错误信息和测试题，记录它是照建议重试、忽略提示，还是直接停止。C4 会说明如何用这些评测结果挑选上线的模型。
 
 | 观察项 | Anthropic Claude haiku | Ollama qwen2.5:3b |
 |---|---|---|
@@ -87,7 +89,7 @@ python test_anthropic.py  # 验 Path B (Anthropic) starter_anthropic.py 逻辑
 
 ## 想看更聪明的答案？
 
-预设用固定 ID `claude-haiku-4-5-20251001`。想比较 sonnet 时：
+默认用固定 ID `claude-haiku-4-5-20251001`。想比较 sonnet 时：
 
 ```powershell
 $env:MODEL = "claude-sonnet-5"; python starter_anthropic.py
@@ -98,6 +100,8 @@ $env:MODEL = "claude-sonnet-5"; python starter_anthropic.py
 ```powershell
 $env:MODEL = "qwen2.5:7b"; python starter.py
 ```
+
+`MODEL` 会一直留在这个终端。想换回默认，执行 `Remove-Item Env:MODEL`（macOS／Linux 用 `unset MODEL`）。
 
 ## 延伸
 

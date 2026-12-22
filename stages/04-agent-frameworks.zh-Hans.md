@@ -4,7 +4,7 @@
 
 <a id="stage-4--workflow-graph-与-agent-框架"></a>
 
-> [← C2 记忆与 RAG](06-memory-rag.zh-Hans.md) · **路线 C · 自己建一套流程** · [下一站：B、C 共用](harness-and-loop.zh-Hans.md)
+> [← C2 查资料、记偏好](06-memory-rag.zh-Hans.md) · **路线 C · 自己建一套 Agentic Workflow** · [下一站：B、C 共用](harness-and-loop.zh-Hans.md)
 
 在 C1，助手会查台北的气温。在 C2，它会查景点的开馆时间。现在把两件事接起来，请它写一篇台北旅游简介。
 
@@ -66,7 +66,7 @@ C1 的一次来回是 `model → tool call → execute → tool result → model
 
 ## 🗺️ 先看一张选择地图
 
-![四格选择图。左右两列分别由程序或 Agent 决定下一步。上排是一个流程或助手，下排分成多个角色或助手。](../resources/diagrams/agent-framework-choice-map.zh-Hans.png)
+![四格选择图。左栏由程序决定下一步，右栏由 Agent 决定。上排一个做，下排分工做。从左上角的单一 Workflow 开始，不够用再往右或往下。](../resources/diagrams/agent-framework-choice-map.zh-Hans.png)
 
 写台北简介时，固定先查资料、再写稿，就选左上角的单一流程。让助手读完资料后自己决定要不要再查，就选右上角的单一 Agent。需要分工时，再看下排。
 
@@ -96,7 +96,7 @@ C1 的一次来回是 `model → tool call → execute → tool result → model
 3. [OpenAI Agents SDK — Multi-agent orchestration](https://openai.github.io/openai-agents-python/multi_agent/)：比较 manager-as-tools 与 handoff。
 4. Quickstart 二选一：[LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) 或 [CrewAI](https://docs.crewai.com/)；只要先深入一个。
 
-第三方排行榜可以提供候选名单，但不能证明版本、授权、可用性或哪个“最强”。这些事以官方文件与你自己的 eval 为准。
+第三方排行榜可以提供候选名单，但不能证明版本、授权、可用性或哪个“最强”。这些事以官方文档与你自己的 eval 为准。
 
 <a id="-什么是-multi-agent-framework"></a>
 <a id="-什么是-agent-framework"></a>
@@ -196,19 +196,21 @@ C1 的一次来回是 `model → tool call → execute → tool result → model
 
 ## 🛠 动手练习
 
-在项目文件夹打开 PowerShell，也就是看得到 `README.md` 和 `examples` 的那一层。每题的命令会创建独立环境（`.venv`），再跑离线测试。通过后，照该题 README 试本地 Ollama（Path A）。想比较云端 Anthropic（Path B），先看该题的预算上限。
+在项目文件夹打开终端，也就是看得到 `README.md` 和 `examples` 的那一层。Windows、macOS、Linux 都用同样的命令，整段粘贴就会跑离线测试。
+
+`uv` 会自动下载 Python 3.11，也给每题准备独立环境，不会动到 C1 的 `.venv`。最后一行会回到项目文件夹，下一题可以直接粘贴。
+
+测试通过后，照该题 README 试本地 Ollama（Path A）。想比较云端 Anthropic（Path B），先看该题的预算上限。
 
 ### 练习 1：同一个 agent、两个 framework
 
 **先写草稿。** 用 LangGraph 和 CrewAI 查同一份台北示例数据，写一段简介。先跑两个离线测试。第一个模拟模型请工具查数据，第二个检查 CrewAI 把什么任务交给研究员。等人确认的步骤留到练习 3。
 
-```powershell
-if (Test-Path ../../../examples) { Set-Location ../../.. }
-Set-Location examples/stage-4/01-same-agent-two-frameworks
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe test.py
-.\.venv\Scripts\python.exe test_crewai.py
+```bash
+cd examples/stage-4/01-same-agent-two-frameworks
+uv run --python 3.11 --with-requirements requirements.txt python test.py
+uv run --python 3.11 --with-requirements requirements.txt python test_crewai.py
+cd ../../..
 ```
 
 两次都看到 `all pass`，就可以用本机 Ollama [运行两个示例，比较它们写的摘要](../examples/stage-4/01-same-agent-two-frameworks/README.zh-Hans.md#local-comparison)。
@@ -217,14 +219,12 @@ py -3.11 -m venv .venv
 
 ### 练习 2：多 agent 角色分配
 
-**成果**　研究员（Researcher）查资料，作者（Writer）根据资料写稿，审稿人（Critic）核对事实，检查语气是否合适。你能指出每一步交给下一个角色的是什么。
+**成果**　研究员（Researcher）查资料，作者（Writer）根据资料写稿，审稿人（Critic）核对事实，检查语气是否合适。你能指出每一步交给下一个角色的是什么。看到 `all pass` 就过关。
 
-```powershell
-if (Test-Path ../../../examples) { Set-Location ../../.. }
-Set-Location examples/stage-4/02-multi-agent-roles
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe test.py
+```bash
+cd examples/stage-4/02-multi-agent-roles
+uv run --python 3.11 --with-requirements requirements.txt python test.py
+cd ../../..
 ```
 
 预算：Path A 单次 API 费 `$0`；Path B 使用同一公式。角色越多，通常会多出 prompt 与调用，但没有固定倍数，请记录实际 tokens。
@@ -237,12 +237,10 @@ py -3.11 -m venv .venv
 
 另外用 Ollama 运行 `starter.py`，就能看到 `PUBLISHED`（同意）和 `REJECTED`（拒绝）。示例会自动带入这两个决定，不用你输入，也不会真的发布。
 
-```powershell
-if (Test-Path ../../../examples) { Set-Location ../../.. }
-Set-Location examples/stage-4/03-graph-workflow
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe test.py
+```bash
+cd examples/stage-4/03-graph-workflow
+uv run --python 3.11 --with-requirements requirements.txt python test.py
+cd ../../..
 ```
 
 预算：Path A 单次 API 费 `$0`；Path B 依实际 tokens 计算。Checkpoint 保存的是进度，不会自动降低模型费用。
@@ -251,14 +249,14 @@ py -3.11 -m venv .venv
 
 **CodeAct** 让模型写一段代码来完成眼前的任务。你可以用这种方式处理现有工具做不到的事。模型生成的代码一律视为不可信，只能在沙箱（sandbox）或其他受限环境中运行，不能直接放到主机上任意运行。
 
-**成果**：用同一题比较受限 CodeAct 与 JSON tool call，说出哪一条更容易验证。
+**成果**：用同一题比较受限 CodeAct 与 JSON tool call，说出哪一条更容易验证。看到 `all pass` 就过关。
 
-```powershell
-if (Test-Path ../../../examples) { Set-Location ../../.. }
-Set-Location examples/stage-4/04-codeact-vs-json-tool
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe test.py
+离线测试不用 Docker。想用 Ollama 实际跑这一题（Path A），要先装好 Docker。不想装，自我检查可以改选别的题。
+
+```bash
+cd examples/stage-4/04-codeact-vs-json-tool
+uv run --python 3.11 --with-requirements requirements.txt python test.py
+cd ../../..
 ```
 
 预算：Path A 单次 API 费 `$0`；Path B 依实际 tokens 计算。Sandbox、容器或受管执行环境可能另收费。
@@ -267,14 +265,12 @@ py -3.11 -m venv .venv
 
 **Type-safe（类型安全）** 要求每个字段的数据都符合指定的类型。例如，这一题的 `confidence` 要填数字。Pydantic 还会检查这个数字是否介于 0 和 1 之间。即使 Structured Output 通过检查，你还是得核对答案是否正确。
 
-**成果**：让 Pydantic AI 返回 `answer`、`confidence` 与 `sources`，并亲眼看到不合规数据被拒绝。
+**成果**：让 Pydantic AI 返回 `answer`、`confidence` 与 `sources`，并亲眼看到不合规数据被拒绝。看到 `all pass` 就过关。
 
-```powershell
-if (Test-Path ../../../examples) { Set-Location ../../.. }
-Set-Location examples/stage-4/05-typed-agent
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe test.py
+```bash
+cd examples/stage-4/05-typed-agent
+uv run --python 3.11 --with-requirements requirements.txt python test.py
+cd ../../..
 ```
 
 预算：Path A 单次 API 费 `$0`；Path B 依实际 tokens 计算。Schema 验证失败后的重试也会产生 token 成本。
@@ -290,7 +286,7 @@ py -3.11 -m venv .venv
 4. [练习 4 README](../examples/stage-4/04-codeact-vs-json-tool/README.zh-Hans.md)
 5. [练习 5 README](../examples/stage-4/05-typed-agent/README.zh-Hans.md)
 
-如果 `py -3.11` 找不到 Python，先用 `py -0p` 看已安装的版本。安装 Python 3.11 后，从这题的第一行命令重新开始。
+终端说找不到 `uv`？照[设置指南](../resources/setup-guide.zh-Hans.md#install-python)装好，关掉窗口再重开一次。
 
 </details>
 
@@ -375,6 +371,6 @@ py -3.11 -m venv .venv
 - 想了解长期记忆：回看 [C2](06-memory-rag.zh-Hans.md)。
 - 想把 multi-agent 上线、做 eval 与 observability：到 [C4](07-multi-agent-production.zh-Hans.md)。
 - 想看更前沿的 harness、dynamic workflow 与失败研究：看选修的[进阶设计](07.5-advanced-agentic-concepts.zh-Hans.md)。
-- 想让 Agent 操作浏览器、电脑或 sandbox：到选修章。
+- 想让 Agent 操作浏览器、电脑或 sandbox：到[选修章](08-agent-interfaces.zh-Hans.md)。
 
 </details>

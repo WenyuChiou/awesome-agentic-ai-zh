@@ -19,11 +19,15 @@ PARADIGM_PAGES = {
     "zh-Hans": ROOT / "resources/agent-paradigms.zh-Hans.md",
 }
 EXAMPLE_HEADINGS = {
+    "zh-TW": ("## 📚 必修閱讀", "## 🎯 精選 Projects 與學習資源"),
+    "en": ("## 📚 Required reading", "## 🎯 Curated Projects and learning resources"),
+    "zh-Hans": ("## 📚 必修阅读", "## 🎯 精选 Projects 与学习资源"),
+}
+PARADIGM_HEADINGS = {
     "zh-TW": ("## 📚 必讀閱讀", "## 🎯 精選 Projects 與學習資源"),
     "en": ("## 📚 Required reading", "## 🎯 Curated Projects and learning resources"),
     "zh-Hans": ("## 📚 必读阅读", "## 🎯 精选 Projects 与学习资源"),
 }
-PARADIGM_HEADINGS = EXAMPLE_HEADINGS
 PARADIGM_IMAGES = {
     "zh-TW": "diagrams/agent-tool-axes.png",
     "en": "diagrams/agent-tool-axes.en.png",
@@ -56,6 +60,9 @@ def test_examples_keep_required_reading_index_and_rated_resources_visible(locale
     assert required in visible
     assert resources in visible
     assert "## 🧭" in visible
+    # Path A is local and Path B is cloud. A third letter would clash with Track C.
+    assert "**Path A" in visible and "**Path B" in visible
+    assert "Path C" not in text
     assert _rowspans(visible) == [2, 2, 2]
     assert len(re.findall(r"<td\b[^>]*>⭐{3,5}</td>", visible)) == 6
     # Two optional workflow blocks plus the cloud-model migration checklist.

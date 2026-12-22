@@ -4,7 +4,7 @@
 
 # 練習 2：Vector DB 與兩種搜尋
 
-← 回到 [C2 — Memory & RAG](../../../stages/06-memory-rag.md#練習-2vector-db)
+← 回到 [C2 — 查資料、記偏好](../../../stages/06-memory-rag.md#練習-2vector-db)
 
 用不同的字問同一個問題，還能找到同一份文件嗎？把文件和代表它們的向量存進**向量資料庫（Vector DB）**，再試著用意思相近的問題搜尋。
 
@@ -45,7 +45,7 @@ python starter.py
 <details markdown="1">
 <summary>Path B（預覽：這一步之後怎麼接到 Claude）</summary>
 
-Vector DB 這一步只負責「存資料、找資料」，跟之後用哪一家模型生成答案無關。這裡跑一次 `starter_anthropic.py`，只是先讓你看到同一套儲存與搜尋程式，之後會原封不動接到[練習 4](../04-full-rag-pipeline/README.md)的 Claude 生成步驟前面。這一步沒有呼叫任何 API，費用是 **$0**。
+Vector DB 這一步只負責「存資料、找資料」，跟之後用哪一家模型生成答案無關。這裡跑一次 `starter_anthropic.py`，只是先讓你看到同一套儲存與搜尋程式，之後會原封不動接到[練習 4](../04-full-rag-pipeline/README.md) 的 Claude 生成步驟前面。這一步沒有呼叫任何 API，費用是 **$0**。
 
 ```powershell
 python starter_anthropic.py
@@ -108,4 +108,4 @@ results = semantic_query(collection, "where to drink coffee", top_k=3)
 
 </details>
 
-下一步：先在 [練習 3：Chunking](../03-chunking-comparison/README.md)學會怎麼切文件，再組成完整 RAG。
+下一步：先在 [練習 3：Chunking](../03-chunking-comparison/README.md) 學會怎麼切文件，再組成完整 RAG。

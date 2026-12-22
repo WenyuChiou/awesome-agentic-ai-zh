@@ -4,13 +4,13 @@
 
 # Which parts of next week’s comparison can an assistant handle?
 
-[Back to Track A](../../../CAPSTONE.en.md#track-a-project)
+[Back to the capstone](../../../CAPSTONE.en.md#track-a-project)
 
 Give your assistant the workbook from 9 am and the six emails from the 11 am batch. Can your assistant tell that B updated only the delivery promise? **Finishing both rounds with files is enough to graduate.** Here’s how to save time next week.
 
 ## Save your comparison rules
 
-Write down the steps you repeat so your assistant can follow them next time. That reusable guide is a [**Skill**](https://agentskills.io/what-are-skills).
+Write down the steps you repeat so your assistant can follow them next time. That reusable guide is a [**Skill**](https://agentskills.io/).
 
 [Download the comparison Skill (ZIP)](skills/en.zip), unzip it and read `quotation-review/SKILL.md`. If your assistant supports Skills, follow its installation instructions. Otherwise, copy the rules below.
 
@@ -76,7 +76,7 @@ For recurring checks, see whether your account supports [scheduled tasks in Gemi
 
 [Power Automate](https://learn.microsoft.com/en-us/power-automate/run-scheduled-tasks) can check mail on a schedule and wait for approval. Check your company policy, plan and costs first.
 
-Practice one change. **Record B’s delivery promise in a test table.** You read the message, check prices and verify the wording. The flow finds the message, asks you for approval and writes specific fields. Review other emails and attachments as in Track A.
+Practice one change. **Record B’s delivery promise in a test table.** You read the message, check prices and verify the wording. The flow finds the message, asks you for approval and writes specific fields. Handle other emails and attachments the way you did in the capstone.
 
 ### 1. Prepare one message and one row
 

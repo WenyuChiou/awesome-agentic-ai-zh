@@ -6,7 +6,7 @@
 
 <!-- freshness: canonical=resources/advanced-rag.md; verified_on=2026-12-16; scope=rag,retrieval,reranking,graph-rag,evaluation,project-status; max_age_days=90 -->
 
-← [Back to C2: RAG and Memory](../stages/06-memory-rag.en.md)
+← [Back to C2: Look things up and remember preferences](../stages/06-memory-rag.en.md)
 
 If a RAG answer is wrong, first check whether the retrieved passage had the answer.
 
@@ -66,7 +66,7 @@ Wrong product when searching for AB-123's warranty? If search missed it, try BM2
 
 ## 📚 Required reading
 
-Read these in order.
+It helps to read these in order.
 
 1. [LangChain: Retrieval concepts](https://docs.langchain.com/oss/python/deepagents/retrieval) — separate storing material, finding it, and deciding the next step.
 2. [Anthropic: Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval) — add source context to chunks before building the search directory (index).
@@ -190,7 +190,7 @@ Ratings represent educational value for this learning map, not a project-quality
   <tbody>
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">Evaluation and optimization</th><td><div data-field="entry"><strong><a href="https://github.com/vibrantlabsai/ragas">Ragas</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>Best for:</strong> Teams building rerunnable evaluation</div><div data-field="learn"><strong>What you can learn:</strong> test data, scoring, experiments</div></td><td><div data-field="status"><strong>Status/limits:</strong> Apache-2.0; model scoring still needs human calibration</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://github.com/truera/trulens">TruLens</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>Best for:</strong> Teams inspecting runs and evaluating results</div><div data-field="learn"><strong>What you can learn:</strong> custom scoring, records, comparisons</div></td><td><div data-field="status"><strong>Status/limits:</strong> Confirm integration and data-retention practices first</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://github.com/stanfordnlp/dspy">DSPy</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>Best for:</strong> Developers with test data and scoring rules</div><div data-field="learn"><strong>What you can learn:</strong> improving model workflows</div></td><td><div data-field="status"><strong>Status/limits:</strong> MIT; not a first step for beginner RAG</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://github.com/stanfordnlp/dspy">DSPy</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>Best for:</strong> Developers with test data and scoring rules</div><div data-field="learn"><strong>What you can learn:</strong> improving model workflows</div></td><td><div data-field="status"><strong>Status/limits:</strong> MIT; not a first step for beginner RAG</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://platform.claude.com/cookbook/capabilities-contextual-embeddings-guide">Anthropic Contextual Retrieval cookbook</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>Best for:</strong> Readers who completed a baseline</div><div data-field="learn"><strong>What you can learn:</strong> add context to chunks and evaluate</div></td><td><div data-field="status"><strong>Status/limits:</strong> Vendor example; its numbers apply only to that setup</div></td></tr>
   </tbody>
 </table>
@@ -204,4 +204,4 @@ Ratings represent educational value for this learning map, not a project-quality
 - [ ] I can name questions GraphRAG fits and cases where I should not use it.
 - [ ] My evaluation records quality, latency, cost, and failure cases together.
 
-← [Back to C2: RAG and Memory](../stages/06-memory-rag.en.md)
+← [Back to C2: Look things up and remember preferences](../stages/06-memory-rag.en.md)

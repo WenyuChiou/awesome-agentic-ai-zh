@@ -2,10 +2,10 @@
   <a href="./README.md">繁體中文</a> | <strong>简体中文</strong> | <a href="./README.en.md">English</a>
 </div>
 
-# 练习 5：Error Handling + Retry wrapper
+# 练习 5：错误处理与自动重试
 
-对应 [Stage 1 — LLM 基础](../../../stages/01-llm-basics.zh-Hans.md) 练习 5。
-> 🎓 **学习模式**：先运行提供的 `starter.py`（`python starter.py`），然后只改一个小地方，再重新运行现有测试：`python test.py` 和 `python test_anthropic.py`。如果测试失败，就撤销或修正这一个改动，再试一次。不需要重命名文件，也不需要重写整份解答。完整方法见 [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md)。
+对应 [Stage 1 — 认识语言模型](../../../stages/01-llm-basics.zh-Hans.md) 练习 5。
+> 🎓 **学习模式**：先运行提供的 `starter.py`（`python starter.py`），然后只改一个小地方，再重新运行现有测试：`python test.py` 和 `python test_anthropic.py`。如果测试失败，就撤销或修正这一个改动，再试一次。不需要重命名文件，也不需要重写整份解答。完整方法见 [`docs/HOW_TO_USE.zh-Hans.md`](../../../docs/HOW_TO_USE.zh-Hans.md)。
 
 ## 为什么这题重要
 
@@ -14,24 +14,27 @@
 - 请求过于频繁（Rate limit，429）。先查看服务的用量限制。
 - 连接突然中断（connection reset）。先确认网络已恢复。
 - 验证失败（401）。检查 API 密钥是否正确，换过密钥后也要更新设置。
-- 请求有误（400）。可能是对话记录太长，先看错误消息怎么说。
+- 请求有误（400）。可能是对话记录太长，先看错误信息怎么说。
 
 **什么时候值得重试？** 暂时超出速率限制或网络中断，可以等一下再试。密钥错误或内容太长，就要先修正请求。
 
 ## 怎么跑 — 两条路径
 
-### Path A（默认、本机免费）
+### Path A（默认，本地免费）
+
+先打开 Ollama。需要手动启动时，**另开一个终端**运行 `ollama serve`，让那个窗口保持打开，再回到原来的窗口。
 
 ```bash
 pip install -r requirements.txt
 ollama pull gemma4:e4b
-ollama serve
 python starter.py
 ```
 
-预算：**$0**。本机 demo 看 connection error / context window 的反应。
+**单次与整章预算**　每次和整章都是 $0。这条路可以看到连不上 Ollama 和内容太长时的反应。
 
-### Path B（Anthropic、想看真实 cloud 错误）
+用 `uv` 装 Python 的话，跳过 `pip` 那行，最后一行换成 `uv run --python 3.12 --with-requirements requirements.txt python starter.py`。
+
+### Path B（Anthropic，看云端真的出错时的样子）
 
 ```bash
 pip install -r requirements.txt
@@ -39,32 +42,34 @@ export ANTHROPIC_API_KEY=sk-ant-...
 python starter_anthropic.py
 ```
 
-预算：每次 ≈ **$0.0005**（只有“情境 2 正常 call”会打 API、claude-haiku-4-5）。
+用 PowerShell 的话，密钥改成这样设：`$env:ANTHROPIC_API_KEY = "sk-ant-..."`。
 
-预期看到（Path A、本机）：
+**单次与整章预算**　只有情境 2 会产生回答，用 `claude-haiku-4-5` 每次不到 $0.0005。先跑 1–2 次就好，整章不到 $0.001。
+
+Path A 会看到类似这样的结果：
 
 ```
-[情境 1] 故意连到不存在的 Ollama port
-  ✅ 抓到 APIConnectionError: APIConnectionError
-  💡 production 处理: retry（网路错通常是 transient）
+[情境 1] 故意连到一个没人回应的端口
+  ✅ 抓到 APIConnectionError
+  💡 上线时：等一下再试。网络中断通常是暂时的
 
-[情境 2] 正常 call、with_retry 包装（需要 Ollama 在跑）
-  ✅ 成功、第一次就过: 👋
+[情境 2] 正常问一次，失败会自动重试（要先打开 Ollama）
+  ✅ 成功，收到回答：👋
 
-[情境 3] Prompt 超过 context window（Ollama 通常会截断或 raise）
-  ⚠ Ollama 没 raise（可能直接截断 prompt）。Cloud API 通常会 400
+[情境 3] 内容太长，超过模型一次读得下的量
+  ⚠ Ollama 没有报错，可能直接切掉了一部分。云端通常会回 400
 
-✅ 练习 5 通过 — 你已了解 3 种错误如何 raise、知道何时该 retry 何时该 stop、$0/run
+✅ 练习 5 完成：连接中断可以重试，密钥错误要先修正。费用 $0
 ```
 
-## 不花钱验证程序逻辑（不需真的断网）
+## 不花钱测试（不用真的断网）
 
 ```bash
-python test.py            # 验 Path A (Ollama) retry wrapper 逻辑
-python test_anthropic.py  # 验 Path B (Anthropic) retry wrapper 逻辑
+python test.py            # 测本地版（Path A）
+python test_anthropic.py  # 测云端版（Path B）
 ```
 
-6 个 test 都用 `unittest.mock` 构造假错误 + 假 sleep（时间 0 秒）、验证 retry 逻辑：
+6 个 test 都用 `unittest.mock` 做出假错误，等待时间也是假的，马上就跑完。中间的 `⚠ attempt … fail` 就是这些假错误，不用处理。
 
 ```
 ✅ test_no_retry_when_success_first_time
@@ -74,44 +79,44 @@ python test_anthropic.py  # 验 Path B (Anthropic) retry wrapper 逻辑
 ✅ test_no_retry_on_auth_error
 ✅ test_exponential_backoff_delays
 
-🎉 全部通过 — retry wrapper 逻辑正确
+🎉 all pass — 該重試的有重試，不該重試的馬上停
 ```
 
-> **本机优势**：Ollama 不会真的撞 RateLimitError（没 quota），所以“rate limit demo”看不到。但 mock-based test 完整、retry 逻辑 0 秒可重现——这恰好是 Ollama path 适合理解 retry pattern 的地方：**快、免费、可重现**。
+> **为什么先用本地练习？** 本地的 Ollama 没有用量限制，看不到真的 429 错误。测试改用假错误，马上就能重现，也不用花钱。
 
-## 程序结构走查
+## 程序在做什么
 
 | 段 | 在做什么 |
 |---|---|
-| `RETRIABLE = (APIConnectionError, RateLimitError)` | 白名单：只 retry 这两种、其他直接 raise |
-| `with_retry(fn, ...)` | exponential backoff wrapper：1s, 2s, 4s, 8s + jitter |
-| `demo_bad_key()` (Ollama) / `demo_bad_key()` (Anthropic) | 故意触发网络 / 401 错、看 exception 怎么 raise |
-| `demo_with_retry()` | 正常 call 包 with_retry、预期 1 次成功 |
-| `demo_too_long_prompt()` | 超长 prompt、看 context window 反应 |
+| `RETRIABLE = (APIConnectionError, RateLimitError)` | 只有这两种错误值得重试，其他的直接停 |
+| `with_retry(fn, ...)` | 失败后等 1、2、4 秒再试（各加一点随机时间），最多重试 3 次 |
+| `demo_bad_key()` | 故意出错。本地版连到没人响应的端口，云端版用错的密钥 |
+| `demo_with_retry()` | 正常问一次，应该第一次就成功 |
+| `demo_too_long_prompt()` | 丢一段超长的内容，看会发生什么 |
 
-## 两个 SDK 的 exception class 对应表
+## 两个 SDK 的错误名称对照
 
-| Anthropic SDK | OpenAI SDK (Ollama) | 含义 | RETRIABLE? |
+| Anthropic SDK | OpenAI SDK（Ollama 也用这个） | 意思 | 要重试吗？ |
 |---|---|---|---|
-| `anthropic.APIConnectionError` | `openai.APIConnectionError` | 网络断 | ✅ |
-| `anthropic.RateLimitError` | `openai.RateLimitError` | 429 限流 | ✅ |
-| `anthropic.AuthenticationError` | `openai.AuthenticationError` | 401 key 错 | ❌ |
-| `anthropic.APIStatusError` | `openai.APIStatusError` | 一般 HTTP 错 | 视 status code |
+| `anthropic.APIConnectionError` | `openai.APIConnectionError` | 网络连不上 | ✅ |
+| `anthropic.RateLimitError` | `openai.RateLimitError` | 请求太频繁（429） | ✅ |
+| `anthropic.AuthenticationError` | `openai.AuthenticationError` | 密钥错误（401） | ❌ |
+| `anthropic.APIStatusError` | `openai.APIStatusError` | 其他 HTTP 错误 | 看状态码 |
 
-两个 SDK 的 exception class 名字几乎一样、retry 逻辑**完全跨 backend**。换 SDK 只要改 import 那一行。
+两边的错误名称一样，重试的写法也相同。换 SDK 时，改 `import` 那几行就好。
 
 ## 常见坑
 
-1. **无脑 retry 所有 exception**：会把 AuthenticationError 也 retry 一遍、浪费 4 倍时间最后 still 401。RETRIABLE 白名单是核心
-2. **Backoff 不加 jitter**：1000 个 worker 同时被 rate limit、同时 1s 后重试、再次 rate limit → 死循。加 `random.uniform(0, 0.3)` 打散
-3. **先算要等多久。** 本例的 `max_attempts=4` 包含第一次尝试，最多再试 3 次。假设改成重试 8 次，从 1 秒起，每次等待时间加倍，光是等待就要 `1+2+4+8+16+32+64+128 = 255` 秒，还没算随机增加的时间（jitter）。
-4. **没记录 attempt count**：production 一定要把 retry 次数加进 metric、超过 threshold 该 alert
-5. **rate limit response 带 `Retry-After` header**：API 告诉你等多久、SDK 已自动处理，但自写 wrapper 别忽略这个 hint
+1. **不分错误一律重试**：密钥打错（401）时，试几次都还是 401，只是白等。所以程序用 `RETRIABLE` 列出值得重试的错误。
+2. **大家同时重试**：1000 个程序同时被挡，1 秒后又一起重试，就会再被挡一次。用 `random.uniform(0, 0.3)` 让每个程序多等一点点，时间就会错开（jitter）。
+3. **先算要等多久。** 本例的 `max_attempts=4` 包含第一次尝试，最多再试 3 次。假设改成重试 8 次，从 1 秒起，每次等候时间加倍，光是等待就要 `1+2+4+8+16+32+64+128 = 255` 秒，还没算随机增加的时间（jitter）。
+4. **没记下试了几次**：正式上线时，把重试次数记下来，突然变多就发通知。这样才知道服务出了问题。
+5. **没看 `Retry-After`**：被限速时，服务会在这个字段告诉你要等多久。SDK 会自动处理。自己写重试时别漏掉。
 
 ## 延伸
 
-- **加 jitter strategy**：除了 uniform、可试 [decorrelated jitter](https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/)（更稳）
-- **加 circuit breaker**：连续 N 次 retry 失败、暂时 stop call
-- **改用 [tenacity](https://github.com/jd/tenacity)** library：production 不要自己写 retry、用成熟 lib
-- **错误分类更细**：依 status code（429 / 503 / 502 / 500）给不同 backoff strategy
-- **C1 tool-level 错误**：看 [`../../stage-3/05-error-handling/`](../../stage-3/05-error-handling/)、结构化 tool error 让 LLM 在 ReAct loop 里决策
+- **换一种随机等待**：试试 [decorrelated jitter](https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/)，每个程序等的时间会更分散。
+- **连续失败就先停一阵子**：这种做法叫断路器（circuit breaker）。连续失败几次后，先暂停调用。
+- **改用 [tenacity](https://github.com/jd/tenacity)**：正式上线时，用现成的依赖包比自己写重试可靠。
+- **不同错误等不同时间**：429、500、502、503 可以分开设置。
+- **工具出错怎么办？** 看 [C1 的错误处理示例](../../stage-3/05-error-handling/)。把错误整理好交给模型，让它决定下一步。

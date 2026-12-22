@@ -67,7 +67,7 @@
 
 <div class="reader-core-terms" role="region" tabindex="0" aria-label="安排行程的五個名詞">
 <table align="center">
-  <thead><tr><th scope="col">先處理什麼</th><th scope="col">正式核心詞</th><th scope="col">白話說法</th><th scope="col">本章用途與技術界線</th></tr></thead>
+  <thead><tr><th scope="col">先處理什麼</th><th scope="col">正式核心詞</th><th scope="col">白話說法</th><th scope="col">在這一章怎麼用</th></tr></thead>
   <tbody>
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">你想做什麼？</th><td><strong>提示詞（Prompt）</strong></td><td>你交代助手的話。</td><td>「下雨的話，幫我找室內景點。」</td></tr>
     <tr><td><strong>語言模型（Language Model）</strong></td><td>像代理人的大腦，讀懂你的話，想出下一步。</td><td>它能建議去美術館，開館時間還得另外查。</td></tr>
@@ -86,7 +86,7 @@
 
 模型建議查開館時間。系統先檢查權限，用瀏覽器查公告，再把結果交回模型。看到「休館」，模型就能提議再查別家。
 
-安排這些步驟的程式和規則，合起來叫 **代理人執行架構（Agent Harness）**。只在對話裡說「先問我」不夠，權限要在設定裡關。
+安排這些步驟的程式和規則，合起來叫 **執行架構（Harness）**。只在對話裡說「先問我」不夠，權限要在設定裡關。
 
 **AI Agent ≈ 模型 + Harness**
 

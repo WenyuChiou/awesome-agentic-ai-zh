@@ -17,28 +17,24 @@
 
 ## 先跑不花模型費的測試
 
-在這個資料夾開 PowerShell，直接複製：
+在這個資料夾開 PowerShell，直接複製。macOS／Linux 用[另一組指令](#macos-linux)。
 
 ```powershell
-py -3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe test.py
 .\.venv\Scripts\python.exe test_anthropic.py
 ```
 
-看到兩份 `🎉`，就代表 8 題版本化資料、5／3 分組、多次 trials、baseline 比較、空回覆與 Judge parser 都通過。這一步只用假回覆，不連網也不需要 API key。
+看到兩份 `🎉` 就過關。這代表 8 題版本化資料、5／3 分組、多次 trials、baseline 比較、空回覆與 Judge parser 都通過。這一步只用假回覆，不連網也不需要 API key。
 
 <details markdown="1">
 <summary>Path A：用 Ollama 跑 Eval</summary>
 
+先打開 Ollama。需要手動啟動時，**另開一個終端機**執行 `ollama serve`，讓那個視窗保持開著，再回到原來的視窗。
+
 ```powershell
 ollama pull qwen3.5:4b
-ollama serve
-```
-
-另開 PowerShell：
-
-```powershell
 .\.venv\Scripts\python.exe starter.py
 ```
 
@@ -71,19 +67,44 @@ Ollama 不收模型 API 費，但電力、硬體、下載與等待時間仍有�
 
 ```powershell
 $env:ANTHROPIC_API_KEY = "貼上你的金鑰"
-$env:MODEL = "claude-haiku-4-5-20251001"
 .\.venv\Scripts\python.exe starter_anthropic.py
 ```
 
 Anthropic 路徑也支援上面的 `--split`、`--trials`、`--save-report` 與 `--baseline`。
 
-Haiku 4.5 的單價是 input `$1 / 1M` tokens、output `$5 / 1M` tokens：
+程式預設用 `claude-haiku-4-5-20251001`。Haiku 4.5 的單價是 input `$1 / 1M` tokens、output `$5 / 1M` tokens：
 
 ```text
 估算費用 = (input_tokens × $1 / 1M) + (output_tokens × $5 / 1M)
 ```
 
 實際費用取決於每題的 token。先在供應商 Console 設定 `$1` spend limit，再用實際 usage 計算；不要把範例估算當帳單。
+
+</details>
+
+<a id="macos-linux"></a>
+<details markdown="1">
+<summary>macOS／Linux 指令</summary>
+
+先跑測試，再用 Ollama 試一次。這條路不花模型費。
+
+```bash
+uv venv --python 3.11 --seed .venv
+./.venv/bin/python -m pip install -r requirements.txt
+./.venv/bin/python test.py
+./.venv/bin/python test_anthropic.py
+ollama pull qwen3.5:4b
+./.venv/bin/python starter.py
+```
+
+想比較 Claude，再執行這兩行，會依用量計費。
+
+```bash
+export ANTHROPIC_API_KEY="貼上你的金鑰"
+./.venv/bin/python starter_anthropic.py
+```
+
+想存報告或跑保留考卷，把上面的 `.\.venv\Scripts\python.exe` 換成 `./.venv/bin/python`，後面照抄就好。
 
 </details>
 
@@ -101,7 +122,7 @@ Haiku 4.5 的單價是 input `$1 / 1M` tokens、output `$5 / 1M` tokens：
 
 | 題目形狀 | 先用什麼 | 為什麼 |
 |---|---|---|
-| 答案必須含 `Tokyo` | substring | 快、便宜、結果固定 |
+| 答案必須提到 `9`（開館時間） | substring | 快、便宜、結果固定 |
 | 必須符合 JSON schema | schema validator | 直接檢查結構 |
 | 語氣是否清楚 | LLM-as-judge + 人工抽查 | 沒有單一固定字串 |
 
@@ -109,7 +130,7 @@ Haiku 4.5 的單價是 input `$1 / 1M` tokens、output `$5 / 1M` tokens：
 
 ## 只改一件事
 
-打開 `eval_cases.json`，把一題開發組換成你的真實失敗案例。保留唯一 `id`、成功條件、grader 與不含機密的來源說明；只要 case 內容改了，就更新 `dataset_version`。再跑：
+打開 `eval_cases.json`，每一題的 `note` 用中文寫著在考什麼。前兩題是你在 C2 留下的星光館開館時間和票價。看完後，把一題開發組換成你的真實失敗案例。保留唯一 `id`、成功條件、grader 與不含機密的來源說明；只要 case 內容改了，就更新 `dataset_version`。再跑：
 
 ```powershell
 .\.venv\Scripts\python.exe test.py

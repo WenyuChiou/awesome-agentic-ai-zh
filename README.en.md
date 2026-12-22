@@ -26,7 +26,7 @@
 ## <img class="course-symbol" src="resources/ui/course/goal.webp" width="28" height="28" alt=""> What will you learn?
 Learn to use an **AI Agent** or build your own with plain language and short exercises.
 
-See how others solve problems at work or at home with [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-projects) and [**free courses**](resources/courses.en.md).
+See what others build with [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-projects) and [**free courses**](resources/courses.en.md).
 
 ## <img class="course-symbol" src="resources/ui/course/model.webp" width="28" height="28" alt=""> What is an AI agent?
 An **AI Agent** works toward your goal in steps. It picks the next step and uses tools as needed. Each result tells it to keep going, try another approach or stop and ask you.
@@ -43,7 +43,7 @@ Rain ruins your park plans. The agent can check museum hours and prices. Even wi
 <tbody>
 <tr><td><strong>A · Use an AI agent directly</strong></td><td>Try an app like <a href="https://muse.ai/">Meta Muse</a> to <a href="branches/for-everyday-users.en.md#reminder-practice">draft a reminder from a message</a> (no code).</td></tr>
 <tr><td><strong>B · Develop or write code</strong></td><td>Ask a <strong>coding agent</strong> to edit files in your folder. First, <a href="tracks/cli/A1-cli-intro.en.md">change one line, then undo it</a>.</td></tr>
-<tr><td><strong>C · Build your own agentic workflow</strong></td><td>Design a workflow. Start with <a href="stages/03-tool-use-and-hello-agent.en.md">C1’s mock weather tool</a>. New to coding? See <a href="resources/first-python.en.md#developer-tools">coding basics</a>.</td></tr>
+<tr><td><strong>C · Build your own agentic workflow</strong></td><td>Design a workflow in code. In C1, <a href="stages/03-tool-use-and-hello-agent.en.md">build a small weather tool</a>. New to coding? See <a href="resources/first-python.en.md#developer-tools">coding basics</a>.</td></tr>
 </tbody>
 </table>
 </div>
@@ -51,9 +51,9 @@ Rain ruins your park plans. The agent can check museum hours and prices. Even wi
 <a id="stage-0-through-stage-8-plus-the-stage-75-reading-stop"></a>
 <a id="-course-map"></a>
 ## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" alt=""> Course map
-All three tracks use the first four chapters. Skip what you know, [pick a task by role](#choose-an-exercise-for-work-or-home) or [plan your time](resources/study-plan.en.md).
+All three tracks use the first four chapters. Skip what you know, [pick a task by role](#choose-an-exercise-for-work-or-home) or [practice with AI](resources/study-plan.en.md).
 
-**How long?** At 5–8 hours a week, **Track A takes about 2 weeks, B 8–10 and C 16–22**, foundation included. A guide, not a deadline.
+**How long?** At 5–8 hours a week, **Track A takes about 2 weeks, B 8–10 and C 16–22**, reading and retries included. Chapter times cover one run-through.
 
 <a id="shared-foundations-stages-02"></a>
 ### Shared foundation: Stages 0–3
@@ -70,7 +70,7 @@ All three tracks use the first four chapters. Skip what you know, [pick a task b
 </table>
 </div>
 
-[Try a meal expense report](stages/00-foundations.en.md#expense-practice)　Give it three meal costs. Check what you spent and can claim.
+[Try a meal expense report](stages/00-foundations.en.md#expense-practice)　Give it three meal costs. Check the total you can claim.
 
 <a id="track-a-use-an-existing-agent"></a>
 ### Track A: Use an AI agent directly
@@ -90,18 +90,18 @@ A phone or a browser is enough.
 
 <a id="track-a-get-work-done-with-a-cli-agent"></a>
 ### Track B: Develop with a coding agent
-A **coding agent** can read files, edit them and run commands. Start with one line in [B1](tracks/cli/A1-cli-intro.en.md), in a desktop app or an editor. You can also type commands in a terminal, a command-line interface (CLI).
+A **coding agent** can read files, edit them and run commands. On your computer, try [B1](tracks/cli/A1-cli-intro.en.md) in a desktop app, an editor or a terminal (command-line interface, CLI).
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track B chapter comparison">
 <table align="center">
 <thead><tr><th scope="col" width="31%">Chapter</th><th scope="col">What you’ll learn</th></tr></thead>
 <tbody>
-<tr><td><strong>B1</strong> · <a href="tracks/cli/A1-cli-intro.en.md">Change one line, then undo it</a></td><td><strong>Why can’t the command find the file?</strong><br>Let the assistant find the cause. Change one line, then undo it.</td></tr>
-<tr><td><strong>B2</strong> · <a href="tracks/cli/code-and-test.en.md">Change code</a></td><td><strong>Did the change break anything?</strong><br>The shopping list missed expired eggs. Get it fixed, then check with tests and Git.</td></tr>
-<tr><td><strong>B3</strong> · <a href="tracks/cli/A2-cli-workflow.en.md">Save rules</a></td><td><strong>Do you have to repeat yourself?</strong><br>Save “run the tests” as a rule. Turn your before-sharing check into a <strong>Skill</strong>.</td></tr>
+<tr><td><strong>B1</strong> · <a href="tracks/cli/A1-cli-intro.en.md">Change one line, then undo it</a></td><td><strong>Why can’t the command find the file?</strong><br>Let the assistant find the cause and fix that line.</td></tr>
+<tr><td><strong>B2</strong> · <a href="tracks/cli/code-and-test.en.md">Change code, run tests</a></td><td><strong>Did the change break anything?</strong><br>The shopping list missed expired eggs. Fix it, then prove it with tests and Git.</td></tr>
+<tr><td><strong>B3</strong> · <a href="tracks/cli/A2-cli-workflow.en.md">Save rules, make a Skill</a></td><td><strong>Do you have to repeat yourself?</strong><br>Save “run the tests” as a rule and your final check as a <strong>Skill</strong>.</td></tr>
 <tr><td><strong>B4</strong> · <a href="stages/05-claude-code-ecosystem.en.md">Connect a tool</a></td><td><strong>Can it read recipes in another folder?</strong><br>Connect them with <strong>MCP</strong>, read-only. Confirm it can’t read the diary beside them.</td></tr>
-<tr><td><strong>Shared by B and C</strong> · <a href="stages/harness-and-loop.en.md">Boundaries, harness, loop</a></td><td><strong>What can it do alone, and what should it ask you first?</strong><br>Adjust the assistant’s settings.</td></tr>
-<tr><td><strong>B5</strong> · <a href="tracks/cli/A3-cli-production.en.md">Run the full flow</a></td><td><strong>How does a one-sentence request become a new version?</strong><br>Approve a plan, let GitHub test it, then decide whether to merge.</td></tr>
+<tr><td><strong>Shared by B and C</strong> · <a href="stages/harness-and-loop.en.md">Boundaries, harness, and loop</a></td><td><strong>What can it do alone, and what should it ask you first?</strong><br>Adjust the assistant’s settings.</td></tr>
+<tr><td><strong>B5</strong> · <a href="tracks/cli/A3-cli-production.en.md">From request to merge</a></td><td><strong>How does a one-sentence request become a new version?</strong><br>Approve a plan, let GitHub test it, then decide whether to merge.</td></tr>
 </tbody>
 </table>
 </div>
@@ -116,22 +116,23 @@ Check the temperature, write an alert, send it once you approve. Those steps are
 <table align="center">
 <thead><tr><th scope="col" width="31%">Chapter</th><th scope="col">What you’ll learn</th></tr></thead>
 <tbody>
-<tr><td><strong>C1</strong> · <a href="stages/03-tool-use-and-hello-agent.en.md">Tools and the loop</a></td><td><strong>How does it check Taipei’s temperature?</strong><br>Check the city and units. The practice tool always returns 26°C, so it’s easy to verify.</td></tr>
-<tr><td><strong>C2</strong> · <a href="stages/06-memory-rag.en.md">Memory and lookups</a></td><td><strong>Opening hours or your preferences: which should it look up again?</strong><br>Checking first is Retrieval-Augmented Generation (<strong>RAG</strong>). Preferences need your consent.</td></tr>
+<tr><td><strong>C1</strong> · <a href="stages/03-tool-use-and-hello-agent.en.md">Tools and the loop</a></td><td><strong>How does it check Taipei’s temperature?</strong><br>Check the city and units. The practice tool always returns 26°C.</td></tr>
+<tr><td><strong>C2</strong> · <a href="stages/06-memory-rag.en.md">Look up and remember</a></td><td><strong>Opening hours or your preferences: which should it look up again?</strong><br>Checking first is Retrieval-Augmented Generation (<strong>RAG</strong>). Preferences need your consent.</td></tr>
 <tr><td><strong>C3</strong> · <a href="stages/04-agent-frameworks.en.md">Arrange the workflow</a></td><td><strong>Does a draft need research?</strong><br>Map two paths: look up facts or draft directly. Pause both for human review.</td></tr>
-<tr><td><strong>Shared by B and C</strong> · <a href="stages/harness-and-loop.en.md">Boundaries, harness, loop</a></td><td><strong>It keeps retrying. When should it stop?</strong><br>Write these rules yourself.</td></tr>
+<tr><td><strong>Shared by B and C</strong> · <a href="stages/harness-and-loop.en.md">Boundaries, harness, and loop</a></td><td><strong>It keeps retrying. When should it stop?</strong><br>Write these rules yourself.</td></tr>
 <tr><td><strong>C4</strong> · <a href="stages/07-multi-agent-production.en.md">Go live</a></td><td><strong>Is the new version better?</strong><br>Use evaluation (<strong>Eval</strong>) to find errors. A retry won’t send an email twice.</td></tr>
 </tbody>
 </table>
 </div>
 
 <a id="bc-shared"></a>
-### Shared by B and C: set boundaries, tune the harness, run the loop
+### Shared by B and C: boundaries, harness, and loop
 After B4 or C3, both tracks meet here. **Track B adjusts existing settings. Track C writes its own.**
 
 - [Set boundaries](stages/harness-and-loop.en.md#boundaries): will it ask before deleting a file?
 - [Tune the harness](stages/harness-and-loop.en.md#harness): how do checks run every time?
 - [Run the loop](stages/harness-and-loop.en.md#loop): how many more tries?
+- [Get a second check](stages/review-and-trim.en.md#review), then [trim your rules](stages/review-and-trim.en.md#trim) for a newer model.
 
 ### Optional: pick one after your track
 - [Operate web pages](stages/08-agent-interfaces.en.md): for every track.
@@ -139,9 +140,9 @@ After B4 or C3, both tracks meet here. **Track B adjusts existing settings. Trac
 
 **When can I start the [Capstone](CAPSTONE.en.md)?**　[Track your progress](PROGRESS.en.md)
 
-- **Track A** After checking one draft reminder, [compare quotes for a weekly report](CAPSTONE.en.md#track-a-project).
+- **Track A** Check a draft reminder (A1), then [compare quotes](CAPSTONE.en.md#track-a-project). A2–A4 help.
 - **Track B** Finish Stages 0–3, B1–B5 and the shared part, then do the same project.
-- **Track C** Pass the self-checks for Stages 0–3, C1–C4 and the shared part, then [build a price comparison tool](CAPSTONE.en.md#track-b-project).
+- **Track C** Finish Stages 0–3, C1–C4 and the shared part, then [build a price comparison tool](CAPSTONE.en.md#track-b-project).
 
 <details markdown="1">
 <summary><img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" alt=""> A weather example to explain the terms</summary>
@@ -154,7 +155,7 @@ After B4 or C3, both tracks meet here. **Track B adjusts existing settings. Trac
 - C4 · A person approves the alert (Human-in-the-loop).
 - Advanced design · Plan, act, reflect (PAR loop), or let another agent score it (agent-as-judge).
 
-These work together. They are not five layers.
+They work together. They are not five layers.
 </details>
 
 <a id="keep-going-by-who-you-are"></a>
@@ -185,12 +186,10 @@ Ask one question. Wait for my answer.
 Use the text to explain any mistakes.
 ```
 
-Save this chat.
-
 <a id="-learning-entrances-to-bookmark"></a>
 <a id="-learning-resources"></a>
 ## <img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" alt=""> Learning resources
-- Try five-star picks first. [All resources](RESOURCES.en.md).
+- Try five-star picks first.
 - Using a terminal assistant (CLI Agent) or an [application programming interface (API)](resources/first-python.en.md) for a [large language model (LLM)](stages/01-llm-basics.en.md)? [Setup guide](resources/setup-guide.en.md).
 
 <div class="reader-reference-table" role="region" tabindex="0" aria-label="Learning resource comparison">
@@ -198,7 +197,7 @@ Save this chat.
   <thead><tr><th>Purpose</th><th>Resource</th><th>When to use it</th><th>Priority</th></tr></thead>
   <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Start</th><td><a href="resources/setup-guide.en.md">Setup guide</a></td><td>Install your tools</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="docs/HOW_TO_USE.md">How to use this material</a></td><td>Start your first exercise</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="docs/HOW_TO_USE.en.md">How to do Track C exercises</a></td><td>Your first exercise</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
     <tr><td><a href="PROGRESS.en.md">Progress tracker</a></td><td>Save your place</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
   </tbody>
   <tbody>

@@ -1,4 +1,4 @@
-"""Stage 6 練習 5 自我驗證 — MemoryStore + maybe_remember_fact 邏輯。
+"""C2 練習 5 自我驗證 — MemoryStore + maybe_remember_fact 邏輯。
 """
 
 from __future__ import annotations
@@ -214,4 +214,4 @@ if __name__ == "__main__":
     test_maybe_remember_fact_triggers_on_self_statements()
     test_maybe_remember_fact_skips_non_self_statements()
     test_chat_uses_memory_in_prompt()
-    print("\n🎉 全部通過 — long-term memory 邏輯正確")
+    print("\n🎉 all pass — long-term memory 邏輯正確")

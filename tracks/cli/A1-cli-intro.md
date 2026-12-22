@@ -10,7 +10,7 @@
 
 小安寫了一支買菜清單小程式。照著說明檔打指令，畫面卻說找不到檔案。哪裡寫錯了？
 
-這一站請助手進資料夾找原因，只改那一行，再練習還原。**不用會寫程式。** B1 和 B2 都用同一個小專案。先[拿到練習資料夾](#practice-copy)，或先看[從哪裡開啟助手](#choose-cli)。
+這一站請助手進資料夾找原因，只改那一行，再練習還原。**不用會寫程式。** 先[拿到練習資料夾](#practice-copy)，或先看[從哪裡開啟助手](#choose-cli)。
 
 ## 📌 學習目標
 
@@ -33,7 +33,7 @@
 <a id="依現有條件選入口"></a><a id="你平常在哪裡工作"></a>
 ## 你想在哪裡用？
 
-挑你已經有帳號的那一家就好。這一站的做法，換哪一家都一樣。
+挑你已經有帳號的那一家就好，做法都一樣。
 
 <img src="../../resources/ui/course/developer.webp" width="28" height="28" alt="" align="middle" /> **桌面程式或編輯器**　例如 [ChatGPT 桌面版](https://learn.chatgpt.com/docs/app)裡的 Codex、[Grok Build](https://docs.grok.com/build)（原 Cursor）、VS Code 裡的 [GitHub Copilot](https://code.visualstudio.com/docs/agents/overview)、[Google Antigravity](https://antigravity.google/)。第一次用，建議從這裡開始。
 
@@ -108,14 +108,16 @@
 |:---|:---|
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="middle" /> Claude Code | `claude --permission-mode plan` |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> Codex CLI | `codex --sandbox read-only --ask-for-approval never` |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> ChatGPT 桌面版的 Codex | 輸入 `/plan`，打開 plan mode |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/grok.png" alt="" width="24" height="24" align="middle" /> Grok Build（原 Cursor） | 對話框選 **Ask** |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="middle" /> Copilot（VS Code） | 助手選 **Ask** |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="middle" /> Copilot CLI | 按 `Shift+Tab`，切到 plan mode |
-| <img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="middle" /> OpenCode | 按 `Tab`，切到 **Plan** |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="middle" /> OpenCode | 按 `Shift+Tab`，切到 **Plan**（1.x 版按 `Tab`） |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> Antigravity 桌面版 | 在第 ③ 步的問題前面加 `/plan` |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> Antigravity CLI | `agy --mode=plan` |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="middle" /> Gemini CLI | `gemini --approval-mode=plan` |
 
-<small>設定方式查核 · 2026-12-22 UTC · Codex 看 0.179.0 的 `codex --help`</small>
+<small>設定方式查核 · 2026-12-22 UTC</small>
 
 **③ 請它找原因。**
 
@@ -138,8 +140,9 @@ README.txt 哪一行
 - **Claude Code** 的 `plan` 會擋下改檔工具，但它查資料時執行的指令仍可能動到檔案。它拿出計畫問你要不要開始時，一同意就會離開唯讀。
 - **Codex** 的唯讀擋得住寫入，但它仍讀得到其他資料夾。
 - **OpenCode** 預設可以讀寫工作資料夾以外的地方。
+- **ChatGPT 桌面版**和 **Antigravity** 的 `/plan` 是請它先提做法，再動手。[ChatGPT](https://learn.chatgpt.com/docs/reference/slash-commands) 和 [Antigravity](https://antigravity.google/docs/plan) 的說明都沒有說會鎖住檔案。
 
-所以練習資料夾只放範例，別放密碼和真實資料。限制助手能碰哪些檔案的環境叫**沙箱（Sandbox）**。
+所以練習資料夾只放範例，別放密碼和真實資料。
 
 </details>
 
@@ -147,10 +150,33 @@ README.txt 哪一行
 <a id="動手練習-cli-1在-demo-repo-內先讀取再做一個可復原的小改動"></a><a id="動手練習-cli-1改一行再還原副本"></a>
 ### 練習 2：改一行，再還原
 
-**① 切回可以改檔的模式。** 助手大致分兩種，先弄清楚你的是哪一種。
+<a id="switch-mode"></a>
+**① 切回可以改檔的模式。**
 
-- **改之前先問你。** Claude Code 用 `claude --permission-mode manual` 開啟。Codex CLI 用 `codex --sandbox read-only --ask-for-approval on-request`。它要離開唯讀時才問，同意一次可能改好幾處。Copilot CLI 和 Gemini CLI 的預設模式也會先問。Antigravity CLI 可能一打開就直接改檔，請先輸入 `/config`，把 **Agent Mode** 設成 `default`。看清楚只有一行，再按同意。
-- **先改，再讓你決定留不留。** Grok Build、VS Code 裡的 Copilot 和 OpenCode 屬於這種。改完先看標出來的地方，不對就撤銷。
+| 助手 | 怎麼換 | 改檔前會先問你嗎 |
+|:---|:---|:---|
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="middle" /> Claude Code | 它在問計畫的話，先按 `Esc`。再按 `Shift+Tab`，直到出現 `manual mode on` | 會 |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> Codex CLI | 輸入 `/permissions`，選 **Read Only**（同意後就能改） | 會，同意一次可能改好幾處 |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> ChatGPT 桌面版的 Codex | 再輸入一次 `/plan` | 不會 |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/grok.png" alt="" width="24" height="24" align="middle" /> Grok Build（原 Cursor） | 改選 **Agent** | 不會 |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="middle" /> Copilot（VS Code） | 改選 **Agent** | 不會 |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="middle" /> Copilot CLI | 按 `Shift+Tab` 回到一般模式，別停在 Autopilot | 會 |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="middle" /> OpenCode | 按 `Shift+Tab`，切到 **Build** | 不會 |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> Antigravity 桌面版 | 不加 `/plan`。看到計畫就按 **Proceed** | 不會 |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> Antigravity CLI | 按 `Shift+Tab`，直到右下角沒有模式的字 | 會 |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="middle" /> Gemini CLI | 按 `Shift+Tab`，切到 Default | 會 |
+
+會先問的，看清楚只有一行，再按同意。不會先問的，改完照第 ③ 步檢查，不對就照第 ④ 步還原。
+
+<details markdown="1">
+<summary>想重新開一個對話？</summary>
+
+- Claude Code 用 `claude --permission-mode manual` 開啟。
+- Codex CLI 用 `codex --sandbox read-only --ask-for-approval on-request` 開啟。指令查核自 0.179.0 的 `codex --help`。
+- Antigravity CLI 想每次打開都先問你，就輸入 `/config`，把 **Agent Mode** 設成 `default`。
+- Grok Build 換模式時，會從新的對話開始。要接著談的話，先複製它剛才的回答，換好再貼回去。
+
+</details>
 
 **② 貼上這段。**
 
@@ -167,7 +193,7 @@ README.txt 哪一行
 
 **④ 練習還原。** 從壓縮檔再拿一份原來的 `README.txt`，蓋掉改過的。打開看，第 4 行又變回 `shoping.py`，就還原成功了。
 
-很多助手也有撤銷按鈕。它通常只救得回助手自己改的檔案，執行過的指令救不回來。
+很多助手也有撤銷按鈕，但執行過的指令救不回來。
 
 **⑤ 再改一次，這次留著。** 重貼第 ② 步的那段，再檢查一次。下一站會接著用。
 
@@ -187,9 +213,9 @@ README.txt 哪一行
 
 ## 🎯 精選 Projects
 
-想知道工具能接哪家模型，或怎麼設定權限？從 [CLI 助手指南](../../resources/cli-agents-guide.md)找你選的工具。
+能接哪家模型、怎麼設定權限，看 [CLI 助手指南](../../resources/cli-agents-guide.md)。
 
-星號代表這份教材的推薦度。先看跟你有關的 `⭐⭐⭐⭐⭐` 項目就好。
+星號代表這份教材的推薦度。先看跟你有關的 `⭐⭐⭐⭐⭐` 項目就好。**沙箱**（Sandbox）會限制助手能碰哪些檔案。
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="精選 Coding agent" data-stage-projects="true">
 <table align="center">
@@ -200,14 +226,14 @@ README.txt 哪一行
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">官方工具</th><td><a href="https://github.com/anthropics/claude-code"><img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="middle" /> claude-code</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>使用 Anthropic 服務</td><td>開啟操作前確認</td></tr>
 <tr><td><a href="https://github.com/openai/codex"><img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> codex</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>已有 ChatGPT 或 OpenAI 帳號</td><td>查核准方式與沙箱</td></tr>
 <tr><td><a href="https://github.com/google-gemini/gemini-cli"><img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="middle" /> gemini-cli</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>已有 Gemini CLI 使用權</td><td>先查登入方式與沙箱</td></tr>
-<tr><td><a href="https://github.com/xai-org/grok-build"><img class="aaz-brand-icon" src="../../resources/ui/brands/grok.png" alt="" width="24" height="24" align="middle" /> grok-build</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想試試 Grok 的開發工具</td><td>先在練習資料夾試用</td></tr>
+<tr><td><a href="https://github.com/xai-org/grok-build"><img class="aaz-brand-icon" src="../../resources/ui/brands/grok.png" alt="" width="24" height="24" align="middle" /> grok-build</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想在終端機用 Grok Build</td><td>先在練習資料夾試用</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">可換模型服務的助手</th><td><a href="https://github.com/anomalyco/opencode"><img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="middle" /> opencode</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想切換模型服務</td><td>規則檔和權限分開設</td></tr>
 <tr><td><a href="https://github.com/aaif-goose/goose"><img class="aaz-brand-icon" src="../../resources/ui/brands/goose.svg" alt="" width="24" height="24" align="middle" /> goose</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想在終端機和桌面操作</td><td>只開需要的擴充功能</td></tr>
 <tr><td><a href="https://github.com/Aider-AI/aider">aider</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>用 Git 比對修改</td><td>預設會自動提交</td></tr>
 <tr><td><a href="https://github.com/earendil-works/pi"><img class="aaz-brand-icon" src="../../resources/ui/brands/pi.svg" alt="" width="24" height="24" align="middle" /> pi</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想自己加裝擴充功能</td><td>沒有內建沙箱</td></tr>
-<tr><td><a href="https://github.com/NousResearch/hermes-agent"><img class="aaz-brand-icon" src="../../resources/ui/brands/hermes-agent.svg" alt="" width="24" height="24" align="middle" /> hermes-agent</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想在聊天平台使用助手</td><td>逐項檢查工具權限</td></tr>
+<tr><td><a href="https://github.com/NousResearch/hermes-agent"><img class="aaz-brand-icon" src="../../resources/ui/brands/hermes-agent.svg" alt="" width="24" height="24" align="middle" /> hermes-agent</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想在聊天平台使用助手</td><td>逐項檢查工具權限</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">編輯器裡的助手</th><td><a href="https://docs.grok.com/build"><img class="aaz-brand-icon" src="../../resources/ui/brands/grok.png" alt="" width="24" height="24" align="middle" /> Grok Build（原 Cursor）</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想在編輯器裡看著它改</td><td>先用 Ask 只看不改</td></tr>
@@ -227,6 +253,6 @@ README.txt 哪一行
 - [ ] 我打開檔案，確認只有第 4 行變了。
 - [ ] 我還原過一次，再把正確的版本留下來。
 
-說明檔修好了，程式算出來的清單對嗎？到 [B2](code-and-test.md) 用測試檢查。[CLI 助手指南](../../resources/cli-agents-guide.md)可隨時回查。
+說明檔修好了，程式算出來的清單對嗎？到 [B2](code-and-test.md) 用測試檢查。
 
-> **安全提醒**　練習資料夾只放範例。密碼、金鑰和登入資料別貼進對話，也別存進專案。
+> **安全提醒**　密碼、金鑰和登入資料別貼進對話，也別存進專案。

@@ -4,7 +4,7 @@
 
 # Exercise 3: Comparing Three Chunking Methods
 
-← Back to [C2 — Memory & RAG](../../../stages/06-memory-rag.en.md#exercise-3-chunking-comparison)
+← Back to [C2 — Look things up and remember preferences](../../../stages/06-memory-rag.en.md#exercise-3-chunking-comparison)
 
 **Chunking** splits a long document into passages. Long passages can bury details. Short ones may cut a sentence in half. Try different lengths and see which helps you find a complete answer.
 

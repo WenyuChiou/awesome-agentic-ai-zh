@@ -6,17 +6,22 @@
 
 > [← 回主路线 README](../README.zh-Hans.md)
 
+**这篇会花钱。** 示例从头到尾都调用 Anthropic API，没有本地版。建议先在账户设一个小额上限，例如 `$5`，再开始。
+
+**想不花钱？** 可以做 [C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md)、[C2](../stages/06-memory-rag.zh-Hans.md)、[C3](../stages/04-agent-frameworks.zh-Hans.md) 和 [C4](../stages/07-multi-agent-production.zh-Hans.md) 的 Path A，用 Ollama 在自己的电脑上跑。这篇只读不跑也可以。
+
+**什么时候读？** 建议做完 C4 再来，当作总复习。路线 C 的顺序是 C1 → C2 → C3 → [B、C 共用](../stages/harness-and-loop.zh-Hans.md) → C4。这篇改成 C1 → C3 → B3 → C2 → C4，因为 C2 那一步要用到 C3 写好的文件。
+
 > 📌 走 **路线 C**，你会从零写一个帮你读论文的 Agent。
 > 走 [路线 B](../tracks/cli/A1-cli-intro.zh-Hans.md)，这篇可以**选读**。你可以只看助手从读取论文到上线的过程，不用执行程序。
 
 从 Stage 1 到 C4，你会在同一个助手上逐步加功能。每章都有程序范例。最后到选修章，选一个能完成任务、又只开放必要权限的操作界面。
 
 > **开始前**，请把每一步的程序存到同一个文件夹。后面的示例会用到前面写好的文件。
-> 1. 照 Stage 0 设好环境
+>
+> 1. 照 Stage 0 设好环境，依赖包一次装完
 > 2. 每个 stage 开新文件（`step1_*.py`、`step2_*.py`...）
 > 3. 后面 stage 用 `from step1_xxx import ...` 引用前面写的东西
->
-> 所有依赖一次装完：`pip install anthropic openai requests beautifulsoup4 langgraph langchain langchain-anthropic langchain-core chromadb langfuse fastapi uvicorn pydantic`
 
 给 **Paper Summary Bot** 一篇 arXiv 论文的网址。它要写出 3 段摘要、列出 5 个关键词，再把这篇论文和相关研究做比较。
 
@@ -31,14 +36,14 @@
 | 步骤 | 你会加的能力 | 这一步有多大 |
 |:---|:---|:---|
 | 0 | 环境准备（Python、API key、git） | 准备工作 |
-| 1 | 第一次调用 LLM API | 小 |
-| 2 | 写一个专业的 prompt | 小 |
-| 3 | Tool use：自动抓取 arXiv 论文 | 中 |
-| 4 | 用 framework 重写，加上反思检查（reflection） | 中；framework 会包住部分细节 |
-| 5 | 包成 Claude Code Skill | 一份配置文件 + 一个小程序 |
-| 6 | 加 RAG 和 Memory：找回旧论文，再做比较 | 中 |
-| 7 | 加 Eval、Observability、人工批准／恢复和 Deploy | 较大 |
-| 8 | 选择最小操作界面与安全出口 | 出口，不是第 8 份重写 |
+| 1 · Stage 1 | 第一次调用 LLM API | 小 |
+| 2 · Stage 2 | 写一个专业的 prompt | 小 |
+| 3 · C1 | Tool use：自动抓取 arXiv 论文 | 中 |
+| 4 · C3 | 用 framework 重写，加上反思检查（reflection） | 中；framework 会包住部分细节 |
+| 5 · B3 | 包成 Claude Code Skill | 一份 `SKILL.md` |
+| 6 · C2 | 加 RAG 和 Memory：找回旧论文，再做比较 | 中 |
+| 7 · C4 | 加 Eval、Observability、人工批准／恢复和 Deploy | 较大 |
+| 8 · 选修 | 选择最小操作界面与安全出口 | 出口，不是第 8 份重写 |
 
 </div>
 
@@ -60,27 +65,64 @@
 
 ## Stage 0 — 环境准备
 
+建议在课程文件夹**外面**做，例如桌面。macOS／Linux 粘贴这段：
+
 ```bash
-# 安装 Python 3.11+
-python --version
+# 开一个新文件夹，先写好哪些文件不要让 Git 存
+mkdir paper-summary-bot && cd paper-summary-bot
+git init
+printf '.env\n.venv/\n__pycache__/\n' > .gitignore
 
-# 建虚拟环境
-python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\Scripts\activate
+# 建一个这篇专用的虚拟环境
+uv venv --python 3.12 --seed .venv
+source .venv/bin/activate
 
-# 安装所有 stage 会用到的套件（一次装完，后面 stage 不会再 pip install）
-pip install anthropic openai requests beautifulsoup4 \
+# 一次装完，后面不用再装
+python -m pip install anthropic requests \
             langgraph langchain langchain-anthropic langchain-core \
             chromadb langfuse fastapi uvicorn pydantic
 
 # Claude API key（去 console.anthropic.com 申请）
 export ANTHROPIC_API_KEY="sk-ant-..."
-
-# 建 repo
-mkdir paper-summary-bot && cd paper-summary-bot
-git init
-printf '.env\n.venv/\n__pycache__/\n' > .gitignore
 ```
+
+<details markdown="1">
+<summary>Windows PowerShell 粘贴这段</summary>
+
+```powershell
+mkdir paper-summary-bot
+cd paper-summary-bot
+git init
+Set-Content .gitignore ".env", ".venv/", "__pycache__/"
+
+uv venv --python 3.12 --seed .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install anthropic requests langgraph langchain langchain-anthropic langchain-core chromadb langfuse fastapi uvicorn pydantic
+
+$env:ANTHROPIC_API_KEY = "sk-ant-..."
+```
+
+</details>
+
+**装了哪些依赖包？** 这篇用到的比较多，所以给它一个专用的 `.venv`，不会动到其他练习。
+
+- `anthropic`：调用 Claude（Stage 1、Stage 2、C1）。
+- `requests`：到 arXiv 抓论文（C1）。
+- `langgraph`、`langchain`、`langchain-anthropic`、`langchain-core`：排流程（C3）。
+- `chromadb`：存看过的论文（C2）。
+- `langfuse`：记下助手做了哪些步骤（C4）。
+- `fastapi`、`uvicorn`、`pydantic`：把助手变成别的程序能调用的服务（C4）。
+
+**后面还会用到两样。** 7.1 的评测工具要用 `npx`，装好 [Node.js](https://nodejs.org/) 就有。7.4 要用 Docker。没装也没关系，这两段可以先读过，不用跑。
+
+**大概花多少？** 按 2026-12-22 的[官方价目](https://platform.claude.com/docs/en/about-claude/pricing)，`claude-sonnet-5` 每百万 tokens 的输入和输出费用是 `$2 / $10`。
+
+```text
+费用 = 输入 tokens ÷ 1,000,000 × 2
+     + 输出 tokens ÷ 1,000,000 × 10
+```
+
+一次请求用 2,000 个输入和 1,000 个输出 tokens，约 `$0.014`。摘要一篇论文，大约调用 3 到 4 次。C4 的 20 题评测跑一轮，大约 60 到 80 次，约 `$0.84` 到 `$1.12`。评分也会调用模型，要另外算。
 
 **检查点**：你应该能跑 `python -c "from anthropic import Anthropic; print('OK')"` 而不报错。
 
@@ -148,7 +190,7 @@ Keywords: term1, term2, term3, term4, term5
 PAPER_TEXT = """[论文 abstract 贴这里]"""
 
 # 跑（包在 __main__ guard 里：后面的 stage 会 import 这个文件拿 SYSTEM_PROMPT，
-#   没有 guard 的话，光是 import 就会送出一次真实 API 调用、而且是拿占位字符串去问）
+#   没有 guard 的话，光是 import 就会发出一次真实 API 调用、而且是拿占位字符串去问）
 if __name__ == "__main__":
     response = client.messages.create(
         model="claude-sonnet-5",
@@ -256,7 +298,7 @@ if __name__ == "__main__":
     print(run_agent("摘要这篇论文：https://arxiv.org/abs/2210.03629"))
 ```
 
-**学到什么**：tool schema 怎么写、ReAct loop 怎么运作、`stop_reason` 怎么判定结束、tool_result 怎么回传给 LLM。
+**学到什么**：tool schema 怎么写、ReAct loop 怎么运作、`stop_reason` 怎么判定结束、tool_result 怎么传回给 LLM。
 
 **这是 C1 最大的跃进——你的程序从“调用 LLM”变成“LLM 调用你的程序”。**
 
@@ -265,7 +307,7 @@ if __name__ == "__main__":
 <a id="stage-4--用-framework--加-reflection"></a>
 ## C3 — 用 framework + 加 reflection
 
-> **装套件**：`pip install langgraph langchain langchain-anthropic langchain-core`
+> 用到的依赖包在 Stage 0 已经装好。
 
 用 LangGraph 重写，加一个“self-review”node：
 
@@ -394,9 +436,9 @@ if __name__ == "__main__":
 ---
 
 <a id="stage-5--包成-claude-code-project-skill"></a>
-## B4 — 包成 Claude Code Project Skill
+## B3 — 包成 Claude Code Project Skill
 
-> 这一步**不是** Python，是把前面 Stage 1–2 和 C1、C3 的逻辑，重新包成 Claude Code 自己会加载的 **project skill**。`description` 写得清楚的话，Claude 会在用户提到相关需求时自动触发。
+> 这一步**不是** Python，是把前面 Stage 1–2 和 C1、C3 的逻辑，重新包成 Claude Code 自己会加载的 **project skill**。`description` 写得清楚的话，Claude 会在用户提到相关需求时自动触发。没做过 Skill，可以先看路线 B 的 [B3](../tracks/cli/A2-cli-workflow.zh-Hans.md#cli-6)。
 
 在你 repo 内创建：
 
@@ -428,7 +470,7 @@ description: 摘要 arXiv 论文。当用户贴 arXiv URL、提到论文 ID（�
 - 问「这篇论文跟其他方法差在哪」
 
 ## How to do it
-1. 从 URL 抓 paper 内容（用 Claude Code 内建的 WebFetch tool；或在用户贴了 PDF 时用 Read tool）
+1. 从 URL 抓 paper 内容（用 Claude Code 内置的 WebFetch tool；或在用户贴了 PDF 时用 Read tool）
 2. 套用以下 prompt 结构：
    - 动机（≤60 字）
    - 方法（≤60 字）
@@ -606,7 +648,7 @@ def run_current_agent(
 
     try:
         arxiv_id = parse_arxiv_id(arxiv_url)
-    except ValueError:
+    except ValueError:  # 网址格式错误时，urlparse 也会抛出 ValueError
         return _needs_review(fallback_task_id, "source_not_allowed", max_graph_steps)
 
     safe_task_id = task_id or f"paper-{arxiv_id}"
@@ -732,7 +774,7 @@ tests:
         value: "Reasoning"
       - type: llm-rubric
         value: "回应包含 5 个英文关键词、每段不超过 60 字"
-  - description: "RAG paper"
+  - description: "BEIR paper"
     vars:
       paper_url: "https://arxiv.org/abs/2104.08663"
     assert:
@@ -761,7 +803,7 @@ tests:
 
 如果使用 Langfuse Python SDK v5，请先确认 `langchain-core` 是 1.0 或更高版本。用 `pip show langfuse langchain-core` 就能看到两个包的版本。
 
-> **装**：`pip install langfuse`
+> `langfuse` 在 Stage 0 已经装好。
 > **环境变量**（去 [cloud.langfuse.com](https://cloud.langfuse.com) 申请）：
 > ```bash
 > export LANGFUSE_PUBLIC_KEY="pk-lf-..."
@@ -850,7 +892,7 @@ Paper Summary Bot 读取公开论文时不必每一步都问人；但要“公�
 
 ### 7.4 Deploy（Docker + FastAPI）
 
-> **装**：`pip install fastapi uvicorn pydantic`
+> 用到的 Python 依赖包在 Stage 0 已经装好。
 
 ```python
 # main.py
@@ -960,7 +1002,6 @@ docker build -t paper-summary-bot .
 docker volume create paper-summary-memory
 docker volume create paper-summary-model-cache
 # smoke 使用匿名 Memory volume；--rm 会随容器一起删除，假论文不会进入正式服务。
-# model cache 可以复用。
 docker run --rm --read-only --tmpfs /tmp \
   --mount type=volume,dst=/data/paper_memory \
   --mount type=volume,src=paper-summary-model-cache,dst=/home/appuser/.cache/chroma \
@@ -976,7 +1017,7 @@ docker run --read-only --tmpfs /tmp -p 127.0.0.1:8000:8000 \
 # 然后依你的平台补 health check、secret manager、rate limit 与 rollback。
 ```
 
-`requirements.txt` 在这里只显示需要哪些套件；真正部署前要从通过测试的环境产生 lockfile，不要让 production 每次安装不确定的新版本。
+`requirements.txt` 在这里只显示需要哪些依赖包；真正部署前要从通过测试的环境产生 lockfile，不要让 production 每次安装不确定的新版本。
 
 **学到什么**：Eval 怎么当 regression、Observability 怎么协助 debug、敏感动作怎么停下与续跑，以及怎么把 Agent 从 script 变成受限服务。
 
@@ -1006,7 +1047,7 @@ Paper Summary Bot 目前只需要读取公开 arXiv 资料，所以最小路线�
 
 - [ ] 从零打造 ReAct agent（C1）
 - [ ] 用 framework 重写并加进阶 pattern（C3）
-- [ ] 把 agent 包成 Claude Code skill（B4）
+- [ ] 把 agent 包成 Claude Code skill（B3）
 - [ ] 加 RAG memory 让 agent 变成有状态（C2）
 - [ ] 用 20 题 Eval 检查 Outcome 与 Trajectory（C4）
 - [ ] 知道 CallbackHandler 会记录 model／tool 内容；私人资料要先遮罩或停用内容记录（C4）
@@ -1041,6 +1082,6 @@ Paper Summary Bot 目前只需要读取公开 arXiv 资料，所以最小路线�
 
 这个范例会随时间更新——SDK 接口变化、framework 演进、最佳实践改变。如果你发现某段代码跑不起来：
 
-1. 先在 issue 里回报具体错误信息 + 你的环境（Python 版本、套件版本）
+1. 先在 issue 里回报具体错误信息 + 你的环境（Python 版本、依赖包版本）
 2. PR 修正请说明“为什么这样改”
 3. 不要把这份文件改成只 demo 你最熟悉的 framework——这份是给**多元 framework 学习**用的

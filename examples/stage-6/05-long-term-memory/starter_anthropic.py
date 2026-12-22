@@ -1,4 +1,4 @@
-"""Stage 6 練習 5：Long-term memory — Path B（Anthropic）。
+"""C2 練習 5：Long-term memory — Path B（Anthropic）。
 
 把 generate 改成 Claude；memory store（vector DB）跨 backend 一致。
 

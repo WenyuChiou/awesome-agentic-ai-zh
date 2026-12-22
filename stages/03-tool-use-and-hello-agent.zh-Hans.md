@@ -4,7 +4,7 @@
 
 <a id="stage-3--工具使用与第一个-agent-loop-"></a>
 
-> [← Stage 3 工具与技能](tools-and-skills.zh-Hans.md) · **路线 C · 自己建一套流程** · [下一站：C2 记忆与 RAG](06-memory-rag.zh-Hans.md)
+> [← Stage 3 工具与技能](tools-and-skills.zh-Hans.md) · **路线 C · 自己建一套 Agentic Workflow** · [下一站：C2 查资料、记偏好](06-memory-rag.zh-Hans.md)
 
 “台北现在多少度？”如果模型没有最新的气温，要去哪里查？
 
@@ -61,9 +61,9 @@
 
 一次来回是 `model → tool call → execute → tool result → model`。
 
-![Tool Use 六步图：模型提出 Tool Call，程序验证并执行，再把 Tool Result 送回模型。](../resources/diagrams/tool-use-loop.zh-Hans.png)
+![查一次天气的六步。模型发现缺数据，填好请求。你的程序检查请求、执行 get_weather，把结果送回去。模型再写成回答。](../resources/diagrams/tool-use-loop.zh-Hans.png)
 
-看盾牌下的第 3、4 步。程序先检查工具名称和城市字段，再运行 `get_weather`。如果城市为空，第 3 步就会拦下请求。示例中的 26°C 是演示数据。
+上排的模型只提出请求，下排的程序才真的动手。程序先检查工具名称和城市（第 3 步），再执行 `get_weather`（第 4 步）。城市空白，第 3 步就会拦下。
 
 ## 先选对方法
 
@@ -102,7 +102,7 @@ DeepSeek 于 2026-11-13 公布托管工具。让模型决定何时搜索，用�
 
 ## 📚 必修阅读
 
-按顺序阅读：
+建议按顺序阅读：
 
 1. [Ollama Tool Calling](https://docs.ollama.com/capabilities/tool-calling) ⭐⭐⭐⭐⭐ — 先看模型怎么请程序用一次工具，再看它怎么根据结果决定要不要继续查。
 2. [Anthropic — How Tool Use Works](https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works) ⭐⭐⭐⭐⭐ — 找出模型在哪一步提出请求、程序在哪一步运行工具，以及工具结果（tool result）怎么返回给模型。
@@ -125,13 +125,13 @@ python -m pip install "openai>=3.5,<4"
 **云端比较**用 Anthropic。以下安装范围保留 SDK 1.x，方便照着本章的 Haiku 4.5 示例练习。
 
 ```powershell
-$env:ANTHROPIC_API_KEY="贴上你的密钥"
+$env:ANTHROPIC_API_KEY="粘贴你的密钥"
 python -m pip install "anthropic>=1.1,<2"
 ```
 
-macOS／Linux 的设置方式是 `export ANTHROPIC_API_KEY="贴上你的密钥"`。不要把密钥写进程序或 commit。
+macOS／Linux 的设置方式是 `export ANTHROPIC_API_KEY="粘贴你的密钥"`。不要把密钥写进程序或 commit。
 
-**时间**：先跑练习 1–3 约 2–3 小时；再做练习 4–6 约 3–5 小时，合计约 5–8 小时。练习 7 是选修。
+**时间**：先跑练习 1–3，约 2–3 小时。练习 4–7 选做，全做约再 3–5 小时。
 
 **费用计算方式**：
 
@@ -158,7 +158,7 @@ macOS／Linux 的设置方式是 `export ANTHROPIC_API_KEY="贴上你的密钥"`
 | **Chain-of-Thought（CoT）** | 早期 prompt 技巧常要求写出中间推理。现在不把完整私有思维链当成通用输出要求；需要检查时，看最终答案与简短、可验证的理由 | [Stage 02](02-prompt-engineering.zh-Hans.md) |
 | **ReAct** | 在循环中交替采取 action、读 observation，再决定下一步 | 本章练习 3 |
 | **Reflection** | 用一轮反馈改进下一次尝试的广义做法 | 本章下方路由 |
-| **Reflexion／Self-Refine** | 有明确 Actor／Critic 或自我回馈流程的研究 pattern | 本章概念；持久记忆版到 [C2](06-memory-rag.zh-Hans.md) |
+| **Reflexion／Self-Refine** | 有明确 Actor／Critic 或自我反馈流程的研究 pattern | 本章概念；持久记忆版到 [C2](06-memory-rag.zh-Hans.md) |
 | **Planning** | 先拆成多步，再依结果调整计划 | [进阶设计](07.5-advanced-agentic-concepts.zh-Hans.md) |
 
 </div>
@@ -273,7 +273,14 @@ python hello_tool.py
 <details markdown="1">
 <summary>Path B：Anthropic 完整来回（每次先预留 <code>$0.05</code>）</summary>
 
-> **云端范例兼容性**：现有 Anthropic 范例刻意保留 **Haiku 4.5 兼容性基准**，不代表最新或最低价模型。改用固定 ID `claude-haiku-5-5` 前，先按 [Haiku 5.5 迁移指南](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide) 调整程序，不能只换 model ID：处理默认 adaptive thinking（自适应思考）、按 `type == "text"` 提取文字、移除 `temperature`／`top_p`／`top_k`，并重新计算 tokens、输出上限与预算。工具循环须原样保留 thinking 区块并只追加历史；离线测试通过不代表已验证真实模型质量。
+> **想换成 Haiku 5.5？** 示例先用 **Haiku 4.5**，它是兼容性基准，不代表最新或最低价的型号。新型号的固定 ID 是 `claude-haiku-5-5`。不能只换 ID，先看 [Haiku 5.5 迁移指南](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide)，再改这几处。
+>
+> - 它默认会先思考（adaptive thinking，自适应思考）。只取 `type == "text"` 的内容当回答。
+> - 去掉 `temperature`、`top_p`、`top_k`。
+> - 重新计算词元（tokens）、输出上限和预算。
+> - 有工具的循环，要原样保留 thinking 区块，历史只往后加。
+>
+> 离线测试通过，不代表真的模型也答得好。
 
 ```python
 import json
@@ -287,15 +294,18 @@ tools = [{
     "description": "获取指定城市的示例天气数据",
     "input_schema": {
         "type": "object",
-        "properties": {"city": {"type": "string"}},
-        "required": ["city"],
+        "properties": {
+            "city": {"type": "string"},
+            "unit": {"type": "string", "enum": ["celsius"]},
+        },
+        "required": ["city", "unit"],
         "additionalProperties": False,
     },
 }]
 
 
-def get_weather(city: str) -> dict:
-    return {"city": city, "temperature": 26, "unit": "celsius"}
+def get_weather(city: str, unit: str) -> dict:
+    return {"city": city, "temperature": 26, "unit": unit}
 
 
 messages = [{"role": "user", "content": "台北现在几度？"}]
@@ -313,12 +323,13 @@ for block in first.content:
         if block.name != "get_weather":
             raise ValueError(f"不允许的工具：{block.name}")
         if (
-            set(block.input) != {"city"}
+            set(block.input) != {"city", "unit"}
             or not isinstance(block.input["city"], str)
             or not block.input["city"].strip()
+            or block.input["unit"] != "celsius"
         ):
-            raise ValueError("get_weather 需要一个字符串 city")
-        result = get_weather(block.input["city"])
+            raise ValueError("city 必须是非空字符串，unit 必须是 celsius")
+        result = get_weather(block.input["city"], block.input["unit"])
         tool_results.append({
             "type": "tool_result",
             "tool_use_id": block.id,
@@ -346,11 +357,13 @@ Anthropic client tool 的失败结果要使用对应的 `tool_use_id`，并加�
 
 “明天有行程吗？”用 `calendar_lookup`。“20 除以 5 呢？”用 `calculator`。查新闻则用 `web_search`。这题用模拟数据，不会读你的日历。
 
-**第一步**，在项目根目录运行测试，看看程序能否把三个问题交给合适的工具。
+在项目根目录运行测试，看看程序能否把三个问题交给合适的工具。
 
 ```powershell
 python examples/stage-3/02-multi-tool-selection/test.py
 ```
+
+看到 `all pass` 就过关。
 
 <details markdown="1">
 <summary>展开 Path A／Path B、观察重点与预算</summary>
@@ -371,11 +384,11 @@ Path A 的 API 费用是 `$0`；Path B 一轮先预留 `$0.05`。
 <details markdown="1">
 <summary>展开 strict mode、JSON mode 与常见限制</summary>
 
-- **JSON mode** 通常只保证可以解析成 JSON，不一定符合你的栏位规则。
+- **JSON mode** 通常只保证可以解析成 JSON，不一定符合你的字段规则。
 - **Structured Output** 会在供应商支持的限制内约束 schema 外形；仍可能遇到 refusal、截断或语义错误。
 - **OpenAI strict mode** 要求每个 object 设置 `additionalProperties: false`，并把 properties 全部列为 required；Chat Completions 默认仍不是 strict。
 - **Anthropic strict tool use** 也用 `strict: true`。在 Anthropic 工具定义中，参数格式写在 `input_schema`。运行前仍要检查权限。
-- **Ollama／其他 compatible endpoint** 的支持范围取决于模型与版本。用固定 eval 验证，不要从“compatible”推断完全相同。
+- **Ollama／其他 compatible endpoint** 的支持范围取决于模型与版本。用固定的 **eval**（同一组题目反复测）验证，不要从“compatible”推断完全相同。
 
 想用 Python model 管理 schema，可以看 [567-labs/instructor](https://github.com/567-labs/instructor)；想研究 constrained decoding，可以看 [dottxt-ai/outlines](https://github.com/dottxt-ai/outlines)。无论使用哪一个，程序都要处理解析和语义错误。
 
@@ -389,8 +402,10 @@ Path A 的 API 费用是 `$0`；Path B 一轮先预留 `$0.05`。
 python examples/stage-3/03-react-from-scratch/test.py
 ```
 
+看到 `all pass` 就过关。
+
 <details markdown="1">
-<summary>展开 13 行 loop、双路径与完成条件</summary>
+<summary>展开 loop 骨架（示意，不能直接运行）、双路径与完成条件</summary>
 
 ```python
 for step in range(MAX_STEPS):
@@ -415,11 +430,13 @@ raise RuntimeError(f"Agent 超过 {MAX_STEPS} 步，已停止")
 
 ### 练习 4：多步骤推理任务
 
-接着，请助手把刚才的人口比换成百分比。跑完测试，对照每一步的请求编号和结果。
+接着，请助手把刚才的人口比换成百分比。
 
 ```powershell
 python examples/stage-3/04-multi-step-reasoning/test.py
 ```
+
+看到 `all pass` 就过关。想看每一步，打开 `test.py`，找到请求编号 `t1` 到 `t4`。上一步的结果，会变成下一步要用的数字。
 
 <details markdown="1">
 <summary>展开任务、比较方法与预算</summary>
@@ -428,7 +445,7 @@ python examples/stage-3/04-multi-step-reasoning/test.py
 
 两种做法都在 [`04-multi-step-reasoning`](../examples/stage-3/04-multi-step-reasoning/README.zh-Hans.md)。用相同的提示词、工具、规格、`MAX_STEPS` 和测试题比较模型。每个模型至少重跑五次，记下成功率和出错的原因。
 
-Path A 的 API 费用是 `$0`；Path B 多轮请求先预留 `$0.10`。更大的模型可能更稳定，也可能只是更贵；用 eval 决定。
+Path A 的 API 费用是 `$0`；Path B 多轮请求先预留 `$0.10`。更大的模型可能更稳定，也可能只是更贵。用同一组题目测过再决定。
 
 </details>
 
@@ -440,6 +457,8 @@ Path A 的 API 费用是 `$0`；Path B 多轮请求先预留 `$0.10`。更大的
 python examples/stage-3/05-error-handling/test.py
 python examples/stage-3/05-error-handling/test_anthropic.py
 ```
+
+两个都看到 `all pass` 就过关。
 
 <details markdown="1">
 <summary>展开错误分类、bounded retry 与预算</summary>
@@ -471,12 +490,14 @@ python examples/stage-3/06-schema-design/test.py
 python examples/stage-3/06-schema-design/test_anthropic.py
 ```
 
+两个都看到 `all pass` 就过关。两份说明分别在 `starter_bad.py` 和 `starter_good.py`，可以打开对照。
+
 <details markdown="1">
-<summary>展开五条规则、eval 卡与预算</summary>
+<summary>展开五条规则、结果卡与预算</summary>
 
 1. 工具名称用清楚的动词加名词，例如 `get_weather`。
 2. Description 说明何时使用，也说明何时不要使用。
-3. 每个栏位都有清楚的名称、类型与示例。
+3. 每个字段都有清楚的名称、类型与示例。
 4. 能用 `enum`、范围和 `additionalProperties: false` 就明确限制。
 5. Schema 只负责接口；权限、业务规则和数据安全仍由程序验证。
 
@@ -488,7 +509,7 @@ python examples/stage-3/06-schema-design/test_anthropic.py
 固定题目：________________
 坏 schema｜成功 __ / 5｜主要错误：________________
 好 schema｜成功 __ / 5｜主要改善：________________
-结论｜哪个栏位帮助最大：________________
+结论｜哪个字段帮助最大：________________
 ```
 
 不要写“某模型几乎必错”。Path A 的 API 费用是 `$0`；Path B 五轮比较先预留 `$0.25`。
@@ -582,13 +603,35 @@ claude mcp add weather -- "第一行的路径" "第二行的路径"
 
 用别家助手，照 [B4 的设置表](05-claude-code-ecosystem.zh-Hans.md#connect-recipes)换掉前半段，名称改成 `weather`。
 
+表上写“新增”文件的助手（例如 VS Code），要把两行分开填。第一行放 `command`，第二行放 `args` 的方括号里。
+
+```json
+{
+  "mcpServers": {
+    "weather": {
+      "type": "stdio",
+      "command": "第一行的路径",
+      "args": ["第二行的路径"]
+    }
+  }
+}
+```
+
+Windows 的路径要写成 `C:\\Users\\...`，反斜杠打两次。
+
 </details>
 
 ## 🎒 推荐小项目：安全的天气小助手
 
 把 `get_weather`（查气温）和 `convert_temperature`（换算单位）放进允许清单。只给读取权限，检查参数，设好 `MAX_STEPS` 和超时限制。
 
-自己建三个文件。把助手写在 `agent.py`，把下面五题存进 `eval_cases.json`，再写 `test_agent.py` 逐题核对。先用模拟数据，通过后再换本地模型。
+自己建三个文件。
+
+- `agent.py`：复制 `examples/stage-3/03-react-from-scratch/starter.py` 来改。把两个工具换成上面这两个，要改工具函数、`TOOLS_SPEC`、`TOOL_IMPL` 和 `TOOL_FIELDS` 四处。
+- `eval_cases.json`：放一份固定考题（**eval**，同一组题目反复测）。每题写问题和预期结果，例如 `{"question": "台北几度？", "expect": "26"}`。
+- `test_agent.py`：一题一题核对。
+
+这份示例的每个工具只收一个文本参数，所以温度也传文本，例如 `"26"`。建议先用模拟数据，通过后再换本地模型。五题考题：
 
 1. 查台北的气温，模拟工具返回 26°C。助手答几度？
 2. 换成华氏，结果是 78.8°F 吗？
@@ -606,7 +649,7 @@ claude mcp add weather -- "第一行的路径" "第二行的路径"
 - **Self-Refine** 常用“生成 → 批评 → 重写”循环改善同一份输出。
 - 这些都是 ReAct 的 sibling patterns，不等于 Tool Use，也不一定需要持久记忆。
 
-本章只理解 single-session loop。需要跨 session 保存失败经验时，进 [C2 的 Reflection Memory](06-memory-rag.zh-Hans.md)；需要更完整的 planning、verification 与长时执行，进 [进阶设计](07.5-advanced-agentic-concepts.zh-Hans.md)。
+本章只理解 single-session loop。需要跨 session 保存失败经验时，看[怎么把失败经验留到下一次](../resources/agent-memory.zh-Hans.md)；需要更完整的 planning、verification 与长时执行，进 [进阶设计](07.5-advanced-agentic-concepts.zh-Hans.md)。
 
 </details>
 

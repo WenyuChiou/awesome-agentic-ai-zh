@@ -8,7 +8,7 @@ You’d like to make tomato and egg stir-fry tonight. Have the eggs at home expi
 
 Think of the assistant as someone who comes to your home to help cook. They know how to cook. They still need pots, the key to the cupboard and your family recipes, and they need to remember that you don’t eat spicy food. This chapter is about those things.
 
-**You’ll use these ideas on every track.**
+**All three tracks use these ideas.**
 
 [Try the first exercise](#tool-or-ask)
 
@@ -41,7 +41,7 @@ No need to memorize these. Start with the kitchen column, then come back when yo
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Remembering you</th><td><strong>Memory</strong></td><td>After a few visits, your helper knows you don’t eat spicy food.</td><td>Saves your habits and uses them again in your next chat.</td></tr>
-<tr><td><strong>Rules</strong></td><td>A house rule on the fridge: wash your hands before you cook.</td><td>Follows what you put in its custom instructions every time, so you don’t have to repeat it.</td></tr>
+<tr><td><strong>Rules</strong></td><td>A house rule on the fridge: wash your hands before you cook.</td><td>Follows the rules you write in its settings, under “Custom instructions” or “Personalization,” every time.</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Following steps</th><td><strong>Skill</strong></td><td>A recipe. Write it once and follow it next time.</td><td>Saves the steps of a “grocery check” and brings them out when needed.</td></tr>
@@ -58,13 +58,13 @@ No need to memorize these. Start with the kitchen column, then come back when yo
 </table>
 </div>
 
-**How do memory, rules and Skills differ?** Memory holds things about you, such as not eating spicy food. Rules are things to follow every time, such as giving amounts in grams. A Skill is how to do one job, such as what to check before buying groceries.
+**How do memory, rules and Skills differ?** Memory holds things about you. Rules are things to follow every time. A Skill is the steps for one job. The next table has an example of each.
 
-**How do connectors and MCP differ?** A connector is the service you see when you tap “Connect.” MCP is the plug standard behind it. If you only use ready-made assistants, it’s enough to choose connectors and manage permissions. You’d set up MCP yourself only to change code or build your own assistant.
+**How do connectors and MCP differ?** A connector is the service you see when you tap “Connect.” MCP is a plug standard that many connectors share. With a ready-made assistant, choosing connectors and managing permissions is enough. You’d set up MCP yourself only to change code or build your own assistant.
 
 ## 🗺️ Which One Do You Need?
 
-When something comes up, try reading this table from the top. If a simple way works, start with that.
+Read this table from the top. If a simple way works, start with that.
 
 <div class="reader-table-picker" align="center" markdown="1">
 
@@ -83,9 +83,11 @@ When something comes up, try reading this table from the top. If a simple way wo
 
 ## 📚 Required Reading
 
-1. [Claude Help Center — What are skills?](https://support.claude.com/en/articles/12512176-what-are-skills) Before Exercise 3, see what goes inside a Skill.
-2. [Claude Help Center — Chat search and memory](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context) Before Exercise 2, see how to view, change and delete memories.
-3. [Official introduction to MCP](https://modelcontextprotocol.io/docs/getting-started/intro) Understanding the “shared plug” comparison is enough. You can learn the setup later on Track B or C.
+The first two are about Claude. The exercises work without any of these, so read on only if you’re curious.
+
+1. [What are skills?](https://support.claude.com/en/articles/12512176) See what goes inside a Skill.
+2. [Chat search and memory](https://support.claude.com/en/articles/11817273) See how to view, change and delete memories.
+3. [Official introduction to MCP](https://modelcontextprotocol.io/docs/getting-started/intro) Understanding the “shared plug” comparison is enough.
 
 ## 🛠 Hands-on Exercises
 
@@ -145,16 +147,14 @@ At a noodle shop you visit often, the owner remembers that you don’t eat spicy
 ```text
 Please remember:
 I don’t eat spicy food.
-From now on, when you
-help me pick dishes,
-give a one-sentence
-reason for each one.
 ```
 
 **② Start a new chat and paste only the menu.** Don’t say again that you avoid spicy food.
 
 ```text
 Pick two dishes for me.
+Give a one-sentence
+reason for each.
 1. Mapo tofu (spicy)
 2. Tomato and egg
    stir-fry
@@ -167,9 +167,9 @@ Pick two dishes for me.
 
 It should pick the tomato and egg stir-fry and the stir-fried cabbage, with a one-sentence reason for each.
 
-**③ Ask it to forget.** Say “Forget that I don’t eat spicy food.” Then start another new chat and ask “Do you remember what I don’t eat?” If you can open the list of memories, take a look there too.
+**It picked something spicy?** The assistant probably has no memory feature, or it didn’t save the habit this time. Save the first message in your phone’s notes and paste it in with the menu each time.
 
-**No memory feature?** Save the first message in your phone’s notes and paste it in with the menu each time. It works the same way.
+**③ Ask it to forget.** Say “Forget that I don’t eat spicy food.” Then start another new chat and ask “Do you remember what I don’t eat?” If you can open the list of memories, take a look there too.
 
 **What is a good fit for memory?**
 
@@ -233,9 +233,9 @@ description: >-
 List only. Don’t order.
 ```
 
-Some assistants can save it for you in chat. Some need you to upload a file, and some don’t offer Skills yet. If yours doesn’t, try keeping the step card in your phone’s notes and pasting it in when you need it.
+`>-` just lets the description run over several lines. Some assistants can save a Skill for you in chat, and some need you to upload a file. If yours can’t yet, keep the card in your phone’s notes and paste it in when you need it.
 
-Does it still work for a different dish? What’s wrong, and how do you fix it? In [A3](../branches/for-everyday-users.en.md#make-a-skill) on Track A, you’ll make a card of your own and test it a few more times.
+Want another try? Paste it again with a different dish and check the list. In [A3](../branches/for-everyday-users.en.md#make-a-skill) on Track A, you’ll make a card of your own and test it a few more times.
 
 **Before you use a Skill someone shared, open it and read it.** It’s like a recipe from a stranger. Whatever it says, the assistant may do.
 
@@ -245,8 +245,8 @@ Does it still work for a different dish? What’s wrong, and how do you fix it? 
 <table align="center">
 <thead><tr><th scope="col">Category</th><th scope="col">Project / document</th><th scope="col">Rating</th><th scope="col">Use</th><th scope="col">Limits</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">Skills</th><td><div data-field="entry"><strong><a href="https://agentskills.io/">Agent Skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">See what goes in <code>SKILL.md</code> and how different assistants can use the same card</div></td><td><div data-field="limits">The format is the same, but each assistant keeps the files in a different place</div></td></tr>
-<tr><td><div data-field="entry"><strong><a href="https://github.com/anthropics/skills">Anthropic Skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Open ready-made Skills and see how others write their steps</div></td><td><div data-field="limits">Each Skill has its own license. Read the notes in its folder before you use it</div></td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">Skills</th><td><div data-field="entry"><strong><a href="https://agentskills.io/">Agent Skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">See what goes in <code>SKILL.md</code> and how different assistants can use the same card</div></td><td><div data-field="limits">The format is the same, but each assistant keeps the files in a different place</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://github.com/anthropics/skills">Anthropic Skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">Open ready-made Skills and see how others write their steps</div></td><td><div data-field="limits">Each Skill has its own license. Read the notes in its folder before you use it</div></td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" width="80">Connections</th><td><div data-field="entry"><strong><a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities">Claude connectors guide</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">See what a connector can read, what it can change and how to disconnect it</div></td><td><div data-field="limits">Covers Claude only. Buttons and permission names differ in other assistants</div></td></tr>
@@ -267,10 +267,10 @@ Does it still work for a different dish? What’s wrong, and how do you fix it? 
 <a id="next-steps"></a>
 ## Which Track Is Next?
 
-The ideas are the same. Only the place where you work is different. Each track ends with a complete workflow.
+The ideas are the same. Only the place where you work is different.
 
-- **[A · Let an assistant handle small tasks](../branches/for-everyday-users.en.md)** Choose connectors, manage permissions and save the things you often do as Skills. At the end, you’ll plan a dinner with friends from start to finish.
-- **[B · Ask an assistant to change files and write code](../tracks/cli/A1-cli-intro.en.md)** Set up MCP for a coding agent and write a `SKILL.md` to share with coworkers. At the end, you’ll change a file, check it and hand it to a coworker for review.
-- **[C · Write your own workflow](03-tool-use-and-hello-agent.en.md)** Build tools in code, then connect MCP. At the end, you decide when each step runs and when it stops.
+- **[Track A · Use an AI agent directly](../branches/for-everyday-users.en.md)** A phone is enough. About 2 weeks. Choose connectors, manage permissions and save what you often do as Skills. At the end, you’ll plan a dinner with friends from start to finish.
+- **[Track B · Develop with a coding agent](../tracks/cli/A1-cli-intro.en.md)** You need a computer, but you don’t have to know how to code. About 8–10 weeks. Have an assistant change files, run tests and connect tools. At the end, you’ll take one request all the way to a merge.
+- **[Track C · Build your own agentic workflow](03-tool-use-and-hello-agent.en.md)** You need a computer, and you’ll write Python. About 16–22 weeks. You decide when each step runs and when it stops. New to code? Start with [the setup page for beginners](../resources/first-python.en.md#developer-tools).
 
-Not sure yet? Try A first. There’s nothing to install, and afterward you’ll have a clearer idea of what you want.
+The weeks assume 5–8 hours a week and include the four shared chapters. Not sure yet? Try A first. There’s nothing to install.

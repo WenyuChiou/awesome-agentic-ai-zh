@@ -22,9 +22,9 @@ DIAGRAMS = {
     "zh-Hans": ROOT / "resources/diagrams/rag-memory-map.zh-Hans.png",
 }
 DIAGRAM_ALT_TEXT = {
-    "zh-TW": "先把文件切段、建立索引。RAG 找出證據並附上來源，Memory 只保留下次會用到的資訊。",
-    "en": "Index the document chunks. RAG retrieves evidence and cites the source. Memory saves only what the next conversation needs.",
-    "zh-Hans": "先把文档切分成段、建立索引。RAG 找出证据并附上来源，Memory 只保留下次会用到的信息。",
+    "zh-TW": "分成三塊。知識庫先把公告讀進來、切小段再存好。RAG 遇到問題就找段落、排順序、附上出處。Memory 經你同意才記下偏好，下次用得上。",
+    "en": "The knowledge base loads, splits, embeds and stores the notice. RAG retrieves and reranks parts, then cites the source. Memory saves a habit only after you agree.",
+    "zh-Hans": "分成三块。知识库先把公告读进来、切小段再存好。RAG 遇到问题就找段落、排顺序、附上出处。Memory 经你同意才记下偏好，下次用得上。",
 }
 
 # Old heading slugs are public deep links. The beginner rewrite gives those
@@ -238,9 +238,9 @@ CORE_LABELS = {
 }
 
 EXERCISE_5_PROOF_BOUNDARIES = {
-    "zh-TW": ("同一次執行中搜尋、讀回", "要檢查關掉程式再開時能否讀回"),
+    "zh-TW": ("在同一次執行中讀回來", "想試試重開程式後還在不在"),
     "en": ("read it back in the same run", "read it back after restarting"),
-    "zh-Hans": ("同一次运行中搜索、读回", "要检查关闭程序再打开时能否读回"),
+    "zh-Hans": ("在同一次运行中读回来", "想试试重开程序后还在不在"),
 }
 
 

@@ -7,8 +7,8 @@
 
 ## Current automated inventory
 
-On 2026-12-22, the repository contained 86 tracked `scripts/test_*.py` modules and
-`python -m pytest scripts --collect-only -q` collected 2,304 tests. This is a dated
+On 2026-12-22, the repository contained 87 tracked `scripts/test_*.py` modules and
+`python -m pytest scripts --collect-only -q` collected 2,497 tests. This is a dated
 inventory, not a permanent badge. The required PR gate and a fresh collection run are
 the source of truth after any later change; historical exercise counts below must not
 be quoted as the current whole-repository total.
@@ -164,7 +164,7 @@ Recognized late in the session: every `starter.py` is a **complete solution**, n
 
 v1 fix (doc-only, no code rename):
 
-- `docs/HOW_TO_USE.md` — full active-vs-passive learning method (~200 lines, zh-TW)
+- `docs/HOW_TO_USE.md` — run it, change one thing, test again (about 110 lines; `.en.md` and `.zh-Hans.md` mirrors added 2026-12-22)
 - 22 exercise READMEs — 🎓 callout once taught a rename-and-rewrite shortcut and linked to HOW_TO_USE; the 2026-08-30 reader-UX layer replaced that shortcut with run → change one thing → retest
 - Main README × 3 langs — surface the meta-instruction at the top-level
 
@@ -208,6 +208,7 @@ and read-only.
 | B3 | `tracks/cli/A2-cli-workflow.md` | Save a rules file, turn a check into a Skill, try the same steps with another agent |
 | B4 | `stages/05-claude-code-ecosystem.md` | Connect a read-only recipe folder, ask five questions before connecting, choose the right extension |
 | Shared by B and C | `stages/harness-and-loop.md` | Set boundaries, adjust the harness, run a loop that stops after three tries |
+| Shared by B and C | `stages/review-and-trim.md` | Ask a second assistant to find a planted mistake; keep, shorten or delete nine old rules |
 | B5 | `tracks/cli/A3-cli-production.md` | Put the project on GitHub, run tests on every change, plan, hand over, review the PR, decide on the merge, keep a receipt |
 
 All five use the small shopping-list project in `examples/shopping-list/`, which readers download as a ZIP.
@@ -244,7 +245,7 @@ optional and follows a Git check that works with any agent.
 | Optional Hook (shared page) | A Claude Code logger, run offline against a synthetic event, that records only time and tool name |
 | Loop limit (shared page) | The loop stops after three tries and hands back to the reader |
 
-`scripts/test_stage05_content.py` runs the Hook example from the shared page against a synthetic event, locks the three locale code blocks together, and compiles the current Python Agent SDK `AssistantMessage.content`／`TextBlock` example. It also requires the full reading and project sections to remain outside `<details>`, locks the three distinct `1672×941` 5.1–5.7 relationship diagrams, their visible position before 5.1, locale-correct references, and a linked first mention of the official `modelcontextprotocol/servers` repository. The diagrams keep context, action, event checks, context isolation, file-tree isolation, and packaging as separate roles; they do not turn Worktree into a complete sandbox, Plugin into a runtime step, or Plugin packaging into a connection with Worktree. These checks do not call a live model or claim live output quality.
+`scripts/test_stage05_content.py` runs the Hook example from the shared page against a synthetic event, locks the three locale code blocks together, and compiles the current Python Agent SDK `AssistantMessage.content`／`TextBlock` example. It also requires the full reading and project sections to remain outside `<details>`, locks the three distinct `1672×941` `coding-agent-parts` diagrams, their visible position before 5.1, locale-correct references, and a linked first mention of the official `modelcontextprotocol/servers` repository. The diagrams show when each part helps: before work, while working, to split work, to share it. They do not turn Worktree into a complete sandbox, Plugin into a runtime step, or Plugin packaging into a connection with Worktree. These checks do not call a live model or claim live output quality. `scripts/test_lesson_diagrams.py` checks every picture made by `scripts/build-lesson-diagrams.cjs`: the same layout data in three languages, the right size, and a page that uses it.
 
 The 05B layer validates the `tool-calling-tutor` frontmatter, installed and repository-relative links, translations, eval contract, model／SDK wording, and offline behavior. It stays separate from 05A so the reader rewrite and executable-example migration can be reviewed and rolled back independently.
 
@@ -278,7 +279,7 @@ All 11 directly executable offline entrypoints pass in a clean `python:3.11-slim
 
 Stage 7.5 now assumes the Stage 7 foundations instead of teaching them again. Its visible path keeps a Stage 7 return, four bold advanced concepts in one `2／2` grouped core-term table, four short boundary explanations, a five-pattern evidence selector, a directly copyable minimum decision record, a visible Model–Harness Fit keep／simplify／remove decision, five priority readings, the complete 24-entry rated resource table, and a short completion check. Four closed disclosures hold the Bitter Lesson／human division, Dynamic Workflows details, failure cases, and benchmark discipline.
 
-`scripts/test_stage075_content.py` locks the three locales to four featured concepts in one visible core-term table with two true `rowspan="2"` groups, the same localized headers and legacy heading anchors, and five optional patterns in the same order. It requires the first decision map to appear only after all nine terms are explained, preserves the visible evidence-based Model–Harness Fit table, 24 visible resource URL/rating pairs, five resource rowgroups (`5／5／5／5／4`), one matching freshness marker, four closed disclosures, and the legacy Dynamic Workflows anchors. A nesting-depth regression requires the resource heading, table, every URL, and document end to remain outside `<details>`. It also rejects the old Replit/Voyager years, fixed context/code-size/throughput claims, empty-quote artifacts, untranslated English fragments, and current-status drift for AutoGen, Microsoft Agent Framework, Sandbox Agents, and Dynamic Workflows.
+`scripts/test_stage075_content.py` locks the three locales to four featured concepts in one visible core-term table with two true `rowspan="2"` groups, the same localized headers and legacy heading anchors, and five optional patterns in the same order. It requires the first decision map to appear only after all nine terms are explained, preserves the visible evidence-based Model–Harness Fit table, 25 visible resource URL/rating pairs, five resource rowgroups (`6／5／5／5／4`), one matching freshness marker, four closed disclosures, and the legacy Dynamic Workflows anchors. A nesting-depth regression requires the resource heading, table, every URL, and document end to remain outside `<details>`. It also rejects the old Replit/Voyager years, fixed context/code-size/throughput claims, empty-quote artifacts, untranslated English fragments, and current-status drift for AutoGen, Microsoft Agent Framework, Sandbox Agents, and Dynamic Workflows.
 
 Six distinct locale PNGs cover the four parallel advanced choices and the keep／simplify／remove Model–Harness Fit decision. The test requires six distinct hashes, `1672×941` dimensions, and exact locale references; `scripts/check-image-locale.py` provides the whole-repository mirror check. `scripts/check-reader-ux.py` ratchets the progressive mainline, keeps all four concepts defined before the decision record, and counts the visible resource table instead of hiding it from the reading budget. Stage 7.5 is a reading-map, so there is deliberately no runnable example-hardening layer.
 
@@ -328,7 +329,7 @@ The current structural contract is:
 | Path | Core terms | Closed disclosures | Rated resources | Accessible rowgroups |
 |---|---:|---:|---:|---|
 | Researcher | 8 | 4 | 15 | `3／4／5／2／1` |
-| Developer | 8 | 3 | 14 | `4／6／2／2` |
+| Developer | 8 | 3 | 14 | `5／6／2／1` |
 | Teacher | 8 | 5 | 12 | `3／3／3／3` |
 | Knowledge worker | 9 | 3 | 15 | `4／4／2／3／2` |
 | Everyday user (Track A) | 4 | 6 | 17 | `4／8／4／1` |
@@ -339,8 +340,8 @@ URL, and rating; the five rowgroup shapes and disclosure counts in the table abo
 markers; copy-block steps; and semantic legacy-anchor landings. A mutation
 test proves that a row cannot borrow a surface or safety fact from the row above it. It also
 rejects volatile GitHub stars, maintainer self-promotion, fixed line-count safety rules, current use
-of archived `open_deep_research` or Roo Code, and the old NotebookLM name without Gemini Notebook.
-Developer checks keep core identity separate from multi-valued surface: Cursor, Cline, and Continue
+of archived `open_deep_research`, any mention of Roo Code on the developer page, and the old NotebookLM name without Gemini Notebook.
+Developer checks keep core identity separate from multi-valued surface: Grok Build, Cline, and Continue
 remain coding-agent products even when they expose IDE, CLI, cloud, SDK, or CI surfaces; OpenRouter
 remains a router and Ollama remains a local model runtime.
 
@@ -394,7 +395,7 @@ service links.
 ### Setup guide — choose one door and finish one result
 
 `resources/setup-guide*` keeps the five parallel entry choices, seven bold core terms, five rated
-required starting points, A–E headings, first actions, safety rules, completion check, and locale-correct
+required starting points, Steps 1–3 and two optional headings, first actions, safety rules, completion check, and locale-correct
 next routes visible. Seven closed disclosures hold time and prerequisites, the full product catalog,
 Provider alternatives, platform-specific installation fallbacks, troubleshooting, `CLAUDE.md`, and the
 complete Skill example. The three HTML tables use accessible rowgroups `4／4／5／7`, `2／1／1／1`, and

@@ -1,4 +1,4 @@
-"""Stage 3 Exercise 1: one Anthropic tool call and one tool result.
+"""C1 Exercise 1: one Anthropic tool call and one tool result.
 
 PowerShell:
     python -m pip install -r requirements.txt
@@ -103,4 +103,4 @@ if __name__ == "__main__":
     assert result["tool"] == "get_weather"
     assert result["tool_result"]["ok"] is True
     assert result["result_block"]["tool_use_id"]
-    print("Stage 3 Exercise 1 Anthropic check passed")
+    print("C1 Exercise 1 Anthropic check passed")

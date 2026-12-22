@@ -6,11 +6,11 @@
 
 <a id="路线-b同事敢用你做的比价工具吗"></a>
 
-在 GitHub 打开这份教材的项目首页，选你正在读的分支，再按 **Code → Download ZIP**。解压缩后找到 `examples/capstone/quotation-review`。保留并排的 `materials` 和 `builder` 两个文件夹。路线 A、B 的练习包只有资料。
+在 GitHub 打开这份教材的项目主页，选择正在阅读的分支，再点 **Code → Download ZIP**。解压后找到 `examples/capstone/quotation-review`。`materials` 和 `builder` 两个文件夹要放在同一级。路线 A、B 的练习包只有数据。
 
 三个语言版本的程序都读 `materials/zh-TW` 里的模拟邮件和丙家商品页。Q17 原始条件由人工录入。读不到商品页就标记 `unavailable`。写入示范只改甲家四格，历史、周报、乙家的写入与异常恢复记录留给你完成。程序没有邮箱、定时运行、发信或下单功能。
 
-在`builder` 文件夹打开终端，用 Python 3.11 以上版本运行第一批。预览和评分只用标准库，无需账号，离线即可运行。
+在 `builder` 文件夹打开终端，用 Python 3.11 以上版本运行第一批。预览和评分只用标准库，无需账号，离线即可运行。
 
 ```powershell
 python starter.py
@@ -66,7 +66,7 @@ python3 starter.py approve
 
 </details>
 
-这个练习同时只让一个人操作。`stage` 会把甲家的版本、单价、来源和核对时间列在 `.cache/review.json`。
+这个练习同时只让一个人操作。`stage` 会把甲家的版本、单价、来源和核对时间列在 `.cache/review.json`。清单里的 `E8 版本` 是表格的一格，`E08` 才是邮件编号。
 
 1. 先按 Enter 拒绝。检查原表有没有变。
 2. **试一次中断。** 把 `.cache/review.json` 改名为 `paused.json`，再运行 `python starter.py approve`。找不到原清单时，程序应该停下来，不能写表。记下错误信息。

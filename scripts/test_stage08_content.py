@@ -49,8 +49,8 @@ CORE_LABELS = {
         "Computer Use（電腦操作）",
         "Sandbox（沙箱）",
         "Accessibility Tree（無障礙樹）",
-        "Harness（執行框架）",
-        "Approval Gate（批准閘門）",
+        "Harness（執行架構）",
+        "Approval Gate（人工核准關卡）",
         "Prompt Injection（提示注入）",
     ),
     "en": (
@@ -69,8 +69,8 @@ CORE_LABELS = {
         "Computer Use（电脑操作）",
         "Sandbox（沙箱）",
         "Accessibility Tree（无障碍树）",
-        "Harness（执行框架）",
-        "Approval Gate（批准闸门）",
+        "Harness（执行架构）",
+        "Approval Gate（人工批准关卡）",
         "Prompt Injection（提示注入）",
     ),
 }
@@ -88,7 +88,7 @@ RESOURCE_PAIRS = (
     ("https://developers.openai.com/api/docs/guides/tools-computer-use", "⭐⭐⭐⭐⭐"),
     ("https://openai.github.io/openai-agents-python/sandbox/guide/", "⭐⭐⭐⭐"),
     ("https://support.google.com/chrome/answer/16283624?hl=en", "⭐⭐⭐"),
-    ("https://github.com/anthropics/claude-quickstarts", "⭐⭐⭐⭐⭐"),
+    ("https://github.com/anthropics/claude-quickstarts", "⭐⭐⭐⭐"),
     ("https://github.com/browser-use/browser-use", "⭐⭐⭐⭐⭐"),
     ("https://github.com/microsoft/playwright-mcp", "⭐⭐⭐⭐⭐"),
     ("https://github.com/cortex-docs/cortex", "⭐⭐⭐"),
@@ -661,7 +661,7 @@ def test_stage08_starts_in_chat_and_separates_a_live_run_from_a_policy_check(loc
     time, missing, skipped, unknown = {
         "zh-TW": ("星期六下午兩點", "時間另行通知", "尚未實測", "未確認"),
         "zh-Hans": ("星期六下午两点", "时间另行通知", "尚未实测", "未确认"),
-        "en": ("Saturday at 2 pm", "Time to be announced", "Not tested", "Unverified"),
+        "en": ("Saturday at 2 pm", "Time to be announced", "Not tested", "Unconfirmed"),
     }[locale]
     assert time in prompts[0] and missing in opening
     assert re.findall(r"https?://\S+", prompts[1]) == ["https://example.com/"]

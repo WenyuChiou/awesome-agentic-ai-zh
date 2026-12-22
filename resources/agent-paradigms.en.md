@@ -45,7 +45,7 @@ Moving from a terminal to an editor changes the **interface (Surface)**. Switchi
 
 Read the examples along the bottom. OpenCode or Pi can edit files. You can route requests through OpenRouter or run a model locally with Ollama. Check which model your assistant actually calls.
 
-![Read left to right to identify the job, the interface and where the program and model run.](diagrams/agent-tool-axes.en.png)
+![Ask three things about a new tool. What does it do, where do you use it, and where does it run? Below, OpenCode and Pi edit files, OpenRouter routes requests and Ollama runs models locally.](diagrams/agent-tool-axes.en.png)
 
 ## 🧭 Where common tools fit
 
@@ -58,7 +58,7 @@ Read the examples along the bottom. OpenCode or Pi can edit files. You can route
 | [OpenRouter](https://openrouter.ai/docs/faq) | Router | API | Managed cloud service | It does not read files or run commands |
 | [Ollama](https://ollama.com/) | Local Runtime | CLI, API | Your computer, your server or [Ollama Cloud](https://docs.ollama.com/cloud) | Cloud models process requests remotely. Check the model and connection settings before using private data. |
 | [Aider](https://aider.chat/docs/) | Coding Agent/pair programmer | Terminal | Local | Read its Git auto-commit and `--no-verify` behavior first |
-| [goose](https://block.github.io/goose/) | Coding/general Agent | CLI, desktop, API | Local | Review extension permissions separately |
+| [goose](https://goose-docs.ai/) | Coding/general Agent | CLI, desktop, API | Local | Review extension permissions separately |
 | [Hermes Agent](https://github.com/NousResearch/hermes-agent) | Agent runtime + Chat Gateway | CLI, messaging | Local or your own host | A chat entry point does not guarantee 24/7 service, safety, or zero maintenance |
 | [OpenClaw](https://github.com/openclaw/openclaw) | Self-hostable Agent/assistant platform | Web, chat, or CLI, depending on deployment | Local, cloud, or edge | Edge deployment does not remove network, tool, or data-exfiltration risks |
 

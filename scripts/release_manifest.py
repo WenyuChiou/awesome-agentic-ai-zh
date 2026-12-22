@@ -34,6 +34,7 @@ REQUIRED_PAGE_IDS = {
     "stage-07-5",
     "stage-tools-and-skills",
     "harness-and-loop",
+    "review-and-trim",
     "cli-a1",
     "cli-code-and-test",
     "cli-a2",

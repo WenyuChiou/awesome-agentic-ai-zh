@@ -108,7 +108,7 @@ Before an Agent searches your notes or knowledge base, check which pages it can 
 **Audience**: heavy Obsidian users wanting Claude Code to organize daily notes, auto-link, search across files.
 **Notes**: requires the [Local REST API](https://github.com/coddingtonbear/obsidian-local-rest-api) plugin in Obsidian.
 
-### [PleasePrompto/notebooklm-skill](https://github.com/PleasePrompto/notebooklm-skill) ⭐⭐⭐⭐
+### [PleasePrompto/notebooklm-skill](https://github.com/PleasePrompto/notebooklm-skill) ⭐⭐⭐
 
 **Status (2026-09-10 UTC)**: archived; the author no longer provides updates or support. Kept as a historical learning example, not a starting point for new workflows.
 
@@ -117,7 +117,7 @@ Before an Agent searches your notes or knowledge base, check which pages it can 
 | Field | Value |
 |:---|:---|
 | License | MIT |
-| Rating | ⭐⭐⭐⭐ |
+| Rating | ⭐⭐⭐ |
 
 </div>
 
@@ -253,7 +253,7 @@ Before an Agent creates or edits documents, back up the originals and check the 
 
 </div>
 
-**What it does**: a React slide framework built for coding agents — describe a deck in natural language and let Claude Code / Codex / Cursor write the React; ships two Claude Code Skills (`/create-slide`, `/slide-authoring`).
+**What it does**: a React slide framework built for coding agents — describe a deck in natural language and let Claude Code / Codex / Grok Build (formerly Cursor) write the React; ships two Claude Code Skills (`/create-slide`, `/slide-authoring`).
 **Audience**: people who want agents to produce decks as code (git-versionable) — a different route from PowerPoint-MCP's .pptx output.
 **Notes**: TypeScript / React / Vite; scaffold with `npx @open-slide/cli init`. It's an agent-native tool (agents author with it), not an agent-building / orchestration framework like the ones in C3.
 
@@ -508,7 +508,7 @@ Collaboration tools may create issues, update PRs, or send messages; keep human 
 
 </div>
 
-**What it does**: AI coding skill that turns codebases / SQL schemas / R scripts / shell scripts / docs / papers / images / videos into a queryable knowledge graph. Works across Claude Code, Codex, OpenCode, Cursor, Gemini CLI.
+**What it does**: AI coding skill that turns codebases / SQL schemas / R scripts / shell scripts / docs / papers / images / videos into a queryable knowledge graph. Works across Claude Code, Codex, OpenCode, Grok Build, Gemini CLI.
 **Audience**: engineers / researchers analyzing large codebases, tracking cross-file references, or asking questions across "app code + DB schema + infra" together.
 **Notes**: cross-cutting tool — fits both dev collaboration (understanding existing codebases) and research workflow (turning any artifact into a graph). When stuck on a big codebase, use graphify to extract structure, then feed it back to Claude for reasoning.
 
@@ -780,7 +780,7 @@ Design tools may change real assets; copy a test file first, then let the Agent 
 
 </div>
 
-**What it does**: feed Figma layout info to coding agents — read design files, expose component structure, let Cursor / Claude Code generate matching React components.
+**What it does**: feed Figma layout info to coding agents — read design files, expose component structure, let Grok Build (formerly Cursor) / Claude Code generate matching React components.
 **Audience**: front-end devs going from Figma designs to component code.
 **Notes**: requires a Figma access token. Start with a test file and least privilege while checking whether it fits your design-to-code workflow.
 
@@ -1369,20 +1369,18 @@ Delegation tools need clear files, budgets, acceptance checks, and stop conditio
 <!-- not-an-entry -->
 ### How delegation skills compose
 
-The skills below can work together, but each one needs a clear task boundary and acceptance check:
-
-![Claude + 3 delegate skills — division of labor](../resources/diagrams/multi-llm-delegation-composition.en.png)
+The skills below can work together, but each one needs a clear task boundary and acceptance check. One plans and writes the brief, one follows it, and one checks the result against the checklist. If an item fails, it goes back. To practice the checking step, [ask a second agent to find the mistake](../stages/review-and-trim.en.md#review).
 
 Do not turn model names into permanent job titles. First check the current models, tools, and costs; then assign **design / review, implementation, and long-form synthesis** to the suitable executors. Use the same acceptance criteria for the final result.
 
-### [WenyuChiou/codex-delegate](https://github.com/WenyuChiou/codex-delegate) ⭐⭐⭐⭐⭐
+### [WenyuChiou/codex-delegate](https://github.com/WenyuChiou/codex-delegate) ⭐⭐⭐⭐
 
 <div align="center" markdown="1">
 
 | Field | Value |
 |:---|:---|
 | License | MIT |
-| Rating | ⭐⭐⭐⭐⭐ |
+| Rating | ⭐⭐⭐⭐ |
 
 </div>
 

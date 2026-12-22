@@ -1,4 +1,4 @@
-"""Stage 6 練習 3：Chunking — Path B concept demo（同 starter）。
+"""C2 練習 3：Chunking — Path B concept demo（同 starter）。
 
 Chunking 是純資料前處理、不依賴 LLM。Path A == Path B。
 要把 retrieval 結果丟給 Claude 生答案、見 練習 4 完整 RAG。

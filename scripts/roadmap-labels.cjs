@@ -23,36 +23,6 @@ const circleColors = {
   hub: { line: "#5820bd", paper: "#f9f8ff", title: "#4216a8", ink: "#33137f" },
 };
 
-const roles = {
-  "zh-TW": [
-    "角色選讀", "你想先試哪件事？", "挑一個練習就好，不用等到最後一章。",
-    "AI 做完後，記得自己檢查一次。",
-    ["研究人員", "讀一篇論文，<br>核對 AI 的回答"],
-    ["開發者", "改一句專案說明，<br>比對前後差異"],
-    ["教師", "設計 15 分鐘的<br>影子實驗"],
-    ["知識工作者", "把會議紀錄<br>整理成待辦清單"],
-    ["日常使用者", "把一則訊息<br>寫成提醒草稿"],
-  ],
-  "zh-Hans": [
-    "角色选读", "你想先试哪件事？", "挑一个练习就好，不用等到最后一章。",
-    "AI 做完后，记得自己检查一次。",
-    ["研究人员", "读一篇论文，<br>核对 AI 的回答"],
-    ["开发者", "改一句项目说明，<br>对比修改前后"],
-    ["教师", "设计 15 分钟的<br>影子实验"],
-    ["知识工作者", "把会议记录<br>整理成待办清单"],
-    ["日常用户", "把一条消息<br>写成提醒草稿"],
-  ],
-  en: [
-    "Choose a role", "What would you like to try first?", "Pick one exercise. No need to wait for the last chapter.",
-    "Check the AI’s work before you use it.",
-    ["Researchers", "Check AI answers against a paper."],
-    ["Developers", "Edit a line in the README and check what changed."],
-    ["Teachers", "Plan a 15-minute shadow experiment."],
-    ["Knowledge Workers", "Turn meeting notes into a to-do list."],
-    ["Everyday Users", "Turn a message into a draft reminder."],
-  ],
-};
-
 function box([x, y, w, h, fill], style, content) {
   return '<div style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px;background:'+fill+';'+style+'">'+content+'</div>';
 }
@@ -65,7 +35,7 @@ function bannerText(lang, { art, size: [width, height], nodes, paths, cards, cle
   const b = banner[lang];
   const en = lang === "en";
   const out = [];
-  const esc = value => value.replace(/&/g, "&amp;");
+  const esc = value => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const text = (x, y, value, size, fill, weight = 700, anchor = "middle", own = "") => out.push(
     `<text data-own="${own}" x="${x}" y="${y}" font-size="${size}" fill="${fill}" font-weight="${weight}" text-anchor="${anchor}">${esc(value)}</text>`);
   const symbol = (d, cx, cy, scale, color, width) => out.push(
@@ -163,43 +133,16 @@ function overlaps() {
   return found;
 }
 
-function roleText(lang) {
-  const [subtitle, question, hint, footer, ...tasks] = roles[lang];
-  const en = lang === 'en';
-  // Fit the original five columns below the icons on the shared 1600 × 900 canvas.
-  const boxes = [
-    [51,271,"#064397","#f0f5ff"], [364,271,"#006338","#effbf2"],
-    [677,244,"#a30649","#fdf3f9"], [965,271,"#5f1c8d","#f9f2fe"],
-    [1279,261,"#804500","#fffbe8"],
-  ];
-  return box([496,11,608,63,"white"], "font-size:28px", "awesome-agentic-ai-zh — "+subtitle) +
-    box([366,111,869,134,"white"], 'gap:11px;font-size:'+(en ? 46 : 56)+'px',
-      question+'<span style="font-weight:500;color:#344a67;line-height:1.5;font-size:26px">'+hint+'</span>') +
-    box([76,837,816,51,"white"], "align-items:start;padding-left:10px;font-size:23px;font-weight:500", footer) +
-    boxes.map(([x,w,color,paper],i) => {
-      const [role,task] = tasks[i];
-      return box([x,548,w,236,paper], "border-radius:0 0 17px 17px",
-        '<span style="height:91px;color:'+color+';font-size:'+(en ? 29 : 33)+'px">'+role+'</span>'+
-        '<span style="width:92%;height:142px;border-top:1px solid #9caaba;font-weight:500;line-height:1.38;font-size:'+
-        (en ? 23 : 26)+'px">'+task+'</span>');
-    }).join("");
-}
-
-async function render(kind, lang) {
+async function render(lang) {
   const browser = await chromium.launch();
   try {
-    const hero = kind === "banner";
-    const input = readFileSync(0);
-    // The banner also receives the drawing plan. The role map receives only its picture.
-    const { art, geometry } = hero ? JSON.parse(input) : { art: input.toString("base64") };
-    const [width, height] = hero ? geometry.size : [1600, 900];
+    const { art, geometry } = JSON.parse(readFileSync(0));
+    const [width, height] = geometry.size;
     const page = await browser.newPage({viewport: {width, height}});
     const family = lang === "zh-Hans" ? "Noto Sans CJK SC" : "Noto Sans CJK TC";
-    const font = hero ? '"'+family+'"' : '"Segoe UI","Microsoft JhengHei",sans-serif';
-    await page.setContent('<html lang="'+lang+'"><style>body{margin:0;font:700 22px/1.2 '+font+';color:#081c3a}'+
-      (hero ? '' : ':lang(zh-Hans){font-family:"Microsoft YaHei",sans-serif}')+'div,span{display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box}'+
+    await page.setContent('<html lang="'+lang+'"><style>body{margin:0;font:700 22px/1.2 "'+family+'";color:#081c3a}div,span{display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box}'+
       'div{position:absolute;flex-direction:column}span{flex-shrink:0;text-wrap:balance}</style>'+
-      '<img src="data:image/png;base64,'+art+'">'+(hero ? bannerText(lang, {...geometry, art: "data:image/png;base64,"+art}) : roleText(lang))+'</html>');
+      '<img src="data:image/png;base64,'+art+'">'+bannerText(lang, {...geometry, art: "data:image/png;base64,"+art})+'</html>');
     await page.evaluate(async () => {
       await document.images[0].decode();
       await document.fonts.ready;
@@ -211,10 +154,8 @@ async function render(kind, lang) {
           throw new Error("Label overflow: "+el.textContent+" "+[el.scrollWidth,el.clientWidth,el.scrollHeight,el.clientHeight]);
       }
     });
-    if (hero) {
-      const problems = await page.evaluate(overlaps);
-      if (problems.length) throw new Error("Overlapping artwork:\n" + problems.join("\n"));
-    }
+    const problems = await page.evaluate(overlaps);
+    if (problems.length) throw new Error("Overlapping artwork:\n" + problems.join("\n"));
     process.stdout.write(await page.screenshot());
   } finally {
     await browser.close();

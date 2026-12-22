@@ -4,7 +4,7 @@
 
 # 練習 5：讓 Agent 下次還記得
 
-← 回到 [C2 — Memory & RAG](../../../stages/06-memory-rag.md#練習-5long-term-memory)
+← 回到 [C2 — 查資料、記偏好](../../../stages/06-memory-rag.md#練習-5long-term-memory)
 
 普通聊天紀錄像寫在白板上：程式關掉，白板可能就擦掉了。**Long-term memory（長期記憶）** 會把值得保留的事寫進磁碟，下次開程式還能找回來。
 
@@ -36,10 +36,11 @@
 
 ## ▶️ Path A（Ollama、本機免費）
 
+先打開 Ollama。需要手動啟動時，**另開一個終端機**執行 `ollama serve`，讓那個視窗保持開著，再回到原來的視窗。
+
 ```powershell
 pip install -r requirements.txt
 ollama pull qwen2.5:3b
-ollama serve
 python starter.py
 ```
 
@@ -108,4 +109,4 @@ recalled = memory.recall("Which language should I learn?")
 
 </details>
 
-完成後，回到 [C2](../../../stages/06-memory-rag.md)做成功檢查，再前往 [C3](../../../stages/04-agent-frameworks.md)。
+完成後，回到 [C2](../../../stages/06-memory-rag.md) 做成功檢查，再前往 [C3](../../../stages/04-agent-frameworks.md)。

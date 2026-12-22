@@ -106,6 +106,7 @@ SHARED_LINKS = (
     "stages/harness-and-loop{}.md#boundaries",
     "stages/harness-and-loop{}.md#harness",
     "stages/harness-and-loop{}.md#loop",
+    "stages/review-and-trim{}.md#review",
 )
 OPTIONAL_LINKS = (
     "stages/08-agent-interfaces{}.md",
@@ -280,7 +281,8 @@ def test_visible_mainline_keeps_reader_decisions_and_resources(locale: str, page
         assert re.search(
             rf'<a id="{anchor}"></a>(?:<a id="[^"]+"></a>)*\n### {TRACK[locale]} {letter}', visible,
         )
-    roles = re.findall(r'<a href="(branches/for-[^"]+#[^"]+)">', landing)
+    role_list = landing.split('<div class="aaz-role-links"', 1)[1].split("</ul>", 1)[0]
+    roles = re.findall(r'<a href="(branches/for-[^"]+#[^"]+)">', role_list)
     table = _section(visible, "branch-decision-tree", HEADINGS[locale][3])
     assert len(roles) == 5
     assert re.findall(r'href="([^"]+)"', table) == roles
@@ -302,7 +304,7 @@ def test_visible_mainline_keeps_reader_decisions_and_resources(locale: str, page
     rendered = markdown.markdown(visible, extensions=["extra"])
     no_code, missing_time, unsent = {
         "zh-TW": ("免寫程式", "待確認", "沒送出"),
-        "zh-Hans": ("免写程序", "待确认", "没送出"),
+        "zh-Hans": ("不用写代码", "待确认", "没发送"),
         "en": ("no code", "missing time", "unsent"),
     }[locale]
     assert no_code in rows[0]

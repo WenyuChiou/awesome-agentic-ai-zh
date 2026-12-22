@@ -49,14 +49,14 @@ LEGACY_CORE_ANCHORS = {
     "zh-Hans": '<a id="-四个进阶概念先懂白话再看正式名称"></a>',
 }
 CORE_TABLE_HEADERS = {
-    "zh-TW": ("先處理什麼", "核心詞", "白話解釋", "何時使用／技術界線"),
+    "zh-TW": ("先處理什麼", "核心詞", "白話解釋", "什麼時候用"),
     "en": (
         "Problem to handle first",
         "Core term",
         "Plain-language meaning",
-        "When to use it / technical boundary",
+        "When to use it",
     ),
-    "zh-Hans": ("先处理什么", "核心词", "通俗解释", "何时使用／技术边界"),
+    "zh-Hans": ("先处理什么", "核心词", "通俗解释", "什么时候用"),
 }
 SELECTION_PATTERNS = (
     "Parallel Exploration",
@@ -81,9 +81,10 @@ RESOURCE_PAIRS = (
     ("https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents", "⭐⭐⭐⭐⭐"),
     ("https://openai.com/index/harness-engineering/", "⭐⭐⭐⭐⭐"),
     ("https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents", "⭐⭐⭐⭐"),
-    ("https://www.anthropic.com/engineering/harness-design-long-running-apps", "⭐⭐⭐⭐"),
+    ("https://www.anthropic.com/research/harness-design-long-running-apps", "⭐⭐⭐⭐"),
+    ("https://claude.dev/blog/unhobbling-agent-harnesses/", "⭐⭐⭐⭐"),
     ("https://www.anthropic.com/engineering/multi-agent-research-system", "⭐⭐⭐⭐⭐"),
-    ("https://github.com/langchain-ai/langgraph", "⭐⭐⭐⭐"),
+    ("https://github.com/langchain-ai/langgraph", "⭐⭐⭐⭐⭐"),
     ("https://learn.microsoft.com/en-us/agent-framework/overview/", "⭐⭐⭐⭐⭐"),
     ("https://openai.github.io/openai-agents-python/sandbox/guide/", "⭐⭐⭐⭐"),
     ("https://code.claude.com/docs/en/workflows", "⭐⭐⭐⭐"),
@@ -193,7 +194,7 @@ def test_four_disclosures_are_closed_and_resources_stay_visible(page: Path) -> N
     assert _detail_depth_at(text, len(text)) == 0
 
 
-def test_resource_table_preserves_24_urls_ratings_and_true_rowgroups() -> None:
+def test_resource_table_preserves_25_urls_ratings_and_true_rowgroups() -> None:
     for locale, page in PAGES.items():
         text = page.read_text(encoding="utf-8")
         table = re.findall(r"<table align=\"center\">.*?</table>", text, flags=re.DOTALL)[-1]
@@ -204,7 +205,7 @@ def test_resource_table_preserves_24_urls_ratings_and_true_rowgroups() -> None:
         assert _detail_depth_at(text, table_offset) == 0
         groups = re.findall(r"<tbody>(.*?)</tbody>", table, flags=re.DOTALL)
         assert len(groups) == 5
-        for group, rows in zip(groups, (5, 5, 5, 5, 4)):
+        for group, rows in zip(groups, (6, 5, 5, 5, 4)):
             assert len(re.findall(r"<tr>", group)) == rows
             assert f'scope="rowgroup" rowspan="{rows}"' in group
         pairs = re.findall(

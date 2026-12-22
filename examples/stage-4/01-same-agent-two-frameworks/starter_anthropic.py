@@ -1,4 +1,4 @@
-"""Stage 4 練習 1：同一個 agent、兩個 framework — LangGraph + Anthropic（Path B）。
+"""C3 練習 1：同一個 agent、兩個 framework — LangGraph + Anthropic（Path B）。
 
 跟 starter.py 同樣的 LangGraph 圖、只把 LLM backend 換成 Claude。
 

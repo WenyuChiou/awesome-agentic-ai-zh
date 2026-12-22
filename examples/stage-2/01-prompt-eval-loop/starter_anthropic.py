@@ -54,9 +54,9 @@ if __name__ == "__main__":
     )
     args = parser.parse_args()
     before_report, after_report = run_live() if args.live else run_fixture()
-    print_report("Before: four-part prompt", before_report)
-    print_report("After: same prompt plus three examples", after_report)
-    print("\nDone: same six cases, one prompt change, two visible scores.")
+    print_report("改之前：四格提示詞", before_report)
+    print_report("改之後：同一份提示詞，再加三個範例", after_report)
+    print("\n完成：同樣六題，只改一處，前後兩次的分數都看得到。")
 
     # === 自我驗證 ===
     assert len(before_report.rows) == len(after_report.rows) == len(CASES)

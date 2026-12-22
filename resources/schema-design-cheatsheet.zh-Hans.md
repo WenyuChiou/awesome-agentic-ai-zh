@@ -15,7 +15,7 @@
 模型会一起看 tool name、`description`、schema 与对话内容，决定要不要提出 Tool Call。所以要：
 
 - ✅ 写**情境**（when）跟**做什么**（what）：`"当用户问特定城市的天气时调用"`
-- ❌ 不要写实作细节：`"使用 OpenWeather API v2.5 取得 JSON"`
+- ❌ 不要写实现细节：`"使用 OpenWeather API v2.5 取得 JSON"`
 
 对照：
 
@@ -45,9 +45,9 @@ LLM 对 `type: string` 自由度高、容易乱传。能用窄型别就用：
 
 ### 规则 3：required vs optional 分清楚
 
-- 一般 JSON Schema 中，`required` 列出少了就不能执行的栏位。
+- 一般 JSON Schema 中，`required` 列出少了就不能执行的字段。
 - 有默认值不代表供应商一定会替你填值；程序要明确套用 default。
-- **OpenAI strict mode 是例外**：properties 全部要列入 `required`，真正可选的栏位用包含 `null` 的 type 表示，并设置 `additionalProperties: false`。
+- **OpenAI strict mode 是例外**：properties 全部要列入 `required`，真正可选的字段用包含 `null` 的 type 表示，并设置 `additionalProperties: false`。
 - Anthropic、Ollama 与其他 compatible endpoint 的 strict 支持不同；不要把一家的规则当成通用规范。
 
 ```python
@@ -68,7 +68,7 @@ LLM 看到 `do_thing(x, y, z)` 跟看到 `get_weather(city, unit)` 用法完全�
 - ✅ `get_user_profile(user_id)`
 - ❌ `fetch(id)` 或 `process_data(input)`
 
-工具名称用动词开头。例如查库存（query）、更新数量（mutation）、送出订单（action）。只看名字，就能分辨哪一步会改动数据或真的下单。
+工具名称用动词开头。例如查库存（query）、更新数量（mutation）、提交订单（action）。只看名字，就能分辨哪一步会改动数据或真的下单。
 
 ### 规则 5：error 回传要让 LLM 可以恢复
 
@@ -151,7 +151,7 @@ Tool 失败只回 `null` 或 `{}`，模型可能把空数据当成功。返回�
 
 ## Schema 演进的小建议
 
-- 加参数先确认供应商规则：一般 schema 可加 optional + default；OpenAI strict mode 则要把栏位列为 required，并用 `null` 表示可省略
+- 加参数先确认供应商规则：一般 schema 可加 optional + default；OpenAI strict mode 则要把字段列为 required，并用 `null` 表示可省略
 - 改参数含义 → 开新 tool（`get_weather_v2`），旧的标 deprecated 一段时间再下
 - description 改了要重新跑同一组 eval；不要假设文字小改一定没有行为差异
 - 上 production 前用 [promptfoo](https://github.com/promptfoo/promptfoo) eval 一下“LLM 在 5-10 个典型 query 是否选对 tool”

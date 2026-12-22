@@ -6,17 +6,22 @@
 
 > [← 回主路線 README](../README.md)
 
+**這篇會花錢。** 範例從頭到尾都呼叫 Anthropic API，沒有本機版。建議先在帳戶設一個小額上限，例如 `$5`，再開始。
+
+**想不花錢？** 可以做 [C1](../stages/03-tool-use-and-hello-agent.md)、[C2](../stages/06-memory-rag.md)、[C3](../stages/04-agent-frameworks.md) 和 [C4](../stages/07-multi-agent-production.md) 的 Path A，用 Ollama 在自己的電腦上跑。這篇只讀不跑也可以。
+
+**什麼時候讀？** 建議做完 C4 再來，當作總複習。路線 C 的順序是 C1 → C2 → C3 → [B、C 共用](../stages/harness-and-loop.md) → C4。這篇改成 C1 → C3 → B3 → C2 → C4，因為 C2 那一步要用到 C3 寫好的檔案。
+
 > 📌 走 **路線 C**，你會從零寫一個幫你讀論文的 Agent。
 > 走 [路線 B](../tracks/cli/A1-cli-intro.md)，這篇可以**選讀**。你可以只看助手從讀取論文到上線的過程，不用執行程式。
 
 從 Stage 1 到 C4，你會在同一個助手上逐步加功能。每章都有程式範例。最後到選修章，選一個能完成任務、又只開放必要權限的操作介面。
 
 > **開始前**，請把每一步的程式存到同一個資料夾。後面的範例會用到前面寫好的檔案。
-> 1. 照 Stage 0 設好環境
+>
+> 1. 照 Stage 0 設好環境，套件一次裝完
 > 2. 每個 stage 開新檔案（`step1_*.py`、`step2_*.py`...）
 > 3. 後面 stage 用 `from step1_xxx import ...` 引用前面寫的東西
->
-> 所有依賴一次裝完：`pip install anthropic openai requests beautifulsoup4 langgraph langchain langchain-anthropic langchain-core chromadb langfuse fastapi uvicorn pydantic`
 
 給 **Paper Summary Bot** 一篇 arXiv 論文的網址。它要寫出 3 段摘要、列出 5 個關鍵詞，再把這篇論文和相關研究做比較。
 
@@ -31,14 +36,14 @@
 | 步驟 | 你會加的能力 | 這一步有多大 |
 |:---|:---|:---|
 | 0 | 環境準備（Python、API key、git） | 準備工作 |
-| 1 | 第一次呼叫 LLM API | 小 |
-| 2 | 寫一個專業的 prompt | 小 |
-| 3 | Tool use：自動抓取 arXiv 論文 | 中 |
-| 4 | 用 framework 重寫，加上反思檢查（reflection） | 中；framework 會包住部分細節 |
-| 5 | 包成 Claude Code Skill | 一份設定檔 + 一個小程式 |
-| 6 | 加 RAG 與 Memory：找回舊論文，再做比較 | 中 |
-| 7 | 加 Eval、Observability、人工核准／復原與 Deploy | 較大 |
-| 8 | 選最小操作介面與安全出口 | 出口，不是第 8 份重寫 |
+| 1 · Stage 1 | 第一次呼叫 LLM API | 小 |
+| 2 · Stage 2 | 寫一個專業的 prompt | 小 |
+| 3 · C1 | Tool use：自動抓取 arXiv 論文 | 中 |
+| 4 · C3 | 用 framework 重寫，加上反思檢查（reflection） | 中；framework 會包住部分細節 |
+| 5 · B3 | 包成 Claude Code Skill | 一份 `SKILL.md` |
+| 6 · C2 | 加 RAG 與 Memory：找回舊論文，再做比較 | 中 |
+| 7 · C4 | 加 Eval、Observability、人工核准／復原與 Deploy | 較大 |
+| 8 · 選修 | 選最小操作介面與安全出口 | 出口，不是第 8 份重寫 |
 
 </div>
 
@@ -60,27 +65,64 @@
 
 ## Stage 0 — 環境準備
 
+建議在課程資料夾**外面**做，例如桌面。macOS／Linux 貼這段：
+
 ```bash
-# 安裝 Python 3.11+
-python --version
+# 開一個新資料夾，先寫好哪些檔案不要讓 Git 存
+mkdir paper-summary-bot && cd paper-summary-bot
+git init
+printf '.env\n.venv/\n__pycache__/\n' > .gitignore
 
-# 建虛擬環境
-python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\Scripts\activate
+# 建一個這篇專用的虛擬環境
+uv venv --python 3.12 --seed .venv
+source .venv/bin/activate
 
-# 安裝所有 stage 會用到的套件（一次裝完，後面 stage 不會再 pip install）
-pip install anthropic openai requests beautifulsoup4 \
+# 一次裝完，後面不用再裝
+python -m pip install anthropic requests \
             langgraph langchain langchain-anthropic langchain-core \
             chromadb langfuse fastapi uvicorn pydantic
 
 # Claude API key（去 console.anthropic.com 申請）
 export ANTHROPIC_API_KEY="sk-ant-..."
-
-# 建 repo
-mkdir paper-summary-bot && cd paper-summary-bot
-git init
-printf '.env\n.venv/\n__pycache__/\n' > .gitignore
 ```
+
+<details markdown="1">
+<summary>Windows PowerShell 貼這段</summary>
+
+```powershell
+mkdir paper-summary-bot
+cd paper-summary-bot
+git init
+Set-Content .gitignore ".env", ".venv/", "__pycache__/"
+
+uv venv --python 3.12 --seed .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install anthropic requests langgraph langchain langchain-anthropic langchain-core chromadb langfuse fastapi uvicorn pydantic
+
+$env:ANTHROPIC_API_KEY = "sk-ant-..."
+```
+
+</details>
+
+**裝了哪些套件？** 這篇用到的比較多，所以給它一個專用的 `.venv`，不會動到其他練習。
+
+- `anthropic`：呼叫 Claude（Stage 1、Stage 2、C1）。
+- `requests`：到 arXiv 抓論文（C1）。
+- `langgraph`、`langchain`、`langchain-anthropic`、`langchain-core`：排流程（C3）。
+- `chromadb`：存看過的論文（C2）。
+- `langfuse`：記下助手做了哪些步驟（C4）。
+- `fastapi`、`uvicorn`、`pydantic`：把助手變成別的程式能呼叫的服務（C4）。
+
+**後面還會用到兩樣。** 7.1 的評測工具要用 `npx`，裝好 [Node.js](https://nodejs.org/) 就有。7.4 要用 Docker。沒裝也沒關係，這兩段可以先讀過，不用跑。
+
+**大概花多少？** 依 2026-12-22 的[官方價目](https://platform.claude.com/docs/en/about-claude/pricing)，`claude-sonnet-5` 每百萬 tokens 的輸入和輸出費用是 `$2 / $10`。
+
+```text
+費用 = 輸入 tokens ÷ 1,000,000 × 2
+     + 輸出 tokens ÷ 1,000,000 × 10
+```
+
+一次請求用 2,000 個輸入和 1,000 個輸出 tokens，約 `$0.014`。摘要一篇論文，大約呼叫 3 到 4 次。C4 的 20 題評測跑一輪，大約 60 到 80 次，約 `$0.84` 到 `$1.12`。評分也會呼叫模型，要另外算。
 
 **檢查點**：你應該能跑 `python -c "from anthropic import Anthropic; print('OK')"` 而不報錯。
 
@@ -265,7 +307,7 @@ if __name__ == "__main__":
 <a id="stage-4--用-framework--加-reflection"></a>
 ## C3 — 用 framework + 加 reflection
 
-> **裝套件**：`pip install langgraph langchain langchain-anthropic langchain-core`
+> 用到的套件在 Stage 0 已經裝好。
 
 用 LangGraph 重寫，加一個「self-review」node：
 
@@ -394,9 +436,9 @@ if __name__ == "__main__":
 ---
 
 <a id="stage-5--包成-claude-code-project-skill"></a>
-## B4 — 包成 Claude Code Project Skill
+## B3 — 包成 Claude Code Project Skill
 
-> 這一步**不是** Python，是把前面 Stage 1–2 和 C1、C3 的邏輯，重新包成 Claude Code 自己會載入的 **project skill**。`description` 寫得清楚的話，Claude 會在使用者提到相關需求時自動觸發。
+> 這一步**不是** Python，是把前面 Stage 1–2 和 C1、C3 的邏輯，重新包成 Claude Code 自己會載入的 **project skill**。`description` 寫得清楚的話，Claude 會在使用者提到相關需求時自動觸發。沒做過 Skill，可以先看路線 B 的 [B3](../tracks/cli/A2-cli-workflow.md#cli-6)。
 
 在你 repo 內建立：
 
@@ -606,7 +648,7 @@ def run_current_agent(
 
     try:
         arxiv_id = parse_arxiv_id(arxiv_url)
-    except SourceValidationError:
+    except ValueError:  # 網址格式錯誤時，urlparse 也會丟出 ValueError
         return _needs_review(fallback_task_id, "source_not_allowed", max_graph_steps)
 
     safe_task_id = task_id or f"paper-{arxiv_id}"
@@ -732,7 +774,7 @@ tests:
         value: "Reasoning"
       - type: llm-rubric
         value: "回應包含 5 個英文關鍵詞、每段不超過 60 字"
-  - description: "RAG paper"
+  - description: "BEIR paper"
     vars:
       paper_url: "https://arxiv.org/abs/2104.08663"
     assert:
@@ -761,7 +803,7 @@ tests:
 
 若使用 Langfuse Python SDK v5，請先確認 `langchain-core` 是 1.0 以上版本。用 `pip show langfuse langchain-core` 就能看到兩個套件的版本。
 
-> **裝**：`pip install langfuse`
+> `langfuse` 在 Stage 0 已經裝好。
 > **環境變數**（去 [cloud.langfuse.com](https://cloud.langfuse.com) 申請）：
 > ```bash
 > export LANGFUSE_PUBLIC_KEY="pk-lf-..."
@@ -850,7 +892,7 @@ Paper Summary Bot 讀公開論文時不必每一步都問人；但要「公開�
 
 ### 7.4 Deploy（Docker + FastAPI）
 
-> **裝**：`pip install fastapi uvicorn pydantic`
+> 用到的 Python 套件在 Stage 0 已經裝好。
 
 ```python
 # main.py
@@ -1005,7 +1047,7 @@ Paper Summary Bot 目前只需要讀公開 arXiv 資料，所以最小路線是 
 
 - [ ] 從零打造 ReAct agent（C1）
 - [ ] 用 framework 重寫並加進階 pattern（C3）
-- [ ] 把 agent 包成 Claude Code skill（B4）
+- [ ] 把 agent 包成 Claude Code skill（B3）
 - [ ] 加 RAG memory 讓 agent 變成有狀態（C2）
 - [ ] 用 20 題 Eval 檢查 Outcome 與 Trajectory（C4）
 - [ ] 知道 CallbackHandler 會記錄 model／tool 內容；私人資料要先遮罩或停用內容記錄（C4）

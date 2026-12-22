@@ -56,7 +56,7 @@ LOCALES = {
         "umbrella": "**Agent Production Engineering（Agent 上线工程）**",
         "relationship_heading": "Harness、Loop、Graph 与 Eval 怎么合作？",
         "cross_system_eval": "Eval 可以让 Loop 重试、让 Graph 换路，或要求 Harness 停止",
-        "readme_route": "- C3 · 先画工作流程图（**Workflow Graph**），再用框架实作",
+        "readme_route": "- C3 · 先画工作流程图（**Workflow Graph**），再用框架实现",
         "term_status": "**Loop Engineering** 是 IBM 使用的新兴说法",
     },
 }

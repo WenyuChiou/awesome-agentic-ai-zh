@@ -4,7 +4,7 @@
 
 <a id="developer-tools"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/terminal.webp" width="28" height="28" alt=""> 選修：在電腦上執行程式
+## <img class="course-symbol" src="../resources/ui/course/terminal.webp" width="28" height="28" alt=""> 開發前準備：在電腦上執行程式
 
 **GitHub** 上的追蹤者人數會變動。試著讓 **Python** 查一次，把結果存成檔案，再對照螢幕和檔案裡的數字。
 
@@ -18,7 +18,7 @@
 
 <div class="reader-core-terms" role="region" tabindex="0" aria-label="基礎核心名詞">
 <table align="center">
-  <thead><tr><th scope="col">分類</th><th scope="col">名詞</th><th scope="col">白話解釋</th><th scope="col">本章用途或界線</th></tr></thead>
+  <thead><tr><th scope="col">分類</th><th scope="col">名詞</th><th scope="col">白話解釋</th><th scope="col">在這一頁怎麼用</th></tr></thead>
   <tbody>
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">程式與執行</th><td><strong>Python</strong></td><td>程式語言；用它寫出指令，再執行程式。</td><td>程式練習用 Python 取得資料。</td></tr>
     <tr><td><strong>Terminal（終端機）</strong></td><td>讓你輸入和查看文字指令的視窗。</td><td>在這裡執行程式練習。</td></tr>
@@ -47,17 +47,15 @@
 
 用程式查公開帳號 `torvalds` 有幾位追蹤者，存進 `result.txt`，再用 Git 保存版本。查詢時不用 API token。
 
-先用 `python --version` 和 `git --version` 檢查工具。若只有 `python3`，就用它代替 `python`。
+先打開終端機。Windows 在開始功能表搜尋「PowerShell」，macOS 用 Spotlight 搜尋「終端機」。輸入 `python --version` 和 `git --version`，看工具裝好了沒。若只有 `python3`，就用它代替 `python`。
 
-缺少 Python？照[設定指南的 B 段](setup-guide.md#install-python)用 `uv` 安裝，完成 B 段就可以回來。也可以從 [Python 官網](https://www.python.org/downloads/)安裝。第 3 步會用到 [Git](https://git-scm.com/install/)。
+缺少 Python？照[設定指南的步驟 2](setup-guide.md#install-python) 用 `uv` 安裝，做完就可以回來。也可以從 [Python 官網](https://www.python.org/downloads/)安裝。第 3 步會用到 [Git](https://git-scm.com/install/)。
 
 **Commit** 是一筆留在電腦上的版本紀錄。下次改了程式，就有上一版可以比對。
 
-先看[專案歷史](https://github.com/WenyuChiou/awesome-agentic-ai-zh/commits/main/)，找一筆 commit 的作者、時間和修改內容。等一下你也會留下一筆紀錄。
-
 ### 1. 建立程式
 
-建立一個新資料夾，並把下面內容存成 `github_profile.py`：
+建立一個新資料夾。用文字編輯器（例如 VS Code）貼上下面內容，存進資料夾。檔名打 `github_profile.py`，別加 `.txt`。
 
 ```python
 import json
@@ -69,7 +67,7 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 url = "https://api.github.com/users/torvalds"
-request = Request(url, headers={"User-Agent": "stage-0-practice"})
+request = Request(url, headers={"User-Agent": "first-python-practice"})
 
 with urlopen(request, timeout=10) as response:
     profile = json.load(response)
@@ -83,7 +81,7 @@ GitHub 回傳一份 JSON 資料。程式讀取 `login`（帳號）和 `followers
 
 ### 2. 執行程式
 
-在終端機進入該資料夾，執行：
+在終端機輸入 `cd` 和一個空格，把資料夾拖進視窗，再按 Enter。接著執行：
 
 ```bash
 python github_profile.py
@@ -92,6 +90,13 @@ python github_profile.py
 如果照設定指南用 `uv` 裝了 Python，改用 `uv run --python 3.12 python github_profile.py`。
 
 畫面和 `result.txt` 會顯示帳號與追蹤者數。人數會變動。
+
+<details markdown="1">
+<summary>看到 <code>HTTP Error 403</code>？</summary>
+
+同一個網路短時間查太多次，GitHub 會暫時擋下。建議等一小時，或換個網路再試。資料夾裡還沒有 `result.txt` 時，先別做第 3 步。
+
+</details>
 
 ### 3. 用 Git 保存成果
 
@@ -262,4 +267,4 @@ Token 就像程式使用的臨時鑰匙。拿到它的人可能以你的身分�
 
 ## 下一步
 
-想和別人一起改文件？看[怎麼把修改放上 GitHub](github-guide.md#share-changes)。準備好寫助手時，到 [C1](../stages/03-tool-use-and-hello-agent.md) 試著寫一個天氣工具。也可以[回到 Stage 0](../stages/00-foundations.md)。
+想和別人一起改文件？看[怎麼把修改放上 GitHub](github-guide.md#share-changes)。從 Stage 1 過來的，回去做[練習 1](../stages/01-llm-basics.md#練習-1llm-apihello-world)。準備好寫助手時，到 [C1](../stages/03-tool-use-and-hello-agent.md) 試著寫一個天氣工具。

@@ -18,6 +18,8 @@ EXPECTED_ALTERNATES = {"zh-TW", "zh-Hans", "en", "x-default"}
 FORBIDDEN_SCHEMES = {"javascript", "vbscript"}
 IGNORED_TEXT_TAGS = {"code", "pre", "script", "style"}
 LITERAL_EMPHASIS_RE = re.compile(r"\*\*[^*\n]+\*\*")
+# GitHub starts a list right under a paragraph; the site needs a blank line first.
+RUN_TOGETHER_RE = re.compile(r"\n[ \t]*(?:[-+*]|\d{1,2}[.)]|#{1,6}|\|)[ \t]+")
 RAW_DETAILS_MARKDOWN_RE = re.compile(
     r"(?:^|\n)\s*(?:[-+*]\s+\S|\d+[.)]\s+\S|#{1,6}\s+\S|>\s+\S)"
     r"|\[[^\]\n]+\]\([^)\n]+\)"
@@ -34,6 +36,7 @@ class PageData:
     duplicate_url_attributes: list[str] = field(default_factory=list)
     literal_emphasis: list[str] = field(default_factory=list)
     unparsed_details_markdown: list[str] = field(default_factory=list)
+    run_together: list[str] = field(default_factory=list)
 
 
 class PageParser(HTMLParser):
@@ -42,12 +45,15 @@ class PageParser(HTMLParser):
         self.data = PageData()
         self._ignored_depth = 0
         self._details_depth = 0
+        self._paragraph_depth = 0
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag in IGNORED_TEXT_TAGS:
             self._ignored_depth += 1
         if tag == "details":
             self._details_depth += 1
+        if tag == "p":
+            self._paragraph_depth += 1
         values: dict[str, list[str]] = {}
         for name, value in attrs:
             if value is not None:
@@ -73,6 +79,8 @@ class PageParser(HTMLParser):
             self._ignored_depth -= 1
         if tag == "details" and self._details_depth:
             self._details_depth -= 1
+        if tag == "p" and self._paragraph_depth:
+            self._paragraph_depth -= 1
 
     def handle_data(self, data: str) -> None:
         if self._ignored_depth:
@@ -83,6 +91,8 @@ class PageParser(HTMLParser):
             return
         if LITERAL_EMPHASIS_RE.search(data):
             self.data.literal_emphasis.append(snippet)
+        if self._paragraph_depth and RUN_TOGETHER_RE.search(data):
+            self.data.run_together.append(snippet)
 
 
 def expected_lang(parts: tuple[str, ...]) -> str:
@@ -167,6 +177,11 @@ def audit_site(
         for snippet in data.literal_emphasis:
             problems.append(
                 f"{relative}: visible literal Markdown emphasis: {snippet!r}"
+            )
+        for snippet in data.run_together:
+            problems.append(
+                f"{relative}: a list, heading or table is stuck to the paragraph "
+                f"above it; add a blank line in the source: {snippet!r}"
             )
         for duplicate in data.duplicate_url_attributes:
             problems.append(f"{relative}: duplicate URL attribute on {duplicate}")

@@ -15,10 +15,10 @@ from starter_anthropic import agent_answer_anthropic, judge_answer_anthropic
 def test_agent_answer_anthropic_mock() -> None:
     client = MagicMock()
     client.messages.create.return_value = SimpleNamespace(
-        content=[SimpleNamespace(type="text", text="Tokyo")]
+        content=[SimpleNamespace(type="text", text="9 a.m.")]
     )
-    output = agent_answer_anthropic("Capital of Japan?", client=client)
-    assert output == "Tokyo"
+    output = agent_answer_anthropic("When does the museum open?", client=client)
+    assert output == "9 a.m."
 
 
 def test_agent_answer_anthropic_rejects_empty_text() -> None:
@@ -27,7 +27,7 @@ def test_agent_answer_anthropic_rejects_empty_text() -> None:
         content=[SimpleNamespace(type="text", text="")]
     )
     try:
-        agent_answer_anthropic("Capital of Japan?", client=client)
+        agent_answer_anthropic("When does the museum open?", client=client)
     except ValueError as error:
         assert "empty text" in str(error)
     else:

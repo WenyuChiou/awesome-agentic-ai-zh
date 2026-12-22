@@ -4,7 +4,7 @@
 
 [← Back to the main route](../README.en.md)
 
-<!-- freshness: canonical=branches/for-teacher.md; verified_on=2026-08-29; scope=education-guidance,student-data,assessment,tool-availability,project-status; max_age_days=90 -->
+<!-- freshness: canonical=branches/for-teacher.md; verified_on=2026-12-22; scope=education-guidance,student-data,assessment,tool-availability,project-status; max_age_days=90 -->
 
 <a id="use-cases"></a>
 <a id="what-this-path-helps-you-do"></a>
@@ -63,7 +63,7 @@ After completing this page, you can:
 4. **Perform Human Review every time**: check facts, citations, bias, age appropriateness, accessibility needs, and alignment with learning goals.
 5. **Make usage rules clear**: tell students what they may use, how to disclose it, and which evidence of learning they must produce themselves.
 
-![Five-step teacher review loop for AI-assisted materials](../resources/diagrams/teacher-ai-review-loop.en.png)
+![A five-step loop. The teacher sets a clear goal and AI only drafts. The teacher checks privacy, facts and bias. Students try it in class, then the teacher watches and revises.](../resources/diagrams/teacher-ai-review-loop.en.png)
 
 <a id="first-exercise-draft-a-classroom-activity-you-can-check"></a>
 <a id="first-exercise"></a>
@@ -132,7 +132,7 @@ Read your own school policy first, then the three documents above. Official guid
 <a id="curated-projects-and-learning-resources"></a>
 ## ⭐ Curated projects and learning resources
 
-<small>Guidance, service availability, repository status, and licenses were checked against official pages and the GitHub API on 2026-08-29 UTC. Ratings are editorial ratings for this learning map, not GitHub stars or performance rankings.</small>
+<small>Guidance, service availability, project status, and licenses were checked on 2026-12-22 UTC against official sources and the projects’ own files on GitHub. Ratings are editorial ratings for this learning map, not GitHub stars or performance rankings.</small>
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Resources by category, use and limits">
 <table align="center">
@@ -185,7 +185,7 @@ Allow 20–30 minutes for the first exercise. Want a quick warm-up? In a school-
 
 - For one-off lesson prep: stay with a web tool.
 - When using your own sources: first check your school account’s file, sharing, retention, and training terms, then use a source-based notebook.
-- When repeating the same workflow weekly: practice with [A4 Build a workflow](./for-everyday-users.en.md#build-a-workflow) first, then confirm accounts, permissions, and data scope with school IT.
+- When repeating the same workflow weekly: practice with [A3 Make a Skill](./for-everyday-users.en.md#make-a-skill) and [A4 Build a workflow](./for-everyday-users.en.md#build-a-workflow) first, then confirm accounts, permissions, and data scope with school IT.
 - Prices and plans change; this page does not preserve fixed costs or promises that something will always take a certain number of minutes.
 
 </details>
@@ -197,8 +197,6 @@ Allow 20–30 minutes for the first exercise. Want a quick warm-up? In a school-
 <a id="other-teaching-use-cases"></a>
 <details markdown="1">
 <summary>🧪 Expand: three types of teaching use cases</summary>
-
-![Teacher and AI agent use-case overview](../resources/diagrams/teacher-ai-use-cases-overview.en.png)
 
 ### Lesson prep and materials
 AI can draft lesson plans, questions, Rubrics, slide outlines, and multilingual versions. Teachers must check curriculum alignment, facts, difficulty, licensing, and accessibility needs.
@@ -237,6 +235,7 @@ Do not infer student identity, ability, health, or special-education needs.
 
 <details markdown="1">
 <summary>⚙️ Expand: advanced automation and alternatives</summary>
+
 When processing many materials, emails, or forms, first split the workflow into: `select data → remove unnecessary information → AI draft → human check → approve → publish`. Every step must be stoppable.
 
 - Documents and slides: first read the folder boundaries and individual licenses in [anthropics/skills](https://github.com/anthropics/skills).
@@ -249,6 +248,7 @@ When processing many materials, emails, or forms, first split the workflow into:
 <a id="community-notes"></a>
 <details markdown="1">
 <summary>🤝 Expand: legal reminders, troubleshooting, and community contributions</summary>
+
 Laws and policies vary by region, age, institution, and tool contract. Whether FERPA, GDPR, Taiwan’s Personal Data Protection Act, or other rules apply should be determined by your school and qualified personnel; this page is not legal advice.
 
 <div align="center" markdown="1">

@@ -101,9 +101,16 @@ def test_resume_links_and_weekly_report_order(suffix):
     text = page("CAPSTONE")
     assert "E01" in text and "E12" in text
     # Keep the workbook in supplier order even when the recommendation starts with B.
+    # Name the row. A bare "E10" could be a cell or an email.
     weekly = text.split("C8:C11", 1)[1].split("1100.xlsx", 1)[0]
-    for cell, ids in (("E8", "E02 + E08"), ("E9", "E10 + E18"), ("E10", "E07 + E16")):
-        assert f"{cell}　`{ids}`" in weekly
+    rows = {
+        "": ("甲（週報第 8 列的 E 欄）", "乙（第 9 列）", "丙（第 10 列）"),
+        ".zh-Hans": ("甲（周报第 8 行的 E 列）", "乙（第 9 行）", "丙（第 10 行）"),
+        ".en": ("A (row 8, column E)", "B (row 9)", "C (row 10)"),
+    }[suffix]
+    lines = [f"- {row}　`{ids}`" for row, ids in zip(
+        rows, ("E02 + E08", "E10 + E18", "E07 + E16"), strict=True)]
+    assert "\n".join(lines) in weekly
 
 
 @pytest.mark.parametrize("suffix", ["", ".zh-Hans", ".en"])

@@ -3,8 +3,8 @@ This is a fictional exercise. All times are Taipei time and all prices are in TW
 
 1. Copy last week’s quotes.xlsx to work.xlsx. At 09:00 on December 17, read batch-1, attachments and pages. The HTML files work offline.
 2. List the old and new values with sources. Check them before updating your copy. Keep the formulas and the mailroom note. Use one unit per pack for individual drives.
-3. Write a three-line report on the fourth sheet. Save work.xlsx and make a copy named 0900.xlsx.
-4. At 11:00, read batch-2. Update work.xlsx and its report. Save it and make a copy named 1100.xlsx.
+3. On the fourth sheet, update the status and email IDs for all three suppliers. Save work.xlsx and make a copy named 0900.xlsx. Then write a three-line report for your manager and save it as 0900.txt.
+4. At 11:00, read batch-2. Update work.xlsx, save it and make a copy named 1100.xlsx. Update the three-line report too and save it as 1100.txt.
 5. Keep both snapshots and compare them with the two workbooks in reference. Run the second batch again. No extra quotes should appear.
 6. Optional practice. Look up the last purchase in history.csv. Next week, read next-week/C.html and record its public price separately.
 

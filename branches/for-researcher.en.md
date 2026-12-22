@@ -20,12 +20,14 @@ The number is real. What did the authors count?
 
 [Search](#research-question) · [Take notes](#research-notes) · [Check a fact](#research-check)
 
-![Find papers, check details, summarize, verify claims, write and cite.](../resources/diagrams/research-citation.en.png)
+![Find papers, check details, take notes, verify claims, then write and cite. Mark missing papers. Rewrite or delete unsupported claims.](../resources/diagrams/research-citation.en.png)
 
-**Step 4, “Verify claims.”** Does 51.5% count questions or sentences? Flag missing papers. Fix unsupported claims.
+**Step 4, “Verify claims.”** Does 51.5% count questions or sentences?
 
 <a id="choose-your-route"></a>
 ### Which track next?
+
+Try the [first exercise](#first-exercise): find out what 51.5% counts. To learn more, pick a track.
 
 <div class="reader-table-picker" align="center" markdown="1">
 
@@ -33,7 +35,7 @@ The number is real. What did the authors count?
 |:---|:---|:---|
 | Find papers, take notes | **Track A** | [A1 Hand over a task](./for-everyday-users.en.md#reminder-practice) |
 | Organize data files or change analysis code | **Track B** | [B1 Change one line, then undo it](../tracks/cli/A1-cli-intro.en.md) |
-| Question hundreds of papers, with sources | **Track C** | [C1 Tools and the loop](../stages/03-tool-use-and-hello-agent.en.md), then [C2](../stages/06-memory-rag.en.md) |
+| Question hundreds of papers | **Track C** | [C1 Tools and the loop](../stages/03-tool-use-and-hello-agent.en.md), then [C2](../stages/06-memory-rag.en.md) |
 
 </div>
 
@@ -80,9 +82,9 @@ A **bibliographic record** lists a title, authors and year. A **Digital Object I
 
 Read beyond the abstract. Mark details you can't check as unverified.
 
-A **Skill** gives an assistant repeatable steps. Try the maintainer’s [AI Research Skills and Zotero Skills](../resources/mcp-skills-catalog.en.md#13-research-workflow-skills-academic--paper--lit). Use `zotero-skills` to find saved papers.
+A **Skill** gives an assistant repeatable steps. Try the maintainer’s [AI Research Skills and Zotero Skills](../resources/mcp-skills-catalog.en.md#13-research-workflow-skills-academic--paper--lit). Once installed, your assistant knows names like `paper-summarize`. Or just paste the prompts. Use `zotero-skills` to find saved papers.
 
-Check licenses and tool terms before sharing. Keep private data in approved systems. Use `paper-summarize` per paper or paste this into a regular chat tool with permitted excerpts.
+Check licenses and tool terms first. Keep private data in approved systems. Use `paper-summarize` per paper, or paste this into a chat with text you may share.
 
 ```text
 Use only my passages.
@@ -99,6 +101,7 @@ Mark gaps unverified.
 
 Compare notes side by side or with `literature-triage-matrix`. Trace each result to the paper.
 
+<a id="first-exercise"></a>
 <a id="research-check"></a>
 
 ### 4. Check the number
@@ -165,14 +168,12 @@ This covers only those four systems, not AI accuracy today.
 
 Check for prior work. `gap-to-topic` finds open questions. `research-design-helper` plans a test.
 
-To link these steps, see [Which track next?](#choose-your-route)
+<a id="literature-rag--qa"></a><a id="-first-exercise-verify-three-answers-about-one-paper"></a>
+## 🛠 Practice again: verify three answers about one paper
 
-<a id="literature-rag--qa"></a>
-## 🛠 First exercise: verify three answers about one paper
+You checked Liu’s 51.5%. [Revisit both studies](#research-question) or try a new paper.
 
-You checked Liu’s 51.5% figure. [Revisit both studies](#research-question) or check three answers against a new paper.
-
-Before uploading, confirm that the **license or copyright** and the **tool's terms** allow it. Public access is not permission to upload a paper to another service.
+Before uploading, confirm that the **license or copyright** and the **tool's terms** allow it. Public access is not permission to upload it.
 
 Try [Attention Is All You Need](https://arxiv.org/abs/1706.03762). Add the paper to the tool and paste this prompt.
 
@@ -197,7 +198,7 @@ inferences.
    authors mention?
 ```
 
-Check numbers, datasets and scope. For question 3, find the results. Did the authors also state those limits? Mark unsubstantiated claims **unsupported**.
+Check numbers, datasets and scope. For question 3, find the results. Did the authors also state those limits? Mark anything you can’t find **unsupported**.
 
 <a id="tier-recommendations"></a>
 ## 📚 Choose an entry point
@@ -234,7 +235,7 @@ Check numbers, datasets and scope. For question 3, find the results. Did the aut
 </table>
 </div>
 
-Google renamed NotebookLM to Gemini Notebook on 2026-07-16. Follow each citation to check it.
+A citation is only a start. Open it and check.
 
 <a id="required-reading"></a>
 ## 📖 Required reading
@@ -276,10 +277,12 @@ Read the first two before you upload files.
 - Connecting a reference manager? Ask [five questions](../stages/05-claude-code-ecosystem.en.md#before-you-connect) first, then see the [MCP / Skills catalog](../resources/mcp-skills-catalog.en.md).
 
 <details markdown="1"><summary>⏱ Expand: time, accounts, cost, and data safety</summary>
-The first exercise takes about 20–40 minutes. Before using private data, check the requirements of your Institutional Review Board (IRB), institutional policies, contracts and the tool’s terms. Confirm that the data owner has agreed to this use. [Gemini Notebook privacy guidance](https://support.google.com/gemininotebook/answer/17004255) says Google does not directly train foundation models on personal account content by default. Sending feedback can make related prompts, uploads and answers available for human review and training. Google Workspace and Education accounts have separate protections for uploads, prompts and answers. You still need approval to upload research data. Plans, quotas, and account rules change, so check official pages rather than preserving fixed prices.
+
+Checking 51.5% takes a few minutes. Practicing again takes about 20–40 minutes. Before using private data, check the requirements of your Institutional Review Board (IRB), institutional policies, contracts and the tool’s terms. Confirm that the data owner has agreed to this use. [Gemini Notebook privacy guidance](https://support.google.com/gemininotebook/answer/17004255) says Google does not directly train foundation models on personal account content by default. Sending feedback can make related prompts, uploads and answers available for human review and training. Google Workspace and Education accounts have separate protections for uploads, prompts and answers. You still need approval to upload research data. Plans, quotas, and account rules change, so check official pages rather than preserving fixed prices.
 </details>
 <a id="research-workflow-marketplaces"></a><a id="multi-llm-research-stack-maintainer-setup"></a><a id="multi-agent-for-research"></a><a id="workflows-to-master"></a>
 <details markdown="1"><summary>🧪 Expand: turn one-paper practice into a rerunnable workflow</summary>
+
 ### Literature inbox
 Save DOI, URL, authors, year, and acquisition date; let tools summarize while linking each claim to the original; humans decide read, exclude, or verify and record why.
 ### Cross-paper synthesis
@@ -290,6 +293,7 @@ If a colleague reruns your experiment tomorrow, which data, environment, tool, m
 Check every claim, citation, table, figure, program, and journal rule. Authors make the final judgment and disclose use under journal policy.
 </details>
 <details markdown="1"><summary>🧯 Expand: common errors, alternatives, and troubleshooting</summary>
+
 | Problem | What to do first |
 |---|---|
 | Citation does not support the answer | Mark unsupported, narrow the question, and do not force a related citation |

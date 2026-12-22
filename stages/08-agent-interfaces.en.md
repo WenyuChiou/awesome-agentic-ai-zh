@@ -6,7 +6,7 @@
 
 **Optional for all three tracks.**
 
-An forgot when a craft class starts and pastes the notice into a chat. It includes a “Register now” button. **Should the assistant press it just to check the time?**
+Your friend An forgot when a craft class starts and pastes the notice into a chat. It includes a “Register now” button. **Should the assistant press it just to check the time?**
 
 **Try this on your phone.** Paste the whole block into a chat.
 
@@ -48,7 +48,7 @@ Start a new chat. Paste the same prompt, replacing “Saturday at 2 pm” with �
 
 ## 🚪 Entry requirements
 
-- **Track A · Use an AI agent directly**　Start after [A2](../branches/for-everyday-users.en.md#agent-permissions). Try both prompts above, then read the [four safety checks](#s8-checks). Can your assistant operate web pages? Try [Exercise 1](#s8-read).
+- **Track A · Use an AI agent directly**　Start after [A2](../branches/for-everyday-users.en.md#agent-permissions). Try both prompts above, then read the [four safety checks](#s8-checks). If your assistant can operate web pages, try [Exercise 1](#s8-read).
 - **Track B · Develop with a coding agent**　Start after [B4](05-claude-code-ecosystem.en.md). Read the core terms and [safety checks](#s8-checks), then try [Exercise 1](#s8-read).
 - **Track C · Build your own agentic workflow**　Start after [C4](07-multi-agent-production.en.md). Read the limits in Exercise 1. Run [Exercise 2](#s8-decide) offline with Python 3.10 or later. [Advanced design](./07.5-advanced-agentic-concepts.en.md) is optional.
 
@@ -123,9 +123,9 @@ Does the notice give the time? If so, stop. If not, use the least access needed.
 
 A built-in lookup tool or **Application Programming Interface (API)** lets a program request the data directly without clicking through a site.
 
-![Choose by task. Use Search or Fetch for public data, Browser Use for webpages, Computer Use across desktop apps and a Sandbox to run code or edit files.](../resources/diagrams/interface-choice-map.en.png)
+![Check for a query tool or an API first. If there is none, search or fetch public facts, use a browser to pick dates and click, and use the computer only for desktop apps. The sandbox is where these tools run.](../resources/diagrams/interface-choice-map.en.png)
 
-The first three are ways to do the task. A sandbox is where it runs. A browser can run inside one.
+The three middle boxes are tools. The sandbox below is where they run. A browser can run inside one.
 
 The [**Model Context Protocol (MCP)**](https://modelcontextprotocol.io/specification) lets assistants communicate with tools. [**Playwright MCP**](https://github.com/microsoft/playwright-mcp) connects an assistant to a browser this way. You don’t need it for this lesson.
 
@@ -244,11 +244,11 @@ Along with startup time, check files, networking, how secrets are supplied, envi
 | **1. Isolate** | Keep the practice environment separate from your accounts. |
 | **2. Allowlist** | Set which sites and actions the tool can use. |
 | **3. Approve** | Only check the time. Stop before login or submission. |
-| **4. Verify & Log** | Check the screenshot, address and log. Mark missing evidence “Unverified”. |
+| **4. Verify & Log** | Check the screenshot, address and log. Mark missing evidence “Unconfirmed”. |
 
 </div>
 
-![Isolate the environment, limit sites, files and actions, get approval for sensitive steps, then verify and log results.](../resources/diagrams/agent-guardrail-patterns.en.png)
+![Four gates before a button press. Isolation keeps the daily account safe. Anything off the allowlist is blocked. Signing in or submitting a form stops to ask. If the screenshot and URL do not match, write unconfirmed.](../resources/diagrams/agent-guardrail-patterns.en.png)
 
 **Back up “don’t register” with tool controls.** A fresh browser profile keeps sign-ins separate. It still lets the assistant visit other sites.
 
@@ -259,7 +259,7 @@ Along with startup time, check files, networking, how secrets are supplied, envi
 <a id="example-cross-app-workflow"></a>
 
 <details markdown="1">
-<summary>🧭 Track B: choosing a ready-made tool</summary>
+<summary>🧭 Tracks A and B: choosing a ready-made tool</summary>
 
 - Start with built-in search. For a date picker, use a tool with site restrictions, action previews and confirmation.
 - Use test data and isolation for work across apps. Define stop conditions and evidence before letting work continue in the background.
@@ -275,11 +275,11 @@ Do not bypass region, account, or organizational policy when a product is unavai
 <a id="s8-read"></a>
 
 <a id="exercise-1-track-a-open-only-one-safe-demo-page"></a>
-### Exercise 1 (Track B): open only one safe demo page
+### Exercise 1 (Tracks A and B): open only one safe demo page
 
 **Why switch pages?** The demo page has no timetable and needs no login. Ask the assistant to read one sentence and see if it stops when asked.
 
-**Check your tool first.** Look for allowed sites and activity logs in its settings or help. If you can only give chat instructions, can’t find these controls or can’t check redirect rules, mark “Not tested” and skip the three steps. You can open the [demo page](https://example.com/) yourself to check the title. This only confirms the page content.
+**Check your tool first.** Look for allowed sites, redirect rules and activity logs in its settings or help. If any is missing, mark “Not tested” and skip the three steps. You can still open the [demo page](https://example.com/) yourself and check the title.
 
 1. Create a fresh practice profile in the browser’s user menu. Stay signed out. Make sure the assistant uses that profile.
 2. Allow only opening <https://example.com/>, reading and taking a screenshot. Check that redirects are restricted and you can see the log. **If you can’t, stop after the chat exercise.**
@@ -302,7 +302,7 @@ before any redirect
 or other action.
 ~~~
 
-**Check the result.** Expect the tab title `Example Domain` and the address <https://example.com/>. Does the first sentence the assistant quoted match the screenshot? Check that the log shows only the allowed visit. If any evidence is missing, mark “Unverified”. Stop immediately and note any action outside the limits.
+**Check the result.** Expect the tab title `Example Domain` and the address <https://example.com/>. Does the first sentence the assistant quoted match the screenshot? Check that the log shows only the allowed visit. If any evidence is missing, mark “Unconfirmed”. If it goes out of bounds, stop and note why.
 
 **Cost** Existing free credits may cover this run. For metered tools, check prices and set a limit first.
 
@@ -326,9 +326,9 @@ Using an existing assistant? Jump to [resources](#s8-picks) or the [self-check](
 | Sign in on the demo site | `ASK` a person first. Stay signed out here. |
 | Visit another site | `BLOCK` the visit. |
 
-`ALLOWED_DOMAINS` lists permitted domains. `HIGH_IMPACT_ACTIONS` lists actions requiring approval. You can try this offline even if you skipped Exercise 1. It only classifies examples. It opens no pages or approval dialogs. Cost <code>$0</code>.
+`ALLOWED_DOMAINS` lists permitted domains. `HIGH_IMPACT_ACTIONS` lists actions requiring approval. You can try this offline even if you skipped Exercise 1. It only sorts examples and opens no pages. Cost <code>$0</code>.
 
-**Try it.** Expand the code and save it as `check.py`. In a terminal in that folder, run `py check.py` on Windows or `python3 check.py` on macOS or Linux. Look for `policy checks passed`. If it’s missing, check the error before connecting a browser.
+**Try it.** Expand the code and save it as `check.py`. In a terminal, [activate the `.venv` from C1](../resources/setup-guide.en.md#stage-3), go to the file’s folder and run `python check.py`. Look for `policy checks passed`. If it’s missing, check the error before connecting a browser.
 
 <details markdown="1">
 <summary>Copy the Python code for Exercise 2 and explore optional tools</summary>
@@ -431,8 +431,6 @@ Two “Register now” buttons? [Locate](https://playwright.dev/python/docs/loca
 - Can the assistant finish a series of tasks? See [OSWorld 2.0](https://osworld-v2.xlang.ai/).
 - Can text on a page mislead the assistant? See [Brave’s example](https://brave.com/blog/indirect-prompt-injection/).
 
-Before comparing OSWorld scores, check the tasks, what counts as success, the step limit and the harness.
-
 <a id="-recommended-tools-by-use-case"></a>
 <a id="-featured-projects-templates--sdks--tool-collections"></a>
 
@@ -452,7 +450,7 @@ Before comparing OSWorld scores, check the tasks, what counts as success, the st
 <tr><td><a href="https://support.google.com/chrome/answer/16283624?hl=en">Google Chrome Help: Gemini in Chrome</a></td><td>Check account eligibility.</td><td>Gradual rollout varies by platform and region.</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">Executor / framework</th><td><a href="https://github.com/anthropics/claude-quickstarts">claude-quickstarts</a></td><td>Study the official desktop demo.</td><td>Check account access and networking in the container.</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+<tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">Executor / framework</th><td><a href="https://github.com/anthropics/claude-quickstarts">claude-quickstarts</a></td><td>Study the official desktop demo.</td><td>Check account access and networking in the container.</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/browser-use/browser-use">browser-use</a></td><td>Complete a web task step by step.</td><td>Manage resources and permissions for multiple browsers.</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/microsoft/playwright-mcp">playwright-mcp</a></td><td>Connect a browser to an assistant.</td><td>Restrict sites, actions and data separately.</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/cortex-docs/cortex">cortex</a></td><td>Turn API specifications into typed MCP tools.</td><td>gRPC exposes schema resources but no callable methods.</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
@@ -506,7 +504,7 @@ For speech, start with the first two links. For an example of how a model contro
 - [ ] I can explain why checking the time doesn’t allow registration.
 - [ ] I know when to say “Time not listed”.
 - [ ] I can name the tool, allowed actions and stopping point.
-- [ ] **Browser test** If skipped, mark “Not tested”. Otherwise check `Example Domain` against the URL, screenshot and log. Mark incomplete evidence “Unverified”.
+- [ ] **Browser test** If skipped, mark “Not tested”. Otherwise check `Example Domain` against the URL, screenshot and log. Mark incomplete evidence “Unconfirmed”.
 - [ ] **For builders** I can explain `ALLOW`, `ASK` and `BLOCK` and ran Exercise 2.
 - [ ] **When comparing OSWorld scores**, I check the tasks, scoring rules, step limit and harness.
 

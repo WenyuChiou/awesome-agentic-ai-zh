@@ -45,7 +45,7 @@
 <tbody>
 <tr><td><strong>A · 直接用 AI Agent</strong></td><td>用 <a href="https://muse.ai/">Meta Muse</a> 這類 App <a href="branches/for-everyday-users.md#reminder-practice">把一則訊息整理成提醒草稿</a>，免寫程式。</td></tr>
 <tr><td><strong>B · 開發或寫程式</strong></td><td>請 <strong>Coding agent</strong> 在你的資料夾裡改檔案。先<a href="tracks/cli/A1-cli-intro.md">改一行，再還原</a>。</td></tr>
-<tr><td><strong>C · 自己建一套 Agentic Workflow</strong></td><td>想自己設計工作流程？從 <a href="stages/03-tool-use-and-hello-agent.md">C1 的模擬天氣工具</a> 開始。第一次寫程式，先看<a href="resources/first-python.md#developer-tools">開發前準備</a>。</td></tr>
+<tr><td><strong>C · 自己建一套 Agentic Workflow</strong></td><td>自己寫程式，把步驟接成工作流程。先到 C1 做一個<a href="stages/03-tool-use-and-hello-agent.md">會回答「台北幾度」的小工具</a>。第一次寫程式，先看<a href="resources/first-python.md#developer-tools">開發前準備</a>。</td></tr>
 </tbody>
 </table>
 </div>
@@ -53,9 +53,9 @@
 <a id="從-stage-0-到-stage-8另有-stage-75-閱讀站"></a>
 <a id="-課程地圖"></a>
 ## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" alt=""> 課程地圖
-三條路線都會用到前面四章。熟悉的部分可以跳過，也可以[按情境挑練習](#依工作或日常需要挑練習)，或[安排學習計畫](resources/study-plan.md)。
+三條路線都會用到前面四章。熟悉的部分可以跳過，也可以[按情境挑練習](#依工作或日常需要挑練習)，或[請 AI 陪你練](resources/study-plan.md)。
 
-<a id="共用基礎stage-02"></a>**要花多久？** 每週學 5–8 小時，**路線 A 約 2 週、B 約 8–10 週、C 約 16–22 週**，都包含共用基礎。這是安排參考，不是截止日期。
+<a id="共用基礎stage-02"></a>**要花多久？** 每週學 5–8 小時，**路線 A 約 2 週、B 約 8–10 週、C 約 16–22 週**，包含共用基礎、閱讀，以及換成自己的例子再做一次。各章寫的分鐘數，只算跟著做一遍。
 
 ### 共用基礎：Stage 0–3
 
@@ -74,7 +74,7 @@
 [試一次餐費報帳](stages/00-foundations.md#expense-practice)　用三筆餐費，請助手分開算出花了多少、能報多少。
 
 <a id="track-a使用現成的-agent"></a><a id="track-a直接使用-ai-agent"></a>
-### 路線 A：直接使用 AI Agent
+### 路線 A：直接用 AI Agent
 用手機或網頁就能做，不用學終端機。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="路線 A 各章比較">
@@ -91,18 +91,18 @@
 
 <a id="track-a使用-cli-agent-把工作做完"></a><a id="track-b用-coding-agent-開發"></a>
 ### 路線 B：用 Coding agent 開發
-**Coding agent** 是能讀檔、改檔、執行指令的助手。到 [B1](tracks/cli/A1-cli-intro.md) 試改一行，桌面程式或編輯器都能練。你也可以在終端機打指令，這種操作方式叫命令列介面（Command-Line Interface，CLI）。
+**Coding agent** 是能讀檔、改檔、執行指令的助手。需要一台電腦。到 [B1](tracks/cli/A1-cli-intro.md) 試改一行，桌面程式或編輯器都能練。你也可以在終端機打指令，這種操作方式叫命令列介面（Command-Line Interface，CLI）。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="路線 B 各章比較">
 <table align="center">
 <thead><tr><th scope="col" width="31%">章節</th><th scope="col">這章學什麼</th></tr></thead>
 <tbody>
 <tr><td><strong>B1</strong> · <a href="tracks/cli/A1-cli-intro.md">改一行，再還原</a></td><td><strong>照著說明打指令，怎麼找不到檔案？</strong><br>讓助手進資料夾找原因，只改一行，再練習還原。</td></tr>
-<tr><td><strong>B2</strong> · <a href="tracks/cli/code-and-test.md">改程式</a></td><td><strong>改完程式，怎麼知道沒弄壞？</strong><br>買菜清單漏了過期的蛋。請助手修好，用測試和 Git 自己驗收。</td></tr>
-<tr><td><strong>B3</strong> · <a href="tracks/cli/A2-cli-workflow.md">存規則</a></td><td><strong>每次都要重講一次嗎？</strong><br>把「改完跑測試」存成規則，開新對話它還記得。再把分享前檢查做成<strong>技能（Skill）</strong>。</td></tr>
+<tr><td><strong>B2</strong> · <a href="tracks/cli/code-and-test.md">改程式，跑測試</a></td><td><strong>改完程式，怎麼知道沒弄壞？</strong><br>買菜清單漏了過期的蛋。請助手修好，用測試和 Git 自己驗收。</td></tr>
+<tr><td><strong>B3</strong> · <a href="tracks/cli/A2-cli-workflow.md">存規則，做 Skill</a></td><td><strong>每次都要重講一次嗎？</strong><br>把「改完跑測試」存成規則，開新對話它還記得。再把分享前檢查做成<strong>技能（Skill）</strong>。</td></tr>
 <tr><td><strong>B4</strong> · <a href="stages/05-claude-code-ecosystem.md">接工具</a></td><td><strong>食譜放在別的資料夾，助手讀得到嗎？</strong><br>用模型上下文協定（Model Context Protocol，<strong>MCP</strong>）接上食譜，只開放讀取，再確認它讀不到旁邊的日記。</td></tr>
-<tr><td><strong>B、C 共用</strong> · <a href="stages/harness-and-loop.md">邊界、Harness、Loop</a></td><td><strong>哪些事它可以自己做，哪些要先問我？</strong><br>路線 B 改助手現成的設定。</td></tr>
-<tr><td><strong>B5</strong> · <a href="tracks/cli/A3-cli-production.md">跑完整流程</a></td><td><strong>從一句話的需求，怎麼走到新版本？</strong><br>先看計畫，再讓助手改。上傳後由 GitHub 再測一次，最後由你決定要不要合併。</td></tr>
+<tr><td><strong>B、C 共用</strong> · <a href="stages/harness-and-loop.md">邊界、Harness 與 Loop</a></td><td><strong>哪些事它可以自己做，哪些要先問我？</strong><br>路線 B 改助手現成的設定。</td></tr>
+<tr><td><strong>B5</strong> · <a href="tracks/cli/A3-cli-production.md">從需求跑到合併</a></td><td><strong>從一句話的需求，怎麼走到新版本？</strong><br>先看計畫，再讓助手改。上傳後由 GitHub 再測一次，最後由你決定要不要合併。</td></tr>
 </tbody>
 </table>
 </div>
@@ -118,21 +118,22 @@
 <thead><tr><th scope="col" width="31%">章節</th><th scope="col">這章學什麼</th></tr></thead>
 <tbody>
 <tr><td><strong>C1</strong> · <a href="stages/03-tool-use-and-hello-agent.md">工具與迴圈</a></td><td><strong>助手怎麼查到台北的氣溫？</strong><br>先檢查城市和單位。練習工具固定回傳 26°C，方便核對，查即時氣溫才需要接天氣資料。</td></tr>
-<tr><td><strong>C2</strong> · <a href="stages/06-memory-rag.md">記憶與查資料</a></td><td><strong>開館時間和我的偏好，哪個要重新查？</strong><br>先查公告再回答，這叫檢索增強生成 <strong>RAG</strong>（Retrieval-Augmented Generation）。偏好經同意後才記住。</td></tr>
+<tr><td><strong>C2</strong> · <a href="stages/06-memory-rag.md">查資料、記偏好</a></td><td><strong>開館時間和我的偏好，哪個要重新查？</strong><br>先查公告再回答，這叫檢索增強生成 <strong>RAG</strong>（Retrieval-Augmented Generation）。偏好經同意後才記住。</td></tr>
 <tr><td><strong>C3</strong> · <a href="stages/04-agent-frameworks.md">排流程</a></td><td><strong>寫簡介前一定要查資料嗎？</strong><br>畫出「先查再寫」和「直接寫」兩條路。兩條路都要等人確認。</td></tr>
-<tr><td><strong>B、C 共用</strong> · <a href="stages/harness-and-loop.md">邊界、Harness、Loop</a></td><td><strong>助手一直重試，什麼時候該停？</strong><br>路線 C 自己寫這些規則。</td></tr>
+<tr><td><strong>B、C 共用</strong> · <a href="stages/harness-and-loop.md">邊界、Harness 與 Loop</a></td><td><strong>助手一直重試，什麼時候該停？</strong><br>路線 C 自己寫這些規則。</td></tr>
 <tr><td><strong>C4</strong> · <a href="stages/07-multi-agent-production.md">上線</a></td><td><strong>改了一版，怎麼知道有變好？</strong><br>用評測（Evaluation，<strong>Eval</strong>）找出哪裡錯。中斷後再試，也不會重複寄信。</td></tr>
 </tbody>
 </table>
 </div>
 
 <a id="bc-shared"></a>
-### B、C 共用：設邊界、調 Harness、跑 Loop
+### B、C 共用：邊界、Harness 與 Loop
 做完 B4 或 C3，兩條路線在這裡會合。**路線 B 調整現成的設定，路線 C 自己寫。**
 
 - [設邊界](stages/harness-and-loop.md#boundaries)　它想刪檔案，會先問我嗎？
 - [調 Harness](stages/harness-and-loop.md#harness)　怎麼讓檢查每次都跑，不靠它記得？
 - [跑 Loop](stages/harness-and-loop.md#loop)　沒做好，要讓它再試幾次？
+- [請另一個助手挑錯](stages/review-and-trim.md#review)，再[精簡規則](stages/review-and-trim.md#trim)　換了新模型，哪些規則可以刪？
 
 ### 選修：學完再挑
 - [操作網頁](stages/08-agent-interfaces.md)　三條路線都能學。只想查上課時間，助手該按「立即報名」嗎？
@@ -140,7 +141,7 @@
 
 **什麼時候能開始做[結業專題（Capstone）](CAPSTONE.md)？**　[記錄學習進度](PROGRESS.md)
 
-- **路線 A** 核對過一則提醒草稿，就能[整理報價和週報](CAPSTONE.md#track-a-project)。
+- **路線 A** 做完 A1 的提醒草稿，就能[用助手比價](CAPSTONE.md#track-a-project)。A1–A4 都做過會更順。
 - **路線 B** 完成 Stage 0–3、B1–B5 和 B、C 共用，就能做同一個專題。
 - **路線 C** 通過 Stage 0–3、C1–C4 和 B、C 共用的自我檢查，就能[做一個比價工具](CAPSTONE.md#track-b-project)。
 
@@ -151,7 +152,7 @@
 - C1 · 查一次、看結果，再決定要不要繼續。這是 **Agent Loop**。
 - C2 · 選出這次要給模型的資料，叫 **Context Engineering**。長期記憶（long-term memory）可以保存你偏好的單位。替文件片段補上地名再建立索引，是情境檢索（contextual retrieval）的一種做法。
 - C3 · 先畫工作流程圖（**Workflow Graph**），再用框架實作。知道城市就查天氣，沒寫城市就先問。
-- B、C 共用 · 可用的工具和必須遵守的規則，都是執行環境（**Harness**）的一部分。
+- B、C 共用 · 可用的工具和必須遵守的規則，都是執行架構（**Harness**）的一部分。
 - C4 · 寄出天氣通知前，先等人確認（Human-in-the-loop）。
 - 進階設計 · 可以先規劃、執行、回看結果（Plan–Act–Reflect，簡稱 PAR loop），也可以請另一個 Agent 按標準評分（agent-as-judge）。
 
@@ -160,7 +161,7 @@
 
 <a id="依你的身分繼續走"></a>
 ### 依工作或日常需要挑練習
-![你想先試哪件事？挑一個練習就好，不用等到最後一章。](resources/diagrams/branch-decision-tree.svg)
+![你想先試哪件事？五種角色各有一個練習，挑一個就好，不用等到最後一章。](resources/diagrams/branch-decision-tree.svg)
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="你想先試哪件事？挑一個練習就好，不用等到最後一章。">
 <table align="center">
@@ -186,12 +187,10 @@
 等我回答後，對照原文告訴我哪裡理解錯了。
 ```
 
-下次想接著練，記得把這次的問題和答案存下來。
-
 <a id="-先收藏的學習入口"></a>
 <a id="-常用學習資源"></a>
 ## <img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" alt=""> 常用學習資源
-- 星星越多，越建議先讀。更多選擇見[完整資源清單](RESOURCES.md)。
+- 星星越多，越建議先讀。
 - 要安裝終端機助手（CLI Agent），或透過[應用程式介面（API）](resources/first-python.md)向[大型語言模型（LLM）](stages/01-llm-basics.md)提問，請看[設定指南](resources/setup-guide.md)。
 
 <div class="reader-reference-table" role="region" tabindex="0" aria-label="學習資源比較">
@@ -199,7 +198,7 @@
   <thead><tr><th>用途</th><th>入口</th><th>什麼時候用？</th><th>重要性</th></tr></thead>
   <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">開始</th><td><a href="resources/setup-guide.md">零基礎設定指南</a></td><td>第一次安裝工具</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="docs/HOW_TO_USE.md">如何使用這份教材</a></td><td>準備做第一個練習</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="docs/HOW_TO_USE.md">寫程式的練習怎麼做（路線 C）</a></td><td>準備做第一個練習</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
     <tr><td><a href="PROGRESS.md">學習進度表</a></td><td>記下進度，找下一站</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
   </tbody>
   <tbody>

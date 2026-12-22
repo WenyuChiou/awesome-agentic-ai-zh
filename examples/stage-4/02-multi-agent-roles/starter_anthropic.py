@@ -1,4 +1,4 @@
-r"""Stage 4 練習 2 Path B：用 Anthropic 跑同一個三角色 CrewAI 流程。
+r"""C3 練習 2 Path B：用 Anthropic 跑同一個三角色 CrewAI 流程。
 
 CrewAI 用 provider-prefixed model string 選擇後端；
 ``crewai[anthropic]`` 會安裝 Anthropic provider，這份範例再固定 model ID。

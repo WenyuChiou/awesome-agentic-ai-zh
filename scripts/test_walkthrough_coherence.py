@@ -313,6 +313,8 @@ def test_current_agent_returns_memory_and_typed_safe_exits(page: Path) -> None:
     assert calls[0][1]["callbacks"] == ["trace"]
 
     assert run("https://arxiv.org.evil/abs/2210.03629")["reason"] == "source_not_allowed"
+    # urlparse itself raises ValueError here, before the allowlist check runs.
+    assert run("https://[arxiv.org/abs/2210.03629")["reason"] == "source_not_allowed"
     assert run("https://arxiv.org/abs/2210.03629", max_graph_steps=9)["reason"] == "invalid_step_budget"
 
     class ExhaustedGraph:

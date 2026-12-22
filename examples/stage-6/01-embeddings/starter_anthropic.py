@@ -1,4 +1,4 @@
-"""Stage 6 練習 1：用 OpenAI 的文字向量和本機結果比較。
+"""C2 練習 1：用 OpenAI 的文字向量和本機結果比較。
 
 這是選用的 Path B。先安裝 requirements.txt 的套件，將 OpenAI 金鑰設為
 環境變數 OPENAI_API_KEY，再執行 python starter_anthropic.py。

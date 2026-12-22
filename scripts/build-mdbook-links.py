@@ -29,10 +29,11 @@ ARROWS = {
     ("tracks/cli/A3-cli-production.html", "next"): "CAPSTONE.html#track-a-project",
     ("stages/03-tool-use-and-hello-agent.html", "prev"): "stages/tools-and-skills.html",
     ("stages/04-agent-frameworks.html", "next"): "stages/harness-and-loop.html",
-    ("stages/07-multi-agent-production.html", "prev"): "stages/harness-and-loop.html",
-    # Tracks B and C both pass through this page. Its text links to both next lessons.
+    ("stages/07-multi-agent-production.html", "prev"): "stages/review-and-trim.html",
+    ("stages/07-multi-agent-production.html", "next"): "CAPSTONE.html#track-b-project",
+    # Tracks B and C both pass through these two pages. Their text links to both tracks.
     ("stages/harness-and-loop.html", "prev"): None,
-    ("stages/harness-and-loop.html", "next"): None,
+    ("stages/review-and-trim.html", "next"): None,
 }
 HTML_ID = re.compile(r"""\sid=["']([^"']+)["']""")
 

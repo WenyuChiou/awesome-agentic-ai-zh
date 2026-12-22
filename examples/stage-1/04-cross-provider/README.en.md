@@ -4,8 +4,8 @@
 
 # Exercise 4: Cross-Provider Comparison (Claude / GPT / Gemini)
 
-Corresponds to [Stage 1 — LLM Basics](../../../stages/01-llm-basics.en.md) Exercise 4.
-> 🎓 **How to use this**: First run the provided `starter.py` (`python starter.py`), then change exactly one small thing and run the existing test again: `python test.py`. If the test fails, undo or fix that one change and try again. You do not need to rename the file or rewrite the whole solution. See [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md) for the full method.
+Corresponds to [Stage 1 — Language Models](../../../stages/01-llm-basics.en.md) Exercise 4.
+> 🎓 **How to use this**: First run the provided `starter.py` (`python starter.py`), then change exactly one small thing and run the existing test again: `python test.py`. If the test fails, undo or fix that one change and try again. You do not need to rename the file or rewrite the whole solution. See [`docs/HOW_TO_USE.en.md`](../../../docs/HOW_TO_USE.en.md) for the full method.
 
 ## Why compare
 
@@ -19,16 +19,23 @@ Compare token usage, cost and how long you waited for each response (latency). Y
 
 ## How to run
 
+**Budget** Local runs cost $0, each time and for the whole chapter. In the cloud, start with one short question per provider and pay for what you use. Check the official pricing pages first and set a limit you’re comfortable with.
+
+The steps below use cloud models (Path B). If you don’t have a cloud key, start with [Path A](#path-a) further down, which uses Ollama on your computer.
+
 ```bash
 pip install -r requirements.txt
 
-# Set at least one. Any provider without a key is skipped, not crashed on
+# Set at least one. Any provider without a key is skipped
 export ANTHROPIC_API_KEY=sk-ant-...
 export OPENAI_API_KEY=sk-...
 export GOOGLE_API_KEY=...
 
 python starter.py
 ```
+
+- **PowerShell** Set a key like this instead: `$env:ANTHROPIC_API_KEY = "sk-ant-..."`. Change the name for the other two.
+- **Python from `uv`** Skip the `pip` line and use `uv run --python 3.12 --with-requirements requirements.txt python starter.py` as the last line.
 
 Expected output (sample):
 
@@ -43,7 +50,7 @@ AGI (artificial general intelligence) can learn and solve problems across domain
 [OpenAI / gpt-5-mini]  latency=612ms  in=24 out=49
 Narrow AI specializes in a specific task (chess, recognition); AGI by contrast has...
 
-✅ Exercise 4 passed — got responses from 2 providers; compare style / length / cost
+✅ Exercise 4 done: 2 answers received. Compare wording, length and cost
 ```
 
 ## Validate the logic without spending money
@@ -52,36 +59,37 @@ Narrow AI specializes in a specific task (chess, recognition); AGI by contrast h
 python test.py
 ```
 
-All 4 tests replace the SDKs with `unittest.mock.patch`:
+All 5 tests replace the SDKs with `unittest.mock.patch`. The `⚠ skip` lines in between appear because the tests leave out keys on purpose. You can ignore them.
 
 ```
 ✅ test_skip_when_no_key
 ✅ test_compare_returns_only_valid_replies
 ✅ test_reply_dataclass_shape
 ✅ test_compare_one_provider_set
+✅ test_openai_request_uses_reasoning_model_limit
 
-🎉 全部通過 — Cross-provider 邏輯正確（skip-on-missing-key 已驗）
+🎉 all pass — Cross-provider ...
 ```
 
-## Program structure walkthrough
+## What the program does
 
-| Section | What it does |
+| Part | What it does |
 |---|---|
-| `Reply` dataclass | Normalizes the three SDKs' separate Response objects into 4 shared fields (text/in/out/latency) |
-| `call_claude / call_openai / call_gemini` | One wrapper per SDK; returns `None` when the key is missing |
-| `compare(prompt)` | Runs all three callers, skips the `None`s, returns the list of valid replies |
-| `__main__` | Prints the comparison table and self-checks |
+| `Reply` | Each company returns a different format. This puts them into the same fields, such as the answer, tokens used and waiting time |
+| `call_claude / call_openai / call_gemini` | Asks one company each. Returns `None` when its key is missing |
+| `compare(prompt)` | Asks all three, skips each `None` and lists the answers it received |
+| `__main__` | Prints the comparison, then runs the self-check |
 
 ## Common pitfalls
 
-1. **The three SDKs have very different API shapes** — Anthropic uses `messages.create`, OpenAI uses `chat.completions.create`, Google uses `models.generate_content`. **Only a shared dataclass makes them comparable**
-2. **The token fields are named differently** — Anthropic has `input_tokens / output_tokens`, OpenAI has `prompt_tokens / completion_tokens`, Google has `prompt_token_count / candidates_token_count`
-3. **A missing key should skip, not raise** — production code always needs this guard; a production agent must not die entirely because one provider is down
-4. **Not capturing latency** — you only find out who is slow after the run, and production routing needs that data
+1. **Each company has its own call.** Anthropic uses `messages.create`, OpenAI uses `chat.completions.create` and Google uses `models.generate_content`. Put the results into the same fields before you compare them.
+2. **The token fields have different names.** Anthropic has `input_tokens / output_tokens`, OpenAI has `prompt_tokens / completion_tokens`, and Google has `prompt_token_count / candidates_token_count`.
+3. **One missing key stops everything.** Skip that company and carry on. The same goes for a live product: when one company is down, the others should still answer.
+4. **No waiting time recorded.** You can’t compare speed after the run is over. In a live product, this number helps you decide which company to ask first.
 
 ## Want more providers?
 
-OpenRouter, Mistral, Cohere, Groq, and other services may expose OpenAI-compatible endpoints, but do not assume changing only `base_url` gives full compatibility. Also verify the model ID, authentication, supported parameters, tool schema, response/usage fields, rate limits, and error format:
+OpenRouter, Mistral, Cohere, Groq and other services have OpenAI-compatible addresses, but changing `base_url` may not be enough. Also check the model name, sign-in method, supported parameters, tool schema, response and usage fields, rate limits and error messages:
 
 ```python
 client = OpenAI(
@@ -90,13 +98,17 @@ client = OpenAI(
 )
 ```
 
-## 🦙 Path B — add a local Ollama as a fourth point of comparison
+<a id="path-a"></a>
 
-`call_openai` already uses an OpenAI-compatible client. For Ollama, change `base_url` and `model`, then use this exercise's tests to verify response, usage, and tool support:
+## 🦙 Path A — add a local Ollama as a fourth point of comparison
+
+Open Ollama, then run `ollama pull gemma4:e4b` to download the model.
+
+Open `starter.py` and paste the code below just above `def compare`. It’s very close to `call_openai`. Only the address, the model and the answer-length settings change.
 
 ```python
 def call_ollama(prompt: str) -> Reply | None:
-    """Local Ollama (gemma4:e4b or qwen2.5:3b). Returns None if it isn't installed, never crashes."""
+    """Ask Ollama on this computer. Returns None if it isn't open, so the program skips it."""
     import requests
     try:
         requests.get("http://localhost:11434/api/tags", timeout=2)
@@ -108,6 +120,7 @@ def call_ollama(prompt: str) -> Reply | None:
     r = client.chat.completions.create(
         model="gemma4:e4b",
         max_tokens=200,
+        reasoning_effort="none",  # thinking could use up all 200 tokens before the answer
         messages=[{"role": "user", "content": prompt}],
     )
     return Reply(
@@ -120,10 +133,14 @@ def call_ollama(prompt: str) -> Reply | None:
     )
 ```
 
-Add `call_ollama` to the caller list in `compare()` to see a four-provider comparison. The local path has no provider model API bill, but downloads, hardware, electricity, and waiting still have costs. Measure latency and quality on your machine with the same fixed tests.
+Next, find `for fn in (call_claude, call_openai, call_gemini):` in `compare()` and add `, call_ollama` after `call_gemini`. Save the file and run `python starter.py` again.
+
+You’ll see Ollama’s answer even without any cloud keys. If you see `⚠ skip call_ollama`, Ollama isn’t open yet.
+
+Local runs have no API bill, but they take storage, electricity and time. To find out which one is faster or answers better, try the same question on your own computer.
 
 ## Extensions
 
-- **Cost comparison** → wire in the PRICING dict from [the Stage 1 pricing exercise](../../../stages/01-llm-basics.en.md) and print a dollar-cost column
-- **Run the same prompt N times and average** → add a for-loop inside `compare()` and look at the latency stdev
-- **Add a quality eval** → bring in a fourth LLM as a judge and score each reply (C4 Exercise 2 covers this)
+- **Compare costs**: use `PRICING` from [the Stage 1 pricing exercise](../../../stages/01-llm-basics.en.md) and print one more column in dollars.
+- **Run it a few times**: add a loop inside `compare()`, ask the same question five times and see how much the waiting time changes.
+- **Ask another model to score**: let a fourth model grade each answer. C4 Exercise 2 shows how.

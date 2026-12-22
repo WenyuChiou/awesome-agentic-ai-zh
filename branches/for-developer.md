@@ -34,7 +34,7 @@
 
 ## 🎯 學習目標
 
-做完這一頁的練習，試著回答四個問題。
+讀完這一頁、做完練習，試著回答四個問題。
 
 1. 你選了哪個工具？在哪裡使用它？
 2. 你怎麼限制它能讀的檔案、能執行的指令和能連線的網站？
@@ -46,10 +46,10 @@
 ## 🧩 八個核心詞
 
 - **IDE／Surface（整合開發環境／操作介面）**：你可以在 IDE 裡寫程式、找錯誤。Surface 指你在哪裡操作助手，例如終端機、編輯器或網頁。能在 IDE 裡用，不代表它只能在 IDE 裡工作。
-- **Coding Agent／Harness（程式代理／代理執行框架）**：程式代理會讀檔、用工具改程式，再看執行結果。Harness 把模型、工具和規則接在一起。只開放讀取時，助手就不能寫檔。兩者常放在同一產品裡，但不是同一個意思。
+- **Coding Agent／Harness（程式代理／執行架構）**：程式代理會讀檔、用工具改程式，再看執行結果。Harness 把模型、工具和規則接在一起。只開放讀取時，助手就不能寫檔。兩者常放在同一產品裡，但不是同一個意思。
 - **Provider／Router（供應商／路由器）**：供應商提供模型服務。路由器負責把請求轉給合適的供應商。專案的檔案權限要另外設定。
 - **Model／Runtime（模型／執行環境）**：模型產生文字或程式碼。執行環境讓模型在你的電腦或伺服器上運作。裝好執行環境，還得另外接上工具才能改檔。
-- **Sandbox（沙箱）** 限制程式能讀寫哪些檔案、能否連網。先看執行環境是否真的啟用限制。只在提示詞寫「請勿改檔」，程式可能仍有寫入權限。
+- **Sandbox（沙箱）**：限制程式能讀寫哪些檔案、能否連網。先看執行環境是否真的啟用限制。只在提示詞寫「請勿改檔」，程式可能仍有寫入權限。
 - **Approval（人工批准）**：測試通過後，推送（push）、合併（merge）或部署（deploy）前，仍要先取得同意。
 - **Diff／Rollback（差異／回復）**：先看 Diff，確認哪些檔案改了什麼。需要回復時，先確認會撤銷哪些變更，再執行 Rollback。
 - **Eval／Observability（評測／可觀察性）**：用同一組案例評測結果。想知道哪一步出了錯，就查執行軌跡、紀錄、費用和錯誤訊息。
@@ -129,9 +129,14 @@ git diff --check
 <td align="left">同一個 Coding Agent 可以在多個入口工作</td>
 </tr>
 <tr>
-<td align="left">把 GitHub issue 交給 cloud agent</td>
-<td align="left"><a href="https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent"><img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt='' width="24" height="24" align="middle" /> GitHub Copilot cloud agent</a></td>
-<td align="left">可以看懂 cloud agent 與 IDE agent mode 的差別</td>
+<td align="left">把 GitHub issue 交給雲端的 Copilot</td>
+<td align="left"><a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github"><img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt='' width="24" height="24" align="middle" /> GitHub Copilot in the cloud</a></td>
+<td align="left">說得出在雲端跑和在編輯器裡跑差在哪裡</td>
+</tr>
+<tr>
+<td align="left">有個人 Google 帳號，想先看計畫再改檔</td>
+<td align="left"><a href="https://antigravity.google/docs/getting-started/"><img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt='' width="24" height="24" align="middle" /> Google Antigravity</a></td>
+<td align="left">可以切到計畫模式：先讀檔、列步驟，你同意才改</td>
 </tr>
 <tr>
 <td align="left">使用開源、可換 Provider 的工具</td>
@@ -155,7 +160,7 @@ git diff --check
 
 1. [Claude Code permissions](https://code.claude.com/docs/en/permissions)：`allow`、`ask`、`deny` 各代表什麼？
 2. [OpenAI Codex agent approvals & security](https://learn.chatgpt.com/docs/agent-approvals-security)：Sandbox、Approval 與網路控制怎麼一起工作？
-3. [GitHub Copilot cloud agent](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent)：Cloud agent 和 IDE agent mode 在哪裡執行？
+3. [GitHub Copilot in the cloud](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github)：在雲端跑和在編輯器裡跑，差在哪裡？
 4. [Pi — Permissions & Containerization](https://github.com/earendil-works/pi#permissions--containerization)：沒有內建 permission sandbox 時，責任落在哪裡？
 5. [OpenRouter provider selection](https://openrouter.ai/docs/guides/routing/provider-selection)：Router 如何選 Provider？
 6. [Ollama docs](https://docs.ollama.com/)：Local Model Runtime 提供什麼，又沒有提供什麼？
@@ -165,16 +170,17 @@ git diff --check
 
 ## ⭐ 精選工具與專案
 
-<small>工具身分、Surface、授權與 repository 狀態於 2026-12-16 UTC 依官方文件與 GitHub API 查核。推薦度是本學習地圖的編輯評分，不是 GitHub stars 或效能排名。</small>
+<small>工具身分、Surface、授權與 repository 狀態於 2026-12-16 UTC 依官方文件與 GitHub API 查核。Google Antigravity 於 2026-12-22 查核。推薦度是本學習地圖的編輯評分，不是 GitHub stars 或效能排名。</small>
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="資源表（分類、用途與限制）">
 <table align="center">
 <thead><tr><th scope="col">分類</th><th scope="col">專案／文件</th><th scope="col">評分</th><th scope="col">用途</th><th scope="col">限制</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">官方／商業 Coding Agents</th><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt='' width="24" height="24" align="middle" /> <strong><a href="https://code.claude.com/docs/en/overview">Claude Code</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding agent</div><div data-field="surface"><strong>主要 Surface：</strong>CLI／IDE／desktop／cloud</div><div data-field="use">學 permission、sandbox、project rules 與完整 workflow</div></td><td><div data-field="status">商業；permission prompt 要保留，先從小 repo 開始</div></td></tr>
+<tr><th scope="rowgroup" rowspan="5" align="center" valign="middle" width="80">官方／商業 Coding Agents</th><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt='' width="24" height="24" align="middle" /> <strong><a href="https://code.claude.com/docs/en/overview">Claude Code</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding agent</div><div data-field="surface"><strong>主要 Surface：</strong>CLI／IDE／desktop／cloud</div><div data-field="use">學 permission、sandbox、project rules 與完整 workflow</div></td><td><div data-field="status">商業；permission prompt 要保留，先從小 repo 開始</div></td></tr>
 <tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt='' width="24" height="24" align="middle" /> <strong><a href="https://github.com/openai/codex">codex</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding agent</div><div data-field="surface"><strong>主要 Surface：</strong>app／CLI／IDE／cloud</div><div data-field="use">比較同一代理在本機與遠端的不同工作方式</div></td><td><div data-field="status">活躍；repo 程式碼為 Apache-2.0，app／cloud 依服務條款；不要關掉必要 Approval 或放大 workspace 權限</div></td></tr>
-<tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt='' width="24" height="24" align="middle" /> <strong><a href="https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent">GitHub Copilot</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding agent／code assistant</div><div data-field="surface"><strong>主要 Surface：</strong>GitHub／IDE／CLI／app</div><div data-field="use">從 IDE 協作走到 issue、branch 與 PR</div></td><td><div data-field="status">商業；Cloud agent 與 IDE mode 權限不同，產出仍需人工 review</div></td></tr>
+<tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt='' width="24" height="24" align="middle" /> <strong><a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github">GitHub Copilot</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding agent／code assistant</div><div data-field="surface"><strong>主要 Surface：</strong>GitHub／IDE／CLI／app</div><div data-field="use">從 IDE 協作走到 issue、branch 與 PR</div></td><td><div data-field="status">商業；雲端和編輯器裡的權限不同，產出仍需人工 review</div></td></tr>
 <tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/grok.png" alt='' width="24" height="24" align="middle" /> <strong><a href="https://docs.grok.com/build">Grok Build（原 Cursor）</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding agent + AI editor</div><div data-field="surface"><strong>主要 Surface：</strong>IDE／CLI／cloud／SDK</div><div data-field="use">比較 editor、background agent 與其他 Surface</div></td><td><div data-field="status">商業；每個 Surface 的權限與資料邊界要分開確認</div></td></tr>
+<tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt='' width="24" height="24" align="middle" /> <strong><a href="https://antigravity.google/docs/getting-started/">Google Antigravity</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding agent</div><div data-field="surface"><strong>主要 Surface：</strong>app／IDE／CLI／cloud</div><div data-field="use">先看計畫再改檔，也能讓多個助手分工</div></td><td><div data-field="status">商業；CLI 和雲端版預設可能不問就改檔，先查權限設定</div></td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle" width="80">開源 Coding Agents／Harnesses</th><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/opencode.svg" alt='' width="24" height="24" align="middle" /> <strong><a href="https://github.com/anomalyco/opencode">opencode</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding agent／harness</div><div data-field="surface"><strong>主要 Surface：</strong>terminal／desktop</div><div data-field="use">切換 Provider 或相容 endpoint</div></td><td><div data-field="status">活躍；MIT；<code>AGENTS.md</code> 優先，缺少時才用 <code>CLAUDE.md</code></div></td></tr>
@@ -185,12 +191,11 @@ git diff --check
 <tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/openhands.svg" alt='' width="24" height="24" align="middle" /> <strong><a href="https://github.com/OpenHands/OpenHands">OpenHands</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>software-development agent platform</div><div data-field="surface"><strong>主要 Surface：</strong>web／CLI／SDK／cloud</div><div data-field="use">在隔離環境中處理較完整的 issue</div></td><td><div data-field="status">活躍；MIT；任務越大越需要 checkpoint 與人工 review</div></td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">Workflow 支援</th><td><div data-field="entry"><strong><a href="https://github.com/obra/superpowers">superpowers</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>workflow collection</div><div data-field="surface"><strong>主要 Surface：</strong>agent plugin／skills</div><div data-field="use">參考 planning、TDD、debug 與 review 流程</div></td><td><div data-field="status">活躍；MIT；模板仍要配合自己的 repo gate</div></td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">Workflow 支援</th><td><div data-field="entry"><strong><a href="https://github.com/obra/superpowers">superpowers</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>workflow collection</div><div data-field="surface"><strong>主要 Surface：</strong>agent plugin／skills</div><div data-field="use">參考 planning、TDD、debug 與 review 流程</div></td><td><div data-field="status">活躍；MIT；範本要配合你專案自己的檢查關卡</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://github.com/yamadashy/repomix">repomix</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>repo context packer</div><div data-field="surface"><strong>主要 Surface：</strong>CLI／MCP</div><div data-field="use">整理一次性的 codebase context</div></td><td><div data-field="status">活躍；MIT；輸出前仍要排除 secret 與不必要檔案</div></td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">維護／歷史</th><td><div data-field="entry"><strong><a href="https://github.com/continuedev/continue">continue</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding agent</div><div data-field="surface"><strong>主要 Surface：</strong>CLI／VS Code／JetBrains</div><div data-field="use">閱讀開源 editor-agent 整合的歷史設計</div></td><td><div data-field="status">read-only；Apache-2.0；官方 2.0.0 是最後版本，不再積極維護</div></td></tr>
-<tr><td><div data-field="entry"><strong><a href="https://github.com/RooCodeInc/Roo-Code">Roo Code</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding agent</div><div data-field="surface"><strong>主要 Surface：</strong>VS Code extension</div><div data-field="use">閱讀多 mode 代理的設計歷史</div></td><td><div data-field="status">已封存；Apache-2.0；新專案請改用仍在維護的工具</div></td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" width="80">維護／歷史</th><td><div data-field="entry"><strong><a href="https://github.com/continuedev/continue">continue</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding agent</div><div data-field="surface"><strong>主要 Surface：</strong>CLI／VS Code／JetBrains</div><div data-field="use">閱讀開源 editor-agent 整合的歷史設計</div></td><td><div data-field="status">read-only；Apache-2.0；官方 2.0.0 是最後版本，不再積極維護</div></td></tr>
 </tbody>
 </table>
 </div>
@@ -208,7 +213,7 @@ git diff --check
 
 - 每次都要重講規則：到 [B3](../tracks/cli/A2-cli-workflow.md) 存規則、做 Skill。
 - 想接資料庫或文件：到 [B4](../stages/05-claude-code-ecosystem.md)，先練只讀的連接。
-- 怕它改壞卻沒人發現：到 [B、C 共用](../stages/harness-and-loop.md#harness)，加存檔前檢查。
+- 怕它改壞卻沒人發現：到 [B、C 共用](../stages/harness-and-loop.md#harness)，加存檔前檢查，再[請另一個助手挑錯](../stages/review-and-trim.md#review)。
 - 自己做的 Agent 要給別人用：到 [C4](../stages/07-multi-agent-production.md) 做評測、紀錄和復原。
 - 還在挑工具：看 [CLI 助手指南](../resources/cli-agents-guide.md)。
 

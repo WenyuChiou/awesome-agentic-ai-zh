@@ -66,7 +66,7 @@ python3 starter.py approve
 
 </details>
 
-Only one person should edit this practice file. The `stage` command lists A’s revision, unit price, source and check time in `.cache/review.json`.
+Only one person should edit this practice file. The `stage` command lists A’s revision, unit price, source and check time in `.cache/review.json`. In that list, `E8` is a cell in the sheet. `E08` is an email ID.
 
 1. Press Enter to reject. Check that the original workbook has not changed.
 2. **Simulate an interruption.** Rename `.cache/review.json` to `paused.json`. Run `python starter.py approve`. With the plan missing, the program should stop without writing. Record the error.

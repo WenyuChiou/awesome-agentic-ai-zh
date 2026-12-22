@@ -4,7 +4,7 @@
 
 # 練習 4：把完整 RAG 接起來
 
-← 回到 [C2 — Memory & RAG](../../../stages/06-memory-rag.md#練習-4完整-rag-流水線)
+← 回到 [C2 — 查資料、記偏好](../../../stages/06-memory-rag.md#練習-4完整-rag-流水線)
 
 **RAG（Retrieval-Augmented Generation，檢索增強生成）** 會先找資料，再讓模型看著資料回答。它像開卷考試：先翻到對的頁，再作答。
 
@@ -35,10 +35,11 @@
 
 ## ▶️ Path A（Ollama、本機免費）
 
+先打開 Ollama。需要手動啟動時，**另開一個終端機**執行 `ollama serve`，讓那個視窗保持開著，再回到原來的視窗。
+
 ```powershell
 pip install -r requirements.txt
 ollama pull qwen2.5:3b
-ollama serve
 python starter.py
 ```
 

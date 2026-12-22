@@ -5,10 +5,11 @@
 # Exercise 3: ReAct from Scratch (no framework)
 
 Corresponds to [C1 — Tool Use & Your First Agent Loop](../../../stages/03-tool-use-and-hello-agent.en.md) Exercise 3.
-> 🎓 **How to use this**: First run the provided `starter.py` (`python starter.py`), then change exactly one small thing and run the existing test again: `python test.py`. If the test fails, undo or fix that one change and try again. You do not need to rename the file or rewrite the whole solution. See [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md) for the full method.
+> 🎓 **How to use this**: First run the provided `starter.py` (`python starter.py`), then change exactly one small thing and run the existing test again: `python test.py`. If the test fails, undo or fix that one change and try again. You do not need to rename the file or rewrite the whole solution. See [`docs/HOW_TO_USE.en.md`](../../../docs/HOW_TO_USE.en.md) for the full method.
 
 > 📚 **On your first read, look for three things.** How does the assistant request a tool? How does the program return the result? When does the loop stop?
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ the most complete Chinese-language course out there — chapter-based, covering 16 production capabilities. **this exercise maps to hello-agents' ReAct chapter (paired with the [`learn_version` branch](https://github.com/jjyaoao/HelloAgents/tree/learn_version))**
+>
+> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) — a chapter-by-chapter course in Chinese. **This exercise maps to hello-agents' ReAct chapter (paired with the [`learn_version` branch](https://github.com/jjyaoao/HelloAgents/tree/learn_version))**
 > - [The original ReAct paper](https://arxiv.org/abs/2210.03629) (Yao et al. 2022, Section 3) + [pguso/ai-agents-from-scratch](https://github.com/pguso/ai-agents-from-scratch) (from-scratch implementation on a local LLM)
 > - Full references in [C1 Curated Projects](../../../stages/03-tool-use-and-hello-agent.en.md#-curated-projects)
 
@@ -37,10 +38,11 @@ Find `max_iter` in `react_loop`. What does the program return if the loop hits t
 
 ### Path A (default, free, local)
 
+Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
+
 ```powershell
 pip install -r requirements.txt
 ollama pull qwen2.5:3b
-ollama serve
 python starter.py
 ```
 
@@ -56,22 +58,22 @@ python starter_anthropic.py
 
 Budget: reserve **$0.05** per run. Actual cost is `input tokens × $1 / 1,000,000 + output tokens × $5 / 1,000,000`; Tool Use also adds prompt tokens. Prices checked on `2026-08-27`.
 
-Expected output (Path A, local):
+Expected output (Path A, local). The program prints in Chinese, so this is a translation. The model may word its lines differently:
 
 ```
-❓ Question: Divide 'Taipei population' by 'NYC population', 4 decimal places.
+❓ Question: Divide 'Taipei population' by 'NYC population', 4 decimal places. (using Ollama qwen2.5:3b)
 ------------------------------------------------------------
-[step 0] thought: Let me look up Taipei's population...
+[step 0] assistant: Let me look up Taipei's population...
            tool: lookup_fact({'query': '台北人口'}) → 2602000
-[step 1] thought: Now NYC's...
+[step 1] assistant: Now NYC's...
            tool: lookup_fact({'query': '紐約人口'}) → 8336000
-[step 2] thought: Compute the ratio...
+[step 2] assistant: Compute the ratio...
            tool: calculator({'expression': '2602000 / 8336000'}) → 0.3121...
-[step 3] thought: The answer is 0.3122.
+[step 3] assistant: The answer is 0.3121...
 ------------------------------------------------------------
-✅ Final answer: Taipei / NYC ≈ 0.3122
+✅ Final answer: Taipei / NYC ≈ 0.3121
    Took 4 rounds.
-✅ Exercise 3 passed — the ReAct loop chained lookup_fact and calculator on its own.
+✅ Exercise 3 passed — you ran ReAct + tool use locally on qwen2.5:3b, $0/run
 ```
 
 ## Validate the logic without spending API credits
@@ -83,28 +85,30 @@ python test_anthropic.py  # validates Path B (Anthropic) starter_anthropic.py lo
 
 Both test suites use `unittest.mock`, no real API call, $0/run. Path A uses the OpenAI-compat response shape; Path B uses Anthropic content blocks.
 
-`test.py` uses `unittest.mock.MagicMock` to replace the Anthropic client and feed canned responses, validating your loop logic. Expected:
+`test.py` never connects to Ollama. It swaps the connection for a `unittest.mock.MagicMock` and checks your loop against prepared replies. Running `test.py` prints these names. The last line starts with `🎉 all pass`:
 
 ```
 ✅ test_calculator_basic
-✅ test_calculator_rejects_eval_injection
+✅ test_calculator_rejects_unsafe_expressions
 ✅ test_lookup_fact
 ✅ test_react_loop_single_tool_call
 ✅ test_react_loop_multi_step
 ✅ test_react_loop_respects_max_iter
-
-🎉 All tests passed — your ReAct loop logic is correct.
 ```
 
 ## Program structure walkthrough
 
-| Section | Lines | What it does |
-|---|---|---|
-| `tool_calculator` | ~30-40 | Safe calculator (whitelist filter, avoids `eval` injection) |
-| `tool_lookup_fact` | ~42-50 | Fake fact lookup (teaching-only, avoids external API dep) |
-| `TOOLS_SPEC` | ~52-75 | Tool schema that the LLM sees |
-| `TOOL_IMPL` | ~77-80 | name → callable dispatch table |
-| `react_loop` | ~85-130 | Main loop, with max_iter safety, `messages` accumulation, tool_result wiring |
+Open `starter.py` and look for these in order:
+
+| Section | What it does |
+|---|---|
+| `tool_calculator` | Calculator. Accepts only numbers and `+ - * /`, and never uses `eval` |
+| `tool_lookup_fact` | Made-up facts, so nothing goes online |
+| `TOOLS_SPEC` | The tool descriptions the model sees |
+| `TOOL_IMPL` | Which function each tool name runs |
+| `TOOL_FIELDS` | The one field each tool accepts |
+| `execute_tool` | Checks the name and arguments, then runs the tool |
+| `react_loop` | Main loop. Puts each tool result back into `messages` and stops at `max_iter` |
 
 ## Common pitfalls
 
@@ -123,9 +127,11 @@ $env:MODEL = "claude-sonnet-5"; python starter_anthropic.py
 
 Or change `MODEL = ...` in `starter_anthropic.py`.
 
+`MODEL` stays set in this terminal. To go back to the default, run `Remove-Item Env:MODEL` (`unset MODEL` on macOS or Linux).
+
 ## Extensions
 
-- **Add more tools** — append one entry each to `TOOLS_SPEC` + `TOOL_IMPL`
+- **Add more tools** — add one entry each to `TOOLS_SPEC`, `TOOL_IMPL` and `TOOL_FIELDS`
 - **Add streaming** — swap `client.messages.create(...)` for `with client.messages.stream(...) as s:`, print as it goes
 - **Add prompt cache** — pass `cache_control={"type":"ephemeral"}` on `system=` or `tools=` to save 90% on repeat calls
 - **Try [LangGraph](https://langchain-ai.github.io/langgraph/) or [Pydantic AI](https://ai.pydantic.dev/)** and see which steps in the loop the framework handles for you.

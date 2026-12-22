@@ -1,4 +1,4 @@
-"""Stage 4 練習 4 Path B：用 LiteLLM 的固定 Anthropic model ID 跑 CodeAct。
+"""C3 練習 4 Path B：用 LiteLLM 的固定 Anthropic model ID 跑 CodeAct。
 
 它和 Path A 共用同一組工具、Docker 邊界與最多四步的限制。
 """

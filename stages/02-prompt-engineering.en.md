@@ -49,13 +49,13 @@ Start with the first five terms in the table below. The last four cover how many
     <tr><td><strong>Few-Shot</strong></td><td>Several examples.</td><td>Show a few days in the same format.</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="1">Check evidence</th><td><strong>Chain-of-Thought (CoT)</strong></td><td>Intermediate steps in reasoning.</td><td>Check the plan and official opening hours. You don’t need to ask for hidden reasoning.</td></tr>
+    <tr><th scope="rowgroup" rowspan="1">Check evidence</th><td><strong>Chain-of-Thought (CoT)</strong></td><td>Intermediate steps in reasoning.</td><td>Check the plan and official opening hours. No need to ask for hidden reasoning.</td></tr>
   </tbody>
 </table>
 
 Writing a request, trying it and revising it based on the result is **prompt engineering**. The diagram shows the four parts above and how to add examples, check and retry below.
 
-![Write the four parts, choose how many examples to give, then check and test one change at a time.](../resources/diagrams/prompt-engineering-map.en.png)
+![Top row, the goal, data, rules and output for five days in Tokyo. Bottom row, show one day, check the breaks, fix one thing, then try again. No example is Zero-Shot, one is One-Shot, a few is Few-Shot.](../resources/diagrams/prompt-engineering-map.en.png)
 
 ## 🚪 Entry Conditions
 
@@ -64,7 +64,7 @@ Use your usual chat assistant. Use only fictional customer messages.
 <details markdown="1">
 <summary>Time, setup, and costs</summary>
 
-If you’d like to try the code too, set aside 2–3 hours. Get [one Python example from Stage 1](01-llm-basics.en.md) running first, then pick a path.
+If you’d like to try the code too, set aside 2–3 hours. Get [Exercise 1 from Stage 1](01-llm-basics.en.md#exercise-1-llm-api-hello-world) running first. The programs here run the same way. Then pick a path.
 
 - **Path A** runs `gemma4:e4b` on your computer with Ollama. Model API fees are `$0`.
 - **Path B** runs `claude-haiku-4-5` through the Anthropic API. You pay for the input and output of each run. Aim to spend at most `$0.05` per exercise and `$0.10` for the whole chapter. Keep an eye on your usage. The code won’t stop automatically.
@@ -72,6 +72,8 @@ If you’d like to try the code too, set aside 2–3 hours. Get [one Python exam
 </details>
 
 ## 📚 Required Reading
+
+On Track A, you can skip these three. Exercise 1 works without them. On Track B or C, read the opening of each.
 
 1. Read Chapter 1 of the [Anthropic Prompt Engineering Tutorial](https://github.com/anthropics/prompt-eng-interactive-tutorial). Find the instruction and data. Check model availability before running code.
 2. See how [OpenAI Prompt Engineering](https://developers.openai.com/api/docs/guides/prompt-engineering) pairs instructions with examples.
@@ -178,7 +180,14 @@ print(reply.content[0].text)
 <details markdown="1">
 <summary>Switching to Haiku 5.5? Update the code and budget first</summary>
 
-> **Cloud example compatibility**: Existing Anthropic examples deliberately retain a **Haiku 4.5 compatibility baseline**, rather than claiming the latest or lowest-price model. Before adopting the fixed ID `claude-haiku-5-5`, follow the [Haiku 5.5 migration guide](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide); changing only the model ID is insufficient. Handle default adaptive thinking, select text using `type == "text"`, omit `temperature`/`top_p`/`top_k`, and recount tokens, output limits, and budget. Tool loops must preserve thinking blocks unchanged and keep history append-only; passing offline tests does not validate live model quality.
+> **Switching to Haiku 5.5?** These examples use **Haiku 4.5** as a compatibility baseline. It is not the latest or the cheapest model. The new fixed ID is `claude-haiku-5-5`, but changing only the ID is not enough. Read the [Haiku 5.5 migration guide](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide), then change these.
+>
+> - It thinks first by default (adaptive thinking). Use only the content where `type == "text"` as the answer.
+> - Remove `temperature`, `top_p` and `top_k`.
+> - Recount tokens, the output limit and your budget.
+> - In a tool loop, keep thinking blocks unchanged and only add to the history.
+>
+> Passing offline tests does not mean a live model answers well.
 
 </details>
 
@@ -327,7 +336,7 @@ lowercase label.
 
 **Check** Expect `billing`. Invent a bug report and a message for `other`. Write down the answers, then replace the quoted text and try each one.
 
-**Want to see how scoring works?** Open a terminal in the project folder that contains `examples`. Paste all three lines.
+**Want to see how scoring works?** Need the files? On GitHub, choose **Code → Download ZIP** and unzip. Open a terminal in the folder with `examples` and paste these.
 
 ```bash
 cd examples/stage-2
@@ -335,9 +344,11 @@ cd 01-prompt-eval-loop
 python starter.py
 ```
 
-The script compares Rounds 1 and 2, first without examples and then with three. Try the Round 3 invoice rule in chat. The demo scores of 3/6 and 6/6 come from built-in answers.
+Installed Python with `uv`? Use `uv run --python 3.12 python starter.py` as the last line.
 
-[A live run](../examples/stage-2/01-prompt-eval-loop/README.en.md) sends one message per call, 12 calls in all. Chat sends six at once. Compare scores within each method. Keep the same chapter budget.
+The script compares Rounds 1 and 2, first without examples and then with three. Try the Round 3 invoice rule in chat. The 3/6 and 6/6 come from built-in answers.
+
+[A live run](../examples/stage-2/01-prompt-eval-loop/README.en.md) sends one message per call, 12 calls in all. Chat sends six at once. Compare scores within each method. Same chapter budget.
 
 <details markdown="1">
 <summary>Saving results, comparing reasoning models, and handling special formats</summary>
@@ -360,9 +371,9 @@ If your program needs to read individual fields from an answer, try **JavaScript
 
 ## 🎯 Curated Projects
 
-Use Google’s formatting tips above to turn the Tokyo itinerary into a table. Does each day still have at most two stops? To rerun all six test cases together, try **promptfoo** below.
+More practice? In the Exercise 1 chat, ask for a paragraph per day with three key points. Still at most two stops a day? To rerun all six cases together, try **promptfoo** below.
 
-Reading priorities are `⭐⭐⭐⭐⭐` required, `⭐⭐⭐⭐` start here, `⭐⭐⭐` as needed and `⭐⭐` historical. This table is optional.
+Stars: `⭐⭐⭐⭐⭐` useful later too, `⭐⭐⭐⭐` first, `⭐⭐⭐` as needed, `⭐⭐` historical. All but the three Required Readings are optional.
 
 <table align="center">
   <thead>
@@ -371,7 +382,7 @@ Reading priorities are `⭐⭐⭐⭐⭐` required, `⭐⭐⭐⭐` start here, `�
       <th scope="col">Resource</th>
       <th scope="col">First action</th>
       <th scope="col">Status / license</th>
-      <th scope="col">Recommendation</th>
+      <th scope="col">Rating</th>
     </tr>
   </thead>
   <tbody>
@@ -382,7 +393,7 @@ Reading priorities are `⭐⭐⭐⭐⭐` required, `⭐⭐⭐⭐` start here, `�
     <tr><td><a href="https://aistudio.google.com/docs/prompting-strategies">Google Prompt Design Strategies</a></td><td>Find an example with a fixed answer format.</td><td>Official documentation</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Official cookbooks</th><td><a href="https://github.com/anthropics/claude-cookbooks">Anthropic Claude Cookbooks</a></td><td>Pick a task like yours.</td><td>Maintained; MIT</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Official cookbooks</th><td><a href="https://github.com/anthropics/claude-cookbooks">Anthropic Claude Cookbooks</a></td><td>Pick a task like yours.</td><td>Maintained; MIT</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
     <tr><td><a href="https://github.com/openai/openai-cookbook">OpenAI Cookbook</a></td><td>See how code checks the output format.</td><td>Maintained; MIT</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
     <tr><td><a href="https://github.com/google-gemini/cookbook">Google Gemini Cookbook</a></td><td>Try a first prompt in the quickstart.</td><td>Maintained; Apache-2.0</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
     <tr><td><a href="https://github.com/GoogleCloudPlatform/generative-ai">Google Cloud Generative AI</a></td><td>Try an agent example on Google Cloud.</td><td>Maintained; Apache-2.0</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
@@ -394,9 +405,9 @@ Reading priorities are `⭐⭐⭐⭐⭐` required, `⭐⭐⭐⭐` start here, `�
     <tr><td><a href="https://speech.ee.ntu.edu.tw/~hylee/GenAI-ML/2025-fall.php">李宏毅 GenAI-ML (2025 Fall)</a></td><td>Watch a lecture in Mandarin.</td><td>Fall 2025 course</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Evaluation and optimization</th><td><a href="https://github.com/promptfoo/promptfoo">promptfoo</a></td><td>Automate the six tests.</td><td>Maintained; MIT</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Evaluation and optimization</th><td><a href="https://github.com/promptfoo/promptfoo">promptfoo</a></td><td>Automate the six tests.</td><td>Maintained; MIT</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
     <tr><td><a href="https://github.com/microsoft/promptflow">Microsoft Promptflow</a></td><td>For existing projects, see the migration guide.</td><td>Existing projects, MIT</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/stanfordnlp/dspy">DSPy</a></td><td>Try optimizing a prompt with code.</td><td>Maintained; MIT</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
+    <tr><td><a href="https://github.com/stanfordnlp/dspy">DSPy</a></td><td>Try optimizing a prompt with code.</td><td>Maintained; MIT</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
     <tr><td><a href="https://github.com/UKGovernmentBEIS/inspect_ai">Inspect AI</a></td><td>Manage several sets of tests.</td><td>Maintained; MIT</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
   </tbody>
   <tbody>
@@ -408,7 +419,7 @@ Already using Microsoft Prompt flow? Read the [official migration guide](https:/
 
 <small>Models and resources checked · 2026-12-18 UTC</small>
 
-## 🔭 Advanced: What layers sit above prompting?
+## 🔭 Advanced: Beyond the prompt
 
 <details markdown="1">
 <summary>Should you reword the request, add information, or change the code?</summary>
@@ -419,11 +430,11 @@ Already using Microsoft Prompt flow? Read the [official migration guide](https:/
 |:---|:---|:---|
 | You asked for one label and got a whole explanation. | Reword the output instructions (Prompt Engineering). | This chapter |
 | The plan includes a closed museum. | Supply the latest closure notice (Context Engineering). | [C2](06-memory-rag.en.md) |
-| You asked for a draft, but the assistant can send email directly. | Have the program ask for confirmation before sending (Harness Engineering). | [C4](07-multi-agent-production.en.md) |
+| You asked for a draft, but the assistant can send email directly. | Have the program ask for confirmation before sending (Harness Engineering). | [Shared by B and C](harness-and-loop.en.md#boundaries), [C4](07-multi-agent-production.en.md) |
 
 </div>
 
-You can use OpenRouter to send the same question to different models. For help editing code, try OpenCode or Pi. [See examples on the developer path](../branches/for-developer.en.md).
+Want to send one question to several models, or have an assistant edit code? [See examples on the developer path](../branches/for-developer.en.md).
 
 </details>
 

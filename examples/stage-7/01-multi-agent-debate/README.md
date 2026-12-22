@@ -16,10 +16,10 @@
 
 ## 先跑不花模型費的測試
 
-在這個資料夾開 PowerShell，直接複製：
+在這個資料夾開 PowerShell，直接複製。macOS／Linux 用[另一組指令](#macos-linux)。
 
 ```powershell
-py -3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe test.py
 .\.venv\Scripts\python.exe test_anthropic.py
@@ -30,16 +30,11 @@ py -3.11 -m venv .venv
 <details markdown="1">
 <summary>Path A：用 Ollama 實際辯論</summary>
 
-1. 安裝 [Ollama](https://ollama.com/) 後，先準備模型：
+1. 安裝 [Ollama](https://ollama.com/) 並打開。需要手動啟動時，**另開一個終端機**執行 `ollama serve`，讓那個視窗保持開著。
+2. 回到原來的視窗，下載模型並執行：
 
    ```powershell
    ollama pull qwen3.5:4b
-   ollama serve
-   ```
-
-2. 另開一個 PowerShell：
-
-   ```powershell
    .\.venv\Scripts\python.exe starter.py
    ```
 
@@ -52,17 +47,40 @@ Ollama 不收模型 API 費，但下載時間、電力與電腦硬體仍有成�
 
 ```powershell
 $env:ANTHROPIC_API_KEY = "貼上你的金鑰"
-$env:MODEL = "claude-haiku-4-5-20251001"
 .\.venv\Scripts\python.exe starter_anthropic.py
 ```
 
-這題會呼叫三次模型。Haiku 4.5 的單價是 input `$1 / 1M` tokens、output `$5 / 1M` tokens：
+這題會呼叫三次模型。程式預設用 `claude-haiku-4-5-20251001`。Haiku 4.5 的單價是 input `$1 / 1M` tokens、output `$5 / 1M` tokens：
 
 ```text
 估算費用 = (input_tokens × $1 / 1M) + (output_tokens × $5 / 1M)
 ```
 
 這是估算公式，不是帳單保證。第一次練習前，可在 Anthropic Console 把供應商 spend limit 設成 `$1`；完成後移除 PowerShell 內的金鑰。
+
+</details>
+
+<a id="macos-linux"></a>
+<details markdown="1">
+<summary>macOS／Linux 指令</summary>
+
+先跑測試，再用 Ollama 試一次。這條路不花模型費。
+
+```bash
+uv venv --python 3.11 --seed .venv
+./.venv/bin/python -m pip install -r requirements.txt
+./.venv/bin/python test.py
+./.venv/bin/python test_anthropic.py
+ollama pull qwen3.5:4b
+./.venv/bin/python starter.py
+```
+
+想比較 Claude，再執行這兩行，會依用量計費。
+
+```bash
+export ANTHROPIC_API_KEY="貼上你的金鑰"
+./.venv/bin/python starter_anthropic.py
+```
 
 </details>
 

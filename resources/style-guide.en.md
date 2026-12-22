@@ -104,7 +104,7 @@ These are editorial ratings, not GitHub stars. Change a rating only when evidenc
 
 - A repo cited in different stages / branches **should have the same rating** (unless audience-specific reason, then note it explicitly)
 - Don't inflate stars to "look encouraging." Honesty > politeness
-- Commercial products (Cursor, LangSmith, etc.) follow the same scale
+- Commercial products (Grok Build, LangSmith, etc.) follow the same scale
 
 ---
 
@@ -223,7 +223,8 @@ Technical writing has terms that **read more naturally in English** than transla
 ## 6. Stage page template
 
 > The same template applies to two locations:
-> - `stages/0X-*.md` — shared foundation (`00`–`02`, `tools-and-skills`), B4 (`05`), Track C (`03`, `04`, `06`, `07`) the page shared by B and C (`harness-and-loop`) and the optional chapters (`07.5`, `08`)
+>
+> - `stages/0X-*.md` — shared foundation (`00`–`02`, `tools-and-skills`), B4 (`05`), Track C (`03`, `04`, `06`, `07`), the two pages shared by B and C (`harness-and-loop`, `review-and-trim`) and the optional chapters (`07.5`, `08`)
 > - `tracks/cli/AX-*.md` — Track B pages (B1, B3 and B5) also follow this template, with a higher proportion of cross-links (most entries reference existing B4 / C4 / cli-agents-guide content)
 
 Every stage (except Stage 0) should have:
@@ -322,7 +323,7 @@ This rule applies to the entire learning map. The goal is for a five-year-old to
 
 - Every Stage/Track that has completed a retrospective must put a visible core-term section before the first exercise. Core-term names and their shortest explanations must not go inside `<details>`.
 - Each core term must answer four questions on its own: **what it is**, **what it is like**, **what this chapter uses it for**, and **what the correct term is**. Put deeper theory in a collapsed section when needed.
-- For a new page, or when a chapter reaches its reader-experience revision, do not stack a long series of mini-headings when there are four or more core terms or at least two meaningful groups. Use one visible HTML table with columns for “problem to handle / formal core term / plain-language picture / chapter use and technical boundary.” Give each group its own `<tbody>` and merge its label with a real `<th scope="rowgroup" rowspan="N">`. Detailed boundaries may follow the table, but do not copy the same content into a second quick-reference list. Existing pages that have not reached their revision migrate in stacked-PR order instead of being rewritten all at once by this rule.
+- For a new page, or when a chapter reaches its reader-experience revision, do not stack a long series of mini-headings when there are four or more core terms or at least two meaningful groups. Use one visible HTML table with columns for “problem to handle / core term / plain-language picture / how this page uses it.” Give each group its own `<tbody>` and merge its label with a real `<th scope="rowgroup" rowspan="N">`. Detailed boundaries may follow the table, but do not copy the same content into a second quick-reference list. Existing pages that have not reached their revision migrate in stacked-PR order instead of being rewritten all at once by this rule.
 - Collect only key concepts used later in the text, exercises, or self-check. Do not pull out every ordinary noun just to fill a quota, and do not delete necessary terms such as Zero-Shot, Token, or MCP because they seem “too detailed.”
 - Keep the concept, order, purpose, and limits consistent across the three languages. Keep English names, abbreviations, commands, and specification names exact.
 - `scripts/reader-ux-pages.yml` uses `core_terms` to record the core section, first exercise, terms/labels in all three languages, their order, and the minimum explanation length. Once added, it may only be maintained or strengthened; it must not be silently removed.
@@ -330,9 +331,9 @@ This rule applies to the entire learning map. The goal is for a five-year-old to
 ### Concept-diagram writing
 
 - Define core terms in plain text first, then use a diagram to organize their relationships. A diagram must not be the reader's first encounter with a term.
-- Use the main README as the default visual baseline: cream-white background, navy primary text, a few bright semantic colors, rounded cards, simple line icons, generous whitespace, and one primary reading direction. Each diagram answers one core question; split dense material instead of shrinking the text.
-- Prefer the current **GPT-Image-2.5 Sunburst** for new or redrawn concept diagrams and output PNGs, not temporary SVG stand-ins. If the execution tool does not expose a selectable model ID, record only “current built-in image generation”; do not falsely claim that Sunburst was selected. Apply this ratchet when a legacy chapter is redrawn instead of forcing a one-shot migration of every old image.
-- **Top banner** keeps both tracks and all 13 original icons. A uses an existing agent. B builds one. The 18-second loop follows the shared foundations, A and B, then briefly highlights all five roles together. Keep text and connectors still, the SVG self-contained, and the PNG, playback controls, reduced motion and image budget intact. Define CLI and MCP in A1 and the glossary.
+- Match the main picture in the README: white background, bold navy title, colored routes with solid arrowheads, white rounded stations, dark number tabs, colored cartoon icons, generous whitespace, and one primary reading direction. Each diagram answers one core question; split dense material instead of shrinking the text.
+- Build lesson diagrams with `node scripts/build-lesson-diagrams.cjs NAME`. Words live in `scripts/lesson-diagrams.json`, and all three languages share one layout. Use the icon set in `resources/ui/course/`. A small robot stands for the assistant and a person stands for the reader; add only what the lesson needs. Put Chinese and English on separate lines, or leave a space between them. The script reports text that overlaps, leaves its box, is too small, or leaves a character alone on a line.
+- **Top banner** keeps the original artwork and all three tracks. A uses a ready-made agent. B builds with a coding agent. C builds its own agentic workflow. The 18-second loop follows the shared foundations, then A, B and C, and briefly highlights all five roles together. Keep text and connectors still, the SVG self-contained, and the PNG, playback controls, reduced motion and image budget intact. Define CLI and MCP in B1 and the glossary. The sharing card with study times is separate: `scripts/build-social-card.cjs`.
 - Keep the same canvas ratio, layout, shared grid, order, numbers, and limits in all three locales. Provide a correctly localized image and alt text for each page. Card positions, margins, padding, and same-level heights stay aligned.
 - Exact numbers inside a diagram need the same official evidence as prose. When no fixed rule exists, write “multiple” or “varies by model” instead of inventing a neat range.
 - Route arrows only through whitespace. They must not cross text, icons, or other cards; arrowheads, icons, labels, and borders must not overlap. Cards on the same level share a grid, equal height, and consistent padding.
@@ -457,7 +458,7 @@ The full resource table always uses six separate `<tbody>` groups, with `scope="
 
 ### Resources tool-cabinet entrance
 
-`resources/README*` starts with a task. Let readers try a one-line edit in an existing assistant before offering a study plan, courses and Python. Link the GitHub primer below the table for readers new to open source. Define Reference, Guide, Cookbook, Catalog and Glossary in plain language with bold labels. Keep guide names, uses, limits and return links visible. Collapse only further reading and maintainer notes. Keep counts out of headings and omit GitHub stars and line counts. Label former product names clearly.
+`resources/README*` starts with a task. Let readers try a one-line edit in an existing assistant before offering practice with an AI tutor, courses and Python. Link the GitHub primer below the table for readers new to open source. Define Reference, Guide, Cookbook, Catalog and Glossary in plain language with bold labels. Keep guide names, uses, limits and return links visible. Collapse only further reading and maintainer notes. Keep counts out of headings and omit GitHub stars and line counts. Label former product names clearly.
 
 Use five `<tbody>` groups of `4／4／3／4／1` rows. Merge category labels with `scope="rowgroup"` and `rowspan`. Keep the order and meaning consistent and point each link to the matching language.
 
@@ -475,7 +476,7 @@ The identity table must distinguish Provider API, Router, Model Runtime, Coding 
 ### External links
 - GitHub repo: `https://github.com/owner/repo` (no trailing slash)
 - Article / blog: full URL, bold title
-- Commercial product (Cursor, Make.com, etc.): official URL, not affiliate
+- Commercial product (Grok Build, Make.com, etc.): official URL, not affiliate
 - Link the first in-prose mention of a repository, specification, or official tool. Do not make a beginner search for a bare `owner/repo`; the full resource table can add status, license, limitations, and rating.
 
 ### Link text conventions

@@ -15,7 +15,14 @@ Once you’ve read about a concept, try it here. Pick one exercise, open its REA
 <details markdown="1">
 <summary>What to check before switching to Haiku 5.5</summary>
 
-**Cloud example compatibility**: Existing Anthropic examples deliberately retain a **Haiku 4.5 compatibility baseline**, rather than claiming the latest or lowest-price model. Before adopting the fixed ID `claude-haiku-5-5`, follow the [Haiku 5.5 migration guide](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide); changing only the model ID is insufficient. Handle default adaptive thinking, select text using `type == "text"`, omit `temperature`/`top_p`/`top_k`, and recount tokens, output limits, and budget. Tool loops must preserve thinking blocks unchanged and keep history append-only; passing offline tests does not validate live model quality.
+**Switching to Haiku 5.5?** These examples use **Haiku 4.5** as a compatibility baseline. It is not the latest or the cheapest model. The new fixed ID is `claude-haiku-5-5`, but changing only the ID is not enough. Read the [Haiku 5.5 migration guide](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide), then change these.
+
+- It thinks first by default (adaptive thinking). Use only the content where `type == "text"` as the answer.
+- Remove `temperature`, `top_p` and `top_k`.
+- Recount tokens, the output limit and your budget.
+- In a tool loop, keep thinking blocks unchanged and only add to the history.
+
+Passing offline tests does not mean a live model answers well.
 
 </details>
 
@@ -25,9 +32,9 @@ Once you’ve read about a concept, try it here. Pick one exercise, open its REA
 
 | Core term | Plain explanation | Exact meaning |
 |:---|:---|:---|
-| **Example** | A small model already assembled | A demonstration program you can run and observe |
-| **Starter** | A model with a few pieces left for you | The smallest exercise entry point, usually `starter.py` |
-| **Path** | Different roads to the same destination | This project uses Path A, B, and C for different ways to run an exercise |
+| **Example** | A box with every piece you need | A folder with instructions, a program and tests |
+| **Starter** | The model already built inside the box | A short program you can run right away, usually `starter.py`. Run it once, then change one thing |
+| **Path** | Two roads to the same destination | Path A uses a model on your computer. Path B uses a cloud model |
 | **Mock** | Practicing with a toy phone | A fixed fake answer used to check program logic without a real model |
 | **Live call** | Making the real phone call | A request to a local or cloud model; output, time, and cost can vary |
 
@@ -43,12 +50,12 @@ Once you’ve read about a concept, try it here. Pick one exercise, open its REA
 ## 📚 Required reading
 
 1. [Setup guide](../resources/setup-guide.en.md): make Python, Git, and your chosen model path work first.
-2. [Stage 1: LLM Basics](../stages/01-llm-basics.en.md): choose a model and understand cost and Context.
+2. [Stage 1: Language Models](../stages/01-llm-basics.en.md): choose a model and understand cost and Context.
 3. [CLI Agents guide](../resources/cli-agents-guide.en.md): separate a Coding Agent, Router, and Local Runtime.
 
 ## 🛠 First run: start with a test that uses no model API
 
-Open a terminal in the repository root. Start with these three commands to run the example’s `test.py`.
+Open a terminal in the top folder of the project. Start with these three commands to run the example’s `test.py`. If you installed Python with `uv`, [create and activate the virtual environment](../resources/setup-guide.en.md#stage-3) first.
 
 ```powershell
 cd examples/stage-3/01-function-calling
@@ -62,9 +69,9 @@ A passing test shows that your code handles these fixed cases. To see how a mode
 
 <div align="center" markdown="1">
 
-| Path | Who produces the answer | First action | Best time to use it |
+| How to run it | Who produces the answer | First action | Best time to use it |
 |:---|:---|:---|:---|
-| **Path C: Mock** | A fixed fake answer | `python test.py` | First; find program errors |
+| **Offline test (Mock)** | A fixed fake answer | `python test.py` | First; find program errors |
 | **Path A: Ollama** | A model on your computer | Install Ollama and pull the model named by the exercise | Practice real model behavior without a provider model API bill |
 | **Path B: Anthropic** | An Anthropic cloud model | Set `ANTHROPIC_API_KEY` | Compare the same exercise with a cloud model |
 
@@ -105,7 +112,7 @@ This table lists folders that actually exist. Short exercises still live directl
 
 | Stage | What this Stage teaches | Runnable folders |
 |:---|:---|:---|
-| [Stage 1](../stages/01-llm-basics.en.md) | LLM basics and error handling | `stage-1/`: 2 |
+| [Stage 1](../stages/01-llm-basics.en.md) | Language models and error handling | `stage-1/`: 2 |
 | [Stage 2](../stages/02-prompt-engineering.en.md) | Prompt design and a small evaluation loop | `stage-2/`: 1 |
 | [C1](../stages/03-tool-use-and-hello-agent.en.md) | **Tool Use & Your First Agent Loop** | `stage-3/`: 6 |
 | [C3](../stages/04-agent-frameworks.en.md) | **Workflow Graphs & Agent Frameworks** | `stage-4/`: 5; use a separate Python 3.11 environment for each |
@@ -125,7 +132,7 @@ Start with the tag in the exercise. The table shows download sizes from Ollama�
 | Range | Default tag | Official download size | Why |
 |:---|:---|---:|:---|
 | Stages 1–2 | [`gemma4:e4b`](https://ollama.com/library/gemma4:e4b) | 9.5 GB | Chat and Prompt exercises |
-| B4, C1–C3 | [`qwen2.5:3b`](https://ollama.com/library/qwen2.5:3b) | 1.9 GB | Current default for tool-use examples |
+| C1–C3 | [`qwen2.5:3b`](https://ollama.com/library/qwen2.5:3b) | 1.9 GB | Current default for tool-use examples |
 | C4 | [`qwen3.5:4b`](https://ollama.com/library/qwen3.5:4b) | 4.0 GB | Evaluation, observability, and deployment model path; `06-safe-execution` needs no model |
 
 </div>
@@ -143,7 +150,7 @@ Open that exercise's `README` first. File names change with the lesson, so a fol
 | Shape | Actual folder | What you will see |
 |:---|:---|:---|
 | Standard two-path | Most Python exercises | `starter.py`, `starter_anthropic.py`, two offline tests, three locale READMEs, and `requirements.txt` |
-| Provider switch | `stage-1/04-cross-provider/` | It compares endpoints with one OpenAI-compatible client, so it has only `starter.py` and `test.py` |
+| Provider switch | `stage-1/04-cross-provider/` | Each provider uses its own SDK, and one file compares all three, so there is only `starter.py` and `test.py` |
 | Good/bad schema comparison | `stage-3/06-schema-design/` | `starter_bad*` and `starter_good*` instead of the usual starter names |
 | Framework/deployment extra | `stage-4/01-same-agent-two-frameworks/`<br>`stage-4/04-codeact-vs-json-tool/`<br>`stage-7/05-deploy/` | A standard two-path folder plus CrewAI, a Docker smoke test, or a `Dockerfile` |
 | Safe Execution | `stage-7/06-safe-execution/` | Only `starter.py`, `test.py`, and three locale READMEs; fake actions in a local JSON ledger teach approval, checkpoints, resume, and idempotency without calling a model |
@@ -189,7 +196,7 @@ Stars are this learning map's reading priority. They are not GitHub stars or an 
 
 - [ ] I can use the Stage index to find a folder that really exists.
 - [ ] I run a Mock before deciding whether to make a Live call.
-- [ ] I know OpenRouter is a Router, Ollama is a Local Runtime, and OpenCode/Pi are Coding Agents.
+- [ ] I know Ollama runs the model on my computer, and a cloud API runs it on the provider’s computers.
 - [ ] I did not put a key or private data in the repo.
 - [ ] I judge results with tests and diffs, not only by whether the program printed something.
 

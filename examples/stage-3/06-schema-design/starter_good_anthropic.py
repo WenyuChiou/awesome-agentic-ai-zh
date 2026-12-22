@@ -127,4 +127,4 @@ if __name__ == "__main__":
     # === 自我檢查 ===
     assert result["tool"] == "convert_temperature", f"expected convert_temperature, got {result['tool']}"
     assert result["observation"] == {"value": 89.6, "unit": "fahrenheit"}
-    print("Stage 3 exercise 6 good-schema starter check passed")
+    print("C1 exercise 6 good-schema starter check passed")

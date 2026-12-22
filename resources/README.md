@@ -4,7 +4,7 @@
   <strong>繁體中文</strong> | <a href="./README.zh-Hans.md">简体中文</a> | <a href="./README.en.md">English</a>
 </div>
 
-想用平常的聊天視窗試試看？從海報提醒開始就好。想自己寫程式，再看 Python 範例。
+想用平常的聊天視窗試試看？從 A1 寫一則提醒開始就好。想自己寫程式，再看 Python 範例。
 
 ## 🧭 你現在卡在哪裡？
 
@@ -41,7 +41,7 @@
 <table align="center">
 <thead><tr><th scope="col">分類</th><th scope="col">教材</th><th scope="col">你可以學到什麼</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">入門</th><td align="left"><a href="study-plan.md">學習計畫</a></td><td align="left">用番茄炒蛋的例子，請助手一步步教你。</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">入門</th><td align="left"><a href="study-plan.md">請 AI 陪你練</a></td><td align="left">用番茄炒蛋的例子，請助手一步步教你。</td></tr>
 <tr><td align="left"><a href="glossary.md">名詞表</a></td><td align="left">查一個看不懂的詞，回原章看例子。</td></tr>
 <tr><td align="left"><a href="courses.md">課程地圖</a></td><td align="left">比較上課條件、費用和證書。</td></tr>
 <tr><td align="left"><a href="setup-guide.md">環境設定</a></td><td align="left">選網頁版、桌面版，或設定開發工具。</td></tr>
@@ -60,7 +60,7 @@
 <tbody>
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">開發</th><td align="left"><a href="agent-paradigms.md">執行環境</a></td><td align="left">比較在自己電腦和雲端執行任務的差別。</td></tr>
 <tr><td align="left"><a href="schema-design-cheatsheet.md">工具說明</a></td><td align="left">助手選錯工具時，檢查名稱、用途和輸入。</td></tr>
-<tr><td align="left"><a href="subagent-cookbook.md">分工範例</a></td><td align="left">試著把一項小任務交給子代理（Subagent）。</td></tr>
+<tr><td align="left"><a href="subagent-cookbook.md">分工範例</a></td><td align="left">試著把一項小任務交給子助手（Subagent）。</td></tr>
 <tr><td align="left"><a href="subagent-advanced.md">進階分工</a></td><td align="left">兩個助手重複做同一件事時，重新劃分工作。</td></tr>
 </tbody>
 <tbody>

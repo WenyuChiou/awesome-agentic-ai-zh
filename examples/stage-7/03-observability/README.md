@@ -16,10 +16,10 @@
 
 ## 先跑不花模型費的測試
 
-在這個資料夾開 PowerShell，直接複製：
+在這個資料夾開 PowerShell，直接複製。macOS／Linux 用[另一組指令](#macos-linux)。
 
 ```powershell
-py -3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe test.py
 .\.venv\Scripts\python.exe test_anthropic.py
@@ -30,14 +30,10 @@ py -3.11 -m venv .venv
 <details markdown="1">
 <summary>Path A：用 Ollama 產生一條真 Trace</summary>
 
+先打開 Ollama。需要手動啟動時，**另開一個終端機**執行 `ollama serve`，讓那個視窗保持開著，再回到原來的視窗。
+
 ```powershell
 ollama pull qwen3.5:4b
-ollama serve
-```
-
-另開 PowerShell：
-
-```powershell
 .\.venv\Scripts\python.exe starter.py
 ```
 
@@ -50,17 +46,40 @@ Ollama 不收模型 API 費，但硬體、電力與時間仍有成本。某些�
 
 ```powershell
 $env:ANTHROPIC_API_KEY = "貼上你的金鑰"
-$env:MODEL = "claude-haiku-4-5-20251001"
 .\.venv\Scripts\python.exe starter_anthropic.py
 ```
 
-Haiku 4.5 的單價是 input `$1 / 1M` tokens、output `$5 / 1M` tokens：
+程式預設用 `claude-haiku-4-5-20251001`。Haiku 4.5 的單價是 input `$1 / 1M` tokens、output `$5 / 1M` tokens：
 
 ```text
 估算費用 = (input_tokens × $1 / 1M) + (output_tokens × $5 / 1M)
 ```
 
 先設 `$1` provider spend limit。usage 是供應商對該次回覆的計數欄位；不同 API 的欄位名稱與涵蓋範圍可能不同。
+
+</details>
+
+<a id="macos-linux"></a>
+<details markdown="1">
+<summary>macOS／Linux 指令</summary>
+
+先跑測試，再用 Ollama 試一次。這條路不花模型費。
+
+```bash
+uv venv --python 3.11 --seed .venv
+./.venv/bin/python -m pip install -r requirements.txt
+./.venv/bin/python test.py
+./.venv/bin/python test_anthropic.py
+ollama pull qwen3.5:4b
+./.venv/bin/python starter.py
+```
+
+想比較 Claude，再執行這兩行，會依用量計費。
+
+```bash
+export ANTHROPIC_API_KEY="貼上你的金鑰"
+./.venv/bin/python starter_anthropic.py
+```
 
 </details>
 
@@ -109,7 +128,7 @@ request_id
 ## 📚 必讀與學習資源
 
 - ⭐⭐⭐⭐⭐ [Langfuse](https://github.com/langfuse/langfuse)：開源 traces、evals 與 prompt 管理。
-- ⭐⭐⭐⭐⭐ [Arize Phoenix](https://github.com/Arize-ai/phoenix)：OpenTelemetry 導向的觀測工具；Elastic License 2.0（ELv2）限制對外提供託管服務。
+- ⭐⭐⭐⭐ [Arize Phoenix](https://github.com/Arize-ai/phoenix)：OpenTelemetry 導向的觀測工具；Elastic License 2.0（ELv2）限制對外提供託管服務。
 - ⭐⭐⭐⭐⭐ [datawhalechina/hello-agents](https://github.com/datawhalechina/hello-agents)：章節式中文 Agent 教材，適合補完整背景。
 - ⭐⭐⭐⭐ [LangSmith](https://smith.langchain.com/)：適合 LangChain／LangGraph 生態。
 - ⭐⭐⭐⭐ [Helicone](https://www.helicone.ai/)：可用 proxy 方式收集 LLM 請求資料。

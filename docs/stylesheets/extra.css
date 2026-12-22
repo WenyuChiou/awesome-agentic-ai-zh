@@ -48,6 +48,13 @@ body[data-md-color-scheme][data-md-color-primary] {
   --md-code-bg-color: var(--aaz-code);
   --md-code-bg-color--light: color-mix(in srgb, var(--aaz-code) 70%, transparent);
   --md-code-bg-color--lighter: color-mix(in srgb, var(--aaz-code) 30%, transparent);
+  /* Material picks these for a white or black page. Here each one stays readable (4.5:1). */
+  --md-code-hl-number-color: #c22020;
+  --md-code-hl-special-color: #c00f4a;
+  --md-code-hl-function-color: #963aa7;
+  --md-code-hl-constant-color: #5d48c9;
+  --md-code-hl-keyword-color: #3461b5;
+  --md-code-hl-string-color: #1a6f45;
   --md-typeset-color: var(--aaz-ink);
   --md-typeset-a-color: var(--aaz-link);
   --md-typeset-table-color: var(--aaz-line);
@@ -83,6 +90,12 @@ body[data-md-color-scheme][data-md-color-primary] {
     --aaz-track-c-ink: #e0a898;
     --aaz-button-ink: #1e2421;
     --aaz-code: #2b342f;
+    --md-code-hl-number-color: #ec8073;
+    --md-code-hl-special-color: #f47ba3;
+    --md-code-hl-function-color: #d68fe3;
+    --md-code-hl-constant-color: #a79aeb;
+    --md-code-hl-keyword-color: #7ba0e6;
+    --md-code-hl-string-color: #3dbd7e;
     --md-primary-bg-color: #1e2421;
     --md-accent-bg-color: #1e2421;
   }
@@ -104,16 +117,37 @@ body[data-md-color-scheme][data-md-color-primary] {
   max-inline-size: 44em;
 }
 
+/* A last line that holds a single Chinese character reads like a mistake. */
+.md-typeset :is(p, li, td, dd, dt) { text-wrap: pretty; }
+.md-typeset :is(h1, h2, h3, h4, th, summary, figcaption) { text-wrap: balance; }
+
+/* Chinese headings break after a comma or a space, not in the middle of a word. */
 .md-content__inner :is(h1, h2, h3, h4) {
   color: var(--aaz-heading);
   letter-spacing: 0;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+.md-content__inner :is(h1, h2, h3, h4) a { word-break: inherit; }
+.md-content__inner summary { overflow-wrap: anywhere; word-break: keep-all; }
+
+/* The picture sits beside the title, so a second line starts under the first word. */
+.md-content__inner :is(h2, h3):has(> :is(.aaz-section-glyph, img.course-symbol):first-child) {
+  padding-inline-start: 1.65em;
+  position: relative;
+}
+.md-content__inner :is(h2, h3) > :is(.aaz-section-glyph, img.course-symbol):first-child {
+  inset-block-start: .06em;
+  inset-inline-start: 0;
+  position: absolute;
 }
 .md-content__inner h1 {
+  /* Browsers only balance a title that is not wrapping around the edit button. */
+  display: flow-root;
   font-size: clamp(1.4rem, 1.15rem + 1.2vw, 1.8rem);
   font-weight: 750;
   line-height: 1.3;
   margin-block-end: 1.1rem;
-  text-wrap: balance;
 }
 .md-content__inner h2 {
   font-size: clamp(1.1rem, 1rem + .5vw, 1.3rem);
@@ -280,7 +314,7 @@ body :is(.md-header, .md-tabs) {
   color: var(--aaz-link);
   opacity: 1;
 }
-.md-footer__title { margin-block-end: 0; white-space: normal; }
+.md-footer__title { margin-block-end: 0; overflow-wrap: anywhere; text-wrap: balance; white-space: normal; word-break: keep-all; }
 .md-footer__direction { color: var(--aaz-muted); opacity: 1; }
 
 .md-typeset .aaz-quick-guide {
@@ -298,7 +332,7 @@ body :is(.md-header, .md-tabs) {
   list-style: none;
   margin: .35rem 0 0;
 }
-.md-typeset .aaz-quick-guide li { margin: 0; }
+.md-typeset .aaz-quick-guide ul > li { margin: 0; }
 .md-typeset .aaz-quick-guide a {
   align-items: center;
   display: inline-flex;
@@ -419,70 +453,7 @@ body :is(.md-header, .md-tabs) {
   .md-typeset h1 > .aaz-chapter-subtitle { font-size: .8rem; }
 }
 
-/* Give the Skills chapter a recognizable cover within the reader layout. */
-.md-content__inner:has(> .aaz-stage-cover) {
-  position: relative;
-}
-
-.md-content__inner:has(> .aaz-stage-cover) > .md-content__button {
-  inset-block-start: 0;
-  transform: translateY(-25%);
-  inset-inline-end: .35rem;
-  margin: 0;
-  position: absolute;
-  z-index: 1;
-}
-
-.md-typeset .aaz-stage-cover {
-  align-items: center;
-  background: var(--aaz-nav-paper);
-  border: 1px solid var(--aaz-nav-border);
-  border-block-start: 3px solid var(--aaz-nav-accent);
-  border-radius: .5rem;
-  color: var(--aaz-nav-ink);
-  column-gap: clamp(.4rem, 2vw, 1rem);
-  display: grid;
-  grid-template: "title art" "lead art" "links art" / minmax(0, 1fr) minmax(5rem, 24%);
-  margin-block: 0 1.45rem;
-  padding: clamp(.8rem, 2.7vw, 1.55rem);
-  padding-inline-end: max(1.55rem, 2.7vw);
-  row-gap: .65rem;
-}
-
-.md-typeset .aaz-stage-cover > h1 {
-  color: inherit;
-  font-size: clamp(1.35rem, 3.6vw, 1.95rem);
-  font-weight: 720;
-  grid-area: title;
-  letter-spacing: normal;
-  line-height: 1.2;
-  margin: 0;
-  min-block-size: auto;
-  padding: 0;
-  word-break: keep-all;
-}
-
-.aaz-stage-cover > h1 > .aaz-title-glyph { display: none; }
-
-.aaz-stage-cover__number {
-  display: block;
-  font-size: .65rem;
-  font-weight: 750;
-  letter-spacing: .085em;
-  margin-block-end: .25rem;
-  text-transform: uppercase;
-}
-
-.aaz-stage-cover__rating {
-  display: inline-block;
-  font-size: .62rem;
-  margin-inline-start: .15rem;
-  vertical-align: baseline;
-  white-space: nowrap;
-}
-
-.aaz-title-separator,
-.aaz-stage-cover__sr-only {
+.aaz-title-separator {
   block-size: 1px;
   clip-path: inset(50%);
   inline-size: 1px;
@@ -491,91 +462,28 @@ body :is(.md-header, .md-tabs) {
   white-space: nowrap;
 }
 
-.md-typeset .aaz-stage-cover > p {
-  grid-area: lead;
-  margin: 0;
-}
-
-.md-typeset .aaz-stage-cover__art {
-  grid-area: art;
-  inline-size: 100%;
-  max-inline-size: 8rem;
-  justify-self: center;
-}
-
-.aaz-stage-cover__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .4rem;
-  grid-area: links;
-}
-
-.md-typeset .aaz-stage-cover__links > a {
-  align-items: center;
-  background: var(--aaz-nav-active);
-  border: 1px solid var(--aaz-nav-accent);
-  border-radius: .28rem;
-  color: var(--aaz-nav-ink);
-  display: inline-flex;
-  font-size: .72rem;
-  font-weight: 680;
-  min-block-size: 44px;
-  padding: .24rem .65rem;
-}
-
-.md-typeset .aaz-stage-cover__links > a + a {
-  background: transparent;
-  border-color: var(--aaz-nav-border);
-}
-
-.md-typeset .aaz-stage-cover__links > a:is(:hover, :focus-visible) {
-  border-color: var(--aaz-nav-ink);
-  text-decoration: underline;
-}
-
-.md-typeset .aaz-stage-cover__links > a:focus-visible {
-  outline: 2px solid var(--aaz-nav-ink);
-  outline-offset: 2px;
-}
-
-.md-typeset:has(> .aaz-stage-cover) > h3:target {
-  border-inline-start: 3px solid var(--aaz-nav-accent);
-  padding-inline-start: .45rem;
-  scroll-margin-block-start: 5.5rem;
-}
-
-@media (max-width: 36rem) {
-  .md-typeset .aaz-stage-cover {
-    grid-template: "title art" "lead lead" "links links" / minmax(0, 1fr) clamp(3.2rem, 18vw, 4.5rem);
-    padding-inline-end: .8rem;
-    padding-block-start: 1rem;
-  }
-}
-
 /* Unaltered assets from antigravity.google/press and openai.com/brand/. */
-.md-typeset .aaz-brand-links {
+.md-typeset ul.aaz-brand-links[role="list"] {
   display: grid;
-  gap: .55rem;
+  gap: .45rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   list-style: none;
   margin: .8rem 0 1.2rem;
+  max-inline-size: none;
   padding: 0;
 }
 
-.md-typeset .aaz-brand-links > li {
+.md-typeset ul.aaz-brand-links[role="list"] > li {
   background: var(--aaz-nav-paper);
   border: 1px solid var(--aaz-nav-border);
   border-radius: .32rem;
+  line-height: 1.55;
   margin: 0;
-  padding: .3rem .65rem;
+  padding: .5rem .65rem;
 }
 
-.md-typeset .aaz-brand-links a {
-  align-items: center;
-  display: inline-flex;
-  gap: .35rem;
-  min-block-size: 44px;
-  vertical-align: middle;
-}
+.md-typeset .aaz-brand-links :is(.aaz-brand-icon, .aaz-brand-openai) { vertical-align: -.35em; }
+.md-typeset .aaz-brand-links .aaz-brand-openai { block-size: 24px; inline-size: 24px; overflow: hidden; }
 
 .md-typeset .aaz-brand-icon {
   block-size: 24px;
@@ -758,13 +666,24 @@ body :is(.md-header, .md-tabs) {
   min-inline-size: 0;
 }
 
-/* Wrap the longest route evenly when six touch targets cannot fit. */
-@media (width < 420px) {
-  .md-typeset .aaz-start .aaz-map-lane-c .aaz-map-stops {
-    grid-auto-flow: row;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+/* A stop needs room for its code and name, so a long route wraps to a second row. */
+.md-typeset .aaz-start .aaz-map-lane .aaz-map-stops {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(auto-fit, minmax(3.55rem, 1fr));
 }
+.md-typeset .aaz-map-lane .aaz-map-stops a {
+  justify-content: start;
+  overflow-wrap: anywhere;
+  padding-block: .4rem;
+  text-wrap: balance;
+  word-break: keep-all;
+}
+.md-typeset .aaz-map-lane .aaz-map-number {
+  display: block;
+  font-size: .65rem;
+}
+.md-typeset .aaz-map-lane-a .aaz-map-number { color: var(--aaz-track-a-ink); }
+.md-typeset .aaz-map-lane-c .aaz-map-number { color: var(--aaz-track-c-ink); }
 
 .md-typeset .aaz-map-stops a {
   align-items: center;
@@ -863,26 +782,26 @@ body :is(.md-header, .md-tabs) {
     column-gap: clamp(1.4rem, 5vw, 3.5rem);
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(16rem, 42%);
-    grid-template-rows: auto auto auto 1fr;
+    grid-template-rows: auto auto auto auto 1fr;
   }
 
   .md-typeset .aaz-intro > :is(h1, p, .aaz-project-id) { grid-column: 1; }
 
-  /* Let the three routes and the two smaller links take separate places. */
+  /* Routes on the right; the weekly hours, then the two smaller links, on the left. */
   .md-typeset .aaz-intro .aaz-start-actions { display: contents; }
   .md-typeset .aaz-intro .aaz-start-actions > p:first-child {
     align-self: center;
-    grid-area: 1 / 2 / 5 / 3;
+    grid-area: 1 / 2 / 6 / 3;
     margin-block: 1.4rem 0;
   }
-  .md-typeset .aaz-intro .aaz-start-actions > p + p {
+  .md-typeset .aaz-intro .aaz-start-actions > p:nth-child(2) { grid-area: 4 / 1; }
+  .md-typeset .aaz-intro .aaz-start-actions > p:nth-child(3) {
     align-self: start;
-    grid-area: 4 / 1;
-    margin: 0;
+    grid-area: 5 / 1;
   }
 }
 
-@media (min-width: 52rem) {
+@media (min-width: 68rem) {
   .md-typeset .aaz-map-tracks {
     --aaz-branch-gap: .7rem;
     gap: var(--aaz-branch-gap) .75rem;
@@ -1000,7 +919,10 @@ body :is(.md-header, .md-tabs) {
   font-size: .75rem;
   line-height: 1.55;
   margin-block-start: .15rem;
-  text-wrap: pretty;
+  /* Chinese breaks after a comma here, never inside a word. */
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  word-break: keep-all;
 }
 .md-typeset .aaz-start-actions .aaz-map-arrow {
   color: inherit;
@@ -1011,9 +933,16 @@ body :is(.md-header, .md-tabs) {
   .md-typeset .aaz-start-actions a:hover .aaz-map-arrow { transform: translateX(3px); }
 }
 
-.md-typeset .aaz-intro .aaz-start-actions > p + p {
+.md-typeset .aaz-intro .aaz-start-actions > p:nth-child(2) {
+  color: var(--aaz-muted);
+  font-size: .8rem;
+  line-height: 1.65;
+  margin-block-start: .6rem;
+  text-wrap: balance;
+}
+.md-typeset .aaz-intro .aaz-start-actions > p:nth-child(3) {
   gap: 0 1.4rem;
-  margin-block-start: .3rem;
+  margin-block-start: .1rem;
 }
 .md-typeset .aaz-intro .aaz-start-actions > p + p a {
   font-size: .75rem;
@@ -1067,7 +996,9 @@ body :is(.md-header, .md-tabs) {
 .md-typeset .aaz-landing > p {
   margin: 0 0 .8rem;
   max-inline-size: 44em;
+  text-wrap: pretty;
 }
+.md-typeset .aaz-landing p > a[href$="#role-exercises"] { white-space: nowrap; }
 
 .md-typeset .aaz-landing .aaz-route-list {
   display: grid;
@@ -1318,44 +1249,18 @@ body :is(.md-header, .md-tabs) {
     .model-views .model-card { display: none; order: 2; }
     .model-views label:has(:checked) + .model-card { display: block; }
     .model-views:has(input:checked:not([value="0"])) + .aaz-diagram__image-link { display: none; }
+    .aaz-diagram:has(.model-views input:checked:not([value="0"])) .aaz-diagram__swipe { display: none; }
   }
 }
 
-.aaz-research-steps { display: none; }
-.md-typeset .aaz-diagram:has(.aaz-research-steps) {
-  max-width: 29rem;
-  margin: 1rem auto 0;
-}
-.md-typeset .aaz-diagram:has(.aaz-research-steps) img {
-  aspect-ratio: 2.54;
-  object-fit: cover;
-  object-position: 50% 61%;
-}
-@media (max-width: 600px) {
-  .md-typeset .aaz-diagram__image-link:has(.aaz-research-steps) {
-    background: #fcf9f3;
-    color: #20364b;
-    overflow: hidden;
-    padding-block: .55rem;
-    text-decoration: none;
-  }
-  /* Keep the icon row and replace its pixel labels with flowing text. */
-  .md-typeset .aaz-diagram:has(.aaz-research-steps) img {
-    aspect-ratio: 6.3;
-    object-position: 50% 56%;
-    /* Hide the four separators between the equally spaced icon centers. */
-    mask: linear-gradient(to right, transparent 10%, #000 10% 90%, transparent 90%)
-          center / 18.8% 100% repeat-x;
-    border-radius: 0;
-  }
-  .aaz-research-steps {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    padding-inline: 3%;
-    margin-top: .3rem;
-    font-size: clamp(13px, 3.5vw, 15px);
-    line-height: 1.35;
-    text-align: center;
+/* Phones: keep the words readable and let the picture slide sideways. */
+.aaz-diagram__swipe { display: none; }
+@media screen and (max-width: 600px) {
+  .md-typeset .aaz-diagram__image-link { overflow-x: auto; }
+  .md-typeset .aaz-diagram__image-link img { max-width: none; width: 34rem; }
+  .md-typeset .aaz-diagram__swipe {
+    display: block;
+    color: var(--md-default-fg-color--light);
   }
 }
 .md-typeset .aaz-diagram__caption {
@@ -1562,6 +1467,13 @@ body :is(.md-header, .md-tabs) {
 .md-typeset code {
   overflow-wrap: anywhere;
 }
+/* A short flag or file name stays on one line: `--read-only`, `shopping-list`. */
+.md-typeset .aaz-code-word { white-space: nowrap; }
+.md-typeset :is(.aaz-date, .aaz-whole) { white-space: nowrap; }
+@media (max-width: 700px) {
+  /* Two narrow columns side by side need every break they can get. */
+  .md-typeset :is(table[data-reading-table="2"], table[data-model-family]) .aaz-code-word { white-space: normal; }
+}
 
 .md-typeset .aaz-banner__route-hint {
   display: none;
@@ -1722,6 +1634,8 @@ body :is(.md-header, .md-tabs) {
   block-size: 24px;
   inline-size: 24px;
 }
+/* Inside a sentence, the mark must not push the lines apart. */
+.md-content__inner > p > .agent-product { min-block-size: 0; }
 /* GitHub gets one readable column. The docs site pairs the role with its task. */
 .md-typeset .agent-examples td > br { display: none; }
 .md-typeset .agent-examples .agent-product { gap: 0; }
@@ -1822,12 +1736,24 @@ body :is(.md-header, .md-tabs) {
 /* A short comparison still fits side by side. Longer tables read one record
    at a time on phones, including when a category spans multiple records. */
 .md-typeset [data-reading-label] { display: none; }
-.md-typeset table[data-reading-table]:not([class]) :is(th, td) {
-  min-inline-size: 0;
-  overflow-wrap: anywhere;
+/* A column is never narrower than its longest word, so Desktop is not cut into Deskt-op. */
+.md-typeset table[data-reading-table]:not([class]) :is(th, td, td a, th a) { overflow-wrap: break-word; }
+.md-typeset table[data-reading-table]:not([class]) :is(th, td) { min-inline-size: 0; }
+.md-typeset table[data-reading-table]:not([class]) th[scope="rowgroup"] { min-inline-size: 7em; }
+/* Trim the gaps on a tablet, so a five-column table does not scroll sideways for a few pixels. */
+@media screen and (min-width: 701px) and (max-width: 900px) {
+  .md-typeset table[data-reading-table]:not([class]) :is(th, td) { padding-inline: .7em; }
 }
 @media screen and (max-width: 700px) {
+  .md-typeset table[data-reading-table]:not([class]) :is(th, td, td a, th a) { overflow-wrap: anywhere; }
+  .md-typeset table[data-reading-table]:not([class]) th[scope="rowgroup"] { min-inline-size: 0; }
+  /* Every table is as wide as the text around it, even when its cells are short. */
+  .md-typeset .md-typeset__table:has(> table[data-reading-table]) {
+    box-sizing: border-box;
+    display: block;
+  }
   .md-typeset table[data-reading-table]:not([class]) {
+    display: table;
     width: 100%;
     min-inline-size: 0;
   }
@@ -1857,6 +1783,8 @@ body :is(.md-header, .md-tabs) {
   .md-typeset table[data-reading-table]:not([data-reading-table="2"]) tbody :is(th, td) {
     padding: .22em .85em;
     border: 0;
+    /* Number columns carry an inline right alignment meant for the wide table. */
+    text-align: start !important;
   }
   .md-typeset table[data-reading-table]:not([data-reading-table="2"]) tbody :first-child:is(th, td) {
     font-weight: 700;
@@ -1894,18 +1822,22 @@ body :is(.md-header, .md-tabs) {
   width: 100%;
   min-width: 0;
 }
+/* A category such as 研究自動化 fits on one line. */
 .md-typeset .reader-resource-catalog thead th:first-child {
-  width: 10%;
+  width: 15%;
 }
 .md-typeset .reader-resource-catalog thead th:nth-child(2) { width: 20%; }
 .md-typeset .reader-resource-catalog thead th:nth-child(3) { width: 14%; }
 .md-typeset .reader-resource-catalog thead th:nth-child(4),
-.md-typeset .reader-resource-catalog thead th:nth-child(5) { width: 28%; }
+.md-typeset .reader-resource-catalog thead th:nth-child(5) { width: 25.5%; }
 .md-typeset .reader-resource-catalog table:not([class]) th { min-width: 0; padding: .6em .65em; }
 .md-typeset .reader-resource-catalog table:not([class]) td { padding: .6em .65em; }
 .md-typeset .reader-resource-catalog td:nth-of-type(2) {
   text-align: center; white-space: nowrap;
 }
+/* The CLI guide gives facts without a rating, so its table has four columns. */
+.md-typeset .reader-resource-catalog table:has(thead th:nth-child(4):last-child) thead th:nth-child(n+3) { width: 32.5%; }
+.md-typeset .reader-resource-catalog table:has(thead th:nth-child(4):last-child) td:nth-of-type(2) { text-align: left; white-space: normal; }
 .md-typeset .reader-resource-catalog th,
 .md-typeset .reader-resource-catalog td {
   vertical-align: top;
@@ -2019,12 +1951,20 @@ body :is(.md-header, .md-tabs) {
   .md-typeset .reader-resource-catalog table:not([class]) td:has(> [data-field="rating"]) {
     text-align: end;
   }
+  /* Without ratings, one line still separates the tools and none splits a tool's own facts. */
+  .md-typeset .reader-resource-catalog table:not([class]):has(thead th:nth-child(4):last-child) td { border: 0; padding-block: .2em; }
+  .md-typeset .reader-resource-catalog table:not([class]):has(thead th:nth-child(4):last-child) td:first-of-type { padding-block-start: .7em; }
+  .md-typeset .reader-resource-catalog table:not([class]):has(thead th:nth-child(4):last-child) td:last-of-type { padding-block-end: .7em; }
+  .md-typeset .reader-resource-catalog table:has(thead th:nth-child(4):last-child) tr + tr { border-block-start: 1px solid var(--md-typeset-table-color); }
 }
 
 /* Stage 0: grouped definitions on desktop, full-width short entries on phones. */
+/* Short cells would shrink the wrapper and leave a gap on the right. */
+.md-typeset .reader-core-terms .md-typeset__table { box-sizing: border-box; min-width: 100%; }
 .md-typeset .reader-core-terms table:not([class]) { margin-inline: auto; width: 100%; }
 .md-typeset .reader-core-terms th[scope="rowgroup"] { text-align: center; vertical-align: middle; }
 .md-typeset .reader-core-terms table:not([class]) td { overflow-wrap: break-word; vertical-align: top; }
+.md-typeset .reader-core-terms :is(th, td > :is(b, strong):first-of-type) { word-break: keep-all; }
 @media (max-width: 600px) {
   .md-typeset .reader-core-terms table:not([class]),
   .md-typeset .reader-core-terms tbody,
@@ -2039,12 +1979,16 @@ body :is(.md-header, .md-tabs) {
   .md-typeset .reader-core-terms th[scope="rowgroup"] { background: var(--md-code-bg-color); padding: .5em .65em; }
   .md-typeset .reader-core-terms table:not([class]) td { border: 0; padding: .15em .65em; }
   .md-typeset .reader-core-terms tr { border-bottom: 1px solid var(--md-typeset-table-color); padding: .35em 0 .45em; }
+  /* The category band sits flush with the line above it. */
+  .md-typeset .reader-core-terms tr:has(> th[scope="rowgroup"]) { padding-top: 0; }
+  .md-typeset .reader-core-terms th[scope="rowgroup"] + td { padding-top: .5em; }
 }
 
 /* Resource selectors: keep destinations and ratings visible on phones. */
 .md-typeset .reader-table-picker .md-typeset__scrollwrap { margin: 0; }
 .md-typeset .reader-table-picker .md-typeset__table { display: block; padding: 0; }
-.md-typeset .reader-table-picker table:not([class]) { width: 100%; min-width: 0; }
+/* A real table box: the rows reach its right edge even when the text is short. */
+.md-typeset .reader-table-picker table:not([class]) { display: table; width: 100%; min-width: 0; }
 .md-typeset .reader-table-picker table:not([class]) td,
 .md-typeset .reader-table-picker table:not([class]) a {
   overflow-wrap: normal; word-break: normal; hyphens: none;
@@ -2062,6 +2006,8 @@ body :is(.md-header, .md-tabs) {
   .md-typeset .reader-table-picker tr {
     border-bottom: 1px solid var(--md-typeset-table-color); padding: .35em 0;
   }
+  /* Labelled rows already have a line above them. */
+  .md-typeset .reader-table-picker [data-reading-table]:not([data-reading-table="2"]) tr { border-bottom: 0; }
   .md-typeset .reader-table-picker table:not([class]) td {
     display: block; min-inline-size: 0; border: 0; padding: .35em .5em;
   }
@@ -2088,7 +2034,7 @@ body :is(.md-header, .md-tabs) {
     position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%);
   }
   .md-typeset .reader-reference-table tr { border-bottom: 1px solid var(--md-typeset-table-color); padding: .4em 0; }
-  .md-typeset .reader-reference-table td { border: 0; padding: .2em .65em; }
+  .md-typeset .reader-reference-table table:not([class]) td { border: 0; padding: .2em .65em; }
   .md-typeset .reader-reference-table td:first-of-type { font-weight: 600; }
   .md-typeset .reader-reference-table th[scope="rowgroup"] { background: var(--md-code-bg-color); text-align: left; }
 }
@@ -2119,9 +2065,8 @@ body :is(.md-header, .md-tabs) {
 /* These tables reflow on the site. The scroll tip is for GitHub Markdown. */
 .md-typeset .github-table-hint { display: none; }
 @media (min-width: 76.25em) {
-  /* With no current nav section the theme leaves an empty desktop frame. */
-  .md-main:has(.reader-course-picker, [data-guide-index])
-    .md-sidebar--primary .md-nav--primary > .md-nav__list:not(:has(.md-nav__item--active)) {
+  /* On a page outside the menu the theme leaves an empty desktop frame. */
+  .md-sidebar--primary .md-nav--primary > .md-nav__list:not(:has(.md-nav__item--active)) {
     background: none;
     border: 0;
     padding: 0;
@@ -2157,7 +2102,7 @@ body :is(.md-header, .md-tabs) {
 .md-typeset .reader-route-table { max-inline-size: 100%; overflow-x: auto; }
 .md-typeset .reader-route-table .md-typeset__scrollwrap { margin: 0; }
 .md-typeset .reader-route-table .md-typeset__table { display: block; padding: 0; }
-.md-typeset .reader-route-table table:not([class]) { width: 100%; min-width: 0; }
+.md-typeset .reader-route-table table:not([class]) { display: table; width: 100%; min-width: 0; }
 .md-typeset .reader-route-table table:not([class]) th,
 .md-typeset .reader-route-table table:not([class]) td {
   text-align: left; word-break: normal; overflow-wrap: break-word;
@@ -2179,8 +2124,8 @@ body :is(.md-header, .md-tabs) {
 
 /* Institutional document titles can need more room than short repository names. */
 @media (min-width: 901px) {
-  .md-typeset .reader-resource-catalog table:has(thead th:nth-child(2)[width="300"]) thead th:nth-child(2) { width: 30%; }
-  .md-typeset .reader-resource-catalog table:has(thead th:nth-child(2)[width="300"]) thead th:nth-child(4),
+  .md-typeset .reader-resource-catalog table:has(thead th:nth-child(2)[width="300"]) thead th:nth-child(2) { width: 27%; }
+  .md-typeset .reader-resource-catalog table:has(thead th:nth-child(2)[width="300"]) thead th:nth-child(4) { width: 21%; }
   .md-typeset .reader-resource-catalog table:has(thead th:nth-child(2)[width="300"]) thead th:nth-child(5) { width: 23%; }
 }
 

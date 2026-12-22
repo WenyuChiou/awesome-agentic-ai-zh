@@ -5,10 +5,11 @@
 # 练习 5：型别安全 agent（Pydantic AI structured output）
 
 对应 [C3 — Workflow Graph 与 Agent 框架](../../../stages/04-agent-frameworks.zh-Hans.md) 练习 5。
-> 🎓 **学习模式**：先运行提供的 `starter.py`（`python starter.py`），然后只改一个小地方，再重新运行现有测试 `python test.py`。如果测试失败，就撤销或修正这一个改动，再试一次。不需要重命名文件，也不需要重写整份解答。完整方法见 [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md)。
+> 🎓 **学习模式**：先运行提供的 `starter.py`（`python starter.py`），然后只改一个小地方，再重新运行现有测试 `python test.py`。如果测试失败，就撤销或修正这一个改动，再试一次。不需要重命名文件，也不需要重写整份解答。完整方法见 [`docs/HOW_TO_USE.zh-Hans.md`](../../../docs/HOW_TO_USE.zh-Hans.md)。
 
-> 📚 **想要 chapter-length 深入版？** 本 folder 的 starter 是 illustrative 版、聚焦核心 pattern + 两条 SDK path，不是进阶深度教材。深度教材推荐：
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ 中文圈最完整、章节式 + 16 种 production 能力。**本练习对应 hello-agents 的 structured output / type-safe 章节**
+> 📚 **想学得更深？** 这里只示范重点。想看分章节的教材，可以接着读：
+>
+> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章节的中文教材。**本练习对应 hello-agents 的 structured output / type-safe 章节**
 > - [Pydantic AI 官方 docs](https://ai.pydantic.dev/) + [Instructor library](https://github.com/567-labs/instructor)（另一条 typed-output 路线）
 > - 完整 references 见 [C3 精选 Projects](../../../stages/04-agent-frameworks.zh-Hans.md#-精选-projects)
 
@@ -32,15 +33,16 @@ Pydantic AI 把 **schema validation（格式规则检查）** 放进程序：LLM
 
 ### Path A（默认、本机免费）
 
+先打开 Ollama。需要手动启动时，**另开一个终端**运行 `ollama serve`，让那个窗口保持打开，再回到原来的窗口。
+
 ```powershell
-py -3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ollama pull qwen2.5:3b
-ollama serve
 .\.venv\Scripts\python.exe starter.py
 ```
 
-预算：模型 API 是 **$0**；本机硬体、电力与重试时间仍有成本。
+预算：模型 API 是 **$0**；本机硬件、电力与重试时间仍有成本。
 
 ### Path B（Anthropic、比较云端结果）
 
@@ -49,21 +51,26 @@ $env:ANTHROPIC_API_KEY="sk-ant-..."
 .\.venv\Scripts\python.exe starter_anthropic.py
 ```
 
-预设固定型号：`claude-haiku-4-5-20251001`。若一次请求用 2,000 input + 1,000 output tokens：`2,000 / 1,000,000 × $1 + 1,000 / 1,000,000 × $5 = $0.007`。验证失败可能重试；先设供应商支出上限 **$0.05**。
+默认固定型号：`claude-haiku-4-5-20251001`。若一次请求用 2,000 input + 1,000 output tokens：`2,000 / 1,000,000 × $1 + 1,000 / 1,000,000 × $5 = $0.007`。验证失败可能重试；先设供应商支出上限 **$0.05**。
 
 <details markdown="1">
-<summary>macOS／Linux 指令与查核资讯</summary>
+<summary>macOS／Linux 命令与核查信息</summary>
 
 ```bash
-python3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 ./.venv/bin/python -m pip install -r requirements.txt
-export ANTHROPIC_API_KEY="sk-ant-..."
 ./.venv/bin/python test.py
+ollama pull qwen2.5:3b
+./.venv/bin/python starter.py
+
+# 只有想比较 Claude 时才需要下面两行
+export ANTHROPIC_API_KEY="sk-ant-..."
+./.venv/bin/python starter_anthropic.py
 ```
 
 官方来源：[Pydantic AI output](https://ai.pydantic.dev/output/)｜[Pydantic AI testing](https://ai.pydantic.dev/testing/)｜[Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing)
 
-<small>套件、model ID、价格与官方连结查核：2026-08-28 UTC。</small>
+<small>依赖包、model ID、价格与官方链接核查：2026-08-28 UTC。</small>
 </details>
 
 ## 不花钱验证程序逻辑
@@ -83,7 +90,7 @@ C1 练习 6：schema = JSON Schema in prompt
 
 C3 练习 5：schema = Pydantic model in code
     LLM 违反 → framework 自动 raise → retry / 修
-    成功回传的 output 已通过 runtime 格式检查
+    成功返回的 output 已通过 runtime 格式检查
     内容是否正确仍要另外验证
 ```
 
@@ -91,10 +98,10 @@ C3 练习 5：schema = Pydantic model in code
 
 | 需求 | 纯 prompt schema | Pydantic AI |
 |---|---|---|
-| LLM 偶尔少栏位 | 你的下游 code 要 try/except | 自动 retry 直到符合 |
+| LLM 偶尔少字段 | 你的下游 code 要 try/except | 自动 retry 直到符合 |
 | 型别错（confidence="high"） | 下游 crash | Pydantic ValidationError、retry |
 | 边界错（confidence=1.5） | 下游用错误值 | 拒绝、retry |
-| 多余栏位 | 依你的 parser 而定 | 依 Pydantic model 设定处理 |
+| 多余字段 | 依你的 parser 而定 | 依 Pydantic model 设定处理 |
 
 **结论**：下游程序需要固定字段时，typed output 很有用。C1 练习 6 教 schema 设计；这题把 schema 变成 runtime contract，再提醒你补上事实核对。
 
@@ -109,7 +116,7 @@ agent = Agent(
     system_prompt="..."
 )
 result = agent.run_sync(question)
-answer: AnswerWithConfidence = result.output # 已验证的物件
+answer: AnswerWithConfidence = result.output # 已验证的对象
 ```
 
 **重点**：framework 把 Pydantic schema 转成 structured output 指示，执行 validation，失败时依设定重试。重试成功只表示格式合格。
@@ -128,13 +135,13 @@ confidence: float = Field(ge=0.0, le=1.0, description="...")
 Agent(..., retries=3) # default 1，可调
 ```
 
-Pydantic AI 看到 ValidationError、会把错误讯息塞回 prompt、要求 LLM 重产。
+Pydantic AI 看到 ValidationError、会把错误信息塞回 prompt、要求 LLM 重产。
 
 ## 两个 path 观察重点
 
 | 观察项 | Anthropic Claude haiku | Ollama qwen2.5:3b |
 |---|---|---|
-| 一次产对 schema | 用相同题组量测 | 用相同题组量测 |
+| 一次产对 schema | 用相同题组测量 | 用相同题组测量 |
 | retry 次数 | 记录实际结果 | 记录实际结果 |
 | confidence 边界 | 由 Pydantic 验证 | 由 Pydantic 验证 |
 | sources 是 list | 由 Pydantic 验证 | 由 Pydantic 验证 |
@@ -144,8 +151,8 @@ Pydantic AI 看到 ValidationError、会把错误讯息塞回 prompt、要求 LL
 
 ## 常见坑
 
-- **`output_type` 太复杂**：nested model 越深越难产生与维护。先用最少必要栏位，再用评测决定是否拆分
-- **缺 `description`**：`Field(...)` 没写 `description=`、LLM 看不到栏位用途、易误填
+- **`output_type` 太复杂**：nested model 越深越难产生与维护。先用最少必要字段，再用评测决定是否拆分
+- **缺 `description`**：`Field(...)` 没写 `description=`、LLM 看不到字段用途、易误填
 - **`retries=0`**：失败就 raise。重试次数要依费用、延迟与失败模式设定，并保留上限
 - **小 model + 深 nested**：qwen2.5:3b 可能 retry 多次仍不对。换大 model 或扁平 schema
 
@@ -155,6 +162,8 @@ Pydantic AI 看到 ValidationError、会把错误讯息塞回 prompt、要求 LL
 $env:MODEL="claude-sonnet-5"; .\.venv\Scripts\python.exe starter_anthropic.py
 $env:MODEL="qwen2.5:7b"; .\.venv\Scripts\python.exe starter.py
 ```
+
+`MODEL` 会一直留在这个终端。想换回默认，执行 `Remove-Item Env:MODEL`（macOS／Linux 用 `unset MODEL`）。
 
 ## 延伸
 

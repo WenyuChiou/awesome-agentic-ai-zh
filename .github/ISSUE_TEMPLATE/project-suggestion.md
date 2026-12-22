@@ -1,7 +1,7 @@
 ---
 name: 💡 Project Suggestion / 推薦新 project
-about: 建議在某個 stage 加入新 project
-title: "[suggest] <repo-name> for Stage <N>"
+about: 建議在某一章加入新 project
+title: "[suggest] <repo-name> for <Stage 0-3 / A1-A4 / B1-B5 / C1-C4>"
 labels: suggestion
 ---
 
@@ -10,10 +10,10 @@ labels: suggestion
 ## Project 連結 / Project URL
 <!-- 例如：https://github.com/example/repo -->
 
-## 建議放在哪個 stage / branch
+## 建議放在哪一章 / Which page
 <!-- 例如：C3 — Workflow Graphs & Agent Frameworks  或  for-researcher branch -->
 
-## 為什麼這個 project 教這個 stage？/ Why does it teach this stage?
+## 為什麼適合這一章？/ Why does it fit this page?
 <!-- 1-2 段。具體說明它教什麼、跟現有 entries 的差異 -->
 
 ## 通過 [策展標準](../../CONTRIBUTING.md#策展標準) 嗎？

@@ -4,7 +4,7 @@
 
 # 核心练习：把 Agent 放进 FastAPI 与 Docker
 
-这个服务有两个可以通过 HTTP 调用的网址（端点）。用 `/health` 检查服务有没有在运行。用 `/chat` 送出问题，取得模型的回答。
+这个服务有两个可以通过 HTTP 调用的网址（端点）。用 `/health` 检查服务有没有在运行。用 `/chat` 发送问题，取得模型的回答。
 
 对应 [C4 — Agent 上线工程：可测、可看、可停、可恢复](../../../stages/07-multi-agent-production.zh-Hans.md) 核心练习 4。先完成 Eval、Observability 与 Safe Execution，再把服务交给别人使用。
 
@@ -16,10 +16,10 @@
 
 ## 先跑不开 Server 的测试
 
-在这个文件夹打开 PowerShell，直接复制：
+在这个文件夹打开 PowerShell，直接复制。macOS／Linux 用[另一组指令](#macos-linux)。
 
 ```powershell
-py -3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe test.py
 .\.venv\Scripts\python.exe test_anthropic.py
@@ -30,18 +30,14 @@ py -3.11 -m venv .venv
 <details markdown="1">
 <summary>Path A：在本机启动 Ollama API</summary>
 
+先打开 Ollama。需要手动启动时，**另开一个终端**运行 `ollama serve`，让那个窗口保持打开，再回到原来的窗口。
+
 ```powershell
 ollama pull qwen3.5:4b
-ollama serve
-```
-
-另开 PowerShell：
-
-```powershell
 .\.venv\Scripts\python.exe -m uvicorn starter:app --host 127.0.0.1 --port 8000
 ```
 
-再开第三个 PowerShell：
+服务会一直开着。另开一个 PowerShell，发送问题：
 
 ```powershell
 Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/chat `
@@ -57,18 +53,49 @@ Ollama 不收模型 API 费，但硬件、电力和时间仍有成本。
 <summary>Path B：在本机启动 Anthropic API</summary>
 
 ```powershell
-$env:ANTHROPIC_API_KEY = "贴上你的金钥"
-$env:MODEL = "claude-haiku-4-5-20251001"
+$env:ANTHROPIC_API_KEY = "粘贴你的密钥"
 .\.venv\Scripts\python.exe -m uvicorn starter_anthropic:app --host 127.0.0.1 --port 8000
 ```
 
-Haiku 4.5 的单价是 input `$1 / 1M` tokens、output `$5 / 1M` tokens：
+程序默认用 `claude-haiku-4-5-20251001`。Haiku 4.5 的单价是 input `$1 / 1M` tokens、output `$5 / 1M` tokens：
 
 ```text
 估算费用 = (input_tokens × $1 / 1M) + (output_tokens × $5 / 1M)
 ```
 
 先在供应商 Console 设 `$1` spend limit。API 回复里的 input/output tokens 可用来估算，不要把短 Prompt 的固定金额写成永久价格。
+
+</details>
+
+<a id="macos-linux"></a>
+<details markdown="1">
+<summary>macOS／Linux 指令</summary>
+
+先跑测试，再用 Ollama 试一次。这条路不花模型费。
+
+```bash
+uv venv --python 3.11 --seed .venv
+./.venv/bin/python -m pip install -r requirements.txt
+./.venv/bin/python test.py
+./.venv/bin/python test_anthropic.py
+ollama pull qwen3.5:4b
+./.venv/bin/python -m uvicorn starter:app --host 127.0.0.1 --port 8000
+```
+
+服务会一直开着。另开一个终端，发送问题：
+
+```bash
+curl -s -X POST http://127.0.0.1:8000/chat \
+  -H "Content-Type: application/json" \
+  -d '{"message":"请用一句话解释 Agent。","max_tokens":100}'
+```
+
+想用 Claude，先设置密钥，再启动另一个文件，会按用量计费。
+
+```bash
+export ANTHROPIC_API_KEY="粘贴你的密钥"
+./.venv/bin/python -m uvicorn starter_anthropic:app --host 127.0.0.1 --port 8000
+```
 
 </details>
 
@@ -126,6 +153,26 @@ docker run --rm --read-only --tmpfs /tmp `
   uvicorn starter_anthropic:app --host 0.0.0.0 --port 8000
 ```
 
+macOS／Linux 用这两段。第一段连到本机的 Ollama，第二段用 Claude。
+
+```bash
+docker run --rm --read-only --tmpfs /tmp \
+  --add-host=host.docker.internal:host-gateway \
+  -p 127.0.0.1:8000:8000 \
+  -e OLLAMA_API_BASE=http://host.docker.internal:11434/v1 \
+  stage7-agent-api
+```
+
+```bash
+docker run --rm --read-only --tmpfs /tmp \
+  -p 127.0.0.1:8000:8000 \
+  -e ANTHROPIC_API_KEY="$ANTHROPIC_API_KEY" \
+  stage7-agent-api \
+  uvicorn starter_anthropic:app --host 0.0.0.0 --port 8000
+```
+
+在 Linux 上，Ollama 默认只接受本机连接，容器会连不到。先按 [Ollama 说明](https://docs.ollama.com/faq)设置 `OLLAMA_HOST`，并用防火墙挡住外面的连接。
+
 这些设置提供非 root 用户、loopback port 和 read-only filesystem。仍不能把它们当成 sandbox，也不会替你加入 TLS、authentication、authorization、rate limit、egress policy 或 secret manager。
 
 </details>
@@ -135,7 +182,7 @@ docker run --rm --read-only --tmpfs /tmp `
 
 - 对外服务先加 authentication、authorization、TLS 与 rate limit。
 - liveness 保持便宜；若需要 readiness，另做有 timeout 和快取的依赖检查。
-- API key 放 secret manager 或受保护的环境变数，不写进 image、程序或 README。
+- API key 放 secret manager 或受保护的环境变量，不写进 image、程序或 README。
 - 设定 request body、并发、timeout、重试与每日 token 上限。
 - 需要 streaming 时，用 SSE／WebSocket 并处理中断与取消。
 - 正式部署前扫描 image 与 Python dependencies，再锁定可重现版本。
@@ -152,4 +199,4 @@ docker run --rm --read-only --tmpfs /tmp `
 
 完整清单见 [C4 精选 Projects](../../../stages/07-multi-agent-production.zh-Hans.md#-精选-projects范本--sdk--工具-collection)。
 
-<small>模型、价格、套件、部署文件与连结查核：2026-08-28 UTC。</small>
+<small>模型、价格、依赖包、部署文档与链接核查：2026-08-28 UTC。</small>

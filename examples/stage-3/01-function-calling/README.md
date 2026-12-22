@@ -35,7 +35,7 @@ ollama pull qwen2.5:3b
 python starter.py
 ```
 
-天氣工具固定回傳 26°C，方便你核對結果。最後看到 `Stage 3 Exercise 1 Ollama check passed`，就表示模型這次有請程式呼叫天氣工具。
+天氣工具固定回傳 26°C，方便你核對結果。最後看到 `C1 Exercise 1 Ollama check passed`，就表示模型這次有請程式呼叫天氣工具。
 
 這條路使用 OpenAI Python SDK 連到 `http://localhost:11434/v1`，資料不會送到 OpenAI 雲端。
 
@@ -101,6 +101,7 @@ python test_anthropic.py
 文件與 SDK 查核日：`2026-08-27`。
 
 > 📚 **想看完整章節？** 這裡只教第一個最小迴圈。接著讀：
+>
 > - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)：章節式中文 Agent 課程；把這題當成 tool calling 的起點。
 > - [Anthropic Tool Use Cookbook](https://github.com/anthropics/claude-cookbooks/tree/main/tool_use)：從單一工具走到多工具的官方 notebook。
 > - [C1 精選 Projects](../../../stages/03-tool-use-and-hello-agent.md#-精選-projects)：回到學習地圖挑下一個資源。

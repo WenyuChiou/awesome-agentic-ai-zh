@@ -4,7 +4,7 @@
 
 <a id="stage-4--workflow-graph-與-agent-框架"></a>
 
-> [← C2 記憶與 RAG](06-memory-rag.md) · **路線 C · 自己建一套流程** · [下一站：B、C 共用](harness-and-loop.md)
+> [← C2 查資料、記偏好](06-memory-rag.md) · **路線 C · 自己建一套 Agentic Workflow** · [下一站：B、C 共用](harness-and-loop.md)
 
 在 C1，助手會查台北的氣溫。在 C2，它會查景點的開館時間。現在把兩件事接起來，請它寫一篇台北旅遊簡介。
 
@@ -66,7 +66,7 @@ C1 的一次來回是 `model → tool call → execute → tool result → model
 
 ## 🗺️ 先看一張選擇地圖
 
-![四格選擇圖。左右兩欄分別由程式或 Agent 決定下一步。上排是一個流程或助手，下排分成多個角色或助手。](../resources/diagrams/agent-framework-choice-map.png)
+![四格選擇圖。左欄由程式決定下一步，右欄由 Agent 決定。上排一個做，下排分工做。從左上角的單一 Workflow 開始，不夠用再往右或往下。](../resources/diagrams/agent-framework-choice-map.png)
 
 寫台北簡介時，固定先查資料、再寫稿，就選左上角的單一流程。讓助手讀完資料後自己決定要不要再查，就選右上角的單一 Agent。需要分工時，再看下排。
 
@@ -163,7 +163,7 @@ C1 的一次來回是 `model → tool call → execute → tool result → model
 - Sequential／Supervisor–Worker：[LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) 可以把 node、edge、state 與 checkpoint 明確畫出。
 - Parallel：適合彼此獨立的研究方向；若工作共享大量 context 或緊密相依，分開反而會遺失資訊。
 - Debate／Society：可延伸閱讀 [AutoGen paper](https://arxiv.org/abs/2308.08155)、[CAMEL](https://arxiv.org/abs/2303.17760)、[ChatDev](https://arxiv.org/abs/2307.07924) 與 [Generative Agents](https://arxiv.org/abs/2304.03442)。論文證明一種設計能被研究，不代表它是你的 production 預設。
-- 如果只想請另一個助手查開放時間，可以用 Claude Code 的子代理人（Subagent）。用設定檔指定它能用的工具，讓它在自己的對話裡查資料，省下自己寫 Python 分派工作的步驟。見 [B4 的 5.5](05-claude-code-ecosystem.md#track-b-start)。
+- 如果只想請另一個助手查開放時間，可以用 Claude Code 的子助手（Subagent）。用設定檔指定它能用的工具，讓它在自己的對話裡查資料，省下自己寫 Python 分派工作的步驟。見 [B4 的 5.5](05-claude-code-ecosystem.md#track-b-start)。
 
 </details>
 
@@ -196,19 +196,21 @@ C1 的一次來回是 `model → tool call → execute → tool result → model
 
 ## 🛠 動手練習
 
-在專案資料夾打開 PowerShell，也就是看得到 `README.md` 和 `examples` 的那一層。每題的指令會建立獨立環境（`.venv`），再跑離線測試。通過後，照該題 README 試本機 Ollama（Path A）。想比較雲端 Anthropic（Path B），先看該題的預算上限。
+在專案資料夾打開終端機，也就是看得到 `README.md` 和 `examples` 的那一層。Windows、macOS、Linux 都用同樣的指令，整段貼上就會跑離線測試。
+
+`uv` 會自動下載 Python 3.11，也替每題準備獨立環境，不會動到 C1 的 `.venv`。最後一行會回到專案資料夾，下一題可以直接貼。
+
+測試通過後，照該題 README 試本機 Ollama（Path A）。想比較雲端 Anthropic（Path B），先看該題的預算上限。
 
 ### 練習 1：同一個 agent、兩個 framework
 
 **先做一段草稿。** 用 LangGraph 和 CrewAI 查同一份台北範例資料，寫一段簡介。先跑兩個離線測試。第一個模擬模型請工具查資料，第二個檢查 CrewAI 把什麼任務交給研究員。等人確認的步驟留到練習 3。
 
-```powershell
-if (Test-Path ../../../examples) { Set-Location ../../.. }
-Set-Location examples/stage-4/01-same-agent-two-frameworks
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe test.py
-.\.venv\Scripts\python.exe test_crewai.py
+```bash
+cd examples/stage-4/01-same-agent-two-frameworks
+uv run --python 3.11 --with-requirements requirements.txt python test.py
+uv run --python 3.11 --with-requirements requirements.txt python test_crewai.py
+cd ../../..
 ```
 
 兩次都看到 `all pass`，就可以用本機 Ollama [跑兩個範例，比較它們寫的摘要](../examples/stage-4/01-same-agent-two-frameworks/README.md#local-comparison)。
@@ -217,14 +219,12 @@ py -3.11 -m venv .venv
 
 ### 練習 2：多 agent 角色分配
 
-**成果**　研究員（Researcher）查資料，寫手（Writer）根據資料寫稿，審稿人（Critic）核對事實和語氣。你能指出每一步交給下一個角色的是什麼。
+**成果**　研究員（Researcher）查資料，寫手（Writer）根據資料寫稿，審稿人（Critic）核對事實和語氣。你能指出每一步交給下一個角色的是什麼。看到 `all pass` 就過關。
 
-```powershell
-if (Test-Path ../../../examples) { Set-Location ../../.. }
-Set-Location examples/stage-4/02-multi-agent-roles
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe test.py
+```bash
+cd examples/stage-4/02-multi-agent-roles
+uv run --python 3.11 --with-requirements requirements.txt python test.py
+cd ../../..
 ```
 
 預算：Path A 單次 API 費 `$0`；Path B 使用同一公式。角色越多，通常會多出 prompt 與呼叫，但沒有固定倍數，請記錄實際 tokens。
@@ -237,12 +237,10 @@ py -3.11 -m venv .venv
 
 另外用 Ollama 跑 `starter.py`，就能看到 `PUBLISHED`（同意）和 `REJECTED`（拒絕）。範例會自動帶入這兩個決定，不用你輸入，也不會真的發布。
 
-```powershell
-if (Test-Path ../../../examples) { Set-Location ../../.. }
-Set-Location examples/stage-4/03-graph-workflow
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe test.py
+```bash
+cd examples/stage-4/03-graph-workflow
+uv run --python 3.11 --with-requirements requirements.txt python test.py
+cd ../../..
 ```
 
 預算：Path A 單次 API 費 `$0`；Path B 依實際 tokens 計算。Checkpoint 保存的是進度，不會自動降低模型費用。
@@ -251,14 +249,14 @@ py -3.11 -m venv .venv
 
 **CodeAct** 讓模型寫一段程式碼來完成眼前的任務。你可以用這種方式處理現有工具做不到的事。模型產生的程式碼一律視為不可信，只能在沙箱（sandbox）或其他受限環境中執行，不能直接放到主機上任意執行。
 
-**成果**：用同一題比較受限 CodeAct 與 JSON tool call，說出哪一條更容易驗證。
+**成果**：用同一題比較受限 CodeAct 與 JSON tool call，說出哪一條更容易驗證。看到 `all pass` 就過關。
 
-```powershell
-if (Test-Path ../../../examples) { Set-Location ../../.. }
-Set-Location examples/stage-4/04-codeact-vs-json-tool
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe test.py
+離線測試不用 Docker。想用 Ollama 實跑這一題（Path A），要先裝好 Docker。不想裝，自我檢查可以改選別題。
+
+```bash
+cd examples/stage-4/04-codeact-vs-json-tool
+uv run --python 3.11 --with-requirements requirements.txt python test.py
+cd ../../..
 ```
 
 預算：Path A 單次 API 費 `$0`；Path B 依實際 tokens 計算。Sandbox、容器或受管執行環境可能另收費。
@@ -267,14 +265,12 @@ py -3.11 -m venv .venv
 
 **Type-safe（型別安全）** 要求每個欄位的資料都符合指定的型別。例如，這一題的 `confidence` 要填數字。Pydantic 還會檢查這個數字是否介於 0 和 1 之間。即使 Structured Output 通過檢查，你還是得核對答案是否正確。
 
-**成果**：讓 Pydantic AI 回傳 `answer`、`confidence` 與 `sources`，並親眼看到不合規資料被拒絕。
+**成果**：讓 Pydantic AI 回傳 `answer`、`confidence` 與 `sources`，並親眼看到不合規資料被拒絕。看到 `all pass` 就過關。
 
-```powershell
-if (Test-Path ../../../examples) { Set-Location ../../.. }
-Set-Location examples/stage-4/05-typed-agent
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe test.py
+```bash
+cd examples/stage-4/05-typed-agent
+uv run --python 3.11 --with-requirements requirements.txt python test.py
+cd ../../..
 ```
 
 預算：Path A 單次 API 費 `$0`；Path B 依實際 tokens 計算。Schema 驗證失敗後的重試也會產生 token 成本。
@@ -290,7 +286,7 @@ py -3.11 -m venv .venv
 4. [練習 4 README](../examples/stage-4/04-codeact-vs-json-tool/README.md)
 5. [練習 5 README](../examples/stage-4/05-typed-agent/README.md)
 
-如果 `py -3.11` 找不到 Python，先用 `py -0p` 看已安裝的版本。安裝 Python 3.11 後，從這題的第一行指令重新開始。
+終端機說找不到 `uv`？照[設定指南](../resources/setup-guide.md#install-python)裝好，關掉視窗再重開一次。
 
 </details>
 
@@ -375,6 +371,6 @@ py -3.11 -m venv .venv
 - 想了解長期記憶：回看 [C2](06-memory-rag.md)。
 - 想把 multi-agent 上線、做 eval 與 observability：到 [C4](07-multi-agent-production.md)。
 - 想看更前沿的 harness、dynamic workflow 與失敗研究：看選修的[進階設計](07.5-advanced-agentic-concepts.md)。
-- 想讓 Agent 操作瀏覽器、電腦或 sandbox：到選修章。
+- 想讓 Agent 操作瀏覽器、電腦或 sandbox：到[選修章](08-agent-interfaces.md)。
 
 </details>

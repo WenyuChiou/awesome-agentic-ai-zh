@@ -106,4 +106,4 @@ if __name__ == "__main__":
     # === 自我檢查 ===
     assert result["tool"] is not None, "even bad schema should produce an observable selection"
     assert result["observation"] is not None, "selected tool should produce an observable result"
-    print("Stage 3 exercise 6 bad-schema starter check passed")
+    print("C1 exercise 6 bad-schema starter check passed")

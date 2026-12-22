@@ -35,7 +35,7 @@ ollama pull qwen2.5:3b
 python starter.py
 ```
 
-The weather tool always returns 26°C so you can check the result. When you see `Stage 3 Exercise 1 Ollama check passed`, the model has asked your program to call the weather tool.
+The weather tool always returns 26°C so you can check the result. When you see `C1 Exercise 1 Ollama check passed`, the model has asked your program to call the weather tool.
 
 This path uses the OpenAI Python SDK connected to `http://localhost:11434/v1`; data is not sent to the OpenAI cloud.
 
@@ -101,6 +101,7 @@ You should see `all pass` twice. The tests also deliberately send bad JSON, extr
 Docs and SDKs checked on `2026-08-27`.
 
 > 📚 **Want the chapter-length version?** This folder teaches only the smallest first loop. Continue with:
+>
 > - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents): a chapter-based Chinese Agent course; use this exercise as the tool-calling starting point.
 > - [Anthropic Tool Use Cookbook](https://github.com/anthropics/claude-cookbooks/tree/main/tool_use): official notebooks that grow from one tool to multiple tools.
 > - [C1 Curated Projects](../../../stages/03-tool-use-and-hello-agent.en.md#-curated-projects): return to the learning map and choose the next resource.

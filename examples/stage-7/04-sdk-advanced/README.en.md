@@ -16,10 +16,10 @@ Pairs with Option B in [C4 — Agent Production Engineering: Testable, Observabl
 
 ## Run the model-free tests first
 
-Open PowerShell in this folder and copy:
+Open PowerShell in this folder and copy. On macOS or Linux, use the [other set of commands](#macos-linux).
 
 ```powershell
-py -3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe test.py
 .\.venv\Scripts\python.exe test_anthropic.py
@@ -30,14 +30,10 @@ Two `🎉` messages mean the streaming, empty-output, and cache_control offline 
 <details markdown="1">
 <summary>Path A: Watch streaming with Ollama</summary>
 
+Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
+
 ```powershell
 ollama pull qwen3.5:4b
-ollama serve
-```
-
-Open another PowerShell window:
-
-```powershell
 .\.venv\Scripts\python.exe starter.py
 ```
 
@@ -50,11 +46,10 @@ Ollama does not charge a provider model API fee. Hardware, electricity, and time
 
 ```powershell
 $env:ANTHROPIC_API_KEY = "paste-your-key"
-$env:MODEL = "claude-haiku-4-5-20251001"
 .\.venv\Scripts\python.exe starter_anthropic.py
 ```
 
-Haiku 4.5 base input/output prices are `$1 / 1M` and `$5 / 1M` tokens. A five-minute cache write is 1.25 times base input, while a cache read is 0.1 times base input:
+The program uses `claude-haiku-4-5-20251001` by default. Haiku 4.5 base input/output prices are `$1 / 1M` and `$5 / 1M` tokens. A five-minute cache write is 1.25 times base input, while a cache read is 0.1 times base input:
 
 ```text
 estimated cost =
@@ -65,6 +60,30 @@ estimated cost =
 ```
 
 Set a `$1` provider spend limit first. Decide whether the cache was created or read only from usage fields, not from the fact that this was the second call.
+
+</details>
+
+<a id="macos-linux"></a>
+<details markdown="1">
+<summary>Commands for macOS and Linux</summary>
+
+Run the tests, then try it with Ollama. This path has no model fees.
+
+```bash
+uv venv --python 3.11 --seed .venv
+./.venv/bin/python -m pip install -r requirements.txt
+./.venv/bin/python test.py
+./.venv/bin/python test_anthropic.py
+ollama pull qwen3.5:4b
+./.venv/bin/python starter.py
+```
+
+To compare Claude, run these two lines. It charges by usage.
+
+```bash
+export ANTHROPIC_API_KEY="paste-your-key-here"
+./.venv/bin/python starter_anthropic.py
+```
 
 </details>
 

@@ -94,13 +94,11 @@ def test_stage6_copyable_commands_only_run_the_local_path() -> None:
                "04-full-rag-pipeline", "05-long-term-memory")
     for page in PAGES.values():
         text = page.read_text(encoding="utf-8")
-        commands = re.findall(r"```powershell\n(.*?)```", text, flags=re.DOTALL)
+        commands = re.findall(r"```bash\n(cd examples/stage-6/.*?)```", text, flags=re.DOTALL)
         assert len(commands) == len(folders)
         for folder, command in zip(folders, commands):
-            assert command.startswith(
-                "if (Test-Path ../../../examples) { cd ../../.. }\n"
-                f"cd examples/stage-6/{folder}\n"
-            )
+            assert command.startswith(f"cd examples/stage-6/{folder}\n")
+            assert command.endswith("\ncd ../../..\n")
             assert "python starter.py" in command
             assert "starter_anthropic.py" not in command
             install = "python -m pip install -r requirements.txt"

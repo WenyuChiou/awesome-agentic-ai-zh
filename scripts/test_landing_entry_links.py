@@ -84,8 +84,9 @@ def test_landing_entry_destinations(tmp_path, suffix, exercise, reminder, permis
     assert f'href="{calendar}"' in html.split('class="aaz-role-links"', 1)[0]
     choices = html.split('<div class="aaz-role-links">', 1)[1].split("</div>", 1)[0]
     links = ElementTree.fromstring(choices.strip()).findall("li/a")
-    # The researcher's opening is itself a worked example. Keep the old
-    # single-paper and reminder addresses available to existing readers, too.
+    # The researcher's first exercise is the number check in the opening
+    # example. Keep the old single-paper and reminder addresses available to
+    # existing readers, too.
     paper, message = {
         "": ("-第一個練習核對一篇-paper-的三個答案", "-第一個練習把虛構訊息變成可核對的提醒"),
         ".zh-Hans": ("-第一个练习核对一篇-paper-的三个答案", "-第一个练习把虚构消息变成可核对的提醒"),
@@ -94,7 +95,12 @@ def test_landing_entry_destinations(tmp_path, suffix, exercise, reminder, permis
             "-first-exercise-turn-a-fictional-message-into-a-checkable-reminder",
         ),
     }[suffix]
-    assert destination("researcher", exercise) == f"branches/for-researcher/#{paper}"
+    researcher = render("branches/for-researcher")
+    assert re.search(rf'<a id="{paper}"></a></p>\s*<h2 id="[^"]+">🛠 ', researcher)
+    opening, number_check = researcher.split('<a id="first-exercise"></a>')
+    assert 'href="#first-exercise"' in opening
+    assert re.match(r'\s*<a id="research-check"></a></p>\s*<h3 id="[^"]+">4\. ', number_check)
+    assert "51.5%" in number_check.split("<h3 ", 2)[1]
     assert f'<a id="{message}"></a>' in render("branches/for-everyday-users")
     assert [link.get("href") for link in links] == [
         destination("researcher", "📌"),

@@ -6,17 +6,22 @@
 
 > [← Back to main path README](../README.en.md)
 
+**This walkthrough costs money.** Every example calls the Anthropic API, and there is no local version. Before you start, set a small spending limit on your account, such as `$5`.
+
+**Want to spend nothing?** Do Path A in [C1](../stages/03-tool-use-and-hello-agent.en.md), [C2](../stages/06-memory-rag.en.md), [C3](../stages/04-agent-frameworks.en.md) and [C4](../stages/07-multi-agent-production.en.md). It runs on your own computer with Ollama. You can also read this page without running anything.
+
+**When should you read this?** After C4, as a review. Track C goes C1 → C2 → C3 → [pages shared by B and C](../stages/harness-and-loop.en.md) → C4. This page goes C1 → C3 → B3 → C2 → C4, because its C2 step uses a file you write in the C3 step.
+
 > 📌 On **Track C**, you’ll build an agent that helps you read papers.
 > On [Track B](../tracks/cli/A1-cli-intro.en.md), this guide is **optional**. You can follow the assistant from reading a paper to deployment without running the code.
 
 From Stage 1 through C4, you’ll add features to the same assistant using each chapter’s code examples. In the optional chapter at the end, choose an interface that can handle the task with only the permissions it needs.
 
 > **Before you start**, choose one folder for all your files. Later examples use code from earlier steps.
-> 1. Set up the environment in Stage 0
+>
+> 1. Set up the environment in Stage 0 and install every package there
 > 2. Save each stage to a new file (`step1_*.py`, `step2_*.py`, …)
 > 3. Later stages import from earlier ones via `from step1_xxx import ...`
->
-> Install all deps at once: `pip install anthropic openai requests beautifulsoup4 langgraph langchain langchain-anthropic langchain-core chromadb langfuse fastapi uvicorn pydantic`
 
 Give **Paper Summary Bot** the URL of an arXiv paper. Its job is to write a 3-paragraph summary, list 5 keywords and compare the paper with related research.
 
@@ -31,14 +36,14 @@ Next, you’ll help the assistant remember relevant information, check the summa
 | Step | Capability you add | Size of this step |
 |:---|:---|:---|
 | 0 | Environment (Python, API key, git) | Setup |
-| 1 | First LLM API call | Small |
-| 2 | Write a professional prompt | Small |
-| 3 | Tool use: auto-fetch arXiv | Medium |
-| 4 | Rewrite with a framework + a reflection check | Medium; the framework wraps some details |
-| 5 | Package as a Claude Code Skill | One config file + a small helper |
-| 6 | Add RAG and Memory: retrieve old papers, then compare | Medium |
-| 7 | Add Evals, Observability, human approval/recovery, and Deployment | Larger |
-| 8 | Choose the smallest interface and a safe exit | Exit, not another rewrite |
+| 1 · Stage 1 | First LLM API call | Small |
+| 2 · Stage 2 | Write a professional prompt | Small |
+| 3 · C1 | Tool use: auto-fetch arXiv | Medium |
+| 4 · C3 | Rewrite with a framework + a reflection check | Medium; the framework wraps some details |
+| 5 · B3 | Package as a Claude Code Skill | One `SKILL.md` file |
+| 6 · C2 | Add RAG and Memory: retrieve old papers, then compare | Medium |
+| 7 · C4 | Add Evals, Observability, human approval/recovery, and Deployment | Larger |
+| 8 · Optional | Choose the smallest interface and a safe exit | Exit, not another rewrite |
 
 </div>
 
@@ -60,27 +65,64 @@ Next, you’ll help the assistant remember relevant information, check the summa
 
 ## Stage 0 — Environment
 
+Work **outside** the course folder, for example on your desktop. On macOS/Linux, paste this:
+
 ```bash
-# Install Python 3.11+
-python --version
+# Make a new folder and list the files Git should not store
+mkdir paper-summary-bot && cd paper-summary-bot
+git init
+printf '.env\n.venv/\n__pycache__/\n' > .gitignore
 
-# Virtual environment
-python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\Scripts\activate
+# Create a virtual environment just for this walkthrough
+uv venv --python 3.12 --seed .venv
+source .venv/bin/activate
 
-# Install all packages used across stages (one-time; later stages won't pip install again)
-pip install anthropic openai requests beautifulsoup4 \
+# Install everything once; later steps need nothing more
+python -m pip install anthropic requests \
             langgraph langchain langchain-anthropic langchain-core \
             chromadb langfuse fastapi uvicorn pydantic
 
 # Claude API key (apply at console.anthropic.com)
 export ANTHROPIC_API_KEY="sk-ant-..."
-
-# Init repo
-mkdir paper-summary-bot && cd paper-summary-bot
-git init
-printf '.env\n.venv/\n__pycache__/\n' > .gitignore
 ```
+
+<details markdown="1">
+<summary>On Windows PowerShell, paste this</summary>
+
+```powershell
+mkdir paper-summary-bot
+cd paper-summary-bot
+git init
+Set-Content .gitignore ".env", ".venv/", "__pycache__/"
+
+uv venv --python 3.12 --seed .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install anthropic requests langgraph langchain langchain-anthropic langchain-core chromadb langfuse fastapi uvicorn pydantic
+
+$env:ANTHROPIC_API_KEY = "sk-ant-..."
+```
+
+</details>
+
+**What did you install?** This walkthrough needs more packages than one exercise does. Its own `.venv` keeps them away from your other exercises.
+
+- `anthropic`: calls Claude (Stage 1, Stage 2, C1).
+- `requests`: gets papers from arXiv (C1).
+- `langgraph`, `langchain`, `langchain-anthropic`, `langchain-core`: run the workflow (C3).
+- `chromadb`: stores the papers the assistant has read (C2).
+- `langfuse`: records which steps the assistant took (C4).
+- `fastapi`, `uvicorn`, `pydantic`: turn the assistant into a service other programs can call (C4).
+
+**Two more tools come up later.** The eval tool in 7.1 runs with `npx`, which comes with [Node.js](https://nodejs.org/). Step 7.4 uses Docker. Without them, you can read those two parts and skip running them.
+
+**How much will it cost?** The [official prices](https://platform.claude.com/docs/en/about-claude/pricing) on 2026-12-22 list `claude-sonnet-5` at `$2 / $10` per million input and output tokens.
+
+```text
+cost = input tokens ÷ 1,000,000 × 2
+     + output tokens ÷ 1,000,000 × 10
+```
+
+One request with 2,000 input and 1,000 output tokens costs about `$0.014`. Summarizing one paper takes about 3 to 4 calls. One round of the 20-question eval in C4 takes about 60 to 80 calls, or `$0.84` to `$1.12`. Grading also calls a model and costs extra.
 
 **Checkpoint**: `python -c "from anthropic import Anthropic; print('OK')"` should work without error.
 
@@ -266,7 +308,7 @@ if __name__ == "__main__":
 <a id="stage-4--framework--reflection"></a>
 ## C3 — Framework + Reflection
 
-> **Install**: `pip install langgraph langchain langchain-anthropic langchain-core`
+> You installed these packages in Stage 0.
 
 Rewrite with LangGraph and add a self-review node:
 
@@ -395,9 +437,9 @@ This uses LangChain `create_agent` because LangGraph v1 marks `create_react_agen
 ---
 
 <a id="stage-5--claude-code-project-skill"></a>
-## B4 — Claude Code Project Skill
+## B3 — Claude Code Project Skill
 
-> This step is **not** Python — it's repackaging the logic from Stages 1–2, C1 and C3 as a Claude Code **project skill** that Claude loads natively. With a clear `description`, Claude will auto-trigger it when the user mentions a relevant request.
+> This step is **not** Python — it's repackaging the logic from Stages 1–2, C1 and C3 as a Claude Code **project skill** that Claude loads natively. With a clear `description`, Claude will auto-trigger it when the user mentions a relevant request. New to skills? You can start with [B3](../tracks/cli/A2-cli-workflow.en.md#cli-6) on Track B.
 
 In your repo, create:
 
@@ -414,7 +456,7 @@ your-repo/
 ```markdown
 ---
 name: paper-summary
-description: Summarize arXiv papers. Trigger when the user pastes an arXiv URL, mentions a paper ID (e.g. 2210.03629), or asks "summarize this paper / 摘要論文". Output: 3-paragraph summary + 5 keywords + differences from mainstream.
+description: Summarize arXiv papers. Trigger when the user pastes an arXiv URL, mentions a paper ID (e.g. 2210.03629), or asks "summarize this paper". Output: 3-paragraph summary + 5 keywords + differences from mainstream.
 ---
 
 # Paper Summary Skill
@@ -608,7 +650,7 @@ def run_current_agent(
 
     try:
         arxiv_id = parse_arxiv_id(arxiv_url)
-    except ValueError:
+    except ValueError:  # urlparse also raises ValueError for a malformed address
         return _needs_review(fallback_task_id, "source_not_allowed", max_graph_steps)
 
     safe_task_id = task_id or f"paper-{arxiv_id}"
@@ -734,7 +776,7 @@ tests:
         value: "Reasoning"
       - type: llm-rubric
         value: "Output contains 5 English keywords, each paragraph ≤ 60 words"
-  - description: "RAG paper"
+  - description: "BEIR paper"
     vars:
       paper_url: "https://arxiv.org/abs/2104.08663"
     assert:
@@ -763,7 +805,7 @@ Record **Outcome** and **Trajectory** for every case. Iterate on the 16 developm
 
 Langfuse Python SDK v5 requires `langchain-core` 1.0 or later. Run `pip show langfuse langchain-core` to check both installed versions.
 
-> **Install**: `pip install langfuse`
+> You installed `langfuse` in Stage 0.
 > **Env vars** (apply at [cloud.langfuse.com](https://cloud.langfuse.com)):
 > ```bash
 > export LANGFUSE_PUBLIC_KEY="pk-lf-..."
@@ -852,7 +894,7 @@ Run the [C4 Safe Execution example](../examples/stage-7/06-safe-execution/README
 
 ### 7.4 Deploy (Docker + FastAPI)
 
-> **Install**: `pip install fastapi uvicorn pydantic`
+> You installed the Python packages in Stage 0.
 
 ```python
 # main.py
@@ -1009,7 +1051,7 @@ Paper Summary Bot only needs to read public arXiv data, so its smallest route is
 
 - [ ] Build a ReAct agent from scratch (C1)
 - [ ] Rewrite with a framework and add advanced patterns (C3)
-- [ ] Package an agent as a Claude Code skill (B4)
+- [ ] Package an agent as a Claude Code skill (B3)
 - [ ] Add RAG memory to make the agent stateful (C2)
 - [ ] Use 20 Eval cases to check Outcome and Trajectory (C4)
 - [ ] Know that CallbackHandler records model/tool content; redact or disable content recording for private data (C4)

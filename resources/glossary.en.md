@@ -51,8 +51,8 @@ This table keeps names consistent across Stages. General readers do not need to 
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="17" align="center" valign="middle">Agent execution</th><td>Agent Production Engineering</td><td>Making Agents dependable</td><td>C4</td></tr>
-<tr><td>Harness Engineering</td><td>Agent execution-system design</td><td>C4</td></tr>
-<tr><td>Loop Engineering</td><td>Agent loop design</td><td>C4</td></tr>
+<tr><td>Harness Engineering</td><td>Agent execution-system design</td><td>B and C / C4</td></tr>
+<tr><td>Loop Engineering</td><td>Agent loop design</td><td>B and C / C4</td></tr>
 <tr><td>Graph Engineering</td><td>Workflow Graph engineering</td><td>C3 / C4</td></tr>
 <tr><td>Tool Use</td><td>Using tools</td><td>C1</td></tr>
 <tr><td>Function Calling</td><td>Function / tool calling</td><td>C1</td></tr>
@@ -98,13 +98,13 @@ This table keeps names consistent across Stages. General readers do not need to 
 
 ## 📚 Look up terms by topic
 
-The sections below are not a new reading order. Jump directly to the term you just encountered.
+The sections below are not a new reading order. Jump to the term you just met.
 
 ## 1. Basic concepts
 
 ### LLM (Large Language Model)
 
-An **LLM** is a model that generates content from input and learned patterns. It can request a tool, but an outside program is what actually reads a file, uses the network, or sends a message.
+An **LLM** is a model that generates content from input and learned patterns. It can request a tool, but an outside program reads the file, uses the network, or sends the message.
 
 📍 Details: [Stage 1](../stages/01-llm-basics.en.md)
 
@@ -122,13 +122,27 @@ A **Model Runtime** loads a model and exposes an inference API. Ollama, llama.cp
 
 ### Token
 
-A **Token** is a small unit used when a model splits text or other input. Tokenizers differ, so there is no universal characters-per-token formula; use the counter for the model you selected.
+A **Token** is a small unit used when a model splits text or other input. Each model splits differently, so count with the tool for the model you use.
 
 📍 Details: [Stage 1](../stages/01-llm-basics.en.md)
 
 ### Context Window
 
 A **Context Window** is the token space a model can consider in one call. A larger space does not make every part equally important; include what the task needs, then check [Stage 1](../stages/01-llm-basics.en.md) for current official limits.
+
+### Temperature
+
+**Temperature** sets how adventurous the word choice is. Low values favor the likeliest tokens, and high values let other wording through. A low value doesn’t guarantee a right answer.
+
+### Top-K
+
+**Top-K** keeps only the K likeliest tokens. With K set to 3, the model picks from the top three.
+
+### Top-P
+
+**Top-P** adds up tokens from the likeliest down, stops at a set share, and picks from the ones it kept.
+
+📍 All three settings: [Stage 1](../stages/01-llm-basics.en.md)
 
 ### Prompt
 
@@ -148,7 +162,7 @@ More examples are not automatically better. Compare them with the same Eval.
 
 ### Chain-of-Thought (CoT)
 
-**Chain-of-Thought (CoT)** is a prompting research method in which a model goes through intermediate reasoning before answering. Early work includes [Few-shot CoT](https://arxiv.org/abs/2201.11903) and [Zero-shot CoT](https://arxiv.org/abs/2205.11916). In practice, ask for short, verifiable reasons and evidence rather than a model's private reasoning transcript.
+**Chain-of-Thought (CoT)** asks a model to work through intermediate steps before answering. The original research is [Few-shot CoT](https://arxiv.org/abs/2201.11903) and [Zero-shot CoT](https://arxiv.org/abs/2205.11916). In everyday use, ask for short reasons you can check.
 
 ## Model training and adaptation
 
@@ -182,7 +196,7 @@ More examples are not automatically better. Compare them with the same Eval.
 
 ### GRPO
 
-**GRPO** (Group Relative Policy Optimization) compares several answers to the same question, then updates the model from their relative results. It is one Post-training method, not a requirement for every project.
+**GRPO** (Group Relative Policy Optimization) compares several answers to the same question, then updates the model from their relative results. It is one Post-training method.
 
 ### PEFT / LoRA
 
@@ -302,19 +316,43 @@ A **Handoff** moves a task and the required context from one Agent to another. A
 
 ### A2A (Agent-to-Agent) Protocol
 
-**A2A** is an open protocol that helps independent, potentially opaque Agents discover capabilities, exchange messages, and manage collaborative tasks. It handles Agent-to-Agent interoperability; use the [official latest specification](https://a2a-protocol.org/latest/specification/) instead of freezing a version number in a tutorial.
+**A2A** is an open protocol that helps independent, potentially opaque Agents discover capabilities, exchange messages, and manage collaborative tasks. See the [official specification](https://a2a-protocol.org/latest/specification/) for the current version.
 
-## 5. Claude Code ecosystem
+<a id="5-claude-code-ecosystem" name="user-content-5-claude-code-ecosystem"></a>
+
+## 5. Tools, connections and skills
+
+### Connector
+
+A **Connector** links your assistant to another service, such as cloud notes. It sees nothing until you agree. Some products call it an App.
+
+### Permission
+
+A **Permission** decides what the assistant can see and change. Turn on only what this task needs, then turn it off.
+
+### Approval
+
+**Approval** means the assistant stops and waits for your OK. Use it before buying, sending or deleting.
+
+### Rules
+
+**Rules** are things to follow every time, such as giving amounts in grams. Write them in the settings once.
+
+### Schedule
+
+A **Schedule** runs a task at a set time, such as a grocery reminder every Thursday. Find out how to turn it off, too.
+
+📍 All five terms: [Stage 3](../stages/tools-and-skills.en.md)
 
 ### MCP (Model Context Protocol)
 
-**MCP** is an open protocol that connects AI applications to external data and capabilities. A Server may expose **Prompts**, **Resources**, and **Tools**, while the Host / Client decides presentation, consent, and transport. Use the [current specification](https://modelcontextprotocol.io/specification) for fields, transports, and security rules.
+**MCP** is a plug standard many connectors share. It links AI applications to outside data and tools. A Server may expose **Prompts**, **Resources**, and **Tools**, while the Host / Client decides presentation, consent, and transport. Use the [current specification](https://modelcontextprotocol.io/specification) for fields, transports, and security rules.
 
-📍 Details: [5.2 in B4](../stages/05-claude-code-ecosystem.en.md#52--mcp-model-context-protocol--foundation)
+📍 Start with [Stage 3](../stages/tools-and-skills.en.md). To set it up yourself: [5.2 in B4](../stages/05-claude-code-ecosystem.en.md#52--mcp-model-context-protocol--foundation)
 
 ### Project Instructions
 
-**Project Instructions** are shared rules a tool reads for a project, such as purpose, prohibited actions, verification commands, and delivery format. File names and loading order vary by tool, so one configuration is not automatically portable to every CLI.
+**Project Instructions** are shared rules a tool reads for a project, such as purpose, prohibited actions, verification commands, and delivery format. File names and loading order vary by tool.
 
 📍 Start: [B3](../tracks/cli/A2-cli-workflow.en.md)
 
@@ -322,13 +360,15 @@ A **Handoff** moves a task and the required context from one Agent to another. A
 
 A **Skill** supplies instructions on demand. The [Agent Skills specification](https://agentskills.io/specification) requires a folder with `name` and `description` in the `SKILL.md` frontmatter. Check permissions, scripts and supporting files before installing.
 
+📍 See [the example in Stage 3](../stages/tools-and-skills.en.md#step-card), then make one in [B3](../tracks/cli/A2-cli-workflow.en.md)
+
 ### One-off Prompt
 
 A **One-off Prompt** is an instruction used only for the current task. Put rules that apply every time in Project Instructions, and turn a repeated workflow into a Skill.
 
 ### Plugin / Marketplace
 
-A **Plugin** packages components such as Skills, commands, hooks, or MCP configuration for distribution; a **Marketplace** is a catalog for finding and installing those packages. This is a product feature, not a universal component every Agent needs.
+A **Plugin** packages components such as Skills, commands, hooks, or MCP configuration for distribution; a **Marketplace** is a catalog for finding and installing those packages.
 
 ### Slash Command
 
@@ -340,7 +380,7 @@ A **Slash Command** begins with `/` and is supplied by an application. It may op
 
 ### Hooks
 
-**Hooks** run a fixed check or action when a selected event occurs. They work well for linting, logging, notifications, or blocking high-risk actions; events and configuration evolve, so use the [Claude Code Hooks reference](https://code.claude.com/docs/en/hooks) instead of memorizing a count.
+**Hooks** run a fixed check or action when a selected event occurs. They work well for linting, logging, notifications, or blocking high-risk actions. For the available events, see the [Claude Code Hooks reference](https://code.claude.com/docs/en/hooks).
 
 ### Deep Agent
 
@@ -374,7 +414,7 @@ A **Suite** is a group of cases that run together and have a version. Record tha
 
 ### Golden Set/Reference Set
 
-A **Golden Set/Reference Set** contains human-reviewed cases that represent real work and their expected criteria. Golden Set is a common practical label, not a universal vendor standard; it checks the system and is not training data or Few-shot examples.
+A **Golden Set/Reference Set** contains human-reviewed cases that represent real work and their expected criteria. It checks the system and is not training data or Few-shot examples.
 
 ### Reference Solution/Criteria
 
@@ -466,9 +506,7 @@ A **Frontier Model** is among the most capable models of its time. Check the ID,
 
 **Agent Production Engineering** is this roadmap's umbrella name for making an Agent dependable, safe, and observable over time. It brings Harnesses, Loops, Workflow Graphs, Evals, Guardrails, cost, recovery, and human approval into one chapter.
 
-The learning order is [C1 Agent Loop](../stages/03-tool-use-and-hello-agent.en.md) → [C3 Workflow Graph / Agent Framework](../stages/04-agent-frameworks.en.md) → [C4 Agent Production Engineering](../stages/07-multi-agent-production.en.md). Prompt, Context, Harness, Loop, and Graph work together; they are not five layers or product generations that replace one another.
-
-📍 Full chapter: [C4](../stages/07-multi-agent-production.en.md)
+The learning order is [C1 Agent Loop](../stages/03-tool-use-and-hello-agent.en.md) → [C3 Workflow Graph / Agent Framework](../stages/04-agent-frameworks.en.md) → [Harness and Loop, shared by B and C](../stages/harness-and-loop.en.md) → [C4 Agent Production Engineering](../stages/07-multi-agent-production.en.md). Prompt, Context, Harness, Loop and Graph work together. They are not five layers.
 
 ### Agent Harness
 
@@ -476,11 +514,11 @@ An **Agent Harness** is the execution system around a model. It connects tools a
 
 ### Harness Engineering
 
-**Harness Engineering** designs and improves an Agent Harness. OpenAI's [case study](https://openai.com/index/harness-engineering/) emphasizes environments, knowledge, tests, and feedback loops; Harness Engineering is not merely a wrapper around one framework and is not replaced by Loop Engineering.
+**Harness Engineering** designs and improves an Agent Harness. OpenAI's [case study](https://openai.com/index/harness-engineering/) emphasizes environments, knowledge, tests, and feedback.
 
 ### Loop Engineering
 
-**Loop Engineering** designs how an Agent starts, acts repeatedly, checks work, saves progress, stops, or escalates to a person. IBM describes it as an emerging practice around goals, actions, observations, and adjustments; see the [current explanation](https://www.ibm.com/think/topics/loop-engineering).
+**Loop Engineering** designs how an Agent starts, acts repeatedly, checks work, saves progress, stops, or escalates to a person. See [IBM’s explanation](https://www.ibm.com/think/topics/loop-engineering).
 
 An **Agent Loop** is the cycle that runs. **Loop Engineering** is the work of designing that cycle and its surrounding rules. It can use Harnesses, Hooks, Skills, Subagents, and Workflow Graphs instead of replacing them.
 
@@ -488,7 +526,7 @@ An **Agent Loop** is the cycle that runs. **Loop Engineering** is the work of de
 
 **Graph Engineering** is an emerging label some authors use for Workflow Graph design, not a cross-vendor standard. The stable learning objects are nodes, edges, branches, state, and checkpoints; see the current [survey preprint](https://arxiv.org/abs/2608.21156) for one research use of the label.
 
-Here, graph means an execution flow rather than the GraphRAG knowledge graph in C2. Learn a basic Workflow Graph in [C3](../stages/04-agent-frameworks.en.md), then add production boundaries in [C4](../stages/07-multi-agent-production.en.md).
+Here, graph means an execution flow rather than the GraphRAG knowledge graph in C2.
 
 ## 8. Agent Interfaces
 
@@ -521,7 +559,6 @@ A **microVM** is a streamlined execution environment that still uses a virtual-m
 ## Cannot find a term?
 
 - Return to the Stage you were reading; an important term should also have a plain-language definition at first use.
-- See [B4 5.2 on MCP](../stages/05-claude-code-ecosystem.en.md#52--mcp-model-context-protocol--foundation), [B4 5.3 on Skills](../stages/05-claude-code-ecosystem.en.md#53--skills-claude-codes-behavior-layer--the-most-critical-layer-of-the-claude-code-ecosystem), or [C4 production boundaries](../stages/07-multi-agent-production.en.md).
 - If it is still missing, open an issue and include where the term appeared and which sentence was unclear.
 
 <details markdown="1">

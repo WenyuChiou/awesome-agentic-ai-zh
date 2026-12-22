@@ -1,4 +1,4 @@
-"""Stage 7 練習 5：Deploy — Path B（FastAPI + Anthropic）。
+"""C4 核心練習 4：Deploy — Path B（FastAPI + Anthropic）。
 
 跟 starter.py 同 HTTP API、agent_call 改成 anthropic SDK。
 

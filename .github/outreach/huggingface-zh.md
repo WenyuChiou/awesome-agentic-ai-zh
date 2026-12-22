@@ -2,7 +2,7 @@
 
 > **Status**: not contacted · **Channel**: HF community post / Spaces card / discuss page
 > **Primary lang**: en + zh-Hans (HF 國際化)
-> **Last updated**: 2026-05-09
+> **Last updated**: 2026-12-22
 
 **Why this target**: HuggingFace 是英語 ML / agent 生態的中心，但中文社群也越來越大（中國團隊頻繁在 HF 發 model）。HF 沒有「learning roadmap for agentic AI」這個 slot——我們 trilingual + structured 的定位剛好填補。
 
@@ -16,9 +16,9 @@
 
 ```
 For folks asking "where do I start with agentic AI?" — built a trilingual
-learning roadmap (zh-TW · zh-Hans · en) covering Stage 0 (foundations)
-through Stage 8 (Agent Interfaces: Computer Use, Browser Use, and Code Sandbox). Curated projects with cost,
-audience, and time estimates per stage.
+learning roadmap (zh-TW · zh-Hans · en). Shared basics first, then pick a
+track: use an agent, develop with a coding agent, or build your own workflow.
+Curated projects, runnable exercises, time estimates per track.
 
 MIT
 🔗 github.com/WenyuChiou/awesome-agentic-ai-zh
@@ -26,7 +26,7 @@ MIT
 
 ## Variant 2 — HF Community Post / Discuss (200-300 words)
 
-**Title**: Trilingual agentic-AI learning roadmap (Stage 0 → Agent Interfaces)
+**Title**: Trilingual agentic-AI learning roadmap (shared basics, then three tracks)
 
 **Body**:
 
@@ -34,20 +34,19 @@ MIT
 Hi HF community,
 
 I've been building [awesome-agentic-ai-zh](https://github.com/WenyuChiou/awesome-agentic-ai-zh)
-— a trilingual (zh-TW canonical · zh-Hans · English) Stage 0 → Stage 8 learning roadmap
-for agentic AI:
+— a trilingual (zh-TW canonical · zh-Hans · English) learning roadmap for agentic AI:
 
-- **Stage 0**: Foundations (Python, git, CLI, REST APIs)
-- **Stage 1**: LLM basics
-- **Stage 2**: Prompt engineering and a first look at context
-- **Stage 3**: Tool use and a first Agent Loop
-- **Stage 4**: Agent frameworks and Workflow Graphs
-- **Stage 5**: Claude Code ecosystem (MCP, Skills, Plugins)
-- **Stage 6**: Context engineering, RAG, and memory
-- **Stage 7**: Multi-agent systems and production engineering
-- **Stage 8**: Agent Interfaces (Computer Use, Browser Use, Code Sandbox)
+- **Shared basics (Stages 0–3)**: what an agent is, how a model picks the next
+  word, prompts, tools and Skills. No code needed
+- **Track A**: use an AI agent directly (hand over a task, connect one tool,
+  save a Skill, chain a workflow)
+- **Track B**: develop with a coding agent (undo a change, run tests, rules and
+  Skills, MCP, from request to merge)
+- **Track C**: build your own agentic workflow (Agent Loop, RAG and memory,
+  Workflow Graphs and frameworks, evals and deployment)
+- **Electives**: Computer Use, Browser Use, sandboxes, and advanced design
 
-Each stage has time estimates, prerequisites, hands-on exercises, and curated
+Each stop has prerequisites, hands-on exercises, a self-check, and curated
 projects across the catalog. The catalog includes MCP servers, Skills,
 and integrations grouped by use case — including a section
 specifically for the Chinese-language ecosystem (Coze, Qwen-Agent, LangChain
@@ -59,7 +58,7 @@ agents. Trilingual support is genuinely tested (not machine-translated).
 
 MIT, contributors welcome. Popularity and traffic totals are intentionally omitted because they drift.
 
-Happy to take feedback if any HF maintainer thinks specific stages should
+Happy to take feedback if any HF maintainer thinks specific pages should
 reference HF resources more directly (Stage 1 already cites HF transformers
 and HF model cards).
 
@@ -71,12 +70,12 @@ and HF model cards).
 ```
 Hi <name>,
 
-I built awesome-agentic-ai-zh, a trilingual (zh-TW / zh-Hans / en) 10-stop
-learning roadmap for agentic AI — covers foundations through Stage 7
-multi-agent production and Stage 8 Agent Interfaces, with curated projects
-and cost/time estimates per stage. Popularity metrics are intentionally omitted.
+I built awesome-agentic-ai-zh, a trilingual (zh-TW / zh-Hans / en)
+learning roadmap for agentic AI. Everyone reads the shared basics, then picks
+one of three tracks, from using an agent directly to building and deploying a
+workflow. Popularity metrics are intentionally omitted.
 
-Stage 1 (LLM basics) and Stage 4 (frameworks) reference HF transformers
+Stage 1 (LLM basics) and station C3 (frameworks) reference HF transformers
 and HF Hub fairly heavily. Wondering if there's a HF-side touchpoint that
 makes sense — community blog post, discussion thread, or HF Learn linkage.
 

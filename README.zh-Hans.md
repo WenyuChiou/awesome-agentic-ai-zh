@@ -43,9 +43,9 @@
 <table align="center">
 <thead><tr><th scope="col" width="31%">我想…</th><th scope="col">从这里开始</th></tr></thead>
 <tbody>
-<tr><td><strong>A · 直接用 AI Agent</strong></td><td>用 <a href="https://muse.ai/">Meta Muse</a> 这类 App <a href="branches/for-everyday-users.zh-Hans.md#reminder-practice">把一则消息整理成提醒草稿</a>，免写程序。</td></tr>
+<tr><td><strong>A · 直接用 AI Agent</strong></td><td>用 <a href="https://muse.ai/">Meta Muse</a> 这类 App <a href="branches/for-everyday-users.zh-Hans.md#reminder-practice">把一则消息整理成提醒草稿</a>，不用写代码。</td></tr>
 <tr><td><strong>B · 开发或写程序</strong></td><td>请 <strong>Coding agent</strong> 在你的文件夹里改文件。先<a href="tracks/cli/A1-cli-intro.zh-Hans.md">改一行，再还原</a>。</td></tr>
-<tr><td><strong>C · 自己建一套 Agentic Workflow</strong></td><td>想自己设计工作流程？从 <a href="stages/03-tool-use-and-hello-agent.zh-Hans.md">C1 的模拟天气工具</a> 开始。第一次写程序，先看<a href="resources/first-python.zh-Hans.md#developer-tools">开发前准备</a>。</td></tr>
+<tr><td><strong>C · 自己建一套 Agentic Workflow</strong></td><td>自己写程序，把步骤接成工作流程。先到 C1 做一个<a href="stages/03-tool-use-and-hello-agent.zh-Hans.md">会回答“台北几度”的小工具</a>。第一次写程序，先看<a href="resources/first-python.zh-Hans.md#developer-tools">开发前准备</a>。</td></tr>
 </tbody>
 </table>
 </div>
@@ -53,9 +53,9 @@
 <a id="从-stage-0-到-stage-8另有-stage-75-阅读站"></a>
 <a id="-课程地图"></a>
 ## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" alt=""> 课程地图
-三条路线都会用到前面四章。熟悉的部分可以跳过，也可以[按情境挑练习](#按工作或日常需求选练习)，或[安排学习计划](resources/study-plan.zh-Hans.md)。
+三条路线都会用到前面四章。熟悉的部分可以跳过，也可以[按情境挑练习](#按工作或日常需求选练习)，或[请 AI 陪你练](resources/study-plan.zh-Hans.md)。
 
-<a id="共用基础stage-02"></a>**要花多久？** 每周学 5–8 小时，**路线 A 约 2 周、B 约 8–10 周、C 约 16–22 周**，都包含共用基础。这是安排参考，不是截止日期。
+<a id="共用基础stage-02"></a>**要花多久？** 每周学 5–8 小时，**路线 A 约 2 周、B 约 8–10 周、C 约 16–22 周**，包含共用基础、阅读，以及换成自己的例子再做一次。各章写的分钟数，只算跟着做一遍。
 
 ### 共用基础：Stage 0–3
 
@@ -74,14 +74,14 @@
 [试试报销餐费](stages/00-foundations.zh-Hans.md#expense-practice)　用三笔餐费，请助手分别算出花了多少、能报销多少。
 
 <a id="track-a使用现成的-agent"></a><a id="track-a直接使用-ai-agent"></a>
-### 路线 A：直接使用 AI Agent
+### 路线 A：直接用 AI Agent
 用手机或网页就能做，不用学终端。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="路线 A 各章比较">
 <table align="center">
 <thead><tr><th scope="col" width="31%">练习</th><th scope="col">这一站学什么</th></tr></thead>
 <tbody>
-<tr><td><strong>A1</strong> · <a href="branches/for-everyday-users.zh-Hans.md#reminder-practice">交代事情</a></td><td><strong>朋友没说几点，助手会自己猜吗？</strong><br>核对提醒草稿，看时间有没有标成“待确认”，再确认消息还没送出。</td></tr>
+<tr><td><strong>A1</strong> · <a href="branches/for-everyday-users.zh-Hans.md#reminder-practice">交代事情</a></td><td><strong>朋友没说几点，助手会自己猜吗？</strong><br>核对提醒草稿，看时间有没有标成“待确认”，再确认消息还没发送。</td></tr>
 <tr><td><strong>A2</strong> · <a href="branches/for-everyday-users.zh-Hans.md#agent-permissions">连接与权限</a></td><td><strong>助手想看日历，该让它做什么？</strong><br>替两个人找聚餐时间，看懂哪些权限用不到。</td></tr>
 <tr><td><strong>A3</strong> · <a href="branches/for-everyday-users.zh-Hans.md#make-a-skill">做成 Skill</a></td><td><strong>每次约饭，都要从头讲一遍吗？</strong><br>把约饭的步骤存成 Skill，换人、换时间都试试看。</td></tr>
 <tr><td><strong>A4</strong> · <a href="branches/for-everyday-users.zh-Hans.md#build-a-workflow">串成流程</a></td><td><strong>约一次聚餐，怎么从头接到尾？</strong><br>把读消息、找时段、写邀请和设提醒接起来，该问你时会停。</td></tr>
@@ -91,18 +91,18 @@
 
 <a id="track-a使用-cli-agent-把工作做完"></a><a id="track-b用-coding-agent-开发"></a>
 ### 路线 B：用 Coding agent 开发
-**Coding agent** 是能读文件、改文件、执行指令的助手。到 [B1](tracks/cli/A1-cli-intro.zh-Hans.md) 试改一行，桌面程序或编辑器都能练。你也可以在终端打指令，这种操作方式叫命令行界面（Command-Line Interface，CLI）。
+**Coding agent** 是能读文件、改文件、执行指令的助手。需要一台电脑。到 [B1](tracks/cli/A1-cli-intro.zh-Hans.md) 试改一行，桌面程序或编辑器都能练。你也可以在终端打指令，这种操作方式叫命令行界面（Command-Line Interface，CLI）。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="路线 B 各章比较">
 <table align="center">
 <thead><tr><th scope="col" width="31%">章节</th><th scope="col">这章学什么</th></tr></thead>
 <tbody>
 <tr><td><strong>B1</strong> · <a href="tracks/cli/A1-cli-intro.zh-Hans.md">改一行，再还原</a></td><td><strong>照着说明打指令，怎么找不到文件？</strong><br>让助手进文件夹找原因，只改一行，再练习还原。</td></tr>
-<tr><td><strong>B2</strong> · <a href="tracks/cli/code-and-test.zh-Hans.md">改程序</a></td><td><strong>改完程序，怎么知道没弄坏？</strong><br>买菜清单漏了过期的蛋。请助手修好，用测试和 Git 自己验收。</td></tr>
-<tr><td><strong>B3</strong> · <a href="tracks/cli/A2-cli-workflow.zh-Hans.md">存规则</a></td><td><strong>每次都要重讲一次吗？</strong><br>把“改完跑测试”存成规则，开新对话它还记得。再把分享前检查做成<strong>技能（Skill）</strong>。</td></tr>
+<tr><td><strong>B2</strong> · <a href="tracks/cli/code-and-test.zh-Hans.md">改程序，跑测试</a></td><td><strong>改完程序，怎么知道没弄坏？</strong><br>买菜清单漏了过期的蛋。请助手修好，用测试和 Git 自己验收。</td></tr>
+<tr><td><strong>B3</strong> · <a href="tracks/cli/A2-cli-workflow.zh-Hans.md">存规则，做 Skill</a></td><td><strong>每次都要重讲一次吗？</strong><br>把“改完跑测试”存成规则，开新对话它还记得。再把分享前检查做成<strong>技能（Skill）</strong>。</td></tr>
 <tr><td><strong>B4</strong> · <a href="stages/05-claude-code-ecosystem.zh-Hans.md">接工具</a></td><td><strong>食谱放在别的文件夹，助手读得到吗？</strong><br>用模型上下文协议（Model Context Protocol，<strong>MCP</strong>）接上食谱，只开放读取，再确认它读不到旁边的日记。</td></tr>
-<tr><td><strong>B、C 共用</strong> · <a href="stages/harness-and-loop.zh-Hans.md">边界、Harness、Loop</a></td><td><strong>哪些事它可以自己做，哪些要先问我？</strong><br>路线 B 改助手现成的设置。</td></tr>
-<tr><td><strong>B5</strong> · <a href="tracks/cli/A3-cli-production.zh-Hans.md">跑完整流程</a></td><td><strong>从一句话的需求，怎么走到新版本？</strong><br>先看计划，再让助手改。上传后由 GitHub 再测一次，最后由你决定要不要合并。</td></tr>
+<tr><td><strong>B、C 共用</strong> · <a href="stages/harness-and-loop.zh-Hans.md">边界、Harness 与 Loop</a></td><td><strong>哪些事它可以自己做，哪些要先问我？</strong><br>路线 B 改助手现成的设置。</td></tr>
+<tr><td><strong>B5</strong> · <a href="tracks/cli/A3-cli-production.zh-Hans.md">从需求跑到合并</a></td><td><strong>从一句话的需求，怎么走到新版本？</strong><br>先看计划，再让助手改。上传后由 GitHub 再测一次，最后由你决定要不要合并。</td></tr>
 </tbody>
 </table>
 </div>
@@ -118,21 +118,22 @@
 <thead><tr><th scope="col" width="31%">章节</th><th scope="col">这章学什么</th></tr></thead>
 <tbody>
 <tr><td><strong>C1</strong> · <a href="stages/03-tool-use-and-hello-agent.zh-Hans.md">工具与循环</a></td><td><strong>助手怎么查到台北的气温？</strong><br>先检查城市和单位。练习工具固定返回 26°C，方便核对，查即时气温才需要接天气资料。</td></tr>
-<tr><td><strong>C2</strong> · <a href="stages/06-memory-rag.zh-Hans.md">记忆与查资料</a></td><td><strong>开馆时间和我的偏好，哪个要重新查？</strong><br>先查公告再回答，这叫检索增强生成 <strong>RAG</strong>（Retrieval-Augmented Generation）。偏好经同意后才记住。</td></tr>
+<tr><td><strong>C2</strong> · <a href="stages/06-memory-rag.zh-Hans.md">查资料、记偏好</a></td><td><strong>开馆时间和我的偏好，哪个要重新查？</strong><br>先查公告再回答，这叫检索增强生成 <strong>RAG</strong>（Retrieval-Augmented Generation）。偏好经同意后才记住。</td></tr>
 <tr><td><strong>C3</strong> · <a href="stages/04-agent-frameworks.zh-Hans.md">排流程</a></td><td><strong>写简介前一定要查资料吗？</strong><br>画出“先查再写”和“直接写”两条路。两条路都要等人确认。</td></tr>
-<tr><td><strong>B、C 共用</strong> · <a href="stages/harness-and-loop.zh-Hans.md">边界、Harness、Loop</a></td><td><strong>助手一直重试，什么时候该停？</strong><br>路线 C 自己写这些规则。</td></tr>
+<tr><td><strong>B、C 共用</strong> · <a href="stages/harness-and-loop.zh-Hans.md">边界、Harness 与 Loop</a></td><td><strong>助手一直重试，什么时候该停？</strong><br>路线 C 自己写这些规则。</td></tr>
 <tr><td><strong>C4</strong> · <a href="stages/07-multi-agent-production.zh-Hans.md">上线</a></td><td><strong>改了一版，怎么知道有变好？</strong><br>用评测（Evaluation，<strong>Eval</strong>）找出哪里错。中断后再试，也不会重复寄信。</td></tr>
 </tbody>
 </table>
 </div>
 
 <a id="bc-shared"></a>
-### B、C 共用：设边界、调 Harness、跑 Loop
+### B、C 共用：边界、Harness 与 Loop
 做完 B4 或 C3，两条路线在这里会合。**路线 B 调整现成的设置，路线 C 自己写。**
 
 - [设边界](stages/harness-and-loop.zh-Hans.md#boundaries)　它想删文件，会先问我吗？
 - [调 Harness](stages/harness-and-loop.zh-Hans.md#harness)　怎么让检查每次都跑，不靠它记得？
 - [跑 Loop](stages/harness-and-loop.zh-Hans.md#loop)　没做好，要让它再试几次？
+- [请另一个助手挑错](stages/review-and-trim.zh-Hans.md#review)，再[精简规则](stages/review-and-trim.zh-Hans.md#trim)　换了新模型，哪些规则可以删？
 
 ### 选修：学完再挑
 - [操作网页](stages/08-agent-interfaces.zh-Hans.md)　三条路线都能学。只想查上课时间，助手该按“立即报名”吗？
@@ -140,7 +141,7 @@
 
 **什么时候能开始做[结业项目（Capstone）](CAPSTONE.zh-Hans.md)？**　[记录学习进度](PROGRESS.zh-Hans.md)
 
-- **路线 A** 核对过一则提醒草稿，就能[整理报价和周报](CAPSTONE.zh-Hans.md#track-a-project)。
+- **路线 A** 做完 A1 的提醒草稿，就能[用助手比价](CAPSTONE.zh-Hans.md#track-a-project)。A1–A4 都做过会更顺。
 - **路线 B** 完成 Stage 0–3、B1–B5 和 B、C 共用，就能做同一个专题。
 - **路线 C** 通过 Stage 0–3、C1–C4 和 B、C 共用的自我检查，就能[做一个比价工具](CAPSTONE.zh-Hans.md#track-b-project)。
 
@@ -150,8 +151,8 @@
 - Stage 2 · “查台北气温，用摄氏度回答”就是任务说明（**Prompt**）。不给示例、给一个、给几个，分别叫 Zero-Shot、One-Shot、Few-Shot。
 - C1 · 查一次、看结果，再决定要不要继续。这是 **Agent Loop**。
 - C2 · 选出这次要给模型的资料，叫 **Context Engineering**。长期记忆（long-term memory）可以保存你偏好的单位。替文件片段补上地名再建立索引，是情境检索（contextual retrieval）的一种做法。
-- C3 · 先画工作流程图（**Workflow Graph**），再用框架实作。知道城市就查天气，没写城市就先问。
-- B、C 共用 · 可用的工具和必须遵守的规则，都是执行环境（**Harness**）的一部分。
+- C3 · 先画工作流程图（**Workflow Graph**），再用框架实现。知道城市就查天气，没写城市就先问。
+- B、C 共用 · 可用的工具和必须遵守的规则，都是执行架构（**Harness**）的一部分。
 - C4 · 寄出天气通知前，先等人确认（Human-in-the-loop）。
 - 进阶设计 · 可以先规划、执行、回看结果（Plan–Act–Reflect，简称 PAR loop），也可以请另一个 Agent 按标准评分（agent-as-judge）。
 
@@ -160,7 +161,7 @@
 
 <a id="依你的身份继续走"></a>
 ### 按工作或日常需求选练习
-![你想先试哪件事？挑一个练习就好，不用等到最后一章。](resources/diagrams/branch-decision-tree.zh-Hans.svg)
+![你想先试哪件事？五种角色各有一个练习，挑一个就好，不用等到最后一章。](resources/diagrams/branch-decision-tree.zh-Hans.svg)
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="你想先试哪件事？挑一个练习就好，不用等到最后一章。">
 <table align="center">
@@ -186,12 +187,10 @@
 等我回答后，对照原文告诉我哪里理解错了。
 ```
 
-下次想接着练，记得保存这次的问题和答案。
-
 <a id="-先收藏的学习入口"></a>
 <a id="-常用学习资源"></a>
 ## <img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" alt=""> 常用学习资源
-- 星星越多，越建议先读。更多选择见[完整资源清单](RESOURCES.zh-Hans.md)。
+- 星星越多，越建议先读。
 - 要安装终端助手（CLI Agent），或通过[应用程序编程接口（API）](resources/first-python.zh-Hans.md)向[大语言模型（LLM）](stages/01-llm-basics.zh-Hans.md)提问，请看[设置指南](resources/setup-guide.zh-Hans.md)。
 
 <div class="reader-reference-table" role="region" tabindex="0" aria-label="学习资源比较">
@@ -199,13 +198,13 @@
   <thead><tr><th>用途</th><th>入口</th><th>什么时候用？</th><th>重要性</th></tr></thead>
   <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">开始</th><td><a href="resources/setup-guide.zh-Hans.md">零基础设置指南</a></td><td>第一次安装工具</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="docs/HOW_TO_USE.md">如何使用这份教材</a></td><td>准备做第一个练习</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="docs/HOW_TO_USE.zh-Hans.md">写代码的练习怎么做（路线 C）</a></td><td>准备做第一个练习</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
     <tr><td><a href="PROGRESS.zh-Hans.md">学习进度表</a></td><td>记下进度，找下一站</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">学习</th><td><a href="resources/glossary.zh-Hans.md">核心名词表</a></td><td>查术语，例如思维链 Chain-of-Thought（CoT）</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
     <tr><td><a href="examples/README.zh-Hans.md">可执行范例入口</a></td><td>跑离线测试</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="resources/cookbook.zh-Hans.md">实作 Cookbook</a></td><td>跟着示例做一个 Skill</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="resources/cookbook.zh-Hans.md">实战 Cookbook</a></td><td>跟着示例做一个 Skill</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">查资料</th><td><a href="resources/README.zh-Hans.md">资源工具柜</a></td><td>按任务找指南或示例</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>

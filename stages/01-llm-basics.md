@@ -74,7 +74,7 @@
 
 ## 📚 必修閱讀
 
-先看前兩份，了解模型怎麼學、文字怎麼切成詞元。其餘資料留到選模型或做練習時再查。
+先看前兩份，了解模型怎麼學、文字怎麼切成詞元。這些頁面多半是英文，第 2 份還有程式碼，先看文字說明就好。走路線 A 可以先跳過，不影響後面的練習。其餘資料留到選模型或做練習時再查。
 
 1. [OpenAI：模型怎麼學](https://openai.com/policies/how-chatgpt-and-our-foundation-models-are-developed/) — 訓練資料怎麼影響模型？
 2. [Hugging Face 分詞範例](https://huggingface.co/learn/llm-course/chapter2/4) — 同一句話，按字、按詞和按詞的一部分來切，結果差在哪裡？
@@ -86,7 +86,7 @@
 
 助手查對了開館時間，卻一天排了四個景點。明明說好「不要太趕」，怎麼還是這麼趕？到 [Stage 2 練習寫提示詞](02-prompt-engineering.md)，把想法說得更具體。
 
-**三條路線共用的部分到這裡。** 走路線 A 或 B，現在就可以去 Stage 2。打算走路線 C，建議先做完[第一個程式練習](#第一次練習怎麼開始)。
+**這一章三條路線都要讀的部分到這裡。** 走路線 A 或 B，建議先回答[自我檢查](#自我檢查)的前四題，再去 Stage 2。打算走路線 C，建議先做完[第一個程式練習](#第一次練習怎麼開始)。
 
 <a id="模型怎麼從資料走到-agent" name="user-content-模型怎麼從資料走到-agent"></a>
 <a id="我週二下午有怎麼接" name="user-content-我週二下午有怎麼接"></a>
@@ -119,13 +119,13 @@
 
 <!-- model-view:6 -->
 
-**代理人怎麼查休館日？** 你交代任務的話叫**提示詞（Prompt）**。模型可以建議去查官網。**代理人執行架構（Agent Harness）** 負責檢查權限。沒權限就停止，有權限才能用瀏覽器這類**工具（Tools）** 執行查詢動作。這就是 **Model + Harness** 的分工。
+**代理人怎麼查休館日？** 你交代任務的話叫**提示詞（Prompt）**。模型可以建議去查官網。**執行架構（Harness）** 負責檢查權限。沒權限就停止，有權限才能用瀏覽器這類**工具（Tools）** 執行查詢動作。這就是 **Model + Harness** 的分工。
 
 有些代理人能用**記憶（Memory）** 保留你偏好室內景點這類資訊。先找出場館公告，再用查到的資料回答，叫作**檢索增強生成** Retrieval-Augmented Generation（RAG）。
 
-看圖時，先看第 1–5 格模型怎麼學，再看第 6 格怎麼回答。右欄是代理人能搭配的功能。
+看圖時，先看上排第 1–5 格，了解模型怎麼學。再看右下角第 6 格，看它怎麼回答。左下角的「Agent 系統」，是配在模型外面的功能。
 
-![從資料、預訓練、後訓練到推論。右側列出 Agent 系統可搭配的提示詞、RAG、記憶、工具與執行架構。](../resources/diagrams/model-lifecycle-to-agent.png)
+![上排第 1 到 3 格是資料、預訓練和基礎模型。第 4 格是後訓練，用 SFT、DPO、RLHF 三種方法教。第 5 格是指令模型。右下第 6 格是推論，讀這次的問題，寫出回答。左下是 Agent 系統，有提示詞、先查再答（RAG）、記憶、工具和執行架構，箭頭指向推論。](../resources/diagrams/model-lifecycle-to-agent.png)
 
 還有其他做法。**群組相對策略最佳化** Group Relative Policy Optimization（GRPO） 會比較同一題的多個回答。**參數高效微調** Parameter-Efficient Fine-Tuning（PEFT） 只調整少量參數，例如**低秩調適** Low-Rank Adaptation（LoRA）只訓練額外加上的小矩陣。
 
@@ -136,7 +136,7 @@
 <a id="常見的-ai-agent-有哪些" name="user-content-常見的-ai-agent-有哪些"></a>
 <a id="agent-可以幫你做哪些事" name="user-content-agent-可以幫你做哪些事"></a>
 
-想看看還有哪些助手？回到 <a href="00-foundations.md#agent-types" target="_self">Stage 0 的使用例子</a>。也可以[請助手排一份學習計畫](../resources/study-plan.md)，或[看看程式怎麼查天氣](./03-tool-use-and-hello-agent.md)。
+想看看還有哪些助手？回到 <a href="00-foundations.md#agent-types" target="_self">Stage 0 的使用例子</a>。也可以[請 AI 陪你練](../resources/study-plan.md)，或[看看程式怎麼查天氣](./03-tool-use-and-hello-agent.md)。
 
 <a id="第一次練習怎麼開始" name="user-content-第一次練習怎麼開始"></a>
 
@@ -146,20 +146,29 @@
 
 程式透過**應用程式介面（Application Programming Interface，API）** 向模型提問、接收回答。想試寫程式時，選一條路就好。
 
-- 想在自己的電腦上跑，從[練習 1 · 本機 Ollama](#user-content-practice-1-local) 開始。免付模型 API 費用。
-- 已經有 Anthropic 的 API 金鑰，可以試[練習 1 · 雲端 Anthropic](#user-content-practice-1-cloud)。先看費率再執行。
+- 想在自己的電腦上跑，選**本機 Ollama**。免付模型 API 費用。
+- 已經有 Anthropic 的 API 金鑰，可以選**雲端 Anthropic**。先看費率再執行。
+
+選好了，先裝好下面的工具，再做[練習 1](#練習-1llm-apihello-world)。
 
 ## 🚪 進入條件
 
-用本機 Ollama 不需要雲端金鑰。第一次跑 Python，可以先試 [用 Python 查資料的範例](../resources/first-python.md#first-local-exercise)。
+兩條路都要先裝 [`uv`](../resources/setup-guide.md#install-python)，它會幫你準備 Python。選本機的話，再裝 [Ollama](https://ollama.com)，並在終端機執行 `ollama pull gemma4:e4b` 下載模型。這條路不需要雲端金鑰。
+
+第一次開終端機？Windows 在開始功能表搜尋「PowerShell」，macOS 用 Spotlight 搜尋「終端機」。
+
+第一次跑 Python，可以先試[用 Python 查資料的範例](../resources/first-python.md#first-local-exercise)。
 
 <details markdown="1">
 <summary>想知道要裝什麼、要花多少時間和錢？</summary>
 
 程式練習約需 5–8 小時，可以分一週做完。只要準備你選的那一條路。
 
-- **Path A（本機）** 安裝 [Ollama](https://ollama.com)，執行 `pip install openai` 和 `ollama pull gemma4:e4b`。如果電腦記憶體不夠，可以試 `gemma4:e2b`，程式裡的型號也要一起換。
-- **Path B（雲端）** 執行 `pip install anthropic`，把金鑰放進環境變數 `ANTHROPIC_API_KEY`。別把金鑰貼進對話或寫進程式碼。
+- **Path A（本機）** 裝好 Ollama 並打開它，再到終端機執行 `ollama pull gemma4:e4b` 下載模型。檔案有好幾 GB，先看看硬碟空間夠不夠。如果電腦記憶體不夠，可以試 `gemma4:e2b`，程式裡的型號也要一起換。
+- **Path B（雲端）** 在要跑程式的終端機視窗，先設定金鑰。PowerShell 用 `$env:ANTHROPIC_API_KEY = "你的金鑰"`，macOS／Linux 用 `export ANTHROPIC_API_KEY="你的金鑰"`。關掉視窗後要重設。
+- **照設定指南建過 `.env`？** 把練習的程式存在同一個資料夾，指令開頭改成 `uv run --env-file .env` 就好。
+
+別把金鑰貼進對話或寫進程式碼。Python 和套件不用另外裝，`uv` 執行時會準備好。
 
 本機每次的模型 API 費用是 $0，仍會用到電和時間。雲端按用量計費。要估整章的費用，先看每題會送幾次請求，再加總各題費用。
 
@@ -173,25 +182,32 @@
 
 **成果**　看模型的一句自我介紹，再找用量紀錄 `usage`。
 
-各學習路線（Track）都能選本機（Path A）或雲端（Path B）。
+不管走哪條學習路線，都可以選本機或雲端。本機的程式標 Path A，雲端的標 Path B。
 
-**SDK（Software Development Kit，軟體開發工具包）** 負責送出問題。本機版存成 `practice_1.py`，在同一個資料夾執行 `python practice_1.py`。
+**SDK（Software Development Kit，軟體開發工具包）** 負責送出問題。把下面的起手碼存成 `practice_1.py`，在同一個資料夾開終端機，執行這一行。`uv` 會幫你準備好這個 SDK。
 
-- **本機**　輸入和輸出詞元數是 `prompt_tokens`、`completion_tokens`。
-- **雲端**　對應欄位是 `input_tokens`、`output_tokens`。
+```bash
+uv run --python 3.12 --with openai python practice_1.py
+```
+
+- 已經有自己的 Python 環境？先執行一次 `python -m pip install openai`，之後執行 `python practice_1.py` 就好。
+- 選雲端（Path B）的話，把 `openai` 換成 `anthropic`，檔名換成 `practice_1_anthropic.py`。
+- 練習 2、3、6 的執行方式一樣，換掉檔名就好。
+
+**看用量。** 本機的輸入和輸出詞元數寫在 `prompt_tokens`、`completion_tokens`。雲端寫在 `input_tokens`、`output_tokens`。
 
 **單次預算。** 本機 Ollama 的 API 費用是 $0。雲端 Anthropic Haiku 5.5 按用量計費。每百萬輸入／輸出 token 的美元費率，提示不超過 100K token 時為 `$0.10/$0.50`，超過時為 `$0.50/$2.50`。
 
 **階段預算。** 本機反覆跑仍為 $0。雲端以 3–5 次的實際費用加總。
 
 <details markdown="1" open>
-<summary>📋 <b>起手碼 — Path A（本機 Ollama <code>gemma4:e4b</code>、預設）</b>（複製到 <code>practice_1.py</code>、執行 <code>python practice_1.py</code>）</summary>
+<summary>📋 <b>起手碼 — Path A（本機 Ollama <code>gemma4:e4b</code>、預設）</b>（複製到 <code>practice_1.py</code>）</summary>
 
 <a id="practice-1-local" name="user-content-practice-1-local"></a>
 
 ```python
-# 需要：pip install openai      (用 OpenAI-compatible SDK 跟 Ollama 溝通)
-# 前置：ollama pull gemma4:e4b && ollama serve
+# 套件：openai（Ollama 也能用它連線）
+# 先打開 Ollama，再執行一次 ollama pull gemma4:e4b
 import sys
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -229,8 +245,8 @@ print("✅ 練習 1 通過 — Ollama gemma4:e4b 已能本機回應、$0/次")
 <a id="practice-1-cloud" name="user-content-practice-1-cloud"></a>
 
 ```python
-# 需要：pip install anthropic
-# 環境變數：export ANTHROPIC_API_KEY=sk-ant-...
+# 套件：anthropic
+# 金鑰放在環境變數 ANTHROPIC_API_KEY，別寫進這個檔案
 import sys
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -268,8 +284,8 @@ print("✅ 練習 1 通過 — 你已成功打通 Anthropic API")
 <summary>📋 <b>起手碼 — Path A（本機 Ollama <code>gemma4:e4b</code>、預設）</b>（複製到 <code>practice_2.py</code>）</summary>
 
 ```python
-# 需要：pip install openai     (OpenAI-compatible SDK 跟 Ollama 溝通)
-# 前置：ollama pull gemma4:e4b && ollama serve
+# 套件：openai（Ollama 也能用它連線）
+# 先打開 Ollama，再執行一次 ollama pull gemma4:e4b
 import sys, statistics
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -314,7 +330,7 @@ print("💡 token 數會受 tokenizer 與實際內容影響；不要只用字數
 <summary>📋 <b>起手碼 — Path B（Anthropic API、選擇性）</b>（複製到 <code>practice_2_anthropic.py</code>）</summary>
 
 ```python
-# 需要：pip install anthropic
+# 套件：anthropic
 import sys
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -360,8 +376,8 @@ print(f"Estimated USD: {(total_in + 5 * total_out) / 1_000_000:.6f}")
 <summary>📋 <b>起手碼 — Path A（本機 Ollama <code>gemma4:e4b</code>、量 latency）</b>（複製到 <code>practice_3.py</code>）</summary>
 
 ```python
-# 需要：pip install openai
-# 前置：ollama pull gemma4:e4b && ollama serve
+# 套件：openai
+# 先打開 Ollama，再執行一次 ollama pull gemma4:e4b
 import sys, time
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -406,7 +422,7 @@ print("💡 對照 Path B Anthropic：請以實際 input/output usage 與官方�
 <summary>📋 <b>起手碼 — Path B（Anthropic API、算 $ 成本）</b>（複製到 <code>practice_3_anthropic.py</code>）</summary>
 
 ```python
-# 需要：pip install anthropic
+# 套件：anthropic
 import sys
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -453,7 +469,7 @@ print(f"\n✅ 練習 3 通過（Anthropic）— 已計算本次成本；跨模�
 
 ## 🎯 精選 Projects
 
-### 推薦 Capstone：個人文件摘要成本／品質比較器
+### 推薦小專案：比較兩個模型的摘要
 
 挑三則旅行筆記，看看助手能不能分清楚哪些事已經確定。
 
@@ -493,7 +509,7 @@ print(f"\n✅ 練習 3 通過（Anthropic）— 已計算本次成本；跨模�
 <table align="center">
   <thead><tr><th scope="col">分類</th><th scope="col">資源</th><th scope="col">推薦度</th><th scope="col">用途／狀態</th></tr></thead>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">官方 API 入門</th><td><a href="https://github.com/anthropics/claude-cookbooks">Anthropic Cookbook</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>看 Claude 如何用工具、分批處理請求，或重用提示詞。</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">官方 API 入門</th><td><a href="https://github.com/anthropics/claude-cookbooks">Anthropic Cookbook</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>看 Claude 如何用工具、分批處理請求，或重用提示詞。</td></tr>
     <tr><td><a href="https://github.com/anthropics/courses">Anthropic Courses</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>已封存。可以看舊例子，動手時請用下方的 API Quickstart。</td></tr>
     <tr><td><a href="https://github.com/openai/openai-cookbook">OpenAI Cookbook</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>讓模型按指定格式回答，或請程式執行函式。</td></tr>
     <tr><td><a href="https://platform.claude.com/docs/en/get-started">Anthropic Claude API Quickstart</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>試著用程式問 Claude 一個問題。</td></tr>
@@ -509,7 +525,7 @@ print(f"\n✅ 練習 3 通過（Anthropic）— 已計算本次成本；跨模�
     <tr><td><a href="https://academy.langchain.com/">LangChain Academy</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>免費官方課程，從查資料回答問題（RAG）學到使用 Agent。</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">本機執行</th><td><a href="https://github.com/ollama/ollama">ollama</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>跟著本章 Path A 在自己的電腦上跑模型。</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">本機執行</th><td><a href="https://github.com/ollama/ollama">ollama</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>跟著本章 Path A 在自己的電腦上跑模型。</td></tr>
     <tr><td><a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>看模型如何減少佔用的空間，再在本機產生回答。</td></tr>
     <tr><td><a href="https://github.com/mudler/LocalAI">LocalAI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>自己架設相容於 OpenAI API 的服務。</td></tr>
     <tr><td><a href="https://github.com/ml-explore/mlx">mlx</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>用 Apple Silicon 電腦做機器學習。</td></tr>
@@ -522,7 +538,11 @@ print(f"\n✅ 練習 3 通過（Anthropic）— 已計算本次成本；跨模�
 </table>
 </div>
 
-**還想多練一點嗎？** 下面三題選你用得到的就好。
+## 🧪 選做練習 4–6
+
+還想多練一點嗎？下面三題選你用得到的就好。
+
+練習 4、5 會用到專案裡的檔案。還沒有的話，到 [GitHub](https://github.com/WenyuChiou/awesome-agentic-ai-zh) 選 **Code → Download ZIP** 並解壓縮。
 
 ### 練習 4：Cross-Provider 比較
 
@@ -539,7 +559,7 @@ print(f"\n✅ 練習 3 通過（Anthropic）— 已計算本次成本；跨模�
 還沒查開館時間，就能說歷史博物館有開嗎？為什麼？
 ```
 
-- **Path A（本機 Ollama）** 回到[練習 1](#user-content-practice-1-local)，把請模型自我介紹的那句話換成上面這一題，保留程式裡的雙引號。
+- **Path A（本機 Ollama）** 回到[練習 1](#user-content-practice-1-local)，把請模型自我介紹的那句話換成上面這一題，保留程式裡的雙引號。這一題要說理由，再把 `max_tokens=100` 改成 `300`。
 - **Path B（雲端）** 打開[跨供應商範例](../examples/stage-1/04-cross-provider/)裡的 `starter.py`，把 `PROMPT` 雙引號裡的文字換成同一題。程式會依序呼叫有設定金鑰的 Anthropic、OpenAI、Google 服務，沒設金鑰的會跳過。至少要有一家能回覆。
 
 把題目、型號、設定、回答和詞元數放在一起看。哪一次沒拿到回答，也記下原因。
@@ -555,8 +575,8 @@ print(f"\n✅ 練習 3 通過（Anthropic）— 已計算本次成本；跨模�
 <details markdown="1">
 <summary>選做 5　怎麼試出程式會不會停？</summary>
 
-- **Path A（本機）** 打開[錯誤處理範例](../examples/stage-1/05-error-handling/)，安裝所需套件後執行 `python test.py`。測試會模擬連線失敗，不用真的切斷網路。
-- **Path B（Anthropic）** 執行 `python test_anthropic.py` 看模擬結果。只有實際呼叫雲端時才需要金鑰。
+- **Path A（本機）** 打開[錯誤處理範例](../examples/stage-1/05-error-handling/)，在這個資料夾開終端機，執行 `uv run --python 3.12 --with-requirements requirements.txt python test.py`。測試會模擬連線失敗，不用真的切斷網路。
+- **Path B（Anthropic）** 把最後的 `test.py` 換成 `test_anthropic.py`，看模擬結果。只有實際呼叫雲端時才需要金鑰。
 
 暫時連不上時，每次把等待時間加倍再試，這是 **指數退避（Exponential Backoff）**，例如先等 1 秒，再等 2 秒、4 秒。記得限制重試次數。金鑰有誤或輸入太長，就先停下來修正。
 
@@ -568,7 +588,7 @@ print(f"\n✅ 練習 3 通過（Anthropic）— 已計算本次成本；跨模�
 
 **單次與整章預算**　本機 API 費用 $0，電費另計。想比較雲端回答，再用 Haiku 4.5 跑 1 次，按練習 2 的費率計算。
 
-**進階選讀（未實測）：** [Inkling 2 Mini](https://thinkingmachines.ai/model-card/inkling-2-mini/) 以 Apache 2.0 釋出權重（授權查核：2026-12-01 UTC），支援文字與圖片輸入、文字輸出。可比較多模態部署成本，不取代 Ollama 入門模型。
+**想再試一個可以下載的模型？** [Inkling 2 Mini](https://thinkingmachines.ai/model-card/inkling-2-mini/) 能讀文字和圖片，用文字回答。它採 Apache 2.0 授權（查核：2026-12-01 UTC）。這份教材還沒實測，第一次練習建議先用 `gemma4:e4b`。
 
 <details markdown="1">
 <summary>選做 6　用三句話解釋新名詞 · <code>practice_6.py</code></summary>
@@ -579,15 +599,15 @@ print(f"\n✅ 練習 3 通過（Anthropic）— 已計算本次成本；跨模�
 
 沿用練習 1 的 `gemma4:e4b`。到 C1 練習呼叫工具時，再換 `qwen2.5:3b`。
 
-已經裝好 Gemma，也啟動了 [Ollama](https://ollama.com)？直接看 Python 程式就好。
+已經裝好 Gemma，也打開了 [Ollama](https://ollama.com)？直接看 Python 程式就好。還沒有的話，先打開 Ollama，再執行這一行下載模型。
 
 ```bash
-# 只在 Ollama 還沒啟動時執行第一行，另開一個終端機下載模型。
-ollama serve
 ollama pull gemma4:e4b
 ```
 
-把下面這段存成 `practice_6.py`。
+連不上 Ollama？另開一個終端機執行 `ollama serve`，讓那個視窗開著。
+
+把下面這段存成 `practice_6.py`，用[練習 1](#練習-1llm-apihello-world) 的方式執行。
 
 ```python
 import sys
@@ -653,7 +673,7 @@ print(msg.usage)
 | 本機或自架 | <a href="#user-content-model-family-gemma"><strong>Gemma</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-llama"><strong>Llama</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-phi"><strong>Phi</strong></a> |
 | 雲端 API | <a href="#user-content-model-family-claude"><strong>Claude</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-gpt"><strong>GPT</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-gemini"><strong>Gemini</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-grok"><strong>Grok</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-jev"><strong>Jev</strong></a> |
 | 兩種都有 | <a href="#user-content-model-family-qwen"><strong>Qwen</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-deepseek"><strong>DeepSeek</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-kimi"><strong>Kimi</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-minimax"><strong>MiniMax</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-muse"><strong>Muse</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-mistral"><strong>Mistral</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-hunyuan"><strong>Hunyuan</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-glm"><strong>GLM</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-mimo"><strong>MiMo</strong></a> |
-| 舊專案 | <a href="#user-content-model-family-yi"><strong>Yi</strong></a> |
+| 歷史資料 | <a href="#user-content-model-family-yi"><strong>Yi</strong></a> |
 
 </div>
 
@@ -811,7 +831,7 @@ print(msg.usage)
 
 Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真實 API 評測；既有練習預設模型不變。遷移前檢查 thinking block 相容性、prefix 驗證、computer-use 工具與 advisor 模型配對。
 
-**Haiku 5.5（2026-10-07 發布）** 適合分類、摘要與範圍明確的子代理；複雜程式 Agent 仍先評估 Sonnet／Opus。API ID 是固定的 `claude-haiku-5-5`，沒有日期尾碼或另一個 alias。練習 1、3 改用 5.5；temperature 練習與跨章範例保留 Haiku 4.5 相容基線。5.5 預設 adaptive thinking，須依區塊 `type` 取文字、保留 thinking 區塊並重新計算 token；不能只換 ID。參考 [發布公告](https://www.anthropic.com/claude-haiku-5-5) 與 [Haiku 5.5 遷移指南](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide)。
+**Haiku 5.5（2026-10-07 發布）** 適合分類、摘要與範圍明確的子助手；複雜程式 Agent 仍先評估 Sonnet／Opus。API ID 是固定的 `claude-haiku-5-5`，沒有日期尾碼或另一個 alias。練習 1、3 改用 5.5；temperature 練習與跨章範例保留 Haiku 4.5 相容基線。5.5 預設 adaptive thinking，須依區塊 `type` 取文字、保留 thinking 區塊並重新計算 token；不能只換 ID。參考 [發布公告](https://www.anthropic.com/claude-haiku-5-5) 與 [Haiku 5.5 遷移指南](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide)。
 
 <small>查核日期 · Haiku · 2026-10-08 UTC · Fable / Mythos · 2026-11-09 UTC · Opus / Sonnet 5.6 · 2026-12-22 UTC</small>
 
@@ -942,7 +962,7 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
   </tbody>
 </table>
 
-想讓助手聽你說話、直接用語音回答？先看[Gemini Live 1](https://aistudio.google.com/docs/changelog#12-16-2026) (`gemini-live-1`) · [Live 1 價格](https://aistudio.google.com/docs/pricing#gemini-live-1)。既有程式仍可用[Gemini 4 Live](https://aistudio.google.com/docs/models/gemini-4-live)。即時翻譯另看[Gemini 4 Live Translate](https://aistudio.google.com/docs/models/gemini-4-live-translate)。
+想讓助手聽你說話、直接用語音回答？先看 [Gemini Live 1](https://aistudio.google.com/docs/changelog#12-16-2026) (`gemini-live-1`) · [Live 1 價格](https://aistudio.google.com/docs/pricing#gemini-live-1)。既有程式仍可用 [Gemini 4 Live](https://aistudio.google.com/docs/models/gemini-4-live)。即時翻譯另看 [Gemini 4 Live Translate](https://aistudio.google.com/docs/models/gemini-4-live-translate)。
 
 想在助手還沒說完時接話？[Gemini Live Duplex 1](https://aistudio.google.com/docs/models/gemini-live-duplex-1) (`gemini-live-duplex-1`, `v1beta`) 能邊聽邊回答。連線時會持續收音，別讓它一直開著。付費版[按秒計費](https://aistudio.google.com/docs/pricing#gemini-live-duplex-1)，純語音每分鐘 US$0.09，含影像 US$0.105。背景推理與工具可能另計費。
 
@@ -1447,10 +1467,11 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
 
 **遇到問題，先看哪裡？**
 
-- 看到 `Connection refused`，先確認 Ollama 已啟動，再看 `base_url` 的連接埠是不是 `11434`。還沒啟動可以執行 `ollama serve`。
+- 看到 `Connection error` 或 `Connection refused`，先確認 Ollama 已啟動，再看 `base_url` 的連接埠是不是 `11434`。還沒啟動可以執行 `ollama serve`。
 - 找不到模型，先用 `ollama list` 看看電腦裡有哪些型號。缺少這章的預設模型就執行 `ollama pull gemma4:e4b`。
 - 回答只寫了一半，先看 `finish_reason`。如果是 `length`，可以要求簡短一點，或調高 `max_tokens`。如果是對話太長，先刪掉用不到的內容。
-- Ollama 回傳空白內容或 `finish_reason="length"`：`max_tokens` 限制單次生成；回報者使用 `gemma4:e4b` 搭配 Ollama 0.34.2 時，thinking 可能會耗用這個上限。練習 1、2、6 的 Path A 範例設為 `reasoning_effort="none"`，並只接受 `finish_reason="stop"` 且非空白的 `content`；此設定僅有該模型／版本的證據，換版或換模型前請先確認相容性。這是單次輸出上限，不是付費 API 額度。
+- Ollama 的回答是空的，或 `finish_reason="length"`？模型可能把詞元花在思考上，還沒回答就碰到 `max_tokens`。這是單次輸出上限，不是付費 API 額度。
+- 所以練習 1、2、6 的本機範例用 `reasoning_effort="none"` 關掉思考，也只接受 `finish_reason="stop"` 的完整回答。有人在 `gemma4:e4b` 搭配 Ollama 0.34.2 時遇過這個問題。換模型或用舊版時，再確認一次相容性。
 - 雲端請求失敗，記下型號、狀態碼和請求編號。先檢查金鑰和輸入長度。只有暫時性的連線或服務問題才值得重試。
 - 帳單和試算有差距，先核對輸入和輸出的單價，再查快取、批次和方案費率。
 

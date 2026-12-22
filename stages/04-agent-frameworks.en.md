@@ -2,7 +2,7 @@
 
 > [繁體中文](./04-agent-frameworks.md) | [简体中文](./04-agent-frameworks.zh-Hans.md) | **English**
 
-> [← C2 Memory and RAG](06-memory-rag.en.md) · **Track C · Build your own agentic workflow** · [Next: Shared by B and C](harness-and-loop.en.md)
+> [← C2 Look things up and remember preferences](06-memory-rag.en.md) · **Track C · Build your own agentic workflow** · [Next: Shared by B and C](harness-and-loop.en.md)
 
 <a id="stage-4--workflow-graphs--agent-frameworks"></a>
 
@@ -66,7 +66,7 @@ Start with one Agent. If you split the work across assistants (**Multi-Agent**),
 
 ## 🗺️ Start with This Choice Map
 
-![Four choices. Code selects the next step on the left and an agent selects it on the right. The top row shows a single workflow or agent. The bottom row splits work across roles or agents.](../resources/diagrams/agent-framework-choice-map.en.png)
+![Four boxes. Code picks the next step on the left, the agent picks it on the right. One worker in the top row, shared work in the bottom row. Start at the top-left single workflow and move right or down only when it falls short.](../resources/diagrams/agent-framework-choice-map.en.png)
 
 For the Taipei guide, start at the top left if you always research first and then write. Move to the top right if one agent decides whether to look for more information. Use the bottom row when you need to split the work.
 
@@ -196,19 +196,21 @@ These three approaches do not necessarily require a framework. A framework's val
 
 ## 🛠 Hands-on Exercises
 
-Open PowerShell in the project folder, where you can see `README.md` and `examples`. Each exercise creates its own environment (`.venv`) and runs offline tests. Once they pass, follow that exercise’s README to try Ollama locally (Path A). Check the README’s spending limit before trying Anthropic in the cloud (Path B).
+Open a terminal in the project folder, where you can see `README.md` and `examples`. The commands are the same on Windows, macOS and Linux. Paste a whole block to run the offline tests.
+
+`uv` downloads Python 3.11 and gives each exercise its own environment. It leaves the `.venv` from C1 alone. The last line returns to the project folder, ready for the next block.
+
+Once the tests pass, follow that exercise’s README to try Ollama locally (Path A). Check the README’s spending limit before trying Anthropic in the cloud (Path B).
 
 ### Exercise 1: Same Agent, Two Frameworks
 
 **Start with a draft.** Use LangGraph and CrewAI to write a short guide from the same sample facts about Taipei. Run two offline tests first. One simulates a model asking a tool for facts. The other checks the task CrewAI assigns to its researcher. You’ll add approval in Exercise 3.
 
-```powershell
-if (Test-Path ../../../examples) { Set-Location ../../.. }
-Set-Location examples/stage-4/01-same-agent-two-frameworks
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe test.py
-.\.venv\Scripts\python.exe test_crewai.py
+```bash
+cd examples/stage-4/01-same-agent-two-frameworks
+uv run --python 3.11 --with-requirements requirements.txt python test.py
+uv run --python 3.11 --with-requirements requirements.txt python test_crewai.py
+cd ../../..
 ```
 
 Once you see `all pass` twice, [run both examples with local Ollama and compare their summaries](../examples/stage-4/01-same-agent-two-frameworks/README.en.md#local-comparison).
@@ -217,14 +219,12 @@ Budget: Path A has a `$0` API charge per run; Path B uses `$1 / $5` per million 
 
 ### Exercise 2: Multi-Agent Role Assignment
 
-**Outcome** — The Researcher gathers facts, the Writer uses them to draft the text, and the Critic checks the facts and tone. You can explain what each hands off to the next.
+**Outcome** — The Researcher gathers facts, the Writer uses them to draft the text, and the Critic checks the facts and tone. You can explain what each hands off to the next. `all pass` means you’re done.
 
-```powershell
-if (Test-Path ../../../examples) { Set-Location ../../.. }
-Set-Location examples/stage-4/02-multi-agent-roles
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe test.py
+```bash
+cd examples/stage-4/02-multi-agent-roles
+uv run --python 3.11 --with-requirements requirements.txt python test.py
+cd ../../..
 ```
 
 Budget: Path A has a `$0` API charge per run; Path B uses the same formula. More roles usually add prompts and calls, but there is no fixed multiplier, so record the actual tokens.
@@ -237,12 +237,10 @@ The command below runs `test.py`. It simulates approval and rejection. If both t
 
 To see `PUBLISHED` (approved) and `REJECTED` (declined), run `starter.py` separately with Ollama. The example supplies both decisions automatically. It won’t wait for your input or publish anything.
 
-```powershell
-if (Test-Path ../../../examples) { Set-Location ../../.. }
-Set-Location examples/stage-4/03-graph-workflow
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe test.py
+```bash
+cd examples/stage-4/03-graph-workflow
+uv run --python 3.11 --with-requirements requirements.txt python test.py
+cd ../../..
 ```
 
 Budget: Path A has a `$0` API charge per run; Path B is calculated from actual tokens. A checkpoint saves progress; it does not automatically lower model charges.
@@ -251,14 +249,14 @@ Budget: Path A has a `$0` API charge per run; Path B is calculated from actual t
 
 With **CodeAct**, the model writes code to perform a task. This can help when the tools you have can’t do the job. Treat all model-generated code as untrusted. Run it only in a sandbox or another restricted environment. Never let it run unrestricted on the host.
 
-**Outcome**: compare constrained CodeAct with a JSON tool call on the same problem, and explain which route is easier to validate.
+**Outcome**: compare constrained CodeAct with a JSON tool call on the same problem, and explain which route is easier to validate. `all pass` means you’re done.
 
-```powershell
-if (Test-Path ../../../examples) { Set-Location ../../.. }
-Set-Location examples/stage-4/04-codeact-vs-json-tool
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe test.py
+The offline test doesn’t need Docker. Running this exercise with Ollama (Path A) does. If you’d rather not install it, pick another exercise for the self-check.
+
+```bash
+cd examples/stage-4/04-codeact-vs-json-tool
+uv run --python 3.11 --with-requirements requirements.txt python test.py
+cd ../../..
 ```
 
 Budget: Path A has a `$0` API charge per run; Path B is calculated from actual tokens. A sandbox, container, or managed execution environment may have additional charges.
@@ -267,14 +265,12 @@ Budget: Path A has a `$0` API charge per run; Path B is calculated from actual t
 
 **Type-safe** output requires each field to contain the expected kind of data. In this exercise, `confidence` must be a number. Pydantic also checks that it falls between 0 and 1. Even if the Structured Output passes those checks, you still need to verify the facts.
 
-**Outcome**: have Pydantic AI return `answer`, `confidence`, and `sources`, and watch invalid data be rejected.
+**Outcome**: have Pydantic AI return `answer`, `confidence`, and `sources`, and watch invalid data be rejected. `all pass` means you’re done.
 
-```powershell
-if (Test-Path ../../../examples) { Set-Location ../../.. }
-Set-Location examples/stage-4/05-typed-agent
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe test.py
+```bash
+cd examples/stage-4/05-typed-agent
+uv run --python 3.11 --with-requirements requirements.txt python test.py
+cd ../../..
 ```
 
 Budget: Path A has a `$0` API charge per run; Path B is calculated from actual tokens. Retries after schema-validation failure also incur token costs.
@@ -290,7 +286,7 @@ Every folder has a trilingual README, `starter.py`, `starter_anthropic.py`, `tes
 4. [Exercise 4 README](../examples/stage-4/04-codeact-vs-json-tool/README.en.md)
 5. [Exercise 5 README](../examples/stage-4/05-typed-agent/README.en.md)
 
-If `py -3.11` can’t find Python, run `py -0p` to list installed versions. Install Python 3.11 and start again from the first command for this exercise.
+Can’t find `uv`? Install it with the [setup guide](../resources/setup-guide.en.md#install-python), then close the terminal and open it again.
 
 </details>
 
@@ -375,6 +371,6 @@ Your workflow is in place. When the assistant runs on its own, who checks the wo
 - To learn about long-term memory, go back to [C2](06-memory-rag.en.md).
 - To put multi-agent systems into production and add evals and observability, go to [C4](07-multi-agent-production.en.md).
 - To see more frontier harnesses, dynamic workflows, and failure research, read the optional [Advanced design](07.5-advanced-agentic-concepts.en.md) page.
-- To let an Agent operate a browser, computer, or sandbox, go to the optional chapter.
+- To let an Agent operate a browser, computer, or sandbox, go to the [optional chapter](08-agent-interfaces.en.md).
 
 </details>
