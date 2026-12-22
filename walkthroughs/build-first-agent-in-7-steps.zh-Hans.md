@@ -114,7 +114,7 @@ print(f"\n--- Tokens: input={response.usage.input_tokens}, "
 
 **学到什么**：API call 的长相、`messages` 结构、`usage` 怎么算 token。
 
-这份示例固定使用 `claude-sonnet-5`。如果要升级到 `claude-sonnet-5-5`，请先看 [Sonnet 5.5 迁移指南](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide)。例如，旧程序如果用 `tool_choice` 强制指定某个工具，改用新模型会收到 HTTP 400。升级时要一起检查工具设置与参数。
+这份示例固定使用 `claude-sonnet-5`。如果你想试 `claude-sonnet-5-6`，先看 [Sonnet 5.6 迁移指南](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide)。例如，用 `tool_choice` 强制指定工具会收到 HTTP 400。可以改用 `auto`，然后在提示词里说明希望它使用哪个工具。模型会自行决定是否调用。
 
 ---
 

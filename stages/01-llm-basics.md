@@ -410,8 +410,8 @@ import anthropic
 # Anthropic 公開計價（每 1M token、USD）— 跑前對照 https://www.anthropic.com/pricing
 PRICING = {
     "claude-haiku-5-5":   {"input": 0.10, "output":  0.50},
-    "claude-sonnet-5-5":  {"input": 2.00, "output": 10.00},
-    "claude-opus-5-5":    {"input": 4.00, "output": 20.00},
+    "claude-sonnet-5-6":  {"input": 2.00, "output": 10.00},
+    "claude-opus-5-6":    {"input": 4.00, "output": 20.00},
     "claude-fable-5-2":   {"input": 8.00, "output": 40.00},
 }
 
@@ -779,8 +779,8 @@ print(msg.usage)
   <tbody data-field="models">
     <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">目前推薦型號</th><td>Fable 5.2（<code>claude-fable-5-2</code>）</td></tr>
     <tr><td>Mythos 5.2（<code>claude-mythos-5-2</code>）</td></tr>
-    <tr><td>Opus 5.5（<code>claude-opus-5-5</code>）</td></tr>
-    <tr><td>Sonnet 5.5（<code>claude-sonnet-5-5</code>）</td></tr>
+    <tr><td>Opus 5.6（<code>claude-opus-5-6</code>）</td></tr>
+    <tr><td>Sonnet 5.6（<code>claude-sonnet-5-6</code>）</td></tr>
     <tr><td>Haiku 5.5 (<code>claude-haiku-5-5</code>)</td></tr>
   </tbody>
   <tbody data-field="status">
@@ -796,10 +796,10 @@ print(msg.usage)
     <tr><th scope="row">適合做什麼</th><td>長文、程式、長時間 Agent 工作流</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="row">限制</th><td>Fable 5.2 要求 30 天資料保留；零資料保留（ZDR）須經 Anthropic 明確授權。不要為了練習自行更改工作區隱私設定。Mythos 5.2 限資安與生命科學核准使用者；Sonnet 5.5 的工具指定與 temperature 設定不同於舊版，升級既有程式前先看遷移指南；雲端夥伴平台價格另查</td></tr>
+    <tr><th scope="row">限制</th><td>Opus 5.6 和 Fable 5.2 要求保留資料 30 天。只有符合 Anthropic 資格的組織才能使用零資料保留（ZDR）。請勿為了練習更改工作區的隱私設定。<br />Mythos 5.2 僅開放給通過審核的資安與生命科學使用者。<br />升級到 Opus 或 Sonnet 5.6 時，請移除 <code>temperature</code>、<code>top_p</code> 和 <code>top_k</code>。<code>tool_choice</code> 只支援 <code>auto</code> 和 <code>none</code>。其他雲端平台可能另有定價。</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">官方來源</th><td><a href="https://www.anthropic.com/claude-fable-and-mythos-5-2">Fable / Mythos 5.2 release</a> · <a href="https://platform.claude.com/docs/en/models/fable-5-2/overview">Fable 5.2</a> · <a href="https://platform.claude.com/docs/en/models/mythos-5-2/overview">Mythos 5.2</a> · <a href="https://platform.claude.com/docs/en/models/fable-5-2/migration-guide">5.2 migration</a> · <a href="https://platform.claude.com/docs/en/models/overview">Claude 模型總覽</a> · <a href="https://platform.claude.com/docs/en/models/opus-5-5/overview">Opus 5.5</a> · <a href="https://platform.claude.com/docs/en/models/sonnet-5-5/overview">Sonnet 5.5</a> · <a href="https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide">遷移指南</a> · <a href="https://platform.claude.com/docs/en/models/haiku-5-5/overview">Haiku 5.5</a> · <a href="https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide">Haiku 5.5 migration</a> · <a href="https://platform.claude.com/docs/en/about-claude/pricing">Claude API 價格</a></td></tr>
+    <tr><th scope="row">官方來源</th><td><a href="https://www.anthropic.com/claude-fable-and-mythos-5-2">Fable / Mythos 5.2 release</a> · <a href="https://platform.claude.com/docs/en/models/fable-5-2/overview">Fable 5.2</a> · <a href="https://platform.claude.com/docs/en/models/mythos-5-2/overview">Mythos 5.2</a> · <a href="https://platform.claude.com/docs/en/models/fable-5-2/migration-guide">5.2 migration</a> · <a href="https://platform.claude.com/docs/en/models/overview">Claude 模型總覽</a> · <a href="https://platform.claude.com/docs/en/models/opus-5-6/overview">Opus 5.6</a> · <a href="https://platform.claude.com/docs/en/models/sonnet-5-6/overview">Sonnet 5.6</a> · <a href="https://platform.claude.com/docs/en/models/opus-5-6/migration-guide">Opus 5.6 遷移指南</a> · <a href="https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide">Sonnet 5.6 遷移指南</a> · <a href="https://platform.claude.com/docs/en/models/haiku-5-5/overview">Haiku 5.5</a> · <a href="https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide">Haiku 5.5 migration</a> · <a href="https://platform.claude.com/docs/en/about-claude/pricing">Claude API 價格</a></td></tr>
   </tbody>
 </table>
 
@@ -807,7 +807,7 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
 
 **Haiku 5.5（2026-10-07 發布）** 適合分類、摘要與範圍明確的子代理；複雜程式 Agent 仍先評估 Sonnet／Opus。API ID 是固定的 `claude-haiku-5-5`，沒有日期尾碼或另一個 alias。練習 1、3 改用 5.5；temperature 練習與跨章範例保留 Haiku 4.5 相容基線。5.5 預設 adaptive thinking，須依區塊 `type` 取文字、保留 thinking 區塊並重新計算 token；不能只換 ID。參考 [發布公告](https://www.anthropic.com/claude-haiku-5-5) 與 [Haiku 5.5 遷移指南](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide)。
 
-<small>查核日期 · 2026-10-08 UTC · 2026-11-09 UTC</small>
+<small>查核日期 · Haiku · 2026-10-08 UTC · Fable / Mythos · 2026-11-09 UTC · Opus / Sonnet 5.6 · 2026-12-22 UTC</small>
 
 </details>
 

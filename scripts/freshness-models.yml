@@ -14,6 +14,7 @@ stage01_fact_pack:
   verified_on: '2026-12-20'
   provider_updates:
     claude_fable_mythos: '2026-11-09'
+    claude_opus_sonnet_56: '2026-12-22'
     gpt: '2026-11-19'
     gpt_astra63: '2026-12-19'
     kimi: '2026-12-21'
@@ -75,12 +76,13 @@ stage01_fact_pack:
     openai_model_development: 'https://openai.com/policies/how-chatgpt-and-our-foundation-models-are-developed/'
     google_llm_tuning: 'https://developers.google.com/machine-learning/crash-course/llm/tuning'
     claude: 'https://platform.claude.com/docs/en/models/fable-5-2/overview'
-    claude_opus: 'https://platform.claude.com/docs/en/models/opus-5-5/overview'
-    claude_sonnet: 'https://platform.claude.com/docs/en/models/sonnet-5-5/overview'
+    claude_opus: 'https://platform.claude.com/docs/en/models/opus-5-6/overview'
+    claude_sonnet: 'https://platform.claude.com/docs/en/models/sonnet-5-6/overview'
     claude_haiku: 'https://platform.claude.com/docs/en/models/haiku-5-5/overview'
     claude_haiku_migration: 'https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide'
     claude_haiku_release: 'https://www.anthropic.com/claude-haiku-5-5'
-    claude_sonnet_migration: 'https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide'
+    claude_opus_migration: 'https://platform.claude.com/docs/en/models/opus-5-6/migration-guide'
+    claude_sonnet_migration: 'https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide'
     gpt: 'https://developers.openai.com/api/docs/models/gpt-6.2-astra'
     gpt_astra63: 'https://developers.openai.com/api/docs/models/gpt-6.3-astra'
     gpt_astra63_launch: 'https://openai.com/index/introducing-gpt-6-3-astra/'
@@ -815,8 +817,8 @@ current_frontier_models:
   anthropic:
     - "Fable 5.2"
     - "Mythos 5.2"   # same model; limited to vetted cyber and life-science users
-    - "Opus 5.5"
-    - "Sonnet 5.5"
+    - "Opus 5.6"
+    - "Sonnet 5.6"
     - "Haiku 5.5"
     - "Haiku 4.5 (exercise compatibility baseline)"
   openai:
@@ -997,10 +999,10 @@ stale_patterns:
     qualifier_terms: ['舊名', '旧名', '舊', '旧', '退役', 'retired', 'legacy', 'historical']
     note: 'The old V4 Flash model retired; its legacy alias now routes to V4.1 Flash'
 
-  - pattern: 'claude-opus-5(?!-5)|Opus 5(?!\.5)'
+  - pattern: 'claude-(?:opus|sonnet)-5(?:-5)?(?![-\d])|(?:Opus|Sonnet) 5(?:\.5)?(?!\.\d|\d)'
     include_files: ['stages/01-llm-basics.md', 'CLAUDE.md']
     qualifier_terms: ['前身', '舊版', '旧版', 'historical', 'legacy', 'previous']
-    note: 'Opus 5.5 is the current Opus-class default; Opus 5 remains available but is not the recommended default'
+    note: 'Use Opus 5.6 or Sonnet 5.6 for new examples. Mark older examples as compatibility references.'
 
   - pattern: 'Claude 3\.5 Sonnet'
     qualifier_terms: ['前身', '歷史', 'lineage', '舊版', '原始', 'baseline', '基線', '基线', 'predecessor', 'history']
@@ -1036,7 +1038,7 @@ stale_patterns:
 
   - pattern: 'Opus 4\.7'
     qualifier_terms: ['前身', '歷史', 'lineage', '舊版', '原始', 'baseline', '基線', '基线', 'predecessor', 'history']
-    note: 'Opus 5.5 (2026-09-22) is now the recommended Opus-class default; Opus 4.8 stays ACTIVE (not deprecated) and is deliberately NOT listed as a stale pattern'
+    note: 'Opus 5.6 (2026-12-21) is now the recommended Opus-class default; Opus 4.8 stays ACTIVE (not deprecated) and is deliberately NOT listed as a stale pattern'
 
   # Stage 05 direct dependencies: Claude Code renamed the dispatch tool in
   # v2.1.63. `Task` survives only as a compatibility alias, so learner-facing

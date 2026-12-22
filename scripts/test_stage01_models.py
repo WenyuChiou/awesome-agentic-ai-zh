@@ -42,14 +42,20 @@ def test_stage01_uses_current_fable_and_mythos_models(
         assert "https://platform.claude.com/docs/en/models/" + suffix in cells[7]
     assert '"claude-fable-5-2":   {"input": 8.00, "output": 40.00}' in text
     assert "$0.20" in cells[4]
-    assert "claude-opus-5-5" in cells[1]
-    assert "claude-sonnet-5-5" in cells[1]
+    assert "claude-opus-5-6" in cells[1]
+    assert "Opus 5.6" in cells[6] and "30" in cells[6]
+    for parameter in ("tool_choice", "temperature", "top_p", "top_k"):
+        assert parameter in cells[6]
+    assert "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide" in cells[7]
+    assert "Opus / Sonnet 5.6 · 2026-12-22 UTC" in text
+    assert not re.search(r"claude-(?:opus|sonnet)-5-5", text)
+    assert "claude-sonnet-5-6" in cells[1]
     assert "$4/$20" in cells[4]
     assert "$2/$10" in cells[4]
     assert "$0.20" in cells[4]
-    assert "https://platform.claude.com/docs/en/models/opus-5-5/overview" in cells[7]
-    assert "https://platform.claude.com/docs/en/models/sonnet-5-5/overview" in cells[7]
-    assert "https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide" in cells[7]
+    assert "https://platform.claude.com/docs/en/models/opus-5-6/overview" in cells[7]
+    assert "https://platform.claude.com/docs/en/models/sonnet-5-6/overview" in cells[7]
+    assert "https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide" in cells[7]
     assert "claude-fable-5-2" in text
     assert "claude-mythos-5-2" in text
     assert not re.search(r"claude-(?:fable|mythos)-5(?!-2)", text)
@@ -156,7 +162,9 @@ def test_stage01_fact_pack_separates_full_table_and_gpt_update_dates() -> None:
     for provider in ("typesafe_jev", "minimax", "gemini_flash38", "hunyuan"):
         assert f"{provider}: '2026-12-20'" in fact_pack
     assert "anthropic: '2026-10-08'" in fact_pack
-    assert "claude_sonnet: 'https://platform.claude.com/docs/en/models/sonnet-5-5/overview'" in fact_pack
+    assert "claude_opus_sonnet_56: '2026-12-22'" in fact_pack
+    assert "claude_opus: 'https://platform.claude.com/docs/en/models/opus-5-6/overview'" in fact_pack
+    assert "claude_sonnet: 'https://platform.claude.com/docs/en/models/sonnet-5-6/overview'" in fact_pack
     assert "gpt: 'https://developers.openai.com/api/docs/pricing'" in fact_pack
 
 
@@ -468,7 +476,10 @@ def test_model_reference_uses_closed_family_disclosures_and_two_columns(page: Pa
         assert all(link.attrib.get("href", "").startswith("https://") for link in table.iter("a"))
         if family == "Claude":
             assert len(models) == 5
-            assert len(table.findall(".//code")) == 5
+            assert [node.text for node in groups[0].findall(".//code")] == [
+                "claude-fable-5-2", "claude-mythos-5-2", "claude-opus-5-6",
+                "claude-sonnet-5-6", "claude-haiku-5-5",
+            ]
 
 
 def test_all_model_reference_links_and_variant_ids_match_across_locales() -> None:
