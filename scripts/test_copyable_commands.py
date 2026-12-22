@@ -73,22 +73,23 @@ def test_shared_environment_examples_use_the_same_sdk_majors() -> None:
     assert seen == {"openai": {"3-4"}, "anthropic": {"1-2"}}
 
 
+# Codex asks to leave its sandbox, not once per edit, so its row says so.
 PERMISSION_GOALS = {
-    "": ("只讀，不改檔", "改檔前先問你"),
-    ".en": ("Read only, no edits", "Ask before editing files"),
-    ".zh-Hans": ("只读，不改文件", "改文件前先问你"),
+    "": ("只讀，不改檔", "改檔前先問你", "要離開唯讀時先問你，同意一次可能改好幾處"),
+    ".en": ("Read only, no edits", "Ask before editing files", "Ask before leaving read-only. One yes can cover several edits"),
+    ".zh-Hans": ("只读，不改文件", "改文件前先问你", "要离开只读时先问你，同意一次可能改好几处"),
 }
 
 
 @pytest.mark.parametrize("suffix", LOCALES)
 def test_a1_shows_how_to_start_read_only_and_ask_first(suffix: str) -> None:
     box = _page("tracks/cli/A1-cli-intro", suffix).split('<a id="permission-modes"></a>', 1)[1].split("</details>", 1)[0]
-    read_only, ask_first = PERMISSION_GOALS[suffix]
+    read_only, ask_first, ask_to_leave = PERMISSION_GOALS[suffix]
     assert re.findall(r"^\| ([^|]+) \| ([^|]+) \| `([^`]+)` \|$", box, re.M) == [
         (read_only, "Claude Code", "claude --permission-mode plan"),
         (read_only, "Codex", "codex --sandbox read-only --ask-for-approval never"),
         (ask_first, "Claude Code", "claude --permission-mode manual"),
-        (ask_first, "Codex", "codex --sandbox read-only --ask-for-approval on-request"),
+        (ask_to_leave, "Codex", "codex --sandbox read-only --ask-for-approval on-request"),
     ]
     for page in ("A2-cli-workflow", "A3-cli-production"):
         assert f"A1-cli-intro{suffix}.md#permission-modes" in _page(f"tracks/cli/{page}", suffix)

@@ -135,7 +135,7 @@ meeting-copy.txt
 | 只讀，不改檔 | Claude Code | `claude --permission-mode plan` |
 | 只讀，不改檔 | Codex | `codex --sandbox read-only --ask-for-approval never` |
 | 改檔前先問你 | Claude Code | `claude --permission-mode manual` |
-| 改檔前先問你 | Codex | `codex --sandbox read-only --ask-for-approval on-request` |
+| 要離開唯讀時先問你，同意一次可能改好幾處 | Codex | `codex --sandbox read-only --ask-for-approval on-request` |
 
 - **Claude Code 新版預設用 `auto`**，改檔時不會每次都問你，所以啟動時要自己指定。開始後也能按 `Shift+Tab` 切換，切完先看畫面上顯示哪個模式。
 - **`plan` 會擋下改檔工具**，但它查資料時執行的指令仍可能動到檔案。它拿出計畫問你要不要開始時，選擇繼續規劃。一旦同意就會離開唯讀、開始改檔，這時按 `Shift+Tab` 也算同意。

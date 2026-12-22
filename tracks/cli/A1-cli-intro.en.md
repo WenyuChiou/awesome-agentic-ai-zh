@@ -138,7 +138,7 @@ Access is set when the assistant starts, so go to your practice folder first. Th
 | Read only, no edits | Claude Code | `claude --permission-mode plan` |
 | Read only, no edits | Codex | `codex --sandbox read-only --ask-for-approval never` |
 | Ask before editing files | Claude Code | `claude --permission-mode manual` |
-| Ask before editing files | Codex | `codex --sandbox read-only --ask-for-approval on-request` |
+| Ask before leaving read-only. One yes can cover several edits | Codex | `codex --sandbox read-only --ask-for-approval on-request` |
 
 - **Recent Claude Code versions start in `auto`**, which doesn’t ask before every edit, so choose a mode when you start. You can also press `Shift+Tab` to switch. Check which mode the screen shows before you continue.
 - **`plan` blocks the file-editing tools**, but a command it runs while looking around can still change files. When it shows a plan and asks whether to start, choose to keep planning. Approving ends read-only mode and starts the edits, and pressing `Shift+Tab` at that point also approves.
