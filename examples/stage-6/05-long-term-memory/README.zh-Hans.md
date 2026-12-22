@@ -108,4 +108,4 @@ recalled = memory.recall("Which language should I learn?")
 
 </details>
 
-完成后，回到 [C2](../../../stages/06-memory-rag.zh-Hans.md)做成功检查，再前往 C4。
+完成后，回到 [C2](../../../stages/06-memory-rag.zh-Hans.md)做成功检查，再前往 [C3](../../../stages/04-agent-frameworks.zh-Hans.md)。

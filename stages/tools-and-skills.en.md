@@ -8,7 +8,7 @@ You’d like to make tomato and egg stir-fry tonight. Have the eggs at home expi
 
 Think of the assistant as someone who comes to your home to help cook. They know how to cook. They still need pots, the key to the cupboard and your family recipes, and they need to remember that you don’t eat spicy food. This chapter is about those things.
 
-**You’ll use these ideas on every track.** Try to set aside 40 minutes to read this first. A phone is enough, and there’s no code to write.
+**You’ll use these ideas on every track.**
 
 [Try the first exercise](#tool-or-ask)
 
@@ -18,6 +18,12 @@ Think of the assistant as someone who comes to your home to help cook. They know
 - Explain how a **connector** differs from **MCP** (Model Context Protocol).
 - Ask the assistant to remember one small habit, and to forget it again.
 - Use a step card once, and see what it looks like saved as a **Skill**.
+
+## 🚪 Entry requirements
+
+- You’ve read [Stage 1](01-llm-basics.en.md) and [Stage 2](02-prompt-engineering.en.md).
+- A phone and your usual AI assistant are enough. No code.
+- About 40 minutes. A free plan is enough: $0.
 
 ## 🧩 Nine Core Terms First
 

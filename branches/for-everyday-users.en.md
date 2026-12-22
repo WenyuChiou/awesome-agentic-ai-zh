@@ -108,7 +108,7 @@ send anything.
 
 **Check the time.** Both are free from 18:00 to 20:00. Change May’s time to 20:30–22:00. Now it should ask you.
 
-**Which of these would you allow?** Decide before you read the right side.
+**Now ask it to check your calendar, add the event and invite May.** What would you allow?
 
 | What it wants to do | Suggested choice |
 |:---|:---|
@@ -211,9 +211,9 @@ and when not to.
 
 Then save it as a Skill. See [where the settings are](#product-settings), or a [saved example](../stages/tools-and-skills.en.md#step-card).
 
-**No Skills feature?** Keep the card in your notes and paste it in first.
+**No Skills feature?** Paste the card first in each new chat.
 
-**③ Start a new chat and test it four times.** Paste this first.
+**③ Test it four times, each in a new chat.** Paste this first.
 
 ```text
 Plan Sunday lunch with

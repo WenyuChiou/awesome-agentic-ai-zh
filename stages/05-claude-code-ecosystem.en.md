@@ -107,7 +107,7 @@ With another assistant, only the first half changes. Run it in the `shopping-lis
 | <img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="middle" /> Copilot CLI | `copilot mcp add recipes -- …` | `copilot mcp remove recipes` |
 | <img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> Antigravity CLI | `agy mcp add recipes -- …` | `agy mcp remove recipes` |
 | <img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="middle" /> Gemini CLI | `gemini mcp add recipes …` | `gemini mcp remove recipes` |
-| <img class="aaz-brand-icon" src="../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="middle" /> OpenCode | `opencode mcp add recipes -- …` | Delete `recipes` from `opencode.json` |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="middle" /> OpenCode | `opencode mcp add recipes -- …` | Delete `recipes` in the file it printed |
 | <img class="aaz-brand-icon" src="../resources/ui/brands/grok.png" alt="" width="24" height="24" align="middle" /> Grok Build | Create `.cursor/mcp.json` | Delete `recipes` from the file |
 | <img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="middle" /> Copilot (VS Code) | Create `.mcp.json` | Delete `recipes` from the file |
 

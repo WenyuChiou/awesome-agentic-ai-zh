@@ -869,6 +869,7 @@ pages:
     required_details_count: 0
     visible_section_order:
       - learning-goals
+      - entry-requirements
       - core-terms
       - which-one
       - required-reading
@@ -884,6 +885,10 @@ pages:
         zh-TW: {heading: "📌 學習目標", anchor: -學習目標}
         en: {heading: "📌 Learning Goals", anchor: -learning-goals}
         zh-Hans: {heading: "📌 学习目标", anchor: -学习目标}
+      entry-requirements:
+        zh-TW: {heading: "🚪 進入條件", anchor: -進入條件}
+        en: {heading: "🚪 Entry requirements", anchor: -entry-requirements}
+        zh-Hans: {heading: "🚪 进入条件", anchor: -进入条件}
       core-terms:
         zh-TW: {heading: "🧩 先認識九個核心詞", anchor: -先認識九個核心詞}
         en: {heading: "🧩 Nine Core Terms First", anchor: -nine-core-terms-first}

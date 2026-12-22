@@ -568,7 +568,19 @@ Please name a city first
 
 The third line matters most. **With no city, the tool stops the request itself. It does not rely on the model to remember.**
 
-**④ Connect it to a ready-made assistant.** To see a real assistant use it, follow the [setup table in B4](05-claude-code-ecosystem.en.md#connect-recipes) and change the command so it runs `weather_server.py`.
+**④ Connect it to a ready-made assistant.** The assistant starts it from another folder, so it needs full paths. Run this in the same terminal. It prints two lines: where Python is, and where the server is.
+
+```powershell
+python -c "import os, sys; print(sys.executable); print(os.path.abspath('weather_server.py'))"
+```
+
+Fill in the two lines. With Claude Code, it looks like this:
+
+```bash
+claude mcp add weather -- "path from line 1" "path from line 2"
+```
+
+For another assistant, change the first half using the [setup table in B4](05-claude-code-ecosystem.en.md#connect-recipes), and use the name `weather`.
 
 </details>
 

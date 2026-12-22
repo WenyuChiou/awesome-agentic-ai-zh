@@ -18,6 +18,22 @@ BOOK = ROOT / "book"
 CHAPTER_LINK = re.compile(r"\]\(([^)]+\.md)\)")
 HTML_TAG = re.compile(r"<(?:a|img|source)\b[^>]*>", re.IGNORECASE)
 URL_ATTR = re.compile(r"""(?P<name>\s(?:href|src|srcset)=)(?P<quote>["'])(?P<url>.*?)(?P=quote)""")
+ARROW = re.compile(
+    r"""<a rel="(?P<rel>prev|next)[^"]*" href="(?P<url>[^"]*)".*?</a>""", re.DOTALL
+)
+# mdBook lists each chapter once, so its arrows run straight from one track into the
+# next. These follow the lesson order of each track instead, as mkdocs_hooks.on_nav does.
+ARROWS = {
+    ("branches/for-everyday-users.html", "next"): "CAPSTONE.html#track-a-project",
+    ("tracks/cli/A1-cli-intro.html", "prev"): "stages/tools-and-skills.html",
+    ("tracks/cli/A3-cli-production.html", "next"): "CAPSTONE.html#track-a-project",
+    ("stages/03-tool-use-and-hello-agent.html", "prev"): "stages/tools-and-skills.html",
+    ("stages/04-agent-frameworks.html", "next"): "stages/harness-and-loop.html",
+    ("stages/07-multi-agent-production.html", "prev"): "stages/harness-and-loop.html",
+    # Tracks B and C both pass through this page. Its text links to both next lessons.
+    ("stages/harness-and-loop.html", "prev"): None,
+    ("stages/harness-and-loop.html", "next"): None,
+}
 HTML_ID = re.compile(r"""\sid=["']([^"']+)["']""")
 
 
@@ -83,6 +99,19 @@ def resolve_url(
     return urlsplit(target)._replace(query=parts.query, fragment=parts.fragment).geturl()
 
 
+def point_arrows(content: str, *, page: str) -> str:
+    def replace(match: re.Match[str]) -> str:
+        if (page, match["rel"]) not in ARROWS:
+            return match[0]
+        target = ARROWS[page, match["rel"]]
+        if target is None:
+            return ""
+        url = posixpath.relpath(target, posixpath.dirname(page) or ".")
+        return match[0].replace(f'href="{match["url"]}"', f'href="{url}"', 1)
+
+    return ARROW.sub(replace, content)
+
+
 def finish_book(output: Path, repo: Path) -> None:
     pages = {path.relative_to(output).as_posix(): path for path in output.rglob("*.html")}
     documents = {name: path.read_text(encoding="utf-8") for name, path in pages.items()}
@@ -96,6 +125,7 @@ def finish_book(output: Path, repo: Path) -> None:
             )
 
         content = HTML_TAG.sub(lambda tag: URL_ATTR.sub(replace, tag[0]), documents[name])
+        content = point_arrows(content, page=name)
         path.write_text(content, encoding="utf-8")
     print(f"Finished asset and link resolution for {len(pages)} book pages.")
 

@@ -71,6 +71,34 @@ def test_book_links_the_practice_download_to_the_repository(tmp_path: Path, suff
         assert f'href="{book_links._GITHUB_BLOB_ROOT}{relative}"' in rendered
 
 
+def test_book_arrows_follow_each_track() -> None:
+    def arrows(page: str) -> dict[str, str]:
+        up = "../" * page.count("/")
+        content = "".join(
+            f'<a rel="{rel}" href="{up}{where}.html" class="{kind}" title="x">\n<i></i>\n</a>'
+            for kind in ("mobile-nav-chapters", "nav-chapters")
+            for rel, where in (("prev", "before"), ("next prefetch", "after"))
+        )
+        found = book_links.ARROW.findall(book_links.point_arrows(content, page=page + ".html"))
+        assert len(found) in (0, 4) and len(set(found)) in (0, 2), page
+        return dict(found)
+
+    project = "CAPSTONE.html#track-a-project"
+    assert arrows("branches/for-everyday-users") == {"prev": "../before.html", "next": f"../{project}"}
+    assert arrows("tracks/cli/A1-cli-intro")["prev"] == "../../stages/tools-and-skills.html"
+    assert arrows("tracks/cli/A3-cli-production")["next"] == f"../../{project}"
+    assert arrows("stages/03-tool-use-and-hello-agent")["prev"] == "tools-and-skills.html"
+    assert arrows("stages/04-agent-frameworks")["next"] == "harness-and-loop.html"
+    assert arrows("stages/07-multi-agent-production")["prev"] == "harness-and-loop.html"
+    assert arrows("stages/harness-and-loop") == {}
+    assert arrows("stages/06-memory-rag") == {"prev": "../before.html", "next": "../after.html"}
+
+    summary = Path(__file__).with_name("build-mdbook.sh").read_text(encoding="utf-8")
+    chapters = {name.replace(".md", ".html") for name in book_links.CHAPTER_LINK.findall(summary)}
+    targets = {target.split("#")[0] for target in book_links.ARROWS.values() if target}
+    assert {page for page, _ in book_links.ARROWS} | targets <= chapters
+
+
 def test_quick_guide_keeps_locale_and_existing_fragments() -> None:
     html = (
         '<h1 id="guide">Guide</h1><p>Introduction.</p>'

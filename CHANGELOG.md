@@ -24,7 +24,7 @@ Format: `YYYY-MM-DD · category · 1-line summary (commit-sha)`.
 
 - **路線圖與分享圖（三語）** · README 主圖改成三條路線，每一站都有圖示，共用基礎和 B、C 共用畫成圓圈，保留動畫。另外做了寫上時程的社群分享圖。三語深色圖同步更新，角色圖改了一句說明。
 
-- **網站的上一頁、下一頁** · 頁尾和側欄改成照新路線走。C2 之後接 C3，B4 和 C3 之後都接「B、C 共用」。側欄拿掉舊的「檢查講義的步驟」。
+- **網站的上一頁、下一頁** · 頁尾和側欄改成照新路線走。C2 之後接 C3，B4 和 C3 之後都接「B、C 共用」，路線 A 和 B 最後接結業專題。書本版的翻頁也一樣。側欄拿掉舊的「檢查講義的步驟」。
 
 - **各家助手的生態系（三語）** · B4 的查閱段先比較 Claude Code、Codex、Antigravity、Grok Build 和 GitHub Copilot：怎麼一次派多個幫手、各有什麼特別的功能、Plugin 和 Hook 的官方文件在哪裡。操作網頁那章和路線 A 補上 OpenAI Skydive，CLI 指南新增 Antigravity CLI。Cursor 已改名 Grok Build，教材跟著改名。這些功能讀官方文件查核，沒有實測。各頁的助手表格配上產品圖示。Antigravity CLI 的預設模式和 Skydive 的停止方式照官方文件改正。
 

@@ -568,7 +568,19 @@ asyncio.run(main())
 
 第三行最重要。**没说城市，工具自己会挡下来，不靠模型记得。**
 
-**④ 接到现成的助手。** 想看真的助手怎么用它，照 [B4 的设置表](05-claude-code-ecosystem.zh-Hans.md#connect-recipes)，把指令换成执行 `weather_server.py`。
+**④ 接到现成的助手。** 助手会从别的文件夹启动它，所以要给完整路径。在同一个终端执行，会显示两行：Python 在哪里、服务器在哪里。
+
+```powershell
+python -c "import os, sys; print(sys.executable); print(os.path.abspath('weather_server.py'))"
+```
+
+把两行分别填进去。以 Claude Code 为例：
+
+```bash
+claude mcp add weather -- "第一行的路径" "第二行的路径"
+```
+
+用别家助手，照 [B4 的设置表](05-claude-code-ecosystem.zh-Hans.md#connect-recipes)换掉前半段，名称改成 `weather`。
 
 </details>
 

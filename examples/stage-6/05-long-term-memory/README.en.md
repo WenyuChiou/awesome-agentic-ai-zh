@@ -108,4 +108,4 @@ This exercise uses simple rules to catch sentences like "I am", "I like", "I pre
 
 </details>
 
-Once you're done, go back to [C2](../../../stages/06-memory-rag.en.md) for the success check, then move on to C4.
+Once you're done, go back to [C2](../../../stages/06-memory-rag.en.md) for the success check, then move on to [C3](../../../stages/04-agent-frameworks.en.md).

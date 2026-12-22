@@ -634,7 +634,8 @@ def test_core_footers_keep_optional_lessons_in_the_sidebar(prefix: str) -> None:
         "resources/agent-memory", "stages/04-agent-frameworks", "stages/07-multi-agent-production",
         "stages/08-agent-interfaces", "branches/for-researcher", "CAPSTONE",
     ]
-    pages = [SimpleNamespace(url=prefix + path + "/") for path in paths]
+    pages = [SimpleNamespace(url=prefix + path + "/", file=SimpleNamespace(src_uri=path + ".md"))
+             for path in paths]
     for current, following in zip(pages, pages[1:]):
         current.next_page = following
         following.previous_page = current
@@ -645,6 +646,8 @@ def test_core_footers_keep_optional_lessons_in_the_sidebar(prefix: str) -> None:
     assert nav.pages == pages
     assert one.next_page is two and two.previous_page is one
     assert two.next_page is skills and skills.next_page is track_a
+    # Track A ends at the capstone, not at the first lesson of the coding track.
+    assert track_a.next_page.url == project.url + "#track-a-project"
     assert b1.previous_page is skills and c1.previous_page is skills
     assert c1.next_page is c2 and c2.next_page is c3 and c3.previous_page is c2
     assert c4.next_page is web and web.previous_page is c4 and web.next_page is project

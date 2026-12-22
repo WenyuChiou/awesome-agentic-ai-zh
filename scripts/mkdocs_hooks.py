@@ -675,10 +675,11 @@ def on_nav(nav, *, config, files):
             pages[first].previous_page = pages["tools-and-skills"]
     if "08-agent-interfaces" in pages and "CAPSTONE" in pages:
         pages["08-agent-interfaces"].next_page = pages["CAPSTONE"]
-    if "A3-cli-production" in pages and "CAPSTONE" in pages:
-        project = pages["CAPSTONE"]
-        title = _CAPSTONE_TITLES[_locale_for_page(project.file.src_uri, project.url)]
-        pages["A3-cli-production"].next_page = Link(title, project.url + "#track-a-project")
+    for last in ("for-everyday-users", "A3-cli-production"):
+        if last in pages and "CAPSTONE" in pages:
+            project = pages["CAPSTONE"]
+            title = _CAPSTONE_TITLES[_locale_for_page(project.file.src_uri, project.url)]
+            pages[last].next_page = Link(title, project.url + "#track-a-project")
 
     # Tracks B and C both pass through the shared page: B4 to B5, and C3 to C4.
     shared = pages.get("harness-and-loop")

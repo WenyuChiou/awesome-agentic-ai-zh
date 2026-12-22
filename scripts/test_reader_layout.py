@@ -407,7 +407,7 @@ BRAND_ICON_PAGES = {
     "tracks/cli/A2-cli-workflow": 23,
     "stages/05-claude-code-ecosystem": 13,
     "resources/cli-agents-guide": 9,
-    "resources/setup-guide": 15,
+    "resources/setup-guide": 16,
     "branches/for-developer": 14,
     "branches/for-everyday-users": 13,
 }
