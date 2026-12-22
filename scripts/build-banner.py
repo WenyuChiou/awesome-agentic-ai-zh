@@ -71,8 +71,8 @@ PLACES = {
         subtitle=dict(x=118, y=244, size=30, replace=0, clear=(116, 214, 392, 40)),
         shared=dict(x=1274, y=489, clear=(1212, 467, 124, 32), fill="#fefefe")),
 }
-LANES = {"a": 314, "b": 458, "c": 582}
-BOX = 56
+LANES = {"a": 306, "b": 446, "c": 586}
+BOX = 64
 
 
 def geometry(locale):
@@ -80,21 +80,15 @@ def geometry(locale):
     place = PLACES[locale]
     fx, fy = place["fork"]
     hx, hy, hw, hh, _ = place["hub"]
-    half, first, last = BOX // 2, 404, hx - 72
+    half, first, last = BOX // 2, 414, hx - 84
     nodes = {"base": place["base"]}
 
     def station(name, x, lane):
-        nodes[name] = (x - half, LANES[lane] - half, BOX, BOX, 14)
+        nodes[name] = (x - half, LANES[lane] - half, BOX, BOX, 15)
 
-    for index, name in enumerate(ROUTES["a"][:-1]):
-        station(name, round(first + (last - first) * index / 3), "a")
-    columns = [round(first + (last - first) * index / 4) for index in range(5)]
-    for name, x in zip(ROUTES["c"][:-1], columns, strict=True):
-        station(name, x, "c")
-    for name, x in (("b1", columns[0]), ("b2", columns[1]), ("b3", columns[4])):
-        station(name, x, "b")
-    left, right = columns[1] + half + 48, columns[4] - half - 48
-    nodes["s5"] = (left, LANES["b"] - 66, right - left, 132, 20)
+    for lane, stops in ROUTES.items():
+        for index, name in enumerate(stops[:-1]):
+            station(name, round(first + (last - first) * index / (len(stops) - 2)), lane)
     nodes["s8"] = place["hub"]
 
     enter = first - half - 9  # Leave room for the arrowhead.
@@ -117,13 +111,13 @@ def geometry(locale):
 
 def card_boxes(locale):
     x, width = PLACES[locale]["cards"]
-    return {route: (x, 503 + index * 71, width, 62) for index, route in enumerate(ROUTES)}
+    return {route: (x, 500 + index * 75, width, 66) for index, route in enumerate(ROUTES)}
 
 
 # Pin the compressed artwork payloads independently of overlay generation.
 ART_QUALITY = 92
 ART_HASHES = {
-    "zh-TW": "d2b426d7a863bd00c94d2229f2194c473b8a9480e4a6114d3617bc729d27607b",
+    "zh-TW": "f10e1123f2ad8911fe056da0892751dd6a0918c63e04dc40ad66077a24f6b1c2",
     "en": "",
     "zh-Hans": "",
 }
@@ -181,7 +175,7 @@ def icon_boxes(locale):
     nodes, _ = geometry(locale)
     for name in ROUTES["a"][:-1]:
         x, y, w, h, _ = nodes[name]
-        boxes[f"stop-{name}"] = (x + w//2 - 20, y + h//2 - 20, 40, 40)
+        boxes[f"stop-{name}"] = (x + w//2 - 22, y + h//2 - 22, 44, 44)
     return [boxes[name] for name in ICON_MOTION]
 
 
@@ -326,8 +320,8 @@ def import_original(locale):
         "cards": {"boxes": card_boxes(locale), "wrench": place["wrench"]},
         # The two-route lines, stations, captions and cards that are being replaced.
         "clear": [(*box, place["paper"]) for box in (
-            (fx, 284, hx - fx, 134), (fx + 25, 410, hx - fx - 25, 316),
-            (cx - 5, 498, cw + 8, 226), place["subtitle"]["clear"])]
+            (fx, 270, hx - fx, 148), (fx + 25, 410, hx - fx - 25, 316),
+            (cx - 5, 496, cw + 8, 228), place["subtitle"]["clear"])]
             + [(*place["shared"]["clear"], place["shared"]["fill"])],
         "subtitle": place["subtitle"],
         "hubLabel": place["shared"],

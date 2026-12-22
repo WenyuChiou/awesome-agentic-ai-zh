@@ -23,7 +23,7 @@ const symbols = {
   a4: "M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 8v4.5l3 2",
 };
 const cardSymbols = { a: "M8 3h8v18H8zM11 18h2", b: "M5 7l4 4-4 4M12 16h7" };
-const numbers = { b1: "B1", b2: "B2", b3: "B3", s3: "3", s4: "4", s6: "6", s7: "7", s75: "7.5" };
+const numbers = { b1: "B1", b2: "B2", s5: "5", b3: "B3", s3: "3", s4: "4", s6: "6", s7: "7", s75: "7.5" };
 
 const roles = {
   "zh-TW": [
@@ -79,22 +79,15 @@ function bannerText(lang, { art, nodes, paths, cards, clear, subtitle, hubLabel 
   for (const [id, route, d] of paths)
     out.push(`<path data-edge="${id}" d="${d}" fill="none" stroke="${colors[route].line}" stroke-width="3.6" marker-end="url(#tip-${route})"/>`);
 
-  for (const [id, label] of Object.entries(b.stops)) {
+  for (const [id, label] of Object.entries({ ...b.stops, s5: b.s5[0] })) {
     const [x, y, w, h, r] = nodes[id];
     const { line, label: ink } = colors[routeOf(id)];
     const cx = x + w / 2;
     out.push(`<rect data-box="${id}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="#fff" stroke="${line}" stroke-width="2.6"/>`);
-    if (symbols[id]) symbol(symbols[id], cx, y + h / 2, 1.5, NAVY, 1.9);
-    else text(cx, y + h / 2 + 10, numbers[id], numbers[id].length > 2 ? 21 : 28, NAVY);
-    text(cx, y + h + 27, label, en ? 18 : 21, ink, 700);
+    if (symbols[id]) symbol(symbols[id], cx, y + h / 2, 1.65, NAVY, 1.8);
+    else text(cx, y + h / 2 + 11, numbers[id], numbers[id].length > 2 ? 25 : 31, NAVY);
+    text(cx, y + h + 30, label, en ? 20 : 23, ink, 700);
   }
-
-  const [x, y, w, h, r] = nodes.s5;
-  const mid = x + w / 2;
-  out.push(`<rect data-box="s5" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${colors.b.paper}" stroke="${colors.b.line}" stroke-width="3"/>`);
-  text(mid, y + 42, `Stage 5${en ? " · " : "　"}${b.s5[0]}`, en ? 23 : 25, colors.b.label);
-  out.push(`<path d="M${x + 24} ${y + 62}H${x + w - 24}" stroke="${colors.b.line}" stroke-opacity=".5" stroke-width="1.6"/>`);
-  text(mid, y + 101, b.s5[1], en ? 19 : 21, "#081c3a");
 
   for (const [id, [cx0, cy0, cw, ch]] of Object.entries(cards.boxes)) {
     const { line, title, paper } = colors[id];
@@ -109,8 +102,8 @@ function bannerText(lang, { art, nodes, paths, cards, clear, subtitle, hubLabel 
       out.push(`<circle cx="${cx}" cy="${cy}" r="23" fill="${line}"/>`);
       symbol(cardSymbols[id], cx, cy, 1.12, "#fff", 2.1);
     }
-    text(cx0 + 68, cy0 + 27, b.cards[id][0], en ? 17.5 : 18.5, title, 700, "start");
-    text(cx0 + 68, cy0 + 50, b.cards[id][1], en ? 16 : 17, "#081c3a", 700, "start");
+    text(cx0 + 68, cy0 + 29, b.cards[id][0], en ? 18 : 19.5, title, 700, "start");
+    text(cx0 + 68, cy0 + 53, b.cards[id][1], en ? 16.5 : 17, "#081c3a", 700, "start");
   }
 
   text(hubLabel.x, hubLabel.y, b.shared, en ? 19 : 21, "#4216a8");

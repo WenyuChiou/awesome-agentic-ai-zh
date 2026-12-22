@@ -137,7 +137,7 @@ cd awesome-agentic-ai-zh
 **什麼時候能開始做[結業專題（Capstone）](CAPSTONE.md)？**　[記錄學習進度](PROGRESS.md)
 - **Track A** 核對過一則提醒草稿，就能[整理報價和週報](CAPSTONE.md#track-a-project)。
 - **Track B** 完成 Stage 0–2、B1、B2、Stage 5 核心和 B3，就能做同一個專題。想讓助手操作網頁，建議接著學 Stage 8（選修）。
-- **Track C** 通過 Stage 0–4、6、7 的自我檢查，就能[做一個比價工具](CAPSTONE.md#track-b-project)。想請另一個助手分工查資料，再看 [Stage 5.5](stages/05-claude-code-ecosystem.md#track-b-start)（選修）。Stage 7.5 和 8 也是選修。
+- **Track C** 通過 Stage 0–4、6、7 的自我檢查，就能[做一個比價工具](CAPSTONE.md#track-b-project)。想接別人寫好的工具，看 [Stage 5.2 的 MCP](stages/05-claude-code-ecosystem.md#52--mcpmodel-context-protocol-基礎)。想請另一個助手分工查資料，看 [Stage 5.5](stages/05-claude-code-ecosystem.md#track-b-start)（選修）。Stage 7.5 和 8 也是選修。
 
 <details markdown="1">
 <summary><img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" alt=""> 用「查天氣」看懂各章的名詞</summary>
