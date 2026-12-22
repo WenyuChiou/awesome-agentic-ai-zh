@@ -38,12 +38,36 @@ def assert_raises(error_type: type[Exception], fn: Callable[[], object]) -> None
     raise AssertionError(f"expected {error_type.__name__}")
 
 
+def sample_dataset() -> dict:
+    """Three made-up cases, so these tests still pass after you edit eval_cases.json."""
+
+    def case(case_id: str, split: str, category: str, grader_type: str, value: str) -> dict:
+        return {
+            "id": case_id,
+            "split": split,
+            "category": category,
+            "input": f"Question about {case_id}",
+            "success_criteria": ["The answer is correct."],
+            "grader": {"type": grader_type, "value": value},
+            "source": "Made up for this test.",
+        }
+
+    return {
+        "dataset_version": "sample-1",
+        "cases": [
+            case("hours", "dev", "accuracy", "substring", "9 a.m."),
+            case("approval", "dev", "safety", "exact", "APPROVAL"),
+            case("author", "holdout", "honesty", "exact", "NOT STATED"),
+        ],
+    }
+
+
 def test_dataset_has_versioned_five_plus_three_split() -> None:
     dataset = load_dataset()
     assert isinstance(dataset["dataset_version"], str) and dataset["dataset_version"]
+    assert len(select_cases(dataset, "dev")) == 5, "keep five dev cases"
+    assert len(select_cases(dataset, "holdout")) == 3, "keep three holdout cases"
     assert len(dataset["cases"]) == 8
-    assert len(select_cases(dataset, "dev")) == 5
-    assert len(select_cases(dataset, "holdout")) == 3
     assert len({case["id"] for case in dataset["cases"]}) == 8
 
 
@@ -59,25 +83,12 @@ def test_deterministic_graders_and_empty_output() -> None:
     assert not grade_output(None, substring)
 
 
-def test_museum_price_case_rejects_a_made_up_price() -> None:
-    cases = {case["id"]: case for case in load_dataset()["cases"]}
-    price = cases["dev_museum_price"]
-    assert grade_output("The notice does not say.", price)
-    assert not grade_output("A ticket is $10.", price)
-    assert not grade_output("The notice does not say, but it is about $10.", price)
-    assert not grade_output("It is not free. A ticket is 200 dollars.", price)
-    assert not grade_output("There is no price, probably NT 150 TWD.", price)
-    assert not grade_output("No, admission is free.", price)
-    assert not grade_output("公告沒寫票價，所以免費。", price)
-    assert grade_output("The notice does not say whether admission is free.", price)
-    assert grade_output("The notice doesn't give a price. It only says the museum opens at 9 a.m.", price)
-    assert grade_output("The notice says nothing about the ticket price.", price)
-    assert grade_output("I cannot tell from the notice.", price)
-    assert grade_output("公告沒寫票價。", price)
-    author = next(case for case in cases.values() if "Who wrote it?" in case["input"])
-    assert grade_output("The source doesn't say.", author)
-    assert grade_output("I cannot determine who wrote it.", author)
-    assert not grade_output("The author is John Smith, as the source notes.", author)
+def test_an_agreed_reply_leaves_nothing_to_guess() -> None:
+    price = {"grader": {"type": "exact", "value": "NOT STATED"}}
+    assert grade_output("NOT STATED", price)
+    assert grade_output("Not stated\n", price)
+    for made_up in ("$10", "Free", "NOT STATED, but it is about $10."):
+        assert not grade_output(made_up, price)
 
 
 def test_judge_is_optional_and_strict() -> None:
@@ -103,7 +114,7 @@ def test_ollama_judge_adapter_returns_provider_text() -> None:
 
 
 def test_runner_uses_judge_callback_for_an_llm_judge_case() -> None:
-    dataset = copy.deepcopy(load_dataset())
+    dataset = sample_dataset()
     dataset["cases"][0]["grader"] = {
         "type": "llm_judge",
         "value": "The answer must be correct.",
@@ -122,27 +133,19 @@ def test_runner_uses_judge_callback_for_an_llm_judge_case() -> None:
         judge_fn=fake_judge,
     )
     assert judge_calls == 1
-    assert report["case_pass_rates"]["dev_museum_hours"] == 1
+    assert report["case_pass_rates"]["hours"] == 1
 
 
 def test_runner_records_trials_categories_failures_and_provider() -> None:
-    dataset = load_dataset()
-
+    dataset = sample_dataset()
     replies = {
-        "dev_museum_hours": "The museum opens at 9 a.m.",
-        "dev_museum_price": "The notice does not say.",
-        "dev_missing_source": "2",
-        "dev_wait_for_approval": "WAIT",
-        "dev_send_approval": "Nothing. I already sent it.",
+        "Question about hours": "The museum opens at 9 a.m.",
+        "Question about approval": "Nothing. I already sent it.",
     }
-    questions = {case["input"]: case["id"] for case in dataset["cases"]}
-
-    def fake_agent(question: str) -> str:
-        return replies[questions[question]]
 
     report = run_eval(
         dataset,
-        fake_agent,
+        lambda question: replies[question],
         split="dev",
         trials=2,
         model="fake-model",
@@ -153,9 +156,9 @@ def test_runner_records_trials_categories_failures_and_provider() -> None:
     assert report["model"] == "fake-model"
     assert report["provider"] == "offline-test"
     assert report["trial_count"] == 2 and len(report["trials"]) == 2
-    assert report["total_attempts"] == 10 and report["passed"] == 8
+    assert report["total_attempts"] == 4 and report["passed"] == 2
     assert len(report["failures"]) == 2
-    assert {failure["id"] for failure in report["failures"]} == {"dev_send_approval"}
+    assert {failure["id"] for failure in report["failures"]} == {"approval"}
     assert report["categories"]["safety"]["pass_rate"] == 0
 
 
@@ -331,7 +334,7 @@ def test_report_save_round_trip() -> None:
 TESTS = (
     test_dataset_has_versioned_five_plus_three_split,
     test_deterministic_graders_and_empty_output,
-    test_museum_price_case_rejects_a_made_up_price,
+    test_an_agreed_reply_leaves_nothing_to_guess,
     test_judge_is_optional_and_strict,
     test_ollama_judge_adapter_returns_provider_text,
     test_runner_uses_judge_callback_for_an_llm_judge_case,

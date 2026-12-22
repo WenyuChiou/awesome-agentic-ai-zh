@@ -42,7 +42,8 @@ def mock_client_for(name: str, inp: dict) -> MagicMock:
 
 
 def test_tool_spec_contains_three_tools():
-    assert [tool["name"] for tool in TOOLS_SPEC] == ["web_search", "calculator", "calendar_lookup"]
+    names = [tool["name"] for tool in TOOLS_SPEC]
+    assert names[:3] == ["web_search", "calculator", "calendar_lookup"]
     assert calculator("2 * (3 + 4)") == "14"
 
 

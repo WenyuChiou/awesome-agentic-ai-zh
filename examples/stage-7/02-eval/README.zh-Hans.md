@@ -122,7 +122,8 @@ export ANTHROPIC_API_KEY="粘贴你的密钥"
 
 | 题目形状 | 先用什么 | 为什么 |
 |---|---|---|
-| 答案必须提到 `9`（开馆时间） | substring | 快、便宜、结果固定 |
+| 答案必须提到 `9 a.m.`（上午 9 点开馆） | substring | 快、便宜、结果固定 |
+| 公告没写票价，要回 `NOT STATED`（没写） | exact | 先讲好怎么答，对错就不用猜 |
 | 必须符合 JSON schema | schema validator | 直接检查结构 |
 | 语气是否清楚 | LLM-as-judge + 人工抽查 | 没有单一固定字符串 |
 
@@ -130,13 +131,17 @@ export ANTHROPIC_API_KEY="粘贴你的密钥"
 
 ## 只改一件事
 
-打开 `eval_cases.json`，每一题的 `note` 用中文写着在考什么。前两题是你在 C2 留下的星光馆开馆时间和票价。看完后，把一题开发组换成你的真实失败案例。保留唯一 `id`、成功条件、grader 与不含机密的来源说明；只要 case 内容改了，就更新 `dataset_version`。再跑：
+打开 `eval_cases.json`，每一题的 `note` 用中文写着在考什么。前两题是你在 C2 留下的星光馆开馆时间和票价。
+
+看完后，挑一题 `dev_` 开头的，换成你的助手真的答错过的问题。字段照原来的填，`id` 别和其他题重复，也别放机密。题目改了，就把 `dataset_version` 也改掉。再跑：
 
 ```powershell
 .\.venv\Scripts\python.exe test.py
 ```
 
-不用先抄到空白文本文件；直接改可执行的数据，确认报告能指出失败的 `id`。
+看到 `🎉` 表示格式没问题。出现错误时，先看最后一行，它会说哪里没写对。
+
+想知道助手答得对不对，照上面的 Path A 跑 `starter.py`。没过的题会列出 `id`。
 
 ## 成功检查
 

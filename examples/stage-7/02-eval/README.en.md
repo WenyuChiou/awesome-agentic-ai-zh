@@ -122,7 +122,8 @@ Decide what you want to check before choosing a rule. **LLM-as-judge** can asses
 
 | Shape of the task | Start with | Why |
 |---|---|---|
-| The answer must mention `9` (the opening time) | substring | fast, inexpensive, and repeatable |
+| The answer must mention `9 a.m.` (the opening time) | substring | fast, inexpensive, and repeatable |
+| The notice gives no ticket price, so the reply must be `NOT STATED` | exact | an agreed reply leaves nothing to guess |
 | The answer must match a JSON schema | schema validator | checks the structure directly |
 | The tone should be clear | LLM-as-judge + human sampling | no single required substring |
 
@@ -130,13 +131,17 @@ This exercise accepts a Judge reply only when the whole response is `PASS` or `F
 
 ## Change one thing
 
-Open `eval_cases.json`. The first two cases are the Starlight Museum questions you kept from C2: the opening time and the ticket price. (`note` says the same thing in Chinese.) Then replace one development case with a real failure from your work. Keep its unique `id`, success criteria, grader, and a non-sensitive source note. Whenever any case content changes, update `dataset_version`. Then run:
+Open `eval_cases.json`. The first two cases are the Starlight Museum questions you kept from C2: the opening time and the ticket price. (`note` says the same thing in Chinese.)
+
+Then pick a case whose `id` starts with `dev_` and replace it with a question your own assistant really got wrong. Fill in the same fields, give it an `id` no other case has, and leave out anything private. Whenever you change a case, change `dataset_version` too. Then run:
 
 ```powershell
 .\.venv\Scripts\python.exe test.py
 ```
 
-Do not copy it into a blank text file first. Edit the runnable data directly and confirm that the report names the failing `id`.
+`🎉` means the format is right. If you get an error, read the last line first. It says what to fix.
+
+To see whether the assistant answers correctly, run `starter.py` as in Path A above. It lists the `id` of each case that failed.
 
 ## Success check
 
