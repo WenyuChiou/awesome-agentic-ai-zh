@@ -176,8 +176,9 @@ cd awesome-agentic-ai-zh
 <details markdown="1">
 <summary><img class="course-symbol" src="resources/ui/course/workflow.webp" width="28" height="28" alt=""> 查看時間估算（安排參考，不是截止日期）</summary>
 
-- **共用基礎** 約 1 週。
-- **Track A** 約 1 週。
+下面的時間都包含共用基礎（約 1 週）。
+
+- **Track A** 約 2 週。
 - **Track B** 約 8–10 週。
 - **Track C** 主線約 16–22 週。每週學 5–8 小時，通常要 5–7 個月。
 - 先學共用的 Stage 0–3，再走一條路線。A 有四站。B 有五站、C 有四站，中間一起學邊界、Harness 和 Loop。操作網頁和進階設計是選修。
