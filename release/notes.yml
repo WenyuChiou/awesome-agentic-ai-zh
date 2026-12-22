@@ -1,51 +1,61 @@
 schema_version: 1
-release_version: v2026.12.11
+release_version: v2026.12.22
 changes:
-- id: gpt-63-astra-reference
-  category: model-reference
-  zh-TW: Stage 1 加入 GPT-6.3 Astra 與 API 型號 gpt-6.3-astra。Standard 短上下文每百萬 token 的輸入、快取讀取、輸出費用是 US$8、US$0.40、US$40。長上下文、期間不同的快取寫入、Fast 和 Batch 分開說明。Stage 7 更新 Responses Multi-agent 的 Beta 支援名單。
-  zh-Hans: Stage 1 加入 GPT-6.3 Astra 与 API 型号 gpt-6.3-astra。Standard 短上下文每百万 token 的输入、缓存读取、输出费用是 US$8、US$0.40、US$40。长上下文、不同时长的缓存写入、Fast 和 Batch 分开说明。Stage 7 更新 Responses Multi-agent 的 Beta 支持名单。
-  en: Stage 1 adds GPT-6.3 Astra and its API model ID, gpt-6.3-astra. Standard short-context pricing per million tokens is US$8 input, US$0.40 cached input, and US$40 output. The table separates long-context rates, cache-write durations, Fast, and Batch. Stage 7 updates the Responses Multi-agent beta model list.
+- id: choose-a-learning-path
+  category: website
+  zh-TW: 打開文件站，先選 A 用現成的助手，或選 B 自己做助手。兩個入口下方就是課程地圖。章號和標題分開顯示，深色和淺色模式的目錄與表格也更容易讀。
+  zh-Hans: 打开文档站，先选 A 用现成的助手，或选 B 自己做助手。两个入口下方就是课程地图。章节编号和标题分开显示，深色和浅色模式下的目录与表格也更容易读。
+  en: Choose A to use an existing assistant or B to build your own. The course map sits just below those choices on the docs site. Chapter numbers and titles now appear on separate lines, with clearer tables and navigation in both themes.
   links:
-  - https://developers.openai.com/api/docs/models/gpt-6.3-astra
-  - https://developers.openai.com/api/docs/pricing
-  - https://developers.openai.com/api/docs/guides/responses-multi-agent
-- id: agent-availability-and-models
-  category: model-reference
-  zh-TW: 更新 Meta Muse 在台灣上線、Claude Duet 的開放方案、Grok Bot 1.0，以及 Gemini 企業版 Agent 的分批開放。模型詳表補上 Muse Ember 1.1、MiniMax M4 與 M3.1 Flash、GLM-5.4 API 和 Qwen4-35B-A3B。
-  zh-Hans: 更新 Meta Muse 在台湾上线、Claude Duet 的开放套餐、Grok Bot 1.0，以及 Gemini 企业版 Agent 的分批开放。模型详细表格补上 Muse Ember 1.1、MiniMax M4 和 M3.1 Flash、GLM-5.4 API 与 Qwen4-35B-A3B。
-  en: The guide covers Meta Muse in Taiwan, updated Claude Duet plans, Grok Bot 1.0, and the phased rollout of the Gemini agent for business. The model reference adds Muse Ember 1.1, MiniMax M4 and M3.1 Flash, the GLM-5.4 API, and Qwen4-35B-A3B.
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/442
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/501
+- id: shared-foundations
+  category: basics
+  zh-TW: Stage 0–2 用一趟東京旅行介紹 AI 代理人、語言模型和提示詞。先試著改雨天行程，再把「不要太趕」說清楚。GitHub 和 Python 入門改為選讀。
+  zh-Hans: Stage 0–2 用一趟东京旅行介绍 AI 智能体、语言模型和提示词。先试着调整雨天行程，再把“不要太赶”说清楚。GitHub 和 Python 入门改为选读。
+  en: Stage 0–2 use a trip to Tokyo to introduce AI agents, language models and prompts. Adapt the itinerary for rain, then spell out what “not too rushed” means. The introductions to GitHub and Python are optional.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/431
-- id: optional-agent-projects
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/489
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/492
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/493
+- id: practice-with-an-assistant
+  category: track-a
+  zh-TW: 用聊天 App 就能開始。先看助手有沒有把海報交稿日和活動日弄混，再用同一條規則核對兩則通知。A1–A3 也示範怎麼用檔案副本練習，讓同學接手檢查講義。
+  zh-Hans: 用聊天 App 就能开始。先看助手有没有把海报交稿日和活动日弄混，再用同一条规则核对两条通知。A1–A3 也演示怎么用文件副本练习，让同学接手检查讲义。
+  en: Start in a chat app. Check whether the assistant mixed up the poster deadline and the event date, then apply the same rule to two notices. A1–A3 also show how to practice on file copies and ask a classmate to take over checking the handout.
+  links:
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/494
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/495
+- id: build-and-test-an-agent
+  category: track-b
+  zh-TW: Stage 3–8 從模擬查詢台北氣溫開始，接著練習查開館時間、比較答案、請人核准，再操作網頁。Stage 7 的新圖說明何時要停下來等人確認，以及怎麼評測結果。
+  zh-Hans: Stage 3–8 从模拟查询台北气温开始，接着练习查开放时间、比较答案、请人批准，再操作网页。Stage 7 的新图说明何时要停下来等人确认，以及怎么评测结果。
+  en: Stage 3–8 start with a simulated Taipei weather lookup. Practice finding opening hours, comparing answers, asking for approval and interacting with a web page. New Stage 7 diagrams show when to pause for human input and how to evaluate results.
+  links:
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/496
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/499
+- id: quotation-capstone
+  category: capstone
+  zh-TW: 兩條路線共用報價專題。A 用助手核對兩批共 18 封練習信，更新同一份 Excel，寫三行週報。B 在本機改比價工具，用 5 題比較改動前後的結果，最後再用 3 題新案例驗收。
+  zh-Hans: 两条路线共用报价专题。A 用助手核对两批共 18 封练习邮件，更新同一份 Excel，写三行周报。B 在本地修改比价工具，用 5 题比较改动前后的结果，最后再用 3 题新案例验收。
+  en: Both tracks use the same capstone. In A, review 18 practice emails in two batches with an assistant, update one Excel workbook and write a three-line weekly report. In B, modify a local price comparison tool, compare results on 5 cases and check the final version on 3 unseen cases.
+  links:
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/487
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/497
+- id: role-practice-and-courses
   category: resources
-  zh-TW: A2 加入 Elephant–Goldfish，示範用另一個 Agent 檢查設計草稿。日常使用者路線加入 QwenPaw，讓讀者比較雲端與自架 Agent 的資料流向。
-  zh-Hans: A2 加入 Elephant–Goldfish，示范用另一个 Agent 检查设计草稿。日常用户路线加入 QwenPaw，让读者比较云端与自行部署的 Agent 的数据流向。
-  en: A2 adds Elephant–Goldfish as an example of a second Agent reviewing a design draft. The everyday-user path adds QwenPaw so readers can compare where data goes with hosted and self-hosted Agents.
+  zh-TW: 五條角色路線都有工作情境。研究人員可以從一句文獻回顧開始，回到論文核對證據。課程表列出先備知識和證書的限制，各章也補上可對照練習的開源專案與免費教材，包括 Hugging Face 的課程。
+  zh-Hans: 五条角色路线都有工作场景。研究人员可以从一句文献综述开始，回到论文核对证据。课程表列出预备知识和证书的限制，各章也补充了可对照练习的开源项目与免费教材，包括 Hugging Face 的课程。
+  en: The five role paths use tasks you might face at work or at home. Researchers can check a sentence in a literature review against the papers it cites. Course listings explain prerequisites and what certificates cover. Chapters pair exercises with open-source projects and free lessons, including courses from Hugging Face.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/431
-- id: reading-order-and-practice
-  category: curriculum
-  zh-TW: Stage 1 先用同一個例子講語言模型，再帶到 Agent。入門章節和 A1–A3 說清楚練習順序。Stage 3–8 補清工具互動、記憶、評測、部署與瀏覽器練習的步驟。
-  zh-Hans: Stage 1 先用同一个例子讲语言模型，再带到 Agent。入门章节和 A1–A3 说清楚练习顺序。Stage 3–8 补清工具互动、记忆、评测、部署与浏览器练习的步骤。
-  en: Stage 1 uses one example to teach language models before Agents. The beginner chapters and A1–A3 clarify practice order. Stages 3–8 clarify tool interactions, memory, evaluation, deployment, and browser practice.
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/443
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/497
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/498
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/499
+- id: claude-56-reference
+  category: models
+  zh-TW: Stage 1 更新 Claude Opus 5.6 和 Sonnet 5.6 的 API 型號、費用試算與官方連結，補上 Opus 的資料保留條件。設定指南改用 Sonnet 5.6，七步教學保留 Sonnet 5 範例並說明如何升級。
+  zh-Hans: Stage 1 更新 Claude Opus 5.6 和 Sonnet 5.6 的 API 型号、费用估算和官方链接，补充了 Opus 的数据保留条件。设置指南改用 Sonnet 5.6，七步教程保留 Sonnet 5 示例并说明如何升级。
+  en: Stage 1 updates the API model IDs, cost examples and official links for Claude Opus 5.6 and Sonnet 5.6, including data retention conditions for Opus. The setup guide uses Sonnet 5.6. The seven-step walkthrough keeps the Sonnet 5 example and explains how to upgrade.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/420
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/421
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/422
-- id: current-source-links
-  category: resources
-  zh-TW: 把 BrowseSafe 和 Stage 8 的法院文件換成可直接閱讀的官方來源。環境設定指南更新 Mistral Vibe 的入口。
-  zh-Hans: 把 BrowseSafe 和 Stage 8 的法院文件换成可直接阅读的官方来源。环境配置指南更新 Mistral Vibe 的入口。
-  en: BrowseSafe and the Stage 8 court document now link directly to official sources. The setup guide uses the current Mistral Vibe entry point.
-  links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/418
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/423
-- id: tool-scope-and-subagent-checks
-  category: curriculum
-  zh-TW: Heym 練習示範如何限制 MCP 伺服器可用的工具。Stage 5.5 補清 Claude Code 子 Agent 停止時如何識別部分結果。
-  zh-Hans: Heym 练习示范如何限制 MCP 服务器可用的工具。Stage 5.5 补清 Claude Code 子 Agent 停止时如何识别部分结果。
-  en: The Heym walkthrough shows how to limit available MCP tools. Stage 5.5 clarifies how to recognize partial results when a Claude Code subagent stops.
-  links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/372
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/393
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/502

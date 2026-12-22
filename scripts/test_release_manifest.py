@@ -75,28 +75,23 @@ def test_current_model_reference_keeps_public_api_ids(locale: str) -> None:
 @pytest.mark.parametrize("locale", rm.LOCALES)
 def test_current_notes_cover_the_release_window(locale: str) -> None:
     notes = rm.validate_notes_manifest()
-    assert notes["release_version"] == "v2026.12.11"
+    assert notes["release_version"] == "v2026.12.22"
     expected_changes = [
-        ("gpt-63-astra-reference", (), ("GPT-6.3 Astra", "gpt-6.3-astra", "US$8", "US$0.40", "US$40", "Multi-agent")),
-        ("agent-availability-and-models", (431,), ("Meta Muse", "Claude Duet", "Grok Bot 1.0", "GLM-5.4")),
-        ("optional-agent-projects", (431,), ("Elephant–Goldfish", "QwenPaw")),
-        ("reading-order-and-practice", (420, 421, 422), ("Stage 1", "A1–A3")),
-        ("current-source-links", (418, 423), ("BrowseSafe", "Mistral Vibe")),
-        ("tool-scope-and-subagent-checks", (372, 393), ("Heym", "Stage 5.5")),
+        ("choose-a-learning-path", (442, 501), ("A", "B")),
+        ("shared-foundations", (489, 492, 493), ("Stage 0–2", "GitHub", "Python")),
+        ("practice-with-an-assistant", (494, 495), ("A1–A3",)),
+        ("build-and-test-an-agent", (496, 499), ("Stage 3–8", "Stage 7")),
+        ("quotation-capstone", (487, 497), ("18", "Excel", "5", "3")),
+        ("role-practice-and-courses", (443, 497, 498, 499), ("Hugging Face",)),
+        ("claude-56-reference", (502,), ("Opus 5.6", "Sonnet 5.6", "API")),
     ]
     assert [change["id"] for change in notes["changes"]] == [row[0] for row in expected_changes]
     for change, (_, prs, terms) in zip(notes["changes"], expected_changes, strict=True):
         for term in terms:
             assert term in change[locale], (locale, change["id"], term)
-        if prs:
-            assert change["links"] == [
-                f"https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/{pr}" for pr in prs
-            ]
-    assert notes["changes"][0]["links"] == [
-        "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
-        "https://developers.openai.com/api/docs/pricing",
-        "https://developers.openai.com/api/docs/guides/responses-multi-agent",
-    ]
+        assert change["links"] == [
+            f"https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/{pr}" for pr in prs
+        ]
 
 
 def test_validate_version_uses_utc_date(monkeypatch: pytest.MonkeyPatch) -> None:
