@@ -90,7 +90,7 @@
 
 做完 [C1](03-tool-use-and-hello-agent.md)、[C2](06-memory-rag.md)、[C3](04-agent-frameworks.md) 和 [B、C 共用](harness-and-loop.md)。
 
-先做四個核心練習。Docker 選做。
+先做四個核心練習。
 
 ## 📚 必修閱讀
 
