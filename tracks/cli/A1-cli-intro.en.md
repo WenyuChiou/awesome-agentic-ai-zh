@@ -129,7 +129,7 @@ Don’t edit the file.
 
 <a id="permission-modes"></a>
 <details markdown="1">
-<summary>In a terminal, how do I set read-only access or make it ask before each edit?</summary>
+<summary>In a terminal, how do I set read-only access or make it ask before editing files?</summary>
 
 Access is set when the assistant starts, so go to your practice folder first. Then start with one of these lines.
 
@@ -137,12 +137,13 @@ Access is set when the assistant starts, so go to your practice folder first. Th
 |:---|:---|:---|
 | Read only, no edits | Claude Code | `claude --permission-mode plan` |
 | Read only, no edits | Codex | `codex --sandbox read-only --ask-for-approval never` |
-| Ask before each edit | Claude Code | `claude --permission-mode manual` |
-| Ask before each edit | Codex | `codex --sandbox read-only --ask-for-approval on-request` |
+| Ask before editing files | Claude Code | `claude --permission-mode manual` |
+| Ask before editing files | Codex | `codex --sandbox read-only --ask-for-approval on-request` |
 
 - **Recent Claude Code versions start in `auto`**, which doesn’t ask before every edit, so choose a mode when you start. You can also press `Shift+Tab` to switch. Check which mode the screen shows before you continue.
 - **`plan` blocks the file-editing tools**, but a command it runs while looking around can still change files. Keep using a copy. When it shows a plan and asks whether to start, choose to keep planning. Approving ends read-only mode and starts the edits, and pressing `Shift+Tab` at that point also approves.
 - **Codex `read-only` only blocks writing.** It can still read files outside your practice folder. If your computer holds anything it shouldn’t see, use chat instead.
+- **One approval can cover several changes.** Before you approve, read which files and lines it wants to change.
 
 For another assistant, check its official permission guide first. Commands checked on 2026-12-22: [Claude Code permission modes](https://code.claude.com/docs/en/permission-modes) and `codex --help` in Codex 0.179.0.
 

@@ -42,10 +42,12 @@ def test_stage7_blocks_open_each_exercise_in_turn_without_git(suffix: str, tmp_p
     for folder in folders:
         assert (ROOT / folder).is_dir()
         (tmp_path / folder).mkdir(parents=True)
+        (tmp_path / folder / "here.txt").write_text(f"{folder}\n", encoding="utf-8", newline="\n")
     # Keep the two navigation lines of every block, and run them in one shell.
-    script = "\n".join("\n".join([*block.splitlines()[:2], "pwd -P"]) for block in blocks)
+    script = "\n".join("\n".join([*block.splitlines()[:2], "cat here.txt"]) for block in blocks)
     run = subprocess.run([BASH, "-c", script], cwd=tmp_path, capture_output=True, text=True, check=True)
-    assert run.stdout.splitlines() == [str(tmp_path.resolve() / folder) for folder in folders]
+    # A marker file, because Git Bash and Python spell the same Windows path differently.
+    assert run.stdout.splitlines() == folders
     assert run.stderr == ""
 
 
@@ -73,7 +75,7 @@ def test_shared_environment_examples_use_the_same_sdk_majors() -> None:
 
 PERMISSION_GOALS = {
     "": ("只讀，不改檔", "改檔前先問你"),
-    ".en": ("Read only, no edits", "Ask before each edit"),
+    ".en": ("Read only, no edits", "Ask before editing files"),
     ".zh-Hans": ("只读，不改文件", "改文件前先问你"),
 }
 
