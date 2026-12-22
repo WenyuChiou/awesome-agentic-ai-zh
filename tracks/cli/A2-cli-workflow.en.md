@@ -88,7 +88,7 @@ Don’t send anything.
 
 Save just one file in [A1’s practice folder](A1-cli-intro.en.md#practice-copy). Use `AGENTS.md` for Codex or OpenCode, `CLAUDE.md` for Claude Code, or `GEMINI.md` for Gemini CLI. If that file exists, check it first. Reuse it if it has the same rule. Otherwise, leave it alone and use a new empty folder.
 
-Open a fresh chat in that folder with read-only access. Paste only the notice. Check the tool’s log to see which instructions it read. If you can’t restrict access, use the chat method above.
+Open a fresh chat in that folder with [read-only access](A1-cli-intro.en.md#permission-modes). Paste only the notice. Check the tool’s log to see which instructions it read. If you can’t restrict access, use the chat method above.
 
 </details>
 
@@ -285,7 +285,7 @@ New to the handout exercise? Set up a separate practice project in [CLI-6](#cli-
 <details markdown="1">
 <summary>Compare two tools on the same link</summary>
 
-Repeat step ③ of CLI-6. Open one assistant at a time. Check read-only access before pasting the same prompt into each.
+Repeat step ③ of CLI-6. Open one assistant at a time. Check [read-only access](A1-cli-intro.en.md#permission-modes) before pasting the same prompt into each.
 
 ```text
 Check the handout link.

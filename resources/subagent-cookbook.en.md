@@ -17,7 +17,7 @@ Each recipe uses the same 4-part structure:
 | Section | Content | Why it exists |
 |:---|:---|:---|
 | **Scenario** | A concrete situation you might run into today | Find a recipe from “I have X problem,” not from “I want to use a subagent” |
-| **Subagent** | Which one to use (Claude Code’s built-in name) | Copy the name directly; no guessing |
+| **Subagent** | Which one to use (create `code-reviewer` first; the others are built in) | Copy the name directly; no guessing |
 | **Prompt Template** | Copy-paste-ready instruction text | No need to invent the prompt yourself |
 | **When Not to Use It** | A better alternative than using a subagent | Avoid overkill |
 
@@ -31,13 +31,29 @@ Each recipe uses the same 4-part structure:
 
 ## First, Check Which Subagents You Have Available
 
-Run `/agents` inside your Claude Code session. It lists every subagent currently available to you: built-in, plugin-provided, and custom.
+Ask Claude Code directly: “Which subagents can you use right now?” It lists the built-in ones, any from plugins, and your own. In current versions, `/agents` no longer shows this list.
 
-**The 7 built-in Claude Code subagents**: `general-purpose` / `code-reviewer` / `Explore` / `Plan` / `frontend-developer` / `claude-code-guide` / `statusline-setup` (as of 2025-11; this may change).
+This cookbook uses four **built-in** subagents: `Explore`, `Plan`, `general-purpose`, and `claude-code-guide` (checked against the [official docs](https://code.claude.com/docs/en/sub-agents) on 2026-12-22).
 
-> 📌 **Each built-in subagent's purpose + the "task X → use subagent Y" decision table live canonically at [Stage 5.5 §Which subagents can you dispatch?](../stages/05-claude-code-ecosystem.en.md#which-subagents-can-you-dispatch)** — this cookbook focuses on the 15 dispatch recipes; treat Stage 5.5 as the source of truth for the built-in list and selection logic.
+**`code-reviewer` is not built in, so create it first.** Recipes 1, 4, and 8 use it. Add `.claude/agents/code-reviewer.md` to your project, paste this in, and start a new conversation:
 
-> 💡 **If your `/agents` list does not match this cookbook**: you may have installed plugins, or your Claude Code version may differ. **When a recipe name does not match, use the closest available subagent**. For example, if you do not have `Explore`, `general-purpose` can still run a search task.
+```markdown
+---
+name: code-reviewer
+description: Reviews code changes for bugs, security issues, and missing tests.
+tools: Read, Glob, Grep, Bash
+---
+
+You review code changes. Use git diff or git log to find what changed,
+then read the related files. Report each problem with file:line and a
+suggested fix. Do not edit files.
+```
+
+If you would rather not add a file, ask Claude to use `general-purpose` with the same prompt.
+
+> 📌 The [official list](https://code.claude.com/docs/en/sub-agents) explains each built-in subagent. To decide what is worth handing off, see [Stage 5.5](../stages/05-claude-code-ecosystem.en.md#which-subagents-can-you-dispatch). To match a task with a subagent, use the index at the end of this page.
+
+> 💡 **If the names Claude lists do not match this cookbook**: you may have installed plugins, or your Claude Code version may differ. **When a recipe name does not match, use the closest available subagent**. For example, if you do not have `Explore`, `general-purpose` can still run a search task.
 
 After confirming what is available, use the 15 recipes below: **find the recipe that matches your scenario, then copy the Prompt Template into the Claude Code conversation**.
 
@@ -282,7 +298,7 @@ Output as structured JSON: {"case_id": "...", "verdict": "PASS|FAIL",
 
 **Scenario**: You wrote a React component and want to confirm ARIA, keyboard navigation, and responsive behavior are all correct.
 
-**Subagent**: `frontend-developer`
+**Subagent**: `general-purpose`
 
 **Prompt Template**:
 ```
@@ -319,7 +335,7 @@ config in settings.json, (2) example hook script (Python or shell),
 
 **Scenario**: You need to build a sign-up form with email format validation, password strength, and real-time validation.
 
-**Subagent**: `frontend-developer`
+**Subagent**: `general-purpose`
 
 **Prompt Template**:
 ```
@@ -331,7 +347,7 @@ React Hook Form + Zod>. Include: component code, validation schema,
 1 happy-path test, 1 error-path test.
 ```
 
-**When Not to Use It**: You are not using a React stack. Use the matching Vue / Svelte subagent, or `general-purpose`.
+**When Not to Use It**: You are not using a React stack. Replace React and the library names in the prompt with yours first.
 
 ---
 
@@ -346,8 +362,7 @@ Not sure which subagent to use? Look it up by **task type**:
 | `code-reviewer` | **1** (pre-commit review) / **4** (cross-locale parity) / **8** (release security audit)|
 | `Explore` | **2** (new codebase) / **6** (find symbol) / **11** (cross-repo similar code)|
 | `Plan` | **3** (refactor plan) / **9** (blast radius)|
-| `general-purpose` | **5** (fact-check) / **7** (multi-paper compare) / **10** (parallel multi-target) / **12** (LLM-as-judge eval)|
-| `frontend-developer` | **13** (a11y audit) / **15** (React form)|
+| `general-purpose` | **5** (fact-check) / **7** (multi-paper compare) / **10** (parallel multi-target) / **12** (LLM-as-judge eval) / **13** (a11y audit) / **15** (React form)|
 | `claude-code-guide` | **14** (Claude Code feature lookup)|
 
 </div>

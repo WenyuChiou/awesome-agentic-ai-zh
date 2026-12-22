@@ -84,7 +84,7 @@
 
 在 [A1 的练习文件夹](A1-cli-intro.zh-Hans.md#practice-copy)只存一份规则。Codex 或 OpenCode 用 `AGENTS.md`，Claude Code 用 `CLAUDE.md`，Gemini CLI 用 `GEMINI.md`。如果已有同名文件，先看是不是上次存的规则。内容相同就沿用，否则另开空文件夹，保留原文件。
 
-从练习文件夹开新对话，设成只读，只粘贴通知。再查工具记录，看它读了哪份规则。如果没办法限制权限，就用上面的聊天方式。
+从练习文件夹开新对话，[设成只读](A1-cli-intro.zh-Hans.md#permission-modes)，只粘贴通知。再查工具记录，看它读了哪份规则。如果没办法限制权限，就用上面的聊天方式。
 
 </details>
 
@@ -266,7 +266,7 @@ git diff --no-ext-diff HEAD
 <details markdown="1">
 <summary>比较两个工具怎么查同一个链接</summary>
 
-重做 CLI-6 的第 ③ 步。每次只开一个助手，先确认只读权限，再粘贴同一段话。
+重做 CLI-6 的第 ③ 步。每次只开一个助手，先[确认只读权限](A1-cli-intro.zh-Hans.md#permission-modes)，再粘贴同一段话。
 
 ```text
 任务：检查讲义链接。

@@ -100,7 +100,7 @@
 
 ## 🛠 动手练习
 
-在 PowerShell 中打开这个项目的文件夹，一次做一题。每题的命令都可以整段复制运行。它会先回到项目的根目录，再切换到该题的文件夹，安装依赖包并运行本地版（Path A）。
+在项目文件夹打开 PowerShell，也就是看得到 `README.md` 和 `examples` 的那一层。一次做一题，每题的命令都可以整段复制运行。如果你还在上一题的文件夹，它会先回到项目文件夹，再切换到该题的文件夹，安装依赖包并运行本地版（Path A）。
 
 **先用示例数据。** 练习 4、5 需要 Ollama。它能在电脑上运行模型。开始前，先照该题说明启动 Ollama 并下载 `qwen2.5:3b`。
 
@@ -116,7 +116,7 @@
 第一次会下载模型。本地版免密钥、免模型调用费。
 
 ```powershell
-Set-Location (git rev-parse --show-toplevel)
+if (Test-Path ../../../examples) { cd ../../.. }
 cd examples/stage-6/01-embeddings
 python -m pip install -r requirements.txt
 python starter.py
@@ -131,7 +131,7 @@ python starter.py
 **换个找法，结果一样吗？** 程序会把 8 篇短文存进向量数据库 Chroma。看到 `Indexed 8 docs` 后，比较两份清单。一种方法找出意思相近的短文，另一种方法找出含有问题中关键词的短文。
 
 ```powershell
-Set-Location (git rev-parse --show-toplevel)
+if (Test-Path ../../../examples) { cd ../../.. }
 cd examples/stage-6/02-vector-db
 python -m pip install -r requirements.txt
 python starter.py
@@ -146,7 +146,7 @@ python starter.py
 **如果文档很长呢？** 程序把同一份旅游指南按固定字数、段落、标题各切一次，再问相同的 5 个问题。
 
 ```powershell
-Set-Location (git rev-parse --show-toplevel)
+if (Test-Path ../../../examples) { cd ../../.. }
 cd examples/stage-6/03-chunking-comparison
 python -m pip install -r requirements.txt
 python starter.py
@@ -161,7 +161,7 @@ python starter.py
 **找到了，答对了吗？** 这次换成新人手册。程序会问 3 个问题，显示每题找回几段资料和模型的答案。屏幕只列段数，没有逐段列出原文。
 
 ```powershell
-Set-Location (git rev-parse --show-toplevel)
+if (Test-Path ../../../examples) { cd ../../.. }
 cd examples/stage-6/04-full-rag-pipeline
 python -m pip install -r requirements.txt
 python starter.py
@@ -178,7 +178,7 @@ python starter.py
 **成果：** 存入一项偏好，并在同一次运行中搜索、读回它。默认会把数据保存在本地的 `.stage06-memory`。要检查关闭程序再打开时能否读回，请运行下方 README 指出的测试。
 
 ```powershell
-Set-Location (git rev-parse --show-toplevel)
+if (Test-Path ../../../examples) { cd ../../.. }
 cd examples/stage-6/05-long-term-memory
 python -m pip install -r requirements.txt
 python starter.py

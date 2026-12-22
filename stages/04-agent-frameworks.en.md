@@ -189,14 +189,14 @@ These three approaches do not necessarily require a framework. A framework's val
 
 ## 🛠 Hands-on Exercises
 
-Open PowerShell in the project folder. Each exercise creates its own environment (`.venv`) and runs offline tests. Once they pass, follow that exercise’s README to try Ollama locally (Path A). Check the README’s spending limit before trying Anthropic in the cloud (Path B).
+Open PowerShell in the project folder, where you can see `README.md` and `examples`. Each exercise creates its own environment (`.venv`) and runs offline tests. Once they pass, follow that exercise’s README to try Ollama locally (Path A). Check the README’s spending limit before trying Anthropic in the cloud (Path B).
 
 ### Exercise 1: Same Agent, Two Frameworks
 
 **Start with a draft.** Use LangGraph and CrewAI to write a short guide from the same sample facts about Taipei. Run two offline tests first. One simulates a model asking a tool for facts. The other checks the task CrewAI assigns to its researcher. You’ll add approval in Exercise 3.
 
 ```powershell
-Set-Location (git rev-parse --show-toplevel)
+if (Test-Path ../../../examples) { Set-Location ../../.. }
 Set-Location examples/stage-4/01-same-agent-two-frameworks
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -213,7 +213,7 @@ Budget: Path A has a `$0` API charge per run; Path B uses `$1 / $5` per million 
 **Outcome** — The Researcher gathers facts, the Writer uses them to draft the text, and the Critic checks the facts and tone. You can explain what each hands off to the next.
 
 ```powershell
-Set-Location (git rev-parse --show-toplevel)
+if (Test-Path ../../../examples) { Set-Location ../../.. }
 Set-Location examples/stage-4/02-multi-agent-roles
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -231,7 +231,7 @@ The command below runs `test.py`. It simulates approval and rejection. If both t
 To see `PUBLISHED` (approved) and `REJECTED` (declined), run `starter.py` separately with Ollama. The example supplies both decisions automatically. It won’t wait for your input or publish anything.
 
 ```powershell
-Set-Location (git rev-parse --show-toplevel)
+if (Test-Path ../../../examples) { Set-Location ../../.. }
 Set-Location examples/stage-4/03-graph-workflow
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -247,7 +247,7 @@ With **CodeAct**, the model writes code to perform a task. This can help when th
 **Outcome**: compare constrained CodeAct with a JSON tool call on the same problem, and explain which route is easier to validate.
 
 ```powershell
-Set-Location (git rev-parse --show-toplevel)
+if (Test-Path ../../../examples) { Set-Location ../../.. }
 Set-Location examples/stage-4/04-codeact-vs-json-tool
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -263,7 +263,7 @@ Budget: Path A has a `$0` API charge per run; Path B is calculated from actual t
 **Outcome**: have Pydantic AI return `answer`, `confidence`, and `sources`, and watch invalid data be rejected.
 
 ```powershell
-Set-Location (git rev-parse --show-toplevel)
+if (Test-Path ../../../examples) { Set-Location ../../.. }
 Set-Location examples/stage-4/05-typed-agent
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt

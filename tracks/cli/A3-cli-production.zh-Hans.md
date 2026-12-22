@@ -51,7 +51,7 @@ FOUND notes.md
 
 ## 开始前，助手可以读哪些文件？
 
-1. 先用**只读**，让助手只能看数据。
+1. 先用[**只读**](A1-cli-intro.zh-Hans.md#permission-modes)，让助手只能看数据。
 2. 只开放这次需要的文件夹和工具，这叫**最小权限**。
 3. 用自己的**练习项目**和假数据试一次。
 4. 自己先检查修改，确认没问题再推送。收到报告后，打开看结果。
@@ -396,7 +396,7 @@ git status --short
 <details markdown="1">
 <summary>展开 Playbook 4 与其余六个进阶 playbook</summary>
 
-**Playbook 4 — subagent：** subagent 是主 session 派出的独立小帮手。Claude Code 目前有 `Explore`、`Plan`、`general-purpose` 等 built-in subagent；可用清单仍会受版本、session 和设置影响。`code-reviewer` 是官方文档提供的**自定义示例**，不是每个安装都固定存在的内置 agent。先运行工具的 agent list，再选择 read-only agent 或创建受限 reviewer。
+**Playbook 4 — subagent：** subagent 是主 session 派出的独立小帮手。Claude Code 目前有 `Explore`、`Plan`、`general-purpose` 等 built-in subagent；可用清单仍会受版本、session 和设置影响。`code-reviewer` 是官方文档提供的**自定义示例**，不是每个安装都固定存在的内置 agent。先问 Claude 现在可以派哪些 subagent，再选择 read-only agent 或创建受限 reviewer。
 
 其余情况只记一个动作，理论放在 [Stage 7.5](../../stages/07.5-advanced-agentic-concepts.zh-Hans.md)：
 

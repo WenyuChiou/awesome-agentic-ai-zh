@@ -79,10 +79,12 @@ export ANTHROPIC_API_KEY="sk-ant-..."
 # Init repo
 mkdir paper-summary-bot && cd paper-summary-bot
 git init
-echo ".env\n.venv/\n__pycache__/" > .gitignore
+printf '.env\n.venv/\n__pycache__/\n' > .gitignore
 ```
 
 **Checkpoint**: `python -c "from anthropic import Anthropic; print('OK')"` should work without error.
+
+Then run `git check-ignore .env`. If it prints `.env`, Git will skip the file that holds your key. If it prints nothing, open `.gitignore` and check that each of the three names is on its own line. If they are and it still prints nothing, Git is already tracking `.env`, so run `git rm --cached .env`. If you ever committed or pushed the file, replace the key with a new one.
 
 ---
 

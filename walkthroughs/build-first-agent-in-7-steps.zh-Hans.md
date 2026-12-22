@@ -79,12 +79,12 @@ export ANTHROPIC_API_KEY="sk-ant-..."
 # 建 repo
 mkdir paper-summary-bot && cd paper-summary-bot
 git init
-echo ".env
-.venv/
-__pycache__/" > .gitignore
+printf '.env\n.venv/\n__pycache__/\n' > .gitignore
 ```
 
 **检查点**：你应该能跑 `python -c "from anthropic import Anthropic; print('OK')"` 而不报错。
+
+再运行 `git check-ignore .env`。屏幕显示 `.env`，才表示 Git 会忽略存密钥的文件。什么都没显示，就打开 `.gitignore`，确认三个名称各占一行。三行都对却还是没显示，表示 `.env` 已经被 Git 跟踪，请运行 `git rm --cached .env`。如果曾经提交或推送过，就换一把新的密钥。
 
 ---
 

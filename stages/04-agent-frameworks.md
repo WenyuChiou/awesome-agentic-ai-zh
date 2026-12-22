@@ -189,14 +189,14 @@ Stage 3 的一次來回是 `model → tool call → execute → tool result → 
 
 ## 🛠 動手練習
 
-在專案資料夾打開 PowerShell。每題的指令會建立獨立環境（`.venv`），再跑離線測試。通過後，照該題 README 試本機 Ollama（Path A）。想比較雲端 Anthropic（Path B），先看該題的預算上限。
+在專案資料夾打開 PowerShell，也就是看得到 `README.md` 和 `examples` 的那一層。每題的指令會建立獨立環境（`.venv`），再跑離線測試。通過後，照該題 README 試本機 Ollama（Path A）。想比較雲端 Anthropic（Path B），先看該題的預算上限。
 
 ### 練習 1：同一個 agent、兩個 framework
 
 **先做一段草稿。** 用 LangGraph 和 CrewAI 查同一份台北範例資料，寫一段簡介。先跑兩個離線測試。第一個模擬模型請工具查資料，第二個檢查 CrewAI 把什麼任務交給研究員。等人確認的步驟留到練習 3。
 
 ```powershell
-Set-Location (git rev-parse --show-toplevel)
+if (Test-Path ../../../examples) { Set-Location ../../.. }
 Set-Location examples/stage-4/01-same-agent-two-frameworks
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -213,7 +213,7 @@ py -3.11 -m venv .venv
 **成果**　研究員（Researcher）查資料，寫手（Writer）根據資料寫稿，審稿人（Critic）核對事實和語氣。你能指出每一步交給下一個角色的是什麼。
 
 ```powershell
-Set-Location (git rev-parse --show-toplevel)
+if (Test-Path ../../../examples) { Set-Location ../../.. }
 Set-Location examples/stage-4/02-multi-agent-roles
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -231,7 +231,7 @@ py -3.11 -m venv .venv
 另外用 Ollama 跑 `starter.py`，就能看到 `PUBLISHED`（同意）和 `REJECTED`（拒絕）。範例會自動帶入這兩個決定，不用你輸入，也不會真的發布。
 
 ```powershell
-Set-Location (git rev-parse --show-toplevel)
+if (Test-Path ../../../examples) { Set-Location ../../.. }
 Set-Location examples/stage-4/03-graph-workflow
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -247,7 +247,7 @@ py -3.11 -m venv .venv
 **成果**：用同一題比較受限 CodeAct 與 JSON tool call，說出哪一條更容易驗證。
 
 ```powershell
-Set-Location (git rev-parse --show-toplevel)
+if (Test-Path ../../../examples) { Set-Location ../../.. }
 Set-Location examples/stage-4/04-codeact-vs-json-tool
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -263,7 +263,7 @@ py -3.11 -m venv .venv
 **成果**：讓 Pydantic AI 回傳 `answer`、`confidence` 與 `sources`，並親眼看到不合規資料被拒絕。
 
 ```powershell
-Set-Location (git rev-parse --show-toplevel)
+if (Test-Path ../../../examples) { Set-Location ../../.. }
 Set-Location examples/stage-4/05-typed-agent
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt

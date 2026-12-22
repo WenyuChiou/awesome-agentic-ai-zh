@@ -460,7 +460,7 @@ def test_six_real_exercises_exist_and_the_four_step_core_path_is_visible(
     positions = []
     for folder in CORE_EXERCISE_DIRS:
         command = f"cd examples/stage-7/{folder}"
-        block_prefix = f'cd "$(git rev-parse --show-toplevel)"\n{command}\n'
+        block_prefix = f"[ -d ../../../examples ] && cd ../../..\n{command}\n"
         commands = visible.split(block_prefix, 1)[1].split("```", 1)[0]
         if folder in ("03-observability", "05-deploy"):
             assert commands.startswith("python -m venv .venv\n")

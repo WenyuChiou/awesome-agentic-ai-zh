@@ -407,7 +407,7 @@ Claude Code 通过 `Agent` 工具把任务交给 Subagent。它有自己的对�
 
 `.claude/rules/*.md` 可按 `paths` 延后加载；`.claude/skills/<name>/SKILL.md` 是按需知识或流程。旧 `.claude/commands/*.md` 仍可生成 slash command，但新内容优先教 Skills。
 
-常用入口以现行 [Commands reference](https://code.claude.com/docs/en/commands) 为准。第一次只记 `/help`、`/model`、`/permissions`、`/memory`、`/agents` 与 `/usage`；功能会更新，不要把固定“十大命令”当长期标准。
+常用入口以现行 [Commands reference](https://code.claude.com/docs/en/commands) 为准。第一次只记 `/help`、`/model`、`/permissions`、`/memory` 与 `/usage`；功能会更新，不要把固定“十大命令”当长期标准。
 
 </details>
 

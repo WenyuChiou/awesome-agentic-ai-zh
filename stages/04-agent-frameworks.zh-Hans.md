@@ -189,14 +189,14 @@ Stage 3 的一次来回是 `model → tool call → execute → tool result → 
 
 ## 🛠 动手练习
 
-在项目文件夹打开 PowerShell。每题的命令会创建独立环境（`.venv`），再跑离线测试。通过后，照该题 README 试本地 Ollama（Path A）。想比较云端 Anthropic（Path B），先看该题的预算上限。
+在项目文件夹打开 PowerShell，也就是看得到 `README.md` 和 `examples` 的那一层。每题的命令会创建独立环境（`.venv`），再跑离线测试。通过后，照该题 README 试本地 Ollama（Path A）。想比较云端 Anthropic（Path B），先看该题的预算上限。
 
 ### 练习 1：同一个 agent、两个 framework
 
 **先写草稿。** 用 LangGraph 和 CrewAI 查同一份台北示例数据，写一段简介。先跑两个离线测试。第一个模拟模型请工具查数据，第二个检查 CrewAI 把什么任务交给研究员。等人确认的步骤留到练习 3。
 
 ```powershell
-Set-Location (git rev-parse --show-toplevel)
+if (Test-Path ../../../examples) { Set-Location ../../.. }
 Set-Location examples/stage-4/01-same-agent-two-frameworks
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -213,7 +213,7 @@ py -3.11 -m venv .venv
 **成果**　研究员（Researcher）查资料，作者（Writer）根据资料写稿，审稿人（Critic）核对事实，检查语气是否合适。你能指出每一步交给下一个角色的是什么。
 
 ```powershell
-Set-Location (git rev-parse --show-toplevel)
+if (Test-Path ../../../examples) { Set-Location ../../.. }
 Set-Location examples/stage-4/02-multi-agent-roles
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -231,7 +231,7 @@ py -3.11 -m venv .venv
 另外用 Ollama 运行 `starter.py`，就能看到 `PUBLISHED`（同意）和 `REJECTED`（拒绝）。示例会自动带入这两个决定，不用你输入，也不会真的发布。
 
 ```powershell
-Set-Location (git rev-parse --show-toplevel)
+if (Test-Path ../../../examples) { Set-Location ../../.. }
 Set-Location examples/stage-4/03-graph-workflow
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -247,7 +247,7 @@ py -3.11 -m venv .venv
 **成果**：用同一题比较受限 CodeAct 与 JSON tool call，说出哪一条更容易验证。
 
 ```powershell
-Set-Location (git rev-parse --show-toplevel)
+if (Test-Path ../../../examples) { Set-Location ../../.. }
 Set-Location examples/stage-4/04-codeact-vs-json-tool
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -263,7 +263,7 @@ py -3.11 -m venv .venv
 **成果**：让 Pydantic AI 返回 `answer`、`confidence` 与 `sources`，并亲眼看到不合规数据被拒绝。
 
 ```powershell
-Set-Location (git rev-parse --show-toplevel)
+if (Test-Path ../../../examples) { Set-Location ../../.. }
 Set-Location examples/stage-4/05-typed-agent
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
