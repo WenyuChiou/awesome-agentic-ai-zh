@@ -378,7 +378,7 @@ Every extra check costs time and usage. Try running the same task three times be
 <tr><th scope="col">Category</th><th scope="col">Project</th><th scope="col">Rating</th><th scope="col">Good for</th><th scope="col">Know first</th></tr>
 </thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Checks before a commit</th><td><a href="https://github.com/pre-commit/pre-commit">pre-commit</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Managing many checks in one place</td><td>Needs a separate install. This page does not use it</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Checks before a commit</th><td><a href="https://github.com/pre-commit/pre-commit">pre-commit</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Managing many checks in one place</td><td>Needs a separate install. This page does not use it</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Harness</th><td><a href="https://github.com/ai-boost/awesome-harness-engineering">awesome-harness-engineering</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Finding more articles by topic</td><td>Pick one topic to start with</td></tr>

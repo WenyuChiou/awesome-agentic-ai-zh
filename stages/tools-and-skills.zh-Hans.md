@@ -217,7 +217,7 @@ description: >-
 <thead><tr><th scope="col">分类</th><th scope="col">项目／文件</th><th scope="col">评分</th><th scope="col">用途</th><th scope="col">限制</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">技能</th><td><div data-field="entry"><strong><a href="https://agentskills.io/">Agent Skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">查 <code>SKILL.md</code> 要写什么，同一张卡怎么给不同助手用</div></td><td><div data-field="limits">格式相同，各家放文件的位置不一样</div></td></tr>
-<tr><td><div data-field="entry"><strong><a href="https://github.com/anthropics/skills">Anthropic Skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">打开现成的 Skill，看别人怎么写步骤</div></td><td><div data-field="limits">每个 Skill 的授权不同，使用前先看文件夹里的说明</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://github.com/anthropics/skills">Anthropic Skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">打开现成的 Skill，看别人怎么写步骤</div></td><td><div data-field="limits">每个 Skill 的授权不同，使用前先看文件夹里的说明</div></td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" width="80">连接</th><td><div data-field="entry"><strong><a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities">Claude 连接器说明</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">看连接器能读什么、能改什么，怎么解除</div></td><td><div data-field="limits">只讲 Claude。其他助手的按钮和权限名称会不同</div></td></tr>

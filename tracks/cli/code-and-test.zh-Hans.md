@@ -210,10 +210,10 @@ git commit -m "Rebuy expired food"
 <tr><th scope="col">分类</th><th scope="col">Project</th><th scope="col">推荐度</th><th scope="col">适合谁</th><th scope="col">先注意什么</th></tr>
 </thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">练 Git</th><td><a href="https://github.com/pcottle/learnGitBranching">learnGitBranching</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想用动画看懂存档点</td><td>先做前两关，有繁体中文</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">练 Git</th><td><a href="https://github.com/pcottle/learnGitBranching">learnGitBranching</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想用动画看懂存档点</td><td>先做前两关，有繁体中文</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">写测试</th><td><a href="https://github.com/pytest-dev/pytest">pytest</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想自己写更多考题</td><td>要另外安装，这一站用不到</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">写测试</th><td><a href="https://github.com/pytest-dev/pytest">pytest</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想自己写更多考题</td><td>要另外安装，这一站用不到</td></tr>
 </tbody>
 </table>
 </div>
