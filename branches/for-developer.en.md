@@ -209,7 +209,12 @@ Read these six guides in order. Look for the answer to one question in each.
 
 <details markdown="1"><summary>⏱ Expand: time, environment, cost, and secret boundaries</summary>
 
-The first exercise takes about 20–40 minutes. Use a disposable repo or new branch, check `git status`, and do not let an agent overwrite work from a colleague or another tool. Keep API keys in environment variables or a secret store, not prompts, README files, or commits. Disable unnecessary network, external-directory, and shell access. Cost varies with Model, Provider, input, and retries. A sandbox can limit which files a program can read or change. Check which services it can reach, whose account and credentials it can use, and which actions need human approval.
+The first exercise takes about 20–40 minutes. Use a disposable repo or a new branch, and check `git status` first. Don’t let an agent overwrite files that a colleague or another tool is editing.
+
+- Keep API keys in environment variables or a secret store your tool supports, not in prompts, README files or commits.
+- Turn off network, external-directory and shell access you don’t need.
+- Cost varies with the model, provider, input size and retries. Don’t save a guess at a fixed price per run.
+- A sandbox can limit which files a program can read or change. Check which services it can reach, whose account and credentials it can use, and which actions need human approval.
 </details>
 <a id="workflows-to-master-by-frequency"></a><a id="3-concrete-workflow-recipes"></a>
 <details markdown="1"><summary>🧪 Expand: from daily changes to team workflows</summary>
@@ -221,7 +226,7 @@ Treat agent advice as candidate findings; require files, behavior, reproduction,
 ### CI
 Use read-only tokens, minimum repository permissions, and fixed inputs. Do not turn Issue, PR, or web text directly into executable commands. Keep releases, merges, and secrets behind extra Approval.
 ### Batch refactoring
-Build baseline tests, then work by module. Each batch gets a checkpoint, Diff, and Rollback; do not hand over the whole repo at once.
+Build baseline tests, then work by module. Each batch gets a checkpoint, Diff, and Rollback; don’t hand over the whole repo at once just because the tool can change many files.
 </details>
 <a id="common-pitfalls-anti-patterns"></a>
 <details markdown="1">

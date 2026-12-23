@@ -66,7 +66,7 @@ python test.py            # validates Path A (Ollama) starter.py logic
 python test_anthropic.py  # validates Path B (Anthropic) starter_anthropic.py logic
 ```
 
-Both test suites use `unittest.mock`, no real API call, $0/run.
+Both test suites use `unittest.mock`, no real API call, $0/run. Path A mocks the OpenAI-compatible response shape; Path B mocks Anthropic content blocks.
 
 ## Conceptual reminders
 

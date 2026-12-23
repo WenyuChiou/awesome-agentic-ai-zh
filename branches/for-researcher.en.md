@@ -278,29 +278,42 @@ Read the first two before you upload files.
 
 <details markdown="1"><summary>⏱ Expand: time, accounts, cost, and data safety</summary>
 
-Checking 51.5% takes a few minutes. Practicing again takes about 20–40 minutes. Before using private data, check the requirements of your Institutional Review Board (IRB), institutional policies, contracts and the tool’s terms. Confirm that the data owner has agreed to this use. [Gemini Notebook privacy guidance](https://support.google.com/gemininotebook/answer/17004255) says Google does not directly train foundation models on personal account content by default. Sending feedback can make related prompts, uploads and answers available for human review and training. Google Workspace and Education accounts have separate protections for uploads, prompts and answers. You still need approval to upload research data. Plans, quotas, and account rules change, so check official pages rather than preserving fixed prices.
+Checking 51.5% takes a few minutes. Practicing again takes about 20–40 minutes. Before using private data, check the requirements of your Institutional Review Board (IRB), institutional policies, contracts and the tool’s terms. Confirm that the data owner has agreed to this use.
+
+[Gemini Notebook privacy guidance](https://support.google.com/gemininotebook/answer/17004255) says Google does not directly train foundation models on personal account content by default. Sending feedback can make related prompts, uploads and answers available for human review and training. Google Workspace and Education accounts have separate protections for uploads, prompts and answers. You still need approval to upload research data. Medical records, participant data, unpublished drafts and company secrets stay under their own rules.
+
+Plans, quotas and account rules change. Check the official pages before you start. This page lists no fixed prices because they go out of date.
 </details>
 <a id="research-workflow-marketplaces"></a><a id="multi-llm-research-stack-maintainer-setup"></a><a id="multi-agent-for-research"></a><a id="workflows-to-master"></a>
 <details markdown="1"><summary>🧪 Expand: turn one-paper practice into a rerunnable workflow</summary>
 
 ### Literature inbox
-Save DOI, URL, authors, year, and acquisition date; let tools summarize while linking each claim to the original; humans decide read, exclude, or verify and record why.
+
+1. Save the DOI, URL, authors, year and the date you got the paper.
+2. Let a tool write the summary, but link each claim back to the original.
+3. A person decides “read, exclude or verify” and writes down why.
+
 ### Cross-paper synthesis
-Ask what each paper says before comparing agreement, conflict, and conditions. Do not ask for a complete story before finding citations.
+
+First ask what each paper says on its own. Then compare where they agree, conflict or use different conditions. Don’t ask the model for a complete-looking story first and hunt for citations afterward.
+
 ### Code and experiments
+
 If a colleague reruns your experiment tomorrow, which data, environment, tool, model and prompt versions will they need? Record the random seed if the code samples at random. Keep the raw output and log manual edits separately. Check the conclusion even if the rerun succeeds.
+
 ### Before submission
-Check every claim, citation, table, figure, program, and journal rule. Authors make the final judgment and disclose use under journal policy.
+
+Check every claim, citation, table, figure, program and journal rule one by one. AI can be a second pair of eyes. Authors still make the final judgment and disclose how they used it, as the journal’s policy asks.
 </details>
 <details markdown="1"><summary>🧯 Expand: common errors, alternatives, and troubleshooting</summary>
 
 | Problem | What to do first |
 |---|---|
-| Citation does not support the answer | Mark unsupported, narrow the question, and do not force a related citation |
-| Tool cannot read a scanned PDF | OCR first, then spot-check pages and formulas |
+| Citation does not support the answer | Mark the sentence as unsupported and narrow the question. Don’t swap in a citation that only looks related |
+| Tool cannot read a scanned PDF | Run OCR first, then spot-check that page numbers and formulas came through |
 | Conclusions from papers are mixed | Require paper name and page/paragraph for each claim before synthesis |
 | Data cannot go to the cloud | Use an institutional environment; consider the local RAG route in [C2](../stages/06-memory-rag.en.md) |
-| Automation is too complex | Return to one paper, three questions, and one-by-one checking |
+| Automation is too complex | Return to one paper, three questions and one-by-one checking. Add tools once that works reliably |
 
 Tools can help organize the evidence. You still need to follow IRB and data governance rules, use subject expertise to judge the conclusions and take responsibility for what you publish.
 </details>

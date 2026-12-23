@@ -176,7 +176,7 @@ Each local model API call costs $0, though it still uses electricity and time. C
 
 ## 🛠 Hands-On Exercises
 
-1. Get a reply. 2. Count tokens. 3. Estimate time and cost.
+Exercise 1 gets a reply, Exercise 2 counts tokens, and Exercise 3 estimates time and cost.
 
 ### Exercise 1: LLM API (hello world)
 

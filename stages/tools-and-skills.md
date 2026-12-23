@@ -213,15 +213,17 @@ description: >-
 
 ## 🎯 精選資源
 
+都是選讀。寫 Skill 或連帳號時，再回來看。
+
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="工具、連接、技能與記憶的學習資源">
 <table align="center">
 <thead><tr><th scope="col">分類</th><th scope="col">專案／文件</th><th scope="col">評分</th><th scope="col">用途</th><th scope="col">限制</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">技能</th><td><div data-field="entry"><strong><a href="https://agentskills.io/">Agent Skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">查 <code>SKILL.md</code> 要寫什麼，同一張卡怎麼給不同助手用</div></td><td><div data-field="limits">格式相同，各家放檔案的位置不一樣</div></td></tr>
-<tr><td><div data-field="entry"><strong><a href="https://github.com/anthropics/skills">Anthropic Skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">打開現成的 Skill，看別人怎麼寫步驟</div></td><td><div data-field="limits">每個 Skill 的授權不同，使用前先看資料夾裡的說明</div></td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">技能</th><td><div data-field="entry"><strong><a href="https://agentskills.io/">Agent Skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">查 <code>SKILL.md</code> 要寫什麼、怎麼給不同助手用</div></td><td><div data-field="limits">格式相同，各家放檔案的位置不一樣</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://github.com/anthropics/skills">Anthropic Skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">打開現成的 Skill，看別人怎麼寫</div></td><td><div data-field="limits">授權各自不同，先看資料夾裡的說明</div></td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" width="80">連接</th><td><div data-field="entry"><strong><a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities">Claude 連接器說明</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">看連接器能讀什麼、能改什麼，怎麼解除</div></td><td><div data-field="limits">只講 Claude。其他助手的按鈕和權限名稱會不同</div></td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" width="80">連接</th><td><div data-field="entry"><strong><a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities">Claude 連接器說明</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">看連接器能讀什麼、能改什麼，怎麼解除</div></td><td><div data-field="limits">只講 Claude，其他助手的按鈕不同</div></td></tr>
 </tbody>
 </table>
 </div>

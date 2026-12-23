@@ -1591,6 +1591,10 @@ Security governance tools narrow an Agent's permissions and execution scope; bui
 **Audience**: people who want a sandbox without installing a whole container runtime for it.
 **Notes**: Rust project, maintained by the team behind Sigstore. Going container-free is the main trade against OpenShell: faster to start, but the isolation is only as strong as what the OS provides.
 
+</details>
+
+---
+
 ## What's not here?
 
 If your integration isn't above, check these catalogs first:
@@ -1620,4 +1624,3 @@ Not an SLA — just "do what you can" guidance:
 - Define the reader's task and safety boundary before opening a new category, then add verifiable official or high-quality community entries.
 - Apply the same rule to Chinese-community tools: a newly added third-party GitHub repo needs at least 1,000 stars, plus checks for learning value, maintenance, licensing, and permissions. Official documentation, standards, and irreplaceable canonical sources are exempt.
 - Make each step clear to beginners. Keep the technical terms, limits and sources accurate.
-</details>

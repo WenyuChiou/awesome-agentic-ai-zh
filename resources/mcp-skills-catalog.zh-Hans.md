@@ -1591,6 +1591,10 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 **适合谁**：想要沙箱但不想为此装一整套 container runtime 的人。
 **备注**：Rust 项目，由做 Sigstore 的团队维护。零容器是它跟 OpenShell 最大的取舍差异：启动快、但隔离强度受限于操作系统提供的机制。
 
+</details>
+
+---
+
 ## 还有什么没收录？
 
 如果你需要的集成不在上面，先看这些 catalog：
@@ -1620,4 +1624,3 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 - 新分类先说清楚读者任务与安全边界，再收录可核对的官方或优质社群入口
 - 中文社群工具也使用同一套规则：新收录的第三方 GitHub repo 至少要有 1,000 stars，并继续检查教学价值、维护、授权和权限；官方文档、标准规范与不可替代的 canonical source 不受这个门槛限制
 - 让初学者看懂每个步骤，并保留准确的术语、使用限制和资料来源。
-</details>

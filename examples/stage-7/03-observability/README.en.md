@@ -89,7 +89,7 @@ export ANTHROPIC_API_KEY="paste-your-key-here"
 - **Span**: one smaller step inside the request, such as search or llm_call.
 - **Latency**: how long a step takes.
 - **Usage**: the input/output token counts returned by the provider.
-- **Error**: the failing step and a safe error category; after recording it, raise the exception again. Raw exception messages may contain secrets and must not be logged.
+- **Error**: the failing step and a safe error category, such as `ValueError`; after recording it, raise the exception again. Raw exception messages may contain secrets and must not be logged.
 
 ```text
 request_id

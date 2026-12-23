@@ -89,7 +89,7 @@ export ANTHROPIC_API_KEY="粘贴你的密钥"
 - **Span**：请求里的一小步，例如 search 或 llm_call。
 - **Latency**：这一步花了多久。
 - **Usage**：供应商返回的 input/output token 数。
-- **Error**：失败的步骤与安全的错误类别；记完仍要把 exception 往上抛。原始 exception 信息可能含有 secret，不能写进 log。
+- **Error**：失败的步骤与安全的错误类别，例如 `ValueError`；记完仍要把 exception 往上抛。原始 exception 信息可能含有 secret，不能写进 log。
 
 ```text
 request_id

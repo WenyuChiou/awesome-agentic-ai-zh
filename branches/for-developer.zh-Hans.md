@@ -191,7 +191,12 @@ git diff --check
 
 <details markdown="1"><summary>⏱ 展开：时间、环境、费用与 secret 边界</summary>
 
-第一个练习约需 20–40 分钟。使用可丢弃 repo 或新 branch，先看 `git status`，不要让代理覆盖同事或其他工具正在修改的文件。API key 放环境变量或 secret store，不放进 prompt、README 或 commit；关闭不需要的网络、外部目录与 shell 权限。费用随 Model、Provider、输入量和重试次数变化。沙箱（Sandbox）可以限制程序能读写哪些文件。再检查它能连接哪些服务、能用谁的账号和凭证，以及哪些操作要等人批准。
+第一个练习约需 20–40 分钟。使用可丢弃 repo 或新 branch，先看 `git status`，不要让代理覆盖同事或其他工具正在修改的文件。
+
+- API key 放环境变量或工具支持的 secret store，不贴进 prompt、README 或 commit。
+- 先关闭不需要的网络、外部目录与 shell 权限。
+- 费用随 Model、Provider、输入量和重试次数变化；不要保存固定的单次价格猜测。
+- 沙箱（Sandbox）可以限制程序能读写哪些文件。再检查它能连接哪些服务、能用谁的账号和凭证，以及哪些操作要等人批准。
 </details>
 <a id="必练流程按使用频率"></a><a id="3-个具体-workflow-recipe"></a>
 <details markdown="1"><summary>🧪 展开：从每日小改走到团队 workflow</summary>
@@ -203,7 +208,7 @@ git diff --check
 ### CI
 CI agent 使用只读 token、最小 repo 权限与固定输入。Issue、PR 或网页文字不能直接变成可执行命令。发布、merge 与 secrets 保留额外批准。
 ### 批量重构
-先建立基准测试，再按模块分批。每批都有 checkpoint、Diff 与 Rollback；不要一次交出整个 repo。
+先建立基准测试，再按模块分批。每批都有 checkpoint、Diff 与 Rollback；不要因为工具能改很多文件，就一次交出整个 repo。
 </details>
 <a id="常见踩坑anti-patterns"></a>
 <details markdown="1">

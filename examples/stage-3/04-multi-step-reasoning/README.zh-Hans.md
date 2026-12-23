@@ -66,7 +66,7 @@ python test.py            # 验 Path A (Ollama) starter.py 逻辑
 python test_anthropic.py  # 验 Path B (Anthropic) starter_anthropic.py 逻辑
 ```
 
-两条 test 都用 `unittest.mock`、不打真 API、$0/run。
+两条 test 都用 `unittest.mock`、不打真 API、$0/run。Path A 用 OpenAI-compat response shape、Path B 用 Anthropic content blocks。
 
 ## 观念提醒
 

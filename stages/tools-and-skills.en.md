@@ -241,15 +241,17 @@ Want another try? Paste it again with a different dish and check the list. In [A
 
 ## 🎯 Curated Resources
 
+All optional. Handy when you write a Skill or connect an account.
+
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Learning resources for tools, connections, skills, and memory">
 <table align="center">
 <thead><tr><th scope="col">Category</th><th scope="col">Project / document</th><th scope="col">Rating</th><th scope="col">Use</th><th scope="col">Limits</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">Skills</th><td><div data-field="entry"><strong><a href="https://agentskills.io/">Agent Skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">See what goes in <code>SKILL.md</code> and how different assistants can use the same card</div></td><td><div data-field="limits">The format is the same, but each assistant keeps the files in a different place</div></td></tr>
-<tr><td><div data-field="entry"><strong><a href="https://github.com/anthropics/skills">Anthropic Skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">Open ready-made Skills and see how others write their steps</div></td><td><div data-field="limits">Each Skill has its own license. Read the notes in its folder before you use it</div></td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">Skills</th><td><div data-field="entry"><strong><a href="https://agentskills.io/">Agent Skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">See what goes in <code>SKILL.md</code> and how different assistants can use it</div></td><td><div data-field="limits">The format is the same, but each assistant keeps the files in a different place</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://github.com/anthropics/skills">Anthropic Skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Open ready-made Skills and see how others write them</div></td><td><div data-field="limits">Licenses differ. Read each folder’s notes first</div></td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" width="80">Connections</th><td><div data-field="entry"><strong><a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities">Claude connectors guide</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">See what a connector can read, what it can change and how to disconnect it</div></td><td><div data-field="limits">Covers Claude only. Buttons and permission names differ in other assistants</div></td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" width="80">Connections</th><td><div data-field="entry"><strong><a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities">Claude connectors guide</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">See what a connector can read, what it can change and how to disconnect it</div></td><td><div data-field="limits">Covers Claude only. Buttons differ in other assistants</div></td></tr>
 </tbody>
 </table>
 </div>

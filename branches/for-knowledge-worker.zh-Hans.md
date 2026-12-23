@@ -149,7 +149,7 @@
 <tbody><tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">工作流自动化</th><td><div data-field="entry"><strong><a href="https://github.com/n8n-io/n8n">n8n</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">自托管或云端连接服务与 AI</div></td><td><div data-field="status">活跃；Sustainable Use License</div><div data-field="limits">不是 MIT；自架安全、更新、备份与凭证由你负责</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://academy.make.com/courses/FoundationC01?pc=workflow">Make</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">用可视化 scenario 连接云服务</div></td><td><div data-field="status">商业；商业云服务</div><div data-field="limits">用测试数据；监控运行量、重试与费用</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://learn.microsoft.com/en-us/training/powerplatform/power-automate">Power Automate</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">在 Microsoft 生态建立 trigger 与 action</div></td><td><div data-field="status">商业；商业云服务</div><div data-field="limits">方案、connector 与数据政策由管理员控制</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://help.zapier.com/hc/en-us/articles/22234847450893-Zap-workflows-quick-start-guide">Zapier</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">快速建立云端 App 间的重复流程</div></td><td><div data-field="status">商业；商业云服务</div><div data-field="limits">发布前逐步测试；写回 trigger 来源可能造成无限循环</div></td></tr></tbody>
 <tbody><tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">可视化 AI builder</th><td><div data-field="entry"><strong><a href="https://github.com/langflow-ai/langflow">Langflow</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">把 AI、数据与工具流程画成节点</div></td><td><div data-field="status">活跃；MIT</div><div data-field="limits">Demo 能跑不等于 production 安全；仍需 auth、secret 与监控</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/langgenius/dify">Dify</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">用界面建立 AI workflow、知识库与应用</div></td><td><div data-field="status">活跃；修改版 Apache-2.0</div><div data-field="limits">多租户与移除品牌有额外商用条件</div></td></tr></tbody>
 <tbody><tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">知识工作空间</th><td><div data-field="entry"><strong><a href="https://github.com/khoj-ai/khoj">Khoj</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">自托管个人知识助手与文档问答</div></td><td><div data-field="status">活跃；AGPL-3.0</div><div data-field="limits">确认 AGPL 与数据设置；自托管后仍要管理模型与备份</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/lobehub/lobehub">LobeHub</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">部署聊天、知识库与团队 AI workspace</div></td><td><div data-field="status">活跃；LobeHub Community License</div><div data-field="limits">开发和分发衍生作品前确认商业授权</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/Mintplex-Labs/anything-llm">AnythingLLM</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">自托管文档问答、workspace 与 agent</div></td><td><div data-field="status">活跃；MIT</div><div data-field="limits">数据是否外发取决于模型供应商、embedder 与 connector 设置</div></td></tr></tbody>
-<tbody><tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">Skill 与协议入口</th><td><div data-field="entry"><strong><a href="https://github.com/obra/superpowers">superpowers</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">把头脑风暴、规划与检查做成可复用 Skill</div></td><td><div data-field="status">活跃；MIT</div><div data-field="limits">不是公司的人工批准关卡，需改成自己的规则</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://modelcontextprotocol.io/registry/about">官方 MCP Registry</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">查询公开 MCP Server 的标准 metadata</div></td><td><div data-field="status">Preview；官方 metadata 服务</div><div data-field="limits">namespace 验证不是安全审查，也不是推荐</div></td></tr></tbody></table>
+<tbody><tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">Skill 与协议入口</th><td><div data-field="entry"><strong><a href="https://github.com/obra/superpowers">superpowers</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">把头脑风暴、规划与检查做成可复用 Skill</div></td><td><div data-field="status">活跃；MIT</div><div data-field="limits">示例偏开发流程；它不是公司的人工批准关卡，使用前要改成你的规则</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://modelcontextprotocol.io/registry/about">官方 MCP Registry</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">查询公开 MCP Server 的标准 metadata</div></td><td><div data-field="status">Preview；官方 metadata 服务</div><div data-field="limits">namespace 验证不是安全审查，也不是推荐</div></td></tr></tbody></table>
 </div>
 
 <a id="可以建的流程按使用频率"></a>
@@ -157,11 +157,11 @@
 
 | 工作 | 安全的第一版 | 之后再自动化 |
 |---|---|---|
-| Email 分流 | 去标识测试信，只生成分类与回信草稿 | 管理员核准 inbox；寄出前保留人工批准关卡 |
-| 会议 → Action Item | 逐字稿生成可回查 Source sentence 的表格 | 写入 task 系统前确认 Owner 与 Due date |
-| Weekly report | 人工提供核准指标 | 保留来源链接与发送前审查 |
-| 产品需求 | 将虚构 feedback 分成问题、证据、假设、下一步 | 连接工单前限制项目、字段与 action |
-| Knowledge Base | 先对少量文件做分类草稿 | 批量改标签前备份并抽查 |
+| Email 分流 | 导出几封已去标识的测试信，只生成分类与回信草稿 | 管理员核准来源后读取 inbox；寄出前保留人工批准关卡 |
+| 会议 → Action Item | 用逐字稿生成可回查 Source sentence 的表格 | 写入 task 系统前，让主持人确认 Owner 与 Due date |
+| Weekly report | 人工提供已核准的指标，AI 只整理差异与待办 | 固定抓取数据后，仍保留来源链接与发送前审查 |
+| 产品需求 | 把虚构 feedback 分成问题、证据、假设与下一步 | 连接工单系统前，限制项目、字段与可执行的 action |
+| Knowledge Base | 先对少量文件提出分类草稿 | 批量改标签前先备份，并抽样核对错误分类 |
 </details>
 <details markdown="1"><summary>🔐 展开：账号、数据、权限与费用检查</summary>
 
@@ -169,15 +169,16 @@
 - 只开放工作所需的最小权限；读写分开核准。
 - Secret 放 credential store 或环境变量，不贴进 prompt、文件或截图。
 - 用虚构或去标识数据测试；高风险的动作保留人工批准关卡。
-- 查看方案、运行次数、模型与存储费用并设置预算提醒；不用时停止 workflow、撤销连接、删除测试数据。
+- 查看方案、运行次数、模型与存储费用；设置预算提醒。
+- 不再使用时停止 workflow、撤销连接，并删除不需要的测试数据。
 </details>
 <details markdown="1"><summary>🧯 展开：替代方案与排错</summary>
 
-- 找不到资料：先确认能否直接打开 Source，再查账号、日期、同步与管理员设置。
-- 重复建任务：检查 action 是否再次触发自身，加入唯一 ID 或去重条件。
+- 找不到资料：先确认自己能否直接打开 Source，再查账号、日期范围、同步与管理员设置。
+- 重复创建任务：检查 trigger 是否会被自己的 action 再次触发，加入唯一 ID 或去重条件。
 - AI 补猜 Owner／Due date：要求每行附 Source sentence，缺资料就填 Needs confirmation。
-- 不确定要不要 MCP：先用服务内 App／Connector。
-- 自托管太重：先用组织核准的云服务；自托管不是隐私捷径。
+- 不确定要不要 MCP：先用服务内 App／Connector；只有现成桥接做不到时，再评估 MCP Server。
+- 自托管太重：先用组织已核准的云服务；自托管不是隐私与安全的捷径。
 </details>
 
 ## ✅ 完成检查与下一站

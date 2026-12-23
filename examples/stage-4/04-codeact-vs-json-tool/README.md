@@ -49,7 +49,7 @@ $env:ANTHROPIC_API_KEY="sk-ant-..."
 .\.venv\Scripts\python.exe starter_anthropic.py
 ```
 
-預設固定型號：`anthropic/claude-haiku-4-5-20251001`。單次 2,000 input + 1,000 output tokens 的例子為 `$0.007`；CodeAct 可能多輪呼叫，因此先設供應商支出上限 **$0.10**。實際費用看 tokens 與步數。
+預設固定型號：`anthropic/claude-haiku-4-5-20251001`。單次 2,000 input + 1,000 output tokens 的例子為 `$0.007`；CodeAct 可能會呼叫好幾次，所以先設供應商支出上限 **$0.10**。實際費用看 tokens 與步數。
 
 <details markdown="1">
 <summary>macOS／Linux 指令與查核資訊</summary>
