@@ -177,7 +177,7 @@ Stars are this learning map's reading priority. They are not GitHub stars or an 
 
 <div class="reader-reference-table" role="region" tabindex="0" aria-label="Selected learning resources">
 <table align="center">
-<thead><tr><th>Group</th><th>Resource</th><th>Learn this first</th><th>Rating</th></tr></thead>
+<thead><tr><th scope="col">Group</th><th scope="col">Resource</th><th scope="col">Learn this first</th><th scope="col">Rating</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Model execution</th><td><a href="https://github.com/ollama/ollama">ollama</a></td><td>Run one model locally, then call it from a starter</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/vllm-project/vllm">vllm</a></td><td>Learn it later when you need server-grade throughput</td><td align="center" valign="middle">⭐⭐⭐</td></tr>

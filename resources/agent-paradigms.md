@@ -122,7 +122,7 @@ Hermes Agent 這類工具可以接 Messaging Gateway。你仍要處理主機更�
 星星是本學習地圖的閱讀優先度，不是 GitHub stars，也不是工具總排名。
 
 <table align="center">
-<thead><tr><th>分類</th><th>Project／資源</th><th>用它學什麼</th><th>限制</th><th>評分</th></tr></thead>
+<thead><tr><th scope="col">分類</th><th scope="col">Project／資源</th><th scope="col">用它學什麼</th><th scope="col">限制</th><th scope="col">評分</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Coding Agent／Harness</th><td><a href="https://github.com/anomalyco/opencode">opencode</a></td><td>Provider 切換、rules、Skills 與 permission</td><td>模型與 Sandbox 仍要另外選</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/earendil-works/pi">pi</a></td><td>小核心、extensions、SDK 與 RPC</td><td>沒有內建 Sandbox</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>

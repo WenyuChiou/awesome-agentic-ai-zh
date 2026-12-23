@@ -25,7 +25,7 @@ One screen may contain a model, a Router, and an Agent at the same time. Ask wha
 
 <table align="center">
 <thead>
-<tr><th>Identity</th><th>Plain-language job</th><th>Example and boundary</th></tr>
+<tr><th scope="col">Identity</th><th scope="col">Plain-language job</th><th scope="col">Example and boundary</th></tr>
 </thead>
 <tbody>
 <tr><td><strong>Model Provider / API (Application Programming Interface)</strong></td><td>The model company's service entrance.</td><td><a href="https://platform.claude.com/docs/en/api/overview">Anthropic API</a>; it returns model output but is not an Agent that edits files.</td></tr>
@@ -43,7 +43,7 @@ This table keeps names consistent across Stages. General readers do not need to 
 
 <table align="center">
 <thead>
-<tr><th>Group</th><th>English term</th><th>Project meaning</th><th>Main Stage</th></tr>
+<tr><th scope="col">Group</th><th scope="col">English term</th><th scope="col">Project meaning</th><th scope="col">Main Stage</th></tr>
 </thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Input and information</th><td>Prompt Engineering</td><td>Prompt design</td><td>Stage 2</td></tr>

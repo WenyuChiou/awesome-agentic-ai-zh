@@ -225,23 +225,23 @@ New word? See the [glossary](resources/glossary.en.md). First install? Use the [
 
 <div class="reader-reference-table" role="region" tabindex="0" aria-label="Learning resources">
 <table align="center">
-  <thead><tr><th>Purpose</th><th>Resource</th><th>When to use it</th></tr></thead>
-  <tbody>
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Start</th><td><a href="resources/setup-guide.en.md">Setup guide</a><br>⭐⭐⭐⭐⭐</td><td>Install your tools</td></tr>
-    <tr><td><a href="docs/HOW_TO_USE.en.md">How to do Track C exercises</a><br>⭐⭐⭐⭐⭐</td><td>Your first exercise</td></tr>
-    <tr><td><a href="PROGRESS.en.md">Progress tracker</a><br>⭐⭐⭐⭐</td><td>Save your place</td></tr>
-  </tbody>
-  <tbody>
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Learn</th><td><a href="resources/glossary.en.md">Core glossary</a><br>⭐⭐⭐⭐⭐</td><td>Look up terms like Chain-of-Thought (CoT)</td></tr>
-    <tr><td><a href="examples/README.en.md">Runnable examples</a><br>⭐⭐⭐⭐⭐</td><td>Run offline tests</td></tr>
-    <tr><td><a href="resources/cookbook.en.md">Hands-on cookbook</a><br>⭐⭐⭐⭐</td><td>Create a Skill from an example</td></tr>
-  </tbody>
-  <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Look it up</th><td><a href="resources/README.en.md">Resource toolbox</a><br>⭐⭐⭐⭐⭐</td><td>Find guides by task</td></tr>
-    <tr><td><a href="RESOURCES.en.md">Full resource list</a><br>⭐⭐⭐⭐</td><td>Find docs and communities</td></tr>
-    <tr><td><a href="resources/cli-agents-guide.en.md">CLI agent selection guide</a><br>⭐⭐⭐⭐</td><td>Compare CLI tools</td></tr>
-    <tr><td><a href="resources/courses.en.md">Course and certification map</a><br>⭐⭐⭐⭐</td><td>Find free courses. Tell certificates, badges and exams apart</td></tr>
-  </tbody>
+<thead><tr><th scope="col">Purpose</th><th scope="col">Resource</th><th scope="col">When to use it</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Start</th><td><a href="resources/setup-guide.en.md">Setup guide</a><br>⭐⭐⭐⭐⭐</td><td>Install your tools</td></tr>
+<tr><td><a href="docs/HOW_TO_USE.en.md">How to do Track C exercises</a><br>⭐⭐⭐⭐⭐</td><td>Your first exercise</td></tr>
+<tr><td><a href="PROGRESS.en.md">Progress tracker</a><br>⭐⭐⭐⭐</td><td>Save your place</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Learn</th><td><a href="resources/glossary.en.md">Core glossary</a><br>⭐⭐⭐⭐⭐</td><td>Look up terms like Chain-of-Thought (CoT)</td></tr>
+<tr><td><a href="examples/README.en.md">Runnable examples</a><br>⭐⭐⭐⭐⭐</td><td>Run offline tests</td></tr>
+<tr><td><a href="resources/cookbook.en.md">Hands-on cookbook</a><br>⭐⭐⭐⭐</td><td>Create a Skill from an example</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Look it up</th><td><a href="resources/README.en.md">Resource toolbox</a><br>⭐⭐⭐⭐⭐</td><td>Find guides by task</td></tr>
+<tr><td><a href="RESOURCES.en.md">Full resource list</a><br>⭐⭐⭐⭐</td><td>Find docs and communities</td></tr>
+<tr><td><a href="resources/cli-agents-guide.en.md">CLI agent selection guide</a><br>⭐⭐⭐⭐</td><td>Compare CLI tools</td></tr>
+<tr><td><a href="resources/courses.en.md">Course and certification map</a><br>⭐⭐⭐⭐</td><td>Find free courses. Tell certificates, badges and exams apart</td></tr>
+</tbody>
 </table>
 </div>
 </details>

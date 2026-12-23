@@ -456,6 +456,18 @@ def test_track_b_outcomes_and_copyable_rules(suffix: str) -> None:
         assert all(value in card for value in fields[suffix])
 
 
+def test_every_table_tells_a_screen_reader_which_cells_head_a_column() -> None:
+    folders = ("branches", "examples", "resources", "stages", "tracks", "walkthroughs")
+    pages = [*ROOT.glob("*.md"), *(page for folder in folders for page in (ROOT / folder).rglob("*.md"))]
+    heads = [
+        (page.relative_to(ROOT).as_posix(), re.findall(r"<th\b[^>]*>", head))
+        for page in pages
+        for head in re.findall(r"<thead\b.*?</thead>", page.read_text(encoding="utf-8"), re.S)
+    ]
+    assert len(heads) > 100
+    assert [page for page, cells in heads if not all('scope="col' in cell for cell in cells)] == []
+
+
 BRAND_ICON_PAGES = {
     "tracks/cli/A1-cli-intro": 42,
     "tracks/cli/A2-cli-workflow": 23,

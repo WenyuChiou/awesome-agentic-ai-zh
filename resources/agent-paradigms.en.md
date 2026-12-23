@@ -122,7 +122,7 @@ Continue with [B4 Subagents](../stages/05-claude-code-ecosystem.en.md) and the [
 Stars are this learning map's reading priority. They are not GitHub stars or an overall tool ranking.
 
 <table align="center">
-<thead><tr><th>Group</th><th>Project/resource</th><th>Learn this</th><th>Limit</th><th>Rating</th></tr></thead>
+<thead><tr><th scope="col">Group</th><th scope="col">Project/resource</th><th scope="col">Learn this</th><th scope="col">Limit</th><th scope="col">Rating</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Coding Agent/Harness</th><td><a href="https://github.com/anomalyco/opencode">opencode</a></td><td>Provider switching, rules, Skills, and permissions</td><td>Model and Sandbox still need separate choices</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/earendil-works/pi">pi</a></td><td>Small core, extensions, SDK, and RPC</td><td>No built-in Sandbox</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>

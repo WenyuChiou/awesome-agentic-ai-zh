@@ -226,23 +226,23 @@
 
 <div class="reader-reference-table" role="region" tabindex="0" aria-label="学习资源">
 <table align="center">
-  <thead><tr><th>用途</th><th>入口</th><th>什么时候用？</th></tr></thead>
-  <tbody>
-    <tr><th nowrap scope="rowgroup" rowspan="3" align="center" valign="middle">开始</th><td><a href="resources/setup-guide.zh-Hans.md">零基础设置指南</a><br>⭐⭐⭐⭐⭐</td><td>第一次安装工具</td></tr>
-    <tr><td><a href="docs/HOW_TO_USE.zh-Hans.md">写代码的练习怎么做（路线 C）</a><br>⭐⭐⭐⭐⭐</td><td>准备做第一个练习</td></tr>
-    <tr><td><a href="PROGRESS.zh-Hans.md">学习进度表</a><br>⭐⭐⭐⭐</td><td>记下进度，找下一站</td></tr>
-  </tbody>
-  <tbody>
-    <tr><th nowrap scope="rowgroup" rowspan="3" align="center" valign="middle">学习</th><td><a href="resources/glossary.zh-Hans.md">核心名词表</a><br>⭐⭐⭐⭐⭐</td><td>查术语，例如思维链 Chain-of-Thought（CoT）</td></tr>
-    <tr><td><a href="examples/README.zh-Hans.md">可运行示例入口</a><br>⭐⭐⭐⭐⭐</td><td>跑离线测试</td></tr>
-    <tr><td><a href="resources/cookbook.zh-Hans.md">实战 Cookbook</a><br>⭐⭐⭐⭐</td><td>跟着示例做一个 Skill</td></tr>
-  </tbody>
-  <tbody>
-    <tr><th nowrap scope="rowgroup" rowspan="4" align="center" valign="middle">查资料</th><td><a href="resources/README.zh-Hans.md">资源工具柜</a><br>⭐⭐⭐⭐⭐</td><td>按任务找指南或示例</td></tr>
-    <tr><td><a href="RESOURCES.zh-Hans.md">完整资源清单</a><br>⭐⭐⭐⭐</td><td>找官方文档、课程和社区</td></tr>
-    <tr><td><a href="resources/cli-agents-guide.zh-Hans.md">CLI Agent 选择指南</a><br>⭐⭐⭐⭐</td><td>比较终端工具</td></tr>
-    <tr><td><a href="resources/courses.zh-Hans.md">课程与认证地图</a><br>⭐⭐⭐⭐</td><td>找免费课程，分清完成证书、技能徽章和认证考试</td></tr>
-  </tbody>
+<thead><tr><th scope="col">用途</th><th scope="col">入口</th><th scope="col">什么时候用？</th></tr></thead>
+<tbody>
+<tr><th nowrap scope="rowgroup" rowspan="3" align="center" valign="middle">开始</th><td><a href="resources/setup-guide.zh-Hans.md">零基础设置指南</a><br>⭐⭐⭐⭐⭐</td><td>第一次安装工具</td></tr>
+<tr><td><a href="docs/HOW_TO_USE.zh-Hans.md">写代码的练习怎么做（路线 C）</a><br>⭐⭐⭐⭐⭐</td><td>准备做第一个练习</td></tr>
+<tr><td><a href="PROGRESS.zh-Hans.md">学习进度表</a><br>⭐⭐⭐⭐</td><td>记下进度，找下一站</td></tr>
+</tbody>
+<tbody>
+<tr><th nowrap scope="rowgroup" rowspan="3" align="center" valign="middle">学习</th><td><a href="resources/glossary.zh-Hans.md">核心名词表</a><br>⭐⭐⭐⭐⭐</td><td>查术语，例如思维链 Chain-of-Thought（CoT）</td></tr>
+<tr><td><a href="examples/README.zh-Hans.md">可运行示例入口</a><br>⭐⭐⭐⭐⭐</td><td>跑离线测试</td></tr>
+<tr><td><a href="resources/cookbook.zh-Hans.md">实战 Cookbook</a><br>⭐⭐⭐⭐</td><td>跟着示例做一个 Skill</td></tr>
+</tbody>
+<tbody>
+<tr><th nowrap scope="rowgroup" rowspan="4" align="center" valign="middle">查资料</th><td><a href="resources/README.zh-Hans.md">资源工具柜</a><br>⭐⭐⭐⭐⭐</td><td>按任务找指南或示例</td></tr>
+<tr><td><a href="RESOURCES.zh-Hans.md">完整资源清单</a><br>⭐⭐⭐⭐</td><td>找官方文档、课程和社区</td></tr>
+<tr><td><a href="resources/cli-agents-guide.zh-Hans.md">CLI Agent 选择指南</a><br>⭐⭐⭐⭐</td><td>比较终端工具</td></tr>
+<tr><td><a href="resources/courses.zh-Hans.md">课程与认证地图</a><br>⭐⭐⭐⭐</td><td>找免费课程，分清完成证书、技能徽章和认证考试</td></tr>
+</tbody>
 </table>
 </div>
 </details>

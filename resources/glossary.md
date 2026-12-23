@@ -25,7 +25,7 @@
 
 <table align="center">
 <thead>
-<tr><th>身分</th><th>白話工作</th><th>例子與邊界</th></tr>
+<tr><th scope="col">身分</th><th scope="col">白話工作</th><th scope="col">例子與邊界</th></tr>
 </thead>
 <tbody>
 <tr><td><strong>Model Provider／API（Application Programming Interface）</strong></td><td>模型公司的服務入口。</td><td><a href="https://platform.claude.com/docs/en/api/overview">Anthropic API</a>；它回傳模型結果，不是會改檔的 Agent。</td></tr>
@@ -43,7 +43,7 @@
 
 <table align="center">
 <thead>
-<tr><th>類型</th><th>英文術語</th><th>中文理解名</th><th>主要 Stage</th></tr>
+<tr><th scope="col">類型</th><th scope="col">英文術語</th><th scope="col">中文理解名</th><th scope="col">主要 Stage</th></tr>
 </thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">輸入與資訊</th><td>Prompt Engineering</td><td>提示詞設計</td><td>Stage 2</td></tr>

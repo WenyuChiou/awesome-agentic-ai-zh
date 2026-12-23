@@ -177,7 +177,7 @@ python starter_anthropic.py
 
 <div class="reader-reference-table" role="region" tabindex="0" aria-label="精選學習資源">
 <table align="center">
-<thead><tr><th>分類</th><th>資源</th><th>先學什麼</th><th>評分</th></tr></thead>
+<thead><tr><th scope="col">分類</th><th scope="col">資源</th><th scope="col">先學什麼</th><th scope="col">評分</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">模型執行</th><td><a href="https://github.com/ollama/ollama">ollama</a></td><td>先在本機跑一個模型，再讓 starter 呼叫它</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/vllm-project/vllm">vllm</a></td><td>需要伺服器級吞吐量時再學</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
