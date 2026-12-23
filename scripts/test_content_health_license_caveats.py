@@ -54,22 +54,59 @@ def test_three_locale_license_boundaries():
 def test_evidence_has_specific_sources_without_overriding_metadata():
     evidence = json.loads((ROOT / "scripts/license-review-evidence.json").read_text())
     expected = {
-        "arize-ai/phoenix", "weaviate/weaviate", "langfuse/langfuse",
-        "nirdiamant/prompt_engineering", "nirdiamant/rag_techniques",
-        "anthropics/skills", "getsentry/toolkit",
+        "ai-boost/awesome-harness-engineering", "anthropics/courses", "anthropics/skills",
+        "arize-ai/phoenix", "berriai/litellm", "cloudflare/sandbox-sdk",
+        "datawhalechina/hello-agents", "excalidraw/excalidraw-mcp", "f/prompts.chat",
+        "getsentry/toolkit", "heymrun/heym", "kaixindelele/chatpaper", "langfuse/langfuse",
+        "langgenius/dify", "moonshotai/kimi-k2", "n8n-io/n8n", "nirdiamant/prompt_engineering",
+        "nirdiamant/rag_techniques", "ryaker/outlook-mcp",
+        "tencentcloud/tencentdb-agent-memory", "weaviate/weaviate",
     }
     repositories = [item["repository"] for item in evidence]
     assert len(repositories) == len(set(repositories))
     assert set(repositories) == expected
     for item in evidence:
-        assert item["reviewed_on"] == "2026-10-05"
+        assert re.fullmatch(r"20\d{2}-\d{2}-\d{2}", item["reviewed_on"])
         assert item["source_url"].startswith("https://github.com/")
         # Shape validation only; the upstream documents were reviewed separately.
         assert re.fullmatch(r"[0-9a-f]{40}", item["source_blob_sha"])
         assert "metadata remains unchanged" in item["scope"]
 
 
+def test_a_license_named_on_a_page_is_what_github_reports_or_was_read_upstream():
+    """GitHub answers NOASSERTION for some repositories, so someone has to read their license.
+
+    A failure means: read the license upstream, correct the page, then record the file you read
+    in license-review-evidence.json. If the word is not about a license, reword the row.
+    """
+    snapshot = json.loads((ROOT / "scripts/repository-freshness-snapshot.json").read_text(encoding="utf-8"))
+    evidence = json.loads((ROOT / "scripts/license-review-evidence.json").read_text(encoding="utf-8"))
+    reported = {name: str(item["license"]) for name, item in snapshot["repositories"].items()}
+    reviewed = {item["repository"] for item in evidence}
+    license_name = re.compile(r"(?<![\w-])(?:MIT|Apache|BSD|[AL]?GPL|MPL|CC0|CC[ -]BY|ISC)(?![A-Za-z])")
+    checked, unsupported = 0, set()
+    for folder in ("", "branches", "resources", "stages", "tracks"):
+        pages = (ROOT / folder).rglob("*.md") if folder else ROOT.glob("*.md")
+        for page in pages:
+            content = page.read_text(encoding="utf-8")
+            # One table row, or one catalog entry with its License line.
+            blocks = re.findall(r"<tr\b(?:(?!<tr\b).)*?</tr>", content, re.S)
+            blocks += re.findall(r"^### \[[^\n]*(?:\n(?!#)[^\n]*)*?\n\| License \|[^\n]*", content, re.M)
+            for block in blocks:
+                names = re.findall(r"github\.com/([\w.-]+/[\w.-]+)", block.lower())
+                claims = license_name.findall(re.sub(r"<[^>]+>", " ", block.rsplit("| License |", 1)[-1]))
+                if not names or not claims or names[0] not in reported:
+                    continue
+                checked += 1
+                family = reported[names[0]].replace("-", " ")
+                if names[0] not in reviewed and not any(family.startswith(c.replace("-", " ")) for c in claims):
+                    unsupported.add(f"{page.relative_to(ROOT)}: {names[0]}")
+    assert checked > 300
+    assert not unsupported, "\n".join(sorted(unsupported))
+
+
 if __name__ == "__main__":
     test_three_locale_license_boundaries()
     test_evidence_has_specific_sources_without_overriding_metadata()
+    test_a_license_named_on_a_page_is_what_github_reports_or_was_read_upstream()
     print("Three-locale license boundary checks passed.")
