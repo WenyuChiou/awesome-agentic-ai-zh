@@ -335,6 +335,9 @@ def test_mobile_table_enhancement_ships_with_the_site():
     assert "[data-reading-table]" in css and "[data-reading-label]" in css
     # Without tablesort, the theme's sort arrow only looks clickable.
     assert "th[role=columnheader]::after { content: none; }" in css
+    # Only a phone drops the column names of the core terms; a small tablet keeps them.
+    before = css[:css.index(".md-typeset .reader-core-terms thead {")]
+    assert before[before.rindex("@media"):].startswith("@media (max-width: 600px) {")
 
 
 def test_sections_that_open_on_demand_ship_with_their_script_and_print_in_full():

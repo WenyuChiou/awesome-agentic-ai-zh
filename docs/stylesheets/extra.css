@@ -2124,7 +2124,11 @@ body :is(.md-header, .md-tabs) {
 .md-typeset .reader-core-terms th[scope="rowgroup"] { text-align: center; vertical-align: middle; }
 .md-typeset .reader-core-terms table:not([class]) td { overflow-wrap: break-word; vertical-align: top; }
 .md-typeset .reader-core-terms :is(th, td > :is(b, strong):first-of-type) { word-break: keep-all; }
-@media (max-width: 700px) {
+/* Four columns fit a small tablet, headings included, once the gaps are smaller. */
+@media screen and (min-width: 601px) and (max-width: 900px) {
+  .md-typeset .reader-core-terms table:not([class]) :is(th, td) { padding-inline: .6em; }
+}
+@media (max-width: 600px) {
   .md-typeset .reader-core-terms table:not([class]),
   .md-typeset .reader-core-terms tbody,
   .md-typeset .reader-core-terms tr,
