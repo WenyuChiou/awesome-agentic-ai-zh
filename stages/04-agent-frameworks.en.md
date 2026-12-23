@@ -83,7 +83,7 @@ The first exercise does not use `async` or `await`. Save them for when your prog
 - Suggested time: `2–3 weeks`, about `10–15 hours`. You do not need to read all 19 projects at once.
 - Use Python `3.11`. Package versions can conflict, so create a separate environment in each exercise folder. Exercise 1 specifies CrewAI `>=1.15,<2.0`.
 - Path A: Ollama exercises have no API charge; your hardware, electricity, and download time still cost something.
-- Path B uses Claude Haiku 4.5 for comparison. The standard cost per request is `input tokens ÷ 1,000,000 × $1 + output tokens ÷ 1,000,000 × $5`. An exercise can send multiple requests. Add up all requests across the five exercises to estimate the chapter total.
+- Path B uses Claude Haiku 4.5 for comparison. At the [standard rates](https://platform.claude.com/docs/en/about-claude/pricing) checked on 2026-12-22, each request costs `input tokens ÷ 1,000,000 × $1 + output tokens ÷ 1,000,000 × $5`. An exercise can send multiple requests. Add up all requests across the five exercises to estimate the chapter total.
 
 </details>
 

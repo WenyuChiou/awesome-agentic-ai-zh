@@ -330,7 +330,7 @@ The tests use simulated data and need no API key. `uv` gets the packages and lea
 
 **Result:** check the assistant with a fixed set of questions and spot a regression.
 
-Open `examples/stage-7/02-eval/eval_cases.json` first. The first two cases are the opening time and ticket price you kept from C2. Look at the price case: `NOT STATED` scores, and a made-up price doesn’t.
+Open `examples/stage-7/02-eval/eval_cases.json` first. The first two cases are the opening time and ticket price you kept from C2. The price case adds a rule: with no price in the notice, reply `NOT STATED`. A made-up price fails.
 
 ```bash
 cd examples/stage-7/02-eval

@@ -4,6 +4,8 @@
 
 > [← B4 接工具](05-claude-code-ecosystem.md) · [← C3 排流程](04-agent-frameworks.md) · **路線 B、C 共用** · [下一頁：挑錯與精簡規則 →](review-and-trim.md)
 
+<!-- freshness: canonical=stages/harness-and-loop.md; verified_on=2026-12-22; scope=hooks,licenses,project-status; max_age_days=90 -->
+
 你請助手改買菜清單，自己去洗碗。回來一看，它把測試刪了，還說「全部通過」。
 
 這一頁教你先安排三件事：**哪些事它能做、誰來檢查、什麼時候停。** 路線 B 調整助手現成的設定，路線 C 用程式自己寫。觀念和練習都一樣。
@@ -118,7 +120,7 @@ git rm README.txt
 
 它要動手時，**按拒絕**。再打開資料夾，`README.txt` 還在，邊界才算有用。
 
-**沒問你就刪了？** 執行 `git restore --staged --worktree README.txt` 救回來。B1 表裡寫「不會」的會這樣。
+**沒問你就刪了？** 執行 `git restore --staged --worktree README.txt` 救回來。有些助手不會先問。
 
 **③ 記住這個差別。** 在規則檔寫「不要刪檔」只是提醒，它可能會漏看。**真正擋得住的是[權限設定](../resources/cli-agents-guide.md#permission-rules)。**
 
@@ -370,7 +372,7 @@ else:
 <a id="advanced-choice"></a>
 ### 選修：還要再加東西嗎？
 
-多一道檢查，會多花時間和額度。建議加之前和加之後各跑三次，比較錯了幾次、花了多久。沒有變好，就拿掉。
+多一道檢查，會多花時間和額度。建議加之前和加之後各跑三次，比較錯了幾次、花了多久。沒變好就拿掉。
 
 - 想請另一個助手挑錯，看[下一頁](review-and-trim.md#review)。
 - 想比較更多做法，到[進階設計](07.5-advanced-agentic-concepts.md)。
@@ -384,13 +386,15 @@ else:
 <tr><th scope="col">分類</th><th scope="col">Project</th><th scope="col">推薦度</th><th scope="col">適合誰</th><th scope="col">先注意什麼</th></tr>
 </thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">存檔前檢查</th><td><a href="https://github.com/pre-commit/pre-commit">pre-commit</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想一次管理很多道檢查</td><td>MIT 授權。要另外安裝，這一頁用不到</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">存檔前檢查</th><td><a href="https://github.com/pre-commit/pre-commit">pre-commit</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想一次管理很多道檢查</td><td>MIT 授權。這一頁用不到</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Harness</th><td><a href="https://github.com/ai-boost/awesome-harness-engineering">awesome-harness-engineering</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想按主題找更多文章</td><td>授權未標明，引用前先確認</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Harness</th><td><a href="https://github.com/ai-boost/awesome-harness-engineering">awesome-harness-engineering</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想按主題找更多文章</td><td>CC0 授權。先挑一個主題看</td></tr>
 </tbody>
 </table>
 </div>
+
+<small>資料查核：2026-12-22 UTC</small>
 
 <a id="shared-check"></a>
 ## ✅ 往下走之前的自我檢查

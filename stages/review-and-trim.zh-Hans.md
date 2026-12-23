@@ -4,7 +4,7 @@
 
 > [← 边界、Harness 与 Loop](harness-and-loop.zh-Hans.md) · **路线 B、C 共用** · 下一站：[B5 从需求跑到合并](../tracks/cli/A3-cli-production.zh-Hans.md) · [C4 上线](07-multi-agent-production.zh-Hans.md)
 
-<!-- freshness: canonical=stages/review-and-trim.md; verified_on=2026-12-22; scope=agent-review,instruction-files,model-upgrades; max_age_days=90 -->
+<!-- freshness: canonical=stages/review-and-trim.md; verified_on=2026-12-22; scope=agent-review,instruction-files,model-upgrades,licenses,pricing; max_age_days=90 -->
 
 换了新模型，助手一次能改好几个文件，你看不完了。规则文件里还留着半年前写的“一步一步想，不要偷懒”。
 
@@ -332,7 +332,9 @@ Anthropic 的工程师发现，每多加一道步骤，都是在[补模型当时
 </table>
 </div>
 
-想先读懂，再动手写审查 Agent？看[官方教程](https://platform.claude.com/cookbook/claude-agent-sdk-pr-review-crew-pr-review-crew)，照着跑一次约 US$0.25。
+想先读懂再动手？看[官方教程](https://platform.claude.com/cookbook/claude-agent-sdk-pr-review-crew-pr-review-crew)，照着跑一次约 US$0.25。
+
+<small>资料核查：2026-12-22 UTC</small>
 
 <a id="shared-review-check"></a>
 ## ✅ 往下走之前的自我检查

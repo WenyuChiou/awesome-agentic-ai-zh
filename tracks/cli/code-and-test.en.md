@@ -4,6 +4,8 @@
 
 > [← B1 Change one line, then undo it](A1-cli-intro.en.md) · **Track B · Develop with a coding agent** · [Next: B3](A2-cli-workflow.en.md)
 
+<!-- freshness: canonical=tracks/cli/code-and-test.md; verified_on=2026-12-22; scope=licenses,project-status; max_age_days=90 -->
+
 There are 6 eggs at home, but they expired on October 5. Today is October 8, and the shopping list still says “You have enough. Nothing to buy.”
 
 At this stop, you ask an assistant to fix it. **You don’t need to know how to code.** What you learn is how to check that the fix really works.
@@ -23,7 +25,7 @@ At this stop, you ask an assistant to fix it. **You don’t need to know how to 
 <details markdown="1">
 <summary>How long does it take? Does it cost anything?</summary>
 
-About 40 minutes. The tests and Git run on your own computer for free. Exercises 3 and 4 and the last step of Exercise 5 use the assistant, and they count toward your plan’s usage.
+About 40 minutes. The tests and Git are free. When you ask an assistant to do the work, it counts toward your plan’s usage.
 
 </details>
 
@@ -226,6 +228,8 @@ When you’re done, run `git restore shopping.py test_shopping.py`. The next sta
 </tbody>
 </table>
 </div>
+
+<small>Data checked: 2026-12-22 UTC</small>
 
 <a id="b2-check"></a>
 ## ✅ Self-check before B3

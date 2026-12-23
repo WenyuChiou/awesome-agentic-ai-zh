@@ -83,7 +83,7 @@ C1 的一次来回是 `model → tool call → execute → tool result → model
 - 建议时间：`2–3 周`，约 `10–15 小时`。不用一次看完 19 个项目。
 - 用 Python `3.11` 运行示例。不同练习需要的软件包版本可能冲突，每题都在自己的文件夹创建独立环境。练习 1 用的 CrewAI 版本范围是 `>=1.15,<2.0`。
 - Path A：Ollama 练习不收 API 费；你的硬件、电力与下载时间仍有成本。
-- Path B 用 Claude Haiku 4.5 比较。每次请求的标准费用是 `输入 tokens ÷ 1,000,000 × $1 + 输出 tokens ÷ 1,000,000 × $5`。一题可能发送多次请求。把五题的所有请求加总，就能估算全章费用。
+- Path B 用 Claude Haiku 4.5 比较。按 2026-12-22 的[标准费率](https://platform.claude.com/docs/en/about-claude/pricing)，每次请求的费用是 `输入 tokens ÷ 1,000,000 × $1 + 输出 tokens ÷ 1,000,000 × $5`。一题可能发送多次请求。把五题的所有请求加总，就能估算全章费用。
 
 </details>
 

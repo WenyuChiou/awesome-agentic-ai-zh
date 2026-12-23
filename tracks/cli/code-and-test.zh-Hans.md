@@ -4,6 +4,8 @@
 
 > [← B1 改一行，再还原](A1-cli-intro.zh-Hans.md) · **路线 B · 用 Coding agent 开发** · [下一站：B3](A2-cli-workflow.zh-Hans.md)
 
+<!-- freshness: canonical=tracks/cli/code-and-test.md; verified_on=2026-12-22; scope=licenses,project-status; max_age_days=90 -->
+
 家里有 6 颗蛋，10 月 5 日就到期了。今天是 10 月 8 日，买菜清单却说“都够了，不用买”。
 
 这一站请助手修好它。**你不用会写程序**，要学的是怎么确认它真的修对了。
@@ -23,7 +25,7 @@
 <details markdown="1">
 <summary>要花多久？会收费吗？</summary>
 
-大约 40 分钟。测试和 Git 在自己的电脑上跑，不收费。练习 3、4 和练习 5 的最后一步会用到助手，照你的方案计算额度。
+大约 40 分钟。测试和 Git 不收费。请助手做事的部分，照你的方案计算额度。
 
 </details>
 
@@ -67,7 +69,7 @@ git commit -m "Start"
 
 看到 `4 files changed`，就存好了。
 
-如果出现 `Author identity unknown`，照[这里的说明](../../resources/first-python.zh-Hans.md#first-commit-author)填名字，再执行最后一行。
+出现 `Author identity unknown`？照[这里的说明](../../resources/first-python.zh-Hans.md#first-commit-author)填名字，再执行最后一行。
 
 <a id="red-light"></a>
 ### 练习 2：跑测试，看见红灯
@@ -118,7 +120,7 @@ python -m unittest
 <a id="fix-it"></a>
 ### 练习 4：让它修
 
-[切回可以改文件的模式](A1-cli-intro.zh-Hans.md#switch-mode)，在**同一个对话**里粘贴这段。换模式会重开对话的话，先复制它刚才的回答，再一起粘贴。
+[切回可以改文件的模式](A1-cli-intro.zh-Hans.md#switch-mode)，在**同一个对话**里粘贴这段。对话会重开的话，先复制它刚才的回答，一起粘贴。
 
 ```text
 照你刚才说的修。
@@ -132,13 +134,13 @@ python -m unittest
 
 它要执行指令时，看清楚是 `python -m unittest` 再同意。
 
-**还是红灯？** 把错误信息贴回去，请它再修。**建议最多试三次。** 都不行就停，用下面这行回到存档点，换个说法重来。
+**还是红灯？** 把错误信息贴回去，请它再修。**建议最多试三次。** 都不行就停，用这行回到存档点，换个说法重来。
 
 ```bash
 git restore shopping.py
 ```
 
-这行会丢掉 `shopping.py` 还没保存的修改，先看清楚文件名。
+这会丢掉 `shopping.py` 还没保存的修改，先看清楚文件名。
 
 <a id="check-it"></a>
 ### 练习 5：自己验收四件事
@@ -161,7 +163,7 @@ git status --short
 git diff
 ```
 
-看不懂就请助手逐行用白话说明。再看新加的那几行有没有直接写“蛋”。
+看不懂就请助手逐行用白话说明。再看新加的几行有没有直接写“蛋”。
 
 **④ 清单对了吗？** 执行 `python shopping.py`，应该看到“要买：蛋 3 颗”。
 
@@ -203,7 +205,7 @@ git commit -m "Rebuy expired food"
 
 ### 卡住了？先看是哪一种
 
-- **`Ran 0 tests`**　你可能不在 `shopping-list` 文件夹里。
+- **`Ran 0 tests`**　你可能不在 `shopping-list` 里。
 - **找不到 `python`**　改用 `python3`，Windows 也可以试 `py`。都不行就检查安装。
 - **找不到 `git`**　装好后，重开终端。
 - **一开始就是绿灯**　文件可能改过了。重新解压一份。
@@ -223,6 +225,8 @@ git commit -m "Rebuy expired food"
 </tbody>
 </table>
 </div>
+
+<small>资料核查：2026-12-22 UTC</small>
 
 <a id="b2-check"></a>
 ## ✅ 进 B3 前的自我检查

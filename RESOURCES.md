@@ -69,7 +69,7 @@
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">辦公文件</th><td><div data-field="entry"><strong><a href="https://github.com/anthropics/skills">skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use"><strong>用途：</strong> 閱讀 Agent Skills 範例與文件工作流程</div></td><td><div data-field="limits"><strong>狀態／限制：</strong> 官方範例；各 Claude surface 可用的內建 Skill 不完全相同</div></td></tr>
-<tr><td><div data-field="entry"><strong><a href="https://github.com/tfriedel/claude-office-skills">claude-office-skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="use"><strong>用途：</strong> 補充 Office 文件自動化流程</div></td><td><div data-field="limits"><strong>狀態／限制：</strong> 社群 Skills；檔案寫入前先備份與核對輸出</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://github.com/tfriedel/claude-office-skills">claude-office-skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="use"><strong>用途：</strong> 參考 Office 文件自動化流程</div></td><td><div data-field="limits"><strong>狀態／限制：</strong> 早期社群整理；作者建議改看官方 Skills</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://developers.google.com/workspace/guides/configure-mcp-servers">Google Workspace MCP</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use"><strong>用途：</strong> 連接 Gmail、Drive、Docs、Sheets、Slides、Calendar 與 Chat</div></td><td><div data-field="limits"><strong>狀態／限制：</strong> 官方 <strong>Developer Preview</strong>；每個產品有獨立 server，使用 OAuth 2.0，並受使用者／組織治理</div></td></tr>
 </tbody>
 <tbody>

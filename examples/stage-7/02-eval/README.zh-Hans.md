@@ -139,7 +139,7 @@ export ANTHROPIC_API_KEY="粘贴你的密钥"
 .\.venv\Scripts\python.exe test.py
 ```
 
-看到 `🎉` 表示格式没问题。出现错误时，先看最后一行，它会说哪里没写对。
+看到 `🎉` 表示格式写对了。出现错误时，先看最后一行，它会说哪里没写对。
 
 想知道助手答得对不对，照上面的 Path A 跑 `starter.py`。没过的题会列出 `id`。
 

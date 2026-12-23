@@ -251,6 +251,67 @@ knowledge_worker_product_updates:
     official_source: 'https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent'
     status: 'Phased global rollout since 2026-12-09; personal and team minis remain in preview'
 
+stage03_tools_and_skills_fact_pack:
+  canonical: 'stages/tools-and-skills.md'
+  verified_on: '2026-12-22'
+  scope: ['skills', 'connectors', 'mcp', 'memory', 'availability']
+  official_sources:
+    claude_skills: 'https://support.claude.com/en/articles/12512176'
+    claude_connectors: 'https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities'
+    claude_memory: 'https://support.claude.com/en/articles/11817273'
+    agent_skills_specification: 'https://agentskills.io/'
+    mcp_intro: 'https://modelcontextprotocol.io/docs/getting-started/intro'
+
+shared_harness_fact_pack:
+  canonical: 'stages/harness-and-loop.md'
+  verified_on: '2026-12-22'
+  scope: ['hooks', 'licenses', 'project-status']
+  official_sources:
+    claude_code_hooks: 'https://code.claude.com/docs/en/hooks'
+    agent_loop: 'https://code.claude.com/docs/en/agent-sdk/agent-loop'
+    long_running_harness: 'https://www.anthropic.com/research/harness-design-long-running-apps'
+    pre_commit: 'https://github.com/pre-commit/pre-commit'
+    awesome_harness_license: 'https://github.com/ai-boost/awesome-harness-engineering/blob/main/LICENSE'
+  notes:
+    licenses: 'GitHub reports NOASSERTION for awesome-harness-engineering, but its LICENSE file is CC0 1.0.'
+
+shared_review_fact_pack:
+  canonical: 'stages/review-and-trim.md'
+  verified_on: '2026-12-22'
+  scope: ['agent-review', 'instruction-files', 'model-upgrades', 'licenses', 'pricing']
+  official_sources:
+    anthropic_fewer_rules: 'https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/'
+    anthropic_code_review: 'https://claude.dev/blog/solving-code-review-at-anthropic/'
+    anthropic_step_checks: 'https://claude.dev/blog/unhobbling-agent-harnesses/'
+    anthropic_review_numbers: 'https://claude.com/resources/articles/code-review'
+    anthropic_best_practices: 'https://claude.dev/blog/rethinking-claude-code-best-practices/'
+    openai_harness_engineering: 'https://openai.com/index/harness-engineering/'
+    openai_review_rules: 'https://developers.openai.com/blog/custom-code-review-rules-for-codex'
+    openai_lean_agents_md: 'https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra'
+    langchain_benchmark: 'https://www.langchain.com/blog/how-we-benchmark-deep-agents'
+    context_files_paper: 'https://arxiv.org/abs/2602.11988'
+    claude_code_review: 'https://code.claude.com/docs/en/code-review'
+    claude_code_memory: 'https://code.claude.com/docs/en/memory'
+    codex_review: 'https://learn.chatgpt.com/docs/code-review'
+    codex_github_review: 'https://learn.chatgpt.com/docs/third-party/github'
+    copilot_code_review: 'https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/copilot-code-review'
+    grok_build_bugbot: 'https://docs.grok.com/build/agents-window/bugbot'
+    agents_md: 'https://github.com/agentsmd/agents.md'
+    review_crew: 'https://github.com/anthropics/claude-quickstarts/tree/main/pr-review-crew'
+    review_crew_tutorial: 'https://platform.claude.com/cookbook/claude-agent-sdk-pr-review-crew-pr-review-crew'
+  notes:
+    scope_limit: 'Review commands come from official docs and were not run. Run costs are the figures the authors published.'
+
+track_b2_fact_pack:
+  canonical: 'tracks/cli/code-and-test.md'
+  verified_on: '2026-12-22'
+  scope: ['licenses', 'project-status']
+  official_sources:
+    learn_git_branching: 'https://github.com/pcottle/learnGitBranching'
+    pytest: 'https://github.com/pytest-dev/pytest'
+    python_unittest: 'https://docs.python.org/3/library/unittest.html'
+    claude_code_best_practices: 'https://code.claude.com/docs/en/best-practices'
+
 track_a2_fact_pack:
   canonical: 'tracks/cli/A2-cli-workflow.md'
   verified_on: '2026-12-18'
@@ -756,6 +817,18 @@ verified_pages:
     max_age_days: 90
   - canonical: 'tracks/cli/A1-cli-intro.md'
     required_scopes: ['cli-tools', 'access', 'permissions', 'maintenance']
+    max_age_days: 90
+  - canonical: 'tracks/cli/code-and-test.md'
+    required_scopes: ['licenses', 'project-status']
+    max_age_days: 90
+  - canonical: 'stages/tools-and-skills.md'
+    required_scopes: ['skills', 'connectors', 'mcp', 'memory', 'availability']
+    max_age_days: 90
+  - canonical: 'stages/harness-and-loop.md'
+    required_scopes: ['hooks', 'licenses', 'project-status']
+    max_age_days: 90
+  - canonical: 'stages/review-and-trim.md'
+    required_scopes: ['agent-review', 'instruction-files', 'model-upgrades', 'licenses', 'pricing']
     max_age_days: 90
   - canonical: 'stages/02-prompt-engineering.md'
     required_scopes: ['models', 'pricing', 'availability', 'licenses', 'maintenance']

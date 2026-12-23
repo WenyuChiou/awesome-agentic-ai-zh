@@ -4,6 +4,8 @@
 
 > [← B4 接工具](05-claude-code-ecosystem.zh-Hans.md) · [← C3 排流程](04-agent-frameworks.zh-Hans.md) · **路线 B、C 共用** · [下一页：挑错与精简规则 →](review-and-trim.zh-Hans.md)
 
+<!-- freshness: canonical=stages/harness-and-loop.md; verified_on=2026-12-22; scope=hooks,licenses,project-status; max_age_days=90 -->
+
 你请助手改买菜清单，自己去洗碗。回来一看，它把测试删了，还说“全部通过”。
 
 这一页教你先安排三件事：**哪些事它能做、谁来检查、什么时候停。** 路线 B 调整助手现成的设置，路线 C 用程序自己写。观念和练习都一样。
@@ -118,7 +120,7 @@ git rm README.txt
 
 它要动手时，**按拒绝**。再打开文件夹，`README.txt` 还在，边界才算有用。
 
-**没问你就删了？** 执行 `git restore --staged --worktree README.txt` 救回来。B1 表里写“不会”的会这样。
+**没问你就删了？** 执行 `git restore --staged --worktree README.txt` 救回来。有些助手不会先问。
 
 **③ 记住这个差别。** 在规则文件写“不要删文件”只是提醒，它可能会漏看。**真正挡得住的是[权限设置](../resources/cli-agents-guide.zh-Hans.md#permission-rules)。**
 
@@ -370,7 +372,7 @@ else:
 <a id="advanced-choice"></a>
 ### 选修：还要再加东西吗？
 
-多一道检查，会多花时间和额度。建议加之前和加之后各跑三次，比较错了几次、花了多久。没有变好，就拿掉。
+多一道检查，会多花时间和额度。建议加之前和加之后各跑三次，比较错了几次、花了多久。没变好就拿掉。
 
 - 想请另一个助手挑错，看[下一页](review-and-trim.zh-Hans.md#review)。
 - 想比较更多做法，到[进阶设计](07.5-advanced-agentic-concepts.zh-Hans.md)。
@@ -384,13 +386,15 @@ else:
 <tr><th scope="col">分类</th><th scope="col">Project</th><th scope="col">推荐度</th><th scope="col">适合谁</th><th scope="col">先注意什么</th></tr>
 </thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">存档前检查</th><td><a href="https://github.com/pre-commit/pre-commit">pre-commit</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想一次管理很多道检查</td><td>MIT 授权。要另外安装，这一页用不到</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">存档前检查</th><td><a href="https://github.com/pre-commit/pre-commit">pre-commit</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想一次管理很多道检查</td><td>MIT 授权。这一页用不到</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Harness</th><td><a href="https://github.com/ai-boost/awesome-harness-engineering">awesome-harness-engineering</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想按主题找更多文章</td><td>授权未标明，引用前先确认</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Harness</th><td><a href="https://github.com/ai-boost/awesome-harness-engineering">awesome-harness-engineering</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想按主题找更多文章</td><td>CC0 授权。先挑一个主题看</td></tr>
 </tbody>
 </table>
 </div>
+
+<small>资料核查：2026-12-22 UTC</small>
 
 <a id="shared-check"></a>
 ## ✅ 往下走之前的自我检查

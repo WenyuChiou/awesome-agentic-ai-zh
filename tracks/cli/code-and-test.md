@@ -4,6 +4,8 @@
 
 > [← B1 改一行，再還原](A1-cli-intro.md) · **路線 B · 用 Coding agent 開發** · [下一站：B3](A2-cli-workflow.md)
 
+<!-- freshness: canonical=tracks/cli/code-and-test.md; verified_on=2026-12-22; scope=licenses,project-status; max_age_days=90 -->
+
 家裡有 6 顆蛋，10 月 5 日就到期了。今天是 10 月 8 日，買菜清單卻說「都夠了，不用買」。
 
 這一站請助手修好它。**你不用會寫程式**，要學的是怎麼確認它真的修對了。
@@ -23,7 +25,7 @@
 <details markdown="1">
 <summary>要花多久？會收費嗎？</summary>
 
-大約 40 分鐘。測試和 Git 在自己的電腦上跑，不收費。練習 3、4 和練習 5 的最後一步會用到助手，照你的方案計算額度。
+大約 40 分鐘。測試和 Git 不收費。請助手做事的部分，照你的方案計算額度。
 
 </details>
 
@@ -67,7 +69,7 @@ git commit -m "Start"
 
 看到 `4 files changed`，就存好了。
 
-出現 `Author identity unknown` 的話，照[這裡的說明](../../resources/first-python.md#first-commit-author)填名字，再執行最後一行。
+出現 `Author identity unknown`？照[這裡的說明](../../resources/first-python.md#first-commit-author)填名字，再執行最後一行。
 
 <a id="red-light"></a>
 ### 練習 2：跑測試，看見紅燈
@@ -118,7 +120,7 @@ python -m unittest
 <a id="fix-it"></a>
 ### 練習 4：讓它修
 
-[切回可以改檔的模式](A1-cli-intro.md#switch-mode)，在**同一個對話**裡貼上這段。換模式會重開對話的話，先複製它剛才的回答，再一起貼上。
+[切回可以改檔的模式](A1-cli-intro.md#switch-mode)，在**同一個對話**裡貼上這段。對話會重開的話，先複製它剛才的回答，一起貼上。
 
 ```text
 照你剛才說的修。
@@ -132,13 +134,13 @@ python -m unittest
 
 它要執行指令時，看清楚是 `python -m unittest` 再同意。
 
-**還是紅燈？** 把錯誤訊息貼回去，請它再修。**建議最多試三次。** 都不行就停，用下面這行回到存檔點，換個說法重來。
+**還是紅燈？** 把錯誤訊息貼回去，請它再修。**建議最多試三次。** 都不行就停，用這行回到存檔點，換個說法重來。
 
 ```bash
 git restore shopping.py
 ```
 
-這行會丟掉 `shopping.py` 還沒存檔的修改，先看清楚檔名。
+這會丟掉 `shopping.py` 還沒存檔的修改，先看清楚檔名。
 
 <a id="check-it"></a>
 ### 練習 5：自己驗收四件事
@@ -161,7 +163,7 @@ git status --short
 git diff
 ```
 
-看不懂就請助手逐行用白話說明。再看新加的那幾行有沒有直接寫「蛋」。
+看不懂就請助手逐行用白話說明。再看新加的幾行有沒有直接寫「蛋」。
 
 **④ 清單對了嗎？** 執行 `python shopping.py`，應該看到「要買：蛋 3 顆」。
 
@@ -203,7 +205,7 @@ git commit -m "Rebuy expired food"
 
 ### 卡住了？先看是哪一種
 
-- **`Ran 0 tests`**　你可能不在 `shopping-list` 資料夾裡。
+- **`Ran 0 tests`**　你可能不在 `shopping-list` 裡。
 - **找不到 `python`**　改用 `python3`，Windows 也可以試 `py`。都不行就檢查安裝。
 - **找不到 `git`**　裝好後，重開終端機。
 - **一開始就是綠燈**　檔案可能改過了。重新解壓一份。
@@ -223,6 +225,8 @@ git commit -m "Rebuy expired food"
 </tbody>
 </table>
 </div>
+
+<small>資料查核：2026-12-22 UTC</small>
 
 <a id="b2-check"></a>
 ## ✅ 進 B3 前的自我檢查

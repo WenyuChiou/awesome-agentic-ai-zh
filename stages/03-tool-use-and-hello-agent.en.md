@@ -587,7 +587,7 @@ Taipei 26°C (sample data)
 Please name a city first
 ```
 
-The third line matters most. **With no city, the tool stops the request itself. It does not rely on the model to remember.**
+Look at the third line. **With no city, the tool stops the request itself. It does not rely on the model to remember.**
 
 **④ Connect it to a ready-made assistant.** The assistant starts it from another folder, so it needs full paths. Run this in the same terminal. It prints two lines: where Python is, and where the server is.
 

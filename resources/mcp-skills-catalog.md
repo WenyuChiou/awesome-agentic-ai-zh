@@ -68,6 +68,8 @@
 16. [網頁搜尋 / 檢索（Web Search / Retrieval）](#16-網頁搜尋--檢索web-search--retrieval)
 17. [資安 / MCP 安全治理](#17-資安--mcp-安全治理)
 
+<small>授權與封存狀態查核：2026-12-22 UTC</small>
+
 ---
 
 ## 1. 筆記 / 知識庫
@@ -263,14 +265,14 @@
 
 | 欄位 | 內容 |
 |:---|:---|
-| License | NOASSERTION |
-| 推薦度 | ⭐⭐⭐（補強版 Office skill） |
+| License | NOASSERTION（沒有授權檔，建議改用官方版） |
+| 推薦度 | ⭐⭐⭐（官方公開前的整理版） |
 
 </div>
 
-**教什麼**：補強 anthropics/skills 沒覆蓋到的 Office workflow（automation、進階格式）。
-**適合誰**：覺得官方 docx/xlsx/pptx skill 不夠細的人。
-**備註**：跟 anthropics/skills 是補充關係，不是替代。
+**教什麼**：看 Claude 處理 Word、Excel、PowerPoint 和 PDF 時用的腳本與流程。
+**適合誰**：想拿早期版本和官方版比較的人。
+**備註**：作者 2026-04-01 在 README 建議改看官方的 anthropics/skills，那邊比較可能持續更新。
 
 ### [xberg-io/xberg](https://github.com/xberg-io/xberg) ⭐⭐⭐⭐
 
@@ -278,7 +280,7 @@
 
 | 欄位 | 內容 |
 |:---|:---|
-| License | NOASSERTION |
+| License | MIT |
 | 推薦度 | ⭐⭐⭐⭐ |
 
 </div>
@@ -375,7 +377,7 @@ Microsoft 365 整合會沿用組織權限；公司帳號先問管理員的政策
 
 | 欄位 | 內容 |
 |:---|:---|
-| License | NOASSERTION |
+| License | MIT（寫在 `package.json`，沒有 LICENSE 檔） |
 | 推薦度 | ⭐⭐⭐（只 Outlook） |
 
 </div>
@@ -796,7 +798,7 @@ Microsoft 365 整合會沿用組織權限；公司帳號先問管理員的政策
 
 | 欄位 | 內容 |
 |:---|:---|
-| License | NOASSERTION |
+| License | MIT（寫在 README，沒有 LICENSE 檔） |
 | 推薦度 | ⭐⭐⭐⭐⭐（**Excalidraw 官方**） |
 
 </div>

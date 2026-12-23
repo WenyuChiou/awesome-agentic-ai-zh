@@ -4,7 +4,7 @@
 
 > [← Boundaries, harness, and loop](harness-and-loop.en.md) · **Shared by Tracks B and C** · Next: [B5 From request to merge](../tracks/cli/A3-cli-production.en.md) · [C4 Go live](07-multi-agent-production.en.md)
 
-<!-- freshness: canonical=stages/review-and-trim.md; verified_on=2026-12-22; scope=agent-review,instruction-files,model-upgrades; max_age_days=90 -->
+<!-- freshness: canonical=stages/review-and-trim.md; verified_on=2026-12-22; scope=agent-review,instruction-files,model-upgrades,licenses,pricing; max_age_days=90 -->
 
 You switch to a new model. The assistant now changes several files at once, more than you can read. Your rules file still says “Think step by step. Don’t be lazy,” which you wrote six months ago.
 
@@ -348,6 +348,8 @@ Most of these companies measured their own tools, so your numbers may differ. Th
 </div>
 
 Want to understand it before you build your own? Read the [official tutorial](https://platform.claude.com/cookbook/claude-agent-sdk-pr-review-crew-pr-review-crew). One run costs about US$0.25.
+
+<small>Data checked: 2026-12-22 UTC</small>
 
 <a id="shared-review-check"></a>
 ## ✅ Self-check before you move on

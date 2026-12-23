@@ -4,6 +4,8 @@
 
 > [← B4 Connect a tool](05-claude-code-ecosystem.en.md) · [← C3 Arrange the workflow](04-agent-frameworks.en.md) · **Shared by Tracks B and C** · [Next: Reviews and shorter rules →](review-and-trim.en.md)
 
+<!-- freshness: canonical=stages/harness-and-loop.md; verified_on=2026-12-22; scope=hooks,licenses,project-status; max_age_days=90 -->
+
 You ask the assistant to change the shopping list and go to wash the dishes. When you come back, it has deleted the tests and says, “All passed.”
 
 This page helps you settle three things first: **what it may do, who checks the work, and when it stops.** Track B adjusts the settings an assistant already has. Track C writes them in code. The ideas are the same, so you do the exercises together.
@@ -118,7 +120,7 @@ git rm README.txt
 
 When it is about to act, **press reject**. Then open the folder. The boundary works only if `README.txt` is still there.
 
-**Did it delete the file without asking?** Run `git restore --staged --worktree README.txt` to get it back. Assistants marked “No” in the B1 table may do this.
+**Did it delete the file without asking?** Run `git restore --staged --worktree README.txt` to get it back. Some assistants don’t ask first.
 
 **③ Remember the difference.** Writing “do not delete files” in a rules file is only a reminder, and the assistant may miss it. **The [permission settings](../resources/cli-agents-guide.en.md#permission-rules) are what actually block it.**
 
@@ -398,13 +400,15 @@ Every extra check costs time and usage. Try the same task three times before you
 <tr><th scope="col">Category</th><th scope="col">Project</th><th scope="col">Rating</th><th scope="col">Good for</th><th scope="col">Know first</th></tr>
 </thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Checks before a commit</th><td><a href="https://github.com/pre-commit/pre-commit">pre-commit</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Managing many checks in one place</td><td>MIT license. Needs a separate install. This page does not use it</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Checks before a commit</th><td><a href="https://github.com/pre-commit/pre-commit">pre-commit</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Managing many checks in one place</td><td>MIT license. This page does not use it</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Harness</th><td><a href="https://github.com/ai-boost/awesome-harness-engineering">awesome-harness-engineering</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Finding more articles by topic</td><td>No license stated, so check before reusing it</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Harness</th><td><a href="https://github.com/ai-boost/awesome-harness-engineering">awesome-harness-engineering</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Finding more articles by topic</td><td>CC0 license. Pick one topic to start with</td></tr>
 </tbody>
 </table>
 </div>
+
+<small>Data checked: 2026-12-22 UTC</small>
 
 <a id="shared-check"></a>
 ## ✅ Self-check before you move on

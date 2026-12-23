@@ -198,6 +198,8 @@ uv run --python 3.12 --with openai python practice_1.py
 
 **单次预算。** 本地 Ollama 的 API 费用是 $0。云端 Anthropic Haiku 5.5 按用量计费。每百万输入／输出 token 的美元费率，提示不超过 100K token 时为 `$0.10/$0.50`，超过时为 `$0.50/$2.50`。
 
+<small>费率核查 · 2026-12-22 UTC</small>
+
 **阶段预算。** 本地反复运行仍为 $0。云端累加 3–5 次的实际费用。
 
 <details markdown="1" open>
@@ -537,6 +539,8 @@ print("\n✅ 练习 3 通过（Anthropic）— 已计算本次成本；跨模型
   </tbody>
 </table>
 </div>
+
+<small>资料核查 · 2026-12-22 UTC</small>
 
 ## 🧪 选做练习 4–6
 

@@ -68,6 +68,8 @@ Installation and testing belong in [B4](../stages/05-claude-code-ecosystem.en.md
 16. [Web Search / Retrieval](#16-web-search--retrieval)
 17. [Security / MCP Governance](#17-security--mcp-governance)
 
+<small>Licenses and archive status checked: 2026-12-22 UTC</small>
+
 ---
 
 <a id="1-notes--knowledge-base"></a>
@@ -263,14 +265,14 @@ Before an Agent creates or edits documents, back up the originals and check the 
 
 | Field | Value |
 |:---|:---|
-| License | NOASSERTION |
-| Rating | ⭐⭐⭐ (Office skill add-on) |
+| License | NOASSERTION (no license file; use the official repo instead) |
+| Rating | ⭐⭐⭐ (collected before the official release) |
 
 </div>
 
-**What it does**: extends `anthropics/skills` with Office workflows it doesn't cover (automation, advanced formatting).
-**Audience**: people who find the official docx/xlsx/pptx skills too coarse-grained.
-**Notes**: complements `anthropics/skills`, not a replacement.
+**What it does**: shows the scripts and workflows Claude used for Word, Excel, PowerPoint, and PDF files.
+**Audience**: people who want to compare this early version with the official one.
+**Notes**: on 2026-04-01 the author's README began recommending the official `anthropics/skills`, which is more likely to get updates.
 
 ### [xberg-io/xberg](https://github.com/xberg-io/xberg) ⭐⭐⭐⭐
 
@@ -278,7 +280,7 @@ Before an Agent creates or edits documents, back up the originals and check the 
 
 | Field | Value |
 |:---|:---|
-| License | NOASSERTION |
+| License | MIT |
 | Rating | ⭐⭐⭐⭐ |
 
 </div>
@@ -373,7 +375,7 @@ Microsoft 365 integrations inherit your organization's permissions; for a work a
 
 | Field | Value |
 |:---|:---|
-| License | NOASSERTION |
+| License | MIT (stated in `package.json`; no LICENSE file) |
 | Rating | ⭐⭐⭐ (Outlook only) |
 
 </div>
@@ -790,7 +792,7 @@ Design tools may change real assets; copy a test file first, then let the Agent 
 
 | Field | Value |
 |:---|:---|
-| License | NOASSERTION |
+| License | MIT (stated in the README; no LICENSE file) |
 | Rating | ⭐⭐⭐⭐⭐ (**Excalidraw official**) |
 
 </div>

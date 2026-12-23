@@ -334,7 +334,7 @@ Anthropic 的 [Agent Eval 指南](https://www.anthropic.com/engineering/demystif
 
 **成果：** 用固定考题检查助手，找出退步的题目。
 
-先打开 `examples/stage-7/02-eval/eval_cases.json`。前两题就是 C2 留下的星光馆开馆时间和票价。看看票价那题：回 `NOT STATED`（没写）才给分，编个价钱就不给。
+先打开 `examples/stage-7/02-eval/eval_cases.json`。前两题就是 C2 留下的星光馆开馆时间和票价。票价那题多一条规定：公告没写就回 `NOT STATED`，乱编不给分。
 
 ```bash
 cd examples/stage-7/02-eval

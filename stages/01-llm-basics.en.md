@@ -198,6 +198,8 @@ uv run --python 3.12 --with openai python practice_1.py
 
 **Per-call budget.** Ollama has a $0 model API charge. For Anthropic Haiku 5.5, use the input and output counts from your call. The rate is $0.10/$0.50 for prompts up to 100K tokens and $0.50/$2.50 for longer prompts. Both are USD per million input/output tokens.
 
+<small>Rates checked · 2026-12-22 UTC</small>
+
 **Stage budget.** Local runs still cost $0 in model API fees. Add up the actual charges from 3–5 cloud runs.
 
 <details markdown="1" open>
@@ -542,6 +544,8 @@ For code, try the official examples. For training, pick a Chinese tutorial or En
   </tbody>
 </table>
 </div>
+
+<small>Data checked · 2026-12-22 UTC</small>
 
 ## 🧪 Optional Exercises 4–6
 
