@@ -708,6 +708,10 @@ def test_a_long_chinese_title_breaks_between_phrases():
     assert phrases("先試一次…再說") == ["先試一次…", "再說"]
     assert phrases("先準備一封信和一列資料") == ["先準備一封信", "和一列資料"]
     assert phrases("讓助手操作網頁和電腦") == ["讓助手操作網頁", "和電腦"]
+    # 和 and 寫成 inside a longer word stay whole: 和平, 溫和, 改寫成.
+    assert phrases("讓團隊和平共處的規則") == ["讓團隊和平共處的規則"]
+    assert phrases("讓語氣保持溫和的三個方法") == ["讓語氣保持溫和的", "三個方法"]
+    assert phrases("把這段話改寫成三點") == ["把這段話改寫成三點"]
     assert phrases("哪些步驟能交給助手幫忙？", "summary") == ["哪些步驟能交給", "助手幫忙？"]
     # Short titles, 目的, code and running text stay as they are.
     for title, tag in (
@@ -927,8 +931,8 @@ def test_every_closed_section_of_the_home_page_says_what_it_holds(tmp_path, suff
 
 
 @pytest.mark.parametrize("steps,names", [
-    # Safari may end a line after the comma, as in the title itself.
-    (["練習 1：先看，不改", "練習 2：改一行，再還原"], ["先看，<wbr>不改", "改一行，<wbr>再還原"]),
+    # Safari may end a line after the comma or between two phrases, as in the title itself.
+    (["練習 1：先看，不改", "練習 2：把會議紀錄整理成待辦清單"], ["先看，<wbr>不改", "把會議紀錄<wbr>整理成待辦清單"]),
     (["A1 · 交代事情", "A2 · 連接", "A3 · 做成 Skill", "A4 · 串起來"], ["交代事情", "連接", "做成 Skill", "串起來"]),
     # Four names at most. With more steps, the fourth line counts the rest.
     ([f"練習 {n}：第 {n} 題" for n in range(1, 6)], ["第 1 題", "第 2 題", "第 3 題", "還有 2 個"]),
