@@ -768,6 +768,16 @@ def test_every_page_goes_through_the_last_line_rule():
     assert html == '<p>看看 Agent Loop 怎麼<span class="aaz-whole">停止。</span></p>'
 
 
+def test_a_link_keeps_its_underline_when_its_words_are_held_together():
+    # A navigation card is a link with a span inside and has no underline. These spans only stop a line break.
+    page = SimpleNamespace(url="resources/glossary/", file=SimpleNamespace(src_path="resources/glossary.md"))
+    html = hooks.on_page_content('<p>先查<a href="x">核心名詞表</a></p>', page=page, config=None, files=None)
+    assert '<a href="x">核心名<span class="aaz-whole">詞表</span></a>' in html
+    css = (ROOT / "docs/stylesheets/extra.css").read_text(encoding="utf-8")
+    rule = re.search(r":where\(a:not\(\[class\], :has\(([^{]*)\{\s*text-decoration: underline;", css)
+    assert rule and "> span:not(.aaz-whole, .aaz-name, .aaz-code-word, .aaz-date)" in rule[1]
+
+
 def _lesson(*titles, step="", paragraphs=12):
     """A page long enough to fold: an opening, then sections of plain paragraphs."""
     sections = [f'<h2 id="s{n}">{title}</h2>\n' + step + "<p>內容</p>\n" * paragraphs

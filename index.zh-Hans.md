@@ -214,21 +214,21 @@ Stage 0–3 是共用基础。想直接用助手就选 A，想改文件或写程
     <span class="aaz-glyph aaz-glyph--setup" aria-hidden="true"></span>
     <span class="aaz-route-label">Stage 0</span>
     <span class="aaz-route-title">认识 AI 智能体</span>
-    <span class="aaz-route-result">个人助手也算 AI Agent 吗？ 看看它怎么调整行程，什么事该先问你。</span>
+    <span class="aaz-route-result">个人助手也算 AI Agent 吗？看看它怎么调整行程，什么事该先问你。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/01-llm-basics.zh-Hans.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--model" aria-hidden="true"></span>
     <span class="aaz-route-label">Stage 1</span>
     <span class="aaz-route-title">认识语言模型</span>
-    <span class="aaz-route-result">AI 智能体的“大脑”是什么？ 看看语言模型如何回答，哪些信息需要另外查。</span>
+    <span class="aaz-route-result">AI 智能体的“大脑”是什么？看看语言模型如何回答，哪些信息需要另外查。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/02-prompt-engineering.zh-Hans.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--prompt" aria-hidden="true"></span>
     <span class="aaz-route-label">Stage 2</span>
     <span class="aaz-route-title">提示词设计</span>
-    <span class="aaz-route-result">怎么说，助手才知道我要什么？ 用东京行程练习写提示词，检查每天的安排会不会太赶。</span>
+    <span class="aaz-route-result">怎么说，助手才知道我要什么？用东京行程练习写提示词，检查每天的安排会不会太赶。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/tools-and-skills.zh-Hans.md" class="aaz-route-link">
@@ -247,7 +247,7 @@ Stage 0–3 是共用基础。想直接用助手就选 A，想改文件或写程
     <span class="aaz-glyph aaz-glyph--prompt" aria-hidden="true"></span>
     <span class="aaz-route-label">A1</span>
     <span class="aaz-route-title">交代事情</span>
-    <span class="aaz-route-result">朋友没说几点，助手会自己猜吗？ 核对提醒草稿，确认消息还没发送。</span>
+    <span class="aaz-route-result">朋友没说几点，助手会自己猜吗？核对提醒草稿，确认消息还没发送。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="branches/for-everyday-users.zh-Hans.md#agent-permissions" class="aaz-route-link">

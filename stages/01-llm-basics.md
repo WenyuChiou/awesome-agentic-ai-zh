@@ -129,7 +129,7 @@
 
 ![上排第 1 到 3 格是資料、預訓練和基礎模型。第 4 格是後訓練，用 SFT、DPO、RLHF 三種方法教。第 5 格是指令模型。右下第 6 格是推論，讀這次的問題，寫出回答。左下是 Agent 系統，有提示詞、先查再答（RAG）、記憶、工具和執行架構，箭頭指向推論。](../resources/diagrams/model-lifecycle-to-agent.png)
 
-還有其他做法。**群組相對策略最佳化** Group Relative Policy Optimization（GRPO） 會比較同一題的多個回答。**參數高效微調** Parameter-Efficient Fine-Tuning（PEFT） 只調整少量參數，例如**低秩調適** Low-Rank Adaptation（LoRA）只訓練額外加上的小矩陣。
+還有其他做法。**群組相對策略最佳化** Group Relative Policy Optimization（GRPO）會比較同一題的多個回答。**參數高效微調** Parameter-Efficient Fine-Tuning（PEFT）只調整少量參數，例如**低秩調適** Low-Rank Adaptation（LoRA）只訓練額外加上的小矩陣。
 
 讓小模型跟著另一個模型學叫**蒸餾（Distillation）**。用較少位元表示數值叫**量化（Quantization）**。詳見[模型訓練與調整選修指南](../resources/model-training-guide.md)。
 

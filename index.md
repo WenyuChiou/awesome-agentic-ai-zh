@@ -214,21 +214,21 @@ Stage 0–3 是共用基礎。想直接用助手就選 A，想改檔案或寫程
     <span class="aaz-glyph aaz-glyph--setup" aria-hidden="true"></span>
     <span class="aaz-route-label">Stage 0</span>
     <span class="aaz-route-title">認識 AI 代理人</span>
-    <span class="aaz-route-result">個人助手也算 AI Agent 嗎？ 看看它怎麼改行程，什麼事該先問你。</span>
+    <span class="aaz-route-result">個人助手也算 AI Agent 嗎？看看它怎麼改行程，什麼事該先問你。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/01-llm-basics.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--model" aria-hidden="true"></span>
     <span class="aaz-route-label">Stage 1</span>
     <span class="aaz-route-title">認識語言模型</span>
-    <span class="aaz-route-result">AI 代理人的「大腦」是什麼？ 看語言模型怎麼回答，哪些資訊得另外查。</span>
+    <span class="aaz-route-result">AI 代理人的「大腦」是什麼？看語言模型怎麼回答，哪些資訊得另外查。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/02-prompt-engineering.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--prompt" aria-hidden="true"></span>
     <span class="aaz-route-label">Stage 2</span>
     <span class="aaz-route-title">提示詞設計</span>
-    <span class="aaz-route-result">怎麼說，助手才知道我要什麼？ 用東京行程練習寫提示詞，檢查每天安排得會不會太趕。</span>
+    <span class="aaz-route-result">怎麼說，助手才知道我要什麼？用東京行程練習寫提示詞，檢查每天安排得會不會太趕。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/tools-and-skills.md" class="aaz-route-link">
@@ -247,7 +247,7 @@ Stage 0–3 是共用基礎。想直接用助手就選 A，想改檔案或寫程
     <span class="aaz-glyph aaz-glyph--prompt" aria-hidden="true"></span>
     <span class="aaz-route-label">A1</span>
     <span class="aaz-route-title">交代事情</span>
-    <span class="aaz-route-result">朋友沒說幾點，助手會自己猜嗎？ 核對提醒草稿，確認訊息還沒送出。</span>
+    <span class="aaz-route-result">朋友沒說幾點，助手會自己猜嗎？核對提醒草稿，確認訊息還沒送出。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="branches/for-everyday-users.md#agent-permissions" class="aaz-route-link">

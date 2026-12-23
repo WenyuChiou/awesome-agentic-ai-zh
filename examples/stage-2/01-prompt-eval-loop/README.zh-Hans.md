@@ -86,7 +86,7 @@ python starter_anthropic.py --live
 
 常见卡点：
 
-- 回答是 `billing， 因为……`：本练习会判错，因为输出规则要求只返回一个标签。
+- 回答是 `billing，因为……`：本练习会判错，因为输出规则要求只返回一个标签。
 - Ollama 连不上：先确认 `ollama serve` 仍在运行。
 - Anthropic 报认证错误：确认 key 在环境变量中，不要写进程序或 commit。
 - 改进版没有加分：这是正常结果。记下分数，再一次只改一件事。

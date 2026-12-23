@@ -94,10 +94,10 @@
 <a id="结业项目--capstone"></a>
 ## 结业专题 / Capstone
 
-结业专题选一条路线就好。 [查看题目和评分表](CAPSTONE.zh-Hans.md)
+结业专题选一条路线就好。[查看题目和评分表](CAPSTONE.zh-Hans.md)
 
-- [ ] **路线 A、B 专题** — 我核对了两批信和商品页，更新同一份 Excel，能说明两版周报为什么不同。 [看题目](CAPSTONE.zh-Hans.md#track-a-project)
-- [ ] **路线 C 专题** — 我做了一个比价工具。它会等我确认才改表。更新失败能回到上一版。别人照着做也能得到一样的结果。 [看题目](CAPSTONE.zh-Hans.md#track-b-project)
+- [ ] **路线 A、B 专题** — 我核对了两批信和商品页，更新同一份 Excel，能说明两版周报为什么不同。[看题目](CAPSTONE.zh-Hans.md#track-a-project)
+- [ ] **路线 C 专题** — 我做了一个比价工具。它会等我确认才改表。更新失败能回到上一版。别人照着做也能得到一样的结果。[看题目](CAPSTONE.zh-Hans.md#track-b-project)
 
 ---
 

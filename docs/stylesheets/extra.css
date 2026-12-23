@@ -178,8 +178,9 @@ body[data-md-color-scheme][data-md-color-primary] {
 }
 
 /* Links in running text are recognizable without relying on color.
-   Navigation cards and image links keep their own treatment. */
-.md-content__inner :where(p, li) :where(a:not([class], :has(> img, > picture, > span))) {
+   Navigation cards and image links keep their own treatment. A span that only
+   keeps a few words on one line does not make a card. */
+.md-content__inner :where(p, li) :where(a:not([class], :has(> img, > picture, > span:not(.aaz-whole, .aaz-name, .aaz-code-word, .aaz-date)))) {
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
   text-decoration-thickness: 1px;

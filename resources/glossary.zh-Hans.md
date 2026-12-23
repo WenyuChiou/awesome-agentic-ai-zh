@@ -196,15 +196,15 @@
 
 ### RLHF / RL
 
-**RLHF**（Reinforcement Learning from Human Feedback）/RL（Reinforcement Learning） 用人类或规则的反馈来训练模型。反馈设计错误时，模型也可能学会钻评分漏洞，所以仍要做独立 Eval。
+**RLHF**（Reinforcement Learning from Human Feedback）/RL（Reinforcement Learning）用人类或规则的反馈来训练模型。反馈设计错误时，模型也可能学会钻评分漏洞，所以仍要做独立 Eval。
 
 ### GRPO
 
-**GRPO**（Group Relative Policy Optimization） 让同一问题的多个答案互相比较，再根据相对表现更新模型。它是 Post-training 方法之一。
+**GRPO**（Group Relative Policy Optimization）让同一问题的多个答案互相比较，再根据相对表现更新模型。它是 Post-training 方法之一。
 
 ### PEFT / LoRA
 
-**PEFT**（Parameter-Efficient Fine-Tuning） 是只训练较少参数的一组方法；**LoRA**（Low-Rank Adaptation） 会冻结原来的权重，再训练新增的低秩矩阵。它们能减少需要更新的参数，但仍需要数据与 Eval。
+**PEFT**（Parameter-Efficient Fine-Tuning）是只训练较少参数的一组方法；**LoRA**（Low-Rank Adaptation）会冻结原来的权重，再训练新增的低秩矩阵。它们能减少需要更新的参数，但仍需要数据与 Eval。
 
 ### Distillation（蒸馏）
 
