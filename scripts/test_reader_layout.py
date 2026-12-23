@@ -530,6 +530,9 @@ def test_github_formats_every_title_and_bold_word() -> None:
     pages = [page for page in all_pages() if not page.name.startswith("CHANGELOG")]
     typed = {page.relative_to(ROOT).as_posix(): shown_as_typed(page.read_text(encoding="utf-8")) for page in pages}
     assert {page: lines for page, lines in typed.items() if lines} == {}
+    # With "middle", GitHub draws an icon a few pixels below the words next to it.
+    low = re.compile(r'<img [^>]*\balign="middle"')
+    assert [page.relative_to(ROOT).as_posix() for page in pages if low.search(page.read_text(encoding="utf-8"))] == []
 
 
 def test_a_practice_section_holds_only_exercises() -> None:
@@ -624,7 +627,6 @@ def test_assistant_names_keep_the_same_brand_icons_in_every_locale(stem: str, co
         icons = [re.search(r'src="([^"]+)"', tag)[1] for tag in tags]
         # The name is right next to the icon, so a screen reader should not hear it twice.
         assert all(re.search(r"alt=(?:\"\"|'')", tag) for tag in tags)
-        # With "middle", GitHub draws the icon a few pixels below its name.
         assert all('align="absmiddle"' in tag for tag in tags)
         assert all((path.parent / icon).resolve().is_file() for icon in icons)
         seen.append(icons)

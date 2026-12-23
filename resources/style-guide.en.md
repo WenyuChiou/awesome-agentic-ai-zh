@@ -447,6 +447,17 @@ Role-page resources are table rows too. Each row needs at least a link, a star r
 - Syntax that only the docs site understands belongs in `index*`, not in lesson pages. People read lessons on GitHub too.
 - After a layout change, look at the page on GitHub and on the docs site.
 
+### What goes wrong on GitHub
+
+These four work on the docs site but go wrong on GitHub. The tests name the page:
+
+| Don't write | What GitHub shows | Write instead |
+|:---|:---|:---|
+| `**切分（Chunking）**是` | The `**` marks | `**切分**（Chunking）是` |
+| `## Title` on the line right after `</details>` | The `##` marks | Leave a blank line between them |
+| A link to a title that starts with an icon | A click that goes nowhere | Put `<a id="name"></a>` on its own line above the title, with a blank line before and after |
+| An icon with `align="middle"` | The icon sits a little below the words | `align="absmiddle"` |
+
 ### Sentence length
 - **Single sentence ≤ 25-30 words** for English
 - Break long sentences into two
@@ -511,6 +522,7 @@ The identity table must distinguish Provider API, Router, Model Runtime, Coding 
 ### Link text conventions
 - Repo entry heading: `[owner/repo](url)` or `[Project Name](url)`
 - In-prose citation: `[Repo Name](url)` or `\`owner/repo\`` (inline code for short references)
+- Our own guides: use the name in the page title, such as "Glossary" or "CLI agents guide," so readers know they landed on the right page
 - **Avoid**: "click here," "press this"
 
 ---
