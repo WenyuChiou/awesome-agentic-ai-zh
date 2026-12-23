@@ -70,7 +70,7 @@
 <tbody>
 <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">IDE／Editor</th><td><a href="https://docs.grok.com/build"><img class="aaz-brand-icon" src="../resources/ui/brands/grok.png" alt='' width="24" height="24" align="middle" /> Grok Build（原 Cursor）</a></td><td>會用 AI 的程式編輯器。每次修改、執行指令前先看一眼</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://devin.ai/desktop">Devin Desktop（原 Windsurf）</a></td><td>Windsurf 改名後的桌面版 Coding agent。先看工具權限和方案</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://cline.bot"><img class="aaz-brand-icon" src="../resources/ui/brands/cline.svg" alt='' width="24" height="24" align="middle" /> Cline</a></td><td>裝在 VS Code 裡的 Coding agent。先只開必要的權限</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://cline.bot"><img class="aaz-brand-icon" src="../resources/ui/brands/cline.svg" alt='' width="24" height="24" align="middle" /> Cline</a></td><td>裝在 VS Code 裡的 Coding agent。先只開必要的權限</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://zed.dev/ai">Zed AI</a></td><td>Zed 編輯器內建的 AI 功能</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/features/copilot"><img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt='' width="24" height="24" align="middle" /> GitHub Copilot</a></td><td>GitHub、編輯器和其他地方都能用，權限各不相同</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 </tbody>

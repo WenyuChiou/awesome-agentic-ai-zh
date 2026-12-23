@@ -343,7 +343,7 @@ Most of these companies measured their own tools, so your numbers may differ. Th
 <tr><th scope="col">Category</th><th scope="col">Project</th><th scope="col">Rating</th><th scope="col">Best for</th><th scope="col">Watch first</th></tr>
 </thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Reviews</th><td><a href="https://github.com/anthropics/claude-quickstarts/tree/main/pr-review-crew">claude-quickstarts: PR review crew</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>You finished C4 and want to build your own review agents</td><td>MIT license. Needs Linux and an API key. One demo run costs about US$1</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Reviews</th><td><a href="https://github.com/anthropics/claude-quickstarts/tree/main/pr-review-crew">claude-quickstarts: PR review crew</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>You finished C4 and want to build your own review agents</td><td>MIT license. Needs Linux and an API key. One demo run costs about US$1</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Rules files</th><td><a href="https://github.com/agentsmd/agents.md">agents.md</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>You want one rules file for several assistants</td><td>MIT license. First check <a href="../tracks/cli/A2-cli-workflow.en.md#cli-5">which file name your assistant reads</a></td></tr>

@@ -294,7 +294,7 @@ Anthropic 的 [Agent Eval 指南](https://www.anthropic.com/engineering/demystif
 
 助手花了很久才交出摘要，时间都花在哪里？可观测性（Observability）让你通过追踪记录（trace）、日志（log）和指标（metrics）找出原因。记录时要遮盖密码、个人信息和客户数据。
 
-在研究助理案例里，一次 **Trace（追踪记录）** 要能回答：查了哪些来源、哪个工具失败、重试几次、花了多少时间，以及为什么停在人工批准前。Trace 能解释 Trajectory，但“记录很多”不等于“结果正确”；Outcome 仍要交给 Eval 检查。
+在研究助理案例里，一次 **Trace（追踪记录）** 要能回答：查了哪些来源？哪个工具失败？重试几次？花了多少时间？为什么停在人工批准前？Trace 能解释 Trajectory，但“记录很多”不等于“结果正确”；Outcome 仍要交给 Eval 检查。
 
 ## 🛑 Approval、Checkpoint、Resume 与 Recovery：先停，再安全继续
 

@@ -294,7 +294,7 @@ Anthropic 的 [Agent Eval 指南](https://www.anthropic.com/engineering/demystif
 
 助手花了很久才交出摘要，時間都花在哪裡？可觀測性（Observability）讓你透過追蹤紀錄（trace）、日誌（log）和指標（metrics）找出原因。記錄時要遮蔽密碼、個資和客戶資料。
 
-在研究助理案例裡，一次 **Trace（追蹤紀錄）** 要能回答：查了哪些來源、哪個工具失敗、重試幾次、花了多少時間，以及為什麼停在人工核准前。Trace 能解釋 Trajectory，但「記錄很多」不等於「結果正確」；Outcome 仍要交給 Eval 檢查。
+在研究助理案例裡，一次 **Trace（追蹤紀錄）** 要能回答：查了哪些來源？哪個工具失敗？重試幾次？花了多少時間？為什麼停在人工核准前？Trace 能解釋 Trajectory，但「記錄很多」不等於「結果正確」；Outcome 仍要交給 Eval 檢查。
 
 ## 🛑 Approval、Checkpoint、Resume 與 Recovery：先停，再安全繼續
 

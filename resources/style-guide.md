@@ -102,7 +102,7 @@ PR 之前請先讀完本文。專案維護者也會用這份指南做 review。
 
 **準則**：
 
-- 同一個 repo 出現在不同 stage / branch 時，**星等應一致**（除非有明確 audience-specific 理由，且註明在備註）
+- 同一個 repo 出現在不同 stage / branch 時，**星等應一致**，連到裡面的某個資料夾也一樣（除非有明確 audience-specific 理由，且註明在備註）
 - 不要因為「想要看起來推薦」就給高星等。誠實 > 客氣
 - 商業產品（Grok Build、LangSmith 等）也照同一套標準
 

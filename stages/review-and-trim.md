@@ -328,7 +328,7 @@ Anthropic 的工程師發現，每多加一道步驟，都是在<a href="https:/
 <tr><th scope="col">分類</th><th scope="col">Project</th><th scope="col">推薦度</th><th scope="col">適合誰</th><th scope="col">先注意什麼</th></tr>
 </thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">審查</th><td><a href="https://github.com/anthropics/claude-quickstarts/tree/main/pr-review-crew">claude-quickstarts：PR review crew</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>做完 C4，想自己寫一組審查 Agent</td><td>MIT 授權。要 Linux 和 API 金鑰，示範跑一次約 US$1</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">審查</th><td><a href="https://github.com/anthropics/claude-quickstarts/tree/main/pr-review-crew">claude-quickstarts：PR review crew</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>做完 C4，想自己寫一組審查 Agent</td><td>MIT 授權。要 Linux 和 API 金鑰，示範跑一次約 US$1</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">規則檔</th><td><a href="https://github.com/agentsmd/agents.md">agents.md</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想用一份規則，給好幾家助手讀</td><td>MIT 授權。先看<a href="../tracks/cli/A2-cli-workflow.md#cli-5">你的助手讀哪個檔名</a></td></tr>

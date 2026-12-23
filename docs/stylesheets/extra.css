@@ -1319,10 +1319,19 @@ body :is(.md-header, .md-tabs) {
   line-height: 1.5;
   min-height: 44px;
   padding-block: .55rem;
-  padding-inline-start: .65rem;
 }
 /* The arrow already says that a row opens. The theme's pencil would say "note". */
 .md-typeset details > summary::before { display: none; }
+/* Without the pencil, a title starts where the text below it starts. [dir] outranks the theme's own padding.
+   The padding for .aaz-fold and .model-family weighs the same, so it has to stay further down. */
+[dir] .md-typeset details > summary { padding-inline-start: .6rem; }
+/* A second line starts under the first word, not under the picture. */
+[dir] .md-typeset details > summary:has(> :is(.aaz-section-glyph, img.course-symbol):first-child) { padding-inline-start: calc(.6rem + 1.65em); }
+.md-typeset details > summary > :is(.aaz-section-glyph, img.course-symbol):first-child {
+  inset-block-start: calc(.55rem + .11em);
+  inset-inline-start: .6rem;
+  position: absolute;
+}
 .md-typeset details > summary::after {
   background-color: var(--aaz-link);
   inset-block-start: calc(50% - .5rem);

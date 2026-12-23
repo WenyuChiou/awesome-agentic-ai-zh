@@ -472,8 +472,8 @@ aider --model ollama_chat/gemma4:e4b
     <tr><td><a href="https://github.com/modelcontextprotocol/python-sdk">MCP Python SDK</a></td><td>用 Python 寫 server／client</td><td>注意 v1 與 v2 教學不可混用</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">文件</th><td><a href="https://github.com/anthropics/skills/tree/main/skills/docx">Anthropic DOCX skill</a></td><td>學複雜文件 skill 的結構</td><td>使用前確認授權與 runtime</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/anthropics/skills/tree/main/skills/xlsx">Anthropic XLSX skill</a></td><td>學試算表分析與輸出流程</td><td>成品仍要用試算表軟體檢查</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">文件</th><td><a href="https://github.com/anthropics/skills/tree/main/skills/docx">Anthropic DOCX skill</a></td><td>學複雜文件 skill 的結構</td><td>只示範一種檔案，所以比上面整個 skills 專案少一星。先看授權和需要哪些程式</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="https://github.com/anthropics/skills/tree/main/skills/xlsx">Anthropic XLSX skill</a></td><td>學試算表分析與輸出流程</td><td>同樣少一星。成品仍要用試算表軟體檢查</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Gemini Notebook</th><td><a href="https://github.com/teng-lin/notebooklm-py">notebooklm-py</a></td><td>批次來源、問答與 artifact 匯出</td><td>非官方、未公開 API 可能改變</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>

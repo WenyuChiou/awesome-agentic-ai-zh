@@ -102,7 +102,7 @@ These are editorial ratings, not GitHub stars. Change a rating only when evidenc
 
 **Rules:**
 
-- A repo cited in different stages / branches **should have the same rating** (unless audience-specific reason, then note it explicitly)
+- A repo cited in different stages / branches **should have the same rating**, even when the link goes to a folder inside it (unless audience-specific reason, then note it explicitly)
 - Don't inflate stars to "look encouraging." Honesty > politeness
 - Commercial products (Grok Build, LangSmith, etc.) follow the same scale
 

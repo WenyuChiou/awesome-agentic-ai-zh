@@ -497,6 +497,34 @@ def test_no_title_hides_inside_a_box() -> None:
     assert {page: titles for page, titles in hidden.items() if titles} == {}
 
 
+# These pages give fewer stars on purpose, and the same row says why.
+FEWER_STARS = {
+    "https://github.com/anthropics/skills": "resources/cookbook",
+    "https://github.com/f/prompts.chat": "branches/for-teacher",
+    "https://github.com/run-llama/llama_index": "stages/04-agent-frameworks",
+    "https://platform.claude.com/docs/en/get-started": "stages/01-llm-basics",
+}
+
+
+def test_a_resource_has_the_same_stars_on_every_page() -> None:
+    found: dict[str, dict[int, set[str]]] = {}
+    for page in all_pages():
+        if page.name.startswith(("CHANGELOG", "DESIGN", "style-guide")):
+            continue
+        text, rows = page.read_text(encoding="utf-8"), re.compile(r"<tr\b.*?</tr>", re.S)
+        for row in rows.findall(text) + rows.sub("", text).splitlines():
+            ratings, link = set(re.findall("⭐+", row)), re.search(r'https?://[^\s"<>)|]+', row)
+            if link and len(ratings) == 1:
+                # A folder inside a repository belongs to that repository.
+                repository = re.match(r"https://github\.com/[\w.-]+/[\w.-]+", link[0])
+                url = (repository[0] if repository else re.sub(r"[#?].*", "", link[0])).rstrip("/").lower()
+                found.setdefault(url, {}).setdefault(len(ratings.pop()), set()).add(page.relative_to(ROOT).as_posix())
+    assert len(found) > 200
+    fewer = {url: [pages for _, pages in sorted(stars.items())[:-1]] for url, stars in found.items() if len(stars) > 1}
+    locales = ("", ".en", ".zh-Hans")
+    assert fewer == {url: [{f"{page}{locale}.md" for locale in locales}] for url, page in FEWER_STARS.items()}
+
+
 BRAND_ICON_PAGES = {
     "tracks/cli/A1-cli-intro": 42,
     "tracks/cli/A2-cli-workflow": 23,
