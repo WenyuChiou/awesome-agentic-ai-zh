@@ -225,7 +225,7 @@ When you’re done, run `git restore shopping.py test_shopping.py`. The next sto
 <tr><th scope="col">Category</th><th scope="col">Project</th><th scope="col">Rating</th><th scope="col">Best for</th><th scope="col">Watch first</th></tr>
 </thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Practice Git</th><td><a href="https://github.com/pcottle/learnGitBranching">learnGitBranching</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>You want to see save points in animations</td><td>MIT license. Start with the first two levels</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Practice Git</th><td><a href="https://github.com/pcottle/learnGitBranching">learnGitBranching</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>You want to see save points in animations</td><td>MIT license. Start with the first two levels. Also in Chinese</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Write tests</th><td><a href="https://github.com/pytest-dev/pytest">pytest</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>You want to write more questions yourself</td><td>MIT license. Needs a separate install</td></tr>

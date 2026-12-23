@@ -129,7 +129,7 @@ Common problems:
 
 - ⭐⭐⭐⭐⭐ [Langfuse](https://github.com/langfuse/langfuse): open-source traces, evals, and prompt management.
 - ⭐⭐⭐⭐ [Arize Phoenix](https://github.com/Arize-ai/phoenix): OpenTelemetry-oriented observability under Elastic License 2.0 (ELv2), with limits on hosted services for third parties.
-- ⭐⭐⭐⭐⭐ [datawhalechina/hello-agents](https://github.com/datawhalechina/hello-agents): Chapter-style Agent material for filling in the full background.
+- ⭐⭐⭐⭐⭐ [datawhalechina/hello-agents](https://github.com/datawhalechina/hello-agents): Chapter-style Agent material, in Chinese or English, for filling in the full background.
 - ⭐⭐⭐⭐ [LangSmith](https://smith.langchain.com/): useful in the LangChain and LangGraph ecosystem.
 - ⭐⭐⭐⭐ [Helicone](https://www.helicone.ai/): collect LLM request data through a proxy path.
 - ⭐⭐⭐⭐ [Datadog LLM Observability](https://www.datadoghq.com/product/llm-observability/): useful for teams already using Datadog APM.
