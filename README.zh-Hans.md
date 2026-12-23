@@ -302,8 +302,8 @@
 
 <a id="-star-历史"></a>
 ## <img class="course-symbol" src="resources/ui/course/goal.webp" width="28" height="28" align="absmiddle" alt=""> Star 历史
-
 [![本项目的 GitHub Star 历史图](https://api.star-history.com/svg?repos=WenyuChiou/awesome-agentic-ai-zh&type=Date)](https://www.star-history.com/#WenyuChiou/awesome-agentic-ai-zh&Date)
 
+<a id="license"></a>
 ## <img class="course-symbol" src="resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> License
 采用 MIT 授权，由 [@WenyuChiou](https://github.com/WenyuChiou) 维护。

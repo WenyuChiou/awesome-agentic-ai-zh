@@ -1117,7 +1117,7 @@ _VOID_TAGS = frozenset("area base br col embed hr img input link meta source tra
 _LANDING = '<div class="aaz-landing">'
 # An old anchor sits on the line above its heading. It has to open that heading's section.
 _ANCHOR = r'<a (?:id|name)="[^"]*"[^>]*></a>'
-_ANCHORS_ABOVE = re.compile(rf"(?:\s*(?:<p>)?(?:\s*{_ANCHOR})+(?:\s*</p>)?)+\s*\Z")
+_ANCHORS_ABOVE = re.compile(rf"(?:\s*(?:<p>(?:\s*{_ANCHOR})+\s*</p>|{_ANCHOR}))+\s*\Z")
 _SAFETY_HEADING = re.compile(r"<h2\b[^>]*>\s*[🛡⚠🛑]")
 _TERMS_HEADING = re.compile(r"<h2\b[^>]*>\s*🧩")
 # Policies and other one-minute pages stay whole.

@@ -59,6 +59,24 @@ def test_course_illustration_preserves_visible_heading_and_old_link() -> None:
     )
     assert _visible(markdown) == {"personal-agents", "-personal-agents"}
 
+
+def test_link_to_a_heading_github_names_differently_needs_its_own_anchor() -> None:
+    icon = '## <img class="course-symbol" src="x.webp" width="28" height="28" alt=""> License\n'
+    for heading, anchor in ((icon, "license"), ("## \u25b6\ufe0f Run it\n", "-run-it")):
+        assert ca.anchor_exists(heading, anchor)
+        assert ca.named_differently_on_github(heading, anchor)
+        assert not ca.named_differently_on_github(f'<a id="{anchor}"></a>\n{heading}', anchor)
+    assert not ca.named_differently_on_github("## \U0001f9e9 License\n", "-license")
+    with tempfile.TemporaryDirectory() as folder:
+        root = Path(folder).resolve()
+        (root / "README.md").write_text(icon, encoding="utf-8")
+        guide = root / "guide.md"
+        guide.write_text("[License](README.md#license)\n", encoding="utf-8")
+        assert [message for *_, message in ca.validate_file(guide, root)] == [
+            'README.md needs <a id="license"></a> to work on GitHub'
+        ]
+
+
 def test_explicit_html_anchor_is_a_real_target() -> None:
     assert "cli-8" in _visible('<a id="cli-8"></a>\n')
     assert "legacy-name" in _visible("<a name='legacy-name'></a>\n")

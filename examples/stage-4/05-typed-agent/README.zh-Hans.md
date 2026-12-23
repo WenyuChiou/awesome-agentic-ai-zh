@@ -25,7 +25,7 @@ class AnswerWithConfidence(BaseModel):
     sources: list[str]
 ```
 
-Pydantic AI 把**格式检查（schema validation）**写进程序里。模型没按格式回答，就挡下来，或请它重答。它只检查格式，**不能证明答案内容是真的**。
+Pydantic AI 把**格式检查**（schema validation）写进程序里。模型没按格式回答，就挡下来，或请它重答。它只检查格式，**不能证明答案内容是真的**。
 
 <a id="怎么跑--两条路径"></a>
 ## 怎么跑 — 两种版本

@@ -1089,6 +1089,7 @@ def test_app_task_stands_alone_and_b1_starts_with_a_real_file(locale: str) -> No
         assert tool in entry
     assert entry.lower().index("command-line interface") < entry.index("Codex CLI")
     # Someone with only a phone is sent to Track A before choosing an assistant.
+    assert visible.index("## 🚪") < visible.index('id="choose-cli"')
     needs = visible.split("## 🚪", 1)[1].split('id="choose-cli"', 1)[0]
     assert f"](../../branches/{page.name})" in needs
 

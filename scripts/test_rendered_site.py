@@ -822,6 +822,9 @@ def test_an_old_link_opens_the_section_it_names():
         moved = anchors.replace("\n", "")
         assert f'<summary>{moved}<h2 id="s1">二</h2></summary>' in html
         assert html.count("<a id=") == anchors.count("<a id=")
+    # An anchor at the end of a sentence stays in that sentence.
+    page = _lesson("一", "二", "三").replace('</p>\n<h2 id="s1">', f'{first}</p>\n<h2 id="s1">')
+    assert f"<p>內容{first}</p>" in hooks.fold_sections(page, locale="zh-TW")
 
 
 def test_a_long_exercise_section_shows_its_first_step_and_the_other_titles():

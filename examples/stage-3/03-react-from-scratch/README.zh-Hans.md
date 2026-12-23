@@ -16,7 +16,7 @@
 
 ## 为什么从零写
 
-**ReAct（Reasoning + Acting）**让助手一边判断、一边行动。每做完一步，先看结果，再决定下一步。
+**ReAct**（Reasoning + Acting）让助手一边判断、一边行动。每做完一步，先看结果，再决定下一步。
 
 ```
 while not done:

@@ -16,6 +16,7 @@ An **AI agent** is a system that works toward a goal you give it. After each ste
 </div>
 
 <a id="when-to-skip-this-stage"></a>
+<a id="where-should-i-start"></a>
 
 ## <img class="course-symbol" src="../resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> Where should I start?
 
@@ -160,6 +161,8 @@ If you haven’t said whether you can claim dinner, the assistant should ask or 
 - [ ] I can name a tool for checking hours and explain what the Harness checks.
 - [ ] I can explain why a price check doesn’t authorize a purchase.
 - [ ] I can explain why I spent TWD 360 but can only claim TWD 210.
+
+<a id="whats-next"></a>
 
 ## <img class="course-symbol" src="../resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> What’s next?
 

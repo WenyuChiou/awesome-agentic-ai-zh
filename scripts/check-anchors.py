@@ -183,6 +183,23 @@ def anchor_exists(content: str, fragment: str) -> bool:
     )
 
 
+def named_differently_on_github(content: str, fragment: str) -> bool:
+    """True when only the site has this anchor, so the link does nothing on GitHub.
+
+    GitHub keeps the space after a course icon and the invisible U+FE0F inside
+    some emoji: ``## <img ...> License`` is ``#-license`` there, not ``#license``.
+    An explicit ``<a id>`` above the heading works in both places.
+    """
+    if fragment in collect_explicit_anchors(content):
+        return False
+    visible = strip_code_blocks(content)
+    same_in_both = {
+        slugify(m.group(2)) for m in HEADER_RE.finditer(visible)
+        if '<img' not in m.group(0) and '\ufe0f' not in m.group(0)
+    }
+    return slugify(fragment) not in same_in_both
+
+
 def parse_anchor_links(content: str, file_path: Path) -> list[tuple[int, str, str]]:
     """
     Extract (line_no, target_file, anchor) tuples from anchor-style links.
@@ -250,6 +267,8 @@ def validate_file(path: Path, repo_root: Path) -> list[tuple[Path, int, str]]:
                 own_content = content
             if not anchor_exists(own_content, anchor):
                 broken.append((path, lineno, f'same-file anchor not found: #{anchor}'))
+            elif named_differently_on_github(own_content, anchor):
+                broken.append((path, lineno, f'needs <a id="{anchor}"></a> to work on GitHub'))
         else:
             # Cross-file: resolve target path relative to current file
             tgt_path = (path.parent / target_raw).resolve()
@@ -265,6 +284,10 @@ def validate_file(path: Path, repo_root: Path) -> list[tuple[Path, int, str]]:
             if not anchor_exists(target_content, anchor):
                 broken.append(
                     (path, lineno, f'anchor not found in {target_raw}: #{anchor}')
+                )
+            elif named_differently_on_github(target_content, anchor):
+                broken.append(
+                    (path, lineno, f'{target_raw} needs <a id="{anchor}"></a> to work on GitHub')
                 )
     for lineno, target in missing_link_targets(content, path):
         broken.append((path, lineno, f'target file not found: {target}'))

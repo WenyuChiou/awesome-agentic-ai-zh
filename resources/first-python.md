@@ -4,7 +4,7 @@
 
 <a id="developer-tools"></a>
 
-<a id="選修在電腦上執行程式"></a>
+<a id="選修在電腦上執行程式"></a><a id="-選修在電腦上執行程式"></a>
 ## <img class="course-symbol" src="../resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> 開發前準備：在電腦上執行程式
 
 **GitHub** 上的追蹤者人數會變動。試著讓 **Python** 查一次，把結果存成檔案，再對照螢幕和檔案裡的數字。

@@ -73,6 +73,7 @@ Installation and testing belong in [B4](../stages/05-claude-code-ecosystem.en.md
 ---
 
 <a id="1-notes--knowledge-base"></a>
+
 ## 1. Notes / knowledge bases
 
 Before an Agent searches your notes or knowledge base, check which pages it can see and whether it really needs write access.
@@ -190,6 +191,7 @@ Before an Agent searches your notes or knowledge base, check which pages it can 
 ---
 
 </details>
+
 ## 2. Office documents (Word / Excel / PowerPoint / PDF)
 
 Before an Agent creates or edits documents, back up the originals and check the output; correct formatting does not mean correct content.
@@ -292,6 +294,7 @@ Before an Agent creates or edits documents, back up the originals and check the 
 ---
 
 </details>
+
 ## 3. Google Workspace
 
 Google Workspace reaches mail, Drive, and Calendar; start with a test account or read-only access.
@@ -347,6 +350,7 @@ Google Workspace reaches mail, Drive, and Calendar; start with a test account or
 ---
 
 </details>
+
 ## 4. Microsoft 365
 
 Microsoft 365 integrations inherit your organization's permissions; for a work account, ask your administrator about the policy first.
@@ -402,6 +406,7 @@ Microsoft 365 integrations inherit your organization's permissions; for a work a
 ---
 
 </details>
+
 ## 5. Dev collaboration (GitHub / Atlassian / Slack…)
 
 Collaboration tools may create issues, update PRs, or send messages; keep human approval for high-impact actions.
@@ -547,6 +552,7 @@ Collaboration tools may create issues, update PRs, or send messages; keep human 
 ---
 
 </details>
+
 ## 6. Databases
 
 Give database tools a read-only account first, limit the schema, and grant query and write access separately.
@@ -677,6 +683,7 @@ Give database tools a read-only account first, limit the schema, and grant query
 ---
 
 </details>
+
 ## 7. Browser automation / web scraping
 
 Browser tools act on real websites; set extra limits for logins, payments, publishing, and file downloads.
@@ -749,6 +756,7 @@ Browser tools act on real websites; set extra limits for logins, payments, publi
 ---
 
 </details>
+
 ## 8. Design (Figma / Excalidraw)
 
 Design tools may change real assets; copy a test file first, then let the Agent edit it.
@@ -834,6 +842,7 @@ Design tools may change real assets; copy a test file first, then let the Agent 
 ---
 
 </details>
+
 ## 9. Monitoring / observability
 
 Observability tools can see traces and logs; do not send secrets, personal data, or full customer content to them directly.
@@ -891,6 +900,7 @@ The license restricts Competing Use; it is not a blanket current Apache-2.0 lice
 ---
 
 </details>
+
 ## 10. Media / streaming (YouTube / Spotify)
 
 Media tools are often limited by account, region, copyright, and API quotas; check the terms of service first.
@@ -946,6 +956,7 @@ Media tools are often limited by account, region, copyright, and API quotas; che
 ---
 
 </details>
+
 ## 11. Chinese-language ecosystem
 
 Chinese-community projects meet local platform and language needs; check recent maintenance and the license, even for small projects.
@@ -1124,6 +1135,7 @@ Chinese-community projects meet local platform and language needs; check recent 
 
 </details>
 <a id="12-other-common-cloudflare--stripe"></a>
+
 ## 12. Other common tools (Cloudflare / Stripe…)
 
 This group spans many services; choose by task, and do not install them all at once just because they are 'common'.
@@ -1177,6 +1189,7 @@ This group spans many services; choose by task, and do not install them all at o
 **Notes**: provides MCP servers + Python / TypeScript SDKs; connect to Claude Code via MCP. A "tool aggregator" (compare with n8n / Zapier for automation).
 
 <a id="vercel-skills"></a>
+
 ### [Vercel Skills](https://github.com/vercel-labs/skills) ⭐⭐⭐⭐
 
 <div align="center" markdown="1">
@@ -1288,6 +1301,7 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 
 </details>
 <a id="13-research-workflow-skills-academic--paper--literature"></a>
+
 ## 13. Research workflow Skills (academic / paper / lit)
 
 Research Skills can organize literature and writing workflows; the researcher remains responsible for citations, source data, and academic integrity.
@@ -1361,6 +1375,7 @@ Research Skills can organize literature and writing workflows; the researcher re
 
 </details>
 <a id="14-multi-llm-delegation-skills"></a>
+
 ## 14. Skills that hand work to other models
 
 Delegation tools need clear files, budgets, acceptance checks, and stop conditions. A second model does not automatically make an answer correct.
@@ -1371,6 +1386,7 @@ Delegation tools need clear files, budgets, acceptance checks, and stop conditio
 > ⚠️ **Maintainer's own projects**: these delegation skills come from the maintainer's daily workflow. Inclusion depends on whether each entry can bound responsibility, inputs, outputs, and acceptance—not popularity. Multi-LLM tools change quickly; evaluate them with the production framework in C4.
 
 <!-- not-an-entry -->
+
 ### How delegation skills compose
 
 The skills below can work together, but each one needs a clear task boundary and acceptance check. One plans and writes the brief, one follows it, and one checks the result against the checklist. If an item fails, it goes back. To practice the checking step, [ask a second agent to find the mistake](../stages/review-and-trim.en.md#review).
@@ -1429,6 +1445,7 @@ Do not turn model names into permanent job titles. First check the current model
 ---
 
 </details>
+
 ## 15. Finance / trading agents
 
 Finance tools may touch real assets and high-risk decisions; this catalog only offers research entry points and is not investment advice.
@@ -1471,6 +1488,7 @@ Finance tools may touch real assets and high-risk decisions; this catalog only o
 ---
 
 </details>
+
 ## 16. Web search / retrieval
 
 Search tools send your queries to outside services; think about sensitive terms, quotas, and source quality first.
@@ -1526,6 +1544,7 @@ Search tools send your queries to outside services; think about sensitive terms,
 **Notes**: Practise with a public topic. Start with the [v4.6.0 configuration guide](https://github.com/mvanhorn/last30days-skill/blob/64b1f006f800640022ce07f51de5ce56aad34b76/CONFIGURATION.md). In a clean environment, select only Hacker News and GitHub and disable browser cookies. Both sources receive your query. Check what the original links say before trusting popular results.<br><small>Tested 2026-11-25 in a Python 3.12 container with no keys or logins. A public search for “Python 3.15” returned 6 Hacker News and 2 GitHub results.</small>
 
 </details>
+
 ## 17. Security / MCP governance
 
 Security governance tools narrow an Agent's permissions and execution scope; build your own threat model before relying on them in production.

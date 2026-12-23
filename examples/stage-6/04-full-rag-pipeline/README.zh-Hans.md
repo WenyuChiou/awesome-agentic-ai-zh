@@ -68,6 +68,8 @@ python starter_anthropic.py
 
 执行前请再看 [Anthropic 官方价格页](https://platform.claude.com/docs/en/about-claude/pricing)，并设置小额使用上限。
 
+<small>价格核查 · 2026-12-23 UTC</small>
+
 </details>
 
 **C2 总预算**：五题的本地版全部跑完，API 费用仍是 **$0**（不含下载、磁盘空间与电费）。选跑云端版时，费用依 embedding／输入／输出 token 实际用量计算；先设小额账户上限，成功跑一次就停。

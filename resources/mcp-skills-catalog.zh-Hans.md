@@ -189,6 +189,7 @@
 ---
 
 </details>
+
 ## 2. 办公文件（Word / Excel / PowerPoint / PDF）
 
 要创建或修改文件，先备份原文件并核对输出；格式正确不代表内容正确。
@@ -291,6 +292,7 @@
 ---
 
 </details>
+
 ## 3. Google Workspace
 
 Google Workspace 会涉及邮件、网盘与日历；先从测试账号或 read-only 开始。
@@ -346,6 +348,7 @@ Google Workspace 会涉及邮件、网盘与日历；先从测试账号或 read-
 ---
 
 </details>
+
 ## 4. Microsoft 365
 
 Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策。
@@ -401,6 +404,7 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 ---
 
 </details>
+
 ## 5. 开发协作（GitHub / Atlassian / Slack…）
 
 开发协作工具可能创建 issue、更新 PR 或发送消息；高影响操作保留人工批准。
@@ -546,6 +550,7 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 ---
 
 </details>
+
 ## 6. 数据库
 
 数据库工具先用只读账号、限制 schema，并把查询与写入分开授权。
@@ -676,6 +681,7 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 ---
 
 </details>
+
 ## 7. 浏览器自动化 / 网页抓取
 
 浏览器工具能操作真实网站；登录、付款、发布与下载文件要额外设限。
@@ -748,6 +754,7 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 ---
 
 </details>
+
 ## 8. 设计（Figma / Excalidraw）
 
 设计工具可能改动真实资产；先复制测试稿，再让 Agent 编辑。
@@ -833,6 +840,7 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 ---
 
 </details>
+
 ## 9. 监控 / Observability
 
 Observability 工具能看到 trace 与 log；不要把 secret、个人信息或完整客户内容直接发送出去。
@@ -892,6 +900,7 @@ Observability 工具能看到 trace 与 log；不要把 secret、个人信息或
 </details>
 <a id="10-媒体--流媒体youtube--spotify"></a>
 <a id="10-媒体--串流youtube--spotify"></a>
+
 ## 10. 媒体 / 流媒体（YouTube / Spotify）
 
 媒体工具常受账号、地区、版权与 API 配额限制；先核对服务条款。
@@ -948,6 +957,7 @@ Observability 工具能看到 trace 与 log；不要把 secret、个人信息或
 
 </details>
 <a id="11-中文生态专用"></a>
+
 ## 11. 中文圈专属
 
 中文社区项目解决本地平台与语言需求；小型项目也要检查最近维护和授权。
@@ -1125,6 +1135,7 @@ Observability 工具能看到 trace 与 log；不要把 secret、个人信息或
 ---
 
 </details>
+
 ## 12. 其他常用（Cloudflare / Stripe…）
 
 这组跨多种服务；先按工作选，不要因为“常用”就一次全部安装。
@@ -1178,6 +1189,7 @@ Observability 工具能看到 trace 与 log；不要把 secret、个人信息或
 **备注**：提供 MCP server + Python / TypeScript SDK；可通过 MCP 接到 Claude Code。属"工具聚合器"（跟 n8n / Zapier 自动化平台同类）。
 
 <a id="vercel-skills"></a>
+
 ### [Vercel Skills](https://github.com/vercel-labs/skills) ⭐⭐⭐⭐
 
 <div align="center" markdown="1">
@@ -1288,6 +1300,7 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 <small>投稿者实测 v0.0.165 · 2026-11-25 UTC。许可与文档核查 · 2026-12-07 UTC。</small>
 
 </details>
+
 ## 13. 研究工作流 Skills（学术 / paper / 文献）
 
 研究 Skill 能整理文献与写作流程；引用、数据来源和学术诚信仍由研究者负责。
@@ -1361,6 +1374,7 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 
 </details>
 <a id="14-multi-llm-delegation-skills"></a>
+
 ## 14. 把工作交给其他模型的 Skills
 
 委派工具要锁定文件、预算、验收与停止条件；另一个模型不会自动变成正确答案。
@@ -1371,6 +1385,7 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 > ⚠️ **maintainer 自家项目区**：以下是维护者把 daily workflow 抽出来公开的 delegation skills。选收标准是能否锁定责任、输入、输出与验收，不看 popularity。Multi-LLM 工具变化快，请和 C4 的 production framework 一起评估。
 
 <!-- not-an-entry -->
+
 ### Delegation skills 的组合（composition）
 
 下面的 skill 可以组合，但每一个都要有清楚的任务边界与验收。先请一个写好任务单，另一个照单做，第三个对照验收表检查。有一项不符，就退回去改。检查那一步怎么做，可以先练[请另一个助手挑错](../stages/review-and-trim.zh-Hans.md#review)。
@@ -1429,6 +1444,7 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 ---
 
 </details>
+
 ## 15. 金融 / 交易 Agents
 
 金融工具可能涉及真实资产与高风险决策；本目录只提供研究入口，不构成投资建议。
@@ -1471,6 +1487,7 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 ---
 
 </details>
+
 ## 16. 网页搜索 / 检索（Web Search / Retrieval）
 
 搜索工具会把查询发送到外部服务；机密词语、配额与来源质量都要先考虑。
@@ -1526,6 +1543,7 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 **备注**：用公开主题练习。从 [v4.6.0 的设置说明](https://github.com/mvanhorn/last30days-skill/blob/64b1f006f800640022ce07f51de5ce56aad34b76/CONFIGURATION.md) 开始，在干净环境只选 Hacker News、GitHub，并停用浏览器 Cookie。查询会发送到这两个来源。互动热度不能代替核查。<br><small>2026-11-25 实测：Python 3.12 容器未设置密钥或登录。公开查询“Python 3.15”取得 6 条 Hacker News 和 2 条 GitHub 结果。</small>
 
 </details>
+
 ## 17. 安全 / MCP 安全治理
 
 安全治理工具用来缩小 Agent 权限和执行范围；正式依赖前仍要做自己的威胁模型。

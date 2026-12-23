@@ -16,6 +16,7 @@
 </div>
 
 <a id="何时可以跳过这个阶段"></a>
+<a id="我该从哪里开始"></a>
 
 ## <img class="course-symbol" src="../resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> 我该从哪里开始？
 
@@ -157,6 +158,8 @@
 - [ ] 我知道查开馆时间能用什么工具，执行架构（Harness）会检查什么。
 - [ ] 我能说明为什么有查票价的权限，买票还得先问我。
 - [ ] 我能说明为什么花了 360 元，却只能报 210 元。
+
+<a id="下一步"></a>
 
 ## <img class="course-symbol" src="../resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> 下一步
 

@@ -62,6 +62,8 @@ python starter_anthropic.py
 
 預設 `claude-haiku-4-5` 的費用按 token 計算：每百萬輸入 token **$1**、輸出 token **$5**。執行前請核對 [Anthropic 官方價格頁](https://platform.claude.com/docs/en/about-claude/pricing)並設定小額上限。
 
+<small>價格查核 · 2026-12-23 UTC</small>
+
 </details>
 
 **C2 總預算**：五題的本機版全部跑完，API 費用仍是 **$0**（不含下載、磁碟與電費）。選跑雲端版時，費用依 embedding／輸入／輸出 token 實際用量計算；先設小額帳戶上限，成功跑一次就停。

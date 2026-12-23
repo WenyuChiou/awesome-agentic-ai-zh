@@ -62,6 +62,8 @@ Run the lines one at a time. On macOS or Linux, replace the second line with `re
 
 `claude-haiku-4-5` is billed by token, at **$1** per million input tokens and **$5** per million output tokens. Check the [official Anthropic pricing page](https://platform.claude.com/docs/en/about-claude/pricing) before running it and set a small usage cap.
 
+<small>Price checked · 2026-12-23 UTC</small>
+
 </details>
 
 **Total C2 budget**: Running the local version of all five exercises keeps API fees at **$0** (downloads, disk space, and electricity excluded). Optional cloud versions are billed from actual embedding, input, and output token usage; set a small account cap and stop after one successful run.

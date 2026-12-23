@@ -530,7 +530,7 @@ python examples/stage-3/06-schema-design/test_anthropic.py
 <a id="weather-mcp"></a>
 ### 练习 7：把天气工具接成 MCP
 
-练习 1 的工具只有你的程序能用。改成**模型上下文协议（Model Context Protocol，MCP）**的规格后，别的助手也能接上来用。
+练习 1 的工具只有你的程序能用。改成**模型上下文协议**（Model Context Protocol，MCP）的规格后，别的助手也能接上来用。
 
 这题不调用模型，不用密钥，也不收费。
 

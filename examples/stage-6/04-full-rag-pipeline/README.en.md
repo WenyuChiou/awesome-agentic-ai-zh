@@ -68,6 +68,8 @@ cost = input tokens ÷ 1,000,000 × 1
 
 Check the [official Anthropic pricing page](https://platform.claude.com/docs/en/about-claude/pricing) again before running it, and set a small usage cap.
 
+<small>Price checked · 2026-12-23 UTC</small>
+
 </details>
 
 **Total C2 budget**: Running the local version of all five exercises keeps API fees at **$0** (downloads, disk space, and electricity excluded). Optional cloud versions are billed from actual embedding, input, and output token usage; set a small account cap and stop after one successful run.

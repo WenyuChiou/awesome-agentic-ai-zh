@@ -102,7 +102,7 @@ researcher = Agent(
 
 **Key point**: `role` and `goal` both go into the prompt. Do not just write "Agent"; say what it is in charge of, such as "Researcher who finds factual data".
 
-<a id="task"></a>
+<a id="task-1"></a><a id="task_1"></a>
 ### Tasks (`Task`)
 
 ```python

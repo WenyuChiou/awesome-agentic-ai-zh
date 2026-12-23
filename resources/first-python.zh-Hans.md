@@ -4,7 +4,7 @@
 
 <a id="developer-tools"></a>
 
-<a id="选修在电脑上运行程序"></a>
+<a id="选修在电脑上运行程序"></a><a id="-选修在电脑上运行程序"></a>
 ## <img class="course-symbol" src="../resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> 开发前准备：在电脑上运行程序
 
 **GitHub** 上的关注者人数会变动。试着让 **Python** 查一次，把结果保存为文件，再对照屏幕和文件里的数字。
