@@ -197,6 +197,7 @@ uv run --python 3.12 --with openai python practice_1.py
 - Already have your own Python environment? Run `python -m pip install openai` once. After that, `python practice_1.py` is enough.
 - Using the cloud version? Change `openai` to `anthropic` and the file name to `practice_1_anthropic.py`.
 - Exercises 2, 3 and 6 run the same way. Just change the file name.
+- If you see an error, open [“Stuck? See which kind of problem it is”](#stuck-see-which-kind-of-problem-it-is), just below Exercise 3.
 
 **Check the usage.** Local input and output counts are in `prompt_tokens` and `completion_tokens`. Cloud counts are in `input_tokens` and `output_tokens`.
 
@@ -475,6 +476,24 @@ print(f"\n✅ Exercise 3 passed (Anthropic) — this call is costed; cross-model
 
 </details>
 
+### Stuck? See which kind of problem it is
+
+- **It cannot connect (`Connection error`, `Connection refused`).** Make sure Ollama is running, then check that `base_url` uses port `11434`. If it is not running, execute `ollama serve`.
+- **It cannot find the model.** Run `ollama list` to see what is installed. If this chapter’s default model is missing, run `ollama pull gemma4:e4b`.
+- **The answer stops halfway.** See why it stopped: `finish_reason` in the local version, `stop_reason` in the cloud version. `length` or `max_tokens` means it reached the token limit for one answer. Ask for a shorter answer or raise `max_tokens`. If the conversation is too long, remove what you no longer need.
+- **A cloud request fails.** Record the model, status code and request ID. Check the key and input length first. Retry only temporary connection or service problems.
+- **The bill differs from your estimate.** Check the input and output prices, then look for caching, batch and plan rates.
+- **The same question gets a different answer each time.** That is normal. With a low temperature, the model is more likely to choose a high-probability token. With a high temperature, other tokens become more likely too.
+
+<details markdown="1">
+<summary>Is the Ollama answer empty?</summary>
+
+The model may spend its tokens on thinking and reach `max_tokens` before it answers. You will then see `finish_reason="length"`. This is a per-call output limit, not a paid API quota.
+
+That is why the local examples in Exercises 1, 2 and 6 turn thinking off with `reasoning_effort="none"` and accept only a complete answer with `finish_reason="stop"`. One reader met this with `gemma4:e4b` on Ollama 0.34.2. Check compatibility again if you change the model or use an older version.
+
+</details>
+
 ## 🎯 Curated projects
 
 <a id="recommended-capstone-personal-document-summary-costquality-comparer"></a>
@@ -556,7 +575,7 @@ For code, try the official examples. For training, pick a Chinese tutorial or En
 
 ## 🧪 Optional exercises 4–6
 
-Want a little more practice? Pick any of the next three.
+Want a little more practice? Pick any of the next three. If you see an error, the same list helps: [“Stuck? See which kind of problem it is”](#stuck-see-which-kind-of-problem-it-is).
 
 Exercises 4 and 5 use files from this project. Need them? On [GitHub](https://github.com/WenyuChiou/awesome-agentic-ai-zh), choose **Code → Download ZIP** and unzip the file.
 
@@ -673,8 +692,8 @@ You can also try [LM Studio](https://lmstudio.ai) or [vLLM](https://github.com/v
 
 <a id="scene-based-model-picker" name="user-content-scene-based-model-picker"></a>
 <a id="where-does-the-model-run" name="user-content-where-does-the-model-run"></a>
-
-### Look up model specifications
+<a id="look-up-model-specifications"></a>
+## 📖 Look up model specifications and prices
 
 When you code with <a class="agent-product" href="https://openai.com/codex/"><img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> <strong>Codex</strong></a>, the assistant can use a model from the **GPT** family. If you use <a class="agent-product" href="https://antigravity.google/"><img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> <strong>Google Antigravity</strong></a>, you can choose a **Gemini** model.
 
@@ -1478,23 +1497,7 @@ Neither score is permission to act. Test errors with your own cases, then have c
 </details>
 
 <details markdown="1">
-<summary>🧪 Supplementary explanation, troubleshooting, and personal evaluation tools</summary>
-
-**Why does the same question get slightly different answers?**
-
-The model chooses the next token each time. With a low temperature, it is more likely to choose a high-probability token. With a high temperature, other tokens are more likely too. `max_tokens` sets only a limit, so an answer can be shorter.
-
-**Where should I look when something goes wrong?**
-
-- For `Connection error` or `Connection refused`, make sure Ollama is running, then check that `base_url` uses port `11434`. If it is not running, execute `ollama serve`.
-- If a model is missing, run `ollama list` to see what is installed. For this chapter's default model, run `ollama pull gemma4:e4b`.
-- If the answer stops halfway, check `finish_reason`. If it is `length`, ask for a shorter answer or raise `max_tokens`. If the conversation is too long, remove unused content.
-- Is the Ollama answer empty, or is `finish_reason="length"`? The model may spend its tokens on thinking and reach `max_tokens` before it answers. This is a per-call output limit, not a paid API quota.
-- That is why the local examples in Exercises 1, 2 and 6 turn thinking off with `reasoning_effort="none"` and accept only a complete answer with `finish_reason="stop"`. One reader met this with `gemma4:e4b` on Ollama 0.34.2. Check compatibility again if you change the model or use an older version.
-- For a failed cloud request, record the model, status code, and request ID. Check the key and input length first. Retry only temporary connection or service problems.
-- If the bill differs from your estimate, check input and output prices, then look for caching, batch, and plan rates.
-
-**Third-party benchmarks**
+<summary>Want to compare models yourself? Try these evaluation sites</summary>
 
 [Artificial Analysis](https://artificialanalysis.ai/), [Arena AI](https://arena.ai/leaderboard/chat/text), [LLM Leaderboard](https://llmleaderboard.com/), [Hugging Face Open LLM Leaderboard](https://huggingface.co/spaces/open-llm-leaderboard), and [SuperCLUE](https://www.superclueai.com/) are tools for evaluating your task. They are not official provider specifications and cannot replace tests with your own data, prompts, and latency.
 

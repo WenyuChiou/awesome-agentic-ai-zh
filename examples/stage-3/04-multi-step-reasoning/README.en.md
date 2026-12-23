@@ -20,8 +20,10 @@ What percentage of New York’s population does Taipei have? Reuse the ReAct loo
 
 Use the same question, prompt and tools for each model. For this evaluation (Eval), record where each model succeeds, fails, skips a step or stops early.
 
+<a id="how-to-run--two-paths"></a>
 ## How to run — two versions
 
+<a id="path-a-default-free-local"></a>
 ### Local version (default, free)
 
 Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
@@ -34,6 +36,7 @@ python starter.py
 
 Budget: **$0 API cost**; hardware, memory, and electricity are excluded.
 
+<a id="path-b-anthropic-cloud-comparison"></a>
 ### Cloud version (Anthropic, for comparison)
 
 ```powershell
@@ -77,6 +80,7 @@ The core of multi-step tasks isn't "the model is good at math" — it's breaking
 - **`max_iter=8` is a mandatory safety net**: prevents the model from looping forever without finishing
 - **`messages` grows each round**: assistant response + tool_result are appended so the LLM can see history
 
+<a id="what-to-watch-on-each-path"></a>
 ## What to watch in each version
 
 | Observation | Anthropic Claude haiku | Ollama qwen2.5:3b |

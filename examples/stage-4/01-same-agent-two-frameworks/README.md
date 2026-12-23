@@ -24,12 +24,14 @@
 
 分別用 **LangGraph** 和 **CrewAI** 做一次，比較兩種框架如何安排這些步驟。
 
+<a id="怎麼跑--兩條路徑--兩個-framework"></a>
 ## 怎麼跑 — 兩種版本 + 兩個 framework
 
 > ⚠️ **每個練習都要有自己的 Python 3.11 `.venv`。** 不要把五個 `requirements.txt` 混在一起安裝；它們示範不同 framework，套件需求可能互相衝突。
 
 <a id="local-comparison"></a>
 
+<a id="path-a默認本機免費"></a>
 ### 本機版（預設、免費）
 
 在本題的資料夾先跑兩個離線測試。兩次都看到 `all pass` 再往下做。
@@ -52,6 +54,7 @@ ollama pull qwen2.5:3b
 
 預算：模型 API 是 **$0**；電腦記憶體、電力與下載時間仍有成本。
 
+<a id="path-banthropic比較雲端結果"></a>
 ### 雲端版（Anthropic、拿來比較）
 
 ```powershell

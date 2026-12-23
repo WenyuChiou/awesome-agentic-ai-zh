@@ -20,8 +20,10 @@ What happens when a weather request times out? In this exercise, `fetch_weather(
 
 **This exercise returns the expected tool error in a dictionary (`dict`)** so the model can see what happened. Raising an exception without handling it would stop the program.
 
+<a id="how-to-run--two-paths"></a>
 ## How to run — two versions
 
+<a id="path-a-default-free-local"></a>
 ### Local version (default, free)
 
 Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
@@ -34,6 +36,7 @@ python starter.py
 
 Budget: **$0 API cost**; hardware, memory, and electricity are excluded.
 
+<a id="path-b-anthropic-cloud-comparison"></a>
 ### Cloud version (Anthropic, for comparison)
 
 ```powershell
@@ -77,6 +80,7 @@ Errors should be structured data, so the LLM has context to make decisions:
 
 Returning just `"failed"` leaves the model with nothing to act on. Adding `retry_hint`, error category, and recovery suggestions gives the model enough context to choose. And cap your retries — otherwise the agent loops forever on a broken tool.
 
+<a id="what-to-watch-on-each-path"></a>
 ## What to watch in each version
 
 **How does each model respond to `retry_hint`?** Use the same prompt, error message and test cases. Record whether it follows the hint, ignores it or stops. C4 covers using evaluation results to choose a model for deployment.

@@ -34,8 +34,10 @@ LangGraph / CrewAI hide this loop from you. **Writing it once yourself** is what
 
 Find `max_iter` in `react_loop`. What does the program return if the loop hits that limit?
 
+<a id="how-to-run--two-paths"></a>
 ## How to run — two versions
 
+<a id="path-a-default-free-local"></a>
 ### Local version (default, free)
 
 Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
@@ -48,6 +50,7 @@ python starter.py
 
 Budget: **$0 API cost**; hardware, memory, and electricity are excluded.
 
+<a id="path-b-anthropic-cloud-comparison"></a>
 ### Cloud version (Anthropic, for comparison)
 
 ```powershell

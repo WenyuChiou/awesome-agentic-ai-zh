@@ -27,10 +27,12 @@ class AnswerWithConfidence(BaseModel):
 
 Pydantic AI puts **schema validation**—rules about data shape—into the program. If the LLM violates the schema, the framework can reject or retry it. This checks the shape; it **does not prove the answer is true**.
 
+<a id="how-to-run--two-paths"></a>
 ## How to run — two versions
 
 > ⚠️ **Give each exercise its own Python 3.11 `.venv`.** Do not mix this Pydantic requirement set with the CrewAI exercises.
 
+<a id="path-a-default-free-local"></a>
 ### Local version (default, free)
 
 Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
@@ -44,6 +46,7 @@ ollama pull qwen2.5:3b
 
 Budget: the model API costs **$0**. Local hardware, electricity, and retry time still have a cost.
 
+<a id="path-b-anthropic-compare-a-cloud-result"></a>
 ### Cloud version (Anthropic, for comparison)
 
 ```powershell
@@ -137,6 +140,7 @@ Agent(..., retries=3)  # default 1, configurable
 
 When Pydantic AI sees a ValidationError, it appends the error message back into the prompt and asks the LLM to retry.
 
+<a id="what-to-watch-on-each-path"></a>
 ## What to watch in each version
 
 | Observation | Anthropic Claude haiku | Ollama qwen2.5:3b |

@@ -8,12 +8,14 @@
 
 - [@WenyuChiou](https://github.com/WenyuChiou) — 創立、整體 curation、phase 1-5 主要作者
 
+<a id="-stage-維護者--stage-maintainers"></a>
 ## 🌱 章節維護者 / Chapter maintainers
 
 > 每一章都歡迎社群志願者掛名**長期維護者**——有空時 review 一輪、處理那一章的 issue、把關 PR。沒有強制節奏。
 >
 > 想擔任 maintainer？開個 issue 自薦就好，不用承諾固定 review 期程——能做幾次就幾次。
 
+<a id="共用基礎stage-0-2"></a>
 ### 共用基礎（Stage 0–3）
 
 <div align="center" markdown="1">
@@ -37,6 +39,7 @@
 
 </div>
 
+<a id="track-a--cli-power-user"></a>
 ### 路線 B · 用 Coding agent 開發
 
 <div align="center" markdown="1">
@@ -62,6 +65,7 @@
 
 </div>
 
+<a id="track-b--agent-builder"></a>
 ### 路線 C · 自己建一套 Agentic Workflow
 
 <div align="center" markdown="1">

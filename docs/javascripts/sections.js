@@ -12,7 +12,11 @@
     let target = null;
     try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { return; }
     if (!target?.closest(".md-content")) return;
-    for (let box = target.closest("details"); box; box = box.parentElement.closest("details")) {
+    // A link target on a line of its own names the box right below it.
+    const line = target.closest("p");
+    const below = line && !line.textContent.trim() ? line.nextElementSibling : null;
+    const nearest = below?.matches("details") ? below : target.closest("details");
+    for (let box = nearest; box; box = box.parentElement.closest("details")) {
       if (!box.open) { box.open = true; move = true; }
     }
     if (move) target.scrollIntoView();
@@ -28,13 +32,14 @@
     if (back) left.get(page)?.forEach((open, index) => { if (folds[index]) folds[index].open = open; });
     shown = page;
 
-    // The theme also measures titles inside closed sections. Tell the contents list which ones those are.
+    // The theme also measures titles inside closed sections and boxes. Tell the contents list which ones those are.
     // A phone shows the same list inside the menu.
     const links = [...document.querySelectorAll(".md-nav--secondary a[href*='#']")];
     const contents = () => links.forEach(link => {
       const title = document.getElementById(decodeURIComponent(link.hash.slice(1)));
-      link.toggleAttribute("data-closed", !!title?.closest("details:not([open]) > .aaz-fold__body"));
+      link.toggleAttribute("data-closed", !!title?.closest("details:not([open]) > :not(summary)"));
     });
+    document.querySelectorAll(".md-content details").forEach(box => box.addEventListener("toggle", contents));
 
     const button = document.querySelector(".aaz-fold-tools > button");
     const allOpen = () => folds.every(box => box.open);
@@ -43,7 +48,6 @@
       left.set(page, folds.map(fold => fold.open));
       keep();
       label();
-      contents();
     }));
     if (button) {
       button.addEventListener("click", () => {

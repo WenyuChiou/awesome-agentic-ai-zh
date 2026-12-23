@@ -34,6 +34,7 @@ Ordinary chat history is like writing on a whiteboard: close the program, and th
 
 <sub>Data verified: 2026-08-30 UTC.</sub>
 
+<a id="-path-a-ollama-local-and-free"></a>
 ## ▶️ Local version (Ollama, free)
 
 Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.

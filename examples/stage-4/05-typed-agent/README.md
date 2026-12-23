@@ -27,10 +27,12 @@ class AnswerWithConfidence(BaseModel):
 
 Pydantic AI 把 **schema validation（格式規則檢查）** 放進程式：LLM 不照 schema 時，framework 可以拒絕或重試。它能檢查形狀，**不能證明答案內容是真的**。
 
+<a id="怎麼跑--兩條路徑"></a>
 ## 怎麼跑 — 兩種版本
 
 > ⚠️ **每個練習都要有自己的 Python 3.11 `.venv`。** 不要把這題的 Pydantic 需求與 CrewAI 練習混裝。
 
+<a id="path-a默認本機免費"></a>
 ### 本機版（預設、免費）
 
 先打開 Ollama。需要手動啟動時，**另開一個終端機**執行 `ollama serve`，讓那個視窗保持開著，再回到原來的視窗。
@@ -44,6 +46,7 @@ ollama pull qwen2.5:3b
 
 預算：模型 API 是 **$0**；本機硬體、電力與重試時間仍有成本。
 
+<a id="path-banthropic比較雲端結果"></a>
 ### 雲端版（Anthropic、拿來比較）
 
 ```powershell
@@ -137,6 +140,7 @@ Agent(..., retries=3) # default 1，可調
 
 Pydantic AI 看到 ValidationError、會把錯誤訊息塞回 prompt、要求 LLM 重產。
 
+<a id="兩個-path-觀察重點"></a>
 ## 兩種版本的觀察重點
 
 | 觀察項 | Anthropic Claude haiku | Ollama qwen2.5:3b |

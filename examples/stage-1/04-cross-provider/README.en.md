@@ -71,6 +71,7 @@ All 5 tests replace the SDKs with `unittest.mock.patch`. The `⚠ skip` lines in
 🎉 all pass — Cross-provider ...
 ```
 
+<a id="program-structure-walkthrough"></a>
 ## What the program does
 
 | Part | What it does |
@@ -100,6 +101,7 @@ client = OpenAI(
 
 <a id="path-a"></a>
 
+<a id="-path-b--add-a-local-ollama-as-a-fourth-point-of-comparison"></a>
 ## 🦙 Local version: add Ollama as a fourth point of comparison
 
 Open Ollama, then run `ollama pull gemma4:e4b` to download the model.

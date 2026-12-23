@@ -160,23 +160,26 @@ Read your own school policy first, then the three documents above. Official guid
 </table>
 </div>
 
-## 🧪 More ways to use it
-
 <a id="lesson-prep-and-class-material-creation"></a>
 <a id="lesson-prep-and-classroom-materials"></a>
 <a id="classroom-and-learning-support"></a>
 <a id="other-use-cases"></a>
 <a id="other-teaching-use-cases"></a>
-<details markdown="1">
-<summary>🧪 Three types of teaching use cases</summary>
+## 🧪 More uses in teaching
 
-### Lesson prep and materials
+<details markdown="1">
+<summary>Three types of teaching use cases</summary>
+
+<a id="lesson-prep-and-materials"></a>**Lesson prep and materials**
+
 AI can draft lesson plans, questions, Rubrics, slide outlines, and multilingual versions. Teachers must check curriculum alignment, facts, difficulty, licensing, and accessibility needs.
 
-### Classroom and learning support
+**Classroom and learning support**
+
 AI can act as a practice partner, ask Socratic questions, provide tiered hints, or organize common errors. Do not let it pretend to diagnose a student or decide ability, needs, or grades from one answer.
 
-### Administration and communication
+<a id="administration-and-communication"></a>**Administration and communication**
+
 AI can draft parent letters, meeting summaries, and FAQs. Before sending, remove unnecessary personal data, check tone and facts, and obtain approval from the responsible person.
 
 </details>
@@ -186,9 +189,10 @@ AI can draft parent letters, meeting summaries, and FAQs. Before sending, remove
 <a id="3-copy-ready-prompt-templates"></a>
 <a id="three-copyable-prompt-templates"></a>
 <details markdown="1">
-<summary>🧪 Two additional copyable templates</summary>
+<summary>Two additional copyable templates</summary>
 
-### Rubric draft
+<a id="rubric-draft"></a>**Rubric draft**
+
 ```text
 This is a fictional assignment and contains no student data.
 Learning goals: [paste 2–3]
@@ -196,7 +200,8 @@ Draft a four-level Rubric. Each level must use observable behaviors, not only �
 At the end, list what the teacher must decide; do not grade the student.
 ```
 
-### Organize common errors
+<a id="organize-common-errors"></a>**Organize common errors**
+
 ```text
 Here are three fictional error examples I wrote myself: [paste examples]
 Group the errors, explain which concept each group may be missing, and give one hint per group that does not state the answer directly.
@@ -206,7 +211,7 @@ Do not infer student identity, ability, health, or special-education needs.
 </details>
 
 <details markdown="1">
-<summary>⚙️ Advanced automation and alternatives</summary>
+<summary>Advanced automation and alternatives</summary>
 
 When processing many materials, emails, or forms, first split the workflow into: `select data → remove unnecessary information → AI draft → human check → approve → publish`. Every step must be stoppable.
 

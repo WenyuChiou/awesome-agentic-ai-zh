@@ -24,6 +24,7 @@ python test.py
 
 When you see `all pass`, the test has passed. Choose the local or cloud version below and keep using this terminal.
 
+<a id="path-a-ollama-local-api-cost-0"></a>
 ## Local version: Ollama (API cost `$0`)
 
 Open Ollama. If it is already running, skip to the commands below.
@@ -39,6 +40,7 @@ The weather tool always returns 26°C so you can check the result. When you see 
 
 The local version uses the OpenAI Python SDK connected to `http://localhost:11434/v1`; data is not sent to the OpenAI cloud.
 
+<a id="path-b-anthropic-requires-an-api-key"></a>
 ## Cloud version: Anthropic (requires an API key)
 
 Use the terminal where you ran the test. If you jumped straight here, complete “First action” above.

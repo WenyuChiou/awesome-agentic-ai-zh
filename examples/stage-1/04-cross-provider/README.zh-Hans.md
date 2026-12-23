@@ -71,6 +71,7 @@ python test.py
 🎉 all pass — 沒設金鑰的那家會跳過，其他家照樣比較
 ```
 
+<a id="程序结构走查"></a>
 ## 程序在做什么
 
 | 段 | 在做什么 |
@@ -100,6 +101,7 @@ client = OpenAI(
 
 <a id="path-a"></a>
 
+<a id="-path-b--加上本机-ollama-当第-4-家对照"></a>
 ## 🦙 本地版：加上 Ollama 当第 4 家对照
 
 先打开 Ollama，再执行 `ollama pull gemma4:e4b` 下载模型。

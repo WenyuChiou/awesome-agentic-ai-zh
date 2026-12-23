@@ -171,7 +171,7 @@ Check for prior work. `gap-to-topic` finds open questions. `research-design-help
 <a id="literature-rag--qa"></a><a id="-first-exercise-verify-three-answers-about-one-paper"></a>
 ## 🛠 Practice again: verify three answers about one paper
 
-You checked Liu’s 51.5%. [Revisit both studies](#research-question) or try a new paper.
+[Revisit both studies](#research-question) or try a new paper.
 
 Before uploading, confirm that the **license or copyright** and the **tool's terms** allow it. Public access is not permission to upload it.
 
@@ -261,6 +261,30 @@ Read the first two before you upload files.
 <tbody><tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" width="80">History</th><td><div data-field="entry"><strong><a href="https://github.com/langchain-ai/open_deep_research">open_deep_research</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="use">Study an early research agent</div></td><td><div data-field="status">Archived; MIT; historical reference</div><div data-field="limits">Not a current default</div></td></tr></tbody></table>
 </div>
 
+<a id="research-workflow-marketplaces"></a><a id="multi-llm-research-stack-maintainer-setup"></a><a id="multi-agent-for-research"></a><a id="workflows-to-master"></a>
+## 🧪 More uses in research
+
+<details markdown="1"><summary>Turn one-paper practice into a rerunnable workflow</summary>
+
+<a id="literature-inbox"></a>**Literature inbox**
+
+1. Save the DOI, URL, authors, year and the date you got the paper.
+2. Let a tool write the summary, but link each claim back to the original.
+3. A person decides “read, exclude or verify” and writes down why.
+
+<a id="cross-paper-synthesis"></a>**Cross-paper synthesis**
+
+First ask what each paper says on its own. Then compare where they agree, conflict or use different conditions. Don’t ask the model for a complete-looking story first and hunt for citations afterward.
+
+<a id="code-and-experiments"></a>**Code and experiments**
+
+If a colleague reruns your experiment tomorrow, which data, environment, tool, model and prompt versions will they need? Record the random seed if the code samples at random. Keep the raw output and log manual edits separately. Check the conclusion even if the rerun succeeds.
+
+<a id="before-submission"></a>**Before submission**
+
+Check every claim, citation, table, figure, program and journal rule one by one. AI can be a second pair of eyes. Authors still make the final judgment and disclose how they used it, as the journal’s policy asks.
+</details>
+
 ## 🙋 Time, costs, and help
 
 <details markdown="1"><summary>⏱ Time, accounts, cost, and data safety</summary>
@@ -271,27 +295,7 @@ Checking 51.5% takes a few minutes. Practicing again takes about 20–40 minutes
 
 Plans, quotas and account rules change. Check the official pages before you start. This page lists no fixed prices because they go out of date.
 </details>
-<a id="research-workflow-marketplaces"></a><a id="multi-llm-research-stack-maintainer-setup"></a><a id="multi-agent-for-research"></a><a id="workflows-to-master"></a>
-<details markdown="1"><summary>🧪 Turn one-paper practice into a rerunnable workflow</summary>
 
-### Literature inbox
-
-1. Save the DOI, URL, authors, year and the date you got the paper.
-2. Let a tool write the summary, but link each claim back to the original.
-3. A person decides “read, exclude or verify” and writes down why.
-
-### Cross-paper synthesis
-
-First ask what each paper says on its own. Then compare where they agree, conflict or use different conditions. Don’t ask the model for a complete-looking story first and hunt for citations afterward.
-
-### Code and experiments
-
-If a colleague reruns your experiment tomorrow, which data, environment, tool, model and prompt versions will they need? Record the random seed if the code samples at random. Keep the raw output and log manual edits separately. Check the conclusion even if the rerun succeeds.
-
-### Before submission
-
-Check every claim, citation, table, figure, program and journal rule one by one. AI can be a second pair of eyes. Authors still make the final judgment and disclose how they used it, as the journal’s policy asks.
-</details>
 <details markdown="1"><summary>🧯 Common errors, alternatives, and troubleshooting</summary>
 
 | Problem | What to do first |

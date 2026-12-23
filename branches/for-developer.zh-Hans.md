@@ -174,6 +174,28 @@ git diff --check
 <tbody><tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" width="80">维护／历史</th><td><div data-field="entry"><strong><a href="https://github.com/continuedev/continue">continue</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身份：</strong> coding agent</div><div data-field="surface"><strong>主要 Surface：</strong> CLI／VS Code／JetBrains</div><div data-field="use">阅读开源 editor-agent 集成的历史设计</div></td><td><div data-field="status">read-only；Apache-2.0；官方 2.0.0 是最后版本，不再积极维护</div></td></tr></tbody></table>
 </div>
 
+<a id="必练流程按使用频率"></a><a id="3-个具体-workflow-recipe"></a>
+## 🧪 更多开发用法
+
+<details markdown="1"><summary>从每日小改走到团队 workflow</summary>
+
+<a id="每日开发"></a>**每日开发**
+
+`plan → 人工批准 → 小改 → diff → test → review → commit`。每一步都能停下来，才容易找到错在哪里。
+
+<a id="pr-review"></a>**PR review**
+
+把代理意见当作候选 finding；要求文件、行为、复现方式与建议 Test。没有证据的猜测不能直接阻挡。
+
+<a id="ci"></a>**CI**
+
+CI agent 使用只读 token、最小 repo 权限与固定输入。Issue、PR 或网页文字不能直接变成可执行命令。发布、merge 与 secrets 保留额外批准。
+
+<a id="批量重构"></a>**批量重构**
+
+先建立基准测试，再按模块分批。每批都有 checkpoint、Diff 与 Rollback；不要因为工具能改很多文件，就一次交出整个 repo。
+</details>
+
 ## 🙋 时间、费用与常见问题
 
 <details markdown="1"><summary>⏱ 时间、环境、费用与 secret 边界</summary>
@@ -185,18 +207,7 @@ git diff --check
 - 费用随 Model、Provider、输入量和重试次数变化；不要保存固定的单次价格猜测。
 - 沙箱（Sandbox）可以限制程序能读写哪些文件。再检查它能连接哪些服务、能用谁的账号和凭证，以及哪些操作要等人批准。
 </details>
-<a id="必练流程按使用频率"></a><a id="3-个具体-workflow-recipe"></a>
-<details markdown="1"><summary>🧪 从每日小改走到团队 workflow</summary>
 
-### 每日开发
-`plan → 人工批准 → 小改 → diff → test → review → commit`。每一步都应能停下。
-### PR review
-把代理意见当作候选 finding；要求文件、行为、复现方式与建议 Test。没有证据的猜测不能直接阻挡。
-### CI
-CI agent 使用只读 token、最小 repo 权限与固定输入。Issue、PR 或网页文字不能直接变成可执行命令。发布、merge 与 secrets 保留额外批准。
-### 批量重构
-先建立基准测试，再按模块分批。每批都有 checkpoint、Diff 与 Rollback；不要因为工具能改很多文件，就一次交出整个 repo。
-</details>
 <a id="常见踩坑anti-patterns"></a>
 <details markdown="1">
 <summary>🧯 常见错误、替代方案与 rollback</summary>

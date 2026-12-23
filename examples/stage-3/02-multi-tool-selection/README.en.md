@@ -18,8 +18,10 @@ Corresponds to [C1 — Tool Use & Your First Agent Loop](../../../stages/03-tool
 
 Ask the model, “Do I have a meeting tomorrow?” Will it pick `web_search`, `calculator` or `calendar_lookup`? Change the `name`, `description` or `parameters` in a tool’s schema and see whether the model makes a different choice.
 
+<a id="how-to-run--two-paths"></a>
 ## How to run — two versions
 
+<a id="path-a-default-free-local"></a>
 ### Local version (default, free)
 
 Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
@@ -32,6 +34,7 @@ python starter.py
 
 Budget: **$0 API cost**; hardware, memory, and electricity are excluded.
 
+<a id="path-b-anthropic-cloud-comparison"></a>
 ### Cloud version (Anthropic, for comparison)
 
 ```powershell
@@ -61,6 +64,7 @@ python test_anthropic.py  # tests the cloud version, starter_anthropic.py
 
 Both tests use `unittest.mock`, so they make no real API calls and cost $0. The local version returns the OpenAI-compatible shape. The cloud version returns Anthropic content blocks.
 
+<a id="sdk-differences-between-the-two-paths"></a>
 ## SDK differences between the two versions
 
 Three key differences (everything else is identical):

@@ -169,7 +169,7 @@ AI 的说法有没有
 <a id="文献-rag--qa"></a><a id="-第一个练习核对一篇-paper-的三个答案"></a>
 ## 🛠 再练一次：核对一篇 paper 的三个答案
 
-刚才你查的是“51.5% 在算什么？”想复习，可以[回看两篇研究](#research-question)。这次换一篇论文。助手答了三题，你能替每个回答找到原文吗？
+想复习“51.5% 在算什么”，可以[回看两篇研究](#research-question)。这次换一篇论文。助手答了三题，你能替每个回答找到原文吗？
 
 上传前先确认**许可或版权**与**工具条款**都允许。论文公开可读，不代表可以交给另一个服务。
 
@@ -251,6 +251,30 @@ AI 的说法有没有
 <tbody><tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" width="80">历史</th><td><div data-field="entry"><strong><a href="https://github.com/langchain-ai/open_deep_research">open_deep_research</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="use">阅读早期 deep-research agent 架构</div></td><td><div data-field="status">已封存；MIT</div><div data-field="limits">只作历史参考，不是新项目的现行默认</div></td></tr></tbody></table>
 </div>
 
+<a id="研究流程-marketplace"></a><a id="multi-llm-研究组合本-repo-维护者的研究-setup"></a><a id="multi-agent-for-research"></a><a id="必练流程按使用频率"></a>
+## 🧪 更多研究用法
+
+<details markdown="1"><summary>把单篇练习变成可重跑研究流程</summary>
+
+<a id="文献-inbox"></a>**文献 inbox**
+
+1. 先保存 DOI、URL、作者、年份与取得日期。
+2. 让工具生成摘要，但把每个 claim 连回原文。
+3. 人工决定“阅读、排除、待确认”，并记下理由。
+
+<a id="跨-paper-synthesis"></a>**跨 paper synthesis**
+
+先问每篇 paper 各自说什么，再比较它们在哪里同意、冲突或使用不同条件。不要先要求模型写一个看起来完整的故事，才回头找引用。
+
+<a id="代码与实验"></a>**代码与实验**
+
+明天换同学重新运行实验，他需要哪版数据、运行环境、工具、模型和提示词？如果程序会随机抽样，也记下随机种子（seed）。保留原始输出，另记你手动改过的地方。重新运行后，仍要核对结论。
+
+<a id="投稿前"></a>**投稿前**
+
+逐一核对 claim、citation、表格、图、代码与期刊规范。AI 可以提供第二双眼睛；作者仍要做最后判断，并按期刊政策披露使用方式。
+</details>
+
 ## 🙋 时间、费用与常见问题
 
 <details markdown="1"><summary>⏱ 时间、账号、费用与数据安全</summary>
@@ -261,27 +285,7 @@ AI 的说法有没有
 
 付费功能、配额与机构账号规则会变化。开始前查看官方页面，教材不保存容易过期的固定价格。
 </details>
-<a id="研究流程-marketplace"></a><a id="multi-llm-研究组合本-repo-维护者的研究-setup"></a><a id="multi-agent-for-research"></a><a id="必练流程按使用频率"></a>
-<details markdown="1"><summary>🧪 把单篇练习变成可重跑研究流程</summary>
 
-### 文献 inbox
-
-1. 先保存 DOI、URL、作者、年份与取得日期。
-2. 让工具生成摘要，但把每个 claim 连回原文。
-3. 人工决定“阅读、排除、待确认”，并记下理由。
-
-### 跨 paper synthesis
-
-先问每篇 paper 各自说什么，再比较它们在哪里同意、冲突或使用不同条件。不要先要求模型写一个看起来完整的故事，才回头找引用。
-
-### 代码与实验
-
-明天换同学重新运行实验，他需要哪版数据、运行环境、工具、模型和提示词？如果程序会随机抽样，也记下随机种子（seed）。保留原始输出，另记你手动改过的地方。重新运行后，仍要核对结论。
-
-### 投稿前
-
-逐一核对 claim、citation、表格、图、代码与期刊规范。AI 可以提供第二双眼睛；作者仍要做最后判断，并按期刊政策披露使用方式。
-</details>
 <details markdown="1"><summary>🧯 常见错误、替代方案与排错</summary>
 
 | 问题 | 先怎么做 |

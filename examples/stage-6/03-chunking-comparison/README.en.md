@@ -33,6 +33,7 @@
 
 <sub>Data verified: 2026-08-30 UTC.</sub>
 
+<a id="-run-path-a-first-local-provider-independent-free"></a>
 ## ▶️ Run the local version first (free, the same with any provider)
 
 ```powershell

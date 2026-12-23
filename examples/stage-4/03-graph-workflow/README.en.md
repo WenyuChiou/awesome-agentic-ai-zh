@@ -25,10 +25,12 @@ Pairs with [C3 — Workflow Graphs & Agent Frameworks](../../../stages/04-agent-
 
 This exercise uses **graph state**, a **checkpoint**, `interrupt()`, and `Command(resume=...)`. You can see where the graph pauses and how it resumes from the same `thread_id`.
 
+<a id="how-to-run--two-paths"></a>
 ## How to run — two versions
 
 > ⚠️ **Give each exercise its own Python 3.11 `.venv`.** Do not mix the five C3 `requirements.txt` files.
 
+<a id="path-a-ollama-local"></a>
 ### Local version (Ollama)
 
 Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
@@ -42,6 +44,7 @@ ollama pull qwen2.5:3b
 
 Budget: the model API costs **$0**. Local hardware, electricity, and downloads still cost resources. This starter really asks Ollama to write the draft; the other nodes use predictable Python logic.
 
+<a id="path-b-anthropic-compare-a-cloud-result"></a>
 ### Cloud version (Anthropic, for comparison)
 
 ```powershell
@@ -122,6 +125,7 @@ state_after = graph.invoke(Command(resume=True), config=config)
 
 For a **side effect**—an action that changes the outside world—judge the risk first. Sending email, issuing refunds, or changing production settings usually needs HITL, permission checks, and an audit log. A low-risk read-only action may not need approval every time.
 
+<a id="what-to-watch-on-each-path"></a>
 ## What to watch in each version
 
 Both versions use the same graph. `classify`, the offline lookup, and routing are predictable Python; `respond` calls a different model to write the draft. **When comparing versions, change only the model—not the graph.**

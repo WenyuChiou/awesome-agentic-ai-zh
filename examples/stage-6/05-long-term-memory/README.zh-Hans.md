@@ -34,6 +34,7 @@
 
 <sub>资料核查：2026-08-30 UTC。</sub>
 
+<a id="-path-aollama本机免费"></a>
 ## ▶️ 本地版（Ollama、免费）
 
 先打开 Ollama。需要手动启动时，**另开一个终端**运行 `ollama serve`，让那个窗口保持打开，再回到原来的窗口。

@@ -164,10 +164,10 @@ Stars are this project’s teaching-fit ratings, not GitHub stars. Ask an admini
 <tbody><tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">Skills and protocol entry points</th><td><div data-field="entry"><strong><a href="https://github.com/obra/superpowers">superpowers</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Reusable brainstorming, planning, and checking Skills</div></td><td><div data-field="status">Active; MIT</div><div data-field="limits">Examples lean toward software work. It is not your company’s Approval Gate, so adapt its rules first</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://modelcontextprotocol.io/registry/about">Official MCP Registry</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Look up the name, version and source of public MCP Servers</div></td><td><div data-field="status">Preview; official list</div><div data-field="limits">A checked name is not a security review or an endorsement</div></td></tr></tbody></table>
 </div>
 
-## 🙋 Accounts, costs, and help
-
 <a id="workflows-you-can-build-by-frequency"></a>
-<details markdown="1"><summary>🧪 Advanced office workflows and product-manager use</summary>
+## 🧪 More uses in office work
+
+<details markdown="1"><summary>Advanced office workflows and product-manager use</summary>
 
 | Work | Safe first version | Automate later |
 |---|---|---|
@@ -177,6 +177,9 @@ Stars are this project’s teaching-fit ratings, not GitHub stars. Ask an admini
 | Product requirements | Sort fictional feedback into problems, evidence, assumptions and next steps | Before connecting a ticket system, limit the projects, fields and actions it can use |
 | Knowledge Base | Draft categories for a few documents first | Back up before changing labels in bulk, and spot-check for wrong categories |
 </details>
+
+## 🙋 Accounts, costs, and help
+
 <details markdown="1"><summary>🔐 Account, data, permission, and cost checks</summary>
 
 - Ask whether the organization approves the tool, account, region, and data use.

@@ -24,8 +24,10 @@
 
 用同一组题目测试两个版本，比较助手选到 `convert_temperature` 的次数。
 
+<a id="怎么跑--两条路径"></a>
 ## 怎么跑 — 两种版本
 
+<a id="path-a默认本机免费4-个-starter"></a>
 ### 本地版（默认、免费）
 
 先打开 Ollama。需要手动启动时，**另开一个终端**运行 `ollama serve`，让那个窗口保持打开，再回到原来的窗口。
@@ -40,6 +42,7 @@ python starter_good.py   # 观察好 schema 怎么让 qwen 挑对
 
 预算：**$0 API 费用**；不包含硬件、内存与电力成本。
 
+<a id="path-banthropic云端比较"></a>
 ### 云端版（Anthropic、拿来比较）
 
 ```powershell
@@ -71,6 +74,7 @@ python test_anthropic.py  # 测云端版 starter_*_anthropic
 | Enum 收敛 | 无 | `["celsius", "fahrenheit"]` |
 | 失败返回 | 简单字符串 | 结构化 dict + retry_hint |
 
+<a id="两个-path-的观察重点教学重点"></a>
 ## 两种版本的观察重点（教学重点）
 
 用 Ollama 试试看。面对同一份工具规格（Schema），不同模型会选同一个工具吗？比较时，保持提示词、工具规格和题目不变，记下每次的选择。

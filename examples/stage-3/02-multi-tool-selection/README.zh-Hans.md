@@ -18,8 +18,10 @@
 
 问模型“明天有会议吗？”它会选搜索（`web_search`）、计算（`calculator`），还是查日历（`calendar_lookup`）？试着改写工具规格（Schema）中的名称（`name`）、说明（`description`）或参数（`parameters`），看看模型的选择有没有变。
 
+<a id="怎么跑--两条路径"></a>
 ## 怎么跑 — 两种版本
 
+<a id="path-a默认本机免费"></a>
 ### 本地版（默认、免费）
 
 先打开 Ollama。需要手动启动时，**另开一个终端**运行 `ollama serve`，让那个窗口保持打开，再回到原来的窗口。
@@ -32,6 +34,7 @@ python starter.py
 
 预算：**$0 API 费用**；不包含硬件、内存与电力成本。
 
+<a id="path-banthropic云端比较"></a>
 ### 云端版（Anthropic、拿来比较）
 
 ```powershell
@@ -61,6 +64,7 @@ python test_anthropic.py  # 测云端版 starter_anthropic.py
 
 两个测试都用 `unittest.mock`，不会调用真的 API，费用是 $0。本地版的响应是 OpenAI 兼容格式，云端版是 Anthropic 的 content blocks。
 
+<a id="两条-path-的-sdk-差异"></a>
 ## 两种版本的 SDK 差异
 
 三个关键差异（其他完全一样）：

@@ -64,7 +64,8 @@
 
 </div>
 
-## 📚 必读阅读
+<a id="-必读阅读"></a>
+## 📚 必修阅读
 
 1. [CLI Agents 指南](cli-agents-guide.zh-Hans.md)：比较登录、Provider、Sandbox、项目规则和权限。
 2. [C3：Workflow Graph 与 Agent 框架](../stages/04-agent-frameworks.zh-Hans.md)：学 Framework 与 Workflow Graph。
@@ -80,19 +81,19 @@
 <details markdown="1">
 <summary>展开四个生活场景和安全边界</summary>
 
-### 编写一个小功能
+<a id="编写一个小功能"></a>**编写一个小功能**
 
 选择一个 Coding Agent／Harness，在 demo branch 中要求它先说明计划、再修改一个文件、运行测试并显示 diff。模型可以来自 Provider API，也可以由 Ollama 在本地运行。
 
-### 用一个 API key 尝试不同 Provider
+<a id="用一个-api-key-尝试不同-provider"></a>**用一个 API key 尝试不同 Provider**
 
 Coding Agent 仍负责文件和命令；OpenRouter 只负责转发模型请求。两者的账单、数据政策和权限要分开看。
 
-### 手机接收例行整理
+<a id="手机接收例行整理"></a>**手机接收例行整理**
 
 Hermes Agent 这类工具可以连接 Messaging Gateway。你仍要处理主机更新、密钥、允许的工具、失败重试和消息平台权限。
 
-### 在 edge 设备处理敏感数据
+<a id="在-edge-设备处理敏感数据"></a>**在 edge 设备处理敏感数据**
 
 本地模型可以减少把 Prompt 发送给外部 Provider 的需要，但 Agent 如果能联网、调用工具或读取其他文件夹，仍可能把数据带出去。要使用防火墙、容器／VM、最小权限、假数据测试和人工审核。
 

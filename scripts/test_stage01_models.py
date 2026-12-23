@@ -706,7 +706,13 @@ def test_previous_stage1_heading_links_still_have_targets(page: Path) -> None:
     start = text.index('<a id="model-reference"')
     disclosure = text.rindex('<details markdown="1">', 0, start)
     gateway = text[text.rindex("</details>", 0, disclosure):disclosure]
-    assert re.search(r"^### ", gateway, re.M)
+    # Its own title lets a reader find the model table without opening the optional exercises.
+    old_title = {
+        "01-llm-basics.md": "查模型規格",
+        "01-llm-basics.en.md": "look-up-model-specifications",
+        "01-llm-basics.zh-Hans.md": "查模型规格",
+    }[page.name]
+    assert f'<a id="{old_title}"></a>\n## 📖 ' in gateway
     expected = {
         "01-llm-basics.md": ("模型怎麼從資料走到-agent", "場景式模型選擇器", "模型在哪裡跑"),
         "01-llm-basics.en.md": ("how-a-model-moves-from-data-to-an-agent", "scene-based-model-picker", "where-does-the-model-run"),

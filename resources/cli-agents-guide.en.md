@@ -70,10 +70,9 @@ Note the date below next to your installed version. Official data checked on: **
 
 <small>Google account eligibility checked · 2026-12-16 UTC · Antigravity CLI, Grok Build and Copilot CLI rows · 2026-12-22 UTC</small>
 
+<a id="where-do-openrouter-and-ollama-fit"></a>
 <details markdown="1">
-<summary>More about OpenRouter and Ollama</summary>
-
-### Where do OpenRouter and Ollama fit?
+<summary>Where do OpenRouter and Ollama fit?</summary>
 
 OpenRouter is a Router, so it is not one of the 11 coding CLIs above; it provides a unified API, provider routing, and centralized usage. Ollama is a local runtime, not an agent; it can provide a compatible API at `http://localhost:11434/v1` for OpenCode, goose, Aider, or another client. Neither replaces an agent’s file permissions and sandbox design.
 </details>
@@ -110,7 +109,7 @@ A line in a rules file is only a reminder, and the assistant may miss it. To rea
 - For goose, Hermes Agent, and other agents that can connect MCP / extensions, start with a low-privilege, read-only integration; do not use Gmail, Slack, or a production DB as your first external connection.
 - Put API keys only in an officially supported credential store or environment variable; never put them in a repo, prompt, screenshot, or issue. Calculate cost from the day’s official price and actual usage, not from the model name.
 
-#### Official verification entry points (2026-08-30 UTC)
+<a id="official-verification-entry-points-2026-08-30-utc"></a>**Official verification entry points (2026-08-30 UTC)**
 
 - [Claude Code overview](https://code.claude.com/docs/en/overview) · [permissions](https://code.claude.com/docs/en/permissions)
 - [GitHub Copilot CLI](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli) <small>2026-12-22 UTC</small>

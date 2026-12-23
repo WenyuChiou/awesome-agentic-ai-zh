@@ -744,8 +744,9 @@ def test_a_long_lesson_opens_with_its_first_section_and_one_line_for_the_others(
     assert html.index("一句開場") < html.index("展開全部段落") < html.index("<details")
     assert html.count("<p>內容</p>") == page.count("<p>內容</p>")
     assert "Open every section" in hooks.fold_sections(page, locale="en")
-    # Two sections or a page that takes a minute stay whole.
-    for short in (_lesson("一", "二", paragraphs=30), _lesson("一", "二", "三", paragraphs=3)):
+    # Two sections or a page that takes a minute stay whole. Old link targets do not make it longer.
+    anchored = _lesson("一", "二", "三", paragraphs=10).replace("<h2", '<p><a id="old" name="older"></a></p>\n<h2')
+    for short in (_lesson("一", "二", paragraphs=30), _lesson("一", "二", "三", paragraphs=3), anchored):
         assert hooks.fold_sections(short, locale="zh-TW") == short
 
 
@@ -764,10 +765,13 @@ def test_a_section_with_one_sentence_or_one_box_needs_no_extra_tap(body, opened)
 
 
 def test_an_old_link_opens_the_section_it_names():
-    page = _lesson("一", "二", "三").replace('<h2 id="s1">', '<p><a id="old-name"></a></p>\n<h2 id="s1">')
-    html = hooks.fold_sections(page, locale="zh-TW")
-    assert '<summary><a id="old-name"></a><h2 id="s1">二</h2></summary>' in html
-    assert html.count("old-name") == 1
+    first, second = '<a id="old-name"></a>', '<a id="older" name="user-content-older"></a>'
+    for anchors in (first, second, f"{second}\n{first}"):
+        page = _lesson("一", "二", "三").replace('<h2 id="s1">', f'<p>{anchors}</p>\n<h2 id="s1">')
+        html = hooks.fold_sections(page, locale="zh-TW")
+        moved = anchors.replace("\n", "")
+        assert f'<summary>{moved}<h2 id="s1">二</h2></summary>' in html
+        assert html.count("<a id=") == anchors.count("<a id=")
 
 
 def test_a_long_exercise_section_shows_its_first_step_and_the_other_titles():
@@ -800,8 +804,9 @@ def test_the_home_page_says_what_a_section_is_for_before_it_opens():
 
 @pytest.mark.parametrize("steps,names", [
     (["練習 1：先看，不改", "練習 2：改一行，再還原"], ["先看，不改", "改一行，再還原"]),
-    # Three names are enough. The dots say there is more.
-    (["A1 · 交代事情", "A2 · 連接", "A3 · 做成 Skill", "A4 · 串起來"], ["交代事情", "連接", "做成 Skill…"]),
+    (["A1 · 交代事情", "A2 · 連接", "A3 · 做成 Skill", "A4 · 串起來"], ["交代事情", "連接", "做成 Skill", "串起來"]),
+    # Four names at most. The dots say there is more.
+    ([f"練習 {n}：第 {n} 題" for n in range(1, 6)], ["第 1 題", "第 2 題", "第 3 題…"]),
     (["Core exercise 1: open one page", "Option B: Show &amp; tell"], ["Open one page", "Show &amp; tell"]),
     (['🪞 反思 ⭐ 選讀<a class="headerlink" href="#x">¶</a>', "<code>pytest</code> 怎麼看"], ["反思", "pytest 怎麼看"]),
     # A number that belongs to the name stays.

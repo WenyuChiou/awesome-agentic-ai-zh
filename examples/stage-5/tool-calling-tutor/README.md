@@ -26,6 +26,7 @@
 
 在專案最外層（放著 `stages` 和 `examples` 的資料夾）開啟終端機。下面兩種安裝方式選一種就好。
 
+<a id="option-auser-級所有-project-共用"></a>
 ### 做法 A：裝在個人資料夾（所有專案都能用）
 
 ```powershell
@@ -40,6 +41,7 @@ Copy-Item -Recurse -Force -LiteralPath (Join-Path $skillSource "evals") -Destina
 
 English 請改複製 `translations/SKILL.en.md`；簡體中文請改複製 `translations/SKILL.zh-Hans.md`。
 
+<a id="option-bproject-級只在這個-repo-觸發"></a>
 ### 做法 B：裝在專案裡（只有這個專案能用）
 
 ```powershell

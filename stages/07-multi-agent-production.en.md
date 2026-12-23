@@ -423,7 +423,7 @@ cd ../../..
 
 </details>
 
-## 🧪 Recommended mini-project: a research assistant with a receipt
+## 🎒 Recommended mini-project: a research assistant with a receipt
 
 Use one Agent.
 

@@ -192,6 +192,28 @@ Read these six guides in order. Look for the answer to one question in each.
 </tbody></table>
 </div>
 
+<a id="workflows-to-master-by-frequency"></a><a id="3-concrete-workflow-recipes"></a>
+## 🧪 More uses in development
+
+<details markdown="1"><summary>From daily changes to team workflows</summary>
+
+<a id="daily-development"></a>**Daily development**
+
+`plan → human Approval → small change → diff → test → review → commit`. You can stop at every step, so it is easy to find where something went wrong.
+
+<a id="pr-review"></a>**PR review**
+
+Treat agent advice as candidate findings; require files, behavior, reproduction, and a suggested Test. Unsupported guesses must not block.
+
+<a id="ci"></a>**CI**
+
+Use read-only tokens, minimum repository permissions, and fixed inputs. Do not turn Issue, PR, or web text directly into executable commands. Keep releases, merges, and secrets behind extra Approval.
+
+<a id="batch-refactoring"></a>**Batch refactoring**
+
+Build baseline tests, then work by module. Each batch gets a checkpoint, Diff, and Rollback; don’t hand over the whole repo at once just because the tool can change many files.
+</details>
+
 ## 🙋 Time, costs, and help
 
 <details markdown="1"><summary>⏱ Time, environment, cost, and secret boundaries</summary>
@@ -203,18 +225,7 @@ The first exercise takes about 20–40 minutes. Use a disposable repo or a new b
 - Cost varies with the model, provider, input size and retries. Don’t save a guess at a fixed price per run.
 - A sandbox can limit which files a program can read or change. Check which services it can reach, whose account and credentials it can use, and which actions need human approval.
 </details>
-<a id="workflows-to-master-by-frequency"></a><a id="3-concrete-workflow-recipes"></a>
-<details markdown="1"><summary>🧪 From daily changes to team workflows</summary>
 
-### Daily development
-`plan → human Approval → small change → diff → test → review → commit`. Every step should be stoppable.
-### PR review
-Treat agent advice as candidate findings; require files, behavior, reproduction, and a suggested Test. Unsupported guesses must not block.
-### CI
-Use read-only tokens, minimum repository permissions, and fixed inputs. Do not turn Issue, PR, or web text directly into executable commands. Keep releases, merges, and secrets behind extra Approval.
-### Batch refactoring
-Build baseline tests, then work by module. Each batch gets a checkpoint, Diff, and Rollback; don’t hand over the whole repo at once just because the tool can change many files.
-</details>
 <a id="common-pitfalls-anti-patterns"></a>
 <details markdown="1">
 <summary>🧯 Common mistakes, alternatives, and rollback</summary>

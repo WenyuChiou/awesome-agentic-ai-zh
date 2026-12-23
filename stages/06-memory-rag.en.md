@@ -199,8 +199,9 @@ cd ../../..
 The demo saves “I live in Taipei and I prefer Python over JavaScript.” Look for it on the `recalled` line. Other messages aren’t saved. Optional Claude usage is billed.
 
 <a id="stage6-museum"></a>
+<a id="recommended-mini-project-an-assistant-that-retrieves-and-remembers"></a>
 
-### Recommended mini-project: an assistant that retrieves and remembers
+## 🎒 Recommended mini-project: an assistant that retrieves and remembers
 
 Use 3–5 short documents you’re allowed to use. Include Starlight Museum’s opening hours but no ticket prices.
 

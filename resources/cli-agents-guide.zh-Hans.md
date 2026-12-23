@@ -69,10 +69,9 @@
 
 <small>Google 账号适用范围核查 · 2026-12-16 UTC · Antigravity CLI、Grok Build、Copilot CLI 三行 · 2026-12-22 UTC</small>
 
+<a id="openrouter-和-ollama-属于哪里"></a>
 <details markdown="1">
-<summary>OpenRouter 与 Ollama 的补充说明</summary>
-
-### OpenRouter 和 Ollama 属于哪里？
+<summary>OpenRouter 和 Ollama 属于哪里？</summary>
 
 OpenRouter 是 Router，不列入上面的 11 个 coding CLI；它提供统一 API、provider routing 和集中 usage。Ollama 是 local runtime，不是 agent；它可以在 `http://localhost:11434/v1` 提供兼容 API，供 OpenCode、goose、Aider 或其他 client 使用。两者都不能取代 agent 的文件权限和 sandbox 设计。
 </details>
@@ -109,7 +108,7 @@ OpenRouter 是 Router，不列入上面的 11 个 coding CLI；它提供统一 A
 - goose、Hermes Agent 和其他能连接 MCP / extension 的 agent，先开启一个低权限、只读的集成；不要把 Gmail、Slack 或 production DB 作为第一次外部连接。
 - API key 只放在官方支持的 credential store 或环境变量中；不要放进 repo、prompt、截图或 issue。费用按当天的官方价格和实际 usage 计算，不要根据模型名称猜测。
 
-#### 官方查核入口（2026-08-30 UTC）
+<a id="官方查核入口2026-08-30-utc"></a>**官方查核入口（2026-08-30 UTC）**
 
 - [Claude Code overview](https://code.claude.com/docs/en/overview) · [permissions](https://code.claude.com/docs/en/permissions)
 - [GitHub Copilot CLI](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli) <small>2026-12-22 UTC</small>

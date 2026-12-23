@@ -196,6 +196,7 @@ uv run --python 3.12 --with openai python practice_1.py
 - 已經有自己的 Python 環境？先執行一次 `python -m pip install openai`，之後執行 `python practice_1.py` 就好。
 - 選雲端版的話，把 `openai` 換成 `anthropic`，檔名換成 `practice_1_anthropic.py`。
 - 練習 2、3、6 的執行方式一樣，換掉檔名就好。
+- 出現錯誤的話，看練習 3 後面的[「卡住了？先看是哪一種」](#卡住了先看是哪一種)。
 
 **看用量。** 本機的輸入和輸出詞元數寫在 `prompt_tokens`、`completion_tokens`。雲端寫在 `input_tokens`、`output_tokens`。
 
@@ -474,6 +475,24 @@ print(f"\n✅ 練習 3 通過（Anthropic）— 已計算本次成本；跨模�
 
 </details>
 
+### 卡住了？先看是哪一種
+
+- **連不上（`Connection error`、`Connection refused`）**　先確認 Ollama 已啟動，再看 `base_url` 的連接埠是不是 `11434`。還沒啟動可以執行 `ollama serve`。
+- **找不到模型**　執行 `ollama list`，看看電腦裡有哪些型號。少了這章的預設模型，就執行 `ollama pull gemma4:e4b`。
+- **回答只寫了一半**　先看停下來的原因，本機版寫在 `finish_reason`，雲端版寫在 `stop_reason`。看到 `length` 或 `max_tokens`，就是碰到一次回答的詞元上限。可以要求簡短一點，或調高 `max_tokens`。如果是對話太長，先刪掉用不到的內容。
+- **雲端請求失敗**　記下型號、狀態碼和請求編號。先檢查金鑰和輸入長度。只有暫時性的連線或服務問題才值得重試。
+- **帳單和試算有差距**　先核對輸入和輸出的單價，再查快取、批次和方案費率。
+- **同一題，每次答得不太一樣**　這很正常。溫度低，比較容易選到機率高的詞元。溫度高，其他詞元被選到的機會也會增加。
+
+<details markdown="1">
+<summary>Ollama 的回答是空的？</summary>
+
+模型可能把詞元花在思考上，還沒回答就碰到 `max_tokens`，這時會看到 `finish_reason="length"`。這是單次輸出上限，不是付費 API 額度。
+
+所以練習 1、2、6 的本機範例用 `reasoning_effort="none"` 關掉思考，也只接受 `finish_reason="stop"` 的完整回答。有人在 `gemma4:e4b` 搭配 Ollama 0.34.2 時遇過這個問題。換模型或用舊版時，再確認一次相容性。
+
+</details>
+
 ## 🎯 精選 Projects
 
 <a id="推薦-capstone個人文件摘要成本品質比較器"></a>
@@ -550,7 +569,7 @@ print(f"\n✅ 練習 3 通過（Anthropic）— 已計算本次成本；跨模�
 
 ## 🧪 選做練習 4–6
 
-還想多練一點嗎？下面三題選你用得到的就好。
+還想多練一點嗎？下面三題選你用得到的就好。出現錯誤的話，一樣看[「卡住了？先看是哪一種」](#卡住了先看是哪一種)。
 
 練習 4、5 會用到專案裡的檔案。還沒有的話，到 [GitHub](https://github.com/WenyuChiou/awesome-agentic-ai-zh) 選 **Code → Download ZIP** 並解壓縮。
 
@@ -667,8 +686,8 @@ print(msg.usage)
 
 <a id="場景式模型選擇器" name="user-content-場景式模型選擇器"></a>
 <a id="模型在哪裡跑" name="user-content-模型在哪裡跑"></a>
-
-### 查模型規格
+<a id="查模型規格"></a>
+## 📖 查模型規格與費用
 
 用 <a class="agent-product" href="https://openai.com/codex/"><img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> <strong>Codex</strong></a> 寫程式時，**GPT** 是它能用的模型系列。如果你用的是 <a class="agent-product" href="https://antigravity.google/"><img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> <strong>Google Antigravity</strong></a>，也可以選 **Gemini** 模型。
 
@@ -1472,23 +1491,7 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
 </details>
 
 <details markdown="1">
-<summary>🧪 補充解釋、排錯與個人評測工具</summary>
-
-**同一題，怎麼每次答得不太一樣？**
-
-模型每次都要選下一個詞元。溫度低，比較容易選到機率高的詞元。溫度高，其他詞元被選到的機會也會增加。`max_tokens` 只設定上限，回答可以更短。
-
-**遇到問題，先看哪裡？**
-
-- 看到 `Connection error` 或 `Connection refused`，先確認 Ollama 已啟動，再看 `base_url` 的連接埠是不是 `11434`。還沒啟動可以執行 `ollama serve`。
-- 找不到模型，先用 `ollama list` 看看電腦裡有哪些型號。缺少這章的預設模型就執行 `ollama pull gemma4:e4b`。
-- 回答只寫了一半，先看 `finish_reason`。如果是 `length`，可以要求簡短一點，或調高 `max_tokens`。如果是對話太長，先刪掉用不到的內容。
-- Ollama 的回答是空的，或 `finish_reason="length"`？模型可能把詞元花在思考上，還沒回答就碰到 `max_tokens`。這是單次輸出上限，不是付費 API 額度。
-- 所以練習 1、2、6 的本機範例用 `reasoning_effort="none"` 關掉思考，也只接受 `finish_reason="stop"` 的完整回答。有人在 `gemma4:e4b` 搭配 Ollama 0.34.2 時遇過這個問題。換模型或用舊版時，再確認一次相容性。
-- 雲端請求失敗，記下型號、狀態碼和請求編號。先檢查金鑰和輸入長度。只有暫時性的連線或服務問題才值得重試。
-- 帳單和試算有差距，先核對輸入和輸出的單價，再查快取、批次和方案費率。
-
-**第三方 benchmark**
+<summary>想自己比較模型？看這幾個評測網站</summary>
 
 [Artificial Analysis](https://artificialanalysis.ai/)、[Arena AI](https://arena.ai/leaderboard/chat/text)、[LLM Leaderboard](https://llmleaderboard.com/)、[Hugging Face Open LLM Leaderboard](https://huggingface.co/spaces/open-llm-leaderboard) 與 [SuperCLUE](https://www.superclueai.com/) 可作為個人任務的評測工具。它們不是供應商的官方規格，也不能取代你的資料、提示與延遲測試。
 

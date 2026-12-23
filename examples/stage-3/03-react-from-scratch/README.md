@@ -34,8 +34,10 @@ LangGraph / CrewAI 把這個 loop 藏起來了。你**自己寫過一次**才知
 
 先在 `react_loop` 裡找到 `max_iter`，看看用完最後一次機會時，程式會回傳什麼。
 
+<a id="怎麼跑--兩條路徑"></a>
 ## 怎麼跑 — 兩種版本
 
+<a id="path-a默認本機免費"></a>
 ### 本機版（預設、免費）
 
 先打開 Ollama。需要手動啟動時，**另開一個終端機**執行 `ollama serve`，讓那個視窗保持開著，再回到原來的視窗。
@@ -48,6 +50,7 @@ python starter.py
 
 預算：**$0 API 費用**；不包含硬體、記憶體與電力成本。
 
+<a id="path-banthropic雲端比較"></a>
 ### 雲端版（Anthropic、拿來比較）
 
 ```powershell

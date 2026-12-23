@@ -24,6 +24,7 @@ python test.py
 
 看到 `all pass` 就表示测试通过。接下来选择本机或云端，在同一个窗口继续。
 
+<a id="path-aollama本机api-费用-0"></a>
 ## 本地版：Ollama（API 费用 `$0`）
 
 先打开 Ollama。如果它已经在运行，直接跳到下一段命令。
@@ -39,6 +40,7 @@ python starter.py
 
 本地版使用 OpenAI Python SDK 连接到 `http://localhost:11434/v1`，数据不会发送到 OpenAI 云端。
 
+<a id="path-banthropic需要-api-key"></a>
 ## 云端版：Anthropic（需要 API key）
 
 在刚才跑测试的窗口粘贴命令。如果你直接跳到了这里，先完成上面的“第一个动作”。

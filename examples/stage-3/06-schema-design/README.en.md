@@ -24,8 +24,10 @@ Ask “What’s 32 degrees Celsius in Fahrenheit?” Which tool does the model c
 
 Test both versions on the same questions. Count how often the assistant chooses `convert_temperature` in each one.
 
+<a id="how-to-run--two-paths"></a>
 ## How to run — two versions
 
+<a id="path-a-default-free-local-4-starters"></a>
 ### Local version (default, free)
 
 Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
@@ -40,6 +42,7 @@ python starter_good.py   # watch a good schema lead qwen to the right tool
 
 Budget: **$0 API cost**; hardware, memory, and electricity are excluded.
 
+<a id="path-b-anthropic-cloud-comparison"></a>
 ### Cloud version (Anthropic, for comparison)
 
 ```powershell
@@ -71,6 +74,7 @@ Each test suite also asserts on the schema structure directly (`good` has `requi
 | Enum constraint | None | `["celsius", "fahrenheit"]` |
 | Error return | Plain string | Structured dict + retry_hint |
 
+<a id="what-to-watch-on-each-path-the-teaching-point"></a>
 ## What to watch in each version (the teaching point)
 
 Try this in Ollama. Do different models pick the same tool? Keep the prompt, schema and test cases fixed and record each choice.

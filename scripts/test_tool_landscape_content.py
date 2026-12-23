@@ -18,15 +18,10 @@ PARADIGM_PAGES = {
     "en": ROOT / "resources/agent-paradigms.en.md",
     "zh-Hans": ROOT / "resources/agent-paradigms.zh-Hans.md",
 }
-EXAMPLE_HEADINGS = {
+PAGE_HEADINGS = {
     "zh-TW": ("## 📚 必修閱讀", "## 🎯 精選 Projects 與學習資源"),
     "en": ("## 📚 Required reading", "## 🎯 Curated projects and learning resources"),
     "zh-Hans": ("## 📚 必修阅读", "## 🎯 精选 Projects 与学习资源"),
-}
-PARADIGM_HEADINGS = {
-    "zh-TW": ("## 📚 必讀閱讀", "## 🎯 精選 Projects 與學習資源"),
-    "en": ("## 📚 Required reading", "## 🎯 Curated projects and learning resources"),
-    "zh-Hans": ("## 📚 必读阅读", "## 🎯 精选 Projects 与学习资源"),
 }
 # The same exercise runs in two ways: a model on the reader's computer, or a cloud API.
 RUN_VERSIONS = {
@@ -61,7 +56,7 @@ def _rowspans(text: str) -> list[int]:
 def test_examples_keep_required_reading_index_and_rated_resources_visible(locale: str) -> None:
     text = _text(EXAMPLE_PAGES[locale])
     visible = _without_closed_details(text)
-    required, resources = EXAMPLE_HEADINGS[locale]
+    required, resources = PAGE_HEADINGS[locale]
 
     assert required in visible
     assert resources in visible
@@ -169,7 +164,7 @@ def test_cross_provider_example_does_not_overpromise_compatibility() -> None:
 def test_paradigms_keep_core_terms_required_reading_subagents_and_resources_visible(locale: str) -> None:
     text = _text(PARADIGM_PAGES[locale])
     visible = _without_closed_details(text)
-    required, resources = PARADIGM_HEADINGS[locale]
+    required, resources = PAGE_HEADINGS[locale]
 
     assert required in visible
     assert resources in visible

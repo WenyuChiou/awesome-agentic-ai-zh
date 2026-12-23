@@ -23,10 +23,12 @@
 
 **这次改用 CodeAct 计算人口比例。** 对照练习 1 和 3，看看让模型写程序和让它用 JSON 调用工具有什么不同。
 
+<a id="怎么跑--两条路径"></a>
 ## 怎么跑 — 两种版本
 
 > ⚠️ **每个练习都要有自己的 Python 3.11 `.venv`。** 这题还需要 Docker；不要把模型产生的代码直接放到主机执行。这个教学容器仍可能连网，所以里面不要放密码或私密数据。
 
+<a id="path-a默认本机免费"></a>
 ### 本地版（默认、免费）
 
 先打开 Ollama。需要手动启动时，**另开一个终端**运行 `ollama serve`，让那个窗口保持打开，再回到原来的窗口。
@@ -42,6 +44,7 @@ docker version
 
 预算：模型 API 是 **$0**；本机硬件、电力与 Docker 资源仍有成本。小模型可能需要更多修正步骤，所以程序把 `max_steps` 限制为 4。
 
+<a id="path-banthropic比较云端结果"></a>
 ### 云端版（Anthropic、拿来比较）
 
 ```powershell
@@ -119,6 +122,7 @@ print(ratio)
 
 **HuggingFace 的观点**：CodeAct 更贴近“人类怎么解问题”——你也是用变量记中间结果、不是每步都重新查。
 
+<a id="两个-path-观察重点"></a>
 ## 两种版本的观察重点
 
 | 观察项 | Anthropic Claude haiku | Ollama qwen2.5:3b |

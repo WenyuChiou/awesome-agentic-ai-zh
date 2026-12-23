@@ -80,19 +80,19 @@ Read the examples along the bottom. OpenCode or Pi can edit files. You can route
 <details markdown="1">
 <summary>Expand four everyday scenarios and their safety boundaries</summary>
 
-### Build one small feature
+<a id="build-one-small-feature"></a>**Build one small feature**
 
 Use a Coding Agent/Harness in a demo branch. Ask it to state a plan, edit one file, run tests, and show the diff. The model may come from a Provider API or run locally through Ollama.
 
-### Try several Providers through one API account
+<a id="try-several-providers-through-one-api-account"></a>**Try several Providers through one API account**
 
 The Coding Agent still controls files and commands. OpenRouter only forwards model requests. Review their billing, data policies, and permissions separately.
 
-### Receive a routine summary on your phone
+<a id="receive-a-routine-summary-on-your-phone"></a>**Receive a routine summary on your phone**
 
 Tools such as Hermes Agent can attach a Messaging Gateway. You still manage host updates, secrets, allowed tools, retry behavior, and messaging-platform permissions.
 
-### Process sensitive data on an edge device
+<a id="process-sensitive-data-on-an-edge-device"></a>**Process sensitive data on an edge device**
 
 A local model can reduce the need to send Prompts to an external Provider. But an Agent with network, tool, or broad folder access can still move data elsewhere. Use firewall rules, a container or VM, least privilege, fake-data tests, and human review.
 

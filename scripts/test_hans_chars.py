@@ -174,10 +174,12 @@ def test_traditional_pages_use_taiwan_wording():
 
     The lint job covers stages, branches and walkthroughs. This also covers the
     lessons, resources and exercises that readers open from there. The style
-    guide and the changelog quote these words on purpose.
+    guide and the changelog quote these words on purpose. An old link target
+    keeps the words of the old title, and nobody sees it on the page.
     """
     root = Path(__file__).resolve().parent.parent
     banned = re.compile("教程|視頻|軟件|代碼|網絡|默認|函数|用戶(?!端)")
+    old_target = re.compile(r'<a id="[^"]*"></a>')
     quoting = {"style-guide.md", "CHANGELOG.md"}
     pages = [*root.glob("*.md"), root / "docs/HOW_TO_USE.md"]
     for folder in ("branches", "examples", "resources", "stages", "tracks", "walkthroughs"):
@@ -187,7 +189,7 @@ def test_traditional_pages_use_taiwan_wording():
         for page in pages
         if not page.name.endswith((".en.md", ".zh-Hans.md")) and page.name not in quoting
         for number, line in enumerate(page.read_text(encoding="utf-8").splitlines(), 1)
-        for found in banned.findall(line)
+        for found in banned.findall(old_target.sub("", line))
     ]
     assert not hits, hits
 

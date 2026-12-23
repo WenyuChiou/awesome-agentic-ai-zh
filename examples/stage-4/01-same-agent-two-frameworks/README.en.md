@@ -24,12 +24,14 @@ Build an assistant that **looks up information and summarizes it**.
 
 Try this in **LangGraph** and **CrewAI**. Compare how each framework organizes the steps.
 
+<a id="how-to-run--two-paths--two-frameworks"></a>
 ## How to run — two versions + two frameworks
 
 > ⚠️ **Give each exercise its own Python 3.11 `.venv`.** Do not install all five `requirements.txt` files together. They demonstrate different frameworks whose dependency ranges can conflict.
 
 <a id="local-comparison"></a>
 
+<a id="path-a-default-free-local"></a>
 ### Local version (default, free)
 
 Run both offline checks from the exercise folder. Look for `all pass` twice before continuing.
@@ -52,6 +54,7 @@ ollama pull qwen2.5:3b
 
 Budget: the model API costs **$0**. Your computer, memory, electricity, and download time are not free.
 
+<a id="path-b-anthropic-compare-a-cloud-result"></a>
 ### Cloud version (Anthropic, for comparison)
 
 ```powershell

@@ -26,6 +26,7 @@
 
 在项目最外层（包含 `stages` 和 `examples` 的文件夹）打开终端。下面两种安装方式选一种就好。
 
+<a id="option-auser-级所有-project-共用"></a>
 ### 做法 A：装在个人文件夹（所有项目都能用）
 
 ```powershell
@@ -40,6 +41,7 @@ Copy-Item -Recurse -Force -LiteralPath (Join-Path $skillSource "evals") -Destina
 
 繁体中文请改为复制 `SKILL.md`；英文请改为复制 `translations/SKILL.en.md`。
 
+<a id="option-bproject-级只在这个-repo-触发"></a>
 ### 做法 B：装在项目里（只有这个项目能用）
 
 ```powershell

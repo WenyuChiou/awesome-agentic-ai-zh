@@ -152,10 +152,10 @@
 <tbody><tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">Skill 与协议入口</th><td><div data-field="entry"><strong><a href="https://github.com/obra/superpowers">superpowers</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">把头脑风暴、规划与检查做成可复用 Skill</div></td><td><div data-field="status">活跃；MIT</div><div data-field="limits">示例偏开发流程；它不是公司的人工批准关卡，使用前要改成你的规则</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://modelcontextprotocol.io/registry/about">官方 MCP Registry</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">查公开 MCP Server 登记的名称、版本和来源</div></td><td><div data-field="status">Preview；官方目录</div><div data-field="limits">核对过名称不等于安全；它不是安全审查，也不是推荐</div></td></tr></tbody></table>
 </div>
 
-## 🙋 账号、费用与常见问题
-
 <a id="可以建的流程按使用频率"></a>
-<details markdown="1"><summary>🧪 进阶办公流程与产品经理用法</summary>
+## 🧪 更多办公用法
+
+<details markdown="1"><summary>进阶办公流程与产品经理用法</summary>
 
 | 工作 | 安全的第一版 | 之后再自动化 |
 |---|---|---|
@@ -165,6 +165,9 @@
 | 产品需求 | 把虚构 feedback 分成问题、证据、假设与下一步 | 连接工单系统前，限制项目、字段与可执行的 action |
 | Knowledge Base | 先对少量文件提出分类草稿 | 批量改标签前先备份，并抽样核对错误分类 |
 </details>
+
+## 🙋 账号、费用与常见问题
+
 <details markdown="1"><summary>🔐 账号、数据、权限与费用检查</summary>
 
 - 询问组织是否批准工具、账号、地区和数据用途。

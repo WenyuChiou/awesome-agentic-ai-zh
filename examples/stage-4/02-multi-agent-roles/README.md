@@ -25,10 +25,12 @@ Researcher → Writer → Critic
 
 這是 **role-based pipeline（角色式流水線）**：你描述每個角色、目標與任務，CrewAI 依順序傳遞結果。
 
+<a id="怎麼跑--兩條路徑"></a>
 ## 怎麼跑 — 兩種版本
 
 > ⚠️ **每個練習都要有自己的 Python 3.11 `.venv`。** 不要把 C3 五個 `requirements.txt` 混裝。
 
+<a id="path-a默認本機免費"></a>
 ### 本機版（預設、免費）
 
 先打開 Ollama。需要手動啟動時，**另開一個終端機**執行 `ollama serve`，讓那個視窗保持開著，再回到原來的視窗。
@@ -42,6 +44,7 @@ ollama pull qwen2.5:3b
 
 預算：模型 API 是 **$0**；執行時間依 CPU、記憶體、模型與 prompt 而變，請在自己的電腦量測。
 
+<a id="path-banthropic比較雲端結果"></a>
 ### 雲端版（Anthropic、拿來比較）
 
 ```powershell
@@ -126,6 +129,7 @@ Crew(..., process=Process.hierarchical) # 多個 manager+worker、需設 manager
 
 這題用 sequential，因為順序最容易看懂。Hierarchical 會由 manager 分派任務，適合需要動態分工、而且已有評測與停止條件的場景。
 
+<a id="兩個-path-觀察重點"></a>
 ## 兩種版本的觀察重點
 
 | 觀察項 | Anthropic Claude haiku | Ollama qwen2.5:3b |

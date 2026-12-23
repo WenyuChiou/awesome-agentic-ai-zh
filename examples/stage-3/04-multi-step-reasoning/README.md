@@ -20,8 +20,10 @@
 
 比較不同模型時，請用相同的題目、提示詞和工具。逐步記錄哪裡成功、哪裡失敗，有沒有漏掉步驟或提早停止。這就是這一題的評測（Eval）。
 
+<a id="怎麼跑--兩條路徑"></a>
 ## 怎麼跑 — 兩種版本
 
+<a id="path-a默認本機免費"></a>
 ### 本機版（預設、免費）
 
 先打開 Ollama。需要手動啟動時，**另開一個終端機**執行 `ollama serve`，讓那個視窗保持開著，再回到原來的視窗。
@@ -34,6 +36,7 @@ python starter.py
 
 預算：**$0 API 費用**；不包含硬體、記憶體與電力成本。
 
+<a id="path-banthropic雲端比較"></a>
 ### 雲端版（Anthropic、拿來比較）
 
 ```powershell
@@ -77,6 +80,7 @@ python test_anthropic.py # 測雲端版 starter_anthropic.py
 - **`max_iter=8` 是必要安全網**：避免模型一直要求工具而沒收尾
 - **每輪 messages 一直長**：assistant response + tool_result 都接回去、LLM 才看得到歷史
 
+<a id="兩個-path-觀察重點"></a>
 ## 兩種版本的觀察重點
 
 | 觀察項 | Anthropic Claude haiku | Ollama qwen2.5:3b |

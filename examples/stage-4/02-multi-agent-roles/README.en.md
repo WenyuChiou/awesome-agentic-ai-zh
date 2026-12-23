@@ -25,10 +25,12 @@ Researcher → Writer → Critic
 
 This is a **role-based pipeline**: describe each role, goal, and task, then CrewAI passes the result along in order.
 
+<a id="how-to-run--two-paths"></a>
 ## How to run — two versions
 
 > ⚠️ **Give each exercise its own Python 3.11 `.venv`.** Do not mix the five C3 `requirements.txt` files.
 
+<a id="path-a-default-free-local"></a>
 ### Local version (default, free)
 
 Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
@@ -42,6 +44,7 @@ ollama pull qwen2.5:3b
 
 Budget: the model API costs **$0**. Runtime depends on your CPU, memory, model, and prompt, so measure it on your machine.
 
+<a id="path-b-anthropic-compare-a-cloud-result"></a>
 ### Cloud version (Anthropic, for comparison)
 
 ```powershell
@@ -126,6 +129,7 @@ Crew(..., process=Process.hierarchical)  # manager + workers, needs manager_llm
 
 This exercise uses sequential because its order is easy to see. Hierarchical lets a manager dispatch work; use it when you need dynamic assignment and already have evaluations and stop conditions.
 
+<a id="observation-across-both-paths"></a>
 ## What to watch in each version
 
 | Observation | Anthropic Claude haiku | Ollama qwen2.5:3b |

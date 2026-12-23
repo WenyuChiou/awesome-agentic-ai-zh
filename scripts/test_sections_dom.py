@@ -12,7 +12,7 @@ PAGE = """<!doctype html><html><meta charset="utf-8">
 summary { display: block; }
 .tall { height: 1500px; }
 </style>
-<nav class="md-nav--secondary"><a href="#three">Three</a><a href="#step">Step</a></nav>
+<nav class="md-nav--secondary"><a href="#three">Three</a><a href="#step">Step</a><a href="#note">Note</a></nav>
 <main class="md-content">
 <a id="jump" href="#deep">Go to the step</a>
 <p class="aaz-fold-tools"><button type="button" data-show="Show all" data-hide="Hide all" hidden>Show all</button></p>
@@ -23,6 +23,10 @@ summary { display: block; }
 <details class="aaz-fold"><summary><h3 id="step">Step</h3></summary><p id="deep">Here</p></details>
 <div class="tall"></div></div></details>
 </div>
+<p>Not about the box. <a id="inline"></a></p>
+<details id="box"><summary>More</summary><h4 id="note">Note</h4></details>
+<p><a id="older"></a> <a id="old"></a></p>
+<details id="named"><summary>Named by the line above</summary><p>Text</p></details>
 </main>
 <script>
 const closed = document.getElementById("folds").innerHTML;
@@ -34,8 +38,8 @@ const document$ = { subscribe(fn) { this.mount = fn; fn(); } };
   const folds = document.getElementById("folds");
   const button = document.querySelector("button");
   const later = () => new Promise(done => setTimeout(done, 100));
-  const open = () => [...document.querySelectorAll("details")].map(box => Number(box.open)).join("");
-  // Titles in the contents list that sit inside a closed section.
+  const open = () => [...document.querySelectorAll("#folds details")].map(box => Number(box.open)).join("");
+  // Titles in the contents list that sit inside a closed section or box.
   const hidden = () => [...document.querySelectorAll("nav a[data-closed]")].map(link => link.textContent).join();
   const seen = id => {
     const top = document.getElementById(id).getBoundingClientRect().top;
@@ -54,7 +58,11 @@ const document$ = { subscribe(fn) { this.mount = fn; fn(); } };
   }
   expect("a page starts with one open section", open(), "1000");
   expect("the button is ready", [button.hidden, button.textContent].join(), "false,Show all");
-  expect("the contents list knows the step is out of sight", hidden(), "Step");
+  expect("the contents list knows which titles are out of sight", hidden(), "Step,Note");
+  const box = document.getElementById("box");
+  box.open = true;
+  await later();
+  expect("a title comes back when its box opens", hidden(), "Step");
 
   // The theme changes the address and puts in a new page. The browser opens nothing for it.
   history.pushState(null, "", "#deep");
@@ -82,6 +90,14 @@ const document$ = { subscribe(fn) { this.mount = fn; fn(); } };
   location.hash = "two";
   await later();
   expect("the link on a title opens its section", open(), "0111");
+  box.open = false;
+  location.hash = "inline";
+  await later();
+  expect("a link inside a sentence leaves the next box alone", box.open, false);
+  location.hash = "older";
+  await later();
+  expect("a link target on its own line opens the box below it", document.getElementById("named").open, true);
+  expect("and its line is on screen", seen("older"), true);
 
   // Going back: a new copy of the page, and the theme hands over the old position.
   history.replaceState({ x: 0, y: 700 }, "");

@@ -19,8 +19,10 @@
 
 **什麼時候值得重試？** 暫時超出速率限制或網路中斷，可以等一下再試。金鑰錯誤或內容太長，就要先修正請求。
 
+<a id="怎麼跑--兩條路徑"></a>
 ## 怎麼跑 — 兩種版本
 
+<a id="path-a默認本機免費"></a>
 ### 本機版（預設，免費）
 
 先打開 Ollama。需要手動啟動時，**另開一個終端機**執行 `ollama serve`，讓那個視窗保持開著，再回到原來的視窗。
@@ -35,6 +37,7 @@ python starter.py
 
 用 `uv` 裝 Python 的話，跳過 `pip` 那行，最後一行換成 `uv run --python 3.12 --with-requirements requirements.txt python starter.py`。
 
+<a id="path-banthropic想看真實-cloud-錯誤"></a>
 ### 雲端版（Anthropic，看真的出錯時的樣子）
 
 ```bash
@@ -63,6 +66,7 @@ python starter_anthropic.py
 ✅ 練習 5 完成：連線中斷可以重試，金鑰錯誤要先修正。費用 $0
 ```
 
+<a id="不花錢驗證程式邏輯不需真的斷網"></a>
 ## 不花錢測試（不用真的斷網）
 
 ```bash
@@ -85,6 +89,7 @@ python test_anthropic.py  # 測雲端版
 
 > **為什麼先用本機練習？** 本機的 Ollama 沒有用量限制，看不到真的 429 錯誤。測試改用假錯誤，馬上就能重現，也不用花錢。
 
+<a id="程式結構走查"></a>
 ## 程式在做什麼
 
 | 段 | 在做什麼 |
@@ -95,6 +100,7 @@ python test_anthropic.py  # 測雲端版
 | `demo_with_retry()` | 正常問一次，應該第一次就成功 |
 | `demo_too_long_prompt()` | 丟一段超長的內容，看會發生什麼事 |
 
+<a id="兩個-sdk-的-exception-class-對應表"></a>
 ## 兩個 SDK 的錯誤名稱對照
 
 | Anthropic SDK | OpenAI SDK（Ollama 也用這個） | 意思 | 要重試嗎？ |

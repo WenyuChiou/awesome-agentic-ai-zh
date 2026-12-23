@@ -1971,9 +1971,9 @@ pages:
         en: {heading: "Exercise 5: Remember a preference", anchor: exercise-5-remember-a-preference}
         zh-Hans: {heading: "练习 5：记住一项偏好", anchor: 练习-5记住一项偏好}
       project:
-        zh-TW: {heading: "推薦小專案：會翻資料、也會記偏好的助理", anchor: 推薦小專案會翻資料也會記偏好的助理}
-        en: {heading: "Recommended mini-project: an assistant that retrieves and remembers", anchor: recommended-mini-project-an-assistant-that-retrieves-and-remembers}
-        zh-Hans: {heading: "推荐小项目：会查资料、也会记偏好的助理", anchor: 推荐小项目会查资料也会记偏好的助理}
+        zh-TW: {heading: "🎒 推薦小專案：會翻資料、也會記偏好的助理", anchor: -推薦小專案會翻資料也會記偏好的助理}
+        en: {heading: "🎒 Recommended mini-project: an assistant that retrieves and remembers", anchor: -recommended-mini-project-an-assistant-that-retrieves-and-remembers}
+        zh-Hans: {heading: "🎒 推荐小项目：会查资料、也会记偏好的助理", anchor: -推荐小项目会查资料也会记偏好的助理}
       deep-dives:
         zh-TW: {heading: "🧭 想深入？把 RAG 與 Memory 分開學", anchor: -想深入把-rag-與-memory-分開學}
         en: {heading: "🧭 Want to go deeper? Learn RAG and Memory separately", anchor: -want-to-go-deeper-learn-rag-and-memory-separately}
@@ -2328,9 +2328,9 @@ pages:
         en: {heading: "Option B: Show the answer while checking the cache", anchor: option-b-show-the-answer-while-checking-the-cache}
         zh-Hans: {heading: "选修 B：一边显示答案，一边确认 Cache", anchor: 选修-b一边显示答案一边确认-cache}
       mini-project:
-        zh-TW: {heading: "🧪 推薦小專案：有收據的研究助理", anchor: -推薦小專案有收據的研究助理}
-        en: {heading: "🧪 Recommended mini-project: a research assistant with a receipt", anchor: -recommended-mini-project-a-research-assistant-with-a-receipt}
-        zh-Hans: {heading: "🧪 推荐小项目：有收据的研究助理", anchor: -推荐小项目有收据的研究助理}
+        zh-TW: {heading: "🎒 推薦小專案：有收據的研究助理", anchor: -推薦小專案有收據的研究助理}
+        en: {heading: "🎒 Recommended mini-project: a research assistant with a receipt", anchor: -recommended-mini-project-a-research-assistant-with-a-receipt}
+        zh-Hans: {heading: "🎒 推荐小项目：有收据的研究助理", anchor: -推荐小项目有收据的研究助理}
       benchmark:
         zh-TW: {heading: "📊 排行榜（Agent Benchmark）怎麼看？", anchor: -排行榜agent-benchmark怎麼看}
         en: {heading: "📊 How to read an agent benchmark", anchor: -how-to-read-an-agent-benchmark}

@@ -23,10 +23,12 @@ Pairs with [C3 — Workflow Graphs & Agent Frameworks](../../../stages/04-agent-
 
 **Use CodeAct to calculate a population ratio.** Compare this approach with Exercises 1 and 3. How does having the model write code differ from calling a tool with JSON?
 
+<a id="how-to-run--two-paths"></a>
 ## How to run — two versions
 
 > ⚠️ **Give each exercise its own Python 3.11 `.venv`.** This one also requires Docker. Never run model-generated code directly on the host. This teaching container may still access the network, so do not put secrets or private data inside it.
 
+<a id="path-a-default-free-local"></a>
 ### Local version (default, free)
 
 Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
@@ -42,6 +44,7 @@ docker version
 
 Budget: the model API costs **$0**. Local hardware, electricity, and Docker resources still have a cost. A smaller model may need correction steps, so the starter limits `max_steps` to 4.
 
+<a id="path-b-anthropic-compare-a-cloud-result"></a>
 ### Cloud version (Anthropic, for comparison)
 
 ```powershell
@@ -119,6 +122,7 @@ This example explicitly uses a Docker executor. The Jupyter control port is boun
 
 **HuggingFace's stance**: CodeAct is closer to how humans solve problems — use a variable for intermediate results, don't re-fetch each step.
 
+<a id="what-to-watch-on-each-path"></a>
 ## What to watch in each version
 
 | Observation | Anthropic Claude haiku | Ollama qwen2.5:3b |

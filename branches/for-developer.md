@@ -201,6 +201,31 @@ git diff --check
 </table>
 </div>
 
+<a id="必練流程按使用頻率"></a>
+<a id="3-個具體-workflow-recipe"></a>
+## 🧪 更多開發用法
+
+<details markdown="1">
+<summary>從每日小改走到團隊 workflow</summary>
+
+<a id="每日開發"></a>**每日開發**
+
+`plan → 人工核准 → 小改 → diff → test → review → commit`。每一步都能停下來，才容易找到錯在哪裡。
+
+<a id="pr-review"></a>**PR review**
+
+把代理意見當成候選 finding。要求它指出檔案、行為、重現方式與建議 Test；沒有證據的猜測不能直接變成阻擋理由。
+
+<a id="ci"></a>**CI**
+
+CI agent 使用唯讀 token、最小 repository 權限與固定輸入。Issue、PR 或網頁文字不能直接變成可執行命令。發布、merge 與 secrets 保留額外核准。
+
+<a id="批次重構"></a>**批次重構**
+
+先建立基準測試，再按模組分批。每批都有 checkpoint、Diff 與 Rollback；不要因為工具能改很多檔案，就一次交出整個 repo。
+
+</details>
+
 ## 🙋 時間、費用與常見問題
 
 <details markdown="1">
@@ -212,30 +237,6 @@ git diff --check
 - 先關閉不需要的網路、外部目錄與 shell 權限。
 - 費用依 Model、Provider、輸入量與重試次數變動；不要保存固定單次價格猜測。
 - 沙箱（Sandbox）可以限制程式能讀寫哪些檔案。再檢查它能連哪些服務、能用誰的帳號和憑證，以及哪些動作要等人核准。
-
-</details>
-
-<a id="必練流程按使用頻率"></a>
-<a id="3-個具體-workflow-recipe"></a>
-
-<details markdown="1">
-<summary>🧪 從每日小改走到團隊 workflow</summary>
-
-### 每日開發
-
-`plan → 人工核准 → 小改 → diff → test → review → commit`。每一步都能停下來，才容易找到錯在哪裡。
-
-### PR review
-
-把代理意見當成候選 finding。要求它指出檔案、行為、重現方式與建議 Test；沒有證據的猜測不能直接變成阻擋理由。
-
-### CI
-
-CI agent 使用唯讀 token、最小 repository 權限與固定輸入。Issue、PR 或網頁文字不能直接變成可執行命令。發布、merge 與 secrets 保留額外核准。
-
-### 批次重構
-
-先建立基準測試，再按模組分批。每批都有 checkpoint、Diff 與 Rollback；不要因為工具能改很多檔案，就一次交出整個 repo。
 
 </details>
 

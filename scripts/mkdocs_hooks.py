@@ -1035,14 +1035,16 @@ _FOLD_LABELS = {
 _VOID_TAGS = frozenset("area base br col embed hr img input link meta source track wbr".split())
 _LANDING = '<div class="aaz-landing">'
 # An old anchor sits on the line above its heading. It has to open that heading's section.
-_ANCHORS_ABOVE = re.compile(r'(?:\s*(?:<p>)?(?:\s*<a (?:id|name)="[^"]*"></a>)+(?:\s*</p>)?)+\s*\Z')
+_ANCHOR = r'<a (?:id|name)="[^"]*"[^>]*></a>'
+_ANCHORS_ABOVE = re.compile(rf"(?:\s*(?:<p>)?(?:\s*{_ANCHOR})+(?:\s*</p>)?)+\s*\Z")
 _SAFETY_HEADING = re.compile(r"<h2\b[^>]*>\s*[🛡⚠🛑]")
 _TERMS_HEADING = re.compile(r"<h2\b[^>]*>\s*🧩")
 # Policies and other one-minute pages stay whole.
 _FOLD_MIN_BLOCKS = 32
-_BLOCK = re.compile(r"<(?:p|li|tr|pre)\b")
+# An old anchor on its own line makes a paragraph that shows nothing, so it does not count.
+_BLOCK = re.compile(rf"<(?:p(?!>(?:\s*{_ANCHOR})+\s*</p>)|li|tr|pre)\b")
 # One box and nothing else, apart from the anchors above it.
-_SOLE_BOX = re.compile(r'\s*(?:<p>)?(?:\s*<a (?:id|name)="[^"]*"></a>)*\s*(?:</p>)?\s*<details\b.*</details>\s*', re.S)
+_SOLE_BOX = re.compile(rf"\s*(?:<p>)?(?:\s*{_ANCHOR})*\s*(?:</p>)?\s*<details\b.*</details>\s*", re.S)
 # About two lines on a laptop. A Chinese character counts as two letters.
 _SHORT_TEXT = 200
 
@@ -1088,7 +1090,7 @@ def _sections(fragment: str, tag: str) -> tuple[str, list[tuple[str, str]]]:
     anchors, cuts = [], []
     for before, start in zip([0, *starts], starts):
         above = _ANCHORS_ABOVE.search(fragment, before, start)
-        anchors.append("".join(re.findall(r'<a (?:id|name)="[^"]*"></a>', above[0])) if above else "")
+        anchors.append("".join(re.findall(_ANCHOR, above[0])) if above else "")
         cuts.append(above.start() if above else start)
     closing = f"</{tag}>"
     sections = []
@@ -1118,7 +1120,8 @@ def _preview(body: str) -> str:
         names.append(text[:1].upper() + text[1:] if numbered else text)
     if len(names) < 2:
         return ""
-    names[2:] = [names[2] + "…"] if len(names) > 3 else names[2:]
+    if len(names) > 4:
+        names[2:] = [names[2] + "…"]
     # One box for each name, so a long one can use a second line on a phone.
     return "".join(f"<span>{html_lib.escape(name, quote=False)}</span>" for name in names)
 

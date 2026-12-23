@@ -1637,30 +1637,30 @@ def test_freshness_urls_and_legacy_landings_are_mirrored(role: str) -> None:
         assert text.count(FRESHNESS[role]) == 1
         landing_markers = {
             "researcher": (
-                "## 📌", "## ⭐", "<summary>🧪", "## 🛠", "## ⭐",
-                "## ⭐", "<summary>🧪", "<summary>🧪", "## 📖",
-                "<summary>🧪", "## 📚",
+                "## 📌", "## ⭐", "## 🧪", "## 🛠", "## ⭐",
+                "## ⭐", "## 🧪", "## 🧪", "## 📖",
+                "## 🧪", "## 📚",
             ),
             "developer": (
                 "## 📌", "## ⭐", "## 🧩", "## 🛠", "## 📚",
-                "<summary>🧪", "<summary>🧪", "<summary>🧯", "## 📚",
+                "## 🧪", "## 🧪", "<summary>🧯", "## 📚",
                 "## ✅", "## ⭐",
             ),
             "teacher": (
-                "## 📌", "## 🛡", "<summary>🧪", "<summary>🧪", "<summary>🧪",
+                "## 📌", "## 🛡", "## 🧪", "## 🧪", "## 🧪",
                 "## 📚", "## ⭐", "## ⭐", "## ⭐", "## ⭐", "## ⭐",
-                "## 📚", "<summary>🧪", "<summary>🧪", "## 🛡", "<summary>⏱",
+                "## 📚", "<summary>", "<summary>", "## 🛡", "<summary>⏱",
                 "## ✅", "<summary>🤝",
             ),
             "knowledge-worker": (
                 "## 📌", "## ⭐", "<strong>工作流", "<strong>知識工作者",
-                "<strong>知識管理", "<strong>MCP", "<summary>🧪", "## 📚", "## 📖",
+                "<strong>知識管理", "<strong>MCP", "## 🧪", "## 📚", "## 📖",
             ) if locale == "zh-TW" else (
                 "## 📌", "## ⭐", "<strong>Workflow", "<strong>Knowledge-worker",
-                "<strong>Knowledge", "<strong>MCP", "<summary>🧪", "## 📚", "## 📖",
+                "<strong>Knowledge", "<strong>MCP", "## 🧪", "## 📚", "## 📖",
             ) if locale == "en" else (
                 "## 📌", "## ⭐", "<strong>工作流", "<strong>知识工作者",
-                "<strong>知识管理", "<strong>MCP", "<summary>🧪", "## 📚", "## 📖",
+                "<strong>知识管理", "<strong>MCP", "## 🧪", "## 📚", "## 📖",
             ),
             "everyday-user": (
                 "## 📌", "### ", "## ⭐", "### ",

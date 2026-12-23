@@ -47,6 +47,7 @@
 - 从 Stage 索引找到正确文件夹，不用猜文件名。
 - 看懂测试结果、diff 和限制，不把“有输出”误认为“已经正确”。
 
+<a id="-必读阅读"></a>
 ## 📚 必修阅读
 
 1. [安装与环境设置](../resources/setup-guide.zh-Hans.md)：先让 Python、Git 和你选的模型能用。
@@ -81,7 +82,7 @@ python test.py
 <details markdown="1">
 <summary>展开本地版和云端版的完整命令、环境和费用提醒</summary>
 
-### 本地版：Ollama
+<a id="path-aollama"></a><a id="本地版ollama"></a>**本地版：Ollama**
 
 先打开 Ollama。如果用命令启动服务，在另一个终端运行 `ollama serve` 并保持开启。回到刚才运行测试的终端，执行下面两行。
 
@@ -92,7 +93,7 @@ python starter.py
 
 本地运行不会产生供应商模型 API 账单，但仍会使用下载空间、内存、电力和时间。文件、log 和工具权限仍要保护。
 
-### 云端版：Anthropic API
+<a id="path-banthropic-api"></a><a id="云端版anthropic-api"></a>**云端版：Anthropic API**
 
 先确认预算。等 PowerShell 提示输入时再粘贴练习用的密钥，避免写入命令历史。
 

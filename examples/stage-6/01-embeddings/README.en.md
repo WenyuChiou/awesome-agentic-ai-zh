@@ -31,6 +31,7 @@ Imagine placing every sentence on a big map. Sentences that mean similar things 
 
 <sub>Data verified: 2026-08-30 UTC.</sub>
 
+<a id="-run-path-a-first-local-free"></a>
 ## ▶️ Run the local version first (free)
 
 ```powershell

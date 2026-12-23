@@ -81,7 +81,7 @@ Most exercises run in two ways. The **local version** uses Ollama on your comput
 <details markdown="1">
 <summary>Expand the full local and cloud commands, environment, and cost notes</summary>
 
-### Local version: Ollama
+<a id="path-a-ollama"></a><a id="local-version-ollama"></a>**Local version: Ollama**
 
 Start Ollama. If you start the server manually, run `ollama serve` in a separate terminal and leave it open. Run these two commands in the terminal you used for the test.
 
@@ -92,7 +92,7 @@ python starter.py
 
 Local execution does not create a provider model API bill, but it still uses storage, memory, electricity, and time. Protect files, logs, and tool permissions.
 
-### Cloud version: Anthropic API
+<a id="path-b-anthropic-api"></a><a id="cloud-version-anthropic-api"></a>**Cloud version: Anthropic API**
 
 Check the budget first. Paste your practice key at the PowerShell prompt to keep it out of command history.
 

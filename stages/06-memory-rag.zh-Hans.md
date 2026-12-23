@@ -199,8 +199,9 @@ cd ../../..
 示例会存下 `I live in Taipei and I prefer Python over JavaScript.`，意思是住在台北、喜欢 Python。其他句子不会记住。看看 `recalled` 那一行有没有它。选用 Claude 会按用量计费。
 
 <a id="stage6-museum"></a>
+<a id="推荐小项目会查资料也会记偏好的助理"></a>
 
-### 推荐小项目：会查资料、也会记偏好的助理
+## 🎒 推荐小项目：会查资料、也会记偏好的助理
 
 准备 3–5 份获准使用的小文档，其中一份是星光馆的开馆公告，先别放票价。
 

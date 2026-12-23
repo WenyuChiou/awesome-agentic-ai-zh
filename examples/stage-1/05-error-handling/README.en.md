@@ -18,8 +18,10 @@ In the chapters from C1 onward, an assistant may call an API several times. If a
 
 **When should you retry?** Wait before retrying a temporary rate limit or network failure. If the key is wrong or the input is too long, fix the request first.
 
+<a id="how-to-run--two-paths"></a>
 ## How to run — two versions
 
+<a id="path-a-default-free-local"></a>
 ### Local version (default, free)
 
 Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
@@ -34,6 +36,7 @@ python starter.py
 
 If you installed Python with `uv`, skip the `pip` line and use `uv run --python 3.12 --with-requirements requirements.txt python starter.py` as the last line.
 
+<a id="path-b-anthropic-real-cloud-errors"></a>
 ### Cloud version (Anthropic, real errors)
 
 ```bash
@@ -62,6 +65,7 @@ The local version prints something like this (translated from Chinese):
 ✅ Exercise 5 done: retry a dropped connection, but fix a wrong key first. Cost: $0
 ```
 
+<a id="validate-the-logic-without-network-failures-mock-based"></a>
 ## Test it for free, without disconnecting
 
 ```bash
@@ -84,6 +88,7 @@ All 6 tests use `unittest.mock` to create fake errors and fake waits, so they fi
 
 > **Why practice locally first?** Ollama on your computer has no usage limit, so you never see a real 429 error. The tests use fake errors instead. They show up right away and cost nothing.
 
+<a id="program-structure-walkthrough"></a>
 ## What the program does
 
 | Part | What it does |
@@ -94,6 +99,7 @@ All 6 tests use `unittest.mock` to create fake errors and fake waits, so they fi
 | `demo_with_retry()` | Asks one normal question, which should work the first time |
 | `demo_too_long_prompt()` | Sends a very long text to see what happens |
 
+<a id="exception-class-mapping-between-sdks"></a>
 ## Error names in the two SDKs
 
 | Anthropic SDK | OpenAI SDK (Ollama uses it too) | Meaning | Retry? |

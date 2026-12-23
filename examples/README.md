@@ -47,6 +47,7 @@
 - 從 Stage 索引找到正確資料夾，不用猜檔名。
 - 看懂測試結果、diff 與限制，不把「有輸出」誤認成「已經正確」。
 
+<a id="-必讀閱讀"></a>
 ## 📚 必修閱讀
 
 1. [安裝與環境設定](../resources/setup-guide.md)：先讓 Python、Git 和你選的模型能用。
@@ -81,7 +82,7 @@ python test.py
 <details markdown="1">
 <summary>展開本機版和雲端版的完整命令、環境與費用提醒</summary>
 
-### 本機版：Ollama
+<a id="path-aollama"></a><a id="本機版ollama"></a>**本機版：Ollama**
 
 先開啟 Ollama。若用指令啟動服務，在另一個終端機執行 `ollama serve` 並保持開啟。回到剛才跑測試的終端機，執行下面兩行。
 
@@ -92,7 +93,7 @@ python starter.py
 
 本機執行不會產生供應商模型 API 帳單，但仍會使用下載空間、記憶體、電力與時間。檔案、log 和工具權限仍要保護。
 
-### 雲端版：Anthropic API
+<a id="path-banthropic-api"></a><a id="雲端版anthropic-api"></a>**雲端版：Anthropic API**
 
 先確認預算。在 PowerShell 提示輸入時再貼上練習用的金鑰，避免寫進指令歷史。
 

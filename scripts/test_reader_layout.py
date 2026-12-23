@@ -6,6 +6,8 @@ import re
 
 import pytest
 
+from md_fences import code_line_flags
+
 
 ROOT = Path(__file__).resolve().parents[1]
 FIELDS = ("entry", "identity", "use", "status", "limits")
@@ -456,16 +458,43 @@ def test_track_b_outcomes_and_copyable_rules(suffix: str) -> None:
         assert all(value in card for value in fields[suffix])
 
 
-def test_every_table_tells_a_screen_reader_which_cells_head_a_column() -> None:
+def all_pages() -> list[Path]:
     folders = ("branches", "examples", "resources", "stages", "tracks", "walkthroughs")
-    pages = [*ROOT.glob("*.md"), *(page for folder in folders for page in (ROOT / folder).rglob("*.md"))]
+    return [*ROOT.glob("*.md"), *(page for folder in folders for page in (ROOT / folder).rglob("*.md"))]
+
+
+def test_every_table_tells_a_screen_reader_which_cells_head_a_column() -> None:
     heads = [
         (page.relative_to(ROOT).as_posix(), re.findall(r"<th\b[^>]*>", head))
-        for page in pages
+        for page in all_pages()
         for head in re.findall(r"<thead\b.*?</thead>", page.read_text(encoding="utf-8"), re.S)
     ]
     assert len(heads) > 100
     assert [page for page, cells in heads if not all('scope="col' in cell for cell in cells)] == []
+
+
+def headings_inside_a_box(text: str) -> list[str]:
+    found, depth = [], 0
+    for line, code in zip(text.split("\n"), code_line_flags(text)):
+        if code:
+            continue
+        depth += bool(re.match(r"\s*<details\b", line)) - bool(re.match(r"\s*</details\s*>", line))
+        if depth and re.match(r"#{1,6}\s", line):
+            found.append(line)
+    return found
+
+
+def test_no_title_hides_inside_a_box() -> None:
+    """A link to such a title may lead nowhere. Bold labels do the same job inside a box."""
+    box = "<details markdown=\"1\">\n<summary>More</summary>\n\n{}\n\n</details>\n\n## Next\n"
+    assert headings_inside_a_box(box.format("### Hidden")) == ["### Hidden"]
+    assert headings_inside_a_box(box.format("```bash\n# A comment\n```\n\n**Label**")) == []
+    # Maintainer notes keep old designs in boxes, and the large catalog opens one category at a time.
+    exempt = ("CLAUDE", "CHANGELOG", "DESIGN", "mcp-skills-catalog")
+    pages = [page for page in all_pages() if not page.name.startswith(exempt)]
+    assert len(pages) > 200
+    hidden = {page.relative_to(ROOT).as_posix(): headings_inside_a_box(page.read_text(encoding="utf-8")) for page in pages}
+    assert {page: titles for page, titles in hidden.items() if titles} == {}
 
 
 BRAND_ICON_PAGES = {

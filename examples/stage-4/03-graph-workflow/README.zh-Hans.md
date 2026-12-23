@@ -25,10 +25,12 @@
 
 这题用 LangGraph 示范 **graph state（图状态）**、**checkpoint（检查点）**、`interrupt()` 与 `Command(resume=...)`。你可以看见流程停在哪里，以及它如何从同一个 `thread_id` 继续。
 
+<a id="怎么跑--两条路径"></a>
 ## 怎么跑 — 两种版本
 
 > ⚠️ **每个练习都要有自己的 Python 3.11 `.venv`。** 不要把 C3 五个 `requirements.txt` 混装。
 
+<a id="path-aollama本机"></a>
 ### 本地版（Ollama）
 
 先打开 Ollama。需要手动启动时，**另开一个终端**运行 `ollama serve`，让那个窗口保持打开，再回到原来的窗口。
@@ -42,6 +44,7 @@ ollama pull qwen2.5:3b
 
 预算：模型 API 是 **$0**；本机硬件、电力与下载仍有成本。这份 starter 会真的请 Ollama 写草稿，其他节点则使用可预测的 Python 逻辑。
 
+<a id="path-banthropic比较云端结果"></a>
 ### 云端版（Anthropic、拿来比较）
 
 ```powershell
@@ -122,6 +125,7 @@ state_after = graph.invoke(Command(resume=True), config=config)
 
 有 **side effect（会改变外部世界的动作）** 时，先判断风险；发邮件、退款或改 production 配置通常需要 HITL、权限检查与 audit log。低风险只读动作不一定要每次人工批准。
 
+<a id="两个-path-观察重点"></a>
 ## 两种版本的观察重点
 
 两种版本共用同一张图；`classify`、离线查询与路由是可预测的 Python，`respond` 则真的调用不同模型写草稿。**比较时只换模型，不要同时改 graph。**
