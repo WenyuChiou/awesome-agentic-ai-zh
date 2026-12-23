@@ -46,7 +46,7 @@
 
 章节页的资源放在表格里。在那张表补一行，各栏照现有的表头填：分类、项目／文档、评分、用途、限制。
 
-收进 [MCP／Skills 目录](resources/mcp-skills-catalog.zh-Hans.md) 的工具，照这个格式：
+收进 [MCP／Skills 目录](resources/mcp-skills-catalog.zh-Hans.md)的工具，照这个格式：
 
 ```markdown
 ### [Project Name](url)

@@ -24,7 +24,7 @@ PR 之前请先读完本文。项目维护者也会用这份指南做 review。
 
 ## 1. 项目 entry schema
 
-章节页和角色页的资源写成表格的一行，规则见第 6 节的“分组资源表”。[MCP／Skills 目录](mcp-skills-catalog.zh-Hans.md) 里的每个 project entry 用下面的格式：
+章节页和角色页的资源写成表格的一行，规则见第 6 节的“分组资源表”。[MCP／Skills 目录](mcp-skills-catalog.zh-Hans.md)里的每个 project entry 用下面的格式：
 
 ```markdown
 ### [Repo Name](https://github.com/owner/repo) ⭐⭐⭐⭐

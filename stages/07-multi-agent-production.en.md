@@ -386,7 +386,7 @@ cd ../../..
 <summary>🛠 Expand: exercise order, the cloud version, and what to observe</summary>
 
 1. Start with the four command blocks above. These tests use simulated data and need no API key.
-2. Only after the [Eval](../examples/stage-7/02-eval/README.en.md), [Observability](../examples/stage-7/03-observability/README.en.md), and [Deploy](../examples/stage-7/05-deploy/README.en.md) tests pass, choose the local (Ollama) or cloud (Anthropic) version in that guide; [Safe Execution](../examples/stage-7/06-safe-execution/README.en.md) uses fake actions throughout and needs no model.
+2. Only after the tests for [Core exercise 1](../examples/stage-7/02-eval/README.en.md), [Core exercise 2](../examples/stage-7/03-observability/README.en.md), and [Core exercise 4](../examples/stage-7/05-deploy/README.en.md) pass, choose the local (Ollama) or cloud (Anthropic) version in that guide; [Core exercise 3](../examples/stage-7/06-safe-execution/README.en.md) uses fake actions throughout and needs no model.
 3. Change only one thing: a grading rule, trace field, approval result, corrupted-checkpoint case, or API error response.
 4. Run the test again. Record what changed, which result moved, and whether it stayed within budget.
 5. Docker in core exercise 4 is optional at first. Verify behavior with FastAPI tests before starting a service.

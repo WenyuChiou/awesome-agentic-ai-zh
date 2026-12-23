@@ -111,4 +111,4 @@ results = semantic_query(collection, "where to drink coffee", top_k=3)
 
 </details>
 
-下一步：先在 [练习 3：Chunking](../03-chunking-comparison/README.zh-Hans.md) 学会怎么切文档，再组成完整 RAG。
+下一步：先在[练习 3：同一份文档，三种切法](../03-chunking-comparison/README.zh-Hans.md)学会怎么切文档，再组成完整的 RAG。

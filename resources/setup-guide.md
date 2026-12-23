@@ -43,7 +43,7 @@
 | 先和模型聊天 | **Web Chat**：在瀏覽器裡對話 | 開啟 [Claude](https://claude.ai)、[ChatGPT](https://chatgpt.com)、[Gemini](https://gemini.google.com) 或 [Mistral Vibe](https://chat.mistral.ai) |
 | 在電腦 App 裡聊天或處理檔案 | **Desktop App**：裝在電腦上的聊天介面 | 從產品的官方下載頁安裝 |
 | 寫程式時請 AI 協助 | **IDE Assistant** 就在程式碼編輯器裡 | 先看[開發者路線](../branches/for-developer.md) |
-| 讓助手在指定資料夾讀檔、改檔或執行指令 | **CLI Agent** 在終端機裡工作 | 先看 [CLI Agents 指南](cli-agents-guide.md) |
+| 讓助手在指定資料夾讀檔、改檔或執行指令 | **CLI Agent** 在終端機裡工作 | 先看 [CLI 助手指南](cli-agents-guide.md) |
 | 自己寫程式呼叫模型 | **API** 讓程式向模型服務發出請求 | 照著下方的步驟 1、2、3 做 |
 
 </div>
@@ -204,7 +204,7 @@ uv run --python 3.12 python --version
 
 - Windows 可使用 `winget install --id=astral-sh.uv -e`。
 - macOS 可使用 `brew install uv`。
-- 也可以從 [uv 官方安裝頁](https://docs.astral.sh/uv/getting-started/installation/) 下載安裝檔。
+- 也可以從 [uv 官方安裝頁](https://docs.astral.sh/uv/getting-started/installation/)下載安裝檔。
 - 公司電腦擋下安裝程式？先停下來問管理員，別關掉防護軟體。
 
 已經有 Python 3.10–3.14 也沒關係，`uv` 會自己找。上面的指令只是讓大家都用同一版 3.12。

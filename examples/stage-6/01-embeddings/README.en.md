@@ -102,4 +102,4 @@ Picture each nonzero vector as an arrow. **Normalize** each arrow by setting its
 
 </details>
 
-Next: plug these vectors into [Exercise 2: Vector DB](../02-vector-db/README.en.md) so you don't have to compare against every sentence from scratch each time.
+Next: do [Exercise 2: Search by meaning in a vector database](../02-vector-db/README.en.md), so you don't have to compare against every sentence from scratch each time.

@@ -588,10 +588,14 @@ def test_a_resource_has_the_same_stars_on_every_page() -> None:
         text, rows = page.read_text(encoding="utf-8"), re.compile(r"<tr\b.*?</tr>", re.S)
         for row in rows.findall(text) + rows.sub("", text).splitlines():
             ratings, link = set(re.findall("⭐+", row)), re.search(r'https?://[^\s"<>)|]+', row)
-            if link and len(ratings) == 1:
-                # A folder inside a repository belongs to that repository.
-                repository = re.match(r"https://github\.com/[\w.-]+/[\w.-]+", link[0])
-                url = (repository[0] if repository else re.sub(r"[#?].*", "", link[0])).rstrip("/").lower()
+            guide = re.search(r'(?:\]\(|href=")(?!\w+:)([^)"#\s]+?)(?:\.en|\.zh-Hans)?\.md\b', row)
+            if (link or guide) and len(ratings) == 1:
+                if link:
+                    # A folder inside a repository belongs to that repository.
+                    repository = re.match(r"https://github\.com/[\w.-]+/[\w.-]+", link[0])
+                    url = (repository[0] if repository else re.sub(r"[#?].*", "", link[0])).rstrip("/").lower()
+                else:  # one of our own guides, the same one in every language
+                    url = (page.parent / guide[1]).resolve().relative_to(ROOT).as_posix()
                 found.setdefault(url, {}).setdefault(len(ratings.pop()), set()).add(page.relative_to(ROOT).as_posix())
     assert len(found) > 200
     fewer = {url: [pages for _, pages in sorted(stars.items())[:-1]] for url, stars in found.items() if len(stars) > 1}

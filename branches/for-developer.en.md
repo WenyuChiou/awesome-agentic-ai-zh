@@ -262,4 +262,4 @@ Before undoing changes, check `git status` and review the Diff. Undo only your o
 - You want to connect a database or documents. Go to [B4](../stages/05-claude-code-ecosystem.en.md) and practice with a read-only connection first.
 - You worry it could break something and nobody would notice. Go to [Shared by B and C](../stages/harness-and-loop.en.md#harness) and add a check before each commit. Then [ask a second assistant to find mistakes](../stages/review-and-trim.en.md#review).
 - You want other people to use the agent you built. Go to [C4](../stages/07-multi-agent-production.en.md) for evaluation, logs and recovery.
-- You’re still choosing a tool. See the [CLI agent guide](../resources/cli-agents-guide.en.md).
+- You’re still choosing a tool. See the [CLI agents guide](../resources/cli-agents-guide.en.md).

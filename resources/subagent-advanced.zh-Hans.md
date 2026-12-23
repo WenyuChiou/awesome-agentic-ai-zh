@@ -333,4 +333,4 @@ issues, error handling gaps. Per-issue: file:line + suggested fix.
 - **想看更多可以直接复制的提示词** → [派工示例集](./subagent-cookbook.zh-Hans.md)
 - **想弄懂子助手、Skill 和 MCP 差在哪里** → [B4 的 5.5](../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能)
 - **想让好几个助手接力** → [agent-collab-skills](https://github.com/WenyuChiou/agent-collab-skills)
-- **查名词** → [词汇表的 Subagent](./glossary.zh-Hans.md#subagent子助手)
+- **查名词** → [术语表的 Subagent](./glossary.zh-Hans.md#subagent子助手)

@@ -200,7 +200,7 @@ Eval 可以让 Loop 重试、让 Graph 换路，或要求 Harness 停止。把 H
 
 IBM 用 `Goal → Action → Observation → Adjustment` 说明较外层的 **Loop Engineering**。重点不是让 Agent 永远自己跑，而是每一轮都能回答：**目标还成立吗？证据够了吗？要继续、停止，还是交给人？**
 
-模型变强时，某个补丁可能可以删掉。例如 Anthropic 在较新模型上移除了先前使用的 context reset。这只表示**这个补丁经同一组 Eval 证明不再需要**，权限、安全、log 和 recovery 还是要留。来源：[Anthropic — Harness design for long-running applications](https://www.anthropic.com/research/harness-design-long-running-apps)。如何逐项保留、简化或移除，放在 [进阶设计的 Model–Harness Fit](07.5-advanced-agentic-concepts.zh-Hans.md)。
+模型变强时，某个补丁可能可以删掉。例如 Anthropic 在较新模型上移除了先前使用的 context reset。这只表示**这个补丁经同一组 Eval 证明不再需要**，权限、安全、log 和 recovery 还是要留。来源：[Anthropic — Harness design for long-running applications](https://www.anthropic.com/research/harness-design-long-running-apps)。如何逐项保留、简化或移除，放在[进阶设计的 Model–Harness Fit](07.5-advanced-agentic-concepts.zh-Hans.md)。
 
 <a id="-graph-engineering--把步骤loop-与批准排成完整路线"></a>
 ## 🗺 Workflow Graph：遇到岔路时知道往哪走
@@ -388,7 +388,7 @@ cd ../../..
 <summary>🛠 展开：练习顺序、云端版与观察重点</summary>
 
 1. 先照上面四段命令做。测试用的是模拟数据，不用 API 密钥。
-2. [Eval](../examples/stage-7/02-eval/README.zh-Hans.md)、[Observability](../examples/stage-7/03-observability/README.zh-Hans.md) 与 [Deploy](../examples/stage-7/05-deploy/README.zh-Hans.md) 测试通过后，才按各自的说明选择本地版（Ollama）或云端版（Anthropic）；[Safe Execution](../examples/stage-7/06-safe-execution/README.zh-Hans.md) 全程使用假动作，不需要模型。
+2. [核心练习 1](../examples/stage-7/02-eval/README.zh-Hans.md)、[核心练习 2](../examples/stage-7/03-observability/README.zh-Hans.md) 和[核心练习 4](../examples/stage-7/05-deploy/README.zh-Hans.md) 测试通过后，才按各自的说明选择本地版（Ollama）或云端版（Anthropic）；[核心练习 3](../examples/stage-7/06-safe-execution/README.zh-Hans.md) 全程使用假动作，不需要模型。
 3. 只改一件事：评分规则、trace 字段、批准结果、checkpoint 损坏情境或 API 错误处理。
 4. 再跑测试，写下“改了什么、哪个结果变了、是否超过预算”。
 5. 核心练习 4 的 Docker 是加分项；先用 FastAPI 测试确认行为，再启动服务。
@@ -495,7 +495,7 @@ cd ../../..
 <a id="-精选-projects范本--sdk--工具-collection"></a>
 ## 🎯 精选 Projects
 
-助手没等批准就发了摘要。按 [Google Agent Development Kit（ADK）示例](https://adk.dev/evaluate/) 核对记录，少了哪一步？
+助手没等批准就发了摘要。按 [Google Agent Development Kit（ADK）示例](https://adk.dev/evaluate/)核对记录，少了哪一步？
 
 按用途选，星级不是 GitHub stars。先做好单 Agent 基准，再比较 OpenAI Responses Multi-agent 和 Google Antigravity。这两项的三星依文档教学价值评分，未实跑 API。
 

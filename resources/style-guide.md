@@ -24,7 +24,7 @@ PR 之前請先讀完本文。專案維護者也會用這份指南做 review。
 
 ## 1. 專案 entry schema
 
-章節頁和角色頁的資源寫成表格的一列，規則見第 6 節的「分組資源表」。[MCP／Skills 目錄](mcp-skills-catalog.md) 裡的每個 project entry 用下面的格式：
+章節頁和角色頁的資源寫成表格的一列，規則見第 6 節的「分組資源表」。[MCP／Skills 目錄](mcp-skills-catalog.md)裡的每個 project entry 用下面的格式：
 
 ```markdown
 ### [Repo Name](https://github.com/owner/repo) ⭐⭐⭐⭐

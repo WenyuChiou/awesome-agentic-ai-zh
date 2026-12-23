@@ -201,7 +201,7 @@ python -m pip install "openai>=3.5,<4" "anthropic>=1.1,<2"
 python examples/stage-3/01-function-calling/test.py
 ```
 
-看到 `all pass`，表示程式拿到了預設的 26°C，也擋下了清單外的工具。打開 [練習 1](../examples/stage-3/01-function-calling/README.md) 看測試和完整程式。
+看到 `all pass`，表示程式拿到了預設的 26°C，也擋下了清單外的工具。打開[練習 1](../examples/stage-3/01-function-calling/README.md) 看測試和完整程式。
 
 **換本機模型試試。** 打開 Ollama，執行 `ollama pull qwen2.5:3b`。展開下面的「本機版」，把程式存在專案根目錄，檔名用 `hello_tool.py`。看它能不能根據工具結果回答 26°C。
 
@@ -659,7 +659,7 @@ Windows 的路徑要寫成 `C:\\Users\\...`，反斜線打兩次。
 - **Self-Refine** 常用「產生 → 批評 → 改寫」循環改善同一份輸出。
 - 這些都是 ReAct 的 sibling patterns，不等於 Tool Use，也不一定需要持久記憶。
 
-本章只理解 single-session loop。需要跨 session 保存失敗經驗時，看[怎麼把失敗經驗留到下一次](../resources/agent-memory.md)；需要更完整的 planning、verification 與長時執行，進 [進階設計](07.5-advanced-agentic-concepts.md)。
+本章只理解 single-session loop。需要跨 session 保存失敗經驗時，看[怎麼把失敗經驗留到下一次](../resources/agent-memory.md)；需要更完整的 planning、verification 與長時執行，進[進階設計](07.5-advanced-agentic-concepts.md)。
 
 </details>
 

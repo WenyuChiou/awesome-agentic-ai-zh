@@ -46,7 +46,7 @@
 
 章節頁的資源放在表格裡。在那張表補一列，欄位照現有的表頭填：分類、專案／文件、評分、用途、限制。
 
-收進 [MCP／Skills 目錄](resources/mcp-skills-catalog.md) 的工具，照這個格式：
+收進 [MCP／Skills 目錄](resources/mcp-skills-catalog.md)的工具，照這個格式：
 
 ```markdown
 ### [Project Name](url)

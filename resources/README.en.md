@@ -95,6 +95,6 @@ Check these four points before adding a guide.
 
 Traditional Chinese is the source version: zh-TW is canonical. Verify official sources first. If the answer is unknown, say so instead of guessing. Do not preserve drifting GitHub stars, fixed totals, and line counts.
 
-Before submitting a change, check the [MCP/Skills catalog](mcp-skills-catalog.en.md), [Cookbook](cookbook.en.md), [style guide](style-guide.en.md), and [CONTRIBUTING](../CONTRIBUTING.en.md).
+Before submitting a change, check the [MCP / Skills catalog](mcp-skills-catalog.en.md), [Cookbook](cookbook.en.md), [style guide](style-guide.en.md), and [CONTRIBUTING](../CONTRIBUTING.en.md).
 
 </details>

@@ -129,7 +129,7 @@ AI 的说法有没有
 缺哪一种也请注明。
 ```
 
-在 [Science 专区](https://antigravity.google/use-cases/science/) 安装 **Scientific Literature** 插件。拿到标题或 DOI 后，请 **Paper Finder** 找公开全文。
+在 [Science 专区](https://antigravity.google/use-cases/science/)安装 **Scientific Literature** 插件。拿到标题或 DOI 后，请 **Paper Finder** 找公开全文。
 
 查引用时，附上可以分享的原文与书目，再粘贴这段。
 

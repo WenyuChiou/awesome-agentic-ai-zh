@@ -102,4 +102,4 @@ top_idx = np.argsort(-sims)[:top_k]
 
 </details>
 
-下一步：把向量放進 [練習 2：Vector DB](../02-vector-db/README.md)，不必每次從頭比較全部句子。
+下一步：做[練習 2：存進向量資料庫，按意思找](../02-vector-db/README.md)，不必每次從頭比較全部句子。

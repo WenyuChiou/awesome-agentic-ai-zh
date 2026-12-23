@@ -70,7 +70,7 @@ python starter_anthropic.py --live
 
 用 `uv` 装 Python 的话，跳过 `pip` 那行，把 `python` 都换成 `uv run --python 3.12 --with-requirements requirements.txt python`。
 
-默认模型是 `claude-haiku-4-5`。这个短 prompt 的单次调用预计低于 `$0.001`，12 次预计低于 `$0.01`；实际费用取决于 token 数量和当时的官方价格。第一次请先设置 `$0.05` 总上限；价格以 [Anthropic 官方定价](https://platform.claude.com/docs/en/about-claude/pricing) 为准。
+默认模型是 `claude-haiku-4-5`。这个短 prompt 的单次调用预计低于 `$0.001`，12 次预计低于 `$0.01`；实际费用取决于 token 数量和当时的官方价格。第一次请先设置 `$0.05` 总上限；价格以 [Anthropic 官方定价](https://platform.claude.com/docs/en/about-claude/pricing)为准。
 
 </details>
 

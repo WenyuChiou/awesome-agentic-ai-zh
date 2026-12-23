@@ -219,7 +219,7 @@
 <a id="-先收藏的學習入口"></a>
 <a id="-常用學習資源"></a>
 ## <img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> 常用學習資源
-遇到不懂的詞，先查[核心名詞表](resources/glossary.md)。第一次安裝工具，照著[設定指南](resources/setup-guide.md)做。
+遇到不懂的詞，先查[名詞表](resources/glossary.md)。第一次安裝工具，照著[設定指南](resources/setup-guide.md)做。
 
 <details class="readme-fold" markdown="1">
 <summary>看十個常用入口，星星越多越建議先讀</summary>
@@ -233,14 +233,14 @@
 <tr><td><a href="PROGRESS.md">學習進度表</a><br>⭐⭐⭐⭐</td><td>記下進度，找下一站</td></tr>
 </tbody>
 <tbody>
-<tr><th nowrap scope="rowgroup" rowspan="3" align="center" valign="middle">學習</th><td><a href="resources/glossary.md">核心名詞表</a><br>⭐⭐⭐⭐⭐</td><td>查名詞，例如思維鏈 Chain-of-Thought（CoT）</td></tr>
+<tr><th nowrap scope="rowgroup" rowspan="3" align="center" valign="middle">學習</th><td><a href="resources/glossary.md">名詞表</a><br>⭐⭐⭐⭐⭐</td><td>查名詞，例如思維鏈 Chain-of-Thought（CoT）</td></tr>
 <tr><td><a href="examples/README.md">可執行範例入口</a><br>⭐⭐⭐⭐⭐</td><td>跑離線測試</td></tr>
 <tr><td><a href="resources/cookbook.md">實作 Cookbook</a><br>⭐⭐⭐⭐</td><td>跟著範例做一個 Skill</td></tr>
 </tbody>
 <tbody>
-<tr><th nowrap scope="rowgroup" rowspan="4" align="center" valign="middle">查資料</th><td><a href="resources/README.md">資源工具櫃</a><br>⭐⭐⭐⭐⭐</td><td>按任務找指南或範例</td></tr>
+<tr><th nowrap scope="rowgroup" rowspan="4" align="center" valign="middle">查資料</th><td><a href="resources/README.md">學習資源</a><br>⭐⭐⭐⭐⭐</td><td>按任務找指南或範例</td></tr>
 <tr><td><a href="RESOURCES.md">完整資源清單</a><br>⭐⭐⭐⭐</td><td>找官方文件、課程和社群</td></tr>
-<tr><td><a href="resources/cli-agents-guide.md">CLI Agent 選擇指南</a><br>⭐⭐⭐⭐</td><td>比較終端機工具</td></tr>
+<tr><td><a href="resources/cli-agents-guide.md">CLI 助手指南</a><br>⭐⭐⭐⭐</td><td>比較終端機工具</td></tr>
 <tr><td><a href="resources/courses.md">課程與認證地圖</a><br>⭐⭐⭐⭐</td><td>找免費課程，分清完成證書、技能徽章與認證考試</td></tr>
 </tbody>
 </table>

@@ -121,4 +121,4 @@ This cuts down on made-up answers, but doesn't guarantee zero hallucination. A p
 
 </details>
 
-Next: swap external documents for things the user has said before, and finish [Exercise 5: Long-term Memory](../05-long-term-memory/README.en.md).
+Next: swap external documents for things the user has said in [Exercise 5: Remember a preference](../05-long-term-memory/README.en.md).

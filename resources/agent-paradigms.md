@@ -67,7 +67,7 @@
 <a id="-必讀閱讀"></a>
 ## 📚 必修閱讀
 
-1. [CLI Agents 指南](cli-agents-guide.md)：比較登入、Provider、Sandbox、project rules 與權限。
+1. [CLI 助手指南](cli-agents-guide.md)：比較登入、Provider、Sandbox、project rules 與權限。
 2. [C3：Workflow Graph 與 Agent 框架](../stages/04-agent-frameworks.md)：學 Framework 與 Workflow Graph。
 3. [B4：接工具](../stages/05-claude-code-ecosystem.md)：學 Skills、MCP、Hooks 與 Subagents。
 4. [C4：Agent 上線工程](../stages/07-multi-agent-production.md)：學 Harness、Loop、Graph、跨系統 Eval 與上線邊界。

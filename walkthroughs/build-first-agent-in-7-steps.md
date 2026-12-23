@@ -13,7 +13,7 @@
 **什麼時候讀？** 建議做完 C4 再來，當作總複習。路線 C 的順序是 C1 → C2 → C3 → [B、C 共用](../stages/harness-and-loop.md) → C4。這篇改成 C1 → C3 → B3 → C2 → C4，因為 C2 那一步要用到 C3 寫好的檔案。
 
 > 📌 走 **路線 C**，你會從零寫一個幫你讀論文的 Agent。
-> 走 [路線 B](../tracks/cli/A1-cli-intro.md)，這篇可以**選讀**。你可以只看助手從讀取論文到上線的過程，不用執行程式。
+> 走[路線 B](../tracks/cli/A1-cli-intro.md)，這篇可以**選讀**。你可以只看助手從讀取論文到上線的過程，不用執行程式。
 
 從 Stage 1 到 C4，你會在同一個助手上逐步加功能。每章都有程式範例。最後到選修章，選一個能完成任務、又只開放必要權限的操作介面。
 
@@ -1082,8 +1082,8 @@ Paper Summary Bot 目前只需要讀公開 arXiv 資料，所以最小路線是 
 
 ## ➡️ 下一站：把這個 Agent 接回主路線
 
-1. 讀 [選修：進階設計](../stages/07.5-advanced-agentic-concepts.md)，替剛完成的系統選真正需要的進階做法。
-2. 再讀完整的 [選修章 — Agent Interfaces](../stages/08-agent-interfaces.md)，確認目前的 API／Fetch 已經夠小；只有任務真的需要時才升級到 Browser Use、Computer Use 或 Sandbox。
+1. 讀[選修：進階設計](../stages/07.5-advanced-agentic-concepts.md)，替剛完成的系統選真正需要的進階做法。
+2. 再讀完整的[選修章 — Agent Interfaces](../stages/08-agent-interfaces.md)，確認目前的 API／Fetch 已經夠小；只有任務真的需要時才升級到 Browser Use、Computer Use 或 Sandbox。
 3. 想改走另一條路時，看[三條學習路線](../README.md#-課程地圖)。
 
 ---

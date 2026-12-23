@@ -271,7 +271,7 @@ git restore shopping.py
 
 沒有安裝的話，前三項改成：說得出 `--read-only` 和 `--confine-roots` 各擋住什麼，還有用哪一行指令移除。
 
-規則寫好了，工具也接上了。**助手自己跑的時候，誰來檢查？什麼時候該停？** 到 [B、C 共用](harness-and-loop.md) 學怎麼放心讓它自己做。
+規則寫好了，工具也接上了。**助手自己跑的時候，誰來檢查？什麼時候該停？** 到 [B、C 共用](harness-and-loop.md)學怎麼放心讓它自己做。
 
 <a id="reference"></a>
 <a id="-查閱claude-code-的零件用到再看"></a>
@@ -399,7 +399,7 @@ git restore shopping.py
 
 接上之前，先答完[五個問題](#before-you-connect)。登入時分清兩把鑰匙：你的助手連 MCP 伺服器用的，和伺服器再連其他服務用的。兩把都只給需要的權限。
 
-看 [Agent 安全入門](../resources/agent-security.md) 和 [MCP 官方安全指南](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices)。
+看 [Agent 安全入門](../resources/agent-security.md)和 [MCP 官方安全指南](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices)。
 
 <details markdown="1">
 <summary>展開 5.2：Tools、Resources、Prompts、版本與安全</summary>

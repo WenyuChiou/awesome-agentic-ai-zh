@@ -24,7 +24,7 @@
 2. [B4：接工具前先檢查](../stages/05-claude-code-ecosystem.md)。<strong>MCP（Model Context Protocol）</strong> 像工具的插座，<strong>Skill</strong> 像操作卡。接上別人的工具或放進別人的操作卡前，先查它會用到什麼資料和指令。
 3. [C4：動手驗證](../stages/07-multi-agent-production.md)。執行核心練習 3，看到 `8/8 passed` 就表示離線測試通過。再照[手動步驟](../examples/stage-7/06-safe-execution/README.md)核准一次、拒絕一次，看紀錄裡各多了幾筆。都不用金鑰。
 
-**關鍵習慣**：網頁、文件和工具傳回的內容都當成資料。要執行什麼，仍由程式依權限和核准結果決定。參考 [選修章：提示注入](../stages/08-agent-interfaces.md)。
+**關鍵習慣**：網頁、文件和工具傳回的內容都當成資料。要執行什麼，仍由程式依權限和核准結果決定。參考[選修章：提示注入](../stages/08-agent-interfaces.md)。
 
 ## 📚 建議閱讀
 

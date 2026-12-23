@@ -308,7 +308,7 @@ cd ../../..
 
 ## 🎯 精選 Projects
 
-練習 3 裡，什麼情況會出現 `REJECTED`？換個例子試試看。在 [Hugging Face 的郵件範例](https://huggingface.co/learn/agents-course/en/unit2/langgraph/first_graph) 找到 `route_email`，看它怎麼分出垃圾郵件。
+練習 3 裡，什麼情況會出現 `REJECTED`？換個例子試試看。在 [Hugging Face 的郵件範例](https://huggingface.co/learn/agents-course/en/unit2/langgraph/first_graph)找到 `route_email`，看它怎麼分出垃圾郵件。
 
 想自己改一條規則，再看 [LangGraph](https://github.com/langchain-ai/langgraph) ⭐⭐⭐⭐⭐。星等代表本章建議的閱讀順序。
 
@@ -368,7 +368,7 @@ cd ../../..
 
 如果還分不清哪一步該由誰決定，回看選擇圖就好，不用重讀 19 列比較表。
 
-流程排好了，助手自己跑的時候，誰來檢查？試幾次該停？到 [B、C 共用](harness-and-loop.md) 設好邊界、檢查和停止條件，再進 C4。
+流程排好了，助手自己跑的時候，誰來檢查？試幾次該停？到 [B、C 共用](harness-and-loop.md)設好邊界、檢查和停止條件，再進 C4。
 
 <details markdown="1">
 <summary>💡 想往別的方向走？</summary>

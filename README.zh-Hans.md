@@ -219,7 +219,7 @@
 <a id="-先收藏的学习入口"></a>
 <a id="-常用学习资源"></a>
 ## <img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> 常用学习资源
-遇到不懂的词，先查[核心名词表](resources/glossary.zh-Hans.md)。第一次安装工具，照着[设置指南](resources/setup-guide.zh-Hans.md)做。
+遇到不懂的词，先查[术语表](resources/glossary.zh-Hans.md)。第一次安装工具，照着[设置指南](resources/setup-guide.zh-Hans.md)做。
 
 <details class="readme-fold" markdown="1">
 <summary>看十个常用入口，星星越多越建议先读</summary>
@@ -233,14 +233,14 @@
 <tr><td><a href="PROGRESS.zh-Hans.md">学习进度表</a><br>⭐⭐⭐⭐</td><td>记下进度，找下一站</td></tr>
 </tbody>
 <tbody>
-<tr><th nowrap scope="rowgroup" rowspan="3" align="center" valign="middle">学习</th><td><a href="resources/glossary.zh-Hans.md">核心名词表</a><br>⭐⭐⭐⭐⭐</td><td>查术语，例如思维链 Chain-of-Thought（CoT）</td></tr>
+<tr><th nowrap scope="rowgroup" rowspan="3" align="center" valign="middle">学习</th><td><a href="resources/glossary.zh-Hans.md">术语表</a><br>⭐⭐⭐⭐⭐</td><td>查术语，例如思维链 Chain-of-Thought（CoT）</td></tr>
 <tr><td><a href="examples/README.zh-Hans.md">可运行示例入口</a><br>⭐⭐⭐⭐⭐</td><td>跑离线测试</td></tr>
 <tr><td><a href="resources/cookbook.zh-Hans.md">实战 Cookbook</a><br>⭐⭐⭐⭐</td><td>跟着示例做一个 Skill</td></tr>
 </tbody>
 <tbody>
-<tr><th nowrap scope="rowgroup" rowspan="4" align="center" valign="middle">查资料</th><td><a href="resources/README.zh-Hans.md">资源工具柜</a><br>⭐⭐⭐⭐⭐</td><td>按任务找指南或示例</td></tr>
+<tr><th nowrap scope="rowgroup" rowspan="4" align="center" valign="middle">查资料</th><td><a href="resources/README.zh-Hans.md">学习资源</a><br>⭐⭐⭐⭐⭐</td><td>按任务找指南或示例</td></tr>
 <tr><td><a href="RESOURCES.zh-Hans.md">完整资源清单</a><br>⭐⭐⭐⭐</td><td>找官方文档、课程和社区</td></tr>
-<tr><td><a href="resources/cli-agents-guide.zh-Hans.md">CLI Agent 选择指南</a><br>⭐⭐⭐⭐</td><td>比较终端工具</td></tr>
+<tr><td><a href="resources/cli-agents-guide.zh-Hans.md">CLI 助手指南</a><br>⭐⭐⭐⭐</td><td>比较终端工具</td></tr>
 <tr><td><a href="resources/courses.zh-Hans.md">课程与认证地图</a><br>⭐⭐⭐⭐</td><td>找免费课程，分清完成证书、技能徽章和认证考试</td></tr>
 </tbody>
 </table>

@@ -121,4 +121,4 @@ answer = generate(query, contexts)
 
 </details>
 
-下一步：把外部文件換成使用者過去說過的事，完成 [練習 5：Long-term Memory](../05-long-term-memory/README.md)。
+下一步：到[練習 5：記住一項偏好](../05-long-term-memory/README.md)，把外部文件換成使用者說過的事。

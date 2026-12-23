@@ -109,4 +109,4 @@ Don't just count chunks, and don't judge from one pretty example. Prepare real q
 
 </details>
 
-Next: connect chunking, embedding, search, and answering into [Exercise 4: Full RAG](../04-full-rag-pipeline/README.en.md).
+Next: connect chunking, embedding, search, and answering in [Exercise 4: Find facts first, then answer (RAG)](../04-full-rag-pipeline/README.en.md).

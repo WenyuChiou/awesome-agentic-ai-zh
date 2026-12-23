@@ -1,6 +1,6 @@
 > [繁體中文](./cli-agents-guide.md) | **简体中文** | [English](./cli-agents-guide.en.md)
 
-# CLI Agents 参考指南
+# CLI 助手指南（CLI Agents）
 
 > [← 回到主路线](../README.zh-Hans.md) · [B1：改一行，再还原](../tracks/cli/A1-cli-intro.zh-Hans.md)
 

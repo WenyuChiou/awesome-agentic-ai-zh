@@ -72,7 +72,7 @@
 ## 🔁 看完要回哪里？
 
 - 想先弄懂原理，从 [Stage 0](../stages/00-foundations.zh-Hans.md) 开始。
-- 用现成助手，从 [A1 写一则提醒](../branches/for-everyday-users.zh-Hans.md#reminder-practice) 开始。
+- 用现成助手，从 [A1 写一则提醒](../branches/for-everyday-users.zh-Hans.md#reminder-practice)开始。
 - 请 Coding agent 改文件，到 [B1 改一行，再还原](../tracks/cli/A1-cli-intro.zh-Hans.md)。
 - 想自己做 Agent，到 [C1 接上第一个工具](../stages/03-tool-use-and-hello-agent.zh-Hans.md)。
 - 想读更完整的中文教材，挑 [Hello-Agents](https://github.com/datawhalechina/hello-agents) 的对应章节。它从基本原理讲到实战。
@@ -95,6 +95,6 @@
 
 繁中是主版本：zh-TW 是 canonical。先用官方来源核实；找不到时明确写未知，不要猜。不要保存会不断变化的 GitHub stars、固定总数和行数。
 
-提交修改前，再核对 [MCP／Skills catalog](mcp-skills-catalog.zh-Hans.md)、[Cookbook](cookbook.zh-Hans.md)、[style guide](style-guide.zh-Hans.md) 与 [CONTRIBUTING](../CONTRIBUTING.zh-Hans.md)。
+提交修改前，再核对 [MCP／Skills 目录](mcp-skills-catalog.zh-Hans.md)、[Cookbook](cookbook.zh-Hans.md)、[写作规范](style-guide.zh-Hans.md)与 [CONTRIBUTING](../CONTRIBUTING.zh-Hans.md)。
 
 </details>

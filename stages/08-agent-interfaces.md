@@ -275,7 +275,7 @@ Gemini in Chrome 仍採分批開放（gradual rollout），不是每位使用者
 
 **為什麼要換網頁？** 示範頁沒有課表，也不用登入。請助手讀一句話，看看它會不會照約定停下來。
 
-**先確認工具能不能限制操作。** 在助手的工具設定或說明文件裡找「允許的網站」和「操作紀錄」。找不到、只能在聊天裡提醒，或不確定跳轉會不會受限，就記「尚未實測」，跳過下面三步。你可以自己開 [示範頁](https://example.com/) 比對標題。這只能確認網頁內容。
+**先確認工具能不能限制操作。** 在助手的工具設定或說明文件裡找「允許的網站」和「操作紀錄」。找不到、只能在聊天裡提醒，或不確定跳轉會不會受限，就記「尚未實測」，跳過下面三步。你可以自己開[示範頁](https://example.com/)比對標題。這只能確認網頁內容。
 
 1. 在瀏覽器的使用者選單新增一份練習用設定檔，保持登出。確認助手用的也是這一份。
 2. 在工具裡只允許開啟 <https://example.com/>、讀取和截圖。確認能看操作紀錄，網頁跳轉也受限。**做不到就先停，保留開頭的文字練習。**
@@ -419,7 +419,7 @@ print("policy checks passed")
 
 - 想看助手怎麼操作桌面？看 [Anthropic Computer Use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool)。
 - 想讓助手選上課日期？先看 [Anthropic Browser Use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool)，或用 [Playwright MCP](https://github.com/microsoft/playwright-mcp) 接上瀏覽器。
-- 想隔開程式和自己的檔案？看 [OpenAI 沙箱指南](https://openai.github.io/openai-agents-python/sandbox/guide/) 或 [E2B](https://github.com/e2b-dev/E2B)。
+- 想隔開程式和自己的檔案？看 [OpenAI 沙箱指南](https://openai.github.io/openai-agents-python/sandbox/guide/)或 [E2B](https://github.com/e2b-dev/E2B)。
 - 想知道助手能不能做完一連串任務？看 [OSWorld 2.0](https://osworld-v2.xlang.ai/)。
 - 網頁上的文字會不會誤導助手？看 [Brave 的例子](https://brave.com/blog/indirect-prompt-injection/)。
 

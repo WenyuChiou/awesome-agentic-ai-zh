@@ -13,7 +13,7 @@
 **什么时候读？** 建议做完 C4 再来，当作总复习。路线 C 的顺序是 C1 → C2 → C3 → [B、C 共用](../stages/harness-and-loop.zh-Hans.md) → C4。这篇改成 C1 → C3 → B3 → C2 → C4，因为 C2 那一步要用到 C3 写好的文件。
 
 > 📌 走 **路线 C**，你会从零写一个帮你读论文的 Agent。
-> 走 [路线 B](../tracks/cli/A1-cli-intro.zh-Hans.md)，这篇可以**选读**。你可以只看助手从读取论文到上线的过程，不用执行程序。
+> 走[路线 B](../tracks/cli/A1-cli-intro.zh-Hans.md)，这篇可以**选读**。你可以只看助手从读取论文到上线的过程，不用执行程序。
 
 从 Stage 1 到 C4，你会在同一个助手上逐步加功能。每章都有程序示例。最后到选修章，选一个能完成任务、又只开放必要权限的操作界面。
 
@@ -1082,8 +1082,8 @@ Paper Summary Bot 目前只需要读取公开 arXiv 资料，所以最小路线�
 
 ## ➡️ 下一站：把这个 Agent 接回主路线
 
-1. 读 [选修：进阶设计](../stages/07.5-advanced-agentic-concepts.zh-Hans.md)，替刚完成的系统选真正需要的进阶做法。
-2. 再读完整的 [选修章 — Agent Interfaces](../stages/08-agent-interfaces.zh-Hans.md)，确认目前的 API／Fetch 已经够小；只有任务真的需要时才升级到 Browser Use、Computer Use 或 Sandbox。
+1. 读[选修：进阶设计](../stages/07.5-advanced-agentic-concepts.zh-Hans.md)，替刚完成的系统选真正需要的进阶做法。
+2. 再读完整的[选修章 — Agent Interfaces](../stages/08-agent-interfaces.zh-Hans.md)，确认目前的 API／Fetch 已经够小；只有任务真的需要时才升级到 Browser Use、Computer Use 或 Sandbox。
 3. 想改走另一条路时，看[三条学习路线](../README.zh-Hans.md#-课程地图)。
 
 ---

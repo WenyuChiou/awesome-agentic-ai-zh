@@ -163,7 +163,7 @@ Stage 0–3 是共用基础。想直接用助手就选 A，想改文件或写程
 
 这里也整理了[**开源项目**](stages/04-agent-frameworks.zh-Hans.md#-精选-projects)和[**免费课程**](resources/courses.zh-Hans.md)，让你参考别人的做法，解决工作或生活中遇到的问题。
 
-先看学习目标，跟着示例做一次。接着只改一个地方再试，看看结果有什么不同。遇到不懂的词，就查[核心术语](resources/glossary.zh-Hans.md)。
+先看学习目标，跟着示例做一次。接着只改一个地方再试，看看结果有什么不同。遇到不懂的词，就查[术语表](resources/glossary.zh-Hans.md)。
 
 想知道这份地图怎么整理、怎么授权，看[项目说明](README.zh-Hans.md)。
 

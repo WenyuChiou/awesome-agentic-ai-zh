@@ -23,7 +23,7 @@
 ## 🚪 进入条件
 
 - 做完 [B、C 共用](../../stages/harness-and-loop.zh-Hans.md)，`shopping-list` 里有规则文件、Skill 和存档前检查。
-- 有 GitHub 账号。第一次用？先看 [GitHub 入门](../../resources/github-guide.zh-Hans.md)。
+- 有 GitHub 账号。第一次用？先看[开源项目入门](../../resources/github-guide.zh-Hans.md)。
 
 <details markdown="1">
 <summary>要花多久？会收费吗？</summary>
@@ -321,7 +321,7 @@ Claude Code 和 Codex 都有官方的 GitHub Action，可以在 PR 上留言。�
 ### 还想学什么？
 
 - **接外部资料**　回到 [B4](../../stages/05-claude-code-ecosystem.zh-Hans.md#connect-recipes)，练习只读一个文件夹。
-- **请两个助手分工**　一个查资料、一个改文件，看 [B4 的 5.5](../../stages/05-claude-code-ecosystem.zh-Hans.md#track-b-start) 和 [Subagent 食谱](../../resources/subagent-cookbook.zh-Hans.md)。
+- **请两个助手分工**　一个查资料、一个改文件，看 [B4 的 5.5](../../stages/05-claude-code-ecosystem.zh-Hans.md#track-b-start) 和[派工示例集](../../resources/subagent-cookbook.zh-Hans.md)。
 - **比较很多次的结果**　先看 [C4 的评测和记录](../../stages/07-multi-agent-production.zh-Hans.md)，再挑下面的工具。
 
 ## 🎯 精选 Projects

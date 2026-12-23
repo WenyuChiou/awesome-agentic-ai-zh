@@ -111,4 +111,4 @@ results = semantic_query(collection, "where to drink coffee", top_k=3)
 
 </details>
 
-Next: learn how to split documents in [Exercise 3: Chunking](../03-chunking-comparison/README.en.md) before assembling a complete RAG pipeline.
+Next: learn how to split documents in [Exercise 3: Cut one document three ways](../03-chunking-comparison/README.en.md) before assembling a complete RAG pipeline.

@@ -23,7 +23,7 @@
 ## 🚪 進入條件
 
 - 做完 [B、C 共用](../../stages/harness-and-loop.md)，`shopping-list` 裡有規則檔、Skill 和存檔前檢查。
-- 有 GitHub 帳號。第一次用？先看 [GitHub 入門](../../resources/github-guide.md)。
+- 有 GitHub 帳號。第一次用？先看[開源專案入門](../../resources/github-guide.md)。
 
 <details markdown="1">
 <summary>要花多久？會收費嗎？</summary>
@@ -321,7 +321,7 @@ Claude Code 和 Codex 都有官方的 GitHub Action，可以在 PR 上留言。�
 ### 還想學什麼？
 
 - **接外部資料**　回到 [B4](../../stages/05-claude-code-ecosystem.md#connect-recipes)，練習只讀一個資料夾。
-- **請兩個助手分工**　一個查資料、一個改檔案，看 [B4 的 5.5](../../stages/05-claude-code-ecosystem.md#track-b-start) 和 [Subagent 食譜](../../resources/subagent-cookbook.md)。
+- **請兩個助手分工**　一個查資料、一個改檔案，看 [B4 的 5.5](../../stages/05-claude-code-ecosystem.md#track-b-start) 和[派工範例集](../../resources/subagent-cookbook.md)。
 - **比較很多次的結果**　先看 [C4 的評測和紀錄](../../stages/07-multi-agent-production.md)，再挑下面的工具。
 
 ## 🎯 精選 Projects

@@ -1,4 +1,4 @@
-# 用語小辭典（Glossary）
+# 名詞表（Glossary）
 
 > **繁體中文** | [简体中文](./glossary.zh-Hans.md) | [English](./glossary.en.md)
 
@@ -419,7 +419,7 @@
 
 **Subagent** 是主 Agent 委派出去的隔離工作者，通常有自己的 context，完成後把結果交回。Claude Code 的現行設定、繼承與權限邊界見<a href="https://code.claude.com/docs/en/sub-agents">官方文件</a>；Subagent 不是自動正確，也要有明確任務與驗證。
 
-📍 教學：[B4 的 5.5](../stages/05-claude-code-ecosystem.md#55--subagentsclaude-code-原生-multi-agent-機制-2025-新功能) · [可複製 recipes](./subagent-cookbook.md) · [進階組合](./subagent-advanced.md)
+📍 教學：[B4 的 5.5](../stages/05-claude-code-ecosystem.md#55--subagentsclaude-code-原生-multi-agent-機制-2025-新功能) · [派工範例集](./subagent-cookbook.md) · [進階組合](./subagent-advanced.md)
 
 <a id="6-production--eval--cost"></a>
 ## 6. 上線、評測與費用（Production、Eval、Cost）
@@ -532,7 +532,7 @@
 
 ### Frontier Model
 
-**Frontier Model** 指當時能力領先的模型。先到 [Stage 1 的官方來源表](../stages/01-llm-basics.md) 查型號、價格、Context 與可用性。停用前，用同一組題目測試替代模型。
+**Frontier Model** 指當時能力領先的模型。先到 [Stage 1 的官方來源表](../stages/01-llm-basics.md)查型號、價格、Context 與可用性。停用前，用同一組題目測試替代模型。
 
 ### Context Engineering
 
@@ -583,7 +583,7 @@
 
 **Sandbox** 是限制程式能看到和能做什麼的隔離環境。真正的邊界要看檔案、網路、程序、secret、CPU／記憶體與生命週期設定，不能只因為用了容器就宣稱安全。
 
-要比較 Search／Fetch、Browser Use、Computer Use 與 Sandbox，回到 [操作網頁那章](../stages/08-agent-interfaces.md)。
+要比較 Search／Fetch、Browser Use、Computer Use 與 Sandbox，回到[操作網頁那章](../stages/08-agent-interfaces.md)。
 
 ### microVM（micro Virtual Machine）
 

@@ -1,4 +1,4 @@
-# Practice with an AI tutor
+# Practice with AI
 
 > [繁體中文](./study-plan.md) | [简体中文](./study-plan.zh-Hans.md) | **English**
 

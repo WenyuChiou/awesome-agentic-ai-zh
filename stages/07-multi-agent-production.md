@@ -200,7 +200,7 @@ Eval 可以讓 Loop 重試、讓 Graph 換路，或要求 Harness 停止。把 H
 
 IBM 用 `Goal → Action → Observation → Adjustment` 說明較外層的 **Loop Engineering**。重點不是讓 Agent 永遠自己跑，而是每一輪都能回答：**目標還成立嗎？證據夠了嗎？要繼續、停止，還是交給人？**
 
-模型變強時，某個補丁可能可以刪掉。例如 Anthropic 在較新模型上移除了先前使用的 context reset。這只表示**這個補丁經同一組 Eval 證明不再需要**，權限、安全、log 和 recovery 還是要留。來源：[Anthropic — Harness design for long-running applications](https://www.anthropic.com/research/harness-design-long-running-apps)。如何逐項保留、簡化或移除，放在 [進階設計的 Model–Harness Fit](07.5-advanced-agentic-concepts.md)。
+模型變強時，某個補丁可能可以刪掉。例如 Anthropic 在較新模型上移除了先前使用的 context reset。這只表示**這個補丁經同一組 Eval 證明不再需要**，權限、安全、log 和 recovery 還是要留。來源：[Anthropic — Harness design for long-running applications](https://www.anthropic.com/research/harness-design-long-running-apps)。如何逐項保留、簡化或移除，放在[進階設計的 Model–Harness Fit](07.5-advanced-agentic-concepts.md)。
 
 <a id="-graph-engineering--把步驟loop-與核准排成完整路線"></a>
 ## 🗺 Workflow Graph：遇到岔路時知道往哪走
@@ -388,7 +388,7 @@ cd ../../..
 <summary>🛠 展開：練習順序、雲端版與觀察重點</summary>
 
 1. 先照上面四段指令做。測試用的是模擬資料，不用 API 金鑰。
-2. [Eval](../examples/stage-7/02-eval/README.md)、[Observability](../examples/stage-7/03-observability/README.md) 與 [Deploy](../examples/stage-7/05-deploy/README.md) 測試通過後，才照各自的說明選本機版（Ollama）或雲端版（Anthropic）；[Safe Execution](../examples/stage-7/06-safe-execution/README.md) 全程使用假動作，不需要模型。
+2. [核心練習 1](../examples/stage-7/02-eval/README.md)、[核心練習 2](../examples/stage-7/03-observability/README.md) 和[核心練習 4](../examples/stage-7/05-deploy/README.md) 測試通過後，才照各自的說明選本機版（Ollama）或雲端版（Anthropic）；[核心練習 3](../examples/stage-7/06-safe-execution/README.md) 全程使用假動作，不需要模型。
 3. 只改一件事：評分規則、trace 欄位、核准結果、checkpoint 損壞情境或 API 錯誤處理。
 4. 再跑測試，寫下「改了什麼、哪個結果變了、是否超過預算」。
 5. 核心練習 4 的 Docker 是加分項；先用 FastAPI 測試確認行為，再啟動服務。
@@ -495,7 +495,7 @@ cd ../../..
 <a id="-精選-projects範本--sdk--工具-collection"></a>
 ## 🎯 精選 Projects
 
-助手沒等核准就寄出摘要。照 [Google Agent Development Kit（ADK）範例](https://adk.dev/evaluate/) 比對紀錄，少了哪一步？
+助手沒等核准就寄出摘要。照 [Google Agent Development Kit（ADK）範例](https://adk.dev/evaluate/)比對紀錄，少了哪一步？
 
 按用途選，星等不是 GitHub stars。先做好單 Agent 基準，再比較 OpenAI Responses Multi-agent 和 Google Antigravity。這兩項的三星依文件教學價值評分，未實跑 API。
 

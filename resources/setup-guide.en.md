@@ -43,7 +43,7 @@ Find your task in the table and try the first action in that row.
 | Chat with a model first | **Web Chat**: conversation in a browser | Open [Claude](https://claude.ai), [ChatGPT](https://chatgpt.com), [Gemini](https://gemini.google.com), or [Mistral Vibe](https://chat.mistral.ai) |
 | Chat or handle files in a computer app | **Desktop App**: a chat interface installed on your computer | Install it from the product's official download page |
 | Get help while writing code | An **IDE Assistant** works inside your editor | See the [developer branch](../branches/for-developer.en.md) |
-| Let an assistant read or edit files and run commands in a specific folder | A **CLI Agent** runs in your terminal | See the [CLI Agents guide](cli-agents-guide.en.md) |
+| Let an assistant read or edit files and run commands in a specific folder | A **CLI Agent** runs in your terminal | See the [CLI agents guide](cli-agents-guide.en.md) |
 | Call a model from your own program | An **API** lets your program send a request to a model service | Follow Steps 1, 2 and 3 below |
 
 </div>

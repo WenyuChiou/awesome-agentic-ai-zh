@@ -1,4 +1,4 @@
-# Function Schema 設計 Cheatsheet
+# 工具規格速查表（Function Schema）
 
 > **繁體中文** | [简体中文](./schema-design-cheatsheet.zh-Hans.md) | [English](./schema-design-cheatsheet.en.md)
 

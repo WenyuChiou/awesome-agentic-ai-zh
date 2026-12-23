@@ -129,7 +129,7 @@ AI 的說法有沒有
 缺哪一種也請註明。
 ```
 
-在 [Science 專區](https://antigravity.google/use-cases/science/) 安裝 **Scientific Literature** 外掛。有篇名或 DOI 後，請 **Paper Finder** 找公開全文。
+在 [Science 專區](https://antigravity.google/use-cases/science/)安裝 **Scientific Literature** 外掛。有篇名或 DOI 後，請 **Paper Finder** 找公開全文。
 
 查引用時，附上可分享的原文與書目，再貼這段。
 

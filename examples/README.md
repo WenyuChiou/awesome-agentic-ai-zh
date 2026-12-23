@@ -52,7 +52,7 @@
 
 1. [安裝與環境設定](../resources/setup-guide.md)：先讓 Python、Git 和你選的模型能用。
 2. [Stage 1：認識語言模型](../stages/01-llm-basics.md)：選模型、看費用與理解 Context。
-3. [CLI Agents 指南](../resources/cli-agents-guide.md)：分清 Coding Agent、Router 與 Local Runtime。
+3. [CLI 助手指南](../resources/cli-agents-guide.md)：分清 Coding Agent、Router 與 Local Runtime。
 
 <a id="first-run"></a>
 ## 🛠 第一次執行：先跑不花模型費的測試

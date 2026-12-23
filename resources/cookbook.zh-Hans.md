@@ -6,7 +6,7 @@
 
 先挑一个你想做的示例，照着第一步试一次。需要更完整的做法时，再展开后面的步骤。
 
-如果名词还不熟，先回 [B4：接工具](../stages/05-claude-code-ecosystem.zh-Hans.md)。想比较 OpenRouter、Pi、OpenCode 与 Ollama，直接看[完整 CLI Agent 指南](cli-agents-guide.zh-Hans.md)。
+如果名词还不熟，先回 [B4：接工具](../stages/05-claude-code-ecosystem.zh-Hans.md)。想比较 OpenRouter、Pi、OpenCode 与 Ollama，直接看 [CLI 助手指南](cli-agents-guide.zh-Hans.md)。
 
 ## 📌 这份 Cookbook 帮你做什么
 
@@ -417,7 +417,7 @@ aider --model ollama_chat/gemma4:e4b
 
 - [Pi](https://github.com/earendil-works/pi) 是可扩展的 Agent harness 与 Coding Agent；它默认继承启动者权限，敏感项目要另外使用 sandbox 或 container。
 - [OpenRouter](https://openrouter.ai/docs/quickstart) 提供多模型统一 API 与 provider routing；它会产生云端费用，资料政策也取决于所选 provider。
-- [完整 CLI Agent 指南](cli-agents-guide.zh-Hans.md) 说明何时选 Claude Code、OpenCode、Pi、Aider、OpenRouter 或本地 runtime。
+- [CLI 助手指南](cli-agents-guide.zh-Hans.md)说明何时选 Claude Code、OpenCode、Pi、Aider、OpenRouter 或本地 runtime。
 
 常见问题：
 
@@ -501,4 +501,4 @@ aider --model ollama_chat/gemma4:e4b
 - [ ] 我知道使用的是官方功能还是 Community Integration。
 - [ ] 任何写入或大量改动都有 preview、diff 或人工批准。
 
-接着回 [B4](../stages/05-claude-code-ecosystem.zh-Hans.md) 选下一个能力；要找更多工具，进入 [MCP／Skills Catalog](mcp-skills-catalog.zh-Hans.md)。
+接着回 [B4](../stages/05-claude-code-ecosystem.zh-Hans.md) 选下一个能力；要找更多工具，进入 [MCP／Skills 目录](mcp-skills-catalog.zh-Hans.md)。

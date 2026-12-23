@@ -51,7 +51,7 @@ Passing offline tests does not mean a live model answers well.
 
 1. [Setup guide](../resources/setup-guide.en.md): make Python, Git, and the model you chose work first.
 2. [Stage 1: Language Models](../stages/01-llm-basics.en.md): choose a model and understand cost and Context.
-3. [CLI Agents guide](../resources/cli-agents-guide.en.md): separate a Coding Agent, Router, and Local Runtime.
+3. [CLI agents guide](../resources/cli-agents-guide.en.md): separate a Coding Agent, Router, and Local Runtime.
 
 <a id="first-run"></a>
 ## 🛠 First run: start with a test that uses no model API

@@ -6,7 +6,7 @@
 
 Pick an example you want to try and follow the first step. Expand the instructions when you need more detail.
 
-If these terms are new to you, first return to [B4: Connect a tool](../stages/05-claude-code-ecosystem.en.md). To compare OpenRouter, Pi, OpenCode, and Ollama, open the [Complete CLI Agent Guide](cli-agents-guide.en.md).
+If these terms are new to you, first return to [B4: Connect a tool](../stages/05-claude-code-ecosystem.en.md). To compare OpenRouter, Pi, OpenCode, and Ollama, open the [CLI agents guide](cli-agents-guide.en.md).
 
 ## 📌 What this Cookbook helps you do
 
@@ -417,7 +417,7 @@ Other options:
 
 - [Pi](https://github.com/earendil-works/pi) is an extensible Agent harness and Coding Agent. It inherits the user's permissions by default, so use a separate sandbox or container for sensitive projects.
 - [OpenRouter](https://openrouter.ai/docs/quickstart) provides one API for many cloud models and providers. It may cost money, and data handling depends on the provider you select.
-- The [Complete CLI Agent Guide](cli-agents-guide.en.md) explains when to choose Claude Code, OpenCode, Pi, Aider, OpenRouter, or a local runtime.
+- The [CLI agents guide](cli-agents-guide.en.md) explains when to choose Claude Code, OpenCode, Pi, Aider, OpenRouter, or a local runtime.
 
 FAQ:
 
@@ -501,4 +501,4 @@ The rating measures teaching usefulness in this project. It is not a GitHub star
 - [ ] I know whether I'm using the official feature or Community Integration.
 - [ ] Any write or bulk changes have preview, diff or manual approval.
 
-Then return to [B4](../stages/05-claude-code-ecosystem.en.md) to choose the next skill. To find more tools, open the [MCP/Skills Catalog](mcp-skills-catalog.en.md).
+Then return to [B4](../stages/05-claude-code-ecosystem.en.md) to choose the next skill. To find more tools, open the [MCP / Skills catalog](mcp-skills-catalog.en.md).

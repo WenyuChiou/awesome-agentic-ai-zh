@@ -125,7 +125,7 @@ If you see `PASS: 5/5`, all five cases describe the expected behavior and the re
 2. If you see `Expected exactly one tool call; received 0.`, the model didn’t ask the program to check the weather. After installing the tutor, type `/tool-calling-tutor` in Claude Code, paste the message, and ask, “What should I check first?”
 3. Make one change and run `python starter.py` again. Look for `C1 Exercise 1 Ollama check passed` to confirm it worked.
 
-To check what data a tool can accept, use the [schema design cheat sheet](../../../resources/schema-design-cheatsheet.en.md). Look up unfamiliar terms in the [glossary](../../../resources/glossary.en.md).
+To check what data a tool can accept, use the [schema design cheatsheet](../../../resources/schema-design-cheatsheet.en.md). Look up unfamiliar terms in the [glossary](../../../resources/glossary.en.md).
 
 ## What this skill does NOT handle
 
