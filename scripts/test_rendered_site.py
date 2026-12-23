@@ -839,6 +839,10 @@ def test_a_long_lesson_opens_with_its_first_section_and_one_line_for_the_others(
     assert re.search(r'<button type="button"[^>]*\shidden>', html)
     assert html.count("<p>內容</p>") == page.count("<p>內容</p>")
     assert "Open every section" in hooks.fold_sections(page, locale="en")
+    # A line above each title would double the line that the site draws there. One inside a section stays.
+    ruled = page.replace("\n<h2", "\n<hr />\n<h2")
+    assert hooks.fold_sections(ruled, locale="zh-TW") == html
+    assert "<hr />" in hooks.fold_sections(page.replace("<p>內容</p>", "<hr />\n<p>內容</p>", 1), locale="zh-TW")
     # Two sections or a page that takes a minute stay whole. Old link targets do not make it longer.
     anchored = _lesson("一", "二", "三", paragraphs=10).replace("<h2", '<p><a id="old" name="older"></a></p>\n<h2')
     for short in (_lesson("一", "二", paragraphs=30), _lesson("一", "二", "三", paragraphs=3), anchored):
@@ -893,6 +897,10 @@ def test_a_long_exercise_section_shows_its_first_step_and_the_other_titles():
         (3, "第 1 題", True), (3, "第 2 題", False), (3, "第 3 題", False), (2, "檢查", True),
     ]
     assert html.index("先選一題") < html.index("<h3>第 1 題")
+    # A reference with eleven long parts opens the same way, so nobody meets eight screens of text at once.
+    parts = "".join(f"<h3>5.{n}</h3>\n" + "<p>說明</p>\n" * 5 for n in range(11))
+    html = hooks.fold_sections(_lesson("甲", "乙", "丙", step=parts), locale="zh-TW")
+    assert [state for level, _, state in _titles(html) if level == 3] == ([True] + [False] * 10) * 3
     # Reference pages with many short entries keep them in view.
     entries = "".join(f"<h3>詞 {n}</h3>\n<p>說明</p>\n" for n in range(12))
     assert "aaz-fold--3" not in hooks.fold_sections(_lesson("甲", "乙", "丙", step=entries), locale="zh-TW")

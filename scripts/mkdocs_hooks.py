@@ -1206,6 +1206,8 @@ _BLOCK = re.compile(rf"<(?:p(?!>(?:\s*{_ANCHOR})+\s*</p>)|li|tr|pre)\b")
 _SOLE_BOX = re.compile(rf"\s*(?:<p>)?(?:\s*{_ANCHOR})*\s*(?:</p>)?\s*<details\b.*</details>\s*", re.S)
 # About two lines on a laptop. A Chinese character counts as two letters.
 _SHORT_TEXT = 200
+# "---" keeps two sections apart on GitHub. On the site each section has a line or a box of its own.
+_LINE_AT_THE_END = re.compile(r"(?:\s*<hr\b[^>]*>)+\s*\Z")
 
 
 class _TopHeadings(HTMLParser):
@@ -1255,8 +1257,9 @@ def _sections(fragment: str, tag: str) -> tuple[str, list[tuple[str, str]]]:
     sections = []
     for anchor, start, end in zip(anchors, starts, [*cuts[1:], len(fragment)]):
         title_end = fragment.index(closing, start) + len(closing)
-        sections.append((anchor + fragment[start:title_end], fragment[title_end:end]))
-    return fragment[:cuts[0]], sections
+        body = _LINE_AT_THE_END.sub("\n", fragment[title_end:end])
+        sections.append((anchor + fragment[start:title_end], body))
+    return _LINE_AT_THE_END.sub("\n", fragment[:cuts[0]]), sections
 
 
 # "Exercise 2:" and "3." only help next to the other steps, so a preview leaves them out.
@@ -1317,7 +1320,7 @@ def _fold_steps(body: str) -> str:
         return body  # The project page brings its own rows, so GitHub readers have them too.
     opening, steps = _sections(body, "h3")
     sizes = [len(_BLOCK.findall(step)) for _, step in steps]
-    if not 2 <= len(steps) <= 8 or sum(sizes) < 4 * len(steps) or sum(sizes) < 12:
+    if len(steps) < 2 or sum(sizes) < 4 * len(steps) or sum(sizes) < 12:
         return body
     return opening + "".join(
         _folded(title, step, level=3, opened=index == 0) for index, (title, step) in enumerate(steps)
