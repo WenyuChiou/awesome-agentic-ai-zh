@@ -718,6 +718,7 @@ def test_a_longer_table_label_only_breaks_between_words():
     ("想改專案，走路線 B、C", "路線 B"),
     ("Try Track A first", "Track A"),
     ("回到 C1 練習 2。", "練習 2"),
+    ("回到 C1 练习 2。", "练习 2"),
     ("Go back to Exercise 2.", "Exercise 2"),
     # A version, a longer number and the big chapter number above a title are left alone.
     ("v1.2–3 的說明", None),

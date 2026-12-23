@@ -29,13 +29,14 @@
 
 ```bash
 pip install -r requirements.txt
+python test.py
 ollama pull gemma4:e4b
 python starter.py
 ```
 
 **單次與整章預算**　每次和整章都是 $0。本機版可以看到連不上 Ollama 和內容太長時的反應。
 
-用 `uv` 裝 Python 的話，跳過 `pip` 那行，最後一行換成 `uv run --python 3.12 --with-requirements requirements.txt python starter.py`。
+用 `uv` 裝 Python 的話，跳過 `pip` 那行，把 `python` 都換成 `uv run --python 3.12 --with-requirements requirements.txt python`。
 
 <a id="path-banthropic想看真實-cloud-錯誤"></a>
 ### 雲端版（Anthropic，看真的出錯時的樣子）

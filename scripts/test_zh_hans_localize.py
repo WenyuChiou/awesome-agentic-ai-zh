@@ -206,6 +206,7 @@ def test_a_word_that_is_already_mainland_wording_stays() -> None:
     # A plain replacement turned 打印出来 into 打打印来.
     assert _localize("先把设置打印出来") == "先把设置打印出来"
     assert _localize("印出结果") == "打印结果"
+    assert _localize("把印出来的内容贴上") == "把打印出来的内容贴上"
 
 
 def test_corner_brackets_become_curly_quotes() -> None:

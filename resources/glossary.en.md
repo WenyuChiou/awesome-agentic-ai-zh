@@ -302,7 +302,7 @@ An **Embedding** turns the meaning of text or images into a list of numbers (a v
 
 ### Vector DB
 
-A **Vector DB** stores vectors with the source of each passage (metadata) and finds passages with a similar meaning. It only finds them; chunking, querying, Reranking, and answering are other steps.
+A **Vector DB** stores vectors with the source of each passage (metadata) and finds passages with a similar meaning. It only finds them; chunking, querying, Reranking, and answering are other RAG steps.
 
 ### Semantic Search
 

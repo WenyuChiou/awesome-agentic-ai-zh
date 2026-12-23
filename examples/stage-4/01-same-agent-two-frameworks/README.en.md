@@ -75,6 +75,10 @@ uv venv --python 3.11 --seed .venv
 ollama pull qwen2.5:3b
 ./.venv/bin/python starter.py
 ./.venv/bin/python starter_crewai.py
+
+# Only if you want to compare Claude
+export ANTHROPIC_API_KEY="sk-ant-..."
+./.venv/bin/python starter_anthropic.py
 ```
 
 Official sources: [LangGraph overview](https://docs.langchain.com/oss/python/langgraph/overview) | [CrewAI docs](https://docs.crewai.com/) | [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing)

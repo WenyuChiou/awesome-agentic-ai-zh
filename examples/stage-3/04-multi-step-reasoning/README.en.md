@@ -30,6 +30,7 @@ Open Ollama first. To start it yourself, **open a second terminal**, run `ollama
 
 ```powershell
 pip install -r requirements.txt
+python test.py
 ollama pull qwen2.5:3b
 python starter.py
 ```

@@ -34,6 +34,7 @@
 
 ```powershell
 pip install -r requirements.txt
+python test.py
 ollama pull qwen2.5:3b
 
 python starter_bad.py # 規格寫得不清楚，看 qwen 會不會選錯

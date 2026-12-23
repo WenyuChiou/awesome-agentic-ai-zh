@@ -102,6 +102,8 @@ $env:ANTHROPIC_API_KEY = [System.Net.NetworkCredential]::new("", (Read-Host "ANT
 python starter_anthropic.py
 ```
 
+macOS／Linux 把第一行换成 `read -s ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY`，粘贴密钥再按 Enter。屏幕不会显示你粘贴的字。
+
 云端调用可能使用额度或产生费用。运行前查看当天官方 pricing／usage 页面，设置自己能接受的上限；不要把 key 写进程序或 commit。
 
 </details>

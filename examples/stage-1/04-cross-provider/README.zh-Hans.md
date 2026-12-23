@@ -25,6 +25,7 @@
 
 ```bash
 pip install -r requirements.txt
+python test.py
 
 # 至少设一个。没设密钥的那一家会跳过
 export ANTHROPIC_API_KEY=sk-ant-...
@@ -35,7 +36,7 @@ python starter.py
 ```
 
 - **用 PowerShell** 密钥改成这样设：`$env:ANTHROPIC_API_KEY = "sk-ant-..."`。其他两家把名称换掉就好。
-- **用 `uv` 装 Python** 跳过 `pip` 那行，最后一行换成 `uv run --python 3.12 --with-requirements requirements.txt python starter.py`。
+- **用 `uv` 装 Python** 跳过 `pip` 那行，把 `python` 都换成 `uv run --python 3.12 --with-requirements requirements.txt python`。
 
 预期看到（样本）：
 

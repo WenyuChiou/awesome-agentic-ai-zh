@@ -412,12 +412,7 @@ State only the checked scope and date; do not repeat generic permanence disclaim
 
 ## Curated projects
 
-### Sub-category 1
-#### [Project](url) ⭐⭐⭐⭐
-[entry]
-
-### Sub-category 2
-...
+[Resource table; see “Grouped resource tables” in section 6]
 
 ## Required reading
 1. ...
@@ -427,7 +422,7 @@ State only the checked scope and date; do not repeat generic permanence disclaim
 - bullet 2
 ```
 
-Branch entries can be more concise than stage entries (full schema table optional), but link + stars + 1-2 sentence description is the minimum.
+Role-page resources are table rows too. Each row needs at least a link, a star rating, and a 1–2 sentence description.
 
 ---
 

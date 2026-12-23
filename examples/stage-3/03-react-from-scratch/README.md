@@ -44,6 +44,7 @@ C3 會用到的框架（LangGraph、CrewAI）把這個迴圈包起來了。**自
 
 ```powershell
 pip install -r requirements.txt
+python test.py
 ollama pull qwen2.5:3b
 python starter.py
 ```

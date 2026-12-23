@@ -28,6 +28,7 @@
 
 ```powershell
 pip install -r requirements.txt
+python test.py
 ollama pull qwen2.5:3b
 python starter.py
 ```

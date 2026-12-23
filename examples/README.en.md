@@ -101,6 +101,8 @@ $env:ANTHROPIC_API_KEY = [System.Net.NetworkCredential]::new("", (Read-Host "ANT
 python starter_anthropic.py
 ```
 
+On macOS or Linux, replace the first line with `read -s ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY`, paste the key, and press Enter. Nothing shows on screen.
+
 A cloud call may use quota or create charges. Before running it, check the current official pricing/usage page and set a limit you accept. Never put a key in source code or a commit.
 
 </details>

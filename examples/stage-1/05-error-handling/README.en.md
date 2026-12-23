@@ -28,13 +28,14 @@ Open Ollama first. To start it yourself, **open a second terminal**, run `ollama
 
 ```bash
 pip install -r requirements.txt
+python test.py
 ollama pull gemma4:e4b
 python starter.py
 ```
 
 **Budget** Local runs cost $0, each time and for the whole chapter. This version shows what happens when Ollama can’t be reached and when the input is too long.
 
-If you installed Python with `uv`, skip the `pip` line and use `uv run --python 3.12 --with-requirements requirements.txt python starter.py` as the last line.
+If you installed Python with `uv`, skip the `pip` line and replace each `python` with `uv run --python 3.12 --with-requirements requirements.txt python`.
 
 <a id="path-b-anthropic-real-cloud-errors"></a>
 ### Cloud version (Anthropic, real errors)

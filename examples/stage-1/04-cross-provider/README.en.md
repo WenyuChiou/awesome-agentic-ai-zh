@@ -25,6 +25,7 @@ The steps below use cloud models. If you don’t have a cloud key, start with th
 
 ```bash
 pip install -r requirements.txt
+python test.py
 
 # Set at least one. Any provider without a key is skipped
 export ANTHROPIC_API_KEY=sk-ant-...
@@ -35,7 +36,7 @@ python starter.py
 ```
 
 - **PowerShell** Set a key like this instead: `$env:ANTHROPIC_API_KEY = "sk-ant-..."`. Change the name for the other two.
-- **Python from `uv`** Skip the `pip` line and use `uv run --python 3.12 --with-requirements requirements.txt python starter.py` as the last line.
+- **Python from `uv`** Skip the `pip` line and replace each `python` with `uv run --python 3.12 --with-requirements requirements.txt python`.
 
 Expected output (sample):
 
