@@ -333,6 +333,8 @@ def test_mobile_table_enhancement_ships_with_the_site():
     assert (ROOT / asset).is_file()
     css = (ROOT / "docs/stylesheets/extra.css").read_text(encoding="utf8")
     assert "[data-reading-table]" in css and "[data-reading-label]" in css
+    # Without tablesort, the theme's sort arrow only looks clickable.
+    assert "th[role=columnheader]::after { content: none; }" in css
 
 
 def test_sections_that_open_on_demand_ship_with_their_script_and_print_in_full():
@@ -495,6 +497,21 @@ def test_no_title_hides_inside_a_box() -> None:
     assert len(pages) > 200
     hidden = {page.relative_to(ROOT).as_posix(): headings_inside_a_box(page.read_text(encoding="utf-8")) for page in pages}
     assert {page: titles for page, titles in hidden.items() if titles} == {}
+
+
+def test_a_practice_section_holds_only_exercises() -> None:
+    """The site names the ### titles under a closed section, so a note there would look like one more exercise."""
+    exercise = re.compile(r"(?:(?:核心)?(?:練習|练习) |(?:Core )?[Ee]xercise )\d+|A\d · ")
+    found = 0
+    for page in all_pages():
+        text = page.read_text(encoding="utf-8")
+        prose = "\n".join(line for line, code in zip(text.split("\n"), code_line_flags(text)) if not code)
+        for section in re.split(r"^## ", prose, flags=re.M)[1:]:
+            titles = re.findall(r"^### (.+)", section, re.M)
+            exercises = [title for title in titles if exercise.match(title)]
+            assert exercises in ([], titles), page.relative_to(ROOT).as_posix()
+            found += bool(exercises)
+    assert found > 30
 
 
 # These pages give fewer stars on purpose, and the same row says why.

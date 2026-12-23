@@ -397,10 +397,11 @@ Save “Open with ‘Please’ and close with ‘Thanks!’” as a **style guid
 <a id="-choose-one-of-four-doors-for-the-job"></a>
 <a id="-which-tool-should-i-use-to-draft-a-message-check-a-calendar-or-edit-a-file"></a>
 <a id="tier-2--cli-agents-advanced-users-willing-to-learn-the-command-line"></a>
-<a id="product-settings"></a>
-### Where are the settings in your assistant?
+## 🗺 Where are the settings in your assistant?
 
 Button names change. Check the official help.
+
+<a id="product-settings"></a>
 
 <details markdown="1">
 <summary>Official help pages for six assistants</summary>

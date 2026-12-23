@@ -207,7 +207,7 @@ git commit -m "Rebuy expired food"
 
 </details>
 
-### 卡住了？先看是哪一种
+## 🙋 卡住了？先看是哪一种
 
 - **`Ran 0 tests`**　你可能不在 `shopping-list` 里。
 - **找不到 `python`**　改用 `python3`，Windows 也可以试 `py`。都不行就检查安装。

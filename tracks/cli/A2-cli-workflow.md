@@ -246,7 +246,7 @@ git commit -m "Add share-check skill"
 </details>
 
 <a id="動手練習-cli-7把大任務切成看得見的小步驟"></a><a id="選做讓提醒更像自己寫的"></a><a id="cli-7"></a>
-### 還想學什麼？
+## 🧭 還想學什麼？
 
 - **想先看計畫**　[B5 的練習 3](A3-cli-production.md#plan-first) 會先列計畫，你同意了才動手。
 - **想讓助手用我的語氣寫訊息**　看[路線 A 的選做題](../../branches/for-everyday-users.md#learn-from-source)，用聊天 App 就能做。<a id="style-practice"></a>

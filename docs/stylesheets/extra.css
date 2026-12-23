@@ -1889,13 +1889,17 @@ body :is(.md-header, .md-tabs) {
 /* A short comparison still fits side by side. Longer tables read one record
    at a time on phones, including when a category spans multiple records. */
 .md-typeset [data-reading-label] { display: none; }
+/* The role names each column for a screen reader. Nothing here sorts, so take away the theme's
+   sort arrow: it looked clickable and pushed short headings onto a second line. */
+.md-typeset table th[role=columnheader] { cursor: auto; }
+.md-typeset table th[role=columnheader]::after { content: none; }
 /* A column is never narrower than its longest word, so Desktop is not cut into Deskt-op. */
 .md-typeset table[data-reading-table]:not([class]) :is(th, td, td a, th a) { overflow-wrap: break-word; }
 .md-typeset table[data-reading-table]:not([class]) :is(th, td) { min-inline-size: 0; }
 .md-typeset table[data-reading-table]:not([class]) th[scope="rowgroup"] { min-inline-size: 7em; }
 /* Trim the gaps on a tablet, so a five-column table does not scroll sideways for a few pixels. */
 @media screen and (min-width: 701px) and (max-width: 900px) {
-  .md-typeset table[data-reading-table]:not([class]) :is(th, td) { padding-inline: .7em; }
+  .md-typeset table[data-reading-table]:not([class]) :is(th, td) { padding-inline: .6em; }
 }
 @media screen and (max-width: 700px) {
   .md-typeset table[data-reading-table]:not([class]) :is(th, td, td a, th a) { overflow-wrap: anywhere; }
@@ -2120,7 +2124,7 @@ body :is(.md-header, .md-tabs) {
 .md-typeset .reader-core-terms th[scope="rowgroup"] { text-align: center; vertical-align: middle; }
 .md-typeset .reader-core-terms table:not([class]) td { overflow-wrap: break-word; vertical-align: top; }
 .md-typeset .reader-core-terms :is(th, td > :is(b, strong):first-of-type) { word-break: keep-all; }
-@media (max-width: 600px) {
+@media (max-width: 700px) {
   .md-typeset .reader-core-terms table:not([class]),
   .md-typeset .reader-core-terms tbody,
   .md-typeset .reader-core-terms tr,

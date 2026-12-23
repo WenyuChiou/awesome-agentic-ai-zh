@@ -263,7 +263,7 @@ From then on, change only `AGENTS.md`, and both are up to date.
 
 <a id="cli-7"></a>
 <a id="hands-on-exercise-cli-7-break-a-large-task-into-visible-small-steps"></a>
-### What else would you like to learn?
+## 🧭 What else would you like to learn?
 
 - **You want to see a plan first.** [Exercise 3 in B5](A3-cli-production.en.md#plan-first) starts only after you agree to the plan.
 - **You want the assistant to write messages in your own voice.** See the [optional exercise in Track A](../../branches/for-everyday-users.en.md#learn-from-source). A chat app is enough.<a id="style-practice"></a><a id="optional-make-a-reminder-sound-like-you"></a>

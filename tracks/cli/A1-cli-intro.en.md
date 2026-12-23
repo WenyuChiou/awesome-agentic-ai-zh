@@ -215,7 +215,7 @@ An undo button can’t take back commands that already ran.
 <a id="cli-4"></a>
 <a id="hands-on-cli-4-observe-authentication-failure-with-fake-credentials"></a>
 <a id="cli-4-im-signed-in-why-cant-i-edit-the-file"></a>
-### Stuck? See which kind of problem it is
+## 🙋 Stuck? See which kind of problem it is
 
 - **It says you’re not signed in.** Check your account, not the permissions.
 - **It says writing isn’t allowed.** It may still be read-only. Switch as in Exercise 2. Don’t open up everything.

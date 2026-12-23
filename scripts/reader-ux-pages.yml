@@ -1574,13 +1574,13 @@ pages:
         en: {heading: "Exercise 3: Run the loop and stop after three tries", anchor: exercise-3-run-the-loop-and-stop-after-three-tries}
         zh-Hans: {heading: "练习 3：跑 Loop，试三次就停", anchor: 练习-3跑-loop试三次就停}
       side-by-side:
-        zh-TW: {heading: "三件事放在一起看", anchor: 三件事放在一起看}
-        en: {heading: "All three side by side", anchor: all-three-side-by-side}
-        zh-Hans: {heading: "三件事放在一起看", anchor: 三件事放在一起看}
+        zh-TW: {heading: "🧭 路線 B、C 差在哪？", anchor: -路線-bc-差在哪}
+        en: {heading: "🧭 How do Tracks B and C differ?", anchor: -how-do-tracks-b-and-c-differ}
+        zh-Hans: {heading: "🧭 路线 B、C 差在哪？", anchor: -路线-bc-差在哪}
       optional:
-        zh-TW: {heading: "選修：還要再加東西嗎？", anchor: 選修還要再加東西嗎}
-        en: {heading: "Optional: Should you add anything else?", anchor: optional-should-you-add-anything-else}
-        zh-Hans: {heading: "选修：还要再加东西吗？", anchor: 选修还要再加东西吗}
+        zh-TW: {heading: "⚖ 選修：還要再加一道檢查嗎？", anchor: -選修還要再加一道檢查嗎}
+        en: {heading: "⚖ Optional: Should you add another check?", anchor: -optional-should-you-add-another-check}
+        zh-Hans: {heading: "⚖ 选修：还要再加一道检查吗？", anchor: -选修还要再加一道检查吗}
       projects:
         zh-TW: {heading: "🎯 精選 Projects", anchor: -精選-projects}
         en: {heading: "🎯 Curated projects", anchor: -curated-projects}
@@ -2815,9 +2815,9 @@ pages:
         en: {heading: "Exercise 6: Try another food, then undo it", anchor: exercise-6-try-another-food-then-undo-it}
         zh-Hans: {heading: "练习 6：换一种食材，再还原", anchor: 练习-6换一种食材再还原}
       stuck:
-        zh-TW: {heading: "卡住了？先看是哪一種", anchor: 卡住了先看是哪一種}
-        en: {heading: "Stuck? See which kind of problem it is", anchor: stuck-see-which-kind-of-problem-it-is}
-        zh-Hans: {heading: "卡住了？先看是哪一种", anchor: 卡住了先看是哪一种}
+        zh-TW: {heading: "🙋 卡住了？先看是哪一種", anchor: -卡住了先看是哪一種}
+        en: {heading: "🙋 Stuck? See which kind of problem it is", anchor: -stuck-see-which-kind-of-problem-it-is}
+        zh-Hans: {heading: "🙋 卡住了？先看是哪一种", anchor: -卡住了先看是哪一种}
       projects:
         zh-TW: {heading: "🎯 精選 Projects", anchor: -精選-projects}
         en: {heading: "🎯 Curated projects", anchor: -curated-projects}
@@ -3716,9 +3716,9 @@ pages:
         en: {heading: "A4 · How do you plan one dinner from start to finish?", anchor: a4--how-do-you-plan-one-dinner-from-start-to-finish}
         zh-Hans: {heading: "A4 · 约一次聚餐，怎么从头接到尾？", anchor: a4--约一次聚餐怎么从头接到尾}
       settings:
-        zh-TW: {heading: "你的助手，設定在哪裡？", anchor: 你的助手設定在哪裡}
-        en: {heading: "Where are the settings in your assistant?", anchor: where-are-the-settings-in-your-assistant}
-        zh-Hans: {heading: "你的助手，设置在哪里？", anchor: 你的助手设置在哪里}
+        zh-TW: {heading: "🗺 你的助手，設定在哪裡？", anchor: -你的助手設定在哪裡}
+        en: {heading: "🗺 Where are the settings in your assistant?", anchor: -where-are-the-settings-in-your-assistant}
+        zh-Hans: {heading: "🗺 你的助手，设置在哪里？", anchor: -你的助手设置在哪里}
       required-reading:
         zh-TW: {heading: "📖 必修閱讀", anchor: -必修閱讀}
         en: {heading: "📖 Required reading", anchor: -required-reading}

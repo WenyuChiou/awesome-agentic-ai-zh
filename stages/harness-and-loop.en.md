@@ -385,7 +385,7 @@ To connect a real model, replace `answers[attempt]` with the [model call from C1
 
 </details>
 
-### All three side by side
+## 🧭 How do Tracks B and C differ?
 
 <div align="center" markdown="1">
 
@@ -400,7 +400,7 @@ To connect a real model, replace `answers[attempt]` with the [model call from C1
 A loop suits work that repeats and can be checked. With “make this article better,” it is hard to say when it is done. Try one revision at a time and read it yourself.
 
 <a id="advanced-choice"></a>
-### Optional: Should you add anything else?
+## ⚖ Optional: Should you add another check?
 
 Every extra check costs time and usage. Try the same task three times before you add it and three times after. Compare the mistakes and the time. If nothing improved, take it out.
 

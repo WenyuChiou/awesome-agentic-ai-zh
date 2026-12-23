@@ -197,7 +197,7 @@ uv run --python 3.12 --with openai python practice_1.py
 - Already have your own Python environment? Run `python -m pip install openai` once. After that, `python practice_1.py` is enough.
 - Using the cloud version? Change `openai` to `anthropic` and the file name to `practice_1_anthropic.py`.
 - Exercises 2, 3 and 6 run the same way. Just change the file name.
-- If you see an error, open [“Stuck? See which kind of problem it is”](#stuck-see-which-kind-of-problem-it-is), just below Exercise 3.
+- If you see an error, open [“Stuck? See which kind of problem it is”](#-stuck-see-which-kind-of-problem-it-is), just below Exercise 3.
 
 **Check the usage.** Local input and output counts are in `prompt_tokens` and `completion_tokens`. Cloud counts are in `input_tokens` and `output_tokens`.
 
@@ -476,7 +476,7 @@ print(f"\n✅ Exercise 3 passed (Anthropic) — this call is costed; cross-model
 
 </details>
 
-### Stuck? See which kind of problem it is
+## 🙋 Stuck? See which kind of problem it is
 
 - **It cannot connect (`Connection error`, `Connection refused`).** Make sure Ollama is running, then check that `base_url` uses port `11434`. If it is not running, execute `ollama serve`.
 - **It cannot find the model.** Run `ollama list` to see what is installed. If this chapter’s default model is missing, run `ollama pull gemma4:e4b`.
@@ -575,7 +575,7 @@ For code, try the official examples. For training, pick a Chinese tutorial or En
 
 ## 🧪 Optional exercises 4–6
 
-Want a little more practice? Pick any of the next three. If you see an error, the same list helps: [“Stuck? See which kind of problem it is”](#stuck-see-which-kind-of-problem-it-is).
+Want a little more practice? Pick any of the next three. If you see an error, the same list helps: [“Stuck? See which kind of problem it is”](#-stuck-see-which-kind-of-problem-it-is).
 
 Exercises 4 and 5 use files from this project. Need them? On [GitHub](https://github.com/WenyuChiou/awesome-agentic-ai-zh), choose **Code → Download ZIP** and unzip the file.
 

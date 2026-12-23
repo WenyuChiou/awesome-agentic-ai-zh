@@ -597,8 +597,8 @@ def test_brand_assets_in_body_follow_nested_site_urls(path, url, asset, relative
     ("git restore --staged a-b.txt",
      'git restore <span class="aaz-code-word">--staged</span> <span class="aaz-code-word">a-b.txt</span>'),
     ("&#39;--&#39;", '<span class="aaz-code-word">&#39;--&#39;</span>'),
-    # Plain words have nowhere to break. Long paths must still fit on a phone.
-    ("recipes", "recipes"),
+    # A word on its own stays whole in a narrow column. Long paths must still fit on a phone.
+    ("docx", '<span class="aaz-code-word">docx</span>'),
     ("NOASSERTION（上游未提供", "NOASSERTION（上游未提供"),
     ("@modelcontextprotocol/server-filesystem@2.5.0", "@modelcontextprotocol/server-filesystem@2.5.0"),
 ])
@@ -616,7 +616,7 @@ def test_short_inline_code_never_breaks_inside_a_word(code, expected):
     ("先看 ⭐⭐⭐⭐ 的", '先看 <span class="aaz-whole">⭐⭐⭐⭐</span> 的'),
     # Prices wrap after a slash, and a separator dot stays with the words before it.
     ("US$0.105/$0.0125/$0.30", "US$0.105/<wbr>$0.0125/<wbr>$0.30"),
-    ("上一站 · 路線 B", "上一站\u00a0· 路線 B"),
+    ("上一站 · 路線 B", '上一站\u00a0· <span class="aaz-name">路線 B</span>'),
     ("Planner/Generator and CI/CD", "Planner/<wbr>Generator and CI/CD"),
     # A station code, a version and an English unit keep their ordinary space.
     ("A1 交代事情", "A1 交代事情"),
@@ -643,11 +643,16 @@ def test_a_number_stays_on_the_line_of_its_unit(text, expected):
     ('<th scope="row">本機模型</th>', True),
     ("<tr><td>研究人員</td>", True),
     ("<tr><td>Environment</td>", True),
+    ("<tr><td>Prompt 範本</td>", True),
     # Later cells, cells with markup and longer labels without a listed word wrap as usual.
     ('<th scope="col">在這一頁會怎麼用</th>', False),
     ('<th scope="row">查資料和記偏好</th>', False),
     ("<tr><td><strong>研究</strong></td>", False),
     ("<td>推薦度</td>", False),
+    # The cells after a label: a few words, or one short link.
+    ("<tr><td><strong>目標</strong></td>\n<td>想完成什麼？</td>", True),
+    ('<th scope="row"><b>Claude</b></th><td><a href="x">Stage 3 記憶</a></td>', True),
+    ("<tr><td><strong>目標</strong></td>\n<td>規劃東京五天四夜的行程。</td>", False),
 ])
 def test_a_short_table_label_stays_on_one_line(cell, kept):
     result = hooks.keep_short_labels_whole(cell)
@@ -709,12 +714,14 @@ def test_a_longer_table_label_only_breaks_between_words():
     ("打開 5.1–5.8 的入口", "5.1–5.8"),
     ("約 19:00–20:00 吃飯", "19:00–20:00"),
     ("回到 Stage 3，再做一次", "Stage 3"),
+    ("想改專案，走路線 B、C", "路線 B"),
+    ("Try Track A first", "Track A"),
     # A version, a longer number and the big chapter number above a title are left alone.
     ("v1.2–3 的說明", None),
     ("Stage 30", None),
     ('<span class="aaz-chapter-number">Stage 2</span>', None),
 ])
-def test_a_range_of_chapters_or_hours_stays_on_one_line(text, kept):
+def test_a_station_a_track_or_a_range_of_hours_stays_on_one_line(text, kept):
     html = hooks.keep_numbers_with_units(f"<p>{text}</p>").replace("\u00a0", " ")
     assert re.findall(r'<span class="aaz-name">(.*?)</span>', html) == ([kept] if kept else [])
     assert re.sub("<[^>]+>", "", html) == re.sub("<[^>]+>", "", text)

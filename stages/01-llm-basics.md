@@ -196,7 +196,7 @@ uv run --python 3.12 --with openai python practice_1.py
 - 已經有自己的 Python 環境？先執行一次 `python -m pip install openai`，之後執行 `python practice_1.py` 就好。
 - 選雲端版的話，把 `openai` 換成 `anthropic`，檔名換成 `practice_1_anthropic.py`。
 - 練習 2、3、6 的執行方式一樣，換掉檔名就好。
-- 出現錯誤的話，看練習 3 後面的[「卡住了？先看是哪一種」](#卡住了先看是哪一種)。
+- 出現錯誤的話，看練習 3 後面的[「卡住了？先看是哪一種」](#-卡住了先看是哪一種)。
 
 **看用量。** 本機的輸入和輸出詞元數寫在 `prompt_tokens`、`completion_tokens`。雲端寫在 `input_tokens`、`output_tokens`。
 
@@ -475,7 +475,7 @@ print(f"\n✅ 練習 3 通過（Anthropic）— 已計算本次成本；跨模�
 
 </details>
 
-### 卡住了？先看是哪一種
+## 🙋 卡住了？先看是哪一種
 
 - **連不上（`Connection error`、`Connection refused`）**　先確認 Ollama 已啟動，再看 `base_url` 的連接埠是不是 `11434`。還沒啟動可以執行 `ollama serve`。
 - **找不到模型**　執行 `ollama list`，看看電腦裡有哪些型號。少了這章的預設模型，就執行 `ollama pull gemma4:e4b`。
@@ -569,7 +569,7 @@ print(f"\n✅ 練習 3 通過（Anthropic）— 已計算本次成本；跨模�
 
 ## 🧪 選做練習 4–6
 
-還想多練一點嗎？下面三題選你用得到的就好。出現錯誤的話，一樣看[「卡住了？先看是哪一種」](#卡住了先看是哪一種)。
+還想多練一點嗎？下面三題選你用得到的就好。出現錯誤的話，一樣看[「卡住了？先看是哪一種」](#-卡住了先看是哪一種)。
 
 練習 4、5 會用到專案裡的檔案。還沒有的話，到 [GitHub](https://github.com/WenyuChiou/awesome-agentic-ai-zh) 選 **Code → Download ZIP** 並解壓縮。
 

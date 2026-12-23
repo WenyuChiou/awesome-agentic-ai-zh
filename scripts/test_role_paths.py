@@ -1663,8 +1663,8 @@ def test_freshness_urls_and_legacy_landings_are_mirrored(role: str) -> None:
                 "<strong>知识管理", "<strong>MCP", "## 🧪", "## 📚", "## 📖",
             ),
             "everyday-user": (
-                "## 📌", "### ", "## ⭐", "### ",
-                "## 📖", "<summary>🧰", "### ", "## ✅",
+                "## 📌", "## 🗺", "## ⭐", "## 🗺",
+                "## 📖", "<summary>🧰", "## 🗺", "## ✅",
             ),
         }[role]
         anchor_positions = []

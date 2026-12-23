@@ -210,7 +210,7 @@ When you’re done, run `git restore shopping.py test_shopping.py`. The next sta
 
 </details>
 
-### Stuck? See which kind of problem it is
+## 🙋 Stuck? See which kind of problem it is
 
 - **It says `Ran 0 tests`.** You may not be in the `shopping-list` folder.
 - **`python` isn’t found.** Use `python3`, or try `py` on Windows. If neither works, check the installation.

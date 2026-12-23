@@ -803,8 +803,9 @@ def name_kit_downloads(html: str, *, locale: str) -> str:
 
 
 _INLINE_CODE = re.compile(r"(<pre\b.*?</pre>)|<code>([^<]+)</code>", re.S)
-# One flag, file name or short path. Longer ones, and words with Chinese in them, may still wrap on a phone.
-_CODE_WORD = re.compile(r"(?<!\S)(?=\S*[^\w\s])[^\s\u2e80-\uffef]{2,20}(?!\S)")
+# One flag, file name or short path, or a short word on its own, which a narrow column would cut into doc-x.
+# Longer ones, and words with Chinese in them, may still wrap on a phone.
+_CODE_WORD = re.compile(r"(?<!\S)(?=\S*[^\w\s])[^\s\u2e80-\uffef]{2,20}(?!\S)|\A[A-Za-z0-9_]{2,16}\Z")
 
 
 def keep_code_words_whole(html: str) -> str:
@@ -831,6 +832,7 @@ _DATE = re.compile(r"(?<![\w-])\d{4}-\d{2}-\d{2}(?: UTC)?(?![\w-])")
 _RANGE = re.compile(
     r"(?<![\w.:–])(?:(?:Stages? )?[A-C]?\d+(?:[.:]\d+)?–[A-C]?\d+(?:[.:]\d+)?|Stage \d(?:\.\d)?)(?![\w–]|[.:]\d)"
 )
+_TRACK = re.compile(r"(?:\bTracks?|路[線线]) [ABC](?![\w–])")
 _NUMBER_AND_UNIT = re.compile(r"(?:(第) )?(?<![A-Za-z0-9_.])(\d[\d,.–-]*) (?=[\u4e00-\u9fff])")
 _STARS = re.compile("⭐{2,}")
 
@@ -846,6 +848,7 @@ def keep_numbers_with_units(html: str) -> str:
         )
         text = _DATE.sub(r'<span class="aaz-date">\g<0></span>', text)
         text = _RANGE.sub(r'<span class="aaz-name">\g<0></span>', text)
+        text = _TRACK.sub(r'<span class="aaz-name">\g<0></span>', text)
         # A row of prices continues after a slash, not inside $0.50. No line starts with a dot.
         text = re.sub(r"(?<=\d)/(?=(?:US)?\$)", "/<wbr>", text).replace(" · ", "\u00a0· ")
         # Long words joined by a slash may continue on the next line. CI/CD stays whole.
@@ -856,6 +859,8 @@ def keep_numbers_with_units(html: str) -> str:
 
 
 _TABLE_LABEL = re.compile(r"(<th\b[^>]*>|<tr>\s*<td\b[^>]*>)([^<\n]+)(?=</t[hd]>)")
+# A later cell with only a few words, or one short link.
+_SHORT_CELL = re.compile(r"(</t[hd]>\s*<td\b[^>]*>(?:<a\b[^>]*>)?)([^<\n]{2,20})(?=(?:</a>)?</td>)")
 # Browsers may break Chinese after any character. These words from our longer labels stay whole.
 _LABEL_WORD = re.compile(
     "文獻庫|文献库|供應商|供应商|提示詞|提示词|第一個|第一个|真正的|自己的"
@@ -870,23 +875,32 @@ _LABEL_WORD = re.compile(
 def keep_short_labels_whole(html: str) -> str:
     """Keep a short table label such as 推薦度 on one line instead of 推薦 / 度.
 
-    Six Chinese characters for a column heading, five for a row label. Longer
-    ones still wrap, so a narrow column never pushes the table past the page,
-    but between words: 官方模型 / 生態, not 官方模 / 型生態.
+    Six Chinese characters for a column heading, five for a row label (Prompt 範本
+    also fits), seven for the cells after it. Longer ones still wrap, so a narrow
+    column never pushes the table past the page, but a label breaks between words:
+    官方模型 / 生態, not 官方模 / 型生態.
     """
+
+    def measure(text: str) -> int:
+        return sum(2 if ord(char) > 0x2E7F else 1 for char in text)
 
     def replace(match: re.Match[str]) -> str:
         label = html_lib.unescape(match[2]).strip()
-        width = sum(2 if ord(char) > 0x2E7F else 1 for char in label)
+        width = measure(label)
         row_label = 'scope="row' in match[1] or "<td" in match[1]
         one_word = row_label and re.fullmatch(r"[A-Za-z-]{2,14}", label)
-        if not label or (width > (10 if row_label else 12) and not one_word):
+        if not label or (width > (11 if row_label else 12) and not one_word):
             words = _LABEL_WORD.sub(r'<span class="aaz-whole">\g<0></span>', match[2])
             # "Framework/Workflow" may continue on the next line after its slash.
             return match[1] + re.sub(r"(?<=[A-Za-z])/(?=[A-Za-z])", "/<wbr>", words)
         return f'{match[1]}<span class="aaz-whole">{match[2]}</span>'
 
-    return _TABLE_LABEL.sub(replace, html)
+    def keep(match: re.Match[str]) -> str:
+        if measure(html_lib.unescape(match[2]).strip()) > 14:
+            return match[0]
+        return f'{match[1]}<span class="aaz-whole">{match[2]}</span>'
+
+    return _SHORT_CELL.sub(keep, _TABLE_LABEL.sub(replace, html))
 
 
 _HEADING_NAME = re.compile(r"(Claude|AI|Coding|Agentic|Prompt) (Code|Agent|Workflow|Engineering)", re.I)
