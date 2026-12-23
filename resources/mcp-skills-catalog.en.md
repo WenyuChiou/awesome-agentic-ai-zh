@@ -188,9 +188,9 @@ Before an Agent searches your notes or knowledge base, check which pages it can 
 **Audience**: people using Anki for languages / medicine / law — let the LLM auto-generate cards from study material.
 **Notes**: requires Anki Desktop + the [AnkiConnect](https://ankiweb.net/shared/info/2055492159) addon.
 
----
-
 </details>
+
+---
 
 ## 2. Office documents (Word / Excel / PowerPoint / PDF)
 
@@ -291,9 +291,9 @@ Before an Agent creates or edits documents, back up the originals and check the 
 **Audience**: cross-format batch parsing engineers who care about throughput.
 **Notes**: covers obscure formats like HWP, ODT, etc., not just PDF / Office.
 
----
-
 </details>
+
+---
 
 ## 3. Google Workspace
 
@@ -347,9 +347,9 @@ Google Workspace reaches mail, Drive, and Calendar; start with a test account or
 **Audience**: people using only Google Sheets who don't want the full Workspace MCP.
 **Notes**: narrower scope than `google_workspace_mcp`, but simpler setup.
 
----
-
 </details>
+
+---
 
 ## 4. Microsoft 365
 
@@ -403,9 +403,9 @@ Microsoft 365 integrations inherit your organization's permissions; for a work a
 **Audience**: M365 system admins managing tenants / users / policies.
 **Notes**: more useful for IT admins than end users.
 
----
-
 </details>
+
+---
 
 ## 5. Dev collaboration (GitHub / Atlassian / Slack…)
 
@@ -549,9 +549,9 @@ Collaboration tools may create issues, update PRs, or send messages; keep human 
 **Audience**: people running coding agents on large or unfamiliar repos who want fast orientation and lower token use.
 **Notes**: re-index after big edits, since the graph can go stale; treat its answers as a fast first pass and verify load-bearing claims (who-calls-X / is-this-dead) against the actual code.
 
----
-
 </details>
+
+---
 
 ## 6. Databases
 
@@ -680,9 +680,9 @@ Give database tools a read-only account first, limit the schema, and grant query
 **Audience**: teams on AWS who want agents to query / operate their cloud.
 **Notes**: officially maintained by AWS; uses your existing AWS login (CLI profiles / IAM roles), no separate token to manage.
 
----
-
 </details>
+
+---
 
 ## 7. Browser automation / web scraping
 
@@ -753,9 +753,9 @@ Browser tools act on real websites; set extra limits for logins, payments, publi
 **Audience**: people whose local browser automation is too heavy / who need parallel cloud sessions.
 **Notes**: commercial service (free tier exists); complementary to Playwright MCP (local vs cloud).
 
----
-
 </details>
+
+---
 
 ## 8. Design (Figma / Excalidraw)
 
@@ -839,9 +839,9 @@ Design tools may change real assets; copy a test file first, then let the Agent 
 **Audience**: developers using AI to generate UI / mockups / visual designs but getting generic results; front-end + AI workflows.
 **Notes**: not an MCP server or Skill bundle — it's a **design language** reference. Feed AI the higher-quality design vocabulary and it produces better output.
 
----
-
 </details>
+
+---
 
 ## 9. Monitoring / observability
 
@@ -897,9 +897,9 @@ The license restricts Competing Use; it is not a blanket current Apache-2.0 lice
 **Audience**: Datadog users while there's no official Datadog MCP yet.
 **Notes**: likely to be replaced once Datadog ships an official MCP.
 
----
-
 </details>
+
+---
 
 ## 10. Media / streaming (YouTube / Spotify)
 
@@ -953,9 +953,9 @@ Media tools are often limited by account, region, copyright, and API quotas; che
 **Audience**: YouTube creators automating channel management.
 **Notes**: requires YouTube Data API key + OAuth.
 
----
-
 </details>
+
+---
 
 ## 11. Chinese-language ecosystem
 
@@ -1131,9 +1131,9 @@ Chinese-community projects meet local platform and language needs; check recent 
 **Audience**: Chinese developers evaluating domestic open agentic models, or who need weights under a permissive license (Apache-2.0).
 **Notes**: zai-org is Zhipu's open-source org; use the official repo and its Hugging Face organization page as the current entry points for the series and its weights.
 
----
-
 </details>
+
+---
 <a id="12-other-common-cloudflare--stripe"></a>
 
 ## 12. Other common tools (Cloudflare / Stripe…)
@@ -1300,6 +1300,9 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 <small>Contributor tested v0.0.165 · 2026-11-25 UTC. License and documentation checked · 2026-12-07 UTC.</small>
 
 </details>
+
+---
+
 <a id="13-research-workflow-skills-academic--paper--literature"></a>
 
 ## 13. Research workflow Skills (academic / paper / lit)
@@ -1371,9 +1374,9 @@ Research Skills can organize literature and writing workflows; the researcher re
 **Audience**: researchers using Zotero, Obsidian, and Gemini Notebook (formerly NotebookLM) together.
 **Notes**: complementary to single-tool MCPs (mcp-obsidian, notion-mcp, etc.) — this is a hub that integrates multiple tools.
 
----
-
 </details>
+
+---
 <a id="14-multi-llm-delegation-skills"></a>
 
 ## 14. Skills that hand work to other models
@@ -1442,9 +1445,9 @@ Do not turn model names into permanent job titles. First check the current model
 **Audience**: people coordinating multiple delegates who want to see one way of packaging multi-agent coordination into a marketplace.
 **Notes**: **experimental** — don't treat this as a framework ready for production use. It's the maintainer's own setup made public as a reference. For multi-agent frameworks built for production, see LangGraph / Microsoft Agent Framework / CrewAI in C4.
 
----
-
 </details>
+
+---
 
 ## 15. Finance / trading agents
 
@@ -1485,9 +1488,9 @@ Finance tools may touch real assets and high-risk decisions; this catalog only o
 **Audience**: C4 multi-agent learners wanting a complete application example; people interested in the agent × finance crossover.
 **Notes**: MIT-licensed; same caveat as above. **Simulation only — not investment advice.**
 
----
-
 </details>
+
+---
 
 ## 16. Web search / retrieval
 
@@ -1526,8 +1529,6 @@ Search tools send your queries to outside services; think about sensitive terms,
 **Audience**: beginners who want an Agent to search the web and then verify the source content separately.
 **Notes**: requires a Tavily API key. Plans and quotas can change; check the current official documentation.
 
----
-
 ### [last30days](https://github.com/mvanhorn/last30days-skill) ⭐⭐⭐
 
 <div align="center" markdown="1">
@@ -1544,6 +1545,8 @@ Search tools send your queries to outside services; think about sensitive terms,
 **Notes**: Practise with a public topic. Start with the [v4.6.0 configuration guide](https://github.com/mvanhorn/last30days-skill/blob/64b1f006f800640022ce07f51de5ce56aad34b76/CONFIGURATION.md). In a clean environment, select only Hacker News and GitHub and disable browser cookies. Both sources receive your query. Check what the original links say before trusting popular results.<br><small>Tested 2026-11-25 in a Python 3.12 container with no keys or logins. A public search for “Python 3.15” returned 6 Hacker News and 2 GitHub results.</small>
 
 </details>
+
+---
 
 ## 17. Security / MCP governance
 

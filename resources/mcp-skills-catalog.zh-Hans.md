@@ -186,9 +186,9 @@
 **适合谁**：用 Anki 学语言 / 医学 / 法律的人——叫 LLM 从教材自动产卡。
 **备注**：需要 Anki 桌面版装 [AnkiConnect](https://ankiweb.net/shared/info/2055492159) addon。
 
----
-
 </details>
+
+---
 
 ## 2. 办公文件（Word / Excel / PowerPoint / PDF）
 
@@ -289,9 +289,9 @@
 **适合谁**：跨格式批量处理文件、要 throughput 的工程师。
 **备注**：不只是 PDF / Office——还支持冷门格式如 HWP、ODT 等。
 
----
-
 </details>
+
+---
 
 ## 3. Google Workspace
 
@@ -345,9 +345,9 @@ Google Workspace 会涉及邮件、网盘与日历；先从测试账号或 read-
 **适合谁**：只用 Google Sheets、不想装整套 Workspace MCP 的人。
 **备注**：scope 比 google_workspace_mcp 窄，但设置简单。
 
----
-
 </details>
+
+---
 
 ## 4. Microsoft 365
 
@@ -401,9 +401,9 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 **适合谁**：M365 系统管理员、要操作 Tenant / 用户 / 策略的人。
 **备注**：对 IT admin 比 end user 更有用。
 
----
-
 </details>
+
+---
 
 ## 5. 开发协作（GitHub / Atlassian / Slack…）
 
@@ -547,9 +547,9 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 **适合谁**：在大型或不熟的 repo 上跑 coding agent、想快速定位又想省 token 的人。
 **备注**：大改后要重新索引（graph 会 stale）；把它的回答当“快速第一手”、load-bearing 的结论（谁调用 X / 这段是不是死码）再用实际代码验证。
 
----
-
 </details>
+
+---
 
 ## 6. 数据库
 
@@ -678,9 +678,9 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 **适合谁**：在 AWS 上、想让 agent 查询 / 操作云端资源的团队。
 **备注**：AWS 官方维护；沿用你现有的 AWS 登录（CLI profile / IAM role），不用另外管 token。
 
----
-
 </details>
+
+---
 
 ## 7. 浏览器自动化 / 网页抓取
 
@@ -751,9 +751,9 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 **适合谁**：本地跑浏览器太重 / 要在 cloud 并行跑多个 session 的人。
 **备注**：商业服务（有免费额度），跟 Playwright MCP 互补（local vs cloud）。
 
----
-
 </details>
+
+---
 
 ## 8. 设计（Figma / Excalidraw）
 
@@ -837,9 +837,9 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 **适合谁**：用 AI 生 UI / mockup / visual design 但结果都很 generic 的开发者；前端 + AI workflow。
 **备注**：不是 MCP server 也不是 Skill 包——是一份"**design language**"reference。让 AI 看到比较高质量的设计词汇才生得出比较好的东西。
 
----
-
 </details>
+
+---
 
 ## 9. 监控 / Observability
 
@@ -895,9 +895,9 @@ Observability 工具能看到 trace 与 log；不要把 secret、个人信息或
 **适合谁**：用 Datadog 但 Datadog 还没出官方 MCP 的人。
 **备注**：等 Datadog 官方 MCP 出来可能换掉这个。
 
----
-
 </details>
+
+---
 <a id="10-媒体--流媒体youtube--spotify"></a>
 <a id="10-媒体--串流youtube--spotify"></a>
 
@@ -953,9 +953,9 @@ Observability 工具能看到 trace 与 log；不要把 secret、个人信息或
 **适合谁**：YouTube 创作者要自动化频道管理。
 **备注**：需要 YouTube Data API key + OAuth。
 
----
-
 </details>
+
+---
 <a id="11-中文生态专用"></a>
 
 ## 11. 中文圈专属
@@ -1132,9 +1132,9 @@ Observability 工具能看到 trace 与 log；不要把 secret、个人信息或
 **适合谁**：想评估国产开源 agentic 模型、或需要 Apache-2.0 宽松许可权重的中文开发者。
 **备注**：zai-org 是智谱开源 org；同系列与 weights 的现行入口以官方 repo 和 Hugging Face 组织页为准。
 
----
-
 </details>
+
+---
 
 ## 12. 其他常用（Cloudflare / Stripe…）
 
@@ -1301,6 +1301,8 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 
 </details>
 
+---
+
 ## 13. 研究工作流 Skills（学术 / paper / 文献）
 
 研究 Skill 能整理文献与写作流程；引用、数据来源和学术诚信仍由研究者负责。
@@ -1370,9 +1372,9 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 **适合谁**：同时用 Zotero / Obsidian / Gemini Notebook（旧名 NotebookLM）的研究者，想把它们绑成一个 workspace 给 LLM 操作。
 **备注**：跟单一工具的 MCP（mcp-obsidian、notion-mcp 等）互补——这份是 hub，可集成多个工具。
 
----
-
 </details>
+
+---
 <a id="14-multi-llm-delegation-skills"></a>
 
 ## 14. 把工作交给其他模型的 Skills
@@ -1441,9 +1443,9 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 **适合谁**：要协调多个 delegate、想看 multi-agent coordination 怎么打包成 marketplace 的人。
 **备注**：experimental——别把它当生产级 framework，当作维护者把自己 setup 公开的 reference 看就好。要可上线部署的请看 C4 的 LangGraph / Microsoft Agent Framework / CrewAI。
 
----
-
 </details>
+
+---
 
 ## 15. 金融 / 交易 Agents
 
@@ -1484,9 +1486,9 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 **适合谁**：看过 C4 multi-agent 想要一个完整应用案例的学习者；对 agent + 金融交叉领域有兴趣的人。
 **备注**：MIT 授权；**模拟性质、非投资建议**。
 
----
-
 </details>
+
+---
 
 ## 16. 网页搜索 / 检索（Web Search / Retrieval）
 
@@ -1525,8 +1527,6 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 **适合谁**：想练习让 Agent 搜索网页，并另外核对来源内容的新手。
 **备注**：需要 Tavily API key；方案与额度可能改变，使用前看当前官方文档。
 
----
-
 ### [last30days](https://github.com/mvanhorn/last30days-skill) ⭐⭐⭐
 
 <div align="center" markdown="1">
@@ -1543,6 +1543,8 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 **备注**：用公开主题练习。从 [v4.6.0 的设置说明](https://github.com/mvanhorn/last30days-skill/blob/64b1f006f800640022ce07f51de5ce56aad34b76/CONFIGURATION.md)开始，在干净环境只选 Hacker News、GitHub，并停用浏览器 Cookie。查询会发送到这两个来源。互动热度不能代替核查。<br><small>2026-11-25 实测：Python 3.12 容器未设置密钥或登录。公开查询“Python 3.15”取得 6 条 Hacker News 和 2 条 GitHub 结果。</small>
 
 </details>
+
+---
 
 ## 17. 安全 / MCP 安全治理
 
