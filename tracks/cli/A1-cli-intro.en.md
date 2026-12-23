@@ -5,7 +5,7 @@
 <a id="a1--choose-a-cli-agent-and-safely-complete-your-first-small-task"></a>
 <a id="a1--ask-for-one-edit-and-learn-to-undo-it"></a>
 
-> [← Back to the main path README](../../README.en.md) · **Track B · Develop with a coding agent** · [Next: B2](code-and-test.en.md)
+> <a href="../../stages/tools-and-skills.en.md">← Stage 3 Tools and skills</a> · **Track B · Develop with a coding agent** · [Next: B2](code-and-test.en.md)
 
 <!-- freshness: canonical=tracks/cli/A1-cli-intro.md; verified_on=2026-12-18; scope=cli-tools,access,permissions,maintenance; max_age_days=90 -->
 
@@ -13,7 +13,7 @@ Your friend An wrote a small shopping list program. The command in its README ca
 
 An assistant finds the cause and changes one line. Then you undo it. **You don’t need to know how to code.** [Get the practice folder](#practice-copy), or first see [where to open an assistant](#choose-cli).
 
-## 📌 Learning Goals
+## 📌 Learning goals
 
 - Let the assistant look at one folder without changing files.
 - Understand its suggestion before you let it edit.
@@ -33,9 +33,9 @@ An assistant finds the cause and changes one line. Then you undo it. **You don�
 <a id="choose-cli"></a>
 <a id="choose-an-entry-point-from-what-you-already-have"></a>
 <a id="where-do-you-usually-work"></a>
-## Where do you want to use it?
+## 🧭 Where do you want to use it?
 
-Pick one you already have an account for. The steps are the same.
+Pick one you have an account for. The steps are the same.
 
 <img src="../../resources/ui/course/developer.webp" width="28" height="28" alt="" align="middle" /> **Desktop app or editor.** For example, Codex in the [ChatGPT desktop app](https://learn.chatgpt.com/docs/app), [Grok Build](https://docs.grok.com/build) (formerly Cursor), [GitHub Copilot](https://code.visualstudio.com/docs/agents/overview) in VS Code, or [Google Antigravity](https://antigravity.google/). New to this? Start here.
 
@@ -43,7 +43,7 @@ Pick one you already have an account for. The steps are the same.
 
 Only have a phone or a chat app? Try [Track A](../../branches/for-everyday-users.en.md).
 
-## 🧩 Five Core Terms First
+## 🧩 Five core terms first
 
 When someone fixes your tap, you agree on the room, then check the work. An assistant is the same.
 
@@ -62,7 +62,7 @@ When someone fixes your tap, you agree on the room, then check the work. An assi
 </table>
 </div>
 
-## 📚 Required Reading
+## 📚 Required reading
 
 Read the line for your assistant. Which files can it read? Does it ask before it edits?
 
@@ -94,14 +94,16 @@ Read the line for your assistant. Which files can it read? Does it ask before it
 <small>[Eligible Google accounts](https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals) · 2026-12-18 UTC · Helium 2026-12-20 UTC</small>
 </details>
 
-## 🛠 Hands-on Exercises
+## 🛠 Hands-on exercises
+
+> **Safety tip:** Don’t paste passwords, keys or login details into chats or save them in the project.
 
 <a id="practice-copy"></a>
 ### Exercise 1: Look, don’t edit
 
-**① Get the practice folder.** Download [shopping-list.en.zip](../../examples/shopping-list/shopping-list.en.zip), unzip it and put the `shopping-list` folder on your desktop. **Keep the zip file.** You need it to restore a file.
+**① Get the practice folder.** Download [shopping-list.en.zip](../../examples/shopping-list/shopping-list.en.zip), unzip it and put the `shopping-list` folder on your desktop. **Keep the zip file.** You’ll restore from it.
 
-Inside are `README.txt`, the program `shopping.py` and the tests `test_shopping.py`. Here you change only `README.txt`.
+You should see `README.txt`, the program `shopping.py` and the tests `test_shopping.py`. On Windows, use the inner folder if there are two. Here you change only `README.txt`.
 
 <a id="permission-modes"></a>
 **② Open only this folder and make it read-only.** Saying “don’t edit yet” won’t stop it. Use the setting. In a terminal, type `cd` and a space, drag the folder in, and press Enter.
@@ -161,7 +163,7 @@ So keep only sample files in the practice folder, with no passwords or real data
 | Assistant | How to switch | Asks before it edits? |
 |:---|:---|:---|
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="middle" /> Claude Code | If it asks about a plan, press `Esc` first. Then `Shift+Tab` until you see `manual mode on` | Yes |
-| <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> Codex CLI | `/permissions`, then **Read Only** (edits after approval) | Yes, but one yes can cover several edits |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> Codex CLI | `/permissions`, then **Read Only** | Yes. It edits after your yes, and one yes can cover several edits |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> Codex in the ChatGPT app | Enter `/plan` again | No |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/grok.png" alt="" width="24" height="24" align="middle" /> Grok Build | Choose **Agent** | No |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="middle" /> Copilot (VS Code) | Choose **Agent** | No |
@@ -198,11 +200,11 @@ before and after.
 
 **③ Open the file and look for yourself.** Line 4 should now be `python shopping.py`, and nothing else has changed. “Done” from the assistant doesn’t count.
 
-**④ Practice restoring.** Take another copy of the original `README.txt` from the zip file and replace the edited one. If line 4 says `shoping.py` again, it worked.
+**④ Practice restoring.** Take `README.txt` from the zip file and replace the edited one. If line 4 says `shoping.py` again, it worked.
 
 An undo button can’t take back commands that already ran.
 
-**⑤ Change it again, and keep it this time.** Paste the text from ② again and check. B2 uses this version.
+**⑤ Change it again, and keep it this time.** Paste ② again and check. B2 uses this version.
 
 <a id="cli-2"></a>
 <a id="hands-on-cli-2-make-sure-the-project-rules-are-read-correctly"></a>
@@ -216,12 +218,12 @@ An undo button can’t take back commands that already ran.
 ### Stuck? See which kind of problem it is
 
 - **It says you’re not signed in.** Check your account, not the permissions.
-- **It says writing isn’t allowed.** You may still be in read-only mode. Switch as in Exercise 2.
+- **It says writing isn’t allowed.** It may still be read-only. Switch as in Exercise 2. Don’t open up everything.
 - **It changed something else too.** Restore the file. Name the file and line, then try again.
 - **It wants to read another folder.** Say no, and check that you opened only `shopping-list`.
 - **You have to repeat the rules every time.** Go to [B3](A2-cli-workflow.en.md#cli-5) to save them.
 
-## 🎯 Curated Projects
+## 🎯 Curated projects
 
 For models and permissions, see the [CLI agents guide](../../resources/cli-agents-guide.en.md).
 
@@ -264,5 +266,3 @@ Stars show what this course recommends. Start with the five-star ones that fit y
 - [ ] I restored the file once, then kept the correct version.
 
 The README is fixed. Is the shopping list correct? Check it with tests in [B2](code-and-test.en.md).
-
-> **Safety tip:** Don’t paste passwords, keys or login details into chats or save them in the project.

@@ -48,7 +48,8 @@
 </tbody>
 </table>
 
-## 不要把外部系統誤認成訓練
+<a id="不要把外部系統誤認成訓練"></a>
+## 🔌 不要把外部系統誤認成訓練
 
 <div align="center" markdown="1">
 

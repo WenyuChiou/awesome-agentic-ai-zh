@@ -333,6 +333,18 @@ def test_mobile_table_enhancement_ships_with_the_site():
     assert "[data-reading-table]" in css and "[data-reading-label]" in css
 
 
+def test_sections_that_open_on_demand_ship_with_their_script_and_print_in_full():
+    asset = "docs/javascripts/sections.js"
+    config = (ROOT / "mkdocs.yml").read_text(encoding="utf8")
+    for manifest in (config, (ROOT / "scripts/build-docs-tree.py").read_text(encoding="utf8")):
+        assert asset in manifest
+    # That feature rewrites the address while scrolling and fights with links into closed sections.
+    assert "navigation.tracking" not in config
+    css = (ROOT / "docs/stylesheets/extra.css").read_text(encoding="utf8")
+    printed = css[css.index("@media print", css.index("details.aaz-fold")):]
+    assert "details.aaz-fold::details-content { block-size: auto; content-visibility: visible; }" in printed
+
+
 @pytest.mark.parametrize("suffix", ("", ".zh-Hans", ".en"))
 def test_google_cli_guide_and_first_lesson_distinguish_accounts(suffix):
     for stem in ("tracks/cli/A1-cli-intro", "resources/cli-agents-guide"):

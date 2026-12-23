@@ -14,7 +14,8 @@ def _rendered_link_titles(text: str) -> list[str]:
     import markdown
 
     rendered = markdown.markdown(text, extensions=["extra"])
-    return [unescape(re.sub(r"<[^>]+>", "", title))
+    # A station shows its number above its name, so "C1<br>Tools" reads as "C1 Tools".
+    return [" ".join(unescape(re.sub(r"<[^>]+>", "", title.replace("<br>", " "))).split())
             for title in re.findall(r"<a\b[^>]*>(.*?)</a>", rendered, flags=re.DOTALL)]
 
 
@@ -81,7 +82,7 @@ LOCALES = {
         "optional_heading": "### Optional:",
         "web_pages": "operating web pages",
         "optional": ("recommended", "optional"),
-        "stage5_skip": "First time here? You can skip it. The next stop doesn’t depend on it.",
+        "stage5_skip": "First time here? Skip it. The next stop doesn’t need it.",
         "readme_example_label": "Runnable examples",
         "readme_forbidden": ("illustrative", "1-5", "5.5-5.7", "5.5–5.7"),
         "live_model_options": "local or cloud model",
@@ -133,7 +134,7 @@ LOCALES = {
         "web_pages": "操作网页",
         "optional": ("建议", "选修"),
         "stage5_skip": "第一次学可以跳过，不影响下一站",
-        "readme_example_label": "可执行范例入口",
+        "readme_example_label": "可运行示例入口",
         "readme_forbidden": ("illustrative", "1-5", "想 USE", "想 BUILD", "5.5-5.7", "5.5–5.7"),
         "live_model_options": "本地或云端模型",
         "walkthrough_next": (
@@ -204,6 +205,11 @@ def read(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 
 
+def plain_titles(text: str) -> str:
+    """Drop the small picture in front of a title, so a check can look for its words."""
+    return re.sub(r'^(#{2,3} )<img class="course-symbol"[^>]*> ', r"\1", text, flags=re.MULTILINE)
+
+
 def between(text: str, start: str, end: str) -> str:
     start_at = text.index(start)
     end_at = text.index(end, start_at + len(start))
@@ -218,7 +224,7 @@ def assert_in_order(text: str, needles: tuple[str, ...]) -> None:
 @pytest.mark.parametrize("locale,config", LOCALES.items())
 def test_readme_uses_one_track_a_order(locale: str, config: dict[str, object]) -> None:
     suffix = str(config["suffix"])
-    text = read(locale_path("README", suffix))
+    text = plain_titles(read(locale_path("README", suffix)))
     track_a = between(text, str(config["track_a"]), str(config["track_b"]))
     assert_in_order(
         track_a,
@@ -232,7 +238,7 @@ def test_readme_uses_one_track_a_order(locale: str, config: dict[str, object]) -
 def test_readme_keeps_shared_foundation_and_track_order(
     locale: str, config: dict[str, object]
 ) -> None:
-    text = read(locale_path("README", str(config["suffix"])))
+    text = plain_titles(read(locale_path("README", str(config["suffix"]))))
     # Quick links can lead straight to a task. The formal map still starts at 0.
     # The retired map put A3 before Stage 5 and omitted Stage 7.5.
     assert "resources/diagrams/learning-map" not in text
@@ -532,10 +538,11 @@ def test_stage3_stage4_titles_match_across_reader_entry_points(
         assert read(locale_path(f"stages/{stem}", suffix)).startswith(f"# {title}"), stem
         assert f"**{title}**" in progress
     foundation3_topic = foundation3_title.removeprefix("Stage 3 — ")
-    assert foundation3_topic in _rendered_link_titles(readme)
+    stations = _rendered_link_titles(readme)
+    assert f"3 {foundation3_topic}" in stations
     assert any(foundation3_topic in title for title in _rendered_link_titles(index))
-    assert str(config["stage3_short"]) in _rendered_link_titles(readme)
-    assert str(config["stage4_short"]) in _rendered_link_titles(readme)
+    assert f"C1 {config['stage3_short']}" in stations
+    assert f"C3 {config['stage4_short']}" in stations
     # The home page uses the same short station names as the README.
     assert any(str(config["stage3_short"]) in title for title in _rendered_link_titles(index))
     assert any(str(config["stage4_short"]) in title for title in _rendered_link_titles(index))
@@ -580,7 +587,7 @@ def test_stage7_umbrella_title_matches_all_direct_reader_routes(
     examples_index = read(locale_path("examples/README", suffix))
 
     assert stage7.startswith(f"# {stage7_title}\n")
-    assert stage7_short in _rendered_link_titles(readme)
+    assert f"C4 {stage7_short}" in _rendered_link_titles(readme)
     assert any(stage7_short in title for title in _rendered_link_titles(index))
     assert f"**{stage7_title}**" in progress
     assert f"[C4 {stage7_short}](07-multi-agent-production{suffix}.md)" in shared
@@ -641,7 +648,7 @@ def test_readme_explains_learning_order_separately_from_control_scope(
     assert "**Workflow Graph**" in route
     assert "**Context Engineering**" in route
     assert all(term in route for term in ("Prompt", "Context", "Harness", "Loop", "Graph"))
-    assert any(marker in route for marker in ("不是五層", "not five layers", "不是五层"))
+    assert any(marker in route for marker in ("不是五層", "not as layers", "不是五层"))
 
 
 def test_legacy_stage_titles_are_absent_repo_wide() -> None:
@@ -859,14 +866,17 @@ def test_landing_page_shows_every_stop_in_track_order(
     locale: str, config: dict[str, str]
 ) -> None:
     suffix = config["suffix"]
-    text = read(locale_path("index", suffix))
+    text = plain_titles(read(locale_path("index", suffix)))
     assert config["heading"] in text
     route_cards = text[text.index(config["heading"]) :]
     cards = re.findall(
         r'<li><a href="([^"]+)"[^>]*class="aaz-route-link">\s*'
+        r'<span class="aaz-glyph aaz-glyph--[a-z-]+" aria-hidden="true"></span>\s*'
         r'<span class="aaz-route-label">([^<]+)</span>',
         route_cards,
     )
+    everyday = f"branches/for-everyday-users{suffix}.md#"
+    track_a = [(everyday + anchor, f"A{number}") for number, anchor in enumerate(TRACK_A_ANCHORS, 1)]
     assert cards == [
         (f"{page}{suffix}.md", label)
         for page, label in (
@@ -874,7 +884,10 @@ def test_landing_page_shows_every_stop_in_track_order(
             ("stages/01-llm-basics", "Stage 1"),
             ("stages/02-prompt-engineering", "Stage 2"),
             ("stages/tools-and-skills", "Stage 3"),
-            ("branches/for-everyday-users", "A1–A4"),
+        )
+    ] + track_a + [
+        (f"{page}{suffix}.md", label)
+        for page, label in (
             ("tracks/cli/A1-cli-intro", "B1"),
             ("tracks/cli/code-and-test", "B2"),
             ("tracks/cli/A2-cli-workflow", "B3"),
@@ -892,7 +905,6 @@ def test_landing_page_shows_every_stop_in_track_order(
         )
     ]
     # The map above the cards carries the full order of each track.
-    everyday = f"branches/for-everyday-users{suffix}.md#"
     lanes = {
         "a": tuple(everyday + anchor for anchor in TRACK_A_ANCHORS),
         "b": tuple(f"{page}{suffix}.md" for page in (*TRACK_B_PAGES, OPTIONAL_PAGES[0])),
@@ -1031,7 +1043,9 @@ def test_trip_continues_across_the_shared_foundation(suffix: str, city: str) -> 
     for stem in ("README", "index", "PROGRESS", "stages/00-foundations",
                  "stages/01-llm-basics", "stages/02-prompt-engineering"):
         text = read(locale_path(stem, suffix))
-        assert city in re.sub(r"<details\b[^>]*>.*?</details>", "", text, flags=re.S), stem
+        # On the README each chapter's line opens from the track title.
+        lesson = re.sub(r'<details(?! class="readme-fold")[^>]*>.*?</details>', "", text, flags=re.S)
+        assert city in lesson, stem
     entry = read(locale_path("tracks/cli/A1-cli-intro", suffix)).split("## ", 1)[0]
     # Track B keeps one shopping list from B1 on, not a new story per page.
     shopping, old_meeting = {

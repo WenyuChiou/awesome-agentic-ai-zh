@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib.util
 import re
 from html import unescape
 from pathlib import Path
@@ -17,8 +18,12 @@ PAGES = {
 }
 
 
+def _icon(name: str) -> str:
+    return f'<img class="course-symbol" src="resources/ui/course/{name}.webp" width="28" height="28" align="absmiddle" alt="">'
+
+
 def _section_icon(name: str) -> str:
-    return f'## <img class="course-symbol" src="resources/ui/course/{name}.webp" width="28" height="28" alt="">'
+    return "## " + _icon(name)
 
 
 HEADINGS = {
@@ -63,9 +68,9 @@ PROJECT_FRAGMENTS = {
     "en": "-curated-projects",
 }
 LANDING_AGENT_HEADINGS = {
-    "zh-TW": "## 先懂一件事：AI Agent 是什麼？",
-    "en": "## First: what is an AI Agent?",
-    "zh-Hans": "## 先懂一件事：AI Agent 是什么？",
+    "zh-TW": _section_icon("key") + " 先懂一件事：AI Agent 是什麼？",
+    "en": _section_icon("key") + " First: what is an AI Agent?",
+    "zh-Hans": _section_icon("key") + " 先懂一件事：AI Agent 是什么？",
 }
 LANDING_AGENT_MARKERS = {
     "zh-TW": ("目標", "下一步", "工具", "結果", "繼續", "換個做法", "停下來問你", "權限", "博物館", "買票"),
@@ -125,8 +130,29 @@ def _text(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 
 
+# The README shows a title and a line for each part. Its table opens on demand.
+_README_FOLD = re.compile(
+    r'<details class="readme-fold" markdown="1">\n<summary>([^\n]+)</summary>\n\n(.*?)\n</details>\n',
+    re.DOTALL,
+)
+
+
 def _without_details(text: str) -> str:
+    """Return the lesson itself: titled rows opened, optional background left out."""
+    text = _README_FOLD.sub(r"\2\n", text)
     return re.sub(r"<details\b[^>]*>.*?</details>", "", text, flags=re.DOTALL)
+
+
+def _first_view(text: str) -> str:
+    """Return what a visitor reads before opening anything, plus the name of each row."""
+    return re.sub(
+        r"<details\b[^>]*>\s*<summary>(.*?)</summary>.*?</details>", r"\1", text, flags=re.DOTALL,
+    )
+
+
+def _plain_titles(text: str) -> str:
+    """Drop the picture before a track name, so a test can look for "### Track A"."""
+    return re.sub(r'(?m)^(### )<img class="course-symbol"[^>]*> ', r"\1", text)
 
 
 def _section(text: str, start: str, end: str) -> str:
@@ -170,7 +196,7 @@ def _rated_resource_links(text: str, heading: str) -> list[tuple[str, str]]:
     if next_heading != -1:
         section = section[:next_heading]
     rows = re.findall(
-        r'<tr>.*?href="([^"]+)".*?<td align="center" valign="middle">(⭐{4,5})</td>.*?</tr>',
+        r'<td><a href="([^"]+)">[^<]+</a><br>(⭐{4,5})</td><td>[^<]+</td></tr>',
         section,
         flags=re.DOTALL,
     )
@@ -229,11 +255,11 @@ def test_navigation_header_rejects_restored_definition_paragraphs(
 @pytest.mark.parametrize("locale,page", PAGES.items())
 def test_visible_mainline_keeps_reader_decisions_and_resources(locale: str, page: Path) -> None:
     text = _text(page)
-    visible = _without_details(text)
+    visible = _plain_titles(_without_details(text))
     positions = [visible.index(heading) for heading in HEADINGS[locale]]
     assert positions == sorted(positions)
     start = _section(visible, HEADINGS[locale][1], HEADINGS[locale][2])
-    rows = re.findall(r"<tr><td>(.*?)</tr>", start)
+    rows = re.findall(r"<tr><td\b[^>]*>(.*?)</tr>", start)
     assert len(rows) == 3
     # The app is a complete first task. Files and code belong to B and C.
     assert not re.search(rf"{TRACK[locale]} [ABC]", start)
@@ -265,7 +291,7 @@ def test_visible_mainline_keeps_reader_decisions_and_resources(locale: str, page
         assert f"]({link.format(suffix)})" in landing
     assert "tracks/cli/" not in app_track
     assert f"]({tracks[1]})" in coding_track
-    assert re.findall(r"^<strong>([ABC]) · ", "\n".join(rows), re.M) == ["A", "B", "C"]
+    assert re.findall(r"^<img[^>]+> <strong>([ABC])<br>", "\n".join(rows), re.M) == ["A", "B", "C"]
     assert "app" in rows[0].lower() and '<a href="https://muse.ai/">Meta Muse</a>' in rows[0]
     assert "coding agent" in rows[1].lower()
     workflow = {"zh-TW": "工作流程", "zh-Hans": "工作流程", "en": "Design a workflow"}[locale]
@@ -422,11 +448,18 @@ def test_docs_landing_exposes_the_localized_first_steps(locale: str, page: Path)
         stops = section.split('<ol class="aaz-map-stops" role="list">', 1)[1]
         assert re.findall(r'href="([^"]+)"', stops) == [link.format(suffix) for link in route]
     assert html.index('class="aaz-map-foundation"') < html.index('class="aaz-map-tracks"')
-    # The chapter list below the map carries every optional chapter.
-    catalog = html.split('class="aaz-route-list aaz-catalog"', 1)[1].split("</ul>", 1)[0]
-    assert all(f'href="{link.format(suffix)}"' in catalog for link in OPTIONAL_LINKS)
-    # Four route lists, the role and chapter lists, and the brand reference list.
-    assert len(re.findall(r'<(?:ul|ol)[^>]*role="list"', html)) == 7
+    # The chapters come in five groups, so a visitor opens one track at a time.
+    groups = re.findall(r'<h3>[^<]+</h3>\s*<ul class="aaz-route-list aaz-catalog" role="list">(.*?)</ul>', html, re.S)
+    assert [re.findall(r'<a href="([^"]+)"', group) for group in groups] == [
+        [link.format(suffix) for link in links]
+        for links in (
+            FOUNDATION_LINKS, TRACK_A_LINKS,
+            (*TRACK_B_LINKS[:5], "stages/review-and-trim{}.md", TRACK_B_LINKS[5]),
+            TRACK_C_LINKS, OPTIONAL_LINKS[::-1],
+        )
+    ]
+    # Four route lists on the map, the roles, five chapter groups and the brands.
+    assert len(re.findall(r'<(?:ul|ol)[^>]*role="list"', html)) == 11
     assert not re.search(r'</span><span class="aaz-route-(?:title|result)"', html)
 
 
@@ -465,9 +498,10 @@ def test_cover_uses_the_same_course_and_role_icons_in_each_locale(page: Path) ->
     }
     glyphs = re.findall(r'aaz-glyph--([\w-]+)" aria-hidden="true"', source)
     choices = source.split('class="aaz-start-actions"', 1)[1].split("</div>", 1)[0]
-    assert re.findall(r'aaz-glyph--([\w-]+)" aria-hidden="true"', choices) == ["setup", "terminal", "tools"]
+    assert re.findall(r'aaz-glyph--([\w-]+)" aria-hidden="true"', choices) == ["everyday-users", "terminal", "tools"]
     assert choices.count('class="aaz-choice-task"') == 3
-    assert len(glyphs) == 29  # Three route choices, 21 course nodes (two shared repeats) and five roles.
+    # Three route choices, 21 course nodes (two shared repeats), five roles and 22 chapter cards.
+    assert len(glyphs) == 51
     # Track B fits any vendor, so no stop carries a product mark. Goals are lesson-only.
     assert set(glyphs) == icon_ids - {"goal"}
 
@@ -485,13 +519,122 @@ def test_stage_zero_links_to_the_existing_exercise_from_its_opening(locale: str)
     for target in ("expense-practice", "first-local-exercise"):
         assert text.count(f'id="{target}"') == 1
 
+@pytest.mark.parametrize("locale,page", PAGES.items())
+def test_readme_starts_with_titles_and_one_line_each(locale: str, page: Path) -> None:
+    """A newcomer sees where to start and what each part is for. Tables wait until opened."""
+    text = _text(page)
+    first = _plain_titles(_first_view(text))
+    # The definition, the three choices and the study time need no click.
+    start = _section(first, HEADINGS[locale][1], HEADINGS[locale][2])
+    assert len(re.findall(r"<tr><td\b", start)) == 3
+    assert "**AI Agent**" in first and "16–22" in first
+    # Below that, the first view holds no other table.
+    assert first.count("<table") == 1
+    course = _section(first, HEADINGS[locale][2], HEADINGS[locale][3])
+    parts = re.split(r"^### ", course, flags=re.MULTILINE)[1:]
+    assert len(parts) == 7
+    for part in parts:
+        title, line = part.split("\n")[:2]
+        assert title and line.strip(), f"{title} needs one line that says what it is for"
+    # Every row names what is inside, in a few words.
+    rows = [label for label, _ in _README_FOLD.findall(text)]
+    assert len(set(rows)) == 9
+    assert all(5 <= len(label) <= 32 and "<" not in label for label in rows)
+    # Before this change the same page showed two to three times as much text at once.
+    prose = re.sub(r"<[^>]+>|\]\([^)]+\)|[\s|*#\[]", "", first[first.index("# awesome-agentic-ai-zh"):])
+    assert len(prose) <= (4_200 if locale == "en" else 2_400)
+    assert len(first.splitlines()) <= 160
+
+
+@pytest.mark.parametrize(("locale", "page"), PAGES.items())
+def test_readme_and_site_home_each_serve_their_own_readers(locale: str, page: Path) -> None:
+    """GitHub visitors judge a project. Site readers came to learn, often on a phone."""
+    suffix = {"zh-TW": "", "en": ".en", "zh-Hans": ".zh-Hans"}[locale]
+    readme, home = _text(page), _text(ROOT / f"index{suffix}.md")
+    # GitHub: right under the badges, one line for learners and one for people who read code.
+    top = readme[:readme.index("\n## ")]
+    learners, coders = [line for line in top.splitlines() if line.startswith("> ")]
+    site = "https://wenyuchiou.github.io/awesome-agentic-ai-zh/" + {"zh-TW": "", "en": "en/"}.get(locale, f"{locale}/")
+    assert f"]({site})" in learners
+    assert f"](examples/README{suffix}.md#first-run)" in coders
+    assert '<a id="first-run"></a>' in _text(ROOT / f"examples/README{suffix}.md")
+    # Site: the first screen offers a first exercise, and project matters stay out of the way.
+    for project_matter in (
+        "img.shields.io", "star-history", "contrib.rocks", "CONTRIBUTING", "CONTRIBUTORS",
+        "sponsorship", "buymeacoffee", "bibtex", "/issues",
+    ):
+        assert project_matter in readme, project_matter
+        assert project_matter not in home, f"{project_matter} belongs in the README"
+    assert home.index(".aaz-primary") < home.index('class="aaz-map-foundation"')
+    assert f"(README{suffix}.md)" in home, "curious readers can still reach the project notes"
+
+
+def test_readme_badges_speak_the_language_of_the_page() -> None:
+    """The site badge is translated and opens the same language. The other badges are shared."""
+    badges = {
+        locale: re.findall(r"\[!\[[^\]]*\]\(https://img\.shields\.io/badge/([^)?]+)[^)]*\)\]\(([^)]+)\)", _text(page))
+        for locale, page in PAGES.items()
+    }
+    shared = [
+        ("license-MIT-blue", "LICENSE"),
+        ("語言-繁體中文-red", "README.md"),
+        ("语言-简体中文-orange", "README.zh-Hans.md"),
+        ("lang-English-blue", "README.en.md"),
+    ]
+    site = "https://wenyuchiou.github.io/awesome-agentic-ai-zh/"
+    assert badges == {
+        "zh-TW": [*shared, ("線上閱讀-立即開始-2ea44f", site)],
+        "en": [*shared, ("docs-start_reading-2ea44f", site + "en/")],
+        "zh-Hans": [*shared, ("在线阅读-立即开始-2ea44f", site + "zh-Hans/")],
+    }
+
+
+def _roadmap_pictures() -> dict[str, str]:
+    """Read which picture the generator of the main image gives to each stop."""
+    spec = importlib.util.spec_from_file_location("build_banner", ROOT / "scripts" / "build-banner.py")
+    banner = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(banner)
+    foundation = {str(number): icon for number, icon in enumerate(banner.CIRCLES["base"]["icons"])}
+    return foundation | {name.upper(): icon for name, icon in banner.STATIONS.items()}
+
+
+@pytest.mark.parametrize("locale", PAGES)
+def test_every_stop_uses_the_picture_from_the_roadmap(locale: str) -> None:
+    """The README table, the site map and the chapter cards all match the main picture."""
+    expected = _roadmap_pictures()
+    readme = _without_details(_text(PAGES[locale]))
+    rows = re.findall(
+        r'<tr><td\b[^>]*><a href="[^"]+"><img class="course-symbol" src="resources/ui/course/([a-z-]+)\.webp"[^>]*> '
+        r"<strong>([^<]+)</strong><br>", readme,
+    )
+    assert len(rows) == 19
+    landing = _text(LANDING_PAGES[locale])
+    stops = re.findall(
+        r'<span class="aaz-glyph aaz-glyph--([a-z-]+)" aria-hidden="true"></span><span><span class="aaz-map-number">([^<]+)</span>',
+        landing,
+    )
+    cards = re.findall(
+        r'<span class="aaz-glyph aaz-glyph--([a-z-]+)" aria-hidden="true"></span>\s*<span class="aaz-route-label">(?:Stage )?([^<]+)</span>',
+        landing,
+    )
+    assert len(stops) == 21 and len(cards) == 22
+    for shown in (rows, stops, cards):
+        numbered = {name: icon for icon, name in shown if name in expected}
+        assert numbered == expected
+    # B and C share two pages, marked with a key. The optional web chapter shows a browser.
+    shared = [icon for icon, name in (*rows, *stops) if name not in expected]
+    assert set(shared) == {"key", "interface"}
+
+
 @pytest.mark.parametrize("page", PAGES.values())
 def test_only_secondary_homepage_information_is_collapsed(page: Path) -> None:
     text = _text(page)
     openings = re.findall(r'^<details markdown="1">$', text, flags=re.MULTILINE)
     assert len(openings) == 2
+    # Nine more rows hold a table or a list, each right under its title.
+    assert len(_README_FOLD.findall(text)) == 9
     assert not re.search(r"<details[^>]*\sopen(?:\s|>)", text)
-    assert text.count("<details") == text.count("</details>") == 2
+    assert text.count("<details") == text.count("</details>") == 11
     # C1 tells builders how to get the files, so the homepage needs no commands.
     assert "git clone" not in text
     suffix = page.name.removeprefix("README")
@@ -535,7 +678,7 @@ def test_course_map_links_directly_to_the_first_exercises(locale: str, page: Pat
 
 @pytest.mark.parametrize("locale,page", PAGES.items())
 def test_workflow_branch_and_capstone_requirements_are_visible(locale: str, page: Path) -> None:
-    text = _without_details(_text(page))
+    text = _plain_titles(_without_details(_text(page)))
     name = TRACK[locale]
     track_c = _section(text, f"### {name} C", "\n### ")
     graph = _section(track_c, "stages/04-agent-frameworks", "</tr>")
@@ -603,7 +746,7 @@ def test_workflow_branch_and_capstone_requirements_are_visible(locale: str, page
 @pytest.mark.parametrize("locale,page", PAGES.items())
 def test_track_order_matches_the_canonical_curriculum(locale: str, page: Path) -> None:
     suffix = "" if locale == "zh-TW" else f".{locale}"
-    visible = _without_details(_text(page))
+    visible = _plain_titles(_without_details(_text(page)))
     name = TRACK[locale]
     foundation = _section(visible, "0–3\n", f"### {name} A")
     track_a = _section(visible, f"### {name} A", f"### {name} B")
@@ -617,7 +760,9 @@ def test_track_order_matches_the_canonical_curriculum(locale: str, page: Path) -
         assert re.findall(r'href="([^"]+)"', table) == [link.format(suffix) for link in links]
     # B and C meet on one page, right after the two tracks.
     shared = visible.split('<a id="bc-shared"></a>\n### ', 1)[1].split("\n### ", 1)[0]
-    assert re.findall(r"^- \[[^\]]+\]\(([^)]+)\)", shared, re.M) == [link.format(suffix) for link in SHARED_LINKS]
+    assert re.findall(r"^- <img[^>]+> \[[^\]]+\]\(([^)]+)\)", shared, re.M) == [
+        link.format(suffix) for link in SHARED_LINKS
+    ]
     # Builders can still start the travel-guide exercise where the old Stage 5 link led.
     chapter = _text(ROOT / f"stages/05-claude-code-ecosystem{suffix}.md")
     assert chapter.count('id="track-b-start"') == 1
@@ -657,8 +802,9 @@ def test_trilingual_links_and_stable_facts_match() -> None:
             if not re.match(r"(?:https?:|mailto:|#)", target)
         ]
         external[locale] = [
-            re.sub(r"(?<=github.io/awesome-agentic-ai-zh/)(?:en|zh-Hans)/(?=about/$)", "", target)
+            re.sub(r"(?<=github.io/awesome-agentic-ai-zh/)(?:en|zh-Hans)/(?=(?:about/)?$)", "", target)
             for target in targets if re.match(r"https?://", target)
+            and "img.shields.io/badge/" not in target
         ]
     assert internal["zh-TW"] == internal["en"] == internal["zh-Hans"]
     assert external["zh-TW"] == external["en"] == external["zh-Hans"]
@@ -717,13 +863,17 @@ def test_homepage_is_shorter_without_deleting_key_terms(page: Path) -> None:
         measured = measured.replace(delivery_url, "greptile-url")
     # Ignore only the decorative thumbnails and their compatibility anchors.
     measured, images = re.subn(
-        r'<img class="course-symbol" src="resources/ui/course/[a-z-]+\.webp" width="28" height="28" alt=""> ',
+        r'<img class="course-symbol" src="resources/ui/course/[a-z-]+\.webp" width="28" height="28" align="absmiddle" alt=""> ',
         "", measured,
     )
     measured, aliases = re.subn(
         r'^<a id="-[^"]+"></a>\n(?=## )', "", measured, flags=re.MULTILINE,
     )
-    assert (images, aliases) == (13, 9)
+    # Eleven sections, three tracks, four shared steps, two optional chapters, two background
+    # rows, the capstone line and two lines for visitors. The map test checks the ones in tables.
+    assert (images, aliases) == (25, 9)
+    # A row hides its table until a reader opens it. Its name counts, its tags do not.
+    measured = _README_FOLD.sub(r"\1 \2\n", measured)
 
     # Count the visible tool names and descriptions without the image/link markup.
     measured = re.sub(
@@ -769,10 +919,9 @@ def test_homepage_route_tables_keep_names_and_complete_visible_fields(page: Path
     assert len(tables) == 6
     for index, (table, rows) in enumerate(zip(tables, (3, 4, 4, 6, 5, 5), strict=True)):
         # Keep each lesson's question and answer together on narrow GitHub views.
-        columns = 3 if index == 5 else 2
-        assert len(re.findall(r'<th\b', table)) == columns
+        assert len(re.findall(r'<th\b', table)) == 2
         if index == 0:
-            actions = re.findall(r'<tr><td><strong>[^<]+</strong></td><td>(.*?)</td></tr>', table)
+            actions = re.findall(r'<tr><td\b[^>]*><img[^>]+> <strong>[ABC]<br>[^<]+</strong></td><td>(.*?)</td></tr>', table)
             # C offers the first tool lesson and an optional programming primer.
             assert len(actions) == rows
             assert [action.count('<a href=') for action in actions] == [2, 1, 2]
@@ -782,9 +931,10 @@ def test_homepage_route_tables_keep_names_and_complete_visible_fields(page: Path
             assert 'href="stages/03-tool-use-and-hello-agent' in actions[2]
         assert len(re.findall(r'<tbody>.*?<tr>', table, re.DOTALL)) == 1
         assert len(re.findall(r'<tr>', table)) == rows + 1
-        assert len(re.findall(r'<td\b', table)) == rows * columns
-        if index < 5:
-            assert '<th scope="col" width="31%">' in table
+        assert len(re.findall(r'<td\b', table)) == rows * 2
+        assert '<th scope="col" width="31%">' in table
+        # GitHub drops our styles. `nowrap` keeps a short Chinese name from losing its last character.
+        assert table.count("<td nowrap>") == (0 if page == PAGES["en"] else (1, 1, 1, 3, 1, 1)[index])
         if index in (1, 2, 3, 4):
             answers = re.findall(r'</a></td><td><strong>[^<]+</strong><br>(.*?)</td>', table)
             assert len(answers) == rows

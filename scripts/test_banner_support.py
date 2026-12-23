@@ -169,16 +169,26 @@ def test_site_script_is_registered_and_staged():
     assert ROOT / asset in tree._selected_public_sources()
 
 
+@pytest.mark.parametrize("page", ["", "about/"])
 @pytest.mark.parametrize("prefix", ["", "en/", "zh-Hans/"])
-def test_release_url_parity_accepts_the_exact_localized_banner_controls_link(prefix):
+def test_release_url_parity_accepts_the_same_site_page_in_each_language(prefix, page):
     site = "https://wenyuchiou.github.io/awesome-agentic-ai-zh/"
-    assert release._external_urls(f"[Controls]({site}{prefix}about/)", "README.md") == {f"{site}about/"}
+    assert release._external_urls(f"[Site]({site}{prefix}{page})", "README.md") == {site + page}
+
+
+def test_release_url_parity_compares_a_translated_badge_by_colour_and_style():
+    badge = "https://img.shields.io/badge/"
+    green, blue = f"{badge}2ea44f?style=flat", f"{badge}blue?style=flat"
+    assert release._external_urls(f"![線上]({badge}線上閱讀-立即開始-2ea44f?style=flat)", "README.md") == {green}
+    assert release._external_urls(f"![Docs]({badge}docs-start_reading-2ea44f?style=flat)", "README.md") == {green}
+    assert release._external_urls(f"![License]({badge}license-MIT-blue?style=flat)", "README.md") == {blue}
 
 
 @pytest.mark.parametrize("url", [
     "https://example.com/en/about/",
     "https://wenyuchiou.github.io/another-repository/en/about/",
     "https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/resources/",
+    "https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/?mode=other",
     "https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/about/?mode=other",
     "https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/about/#other",
     "https://wenyuchiou.github.io/awesome-agentic-ai-zh/fr/about/",

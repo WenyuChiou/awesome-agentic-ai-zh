@@ -56,7 +56,7 @@
 <a id="接日常工具常用-mcp-server--skill"></a>
 ## 🔌 常用集成分类
 
-下面直接显示精选项目和官方入口。从你需要的分类开始看；只有更长的补充清单才会收合。
+下面直接显示精选项目和官方入口。从你需要的分类开始看；只有更长的补充清单才会折叠。
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="精选资源表">
 <table align="center">

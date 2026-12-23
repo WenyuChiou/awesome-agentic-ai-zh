@@ -68,7 +68,7 @@ RAG finds the notice. Memory keeps your preference to see the time first.
 
 | What you have | What to try | When it helps |
 |:---|:---|:---|
-| One notice | Paste it into the chat | You need it once. Can the model read a long one all at once (**long context**)? |
+| One notice | Paste it into the chat | You need it once. A very long one must fit in the model all at once (**long context**). |
 | Hundreds of entries | Find the relevant passages first (**RAG**) | Each question is about a different place. |
 | A preference to reuse | Ask before saving it (**Memory**) | You always want to see the time first. |
 | Many sample answers | [**Fine-tuning**](../resources/model-training-guide.en.md) | Teach a response style. You still look up the hours. |
@@ -87,8 +87,8 @@ Finish Exercises 1–3 in [C1](03-tool-use-and-hello-agent.en.md) first.
 
 - Plan 5–6 sessions of 1–2 hours.
 - Use the `.venv` from C1. Try one exercise at a time. Each guide covers setup.
-- All five local exercises (Path A) have no model usage fees. The initial model downloads use bandwidth and disk space.
-- The optional version (Path B) uses OpenAI in Exercise 1 and Claude in Exercises 4 and 5. Exercises 2 and 3 stay local. Cloud providers charge by usage.
+- All five local versions have no model usage fees. The initial model downloads use bandwidth and disk space.
+- The cloud version uses OpenAI in Exercise 1 and Claude in Exercises 4 and 5, and charges by usage. Exercises 2 and 3 have an optional version that stays local.
 - Use approved test data. Keep passwords, credentials, medical records and unauthorized company files out of external services.
 - Keep cloud keys in environment variables. Don’t put them in code or commit them to Git.
 
@@ -109,7 +109,7 @@ Read the first guide now, the rest as you practice.
 
 Open a terminal in the project folder (with `README.md` and `examples`) and [activate the `.venv` from C1](../resources/setup-guide.en.md#stage-3).
 
-Paste one block at a time (Path A). It works on every system, and the last line returns to the project folder. The first install is large (PyTorch), so use Wi-Fi.
+Paste one block at a time to run the local version. It works on every system, and the last line returns to the project folder. The first install is large (PyTorch), so use Wi-Fi.
 
 **Use sample data.** For Exercises 4 and 5, start Ollama and download `qwen2.5:3b` first.
 
@@ -135,7 +135,8 @@ Is the first match about Python or programming? The [cloud example](../examples/
 
 <a id="exercise-2-vector-db"></a>
 
-### Exercise 2: Put embeddings in a vector database
+<a id="exercise-2-put-embeddings-in-a-vector-database"></a>
+### Exercise 2: Search by meaning in a vector database
 
 **Same question, same results?** Chroma, a vector database, stores 8 short texts. After `Indexed 8 docs`, compare the two lists. One matches meaning, the other keywords.
 
@@ -150,7 +151,8 @@ The question includes `coffee`. Which texts appear in both lists? In the same or
 
 <a id="exercise-3-chunking-comparison"></a>
 
-### Exercise 3: Compare three chunking methods
+<a id="exercise-3-compare-three-chunking-methods"></a>
+### Exercise 3: Cut one document three ways
 
 **What about long documents?** Split one travel guide by character count, paragraph and heading. The program asks the same 5 questions for each split.
 
@@ -161,11 +163,12 @@ python starter.py
 cd ../../..
 ```
 
-You’ll see the start of the top passage. Pick one question and check the original guide. Which split kept the answer together? Both [Exercise 3](../examples/stage-6/03-chunking-comparison/README.en.md) versions are local and free.
+You’ll see the start of the top passage. Pick one question and check the original guide. Which split kept the answer whole? Both [Exercise 3](../examples/stage-6/03-chunking-comparison/README.en.md) versions are local and free.
 
 <a id="exercise-4-full-rag-pipeline"></a>
 
-### Exercise 4: Connect a complete RAG pipeline
+<a id="exercise-4-connect-a-complete-rag-pipeline"></a>
+### Exercise 4: Find facts first, then answer (RAG)
 
 **Is the answer right?** The program asks 3 questions about an employee handbook. It prints each answer and how many passages it found.
 
@@ -207,12 +210,12 @@ Use 3–5 short documents you’re allowed to use. Include Starlight Museum’s 
 2. Ask “How much is a ticket?” The assistant should say it can’t find a price.
 3. Search by keyword. In `rag()`, change the `contexts =` line to `contexts = keyword_retrieve(doc, query, top_k)` and ask both again. Which found the notice? Did either invent a price?
 
-**Optional memory project.** Have the assistant ask “Next time, should I give you the time before the source?” Save it only with permission. Let people view, edit and delete it. Restart to check it’s still there. Delete it, then check again.
+**Optional memory project.** Have the assistant ask “Next time, should I give you the time before the source?” Save it only with permission. Let people view, edit and delete it. Restart: is it still there? Delete it and check again.
 
 ## 🌐 Basic RAG pipeline
 
 <details markdown="1">
-<summary>Basic RAG pipeline: how data goes in and answers come out</summary>
+<summary>How data goes in and answers come out</summary>
 
 **Before anyone asks**, the program prepares the data. Split the documents into passages and keep the source of each. If a passage says only “open Tuesday,” you can add the museum’s name.
 
@@ -324,7 +327,7 @@ Add the notice to a new **Chroma** collection in Exercise 2. Which line confirms
 
 - [ ] I can tell finding, answering and remembering apart.
 - [ ] I can explain why we split documents and how numbers help match meaning.
-- [ ] I checked the hours against the notice and tested a question about a missing price.
+- [ ] I checked the hours against the notice and asked about a missing price.
 - [ ] I compared two search methods on the same questions.
 - [ ] If I added memory, it saves only approved information, and users can view, edit and delete it.
 

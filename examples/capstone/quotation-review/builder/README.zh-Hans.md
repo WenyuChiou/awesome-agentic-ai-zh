@@ -89,7 +89,7 @@ python3 starter.py approve
 程序用固定的 E10 片段要求 JSON，只显示建议，与评分和写入分开。
 
 <details markdown="1">
-<summary>Path A｜本地 Ollama（默认）</summary>
+<summary>本地版｜Ollama（默认）</summary>
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -113,7 +113,7 @@ python3 starter.py suggest
 </details>
 
 <details markdown="1">
-<summary>Path B｜选用 Anthropic 云端比较</summary>
+<summary>云端版｜选用 Anthropic 比较</summary>
 
 先安装 `requirements.txt`，在环境变量设置 `ANTHROPIC_API_KEY`。只在同意将这段虚构文字传到云端后，才运行 `python starter_anthropic.py`。每次调用 `claude-haiku-5-5` 一次，最多 512 个输出 token，无自动重试。完整比较运行一次云端，按账号的实际输入与输出计费，重跑另计。
 

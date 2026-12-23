@@ -1,4 +1,4 @@
-"""練習 6：Schema 設計 — Bad schema（Path A、Ollama 預設）。
+"""練習 6：工具說明寫清楚，差多少？ — 沒寫清楚的那一份（本機版、Ollama 預設）。
 
 故意保留 anti-pattern：description 太模糊、參數都用 string、沒有 required、沒有 enum。
 這個 schema 讓模型更容易誤解。實際差異會隨模型、版本與 prompt 改變；請用固定 eval 比較。

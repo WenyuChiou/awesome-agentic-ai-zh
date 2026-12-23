@@ -32,7 +32,7 @@
 
 <a id="-先選一扇門"></a>
 
-## 🚪 先選你想做的事
+## 🧭 先選你想做的事
 
 下表列出五種用法。找到你想做的事，照著那一列的「第一個動作」試一次就好。
 
@@ -58,7 +58,7 @@
 <tbody>
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Web Chat</th><td><a href="https://claude.ai"><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt='' width="24" height="24" align="middle" /> Claude</a></td><td>雲端聊天介面；方案與功能依帳號、地區而異</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://chatgpt.com"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt='' width="24" height="24" align="middle" /></picture> ChatGPT</a></td><td>雲端聊天介面；ChatGPT 訂閱不等於 OpenAI API 額度</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://gemini.google.com"><img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt='' width="24" height="24" align="middle" /> Gemini</a></td><td>雲端聊天介面；連接服務前先看資料權限</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://gemini.google.com"><img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt='' width="24" height="24" align="middle" /> Gemini</a></td><td>雲端聊天介面；連接服務前先看資料權限</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://chat.mistral.ai"><img class="aaz-brand-icon" src="../resources/ui/brands/mistral.svg" alt='' width="24" height="24" align="middle" /> Mistral Vibe</a></td><td>原名 Le Chat。想先和模型聊幾句，可以從 Vibe Work 開始。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
@@ -116,7 +116,8 @@
 
 <a id="a--申請第一個-api-key約-10-分鐘"></a>
 
-## 🛠 步驟 1 — 拿到第一把 API Key
+<a id="-a--拿到第一把-api-key"></a>
+## 🔑 步驟 1 — 拿到第一把 API Key
 
 選了雲端練習？下面示範怎麼用 Claude API。它和 Claude.ai 的聊天訂閱分開計費。選了本機練習？跳過這一步，做完[步驟 2](#install-python)，再回 [Stage 1 的本機練習](../stages/01-llm-basics.md#第一次練習怎麼開始)。
 
@@ -151,7 +152,7 @@
 <tbody><tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">本機 Runtime</th><td><a href="https://docs.ollama.com/api/openai-compatibility">Ollama</a></td><td>可以沿用 OpenAI 的套件，但只支援一部分功能。要另外下載模型</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr></tbody>
 </table>
 
-在自己的電腦上跑模型，沒有 API 帳單。硬體、電費、下載時間和檔案安全還是要自己顧。完整做法看 [Cookbook 的本機模型教學](cookbook.md#6-本機-llm--cli-agent-快速-walkthrough)。
+在自己的電腦上跑模型，沒有 API 帳單。硬體、電費、下載時間和檔案安全還是要自己顧。完整做法看 [Cookbook 的本機模型教學](cookbook.md#6-用自己電腦上的模型改程式)。
 
 **想確定資料只留在自己的電腦？** 建議先看這兩份說明。
 
@@ -164,9 +165,11 @@
 
 <a id="b--裝本機環境約-10-分鐘"></a>
 
+<a id="-b--裝好-python-執行環境"></a>
+
 <a id="install-python"></a>
 
-## 🛠 步驟 2 — 裝好 Python 執行環境
+## 📦 步驟 2 — 裝好 Python 執行環境
 
 這裡用 `uv` 同時管理 Python 與套件。先安裝 `uv`：
 
@@ -231,7 +234,8 @@ uv venv --python 3.12 --seed .venv
 
 <a id="c--跑第一個-hello-claudepy約-5-分鐘"></a>
 
-## 🛠 步驟 3 — 跑第一個 `hello-claude.py`
+<a id="-c--跑第一個-hello-claudepy"></a>
+## 💻 步驟 3 — 跑第一個 `hello-claude.py`
 
 ### 1. 建立練習資料夾
 
@@ -315,7 +319,8 @@ uv run --python 3.12 --with anthropic --with python-dotenv python hello-claude.p
 
 <a id="d--第一次裝-claude-code約-10-分鐘stage-5--for-developer-會用到"></a>
 
-## 🛠 選做 — 第一次開 Claude Code
+<a id="-d--第一次開-claude-code"></a>
+## 🤖 選做 — 第一次開 Claude Code
 
 路線 B 會用到 Coding agent，Claude Code 是其中一個選擇。照下面安裝，不用先裝 Node.js。
 
@@ -363,6 +368,7 @@ Claude Code 要付費方案、Console 帳號，或官方支援的雲端服務才
 
 <a id="e--第一個-skill-範例約-5-分鐘stage-53-會用到"></a>
 
+<a id="-e--建立第一個-skill"></a>
 ## 🛠 選做 — 建立第一個 Skill
 
 **Skill（技能包）** 是一個資料夾，寫好名稱、什麼時候用、怎麼做，下次就能重複用。它不會幫你擋下危險動作。
@@ -405,7 +411,8 @@ description: 當使用者明確請你打招呼時，用兩種語言回覆。
 - 我知道怎麼撤銷金鑰，也知道 API 費用和聊天訂閱是分開的。
 - 助手自動做完的事，我還是會看改了哪裡，也會跑測試。
 
-## 接下來去哪
+<a id="接下來去哪"></a>
+## 🚀 接下來去哪
 
 <div align="center" markdown="1">
 
@@ -415,7 +422,7 @@ description: 當使用者明確請你打招呼時，用兩種語言回覆。
 | 直接學怎麼寫提示詞 | [Stage 2 — 提示詞設計](../stages/02-prompt-engineering.md) |
 | 用終端機裡的助手工作 | [B1 — 改一行，再還原](../tracks/cli/A1-cli-intro.md) |
 | 把工具接給助手，看各家還能做什麼 | [B4 — 接工具](../stages/05-claude-code-ecosystem.md) |
-| 用自己電腦上的模型 | [Cookbook：本機模型教學](cookbook.md#6-本機-llm--cli-agent-快速-walkthrough) |
+| 用自己電腦上的模型 | [Cookbook：本機模型教學](cookbook.md#6-用自己電腦上的模型改程式) |
 | 還分不清 OpenRouter、Ollama、OpenCode 或 Pi | [名詞表：先分清五種工具身分](glossary.md#-先分清五種工具身分) |
 
 </div>

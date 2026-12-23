@@ -64,7 +64,7 @@
 - 给角色页补一个真实例子。说清楚给了什么、得到什么、要检查什么，以及哪些资料不能放。
 - 给收录的项目补上授权、维护状态和限制。不要只看星数或最近的更新日期。
 
-动手前先看[贡献指南](CONTRIBUTING.zh-Hans.md)。想长期照顾一章，再看[贡献者](CONTRIBUTORS.zh-Hans.md)。
+动手前先看[贡献指南](CONTRIBUTING.zh-Hans.md)。想长期照顾一章，再看[贡献者](CONTRIBUTORS.md)。
 
 ---
 

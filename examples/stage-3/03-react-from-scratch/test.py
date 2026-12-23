@@ -1,5 +1,5 @@
 """
-練習 3 自我驗證 — Path A（Ollama starter.py）。
+練習 3 自我驗證 — 本機版（Ollama starter.py）。
 
 跑法：
     python test.py
@@ -158,4 +158,4 @@ if __name__ == "__main__":
     test_react_loop_respects_max_iter()
     test_invalid_tool_call_is_returned_as_data()
     test_non_stop_terminal_reason_is_not_a_final_answer()
-    print("\n🎉 all pass — Ollama path ReAct loop 邏輯正確")
+    print("\n🎉 all pass — 本機版 ReAct loop 邏輯正確")

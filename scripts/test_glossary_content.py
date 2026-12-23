@@ -95,6 +95,8 @@ PUBLISHED_TERMS = (
     "gVisor",
 )
 NEW_TERMS = ("Model Runtime", "Workflow Graph")
+# The three tracks are named after these, so a reader must be able to look them up.
+TRACK_TERMS = ("Personal Agent", "Coding Agent", "Agentic Workflow")
 # One Chinese name for Harness across the whole curriculum.
 HARNESS = {
     "zh-TW": "Harness（執行架構）",
@@ -247,9 +249,9 @@ def test_every_published_term_and_new_boundary_term_stays_visible(
     text = page.read_text(encoding="utf-8")
     visible = _without_details(text)
     headings = re.findall(r"^### (.+)$", visible, flags=re.MULTILINE)
-    assert len(headings) == 97
+    assert len(headings) == 100
     assert HARNESS[locale] in headings
-    for term in (*PUBLISHED_TERMS, *NEW_TERMS, *MODEL_LIFECYCLE_TERMS, *EVAL_FOUNDATION_TERMS):
+    for term in (*PUBLISHED_TERMS, *NEW_TERMS, *TRACK_TERMS, *MODEL_LIFECYCLE_TERMS, *EVAL_FOUNDATION_TERMS):
         assert any(heading.startswith(term) for heading in headings), term
 
 

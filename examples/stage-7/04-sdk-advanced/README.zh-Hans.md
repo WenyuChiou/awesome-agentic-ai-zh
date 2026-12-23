@@ -28,7 +28,7 @@ uv venv --python 3.11 --seed .venv
 看到两份 `🎉`，代表 streaming、空回复和 cache_control 的离线合约都通过。
 
 <details markdown="1">
-<summary>Path A：用 Ollama 看 Streaming</summary>
+<summary>本地版：用 Ollama 看 Streaming</summary>
 
 先打开 Ollama。需要手动启动时，**另开一个终端**运行 `ollama serve`，让那个窗口保持打开，再回到原来的窗口。
 
@@ -42,7 +42,7 @@ Ollama 不收模型 API 费，但硬件、电力与时间仍有成本。记下�
 </details>
 
 <details markdown="1">
-<summary>Path B：用 Anthropic 看 Streaming 与 Prompt caching</summary>
+<summary>云端版：用 Anthropic 看 Streaming 与 Prompt caching</summary>
 
 ```powershell
 $env:ANTHROPIC_API_KEY = "粘贴你的密钥"
@@ -67,7 +67,7 @@ $env:ANTHROPIC_API_KEY = "粘贴你的密钥"
 <details markdown="1">
 <summary>macOS／Linux 指令</summary>
 
-先跑测试，再用 Ollama 试一次。这条路不花模型费。
+先跑测试，再用 Ollama 试一次。本地版不花模型费。
 
 ```bash
 uv venv --python 3.11 --seed .venv
@@ -134,6 +134,6 @@ export ANTHROPIC_API_KEY="粘贴你的密钥"
 - ⭐⭐⭐⭐ [Anthropic Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing)：非即时大量工作可再研究 batch。
 - ⭐⭐⭐⭐⭐ [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)：需要章节式背景时使用。
 
-完整清单见 [C4 精选 Projects](../../../stages/07-multi-agent-production.zh-Hans.md#-精选-projects范本--sdk--工具-collection)。
+完整清单见 [C4 精选 Projects](../../../stages/07-multi-agent-production.zh-Hans.md#-精选-projects)。
 
 <small>模型、价格、依赖包、cache 条件与链接核查：2026-08-28 UTC。</small>

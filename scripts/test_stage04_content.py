@@ -198,7 +198,7 @@ def test_first_comparison_runs_both_offline_checks_before_the_local_examples(pag
     guide = f"../examples/stage-4/01-same-agent-two-frameworks/README{suffix}#local-comparison"
     assert guide in text[text.index("```", setup):].split("### ", 1)[0]
     readme = (page.parent / guide.split("#")[0]).read_text(encoding="utf-8")
-    local = readme.split('id="local-comparison"', 1)[1].split("### Path B", 1)[0]
+    local = re.split(r"### (?:雲端版|云端版|Cloud version)", readme.split('id="local-comparison"', 1)[1], maxsplit=1)[0]
     python = r".\.venv\Scripts\python.exe"
     commands = [f"{python} test.py", f"{python} test_crewai.py", "ollama pull", f"{python} starter.py", f"{python} starter_crewai.py"]
     positions = [local.index(command) for command in commands]

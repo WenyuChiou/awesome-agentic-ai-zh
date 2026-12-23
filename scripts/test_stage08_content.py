@@ -341,7 +341,7 @@ def test_visible_path_keeps_landmarks_core_terms_and_safe_first_actions(locale: 
     visible = _without_details(text)
     exercise_start = visible.index("## 🛠")
 
-    for icon in ("## 📌", "## 🚪", "## 📚", "## 🔑", "## 🧭", "## 🛡", "## 🛠", "## 🎯", "## ✅"):
+    for icon in ("## 📌", "## 🚪", "## 📚", "## 🧩", "## 🧭", "## 🛡", "## 🛠", "## 🎯", "## ✅"):
         assert icon in visible
     for label in CORE_LABELS[locale]:
         token = f"**{label}**"
@@ -534,7 +534,7 @@ def test_current_interface_sandbox_license_and_benchmark_facts(locale: str) -> N
 @pytest.mark.parametrize("locale", GLOSSARIES)
 def test_glossary_keeps_stable_stage08_concepts_without_volatile_snapshots(locale: str) -> None:
     text = GLOSSARIES[locale].read_text(encoding="utf-8")
-    section = text.split("## 8. Agent Interfaces", 1)[1].split("\n---", 1)[0]
+    section = text.split("\n## 8. ", 1)[1].split("\n---", 1)[0]
     for literal in (
         "Harness",
         "executor",
@@ -574,7 +574,7 @@ def test_glossary_keeps_stable_stage08_concepts_without_volatile_snapshots(local
 def test_glossary_routes_each_locale_back_to_stage08() -> None:
     for locale, glossary in GLOSSARIES.items():
         text = glossary.read_text(encoding="utf-8")
-        section = text.split("## 8. Agent Interfaces", 1)[1].split("\n---", 1)[0]
+        section = text.split("\n## 8. ", 1)[1].split("\n---", 1)[0]
         target = f"../stages/{PAGES[locale].name}"
         assert section.count(target) == 1
 

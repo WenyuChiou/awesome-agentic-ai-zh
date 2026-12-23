@@ -34,7 +34,7 @@ python test_anthropic.py
 > 🎓 **學習模式**：先執行提供的 `starter.py`（`python starter.py`），再只改一個小地方，然後重新執行既有測試：`python test.py` 和 `python test_anthropic.py`。如果測試失敗，就撤銷或修正這一個改動，再試一次。不需要改名檔案，也不需要整份解答重寫。完整方法看 [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md)。
 
 <details markdown="1">
-<summary>選擇性：用本機 Ollama 跑真模型（Path A）</summary>
+<summary>選擇性：本機版，用 Ollama 跑真模型</summary>
 
 先打開 Ollama。需要手動啟動時，**另開一個終端機**執行 `ollama serve`，讓那個視窗保持開著，再回到原來的視窗。
 
@@ -49,7 +49,7 @@ python starter.py --live
 </details>
 
 <details markdown="1">
-<summary>選擇性：用 Anthropic 跑真模型（Path B）</summary>
+<summary>選擇性：雲端版，用 Anthropic 跑真模型</summary>
 
 ```bash
 pip install -r requirements.txt

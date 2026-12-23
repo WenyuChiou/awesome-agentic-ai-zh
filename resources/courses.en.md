@@ -16,17 +16,17 @@
 
 <div align="center" markdown="1">
 
-| Starting point | Course and first step |
+| Starting point | Course, track and first step |
 |:---|:---|
-| Use an assistant | [AI Fluency](https://academy.claude.com/courses/ai-fluency-framework-foundations)<br />No coding needed. Explain a task and check the answer. |
-| Know basic Python and language models | [Hugging Face Agents](https://huggingface.co/learn/agents-course)<br />Let an agent choose a tool and check the result. |
-| Learn from code | [Microsoft AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners)<br />Follow the video with a Python or .NET example. |
-| Study in Chinese | [Datawhale Hello-Agents](https://github.com/datawhalechina/hello-agents)<br />Use basic Python to build your own agent. |
-| Design a workflow | [DeepLearning.AI Agentic AI](https://www.deeplearning.ai/courses/agentic-ai)<br />Use Python to split a task into steps and check each result. |
-| Use a specific tool | [Claude Academy](https://academy.claude.com/) · [LangChain Academy](https://academy.langchain.com/courses/intro-to-langgraph)<br />Start with a Claude demo or read Python for LangGraph. |
-| Help an agent find rules | [Hugging Face Context](https://huggingface.co/learn/context-course/unit0/introduction)<br />Set up Python, a terminal and a coding agent. Help it find a rule. |
-| Split up a big job | [LangChain Deep Agents](https://academy.langchain.com/courses/deep-agents-with-langgraph)<br />Try calling a model from Python first. Then divide up a task. |
-| Take a series | [IBM](https://www.coursera.org/professional-certificates/ibm-rag-and-agentic-ai) · [Vanderbilt](https://www.coursera.org/specializations/ai-agents)<br />Both use Python. IBM also expects web development and AI basics. |
+| Use an assistant | [AI Fluency](https://academy.claude.com/courses/ai-fluency-framework-foundations)<br />Track A · No coding needed. Explain a task and check the answer. |
+| Know basic Python and language models | [Hugging Face Agents](https://huggingface.co/learn/agents-course)<br />Track C · Let an agent choose a tool and check the result. |
+| Learn from code | [Microsoft AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners)<br />Track C · Follow the video with a Python or .NET example. |
+| Study in Chinese | [Datawhale Hello-Agents](https://github.com/datawhalechina/hello-agents)<br />Track C · Use basic Python to build your own agent. |
+| Design a workflow | [DeepLearning.AI Agentic AI](https://www.deeplearning.ai/courses/agentic-ai)<br />Track C · Use Python to split a task into steps and check each result. |
+| Use a specific tool | [Claude Academy](https://academy.claude.com/) · [LangChain Academy](https://academy.langchain.com/courses/intro-to-langgraph)<br />Claude fits Tracks A, B and C. LangGraph fits Track C and needs Python. |
+| Help an agent find rules | [Hugging Face Context](https://huggingface.co/learn/context-course/unit0/introduction)<br />Track B · Set up Python, a terminal and a coding agent. Help it find a rule. |
+| Split up a big job | [LangChain Deep Agents](https://academy.langchain.com/courses/deep-agents-with-langgraph)<br />Track C · Try calling a model from Python first. Then divide up a task. |
+| Take a series | [IBM](https://www.coursera.org/professional-certificates/ibm-rag-and-agentic-ai) · [Vanderbilt](https://www.coursera.org/specializations/ai-agents)<br />Track C · Both use Python. IBM also expects web development and AI basics. |
 
 </div>
 

@@ -73,6 +73,8 @@ git add .
 git commit -m "Start"
 ```
 
+`Author identity unknown` again? In a new folder, <a href="../resources/first-python.en.md#first-commit-author">fill in your name</a> once more.
+
 Open `shopping.py`. Replace everything from `def to_buy` to `return result` with the code below, then save the file. Pretend your assistant just handed it back.
 
 ```python
@@ -131,7 +133,7 @@ RECIPE = {"tomato": 2, "egg": 3, "onion": 1}
 
 You have no onion at home, and the list doesn’t tell you to buy one. **This time it was right.** If you try its example and the result is correct, that’s a false positive. Leave the code alone.
 
-**⑤ Turn the mistake into a test.** If it happens again, the test catches it first. Go back to a chat that can edit files, and paste this.
+**⑤ Turn the mistake into a test.** If it happens again, the test catches it first. Open another chat that <a href="../tracks/cli/A1-cli-intro.en.md#switch-mode">can edit files</a>, and paste this.
 
 ```text
 Food that isn't in the
@@ -149,7 +151,7 @@ the list misses it.
    five pass.
 ```
 
-Run the two commands again yourself. When you see `Ran 5 tests`, `OK`, and the onion on the list, save your work.
+Run the two commands yourself. When you see `Ran 5 tests`, `OK`, and the onion on the list, save your work.
 
 ```bash
 git add .
@@ -178,7 +180,7 @@ Run the tests and see the red light. Then in `shopping.py`, replace the five lin
 
 </details>
 
-**Four things to remember about reviews**
+**Four things to remember**
 
 - Ask it for mistakes, and it will almost always find some. Fix the ones that give a wrong result first. You can skip the rest.
 - “No problems found” doesn’t mean there are none. Keep running the tests.
@@ -210,7 +212,7 @@ Plans and prices differ, so read the official page before you turn one on. To ru
 <a id="trim"></a>
 ### Exercise 2: A new model? Shorten the rules first
 
-The assistant reads the whole rules file every time it starts. When the file is too long, the rules that matter get overlooked. Many things you had to repeat before, a new model does by itself.
+The assistant reads the whole rules file every time it starts. When the file is too long, the important rules get overlooked. Many things you had to repeat before, a new model does by itself.
 
 **① Practice on these nine rules.** Which can go? Which should stay?
 
@@ -259,6 +261,8 @@ The assistant reads the whole rules file every time it starts. When the file is 
 
 **Add a reason to each rule you keep.** For example, “Write dates with zeros, or they compare wrongly.” When something new comes up, the assistant [can judge it better](https://claude.dev/blog/rethinking-claude-code-best-practices/#remove-unnecessary-instructions).
 
+**Track C**: for steps ② and ③, use the prompt in your program instead, such as `generate()` in the [Starlight Museum project from C2](06-memory-rag.en.md#stage6-museum). Remove one sentence at a time. Ask about the opening hours and ticket price again and see whether the answers get worse. In [C4](07-multi-agent-production.en.md) you’ll write an exam, which makes this comparison more reliable.
+
 **② Now use your own rules file.** Go back to `shopping-list` first. Ask for a list, and don’t let the assistant edit yet.
 
 ```text
@@ -286,13 +290,13 @@ In Claude Code, you can type [`/doctor prompt-audit`](https://code.claude.com/do
 - Did it change a file it shouldn’t?
 - How many times did you correct it?
 
+**No rule marked DELETE?** The five from B3 are already lean. Delete rule 1 and see whether the assistant edits other files too.
+
 After each try, run `git restore shopping.py` to put the recipe back before the next one.
 
 If it’s just as good, save the shorter file. If it’s worse, go back with `git restore RULES_FILE`. Replace `RULES_FILE` with your file name.
 
-**Track C**: do the same with the prompt in your program, such as `generate()` in the [Starlight Museum project from C2](06-memory-rag.en.md#stage6-museum). Remove one sentence at a time. Ask about the opening hours and ticket price again and see whether the answers get worse. In [C4](07-multi-agent-production.en.md) you’ll write an exam, which makes this comparison more reliable.
-
-Anthropic’s engineers found that every extra step [makes up for something the model couldn’t do](https://www.anthropic.com/research/harness-design-long-running-apps) at the time. When the model gets better, remove one step and compare.
+Anthropic’s engineers found that every extra step <a href="https://www.anthropic.com/research/harness-design-long-running-apps">makes up for something the model couldn’t do</a> at the time. When the model gets better, remove one step and compare.
 
 ![New model. Is this step still needed? Pick one step, remove or simplify it, then take the same test. Keep it if the mistake returns, simplify it if fewer steps still pass, remove it if nothing got worse. Permissions, sandbox, audit log, approval and rollback always stay.](../resources/diagrams/model-harness-fit.en.png)
 
@@ -347,7 +351,7 @@ Most of these companies measured their own tools, so your numbers may differ. Th
 </table>
 </div>
 
-Want to understand it before you build your own? Read the [official tutorial](https://platform.claude.com/cookbook/claude-agent-sdk-pr-review-crew-pr-review-crew). One run costs about US$0.25.
+Building review agents? Read the <a href="https://platform.claude.com/cookbook/claude-agent-sdk-pr-review-crew-pr-review-crew">official tutorial</a> first. One run costs about US$0.25.
 
 <small>Data checked: 2026-12-22 UTC</small>
 

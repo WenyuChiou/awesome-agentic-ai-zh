@@ -65,7 +65,7 @@ New to AI assistants? Start with the [shared foundation, Stages 0–3](../README
 
 ### 1. Find two papers
 
-Start with these two free papers.
+Both are free.
 
 | Paper | Who checks the evidence? |
 |---|---|
@@ -82,7 +82,7 @@ A **bibliographic record** lists a title, authors and year. A **Digital Object I
 
 Read beyond the abstract. Mark details you can't check as unverified.
 
-A **Skill** gives an assistant repeatable steps. Try the maintainer’s [AI Research Skills and Zotero Skills](../resources/mcp-skills-catalog.en.md#13-research-workflow-skills-academic--paper--lit). Once installed, your assistant knows names like `paper-summarize`. Or just paste the prompts. Use `zotero-skills` to find saved papers.
+A **Skill** gives an assistant repeatable steps. Try the maintainer’s [AI Research Skills and Zotero Skills](../resources/mcp-skills-catalog.en.md#13-research-workflow-skills-academic--paper--lit). Once installed, your assistant knows names like `paper-summarize`. Or paste the prompts. Use `zotero-skills` to find saved papers.
 
 Check licenses and tool terms first. Keep private data in approved systems. Use `paper-summarize` per paper, or paste this into a chat with text you may share.
 
@@ -216,7 +216,7 @@ Check numbers, datasets and scope. For question 3, find the results. Did the aut
 <tr>
 <td align="left">Ask about one paper in a browser</td>
 <td align="left"><a href="https://notebooklm.google.com/">Gemini Notebook</a> (formerly NotebookLM)</td>
-<td align="left">Return from source uploads to citations</td>
+<td align="left">Citations take you back to your uploads</td>
 <td align="left">⭐⭐⭐⭐⭐</td>
 </tr>
 <tr>
@@ -261,22 +261,9 @@ Read the first two before you upload files.
 <tbody><tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" width="80">History</th><td><div data-field="entry"><strong><a href="https://github.com/langchain-ai/open_deep_research">open_deep_research</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="use">Study an early research agent</div></td><td><div data-field="status">Archived; MIT; historical reference</div><div data-field="limits">Not a current default</div></td></tr></tbody></table>
 </div>
 
-## ✅ Completion check and next stop
-- [ ] I can explain what 51.5% measures.
-- [ ] I compared two papers and wrote one testable question.
-- [ ] I checked all three answers against the text.
-- [ ] I can tell the authors’ claims from guesses.
-- [ ] I uploaded no unapproved Private Data.
-- [ ] I saved sources, questions, tool, date and my judgment.
+## 🙋 Time, costs, and help
 
-**Next stop: pick one.**
-
-- New papers every week? [Turn the checking steps into a Skill](./for-everyday-users.en.md#make-a-skill).
-- Too many papers? Take Track C, from [C1](../stages/03-tool-use-and-hello-agent.en.md) to [C2](../stages/06-memory-rag.en.md).
-- How many answers were right? See [evaluation in C4](../stages/07-multi-agent-production.en.md).
-- Connecting a reference manager? Ask [five questions](../stages/05-claude-code-ecosystem.en.md#before-you-connect) first, then see the [MCP / Skills catalog](../resources/mcp-skills-catalog.en.md).
-
-<details markdown="1"><summary>⏱ Expand: time, accounts, cost, and data safety</summary>
+<details markdown="1"><summary>⏱ Time, accounts, cost, and data safety</summary>
 
 Checking 51.5% takes a few minutes. Practicing again takes about 20–40 minutes. Before using private data, check the requirements of your Institutional Review Board (IRB), institutional policies, contracts and the tool’s terms. Confirm that the data owner has agreed to this use.
 
@@ -285,7 +272,7 @@ Checking 51.5% takes a few minutes. Practicing again takes about 20–40 minutes
 Plans, quotas and account rules change. Check the official pages before you start. This page lists no fixed prices because they go out of date.
 </details>
 <a id="research-workflow-marketplaces"></a><a id="multi-llm-research-stack-maintainer-setup"></a><a id="multi-agent-for-research"></a><a id="workflows-to-master"></a>
-<details markdown="1"><summary>🧪 Expand: turn one-paper practice into a rerunnable workflow</summary>
+<details markdown="1"><summary>🧪 Turn one-paper practice into a rerunnable workflow</summary>
 
 ### Literature inbox
 
@@ -305,7 +292,7 @@ If a colleague reruns your experiment tomorrow, which data, environment, tool, m
 
 Check every claim, citation, table, figure, program and journal rule one by one. AI can be a second pair of eyes. Authors still make the final judgment and disclose how they used it, as the journal’s policy asks.
 </details>
-<details markdown="1"><summary>🧯 Expand: common errors, alternatives, and troubleshooting</summary>
+<details markdown="1"><summary>🧯 Common errors, alternatives, and troubleshooting</summary>
 
 | Problem | What to do first |
 |---|---|
@@ -317,3 +304,18 @@ Check every claim, citation, table, figure, program and journal rule one by one.
 
 Tools can help organize the evidence. You still need to follow IRB and data governance rules, use subject expertise to judge the conclusions and take responsibility for what you publish.
 </details>
+
+## ✅ Completion check and next stop
+- [ ] I can explain what 51.5% measures.
+- [ ] I compared two papers and wrote one testable question.
+- [ ] I checked all three answers against the text.
+- [ ] I can tell the authors’ claims from guesses.
+- [ ] I uploaded no unapproved Private Data.
+- [ ] I saved sources, questions, tool, date and my judgment.
+
+**Next stop: pick one.**
+
+- New papers every week? [Turn the checking steps into a Skill](./for-everyday-users.en.md#make-a-skill).
+- Too many papers? Take Track C, from [C1](../stages/03-tool-use-and-hello-agent.en.md) to [C2](../stages/06-memory-rag.en.md).
+- How many answers were right? See [evaluation in C4](../stages/07-multi-agent-production.en.md).
+- Connecting a reference manager? Ask [five questions](../stages/05-claude-code-ecosystem.en.md#before-you-connect) first, then see the [MCP / Skills catalog](../resources/mcp-skills-catalog.en.md).

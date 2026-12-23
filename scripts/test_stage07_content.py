@@ -58,7 +58,7 @@ CONTROL_DIAGRAM_ALT_MARKERS = {
 CORE_LABELS = {
     "zh-TW": (
         "Agent Harness（執行架構）",
-        "Agent Loop（Agent 迴圈）",
+        "Agent Loop（代理人迴圈）",
         "Workflow Graph（工作流程圖）",
         "Orchestration（編排）",
         "Multi-Agent（多 Agent）",
@@ -100,7 +100,7 @@ CORE_LABELS = {
     ),
     "zh-Hans": (
         "Agent Harness（执行架构）",
-        "Agent Loop（Agent 循环）",
+        "Agent Loop（智能体循环）",
         "Workflow Graph（工作流程图）",
         "Orchestration（编排）",
         "Multi-Agent（多 Agent）",
@@ -110,7 +110,7 @@ CORE_LABELS = {
         "Trajectory（轨迹）",
         "Grader（评分器）",
         "Evaluation Harness（评测执行架构）",
-        "Trace（追踪纪录）",
+        "Trace（追踪记录）",
         "Observability（可观测性）",
         "Guardrail（护栏）",
         "Human Approval（人工批准）",
@@ -122,7 +122,7 @@ CORE_LABELS = {
 }
 CORE_SECTION_HEADINGS = {
     "zh-TW": ("## 🧩 先認識十九個核心詞", "## 🚪 進入條件"),
-    "en": ("## 🧩 Meet Nineteen Core Terms First", "## 🚪 Entry Conditions"),
+    "en": ("## 🧩 Meet nineteen core terms first", "## 🚪 Entry requirements"),
     "zh-Hans": ("## 🧩 先认识十九个核心词", "## 🚪 进入条件"),
 }
 LEGACY_CORE_ANCHORS = {
@@ -152,15 +152,15 @@ CORE_TABLE_HEADERS = {
 }
 EVAL_SECTION_HEADINGS = {
     "zh-TW": (
-        "## 🧪 Eval：先說要什麼，再決定怎麼評",
+        "## 📏 Eval：先說要什麼，再決定怎麼評",
         "## 🔎 Observability：出錯時看得見是哪一步",
     ),
     "en": (
-        "## 🧪 Eval: State What Good Means, Then Decide How to Grade",
-        "## 🔎 Observability: See Which Step Failed",
+        "## 📏 Eval: state what good means, then decide how to grade",
+        "## 🔎 Observability: see which step failed",
     ),
     "zh-Hans": (
-        "## 🧪 Eval：先说要什么，再决定怎么评",
+        "## 📏 Eval：先说要什么，再决定怎么评",
         "## 🔎 Observability：出错时看得见是哪一步",
     ),
 }
@@ -400,25 +400,25 @@ BOUNDARY_HEADINGS = {
         "## 🏗 Agent Harness：先把安全工作間準備好",
         "## 🔁 Agent Loop：做一步、看結果，再決定",
         "## 🗺 Workflow Graph：遇到岔路時知道往哪走",
-        "## 🧪 Eval：先說要什麼，再決定怎麼評",
+        "## 📏 Eval：先說要什麼，再決定怎麼評",
         "## 🔎 Observability：出錯時看得見是哪一步",
         "## 🛑 Approval、Checkpoint、Resume 與 Recovery：先停，再安全繼續",
     ),
     "en": (
-        "## 🧭 Harness, Loop, Graph, and Eval: How They Work Together",
-        "## 🏗 Agent Harness: Prepare the Safe Workspace",
-        "## 🔁 Agent Loop: Act, Observe, Then Decide",
-        "## 🗺 Workflow Graph: Know Where to Go at a Branch",
-        "## 🧪 Eval: State What Good Means, Then Decide How to Grade",
-        "## 🔎 Observability: See Which Step Failed",
-        "## 🛑 Approval, Checkpoint, Resume, and Recovery: Stop, Then Continue Safely",
+        "## 🧭 Harness, loop, graph, and eval: how they work together",
+        "## 🏗 Agent harness: prepare the safe workspace",
+        "## 🔁 Agent loop: act, observe, then decide",
+        "## 🗺 Workflow graph: know where to go at a branch",
+        "## 📏 Eval: state what good means, then decide how to grade",
+        "## 🔎 Observability: see which step failed",
+        "## 🛑 Approval, checkpoint, resume, and recovery: stop, then continue safely",
     ),
     "zh-Hans": (
         "## 🧭 Harness、Loop、Graph 与 Eval 怎么合作？",
         "## 🏗 Agent Harness：先把安全工作间准备好",
         "## 🔁 Agent Loop：做一步、看结果，再决定",
         "## 🗺 Workflow Graph：遇到岔路时知道往哪走",
-        "## 🧪 Eval：先说要什么，再决定怎么评",
+        "## 📏 Eval：先说要什么，再决定怎么评",
         "## 🔎 Observability：出错时看得见是哪一步",
         "## 🛑 Approval、Checkpoint、Resume 与 Recovery：先停，再安全继续",
     ),
@@ -501,9 +501,9 @@ def test_six_real_exercises_exist_and_the_four_step_core_path_is_visible(
 
 
 PRODUCTION_PATH_HEADINGS = {
-    "zh-TW": "## 🛡 完整上線路線：Eval → Observability → Approval／Recovery → Deploy",
-    "en": "## 🛡 Complete Production Route: Eval → Observability → Approval / Recovery → Deploy",
-    "zh-Hans": "## 🛡 完整上线路线：Eval → Observability → Approval／Recovery → Deploy",
+    "zh-TW": "## 🚀 完整上線路線：Eval → Observability → Approval／Recovery → Deploy",
+    "en": "## 🚀 Complete production route: Eval → Observability → Approval / Recovery → Deploy",
+    "zh-Hans": "## 🚀 完整上线路线：Eval → Observability → Approval／Recovery → Deploy",
 }
 
 

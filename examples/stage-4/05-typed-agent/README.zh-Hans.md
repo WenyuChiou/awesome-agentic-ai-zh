@@ -2,7 +2,7 @@
   <a href="./README.md">繁體中文</a> | <strong>简体中文</strong> | <a href="./README.en.md">English</a>
 </div>
 
-# 练习 5：型别安全 agent（Pydantic AI structured output）
+# 练习 5：答案格式不对，就挡下来（Pydantic AI）
 
 对应 [C3 — Workflow Graph 与 Agent 框架](../../../stages/04-agent-frameworks.zh-Hans.md) 练习 5。
 > 🎓 **学习模式**：先运行提供的 `starter.py`（`python starter.py`），然后只改一个小地方，再重新运行现有测试 `python test.py`。如果测试失败，就撤销或修正这一个改动，再试一次。不需要重命名文件，也不需要重写整份解答。完整方法见 [`docs/HOW_TO_USE.zh-Hans.md`](../../../docs/HOW_TO_USE.zh-Hans.md)。
@@ -27,11 +27,11 @@ class AnswerWithConfidence(BaseModel):
 
 Pydantic AI 把 **schema validation（格式规则检查）** 放进程序：LLM 不照 schema 时，framework 可以拒绝或重试。它能检查形状，**不能证明答案内容是真的**。
 
-## 怎么跑 — 两条路径
+## 怎么跑 — 两种版本
 
 > ⚠️ **每个练习都要有自己的 Python 3.11 `.venv`。** 不要把这题的 Pydantic 需求与 CrewAI 练习混装。
 
-### Path A（默认、本机免费）
+### 本地版（默认、免费）
 
 先打开 Ollama。需要手动启动时，**另开一个终端**运行 `ollama serve`，让那个窗口保持打开，再回到原来的窗口。
 
@@ -44,7 +44,7 @@ ollama pull qwen2.5:3b
 
 预算：模型 API 是 **$0**；本机硬件、电力与重试时间仍有成本。
 
-### Path B（Anthropic、比较云端结果）
+### 云端版（Anthropic、拿来比较）
 
 ```powershell
 $env:ANTHROPIC_API_KEY="sk-ant-..."
@@ -77,7 +77,7 @@ export ANTHROPIC_API_KEY="sk-ant-..."
 
 ```powershell
 .\.venv\Scripts\python.exe test.py # 官方 TestModel + schema 边界
-.\.venv\Scripts\python.exe test_anthropic.py # Anthropic 设定 + 相同输出契约
+.\.venv\Scripts\python.exe test_anthropic.py # Anthropic 设置 + 相同输出契约
 ```
 
 `test.py` 直接验 `AnswerWithConfidence` 对非法资料（confidence > 1.0、type 不对、sources 不是 list）的 ValidationError——不需要打 LLM、纯 type 层测试。
@@ -101,7 +101,7 @@ C3 练习 5：schema = Pydantic model in code
 | LLM 偶尔少字段 | 你的下游 code 要 try/except | 自动 retry 直到符合 |
 | 型别错（confidence="high"） | 下游 crash | Pydantic ValidationError、retry |
 | 边界错（confidence=1.5） | 下游用错误值 | 拒绝、retry |
-| 多余字段 | 依你的 parser 而定 | 依 Pydantic model 设定处理 |
+| 多余字段 | 依你的 parser 而定 | 依 Pydantic model 设置处理 |
 
 **结论**：下游程序需要固定字段时，typed output 很有用。C1 练习 6 教 schema 设计；这题把 schema 变成 runtime contract，再提醒你补上事实核对。
 
@@ -119,7 +119,7 @@ result = agent.run_sync(question)
 answer: AnswerWithConfidence = result.output # 已验证的对象
 ```
 
-**重点**：framework 把 Pydantic schema 转成 structured output 指示，执行 validation，失败时依设定重试。重试成功只表示格式合格。
+**重点**：framework 把 Pydantic schema 转成 structured output 指示，执行 validation，失败时依设置重试。重试成功只表示格式合格。
 
 ### Field constraints
 
@@ -137,7 +137,7 @@ Agent(..., retries=3) # default 1，可调
 
 Pydantic AI 看到 ValidationError、会把错误信息塞回 prompt、要求 LLM 重产。
 
-## 两个 path 观察重点
+## 两种版本的观察重点
 
 | 观察项 | Anthropic Claude haiku | Ollama qwen2.5:3b |
 |---|---|---|
@@ -153,7 +153,7 @@ Pydantic AI 看到 ValidationError、会把错误信息塞回 prompt、要求 LL
 
 - **`output_type` 太复杂**：nested model 越深越难产生与维护。先用最少必要字段，再用评测决定是否拆分
 - **缺 `description`**：`Field(...)` 没写 `description=`、LLM 看不到字段用途、易误填
-- **`retries=0`**：失败就 raise。重试次数要依费用、延迟与失败模式设定，并保留上限
+- **`retries=0`**：失败就 raise。重试次数要依费用、延迟与失败模式设置，并保留上限
 - **小 model + 深 nested**：qwen2.5:3b 可能 retry 多次仍不对。换大 model 或扁平 schema
 
 ## 想看更聪明的答案？

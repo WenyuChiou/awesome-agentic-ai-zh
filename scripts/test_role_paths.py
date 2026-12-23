@@ -398,7 +398,7 @@ RESOURCE_LICENSE_OR_SERVICE = {
     "https://instinct.com/": {"zh-TW": "商業服務", "en": "commercial service", "zh-Hans": "商业服务"},
     "https://tab.bot/": {"zh-TW": "商業服務", "en": "commercial service", "zh-Hans": "商业服务"},
     "https://www.tomo.ai/about": {"zh-TW": "商業服務", "en": "commercial service", "zh-Hans": "商业服务"},
-    "https://poke.com/": {"zh-TW": "訊息式個人代理", "en": "messaging personal agent", "zh-Hans": "消息式个人代理"},
+    "https://poke.com/": {"zh-TW": "訊息式個人助手", "en": "messaging personal agent", "zh-Hans": "消息式个人助手"},
     "https://learn.chatgpt.com/docs/dots": {"zh-TW": "商業雲端服務", "en": "commercial cloud service", "zh-Hans": "商业云服务"},
     "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/": {"zh-TW": "商業雲端服務", "en": "commercial cloud service", "zh-Hans": "商业云服务"},
     "https://docs.grok.com/grok-bot/overview": {"zh-TW": "商業雲端服務", "en": "commercial cloud service", "zh-Hans": "商业云服务"},
@@ -459,7 +459,7 @@ RESOURCE_LICENSE_OR_SERVICE = {
     "https://github.com/khoj-ai/khoj": "AGPL-3.0",
     "https://github.com/lobehub/lobehub": "LobeHub Community License",
     "https://github.com/Mintplex-Labs/anything-llm": "MIT",
-    "https://modelcontextprotocol.io/registry/about": {"zh-TW": "官方 metadata 服務", "en": "official metadata service", "zh-Hans": "官方 metadata 服务"},
+    "https://modelcontextprotocol.io/registry/about": {"zh-TW": "官方目錄", "en": "official list", "zh-Hans": "官方目录"},
     "https://claude.ai": {"zh-TW": "商業雲端服務", "en": "commercial cloud service", "zh-Hans": "商业云服务"},
     "https://chatgpt.com": {"zh-TW": "商業雲端服務", "en": "commercial cloud service", "zh-Hans": "商业云服务"},
     "https://gemini.google.com": {"zh-TW": "商業雲端服務", "en": "commercial cloud service", "zh-Hans": "商业云服务"},
@@ -476,7 +476,7 @@ RESOURCE_LIMIT_TOKENS = {
     "https://www.tomo.ai/about": {"zh-TW": "群聊", "en": "groups include others’ data", "zh-Hans": "群聊"},
     "https://poke.com/": {"zh-TW": "Maximum Privacy", "en": "Maximum Privacy", "zh-Hans": "Maximum Privacy"},
     "https://learn.chatgpt.com/docs/dots": {"zh-TW": "方案", "en": "plan", "zh-Hans": "方案"},
-    "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/": {"zh-TW": "批准", "en": "approval", "zh-Hans": "批准"},
+    "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/": {"zh-TW": "核准", "en": "approval", "zh-Hans": "批准"},
     "https://docs.grok.com/grok-bot/overview": {"zh-TW": "共用", "en": "share", "zh-Hans": "共享"},
     "https://notebooklm.google.com/": {"zh-TW": "citation", "en": "citations", "zh-Hans": "引用"},
     "https://www.zotero.org/": {"zh-TW": "研究品質", "en": "research quality", "zh-Hans": "研究质量"},
@@ -858,6 +858,8 @@ def test_visible_path_is_progressive_and_keeps_core_terms(role: str, locale: str
     assert positions == sorted(positions)
     terms = visible.split("## 🧩", 1)[1].split("\n## ", 1)[0]
     for term in CORE_TERMS[role]:
+        # English pages use a plain slash, Chinese pages the full-width one.
+        term = term.replace("／", "/") if locale == "en" else term
         # A term is bold in a list, or alone in a bold table cell after its Chinese name.
         cell = rf"<td><strong>(?:[\u4e00-\u9fff]+（{re.escape(term)}）|{re.escape(term)})</strong></td>"
         assert f"**{term}" in terms or re.search(cell, terms), term
@@ -1000,7 +1002,8 @@ def test_knowledge_worker_distinguishes_apps_mcp_and_automation(locale: str) -> 
     visible = _without_details(text)
     for url in KNOWLEDGE_WORKER_REQUIRED_READING_URLS:
         assert url in visible
-    for term in ("App／Connector", "MCP Server", "Workflow Automation", "Approval Gate"):
+    connector = "App/Connector" if locale == "en" else "App／Connector"
+    for term in (connector, "MCP Server", "Workflow Automation", "Approval Gate"):
         assert f"**{term}" in visible
     assert re.search(r"App.{0,220}MCP Server.{0,220}Workflow Automation", visible, re.DOTALL | re.IGNORECASE)
     assert re.search(r"connector.{0,120}(app|renam)|連接器.{0,120}(App|改稱)|连接器.{0,120}(App|改称)", visible, re.DOTALL | re.IGNORECASE)
@@ -1321,9 +1324,9 @@ def test_everyday_user_personal_agents_are_visible_products_with_scoped_verifica
     assert "2026-09-22" not in text
     assert "GraphBOT" not in text and "GraphBot" not in text
     product, model, fictional, no_account = {
-        "zh-TW": ("Muse 是個人 Agent", "Muse Spark 是模型", "虛構", "**先不要連帳號。**"),
+        "zh-TW": ("Muse 是個人助手", "Muse Spark 是模型", "虛構", "**先不要連帳號。**"),
         "en": ("Muse is the personal Agent", "Muse Spark is the model", "fictional", "**Don’t connect an account yet.**"),
-        "zh-Hans": ("Muse 是个人 Agent", "Muse Spark 是模型", "虚构", "**先不要连账号。**"),
+        "zh-Hans": ("Muse 是个人助手", "Muse Spark 是模型", "虚构", "**先不要连账号。**"),
     }[locale]
     assert product in details and model in details
     assert fictional in visible.split("## 🎯", 1)[0]
@@ -1350,7 +1353,7 @@ def test_everyday_user_muse_shows_taiwan_and_keeps_action_approval(locale: str) 
     visible = _without_details(PAGES["everyday-user"][locale].read_text(encoding="utf-8"))
     row = _row_for_url(visible, url)
     taiwan, approval = {
-        "zh-TW": ("台灣", "發布、傳送與花費前須請你批准"),
+        "zh-TW": ("台灣", "發布、傳送與花費前須請你核准"),
         "en": ("Taiwan", "asks before publishing, sending, or spending"),
         "zh-Hans": ("台湾", "发布、发送与花费前须请你批准"),
     }[locale]
@@ -1396,7 +1399,7 @@ PERSONAL_AGENT_RESOURCE_URLS = OFFICIAL_PERSONAL_AGENT_RESOURCE_URLS + (
       "zh-Hans": ("18 岁", "模型训练", "退出", "例外", "不要假设")}),
     ("https://tab.bot/", "Terrasoft",
      ("https://tab.bot/terms", "https://tab.bot/security"),
-     {"zh-TW": ("private beta", "候補不保證", "交易與批准", "密碼及卡號"),
+     {"zh-TW": ("private beta", "候補不保證", "交易與核准", "密碼及卡號"),
       "en": ("private beta", "guarantees neither", "transaction-specific approval", "passwords or card details"),
       "zh-Hans": ("private beta", "候补不保证", "交易与批准", "密码及卡号")}),
     ("https://www.tomo.ai/about", "Mapo Labs", ("https://www.tomo.ai/privacy",),
@@ -1484,10 +1487,10 @@ def test_personal_agent_resource_rows_name_an_audience_and_teaching_role(locale:
 def test_personal_agent_ratings_disclose_untested_comparisons_and_documented_teaching_value(locale: str) -> None:
     intro = _resource_intro(locale)
     required = {
-        "zh-TW": ("三星是可互相比較的選讀範例", "產品未實測", "評分依官方文件的教學價值"),
+        "zh-TW": ("三顆星是選讀，可以互相比著看", "產品沒有實測", "評分只看官方文件"),
         "en": ("Three stars mark optional examples to compare", "We haven’t tested these products",
                "Stars show teaching value, based on documentation"),
-        "zh-Hans": ("三星是可互相比较的选读范例", "产品未实测", "评分依官方文档的教学价值"),
+        "zh-Hans": ("三颗星是选读，可以互相比着看", "产品没有实测", "评分只看官方文档"),
     }[locale]
     for term in required:
         assert term in intro, (locale, term)
@@ -1687,6 +1690,12 @@ def test_freshness_urls_and_legacy_landings_are_mirrored(role: str) -> None:
             "en": "[← Back to the main route](../README.en.md)",
             "zh-Hans": "[← 回到主路线](../README.zh-Hans.md)",
         }[locale]
+        if role == "everyday-user":  # Track A follows Stage 3, like the footer says.
+            expected_return = {
+                "zh-TW": '<a href="../stages/tools-and-skills.md">← Stage 3 工具與技能</a>',
+                "en": '<a href="../stages/tools-and-skills.en.md">← Stage 3 Tools and skills</a>',
+                "zh-Hans": '<a href="../stages/tools-and-skills.zh-Hans.md">← Stage 3 工具与技能</a>',
+            }[locale]
         visible = _without_details(text)
         assert expected_return in visible
         assert visible.index(expected_return) < visible.index("## 📌")
@@ -1716,12 +1725,12 @@ def test_teacher_tools_require_school_approval_and_use_current_product_names() -
     approval_labels = {
         "zh-TW": "需由學校核准的教師雲端工具",
         "en": "Teacher cloud tools requiring school approval",
-        "zh-Hans": "需由学校核准的教师云工具",
+        "zh-Hans": "需由学校批准的教师云工具",
     }
     misleading_labels = {
         "zh-TW": "學校核准工具",
         "en": "School-approved tools",
-        "zh-Hans": "学校核准工具",
+        "zh-Hans": "学校批准工具",
     }
     current_url = "https://support.google.com/gemininotebook/answer/16337734?hl=en"
     for locale, page in PAGES["teacher"].items():

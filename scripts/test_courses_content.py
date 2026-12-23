@@ -324,9 +324,10 @@ def test_readme_router_and_maintainer_docs_describe_the_new_course_shape() -> No
     }
     for locale, page in READMES.items():
         text = page.read_text(encoding="utf-8")
-        visible = _without_details(text)
-        assert "resources/courses" in visible
-        assert expected[locale].casefold() in visible.casefold()
+        assert "resources/courses" in _without_details(text)
+        # The list of ten entries opens from its title, and this row says what the page is for.
+        row = next(line for line in text.splitlines() if "<tr>" in line and "resources/courses" in line)
+        assert expected[locale].casefold() in row.casefold()
         assert "10 門 credible" not in text
         assert "10 credible cert-granting" not in text
         assert "10 门 credible" not in text

@@ -1,9 +1,11 @@
 from __future__ import annotations
 
 import importlib.util
+import re
 from pathlib import Path
 
 import pytest
+import yaml
 
 from mkdocs_hooks import _quick_guide, _theme_roadmap_link, enhance_diagram_html
 
@@ -98,6 +100,50 @@ def test_book_arrows_follow_each_track() -> None:
     assert {page for page, _ in book_links.ARROWS} | targets <= chapters
 
 
+def _site_menu() -> tuple[list[tuple[str, object]], dict[str, dict[str, str]]]:
+    """Return every menu entry and the translated labels, without running MkDocs tags."""
+    text = (Path(__file__).resolve().parents[1] / "mkdocs.yml").read_text(encoding="utf-8")
+    config = yaml.load(text, Loader=yaml.BaseLoader)
+
+    def entries(items):
+        for item in items:
+            for label, target in item.items():
+                yield label, target
+                if isinstance(target, list):
+                    yield from entries(target)
+
+    i18n = next(plugin["i18n"] for plugin in config["plugins"] if "i18n" in plugin)
+    labels = {lang["locale"]: lang.get("nav_translations", {}) for lang in i18n["languages"]}
+    return list(entries(config["nav"])), labels
+
+
+@pytest.mark.parametrize("locale", ["en", "zh-Hans"])
+def test_every_menu_label_is_translated(locale: str) -> None:
+    """A new menu entry must not show Traditional Chinese on the other two sites."""
+    entries, labels = _site_menu()
+    chinese = re.compile(r"[\u4e00-\u9fff]")
+    needed = {label for label, _ in entries if chinese.search(label)}
+    assert needed and not needed - labels[locale].keys()
+    if locale == "en":
+        assert not [text for text in labels[locale].values() if chinese.search(text)]
+
+
+def test_every_lesson_in_the_menu_has_three_languages() -> None:
+    root = Path(__file__).resolve().parents[1]
+    # Maintenance pages stay in one language. The build stages the README as about.md.
+    single = {"CONTRIBUTORS.md", "branches/DESIGN.md", "CHANGELOG.md"}
+    entries, _ = _site_menu()
+    pages = {str(target) for _, target in entries if str(target).endswith(".md")}
+    assert single < pages
+    missing = [
+        stem + suffix
+        for stem in sorted(page.removesuffix(".md").replace("about", "README") for page in pages - single)
+        for suffix in (".md", ".en.md", ".zh-Hans.md")
+        if not (root / (stem + suffix)).is_file()
+    ]
+    assert missing == []
+
+
 def test_quick_guide_keeps_locale_and_existing_fragments() -> None:
     html = (
         '<h1 id="guide">Guide</h1><p>Introduction.</p>'
@@ -153,10 +199,41 @@ def test_illustrated_sections_keep_anchors_and_plain_navigation() -> None:
     assert 'aaz-glyph--reading" aria-hidden="true"></span> 阅读' in page
     assert '<span class="md-ellipsis">\n  個人助手</span>' in page
     assert 'aria-label="個人助手"' in page
-    assert page[page.index("<pre>"):] == src[src.index("<pre>"):]
+    code_and_stars = src[src.index("<pre>"):src.index("<h3>⚠️")]
+    assert code_and_stars in page
+    # A warning keeps its own sign. A second line of the title starts below the words, not below the sign.
+    assert page.endswith(
+        '<h3><span class="aaz-section-mark">⚠️</span> Warning</h3>'
+        '<h3><span class="aaz-section-mark">🛑</span> Stop</h3><h3>⭐⭐ Rating</h3>'
+    )
     assert '<h2 id="-advanced"><span class="aaz-glyph aaz-section-glyph aaz-glyph--tools"' in page
     assert '<span class="md-ellipsis">Advanced extensions</span>' in page
     assert illustrate_sections(page) == page
+    # In a list of closed titles, the goal and the curated projects must not look alike.
+    for title in ("精選 Projects", "精选 Projects", "Curated projects", "Featured projects"):
+        assert "aaz-glyph--knowledge-worker" in illustrate_sections(f"<h2>🎯 {title}</h2>")
+    assert "aaz-glyph--goal" in illustrate_sections("<h2>🎯 學習目標</h2>")
+
+
+ROOT = Path(__file__).resolve().parent.parent
+READER_PAGES = yaml.safe_load((ROOT / "scripts/reader-ux-pages.yml").read_text(encoding="utf-8"))["pages"]
+
+
+@pytest.mark.parametrize("page", READER_PAGES, ids=lambda page: page["id"])
+def test_two_sections_in_a_row_never_show_the_same_picture(page: dict) -> None:
+    """A closed lesson is a list of titles, so equal pictures look like one section shown twice."""
+    from mkdocs_hooks import illustrate_sections
+
+    for name in (page["canonical"], *page["mirrors"].values()):
+        text = re.sub(r"^(\s*)(`{3,}|~{3,}).*?^\1\2", "", (ROOT / name).read_text(encoding="utf-8"), flags=re.M | re.S)
+        previous = None
+        for title in re.findall(r"^## (.+)$", text, re.M):
+            shown = illustrate_sections(f"<h2>{title}</h2>")
+            picture = re.search(r"aaz-glyph--([\w-]+)|/course/([\w-]+)\.webp", shown)
+            picture = picture and (picture[1] or picture[2])
+            assert not picture or picture != previous, f"{name}: “{title}” repeats the picture above it"
+            previous = picture
+
 
 def test_illustrated_notes_preserve_code_status_and_ratings() -> None:
     from mkdocs_hooks import illustrate_sections

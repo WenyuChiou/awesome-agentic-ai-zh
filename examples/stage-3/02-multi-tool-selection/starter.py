@@ -1,4 +1,4 @@
-"""練習 2：多工具選擇 — Path A（Ollama 預設、本機免費）。
+"""練習 2：三個工具，選對一個 — 本機版（Ollama 預設、免費）。
 
 讓本機 qwen2.5:3b 在 3 個 tool（web_search / calculator / calendar_lookup）裡選一個。
 重點不是工具強不強，是觀察 schema 的 description / 參數 / required 如何引導模型選對。

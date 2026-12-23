@@ -10,7 +10,7 @@
 
 ## 📌 這條路幫你做什麼
 
-新同事照著專案的說明檔 `README.md` 安裝，讀到一半就卡住了。你可以請 AI 程式助手找出容易讓人誤會的地方。這次只改一句，看看改完有沒有更清楚，也檢查指令有沒有被改動。
+新同事照著專案的說明檔 `README.md` 安裝，讀到一半就卡住了。你可以請程式開發助手找出容易讓人誤會的地方。這次只改一句，看看改完有沒有更清楚，也檢查指令有沒有被改動。
 
 <a id="choose-your-route"></a>
 ### 接下來走哪一條？
@@ -46,12 +46,12 @@
 ## 🧩 八個核心詞
 
 - **IDE／Surface（整合開發環境／操作介面）**：你可以在 IDE 裡寫程式、找錯誤。Surface 指你在哪裡操作助手，例如終端機、編輯器或網頁。能在 IDE 裡用，不代表它只能在 IDE 裡工作。
-- **Coding Agent／Harness（程式代理／執行架構）**：程式代理會讀檔、用工具改程式，再看執行結果。Harness 把模型、工具和規則接在一起。只開放讀取時，助手就不能寫檔。兩者常放在同一產品裡，但不是同一個意思。
+- **Coding Agent／Harness（程式開發助手／執行架構）**：程式開發助手會讀檔、用工具改程式，再看執行結果。Harness 把模型、工具和規則接在一起。只開放讀取時，助手就不能寫檔。兩者常放在同一產品裡，但不是同一個意思。
 - **Provider／Router（供應商／路由器）**：供應商提供模型服務。路由器負責把請求轉給合適的供應商。專案的檔案權限要另外設定。
 - **Model／Runtime（模型／執行環境）**：模型產生文字或程式碼。執行環境讓模型在你的電腦或伺服器上運作。裝好執行環境，還得另外接上工具才能改檔。
 - **Sandbox（沙箱）**：限制程式能讀寫哪些檔案、能否連網。先看執行環境是否真的啟用限制。只在提示詞寫「請勿改檔」，程式可能仍有寫入權限。
-- **Approval（人工批准）**：測試通過後，推送（push）、合併（merge）或部署（deploy）前，仍要先取得同意。
-- **Diff／Rollback（差異／回復）**：先看 Diff，確認哪些檔案改了什麼。需要回復時，先確認會撤銷哪些變更，再執行 Rollback。
+- **Approval（人工核准）**：測試通過後，推送（push）、合併（merge）或部署（deploy）前，仍要先取得同意。
+- **Diff／Rollback（差異／還原）**：先看 Diff，確認哪些檔案改了什麼。需要還原時，先確認會撤銷哪些變更，再執行 Rollback。
 - **Eval／Observability（評測／可觀察性）**：用同一組案例評測結果。想知道哪一步出了錯，就查執行軌跡、紀錄、費用和錯誤訊息。
 
 ### OpenCode、Pi、OpenRouter、Ollama 差在哪裡？
@@ -72,7 +72,8 @@
 <a id="code-review"></a>
 
 <a id="first-exercise"></a>
-## 🛠 第一個練習：完成一次可回復的小改
+<a id="-第一個練習完成一次可回復的小改"></a>
+## 🛠 第一個練習：完成一次可還原的小改
 
 找一個練習用的 Git 專案，確認 `README.md` 已經納入版本管理。在專案資料夾執行 `git status --short`。如果列出任何檔案，先換一份乾淨的練習專案。再把這段貼給助手。
 
@@ -81,7 +82,7 @@
 找一句容易誤會的說明。
 列出原句和建議改法，
 保留原意和所有指令。
-怎麼檢查？怎麼復原？
+怎麼檢查？怎麼還原？
 
 等我明確同意才能寫檔。
 只改我同意的那一句。
@@ -101,7 +102,7 @@ git diff --check
 
 第一行應該只列出 `README.md`。第二行用來逐字比對，尤其要看指令有沒有變。第三行檢查多餘的空白等格式問題。專案如果有文件測試（test），也跑一次。
 
-想**復原**（rollback）？確認沒人接著改過這句，再用編輯器把原句放回去，存檔後重跑第一行。這次應該沒有輸出。不要用會清掉整個工作區的指令。
+想**還原**（rollback）？確認沒人接著改過這句，再用編輯器把原句放回去，按儲存後重跑第一行。這次應該沒有輸出。不要用會清掉整個工作區的指令。
 
 <a id="推薦工具"></a>
 <a id="tier-升級路徑"></a>
@@ -144,15 +145,15 @@ git diff --check
 <td align="left">適合把 Coding Agent、Provider 與 Router 分開理解</td>
 </tr>
 <tr>
-<td align="left">從 IDE 開始並逐步批准</td>
+<td align="left">從 IDE 開始並逐步核准</td>
 <td align="left"><a href="https://github.com/cline/cline"><img class="aaz-brand-icon" src="../resources/ui/brands/cline.svg" alt='' width="24" height="24" align="middle" /> Cline</a></td>
-<td align="left">可以練習逐步批准工具、檔案與 browser 操作</td>
+<td align="left">可以練習逐步核准工具、檔案與 browser 操作</td>
 </tr>
 </tbody>
 </table>
 </div>
 
-不要只問「哪個最強」。先問：它能看到哪些檔案、能跑哪些命令、是否能連網、誰批准高風險動作，以及失敗時怎麼回復。
+不要只問「哪個最強」。先問：它能看到哪些檔案、能跑哪些命令、是否能連網、誰核准高風險動作，以及失敗時怎麼還原。
 
 ## 📖 必修閱讀
 
@@ -187,7 +188,7 @@ git diff --check
 <tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/pi.svg" alt='' width="24" height="24" align="middle" /> <strong><a href="https://github.com/earendil-works/pi">pi</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding agent／harness</div><div data-field="surface"><strong>主要 Surface：</strong>terminal／SDK／RPC</div><div data-field="use">從小核心加 extensions、skills 與自訂流程</div></td><td><div data-field="status">活躍；MIT；沒有內建 sandbox，要自行隔離</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://github.com/Aider-AI/aider">aider</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding agent／pair programmer</div><div data-field="surface"><strong>主要 Surface：</strong>CLI</div><div data-field="use">用 Git diff、commit 與 undo 管理小改</div></td><td><div data-field="status">可用，更新較慢。Apache-2.0。自動提交時仍要保留 Git hook 和人工審查</div></td></tr>
 <tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/goose.svg" alt='' width="24" height="24" align="middle" /> <strong><a href="https://github.com/aaif-goose/goose">goose</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding／general agent</div><div data-field="surface"><strong>主要 Surface：</strong>CLI／desktop／API</div><div data-field="use">連接 Providers、MCP 與 extensions</div></td><td><div data-field="status">活躍；Apache-2.0；先從低權限 extension 開始</div></td></tr>
-<tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/cline.svg" alt='' width="24" height="24" align="middle" /> <strong><a href="https://github.com/cline/cline">cline</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding agent</div><div data-field="surface"><strong>主要 Surface：</strong>IDE／CLI／SDK</div><div data-field="use">逐步批准工具、檔案與 browser 操作</div></td><td><div data-field="status">活躍；Apache-2.0；IDE Surface 本身不是安全保證</div></td></tr>
+<tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/cline.svg" alt='' width="24" height="24" align="middle" /> <strong><a href="https://github.com/cline/cline">cline</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding agent</div><div data-field="surface"><strong>主要 Surface：</strong>IDE／CLI／SDK</div><div data-field="use">逐步核准工具、檔案與 browser 操作</div></td><td><div data-field="status">活躍；Apache-2.0；IDE Surface 本身不是安全保證</div></td></tr>
 <tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/openhands.svg" alt='' width="24" height="24" align="middle" /> <strong><a href="https://github.com/OpenHands/OpenHands">OpenHands</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>software-development agent platform</div><div data-field="surface"><strong>主要 Surface：</strong>web／CLI／SDK／cloud</div><div data-field="use">在隔離環境中處理較完整的 issue</div></td><td><div data-field="status">活躍；MIT；任務越大越需要 checkpoint 與人工 review</div></td></tr>
 </tbody>
 <tbody>
@@ -200,25 +201,10 @@ git diff --check
 </table>
 </div>
 
-<a id="也適用其他分支"></a>
-
-## ✅ 完成檢查與下一站
-
-- [ ] 我能說出 Coding Agent／Harness、Router 與 Local Model Runtime 的差別。
-- [ ] 助手先提出改法，等我同意才改那一句。
-- [ ] 我檢查過修改前後的差異，也跑過格式檢查。
-- [ ] 我能只復原這一句。助手沒有推送、合併或部署。
-
-**下一站，挑一個。**
-
-- 每次都要重講規則：到 [B3](../tracks/cli/A2-cli-workflow.md) 存規則、做 Skill。
-- 想接資料庫或文件：到 [B4](../stages/05-claude-code-ecosystem.md)，先練只讀的連接。
-- 怕它改壞卻沒人發現：到 [B、C 共用](../stages/harness-and-loop.md#harness)，加存檔前檢查，再[請另一個助手挑錯](../stages/review-and-trim.md#review)。
-- 自己做的 Agent 要給別人用：到 [C4](../stages/07-multi-agent-production.md) 做評測、紀錄和復原。
-- 還在挑工具：看 [CLI 助手指南](../resources/cli-agents-guide.md)。
+## 🙋 時間、費用與常見問題
 
 <details markdown="1">
-<summary>⏱ 展開：時間、環境、費用與 secret 邊界</summary>
+<summary>⏱ 時間、環境、費用與 secret 邊界</summary>
 
 第一個練習約需 20–40 分鐘。使用可丟棄 repo 或新 branch，先看 `git status`，不要把同事或另一個工具正在修改的檔案交給代理覆蓋。
 
@@ -233,11 +219,11 @@ git diff --check
 <a id="3-個具體-workflow-recipe"></a>
 
 <details markdown="1">
-<summary>🧪 展開：從每日小改走到團隊 workflow</summary>
+<summary>🧪 從每日小改走到團隊 workflow</summary>
 
 ### 每日開發
 
-`plan → 人工批准 → 小改 → diff → test → review → commit`。每一步都能停下來，才容易找到錯在哪裡。
+`plan → 人工核准 → 小改 → diff → test → review → commit`。每一步都能停下來，才容易找到錯在哪裡。
 
 ### PR review
 
@@ -245,7 +231,7 @@ git diff --check
 
 ### CI
 
-CI agent 使用唯讀 token、最小 repository 權限與固定輸入。Issue、PR 或網頁文字不能直接變成可執行命令。發布、merge 與 secrets 保留額外批准。
+CI agent 使用唯讀 token、最小 repository 權限與固定輸入。Issue、PR 或網頁文字不能直接變成可執行命令。發布、merge 與 secrets 保留額外核准。
 
 ### 批次重構
 
@@ -256,7 +242,7 @@ CI agent 使用唯讀 token、最小 repository 權限與固定輸入。Issue、
 <a id="常見踩坑anti-patterns"></a>
 
 <details markdown="1">
-<summary>🧯 展開：常見錯誤、替代方案與 rollback</summary>
+<summary>🧯 常見錯誤、替代方案與 rollback</summary>
 
 <div align="center" markdown="1">
 
@@ -264,8 +250,8 @@ CI agent 使用唯讀 token、最小 repository 權限與固定輸入。Issue、
 |:---|:---|
 | 看到 IDE 畫面就以為工具只能在 IDE 用 | 分開看核心身分與所有 Surface |
 | 把 OpenRouter、Ollama、OpenCode 當同一類 | Router、Runtime、Coding Agent 分開選 |
-| 工具說 Test 綠就直接接受 | 自己讀 Diff、確認 Test 覆蓋需求，再人工批准 |
-| 用固定行數判斷安全 | 看範圍、可測性、可回復性與 Diff 是否可讀 |
+| 工具說 Test 綠就直接接受 | 自己讀 Diff、確認 Test 覆蓋需求，再人工核准 |
+| 用固定行數判斷安全 | 看範圍、可測性、能不能還原與 Diff 是否可讀 |
 | Aider 自動 commit 就跳過 hook | 明確啟用 repo 需要的 verify／hook，再走正常 review gate |
 | 多個工具同時改同一檔案 | 分清 ownership、使用獨立 worktree，最後人工整合 |
 
@@ -274,3 +260,20 @@ CI agent 使用唯讀 token、最小 repository 權限與固定輸入。Issue、
 還原修改前，先用 `git status` 查看變動檔案，再檢查差異（Diff）。只還原你自己確認過的修改，別動到別人的工作。
 
 </details>
+
+<a id="也適用其他分支"></a>
+
+## ✅ 完成檢查與下一站
+
+- [ ] 我能說出 Coding Agent／Harness、Router 與 Local Model Runtime 的差別。
+- [ ] 助手先提出改法，等我同意才改那一句。
+- [ ] 我檢查過修改前後的差異，也跑過格式檢查。
+- [ ] 我能只還原這一句。助手沒有推送、合併或部署。
+
+**下一站，挑一個。**
+
+- 每次都要重講規則：到 [B3](../tracks/cli/A2-cli-workflow.md) 存規則、做 Skill。
+- 想接資料庫或文件：到 [B4](../stages/05-claude-code-ecosystem.md)，先練只讀的連接。
+- 怕它改壞卻沒人發現：到 [B、C 共用](../stages/harness-and-loop.md#harness)，加存檔前檢查，再[請另一個助手挑錯](../stages/review-and-trim.md#review)。
+- 自己做的 Agent 要給別人用：到 [C4](../stages/07-multi-agent-production.md) 做評測、紀錄和復原。
+- 還在挑工具：看 [CLI 助手指南](../resources/cli-agents-guide.md)。

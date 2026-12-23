@@ -573,7 +573,7 @@ def test_safe_execution_readmes_keep_the_core_path_and_resources_visible() -> No
         resource_index = text.index(RESOURCE_HEADINGS[name])
         first_detail = text.index('<details markdown="1">')
         assert text.startswith('<div align="right">')
-        assert "Core Exercise" in text or "核心練習" in text or "核心练习" in text
+        assert "core exercise" in text or "核心練習" in text or "核心练习" in text
         assert "uv run --python 3.11 python test.py" in text[:first_detail]
         assert all(f"**{term}" in text for term in required_terms)
         assert tuple(re.findall(r"https?://[^)\s]+", text)) == expected_urls

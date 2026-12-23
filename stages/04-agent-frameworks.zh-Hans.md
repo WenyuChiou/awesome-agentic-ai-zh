@@ -17,7 +17,7 @@
 ## 📌 学习目标
 
 - 画出查数据、写草稿和等人确认的顺序。
-- 判断哪些步骤用几行程序就够，何时值得用 **框架**。
+- 判断哪些步骤用几行程序就够，何时值得用**框架**。
 - 用五个练习比较 LangGraph、CrewAI、Smolagents 和 Pydantic AI 的做法。
 - 说明何时需要分工、怎么交接，以及中断后如何继续。
 
@@ -46,7 +46,7 @@
 </div>
 
 <a id="-先分清loopframework-与-graph"></a>
-## 🧭 先分清：Loop、Graph 与 Framework
+## 🔁 先分清：Loop、Graph 与 Framework
 
 <div align="center" class="reader-table-picker" markdown="1">
 
@@ -64,7 +64,8 @@ C1 的一次来回是 `model → tool call → execute → tool result → model
 
 先从一个 Agent 开始。需要多个助手分工（**Multi-Agent**）时，再设计交接。你也可能看到 **Graph Engineering** 这个说法，各家用法不同。
 
-## 🗺️ 先看一张选择地图
+<a id="-先看一张选择地图"></a>
+## 🗺️ 一个做，还是分工做？先看选择地图
 
 ![四格选择图。左栏由程序决定下一步，右栏由 Agent 决定。上排一个做，下排分工做。从左上角的单一 Workflow 开始，不够用再往右或往下。](../resources/diagrams/agent-framework-choice-map.zh-Hans.png)
 
@@ -82,8 +83,8 @@ C1 的一次来回是 `model → tool call → execute → tool result → model
 
 - 建议时间：`2–3 周`，约 `10–15 小时`。不用一次看完 19 个项目。
 - 用 Python `3.11` 运行示例。不同练习需要的软件包版本可能冲突，每题都在自己的文件夹创建独立环境。练习 1 用的 CrewAI 版本范围是 `>=1.15,<2.0`。
-- Path A：Ollama 练习不收 API 费；你的硬件、电力与下载时间仍有成本。
-- Path B 用 Claude Haiku 4.5 比较。按 2026-12-22 的[标准费率](https://platform.claude.com/docs/en/about-claude/pricing)，每次请求的费用是 `输入 tokens ÷ 1,000,000 × $1 + 输出 tokens ÷ 1,000,000 × $5`。一题可能发送多次请求。把五题的所有请求加总，就能估算全章费用。
+- 本地版：Ollama 练习不收 API 费；你的硬件、电力与下载时间仍有成本。
+- 云端版：用 Claude Haiku 4.5 比较。按 2026-12-22 的[标准费率](https://platform.claude.com/docs/en/about-claude/pricing)，每次请求的费用是 `输入 tokens ÷ 1,000,000 × $1 + 输出 tokens ÷ 1,000,000 × $5`。一题可能发送多次请求。把五题的所有请求加总，就能估算全章费用。
 
 </details>
 
@@ -100,7 +101,7 @@ C1 的一次来回是 `model → tool call → execute → tool result → model
 
 <a id="-什么是-multi-agent-framework"></a>
 <a id="-什么是-agent-framework"></a>
-## <img class="course-symbol" src="../resources/ui/course/branches.webp" width="28" height="28" alt=""> 什么是 Agent framework？
+## <img class="course-symbol" src="../resources/ui/course/integrate.webp" width="28" height="28" align="absmiddle" alt=""> 什么是 Agent framework？
 
 只查一次气温，沿用 C1 的程序就好。如果每天都要写简介，还要等人确认、保留进度，框架就能省下反复写这些步骤的时间。**一个 Agent 也能用框架。**
 
@@ -200,9 +201,10 @@ C1 的一次来回是 `model → tool call → execute → tool result → model
 
 `uv` 会自动下载 Python 3.11，也给每题准备独立环境，不会动到 C1 的 `.venv`。最后一行会回到项目文件夹，下一题可以直接粘贴。
 
-测试通过后，照该题 README 试本地 Ollama（Path A）。想比较云端 Anthropic（Path B），先看该题的预算上限。
+测试通过后，照该题 README 试本地版（Ollama）。想比较云端版（Anthropic），先看该题的预算上限。
 
-### 练习 1：同一个 agent、两个 framework
+<a id="练习-1同一个-agent两个-framework"></a>
+### 练习 1：同一段简介，用两个框架各做一次
 
 **先写草稿。** 用 LangGraph 和 CrewAI 查同一份台北示例数据，写一段简介。先跑两个离线测试。第一个模拟模型请工具查数据，第二个检查 CrewAI 把什么任务交给研究员。等人确认的步骤留到练习 3。
 
@@ -215,9 +217,10 @@ cd ../../..
 
 两次都看到 `all pass`，就可以用本机 Ollama [运行两个示例，比较它们写的摘要](../examples/stage-4/01-same-agent-two-frameworks/README.zh-Hans.md#local-comparison)。
 
-预算：Path A 单次 API 费 `$0`；Path B 依 `$1／$5` 每百万输入／输出 tokens 计算。若五题各跑一次，本章总额就是五次实际 token 成本相加。
+预算：本地版单次 API 费 `$0`；云端版依 `$1／$5` 每百万输入／输出 tokens 计算。若五题各跑一次，本章总额就是五次实际 token 成本相加。
 
-### 练习 2：多 agent 角色分配
+<a id="练习-2多-agent-角色分配"></a>
+### 练习 2：一个查、一个写、一个审稿
 
 **成果**　研究员（Researcher）查资料，作者（Writer）根据资料写稿，审稿人（Critic）核对事实，检查语气是否合适。你能指出每一步交给下一个角色的是什么。看到 `all pass` 就过关。
 
@@ -227,9 +230,10 @@ uv run --python 3.11 --with-requirements requirements.txt python test.py
 cd ../../..
 ```
 
-预算：Path A 单次 API 费 `$0`；Path B 使用同一公式。角色越多，通常会多出 prompt 与调用，但没有固定倍数，请记录实际 tokens。
+预算：本地版单次 API 费 `$0`；云端版使用同一公式。角色越多，通常会多出 prompt 与调用，但没有固定倍数，请记录实际 tokens。
 
-### 练习 3：图式 workflow
+<a id="练习-3图式-workflow"></a>
+### 练习 3：写好先暂停，你同意才发布
 
 **加上确认步骤。** 用 LangGraph 让程序先判断要不要查资料，写好草稿后暂停。
 
@@ -243,15 +247,16 @@ uv run --python 3.11 --with-requirements requirements.txt python test.py
 cd ../../..
 ```
 
-预算：Path A 单次 API 费 `$0`；Path B 依实际 tokens 计算。Checkpoint 保存的是进度，不会自动降低模型费用。
+预算：本地版单次 API 费 `$0`；云端版依实际 tokens 计算。Checkpoint 保存的是进度，不会自动降低模型费用。
 
-### 练习 4：CodeAct vs JSON tool
+<a id="练习-4codeact-vs-json-tool"></a>
+### 练习 4：让它写代码，还是只准用工具？
 
 **CodeAct** 让模型写一段代码来完成眼前的任务。你可以用这种方式处理现有工具做不到的事。模型生成的代码一律视为不可信，只能在沙箱（sandbox）或其他受限环境中运行，不能直接放到主机上任意运行。
 
 **成果**：用同一题比较受限 CodeAct 与 JSON tool call，说出哪一条更容易验证。看到 `all pass` 就过关。
 
-离线测试不用 Docker。想用 Ollama 实际跑这一题（Path A），要先装好 Docker。不想装，自我检查可以改选别的题。
+离线测试不用 Docker。想实际跑这一题的本地版，要先装好 Docker。不想装，自我检查可以改选别的题。
 
 ```bash
 cd examples/stage-4/04-codeact-vs-json-tool
@@ -259,9 +264,10 @@ uv run --python 3.11 --with-requirements requirements.txt python test.py
 cd ../../..
 ```
 
-预算：Path A 单次 API 费 `$0`；Path B 依实际 tokens 计算。Sandbox、容器或受管执行环境可能另收费。
+预算：本地版单次 API 费 `$0`；云端版依实际 tokens 计算。Sandbox、容器或受管执行环境可能另收费。
 
-### 练习 5：类型安全 agent
+<a id="练习-5类型安全-agent"></a>
+### 练习 5：答案格式不对，就挡下来
 
 **Type-safe（类型安全）** 要求每个字段的数据都符合指定的类型。例如，这一题的 `confidence` 要填数字。Pydantic 还会检查这个数字是否介于 0 和 1 之间。即使 Structured Output 通过检查，你还是得核对答案是否正确。
 
@@ -273,10 +279,10 @@ uv run --python 3.11 --with-requirements requirements.txt python test.py
 cd ../../..
 ```
 
-预算：Path A 单次 API 费 `$0`；Path B 依实际 tokens 计算。Schema 验证失败后的重试也会产生 token 成本。
+预算：本地版单次 API 费 `$0`；云端版依实际 tokens 计算。Schema 验证失败后的重试也会产生 token 成本。
 
 <details markdown="1">
-<summary>展开五题的 Path A／Path B 与排错入口</summary>
+<summary>展开五题的两种跑法与排错入口</summary>
 
 每个文件夹都有三语 README、`starter.py`、`starter_anthropic.py`、`test.py` 与 `test_anthropic.py`。先安装 requirements，再运行 mock test；成功后才按 README 启动真实模型：
 
@@ -357,7 +363,7 @@ cd ../../..
 - [ ] 我能分清 Agent Loop、Agent framework、Workflow Graph 与 Multi-Agent，不把它们当同一件事。
 - [ ] 我能用同一份简介比较一个助手和两个助手的成果，说明分工有没有帮上忙。
 - [ ] 我知道要记下哪些数据（State）、在哪里存进度（Checkpoint）、交给谁（Handoff），以及何时请人决定（HITL）。
-- [ ] 我跑过五题的离线测试，并完成至少一条 Ollama Path A。
+- [ ] 我跑过五题的离线测试，并完成至少一题的本地版。
 - [ ] 我知道 CodeAct 产生的程序要隔离运行。就算输出类型正确，景点的开放时间也可能写错。
 
 如果还分不清哪一步该由谁决定，回看上面的选择图就好，不用重读 19 行对比表。
@@ -365,7 +371,7 @@ cd ../../..
 流程排好了，助手自己跑的时候，谁来检查？试几次该停？到 [B、C 共用](harness-and-loop.zh-Hans.md) 设好边界、检查和停止条件，再进 C4。
 
 <details markdown="1">
-<summary>💡 展开疑难排解与后续路由</summary>
+<summary>💡 想往别的方向走？</summary>
 
 - 想用现成的助手分工查资料（选读）：看 [B4 的 5.5](05-claude-code-ecosystem.zh-Hans.md#track-b-start)。
 - 想了解长期记忆：回看 [C2](06-memory-rag.zh-Hans.md)。

@@ -166,6 +166,11 @@ def test_chinese_name_pair_must_be_complete_and_at_first_use() -> None:
     assert not _adjacent_name(f"LLM 和模型（{name}，LLM）", "LLM", name)
 
 
+def readme_rows_open(text: str) -> str:
+    """Read the README with its titled rows open. Background details stay closed."""
+    return text.replace('<details class="readme-fold" markdown="1">', '<details markdown="1" open>')
+
+
 def training_reader_view(text: str, term: str) -> str:
     """Open the elective for the terms taught in it, keeping other details closed."""
     marker = '<details markdown="1" class="model-training-options">'
@@ -207,13 +212,17 @@ def assert_first_reader_expansion(text: str, term: str, full_name: str) -> None:
 ])
 def test_readme_first_route_links_to_the_term_definition(locale: str, term: str, chapter: str) -> None:
     """Navigation can introduce a term only alongside its teaching chapter."""
-    parsed = reader_blocks(locale_path("README.md", locale).read_text(encoding="utf-8"))
+    parsed = reader_blocks(readme_rows_open(locale_path("README.md", locale).read_text(encoding="utf-8")))
     token = re.compile(rf"(?<![A-Za-z0-9_]){term}s?(?![A-Za-z0-9_])")
     first = next(((i, alt) for value, i, alt in parsed.nodes if token.search(value)), None)
-    assert first is not None and not first[1], f"missing visible route for {term}"
-    block = parsed.blocks[first[0]]
     target = locale_path(chapter, locale)
-    assert block.kind == "li" and target.relative_to(ROOT).as_posix() in block.links
+    # A page that manages without the term is easier to read. It still links to the chapter.
+    links = [link for block in parsed.blocks for link in block.links]
+    assert any(link.split("#")[0] == target.relative_to(ROOT).as_posix() for link in links)
+    if first is not None:
+        assert not first[1], f"missing visible route for {term}"
+        block = parsed.blocks[first[0]]
+        assert block.kind == "li" and target.relative_to(ROOT).as_posix() in block.links
     assert_first_reader_expansion(target.read_text(encoding="utf-8"), term, FULL_NAMES[term])
 
 
@@ -221,6 +230,8 @@ def test_readme_first_route_links_to_the_term_definition(locale: str, term: str,
 @pytest.mark.parametrize("canonical,term", [(p, t) for p, terms in AUDITED_PAGES.items() for t in terms])
 def test_audited_pages_define_first_reader_encounter(canonical: str, term: str, locale: str) -> None:
     text = locale_path(canonical, locale).read_text(encoding="utf-8")
+    if canonical == "README.md":
+        text = readme_rows_open(text)
     if canonical == "stages/01-llm-basics.md":
         text = training_reader_view(text, term)
     if canonical == "tracks/cli/A1-cli-intro.md":

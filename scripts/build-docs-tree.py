@@ -49,6 +49,7 @@ CONTENT_FILES = [
     "docs/javascripts/banner-motion.js",
     "docs/javascripts/header-controls.js",
     "docs/javascripts/reading-tables.js",
+    "docs/javascripts/sections.js",
     "docs/javascripts/study-plan.js",
 ]
 

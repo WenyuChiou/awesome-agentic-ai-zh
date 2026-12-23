@@ -57,8 +57,8 @@
 <a id="先守住五条安全线"></a>
 ## 🛡 先守住五条安全线
 
-1. **先看校方政策**：学校规则、核准工具与家长／学生通知要求，比这份学习地图优先。
-2. **不要放学生数据**：练习先用虚构内容。未经校方核准，不把姓名、作品、成绩或可识别记录贴进工具。
+1. **先看校方政策**：学校规则、已批准的工具与家长／学生通知要求，比这份学习地图优先。
+2. **不要放学生数据**：练习先用虚构内容。未经校方批准，不把姓名、作品、成绩或可识别记录贴进工具。
 3. **教师保留决定权**：AI 可以草拟反馈与 Rubric；成绩、纪律、升学或特殊教育等重大决定由合格人员负责。
 4. **每次都要 Human Review**：核对事实、引用、偏见、年龄适切性、无障碍需求与课程目标。
 5. **把使用规则说清楚**：让学生知道什么可以用、如何披露，以及哪些学习证据必须自己完成。
@@ -136,7 +136,7 @@
 <tr><td><div data-field="entry"><strong><a href="https://www.teachai.org/toolkit">TeachAI School Toolkit</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">草拟学校 AI 指引与沟通材料</div></td><td><div data-field="status">现行；教育工具包</div><div data-field="limits">范本不是可直接复制的校方政策，仍需利害关系人审查</div></td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">需由学校核准的教师云工具</th><td><div data-field="entry"><strong><a href="https://www.anthropic.com/news/claude-for-teachers">Claude for Teachers</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">备课、标准对照与教师工作流</div></td><td><div data-field="status">限区可用；云服务</div><div data-field="limits">目前面向通过验证的美国 K-12 教师；不能把产品方案当全球通用</div></td></tr>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">需由学校批准的教师云工具</th><td><div data-field="entry"><strong><a href="https://www.anthropic.com/news/claude-for-teachers">Claude for Teachers</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">备课、标准对照与教师工作流</div></td><td><div data-field="status">限区可用；云服务</div><div data-field="limits">目前面向通过验证的美国 K-12 教师；不能把产品方案当全球通用</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://openai.com/index/chatgpt-for-teachers/">ChatGPT for Teachers</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">在学校管理的 workspace 草拟教材</div></td><td><div data-field="status">限区可用；云服务</div><div data-field="limits">目前面向通过验证的美国 K-12 教育工作者；仍须遵守校方 Student Data 规则</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://support.google.com/gemininotebook/answer/16337734?hl=en">Gemini Notebook（原 NotebookLM）</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">用指定来源做摘要、提问与 citation 回查</div></td><td><div data-field="status">正式可用；云服务</div><div data-field="limits">分享、保存与数据使用依账号而异；先看学校政策和 Workspace for Education 条款</div></td></tr>
 </tbody>
@@ -148,40 +148,12 @@
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">模板与进阶流程</th><td><div data-field="entry"><strong><a href="https://github.com/anthropics/skills">skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">参考文件、幻灯片与 spreadsheet Skills</div></td><td><div data-field="status">活跃；各文件夹授权不同</div><div data-field="limits">不是整个 repository 一张授权；重用前逐文件夹读授权</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://github.com/obra/superpowers">superpowers</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">参考 planning、写作与 review 工作流</div></td><td><div data-field="status">活跃；MIT</div><div data-field="limits">流程是通用的，还要加上校方政策和人工批准关卡</div></td></tr>
-<tr><td><div data-field="entry"><strong><a href="https://github.com/f/prompts.chat">prompts.chat</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="use">比较不同 prompt 写法</div></td><td><div data-field="status">活跃；MIT／CC0 双轨</div><div data-field="limits">社群内容质量不一；先挑选、核对，再拿进课堂</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://github.com/f/prompts.chat">prompts.chat</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="use">比较不同 prompt 写法</div></td><td><div data-field="status">活跃；MIT／CC0 双轨</div><div data-field="limits">社群内容质量不一；先挑选、核对，再拿进课堂。备课多一道工，所以少一星</div></td></tr>
 </tbody>
 </table>
 </div>
 
-<a id="也适用其他分支"></a>
-<a id="完成检查与下一站"></a>
-## ✅ 完成检查与下一站
-
-- [ ] 我先读过校方政策，知道哪些工具可以用。
-- [ ] 我能说明 Scaffolding、Formative Assessment 与 Rubric 的差别。
-- [ ] 我用虚构情境做了一份活动草稿，也亲自试过步骤。
-- [ ] 我没有上传学生数据，评分和重要决定都由老师负责。
-
-**下一站，挑一个。**
-
-- 下次换单元还要再做一次：把活动草稿的步骤[做成 Skill](./for-everyday-users.zh-Hans.md#make-a-skill)。
-- 想连学校的日历或云端硬盘：先看[连接与权限](./for-everyday-users.zh-Hans.md#agent-permissions)，再问校方能不能开。
-- 想让学生对着教材提问：走路线 C，从 [C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md) 学到 [C2](../stages/06-memory-rag.zh-Hans.md)。
-- 也做研究：看[研究人员路线](./for-researcher.zh-Hans.md)。
-
-<a id="给教师的层级建议"></a>
-<a id="时间工具费用与如何开始"></a>
-<details markdown="1">
-<summary>⏱ 展开：时间、工具、费用与如何开始</summary>
-
-第一个练习约需 20–30 分钟。想先试一小题？打开学校批准的聊天工具，粘贴“请出两题，让学生用自己的话说明水循环。每题给一个提示，先别公布答案。”用虚构数据就好。上课前，自己核对题目和提示。
-
-- 只做一次备课：停留在网页工具即可。
-- 需要用自己的来源：先确认学校账号的文件、分享、保存与训练条款，再使用来源型 notebook。
-- 每周重跑相同流程：先用 [A3 做成 Skill](./for-everyday-users.zh-Hans.md#make-a-skill) 和 [A4 串成流程](./for-everyday-users.zh-Hans.md#build-a-workflow) 练习，再和校方信息人员确认账号、权限和数据范围。
-- 价格与方案会变化；本页不保存固定费用或“几分钟一定完成”的承诺。
-
-</details>
+## 🧪 更多备课用法
 
 <a id="备课与上课素材制作"></a>
 <a id="备课与课堂材料"></a>
@@ -190,16 +162,17 @@
 <a id="其他应用场景"></a>
 <a id="其他教学使用场景"></a>
 <details markdown="1">
-<summary>🧪 展开：三类教学使用场景</summary>
+<summary>🧪 三类教学使用场景</summary>
 
 ### 备课与教材
 AI 可以草拟教案、题目、Rubric、幻灯片大纲与多语版本。教师要核对课纲、事实、难度、授权与无障碍需求。
 
+<a id="课堂与学习支援"></a>
 ### 课堂与学习支持
 AI 可以扮演练习对象、提出苏格拉底式问题、提供分层提示或整理常见错误。不要让它假装诊断学生，也不要因一次回答就决定能力、需求或成绩。
 
 ### 行政与沟通
-AI 可以草拟家长信、会议摘要与常见问题。寄出前删除不必要的个人数据、核对语气与事实，并由负责的人批准。
+AI 可以草拟家长信、会议摘要与常见问题。发出前删除不必要的个人数据、核对语气与事实，并由负责的人批准。
 
 </details>
 
@@ -208,7 +181,7 @@ AI 可以草拟家长信、会议摘要与常见问题。寄出前删除不必�
 <a id="3-个可直接复制的-prompt-模板"></a>
 <a id="三个可复制的 prompt 模板"></a>
 <details markdown="1">
-<summary>🧪 展开：两个额外的可复制模板</summary>
+<summary>🧪 两个额外的可复制模板</summary>
 
 ### Rubric 草稿
 ```text
@@ -228,19 +201,35 @@ AI 可以草拟家长信、会议摘要与常见问题。寄出前删除不必�
 </details>
 
 <details markdown="1">
-<summary>⚙️ 展开：进阶自动化与替代方案</summary>
+<summary>⚙️ 进阶自动化与替代方案</summary>
 
 大量处理教材、Email 或表单时，先把流程切成：`选择数据 → 移除不必要信息 → AI 草拟 → 人工检查 → 批准 → 发布`。每一步都要能停下。
 
 - 文件与幻灯片：先看 [anthropics/skills](https://github.com/anthropics/skills) 的文件夹边界和个别授权。
 - 课程 Agent：先完成 [C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md)，再加工具；不要一开始就接 LMS 写入权限。
 - 私有教材知识库：看 [C2](../stages/06-memory-rag.zh-Hans.md)，并先确认教材授权、保存位置与删除方式。
-- 找不到核准的云端工具：改用不含学生数据的离线草稿流程，或请校方 IT 提供合规环境。
+- 找不到批准的云端工具：改用不含学生数据的离线草稿流程，或请校方 IT 提供合规环境。
+</details>
+
+## 🙋 时间、费用与常见问题
+
+<a id="给教师的层级建议"></a>
+<a id="时间工具费用与如何开始"></a>
+<details markdown="1">
+<summary>⏱ 时间、工具、费用与如何开始</summary>
+
+第一个练习约需 20–30 分钟。想先试一小题？打开学校批准的聊天工具，粘贴“请出两题，让学生用自己的话说明水循环。每题给一个提示，先别公布答案。”用虚构数据就好。上课前，自己核对题目和提示。
+
+- 只做一次备课：停留在网页工具即可。
+- 需要用自己的来源：先确认学校账号的文件、分享、保存与训练条款，再使用来源型 notebook。
+- 每周重跑相同流程：先用 [A3 做成 Skill](./for-everyday-users.zh-Hans.md#make-a-skill) 和 [A4 串成流程](./for-everyday-users.zh-Hans.md#build-a-workflow) 练习，再和校方信息人员确认账号、权限和数据范围。
+- 价格与方案会变化；本页不保存固定费用或“几分钟一定完成”的承诺。
+
 </details>
 
 <a id="社群备注"></a>
 <details markdown="1">
-<summary>🤝 展开：法规提示、排错与社群贡献</summary>
+<summary>🤝 法规提示、排错与社群贡献</summary>
 
 法规与政策依地区、年龄、机构和工具合约不同。FERPA、GDPR、台湾《个人资料保护法》或其他规则是否适用，应由校方与合格人员判断；本页不是法律意见。
 
@@ -251,9 +240,25 @@ AI 可以草拟家长信、会议摘要与常见问题。寄出前删除不必�
 | AI 草稿看起来很完整 | 要求列出待核对事实，再逐条回到课本或可靠来源 |
 | 不确定能不能贴学生作品 | 先不要贴；查校方政策、家长／学生通知和工具条款 |
 | 活动只会让学生抄答案 | 改成分层提示、要求说理由，并保留不用 AI 也能完成的路径 |
-| 工具不支持你的地区或账号 | 不绕过限制；换校方核准工具或只使用公开、虚构内容 |
+| 工具不支持你的地区或账号 | 不绕过限制；换校方批准的工具或只使用公开、虚构内容 |
 
 </div>
 
 欢迎贡献学科专用模板、年龄适切案例、LMS 安全整合与经过教师实测的工作流。请见 [CONTRIBUTING.zh-Hans.md](../CONTRIBUTING.zh-Hans.md)。
 </details>
+
+<a id="也适用其他分支"></a>
+<a id="完成检查与下一站"></a>
+## ✅ 完成检查与下一站
+
+- [ ] 我先读过校方政策，知道哪些工具可以用。
+- [ ] 我能说明 Scaffolding、Formative Assessment 与 Rubric 的差别。
+- [ ] 我用虚构情境做了一份活动草稿，也亲自试过步骤。
+- [ ] 我没有上传学生数据，评分和重要决定都由老师负责。
+
+**下一站，挑一个。**
+
+- 下次换单元还要再做一次：把活动草稿的步骤[做成 Skill](./for-everyday-users.zh-Hans.md#make-a-skill)。
+- 想连学校的日历或云端硬盘：先看[连接与权限](./for-everyday-users.zh-Hans.md#agent-permissions)，再问校方能不能开。
+- 想让学生对着教材提问：走路线 C，从 [C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md) 学到 [C2](../stages/06-memory-rag.zh-Hans.md)。
+- 也做研究：看[研究人员路线](./for-researcher.zh-Hans.md)。

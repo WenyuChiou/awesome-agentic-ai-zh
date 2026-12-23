@@ -10,6 +10,7 @@
 
 ---
 
+<a id="怎么读这份-cookbook"></a>
 ## 怎么读这份示例集
 
 每个示例（Recipe）都分成同样的 4 段：
@@ -31,6 +32,7 @@
 
 ---
 
+<a id="先确认你有哪些-subagent-可用"></a>
 ## 先确认你有哪些子助手可用
 
 在 Claude Code 里直接问：“你现在可以派哪些 subagent？”它会列出内置的、插件（plugin）带来的，还有你自己写的。新版的 `/agents` 不再显示清单。
@@ -61,8 +63,10 @@ Claude 找不到它时，再重开一次 Claude Code。不想建文件，就请 
 
 ---
 
+<a id="15-个-recipe"></a>
 ## 15 个示例
 
+<a id="recipe-1-写完一批新-code要-commit-前的-review"></a>
 ### Recipe 1：写完一批代码，commit 前先检查
 
 **情境**：你刚写了 50 行以上的新代码，想在 commit 之前，先看看有没有错误或安全问题。
@@ -82,6 +86,7 @@ file:line reference + overall verdict (APPROVE / REQUEST CHANGES).
 
 ---
 
+<a id="recipe-2-进入新-repo不知道该从哪个-file-开始读"></a>
 ### Recipe 2：第一次看别人的项目，不知道从哪个文件开始
 
 **情境**：你刚复制一份别人的项目，`README.md` 没写清楚该从哪里开始看。
@@ -102,6 +107,7 @@ Under 300 words with file paths.
 
 ---
 
+<a id="recipe-3-设计-refactor--migration-plan先想清楚再动手"></a>
 ### Recipe 3：要大改代码，先列计划再动手
 
 **情境**：你要重新整理一大块代码，或换成另一套框架，想先有一份步骤再开始。
@@ -121,6 +127,7 @@ if a phase fails. Don't write code — just the plan.
 
 ---
 
+<a id="recipe-4-多文件--跨-locale-parity-审查"></a>
 ### Recipe 4：好几种语言的版本，内容有没有对上
 
 **情境**：你改了繁中、简中、英文三个版本，想确认三边讲的是同一件事。
@@ -141,6 +148,7 @@ PASS/FAIL.
 
 ---
 
+<a id="recipe-5-多-source-fact-check--research"></a>
 ### Recipe 5：查好几个来源，确认一件事是不是真的
 
 **情境**：你要引用一个说法，但不确定几个来源讲的是不是同一件事，想互相比对。
@@ -159,6 +167,7 @@ direct quotes and URLs. Under 400 words.
 
 ---
 
+<a id="recipe-6-找某个-symbol--function-在哪定义"></a>
 ### Recipe 6：找一个函数写在哪里
 
 **情境**：程序里到处都用到 `parse_config`，你想知道它写在哪个文件。
@@ -176,6 +185,7 @@ files import / use it (top 5). Use Grep, not full file reads.
 
 ---
 
+<a id="recipe-7-比较多篇-paper--source-的-claim-是否一致"></a>
 ### Recipe 7：几篇论文说法不同，差在哪里
 
 **情境**：你在写文献回顾，三篇论文对同一件事说法不同，不知道该相信哪一篇。
@@ -196,6 +206,7 @@ unreadable.
 
 ---
 
+<a id="recipe-8-release-commit-security-audit"></a>
 ### Recipe 8：发布新版本前，再扫一次安全问题
 
 **情境**：你要发布 v1.0 或升级大版本，想在发布前做最后一次安全检查。
@@ -217,6 +228,7 @@ finding.
 
 ---
 
+<a id="recipe-9-评估架构变动的-blast-radius"></a>
 ### Recipe 9：改一个共用的地方，会影响多少文件
 
 **情境**：你想改一个很多地方都在用的类或工具函数，不确定会牵动多少文件。
@@ -236,6 +248,7 @@ Don't make the change yet — just the impact analysis.
 
 ---
 
+<a id="recipe-10-spawn-并行-subagent-跑同一任务--多目标"></a>
 ### Recipe 10：同时派几个子助手，各做一份同样的工作
 
 **情境**：有四个文件要做同样的检查，你想让四份同时进行。
@@ -259,6 +272,7 @@ PASS/FAIL + fix-list with line numbers. Under 500 words.
 
 ---
 
+<a id="recipe-11-找跨-repo-的相似-implementation"></a>
 ### Recipe 11：另一个项目里，有没有类似的写法
 
 **情境**：你在一个项目看到不错的写法，想知道另一个项目有没有类似的。
@@ -277,6 +291,7 @@ pattern, e.g., "retry decorator with exponential backoff">. Report:
 
 ---
 
+<a id="recipe-12-llm-as-judge-evalstructured-pass--fail"></a>
 ### Recipe 12：请子助手当评审，逐题判断有没有过
 
 **情境**：你跑了 100 题测试，要判断每一题的输出符不符合规格，不想一题一题看。
@@ -296,6 +311,7 @@ Output as structured JSON: {"case_id": "...", "verdict": "PASS|FAIL",
 
 ---
 
+<a id="recipe-13-ui-component-design--accessibility-audit"></a>
 ### Recipe 13：检查网页组件，手机、键盘和读屏软件都能用吗
 
 **情境**：你写好一个 React 组件，想确认读屏软件读得懂、只用键盘也能操作、手机上不会错位。
@@ -315,6 +331,7 @@ desktop 1280px), (4) color contrast (WCAG AA), (5) touch target size
 
 ---
 
+<a id="recipe-14-问-claude-code-feature-怎么用"></a>
 ### Recipe 14：问 Claude Code 的功能怎么用
 
 **情境**：你忘了 hooks 怎么设置，或忘了某个配置文件要填哪些字段，想查文档。
@@ -333,6 +350,7 @@ config in settings.json, (2) example hook script (Python or shell),
 
 ---
 
+<a id="recipe-15-写-react-form-validation-逻辑"></a>
 ### Recipe 15：写一个会检查输入内容的 React 表单
 
 **情境**：你要做一个注册表单，用户一边打字，画面就一边检查 Email 格式和密码强度。
@@ -373,6 +391,7 @@ React Hook Form + Zod>. Include: component code, validation schema,
 
 ---
 
+<a id="何时-not-该用-subagent"></a>
 ## 什么时候不该派子助手
 
 派子助手要多花额度，也要等。下面四种事，留在原本的对话做比较好：

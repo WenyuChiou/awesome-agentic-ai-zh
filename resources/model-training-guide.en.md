@@ -48,7 +48,8 @@ For the leave question, the assistant can look up the current policy and cite th
 </tbody>
 </table>
 
-## Do not mistake external systems for training
+<a id="do-not-mistake-external-systems-for-training"></a>
+## 🔌 Do not mistake external systems for training
 
 <div align="center" markdown="1">
 

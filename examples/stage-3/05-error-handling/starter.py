@@ -1,4 +1,4 @@
-"""練習 5：Tool 錯誤處理 — Path A（Ollama 預設、本機免費）。
+"""練習 5：工具逾時了，怎麼辦？ — 本機版（Ollama 預設、免費）。
 
 故意讓 fetch_weather 第一次回結構化 error、第二次才成功。觀察 ReAct loop 怎麼
 把 error observation 交回 LLM、讓模型自己決定 retry / 改 query / 放棄。

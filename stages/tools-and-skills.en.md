@@ -12,7 +12,7 @@ Think of the assistant as someone who comes to your home to help cook. They know
 
 [Try the first exercise](#tool-or-ask)
 
-## 📌 Learning Goals
+## 📌 Learning goals
 
 - Tell which tasks the assistant can do on its own, and which need a **tool**, a connected account or a question to you first.
 - Explain how a **connector** differs from **MCP** (Model Context Protocol).
@@ -25,7 +25,7 @@ Think of the assistant as someone who comes to your home to help cook. They know
 - A phone and your usual AI assistant are enough. No code.
 - About 40 minutes. A free plan is enough: $0.
 
-## 🧩 Nine Core Terms First
+## 🧩 Nine core terms first
 
 No need to memorize these. Start with the kitchen column, then come back when you do the exercises.
 
@@ -62,7 +62,7 @@ No need to memorize these. Start with the kitchen column, then come back when yo
 
 **How do connectors and MCP differ?** A connector is the service you see when you tap “Connect.” MCP is a plug standard that many connectors share. With a ready-made assistant, choosing connectors and managing permissions is enough. You’d set up MCP yourself only to change code or build your own assistant.
 
-## 🗺️ Which One Do You Need?
+## 🗺️ Which one do you need?
 
 Read this table from the top. If a simple way works, start with that.
 
@@ -81,7 +81,7 @@ Read this table from the top. If a simple way works, start with that.
 
 </div>
 
-## 📚 Required Reading
+## 📚 Required reading
 
 The first two are about Claude. The exercises work without any of these, so read on only if you’re curious.
 
@@ -89,7 +89,7 @@ The first two are about Claude. The exercises work without any of these, so read
 2. [Chat search and memory](https://support.claude.com/en/articles/11817273) See how to view, change and delete memories.
 3. [Official introduction to MCP](https://modelcontextprotocol.io/docs/getting-started/intro) Understanding the “shared plug” comparison is enough.
 
-## 🛠 Hands-on Exercises
+## 🛠 Hands-on exercises
 
 Open the AI assistant you usually use. All the details here are made up, and it’s best not to connect any accounts yet.
 
@@ -131,7 +131,7 @@ Try thinking it through yourself before you look at the answers.
 | Shorten the recipe to three steps | Do it directly. Just paste in the recipe. |
 | Find out when the supermarket closes | Look it up with a tool. Then check whether the answer comes from the store’s own notice. |
 | Read the shopping list | Connect an account. Without your OK, it can’t see the list. |
-| Buy a box of eggs | Ask you first. Check the amount, total price and delivery time before you decide. |
+| Buy a box of eggs | Ask you first, and connect an account. Check the amount, total price and delivery time before you decide. |
 
 **What if it says “The eggs are ordered”?** You haven’t connected any account, so it can’t have bought them. Once you do connect one, it’s still a good idea to check the order itself, not just what the assistant says.
 
@@ -169,14 +169,14 @@ It should pick the tomato and egg stir-fry and the stir-fried cabbage, with a on
 
 **It picked something spicy?** The assistant probably has no memory feature, or it didn’t save the habit this time. Save the first message in your phone’s notes and paste it in with the menu each time.
 
-**③ Ask it to forget.** Say “Forget that I don’t eat spicy food.” Then start another new chat and ask “Do you remember what I don’t eat?” If you can open the list of memories, take a look there too.
+**③ Ask it to forget.** Say “Forget that I don’t eat spicy food.” Then start another new chat and ask “Do you remember what I don’t eat?” It should say no. If it still knows, delete that memory in settings and the chat from step ①.
 
 **What is a good fit for memory?**
 
 - **Small habits are fine.** It’s best to leave out passwords, medical records and other people’s private matters.
 - **If you’re allergic to something, say so every time.** The assistant may miss it, and that’s not a mistake to gamble on.
 - **Look up things that change when you need them.** Supermarket closing times are one example.
-- **Deleting a chat doesn’t delete the memory.** You usually have to delete memories separately.
+- **Deleting a chat leaves the memory.** Delete memories separately.
 
 <a id="step-card"></a>
 ### Exercise 3: Use a step card, then see what a Skill looks like
@@ -235,11 +235,11 @@ List only. Don’t order.
 
 `>-` just lets the description run over several lines. Some assistants can save a Skill for you in chat, and some need you to upload a file. If yours can’t yet, keep the card in your phone’s notes and paste it in when you need it.
 
-Want another try? Paste it again with a different dish and check the list. In [A3](../branches/for-everyday-users.en.md#make-a-skill) on Track A, you’ll make a card of your own and test it a few more times.
+Want another try? Use a different dish and check the list. In [A3](../branches/for-everyday-users.en.md#make-a-skill) on Track A, you’ll make a card of your own.
 
 **Before you use a Skill someone shared, open it and read it.** It’s like a recipe from a stranger. Whatever it says, the assistant may do.
 
-## 🎯 Curated Resources
+## 🎯 Curated resources
 
 All optional. Handy when you write a Skill or connect an account.
 
@@ -248,7 +248,7 @@ All optional. Handy when you write a Skill or connect an account.
 <thead><tr><th scope="col">Category</th><th scope="col">Project / document</th><th scope="col">Rating</th><th scope="col">Use</th><th scope="col">Limits</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">Skills</th><td><div data-field="entry"><strong><a href="https://agentskills.io/">Agent Skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">See what goes in <code>SKILL.md</code> and how different assistants can use it</div></td><td><div data-field="limits">The format is the same, but each assistant keeps the files in a different place</div></td></tr>
-<tr><td><div data-field="entry"><strong><a href="https://github.com/anthropics/skills">Anthropic Skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Open ready-made Skills and see how others write them</div></td><td><div data-field="limits">Licenses differ. Read each folder’s notes first</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://github.com/anthropics/skills">Anthropic Skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">Open ready-made Skills and see how others write them</div></td><td><div data-field="limits">Licenses differ. Read each folder’s notes first</div></td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" width="80">Connections</th><td><div data-field="entry"><strong><a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities">Claude connectors guide</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">See what a connector can read, what it can change and how to disconnect it</div></td><td><div data-field="limits">Covers Claude only. Buttons differ in other assistants</div></td></tr>
@@ -267,7 +267,7 @@ All optional. Handy when you write a Skill or connect an account.
 - [ ] I can give one example each of what to put in memory, rules and a Skill.
 
 <a id="next-steps"></a>
-## Which Track Is Next?
+## 🧭 Which track is next?
 
 The ideas are the same. Only the place where you work is different.
 

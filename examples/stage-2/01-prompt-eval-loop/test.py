@@ -1,4 +1,4 @@
-"""Path A tests: no Ollama server and no network calls are required."""
+"""Local version tests: no Ollama server and no network calls are required."""
 
 import sys
 from types import SimpleNamespace
@@ -64,4 +64,4 @@ if __name__ == "__main__":
     test_normalize_rejects_extra_words()
     test_fixture_runs_all_six_cases()
     test_ollama_response_shape()
-    print("\n4/4 passed — Path A prompt-eval loop is ready")
+    print("\n4/4 passed — the local prompt-eval loop is ready")

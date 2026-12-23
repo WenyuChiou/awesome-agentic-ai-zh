@@ -44,20 +44,22 @@ class PageParser(HTMLParser):
         super().__init__()
         self.data = PageData()
         self._ignored_depth = 0
-        self._details_depth = 0
+        # One entry for each open <details>: did the author write it in Markdown?
+        self._details: list[bool] = []
         self._paragraph_depth = 0
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag in IGNORED_TEXT_TAGS:
             self._ignored_depth += 1
-        if tag == "details":
-            self._details_depth += 1
         if tag == "p":
             self._paragraph_depth += 1
         values: dict[str, list[str]] = {}
         for name, value in attrs:
             if value is not None:
                 values.setdefault(name, []).append(value)
+        if tag == "details":
+            # The build folds sections that are already HTML, so a title like "3. Compare" is fine there.
+            self._details.append("aaz-fold" not in " ".join(values.get("class", [])).split())
         if tag == "html":
             self.data.lang = next(iter(values.get("lang", [])), None)
         for key in ("href", "src"):
@@ -77,8 +79,8 @@ class PageParser(HTMLParser):
     def handle_endtag(self, tag: str) -> None:
         if tag in IGNORED_TEXT_TAGS and self._ignored_depth:
             self._ignored_depth -= 1
-        if tag == "details" and self._details_depth:
-            self._details_depth -= 1
+        if tag == "details" and self._details:
+            self._details.pop()
         if tag == "p" and self._paragraph_depth:
             self._paragraph_depth -= 1
 
@@ -86,7 +88,7 @@ class PageParser(HTMLParser):
         if self._ignored_depth:
             return
         snippet = " ".join(data.split())[:180]
-        if self._details_depth and RAW_DETAILS_MARKDOWN_RE.search(data):
+        if any(self._details) and RAW_DETAILS_MARKDOWN_RE.search(data):
             self.data.unparsed_details_markdown.append(snippet)
             return
         if LITERAL_EMPHASIS_RE.search(data):

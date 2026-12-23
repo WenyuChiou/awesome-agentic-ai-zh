@@ -2,11 +2,11 @@
   <a href="./README.md">繁體中文</a> | <a href="./README.zh-Hans.md">简体中文</a> | <strong>English</strong>
 </div>
 
-# Core Exercise: Put an Agent Behind FastAPI and Docker
+# Core exercise: Put an agent behind FastAPI and Docker
 
 The service exposes two HTTP endpoints. Use `/health` to check that the service is running and `/chat` to ask the model a question and get its answer.
 
-Pairs with Core Exercise 4 in [C4 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable](../../../stages/07-multi-agent-production.en.md). Complete Eval, Observability, and Safe Execution first, then make the service available to others.
+Pairs with core exercise 4 in [C4 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable](../../../stages/07-multi-agent-production.en.md). Complete Eval, Observability, and Safe Execution first, then make the service available to others.
 
 ## 🎯 Learning goals
 
@@ -28,7 +28,7 @@ uv venv --python 3.11 --seed .venv
 Two `🎉` messages mean the offline tests cover 200, 422, 429, 502, 503, and input boundaries. TestClient opens no real network port.
 
 <details markdown="1">
-<summary>Path A: Start the Ollama API locally</summary>
+<summary>Local version: start the API with Ollama</summary>
 
 Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
 
@@ -50,7 +50,7 @@ Ollama does not charge a provider model API fee. Hardware, electricity, and time
 </details>
 
 <details markdown="1">
-<summary>Path B: Start the Anthropic API locally</summary>
+<summary>Cloud version: start the API with Anthropic</summary>
 
 ```powershell
 $env:ANTHROPIC_API_KEY = "paste-your-key"
@@ -71,7 +71,7 @@ Set a `$1` provider spend limit first. Use returned input/output tokens for an e
 <details markdown="1">
 <summary>Commands for macOS and Linux</summary>
 
-Run the tests, then try it with Ollama. This path has no model fees.
+Run the tests, then try it with Ollama. The local version has no model fees.
 
 ```bash
 uv venv --python 3.11 --seed .venv
@@ -134,7 +134,7 @@ Send `max_tokens=1001` to `/chat`. Confirm that FastAPI returns 422 and never ca
 docker build -t stage7-agent-api .
 ```
 
-Ollama Path A:
+Local version (Ollama):
 
 ```powershell
 docker run --rm --read-only --tmpfs /tmp `
@@ -143,7 +143,7 @@ docker run --rm --read-only --tmpfs /tmp `
   stage7-agent-api
 ```
 
-Anthropic Path B:
+Cloud version (Anthropic):
 
 ```powershell
 docker run --rm --read-only --tmpfs /tmp `
@@ -197,6 +197,6 @@ These settings provide a non-root user, loopback port, and read-only filesystem.
 - ⭐⭐⭐⭐ [`awesome-harness-engineering`](https://github.com/ai-boost/awesome-harness-engineering): explore additional harness patterns.
 - ⭐⭐⭐⭐⭐ [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents): chapter-style agent production background.
 
-See the full list in [C4 Featured Projects](../../../stages/07-multi-agent-production.en.md#-featured-projects-templates--sdks--tool-collections).
+See the full list in [C4 curated projects](../../../stages/07-multi-agent-production.en.md#-curated-projects).
 
 <small>Models, prices, packages, deployment documents, and links checked: 2026-08-28 UTC.</small>

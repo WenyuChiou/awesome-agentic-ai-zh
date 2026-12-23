@@ -9,13 +9,13 @@
 - [**Prompt（提示词）**](#prompt提示词) — 你给模型的任务说明。可以写下要做什么，附上数据、例子和限制。
 - [**Token（词元）**](#token词元) — 模型切分文字时使用的小单位；计费和可读长度常用它计算。
 - [**Context Window（上下文窗口）**](#context-window上下文窗口) — 模型这一次最多能一起参考的信息空间。
-- [**Agent**](#agent代理人) — 能根据你的目标决定下一步，并在规则和权限范围内采取行动的 AI 系统。
+- [**Agent**](#agent智能体) — 能根据你的目标决定下一步，并在规则和权限范围内采取行动的 AI 系统。
 - [**Tool Use（工具使用）**](#tool-use--function-calling) — 模型提出工具请求，程序检查后才真正执行。
 - [**Agent Loop**](#agent-loop) — Agent 重复“决定、行动、观察”，直到完成或停止的执行循环。
 - [**RAG**（Retrieval-Augmented Generation）](#ragretrieval-augmented-generation) — 先找数据，再把证据交给模型回答。
 - [**Memory（记忆）**](#memory记忆-两种正交分类轴) — 把以后还要用的信息保存起来，再在需要时读回。
 - [**MCP**（Model Context Protocol）](#mcpmodel-context-protocol) — 让 AI 应用用共同方式连接工具和数据的开放协议。
-- [**Eval（评估）**](#eval评估) — 用固定题目和成功条件检查改动是否真的变好。
+- [**Eval（评测）**](#eval评测) — 用固定题目和成功条件检查改动是否真的变好。
 - [**Harness（执行架构）**](#harness执行架构) — 包住模型并管理工具、权限、状态、记录和停止规则的系统。
 - [**Workflow Graph（工作流程图）**](#workflow-graph工作流程图) — 用节点和连接把工作步骤、分支和状态画清楚。
 
@@ -60,7 +60,7 @@
 <tr><td>Tool Call</td><td>工具请求</td><td>C1</td></tr>
 <tr><td>Tool Result</td><td>工具结果</td><td>C1</td></tr>
 <tr><td>Structured Output</td><td>结构化输出</td><td>C1</td></tr>
-<tr><td>Agent Loop</td><td>Agent 执行循环</td><td>C1</td></tr>
+<tr><td>Agent Loop</td><td>智能体循环</td><td>C1</td></tr>
 <tr><td>Framework</td><td>框架／工具箱</td><td>C3</td></tr>
 <tr><td>Orchestration</td><td>协调与编排</td><td>C3／C4</td></tr>
 <tr><td>Handoff</td><td>任务交接</td><td>C4</td></tr>
@@ -71,8 +71,8 @@
 <tbody>
 <tr><th scope="rowgroup" rowspan="9" align="center" valign="middle">质量与上线</th><td>Observability</td><td>观测与记录</td><td>C4</td></tr>
 <tr><td>Telemetry</td><td>运行记录</td><td>C4</td></tr>
-<tr><td>Eval</td><td>效果评估</td><td>C4</td></tr>
-<tr><td>Evaluation Harness</td><td>评估框架</td><td>C4</td></tr>
+<tr><td>Eval</td><td>评测</td><td>C4</td></tr>
+<tr><td>Evaluation Harness</td><td>评测执行架构</td><td>C4</td></tr>
 <tr><td>Production</td><td>可稳定使用／上线化</td><td>C4</td></tr>
 <tr><td>Production-grade</td><td>可长期稳定使用的</td><td>C4</td></tr>
 <tr><td>Deployment</td><td>部署</td><td>C4</td></tr>
@@ -212,13 +212,33 @@
 
 📍 选修导览：[模型训练与调整指南](model-training-guide.zh-Hans.md)
 
-## 2. Agent / 工具使用
+<a id="2-agent--工具使用"></a>
+## 2. Agent 与工具使用
 
-### Agent（代理人）
+<a id="agent代理人"></a>
+### Agent（智能体）
 
 **Agent** 是能为了人的目标，自己判断下一步并采取行动的 AI 系统。人给它目标后，它会读取当前状态、决定下一步，需要时使用工具，再根据结果继续、修正、停止，或把控制权交还给人。它可以自动替人完成工作，但只能在明确规则和权限内行动。
 
-只回答一次的聊天机器人，或每一步都由程序预先写死的固定脚本，不一定是 Agent。关键在于 AI 是否会在执行过程中，根据状态决定如何达成目标。这个边界参考 [OpenAI 的 Agent 指南](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/) 和 [Anthropic 的 Agents 说明](https://www.anthropic.com/engineering/building-effective-agents)。
+只回答一次的聊天机器人，或每一步都由程序预先写死的固定脚本，不一定是 Agent。关键在于 AI 是否会在执行过程中，根据状态决定如何达成目标。这个边界参考 <a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/">OpenAI 的 Agent 指南</a> 和 <a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic 的 Agents 说明</a>。
+
+### Personal Agent（个人助手）
+
+**Personal Agent** 是现成的生活和工作助手，例如 Meta Muse、Grok Bot。你在手机或网页交代事情，它用你同意连接的账号查资料、写草稿。发送或付款前，应该先问你。
+
+📍 详细：<a href="../branches/for-everyday-users.zh-Hans.md">路线 A</a>
+
+### Coding Agent（程序开发助手）
+
+**Coding Agent** 是会动文件的助手，例如 Claude Code、Codex。它在你指定的文件夹读文件、改文件、运行命令。你看过差异（Diff），再决定要不要留下。
+
+📍 详细：<a href="../tracks/cli/A1-cli-intro.zh-Hans.md">路线 B</a>
+
+### Agentic Workflow（智能体工作流程）
+
+**Agentic Workflow** 是你自己设计的流程，其中几步会请 AI 判断。哪几步固定、哪一步交给模型、哪里停下来问人，都由你安排。
+
+📍 详细：<a href="../stages/03-tool-use-and-hello-agent.zh-Hans.md">路线 C</a>
 
 ### Tool Use / Function Calling
 
@@ -260,7 +280,8 @@
 
 **Self-Refine** 让模型先生成答案，再根据反馈修改一次或多次。原始方法见 [Self-Refine paper](https://arxiv.org/abs/2303.17651)；如果没有外部检查和停止条件，重写很多次仍可能一直出错。
 
-## 3. Memory / Retrieval / RAG
+<a id="3-memory--retrieval--rag"></a>
+## 3. 记忆与查资料（Memory、RAG）
 
 <a id="memory记忆-两种正交分类轴" name="user-content-memory记忆-两种正交分类轴"></a>
 
@@ -306,9 +327,10 @@
 
 ### Contextual Retrieval
 
-**Contextual Retrieval** 先给每个 chunk 补上它在原文档中的简短背景，再建立搜索索引。Anthropic 的[方法说明](https://www.anthropic.com/engineering/contextual-retrieval)把 contextual embeddings 和 contextual BM25 一起评估；效果仍要用自己的数据测试。
+**Contextual Retrieval** 先给每个 chunk 补上它在原文档中的简短背景，再建立搜索索引。Anthropic 的<a href="https://www.anthropic.com/engineering/contextual-retrieval">方法说明</a>把 contextual embeddings 和 contextual BM25 一起评估；效果仍要用自己的数据测试。
 
-## 4. Multi-Agent
+<a id="4-multi-agent"></a>
+## 4. 多个助手分工（Multi-Agent）
 
 ### Multi-Agent（多 agent）
 
@@ -320,7 +342,7 @@
 
 ### A2A（Agent-to-Agent）Protocol
 
-**A2A** 是让彼此独立、内部可能不透明的 Agent 发现能力、交换消息和管理协作任务的开放协议。当前的版本看[官方规范](https://a2a-protocol.org/latest/specification/)。
+**A2A** 是让彼此独立、内部可能不透明的 Agent 发现能力、交换消息和管理协作任务的开放协议。当前的版本看<a href="https://a2a-protocol.org/latest/specification/">官方规范</a>。
 
 <a id="5-claude-code-生态" name="user-content-5-claude-code-生态"></a>
 
@@ -336,11 +358,11 @@
 
 ### Approval（批准）
 
-**Approval** 是动手前停下来，等你同意。下单、寄出和删除都适合这样做。
+**Approval** 是动手前停下来，等你同意。下单、发出和删除都适合这样做。
 
 ### Rules（规则）
 
-**Rules** 是每次都要遵守的事，例如份量一律用公克。写进设置一次，不用每次提醒。
+**Rules** 是每次都要遵守的事，例如份量一律用克。写进设置一次，不用每次提醒。
 
 ### Schedule（定时任务）
 
@@ -350,7 +372,7 @@
 
 ### MCP（Model Context Protocol）
 
-**MCP** 是很多连接器背后共用的接头规格，让 AI 应用接上外部数据和工具。Server 可以提供 **Prompts**、**Resources** 和 **Tools**；Host／Client 决定怎样呈现、授权和传递。完整字段、transport 和安全规则以[现行规范](https://modelcontextprotocol.io/specification)为准。
+**MCP** 是很多连接器背后共用的接头规格，让 AI 应用接上外部数据和工具。Server 可以提供 **Prompts**、**Resources** 和 **Tools**；Host／Client 决定怎样呈现、授权和传递。完整字段、transport 和安全规则以<a href="https://modelcontextprotocol.io/specification">现行规范</a>为准。
 
 📍 先看 [Stage 3](../stages/tools-and-skills.zh-Hans.md)，要自己设置再看 [B4 的 5.2](../stages/05-claude-code-ecosystem.zh-Hans.md#52--mcpmodel-context-protocol-基础)
 
@@ -388,23 +410,25 @@
 
 ### Deep Agent（深度 agent）
 
-**Deep Agent** 不是跨供应商的单一正式标准。LangChain 的 [deepagents](https://github.com/langchain-ai/deepagents) 用它称呼一套包含规划、文件、子 Agent 和 context 管理的 agent harness；看到这个词，先确认作者指的是哪一种。
+**Deep Agent** 不是跨供应商的单一正式标准。LangChain 的 <a href="https://github.com/langchain-ai/deepagents">deepagents</a> 用它称呼一套包含规划、文件、子 Agent 和 context 管理的 agent harness；看到这个词，先确认作者指的是哪一种。
 
 <a id="subagent子-agent"></a>
 
 ### Subagent（子助手）
 
-**Subagent** 是主 Agent 委派出去的隔离工作者，通常有自己的 context，完成后把结果交回。Claude Code 的当前设置、继承和权限边界见[官方文档](https://code.claude.com/docs/en/sub-agents)；Subagent 不会自动正确，也要有明确任务和验证。
+**Subagent** 是主 Agent 委派出去的隔离工作者，通常有自己的 context，完成后把结果交回。Claude Code 的当前设置、继承和权限边界见<a href="https://code.claude.com/docs/en/sub-agents">官方文档</a>；Subagent 不会自动正确，也要有明确任务和验证。
 
 📍 教学：[B4 的 5.5](../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能) · [可复制 recipes](./subagent-cookbook.zh-Hans.md) · [进阶组合](./subagent-advanced.zh-Hans.md)
 
-## 6. Production / Eval / Cost
+<a id="6-production--eval--cost"></a>
+## 6. 上线、评测与费用（Production、Eval、Cost）
 
 ### CI（Continuous Integration，持续集成）
 
 **CI** 在 push 或 PR 时自动运行固定检查，例如测试、lint 和安全扫描。CI 通过只代表已经设置的检查通过，不代表可以跳过 review 或直接部署。
 
-### Eval（评估）
+<a id="eval评估"></a>
+### Eval（评测）
 
 **Eval** 用固定输入、成功条件和记录方式比较 Prompt、模型或 Agent。先从少量代表题开始；在改动前后运行同一组，才能知道质量、成本和延迟怎样变化。
 
@@ -452,7 +476,7 @@
 
 ### Prompt Caching
 
-**Prompt Caching** 重用已经写入缓存、内容完全相同的 Prompt 前缀，减少重复处理；相似但不同的内容不会命中。最低长度、保存时间和价格因供应商而变化，实现前查看[当前缓存说明](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)并记录实际 usage。
+**Prompt Caching** 重用已经写入缓存、内容完全相同的 Prompt 前缀，减少重复处理；相似但不同的内容不会命中。最低长度、保存时间和价格因供应商而变化，实现前查看<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">当前缓存说明</a>并记录实际 usage。
 
 ### Streaming（流式输出）
 
@@ -476,9 +500,10 @@
 
 ### Lethal Trifecta（致命三角）
 
-**Lethal Trifecta** 指 Agent 同时能读取私密数据、接触不可信内容、又能对外通信时，Prompt Injection 可能把数据带出去。这个概念由 [Simon Willison](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) 整理；防护重点是切断至少一条危险路径。
+**Lethal Trifecta** 指 Agent 同时能读取私密数据、接触不可信内容、又能对外通信时，Prompt Injection 可能把数据带出去。这个概念由 <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">Simon Willison</a> 整理；防护重点是切断至少一条危险路径。
 
-## 7. 术语 / Buzzword
+<a id="7-术语--buzzword"></a>
+## 7. 其他常听到的词（含 Buzzword）
 
 ### CLI Agent
 
@@ -506,7 +531,7 @@
 
 ### Context Engineering
 
-**Context Engineering** 是决定每次模型调用前“要放入哪些信息、按照什么顺序放、什么时候删除或压缩”的系统工作。它和 Prompt Engineering 互相配合，不是新术语淘汰旧术语；可读 [Anthropic 的实践说明](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)。
+**Context Engineering** 是决定每次模型调用前“要放入哪些信息、按照什么顺序放、什么时候删除或压缩”的系统工作。它和 Prompt Engineering 互相配合，不是新术语淘汰旧术语；可读 <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic 的实践说明</a>。
 
 ### Agent Production Engineering
 
@@ -514,17 +539,18 @@
 
 学习顺序是 [C1 的 Agent Loop](../stages/03-tool-use-and-hello-agent.zh-Hans.md) → [C3 的 Workflow Graph／Agent Framework](../stages/04-agent-frameworks.zh-Hans.md) → [B、C 共用的 Harness 与 Loop](../stages/harness-and-loop.zh-Hans.md) → [C4 的 Agent Production Engineering](../stages/07-multi-agent-production.zh-Hans.md)。Prompt、Context、Harness、Loop、Graph 会一起工作；它们不是五层，也不会互相取代。
 
+<a id="agent-harness执行工作台"></a>
 ### Harness（执行架构）
 
 **Agent Harness** 是包在模型外面的执行系统。它连接工具和 context，管理权限、状态、记录、错误和停止规则；同一个 Harness 可以包含 Agent Loop，也能成为 Workflow Graph 的一个 node。
 
 ### Harness Engineering
 
-**Harness Engineering** 是设计和改进执行架构的工作。OpenAI 的[案例](https://openai.com/index/harness-engineering/)强调环境、知识、测试和反馈。
+**Harness Engineering** 是设计和改进执行架构的工作。OpenAI 的<a href="https://openai.com/index/harness-engineering/">案例</a>强调环境、知识、测试和反馈。
 
 ### Loop Engineering（循环工程）
 
-**Loop Engineering** 是设计 Agent 怎样开始、反复行动、检查、保存进度、停止或找人的工作。可以看 [IBM 的说明](https://www.ibm.com/think/topics/loop-engineering)。
+**Loop Engineering** 是设计 Agent 怎样开始、反复行动、检查、保存进度、停止或找人的工作。可以看 <a href="https://www.ibm.com/think/topics/loop-engineering">IBM 的说明</a>。
 
 **Agent Loop** 是真正运行的循环；**Loop Engineering** 是把这个循环和外围规则设计好。它可能使用 Harness、Hooks、Skills、Subagents 和 Workflow Graph，而不是替代它们。
 
@@ -534,7 +560,8 @@
 
 这里的 graph 是执行流程，不是 C2 的 GraphRAG 知识图谱。
 
-## 8. Agent Interfaces
+<a id="8-agent-interfaces"></a>
+## 8. 让助手操作网页和电脑（Agent Interfaces）
 
 ### Computer Use（屏幕级 agent）
 
@@ -556,7 +583,7 @@
 
 ### Firecracker
 
-**Firecracker** 是使用 KVM 创建 microVM 的开源 Virtual Machine Monitor。它提供隔离技术，不会自动替你完成镜像更新、网络策略或租户安全；见[官方 repository](https://github.com/firecracker-microvm/firecracker)。
+**Firecracker** 是使用 KVM 创建 microVM 的开源 Virtual Machine Monitor。它提供隔离技术，不会自动替你完成镜像更新、网络策略或租户安全；见<a href="https://github.com/firecracker-microvm/firecracker">官方 repository</a>。
 
 ### gVisor
 

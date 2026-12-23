@@ -28,7 +28,7 @@ uv venv --python 3.11 --seed .venv
 看到兩份 `🎉`，代表成功、錯誤、latency、span 與 usage 都有離線測試。測試不會連到模型。
 
 <details markdown="1">
-<summary>Path A：用 Ollama 產生一條真 Trace</summary>
+<summary>本機版：用 Ollama 產生一條真 Trace</summary>
 
 先打開 Ollama。需要手動啟動時，**另開一個終端機**執行 `ollama serve`，讓那個視窗保持開著，再回到原來的視窗。
 
@@ -42,7 +42,7 @@ Ollama 不收模型 API 費，但硬體、電力與時間仍有成本。某些�
 </details>
 
 <details markdown="1">
-<summary>Path B：記錄 Anthropic 回傳的 Usage</summary>
+<summary>雲端版：記錄 Anthropic 回傳的 Usage</summary>
 
 ```powershell
 $env:ANTHROPIC_API_KEY = "貼上你的金鑰"
@@ -63,7 +63,7 @@ $env:ANTHROPIC_API_KEY = "貼上你的金鑰"
 <details markdown="1">
 <summary>macOS／Linux 指令</summary>
 
-先跑測試，再用 Ollama 試一次。這條路不花模型費。
+先跑測試，再用 Ollama 試一次。本機版不花模型費。
 
 ```bash
 uv venv --python 3.11 --seed .venv
@@ -135,6 +135,6 @@ request_id
 - ⭐⭐⭐⭐ [Datadog LLM Observability](https://www.datadoghq.com/product/llm-observability/)：適合已使用 Datadog APM 的團隊。
 - ⭐⭐⭐⭐ [Anthropic Console](https://console.anthropic.com/)：查看 Claude API usage 與帳務資料。
 
-完整清單見 [C4 精選 Projects](../../../stages/07-multi-agent-production.md#-精選-projects範本--sdk--工具-collection)。
+完整清單見 [C4 精選 Projects](../../../stages/07-multi-agent-production.md#-精選-projects)。
 
 <small>模型、價格、套件與連結查核：2026-08-28 UTC。</small>

@@ -1,4 +1,4 @@
-"""C2 練習 2：Vector DB（ChromaDB）— Path A（本機、$0）。
+"""C2 練習 2：存進向量資料庫，按意思找 — 本機版（ChromaDB、$0）。
 
 把 embedding 存進 Chroma、做 semantic query、對照 keyword search。
 

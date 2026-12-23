@@ -662,7 +662,7 @@
    "title": "Can this sentence go in your review?",
    "sub": "Check the original first, then write",
    "steps": [["Find papers", "Start with two"], ["Check details", "Title, author, year"], ["Take notes", "Method and result"], ["Verify claims", "51.5% of what?"], ["Write & cite", "Name the source"]],
-   "outs": [["You can't find the paper", "Mark it \"to check\""], ["The paper doesn't say that", "Rewrite it or delete it"]]
+   "outs": [["You can't find the paper", "Mark it \"unverified\""], ["The paper doesn't say that", "Rewrite it or delete it"]]
   },
   "zh-Hans": {
    "title": "这句话，能写进文献综述吗？",

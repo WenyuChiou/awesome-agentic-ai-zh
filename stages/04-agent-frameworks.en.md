@@ -14,14 +14,14 @@ Sketch the steps. The assistant can decide what else to look up. The program mus
 
 <!-- freshness: canonical=stages/04-agent-frameworks.md; verified_on=2026-12-16; scope=frameworks,releases,maintenance,licenses,security; max_age_days=90 -->
 
-## 📌 Learning Goals
+## 📌 Learning goals
 
 - Draw the steps from looking up facts to drafting and waiting for approval.
 - Decide when a few lines of code are enough and when a **framework** would help.
 - Compare LangGraph, CrewAI, Smolagents, and Pydantic AI in five exercises.
 - Explain when to divide the work, how to hand it off, and how to resume after a pause.
 
-## 🧩 Eight Core Terms First
+## 🧩 Eight core terms first
 
 <div class="reader-core-terms">
 <table align="center">
@@ -46,7 +46,7 @@ Sketch the steps. The assistant can decide what else to look up. The program mus
 </div>
 
 <a id="-first-separate-loop-framework-and-graph"></a>
-## 🧭 First Separate Loop, Graph, and Framework
+## 🔁 First, separate loop, graph, and framework
 
 <div align="center" class="reader-table-picker" markdown="1">
 
@@ -64,13 +64,15 @@ One round trip in C1 was `model → tool call → execute → tool result → mo
 
 Start with one Agent. If you split the work across assistants (**Multi-Agent**), plan their handoffs. You may also see the term **Graph Engineering**. Its meaning varies.
 
-## 🗺️ Start with This Choice Map
+<a id="-start-with-this-choice-map"></a>
+## 🗺️ One worker or shared work? Use this choice map
 
 ![Four boxes. Code picks the next step on the left, the agent picks it on the right. One worker in the top row, shared work in the bottom row. Start at the top-left single workflow and move right or down only when it falls short.](../resources/diagrams/agent-framework-choice-map.en.png)
 
 For the Taipei guide, start at the top left if you always research first and then write. Move to the top right if one agent decides whether to look for more information. Use the bottom row when you need to split the work.
 
-## 🚪 Entry Conditions
+<a id="-entry-conditions"></a>
+## 🚪 Entry requirements
 
 - You finished Exercises 1–3 in [C1](03-tool-use-and-hello-agent.en.md) and can explain why one lookup succeeded and another was blocked.
 - You finished [C2](06-memory-rag.en.md) and know that notices need a fresh lookup, while preferences can be remembered.
@@ -82,12 +84,12 @@ The first exercise does not use `async` or `await`. Save them for when your prog
 
 - Suggested time: `2–3 weeks`, about `10–15 hours`. You do not need to read all 19 projects at once.
 - Use Python `3.11`. Package versions can conflict, so create a separate environment in each exercise folder. Exercise 1 specifies CrewAI `>=1.15,<2.0`.
-- Path A: Ollama exercises have no API charge; your hardware, electricity, and download time still cost something.
-- Path B uses Claude Haiku 4.5 for comparison. At the [standard rates](https://platform.claude.com/docs/en/about-claude/pricing) checked on 2026-12-22, each request costs `input tokens ÷ 1,000,000 × $1 + output tokens ÷ 1,000,000 × $5`. An exercise can send multiple requests. Add up all requests across the five exercises to estimate the chapter total.
+- Local version: Ollama exercises have no API charge; your hardware, electricity, and download time still cost something.
+- Cloud version: Claude Haiku 4.5, for comparison. At the [standard rates](https://platform.claude.com/docs/en/about-claude/pricing) checked on 2026-12-22, each request costs `input tokens ÷ 1,000,000 × $1 + output tokens ÷ 1,000,000 × $5`. An exercise can send multiple requests. Add up all requests across the five exercises to estimate the chapter total.
 
 </details>
 
-## 📚 Required Reading
+## 📚 Required reading
 
 As you read the first article, ask where the Taipei guide needs the model’s judgment. After items 2 and 3, choose one quickstart from item 4.
 
@@ -100,12 +102,12 @@ Third-party rankings can offer a candidate list, but they cannot prove a version
 
 <a id="-what-is-a-multi-agent-framework"></a>
 <a id="-what-is-an-agent-framework"></a>
-## <img class="course-symbol" src="../resources/ui/course/branches.webp" width="28" height="28" alt=""> What Is an Agent Framework?
+## <img class="course-symbol" src="../resources/ui/course/integrate.webp" width="28" height="28" align="absmiddle" alt=""> What is an agent framework?
 
 For a single temperature lookup, stick with the code from C1. If you draft guides every day, a framework can save you from repeatedly writing the code to pause for approval and save progress. **Even one Agent can use a framework.**
 
 <a id="two-dimensions-to-clarify-first-workflow-vs-agent--single-vs-multi"></a>
-### Two Dimensions to Clarify First (workflow vs agent / single vs multi)
+### Two dimensions to clarify first (workflow vs agent / single vs multi)
 
 <div align="center" markdown="1">
 
@@ -119,7 +121,7 @@ For a single temperature lookup, stick with the code from C1. If you draft guide
 You can combine both approaches. Let the model judge whether you have enough information, then use a branch in code (a conditional edge) to pick the next step. Every route must pause for approval before publishing.
 
 <a id="when-do-you-really-need-multi-agent-dont-force-it"></a>
-### When Do You **Really** Need Multi-Agent? (Don't Force It)
+### When do you **really** need multi-agent? (Don't force it)
 
 Start with one Agent. Before you add more roles, ask yourself these questions.
 
@@ -140,7 +142,7 @@ If you’re unsure what you’d gain by splitting up the work, give one Agent th
 
 </details>
 
-### Five Collaboration Patterns
+### Five collaboration patterns
 
 **Supervisor** (a supervising Agent) is like a team lead: it breaks up work and combines answers. **Worker** (a working Agent) is like a team member: it receives only the data and tools needed to finish its own task.
 
@@ -167,7 +169,7 @@ If you’re unsure what you’d gain by splitting up the work, give one Agent th
 
 </details>
 
-### Choose a Tool by Need
+### Choose a tool by need
 
 <div align="center" class="reader-table-picker" markdown="1">
 
@@ -194,15 +196,16 @@ These three approaches do not necessarily require a framework. A framework's val
 
 </details>
 
-## 🛠 Hands-on Exercises
+## 🛠 Hands-on exercises
 
 Open a terminal in the project folder, where you can see `README.md` and `examples`. The commands are the same on Windows, macOS and Linux. Paste a whole block to run the offline tests.
 
 `uv` downloads Python 3.11 and gives each exercise its own environment. It leaves the `.venv` from C1 alone. The last line returns to the project folder, ready for the next block.
 
-Once the tests pass, follow that exercise’s README to try Ollama locally (Path A). Check the README’s spending limit before trying Anthropic in the cloud (Path B).
+Once the tests pass, follow that exercise’s README to try the local version (Ollama). Check the README’s spending limit before trying the cloud version (Anthropic).
 
-### Exercise 1: Same Agent, Two Frameworks
+<a id="exercise-1-same-agent-two-frameworks"></a>
+### Exercise 1: One task, two frameworks
 
 **Start with a draft.** Use LangGraph and CrewAI to write a short guide from the same sample facts about Taipei. Run two offline tests first. One simulates a model asking a tool for facts. The other checks the task CrewAI assigns to its researcher. You’ll add approval in Exercise 3.
 
@@ -215,9 +218,10 @@ cd ../../..
 
 Once you see `all pass` twice, [run both examples with local Ollama and compare their summaries](../examples/stage-4/01-same-agent-two-frameworks/README.en.md#local-comparison).
 
-Budget: Path A has a `$0` API charge per run; Path B uses `$1 / $5` per million input / output tokens. If you run all five exercises once, this chapter's total is the sum of the five actual token costs.
+Budget: the local version has a `$0` API charge per run; the cloud version uses `$1 / $5` per million input / output tokens. If you run all five exercises once, this chapter's total is the sum of the five actual token costs.
 
-### Exercise 2: Multi-Agent Role Assignment
+<a id="exercise-2-multi-agent-role-assignment"></a>
+### Exercise 2: One researches, one writes, one reviews
 
 **Outcome** — The Researcher gathers facts, the Writer uses them to draft the text, and the Critic checks the facts and tone. You can explain what each hands off to the next. `all pass` means you’re done.
 
@@ -227,9 +231,10 @@ uv run --python 3.11 --with-requirements requirements.txt python test.py
 cd ../../..
 ```
 
-Budget: Path A has a `$0` API charge per run; Path B uses the same formula. More roles usually add prompts and calls, but there is no fixed multiplier, so record the actual tokens.
+Budget: the local version has a `$0` API charge per run; the cloud version uses the same formula. More roles usually add prompts and calls, but there is no fixed multiplier, so record the actual tokens.
 
-### Exercise 3: Graph-Based Workflow
+<a id="exercise-3-graph-based-workflow"></a>
+### Exercise 3: Pause the draft until you approve it
 
 **Add an approval step.** Use LangGraph to decide whether to look up facts, then pause after drafting.
 
@@ -243,15 +248,16 @@ uv run --python 3.11 --with-requirements requirements.txt python test.py
 cd ../../..
 ```
 
-Budget: Path A has a `$0` API charge per run; Path B is calculated from actual tokens. A checkpoint saves progress; it does not automatically lower model charges.
+Budget: the local version has a `$0` API charge per run; the cloud version is calculated from actual tokens. A checkpoint saves progress; it does not automatically lower model charges.
 
-### Exercise 4: Generated-Code Actions vs JSON Tools
+<a id="exercise-4-generated-code-actions-vs-json-tools"></a>
+### Exercise 4: Let it write code, or only use tools?
 
 With **CodeAct**, the model writes code to perform a task. This can help when the tools you have can’t do the job. Treat all model-generated code as untrusted. Run it only in a sandbox or another restricted environment. Never let it run unrestricted on the host.
 
 **Outcome**: compare constrained CodeAct with a JSON tool call on the same problem, and explain which route is easier to validate. `all pass` means you’re done.
 
-The offline test doesn’t need Docker. Running this exercise with Ollama (Path A) does. If you’d rather not install it, pick another exercise for the self-check.
+The offline test doesn’t need Docker. Running the local version does. If you’d rather not install it, pick another exercise for the self-check.
 
 ```bash
 cd examples/stage-4/04-codeact-vs-json-tool
@@ -259,9 +265,10 @@ uv run --python 3.11 --with-requirements requirements.txt python test.py
 cd ../../..
 ```
 
-Budget: Path A has a `$0` API charge per run; Path B is calculated from actual tokens. A sandbox, container, or managed execution environment may have additional charges.
+Budget: the local version has a `$0` API charge per run; the cloud version is calculated from actual tokens. A sandbox, container, or managed execution environment may have additional charges.
 
-### Exercise 5: Schema-Validated Agent Output
+<a id="exercise-5-schema-validated-agent-output"></a>
+### Exercise 5: Reject an answer in the wrong format
 
 **Type-safe** output requires each field to contain the expected kind of data. In this exercise, `confidence` must be a number. Pydantic also checks that it falls between 0 and 1. Even if the Structured Output passes those checks, you still need to verify the facts.
 
@@ -273,10 +280,10 @@ uv run --python 3.11 --with-requirements requirements.txt python test.py
 cd ../../..
 ```
 
-Budget: Path A has a `$0` API charge per run; Path B is calculated from actual tokens. Retries after schema-validation failure also incur token costs.
+Budget: the local version has a `$0` API charge per run; the cloud version is calculated from actual tokens. Retries after schema-validation failure also incur token costs.
 
 <details markdown="1">
-<summary>Expand paths and debugging entry points</summary>
+<summary>Expand both versions and debugging entry points</summary>
 
 Every folder has a trilingual README, `starter.py`, `starter_anthropic.py`, `test.py`, and `test_anthropic.py`. Install its requirements first and then run the mock test; after it succeeds, follow the README to start a real model:
 
@@ -292,7 +299,7 @@ Can’t find `uv`? Install it with the [setup guide](../resources/setup-guide.en
 
 <a id="-recommended-mini-project-a-human-checked-research-summary-workflow"></a>
 
-## 🎒 Recommended mini-project: A Taipei travel guide with approval before publication
+## 🎒 Recommended mini-project: a Taipei travel guide with approval before publication
 
 Write a short Taipei guide using the sample data and cite the sources. Try one assistant first, then split research and writing between two assistants. Can you trace every sentence back to its source?
 
@@ -300,7 +307,7 @@ Write a short Taipei guide using the sample data and cite the sources. Try one a
 
 **Set permissions first.** Let the research helper read only the chosen sources. The program only enables publishing after a person checks the content and destination. Read [Agent Safety Basics](../resources/agent-security.en.md), then test whether the simulated workflow waits for approval in C4.
 
-## 🎯 Curated Projects
+## 🎯 Curated projects
 
 What makes Exercise 3 return `REJECTED`? Try tracing a different decision. Find `route_email` in [Hugging Face’s email example](https://huggingface.co/learn/agents-course/en/unit2/langgraph/first_graph) and see where spam goes.
 
@@ -352,12 +359,12 @@ To change a rule yourself, explore [LangGraph](https://github.com/langchain-ai/l
 <small>Frameworks, releases and licenses checked on 2026-12-16 UTC, including Bifrost and AutoGen.</small>
 
 <a id="-self-check-before-stage-5"></a>
-## ✅ Self-Check Before You Move On
+## ✅ Self-check before you move on
 
 - [ ] I can distinguish an Agent Loop, an Agent framework, a Workflow Graph, and a multi-agent system instead of treating them as the same thing.
 - [ ] I can compare one assistant with two on the same guide and explain whether splitting the work helped.
 - [ ] I know what to record (State), where to save progress (Checkpoint), who takes over (Handoff) and when to ask a person (HITL).
-- [ ] I have run the offline tests for all five exercises and completed at least one Ollama Path A.
+- [ ] I have run the offline tests for all five exercises and completed the local version of at least one.
 - [ ] I know to isolate code generated by CodeAct. Even type-safe output can list the wrong opening hours.
 
 Who decides what happens next? If you’re unsure, revisit the diagram. You can skip rereading the 19-row table.
@@ -365,7 +372,7 @@ Who decides what happens next? If you’re unsure, revisit the diagram. You can 
 Your workflow is in place. When the assistant runs on its own, who checks the work? How many tries before it stops? Go to [Shared by B and C](harness-and-loop.en.md) to set boundaries, checks, and stop conditions. Then move on to C4.
 
 <details markdown="1">
-<summary>💡 Expand troubleshooting and next steps</summary>
+<summary>💡 Want to go another way?</summary>
 
 - To split up research with a ready-made assistant (optional), see [5.5 in B4](05-claude-code-ecosystem.en.md#track-b-start).
 - To learn about long-term memory, go back to [C2](06-memory-rag.en.md).

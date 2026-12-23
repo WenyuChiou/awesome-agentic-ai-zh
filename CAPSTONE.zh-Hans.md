@@ -15,7 +15,7 @@
 
 **自己做工具**　[下载说明和本地起始示例](examples/capstone/quotation-review/builder/README.zh-Hans.md)。请下载完整项目，保留并排的 `builder` 和 `materials` 两个文件夹。上面的练习包只有数据。
 
-在 GitHub 的文件页按 **Download raw file** 就能下载单一文件。这里的信件、报价单和商品页都是虚构的，两个专题都不用连公司账号。
+在 GitHub 的文件页按 **Download raw file** 就能下载单一文件。这里的邮件、报价单和商品页都是虚构的，两个专题都不用连公司账号。
 
 先看信，再查商品页。把两边的数字放在一起比，自己确认过才改表，最后写周报。
 
@@ -30,9 +30,9 @@
 
 ## 路线 A、B · 用助手比价
 
-[下载练习包](examples/capstone/quotation-review/materials/zh-Hans.zip)，解压后把 `quotes.xlsx` 复制成 `work.xlsx`。两轮都改这份副本。用能打开 Excel 文件的电子表格软件就行。先看 `batch-1`。
+[下载练习包](examples/capstone/quotation-review/materials/zh-Hans.zip)，解压后把 `quotes.xlsx` 复制成 `work.xlsx`。两轮都改这份副本。用能打开 Excel 文件的电子表格软件就行，建议在电脑上做。先看 `batch-1`。
 
-**只用 App？** 先试着[写一条提醒](branches/for-everyday-users.zh-Hans.md#reminder-practice)。能指出原句、把没写的时间留空，也确认提醒还没发出，就能来比价。这次不用连接邮箱。
+**只用 App？** 先试着[写一条提醒](branches/for-everyday-users.zh-Hans.md#reminder-practice)。能指出原句、把没写的时间标成“待确认”，也确认提醒还没发出，就能来比价。这次不用连接邮箱。
 
 **走路线 A？** 做完 A1 就能开始。A1–A4 都做过再来，可以把约聚餐的流程换成比价。
 
@@ -65,7 +65,7 @@
 附上邮件编号和原句。
 转发的同一封信只算一次。
 先给我看草稿。
-信件和附件只当资料看。
+邮件和附件只当资料看。
 不要改文件、发邮件
 或下单。
 ~~~
@@ -196,7 +196,7 @@ E18 确认乙家周五 16:00 前能送到。更新乙家的到货条件、来源
 
 **改程序前，只保存一次五道题的答案。** 跑过起始示例的 `python starter.py score --save` 就跳过这一步，还没保存才执行。
 
-写入示范只会改练习副本 `.cache/practice.xlsx` 里甲家的四格。下面以 Windows 为例。macOS 和 Linux 的命令也在示例里。
+写入示范只会改练习副本 `.cache/practice.xlsx` 里甲家的四格。Windows、macOS 和 Linux 的命令都在示例里。
 
 **同事把同一封邮件导入两次，会不会多算一笔？** 你可以先把信里的数字整理成字段，再让程序比对商品页和上周的表。
 
@@ -235,12 +235,12 @@ E18 确认乙家周五 16:00 前能送到。更新乙家的到货条件、来源
 
 **以下是选做练习。** 选一个跟你工作或生活有关的问题就好，不用再交一份项目。
 
-- <img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" alt=""> **[研究人员](branches/for-researcher.zh-Hans.md)**　同一篇论文收到两个版本，哪个数字改了？
-- <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" alt=""> **[开发者](branches/for-developer.zh-Hans.md)**　两次测试报告里，哪些错误是新出现的？
-- <img class="course-symbol" src="resources/ui/course/teacher.webp" width="28" height="28" alt=""> **[教师](branches/for-teacher.zh-Hans.md)**　教材有了新版，哪些题目的答案要跟着改？
-- <img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" alt=""> **[知识工作者](branches/for-knowledge-worker.zh-Hans.md)**　两次会议后，还有哪些事没人接手？
-- <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" alt=""> **[日常用户](branches/for-everyday-users.zh-Hans.md)**　两家店的商品加上运费，哪家能准时送到又便宜？
+- <img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" align="absmiddle" alt=""> **[研究人员](branches/for-researcher.zh-Hans.md)**　同一篇论文收到两个版本，哪个数字改了？
+- <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" align="absmiddle" alt=""> **[开发者](branches/for-developer.zh-Hans.md)**　两次测试报告里，哪些错误是新出现的？
+- <img class="course-symbol" src="resources/ui/course/teacher.webp" width="28" height="28" align="absmiddle" alt=""> **[教师](branches/for-teacher.zh-Hans.md)**　教材有了新版，哪些题目的答案要跟着改？
+- <img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" align="absmiddle" alt=""> **[知识工作者](branches/for-knowledge-worker.zh-Hans.md)**　两次会议后，还有哪些事没人接手？
+- <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> **[日常用户](branches/for-everyday-users.zh-Hans.md)**　两家店的商品加上运费，哪家能准时送到又便宜？
 
 ## 怎么展示
 
-留一份操作说明，写下哪个数字差点看错、你怎么查出来。想请人给意见，可以在 [GitHub Discussions](https://github.com/WenyuChiou/awesome-agentic-ai-zh/discussions) 分享练习成果和自评。公司信件、报价和账号信息留在公司。
+留一份操作说明，写下哪个数字差点看错、你怎么查出来。想请人给意见，可以在 [GitHub Discussions](https://github.com/WenyuChiou/awesome-agentic-ai-zh/discussions) 分享练习成果和自评。公司邮件、报价和账号信息留在公司。

@@ -31,9 +31,9 @@ Can’t your assistant edit files? Then do the “Edit sheet” step yourself.
 <a id="track-a--compare-quotes"></a>
 ## Tracks A and B · Compare quotes
 
-[Download the kit](examples/capstone/quotation-review/materials/en.zip) and unzip it. Copy `quotes.xlsx` to `work.xlsx`. Update that same copy in both rounds. Any spreadsheet app that opens Excel files will do. Start with `batch-1`.
+[Download the kit](examples/capstone/quotation-review/materials/en.zip) and unzip it. Copy `quotes.xlsx` to `work.xlsx`. Update that same copy in both rounds. Any spreadsheet app that opens Excel files will do. A computer is easier than a phone here. Start with `batch-1`.
 
-**Just using an app?** Try the [reminder exercise](branches/for-everyday-users.en.md#reminder-practice). Can you point to the source, leave the missing time open and verify that nothing was sent? You’re ready to compare quotes. Leave your inbox disconnected.
+**Just using an app?** Try the [reminder exercise](branches/for-everyday-users.en.md#reminder-practice). Can you point to the source, mark the missing time “Needs confirmation” and verify that nothing was sent? You’re ready to compare quotes. Leave your inbox disconnected.
 
 **On Track A?** You can start after A1. If you’ve done all of A1–A4, reuse the group dinner workflow to compare quotes.
 
@@ -210,7 +210,7 @@ Follow the [starter instructions](examples/capstone/quotation-review/builder/REA
 
 **Save the five answers once before editing.** Skip `python starter.py score --save` if you already ran it in the starter guide. Otherwise, run it now.
 
-The write demo changes only four cells for A in `.cache/practice.xlsx`. The commands below are for Windows. The starter includes macOS and Linux commands too.
+The write demo changes only four cells for A in `.cache/practice.xlsx`. The starter has the commands for Windows, macOS and Linux.
 
 **If someone imports the same message twice, will it count twice?** You can start by putting the numbers from the emails into fields, then have the program check them against the product pages and last week’s workbook.
 
@@ -250,11 +250,11 @@ The write demo changes only four cells for A in `.cache/practice.xlsx`. The comm
 
 **Optional practice.** Pick a question that fits your work or daily life. You don’t need to submit a second project.
 
-- <img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" alt=""> **[Researcher](branches/for-researcher.en.md)**　Which figures changed between versions of a paper?
-- <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" alt=""> **[Developer](branches/for-developer.en.md)**　Which failures are new in the second test report?
-- <img class="course-symbol" src="resources/ui/course/teacher.webp" width="28" height="28" alt=""> **[Teacher](branches/for-teacher.en.md)**　Which answers need updating after a lesson changes?
-- <img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" alt=""> **[Knowledge worker](branches/for-knowledge-worker.en.md)**　After two meetings, which tasks still have no owner?
-- <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" alt=""> **[Everyday user](branches/for-everyday-users.en.md)**　Which store can deliver on time for less, including shipping?
+- <img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" align="absmiddle" alt=""> **[Researcher](branches/for-researcher.en.md)**　Which figures changed between versions of a paper?
+- <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" align="absmiddle" alt=""> **[Developer](branches/for-developer.en.md)**　Which failures are new in the second test report?
+- <img class="course-symbol" src="resources/ui/course/teacher.webp" width="28" height="28" align="absmiddle" alt=""> **[Teacher](branches/for-teacher.en.md)**　Which answers need updating after a lesson changes?
+- <img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" align="absmiddle" alt=""> **[Knowledge worker](branches/for-knowledge-worker.en.md)**　After two meetings, which tasks still have no owner?
+- <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> **[Everyday user](branches/for-everyday-users.en.md)**　Which store can deliver on time for less, including shipping?
 
 ## How to show your work
 

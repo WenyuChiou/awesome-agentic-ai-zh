@@ -118,7 +118,8 @@ def test_reference_table_uses_five_real_rowgroups_without_empty_category_cells(
     groups = re.findall(r"<tbody>(.*?)</tbody>", table, flags=re.DOTALL)
     assert len(groups) == 5
     style = ROOT / f"resources/style-guide{SUFFIXES[locale]}.md"
-    assert "4／4／3／4／1" in style.read_text(encoding="utf-8")
+    slash = "/" if locale == "en" else "／"
+    assert slash.join("44341") in style.read_text(encoding="utf-8")
 
     for group, rows in zip(groups, (4, 4, 3, 4, 1), strict=True):
         assert len(re.findall(r"<tr>", group)) == rows
@@ -132,7 +133,7 @@ def test_only_maintenance_depth_is_collapsed_and_stale_inventory_copy_is_gone(
 ) -> None:
     text = page.read_text(encoding="utf-8")
     openings = re.findall(r"^<details\b[^>]*>", text, flags=re.MULTILINE)
-    assert openings == ['<details markdown="1">'] * 2
+    assert openings == ['<details markdown="1">']
     assert "<details open" not in text
     assert "NotebookLM" not in text
     assert re.search(r"~\s*\d+", text) is None

@@ -33,6 +33,7 @@ from __future__ import annotations
 import importlib.util
 import re
 import sys
+import tempfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -87,6 +88,38 @@ def test_explicit_html_anchor_inside_fence_is_not_a_target() -> None:
     assert not ca.anchor_exists(
         '```html\n<a id="phantom"></a>\n```\n', "phantom"
     )
+
+
+def test_link_to_a_missing_file_is_reported() -> None:
+    """ROADMAP.en.md linked to CONTRIBUTORS.en.md, which was never written.
+
+    GitHub answered 404. The site fell back to the canonical page, so nothing
+    else noticed.
+    """
+    with tempfile.TemporaryDirectory() as folder:
+        root = Path(folder)
+        (root / "real.md").write_text("# Real\n", encoding="utf-8")
+        (root / "圖 1.png").write_bytes(b"")
+        page = root / "guide.en.md"
+        page.write_text(
+            '[ok](real.md) [ok](./real.md "title") ![ok](%E5%9C%96%201.png)\n'
+            '<a href="real.md">ok</a> <img src="圖 1.png">\n'
+            "[gone](real.en.md) <a href='gone.md?plain=1'>gone</a>\n",
+            encoding="utf-8",
+        )
+        assert [(line, message) for _, line, message in ca.validate_file(page, root)] == [
+            (3, "target file not found: real.en.md"),
+            (3, "target file not found: gone.md?plain=1"),
+        ]
+
+
+def test_only_repo_paths_are_checked_for_missing_files() -> None:
+    content = (
+        "[a](https://example.com/x.md) [b](mailto:a@example.com) [c](/site/root.md)\n"
+        "[d](${CLAUDE_SKILL_DIR}/references/x.md) `[e](not-a-link.md)`\n"
+        "```md\n[f](inside-a-fence.md)\n```\n"
+    )
+    assert ca.missing_link_targets(content, REPO / "page.md") == []
 
 
 def test_info_string_fence_does_not_close_a_block() -> None:
@@ -311,11 +344,11 @@ def test_the_real_file_renders_all_its_headings() -> None:
     repo = Path(__file__).resolve().parent.parent
     base = repo / "examples/stage-4/04-codeact-vs-json-tool"
     expected = {
-        "README.md": ("codeact-vs-json-tool-對照", "兩個-path-觀察重點",
+        "README.md": ("codeact-vs-json-tool-對照", "兩種版本的觀察重點",
                       "常見坑", "想看更聰明的答案"),
-        "README.en.md": ("codeact-vs-json-tool", "what-to-watch-on-each-path",
+        "README.en.md": ("codeact-vs-json-tool", "what-to-watch-in-each-version",
                          "common-pitfalls", "want-smarter-answers"),
-        "README.zh-Hans.md": ("codeact-vs-json-tool-对照", "两个-path-观察重点",
+        "README.zh-Hans.md": ("codeact-vs-json-tool-对照", "两种版本的观察重点",
                               "常见坑", "想看更聪明的答案"),
     }
     for name, headings in expected.items():

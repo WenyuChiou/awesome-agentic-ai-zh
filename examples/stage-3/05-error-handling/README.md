@@ -2,7 +2,7 @@
   <strong>繁體中文</strong> | <a href="./README.zh-Hans.md">简体中文</a> | <a href="./README.en.md">English</a>
 </div>
 
-# 練習 5：Tool 錯誤處理
+# 練習 5：工具逾時了，怎麼辦？
 
 對應 [C1 — 工具使用與第一個 Agent Loop](../../../stages/03-tool-use-and-hello-agent.md) 練習 5。
 > 🎓 **學習模式**：先執行提供的 `starter.py`（`python starter.py`），再只改一個小地方，然後重新執行既有測試 `python test.py`。如果測試失敗，就撤銷或修正這一個改動，再試一次。不需要改名檔案，也不需要整份解答重寫。完整方法看 [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md)。
@@ -20,9 +20,9 @@
 
 **這題把預期的工具錯誤放進字典（dict）回傳**，讓模型看得到原因。直接拋出例外（raise）卻沒有處理，程式就會中斷。
 
-## 怎麼跑 — 兩條路徑
+## 怎麼跑 — 兩種版本
 
-### Path A（預設、本機免費）
+### 本機版（預設、免費）
 
 先打開 Ollama。需要手動啟動時，**另開一個終端機**執行 `ollama serve`，讓那個視窗保持開著，再回到原來的視窗。
 
@@ -34,7 +34,7 @@ python starter.py
 
 預算：**$0 API 費用**；不包含硬體、記憶體與電力成本。
 
-### Path B（Anthropic、雲端比較）
+### 雲端版（Anthropic、拿來比較）
 
 ```powershell
 pip install -r requirements.txt
@@ -44,7 +44,7 @@ python starter_anthropic.py
 
 預算：每次先保留 **$0.10**。實際費用依 `輸入 tokens × $1 / 1,000,000 + 輸出 tokens × $5 / 1,000,000` 計算，Tool Use 還會加入 prompt tokens；價格查核日：`2026-08-27`。
 
-預期看到（Path A、本機，理想 retry 走法）：
+預期看到（本機版，理想 retry 走法）：
 
 ```
 ❓ 問題：Will it rain in Taipei today?（using Ollama qwen2.5:3b）
@@ -59,8 +59,8 @@ python starter_anthropic.py
 ## 不花錢驗證程式邏輯（mock-based）
 
 ```powershell
-python test.py # 驗 Path A (Ollama) starter.py 邏輯
-python test_anthropic.py # 驗 Path B (Anthropic) starter_anthropic.py 邏輯
+python test.py # 測本機版 starter.py
+python test_anthropic.py # 測雲端版 starter_anthropic.py
 ```
 
 兩條 test 都用 `unittest.mock`、不打真 API、$0/run。
@@ -77,7 +77,7 @@ python test_anthropic.py # 驗 Path B (Anthropic) starter_anthropic.py 邏輯
 
 只回傳 `"failed"` 讓模型不知道下一步；加入 `retry_hint`、錯誤類型與可恢復建議，模型才有足夠 context 做決策。retry 次數也要有限制，否則 agent 會在壞掉的工具前面無限打轉。
 
-## 兩個 path 觀察重點
+## 兩種版本的觀察重點
 
 **模型收到 `retry_hint` 後做了什麼？** 用相同的提示詞、錯誤訊息和測試題，記錄它是照建議重試、忽略提示，還是直接停止。C4 會說明如何用這些評測結果挑選上線的模型。
 
@@ -95,7 +95,7 @@ python test_anthropic.py # 驗 Path B (Anthropic) starter_anthropic.py 邏輯
 $env:MODEL = "claude-sonnet-5"; python starter_anthropic.py
 ```
 
-或 Ollama path 換更大 model：
+或在本機版換更大 model：
 
 ```powershell
 $env:MODEL = "qwen2.5:7b"; python starter.py

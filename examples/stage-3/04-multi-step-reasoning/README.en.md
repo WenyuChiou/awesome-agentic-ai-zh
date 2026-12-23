@@ -2,7 +2,7 @@
   <a href="./README.md">繁體中文</a> | <a href="./README.zh-Hans.md">简体中文</a> | <strong>English</strong>
 </div>
 
-# Exercise 4: Multi-Step Reasoning
+# Exercise 4: Add more steps, from ratio to percentage
 
 Corresponds to [C1 — Tool Use & Your First Agent Loop](../../../stages/03-tool-use-and-hello-agent.en.md) Exercise 4.
 > 🎓 **How to use this**: First run the provided `starter.py` (`python starter.py`), then change exactly one small thing and run the existing test again: `python test.py`. If the test fails, undo or fix that one change and try again. You do not need to rename the file or rewrite the whole solution. See [`docs/HOW_TO_USE.en.md`](../../../docs/HOW_TO_USE.en.md) for the full method.
@@ -11,7 +11,7 @@ Corresponds to [C1 — Tool Use & Your First Agent Loop](../../../stages/03-tool
 >
 > - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) — a chapter-by-chapter course in Chinese. **This exercise maps to hello-agents' planning / multi-step workflow chapter**
 > - [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) (when to break a task into steps, and when not to)
-> - Full references in [C1 Curated Projects](../../../stages/03-tool-use-and-hello-agent.en.md#-curated-projects)
+> - Full references in [C1 curated projects](../../../stages/03-tool-use-and-hello-agent.en.md#-curated-projects)
 
 
 ## Why this matters
@@ -20,9 +20,9 @@ What percentage of New York’s population does Taipei have? Reuse the ReAct loo
 
 Use the same question, prompt and tools for each model. For this evaluation (Eval), record where each model succeeds, fails, skips a step or stops early.
 
-## How to run — two paths
+## How to run — two versions
 
-### Path A (default, free, local)
+### Local version (default, free)
 
 Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
 
@@ -34,7 +34,7 @@ python starter.py
 
 Budget: **$0 API cost**; hardware, memory, and electricity are excluded.
 
-### Path B (Anthropic, cloud comparison)
+### Cloud version (Anthropic, for comparison)
 
 ```powershell
 pip install -r requirements.txt
@@ -44,7 +44,7 @@ python starter_anthropic.py
 
 Budget: reserve **$0.10** per run. Actual cost is `input tokens × $1 / 1,000,000 + output tokens × $5 / 1,000,000`; Tool Use also adds prompt tokens. Prices checked on `2026-08-27`.
 
-Expected output (Path A, local, ideal 4-step path). The program prints in Chinese, so this is a translation:
+Expected output (local version, ideal 4-step path). The program prints in Chinese, so this is a translation:
 
 ```
 ❓ Question: Find Taipei population divided by New York population, then express it as a percentage. (using Ollama qwen2.5:3b)
@@ -62,11 +62,11 @@ Expected output (Path A, local, ideal 4-step path). The program prints in Chines
 ## Validate the logic without API credits (mock-based)
 
 ```powershell
-python test.py            # validates Path A (Ollama) starter.py logic
-python test_anthropic.py  # validates Path B (Anthropic) starter_anthropic.py logic
+python test.py            # tests the local version, starter.py
+python test_anthropic.py  # tests the cloud version, starter_anthropic.py
 ```
 
-Both test suites use `unittest.mock`, no real API call, $0/run. Path A mocks the OpenAI-compatible response shape; Path B mocks Anthropic content blocks.
+Both tests use `unittest.mock`, so they make no real API calls and cost $0. The local version returns the OpenAI-compatible shape. The cloud version returns Anthropic content blocks.
 
 ## Conceptual reminders
 
@@ -77,7 +77,7 @@ The core of multi-step tasks isn't "the model is good at math" — it's breaking
 - **`max_iter=8` is a mandatory safety net**: prevents the model from looping forever without finishing
 - **`messages` grows each round**: assistant response + tool_result are appended so the LLM can see history
 
-## What to watch on each path
+## What to watch in each version
 
 | Observation | Anthropic Claude haiku | Ollama qwen2.5:3b |
 |---|---|---|
@@ -96,7 +96,7 @@ Default is the pinned ID `claude-haiku-4-5-20251001`. To compare Sonnet:
 $env:MODEL = "claude-sonnet-5"; python starter_anthropic.py
 ```
 
-Or on the Ollama path, swap to a larger model:
+Or in the local version, swap to a larger model:
 
 ```powershell
 $env:MODEL = "qwen2.5:7b"; python starter.py

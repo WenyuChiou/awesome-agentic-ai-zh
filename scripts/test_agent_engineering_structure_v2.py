@@ -38,7 +38,7 @@ LOCALES = {
             "stage-7--agent-production-engineering-testable-observable-stoppable-and-recoverable",
         ),
         "umbrella": "**Agent Production Engineering**",
-        "relationship_heading": "Harness, Loop, Graph, and Eval: How They Work Together",
+        "relationship_heading": "Harness, loop, graph, and eval: how they work together",
         "cross_system_eval": "Eval can make the Loop retry, make the Graph choose another route, or make the Harness stop",
         "readme_route": "- C3 · Draw the **Workflow Graph**, then use a framework",
         "term_status": "**Loop Engineering** is an emerging label used by IBM",

@@ -4,7 +4,7 @@
 
 # 核心练习：先停下、存好，再安全地继续
 
-你按下拒绝后，助手还会发送消息吗？这题不用模型，也不会真的寄信或修改外部数据。程序会把模拟动作记在本机的 JSON 文件，让你核对执行了哪些操作。
+你按下拒绝后，助手还会发送消息吗？这题不用模型，也不会真的发邮件或修改外部数据。程序会把模拟动作记在本机的 JSON 文件，让你核对执行了哪些操作。
 
 对应 [C4 — Agent 上线工程：可测、可看、可停、可恢复](../../../stages/07-multi-agent-production.zh-Hans.md) 核心练习 3。
 
@@ -101,7 +101,7 @@ uv run --python 3.11 python starter.py resume --decision reject
 <details markdown="1">
 <summary>展开：常见错误与安全边界</summary>
 
-- 把 approval 写在工具执行后：已经寄出或付款，再问人就太晚了。
+- 把 approval 写在工具执行后：已经发出或付款，再问人就太晚了。
 - 只有 retry，没有 idempotency key：网络 timeout 后重试可能重复副作用。
 - checkpoint 没有 schema／程序版本：隔天部署新程序，旧 state 可能无法安全读取。
 - 把完整 Prompt、token 或客户资料塞进 state：state 也要做最小化、加密、权限与删除设计。

@@ -1,4 +1,4 @@
-"""C4 選修 B：SDK 進階 — Path A（Ollama streaming）。
+"""C4 選修 B：一邊顯示答案，一邊確認 Cache — 本機版（Ollama streaming）。
 
 Production agent 兩個必備 SDK 進階 feature：
 1. **Streaming**：答案還在生成時，就把已到達的文字先顯示給使用者。
@@ -84,5 +84,5 @@ if __name__ == "__main__":
     total = time.perf_counter() - t0
 
     print(f"\n\n📊 Total: {total:.2f}s")
-    print("✅ 練習 4 通過 — streaming SDK 能逐段顯示答案")
+    print("✅ 選修 B 通過 — streaming SDK 能逐段顯示答案")
     print("   請在自己的電腦量 first-token 與 total latency；速度會隨模型和硬體改變")

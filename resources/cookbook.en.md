@@ -19,7 +19,7 @@ A **Recipe** is a short route from "What do I want to do?" to "How do I know it 
 
 You will also see **Skill**, **MCP Server**, and **Coding Agent**. They mean a reusable instruction card, a tool connector for an Agent, and an assistant that reads files, edits them, and checks the result.
 
-## 🎯 Choose one recipe first
+## 🧭 Choose one recipe first
 
 <div align="center" markdown="1">
 
@@ -27,10 +27,10 @@ You will also see **Skill**, **MCP Server**, and **Coding Agent**. They mean a r
 |:---|:---|:---|
 | Let Claude remember a repeatable method | [1. First Skill](#1-write-your-first-skill) | Rules that are too vague |
 | Let an Agent call your Python tool | [2. First MCP server](#2-write-your-first-mcp-server) | Giving the tool too much access |
-| Generate Word, Excel, PowerPoint, or PDF files | [3. Office Docs Workflow](#3-office-docs-workflow) | Failing to open and inspect the result |
-| Get cited answers from your own sources | [4. Gemini Notebook Workflow](#4-gemini-notebook-workflow) | A **Community Integration**—a bridge maintained by users—may stop working |
-| Search or organize Zotero items | [5. Zotero Workflow](#5-zotero-workflow) | Writing changes without a preview |
-| Use a local model to help edit code | [6. Local LLM + CLI Agent](#6-local-llm--cli-agent-quick-walkthrough) | A model or computer that is too small for the task |
+| Generate Word, Excel, PowerPoint, or PDF files | [3. Office files](#3-make-word-excel-powerpoint-and-pdf-files) | Failing to open and inspect the result |
+| Get cited answers from your own sources | [4. Gemini Notebook](#4-ask-your-own-sources-and-get-citations-gemini-notebook) | A **Community Integration**—a bridge maintained by users—may stop working |
+| Search or organize Zotero items | [5. Zotero](#5-find-and-organize-papers-in-zotero) | Writing changes without a preview |
+| Use a local model to help edit code | [6. Local model](#6-edit-code-with-a-model-on-your-own-computer) | A model or computer that is too small for the task |
 
 </div>
 
@@ -194,7 +194,8 @@ If `claude mcp get` shows failure, first run `python server.py` directly to see 
 
 ---
 
-## 3. Office Docs Workflow
+<a id="3-office-docs-workflow"></a>
+## 3. Make Word, Excel, PowerPoint, and PDF files
 
 **Result:** Generate a file from test data, then inspect it in a real Office app or PDF reader.
 
@@ -252,7 +253,8 @@ If the skill does not appear, make sure the path is `.claude/skills/docx/SKILL.m
 
 ---
 
-## 4. Gemini Notebook Workflow
+<a id="4-gemini-notebook-workflow"></a>
+## 4. Ask your own sources and get citations (Gemini Notebook)
 
 **Result:** Add your own sources and get cited answers you can check against the originals.
 
@@ -312,7 +314,8 @@ If your login fails, first go back to the official website to confirm that your 
 
 ---
 
-## 5. Zotero Workflow
+<a id="5-zotero-workflow"></a>
+## 5. Find and organize papers in Zotero
 
 **Result:** Find an item through Zotero's local API. Before writing anything, preview and approve the change.
 
@@ -354,7 +357,8 @@ For `403`, check that the local API is enabled. For `401`, check the write key. 
 
 ---
 
-## 6. Local LLM + CLI Agent quick walkthrough
+<a id="6-local-llm--cli-agent-quick-walkthrough"></a>
+## 6. Edit code with a model on your own computer
 
 **Result:** Let a Coding Agent use a model on your computer to make one small change that Git can undo.
 
@@ -372,7 +376,7 @@ Let’s first distinguish what they are:
 |:---|:---|:---|
 | **Ollama** | Loads and runs a model on your computer | It does not read a repo, edit files, or run tests by itself |
 | **OpenRouter** | Routes one API account to many cloud models and providers | It is not a local model or a terminal Coding Agent |
-| **OpenCode／Pi／Aider** | Coding Agents that read files, edit them, and run commands | They are not models; each still needs a local or cloud model |
+| **OpenCode/Pi/Aider** | Coding Agents that read files, edit them, and run commands | They are not models; each still needs a local or cloud model |
 | **Claude Code** | A Coding Agent built for Claude | [Ollama can also connect to Claude Code](https://docs.ollama.com/integrations/claude-code). Check that you selected a local model and that it supports the tools you need. |
 
 </div>
@@ -399,7 +403,7 @@ Success criteria: only README has been modified, diff meets the requirements, an
 </details>
 
 <details markdown="1">
-<summary>Expand the Aider alternative, Pi／OpenRouter options, and troubleshooting</summary>
+<summary>Expand the Aider alternative, Pi/OpenRouter options, and troubleshooting</summary>
 
 Aider officially recommends using `aider-install`, and Ollama model prefix uses `ollama_chat/`:
 
@@ -458,9 +462,9 @@ These are the fact sources for the instructions above. You do not need to read t
 The rating measures teaching usefulness in this project. It is not a GitHub star count or a permanent score.
 
 <table align="center">
-  <thead><tr><th scope="col">Category</th><th scope="col">Project／resource</th><th scope="col">Use it to</th><th scope="col">Limitation</th><th scope="col">Rating</th></tr></thead>
+  <thead><tr><th scope="col">Category</th><th scope="col">Project/resource</th><th scope="col">Use it to</th><th scope="col">Limitation</th><th scope="col">Rating</th></tr></thead>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Skills</th><td><a href="https://agentskills.io">Agent Skills standard</a></td><td>Understand the skill format shared across tools</td><td>Each product still has its own expansion field</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Skills</th><td><a href="https://agentskills.io">Agent Skills standard</a></td><td>Understand the skill format shared across tools</td><td>Each product still has its own expansion field</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
     <tr><td><a href="https://github.com/anthropics/skills">skills</a></td><td>Read mature skill examples</td><td>Each of the four document skills includes an Apache-2.0 license</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
   </tbody>
   <tbody>
@@ -495,4 +499,4 @@ The rating measures teaching usefulness in this project. It is not a GitHub star
 - [ ] I know whether I'm using the official feature or Community Integration.
 - [ ] Any write or bulk changes have preview, diff or manual approval.
 
-Then return to [B4](../stages/05-claude-code-ecosystem.en.md) to choose the next skill. To find more tools, open the [MCP／Skills Catalog](mcp-skills-catalog.en.md).
+Then return to [B4](../stages/05-claude-code-ecosystem.en.md) to choose the next skill. To find more tools, open the [MCP/Skills Catalog](mcp-skills-catalog.en.md).

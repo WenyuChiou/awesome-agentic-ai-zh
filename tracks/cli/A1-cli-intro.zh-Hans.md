@@ -4,7 +4,7 @@
 
 <a id="a1--请助手改一行改错了怎么还原"></a><a id="a1--选一个-cli-agent安全地完成第一个小任务"></a>
 
-> [← 回主路线 README](../../README.zh-Hans.md) · **路线 B · 用 Coding agent 开发** · [下一站：B2](code-and-test.zh-Hans.md)
+> <a href="../../stages/tools-and-skills.zh-Hans.md">← Stage 3 工具与技能</a> · **路线 B · 用 Coding agent 开发** · [下一站：B2](code-and-test.zh-Hans.md)
 
 <!-- freshness: canonical=tracks/cli/A1-cli-intro.md; verified_on=2026-12-18; scope=cli-tools,access,permissions,maintenance; max_age_days=90 -->
 
@@ -31,7 +31,7 @@
 <a id="你现在只要做这件事"></a>
 <a id="choose-cli"></a>
 <a id="根据已有条件选择入口"></a><a id="依现有条件选入口"></a><a id="你平常在哪里工作"></a>
-## 你想在哪里用？
+## 🧭 你想在哪里用？
 
 挑你已经有账号的那一家就好，做法都一样。
 
@@ -39,7 +39,7 @@
 
 <img src="../../resources/ui/course/terminal.webp" width="28" height="28" alt="" align="middle" /> **终端**　在窗口里打指令，叫**命令行界面（Command-Line Interface，CLI）**。例如 Claude Code、Codex CLI、OpenCode、Copilot CLI、Antigravity CLI。
 
-只有手机或聊天 App？建议走[路线 A](../../branches/for-everyday-users.zh-Hans.md)，不用改文件。
+只有手机或聊天 App？建议走[路线 A](../../branches/for-everyday-users.zh-Hans.md)。
 
 ## 🧩 先认识五个核心词
 
@@ -94,15 +94,17 @@
 
 ## 🛠 动手练习
 
+> **安全提醒**　密码、密钥和登录资料别贴进对话，也别存进项目。
+
 <a id="practice-copy"></a>
 ### 练习 1：先看，不改
 
-**① 拿到练习文件夹。** 下载 [shopping-list.zh-Hans.zip](../../examples/shopping-list/shopping-list.zh-Hans.zip)，解压缩后放到桌面。**压缩包先别删**，等一下要靠它还原。
+**① 拿到练习文件夹。** 下载 [shopping-list.zh-Hans.zip](../../examples/shopping-list/shopping-list.zh-Hans.zip)，解压缩后放到桌面。**压缩包先别删**，还原要用。
 
-里面有说明文件 `README.txt`、程序 `shopping.py` 和测试 `test_shopping.py`。这一站只会改说明文件。
+打开要看得到说明文件 `README.txt`、程序 `shopping.py` 和测试 `test_shopping.py`。Windows 常多包一层文件夹，用里面那层。这一站只改说明文件。
 
 <a id="permission-modes"></a>
-**② 只开这个文件夹，设成只读。** 光说“先别改”挡不住它，要在设置里选。用终端的话，先输入 `cd` 和一个空格，把文件夹拖进窗口，按 Enter 进去。
+**② 只开这个文件夹，设成只读。** 光说“先别改”挡不住它，要在设置里选。用终端的话，先输入 `cd` 和一个空格，把文件夹拖进窗口，按 Enter。
 
 | 助手 | 怎么选“只看，不改” |
 |:---|:---|
@@ -156,7 +158,7 @@ README.txt 哪一行
 | 助手 | 怎么换 | 改文件前会先问你吗 |
 |:---|:---|:---|
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="middle" /> Claude Code | 它在问计划的话，先按 `Esc`。再按 `Shift+Tab`，直到出现 `manual mode on` | 会 |
-| <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> Codex CLI | 输入 `/permissions`，选 **Read Only**（同意后就能改） | 会，同意一次可能改好几处 |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> Codex CLI | 输入 `/permissions`，选 **Read Only** | 会，你同意才改。一次可能改好几处 |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> ChatGPT 桌面版的 Codex | 再输入一次 `/plan` | 不会 |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/grok.png" alt="" width="24" height="24" align="middle" /> Grok Build（原 Cursor） | 改选 **Agent** | 不会 |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="middle" /> Copilot（VS Code） | 改选 **Agent** | 不会 |
@@ -189,7 +191,7 @@ README.txt 哪一行
 改完列出前后差异。
 ```
 
-**③ 自己打开文件看。** 前三行要跟原来一样，第 4 行变成 `python shopping.py`。助手说“改好了”不算数，文件里看到才算。
+**③ 自己打开文件看。** 前三行要跟原来一样，第 4 行变成 `python shopping.py`。助手说“改好了”不算数，看到才算。
 
 **④ 练习还原。** 从压缩包再拿一份原来的 `README.txt`，盖掉改过的。打开看，第 4 行又变回 `shoping.py`，就还原成功了。
 
@@ -229,7 +231,7 @@ README.txt 哪一行
 <tr><td><a href="https://github.com/xai-org/grok-build"><img class="aaz-brand-icon" src="../../resources/ui/brands/grok.png" alt="" width="24" height="24" align="middle" /> grok-build</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想在终端里用 Grok Build</td><td>先在练习文件夹试用</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">可换模型服务的助手</th><td><a href="https://github.com/anomalyco/opencode"><img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="middle" /> opencode</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想切换模型服务</td><td>单独设置文件权限</td></tr>
+<tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">可换模型服务的助手</th><td><a href="https://github.com/anomalyco/opencode"><img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="middle" /> opencode</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想切换模型服务</td><td>规则文件和权限分开设置</td></tr>
 <tr><td><a href="https://github.com/aaif-goose/goose"><img class="aaz-brand-icon" src="../../resources/ui/brands/goose.svg" alt="" width="24" height="24" align="middle" /> goose</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想在终端和桌面操作</td><td>只开需要的扩展</td></tr>
 <tr><td><a href="https://github.com/Aider-AI/aider">aider</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>用 Git 比对修改</td><td>默认会自动提交</td></tr>
 <tr><td><a href="https://github.com/earendil-works/pi"><img class="aaz-brand-icon" src="../../resources/ui/brands/pi.svg" alt="" width="24" height="24" align="middle" /> pi</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想自己安装扩展</td><td>没有内置沙箱</td></tr>
@@ -254,5 +256,3 @@ README.txt 哪一行
 - [ ] 我还原过一次，再把正确的版本留下来。
 
 说明文件修好了，程序算出来的清单对吗？到 [B2](code-and-test.zh-Hans.md) 用测试检查。
-
-> **安全提醒**　密码、密钥和登录资料别贴进对话，也别存进项目。

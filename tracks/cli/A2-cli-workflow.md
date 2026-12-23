@@ -91,7 +91,7 @@
    留給我看。
 ```
 
-你平常打 `python3`，就把第 3 條也改成 `python3`。
+你平常打 `python3`，就把第 3 條也改成 `python3`。規則檔和 Skill 會跟著專案一起分享，別把密碼或個人資料寫進去。
 
 **③ 關掉對話，再開一個新的。** [切到可以改檔的模式](A1-cli-intro.md#switch-mode)，只說今天的事，不要重講規則。
 
@@ -116,6 +116,14 @@
 - [ ] 它沒有自己提交。
 
 少了哪一項，問它「你讀到哪些專案規則？」。**它說沒讀到，多半是檔名或資料夾放錯了。**
+
+<details markdown="1">
+<summary>還是沒照做？</summary>
+
+- **沒讀到規則**　檢查檔名，再看是不是從 `shopping-list` 這一層開啟助手。改完要重開對話。
+- **讀到了卻沒照做**　規則是不是太多，或兩條互相打架？先刪到五條再試。
+
+</details>
 
 **⑥ 還原菜單，把規則存起來。** 把 `規則檔` 換成你的檔名。
 
@@ -187,7 +195,7 @@ git add 你的Skill資料夾
 git commit -m "Add share-check skill"
 ```
 
-打開 `README.txt`，在最後加一行，存檔。資料夾裡並沒有這個檔案。
+打開 `README.txt`，在最後加一行，按儲存。資料夾裡並沒有這個檔案。
 
 ```text
 想換菜單，看 menu.txt。
@@ -205,7 +213,7 @@ git commit -m "Add share-check skill"
 - `README.txt` 第 5 行提到 `menu.txt`，但找不到這個檔案。
 - `README.txt` 有還沒存檔的修改。
 
-**沒用到 Skill？** 直接說「請用 share-check 檢查」。還是找不到，就核對資料夾和檔名。
+**沒用到 Skill？** 直接說「請用 share-check 檢查」。還是找不到，就核對資料夾、檔名和開頭兩條 `---`。
 
 **④ 修好再問一次。** 執行 `git restore README.txt`，開新對話，問同一句話。這次三項都該通過。
 
@@ -247,6 +255,8 @@ git commit -m "Add share-check skill"
 ## 🎯 精選 Projects
 
 先找自己用的工具。星星是教材推薦度，不是 GitHub 星數。
+
+> **安全提醒**　用別人的 Skill 前，先看過 `SKILL.md` 和附帶的程式。
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="CLI 工具與學習資源">
 <table align="center">
@@ -294,15 +304,4 @@ git commit -m "Add share-check skill"
 - [ ] `share-check` 找出了不存在的 `menu.txt`，也沒有改到檔案。
 - [ ] 規則檔和 Skill 都用 Git 存好了。
 
-家裡的食譜檔放在別的資料夾，助手讀得到嗎？能不能只讓它讀那一個？到 [B4](../../stages/05-claude-code-ecosystem.md) 接上去。
-
-<details markdown="1">
-<summary>助手沒照做，先查哪裡？</summary>
-
-- **沒讀到規則**　檢查檔名，再看是不是從 `shopping-list` 這一層開啟助手。改完要重開對話。
-- **找不到 Skill**　核對資料夾、`SKILL.md` 大小寫，還有開頭兩條 `---` 是否都在。
-- **讀到了卻沒照做**　規則是不是太多，或兩條互相打架？先刪到五條再試。
-
-</details>
-
-> **安全提醒**　用別人的 Skill 前，先看過 `SKILL.md` 和附帶的程式。規則檔和 Skill 會跟著專案一起分享，別把密碼或個人資料寫進去。
+食譜檔放在別的資料夾，助手讀得到嗎？能不能只讓它讀那一個？到 [B4](../../stages/05-claude-code-ecosystem.md) 接上去。

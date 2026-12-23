@@ -2,7 +2,7 @@
   <a href="./README.md">繁體中文</a> | <a href="./README.zh-Hans.md">简体中文</a> | <strong>English</strong>
 </div>
 
-# Exercise 2: Vector DB and Two Kinds of Search
+# Exercise 2: Search by meaning in a vector database
 
 ← Back to [C2 — Look things up and remember preferences](../../../stages/06-memory-rag.en.md#exercise-2-vector-db)
 
@@ -33,7 +33,7 @@ Can you find the same document if you rephrase a question? Save the documents an
 
 <sub>Data verified: 2026-08-30 UTC.</sub>
 
-## ▶️ Run Path A first (local, provider-independent, free)
+## ▶️ Run the local version first (free, the same with any provider)
 
 ```powershell
 pip install -r requirements.txt
@@ -43,7 +43,7 @@ python starter.py
 This exercise uses local Chroma, so the API cost is **$0**. The first run may download a local embedding model.
 
 <details markdown="1">
-<summary>Path B (preview: how this step feeds into Claude later)</summary>
+<summary>Optional version (preview: how this step feeds into Claude later)</summary>
 
 The vector DB step only stores and searches data — it doesn't care which model generates the final answer later. Running `starter_anthropic.py` here just shows you the same storage and search code that will plug in, unchanged, right before the Claude generation step in [Exercise 4](../04-full-rag-pipeline/README.en.md). This step makes no API call, so the cost is **$0**.
 
@@ -53,14 +53,14 @@ python starter_anthropic.py
 
 </details>
 
-**Total C2 budget**: Running all five Path A exercises keeps API fees at **$0** (downloads, disk space, and electricity excluded). Optional cloud paths are billed from actual embedding, input, and output token usage; set a small account cap and stop after one successful run.
+**Total C2 budget**: Running the local version of all five exercises keeps API fees at **$0** (downloads, disk space, and electricity excluded). Optional cloud versions are billed from actual embedding, input, and output token usage; set a small account cap and stop after one successful run.
 
 ```powershell
 python test.py
 python test_anthropic.py
 ```
 
-The tests don't download a model. The vector DB isn't tied to Claude, OpenAI, or Ollama, so Path B reuses the same storage and search code.
+The tests don't download a model. The vector DB isn't tied to Claude, OpenAI, or Ollama, so the optional version reuses the same storage and search code.
 
 ## Choosing between the two kinds of search
 

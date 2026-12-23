@@ -16,17 +16,17 @@
 
 <div align="center" markdown="1">
 
-| 你的起点 | 推荐课程与第一步 |
+| 你的起点 | 课程、适合的路线与第一步 |
 |:---|:---|
-| 用好现成的助手 | [AI Fluency](https://academy.claude.com/courses/ai-fluency-framework-foundations)<br />不用写代码。说清楚需求，再检查回答。 |
-| 会一点 Python，也懂语言模型 | [Hugging Face Agents](https://huggingface.co/learn/agents-course)<br />练习让助手选工具、看结果。 |
-| 跟着代码示例练习 | [Microsoft AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners)<br />选 Python 或 .NET 示例，对照视频读代码。 |
-| 读完整中文教材 | [Datawhale Hello-Agents](https://github.com/datawhalechina/hello-agents)<br />会一点 Python 就能跟着写自己的智能体。 |
-| 自己设计步骤 | [DeepLearning.AI Agentic AI](https://www.deeplearning.ai/courses/agentic-ai)<br />用 Python 拆解任务，逐步检查结果。 |
-| 已选好工具 | [Claude Academy](https://academy.claude.com/) · [LangChain Academy](https://academy.langchain.com/courses/intro-to-langgraph)<br />学 Claude 可先看操作。学 LangGraph 要能读 Python。 |
-| 让助手找到规则 | [Hugging Face Context](https://huggingface.co/learn/context-course/unit0/introduction)<br />先备好 Python、终端和编程助手，再试着让助手找规则。 |
-| 分工处理大任务 | [LangChain Deep Agents](https://academy.langchain.com/courses/deep-agents-with-langgraph)<br />建议先会用 Python 调用模型，再练习分工。 |
-| 想学系列课程 | [IBM](https://www.coursera.org/professional-certificates/ibm-rag-and-agentic-ai) · [Vanderbilt](https://www.coursera.org/specializations/ai-agents)<br />两套都用 Python。IBM 还需要网页开发和 AI 基础。 |
+| 用好现成的助手 | [AI Fluency](https://academy.claude.com/courses/ai-fluency-framework-foundations)<br />路线 A · 不用写代码。说清楚需求，再检查回答。 |
+| 会一点 Python，也懂语言模型 | [Hugging Face Agents](https://huggingface.co/learn/agents-course)<br />路线 C · 练习让助手选工具、看结果。 |
+| 跟着代码示例练习 | [Microsoft AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners)<br />路线 C · 选 Python 或 .NET 示例，对照视频读代码。 |
+| 读完整中文教材 | [Datawhale Hello-Agents](https://github.com/datawhalechina/hello-agents)<br />路线 C · 会一点 Python 就能跟着写自己的智能体。 |
+| 自己设计步骤 | [DeepLearning.AI Agentic AI](https://www.deeplearning.ai/courses/agentic-ai)<br />路线 C · 用 Python 拆解任务，逐步检查结果。 |
+| 已选好工具 | [Claude Academy](https://academy.claude.com/) · [LangChain Academy](https://academy.langchain.com/courses/intro-to-langgraph)<br />Claude 适合路线 A、B、C，可先看操作。LangGraph 适合路线 C，要能读 Python。 |
+| 让助手找到规则 | [Hugging Face Context](https://huggingface.co/learn/context-course/unit0/introduction)<br />路线 B · 先备好 Python、终端和程序开发助手，再试着让助手找规则。 |
+| 分工处理大任务 | [LangChain Deep Agents](https://academy.langchain.com/courses/deep-agents-with-langgraph)<br />路线 C · 建议先会用 Python 调用模型，再练习分工。 |
+| 想学系列课程 | [IBM](https://www.coursera.org/professional-certificates/ibm-rag-and-agentic-ai) · [Vanderbilt](https://www.coursera.org/specializations/ai-agents)<br />路线 C · 两套都用 Python。IBM 还需要网页开发和 AI 基础。 |
 
 </div>
 
@@ -127,7 +127,7 @@
 1. **完成证书只证明完成了指定步骤。** 它不是学位，也不保证你能独立上线 Agent。
 2. **Certification Exam 和完成证书不同。** 前者可能需要监考、身份验证和另外付费；不要把免费课程徽章写成专业执照。
 3. **免费不等于差，付费也不保证适合。** 先看课程有没有练习、Eval、项目和现行文档。
-4. **履历上也要放作品。** 诚实写清楚“完成了什么、做出了什么、怎么测试”，不要只贴一排徽章。
+4. **简历上也要放作品。** 诚实写清楚“完成了什么、做出了什么、怎么测试”，不要只贴一排徽章。
 5. **课程会变化。** 报名前重新确认费用、证书门槛、语言，以及需要的 API／云账号。
 
 </details>

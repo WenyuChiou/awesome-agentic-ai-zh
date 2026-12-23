@@ -1,4 +1,4 @@
-"""Offline Path B checks for CrewAI's Anthropic provider and the same handoff."""
+"""Offline cloud-version checks for CrewAI's Anthropic provider and the same handoff."""
 
 from __future__ import annotations
 

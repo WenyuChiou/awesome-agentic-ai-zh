@@ -34,7 +34,7 @@ Neither test needs an API key or connects to a model. Seeing `4/4 passed` and `2
 > 🎓 **Learning mode**: First run the provided `starter.py` (`python starter.py`), then change exactly one small thing and run the existing tests again: `python test.py` and `python test_anthropic.py`. If a test fails, undo or fix that one change and try again. You do not need to rename the file or rewrite the whole solution. See [`docs/HOW_TO_USE.en.md`](../../../docs/HOW_TO_USE.en.md) for the full method.
 
 <details markdown="1">
-<summary>Optional: run a real model with local Ollama (Path A)</summary>
+<summary>Optional: the local version, a real model with Ollama</summary>
 
 Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
 
@@ -49,7 +49,7 @@ The program calls the local model 12 times: six questions with the original prom
 </details>
 
 <details markdown="1">
-<summary>Optional: run a real model with Anthropic (Path B)</summary>
+<summary>Optional: the cloud version, a real model with Anthropic</summary>
 
 ```bash
 pip install -r requirements.txt

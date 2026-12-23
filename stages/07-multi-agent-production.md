@@ -10,7 +10,7 @@
 
 再問一次 C2 星光館的開館時間和票價。答「週二上午 9 點開，公告沒寫票價」，才算兩題都對。
 
-## 🎯 這一關在做什麼（先定位）
+## 🧭 這一關在做什麼（先定位）
 
 接著換一個例子：**研究助理**。它查三個來源，寫成摘要，等你核准才寄給同事。程式突然中斷，重跑會寄兩次嗎？
 
@@ -61,7 +61,7 @@
 <thead><tr><th scope="col">先解決什麼</th><th scope="col">核心詞</th><th scope="col">白話解釋</th><th scope="col">這一章怎麼用</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">先讓任務跑得動</th><td><strong>Agent Harness（執行架構）</strong></td><td>模型是廚師，這是整間廚房</td><td>把工具、權限、狀態、錯誤處理與紀錄接到模型外面；本章用它安全地查資料與準備摘要</td></tr>
-<tr><td><strong>Agent Loop（Agent 迴圈）</strong></td><td>做一步、看結果，再決定下一步</td><td>模型在一次任務裡反覆選動作、讀取工具結果，直到完成、超出限制或需要問人</td></tr>
+<tr><td><strong>Agent Loop（代理人迴圈）</strong></td><td>做一步、看結果，再決定下一步</td><td>模型在一次任務裡反覆選動作、讀取工具結果，直到完成、超出限制或需要問人</td></tr>
 <tr><td><strong>Workflow Graph（工作流程圖）</strong></td><td>有岔路的路線圖</td><td>用步驟、連線、條件與狀態排出不同情況該走的路；本章用它安排查資料、檢查與送出前核准</td></tr>
 <tr><td><strong>Orchestration（編排）</strong></td><td>安排誰先做、誰後做</td><td>控制步驟、資料流、角色、重試與停止條件</td></tr>
 <tr><td><strong>Multi-Agent（多 Agent）</strong></td><td>幾個 AI 幫手分工</td><td>多個 Agent 以清楚角色共同完成任務；它是選擇，不是每套系統都需要</td></tr>
@@ -78,7 +78,7 @@
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">最後讓它能停、能接著做</th><td><strong>Guardrail（護欄）</strong></td><td>先擋住不能做的事</td><td>限制輸入、輸出、工具權限或高風險操作的規則</td></tr>
-<tr><td><strong>Human Approval（人工核准）</strong></td><td>危險動作先問人</td><td>執行敏感 tool call 前暫停，由人批准、修改或拒絕</td></tr>
+<tr><td><strong>Human Approval（人工核准）</strong></td><td>危險動作先問人</td><td>執行敏感 tool call 前暫停，由人核准、修改或拒絕</td></tr>
 <tr><td><strong>Checkpoint（檢查點）</strong></td><td>先存檔再往下走</td><td>保存目前做到哪裡和版本資訊，讓任務可以恢復</td></tr>
 <tr><td><strong>Resume（續跑）</strong></td><td>回到存檔點繼續</td><td>用同一個任務編號載入檢查點並繼續執行</td></tr>
 <tr><td><strong>Recovery（復原）</strong></td><td>跌倒後安全回來</td><td>失敗後停止、重試、補償或人工接手的策略</td></tr>
@@ -240,7 +240,7 @@ Loop Engineering **不是 Harness 的下一代產品，也不會自動淘汰 Har
 </details>
 
 <a id="-九個-eval-基礎積木先學會怎麼出考卷"></a>
-## 🧪 Eval：先說要什麼，再決定怎麼評
+## 📏 Eval：先說要什麼，再決定怎麼評
 
 Eval 不是一個分數，也不是最後才補的報表。先寫清楚「怎樣才算成功」，再用同一套方法檢查不同版本。
 
@@ -280,7 +280,7 @@ Eval 不是一個分數，也不是最後才補的報表。先寫清楚「怎樣
 | **Baseline（基線）** | 改之前先量一次 | 提供新舊版本的比較起點 |
 | **Regression（退步）** | 新版本超過預先門檻地變差 | 同時檢查品質、成本、安全與可靠性 |
 | **Development Set（開發集）** | 平常可以看的練習題 | 每次修改後重跑並用失敗改善系統 |
-| **Holdout Set（保留集）** | 平常不偷看的最後考卷 | 只在 release candidate 或最後驗證時打開 |
+| **Holdout Set（保留集）** | 平常不偷看的最後考卷 | 只在準備發布的版本或最後驗證時打開 |
 
 </div>
 
@@ -303,7 +303,7 @@ Anthropic 的 [Agent Eval 指南](https://www.anthropic.com/engineering/demystif
 等人核准前，先存進度（Checkpoint）。重啟後，從這裡繼續同一個任務（Resume）。出錯時，決定要重試、補償、復原或交給人（Recovery）。寄信、付款或寫入資料時，重試要用同一個識別碼（idempotency key），讓服務認得這是同一次操作。
 
 <a id="-上線四步eval--observability--approvalrecovery--deploy"></a>
-## 🛡 完整上線路線：Eval → Observability → Approval／Recovery → Deploy
+## 🚀 完整上線路線：Eval → Observability → Approval／Recovery → Deploy
 
 <strong>Deploy（部署）</strong>就是把通過檢查的系統交給別人使用。上線前，先確認測試通過、執行紀錄查得到，高風險動作會停下來等人核准，程式中斷後也能繼續。
 
@@ -330,7 +330,8 @@ Anthropic 的 [Agent Eval 指南](https://www.anthropic.com/engineering/demystif
 
 測試用模擬資料，不用 API 金鑰。套件由 `uv` 準備，不會動到 C1 的 `.venv`。
 
-### 核心練習 1：Eval
+<a id="核心練習-1eval"></a>
+### 核心練習 1：用 Eval 檢查 Agent
 
 **成果：** 用固定考題檢查助手，找出退步的題目。
 
@@ -344,7 +345,8 @@ cd ../../..
 
 看到 `🎉 15/15 passed` 就過關。再到 `test.py` 搜尋 `def test_baseline_reports`。看兩組 `case_pass_rates`，哪題從舊版（`baseline`）的 1 掉到新版（`report`）的 0？
 
-### 核心練習 2：Observability
+<a id="核心練習-2observability"></a>
+### 核心練習 2：看見 Agent 裡面發生什麼
 
 **成果：** 從紀錄看出每一步花了多久、錯在哪裡。看到 `🎉 all pass` 就過關。
 
@@ -356,7 +358,8 @@ uv run --python 3.11 --with-requirements requirements.txt python test.py
 cd ../../..
 ```
 
-### 核心練習 3：Approval、Checkpoint 與 Recovery
+<a id="核心練習-3approvalcheckpoint-與-recovery"></a>
+### 核心練習 3：先停下、存好，再安全地繼續
 
 **成果：** 模擬把草稿送出去，程式裡把這一步叫「發布」。拒絕就不發布。核准後，即使中斷再繼續，也只發布一次。
 
@@ -368,9 +371,10 @@ uv run --python 3.11 python test.py
 cd ../../..
 ```
 
-### 核心練習 4：Deploy
+<a id="核心練習-4deploy"></a>
+### 核心練習 4：把 Agent 放進 FastAPI 與 Docker
 
-**成果：** 測試 `/health` 和 `/chat` 兩個入口。看到 `🎉 all pass` 就過關。
+**成果：** 測試 `/health` 和 `/chat` 兩個入口，這一步不用 Docker。看到 `🎉 all pass` 就過關。
 
 在 `test.py` 找 `503`，看模型服務中斷時，程式怎麼回應。
 
@@ -381,10 +385,10 @@ cd ../../..
 ```
 
 <details markdown="1">
-<summary>🛠 展開：練習順序、付費路徑與觀察重點</summary>
+<summary>🛠 展開：練習順序、雲端版與觀察重點</summary>
 
 1. 先照上面四段指令做。測試用的是模擬資料，不用 API 金鑰。
-2. [Eval](../examples/stage-7/02-eval/README.md)、[Observability](../examples/stage-7/03-observability/README.md) 與 [Deploy](../examples/stage-7/05-deploy/README.md) 測試通過後，才照各自的說明選本機 Ollama 或 Anthropic 路徑；[Safe Execution](../examples/stage-7/06-safe-execution/README.md) 全程使用假動作，不需要模型。
+2. [Eval](../examples/stage-7/02-eval/README.md)、[Observability](../examples/stage-7/03-observability/README.md) 與 [Deploy](../examples/stage-7/05-deploy/README.md) 測試通過後，才照各自的說明選本機版（Ollama）或雲端版（Anthropic）；[Safe Execution](../examples/stage-7/06-safe-execution/README.md) 全程使用假動作，不需要模型。
 3. 只改一件事：評分規則、trace 欄位、核准結果、checkpoint 損壞情境或 API 錯誤處理。
 4. 再跑測試，寫下「改了什麼、哪個結果變了、是否超過預算」。
 5. 核心練習 4 的 Docker 是加分項；先用 FastAPI 測試確認行為，再啟動服務。
@@ -395,17 +399,19 @@ cd ../../..
 
 ## 🧭 進階選修
 
-### 選修 A：Multi-Agent 辯論
+<a id="選修-amulti-agent-辯論"></a>
+### 選修 A：兩個 Agent 辯論，第三個裁決
 
 **成果：** 兩個 Agent 分別提出正反意見，第三個 Agent 依規則裁決。只有單一 Agent baseline 已有 Eval，且角色真的需要分開時再做。
 
 [打開 Multi-Agent 範例](../examples/stage-7/01-multi-agent-debate/README.md)
 
-### 選修 B：Streaming 與 Prompt caching
+<a id="選修-bstreaming-與-prompt-caching"></a>
+### 選修 B：一邊顯示答案，一邊確認 Cache
 
 **成果：** 比較 streaming 與 prompt caching 的行為；成本效果必須自己量，不把 cache 當成安全或復原機制。
 
-[打開 SDK 進階範例](../examples/stage-7/04-sdk-advanced/README.md)
+[打開 Streaming 與 Cache 範例](../examples/stage-7/04-sdk-advanced/README.md)
 
 <details markdown="1">
 <summary>🧪 展開：兩個選修的直接測試命令</summary>
@@ -434,7 +440,8 @@ cd ../../..
 
 單一 Agent 穩定後，才考慮拆出「找資料」與「審查」角色，比較品質、成本與延遲。
 
-## 📊 Agent Benchmark Landscape：怎麼看，不要只看排行榜 + ⚠ Reward-Hacking 警告
+<a id="-agent-benchmark-landscape怎麼看不要只看排行榜---reward-hacking-警告"></a>
+## 📊 排行榜（Agent Benchmark）怎麼看？
 
 **Benchmark（基準測試）** 像統一考卷。它能幫你比較，但不能保證你的真實工作也會一樣好。
 
@@ -465,7 +472,7 @@ cd ../../..
 
 比較前記錄 dataset／task split、harness commit、grader 版本、模型設定與 trial 次數；版本不同時不要直接拼成同一張排名表。
 
-不要把頁面上的某個 SOTA 分數抄成永久事實。上線判斷應以自己的案例、rubric、完整 trajectory、成本與延遲為主。每次換模型、Prompt、Tool 或 Harness，先重跑 development／reference cases；frozen holdout 不拿來逐次調整，只在 release candidate 或最後驗證時打開。
+不要把頁面上的某個 SOTA 分數抄成永久事實。上線判斷應以自己的案例、rubric、完整 trajectory、成本與延遲為主。每次換模型、Prompt、Tool 或 Harness，先重跑 development／reference cases；frozen holdout 不拿來逐次調整，只在準備發布的版本或最後驗證時打開。
 
 </details>
 
@@ -485,7 +492,8 @@ cd ../../..
 
 > **模型入口 → Agent runtime → 多 Agent 協作平台**各有用途，也能互相搭配。
 
-## 🎯 精選 Projects（範本 / SDK / 工具 collection）
+<a id="-精選-projects範本--sdk--工具-collection"></a>
+## 🎯 精選 Projects
 
 助手沒等核准就寄出摘要。照 [Google Agent Development Kit（ADK）範例](https://adk.dev/evaluate/) 比對紀錄，少了哪一步？
 
@@ -539,7 +547,7 @@ cd ../../..
 - [ ] 我能找到一次執行的 trace、錯誤、延遲與 token。
 - [ ] 高風險工具只有必要權限。在練習 3 模擬發布兩次，未經人工核准，兩次都會停下（fail closed），沒有發布紀錄。
 - [ ] 核准後，我能從 checkpoint 接續執行。用同一個重試識別碼（idempotency key）執行兩次，只有一筆發布紀錄。
-- [ ] 我能拿出執行紀錄（execution receipt），解釋何時停止、復原或回到舊版。
+- [ ] 我能拿出執行收據（execution receipt），解釋何時停止、復原或回到舊版。
 - [ ] 我知道先用一個 Agent，真的需要分工時才加第二個。
 
 到[結業專題](../CAPSTONE.md#track-b-project)做一個比價工具。選修：[進階設計](07.5-advanced-agentic-concepts.md)、[操作網頁](08-agent-interfaces.md)。

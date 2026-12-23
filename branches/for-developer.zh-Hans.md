@@ -9,7 +9,7 @@
 <a id="使用场景开发场景-ai-怎么帮"></a>
 ## 📌 这条路帮你做什么
 
-新同事照着项目的说明文件 `README.md` 安装，读到一半就卡住了。你可以请 AI 编程助手找出容易让人误会的地方。这次只改一句，看看改完有没有更清楚，也检查命令有没有被改动。
+新同事照着项目的说明文件 `README.md` 安装，读到一半就卡住了。你可以请程序开发助手找出容易让人误会的地方。这次只改一句，看看改完有没有更清楚，也检查命令有没有被改动。
 
 <a id="choose-your-route"></a>
 ### 接下来走哪一条？
@@ -44,7 +44,7 @@
 ## 🧩 八个核心词
 
 - **IDE／Surface（集成开发环境／操作界面）**：你可以在 IDE 中写代码、找错误。Surface 指你在哪里操作助手，比如终端、编辑器或网页。能在 IDE 中使用，不代表它只能在 IDE 中工作。
-- **Coding Agent／Harness（程序代理／执行架构）**：程序代理会读取文件、用工具改代码，再看运行结果。Harness 把模型、工具和规则连在一起。只开放读取权限时，助手就不能写入文件。两者常在同一产品中，但含义不同。
+- **Coding Agent／Harness（程序开发助手／执行架构）**：程序开发助手会读取文件、用工具改代码，再看运行结果。Harness 把模型、工具和规则连在一起。只开放读取权限时，助手就不能写入文件。两者常在同一产品中，但含义不同。
 - **Provider／Router（供应商／路由器）**：供应商提供模型服务。路由器负责把请求转给合适的供应商。项目的文件权限要另外设置。
 - **Model／Runtime（模型／运行环境）**：模型生成文字或代码。运行环境让模型在你的电脑或服务器上运行。装好运行环境，还得另外接入工具才能修改文件。
 - **Sandbox（沙箱）**：限制程序能读写哪些文件、能否联网。先看运行环境是否真的启用限制。只在提示词里写“请勿改文件”，程序可能仍有写入权限。
@@ -174,22 +174,9 @@ git diff --check
 <tbody><tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" width="80">维护／历史</th><td><div data-field="entry"><strong><a href="https://github.com/continuedev/continue">continue</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身份：</strong> coding agent</div><div data-field="surface"><strong>主要 Surface：</strong> CLI／VS Code／JetBrains</div><div data-field="use">阅读开源 editor-agent 集成的历史设计</div></td><td><div data-field="status">read-only；Apache-2.0；官方 2.0.0 是最后版本，不再积极维护</div></td></tr></tbody></table>
 </div>
 
-<a id="也适用其他分支"></a>
-## ✅ 完成检查与下一站
-- [ ] 我能说出 Coding Agent／Harness、Router 与 Local Model Runtime 的区别。
-- [ ] 助手先提出改法，等我同意才改那一句。
-- [ ] 我检查过修改前后的差异，也跑过格式检查。
-- [ ] 我能只还原这一句。助手没有推送、合并或部署。
+## 🙋 时间、费用与常见问题
 
-**下一站，挑一个。**
-
-- 每次都要重讲规则：到 [B3](../tracks/cli/A2-cli-workflow.zh-Hans.md) 存规则、做 Skill。
-- 想接数据库或文件：到 [B4](../stages/05-claude-code-ecosystem.zh-Hans.md)，先练只读的连接。
-- 怕它改坏却没人发现：到 [B、C 共用](../stages/harness-and-loop.zh-Hans.md#harness)，加存档前检查，再[请另一个助手挑错](../stages/review-and-trim.zh-Hans.md#review)。
-- 自己做的 Agent 要给别人用：到 [C4](../stages/07-multi-agent-production.zh-Hans.md) 做评测、记录和恢复。
-- 还在挑工具：看 [CLI 助手指南](../resources/cli-agents-guide.zh-Hans.md)。
-
-<details markdown="1"><summary>⏱ 展开：时间、环境、费用与 secret 边界</summary>
+<details markdown="1"><summary>⏱ 时间、环境、费用与 secret 边界</summary>
 
 第一个练习约需 20–40 分钟。使用可丢弃 repo 或新 branch，先看 `git status`，不要让代理覆盖同事或其他工具正在修改的文件。
 
@@ -199,7 +186,7 @@ git diff --check
 - 沙箱（Sandbox）可以限制程序能读写哪些文件。再检查它能连接哪些服务、能用谁的账号和凭证，以及哪些操作要等人批准。
 </details>
 <a id="必练流程按使用频率"></a><a id="3-个具体-workflow-recipe"></a>
-<details markdown="1"><summary>🧪 展开：从每日小改走到团队 workflow</summary>
+<details markdown="1"><summary>🧪 从每日小改走到团队 workflow</summary>
 
 ### 每日开发
 `plan → 人工批准 → 小改 → diff → test → review → commit`。每一步都应能停下。
@@ -212,7 +199,7 @@ CI agent 使用只读 token、最小 repo 权限与固定输入。Issue、PR 或
 </details>
 <a id="常见踩坑anti-patterns"></a>
 <details markdown="1">
-<summary>🧯 展开：常见错误、替代方案与 rollback</summary>
+<summary>🧯 常见错误、替代方案与 rollback</summary>
 
 <div align="center" markdown="1">
 
@@ -230,3 +217,18 @@ CI agent 使用只读 token、最小 repo 权限与固定输入。Issue、PR 或
 撤销修改前，先用 `git status` 查看变动文件，再检查差异（Diff）。只撤销你自己确认过的修改，别动到别人的工作。
 
 </details>
+
+<a id="也适用其他分支"></a>
+## ✅ 完成检查与下一站
+- [ ] 我能说出 Coding Agent／Harness、Router 与 Local Model Runtime 的区别。
+- [ ] 助手先提出改法，等我同意才改那一句。
+- [ ] 我检查过修改前后的差异，也跑过格式检查。
+- [ ] 我能只还原这一句。助手没有推送、合并或部署。
+
+**下一站，挑一个。**
+
+- 每次都要重讲规则：到 [B3](../tracks/cli/A2-cli-workflow.zh-Hans.md) 存规则、做 Skill。
+- 想接数据库或文件：到 [B4](../stages/05-claude-code-ecosystem.zh-Hans.md)，先练只读的连接。
+- 怕它改坏却没人发现：到 [B、C 共用](../stages/harness-and-loop.zh-Hans.md#harness)，加存档前检查，再[请另一个助手挑错](../stages/review-and-trim.zh-Hans.md#review)。
+- 自己做的 Agent 要给别人用：到 [C4](../stages/07-multi-agent-production.zh-Hans.md) 做评测、记录和恢复。
+- 还在挑工具：看 [CLI 助手指南](../resources/cli-agents-guide.zh-Hans.md)。

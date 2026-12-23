@@ -17,13 +17,13 @@ An **AI agent** is a system that works toward a goal you give it. After each ste
 
 <a id="when-to-skip-this-stage"></a>
 
-## Where should I start?
+## <img class="course-symbol" src="../resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> Where should I start?
 
 Read on, <a href="../branches/for-everyday-users.en.md#reminder-practice">draft a reminder</a>, or <a href="01-llm-basics.en.md"><strong>explore language models</strong></a>.
 
 <a id="-learning-goals"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/goal.webp" width="28" height="28" alt=""> Learning Goals
+## <img class="course-symbol" src="../resources/ui/course/goal.webp" width="28" height="28" align="absmiddle" alt=""> Learning goals
 
 - Give an example of an agent changing plans.
 - Name a **tool** that can check opening hours and explain who checks **permissions**.
@@ -32,7 +32,7 @@ Read on, <a href="../branches/for-everyday-users.en.md#reminder-practice">draft 
 
 <a id="agent-types"></a>
 
-## Is a personal agent an AI agent?
+## <img class="course-symbol" src="../resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> Is a personal agent an AI agent?
 
 Yes. **Meta Muse** and **Grok Bot** are two examples. Roles can overlap.
 
@@ -47,7 +47,7 @@ Yes. **Meta Muse** and **Grok Bot** are two examples. Roles can overlap.
 
 </div>
 
-For Monday hours, use ChatGPT’s <a href="https://openai.com/index/introducing-deep-research/">deep research</a> to compare and cite museum notices. It’s now a **Research Agent**.
+For Monday hours, ask ChatGPT’s <a href="https://openai.com/index/introducing-deep-research/">deep research</a> to compare museum notices and cite them. Here it acts as a **Research Agent**.
 
 How might Meta Muse change your itinerary?
 
@@ -57,13 +57,13 @@ How might Meta Muse change your itinerary?
 
 Take a step, look at the result, decide what’s next. That’s an **agent loop**.
 
-**Checking a price doesn’t authorize a purchase.** Even with booking access, the agent needs your approval to buy a ticket.
+**Checking a price doesn’t authorize a purchase.** Even with booking access, it needs your approval to buy.
 
 <a id="-core-terms"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/key.webp" width="28" height="28" alt=""> Core Terms
+## <img class="course-symbol" src="../resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> Core terms
 
-How does the agent get from your request to a ticket price?
+Five words come up along the way.
 
 <div class="reader-core-terms" role="region" tabindex="0" aria-label="Five terms for planning a trip">
 <table align="center">
@@ -82,7 +82,7 @@ How does the agent get from your request to a ticket price?
 
 <a id="agent-harness"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/workflow.webp" width="28" height="28" alt=""> How do the model and tools work together?
+## <img class="course-symbol" src="../resources/ui/course/workflow.webp" width="28" height="28" align="absmiddle" alt=""> How do the model and tools work together?
 
 The model suggests checking opening hours. The system checks permissions, runs the browser tool and gives the result to the model. If the gallery is closed, the model can suggest checking another venue.
 
@@ -94,9 +94,9 @@ The code and rules behind these steps form the **Agent Harness**. Saying “ask 
 <table align="center">
 <thead><tr><th scope="col">Which part?</th><th scope="col">What happens?</th></tr></thead>
 <tbody>
-<tr><td><img class="course-symbol" src="../resources/ui/course/model.webp" width="32" height="32" alt=""> <strong>Model</strong></td><td>Suggest checking hours <a href="01-llm-basics.en.md" target="_self">Stage 1</a></td></tr>
-<tr><td><img class="course-symbol" src="../resources/ui/course/tools.webp" width="32" height="32" alt=""> <strong>Harness · Tools</strong></td><td>Check the website <a href="tools-and-skills.en.md" target="_self">Stage 3</a></td></tr>
-<tr><td><img class="course-symbol" src="../resources/ui/course/check.webp" width="32" height="32" alt=""> <strong>Harness · Approval</strong></td><td>Wait for your approval to buy <a href="tools-and-skills.en.md#tool-or-ask" target="_self">Stage 3</a></td></tr>
+<tr><td><img class="course-symbol" src="../resources/ui/course/model.webp" width="32" height="32" align="absmiddle" alt=""> <strong>Model</strong></td><td>Suggest checking hours <a href="01-llm-basics.en.md" target="_self">Stage 1</a></td></tr>
+<tr><td><img class="course-symbol" src="../resources/ui/course/tools.webp" width="32" height="32" align="absmiddle" alt=""> <strong>Harness · Tools</strong></td><td>Check the website <a href="tools-and-skills.en.md" target="_self">Stage 3</a></td></tr>
+<tr><td><img class="course-symbol" src="../resources/ui/course/check.webp" width="32" height="32" align="absmiddle" alt=""> <strong>Harness · Approval</strong></td><td>Wait for your approval to buy <a href="tools-and-skills.en.md#tool-or-ask" target="_self">Stage 3</a></td></tr>
 </tbody>
 </table>
 </div>
@@ -105,16 +105,16 @@ Want it to remember your preferences? See the <a href="tools-and-skills.en.md#re
 
 ### Does the assistant need my files?
 
-The venue and date are enough to look up hours. Before sharing your itinerary, check which files the assistant can read.
+The venue and date are enough to look up hours. Before you hand over your itinerary, check which files it can read.
 
 <a id="expense-practice"></a>
 <a id="practice-with-a-meal-expense-report"></a>
 <a id="-practice-with-a-meal-expense-report"></a>
 <a id="-make-an-expense-tracker"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" alt=""> Practice: Meal costs
+## <img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> Practice: Meal costs
 
-After a work trip, you need to know what you spent and what you can claim. Paste this into a new chat with your usual assistant. No receipts or bank account needed.
+After a work trip, you need to know what you spent and what you can claim. Paste this into a new chat with your usual assistant. New to this? Use the free plan of ChatGPT, Gemini or Claude. No receipts or bank account needed.
 
 ```text
 Meals on my work trip
@@ -148,20 +148,20 @@ How much can I claim?
 | Total spent | 80 + 130 + 150 = **TWD 360** |
 | Amount to claim | 80 + 130 = **TWD 210** |
 
-Dinner was personal. Keep its TWD 150 in the list and the total spent.
+Keep dinner’s TWD 150 listed and in total spent.
 
 If you haven’t said whether you can claim dinner, the assistant should ask or mark it as unconfirmed.
 
 <a id="-completion-check"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/check.webp" width="28" height="28" alt=""> Completion Check
+## <img class="course-symbol" src="../resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> Completion check
 
 - [ ] I can suggest what a personal agent could do when the gallery is closed.
 - [ ] I can name a tool for checking hours and explain what the Harness checks.
-- [ ] I can explain why looking up prices doesn’t authorize a purchase.
+- [ ] I can explain why a price check doesn’t authorize a purchase.
 - [ ] I can explain why I spent TWD 360 but can only claim TWD 210.
 
-## What’s next?
+## <img class="course-symbol" src="../resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> What’s next?
 
 A calculator can add. When you say “I got lunch wrong,” how does the assistant know which number to change? Explore language models in <a href="01-llm-basics.en.md" target="_self">Stage 1</a>.
 
@@ -177,11 +177,13 @@ A calculator can add. When you say “I got lunch wrong,” how does the assista
 <a id="learning-resources"></a>
 <a id="-curated-learning-resources"></a>
 
-## Optional guides
+<a id="optional-guides"></a>
+
+## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> Optional: GitHub and Python
 
 Using an app? Skip these.
 
-- <a href="../resources/github-guide.en.md" target="_self">Getting started with GitHub</a>　Find instructions or contribute an edit.
-- <a href="../resources/first-python.en.md" target="_self">Run your first Python example</a>　Fetch data and save your work.
+- <a href="../resources/github-guide.en.md" target="_self">Getting started with GitHub</a>　Find instructions or suggest edits.
+- <a href="../resources/first-python.en.md" target="_self">Run your first Python example</a>　Fetch data, save your work.
 
 <a href="01-llm-basics.en.md" target="_self">Next chapter　Language models →</a>

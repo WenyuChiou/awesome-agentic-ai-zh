@@ -277,24 +277,10 @@ AI 的說法有沒有
 </table>
 </div>
 
-## ✅ 完成檢查與下一站
-
-- [ ] 我能說明 51.5% 在算什麼，並指出原文位置。
-- [ ] 我用一張表比較兩篇論文，寫出一句能驗證的研究問題。
-- [ ] 我逐一核對了三個答案和引用的原文。
-- [ ] 我能分出哪些是作者說的，哪些只是助手的推測。
-- [ ] 我沒有上傳未獲允許的私人資料。
-- [ ] 我保存了來源、問題、工具、日期與自己的判斷。
-
-**下一站，挑一個。**
-
-- 每週都有新論文：把核對步驟[做成 Skill](./for-everyday-users.md#make-a-skill)。
-- 文獻太多：走路線 C，從 [C1](../stages/03-tool-use-and-hello-agent.md) 學到 [C2](../stages/06-memory-rag.md)。
-- 想知道答對幾題：看 [C4 的評測](../stages/07-multi-agent-production.md)。
-- 想接書目軟體：先問[五個問題](../stages/05-claude-code-ecosystem.md#before-you-connect)，再查 [MCP／Skills 目錄](../resources/mcp-skills-catalog.md)。
+## 🙋 時間、費用與常見問題
 
 <details markdown="1">
-<summary>⏱ 展開：時間、帳號、費用與資料安全</summary>
+<summary>⏱ 時間、帳號、費用與資料安全</summary>
 
 查 51.5% 只要幾分鐘，再練一次約需 20–40 分鐘。使用私人資料前，請先確認機構審查委員會（Institutional Review Board，IRB）的要求、機構政策、合約和工具條款，並確認資料擁有者已同意。
 
@@ -309,7 +295,7 @@ AI 的說法有沒有
 <a id="multi-agent-for-research"></a>
 <a id="必練流程按使用頻率"></a>
 <details markdown="1">
-<summary>🧪 展開：把單篇練習變成可重跑研究流程</summary>
+<summary>🧪 把單篇練習變成可重跑研究流程</summary>
 
 ### 文獻 inbox
 
@@ -332,7 +318,7 @@ AI 的說法有沒有
 </details>
 
 <details markdown="1">
-<summary>🧯 展開：常見錯誤、替代方案與排錯</summary>
+<summary>🧯 常見錯誤、替代方案與排錯</summary>
 
 <div align="center" markdown="1">
 
@@ -341,7 +327,7 @@ AI 的說法有沒有
 | citation 點開後沒有支持答案 | 把句子標成未支持；縮小問題；不要換一個看似相關的引用硬補 |
 | 工具讀不到掃描 PDF | 先做 OCR，再抽查頁碼與公式有沒有壞掉 |
 | 多篇 paper 的結論被混在一起 | 要求每個 claim 都列 paper 名稱、頁碼或段落，再做 synthesis |
-| 資料不能上傳雲端 | 使用機構核准環境；必要時看 [C2](../stages/06-memory-rag.md) 的本機 RAG 路線 |
+| 資料不能上傳雲端 | 使用機構核准的環境；必要時看 [C2](../stages/06-memory-rag.md) 的本機 RAG 路線 |
 | 自動化太複雜 | 回到「一篇 paper、三個問題、逐條核對」，確認小流程可靠後再加工具 |
 
 </div>
@@ -349,3 +335,19 @@ AI 的說法有沒有
 工具可以協助整理資料。你仍要遵守 IRB 和資料管理規定，用專業知識判斷研究結論，並為自己署名的內容負責。
 
 </details>
+
+## ✅ 完成檢查與下一站
+
+- [ ] 我能說明 51.5% 在算什麼，並指出原文位置。
+- [ ] 我用一張表比較兩篇論文，寫出一句能驗證的研究問題。
+- [ ] 我逐一核對了三個答案和引用的原文。
+- [ ] 我能分出哪些是作者說的，哪些只是助手的推測。
+- [ ] 我沒有上傳未獲允許的私人資料。
+- [ ] 我保存了來源、問題、工具、日期與自己的判斷。
+
+**下一站，挑一個。**
+
+- 每週都有新論文：把核對步驟[做成 Skill](./for-everyday-users.md#make-a-skill)。
+- 文獻太多：走路線 C，從 [C1](../stages/03-tool-use-and-hello-agent.md) 學到 [C2](../stages/06-memory-rag.md)。
+- 想知道答對幾題：看 [C4 的評測](../stages/07-multi-agent-production.md)。
+- 想接書目軟體：先問[五個問題](../stages/05-claude-code-ecosystem.md#before-you-connect)，再查 [MCP／Skills 目錄](../resources/mcp-skills-catalog.md)。

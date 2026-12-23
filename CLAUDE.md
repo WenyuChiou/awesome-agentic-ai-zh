@@ -12,7 +12,7 @@
 
 | Decision | Rule |
 |---|---|
-| New stage-level exercise folder | OK if it adds **a roadmap node + dual-path SDK demo + 1-line punchline**. 70-150 lines starter is the right size. |
+| New stage-level exercise folder | OK if it adds **a roadmap node + local and cloud SDK demos + 1-line punchline**. 70-150 lines starter is the right size. |
 | Expanding a starter beyond ~150 lines | **Push back**. If it's growing into chapter-length, add a 📚 callout pointing to hello-agents instead. |
 | Adding a 5th `extension` to README | Diminishing return. Keep README tight (under ~200 lines); extra depth goes to the 📚 callout. |
 | New resource (lib / paper / tool / framework) | Add it only when it has a clear teaching role, current documentation, a verified license or official source, and enough real adoption for the relevant section. A new third-party GitHub repository must have at least 1,000 stars at review time; official provider docs, standards, model cards, and irreplaceable canonical sources are exempt. Curation is the primary value. |
@@ -25,7 +25,7 @@
 
 - The example READMEs for C1–C4 (`examples/stage-3`, `4`, `6`, `7`) include visible learning resources and a route back to their chapter
 - Main README and both locale mirrors state the roadmap position near the purpose section
-- Track B (`tracks/cli/`, `stages/05`) has no dual-path SDK starter on purpose: its exercises use the model-free `examples/shopping-list/` kit with any coding agent
+- Track B (`tracks/cli/`, `stages/05`) has no local/cloud SDK starter on purpose: its exercises use the model-free `examples/shopping-list/` kit with any coding agent
 
 ## Canonical Ollama models (verified against the user's `ollama list` and the official Ollama library)
 
@@ -61,23 +61,25 @@ If unsure, ask the user to run `ollama list` and verify.
 
 1. **Claude is the canonical / production reference** in documentation positioning.
 2. **Ollama is the practice default** because of cost — students should not be blocked by API fees during learning.
-3. **Every exercise must ship BOTH paths**:
-   - Path A (Ollama, primary practice runnable): keep the exercise title, result,
-     and first action visible. Use `<details markdown="1" open>` only when Path A
+3. **Every exercise must ship BOTH versions**:
+   - Local version (本機版; Ollama, primary practice runnable): keep the exercise title, result,
+     and first action visible. Use `<details markdown="1" open>` only when the local version
      is the single immediate action and its rendered body is short; otherwise use
      a closed `<details markdown="1">` block for code and troubleshooting.
-   - Path B (Anthropic, `<details markdown="1">`, optional cloud-quality comparison)
+   - Cloud version (雲端版; Anthropic, `<details markdown="1">`, optional cloud-quality comparison)
+   - Never call the two versions A and B: readers mix them up with Track A and Track B
+   - Track A (`branches/for-everyday-users`) uses ready-made apps, so it needs neither version
 4. **Every exercise must mention budget explicitly** — single-run cost + total stage cost.
 5. **Local LLMs must appear in any model recommendation list** — never list cloud-only options.
 
 ## Exercise file conventions
 
-- `starter.py` = Ollama / OpenAI-compatible default (Path A)
-- `starter_anthropic.py` = Anthropic SDK version (Path B)
+- `starter.py` = Ollama / OpenAI-compatible default (local version)
+- `starter_anthropic.py` = Anthropic SDK (cloud version)
 - `test.py` = mock-based tests for the Ollama starter (OpenAI-compat response shape)
 - `test_anthropic.py` = mock-based tests for the Anthropic starter (content-block shape)
 - `requirements.txt` = both `openai` and `anthropic` pinned
-- `README.md` = trilingual switcher + 怎麼跑（兩條 path）+ budget per path + walkthrough + common pitfalls
+- `README.md` = trilingual switcher + 怎麼跑（本機版、雲端版）+ budget per version + walkthrough + common pitfalls
 - Each starter ends with `# === 自我驗證 ===` block containing 2+ `assert` statements
 - Each Python file headers Windows-cp950 UTF-8 reconfigure:
   ```python
@@ -104,10 +106,10 @@ If unsure, ask the user to run `ollama list` and verify.
 | Component | Status |
 |---|---|
 | Public curriculum | Shared foundation (Stage 0–3), Track A (A1–A4), Track B (B1–B5), Track C (C1–C4), the two pages B and C share (`stages/harness-and-loop`, `stages/review-and-trim`), electives, four role pages, walkthrough, Capstone, Glossary, and core resource pages have Traditional Chinese, Simplified Chinese, and English routes. File names predate the station names; `stages/DESIGN.md` maps them. |
-| Reader path | Enrolled pages keep goals, bold core terms, required reading, rated projects/resources, exercise outcomes, and completion checks visible; setup, long code, alternatives, and troubleshooting may be collapsed. |
-| Examples | Model-backed teaching folders keep a free/local Ollama path, an optional Anthropic path, budget guidance, and offline behavior tests unless the exercise is deliberately model-free. |
+| Reader path | In the Markdown, enrolled pages keep goals, bold core terms, required reading, rated projects/resources, exercise outcomes, and completion checks outside closed `<details>`; setup, long code, alternatives, and troubleshooting may go inside. The site build then opens the first section and shows one row for each later title, with the names of its first three exercises. The README keeps every title and its one-line summary outside the `readme-fold` rows. |
+| Examples | Model-backed teaching folders keep a free local version (Ollama), an optional cloud version (Anthropic), budget guidance, and offline behavior tests unless the exercise is deliberately model-free. |
 | B4 (`stages/05`) | The chapter contains three exercises on connecting a tool, a comparison of what five mainstream assistants offer, and 5.1–5.8 reference entrances that use Claude Code as the example; the tool-calling tutor remains the installable meta-example. |
 | C2 (`stages/06`) | The reader path, advanced RAG/Memory pages, isolated collections, chunk-overlap guard, persistent memory, and offline behavior tests are present. Live model output quality is not claimed. |
 | C4 (`stages/07`) | The main order is Eval → Observability → Approval/Recovery → Deploy; Multi-Agent remains optional. Six example folders cover the production mechanics. |
-| Automated checks | On 2026-12-22, 87 `scripts/test_*.py` modules collect 2,500 tests. Counts are a dated observation; CI and `pytest --collect-only` are the current source of truth. |
+| Automated checks | On 2026-12-23, 88 `scripts/test_*.py` modules collect 2,595 tests. Counts are a dated observation; CI and `pytest --collect-only` are the current source of truth. |
 | Merge gate | `Required / pr-gate` is the stable required check. A green machine gate does not replace maintainer review. |

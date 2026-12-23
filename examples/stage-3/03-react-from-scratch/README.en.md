@@ -2,7 +2,7 @@
   <a href="./README.md">繁體中文</a> | <a href="./README.zh-Hans.md">简体中文</a> | <strong>English</strong>
 </div>
 
-# Exercise 3: ReAct from Scratch (no framework)
+# Exercise 3: Write the loop yourself (ReAct)
 
 Corresponds to [C1 — Tool Use & Your First Agent Loop](../../../stages/03-tool-use-and-hello-agent.en.md) Exercise 3.
 > 🎓 **How to use this**: First run the provided `starter.py` (`python starter.py`), then change exactly one small thing and run the existing test again: `python test.py`. If the test fails, undo or fix that one change and try again. You do not need to rename the file or rewrite the whole solution. See [`docs/HOW_TO_USE.en.md`](../../../docs/HOW_TO_USE.en.md) for the full method.
@@ -11,7 +11,7 @@ Corresponds to [C1 — Tool Use & Your First Agent Loop](../../../stages/03-tool
 >
 > - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) — a chapter-by-chapter course in Chinese. **This exercise maps to hello-agents' ReAct chapter (paired with the [`learn_version` branch](https://github.com/jjyaoao/HelloAgents/tree/learn_version))**
 > - [The original ReAct paper](https://arxiv.org/abs/2210.03629) (Yao et al. 2022, Section 3) + [pguso/ai-agents-from-scratch](https://github.com/pguso/ai-agents-from-scratch) (from-scratch implementation on a local LLM)
-> - Full references in [C1 Curated Projects](../../../stages/03-tool-use-and-hello-agent.en.md#-curated-projects)
+> - Full references in [C1 curated projects](../../../stages/03-tool-use-and-hello-agent.en.md#-curated-projects)
 
 
 ## Why write it from scratch
@@ -34,9 +34,9 @@ LangGraph / CrewAI hide this loop from you. **Writing it once yourself** is what
 
 Find `max_iter` in `react_loop`. What does the program return if the loop hits that limit?
 
-## How to run — two paths
+## How to run — two versions
 
-### Path A (default, free, local)
+### Local version (default, free)
 
 Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
 
@@ -48,7 +48,7 @@ python starter.py
 
 Budget: **$0 API cost**; hardware, memory, and electricity are excluded.
 
-### Path B (Anthropic, cloud comparison)
+### Cloud version (Anthropic, for comparison)
 
 ```powershell
 pip install -r requirements.txt
@@ -58,7 +58,7 @@ python starter_anthropic.py
 
 Budget: reserve **$0.05** per run. Actual cost is `input tokens × $1 / 1,000,000 + output tokens × $5 / 1,000,000`; Tool Use also adds prompt tokens. Prices checked on `2026-08-27`.
 
-Expected output (Path A, local). The program prints in Chinese, so this is a translation. The model may word its lines differently:
+Expected output (local version). The program prints in Chinese, so this is a translation. The model may word its lines differently:
 
 ```
 ❓ Question: Divide 'Taipei population' by 'NYC population', 4 decimal places. (using Ollama qwen2.5:3b)
@@ -79,11 +79,11 @@ Expected output (Path A, local). The program prints in Chinese, so this is a tra
 ## Validate the logic without spending API credits
 
 ```powershell
-python test.py            # validates Path A (Ollama) starter.py logic
-python test_anthropic.py  # validates Path B (Anthropic) starter_anthropic.py logic
+python test.py            # tests the local version, starter.py
+python test_anthropic.py  # tests the cloud version, starter_anthropic.py
 ```
 
-Both test suites use `unittest.mock`, no real API call, $0/run. Path A uses the OpenAI-compat response shape; Path B uses Anthropic content blocks.
+Both tests use `unittest.mock`, so they make no real API calls and cost $0. The local version returns the OpenAI-compatible shape. The cloud version returns Anthropic content blocks.
 
 `test.py` never connects to Ollama. It swaps the connection for a `unittest.mock.MagicMock` and checks your loop against prepared replies. Running `test.py` prints these names. The last line starts with `🎉 all pass`:
 

@@ -5,6 +5,7 @@ Internal anchor validator.
 掃所有 .md 內的 cross-file + same-file anchor link，驗 anchor 真實存在於
 target file 的 H1-H6 或明示 `<a id>`／`<a name>`。Markdown heading 使用
 GitHub slug 規則；HTML ID 保持瀏覽器實際使用的精確值。
+沒有 anchor 的相對連結和圖片，則驗目標檔案真的存在。
 
 Usage:
     python scripts/check-anchors.py [--strict]
@@ -28,6 +29,7 @@ import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import unquote
 
 # --- Config ---
 # '.claude' holds git worktrees (.claude/worktrees/<name>/), each a full second copy
@@ -41,6 +43,18 @@ EXCLUDE_PATTERNS: list[str] = []  # mirror files now validated (see module docst
 # Markdown link with anchor: [text](path.md#anchor) or [text](#anchor)
 # Anchor part: starts with # then any non-) char
 ANCHOR_LINK_RE = re.compile(r'\[([^\]]+)\]\(([^)]*?)#([^)]+)\)')
+
+# Relative link or image without an anchor, in Markdown or HTML. GitHub answers 404
+# when the file is missing; the site quietly falls back to the canonical page, so a
+# link to a translation that was never written looks fine there.
+FILE_LINK_RE = re.compile(
+    r'\]\(\s*<?([^()\s<>#]+)>?(?:\s+"[^"]*")?\s*\)'
+    r'|\b(?:href|src)\s*=\s*["\']([^"\'#]+)["\']',
+    re.IGNORECASE,
+)
+INLINE_CODE_RE = re.compile(r'`[^`\n]*`')
+# URL schemes, protocol-relative and site-root paths, and ${...} placeholders.
+NOT_A_REPO_PATH_RE = re.compile(r'[a-z][a-z0-9+.-]*:|/|\$\{', re.IGNORECASE)
 
 # Markdown header: ## or ### etc., capture H2-H6
 # Decorative course icons have empty alt text and add no words to the heading.
@@ -187,6 +201,20 @@ def parse_anchor_links(content: str, file_path: Path) -> list[tuple[int, str, st
     return results
 
 
+def missing_link_targets(content: str, path: Path) -> list[tuple[int, str]]:
+    """Return (line_no, target) for anchor-free relative links to a missing file."""
+    clean = strip_code_blocks(content, source=str(path))
+    missing = []
+    for lineno, line in enumerate(clean.split('\n'), 1):
+        for m in FILE_LINK_RE.finditer(INLINE_CODE_RE.sub('', line)):
+            target = (m.group(1) or m.group(2)).strip()
+            if NOT_A_REPO_PATH_RE.match(target):
+                continue
+            if not (path.parent / unquote(target.split('?')[0])).exists():
+                missing.append((lineno, target))
+    return missing
+
+
 def should_skip(path: Path, repo_root: Path) -> bool:
     """Skip excluded dirs. Mirror files are validated (EXCLUDE_PATTERNS
     is empty by default; kept as a hook if a pattern ever needs re-adding)."""
@@ -238,6 +266,8 @@ def validate_file(path: Path, repo_root: Path) -> list[tuple[Path, int, str]]:
                 broken.append(
                     (path, lineno, f'anchor not found in {target_raw}: #{anchor}')
                 )
+    for lineno, target in missing_link_targets(content, path):
+        broken.append((path, lineno, f'target file not found: {target}'))
     return broken
 
 
@@ -265,14 +295,14 @@ def main() -> int:
             print(f'⚠ {md.relative_to(repo_root)}: scan error: {e}', file=sys.stderr)
 
     if not all_broken:
-        print('✓ All internal anchors valid.')
+        print('✓ All internal links and anchors valid.')
         return 0
 
     for path, lineno, msg in all_broken:
         rel = path.relative_to(repo_root)
         prefix = '❌ ' if args.strict else '::warning::'
         print(f'{prefix}{rel}:{lineno}: {msg}')
-    print(f'\nFound {len(all_broken)} broken anchor reference(s).')
+    print(f'\nFound {len(all_broken)} broken internal link(s).')
     return 1 if args.strict else 0
 
 

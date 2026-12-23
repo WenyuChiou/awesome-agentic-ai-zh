@@ -68,6 +68,8 @@ REMOTE_HTML_IMAGE_RE = re.compile(
     r"<img\b[^>]*\bsrc\s*=\s*([\"'])https?://.*?\1[^>]*>",
     re.IGNORECASE | re.DOTALL,
 )
+# A static badge carries its words in the address. The colour and style stay comparable.
+STATIC_BADGE_RE = re.compile(r"(?<=^https://img\.shields\.io/badge/)[^?]+-([a-z0-9]+)(?=\?|$)")
 LOCAL_BANNER_IMAGE_RE = re.compile(
     r'(?P<embed>!\[[^\]\n]*\]\()'
     r'(resources/diagrams/(?:banner|branch-decision-tree)(?:\.en|\.zh-Hans)?)\.svg(?=\))'
@@ -128,11 +130,11 @@ def localized_path(canonical: PurePosixPath, locale: str) -> PurePosixPath:
 def _external_urls(text: str, source: str) -> set[str]:
     visible = strip_code_blocks(text, source=source)
     urls = {match.group(0).rstrip(".,;:!?") for match in URL_RE.finditer(visible)}
-    # The README animation controls live on the matching localized about page.
-    # Treat only those exact site destinations as equivalent for mirror parity.
+    # Each README opens the site and its about page in its own language, and the badge
+    # that leads there is translated. Treat only those exact addresses as equivalent.
     site = "https://wenyuchiou.github.io/awesome-agentic-ai-zh/"
-    localized_about = {f"{site}{locale}/about/" for locale in ("en", "zh-Hans")}
-    return {f"{site}about/" if url in localized_about else url for url in urls}
+    same = {f"{site}{locale}/{page}": site + page for locale in ("en", "zh-Hans") for page in ("", "about/")}
+    return {same.get(url, STATIC_BADGE_RE.sub(r"\1", url)) for url in urls}
 
 
 def _heading(text: str, source: str) -> str:

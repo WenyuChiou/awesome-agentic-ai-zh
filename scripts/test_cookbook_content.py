@@ -21,7 +21,7 @@ CORE_DEFINITION_LABELS = {
         "**MCP Server（工具轉接站）**",
         "**Community Integration（社群整合）**",
         "**Model Runtime（模型執行環境）**",
-        "**Coding Agent（程式代理）**",
+        "**Coding Agent（程式開發助手）**",
     ),
     "en": tuple(
         f"**{term}**"
@@ -40,7 +40,7 @@ CORE_DEFINITION_LABELS = {
         "**MCP Server（工具转接站）**",
         "**Community Integration（社区集成）**",
         "**Model Runtime（模型运行环境）**",
-        "**Coding Agent（程序代理）**",
+        "**Coding Agent（程序开发助手）**",
     ),
 }
 

@@ -24,6 +24,8 @@ from __future__ import annotations
 import html as html_lib
 import posixpath
 import re
+import unicodedata
+from html.parser import HTMLParser
 from urllib.parse import urlsplit
 
 # The switcher is always the very first element of the README; the
@@ -321,6 +323,19 @@ def strip_github_language_switcher(markdown: str) -> str:
     head = _SWITCHER.sub("", head, count=1)
     head = _LANGUAGE_SWITCHER_LINE.sub("", head, count=1)
     return head + tail
+
+
+# The README greets GitHub visitors with a line that sends learners to this site.
+_DOCS_SITE_POINTER = re.compile(
+    r"^> [^\n]*\(https://wenyuchiou\.github\.io/awesome-agentic-ai-zh/(?:en/|zh-Hans/)?\)[^\n]*<br>\n",
+    re.MULTILINE,
+)
+
+
+def drop_docs_site_pointer(markdown: str) -> str:
+    """Readers of the site copy are already here. Keep the line that leads to the examples."""
+
+    return _DOCS_SITE_POINTER.sub("", markdown, count=1)
 
 
 def _repo_source_path(src_path: str) -> str:
@@ -715,6 +730,8 @@ def on_page_markdown(markdown: str, *, page, config, files) -> str:
     src = (getattr(page.file, "src_path", "") or "").replace("\\", "/")
     basename = src.rsplit("/", 1)[-1]
     markdown = _README_LINK.sub(r"\1about\2", markdown)
+    if src in {"about.md", "about.en.md", "about.zh-Hans.md"}:
+        markdown = drop_docs_site_pointer(markdown)
     del basename, config, files
     return strip_github_language_switcher(markdown)
 
@@ -786,8 +803,8 @@ def name_kit_downloads(html: str, *, locale: str) -> str:
 
 
 _INLINE_CODE = re.compile(r"(<pre\b.*?</pre>)|<code>([^<]+)</code>", re.S)
-# One flag, file name or short path. Longer ones may still wrap on a phone.
-_CODE_WORD = re.compile(r"(?<!\S)(?=\S*[^\w\s])\S{2,20}(?!\S)")
+# One flag, file name or short path. Longer ones, and words with Chinese in them, may still wrap on a phone.
+_CODE_WORD = re.compile(r"(?<!\S)(?=\S*[^\w\s])[^\s\u2e80-\uffef]{2,20}(?!\S)")
 
 
 def keep_code_words_whole(html: str) -> str:
@@ -802,13 +819,18 @@ def keep_code_words_whole(html: str) -> str:
     return _INLINE_CODE.sub(replace, html)
 
 
-# Tags, code and scripts match first and pass through, so only running text changes.
+# Tags, code, scripts and the chapter number match first and pass through, so only running text changes.
 _TEXT_RUN = re.compile(
     r"(<!--.*?-->|<(pre|code|script|style|svg|textarea)\b.*?</\2>"
+    r"""|<span class="aaz-chapter-number">[^<]*</span>"""
     r"""|<(?:"[^"]*"|'[^']*'|[^>"'])*>)|([^<]+)""",
     re.S,
 )
 _DATE = re.compile(r"(?<![\w-])\d{4}-\d{2}-\d{2}(?: UTC)?(?![\w-])")
+# Stage 0–3, B1–B5, 5.1–5.8 and 19:00–20:00 read as one word. So does Stage 3.
+_RANGE = re.compile(
+    r"(?<![\w.:–])(?:(?:Stages? )?[A-C]?\d+(?:[.:]\d+)?–[A-C]?\d+(?:[.:]\d+)?|Stage \d(?:\.\d)?)(?![\w–]|[.:]\d)"
+)
 _NUMBER_AND_UNIT = re.compile(r"(?:(第) )?(?<![A-Za-z0-9_.])(\d[\d,.–-]*) (?=[\u4e00-\u9fff])")
 _STARS = re.compile("⭐{2,}")
 
@@ -823,6 +845,11 @@ def keep_numbers_with_units(html: str) -> str:
             lambda unit: ("第\u00a0" if unit[1] else "") + unit[2] + "\u00a0", match[3]
         )
         text = _DATE.sub(r'<span class="aaz-date">\g<0></span>', text)
+        text = _RANGE.sub(r'<span class="aaz-name">\g<0></span>', text)
+        # A row of prices continues after a slash, not inside $0.50. No line starts with a dot.
+        text = re.sub(r"(?<=\d)/(?=(?:US)?\$)", "/<wbr>", text).replace(" · ", "\u00a0· ")
+        # Long words joined by a slash may continue on the next line. CI/CD stays whole.
+        text = re.sub(r"(?<=[A-Za-z]{5})/(?=[A-Za-z]{5})", "/<wbr>", text)
         return _STARS.sub(r'<span class="aaz-whole">\g<0></span>', text)
 
     return _TEXT_RUN.sub(replace, html)
@@ -852,7 +879,8 @@ def keep_short_labels_whole(html: str) -> str:
         label = html_lib.unescape(match[2]).strip()
         width = sum(2 if ord(char) > 0x2E7F else 1 for char in label)
         row_label = 'scope="row' in match[1] or "<td" in match[1]
-        if not label or width > (10 if row_label else 12):
+        one_word = row_label and re.fullmatch(r"[A-Za-z-]{2,14}", label)
+        if not label or (width > (10 if row_label else 12) and not one_word):
             words = _LABEL_WORD.sub(r'<span class="aaz-whole">\g<0></span>', match[2])
             # "Framework/Workflow" may continue on the next line after its slash.
             return match[1] + re.sub(r"(?<=[A-Za-z])/(?=[A-Za-z])", "/<wbr>", words)
@@ -871,12 +899,36 @@ def keep_heading_marks_on_their_line(html: str) -> str:
         # A chapter title hides its separator, " — ", and puts the subtitle on the next line.
         if match[1] or match[3] == " — ":
             return match[0]
-        text = _HEADING_NAME.sub("\\1\u00a0\\2", match[3].replace(" — ", "\u00a0— "))
+        text = _HEADING_NAME.sub(r'<span class="aaz-name">\g<0></span>', match[3].replace(" — ", "\u00a0— "))
         return re.sub(r"[A-Za-z]+／", r'<span class="aaz-whole">\g<0></span>', text)
 
     return re.sub(
         r"(<h[1-4]\b[^>]*>)(.*?)(?=</h[1-4]>)",
         lambda heading: heading[1] + _TEXT_RUN.sub(tidy, heading[2]),
+        html,
+        flags=re.S,
+    )
+
+
+# After 的 (but not 目的) and 交給, before 與, 讓 and 怎麼, with three characters or more on each side.
+_TITLE_PHRASE = re.compile(
+    "(?<=[\u4e00-\u9fff]{3})(?:(?<=[^目]的)|(?<=交[給给])|(?=[與与讓让]|怎[麼么]))(?=[\u4e00-\u9fff]{3})"
+)
+
+
+def break_titles_between_phrases(html: str) -> str:
+    """Give a long Chinese title a place to break: 深讀時才需要的 / 證據與失敗案例.
+
+    The stylesheet keeps Chinese titles whole between punctuation marks. One that
+    is a little too long for a phone would otherwise drop its last character.
+    """
+
+    def mark(match: re.Match[str]) -> str:
+        return match[1] or _TITLE_PHRASE.sub("<wbr>", match[3])
+
+    return re.sub(
+        r"(<(h[1-4]|summary)\b[^>]*>)(.*?)(?=</\2>)",
+        lambda title: title[1] + _TEXT_RUN.sub(mark, title[3]),
         html,
         flags=re.S,
     )
@@ -933,6 +985,7 @@ def on_page_content(html: str, *, page, config, files) -> str:
             html = _PAGE_TITLE.sub(lambda match: match[0] + badge, html, count=1)
     html = keep_heading_marks_on_their_line(html)
     html = keep_numbers_with_units(keep_short_labels_whole(keep_code_words_whole(html)))
+    html = break_titles_between_phrases(html)
     return enhance_diagram_html(html, locale=locale)
 
 
@@ -941,8 +994,8 @@ _ILLUSTRATIONS = {
     "reading": "📚📖📜🙏",
     "tools": "🛠🔧🧰⚙🧯🩺🏗🚧🐛",
     "check": "✅📋📏⚖",
-    "branches": "🗺🚪🧭🔀🪜🌳🤔",
-    "key": "🔑💡🔐🛡",
+    "branches": "🗺🧭🔀🪜🌳🤔",
+    "key": "🚪🔑💡🔐🛡",
     "researcher": "🧪🔬🔎🔭",
     "workflow": "🔄🔁⏱⏳",
     "terminal": "💻",
@@ -953,7 +1006,7 @@ _ILLUSTRATIONS = {
     "interface": "🖱🌐📊🪞🌏",
     "memory": "🧠",
     "integrate": "🤝🔌🔗",
-    "prompt": "💬✍",
+    "prompt": "💬✍🙋",
     "teacher": "🎓",
 }
 _MARK_TO_GLYPH = {mark: glyph for glyph, marks in _ILLUSTRATIONS.items() for mark in marks}
@@ -970,6 +1023,191 @@ _NOTE_MARK = re.compile(
     r'(?P<mark>[🎓📍📚📌💡📊📋🐛🔗✍🌏💬🧪])\ufe0f?[ \t]+'
 )
 
+# ---- Sections that open on demand -------------------------------------------------
+# A lesson used to show 10 to 30 phone screens at once. The site now shows the opening,
+# the first section, and one line for each later title. Readers open what they need.
+# This runs after the search plugin has read the page, so results still name a section.
+_FOLD_LABELS = {
+    "zh-TW": ("展開全部段落", "收合全部段落"),
+    "zh-Hans": ("展开全部段落", "收起全部段落"),
+    "en": ("Open every section", "Close every section"),
+}
+_VOID_TAGS = frozenset("area base br col embed hr img input link meta source track wbr".split())
+_LANDING = '<div class="aaz-landing">'
+# An old anchor sits on the line above its heading. It has to open that heading's section.
+_ANCHORS_ABOVE = re.compile(r'(?:\s*(?:<p>)?(?:\s*<a (?:id|name)="[^"]*"></a>)+(?:\s*</p>)?)+\s*\Z')
+_SAFETY_HEADING = re.compile(r"<h2\b[^>]*>\s*[🛡⚠]")
+_TERMS_HEADING = re.compile(r"<h2\b[^>]*>\s*🧩")
+# Policies and other one-minute pages stay whole.
+_FOLD_MIN_BLOCKS = 32
+_BLOCK = re.compile(r"<(?:p|li|tr|pre)\b")
+# One box and nothing else, apart from the anchors above it.
+_SOLE_BOX = re.compile(r'\s*(?:<p>)?(?:\s*<a (?:id|name)="[^"]*"></a>)*\s*(?:</p>)?\s*<details\b.*</details>\s*', re.S)
+# About two lines on a laptop. A Chinese character counts as two letters.
+_SHORT_TEXT = 200
+
+
+class _TopHeadings(HTMLParser):
+    """Find where each heading of one level starts, outside every other element."""
+
+    def __init__(self, fragment: str, tag: str) -> None:
+        super().__init__(convert_charrefs=False)
+        self._tag, self._open = tag, []
+        self._line_starts = [0]
+        for line in fragment.split("\n"):
+            self._line_starts.append(self._line_starts[-1] + len(line) + 1)
+        self.starts: list[int] = []
+        self.feed(fragment)
+        self.close()
+        if self._open:
+            raise ValueError(f"unclosed <{self._open[-1]}>")
+
+    def handle_starttag(self, tag: str, attrs) -> None:
+        if tag in _VOID_TAGS:
+            return
+        if tag == self._tag and not self._open:
+            line, column = self.getpos()
+            self.starts.append(self._line_starts[line - 1] + column)
+        self._open.append(tag)
+
+    def handle_startendtag(self, tag: str, attrs) -> None:
+        pass
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag in _VOID_TAGS:
+            return
+        if not self._open or self._open.pop() != tag:
+            raise ValueError(f"unexpected </{tag}> at line {self.getpos()[0]}")
+
+
+def _sections(fragment: str, tag: str) -> tuple[str, list[tuple[str, str]]]:
+    """Split a fragment into its opening and ``(title, body)`` pairs."""
+    starts = _TopHeadings(fragment, tag).starts
+    if not starts:
+        return fragment, []
+    anchors, cuts = [], []
+    for before, start in zip([0, *starts], starts):
+        above = _ANCHORS_ABOVE.search(fragment, before, start)
+        anchors.append("".join(re.findall(r'<a (?:id|name)="[^"]*"></a>', above[0])) if above else "")
+        cuts.append(above.start() if above else start)
+    closing = f"</{tag}>"
+    sections = []
+    for anchor, start, end in zip(anchors, starts, [*cuts[1:], len(fragment)]):
+        title_end = fragment.index(closing, start) + len(closing)
+        sections.append((anchor + fragment[start:title_end], fragment[title_end:end]))
+    return fragment[:cuts[0]], sections
+
+
+# "Exercise 2:" and "3." only help next to the other steps, so a preview leaves them out.
+_STEP_NUMBER = re.compile(
+    r"(?:(?:核心|選做|选做)?(?:練習|练习|選修|选修|問題|问题)|(?:Core |Optional )?(?:[Ee]xercise|Elective|Option|Problem))"
+    r"\s*[0-9A-Z]+(?:\s*[（(][^（()）]*[)）])?\s*[：:]\s*|[ABC]?\d+(?:\.\d+)?\s*[.·—]\s+"
+)
+_PICTOGRAPH = re.compile("[\U0001f300-\U0001faff\u2600-\u27bf\u2b50\ufe0f]")
+
+
+def _preview(body: str) -> str:
+    """Name the first steps inside a section, so a reader can decide before opening it."""
+    names = []
+    for title, _ in _sections(body, "h3")[1]:
+        text = html_lib.unescape(re.sub(r'<a class="headerlink".*?</a>|<[^>]+>', "", title))
+        # A star starts a side note about the step.
+        text = _PICTOGRAPH.sub("", text.split("⭐")[0])
+        text, numbered = _STEP_NUMBER.subn("", " ".join(text.split()), count=1)
+        # "Exercise 1: open a page" goes on in lower case. A command name keeps its own spelling.
+        names.append(text[:1].upper() + text[1:] if numbered else text)
+    if len(names) < 2:
+        return ""
+    names[2:] = [names[2] + "…"] if len(names) > 3 else names[2:]
+    # One box for each name, so a long one can use a second line on a phone.
+    return "".join(f"<span>{html_lib.escape(name, quote=False)}</span>" for name in names)
+
+
+def _holds_little(body: str) -> bool:
+    """One sentence, or one more closed box, is not worth a tap of its own."""
+    if body.count("<details") == 1 and _SOLE_BOX.fullmatch(body):
+        return True
+    if len(_BLOCK.findall(body)) > 1 or "<img" in body or "<details" in body:
+        return False
+    text = html_lib.unescape(re.sub(r"<[^>]+>", "", body))
+    return sum(2 if unicodedata.east_asian_width(char) in "WF" else 1 for char in text) <= _SHORT_TEXT
+
+
+def _folded(title: str, body: str, *, level: int, opened: bool, hinted: bool = False, steps: str = "") -> str:
+    # The home page says what a section is for, so a visitor can decide before opening it.
+    hint = re.match(r"\s*<p>((?:[^<]|</?span\b[^>]*>)+)</p>", body) if hinted else None
+    if hint:
+        title += f'<span class="aaz-fold__hint">{hint[1]}</span>'
+        body = body[hint.end():]
+    elif steps:
+        title += f'<span class="aaz-fold__hint aaz-fold__hint--steps">{steps}</span>'
+    state = " open" if opened else ""
+    return (
+        f'<details class="aaz-fold aaz-fold--{level}"{state}>\n<summary>{title}</summary>\n'
+        f'<div class="aaz-fold__body">\n{body.strip()}\n</div>\n</details>\n'
+    )
+
+
+def _fold_steps(body: str) -> str:
+    """Inside a long section, show the first exercise and the titles of the others."""
+    if 'class="readme-fold"' in body:
+        return body  # The project page brings its own rows, so GitHub readers have them too.
+    opening, steps = _sections(body, "h3")
+    sizes = [len(_BLOCK.findall(step)) for _, step in steps]
+    if not 2 <= len(steps) <= 8 or sum(sizes) < 4 * len(steps) or sum(sizes) < 12:
+        return body
+    return opening + "".join(
+        _folded(title, step, level=3, opened=index == 0) for index, (title, step) in enumerate(steps)
+    )
+
+
+def fold_sections(content: str, *, locale: str) -> str:
+    """Show the opening, the first section and every other title of a long page."""
+    head, landing, page = content.partition(_LANDING)
+    if landing:
+        page, tail = page.rsplit("</div>", 1)
+        head, tail = head + landing, "</div>" + tail
+    else:
+        head, page, tail = "", content, ""
+    opening, sections = _sections(page, "h2")
+    if len(sections) < 3 or len(_BLOCK.findall(page)) < _FOLD_MIN_BLOCKS:
+        return content
+    show, hide = _FOLD_LABELS[locale]
+    button = (
+        f'<p class="aaz-fold-tools"><button type="button" data-show="{show}" data-hide="{hide}" hidden>'
+        f"{show}</button></p>\n"
+    )
+    folds = []
+    for index, (title, body) in enumerate(sections):
+        opened = index == 0 or bool(_SAFETY_HEADING.search(title)) or _holds_little(body)
+        folds.append(_folded(
+            title, _fold_steps(body), level=2, opened=opened, hinted=bool(landing),
+            # A list of core terms is not a list of exercises, and its title already says what it holds.
+            steps="" if opened or landing or _TERMS_HEADING.search(title) else _preview(body),
+        ))
+    return head + opening + button + "".join(folds) + tail
+
+
+def on_page_context(context, *, page, config, nav):
+    del config, nav
+    src = (getattr(page.file, "src_path", "") or "").replace("\\", "/")
+    if src.endswith(".md"):
+        page.content = fold_sections(page.content, locale=_locale_for_page(src, page.url))
+    return context
+
+
+# A warning, a stop sign and a status dot keep their own look and line up like the pictures.
+_KEPT_MARK = re.compile(r"(<h[23]\b[^>]*>\s*)([⚠🛑🟢🔵]\ufe0f?)[ \t]+")
+
+# One mark can lead two kinds of section. In a list of titles they would look like the
+# same section twice, so the words after the mark choose another picture.
+_OTHER_PICTURE = (
+    ("goal", re.compile(r"(?:精選|精选|Curated|Featured|Selected)"), "knowledge-worker"),
+    ("goal", re.compile(r"(?:這條路|这条路|What this path)"), "branches"),
+    ("reading", re.compile(r"(?:先選一個入口|先选一个入口|Choose an entry point)"), "interface"),
+)
+
+
 def illustrate_sections(html: str) -> str:
     """Decorate headings after slug creation. Keep navigation labels text-only."""
     def replace(match: re.Match[str]) -> str:
@@ -977,8 +1215,13 @@ def illustrate_sections(html: str) -> str:
         if tag.startswith(("<span", "<nav")):
             return tag + match["space"]
         glyph = _MARK_TO_GLYPH[match["mark"]]
+        for shared, words, other in _OTHER_PICTURE:
+            if glyph == shared and words.match(match.string, match.end()):
+                glyph = other
+                break
         return f'{tag}<span class="aaz-glyph aaz-section-glyph aaz-glyph--{glyph}" aria-hidden="true"></span> '
 
+    html = _KEPT_MARK.sub(r'\1<span class="aaz-section-mark">\2</span> ', html)
     return _NOTE_MARK.sub(replace, _SECTION_MARK.sub(replace, html))
 
 

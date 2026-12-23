@@ -30,9 +30,9 @@
 
 ## 路線 A、B · 用助手比價
 
-[下載練習包](examples/capstone/quotation-review/materials/zh-TW.zip)，解壓縮後把 `quotes.xlsx` 複製成 `work.xlsx`。兩輪都改這份副本。用能開啟 Excel 檔的試算表軟體就行。先看 `batch-1`。
+[下載練習包](examples/capstone/quotation-review/materials/zh-TW.zip)，解壓縮後把 `quotes.xlsx` 複製成 `work.xlsx`。兩輪都改這份副本。用能開啟 Excel 檔的試算表軟體就行，建議在電腦上做。先看 `batch-1`。
 
-**只用 App？** 先試著[寫一則提醒](branches/for-everyday-users.md#reminder-practice)。能指出原句、把沒寫的時間留空，也確認提醒還沒送出，就能來比價。這次不用連信箱。
+**只用 App？** 先試著[寫一則提醒](branches/for-everyday-users.md#reminder-practice)。能指出原句、把沒寫的時間標成「待確認」，也確認提醒還沒送出，就能來比價。這次不用連信箱。
 
 **走路線 A？** 做完 A1 就能開始。A1–A4 都做過再來，可以把約聚餐的流程換成比價。
 
@@ -195,7 +195,7 @@ E18 確認乙家週五 16:00 前能送到。更新乙家的到貨條件、來源
 
 **改程式前，只存一次五題的答案。** 跑過起始範例的 `python starter.py score --save` 就跳過這一步，還沒存才執行。
 
-寫入示範只會改練習副本 `.cache/practice.xlsx` 裡甲家的四格。以下以 Windows 為例。macOS 和 Linux 的指令也在範例裡。
+寫入示範只會改練習副本 `.cache/practice.xlsx` 裡甲家的四格。Windows、macOS 和 Linux 的指令都在範例裡。
 
 **同事把同一封信匯入兩次，會不會多算一筆？** 你可以先把信裡的數字整理成欄位，再讓程式比對商品頁和上週的表。
 
@@ -234,11 +234,11 @@ E18 確認乙家週五 16:00 前能送到。更新乙家的到貨條件、來源
 
 **以下是選做的延伸練習。** 選一個跟你工作或生活有關的問題就好，不用再交一份專題。
 
-- <img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" alt=""> **[研究人員](branches/for-researcher.md)**　同一篇論文收到兩個版本，哪個數字改了？
-- <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" alt=""> **[開發者](branches/for-developer.md)**　兩次測試報告裡，哪些錯誤是新出現的？
-- <img class="course-symbol" src="resources/ui/course/teacher.webp" width="28" height="28" alt=""> **[教師](branches/for-teacher.md)**　教材有了新版，哪些題目的答案要跟著改？
-- <img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" alt=""> **[知識工作者](branches/for-knowledge-worker.md)**　兩次會議後，還有哪些事沒人接手？
-- <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" alt=""> **[日常使用者](branches/for-everyday-users.md)**　兩家店的商品加上運費，哪家能準時送到又便宜？
+- <img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" align="absmiddle" alt=""> **[研究人員](branches/for-researcher.md)**　同一篇論文收到兩個版本，哪個數字改了？
+- <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" align="absmiddle" alt=""> **[開發者](branches/for-developer.md)**　兩次測試報告裡，哪些錯誤是新出現的？
+- <img class="course-symbol" src="resources/ui/course/teacher.webp" width="28" height="28" align="absmiddle" alt=""> **[教師](branches/for-teacher.md)**　教材有了新版，哪些題目的答案要跟著改？
+- <img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" align="absmiddle" alt=""> **[知識工作者](branches/for-knowledge-worker.md)**　兩次會議後，還有哪些事沒人接手？
+- <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> **[日常使用者](branches/for-everyday-users.md)**　兩家店的商品加上運費，哪家能準時送到又便宜？
 
 ## 怎麼展示
 

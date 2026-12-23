@@ -2,7 +2,7 @@
   <a href="./README.md">繁體中文</a> | <a href="./README.zh-Hans.md">简体中文</a> | <strong>English</strong>
 </div>
 
-# Exercise 1: Same Agent, Two Frameworks (LangGraph + CrewAI)
+# Exercise 1: One task, two frameworks (LangGraph and CrewAI)
 
 Pairs with [C3 — Workflow Graphs & Agent Frameworks](../../../stages/04-agent-frameworks.en.md) Exercise 1.
 > 🎓 First run both offline tests. Then change exactly one thing and run the existing tests again. You do not need to rename the file or rewrite the whole solution. To compare the two summaries, start the local model. [How to use this curriculum](../../../docs/HOW_TO_USE.en.md)
@@ -11,7 +11,7 @@ Pairs with [C3 — Workflow Graphs & Agent Frameworks](../../../stages/04-agent-
 >
 > - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) — a chapter-by-chapter course in Chinese. **This exercise maps to hello-agents' framework comparison / orchestration chapter**
 > - [LangGraph Quickstart](https://docs.langchain.com/oss/python/langgraph/quickstart) + [CrewAI official docs](https://docs.crewai.com/)
-> - Full references in [C3 Curated Projects](../../../stages/04-agent-frameworks.en.md#-curated-projects)
+> - Full references in [C3 curated projects](../../../stages/04-agent-frameworks.en.md#-curated-projects)
 
 
 ## Task
@@ -24,13 +24,13 @@ Build an assistant that **looks up information and summarizes it**.
 
 Try this in **LangGraph** and **CrewAI**. Compare how each framework organizes the steps.
 
-## How to run — two paths + two frameworks
+## How to run — two versions + two frameworks
 
 > ⚠️ **Give each exercise its own Python 3.11 `.venv`.** Do not install all five `requirements.txt` files together. They demonstrate different frameworks whose dependency ranges can conflict.
 
 <a id="local-comparison"></a>
 
-### Path A (default, free, local)
+### Local version (default, free)
 
 Run both offline checks from the exercise folder. Look for `all pass` twice before continuing.
 
@@ -52,7 +52,7 @@ ollama pull qwen2.5:3b
 
 Budget: the model API costs **$0**. Your computer, memory, electricity, and download time are not free.
 
-### Path B (Anthropic, compare a cloud result)
+### Cloud version (Anthropic, for comparison)
 
 ```powershell
 $env:ANTHROPIC_API_KEY="sk-ant-..."
@@ -83,7 +83,7 @@ Official sources: [LangGraph overview](https://docs.langchain.com/oss/python/lan
 
 ```powershell
 .\.venv\Scripts\python.exe test.py # LangGraph behavior
-.\.venv\Scripts\python.exe test_anthropic.py # Anthropic-path behavior
+.\.venv\Scripts\python.exe test_anthropic.py # cloud version behavior
 .\.venv\Scripts\python.exe test_crewai.py # CrewAI behavior
 ```
 
@@ -124,7 +124,7 @@ crew.kickoff()
 ## What to observe
 
 1. **Abstraction cost**: CrewAI hides more, writes less code; but stack depth grows when debugging
-2. **Small-model behavior**: test both paths; role descriptions, tool schemas, and task length can all change the result
+2. **Small-model behavior**: test both versions; role descriptions, tool schemas, and task length can all change the result
 3. **Controllability**: LangGraph exposes state transitions; CrewAI is "result-oriented"
 4. **When to pick**: try LangGraph when you need to inspect each state transition; try CrewAI when roles are the clearest first description, then measure on your own task
 

@@ -18,11 +18,11 @@ hide:
 
 # AI Agent 学习地图
 
-每章先用通俗的话解释一个概念，再带你动手练习。你可以从使用现成的 **AI Agent** 开始，也可以一步步学会自己做。
+不管想用现成的 **AI Agent**、用 Coding agent 改项目，还是自己写一套流程，都能找到通俗讲解、第一个练习和下一步。
 
 <div class="aaz-start-actions" markdown="1">
 
-[<span class="aaz-glyph aaz-glyph--setup" aria-hidden="true"></span><span class="aaz-choice"><strong>A · 直接用 AI Agent</strong> <span class="aaz-choice-task">把一则消息变成提醒，不用写代码。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](branches/for-everyday-users.zh-Hans.md#reminder-practice){ .aaz-primary }
+[<span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span><span class="aaz-choice"><strong>A · 直接用 AI Agent</strong> <span class="aaz-choice-task">把一则消息变成提醒，不用写代码。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](branches/for-everyday-users.zh-Hans.md#reminder-practice){ .aaz-primary }
 [<span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · 开发或写程序</strong> <span class="aaz-choice-task">请 Coding agent 改一行，再还原。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](tracks/cli/A1-cli-intro.zh-Hans.md){ .aaz-coding }
 [<span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>C · 自己建一套 Agentic Workflow</strong> <span class="aaz-choice-task">从&nbsp;C1&nbsp;开始，写程序教它查气温。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](stages/03-tool-use-and-hello-agent.zh-Hans.md){ .aaz-build }
 
@@ -110,7 +110,7 @@ Stage 0–3 是共用基础。想直接用助手就选 A，想改文件或写程
 
 <div class="aaz-definition-anchor"><a id="-先懂一件事ai-agent-是什么"></a></div>
 
-## 先懂一件事：AI Agent 是什么？
+## <img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> 先懂一件事：AI Agent 是什么？
 
 **AI Agent**（AI 智能体）是能一步步帮你完成任务的 AI 助手。你说明目标，它会判断下一步，需要时会用工具。看过结果，再决定要继续、换个做法，还是停下来问你。
 
@@ -120,6 +120,10 @@ Stage 0–3 是共用基础。想直接用助手就选 A，想改文件或写程
 
 [试试报销餐费](stages/00-foundations.zh-Hans.md#expense-practice){ target="_self" }　用三笔餐费，请助手分别算出花了多少、能报销多少。
 
+## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> 三条路线，第一步做什么？
+
+先看每条路线的第一个练习，再看什么时候能做结业专题。
+
 <div class="aaz-next-steps" markdown="1">
 
 <div class="aaz-next-a" markdown="1">
@@ -128,7 +132,7 @@ Stage 0–3 是共用基础。想直接用助手就选 A，想改文件或写程
 
 接着[看懂日历权限](branches/for-everyday-users.zh-Hans.md#agent-permissions)，再[把约饭的步骤做成 Skill](branches/for-everyday-users.zh-Hans.md#make-a-skill)。最后[串成一套流程](branches/for-everyday-users.zh-Hans.md#build-a-workflow)，从读消息做到设提醒。
 
-[路线 A · 用助手比价](CAPSTONE.zh-Hans.md#track-a-project)　做完提醒练习，就能开始。
+[路线 A · 用助手比价](CAPSTONE.zh-Hans.md#track-a-project)　做完提醒练习，就能开始。建议用电脑做。
 
 </div>
 
@@ -142,7 +146,7 @@ Stage 0–3 是共用基础。想直接用助手就选 A，想改文件或写程
 
 <div class="aaz-next-c" markdown="1">
 
-**想自己写代码？** 先看[开发前准备](resources/first-python.zh-Hans.md#developer-tools){ target="_self" }，再[用 Python 运行示例](resources/first-python.zh-Hans.md#first-local-exercise){ target="_self" }。
+**第一次写代码？** 先看[开发前准备](resources/first-python.zh-Hans.md#developer-tools){ target="_self" }，再[用 Python 运行示例](resources/first-python.zh-Hans.md#first-local-exercise){ target="_self" }。
 
 [路线 C · 做一个比价工具](CAPSTONE.zh-Hans.md#track-b-project)　完成 Stage 0–3、C1–C4 和 B、C 共用就可以开始。进阶设计和操作网页是选修。
 
@@ -152,15 +156,19 @@ Stage 0–3 是共用基础。想直接用助手就选 A，想改文件或写程
 
 **结业专题选一个就好。**
 
-## 常用学习资源
+## <img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> 常用学习资源
+
+遇到不懂的词，或想看别人怎么做，都从这里找。
 
 这里也整理了[**开源项目**](stages/04-agent-frameworks.zh-Hans.md#-精选-projects)和[**免费课程**](resources/courses.zh-Hans.md)，让你参考别人的做法，解决工作或生活中遇到的问题。
 
 先看学习目标，跟着示例做一次。接着只改一个地方再试，看看结果有什么不同。遇到不懂的词，就查[核心术语](resources/glossary.zh-Hans.md)。
 
+想知道这份地图怎么整理、怎么授权，看[项目说明](README.zh-Hans.md)。
+
 <a id="role-exercises"></a>
 
-## 你想先试哪件事？
+## <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> 你想先试哪件事？
 
 想先从自己的工作开始？选一个场景试试。
 
@@ -194,120 +202,182 @@ Stage 0–3 是共用基础。想直接用助手就选 A，想改文件或写程
 
 <a id="从-stage-0-到-stage-8各章会做什么"></a><a id="从-stage-0-到-stage-8另有-stage-75-阅读站"></a>
 
-## 各章会做什么？
+## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> 各章会做什么？
 
 建议先读完共用的 Stage 0–3，再挑一条路线往下走。
 
+### Stage 0–3 · 共用基础
+
 <ul class="aaz-route-list aaz-catalog" role="list">
 <li><a href="stages/00-foundations.zh-Hans.md" target="_self" class="aaz-route-link">
+    <span class="aaz-glyph aaz-glyph--setup" aria-hidden="true"></span>
     <span class="aaz-route-label">Stage 0</span>
     <span class="aaz-route-title">认识 AI 智能体</span>
-    <span class="aaz-route-result">个人 AI 智能体也是 AI Agent 吗？ 看看它怎么调整行程，什么事该先问你。</span>
+    <span class="aaz-route-result">个人助手也算 AI Agent 吗？ 看看它怎么调整行程，什么事该先问你。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/01-llm-basics.zh-Hans.md" class="aaz-route-link">
+    <span class="aaz-glyph aaz-glyph--model" aria-hidden="true"></span>
     <span class="aaz-route-label">Stage 1</span>
     <span class="aaz-route-title">认识语言模型</span>
     <span class="aaz-route-result">AI 智能体的“大脑”是什么？ 看看语言模型如何回答，哪些信息需要另外查。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/02-prompt-engineering.zh-Hans.md" class="aaz-route-link">
+    <span class="aaz-glyph aaz-glyph--prompt" aria-hidden="true"></span>
     <span class="aaz-route-label">Stage 2</span>
     <span class="aaz-route-title">提示词设计</span>
     <span class="aaz-route-result">怎么说，助手才知道我要什么？ 用东京行程练习写提示词，检查每天的安排会不会太赶。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/tools-and-skills.zh-Hans.md" class="aaz-route-link">
+    <span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span>
     <span class="aaz-route-label">Stage 3</span>
     <span class="aaz-route-title">工具、连接、技能与记忆</span>
-    <span class="aaz-route-result">用煮晚餐认识 MCP、Skill 和记忆，再用一次步骤卡。</span>
+    <span class="aaz-route-result">用煮晚餐认识工具、连接、Skill 和记忆，再用一次步骤卡。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
-<li><a href="branches/for-everyday-users.zh-Hans.md" class="aaz-route-link">
-    <span class="aaz-route-label">A1–A4</span>
-    <span class="aaz-route-title">直接用 AI Agent</span>
-    <span class="aaz-route-result">用一场聚餐走完四站：交代事情、看懂权限、做成 Skill、串成流程。</span>
+</ul>
+
+### 路线 A · 直接用 AI Agent
+
+<ul class="aaz-route-list aaz-catalog" role="list">
+<li><a href="branches/for-everyday-users.zh-Hans.md#reminder-practice" class="aaz-route-link">
+    <span class="aaz-glyph aaz-glyph--prompt" aria-hidden="true"></span>
+    <span class="aaz-route-label">A1</span>
+    <span class="aaz-route-title">交代事情</span>
+    <span class="aaz-route-result">朋友没说几点，助手会自己猜吗？ 核对提醒草稿，确认消息还没发送。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
+<li><a href="branches/for-everyday-users.zh-Hans.md#agent-permissions" class="aaz-route-link">
+    <span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span>
+    <span class="aaz-route-label">A2</span>
+    <span class="aaz-route-title">连接与权限</span>
+    <span class="aaz-route-result">替两个人找聚餐时间，看懂哪些权限用不到。</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
+<li><a href="branches/for-everyday-users.zh-Hans.md#make-a-skill" class="aaz-route-link">
+    <span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span>
+    <span class="aaz-route-label">A3</span>
+    <span class="aaz-route-title">做成 Skill</span>
+    <span class="aaz-route-result">把约饭的步骤存成 Skill，换人、换时间都试试看。</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
+<li><a href="branches/for-everyday-users.zh-Hans.md#build-a-workflow" class="aaz-route-link">
+    <span class="aaz-glyph aaz-glyph--workflow" aria-hidden="true"></span>
+    <span class="aaz-route-label">A4</span>
+    <span class="aaz-route-title">串成流程</span>
+    <span class="aaz-route-result">把读消息、找时段、写邀请和设提醒接起来，该问你时会停。</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
+</ul>
+
+### 路线 B · 用 Coding agent 开发
+
+<ul class="aaz-route-list aaz-catalog" role="list">
 <li><a href="tracks/cli/A1-cli-intro.zh-Hans.md" class="aaz-route-link">
+    <span class="aaz-glyph aaz-glyph--knowledge-worker" aria-hidden="true"></span>
     <span class="aaz-route-label">B1</span>
     <span class="aaz-route-title">改一行，再还原</span>
     <span class="aaz-route-result">让助手进文件夹找出打错的文件名，只改一行，再放回原样。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="tracks/cli/code-and-test.zh-Hans.md" class="aaz-route-link">
+    <span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span>
     <span class="aaz-route-label">B2</span>
     <span class="aaz-route-title">改程序，跑测试</span>
     <span class="aaz-route-result">买菜清单漏了过期的蛋。请助手修好，用测试和 Git 自己验收。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="tracks/cli/A2-cli-workflow.zh-Hans.md" class="aaz-route-link">
+    <span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span>
     <span class="aaz-route-label">B3</span>
     <span class="aaz-route-title">存规则，做 Skill</span>
     <span class="aaz-route-result">把“改完跑测试”存起来，开新对话也不用重讲。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/05-claude-code-ecosystem.zh-Hans.md" class="aaz-route-link">
+    <span class="aaz-glyph aaz-glyph--integrate" aria-hidden="true"></span>
     <span class="aaz-route-label">B4</span>
     <span class="aaz-route-title">接工具</span>
     <span class="aaz-route-result">接上家人的食谱，只开放读取，再确认它读不到旁边的日记。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/harness-and-loop.zh-Hans.md" class="aaz-route-link">
+    <span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span>
     <span class="aaz-route-label">B、C 共用</span>
     <span class="aaz-route-title">边界、Harness 与 Loop</span>
     <span class="aaz-route-result">分好哪些事要先问你，加一道检查，再设好试几次该停。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/review-and-trim.zh-Hans.md" class="aaz-route-link">
+    <span class="aaz-glyph aaz-glyph--check" aria-hidden="true"></span>
     <span class="aaz-route-label">B、C 共用</span>
     <span class="aaz-route-title">挑错与精简规则</span>
     <span class="aaz-route-result">请另一个助手挑错，把找到的错写成考题，再删掉过时的规则。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="tracks/cli/A3-cli-production.zh-Hans.md" class="aaz-route-link">
+    <span class="aaz-glyph aaz-glyph--check" aria-hidden="true"></span>
     <span class="aaz-route-label">B5</span>
     <span class="aaz-route-title">从需求跑到合并</span>
     <span class="aaz-route-result">先看计划，再让助手改。GitHub 测过后，由你决定要不要合并。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
+</ul>
+
+### 路线 C · 自己建一套 Agentic Workflow
+
+<ul class="aaz-route-list aaz-catalog" role="list">
 <li><a href="stages/03-tool-use-and-hello-agent.zh-Hans.md" class="aaz-route-link">
+    <span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span>
     <span class="aaz-route-label">C1</span>
     <span class="aaz-route-title">工具与循环</span>
     <span class="aaz-route-result">检查城市和单位，用固定的 26°C 练习核对工具回复。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/06-memory-rag.zh-Hans.md" class="aaz-route-link">
+    <span class="aaz-glyph aaz-glyph--memory" aria-hidden="true"></span>
     <span class="aaz-route-label">C2</span>
     <span class="aaz-route-title">查资料、记偏好</span>
     <span class="aaz-route-result">从公告找答案。记住偏好前，先取得同意。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/04-agent-frameworks.zh-Hans.md" class="aaz-route-link">
+    <span class="aaz-glyph aaz-glyph--branches" aria-hidden="true"></span>
     <span class="aaz-route-label">C3</span>
     <span class="aaz-route-title">排流程</span>
     <span class="aaz-route-result">安排查资料、写草稿和等人确认的顺序。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/harness-and-loop.zh-Hans.md" class="aaz-route-link">
+    <span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span>
     <span class="aaz-route-label">B、C 共用</span>
     <span class="aaz-route-title">边界、Harness 与 Loop</span>
     <span class="aaz-route-result">做完 C3，先设好边界、检查和停止条件，再请另一个助手挑错。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/07-multi-agent-production.zh-Hans.md" class="aaz-route-link">
+    <span class="aaz-glyph aaz-glyph--launch" aria-hidden="true"></span>
     <span class="aaz-route-label">C4</span>
     <span class="aaz-route-title">上线</span>
-    <span class="aaz-route-result">测试结果、追查错误，练习审批和中断后继续。</span>
+    <span class="aaz-route-result">测试结果、追查错误，练习批准和中断后继续。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
+</ul>
+
+### 选修
+
+<ul class="aaz-route-list aaz-catalog" role="list">
 <li><a href="stages/07.5-advanced-agentic-concepts.zh-Hans.md" class="aaz-route-link">
+    <span class="aaz-glyph aaz-glyph--researcher" aria-hidden="true"></span>
     <span class="aaz-route-label">选修</span>
     <span class="aaz-route-title">进阶设计（给 B、C）</span>
     <span class="aaz-route-result">比较改动前后的错误、时间和费用。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/08-agent-interfaces.zh-Hans.md" class="aaz-route-link">
+    <span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span>
     <span class="aaz-route-label">选修</span>
     <span class="aaz-route-title">操作网页与电脑</span>
     <span class="aaz-route-result">限制能操作的页面和按钮，从记录核对结果。</span>
@@ -315,18 +385,18 @@ Stage 0–3 是共用基础。想直接用助手就选 A，想改文件或写程
   </a></li>
 </ul>
 
-## 认识这些 AI 工具与模型
+## <img class="course-symbol" src="resources/ui/course/integrate.webp" width="28" height="28" align="absmiddle" alt=""> 认识这些 AI 工具与模型
+
+看到不认识的名字，可以从这里打开官方网站。
 
 <ul class="aaz-brand-links" role="list">
-<li><a href="https://code.claude.com/docs/en/overview"><img class="aaz-brand-icon" src="resources/ui/brands/claude.svg" alt="" width="24" height="24"> <strong>Anthropic · Claude Code</strong></a> · 终端编程助手。</li>
+<li><a href="https://code.claude.com/docs/en/overview"><img class="aaz-brand-icon" src="resources/ui/brands/claude.svg" alt="" width="24" height="24"> <strong>Anthropic · Claude Code</strong></a> · 在终端用的程序开发助手。</li>
 <li><a href="https://antigravity.google/"><img class="aaz-brand-icon" src="resources/ui/brands/antigravity.svg" alt="" width="24" height="24"> <strong>Google Antigravity</strong></a> · AI 编程工作环境。</li>
 <li><a href="https://openai.com/codex/"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="resources/ui/brands/openai-dark.svg"><img class="aaz-brand-icon" src="resources/ui/brands/openai.svg" alt="" width="24" height="24"></picture> <strong>OpenAI</strong></a> · GPT 模型与 Codex。</li>
-<li><a href="https://www.deepseek.com/"><img class="aaz-brand-icon" src="resources/ui/brands/deepseek.svg" alt="" width="24" height="24"> <strong>DeepSeek</strong></a> · 可用 API 调用的语言模型。</li>
+<li><a href="https://www.deepseek.com/"><img class="aaz-brand-icon" src="resources/ui/brands/deepseek.svg" alt="" width="24" height="24"> <strong>DeepSeek</strong></a> · 可以写程序调用的语言模型。</li>
 <li><a href="https://hermes-agent.nousresearch.com/docs/"><img class="aaz-brand-icon" src="resources/ui/brands/hermes-agent.svg" alt="" width="24" height="24"> <strong>Hermes Agent</strong></a> · 可在本地运行的 AI 助手。</li>
 <li><a href="https://muse.ai/"><img class="aaz-brand-icon" src="resources/ui/brands/muse.webp" alt="" width="24" height="24" /> <strong>Meta Muse</strong></a> · 能连接不同 App 的个人助手。</li>
 <li><a href="https://grok.com/product/bot"><img class="aaz-brand-icon" src="resources/ui/brands/grok-bot.png" alt="" width="24" height="24" /> <strong>Grok Bot</strong></a> · 可接手多步工作的 Agent。</li>
 </ul>
-
-[项目说明](README.zh-Hans.md)
 
 </div>

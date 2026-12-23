@@ -187,6 +187,26 @@ def test_unparsed_markdown_inside_details_fails(
     assert any("unparsed Markdown inside <details>" in item for item in problems)
 
 
+def test_only_an_author_block_is_searched_for_unparsed_markdown(tmp_path: Path) -> None:
+    site = _good_site(tmp_path)
+    section = (
+        '<details class="aaz-fold aaz-fold--2"><summary><h2>3. 比較報價</h2></summary>'
+        "<p>1. 先看單價</p>{}</details>"
+    )
+    page = _page("zh-TW")
+
+    # The build folded this section after Markdown was rendered. Its numbers are plain text.
+    (site / "index.html").write_text(page.replace("</body>", section.format("") + "</body>"), encoding="utf-8")
+    assert audit.audit_site(site, base_path="/docs/", site_url=SITE_URL) == []
+
+    author_block = "<details><summary>More</summary>\n- dash item\n</details>"
+    (site / "index.html").write_text(
+        page.replace("</body>", section.format(author_block) + "</body>"), encoding="utf-8"
+    )
+    problems = audit.audit_site(site, base_path="/docs/", site_url=SITE_URL)
+    assert len(problems) == 1 and "unparsed Markdown inside <details>: '- dash item'" in problems[0]
+
+
 def test_rendered_markdown_inside_details_passes(tmp_path: Path) -> None:
     site = _good_site(tmp_path)
     rendered = _page("zh-TW").replace(
@@ -363,6 +383,23 @@ def test_hooks_keep_individual_language_badges() -> None:
         "[![English](badge.svg)](README.en.md)\n"
     )
     assert hooks.strip_github_language_switcher(badges) == badges
+
+
+@pytest.mark.parametrize("suffix", ["", ".en", ".zh-Hans"])
+def test_site_copy_of_the_readme_does_not_send_readers_to_the_site(suffix: str) -> None:
+    from types import SimpleNamespace
+
+    root = Path(__file__).resolve().parents[1]
+    source = (root / f"README{suffix}.md").read_text(encoding="utf-8")
+    page = SimpleNamespace(file=SimpleNamespace(src_path=f"about{suffix}.md"))
+    copy = hooks.on_page_markdown(source, page=page, config=None, files=None)
+    pointers = [line for line in source.splitlines() if line.startswith("> ")]
+    assert len(pointers) == 2
+    assert pointers[0] not in copy, "this line only helps GitHub visitors"
+    assert pointers[1] in copy, "the runnable examples help readers of both"
+    # Every other page keeps its links to the site.
+    other = SimpleNamespace(file=SimpleNamespace(src_path=f"stages/page{suffix}.md"))
+    assert pointers[0] in hooks.on_page_markdown(source, page=other, config=None, files=None)
 
 
 def test_only_theme_search_share_placeholder_is_sanitized() -> None:
@@ -562,6 +599,7 @@ def test_brand_assets_in_body_follow_nested_site_urls(path, url, asset, relative
     ("&#39;--&#39;", '<span class="aaz-code-word">&#39;--&#39;</span>'),
     # Plain words have nowhere to break. Long paths must still fit on a phone.
     ("recipes", "recipes"),
+    ("NOASSERTION（上游未提供", "NOASSERTION（上游未提供"),
     ("@modelcontextprotocol/server-filesystem@2.5.0", "@modelcontextprotocol/server-filesystem@2.5.0"),
 ])
 def test_short_inline_code_never_breaks_inside_a_word(code, expected):
@@ -576,6 +614,10 @@ def test_short_inline_code_never_breaks_inside_a_word(code, expected):
     ("約 1,000 行", "約 1,000\u00a0行"),
     ("查核日 2026-12-22 UTC。", '查核日 <span class="aaz-date">2026-12-22 UTC</span>。'),
     ("先看 ⭐⭐⭐⭐ 的", '先看 <span class="aaz-whole">⭐⭐⭐⭐</span> 的'),
+    # Prices wrap after a slash, and a separator dot stays with the words before it.
+    ("US$0.105/$0.0125/$0.30", "US$0.105/<wbr>$0.0125/<wbr>$0.30"),
+    ("上一站 · 路線 B", "上一站\u00a0· 路線 B"),
+    ("Planner/Generator and CI/CD", "Planner/<wbr>Generator and CI/CD"),
     # A station code, a version and an English unit keep their ordinary space.
     ("A1 交代事情", "A1 交代事情"),
     ("v2.5 版", "v2.5 版"),
@@ -600,6 +642,7 @@ def test_a_number_stays_on_the_line_of_its_unit(text, expected):
     ('<th scope="col">什麼時候再用</th>', True),
     ('<th scope="row">本機模型</th>', True),
     ("<tr><td>研究人員</td>", True),
+    ("<tr><td>Environment</td>", True),
     # Later cells, cells with markup and longer labels without a listed word wrap as usual.
     ('<th scope="col">在這一頁會怎麼用</th>', False),
     ('<th scope="row">查資料和記偏好</th>', False),
@@ -617,13 +660,33 @@ def test_no_heading_line_starts_with_a_dash_or_a_slash():
     assert tidy('<h1 id="a — b">Cookbook — 15 個範例</h1>') == '<h1 id="a — b">Cookbook\u00a0— 15 個範例</h1>'
     assert '<span class="aaz-whole">Approval／</span>Recovery' in tidy("<h3>Eval → Approval／Recovery</h3>")
     assert tidy("<p>先看 — 再做</p>") == "<p>先看 — 再做</p>"
-    # A product name stays whole too.
-    assert tidy("<h3>問 Claude Code 的功能</h3>") == "<h3>問 Claude\u00a0Code 的功能</h3>"
+    # A product name stays whole too, until the screen is too small for it.
+    assert tidy("<h3>問 Claude Code 的功能</h3>") == '<h3>問 <span class="aaz-name">Claude Code</span> 的功能</h3>'
     # An icon or a command in front does not switch this off. Code stays as written.
     assert tidy("<h1><span></span>直接用 AI Agent，把小事交給它</h1>") == (
-        "<h1><span></span>直接用 AI\u00a0Agent，把小事交給它</h1>"
+        '<h1><span></span>直接用 <span class="aaz-name">AI Agent</span>，把小事交給它</h1>'
     )
     assert tidy("<h3><code>a — b</code> — 說明</h3>") == "<h3><code>a — b</code>\u00a0— 說明</h3>"
+
+
+def test_a_long_chinese_title_breaks_between_phrases():
+    def phrases(title, tag="h2"):
+        html = hooks.break_titles_between_phrases(f"<{tag}>{title}</{tag}>")
+        assert html.replace("<wbr>", "") == f"<{tag}>{title}</{tag}>"
+        return re.sub(r"</?(?:h2|summary|p)>", "", html).split("<wbr>")
+
+    assert phrases("深讀時才需要的證據與失敗案例") == ["深讀時才需要的", "證據", "與失敗案例"]
+    assert phrases("模型训练与调整选修指南") == ["模型训练", "与调整选修指南"]
+    assert phrases("怎麼放心讓助手自己做？") == ["怎麼放心", "讓助手自己做？"]
+    assert phrases("哪些步驟能交給助手幫忙？", "summary") == ["哪些步驟能交給", "助手幫忙？"]
+    # Short titles, 目的, code and running text stay as they are.
+    for title, tag in (
+        ("你的助手", "h2"),
+        ("先說清楚目的是什麼", "h2"),
+        ("<code>深讀時才需要的證據</code>", "h2"),
+        ("深讀時才需要的證據與失敗案例", "p"),
+    ):
+        assert phrases(title, tag) == [title]
 
 
 def test_a_longer_table_label_only_breaks_between_words():
@@ -637,6 +700,129 @@ def test_a_longer_table_label_only_breaks_between_words():
     assert words("為什麼推薦／備註") == "為什麼[推薦／]備註"
     # A long English pair must not push the last column off the page.
     assert "Framework/<wbr>Workflow" in hooks.keep_short_labels_whole("<th>Framework/Workflow</th>")
+
+
+@pytest.mark.parametrize("text,kept", [
+    ("先讀 Stage 0–3 再選", "Stage 0–3"),
+    ("Finish Stages 0–3 first", "Stages 0–3"),
+    ("看 B1–B5 各章", "B1–B5"),
+    ("打開 5.1–5.8 的入口", "5.1–5.8"),
+    ("約 19:00–20:00 吃飯", "19:00–20:00"),
+    ("回到 Stage 3，再做一次", "Stage 3"),
+    # A version, a longer number and the big chapter number above a title are left alone.
+    ("v1.2–3 的說明", None),
+    ("Stage 30", None),
+    ('<span class="aaz-chapter-number">Stage 2</span>', None),
+])
+def test_a_range_of_chapters_or_hours_stays_on_one_line(text, kept):
+    html = hooks.keep_numbers_with_units(f"<p>{text}</p>").replace("\u00a0", " ")
+    assert re.findall(r'<span class="aaz-name">(.*?)</span>', html) == ([kept] if kept else [])
+    assert re.sub("<[^>]+>", "", html) == re.sub("<[^>]+>", "", text)
+
+
+def _lesson(*titles, step="", paragraphs=12):
+    """A page long enough to fold: an opening, then sections of plain paragraphs."""
+    sections = [f'<h2 id="s{n}">{title}</h2>\n' + step + "<p>內容</p>\n" * paragraphs
+                for n, title in enumerate(titles)]
+    return "<h1>課名</h1>\n<p>一句開場。</p>\n" + "".join(sections)
+
+
+def _titles(html):
+    """Each foldable title, and whether the page shows its section at first."""
+    rows = re.findall(r'<details class="aaz-fold aaz-fold--(\d)"( open)?>\n<summary>(.*?)</summary>', html, re.S)
+    titles = [(level, state, title.partition('<span class="aaz-fold__hint')[0]) for level, state, title in rows]
+    return [(int(level), re.sub("<[^>]+>", "", title), bool(state)) for level, state, title in titles]
+
+
+def test_a_long_lesson_opens_with_its_first_section_and_one_line_for_the_others():
+    page = _lesson("📌 目標", "🧪 練習", "🛡 安全提醒", "✅ 檢查")
+    html = hooks.fold_sections(page, locale="zh-TW")
+    # A safety section never hides behind its title.
+    assert _titles(html) == [
+        (2, "📌 目標", True), (2, "🧪 練習", False), (2, "🛡 安全提醒", True), (2, "✅ 檢查", False),
+    ]
+    assert html.index("一句開場") < html.index("展開全部段落") < html.index("<details")
+    assert html.count("<p>內容</p>") == page.count("<p>內容</p>")
+    assert "Open every section" in hooks.fold_sections(page, locale="en")
+    # Two sections or a page that takes a minute stay whole.
+    for short in (_lesson("一", "二", paragraphs=30), _lesson("一", "二", "三", paragraphs=3)):
+        assert hooks.fold_sections(short, locale="zh-TW") == short
+
+
+@pytest.mark.parametrize("body,opened", [
+    ("<p>到 Stage 1 看模型怎麼回答。</p>", True),
+    ('<p><a id="old"></a></p>\n<details><summary>怎麼進去，怎麼出來？</summary>\n' + "<p>內容</p>\n" * 9 + "</details>", True),
+    ("<p>" + "這一段比較長。" * 20 + "</p>", False),
+    ("<p>先看圖。</p><p><img src='map.png' alt='地圖'></p>", False),
+    ("<p><img src='map.png' alt='地圖'></p>", False),
+    ("<p>先選一個。</p>" + "<details><summary>說明</summary><p>內容</p></details>" * 2, False),
+])
+def test_a_section_with_one_sentence_or_one_box_needs_no_extra_tap(body, opened):
+    page = _lesson("目標", "這一段", "檢查", paragraphs=20).replace(
+        '<h2 id="s1">這一段</h2>\n' + "<p>內容</p>\n" * 20, f'<h2 id="s1">這一段</h2>\n{body}\n')
+    assert _titles(hooks.fold_sections(page, locale="zh-TW"))[1] == (2, "這一段", opened)
+
+
+def test_an_old_link_opens_the_section_it_names():
+    page = _lesson("一", "二", "三").replace('<h2 id="s1">', '<p><a id="old-name"></a></p>\n<h2 id="s1">')
+    html = hooks.fold_sections(page, locale="zh-TW")
+    assert '<summary><a id="old-name"></a><h2 id="s1">二</h2></summary>' in html
+    assert html.count("old-name") == 1
+
+
+def test_a_long_exercise_section_shows_its_first_step_and_the_other_titles():
+    steps = "".join(f"<h3>第 {n} 題</h3>\n" + "<p>步驟</p>\n" * 5 for n in (1, 2, 3))
+    html = hooks.fold_sections(_lesson("目標", "練習").replace(
+        '<h2 id="s1">練習</h2>\n', '<h2 id="s1">練習</h2>\n<p>先選一題。</p>\n' + steps
+    ) + "<h2>檢查</h2>\n<p>好了</p>\n", locale="zh-TW")
+    assert _titles(html) == [
+        (2, "目標", True), (2, "練習", False),
+        (3, "第 1 題", True), (3, "第 2 題", False), (3, "第 3 題", False), (2, "檢查", True),
+    ]
+    assert html.index("先選一題") < html.index("<h3>第 1 題")
+    # Reference pages with many short entries keep them in view.
+    entries = "".join(f"<h3>詞 {n}</h3>\n<p>說明</p>\n" for n in range(12))
+    assert "aaz-fold--3" not in hooks.fold_sections(_lesson("甲", "乙", "丙", step=entries), locale="zh-TW")
+    # The README brings its own rows, so nothing is folded twice.
+    rows = '<details class="readme-fold"><summary>看各章</summary></details>\n'
+    assert "aaz-fold--3" not in hooks.fold_sections(_lesson("甲", "乙", "丙", step=rows + steps), locale="zh-TW")
+
+
+def test_the_home_page_says_what_a_section_is_for_before_it_opens():
+    lesson = _lesson("一", "二", "三").replace("<p>內容</p>", '<p>這裡有 <span class="aaz-name">Stage 3</span>。</p>')
+    page = '<div class="aaz-landing">\n' + lesson + "</div>"
+    html = hooks.fold_sections(page, locale="zh-TW")
+    hint = '<span class="aaz-fold__hint">這裡有 <span class="aaz-name">Stage 3</span>。</span></summary>'
+    assert html.count(hint) == 3
+    assert html.startswith('<div class="aaz-landing">') and html.endswith("</div>")
+    assert "aaz-fold__hint" not in hooks.fold_sections(lesson, locale="zh-TW")
+
+
+@pytest.mark.parametrize("steps,names", [
+    (["練習 1：先看，不改", "練習 2：改一行，再還原"], ["先看，不改", "改一行，再還原"]),
+    # Three names are enough. The dots say there is more.
+    (["A1 · 交代事情", "A2 · 連接", "A3 · 做成 Skill", "A4 · 串起來"], ["交代事情", "連接", "做成 Skill…"]),
+    (["Core exercise 1: open one page", "Option B: Show &amp; tell"], ["Open one page", "Show &amp; tell"]),
+    (['🪞 反思 ⭐ 選讀<a class="headerlink" href="#x">¶</a>', "<code>pytest</code> 怎麼看"], ["反思", "pytest 怎麼看"]),
+    # A number that belongs to the name stays.
+    (["100 句話找 5 句", "練習 2：3 個人分工"], ["100 句話找 5 句", "3 個人分工"]),
+    (["只有一題"], None),
+])
+def test_a_closed_section_names_its_first_exercises(steps, names):
+    step = "".join(f"<h3>{title}</h3>\n<p>步驟</p>\n" for title in steps)
+    html = hooks.fold_sections(_lesson("目標", "練習", "再練習", step=step), locale="zh-TW")
+    hints = re.findall(r'<span class="aaz-fold__hint aaz-fold__hint--steps">(.*?)</span></summary>', html)
+    # The first section is open already, so it needs no preview.
+    assert hints == (["".join(f"<span>{name}</span>" for name in names)] * 2 if names else [])
+    # The questions inside a list of terms are not exercises.
+    html = hooks.fold_sections(_lesson("目標", "🧩 六個核心詞", "🧩 詞", step=step), locale="zh-TW")
+    assert "aaz-fold__hint--steps" not in html
+
+
+@pytest.mark.parametrize("broken", ("<div><p>內容</p>", "<p>內容</p></div>", "<ul><li>內容</ul>"))
+def test_a_page_with_broken_html_stops_the_build(broken):
+    with pytest.raises(ValueError, match="unclosed|unexpected"):
+        hooks.fold_sections(_lesson("一", "二", "三", step=broken), locale="zh-TW")
 
 
 @pytest.mark.parametrize("locale,suffix,prefix", [

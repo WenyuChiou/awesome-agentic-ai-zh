@@ -1,4 +1,4 @@
-"""練習 5：Tool 錯誤處理 — Path B（Anthropic Claude）。
+"""練習 5：工具逾時了，怎麼辦？ — 雲端版（Anthropic Claude）。
 
 故意讓 fetch_weather 第一次回 error、第二次才成功。觀察 ReAct loop 怎麼把錯誤
 observation 交回 LLM、讓模型決定要 retry / 改 query / 放棄。錯誤回傳是

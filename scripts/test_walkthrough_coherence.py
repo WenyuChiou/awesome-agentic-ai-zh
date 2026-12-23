@@ -35,18 +35,18 @@ REQUIRED_URLS = (
 HEADINGS = {
     "zh-TW": (
         "## 📚 先讀這五份",
-        "## C4 — Eval → Observability → Approval／Recovery → Deploy",
-        "## 選修章 — 選最小介面，先留安全出口",
+        "## 🚀 C4 — 上線：評測 → 看紀錄 → 等核准 → 部署",
+        "## 🖱 選修章 — 選最小介面，先留安全出口",
     ),
     "en": (
         "## 📚 Read these five first",
-        "## C4 — Eval → Observability → Approval/Recovery → Deploy",
-        "## Optional chapter — Choose the Smallest Interface and Keep a Safe Exit",
+        "## 🚀 C4 — Go live: score → read the record → wait for approval → deploy",
+        "## 🖱 Optional chapter — Choose the smallest interface and keep a safe exit",
     ),
     "zh-Hans": (
         "## 📚 先读这五份",
-        "## C4 — Eval → Observability → Approval／Recovery → Deploy",
-        "## 选修章 — 选最小界面，先留安全出口",
+        "## 🚀 C4 — 上线：评测 → 看记录 → 等批准 → 部署",
+        "## 🖱 选修章 — 选最小界面，先留安全出口",
     ),
 }
 SAFE_EXAMPLE_LINKS = {
@@ -201,7 +201,7 @@ def test_required_reading_and_freshness_stay_visible(locale: str, page: Path) ->
     assert FRESHNESS in text
     assert "2026-12-16 UTC" in text
     assert reading_heading in text
-    reading = text[text.index(reading_heading) : text.index("## Stage 0")]
+    reading = text[text.index(reading_heading) : text.index("## 🎒 Stage 0")]
     assert all(url in reading for url in REQUIRED_URLS)
     assert STAGE8_LINKS[locale] in reading
     assert reading.count("⭐⭐⭐⭐⭐") == 5

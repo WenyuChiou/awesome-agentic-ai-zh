@@ -9,18 +9,18 @@
 
 “The tomatoes expire tomorrow. Can the list remind us to use them first?”
 
-Join the earlier steps into one flow.
+This stop joins the earlier steps into one flow.
 
 **Request → plan first → change → test → check before sharing → open a pull request (PR) → GitHub checks again → you decide**
 
-## 📌 Learning Goals
+## 📌 Learning goals
 
 - Turn a one-sentence request into a plan you can read and check.
 - Have GitHub test every change.
 - Read the results, then decide whether to merge.
 - Share the project with the same rules and checks.
 
-## 🚪 Entry Requirements
+## 🚪 Entry requirements
 
 - You’ve finished [Shared by B and C](../../stages/harness-and-loop.en.md), and `shopping-list` has a rules file, a Skill and a check before each save.
 - You have a GitHub account. New to it? Start with the [GitHub guide](../../resources/github-guide.en.md).
@@ -33,19 +33,19 @@ About an hour. The example is small, so each check usually takes less than a min
 </details>
 
 <a id="-three-core-terms-first"></a>
-## 🧩 Four Core Terms First
+## 🧩 Four core terms first
 
 - **Branch** — A separate copy of the project. Changes there don’t touch the main version, `main`.
 - **Pull request (PR)** — Shows a change to people. It joins the main version only after someone agrees.
 - **Continuous integration (CI)** — Checks every submitted change automatically. Here **GitHub Actions** runs the tests.
 - **Review** — Before merging, a person looks at the differences and check results, then decides whether to accept them.
 
-## 📚 Required Reading
+## 📚 Required reading
 
 1. [GitHub: About pull requests](https://docs.github.com/en/pull-requests/get-started/about-pull-requests) — see what each tab on a PR page is for.
 2. [GitHub Actions secure use](https://docs.github.com/en/actions/reference/security/secure-use) — start with granting only the permissions needed.
 
-## 🛠 Hands-on Exercises
+## 🛠 Hands-on exercises
 
 <a id="put-online"></a>
 ### Exercise 1: Put the project on GitHub
@@ -62,7 +62,17 @@ git remote add origin YOUR_URL
 git push -u origin main
 ```
 
-Refresh the page. If you see `shopping.py`, it worked. Asked to sign in? See “Stuck?” at the end of this page.
+Refresh the page. If you see `shopping.py`, it worked.
+
+<details markdown="1">
+<summary>Asked to sign in? Do this</summary>
+
+- **A browser opens.** Sign in there.
+- **The terminal asks for Username and Password.** GitHub won’t accept your account password. Install [GitHub CLI](https://cli.github.com/), run `gh auth login`, follow the steps and push again.
+
+Don’t paste passwords or keys to your assistant.
+
+</details>
 
 <a id="cli-10"></a>
 <a id="hands-on-exercise-cli-10-give-a-pr-one-more-read-only-checker"></a>
@@ -177,6 +187,13 @@ git commit -m "Remind me to use food soon"
 git push -u origin use-soon
 ```
 
+<details markdown="1">
+<summary>Did the assistant already commit?</summary>
+
+Then `git diff` is empty. Use `git diff origin/main` to see what it changed. If it’s all correct, run only the last line. Afterwards, go back to the rules in [B3](A2-cli-workflow.en.md#cli-5) and make it ask you before it commits.
+
+</details>
+
 <a id="open-pr"></a>
 ### Exercise 5: Open a PR and confirm the check really works
 
@@ -196,7 +213,15 @@ Is the reminder clear?
 
 Scroll down until **Tests** shows a green check mark.
 
-**② Break it once on purpose.** On the PR page, switch to the `use-soon` branch and edit `shopping.py` right there. Add `oops` as the last line, with no spaces before it. Save to the same branch.
+<details markdown="1">
+<summary>No Tests, or is it red?</summary>
+
+- **You can’t see Tests.** The check file must be in `main`, at `.github/workflows/tests.yml`. Save the check file first, then open the PR.
+- **Green on your computer, red on GitHub.** Click in and see which test failed. A common cause is a file you forgot to save to Git.
+
+</details>
+
+**② Break it once on purpose.** On the PR page, click `use-soon` under the title and edit `shopping.py` right there. Add `oops` as the last line, with no spaces before it. Save to the same branch.
 
 The check on your computer doesn’t cover the web page, so it saves. Soon the PR gets a **red cross**. Click it to find `NameError`.
 
@@ -278,7 +303,7 @@ If it answers all three, the handoff is done. If not, add what’s missing to th
 <a id="remember-only-this-production-safety-loop"></a>
 <a id="which-files-can-the-assistant-read"></a>
 <a id="follow-the-safety-ladder-first"></a>
-## Want it to do more? Ask three questions first
+## 🔑 Want it to do more? Ask three questions first
 
 - **What can it reach?** One more folder or one more account counts.
 - **Where can I look up what it did?** Differences, test results and PRs are all records.
@@ -326,7 +351,7 @@ Claude Code and Codex both have official GitHub Actions that can comment on a PR
 - **Split work between two assistants** — One looks things up while the other edits files. See [5.5 in B4](../../stages/05-claude-code-ecosystem.en.md#track-b-start) and the [Subagent cookbook](../../resources/subagent-cookbook.en.md).
 - **Compare results from many runs** — Start with [evaluation and records in C4](../../stages/07-multi-agent-production.en.md), then pick a tool from the list below.
 
-## 🎯 Curated Projects
+## 🎯 Curated projects
 
 Stars show this course’s recommendations. Start with five-star entries.
 
@@ -370,7 +395,7 @@ Before you install a tool, check its source, permissions, recent updates and how
 <a id="a3-check"></a>
 
 <a id="-track-a-completion-check"></a>
-## ✅ Track B Completion Check
+## ✅ Track B completion check
 
 - [ ] I read the plan before I agreed to changes, and the final differences match it.
 - [ ] I saw the PR turn red, and I saw it turn green again.
@@ -382,13 +407,3 @@ If you did all four, you’ve finished Track B.
 - To use the whole flow at work, do the [Capstone](../../CAPSTONE.en.md#track-a-project), with quotes and a weekly report.
 - To have an assistant operate web pages, see [Operate web pages (optional)](../../stages/08-agent-interfaces.en.md).
 - To write an assistant of your own, start with [C1](../../stages/03-tool-use-and-hello-agent.en.md).
-
-<details markdown="1">
-<summary>Stuck? See which one matches</summary>
-
-- **`git push` asks you to sign in** — If a browser opens, sign in there. If the terminal only asks for Username and Password, GitHub won’t accept your account password. Install [GitHub CLI](https://cli.github.com/), run `gh auth login`, follow the steps and push again. Don’t paste passwords or keys to your assistant.
-- **No Tests on the PR** — The check file must be in `main`, at `.github/workflows/tests.yml`. Save the check file first, then open the PR.
-- **Green on your computer, red on GitHub** — Click in and see which test failed. A common cause is a file you forgot to save to Git.
-- **The assistant committed on its own** — Go back to the rules in [B3](A2-cli-workflow.en.md#cli-5), then change commits to ask you first.
-
-</details>

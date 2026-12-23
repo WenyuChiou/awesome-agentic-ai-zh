@@ -73,7 +73,9 @@ git add .
 git commit -m "Start"
 ```
 
-打開 `shopping.py`，把 `def to_buy` 到 `return result` 整段換成下面這段，存檔。假裝這是助手交回來的。
+又出現 `Author identity unknown`？這是新資料夾，照<a href="../resources/first-python.md#first-commit-author">這裡</a>再填一次名字。
+
+打開 `shopping.py`，把 `def to_buy` 到 `return result` 整段換成下面這段，按儲存。假裝這是助手交回來的。
 
 ```python
 def to_buy(recipe, fridge, today):
@@ -119,7 +121,7 @@ python shopping.py
 
 為什麼要開新對話？原本的助手剛說服過自己「這樣寫沒問題」。新對話只看到修改，比較容易發現漏洞。
 
-**④ 自己試一次，再決定信不信。** 它可能會說「冰箱裡沒有的食材會被跳過」。把 `RECIPE` 那一行換成下面這行，加上一顆洋蔥，存檔後執行 `python shopping.py`。
+**④ 自己試一次，再決定信不信。** 它可能會說「冰箱裡沒有的食材會被跳過」。把 `RECIPE` 那一行換成下面這行，加上一顆洋蔥，按儲存後執行 `python shopping.py`。
 
 ```python
 RECIPE = {"番茄": 2, "蛋": 3, "洋蔥": 1}
@@ -127,7 +129,7 @@ RECIPE = {"番茄": 2, "蛋": 3, "洋蔥": 1}
 
 家裡沒有洋蔥，清單卻沒叫你買。**這次它說對了。** 如果照它的例子試，結果是對的，就是誤報，不用改。
 
-**⑤ 把這個錯變成考題。** 下次再犯，測試會先擋下來。回到可以改檔的對話，貼上這段。
+**⑤ 把這個錯變成考題。** 下次再犯，測試會先擋下來。另開一個<a href="../tracks/cli/A1-cli-intro.md#switch-mode">可以改檔</a>的對話，貼上這段。
 
 ```text
 冰箱沒有的食材會被
@@ -249,6 +251,8 @@ git commit -m "Buy food that is not at home"
 
 **留下來的規則，加一句原因。** 例如「日期要補零，不然會比錯」。遇到沒寫到的情況，助手[比較知道怎麼判斷](https://claude.dev/blog/rethinking-claude-code-best-practices/#remove-unnecessary-instructions)。
 
+**路線 C** 第 ②、③ 步改用你程式裡的提示，例如 [C2 星光館小專案](06-memory-rag.md#stage6-museum)的 `generate()`。一次拿掉一句，重問開館時間和票價，看答案有沒有變差。到了 [C4](07-multi-agent-production.md) 會做一份考卷，那時比得更準。
+
 **② 換你自己的規則檔。** 先回到 `shopping-list`，再請助手列清單，先別讓它改。
 
 ```text
@@ -271,13 +275,13 @@ git commit -m "Buy food that is not at home"
 - 有沒有改到不該改的檔案？
 - 你糾正了幾次？
 
+**一條都沒標「刪」？** B3 那五條本來就精簡。就拿第 1 條試：刪掉它，看助手會不會多改別的檔案。
+
 每試完一次，先執行 `git restore shopping.py`，把食譜還原，再試下一次。
 
 一樣好，就把短的存起來。變差了，就用 `git restore 規則檔` 還原。`規則檔` 換成你的檔名。
 
-**路線 C** 把規則檔換成你程式裡的提示，例如 [C2 星光館小專案](06-memory-rag.md#stage6-museum)的 `generate()`。一次拿掉一句，重問開館時間和票價，看答案有沒有變差。到了 [C4](07-multi-agent-production.md) 會做一份考卷，那時比得更準。
-
-Anthropic 的工程師發現，每多加一道步驟，都是在[補模型當時做不到的事](https://www.anthropic.com/research/harness-design-long-running-apps)。模型變強了，就一次拿掉一道，再比比看。
+Anthropic 的工程師發現，每多加一道步驟，都是在<a href="https://www.anthropic.com/research/harness-design-long-running-apps">補模型當時做不到的事</a>。模型變強了，就一次拿掉一道，再比比看。
 
 ![換了模型，這一步還需要嗎？挑一個步驟，拿掉或改簡單，再重考同一組題目。錯又回來就保留，少幾步也過關就簡化，沒變差就移除。權限、沙箱、操作紀錄、人工核准和還原方法一直留著。](../resources/diagrams/model-harness-fit.png)
 
@@ -332,7 +336,7 @@ Anthropic 的工程師發現，每多加一道步驟，都是在[補模型當時
 </table>
 </div>
 
-想先讀懂再動手？看[官方教學](https://platform.claude.com/cookbook/claude-agent-sdk-pr-review-crew-pr-review-crew)，照著跑一次約 US$0.25。
+想寫審查 Agent？先讀<a href="https://platform.claude.com/cookbook/claude-agent-sdk-pr-review-crew-pr-review-crew">官方教學</a>，跑一次約 US$0.25。
 
 <small>資料查核：2026-12-22 UTC</small>
 

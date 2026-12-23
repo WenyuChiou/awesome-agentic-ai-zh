@@ -1272,7 +1272,7 @@ stale_patterns:
     qualifier_terms: ['not', 'no longer', '不再', '停止']
     note: 'The Continue repository declares itself read-only and no longer actively maintained; 2.0.0 is its final release'
 
-  - pattern: 'OpenRouter.{0,100}(?:model|coding agent|模型|程式代理|程序代理)|Ollama.{0,100}(?:coding agent|程式代理|程序代理)'
+  - pattern: 'OpenRouter.{0,100}(?:model|coding agent|模型|程式代理|程序代理|程式開發助手|程序开发助手)|Ollama.{0,100}(?:coding agent|程式代理|程序代理|程式開發助手|程序开发助手)'
     include_files: ['branches/for-developer.md']
     qualifier_terms: ['not', '不是', '不等於', '不等于']
     note: 'OpenRouter is an API router and Ollama is a local model runtime; neither is a coding agent'

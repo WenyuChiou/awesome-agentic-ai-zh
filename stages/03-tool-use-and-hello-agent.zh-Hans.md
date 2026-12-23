@@ -27,91 +27,14 @@
 做完[共用基础 Stage 0–3](../README.zh-Hans.md#共用基础stage-03)，再做这两件事。
 
 1. 跑过 [Python 入门](../resources/first-python.zh-Hans.md)的范例，看得懂函数和字典（`dict`）。
-2. 做完 [Stage 1 的程序练习 1](01-llm-basics.zh-Hans.md#练习-1llm-apihello-world)，自己调用过一次模型。
+2. 做完 [Stage 1 的程序练习 1](01-llm-basics.zh-Hans.md#练习-1用程序问模型一句话)，自己调用过一次模型。
 
 在 Stage 3，你看过别人做好的工具怎么帮助手查资料。这一站换你写那个工具。
 
 还没有项目文件？到 [GitHub](https://github.com/WenyuChiou/awesome-agentic-ai-zh) 选择 **Code → Download ZIP** 并解压。先[安装 uv 和 Python 3.12](../resources/setup-guide.zh-Hans.md#install-python)，再[激活项目的虚拟环境](../resources/setup-guide.zh-Hans.md#stage-3)。本章的 `python` 和 `python -m pip` 都在同一个终端运行。
 
-## 🧩 先认识八个核心词
-
-<div class="reader-core-terms">
-<table align="center">
-<thead><tr><th scope="col" width="128" align="center" nowrap="nowrap">先处理什么</th><th scope="col" width="232" nowrap="nowrap">核心词</th><th scope="col" nowrap="nowrap">用通俗的话说</th><th scope="col" nowrap="nowrap">本章用法与注意事项</th></tr></thead>
-<tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">谁能动手</th><td><a id="tool-use工具使用"></a><strong>Tool Use（工具使用）</strong></td><td>请程序代劳，就像请人查天气。</td><td>程序决定能不能查，模型不能直接操作你的电脑。</td></tr>
-<tr><td><a id="function-calling函数调用"></a><strong>Function Calling（函数调用）</strong></td><td>写一张给程序的请求单。</td><td>列出函数名称和要传入的数据。这些数据叫<strong>参数</strong>。</td></tr>
-</tbody>
-<tbody>
-<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">怎么查</th><td><a id="tool-schema工具纲要"></a><strong>Tool Schema（工具纲要）</strong></td><td>一张空白表单，列出工具名称、用途、必填字段和类型。</td><td>查天气要填城市和单位。程序还要检查内容和权限。</td></tr>
-<tr><td><a id="tool-call工具请求"></a><strong>Tool Call（工具请求）</strong></td><td>模型填好的表单。</td><td>请 <code>get_weather</code> 查台北，单位填 <code>celsius</code>（摄氏）。只运行允许列表（<strong>allowlist</strong>）中的工具。</td></tr>
-<tr><td><a id="tool-result工具结果"></a><strong>Tool Result（工具结果）</strong></td><td>工具查完后发来的结果。</td><td>用请求编号（<strong>call ID</strong>）把 26°C 对应到原来的问题。查不到就报告错误。</td></tr>
-</tbody>
-<tbody>
-<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">怎么回答</th><td><a id="agent-loopagent-执行循环"></a><strong>Agent Loop（Agent 执行循环）</strong></td><td>看完结果，决定要回答还是再查一次。</td><td>程序每次都得检查请求，到了次数上限就停。</td></tr>
-<tr><td><a id="reactreasoning--acting"></a><strong>ReAct（Reasoning + Acting）</strong></td><td>决定下一步，做了再看结果。</td><td>查到摄氏温度后，再决定要不要换算成华氏。只记下做了什么（action）和工具返回了什么（observation）。</td></tr>
-<tr><td><a id="structured-output结构化输出"></a><strong>Structured Output（结构化输出）</strong></td><td>把已有的数据填进固定字段。</td><td>把台北和 26°C 分开填。格式对，数字仍可能错。拒答或回答不完整时要另外处理。</td></tr>
-</tbody>
-</table>
-</div>
-
-程序用 **JSON（JavaScript Object Notation）** 这种文本格式交换数据，用 **JSON Schema** 说明填写规则。程序仍要检查内容和权限。
-
-工具带回的文本只能当数据，不能当成新指令。记录动作和结果就好，不要求模型输出内部思考过程（Chain-of-Thought）。
-
-一次来回是 `model → tool call → execute → tool result → model`。
-
-![查一次天气的六步。模型发现缺数据，填好请求。你的程序检查请求、执行 get_weather，把结果送回去。模型再写成回答。](../resources/diagrams/tool-use-loop.zh-Hans.png)
-
-上排的模型只提出请求，下排的程序才真的动手。程序先检查工具名称和城市（第 3 步），再执行 `get_weather`（第 4 步）。城市空白，第 3 步就会拦下。
-
-## 先选对方法
-
-<div align="center" class="reader-table-picker" markdown="1">
-
-| 你要什么 | 先用什么 | 例子 |
-|:---|:---|:---|
-| 只要文字答案 | 一般模型回答 | 改写一封信 |
-| 要固定形状的数据 | Structured Output | 抽取姓名与日期 |
-| 要查实时数据或采取动作 | Function Calling / Tool Use | 查天气、建立工单 |
-
-</div>
-
-**选读：DeepSeek 托管工具（官方文档，2026-12-01 UTC 核查；未实测）。** DeepSeek 为 `deepseek-flash` 对话提供网页搜索、网址读取和文件输入。这不是新模型，也不是 **MCP**（Model Context Protocol，连接应用程序与工具或数据的标准）。
-
-**隐私提醒：** 练习只用公开网址或合成文件。不要上传私密数据。
-
 <details markdown="1">
-<summary>DeepSeek API 选择、费用和官方来源</summary>
-
-DeepSeek 于 2026-11-13 公布托管工具。让模型决定何时搜索，用网页工具。要由自己的程序决定何时搜索或读取网址，用独立的 Search & Fetch API。
-
-自 2026-11-18 起，模型触发的搜索和读取不另收调用费。这类调用只计模型 token 费用。独立文字搜索与网页读取，各为每 1,000 次成功请求 US$0.75。文件解析与 **OCR**（光学字符识别）每 1,000 页 US$0.225。
-
-[发布公告](https://api-docs.deepseek.com/updates/?release=releasing-the-full-suite-of-application-apis) · [网页工具](https://api-docs.deepseek.com/guides/web_tools/) · [搜索与读取](https://api-docs.deepseek.com/guides/search/) · [计费](https://api-docs.deepseek.com/quick_start/pricing/)
-
-</details>
-
-## ⚠️ 写第一个 Agent 前的五条底线
-
-1. 只运行允许清单（allowlist）上的工具。
-2. 先检查参数的类型、范围和使用权限。
-3. 查天气只需要读取数据，就只给读取权限。
-4. 删除、付款或发邮件前，先停下来让人确认。
-5. 设置最多跑几轮、每次等多久（timeout）、最多花多少钱。
-
-## 📚 必修阅读
-
-建议按顺序阅读：
-
-1. [Ollama Tool Calling](https://docs.ollama.com/capabilities/tool-calling) ⭐⭐⭐⭐⭐ — 先看模型怎么请程序用一次工具，再看它怎么根据结果决定要不要继续查。
-2. [Anthropic — How Tool Use Works](https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works) ⭐⭐⭐⭐⭐ — 找出模型在哪一步提出请求、程序在哪一步运行工具，以及工具结果（tool result）怎么返回给模型。
-3. [ReAct paper](https://arxiv.org/abs/2210.03629) ⭐⭐⭐⭐ — 先读摘要，了解 ReAct 怎么把推理（Reasoning）和行动（Acting）结合起来。公式可以留到以后再看。
-
-<details markdown="1">
-<summary>展开前置知识、环境、时间与预算</summary>
-
-**前置知识**：能运行 Python、看懂 list／dict／function，并完成 [Stage 02](02-prompt-engineering.zh-Hans.md)。
+<summary>展开环境设置、时间与费用</summary>
 
 **本地练习**用 Ollama 和 `qwen2.5:3b`。这次模型需要能提出工具请求。
 
@@ -140,11 +63,106 @@ macOS／Linux 的设置方式是 `export ANTHROPIC_API_KEY="粘贴你的密钥"`
      + 输出 tokens ÷ 1,000,000 × output price
 ```
 
-按 2026-12-16 的[标准费率](https://platform.claude.com/docs/en/about-claude/pricing)，Claude Haiku 4.5 每百万 tokens 的输入和输出费用分别是 `$1 / $5`。一次请求用 2,000 个输入和 1,000 个输出 tokens，约花 `$0.007`。一次工具循环可能发送多次请求。建议每题先预留 `$0.05`，全章五轮实验以 `$1` 为预算，按实际用量调整。
+按 2026-12-16 的[标准费率](https://platform.claude.com/docs/en/about-claude/pricing)，Claude Haiku 4.5 每百万 tokens 的输入和输出费用分别是 `$1 / $5`。一次请求用 2,000 个输入和 1,000 个输出 tokens，约花 `$0.007`。一次工具循环可能发送多次请求。建议每题先预留 `$0.05` 到 `$0.25`（各题有写），全章以 `$1` 为预算，按实际用量调整。
 
-本地 Ollama（Path A）的 **API 费用是 `$0`**，仍会用到你的硬件、内存和电力。
+本地版（Ollama）的 **API 费用是 `$0`**，仍会用到你的硬件、内存和电力。
 
 </details>
+
+## 🧩 先认识八个核心词
+
+<div class="reader-core-terms">
+<table align="center">
+<thead><tr><th scope="col" width="128" align="center" nowrap="nowrap">先处理什么</th><th scope="col" width="232" nowrap="nowrap">核心词</th><th scope="col" nowrap="nowrap">用通俗的话说</th><th scope="col" nowrap="nowrap">本章用法与注意事项</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">谁能动手</th><td><a id="tool-use工具使用"></a><strong>Tool Use（工具使用）</strong></td><td>请程序代劳，就像请人查天气。</td><td>程序决定能不能查，模型不能直接操作你的电脑。</td></tr>
+<tr><td><a id="function-calling函数调用"></a><strong>Function Calling（函数调用）</strong></td><td>写一张给程序的请求单。</td><td>列出函数名称和要传入的数据。这些数据叫<strong>参数</strong>。</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">怎么查</th><td><a id="tool-schema工具纲要"></a><strong>Tool Schema（工具纲要）</strong></td><td>一张空白表单，列出工具名称、用途、必填字段和类型。</td><td>查天气要填城市和单位。程序还要检查内容和权限。</td></tr>
+<tr><td><a id="tool-call工具请求"></a><strong>Tool Call（工具请求）</strong></td><td>模型填好的表单。</td><td>请 <code>get_weather</code> 查台北，单位填 <code>celsius</code>（摄氏）。只运行允许清单（<strong>allowlist</strong>）中的工具。</td></tr>
+<tr><td><a id="tool-result工具结果"></a><strong>Tool Result（工具结果）</strong></td><td>工具查完后发来的结果。</td><td>用请求编号（<strong>call ID</strong>）把 26°C 对应到原来的问题。查不到就报告错误。</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">怎么回答</th><td><a id="agent-loopagent-执行循环"></a><strong>Agent Loop（智能体循环）</strong></td><td>看完结果，决定要回答还是再查一次。</td><td>程序每次都得检查请求，到了次数上限就停。</td></tr>
+<tr><td><a id="reactreasoning--acting"></a><strong>ReAct（Reasoning + Acting）</strong></td><td>决定下一步，做了再看结果。</td><td>查到摄氏温度后，再决定要不要换算成华氏。只记下做了什么（action）和工具返回了什么（observation）。</td></tr>
+<tr><td><a id="structured-output结构化输出"></a><strong>Structured Output（结构化输出）</strong></td><td>把已有的数据填进固定字段。</td><td>把台北和 26°C 分开填。格式对，数字仍可能错。拒答或回答不完整时要另外处理。</td></tr>
+</tbody>
+</table>
+</div>
+
+程序用 **JSON（JavaScript Object Notation）** 这种文本格式交换数据，用 **JSON Schema** 说明填写规则。程序仍要检查内容和权限。
+
+工具带回的文本只能当数据，不能当成新指令。记录动作和结果就好，不要求模型输出内部思考过程（Chain-of-Thought）。
+
+一次来回是 `model → tool call → execute → tool result → model`。
+
+![查一次天气的六步。模型发现缺数据，填好请求。你的程序检查请求、执行 get_weather，把结果送回去。模型再写成回答。](../resources/diagrams/tool-use-loop.zh-Hans.png)
+
+上排的模型只提出请求，下排的程序才真的动手。程序先检查工具名称和城市（第 3 步），再执行 `get_weather`（第 4 步）。城市空白，第 3 步就会拦下。
+
+<a id="先选对方法"></a>
+<a id="-先选对方法"></a>
+## 🧭 要答案、固定格式，还是用工具？
+
+<div align="center" class="reader-table-picker" markdown="1">
+
+| 你要什么 | 先用什么 | 例子 |
+|:---|:---|:---|
+| 只要文字答案 | 一般模型回答 | 改写一封信 |
+| 要固定形状的数据 | Structured Output | 抽取姓名与日期 |
+| 要查实时数据或采取动作 | Function Calling / Tool Use | 查天气、建立工单 |
+
+</div>
+
+**选读：DeepSeek 托管工具（官方文档，2026-12-01 UTC 核查；未实测）。** DeepSeek 为 `deepseek-flash` 对话提供网页搜索、网址读取和文件输入。这不是新模型，也不是 **MCP**（Model Context Protocol，连接应用程序与工具或数据的标准）。
+
+**隐私提醒：** 练习只用公开网址或合成文件。不要上传私密数据。
+
+<details markdown="1">
+<summary>DeepSeek API 选择、费用和官方来源</summary>
+
+DeepSeek 于 2026-11-13 公布托管工具。让模型决定何时搜索，用网页工具。要由自己的程序决定何时搜索或读取网址，用独立的 Search & Fetch API。
+
+自 2026-11-18 起，模型触发的搜索和读取不另收调用费。这类调用只计模型 token 费用。独立文字搜索与网页读取，各为每 1,000 次成功请求 US$0.75。文件解析与 **OCR**（光学字符识别）每 1,000 页 US$0.225。
+
+[发布公告](https://api-docs.deepseek.com/updates/?release=releasing-the-full-suite-of-application-apis) · [网页工具](https://api-docs.deepseek.com/guides/web_tools/) · [搜索与读取](https://api-docs.deepseek.com/guides/search/) · [计费](https://api-docs.deepseek.com/quick_start/pricing/)
+
+</details>
+
+<a id="结构化输出structured-outputs--json-mode-function-calling-的孪生兄弟"></a>
+### 结构化输出：把答案填进固定字段
+
+想查台北的气温，模型可以用 Function Calling 请程序运行天气工具。已经拿到 26°C，想把城市、温度和单位分列列出，就用 Structured Output。两者都用 schema，前者规定调用工具时要填什么，后者规定回答要有哪些字段。
+
+<details markdown="1">
+<summary>展开 strict mode、JSON mode 与常见限制</summary>
+
+- **JSON mode** 通常只保证可以解析成 JSON，不一定符合你的字段规则。
+- **Structured Output** 会在供应商支持的限制内约束 schema 外形；仍可能遇到 refusal、截断或语义错误。
+- **OpenAI strict mode** 要求每个 object 设置 `additionalProperties: false`，并把 properties 全部列为 required；Chat Completions 默认仍不是 strict。
+- **Anthropic strict tool use** 也用 `strict: true`。在 Anthropic 工具定义中，参数格式写在 `input_schema`。运行前仍要检查权限。
+- **Ollama／其他 compatible endpoint** 的支持范围取决于模型与版本。用固定的 **eval**（同一组题目反复测）验证，不要从“compatible”推断完全相同。
+
+想用 Python model 管理 schema，可以看 [567-labs/instructor](https://github.com/567-labs/instructor)；想研究 constrained decoding，可以看 [dottxt-ai/outlines](https://github.com/dottxt-ai/outlines)。无论使用哪一个，程序都要处理解析和语义错误。
+
+</details>
+
+## ⚠️ 写第一个 Agent 前的五条底线
+
+1. 只运行允许清单（allowlist）上的工具。
+2. 先检查参数的类型、范围和使用权限。
+3. 查天气只需要读取数据，就只给读取权限。
+4. 删除、付款或发邮件前，先停下来让人确认。
+5. 设置最多跑几轮、每次等多久（timeout）、最多花多少钱。
+
+## 📚 必修阅读
+
+建议按顺序阅读：
+
+1. [Ollama Tool Calling](https://docs.ollama.com/capabilities/tool-calling) ⭐⭐⭐⭐⭐ — 先看模型怎么请程序用一次工具，再看它怎么根据结果决定要不要继续查。
+2. [Anthropic — How Tool Use Works](https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works) ⭐⭐⭐⭐⭐ — 找出模型在哪一步提出请求、程序在哪一步运行工具，以及工具结果（tool result）怎么返回给模型。
+3. [ReAct paper](https://arxiv.org/abs/2210.03629) ⭐⭐⭐⭐ — 先读摘要，了解 ReAct 怎么把推理（Reasoning）和行动（Acting）结合起来。公式可以留到以后再看。
 
 ### Agent 的经典范式（thinking patterns）
 
@@ -155,7 +173,7 @@ macOS／Linux 的设置方式是 `export ANTHROPIC_API_KEY="粘贴你的密钥"`
 
 | 名称 | 白话用途 | 在哪里学 |
 |:---|:---|:---|
-| **Chain-of-Thought（CoT）** | 早期 prompt 技巧常要求写出中间推理。现在不把完整私有思维链当成通用输出要求；需要检查时，看最终答案与简短、可验证的理由 | [Stage 02](02-prompt-engineering.zh-Hans.md) |
+| **Chain-of-Thought（CoT）** | 早期 prompt 技巧常要求写出中间推理。现在不把完整私有思维链当成通用输出要求；需要检查时，看最终答案与简短、可验证的理由 | [Stage 2](02-prompt-engineering.zh-Hans.md) |
 | **ReAct** | 在循环中交替采取 action、读 observation，再决定下一步 | 本章练习 3 |
 | **Reflection** | 用一轮反馈改进下一次尝试的广义做法 | 本章下方路由 |
 | **Reflexion／Self-Refine** | 有明确 Actor／Critic 或自我反馈流程的研究 pattern | 本章概念；持久记忆版到 [C2](06-memory-rag.zh-Hans.md) |
@@ -171,11 +189,12 @@ macOS／Linux 的设置方式是 `export ANTHROPIC_API_KEY="粘贴你的密钥"`
 
 做完**练习 1–3**，你就知道怎么查一次、选对工具、让助手停下来。**练习 4–7 选做**，分别练习多步查询、处理错误、改写工具说明，还有把工具接给别的助手。
 
-**路线 A、B、C 说的是你想学什么。** 练习里的 Path A、B 说的是模型在哪里跑。走路线 C，可以在自己的电脑上用 Ollama（Path A），也可以在云端用 Anthropic API（Path B）。
+**每一题都有两种跑法。** 本地版在自己的电脑上用 Ollama，云端版用 Anthropic API。选一种就能完成练习。
 
-### 练习 1：Function Calling（一个工具、一次调用）
+<a id="练习-1function-calling一个工具一次调用"></a>
+### 练习 1：让模型用工具查天气
 
-**先试一次。** 在已激活 `.venv` 的终端里，从项目根目录运行以下两行。安装软件包后，测试会用事先写好的回复模拟模型，不用密钥，也不用启动 Ollama。
+**先试一次。** 在[已激活 `.venv`](../resources/setup-guide.zh-Hans.md#stage-3) 的终端里，从项目根目录运行以下两行。安装软件包后，测试会用事先写好的回复模拟模型，不用密钥，也不用启动 Ollama。
 
 ```powershell
 python -m pip install "openai>=3.5,<4" "anthropic>=1.1,<2"
@@ -184,10 +203,10 @@ python examples/stage-3/01-function-calling/test.py
 
 看到 `all pass`，表示程序拿到了预先设好的 26°C，也拦下了清单外的工具。打开 [练习 1](../examples/stage-3/01-function-calling/README.zh-Hans.md) 看测试和完整程序。
 
-**换本地模型试试。** 打开 Ollama，运行 `ollama pull qwen2.5:3b`。展开 Path A，把程序保存为 `hello_tool.py`。看它能不能根据工具结果回答 26°C。
+**换本地模型试试。** 打开 Ollama，运行 `ollama pull qwen2.5:3b`。展开下面的“本地版”，把程序保存为 `hello_tool.py`。看它能不能根据工具结果回答 26°C。
 
 <details markdown="1">
-<summary>Path A：Ollama 完整可复制示例（API 费用 <code>$0</code>）</summary>
+<summary>本地版：Ollama 完整可复制示例（API 费用 <code>$0</code>）</summary>
 
 ```python
 import json
@@ -268,10 +287,10 @@ python hello_tool.py
 
 </details>
 
-> **选择云端练习时**，示例使用 Haiku 4.5。想换成 Haiku 5.5，先看下方 Path B 的升级说明和费用。
+> **选择云端练习时**，示例使用 Haiku 4.5。想换成 Haiku 5.5，先看下方云端版的升级说明和费用。
 
 <details markdown="1">
-<summary>Path B：Anthropic 完整来回（每次先预留 <code>$0.05</code>）</summary>
+<summary>云端版：Anthropic 完整来回（每次先预留 <code>$0.05</code>）</summary>
 
 > **想换成 Haiku 5.5？** 示例先用 **Haiku 4.5**，它是兼容性基准，不代表最新或最低价的型号。新型号的固定 ID 是 `claude-haiku-5-5`。不能只换 ID，先看 [Haiku 5.5 迁移指南](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide)，再改这几处。
 >
@@ -353,7 +372,8 @@ Anthropic client tool 的失败结果要使用对应的 `tool_use_id`，并加�
 
 </details>
 
-### 练习 2：多工具选择
+<a id="练习-2多工具选择"></a>
+### 练习 2：三个工具，选对一个
 
 “明天有行程吗？”用 `calendar_lookup`。“20 除以 5 呢？”用 `calculator`。查新闻则用 `web_search`。这题用模拟数据，不会读你的日历。
 
@@ -366,35 +386,19 @@ python examples/stage-3/02-multi-tool-selection/test.py
 看到 `all pass` 就过关。
 
 <details markdown="1">
-<summary>展开 Path A／Path B、观察重点与预算</summary>
+<summary>展开两种跑法、观察重点与预算</summary>
 
-- [Path A README（Ollama）](../examples/stage-3/02-multi-tool-selection/README.zh-Hans.md)：运行 `python starter.py`。
-- 同一文件夹的 `starter_anthropic.py` 是 Path B；运行 `python test_anthropic.py`，先用 mock 验证消息形状。
+- [本地版说明（Ollama）](../examples/stage-3/02-multi-tool-selection/README.zh-Hans.md)：运行 `python starter.py`。
+- 同一文件夹的 `starter_anthropic.py` 是云端版；运行 `python test_anthropic.py`，先用 mock 验证消息形状。
 - 观察 `tool_calls[0].function.name`，再确认程序会拒绝未知名称。
 - 不要使用 `globals()[model_name]()` 或 `eval()` 派发工具。
 
-Path A 的 API 费用是 `$0`；Path B 一轮先预留 `$0.05`。
+本地版的 API 费用是 `$0`；云端版一轮先预留 `$0.05`。
 
 </details>
 
-### 结构化输出（Structured Outputs / JSON mode）⭐ function calling 的孪生兄弟
-
-想查台北的气温，模型可以用 Function Calling 请程序运行天气工具。已经拿到 26°C，想把城市、温度和单位分列列出，就用 Structured Output。两者都用 schema，前者规定调用工具时要填什么，后者规定回答要有哪些字段。
-
-<details markdown="1">
-<summary>展开 strict mode、JSON mode 与常见限制</summary>
-
-- **JSON mode** 通常只保证可以解析成 JSON，不一定符合你的字段规则。
-- **Structured Output** 会在供应商支持的限制内约束 schema 外形；仍可能遇到 refusal、截断或语义错误。
-- **OpenAI strict mode** 要求每个 object 设置 `additionalProperties: false`，并把 properties 全部列为 required；Chat Completions 默认仍不是 strict。
-- **Anthropic strict tool use** 也用 `strict: true`。在 Anthropic 工具定义中，参数格式写在 `input_schema`。运行前仍要检查权限。
-- **Ollama／其他 compatible endpoint** 的支持范围取决于模型与版本。用固定的 **eval**（同一组题目反复测）验证，不要从“compatible”推断完全相同。
-
-想用 Python model 管理 schema，可以看 [567-labs/instructor](https://github.com/567-labs/instructor)；想研究 constrained decoding，可以看 [dottxt-ai/outlines](https://github.com/dottxt-ai/outlines)。无论使用哪一个，程序都要处理解析和语义错误。
-
-</details>
-
-### 练习 3：从零实现 ReAct（不用 framework）
+<a id="练习-3从零实现-react不用-framework"></a>
+### 练习 3：自己写循环，查完再算（ReAct）
 
 “台北人口是纽约人口的几倍？”先用 `lookup_fact` 查两座城市的示例数字，再交给 `calculator` 算。运行下面的测试，看看程序算完后能否停下来。如果模型反复发出请求，达到上限也要停。
 
@@ -405,7 +409,7 @@ python examples/stage-3/03-react-from-scratch/test.py
 看到 `all pass` 就过关。
 
 <details markdown="1">
-<summary>展开 loop 骨架（示意，不能直接运行）、双路径与完成条件</summary>
+<summary>展开 loop 骨架（示意，不能直接运行）、两种跑法与完成条件</summary>
 
 ```python
 for step in range(MAX_STEPS):
@@ -420,15 +424,16 @@ for step in range(MAX_STEPS):
 raise RuntimeError(f"Agent 超过 {MAX_STEPS} 步，已停止")
 ```
 
-真正的程序还要把 assistant 的 Tool Call 放回 history，并处理 refusal、max tokens、timeout、未知工具、JSON 解析与工具异常。完整双路径在 [`03-react-from-scratch`](../examples/stage-3/03-react-from-scratch/README.zh-Hans.md)。
+真正的程序还要把 assistant 的 Tool Call 放回 history，并处理 refusal、max tokens、timeout、未知工具、JSON 解析与工具异常。两种跑法的完整程序在 [`03-react-from-scratch`](../examples/stage-3/03-react-from-scratch/README.zh-Hans.md)。
 
 看运行记录时，先找助手调用了哪个工具、传了什么参数、工具返回了什么，再核对最后的回答。记下 `action / observation / final` 就能追查这几步，无须获取模型内部的思考过程。
 
-上面的示例用 `MAX_STEPS` 表示上限，练习文件用 `max_iter`。到达上限就停，回答被截断也不能当作完成。Path A 的 API 费用是 `$0`。Path B 每次先预留 `$0.05`。
+上面的示例用 `MAX_STEPS` 表示上限，练习文件用 `max_iter`。到达上限就停，回答被截断也不能当作完成。本地版的 API 费用是 `$0`。云端版每次先预留 `$0.05`。
 
 </details>
 
-### 练习 4：多步骤推理任务
+<a id="练习-4多步骤推理任务"></a>
+### 练习 4：再多几步，把倍数换成百分比
 
 接着，请助手把刚才的人口比换成百分比。
 
@@ -445,11 +450,12 @@ python examples/stage-3/04-multi-step-reasoning/test.py
 
 两种做法都在 [`04-multi-step-reasoning`](../examples/stage-3/04-multi-step-reasoning/README.zh-Hans.md)。用相同的提示词、工具、规格、`MAX_STEPS` 和测试题比较模型。每个模型至少重跑五次，记下成功率和出错的原因。
 
-Path A 的 API 费用是 `$0`；Path B 多轮请求先预留 `$0.10`。更大的模型可能更稳定，也可能只是更贵。用同一组题目测过再决定。
+本地版的 API 费用是 `$0`；云端版多轮请求先预留 `$0.10`。更大的模型可能更稳定，也可能只是更贵。用同一组题目测过再决定。
 
 </details>
 
-### 练习 5：错误处理
+<a id="练习-5错误处理"></a>
+### 练习 5：工具超时了，怎么办？
 
 回到天气工具。这次故意让查询超时。看程序怎么把错误交回模型，还有一直查不到时怎么停。两个测试都用模拟回复。
 
@@ -475,13 +481,14 @@ python examples/stage-3/05-error-handling/test_anthropic.py
 
 </div>
 
-Anthropic 的失败 `tool_result` 使用 `"is_error": true`。OpenAI-compatible 路径可以在 `role: tool` 的 content 中放结构化错误，但应用程序仍要自己限制 retry。
+Anthropic 的失败 `tool_result` 使用 `"is_error": true`。OpenAI-compatible 写法可以在 `role: tool` 的 content 中放结构化错误，但应用程序仍要自己限制 retry。
 
-完整双路径在 [`05-error-handling`](../examples/stage-3/05-error-handling/README.zh-Hans.md)。Path A 的 API 费用是 `$0`；Path B 一轮错误恢复先预留 `$0.10`。
+两种跑法的完整程序在 [`05-error-handling`](../examples/stage-3/05-error-handling/README.zh-Hans.md)。本地版的 API 费用是 `$0`；云端版一轮错误恢复先预留 `$0.10`。
 
 </details>
 
-### 练习 6：Function schema 设计（坏 schema 修到好）
+<a id="练习-6function-schema-设计坏-schema-修到好"></a>
+### 练习 6：工具说明写清楚，差多少？
 
 “把摄氏 32 度换成华氏。”用同一题测两份工具说明。看看哪份写清楚了数值、单位和可选值（`enum`）。
 
@@ -501,7 +508,7 @@ python examples/stage-3/06-schema-design/test_anthropic.py
 4. 能用 `enum`、范围和 `additionalProperties: false` 就明确限制。
 5. Schema 只负责接口；权限、业务规则和数据安全仍由程序验证。
 
-完整双路径在 [`06-schema-design`](../examples/stage-3/06-schema-design/README.zh-Hans.md)，速查表在 [`resources/schema-design-cheatsheet.zh-Hans.md`](../resources/schema-design-cheatsheet.zh-Hans.md)。
+两种跑法的完整程序在 [`06-schema-design`](../examples/stage-3/06-schema-design/README.zh-Hans.md)，速查表在 [`resources/schema-design-cheatsheet.zh-Hans.md`](../resources/schema-design-cheatsheet.zh-Hans.md)。
 
 直接复制这张结果卡，不必先画空表：
 
@@ -512,7 +519,7 @@ python examples/stage-3/06-schema-design/test_anthropic.py
 结论｜哪个字段帮助最大：________________
 ```
 
-不要写“某模型几乎必错”。Path A 的 API 费用是 `$0`；Path B 五轮比较先预留 `$0.25`。
+不要写“某模型几乎必错”。本地版的 API 费用是 `$0`；云端版五轮比较先预留 `$0.25`。
 
 **本地比较选读。** [LFM2.5 8B](https://ollama.com/library/lfm2.5/tags) 的 `lfm2.5:8b` 下载约 5.2 GB，实际内存需求因环境而异。要比较，可以复用本章成功调用、错误参数和拒绝的案例。先看 [LFM 1.0 许可](https://huggingface.co/LiquidAI/LFM2.5-8B-A1B)。本课程的标准练习仍用原来的模型。 <small>核查：2026-12-03 UTC。</small>
 

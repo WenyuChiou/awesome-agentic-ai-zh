@@ -13,14 +13,15 @@ In B2, you told the assistant “run the tests when you finish.” Open a new ch
 
 Now you **save those words in the project**. Rules you always use go in one file. Steps you use now and then go in another.
 
-## 📌 Learning Goals
+## 📌 Learning goals
 
 - Tell which instructions to say once and which to save.
 - Save a rules file, and check that the assistant still knows the rules in a new chat.
 - Turn “check before sharing” into a **Skill** that comes out only when you need it.
 - Keep the same way of working when you switch to another assistant.
 
-## 🚪 Entry Conditions
+<a id="-entry-conditions"></a>
+## 🚪 Entry requirements
 
 You finished [B2](code-and-test.en.md). All four test questions in `shopping-list` are green, and you have saved your work with Git.
 
@@ -31,7 +32,7 @@ About 45 minutes. Saving files is free. When you ask the assistant to do the wor
 
 </details>
 
-## 🧩 Three Core Terms First
+## 🧩 Three core terms first
 
 - **One-off prompt** is only for the task in front of you, such as “make it dinner for three tonight.”
 - **Project instructions** are a file the assistant reads every time before it starts work, such as “run the tests after every change.”
@@ -39,7 +40,7 @@ About 45 minutes. Saving files is free. When you ask the assistant to do the wor
 
 **How do you sort them?** Every time? Put it in the rules. Several steps, only now and then? Make it a Skill. Only today? Just say it.
 
-## 📚 Required Reading
+## 📚 Required reading
 
 Read the line for your assistant. Where does the file go?
 
@@ -50,7 +51,7 @@ Read the line for your assistant. Where does the file go?
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="middle" /> **OpenCode:** [Rules](https://opencode.ai/docs/instructions/), [Skills](https://opencode.ai/docs/skills/)
 - **Google:** <img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> [Antigravity](https://antigravity.google/docs/customization-discovery/), <img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="middle" /> [Gemini CLI](https://geminicli.com/docs/cli/gemini-md/)
 
-## 🛠 Hands-on Exercises
+## 🛠 Hands-on exercises
 
 <a id="cli-5"></a>
 <a id="hands-on-exercise-cli-5-make-a-minimal-project-rules-card"></a>
@@ -96,7 +97,7 @@ Read the line for your assistant. Where does the file go?
    it for me to review.
 ```
 
-If you normally type `python3`, change rule 3 to `python3` too.
+If you normally type `python3`, change rule 3 to `python3` too. Rules files and Skills are shared with the project, so don’t put passwords or personal information in them.
 
 **③ Close the chat and open a new one.** [Switch to a mode that can edit files](A1-cli-intro.en.md#switch-mode). Say only what you want today, and don’t repeat the rules.
 
@@ -122,6 +123,14 @@ You have two good tomatoes at home, so buy two more. The eggs have expired, so b
 - [ ] It didn’t commit anything.
 
 If one is missing, ask it “Which project rules did you read?” **If it says none, the file name or the folder is probably wrong.**
+
+<details markdown="1">
+<summary>Still not following them?</summary>
+
+- **It didn’t read the rules.** Check the file name, then see whether you opened the assistant in the `shopping-list` folder itself. After a fix, open a new chat.
+- **It read them but didn’t follow them.** Are there too many rules, or do two of them conflict? Cut them down to five and try again.
+
+</details>
 
 **⑥ Put the menu back and save the rules.** Replace `RULES_FILE` with your file name.
 
@@ -219,7 +228,7 @@ It should say **not yet**, and point out two things.
 - Line 5 of `README.txt` mentions `menu.txt`, but there is no such file.
 - `README.txt` has a change that isn’t committed yet.
 
-**It didn’t use the Skill?** Say “Please check with share-check.” Still nothing? Check the folder name and `SKILL.md`.
+**It didn’t use the Skill?** Say “Please check with share-check.” Still nothing? Check the folder name, `SKILL.md` and the two `---` lines at the top.
 
 **④ Fix it and ask again.** Run `git restore README.txt`, open a new chat and ask the same question. This time all three checks should pass.
 
@@ -260,9 +269,11 @@ From then on, change only `AGENTS.md`, and both are up to date.
 - **You want the assistant to write messages in your own voice.** See the [optional exercise in Track A](../../branches/for-everyday-users.en.md#learn-from-source). A chat app is enough.<a id="style-practice"></a><a id="optional-make-a-reminder-sound-like-you"></a>
 - **You wrote the rules, and it still doesn’t listen.** Go to [Shared by B and C](../../stages/harness-and-loop.en.md#harness) to add a check it can’t skip.
 
-## 🎯 Curated Projects
+## 🎯 Curated projects
 
 Find your own tool first. Stars are this course’s ratings, not GitHub stars.
+
+> **Safety tip:** Before you use someone else’s Skill, read its `SKILL.md` and any programs that come with it.
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="CLI tools and learning resources">
 <table align="center">
@@ -311,14 +322,3 @@ Optional · [Elephant–Goldfish](https://github.com/google/elephant-goldfish-mo
 - [ ] The rules file and the Skill are both saved in Git.
 
 What if the recipe is in another folder? Can the assistant read it? Can you let it read only that one? Go to [B4](../../stages/05-claude-code-ecosystem.en.md) to connect it.
-
-<details markdown="1">
-<summary>The assistant didn’t follow the rules. Where do you look first?</summary>
-
-- **It didn’t read the rules.** Check the file name, then see whether you opened the assistant in the `shopping-list` folder itself. After a fix, open a new chat.
-- **It can’t find the Skill.** Check the folder, the capital letters in `SKILL.md`, and that both `---` lines are at the top.
-- **It read them but didn’t follow them.** Are there too many rules, or do two of them conflict? Cut them down to five and try again.
-
-</details>
-
-> **Safety tip:** Before you use someone else’s Skill, read its `SKILL.md` and any programs that come with it. Rules files and Skills are shared with the project, so don’t put passwords or personal information in them.

@@ -73,6 +73,8 @@ git add .
 git commit -m "Start"
 ```
 
+又出现 `Author identity unknown`？这是新文件夹，照<a href="../resources/first-python.zh-Hans.md#first-commit-author">这里</a>再填一次名字。
+
 打开 `shopping.py`，把 `def to_buy` 到 `return result` 整段换成下面这段，保存。假装这是助手交回来的。
 
 ```python
@@ -127,7 +129,7 @@ RECIPE = {"番茄": 2, "蛋": 3, "洋葱": 1}
 
 家里没有洋葱，清单却没叫你买。**这次它说对了。** 如果照它的例子试，结果是对的，就是误报，不用改。
 
-**⑤ 把这个错变成考题。** 下次再犯，测试会先拦下来。回到可以改文件的对话，粘贴这段。
+**⑤ 把这个错变成考题。** 下次再犯，测试会先拦下来。另开一个<a href="../tracks/cli/A1-cli-intro.zh-Hans.md#switch-mode">可以改文件</a>的对话，粘贴这段。
 
 ```text
 冰箱没有的食材会被
@@ -141,7 +143,7 @@ RECIPE = {"番茄": 2, "蛋": 3, "洋葱": 1}
    五道都过就停。
 ```
 
-自己再跑一次两行指令。看到 `Ran 5 tests`、`OK`，清单也多了洋葱，就保存。
+自己再跑一次两行指令。看到 `Ran 5 tests`、`OK`，清单也多了洋葱，就存档。
 
 ```bash
 git add .
@@ -249,6 +251,8 @@ git commit -m "Buy food that is not at home"
 
 **留下来的规则，加一句原因。** 例如“日期要补零，不然会比错”。遇到没写到的情况，助手[比较知道怎么判断](https://claude.dev/blog/rethinking-claude-code-best-practices/#remove-unnecessary-instructions)。
 
+**路线 C** 第 ②、③ 步改用你程序里的提示，例如 [C2 星光馆小项目](06-memory-rag.zh-Hans.md#stage6-museum)的 `generate()`。一次拿掉一句，重问开馆时间和票价，看答案有没有变差。到了 [C4](07-multi-agent-production.zh-Hans.md) 会做一份考卷，那时比得更准。
+
 **② 换你自己的规则文件。** 先回到 `shopping-list`，再请助手列清单，先别让它改。
 
 ```text
@@ -271,13 +275,13 @@ git commit -m "Buy food that is not at home"
 - 有没有改到不该改的文件？
 - 你纠正了几次？
 
+**一条都没标“删”？** B3 那五条本来就精简。就拿第 1 条试：删掉它，看助手会不会多改别的文件。
+
 每试完一次，先执行 `git restore shopping.py`，把食谱还原，再试下一次。
 
 一样好，就把短的存起来。变差了，就用 `git restore 规则文件` 还原。`规则文件` 换成你的文件名。
 
-**路线 C** 把规则文件换成你程序里的提示，例如 [C2 星光馆小项目](06-memory-rag.zh-Hans.md#stage6-museum)的 `generate()`。一次拿掉一句，重问开馆时间和票价，看答案有没有变差。到了 [C4](07-multi-agent-production.zh-Hans.md) 会做一份考卷，那时比得更准。
-
-Anthropic 的工程师发现，每多加一道步骤，都是在[补模型当时做不到的事](https://www.anthropic.com/research/harness-design-long-running-apps)。模型变强了，就一次拿掉一道，再比比看。
+Anthropic 的工程师发现，每多加一道步骤，都是在<a href="https://www.anthropic.com/research/harness-design-long-running-apps">补模型当时做不到的事</a>。模型变强了，就一次拿掉一道，再比比看。
 
 ![换了模型，这一步还需要吗？挑一个步骤，拿掉或改简单，再重考同一组题目。错又回来就保留，少几步也过关就简化，没变差就移除。权限、沙箱、操作记录、人工批准和还原方法一直留着。](../resources/diagrams/model-harness-fit.zh-Hans.png)
 
@@ -332,7 +336,7 @@ Anthropic 的工程师发现，每多加一道步骤，都是在[补模型当时
 </table>
 </div>
 
-想先读懂再动手？看[官方教程](https://platform.claude.com/cookbook/claude-agent-sdk-pr-review-crew-pr-review-crew)，照着跑一次约 US$0.25。
+想写审查 Agent？先读<a href="https://platform.claude.com/cookbook/claude-agent-sdk-pr-review-crew-pr-review-crew">官方教程</a>，跑一次约 US$0.25。
 
 <small>资料核查：2026-12-22 UTC</small>
 

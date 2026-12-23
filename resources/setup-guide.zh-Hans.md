@@ -32,7 +32,7 @@
 
 <a id="-先选一扇门"></a>
 
-## 🚪 先选你想做的事
+## 🧭 先选你想做的事
 
 下表列出五种用法。找到你想做的事，照着那一行的“第一个动作”试一次就好。
 
@@ -58,7 +58,7 @@
 <tbody>
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Web Chat</th><td><a href="https://claude.ai"><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt='' width="24" height="24" align="middle" /> Claude</a></td><td>云端聊天界面；方案和功能依账号、地区而异</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://chatgpt.com"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt='' width="24" height="24" align="middle" /></picture> ChatGPT</a></td><td>云端聊天界面；ChatGPT 订阅不等于 OpenAI API 额度</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://gemini.google.com"><img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt='' width="24" height="24" align="middle" /> Gemini</a></td><td>云端聊天界面；连接服务前先看数据权限</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://gemini.google.com"><img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt='' width="24" height="24" align="middle" /> Gemini</a></td><td>云端聊天界面；连接服务前先看数据权限</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://chat.mistral.ai"><img class="aaz-brand-icon" src="../resources/ui/brands/mistral.svg" alt='' width="24" height="24" align="middle" /> Mistral Vibe</a></td><td>原名 Le Chat。想先和模型聊几句，可以从 Vibe Work 开始。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
@@ -116,7 +116,8 @@
 
 <a id="a--申请第一个-api-key约-10-分钟"></a>
 
-## 🛠 步骤 1 — 拿到第一把 API Key
+<a id="-a--拿到第一把-api-key"></a>
+## 🔑 步骤 1 — 拿到第一把 API Key
 
 选了云端练习？下面示范怎么用 Claude API。它和 Claude.ai 的聊天订阅分开计费。选了本地练习？跳过这一步，做完[步骤 2](#install-python)，再回 [Stage 1 的本地练习](../stages/01-llm-basics.zh-Hans.md#第一次练习怎样开始)。
 
@@ -128,7 +129,7 @@
 
 **API Key 三不规则：**
 
-- **不贴**到聊天、群组、信件、GitHub issue 或截图。
+- **不贴**到聊天、群组、邮件、GitHub issue 或截图。
 - **不写**进代码，也不进 Git 历史。
 - **不共用**。一个项目用一把，不用了就撤销。
 
@@ -151,7 +152,7 @@
 <tbody><tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">本地 Runtime</th><td><a href="https://docs.ollama.com/api/openai-compatibility">Ollama</a></td><td>可以沿用 OpenAI 的依赖包，但只支持一部分功能。要另外下载模型</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr></tbody>
 </table>
 
-在自己的电脑上跑模型，没有 API 账单。硬件、电费、下载时间和文件安全还是要自己顾。完整做法看 [Cookbook 的本地模型教程](cookbook.zh-Hans.md#6-本地-llm--cli-agent-快速-walkthrough)。
+在自己的电脑上跑模型，没有 API 账单。硬件、电费、下载时间和文件安全还是要自己顾。完整做法看 [Cookbook 的本地模型教程](cookbook.zh-Hans.md#6-用自己电脑上的模型改代码)。
 
 **想确定资料只留在自己的电脑？** 建议先看这两份说明。
 
@@ -164,9 +165,11 @@
 
 <a id="b--装本机环境约-10-分钟"></a>
 
+<a id="-b--装好-python-运行环境"></a>
+
 <a id="install-python"></a>
 
-## 🛠 步骤 2 — 装好 Python 运行环境
+## 📦 步骤 2 — 装好 Python 运行环境
 
 这里用 `uv` 同时管理 Python 和包。先安装 `uv`：
 
@@ -231,7 +234,8 @@ uv venv --python 3.12 --seed .venv
 
 <a id="c--跑第一个-hello-claudepy约-5-分钟"></a>
 
-## 🛠 步骤 3 — 跑第一个 `hello-claude.py`
+<a id="-c--跑第一个-hello-claudepy"></a>
+## 💻 步骤 3 — 跑第一个 `hello-claude.py`
 
 ### 1. 建立练习文件夹
 
@@ -315,7 +319,8 @@ uv run --python 3.12 --with anthropic --with python-dotenv python hello-claude.p
 
 <a id="d--第一次装-claude-code约-10-分钟stage-5--for-developer-会用到"></a>
 
-## 🛠 选做 — 第一次打开 Claude Code
+<a id="-d--第一次打开-claude-code"></a>
+## 🤖 选做 — 第一次打开 Claude Code
 
 路线 B 会用到 Coding agent，Claude Code 是其中一个选择。照下面安装，不用先装 Node.js。
 
@@ -363,6 +368,7 @@ Claude Code 要付费方案、Console 账号，或官方支持的云端服务才
 
 <a id="e--第一个-skill-示例约-5-分钟stage-53-会用到"></a>
 
+<a id="-e--建立第一个-skill"></a>
 ## 🛠 选做 — 建立第一个 Skill
 
 **Skill（技能包）** 是一个文件夹，写好名称、什么时候用、怎么做，下次就能重复用。它不会帮你拦下危险动作。
@@ -405,7 +411,8 @@ description: 当用户明确请你打招呼时，用两种语言回复。
 - 我知道怎么撤销密钥，也知道 API 费用和聊天订阅是分开的。
 - 助手自动做完的事，我还是会看改了哪里，也会跑测试。
 
-## 接下来去哪
+<a id="接下来去哪"></a>
+## 🚀 接下来去哪
 
 <div align="center" markdown="1">
 
@@ -415,7 +422,7 @@ description: 当用户明确请你打招呼时，用两种语言回复。
 | 直接学怎么写提示词 | [Stage 2 — 提示词设计](../stages/02-prompt-engineering.zh-Hans.md) |
 | 用终端里的助手工作 | [B1 — 改一行，再还原](../tracks/cli/A1-cli-intro.zh-Hans.md) |
 | 把工具接给助手，看各家还能做什么 | [B4 — 接工具](../stages/05-claude-code-ecosystem.zh-Hans.md) |
-| 用自己电脑上的模型 | [Cookbook：本地模型教程](cookbook.zh-Hans.md#6-本地-llm--cli-agent-快速-walkthrough) |
+| 用自己电脑上的模型 | [Cookbook：本地模型教程](cookbook.zh-Hans.md#6-用自己电脑上的模型改代码) |
 | 还分不清 OpenRouter、Ollama、OpenCode 或 Pi | [名词表：先分清五种工具身份](glossary.zh-Hans.md#-先分清五种工具身份) |
 
 </div>

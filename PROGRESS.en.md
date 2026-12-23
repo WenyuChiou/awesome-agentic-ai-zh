@@ -84,11 +84,11 @@ Want an assistant to read and edit files? Start at B1.
 
 > Choose a role that fits your work or daily life and try what you’ve learned on a task of your own.
 
-- [ ] <img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" alt=""> [**Researcher**](branches/for-researcher.en.md)
-- [ ] <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" alt=""> [**Developer**](branches/for-developer.en.md)
-- [ ] <img class="course-symbol" src="resources/ui/course/teacher.webp" width="28" height="28" alt=""> [**Teacher**](branches/for-teacher.en.md)
-- [ ] <img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" alt=""> [**Knowledge worker**](branches/for-knowledge-worker.en.md)
-- [ ] <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" alt=""> [**Everyday user**](branches/for-everyday-users.en.md)
+- [ ] <img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" align="absmiddle" alt=""> [**Researcher**](branches/for-researcher.en.md)
+- [ ] <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" align="absmiddle" alt=""> [**Developer**](branches/for-developer.en.md)
+- [ ] <img class="course-symbol" src="resources/ui/course/teacher.webp" width="28" height="28" align="absmiddle" alt=""> [**Teacher**](branches/for-teacher.en.md)
+- [ ] <img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" align="absmiddle" alt=""> [**Knowledge worker**](branches/for-knowledge-worker.en.md)
+- [ ] <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> [**Everyday user**](branches/for-everyday-users.en.md)
 
 ---
 

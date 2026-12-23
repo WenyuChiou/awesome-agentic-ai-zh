@@ -372,7 +372,9 @@ def test_centering_only_wrappers_preserve_nearby_role_qualification():
 def test_unqualified_wrong_roles_still_fail_in_each_locale_with_original_lines():
     for suffix, claim in [(".en", "OpenRouter is a model and coding agent."),
                           ("", "OpenRouter 是模型，也是程式代理。"),
-                          (".zh-Hans", "Ollama 是程序代理。")]:
+                          ("", "Ollama 是程式開發助手。"),
+                          (".zh-Hans", "Ollama 是程序代理。"),
+                          (".zh-Hans", "Ollama 是程序开发助手。")]:
         text = '<div align="center" markdown="1">\n\n' + claim + "\n\n</div>\n"
         findings = _scan(text, _REAL_CFG, "branches/for-developer" + suffix + ".md")
         assert len(findings) == 1

@@ -21,7 +21,7 @@
 
 這四章用手機就能學。想寫程式，再看當中的程式範例。
 
-- [ ] [**Stage 0 — 認識 AI 代理人**](stages/00-foundations.md)　我能舉例說明什麼是個人 AI 代理人，也用三筆餐費算出花了多少、能報多少。
+- [ ] [**Stage 0 — 認識 AI 代理人**](stages/00-foundations.md)　我能舉例說明什麼是個人助手，也用三筆餐費算出花了多少、能報多少。
 - [ ] [**Stage 1 — 認識語言模型**](stages/01-llm-basics.md)　我能說明為什麼提到下雨，模型更容易想到雨傘，也知道休館日要去哪裡查。
 - [ ] [**Stage 2 — 提示詞設計**](stages/02-prompt-engineering.md)　我用提示詞排過東京行程，改了一個條件，再核對結果。
 - [ ] [**Stage 3 — 工具、連接、技能與記憶**](stages/tools-and-skills.md)　我能分清哪些事要用工具、連帳號或先問我，也用過一次步驟卡。
@@ -81,11 +81,11 @@
 
 > 挑一個跟你工作或生活有關的角色，試著把剛學到的方法用在自己的事情上。
 
-- [ ] <img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" alt=""> [**研究人員**](branches/for-researcher.md)
-- [ ] <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" alt=""> [**開發者**](branches/for-developer.md)
-- [ ] <img class="course-symbol" src="resources/ui/course/teacher.webp" width="28" height="28" alt=""> [**教師**](branches/for-teacher.md)
-- [ ] <img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" alt=""> [**知識工作者**](branches/for-knowledge-worker.md)
-- [ ] <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" alt=""> [**日常使用者**](branches/for-everyday-users.md)
+- [ ] <img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" align="absmiddle" alt=""> [**研究人員**](branches/for-researcher.md)
+- [ ] <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" align="absmiddle" alt=""> [**開發者**](branches/for-developer.md)
+- [ ] <img class="course-symbol" src="resources/ui/course/teacher.webp" width="28" height="28" align="absmiddle" alt=""> [**教師**](branches/for-teacher.md)
+- [ ] <img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" align="absmiddle" alt=""> [**知識工作者**](branches/for-knowledge-worker.md)
+- [ ] <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> [**日常使用者**](branches/for-everyday-users.md)
 
 ---
 

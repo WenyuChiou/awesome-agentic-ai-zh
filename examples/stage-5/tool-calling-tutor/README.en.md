@@ -117,7 +117,7 @@ If you see `PASS: 5/5`, all five cases describe the expected behavior and the re
 
 ## Relationship to other resources
 
-1. Open the [C1 weather example](../../stage-3/01-function-calling/README.en.md), choose the local path, and run `python starter.py`.
+1. Open the [C1 weather example](../../stage-3/01-function-calling/README.en.md), choose the local version, and run `python starter.py`.
 2. If you see `Expected exactly one tool call; received 0.`, the model didn’t ask the program to check the weather. After installing the tutor, type `/tool-calling-tutor` in Claude Code, paste the message, and ask, “What should I check first?”
 3. Make one change and run `python starter.py` again. Look for `C1 Exercise 1 Ollama check passed` to confirm it worked.
 

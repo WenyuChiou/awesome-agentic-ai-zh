@@ -109,7 +109,8 @@ def test_track_c_gets_the_same_folder_ready_by_replacing_one_line(tmp_path, lang
     shared = lesson("stages/harness-and-loop", language)
     assert f"](../examples/shopping-list/{build.KITS[language]})" in shared
     old = "if food in fridge:"
-    new = shared.split(f"`{old}`", 1)[1].split("```python\n", 1)[1].split("\n```", 1)[0]
+    # The code sits inside a numbered step, so it is indented on the page.
+    new = shared.split(f"`{old}`", 1)[1].split("```python\n", 1)[1].split("```", 1)[0].strip()
     program = folder / "shopping.py"
     source = program.read_text(encoding="utf-8")
     assert source.count(old) == 1

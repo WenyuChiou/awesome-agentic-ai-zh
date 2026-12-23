@@ -1,4 +1,4 @@
-"""練習 2 自我驗證 — Path A（Ollama starter.py）。
+"""練習 2 自我驗證 — 本機版（Ollama starter.py）。
 
 跑法：
     python test.py
@@ -140,4 +140,4 @@ if __name__ == "__main__":
     test_no_tool_call_returns_none()
     test_untrusted_arguments_are_rejected()
     test_multiple_calls_are_not_silently_partially_executed()
-    print("\n🎉 all pass — Ollama path tool selection 邏輯正確")
+    print("\n🎉 all pass — 本機版 tool selection 邏輯正確")

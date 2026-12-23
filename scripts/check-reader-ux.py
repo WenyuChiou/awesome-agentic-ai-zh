@@ -1152,12 +1152,14 @@ def check(config_path: Path) -> list[str]:
                     )
                     continue
                 for locale in ("en", "zh-Hans"):
+                    # English pages use a plain slash where Chinese pages use the full-width one.
+                    shown = literal.replace("／", "/") if locale == "en" else literal
                     actual_count = _without_all_html_comments(
                         localized_text[locale]
-                    ).count(literal)
+                    ).count(shown)
                     if actual_count != expected_count:
                         failures.append(
-                            f"{page_id}/{locale}: parity literal {literal!r} occurs "
+                            f"{page_id}/{locale}: parity literal {shown!r} occurs "
                             f"{actual_count} time(s); zh-TW has {expected_count}"
                         )
 

@@ -21,7 +21,7 @@
 
 | 你想做的事 | 走哪一条 | 从这里开始 |
 |:---|:---|:---|
-| 整理会议记录、信件和周报 | **路线 A** | [A1 交代事情](./for-everyday-users.zh-Hans.md#reminder-practice) |
+| 整理会议记录、邮件和周报 | **路线 A** | [A1 交代事情](./for-everyday-users.zh-Hans.md#reminder-practice) |
 | 连上日历或云端硬盘 | **路线 A** | [A2 连接与权限](./for-everyday-users.zh-Hans.md#agent-permissions) |
 | 每周都做的事，串成一套流程 | **路线 A** | [A3 做成 Skill](./for-everyday-users.zh-Hans.md#make-a-skill)，再到 [A4 串成流程](./for-everyday-users.zh-Hans.md#build-a-workflow) |
 | 一次改很多份文件，或改小工具 | **路线 B** | [B1 改一行，再还原](../tracks/cli/A1-cli-intro.zh-Hans.md) |
@@ -44,7 +44,7 @@
 - **Private Data（私人数据）**：公司、客户、员工或个人数据；没有政策和权限前不要交给新工具。
 - **Human Review（人工审查）**：人对照 Source，检查内容、语气、收件人和缺漏，再决定能否使用。
 - **App／Connector（服务内连接器）**：AI 服务连接 Gmail、Drive、Slack 等来源的桥。ChatGPT 已把 Connector 改称 App；其他服务仍可能使用 Connector。
-- **MCP Server（MCP 服务器）**：照 MCP 这套共用规范做好的程序。支持 MCP 的助手接上它，就能拿数据或用工具。它不是 ChatGPT App，也不代表公司已核准。
+- **MCP Server（MCP 服务器）**：照 MCP 这套共用规范做好的程序。支持 MCP 的助手接上它，就能拿数据或用工具。它不是 ChatGPT App，也不代表公司已批准。
 - **Workflow Automation（工作流自动化）**：条件一出现，系统就自动做事。例如有人提交表单，系统就新增一条待办。“有人提交表单”是触发条件（trigger），“新增待办”是要做的事（action）。
 - **Approval Gate（人工批准关卡）**：流程暂停，等人确认后才发邮件、发帖、改数据或删除内容。
 
@@ -101,13 +101,13 @@
 </thead>
 <tbody>
 <tr>
-<td align="left">偶尔整理公开或已核准的文字</td>
+<td align="left">偶尔整理公开或已批准的文字</td>
 <td align="left"><strong>一次性聊天</strong></td>
 <td align="left">同一件事开始反复做时</td>
 </tr>
 <tr>
 <td align="left">从公司 Gmail、Drive、Slack 或 Microsoft 365 找来源</td>
-<td align="left">组织核准的 <strong>App／Connector</strong></td>
+<td align="left">组织批准的 <strong>App／Connector</strong></td>
 <td align="left">现成连接器做不到且管理员同意自定义连接时</td>
 </tr>
 <tr>
@@ -124,10 +124,10 @@
 <a id="阅读"></a>
 ## 📖 必读
 1. [OpenAI — Connected apps in ChatGPT](https://help.openai.com/en/articles/11487775-connectors-in)：认识 App 能搜索、同步与执行哪些动作，以及方案、地区与管理员限制。
-2. [Anthropic — Skills、Connectors 与 Plugins 目录](https://support.claude.com/en/articles/14328846-browse-skills-connectors-and-plugins-in-one-directory)：先分清三种东西，不把安装当成安全核准。
+2. [Anthropic — Skills、Connectors 与 Plugins 目录](https://support.claude.com/en/articles/14328846-browse-skills-connectors-and-plugins-in-one-directory)：先分清三种东西，不把安装当成安全批准。
 3. [Google — Gemini Connected Apps](https://support.google.com/gemini/answer/14959807?co=GENIE.Platform%3DDesktop&hl=en)：确认管理员、账号与 Source 限制，并核对可能过时的回答。
 4. [Microsoft — Understand Copilot connectors](https://support.microsoft.com/en-us/microsoft-365-copilot/understand-copilot-connectors)：确认 connector 只会看到用户原本有权限的内容。
-5. [Model Context Protocol — Registry](https://modelcontextprotocol.io/registry/about)：Registry 目前是 Preview；metadata 与 namespace 验证不是代码安全审查。
+5. [Model Context Protocol — Registry](https://modelcontextprotocol.io/registry/about)：官方的 MCP Server 目录，还在预览（Preview）。上架只核对名称和基本资料，不代表代码通过安全审查。
 6. [Zapier — Classic Zaps quick start guide](https://help.zapier.com/hc/en-us/articles/22234847450893-Zap-workflows-quick-start-guide)：用 trigger、action、测试与发布理解自动化的基本形状。
 
 **选读 · Gemini agent for business** 可从 Google Workspace 启动多步任务。例如，先把 Gmail 里的待办整理进 Sheets，再由你核对。2026-12-09 起分批扩大到全球，开放时间因账号和组织而异。可设置来处理重复任务的 **minis** 仍是预览。([Google Cloud 说明](https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent)) <small>可用性核查 · 2026-12-11 UTC</small>
@@ -145,40 +145,42 @@
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="资源表（分类、用途与限制）">
 <table align="center"><thead><tr><th scope="col">分类</th><th scope="col">项目／文档</th><th scope="col">评分</th><th scope="col">用途</th><th scope="col">限制</th></tr></thead>
-<tbody><tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">AI 工作空间与组织内 App</th><td><div data-field="entry"><strong><a href="https://help.openai.com/en/articles/11487775-connectors-in">ChatGPT Apps</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">搜索来源或执行允许的动作</div></td><td><div data-field="status">商业；商业云服务</div><div data-field="limits">方案、地区与管理员决定功能；外部动作保留人工确认</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://support.claude.com/en/articles/14328846-browse-skills-connectors-and-plugins-in-one-directory">Claude directory</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">寻找 Skills、Connectors 与 Plugins</div></td><td><div data-field="status">商业；商业云服务</div><div data-field="limits">三者用途不同；组织数据先由管理员核准</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://support.google.com/gemini/answer/14959807?co=GENIE.Platform%3DDesktop&hl=en">Gemini Connected Apps</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">使用 Gmail、Drive、Calendar 等来源</div></td><td><div data-field="status">商业；商业云服务</div><div data-field="limits">取决于账号与管理员；回答要回到来源核对</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://support.microsoft.com/en-us/microsoft-365-copilot/understand-copilot-connectors">Microsoft 365 Copilot connectors</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">搜索 Microsoft 365 与核准的外部内容</div></td><td><div data-field="status">商业；商业云服务</div><div data-field="limits">只能看到原本有权限的内容；需要管理员设置</div></td></tr></tbody>
+<tbody><tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">AI 工作空间与组织内 App</th><td><div data-field="entry"><strong><a href="https://help.openai.com/en/articles/11487775-connectors-in">ChatGPT Apps</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">搜索来源或执行允许的动作</div></td><td><div data-field="status">商业；商业云服务</div><div data-field="limits">方案、地区与管理员决定功能；外部动作保留人工确认</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://support.claude.com/en/articles/14328846-browse-skills-connectors-and-plugins-in-one-directory">Claude directory</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">寻找 Skills、Connectors 与 Plugins</div></td><td><div data-field="status">商业；商业云服务</div><div data-field="limits">三者用途不同；组织数据先由管理员批准</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://support.google.com/gemini/answer/14959807?co=GENIE.Platform%3DDesktop&hl=en">Gemini Connected Apps</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">使用 Gmail、Drive、Calendar 等来源</div></td><td><div data-field="status">商业；商业云服务</div><div data-field="limits">取决于账号与管理员；回答要回到来源核对</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://support.microsoft.com/en-us/microsoft-365-copilot/understand-copilot-connectors">Microsoft 365 Copilot connectors</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">搜索 Microsoft 365 与批准的外部内容</div></td><td><div data-field="status">商业；商业云服务</div><div data-field="limits">只能看到原本有权限的内容；需要管理员设置</div></td></tr></tbody>
 <tbody><tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">工作流自动化</th><td><div data-field="entry"><strong><a href="https://github.com/n8n-io/n8n">n8n</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">自托管或云端连接服务与 AI</div></td><td><div data-field="status">活跃；Sustainable Use License</div><div data-field="limits">不是 MIT；自架安全、更新、备份与凭证由你负责</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://academy.make.com/courses/FoundationC01?pc=workflow">Make</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">用可视化 scenario 连接云服务</div></td><td><div data-field="status">商业；商业云服务</div><div data-field="limits">用测试数据；监控运行量、重试与费用</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://learn.microsoft.com/en-us/training/powerplatform/power-automate">Power Automate</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">在 Microsoft 生态建立 trigger 与 action</div></td><td><div data-field="status">商业；商业云服务</div><div data-field="limits">方案、connector 与数据政策由管理员控制</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://help.zapier.com/hc/en-us/articles/22234847450893-Zap-workflows-quick-start-guide">Zapier</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">快速建立云端 App 间的重复流程</div></td><td><div data-field="status">商业；商业云服务</div><div data-field="limits">发布前逐步测试；写回 trigger 来源可能造成无限循环</div></td></tr></tbody>
 <tbody><tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">可视化 AI builder</th><td><div data-field="entry"><strong><a href="https://github.com/langflow-ai/langflow">Langflow</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">把 AI、数据与工具流程画成节点</div></td><td><div data-field="status">活跃；MIT</div><div data-field="limits">Demo 能跑不等于 production 安全；仍需 auth、secret 与监控</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/langgenius/dify">Dify</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">用界面建立 AI workflow、知识库与应用</div></td><td><div data-field="status">活跃；修改版 Apache-2.0</div><div data-field="limits">多租户与移除品牌有额外商用条件</div></td></tr></tbody>
 <tbody><tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">知识工作空间</th><td><div data-field="entry"><strong><a href="https://github.com/khoj-ai/khoj">Khoj</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">自托管个人知识助手与文档问答</div></td><td><div data-field="status">活跃；AGPL-3.0</div><div data-field="limits">确认 AGPL 与数据设置；自托管后仍要管理模型与备份</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/lobehub/lobehub">LobeHub</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">部署聊天、知识库与团队 AI workspace</div></td><td><div data-field="status">活跃；LobeHub Community License</div><div data-field="limits">开发和分发衍生作品前确认商业授权</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/Mintplex-Labs/anything-llm">AnythingLLM</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">自托管文档问答、workspace 与 agent</div></td><td><div data-field="status">活跃；MIT</div><div data-field="limits">数据是否外发取决于模型供应商、embedder 与 connector 设置</div></td></tr></tbody>
-<tbody><tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">Skill 与协议入口</th><td><div data-field="entry"><strong><a href="https://github.com/obra/superpowers">superpowers</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">把头脑风暴、规划与检查做成可复用 Skill</div></td><td><div data-field="status">活跃；MIT</div><div data-field="limits">示例偏开发流程；它不是公司的人工批准关卡，使用前要改成你的规则</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://modelcontextprotocol.io/registry/about">官方 MCP Registry</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">查询公开 MCP Server 的标准 metadata</div></td><td><div data-field="status">Preview；官方 metadata 服务</div><div data-field="limits">namespace 验证不是安全审查，也不是推荐</div></td></tr></tbody></table>
+<tbody><tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">Skill 与协议入口</th><td><div data-field="entry"><strong><a href="https://github.com/obra/superpowers">superpowers</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">把头脑风暴、规划与检查做成可复用 Skill</div></td><td><div data-field="status">活跃；MIT</div><div data-field="limits">示例偏开发流程；它不是公司的人工批准关卡，使用前要改成你的规则</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://modelcontextprotocol.io/registry/about">官方 MCP Registry</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">查公开 MCP Server 登记的名称、版本和来源</div></td><td><div data-field="status">Preview；官方目录</div><div data-field="limits">核对过名称不等于安全；它不是安全审查，也不是推荐</div></td></tr></tbody></table>
 </div>
 
+## 🙋 账号、费用与常见问题
+
 <a id="可以建的流程按使用频率"></a>
-<details markdown="1"><summary>🧪 展开：进阶办公流程与产品经理用法</summary>
+<details markdown="1"><summary>🧪 进阶办公流程与产品经理用法</summary>
 
 | 工作 | 安全的第一版 | 之后再自动化 |
 |---|---|---|
-| Email 分流 | 导出几封已去标识的测试信，只生成分类与回信草稿 | 管理员核准来源后读取 inbox；寄出前保留人工批准关卡 |
+| Email 分流 | 导出几封已去标识的测试信，只生成分类与回信草稿 | 管理员批准来源后读取 inbox；发出前保留人工批准关卡 |
 | 会议 → Action Item | 用逐字稿生成可回查 Source sentence 的表格 | 写入 task 系统前，让主持人确认 Owner 与 Due date |
-| Weekly report | 人工提供已核准的指标，AI 只整理差异与待办 | 固定抓取数据后，仍保留来源链接与发送前审查 |
+| Weekly report | 人工提供已批准的指标，AI 只整理差异与待办 | 固定抓取数据后，仍保留来源链接与发送前审查 |
 | 产品需求 | 把虚构 feedback 分成问题、证据、假设与下一步 | 连接工单系统前，限制项目、字段与可执行的 action |
 | Knowledge Base | 先对少量文件提出分类草稿 | 批量改标签前先备份，并抽样核对错误分类 |
 </details>
-<details markdown="1"><summary>🔐 展开：账号、数据、权限与费用检查</summary>
+<details markdown="1"><summary>🔐 账号、数据、权限与费用检查</summary>
 
-- 询问组织是否核准工具、账号、地区和数据用途。
-- 只开放工作所需的最小权限；读写分开核准。
-- Secret 放 credential store 或环境变量，不贴进 prompt、文件或截图。
+- 询问组织是否批准工具、账号、地区和数据用途。
+- 只开放工作所需的最小权限；读写分开批准。
+- 密钥和密码放在工具保管密码的地方，不贴进对话、文件或截图。
 - 用虚构或去标识数据测试；高风险的动作保留人工批准关卡。
 - 查看方案、运行次数、模型与存储费用；设置预算提醒。
 - 不再使用时停止 workflow、撤销连接，并删除不需要的测试数据。
 </details>
-<details markdown="1"><summary>🧯 展开：替代方案与排错</summary>
+<details markdown="1"><summary>🧯 替代方案与排错</summary>
 
 - 找不到资料：先确认自己能否直接打开 Source，再查账号、日期范围、同步与管理员设置。
 - 重复创建任务：检查 trigger 是否会被自己的 action 再次触发，加入唯一 ID 或去重条件。
 - AI 补猜 Owner／Due date：要求每行附 Source sentence，缺资料就填 Needs confirmation。
 - 不确定要不要 MCP：先用服务内 App／Connector；只有现成桥接做不到时，再评估 MCP Server。
-- 自托管太重：先用组织已核准的云服务；自托管不是隐私与安全的捷径。
+- 自托管太重：先用组织已批准的云服务；自托管不是隐私与安全的捷径。
 </details>
 
 ## ✅ 完成检查与下一站

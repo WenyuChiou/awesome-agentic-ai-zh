@@ -246,27 +246,14 @@ AI 的说法有没有
 <table align="center"><thead><tr><th scope="col">分类</th><th scope="col">项目／文档</th><th scope="col">评分</th><th scope="col">用途</th><th scope="col">限制</th></tr></thead>
 <tbody><tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">开始与整理</th><td><div data-field="entry"><strong><a href="https://notebooklm.google.com/">Gemini Notebook（原 NotebookLM）</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">用来源问答并回到 citation</div></td><td><div data-field="status">正式可用；云服务</div><div data-field="limits">引用仍要逐条核对；私人数据先看政策</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://www.zotero.org/">Zotero</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">管理 PDF、metadata、笔记与引用</div></td><td><div data-field="status">正式可用；桌面／Web</div><div data-field="limits">解决来源管理，不替你判断研究质量</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/Future-House/paper-qa">paper-qa</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">用 Python 建立 citation-grounded literature RAG</div></td><td><div data-field="status">活跃；Apache-2.0</div><div data-field="limits">需设置模型与文献来源，质量仍要自行评测</div></td></tr></tbody>
 <tbody><tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">探索与写作</th><td><div data-field="entry"><strong><a href="https://github.com/assafelovic/gpt-researcher">gpt-researcher</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">多来源搜索与 research brief</div></td><td><div data-field="status">活跃；Apache-2.0</div><div data-field="limits">适合找候选来源，不是引用正确性的最后裁判</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/stanford-oval/storm">storm</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">整理多种观点，再写大纲与长文</div></td><td><div data-field="status">可用；MIT；更新较慢</div><div data-field="limits">使用前确认依赖与数据来源仍兼容</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/kaixindelele/ChatPaper">ChatPaper</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">中文 paper 摘要、翻译与写作辅助</div></td><td><div data-field="status">可用；CC BY-NC-ND 4.0</div><div data-field="limits">许可禁止商业使用，也禁止分发改编版本</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/MuiseDestiny/zotero-gpt">zotero-gpt</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">在 Zotero 中与文献互动</div></td><td><div data-field="status">可用；AGPL-3.0</div><div data-field="limits">插件与模型设置要另外维护</div></td></tr></tbody>
-<tbody><tr><th scope="rowgroup" rowspan="5" align="center" valign="middle" width="80">可重复与证据</th><td><div data-field="entry"><strong><a href="https://github.com/asreview/asreview">asreview</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">用 active learning 辅助系统性回顾筛选文献</div></td><td><div data-field="status">活跃；Apache-2.0</div><div data-field="limits">排序能省时间；纳入／排除理由仍需人工筛选并记录</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/treeverse/dvc">dvc</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">保存数据版本、模型和可重跑 pipeline</div></td><td><div data-field="status">活跃；Apache-2.0</div><div data-field="limits">需要 Git 与数据存储位置；版本不证明结论正确</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/mlflow/mlflow">mlflow</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">记录每次 run 的参数、指标、数据和产物</div></td><td><div data-field="status">活跃；Apache-2.0</div><div data-field="limits">有记录不等于实验有效；不要把密钥或受试者数据写入 tracking</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://zenodo.org/">Zenodo</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">保存并发布数据、代码和研究材料，取得 DOI</div></td><td><div data-field="status">正式可用；云服务</div><div data-field="limits">metadata 会公开；私人资料按机构规则去标识或使用核准环境</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/jupyterhub/repo2docker">repo2docker</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">从 repository 设置重建可运行研究环境</div></td><td><div data-field="status">活跃；BSD-3-Clause</div><div data-field="limits">container 能保存环境；仍需另存数据、硬件需求与外部服务</div></td></tr></tbody>
+<tbody><tr><th scope="rowgroup" rowspan="5" align="center" valign="middle" width="80">可重复与证据</th><td><div data-field="entry"><strong><a href="https://github.com/asreview/asreview">asreview</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">用 active learning 辅助系统性回顾筛选文献</div></td><td><div data-field="status">活跃；Apache-2.0</div><div data-field="limits">排序能省时间；纳入／排除理由仍需人工筛选并记录</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/treeverse/dvc">dvc</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">保存数据版本、模型和可重跑 pipeline</div></td><td><div data-field="status">活跃；Apache-2.0</div><div data-field="limits">需要 Git 与数据存储位置；版本不证明结论正确</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/mlflow/mlflow">mlflow</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">记录每次 run 的参数、指标、数据和产物</div></td><td><div data-field="status">活跃；Apache-2.0</div><div data-field="limits">有记录不等于实验有效；不要把密钥或受试者数据写入 tracking</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://zenodo.org/">Zenodo</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">保存并发布数据、代码和研究材料，取得 DOI</div></td><td><div data-field="status">正式可用；云服务</div><div data-field="limits">metadata 会公开；私人资料按机构规则去标识或使用已批准的环境</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/jupyterhub/repo2docker">repo2docker</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">从 repository 设置重建可运行研究环境</div></td><td><div data-field="status">活跃；BSD-3-Clause</div><div data-field="limits">container 能保存环境；仍需另存数据、硬件需求与外部服务</div></td></tr></tbody>
 <tbody><tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">研究自动化</th><td><div data-field="entry"><strong><a href="https://github.com/flonat/flonat-research">flonat-research</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="use">参考研究 skills、agents、hooks 与 LaTeX 流程</div></td><td><div data-field="status">活跃；MIT</div><div data-field="limits">基础设施示例，不适用于所有领域</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/SakanaAI/AI-Scientist-v2">AI-Scientist-v2</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">研究端到端 multi-agent 实验架构</div></td><td><div data-field="status">研究参考；custom source-code license</div><div data-field="limits">授权要求披露机器生成的科学稿件；作者仍要人工审查并负责</div></td></tr></tbody>
 <tbody><tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" width="80">历史</th><td><div data-field="entry"><strong><a href="https://github.com/langchain-ai/open_deep_research">open_deep_research</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="use">阅读早期 deep-research agent 架构</div></td><td><div data-field="status">已封存；MIT</div><div data-field="limits">只作历史参考，不是新项目的现行默认</div></td></tr></tbody></table>
 </div>
 
-## ✅ 完成检查与下一站
-- [ ] 我能说明 51.5% 在算什么，并指出原文位置。
-- [ ] 我用一张表比较两篇论文，写出一句能验证的研究问题。
-- [ ] 我逐一核对了三个答案和引用的原文。
-- [ ] 我能分出哪些是作者说的，哪些只是助手的推测。
-- [ ] 我没有上传未获允许的 Private Data。
-- [ ] 我保存了来源、问题、工具、日期与自己的判断。
+## 🙋 时间、费用与常见问题
 
-**下一站，挑一个。**
-
-- 每周都有新论文：把核对步骤[做成 Skill](./for-everyday-users.zh-Hans.md#make-a-skill)。
-- 文献太多：走路线 C，从 [C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md) 学到 [C2](../stages/06-memory-rag.zh-Hans.md)。
-- 想知道答对几题：看 [C4 的评测](../stages/07-multi-agent-production.zh-Hans.md)。
-- 想接书目软件：先问[五个问题](../stages/05-claude-code-ecosystem.zh-Hans.md#before-you-connect)，再查 [MCP／Skills 目录](../resources/mcp-skills-catalog.zh-Hans.md)。
-
-<details markdown="1"><summary>⏱ 展开：时间、账号、费用与数据安全</summary>
+<details markdown="1"><summary>⏱ 时间、账号、费用与数据安全</summary>
 
 查 51.5% 只要几分钟，再练一次约需 20–40 分钟。使用私人数据前，请先查看机构审查委员会（Institutional Review Board，IRB）的要求、机构政策、合同和工具条款，并确认数据所有者已同意。
 
@@ -275,7 +262,7 @@ AI 的说法有没有
 付费功能、配额与机构账号规则会变化。开始前查看官方页面，教材不保存容易过期的固定价格。
 </details>
 <a id="研究流程-marketplace"></a><a id="multi-llm-研究组合本-repo-维护者的研究-setup"></a><a id="multi-agent-for-research"></a><a id="必练流程按使用频率"></a>
-<details markdown="1"><summary>🧪 展开：把单篇练习变成可重跑研究流程</summary>
+<details markdown="1"><summary>🧪 把单篇练习变成可重跑研究流程</summary>
 
 ### 文献 inbox
 
@@ -295,15 +282,30 @@ AI 的说法有没有
 
 逐一核对 claim、citation、表格、图、代码与期刊规范。AI 可以提供第二双眼睛；作者仍要做最后判断，并按期刊政策披露使用方式。
 </details>
-<details markdown="1"><summary>🧯 展开：常见错误、替代方案与排错</summary>
+<details markdown="1"><summary>🧯 常见错误、替代方案与排错</summary>
 
 | 问题 | 先怎么做 |
 |---|---|
 | 点开引用，内容不支持答案 | 把句子标为未支持，再缩小问题。不要换一个看似相关的引用硬补 |
 | 工具读不到扫描 PDF | 先做 OCR，再抽查页码与公式有没有坏掉 |
 | 多篇 paper 的结论混在一起 | 要求每个 claim 都列 paper 名称、页码或段落，再做 synthesis |
-| 资料不能上传云端 | 使用机构批准环境；必要时看 [C2](../stages/06-memory-rag.zh-Hans.md) 的本机 RAG 路线 |
+| 资料不能上传云端 | 使用机构批准的环境；必要时看 [C2](../stages/06-memory-rag.zh-Hans.md) 的本机 RAG 路线 |
 | 自动化太复杂 | 回到“一篇 paper、三个问题、逐条核对”，确认小流程可靠后再加工具 |
 
 工具可以协助整理数据。你仍要遵守 IRB 和数据管理规定，用专业知识判断研究结论，并为自己署名的内容负责。
 </details>
+
+## ✅ 完成检查与下一站
+- [ ] 我能说明 51.5% 在算什么，并指出原文位置。
+- [ ] 我用一张表比较两篇论文，写出一句能验证的研究问题。
+- [ ] 我逐一核对了三个答案和引用的原文。
+- [ ] 我能分出哪些是作者说的，哪些只是助手的推测。
+- [ ] 我没有上传未获允许的 Private Data。
+- [ ] 我保存了来源、问题、工具、日期与自己的判断。
+
+**下一站，挑一个。**
+
+- 每周都有新论文：把核对步骤[做成 Skill](./for-everyday-users.zh-Hans.md#make-a-skill)。
+- 文献太多：走路线 C，从 [C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md) 学到 [C2](../stages/06-memory-rag.zh-Hans.md)。
+- 想知道答对几题：看 [C4 的评测](../stages/07-multi-agent-production.zh-Hans.md)。
+- 想接书目软件：先问[五个问题](../stages/05-claude-code-ecosystem.zh-Hans.md#before-you-connect)，再查 [MCP／Skills 目录](../resources/mcp-skills-catalog.zh-Hans.md)。

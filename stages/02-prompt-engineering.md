@@ -41,7 +41,7 @@
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="2">說明期待</th><td><strong>Example（範例）</strong></td><td>示範你想要的格式。</td><td>第三天｜上午看展｜下午兩點到三點休息</td></tr>
-    <tr><td><strong>Eval（評估）</strong></td><td>按事先訂好的標準檢查結果（Evaluation）。</td><td>每天都留足一小時休息了嗎？</td></tr>
+    <tr><td><strong>Eval（評測）</strong></td><td>按事先訂好的標準檢查結果（Evaluation）。</td><td>每天都留足一小時休息了嗎？</td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="3">決定示範幾次</th><td><strong>Zero-Shot（零範例）</strong></td><td>只說要求，不給範例。</td><td>先看助手自己怎麼排行程。</td></tr>
@@ -64,10 +64,10 @@
 <details markdown="1">
 <summary>時間、程式設定與費用</summary>
 
-想連程式一起試，可以留 2–3 小時。先跑通 [Stage 1 的練習 1](01-llm-basics.md#練習-1llm-apihello-world)，這裡的程式用同樣的方式執行。再選一條路。
+想連程式一起試，可以留 2–3 小時。先跑通 [Stage 1 的練習 1](01-llm-basics.md#練習-1用程式問模型一句話)，這裡的程式用同樣的方式執行。再選一種跑法。
 
-- **Path A**　在自己的電腦用 Ollama 跑 `gemma4:e4b`，模型 API 費用是 `$0`。
-- **Path B**　用 Anthropic API 跑 `claude-haiku-4-5`，每次按輸入與輸出用量計費。建議每個練習最多花 `$0.05`，整章合計最多 `$0.10`。請自己留意用量，程式不會自動停下來。
+- **本機版**　在自己的電腦用 Ollama 跑 `gemma4:e4b`，模型 API 費用是 `$0`。
+- **雲端版**　用 Anthropic API 跑 `claude-haiku-4-5`，每次按輸入與輸出用量計費。建議每個練習最多花 `$0.05`，整章合計最多 `$0.10`。請自己留意用量，程式不會自動停下來。
 
 </details>
 
@@ -119,7 +119,7 @@
 
 **程式選讀**　先用程式裡的四格寫法，看看「我被扣款兩次」能不能分到帳務（`billing`）。
 
-> **練習預算**　本機 Path A 的 API 費用是 `$0`。雲端 Path B 用 Haiku 4.5，按用量計費。建議這題最多 `$0.05`，整章最多 `$0.10`。改用 Haiku 5.5 前請先看升級說明。
+> **練習預算**　本機版的 API 費用是 `$0`。雲端版用 Haiku 4.5，按用量計費。建議這題最多 `$0.05`，整章最多 `$0.10`。改用 Haiku 5.5 前請先看升級說明。
 
 <details markdown="1">
 <summary>用 Python 執行：本機 Ollama 或雲端 Anthropic</summary>
@@ -128,7 +128,7 @@
 
 寫程式時，用**訊息角色（Message Role）** 標記誰在說話。這裡把四格都放進 `user`，也就是使用者的訊息。有些服務也支援 `system` 或 `developer` 來設定長期規則。角色會影響指令衝突時的優先順序。
 
-**Path A — Ollama**
+**本機版 — Ollama**
 
 ```python
 from openai import OpenAI
@@ -146,7 +146,7 @@ reply = client.chat.completions.create(
 print(reply.choices[0].message.content)
 ```
 
-**Path B — Anthropic**
+**雲端版 — Anthropic**
 
 第一次練習請照下面的 Haiku 4.5 範例跑。想換 Haiku 5.5，先看程式下方的升級說明。
 
@@ -257,7 +257,7 @@ print(reply.content[0].text)
 
 **完成條件**　記下兩輪的分數和答錯的題號。兩輪同分，也看看錯的是不是同一題。
 
-**程式預算**　Path A 的 API 費用是 `$0`。Path B 每次按用量計費，這題建議最多 `$0.05`，整章合計最多 `$0.10`。
+**程式預算**　本機版的 API 費用是 `$0`。雲端版每次按用量計費，這題建議最多 `$0.05`，整章合計最多 `$0.10`。
 
 ### 練習 3：Iterative Refinement（一次只改一件事）
 
@@ -289,7 +289,7 @@ print(reply.content[0].text)
 
 > 記錄範例（假設的分數）　原本 5/6。補上發票規則後變成 6/6。第 4 題從 `other` 改成 `billing`，其餘五題都沒變。
 
-**程式預算**　Path A 的 API 費用是 `$0`。Path B 按用量計費，這題建議最多 `$0.05`。整章合計到 `$0.10` 就先停。
+**程式預算**　本機版的 API 費用是 `$0`。雲端版按用量計費，這題建議最多 `$0.05`。整章合計到 `$0.10` 就先停。
 
 <details markdown="1">
 <summary>如果還是分錯了呢？</summary>
@@ -400,6 +400,7 @@ python starter.py
 
 <small>模型與資源查核 · 2026-12-18 UTC</small>
 
+<a id="-進階往上還有哪幾層"></a>
 ## 🔭 進階：提示詞之外還要顧什麼
 
 <details markdown="1">

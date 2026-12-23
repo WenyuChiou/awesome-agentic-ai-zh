@@ -8,6 +8,7 @@
 
 ---
 
+<a id="how-to-read-this-doc"></a>
 ## How to use this page
 
 The three topics stand alone. Go straight to the one you need:
@@ -33,6 +34,7 @@ A subagent’s settings file goes in `.claude/agents/<name>.md`. The block at th
 
 Here are four common problems and how to fix them:
 
+<a id="bug-1-the-description-is-too-abstract-so-claude-does-not-know-when-to-dispatch-it"></a>
 ### Problem 1: Too vague, so Claude can’t tell when to use it
 
 ❌ **Before**:
@@ -53,6 +55,7 @@ description: Use proactively when the user has staged ≥ 50 lines of changes an
 
 ---
 
+<a id="bug-2-proactively-is-present-but-the-condition-is-too-broad"></a>
 ### Problem 2: It says `proactively`, but covers too much
 
 ❌ **Before**:
@@ -73,6 +76,7 @@ description: Use proactively when a commit is about to land that modifies authen
 
 ---
 
+<a id="bug-3-proactively-is-missing-so-the-subagent-can-only-wait-passively"></a>
 ### Problem 3: No `proactively`, so it waits for you
 
 ❌ **Before**:
@@ -96,6 +100,7 @@ description: Code reviewer. Use proactively when staged changes touch test files
 
 ---
 
+<a id="bug-4-the-description-is-too-long-for-the-pickers-preferences"></a>
 ### Problem 4: So long that the point gets lost
 
 ❌ **Before** (everything goes in):
@@ -135,6 +140,7 @@ When you want to use two or more subagents, start with these three setups:
 
 > Ask one question first: does the next step wait for a result? If not, use A. If it does, use B. Use C only when the job you handed off has to be split again.
 
+<a id="pattern-a--parallel-isolation-most-common-and-simplest"></a>
 ### Pattern A: At the same time (most common and simplest)
 
 **When to use it**: The jobs are **separate** and don’t wait for each other. For example:
@@ -150,6 +156,7 @@ When you want to use two or more subagents, start with these three setups:
 
 ---
 
+<a id="pattern-b--pipeline-chaining-multi-step-collaboration"></a>
 ### Pattern B: One after another
 
 **When to use it**: A step needs the result of the step before it. For example:
@@ -182,6 +189,7 @@ When you want to use two or more subagents, start with these three setups:
 
 ---
 
+<a id="how-to-choose-among-the-3-patterns"></a>
 ### Which setup fits?
 
 <div align="center" markdown="1">
@@ -204,6 +212,7 @@ When you want to use two or more subagents, start with these three setups:
 > 📌 Before you hand off work, go through the [three checks in B4, section 5.5](../stages/05-claude-code-ecosystem.en.md#subagent-preflight-checks).
 > If a subagent doesn’t do what you expected, check these **5 places** in order.
 
+<a id="debug-entry-point-1-confirm-claude-code-can-see-your-agent"></a>
 ### Check 1: Can Claude Code see it?
 
 Ask in the Claude Code conversation:
@@ -220,6 +229,7 @@ The answer should include the name you wrote. If it doesn’t, look for one of t
 
 ---
 
+<a id="debug-entry-point-2-confirm-the-description-can-be-selected"></a>
 ### Check 2: Does the description say when to use it?
 
 Describe a moment when it should step in, but don’t say its name. See which one Claude picks. If yours checks code, for example, finish a change and say:
@@ -236,6 +246,7 @@ If Claude didn’t pick it, go back to [the description in §1](#description):
 
 ---
 
+<a id="debug-entry-point-3-confirm-tool-permissions-are-correct"></a>
 ### Check 3: Does it have the tools it needs?
 
 If it reports “I don’t have access to X tool,” something is missing from the `tools:` list.
@@ -256,6 +267,7 @@ tools:
 
 ---
 
+<a id="debug-entry-point-4-confirm-the-model-is-not-silently-burning-money"></a>
 ### Check 4: Is it using a more expensive model?
 
 Without `model`, a subagent uses the same model as the main conversation. For simple lookups, you can choose a smaller model, then compare the usage records.
@@ -275,6 +287,7 @@ To see how much you’ve used, type `/usage` in Claude Code.
 
 ---
 
+<a id="debug-entry-point-5-confirm-the-prompt-is-self-contained"></a>
 ### Check 5: Is the task written out in full?
 
 A subagent **can’t see your earlier conversation**. It starts from scratch every time.
@@ -298,6 +311,7 @@ This one says it all: where to look, what to look for and how to report back.
 
 ---
 
+<a id="5-point-quick-check"></a>
 ### Quick lookup
 
 <div align="center" markdown="1">

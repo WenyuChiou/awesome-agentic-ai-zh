@@ -186,23 +186,23 @@ SECTION_HEADINGS = {
 EXERCISE_HEADINGS = {
     "zh-TW": [
         "### 練習 1：從 100 句話找出意思最接近的 5 句",
-        "### 練習 2：把 Embedding 放進 Vector Database",
-        "### 練習 3：比較三種 Chunking 方法",
-        "### 練習 4：串起完整 RAG",
+        "### 練習 2：存進向量資料庫，按意思找",
+        "### 練習 3：同一份文件，三種切法",
+        "### 練習 4：先找資料，再請模型回答（RAG）",
         "### 練習 5：記住一項偏好",
     ],
     "en": [
         "### Exercise 1: Find the 5 closest matches in 100 sentences",
-        "### Exercise 2: Put embeddings in a vector database",
-        "### Exercise 3: Compare three chunking methods",
-        "### Exercise 4: Connect a complete RAG pipeline",
+        "### Exercise 2: Search by meaning in a vector database",
+        "### Exercise 3: Cut one document three ways",
+        "### Exercise 4: Find facts first, then answer (RAG)",
         "### Exercise 5: Remember a preference",
     ],
     "zh-Hans": [
         "### 练习 1：从 100 句话找出意思最接近的 5 句",
-        "### 练习 2：把 Embedding 放进 Vector Database",
-        "### 练习 3：比较三种 Chunking 方法",
-        "### 练习 4：串起完整 RAG",
+        "### 练习 2：存进向量数据库，按意思找",
+        "### 练习 3：同一份文档，三种切法",
+        "### 练习 4：先找资料，再请模型回答（RAG）",
         "### 练习 5：记住一项偏好",
     ],
 }

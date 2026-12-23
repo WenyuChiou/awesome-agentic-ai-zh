@@ -5,7 +5,7 @@
 <a id="find-a-project"></a>
 <a id="-怎么找现成的开源工具"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" alt=""> 选修：点开推荐的工具，怎么看它适不适合我？
+## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> 选修：点开推荐的工具，怎么看它适不适合我？
 
 **GitHub** 是大家分享代码和教材的网站。查看公开项目不用注册。
 
@@ -15,7 +15,7 @@
 
 <a id="share-changes"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/branches.webp" width="28" height="28" alt=""> 选修：和别人一起改文档
+## <img class="course-symbol" src="../resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> 选修：和别人一起改文档
 
 发现错字？看看在哪里可以告诉作者，或自己动手修改。
 
@@ -145,7 +145,7 @@ git pull --ff-only
 
 <a id="-精选学习资源"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" alt=""> 精选学习资源
+## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> 精选学习资源
 
 星星表示建议阅读顺序。⭐⭐⭐⭐⭐ 必读、⭐⭐⭐⭐ 推荐、⭐⭐⭐ 备查。
 
@@ -161,6 +161,7 @@ git pull --ff-only
 
 <small>学习资源核查：2026-08-27 UTC</small>
 
-## 下一步
+<a id="下一步"></a>
+## 🚀 下一步
 
 想自己查资料？试试[用 Python 查 GitHub 账号的追踪者人数](first-python.zh-Hans.md#first-local-exercise)。也可以[回到 Stage 0](../stages/00-foundations.zh-Hans.md)，或到 [C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md) 看助手怎么使用天气工具。

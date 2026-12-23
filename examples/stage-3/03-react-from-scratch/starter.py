@@ -1,5 +1,5 @@
 """
-練習 3：從零實作 ReAct（不用 framework）— starter.py（Path A、Ollama 預設）
+練習 3：自己寫迴圈，查完再算（ReAct）— 本機版（Ollama 預設）
 
 用一小段 Python 把「assistant 文字 → Tool Call → Tool Result」迴圈寫出來。
 不要 LangChain、不要 LangGraph，就是純 while loop。

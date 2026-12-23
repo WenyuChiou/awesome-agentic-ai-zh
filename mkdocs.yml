@@ -20,6 +20,7 @@ extra_javascript:
   - docs/javascripts/banner-motion.js
   - docs/javascripts/header-controls.js
   - docs/javascripts/reading-tables.js
+  - docs/javascripts/sections.js
   - docs/javascripts/study-plan.js
 
 exclude_docs: |
@@ -41,7 +42,6 @@ theme:
     - navigation.footer
     - navigation.instant
     - navigation.instant.progress
-    - navigation.tracking
     - search.suggest
     - search.highlight
     - search.share

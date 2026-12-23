@@ -21,7 +21,7 @@
 
 这四章用手机就能学。想写程序，再看当中的程序范例。
 
-- [ ] [**Stage 0 — 认识 AI 智能体**](stages/00-foundations.zh-Hans.md)　我能举例说明什么是个人 AI 智能体，也用三笔餐费算出花了多少、能报销多少。
+- [ ] [**Stage 0 — 认识 AI 智能体**](stages/00-foundations.zh-Hans.md)　我能举例说明什么是个人助手，也用三笔餐费算出花了多少、能报销多少。
 - [ ] [**Stage 1 — 认识语言模型**](stages/01-llm-basics.zh-Hans.md)　我能解释为什么提到下雨，模型更容易想到雨伞，也知道去哪里查闭馆日期。
 - [ ] [**Stage 2 — 提示词设计**](stages/02-prompt-engineering.zh-Hans.md)　我用提示词安排过东京行程，改了一个条件，再核对结果。
 - [ ] [**Stage 3 — 工具、连接、技能与记忆**](stages/tools-and-skills.zh-Hans.md)　我能分清哪些事要用工具、连账号或先问我，也用过一次步骤卡。
@@ -81,19 +81,20 @@
 
 > 选一个跟你的工作或生活有关的角色，试着用刚学到的方法解决自己的问题。
 
-- [ ] <img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" alt=""> [**研究人员**](branches/for-researcher.zh-Hans.md)
-- [ ] <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" alt=""> [**开发者**](branches/for-developer.zh-Hans.md)
-- [ ] <img class="course-symbol" src="resources/ui/course/teacher.webp" width="28" height="28" alt=""> [**教师**](branches/for-teacher.zh-Hans.md)
-- [ ] <img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" alt=""> [**知识工作者**](branches/for-knowledge-worker.zh-Hans.md)
-- [ ] <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" alt=""> [**日常用户**](branches/for-everyday-users.zh-Hans.md)
+- [ ] <img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" align="absmiddle" alt=""> [**研究人员**](branches/for-researcher.zh-Hans.md)
+- [ ] <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" align="absmiddle" alt=""> [**开发者**](branches/for-developer.zh-Hans.md)
+- [ ] <img class="course-symbol" src="resources/ui/course/teacher.webp" width="28" height="28" align="absmiddle" alt=""> [**教师**](branches/for-teacher.zh-Hans.md)
+- [ ] <img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" align="absmiddle" alt=""> [**知识工作者**](branches/for-knowledge-worker.zh-Hans.md)
+- [ ] <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> [**日常用户**](branches/for-everyday-users.zh-Hans.md)
 
 ---
 
 <a id="结业专题--capstone"></a>
 
-## 结业项目 / Capstone
+<a id="结业项目--capstone"></a>
+## 结业专题 / Capstone
 
-结业项目选一条路线就好。 [查看题目和评分表](CAPSTONE.zh-Hans.md)
+结业专题选一条路线就好。 [查看题目和评分表](CAPSTONE.zh-Hans.md)
 
 - [ ] **路线 A、B 专题** — 我核对了两批信和商品页，更新同一份 Excel，能说明两版周报为什么不同。 [看题目](CAPSTONE.zh-Hans.md#track-a-project)
 - [ ] **路线 C 专题** — 我做了一个比价工具。它会等我确认才改表。更新失败能回到上一版。别人照着做也能得到一样的结果。 [看题目](CAPSTONE.zh-Hans.md#track-b-project)
@@ -112,7 +113,7 @@
 
 想让助手操作网页，三条路线都可以选修[最后一章](stages/08-agent-interfaces.zh-Hans.md)。
 
-可以选一个角色练习，也可以直接看[结业项目（Capstone）](CAPSTONE.zh-Hans.md)。
+可以选一个角色练习，也可以直接看[结业专题（Capstone）](CAPSTONE.zh-Hans.md)。
 
 ---
 

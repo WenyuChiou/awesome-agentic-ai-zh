@@ -23,7 +23,7 @@
 
 - 看過 [Stage 1](01-llm-basics.md) 和 [Stage 2](02-prompt-engineering.md)，知道助手會猜錯，自己也會把要求說清楚。
 - 用手機和平常的 AI 助手就能做，不用寫程式。
-- 大約 40 分鐘，免費版就夠，花費 $0。
+- 約 40 分鐘，免費版就夠，花費 $0。
 
 ## 🧩 先認識九個核心詞
 
@@ -112,14 +112,14 @@
 先不要動手。
 ```
 
-建議自己先想一遍，再看答案。
+先自己想一遍，再看答案。
 
 | 這件事 | 需要什麼 |
 |:---|:---|
 | 把食譜縮成三個步驟 | 直接做。你把食譜貼上就行。 |
 | 查超市幾點關門 | 用工具查。查到後，看是不是店家自己的公告。 |
 | 看購物清單 | 連接帳號。你沒同意，它就看不到。 |
-| 買一盒蛋 | 先問你。看過數量、總價和送貨時間，再決定。 |
+| 買一盒蛋 | 先問你，也要先連帳號。看過數量、總價和送貨時間，再決定。 |
 
 **如果它說「蛋已經買好了」呢？** 你沒有連任何帳號，它買不到。以後連了帳號，也建議看訂單，別只看它怎麼說。
 
@@ -152,14 +152,14 @@
 
 **它選了辣的菜？** 多半是這個助手沒有記憶功能，或這次沒存到。可以把第一段存在手機筆記，每次和菜單一起貼上。
 
-**③ 請它忘掉。** 說「忘掉我不吃辣」，再開新對話問「你記得我不吃什麼嗎？」。能打開記憶清單的話，建議也去看一眼。
+**③ 請它忘掉。** 說「忘掉我不吃辣」，再開新對話問「你記得我不吃什麼嗎？」。它應該說不記得。還記得的話，到設定刪掉這筆記憶和第 ① 步的對話。
 
 **哪些事適合請它記住？**
 
 - **小習慣可以記。** 密碼、病歷和別人的私事，建議都不要。
 - **會過敏的東西，每次都再說一次。** 助手可能漏看，這種錯不能賭。
 - **會變的事，用到時再查。** 例如超市幾點關門。
-- **刪掉對話，不等於刪掉記憶。** 記憶通常要另外刪。
+- **刪掉對話，記憶還在。** 要另外刪。
 
 <a id="step-card"></a>
 ### 練習 3：用一張步驟卡，再看 Skill 長什麼樣子
@@ -207,7 +207,7 @@ description: >-
 
 `>-` 只是讓說明可以換行寫。有些助手能在對話裡幫你存，有些要上傳檔案。還沒有這個功能的話，可以把步驟卡存在手機筆記，要用時再貼。
 
-想再試？換一道菜再貼一次，看清單還對不對。走路線 A 的 [A3](../branches/for-everyday-users.md#make-a-skill)，會自己做一張，再多試幾次。
+想再試？換一道菜，看清單還對不對。路線 A 的 [A3](../branches/for-everyday-users.md#make-a-skill) 會自己做一張。
 
 **用別人分享的 Skill 前，建議先打開看過。** 就像陌生人給的食譜，裡面寫什麼，助手都可能照做。
 
@@ -220,7 +220,7 @@ description: >-
 <thead><tr><th scope="col">分類</th><th scope="col">專案／文件</th><th scope="col">評分</th><th scope="col">用途</th><th scope="col">限制</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">技能</th><td><div data-field="entry"><strong><a href="https://agentskills.io/">Agent Skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">查 <code>SKILL.md</code> 要寫什麼、怎麼給不同助手用</div></td><td><div data-field="limits">格式相同，各家放檔案的位置不一樣</div></td></tr>
-<tr><td><div data-field="entry"><strong><a href="https://github.com/anthropics/skills">Anthropic Skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">打開現成的 Skill，看別人怎麼寫</div></td><td><div data-field="limits">授權各自不同，先看資料夾裡的說明</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://github.com/anthropics/skills">Anthropic Skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">打開現成的 Skill，看別人怎麼寫</div></td><td><div data-field="limits">授權各自不同，先看資料夾裡的說明</div></td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" width="80">連接</th><td><div data-field="entry"><strong><a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities">Claude 連接器說明</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">看連接器能讀什麼、能改什麼，怎麼解除</div></td><td><div data-field="limits">只講 Claude，其他助手的按鈕不同</div></td></tr>
@@ -239,7 +239,7 @@ description: >-
 - [ ] 我能各舉一個例子，說出什麼交給記憶、規則和 Skill。
 
 <a id="next-steps"></a>
-## 接下來走哪一條？
+## 🧭 接下來走哪一條？
 
 觀念都一樣，只是動手的地方不同。
 

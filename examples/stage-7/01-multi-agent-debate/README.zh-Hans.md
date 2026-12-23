@@ -2,7 +2,7 @@
   <a href="./README.md">繁體中文</a> | <strong>简体中文</strong> | <a href="./README.en.md">English</a>
 </div>
 
-# 进阶选修：让三个 Agent 一起辩论
+# 进阶选修：两个 Agent 辩论，第三个裁决
 
 你会做出三个角色：PRO 说“赞成”、CON 说“反对”，Judge 看完两边再选一边。
 
@@ -28,7 +28,7 @@ uv venv --python 3.11 --seed .venv
 看到两份 `🎉`，就代表三次调用、空回复检查和 Judge 格式都通过。测试使用假回复，不会连接到模型。
 
 <details markdown="1">
-<summary>Path A：用 Ollama 实际辩论</summary>
+<summary>本地版：用 Ollama 实际辩论</summary>
 
 1. 安装 [Ollama](https://ollama.com/) 并打开。需要手动启动时，**另开一个终端**运行 `ollama serve`，让那个窗口保持打开。
 2. 回到原来的窗口，下载模型并运行：
@@ -43,7 +43,7 @@ Ollama 不收模型 API 费，但下载时间、电力与电脑硬件仍有成�
 </details>
 
 <details markdown="1">
-<summary>Path B：用 Anthropic 比较结果与预算</summary>
+<summary>云端版：用 Anthropic 比较结果与预算</summary>
 
 ```powershell
 $env:ANTHROPIC_API_KEY = "粘贴你的密钥"
@@ -56,7 +56,7 @@ $env:ANTHROPIC_API_KEY = "粘贴你的密钥"
 估算费用 = (input_tokens × $1 / 1M) + (output_tokens × $5 / 1M)
 ```
 
-这是估算公式，不是帐单保证。第一次练习前，可在 Anthropic Console 把供应商 spend limit 设成 `$1`；完成后移除 PowerShell 内的密钥。
+这是估算公式，不是账单保证。第一次练习前，可在 Anthropic Console 把供应商 spend limit 设成 `$1`；完成后移除 PowerShell 内的密钥。
 
 </details>
 
@@ -64,7 +64,7 @@ $env:ANTHROPIC_API_KEY = "粘贴你的密钥"
 <details markdown="1">
 <summary>macOS／Linux 指令</summary>
 
-先跑测试，再用 Ollama 试一次。这条路不花模型费。
+先跑测试，再用 Ollama 试一次。本地版不花模型费。
 
 ```bash
 uv venv --python 3.11 --seed .venv
@@ -133,6 +133,6 @@ PRO 与 CON 都只看原题。Judge 才会看到原题和两份论点：
 - ⭐⭐⭐⭐⭐ [Anthropic：Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)：先判断单 Agent 是否已足够，再增加协作。
 - ⭐⭐⭐⭐ [Microsoft AutoGen](https://github.com/microsoft/autogen)：已归档，适合查旧有多 Agent 设计。
 
-完整清单见 [C4 精选 Projects](../../../stages/07-multi-agent-production.zh-Hans.md#-精选-projects范本--sdk--工具-collection)。
+完整清单见 [C4 精选 Projects](../../../stages/07-multi-agent-production.zh-Hans.md#-精选-projects)。
 
 <small>模型、价格、依赖包与链接核查：2026-08-28 UTC。AutoGen：2026-11-21 UTC。</small>

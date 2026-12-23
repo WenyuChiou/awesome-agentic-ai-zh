@@ -28,7 +28,7 @@ uv venv --python 3.11 --seed .venv
 看到兩份 `🎉`，代表 200、422、429、502、503 與輸入界線都有離線測試。TestClient 不會開真實網路 port。
 
 <details markdown="1">
-<summary>Path A：在本機啟動 Ollama API</summary>
+<summary>本機版：用 Ollama 啟動 API</summary>
 
 先打開 Ollama。需要手動啟動時，**另開一個終端機**執行 `ollama serve`，讓那個視窗保持開著，再回到原來的視窗。
 
@@ -50,7 +50,7 @@ Ollama 不收模型 API 費，但硬體、電力和時間仍有成本。
 </details>
 
 <details markdown="1">
-<summary>Path B：在本機啟動 Anthropic API</summary>
+<summary>雲端版：用 Anthropic 啟動 API</summary>
 
 ```powershell
 $env:ANTHROPIC_API_KEY = "貼上你的金鑰"
@@ -71,7 +71,7 @@ $env:ANTHROPIC_API_KEY = "貼上你的金鑰"
 <details markdown="1">
 <summary>macOS／Linux 指令</summary>
 
-先跑測試，再用 Ollama 試一次。這條路不花模型費。
+先跑測試，再用 Ollama 試一次。本機版不花模型費。
 
 ```bash
 uv venv --python 3.11 --seed .venv
@@ -134,7 +134,7 @@ export ANTHROPIC_API_KEY="貼上你的金鑰"
 docker build -t stage7-agent-api .
 ```
 
-Ollama Path A：
+本機版（Ollama）：
 
 ```powershell
 docker run --rm --read-only --tmpfs /tmp `
@@ -143,7 +143,7 @@ docker run --rm --read-only --tmpfs /tmp `
   stage7-agent-api
 ```
 
-Anthropic Path B：
+雲端版（Anthropic）：
 
 ```powershell
 docker run --rm --read-only --tmpfs /tmp `
@@ -197,6 +197,6 @@ docker run --rm --read-only --tmpfs /tmp \
 - ⭐⭐⭐⭐ [`awesome-harness-engineering`](https://github.com/ai-boost/awesome-harness-engineering)：需要更多 harness pattern 時使用。
 - ⭐⭐⭐⭐⭐ [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)：章節式 Agent production 背景。
 
-完整清單見 [C4 精選 Projects](../../../stages/07-multi-agent-production.md#-精選-projects範本--sdk--工具-collection)。
+完整清單見 [C4 精選 Projects](../../../stages/07-multi-agent-production.md#-精選-projects)。
 
 <small>模型、價格、套件、部署文件與連結查核：2026-08-28 UTC。</small>

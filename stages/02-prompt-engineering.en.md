@@ -8,13 +8,13 @@ On a five-day trip to Tokyo, two sights a day sounds just right to you. Your fri
 
 <a href="#tokyo-practice" target="_self">Try planning the trip</a>
 
-## 📌 Learning Goals
+## 📌 Learning goals
 
 - Describe the task, its limits and the result you want.
 - Check the itinerary against your request.
 - Decide when to reword a request, add details or check a fact.
 
-## 🧩 Core Terms First
+## 🧩 Core terms first
 
 The message you give your assistant is a **prompt**. Replace “take it easy” with “at most two sights a day and an hour off each afternoon.” Now you can check the plan.
 
@@ -57,21 +57,22 @@ Writing a request, trying it and revising it based on the result is **prompt eng
 
 ![Top row, the goal, data, rules and output for five days in Tokyo. Bottom row, show one day, check the breaks, fix one thing, then try again. No example is Zero-Shot, one is One-Shot, a few is Few-Shot.](../resources/diagrams/prompt-engineering-map.en.png)
 
-## 🚪 Entry Conditions
+<a id="-entry-conditions"></a>
+## 🚪 Entry requirements
 
 Use your usual chat assistant. Use only fictional customer messages.
 
 <details markdown="1">
 <summary>Time, setup, and costs</summary>
 
-If you’d like to try the code too, set aside 2–3 hours. Get [Exercise 1 from Stage 1](01-llm-basics.en.md#exercise-1-llm-api-hello-world) running first. The programs here run the same way. Then pick a path.
+If you’d like to try the code too, set aside 2–3 hours. Get [Exercise 1 from Stage 1](01-llm-basics.en.md#exercise-1-ask-a-model-from-code) running first. The programs here run the same way. Then pick a path.
 
-- **Path A** runs `gemma4:e4b` on your computer with Ollama. Model API fees are `$0`.
-- **Path B** runs `claude-haiku-4-5` through the Anthropic API. You pay for the input and output of each run. Aim to spend at most `$0.05` per exercise and `$0.10` for the whole chapter. Keep an eye on your usage. The code won’t stop automatically.
+- **The local version** runs `gemma4:e4b` on your computer with Ollama. Model API fees are `$0`.
+- **The cloud version** runs `claude-haiku-4-5` through the Anthropic API. You pay for the input and output of each run. Aim to spend at most `$0.05` per exercise and `$0.10` for the whole chapter. Keep an eye on your usage. The code won’t stop automatically.
 
 </details>
 
-## 📚 Required Reading
+## 📚 Required reading
 
 On Track A, you can skip these three. Exercise 1 works without them. On Track B or C, read the opening of each.
 
@@ -79,12 +80,12 @@ On Track A, you can skip these three. Exercise 1 works without them. On Track B 
 2. See how [OpenAI Prompt Engineering](https://developers.openai.com/api/docs/guides/prompt-engineering) pairs instructions with examples.
 3. See how [Google Prompt Design Strategies](https://aistudio.google.com/docs/prompting-strategies) specifies a format.
 
-## 🛠 Hands-on Exercises
+## 🛠 Hands-on exercises
 
 <a id="tokyo-practice"></a>
 <a id="exercise-1-system-prompt-put-the-request-into-four-parts"></a>
 
-### Exercise 1: Four-Part Prompt (put the request into four parts)
+### Exercise 1: Four-part prompt (put the request into four parts)
 
 Paste this into a new chat. Check day 3 first.
 
@@ -124,11 +125,11 @@ need to verify.
 
 Want the assistant to look things up online? [The next chapter](#next-steps) covers tools.
 
-**Extension · Which change helps?** Many itineraries work. Support messages have fixed labels for this exercise. Exercises 2 and 3 compare examples with a new rule on the same six messages. Try to finish both if you’re on Track B or C. On Track A, you can go straight to [the next chapter](#next-steps).
+**Extension · Which change helps?** A trip can be planned many ways. Support messages get fixed labels, so you can check the answers. Exercises 2 and 3 compare examples with a new rule on the same six messages. On Track B or C, try both. On Track A, go straight to [the next chapter](#next-steps).
 
 **Optional code** Try the four-part request below. Does “I was charged twice” get the label `billing`?
 
-> **Exercise budget** Local API fees on Path A are `$0`. Path B uses Haiku 4.5 and charges by usage. Allow up to `$0.05` here and `$0.10` for the chapter. Read the upgrade notes before switching to Haiku 5.5.
+> **Exercise budget** Local version: `$0` in API fees. Cloud version (Haiku 4.5): allow up to `$0.05` here and `$0.10` for the chapter. Read the upgrade notes before switching to Haiku 5.5.
 
 <details markdown="1">
 <summary>Run with Python using local Ollama or the Anthropic API</summary>
@@ -137,7 +138,7 @@ The tags `<input_data>` and `</input_data>` mark the customer’s words. “Plea
 
 In code, a **message role** identifies who is speaking. Here the entire prompt goes in a `user` message. Some services support `system` or `developer` for standing instructions. Roles affect which instructions take priority when they conflict.
 
-**Path A — Ollama**
+**Local version — Ollama**
 
 ```python
 from openai import OpenAI
@@ -155,7 +156,7 @@ reply = client.chat.completions.create(
 print(reply.choices[0].message.content)
 ```
 
-**Path B — Anthropic**
+**Cloud version — Anthropic**
 
 On your first run, use the Haiku 4.5 example as written. To switch to Haiku 5.5, read the upgrade notes below the code first.
 
@@ -270,9 +271,9 @@ Like the code, ignore case, outer spaces, and surrounding backticks or punctuati
 
 **Check** Record both scores and the missed questions. Same scores? Check whether the same answers were wrong.
 
-**Code budget** Path A costs `$0` in API fees. For metered Path B, allow up to `$0.05` here and `$0.10` for the chapter.
+**Code budget** Local version: `$0` in API fees. Cloud version: allow up to `$0.05` here and `$0.10` for the chapter.
 
-### Exercise 3: Iterative Refinement (change one thing at a time)
+### Exercise 3: Iterative refinement (change one thing at a time)
 
 What if the assistant labels “Wrong amount on invoice” as `other`? Go back to the Round 1 prompt. The only sentence you’ll add is “Invoice errors are billing.” Making one change at a time and testing again is called **Iterative Refinement**.
 
@@ -304,7 +305,7 @@ No numbers.
 
 > **Sample notes (imaginary scores)** The assistant scored 5/6 at first and 6/6 after I added the invoice rule. Question 4 changed from `other` to `billing`. The other five answers stayed the same.
 
-**Code budget** Path A costs `$0` in API fees. For metered Path B, allow up to `$0.05` here. Stop at `$0.10` for the chapter.
+**Code budget** Local version: `$0` in API fees. Cloud version: up to `$0.05` here and `$0.10` for the chapter.
 
 <details markdown="1">
 <summary>What if the assistant still gets it wrong?</summary>
@@ -315,7 +316,8 @@ If all the customer wrote was “Something went wrong again” and even you can�
 
 </details>
 
-## 🎒 Recommended Mini-Project: Support Message Classifier
+<a id="-recommended-mini-project-support-message-classifier"></a>
+## 🎒 Recommended mini-project: a support message classifier
 
 Try a new message. Pick the correct label before pasting this into a fresh chat.
 
@@ -336,7 +338,7 @@ lowercase label.
 
 **Check** Expect `billing`. Invent a bug report and a message for `other`. Write down the answers, then replace the quoted text and try each one.
 
-**Want to see how scoring works?** Need the files? On GitHub, choose **Code → Download ZIP** and unzip. Open a terminal in the folder with `examples` and paste these.
+**Want to see how scoring works?** On GitHub, choose **Code → Download ZIP** and unzip. Open a terminal in the folder with `examples` and paste these.
 
 ```bash
 cd examples/stage-2
@@ -346,7 +348,7 @@ python starter.py
 
 Installed Python with `uv`? Use `uv run --python 3.12 python starter.py` as the last line.
 
-The script compares Rounds 1 and 2, first without examples and then with three. Try the Round 3 invoice rule in chat. The 3/6 and 6/6 come from built-in answers.
+The script compares Rounds 1 and 2: no examples, then three. It prints the messages in Chinese, so look for `PASS`, `MISS`, `3/6` and `6/6`. The scores come from built-in answers. Try the Round 3 invoice rule in chat.
 
 [A live run](../examples/stage-2/01-prompt-eval-loop/README.en.md) sends one message per call, 12 calls in all. Chat sends six at once. Compare scores within each method. Same chapter budget.
 
@@ -369,7 +371,7 @@ If your program needs to read individual fields from an answer, try **JavaScript
 
 </details>
 
-## 🎯 Curated Projects
+## 🎯 Curated projects
 
 More practice? In the Exercise 1 chat, ask for a paragraph per day with three key points. Still at most two stops a day? To rerun all six cases together, try **promptfoo** below.
 
@@ -419,6 +421,7 @@ Already using Microsoft Prompt flow? Read the [official migration guide](https:/
 
 <small>Models and resources checked · 2026-12-18 UTC</small>
 
+<a id="-advanced-what-layers-sit-above-prompting"></a>
 ## 🔭 Advanced: Beyond the prompt
 
 <details markdown="1">
@@ -442,7 +445,7 @@ Want to send one question to several models, or have an assistant edit code? [Se
 
 <a id="-self-check-am-i-ready-to-choose-my-next-step"></a>
 
-## ✅ Self-Check: Am I Ready to Move On?
+## ✅ Self-check: am I ready to move on?
 
 - [ ] I can point to what fits my request and what needs fixing.
 - [ ] I can give an example of each part of a prompt.

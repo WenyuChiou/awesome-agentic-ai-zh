@@ -4,7 +4,8 @@
 
 <a id="developer-tools"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/terminal.webp" width="28" height="28" alt=""> Before you code: Run a program on your computer
+<a id="optional-run-a-program-on-your-computer"></a>
+## <img class="course-symbol" src="../resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> Before you code: Run a program on your computer
 
 Follower counts on **GitHub** change over time. Use **Python** to look up a count, save it to a file, and compare the number on screen with the one in the file.
 
@@ -43,7 +44,7 @@ Know these tools? [Run the example](#first-local-exercise). Look up terms as you
 
 <a id="-hands-on-practice-build-a-small-github-data-tool"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" alt=""> Hands-on Practice: Build a Small GitHub Data Tool
+## <img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> Hands-on practice: build a small GitHub data tool
 
 Look up the follower count for the public account `torvalds`, save it in `result.txt`, then record a version with Git. You can make this request without an API token.
 
@@ -231,7 +232,7 @@ For other unfamiliar words, check the [glossary](glossary.en.md). To see why an 
 
 <a id="-curated-learning-resources"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" alt=""> Curated Learning Resources
+## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> Curated learning resources
 
 All 14 resources are optional. Pick a topic you want to practice and try one resource in that group.
 
@@ -265,6 +266,7 @@ The `Rating` column tells you what to read first, regardless of GitHub popularit
 
 <small>Learning resources and GitHub verification guidance checked: 2026-08-27 UTC</small>
 
-## What’s next?
+<a id="whats-next"></a>
+## 🚀 What’s next?
 
-Want to edit a document with others? Learn [how to share a change on GitHub](github-guide.en.md#share-changes). Came from Stage 1? Go back to [Exercise 1](../stages/01-llm-basics.en.md#exercise-1-llm-api-hello-world). When you’re ready to build an assistant, try writing a weather tool in [C1](../stages/03-tool-use-and-hello-agent.en.md).
+Want to edit a document with others? Learn [how to share a change on GitHub](github-guide.en.md#share-changes). Came from Stage 1? Go back to [Exercise 1](../stages/01-llm-basics.en.md#exercise-1-ask-a-model-from-code). When you’re ready to build an assistant, try writing a weather tool in [C1](../stages/03-tool-use-and-hello-agent.en.md).

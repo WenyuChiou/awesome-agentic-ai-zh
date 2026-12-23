@@ -1,4 +1,4 @@
-"""C4 核心練習 4：Deploy — Path A（FastAPI + Ollama）。
+"""C4 核心練習 4：把 Agent 放進 FastAPI 與 Docker — 本機版（FastAPI + Ollama）。
 
 把 agent 包進 FastAPI HTTP endpoint、production-style health check + structured logging。
 本地端 `uvicorn starter:app` 就能跑、Docker / k8s / Lambda 都能 lift。

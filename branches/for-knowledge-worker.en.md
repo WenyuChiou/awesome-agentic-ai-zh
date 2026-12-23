@@ -33,7 +33,7 @@ New to AI assistants? Whichever track you pick, try the [shared foundation, Stag
 
 ## 🎯 Learning goals
 1. Find decisions, owners, deadlines, and evidence in the original text without letting AI fill gaps.
-2. Distinguish one-off chat, **App／Connector**, **MCP Server**, and **Workflow Automation**.
+2. Distinguish one-off chat, **App/Connector**, **MCP Server**, and **Workflow Automation**.
 3. Check data and permissions before tools read or modify company systems.
 4. Keep email, data changes, and task creation behind an **Approval Gate**.
 
@@ -43,7 +43,7 @@ New to AI assistants? Whichever track you pick, try the [shared foundation, Stag
 - **Knowledge Base**: reusable information stored where people and tools can find it.
 - **Private Data**: company, customer, employee, or personal data; do not give it to a new tool without policy and permission.
 - **Human Review**: compare with the Source, check content, tone, recipients, and omissions before use.
-- **App／Connector**: a bridge from an AI service to Gmail, Drive, Slack, and similar sources. ChatGPT renamed Connectors to Apps; other services may still use Connector.
+- **App/Connector**: a bridge from an AI service to Gmail, Drive, Slack, and similar sources. ChatGPT renamed Connectors to Apps; other services may still use Connector.
 - **MCP Server**: a small program built to the shared MCP standard. Assistants that support MCP can plug into it to get data or use tools. It is not a ChatGPT App, and it does not mean your company has approved it.
 - **Workflow Automation**: the system acts when something happens. When someone submits a form, it creates a task. The form submission is the trigger. Creating the task is the action.
 - **Approval Gate**: a pause for human confirmation before sending, posting, editing, or deleting.
@@ -119,7 +119,7 @@ to email all customers.
 </tr>
 <tr>
 <td align="left">Search company Gmail, Drive, Slack, or Microsoft 365</td>
-<td align="left">Approved <strong>App／Connector</strong></td>
+<td align="left">Approved <strong>App/Connector</strong></td>
 <td align="left">Existing bridges cannot do it and an administrator approves a custom connection</td>
 </tr>
 <tr>
@@ -131,7 +131,7 @@ to email all customers.
 </table>
 </div>
 
-Do not install MCP just because you see it. First ask whether an in-service App／Connector is safe enough. Need a custom tool, or the same tool in another assistant? Then take Track B and practice connecting MCP in [B4](../stages/05-claude-code-ecosystem.en.md).
+Do not install MCP just because you see it. First ask whether an in-service App/Connector is safe enough. Need a custom tool, or the same tool in another assistant? Then take Track B and practice connecting MCP in [B4](../stages/05-claude-code-ecosystem.en.md).
 
 <a id="reading"></a>
 ## 📖 Required reading
@@ -139,7 +139,7 @@ Do not install MCP just because you see it. First ask whether an in-service App�
 2. [Anthropic — Skills, Connectors and Plugins directory](https://support.claude.com/en/articles/14328846-browse-skills-connectors-and-plugins-in-one-directory): distinguish the three and do not treat installation as approval.
 3. [Google — Gemini Connected Apps](https://support.google.com/gemini/answer/14959807?co=GENIE.Platform%3DDesktop&hl=en): admin, account, and source limits.
 4. [Microsoft — Understand Copilot connectors](https://support.microsoft.com/en-us/microsoft-365-copilot/understand-copilot-connectors): connectors should see only content the user already may access.
-5. [Model Context Protocol — Registry](https://modelcontextprotocol.io/registry/about): Preview metadata is not code security review.
+5. [Model Context Protocol — Registry](https://modelcontextprotocol.io/registry/about): the official list of MCP Servers, still in preview. A listing means the name was checked. It doesn’t mean the code is safe.
 6. [Zapier — Classic Zaps quick start guide](https://help.zapier.com/hc/en-us/articles/22234847450893-Zap-workflows-quick-start-guide): triggers, actions, testing, and publishing.
 
 **Optional · Gemini agent for business** runs multi-step tasks from Google Workspace. For example, ask it to gather action items from Gmail into Sheets for you to check. The global rollout began on 2026-12-09 and timing varies by account and organization. **Minis**, configurable agents for repeated tasks, are still in preview. ([Google Cloud documentation](https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent)) <small>Access checked · 2026-12-11 UTC</small>
@@ -161,11 +161,13 @@ Stars are this project’s teaching-fit ratings, not GitHub stars. Ask an admini
 <tbody><tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">Workflow automation</th><td><div data-field="entry"><strong><a href="https://github.com/n8n-io/n8n">n8n</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">Connect services and AI steps</div></td><td><div data-field="status">Active; Sustainable Use License</div><div data-field="limits">Not MIT; you own self-hosting security, updates, backups, credentials</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://academy.make.com/courses/FoundationC01?pc=workflow">Make</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Visual cloud scenarios</div></td><td><div data-field="status">Commercial; commercial cloud service</div><div data-field="limits">Test data, runs, retries, and cost need monitoring</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://learn.microsoft.com/en-us/training/powerplatform/power-automate">Power Automate</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Microsoft trigger/action flows</div></td><td><div data-field="status">Commercial; commercial cloud service</div><div data-field="limits">Plans, Connectors, and data policy are administrator-controlled</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://help.zapier.com/hc/en-us/articles/22234847450893-Zap-workflows-quick-start-guide">Zapier</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Repeated cloud-App workflows</div></td><td><div data-field="status">Commercial; commercial cloud service</div><div data-field="limits">Test step by step; writing to the trigger can create an infinite loop</div></td></tr></tbody>
 <tbody><tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">Visual AI builders</th><td><div data-field="entry"><strong><a href="https://github.com/langflow-ai/langflow">Langflow</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Draw AI, data, and tool flows as nodes</div></td><td><div data-field="status">Active; MIT</div><div data-field="limits">Demo success is not production security; add auth, secrets, monitoring</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/langgenius/dify">Dify</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Build AI workflows, knowledge bases, and apps</div></td><td><div data-field="status">Active; modified Apache-2.0</div><div data-field="limits">Multi-tenant and branding cases have commercial conditions</div></td></tr></tbody>
 <tbody><tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">Knowledge workspaces</th><td><div data-field="entry"><strong><a href="https://github.com/khoj-ai/khoj">Khoj</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Self-hosted personal knowledge assistant</div></td><td><div data-field="status">Active; AGPL-3.0</div><div data-field="limits">Check AGPL and data configuration; manage model and backups</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/lobehub/lobehub">LobeHub</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">Chat, knowledge bases, and team workspace</div></td><td><div data-field="status">Active; LobeHub Community License</div><div data-field="limits">Check commercial terms before distributing a derivative work</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/Mintplex-Labs/anything-llm">AnythingLLM</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">Self-hosted document Q&A, workspace, and agent</div></td><td><div data-field="status">Active; MIT</div><div data-field="limits">Outbound data depends on model provider, embedder, and Connector</div></td></tr></tbody>
-<tbody><tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">Skills and protocol entry points</th><td><div data-field="entry"><strong><a href="https://github.com/obra/superpowers">superpowers</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Reusable brainstorming, planning, and checking Skills</div></td><td><div data-field="status">Active; MIT</div><div data-field="limits">Examples lean toward software work. It is not your company’s Approval Gate, so adapt its rules first</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://modelcontextprotocol.io/registry/about">Official MCP Registry</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Standardized metadata for public MCP Servers</div></td><td><div data-field="status">Preview; official metadata service</div><div data-field="limits">Namespace validation is not a security review or endorsement</div></td></tr></tbody></table>
+<tbody><tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">Skills and protocol entry points</th><td><div data-field="entry"><strong><a href="https://github.com/obra/superpowers">superpowers</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Reusable brainstorming, planning, and checking Skills</div></td><td><div data-field="status">Active; MIT</div><div data-field="limits">Examples lean toward software work. It is not your company’s Approval Gate, so adapt its rules first</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://modelcontextprotocol.io/registry/about">Official MCP Registry</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Look up the name, version and source of public MCP Servers</div></td><td><div data-field="status">Preview; official list</div><div data-field="limits">A checked name is not a security review or an endorsement</div></td></tr></tbody></table>
 </div>
 
+## 🙋 Accounts, costs, and help
+
 <a id="workflows-you-can-build-by-frequency"></a>
-<details markdown="1"><summary>🧪 Expand: advanced office workflows and product-manager use</summary>
+<details markdown="1"><summary>🧪 Advanced office workflows and product-manager use</summary>
 
 | Work | Safe first version | Automate later |
 |---|---|---|
@@ -175,16 +177,16 @@ Stars are this project’s teaching-fit ratings, not GitHub stars. Ask an admini
 | Product requirements | Sort fictional feedback into problems, evidence, assumptions and next steps | Before connecting a ticket system, limit the projects, fields and actions it can use |
 | Knowledge Base | Draft categories for a few documents first | Back up before changing labels in bulk, and spot-check for wrong categories |
 </details>
-<details markdown="1"><summary>🔐 Expand: account, data, permission, and cost checks</summary>
+<details markdown="1"><summary>🔐 Account, data, permission, and cost checks</summary>
 
 - Ask whether the organization approves the tool, account, region, and data use.
 - Grant minimum permissions; approve reading and writing separately.
-- Keep secrets in credential stores or environment variables, never prompts, documents, or screenshots.
+- Keep keys and passwords where the tool stores them, never in chats, documents or screenshots.
 - Test with fictional/de-identified data and retain an Approval Gate for high-risk actions.
 - Check the cost of plans, runs, models and storage. Set a budget alert.
 - When you no longer need a workflow, stop it, revoke its connections and delete the test data.
 </details>
-<details markdown="1"><summary>🧯 Expand: alternatives and troubleshooting</summary>
+<details markdown="1"><summary>🧯 Alternatives and troubleshooting</summary>
 
 - Missing data: check that you can open the Source yourself. Then check the account, date range, sync and admin settings.
 - Duplicate tasks: check whether the workflow’s own action fires the trigger again. Add a unique ID or a deduplication rule.

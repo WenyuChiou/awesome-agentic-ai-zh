@@ -2,7 +2,7 @@
   <a href="./README.md">繁體中文</a> | <a href="./README.zh-Hans.md">简体中文</a> | <strong>English</strong>
 </div>
 
-# Exercise 3: Graph Workflow (LangGraph conditional branching + HITL)
+# Exercise 3: Pause the draft until you approve it (LangGraph)
 
 Pairs with [C3 — Workflow Graphs & Agent Frameworks](../../../stages/04-agent-frameworks.en.md) Exercise 3.
 > 🎓 **How to use this**: First run the provided `starter.py` (`python starter.py`), then change exactly one small thing and run the existing test again: `python test.py`. If the test fails, undo or fix that one change and try again. You do not need to rename the file or rewrite the whole solution. See [`docs/HOW_TO_USE.en.md`](../../../docs/HOW_TO_USE.en.md) for the full method.
@@ -11,7 +11,7 @@ Pairs with [C3 — Workflow Graphs & Agent Frameworks](../../../stages/04-agent-
 >
 > - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) — a chapter-by-chapter course in Chinese. **This exercise maps to hello-agents' graph workflow + HITL chapter**
 > - [LangGraph interrupts (human-in-the-loop)](https://docs.langchain.com/oss/python/langgraph/interrupts) + [LangGraph time-travel docs](https://docs.langchain.com/oss/python/langgraph/use-time-travel)
-> - Full references in [C3 Curated Projects](../../../stages/04-agent-frameworks.en.md#-curated-projects)
+> - Full references in [C3 curated projects](../../../stages/04-agent-frameworks.en.md#-curated-projects)
 
 
 ## Task
@@ -25,11 +25,11 @@ Pairs with [C3 — Workflow Graphs & Agent Frameworks](../../../stages/04-agent-
 
 This exercise uses **graph state**, a **checkpoint**, `interrupt()`, and `Command(resume=...)`. You can see where the graph pauses and how it resumes from the same `thread_id`.
 
-## How to run — two paths
+## How to run — two versions
 
 > ⚠️ **Give each exercise its own Python 3.11 `.venv`.** Do not mix the five C3 `requirements.txt` files.
 
-### Path A (Ollama, local)
+### Local version (Ollama)
 
 Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
 
@@ -42,7 +42,7 @@ ollama pull qwen2.5:3b
 
 Budget: the model API costs **$0**. Local hardware, electricity, and downloads still cost resources. This starter really asks Ollama to write the draft; the other nodes use predictable Python logic.
 
-### Path B (Anthropic, compare a cloud result)
+### Cloud version (Anthropic, for comparison)
 
 ```powershell
 $env:ANTHROPIC_API_KEY="sk-ant-..."
@@ -122,9 +122,9 @@ state_after = graph.invoke(Command(resume=True), config=config)
 
 For a **side effect**—an action that changes the outside world—judge the risk first. Sending email, issuing refunds, or changing production settings usually needs HITL, permission checks, and an audit log. A low-risk read-only action may not need approval every time.
 
-## What to watch on each path
+## What to watch in each version
 
-Both paths use the same graph. `classify`, the offline lookup, and routing are predictable Python; `respond` calls a different model to write the draft. **When comparing paths, change only the model—not the graph.**
+Both versions use the same graph. `classify`, the offline lookup, and routing are predictable Python; `respond` calls a different model to write the draft. **When comparing versions, change only the model—not the graph.**
 
 Inside the node, pause and use the person's answer to update state after resume:
 

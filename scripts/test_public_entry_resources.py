@@ -328,7 +328,9 @@ def test_resource_index_is_task_first_and_folds_secondary_governance() -> None:
         text = page.read_text(encoding="utf-8")
         visible = _without_details(text)
         assert all(target in visible for target in INDEX_TARGETS)
-        assert text.count('<details markdown="1">') >= 2
+        assert text.count('<details markdown="1">') == 1
+        # Only the note for maintainers is folded. A longer course is a next stop, so it stays in the list.
+        assert "github.com/datawhalechina/hello-agents" in visible
         assert not re.search(r"<details\b[^>]*\bopen\b", text)
         assert all(fact in text for fact in INDEX_MAINTENANCE_FACTS[locale])
         next_step = text[text.index("## ✅") :]

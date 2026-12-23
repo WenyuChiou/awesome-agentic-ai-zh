@@ -208,13 +208,32 @@ More examples are not automatically better. Compare them with the same Eval.
 
 📍 Optional guide: [Model training and adaptation guide](model-training-guide.en.md)
 
-## 2. Agent / tool use
+<a id="2-agent--tool-use"></a>
+## 2. Agents and tool use
 
 ### Agent
 
 An **Agent** is an AI system that can decide what to do next and take action toward a person's goal. Once a person gives it a goal, it reads the current state, decides the next step, uses tools when needed, then, based on the result, continues, corrects course, stops, or hands control back to the person. It can do work automatically on a person's behalf, but only within clear rules and permissions.
 
-A one-shot chatbot or a fixed script with every step hard-coded in advance is not necessarily an Agent. The key is whether the AI decides how to achieve the goal based on the current state while it runs. This boundary follows [OpenAI's practical guide to building agents](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/) and [Anthropic's explanation of effective agents](https://www.anthropic.com/engineering/building-effective-agents).
+A one-shot chatbot or a fixed script with every step hard-coded in advance is not necessarily an Agent. The key is whether the AI decides how to achieve the goal based on the current state while it runs. This boundary follows <a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/">OpenAI's practical guide to building agents</a> and <a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic's explanation of effective agents</a>.
+
+### Personal Agent
+
+A **Personal Agent** is a ready-made assistant for daily life and work, such as Meta Muse or Grok Bot. You give it a job from your phone or a web page. It looks things up and writes drafts with the accounts you connect. It should ask before it sends or pays for anything.
+
+📍 Details: <a href="../branches/for-everyday-users.en.md">Track A</a>
+
+### Coding Agent
+
+A **Coding Agent** is an assistant that works on files, such as Claude Code or Codex. It reads files, edits them and runs commands in the folder you choose. You look at the diff, then decide whether to keep the change.
+
+📍 Details: <a href="../tracks/cli/A1-cli-intro.en.md">Track B</a>
+
+### Agentic Workflow
+
+An **Agentic Workflow** is a process you design yourself, where AI decides some of the steps. You choose which steps are fixed, which ones the model handles, and where it stops to ask a person.
+
+📍 Details: <a href="../stages/03-tool-use-and-hello-agent.en.md">Track C</a>
 
 ### Tool Use / Function Calling
 
@@ -256,7 +275,8 @@ A **Workflow Graph** uses nodes, edges, branches, and state to make a route expl
 
 **Self-Refine** asks a model to produce an answer, use feedback, and revise one or more times. The original method is in the [Self-Refine paper](https://arxiv.org/abs/2303.17651); without an outside check and stop rule, repeated rewriting can remain wrong.
 
-## 3. Memory / retrieval / RAG
+<a id="3-memory--retrieval--rag"></a>
+## 3. Memory, retrieval, and RAG
 
 <a id="memory--two-orthogonal-classification-axes" name="user-content-memory--two-orthogonal-classification-axes"></a>
 
@@ -302,9 +322,10 @@ A **Vector DB** stores vectors, metadata, and indexes and retrieves nearby items
 
 ### Contextual Retrieval
 
-**Contextual Retrieval** adds a short piece of document context to each chunk before indexing it. Anthropic's [method description](https://www.anthropic.com/engineering/contextual-retrieval) evaluates contextual embeddings together with contextual BM25; measure the effect on your own data.
+**Contextual Retrieval** adds a short piece of document context to each chunk before indexing it. Anthropic's <a href="https://www.anthropic.com/engineering/contextual-retrieval">method description</a> evaluates contextual embeddings together with contextual BM25; measure the effect on your own data.
 
-## 4. Multi-Agent
+<a id="4-multi-agent"></a>
+## 4. Several agents working together (Multi-Agent)
 
 ### Multi-Agent
 
@@ -316,11 +337,11 @@ A **Handoff** moves a task and the required context from one Agent to another. A
 
 ### A2A (Agent-to-Agent) Protocol
 
-**A2A** is an open protocol that helps independent, potentially opaque Agents discover capabilities, exchange messages, and manage collaborative tasks. See the [official specification](https://a2a-protocol.org/latest/specification/) for the current version.
+**A2A** is an open protocol that helps independent, potentially opaque Agents discover capabilities, exchange messages, and manage collaborative tasks. See the <a href="https://a2a-protocol.org/latest/specification/">official specification</a> for the current version.
 
 <a id="5-claude-code-ecosystem" name="user-content-5-claude-code-ecosystem"></a>
 
-## 5. Tools, connections and skills
+## 5. Tools, connections, and skills
 
 ### Connector
 
@@ -346,7 +367,7 @@ A **Schedule** runs a task at a set time, such as a grocery reminder every Thurs
 
 ### MCP (Model Context Protocol)
 
-**MCP** is a plug standard many connectors share. It links AI applications to outside data and tools. A Server may expose **Prompts**, **Resources**, and **Tools**, while the Host / Client decides presentation, consent, and transport. Use the [current specification](https://modelcontextprotocol.io/specification) for fields, transports, and security rules.
+**MCP** is a plug standard many connectors share. It links AI applications to outside data and tools. A Server may expose **Prompts**, **Resources**, and **Tools**, while the Host / Client decides presentation, consent, and transport. Use the <a href="https://modelcontextprotocol.io/specification">current specification</a> for fields, transports, and security rules.
 
 📍 Start with [Stage 3](../stages/tools-and-skills.en.md). To set it up yourself: [5.2 in B4](../stages/05-claude-code-ecosystem.en.md#52--mcp-model-context-protocol--foundation)
 
@@ -384,15 +405,16 @@ A **Slash Command** begins with `/` and is supplied by an application. It may op
 
 ### Deep Agent
 
-**Deep Agent** is not one formal cross-vendor standard. LangChain's [deepagents](https://github.com/langchain-ai/deepagents) uses the label for an agent harness with planning, files, subagents, and context management; check which definition an author means.
+**Deep Agent** is not one formal cross-vendor standard. LangChain's <a href="https://github.com/langchain-ai/deepagents">deepagents</a> uses the label for an agent harness with planning, files, subagents, and context management; check which definition an author means.
 
 ### Subagent
 
-A **Subagent** is an isolated worker that receives delegated work from a main Agent and usually has its own context. Current Claude Code configuration, inheritance, and permission boundaries are in the [official documentation](https://code.claude.com/docs/en/sub-agents); a Subagent still needs a clear task and verification.
+A **Subagent** is an isolated worker that receives delegated work from a main Agent and usually has its own context. Current Claude Code configuration, inheritance, and permission boundaries are in the <a href="https://code.claude.com/docs/en/sub-agents">official documentation</a>; a Subagent still needs a clear task and verification.
 
 📍 Learn: [5.5 in B4](../stages/05-claude-code-ecosystem.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature) · [copyable recipes](./subagent-cookbook.en.md) · [advanced composition](./subagent-advanced.en.md)
 
-## 6. Production / eval / cost
+<a id="6-production--eval--cost"></a>
+## 6. Going live: production, evals, and cost
 
 ### CI (Continuous Integration)
 
@@ -446,7 +468,7 @@ A **Holdout Set** contains frozen cases that are not repeatedly used for tuning.
 
 ### Prompt Caching
 
-**Prompt Caching** reuses a previously cached, byte-identical Prompt prefix to reduce repeated processing; similar but different content is a cache miss. Minimum length, retention, and price vary by provider, so check the [current caching documentation](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) and record actual usage.
+**Prompt Caching** reuses a previously cached, byte-identical Prompt prefix to reduce repeated processing; similar but different content is a cache miss. Minimum length, retention, and price vary by provider, so check the <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">current caching documentation</a> and record actual usage.
 
 ### Streaming
 
@@ -470,9 +492,10 @@ A **Batch API** groups requests that do not need an immediate response. It suits
 
 ### Lethal Trifecta
 
-The **Lethal Trifecta** describes an Agent that can read private data, encounter untrusted content, and communicate outward at the same time; Prompt Injection may then exfiltrate data. [Simon Willison](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) framed the concept. Break at least one dangerous path.
+The **Lethal Trifecta** describes an Agent that can read private data, encounter untrusted content, and communicate outward at the same time; Prompt Injection may then exfiltrate data. <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">Simon Willison</a> framed the concept. Break at least one dangerous path.
 
-## 7. Terms / buzzwords
+<a id="7-terms--buzzwords"></a>
+## 7. Other terms and buzzwords you’ll hear
 
 ### CLI Agent
 
@@ -500,7 +523,7 @@ A **Frontier Model** is among the most capable models of its time. Check the ID,
 
 ### Context Engineering
 
-**Context Engineering** decides what information enters each model call, in what order, and when it should be removed or compressed. It works with Prompt Engineering rather than replacing it; see [Anthropic's practical guide](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents).
+**Context Engineering** decides what information enters each model call, in what order, and when it should be removed or compressed. It works with Prompt Engineering rather than replacing it; see <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic's practical guide</a>.
 
 ### Agent Production Engineering
 
@@ -514,11 +537,11 @@ An **Agent Harness** is the execution system around a model. It connects tools a
 
 ### Harness Engineering
 
-**Harness Engineering** designs and improves an Agent Harness. OpenAI's [case study](https://openai.com/index/harness-engineering/) emphasizes environments, knowledge, tests, and feedback.
+**Harness Engineering** designs and improves an Agent Harness. OpenAI's <a href="https://openai.com/index/harness-engineering/">case study</a> emphasizes environments, knowledge, tests, and feedback.
 
 ### Loop Engineering
 
-**Loop Engineering** designs how an Agent starts, acts repeatedly, checks work, saves progress, stops, or escalates to a person. See [IBM’s explanation](https://www.ibm.com/think/topics/loop-engineering).
+**Loop Engineering** designs how an Agent starts, acts repeatedly, checks work, saves progress, stops, or escalates to a person. See <a href="https://www.ibm.com/think/topics/loop-engineering">IBM’s explanation</a>.
 
 An **Agent Loop** is the cycle that runs. **Loop Engineering** is the work of designing that cycle and its surrounding rules. It can use Harnesses, Hooks, Skills, Subagents, and Workflow Graphs instead of replacing them.
 
@@ -528,7 +551,8 @@ An **Agent Loop** is the cycle that runs. **Loop Engineering** is the work of de
 
 Here, graph means an execution flow rather than the GraphRAG knowledge graph in C2.
 
-## 8. Agent Interfaces
+<a id="8-agent-interfaces"></a>
+## 8. Letting an agent use web pages and computers
 
 ### Computer Use
 
@@ -550,7 +574,7 @@ A **microVM** is a streamlined execution environment that still uses a virtual-m
 
 ### Firecracker
 
-**Firecracker** is an open-source Virtual Machine Monitor that creates microVMs with KVM. It supplies isolation technology but does not automatically manage image updates, network policy, or tenant safety; see the [official repository](https://github.com/firecracker-microvm/firecracker).
+**Firecracker** is an open-source Virtual Machine Monitor that creates microVMs with KVM. It supplies isolation technology but does not automatically manage image updates, network policy, or tenant safety; see the <a href="https://github.com/firecracker-microvm/firecracker">official repository</a>.
 
 ### gVisor
 

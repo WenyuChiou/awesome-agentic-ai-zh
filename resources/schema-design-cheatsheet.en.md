@@ -8,7 +8,7 @@
 
 ---
 
-## 5 Golden Rules
+## 5 golden rules
 
 ### Rule 1: `description` is for the LLM, not for humans
 
@@ -86,9 +86,9 @@ Do not return only `"Error 500"`. An Anthropic client tool marks failure with `i
 
 ---
 
-## 5 Common Anti-Patterns
+## 5 common anti-patterns
 
-### Anti-1: God Tool
+### Anti-1: God tool
 
 ```python
 # Bad: one tool for everything
@@ -149,7 +149,7 @@ This JSON shape is an application convention, not a mandatory format for every A
 
 ---
 
-## Schema Evolution Tips
+## Schema evolution tips
 
 - Before adding a param, check provider rules: ordinary schemas can add an optional field with a default; OpenAI strict mode requires listing it in `required` and using `null` to represent omission
 - Changing a param's meaning → ship a new tool (`get_weather_v2`), deprecate the old one before removing

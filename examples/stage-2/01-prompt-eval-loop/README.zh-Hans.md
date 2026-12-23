@@ -34,7 +34,7 @@ python test_anthropic.py
 > 🎓 **学习模式**：先运行提供的 `starter.py`（`python starter.py`），然后只改一个小地方，再重新运行现有测试：`python test.py` 和 `python test_anthropic.py`。如果测试失败，就撤销或修正这一个改动，再试一次。不需要重命名文件，也不需要重写整份解答。完整方法见 [`docs/HOW_TO_USE.zh-Hans.md`](../../../docs/HOW_TO_USE.zh-Hans.md)。
 
 <details markdown="1">
-<summary>可选：用本地 Ollama 运行真实模型（Path A）</summary>
+<summary>可选：本地版，用 Ollama 运行真实模型</summary>
 
 先打开 Ollama。需要手动启动时，**另开一个终端**运行 `ollama serve`，让那个窗口保持打开，再回到原来的窗口。
 
@@ -49,7 +49,7 @@ python starter.py --live
 </details>
 
 <details markdown="1">
-<summary>可选：用 Anthropic 运行真实模型（Path B）</summary>
+<summary>可选：云端版，用 Anthropic 运行真实模型</summary>
 
 ```bash
 pip install -r requirements.txt

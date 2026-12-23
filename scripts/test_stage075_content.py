@@ -38,10 +38,17 @@ FEATURED_CONCEPTS = (
     "Autonomy Gradients／Trust Layers",
     "Model–Harness Fit",
 )
+
+
+def _featured(locale: str) -> tuple[str, ...]:
+    """English pages use a plain slash, Chinese pages the full-width one."""
+    return tuple(name.replace("／", "/") if locale == "en" else name for name in FEATURED_CONCEPTS)
+
+
 CORE_SECTION_HEADINGS = {
-    "zh-TW": "## 🔑 先認識四個進階核心詞",
-    "en": "## 🔑 Meet Four Advanced Core Terms First",
-    "zh-Hans": "## 🔑 先认识四个进阶核心词",
+    "zh-TW": "## 🧩 先認識四個進階核心詞",
+    "en": "## 🧩 Meet four advanced core terms first",
+    "zh-Hans": "## 🧩 先认识四个进阶核心词",
 }
 LEGACY_CORE_ANCHORS = {
     "zh-TW": '<a id="-四個進階概念先懂白話再看正式名稱"></a>',
@@ -85,7 +92,7 @@ RESOURCE_PAIRS = (
     ("https://claude.dev/blog/unhobbling-agent-harnesses/", "⭐⭐⭐⭐"),
     ("https://www.anthropic.com/engineering/multi-agent-research-system", "⭐⭐⭐⭐⭐"),
     ("https://github.com/langchain-ai/langgraph", "⭐⭐⭐⭐⭐"),
-    ("https://learn.microsoft.com/en-us/agent-framework/overview/", "⭐⭐⭐⭐⭐"),
+    ("https://learn.microsoft.com/en-us/agent-framework/overview/", "⭐⭐⭐⭐"),
     ("https://openai.github.io/openai-agents-python/sandbox/guide/", "⭐⭐⭐⭐"),
     ("https://code.claude.com/docs/en/workflows", "⭐⭐⭐⭐"),
     ("https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents", "⭐⭐⭐⭐⭐"),
@@ -93,7 +100,7 @@ RESOURCE_PAIRS = (
     ("https://arxiv.org/abs/2507.02825", "⭐⭐⭐⭐"),
     ("https://github.com/sierra-research/tau2-bench", "⭐⭐⭐⭐"),
     ("https://github.com/SWE-bench/SWE-bench", "⭐⭐⭐⭐⭐"),
-    ("https://arxiv.org/abs/2210.03629", "⭐⭐⭐⭐⭐"),
+    ("https://arxiv.org/abs/2210.03629", "⭐⭐⭐⭐"),
     ("https://arxiv.org/abs/2303.11366", "⭐⭐⭐⭐"),
     ("https://arxiv.org/abs/2212.08073", "⭐⭐⭐⭐"),
     ("https://arxiv.org/abs/2303.17760", "⭐⭐⭐"),
@@ -133,7 +140,7 @@ def test_visible_path_starts_with_the_prerequisites_and_keeps_the_advanced_choic
     suffix = PAGES[locale].name.removeprefix("07.5-advanced-agentic-concepts")
     assert f"](harness-and-loop{suffix})" in entry
     assert "B5" in entry and f"[C4](07-multi-agent-production{suffix})" in entry
-    for concept in FEATURED_CONCEPTS:
+    for concept in _featured(locale):
         assert f"**{concept}" in visible
     for pattern in SELECTION_PATTERNS:
         assert f"**{pattern}" in visible
@@ -165,7 +172,7 @@ def test_four_core_terms_use_one_visible_two_by_two_grouped_table(
     assert f"<thead><tr>{header}</tr></thead>" in table
     assert re.findall(r'scope="rowgroup" rowspan="(\d+)"', table) == ["2", "2"]
     assert len(re.findall(r"<tr>", table)) == 5
-    for concept in FEATURED_CONCEPTS:
+    for concept in _featured(locale):
         assert f"<strong>{concept}" in table
 
 
@@ -176,7 +183,7 @@ def test_decision_map_appears_only_after_all_terms_are_explained(locale: str) ->
     diagram_ref = f"../resources/diagrams/{DIAGRAMS[locale][0].name}"
     last_term = max(
         visible.index(f"**{term}")
-        for term in (*FEATURED_CONCEPTS, *SELECTION_PATTERNS)
+        for term in (*_featured(locale), *SELECTION_PATTERNS)
     )
     assert last_term < visible.index(diagram_ref)
     assert visible.index(diagram_ref) < visible.index("## 🧪")

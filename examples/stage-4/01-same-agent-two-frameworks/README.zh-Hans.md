@@ -2,7 +2,7 @@
   <a href="./README.md">繁體中文</a> | <strong>简体中文</strong> | <a href="./README.en.md">English</a>
 </div>
 
-# 练习 1：同一个 agent、两个 framework（LangGraph + CrewAI）
+# 练习 1：同一段简介，用两个框架各做一次（LangGraph、CrewAI）
 
 对应 [C3 — Workflow Graph 与 Agent 框架](../../../stages/04-agent-frameworks.zh-Hans.md) 练习 1。
 > 🎓 先运行两个离线测试。只改一个地方，再重新运行测试。文件不需要重命名，也不需要重写整份代码。想看两套框架写的摘要，再启动本地模型。[教材使用说明](../../../docs/HOW_TO_USE.zh-Hans.md)
@@ -24,13 +24,13 @@
 
 分别用 **LangGraph** 和 **CrewAI** 做一次，比较两种框架如何安排这些步骤。
 
-## 怎么跑 — 两条路径 + 两个 framework
+## 怎么跑 — 两种版本 + 两个 framework
 
 > ⚠️ **每个练习都要有自己的 Python 3.11 `.venv`。** 不要把五个 `requirements.txt` 混在一起安装；它们示范不同 framework，依赖包需求可能互相冲突。
 
 <a id="local-comparison"></a>
 
-### Path A（默认、本机免费）
+### 本地版（默认、免费）
 
 在本题的文件夹先跑两个离线测试。两次都看到 `all pass` 再往下做。
 
@@ -52,14 +52,14 @@ ollama pull qwen2.5:3b
 
 预算：模型 API 是 **$0**；电脑内存、电力与下载时间仍有成本。
 
-### Path B（Anthropic、比较云端结果）
+### 云端版（Anthropic、拿来比较）
 
 ```powershell
 $env:ANTHROPIC_API_KEY="sk-ant-..."
 .\.venv\Scripts\python.exe starter_anthropic.py # LangGraph + Claude
 ```
 
-默认固定型号：`claude-haiku-4-5-20251001`。Haiku 4.5 为每百万 input tokens **$1**、output tokens **$5**。若一次请求用 2,000 input + 1,000 output tokens，算式是 `2,000 / 1,000,000 × $1 + 1,000 / 1,000,000 × $5 = $0.007`。Framework 可能调用多次；本练习先把供应商支出上限设为 **$0.05**，不要把估算当帐单保证。
+默认固定型号：`claude-haiku-4-5-20251001`。Haiku 4.5 为每百万 input tokens **$1**、output tokens **$5**。若一次请求用 2,000 input + 1,000 output tokens，算式是 `2,000 / 1,000,000 × $1 + 1,000 / 1,000,000 × $5 = $0.007`。Framework 可能调用多次；本练习先把供应商支出上限设为 **$0.05**，不要把估算当账单保证。
 
 <details markdown="1">
 <summary>macOS／Linux 命令与核查信息</summary>
@@ -83,7 +83,7 @@ ollama pull qwen2.5:3b
 
 ```powershell
 .\.venv\Scripts\python.exe test.py # LangGraph 行为
-.\.venv\Scripts\python.exe test_anthropic.py # Anthropic 路径行为
+.\.venv\Scripts\python.exe test_anthropic.py # 云端版的行为
 .\.venv\Scripts\python.exe test_crewai.py # CrewAI 行为
 ```
 
@@ -131,7 +131,7 @@ crew.kickoff()
 ## 常见坑
 
 - **LangGraph `bind_tools`**：要 `llm.bind_tools([search])` 才会把 tool schema 给 LLM。没 bind 模型就不知道 tool 存在
-- **CrewAI LLM 设定**：要用 LiteLLM 格式（譬如 `"ollama/qwen2.5:3b"`、不是 `"qwen2.5:3b"`）。写错 provider 前缀可能连到不同后端，所以执行前要打印设定并确认
+- **CrewAI LLM 设置**：要用 LiteLLM 格式（譬如 `"ollama/qwen2.5:3b"`、不是 `"qwen2.5:3b"`）。写错 provider 前缀可能连到不同后端，所以执行前要打印设置并确认
 - **CrewAI 结果型别**：`crew.kickoff()` 回 `CrewOutput` 对象、`str(result)` 拿文字。直接 `print(result)` 有可能拿到 repr
 
 ## 想看更聪明的答案？

@@ -117,7 +117,7 @@ python examples/stage-5/tool-calling-tutor/evals/check_evals.py
 
 ## 跟其他资源的关系
 
-1. 在 [C1 的天气范例](../../stage-3/01-function-calling/README.zh-Hans.md)选本机路线，执行 `python starter.py`。
+1. 在 [C1 的天气范例](../../stage-3/01-function-calling/README.zh-Hans.md)选本地版，执行 `python starter.py`。
 2. 如果看到 `Expected exactly one tool call; received 0.`，说明模型没有请程序查天气。安装助教后，在 Claude Code 输入 `/tool-calling-tutor`，粘贴这行消息，问：“我该先检查哪里？”
 3. 按建议改一处，再运行 `python starter.py`。看到 `C1 Exercise 1 Ollama check passed`，就表示这次成功了。
 

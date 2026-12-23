@@ -12,7 +12,7 @@ from model_reference_test_helpers import FIELDS, ModelReferenceParser, family_ce
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = (
     (ROOT / "stages" / "01-llm-basics.md", "Fable／Opus／Sonnet／Haiku：正式可用", "Mythos：限核准使用者"),
-    (ROOT / "stages" / "01-llm-basics.zh-Hans.md", "Fable／Opus／Sonnet／Haiku：正式可用", "Mythos：限核准用户"),
+    (ROOT / "stages" / "01-llm-basics.zh-Hans.md", "Fable／Opus／Sonnet／Haiku：正式可用", "Mythos：限批准用户"),
     (ROOT / "stages" / "01-llm-basics.en.md", "Fable/Opus/Sonnet/Haiku: generally available", "Mythos: vetted access only"),
 )
 
@@ -588,7 +588,7 @@ def test_stage01_open_weights_and_hosted_kimi_are_not_starter_defaults(page: Pat
     assert "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/tree/main" in kimi
     assert "2026-11-04" not in cells[2]
     local = re.search(
-        r"^### (?:Exercise|練習|练习) 6[:：][ \t]*Local LLM[^\n]*\n"
+        r"^### (?:Exercise 6: Ask a local model|練習 6：請本機模型|练习 6：请本地模型)[^\n]*\n"
         r"(?P<body>.*?)(?=^#{2,3} |\Z)",
         text,
         flags=re.M | re.S,
@@ -602,7 +602,8 @@ def test_stage01_open_weights_and_hosted_kimi_are_not_starter_defaults(page: Pat
     )
     assert "Apache 2.0" in note and "2026-12-01 UTC" in note
     path_a = re.search(
-        r"^\*\*Path A[^\n]*\n(?P<body>.*?)(?=^\*\*Path B|</details>|\Z)",
+        r"^\*\*(?:本機版|本地版|Local version)[^\n]*\n(?P<body>.*?)"
+        r"(?=^\*\*(?:雲端版|云端版|Cloud version)|</details>|\Z)",
         body,
         flags=re.M | re.S,
     )
@@ -676,9 +677,9 @@ def test_beginner_entry_sends_both_choices_to_the_first_exercise(page: Path) -> 
     visible_intro = intro.split("<details", 1)[0]
     # The tools and the command to run come before the code, so no link skips past them.
     exercise = {
-        "01-llm-basics.md": "#練習-1llm-apihello-world",
-        "01-llm-basics.en.md": "#exercise-1-llm-api-hello-world",
-        "01-llm-basics.zh-Hans.md": "#练习-1llm-apihello-world",
+        "01-llm-basics.md": "#練習-1用程式問模型一句話",
+        "01-llm-basics.en.md": "#exercise-1-ask-a-model-from-code",
+        "01-llm-basics.zh-Hans.md": "#练习-1用程序问模型一句话",
     }[page.name]
     assert visible_intro.count(f"]({exercise})") == 1
     assert "practice-1-local" not in visible_intro and "practice-1-cloud" not in visible_intro

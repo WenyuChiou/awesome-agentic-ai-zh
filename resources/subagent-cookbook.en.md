@@ -10,7 +10,7 @@
 
 ---
 
-## How to Read This Cookbook
+## How to read this cookbook
 
 Each recipe uses the same 4-part structure:
 
@@ -31,7 +31,7 @@ Each recipe uses the same 4-part structure:
 
 ---
 
-## First, Check Which Subagents You Have Available
+## First, check which subagents you have available
 
 Ask Claude Code directly: “Which subagents can you use right now?” It lists the built-in ones, any from plugins, and your own. In current versions, `/agents` no longer shows this list.
 
@@ -61,7 +61,7 @@ All set? Pick one of the 15 recipes below that fits your situation, and paste it
 
 ---
 
-## The 15 Recipes
+## The 15 recipes
 
 ### Recipe 1: Review a batch of new code before committing
 
@@ -236,6 +236,7 @@ Don't make the change yet — just the impact analysis.
 
 ---
 
+<a id="recipe-10-spawn-parallel-subagents-for-the-same-task-across-multiple-targets"></a>
 ### Recipe 10: Send several subagents to do the same job at the same time
 
 **Scenario**: Four files need the same check, and you want all four done at the same time.
@@ -353,7 +354,7 @@ React Hook Form + Zod>. Include: component code, validation schema,
 
 ---
 
-## Recipe Index (by Subagent Type)
+## Recipe index (by subagent type)
 
 Not sure which subagent to use? Find the task most like yours in the right column:
 
@@ -371,7 +372,7 @@ Not sure which subagent to use? Find the task most like yours in the right colum
 
 ---
 
-## When NOT to Use a Subagent
+## When not to use a subagent
 
 A subagent uses extra quota, and you have to wait for it. These four kinds of work are better in your main chat:
 
@@ -384,7 +385,7 @@ A subagent uses extra quota, and you have to wait for it. These four kinds of wo
 
 ---
 
-## Next Steps
+## Next steps
 
 - **See how subagents, Skills and MCP differ** → [B4, section 5.5](../stages/05-claude-code-ecosystem.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature)
 - **Write your own, split work between several, or find out what went wrong** → [Advanced subagents](./subagent-advanced.en.md)

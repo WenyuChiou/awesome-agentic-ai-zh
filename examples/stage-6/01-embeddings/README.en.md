@@ -2,7 +2,7 @@
   <a href="./README.md">繁體中文</a> | <a href="./README.zh-Hans.md">简体中文</a> | <strong>English</strong>
 </div>
 
-# Exercise 1: Embeddings and Similarity Search
+# Exercise 1: Find the 5 closest matches in 100 sentences
 
 ← Back to [C2 — Look things up and remember preferences](../../../stages/06-memory-rag.en.md#exercise-1-embeddings)
 
@@ -31,7 +31,7 @@ Imagine placing every sentence on a big map. Sentences that mean similar things 
 
 <sub>Data verified: 2026-08-30 UTC.</sub>
 
-## ▶️ Run Path A first (local, free)
+## ▶️ Run the local version first (free)
 
 ```powershell
 pip install -r requirements.txt
@@ -41,7 +41,7 @@ python starter.py
 The first run downloads `sentence-transformers/all-MiniLM-L6-v2`. The model runs on your own machine, so the API cost is **$0**.
 
 <details markdown="1">
-<summary>Path B (cloud embedding, OpenAI)</summary>
+<summary>Cloud version (OpenAI embeddings)</summary>
 
 ```powershell
 pip install -r requirements.txt
@@ -61,7 +61,7 @@ Check the official model page for current pricing before you run it, and set a s
 
 </details>
 
-**Total C2 budget**: Running all five Path A exercises keeps API fees at **$0** (downloads, disk space, and electricity excluded). Optional cloud paths are billed from actual embedding, input, and output token usage; set a small account cap and stop after one successful run.
+**Total C2 budget**: Running the local version of all five exercises keeps API fees at **$0** (downloads, disk space, and electricity excluded). Optional cloud versions are billed from actual embedding, input, and output token usage; set a small account cap and stop after one successful run.
 
 ## ✅ Verify without downloading a model
 

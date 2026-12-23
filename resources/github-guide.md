@@ -5,7 +5,7 @@
 <a id="find-a-project"></a>
 <a id="-怎麼找現成的開源工具"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" alt=""> 選修：點開推薦的工具，怎麼看它適不適合我？
+## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> 選修：點開推薦的工具，怎麼看它適不適合我？
 
 **GitHub** 是大家分享程式和教材的網站。看公開專案不用註冊。
 
@@ -15,7 +15,7 @@
 
 <a id="share-changes"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/branches.webp" width="28" height="28" alt=""> 選修：和別人一起改文件
+## <img class="course-symbol" src="../resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> 選修：和別人一起改文件
 
 發現錯字？看看在哪裡可以告訴作者，或自己動手修改。
 
@@ -83,7 +83,7 @@ git commit -m "docs: clarify the introduction"
 git push -u origin docs/my-first-update
 ```
 
-到 GitHub 開 PR：來源選 `docs/my-first-update`，目標選 `main`。<strong>Review（審查）</strong>就是檢查修改。自己的練習專案可自行檢查；合作專案依它的批准規則。
+到 GitHub 開 PR：來源選 `docs/my-first-update`，目標選 `main`。<strong>Review（審查）</strong>就是檢查修改。自己的練習專案可自行檢查；合作專案依它的核准規則。
 
 PR 合併後，用 `git status` 確認沒有未提交的修改，再執行：
 
@@ -145,7 +145,7 @@ git pull --ff-only
 
 <a id="-精選學習資源"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" alt=""> 精選學習資源
+## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> 精選學習資源
 
 星星表示建議閱讀順序。⭐⭐⭐⭐⭐ 必讀、⭐⭐⭐⭐ 推薦、⭐⭐⭐ 備查。
 
@@ -161,6 +161,7 @@ git pull --ff-only
 
 <small>學習資源查核：2026-08-27 UTC</small>
 
-## 下一步
+<a id="下一步"></a>
+## 🚀 下一步
 
 想自己查資料？試試[用 Python 查 GitHub 帳號的追蹤者人數](first-python.md#first-local-exercise)。也可以[回到 Stage 0](../stages/00-foundations.md)，或到 [C1](../stages/03-tool-use-and-hello-agent.md) 看助手怎麼使用天氣工具。

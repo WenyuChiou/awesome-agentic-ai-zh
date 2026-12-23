@@ -62,7 +62,17 @@ git remote add origin 你的網址
 git push -u origin main
 ```
 
-重新整理頁面，看到 `shopping.py` 就成功了。要你登入？做法在頁尾的「卡住了」。
+重新整理頁面，看到 `shopping.py` 就成功了。
+
+<details markdown="1">
+<summary>要你登入？照這樣做</summary>
+
+- **跳出瀏覽器**　照畫面登入就好。
+- **終端機問 Username 和 Password**　GitHub 不收帳號密碼。建議裝 [GitHub CLI](https://cli.github.com/)，執行 `gh auth login` 照畫面做，再 push 一次。
+
+密碼和金鑰不要貼給助手。
+
+</details>
 
 <a id="cli-10"></a>
 ### 練習 2：請 GitHub 也跑一次測試
@@ -143,7 +153,7 @@ git pull
 
 分享前檢查的第 3 項會說「還有兩個檔案沒存檔」。這是正常的，因為你還沒驗收。
 
-**它停下來之後，換你驗收。** 先執行 `python -m unittest`。再打開 `shopping.py`，把番茄的到期日改成 `2026-10-09`，存檔後執行一次。
+**它停下來之後，換你驗收。** 先執行 `python -m unittest`。再打開 `shopping.py`，把番茄的到期日改成 `2026-10-09`，按儲存後執行一次。
 
 ```bash
 python shopping.py
@@ -164,6 +174,13 @@ git commit -m "Remind me to use food soon"
 git push -u origin use-soon
 ```
 
+<details markdown="1">
+<summary>助手已經自己提交了？</summary>
+
+這時 `git diff` 是空的，改用 `git diff origin/main` 看它改了什麼。沒問題就直接執行最後一行。之後回 [B3](A2-cli-workflow.md#cli-5) 看規則，把提交改成要先問你。
+
+</details>
+
 <a id="open-pr"></a>
 ### 練習 5：開 PR，確認檢查真的有用
 
@@ -181,7 +198,15 @@ git push -u origin use-soon
 
 往下捲，等到 **Tests** 旁邊出現綠色勾勾。
 
-**② 故意弄壞一次。** 在 PR 頁切到 `use-soon` 分支，直接用網頁編輯 `shopping.py`，最後加一行 `oops`，前面不要有空格，存到同一個分支。
+<details markdown="1">
+<summary>看不到 Tests，或它是紅色的？</summary>
+
+- **看不到**　檢查檔要在 `main` 裡，路徑是 `.github/workflows/tests.yml`。先存好檢查檔，再開 PR。
+- **自己電腦上綠燈，GitHub 紅燈**　點進去看是哪一題。常見原因是忘了把某個檔案存進去。
+
+</details>
+
+**② 故意弄壞一次。** 在 PR 頁點標題下方的 `use-soon`，直接用網頁編輯 `shopping.py`，最後加一行 `oops`，前面不要有空格，存到同一個分支。
 
 你電腦上的檢查管不到網頁，所以存得進去。但是過一會兒，PR 會變成**紅色叉叉**。點進去看，能找到 `NameError`。
 
@@ -253,7 +278,7 @@ git config core.hooksPath hooks
 三題都答得出來，交接就完成了。答不出來，代表說明還缺了什麼，回去補上。
 
 <a id="先走安全階梯"></a><a id="只記得這個-production-安全迴圈"></a><a id="要多開一項權限嗎先問三個問題"></a>
-## 想讓它做更多？先問三個問題
+## 🔑 想讓它做更多？先問三個問題
 
 - **它能碰到什麼？** 多開一個資料夾、一個帳號，都算。
 - **從哪裡查它做過什麼？** 差異、測試結果和 PR 都是紀錄。
@@ -355,13 +380,3 @@ Claude Code 和 Codex 都有官方的 GitHub Action，可以在 PR 上留言。�
 - 想把整套流程用在工作上，就做[結業專題](../../CAPSTONE.md#track-a-project)「用助手比價」。
 - 想讓助手操作網頁，看[選修：操作網頁](../../stages/08-agent-interfaces.md)。
 - 想自己寫一個助手，從 [C1](../../stages/03-tool-use-and-hello-agent.md) 開始。
-
-<details markdown="1">
-<summary>卡住了？先看是哪一種</summary>
-
-- **`git push` 要你登入**　跳出瀏覽器，就照畫面登入。終端機只問 Username 和 Password 的話，GitHub 不收帳號密碼。建議裝 [GitHub CLI](https://cli.github.com/)，執行 `gh auth login` 照畫面做，再 push 一次。密碼和金鑰不要貼給助手。
-- **看不到 Tests**　檢查檔要在 `main` 裡，路徑是 `.github/workflows/tests.yml`。先存好檢查檔，再開 PR。
-- **本機綠燈、GitHub 紅燈**　點進去看是哪一題。常見原因是忘了把某個檔案存進去。
-- **助手自己提交了**　回 [B3](A2-cli-workflow.md#cli-5) 看規則，再把提交改成要先問你。
-
-</details>

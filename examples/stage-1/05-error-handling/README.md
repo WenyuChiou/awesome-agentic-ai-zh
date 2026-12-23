@@ -19,9 +19,9 @@
 
 **什麼時候值得重試？** 暫時超出速率限制或網路中斷，可以等一下再試。金鑰錯誤或內容太長，就要先修正請求。
 
-## 怎麼跑 — 兩條路徑
+## 怎麼跑 — 兩種版本
 
-### Path A（預設，本機免費）
+### 本機版（預設，免費）
 
 先打開 Ollama。需要手動啟動時，**另開一個終端機**執行 `ollama serve`，讓那個視窗保持開著，再回到原來的視窗。
 
@@ -31,11 +31,11 @@ ollama pull gemma4:e4b
 python starter.py
 ```
 
-**單次與整章預算**　每次和整章都是 $0。這條路可以看到連不上 Ollama 和內容太長時的反應。
+**單次與整章預算**　每次和整章都是 $0。本機版可以看到連不上 Ollama 和內容太長時的反應。
 
 用 `uv` 裝 Python 的話，跳過 `pip` 那行，最後一行換成 `uv run --python 3.12 --with-requirements requirements.txt python starter.py`。
 
-### Path B（Anthropic，看雲端真的出錯時的樣子）
+### 雲端版（Anthropic，看真的出錯時的樣子）
 
 ```bash
 pip install -r requirements.txt
@@ -47,7 +47,7 @@ python starter_anthropic.py
 
 **單次與整章預算**　只有情境 2 會產生回答，用 `claude-haiku-4-5` 每次不到 $0.0005。先跑 1–2 次就好，整章不到 $0.001。
 
-Path A 會看到類似這樣的結果：
+本機版會印出類似這樣的結果：
 
 ```
 [情境 1] 故意連到一個沒人回應的連接埠
@@ -66,8 +66,8 @@ Path A 會看到類似這樣的結果：
 ## 不花錢測試（不用真的斷網）
 
 ```bash
-python test.py            # 測本機版（Path A）
-python test_anthropic.py  # 測雲端版（Path B）
+python test.py            # 測本機版
+python test_anthropic.py  # 測雲端版
 ```
 
 6 個 test 都用 `unittest.mock` 做出假錯誤，等待時間也是假的，馬上就跑完。中間的 `⚠ attempt … fail` 就是這些假錯誤，不用處理。

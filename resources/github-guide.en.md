@@ -5,7 +5,7 @@
 <a id="find-a-project"></a>
 <a id="-find-an-open-source-tool"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" alt=""> Optional: Is this tool right for me?
+## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> Optional: Is this tool right for me?
 
 People share code and lessons on **GitHub**. You can browse public projects without an account.
 
@@ -15,7 +15,7 @@ Just using a tool? [Return to Stage 0](../stages/00-foundations.en.md).
 
 <a id="share-changes"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/branches.webp" width="28" height="28" alt=""> Optional: Edit a document with others
+## <img class="course-symbol" src="../resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> Optional: Edit a document with others
 
 Found a typo? Here’s where to report it and how to suggest a fix.
 
@@ -145,7 +145,7 @@ Find the numbered red boxes in our project screenshots. On a phone, open the ful
 
 <a id="-curated-learning-resources"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" alt=""> Curated Learning Resources
+## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> Curated learning resources
 
 Stars show reading priority. ⭐⭐⭐⭐⭐ essential, ⭐⭐⭐⭐ recommended, ⭐⭐⭐ reference.
 
@@ -161,6 +161,7 @@ Stars show reading priority. ⭐⭐⭐⭐⭐ essential, ⭐⭐⭐⭐ recommended
 
 <small>Learning resources checked: 2026-08-27 UTC</small>
 
-## What’s next?
+<a id="whats-next"></a>
+## 🚀 What’s next?
 
 Want to look up data yourself? [Use Python to check a GitHub follower count](first-python.en.md#first-local-exercise). You can also [return to Stage 0](../stages/00-foundations.en.md) or see how an assistant uses a weather tool in [C1](../stages/03-tool-use-and-hello-agent.en.md).

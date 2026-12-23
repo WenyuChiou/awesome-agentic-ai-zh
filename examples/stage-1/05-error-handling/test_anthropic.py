@@ -1,5 +1,5 @@
 """
-Stage 1 練習 5 自我驗證 — Path B（Anthropic starter_anthropic.py）。
+Stage 1 練習 5 自我驗證 — 雲端版（Anthropic starter_anthropic.py）。
 
 跑法：
     python test_anthropic.py

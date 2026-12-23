@@ -1,5 +1,5 @@
 """
-Stage 1 練習 5 自我驗證 — Path A（Ollama starter.py）。
+Stage 1 練習 5 自我驗證 — 本機版（Ollama starter.py）。
 
 跑法：
     python test.py

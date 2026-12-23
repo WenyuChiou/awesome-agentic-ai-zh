@@ -2,7 +2,7 @@
   <strong>繁體中文</strong> | <a href="./README.zh-Hans.md">简体中文</a> | <a href="./README.en.md">English</a>
 </div>
 
-# 練習 3：從零實作 ReAct（不用 framework）
+# 練習 3：自己寫迴圈，查完再算（ReAct）
 
 對應 [C1 — 工具使用與第一個 Agent Loop](../../../stages/03-tool-use-and-hello-agent.md) 練習 3。
 > 🎓 **學習模式**：先執行提供的 `starter.py`（`python starter.py`），再只改一個小地方，然後重新執行既有測試 `python test.py`。如果測試失敗，就撤銷或修正這一個改動，再試一次。不需要改名檔案，也不需要整份解答重寫。完整方法看 [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md)。
@@ -34,9 +34,9 @@ LangGraph / CrewAI 把這個 loop 藏起來了。你**自己寫過一次**才知
 
 先在 `react_loop` 裡找到 `max_iter`，看看用完最後一次機會時，程式會回傳什麼。
 
-## 怎麼跑 — 兩條路徑
+## 怎麼跑 — 兩種版本
 
-### Path A（預設、本機免費）
+### 本機版（預設、免費）
 
 先打開 Ollama。需要手動啟動時，**另開一個終端機**執行 `ollama serve`，讓那個視窗保持開著，再回到原來的視窗。
 
@@ -48,7 +48,7 @@ python starter.py
 
 預算：**$0 API 費用**；不包含硬體、記憶體與電力成本。
 
-### Path B（Anthropic、雲端比較）
+### 雲端版（Anthropic、拿來比較）
 
 ```powershell
 pip install -r requirements.txt
@@ -58,7 +58,7 @@ python starter_anthropic.py
 
 預算：每次先保留 **$0.05**。實際費用依 `輸入 tokens × $1 / 1,000,000 + 輸出 tokens × $5 / 1,000,000` 計算，Tool Use 還會加入 prompt tokens；價格查核日：`2026-08-27`。
 
-預期看到（Path A、本機）。模型每次用的句子可能不同：
+預期看到（本機版）。模型每次用的句子可能不同：
 
 ```
 ❓ 問題：'台北人口' 除以 '紐約人口'、答案保留 4 位小數。（using Ollama qwen2.5:3b）
@@ -79,11 +79,11 @@ python starter_anthropic.py
 ## 不花錢驗證程式邏輯（mock-based）
 
 ```powershell
-python test.py # 驗 Path A (Ollama) starter.py 邏輯
-python test_anthropic.py # 驗 Path B (Anthropic) starter_anthropic.py 邏輯
+python test.py # 測本機版 starter.py
+python test_anthropic.py # 測雲端版 starter_anthropic.py
 ```
 
-兩條 test 都用 `unittest.mock`、不打真 API、$0/run。Path A 用 OpenAI-compat response shape、Path B 用 Anthropic content blocks。
+兩支測試都用 `unittest.mock`，不會呼叫真的 API，費用是 $0。本機版的回應是 OpenAI 相容格式，雲端版是 Anthropic 的 content blocks。
 
 `test.py` 不會連上 Ollama。它用 `unittest.mock.MagicMock` 換掉連線的那一段，拿寫好的回覆檢查你的迴圈。跑 `test.py` 會看到：
 
@@ -95,7 +95,7 @@ python test_anthropic.py # 驗 Path B (Anthropic) starter_anthropic.py 邏輯
 ✅ test_react_loop_multi_step
 ✅ test_react_loop_respects_max_iter
 
-🎉 all pass — Ollama path ReAct loop 邏輯正確
+🎉 all pass — 本機版 ReAct loop 邏輯正確
 ```
 
 ## 程式結構走查

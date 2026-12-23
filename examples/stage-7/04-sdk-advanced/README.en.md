@@ -2,7 +2,7 @@
   <a href="./README.md">繁體中文</a> | <a href="./README.zh-Hans.md">简体中文</a> | <strong>English</strong>
 </div>
 
-# Advanced Option: Show the Answer While Checking the Cache
+# Advanced option: Show the answer while checking the cache
 
 **Streaming** lets you read the first words before the full answer is ready. **Prompt caching** lets a service reuse work on an identical opening passage, such as a long set of instructions.
 
@@ -28,7 +28,7 @@ uv venv --python 3.11 --seed .venv
 Two `🎉` messages mean the streaming, empty-output, and cache_control offline contracts passed.
 
 <details markdown="1">
-<summary>Path A: Watch streaming with Ollama</summary>
+<summary>Local version: watch streaming with Ollama</summary>
 
 Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
 
@@ -42,7 +42,7 @@ Ollama does not charge a provider model API fee. Hardware, electricity, and time
 </details>
 
 <details markdown="1">
-<summary>Path B: Inspect Anthropic streaming and Prompt caching</summary>
+<summary>Cloud version: inspect Anthropic streaming and Prompt caching</summary>
 
 ```powershell
 $env:ANTHROPIC_API_KEY = "paste-your-key"
@@ -67,7 +67,7 @@ Set a `$1` provider spend limit first. Decide whether the cache was created or r
 <details markdown="1">
 <summary>Commands for macOS and Linux</summary>
 
-Run the tests, then try it with Ollama. This path has no model fees.
+Run the tests, then try it with Ollama. The local version has no model fees.
 
 ```bash
 uv venv --python 3.11 --seed .venv
@@ -134,6 +134,6 @@ Common problems:
 - ⭐⭐⭐⭐ [Anthropic Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing): explore batch jobs for non-interactive bulk work.
 - ⭐⭐⭐⭐⭐ [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents): chapter-style background when you need more depth.
 
-See the full list in [C4 Featured Projects](../../../stages/07-multi-agent-production.en.md#-featured-projects-templates--sdks--tool-collections).
+See the full list in [C4 curated projects](../../../stages/07-multi-agent-production.en.md#-curated-projects).
 
 <small>Models, prices, packages, cache conditions, and links checked: 2026-08-28 UTC.</small>

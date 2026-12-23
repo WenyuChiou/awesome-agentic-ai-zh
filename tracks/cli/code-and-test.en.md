@@ -10,26 +10,28 @@ There are 6 eggs at home, but they expired on October 5. Today is October 8, and
 
 At this stop, you ask an assistant to fix it. **You don’t need to know how to code.** What you learn is how to check that the fix really works.
 
-## 📌 Learning Goals
+## 📌 Learning goals
 
 - Run the tests once and understand what they complain about.
 - Ask for the cause first, then let the assistant edit.
 - Use the tests and the diff to check that it didn’t quietly change the exam.
 - Save your work with **Git**, so you can go back to the last save point if something breaks.
 
-## 🚪 Entry Conditions
+<a id="-entry-conditions"></a>
+## 🚪 Entry requirements
 
-- You finished [B1](A1-cli-intro.en.md), and the `shopping-list` folder is on your desktop.
-- Python and Git are installed on your computer. Not yet? See [Run Python for the first time](../../resources/first-python.en.md#first-local-exercise).
+You finished [B1](A1-cli-intro.en.md), and the `shopping-list` folder is on your desktop.
 
 <details markdown="1">
-<summary>How long does it take? Does it cost anything?</summary>
+<summary>What do I install? How long does it take? Does it cost anything?</summary>
 
-About 40 minutes. The tests and Git are free. When you ask an assistant to do the work, it counts toward your plan’s usage.
+- You’ll use Python and Git. See [how to install them](../../resources/first-python.en.md#first-local-exercise).
+- About 40 minutes, not counting the installation.
+- The tests and Git are free. When you ask an assistant to do the work, it counts toward your plan’s usage.
 
 </details>
 
-## 🧩 Five Core Terms First
+## 🧩 Five core terms first
 
 <div class="reader-core-terms">
 <table align="center">
@@ -46,17 +48,19 @@ About 40 minutes. The tests and Git are free. When you ask an assistant to do th
 </table>
 </div>
 
-## 📚 Required Reading
+## 📚 Required reading
 
 1. [How Git keeps versions](../../resources/github-guide.en.md#share-changes). First understand save points and diffs.
 2. [Claude Code: let the assistant check its own work](https://code.claude.com/docs/en/best-practices). See why it helps to give any assistant tests.
 3. [Python: unittest](https://docs.python.org/3/library/unittest.html). Just look at the first example.
 
-## 🛠 Hands-on Exercises
+## 🛠 Hands-on exercises
 
 Run all the commands in the `shopping-list` folder. If you use an editor, open its “Terminal” tab. If not, open PowerShell on Windows or Terminal on macOS. Type `cd` and a space, drag the folder in, and press Enter.
 
-Run `pwd` first. It should end in `shopping-list`. If your computer only has `python3`, use it in place of `python`.
+No Python or Git yet? See [how to install them](../../resources/first-python.en.md#first-local-exercise). If your computer only has `python3`, use it in place of `python`.
+
+Run `ls` first. You should see `shopping.py`.
 
 <a id="save-point"></a>
 ### Exercise 1: Save first, then edit
@@ -213,7 +217,7 @@ When you’re done, run `git restore shopping.py test_shopping.py`. The next sta
 - **`git` isn’t found.** After you install it, close the terminal and open it again.
 - **The light is green from the start.** The files may already have been changed. Unzip a fresh copy.
 
-## 🎯 Curated Projects
+## 🎯 Curated projects
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Practice resources for tests and version control" data-stage-projects="true">
 <table align="center">

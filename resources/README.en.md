@@ -73,20 +73,15 @@ You’ll find many of the examples on GitHub. [Get started with GitHub](../resou
 
 - Learn the basics in [Stage 0](../stages/00-foundations.en.md).
 - Ask an assistant to write a reminder in [A1](../branches/for-everyday-users.en.md#reminder-practice).
+- Ask a coding agent to change one line, then undo it, in [B1](../tracks/cli/A1-cli-intro.en.md).
 - Connect a tool to your own agent in [C1](../stages/03-tool-use-and-hello-agent.en.md).
+- Read a longer course in Chinese: [Hello-Agents](https://github.com/datawhalechina/hello-agents) goes from the fundamentals to hands-on projects.
 - <a href="../index.en.md#course-map">Back to the course map</a>
 
 ## ✅ 30-second completion check
 
 - [ ] I picked a guide and know what to try first.
 - [ ] I know how to check my result and where to go next.
-
-<details markdown="1">
-<summary>Looking for a longer course in Chinese?</summary>
-
-[Hello-Agents](https://github.com/datawhalechina/hello-agents) covers the fundamentals and includes hands-on projects. Choose the chapter that matches your question.
-
-</details>
 
 <details markdown="1">
 <summary>How maintainers choose resources</summary>

@@ -2,7 +2,7 @@
   <strong>繁體中文</strong> | <a href="./README.zh-Hans.md">简体中文</a> | <a href="./README.en.md">English</a>
 </div>
 
-# 進階選修：讓三個 Agent 一起辯論
+# 進階選修：兩個 Agent 辯論，第三個裁決
 
 你會做出三個角色：PRO 說「贊成」、CON 說「反對」，Judge 看完兩邊再選一邊。
 
@@ -28,7 +28,7 @@ uv venv --python 3.11 --seed .venv
 看到兩份 `🎉`，就代表三次呼叫、空回覆檢查和 Judge 格式都通過。測試使用假回覆，不會連線到模型。
 
 <details markdown="1">
-<summary>Path A：用 Ollama 實際辯論</summary>
+<summary>本機版：用 Ollama 實際辯論</summary>
 
 1. 安裝 [Ollama](https://ollama.com/) 並打開。需要手動啟動時，**另開一個終端機**執行 `ollama serve`，讓那個視窗保持開著。
 2. 回到原來的視窗，下載模型並執行：
@@ -43,7 +43,7 @@ Ollama 不收模型 API 費，但下載時間、電力與電腦硬體仍有成�
 </details>
 
 <details markdown="1">
-<summary>Path B：用 Anthropic 比較結果與預算</summary>
+<summary>雲端版：用 Anthropic 比較結果與預算</summary>
 
 ```powershell
 $env:ANTHROPIC_API_KEY = "貼上你的金鑰"
@@ -64,7 +64,7 @@ $env:ANTHROPIC_API_KEY = "貼上你的金鑰"
 <details markdown="1">
 <summary>macOS／Linux 指令</summary>
 
-先跑測試，再用 Ollama 試一次。這條路不花模型費。
+先跑測試，再用 Ollama 試一次。本機版不花模型費。
 
 ```bash
 uv venv --python 3.11 --seed .venv
@@ -123,7 +123,7 @@ PRO 與 CON 都只看原題。Judge 才會看到原題和兩份論點：
 - Judge 格式錯誤：保留錯誤並重試一次，不要默默選一邊。
 - 想減少順序偏差：正式評測時交換 PRO／CON 顯示順序，再比較結果。
 
-延伸方向：把兩邊改成「工程師／使用者」、加入人工批准，或把多個題目交給 [promptfoo](https://github.com/promptfoo/promptfoo) 批次評測。
+延伸方向：把兩邊改成「工程師／使用者」、加入人工核准，或把多個題目交給 [promptfoo](https://github.com/promptfoo/promptfoo) 批次評測。
 
 </details>
 
@@ -133,6 +133,6 @@ PRO 與 CON 都只看原題。Judge 才會看到原題和兩份論點：
 - ⭐⭐⭐⭐⭐ [Anthropic：Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)：先判斷單 Agent 是否已足夠，再增加協作。
 - ⭐⭐⭐⭐ [Microsoft AutoGen](https://github.com/microsoft/autogen)：已封存，適合查舊有多 Agent 設計。
 
-完整清單見 [C4 精選 Projects](../../../stages/07-multi-agent-production.md#-精選-projects範本--sdk--工具-collection)。
+完整清單見 [C4 精選 Projects](../../../stages/07-multi-agent-production.md#-精選-projects)。
 
 <small>模型、價格、套件與連結查核：2026-08-28 UTC。AutoGen：2026-11-21 UTC。</small>

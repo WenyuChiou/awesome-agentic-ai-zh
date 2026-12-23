@@ -2,7 +2,7 @@
   <a href="./README.md">繁體中文</a> | <strong>简体中文</strong> | <a href="./README.en.md">English</a>
 </div>
 
-# 练习 2：Vector DB 与两种搜索
+# 练习 2：存进向量数据库，按意思找
 
 ← 回到 [C2 — 查资料、记偏好](../../../stages/06-memory-rag.zh-Hans.md#练习-2vector-db)
 
@@ -33,7 +33,7 @@
 
 <sub>资料核查：2026-08-30 UTC。</sub>
 
-## ▶️ 先直接跑 Path A（本机、与厂商无关、免费）
+## ▶️ 先直接跑本地版（免费，用哪家模型都一样）
 
 ```powershell
 pip install -r requirements.txt
@@ -43,7 +43,7 @@ python starter.py
 本练习使用本机 Chroma，API 费用是 **$0**。第一次执行可能会下载本机 embedding 模型。
 
 <details markdown="1">
-<summary>Path B（预览：这一步之后怎么接到 Claude）</summary>
+<summary>选用版（预览：这一步之后怎么接到 Claude）</summary>
 
 Vector DB 这一步只负责“存数据、找数据”，跟之后用哪一家模型生成答案无关。这里跑一次 `starter_anthropic.py`，只是先让你看到同一套存储与搜索程序，之后会原封不动接到[练习 4](../04-full-rag-pipeline/README.zh-Hans.md) 的 Claude 生成步骤前面。这一步没有调用任何 API，费用是 **$0**。
 
@@ -53,14 +53,14 @@ python starter_anthropic.py
 
 </details>
 
-**C2 总预算**：五个 Path A 全部跑完，API 费用仍是 **$0**（不含下载、磁碟与电费）。选跑云端 Path 时，费用依 embedding／输入／输出 token 实际用量计算；先设小额帐户上限，成功跑一次就停。
+**C2 总预算**：五题的本地版全部跑完，API 费用仍是 **$0**（不含下载、磁盘空间与电费）。选跑云端版时，费用依 embedding／输入／输出 token 实际用量计算；先设小额账户上限，成功跑一次就停。
 
 ```powershell
 python test.py
 python test_anthropic.py
 ```
 
-测试不下载模型。Vector DB 不绑定 Claude、OpenAI 或 Ollama，所以 Path B 重用同一套存储与搜索程序。
+测试不下载模型。Vector DB 不绑定 Claude、OpenAI 或 Ollama，所以选用版重用同一套存储与搜索程序。
 
 ## 两种搜索怎么选
 

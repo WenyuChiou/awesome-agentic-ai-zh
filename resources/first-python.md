@@ -4,7 +4,8 @@
 
 <a id="developer-tools"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/terminal.webp" width="28" height="28" alt=""> 開發前準備：在電腦上執行程式
+<a id="選修在電腦上執行程式"></a>
+## <img class="course-symbol" src="../resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> 開發前準備：在電腦上執行程式
 
 **GitHub** 上的追蹤者人數會變動。試著讓 **Python** 查一次，把結果存成檔案，再對照螢幕和檔案裡的數字。
 
@@ -43,7 +44,7 @@
 
 <a id="-動手練習做一個-github-資料小工具"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" alt=""> 動手練習：做一個 GitHub 資料小工具
+## <img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> 動手練習：做一個 GitHub 資料小工具
 
 用程式查公開帳號 `torvalds` 有幾位追蹤者，存進 `result.txt`，再用 Git 保存版本。查詢時不用 API token。
 
@@ -231,7 +232,7 @@ Token 就像程式使用的臨時鑰匙。拿到它的人可能以你的身分�
 
 <a id="-精選學習資源"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" alt=""> 精選學習資源
+## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> 精選學習資源
 
 這 14 份資源都可以選讀。想補哪個主題，就從那一組挑一份來看。
 
@@ -265,6 +266,7 @@ Token 就像程式使用的臨時鑰匙。拿到它的人可能以你的身分�
 
 <small>學習資源與 GitHub 驗證指引查核：2026-08-27 UTC</small>
 
-## 下一步
+<a id="下一步"></a>
+## 🚀 下一步
 
-想和別人一起改文件？看[怎麼把修改放上 GitHub](github-guide.md#share-changes)。從 Stage 1 過來的，回去做[練習 1](../stages/01-llm-basics.md#練習-1llm-apihello-world)。準備好寫助手時，到 [C1](../stages/03-tool-use-and-hello-agent.md) 試著寫一個天氣工具。
+想和別人一起改文件？看[怎麼把修改放上 GitHub](github-guide.md#share-changes)。從 Stage 1 過來的，回去做[練習 1](../stages/01-llm-basics.md#練習-1用程式問模型一句話)。準備好寫助手時，到 [C1](../stages/03-tool-use-and-hello-agent.md) 試著寫一個天氣工具。

@@ -2,7 +2,7 @@
   <a href="./README.md">繁體中文</a> | <strong>简体中文</strong> | <a href="./README.en.md">English</a>
 </div>
 
-# 练习 2：多 agent 角色分配（CrewAI）
+# 练习 2：一个查、一个写、一个审稿（CrewAI）
 
 对应 [C3 — Workflow Graph 与 Agent 框架](../../../stages/04-agent-frameworks.zh-Hans.md) 练习 2。
 > 🎓 **学习模式**：先运行提供的 `starter.py`（`python starter.py`），然后只改一个小地方，再重新运行现有测试 `python test.py`。如果测试失败，就撤销或修正这一个改动，再试一次。不需要重命名文件，也不需要重写整份解答。完整方法见 [`docs/HOW_TO_USE.zh-Hans.md`](../../../docs/HOW_TO_USE.zh-Hans.md)。
@@ -25,11 +25,11 @@ Researcher → Writer → Critic
 
 这是 **role-based pipeline（角色式流水线）**：你描述每个角色、目标与任务，CrewAI 依顺序传递结果。
 
-## 怎么跑 — 两条路径
+## 怎么跑 — 两种版本
 
 > ⚠️ **每个练习都要有自己的 Python 3.11 `.venv`。** 不要把 C3 五个 `requirements.txt` 混装。
 
-### Path A（默认、本机免费）
+### 本地版（默认、免费）
 
 先打开 Ollama。需要手动启动时，**另开一个终端**运行 `ollama serve`，让那个窗口保持打开，再回到原来的窗口。
 
@@ -42,7 +42,7 @@ ollama pull qwen2.5:3b
 
 预算：模型 API 是 **$0**；执行时间依 CPU、内存、模型与 prompt 而变，请在自己的电脑测量。
 
-### Path B（Anthropic、比较云端结果）
+### 云端版（Anthropic、拿来比较）
 
 ```powershell
 $env:ANTHROPIC_API_KEY="sk-ant-..."
@@ -75,7 +75,7 @@ export ANTHROPIC_API_KEY="sk-ant-..."
 
 ```powershell
 .\.venv\Scripts\python.exe test.py # 角色、任务、handoff 与停止条件
-.\.venv\Scripts\python.exe test_anthropic.py # Anthropic 路径行为
+.\.venv\Scripts\python.exe test_anthropic.py # 云端版的行为
 ```
 
 离线测试不调用真模型，但会检查 3 个 agent、3 个 task、sequential process、context dependency、handoff 与可观察的停止条件。模型质量仍要另外实测。
@@ -126,7 +126,7 @@ Crew(..., process=Process.hierarchical) # 多个 manager+worker、需设 manager
 
 这题用 sequential，因为顺序最容易看懂。Hierarchical 会由 manager 分派任务，适合需要动态分工、而且已有评测与停止条件的场景。
 
-## 两个 path 观察重点
+## 两种版本的观察重点
 
 | 观察项 | Anthropic Claude haiku | Ollama qwen2.5:3b |
 |---|---|---|

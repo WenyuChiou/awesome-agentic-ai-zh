@@ -8,7 +8,7 @@
 
 If you open an assistant on your computer, do your files stay there? Check what the assistant can read and where it sends the question.
 
-## 📌 First, separate three axes
+## 🧭 First, separate three axes
 
 <div align="center" markdown="1">
 
@@ -99,7 +99,8 @@ A local model can reduce the need to send Prompts to an external Provider. But a
 </details>
 
 <a id="subagent--spawning-an-agent-inside-an-agent-runtime"></a>
-## Subagent — how does one assistant delegate to another?
+<a id="subagent--how-does-one-assistant-delegate-to-another"></a>
+## 🤝 Subagent — how does one assistant delegate to another?
 
 A **Subagent** is an isolated worker that receives one small part of a task from the main Agent. It describes how work is divided, not where a product runs.
 
@@ -116,7 +117,7 @@ For either path, give the Subagent a precise scope, output format, budget, stop 
 
 Continue with [B4 Subagents](../stages/05-claude-code-ecosystem.en.md) and the [copy-ready Subagent Cookbook](subagent-cookbook.en.md).
 
-## 🎯 Curated Projects and learning resources
+## 🎯 Curated projects and learning resources
 
 Stars are this learning map's reading priority. They are not GitHub stars or an overall tool ranking.
 

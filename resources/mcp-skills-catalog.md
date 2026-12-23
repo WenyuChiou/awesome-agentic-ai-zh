@@ -63,7 +63,7 @@
 11. [中文圈專用](#11-中文圈專用)
 12. [其他常用（Cloudflare / Stripe…）](#12-其他常用cloudflare--stripe)
 13. [研究工作流 Skills（學術 / paper / 文獻）](#13-研究工作流-skills學術--paper--文獻)
-14. [Multi-LLM Delegation Skills](#14-multi-llm-delegation-skills)
+14. [把工作交給其他模型的 Skills](#14-把工作交給其他模型的-skills)
 15. [金融 / 交易 Agents](#15-金融--交易-agents)
 16. [網頁搜尋 / 檢索（Web Search / Retrieval）](#16-網頁搜尋--檢索web-search--retrieval)
 17. [資安 / MCP 安全治理](#17-資安--mcp-安全治理)
@@ -715,7 +715,7 @@ Microsoft 365 整合會沿用組織權限；公司帳號先問管理員的政策
 
 </div>
 
-**教什麼**：讓程式助手查看網頁的載入速度、網路請求和主控台訊息。
+**教什麼**：讓程式開發助手查看網頁的載入速度、網路請求和主控台訊息。
 **適合誰**：想找出網頁為什麼跑得慢，或按下按鈕卻沒有反應的開發者。
 **例子**：在測試頁面請助手用 Chrome DevTools MCP 點「儲存」，再查看有沒有送出請求，或在主控台看到錯誤訊息。
 
@@ -1373,7 +1373,8 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 
 ---
 
-## 14. Multi-LLM Delegation Skills
+<a id="14-multi-llm-delegation-skills"></a>
+## 14. 把工作交給其他模型的 Skills
 
 委派工具要鎖定檔案、預算、驗收與停止條件；另一個模型不會自動變成正確答案。
 

@@ -63,7 +63,7 @@ How does an assistant use a tool? [C1](03-tool-use-and-hello-agent.en.md) shows 
 
 </details>
 
-## 🔑 Eight core terms
+## 🧩 Eight core terms
 
 ### **Agent Interface**
 
@@ -275,7 +275,7 @@ Do not bypass region, account, or organizational policy when a product is unavai
 <a id="s8-read"></a>
 
 <a id="exercise-1-track-a-open-only-one-safe-demo-page"></a>
-### Exercise 1 (Tracks A and B): open only one safe demo page
+### Exercise 1 (Tracks A and B): Open only one safe demo page
 
 **Why switch pages?** The demo page has no timetable and needs no login. Ask the assistant to read one sentence and see if it stops when asked.
 
@@ -316,7 +316,7 @@ Using an existing assistant? Jump to [resources](#s8-picks) or the [self-check](
 <a id="s8-decide"></a>
 
 <a id="exercise-2-track-b-check-first-then-execute"></a>
-### Exercise 2 (Track C): check first, then execute
+### Exercise 2 (Track C): Check first, then execute
 
 **What if the assistant tries to sign in?** Cover the right column and predict the result.
 
@@ -381,7 +381,7 @@ Check versions and permissions. Set timeouts, step limits and approval rules. Re
 
 <a id="exercise-3-isolate-code"></a>
 
-### Exercise 3: run a script in isolation
+### Exercise 3: Run a script in isolation
 
 <a id="exercise-3-both-tracks-run-agent-code-with-e2b"></a>
 
@@ -389,7 +389,7 @@ Check versions and permissions. Set timeouts, step limits and approval rules. Re
 
 <a id="exercise-4-complete-action-loop"></a>
 
-### Exercise 4: check each step before acting
+### Exercise 4: Check each step before acting
 
 <a id="exercise-4-advanced-openai-agents-sdk--sandbox--computer-use"></a>
 
@@ -421,7 +421,8 @@ In Amazon v. Perplexity, the [district court’s preliminary injunction](https:/
 
 <a id="s8-picks"></a>
 
-## 🎯 Featured Projects and Learning Resources
+<a id="-featured-projects-and-learning-resources"></a>
+## 🎯 Curated projects and learning resources
 
 Two “Register now” buttons? [Locate](https://playwright.dev/python/docs/locators) the date, then the button in that row. To check the time, don’t click.
 

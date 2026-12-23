@@ -2,7 +2,7 @@
   <strong>繁體中文</strong> | <a href="./README.zh-Hans.md">简体中文</a> | <a href="./README.en.md">English</a>
 </div>
 
-# 練習 5：型別安全 agent（Pydantic AI structured output）
+# 練習 5：答案格式不對，就擋下來（Pydantic AI）
 
 對應 [C3 — Workflow Graph 與 Agent 框架](../../../stages/04-agent-frameworks.md) 練習 5。
 > 🎓 **學習模式**：先執行提供的 `starter.py`（`python starter.py`），再只改一個小地方，然後重新執行既有測試 `python test.py`。如果測試失敗，就撤銷或修正這一個改動，再試一次。不需要改名檔案，也不需要整份解答重寫。完整方法看 [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md)。
@@ -27,11 +27,11 @@ class AnswerWithConfidence(BaseModel):
 
 Pydantic AI 把 **schema validation（格式規則檢查）** 放進程式：LLM 不照 schema 時，framework 可以拒絕或重試。它能檢查形狀，**不能證明答案內容是真的**。
 
-## 怎麼跑 — 兩條路徑
+## 怎麼跑 — 兩種版本
 
 > ⚠️ **每個練習都要有自己的 Python 3.11 `.venv`。** 不要把這題的 Pydantic 需求與 CrewAI 練習混裝。
 
-### Path A（預設、本機免費）
+### 本機版（預設、免費）
 
 先打開 Ollama。需要手動啟動時，**另開一個終端機**執行 `ollama serve`，讓那個視窗保持開著，再回到原來的視窗。
 
@@ -44,7 +44,7 @@ ollama pull qwen2.5:3b
 
 預算：模型 API 是 **$0**；本機硬體、電力與重試時間仍有成本。
 
-### Path B（Anthropic、比較雲端結果）
+### 雲端版（Anthropic、拿來比較）
 
 ```powershell
 $env:ANTHROPIC_API_KEY="sk-ant-..."
@@ -137,7 +137,7 @@ Agent(..., retries=3) # default 1，可調
 
 Pydantic AI 看到 ValidationError、會把錯誤訊息塞回 prompt、要求 LLM 重產。
 
-## 兩個 path 觀察重點
+## 兩種版本的觀察重點
 
 | 觀察項 | Anthropic Claude haiku | Ollama qwen2.5:3b |
 |---|---|---|

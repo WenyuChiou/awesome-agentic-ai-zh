@@ -128,7 +128,7 @@
 2. 找到旧资料：看 update 是否留下互相冲突的版本，以及 cache 是否刷新。
 3. 记太多：提高写入门槛、缩短保存期限，不要只扩大 context window。
 4. 记错：保留来源与信心，让用户能修改，不把模型推测直接当事实。
-5. 删不干净：追踪主库、索引、cache、事件串流与备份的删除路径。
+5. 删不干净：追踪主库、索引、cache、事件流与备份的删除路径。
 
 **TencentDB 阅读提示（仅此项核查：2026-10-16 UTC）：** Chat Memory 保存对话中提取的事实与经验；Skill 保存可复用步骤；LLM-Wiki 整理文档；CodeGraph 建立代码符号与调用关系。后两者主要是知识检索资产，不宜全部等同个人长期记忆。先完成上面的最小练习，再观察团队如何管理这四种资产。<a href="https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/e9a82935b52741e0c798c75326e90b7144eb4d5f/README.md">核查版本 README</a>／<a href="https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/e9a82935b52741e0c798c75326e90b7144eb4d5f/LICENSE">MIT 许可</a>。
 

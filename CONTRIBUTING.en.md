@@ -23,7 +23,7 @@ None of these require reading the full style guide first. Their small, checkable
 
 > 🧪 **Running the walkthrough / build script / CI workflow for the first time?** See [`.github/TESTING-STATUS.md`](.github/TESTING-STATUS.md) — an **honest disclosure** of what the maintainer has actually executed vs only syntax-checked vs not tested at all. Being the first to hit a bug and open an issue + PR is the highest-value contribution.
 
-## What We Accept
+## What we accept
 
 ### High-value PRs
 - **Adding a project** to a stage with reasoning for why it teaches that stage
@@ -43,7 +43,7 @@ None of these require reading the full style guide first. Their small, checkable
 - Projects with no documentation
 - Projects without clear license
 
-## How to Add a Project
+## How to add a project
 
 Each project in a stage page should follow this format:
 
@@ -68,7 +68,7 @@ Each project in a stage page should follow this format:
 \`\`\`
 ```
 
-## Curation Criteria
+## Curation criteria
 
 A project worth listing must have:
 
@@ -85,7 +85,7 @@ All other curation, licensing, safety, trilingual, and testing requirements stil
 
 The automated check merges duplicate links to the same repo, then checks whether it moved, was archived or disabled, and which SPDX license GitHub reports. No push in six months is only a prompt to look again: a stable project with teaching value may stay when its status is clear. If the GitHub API cannot answer, the result says “unverified”; it never pretends everything is healthy.
 
-## Trilingual Style
+## Trilingual style
 
 - **Traditional Chinese (zh-TW) is canonical**; English (`*.en.md`) and Simplified Chinese (`*.zh-Hans.md`) are formal mirrors.
 - A change to public learning material that already has three locales must update all three in the same PR. If you write only one language, open an issue with the evidence and proposed wording so a maintainer can arrange the complete sync.
@@ -100,14 +100,14 @@ The automated check merges duplicate links to the same repo, then checks whether
 3. Wait for review (typically 7 days)
 4. Reviewer may ask for clarification on "why this teaches that stage"
 
-## Anti-patterns to Avoid
+## Anti-patterns to avoid
 
 - ❌ "leverage", "delve", "comprehensive", "robust" (LLM-tells)
 - ❌ Hype framing ("revolutionary", "game-changing")
 - ❌ Listing a project just because it's popular
 - ❌ Long quotes from the project's own marketing copy
 
-## Becoming a Stage / Branch Maintainer
+## Becoming a stage / branch maintainer
 
 Beyond one-shot PRs, we welcome **long-term maintainers** for specific stages
 or branches — responsible for periodic review, triaging issues in that area,

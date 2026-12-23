@@ -2,11 +2,11 @@
   <a href="./README.md">繁體中文</a> | <a href="./README.zh-Hans.md">简体中文</a> | <strong>English</strong>
 </div>
 
-# Core Exercise: See What Happens Inside an Agent
+# Core exercise: See what happens inside an agent
 
 **Observability** is like adding an instrument panel to an agent: when it becomes slow, fails, or uses too many tokens, you can find the responsible step.
 
-Pairs with Core Exercise 2 in [C4 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable](../../../stages/07-multi-agent-production.en.md).
+Pairs with core exercise 2 in [C4 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable](../../../stages/07-multi-agent-production.en.md).
 
 ## 🎯 Learning goals
 
@@ -28,7 +28,7 @@ uv venv --python 3.11 --seed .venv
 Two `🎉` messages mean success, failure, latency, span, and usage behavior all have passing offline tests. The tests never contact a model.
 
 <details markdown="1">
-<summary>Path A: Produce a real trace with Ollama</summary>
+<summary>Local version: produce a real trace with Ollama</summary>
 
 Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
 
@@ -42,7 +42,7 @@ Ollama does not charge a provider model API fee. Hardware, electricity, and time
 </details>
 
 <details markdown="1">
-<summary>Path B: Record the Usage returned by Anthropic</summary>
+<summary>Cloud version: record the Usage returned by Anthropic</summary>
 
 ```powershell
 $env:ANTHROPIC_API_KEY = "paste-your-key"
@@ -63,7 +63,7 @@ Set a `$1` provider spend limit first. Usage is the provider's count for that re
 <details markdown="1">
 <summary>Commands for macOS and Linux</summary>
 
-Run the tests, then try it with Ollama. This path has no model fees.
+Run the tests, then try it with Ollama. The local version has no model fees.
 
 ```bash
 uv venv --python 3.11 --seed .venv
@@ -135,6 +135,6 @@ Common problems:
 - ⭐⭐⭐⭐ [Datadog LLM Observability](https://www.datadoghq.com/product/llm-observability/): useful for teams already using Datadog APM.
 - ⭐⭐⭐⭐ [Anthropic Console](https://console.anthropic.com/): inspect Claude API usage and billing data.
 
-See the full list in [C4 Featured Projects](../../../stages/07-multi-agent-production.en.md#-featured-projects-templates--sdks--tool-collections).
+See the full list in [C4 curated projects](../../../stages/07-multi-agent-production.en.md#-curated-projects).
 
 <small>Models, prices, packages, and links checked: 2026-08-28 UTC.</small>

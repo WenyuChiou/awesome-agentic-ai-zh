@@ -2,7 +2,7 @@
   <a href="./README.md">繁體中文</a> | <strong>简体中文</strong> | <a href="./README.en.md">English</a>
 </div>
 
-# 练习 1：Embeddings 与相似内容搜索
+# 练习 1：从 100 句话找出意思最接近的 5 句
 
 ← 回到 [C2 — 查资料、记偏好](../../../stages/06-memory-rag.zh-Hans.md#练习-1embeddings)
 
@@ -31,7 +31,7 @@
 
 <sub>资料核查：2026-08-30 UTC。</sub>
 
-## ▶️ 先直接跑 Path A（本机、免费）
+## ▶️ 先直接跑本地版（免费）
 
 ```powershell
 pip install -r requirements.txt
@@ -41,7 +41,7 @@ python starter.py
 第一次执行会下载 `sentence-transformers/all-MiniLM-L6-v2`。模型在你的电脑执行，API 费用是 **$0**。
 
 <details markdown="1">
-<summary>Path B（云端 embedding，OpenAI）</summary>
+<summary>云端版（OpenAI embedding）</summary>
 
 ```powershell
 pip install -r requirements.txt
@@ -57,11 +57,11 @@ Anthropic 目前没有自家的 embedding API；[Anthropic 官方 embedding 指�
 费用 = 输入 token 数 ÷ 1,000,000 × 每百万 token 价格
 ```
 
-执行前先到官方模型页确认价格，并为 API 账户设定小额使用上限。
+执行前先到官方模型页确认价格，并为 API 账户设置小额使用上限。
 
 </details>
 
-**C2 总预算**：五个 Path A 全部跑完，API 费用仍是 **$0**（不含下载、磁碟与电费）。选跑云端 Path 时，费用依 embedding／输入／输出 token 实际用量计算；先设小额帐户上限，成功跑一次就停。
+**C2 总预算**：五题的本地版全部跑完，API 费用仍是 **$0**（不含下载、磁盘空间与电费）。选跑云端版时，费用依 embedding／输入／输出 token 实际用量计算；先设小额账户上限，成功跑一次就停。
 
 ## ✅ 不下载模型也能验证
 

@@ -21,7 +21,7 @@ CMD ["uvicorn", "starter:app", "--host", "0.0.0.0", "--port", "8000"]
 
 # Build:
 #   docker build -t agent-api .
-# Run (Ollama path; needs ollama on host):
+# Run the local version (needs Ollama on the host):
 #   docker run --rm --read-only --tmpfs /tmp -p 127.0.0.1:8000:8000 -e OLLAMA_API_BASE=http://host.docker.internal:11434/v1 agent-api
-# Run (Anthropic path):
+# Run the cloud version (Anthropic):
 #   docker run --rm --read-only --tmpfs /tmp -p 127.0.0.1:8000:8000 -e ANTHROPIC_API_KEY agent-api uvicorn starter_anthropic:app --host 0.0.0.0 --port 8000

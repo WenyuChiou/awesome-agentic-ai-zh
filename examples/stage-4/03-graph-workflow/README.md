@@ -2,7 +2,7 @@
   <strong>繁體中文</strong> | <a href="./README.zh-Hans.md">简体中文</a> | <a href="./README.en.md">English</a>
 </div>
 
-# 練習 3：圖式 workflow（LangGraph 條件分支 + HITL）
+# 練習 3：寫好先暫停，你同意才發布（LangGraph）
 
 對應 [C3 — Workflow Graph 與 Agent 框架](../../../stages/04-agent-frameworks.md) 練習 3。
 > 🎓 **學習模式**：先執行提供的 `starter.py`（`python starter.py`），再只改一個小地方，然後重新執行既有測試 `python test.py`。如果測試失敗，就撤銷或修正這一個改動，再試一次。不需要改名檔案，也不需要整份解答重寫。完整方法看 [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md)。
@@ -25,11 +25,11 @@
 
 這題用 LangGraph 示範 **graph state（圖狀態）**、**checkpoint（檢查點）**、`interrupt()` 與 `Command(resume=...)`。你可以看見流程停在哪裡，以及它如何從同一個 `thread_id` 繼續。
 
-## 怎麼跑 — 兩條路徑
+## 怎麼跑 — 兩種版本
 
 > ⚠️ **每個練習都要有自己的 Python 3.11 `.venv`。** 不要把 C3 五個 `requirements.txt` 混裝。
 
-### Path A（Ollama、本機）
+### 本機版（Ollama）
 
 先打開 Ollama。需要手動啟動時，**另開一個終端機**執行 `ollama serve`，讓那個視窗保持開著，再回到原來的視窗。
 
@@ -42,7 +42,7 @@ ollama pull qwen2.5:3b
 
 預算：模型 API 是 **$0**；本機硬體、電力與下載仍有成本。這份 starter 會真的請 Ollama 寫草稿，其他節點則使用可預測的 Python 邏輯。
 
-### Path B（Anthropic、比較雲端結果）
+### 雲端版（Anthropic、拿來比較）
 
 ```powershell
 $env:ANTHROPIC_API_KEY="sk-ant-..."
@@ -122,9 +122,9 @@ state_after = graph.invoke(Command(resume=True), config=config)
 
 有 **side effect（會改變外部世界的動作）** 時，先判斷風險；寄信、退款或改 production 設定通常需要 HITL、權限檢查與 audit log。低風險唯讀動作不一定要每次人工核准。
 
-## 兩個 path 觀察重點
+## 兩種版本的觀察重點
 
-兩個 path 共用同一張圖；`classify`、離線查詢與路由是可預測的 Python，`respond` 則真的呼叫不同模型寫草稿。**比較時只換模型，不要同時改 graph。**
+兩種版本共用同一張圖；`classify`、離線查詢與路由是可預測的 Python，`respond` 則真的呼叫不同模型寫草稿。**比較時只換模型，不要同時改 graph。**
 
 Node 裡只負責暫停，拿到人的答案後再更新 state：
 

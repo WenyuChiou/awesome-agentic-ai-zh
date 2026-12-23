@@ -77,12 +77,12 @@ It helps to read these in order.
 
 ## 🪜 The order from basic to advanced
 
-### 1. Freeze a minimal Baseline first
+### 1. Freeze a minimal baseline first
 
 Prepare 20–50 human-reviewed questions, each with an expected source and acceptable answer. Record retrieved material, answers, wait time (latency), and cost. Then change one thing at a time.
 
 <a id="rag-search"></a>
-### 2. Fix Retrieval before Generation
+### 2. Fix retrieval before generation
 
 - **Chunking**: start with headings and paragraphs. Compare fixed-size pieces, finding small pieces and returning their larger section (parent-child), or splitting by meaning (semantic chunking).
 - **Metadata Filter**: narrow search using labels such as product, date, or access rights. Check that filters do not exclude the right material.
@@ -92,7 +92,7 @@ Prepare 20–50 human-reviewed questions, each with an expected source and accep
 Most entries in **dense vectors** are nonzero. Most in **sparse vectors** are zero. **Fusion** combines scores or ranks. Density alone cannot predict search quality.
 
 <a id="rag-query"></a>
-### 3. Use Query Transformation when the question is hard to find
+### 3. Use query transformation when the question is hard to find
 
 **Query Transformation** rephrases a question or splits it into smaller questions before searching. Try one method first.
 
@@ -111,7 +111,7 @@ Most entries in **dense vectors** are nonzero. Most in **sparse vectors** are ze
 Test “Which people jointly influenced this event?” or “What themes span these documents?” Check whether better answers justify building the graph.
 
 <a id="rag-decisions"></a>
-### 5. Add Corrective or Agentic RAG only when the flow needs judgment
+### 5. Add corrective or agentic RAG only when the flow needs judgment
 
 The methods above mostly follow fixed search-and-answer steps. Add the decisions below only when you need to ask “Should I search now?” or “What if search fails?”
 

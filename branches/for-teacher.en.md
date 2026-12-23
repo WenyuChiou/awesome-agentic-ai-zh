@@ -155,40 +155,12 @@ Read your own school policy first, then the three documents above. Official guid
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">Templates and advanced workflows</th><td><div data-field="entry"><strong><a href="https://github.com/anthropics/skills">skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">Reference document, slide, and spreadsheet Skills</div></td><td><div data-field="status">Active; per-folder licenses</div><div data-field="limits">The repository does not have one blanket license; read each folder’s license before reuse</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://github.com/obra/superpowers">superpowers</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Reference planning, writing, and review workflows</div></td><td><div data-field="status">Active; MIT</div><div data-field="limits">Generic workflows still need school policy and a human gate</div></td></tr>
-<tr><td><div data-field="entry"><strong><a href="https://github.com/f/prompts.chat">prompts.chat</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="use">Compare different prompt-writing approaches</div></td><td><div data-field="status">Active; MIT / CC0 dual track</div><div data-field="limits">Community content varies in quality; select and verify before bringing it into class</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://github.com/f/prompts.chat">prompts.chat</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="use">Compare different prompt-writing approaches</div></td><td><div data-field="status">Active; MIT / CC0 dual track</div><div data-field="limits">Community content varies in quality; select and verify before bringing it into class. That is extra work for you, so it gets one star less here</div></td></tr>
 </tbody>
 </table>
 </div>
 
-<a id="other-branches-that-also-apply"></a>
-<a id="completion-check-and-next-stop"></a>
-## ✅ Completion check and next stop
-
-- [ ] I have read school policy and know which tools I may use.
-- [ ] I can explain the difference between Scaffolding, Formative Assessment, and Rubric.
-- [ ] I drafted an activity for a fictional class and tried the steps myself.
-- [ ] I shared no student data. Teachers keep control of grades and other important decisions.
-
-**Next stop: pick one.**
-
-- You’ll do this again for the next unit. [Turn the steps for drafting an activity into a Skill](./for-everyday-users.en.md#make-a-skill).
-- You want to connect the school calendar or cloud drive. Read [Connections and permissions](./for-everyday-users.en.md#agent-permissions) first, then ask your school if you can turn it on.
-- You want students to ask questions about your materials. Take Track C, from [C1](../stages/03-tool-use-and-hello-agent.en.md) to [C2](../stages/06-memory-rag.en.md).
-- You also do research. See the [Researcher path](./for-researcher.en.md).
-
-<a id="tier-recommendations-for-teachers"></a>
-<a id="time-tools-cost-and-how-to-start"></a>
-<details markdown="1">
-<summary>⏱ Expand: time, tools, cost, and how to start</summary>
-
-Allow 20–30 minutes for the first exercise. Want a quick warm-up? In a school-approved chat tool, try “Write two questions that ask students to explain the water cycle in their own words. Give one hint per question and hold back the answers.” Use fictional data and check the questions and hints yourself before class.
-
-- For one-off lesson prep: stay with a web tool.
-- When using your own sources: first check your school account’s file, sharing, retention, and training terms, then use a source-based notebook.
-- When repeating the same workflow weekly: practice with [A3 Make a Skill](./for-everyday-users.en.md#make-a-skill) and [A4 Build a workflow](./for-everyday-users.en.md#build-a-workflow) first, then confirm accounts, permissions, and data scope with school IT.
-- Prices and plans change; this page does not preserve fixed costs or promises that something will always take a certain number of minutes.
-
-</details>
+## 🧪 More ways to use it
 
 <a id="lesson-prep-and-class-material-creation"></a>
 <a id="lesson-prep-and-classroom-materials"></a>
@@ -196,7 +168,7 @@ Allow 20–30 minutes for the first exercise. Want a quick warm-up? In a school-
 <a id="other-use-cases"></a>
 <a id="other-teaching-use-cases"></a>
 <details markdown="1">
-<summary>🧪 Expand: three types of teaching use cases</summary>
+<summary>🧪 Three types of teaching use cases</summary>
 
 ### Lesson prep and materials
 AI can draft lesson plans, questions, Rubrics, slide outlines, and multilingual versions. Teachers must check curriculum alignment, facts, difficulty, licensing, and accessibility needs.
@@ -214,7 +186,7 @@ AI can draft parent letters, meeting summaries, and FAQs. Before sending, remove
 <a id="3-copy-ready-prompt-templates"></a>
 <a id="three-copyable-prompt-templates"></a>
 <details markdown="1">
-<summary>🧪 Expand: two additional copyable templates</summary>
+<summary>🧪 Two additional copyable templates</summary>
 
 ### Rubric draft
 ```text
@@ -234,7 +206,7 @@ Do not infer student identity, ability, health, or special-education needs.
 </details>
 
 <details markdown="1">
-<summary>⚙️ Expand: advanced automation and alternatives</summary>
+<summary>⚙️ Advanced automation and alternatives</summary>
 
 When processing many materials, emails, or forms, first split the workflow into: `select data → remove unnecessary information → AI draft → human check → approve → publish`. Every step must be stoppable.
 
@@ -244,10 +216,26 @@ When processing many materials, emails, or forms, first split the workflow into:
 - If no approved cloud tool is available: use an offline drafting workflow without student data, or ask school IT for a compliant environment.
 </details>
 
+## 🙋 Time, costs, and help
+
+<a id="tier-recommendations-for-teachers"></a>
+<a id="time-tools-cost-and-how-to-start"></a>
+<details markdown="1">
+<summary>⏱ Time, tools, cost, and how to start</summary>
+
+Allow 20–30 minutes for the first exercise. Want a quick warm-up? In a school-approved chat tool, try “Write two questions that ask students to explain the water cycle in their own words. Give one hint per question and hold back the answers.” Use fictional data and check the questions and hints yourself before class.
+
+- For one-off lesson prep: stay with a web tool.
+- When using your own sources: first check your school account’s file, sharing, retention, and training terms, then use a source-based notebook.
+- When repeating the same workflow weekly: practice with [A3 Make a Skill](./for-everyday-users.en.md#make-a-skill) and [A4 Build a workflow](./for-everyday-users.en.md#build-a-workflow) first, then confirm accounts, permissions, and data scope with school IT.
+- Prices and plans change; this page does not preserve fixed costs or promises that something will always take a certain number of minutes.
+
+</details>
+
 <a id="community-note"></a>
 <a id="community-notes"></a>
 <details markdown="1">
-<summary>🤝 Expand: legal reminders, troubleshooting, and community contributions</summary>
+<summary>🤝 Legal reminders, troubleshooting, and community contributions</summary>
 
 Laws and policies vary by region, age, institution, and tool contract. Whether FERPA, GDPR, Taiwan’s Personal Data Protection Act, or other rules apply should be determined by your school and qualified personnel; this page is not legal advice.
 
@@ -264,3 +252,19 @@ Laws and policies vary by region, age, institution, and tool contract. Whether F
 
 Contributions of subject-specific templates, age-appropriate cases, safe LMS integrations, and teacher-tested workflows are welcome. See [CONTRIBUTING.en.md](../CONTRIBUTING.en.md).
 </details>
+
+<a id="other-branches-that-also-apply"></a>
+<a id="completion-check-and-next-stop"></a>
+## ✅ Completion check and next stop
+
+- [ ] I have read school policy and know which tools I may use.
+- [ ] I can explain the difference between Scaffolding, Formative Assessment, and Rubric.
+- [ ] I drafted an activity for a fictional class and tried the steps myself.
+- [ ] I shared no student data. Teachers keep control of grades and other important decisions.
+
+**Next stop: pick one.**
+
+- You’ll do this again for the next unit. [Turn the steps for drafting an activity into a Skill](./for-everyday-users.en.md#make-a-skill).
+- You want to connect the school calendar or cloud drive. Read [Connections and permissions](./for-everyday-users.en.md#agent-permissions) first, then ask your school if you can turn it on.
+- You want students to ask questions about your materials. Take Track C, from [C1](../stages/03-tool-use-and-hello-agent.en.md) to [C2](../stages/06-memory-rag.en.md).
+- You also do research. See the [Researcher path](./for-researcher.en.md).

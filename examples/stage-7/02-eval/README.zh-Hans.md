@@ -29,7 +29,7 @@ uv venv --python 3.11 --seed .venv
 看到两份 `🎉` 就过关。这代表 8 题版本化数据、5／3 分组、多次 trials、baseline 比较、空回复与 Judge parser 都通过。这一步只用假回复，不联网也不需要 API key。
 
 <details markdown="1">
-<summary>Path A：用 Ollama 跑 Eval</summary>
+<summary>本地版：用 Ollama 跑 Eval</summary>
 
 先打开 Ollama。需要手动启动时，**另开一个终端**运行 `ollama serve`，让那个窗口保持打开，再回到原来的窗口。
 
@@ -63,14 +63,14 @@ Ollama 不收模型 API 费，但电力、硬件、下载与等待时间仍有�
 </details>
 
 <details markdown="1">
-<summary>Path B：用 Anthropic 跑同一份考卷</summary>
+<summary>云端版：用 Anthropic 跑同一份考卷</summary>
 
 ```powershell
 $env:ANTHROPIC_API_KEY = "粘贴你的密钥"
 .\.venv\Scripts\python.exe starter_anthropic.py
 ```
 
-Anthropic 路径也支持上面的 `--split`、`--trials`、`--save-report` 与 `--baseline`。
+云端版也支持上面的 `--split`、`--trials`、`--save-report` 与 `--baseline`。
 
 程序默认用 `claude-haiku-4-5-20251001`。Haiku 4.5 的单价是 input `$1 / 1M` tokens、output `$5 / 1M` tokens：
 
@@ -86,7 +86,7 @@ Anthropic 路径也支持上面的 `--split`、`--trials`、`--save-report` 与 
 <details markdown="1">
 <summary>macOS／Linux 指令</summary>
 
-先跑测试，再用 Ollama 试一次。这条路不花模型费。
+先跑测试，再用 Ollama 试一次。本地版不花模型费。
 
 ```bash
 uv venv --python 3.11 --seed .venv
@@ -141,7 +141,7 @@ export ANTHROPIC_API_KEY="粘贴你的密钥"
 
 看到 `🎉` 表示格式写对了。出现错误时，先看最后一行，它会说哪里没写对。
 
-想知道助手答得对不对，照上面的 Path A 跑 `starter.py`。没过的题会列出 `id`。
+想知道助手答得对不对，照上面的本地版跑 `starter.py`。没过的题会列出 `id`。
 
 ## 成功检查
 
@@ -183,6 +183,6 @@ export ANTHROPIC_API_KEY="粘贴你的密钥"
 - ⭐⭐⭐⭐ [Weights & Biases Weave](https://wandb.ai/site/weave)：把 traces、数据与评测放在同一套工作流。
 - ⭐⭐⭐⭐ [Braintrust](https://www.braintrust.dev/)：适合做多版本实验与结果追踪。
 
-完整清单见 [C4 精选 Projects](../../../stages/07-multi-agent-production.zh-Hans.md#-精选-projects范本--sdk--工具-collection)。
+完整清单见 [C4 精选 Projects](../../../stages/07-multi-agent-production.zh-Hans.md#-精选-projects)。
 
 <small>模型、价格、依赖包与链接核查：2026-09-13 UTC。</small>

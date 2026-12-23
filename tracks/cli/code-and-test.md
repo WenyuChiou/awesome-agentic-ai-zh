@@ -19,13 +19,14 @@
 
 ## 🚪 進入條件
 
-- 做完 [B1](A1-cli-intro.md)，桌面上有 `shopping-list` 資料夾。
-- 裝好 Python 和 Git。還沒裝？看[怎麼裝](../../resources/first-python.md#first-local-exercise)。
+做完 [B1](A1-cli-intro.md)，桌面上有 `shopping-list` 資料夾。
 
 <details markdown="1">
-<summary>要花多久？會收費嗎？</summary>
+<summary>要裝什麼？要花多久？會收費嗎？</summary>
 
-大約 40 分鐘。測試和 Git 不收費。請助手做事的部分，照你的方案計算額度。
+- 會用到 Python 和 Git，做法看[怎麼裝](../../resources/first-python.md#first-local-exercise)。
+- 大約 40 分鐘，不含安裝。
+- 測試和 Git 不收費。請助手做事的部分，照你的方案計算額度。
 
 </details>
 
@@ -50,13 +51,15 @@
 
 1. [Git 怎麼保存版本](../../resources/github-guide.md#share-changes)　先看懂存檔點和差異。
 2. [Claude Code：讓助手能自己檢查](https://code.claude.com/docs/en/best-practices)　看為什麼要給助手測試。
-3. [Python：unittest](https://docs.python.org/3/library/unittest.html)　只看開頭的範例就好。
+3. [Python：unittest](https://docs.python.org/3/library/unittest.html)　只看開頭的範例。
 
 ## 🛠 動手練習
 
 指令都在 `shopping-list` 資料夾裡執行。用編輯器的話，打開它的「終端機」分頁。沒有的話，Windows 開 PowerShell，macOS 開「終端機」。輸入 `cd` 和一個空格，把資料夾拖進去，按 Enter。
 
-先執行 `pwd`，結尾是 `shopping-list` 再往下。電腦只有 `python3`，就用它代替 `python`。
+還沒裝 Python 或 Git？先看[怎麼裝](../../resources/first-python.md#first-local-exercise)。電腦只有 `python3`，就用它代替 `python`。
+
+先執行 `ls`，看到 `shopping.py` 再往下。
 
 <a id="save-point"></a>
 ### 練習 1：先存檔，再動手
@@ -179,7 +182,7 @@ git commit -m "Rebuy expired food"
 
 綠燈只代表考過的題目答對了。再試一題沒考過的。
 
-打開 `shopping.py`，把番茄的到期日改成 `2026-10-01`，存檔後再執行。
+打開 `shopping.py`，把番茄的到期日改成 `2026-10-01`，按儲存後再執行。
 
 ```text
 要買：番茄 2 顆

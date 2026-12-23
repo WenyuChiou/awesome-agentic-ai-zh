@@ -1,5 +1,5 @@
 """
-Stage 1 練習 5：錯誤處理與自動重試 — Path A（本機 Ollama，免費）。
+Stage 1 練習 5：錯誤處理與自動重試 — 本機版（Ollama，免費）。
 
 先分清楚哪些錯誤值得重試：
     1. 金鑰錯誤（401 AuthenticationError）→ 不重試，直接停

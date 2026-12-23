@@ -115,9 +115,9 @@ READ_ONLY_COMMANDS = {
 ASKS_BEFORE_EDITING = ["Claude Code", "Codex CLI", "Copilot CLI", "Antigravity CLI", "Gemini CLI"]
 # Codex asks to leave its sandbox, not once per edit, so the page has to say so.
 ASK_FIRST = {
-    "": ("會", "不會", "同意一次可能改好幾處"),
+    "": ("會", "不會", "一次可能改好幾處"),
     ".en": ("Yes", "No", "one yes can cover several edits"),
-    ".zh-Hans": ("会", "不会", "同意一次可能改好几处"),
+    ".zh-Hans": ("会", "不会", "一次可能改好几处"),
 }
 
 

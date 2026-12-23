@@ -167,7 +167,7 @@ python scripts/release_manifest.py validate-pdfs \
 1. 用 GitHub API UTC 日期驗證 calendar tag，鎖定當下 `main` SHA。
 2. 跑完整內容、連結、repository、freshness、圖片、三語網站與 tests。
 3. 產生同一份變更清單的三語說明，並上傳說明與檢查報告作為 Actions artifact。
-4. 在 `release` Environment 等待人工批准。
+4. 在 `release` Environment 等待人工核准。
 5. 再確認 `main` 沒有前進，先建 Draft Release；驗證 tag、三語說明與空附件清單，最後才發布。
 
 正式 Release 不產生或附上 PDF，也沒有 PDF 開關。上面的 PDF 工具只供另外手動匯出。

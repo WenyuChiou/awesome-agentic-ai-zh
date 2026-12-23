@@ -91,7 +91,7 @@
    留给我看。
 ```
 
-你平常打 `python3`，就把第 3 条也改成 `python3`。
+你平常打 `python3`，就把第 3 条也改成 `python3`。规则文件和 Skill 会跟着项目一起分享，别把密码或个人资料写进去。
 
 **③ 关掉对话，再开一个新的。** [切到可以改文件的模式](A1-cli-intro.zh-Hans.md#switch-mode)，只说今天的事，不要重讲规则。
 
@@ -116,6 +116,14 @@
 - [ ] 它没有自己提交。
 
 少了哪一项，问它“你读到哪些项目规则？”。**它说没读到，多半是文件名或文件夹放错了。**
+
+<details markdown="1">
+<summary>还是没照做？</summary>
+
+- **没读到规则**　检查文件名，再看是不是从 `shopping-list` 这一层打开助手。改完要重开对话。
+- **读到了却没照做**　规则是不是太多，或两条互相打架？先删到五条再试。
+
+</details>
 
 **⑥ 还原菜单，把规则存起来。** 把 `规则文件` 换成你的文件名。
 
@@ -170,7 +178,7 @@ description: >-
    电话或地址。
 3. 执行
    git status --short
-   还有没保存的修改吗？
+   还有没存档的修改吗？
 
 每一项都写出结果，
 附上文件名和行号。
@@ -180,7 +188,7 @@ description: >-
 
 `name` 要和文件夹同名。`description` 告诉助手**什么时候该用**。写清楚，它才不会漏用或乱用。
 
-**② 先保存，再故意弄坏。** 把 `你的Skill文件夹` 换成表上的位置。
+**② 先存档，再故意弄坏。** 把 `你的Skill文件夹` 换成表上的位置。
 
 ```bash
 git add 你的Skill文件夹
@@ -203,9 +211,9 @@ git commit -m "Add share-check skill"
 它应该说**还不行**，而且指出两件事。
 
 - `README.txt` 第 5 行提到 `menu.txt`，但找不到这个文件。
-- `README.txt` 有还没保存的修改。
+- `README.txt` 有还没存档的修改。
 
-**没用到 Skill？** 直接说“请用 share-check 检查”。还是找不到，就核对文件夹和文件名。
+**没用到 Skill？** 直接说“请用 share-check 检查”。还是找不到，就核对文件夹、文件名和开头两条 `---`。
 
 **④ 修好再问一次。** 执行 `git restore README.txt`，开新对话，问同一句话。这次三项都该通过。
 
@@ -247,6 +255,8 @@ git commit -m "Add share-check skill"
 ## 🎯 精选 Projects
 
 先找自己用的工具。星星是教材推荐度，不是 GitHub 星数。
+
+> **安全提醒**　用别人的 Skill 前，先看过 `SKILL.md` 和附带的程序。
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="CLI 工具与学习资源">
 <table align="center">
@@ -294,15 +304,4 @@ git commit -m "Add share-check skill"
 - [ ] `share-check` 找出了不存在的 `menu.txt`，也没有改到文件。
 - [ ] 规则文件和 Skill 都用 Git 存好了。
 
-家里的食谱文件放在别的文件夹，助手读得到吗？能不能只让它读那一个？到 [B4](../../stages/05-claude-code-ecosystem.zh-Hans.md) 接上去。
-
-<details markdown="1">
-<summary>助手没照做，先查哪里？</summary>
-
-- **没读到规则**　检查文件名，再看是不是从 `shopping-list` 这一层打开助手。改完要重开对话。
-- **找不到 Skill**　核对文件夹、`SKILL.md` 大小写，还有开头两条 `---` 是否都在。
-- **读到了却没照做**　规则是不是太多，或两条互相打架？先删到五条再试。
-
-</details>
-
-> **安全提醒**　用别人的 Skill 前，先看过 `SKILL.md` 和附带的程序。规则文件和 Skill 会跟着项目一起分享，别把密码或个人资料写进去。
+食谱文件放在别的文件夹，助手读得到吗？能不能只让它读那一个？到 [B4](../../stages/05-claude-code-ecosystem.zh-Hans.md) 接上去。

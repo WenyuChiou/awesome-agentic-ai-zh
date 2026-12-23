@@ -2,7 +2,7 @@
   <strong>繁體中文</strong> | <a href="./README.zh-Hans.md">简体中文</a> | <a href="./README.en.md">English</a>
 </div>
 
-# 練習 1：一個工具、一次完整來回
+# 練習 1：讓模型用工具查天氣
 
 對應 [C1 — 工具使用與第一個 Agent Loop](../../../stages/03-tool-use-and-hello-agent.md) 練習 1。
 
@@ -24,7 +24,7 @@ python test.py
 
 看到 `all pass` 就表示測試通過。接下來選本機或雲端，在同一個視窗繼續。
 
-## Path A：Ollama（本機，API 費 `$0`）
+## 本機版：Ollama（API 費 `$0`）
 
 先打開 Ollama。如果它已經在執行，直接跳到下一段指令。
 
@@ -37,9 +37,9 @@ python starter.py
 
 天氣工具固定回傳 26°C，方便你核對結果。最後看到 `C1 Exercise 1 Ollama check passed`，就表示模型這次有請程式呼叫天氣工具。
 
-這條路使用 OpenAI Python SDK 連到 `http://localhost:11434/v1`，資料不會送到 OpenAI 雲端。
+本機版使用 OpenAI Python SDK 連到 `http://localhost:11434/v1`，資料不會送到 OpenAI 雲端。
 
-## Path B：Anthropic（需要 API key）
+## 雲端版：Anthropic（需要 API key）
 
 在剛才跑測試的視窗貼上指令。如果你直接跳到這裡，先完成上面的「第一個動作」。
 
@@ -82,11 +82,11 @@ python test_anthropic.py
 - **Allowlist**：只有 `get_weather` 可以執行；模型亂說別的工具名稱也不行。
 - **參數驗證**：`city` 不能是空字串，`unit` 只能是 `celsius`，多餘欄位也會被拒絕。
 - **結果配對**：每個結果都帶回原本的 `tool_call_id` 或 `tool_use_id`。
-- **錯誤標記**：Anthropic 路徑失敗時會加上 `is_error: true`，讓模型知道這不是正常結果。
+- **錯誤標記**：雲端版失敗時會加上 `is_error: true`，讓模型知道這不是正常結果。
 
 ## 完成條件
 
-- [ ] Path A 或 Path B 至少成功跑一次。
+- [ ] 本機版或雲端版至少成功跑一次。
 - [ ] 兩個離線測試都顯示 `all pass`。
 - [ ] 你能用自己的話說出「模型只提出請求，程式才真正執行」。
 - [ ] 你能指出程式在哪裡檢查工具名稱與參數。

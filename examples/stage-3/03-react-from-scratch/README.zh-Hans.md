@@ -2,7 +2,7 @@
   <a href="./README.md">繁體中文</a> | <strong>简体中文</strong> | <a href="./README.en.md">English</a>
 </div>
 
-# 练习 3：从零实现 ReAct（不用 framework）
+# 练习 3：自己写循环，查完再算（ReAct）
 
 对应 [C1 — 工具使用与第一个 Agent Loop](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md) 练习 3。
 > 🎓 **学习模式**：先运行提供的 `starter.py`（`python starter.py`），然后只改一个小地方，再重新运行现有测试 `python test.py`。如果测试失败，就撤销或修正这一个改动，再试一次。不需要重命名文件，也不需要重写整份解答。完整方法见 [`docs/HOW_TO_USE.zh-Hans.md`](../../../docs/HOW_TO_USE.zh-Hans.md)。
@@ -34,9 +34,9 @@ LangGraph / CrewAI 把这个 loop 藏起来了。你**自己写过一次**才知
 
 先在 `react_loop` 里找到 `max_iter`，看看用完最后一次机会时，程序会返回什么。
 
-## 怎么跑 — 两条路径
+## 怎么跑 — 两种版本
 
-### Path A（默认、本机免费）
+### 本地版（默认、免费）
 
 先打开 Ollama。需要手动启动时，**另开一个终端**运行 `ollama serve`，让那个窗口保持打开，再回到原来的窗口。
 
@@ -48,7 +48,7 @@ python starter.py
 
 预算：**$0 API 费用**；不包含硬件、内存与电力成本。
 
-### Path B（Anthropic、云端比较）
+### 云端版（Anthropic、拿来比较）
 
 ```powershell
 pip install -r requirements.txt
@@ -58,7 +58,7 @@ python starter_anthropic.py
 
 预算：每次先预留 **$0.05**。实际费用按 `输入 tokens × $1 / 1,000,000 + 输出 tokens × $5 / 1,000,000` 计算，Tool Use 还会加入 prompt tokens；价格核查日：`2026-08-27`。
 
-预期看到（Path A、本机）。程序显示繁体字，模型每次用的句子也可能不同：
+预期看到（本地版）。程序显示繁体字，模型每次用的句子也可能不同：
 
 ```
 ❓ 问题：'台北人口' 除以 '纽约人口'、答案保留 4 位小数。（using Ollama qwen2.5:3b）
@@ -79,13 +79,13 @@ python starter_anthropic.py
 ## 不花钱验证程序逻辑
 
 ```powershell
-python test.py            # 验 Path A (Ollama) starter.py 逻辑
-python test_anthropic.py  # 验 Path B (Anthropic) starter_anthropic.py 逻辑
+python test.py            # 测本地版 starter.py
+python test_anthropic.py  # 测云端版 starter_anthropic.py
 ```
 
-两条 test 都用 `unittest.mock`、不打真 API、$0/run。Path A 用 OpenAI-compat response shape、Path B 用 Anthropic content blocks。
+两个测试都用 `unittest.mock`，不会调用真的 API，费用是 $0。本地版的响应是 OpenAI 兼容格式，云端版是 Anthropic 的 content blocks。
 
-`test.py` 不会连上 Ollama。它用 `unittest.mock.MagicMock` 换掉连线的那一段，拿写好的回复检查你的循环。运行 `test.py` 会看到：
+`test.py` 不会连上 Ollama。它用 `unittest.mock.MagicMock` 换掉连接的那一段，拿写好的回复检查你的循环。运行 `test.py` 会看到：
 
 ```
 ✅ test_calculator_basic
@@ -95,7 +95,7 @@ python test_anthropic.py  # 验 Path B (Anthropic) starter_anthropic.py 逻辑
 ✅ test_react_loop_multi_step
 ✅ test_react_loop_respects_max_iter
 
-🎉 all pass — Ollama path ReAct loop 逻辑正确
+🎉 all pass — 本地版 ReAct loop 逻辑正确
 ```
 
 ## 程序结构走查

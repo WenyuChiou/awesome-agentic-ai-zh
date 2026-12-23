@@ -17,9 +17,9 @@
 - 一份文件、研究笔记或文献流程。
 - 一个在自己电脑上运行的 CLI Agent。
 
-你还会看到 **Skill（操作卡）**、**MCP Server（工具转接站）** 和 **Coding Agent（程序代理）**。它们分别告诉 Agent 怎么做、替 Agent 接上工具，以及代替你读档、改档和检查结果。
+你还会看到 **Skill（操作卡）**、**MCP Server（工具转接站）** 和 **Coding Agent（程序开发助手）**。它们分别告诉 Agent 怎么做、替 Agent 接上工具，以及代替你读文件、改文件和检查结果。
 
-## 🎯 先选一份 recipe
+## 🧭 先选一份 recipe
 
 <div align="center" markdown="1">
 
@@ -27,10 +27,10 @@
 |:---|:---|:---|
 | 让 Claude 记住固定做法 | [1. 第一个 Skill](#1-写你的第一个-skill) | 规则写得太模糊 |
 | 让 Agent 调用自己的 Python 工具 | [2. 第一个 MCP server](#2-写你的第一个-mcp-server) | 把不该开放的权限交出去 |
-| 生成 Word／Excel／PowerPoint／PDF | [3. Office Docs Workflow](#3-office-docs-workflow) | 没有打开成品进行人工检查 |
-| 从自己的资料得到有引用的答案 | [4. Gemini Notebook Workflow](#4-gemini-notebook-workflow) | 社区集成可能突然失效 |
-| 从 Zotero 搜索或整理文献 | [5. Zotero Workflow](#5-zotero-workflow) | 写入前没有预览变更 |
-| 用本地模型协助修改程序 | [6. 本地 LLM＋CLI Agent](#6-本地-llm--cli-agent-快速-walkthrough) | 模型能力或电脑内存不足 |
+| 生成 Word／Excel／PowerPoint／PDF | [3. 生成文件](#3-生成-wordexcelpowerpoint-和-pdf) | 没有打开成品进行人工检查 |
+| 从自己的资料得到有引用的答案 | [4. Gemini Notebook](#4-问自己的资料答案附出处gemini-notebook) | 社区集成可能突然失效 |
+| 从 Zotero 搜索或整理文献 | [5. Zotero](#5-从-zotero-找文献整理文献) | 写入前没有预览变更 |
+| 用本地模型协助修改程序 | [6. 本地模型](#6-用自己电脑上的模型改代码) | 模型能力或电脑内存不足 |
 
 </div>
 
@@ -41,7 +41,7 @@
 - **MCP Server（工具转接站）**：把程序、资料或服务包装成 Agent 能看懂的 tool、resource 或 prompt。
 - **Community Integration（社区集成）**：不是产品官方提供的桥接工具。可以很好用，但上游一改就可能坏。
 - **Model Runtime（模型运行环境）**：真正加载并运行模型的程序，例如 Ollama；它不是 Coding Agent。
-- **Coding Agent（程序代理）**：读文件、改文件、运行命令，再反复检查结果的助手，例如 Claude Code、OpenCode、Pi 或 Aider。
+- **Coding Agent（程序开发助手）**：读文件、改文件、运行命令，再反复检查结果的助手，例如 Claude Code、OpenCode、Pi 或 Aider。
 
 <details markdown="1">
 <summary>⏱️ 展开：时间、环境与安全底线</summary>
@@ -49,7 +49,7 @@
 - 每份 recipe 约 20–50 分钟；先完成最短路径，再做进阶选项。
 - 用到 Git、Python 3.11+ 或 Node.js 时再安装。Node.js 请选择仍受支持的 LTS（长期支持）版本。
 - 练习只用测试资料。不要把密码、API key、未公开论文或私人文件贴进不信任的工具。
-- 任何会删除、寄送、发布或大量改文件的动作，都要先看 diff 或 preview。
+- 任何会删除、发送、发布或大量改文件的动作，都要先看 diff 或 preview。
 
 </details>
 
@@ -174,7 +174,7 @@ MCP v2 的高层 class 是 `MCPServer`，正确 import 是 `from mcp.server impo
 
 - tool 只收完成任务需要的参数。
 - 文件工具要限制可读写目录。
-- 写入、付款、寄信或删除动作先要求人工核准。
+- 写入、付款、发邮件或删除动作先要求人工批准。
 - 第三方 MCP server 会接触你的资料；安装前先看来源与权限。
 
 <div align="center" markdown="1">
@@ -194,7 +194,8 @@ MCP v2 的高层 class 是 `MCPServer`，正确 import 是 `from mcp.server impo
 
 ---
 
-## 3. Office Docs Workflow
+<a id="3-office-docs-workflow"></a>
+## 3. 生成 Word、Excel、PowerPoint 和 PDF
 
 **成果：** 用一份测试数据生成文件，再用真正的 Office／PDF 阅读器打开检查。
 
@@ -252,7 +253,8 @@ Copy-Item -Recurse anthropic-skills-reference/skills/docx .claude/skills/docx
 
 ---
 
-## 4. Gemini Notebook Workflow
+<a id="4-gemini-notebook-workflow"></a>
+## 4. 问自己的资料，答案附出处（Gemini Notebook）
 
 **成果：** 放入自己的来源，取得有引用、可以回头核对的答案。
 
@@ -312,7 +314,8 @@ notebooklm skill install
 
 ---
 
-## 5. Zotero Workflow
+<a id="5-zotero-workflow"></a>
+## 5. 从 Zotero 找文献、整理文献
 
 **成果：** 从本地 Zotero 找到文献；需要写入时，先预览并批准变更。
 
@@ -354,7 +357,8 @@ curl http://localhost:23119/api/
 
 ---
 
-## 6. 本地 LLM + CLI Agent 快速 walkthrough
+<a id="6-本地-llm--cli-agent-快速-walkthrough"></a>
+## 6. 用自己电脑上的模型改代码
 
 **成果：** 让 Coding Agent 使用你电脑上的模型，完成一个可用 Git 撤销的小改动。
 
@@ -449,7 +453,7 @@ aider --model ollama_chat/gemma4:e4b
 | [Zotero Local API](https://www.zotero.org/support/dev/web_api/v3/local_api) | 本地 API、写入授权与撤销 | ⭐⭐⭐⭐⭐ |
 | [OpenCode](https://opencode.ai/docs/) | 安装、`opencode` 指令与本地模型连接 | ⭐⭐⭐⭐⭐ |
 | [Aider＋Ollama](https://aider.chat/docs/llms/ollama.html) | 正确安装与 `ollama_chat/` prefix | ⭐⭐⭐⭐⭐ |
-| [Ollama — Gemma 4](https://ollama.com/library/gemma4) | `e2b`／`e4b` tag 与硬体选择 | ⭐⭐⭐⭐⭐ |
+| [Ollama — Gemma 4](https://ollama.com/library/gemma4) | `e2b`／`e4b` tag 与硬件选择 | ⭐⭐⭐⭐⭐ |
 
 </div>
 
@@ -460,7 +464,7 @@ aider --model ollama_chat/gemma4:e4b
 <table align="center">
   <thead><tr><th scope="col">分类</th><th scope="col">Project／资源</th><th scope="col">适合做什么</th><th scope="col">限制</th><th scope="col">评分</th></tr></thead>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Skills</th><td><a href="https://agentskills.io">Agent Skills standard</a></td><td>理解跨工具共用的 skill 格式</td><td>各产品仍有自己的扩展字段</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Skills</th><td><a href="https://agentskills.io">Agent Skills standard</a></td><td>理解跨工具共用的 skill 格式</td><td>各产品仍有自己的扩展字段</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
     <tr><td><a href="https://github.com/anthropics/skills">skills</a></td><td>阅读成熟 skill 示例</td><td>四个文档技能各附 Apache-2.0 许可</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
   </tbody>
   <tbody>
@@ -477,7 +481,7 @@ aider --model ollama_chat/gemma4:e4b
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Zotero</th><td><a href="https://github.com/WenyuChiou/zotero-skills">zotero-skills</a></td><td>从 Agent 搜索与整理 Zotero</td><td>写入前一定先 preview</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/WenyuChiou/research-hub">research-hub</a></td><td>串接 Zotero、Obsidian 与研究流程</td><td>比单一 recipe 更进阶</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="https://github.com/WenyuChiou/research-hub">research-hub</a></td><td>连接 Zotero、Obsidian 与研究流程</td><td>比单一 recipe 更进阶</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
     <tr><td><a href="https://github.com/MuiseDestiny/zotero-gpt">zotero-gpt</a></td><td>在 Zotero 内阅读时对话</td><td>plugin 路径和外部 Agent 不同</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
   </tbody>
   <tbody>

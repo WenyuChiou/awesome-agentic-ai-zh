@@ -2,7 +2,7 @@
   <a href="./README.md">繁體中文</a> | <strong>简体中文</strong> | <a href="./README.en.md">English</a>
 </div>
 
-# 练习 3：图式 workflow（LangGraph 条件分支 + HITL）
+# 练习 3：写好先暂停，你同意才发布（LangGraph）
 
 对应 [C3 — Workflow Graph 与 Agent 框架](../../../stages/04-agent-frameworks.zh-Hans.md) 练习 3。
 > 🎓 **学习模式**：先运行提供的 `starter.py`（`python starter.py`），然后只改一个小地方，再重新运行现有测试 `python test.py`。如果测试失败，就撤销或修正这一个改动，再试一次。不需要重命名文件，也不需要重写整份解答。完整方法见 [`docs/HOW_TO_USE.zh-Hans.md`](../../../docs/HOW_TO_USE.zh-Hans.md)。
@@ -25,11 +25,11 @@
 
 这题用 LangGraph 示范 **graph state（图状态）**、**checkpoint（检查点）**、`interrupt()` 与 `Command(resume=...)`。你可以看见流程停在哪里，以及它如何从同一个 `thread_id` 继续。
 
-## 怎么跑 — 两条路径
+## 怎么跑 — 两种版本
 
 > ⚠️ **每个练习都要有自己的 Python 3.11 `.venv`。** 不要把 C3 五个 `requirements.txt` 混装。
 
-### Path A（Ollama、本机）
+### 本地版（Ollama）
 
 先打开 Ollama。需要手动启动时，**另开一个终端**运行 `ollama serve`，让那个窗口保持打开，再回到原来的窗口。
 
@@ -42,7 +42,7 @@ ollama pull qwen2.5:3b
 
 预算：模型 API 是 **$0**；本机硬件、电力与下载仍有成本。这份 starter 会真的请 Ollama 写草稿，其他节点则使用可预测的 Python 逻辑。
 
-### Path B（Anthropic、比较云端结果）
+### 云端版（Anthropic、拿来比较）
 
 ```powershell
 $env:ANTHROPIC_API_KEY="sk-ant-..."
@@ -75,7 +75,7 @@ export ANTHROPIC_API_KEY="sk-ant-..."
 
 ```powershell
 .\.venv\Scripts\python.exe test.py # 真正走分支、interrupt 与 resume
-.\.venv\Scripts\python.exe test_anthropic.py # Anthropic 设定 + 共用图行为
+.\.venv\Scripts\python.exe test_anthropic.py # Anthropic 设置 + 共用图行为
 ```
 
 ## LangGraph 图结构（精简）
@@ -117,14 +117,14 @@ state_after = graph.invoke(Command(resume=True), config=config)
 | 情境 | 不用 HITL | 用 HITL |
 |---|---|---|
 | Agent 发 email | 直接发送（风险） | 显示草稿、人类按 approve |
-| Agent 改 production 设定 | 直接套用 | dry-run 后等批准 |
+| Agent 改 production 配置 | 直接套用 | dry-run 后等批准 |
 | Agent 做退款 | 自动退 | 超过 $X 等审核 |
 
-有 **side effect（会改变外部世界的动作）** 时，先判断风险；寄信、退款或改 production 设定通常需要 HITL、权限检查与 audit log。低风险只读动作不一定要每次人工批准。
+有 **side effect（会改变外部世界的动作）** 时，先判断风险；发邮件、退款或改 production 配置通常需要 HITL、权限检查与 audit log。低风险只读动作不一定要每次人工批准。
 
-## 两个 path 观察重点
+## 两种版本的观察重点
 
-两个 path 共用同一张图；`classify`、离线查询与路由是可预测的 Python，`respond` 则真的调用不同模型写草稿。**比较时只换模型，不要同时改 graph。**
+两种版本共用同一张图；`classify`、离线查询与路由是可预测的 Python，`respond` 则真的调用不同模型写草稿。**比较时只换模型，不要同时改 graph。**
 
 Node 里只负责暂停，拿到人的答案后再更新 state：
 
@@ -148,8 +148,8 @@ result = graph.invoke(Command(resume=human_answer), config=config)
 ## 常见坑
 
 - **`checkpointer` 没设**：没有 checkpointer 就无法可靠地保存 pause/resume 状态
-- **`thread_id` 不一致**：第一段 `invoke` 与 `Command(resume=...)` 必须用同一个设定，否则找不到原来的 checkpoint
-- **在 `interrupt()` 前做 side effect**：恢复时节点可能重新执行。把寄信或扣款放在批准后，并加入 idempotency key
+- **`thread_id` 不一致**：第一段 `invoke` 与 `Command(resume=...)` 必须用同一个设置，否则找不到原来的 checkpoint
+- **在 `interrupt()` 前做 side effect**：恢复时节点可能重新执行。把发邮件或扣款放在批准后，并加入 idempotency key
 - **conditional_edges 函数要回 string**：`should_search` return value 必须是 `add_conditional_edges` 第三个参数 dict 的 key、不能 return literal value 直接当 node name
 
 ## 想看更聪明的答案？

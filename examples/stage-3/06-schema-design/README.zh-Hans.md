@@ -2,7 +2,7 @@
   <a href="./README.md">繁體中文</a> | <strong>简体中文</strong> | <a href="./README.en.md">English</a>
 </div>
 
-# 练习 6：Function Schema 设计（bad vs good）
+# 练习 6：工具说明写清楚，差多少？
 
 对应 [C1 — 工具使用与第一个 Agent Loop](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md) 练习 6。
 > 🎓 **学习模式**：先运行提供的 `starter_bad.py` 和 `starter_good.py`（`python starter_bad.py`、`python starter_good.py`），然后只改一个小地方，再重新运行现有测试：`python test.py` 和 `python test_anthropic.py`。如果测试失败，就撤销或修正这一个改动，再试一次。不需要重命名文件，也不需要重写整份解答。完整方法见 [`docs/HOW_TO_USE.zh-Hans.md`](../../../docs/HOW_TO_USE.zh-Hans.md)。
@@ -24,9 +24,9 @@
 
 用同一组题目测试两个版本，比较助手选到 `convert_temperature` 的次数。
 
-## 怎么跑 — 两条路径
+## 怎么跑 — 两种版本
 
-### Path A（默认、本机免费）
+### 本地版（默认、免费）
 
 先打开 Ollama。需要手动启动时，**另开一个终端**运行 `ollama serve`，让那个窗口保持打开，再回到原来的窗口。
 
@@ -40,7 +40,7 @@ python starter_good.py   # 观察好 schema 怎么让 qwen 挑对
 
 预算：**$0 API 费用**；不包含硬件、内存与电力成本。
 
-### Path B（Anthropic、云端比较）
+### 云端版（Anthropic、拿来比较）
 
 ```powershell
 pip install -r requirements.txt
@@ -55,8 +55,8 @@ python starter_good_anthropic.py
 ## 不花钱验证程序逻辑（mock-based）
 
 ```powershell
-python test.py            # 验 Path A (Ollama) starter_bad + starter_good
-python test_anthropic.py  # 验 Path B (Anthropic) starter_*_anthropic
+python test.py            # 测本地版 starter_bad + starter_good
+python test_anthropic.py  # 测云端版 starter_*_anthropic
 ```
 
 两条 test 都用 `unittest.mock`、不打真 API、$0/run。每组 test 都直接检查 schema 结构（good 有 `required` + `enum`、bad 没有），不只是看 LLM 怎么选。
@@ -71,7 +71,7 @@ python test_anthropic.py  # 验 Path B (Anthropic) starter_*_anthropic
 | Enum 收敛 | 无 | `["celsius", "fahrenheit"]` |
 | 失败返回 | 简单字符串 | 结构化 dict + retry_hint |
 
-## 两个 path 的观察重点（教学重点）
+## 两种版本的观察重点（教学重点）
 
 用 Ollama 试试看。面对同一份工具规格（Schema），不同模型会选同一个工具吗？比较时，保持提示词、工具规格和题目不变，记下每次的选择。
 

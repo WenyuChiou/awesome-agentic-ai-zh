@@ -26,7 +26,7 @@
 
 </details>
 
-## 📌 先分清五個詞
+## 🧩 先分清五個詞
 
 <div align="center" markdown="1">
 
@@ -34,7 +34,7 @@
 |:---|:---|:---|
 | **Example（範例）** | 一盒配好的積木 | 一個資料夾，裡面有說明、程式和測試 |
 | **Starter（起始程式）** | 盒子裡先拼好的那一座 | 可以直接跑的一小段程式，通常是 `starter.py`。先跑一次，再改一個地方 |
-| **Path（路徑）** | 到同一個終點的兩條路 | Path A 用你電腦上的模型，Path B 用雲端模型 |
+| **本機版／雲端版** | 同一題的兩種跑法 | 本機版用你電腦上的模型，雲端版用雲端模型 |
 | **Mock（模擬答案）** | 先用玩具電話練習 | 不連真實模型，先檢查程式邏輯 |
 | **Live call（真實呼叫）** | 真的把電話打出去 | 連本機或雲端模型，結果、時間與費用都可能改變 |
 
@@ -49,10 +49,11 @@
 
 ## 📚 必修閱讀
 
-1. [安裝與環境設定](../resources/setup-guide.md)：先讓 Python、Git 與選用的模型路徑能工作。
+1. [安裝與環境設定](../resources/setup-guide.md)：先讓 Python、Git 和你選的模型能用。
 2. [Stage 1：認識語言模型](../stages/01-llm-basics.md)：選模型、看費用與理解 Context。
 3. [CLI Agents 指南](../resources/cli-agents-guide.md)：分清 Coding Agent、Router 與 Local Runtime。
 
+<a id="first-run"></a>
 ## 🛠 第一次執行：先跑不花模型費的測試
 
 從專案最外層開啟終端機。以下範例有完整的 `test.py`，先跑這三行。照設定指南用 `uv` 裝 Python 的話，要先[建立並啟用虛擬環境](../resources/setup-guide.md#stage-3)。
@@ -65,22 +66,22 @@ python test.py
 
 測試通過，代表程式能處理這些固定案例。模型會怎麼回答，還要實際試一次。
 
-**路線 A／B／C** 是你想學什麼。**Path A／B** 是模型在哪裡跑。選路線 C 自己做工具，也可以用本機 Ollama（Path A）。想比較雲端模型的回答，再用雲端 API（Path B）。
+多數題目有兩種跑法。**本機版**用你電腦上的 Ollama，**雲端版**用雲端 API。建議先跑本機版，想比較雲端模型的回答，再跑雲端版。
 
 <div align="center" markdown="1">
 
 | 怎麼跑 | 誰真的產生答案 | 先做什麼 | 適合什麼時候 |
 |:---|:---|:---|:---|
 | **離線測試（Mock）** | 固定的假答案 | `python test.py` | 第一個步驟；先找程式錯誤 |
-| **Path A：Ollama** | 你電腦上的模型 | 安裝 Ollama、pull 該題指定模型 | 練習真實模型行為，不產生供應商模型 API 帳單 |
-| **Path B：Anthropic** | Anthropic 雲端模型 | 設定 `ANTHROPIC_API_KEY` | 想用同一題比較雲端品質時 |
+| **本機版：Ollama** | 你電腦上的模型 | 安裝 Ollama、pull 該題指定模型 | 練習真實模型行為，不產生供應商模型 API 帳單 |
+| **雲端版：Anthropic** | Anthropic 雲端模型 | 設定 `ANTHROPIC_API_KEY` | 想用同一題比較雲端品質時 |
 
 </div>
 
 <details markdown="1">
-<summary>展開 Path A／B 的完整命令、環境與費用提醒</summary>
+<summary>展開本機版和雲端版的完整命令、環境與費用提醒</summary>
 
-### Path A：Ollama
+### 本機版：Ollama
 
 先開啟 Ollama。若用指令啟動服務，在另一個終端機執行 `ollama serve` 並保持開啟。回到剛才跑測試的終端機，執行下面兩行。
 
@@ -91,7 +92,7 @@ python starter.py
 
 本機執行不會產生供應商模型 API 帳單，但仍會使用下載空間、記憶體、電力與時間。檔案、log 和工具權限仍要保護。
 
-### Path B：Anthropic API
+### 雲端版：Anthropic API
 
 先確認預算。在 PowerShell 提示輸入時再貼上練習用的金鑰，避免寫進指令歷史。
 
@@ -133,11 +134,11 @@ python starter_anthropic.py
 |:---|:---|---:|:---|
 | Stage 1–2 | [`gemma4:e4b`](https://ollama.com/library/gemma4:e4b) | 9.5 GB | 純對話與 Prompt 練習 |
 | C1–C3 | [`qwen2.5:3b`](https://ollama.com/library/qwen2.5:3b) | 1.9 GB | 目前範例的工具呼叫練習預設 |
-| C4 | [`qwen3.5:4b`](https://ollama.com/library/qwen3.5:4b) | 4.0 GB | 評測、觀測與部署的模型路徑；`06-safe-execution` 不需要模型 |
+| C4 | [`qwen3.5:4b`](https://ollama.com/library/qwen3.5:4b) | 4.0 GB | 評測、觀測與部署；`06-safe-execution` 不需要模型 |
 
 </div>
 
-**C2 前三題**練習文字向量、檢索與切分，第 4 題才用語言模型生成答案。第 1 題的 Path B 用 OpenAI 向量 API，請先看該題的金鑰和費用說明。
+**C2 前三題**練習文字向量、檢索與切分，第 4 題才用語言模型生成答案。第 1 題的雲端版用 OpenAI 向量 API，請先看該題的金鑰和費用說明。
 
 完整的現行模型、價格、Context 與替代方案只在 [Stage 1](../stages/01-llm-basics.md) 維護，避免兩頁講成不同版本。
 
@@ -149,10 +150,10 @@ python starter_anthropic.py
 
 | 形狀 | 實際資料夾 | 你會看到什麼 |
 |:---|:---|:---|
-| 標準雙路徑 | 多數 Python 練習 | `starter.py`、`starter_anthropic.py`、兩個離線測試、三語 README、`requirements.txt` |
+| 本機版＋雲端版 | 多數 Python 練習 | `starter.py`、`starter_anthropic.py`、兩個離線測試、三語 README、`requirements.txt` |
 | Provider 切換 | `stage-1/04-cross-provider/` | 三家各用自己的 SDK，一個檔案比完，所以只有 `starter.py` 與 `test.py` |
 | Schema 好壞比較 | `stage-3/06-schema-design/` | `starter_bad*` 與 `starter_good*`，不是一般 starter 檔名 |
-| Framework／部署加碼 | `stage-4/01-same-agent-two-frameworks/`<br>`stage-4/04-codeact-vs-json-tool/`<br>`stage-7/05-deploy/` | 在標準雙路徑外，再加 CrewAI、Docker smoke test 或 `Dockerfile` |
+| Framework／部署加碼 | `stage-4/01-same-agent-two-frameworks/`<br>`stage-4/04-codeact-vs-json-tool/`<br>`stage-7/05-deploy/` | 在本機版和雲端版之外，再加 CrewAI、Docker smoke test 或 `Dockerfile` |
 | Safe Execution | `stage-7/06-safe-execution/` | 只有 `starter.py`、`test.py` 與三語 README；用本機 JSON 假動作教 approval、checkpoint、resume 與 idempotency，不呼叫模型 |
 | Skill 套件 | `stage-5/tool-calling-tutor/` | `SKILL.md`、references、translations 與三語 README；它不是 Python starter 專案 |
 
@@ -165,7 +166,7 @@ python starter_anthropic.py
 
 - Windows 的 `starter.py`／`test.py` 需把 stdout 設為 UTF-8，避免 cp950 無法輸出中文或 emoji。
 - 一個 starter 原則上不超過 80 LOC；更深的完整教學改連官方文件或 canonical tutorial。
-- 跑不過時先記錄資料夾、Python 版本、完整錯誤、執行命令與使用的 Path，再開 issue。
+- 跑不過時先記錄資料夾、Python 版本、完整錯誤、執行命令，還有你跑的是本機版還是雲端版，再開 issue。
 - 不要把真實 API key、`.env`、私人資料、模型回覆 log 一起上傳。
 
 </details>

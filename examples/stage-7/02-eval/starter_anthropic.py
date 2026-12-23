@@ -1,4 +1,4 @@
-"""C4 core exercise 1: Eval — Path B (Anthropic)."""
+"""C4 core exercise 1: check an agent with evals — cloud version (Anthropic)."""
 
 from __future__ import annotations
 

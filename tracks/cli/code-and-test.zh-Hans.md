@@ -15,17 +15,18 @@
 - 跑一次测试，看懂它在抱怨什么。
 - 先问原因，再让助手动手改。
 - 用测试和差异，确认它没有偷改考题。
-- 用 **Git** 保存，改坏了能回到上一个存档点。
+- 用 **Git** 存档，改坏了能回到上一个存档点。
 
 ## 🚪 进入条件
 
-- 做完 [B1](A1-cli-intro.zh-Hans.md)，桌面上有 `shopping-list` 文件夹。
-- 装好 Python 和 Git。还没装？看[怎么装](../../resources/first-python.zh-Hans.md#first-local-exercise)。
+做完 [B1](A1-cli-intro.zh-Hans.md)，桌面上有 `shopping-list` 文件夹。
 
 <details markdown="1">
-<summary>要花多久？会收费吗？</summary>
+<summary>要装什么？要花多久？会收费吗？</summary>
 
-大约 40 分钟。测试和 Git 不收费。请助手做事的部分，照你的方案计算额度。
+- 会用到 Python 和 Git，做法看[怎么装](../../resources/first-python.zh-Hans.md#first-local-exercise)。
+- 大约 40 分钟，不含安装。
+- 测试和 Git 不收费。请助手做事的部分，照你的方案计算额度。
 
 </details>
 
@@ -50,16 +51,19 @@
 
 1. [Git 怎么保存版本](../../resources/github-guide.zh-Hans.md#share-changes)　先看懂存档点和差异。
 2. [Claude Code：让助手能自己检查](https://code.claude.com/docs/en/best-practices)　看为什么要给助手测试。
-3. [Python：unittest](https://docs.python.org/3/library/unittest.html)　只看开头的范例就好。
+3. [Python：unittest](https://docs.python.org/3/library/unittest.html)　只看开头的范例。
 
 ## 🛠 动手练习
 
 指令都在 `shopping-list` 文件夹里执行。用编辑器的话，打开它的“终端”标签页。没有的话，Windows 开 PowerShell，macOS 开“终端”。输入 `cd` 和一个空格，把文件夹拖进去，按 Enter。
 
-先执行 `pwd`，结尾是 `shopping-list` 再往下。电脑只有 `python3`，就用它代替 `python`。
+还没装 Python 或 Git？先看[怎么装](../../resources/first-python.zh-Hans.md#first-local-exercise)。电脑只有 `python3`，就用它代替 `python`。
+
+先执行 `ls`，看到 `shopping.py` 再往下。
 
 <a id="save-point"></a>
-### 练习 1：先保存，再动手
+<a id="练习-1先保存再动手"></a>
+### 练习 1：先存档，再动手
 
 ```bash
 git init
@@ -126,7 +130,7 @@ python -m unittest
 照你刚才说的修。
 只改 shopping.py，
 不要改测试，
-也不要写死「蛋」。
+也不要写死“蛋”。
 到期日当天还能用。
 改完跑一次
 python -m unittest
@@ -140,7 +144,7 @@ python -m unittest
 git restore shopping.py
 ```
 
-这会丢掉 `shopping.py` 还没保存的修改，先看清楚文件名。
+这会丢掉 `shopping.py` 还没存档的修改，先看清楚文件名。
 
 <a id="check-it"></a>
 ### 练习 5：自己验收四件事
@@ -167,7 +171,7 @@ git diff
 
 **④ 清单对了吗？** 执行 `python shopping.py`，应该看到“要买：蛋 3 颗”。
 
-四件事都对，就保存。
+四件事都对，就存档。
 
 ```bash
 git add shopping.py

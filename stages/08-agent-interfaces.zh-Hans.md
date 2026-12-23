@@ -45,7 +45,7 @@
 
 - **路线 A · 直接用 AI Agent**　做完 [A2 的连接与权限](../branches/for-everyday-users.zh-Hans.md#agent-permissions)就能来。先做开头的两次问答，再读[四道安全检查](#s8-checks)。你的助手能操作网页，再试[练习 1](#s8-read)。
 - **路线 B · 用 Coding agent 开发**　在 [B4](05-claude-code-ecosystem.zh-Hans.md) 接过只读的文件夹？这次改接网页。先读核心词和[四道安全检查](#s8-checks)，再做[练习 1](#s8-read)。
-- **路线 C · 自己建一套 Agentic Workflow**　在 [C4](07-multi-agent-production.zh-Hans.md)，寄摘要前要先问你。换成按“报名”，助手能自己决定吗？读过练习 1 的限制，就能用 Python 3.10 以上版本离线做[练习 2](#s8-decide)。[进阶设计](./07.5-advanced-agentic-concepts.zh-Hans.md)选读。
+- **路线 C · 自己建一套 Agentic Workflow**　在 [C4](07-multi-agent-production.zh-Hans.md)，发摘要前要先问你。换成按“报名”，助手能自己决定吗？读过练习 1 的限制，就能用 Python 3.10 以上版本离线做[练习 2](#s8-decide)。[进阶设计](./07.5-advanced-agentic-concepts.zh-Hans.md)选读。
 
 **只有聊天功能也能学。** 做完开头的两次问答，接着读下面的例子。工具能限制操作范围时，再补网页实测。练习 3、4 选做。
 
@@ -58,7 +58,7 @@
 
 </details>
 
-## 🔑 八个核心词
+## 🧩 八个核心词
 
 ### **Agent Interface（Agent 操作界面）**
 
@@ -80,10 +80,12 @@
 
 浏览器会整理出一份清单，列出按钮名称、用途和状态。助手可以从这里看出“星期六”能不能选。有些画面细节不在清单里。
 
+<a id="harness执行框架"></a>
 ### **Harness（执行架构）**
 
 模型提议“点击星期六”。负责执行操作的程序先查规则，再决定要不要按。执行架构也能限制步数、留下记录，并把结果交回模型。
 
+<a id="approval-gate批准闸门"></a>
 ### **Approval Gate（人工批准关卡）**
 
 就像提交表单前的最后确认。遇到登录、报名、付款或删除数据，程序先停下来，让人决定。这次只准查时间，查到时间就停。

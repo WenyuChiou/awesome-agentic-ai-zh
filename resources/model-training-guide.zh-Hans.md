@@ -28,6 +28,7 @@
 
 ![上排第 1 到 3 格是数据、预训练和基础模型。第 4 格是后训练，用 SFT、DPO、RLHF 三种方法教。第 5 格是指令模型。右下第 6 格是推理，读这次的问题，写出回答。左下是 Agent 系统，有提示词、先查再答（RAG）、记忆、工具和执行架构，箭头指向推理。](./diagrams/model-lifecycle-to-agent.zh-Hans.png)
 
+<a id="-先认识方法不必先实作"></a>
 ## 🧩 先认识方法，不必先动手
 
 <table align="center">
@@ -48,7 +49,8 @@
 </tbody>
 </table>
 
-## 不要把外部系统误认成训练
+<a id="不要把外部系统误认成训练"></a>
+## 🔌 不要把外部系统误认成训练
 
 <div align="center" markdown="1">
 

@@ -1,2 +1,2 @@
 openai>=3.5,<4
-anthropic>=1.1,<2   # 只 starter_anthropic.py 需要、Ollama path 不用
+anthropic>=1.1,<2   # 只有雲端版 starter_anthropic.py 需要，本機版不用

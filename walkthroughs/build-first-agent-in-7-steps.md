@@ -8,7 +8,7 @@
 
 **這篇會花錢。** 範例從頭到尾都呼叫 Anthropic API，沒有本機版。建議先在帳戶設一個小額上限，例如 `$5`，再開始。
 
-**想不花錢？** 可以做 [C1](../stages/03-tool-use-and-hello-agent.md)、[C2](../stages/06-memory-rag.md)、[C3](../stages/04-agent-frameworks.md) 和 [C4](../stages/07-multi-agent-production.md) 的 Path A，用 Ollama 在自己的電腦上跑。這篇只讀不跑也可以。
+**想不花錢？** 可以做 [C1](../stages/03-tool-use-and-hello-agent.md)、[C2](../stages/06-memory-rag.md)、[C3](../stages/04-agent-frameworks.md) 和 [C4](../stages/07-multi-agent-production.md) 的本機版，用 Ollama 在自己的電腦上跑。這篇只讀不跑也可以。
 
 **什麼時候讀？** 建議做完 C4 再來，當作總複習。路線 C 的順序是 C1 → C2 → C3 → [B、C 共用](../stages/harness-and-loop.md) → C4。這篇改成 C1 → C3 → B3 → C2 → C4，因為 C2 那一步要用到 C3 寫好的檔案。
 
@@ -39,7 +39,7 @@
 | 1 · Stage 1 | 第一次呼叫 LLM API | 小 |
 | 2 · Stage 2 | 寫一個專業的 prompt | 小 |
 | 3 · C1 | Tool use：自動抓取 arXiv 論文 | 中 |
-| 4 · C3 | 用 framework 重寫，加上反思檢查（reflection） | 中；framework 會包住部分細節 |
+| 4 · C3 | 改用框架，加上自我檢查（Reflection） | 中；framework 會包住部分細節 |
 | 5 · B3 | 包成 Claude Code Skill | 一份 `SKILL.md` |
 | 6 · C2 | 加 RAG 與 Memory：找回舊論文，再做比較 | 中 |
 | 7 · C4 | 加 Eval、Observability、人工核准／復原與 Deploy | 較大 |
@@ -63,7 +63,8 @@
 
 ---
 
-## Stage 0 — 環境準備
+<a id="stage-0--環境準備"></a>
+## 🎒 Stage 0 — 環境準備
 
 建議在課程資料夾**外面**做，例如桌面。macOS／Linux 貼這段：
 
@@ -80,7 +81,7 @@ source .venv/bin/activate
 # 一次裝完，後面不用再裝
 python -m pip install anthropic requests \
             langgraph langchain langchain-anthropic langchain-core \
-            chromadb langfuse fastapi uvicorn pydantic
+            chromadb "tokenizers<1" langfuse fastapi uvicorn pydantic
 
 # Claude API key（去 console.anthropic.com 申請）
 export ANTHROPIC_API_KEY="sk-ant-..."
@@ -97,7 +98,7 @@ Set-Content .gitignore ".env", ".venv/", "__pycache__/"
 
 uv venv --python 3.12 --seed .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install anthropic requests langgraph langchain langchain-anthropic langchain-core chromadb langfuse fastapi uvicorn pydantic
+python -m pip install anthropic requests langgraph langchain langchain-anthropic langchain-core chromadb "tokenizers<1" langfuse fastapi uvicorn pydantic
 
 $env:ANTHROPIC_API_KEY = "sk-ant-..."
 ```
@@ -109,7 +110,7 @@ $env:ANTHROPIC_API_KEY = "sk-ant-..."
 - `anthropic`：呼叫 Claude（Stage 1、Stage 2、C1）。
 - `requests`：到 arXiv 抓論文（C1）。
 - `langgraph`、`langchain`、`langchain-anthropic`、`langchain-core`：排流程（C3）。
-- `chromadb`：存看過的論文（C2）。
+- `chromadb`：存看過的論文（C2）。`tokenizers<1` 是它目前要搭配的版本。
 - `langfuse`：記下助手做了哪些步驟（C4）。
 - `fastapi`、`uvicorn`、`pydantic`：把助手變成別的程式能呼叫的服務（C4）。
 
@@ -130,7 +131,8 @@ $env:ANTHROPIC_API_KEY = "sk-ant-..."
 
 ---
 
-## Stage 1 — 第一次呼叫 LLM
+<a id="stage-1--第一次呼叫-llm"></a>
+## 🧩 Stage 1 — 第一次呼叫 LLM
 
 ```python
 # step1_hello_llm.py
@@ -160,7 +162,8 @@ print(f"\n--- Tokens: input={response.usage.input_tokens}, "
 
 ---
 
-## Stage 2 — 寫專業的 prompt
+<a id="stage-2--寫專業的-prompt"></a>
+## 💬 Stage 2 — 寫專業的 prompt
 
 ```python
 # step2_paper_summary.py
@@ -206,7 +209,7 @@ if __name__ == "__main__":
 ---
 
 <a id="stage-3--tool-use自動抓論文"></a>
-## C1 — Tool use：自動抓論文
+## 🛠 C1 — Tool use：自動抓論文
 
 ```python
 # step3_tool_use.py
@@ -305,7 +308,8 @@ if __name__ == "__main__":
 ---
 
 <a id="stage-4--用-framework--加-reflection"></a>
-## C3 — 用 framework + 加 reflection
+<a id="-c3--用-framework--加-reflection"></a>
+## 🧭 C3 — 改用框架，加上自我檢查（Reflection）
 
 > 用到的套件在 Stage 0 已經裝好。
 
@@ -436,7 +440,8 @@ if __name__ == "__main__":
 ---
 
 <a id="stage-5--包成-claude-code-project-skill"></a>
-## B3 — 包成 Claude Code Project Skill
+<a id="-b3--包成-claude-code-project-skill"></a>
+## 📖 B3 — 包成 Claude Code 的 Skill
 
 > 這一步**不是** Python，是把前面 Stage 1–2 和 C1、C3 的邏輯，重新包成 Claude Code 自己會載入的 **project skill**。`description` 寫得清楚的話，Claude 會在使用者提到相關需求時自動觸發。沒做過 Skill，可以先看路線 B 的 [B3](../tracks/cli/A2-cli-workflow.md#cli-6)。
 
@@ -494,7 +499,8 @@ description: 摘要 arXiv 論文。當使用者貼 arXiv URL、提到論文 ID�
 ---
 
 <a id="stage-6--加-rag-memory"></a>
-## C2 — 加 RAG memory
+<a id="-c2--加-rag-memory"></a>
+## 🧠 C2 — 記住看過的論文（RAG 與 Memory）
 
 讓 agent **記得它看過的論文**，新論文進來時跟過去的比較。
 
@@ -717,7 +723,8 @@ if __name__ == "__main__":
 ---
 
 <a id="stage-7--eval--observability--approvalrecovery--deploy"></a>
-## C4 — Eval → Observability → Approval／Recovery → Deploy
+<a id="-c4--eval--observability--approvalrecovery--deploy"></a>
+## 🚀 C4 — 上線：評測 → 看紀錄 → 等核准 → 部署
 
 先認識五個會在這裡反覆出現的詞：
 
@@ -731,7 +738,8 @@ Eval 也有自己的小積木：一個 **Case／Task** 是一道題，很多題�
 
 Golden Set 是常見實務名稱，不是各家共用的正式規格，也不是拿去訓練模型或塞進 Few-shot Prompt 的範例。開發時用 development cases；holdout 不能在每次調整時偷看。
 
-### 7.1 Eval (`promptfoo`)
+<a id="71-eval-promptfoo"></a>
+### 7.1 評測（Eval，用 `promptfoo`）
 
 > 不用全域安裝；直接使用現行 CLI：`npx promptfoo@latest`。
 
@@ -799,7 +807,8 @@ tests:
 
 每一題同時記錄 **Outcome**（最後結果）與 **Trajectory**（中間 tool／決定）。先在 16 題 development cases 上調整；準備 release candidate 時才跑 4 題 holdout。模型可能每次回答不同，重要 cases 要跑多個 trials。失敗案例去識別化後留下來，成為下一版 regression suite；報告記 dataset version、split、grader、trial 次數與 baseline。
 
-### 7.2 Observability (`langfuse`)
+<a id="72-observability-langfuse"></a>
+### 7.2 看執行紀錄（Observability，用 `langfuse`）
 
 若使用 Langfuse Python SDK v5，請先確認 `langchain-core` 是 1.0 以上版本。用 `pip show langfuse langchain-core` 就能看到兩個套件的版本。
 
@@ -863,7 +872,8 @@ if __name__ == "__main__":
 
 跑完後到 Langfuse dashboard 看 graph、model、tool、latency 與錯誤位置；provider 有回 usage 與 model 資料時，才會出現 token／cost。`CallbackHandler` 會記錄 LangChain／LangGraph 的輸入與輸出，所以這個示範只用公開 arXiv 內容；接私人文件前，要先依資料政策做遮罩、取樣或停用內容記錄。
 
-### 7.3 Approval、Checkpoint 與 Resume
+<a id="73-approvalcheckpoint-與-resume"></a>
+### 7.3 等人核准，再接著跑（Approval、Checkpoint、Resume）
 
 Paper Summary Bot 讀公開論文時不必每一步都問人；但要「公開發布、寄信、寫進團隊知識庫」前，必須停在 approval gate。最小狀態卡可以是：
 
@@ -890,7 +900,8 @@ Paper Summary Bot 讀公開論文時不必每一步都問人；但要「公開�
 
 直接跑 [C4 Safe Execution 範例](../examples/stage-7/06-safe-execution/README.md)；它不連網、不用模型，會把 crash、late reject、ledger 衝突與最多執行一次都測給你看。
 
-### 7.4 Deploy（Docker + FastAPI）
+<a id="74-deploydocker--fastapi"></a>
+### 7.4 部署（Deploy，用 Docker 和 FastAPI）
 
 > 用到的 Python 套件在 Stage 0 已經裝好。
 
@@ -926,6 +937,7 @@ langchain
 langchain-anthropic
 langchain-core
 chromadb
+tokenizers<1
 langfuse
 fastapi
 uvicorn
@@ -1024,7 +1036,7 @@ docker run --read-only --tmpfs /tmp -p 127.0.0.1:8000:8000 \
 ---
 
 <a id="stage-8--選最小介面先留安全出口"></a>
-## 選修章 — 選最小介面，先留安全出口
+## 🖱 選修章 — 選最小介面，先留安全出口
 
 Paper Summary Bot 目前只需要讀公開 arXiv 資料，所以最小路線是 **arXiv API／Web Fetch → 產生 preview → 人工核准 → API 回傳**。不要因為 Browser Use 或 Computer Use 看起來更像「Agent」，就把門開得更大。
 
@@ -1043,7 +1055,8 @@ Paper Summary Bot 目前只需要讀公開 arXiv 資料，所以最小路線是 
 
 ---
 
-## ✅ 完整 walkthrough 之後你應該能：
+<a id="-完整-walkthrough-之後你應該能"></a>
+## ✅ 做完後，你應該能：
 
 - [ ] 從零打造 ReAct agent（C1）
 - [ ] 用 framework 重寫並加進階 pattern（C3）
@@ -1070,15 +1083,16 @@ Paper Summary Bot 目前只需要讀公開 arXiv 資料，所以最小路線是 
 
 如果你想再玩更深，這個 paper-summary-bot 可以延伸成：
 
-- **Multi-agent paper review**：兩個 agent 分別當 supportive reviewer 跟 adversarial reviewer，第三個 agent 當 area chair → [研究人員路徑](../branches/for-researcher.md)
-- **Conference report generator**：給定一個 conference proceedings URL，產出每個 track 的高層摘要 → [知識工作者路徑](../branches/for-knowledge-worker.md)
-- **同主題論文趨勢追蹤**：每週掃 arXiv，找新論文跟現有 Memory 比較，產出 weekly digest → [日常使用者路徑](../branches/for-everyday-users.md)
+- **Multi-agent paper review**：兩個 agent 分別當 supportive reviewer 跟 adversarial reviewer，第三個 agent 當 area chair → [研究人員的練習](../branches/for-researcher.md)
+- **Conference report generator**：給定一個 conference proceedings URL，產出每個 track 的高層摘要 → [知識工作者的練習](../branches/for-knowledge-worker.md)
+- **同主題論文趨勢追蹤**：每週掃 arXiv，找新論文跟現有 Memory 比較，產出 weekly digest → [路線 A](../branches/for-everyday-users.md)
 
 每條都對應一個 specialized branch。
 
 ---
 
-## 💡 維護這個 walkthrough
+<a id="-維護這個-walkthrough"></a>
+## 💡 維護這份教學
 
 這個範例會隨時間更新——SDK 介面變化、framework 演進、最佳實踐改變。如果你發現某段程式碼跑不起來：
 

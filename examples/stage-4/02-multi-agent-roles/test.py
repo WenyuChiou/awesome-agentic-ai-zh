@@ -1,4 +1,4 @@
-"""Offline Path A checks for the handoff behavior and real CrewAI structure."""
+"""Offline local-version checks for the handoff behavior and real CrewAI structure."""
 
 from __future__ import annotations
 

@@ -2,7 +2,7 @@
   <strong>繁體中文</strong> | <a href="./README.zh-Hans.md">简体中文</a> | <a href="./README.en.md">English</a>
 </div>
 
-# 練習 4：CodeAct vs JSON tool（Smolagents）
+# 練習 4：讓它寫程式，還是只准用工具？（Smolagents）
 
 對應 [C3 — Workflow Graph 與 Agent 框架](../../../stages/04-agent-frameworks.md) 練習 4。
 > 🎓 **學習模式**：先執行提供的 `starter.py`（`python starter.py`），再只改一個小地方，然後重新執行既有測試 `python test.py`。如果測試失敗，就撤銷或修正這一個改動，再試一次。不需要改名檔案，也不需要整份解答重寫。完整方法看 [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md)。
@@ -23,11 +23,11 @@
 
 **這次改用 CodeAct 計算人口比例。** 對照練習 1 和 3，看看讓模型寫程式和讓它用 JSON 呼叫工具有什麼不同。
 
-## 怎麼跑 — 兩條路徑
+## 怎麼跑 — 兩種版本
 
 > ⚠️ **每個練習都要有自己的 Python 3.11 `.venv`。** 這題還需要 Docker；不要把模型產生的程式碼直接放到主機執行。這個示範容器仍可能連網，所以裡面不要放密碼或私密資料。
 
-### Path A（預設、本機免費）
+### 本機版（預設、免費）
 
 先打開 Ollama。需要手動啟動時，**另開一個終端機**執行 `ollama serve`，讓那個視窗保持開著，再回到原來的視窗。
 
@@ -42,7 +42,7 @@ docker version
 
 預算：模型 API 是 **$0**；本機硬體、電力與 Docker 資源仍有成本。小模型可能需要更多修正步驟，所以程式把 `max_steps` 限制為 4。
 
-### Path B（Anthropic、比較雲端結果）
+### 雲端版（Anthropic、拿來比較）
 
 ```powershell
 $env:ANTHROPIC_API_KEY="sk-ant-..."
@@ -119,7 +119,7 @@ print(ratio)
 
 **HuggingFace 的觀點**：CodeAct 更貼近「人類怎麼解問題」——你也是用變數記中間結果、不是每步都重新查。
 
-## 兩個 path 觀察重點
+## 兩種版本的觀察重點
 
 | 觀察項 | Anthropic Claude haiku | Ollama qwen2.5:3b |
 |---|---|---|

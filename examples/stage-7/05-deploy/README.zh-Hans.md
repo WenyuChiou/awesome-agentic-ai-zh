@@ -28,7 +28,7 @@ uv venv --python 3.11 --seed .venv
 看到两份 `🎉`，代表 200、422、429、502、503 与输入界线都有离线测试。TestClient 不会开真实网络 port。
 
 <details markdown="1">
-<summary>Path A：在本机启动 Ollama API</summary>
+<summary>本地版：用 Ollama 启动 API</summary>
 
 先打开 Ollama。需要手动启动时，**另开一个终端**运行 `ollama serve`，让那个窗口保持打开，再回到原来的窗口。
 
@@ -50,7 +50,7 @@ Ollama 不收模型 API 费，但硬件、电力和时间仍有成本。
 </details>
 
 <details markdown="1">
-<summary>Path B：在本机启动 Anthropic API</summary>
+<summary>云端版：用 Anthropic 启动 API</summary>
 
 ```powershell
 $env:ANTHROPIC_API_KEY = "粘贴你的密钥"
@@ -71,7 +71,7 @@ $env:ANTHROPIC_API_KEY = "粘贴你的密钥"
 <details markdown="1">
 <summary>macOS／Linux 指令</summary>
 
-先跑测试，再用 Ollama 试一次。这条路不花模型费。
+先跑测试，再用 Ollama 试一次。本地版不花模型费。
 
 ```bash
 uv venv --python 3.11 --seed .venv
@@ -134,7 +134,7 @@ export ANTHROPIC_API_KEY="粘贴你的密钥"
 docker build -t stage7-agent-api .
 ```
 
-Ollama Path A：
+本地版（Ollama）：
 
 ```powershell
 docker run --rm --read-only --tmpfs /tmp `
@@ -143,7 +143,7 @@ docker run --rm --read-only --tmpfs /tmp `
   stage7-agent-api
 ```
 
-Anthropic Path B：
+云端版（Anthropic）：
 
 ```powershell
 docker run --rm --read-only --tmpfs /tmp `
@@ -181,9 +181,9 @@ docker run --rm --read-only --tmpfs /tmp \
 <summary>Production 还要补什么、常见问题</summary>
 
 - 对外服务先加 authentication、authorization、TLS 与 rate limit。
-- liveness 保持便宜；若需要 readiness，另做有 timeout 和快取的依赖检查。
+- liveness 保持便宜；若需要 readiness，另做有 timeout 和缓存的依赖检查。
 - API key 放 secret manager 或受保护的环境变量，不写进 image、程序或 README。
-- 设定 request body、并发、timeout、重试与每日 token 上限。
+- 设置 request body、并发、timeout、重试与每日 token 上限。
 - 需要 streaming 时，用 SSE／WebSocket 并处理中断与取消。
 - 正式部署前扫描 image 与 Python dependencies，再锁定可重现版本。
 
@@ -197,6 +197,6 @@ docker run --rm --read-only --tmpfs /tmp \
 - ⭐⭐⭐⭐ [`awesome-harness-engineering`](https://github.com/ai-boost/awesome-harness-engineering)：需要更多 harness pattern 时使用。
 - ⭐⭐⭐⭐⭐ [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)：章节式 Agent production 背景。
 
-完整清单见 [C4 精选 Projects](../../../stages/07-multi-agent-production.zh-Hans.md#-精选-projects范本--sdk--工具-collection)。
+完整清单见 [C4 精选 Projects](../../../stages/07-multi-agent-production.zh-Hans.md#-精选-projects)。
 
 <small>模型、价格、依赖包、部署文档与链接核查：2026-08-28 UTC。</small>

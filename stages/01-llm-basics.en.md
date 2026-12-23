@@ -10,7 +10,7 @@ A **Large Language Model (LLM)** helps the assistant answer. Think of it as the 
 
 <!-- freshness: canonical=stages/01-llm-basics.md; verified_on=2026-12-20; scope=models,pricing,availability,deprecations,model-lifecycle; max_age_days=90 -->
 
-## 📌 Learning Goals
+## 📌 Learning goals
 
 - Explain how a model builds a sentence.
 - Tell what information a model can use and how much fits at once.
@@ -28,12 +28,15 @@ You might finish that sentence with “your keys,” “your phone” or “your
 
 A model generates text a bit like finishing that sentence. Each piece of text the model handles is called a **token**. Given the text so far, the model estimates the probability of each possible next token. The system picks one, adds it to the text and repeats the process.
 
+**On Track A or B, read up to “Required reading”.** Then try the first four questions in the [self-check](#self-check) and go to Stage 2. On Track C, go on to the coding exercises and start with [the first one](#how-do-i-start-the-first-exercise).
+
 <a id="three-core-terms" name="user-content-three-core-terms"></a>
 <a id="1-token" name="user-content-1-token"></a>
 <a id="2-context-window" name="user-content-2-context-window"></a>
 <a id="3-temperature" name="user-content-3-temperature"></a>
 
-## Six Core Terms
+<a id="six-core-terms"></a>
+## 🧩 Six core terms
 
 If someone says “Change it to 130,” which expense should you edit? It helps if the line above says “I got the lunch amount wrong.”
 
@@ -72,7 +75,7 @@ A model can invent something that sounds true. This is called a **hallucination*
 
 [Check model specifications](#user-content-model-reference) when you need to compare versions, usage limits or prices.
 
-## 📚 Required Reading
+## 📚 Required reading
 
 Start with the first two readings on learning and tokenization. The second includes code, but the explanations are enough for now. On Track A, you can skip this list and still do every exercise. Use the rest as references when choosing a model or trying the exercises.
 
@@ -86,8 +89,6 @@ Start with the first two readings on learning and tokenization. The second inclu
 
 The assistant got the opening hours right but packed four stops into one day. You asked for a relaxed trip. What would make that clearer? [Try writing a prompt in Stage 2](02-prompt-engineering.en.md).
 
-**The part of this chapter that all three tracks need ends here.** On Track A or B, try the first four questions in the [self-check](#self-check), then go to Stage 2. Planning to take Track C? Try [the first coding exercise](#how-do-i-start-the-first-exercise) first.
-
 <a id="how-a-model-moves-from-data-to-an-agent" name="user-content-how-a-model-moves-from-data-to-an-agent"></a>
 <a id="what-comes-after-on-tuesday-afternoon-i-have" name="user-content-what-comes-after-on-tuesday-afternoon-i-have"></a>
 <a id="will-the-model-answer-your-question" name="user-content-will-the-model-answer-your-question"></a>
@@ -96,7 +97,8 @@ The assistant got the opening hours right but packed four stops into one day. Yo
 <a id="how-can-we-teach-the-model-to-ask-first" name="user-content-how-can-we-teach-the-model-to-ask-first"></a>
 <a id="how-does-an-agent-do-work" name="user-content-how-does-an-agent-do-work"></a>
 
-## How does a model learn?
+<a id="how-does-a-model-learn"></a>
+## 🎓 How does a model learn?
 
 During **training**, a model learns from examples. Using what it has learned to answer your question is called **inference**.
 
@@ -142,18 +144,19 @@ See <a href="00-foundations.en.md#agent-types" target="_self">what other assista
 
 <a id="want-to-ask-a-model-from-your-code-optional" name="user-content-want-to-ask-a-model-from-your-code-optional"></a>
 
-## Want to ask a model from your code? (Suggested first for Track C)
+## 💻 Want to ask a model from your code? (Suggested first for Track C)
 
 Your program sends a question and receives the answer through an **Application Programming Interface (API)**. Pick one path.
 
 - **Local Ollama** runs on your computer with no model API fees.
 - **Anthropic cloud** needs an API key. Check prices first.
 
-Install the tools below, then try [Exercise 1](#exercise-1-llm-api-hello-world).
+Install the tools below, then try [Exercise 1](#exercise-1-ask-a-model-from-code).
 
-## 🚪 Entry Conditions
+<a id="-entry-conditions"></a>
+## 🚪 Entry requirements
 
-Both paths need [`uv`](../resources/setup-guide.en.md#install-python), which gets Python ready for you. For the local path, also install [Ollama](https://ollama.com) and run `ollama pull gemma4:e4b` in a terminal to download the model. This path needs no cloud key.
+Both versions need [`uv`](../resources/setup-guide.en.md#install-python), which gets Python ready for you. For the local version, also install [Ollama](https://ollama.com) and run `ollama pull gemma4:e4b` in a terminal to download the model. You need no cloud key.
 
 First time opening a terminal? Search for “PowerShell” in the Windows Start menu, or “Terminal” in macOS Spotlight.
 
@@ -162,10 +165,10 @@ New to Python? [Try the first Python example](../resources/first-python.en.md#fi
 <details markdown="1">
 <summary>What do I need to install, and how much time and money will it take?</summary>
 
-The programming exercises take about 5–8 hours and can be spread across a week. Prepare only the path you choose.
+The programming exercises take about 5–8 hours and can be spread across a week. Prepare only the version you choose.
 
-- **Path A (local)** Install Ollama and open it. Then run `ollama pull gemma4:e4b` in a terminal to download the model. It takes several GB of disk space. If your computer lacks memory, try `gemma4:e2b` and change the model name in the code too.
-- **Path B (cloud)** Set the key in the terminal window where you will run the code. In PowerShell, use `$env:ANTHROPIC_API_KEY = "your key"`. On macOS or Linux, use `export ANTHROPIC_API_KEY="your key"`. Set it again after you close the window.
+- **Local version** Install Ollama and open it. Then run `ollama pull gemma4:e4b` in a terminal to download the model. It takes several GB of disk space. If your computer lacks memory, try `gemma4:e2b` and change the model name in the code too.
+- **Cloud version** Set the key in the terminal window where you will run the code. In PowerShell, use `$env:ANTHROPIC_API_KEY = "your key"`. On macOS or Linux, use `export ANTHROPIC_API_KEY="your key"`. Set it again after you close the window.
 - **Made a `.env` file with the setup guide?** Save the exercise in the same folder and start the command with `uv run --env-file .env`.
 
 Never paste the key into a conversation or code. You don’t need to install Python or packages yourself. `uv` gets them ready when it runs.
@@ -174,24 +177,25 @@ Each local model API call costs $0, though it still uses electricity and time. C
 
 </details>
 
-## 🛠 Hands-On Exercises
+## 🛠 Hands-on exercises
 
 Exercise 1 gets a reply, Exercise 2 counts tokens, and Exercise 3 estimates time and cost.
 
-### Exercise 1: LLM API (hello world)
+<a id="exercise-1-llm-api-hello-world"></a>
+### Exercise 1: Ask a model from code
 
 **Outcome** Find the one-line introduction and its `usage` record.
 
-On any track, you can run locally or in the cloud. Local code is marked Path A and cloud code Path B.
+On any track, you can choose the **local version** or the **cloud version**. The local one uses a model on your computer. The cloud one calls a service such as Anthropic.
 
-A **Software Development Kit (SDK)** sends the question. Save the starter code below as `practice_1.py`. Open a terminal in the same folder and run this line. `uv` gets the SDK ready for you.
+A **Software Development Kit (SDK)** sends the question. Save the starter code below as `practice_1.py`. Open a terminal in the same folder and run this line. [`uv`](../resources/setup-guide.en.md#install-python) gets the SDK ready for you.
 
 ```bash
 uv run --python 3.12 --with openai python practice_1.py
 ```
 
 - Already have your own Python environment? Run `python -m pip install openai` once. After that, `python practice_1.py` is enough.
-- Using the cloud (Path B)? Change `openai` to `anthropic` and the file name to `practice_1_anthropic.py`.
+- Using the cloud version? Change `openai` to `anthropic` and the file name to `practice_1_anthropic.py`.
 - Exercises 2, 3 and 6 run the same way. Just change the file name.
 
 **Check the usage.** Local input and output counts are in `prompt_tokens` and `completion_tokens`. Cloud counts are in `input_tokens` and `output_tokens`.
@@ -203,7 +207,7 @@ uv run --python 3.12 --with openai python practice_1.py
 **Stage budget.** Local runs still cost $0 in model API fees. Add up the actual charges from 3–5 cloud runs.
 
 <details markdown="1" open>
-<summary>📋 <b>Starter — Path A (local Ollama <code>gemma4:e4b</code>, default)</b> (copy to <code>practice_1.py</code>)</summary>
+<summary>📋 <b>Starter — local version (Ollama <code>gemma4:e4b</code>, default)</b> (copy to <code>practice_1.py</code>)</summary>
 
 <a id="practice-1-local" name="user-content-practice-1-local"></a>
 
@@ -242,7 +246,7 @@ print("✅ Exercise 1 passed — Ollama gemma4:e4b answered locally at $0 per ca
 </details>
 
 <details markdown="1">
-<summary>📋 <b>Starter — Path B (Anthropic API, optional)</b> (copy to <code>practice_1_anthropic.py</code>)</summary>
+<summary>📋 <b>Starter — cloud version (Anthropic API, optional)</b> (copy to <code>practice_1_anthropic.py</code>)</summary>
 
 <a id="practice-1-cloud" name="user-content-practice-1-cloud"></a>
 
@@ -276,14 +280,15 @@ print("✅ Exercise 1 passed — the Anthropic API call succeeded")
 
 </details>
 
-### Exercise 2: Tokens
+<a id="exercise-2-tokens"></a>
+### Exercise 2: Do Chinese and English use the same number of tokens?
 
 **Outcome** Ask for a one-sentence description of a cat in Chinese and English. Compare input tokens, then the shortest and longest replies.
 
 **Budget** Local runs cost $0 in API fees (10 per language). Cloud runs make **40 requests**, 20 per language. To try just 4, change `range(20)` to `range(2)`. The code estimates the cost of this exercise.
 
 <details markdown="1">
-<summary>📋 <b>Starter — Path A (local Ollama <code>gemma4:e4b</code>, default)</b> (copy to <code>practice_2.py</code>)</summary>
+<summary>📋 <b>Starter — local version (Ollama <code>gemma4:e4b</code>, default)</b> (copy to <code>practice_2.py</code>)</summary>
 
 ```python
 # Package: openai (it can also connect to Ollama)
@@ -329,7 +334,7 @@ print("💡 Token counts depend on the tokenizer and actual content. Do not esti
 </details>
 
 <details markdown="1">
-<summary>📋 <b>Starter — Path B (Anthropic API, optional)</b> (copy to <code>practice_2_anthropic.py</code>)</summary>
+<summary>📋 <b>Starter — cloud version (Anthropic API, optional)</b> (copy to <code>practice_2_anthropic.py</code>)</summary>
 
 ```python
 # Package: anthropic
@@ -368,14 +373,15 @@ At [standard Haiku 4.5 rates](https://platform.claude.com/docs/en/about-claude/p
 
 </details>
 
-### Exercise 3: Pricing / Latency
+<a id="exercise-3-pricing--latency"></a>
+### Exercise 3: How long does it take, and what does it cost?
 
 **Outcome** Ask the model to introduce itself. Time 5 local runs and average the wait (**latency**). Check the cost of 1 cloud call.
 
 **Budget** Local API fees are $0. For Haiku 5.5, multiply each token count by its price per million, add, then divide by 1,000,000. The 1,000-call estimate assumes similar usage and rates. For a chapter total, price each exercise by model and usage, then add.
 
 <details markdown="1">
-<summary>📋 <b>Starter — Path A (local Ollama <code>gemma4:e4b</code>, measure latency)</b> (copy to <code>practice_3.py</code>)</summary>
+<summary>📋 <b>Starter — local version (Ollama <code>gemma4:e4b</code>, measure latency)</b> (copy to <code>practice_3.py</code>)</summary>
 
 ```python
 # Package: openai
@@ -415,13 +421,13 @@ print(f"\n1000-call cost: $0 (local); estimated time: {avg_latency * 1000 / 60:.
 assert avg_latency > 0, "Latency must be greater than zero"
 assert out_tok_avg > 0, "Output tokens must be greater than zero"
 print(f"\n✅ Exercise 3 passed — the local model costs $0 per call but needs about {avg_latency * 1000 / 60:.0f} minutes for 1000 calls")
-print("💡 For Anthropic Path B, estimate 1000-call cost from actual input/output usage and official rates, then compare it with local waiting time.")
+print("💡 For the cloud version, estimate 1000-call cost from actual input/output usage and official rates, then compare it with local waiting time.")
 ```
 
 </details>
 
 <details markdown="1">
-<summary>📋 <b>Starter — Path B (Anthropic API, calculate cost)</b> (copy to <code>practice_3_anthropic.py</code>)</summary>
+<summary>📋 <b>Starter — cloud version (Anthropic API, calculate cost)</b> (copy to <code>practice_3_anthropic.py</code>)</summary>
 
 ```python
 # Package: anthropic
@@ -469,8 +475,9 @@ print(f"\n✅ Exercise 3 passed (Anthropic) — this call is costed; cross-model
 
 </details>
 
-## 🎯 Curated Projects
+## 🎯 Curated projects
 
+<a id="recommended-capstone-personal-document-summary-costquality-comparer"></a>
 ### Recommended small project: compare summaries from two models
 
 Can the assistant tell what’s confirmed from three travel notes?
@@ -519,7 +526,7 @@ For code, try the official examples. For training, pick a Chinese tutorial or En
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Official API intro</th><td><a href="https://github.com/anthropics/claude-cookbooks">Anthropic Cookbook</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Try tools, batch requests and prompt caching with Claude.</td></tr>
     <tr><td><a href="https://github.com/anthropics/courses">Anthropic Courses</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Archived. For working code, see the API Quickstart below.</td></tr>
     <tr><td><a href="https://github.com/openai/openai-cookbook">OpenAI Cookbook</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Request structured answers or call functions.</td></tr>
-    <tr><td><a href="https://platform.claude.com/docs/en/get-started">Anthropic Claude API Quickstart</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Make your first Claude API call.</td></tr>
+    <tr><td><a href="https://platform.claude.com/docs/en/get-started">Anthropic Claude API Quickstart</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Make your first Claude API call. You only need it for the cloud version.</td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Chinese learning</th><td><a href="https://github.com/datawhalechina/happy-llm">happy-llm</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Learn how models train, in Chinese.</td></tr>
@@ -532,7 +539,7 @@ For code, try the official examples. For training, pick a Chinese tutorial or En
     <tr><td><a href="https://academy.langchain.com/">LangChain Academy</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Free official lessons on RAG and agents.</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Local runtime</th><td><a href="https://github.com/ollama/ollama">ollama</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Run the local model for Path A.</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Local runtime</th><td><a href="https://github.com/ollama/ollama">ollama</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Run the model for this chapter’s local version.</td></tr>
     <tr><td><a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Explore quantization and local inference.</td></tr>
     <tr><td><a href="https://github.com/mudler/LocalAI">LocalAI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Host an OpenAI-compatible API yourself.</td></tr>
     <tr><td><a href="https://github.com/ml-explore/mlx">mlx</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Try machine learning on Apple silicon.</td></tr>
@@ -547,13 +554,14 @@ For code, try the official examples. For training, pick a Chinese tutorial or En
 
 <small>Data checked · 2026-12-22 UTC</small>
 
-## 🧪 Optional Exercises 4–6
+## 🧪 Optional exercises 4–6
 
 Want a little more practice? Pick any of the next three.
 
 Exercises 4 and 5 use files from this project. Need them? On [GitHub](https://github.com/WenyuChiou/awesome-agentic-ai-zh), choose **Code → Download ZIP** and unzip the file.
 
-### Exercise 4: Cross-Provider Comparison
+<a id="exercise-4-cross-provider-comparison"></a>
+### Exercise 4: Ask different models the same question
 
 **Outcome** Ask each model the same question. Check the answer and format. One question can’t rank models.
 
@@ -568,14 +576,15 @@ Copy this question and use it in both places.
 We haven't checked the museum's hours. Can we say it's open? Why?
 ```
 
-- **Path A (local Ollama)** In [Exercise 1](#user-content-practice-1-local), replace the request for an introduction with the question above. Keep the double quotes in the code. This one asks for a reason, so also change `max_tokens=100` to `300`.
-- **Path B (cloud)** Open `starter.py` in the [cross-provider example](../examples/stage-1/04-cross-provider/). Replace the text inside the double quotes in `PROMPT` with the same question. The program calls Anthropic, OpenAI and Google in order, skipping providers without keys. At least one must reply.
+- **Local version** In [Exercise 1](#user-content-practice-1-local), replace the request for an introduction with the question above. Keep the double quotes in the code. This one asks for a reason, so also change `max_tokens=100` to `300`.
+- **Cloud version** Open `starter.py` in the [cross-provider example](../examples/stage-1/04-cross-provider/). Replace the text inside the double quotes in `PROMPT` with the same question. The program calls Anthropic, OpenAI and Google in order, skipping providers without keys. At least one must reply.
 
 Look at the prompt, model, settings, answer, and token counts together. Record why any run did not return an answer.
 
 </details>
 
-### Exercise 5: Error Handling
+<a id="exercise-5-error-handling"></a>
+### Exercise 5: Handle errors and retry
 
 **Outcome** Retry after a network hiccup. If the key is wrong, stop and fix it.
 
@@ -584,14 +593,15 @@ Look at the prompt, model, settings, answer, and token counts together. Record w
 <details markdown="1">
 <summary>Optional 5 How can I test whether the program stops?</summary>
 
-- **Path A (local)** Open the [error-handling example](../examples/stage-1/05-error-handling/), open a terminal in that folder, and run `uv run --python 3.12 --with-requirements requirements.txt python test.py`. The test simulates a connection failure, so you do not need to disconnect the network.
-- **Path B (Anthropic)** Change the last `test.py` to `test_anthropic.py` to see the simulated result. A key is needed only for a real cloud call.
+- **Local version** Open the [error-handling example](../examples/stage-1/05-error-handling/), open a terminal in that folder, and run `uv run --python 3.12 --with-requirements requirements.txt python test.py`. The test simulates a connection failure, so you do not need to disconnect the network.
+- **Cloud version** Change the last `test.py` to `test_anthropic.py` to see the simulated result. A key is needed only for a real cloud call.
 
 When a connection is temporarily unavailable, double the wait after each try. This is **Exponential Backoff**, for example 1 second, then 2 and 4 seconds. Limit the retry count. If the key is wrong or the input is too long, stop and fix it.
 
 </details>
 
-### Exercise 6: Local LLM
+<a id="exercise-6-local-llm"></a>
+### Exercise 6: Ask a local model to explain a new term
 
 **Outcome** Ask the local model to explain a new term in three sentences. Count how many it writes.
 
@@ -604,7 +614,7 @@ When a connection is temporarily unavailable, double the wait after each try. Th
 
 The term is **ReAct (Reasoning and Acting)**. For example, decide what to look up, look it up, then use the result to choose the next step.
 
-**Path A (local Ollama)**
+**Local version (Ollama)**
 
 Keep `gemma4:e4b` from Exercise 1. Switch to `qwen2.5:3b` for tool calls in C1.
 
@@ -616,7 +626,7 @@ ollama pull gemma4:e4b
 
 Can’t connect to Ollama? Run `ollama serve` in a second terminal and leave that window open.
 
-Save this as `practice_6.py` and run it the same way as [Exercise 1](#exercise-1-llm-api-hello-world).
+Save this as `practice_6.py` and run it the same way as [Exercise 1](#exercise-1-ask-a-model-from-code).
 
 ```python
 import sys
@@ -637,7 +647,7 @@ print(text)
 print(r.usage)
 ```
 
-**Path B (Anthropic cloud)** Ask the cloud model the same question. Did both models stick to three sentences?
+**Cloud version (Anthropic)** Ask the cloud model the same question. Did both models stick to three sentences?
 
 ```python
 import sys
@@ -1490,7 +1500,9 @@ The model chooses the next token each time. With a low temperature, it is more l
 
 </details>
 
-## Self-Check
+<a id="self-check"></a>
+
+## ✅ Self-check
 
 - [ ] Why is “umbrella” more likely after a mention of rain?
 - [ ] Can I use an example to explain tokens, context and the context window?

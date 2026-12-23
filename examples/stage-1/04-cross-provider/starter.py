@@ -1,5 +1,5 @@
 """
-Stage 1 練習 4：Cross-Provider 比較 — starter.py
+Stage 1 練習 4：同一題，問不同的模型 — starter.py
 
 同一題各問 Claude、GPT 和 Gemini，再印成對照表。
 哪一家沒設金鑰就跳過，程式照樣跑完。

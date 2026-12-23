@@ -87,7 +87,7 @@ def test_resume_links_and_weekly_report_order(suffix):
         return (ROOT / f"{stem}{suffix}.md").read_text(encoding="utf-8")
 
     home = page("README")
-    build = home.split("<strong>C · ", 1)[1].split("</tr>", 1)[0]
+    build = home.split("<strong>C<br>", 1)[1].split("</tr>", 1)[0]
     assert f"resources/first-python{suffix}.md#developer-tools" in build
     assert f"03-tool-use-and-hello-agent{suffix}.md" in build
     assert "#expense-practice" not in build

@@ -8,6 +8,7 @@
 
 ---
 
+<a id="怎么读这份文件"></a>
 ## 这一页怎么用
 
 三个主题各自独立，挑你需要的看就好：
@@ -33,6 +34,7 @@
 
 下面是四种常见的问题，以及怎么改：
 
+<a id="bug-1-description-太抽象claude-不知道何时派遣"></a>
 ### 问题 1：写得太空泛，Claude 不知道何时该派
 
 ❌ **原本**：
@@ -53,6 +55,7 @@ description: Use proactively when the user has staged ≥ 50 lines of changes an
 
 ---
 
+<a id="bug-2-用了-proactively但条件太宽"></a>
 ### 问题 2：写了 `proactively`，但范围太大
 
 ❌ **原本**：
@@ -73,6 +76,7 @@ description: Use proactively when a commit is about to land that modifies authen
 
 ---
 
+<a id="bug-3-完全没写-proactively只能被动等"></a>
 ### 问题 3：没写 `proactively`，只能等你开口
 
 ❌ **原本**：
@@ -96,6 +100,7 @@ description: Code reviewer. Use proactively when staged changes touch test files
 
 ---
 
+<a id="bug-4-description-过长超过-picker-偏好"></a>
 ### 问题 4：写太长，重点被盖掉
 
 ❌ **原本**（什么都写进去）：
@@ -135,6 +140,7 @@ description: Use proactively before commits touching auth or payment code. Check
 
 > 先问一句：下一步要等谁的结果吗？不用等就用 A，要等就用 B。交出去的那件事还要再拆，才用 C。
 
+<a id="pattern-a--平行隔离最常用最简单"></a>
 ### Pattern A：同时做（最常用，也最简单）
 
 **什么时候用**：几件事**各做各的**，不用等对方。例如：
@@ -150,6 +156,7 @@ description: Use proactively before commits touching auth or payment code. Check
 
 ---
 
+<a id="pattern-b--pipeline-串接多步骤协作"></a>
 ### Pattern B：接力做（一步接一步）
 
 **什么时候用**：后一步要用到前一步的结果。例如：
@@ -182,6 +189,7 @@ description: Use proactively before commits touching auth or payment code. Check
 
 ---
 
+<a id="3-个-pattern-怎么选"></a>
 ### 三种排法怎么选
 
 <div align="center" markdown="1">
@@ -204,6 +212,7 @@ description: Use proactively before commits touching auth or payment code. Check
 > 📌 派工前，先看 [B4 5.5 的三个检查](../stages/05-claude-code-ecosystem.zh-Hans.md#subagent-preflight-checks)。
 > 子助手没照预期做，就依序查下面 **5 个地方**。
 
+<a id="切点-1-确认-claude-code-看得到你的-agent"></a>
 ### 检查 1：Claude Code 看得到它吗？
 
 在 Claude Code 对话里问：
@@ -220,6 +229,7 @@ description: Use proactively before commits touching auth or payment code. Check
 
 ---
 
+<a id="切点-2-确认-description-写得会被选"></a>
 ### 检查 2：说明有写“什么时候用”吗？
 
 讲一个应该用到它的情况，但不要说出它的名字，看 Claude 派的是谁。例如你写的是检查代码的子助手，就在改完代码后说：
@@ -236,6 +246,7 @@ description: Use proactively before commits touching auth or payment code. Check
 
 ---
 
+<a id="切点-3-确认工具权限正确"></a>
 ### 检查 3：它有需要的工具吗？
 
 它回报“I don't have access to X tool”，就是 `tools:` 清单漏了。
@@ -256,6 +267,7 @@ tools:
 
 ---
 
+<a id="切点-4-确认-model-不会默默烧大钱"></a>
 ### 检查 4：它用了比较贵的模型吗？
 
 没写 `model`，就跟主对话用同一个模型。简单的查找工作，可以指定较小的模型，再用用量记录比较。
@@ -275,6 +287,7 @@ model: haiku
 
 ---
 
+<a id="切点-5-确认-prompt-是-self-contained"></a>
 ### 检查 5：任务有没有写完整？
 
 子助手**看不到你们前面的对话**，每次都从头开始。
@@ -298,6 +311,7 @@ issues, error handling gaps. Per-issue: file:line + suggested fix.
 
 ---
 
+<a id="5-切点-quick-check"></a>
 ### 快速对照
 
 <div align="center" markdown="1">

@@ -64,7 +64,7 @@ For older changes, see the [changelog](CHANGELOG.md).
 - Add one real example to a role page. Say what goes in, what comes out, what to check and which data must stay out.
 - Add the license, maintenance status and limits for a listed project. Don’t judge it only by stars or its last update.
 
-Read the [contributing guide](CONTRIBUTING.en.md) before you start. Want to look after a chapter for longer? See [contributors](CONTRIBUTORS.en.md).
+Read the [contributing guide](CONTRIBUTING.en.md) before you start. Want to look after a chapter for longer? See [contributors](CONTRIBUTORS.md).
 
 ---
 

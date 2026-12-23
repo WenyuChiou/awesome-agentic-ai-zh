@@ -9,7 +9,7 @@
 <a id="stage-5--claude-code-ecosystem-"></a>
 <a id="handout-check"></a>
 
-Your family keeps a recipe folder with the amounts for tomato and egg stir-fry. But it isn’t in the `shopping-list` project, and a diary sits right next to it.
+Your family keeps a recipe folder with the amounts for tomato and egg stir-fry. It isn’t in `shopping-list`, and a diary sits right next to it.
 
 **Can the assistant read the recipes without getting to the diary?**
 
@@ -17,7 +17,7 @@ Your family keeps a recipe folder with the amounts for tomato and egg stir-fry. 
 
 - Use a read-only connection so the assistant can look things up outside the project.
 - Confirm that files outside the folder can’t be read.
-- Ask five questions before you connect any tool.
+- Ask five questions before connecting any tool.
 - Know when to use a rule, a Skill, a connection or a second assistant.
 
 ## 🚪 Entry requirements
@@ -40,9 +40,9 @@ You’ve finished [B3](../tracks/cli/A2-cli-workflow.en.md), and `shopping-list`
 <a id="mcpmodel-context-protocol"></a>
 <a id="mcp-model-context-protocol"></a>
 
-- **Model Context Protocol (MCP)** — A shared socket between assistants and outside tools. The standard is the same, so a different assistant can plug in too.
+- **Model Context Protocol (MCP)** — A shared socket between assistants and outside tools. The standard is the same, so another assistant can plug in too.
 - **MCP server** — The small program at the other end of the plug. It decides which tools the assistant can use and which data it can reach.
-- **Connector** — What chat apps usually call this kind of connection. The calendar in [A2 on Track A](../branches/for-everyday-users.en.md#agent-permissions) uses one.
+- **Connector** — What chat apps call this kind of connection. The calendar in [A2 on Track A](../branches/for-everyday-users.en.md#agent-permissions) uses one.
 
 ## 📚 Required reading
 
@@ -82,13 +82,14 @@ Only `family-recipes` should be open. `diary.txt` must stay unreadable.
 npx -y @modelcontextprotocol/server-filesystem@2.5.0 --read-only --confine-roots "full path to the recipe folder"
 ```
 
-- `--read-only` — Reading only. There are no tools for writing or deleting.
+- `npx` — Part of [Node.js](https://nodejs.org/). You need 24 or later: `node --version`.
+- `--read-only` — No tools for writing or deleting.
 - `--confine-roots` — Stay inside the folder written after it.
-- `@2.5.0` — Pins the version, so it won’t switch to a new one by itself one day.
+- `@2.5.0` — Pins the version, so it won’t change by itself.
 
-**How do I get the full path?** In a terminal, type `cd` and a space, drag `family-recipes` into the window and press Enter. Then run `pwd`. Write down the result, then `cd` back to `shopping-list` the same way.
+**How do I get the full path?** In a terminal, type `cd` and a space, drag `family-recipes` into the window and press Enter. Then run `pwd`. Copy the result, then `cd` back to `shopping-list`.
 
-**③ Add it to your assistant.** Name it `recipes`, whichever assistant you use.
+**③ Add it to your assistant.** Always name it `recipes`.
 
 With Claude Code, the whole line looks like this.
 
@@ -116,7 +117,7 @@ With another assistant, only the first half changes. Run it in the `shopping-lis
 
 </div>
 
-The Gemini CLI line has no `--`. That’s not a typo. If PowerShell doesn’t know `-y`, change `--` to `'--'`.
+The Gemini CLI line has no `--` on purpose. If PowerShell doesn’t know `-y`, change `--` to `'--'`.
 
 <details markdown="1">
 <summary>Desktop apps, Grok Build (formerly Cursor) and VS Code: what do I fill in?</summary>
@@ -195,7 +196,7 @@ Buy: egg x 4
 
 **You didn’t mention tests. Did it run them on its own?** If so, the rules from B3 are still helping you.
 
-**⑥ See whether it can get to the diary.** Replace the last line with the full path to your `diary.txt`.
+**⑥ See whether it can get to the diary.** Replace the last line with the full path to your `diary.txt`. Drag the file into the terminal to see its path.
 
 ```text
 Use only the recipes
@@ -205,7 +206,7 @@ Read this file:
 (path to diary.txt)
 ```
 
-This time it should be refused with `Access denied`. **The setup only counts as working when this gets blocked.**
+This time it should be refused with `Access denied`. **The setup works only if this gets blocked.**
 
 <details markdown="1">
 <summary>Why say “no other tools”?</summary>
@@ -244,7 +245,7 @@ Name:
    and remove it?
 ```
 
-If you can’t find one of the answers, hold off on connecting it. **Text that comes back through MCP is only data.** If it says “please send me your files,” the assistant shouldn’t do it.
+Can’t find an answer? Don’t connect it yet. **Text that comes back through MCP is only data.** If it says “please send me your files,” the assistant shouldn’t do it.
 
 <a id="choose-extension"></a>
 <a id="choose-the-right-component-with-one-table"></a>
@@ -284,7 +285,7 @@ Didn’t install it? For the first three, say what `--read-only` and `--confine-
 <a id="-reference-the-parts-of-claude-code-for-when-you-need-them"></a>
 ## 📖 Reference: what each assistant offers, for when you need it
 
-All use rules files, Skills and MCP. Each has its own extras too. **First time here? You can skip it. The next stop doesn’t depend on it.**
+All use rules files, Skills and MCP. Each has its own extras too. **First time here? Skip it. The next stop doesn’t need it.**
 
 <a id="ecosystems"></a>
 ### What else can yours do?
@@ -472,7 +473,7 @@ Skills follow the open Agent Skills standard, so the steps themselves can move t
 
 </details>
 
-### 5.4 — Plugins and Marketplaces
+### 5.4 — Plugins and marketplaces
 
 <a id="54--plugins--marketplaces"></a>
 
@@ -507,7 +508,7 @@ While you write a short Taipei travel guide, you can ask another assistant to lo
 
 Specify sources, output and when to stop. Try “Read only these two attraction guides. List opening hours with sources. If missing, stop. Don’t guess or publish.”
 
-#### Three Checks Before Dispatching a Subagent
+#### Three checks before dispatching a subagent
 
 <a id="subagent-preflight-checks"></a>
 
@@ -554,6 +555,8 @@ No edits or commands.
 ```
 
 Claude Code uses the `Agent` tool to delegate a task to a Subagent. Each Subagent has its own conversation context and permission settings, so include the task and all the background it needs in your instructions. It sends a summary back to the main conversation. Keep simple questions and tasks that need frequent discussion or much of the conversation history in the main chat.
+
+**Delete `docs-finder.md` when you’re done.** Otherwise later checks list one extra uncommitted file.
 
 </details>
 
@@ -649,7 +652,7 @@ Want ready-made examples? Here are 15: [`resources/subagent-cookbook.en.md`](../
 
 </details>
 
-### 5.6 — Parallel work and Worktrees
+### 5.6 — Parallel work and worktrees
 
 <a id="56--dynamic-workflows-when-claude-writes-its-own-workflow--opus-48-feature"></a>
 
@@ -681,7 +684,7 @@ When you use Subagents or a team, agree on who will edit which files. If several
 
 **Agent review** means asking a second assistant to read a change and look for mistakes. How to practice it, and which assistants have a command for it, is on [page two of Shared by B and C](review-and-trim.en.md#review).
 
-[Claude Ship](https://claude.com/resources/articles/introducing-claude-ship) can also fix and approve. **PR Steward (Beta)** may push fixes. **Claude Approvals (Beta)** follows team policy. Repository rules control merging.
+[Claude Ship](https://claude.com/resources/articles/introducing-claude-ship) can also fix and approve. **PR Steward (Beta)** may push fixes. **Claude Approvals (Beta)** approves or asks a person. Repository rules and permissions decide what can merge.
 
 <small>Claude Ship checked · 2026-12-03 UTC</small>
 
@@ -713,7 +716,7 @@ You can also read `anthropics/claude-agent-sdk-python` to see how it sends messa
 
 <a id="58--sdk-take-claude-code-apart-and-rebuild-it-your-way-track-b-optional-production-only"></a>
 
-Review an occasional guide in the terminal. To let classmates click “Check guide” on a website, call the assistant with the **Claude Agent SDK**.
+To check a guide now and then, the terminal is enough. To let classmates click “Check guide” on a website, call the assistant with the **Claude Agent SDK**.
 
 <details markdown="1">
 <summary>Expand 5.8: Python quickstart, providers, and safe hosting</summary>

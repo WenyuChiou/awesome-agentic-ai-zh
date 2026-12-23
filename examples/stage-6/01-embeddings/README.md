@@ -2,7 +2,7 @@
   <strong>繁體中文</strong> | <a href="./README.zh-Hans.md">简体中文</a> | <a href="./README.en.md">English</a>
 </div>
 
-# 練習 1：Embeddings 與相似內容搜尋
+# 練習 1：從 100 句話找出意思最接近的 5 句
 
 ← 回到 [C2 — 查資料、記偏好](../../../stages/06-memory-rag.md#練習-1embeddings)
 
@@ -31,7 +31,7 @@
 
 <sub>資料查核：2026-08-30 UTC。</sub>
 
-## ▶️ 先直接跑 Path A（本機、免費）
+## ▶️ 先直接跑本機版（免費）
 
 ```powershell
 pip install -r requirements.txt
@@ -41,7 +41,7 @@ python starter.py
 第一次執行會下載 `sentence-transformers/all-MiniLM-L6-v2`。模型在你的電腦執行，API 費用是 **$0**。
 
 <details markdown="1">
-<summary>Path B（雲端 embedding，OpenAI）</summary>
+<summary>雲端版（OpenAI embedding）</summary>
 
 ```powershell
 pip install -r requirements.txt
@@ -61,7 +61,7 @@ Anthropic 目前沒有自家的 embedding API；[Anthropic 官方 embedding 指�
 
 </details>
 
-**C2 總預算**：五個 Path A 全部跑完，API 費用仍是 **$0**（不含下載、磁碟與電費）。選跑雲端 Path 時，費用依 embedding／輸入／輸出 token 實際用量計算；先設小額帳戶上限，成功跑一次就停。
+**C2 總預算**：五題的本機版全部跑完，API 費用仍是 **$0**（不含下載、磁碟與電費）。選跑雲端版時，費用依 embedding／輸入／輸出 token 實際用量計算；先設小額帳戶上限，成功跑一次就停。
 
 ## ✅ 不下載模型也能驗證
 

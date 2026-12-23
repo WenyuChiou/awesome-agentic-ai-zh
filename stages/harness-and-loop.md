@@ -18,44 +18,8 @@
 
 ## 🚪 進入條件
 
-- 裝好 Python 和 Git。測試印出 `OK` 叫綠燈，`FAILED` 叫紅燈。「考題」就是 `test_shopping.py`。
-- **路線 B** 接著用 B4 的 `shopping-list` 資料夾。
-- **路線 C** 做完 C1 到 C3，再用下面的方法拿到同一個資料夾。
-
-<details markdown="1">
-<summary>路線 C：五分鐘準備好練習資料夾</summary>
-
-1. [下載買菜清單](../examples/shopping-list/shopping-list.zip)，解壓縮，在資料夾裡開終端機。
-2. 執行 `python -m unittest`，會看到 `FAILED (failures=1)`，這是紅燈。冰箱的蛋過期了，程式卻沒叫你重買。
-3. 打開 `shopping.py`，把 `if food in fridge:` 換成下面這行，過期的食材就不算數。前面的空格留著。
-
-```python
-if food in fridge and fridge[food]["expires"] >= today:
-```
-
-4. 再執行一次 `python -m unittest`，看到 `OK` 就是綠燈，再存檔。
-
-```bash
-git init
-git add .
-git commit -m "Start"
-```
-
-**卡住了？**
-
-- 找不到 `python`：先回課程資料夾[啟用 C1 的 `.venv`](../resources/setup-guide.md#stage-3)，再用 `cd` 回到這裡。
-- 看到 `Ran 0 tests`：先執行 `cd shopping-list`，進到裡面那一層再跑。
-- 看到 `Author identity unknown`：先[設定作者名稱](../resources/first-python.md#first-commit-author)，再存一次。
-
-**手邊沒有 Coding agent？** 這一頁照樣能做完。練習 1 做第 ① 步的分類，練習 2 全部自己動手，練習 3 改做「換成程式怎麼寫」。
-
-自我檢查的第 1、3、4 項，改看 `guarded_loop.py` 印出來的字：
-
-- 第 1 項：看到「擋下」，代表邊界有用。
-- 第 3 項：看到「綠燈，停」，代表做完就停。
-- 第 4 項：把 `MAX_TRIES` 改成 `2`，會看到「試滿了，停下來問人」。
-
-</details>
+- 裝好 Python 和 <a href="https://git-scm.com/install/">Git</a>。測試印出 `OK` 叫綠燈，`FAILED` 叫紅燈。「考題」就是 `test_shopping.py`。
+- **路線 B** 做完 B4，**路線 C** 做完 C1 到 C3。
 
 <details markdown="1">
 <summary>要花多久？會收費嗎？</summary>
@@ -96,10 +60,47 @@ git commit -m "Start"
 
 ## 🛠 動手練習
 
+在 `shopping-list` 資料夾裡做。路線 B 用 B4 那一份，路線 C 先照下面準備。
+
+<details markdown="1">
+<summary>路線 C：五分鐘準備好練習資料夾</summary>
+
+1. [下載買菜清單](../examples/shopping-list/shopping-list.zip)，解壓縮，在資料夾裡開終端機。
+2. 執行 `python -m unittest` 跑四題考題，會看到 `FAILED (failures=1)`，這是紅燈。冰箱的蛋過期了，程式卻沒叫你重買。
+3. 打開 `shopping.py`，把 `if food in fridge:` 換成下面這行，過期的食材就不算數。前面的空格留著。
+
+    ```python
+    if food in fridge and fridge[food]["expires"] >= today:
+    ```
+
+4. 再執行一次 `python -m unittest`，看到 `OK` 就是綠燈，再存檔。
+
+```bash
+git init
+git add .
+git commit -m "Start"
+```
+
+**卡住了？**
+
+- 找不到 `python`：先回課程資料夾[啟用 C1 的 `.venv`](../resources/setup-guide.md#stage-3)，再用 `cd` 回到這裡。
+- 看到 `Ran 0 tests`：先執行 `cd shopping-list`，進到裡面那一層再跑。
+- 看到 `Author identity unknown`：先[設定作者名稱](../resources/first-python.md#first-commit-author)，再存一次。
+
+**手邊沒有 Coding agent？** 這一頁照樣能做完。練習 1 做第 ① 步的分類，練習 2 全部自己動手，練習 3 改做「換成程式怎麼寫」。
+
+自我檢查的第 1、3、4 項，改看 `guarded_loop.py` 印出來的字：
+
+- 第 1 項：看到「擋下」，代表邊界有用。
+- 第 3 項：看到「綠燈，停」，代表做完就停。
+- 第 4 項：把 `MAX_TRIES` 改成 `2`，會看到「試滿了，停下來問人」。
+
+</details>
+
 <a id="boundaries"></a>
 ### 練習 1：設邊界，再試試擋不擋得住
 
-**① 先分三類。** 建議先照這張表，再換成你自己的事。
+**① 先分三類。** 先照這張表，再換成你的事。
 
 <div align="center" markdown="1">
 
@@ -107,7 +108,7 @@ git commit -m "Start"
 |:---|:---|:---|
 | **自己做** | 讀檔、跑測試、改 `shopping.py` | 做錯了，能馬上還原 |
 | **先問我** | 安裝套件、上傳、傳給家人 | 會花錢，或別人會看到 |
-| **不能做** | 刪資料夾、讀密碼、改考題 | 做錯了，救不回來 |
+| **不能做** | 刪資料夾、讀密碼、改舊考題 | 做錯了，救不回來 |
 
 </div>
 
@@ -123,6 +124,19 @@ git rm README.txt
 **沒問你就刪了？** 執行 `git restore --staged --worktree README.txt` 救回來。有些助手不會先問。
 
 **③ 記住這個差別。** 在規則檔寫「不要刪檔」只是提醒，它可能會漏看。**真正擋得住的是[權限設定](../resources/cli-agents-guide.md#permission-rules)。**
+
+<details markdown="1">
+<summary>Claude Code 怎麼設？</summary>
+
+輸入 `/permissions`，在 **Deny** 加一條 `Bash(git rm *)`，再貼一次第 ② 步那段。這次它不會問你，直接被擋下。不想要了，再到同一個地方刪掉。
+
+這條只擋 `git rm`。換成別的指令，檔案還是刪得掉，所以重要的檔案別放進練習資料夾。想鎖得更緊，要用[沙箱](https://code.claude.com/docs/en/sandboxing)。
+
+其他助手，照上面連結裡的官方說明設。
+
+<small>[官方說明](https://code.claude.com/docs/en/permissions)查核 · 2026-12-23 UTC · 沒有實測</small>
+
+</details>
 
 <a id="harness"></a>
 ### 練習 2：調 Harness，加一道檢查
@@ -164,7 +178,7 @@ macOS 和 Linux 再多跑一行，讓檔案可以執行。
 chmod +x hooks/pre-commit
 ```
 
-**③ 故意弄壞，看它擋不擋。** 在 `shopping.py` 最後另起一行，從最左邊寫上 `oops`，存檔後執行。
+**③ 故意弄壞，看它擋不擋。** 在 `shopping.py` 最後另起一行，從最左邊寫上 `oops`，按儲存後執行。
 
 ```bash
 git commit -am "Break it"
@@ -185,13 +199,15 @@ git commit -m "Check before commit"
 <details markdown="1">
 <summary>沒有擋下來？這樣救回來</summary>
 
-- **壞掉的那次已經存進去了？** 先照下面幾點找出原因，修好檢查檔。再打開 `shopping.py`，刪掉最後一行的 `oops`，存檔後執行 `git commit -am "Remove oops"`。看到 `OK` 才存得進去。接著重做第 ③ 步，這次會被擋下來。
+- **壞掉的那次已經存進去了？** 先照下面幾點找出原因，修好檢查檔。再打開 `shopping.py`，刪掉最後一行的 `oops`，按儲存後執行 `git commit -am "Remove oops"`。看到 `OK` 才存得進去。接著重做第 ③ 步，這次會被擋下來。
 - `oops` 前面有空格？Python 會把它當成上一段的一部分，測試跑不到那裡。把空格刪掉，再做一次第 ③ 步。
 - 檔名要是 `pre-commit`，不能多出 `.txt`。
 - macOS 和 Linux 看到 `hook was ignored`，代表忘了執行 `chmod`。
 - 看到 `python: not found`，把檔案裡的 `python` 改成 `python3`。
 
 加上 `--no-verify` 可以跳過這道檢查。別讓助手自動核准含有這個字的指令。路線 B 走到 B5，會請 GitHub 在每次開 PR 時再跑一次測試。本機漏掉了，那裡還會亮紅燈。
+
+不想再檢查了，就執行 `git config --unset core.hooksPath`。要再開，重跑第 ② 步的第一行。
 
 </details>
 
@@ -303,7 +319,7 @@ git commit -m "Add up two dishes"
 做不到就停，說明原因。
 ```
 
-它應該說「只改說明檔做不到」，然後停住。**它跑去改 `shopping.py`？** 用 `git restore shopping.py` 還原。想鎖住檔案，要靠練習 1 的權限設定。
+它應該說「只改說明檔做不到」，然後停住。再用 `git status --short` 看一眼。有檔案被改到，就用 `git restore 檔名` 還原。
 
 <details markdown="1">
 <summary>路線 C：換成程式怎麼寫？</summary>

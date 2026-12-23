@@ -2,7 +2,7 @@
   <a href="./README.md">繁體中文</a> | <a href="./README.zh-Hans.md">简体中文</a> | <strong>English</strong>
 </div>
 
-# Exercise 6: Function Schema Design (bad vs good)
+# Exercise 6: Does a clear tool description help?
 
 Corresponds to [C1 — Tool Use & Your First Agent Loop](../../../stages/03-tool-use-and-hello-agent.en.md) Exercise 6.
 > 🎓 **How to use this**: First run the provided `starter_bad.py` and `starter_good.py` (`python starter_bad.py`, `python starter_good.py`), then change exactly one small thing and run the existing tests again: `python test.py` and `python test_anthropic.py`. If a test fails, undo or fix that one change and try again. You do not need to rename the files or rewrite the whole solution. See [`docs/HOW_TO_USE.en.md`](../../../docs/HOW_TO_USE.en.md) for the full method.
@@ -11,7 +11,7 @@ Corresponds to [C1 — Tool Use & Your First Agent Loop](../../../stages/03-tool
 >
 > - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) — a chapter-by-chapter course in Chinese. **This exercise maps to hello-agents' [Extra08 — How to Write a Good Skill](https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra08-如何写出好的Skill.md)**
 > - [OpenAI Function Calling guide](https://developers.openai.com/api/docs/guides/function-calling) + [the schema design cheatsheet](../../../resources/schema-design-cheatsheet.en.md)
-> - Full references in [C1 Curated Projects](../../../stages/03-tool-use-and-hello-agent.en.md#-curated-projects)
+> - Full references in [C1 curated projects](../../../stages/03-tool-use-and-hello-agent.en.md#-curated-projects)
 
 
 ## Why this matters
@@ -24,9 +24,9 @@ Ask “What’s 32 degrees Celsius in Fahrenheit?” Which tool does the model c
 
 Test both versions on the same questions. Count how often the assistant chooses `convert_temperature` in each one.
 
-## How to run — two paths
+## How to run — two versions
 
-### Path A (default, free, local)
+### Local version (default, free)
 
 Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
 
@@ -40,7 +40,7 @@ python starter_good.py   # watch a good schema lead qwen to the right tool
 
 Budget: **$0 API cost**; hardware, memory, and electricity are excluded.
 
-### Path B (Anthropic, cloud comparison)
+### Cloud version (Anthropic, for comparison)
 
 ```powershell
 pip install -r requirements.txt
@@ -55,8 +55,8 @@ Budget: reserve **$0.05** per run. Actual cost is `input tokens × $1 / 1,000,00
 ## Validate the logic without API credits (mock-based)
 
 ```powershell
-python test.py            # validates Path A (Ollama) starter_bad + starter_good
-python test_anthropic.py  # validates Path B (Anthropic) starter_*_anthropic
+python test.py            # tests the local version, starter_bad + starter_good
+python test_anthropic.py  # tests the cloud version, starter_*_anthropic
 ```
 
 Each test suite also asserts on the schema structure directly (`good` has `required` + `enum`; `bad` doesn't) — not just on the LLM's choice.
@@ -71,7 +71,7 @@ Each test suite also asserts on the schema structure directly (`good` has `requi
 | Enum constraint | None | `["celsius", "fahrenheit"]` |
 | Error return | Plain string | Structured dict + retry_hint |
 
-## What to watch on each path (the teaching point)
+## What to watch in each version (the teaching point)
 
 Try this in Ollama. Do different models pick the same tool? Keep the prompt, schema and test cases fixed and record each choice.
 

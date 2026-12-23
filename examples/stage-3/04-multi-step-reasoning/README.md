@@ -2,7 +2,7 @@
   <strong>繁體中文</strong> | <a href="./README.zh-Hans.md">简体中文</a> | <a href="./README.en.md">English</a>
 </div>
 
-# 練習 4：多步驟推理任務
+# 練習 4：再多幾步，把倍數換成百分比
 
 對應 [C1 — 工具使用與第一個 Agent Loop](../../../stages/03-tool-use-and-hello-agent.md) 練習 4。
 > 🎓 **學習模式**：先執行提供的 `starter.py`（`python starter.py`），再只改一個小地方，然後重新執行既有測試 `python test.py`。如果測試失敗，就撤銷或修正這一個改動，再試一次。不需要改名檔案，也不需要整份解答重寫。完整方法看 [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md)。
@@ -20,9 +20,9 @@
 
 比較不同模型時，請用相同的題目、提示詞和工具。逐步記錄哪裡成功、哪裡失敗，有沒有漏掉步驟或提早停止。這就是這一題的評測（Eval）。
 
-## 怎麼跑 — 兩條路徑
+## 怎麼跑 — 兩種版本
 
-### Path A（預設、本機免費）
+### 本機版（預設、免費）
 
 先打開 Ollama。需要手動啟動時，**另開一個終端機**執行 `ollama serve`，讓那個視窗保持開著，再回到原來的視窗。
 
@@ -34,7 +34,7 @@ python starter.py
 
 預算：**$0 API 費用**；不包含硬體、記憶體與電力成本。
 
-### Path B（Anthropic、雲端比較）
+### 雲端版（Anthropic、拿來比較）
 
 ```powershell
 pip install -r requirements.txt
@@ -44,7 +44,7 @@ python starter_anthropic.py
 
 預算：每次先保留 **$0.10**。實際費用依 `輸入 tokens × $1 / 1,000,000 + 輸出 tokens × $5 / 1,000,000` 計算，Tool Use 還會加入 prompt tokens；價格查核日：`2026-08-27`。
 
-預期看到（Path A、本機，理想 4 步走完）：
+預期看到（本機版，理想 4 步走完）：
 
 ```
 ❓ 問題：Find Taipei population divided by New York population, then express it as a percentage.（using Ollama qwen2.5:3b）
@@ -62,11 +62,11 @@ python starter_anthropic.py
 ## 不花錢驗證程式邏輯（mock-based）
 
 ```powershell
-python test.py # 驗 Path A (Ollama) starter.py 邏輯
-python test_anthropic.py # 驗 Path B (Anthropic) starter_anthropic.py 邏輯
+python test.py # 測本機版 starter.py
+python test_anthropic.py # 測雲端版 starter_anthropic.py
 ```
 
-兩條 test 都用 `unittest.mock`、不打真 API、$0/run。Path A 用 OpenAI-compat response shape、Path B 用 Anthropic content blocks。
+兩支測試都用 `unittest.mock`，不會呼叫真的 API，費用是 $0。本機版的回應是 OpenAI 相容格式，雲端版是 Anthropic 的 content blocks。
 
 ## 觀念提醒
 
@@ -77,7 +77,7 @@ python test_anthropic.py # 驗 Path B (Anthropic) starter_anthropic.py 邏輯
 - **`max_iter=8` 是必要安全網**：避免模型一直要求工具而沒收尾
 - **每輪 messages 一直長**：assistant response + tool_result 都接回去、LLM 才看得到歷史
 
-## 兩個 path 觀察重點
+## 兩種版本的觀察重點
 
 | 觀察項 | Anthropic Claude haiku | Ollama qwen2.5:3b |
 |---|---|---|
@@ -96,7 +96,7 @@ python test_anthropic.py # 驗 Path B (Anthropic) starter_anthropic.py 邏輯
 $env:MODEL = "claude-sonnet-5"; python starter_anthropic.py
 ```
 
-或 Ollama path 換更大 model：
+或在本機版換更大 model：
 
 ```powershell
 $env:MODEL = "qwen2.5:7b"; python starter.py

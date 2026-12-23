@@ -18,44 +18,8 @@ This page helps you settle three things first: **what it may do, who checks the 
 
 ## 🚪 Entry requirements
 
-- You have Python and Git installed. When you run the tests, `OK` is a green light and `FAILED` is a red light.
-- **Track B** keeps using the `shopping-list` folder from B4.
-- **Track C** finishes C1 to C3, then gets the same folder with the steps below.
-
-<details markdown="1">
-<summary>Track C: get the practice folder ready in five minutes</summary>
-
-1. [Download the shopping list](../examples/shopping-list/shopping-list.en.zip), unzip it, and open a terminal in the folder.
-2. Run `python -m unittest`. You will see `FAILED (failures=1)`. That is a red light: the eggs in the fridge have expired, but the program does not tell you to buy more.
-3. Open `shopping.py` and replace `if food in fridge:` with the line below, so expired food no longer counts. Keep the spaces in front of it.
-
-```python
-if food in fridge and fridge[food]["expires"] >= today:
-```
-
-4. Run `python -m unittest` again. `OK` is a green light. Then save it in Git.
-
-```bash
-git init
-git add .
-git commit -m "Start"
-```
-
-**Stuck?**
-
-- `python` is not found: go back to the course folder, [activate the `.venv` from C1](../resources/setup-guide.en.md#stage-3), then `cd` back here.
-- You see `Ran 0 tests`: run `cd shopping-list` to go one level deeper, then try again.
-- You see `Author identity unknown`: [set the author name first](../resources/first-python.en.md#first-commit-author), then commit again.
-
-**No coding agent at hand?** You can still finish this page. In Exercise 1, do the sorting in step ①. Do all of Exercise 2 yourself. For Exercise 3, do “Track C: how does this look in code?” instead.
-
-For items 1, 3, and 4 of the self-check, look at what `guarded_loop.py` prints:
-
-- Item 1: `blocked` means the boundary works.
-- Item 3: `green, stop` means it stopped once the work was done.
-- Item 4: change `MAX_TRIES` to `2`, and you will see `Out of tries. Stop and ask a person.`
-
-</details>
+- You have Python and <a href="https://git-scm.com/install/">Git</a> installed. When you run the tests, `OK` is a green light and `FAILED` is a red light.
+- **Track B** has finished B4. **Track C** has finished C1 to C3.
 
 <details markdown="1">
 <summary>How long does it take? Does it cost anything?</summary>
@@ -96,6 +60,43 @@ The three exercises below are 1, 2 and 3 in the picture.
 
 ## 🛠 Hands-on exercises
 
+Work in the `shopping-list` folder. Track B keeps the one from B4. Track C gets it ready with the steps below.
+
+<details markdown="1">
+<summary>Track C: get the practice folder ready in five minutes</summary>
+
+1. [Download the shopping list](../examples/shopping-list/shopping-list.en.zip), unzip it, and open a terminal in the folder.
+2. Run `python -m unittest`. It runs four tests, and you will see `FAILED (failures=1)`. That is a red light: the eggs in the fridge have expired, but the program does not tell you to buy more.
+3. Open `shopping.py` and replace `if food in fridge:` with the line below, so expired food no longer counts. Keep the spaces in front of it.
+
+    ```python
+    if food in fridge and fridge[food]["expires"] >= today:
+    ```
+
+4. Run `python -m unittest` again. `OK` is a green light. Then save it in Git.
+
+```bash
+git init
+git add .
+git commit -m "Start"
+```
+
+**Stuck?**
+
+- `python` is not found: go back to the course folder, [activate the `.venv` from C1](../resources/setup-guide.en.md#stage-3), then `cd` back here.
+- You see `Ran 0 tests`: run `cd shopping-list` to go one level deeper, then try again.
+- You see `Author identity unknown`: [set the author name first](../resources/first-python.en.md#first-commit-author), then commit again.
+
+**No coding agent at hand?** You can still finish this page. In Exercise 1, do the sorting in step ①. Do all of Exercise 2 yourself. For Exercise 3, do “Track C: how does this look in code?” instead.
+
+For items 1, 3, and 4 of the self-check, look at what `guarded_loop.py` prints:
+
+- Item 1: `blocked` means the boundary works.
+- Item 3: `green, stop` means it stopped once the work was done.
+- Item 4: change `MAX_TRIES` to `2`, and you will see `Out of tries. Stop and ask a person.`
+
+</details>
+
 <a id="boundaries"></a>
 ### Exercise 1: Set boundaries, then test whether they hold
 
@@ -107,7 +108,7 @@ The three exercises below are 1, 2 and 3 in the picture.
 |:---|:---|:---|
 | **Do it** | Read files, run tests, change `shopping.py` | A mistake is easy to undo right away |
 | **Ask me first** | Install packages, upload, send to family | It costs money, or other people will see it |
-| **Never do it** | Delete folders, read passwords, change the tests | A mistake cannot be undone |
+| **Never do it** | Delete folders, read passwords, change old tests | A mistake cannot be undone |
 
 </div>
 
@@ -123,6 +124,19 @@ When it is about to act, **press reject**. Then open the folder. The boundary wo
 **Did it delete the file without asking?** Run `git restore --staged --worktree README.txt` to get it back. Some assistants don’t ask first.
 
 **③ Remember the difference.** Writing “do not delete files” in a rules file is only a reminder, and the assistant may miss it. **The [permission settings](../resources/cli-agents-guide.en.md#permission-rules) are what actually block it.**
+
+<details markdown="1">
+<summary>How do I set this in Claude Code?</summary>
+
+Type `/permissions`, add `Bash(git rm *)` under **Deny**, and paste the prompt from step ② again. This time it doesn’t ask. The command is blocked. When you no longer want the rule, delete it in the same place.
+
+The rule stops only `git rm`. Another command can still delete the file, so keep important files out of the practice folder. For a tighter lock, use a [sandbox](https://code.claude.com/docs/en/sandboxing).
+
+For other assistants, follow the official pages in the link above.
+
+<small>[Official docs](https://code.claude.com/docs/en/permissions) checked · 2026-12-23 UTC · not tested</small>
+
+</details>
 
 <a id="harness"></a>
 ### Exercise 2: Tune the harness by adding a check
@@ -192,6 +206,8 @@ This time `OK` appears first, and then Git reports the commit. **The model did n
 - If you see `python: not found`, change `python` in the file to `python3`.
 
 Adding `--no-verify` skips this check. Do not let the assistant auto-approve commands that contain it. In B5 on Track B, GitHub runs the tests again on every PR. If something slips past your computer, you still see a red light there.
+
+To switch the check off, run `git config --unset core.hooksPath`. To switch it on again, rerun the first line from step ②.
 
 </details>
 
@@ -317,7 +333,7 @@ If you cannot do it,
 stop and explain why.
 ```
 
-It should say that changing only the README cannot do this, then stop. **Did it change `shopping.py` instead?** Run `git restore shopping.py` to undo it. To really lock a file, use the permission settings from Exercise 1.
+It should say that changing only the README cannot do this, then stop. Then run `git status --short`. If any file changed, undo it with `git restore FILE_NAME`.
 
 <details markdown="1">
 <summary>Track C: how does this look in code?</summary>

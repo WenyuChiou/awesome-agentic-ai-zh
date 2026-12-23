@@ -2,7 +2,7 @@
   <strong>繁體中文</strong> | <a href="./README.zh-Hans.md">简体中文</a> | <a href="./README.en.md">English</a>
 </div>
 
-# 練習 1：同一個 agent、兩個 framework（LangGraph + CrewAI）
+# 練習 1：同一段簡介，用兩個框架各做一次（LangGraph、CrewAI）
 
 對應 [C3 — Workflow Graph 與 Agent 框架](../../../stages/04-agent-frameworks.md) 練習 1。
 > 🎓 先執行兩個離線測試。只改一個地方，再重新執行測試。檔案不需要改名，也不需要整份重寫。想看兩套框架寫的摘要，再啟動本機模型。[教材使用說明](../../../docs/HOW_TO_USE.md)
@@ -24,13 +24,13 @@
 
 分別用 **LangGraph** 和 **CrewAI** 做一次，比較兩種框架如何安排這些步驟。
 
-## 怎麼跑 — 兩條路徑 + 兩個 framework
+## 怎麼跑 — 兩種版本 + 兩個 framework
 
 > ⚠️ **每個練習都要有自己的 Python 3.11 `.venv`。** 不要把五個 `requirements.txt` 混在一起安裝；它們示範不同 framework，套件需求可能互相衝突。
 
 <a id="local-comparison"></a>
 
-### Path A（預設、本機免費）
+### 本機版（預設、免費）
 
 在本題的資料夾先跑兩個離線測試。兩次都看到 `all pass` 再往下做。
 
@@ -52,7 +52,7 @@ ollama pull qwen2.5:3b
 
 預算：模型 API 是 **$0**；電腦記憶體、電力與下載時間仍有成本。
 
-### Path B（Anthropic、比較雲端結果）
+### 雲端版（Anthropic、拿來比較）
 
 ```powershell
 $env:ANTHROPIC_API_KEY="sk-ant-..."
@@ -83,7 +83,7 @@ ollama pull qwen2.5:3b
 
 ```powershell
 .\.venv\Scripts\python.exe test.py # LangGraph 行為
-.\.venv\Scripts\python.exe test_anthropic.py # Anthropic 路徑行為
+.\.venv\Scripts\python.exe test_anthropic.py # 雲端版的行為
 .\.venv\Scripts\python.exe test_crewai.py # CrewAI 行為
 ```
 

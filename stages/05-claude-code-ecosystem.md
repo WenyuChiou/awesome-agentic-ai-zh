@@ -83,6 +83,7 @@
 npx -y @modelcontextprotocol/server-filesystem@2.5.0 --read-only --confine-roots "食譜資料夾的完整路徑"
 ```
 
+- `npx`　裝了 [Node.js](https://nodejs.org/) 才有，要 24 以上。用 `node --version` 看版本。
 - `--read-only`　只開放讀取，沒有寫入和刪除的工具。
 - `--confine-roots`　只能待在後面寫的那個資料夾。
 - `@2.5.0`　固定版本，不會哪天自己換成新版。
@@ -193,7 +194,7 @@ tomato-egg.txt。
 
 **你沒說要跑測試，它有沒有自己跑？** 有的話，B3 的規則還在幫你。
 
-**⑥ 試試它碰不碰得到日記。** 把路徑換成 `diary.txt` 的完整路徑。
+**⑥ 試試它碰不碰得到日記。** 把路徑換成 `diary.txt` 的完整路徑。把檔案拖進終端機，路徑就會出現。
 
 ```text
 只用 recipes 這個連接，
@@ -537,6 +538,8 @@ No edits or commands.
 ```
 
 Claude Code 透過 `Agent` 工具把工作交給 Subagent。它有自己的對話內容和權限設定，所以要一次交代清楚任務和必要的背景。做完後，它會把摘要傳回主對話。簡單的問題、需要反覆討論的事，或必須參考大段對話的工作，留在主對話處理比較方便。
+
+**試完把 `docs-finder.md` 刪掉。** 不然之後的檢查會多出一個沒存檔的檔案。
 
 </details>
 

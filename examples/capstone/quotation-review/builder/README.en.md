@@ -89,7 +89,7 @@ From E10 alone, extract units per box, box price and whether delivery is guarant
 The code requests JSON from a fixed E10 excerpt and displays a suggestion separately from scoring and workbook edits.
 
 <details markdown="1">
-<summary>Path A | Local Ollama (default)</summary>
+<summary>Local version | Ollama (default)</summary>
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -113,7 +113,7 @@ Start Ollama first. Model API fees are $0 per run and for the full offline or lo
 </details>
 
 <details markdown="1">
-<summary>Path B | Optional Anthropic cloud comparison</summary>
+<summary>Cloud version | Optional Anthropic comparison</summary>
 
 Install `requirements.txt` and set the `ANTHROPIC_API_KEY` environment variable. Run `python starter_anthropic.py` only if you agree to send this fictional excerpt to the cloud. Each run makes one `claude-haiku-5-5` request with a 512-token output limit and no automatic retries. The full comparison uses one cloud call, billed for actual input and output at your account rates. Extra runs cost extra.
 

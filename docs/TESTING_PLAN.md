@@ -7,8 +7,8 @@
 
 ## Current automated inventory
 
-On 2026-12-22, the repository contained 87 tracked `scripts/test_*.py` modules and
-`python -m pytest scripts --collect-only -q` collected 2,500 tests. This is a dated
+On 2026-12-23, the repository contained 88 `scripts/test_*.py` modules and
+`python -m pytest scripts --collect-only -q` collected 2,595 tests. This is a dated
 inventory, not a permanent badge. The required PR gate and a fresh collection run are
 the source of truth after any later change; historical exercise counts below must not
 be quoted as the current whole-repository total.
@@ -124,12 +124,20 @@ image, verify crop bounds and shared motion windows, keep every crop clear of th
 and keep the end of the loop still. Browser checks inspect crop edges and text clearance, compare
 resting frames, and confirm reduced motion disables both the icon motion and its backing.
 
-`scripts/test_main_readme_content.py` protects the README's progressive reading path. It requires
-the main route, role choices, important terms, required reading, and ten rated learning resources to
-stay visible. The resource table must keep three real
+`scripts/test_main_readme_content.py` protects the README's progressive reading path. What an AI
+Agent is, the three-way choice, the study time, and every title with its one-line summary stay
+visible. Chapter tables, role choices, and the ten rated resources open from the row under their
+title. The resource table must keep three real
 row groups (`3／3／4`), and the three locales must keep the same links, order, ratings, and meaning.
-The size limit prevents the entrance from slowly becoming crowded again. These checks protect the
-shape; final human review still confirms that simple wording has not removed an important idea.
+One size limit covers the whole file. A stricter one covers what readers see before opening anything,
+so the entrance cannot slowly become crowded again. Every track and stop uses the picture it has on
+the roadmap. These checks protect the shape; final human review still confirms that simple wording
+has not removed an important idea.
+
+Long pages on the site show one line per section. `scripts/test_rendered_site.py` checks what
+`fold_sections` opens, leaves closed, and leaves alone. `scripts/test_sections_dom.py` runs the
+shipped script in Chrome: a link opens the right section, the button opens and closes all of them,
+and a page a reader comes back to keeps the sections they opened.
 
 ## Historical T3+ baseline (on `main`)
 

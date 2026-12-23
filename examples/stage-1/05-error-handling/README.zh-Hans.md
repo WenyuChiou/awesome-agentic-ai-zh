@@ -18,9 +18,9 @@
 
 **什么时候值得重试？** 暂时超出速率限制或网络中断，可以等一下再试。密钥错误或内容太长，就要先修正请求。
 
-## 怎么跑 — 两条路径
+## 怎么跑 — 两种版本
 
-### Path A（默认，本地免费）
+### 本地版（默认，免费）
 
 先打开 Ollama。需要手动启动时，**另开一个终端**运行 `ollama serve`，让那个窗口保持打开，再回到原来的窗口。
 
@@ -30,11 +30,11 @@ ollama pull gemma4:e4b
 python starter.py
 ```
 
-**单次与整章预算**　每次和整章都是 $0。这条路可以看到连不上 Ollama 和内容太长时的反应。
+**单次与整章预算**　每次和整章都是 $0。本地版可以看到连不上 Ollama 和内容太长时的反应。
 
 用 `uv` 装 Python 的话，跳过 `pip` 那行，最后一行换成 `uv run --python 3.12 --with-requirements requirements.txt python starter.py`。
 
-### Path B（Anthropic，看云端真的出错时的样子）
+### 云端版（Anthropic，看真的出错时的样子）
 
 ```bash
 pip install -r requirements.txt
@@ -46,7 +46,7 @@ python starter_anthropic.py
 
 **单次与整章预算**　只有情境 2 会产生回答，用 `claude-haiku-4-5` 每次不到 $0.0005。先跑 1–2 次就好，整章不到 $0.001。
 
-Path A 会看到类似这样的结果：
+本地版会打印类似这样的结果：
 
 ```
 [情境 1] 故意连到一个没人回应的端口
@@ -65,8 +65,8 @@ Path A 会看到类似这样的结果：
 ## 不花钱测试（不用真的断网）
 
 ```bash
-python test.py            # 测本地版（Path A）
-python test_anthropic.py  # 测云端版（Path B）
+python test.py            # 测本地版
+python test_anthropic.py  # 测云端版
 ```
 
 6 个 test 都用 `unittest.mock` 做出假错误，等待时间也是假的，马上就跑完。中间的 `⚠ attempt … fail` 就是这些假错误，不用处理。

@@ -2,7 +2,7 @@
   <a href="./README.md">繁體中文</a> | <a href="./README.zh-Hans.md">简体中文</a> | <strong>English</strong>
 </div>
 
-# Exercise 4: Cross-Provider Comparison (Claude / GPT / Gemini)
+# Exercise 4: Ask different models the same question (Claude / GPT / Gemini)
 
 Corresponds to [Stage 1 — Language Models](../../../stages/01-llm-basics.en.md) Exercise 4.
 > 🎓 **How to use this**: First run the provided `starter.py` (`python starter.py`), then change exactly one small thing and run the existing test again: `python test.py`. If the test fails, undo or fix that one change and try again. You do not need to rename the file or rewrite the whole solution. See [`docs/HOW_TO_USE.en.md`](../../../docs/HOW_TO_USE.en.md) for the full method.
@@ -21,7 +21,7 @@ Compare token usage, cost and how long you waited for each response (latency). Y
 
 **Budget** Local runs cost $0, each time and for the whole chapter. In the cloud, start with one short question per provider and pay for what you use. Check the official pricing pages first and set a limit you’re comfortable with.
 
-The steps below use cloud models (Path B). If you don’t have a cloud key, start with [Path A](#path-a) further down, which uses Ollama on your computer.
+The steps below use cloud models. If you don’t have a cloud key, start with the [local version](#path-a) further down, which uses Ollama on your computer.
 
 ```bash
 pip install -r requirements.txt
@@ -100,7 +100,7 @@ client = OpenAI(
 
 <a id="path-a"></a>
 
-## 🦙 Path A — add a local Ollama as a fourth point of comparison
+## 🦙 Local version: add Ollama as a fourth point of comparison
 
 Open Ollama, then run `ollama pull gemma4:e4b` to download the model.
 
@@ -143,4 +143,4 @@ Local runs have no API bill, but they take storage, electricity and time. To fin
 
 - **Compare costs**: use `PRICING` from [the Stage 1 pricing exercise](../../../stages/01-llm-basics.en.md) and print one more column in dollars.
 - **Run it a few times**: add a loop inside `compare()`, ask the same question five times and see how much the waiting time changes.
-- **Ask another model to score**: let a fourth model grade each answer. [C4 Core Exercise 1](../../stage-7/02-eval/README.en.md) shows how.
+- **Ask another model to score**: let a fourth model grade each answer. [C4 core exercise 1](../../stage-7/02-eval/README.en.md) shows how.

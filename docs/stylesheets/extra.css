@@ -113,7 +113,7 @@ body[data-md-color-scheme][data-md-color-primary] {
   }
 }
 /* Full-width tables and figures stay wide. Only running text is measured. */
-.md-typeset.md-content__inner > :is(p:not([align], :has(> img:not(.course-symbol))), ul, ol, blockquote) {
+:is(.md-typeset.md-content__inner, .md-typeset .aaz-fold__body) > :is(p:not([align], :has(> img:not(.course-symbol))), ul, ol, blockquote) {
   max-inline-size: 44em;
 }
 
@@ -130,12 +130,21 @@ body[data-md-color-scheme][data-md-color-primary] {
 }
 .md-content__inner :is(h1, h2, h3, h4) a { word-break: inherit; }
 .md-content__inner summary { overflow-wrap: anywhere; word-break: keep-all; }
+/* A name such as Claude Code stays on one line in a heading. */
+.md-typeset .aaz-name { white-space: nowrap; }
+@media (max-width: 340px) {
+  /* The smallest screens hold about eight characters. Break a title evenly there,
+     rather than leave one character, or half an English word, on the last line. */
+  .md-content__inner :is(h1, h2, h3, h4, summary) { overflow-wrap: break-word; word-break: normal; }
+  .md-typeset .aaz-name { white-space: normal; }
+}
 
 /* The picture sits beside the title, so a second line starts under the first word. */
-.md-content__inner :is(h2, h3):has(> :is(.aaz-section-glyph, img.course-symbol):first-child) {
+.md-content__inner :is(h2, h3):has(> :is(.aaz-section-glyph, .aaz-section-mark, img.course-symbol):first-child) {
   padding-inline-start: 1.65em;
   position: relative;
 }
+.md-content__inner :is(h2, h3) > .aaz-section-mark:first-child { inset-inline-start: 0; position: absolute; }
 .md-content__inner :is(h2, h3) > :is(.aaz-section-glyph, img.course-symbol):first-child {
   inset-block-start: .06em;
   inset-inline-start: 0;
@@ -149,6 +158,10 @@ body[data-md-color-scheme][data-md-color-primary] {
   line-height: 1.3;
   margin-block-end: 1.1rem;
 }
+/* The project page opens with the animated map, so its title needs air above and the centering below.
+   Its ¶ link would only repeat the page address, and it pushes a 375 px screen sideways. */
+.md-typeset .aaz-banner + h1 { margin-block-start: 1.6rem; text-align: center; }
+.md-typeset .aaz-banner + h1 > .headerlink { display: none; }
 .md-content__inner h2 {
   font-size: clamp(1.1rem, 1rem + .5vw, 1.3rem);
   font-weight: 700;
@@ -286,7 +299,7 @@ body :is(.md-header, .md-tabs) {
   padding-inline-start: .3rem;
 }
 /* A subsection keeps its parent heading in view of the reader. */
-.md-sidebar--secondary .md-nav__item:has(> .md-nav .md-nav__link--active) > .md-nav__link {
+.md-sidebar--secondary .md-nav__item:has(> .md-nav .md-nav__link--active:not([data-closed])) > .md-nav__link {
   color: var(--aaz-ink);
   font-weight: 600;
 }
@@ -294,6 +307,19 @@ body :is(.md-header, .md-tabs) {
   border-inline-start-color: var(--aaz-nav-accent);
   color: var(--aaz-link);
   font-weight: 650;
+}
+/* Never point at a title that sits inside a closed section. */
+.md-sidebar--secondary .md-nav__item .md-nav__link--active[data-closed] {
+  border-inline-start-color: transparent;
+  color: var(--aaz-muted);
+  font-weight: inherit;
+}
+/* Phones and tablets show the same list inside the menu. */
+.md-sidebar--primary .md-nav--primary .md-nav--secondary .md-nav__link--active[data-closed] {
+  background: none;
+  border-inline-start-color: transparent;
+  color: inherit;
+  font-weight: inherit;
 }
 
 /* The previous and next lesson read as two places to continue. */
@@ -380,14 +406,6 @@ body :is(.md-header, .md-tabs) {
   vertical-align: -.26em;
 }
 
-.md-typeset summary:has(> .aaz-section-glyph, > .course-symbol) {
-  padding-inline-start: .65rem;
-}
-
-.md-typeset summary:has(> .aaz-section-glyph, > .course-symbol)::before {
-  display: none;
-}
-
 /* The drawings have dark outlines. A scrap of light paper keeps them legible. */
 @media screen {
   [data-md-color-scheme="slate"] .md-typeset :is(.aaz-glyph, img.course-symbol) {
@@ -462,7 +480,7 @@ body :is(.md-header, .md-tabs) {
   white-space: nowrap;
 }
 
-/* Unaltered assets from antigravity.google/press and openai.com/brand/. */
+/* Marks from antigravity.google/press and openai.com/brand/. The OpenAI file has a smaller empty margin. */
 .md-typeset ul.aaz-brand-links[role="list"] {
   display: grid;
   gap: .45rem;
@@ -531,7 +549,6 @@ body :is(.md-header, .md-tabs) {
 
 /* The cover reads in one line: what this is, which route, the map, then the terms. */
 .md-typeset .aaz-start {
-  border-block-end: 1px solid var(--aaz-line);
   padding-block: clamp(.7rem, 2.6vw, 2rem) clamp(.8rem, 2vw, 1.2rem);
 }
 
@@ -935,6 +952,7 @@ body :is(.md-header, .md-tabs) {
 
 .md-typeset .aaz-intro .aaz-start-actions > p:nth-child(2) {
   color: var(--aaz-muted);
+  display: block;
   font-size: .8rem;
   line-height: 1.65;
   margin-block-start: .6rem;
@@ -1045,6 +1063,16 @@ body :is(.md-header, .md-tabs) {
 }
 
 .md-typeset .aaz-landing .aaz-catalog { gap: .6rem; }
+
+/* Every chapter card starts with the icon its stop has on the roadmap. */
+.md-typeset .aaz-catalog .aaz-route-link { grid-template-columns: auto minmax(0, 1fr) auto; }
+.md-typeset .aaz-catalog .aaz-glyph {
+  --aaz-glyph-size: clamp(1.8rem, 5vw, 2.2rem);
+  align-self: center;
+  grid-area: 1 / 1 / 4 / 2;
+}
+.aaz-catalog :is(.aaz-route-label, .aaz-route-title, .aaz-route-result) { grid-column: 2; }
+.aaz-catalog .aaz-route-arrow { grid-area: 1 / 3 / 4 / 4; }
 
 .md-typeset .aaz-role-links ul {
   display: grid;
@@ -1291,8 +1319,10 @@ body :is(.md-header, .md-tabs) {
   line-height: 1.5;
   min-height: 44px;
   padding-block: .55rem;
+  padding-inline-start: .65rem;
 }
-.md-typeset details > summary::before,
+/* The arrow already says that a row opens. The theme's pencil would say "note". */
+.md-typeset details > summary::before { display: none; }
 .md-typeset details > summary::after {
   background-color: var(--aaz-link);
   inset-block-start: calc(50% - .5rem);
@@ -1306,6 +1336,101 @@ body :is(.md-header, .md-tabs) {
 .md-typeset details > summary:focus-visible {
   outline: 2px solid var(--aaz-link);
   outline-offset: 2px;
+}
+
+/* ---- Sections that open on demand: a page starts as a short list of titles ---- */
+.md-typeset details.aaz-fold {
+  background: none;
+  border: 0;
+  border-block-start: 1px solid var(--aaz-line);
+  border-radius: 0;
+  font-size: inherit;
+  margin: 0;
+  overflow: visible;
+  padding: 0;
+}
+.md-typeset details.aaz-fold--2:last-of-type { border-block-end: 1px solid var(--aaz-line); }
+.md-typeset details.aaz-fold > summary {
+  background: none;
+  border-radius: .4rem;
+  display: block;
+  margin: 0;
+  min-block-size: 0;
+  padding: .85rem 2.4rem .85rem 0;
+  position: relative;
+}
+.md-typeset details.aaz-fold > summary::after {
+  inset-block-start: calc(50% - .5rem);
+  inset-inline-end: .5rem;
+}
+.md-typeset details.aaz-fold > summary > :is(h2, h3) {
+  border: 0;
+  display: block;
+  margin: 0;
+  padding-block: 0;
+}
+.md-typeset .aaz-fold__hint {
+  color: var(--aaz-muted);
+  display: block;
+  font-size: .8rem;
+  font-weight: 400;
+  margin-block-start: .3rem;
+  /* Lines up with the title, which starts after its picture. */
+  padding-inline-start: calc(1.65 * clamp(1.1rem, 1rem + .5vw, 1.3rem));
+}
+.md-typeset summary:not(:has(.aaz-section-glyph, .aaz-section-mark, .course-symbol)) > .aaz-fold__hint { padding-inline-start: 0; }
+/* In a list with pictures, a title without one still starts in line with the others. */
+.md-typeset .aaz-fold--2:has(> summary :is(.aaz-section-glyph, .aaz-section-mark, .course-symbol))
+  ~ .aaz-fold--2 > summary:not(:has(.aaz-section-glyph, .aaz-section-mark, .course-symbol)) {
+  > h2 { padding-inline-start: 1.65em; }
+  > .aaz-fold__hint { padding-inline-start: calc(1.65 * clamp(1.1rem, 1rem + .5vw, 1.3rem)); }
+}
+/* A closed section names its first exercises, one on each line. A long name may use a second line on a phone. */
+.md-typeset .aaz-fold__hint--steps > span { -webkit-box-orient: vertical; display: -webkit-box; -webkit-line-clamp: 2; overflow: hidden; }
+.md-typeset .aaz-fold__hint--steps > span + span { margin-block-start: .15rem; }
+.md-typeset details.aaz-fold[open] > summary > .aaz-fold__hint--steps { display: none; }
+.md-typeset details.aaz-fold[open] > summary { background: none; margin: 0; }
+/* A link opens the section first, so the title has to clear the top bar on its own. */
+.md-typeset .aaz-fold [id] { scroll-margin-block-start: 3.6rem; }
+.md-typeset details.aaz-fold > summary:hover { background: var(--aaz-nav-active); }
+.md-typeset .aaz-fold__body { padding-block: .1rem 1.6rem; }
+.md-typeset .aaz-fold__body > :first-child { margin-block-start: 0; }
+.md-typeset .aaz-fold__body > :last-child { margin-block-end: 0; }
+/* The exercises inside a section sit on their own cards. */
+.md-typeset details.aaz-fold--3 {
+  background: var(--aaz-card);
+  border: 1px solid var(--aaz-line);
+  border-radius: .5rem;
+  margin-block: .6rem;
+}
+.md-typeset details.aaz-fold--3 > summary { padding: .7rem 2.4rem .7rem .8rem; }
+.md-typeset details.aaz-fold--3 > .aaz-fold__body { padding: .1rem .8rem 1rem; }
+/* Narrow phones, 360 px included, need the card's side padding for tables with long model names. */
+@media (max-width: 374px) {
+  .md-typeset details.aaz-fold--3 > .aaz-fold__body { padding-inline: .35rem; }
+}
+.md-typeset .aaz-fold-tools.aaz-fold-tools {
+  display: flex;
+  justify-content: flex-end;
+  margin-block: 1.2rem .5rem;
+  max-inline-size: none;
+}
+.md-typeset .aaz-fold-tools > button {
+  border: 1px solid var(--aaz-line);
+  border-radius: 2rem;
+  color: var(--aaz-link);
+  cursor: pointer;
+  font-size: .7rem;
+  font-weight: 650;
+  min-block-size: 40px;
+  padding: .3rem .9rem;
+}
+.md-typeset .aaz-fold-tools > button:hover { background: var(--aaz-nav-active); }
+/* Paper cannot be opened, so a printout has every section. */
+@media print {
+  .md-typeset :is(.aaz-fold-tools.aaz-fold-tools, .aaz-fold__hint--steps) { display: none; }
+  .md-typeset details.aaz-fold::details-content { block-size: auto; content-visibility: visible; }
+  .md-typeset details.aaz-fold > summary::after { display: none; }
 }
 
 /* A checklist reads as rows. Only a box the learner marked is filled in. */
@@ -1471,8 +1596,26 @@ body :is(.md-header, .md-tabs) {
 .md-typeset .aaz-code-word { white-space: nowrap; }
 .md-typeset :is(.aaz-date, .aaz-whole) { white-space: nowrap; }
 @media (max-width: 700px) {
-  /* Two narrow columns side by side need every break they can get. */
-  .md-typeset :is(table[data-reading-table="2"], table[data-model-family]) .aaz-code-word { white-space: normal; }
+  /* The model tables put long IDs in narrow columns, so they need every break they can get. */
+  .md-typeset table[data-model-family] .aaz-code-word { white-space: normal; }
+}
+@media (max-width: 340px) {
+  /* On the smallest screens a word breaks only when it is wider than its cell. */
+  .md-typeset table[data-reading-table="2"] .aaz-code-word { display: inline-block; max-width: 100%; white-space: normal; }
+  .md-typeset table[data-model-family] .aaz-date { white-space: normal; }
+}
+/* The line under a title breaks between words: 用 Coding / agent 開發, not 開 / 發. */
+.md-typeset.md-content__inner h1 ~ blockquote:first-of-type :is(strong, a) { word-break: keep-all; }
+/* A long menu entry breaks after its dash or comma, never inside a word such as 規則. */
+.md-nav--primary .md-nav__link .md-ellipsis { overflow-wrap: anywhere; word-break: keep-all; }
+@media screen and (max-width: 76.2344em) {
+  /* In the phone menu, a long section name uses a second line instead of ending in "…". */
+  .md-nav--primary .md-nav__title[for^="__nav_"] {
+    display: grid;
+    align-content: center;
+    line-height: 1.35;
+    white-space: normal;
+  }
 }
 
 .md-typeset .aaz-banner__route-hint {
@@ -1580,10 +1723,6 @@ body :is(.md-header, .md-tabs) {
   padding: .45rem 2rem .45rem .65rem;
 }
 
-.md-typeset details.model-family > summary::before {
-  display: none;
-}
-
 .md-typeset details.model-family > summary::after {
   inset-block-start: calc(50% - .5rem);
 }
@@ -1610,6 +1749,11 @@ body :is(.md-header, .md-tabs) {
 }
 .md-typeset details.model-family table[data-model-family] thead th:first-child {
   width: 25%;
+}
+@media (min-width: 375px) and (max-width: 700px) {
+  /* Wide enough for 目前推薦型號 on one line. Narrower phones and English pages
+     keep 25%, or the content column gets too narrow for a whole English word. */
+  :lang(zh) .md-typeset details.model-family table[data-model-family] thead th:first-child { width: 7.6em; }
 }
 .md-typeset details.model-family table[data-model-family] th {
   min-width: 4rem;
@@ -1786,7 +1930,9 @@ body :is(.md-header, .md-tabs) {
     /* Number columns carry an inline right alignment meant for the wide table. */
     text-align: start !important;
   }
-  .md-typeset table[data-reading-table]:not([data-reading-table="2"]) tbody :first-child:is(th, td) {
+  /* The name is the second cell on a row that opens with its category. */
+  .md-typeset table[data-reading-table]:not([data-reading-table="2"]) tbody :first-child:is(th, td),
+  .md-typeset table[data-reading-table]:not([data-reading-table="2"]) tbody tr > [rowspan] + td {
     font-weight: 700;
   }
   .md-typeset table[data-reading-table]:not([data-reading-table="2"]) [data-reading-label] {

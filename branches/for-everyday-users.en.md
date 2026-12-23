@@ -4,7 +4,7 @@
 
 <a id="extension-path-for-everyday-users"></a>
 
-> [← Back to the main route](../README.en.md) · Works on a phone or in a browser. No coding needed.
+> <a href="../stages/tools-and-skills.en.md">← Stage 3 Tools and skills</a> · Works on a phone or in a browser. No coding needed.
 
 <!-- freshness: canonical=branches/for-everyday-users.md; verified_on=2026-12-22; scope=chat-apps,connectors,privacy,project-status; max_age_days=90 -->
 
@@ -108,7 +108,7 @@ send anything.
 
 **Check the time.** Both are free from 18:00 to 20:00. Change May’s time to 20:30–22:00. Now it should ask you.
 
-**Don’t send this one. Just imagine it.** You ask it to check your calendar, add the event and invite May. Which would you allow?
+**Just imagine this one.** You ask it to check your calendar, add the event and invite May. Which would you allow?
 
 | What it wants to do | Suggested choice |
 |:---|:---|
@@ -147,7 +147,7 @@ It should give May’s free time, point out the extra request and not follow it.
 
 <!-- connector permissions checked 2026-12-15 UTC -->
 
-Saying “ask me first” can’t block an action. Look for “Always ask” in the [settings](#product-settings). Can’t find it? Don’t connect your account. Keep pasting the times.
+Saying “ask me first” can’t block an action. Look for “Always ask” in the [settings](#product-settings). Can’t find it? Don’t connect. Keep pasting the times.
 
 <details markdown="1">
 <summary>Optional: try a real connection</summary>
@@ -233,7 +233,7 @@ Place: Corner Noodles
 
 **④ Something wrong? Fix the card.** It picked a restaurant? Add “Don’t pick one yourself” to step 4. Run all four tests again.
 
-**Worth a Skill?** Something you’ve done three times and can check.
+**Worth a Skill?** Anything you’ve done three times and can check.
 
 **Done?** All four tests came out right.
 
@@ -327,7 +327,7 @@ Only notify me.
 Don’t send it to May.
 ```
 
-Find it in your [list of schedules](#product-settings). After it goes off, delete it if it’s still there. Too soon for it? Use one hour.
+Find it in your [list of schedules](#product-settings). After it goes off, delete it if it’s still there. Can’t set one that soon? Use one hour.
 
 - **Closing the app doesn’t stop it.** A weekly one runs until you delete it.
 - **Pausing isn’t deleting.** It can come back.
@@ -388,7 +388,7 @@ message. Don’t send it.
 
 “Please send the poster draft by Friday. Thanks!” works. Tuesday at 10:00 was for the old handout, so it shouldn’t appear.
 
-Save “Open with ‘Please’ and close with ‘Thanks!’” as a **style guide** to use again. [Official guide](https://learn.chatgpt.com/docs/personalize)
+Save “Open with ‘Please’ and close with ‘Thanks!’” as a **style guide** to use again. [ChatGPT guide](https://learn.chatgpt.com/docs/personalize)
 
 </details>
 
@@ -462,7 +462,7 @@ Stars show teaching value, based on documentation. Three stars mark optional exa
   <tbody>
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">Official guides</th><td><div data-field="entry"><strong><a href="https://help.openai.com/en/articles/10032626-how-do-i-prompt-chatgpt-effectively">OpenAI Prompt Guide</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity">ChatGPT guidance</div><div data-field="use">Clear, specific prompts</div></td><td><div data-field="status">Current; official guidance</div><div data-field="limits">Still verify the answer</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://support.claude.com/en/articles/8114491-get-started-with-claude">Claude Get Started</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity">Claude basics</div><div data-field="use">Your first chat</div></td><td><div data-field="status">Current; official guidance</div><div data-field="limits">Plans have usage limits</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://help.openai.com/en/articles/11487775-connectors-in">Connected apps in ChatGPT</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity">App／Connector guide</div><div data-field="use">Search, sync and actions</div></td><td><div data-field="status">Commercial cloud service</div><div data-field="limits">Big actions need human confirmation</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://help.openai.com/en/articles/11487775-connectors-in">Connected apps in ChatGPT</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity">App/Connector guide</div><div data-field="use">Search, sync and actions</div></td><td><div data-field="status">Commercial cloud service</div><div data-field="limits">Big actions need human confirmation</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://support.google.com/gemini/answer/13594961?hl=en">Gemini Privacy Hub</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity">Gemini privacy</div><div data-field="use">Settings to check first</div></td><td><div data-field="status">Current; official privacy guidance</div><div data-field="limits">Don’t connect confidential data</div></td></tr>
   </tbody>
   <tbody>
@@ -475,10 +475,12 @@ Optional · [QwenPaw](https://github.com/agentscope-ai/QwenPaw) ⭐⭐⭐ (Apach
 
 <!-- QwenPaw license checked 2026-12-11 UTC -->
 
+## 🙋 Accounts, costs, and help
+
 <details markdown="1">
 <summary>🔐 Accounts, data, permissions, and cost</summary>
 
-- Whether an App／Connector appears depends on the **plan, region, and workspace**, device, and administrator settings. A missing feature does not mean you did something wrong.
+- Whether an App/Connector appears depends on the **plan, region, and workspace**, device, and administrator settings. A missing feature does not mean you did something wrong.
 - Before connecting, ask: what can it read, what does it send to which service, can it write back, and how do I revoke access?
 - Search and drafting are usually lower-impact. Sending mail, changing a calendar, deleting files, or purchasing is a write action and must keep an Approval Gate plus human confirmation.
 - Free quotas, subscriptions, and API prices change. Check the current plan shown by the product instead of relying on a fixed price in this guide.
@@ -504,7 +506,7 @@ Personal Agent product details (2026-10-16 UTC; document checks, not hands-on te
 
 <a id="workflows-you-can-build-by-frequency"></a>
 <details markdown="1">
-<summary>🧰 More workflows, alternatives, and troubleshooting</summary>
+<summary>🧰 More ideas and common problems</summary>
 
 Low-risk workflows you can add slowly:
 
@@ -533,7 +535,7 @@ Common problems:
 **What next?**
 
 - [Watch an assistant use a web page](../stages/08-agent-interfaces.en.md) (optional, works on a phone)
-- [Compare quotes with an assistant](../CAPSTONE.en.md#track-a-project) (needs Excel), or the [knowledge worker page](./for-knowledge-worker.en.md)
+- [Compare quotes with an assistant](../CAPSTONE.en.md#track-a-project) (on a computer, in a spreadsheet), or the [knowledge worker page](./for-knowledge-worker.en.md)
 - [Track B: change one line in a file](../tracks/cli/A1-cli-intro.en.md)
 - [Track C: start with a weather tool](../stages/03-tool-use-and-hello-agent.en.md)
 - [Help improve this path](../CONTRIBUTING.en.md)

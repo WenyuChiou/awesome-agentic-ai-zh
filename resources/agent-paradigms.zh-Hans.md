@@ -8,7 +8,7 @@
 
 在自己的电脑上打开助手，文件内容一定留在电脑里吗？先看助手能读什么，再看它把问题发到哪里。
 
-## 📌 先分清三条轴
+## 🧭 先分清三条轴
 
 <div align="center" markdown="1">
 
@@ -20,7 +20,7 @@
 
 </div>
 
-例如，编程助手从终端换到编辑器，改变的是**操作界面（Surface）**。从云端模型换成本机模型，改变的是**部署方式（Deployment）**。它的**主要用途（Identity）**仍然是帮你写程序。
+例如，程序开发助手从终端换到编辑器，改变的是**操作界面（Surface）**。从云端模型换成本机模型，改变的是**部署方式（Deployment）**。它的**主要用途（Identity）**仍然是帮你写程序。
 
 ## 🎯 你会学会什么
 
@@ -35,7 +35,7 @@
 
 | 核心词 | 白话定义 | 例子 | 它不自动负责什么 |
 |:---|:---|:---|:---|
-| **Coding Agent／Harness（程序代理／执行架构）** | 能在允许范围内读文件、改文件、跑命令，再回来报告 | Claude Code、Codex、OpenCode、Pi、Aider、goose | 不一定包含模型、Router 或 Sandbox |
+| **Coding Agent／Harness（程序开发助手／执行架构）** | 能在允许范围内读文件、改文件、跑命令，再回来报告 | Claude Code、Codex、OpenCode、Pi、Aider、goose | 不一定包含模型、Router 或 Sandbox |
 | **Router（路由器）** | 把模型请求转发给不同 Provider | OpenRouter | 不会自己修改 repo，也不管理文件权限 |
 | **Local Runtime（本地模型引擎）** | 在自己的电脑加载并运行模型 | Ollama、vLLM | 不会自己理解任务或操作工作目录 |
 | **Agent Framework（代理框架）** | 给开发者编写状态、步骤、Handoff 和 Workflow 的工具箱 | LangGraph、CrewAI、Microsoft Agent Framework | 不是安装后就能替你完成工作的成品 Agent |
@@ -99,7 +99,8 @@ Hermes Agent 这类工具可以连接 Messaging Gateway。你仍要处理主机�
 </details>
 
 <a id="subagent--在-agent-runtime-里再-spawn-agent"></a>
-## Subagent：怎么把一部分工作交给别的助手？
+<a id="subagent助手怎么把一部分工作交给另一个助手"></a>
+## 🤝 Subagent：怎么把一部分工作交给别的助手？
 
 **Subagent（子助手）** 是主 Agent 把一小块任务交给另一个隔离工作者。它回答的是“工作怎么分”，不是“产品运行在哪里”。
 

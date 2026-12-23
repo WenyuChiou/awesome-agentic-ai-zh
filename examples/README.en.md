@@ -8,7 +8,7 @@
 
 <!-- freshness: canonical=examples/README.md; verified_on=2026-12-16; scope=example-inventory,local-model-tags,download-sizes,sdk-entry-points; max_age_days=90 -->
 
-Once you’ve read about a concept, try it here. Pick one exercise, open its README and install only what it needs.
+Once you’ve read about a concept, try it here. Pick one exercise, open its README and install only what it needs. Comments and some printed lines in the programs are in Chinese. The English README in each folder explains them.
 
 > **Cloud example compatibility**: Examples keep the Haiku 4.5 compatibility baseline. Check the exercise budget before using the cloud; a model upgrade needs more than a new ID. Offline tests do not validate live model quality.
 
@@ -26,7 +26,7 @@ Passing offline tests does not mean a live model answers well.
 
 </details>
 
-## 📌 First, separate five terms
+## 🧩 First, separate five terms
 
 <div align="center" markdown="1">
 
@@ -34,7 +34,7 @@ Passing offline tests does not mean a live model answers well.
 |:---|:---|:---|
 | **Example** | A box with every piece you need | A folder with instructions, a program and tests |
 | **Starter** | The model already built inside the box | A short program you can run right away, usually `starter.py`. Run it once, then change one thing |
-| **Path** | Two roads to the same destination | Path A uses a model on your computer. Path B uses a cloud model |
+| **Local / cloud version** | Two ways to run the same exercise | The local version uses a model on your computer. The cloud version uses a cloud model |
 | **Mock** | Practicing with a toy phone | A fixed fake answer used to check program logic without a real model |
 | **Live call** | Making the real phone call | A request to a local or cloud model; output, time, and cost can vary |
 
@@ -49,10 +49,11 @@ Passing offline tests does not mean a live model answers well.
 
 ## 📚 Required reading
 
-1. [Setup guide](../resources/setup-guide.en.md): make Python, Git, and your chosen model path work first.
+1. [Setup guide](../resources/setup-guide.en.md): make Python, Git, and the model you chose work first.
 2. [Stage 1: Language Models](../stages/01-llm-basics.en.md): choose a model and understand cost and Context.
 3. [CLI Agents guide](../resources/cli-agents-guide.en.md): separate a Coding Agent, Router, and Local Runtime.
 
+<a id="first-run"></a>
 ## 🛠 First run: start with a test that uses no model API
 
 Open a terminal in the top folder of the project. Start with these three commands to run the example’s `test.py`. If you installed Python with `uv`, [create and activate the virtual environment](../resources/setup-guide.en.md#stage-3) first.
@@ -65,22 +66,22 @@ python test.py
 
 A passing test shows that your code handles these fixed cases. To see how a model answers, try a live call.
 
-**Track A, B or C** tells you what you’re learning. **Path A or B** tells you where the model runs. On Track C you can build a tool using Ollama on your computer (Path A). To compare answers, try a cloud API (Path B).
+Most exercises run in two ways. The **local version** uses Ollama on your computer. The **cloud version** uses a cloud API. Start with the local one, then run the cloud version if you want to compare answers.
 
 <div align="center" markdown="1">
 
 | How to run it | Who produces the answer | First action | Best time to use it |
 |:---|:---|:---|:---|
 | **Offline test (Mock)** | A fixed fake answer | `python test.py` | First; find program errors |
-| **Path A: Ollama** | A model on your computer | Install Ollama and pull the model named by the exercise | Practice real model behavior without a provider model API bill |
-| **Path B: Anthropic** | An Anthropic cloud model | Set `ANTHROPIC_API_KEY` | Compare the same exercise with a cloud model |
+| **Local version: Ollama** | A model on your computer | Install Ollama and pull the model named by the exercise | Practice real model behavior without a provider model API bill |
+| **Cloud version: Anthropic** | An Anthropic cloud model | Set `ANTHROPIC_API_KEY` | Compare the same exercise with a cloud model |
 
 </div>
 
 <details markdown="1">
-<summary>Expand the full Path A/B commands, environment, and cost notes</summary>
+<summary>Expand the full local and cloud commands, environment, and cost notes</summary>
 
-### Path A: Ollama
+### Local version: Ollama
 
 Start Ollama. If you start the server manually, run `ollama serve` in a separate terminal and leave it open. Run these two commands in the terminal you used for the test.
 
@@ -91,7 +92,7 @@ python starter.py
 
 Local execution does not create a provider model API bill, but it still uses storage, memory, electricity, and time. Protect files, logs, and tool permissions.
 
-### Path B: Anthropic API
+### Cloud version: Anthropic API
 
 Check the budget first. Paste your practice key at the PowerShell prompt to keep it out of command history.
 
@@ -133,11 +134,11 @@ Start with the tag in the exercise. The table shows download sizes from Ollama�
 |:---|:---|---:|:---|
 | Stages 1–2 | [`gemma4:e4b`](https://ollama.com/library/gemma4:e4b) | 9.5 GB | Chat and Prompt exercises |
 | C1–C3 | [`qwen2.5:3b`](https://ollama.com/library/qwen2.5:3b) | 1.9 GB | Current default for tool-use examples |
-| C4 | [`qwen3.5:4b`](https://ollama.com/library/qwen3.5:4b) | 4.0 GB | Evaluation, observability, and deployment model path; `06-safe-execution` needs no model |
+| C4 | [`qwen3.5:4b`](https://ollama.com/library/qwen3.5:4b) | 4.0 GB | Evaluation, observability, and deployment; `06-safe-execution` needs no model |
 
 </div>
 
-**C2 starts with embeddings, retrieval and chunking.** Exercise 4 introduces answer generation. Path B in exercise 1 uses the OpenAI embeddings API. Check its key and cost instructions first.
+**C2 starts with embeddings, retrieval and chunking.** Exercise 4 introduces answer generation. The cloud version of exercise 1 uses the OpenAI embeddings API. Check its key and cost instructions first.
 
 Current models, prices, Context, and alternatives are maintained only in [Stage 1](../stages/01-llm-basics.en.md), so two pages do not tell two different stories.
 
@@ -149,10 +150,10 @@ Open that exercise's `README` first. File names change with the lesson, so a fol
 
 | Shape | Actual folder | What you will see |
 |:---|:---|:---|
-| Standard two-path | Most Python exercises | `starter.py`, `starter_anthropic.py`, two offline tests, three locale READMEs, and `requirements.txt` |
+| Local + cloud version | Most Python exercises | `starter.py`, `starter_anthropic.py`, two offline tests, three locale READMEs, and `requirements.txt` |
 | Provider switch | `stage-1/04-cross-provider/` | Each provider uses its own SDK, and one file compares all three, so there is only `starter.py` and `test.py` |
 | Good/bad schema comparison | `stage-3/06-schema-design/` | `starter_bad*` and `starter_good*` instead of the usual starter names |
-| Framework/deployment extra | `stage-4/01-same-agent-two-frameworks/`<br>`stage-4/04-codeact-vs-json-tool/`<br>`stage-7/05-deploy/` | A standard two-path folder plus CrewAI, a Docker smoke test, or a `Dockerfile` |
+| Framework/deployment extra | `stage-4/01-same-agent-two-frameworks/`<br>`stage-4/04-codeact-vs-json-tool/`<br>`stage-7/05-deploy/` | A folder with both versions, plus CrewAI, a Docker smoke test, or a `Dockerfile` |
 | Safe Execution | `stage-7/06-safe-execution/` | Only `starter.py`, `test.py`, and three locale READMEs; fake actions in a local JSON ledger teach approval, checkpoints, resume, and idempotency without calling a model |
 | Skill package | `stage-5/tool-calling-tutor/` | `SKILL.md`, references, translations, and three locale READMEs; it is not a Python starter project |
 
@@ -165,12 +166,12 @@ Design baseline: every Python exercise must check its fixed logic with an offlin
 
 - On Windows, `starter.py` and `test.py` need UTF-8 stdout configuration so cp950 does not fail on Chinese text or emoji.
 - A starter should normally stay under 80 LOC. Route chapter-length depth to official docs or a canonical tutorial.
-- When something fails, record the folder, Python version, full error, command, and Path before opening an issue.
+- When something fails, record the folder, Python version, full error, command, and which version you ran (local or cloud) before opening an issue.
 - Never upload a real API key, `.env`, private data, or model-response logs.
 
 </details>
 
-## 🎯 Curated Projects and learning resources
+## 🎯 Curated projects and learning resources
 
 Stars are this learning map's reading priority. They are not GitHub stars or an overall tool ranking.
 

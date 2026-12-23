@@ -8,7 +8,7 @@
 
 **This walkthrough costs money.** Every example calls the Anthropic API, and there is no local version. Before you start, set a small spending limit on your account, such as `$5`.
 
-**Want to spend nothing?** Do Path A in [C1](../stages/03-tool-use-and-hello-agent.en.md), [C2](../stages/06-memory-rag.en.md), [C3](../stages/04-agent-frameworks.en.md) and [C4](../stages/07-multi-agent-production.en.md). It runs on your own computer with Ollama. You can also read this page without running anything.
+**Want to spend nothing?** Do the local version in [C1](../stages/03-tool-use-and-hello-agent.en.md), [C2](../stages/06-memory-rag.en.md), [C3](../stages/04-agent-frameworks.en.md) and [C4](../stages/07-multi-agent-production.en.md). It runs on your own computer with Ollama. You can also read this page without running anything.
 
 **When should you read this?** After C4, as a review. Track C goes C1 → C2 → C3 → [pages shared by B and C](../stages/harness-and-loop.en.md) → C4. This page goes C1 → C3 → B3 → C2 → C4, because its C2 step uses a file you write in the C3 step.
 
@@ -39,7 +39,7 @@ Next, you’ll help the assistant remember relevant information, check the summa
 | 1 · Stage 1 | First LLM API call | Small |
 | 2 · Stage 2 | Write a professional prompt | Small |
 | 3 · C1 | Tool use: auto-fetch arXiv | Medium |
-| 4 · C3 | Rewrite with a framework + a reflection check | Medium; the framework wraps some details |
+| 4 · C3 | Switch to a framework and add a self-check (Reflection) | Medium; the framework wraps some details |
 | 5 · B3 | Package as a Claude Code Skill | One `SKILL.md` file |
 | 6 · C2 | Add RAG and Memory: retrieve old papers, then compare | Medium |
 | 7 · C4 | Add Evals, Observability, human approval/recovery, and Deployment | Larger |
@@ -63,7 +63,9 @@ Next, you’ll help the assistant remember relevant information, check the summa
 
 ---
 
-## Stage 0 — Environment
+<a id="stage-0--environment"></a>
+<a id="-stage-0--environment"></a>
+## 🎒 Stage 0 — Set up your environment
 
 Work **outside** the course folder, for example on your desktop. On macOS/Linux, paste this:
 
@@ -80,7 +82,7 @@ source .venv/bin/activate
 # Install everything once; later steps need nothing more
 python -m pip install anthropic requests \
             langgraph langchain langchain-anthropic langchain-core \
-            chromadb langfuse fastapi uvicorn pydantic
+            chromadb "tokenizers<1" langfuse fastapi uvicorn pydantic
 
 # Claude API key (apply at console.anthropic.com)
 export ANTHROPIC_API_KEY="sk-ant-..."
@@ -97,7 +99,7 @@ Set-Content .gitignore ".env", ".venv/", "__pycache__/"
 
 uv venv --python 3.12 --seed .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install anthropic requests langgraph langchain langchain-anthropic langchain-core chromadb langfuse fastapi uvicorn pydantic
+python -m pip install anthropic requests langgraph langchain langchain-anthropic langchain-core chromadb "tokenizers<1" langfuse fastapi uvicorn pydantic
 
 $env:ANTHROPIC_API_KEY = "sk-ant-..."
 ```
@@ -109,7 +111,7 @@ $env:ANTHROPIC_API_KEY = "sk-ant-..."
 - `anthropic`: calls Claude (Stage 1, Stage 2, C1).
 - `requests`: gets papers from arXiv (C1).
 - `langgraph`, `langchain`, `langchain-anthropic`, `langchain-core`: run the workflow (C3).
-- `chromadb`: stores the papers the assistant has read (C2).
+- `chromadb`: stores the papers the assistant has read (C2). `tokenizers<1` is the version it currently needs.
 - `langfuse`: records which steps the assistant took (C4).
 - `fastapi`, `uvicorn`, `pydantic`: turn the assistant into a service other programs can call (C4).
 
@@ -130,7 +132,9 @@ Then run `git check-ignore .env`. If it prints `.env`, Git will skip the file th
 
 ---
 
-## Stage 1 — First LLM Call
+<a id="stage-1--first-llm-call"></a>
+<a id="-stage-1--first-llm-call"></a>
+## 🧩 Stage 1 — Call a model for the first time
 
 ```python
 # step1_hello_llm.py
@@ -160,7 +164,9 @@ This walkthrough uses `claude-sonnet-5`. To try `claude-sonnet-5-6`, read the [S
 
 ---
 
-## Stage 2 — Professional Prompt
+<a id="stage-2--professional-prompt"></a>
+<a id="-stage-2--professional-prompt"></a>
+## 💬 Stage 2 — Write a professional prompt
 
 ```python
 # step2_paper_summary.py
@@ -207,7 +213,8 @@ if __name__ == "__main__":
 ---
 
 <a id="stage-3--tool-use-auto-fetch-papers"></a>
-## C1 — Tool Use: Auto-Fetch Papers
+<a id="-c1--tool-use-auto-fetch-papers"></a>
+## 🛠 C1 — Tool use: fetch papers automatically
 
 ```python
 # step3_tool_use.py
@@ -306,7 +313,8 @@ if __name__ == "__main__":
 ---
 
 <a id="stage-4--framework--reflection"></a>
-## C3 — Framework + Reflection
+<a id="-c3--framework--reflection"></a>
+## 🧭 C3 — Switch to a framework and add a self-check (Reflection)
 
 > You installed these packages in Stage 0.
 
@@ -437,7 +445,8 @@ This uses LangChain `create_agent` because LangGraph v1 marks `create_react_agen
 ---
 
 <a id="stage-5--claude-code-project-skill"></a>
-## B3 — Claude Code Project Skill
+<a id="-b3--claude-code-project-skill"></a>
+## 📖 B3 — Package it as a Claude Code Skill
 
 > This step is **not** Python — it's repackaging the logic from Stages 1–2, C1 and C3 as a Claude Code **project skill** that Claude loads natively. With a clear `description`, Claude will auto-trigger it when the user mentions a relevant request. New to skills? You can start with [B3](../tracks/cli/A2-cli-workflow.en.md#cli-6) on Track B.
 
@@ -495,7 +504,8 @@ To verify it works: paste `https://arxiv.org/abs/2210.03629` in a Claude Code se
 ---
 
 <a id="stage-6--rag-memory"></a>
-## C2 — RAG Memory
+<a id="-c2--rag-memory"></a>
+## 🧠 C2 — Remember the papers it has read (RAG and memory)
 
 Make the agent **remember papers it has seen**, comparing new ones against the past.
 
@@ -719,7 +729,8 @@ if __name__ == "__main__":
 ---
 
 <a id="stage-7--eval--observability--approvalrecovery--deploy"></a>
-## C4 — Eval → Observability → Approval/Recovery → Deploy
+<a id="-c4--eval--observability--approvalrecovery--deploy"></a>
+## 🚀 C4 — Go live: score → read the record → wait for approval → deploy
 
 First learn five terms that will keep appearing here:
 
@@ -733,7 +744,8 @@ Eval has its own building blocks: a **Case/Task** is one question; many cases fo
 
 Golden Set is a common practical label, not a universal vendor standard, training data, or few-shot examples. Use development/reference cases for iteration; do not peek at holdout during tuning.
 
-### 7.1 Eval (`promptfoo`)
+<a id="71-eval-promptfoo"></a>
+### 7.1 Score it (Eval, with `promptfoo`)
 
 > No global install needed; use the current CLI directly: `npx promptfoo@latest`.
 
@@ -801,7 +813,8 @@ Those two cases are only a smoke test, not proof of release readiness. Start a v
 
 Record **Outcome** and **Trajectory** for every case. Iterate on the 16 development cases; run the 4 holdout cases only for a release candidate. Run multiple trials for stochastic models and record dataset version, split, grader, trial count, and baseline.
 
-### 7.2 Observability (`langfuse`)
+<a id="72-observability-langfuse"></a>
+### 7.2 Read what it did (Observability, with `langfuse`)
 
 Langfuse Python SDK v5 requires `langchain-core` 1.0 or later. Run `pip show langfuse langchain-core` to check both installed versions.
 
@@ -865,7 +878,8 @@ if __name__ == "__main__":
 
 After running, view the graph, model, tools, latency, and failure point in the Langfuse dashboard; tokens/cost appear only when the provider returns usage and model data. `CallbackHandler` records LangChain/LangGraph inputs and outputs, so this example uses only public arXiv content; before using private documents, redact, sample, or disable content recording according to your data policy.
 
-### 7.3 Approval, Checkpoint, and Resume
+<a id="73-approval-checkpoint-and-resume"></a>
+### 7.3 Wait for approval, then resume
 
 Paper Summary Bot does not need to ask for approval at every step while reading a public paper. Before “publishing, emailing, or writing to a team knowledge base,” it must stop at an approval gate. A minimal state card might be:
 
@@ -892,7 +906,8 @@ If the program stops during publication, how can it tell whether to publish agai
 
 Run the [C4 Safe Execution example](../examples/stage-7/06-safe-execution/README.en.md) directly; it uses no network or model and tests crashes, late rejection, ledger conflicts, and at-most-once execution.
 
-### 7.4 Deploy (Docker + FastAPI)
+<a id="74-deploy-docker--fastapi"></a>
+### 7.4 Deploy with Docker and FastAPI
 
 > You installed the Python packages in Stage 0.
 
@@ -928,6 +943,7 @@ langchain
 langchain-anthropic
 langchain-core
 chromadb
+tokenizers<1
 langfuse
 fastapi
 uvicorn
@@ -1028,7 +1044,7 @@ docker run --read-only --tmpfs /tmp -p 127.0.0.1:8000:8000 \
 ---
 
 <a id="stage-8--choose-the-smallest-interface-and-keep-a-safe-exit"></a>
-## Optional chapter — Choose the Smallest Interface and Keep a Safe Exit
+## 🖱 Optional chapter — Choose the smallest interface and keep a safe exit
 
 Paper Summary Bot only needs to read public arXiv data, so its smallest route is **arXiv API/Web Fetch → generate preview → human approval → API response**. Do not open a wider door merely because Browser Use or Computer Use looks more like an “Agent.”
 
@@ -1076,7 +1092,7 @@ If you want to go deeper, this paper-summary-bot can extend into:
 
 - **Multi-agent paper review**: two agents play supportive vs adversarial reviewer, while a third plays area chair → [researcher path](../branches/for-researcher.en.md)
 - **Conference report generator**: given a conference proceedings URL, produce per-track high-level summaries → [knowledge-worker path](../branches/for-knowledge-worker.en.md)
-- **Topic trend tracker**: scan arXiv weekly, compare new papers with existing Memory, and produce a weekly digest → [everyday-user path](../branches/for-everyday-users.en.md)
+- **Topic trend tracker**: scan arXiv weekly, compare new papers with existing Memory, and produce a weekly digest → [Track A](../branches/for-everyday-users.en.md)
 
 Each maps to a specialized branch.
 

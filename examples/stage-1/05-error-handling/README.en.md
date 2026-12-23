@@ -2,7 +2,7 @@
   <a href="./README.md">繁體中文</a> | <a href="./README.zh-Hans.md">简体中文</a> | <strong>English</strong>
 </div>
 
-# Exercise 5: Handle Errors and Retry
+# Exercise 5: Handle errors and retry
 
 Corresponds to [Stage 1 — Language Models](../../../stages/01-llm-basics.en.md) Exercise 5.
 > 🎓 **How to use this**: First run the provided `starter.py` (`python starter.py`), then change exactly one small thing and run the existing tests again: `python test.py` and `python test_anthropic.py`. If a test fails, undo or fix that one change and try again. You do not need to rename the file or rewrite the whole solution. See [`docs/HOW_TO_USE.en.md`](../../../docs/HOW_TO_USE.en.md) for the full method.
@@ -18,9 +18,9 @@ In the chapters from C1 onward, an assistant may call an API several times. If a
 
 **When should you retry?** Wait before retrying a temporary rate limit or network failure. If the key is wrong or the input is too long, fix the request first.
 
-## How to run — two paths
+## How to run — two versions
 
-### Path A (default, free, local)
+### Local version (default, free)
 
 Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
 
@@ -30,11 +30,11 @@ ollama pull gemma4:e4b
 python starter.py
 ```
 
-**Budget** Local runs cost $0, each time and for the whole chapter. This path shows what happens when Ollama can’t be reached and when the input is too long.
+**Budget** Local runs cost $0, each time and for the whole chapter. This version shows what happens when Ollama can’t be reached and when the input is too long.
 
 If you installed Python with `uv`, skip the `pip` line and use `uv run --python 3.12 --with-requirements requirements.txt python starter.py` as the last line.
 
-### Path B (Anthropic, real cloud errors)
+### Cloud version (Anthropic, real errors)
 
 ```bash
 pip install -r requirements.txt
@@ -46,7 +46,7 @@ In PowerShell, set the key like this instead: `$env:ANTHROPIC_API_KEY = "sk-ant-
 
 **Budget** Only scenario 2 produces an answer, so a run with `claude-haiku-4-5` costs less than $0.0005. One or two runs are enough, which keeps the chapter under $0.001.
 
-Path A prints something like this (translated from Chinese):
+The local version prints something like this (translated from Chinese):
 
 ```
 [Scenario 1] Connect to a port where nothing answers
@@ -65,8 +65,8 @@ Path A prints something like this (translated from Chinese):
 ## Test it for free, without disconnecting
 
 ```bash
-python test.py            # the local version (Path A)
-python test_anthropic.py  # the cloud version (Path B)
+python test.py            # the local version
+python test_anthropic.py  # the cloud version
 ```
 
 All 6 tests use `unittest.mock` to create fake errors and fake waits, so they finish right away. The `⚠ attempt … fail` lines in between are those fake errors. You can ignore them.

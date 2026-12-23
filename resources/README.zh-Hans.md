@@ -73,20 +73,15 @@
 
 - 想先弄懂原理，从 [Stage 0](../stages/00-foundations.zh-Hans.md) 开始。
 - 用现成助手，从 [A1 写一则提醒](../branches/for-everyday-users.zh-Hans.md#reminder-practice) 开始。
+- 请 Coding agent 改文件，到 [B1 改一行，再还原](../tracks/cli/A1-cli-intro.zh-Hans.md)。
 - 想自己做 Agent，到 [C1 接上第一个工具](../stages/03-tool-use-and-hello-agent.zh-Hans.md)。
+- 想读更完整的中文教材，挑 [Hello-Agents](https://github.com/datawhalechina/hello-agents) 的对应章节。它从基本原理讲到实战。
 - <a href="../index.zh-Hans.md#course-map">回到课程地图</a>
 
 ## ✅ 30 秒完成检查
 
 - [ ] 我选好一份教材，知道第一步要试什么。
 - [ ] 我知道怎么检查结果，也找得到下一步。
-
-<details markdown="1">
-<summary>想读更完整的中文教材？</summary>
-
-[Hello-Agents](https://github.com/datawhalechina/hello-agents) 从基本原理讲到实战。想深入某个主题时，可以挑对应的章节读。
-
-</details>
 
 <details markdown="1">
 <summary>给维护者的收录原则</summary>

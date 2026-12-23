@@ -236,16 +236,16 @@ Every stage (except Stage 0) should have:
 
 [1-2 sentence description of the stage's core question]
 
-## 📌 Learning Goals
+## 📌 Learning goals
 - bullet 1
 - bullet 2
 
-## 🧩 Core Terms to Know First
+## 🧩 Core terms to know first
 
 ### **Correct term (add Chinese when useful)**
 Give one plain-language definition. Then give an everyday analogy that does not distort the concept, and say which later exercise will use it.
 
-## 🚪 Entry Conditions (Stage 1+ only)
+## 🚪 Entry requirements (Stage 1+ only)
 <details markdown="1">
 <summary>⏱ Before you start: time, prerequisites, and budget</summary>
 
@@ -256,7 +256,7 @@ You should have:
 
 </details>
 
-## 📚 Required Reading
+## 📚 Required reading
 List the 1–3 sources genuinely needed for the next exercise first. Keep these links visible instead of hiding them only inside a disclosure.
 
 1. [Required link](url) — where the learner will use it
@@ -270,7 +270,7 @@ List the 1–3 sources genuinely needed for the next exercise first. Keep these 
 
 </details>
 
-## 🛠 Hands-on Exercises (do them, not just read)
+## 🛠 Hands-on exercises (do them, not just read)
 
 ### Exercise N: Title
 One sentence describing the observable result. Keep the heading outside details so deep links remain visible.
@@ -282,18 +282,18 @@ Time, cost, code, expected output, and troubleshooting.
 
 </details>
 
-Every runnable folder must provide copy-ready PowerShell commands first, followed by a closed `<details>` block with the macOS/Linux alternative; it must also provide Path A and Path B scripts plus offline mock tests. Bound SDK dependencies to major versions and use a pinned cloud model ID; validate untrusted tool names and arguments before execution. Describe cloud cost as a token formula with a verification date, rather than assuming a fixed amount. Give examples for different frameworks separate Python 3.11 `.venv` environments; do not combine their requirements. Tests must exercise the core behavior—an import-only check does not pass.
+Every runnable folder must provide copy-ready PowerShell commands first, followed by a closed `<details>` block with the macOS/Linux alternative; it must also provide local and cloud scripts plus offline mock tests. Bound SDK dependencies to major versions and use a pinned cloud model ID; validate untrusted tool names and arguments before execution. Describe cloud cost as a token formula with a verification date, rather than assuming a fixed amount. Give examples for different frameworks separate Python 3.11 `.venv` environments; do not combine their requirements. Tests must exercise the core behavior—an import-only check does not pass.
 
 [3-5 hands-on exercise items]
 
-## 🎯 Curated Projects
+## 🎯 Curated projects
 
 ### [Project Name](url) ⭐⭐⭐⭐
 [entry schema per 1]
 
 [N entries]
 
-## ✅ Self-Check Before Stage N+1
+## ✅ Self-check before Stage N+1
 Can you:
 
 - [ ] ...
@@ -302,12 +302,31 @@ Can you:
 If yes → proceed to Stage N+1.
 If no → ...
 
-## 💡 What's Next (optional, mostly used in the last stage)
+## 💡 What's next (optional, mostly used in the last stage)
 ```
 
-Keep the title, outcome, and first action visible. Secondary `<details>` blocks omit `open` by default. Ollama Path A remains the primary path, but do not expand every Path A automatically: use `open` only when it is the reader's single immediate action and its content is short. Keep long code and troubleshooting collapsed by default; Anthropic Path B is also collapsed by default. Do not place a linkable heading inside `<details>`, and do not nest more than three disclosure levels.
+Keep the title, outcome, and first action visible. Secondary `<details>` blocks omit `open` by default. The Ollama local version remains the primary way to run an exercise, but do not expand it automatically every time: use `open` only when it is the reader's single immediate action and its content is short. Keep long code and troubleshooting collapsed by default; the Anthropic cloud version is also collapsed by default. Do not place a linkable heading inside `<details>`, and do not nest more than three disclosure levels.
+
+Always call the two ways to run an exercise the “local version” and the “cloud version”. Don’t call them A and B, or readers mix them up with Track A and Track B. In C2 exercises 2 and 3 the second way also runs locally, so call it the “optional version”. Track A uses ready-made apps, so it needs none of these versions.
 
 When an advanced topic has its own required reading, core terms, exercise, and rated resource table, use a standalone trilingual page. The overview must provide a visible entry point; the standalone page’s header and footer must link back to the same-locale Stage. Keep important terms, required reading, and rated resources visible; collapse only setup, cost, alternatives, and troubleshooting. Make legacy anchors land on a visible gateway with matching meaning.
+
+### Titles first, details on demand
+
+A page that shows everything at once looks hard. Show the titles first, and let readers open what they need.
+
+- **README**: keep the title and one line outside. Put tables and lists in `<details class="readme-fold" markdown="1">`. Never put the title inside `<summary>`, or GitHub’s outline and links can’t find it. The AI Agent explanation, the three-way choice, and the study time stay open.
+- **Lesson pages**: write normal Markdown and add no folding of your own. The site build opens the introduction and the first `##`, then leaves one line for each later title. Sections that start with `🛡` or `⚠` always stay open, and so does a section with only a sentence or two. A page with fewer than three `##` titles, or one that takes a minute or two to read, stays whole.
+- **A title must make sense on its own**: before opening it, readers know what the section covers and whether they need it. If the title has a technical term, follow it with a plain phrase.
+- **Give each exercise a clear name**: under a closed title, the site lists the first three `###` names and drops “Exercise 1:”. Write “How long does it take, and what does it cost?”, not just “Latency”. Put reading that isn’t an exercise in another section, or it lands among those three names.
+- **Use at most eight `###` titles in one section**: with more, the site stops folding the exercises one by one.
+- **Put troubleshooting, costs, and safety notes where readers need them**: next to the step where they get stuck, or under a title of their own if there is a lot. Never after the self-check, because the site folds them away with it.
+- **Start the exercises by saying where to work**: the site folds the entry requirements away, so readers may never open them. Before the first exercise, name the folder and say where to get missing files.
+- **Give neighboring sections different icons**: closed titles form a list, and two identical icons look like one section shown twice. The site turns marks such as `📌` and `🚪` into pictures.
+- **In English titles, capitalize only the first word and proper names**: “Three tools, pick the right one”, not “Three Tools, Pick the Right One”. Page titles and station names are names, so they may keep their capitals.
+- A link, a search result, or the table of contents opens the right section by itself. Printing opens everything.
+
+In this guide, “visible” means that the Markdown doesn’t place it in a `<details>` block that starts closed. On the site, readers reach it by opening the title.
 
 ### Site-wide plain-language rule (ELI5)
 
@@ -378,7 +397,7 @@ Pages containing models, prices, context limits, licenses, or lifecycle states r
 
 State only the checked scope and date; do not repeat generic permanence disclaimers. All three locale markers must be identical; `canonical` always points to the Traditional Chinese source page. If an official source does not publish a field, write “not published by the official source” instead of inferring it from a third-party leaderboard. Third-party benchmarks may only teach readers how to run their own evaluation.
 
-**Stage 0 exception**. Introduce personal agents through a rainy day in Tokyo. A closure prompts a change of plans. Use ticket prices and purchases to distinguish tool capabilities, permissions and approval for a specific purchase. Keep four roles, five core terms, the harness, four goals and four checks. Readers can jump straight to the meal exercise. Keep all three entries, correct lunch and compare spending with the claim. Provide a direct route to Stage 1. The optional GitHub and Python guides keep the collaboration screenshots, coding exercise and 18 rated resources. Curated Projects and Entry Conditions are optional.
+**Stage 0 exception**. Introduce personal agents through a rainy day in Tokyo. A closure prompts a change of plans. Use ticket prices and purchases to distinguish tool capabilities, permissions and approval for a specific purchase. Keep four roles, five core terms, the harness, four goals and four checks. Readers can jump straight to the meal exercise. Keep all three entries, correct lunch and compare spending with the claim. Provide a direct route to Stage 1. The optional GitHub and Python guides keep the collaboration screenshots, coding exercise and 18 rated resources. Curated projects and entry requirements are optional.
 
 ---
 
@@ -391,11 +410,11 @@ State only the checked scope and date; do not repeat generic permanence disclaim
 
 > [← Back to main path README](../README.en.md) · Branching from end of Stage 7
 
-## Use Cases
+## Use cases
 - bullet 1
 - bullet 2
 
-## Curated Projects
+## Curated projects
 
 ### Sub-category 1
 #### [Project](url) ⭐⭐⭐⭐
@@ -404,10 +423,10 @@ State only the checked scope and date; do not repeat generic permanence disclaim
 ### Sub-category 2
 ...
 
-## Required Reading
+## Required reading
 1. ...
 
-## Workflows To Master
+## Workflows to master
 - bullet 1
 - bullet 2
 ```
@@ -417,6 +436,25 @@ Branch entries can be more concise than stage entries (full schema table optiona
 ---
 
 ## 8. Writing style
+
+### Who you are writing for
+- Picture an adult who has never studied programming. Cover one point per paragraph, and speak to one kind of reader
+- Join related sentences with “because”, “so” or “but”. A paragraph made only of short sentences feels choppy
+- When you ask readers to do something, say why. Use everyday examples and a gentle tone, such as “Start with…” or “You can…”
+
+### The GitHub page and the docs home have different readers
+
+`README*` is the GitHub page. `index*` is the docs home.
+
+| | GitHub page | Docs home |
+|:---|:---|:---|
+| **Who comes** | People who often read code. They want to know what the project has and whether they can use it now | People who came to learn, often on a phone. Many don’t write code |
+| **What they see first** | Badges, one link for the lessons and one for the code, then the three-way choice | One sentence and three buttons. Each button opens a first exercise |
+| **What stays here** | How to contribute, how to cite, the license, sponsorship and star history | The route map, role cards and chapter cards that readers can click |
+
+- Keep the tracks, stop names, study time, first exercises and AI Agent explanation the same on both. Rewrite the other sentences for each reader.
+- Syntax that only the docs site understands belongs in `index*`, not in lesson pages. People read lessons on GitHub too.
+- After a layout change, look at the page on GitHub and on the docs site.
 
 ### Sentence length
 - **Single sentence ≤ 25-30 words** for English
@@ -446,7 +484,7 @@ A role page that has completed its retrospective and is enrolled in `scripts/rea
 
 The first task must be small, testable, and reversible. When it changes files, state the read-only plan, human approval, diff, test, rollback, and the boundary that the agent must not push, merge, or deploy alone. Keep required reading, curated projects, the complete rated learning-resource table, and safety warnings visible. Put alternatives, cost, advanced workflows, and troubleshooting in closed `<details markdown="1">` blocks. A dedicated very large catalog may keep every category and safety boundary visible while revealing hundreds of entries by category on demand. Put each empty legacy anchor beside its semantic replacement heading or summary, and keep a visible link back to the main route.
 
-Separate core identity from surfaces. IDE, CLI, desktop, cloud, CI, and SDK may be multi-valued; they are not mutually exclusive categories. OpenRouter is a Provider／Router, Ollama is a Model／Runtime, and coding agent／harness is a separate identity axis.
+Separate core identity from surfaces. IDE, CLI, desktop, cloud, CI, and SDK may be multi-valued; they are not mutually exclusive categories. OpenRouter is a Provider/Router, Ollama is a Model/Runtime, and coding agent/harness is a separate identity axis.
 
 Role-page resource tables follow the grouped `rowspan` rules above. Locales keep the same URL order, status, license, limits, and stable editorial rating (⭐⭐⭐–⭐⭐⭐⭐⭐), without volatile GitHub-star counts. ELI5 wording must preserve equivalent meaning, technical names, and safety boundaries.
 
@@ -460,13 +498,13 @@ The full resource table always uses six separate `<tbody>` groups, with `scope="
 
 `resources/README*` starts with a task. Let readers try a one-line edit in an existing assistant before offering practice with an AI tutor, courses and Python. Link the GitHub primer below the table for readers new to open source. Define Reference, Guide, Cookbook, Catalog and Glossary in plain language with bold labels. Keep guide names, uses, limits and return links visible. Collapse only further reading and maintainer notes. Keep counts out of headings and omit GitHub stars and line counts. Label former product names clearly.
 
-Use five `<tbody>` groups of `4／4／3／4／1` rows. Merge category labels with `scope="rowgroup"` and `rowspan`. Keep the order and meaning consistent and point each link to the matching language.
+Use five `<tbody>` groups of `4/4/3/4/1` rows. Merge category labels with `scope="rowgroup"` and `rowspan`. Keep the order and meaning consistent and point each link to the matching language.
 
 ### Glossary lookup entrance
 
-Keep the quick map, tool-identity table, every term heading, and a one-sentence plain-language definition visible. Do not hide the shortest answer inside `<details>`. Only the complete maintainer classification table and source／verification notes are closed by default. Follow the site-wide rule by bolding a core term at first visible use while preserving its exact technical name.
+Keep the quick map, tool-identity table, every term heading, and a one-sentence plain-language definition visible. Do not hide the shortest answer inside `<details>`. Only the complete maintainer classification table and source/verification notes are closed by default. Follow the site-wide rule by bolding a core term at first visible use while preserving its exact technical name.
 
-The identity table must distinguish Provider API, Router, Model Runtime, Coding Agent／Agent Harness, and Agent Framework. Do not copy volatile model, price, context, or fixed token-conversion snapshots into the glossary; link to a freshness-gated chapter or official documentation instead.
+The identity table must distinguish Provider API, Router, Model Runtime, Coding Agent/Agent Harness, and Agent Framework. Do not copy volatile model, price, context, or fixed token-conversion snapshots into the glossary; link to a freshness-gated chapter or official documentation instead.
 
 ### Internal links
 - Between stages: relative path `[Stage 4](04-agent-frameworks.en.md)`
@@ -486,7 +524,7 @@ The identity table must distinguish Provider API, Router, Model Runtime, Coding 
 
 ---
 
-## Related Internal Design Docs
+## Related internal design docs
 
 This style guide covers "how to write an entry." For **design rationale** — why these 5 branches, why 8 stages — see:
 

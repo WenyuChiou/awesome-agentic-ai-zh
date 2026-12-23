@@ -2,7 +2,7 @@
   <a href="./README.md">繁體中文</a> | <strong>简体中文</strong> | <a href="./README.en.md">English</a>
 </div>
 
-# 练习 4：Cross-Provider 比较（Claude / GPT / Gemini）
+# 练习 4：同一题，问不同的模型（Claude / GPT / Gemini）
 
 对应 [Stage 1 — 认识语言模型](../../../stages/01-llm-basics.zh-Hans.md) 练习 4。
 > 🎓 **学习模式**：先运行提供的 `starter.py`（`python starter.py`），然后只改一个小地方，再重新运行现有测试 `python test.py`。如果测试失败，就撤销或修正这一个改动，再试一次。不需要重命名文件，也不需要重写整份解答。完整方法见 [`docs/HOW_TO_USE.zh-Hans.md`](../../../docs/HOW_TO_USE.zh-Hans.md)。
@@ -21,7 +21,7 @@
 
 **单次与整章预算**　本地每次和整章都是 $0。云端每家先跑 1 次短问答，按各家用量计费。先看官方价格页，设一个自己能接受的上限。
 
-下面用云端模型（Path B）。没有云端密钥的话，可以先做后面的 [Path A](#path-a)，用自己电脑上的 Ollama。
+下面用云端模型。没有云端密钥的话，可以先做后面的[本地版](#path-a)，用自己电脑上的 Ollama。
 
 ```bash
 pip install -r requirements.txt
@@ -100,7 +100,7 @@ client = OpenAI(
 
 <a id="path-a"></a>
 
-## 🦙 Path A — 加上本地 Ollama 当第 4 家对照
+## 🦙 本地版：加上 Ollama 当第 4 家对照
 
 先打开 Ollama，再执行 `ollama pull gemma4:e4b` 下载模型。
 

@@ -1,4 +1,4 @@
-"""C4 核心練習 2：Observability — Path A（Ollama）。
+"""C4 核心練習 2：看見 Agent 裡面發生什麼 — 本機版（Ollama）。
 
 Production agent 必備 4 個 telemetry：
 1. **Latency**：每個 LLM call 多久（追 p50/p95/p99）
@@ -150,4 +150,4 @@ if __name__ == "__main__":
         print(f"   {s['name']}: {s['latency_ms']:.1f}ms")
 
     assert result["trace_summary"]["span_count"] >= 2  # search + llm_call
-    print("\n✅ 練習 3 通過 — request、span、latency、usage 與 error 都能被記錄")
+    print("\n✅ 核心練習 2 通過 — request、span、latency、usage 與 error 都能被記錄")

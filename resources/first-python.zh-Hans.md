@@ -4,7 +4,8 @@
 
 <a id="developer-tools"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/terminal.webp" width="28" height="28" alt=""> 开发前准备：在电脑上运行程序
+<a id="选修在电脑上运行程序"></a>
+## <img class="course-symbol" src="../resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> 开发前准备：在电脑上运行程序
 
 **GitHub** 上的关注者人数会变动。试着让 **Python** 查一次，把结果保存为文件，再对照屏幕和文件里的数字。
 
@@ -32,7 +33,7 @@
     <tr><td><strong>API token</strong></td><td>让程序证明身份的秘密凭证，像一把钥匙。</td><td>不要公开或上传；编程练习不需要。</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">平台与项目</th><td><strong>GitHub</strong></td><td>分享程序码、工具、教材与线上资源的平台，许多开源项目在这里协作。</td><td>公开不代表一定是开源；要查看授权。</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">平台与项目</th><td><strong>GitHub</strong></td><td>分享代码、工具、教材与在线资源的平台，许多开源项目在这里协作。</td><td>公开不代表一定是开源；要查看授权。</td></tr>
     <tr><td><strong>Git</strong></td><td>记录文件版本的工具，可以在自己的电脑上使用。</td><td>Git 与 GitHub 是不同的东西。</td></tr>
     <tr><td><strong>Repository（Repo）</strong></td><td>仓库用来保存项目的文件和版本记录。</td><td>你正在读的这份教材就放在一个 repository 里。</td></tr>
   </tbody>
@@ -43,7 +44,7 @@
 
 <a id="-动手练习做一个-github-数据小工具"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" alt=""> 动手练习：做一个 GitHub 数据小工具
+## <img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> 动手练习：做一个 GitHub 数据小工具
 
 用程序查公开账号 `torvalds` 有多少位关注者，存进 `result.txt`，再用 Git 保存版本。查询时不用 API token。
 
@@ -231,7 +232,7 @@ Token 就像程序使用的临时钥匙。拿到它的人可能以你的身份�
 
 <a id="-精选学习资源"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" alt=""> 精选学习资源
+## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> 精选学习资源
 
 这 14 份资源都可以选读。想补哪个主题，就从那一组挑一份来看。
 
@@ -265,6 +266,7 @@ Token 就像程序使用的临时钥匙。拿到它的人可能以你的身份�
 
 <small>学习资源与 GitHub 验证指引核查：2026-08-27 UTC</small>
 
-## 下一步
+<a id="下一步"></a>
+## 🚀 下一步
 
-想和别人一起改文件？看[怎么把修改放上 GitHub](github-guide.zh-Hans.md#share-changes)。从 Stage 1 过来的，回去做[练习 1](../stages/01-llm-basics.zh-Hans.md#练习-1llm-apihello-world)。准备好写助手时，到 [C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md) 试着写一个天气工具。
+想和别人一起改文件？看[怎么把修改放上 GitHub](github-guide.zh-Hans.md#share-changes)。从 Stage 1 过来的，回去做[练习 1](../stages/01-llm-basics.zh-Hans.md#练习-1用程序问模型一句话)。准备好写助手时，到 [C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md) 试着写一个天气工具。

@@ -20,13 +20,19 @@ PARADIGM_PAGES = {
 }
 EXAMPLE_HEADINGS = {
     "zh-TW": ("## 📚 必修閱讀", "## 🎯 精選 Projects 與學習資源"),
-    "en": ("## 📚 Required reading", "## 🎯 Curated Projects and learning resources"),
+    "en": ("## 📚 Required reading", "## 🎯 Curated projects and learning resources"),
     "zh-Hans": ("## 📚 必修阅读", "## 🎯 精选 Projects 与学习资源"),
 }
 PARADIGM_HEADINGS = {
     "zh-TW": ("## 📚 必讀閱讀", "## 🎯 精選 Projects 與學習資源"),
-    "en": ("## 📚 Required reading", "## 🎯 Curated Projects and learning resources"),
+    "en": ("## 📚 Required reading", "## 🎯 Curated projects and learning resources"),
     "zh-Hans": ("## 📚 必读阅读", "## 🎯 精选 Projects 与学习资源"),
+}
+# The same exercise runs in two ways: a model on the reader's computer, or a cloud API.
+RUN_VERSIONS = {
+    "zh-TW": ("本機版", "雲端版"),
+    "en": ("Local version", "Cloud version"),
+    "zh-Hans": ("本地版", "云端版"),
 }
 PARADIGM_IMAGES = {
     "zh-TW": "diagrams/agent-tool-axes.png",
@@ -60,9 +66,7 @@ def test_examples_keep_required_reading_index_and_rated_resources_visible(locale
     assert required in visible
     assert resources in visible
     assert "## 🧭" in visible
-    # Path A is local and Path B is cloud. A third letter would clash with Track C.
-    assert "**Path A" in visible and "**Path B" in visible
-    assert "Path C" not in text
+    assert all(f"**{name}" in visible for name in RUN_VERSIONS[locale])
     assert _rowspans(visible) == [2, 2, 2]
     assert len(re.findall(r"<td\b[^>]*>⭐{3,5}</td>", visible)) == 6
     # Two optional workflow blocks plus the cloud-model migration checklist.
@@ -169,7 +173,7 @@ def test_paradigms_keep_core_terms_required_reading_subagents_and_resources_visi
 
     assert required in visible
     assert resources in visible
-    assert "## Subagent" in visible
+    assert "## 🤝 Subagent" in visible
     assert PARADIGM_IMAGES[locale] in visible
     assert (ROOT / "resources" / PARADIGM_IMAGES[locale]).is_file()
     for term in ("**Identity", "**Surface", "**Deployment", "**Coding Agent", "**Router", "**Local Runtime", "**Agent Framework"):

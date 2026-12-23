@@ -1,4 +1,4 @@
-"""Stage 2 Path B: run the same prompt-eval loop with Anthropic."""
+"""Stage 2 cloud version: run the same prompt-eval loop with Anthropic."""
 
 from __future__ import annotations
 

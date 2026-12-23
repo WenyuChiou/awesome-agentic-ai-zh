@@ -10,7 +10,7 @@ Just want to chat with AI? Start in your browser. To ask a model a question from
 
 Already familiar with Python, Git, the terminal and how to protect an **API Key**? Go straight to [Stage 1](../stages/01-llm-basics.en.md).
 
-## 📌 What This Guide Will Help You Complete
+## 📌 What this guide will help you complete
 
 - Tell Web Chat, Desktop, IDE, **CLI Agent**, and **API** apart.
 - Understand why an **API Key** is like a password and where not to put it.
@@ -23,7 +23,7 @@ Already familiar with Python, Git, the terminal and how to protect an **API Key*
 
 - Web Chat only: you can start in a few minutes.
 - Steps 1–3: usually 20–40 minutes. Account review, payment setup and your network may add time.
-- You need: a Windows, macOS or Linux computer where you can install software. For the cloud path, also an account that can sign in to the Console.
+- You need: a Windows, macOS or Linux computer where you can install software. For the cloud version, also an account that can sign in to the Console.
 - You do not need: programming experience, Git, or a full set of developer tools.
 
 A company or school computer may block installs or API keys. Ask an administrator. Don’t work around it.
@@ -32,7 +32,7 @@ A company or school computer may block installs or API keys. Ask an administrato
 
 <a id="-choose-one-door-first"></a>
 
-## 🚪 Choose a Task
+## 🧭 Choose a task
 
 Find your task in the table and try the first action in that row.
 
@@ -58,7 +58,7 @@ The table below is an entry-point list, not a ranking. The recommendation rating
 <tbody>
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Web Chat</th><td><a href="https://claude.ai"><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt='' width="24" height="24" align="middle" /> Claude</a></td><td>Cloud chat interface; plans and features vary by account and region</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://chatgpt.com"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt='' width="24" height="24" align="middle" /></picture> ChatGPT</a></td><td>Cloud chat interface; a ChatGPT subscription is not OpenAI API credit</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://gemini.google.com"><img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt='' width="24" height="24" align="middle" /> Gemini</a></td><td>Cloud chat interface; check data permissions before connecting services</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://gemini.google.com"><img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt='' width="24" height="24" align="middle" /> Gemini</a></td><td>Cloud chat interface; check data permissions before connecting services</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://chat.mistral.ai"><img class="aaz-brand-icon" src="../resources/ui/brands/mistral.svg" alt='' width="24" height="24" align="middle" /> Mistral Vibe</a></td><td>Formerly Le Chat. Start a quick conversation in Vibe Work.</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
@@ -68,7 +68,7 @@ The table below is an entry-point list, not a ranking. The recommendation rating
 <tr><td><a href="https://lmstudio.ai/download">LM Studio</a></td><td>Local-model runtime and graphical interface; you still manage models, hardware, and file permissions</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">IDE／Editor</th><td><a href="https://docs.grok.com/build"><img class="aaz-brand-icon" src="../resources/ui/brands/grok.png" alt='' width="24" height="24" align="middle" /> Grok Build (formerly Cursor)</a></td><td>Code editor with AI built in. Look before each edit or command</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+<tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">IDE/Editor</th><td><a href="https://docs.grok.com/build"><img class="aaz-brand-icon" src="../resources/ui/brands/grok.png" alt='' width="24" height="24" align="middle" /> Grok Build (formerly Cursor)</a></td><td>Code editor with AI built in. Look before each edit or command</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://devin.ai/desktop">Devin Desktop (formerly Windsurf)</a></td><td>Windsurf's new name. Check tool permissions and plans first</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://cline.bot"><img class="aaz-brand-icon" src="../resources/ui/brands/cline.svg" alt='' width="24" height="24" align="middle" /> Cline</a></td><td>Coding agent inside VS Code. Start with few permissions</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://zed.dev/ai">Zed AI</a></td><td>AI features in the Zed editor</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
@@ -89,7 +89,7 @@ The table below is an entry-point list, not a ranking. The recommendation rating
 
 </details>
 
-## 🧩 Seven Core Terms to Distinguish
+## 🧩 Seven core terms to distinguish
 
 - **Chat Surface**: the screen where you type, paste files, and read replies, such as Claude.ai. It is not a model API.
 - **API**: the entry point where a program sends a request and receives a result. People usually do not chat directly on an API screen.
@@ -99,7 +99,7 @@ The table below is an entry-point list, not a ranking. The recommendation rating
 - **Package Manager**: helps install and run packages written by others. This guide uses `uv`.
 - **CLI Agent**: an assistant that reads files, edits them and runs tools in the terminal. It is not a model or an API service.
 
-## 📚 Required Reading and Official Starting Points
+## 📚 Required reading and official starting points
 
 If your screen looks different, check the official instructions below.
 
@@ -116,7 +116,8 @@ If your screen looks different, check the official instructions below.
 
 <a id="a--get-your-first-api-key-about-10-minutes"></a>
 
-## 🛠 Step 1 — Get Your First API Key
+<a id="-a--get-your-first-api-key"></a>
+## 🔑 Step 1 — Get your first API key
 
 For the cloud exercise, follow the Claude API steps below. API usage is billed separately from a Claude.ai subscription. For the local exercise, skip this step, finish [Step 2](#install-python), then return to the [local exercise in Stage 1](../stages/01-llm-basics.en.md#how-do-i-start-the-first-exercise).
 
@@ -145,13 +146,13 @@ These are the official pages. Prices, free quotas and models change often, so ch
 <tr><td><a href="https://docs.api.nvidia.com/nim/reference/llm-apis">NVIDIA NIM</a></td><td>Each address supports different formats and models. Check the official page</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://api-docs.deepseek.com/">DeepSeek API</a></td><td>Official documentation provides an OpenAI-compatible way to use it</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://platform.kimi.com/docs/api/overview">Kimi API</a></td><td>Use the official Console for the region, endpoint, and models</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://help.aliyun.com/en/model-studio/base-url">Alibaba Model Studio／Qwen</a></td><td>Use the corresponding base URL for your region; the official service provides an OpenAI-compatible endpoint</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://docs.z.ai/api-reference/introduction">Z.ai／GLM API</a></td><td>Use the current endpoint in the official reference</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://help.aliyun.com/en/model-studio/base-url">Alibaba Model Studio/Qwen</a></td><td>Use the corresponding base URL for your region; the official service provides an OpenAI-compatible endpoint</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://docs.z.ai/api-reference/introduction">Z.ai/GLM API</a></td><td>Use the current endpoint in the official reference</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 </tbody>
 <tbody><tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Local Runtime</th><td><a href="https://docs.ollama.com/api/openai-compatibility">Ollama</a></td><td>Compatible with only part of the OpenAI API; you must download local models separately</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr></tbody>
 </table>
 
-A model on your own computer has no API bill. Hardware, electricity, download time and file safety are still up to you. For all the steps, see the [local model walkthrough in the Cookbook](cookbook.en.md#6-local-llm--cli-agent-quick-walkthrough).
+A model on your own computer has no API bill. Hardware, electricity, download time and file safety are still up to you. For all the steps, see the [local model walkthrough in the Cookbook](cookbook.en.md#6-edit-code-with-a-model-on-your-own-computer).
 
 **Want to be sure your data stays on your own computer?** Try reading these two notes first.
 
@@ -164,9 +165,11 @@ The exercises here use three local models: `gemma4:e4b` for Stages 1–2, `qwen2
 
 <a id="b--install-your-local-environment-about-10-minutes"></a>
 
+<a id="-b--set-up-the-python-runtime"></a>
+
 <a id="install-python"></a>
 
-## 🛠 Step 2 — Set Up the Python Runtime
+## 📦 Step 2 — Set up the Python runtime
 
 Here `uv` manages both Python and packages. Install `uv` first:
 
@@ -209,7 +212,7 @@ Already having Python 3.10–3.14 is fine; `uv` will find an available Python. T
 </details>
 
 <a id="stage-3"></a>
-### Before C1: Create a Virtual Environment
+### Before C1: create a virtual environment
 
 Need the project files? On [GitHub](https://github.com/WenyuChiou/awesome-agentic-ai-zh), choose **Code → Download ZIP** and unzip the file.
 
@@ -231,9 +234,10 @@ Run `python -m pip --version` in the same window. Look for `.venv` in the path a
 
 <a id="c--run-your-first-hello-claudepy-about-5-minutes"></a>
 
-## 🛠 Step 3 — Run Your First `hello-claude.py`
+<a id="-c--run-your-first-hello-claudepy"></a>
+## 💻 Step 3 — Run your first `hello-claude.py`
 
-### 1. Create an Exercise Folder
+### 1. Create an exercise folder
 
 PowerShell, macOS, and Linux terminals can all use:
 
@@ -244,7 +248,7 @@ cd my-first-llm
 
 Use a text editor, such as VS Code, to create the following files in `my-first-llm`. Keep the exact filenames; do not add `.txt`.
 
-### 2. Create `.gitignore` First
+### 2. Create `.gitignore` first
 
 Create a file named `.gitignore` and paste in:
 
@@ -256,7 +260,7 @@ __pycache__/
 
 Exclude `.env` before you create the secret file, so it’s less likely to end up in Git.
 
-### 3. Create `.env` Next
+### 3. Create `.env` next
 
 Create a file named `.env`. Replace the placeholder with your own key; do not paste a real key into this document or commit it:
 
@@ -264,7 +268,7 @@ Create a file named `.env`. Replace the placeholder with your own key; do not pa
 ANTHROPIC_API_KEY=PASTE_YOUR_KEY_HERE
 ```
 
-### 4. Copy the Python Program
+### 4. Copy the Python program
 
 Create `hello-claude.py`:
 
@@ -286,7 +290,7 @@ for block in message.content:
         print(block.text)
 ```
 
-### 5. Run It Directly
+### 5. Run it directly
 
 ```bash
 uv run --python 3.12 --with anthropic --with python-dotenv python hello-claude.py
@@ -315,7 +319,8 @@ Did a key appear in Git, a chat or a screenshot? Deleting the text is not enough
 
 <a id="d--install-claude-code-for-the-first-time-about-10-minutes-needed-for-stage-5--for-developer"></a>
 
-## 🛠 Optional — Open Claude Code for the First Time
+<a id="-d--open-claude-code-for-the-first-time"></a>
+## 🤖 Optional — Open Claude Code for the first time
 
 Track B uses a coding agent, and Claude Code is one choice. Install it as shown below. You don’t need Node.js first.
 
@@ -363,7 +368,8 @@ This is a small learning project.
 
 <a id="e--your-first-skill-example-about-5-minutes-needed-for-stage-53"></a>
 
-## 🛠 Optional — Create Your First Skill
+<a id="-e--create-your-first-skill"></a>
+## 🛠 Optional — Create your first Skill
 
 A **Skill** is a folder with a name, when to use it and what to do, so you can use it again. It does not block risky actions.
 
@@ -391,7 +397,7 @@ For fuller responsibility boundaries, see [B4 5.3 — Skills](../stages/05-claud
 
 </details>
 
-## ✅ Completion Check
+## ✅ Completion check
 
 Once any of these is true, you can leave this guide. You don’t need to install everything:
 
@@ -405,7 +411,8 @@ Also confirm:
 - I know how to revoke a key, and that API costs and chat subscriptions are separate.
 - Even when an assistant works alone, I look at what changed and run the tests.
 
-## Where to Go Next
+<a id="where-to-go-next"></a>
+## 🚀 Where to go next
 
 <div align="center" markdown="1">
 
@@ -415,7 +422,7 @@ Also confirm:
 | Learn prompting | [Stage 2 — Prompt Engineering](../stages/02-prompt-engineering.en.md) |
 | Use an assistant in the terminal | [B1 — Change one line, then undo it](../tracks/cli/A1-cli-intro.en.md) |
 | Connect a tool and see what else each assistant can do | [B4 — Connect a tool](../stages/05-claude-code-ecosystem.en.md) |
-| Use a model on your own computer | [Cookbook: local model walkthrough](cookbook.en.md#6-local-llm--cli-agent-quick-walkthrough) |
+| Use a model on your own computer | [Cookbook: local model walkthrough](cookbook.en.md#6-edit-code-with-a-model-on-your-own-computer) |
 | Tell OpenRouter, Ollama, OpenCode and Pi apart | [Glossary: five kinds of tools](glossary.en.md#-separate-five-tool-identities-first) |
 
 </div>

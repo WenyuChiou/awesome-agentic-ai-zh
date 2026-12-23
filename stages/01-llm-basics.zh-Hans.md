@@ -28,12 +28,15 @@
 
 模型生成文字也有点像接话。文本会先分成一小段一小段，每一段叫作**词元（Token）**。模型根据前面的内容，估计下一个词元有哪些可能、各有多大概率。系统选出一个，接到原来的文本后面，再继续选下一个。
 
+**走路线 A 或 B，读到“必修阅读”就好。** 接着回答[自我检查](#自我检查)的前四题，再去 Stage 2。后面的程序练习给路线 C，建议先做完[第一个](#第一次练习怎样开始)。
+
 <a id="三个核心词" name="user-content-三个核心词"></a>
 <a id="1-token词元" name="user-content-1-token词元"></a>
 <a id="2-context-window上下文窗口" name="user-content-2-context-window上下文窗口"></a>
 <a id="3-temperature温度" name="user-content-3-temperature温度"></a>
 
-## 先认识六个核心词
+<a id="先认识六个核心词"></a>
+## 🧩 先认识六个核心词
 
 整理餐费时，光看“改成 130 元”，很难知道要改哪一笔。如果前面还有“午餐记错了”，意思就清楚多了。
 
@@ -86,8 +89,6 @@
 
 助手查对了开馆时间，却一天排了四个景点。明明说好“不要太赶”，怎么还是这么赶？到 [Stage 2 练习写提示词](02-prompt-engineering.zh-Hans.md)，把想法说得更具体。
 
-**这一章三条路线都要读的部分到这里。** 走路线 A 或 B，建议先回答[自我检查](#自我检查)的前四题，再去 Stage 2。打算走路线 C，建议先做完[第一个程序练习](#第一次练习怎样开始)。
-
 <a id="模型如何从数据走到-agent" name="user-content-模型如何从数据走到-agent"></a>
 <a id="我周二下午有怎么接" name="user-content-我周二下午有怎么接"></a>
 <a id="会接话就能回答你的问题吗" name="user-content-会接话就能回答你的问题吗"></a>
@@ -96,7 +97,8 @@
 <a id="怎么教模型先问清楚" name="user-content-怎么教模型先问清楚"></a>
 <a id="agent-怎样帮我做事" name="user-content-agent-怎样帮我做事"></a>
 
-## 模型怎样学会？
+<a id="模型怎样学会"></a>
+## 🎓 模型怎样学会？
 
 **训练**时，模型从例子中学习。用学到的东西回答你这次的问题，叫作**推理（Inference）**。
 
@@ -142,18 +144,18 @@
 
 <a id="想用程序问模型吗选读" name="user-content-想用程序问模型吗选读"></a>
 
-## 想用程序问模型吗？（路线 C 建议先做）
+## 💻 想用程序问模型吗？（路线 C 建议先做）
 
 程序通过**应用程序接口（Application Programming Interface，API）** 向模型提问、接收回答。想试着写程序时，选一条路就好。
 
 - 想在自己的电脑上跑，选**本地 Ollama**。不用付模型 API 费用。
 - 已经有 Anthropic 的 API 密钥，可以选**云端 Anthropic**。先看费率再运行。
 
-选好了，先装好下面的工具，再做[练习 1](#练习-1llm-apihello-world)。
+选好了，先装好下面的工具，再做[练习 1](#练习-1用程序问模型一句话)。
 
 ## 🚪 进入条件
 
-两条路都要先装 [`uv`](../resources/setup-guide.zh-Hans.md#install-python)，它会帮你准备 Python。选本地的话，再装 [Ollama](https://ollama.com)，并在终端运行 `ollama pull gemma4:e4b` 下载模型。这条路不需要云端密钥。
+两种跑法都要先装 [`uv`](../resources/setup-guide.zh-Hans.md#install-python)，它会帮你准备 Python。选本地版的话，再装 [Ollama](https://ollama.com)，并在终端运行 `ollama pull gemma4:e4b` 下载模型，不需要云端密钥。
 
 第一次开终端？Windows 在开始菜单搜索“PowerShell”，macOS 用聚焦搜索找“终端”。
 
@@ -162,10 +164,10 @@
 <details markdown="1">
 <summary>想知道要装什么、要花多少时间和钱？</summary>
 
-程序练习约需 5–8 小时，可以分一周做完。按你选的那条路线准备就好。
+程序练习约需 5–8 小时，可以分一周做完。只要准备你选的那一种。
 
-- **Path A（本地）** 装好 Ollama 并打开它，再到终端运行 `ollama pull gemma4:e4b` 下载模型。文件有好几 GB，先看看硬盘空间够不够。如果电脑内存不够，可以试 `gemma4:e2b`，程序里的型号也要一起换。
-- **Path B（云端）** 在要跑程序的终端窗口，先设置密钥。PowerShell 用 `$env:ANTHROPIC_API_KEY = "你的密钥"`，macOS／Linux 用 `export ANTHROPIC_API_KEY="你的密钥"`。关掉窗口后要重新设置。
+- **本地版** 装好 Ollama 并打开它，再到终端运行 `ollama pull gemma4:e4b` 下载模型。文件有好几 GB，先看看硬盘空间够不够。如果电脑内存不够，可以试 `gemma4:e2b`，程序里的型号也要一起换。
+- **云端版** 在要跑程序的终端窗口，先设置密钥。PowerShell 用 `$env:ANTHROPIC_API_KEY = "你的密钥"`，macOS／Linux 用 `export ANTHROPIC_API_KEY="你的密钥"`。关掉窗口后要重新设置。
 - **照设置指南建过 `.env`？** 把练习的程序存在同一个文件夹，命令开头改成 `uv run --env-file .env` 就好。
 
 别把密钥贴进对话或写进代码。Python 和依赖包不用另外装，`uv` 运行时会准备好。
@@ -178,20 +180,21 @@
 
 练习 1 先看回答，练习 2 数词元，练习 3 估时间和费用。
 
-### 练习 1：LLM API（hello world）
+<a id="练习-1llm-apihello-world"></a>
+### 练习 1：用程序问模型一句话
 
 **成果**　看模型的一句自我介绍，再找用量记录 `usage`。
 
-不管走哪条学习路线，都可以选本地或云端。本地的程序标 Path A，云端的标 Path B。
+不管走哪条学习路线，都可以选**本地版**或**云端版**。本地版用自己电脑上的模型，云端版调用 Anthropic 这类云端服务。
 
-**SDK（Software Development Kit，软件开发工具包）** 负责发送问题。把下面的起手码保存为 `practice_1.py`，在同一个文件夹打开终端，运行这一行。`uv` 会帮你准备好这个 SDK。
+**SDK（Software Development Kit，软件开发工具包）** 负责发送问题。把下面的示例代码保存为 `practice_1.py`，在同一个文件夹打开终端，运行这一行。[`uv`](../resources/setup-guide.zh-Hans.md#install-python) 会帮你准备好这个 SDK。
 
 ```bash
 uv run --python 3.12 --with openai python practice_1.py
 ```
 
 - 已经有自己的 Python 环境？先运行一次 `python -m pip install openai`，之后运行 `python practice_1.py` 就好。
-- 选云端（Path B）的话，把 `openai` 换成 `anthropic`，文件名换成 `practice_1_anthropic.py`。
+- 选云端版的话，把 `openai` 换成 `anthropic`，文件名换成 `practice_1_anthropic.py`。
 - 练习 2、3、6 的运行方式一样，换掉文件名就好。
 
 **看用量。** 本地的输入和输出词元数写在 `prompt_tokens`、`completion_tokens`。云端写在 `input_tokens`、`output_tokens`。
@@ -203,7 +206,7 @@ uv run --python 3.12 --with openai python practice_1.py
 **阶段预算。** 本地反复运行仍为 $0。云端累加 3–5 次的实际费用。
 
 <details markdown="1" open>
-<summary>📋 <b>起手码 — Path A（本地 Ollama <code>gemma4:e4b</code>、默认）</b>（复制到 <code>practice_1.py</code>）</summary>
+<summary>📋 <b>示例代码 — 本地版（Ollama <code>gemma4:e4b</code>、默认）</b>（复制到 <code>practice_1.py</code>）</summary>
 
 <a id="practice-1-local" name="user-content-practice-1-local"></a>
 
@@ -242,7 +245,7 @@ print("✅ 练习 1 通过 — Ollama gemma4:e4b 已能在本地响应，每次 
 </details>
 
 <details markdown="1">
-<summary>📋 <b>起手码 — Path B（Anthropic API，可选）</b>（复制到 <code>practice_1_anthropic.py</code>）</summary>
+<summary>📋 <b>示例代码 — 云端版（Anthropic API，可选）</b>（复制到 <code>practice_1_anthropic.py</code>）</summary>
 
 <a id="practice-1-cloud" name="user-content-practice-1-cloud"></a>
 
@@ -276,14 +279,15 @@ print("✅ 练习 1 通过 — 已成功调用 Anthropic API")
 
 </details>
 
-### 练习 2：Tokens
+<a id="练习-2tokens"></a>
+### 练习 2：换成英文问，词元数会一样吗？
 
 **成果**　同样请模型用一句话描述一只猫，改用英文问，词元数会一样吗？先看输入，再比较每次回答最短和最长用了多少词元。
 
 **单次与整章预算**　本地每种语言运行 10 次，API 费用 $0。云端各运行 20 次，**共 40 次请求**。想先试 4 次？把 `range(20)` 改成 `range(2)`。程序会算出这道题的费用。
 
 <details markdown="1">
-<summary>📋 <b>起手码 — Path A（本地 Ollama <code>gemma4:e4b</code>、默认）</b>（复制到 <code>practice_2.py</code>）</summary>
+<summary>📋 <b>示例代码 — 本地版（Ollama <code>gemma4:e4b</code>、默认）</b>（复制到 <code>practice_2.py</code>）</summary>
 
 ```python
 # 依赖包：openai（Ollama 也能用它连接）
@@ -329,7 +333,7 @@ print("💡 token 数会受 tokenizer 和实际内容影响；不要只按字数
 </details>
 
 <details markdown="1">
-<summary>📋 <b>起手码 — Path B（Anthropic API，可选）</b>（复制到 <code>practice_2_anthropic.py</code>）</summary>
+<summary>📋 <b>示例代码 — 云端版（Anthropic API，可选）</b>（复制到 <code>practice_2_anthropic.py</code>）</summary>
 
 ```python
 # 依赖包：anthropic
@@ -368,14 +372,15 @@ print(f"Estimated USD: {(total_in + 5 * total_out) / 1_000_000:.6f}")
 
 </details>
 
-### 练习 3：Pricing / Latency
+<a id="练习-3pricing--latency"></a>
+### 练习 3：要等多久、花多少钱？
 
 **成果**　请模型自我介绍。本地示例跑 5 次，看平均等了几秒。这段等待时间叫 **延迟（Latency）**。云端示例跑 1 次，看这次花了多少钱。
 
 **单次与整章预算**　本地 API 费用 $0。云端用 Haiku 5.5。把输入和输出词元数各乘以每百万词元的单价，相加后除以 1,000,000。用量和费率相近，才能按这次的费用估算 1,000 次。整章要按各题的模型和用量分开算，再加起来。
 
 <details markdown="1">
-<summary>📋 <b>起手码 — Path A（本地 Ollama <code>gemma4:e4b</code>、测量 latency）</b>（复制到 <code>practice_3.py</code>）</summary>
+<summary>📋 <b>示例代码 — 本地版（Ollama <code>gemma4:e4b</code>、测量 latency）</b>（复制到 <code>practice_3.py</code>）</summary>
 
 ```python
 # 依赖包：openai
@@ -415,13 +420,13 @@ print(f"\n1000 次成本：$0（本地），预计时长：{avg_latency * 1000 /
 assert avg_latency > 0, "latency 应大于 0"
 assert out_tok_avg > 0, "output token 应大于 0"
 print(f"\n✅ 练习 3 通过 — 本地 model 每次 $0，但运行 1000 次约需 {avg_latency * 1000 / 60:.0f} 分钟")
-print("💡 对照 Path B Anthropic：请按实际 input/output usage 与官方费率估算 1000 次成本，再与本地等待时间比较。")
+print("💡 对照云端版：请按实际 input/output usage 与官方费率估算 1000 次成本，再与本地等待时间比较。")
 ```
 
 </details>
 
 <details markdown="1">
-<summary>📋 <b>起手码 — Path B（Anthropic API，计算成本）</b>（复制到 <code>practice_3_anthropic.py</code>）</summary>
+<summary>📋 <b>示例代码 — 云端版（Anthropic API，计算成本）</b>（复制到 <code>practice_3_anthropic.py</code>）</summary>
 
 ```python
 # 依赖包：anthropic
@@ -471,6 +476,7 @@ print("\n✅ 练习 3 通过（Anthropic）— 已计算本次成本；跨模型
 
 ## 🎯 精选 Projects
 
+<a id="推荐-capstone个人文档摘要成本质量比较器"></a>
 ### 推荐小项目：比较两个模型的摘要
 
 挑三则旅行笔记，看看助手能不能分清楚哪些事已经确定。
@@ -514,7 +520,7 @@ print("\n✅ 练习 3 通过（Anthropic）— 已计算本次成本；跨模型
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">官方 API 入门</th><td><a href="https://github.com/anthropics/claude-cookbooks">Anthropic Cookbook</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>看 Claude 如何用工具、分批处理请求，或复用提示词。</td></tr>
     <tr><td><a href="https://github.com/anthropics/courses">Anthropic Courses</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>已封存。可以看旧例子，动手时请用下方的 API Quickstart。</td></tr>
     <tr><td><a href="https://github.com/openai/openai-cookbook">OpenAI Cookbook</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>让模型按指定格式回答，或请程序调用函数。</td></tr>
-    <tr><td><a href="https://platform.claude.com/docs/en/get-started">Anthropic Claude API Quickstart</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>试着用程序问 Claude 一个问题。</td></tr>
+    <tr><td><a href="https://platform.claude.com/docs/en/get-started">Anthropic Claude API Quickstart</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>试着用程序问 Claude 一个问题。做云端版才需要。</td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">中文教材</th><td><a href="https://github.com/datawhalechina/happy-llm">happy-llm</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>用中文认识语言模型和训练方法。</td></tr>
@@ -527,7 +533,7 @@ print("\n✅ 练习 3 通过（Anthropic）— 已计算本次成本；跨模型
     <tr><td><a href="https://academy.langchain.com/">LangChain Academy</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>免费官方课程，从查资料回答问题（RAG）学到使用 Agent。</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">本地运行</th><td><a href="https://github.com/ollama/ollama">ollama</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>跟着本章 Path A 在自己的电脑上跑模型。</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">本地运行</th><td><a href="https://github.com/ollama/ollama">ollama</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>跟着本章的本地版，在自己的电脑上跑模型。</td></tr>
     <tr><td><a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>看模型如何减少占用的空间，再在本地产生回答。</td></tr>
     <tr><td><a href="https://github.com/mudler/LocalAI">LocalAI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>自己搭建兼容于 OpenAI API 的服务。</td></tr>
     <tr><td><a href="https://github.com/ml-explore/mlx">mlx</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>用 Apple Silicon 电脑做机器学习。</td></tr>
@@ -548,7 +554,8 @@ print("\n✅ 练习 3 通过（Anthropic）— 已计算本次成本；跨模型
 
 练习 4、5 会用到项目里的文件。还没有的话，到 [GitHub](https://github.com/WenyuChiou/awesome-agentic-ai-zh) 选择 **Code → Download ZIP** 并解压。
 
-### 练习 4：Cross-Provider 比较
+<a id="练习-4cross-provider-比较"></a>
+### 练习 4：同一题，问不同的模型
 
 **成果**　把同一个问题交给不同模型，看谁漏了重点、谁照你要的格式回答。一次的结果只能说明这一道题的表现。
 
@@ -563,14 +570,15 @@ print("\n✅ 练习 3 通过（Anthropic）— 已计算本次成本；跨模型
 还没查开馆时间，就能说历史博物馆有开吗？为什么？
 ```
 
-- **Path A（本地 Ollama）** 回到[练习 1](#user-content-practice-1-local)，把请模型自我介绍的那句话换成上面这一题，保留代码里的双引号。这一题要说理由，再把 `max_tokens=100` 改成 `300`。
-- **Path B（云端）** 打开[跨供应商示例](../examples/stage-1/04-cross-provider/)里的 `starter.py`，把 `PROMPT` 双引号里的文字换成同一道题。程序会依次调用已设置密钥的 Anthropic、OpenAI、Google 服务，没设密钥的会跳过。至少要有一家能回复。
+- **本地版** 回到[练习 1](#user-content-practice-1-local)，把请模型自我介绍的那句话换成上面这一题，保留代码里的双引号。这一题要说理由，再把 `max_tokens=100` 改成 `300`。
+- **云端版** 打开[跨供应商示例](../examples/stage-1/04-cross-provider/)里的 `starter.py`，把 `PROMPT` 双引号里的文字换成同一道题。程序会依次调用已设置密钥的 Anthropic、OpenAI、Google 服务，没设密钥的会跳过。至少要有一家能回复。
 
 把题目、型号、设置、回答和词元数放在一起看。哪一次没拿到回答，也记下原因。
 
 </details>
 
-### 练习 5：Error Handling
+<a id="练习-5error-handling"></a>
+### 练习 5：错误处理与自动重试
 
 **成果**　网络暂时断了，可以等一会儿再试。密钥打错了，一直重试也没用。试着让程序分清楚这两种情况。
 
@@ -579,14 +587,15 @@ print("\n✅ 练习 3 通过（Anthropic）— 已计算本次成本；跨模型
 <details markdown="1">
 <summary>选做 5　怎么试出程序会不会停？</summary>
 
-- **Path A（本地）** 打开[错误处理示例](../examples/stage-1/05-error-handling/)，在这个文件夹打开终端，运行 `uv run --python 3.12 --with-requirements requirements.txt python test.py`。测试会模拟连接失败，不用真的切断网络。
-- **Path B（Anthropic）** 把最后的 `test.py` 换成 `test_anthropic.py`，看模拟结果。只有实际调用云端时才需要密钥。
+- **本地版** 打开[错误处理示例](../examples/stage-1/05-error-handling/)，在这个文件夹打开终端，运行 `uv run --python 3.12 --with-requirements requirements.txt python test.py`。测试会模拟连接失败，不用真的切断网络。
+- **云端版** 把最后的 `test.py` 换成 `test_anthropic.py`，看模拟结果。只有实际调用云端时才需要密钥。
 
 暂时连不上时，每次把等待时间加倍再试，这是 **指数退避（Exponential Backoff）**，例如先等 1 秒，再等 2 秒、4 秒。记得限制重试次数。密钥有误或输入太长，就先停下来修正。
 
 </details>
 
-### 练习 6：Local LLM
+<a id="练习-6local-llm"></a>
+### 练习 6：请本地模型解释一个新名词
 
 **成果**　请本地模型用三句话解释一个新名词，再数数看它写了几句。
 
@@ -599,7 +608,7 @@ print("\n✅ 练习 3 通过（Anthropic）— 已计算本次成本；跨模型
 
 这次要问的是 **ReAct（Reasoning and Acting，推理与行动）**。举例来说，先想好要查什么、动手查，再看结果决定下一步。
 
-**Path A（本地 Ollama）**
+**本地版（Ollama）**
 
 沿用练习 1 的 `gemma4:e4b`。到 C1 练习调用工具时，再换 `qwen2.5:3b`。
 
@@ -611,7 +620,7 @@ ollama pull gemma4:e4b
 
 连不上 Ollama？另开一个终端运行 `ollama serve`，让那个窗口开着。
 
-把下面这段保存为 `practice_6.py`，用[练习 1](#练习-1llm-apihello-world) 的方式运行。
+把下面这段保存为 `practice_6.py`，用[练习 1](#练习-1用程序问模型一句话) 的方式运行。
 
 ```python
 import sys
@@ -632,7 +641,7 @@ print(text)
 print(r.usage)
 ```
 
-**Path B（云端 Anthropic）** 把同一句话交给云端模型。两边都只写了三句吗？
+**云端版（Anthropic）** 把同一句话交给云端模型。两边都只写了三句吗？
 
 ```python
 import sys
@@ -814,7 +823,7 @@ print(msg.usage)
     <tr><td>Haiku 5.5 (<code>claude-haiku-5-5</code>)</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="row">状态</th><td>Fable／Opus／Sonnet／Haiku：正式可用；Mythos：限核准用户</td></tr>
+    <tr><th scope="row">状态</th><td>Fable／Opus／Sonnet／Haiku：正式可用；Mythos：限批准用户</td></tr>
   </tbody>
   <tbody data-field="context">
     <tr><th scope="row">Context</th><td>1M context／128K 最大输出</td></tr>
@@ -835,7 +844,7 @@ print(msg.usage)
 
 Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实时 API 评测；现有练习默认模型不变。迁移前检查 thinking block 兼容性、prefix 验证、computer-use 工具与 advisor 模型配对。
 
-**Haiku 5.5（2026-10-07 发布）** 适合分类、摘要和范围明确的子助手；复杂编程 Agent 仍先评估 Sonnet／Opus。API ID 是固定的 `claude-haiku-5-5`，没有日期后缀或另一个 alias。练习 1、3 改用 5.5；temperature 练习和跨章示例保留 Haiku 4.5 兼容基线。5.5 默认 adaptive thinking，须按区块 `type` 取文本、保留 thinking 区块并重新计算 token；不能只换 ID。参考 [发布公告](https://www.anthropic.com/claude-haiku-5-5) 和 [Haiku 5.5 迁移指南](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide)。
+**Haiku 5.5（2026-10-07 发布）** 适合分类、摘要和范围明确的子助手；复杂的程序开发仍先评估 Sonnet／Opus。API ID 是固定的 `claude-haiku-5-5`，没有日期后缀或另一个 alias。练习 1、3 改用 5.5；temperature 练习和跨章示例保留 Haiku 4.5 兼容基线。5.5 默认 adaptive thinking，须按区块 `type` 取文本、保留 thinking 区块并重新计算 token；不能只换 ID。参考 [发布公告](https://www.anthropic.com/claude-haiku-5-5) 和 [Haiku 5.5 迁移指南](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide)。
 
 <small>核查日期 · Haiku · 2026-10-08 UTC · Fable / Mythos · 2026-11-09 UTC · Opus / Sonnet 5.6 · 2026-12-22 UTC</small>
 
@@ -906,7 +915,7 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
 <table data-model-family="Gemini" align="center">
   <thead><tr><th scope="col">项目</th><th scope="col">内容</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">目前推荐型号</th><td>Gemini Helium<br /><code>gemini-helium</code></td></tr>
+    <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">当前推荐型号</th><td>Gemini Helium<br /><code>gemini-helium</code></td></tr>
     <tr><td>Gemini 4 Hydrogen<br /><code>gemini-4-hydrogen</code></td></tr>
     <tr><td>Gemini 4 Neon<br /><code>gemini-4-neon</code></td></tr>
     <tr><td>Gemini 4 Carbon<br /><code>gemini-4-carbon</code></td></tr>
@@ -1115,7 +1124,7 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
     <tr><th scope="row">适合做什么</th><td>推理、编程与大量 token 任务</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="row">限制</th><td><p>旧 <code>deepseek-v4-flash</code> 仍导向 Flash 1214。旧 <code>deepseek-v4-flash-vision-exp</code> 同样导向新版。旧名可用，不代表旧模型仍在服务。</p><p>峰值：周一至五 UTC 01:00–04:00、06:00–10:00。中国公众假期不算峰值；其余时间为离峰。</p><p>Flash 1214 权重是大型模型，不当作一般笔记本的起手式。</p></td></tr>
+    <tr><th scope="row">限制</th><td><p>旧 <code>deepseek-v4-flash</code> 仍导向 Flash 1214。旧 <code>deepseek-v4-flash-vision-exp</code> 同样导向新版。旧名可用，不代表旧模型仍在服务。</p><p>高峰：周一至五 UTC 01:00–04:00、06:00–10:00。中国公众假期不算高峰；其余时间为非高峰。</p><p>Flash 1214 权重是大型模型，一般笔记本不建议先试它。</p></td></tr>
   </tbody>
   <tbody data-field="sources">
     <tr><th scope="row">官方来源</th><td><a href="https://api-docs.deepseek.com/quick_start/pricing/">DeepSeek 模型与价格</a> · <a href="https://api-docs.deepseek.com/updates/">更新记录</a> · <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214">Flash 1214 官方权重</a></td></tr>
@@ -1485,7 +1494,9 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
 
 </details>
 
-## 自我检查
+<a id="自我检查"></a>
+
+## ✅ 自我检查
 
 - [ ] 为什么加上“今天会下雨”，下一句就更容易提到伞？
 - [ ] 我能用一个例子说明词元、上下文和上下文窗口的差别。

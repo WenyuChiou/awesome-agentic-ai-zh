@@ -60,10 +60,10 @@
 8. [设计（Figma / Excalidraw）](#8-设计figma--excalidraw)
 9. [监控 / Observability](#9-监控--observability)
 10. [媒体 / 流媒体（YouTube / Spotify）](#10-媒体--流媒体youtube--spotify)
-11. [中文生态专用](#11-中文生态专用)
+11. [中文圈专属](#11-中文圈专属)
 12. [其他常用（Cloudflare / Stripe…）](#12-其他常用cloudflare--stripe)
 13. [研究工作流 Skills（学术 / paper / 文献）](#13-研究工作流-skills学术--paper--文献)
-14. [Multi-LLM Delegation Skills](#14-multi-llm-delegation-skills)
+14. [把工作交给其他模型的 Skills](#14-把工作交给其他模型的-skills)
 15. [金融 / 交易 Agents](#15-金融--交易-agents)
 16. [网页搜索 / 检索（Web Search / Retrieval）](#16-网页搜索--检索web-search--retrieval)
 17. [安全 / MCP 安全治理](#17-安全--mcp-安全治理)
@@ -239,7 +239,7 @@
 
 </div>
 
-**教什么**：用 python-pptx 操作 PPT——建简报、改 slide、插图、改 layout。
+**教什么**：用 python-pptx 操作 PPT——建演示文稿、改 slide、插图、改 layout。
 **适合谁**：要 LLM 从大纲 / Markdown 自动生 PPT 的人（顾问、讲师、学生）。
 **备注**：跟 anthropics/skills 的 pptx skill 重叠；那边不够用再来这边。
 
@@ -250,13 +250,13 @@
 | 字段 | 内容 |
 |:---|:---|
 | License | MIT |
-| 推荐度 | ⭐⭐⭐⭐（agent-native 简报框架） |
+| 推荐度 | ⭐⭐⭐⭐（agent-native 演示框架） |
 
 </div>
 
-**教什么**：为 coding agent 打造的 React 简报框架——用自然语言描述简报、让 Claude Code / Codex / Grok Build（原名 Cursor）写出 React slides；内附 `/create-slide`、`/slide-authoring` 两个 Claude Code Skill。
-**适合谁**：想让 agent 直接产出“代码即简报、可进 git 版控”的人，跟 PowerPoint-MCP 走 .pptx 不同路。
-**备注**：TypeScript / React / Vite，`npx @open-slide/cli init` 起手。它是 agent-native 工具（agent 来写），不是 C3 那种建构 agent 的编排框架。
+**教什么**：为 coding agent 打造的 React 演示框架——用自然语言描述演示内容、让 Claude Code / Codex / Grok Build（原名 Cursor）写出 React slides；内附 `/create-slide`、`/slide-authoring` 两个 Claude Code Skill。
+**适合谁**：想让 agent 直接产出“代码就是演示文稿、可以用 git 管版本”的人，跟 PowerPoint-MCP 走 .pptx 不同路。
+**备注**：TypeScript / React / Vite，`npx @open-slide/cli init` 开始。它是 agent-native 工具（agent 来写），不是 C3 那种建构 agent 的编排框架。
 
 ### [tfriedel/claude-office-skills](https://github.com/tfriedel/claude-office-skills) ⭐⭐⭐
 
@@ -365,7 +365,7 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 </div>
 
 **教什么**：通过 Microsoft Graph API 操作 M365——Outlook、Teams、OneDrive、SharePoint。
-**适合谁**：用 M365 的企业用户——要 LLM 回信、查行事历、捞 OneDrive 档。
+**适合谁**：用 M365 的企业用户——要 LLM 回信、查日历、找 OneDrive 文件。
 **备注**：需要 Azure AD app registration；公司 IT 政策可能挡。
 
 ### [ryaker/outlook-mcp](https://github.com/ryaker/outlook-mcp) ⭐⭐⭐
@@ -403,7 +403,7 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 </details>
 ## 5. 开发协作（GitHub / Atlassian / Slack…）
 
-开发协作工具可能创建 issue、更新 PR 或发送消息；高影响操作保留人工核准。
+开发协作工具可能创建 issue、更新 PR 或发送消息；高影响操作保留人工批准。
 
 <details markdown="1">
 <summary>展开第 5 类精选项目</summary>
@@ -481,7 +481,7 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 
 **教什么**：用 Streamable HTTP 连接 Linear，查询或更新 issue、project 与 comment。
 **适合谁**：用 Linear 管 sprint 或 backlog，想从 Agent 查找与整理工作的人。
-**备注**：需要只读时使用官方 read-only 入口；写入模式会沿用登录者权限，修改状态或留言前要核准。
+**备注**：需要只读时使用官方 read-only 入口；写入模式会沿用登录者权限，修改状态或留言前要批准。
 
 ### [SaseQ/discord-mcp](https://github.com/SaseQ/discord-mcp) ⭐⭐⭐
 
@@ -709,7 +709,7 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 
 </div>
 
-**教什么**：让编程助手查看网页的加载速度、网络请求和控制台消息。
+**教什么**：让程序开发助手查看网页的加载速度、网络请求和控制台消息。
 **适合谁**：想找出网页为什么加载慢，或按下按钮却没有反应的开发者。
 **例子**：在测试页面请助手用 Chrome DevTools MCP 点击“保存”，再查看有没有发出请求，或在控制台看到错误信息。
 
@@ -891,7 +891,8 @@ Observability 工具能看到 trace 与 log；不要把 secret、个人信息或
 
 </details>
 <a id="10-媒体--流媒体youtube--spotify"></a>
-## 10. 媒体 / 串流（YouTube / Spotify）
+<a id="10-媒体--串流youtube--spotify"></a>
+## 10. 媒体 / 流媒体（YouTube / Spotify）
 
 媒体工具常受账号、地区、版权与 API 配额限制；先核对服务条款。
 
@@ -1359,7 +1360,8 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 ---
 
 </details>
-## 14. Multi-LLM Delegation Skills
+<a id="14-multi-llm-delegation-skills"></a>
+## 14. 把工作交给其他模型的 Skills
 
 委派工具要锁定文件、预算、验收与停止条件；另一个模型不会自动变成正确答案。
 

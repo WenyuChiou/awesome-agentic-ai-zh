@@ -42,8 +42,8 @@ an additional translated lesson.
 - Setup details, long code, alternatives, troubleshooting and full reference
   catalogs may be collapsed according to the page contract. Do not hide curated
   or required material just because it is long. Keep the first exercise action
-  directly copyable and visible; retain legitimate short Path A exceptions.
-- Examples retain the free/local Ollama path, optional Anthropic comparison,
+  directly copyable and visible; retain legitimate short local-version exceptions.
+- Examples retain the free local version (Ollama), an optional cloud version (Anthropic),
   budget guidance and stage return route where the existing contract requires
   them. Do not replace a practice default with a paid-only task.
 

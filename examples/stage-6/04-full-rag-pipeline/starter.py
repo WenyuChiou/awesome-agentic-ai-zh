@@ -1,4 +1,4 @@
-"""C2 練習 4：完整 RAG 流水線 — Path A（Ollama 預設、$0）。
+"""C2 練習 4：先找資料，再請模型回答（RAG）— 本機版（Ollama 預設、$0）。
 
 document → chunk → embed → top-k retrieve → LLM 生答案
 
@@ -11,7 +11,7 @@ document → chunk → embed → top-k retrieve → LLM 生答案
 驗證：
     python test.py
 
-預算：$0/run。Path B 用 Claude 生答案、見 starter_anthropic.py。
+預算：$0/run。雲端版用 Claude 生答案、見 starter_anthropic.py。
 """
 
 from __future__ import annotations

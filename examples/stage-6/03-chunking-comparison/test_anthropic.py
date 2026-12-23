@@ -1,4 +1,4 @@
-"""C2 練習 3 — Path B concept demo 載入檢查。"""
+"""C2 練習 3 — 選用版 concept demo 載入檢查。"""
 
 from __future__ import annotations
 

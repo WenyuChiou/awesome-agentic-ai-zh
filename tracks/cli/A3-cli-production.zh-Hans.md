@@ -62,7 +62,17 @@ git remote add origin 你的网址
 git push -u origin main
 ```
 
-刷新页面，看到 `shopping.py` 就成功了。要你登录？做法在页尾的“卡住了”。
+刷新页面，看到 `shopping.py` 就成功了。
+
+<details markdown="1">
+<summary>要你登录？照这样做</summary>
+
+- **跳出浏览器**　照画面登录就好。
+- **终端问 Username 和 Password**　GitHub 不收账号密码。建议装 [GitHub CLI](https://cli.github.com/)，执行 `gh auth login` 照画面做，再 push 一次。
+
+密码和密钥不要贴给助手。
+
+</details>
 
 <a id="cli-10"></a>
 ### 练习 2：请 GitHub 也跑一次测试
@@ -105,7 +115,7 @@ git pull
 ```text
 家人想要这个功能：
 食材今天或明天到期，
-清单就提醒「先用掉」。
+清单就提醒“先用掉”。
 后天以后的不用提醒，
 已经过期的也不用。
 
@@ -164,6 +174,13 @@ git commit -m "Remind me to use food soon"
 git push -u origin use-soon
 ```
 
+<details markdown="1">
+<summary>助手已经自己提交了？</summary>
+
+这时 `git diff` 是空的，改用 `git diff origin/main` 看它改了什么。没问题就直接执行最后一行。之后回 [B3](A2-cli-workflow.zh-Hans.md#cli-5) 看规则，把提交改成要先问你。
+
+</details>
+
 <a id="open-pr"></a>
 ### 练习 5：开 PR，确认检查真的有用
 
@@ -181,7 +198,15 @@ git push -u origin use-soon
 
 往下卷，等到 **Tests** 旁边出现绿色勾勾。
 
-**② 故意弄坏一次。** 在 PR 页切到 `use-soon` 分支，直接用网页编辑 `shopping.py`，最后加一行 `oops`，前面不要有空格，存到同一个分支。
+<details markdown="1">
+<summary>看不到 Tests，或它是红色的？</summary>
+
+- **看不到**　检查文件要在 `main` 里，路径是 `.github/workflows/tests.yml`。先存好检查文件，再开 PR。
+- **自己电脑上绿灯，GitHub 红灯**　点进去看是哪一题。常见原因是忘了把某个文件存进去。
+
+</details>
+
+**② 故意弄坏一次。** 在 PR 页点标题下方的 `use-soon`，直接用网页编辑 `shopping.py`，最后加一行 `oops`，前面不要有空格，存到同一个分支。
 
 你电脑上的检查管不到网页，所以存得进去。但是过一会儿，PR 会变成**红色叉叉**。点进去看，能找到 `NameError`。
 
@@ -253,7 +278,7 @@ git config core.hooksPath hooks
 三题都答得出来，交接就完成了。答不出来，代表说明还缺了什么，回去补上。
 
 <a id="只记住这个-production-安全循环"></a><a id="先走安全阶梯"></a><a id="只记得这个-production-安全循环"></a><a id="要多开一项权限吗先问三个问题"></a>
-## 想让它做更多？先问三个问题
+## 🔑 想让它做更多？先问三个问题
 
 - **它能碰到什么？** 多开一个文件夹、一个账号，都算。
 - **从哪里查它做过什么？** 差异、测试结果和 PR 都是记录。
@@ -355,13 +380,3 @@ Claude Code 和 Codex 都有官方的 GitHub Action，可以在 PR 上留言。�
 - 想把整套流程用在工作上，就做[结业专题](../../CAPSTONE.zh-Hans.md#track-a-project)“用助手比价”。
 - 想让助手操作网页，看[选修：操作网页](../../stages/08-agent-interfaces.zh-Hans.md)。
 - 想自己写一个助手，从 [C1](../../stages/03-tool-use-and-hello-agent.zh-Hans.md) 开始。
-
-<details markdown="1">
-<summary>卡住了？先看是哪一种</summary>
-
-- **`git push` 要你登录**　跳出浏览器，就照画面登录。终端只问 Username 和 Password 的话，GitHub 不收账号密码。建议装 [GitHub CLI](https://cli.github.com/)，执行 `gh auth login` 照画面做，再 push 一次。密码和密钥不要贴给助手。
-- **看不到 Tests**　检查文件要在 `main` 里，路径是 `.github/workflows/tests.yml`。先存好检查文件，再开 PR。
-- **本机绿灯、GitHub 红灯**　点进去看是哪一题。常见原因是忘了把某个文件存进去。
-- **助手自己提交了**　回 [B3](A2-cli-workflow.zh-Hans.md#cli-5) 看规则，再把提交改成要先问你。
-
-</details>

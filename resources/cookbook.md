@@ -17,9 +17,9 @@
 - 一份文件、研究筆記或文獻流程。
 - 一個在自己電腦上運作的 CLI Agent。
 
-你還會看到 **Skill（操作卡）**、**MCP Server（工具轉接站）** 和 **Coding Agent（程式代理）**。它們分別告訴 Agent 怎麼做、替 Agent 接上工具，以及代替你讀檔、改檔和檢查結果。
+你還會看到 **Skill（操作卡）**、**MCP Server（工具轉接站）** 和 **Coding Agent（程式開發助手）**。它們分別告訴 Agent 怎麼做、替 Agent 接上工具，以及代替你讀檔、改檔和檢查結果。
 
-## 🎯 先選一份 recipe
+## 🧭 先選一份 recipe
 
 <div align="center" markdown="1">
 
@@ -27,10 +27,10 @@
 |:---|:---|:---|
 | 讓 Claude 記住固定做法 | [1. 第一個 Skill](#1-寫你的第一個-skill) | 規則寫得太模糊 |
 | 讓 Agent 呼叫自己的 Python 工具 | [2. 第一個 MCP server](#2-寫你的第一個-mcp-server) | 把不該開的權限交出去 |
-| 產生 Word／Excel／PowerPoint／PDF | [3. Office Docs Workflow](#3-office-docs-workflow) | 沒有打開成品人工檢查 |
-| 從自己的資料得到有引用的答案 | [4. Gemini Notebook Workflow](#4-gemini-notebook-workflow) | 社群整合可能突然失效 |
-| 從 Zotero 搜尋或整理文獻 | [5. Zotero Workflow](#5-zotero-workflow) | 寫入前沒有預覽變更 |
-| 用本機模型協助修改程式 | [6. 本機 LLM＋CLI Agent](#6-本機-llm--cli-agent-快速-walkthrough) | 模型能力或電腦記憶體不足 |
+| 產生 Word／Excel／PowerPoint／PDF | [3. 產生文件](#3-產生-wordexcelpowerpoint-和-pdf) | 沒有打開成品人工檢查 |
+| 從自己的資料得到有引用的答案 | [4. Gemini Notebook](#4-問自己的資料答案附出處gemini-notebook) | 社群整合可能突然失效 |
+| 從 Zotero 搜尋或整理文獻 | [5. Zotero](#5-從-zotero-找文獻整理文獻) | 寫入前沒有預覽變更 |
+| 用本機模型協助修改程式 | [6. 本機模型](#6-用自己電腦上的模型改程式) | 模型能力或電腦記憶體不足 |
 
 </div>
 
@@ -41,7 +41,7 @@
 - **MCP Server（工具轉接站）**：把程式、資料或服務包成 Agent 能看懂的 tool、resource 或 prompt。
 - **Community Integration（社群整合）**：不是產品官方提供的橋接工具。可以很好用，但上游一改就可能壞。
 - **Model Runtime（模型執行環境）**：真正載入並執行模型的程式，例如 Ollama；它不是 Coding Agent。
-- **Coding Agent（程式代理）**：讀檔、改檔、跑指令並反覆檢查結果的助手，例如 Claude Code、OpenCode、Pi 或 Aider。
+- **Coding Agent（程式開發助手）**：讀檔、改檔、跑指令並反覆檢查結果的助手，例如 Claude Code、OpenCode、Pi 或 Aider。
 
 <details markdown="1">
 <summary>⏱️ 展開：時間、環境與安全底線</summary>
@@ -194,7 +194,8 @@ MCP v2 的高階 class 是 `MCPServer`，正確 import 是 `from mcp.server impo
 
 ---
 
-## 3. Office Docs Workflow
+<a id="3-office-docs-workflow"></a>
+## 3. 產生 Word、Excel、PowerPoint 和 PDF
 
 **成果：** 用一份測試資料產生文件，再用真正的 Office／PDF 閱讀器打開檢查。
 
@@ -252,7 +253,8 @@ Copy-Item -Recurse anthropic-skills-reference/skills/docx .claude/skills/docx
 
 ---
 
-## 4. Gemini Notebook Workflow
+<a id="4-gemini-notebook-workflow"></a>
+## 4. 問自己的資料，答案附出處（Gemini Notebook）
 
 **成果：** 放入自己的來源，取得有引用、可以回頭核對的答案。
 
@@ -312,9 +314,10 @@ notebooklm skill install
 
 ---
 
-## 5. Zotero Workflow
+<a id="5-zotero-workflow"></a>
+## 5. 從 Zotero 找文獻、整理文獻
 
-**成果：** 從本機 Zotero 找到文獻；需要寫入時，先看到並批准變更。
+**成果：** 從本機 Zotero 找到文獻；需要寫入時，先看到並核准變更。
 
 在 Zotero 開啟「Settings → Advanced → Allow other applications on this computer to communicate with Zotero」，再測試：
 
@@ -327,11 +330,11 @@ curl http://localhost:23119/api/
 
 本機 API（`http://localhost:23119/api/`）離線可用，不受 Web API 速率限制。啟用後，本機程式可以直接讀取你的文獻庫。請勿把連接埠開放給其他電腦。Zotero 10+ 支援 `POST`、`PUT`、`PATCH` 和 `DELETE`。
 
-寫入前，應用程式要從讀取回應取得 `Zotero-Server-ID`，用這個標頭向 `/api/local/authorize` 要求授權，並在每次寫入時帶上它。你在 Zotero 視窗批准後，程式會取得一把獨立於 Web API 的 **local API key**。這把金鑰能改動你有權編輯的文獻庫。
+寫入前，應用程式要從讀取回應取得 `Zotero-Server-ID`，用這個標頭向 `/api/local/authorize` 要求授權，並在每次寫入時帶上它。你在 Zotero 視窗核准後，程式會取得一把獨立於 Web API 的 **local API key**。這把金鑰能改動你有權編輯的文獻庫。
 
 1. 第一次只做讀取與搜尋。
 2. 寫入前列出預計新增、移動或刪除的項目。
-3. 讓使用者在 Zotero 視窗批准。
+3. 讓使用者在 Zotero 視窗核准。
 4. 練習後到 Settings → Advanced 按 **Clear Write Authorizations** 撤銷 remembered key。
 
 配合 [`WenyuChiou/zotero-skills`](https://github.com/WenyuChiou/zotero-skills) 時，可先複製這句：
@@ -345,7 +348,7 @@ curl http://localhost:23119/api/
 
 ```text
 準備把剛才的結果加入「agent-evals」collection。
-先列出要加入的 item key，保留原有分類。等我批准後再寫入。
+先列出要加入的 item key，保留原有分類。等我核准後再寫入。
 ```
 
 遇到 `403`，檢查本機 API 是否開啟。遇到 `401`，檢查寫入金鑰。`428` 表示缺少 `Zotero-Server-ID`。若因識別碼不符收到 `412`，先停止寫入，確認連到正確的文獻庫，再重新讀取資料。
@@ -354,7 +357,8 @@ curl http://localhost:23119/api/
 
 ---
 
-## 6. 本機 LLM + CLI Agent 快速 walkthrough
+<a id="6-本機-llm--cli-agent-快速-walkthrough"></a>
+## 6. 用自己電腦上的模型改程式
 
 **成果：** 讓 Coding Agent 使用你電腦上的模型，完成一個可用 Git 回復的小改動。
 
@@ -460,7 +464,7 @@ aider --model ollama_chat/gemma4:e4b
 <table align="center">
   <thead><tr><th scope="col">分類</th><th scope="col">Project／資源</th><th scope="col">適合做什麼</th><th scope="col">限制</th><th scope="col">評分</th></tr></thead>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Skills</th><td><a href="https://agentskills.io">Agent Skills standard</a></td><td>理解跨工具共用的 skill 格式</td><td>各產品仍有自己的擴充欄位</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Skills</th><td><a href="https://agentskills.io">Agent Skills standard</a></td><td>理解跨工具共用的 skill 格式</td><td>各產品仍有自己的擴充欄位</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
     <tr><td><a href="https://github.com/anthropics/skills">skills</a></td><td>閱讀成熟 skill 範例</td><td>四個文件技能各附 Apache-2.0 授權</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
   </tbody>
   <tbody>
@@ -493,6 +497,6 @@ aider --model ollama_chat/gemma4:e4b
 - [ ] 我看過成功路徑，也看過一次失敗訊息或錯誤輸出。
 - [ ] 我沒有提交 token、cookie、個人文件或未公開資料。
 - [ ] 我知道使用的是官方功能還是 Community Integration。
-- [ ] 任何寫入或大量改動都有 preview、diff 或人工批准。
+- [ ] 任何寫入或大量改動都有 preview、diff 或人工核准。
 
 接著回 [B4](../stages/05-claude-code-ecosystem.md) 選下一個能力；要找更多工具，進入 [MCP／Skills Catalog](mcp-skills-catalog.md)。

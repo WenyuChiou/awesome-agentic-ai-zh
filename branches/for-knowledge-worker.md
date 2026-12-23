@@ -135,7 +135,7 @@
 2. [Anthropic — Skills、Connectors 與 Plugins 統一目錄](https://support.claude.com/en/articles/14328846-browse-skills-connectors-and-plugins-in-one-directory)：先分清三種東西，不把安裝視為安全核准。
 3. [Google — 工作／學校帳號的 Gemini Connected Apps](https://support.google.com/gemini/answer/14959807?co=GENIE.Platform%3DDesktop&hl=en)：確認管理員、帳號與 Source 限制，並核對可能過時的回答。
 4. [Microsoft — Understand Copilot connectors](https://support.microsoft.com/en-us/microsoft-365-copilot/understand-copilot-connectors)：確認 connector 只會看到使用者原本有權限的內容。
-5. [Model Context Protocol — 官方 MCP Registry](https://modelcontextprotocol.io/registry/about)：Registry 目前是 Preview；metadata 與 namespace 驗證不是程式碼安全審查。
+5. [Model Context Protocol — 官方 MCP Registry](https://modelcontextprotocol.io/registry/about)：官方的 MCP Server 目錄，還在預覽（Preview）。上架只核對名稱和基本資料，不代表程式碼通過安全審查。
 6. [Zapier — Classic Zaps quick start guide](https://help.zapier.com/hc/en-us/articles/22234847450893-Zap-workflows-quick-start-guide)：用 trigger、action、測試與發布理解自動化的基本形狀。
 
 **選讀 · Gemini agent for business** 可從 Google Workspace 啟動多步任務。例如，先把 Gmail 裡的待辦整理進 Sheets，再由你核對。2026-12-09 起分批擴大到全球，開放時間依帳號與組織而異。可設定來處理重複任務的 **minis** 仍是預覽。([Google Cloud 說明](https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent)) <small>可用性查核 · 2026-12-11 UTC</small>
@@ -185,14 +185,16 @@
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">Skill 與協定入口</th><td><div data-field="entry"><strong><a href="https://github.com/obra/superpowers">superpowers</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">把腦力激盪、規劃與檢查做成可重用 Skill</div></td><td><div data-field="status">活躍；MIT</div><div data-field="limits">範例偏開發流程；它不是公司的人工核准關卡，使用前要改成你的規則</div></td></tr>
-<tr><td><div data-field="entry"><strong><a href="https://modelcontextprotocol.io/registry/about">官方 MCP Registry</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">查公開 MCP Server 的標準化 metadata</div></td><td><div data-field="status">Preview；官方 metadata 服務</div><div data-field="limits">驗證 namespace 不等於安全；它不是安全審查或推薦榜</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://modelcontextprotocol.io/registry/about">官方 MCP Registry</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">查公開 MCP Server 登記的名稱、版本和來源</div></td><td><div data-field="status">Preview；官方目錄</div><div data-field="limits">核對過名稱不等於安全；它不是安全審查或推薦榜</div></td></tr>
 </tbody>
 </table>
 </div>
 
+## 🙋 帳號、費用與常見問題
+
 <a id="可以建的流程按使用頻率"></a>
 <details markdown="1">
-<summary>🧪 展開：進階辦公流程與產品經理用法</summary>
+<summary>🧪 進階辦公流程與產品經理用法</summary>
 
 <div align="center" markdown="1">
 
@@ -209,11 +211,11 @@
 </details>
 
 <details markdown="1">
-<summary>🔐 展開：帳號、資料、權限與費用檢查</summary>
+<summary>🔐 帳號、資料、權限與費用檢查</summary>
 
 - 先問組織是否核准工具、帳號、地區與資料用途。
 - 只開工作需要的最小權限；讀取和寫入分開核准。
-- Secret 放在工具的 credential store 或環境變數，不貼進 prompt、文件或截圖。
+- 金鑰和密碼放在工具保管密碼的地方，不貼進對話、文件或截圖。
 - 用虛構或去識別資料測試；高風險的動作保留人工核准關卡。
 - 查看方案、執行次數、模型與儲存費用；設定預算提醒。
 - 不再使用時中止 workflow、撤銷連線並刪除不需要的測試資料。
@@ -221,7 +223,7 @@
 </details>
 
 <details markdown="1">
-<summary>🧯 展開：替代方案與排錯</summary>
+<summary>🧯 替代方案與排錯</summary>
 
 - 找不到資料：先確認自己能否直接打開 Source，再查帳號、日期範圍、同步與管理員設定。
 - 重複建立任務：檢查 trigger 是否會被自己的 action 再次觸發，加入唯一 ID 或去重條件。

@@ -15,8 +15,8 @@ Two failure modes are pinned here because both were hit while building this:
   2. Over-eager flagging. Traditional characters are legitimate inside code blocks,
      inside markdown link targets (an anchor pointing at a zh-TW heading MUST keep that
      heading's Traditional spelling or the link 404s), in the locale proper name
-     繁體中文, and in the shields.io badge block that is byte-identical across all three
-     READMEs on purpose. Each exemption has a test.
+     繁體中文, and in the shields.io language badges that all three READMEs share.
+     Each exemption has a test.
 
 Run:  python scripts/test_hans_chars.py     (plain asserts, no pytest needed)
  or:  pytest scripts/test_hans_chars.py

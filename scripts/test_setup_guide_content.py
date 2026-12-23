@@ -43,12 +43,14 @@ NATIVE_INSTALLERS = (
 # Tracks are A, B and C, so the setup steps use numbers.
 STEPS = {
     "zh-TW": ("步驟 1", "步驟 2", "步驟 3", "選做 — 第一次開 Claude Code", "選做 — 建立第一個 Skill"),
-    "en": ("Step 1", "Step 2", "Step 3", "Optional — Open Claude Code", "Optional — Create Your First Skill"),
+    "en": ("Step 1", "Step 2", "Step 3", "Optional — Open Claude Code", "Optional — Create your first Skill"),
     "zh-Hans": ("步骤 1", "步骤 2", "步骤 3", "选做 — 第一次打开 Claude Code", "选做 — 建立第一个 Skill"),
 }
+# The site lists these titles one under another, so every step has its own picture.
+STEP_MARKS = "🔑📦💻🤖🛠"
 VENV_HEADINGS = {
     "zh-TW": "### 做 C1 之前：建立虛擬環境\n",
-    "en": "### Before C1: Create a Virtual Environment\n",
+    "en": "### Before C1: create a virtual environment\n",
     "zh-Hans": "### 做 C1 之前：建立虚拟环境\n",
 }
 LEGACY_ANCHORS = {
@@ -74,10 +76,34 @@ LEGACY_ANCHORS = {
         "e--第一个-skill-示例约-5-分钟stage-53-会用到",
     ),
 }
+# The titles before the steps got numbers: "A — …" to "E — …".
+LETTER_ANCHORS = {
+    "zh-TW": (
+        "-a--拿到第一把-api-key",
+        "-b--裝好-python-執行環境",
+        "-c--跑第一個-hello-claudepy",
+        "-d--第一次開-claude-code",
+        "-e--建立第一個-skill",
+    ),
+    "en": (
+        "-a--get-your-first-api-key",
+        "-b--set-up-the-python-runtime",
+        "-c--run-your-first-hello-claudepy",
+        "-d--open-claude-code-for-the-first-time",
+        "-e--create-your-first-skill",
+    ),
+    "zh-Hans": (
+        "-a--拿到第一把-api-key",
+        "-b--装好-python-运行环境",
+        "-c--跑第一个-hello-claudepy",
+        "-d--第一次打开-claude-code",
+        "-e--建立第一个-skill",
+    ),
+}
 
 
 def _step(locale: str, number: int) -> str:
-    return f"## 🛠 {STEPS[locale][number - 1]} "
+    return f"## {STEP_MARKS[number - 1]} {STEPS[locale][number - 1]} "
 
 
 def _without_details(text: str) -> str:
@@ -115,10 +141,10 @@ def test_visible_beginner_path_keeps_choices_terms_practice_and_exit(
 
     positions = [
         visible.index("## 📌"),
-        visible.index("## 🚪"),
+        visible.index("## 🧭"),
         visible.index("## 🧩"),
         visible.index("## 📚"),
-        *(visible.index(f"## 🛠 {step}") for step in STEPS[locale]),
+        *(visible.index(f"## {mark} {step}") for mark, step in zip(STEP_MARKS, STEPS[locale], strict=True)),
         visible.index("## ✅"),
     ]
     assert positions == sorted(positions)
@@ -157,8 +183,12 @@ def test_legacy_chooser_and_all_published_a_to_e_anchors_remain_exact(
         "en": "-choose-one-door-first",
         "zh-Hans": "-先选一扇门",
     }
-    a, b, c, d, e = LEGACY_ANCHORS[locale]
-    assert explicit == (chooser[locale], a, b, "install-python", "stage-3", c, d, e)
+    # The last title gained a picture. Links from before that still land on it.
+    last = {"zh-TW": "接下來去哪", "en": "where-to-go-next", "zh-Hans": "接下来去哪"}
+    a, b, c, d, e = zip(LEGACY_ANCHORS[locale], LETTER_ANCHORS[locale], strict=True)
+    assert explicit == (
+        chooser[locale], *a, *b, "install-python", "stage-3", *c, *d, *e, last[locale],
+    )
     assert re.search(r'<a id="install-python"></a>\s+' + re.escape(_step(locale, 2)), text)
     assert re.search(r'<a id="stage-3"></a>\s+' + re.escape(VENV_HEADINGS[locale]), text)
 
@@ -227,7 +257,7 @@ def test_secret_setup_is_copyable_and_gitignore_precedes_env_creation(
     locale: str, page: Path
 ) -> None:
     text = page.read_text(encoding="utf-8")
-    exercise = text[text.index(_step(locale, 3)) : text.index(f"## 🛠 {STEPS[locale][3]}")]
+    exercise = text[text.index(_step(locale, 3)) : text.index(_step(locale, 4).rstrip())]
     assert exercise.index(".gitignore") < exercise.index("PASTE_YOUR_KEY_HERE")
     assert "ANTHROPIC_API_KEY=PASTE_YOUR_KEY_HERE" in exercise
     assert "uv run --python 3.12 --with anthropic --with python-dotenv" in exercise
@@ -302,12 +332,14 @@ def test_freshness_config_enrols_setup_guide_fact_pack_and_page() -> None:
 
 
 def test_readme_router_no_longer_promises_a_fixed_setup_time() -> None:
-    for page in READMES.values():
+    first_install = {"zh-TW": "第一次安裝工具", "en": "First install?", "zh-Hans": "第一次安装工具"}
+    for locale, page in READMES.items():
         text = page.read_text(encoding="utf-8")
         lines = "\n".join(line for line in text.splitlines() if "setup-guide" in line)
         assert "30-45" not in lines and "30–45" not in lines
-        assert "CLI Agent" in lines
-        assert "API" in lines
+        # Say who needs the guide without opening anything.
+        visible = re.sub(r"<details\b[^>]*>.*?</details>", "", text, flags=re.DOTALL)
+        assert first_install[locale] in next(line for line in visible.splitlines() if "setup-guide" in line)
 
 
 def test_maintainer_docs_keep_required_resources_visible_and_catalogs_secondary() -> None:

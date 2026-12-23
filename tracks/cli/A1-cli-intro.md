@@ -4,7 +4,7 @@
 
 <a id="a1--請助手改一行改錯了怎麼還原"></a><a id="a1--選一個-cli-agent安全地完成第一個小任務"></a>
 
-> [← 回主路線 README](../../README.md) · **路線 B · 用 Coding agent 開發** · [下一站：B2](code-and-test.md)
+> <a href="../../stages/tools-and-skills.md">← Stage 3 工具與技能</a> · **路線 B · 用 Coding agent 開發** · [下一站：B2](code-and-test.md)
 
 <!-- freshness: canonical=tracks/cli/A1-cli-intro.md; verified_on=2026-12-18; scope=cli-tools,access,permissions,maintenance; max_age_days=90 -->
 
@@ -31,7 +31,7 @@
 <a id="你現在只要做這件事"></a>
 <a id="choose-cli"></a>
 <a id="依現有條件選入口"></a><a id="你平常在哪裡工作"></a>
-## 你想在哪裡用？
+## 🧭 你想在哪裡用？
 
 挑你已經有帳號的那一家就好，做法都一樣。
 
@@ -39,7 +39,7 @@
 
 <img src="../../resources/ui/course/terminal.webp" width="28" height="28" alt="" align="middle" /> **終端機**　在視窗裡打指令，叫**命令列介面（Command-Line Interface，CLI）**。例如 Claude Code、Codex CLI、OpenCode、Copilot CLI、Antigravity CLI。
 
-只有手機或聊天 App？建議走[路線 A](../../branches/for-everyday-users.md)，不用改檔案。
+只有手機或聊天 App？建議走[路線 A](../../branches/for-everyday-users.md)。
 
 ## 🧩 先認識五個核心詞
 
@@ -94,15 +94,17 @@
 
 ## 🛠 動手練習
 
+> **安全提醒**　密碼、金鑰和登入資料別貼進對話，也別存進專案。
+
 <a id="practice-copy"></a>
 ### 練習 1：先看，不改
 
-**① 拿到練習資料夾。** 下載 [shopping-list.zip](../../examples/shopping-list/shopping-list.zip)，解壓縮後放到桌面。**壓縮檔先別刪**，等一下要靠它還原。
+**① 拿到練習資料夾。** 下載 [shopping-list.zip](../../examples/shopping-list/shopping-list.zip)，解壓縮後放到桌面。**壓縮檔先別刪**，還原要用。
 
-裡面有說明檔 `README.txt`、程式 `shopping.py` 和測試 `test_shopping.py`。這一站只會改說明檔。
+打開要看得到說明檔 `README.txt`、程式 `shopping.py` 和測試 `test_shopping.py`。Windows 常多包一層資料夾，用裡面那層。這一站只改說明檔。
 
 <a id="permission-modes"></a>
-**② 只開這個資料夾，設成唯讀。** 光說「先別改」擋不住它，要在設定裡選。用終端機的話，先輸入 `cd` 和一個空格，把資料夾拖進視窗，按 Enter 進去。
+**② 只開這個資料夾，設成唯讀。** 光說「先別改」擋不住它，要在設定裡選。用終端機的話，先輸入 `cd` 和一個空格，把資料夾拖進視窗，按 Enter。
 
 | 助手 | 怎麼選「只看，不改」 |
 |:---|:---|
@@ -156,7 +158,7 @@ README.txt 哪一行
 | 助手 | 怎麼換 | 改檔前會先問你嗎 |
 |:---|:---|:---|
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="middle" /> Claude Code | 它在問計畫的話，先按 `Esc`。再按 `Shift+Tab`，直到出現 `manual mode on` | 會 |
-| <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> Codex CLI | 輸入 `/permissions`，選 **Read Only**（同意後就能改） | 會，同意一次可能改好幾處 |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> Codex CLI | 輸入 `/permissions`，選 **Read Only** | 會，你同意才改。一次可能改好幾處 |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> ChatGPT 桌面版的 Codex | 再輸入一次 `/plan` | 不會 |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/grok.png" alt="" width="24" height="24" align="middle" /> Grok Build（原 Cursor） | 改選 **Agent** | 不會 |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="middle" /> Copilot（VS Code） | 改選 **Agent** | 不會 |
@@ -189,13 +191,13 @@ README.txt 哪一行
 改完列出前後差異。
 ```
 
-**③ 自己打開檔案看。** 前三行要跟原來一樣，第 4 行變成 `python shopping.py`。助手說「改好了」不算數，檔案裡看到才算。
+**③ 自己打開檔案看。** 前三行要跟原來一樣，第 4 行變成 `python shopping.py`。助手說「改好了」不算數，看到才算。
 
 **④ 練習還原。** 從壓縮檔再拿一份原來的 `README.txt`，蓋掉改過的。打開看，第 4 行又變回 `shoping.py`，就還原成功了。
 
 很多助手也有撤銷按鈕，但執行過的指令救不回來。
 
-**⑤ 再改一次，這次留著。** 重貼第 ② 步的那段，再檢查一次。下一站會接著用。
+**⑤ 再改一次，這次留著。** 重貼第 ② 步那段，再檢查一次。下一站會接著用。
 
 <a id="cli-2下次還要提醒它別猜時間嗎"></a><a id="cli-2"></a>
 <a id="動手練習-cli-2讓專案規則被正確讀到"></a>
@@ -215,7 +217,7 @@ README.txt 哪一行
 
 能接哪家模型、怎麼設定權限，看 [CLI 助手指南](../../resources/cli-agents-guide.md)。
 
-星號代表這份教材的推薦度。先看跟你有關的 `⭐⭐⭐⭐⭐` 項目就好。**沙箱**（Sandbox）會限制助手能碰哪些檔案。
+星號代表這份教材的推薦度。先看跟你有關的 `⭐⭐⭐⭐⭐` 就好。**沙箱**（Sandbox）會限制助手能碰哪些檔案。
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="精選 Coding agent" data-stage-projects="true">
 <table align="center">
@@ -254,5 +256,3 @@ README.txt 哪一行
 - [ ] 我還原過一次，再把正確的版本留下來。
 
 說明檔修好了，程式算出來的清單對嗎？到 [B2](code-and-test.md) 用測試檢查。
-
-> **安全提醒**　密碼、金鑰和登入資料別貼進對話，也別存進專案。

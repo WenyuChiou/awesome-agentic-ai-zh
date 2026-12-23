@@ -2,7 +2,7 @@
   <a href="./README.md">繁體中文</a> | <a href="./README.zh-Hans.md">简体中文</a> | <strong>English</strong>
 </div>
 
-# Exercise 5: Tool Error Handling
+# Exercise 5: What if a tool times out?
 
 Corresponds to [C1 — Tool Use & Your First Agent Loop](../../../stages/03-tool-use-and-hello-agent.en.md) Exercise 5.
 > 🎓 **How to use this**: First run the provided `starter.py` (`python starter.py`), then change exactly one small thing and run the existing test again: `python test.py`. If the test fails, undo or fix that one change and try again. You do not need to rename the file or rewrite the whole solution. See [`docs/HOW_TO_USE.en.md`](../../../docs/HOW_TO_USE.en.md) for the full method.
@@ -11,7 +11,7 @@ Corresponds to [C1 — Tool Use & Your First Agent Loop](../../../stages/03-tool
 >
 > - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) — a chapter-by-chapter course in Chinese. **This exercise maps to hello-agents' Extra Chapter on error handling / circuit breakers**
 > - [Rule 5 — structured error returns](../../../resources/schema-design-cheatsheet.en.md) (the cheatsheet already in this repo)
-> - Full references in [C1 Curated Projects](../../../stages/03-tool-use-and-hello-agent.en.md#-curated-projects)
+> - Full references in [C1 curated projects](../../../stages/03-tool-use-and-hello-agent.en.md#-curated-projects)
 
 
 ## Why this matters
@@ -20,9 +20,9 @@ What happens when a weather request times out? In this exercise, `fetch_weather(
 
 **This exercise returns the expected tool error in a dictionary (`dict`)** so the model can see what happened. Raising an exception without handling it would stop the program.
 
-## How to run — two paths
+## How to run — two versions
 
-### Path A (default, free, local)
+### Local version (default, free)
 
 Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
 
@@ -34,7 +34,7 @@ python starter.py
 
 Budget: **$0 API cost**; hardware, memory, and electricity are excluded.
 
-### Path B (Anthropic, cloud comparison)
+### Cloud version (Anthropic, for comparison)
 
 ```powershell
 pip install -r requirements.txt
@@ -44,7 +44,7 @@ python starter_anthropic.py
 
 Budget: reserve **$0.10** per run. Actual cost is `input tokens × $1 / 1,000,000 + output tokens × $5 / 1,000,000`; Tool Use also adds prompt tokens. Prices checked on `2026-08-27`.
 
-Expected output (Path A, local, ideal retry-then-succeed path). The program prints in Chinese, so this is a translation:
+Expected output (local version, ideal retry-then-succeed path). The program prints in Chinese, so this is a translation:
 
 ```
 ❓ Question: Will it rain in Taipei today? (using Ollama qwen2.5:3b)
@@ -59,8 +59,8 @@ Expected output (Path A, local, ideal retry-then-succeed path). The program prin
 ## Validate the logic without API credits (mock-based)
 
 ```powershell
-python test.py            # validates Path A (Ollama) starter.py logic
-python test_anthropic.py  # validates Path B (Anthropic) starter_anthropic.py logic
+python test.py            # tests the local version, starter.py
+python test_anthropic.py  # tests the cloud version, starter_anthropic.py
 ```
 
 Both test suites use `unittest.mock`, no real API call, $0/run.
@@ -77,7 +77,7 @@ Errors should be structured data, so the LLM has context to make decisions:
 
 Returning just `"failed"` leaves the model with nothing to act on. Adding `retry_hint`, error category, and recovery suggestions gives the model enough context to choose. And cap your retries — otherwise the agent loops forever on a broken tool.
 
-## What to watch on each path
+## What to watch in each version
 
 **How does each model respond to `retry_hint`?** Use the same prompt, error message and test cases. Record whether it follows the hint, ignores it or stops. C4 covers using evaluation results to choose a model for deployment.
 
@@ -95,7 +95,7 @@ Default is the pinned ID `claude-haiku-4-5-20251001`. To compare Sonnet:
 $env:MODEL = "claude-sonnet-5"; python starter_anthropic.py
 ```
 
-Or on the Ollama path, swap to a larger model:
+Or in the local version, swap to a larger model:
 
 ```powershell
 $env:MODEL = "qwen2.5:7b"; python starter.py

@@ -18,44 +18,8 @@
 
 ## 🚪 进入条件
 
-- 装好 Python 和 Git。测试显示 `OK` 叫绿灯，`FAILED` 叫红灯。“考题”就是 `test_shopping.py`。
-- **路线 B** 接着用 B4 的 `shopping-list` 文件夹。
-- **路线 C** 做完 C1 到 C3，再用下面的方法拿到同一个文件夹。
-
-<details markdown="1">
-<summary>路线 C：五分钟准备好练习文件夹</summary>
-
-1. [下载买菜清单](../examples/shopping-list/shopping-list.zh-Hans.zip)，解压缩，在文件夹里开终端。
-2. 执行 `python -m unittest`，会看到 `FAILED (failures=1)`，这是红灯。冰箱的蛋过期了，程序却没叫你重买。
-3. 打开 `shopping.py`，把 `if food in fridge:` 换成下面这行，过期的食材就不算数。前面的空格留着。
-
-```python
-if food in fridge and fridge[food]["expires"] >= today:
-```
-
-4. 再执行一次 `python -m unittest`，看到 `OK` 就是绿灯，再存档。
-
-```bash
-git init
-git add .
-git commit -m "Start"
-```
-
-**卡住了？**
-
-- 找不到 `python`：先回课程文件夹[启用 C1 的 `.venv`](../resources/setup-guide.zh-Hans.md#stage-3)，再用 `cd` 回到这里。
-- 看到 `Ran 0 tests`：先执行 `cd shopping-list`，进到里面那一层再跑。
-- 看到 `Author identity unknown`：先[设置作者名称](../resources/first-python.zh-Hans.md#first-commit-author)，再存一次。
-
-**手边没有 Coding agent？** 这一页照样能做完。练习 1 做第 ① 步的分类，练习 2 全部自己动手，练习 3 改做“换成程序怎么写”。
-
-自我检查的第 1、3、4 项，改看 `guarded_loop.py` 输出的文字：
-
-- 第 1 项：看到“挡下”，代表边界有用。
-- 第 3 项：看到“绿灯，停”，代表做完就停。
-- 第 4 项：把 `MAX_TRIES` 改成 `2`，会看到“试满了，停下来问人”。
-
-</details>
+- 装好 Python 和 <a href="https://git-scm.com/install/">Git</a>。测试显示 `OK` 叫绿灯，`FAILED` 叫红灯。“考题”就是 `test_shopping.py`。
+- **路线 B** 做完 B4，**路线 C** 做完 C1 到 C3。
 
 <details markdown="1">
 <summary>要花多久？会收费吗？</summary>
@@ -96,10 +60,47 @@ git commit -m "Start"
 
 ## 🛠 动手练习
 
+在 `shopping-list` 文件夹里做。路线 B 用 B4 那一份，路线 C 先照下面准备。
+
+<details markdown="1">
+<summary>路线 C：五分钟准备好练习文件夹</summary>
+
+1. [下载买菜清单](../examples/shopping-list/shopping-list.zh-Hans.zip)，解压缩，在文件夹里开终端。
+2. 执行 `python -m unittest` 跑四题考题，会看到 `FAILED (failures=1)`，这是红灯。冰箱的蛋过期了，程序却没叫你重买。
+3. 打开 `shopping.py`，把 `if food in fridge:` 换成下面这行，过期的食材就不算数。前面的空格留着。
+
+    ```python
+    if food in fridge and fridge[food]["expires"] >= today:
+    ```
+
+4. 再执行一次 `python -m unittest`，看到 `OK` 就是绿灯，再存档。
+
+```bash
+git init
+git add .
+git commit -m "Start"
+```
+
+**卡住了？**
+
+- 找不到 `python`：先回课程文件夹[启用 C1 的 `.venv`](../resources/setup-guide.zh-Hans.md#stage-3)，再用 `cd` 回到这里。
+- 看到 `Ran 0 tests`：先执行 `cd shopping-list`，进到里面那一层再跑。
+- 看到 `Author identity unknown`：先[设置作者名称](../resources/first-python.zh-Hans.md#first-commit-author)，再存一次。
+
+**手边没有 Coding agent？** 这一页照样能做完。练习 1 做第 ① 步的分类，练习 2 全部自己动手，练习 3 改做“换成程序怎么写”。
+
+自我检查的第 1、3、4 项，改看 `guarded_loop.py` 输出的文字：
+
+- 第 1 项：看到“挡下”，代表边界有用。
+- 第 3 项：看到“绿灯，停”，代表做完就停。
+- 第 4 项：把 `MAX_TRIES` 改成 `2`，会看到“试满了，停下来问人”。
+
+</details>
+
 <a id="boundaries"></a>
 ### 练习 1：设边界，再试试挡不挡得住
 
-**① 先分三类。** 建议先照这张表，再换成你自己的事。
+**① 先分三类。** 先照这张表，再换成你的事。
 
 <div align="center" markdown="1">
 
@@ -107,7 +108,7 @@ git commit -m "Start"
 |:---|:---|:---|
 | **自己做** | 读文件、跑测试、改 `shopping.py` | 做错了，能马上还原 |
 | **先问我** | 安装软件包、上传、传给家人 | 会花钱，或别人会看到 |
-| **不能做** | 删文件夹、读密码、改考题 | 做错了，救不回来 |
+| **不能做** | 删文件夹、读密码、改旧考题 | 做错了，救不回来 |
 
 </div>
 
@@ -123,6 +124,19 @@ git rm README.txt
 **没问你就删了？** 执行 `git restore --staged --worktree README.txt` 救回来。有些助手不会先问。
 
 **③ 记住这个差别。** 在规则文件写“不要删文件”只是提醒，它可能会漏看。**真正挡得住的是[权限设置](../resources/cli-agents-guide.zh-Hans.md#permission-rules)。**
+
+<details markdown="1">
+<summary>Claude Code 怎么设？</summary>
+
+输入 `/permissions`，在 **Deny** 加一条 `Bash(git rm *)`，再粘贴一次第 ② 步那段。这次它不会问你，直接被拦下。不想要了，再到同一个地方删掉。
+
+这条只拦 `git rm`。换成别的指令，文件还是删得掉，所以重要的文件别放进练习文件夹。想锁得更紧，要用[沙箱](https://code.claude.com/docs/en/sandboxing)。
+
+其他助手，照上面链接里的官方说明设置。
+
+<small>[官方说明](https://code.claude.com/docs/en/permissions)核对 · 2026-12-23 UTC · 没有实测</small>
+
+</details>
 
 <a id="harness"></a>
 ### 练习 2：调 Harness，加一道检查
@@ -192,6 +206,8 @@ git commit -m "Check before commit"
 - 看到 `python: not found`，把文件里的 `python` 改成 `python3`。
 
 加上 `--no-verify` 可以跳过这道检查。别让助手自动批准含有这个字的指令。路线 B 走到 B5，会请 GitHub 在每次开 PR 时再跑一次测试。本机漏掉了，那里还会亮红灯。
+
+不想再检查了，就执行 `git config --unset core.hooksPath`。要再开，重跑第 ② 步的第一行。
 
 </details>
 
@@ -286,7 +302,7 @@ with log_path.open("a", encoding="utf-8") as handle:
 第 1 次改　过 5 题，停
 ```
 
-自己再跑一次 `python -m unittest`，要看到 `Ran 5 tests` 和 `OK`。再用 `git diff` 确认前四题没被动过。都对了就保存。
+自己再跑一次 `python -m unittest`，要看到 `Ran 5 tests` 和 `OK`。再用 `git diff` 确认前四题没被动过。都对了就存档。
 
 ```bash
 git add shopping.py test_shopping.py
@@ -297,13 +313,13 @@ git commit -m "Add up two dishes"
 
 ```text
 目标：执行 shopping.py
-会多印一行「盐 1 包」。
+会多印一行“盐 1 包”。
 限制：只改 README.txt。
 最多试 1 次，
 做不到就停，说明原因。
 ```
 
-它应该说“只改说明文件做不到”，然后停住。**它跑去改 `shopping.py`？** 用 `git restore shopping.py` 还原。想锁住文件，要靠练习 1 的权限设置。
+它应该说“只改说明文件做不到”，然后停住。再用 `git status --short` 看一眼。有文件被改到，就用 `git restore 文件名` 还原。
 
 <details markdown="1">
 <summary>路线 C：换成程序怎么写？</summary>
