@@ -708,6 +708,7 @@ def test_a_long_chinese_title_breaks_between_phrases():
     assert phrases("先試一次…再說") == ["先試一次…", "再說"]
     assert phrases("先準備一封信和一列資料") == ["先準備一封信", "和一列資料"]
     assert phrases("讓助手操作網頁和電腦") == ["讓助手操作網頁", "和電腦"]
+    assert phrases("先確認你有哪些子助手可用") == ["先確認你有", "哪些子助手可用"]
     # 和 and 寫成 inside a longer word stay whole: 和平, 溫和, 改寫成.
     assert phrases("讓團隊和平共處的規則") == ["讓團隊和平共處的規則"]
     assert phrases("讓語氣保持溫和的三個方法") == ["讓語氣保持溫和的", "三個方法"]
