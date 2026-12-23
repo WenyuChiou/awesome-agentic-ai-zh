@@ -353,7 +353,8 @@ for label, prompt in PROMPTS.items():
     input_count = 0
     output_tokens = []
     for _ in range(20):
-        msg = client.messages.create(model="claude-haiku-4-5", max_tokens=80, temperature=1.0,
+        # The Anthropic 1.x package has no temperature setting, so this uses the default
+        msg = client.messages.create(model="claude-haiku-4-5", max_tokens=80,
                                      messages=[{"role": "user", "content": prompt}])
         input_count += msg.usage.input_tokens
         total_out += msg.usage.output_tokens
@@ -869,7 +870,7 @@ If an official source gives no reliable public number, the table says “Not pub
 
 Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation update, not a live API evaluation. Existing exercise defaults are unchanged. Before migrating, check thinking-block compatibility, prefix validation, computer-use tools, and advisor model pairing.
 
-**Haiku 5.5 (released 2026-10-07)** suits classification, summarization, and narrowly scoped subagents; evaluate Sonnet/Opus for complex coding agents. Its fixed API ID is `claude-haiku-5-5`, without a date suffix or separate alias. Exercises 1 and 3 use 5.5; the temperature exercise and cross-stage examples retain a Haiku 4.5 compatibility baseline. With adaptive thinking enabled by default, select text by block `type`, preserve thinking blocks, and recount tokens; an ID-only swap is insufficient. See the [announcement](https://www.anthropic.com/claude-haiku-5-5) and [Haiku 5.5 migration guide](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide).
+**Haiku 5.5 (released 2026-10-07)** suits classification, summarization, and narrowly scoped subagents; evaluate Sonnet/Opus for complex coding agents. Its fixed API ID is `claude-haiku-5-5`, without a date suffix or separate alias. Exercises 1 and 3 use 5.5; Exercise 2 and cross-stage examples retain a Haiku 4.5 compatibility baseline. With adaptive thinking enabled by default, select text by block `type`, preserve thinking blocks, and recount tokens; an ID-only swap is insufficient. See the [announcement](https://www.anthropic.com/claude-haiku-5-5) and [Haiku 5.5 migration guide](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide).
 
 <small>Checked · Haiku · 2026-10-08 UTC · Fable / Mythos · 2026-11-09 UTC · Opus / Sonnet 5.6 · 2026-12-22 UTC</small>
 

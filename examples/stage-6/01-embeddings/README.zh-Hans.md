@@ -34,7 +34,7 @@
 <a id="-先直接跑-path-a本机免费"></a>
 ## ▶️ 先直接跑本地版（免费）
 
-在项目的 `examples/stage-6/01-embeddings` 文件夹打开终端。新开的窗口要先[激活 `.venv`](../../../resources/setup-guide.zh-Hans.md#stage-3)，再粘贴命令。
+在项目最外层打开终端，先[激活 `.venv`](../../../resources/setup-guide.zh-Hans.md#stage-3)，再输入 `cd examples/stage-6/01-embeddings`。接着粘贴命令。
 
 ```powershell
 pip install -r requirements.txt

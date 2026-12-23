@@ -36,7 +36,7 @@
 <a id="-path-a-ollama-local-and-free"></a>
 ## ▶️ Local version (Ollama, free)
 
-Open a terminal in the project folder `examples/stage-6/04-full-rag-pipeline`. In a new window, first [activate `.venv`](../../../resources/setup-guide.en.md#stage-3). Then paste the commands.
+Open a terminal in the project folder that contains `stages` and `examples`. [Activate `.venv`](../../../resources/setup-guide.en.md#stage-3), then run `cd examples/stage-6/04-full-rag-pipeline`. Now paste the commands.
 
 Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
 

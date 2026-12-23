@@ -19,7 +19,7 @@
 ## 🚪 进入条件
 
 - 做完[上一页](harness-and-loop.zh-Hans.md)，看得懂红灯和绿灯，会用 Git 存档和还原。
-- 没有 Coding agent 也能做。把内容粘贴到任何聊天助手，一样能请它挑错。
+- 没有 Coding agent？把内容粘贴到任何聊天助手，请它挑错。
 
 <details markdown="1">
 <summary>要花多久？会收费吗？</summary>
@@ -92,7 +92,7 @@ def to_buy(recipe, fridge, today):
     return result
 ```
 
-**② 先看它有多像对的。**
+**② 先看它有多像对的。** 找不到 `python`？改用 `uv run python`。
 
 ```bash
 python -m unittest

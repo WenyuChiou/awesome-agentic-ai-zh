@@ -117,6 +117,8 @@ tool-calling-tutor/
 python examples/stage-5/tool-calling-tutor/evals/check_evals.py
 ```
 
+用 `uv` 裝 Python 的話，把 `python` 換成 `uv run --python 3.12 python`。
+
 看到 `PASS: 5/5`，表示五個案例都寫了預期行為，連到的參考檔案也都找得到。這一步不會呼叫模型。想評估模型的實際回答，可以再看 [promptfoo](https://github.com/promptfoo/promptfoo)。這份 `evals.json` 是給本範例用的。
 
 ## 跟其他資源的關係

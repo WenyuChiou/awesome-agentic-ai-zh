@@ -20,6 +20,8 @@
 python starter.py
 ```
 
+用 `uv` 装 Python 的话，把 `python` 换成 `uv run --python 3.12 python`。第二步也一样。
+
 你会看到原版 `3/6`、加入示例后 `6/6`。这些是程序内置的固定答案，用来教你看懂流程；**它不是模型排行榜，也不能证明示例每次都会加分。**
 
 ## 第二步：确认程序没有计算错误
@@ -44,6 +46,8 @@ ollama pull gemma4:e4b
 python starter.py --live
 ```
 
+用 `uv` 装 Python 的话，跳过 `pip` 那行，把 `python` 都换成 `uv run --python 3.12 --with-requirements requirements.txt python`。
+
 程序会调用本地模型 12 次：六题运行原版，再用同六题运行改进版。API 费用为 `$0`，但会使用你的电脑时间和电力。小模型的分数每次可能不同，这正是要用固定题目反复测试的原因。
 
 </details>
@@ -63,6 +67,8 @@ Windows PowerShell 可改用：
 $env:ANTHROPIC_API_KEY = "sk-ant-..."
 python starter_anthropic.py --live
 ```
+
+用 `uv` 装 Python 的话，跳过 `pip` 那行，把 `python` 都换成 `uv run --python 3.12 --with-requirements requirements.txt python`。
 
 默认模型是 `claude-haiku-4-5`。这个短 prompt 的单次调用预计低于 `$0.001`，12 次预计低于 `$0.01`；实际费用取决于 token 数量和当时的官方价格。第一次请先设置 `$0.05` 总上限；价格以 [Anthropic 官方定价](https://platform.claude.com/docs/en/about-claude/pricing) 为准。
 

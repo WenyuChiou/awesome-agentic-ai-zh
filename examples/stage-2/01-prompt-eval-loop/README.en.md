@@ -20,6 +20,8 @@ Run this in the project folder `examples/stage-2/01-prompt-eval-loop`:
 python starter.py
 ```
 
+If you installed Python with `uv`, replace `python` with `uv run --python 3.12 python`. Do the same in Step 2.
+
 You will see `3/6` for the original and `6/6` after adding examples. These are fixed answers built into the program to teach the workflow; **this is not a model leaderboard and does not prove that examples will improve the score every time.**
 
 ## Step 2: Confirm that the program calculates correctly
@@ -44,6 +46,8 @@ ollama pull gemma4:e4b
 python starter.py --live
 ```
 
+If you installed Python with `uv`, skip the `pip` line and replace each `python` with `uv run --python 3.12 --with-requirements requirements.txt python`.
+
 The program calls the local model 12 times: six questions with the original prompt, then the same six with the improved prompt. API cost is `$0`, but it uses your computer's time and electricity. A small model's score may differ from run to run, which is exactly why fixed questions and repeated tests matter.
 
 </details>
@@ -63,6 +67,8 @@ On Windows PowerShell, use:
 $env:ANTHROPIC_API_KEY = "sk-ant-..."
 python starter_anthropic.py --live
 ```
+
+If you installed Python with `uv`, skip the `pip` line and replace each `python` with `uv run --python 3.12 --with-requirements requirements.txt python`.
 
 The default model is `claude-haiku-4-5`. One short prompt call is estimated below `$0.001`; 12 calls are estimated below `$0.01`. Actual cost depends on token count and current official pricing. Set a `$0.05` total cap for your first run; see [Anthropic's official pricing](https://platform.claude.com/docs/en/about-claude/pricing).
 

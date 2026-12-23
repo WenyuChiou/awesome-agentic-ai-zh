@@ -5,7 +5,7 @@
 # Exercise 6: Does a clear tool description help?
 
 Corresponds to [C1 — Tool Use & Your First Agent Loop](../../../stages/03-tool-use-and-hello-agent.en.md) Exercise 6.
-> 🎓 Open a terminal in the project folder `examples/stage-3/06-schema-design`. In a new window, first [activate `.venv`](../../../resources/setup-guide.en.md#stage-3). Install the packages with the commands below. First run the offline test. Then change exactly one thing and run the existing test again. You do not need to rename the file or rewrite the whole solution. To see how a model answers, start the local model. [How to use this curriculum](../../../docs/HOW_TO_USE.en.md)
+> 🎓 Open a terminal in the project folder that contains `stages` and `examples`. [Activate `.venv`](../../../resources/setup-guide.en.md#stage-3), then run `cd examples/stage-3/06-schema-design`. Install the packages with the commands below. First run the offline test. Then change exactly one thing and run the existing test again. You do not need to rename the file or rewrite the whole solution. To see how a model answers, start the local model. [How to use this curriculum](../../../docs/HOW_TO_USE.en.md)
 
 > 📚 **Compare the tool descriptions.** Find `convert_temperature` in `starter_bad.py` and `starter_good.py`. Which version tells you how to supply the temperature and unit?
 >

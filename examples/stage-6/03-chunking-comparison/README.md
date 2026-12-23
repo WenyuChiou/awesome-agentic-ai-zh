@@ -36,7 +36,7 @@
 <a id="-先直接跑-path-a本機與廠商無關免費"></a>
 ## ▶️ 先直接跑本機版（免費，用哪家模型都一樣）
 
-在專案的 `examples/stage-6/03-chunking-comparison` 資料夾開終端機。新開的視窗要先[啟用 `.venv`](../../../resources/setup-guide.md#stage-3)，再貼上指令。
+在專案最外層開終端機，先[啟用 `.venv`](../../../resources/setup-guide.md#stage-3)，再輸入 `cd examples/stage-6/03-chunking-comparison`。接著貼上指令。
 
 ```powershell
 pip install -r requirements.txt

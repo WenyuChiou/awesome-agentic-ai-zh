@@ -115,6 +115,8 @@ From the top-level project folder, run this command to check the tutor’s five 
 python examples/stage-5/tool-calling-tutor/evals/check_evals.py
 ```
 
+If you installed Python with `uv`, replace `python` with `uv run --python 3.12 python`.
+
 If you see `PASS: 5/5`, all five cases describe the expected behavior and the referenced files were found. This check runs without a model. To grade actual model responses, see [promptfoo](https://github.com/promptfoo/promptfoo). The bundled `evals.json` is for this example’s checker.
 
 ## Relationship to other resources

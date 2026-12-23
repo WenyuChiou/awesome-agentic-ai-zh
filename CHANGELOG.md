@@ -42,7 +42,7 @@ Format: `YYYY-MM-DD · category · 1-line summary (commit-sha)`.
 
 - **移除的內容** · 刪掉舊 B5 的講義檢查範例 `resources/examples/handout.yml`，新練習改用買菜清單的測試。舊章的離線寫檔示範也一起拿掉。書本版目錄、閱讀檢查和測試已對上新路線。
 
-- **照著做會卡住的指令** · 七步教學的安裝指令加上 `"tokenizers<1"`，避開新版 `tokenizers` 讓 `chromadb` 報錯的問題。繁中和英文的七步教學改正 `.gitignore` 指令，簡中統一寫法。舊指令在 bash 只寫出一行，存金鑰的 `.env` 沒有被 Git 略過。做過這頁的人請照新的檢查點確認一次，如果 `.env` 曾經提交或推送，請換一把金鑰。Stage 4、6、7 的練習不再需要 Git，下載 ZIP 也能從頭做到尾。Stage 1 練習 4、5 和 Stage 6 改用新版 OpenAI、Anthropic 套件，和 Stage 2、3、7 裝在同一個環境不再衝突。Stage 4 仍要照原說明，每題各用一個環境。B1（原 A1）補上 Claude Code 和 Codex 設成唯讀、改檔前先問的啟動指令，B3、B5（原 A2、A3）直接連過去。Subagent 範例集改正內建清單，說明 `code-reviewer` 要先自己建立。每題範例說明都寫出要在哪個資料夾開終端機。開發者頁的第一個練習補上「還沒有專案或助手」怎麼準備。OpenCode 換成官方目前的安裝指令，另附 Windows 的寫法。
+- **照著做會卡住的指令** · 七步教學的安裝指令加上 `"tokenizers<1"`，避開新版 `tokenizers` 讓 `chromadb` 報錯的問題。繁中和英文的七步教學改正 `.gitignore` 指令，簡中統一寫法。舊指令在 bash 只寫出一行，存金鑰的 `.env` 沒有被 Git 略過。做過這頁的人請照新的檢查點確認一次，如果 `.env` 曾經提交或推送，請換一把金鑰。Stage 4、6、7 的練習不再需要 Git，下載 ZIP 也能從頭做到尾。Stage 1 練習 4、5 和 Stage 6 改用新版 OpenAI、Anthropic 套件，和 Stage 2、3、7 裝在同一個環境不再衝突。Stage 4 仍要照原說明，每題各用一個環境。B1（原 A1）補上 Claude Code 和 Codex 設成唯讀、改檔前先問的啟動指令，B3、B5（原 A2、A3）直接連過去。Subagent 範例集改正內建清單，說明 `code-reviewer` 要先自己建立。每題範例說明都寫出要在哪個資料夾開終端機。開發者頁的第一個練習補上「還沒有專案或助手」怎麼準備。OpenCode 換成官方目前的安裝指令，另附 Windows 的寫法。Stage 1 練習 2 和 Stage 2 的雲端版拿掉 `temperature`，因為 Anthropic 1.x 套件沒有這個設定，原本一執行就會出錯。C1、C2 的範例說明改成先在專案最外層啟用環境，再進練習資料夾。
 
 ## 2026-12-22
 

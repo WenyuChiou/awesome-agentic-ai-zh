@@ -5,7 +5,7 @@
 # Exercise 3: Write the loop yourself (ReAct)
 
 Corresponds to [C1 — Tool Use & Your First Agent Loop](../../../stages/03-tool-use-and-hello-agent.en.md) Exercise 3.
-> 🎓 Open a terminal in the project folder `examples/stage-3/03-react-from-scratch`. In a new window, first [activate `.venv`](../../../resources/setup-guide.en.md#stage-3). Install the packages with the commands below. First run the offline test. Then change exactly one thing and run the existing test again. You do not need to rename the file or rewrite the whole solution. To see how a model answers, start the local model. [How to use this curriculum](../../../docs/HOW_TO_USE.en.md)
+> 🎓 Open a terminal in the project folder that contains `stages` and `examples`. [Activate `.venv`](../../../resources/setup-guide.en.md#stage-3), then run `cd examples/stage-3/03-react-from-scratch`. Install the packages with the commands below. First run the offline test. Then change exactly one thing and run the existing test again. You do not need to rename the file or rewrite the whole solution. To see how a model answers, start the local model. [How to use this curriculum](../../../docs/HOW_TO_USE.en.md)
 
 > 📚 **On your first read, look for three things.** How does the assistant request a tool? How does the program return the result? When does the loop stop?
 >

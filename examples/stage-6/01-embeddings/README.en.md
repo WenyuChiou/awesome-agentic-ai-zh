@@ -34,7 +34,7 @@ Imagine placing every sentence on a big map. Sentences that mean similar things 
 <a id="-run-path-a-first-local-free"></a>
 ## ▶️ Run the local version first (free)
 
-Open a terminal in the project folder `examples/stage-6/01-embeddings`. In a new window, first [activate `.venv`](../../../resources/setup-guide.en.md#stage-3). Then paste the commands.
+Open a terminal in the project folder that contains `stages` and `examples`. [Activate `.venv`](../../../resources/setup-guide.en.md#stage-3), then run `cd examples/stage-6/01-embeddings`. Now paste the commands.
 
 ```powershell
 pip install -r requirements.txt

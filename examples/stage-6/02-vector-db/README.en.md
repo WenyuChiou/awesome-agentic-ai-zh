@@ -36,7 +36,7 @@ Can you find the same document if you rephrase a question? Save the documents an
 <a id="-run-path-a-first-local-provider-independent-free"></a>
 ## ▶️ Run the local version first (free, the same with any provider)
 
-Open a terminal in the project folder `examples/stage-6/02-vector-db`. In a new window, first [activate `.venv`](../../../resources/setup-guide.en.md#stage-3). Then paste the commands.
+Open a terminal in the project folder that contains `stages` and `examples`. [Activate `.venv`](../../../resources/setup-guide.en.md#stage-3), then run `cd examples/stage-6/02-vector-db`. Now paste the commands.
 
 ```powershell
 pip install -r requirements.txt

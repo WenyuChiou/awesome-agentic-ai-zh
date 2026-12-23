@@ -5,7 +5,7 @@
 # 練習 4：再多幾步，把倍數換成百分比
 
 對應 [C1 — 工具使用與第一個 Agent Loop](../../../stages/03-tool-use-and-hello-agent.md) 練習 4。
-> 🎓 在專案的 `examples/stage-3/04-multi-step-reasoning` 資料夾開終端機。新開的視窗要先[啟用 `.venv`](../../../resources/setup-guide.md#stage-3)。照下面的指令裝好套件，先執行離線測試。只改一個地方，再重新執行測試。檔案不需要改名，也不需要整份重寫。想看模型怎麼回答，再啟動本機模型。[教材使用說明](../../../docs/HOW_TO_USE.md)
+> 🎓 在專案最外層開終端機，先[啟用 `.venv`](../../../resources/setup-guide.md#stage-3)，再輸入 `cd examples/stage-3/04-multi-step-reasoning`。照下面的指令裝好套件，先執行離線測試。只改一個地方，再重新執行測試。檔案不需要改名，也不需要整份重寫。想看模型怎麼回答，再啟動本機模型。[教材使用說明](../../../docs/HOW_TO_USE.md)
 
 > 📚 **先追蹤兩個人口數字。** 找到 `lookup_population` 的兩次查詢結果，再看送進 `divide` 的是哪兩個數字。哪個是分母？
 >

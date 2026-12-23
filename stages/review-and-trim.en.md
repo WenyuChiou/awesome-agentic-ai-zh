@@ -19,7 +19,7 @@ This page does two things: **ask a second assistant to find mistakes, then delet
 ## 🚪 Entry requirements
 
 - You finished [the previous page](harness-and-loop.en.md). You can tell a red light from a green light, and you can save and undo with Git.
-- You can do this without a coding agent. Paste the text into any chat assistant and ask it to find mistakes.
+- No coding agent? Paste the text into any chat assistant and ask it to find mistakes.
 
 <details markdown="1">
 <summary>How long does it take? Does it cost anything?</summary>
@@ -73,7 +73,7 @@ git add .
 git commit -m "Start"
 ```
 
-`Author identity unknown` again? In a new folder, <a href="../resources/first-python.en.md#first-commit-author">fill in your name</a> once more.
+`Author identity unknown` again? <a href="../resources/first-python.en.md#first-commit-author">Fill in your name</a> for this new folder.
 
 Open `shopping.py`. Replace everything from `def to_buy` to `return result` with the code below, then save the file. Pretend your assistant just handed it back.
 
@@ -92,7 +92,7 @@ def to_buy(recipe, fridge, today):
     return result
 ```
 
-**② See how right it looks.**
+**② See how right it looks.** No `python`? Use `uv run python`.
 
 ```bash
 python -m unittest

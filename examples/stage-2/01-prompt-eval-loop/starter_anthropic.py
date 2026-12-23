@@ -30,7 +30,6 @@ def classify_anthropic(message: str, improved: bool, client: Any = None) -> str:
     reply = client.messages.create(
         model=MODEL,
         max_tokens=10,
-        temperature=0,
         messages=[{"role": "user", "content": build_prompt(message, improved)}],
     )
     return "".join(block.text for block in reply.content if block.type == "text")
