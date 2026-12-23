@@ -89,8 +89,6 @@
 
 ---
 
-<a id="结业专题--capstone"></a>
-
 <a id="结业项目--capstone"></a>
 ## 结业专题 / Capstone
 

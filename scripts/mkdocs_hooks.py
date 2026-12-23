@@ -965,7 +965,7 @@ _TITLE_PHRASE = re.compile(
 
 # After ， or ： and before （. An apostrophe, as in don’t, is not a place to break.
 _BETWEEN_PARTS = re.compile(
-    "(?<=[，。、；：？！…」』）》／])(?=[^\\s，。、；：？！…」』”’）》／])|(?<=[”’])(?=[\u4e00-\u9fff])"
+    "(?<=[，。、；：？！…」』）》／])(?=[^\\s，。、；：？！…」』”’）》／)\\]},.;:!?])|(?<=[”’])(?=[\u4e00-\u9fff])"
     "|(?<=[^\\s（「『《“‘])(?=[（「『《])|(?<=[\u4e00-\u9fff])(?=[“‘])"
 )
 
@@ -1286,7 +1286,7 @@ def _holds_little(body: str) -> bool:
 
 def _folded(title: str, body: str, *, level: int, opened: bool, hinted: bool = False, steps: str = "") -> str:
     # The home page says what a section is for, so a visitor can decide before opening it.
-    hint = re.match(r"\s*<p>((?:[^<]|</?span\b[^>]*>)+)</p>", body) if hinted else None
+    hint = re.match(r"\s*<p>((?:[^<]|</?span\b[^>]*>|<wbr>)+)</p>", body) if hinted else None
     if hint:
         title += f'<span class="aaz-fold__hint">{hint[1]}</span>'
         body = body[hint.end():]

@@ -23,7 +23,7 @@ This stop joins the earlier steps into one flow.
 ## 🚪 Entry requirements
 
 - You’ve finished [Shared by B and C](../../stages/harness-and-loop.en.md), and `shopping-list` has a rules file, a Skill and a check before each save.
-- You have a GitHub account. New to it? Start with the [GitHub guide](../../resources/github-guide.en.md).
+- You have a GitHub account. New to it? Read [Getting started with GitHub](../../resources/github-guide.en.md).
 
 <details markdown="1">
 <summary>How long does it take? Does it cost anything?</summary>

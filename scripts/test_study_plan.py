@@ -77,6 +77,8 @@ def test_site_ships_the_planner_and_keeps_the_draft_local():
     assert f'"{path}",' in staging
     js = (ROOT / path).read_text(encoding="utf-8")
     assert "link.href" in js and "selected.map" in js
+    # The preview of the next step keeps the link that step has.
+    assert "...next.cloneNode(true).childNodes" in js and "next.textContent" not in js
     assert "navigator.clipboard.writeText" in js and "manual.select()" in js
     assert not re.search(r"\b(?:fetch|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|innerHTML)\b", js)
 

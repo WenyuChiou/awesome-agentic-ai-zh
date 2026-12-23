@@ -228,7 +228,7 @@ git restore shopping.py
 <a id="before-you-connect"></a>
 ### 练习 2：接任何工具前，先问五件事
 
-网络上有很多现成的 MCP 服务器。可以从[MCP／Skills 目录](../resources/mcp-skills-catalog.zh-Hans.md)挑一个你想接的，例如日历或网盘。**先不要安装**，照着填一次。
+网络上有很多现成的 MCP 服务器。可以从 [MCP／Skills 目录](../resources/mcp-skills-catalog.zh-Hans.md)挑一个你想接的，例如日历或网盘。**先不要安装**，照着填一次。
 
 ```text
 名称：

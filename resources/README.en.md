@@ -21,7 +21,7 @@ Want to try an assistant in your usual chat window? Start with the reminder in A
 </table>
 </div>
 
-You’ll find many of the examples on GitHub. [Get started with GitHub](../resources/github-guide.en.md) shows you where to find them and how to read the project instructions.
+You’ll find many of the examples on GitHub. [Getting started with GitHub](../resources/github-guide.en.md) shows you where to find them and how to read the project instructions.
 
 ## 🧩 Five words to know first
 

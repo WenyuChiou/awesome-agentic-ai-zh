@@ -1,6 +1,8 @@
-# Read a GitHub project page and edit a document with others
+# Getting started with GitHub
 
 > [繁體中文](./github-guide.md) | [简体中文](./github-guide.zh-Hans.md) | **English**
+
+Learn to read a project page first. Then edit a document with others.
 
 <a id="find-a-project"></a>
 <a id="-find-an-open-source-tool"></a>

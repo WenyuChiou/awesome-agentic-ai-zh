@@ -225,7 +225,7 @@ git restore shopping.py
 <a id="before-you-connect"></a>
 ### 練習 2：接任何工具前，先問五件事
 
-網路上有很多現成的 MCP 伺服器。可以從[MCP／Skills 目錄](../resources/mcp-skills-catalog.md)挑一個你想接的，例如行事曆或雲端硬碟。**先不要安裝**，照著填一次。
+網路上有很多現成的 MCP 伺服器。可以從 [MCP／Skills 目錄](../resources/mcp-skills-catalog.md)挑一個你想接的，例如行事曆或雲端硬碟。**先不要安裝**，照著填一次。
 
 ```text
 名稱：

@@ -1,6 +1,8 @@
-# 看懂 GitHub 项目页，和别人一起改文档
+# 开源项目入门
 
 > [繁體中文](./github-guide.md) | **简体中文** | [English](./github-guide.en.md)
+
+看懂项目页，再和别人一起改文档。
 
 <a id="find-a-project"></a>
 <a id="-怎么找现成的开源工具"></a>

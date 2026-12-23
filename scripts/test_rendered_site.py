@@ -891,6 +891,25 @@ def test_the_home_page_says_what_a_section_is_for_before_it_opens():
     assert "aaz-fold__hint" not in hooks.fold_sections(lesson, locale="zh-TW")
 
 
+@pytest.mark.parametrize("suffix,url", [("", ""), (".zh-Hans", "zh-Hans/"), (".en", "en/")])
+def test_every_closed_section_of_the_home_page_says_what_it_holds(tmp_path, suffix, url):
+    # The whole way a page takes. A mark for Safari after ， once hid the sentence on both Chinese pages.
+    import markdown
+    from mkdocs.config import load_config
+
+    config = load_config(str(ROOT / "mkdocs.yml"), docs_dir=str(tmp_path))
+    raw = markdown.markdown(
+        (ROOT / f"index{suffix}.md").read_text(encoding="utf-8"),
+        extensions=config["markdown_extensions"], extension_configs=config["mdx_configs"],
+    )
+    page = SimpleNamespace(url=url, file=SimpleNamespace(src_path=f"index{suffix}.md"))
+    page.content = hooks.on_page_content(raw, page=page, config=None, files=None)
+    hooks.on_page_context({}, page=page, config=None, nav=None)
+    closed = re.findall(r'<details class="aaz-fold aaz-fold--2">\n<summary>(.*?)</summary>', page.content, re.S)
+    assert len(closed) == 5
+    assert all(re.search(r'<span class="aaz-fold__hint">[^<]', title) for title in closed)
+
+
 @pytest.mark.parametrize("steps,names", [
     (["練習 1：先看，不改", "練習 2：改一行，再還原"], ["先看，不改", "改一行，再還原"]),
     (["A1 · 交代事情", "A2 · 連接", "A3 · 做成 Skill", "A4 · 串起來"], ["交代事情", "連接", "做成 Skill", "串起來"]),

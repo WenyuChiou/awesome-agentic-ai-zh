@@ -1,6 +1,8 @@
-# 看懂 GitHub 專案頁，和別人一起改文件
+# 開源專案入門
 
 > **繁體中文** | [简体中文](./github-guide.zh-Hans.md) | [English](./github-guide.en.md)
+
+看懂專案頁，再和別人一起改文件。
 
 <a id="find-a-project"></a>
 <a id="-怎麼找現成的開源工具"></a>

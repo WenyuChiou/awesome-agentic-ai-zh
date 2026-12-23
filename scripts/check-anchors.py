@@ -44,7 +44,7 @@ EXCLUDE_PATTERNS: list[str] = []  # mirror files now validated (see module docst
 # Anchor part: starts with # then any non-) char
 ANCHOR_LINK_RE = re.compile(r'\[([^\]]+)\]\(([^)]*?)#([^)]+)\)')
 # The same link written as HTML, as on a button or a card of the course map.
-HTML_ANCHOR_LINK_RE = re.compile(r'<a\b[^>]*?\bhref\s*=\s*["\']([^"\'#]*)#([^"\']+)["\']', re.IGNORECASE)
+HTML_ANCHOR_LINK_RE = re.compile(r'<a\b[^>]*?\shref\s*=\s*["\']([^"\'#]*)#([^"\']+)["\']', re.IGNORECASE)
 
 # Relative link or image without an anchor, in Markdown or HTML. GitHub answers 404
 # when the file is missing; the site quietly falls back to the canonical page, so a

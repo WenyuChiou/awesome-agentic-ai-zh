@@ -650,9 +650,13 @@ def test_assistant_names_keep_the_same_brand_icons_in_every_locale(stem: str, co
         assert f"{icon}.svg: " in sources
 
 
-def test_phone_menu_titles_break_between_words_like_the_menu_entries() -> None:
+def test_menus_cards_and_the_footer_break_between_words() -> None:
     # Without it the phone menu read 路線 C — 自己建一 / 套 Agentic Workflow.
     css = (ROOT / "docs/stylesheets/extra.css").read_text(encoding="utf-8")
     rule = re.search(r"\.md-sidebar :is\(\.md-nav__link \.md-ellipsis, label\.md-nav__title\) \{([^}]*)\}", css)
     assert rule, "the menu entries and the phone menu title share one rule"
     assert "word-break: keep-all" in rule[1] and "text-wrap: balance" in rule[1]
+    # Under keep-all, Safari breaks only at a space or a <wbr>. A card needs both rules to stay inside its box.
+    task = re.search(r"\.md-typeset \.aaz-role-task \{([^}]*)\}", css)
+    assert task and "word-break: keep-all" in task[1] and "overflow-wrap: anywhere" in task[1]
+    assert ":is(.md-sidebar, .md-footer) .aaz-menu-word { white-space: nowrap; }" in css
