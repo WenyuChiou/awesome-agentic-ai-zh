@@ -20,10 +20,11 @@ Then go into the exercise folder:
 cd examples/stage-3/03-react-from-scratch
 ```
 
-Follow [the exercise README](../examples/stage-3/03-react-from-scratch/README.en.md) to install what it needs. Run the offline tests first. They need no model. To see how a model answers, start Ollama and run the second line:
+Follow [the exercise README](../examples/stage-3/03-react-from-scratch/README.en.md) to install what it needs. Run the offline tests on the first line. They need no model. To see how a model answers, open Ollama and run the next two lines. The model is about 1.9 GB, so the first download takes a while:
 
 ```powershell
 python test.py
+ollama pull qwen2.5:3b
 python starter.py
 ```
 

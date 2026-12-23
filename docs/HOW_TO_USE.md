@@ -20,10 +20,11 @@
 cd examples/stage-3/03-react-from-scratch
 ```
 
-照[該題 README](../examples/stage-3/03-react-from-scratch/README.md) 安裝套件。先跑離線測試，不用模型。想看模型怎麼回答，再啟動 Ollama，跑第二行：
+照[該題 README](../examples/stage-3/03-react-from-scratch/README.md) 安裝套件。先跑第一行的離線測試，不用模型。想看模型怎麼回答，再打開 Ollama，跑後面兩行。模型約 1.9 GB，第一次要等它下載：
 
 ```powershell
 python test.py
+ollama pull qwen2.5:3b
 python starter.py
 ```
 

@@ -329,6 +329,11 @@ def test_first_reading_and_recommended_project_stay_visible(page: Path) -> None:
     assert "https://modelcontextprotocol.io/docs/develop/connect-local-servers" in reading
     suffix = page.name.removeprefix("05-claude-code-ecosystem")
     assert f"](../resources/agent-security{suffix})" in reading
+    # B4 sends Track B readers there. They skip the C4 exercise, so what it checks is marked.
+    parts = (ROOT / f"resources/agent-security{suffix}").read_text(encoding="utf-8").strip().split("\n## ")
+    track = {".md": "路線 C", ".en.md": "Track C", ".zh-Hans.md": "路线 C"}[suffix]
+    for goals_or_checklist in (parts[1], parts[-1]):
+        assert f"**{track}**" in goals_or_checklist.strip().splitlines()[-1]
     reference = text.split('<a id="reference"></a>', 1)[1]
     assert "[Claude Code quickstart](https://code.claude.com/docs/en/quickstart)" in reference
     assert "[How Claude remembers your project](https://code.claude.com/docs/en/memory)" in reference

@@ -975,6 +975,10 @@ def test_how_to_use_teaches_run_change_one_thing_and_retest() -> None:
     )
     for required in ("直接執行", "只改一個", "再跑測試", "git diff", "不要貼 API key"):
         assert required in text
+    # A new computer has no model yet, so the download comes before the live run.
+    for suffix in ("", ".en", ".zh-Hans"):
+        guide = read(ROOT / f"docs/HOW_TO_USE{suffix}.md")
+        assert "\npython test.py\nollama pull qwen2.5:3b\npython starter.py\n" in guide
     for stale in (
         "mv starter.py",
         "starter_" + "reference.py",
