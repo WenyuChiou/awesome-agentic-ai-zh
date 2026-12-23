@@ -28,7 +28,7 @@ You might finish that sentence with “your keys,” “your phone” or “your
 
 A model generates text a bit like finishing that sentence. Each piece of text the model handles is called a **token**. Given the text so far, the model estimates the probability of each possible next token. The system picks one, adds it to the text and repeats the process.
 
-**On Track A or B, read up to “Required reading”.** Then try the first four questions in the [self-check](#self-check) and go to Stage 2. On Track C, go on to the coding exercises and start with [the first one](#how-do-i-start-the-first-exercise).
+**On Track A, stop at “Required reading”. On Track B, read its first two items too.** Then try the first four questions in the [self-check](#self-check) and go to Stage 2. On Track C, go on to the coding exercises and start with [the first one](#how-do-i-start-the-first-exercise).
 
 <a id="three-core-terms" name="user-content-three-core-terms"></a>
 <a id="1-token" name="user-content-1-token"></a>
@@ -40,7 +40,7 @@ A model generates text a bit like finishing that sentence. Each piece of text th
 
 If someone says “Change it to 130,” which expense should you edit? It helps if the line above says “I got the lunch amount wrong.”
 
-Start with the first three terms. The last three are settings that adjust the model. You can come back to them when you write code.
+Start with the first three terms. Get the idea of the fourth. Save the last two for when you write code.
 
 <div class="reader-core-terms" role="region" tabindex="0" aria-label="Six language model terms">
 <table align="center">

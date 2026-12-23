@@ -85,7 +85,7 @@
 
 - 建議分 5–6 次做，每次 1–2 小時。
 - 用 C1 建好的 `.venv`。每次做一題，安裝步驟見該題的說明文件。
-- 五題的本機版都不收模型呼叫費。第一次執行需要下載模型，會用到網路和硬碟空間。
+- 五題的本機版都不收模型呼叫費。第一次執行要從 Hugging Face 下載模型，會用到網路和硬碟空間。連不上時，先跑該題說明裡的離線測試，或把環境變數 `HF_ENDPOINT` 設成你信任的鏡像站再試。
 - 雲端版第 1 題用 OpenAI，第 4、5 題用 Claude，依用量計費。第 2、3 題的選用版仍在本機。
 - 只用獲准的測試資料。別把密碼、存取憑證、醫療資料或未經授權的公司文件傳到外部服務。
 - 雲端金鑰放在環境變數裡，別寫進程式或提交到 Git。
@@ -109,7 +109,7 @@
 
 一次做一題，整段複製就能執行本機版。Windows、macOS、Linux 都一樣，最後一行會回到專案資料夾。第一次安裝會下載 PyTorch，檔案很大，建議接 Wi-Fi。
 
-**先用範例資料。** 練習 4、5 需要 Ollama。開始前，先照該題說明啟動 Ollama 並下載 `qwen2.5:3b`。
+**先用範例資料。** 練習 4、5 需要 Ollama。開始前，先照該題說明啟動 Ollama 並下載 `qwen2.5:3b`。還沒裝好，就把 `starter.py` 換成 `test.py`，先跑離線測試。
 
 <a id="stage6-practice"></a>
 
@@ -194,7 +194,7 @@ python starter.py
 cd ../../..
 ```
 
-這個範例會存下 `I live in Taipei and I prefer Python over JavaScript.`，意思是住在台北，比較喜歡 Python。其他句子不會自動記住。請在 `recalled` 那一行找找看，有沒有這項偏好。選用 Claude 會依用量計費。
+這個範例**沒先問你**，就存下 `I live in Taipei and I prefer Python over JavaScript.`，意思是住在台北，比較喜歡 Python。自己做的時候，要先問再存。請在 `recalled` 那一行找找看，有沒有這項偏好。選用 Claude 會依用量計費。
 
 <a id="stage6-museum"></a>
 <a id="推薦小專案會翻資料也會記偏好的助理"></a>

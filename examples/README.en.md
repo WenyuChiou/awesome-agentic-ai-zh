@@ -4,7 +4,7 @@
 
 # `examples/` — small runnable exercises
 
-> [← Back to the main README](../README.en.md)
+> [← Back to the main route](../README.en.md)
 
 <!-- freshness: canonical=examples/README.md; verified_on=2026-12-16; scope=example-inventory,local-model-tags,download-sizes,sdk-entry-points; max_age_days=90 -->
 

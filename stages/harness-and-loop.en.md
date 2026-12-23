@@ -164,7 +164,7 @@ The rules in B3 say “run the tests after a change,” but the assistant may st
 python -m unittest
 ```
 
-If you normally type `python3`, change the second line to `python3` too.
+If you type something else, such as `python3` or `uv run python`, use that in the second line.
 
 **② Tell Git to use it.**
 
@@ -203,7 +203,7 @@ This time `OK` appears first, and then Git reports the commit. **The model did n
 - Are there spaces before `oops`? Python treats it as part of the block above, so the tests never reach it. Delete the spaces and repeat step ③.
 - The file name must be `pre-commit`, with no extra `.txt`.
 - On macOS and Linux, `hook was ignored` means you still need to run `chmod`.
-- If you see `python: not found`, change `python` in the file to `python3`.
+- If you see `python: not found`, change `python` in the file to `python3`. If you installed Python with `uv`, use `uv run python` instead.
 
 Adding `--no-verify` skips this check. Do not let the assistant auto-approve commands that contain it. In B5 on Track B, GitHub runs the tests again on every PR. If something slips past your computer, you still see a red light there.
 
@@ -236,7 +236,7 @@ with log_path.open("a", encoding="utf-8") as handle:
     handle.write(json.dumps(record, ensure_ascii=False) + "\n")
 ```
 
-Then save the settings as `.claude/settings.json`. If you normally type `python3`, change `"python"` to `"python3"`. If you already have a settings file, add only `PreToolUse` and keep the rest.
+Then save the settings as `.claude/settings.json`. If you normally type `python3`, change `"python"` to `"python3"`. If you installed Python with `uv`, change it to `"uv"` and start `"args"` with `"run", "python",`. If you already have a settings file, add only `PreToolUse` and keep the rest.
 
 ```json
 {

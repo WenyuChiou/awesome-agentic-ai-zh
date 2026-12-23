@@ -83,7 +83,7 @@
 
 ## 📚 必读
 
-三份都是英文，前两份讲的是 Claude。不读也做得完练习，想多了解再看。
+前两份讲 Claude，把网址的 `/en/` 换成 `/zh-CN/` 就是中文。不读也做得完练习。
 
 1. [What are skills?](https://support.claude.com/en/articles/12512176)　看 Skill 里面放了什么。
 2. [Chat search and memory](https://support.claude.com/en/articles/11817273)　看记忆怎么查看、修改和删除。
@@ -91,7 +91,7 @@
 
 ## 🛠 动手练习
 
-打开你常用的 AI 助手就能做。资料都是虚构的，建议先不要连账号。
+打开常用的 AI 助手就能做。资料都是虚构的，建议先不要连账号。
 
 <a id="tool-or-ask"></a>
 ### 练习 1：哪些事要用工具，哪些要先问我？
@@ -106,13 +106,13 @@
 1. 把食谱缩成三个步骤
 2. 查路口超市几点关门
 3. 看云端笔记的购物清单
-4. 在网络超市买一盒蛋
+4. 在网上超市买一盒蛋
 
 每件事说一句理由。
 先不要动手。
 ```
 
-先自己想一遍，再看答案。
+先自己想，再看答案。
 
 | 这件事 | 需要什么 |
 |:---|:---|
@@ -150,7 +150,7 @@
 
 它应该选番茄炒蛋和炒卷心菜，各写一句理由。
 
-**它选了辣的菜？** 多半是这个助手没有记忆功能，或这次没存到。可以把第一段存在手机笔记，每次和菜单一起粘贴。
+**它选了辣的菜？** 多半是没有记忆功能，或这次没存上。可以把第一段存进手机笔记，每次一起粘贴。
 
 **③ 请它忘掉。** 说“忘掉我不吃辣”，再开新对话问“你记得我不吃什么吗？”。它应该说不记得。还记得的话，到设置里删掉这条记忆和第 ① 步的对话。
 
@@ -217,7 +217,7 @@ description: >-
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="工具、连接、技能与记忆的学习资源">
 <table align="center">
-<thead><tr><th scope="col">分类</th><th scope="col">项目／文件</th><th scope="col">评分</th><th scope="col">用途</th><th scope="col">限制</th></tr></thead>
+<thead><tr><th scope="col">分类</th><th scope="col">项目／文档</th><th scope="col">评分</th><th scope="col">用途</th><th scope="col">限制</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">技能</th><td><div data-field="entry"><strong><a href="https://agentskills.io/">Agent Skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">查 <code>SKILL.md</code> 要写什么、怎么给不同助手用</div></td><td><div data-field="limits">格式相同，各家放文件的位置不一样</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://github.com/anthropics/skills">Anthropic Skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">打开现成的 Skill，看别人怎么写</div></td><td><div data-field="limits">授权各自不同，先看文件夹里的说明</div></td></tr>

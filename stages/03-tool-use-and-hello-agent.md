@@ -175,7 +175,7 @@ DeepSeek 於 2026-11-13 公告託管工具。讓模型決定何時搜尋，用�
 |:---|:---|:---|
 | **Chain-of-Thought（CoT）** | 早期 prompt 技巧常要求寫出中間推理。現在不把完整私人思維鏈當成通用輸出要求；需要檢查時，看最後答案與簡短、可驗證的理由 | [Stage 2](02-prompt-engineering.md) |
 | **ReAct** | 在迴圈中交替採取 action、讀 observation、再決定下一步 | 本章練習 3 |
-| **Reflection** | 用一次回饋改下一次嘗試的廣義做法 | 本章下方路由 |
+| **Reflection** | 用一次回饋改下一次嘗試的廣義做法 | 本章下方的「反思」段 |
 | **Reflexion／Self-Refine** | 有明確 Actor／Critic 或自我回饋流程的研究 pattern | 本章概念；持久記憶版到 [C2](06-memory-rag.md) |
 | **Planning** | 先拆成多步，再依結果調整計畫 | [進階設計](07.5-advanced-agentic-concepts.md) |
 
@@ -519,7 +519,7 @@ python examples/stage-3/06-schema-design/test_anthropic.py
 結論｜哪個欄位幫助最大：________________
 ```
 
-不要寫「某模型幾乎必錯」。本機版的 API 費用是 `$0`；雲端版五輪比較先保留 `$0.25`。
+只記幾次對、幾次錯，不要寫「某模型幾乎必錯」。本機版的 API 費用是 `$0`；雲端版五輪比較先保留 `$0.25`。
 
 **本機比較選讀。** [LFM2.5 8B](https://ollama.com/library/lfm2.5/tags) 的 `lfm2.5:8b` 下載約 5.2 GB，實際記憶體需求依環境而異。若要比較，沿用本章成功呼叫、錯誤參數和拒絕的案例。先看 [LFM 1.0 授權](https://huggingface.co/LiquidAI/LFM2.5-8B-A1B)。本課程的標準練習繼續用原本的模型。 <small>查核：2026-12-03 UTC。</small>
 
@@ -630,7 +630,7 @@ Windows 的路徑要寫成 `C:\\Users\\...`，反斜線打兩次。
 
 ## 🎒 推薦小專案：安全的天氣小幫手
 
-把 `get_weather`（查氣溫）和 `convert_temperature`（換算單位）放進允許清單。只給讀取權限，檢查參數，設好 `MAX_STEPS` 和逾時限制。
+把 `get_weather`（查氣溫）和 `convert_temperature`（換算單位）放進允許清單。只給讀取權限，檢查參數，設好步數上限（檔案裡叫 `max_iter`）和逾時限制。
 
 自己建三個檔案。
 
@@ -644,9 +644,10 @@ Windows 的路徑要寫成 `C:\\Users\\...`，反斜線打兩次。
 2. 換成華氏，結果是 78.8°F 嗎？
 3. 沒說城市，能先問清楚再查嗎？
 4. 請它寄信，程式會擋下這個工具嗎？
-5. 工具一直沒回應，這次呼叫逾時後，助手會停下來嗎？
+5. 讓模擬工具回傳逾時錯誤，助手會停下來嗎？（寫法看[練習 5](../examples/stage-3/05-error-handling/README.md)）
 
-### 🪞 反思（Reflexion / Self-Refine）— 概念 + 路由
+<a id="-反思reflexion--self-refine-概念--路由"></a>
+### 🪞 反思（Reflexion / Self-Refine）— 看結果，再改一次
 
 <details markdown="1">
 <summary>展開 Reflection、Reflexion、Self-Refine 與記憶的關係</summary>
@@ -664,7 +665,7 @@ Windows 的路徑要寫成 `C:\\Users\\...`，反斜線打兩次。
 
 助手說「我來查台北的氣溫」，哪一行程式才真的去查？先看下表的 **Hugging Face** 天氣範例，再回到練習 1 找出呼叫工具的那一步。
 
-> 推薦度是本 Stage 的學習優先順序，不是人氣排名：`⭐⭐⭐⭐⭐`＝跳過會卡住本章路線；`⭐⭐⭐⭐`＝建議優先；`⭐⭐⭐`＝有需要再看；`⭐⭐`＝歷史或少數情境。
+> 推薦度說的是 C1 先學哪個，不是人氣排名：`⭐⭐⭐⭐⭐`＝沒讀會卡在這一章；`⭐⭐⭐⭐`＝建議優先；`⭐⭐⭐`＝有需要再看；`⭐⭐`＝歷史或少數情境。
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="精選專案與學習資源" data-stage-projects="true">
 <table align="center">

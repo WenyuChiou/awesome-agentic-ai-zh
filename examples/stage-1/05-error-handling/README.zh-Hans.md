@@ -5,7 +5,7 @@
 # 练习 5：错误处理与自动重试
 
 对应 [Stage 1 — 认识语言模型](../../../stages/01-llm-basics.zh-Hans.md) 练习 5。
-> 🎓 **学习模式**：先运行提供的 `starter.py`（`python starter.py`），然后只改一个小地方，再重新运行现有测试：`python test.py` 和 `python test_anthropic.py`。如果测试失败，就撤销或修正这一个改动，再试一次。不需要重命名文件，也不需要重写整份解答。完整方法见 [`docs/HOW_TO_USE.zh-Hans.md`](../../../docs/HOW_TO_USE.zh-Hans.md)。
+> 🎓 按下面的命令装好依赖包，先运行离线测试。只改一个地方，再重新运行测试。文件不需要重命名，也不需要重写整份代码。想看模型怎么回答，再启动本地模型。[教材使用说明](../../../docs/HOW_TO_USE.zh-Hans.md)
 
 ## 为什么这题重要
 

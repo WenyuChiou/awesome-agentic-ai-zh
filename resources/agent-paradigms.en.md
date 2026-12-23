@@ -2,7 +2,7 @@
 
 # How to classify Agent tools: identity, surface, and deployment
 
-> [← Back to the main README](../README.en.md)
+> [← Back to the main route](../README.en.md) · Optional: read it before you pick a tool in B1 or a framework in C3
 
 <!-- freshness: canonical=resources/agent-paradigms.md; verified_on=2026-12-16; scope=tool-identity,surfaces,deployment,security,project-status; max_age_days=90 -->
 
@@ -20,7 +20,7 @@ If you open an assistant on your computer, do your files stay there? Check what 
 
 </div>
 
-Moving from a terminal to an editor changes the **interface (Surface)**. Switching from a cloud model to a local one changes the **Deployment**. The assistant’s main job, its **Identity**, is still to help you write code.
+Moving from a terminal to an editor changes the **Surface**. Switching from a cloud model to a local one changes the **Deployment**. The **Identity** stays the same: it still helps you write code.
 
 ## 🎯 What you will learn
 

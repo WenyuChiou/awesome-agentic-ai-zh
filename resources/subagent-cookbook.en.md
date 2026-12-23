@@ -389,5 +389,5 @@ A subagent uses extra quota, and you have to wait for it. These four kinds of wo
 
 - **See how subagents, Skills and MCP differ** → [B4, section 5.5](../stages/05-claude-code-ecosystem.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature)
 - **Write your own, split work between several, or find out what went wrong** → [Advanced subagents](./subagent-advanced.en.md)
-- **Compare subagents with other ways of running agents** → [How agents work](./agent-paradigms.en.md#subagent--spawning-an-agent-inside-an-agent-runtime)
+- **Compare subagents with other ways of running agents** → [How to classify Agent tools](./agent-paradigms.en.md#subagent--spawning-an-agent-inside-an-agent-runtime)
 - **Look up a term** → [Subagent in the glossary](./glossary.en.md#subagent)

@@ -2,7 +2,7 @@
 
 > [繁體中文](./RESOURCES.md) | **简体中文** | [English](./RESOURCES.en.md)
 
-> [← 返回主路线 README](README.zh-Hans.md)
+> [← 回到主路线](README.zh-Hans.md)
 
 ## 📌 先选你现在要做的事
 
@@ -16,7 +16,7 @@
 |:---|:---|
 | 从头学习 AI Agent | [Stage 0](stages/00-foundations.zh-Hans.md)<br>⭐⭐⭐⭐⭐ |
 | 分清模型怎么学会与怎么被使用 | [模型训练与调整指南](resources/model-training-guide.zh-Hans.md)<br>⭐⭐⭐⭐⭐ |
-| 查一个不懂的词 | [Glossary](resources/glossary.zh-Hans.md)<br>⭐⭐⭐⭐ |
+| 查一个不懂的词 | [术语表](resources/glossary.zh-Hans.md)<br>⭐⭐⭐⭐ |
 | 选择一个 CLI Agent | [CLI Agents Guide](resources/cli-agents-guide.zh-Hans.md)<br>⭐⭐⭐⭐⭐ |
 | 把 Agent 接到外部工具 | [MCP / Skills Catalog](resources/mcp-skills-catalog.zh-Hans.md)<br>⭐⭐⭐⭐⭐ |
 | 跟着步骤做一个小项目 | [Cookbook](resources/cookbook.zh-Hans.md)<br>⭐⭐⭐⭐⭐ |
@@ -103,7 +103,7 @@
 - [travisvn/awesome-claude-skills](https://github.com/travisvn/awesome-claude-skills)：Agent Skills 社群清单。
 - [Canva MCP](https://www.canva.dev/docs/mcp/)：官方 remote MCP；功能、方案和权限取决于账号，不写固定工具数。
 - [课程清单](resources/courses.zh-Hans.md)：按学习目标挑课程，不把证书当成学位。
-- [Agent paradigms](resources/agent-paradigms.zh-Hans.md)：用图比较常见 Agent 形态。
+- [Agent 工具怎么分](resources/agent-paradigms.zh-Hans.md)：看一个工具能做什么、在哪里用、在哪里执行。
 
 </details>
 

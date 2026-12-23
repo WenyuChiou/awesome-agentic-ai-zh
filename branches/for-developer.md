@@ -214,7 +214,7 @@ git diff --check
 
 <a id="pr-review"></a>**PR review**
 
-把代理意見當成候選 finding。要求它指出檔案、行為、重現方式與建議 Test；沒有證據的猜測不能直接變成阻擋理由。
+把助手的意見當成候選 finding。要求它指出檔案、行為、重現方式與建議 Test；沒有證據的猜測不能直接變成阻擋理由。
 
 <a id="ci"></a>**CI**
 
@@ -231,7 +231,7 @@ CI agent 使用唯讀 token、最小 repository 權限與固定輸入。Issue、
 <details markdown="1">
 <summary>⏱ 時間、環境、費用與 secret 邊界</summary>
 
-第一個練習約需 20–40 分鐘。使用可丟棄 repo 或新 branch，先看 `git status`，不要把同事或另一個工具正在修改的檔案交給代理覆蓋。
+第一個練習約需 20–40 分鐘。使用可丟棄 repo 或新 branch，先看 `git status`，不要讓助手覆蓋同事或另一個工具正在修改的檔案。
 
 - API key 放環境變數或工具支援的 secret store，不貼進 prompt、README 或 commit。
 - 先關閉不需要的網路、外部目錄與 shell 權限。

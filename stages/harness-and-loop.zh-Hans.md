@@ -149,7 +149,7 @@ git rm README.txt
 |:---|:---|:---|
 | 规则 | B3 的规则文件 | Stage 2 的系统提示 |
 | 步骤和工具 | B3 的 Skill、B4 的连接 | C1 的工具 |
-| 要查的资料 | B4 的食谱文件夹 | C2 的文件和偏好 |
+| 要查的资料 | B4 的食谱文件夹 | C2 的文档和偏好 |
 | 做事顺序 | 之后的 B5 | C3 的流程图 |
 | **检查** | **现在加上** | **现在加上** |
 
@@ -164,7 +164,7 @@ B3 的规则写了“改完跑测试”，助手还是可能忘记。这次让 G
 python -m unittest
 ```
 
-平常打 `python3` 的人，第二行也改成 `python3`。
+平常不是打 `python` 的人，第二行要换成你打的那个。
 
 **② 叫 Git 使用它。**
 
@@ -203,7 +203,7 @@ git commit -m "Check before commit"
 - `oops` 前面有空格？Python 会把它当成上一段的一部分，测试跑不到那里。把空格删掉，再做一次第 ③ 步。
 - 文件名要是 `pre-commit`，不能多出 `.txt`。
 - macOS 和 Linux 看到 `hook was ignored`，代表忘了执行 `chmod`。
-- 看到 `python: not found`，把文件里的 `python` 改成 `python3`。
+- 看到 `python: not found`，把文件里的 `python` 改成 `python3`。用 `uv` 装 Python 的人，改成 `uv run python`。
 
 加上 `--no-verify` 可以跳过这道检查。别让助手自动批准含有这个字的指令。路线 B 走到 B5，会请 GitHub 在每次开 PR 时再跑一次测试。本机漏掉了，那里还会亮红灯。
 
@@ -236,7 +236,7 @@ with log_path.open("a", encoding="utf-8") as handle:
     handle.write(json.dumps(record, ensure_ascii=False) + "\n")
 ```
 
-再把设置存成 `.claude/settings.json`。平常打 `python3` 的人，把 `"python"` 改成 `"python3"`。已经有设置文件就只加 `PreToolUse`，保留其他内容。
+再把设置存成 `.claude/settings.json`。平常打 `python3` 的人，把 `"python"` 改成 `"python3"`。用 `uv` 装 Python 的人，把它改成 `"uv"`，再到 `"args"` 最前面加上 `"run", "python",`。已经有设置文件就只加 `PreToolUse`，保留其他内容。
 
 ```json
 {

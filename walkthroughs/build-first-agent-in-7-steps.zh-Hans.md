@@ -4,7 +4,7 @@
 
 # 7 步打造你的第一个 AI Agent
 
-> [← 回主路线 README](../README.zh-Hans.md)
+> [← 回到主路线](../README.zh-Hans.md)
 
 **这篇会花钱。** 示例从头到尾都调用 Anthropic API，没有本地版。建议先在账户设一个小额上限，例如 `$5`，再开始。
 
@@ -15,13 +15,13 @@
 > 📌 走 **路线 C**，你会从零写一个帮你读论文的 Agent。
 > 走 [路线 B](../tracks/cli/A1-cli-intro.zh-Hans.md)，这篇可以**选读**。你可以只看助手从读取论文到上线的过程，不用执行程序。
 
-从 Stage 1 到 C4，你会在同一个助手上逐步加功能。每章都有程序范例。最后到选修章，选一个能完成任务、又只开放必要权限的操作界面。
+从 Stage 1 到 C4，你会在同一个助手上逐步加功能。每章都有程序示例。最后到选修章，选一个能完成任务、又只开放必要权限的操作界面。
 
 > **开始前**，请把每一步的程序存到同一个文件夹。后面的示例会用到前面写好的文件。
 >
-> 1. 照 Stage 0 设好环境，依赖包一次装完
-> 2. 每个 stage 开新文件（`step1_*.py`、`step2_*.py`...）
-> 3. 后面 stage 用 `from step1_xxx import ...` 引用前面写的东西
+> 1. 照下面的第 0 步设好环境，依赖包一次装完
+> 2. 每一步开新文件（`step1_*.py`、`step2_*.py`...）
+> 3. 后面的步骤用 `from step1_xxx import ...` 引用前面写的东西
 
 给 **Paper Summary Bot** 一篇 arXiv 论文的网址。它要写出 3 段摘要、列出 5 个关键词，再把这篇论文和相关研究做比较。
 
@@ -43,7 +43,7 @@
 | 5 · B3 | 包成 Claude Code Skill | 一份 `SKILL.md` |
 | 6 · C2 | 加 RAG 和 Memory：找回旧论文，再做比较 | 中 |
 | 7 · C4 | 加 Eval、Observability、人工批准／恢复和 Deploy | 较大 |
-| 8 · 选修 | 选择最小操作界面与安全出口 | 出口，不是第 8 份重写 |
+| 8 · 选修 | 选择最小操作界面与安全出口 | 只选界面，不用再写程序 |
 
 </div>
 
@@ -64,7 +64,8 @@
 ---
 
 <a id="stage-0--环境准备"></a>
-## 🎒 Stage 0 — 环境准备
+<a id="-stage-0--环境准备"></a>
+## 🎒 第 0 步 — 环境准备
 
 建议在课程文件夹**外面**做，例如桌面。macOS／Linux 粘贴这段：
 
@@ -311,7 +312,7 @@ if __name__ == "__main__":
 <a id="-c3--用-framework--加-reflection"></a>
 ## 🧭 C3 — 改用框架，加上自我检查（Reflection）
 
-> 用到的依赖包在 Stage 0 已经装好。
+> 用到的依赖包在第 0 步已经装好。
 
 用 LangGraph 重写，加一个“self-review”node：
 
@@ -485,7 +486,7 @@ description: 摘要 arXiv 论文。当用户贴 arXiv URL、提到论文 ID（�
 3. 不确定的内容回「论文没提到」，不要瞎掰
 
 ## References
-- `references/example-summaries.md` — 3 个范例输出，照这个风格写
+- `references/example-summaries.md` — 3 个示例输出，照这个风格写
 ```
 
 放好后，**在这个 repo 里开 Claude Code**——project-level skill 会自动加载（不需要安装指令）。Claude 看到 description 跟用户输入吻合就会用这个 skill。
@@ -812,7 +813,7 @@ tests:
 
 如果使用 Langfuse Python SDK v5，请先确认 `langchain-core` 是 1.0 或更高版本。用 `pip show langfuse langchain-core` 就能看到两个包的版本。
 
-> `langfuse` 在 Stage 0 已经装好。
+> `langfuse` 在第 0 步已经装好。
 > **环境变量**（去 [cloud.langfuse.com](https://cloud.langfuse.com) 申请）：
 > ```bash
 > export LANGFUSE_PUBLIC_KEY="pk-lf-..."
@@ -898,12 +899,12 @@ Paper Summary Bot 读取公开论文时不必每一步都问人；但要“公�
 5. **发布时断线。** 如果执行记录和收据（receipt）都能证明这一版已发布，只补记完成。只要不确定有没有发出去，或记录互相矛盾，就返回 `needs_review`，请人查清楚。别再发一次。
 6. 拒绝（reject）只能取消尚未执行的操作。如果收据或记录显示已执行，就要进入恢复流程（recovery），不能标成 `cancelled`。
 
-直接跑 [C4 Safe Execution 范例](../examples/stage-7/06-safe-execution/README.zh-Hans.md)；它不连网、不用模型，会把 crash、late reject、ledger 冲突与最多执行一次都测给你看。
+直接跑 [C4 Safe Execution 示例](../examples/stage-7/06-safe-execution/README.zh-Hans.md)；它不连网、不用模型，会把 crash、late reject、ledger 冲突与最多执行一次都测给你看。
 
 <a id="74-deploydocker--fastapi"></a>
 ### 7.4 部署（Deploy，用 Docker 和 FastAPI）
 
-> 用到的 Python 依赖包在 Stage 0 已经装好。
+> 用到的 Python 依赖包在第 0 步已经装好。
 
 ```python
 # main.py
@@ -1063,7 +1064,7 @@ Paper Summary Bot 目前只需要读取公开 arXiv 资料，所以最小路线�
 - [ ] 把 agent 包成 Claude Code skill（B3）
 - [ ] 加 RAG memory 让 agent 变成有状态（C2）
 - [ ] 用 20 题 Eval 检查 Outcome 与 Trajectory（C4）
-- [ ] 知道 CallbackHandler 会记录 model／tool 内容；私人资料要先遮罩或停用内容记录（C4）
+- [ ] 知道 CallbackHandler 会记录 model／tool 内容；个人信息要先遮盖或停用内容记录（C4）
 - [ ] 在外部写入前停下批准，能 checkpoint、resume、recovery 并避免重复副作用（C4）
 - [ ] 先选 API／Fetch，只有必要时才升级到 Browser、Computer 或 Sandbox（选修章）
 
@@ -1075,7 +1076,7 @@ Paper Summary Bot 目前只需要读取公开 arXiv 资料，所以最小路线�
 
 1. 读 [选修：进阶设计](../stages/07.5-advanced-agentic-concepts.zh-Hans.md)，替刚完成的系统选真正需要的进阶做法。
 2. 再读完整的 [选修章 — Agent Interfaces](../stages/08-agent-interfaces.zh-Hans.md)，确认目前的 API／Fetch 已经够小；只有任务真的需要时才升级到 Browser Use、Computer Use 或 Sandbox。
-3. 想改走另一条路时，回到[主路线 README](../README.zh-Hans.md)。
+3. 想改走另一条路时，看[三条学习路线](../README.zh-Hans.md#-课程地图)。
 
 ---
 
@@ -1085,16 +1086,16 @@ Paper Summary Bot 目前只需要读取公开 arXiv 资料，所以最小路线�
 
 - **Multi-agent paper review**：两个 agent 分别当 supportive reviewer 跟 adversarial reviewer，第三个 agent 当 area chair → [研究人员的练习](../branches/for-researcher.zh-Hans.md)
 - **Conference report generator**：给定一个 conference proceedings URL，产出每个 track 的高层摘要 → [知识工作者的练习](../branches/for-knowledge-worker.zh-Hans.md)
-- **同主题论文趋势追踪**：每周扫 arXiv，找新论文跟现有 Memory 比较，产出 weekly digest → [路线 A](../branches/for-everyday-users.zh-Hans.md)
+- **同主题论文趋势追踪**：每周扫 arXiv，找新论文跟现有 Memory 比较，整理成每周摘要 → [A4 的定时练习](../branches/for-everyday-users.zh-Hans.md#build-a-workflow)
 
-每条都对应一个 specialized branch。
+前两条各有一个角色页可以练习，第三条会用到路线 A 教的定时任务。
 
 ---
 
 <a id="-维护这个-walkthrough"></a>
 ## 💡 维护这份教程
 
-这个范例会随时间更新——SDK 接口变化、framework 演进、最佳实践改变。如果你发现某段代码跑不起来：
+这个示例会随时间更新——SDK 接口变化、framework 演进、最佳实践改变。如果你发现某段代码跑不起来：
 
 1. 先在 issue 里回报具体错误信息 + 你的环境（Python 版本、依赖包版本）
 2. PR 修正请说明“为什么这样改”

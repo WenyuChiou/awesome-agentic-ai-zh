@@ -5,13 +5,13 @@
 # 练习 4：再多几步，把倍数换成百分比
 
 对应 [C1 — 工具使用与第一个 Agent Loop](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md) 练习 4。
-> 🎓 **学习模式**：先运行提供的 `starter.py`（`python starter.py`），然后只改一个小地方，再重新运行现有测试 `python test.py`。如果测试失败，就撤销或修正这一个改动，再试一次。不需要重命名文件，也不需要重写整份解答。完整方法见 [`docs/HOW_TO_USE.zh-Hans.md`](../../../docs/HOW_TO_USE.zh-Hans.md)。
+> 🎓 按下面的命令装好依赖包，先运行离线测试。只改一个地方，再重新运行测试。文件不需要重命名，也不需要重写整份代码。想看模型怎么回答，再启动本地模型。[教材使用说明](../../../docs/HOW_TO_USE.zh-Hans.md)
 
 > 📚 **先跟踪两个人口数字。** 找到 `lookup_population` 的两次查询结果，再看传给 `divide` 的是哪两个数字。哪个是分母？
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章节的中文教材。**本练习对应 hello-agents 的 planning / multi-step workflow 章节**
+> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章节的中文教材。**这一题对应第四章的 4.3 节（Plan-and-Solve：先列计划，再一步一步做）**
 > - [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents)（什么时候该拆步骤、什么时候不要）
-> - 完整 references 见 [C1 精选 Projects](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md#-精选-projects)
+> - 更多教材看 [C1 精选 Projects](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md#-精选-projects)
 
 
 ## 为什么这题重要
@@ -47,7 +47,7 @@ python starter_anthropic.py
 
 预算：每次先预留 **$0.10**。实际费用按 `输入 tokens × $1 / 1,000,000 + 输出 tokens × $5 / 1,000,000` 计算，Tool Use 还会加入 prompt tokens；价格核查日：`2026-08-27`。
 
-预期看到（本地版，理想 4 步走完）：
+预期看到（本机版，刚好 4 步做完时）：
 
 ```
 ❓ 问题：Find Taipei population divided by New York population, then express it as a percentage.（using Ollama qwen2.5:3b）
@@ -62,7 +62,8 @@ python starter_anthropic.py
 ✅ 练习 4 通过 — 你已用本机 qwen2.5:3b 跑通多步 ReAct loop、$0/run
 ```
 
-## 不花钱验证程序逻辑（mock-based）
+<a id="不花钱验证程序逻辑mock-based"></a>
+## 不花钱验证程序逻辑
 
 ```powershell
 python test.py            # 测本地版 starter.py
@@ -73,34 +74,36 @@ python test_anthropic.py  # 测云端版 starter_anthropic.py
 
 ## 观念提醒
 
-多步任务的核心不是“模型很会算”、而是把复杂任务拆成可靠的小步：
+这一题难的不是算术，是把一件大事拆成几个小步：
 
 - **每个工具只做一件事。** `divide(a, b)` 负责除法。当 `b=0`，它会报告 `division_by_zero` 错误。
-- **LLM 负责规划**：决定下一步要调用哪个工具、何时停
-- **`max_iter=8` 是必要安全网**：避免模型一直要求工具而没收尾
-- **每轮 messages 一直长**：assistant response + tool_result 都接回去、LLM 才看得到历史
+- **模型负责安排。** 下一步要用哪个工具、什么时候可以停，由它决定。
+- **`max_iter=8` 一定要有。** 模型一直要用工具、却不给答案时，做到第 8 轮就停。
+- **`messages` 每一轮都会变长。** 模型的回答和工具的结果都要接回去，下一轮才看得到前面做了什么。
 
 <a id="两个-path-观察重点"></a>
 ## 两种版本的观察重点
 
-| 观察项 | Anthropic Claude haiku | Ollama qwen2.5:3b |
-|---|---|---|
-| 走完 4 步 | 用固定 eval 测量 | 用固定 eval 测量 |
-| 中间步骤顺序 | 用固定 eval 测量 | 用固定 eval 测量 |
-| 收尾判断 | 用固定 eval 测量 | 用固定 eval 测量 |
-| 预算预留 | $0.10 | $0 API 费用 |
+两种版本各跑一次，用这张表记下结果：
 
-这恰好是 C1 练习 4 的教学重点——**同样 ReAct loop、不同 model、在哪一步开始崩**。Production 选 model 时，用固定 eval 测量行为与成本。
+| 看什么 | 怎么判断 |
+|---|---|
+| 有没有走完 4 步 | 数一数 `tool:` 那几行，少了就记下少哪一步 |
+| 顺序对不对 | 先查两地人口，再相除，最后换成百分比 |
+| 有没有自己停下来 | 有打印最终答案，不是做到第 8 轮才停 |
+| 花多少钱 | 本机版是 $0 API 费用；云端版每次先保留 $0.10 |
+
+**同一个循环，换了模型，会在哪一步开始出错？** 这就是练习 4 想让你看到的。真的要挑模型上线时，也是用同一组题目比结果和花费。
 
 ## 想看更聪明的答案？
 
-默认用固定 ID `claude-haiku-4-5-20251001`。想比较 sonnet 时：
+默认用固定的型号 `claude-haiku-4-5-20251001`。想比较 Sonnet 时：
 
 ```powershell
 $env:MODEL = "claude-sonnet-5"; python starter_anthropic.py
 ```
 
-或在本地版换更大 model：
+或在本机版换大一点的模型：
 
 ```powershell
 $env:MODEL = "qwen2.5:7b"; python starter.py
@@ -111,6 +114,6 @@ $env:MODEL = "mistral-nemo:12b"; python starter.py
 
 ## 延伸
 
-- **加更多 tool**：在 `TOOLS_SPEC`、`TOOL_IMPL` 和 `TOOL_ARGUMENTS` 各补一笔
-- **加 retry / error handling**：看 [`../05-error-handling/`](../05-error-handling/) 怎么处理 tool 失败
-- **schema 设计**：看 [`../06-schema-design/`](../06-schema-design/) 比较 bad / good schema
+- **多加几个工具**：在 `TOOLS_SPEC`、`TOOL_IMPL` 和 `TOOL_ARGUMENTS` 各补一条
+- **工具失败时怎么办**：看 [`../05-error-handling/`](../05-error-handling/)
+- **工具规格怎么写**：看 [`../06-schema-design/`](../06-schema-design/)，比较写得清楚和不清楚的两份

@@ -24,7 +24,7 @@ Look under step 4 in the diagram for three ways to teach the model.
 
 **RAG** (Retrieval-Augmented Generation): retrieve relevant material, then answer using it.
 
-For the leave question, the assistant can look up the current policy and cite the relevant rule. Read the **Agent system** at the bottom left as **Model + Harness**. The model proposes the next step. The **harness** provides tools, checks permissions and enforces stopping rules. Prompts, retrieved documents and memory usually leave the weights unchanged.
+For the leave question, the assistant can look up the current policy and cite the relevant rule. Read the model plus the **Agent system** at the bottom left as **Model + Harness**. The model proposes the next step. The **harness** provides tools, checks permissions and enforces stopping rules. Prompts, retrieved documents and memory usually leave the weights unchanged.
 
 ![Steps 1 to 3 along the top are data, pre-training and the base model. Step 4 is post-training, taught in three ways, SFT, DPO and RLHF. Step 5 is the instruct model. Step 6 at the bottom right is inference, which reads this question and writes an answer. At the bottom left, the agent system has a prompt, RAG, memory, tools and a harness, with an arrow to inference.](./diagrams/model-lifecycle-to-agent.en.png)
 

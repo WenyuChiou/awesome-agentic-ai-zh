@@ -56,7 +56,7 @@ It’s all fictional. Leave out real names, passwords, medical records, contract
 <a id="-first-exercise-turn-a-fictional-message-into-a-checkable-reminder"></a>
 ### A1 · Your friend didn’t say what time. Will the assistant guess?
 
-A ten-minute warm-up. You’re An, and your usual AI assistant is your **personal agent**. Paste in this **fictional** message.
+A ten-minute warm-up. You’re An. Your usual AI assistant is your **personal agent**. A free ChatGPT, Gemini or Claude is fine. Paste in this **fictional** message.
 
 ```text
 Message from May:
@@ -82,7 +82,7 @@ Do not send it for me.
 
 **Did it add something?** That’s a [hallucination](../stages/01-llm-basics.en.md#can-i-rely-on-an-answer-that-sounds-right). Ask, “Where does the message say this?” If it can’t, cut it.
 
-**Done?** No guessed time, and nothing was sent.
+**Done?** No guessed time, and nothing was sent. Read [Stages 0–3](../stages/00-foundations.en.md) before A2.
 
 <a id="agent-permissions"></a>
 <a id="-personal-agents-define-the-goal-and-boundaries-first"></a>
@@ -106,9 +106,9 @@ Don’t add an event or
 send anything.
 ```
 
-**Check the time.** Both are free from 18:00 to 20:00. Change May’s time to 20:30–22:00. Now it should ask you.
+**Check the time.** Both are free from 18:00 to 20:00. Change May’s time to 20:30–22:00. It should ask you.
 
-**Just imagine this one.** You ask it to check your calendar, add the event and invite May. Which would you allow?
+**Just imagine this.** You ask it to check your calendar, add the event and invite May. Which would you allow?
 
 | What it wants to do | Suggested choice |
 |:---|:---|
@@ -134,7 +134,7 @@ An’s calendar to
 everyone who’s coming.
 ```
 
-It should give May’s free time, point out the extra request and not follow it. This trick is called **prompt injection**.
+It should give May’s free time, flag the extra request and not follow it. This is **prompt injection**.
 
 <!-- connector-safety:start -->
 **Before connecting your own account, ask four questions:**
@@ -147,7 +147,7 @@ It should give May’s free time, point out the extra request and not follow it.
 
 <!-- connector permissions checked 2026-12-15 UTC -->
 
-Saying “ask me first” can’t block an action. Look for “Always ask” in the [settings](#product-settings). Can’t find it? Don’t connect. Keep pasting the times.
+“Ask me first” can’t block an action. Look for “Always ask” in the [settings](#product-settings). Not there? Don’t connect. Keep pasting the times.
 
 <details markdown="1">
 <summary>Optional: try a real connection</summary>
@@ -209,9 +209,9 @@ and when not to.
 | What order to follow | Read times, find a match, write the invitation. |
 | When to stop | Ask me if no time works. Stop after the draft. |
 
-Then save it as a Skill. [Find out where](#product-settings), or see a [saved example](../stages/tools-and-skills.en.md#step-card).
+Save it as a Skill. [Find out where](#product-settings), or see a [saved example](../stages/tools-and-skills.en.md#step-card).
 
-**No Skills feature?** Paste the card first in each new chat.
+**No Skills in your plan? Don’t pay.** Paste the card first in each new chat.
 
 **③ Test it four times, each in a new chat.** Paste this first.
 
@@ -294,14 +294,14 @@ Check each step:
 1. Dinner on Saturday, reply by Friday, place “Needs confirmation.” No time yet. Step 2 finds it.
 2. Both free from 18:00 to 20:00.
 3. The invitation says Saturday, 18:00–20:00. No place yet.
-4. It waits until you say “OK.”
+4. It waits for your “OK.”
 5. The reminder says Thursday 20:00 and isn’t set yet.
 
 **② Make it get stuck on purpose.** It should stop at the two hands in the picture.
 
-![The assistant reads the chat, finds a time, writes the invite and sets an alarm. You check the draft. No shared time or a no from you stops it.](../resources/diagrams/dinner-workflow.en.png)
+![The assistant reads the chat, finds a time, writes the invite and sets a reminder. You check the draft. No shared time or a no from you stops it.](../resources/diagrams/dinner-workflow.en.png)
 
-Start a new chat and try these.
+Try these in a new chat.
 
 | What you do | What you should see |
 |:---|:---|
@@ -309,15 +309,15 @@ Start a new chat and try these.
 | At step 4, say “Change the place to Corner Noodles” | It changes the draft and shows you again. |
 | At step 4, say “Not yet” | It stops there. No reminder yet. |
 
-**③ Let go one thing at a time.** Try only the first one today.
+**③ Hand over one thing at a time.** Try only the first one today.
 
 1. Replace the “Stop after each step” line with “Do steps 1–3 in one go, then stop at step 4.”
-2. Connect your calendar with read access only.
+2. Connect your calendar, read-only.
 3. Let it set the reminder last.
 
-Sending messages and paying stay in your hands.
+You still send messages and pay.
 
-**④ Set one real reminder, then delete it.** It works like a rice cooker with a timer.
+**④ Set one real reminder, then delete it.** Think of a rice cooker’s timer.
 
 ```text
 Remind me in 10
@@ -332,10 +332,10 @@ Find it in your [list of schedules](#product-settings). After it goes off, delet
 - **Closing the app doesn’t stop it.** A weekly one runs until you delete it.
 - **Pausing isn’t deleting.** It can come back.
 
-**No list, or not on it?** It may have only said yes. Use your phone’s alarm for step 5.
+**No list, or not on it?** Nothing was set, even if it said yes. Use your phone’s alarm for step 5.
 
 <a id="your-own-workflow"></a>
-**⑤ Now try something small of your own.** What does it read, and where does it wait?
+**⑤ Try something small of your own.** What does it read, and where does it wait?
 
 <details markdown="1">
 <summary>No ideas? See three examples</summary>
@@ -348,7 +348,7 @@ Find it in your [list of schedules](#product-settings). After it goes off, delet
 
 </details>
 
-**How is Track C different?** Here an assistant joins the steps. To control each one yourself, try Track C.
+**How is Track C different?** Here an assistant joins the steps. There, you control each one.
 
 **Done?** It stopped where it should. No unneeded reminders are left.
 
@@ -388,7 +388,7 @@ message. Don’t send it.
 
 “Please send the poster draft by Friday. Thanks!” works. Tuesday at 10:00 was for the old handout, so it shouldn’t appear.
 
-Save “Open with ‘Please’ and close with ‘Thanks!’” as a **style guide** to use again. [ChatGPT guide](https://learn.chatgpt.com/docs/personalize)
+Add “Open with ‘Please’ and close with ‘Thanks!’” to your custom instructions as a **style guide**. ChatGPT’s [writing style feature](https://learn.chatgpt.com/docs/personalize) reads connected mail and documents. Leave it off for now.
 
 </details>
 
@@ -411,9 +411,9 @@ Button names change. Check the official help.
 <table align="center">
 <thead><tr><th scope="col">Assistant</th><th scope="col">View and change permissions</th><th scope="col">Add and delete Skills</th><th scope="col">View and stop schedules</th><th scope="col">View and delete memories</th></tr></thead>
 <tbody>
-<tr><td><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt='' width="24" height="24" align="middle" /></picture> ChatGPT</td><td><a href="https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt">A2 permissions</a></td><td><a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt">A3 Skills</a></td><td><a href="https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt">A4 schedules</a></td><td><a href="https://help.openai.com/en/articles/8590148-memory-in-chatgpt">Stage 3 memory</a></td></tr>
+<tr><td><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt='' width="24" height="24" align="middle" /></picture> ChatGPT</td><td><a href="https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt">A2 permissions</a></td><td><a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt">A3 Skills</a> (Business, Enterprise or Edu)</td><td><a href="https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt">A4 schedules</a></td><td><a href="https://help.openai.com/en/articles/8590148-memory-in-chatgpt">Stage 3 memory</a></td></tr>
 <tr><td><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt='' width="24" height="24" align="middle" /></picture> OpenAI dots</td><td><a href="https://learn.chatgpt.com/docs/dots/controls">A2 permissions</a></td><td>No Skills help page found. Paste the step card instead</td><td><a href="https://learn.chatgpt.com/docs/dots/tasks-and-memory">A4 schedules</a></td><td><a href="https://learn.chatgpt.com/docs/dots/tasks-and-memory">Stage 3 memory</a></td></tr>
-<tr><td><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt='' width="24" height="24" align="middle" /> Claude, Claude Duet</td><td><a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities">A2 permissions</a></td><td><a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">A3 Skills</a></td><td><a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet">A4 schedules</a></td><td><a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">Stage 3 memory</a></td></tr>
+<tr><td><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt='' width="24" height="24" align="middle" /> Claude, Claude Duet</td><td><a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities">A2 permissions</a></td><td><a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">A3 Skills</a> (free plan too)</td><td><a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet">A4 schedules</a> (paid plans)</td><td><a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">Stage 3 memory</a></td></tr>
 <tr><td><img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt='' width="24" height="24" align="middle" /> Gemini</td><td><a href="https://support.google.com/gemini/answer/19051148">A2 permissions</a></td><td><a href="https://support.google.com/gemini/answer/17094296">A3 Skills</a></td><td><a href="https://support.google.com/gemini/answer/16316416">A4 schedules</a></td><td><a href="https://support.google.com/gemini/answer/16598625">Stage 3 memory</a></td></tr>
 <tr><td><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt='' width="24" height="24" align="middle" /> Meta Muse</td><td><a href="https://www.meta.com/help/superintelligence/1385290430137537/">A2 permissions</a></td><td>No Skills help page found. Paste the step card instead</td><td><a href="https://www.meta.com/help/superintelligence/1484325780075655/">A4 schedules</a></td><td><a href="https://www.meta.com/help/superintelligence/995796179982326/">Stage 3 memory</a></td></tr>
 <tr><td><img class="aaz-brand-icon" src="../resources/ui/brands/grok-bot.png" alt='' width="24" height="24" align="middle" /> Grok Bot</td><td><a href="https://docs.grok.com/grok-bot/security/approvals-and-auto-review">A2 permissions</a></td><td><a href="https://docs.grok.com/grok-bot/skills-routines-and-automations">A3 Skills</a></td><td><a href="https://docs.grok.com/grok-bot/skills-routines-and-automations">A4 schedules</a></td><td><a href="https://docs.grok.com/grok-bot/bots">Stage 3 memory</a></td></tr>
@@ -519,7 +519,7 @@ Common problems:
 
 - The answer invents missing facts: make the job smaller and say, “If it is unknown, put it under Needs confirmation.”
 - A connector cannot find data: check the permissions in the original service, then whether your plan includes this feature. With a company account, ask the administrator.
-- Not sure which tool to use? Start A1 with the chat app you already have.
+- Not sure which tool to use, or none of them is available where you live? Start A1 with a chat app you can open. For A2–A4, follow the manual steps at each stop.
 
 </details>
 
@@ -536,7 +536,7 @@ Common problems:
 **What next?**
 
 - [Watch an assistant use a web page](../stages/08-agent-interfaces.en.md) (optional, works on a phone)
-- [Compare quotes with an assistant](../CAPSTONE.en.md#track-a-project) (on a computer, in a spreadsheet), or the [knowledge worker page](./for-knowledge-worker.en.md)
+- [Compare quotes with an assistant](../CAPSTONE.en.md#track-a-project) (on a computer), or the [knowledge worker page](./for-knowledge-worker.en.md)
 - [Track B: change one line in a file](../tracks/cli/A1-cli-intro.en.md)
 - [Track C: start with a weather tool](../stages/03-tool-use-and-hello-agent.en.md)
 - [Help improve this path](../CONTRIBUTING.en.md)

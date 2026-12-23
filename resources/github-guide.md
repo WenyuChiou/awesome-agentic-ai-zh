@@ -29,7 +29,7 @@
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">一起修改</th><td><strong>Branch</strong></td><td>分支讓你另外修改，不會直接改到主線。</td><td>在自己的分支上改錯字。</td></tr>
-    <tr><td><strong>Commit</strong></td><td>記下選定的修改、作者、時間、說明和編號。</td><td>存檔後還要提交。</td></tr>
+    <tr><td><strong>Commit</strong></td><td>記下選定的修改、作者、時間、說明和編號。</td><td>按儲存後還要提交。</td></tr>
     <tr><td><strong>Push</strong></td><td>把電腦上的版本紀錄上傳到遠端分支。</td><td>上傳不會自動合併。</td></tr>
     <tr><td><strong>Pull Request（PR）</strong></td><td>請別人看過你的修改，再決定是否接受。</td><td>可以先討論。</td></tr>
     <tr><td><strong>Merge</strong></td><td>把一條分支的修改合進另一條分支。</td><td>例如合進主分支 main。</td></tr>
@@ -48,7 +48,7 @@
 圖上是五個重點，這裡拆成七步。
 
 1. <strong>Branch（分支）</strong>　先建立自己的分支，這樣改錯字時就不會動到 `main`。
-2. <strong>修改與存檔</strong>：改好文件，存檔並檢查。
+2. <strong>修改與儲存</strong>：改好文件，按儲存並檢查。
 3. <strong>git add／Staging Area（暫存區）</strong>：選出這次要記錄的修改。
 4. <strong>Commit（版本紀錄）</strong>：在電腦留下一筆修改紀錄。
 5. <strong>Push（上傳）</strong>：把版本送到 GitHub 的分支。
@@ -68,7 +68,7 @@
 git switch -c docs/my-first-update
 ```
 
-開好分支後，修改 `README.md` 並存檔，再依序執行：
+開好分支後，修改 `README.md` 並儲存，再依序執行：
 
 ```bash
 git status

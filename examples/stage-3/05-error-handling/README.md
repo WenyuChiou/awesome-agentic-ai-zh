@@ -5,13 +5,13 @@
 # 練習 5：工具逾時了，怎麼辦？
 
 對應 [C1 — 工具使用與第一個 Agent Loop](../../../stages/03-tool-use-and-hello-agent.md) 練習 5。
-> 🎓 **學習模式**：先執行提供的 `starter.py`（`python starter.py`），再只改一個小地方，然後重新執行既有測試 `python test.py`。如果測試失敗，就撤銷或修正這一個改動，再試一次。不需要改名檔案，也不需要整份解答重寫。完整方法看 [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md)。
+> 🎓 照下面的指令裝好套件，先執行離線測試。只改一個地方，再重新執行測試。檔案不需要改名，也不需要整份重寫。想看模型怎麼回答，再啟動本機模型。[教材使用說明](../../../docs/HOW_TO_USE.md)
 
 > 📚 **先找第一次查天氣的結果。** 讀讀 `error` 和 `retry_hint`，再看助手下一步做了什麼。
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章節的中文教材。**本練習對應 hello-agents 的 Extra Chapter 錯誤處理 / circuit breaker**
-> - [規則 5 結構化錯誤回傳](../../../resources/schema-design-cheatsheet.md)（本 repo 既有 cheatsheet）
-> - 完整 references 見 [C1 精選 Projects](../../../stages/03-tool-use-and-hello-agent.md#-精選-projects)
+> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章節的中文教材。**想看真實的失敗經驗，讀附加章節 Extra09（作者的踩坑紀錄，有一段講工具連續失敗就先停用）**
+> - [規則 5 結構化錯誤回傳](../../../resources/schema-design-cheatsheet.md)（本專案的速查表）
+> - 更多教材看 [C1 精選 Projects](../../../stages/03-tool-use-and-hello-agent.md#-精選-projects)
 
 
 ## 為什麼這題重要
@@ -47,7 +47,7 @@ python starter_anthropic.py
 
 預算：每次先保留 **$0.10**。實際費用依 `輸入 tokens × $1 / 1,000,000 + 輸出 tokens × $5 / 1,000,000` 計算，Tool Use 還會加入 prompt tokens；價格查核日：`2026-08-27`。
 
-預期看到（本機版，理想 retry 走法）：
+預期看到（本機版，模型有照建議重試時）：
 
 ```
 ❓ 問題：Will it rain in Taipei today?（using Ollama qwen2.5:3b）
@@ -59,47 +59,48 @@ python starter_anthropic.py
 ✅ 練習 5 通過 — 你已用本機 qwen2.5:3b 看見 tool error 在 ReAct loop 裡是 data 不是 exception、$0/run
 ```
 
-## 不花錢驗證程式邏輯（mock-based）
+<a id="不花錢驗證程式邏輯mock-based"></a>
+## 不花錢驗證程式邏輯
 
 ```powershell
 python test.py # 測本機版 starter.py
 python test_anthropic.py # 測雲端版 starter_anthropic.py
 ```
 
-兩條 test 都用 `unittest.mock`、不打真 API、$0/run。
+兩支測試都用 `unittest.mock`，不會呼叫真的 API，費用是 $0。
 
 ## 設計提醒
 
-錯誤也應該是結構化資料，讓 LLM 有 context 做決策：
+錯誤也要寫清楚，模型才知道下一步怎麼做：
 
-| Bad | Good |
+| 不清楚的寫法 | 清楚的寫法 |
 |---|---|
 | `raise Exception("failed")` | `return {"error": "network timeout", "retry_hint": "try again in 1s"}` |
 | `return "failed"` | `return {"error": "...", "category": "transient", "retry_hint": "..."}` |
-| 無限 retry | `max_iter` safety + 業務層 retry quota |
+| 失敗就一直重試 | `max_iter` 限制總輪數，再限制同一個工具最多重試幾次 |
 
-只回傳 `"failed"` 讓模型不知道下一步；加入 `retry_hint`、錯誤類型與可恢復建議，模型才有足夠 context 做決策。retry 次數也要有限制，否則 agent 會在壞掉的工具前面無限打轉。
+只回 `"failed"`，模型不知道該重試還是放棄。加上錯誤類型和 `retry_hint`，它才能判斷。重試次數也要設上限，不然助手會一直卡在壞掉的工具前面。
 
 <a id="兩個-path-觀察重點"></a>
 ## 兩種版本的觀察重點
 
 **模型收到 `retry_hint` 後做了什麼？** 用相同的提示詞、錯誤訊息和測試題，記錄它是照建議重試、忽略提示，還是直接停止。C4 會說明如何用這些評測結果挑選上線的模型。
 
-| 觀察項 | Anthropic Claude haiku | Ollama qwen2.5:3b |
-|---|---|---|
-| 看到 retry_hint 就 retry | 用固定 eval 測量 | 用固定 eval 測量 |
-| 連續失敗後 graceful end | 用固定 eval 測量 | 用固定 eval 測量 |
-| 錯誤類型分流（transient vs permanent） | 用固定 eval 測量 | 用固定 eval 測量 |
+| 看什麼 | 怎麼試 |
+|---|---|
+| 會不會照 `retry_hint` 重試 | 直接跑一次，看第一次失敗後有沒有再查 |
+| 一直失敗時會不會停 | 把 `starter.py` 最下面的 `[True, False]` 改成五個 `True`，看它會老實說查不到，還是編一個天氣 |
+| 分不分得出兩種錯誤 | 把 `network timeout` 改成 `permission denied`，再拿掉 `retry_hint`，看它還會不會一直重試 |
 
 ## 想看更聰明的答案？
 
-預設用固定 ID `claude-haiku-4-5-20251001`。想比較 sonnet 時：
+預設用固定的型號 `claude-haiku-4-5-20251001`。想比較 Sonnet 時：
 
 ```powershell
 $env:MODEL = "claude-sonnet-5"; python starter_anthropic.py
 ```
 
-或在本機版換更大 model：
+或在本機版換大一點的模型：
 
 ```powershell
 $env:MODEL = "qwen2.5:7b"; python starter.py
@@ -109,7 +110,7 @@ $env:MODEL = "qwen2.5:7b"; python starter.py
 
 ## 延伸
 
-- **加 retry quota**：在 loop 加 `error_count`、超過 N 次就放棄
+- **限制重試次數**：在迴圈裡加 `error_count`，失敗超過幾次就放棄
 - **加上斷路器（circuit breaker）。** 查天氣接連失敗，就暫停一會兒。要是每個人都立刻重試，天氣服務會收到更多請求，更難恢復。
-- **錯誤分類**：transient（429 / connection）vs permanent（401 / 400）、不同處理
-- **Production 級**：看 [`../../stage-1/05-error-handling/`](../../stage-1/05-error-handling/) 的 API-level retry wrapper（exponential backoff + jitter）
+- **把錯誤分成兩種**：暫時的（429 請求太多、連線失敗）等一下再試；不會自己好的（401 沒有權限、400 請求寫錯）就別重試
+- **正式上線要更完整**：看 [`../../stage-1/05-error-handling/`](../../stage-1/05-error-handling/)。每次重試多等一會兒，再加一點隨機時間，避免大家同時重試

@@ -28,7 +28,7 @@
 <details markdown="1">
 <summary>要花多久？会收费吗？</summary>
 
-大约一小时。范例很小，每次检查通常不到一分钟。私人项目会用到 GitHub Actions 的免费分钟数，先到账号的 Billing 页看剩多少。请助手做事的部分，照你的方案计算额度。
+大约一小时。示例很小，每次检查通常不到一分钟。私人项目会用到 GitHub Actions 的免费分钟数，先到账号的 Billing 页看剩多少。请助手做事的部分，照你的方案计算额度。
 
 </details>
 
@@ -50,7 +50,7 @@
 <a id="put-online"></a>
 ### 练习 1：把项目放上 GitHub
 
-**① 先看一眼要上传什么。** 文件夹里只能有范例，不能有密码、电话或地址。你也可以问助手“这个项目能分享了吗？”，让 B3 的 Skill 检查一次。
+**① 先看一眼要上传什么。** 文件夹里只能有示例，不能有密码、电话或地址。你也可以问助手“这个项目能分享了吗？”，让 B3 的 Skill 检查一次。
 
 **② 在 GitHub 开一个新项目。** 名称填 `shopping-list`，选 **Private**。其他选项都不要勾，页面会给你一个网址。
 
@@ -67,8 +67,8 @@ git push -u origin main
 <details markdown="1">
 <summary>要你登录？照这样做</summary>
 
-- **跳出浏览器**　照画面登录就好。
-- **终端问 Username 和 Password**　GitHub 不收账号密码。建议装 [GitHub CLI](https://cli.github.com/)，执行 `gh auth login` 照画面做，再 push 一次。
+- **跳出浏览器**　照页面提示登录就好。
+- **终端问 Username 和 Password**　GitHub 不收账号密码。建议装 [GitHub CLI](https://cli.github.com/)，执行 `gh auth login` 照提示做，再 push 一次。
 
 密码和密钥不要贴给助手。
 
@@ -340,9 +340,9 @@ Claude Code 和 Codex 都有官方的 GitHub Action，可以在 PR 上留言。�
 <tbody>
 <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle" width="80">验证与审查</th><td><div data-field="entry"><strong>GitHub Actions Secure Use</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 权限给最少、小心外人写的内容、固定版本</div><div data-field="when"><strong>适用：</strong> 检查流程要用到密钥前</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://docs.github.com/en/actions/reference/security/secure-use">官方文档</a></div></td></tr>
 <tr><td><div data-field="entry"><strong>Claude Code GitHub Actions</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 怎么设置、要给哪些权限</div><div data-field="when"><strong>适用：</strong> 在 GitHub 上用 Claude Code 检查</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://code.claude.com/docs/en/github-actions">官方文档</a></div></td></tr>
-<tr><td><div data-field="entry"><strong><code>claude-code-action</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 官方范例和可以填的字段</div><div data-field="when"><strong>适用：</strong> 想从现成范本开始</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/anthropics/claude-code-action">GitHub repo</a></div></td></tr>
+<tr><td><div data-field="entry"><strong><code>claude-code-action</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 官方示例和可以填的字段</div><div data-field="when"><strong>适用：</strong> 想从现成范本开始</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/anthropics/claude-code-action">GitHub repo</a></div></td></tr>
 <tr><td><div data-field="entry"><strong>Codex GitHub Action</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 权限、什么时候启动、结果在哪里看</div><div data-field="when"><strong>适用：</strong> 在 GitHub 上用 Codex 检查</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://learn.chatgpt.com/docs/github-action">OpenAI 官方文档</a></div></td></tr>
-<tr><td><div data-field="entry"><strong><code>codex-action</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> <code>:read-only</code> 和安全设置</div><div data-field="when"><strong>适用：</strong> 查最新的字段和范例</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/openai/codex-action">GitHub repo</a></div></td></tr>
+<tr><td><div data-field="entry"><strong><code>codex-action</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> <code>:read-only</code> 和安全设置</div><div data-field="when"><strong>适用：</strong> 查最新的字段和示例</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/openai/codex-action">GitHub repo</a></div></td></tr>
 <tr><td><div data-field="entry"><strong>Playwright CLI</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 从终端开网页、点按钮、截图</div><div data-field="when"><strong>适用：</strong> 改完网页，确认按钮还能用</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/microsoft/playwright-cli">GitHub repo</a> · Apache-2.0<br><small>核查：2026-11-19 UTC</small></div></td></tr>
 </tbody>
 <tbody>
@@ -353,7 +353,7 @@ Claude Code 和 Codex 都有官方的 GitHub Action，可以在 PR 上留言。�
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">分享 Skill／plugin</th><td><div data-field="entry"><strong>Claude Code Plugins</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 插件的结构、安装和上架</div><div data-field="when"><strong>适用：</strong> 把 Skill 打包给 Claude Code 用户</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://code.claude.com/docs/en/plugins/overview">官方文档</a></div></td></tr>
-<tr><td><div data-field="entry"><strong><code>claude-plugins-official</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 官方管理的插件目录</div><div data-field="when"><strong>适用：</strong> 想看正式的范例</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/anthropics/claude-plugins-official">GitHub repo</a></div></td></tr>
+<tr><td><div data-field="entry"><strong><code>claude-plugins-official</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 官方管理的插件目录</div><div data-field="when"><strong>适用：</strong> 想看正式的示例</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/anthropics/claude-plugins-official">GitHub repo</a></div></td></tr>
 <tr><td><div data-field="entry"><strong><code>superpowers-marketplace</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 一个插件市场最少要有什么</div><div data-field="when"><strong>适用：</strong> 想自己整理插件清单</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/obra/superpowers-marketplace">GitHub repo</a></div></td></tr>
 </tbody>
 <tbody>

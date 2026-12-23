@@ -66,6 +66,7 @@ Stages 0–3 are the shared foundation. Choose A to use an assistant directly, B
 <li><a href="branches/for-everyday-users.en.md#agent-permissions"><span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span><span><span class="aaz-map-number">A2</span> Connect</span></a></li>
 <li><a href="branches/for-everyday-users.en.md#make-a-skill"><span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span><span><span class="aaz-map-number">A3</span> Skill</span></a></li>
 <li><a href="branches/for-everyday-users.en.md#build-a-workflow"><span class="aaz-glyph aaz-glyph--workflow" aria-hidden="true"></span><span><span class="aaz-map-number">A4</span> Workflow</span></a></li>
+<li><a href="stages/08-agent-interfaces.en.md" class="aaz-map-reading"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span><span class="aaz-map-number">Optional</span> Web pages</span></a></li>
 </ol>
 </div>
 <div class="aaz-map-lane aaz-map-lane-b">
@@ -108,7 +109,7 @@ Stages 0–3 are the shared foundation. Choose A to use an assistant directly, B
 
 <div class="aaz-definition-anchor"><a id="-first-what-is-an-ai-agent"></a></div>
 
-## <img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> First: what is an AI Agent?
+## <img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> First: what is an AI agent?
 
 An **AI Agent** works toward your goal in steps. It picks the next step and uses tools as needed. Each result tells it to keep going, try another approach or stop and ask you.
 
@@ -211,7 +212,7 @@ Try the shared Stages 0–3 first, then pick a track to follow.
     <span class="aaz-glyph aaz-glyph--setup" aria-hidden="true"></span>
     <span class="aaz-route-label">Stage 0</span>
     <span class="aaz-route-title">Meet AI agents</span>
-    <span class="aaz-route-result">Is a personal agent an AI agent? See how it adjusts a trip and when it should ask you first.</span>
+    <span class="aaz-route-result">Is a personal assistant an AI agent? See how it adjusts a trip and when it should ask you first.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/01-llm-basics.en.md" class="aaz-route-link">

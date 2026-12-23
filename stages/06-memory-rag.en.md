@@ -87,7 +87,7 @@ Finish Exercises 1–3 in [C1](03-tool-use-and-hello-agent.en.md) first.
 
 - Plan 5–6 sessions of 1–2 hours.
 - Use the `.venv` from C1. Try one exercise at a time. Each guide covers setup.
-- All five local versions have no model usage fees. The initial model downloads use bandwidth and disk space.
+- All five local versions have no model usage fees. The first run downloads models from Hugging Face, which uses bandwidth and disk space. Can’t connect? Run that exercise’s offline tests first, or set the `HF_ENDPOINT` environment variable to a mirror you trust.
 - The cloud version uses OpenAI in Exercise 1 and Claude in Exercises 4 and 5, and charges by usage. Exercises 2 and 3 have an optional version that stays local.
 - Use approved test data. Keep passwords, credentials, medical records and unauthorized company files out of external services.
 - Keep cloud keys in environment variables. Don’t put them in code or commit them to Git.
@@ -109,9 +109,9 @@ Read the first guide now, the rest as you practice.
 
 Open a terminal in the project folder (with `README.md` and `examples`) and [activate the `.venv` from C1](../resources/setup-guide.en.md#stage-3).
 
-Paste one block at a time to run the local version. It works on every system, and the last line returns to the project folder. The first install is large (PyTorch), so use Wi-Fi.
+Paste one block at a time to run the local version on any system. The last line returns to the project folder. The first install is large (PyTorch), so use Wi-Fi.
 
-**Use sample data.** For Exercises 4 and 5, start Ollama and download `qwen2.5:3b` first.
+**Use sample data.** Exercises 4–5 need Ollama and `qwen2.5:3b`. Not ready? Run the offline `test.py` instead of `starter.py`.
 
 <a id="stage6-practice"></a>
 
@@ -196,16 +196,16 @@ python starter.py
 cd ../../..
 ```
 
-The demo saves “I live in Taipei and I prefer Python over JavaScript.” Look for it on the `recalled` line. Other messages aren’t saved. Optional Claude usage is billed.
+The demo saves “I live in Taipei and I prefer Python over JavaScript.” **without asking**. Ask first in yours. Look for it on the `recalled` line. Optional Claude usage is billed.
 
 <a id="stage6-museum"></a>
 <a id="recommended-mini-project-an-assistant-that-retrieves-and-remembers"></a>
 
 ## 🎒 Recommended mini-project: an assistant that retrieves and remembers
 
-Use 3–5 short documents you’re allowed to use. Include Starlight Museum’s opening hours but no ticket prices.
+Use 3–5 short documents you may use. Include Starlight Museum’s opening hours but no ticket prices.
 
-**Start from Exercise 4.** Copy its `starter.py`. Put your notices in `KB_DOC`, each under a `## Title` line, and ask the two questions below. Delete the self-check at the end. For other languages, set `EMBED_MODEL` to `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`, one more download.
+**Start from Exercise 4.** Copy its `starter.py`. Put your notices in `KB_DOC`, each under a `## Title` line, and ask the questions below. Delete the self-check at the end. For other languages, set `EMBED_MODEL` to `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`, one more download.
 
 1. This file searches by meaning. Ask “When does Starlight Museum open on Tuesday?” In the `generate()` prompt, also ask for the title and exact quote.
 2. Ask “How much is a ticket?” The assistant should say it can’t find a price.

@@ -4,7 +4,7 @@
 
 # 7 步打造你的第一個 AI Agent
 
-> [← 回主路線 README](../README.md)
+> [← 回主路線](../README.md)
 
 **這篇會花錢。** 範例從頭到尾都呼叫 Anthropic API，沒有本機版。建議先在帳戶設一個小額上限，例如 `$5`，再開始。
 
@@ -19,9 +19,9 @@
 
 > **開始前**，請把每一步的程式存到同一個資料夾。後面的範例會用到前面寫好的檔案。
 >
-> 1. 照 Stage 0 設好環境，套件一次裝完
-> 2. 每個 stage 開新檔案（`step1_*.py`、`step2_*.py`...）
-> 3. 後面 stage 用 `from step1_xxx import ...` 引用前面寫的東西
+> 1. 照下面的第 0 步設好環境，套件一次裝完
+> 2. 每一步開新檔案（`step1_*.py`、`step2_*.py`...）
+> 3. 後面的步驟用 `from step1_xxx import ...` 引用前面寫的東西
 
 給 **Paper Summary Bot** 一篇 arXiv 論文的網址。它要寫出 3 段摘要、列出 5 個關鍵詞，再把這篇論文和相關研究做比較。
 
@@ -43,7 +43,7 @@
 | 5 · B3 | 包成 Claude Code Skill | 一份 `SKILL.md` |
 | 6 · C2 | 加 RAG 與 Memory：找回舊論文，再做比較 | 中 |
 | 7 · C4 | 加 Eval、Observability、人工核准／復原與 Deploy | 較大 |
-| 8 · 選修 | 選最小操作介面與安全出口 | 出口，不是第 8 份重寫 |
+| 8 · 選修 | 選最小操作介面與安全出口 | 只選介面，不用再寫程式 |
 
 </div>
 
@@ -64,7 +64,8 @@
 ---
 
 <a id="stage-0--環境準備"></a>
-## 🎒 Stage 0 — 環境準備
+<a id="-stage-0--環境準備"></a>
+## 🎒 第 0 步 — 環境準備
 
 建議在課程資料夾**外面**做，例如桌面。macOS／Linux 貼這段：
 
@@ -311,7 +312,7 @@ if __name__ == "__main__":
 <a id="-c3--用-framework--加-reflection"></a>
 ## 🧭 C3 — 改用框架，加上自我檢查（Reflection）
 
-> 用到的套件在 Stage 0 已經裝好。
+> 用到的套件在第 0 步已經裝好。
 
 用 LangGraph 重寫，加一個「self-review」node：
 
@@ -812,7 +813,7 @@ tests:
 
 若使用 Langfuse Python SDK v5，請先確認 `langchain-core` 是 1.0 以上版本。用 `pip show langfuse langchain-core` 就能看到兩個套件的版本。
 
-> `langfuse` 在 Stage 0 已經裝好。
+> `langfuse` 在第 0 步已經裝好。
 > **環境變數**（去 [cloud.langfuse.com](https://cloud.langfuse.com) 申請）：
 > ```bash
 > export LANGFUSE_PUBLIC_KEY="pk-lf-..."
@@ -903,7 +904,7 @@ Paper Summary Bot 讀公開論文時不必每一步都問人；但要「公開�
 <a id="74-deploydocker--fastapi"></a>
 ### 7.4 部署（Deploy，用 Docker 和 FastAPI）
 
-> 用到的 Python 套件在 Stage 0 已經裝好。
+> 用到的 Python 套件在第 0 步已經裝好。
 
 ```python
 # main.py
@@ -1075,7 +1076,7 @@ Paper Summary Bot 目前只需要讀公開 arXiv 資料，所以最小路線是 
 
 1. 讀 [選修：進階設計](../stages/07.5-advanced-agentic-concepts.md)，替剛完成的系統選真正需要的進階做法。
 2. 再讀完整的 [選修章 — Agent Interfaces](../stages/08-agent-interfaces.md)，確認目前的 API／Fetch 已經夠小；只有任務真的需要時才升級到 Browser Use、Computer Use 或 Sandbox。
-3. 想改走另一條路時，回到[主路線 README](../README.md)。
+3. 想改走另一條路時，看[三條學習路線](../README.md#-課程地圖)。
 
 ---
 
@@ -1085,9 +1086,9 @@ Paper Summary Bot 目前只需要讀公開 arXiv 資料，所以最小路線是 
 
 - **Multi-agent paper review**：兩個 agent 分別當 supportive reviewer 跟 adversarial reviewer，第三個 agent 當 area chair → [研究人員的練習](../branches/for-researcher.md)
 - **Conference report generator**：給定一個 conference proceedings URL，產出每個 track 的高層摘要 → [知識工作者的練習](../branches/for-knowledge-worker.md)
-- **同主題論文趨勢追蹤**：每週掃 arXiv，找新論文跟現有 Memory 比較，產出 weekly digest → [路線 A](../branches/for-everyday-users.md)
+- **同主題論文趨勢追蹤**：每週掃 arXiv，找新論文跟現有 Memory 比較，整理成每週摘要 → [A4 的排程練習](../branches/for-everyday-users.md#build-a-workflow)
 
-每條都對應一個 specialized branch。
+前兩條各有一個角色頁可以練習，第三條會用到路線 A 教的排程。
 
 ---
 

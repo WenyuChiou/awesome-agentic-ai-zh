@@ -5,13 +5,13 @@
 # 練習 5：答案格式不對，就擋下來（Pydantic AI）
 
 對應 [C3 — Workflow Graph 與 Agent 框架](../../../stages/04-agent-frameworks.md) 練習 5。
-> 🎓 **學習模式**：先執行提供的 `starter.py`（`python starter.py`），再只改一個小地方，然後重新執行既有測試 `python test.py`。如果測試失敗，就撤銷或修正這一個改動，再試一次。不需要改名檔案，也不需要整份解答重寫。完整方法看 [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md)。
+> 🎓 照下面的指令裝好套件，先執行離線測試。只改一個地方，再重新執行測試。檔案不需要改名，也不需要整份重寫。想看模型怎麼回答，再啟動本機模型。[教材使用說明](../../../docs/HOW_TO_USE.md)
 
 > 📚 **想學得更深？** 這裡只示範重點。想看分章節的教材，可以接著讀：
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章節的中文教材。**本練習對應 hello-agents 的 structured output / type-safe 章節**
-> - [Pydantic AI 官方 docs](https://ai.pydantic.dev/) + [Instructor library](https://github.com/567-labs/instructor)（另一條 typed-output 路線）
-> - 完整 references 見 [C3 精選 Projects](../../../stages/04-agent-frameworks.md#-精選-projects)
+> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章節的中文教材。**想看另一個例子，讀第六章的 6.3 節：AgentScope 的狼人殺規定每個角色照固定格式回答**
+> - [Pydantic AI 官方文件](https://ai.pydantic.dev/) + [Instructor library](https://github.com/567-labs/instructor)（另一個讓模型照格式回答的套件）
+> - 更多教材看 [C3 精選 Projects](../../../stages/04-agent-frameworks.md#-精選-projects)
 
 
 ## 任務
@@ -21,11 +21,11 @@
 ```python
 class AnswerWithConfidence(BaseModel):
     answer: str
-    confidence: float = Field(ge=0.0, le=1.0) # runtime 驗證 0-1
+    confidence: float = Field(ge=0.0, le=1.0) # 執行時檢查有沒有在 0–1 之間
     sources: list[str]
 ```
 
-Pydantic AI 把 **schema validation（格式規則檢查）** 放進程式：LLM 不照 schema 時，framework 可以拒絕或重試。它能檢查形狀，**不能證明答案內容是真的**。
+Pydantic AI 把**格式檢查（schema validation）**寫進程式。模型沒照格式回答，就擋下來，或請它重答。它只檢查格式，**不能證明答案內容是真的**。
 
 <a id="怎麼跑--兩條路徑"></a>
 ## 怎麼跑 — 兩種版本
@@ -54,7 +54,7 @@ $env:ANTHROPIC_API_KEY="sk-ant-..."
 .\.venv\Scripts\python.exe starter_anthropic.py
 ```
 
-預設固定型號：`claude-haiku-4-5-20251001`。若一次請求用 2,000 input + 1,000 output tokens：`2,000 / 1,000,000 × $1 + 1,000 / 1,000,000 × $5 = $0.007`。驗證失敗可能重試；先設供應商支出上限 **$0.05**。
+預設固定型號：`claude-haiku-4-5-20251001`。一次請求用 2,000 個輸入、1,000 個輸出 tokens，費用是 `2,000 / 1,000,000 × $1 + 1,000 / 1,000,000 × $5 = $0.007`。格式不對可能重試，所以先把供應商的花費上限設為 **$0.05**。
 
 <details markdown="1">
 <summary>macOS／Linux 指令與查核資訊</summary>
@@ -73,58 +73,61 @@ export ANTHROPIC_API_KEY="sk-ant-..."
 
 官方來源：[Pydantic AI output](https://ai.pydantic.dev/output/)｜[Pydantic AI testing](https://ai.pydantic.dev/testing/)｜[Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing)
 
-<small>套件、model ID、價格與官方連結查核：2026-08-28 UTC。</small>
+<small>套件、模型型號、價格與官方連結查核：2026-08-28 UTC。</small>
 </details>
 
 ## 不花錢驗證程式邏輯
 
 ```powershell
-.\.venv\Scripts\python.exe test.py # 官方 TestModel + schema 邊界
-.\.venv\Scripts\python.exe test_anthropic.py # Anthropic 設定 + 相同輸出契約
+.\.venv\Scripts\python.exe test.py # 用官方的 TestModel 檢查格式規則
+.\.venv\Scripts\python.exe test_anthropic.py # 雲端版的設定，格式規則相同
 ```
 
-`test.py` 直接驗 `AnswerWithConfidence` 對非法資料（confidence > 1.0、type 不對、sources 不是 list）的 ValidationError——不需要打 LLM、純 type 層測試。
+`test.py` 用 Pydantic AI 官方的 `TestModel` 代替真的模型，不會呼叫 API。它確認格式不對會被擋下來，例如信心分數超過 1、型別不對、答案空白或沒有列來源。
 
-## 為什麼 type-safe agent 重要
+<a id="為什麼-type-safe-agent-重要"></a>
+## 為什麼要規定答案的格式
 
 ```
-C1 練習 6：schema = JSON Schema in prompt
-    LLM 看到、但回什麼是 LLM 決定（可能違反）
+C1 練習 6：格式寫在工具規格裡，給模型看
+    模型看得到，但不一定照做
 
-C3 練習 5：schema = Pydantic model in code
-    LLM 違反 → framework 自動 raise → retry / 修
-    成功回傳的 output 已通過 runtime 格式檢查
-    內容是否正確仍要另外驗證
+C3 練習 5：格式寫在程式裡，由程式檢查
+    沒照格式 → 擋下來 → 請模型重答
+    最後收到的答案，格式都合格
+    內容對不對，還是要另外查
 ```
 
-對 production：
+做成真的產品時，差別在這裡：
 
-| 需求 | 純 prompt schema | Pydantic AI |
+| 模型的回答 | 格式只寫在提示詞裡 | 用 Pydantic AI |
 |---|---|---|
-| LLM 偶爾少欄位 | 你的下游 code 要 try/except | 自動 retry 直到符合 |
-| 型別錯（confidence="high"） | 下游 crash | Pydantic ValidationError、retry |
-| 邊界錯（confidence=1.5） | 下游用錯誤值 | 拒絕、retry |
-| 多餘欄位 | 依你的 parser 而定 | 依 Pydantic model 設定處理 |
+| 少了一個欄位 | 你的程式要自己處理 | 自動重試，最多到你設定的次數 |
+| 型別錯（`confidence="high"`） | 後面的程式可能出錯停掉 | 擋下來（`ValidationError`），再試一次 |
+| 超出範圍（`confidence=1.5`） | 後面的程式拿到錯的數字 | 擋下來，再試一次 |
+| 多了欄位 | 看你的程式怎麼讀 | 看 Pydantic 的格式怎麼設定 |
 
-**結論**：下游程式需要固定欄位時，typed output 很有用。C1 練習 6 教 schema 設計；這題把 schema 變成 runtime contract，再提醒你補上事實查核。
+**什麼時候用**：後面的程式要讀固定欄位時，就規定格式。C1 練習 6 教你怎麼寫規格，這一題讓程式照規格檢查。內容是不是真的，還是要查證。
 
 ## Pydantic AI 核心觀念
 
-### Agent + output_type
+<a id="agent--output_type"></a>
+### 規定輸出格式（`output_type`）
 
 ```python
 agent = Agent(
     model=...,
-    output_type=AnswerWithConfidence, # ← 強制 LLM 回這個 shape
+    output_type=AnswerWithConfidence, # ← 規定模型照這個格式回答
     system_prompt="..."
 )
 result = agent.run_sync(question)
-answer: AnswerWithConfidence = result.output # 已驗證的物件
+answer: AnswerWithConfidence = result.output # 已經通過檢查
 ```
 
-**重點**：framework 把 Pydantic schema 轉成 structured output 指示，執行 validation，失敗時依設定重試。重試成功只表示格式合格。
+**重點**：框架會把格式告訴模型，收到答案就檢查，不合格就照設定重試。重試成功只代表格式對了。
 
-### Field constraints
+<a id="field-constraints"></a>
+### 規定數字的範圍（`Field`）
 
 ```python
 confidence: float = Field(ge=0.0, le=1.0, description="...")
@@ -132,33 +135,34 @@ confidence: float = Field(ge=0.0, le=1.0, description="...")
 
 `ge` 是大於或等於，`le` 是小於或等於。`confidence` 可以填 0 到 1 之間的數，包含 0 和 1。填 `1.5` 就超過上限，Pydantic 會回報 `ValidationError`。這個範例最多再試 2 次。
 
-### 自動 retry
+<a id="自動-retry"></a>
+### 格式不對就重試（`retries`）
 
 ```python
-Agent(..., retries=3) # default 1，可調
+Agent(..., retries=3) # 預設是 1，可以調
 ```
 
-Pydantic AI 看到 ValidationError、會把錯誤訊息塞回 prompt、要求 LLM 重產。
+格式不對時，Pydantic AI 會把錯誤訊息交回給模型，請它重答。
 
 <a id="兩個-path-觀察重點"></a>
 ## 兩種版本的觀察重點
 
-| 觀察項 | Anthropic Claude haiku | Ollama qwen2.5:3b |
+| 看什麼 | Anthropic Claude haiku | Ollama qwen2.5:3b |
 |---|---|---|
-| 一次產對 schema | 用相同題組量測 | 用相同題組量測 |
-| retry 次數 | 記錄實際結果 | 記錄實際結果 |
-| confidence 邊界 | 由 Pydantic 驗證 | 由 Pydantic 驗證 |
-| sources 是 list | 由 Pydantic 驗證 | 由 Pydantic 驗證 |
-| 成本 | 依 tokens 與重試次數 | 模型 API $0 |
+| 第一次就照格式回答 | 用同一組題目測 | 用同一組題目測 |
+| 重試了幾次 | 記下實際次數 | 記下實際次數 |
+| 信心分數在 0–1 之間 | Pydantic 會檢查 | Pydantic 會檢查 |
+| 來源是一份清單 | Pydantic 會檢查 | Pydantic 會檢查 |
+| 費用 | 看 tokens 和重試次數 | 模型 API $0 |
 
-**教學重點**：比較模型時要一起記錄成功率、重試次數、延遲與費用；不要只看單次 token 價格，也不要先假設大模型一定比較省。
+**這題的重點**：比較模型時，成功率、重試次數、等多久和花多少錢要一起看。不要只看 token 單價，也不要先假設大模型一定比較省。
 
 ## 常見坑
 
-- **`output_type` 太複雜**：nested model 越深越難產生與維護。先用最少必要欄位，再用評測決定是否拆分
-- **缺 `description`**：`Field(...)` 沒寫 `description=`、LLM 看不到欄位用途、易誤填
-- **`retries=0`**：失敗就 raise。重試次數要依費用、延遲與失敗模式設定，並保留上限
-- **小 model + 深 nested**：qwen2.5:3b 可能 retry 多次仍不對。換大 model 或扁平 schema
+- **格式太複雜**：一層包一層，模型越難填對，你也越難維護。先留最少的欄位，測過再決定要不要拆開
+- **沒寫 `description`**：`Field(...)` 少了 `description=`，模型不知道這一欄要填什麼，容易填錯
+- **`retries=0`**：第一次格式不對就直接報錯。要重試幾次，看你能花多少錢、能等多久，但一定要有上限
+- **小模型遇上複雜的格式**：qwen2.5:3b 可能重試好幾次還是不對。換大一點的模型，或把格式改簡單
 
 ## 想看更聰明的答案？
 
@@ -171,7 +175,7 @@ $env:MODEL="qwen2.5:7b"; .\.venv\Scripts\python.exe starter.py
 
 ## 延伸
 
-- **加 tools**：Pydantic AI agent 可以同時有 tools + structured output、`@agent.tool` 裝飾函式
-- **stream typed output**：`agent.run_stream(...)` 邊跑邊驗
-- **跨 model 比較**：同一個 schema 跑 Claude / GPT / Gemini / 本機 model，比較通過率、重試與成本
-- **接 production**：Pydantic AI 跟 FastAPI 整合很好、output 直接當 API response model
+- **加上工具**：在函式上面加 `@agent.tool`，助手就能先用工具，再照格式回答
+- **邊跑邊檢查**：用 `agent.run_stream(...)`
+- **換模型比較**：同一個格式拿 Claude、GPT、Gemini 和本機模型各跑一次，比較通過率、重試次數和費用
+- **做成網路服務**：搭配 FastAPI，通過檢查的答案可以直接當成 API 的回應

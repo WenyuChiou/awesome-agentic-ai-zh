@@ -134,10 +134,10 @@ C1 的一次来回是 `model → tool call → execute → tool result → model
 <details markdown="1">
 <summary>展开 Anthropic／Cognition 证据与成本限制</summary>
 
-- [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) 建议先从最简单可行方案开始；framework 可能遮住 prompt 与 response，用户仍要懂底层。
-- [Anthropic — Multi-agent Research System](https://www.anthropic.com/engineering/multi-agent-research-system) 说明 multi-agent 适合 breadth-first、可平行的研究。文中的 `90.2%` 是特定 research eval 的相对提升，不是“90% 用例”通则；该系统约使用一般 chat 的 `15×` tokens，也不能套到所有任务。
-- [Cognition — Don't Build Multi-Agents](https://cognition.ai/blog/dont-build-multi-agents) 强调 context fragmentation：细节散在不同 Agent 后，整体判断可能变差。文章没有提出“90% 用例不该使用”的统计。
-- 平行分支的完成时间取决于最慢分支、rate limit、重试与最后整合，不是固定 `1/N`。
+- [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) 建议先从最简单、做得到的方案开始。框架可能遮住你发出的提示词和收到的回答，所以底下怎么跑还是要懂。
+- [Anthropic — Multi-agent Research System](https://www.anthropic.com/engineering/multi-agent-research-system) 说明多个 Agent 适合同时查很多方向的研究。文中的 `90.2%` 是某一组研究测试的相对提升，不是“九成情况都适用”。这套系统用掉的 tokens 约是一般聊天的 `15×`，也不能套到所有任务。
+- [Cognition — Don't Build Multi-Agents](https://cognition.ai/blog/dont-build-multi-agents) 提醒：细节散在不同 Agent 后，整体判断可能变差。文章没有说“九成情况不该用”。
+- 分给 `N` 个 Agent 同时做，时间不会变成 `1/N`。还要等最慢的那个、用量限制、重试和最后整合。
 
 </details>
 
@@ -175,8 +175,8 @@ C1 的一次来回是 `model → tool call → execute → tool result → model
 | 你现在的情况 | 先看什么 | 为什么 |
 |:---|:---|:---|
 | 一个简单工具循环已经够用 | Raw SDK／C1 写法 | 最透明、最容易调试 |
-| 要图式 state、checkpoint、HITL | **LangGraph** | 低阶 orchestration runtime，控制清楚 |
-| 要快速做角色式雏形 | **CrewAI** | Agent、Task、Crew 容易上手；Flows 也支持 persistence 与 human feedback |
+| 要画出分支、存进度、等人确认 | **LangGraph** | 每一步都由你安排，控制清楚 |
+| 要快速做角色式雏形 | **CrewAI** | Agent、Task、Crew 容易上手；Flows 也能存进度、等人回复 |
 | 已使用 OpenAI 生态、需要 handoff 与 tracing | **OpenAI Agents SDK** | 需要在工作目录中操作文件时，再看 Sandbox Agents |
 | Python／.NET 的 Microsoft 团队 | **Microsoft Agent Framework** | 已 stable，并有 AutoGen／Semantic Kernel 迁移指南 |
 
@@ -344,7 +344,7 @@ cd ../../..
     <tr><td><a href="https://github.com/vercel/eve">Vercel Eve</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>TypeScript／Vercel 团队，需要 durable workflow、sandbox 与 approvals。</td><td>Apache-2.0。2026-06 开放 Public Preview，2026-11-17 正式推出 1.0。旧项目先看升级指南。</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">特化</th><td><a href="https://github.com/run-llama/llama_index">LlamaIndex Agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>文件密集、retrieval 与知识工作流程。</td><td>维护中；MIT。强项是查资料，不是排流程，所以比 C2 少两星。</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">特化</th><td><a href="https://github.com/run-llama/llama_index">LlamaIndex Agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>文档密集、retrieval 与知识工作流程。</td><td>维护中；MIT。强项是查资料，不是排流程，所以比 C2 少两星。</td></tr>
     <tr><td><a href="https://github.com/agentscope-ai/agentscope">AgentScope</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>研究多 Agent、需要可视化与 studio 工具。</td><td>维护中；Apache-2.0。先确认社区、部署与语言需求。</td></tr>
     <tr><td><a href="https://github.com/langchain-ai/langchain">LangChain</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>要模型、retrieval、tool 与 middleware 的高阶积木。</td><td>维护中；MIT。复杂 orchestration 可下沉到 LangGraph。</td></tr>
   </tbody>

@@ -8,7 +8,7 @@
 ## Current automated inventory
 
 On 2026-12-23, the repository contained 88 `scripts/test_*.py` modules and
-`python -m pytest scripts --collect-only -q` collected 2,607 tests. This is a dated
+`python -m pytest scripts --collect-only -q` collected 2,624 tests. This is a dated
 inventory, not a permanent badge. The required PR gate and a fresh collection run are
 the source of truth after any later change; historical exercise counts below must not
 be quoted as the current whole-repository total.
@@ -82,7 +82,7 @@ alternatives, cost, and troubleshooting may remain collapsed. A dedicated very l
 one deliberate exception: its category choices and safety boundaries remain visible while hundreds
 of individual entries may open by category on demand.
 
-The closed-summary gate applies to all 34 enrolled pages. Exact section minimums protect the
+The closed-summary gate applies to all 35 enrolled pages. Exact section minimums protect the
 shared foundation, the stops on Tracks A, B and C, the part shared by B and C, the electives
 and the role paths. This keeps the rule measurable: removing or re-hiding one rated row now fails
 before review instead of relying on memory.
@@ -240,7 +240,7 @@ C3 is titled “Arrange the workflow” and teaches **Workflow Graphs** before *
 ### B4 (file `05`) and the part shared by B and C
 
 B4 has three exercises about connecting a tool, then a clearly marked “look it up when you need it” section
-with the eight references (5.1–5.8). All 35 rated learning resources stay visible. Fourteen disclosures hold
+with the eight references (5.1–5.8). All 35 rated learning resources stay visible. Thirteen disclosures hold
 syntax, optional depth, and troubleshooting. The Hook example moved to `stages/harness-and-loop*`, where it is
 optional and follows a Git check that works with any agent.
 

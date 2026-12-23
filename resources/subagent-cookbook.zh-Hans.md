@@ -409,5 +409,5 @@ React Hook Form + Zod>. Include: component code, validation schema,
 
 - **想弄懂子助手、Skill 和 MCP 差在哪里** → [B4 的 5.5](../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能)
 - **想自己写子助手、让几个分工，或找出问题** → [子助手进阶使用](./subagent-advanced.zh-Hans.md)
-- **想看子助手跟其他 Agent 做法的差别** → [Agent 运作方式比较](./agent-paradigms.zh-Hans.md#subagent--在-agent-runtime-里再-spawn-agent)
+- **想看子助手跟其他 Agent 做法的差别** → [Agent 工具怎么分](./agent-paradigms.zh-Hans.md#subagent--在-agent-runtime-里再-spawn-agent)
 - **查名词** → [词汇表的 Subagent](./glossary.zh-Hans.md#subagent子助手)

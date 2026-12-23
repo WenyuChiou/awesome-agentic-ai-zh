@@ -906,7 +906,7 @@ def test_landing_page_shows_every_stop_in_track_order(
     ]
     # The map above the cards carries the full order of each track.
     lanes = {
-        "a": tuple(everyday + anchor for anchor in TRACK_A_ANCHORS),
+        "a": (*(everyday + anchor for anchor in TRACK_A_ANCHORS), f"{OPTIONAL_PAGES[0]}{suffix}.md"),
         "b": tuple(f"{page}{suffix}.md" for page in (*TRACK_B_PAGES, OPTIONAL_PAGES[0])),
         "c": tuple(f"{page}{suffix}.md" for page in (*TRACK_C_PAGES, OPTIONAL_PAGES[0])),
     }

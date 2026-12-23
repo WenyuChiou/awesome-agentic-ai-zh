@@ -12,7 +12,7 @@
 
 “The shadow got longer.” You ask, “What did you move?” Your student isn’t sure. Ask an assistant to plan a short activity where students can try twice and describe what changed.
 
-Try the exercise below with a **school-approved AI tool**. No coding is required.
+Try the exercise below with a **school-approved AI tool**. No coding is required. No approved list yet? Everything in this exercise is made up, so your own chat assistant is fine.
 
 <a id="choose-your-route"></a>
 ### Which track next?
@@ -38,7 +38,7 @@ After completing this page, you can:
 
 1. State clearly what students should learn before asking AI for help.
 2. Distinguish between providing hints and completing an answer for a student.
-3. Use human checks to protect facts, privacy, fairness, and honest work and citation rules.
+3. Use human checks to protect facts, privacy, fairness and **academic integrity**.
 4. Start with one low-risk activity, then decide whether to expand your use.
 
 ## 🧩 Eight core terms
@@ -149,7 +149,7 @@ Read your own school policy first, then the three documents above. Official guid
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">Adaptable courses</th><td><div data-field="entry"><strong><a href="https://github.com/huggingface/agents-course">agents-course</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">Adapt into an Agent introduction course or workshop</div></td><td><div data-field="status">Active; Apache-2.0</div><div data-field="limits">It teaches people to build Agents, not a daily tool for teachers</div></td></tr>
-<tr><td><div data-field="entry"><strong><a href="https://github.com/datawhalechina/hello-agents">hello-agents</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">Teach Agents with Chinese chapters and hands-on work</div></td><td><div data-field="status">Active; CC BY-NC-SA 4.0</div><div data-field="limits">Noncommercial license; read the full terms before adapting or distributing</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://github.com/datawhalechina/hello-agents">hello-agents</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">Teach Agents with chapters in Chinese or English and hands-on work</div></td><td><div data-field="status">Active; CC BY-NC-SA 4.0</div><div data-field="limits">Noncommercial license; read the full terms before adapting or distributing</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://github.com/microsoft/ai-agents-for-beginners">ai-agents-for-beginners</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Select short courses, notebooks, and exercises</div></td><td><div data-field="status">Active; MIT</div><div data-field="limits">Tools and SDK versions change quickly; rerun examples before teaching</div></td></tr>
 </tbody>
 <tbody>
@@ -233,7 +233,7 @@ Allow 20–30 minutes for the first exercise. Want a quick warm-up? In a school-
 - For one-off lesson prep: stay with a web tool.
 - When using your own sources: first check your school account’s file, sharing, retention, and training terms, then use a source-based notebook.
 - When repeating the same workflow weekly: practice with [A3 Make a Skill](./for-everyday-users.en.md#make-a-skill) and [A4 Build a workflow](./for-everyday-users.en.md#build-a-workflow) first, then confirm accounts, permissions, and data scope with school IT.
-- Prices and plans change; this page does not preserve fixed costs or promises that something will always take a certain number of minutes.
+- Prices and plans change, so check the official page. The time above is only an estimate.
 
 </details>
 

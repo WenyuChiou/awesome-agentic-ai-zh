@@ -128,7 +128,7 @@
 <details class="readme-fold" markdown="1">
 <summary>看 C1–C4 各章学什么</summary>
 
-[开发前准备](resources/first-python.zh-Hans.md#developer-tools)　先[用 Python 跑一次范例](resources/first-python.zh-Hans.md#first-local-exercise)。你会读取一份用字段和值整理的 JSON（JavaScript Object Notation）资料，再用 Git 保存版本。会了就直接看 C1。
+[开发前准备](resources/first-python.zh-Hans.md#developer-tools)　先[用 Python 跑一次示例](resources/first-python.zh-Hans.md#first-local-exercise)。你会读取一份用字段和值整理的 JSON（JavaScript Object Notation）资料，再用 Git 保存版本。会了就直接看 C1。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="路线 C 各章">
 <table align="center">
@@ -176,7 +176,7 @@
 
 - Stage 2 · “查台北气温，用摄氏度回答”就是任务说明（**Prompt**）。不给示例、给一个、给几个，分别叫 Zero-Shot、One-Shot、Few-Shot。
 - C1 · 查一次、看结果，再决定要不要继续。这是 **Agent Loop**。
-- C2 · 选出这次要给模型的资料，叫 **Context Engineering**。长期记忆（long-term memory）可以保存你偏好的单位。替文件片段补上地名再建立索引，是情境检索（contextual retrieval）的一种做法。
+- C2 · 选出这次要给模型的资料，叫 **Context Engineering**。长期记忆（long-term memory）可以保存你偏好的单位。替文档片段补上地名再建立索引，是情境检索（contextual retrieval）的一种做法。
 - C3 · 先画工作流程图（**Workflow Graph**），再用框架实现。知道城市就查天气，没写城市就先问。
 - B、C 共用 · 可用的工具和必须遵守的规则，都是执行架构（**Harness**）的一部分。
 - C4 · 发出天气通知前，先等人确认（Human-in-the-loop）。
@@ -267,7 +267,7 @@
 <a id="-一起改进这张地图"></a>
 ## <img class="course-symbol" src="resources/ui/course/integrate.webp" width="28" height="28" align="absmiddle" alt=""> 一起改进这张地图
 - 发现错字、过时信息或失效链接？可以先看[最近更新](CHANGELOG.md)，再[反馈问题](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues)。
-- 想推荐项目或教材，请说明它适合放在哪一章，读者能跟着练习什么。系统会先检查授权、封存状态和最近更新，再由维护者决定是否收录。
+- 想推荐项目或教材，请说明它适合放在哪一章，读者能跟着练习什么。系统会先检查授权、归档状态和最近更新，再由维护者决定是否收录。
 - 想提交修改、补翻译，或[认领章节](CONTRIBUTORS.md)？先看[投稿指南](CONTRIBUTING.zh-Hans.md)和[写作规范](resources/style-guide.zh-Hans.md)。
 
 <a id="-重要启发与相关项目"></a>

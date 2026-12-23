@@ -2,7 +2,7 @@
 
 # Agent 工具怎麼分：身分、操作介面、部署位置
 
-> [← 回主路線 README](../README.md)
+> [← 回主路線](../README.md) · 選讀：B1 挑工具或 C3 挑框架前再看
 
 <!-- freshness: canonical=resources/agent-paradigms.md; verified_on=2026-12-16; scope=tool-identity,surfaces,deployment,security,project-status; max_age_days=90 -->
 
@@ -20,7 +20,7 @@
 
 </div>
 
-例如，程式開發助手從終端機換到編輯器，改變的是**操作介面（Surface）**。從雲端模型換成本機模型，改變的是**部署方式（Deployment）**。它的**主要用途（Identity）**仍然是幫你寫程式。
+例如，程式開發助手從終端機換到編輯器，改變的是**操作介面（Surface）**。從雲端模型換成本機模型，改變的是**部署位置（Deployment）**。它的**身分（Identity）**仍然是幫你寫程式的助手。
 
 ## 🎯 你會學會什麼
 

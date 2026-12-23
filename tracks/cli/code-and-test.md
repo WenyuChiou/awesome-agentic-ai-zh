@@ -8,14 +8,14 @@
 
 家裡有 6 顆蛋，10 月 5 日就到期了。今天是 10 月 8 日，買菜清單卻說「都夠了，不用買」。
 
-這一站請助手修好它。**你不用會寫程式**，要學的是怎麼確認它真的修對了。
+這一站請助手修好它。**你不用會寫程式**，要學怎麼確認它真的修對了。
 
 ## 📌 學習目標
 
 - 跑一次測試，看懂它在抱怨什麼。
 - 先問原因，再讓助手動手改。
 - 用測試和差異，確認它沒有偷改考題。
-- 用 **Git** 存檔，改壞了能回到上一個存檔點。
+- 用 **Git** 存檔，改壞了能回到存檔點。
 
 ## 🚪 進入條件
 
@@ -57,7 +57,7 @@
 
 指令都在 `shopping-list` 資料夾裡執行。用編輯器的話，打開它的「終端機」分頁。沒有的話，Windows 開 PowerShell，macOS 開「終端機」。輸入 `cd` 和一個空格，把資料夾拖進去，按 Enter。
 
-還沒裝 Python 或 Git？先看[怎麼裝](../../resources/first-python.md#first-local-exercise)。電腦只有 `python3`，就用它代替 `python`。
+還沒裝 Python 或 Git？先看[怎麼裝](../../resources/first-python.md#first-local-exercise)。電腦只有 `python3`，就用它代替 `python`。用 `uv` 裝的，改打 `uv run python`。
 
 先執行 `ls`，看到 `shopping.py` 再往下。
 
@@ -116,7 +116,7 @@ python -m unittest
 先不要改檔。
 ```
 
-它應該說：**程式只看數量，沒看到期日。** 它想改測試的話，先別同意。考題沒有錯，錯的是程式。
+它應該說：**程式只看數量，沒看到期日。** 它想改測試的話，先別同意。考題沒錯，錯的是程式。
 
 **它說唯讀時不能執行指令？** 把練習 2 的紅燈訊息貼給它，一樣問原因。
 
@@ -148,7 +148,7 @@ git restore shopping.py
 <a id="check-it"></a>
 ### 練習 5：自己驗收四件事
 
-助手說「測試通過」還不夠，建議自己看一次。
+助手說「測試通過」還不夠，自己看一次。
 
 **① 真的綠燈嗎？** 自己跑 `python -m unittest`，最後一行要是 `OK`。
 
@@ -166,7 +166,7 @@ git status --short
 git diff
 ```
 
-看不懂就請助手逐行用白話說明。再看新加的幾行有沒有直接寫「蛋」。
+看不懂就請助手逐行說明。再看新加的幾行有沒有直接寫「蛋」。
 
 **④ 清單對了嗎？** 執行 `python shopping.py`，應該看到「要買：蛋 3 顆」。
 
@@ -191,7 +191,7 @@ git commit -m "Rebuy expired food"
 
 **只有蛋？** 它可能把「蛋」寫死了。先用 `git restore shopping.py` 還原，再跟助手說「別的食材過期也要重買，不要寫死蛋」。改好後重做練習 5。
 
-試完用 `git restore shopping.py` 還原。再執行一次，只剩蛋 3 顆，修好的成果還在。
+試完用 `git restore shopping.py` 還原。再跑一次，只剩蛋 3 顆，修好的成果還在。
 
 <details markdown="1">
 <summary>選做｜先加一題考題，再改程式</summary>
@@ -209,9 +209,9 @@ git commit -m "Rebuy expired food"
 ## 🙋 卡住了？先看是哪一種
 
 - **`Ran 0 tests`**　你可能不在 `shopping-list` 裡。
-- **找不到 `python`**　改用 `python3`，Windows 也可以試 `py`。都不行就檢查安裝。
+- **找不到 `python`**　改用 `python3`、`py` 或 `uv run python`。
 - **找不到 `git`**　裝好後，重開終端機。
-- **一開始就是綠燈**　檔案可能改過了。重新解壓一份。
+- **一開始就是綠燈**　檔案改過了，重新解壓一份。
 
 ## 🎯 精選 Projects
 

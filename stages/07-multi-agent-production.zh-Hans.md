@@ -54,7 +54,7 @@
 <a id="-先认识核心词"></a>
 ## 🧩 先认识十九个核心词
 
-先看“再证明有做对”那一组就好。
+先看“再证明做对了”那一组就好。
 
 <div class="reader-core-terms">
 <table align="center">
@@ -68,7 +68,7 @@
 <tr><td><strong>Handoff（交接）</strong></td><td>把接力棒和笔记一起交出去</td><td>一个 Agent 把控制权、必要数据与成果证据交给另一个 Agent</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">再证明有做对</th><td><strong>Evaluation／Eval（评测）</strong></td><td>用同一张检查表反复检查</td><td>用固定案例、环境、评分方法与门槛测量 Agent 的结果和过程</td></tr>
+<tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">再证明做对了</th><td><strong>Evaluation／Eval（评测）</strong></td><td>用同一张检查表反复检查</td><td>用固定案例、环境、评分方法与门槛测量 Agent 的结果和过程</td></tr>
 <tr><td><strong>Outcome（结果）</strong></td><td>最后真的发生什么</td><td>任务结束时外部可验证的状态；本章要确认摘要真的包含三个合格来源，而不是只相信 Agent 说“完成了”</td></tr>
 <tr><td><strong>Trajectory（轨迹）</strong></td><td>一路留下的脚印</td><td>一次运行中做过的事，包括工具调用、中间结果、错误与输出</td></tr>
 <tr><td><strong>Grader（评分器）</strong></td><td>照规则批改一份答案</td><td>依成功条件为一个 Eval Case 评分的方法、程序或模型；本章要求保留规则与人工抽查</td></tr>
@@ -268,7 +268,7 @@ Eval 不是一个分数，也不是最后才补的报表。先写清楚“怎样
 
 经人检查、可重复使用的完整案例集合，本项目称为 **Reviewed Eval Set（已审查评测集）**。外部数据有时写 **Golden Set** 或 **Reference Set**，但这些名称没有跨供应商一致定义。看到它们时，要回到来源确认它是在说题目、答案、标准，还是整套数据。
 
-> **Golden／Reference Set 不只是 input，也不等于训练数据或 Few-shot 范例。** 它通常包含完整案例、条件、参考证据与评分方法；实际字段仍要看当前项目的定义。
+> **Golden／Reference Set 不只是 input，也不等于训练数据或 Few-shot 示例。** 它通常包含完整案例、条件、参考证据与评分方法；实际字段仍要看当前项目的定义。
 
 最后再加入这些测量词：
 

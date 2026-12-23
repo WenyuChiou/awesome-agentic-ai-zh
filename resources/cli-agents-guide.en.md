@@ -2,7 +2,7 @@
 
 # CLI Agents Reference Guide
 
-> [← Back to the main path README](../README.en.md) · [B1: Change one line, then undo it](../tracks/cli/A1-cli-intro.en.md)
+> [← Back to the main route](../README.en.md) · [B1: Change one line, then undo it](../tracks/cli/A1-cli-intro.en.md)
 
 Want help writing code in a terminal? This guide uses official documentation to compare 11 command-line tools (CLIs) by task. Check which model providers each supports, how you sign in and which actions you can restrict. The tools are grouped by use, not by popularity.
 
@@ -114,7 +114,7 @@ A line in a rules file is only a reminder, and the assistant may miss it. To rea
 - [Claude Code overview](https://code.claude.com/docs/en/overview) · [permissions](https://code.claude.com/docs/en/permissions)
 - [GitHub Copilot CLI](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli) <small>2026-12-22 UTC</small>
 - [OpenAI Codex CLI](https://learn.chatgpt.com/docs/codex/cli)
-- [OpenCode](https://opencode.ai/docs/) · [permission settings](https://opencode.ai/docs/agents/) · [canonical repository](https://github.com/anomalyco/opencode)
+- [OpenCode](https://opencode.ai/docs/) · [permission settings](https://opencode.ai/docs/permissions/) · [canonical repository](https://github.com/anomalyco/opencode)
 - [Antigravity CLI](https://antigravity.google/product/antigravity-cli) · Use this for free accounts, Google AI Pro and Ultra.
 - [Gemini CLI](https://geminicli.com/docs/) <small>Google account eligibility checked · 2026-12-16 UTC</small>
 - [goose](https://goose-docs.ai/) · [canonical repository](https://github.com/aaif-goose/goose)

@@ -10,7 +10,8 @@
 
 Remember Starlight Museum from C2? Ask about its opening hours and ticket price again. To pass, the assistant must say it opens at 9 a.m. on Tuesdays and the notice gives no price.
 
-## 🧭 What this stage does (start here)
+<a id="-what-this-stage-does-start-here"></a>
+## 🧭 What this stop does (start here)
 
 Now a new example: a **research assistant**. It checks three sources, writes a summary and waits for your approval before emailing a colleague. If it stops and restarts, could it send the email twice?
 
@@ -25,7 +26,7 @@ Start with one Agent. Add another to split the work or check it independently.
 
 - Plan 4–6 sessions of 1–2 hours.
 - You need `uv` ([how to install it](../resources/setup-guide.en.md#install-python)). Install Docker only to try deploying in a container in Exercise 4.
-- The offline tests download no model. To run with Ollama, this station uses `qwen3.5:4b`, another download of about 4 GB.
+- The offline tests download no model. To run with Ollama, this stop switches to `qwen3.5:4b`, another download of about 4 GB.
 - Run the tests that need no API key first. Set a small budget before calling a paid model.
 - A work record may contain prompts, tool inputs, and model answers. Do not send passwords, personal data, or customer data directly to a tracing service.
 - Another Agent usually adds another model call, more latency, and more debugging. Do not assume Multi-Agent is automatically faster or more accurate.

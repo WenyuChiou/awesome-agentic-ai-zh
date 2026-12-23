@@ -51,13 +51,13 @@
 
 1. [Git 怎么保存版本](../../resources/github-guide.zh-Hans.md#share-changes)　先看懂存档点和差异。
 2. [Claude Code：让助手能自己检查](https://code.claude.com/docs/en/best-practices)　看为什么要给助手测试。
-3. [Python：unittest](https://docs.python.org/3/library/unittest.html)　只看开头的范例。
+3. [Python：unittest](https://docs.python.org/3/library/unittest.html)　只看开头的示例。
 
 ## 🛠 动手练习
 
 指令都在 `shopping-list` 文件夹里执行。用编辑器的话，打开它的“终端”标签页。没有的话，Windows 开 PowerShell，macOS 开“终端”。输入 `cd` 和一个空格，把文件夹拖进去，按 Enter。
 
-还没装 Python 或 Git？先看[怎么装](../../resources/first-python.zh-Hans.md#first-local-exercise)。电脑只有 `python3`，就用它代替 `python`。
+还没装 Python 或 Git？先看[怎么装](../../resources/first-python.zh-Hans.md#first-local-exercise)。电脑只有 `python3`，就用它代替 `python`。用 `uv` 装的，改打 `uv run python`。
 
 先执行 `ls`，看到 `shopping.py` 再往下。
 
@@ -90,7 +90,7 @@ python shopping.py
 python -m unittest
 ```
 
-画面很长，先找这几行。
+输出很长，先找这几行。
 
 ```text
 FAIL: test_3_expired
@@ -192,7 +192,7 @@ git commit -m "Rebuy expired food"
 
 **只有蛋？** 它可能把“蛋”写死了。先用 `git restore shopping.py` 还原，再跟助手说“别的食材过期也要重买，不要写死蛋”。改好后重做练习 5。
 
-试完用 `git restore shopping.py` 还原。再执行一次，只剩蛋 3 颗，修好的成果还在。
+试完用 `git restore shopping.py` 还原。再跑一次，只剩蛋 3 颗，修好的成果还在。
 
 <details markdown="1">
 <summary>选做｜先加一题考题，再改程序</summary>
@@ -210,7 +210,7 @@ git commit -m "Rebuy expired food"
 ## 🙋 卡住了？先看是哪一种
 
 - **`Ran 0 tests`**　你可能不在 `shopping-list` 里。
-- **找不到 `python`**　改用 `python3`，Windows 也可以试 `py`。都不行就检查安装。
+- **找不到 `python`**　改用 `python3`、`py` 或 `uv run python`。
 - **找不到 `git`**　装好后，重开终端。
 - **一开始就是绿灯**　文件可能改过了。重新解压一份。
 

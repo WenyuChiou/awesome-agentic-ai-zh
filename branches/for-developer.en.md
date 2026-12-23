@@ -130,7 +130,7 @@ To **undo the change** (rollback), check that nobody else has edited that senten
 <tr>
 <td align="left">Give a GitHub issue to Copilot in the cloud</td>
 <td align="left"><a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github"><img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt='' width="24" height="24" align="middle" /> GitHub Copilot in the cloud</a></td>
-<td align="left">Say how cloud runs differ from runs in your editor</td>
+<td align="left">Learn how cloud runs differ from runs in your editor</td>
 </tr>
 <tr>
 <td align="left">Use a personal Google account and see a plan first</td>
@@ -203,7 +203,7 @@ Read these six guides in order. Look for the answer to one question in each.
 
 <a id="pr-review"></a>**PR review**
 
-Treat agent advice as candidate findings; require files, behavior, reproduction, and a suggested Test. Unsupported guesses must not block.
+Treat agent advice as candidate findings; require files, behavior, reproduction, and a suggested Test. A guess without evidence is no reason to block the PR.
 
 <a id="ci"></a>**CI**
 

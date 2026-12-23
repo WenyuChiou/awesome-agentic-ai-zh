@@ -5,13 +5,13 @@
 # 练习 3：自己写循环，查完再算（ReAct）
 
 对应 [C1 — 工具使用与第一个 Agent Loop](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md) 练习 3。
-> 🎓 **学习模式**：先运行提供的 `starter.py`（`python starter.py`），然后只改一个小地方，再重新运行现有测试 `python test.py`。如果测试失败，就撤销或修正这一个改动，再试一次。不需要重命名文件，也不需要重写整份解答。完整方法见 [`docs/HOW_TO_USE.zh-Hans.md`](../../../docs/HOW_TO_USE.zh-Hans.md)。
+> 🎓 按下面的命令装好依赖包，先运行离线测试。只改一个地方，再重新运行测试。文件不需要重命名，也不需要重写整份代码。想看模型怎么回答，再启动本地模型。[教材使用说明](../../../docs/HOW_TO_USE.zh-Hans.md)
 
 > 📚 **第一次读程序，先找三个地方。** 助手怎么请求使用工具？程序怎么把结果交回去？循环什么时候会停？
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章节的中文教材。**本练习对应 hello-agents 的 ReAct 章节（搭配 [`learn_version` 分支](https://github.com/jjyaoao/HelloAgents/tree/learn_version)）**
-> - [ReAct 原论文](https://arxiv.org/abs/2210.03629)（Yao et al. 2022 第 3 节） + [pguso/ai-agents-from-scratch](https://github.com/pguso/ai-agents-from-scratch)（本机 LLM 从零实现）
-> - 完整 references 见 [C1 精选 Projects](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md#-精选-projects)
+> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章节的中文教材。**这一题对应第四章的 4.2 节（ReAct），程序可以对照 [`learn_version` 分支](https://github.com/jjyaoao/HelloAgents/tree/learn_version)**
+> - [ReAct 原论文](https://arxiv.org/abs/2210.03629)（Yao et al. 2022 第 3 节） + [pguso/ai-agents-from-scratch](https://github.com/pguso/ai-agents-from-scratch)（用本地模型从零做起）
+> - 更多教材看 [C1 精选 Projects](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md#-精选-projects)
 
 
 ## 为什么从零写
@@ -20,17 +20,17 @@
 
 ```
 while not done:
-    thought    = LLM 看完目前 context、讲出下一步要做什么
-    action     = LLM 调用一个 tool
-    observation = tool 执行结果、喂回去给 LLM
+    thought = 模型看完到目前为止的对话，说出下一步要做什么
+    action = 模型请求用一个工具
+    observation = 工具的结果，交回给模型
 ```
 
-LangGraph / CrewAI 把这个 loop 藏起来了。你**自己写过一次**才知道：
+C3 会用到的框架（LangGraph、CrewAI）把这个循环包起来了。**自己写过一次**，才知道：
 
-- 为什么 messages array 一直长
-- tool_use_id 跟 tool_result 怎么配对
-- stop_reason 为什么是 `tool_use` 或 `end_turn`
-- max_iter 为什么是 safety net
+- 为什么 `messages` 这份对话记录越来越长
+- 工具结果怎么靠编号（`tool_use_id`）对回原本的请求
+- 模型怎么表示“还要用工具”或“答完了”（`stop_reason`）
+- 为什么一定要设 `max_iter` 这个次数上限
 
 先在 `react_loop` 里找到 `max_iter`，看看用完最后一次机会时，程序会返回什么。
 
@@ -117,14 +117,14 @@ python test_anthropic.py  # 测云端版 starter_anthropic.py
 
 ## 常见坑
 
-1. **忘记把 assistant response 加进 messages**：下一轮 LLM 就看不到自己上一轮讲过什么、会 loop forever
-2. **tool_result 没带 `tool_use_id`**：LLM 无法配对哪个 result 对应哪个 call
-3. **`while True` 没 max_iter**：tool 结果写得不好、LLM 会无限调用；safety net 一定要设
-4. **未过滤的 eval**：不要把 model text 送进 `eval`，否则可能造成 RCE；不要靠字符 whitelist 或 `ast.literal_eval` 做算术。改用明确的 AST operator allowlist，并限制输入长度、AST 深度、节点数与数字／结果大小。
+1. **忘记把模型的回答加进 `messages`**：下一轮模型看不到自己刚才请了什么，就会一直重复同一步
+2. **工具结果没带 `tool_use_id`**：模型不知道这个结果是回答哪一次请求
+3. **`while True` 没设 `max_iter`**：工具结果写得不清楚，模型可能一直调用，所以一定要设上限
+4. **把模型写的算式直接交给 `eval`**：`eval` 什么代码都会运行，别人可能借此控制你的电脑（远程代码执行，RCE）。只拦几个字符不够，`ast.literal_eval` 也不是用来算数的。这里的 `calculator` 只放行加减乘除，还限制算式长度、括号层数、步骤数和数字大小
 
 ## 想看更聪明的答案？
 
-默认用固定 ID `claude-haiku-4-5-20251001`。想比较 sonnet 时：
+默认用固定的型号 `claude-haiku-4-5-20251001`。想比较 Sonnet 时：
 
 ```powershell
 $env:MODEL = "claude-sonnet-5"; python starter_anthropic.py
@@ -136,7 +136,7 @@ $env:MODEL = "claude-sonnet-5"; python starter_anthropic.py
 
 ## 延伸
 
-- **加更多 tool**：在 `TOOLS_SPEC`、`TOOL_IMPL` 和 `TOOL_FIELDS` 各补一笔
-- **加 streaming**：把 `client.messages.create(...)` 换成 `with client.messages.stream(...) as s:`、边跑边印
-- **加 prompt cache**：在 `system=` 或 `tools=` 带 `cache_control={"type":"ephemeral"}` 重复 call 省 90% token
+- **多加几个工具**：在 `TOOLS_SPEC`、`TOOL_IMPL` 和 `TOOL_FIELDS` 各补一条
+- **边跑边显示（streaming）**：把 `client.messages.create(...)` 换成 `with client.messages.stream(...) as s:`，模型写到哪，屏幕就显示到哪
+- **重复的内容先存起来（Prompt Caching）**：在 `system=` 或 `tools=` 加上 `cache_control={"type":"ephemeral"}`。重复送出的内容会比较便宜，token 数不会变少。Haiku 4.5 要 4,096 tokens 以上才会生效，这题的提示太短。做法看 [C4 的示例](../../stage-7/04-sdk-advanced/README.zh-Hans.md)
 - **试用 [LangGraph](https://langchain-ai.github.io/langgraph/) 或 [Pydantic AI](https://ai.pydantic.dev/)**，看看框架会帮你处理循环里的哪些步骤。

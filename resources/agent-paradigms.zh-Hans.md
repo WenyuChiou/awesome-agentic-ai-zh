@@ -2,7 +2,7 @@
 
 # Agent 工具怎么分：身份、操作界面、部署位置
 
-> [← 回主路线 README](../README.zh-Hans.md)
+> [← 回到主路线](../README.zh-Hans.md) · 选读：B1 挑工具或 C3 挑框架前再看
 
 <!-- freshness: canonical=resources/agent-paradigms.md; verified_on=2026-12-16; scope=tool-identity,surfaces,deployment,security,project-status; max_age_days=90 -->
 
@@ -20,12 +20,12 @@
 
 </div>
 
-例如，程序开发助手从终端换到编辑器，改变的是**操作界面（Surface）**。从云端模型换成本机模型，改变的是**部署方式（Deployment）**。它的**主要用途（Identity）**仍然是帮你写程序。
+例如，程序开发助手从终端换到编辑器，改变的是**操作界面（Surface）**。从云端模型换成本机模型，改变的是**部署位置（Deployment）**。它的**身份（Identity）**仍然是帮你写程序的助手。
 
 ## 🎯 你会学会什么
 
 - 分清 OpenCode、Pi、OpenRouter 和 Ollama，不再把它们当作同一类。
-- 先选择工作身份，再选择界面和部署位置。
+- 先决定要做什么，再选界面与执行位置。
 - 知道“本地”“开源”“有 permission prompt”都不等于安全保证。
 - 把 **Subagent** 当作执行方式，不当作第六种产品。
 

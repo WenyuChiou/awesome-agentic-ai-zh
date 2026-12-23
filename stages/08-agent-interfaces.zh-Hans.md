@@ -448,9 +448,9 @@ print("policy checks passed")
 <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">运行工具与框架</th><td><a href="https://github.com/anthropics/claude-quickstarts">claude-quickstarts</a></td><td>读官方的电脑操作示例。</td><td>先查容器能用的账号和网络。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/browser-use/browser-use">browser-use</a></td><td>让助手一步步完成网页任务。</td><td>同时跑多个浏览器时要自己管理资源与权限。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/microsoft/playwright-mcp">playwright-mcp</a></td><td>把浏览器工具接入助手。</td><td>另外限制网站、操作和数据。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://github.com/cortex-docs/cortex">cortex</a></td><td>把 API spec 转成 typed MCP tools。</td><td>gRPC 只提供 schema 资源，不生成可调用方法。</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
+<tr><td><a href="https://github.com/cortex-docs/cortex">cortex</a></td><td>把 API 说明文档转成助手能调用的 MCP 工具。</td><td>gRPC 只能读规格，不能调用。</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/trycua/cua">cua</a></td><td>研究不同系统上的桌面操作。</td><td>依说明和版本记录确认支持的环境。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://github.com/bytedance/UI-TARS-desktop">UI-TARS-desktop</a></td><td>参考早期桌面助手的设计。</td><td>已封存。试运行时请用隔离的测试环境。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://github.com/bytedance/UI-TARS-desktop">UI-TARS-desktop</a></td><td>参考早期桌面助手的设计。</td><td>已归档。试运行时请用隔离的测试环境。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">沙箱与运行环境</th><td><a href="https://github.com/e2b-dev/E2B">E2B</a></td><td>在远程服务器上运行程序。</td><td>项目采用 Apache-2.0 许可，托管服务另有费用和规则。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
@@ -473,7 +473,7 @@ print("policy checks passed")
 
 <small>官方文档、研究与 GitHub 项目资料核查于 2026-12-16 UTC。星号代表本项目的教学推荐度。</small>
 
-OmniParser 的 weights 要逐版本读：<code>icon_detect_v3</code> 使用 MIT 授权的 YOLOv9 实现；较早的 Ultralytics detectors 保留 AGPL；caption models 使用 MIT。它们都不是 repository CC-BY-4.0 授权的同义词。
+OmniParser 的模型文件（weights）每版许可不同：<code>icon_detect_v3</code> 用 MIT 许可的 YOLOv9；较早的 Ultralytics 检测模型是 AGPL；caption models 是 MIT。这些都和 repository 的 CC-BY-4.0 不同，使用前请分开确认。
 
 <a id="-下一个前沿--voice-agents--vla-机器人"></a>
 <a id="voice-agents语音界面"></a>
@@ -503,7 +503,7 @@ Voice agent 让模型听与说；VLA（Vision-Language-Action）让模型看见�
 - [ ] **自己写程序的人**　我能解释 `ALLOW`、`ASK`、`BLOCK`，也跑过练习 2。
 - [ ] **比较 OSWorld 分数时**，我会先核对题目、计分方式、步数上限和执行架构。
 
-下一步，挑一件想交给助手做的事。写下它能做什么、哪里要停、你会怎么查结果。带着这三句话做[结业专题](../CAPSTONE.zh-Hans.md)，或从下面挑一条路线。
+挑一件想交给助手的事，写下能做什么、哪里要停、怎么查结果。路线没走完，建议先回原本的下一站。走完再做[结业专题](../CAPSTONE.zh-Hans.md)，或挑一个角色页。
 
 [研究人员](../branches/for-researcher.zh-Hans.md)、[开发者](../branches/for-developer.zh-Hans.md)、[教师](../branches/for-teacher.zh-Hans.md)、[知识工作者](../branches/for-knowledge-worker.zh-Hans.md)或[日常用户](../branches/for-everyday-users.zh-Hans.md)。
 

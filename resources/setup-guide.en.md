@@ -2,7 +2,7 @@
 
 # 🚀 From Zero — A Setup Guide for Beginners
 
-> [← Back to the main roadmap README](../README.en.md)
+> [← Back to the main route](../README.en.md)
 
 <!-- freshness: canonical=resources/setup-guide.md; verified_on=2026-12-16; scope=install-paths,api-keys,authentication,provider-entrypoints,project-status; max_age_days=90 -->
 

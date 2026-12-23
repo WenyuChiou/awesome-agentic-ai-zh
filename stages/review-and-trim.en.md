@@ -65,7 +65,7 @@ Exercise 1 follows this picture.
 
 The assistant says, “Expired eggs are on the list now. All four questions pass.” The change below hides one mistake. See whether another assistant can find it.
 
-**① Get a practice copy ready.** [Download the shopping list](../examples/shopping-list/shopping-list.en.zip), unzip it, and rename the folder `review-practice`. Open a terminal there.
+**① Get a practice copy ready.** [Download the shopping list](../examples/shopping-list/shopping-list.en.zip), unzip it in an empty folder, and rename `shopping-list` to `review-practice`. Open a terminal there.
 
 ```bash
 git init

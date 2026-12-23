@@ -68,6 +68,7 @@ Stage 0–3 是共用基础。想直接用助手就选 A，想改文件或写程
 <li><a href="branches/for-everyday-users.zh-Hans.md#agent-permissions"><span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span><span><span class="aaz-map-number">A2</span> 连接权限</span></a></li>
 <li><a href="branches/for-everyday-users.zh-Hans.md#make-a-skill"><span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span><span><span class="aaz-map-number">A3</span> 做成 Skill</span></a></li>
 <li><a href="branches/for-everyday-users.zh-Hans.md#build-a-workflow"><span class="aaz-glyph aaz-glyph--workflow" aria-hidden="true"></span><span><span class="aaz-map-number">A4</span> 串成流程</span></a></li>
+<li><a href="stages/08-agent-interfaces.zh-Hans.md" class="aaz-map-reading"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span><span class="aaz-map-number">选修</span> 操作网页</span></a></li>
 </ol>
 </div>
 <div class="aaz-map-lane aaz-map-lane-b">

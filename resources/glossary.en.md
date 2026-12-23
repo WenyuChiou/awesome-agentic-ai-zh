@@ -582,7 +582,7 @@ A **microVM** is a streamlined execution environment that still uses a virtual-m
 
 ## Cannot find a term?
 
-- Return to the Stage you were reading; an important term should also have a plain-language definition at first use.
+- Go back to the chapter you were reading. Each important term should have a plain explanation where it first appears.
 - If it is still missing, open an issue and include where the term appeared and which sentence was unclear.
 
 <details markdown="1">

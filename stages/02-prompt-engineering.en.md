@@ -404,7 +404,7 @@ Stars: `⭐⭐⭐⭐⭐` useful later too, `⭐⭐⭐⭐` first, `⭐⭐⭐` as 
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Learn from examples</th><td><a href="https://github.com/dair-ai/Prompt-Engineering-Guide">DAIR.AI Prompt Engineering Guide</a></td><td>Look up one technique to try.</td><td>Unarchived, MIT</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
     <tr><td><a href="https://www.promptingguide.ai/">PromptingGuide.ai</a></td><td>Browse examples on the web.</td><td>Maintained; website</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
     <tr><td><a href="https://github.com/NirDiamant/Prompt_Engineering">NirDiamant Prompt Engineering</a></td><td>Try one interactive notebook.</td><td>Custom non-commercial license; commercial use needs written permission</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
-    <tr><td><a href="https://speech.ee.ntu.edu.tw/~hylee/GenAI-ML/2025-fall.php">李宏毅 GenAI-ML (2025 Fall)</a></td><td>Watch a lecture in Mandarin.</td><td>Fall 2025 course</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
+    <tr><td><a href="https://speech.ee.ntu.edu.tw/~hylee/GenAI-ML/2025-fall.php">Hung-yi Lee · GenAI-ML</a></td><td>Watch a lecture in Mandarin.</td><td>Fall 2025 course</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Evaluation and optimization</th><td><a href="https://github.com/promptfoo/promptfoo">promptfoo</a></td><td>Automate the six tests.</td><td>Maintained; MIT</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>

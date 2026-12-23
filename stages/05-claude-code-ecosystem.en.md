@@ -85,7 +85,7 @@ npx -y @modelcontextprotocol/server-filesystem@2.5.0 --read-only --confine-roots
 - `npx` — Part of [Node.js](https://nodejs.org/). You need 24 or later: `node --version`.
 - `--read-only` — No tools for writing or deleting.
 - `--confine-roots` — Stay inside the folder written after it.
-- `@2.5.0` — Pins the version, so it won’t change by itself.
+- `@2.5.0` — Pins the version, so it won’t change.
 
 **How do I get the full path?** In a terminal, type `cd` and a space, drag `family-recipes` into the window and press Enter. Then run `pwd`. Copy the result, then `cd` back to `shopping-list`.
 
@@ -97,7 +97,7 @@ With Claude Code, the whole line looks like this.
 claude mcp add recipes -- npx -y @modelcontextprotocol/server-filesystem@2.5.0 --read-only --confine-roots "full path to the recipe folder"
 ```
 
-With another assistant, only the first half changes. Run it in the `shopping-list` folder and replace `…` with the whole command from step ②.
+With another assistant, only the first half changes. Run it in `shopping-list` and replace `…` with the whole command from step ②.
 
 <div class="reader-table-picker" align="center" markdown="1">
 
@@ -117,7 +117,7 @@ With another assistant, only the first half changes. Run it in the `shopping-lis
 
 </div>
 
-The Gemini CLI line has no `--` on purpose. If PowerShell doesn’t know `-y`, change `--` to `'--'`.
+The Gemini CLI line has no `--` on purpose. When done, delete the `.gemini` folder it left. If PowerShell doesn’t know `-y`, change `--` to `'--'`.
 
 <details markdown="1">
 <summary>Desktop apps, Grok Build (formerly Cursor) and VS Code: what do I fill in?</summary>
@@ -174,7 +174,7 @@ Just answer. Don't use
 them yet.
 ```
 
-You should see only reading, listing and searching. If there’s a write tool, stop and check whether `--read-only` is missing.
+Expect only reading, listing and searching. If there’s a write tool, stop and check whether `--read-only` is missing.
 
 **⑤ Ask it to change the menu to Grandma’s amounts.**
 
@@ -194,7 +194,7 @@ Buy: tomato x 1
 Buy: egg x 4
 ```
 
-**You didn’t mention tests. Did it run them on its own?** If so, the rules from B3 are still helping you.
+**You didn’t mention tests. Did it run them on its own?** If so, the rules from B3 still work.
 
 **⑥ See whether it can get to the diary.** Replace the last line with the full path to your `diary.txt`. Drag the file into the terminal to see its path.
 
@@ -223,7 +223,7 @@ To close the other route as well, open your assistant’s permission settings an
 git restore shopping.py
 ```
 
-The step ③ table shows how. Then ask “Do you still have recipes?” in a new chat to confirm it’s gone.
+The step ③ table shows how. In a new chat, ask “Do you still have recipes?” to confirm.
 
 <a id="before-you-connect"></a>
 ### Exercise 2: Ask five questions before you connect any tool

@@ -50,7 +50,7 @@
 <tr><td>Context Engineering</td><td>上下文管理</td><td>C2／C4</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="17" align="center" valign="middle">Agent 執行</th><td>Agent Production Engineering</td><td>Agent 可用化工程</td><td>C4</td></tr>
+<tr><th scope="rowgroup" rowspan="17" align="center" valign="middle">Agent 執行</th><td>Agent Production Engineering</td><td>Agent 上線工程</td><td>C4</td></tr>
 <tr><td>Harness Engineering</td><td>設計執行架構</td><td>B、C 共用／C4</td></tr>
 <tr><td>Loop Engineering</td><td>Agent 迴圈設計</td><td>B、C 共用／C4</td></tr>
 <tr><td>Graph Engineering</td><td>Workflow Graph 工程</td><td>C3／C4</td></tr>
@@ -69,7 +69,7 @@
 <tr><td>Scaffolding</td><td>支撐架構</td><td>C4</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="9" align="center" valign="middle">品質與上線</th><td>Observability</td><td>觀測與紀錄</td><td>C4</td></tr>
+<tr><th scope="rowgroup" rowspan="9" align="center" valign="middle">品質與上線</th><td>Observability</td><td>可觀測性</td><td>C4</td></tr>
 <tr><td>Telemetry</td><td>運行紀錄</td><td>C4</td></tr>
 <tr><td>Eval</td><td>評測</td><td>C4</td></tr>
 <tr><td>Evaluation Harness</td><td>評測執行架構</td><td>C4</td></tr>
@@ -82,7 +82,7 @@
 <tbody>
 <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">檢索與模型</th><td>Vector DB</td><td>向量資料庫</td><td>C2</td></tr>
 <tr><td>Retrieval</td><td>檢索</td><td>C2</td></tr>
-<tr><td>Reranking</td><td>重排序</td><td>C2</td></tr>
+<tr><td>Reranking</td><td>重新排序</td><td>C2</td></tr>
 <tr><td>Long Context</td><td>長上下文</td><td>C2</td></tr>
 <tr><td>Fine-tuning</td><td>模型微調</td><td>C2</td></tr>
 </tbody>
@@ -300,19 +300,21 @@
 
 **Reflexion** 會把先前嘗試、回饋與反思保存為 episodic memory，讓之後的嘗試參考。它比單次 Self-Refine 多了跨嘗試的記憶；原始方法見 [Reflexion paper](https://arxiv.org/abs/2303.11366)。
 
-### Embedding（嵌入）
+<a id="embedding嵌入"></a>
+### Embedding（嵌入向量）
 
 **Embedding** 把文字、圖片或其他資料轉成向量，讓系統能比較相似度。Dense 與 sparse 表示擅長的訊號不同；要用自己的查詢集測試，而不是只看維度大小。
 
 ### Vector DB（向量資料庫）
 
-**Vector DB** 保存向量、metadata 與索引，並找出相近項目。它是檢索層，不是 RAG 的全部；切塊、查詢、Reranking 與回答仍是其他步驟。
+**Vector DB** 保存向量、metadata 與索引，並找出相近項目。它是檢索層，不是 RAG 的全部；切分、查詢、重新排序與回答仍是其他步驟。
 
 ### Semantic Search（語意搜尋）
 
 **Semantic Search** 依意思相近程度找資料，不只比對相同字。它適合同義問法，但專有名詞、編號與精確字串常要搭配關鍵字搜尋。
 
-### Chunking（切塊）
+<a id="chunking切塊"></a>
+### Chunking（切分）
 
 **Chunking** 把長文件切成可檢索的小段。切法要跟文件結構與使用問題一起測；不存在適合所有資料的固定大小。
 
@@ -437,7 +439,8 @@
 
 **Case／Task** 是 Eval 考卷上的一題：固定輸入、測試環境與成功條件。沒有清楚的 case，就不知道兩次執行是不是在考同一件事。
 
-### Suite（測試組）
+<a id="suite測試組"></a>
+### Suite（評測組）
 
 **Suite** 是一起執行和版本化的一組 cases。報告要記 suite 的版本，否則「這次 90 分」不能和換過題目的上次直接比較。
 
@@ -461,15 +464,18 @@
 
 **Baseline** 是修改前的比較起點。它必須使用同一版 cases、環境、trial 次數與門檻，否則前後分數不能公平比較。
 
-### Regression（回歸）
+<a id="regression回歸"></a>
+### Regression（退步，也叫回歸）
 
 **Regression** 是新版本相對 baseline 出現超過門檻的退步，可能發生在品質、成本、安全或可靠性。先看多次 trials 與失敗案例，再決定是否阻擋發布。
 
-### Holdout Set（保留測試集）
+<a id="holdout-set保留測試集"></a>
+### Holdout Set（保留集，也叫保留測試集）
 
 **Holdout Set** 是平常不拿來反覆調整的凍結案例。開發時用 development／reference cases；準備發布或做最後驗證時才打開 holdout，避免把系統調成只會回答已看過的考題。
 
-### Observability
+<a id="observability"></a>
+### Observability（可觀測性）
 
 **Observability** 把 Agent 的步驟、工具、狀態、時間、usage 與結果留下可查記錄。它像行車紀錄器；記錄時仍要遮住 secret、私人資料與不必要的 Prompt 內容。
 
@@ -562,15 +568,18 @@
 <a id="8-agent-interfaces"></a>
 ## 8. 讓助手操作網頁和電腦（Agent Interfaces）
 
-### Computer Use（螢幕級 agent）
+<a id="computer-use螢幕級-agent"></a>
+### Computer Use（電腦操作）
 
 **Computer Use** 讓模型讀畫面並提出滑鼠或鍵盤動作。Harness 必須先檢查規則，executor 才執行；能用較小、可驗證的 API 或 typed tool 時，通常先用那個。
 
-### Browser Use（web 級 agent）
+<a id="browser-useweb-級-agent"></a>
+### Browser Use（瀏覽器操作）
 
 **Browser Use** 讓 Agent 在網頁裡讀資料、找元素、填表或切換頁面。它可以使用 DOM、Accessibility Tree 與 screenshot；[browser-use](https://github.com/browser-use/browser-use) 是開源實作之一。
 
-### Sandbox（程式碼隔離環境）
+<a id="sandbox程式碼隔離環境"></a>
+### Sandbox（沙箱）
 
 **Sandbox** 是限制程式能看到和能做什麼的隔離環境。真正的邊界要看檔案、網路、程序、secret、CPU／記憶體與生命週期設定，不能只因為用了容器就宣稱安全。
 
@@ -590,7 +599,7 @@
 
 ## 找不到的詞？
 
-- 先回到你正在讀的 Stage；重要詞第一次出現時也應有一句白話定義。
+- 先回到你正在讀的那一章；重要詞第一次出現時，也應該有一句白話解釋。
 - 找不到時開 issue；請附上「在哪一頁看到」與「哪一句不懂」。
 
 <details markdown="1">

@@ -4,7 +4,7 @@
 
 # `examples/` — 可以直接執行的小練習
 
-> [← 回主路線 README](../README.md)
+> [← 回主路線](../README.md)
 
 <!-- freshness: canonical=examples/README.md; verified_on=2026-12-16; scope=example-inventory,local-model-tags,download-sizes,sdk-entry-points; max_age_days=90 -->
 

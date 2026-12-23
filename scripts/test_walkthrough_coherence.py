@@ -201,7 +201,7 @@ def test_required_reading_and_freshness_stay_visible(locale: str, page: Path) ->
     assert FRESHNESS in text
     assert "2026-12-16 UTC" in text
     assert reading_heading in text
-    reading = text[text.index(reading_heading) : text.index("## 🎒 Stage 0")]
+    reading = text[text.index(reading_heading) : text.index("## 🎒 ")]
     assert all(url in reading for url in REQUIRED_URLS)
     assert STAGE8_LINKS[locale] in reading
     assert reading.count("⭐⭐⭐⭐⭐") == 5

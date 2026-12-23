@@ -26,7 +26,7 @@
 
 做完[共用基础 Stage 0–3](../README.zh-Hans.md#共用基础stage-03)，再做这两件事。
 
-1. 跑过 [Python 入门](../resources/first-python.zh-Hans.md)的范例，看得懂函数和字典（`dict`）。
+1. 跑过 [Python 入门](../resources/first-python.zh-Hans.md)的示例，看得懂函数和字典（`dict`）。
 2. 做完 [Stage 1 的程序练习 1](01-llm-basics.zh-Hans.md#练习-1用程序问模型一句话)，自己调用过一次模型。
 
 在 Stage 3，你看过别人做好的工具怎么帮助手查资料。这一站换你写那个工具。
@@ -175,7 +175,7 @@ DeepSeek 于 2026-11-13 公布托管工具。让模型决定何时搜索，用�
 |:---|:---|:---|
 | **Chain-of-Thought（CoT）** | 早期 prompt 技巧常要求写出中间推理。现在不把完整私有思维链当成通用输出要求；需要检查时，看最终答案与简短、可验证的理由 | [Stage 2](02-prompt-engineering.zh-Hans.md) |
 | **ReAct** | 在循环中交替采取 action、读 observation，再决定下一步 | 本章练习 3 |
-| **Reflection** | 用一轮反馈改进下一次尝试的广义做法 | 本章下方路由 |
+| **Reflection** | 用一轮反馈改进下一次尝试的广义做法 | 本章下方的“反思”段 |
 | **Reflexion／Self-Refine** | 有明确 Actor／Critic 或自我反馈流程的研究 pattern | 本章概念；持久记忆版到 [C2](06-memory-rag.zh-Hans.md) |
 | **Planning** | 先拆成多步，再依结果调整计划 | [进阶设计](07.5-advanced-agentic-concepts.zh-Hans.md) |
 
@@ -519,7 +519,7 @@ python examples/stage-3/06-schema-design/test_anthropic.py
 结论｜哪个字段帮助最大：________________
 ```
 
-不要写“某模型几乎必错”。本地版的 API 费用是 `$0`；云端版五轮比较先预留 `$0.25`。
+只记几次对、几次错，不要写“某模型几乎必错”。本地版的 API 费用是 `$0`；云端版五轮比较先预留 `$0.25`。
 
 **本地比较选读。** [LFM2.5 8B](https://ollama.com/library/lfm2.5/tags) 的 `lfm2.5:8b` 下载约 5.2 GB，实际内存需求因环境而异。要比较，可以复用本章成功调用、错误参数和拒绝的案例。先看 [LFM 1.0 许可](https://huggingface.co/LiquidAI/LFM2.5-8B-A1B)。本课程的标准练习仍用原来的模型。 <small>核查：2026-12-03 UTC。</small>
 
@@ -630,7 +630,7 @@ Windows 的路径要写成 `C:\\Users\\...`，反斜杠打两次。
 
 ## 🎒 推荐小项目：安全的天气小助手
 
-把 `get_weather`（查气温）和 `convert_temperature`（换算单位）放进允许清单。只给读取权限，检查参数，设好 `MAX_STEPS` 和超时限制。
+把 `get_weather`（查气温）和 `convert_temperature`（换算单位）放进允许清单。只给读取权限，检查参数，设好步数上限（文件里叫 `max_iter`）和超时限制。
 
 自己建三个文件。
 
@@ -644,9 +644,10 @@ Windows 的路径要写成 `C:\\Users\\...`，反斜杠打两次。
 2. 换成华氏，结果是 78.8°F 吗？
 3. 没说城市，能先问清楚再查吗？
 4. 请它发邮件，程序会拦下这个工具吗？
-5. 工具一直没响应，这次调用超时后，助手会停下来吗？
+5. 让模拟工具返回超时错误，助手会停下来吗？（写法看[练习 5](../examples/stage-3/05-error-handling/README.zh-Hans.md)）
 
-### 🪞 反思（Reflexion / Self-Refine）— 概念 + 路由
+<a id="-反思reflexion--self-refine-概念--路由"></a>
+### 🪞 反思（Reflexion / Self-Refine）— 看结果，再改一次
 
 <details markdown="1">
 <summary>展开 Reflection、Reflexion、Self-Refine 与记忆的关系</summary>
@@ -664,7 +665,7 @@ Windows 的路径要写成 `C:\\Users\\...`，反斜杠打两次。
 
 助手说“我来查台北的气温”，哪一行程序才真的去查？先看下表的 **Hugging Face** 天气示例，再回到练习 1 找出调用工具的那一步。
 
-> 推荐度是本 Stage 的学习优先顺序，不是人气排名：`⭐⭐⭐⭐⭐`＝跳过会卡住本章路线；`⭐⭐⭐⭐`＝建议优先；`⭐⭐⭐`＝有需要再看；`⭐⭐`＝历史或少数情境。
+> 推荐度说的是 C1 先学哪个，不是人气排名：`⭐⭐⭐⭐⭐`＝没读会卡在这一章；`⭐⭐⭐⭐`＝建议优先；`⭐⭐⭐`＝有需要再看；`⭐⭐`＝历史或少数情境。
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="精选项目与学习资源" data-stage-projects="true">
 <table align="center">

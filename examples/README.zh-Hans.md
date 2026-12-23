@@ -4,13 +4,13 @@
 
 # `examples/` — 可以直接运行的小练习
 
-> [← 回主路线 README](../README.zh-Hans.md)
+> [← 回到主路线](../README.zh-Hans.md)
 
 <!-- freshness: canonical=examples/README.md; verified_on=2026-12-16; scope=example-inventory,local-model-tags,download-sizes,sdk-entry-points; max_age_days=90 -->
 
 在章节里读过一个观念，来这里动手试一次。先挑一题，从它的 README 开始。只装这题需要的工具就好。
 
-> **云端范例兼容性**：范例保留 Haiku 4.5 兼容性基准。使用云端前先看该题预算；换新模型不能只改型号。离线测试不代表真实模型质量。
+> **云端示例兼容性**：示例保留 Haiku 4.5 兼容性基准。使用云端前先看该题预算；换新模型不能只改型号。离线测试不代表真实模型质量。
 
 <details markdown="1">
 <summary>改用 Haiku 5.5 前要检查什么</summary>
@@ -32,7 +32,7 @@
 
 | 核心词 | 通俗解释 | 正确意思 |
 |:---|:---|:---|
-| **Example（范例）** | 一盒配好的积木 | 一个文件夹，里面有说明、程序和测试 |
+| **Example（示例）** | 一盒配好的积木 | 一个文件夹，里面有说明、程序和测试 |
 | **Starter（起始程序）** | 盒子里先拼好的那一座 | 可以直接运行的一小段程序，通常是 `starter.py`。先跑一次，再改一个地方 |
 | **本地版／云端版** | 同一题的两种跑法 | 本地版用你电脑上的模型，云端版用云端模型 |
 | **Mock（模拟答案）** | 先用玩具电话练习 | 不连接真实模型，先检查程序逻辑 |
@@ -106,7 +106,8 @@ python starter_anthropic.py
 
 </details>
 
-## 🧭 根据 Stage 找范例
+<a id="-根据-stage-找范例"></a>
+## 🧭 根据 Stage 找示例
 
 这里只列实际存在的文件夹；短练习仍会直接放在 Stage 章节中。
 
@@ -134,7 +135,7 @@ python starter_anthropic.py
 | 范围 | 默认 tag | 官方显示下载大小 | 为什么 |
 |:---|:---|---:|:---|
 | Stage 1–2 | [`gemma4:e4b`](https://ollama.com/library/gemma4:e4b) | 9.5 GB | 纯对话和 Prompt 练习 |
-| C1–C3 | [`qwen2.5:3b`](https://ollama.com/library/qwen2.5:3b) | 1.9 GB | 目前范例的工具调用练习默认 |
+| C1–C3 | [`qwen2.5:3b`](https://ollama.com/library/qwen2.5:3b) | 1.9 GB | 目前示例的工具调用练习默认 |
 | C4 | [`qwen3.5:4b`](https://ollama.com/library/qwen3.5:4b) | 4.0 GB | 评测、观测与部署；`06-safe-execution` 不需要模型 |
 
 </div>
@@ -160,7 +161,7 @@ python starter_anthropic.py
 
 </div>
 
-设计底线：每个 Python 练习都要能用离线测试检查固定逻辑；Skill 包由 repository 结构测试检查。starter 保持小；环境变量只放假 key 范例；真实模型行为用固定 eval 核对；不要关闭必要 hook 或 approval。
+设计底线：每个 Python 练习都要能用离线测试检查固定逻辑；Skill 包由 repository 结构测试检查。starter 保持小；环境变量只放假 key 示例；真实模型行为用固定 eval 核对；不要关闭必要 hook 或 approval。
 
 <details markdown="1">
 <summary>展开 Windows 编码、贡献规则和故障排查</summary>
@@ -202,4 +203,4 @@ python starter_anthropic.py
 - [ ] 我没有把 key 或私人数据写进 repo。
 - [ ] 我用测试和 diff 判断结果，不只看“程序有输出”。
 
-<small>范例目录、模型 tag 与官方入口核查：2026-12-16 UTC。</small>
+<small>示例目录、模型 tag 与官方入口核查：2026-12-16 UTC。</small>

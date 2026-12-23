@@ -20,7 +20,7 @@ Then go into the exercise folder:
 cd examples/stage-3/03-react-from-scratch
 ```
 
-Follow [the exercise README](../examples/stage-3/03-react-from-scratch/README.en.md) to install what it needs, then download and start the Ollama model. When that is ready, run the offline tests first, then the program:
+Follow [the exercise README](../examples/stage-3/03-react-from-scratch/README.en.md) to install what it needs. Run the offline tests first. They need no model. To see how a model answers, start Ollama and run the second line:
 
 ```powershell
 python test.py

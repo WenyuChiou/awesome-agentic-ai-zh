@@ -11,8 +11,8 @@
 ## 🎯 学习目标
 
 - 说清楚 **Eval case**：一题输入、预期结果和评分方法。
-- 把 5 题 **development split（开发组）** 和 3 题 **holdout set（保留考卷）** 分开。
-- 保存 **Baseline（基准）**，看下一版是进步、相同，还是 **Regression（退步）**。
+- 把 5 题 **development split（开发组）** 和 3 题 **holdout set（保留集）** 分开。
+- 保存 **Baseline（基线）**，看下一版是进步、相同，还是 **Regression（退步）**。
 - 先用固定规则评分；需要 **LLM-as-judge** 时，只接受完整的 `PASS`／`FAIL`。
 
 ## 先跑不花模型费的测试
@@ -38,7 +38,7 @@ ollama pull qwen3.5:4b
 .\.venv\Scripts\python.exe starter.py
 ```
 
-第一次会跑 5 题开发组、每题 1 次，而且不写文件。要保存可比较的基准，直接复制：
+第一次会跑 5 题开发组、每题 1 次，而且不写文件。要保存可比较的基线，直接复制：
 
 ```powershell
 .\.venv\Scripts\python.exe starter.py --split dev --trials 3 --save-report reports/dev-baseline.json
@@ -50,7 +50,7 @@ ollama pull qwen3.5:4b
 .\.venv\Scripts\python.exe starter.py --split dev --trials 3 --baseline reports/dev-baseline.json --save-report reports/dev-current.json
 ```
 
-准备发布时才跑保留考卷：
+准备发布时才跑保留集：
 
 ```powershell
 .\.venv\Scripts\python.exe starter.py --split holdout --trials 3 --save-report reports/holdout.json
@@ -104,7 +104,7 @@ export ANTHROPIC_API_KEY="粘贴你的密钥"
 ./.venv/bin/python starter_anthropic.py
 ```
 
-想存报告或跑保留考卷，把上面的 `.\.venv\Scripts\python.exe` 换成 `./.venv/bin/python`，后面照抄就好。
+想存报告或跑保留集，把上面的 `.\.venv\Scripts\python.exe` 换成 `./.venv/bin/python`，后面照抄就好。
 
 </details>
 
@@ -112,9 +112,9 @@ export ANTHROPIC_API_KEY="粘贴你的密钥"
 
 - **Golden／Reference Set（黄金／参考集）**：一盒经过人工确认的好题目，包含输入、成功条件与评分方法；不是拿来训练模型或塞进 few-shot 的例句库。
 - **Development split（开发组）**：改 Prompt 或程序时反复使用的题目；失败可以帮你修东西。
-- **Holdout Set（保留考卷）**：开发时先不看、不反复跑；准备发布时才用来检查是否只背熟开发题。
-- **Baseline（基准）**：改东西以前保存的成绩单，而且要记住数据版本、split、模型与每题结果。
-- **Regression（退步）**：新版本在同一份考卷上比基准差；先看失败题与多次 trials，再决定是否阻挡发布。
+- **Holdout Set（保留集）**：像最后一张考卷。开发时先不看、不反复跑；准备发布时才用来检查是否只背熟开发题。
+- **Baseline（基线）**：改东西以前保存的成绩单，而且要记住数据版本、split、模型与每题结果。
+- **Regression（退步）**：新版本在同一份考卷上比基线差；先看失败题与多次 trials，再决定是否阻挡发布。
 
 **Deterministic evaluator（固定规则评分器）** 每次都按同一套规则评分。假设标准答案是“台北”，助手答“台北今天晴天”。只要包含“台北”就给分（substring），它会通过。要求整句完全相同（exact match），它就不会通过。要检查特定格式，也可以用正则表达式。
 

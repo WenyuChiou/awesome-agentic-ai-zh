@@ -9,9 +9,9 @@ Pairs with [C3 — Workflow Graphs & Agent Frameworks](../../../stages/04-agent-
 
 > 📚 **Want to go deeper?** This folder shows only the main idea. For full chapters, continue with:
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) — a chapter-by-chapter course in Chinese. **This exercise maps to hello-agents' framework comparison / orchestration chapter**
+> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) — a chapter-by-chapter course in Chinese and English. **To see more frameworks, read Chapter 6: it compares AutoGen, AgentScope, CAMEL and LangGraph with four small projects**
 > - [LangGraph Quickstart](https://docs.langchain.com/oss/python/langgraph/quickstart) + [CrewAI official docs](https://docs.crewai.com/)
-> - Full references in [C3 curated projects](../../../stages/04-agent-frameworks.en.md#-curated-projects)
+> - More resources: [C3 curated projects](../../../stages/04-agent-frameworks.en.md#-curated-projects)
 
 
 ## Task
@@ -27,7 +27,7 @@ Try this in **LangGraph** and **CrewAI**. Compare how each framework organizes t
 <a id="how-to-run--two-paths--two-frameworks"></a>
 ## How to run — two versions + two frameworks
 
-> ⚠️ **Give each exercise its own Python 3.11 `.venv`.** Do not install all five `requirements.txt` files together. They demonstrate different frameworks whose dependency ranges can conflict.
+> ⚠️ **Give each exercise its own Python 3.11 `.venv`.** Do not install all five `requirements.txt` files together. They use different frameworks, and their package requirements can conflict.
 
 <a id="local-comparison"></a>
 
@@ -62,7 +62,7 @@ $env:ANTHROPIC_API_KEY="sk-ant-..."
 .\.venv\Scripts\python.exe starter_anthropic.py # LangGraph + Claude
 ```
 
-Pinned default: `claude-haiku-4-5-20251001`. Haiku 4.5 costs **$1** per million input tokens and **$5** per million output tokens. A request with 2,000 input + 1,000 output tokens costs `2,000 / 1,000,000 × $1 + 1,000 / 1,000,000 × $5 = $0.007`. A framework may make more than one request, so set a provider spend limit of **$0.05** for this exercise. This is an estimate, not a billing promise.
+Pinned default: `claude-haiku-4-5-20251001`. Haiku 4.5 costs **$1** per million input tokens and **$5** per million output tokens. A request with 2,000 input + 1,000 output tokens costs `2,000 / 1,000,000 × $1 + 1,000 / 1,000,000 × $5 = $0.007`. The framework may call the model several times, so first set your provider's spending limit to **$0.05**. This is an estimate, not a bill.
 
 <details markdown="1">
 <summary>macOS/Linux commands and verification information</summary>
@@ -82,7 +82,8 @@ Official sources: [LangGraph overview](https://docs.langchain.com/oss/python/lan
 <small>Packages, model IDs, prices, and official links verified: 2026-08-28 UTC.</small>
 </details>
 
-## Validate the logic (mock-based)
+<a id="validate-the-logic-mock-based"></a>
+## Validate the logic without API credits
 
 ```powershell
 .\.venv\Scripts\python.exe test.py # LangGraph behavior
@@ -92,14 +93,14 @@ Official sources: [LangGraph overview](https://docs.langchain.com/oss/python/lan
 
 ## Side-by-side framework comparison
 
-| Dimension | LangGraph | CrewAI |
+| What to compare | LangGraph | CrewAI |
 |---|---|---|
-| Core abstraction | `StateGraph` + node + edge | `Agent` + `Task` + `Crew` |
-| Mental model | "How does state flow?" | "Who plays what role?" |
-| Loop control | Explicit conditional edges | Hidden inside `Crew.kickoff()` |
-| Debug path | Inspect graph state and checkpoints | Inspect task output and verbose logs |
-| Useful when | You need explicit state and branches | You want to express role/task collaboration quickly |
-| Learning curve | Medium-high | Low |
+| Main parts | `StateGraph`, nodes, edges | `Agent`, `Task`, `Crew` |
+| What you think about first | "Which step does the data go to next?" | "Who is in charge of what?" |
+| Who controls the loop | You draw every branch yourself | `Crew.kickoff()` handles it for you |
+| Where to look when it breaks | The state and checkpoint of each step | The output of each task and the detailed log |
+| Good for | Flows with branches where you want to see every step | Saying first who plays which role and does which task |
+| How hard it is to start | Medium to high | Low |
 
 ### LangGraph style (condensed)
 
@@ -111,7 +112,7 @@ g.add_conditional_edges("agent", should_continue, {"tools": "tools", END: END})
 g.add_edge("tools", "agent")
 ```
 
-"I tell the system explicitly: state shape, nodes, edges, branching via `should_continue`."
+"I draw the whole map myself: what to remember, which step follows which, and when to take which path (`should_continue`)."
 
 ### CrewAI style (condensed)
 
@@ -122,20 +123,20 @@ crew = Crew(agents=[researcher], tasks=[task])
 crew.kickoff()
 ```
 
-"I describe: who plays this role, what task, what tools. Framework decides how to run."
+"I only say who is in charge, what to finish and which tools to use. The framework arranges the rest."
 
 ## What to observe
 
-1. **Abstraction cost**: CrewAI hides more, writes less code; but stack depth grows when debugging
+1. **The price of writing less code**: CrewAI wraps many steps for you, so the program is shorter. When something breaks, you have to dig through a few more layers
 2. **Small-model behavior**: test both versions; role descriptions, tool schemas, and task length can all change the result
-3. **Controllability**: LangGraph exposes state transitions; CrewAI is "result-oriented"
-4. **When to pick**: try LangGraph when you need to inspect each state transition; try CrewAI when roles are the clearest first description, then measure on your own task
+3. **How much you can see**: LangGraph shows how the state changes at every step; with CrewAI it is easy to see only the final result
+4. **Which to try first**: start with LangGraph if you need to see every step; start with CrewAI if you want to settle who does what first. Then compare them on your own task
 
 ## Common pitfalls
 
-- **LangGraph `bind_tools`**: must `llm.bind_tools([search])` to expose tool schema. Without it the model doesn't know the tool exists
-- **CrewAI model spec**: use LiteLLM format (`"ollama/qwen2.5:3b"`, not `"qwen2.5:3b"`). A wrong provider prefix can select a different backend, so print and verify the setting before a run
-- **CrewAI return type**: `crew.kickoff()` returns a `CrewOutput` object; `str(result)` to get text. Bare `print(result)` may show repr
+- **Forgetting `bind_tools` in LangGraph**: write `llm.bind_tools([search])` so the model can see the tool. Without it, the model does not know that `search` exists
+- **Leaving out the first part of the model name in CrewAI**: include the provider, such as `"ollama/qwen2.5:3b"`, not `"qwen2.5:3b"`. A wrong prefix may connect to another service, so print the setting and check it before you run
+- **CrewAI does not return plain text**: `crew.kickoff()` returns a `CrewOutput` object. Convert it with `str(result)` before you save or compare the text
 
 ## Want smarter answers?
 
@@ -148,6 +149,6 @@ $env:MODEL="qwen2.5:7b"; .\.venv\Scripts\python.exe starter.py
 
 ## Extensions
 
-- **Streaming**: use LangGraph `graph.stream(...)`; for CrewAI, construct `Crew(..., stream=True)` and then call `crew.kickoff()`
-- **Checkpointing**: LangGraph + `MemorySaver` for time-travel debug
-- **Human-in-the-loop**: see Exercise 3
+- **Show progress as it runs (streaming)**: LangGraph uses `graph.stream(...)`, so you see the state after each step; for CrewAI, create `Crew(..., stream=True)` and then call `crew.kickoff()`
+- **Remember every step (checkpoint)**: add `InMemorySaver` to LangGraph and you can go back to an earlier step
+- **Ask a person before continuing (human-in-the-loop)**: you will do this in Exercise 3

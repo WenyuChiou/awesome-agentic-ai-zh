@@ -42,7 +42,7 @@
 <thead><tr><th scope="col">分类</th><th scope="col">教材</th><th scope="col">你可以学到什么</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">入门</th><td align="left"><a href="study-plan.zh-Hans.md">请 AI 陪你练</a></td><td align="left">用番茄炒蛋的例子，请助手一步步教你。</td></tr>
-<tr><td align="left"><a href="glossary.zh-Hans.md">名词表</a></td><td align="left">查一个看不懂的词，回原章看例子。</td></tr>
+<tr><td align="left"><a href="glossary.zh-Hans.md">术语表</a></td><td align="left">查一个看不懂的词，回原章看例子。</td></tr>
 <tr><td align="left"><a href="courses.zh-Hans.md">课程地图</a></td><td align="left">比较上课条件、费用和证书。</td></tr>
 <tr><td align="left"><a href="setup-guide.zh-Hans.md">环境设置</a></td><td align="left">选择网页版、桌面应用或配置开发工具。</td></tr>
 </tbody>
@@ -58,7 +58,7 @@
 <tr><td align="left"><a href="agent-memory.zh-Hans.md">记忆</a></td><td align="left">决定哪些信息下次可以沿用、哪些该删掉。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">开发</th><td align="left"><a href="agent-paradigms.zh-Hans.md">运行环境</a></td><td align="left">比较在自己电脑和云端运行任务的差别。</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">开发</th><td align="left"><a href="agent-paradigms.zh-Hans.md">工具怎么分</a></td><td align="left">看一个工具能做什么、在哪里用、在哪里执行。</td></tr>
 <tr><td align="left"><a href="schema-design-cheatsheet.zh-Hans.md">工具说明</a></td><td align="left">助手选错工具时，检查名称、用途和输入。</td></tr>
 <tr><td align="left"><a href="subagent-cookbook.zh-Hans.md">分工示例</a></td><td align="left">试着把一项小任务交给子助手（Subagent）。</td></tr>
 <tr><td align="left"><a href="subagent-advanced.zh-Hans.md">进阶分工</a></td><td align="left">两个助手重复做同一件事时，重新划分工作。</td></tr>

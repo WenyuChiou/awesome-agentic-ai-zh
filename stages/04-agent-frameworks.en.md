@@ -136,8 +136,8 @@ If you’re unsure what you’d gain by splitting up the work, give one Agent th
 <summary>Expand the evidence and constraints</summary>
 
 - [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) recommends starting with the simplest workable approach; a framework can hide prompts and responses, so users still need to understand the underlying layer.
-- [Anthropic — Multi-agent Research System](https://www.anthropic.com/engineering/multi-agent-research-system) explains that multi-agent systems suit breadth-first, parallelizable research. Its `90.2%` is a relative improvement on a particular research eval, not a rule for “90% of use cases”; that system used about `15×` the tokens of ordinary chat, and this cannot be generalized to every task.
-- [Cognition — Don't Build Multi-Agents](https://cognition.ai/blog/dont-build-multi-agents) emphasizes context fragmentation: when details are scattered among different Agents, overall judgment can worsen. The article does not claim that “90% of use cases should not use” them.
+- [Anthropic — Multi-agent Research System](https://www.anthropic.com/engineering/multi-agent-research-system) explains that multiple Agents suit research that goes in many directions at once. Its `90.2%` is a relative improvement on one set of research tests, not a rule for “90% of use cases.” That system used about `15×` the tokens of an ordinary chat, and this doesn’t apply to every task.
+- [Cognition — Don't Build Multi-Agents](https://cognition.ai/blog/dont-build-multi-agents) warns that when details are scattered among Agents, overall judgment can get worse. The article does not say that “90% of use cases should not use” them.
 - The completion time for parallel branches depends on the slowest branch, rate limits, retries, and final integration; it is not a fixed `1/N`.
 
 </details>
@@ -176,8 +176,8 @@ If you’re unsure what you’d gain by splitting up the work, give one Agent th
 | Your current situation | Look at first | Why |
 |:---|:---|:---|
 | A simple tool loop is already enough | Raw SDK / the C1 approach | Most transparent and easiest to debug |
-| You need graph-based state, checkpoints, and HITL | **LangGraph** | A low-level orchestration runtime with clear control |
-| You want a quick role-based prototype | **CrewAI** | Agents, Tasks, and Crews are easy to start; Flows also support persistence and human feedback |
+| You need branches, saved progress and a person’s approval | **LangGraph** | You arrange every step, so control is clear |
+| You want a quick role-based prototype | **CrewAI** | Agents, Tasks, and Crews are easy to start; Flows can also save progress and wait for a person |
 | You already use the OpenAI ecosystem and need handoffs and tracing | **OpenAI Agents SDK** | Look at Sandbox Agents when you need to work with files in a workspace |
 | A Python / .NET Microsoft team | **Microsoft Agent Framework** | Stable, with AutoGen and Semantic Kernel migration guides |
 

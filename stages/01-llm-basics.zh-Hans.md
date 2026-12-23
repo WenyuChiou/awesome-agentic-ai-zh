@@ -28,7 +28,7 @@
 
 模型生成文字也有点像接话。文本会先分成一小段一小段，每一段叫作**词元（Token）**。模型根据前面的内容，估计下一个词元有哪些可能、各有多大概率。系统选出一个，接到原来的文本后面，再继续选下一个。
 
-**走路线 A 或 B，读到“必修阅读”就好。** 接着回答[自我检查](#自我检查)的前四题，再去 Stage 2。后面的程序练习给路线 C，建议先做完[第一个](#第一次练习怎样开始)。
+**走路线 A，读到“必修阅读”前面就好。走路线 B，多看必修阅读的前两份。** 接着回答[自我检查](#自我检查)的前四题，再去 Stage 2。后面的程序练习给路线 C，建议先做完[第一个](#第一次练习怎样开始)。
 
 <a id="三个核心词" name="user-content-三个核心词"></a>
 <a id="1-token词元" name="user-content-1-token词元"></a>
@@ -40,7 +40,7 @@
 
 整理餐费时，光看“改成 130 元”，很难知道要改哪一笔。如果前面还有“午餐记错了”，意思就清楚多了。
 
-建议先看懂前三个词。后三个是调整模型的设置，写程序时再回来看就好。
+建议先看懂前三个词。第四个知道意思就好，最后两个等写程序时再回来看。
 
 <div class="reader-core-terms" role="region" tabindex="0" aria-label="语言模型的六个核心词">
 <table align="center">
@@ -58,7 +58,7 @@
 </table>
 </div>
 
-用一般的聊天助手，通常不用自己调这些设置。就算把温度调得很低，模型也不会因此知道美术馆今天有没有开。
+用一般的聊天助手，通常不用自己调这些设置。就算把温度调得很低，模型也不会因此知道美术馆今天开不开。
 
 ### 说得像真的一样，就能放心照做吗？
 
@@ -509,7 +509,7 @@ print("\n✅ 练习 3 通过（Anthropic）— 已计算本次成本；跨模型
 历史博物馆的开馆时间还没查。
 ```
 
-**看结果**　美术馆休馆，历史博物馆的开馆时间仍是“待确认”。如果摘要直接说历史博物馆有开，就多加了原文没有的信息。
+**看结果**　美术馆休馆，历史博物馆的开馆时间仍是“待确认”。如果摘要直接说历史博物馆开着，就多加了原文没有的信息。
 
 想把它做成自己的摘要工具？挑 3–5 段你有权使用的文本，先列出每段不能漏的事。
 
@@ -537,7 +537,7 @@ print("\n✅ 练习 3 通过（Anthropic）— 已计算本次成本；跨模型
   <thead><tr><th scope="col">分类</th><th scope="col">资源</th><th scope="col">推荐度</th><th scope="col">用途／状态</th></tr></thead>
   <tbody>
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">官方 API 入门</th><td><a href="https://github.com/anthropics/claude-cookbooks">Anthropic Cookbook</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>看 Claude 如何用工具、分批处理请求，或复用提示词。</td></tr>
-    <tr><td><a href="https://github.com/anthropics/courses">Anthropic Courses</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>已封存。可以看旧例子，动手时请用下方的 API Quickstart。</td></tr>
+    <tr><td><a href="https://github.com/anthropics/courses">Anthropic Courses</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>已归档。可以看旧例子，动手时请用下方的 API Quickstart。</td></tr>
     <tr><td><a href="https://github.com/openai/openai-cookbook">OpenAI Cookbook</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>让模型按指定格式回答，或请程序调用函数。</td></tr>
     <tr><td><a href="https://platform.claude.com/docs/en/get-started">Anthropic Claude API Quickstart</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>试着用程序问 Claude 一个问题。做云端版才需要。</td></tr>
   </tbody>
@@ -560,7 +560,7 @@ print("\n✅ 练习 3 通过（Anthropic）— 已计算本次成本；跨模型
   <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">从零理解</th><td><a href="https://www.youtube.com/watch?v=kCc8FmEb1nY">Karpathy — Let's build GPT from scratch</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>跟着视频用 PyTorch 从头做出 GPT。</td></tr>
     <tr><td><a href="https://github.com/rasbt/LLMs-from-scratch">LLMs-from-scratch</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>对照书和代码，深入学分词、注意力机制和训练。</td></tr>
-    <tr><td><a href="https://github.com/karpathy/LLM101n">LLM101n</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐</span></td><td>课程大纲已封存，只供回顾。</td></tr>
+    <tr><td><a href="https://github.com/karpathy/LLM101n">LLM101n</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐</span></td><td>课程大纲已归档，只供回顾。</td></tr>
   </tbody>
 </table>
 </div>
@@ -586,7 +586,7 @@ print("\n✅ 练习 3 通过（Anthropic）— 已计算本次成本；跨模型
 复制这句话，两边都问同一道题。
 
 ```text
-还没查开馆时间，就能说历史博物馆有开吗？为什么？
+还没查开馆时间，就能说历史博物馆开着吗？为什么？
 ```
 
 - **本地版** 回到[练习 1](#user-content-practice-1-local)，把请模型自我介绍的那句话换成上面这一题，保留代码里的双引号。这一题要说理由，再把 `max_tokens=100` 改成 `300`。
@@ -1464,7 +1464,7 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
     <tr><th scope="row">适合做什么</th><td>重现已有 Yi 实验、自部署历史基线</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="row">限制</th><td>官方 repo 未证明目前仍在维护或有 frontier 后继型号</td></tr>
+    <tr><th scope="row">限制</th><td>官方 repo 未证明目前仍在维护或有 frontier 后继型号；新项目先选现行型号</td></tr>
   </tbody>
   <tbody data-field="sources">
     <tr><th scope="row">官方来源</th><td><a href="https://github.com/01-ai/Yi">01.AI Yi repository</a></td></tr>

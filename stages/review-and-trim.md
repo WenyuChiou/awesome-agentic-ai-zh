@@ -35,7 +35,7 @@
 <thead><tr><th scope="col">先想什麼</th><th scope="col">核心詞</th><th scope="col">白話說法</th><th scope="col">這次怎麼用</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">誰來挑錯</th><td><strong>Agent Review（請 Agent 審查）</strong></td><td>一個助手做，另一個助手挑錯。</td><td>看看買菜清單哪裡會算錯。</td></tr>
-<tr><td><strong>Diff（修改對照）</strong></td><td>只列出哪幾行改了。</td><td>把這份交給挑錯的助手看。</td></tr>
+<tr><td><strong>Diff（差異）</strong></td><td>只列出哪幾行改了。</td><td>把這份交給挑錯的助手看。</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">它說得準嗎</th><td><strong>誤報（False Positive）</strong></td><td>它說有錯，其實沒有。</td><td>自己試一次，沒錯就不用改。</td></tr>
@@ -65,7 +65,7 @@
 
 助手說：「過期的蛋會重買了，四題都過。」下面這份修改裡藏了一個錯，看看另一個助手找不找得到。
 
-**① 準備一份練習。** [下載買菜清單](../examples/shopping-list/shopping-list.zip)，解壓縮後把資料夾改名成 `review-practice`，在裡面開終端機。
+**① 準備一份練習。** [下載買菜清單](../examples/shopping-list/shopping-list.zip)，找個空資料夾解壓縮，再把 `shopping-list` 改名成 `review-practice`，在裡面開終端機。
 
 ```bash
 git init

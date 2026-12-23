@@ -129,7 +129,7 @@ Next, replace the roles with “engineer/user,” add human approval, or evaluat
 
 ## 📚 Required reading and learning resources
 
-- ⭐⭐⭐⭐⭐ [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents): chapter-style Chinese agent material for fuller background.
+- ⭐⭐⭐⭐⭐ [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents): chapter-style agent material in Chinese and English for fuller background.
 - ⭐⭐⭐⭐⭐ [Anthropic: Building effective agents](https://www.anthropic.com/engineering/building-effective-agents): decide whether one agent is enough before adding collaboration.
 - ⭐⭐⭐⭐ [Microsoft AutoGen](https://github.com/microsoft/autogen): archived reference for older multi-agent designs.
 

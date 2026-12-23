@@ -19,7 +19,7 @@
 
 ## <img class="course-symbol" src="../resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> 我该从哪里开始？
 
-新手请往下读。也可以先<a href="../branches/for-everyday-users.zh-Hans.md#reminder-practice">试着整理提醒</a>，或<a href="01-llm-basics.zh-Hans.md"><strong>认识语言模型</strong></a>。
+新手请往下读。用过 AI 助手，可以先<a href="../branches/for-everyday-users.zh-Hans.md#reminder-practice">试着整理提醒</a>，或<a href="01-llm-basics.zh-Hans.md"><strong>认识语言模型</strong></a>。
 
 <a id="-学习目标"></a>
 
@@ -41,7 +41,7 @@
 | 常见用途、代表产品和问法 |
 | :--- |
 | <span class="agent-role"><strong>个人助手</strong> <span lang="en">Personal Agent</span></span><br /><span class="agent-task"><a class="agent-product" href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt="" width="24" height="24" align="middle" /> <strong>Meta Muse</strong></a><br class="product-break" /><a class="agent-product" href="https://docs.grok.com/grok-bot/overview"><img class="aaz-brand-icon" src="../resources/ui/brands/grok-bot.png" alt="" width="24" height="24" align="middle" /> <strong>Grok Bot</strong></a><br />“如果下雨，就不去公园了。帮我找两家博物馆吧。”</span> |
-| <span class="agent-role"><strong>聊天助手</strong> <span lang="en">Conversational Agent</span></span><br /><span class="agent-task"><a class="agent-product" href="https://openai.com/index/introducing-chatgpt-agent/"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt="" width="24" height="24" align="middle" /></picture> <strong>ChatGPT</strong></a><br />用智能体模式找到两家博物馆后，你还可以问“但我不想走太远，哪家离车站近？”</span> |
+| <span class="agent-role"><strong>聊天助手</strong> <span lang="en">Conversational Agent</span></span><br /><span class="agent-task"><a class="agent-product" href="https://help.openai.com/en/articles/20001275-agentic-tools-in-chatgpt"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt="" width="24" height="24" align="middle" /></picture> <strong>ChatGPT</strong></a><br />找到两家博物馆后，还可以接着问“但我不想走太远，哪家离车站近？”</span> |
 | <span class="agent-role"><strong>程序开发助手</strong> <span lang="en">Coding Agent</span></span><br /><span class="agent-task"><a class="agent-product" href="https://antigravity.google/"><img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> <strong>Google Antigravity</strong></a><br class="product-break" /><a class="agent-product" href="https://openai.com/codex/"><img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> <strong>Codex</strong></a><br />“这笔餐费怎么算了两次？帮我找出原因，修好后再测一次。”</span> |
 | <span class="agent-role"><strong>企业流程助手</strong> <span lang="en">Business Workflow Agent</span></span><br /><span class="agent-task"><a class="agent-product" href="https://trailhead.salesforce.com/content/learn/modules/agentforce-deployment-quick-look/set-up-the-messaging-connection"><img class="aaz-brand-icon" src="../resources/ui/brands/salesforce.svg" alt="" width="24" height="24" align="middle" /> <strong>Salesforce Agentforce</strong></a><br />“如果顾客的退款问题处理不了，就转给人工客服。”</span> |
 
@@ -114,7 +114,7 @@
 
 ## <img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> 动手练习：餐费报销
 
-假设你出差回来，要分清楚花了多少、能报销多少。打开平常用的 AI 助手，把下面这段粘贴到新对话里。没用过？ChatGPT、Gemini、Claude 选一个，免费版就行。不必上传收据或连接银行账户。
+假设你出差回来，要分清楚花了多少、能报销多少。打开平常用的 AI 助手，把下面这段粘贴到新对话里。没用过？选一个打得开的，例如 DeepSeek、Kimi 或 ChatGPT，免费版就行。不必上传收据或连接银行账户。
 
 ```text
 这是我出差一天的餐费。
@@ -125,7 +125,7 @@
 请列成表格，算出总额。
 ```
 
-80 + 120 + 150 = **350 元**。留一份原始明细，再把下面这段粘贴到同一个对话里。
+80 + 120 + 150 = **350 元**。先记下答案，再把下面这段粘贴到同一个对话里。
 
 ```text
 午餐我记错了，是 130 元。

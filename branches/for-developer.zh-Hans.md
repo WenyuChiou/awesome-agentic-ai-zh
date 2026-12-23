@@ -185,7 +185,7 @@ git diff --check
 
 <a id="pr-review"></a>**PR review**
 
-把代理意见当作候选 finding；要求文件、行为、复现方式与建议 Test。没有证据的猜测不能直接阻挡。
+把助手的意见当作候选 finding；要求文件、行为、复现方式与建议 Test。没有证据的猜测不能直接阻挡。
 
 <a id="ci"></a>**CI**
 
@@ -200,7 +200,7 @@ CI agent 使用只读 token、最小 repo 权限与固定输入。Issue、PR 或
 
 <details markdown="1"><summary>⏱ 时间、环境、费用与 secret 边界</summary>
 
-第一个练习约需 20–40 分钟。使用可丢弃 repo 或新 branch，先看 `git status`，不要让代理覆盖同事或其他工具正在修改的文件。
+第一个练习约需 20–40 分钟。使用可丢弃 repo 或新 branch，先看 `git status`，不要让助手覆盖同事或其他工具正在修改的文件。
 
 - API key 放环境变量或工具支持的 secret store，不贴进 prompt、README 或 commit。
 - 先关闭不需要的网络、外部目录与 shell 权限。
@@ -216,7 +216,7 @@ CI agent 使用只读 token、最小 repo 权限与固定输入。Issue、PR 或
 
 | 问题 | 改成什么 |
 |:---|:---|
-| 看到 IDE 画面就以为工具只能在 IDE 用 | 分开看核心身份与所有 Surface |
+| 看到 IDE 界面就以为工具只能在 IDE 用 | 分开看核心身份与所有 Surface |
 | 把 OpenRouter、Ollama、OpenCode 当同一类 | Router、Runtime、Coding Agent 分开选 |
 | 工具说 Test 绿就直接接受 | 自己读 Diff、确认覆盖需求，再人工批准 |
 | 用固定行数判断安全 | 看范围、可测性、可回滚性与 Diff 是否可读 |

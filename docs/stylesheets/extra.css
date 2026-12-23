@@ -112,8 +112,10 @@ body[data-md-color-scheme][data-md-color-primary] {
     line-height: 1.8;
   }
 }
-/* Full-width tables and figures stay wide. Only running text is measured. */
-:is(.md-typeset.md-content__inner, .md-typeset .aaz-fold__body) > :is(p:not([align], :has(> img:not(.course-symbol))), ul, ol, blockquote) {
+/* Full-width tables, figures and cards stay wide. Only running text is measured. */
+:is(.md-typeset.md-content__inner, .md-typeset .aaz-fold__body) > :is(
+  p:not([align], .aaz-fold-tools, :has(> img:not(.course-symbol))), ul:not(.aaz-route-list), ol, blockquote
+) {
   max-inline-size: 44em;
 }
 
@@ -1440,6 +1442,9 @@ body :is(.md-header, .md-tabs) {
   .md-typeset :is(.aaz-fold-tools.aaz-fold-tools, .aaz-fold__hint--steps) { display: none; }
   .md-typeset details.aaz-fold::details-content { block-size: auto; content-visibility: visible; }
   .md-typeset details.aaz-fold > summary::after { display: none; }
+  /* A long section runs on to the next sheet instead of leaving half a sheet blank before it. */
+  .md-typeset details.aaz-fold,
+  .md-typeset details.aaz-fold details { break-inside: auto; }
 }
 
 /* A checklist reads as rows. Only a box the learner marked is filled in. */
@@ -1615,8 +1620,11 @@ body :is(.md-header, .md-tabs) {
 }
 /* The line under a title breaks between words: 用 Coding / agent 開發, not 開 / 發. */
 .md-typeset.md-content__inner h1 ~ blockquote:first-of-type :is(strong, a) { word-break: keep-all; }
-/* A long menu entry breaks after its dash or comma, never inside a word such as 規則. */
-.md-nav--primary .md-nav__link .md-ellipsis { overflow-wrap: anywhere; word-break: keep-all; }
+/* A long entry in either menu breaks after its dash or comma, never inside a word such as 規則.
+   Two lines split evenly, so 嗎？ is never left alone. */
+.md-sidebar .md-nav__link .md-ellipsis { overflow-wrap: anywhere; word-break: keep-all; }
+.md-sidebar :is(.md-nav__link .md-ellipsis, label.md-nav__title) { text-wrap: balance; }
+.md-sidebar .aaz-menu-word { white-space: nowrap; }
 @media screen and (max-width: 76.2344em) {
   /* In the phone menu, a long section name uses a second line instead of ending in "…". */
   .md-nav--primary .md-nav__title[for^="__nav_"] {
@@ -1917,6 +1925,13 @@ body :is(.md-header, .md-tabs) {
   .md-typeset table[data-reading-table="2"]:not([class]) :is(th, td) {
     min-inline-size: 6em;
     padding: .6em;
+  }
+  /* A tool and its command take a line each, so neither "Claude Code" nor the command is cut into pieces. */
+  .md-typeset table[data-reading-table="2"]:not([class]):has(td:first-child > .aaz-brand-icon) {
+    :is(thead, tbody, tr, th, td) { display: block; inline-size: auto; }
+    th:first-child { display: none; }
+    td:first-child { border-block-end: 0; font-weight: 700; padding-block-end: 0; }
+    td + td { border-block-start: 0; padding-block-start: .2em; }
   }
   .md-typeset table[data-reading-table]:not([data-reading-table="2"]),
   .md-typeset table[data-reading-table]:not([data-reading-table="2"]) :is(tbody, tr, th, td) {
@@ -2256,9 +2271,10 @@ body :is(.md-header, .md-tabs) {
   }
 }
 
-/* Give desktop resource comparisons room without widening unrelated pages. */
+/* Desktop resource comparisons need this room. Every page uses it, header and footer included,
+   so the logo and the menu stay in one place from lesson to lesson. Text keeps its own measure. */
 @media (min-width: 1200px) {
-  .md-main__inner.md-grid:has(.reader-resource-catalog, .reader-route-table) { max-width: 76rem; }
+  .md-grid { max-width: 76rem; }
 }
 
 /* Route names need room; stack the same questions and outcomes on smaller screens. */

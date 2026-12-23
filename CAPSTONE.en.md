@@ -99,7 +99,7 @@ to edit the sheet.
 
 All amounts are in New Taiwan dollars, including tax. Check the unit on each quote and look for later price changes.
 
-| Firm | Total with shipping | Arrives by Friday? |
+| Supplier | Total with shipping | Arrives by Friday? |
 |:---|:---|:---|
 | A | Q17 lists 90 per drive. E08 takes off 5. 85 × 120 + 300 = **10,500** | Order before noon Thu for delivery by 15:00 Fri |
 | B | Q28 lists 10 drives per box. 12 boxes × 800 = **9,600**, shipping included | E10 says it ships today. Ask when it will arrive |

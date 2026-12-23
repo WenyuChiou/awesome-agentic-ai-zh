@@ -19,7 +19,7 @@ An **AI agent** is a system that works toward a goal you give it. After each ste
 
 ## <img class="course-symbol" src="../resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> Where should I start?
 
-Read on, <a href="../branches/for-everyday-users.en.md#reminder-practice">draft a reminder</a>, or <a href="01-llm-basics.en.md"><strong>explore language models</strong></a>.
+New here? Read on. Used AI before? <a href="../branches/for-everyday-users.en.md#reminder-practice">Draft a reminder</a> or <a href="01-llm-basics.en.md"><strong>explore language models</strong></a>.
 
 <a id="-learning-goals"></a>
 
@@ -30,9 +30,9 @@ Read on, <a href="../branches/for-everyday-users.en.md#reminder-practice">draft 
 - Explain why it should ask before buying a ticket.
 - Check how much you spent on three meals and how much you can claim.
 
-<a id="agent-types"></a>
+<a id="agent-types"></a><a id="is-a-personal-agent-an-ai-agent"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> Is a personal agent an AI agent?
+## <img class="course-symbol" src="../resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> Is a personal assistant an AI agent?
 
 Yes. **Meta Muse** and **Grok Bot** are two examples. Roles can overlap.
 
@@ -41,7 +41,7 @@ Yes. **Meta Muse** and **Grok Bot** are two examples. Roles can overlap.
 | Agent roles, examples and what to ask |
 | :--- |
 | <span class="agent-role"><strong>Personal Agent</strong></span><br /><span class="agent-task"><a class="agent-product" href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt="" width="24" height="24" align="middle" /> <strong>Meta Muse</strong></a><br class="product-break" /><a class="agent-product" href="https://docs.grok.com/grok-bot/overview"><img class="aaz-brand-icon" src="../resources/ui/brands/grok-bot.png" alt="" width="24" height="24" align="middle" /> <strong>Grok Bot</strong></a><br />“If it rains, find two museums we can visit instead of the park.”</span> |
-| <span class="agent-role"><strong>Conversational Agent</strong></span><br /><span class="agent-task"><a class="agent-product" href="https://openai.com/index/introducing-chatgpt-agent/"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt="" width="24" height="24" align="middle" /></picture> <strong>ChatGPT</strong></a><br />When agent mode finds two museums, ask “Which is closer to a station? I’d rather not walk far.”</span> |
+| <span class="agent-role"><strong>Conversational Agent</strong></span><br /><span class="agent-task"><a class="agent-product" href="https://help.openai.com/en/articles/20001275-agentic-tools-in-chatgpt"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt="" width="24" height="24" align="middle" /></picture> <strong>ChatGPT</strong></a><br />Once it finds two museums, ask “Which is closer to a station? I’d rather not walk far.”</span> |
 | <span class="agent-role"><strong>Coding Agent</strong></span><br /><span class="agent-task"><a class="agent-product" href="https://antigravity.google/"><img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> <strong>Google Antigravity</strong></a><br class="product-break" /><a class="agent-product" href="https://openai.com/codex/"><img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> <strong>Codex</strong></a><br />“Why did the app count this meal twice? Fix it and rerun the test.”</span> |
 | <span class="agent-role"><strong>Business Workflow Agent</strong></span><br /><span class="agent-task"><a class="agent-product" href="https://trailhead.salesforce.com/content/learn/modules/agentforce-deployment-quick-look/set-up-the-messaging-connection"><img class="aaz-brand-icon" src="../resources/ui/brands/salesforce.svg" alt="" width="24" height="24" align="middle" /> <strong>Salesforce Agentforce</strong></a><br />“If you can’t handle a refund request, pass it to a support rep.”</span> |
 
@@ -74,8 +74,8 @@ Five words come up along the way.
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">What can the agent do?</th><td><strong>tool</strong></td><td>A program that does a specific job for the agent.</td><td>A browser can check the gallery’s website for hours.</td></tr>
-    <tr><td><strong>Memory</strong></td><td>Like notes the agent can look up later.</td><td>With your consent, some assistants can remember that you like art shows.</td></tr>
-    <tr><td><strong>Permissions</strong></td><td>Rules for what the assistant can read or do.</td><td>Read-only access lets it check prices but prevents purchases.</td></tr>
+    <tr><td><strong>memory</strong></td><td>Like notes the agent can look up later.</td><td>With your consent, some assistants can remember that you like art shows.</td></tr>
+    <tr><td><strong>permissions</strong></td><td>Rules for what the assistant can read or do.</td><td>Read-only access lets it check prices but prevents purchases.</td></tr>
   </tbody>
 </table>
 </div>
@@ -125,7 +125,7 @@ Dinner TWD 150
 Show a table and total.
 ```
 
-80 + 120 + 150 = **TWD 350**. Save the original list, then paste this into the same chat.
+80 + 120 + 150 = **TWD 350**. Note the answer, then paste this into the same chat.
 
 ```text
 I got lunch wrong.
@@ -148,7 +148,7 @@ How much can I claim?
 | Total spent | 80 + 130 + 150 = **TWD 360** |
 | Amount to claim | 80 + 130 = **TWD 210** |
 
-Keep dinner’s TWD 150 listed and in total spent.
+Dinner’s TWD 150 stays in total spent.
 
 If you haven’t said whether you can claim dinner, the assistant should ask or mark it as unconfirmed.
 
@@ -156,14 +156,14 @@ If you haven’t said whether you can claim dinner, the assistant should ask or 
 
 ## <img class="course-symbol" src="../resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> Completion check
 
-- [ ] I can suggest what a personal agent could do when the gallery is closed.
+- [ ] I can suggest what an agent could do when the gallery is closed.
 - [ ] I can name a tool for checking hours and explain what the Harness checks.
 - [ ] I can explain why a price check doesn’t authorize a purchase.
 - [ ] I can explain why I spent TWD 360 but can only claim TWD 210.
 
 ## <img class="course-symbol" src="../resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> What’s next?
 
-A calculator can add. When you say “I got lunch wrong,” how does the assistant know which number to change? Explore language models in <a href="01-llm-basics.en.md" target="_self">Stage 1</a>.
+Calculators can add. If you say “I got lunch wrong,” how does the assistant know which number to change? Explore language models in <a href="01-llm-basics.en.md" target="_self">Stage 1</a>.
 
 <a id="find-a-project"></a>
 <a id="-find-an-open-source-tool"></a>

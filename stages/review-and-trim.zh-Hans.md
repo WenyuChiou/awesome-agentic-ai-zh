@@ -35,7 +35,7 @@
 <thead><tr><th scope="col">先想什么</th><th scope="col">核心词</th><th scope="col">白话说法</th><th scope="col">这次怎么用</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">谁来挑错</th><td><strong>Agent Review（请 Agent 审查）</strong></td><td>一个助手做，另一个助手挑错。</td><td>看看买菜清单哪里会算错。</td></tr>
-<tr><td><strong>Diff（修改对照）</strong></td><td>只列出哪几行改了。</td><td>把这份交给挑错的助手看。</td></tr>
+<tr><td><strong>Diff（差异）</strong></td><td>只列出哪几行改了。</td><td>把这份交给挑错的助手看。</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">它说得准吗</th><td><strong>误报（False Positive）</strong></td><td>它说有错，其实没有。</td><td>自己试一次，没错就不用改。</td></tr>
@@ -65,7 +65,7 @@
 
 助手说：“过期的蛋会重买了，四道题都过。”下面这份修改里藏了一个错，看看另一个助手找不找得到。
 
-**① 准备一份练习。** [下载买菜清单](../examples/shopping-list/shopping-list.zh-Hans.zip)，解压缩后把文件夹改名成 `review-practice`，在里面打开终端。
+**① 准备一份练习。** [下载买菜清单](../examples/shopping-list/shopping-list.zh-Hans.zip)，找个空文件夹解压缩，再把 `shopping-list` 改名成 `review-practice`，在里面打开终端。
 
 ```bash
 git init
@@ -272,7 +272,7 @@ git commit -m "Buy food that is not at home"
 **③ 一次删一种，做同一件事比比看。** 删之前和删之后，各开一个新对话，请它做同一件小事，例如 B3 的“今晚改成三人份”。
 
 - 它有没有自己跑测试？
-- 有没有改到不该改的文件？
+- 有没有改了不该改的文件？
 - 你纠正了几次？
 
 **一条都没标“删”？** B3 那五条本来就精简。就拿第 1 条试：删掉它，看助手会不会多改别的文件。

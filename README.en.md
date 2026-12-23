@@ -67,7 +67,7 @@ All three tracks use the first four chapters. Skip what you know, [pick a task b
 <table align="center">
 <thead><tr><th scope="col" width="31%">Chapter</th><th scope="col">What you’ll learn</th></tr></thead>
 <tbody>
-<tr><td><a href="stages/00-foundations.en.md"><img class="course-symbol" src="resources/ui/course/setup.webp" width="28" height="28" align="absmiddle" alt=""> <strong>0</strong><br>Meet AI agents</a></td><td><strong>Is a personal agent an AI agent?</strong><br>See when it should ask you first.</td></tr>
+<tr><td><a href="stages/00-foundations.en.md"><img class="course-symbol" src="resources/ui/course/setup.webp" width="28" height="28" align="absmiddle" alt=""> <strong>0</strong><br>Meet AI agents</a></td><td><strong>Is a personal assistant an AI agent?</strong><br>See when it should ask you first.</td></tr>
 <tr><td><a href="stages/01-llm-basics.en.md"><img class="course-symbol" src="resources/ui/course/model.webp" width="28" height="28" align="absmiddle" alt=""> <strong>1</strong><br>Language models</a></td><td><strong>What’s the “brain” of an AI agent?</strong><br>Learn which answers need checking.</td></tr>
 <tr><td><a href="stages/02-prompt-engineering.en.md"><img class="course-symbol" src="resources/ui/course/prompt.webp" width="28" height="28" align="absmiddle" alt=""> <strong>2</strong><br>Writing prompts</a></td><td><strong>How do I explain what I need?</strong><br>Write a prompt for a relaxed Tokyo trip.</td></tr>
 <tr><td><a href="stages/tools-and-skills.en.md"><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>3</strong><br>Tools, connections, skills, and memory</a></td><td><strong>How does the assistant know if you have eggs?</strong><br>Cook dinner to learn about tools, Model Context Protocol (<strong>MCP</strong>), <strong>Skills</strong> and <strong>memory</strong>.</td></tr>
@@ -173,7 +173,7 @@ After B4 or C3, both tracks meet here. **Track B adjusts existing settings. Trac
 
 - Stage 2 · Your instruction is the **Prompt**. It has no examples (Zero-Shot), one (One-Shot) or several (Few-Shot).
 - C1 · Ask, read the result, decide again. That’s an **Agent Loop**.
-- C2 · Choosing what the model needs is **Context Engineering**. Use long-term memory for your preferred unit. Contextual retrieval adds a place name to text.
+- C2 · Choosing what the model needs is **Context Engineering**. Long-term memory keeps your preferred unit. Adding a place name to each passage before indexing is contextual retrieval.
 - C3 · Draw the **Workflow Graph**, then use a framework.
 - Shared by B and C · Its tools and rules are the **Harness**.
 - C4 · A person approves the alert (Human-in-the-loop).

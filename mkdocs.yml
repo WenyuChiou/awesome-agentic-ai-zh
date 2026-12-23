@@ -98,7 +98,7 @@ plugins:
             書本版: Book (Traditional Chinese)
             共用基礎: Foundations
             路線 A — 直接用 AI Agent: Track A — Use an AI agent directly
-            A1–A4 — 交代、連接、Skill、流程: A1–A4 — Tasks, access, skills, workflows
+            A1–A4 — 交代、連接、Skill、流程: A1–A4 — Hand over, connect, Skill, workflow
             路線 B — 用 Coding agent 開發: Track B — Develop with a coding agent
             B1 — 改一行，再還原: B1 — Change one line, then undo it
             B2 — 改程式，跑測試: B2 — Change code, run tests

@@ -124,7 +124,7 @@ def test_agent_examples_pair_roles_with_products_before_model_details(suffix):
     assert 'class="reader-table-picker agent-examples"' in examples
     intro, table = examples.split('<div class="reader-table-picker', 1)
     assert "Meta Muse" in intro and "Grok Bot" in intro
-    assert "introducing-chatgpt-agent/" in table.split("</div>", 1)[0]
+    assert "agentic-tools-in-chatgpt" in table.split("</div>", 1)[0]
     research = table.split("</div>", 1)[1].split("1. ", 1)[0]
     assert "Research Agent" in research and "introducing-deep-research/" in research
     for role, products in {
@@ -161,7 +161,7 @@ def test_agent_examples_pair_roles_with_products_before_model_details(suffix):
     [
         ("", ("提示詞", "語言模型", "工具", "記憶", "權限"), "銀行帳戶", "報帳"),
         (".zh-Hans", ("提示词", "语言模型", "工具", "记忆", "权限"), "银行账户", "报销"),
-        (".en", ("prompt", "language model", "tool", "Memory", "Permissions"), "bank account", "claim"),
+        (".en", ("prompt", "language model", "tool", "memory", "permissions"), "bank account", "claim"),
     ],
 )
 def test_stage0_explains_agents_then_checks_meal_costs(suffix, terms, bank, report):

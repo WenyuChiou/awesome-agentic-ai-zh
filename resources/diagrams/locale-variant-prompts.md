@@ -416,7 +416,7 @@ PNG 僅進行無損 IDAT 重壓縮，驗證解壓後掃描列位元組完全相�
 
 ### 真實 Commit 截圖（同批追加）
 
-`github-commit-example.png`、`.en.png`、`.zh-Hans.png` 使用 PR #343 的合併 Commit `2956dc0b4960f6fecf5d3ab00f8b89bacc886e18`。2026-10-29 重新用 Chromium 擷取本專案公開頁面，改成直接圈選欄位的紅框與編號；新增 `github-pr-example*`（PR #343）與 `github-issue-example*`（Issue #314）各三語。九張圖用同一份 `github-screenshot-guides.json` 保存來源 URL、取景、框的位置、編號與三語標註；採 HTML/CSS 疊加標記後截圖，未用生成式工具重製 GitHub 介面。
+`github-commit-example.png`、`.en.png`、`.zh-Hans.png` 使用 PR #343 的合併 Commit `2956dc0b4960f6fecf5d3ab00f8b89bacc886e18`。2026-10-29 重新用 Chromium 擷取本專案公開頁面，改成直接圈選欄位的紅框與編號；新增 `github-pr-example*`（PR #343）與 `github-issue-example*`（Issue #314）各三語。九張圖用同一份 `github-screenshot-guides.json` 保存來源 URL、取景、框的位置、編號與三語標註；採 HTML/CSS 疊加標記後截圖，未用生成式工具重製 GitHub 介面。2026-12-23 把 `github-pr-example*` 的 ③ 改成和其他標記一樣大，移到 ② 右邊，用紅線接到 `main`；截圖內容沒有改。
 
 原畫面僅裁切；來源文字、作者、時間、狀態與統計不改寫。Commit 畫面保留 10 個變更檔案、+15／-13 及兩個父版本；時間不是 Push 時間。英文／簡中版替換教學標註，公開紀錄原有的中英文仍照原樣保留。Diff 的教學紅框不代表刪除；Closed 不保證已修好，Checks 數量也不代表通過。原始頁面 URL 與逐號說明在三語正文保持可見。
 

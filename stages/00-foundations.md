@@ -19,7 +19,7 @@
 
 ## <img class="course-symbol" src="../resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> 我該從哪裡開始？
 
-新手請往下讀。也可以先<a href="../branches/for-everyday-users.md#reminder-practice">試著整理提醒</a>，或<a href="01-llm-basics.md"><strong>認識語言模型</strong></a>。
+新手請往下讀。用過 AI 助手，可以先<a href="../branches/for-everyday-users.md#reminder-practice">試著整理提醒</a>，或<a href="01-llm-basics.md"><strong>認識語言模型</strong></a>。
 
 <a id="-學習目標"></a>
 
@@ -41,7 +41,7 @@
 | 常見用途、代表產品和問法 |
 | :--- |
 | <span class="agent-role"><strong>個人助手</strong> <span lang="en">Personal Agent</span></span><br /><span class="agent-task"><a class="agent-product" href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt="" width="24" height="24" align="middle" /> <strong>Meta Muse</strong></a><br class="product-break" /><a class="agent-product" href="https://docs.grok.com/grok-bot/overview"><img class="aaz-brand-icon" src="../resources/ui/brands/grok-bot.png" alt="" width="24" height="24" align="middle" /> <strong>Grok Bot</strong></a><br />「如果下雨，就不去公園了。幫我找兩間博物館吧。」</span> |
-| <span class="agent-role"><strong>聊天助手</strong> <span lang="en">Conversational Agent</span></span><br /><span class="agent-task"><a class="agent-product" href="https://openai.com/index/introducing-chatgpt-agent/"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt="" width="24" height="24" align="middle" /></picture> <strong>ChatGPT</strong></a><br />用代理人模式找到兩間博物館後，你還可以問「但我不想走太遠，哪間離車站近？」</span> |
+| <span class="agent-role"><strong>聊天助手</strong> <span lang="en">Conversational Agent</span></span><br /><span class="agent-task"><a class="agent-product" href="https://help.openai.com/en/articles/20001275-agentic-tools-in-chatgpt"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt="" width="24" height="24" align="middle" /></picture> <strong>ChatGPT</strong></a><br />找到兩間博物館後，還可以接著問「但我不想走太遠，哪間離車站近？」</span> |
 | <span class="agent-role"><strong>程式開發助手</strong> <span lang="en">Coding Agent</span></span><br /><span class="agent-task"><a class="agent-product" href="https://antigravity.google/"><img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> <strong>Google Antigravity</strong></a><br class="product-break" /><a class="agent-product" href="https://openai.com/codex/"><img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> <strong>Codex</strong></a><br />「這筆餐費怎麼算了兩次？幫我找出原因，修好後再測一次。」</span> |
 | <span class="agent-role"><strong>企業流程助手</strong> <span lang="en">Business Workflow Agent</span></span><br /><span class="agent-task"><a class="agent-product" href="https://trailhead.salesforce.com/content/learn/modules/agentforce-deployment-quick-look/set-up-the-messaging-connection"><img class="aaz-brand-icon" src="../resources/ui/brands/salesforce.svg" alt="" width="24" height="24" align="middle" /> <strong>Salesforce Agentforce</strong></a><br />「如果客人的退款問題處理不了，就轉給真人客服。」</span> |
 
@@ -125,7 +125,7 @@
 請列成表格，算出總額。
 ```
 
-80 + 120 + 150 = **350 元**。留一份原始明細，再把下面這段貼到同一個對話。
+80 + 120 + 150 = **350 元**。先記下答案，再把下面這段貼到同一個對話。
 
 ```text
 午餐我記錯了，是 130 元。

@@ -118,7 +118,7 @@ claude mcp add recipes -- npx -y @modelcontextprotocol/server-filesystem@2.5.0 -
 
 </div>
 
-Gemini CLI 那行沒有 `--`，不是漏打。PowerShell 說看不懂 `-y` 的話，把 `--` 改成 `'--'`。
+Gemini CLI 那行沒有 `--`，不是漏打。移除後，把它留下的 `.gemini` 資料夾也刪掉。PowerShell 說看不懂 `-y` 的話，把 `--` 改成 `'--'`。
 
 <details markdown="1">
 <summary>桌面版、Grok Build 和 VS Code：要填什麼？</summary>
@@ -334,6 +334,8 @@ git restore shopping.py
 
 <details markdown="1">
 <summary>Claude Code 官方文件，照需要挑一份</summary>
+
+想看中文，把網址的 `/en/` 換成 `/zh-TW/`。
 
 1. [Claude Code quickstart](https://code.claude.com/docs/en/quickstart) — 安裝與第一個工作階段。
 2. [Extend Claude Code](https://code.claude.com/docs/en/features-overview) — 一張官方表分清 CLAUDE.md、Skill、MCP、Hook、Plugin 與 Subagent。

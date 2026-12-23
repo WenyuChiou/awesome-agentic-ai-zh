@@ -68,8 +68,8 @@ pages:
           heading: "個人助手也算 AI Agent 嗎？"
           anchor: 個人助手也算-ai-agent-嗎
         en:
-          heading: "Is a personal agent an AI agent?"
-          anchor: is-a-personal-agent-an-ai-agent
+          heading: "Is a personal assistant an AI agent?"
+          anchor: is-a-personal-assistant-an-ai-agent
         zh-Hans:
           heading: "个人助手也算 AI Agent 吗？"
           anchor: 个人助手也算-ai-agent-吗
@@ -784,8 +784,8 @@ pages:
           heading: "Exercise 2: Few-Shot (give examples, then test the same questions)"
           anchor: exercise-2-few-shot-give-examples-then-test-the-same-questions
         zh-Hans:
-          heading: "练习 2：Few-Shot（给范例，再测试同一组题目）"
-          anchor: 练习-2few-shot给范例再测试同一组题目
+          heading: "练习 2：Few-Shot（给示例，再测试同一组题目）"
+          anchor: 练习-2few-shot给示例再测试同一组题目
       exercise-3:
         zh-TW:
           heading: "練習 3：Iterative Refinement（一次只改一件事）"
@@ -833,7 +833,7 @@ pages:
         - id: example
           zh-TW: {term: Example, label: "Example（範例）"}
           en: {term: Example, label: Example}
-          zh-Hans: {term: Example, label: "Example（范例）"}
+          zh-Hans: {term: Example, label: "Example（示例）"}
         - id: eval
           zh-TW: {term: Eval, label: "Eval（評測）"}
           en: {term: Eval, label: Eval}
@@ -841,15 +841,15 @@ pages:
         - id: zero-shot
           zh-TW: {term: Zero-Shot, label: "Zero-Shot（零範例）"}
           en: {term: Zero-Shot, label: Zero-Shot}
-          zh-Hans: {term: Zero-Shot, label: "Zero-Shot（零范例）"}
+          zh-Hans: {term: Zero-Shot, label: "Zero-Shot（零样本）"}
         - id: one-shot
           zh-TW: {term: One-Shot, label: "One-Shot（一個範例）"}
           en: {term: One-Shot, label: One-Shot}
-          zh-Hans: {term: One-Shot, label: "One-Shot（一个范例）"}
+          zh-Hans: {term: One-Shot, label: "One-Shot（单样本）"}
         - id: few-shot
           zh-TW: {term: Few-Shot, label: "Few-Shot（少量範例）"}
           en: {term: Few-Shot, label: Few-Shot}
-          zh-Hans: {term: Few-Shot, label: "Few-Shot（少量范例）"}
+          zh-Hans: {term: Few-Shot, label: "Few-Shot（少样本）"}
         - id: chain-of-thought
           zh-TW: {term: Chain-of-Thought, label: "Chain-of-Thought（CoT，思維鏈）"}
           en: {term: Chain-of-Thought, label: "Chain-of-Thought (CoT)"}
@@ -1165,14 +1165,14 @@ pages:
           anchor: -推荐小项目安全的天气小助手
       reflection:
         zh-TW:
-          heading: "🪞 反思（Reflexion / Self-Refine）— 概念 + 路由"
-          anchor: -反思reflexion--self-refine-概念--路由
+          heading: "🪞 反思（Reflexion / Self-Refine）— 看結果，再改一次"
+          anchor: -反思reflexion--self-refine-看結果再改一次
         en:
-          heading: "🪞 Reflection (Reflexion / Self-Refine) — concept + routing"
-          anchor: -reflection-reflexion--self-refine--concept--routing
+          heading: "🪞 Reflection (Reflexion / Self-Refine) — look at the result, then improve it"
+          anchor: -reflection-reflexion--self-refine--look-at-the-result-then-improve-it
         zh-Hans:
-          heading: "🪞 反思（Reflexion / Self-Refine）— 概念 + 路由"
-          anchor: -反思reflexion--self-refine-概念--路由
+          heading: "🪞 反思（Reflexion / Self-Refine）— 看结果，再改一次"
+          anchor: -反思reflexion--self-refine-看结果再改一次
       projects:
         zh-TW:
           heading: "🎯 精選 Projects"
@@ -1699,9 +1699,9 @@ pages:
           en: {term: "Agent Review", label: "Agent Review"}
           zh-Hans: {term: "Agent Review", label: "Agent Review（请 Agent 审查）"}
         - id: diff
-          zh-TW: {term: "Diff", label: "Diff（修改對照）"}
+          zh-TW: {term: "Diff", label: "Diff（差異）"}
           en: {term: "Diff", label: "Diff"}
-          zh-Hans: {term: "Diff", label: "Diff（修改对照）"}
+          zh-Hans: {term: "Diff", label: "Diff（差异）"}
         - id: false-positive
           zh-TW: {term: "False Positive", label: "誤報（False Positive）"}
           en: {term: "False Positive", label: "False Positive"}
@@ -1819,7 +1819,7 @@ pages:
       reference:
         zh-TW: {heading: "📖 查閱：各家助手的生態系，用到再看", anchor: -查閱各家助手的生態系用到再看}
         en: {heading: "📖 Reference: what each assistant offers, for when you need it", anchor: -reference-what-each-assistant-offers-for-when-you-need-it}
-        zh-Hans: {heading: "📖 查阅：各家助手的生态系，用到再看", anchor: -查阅各家助手的生态系用到再看}
+        zh-Hans: {heading: "📖 查阅：各家助手的生态，用到再看", anchor: -查阅各家助手的生态用到再看}
       ecosystems:
         zh-TW: {heading: "你用的那一家，還能做什麼？", anchor: 你用的那一家還能做什麼}
         en: {heading: "What else can yours do?", anchor: what-else-can-yours-do}
@@ -3578,9 +3578,9 @@ pages:
         en: {heading: "🧩 Nine core terms", anchor: -nine-core-terms}
         zh-Hans: {heading: "🧩 九个核心词", anchor: -九个核心词}
       first-exercise:
-        zh-TW: {heading: "🛠 第一個練習：把會議紀錄變成可核對的行動表", anchor: -第一個練習把會議紀錄變成可核對的行動表}
-        en: {heading: "🛠 First exercise: turn meeting notes into a checkable action table", anchor: -first-exercise-turn-meeting-notes-into-a-checkable-action-table}
-        zh-Hans: {heading: "🛠 第一个练习：把会议记录变成可核对的行动表", anchor: -第一个练习把会议记录变成可核对的行动表}
+        zh-TW: {heading: "🛠 第一個練習：把會議紀錄整理成待辦清單", anchor: -第一個練習把會議紀錄整理成待辦清單}
+        en: {heading: "🛠 First exercise: turn meeting notes into a to-do list", anchor: -first-exercise-turn-meeting-notes-into-a-to-do-list}
+        zh-Hans: {heading: "🛠 第一个练习：把会议记录整理成待办清单", anchor: -第一个练习把会议记录整理成待办清单}
       entry-points:
         zh-TW: {heading: "📚 先選一個入口", anchor: -先選一個入口}
         en: {heading: "📚 Choose an entry point", anchor: -choose-an-entry-point}
@@ -3610,9 +3610,9 @@ pages:
           en: {term: Source, label: Source}
           zh-Hans: {term: Source, label: "Source（来源）"}
         - id: action-item
-          zh-TW: {term: Action Item, label: "Action Item（行動項目）"}
+          zh-TW: {term: Action Item, label: "Action Item（待辦事項）"}
           en: {term: Action Item, label: Action Item}
-          zh-Hans: {term: Action Item, label: "Action Item（行动项目）"}
+          zh-Hans: {term: Action Item, label: "Action Item（待办事项）"}
         - id: knowledge-base
           zh-TW: {term: Knowledge Base, label: "Knowledge Base（知識庫）"}
           en: {term: Knowledge Base, label: Knowledge Base}

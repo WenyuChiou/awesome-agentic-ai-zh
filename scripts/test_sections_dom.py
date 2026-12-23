@@ -15,12 +15,13 @@ summary { display: block; }
 <nav class="md-nav--secondary"><a href="#three">Three</a><a href="#step">Step</a><a href="#note">Note</a></nav>
 <main class="md-content">
 <a id="jump" href="#deep">Go to the step</a>
+<a id="jump-name" href="#by-name">Go to the named place</a>
 <p class="aaz-fold-tools"><button type="button" data-show="Show all" data-hide="Hide all" hidden>Show all</button></p>
 <div id="folds">
 <details class="aaz-fold" open><summary><h2 id="one">One</h2></summary><div class="tall"></div></details>
 <details class="aaz-fold"><summary><h2 id="two">Two</h2></summary><div class="tall"></div></details>
 <details class="aaz-fold"><summary><h2 id="three">Three</h2></summary><div class="aaz-fold__body">
-<details class="aaz-fold"><summary><h3 id="step">Step</h3></summary><p id="deep">Here</p></details>
+<details class="aaz-fold"><summary><h3 id="step">Step</h3></summary><p id="deep">Here <a name="by-name"></a></p></details>
 <div class="tall"></div></div></details>
 </div>
 <p>Not about the box. <a id="inline"></a></p>
@@ -50,10 +51,16 @@ const document$ = { subscribe(fn) { this.mount = fn; fn(); } };
   };
   await later();
   const before = sessionStorage.getItem("before");
+  if (before === "a new visit") {
+    expect("a new visit starts with one open section", open(), "1000");
+    document.title = "passed";
+    return;
+  }
   if (before) {
     expect("a reload keeps the open sections", open(), before);
     expect("and the same line", Math.round(scrollY), 700);
-    document.title = "passed";
+    sessionStorage.setItem("before", "a new visit");
+    location.assign(location.pathname + "?again");
     return;
   }
   expect("a page starts with one open section", open(), "1000");
@@ -87,6 +94,14 @@ const document$ = { subscribe(fn) { this.mount = fn; fn(); } };
   await later();
   expect("the same link works again", open(), "0011");
   expect("the line is on screen again", seen("deep"), true);
+  location.hash = "by-name";
+  const named = document.getElementById("jump-name");
+  named.addEventListener("click", event => event.preventDefault());
+  await later();
+  document.querySelectorAll("#folds details").forEach(box => { box.open = false; });
+  named.click();
+  await later();
+  expect("a target with only a name works too", open(), "0011");
   location.hash = "two";
   await later();
   expect("the link on a title opens its section", open(), "0111");

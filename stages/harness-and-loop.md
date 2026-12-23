@@ -164,7 +164,7 @@ B3 的規則寫了「改完跑測試」，助手還是可能忘記。這次讓 G
 python -m unittest
 ```
 
-平常打 `python3` 的人，第二行也改成 `python3`。
+平常不是打 `python` 的人，第二行要換成你打的那個。
 
 **② 叫 Git 使用它。**
 
@@ -203,7 +203,7 @@ git commit -m "Check before commit"
 - `oops` 前面有空格？Python 會把它當成上一段的一部分，測試跑不到那裡。把空格刪掉，再做一次第 ③ 步。
 - 檔名要是 `pre-commit`，不能多出 `.txt`。
 - macOS 和 Linux 看到 `hook was ignored`，代表忘了執行 `chmod`。
-- 看到 `python: not found`，把檔案裡的 `python` 改成 `python3`。
+- 看到 `python: not found`，把檔案裡的 `python` 改成 `python3`。用 `uv` 裝 Python 的人，改成 `uv run python`。
 
 加上 `--no-verify` 可以跳過這道檢查。別讓助手自動核准含有這個字的指令。路線 B 走到 B5，會請 GitHub 在每次開 PR 時再跑一次測試。本機漏掉了，那裡還會亮紅燈。
 
@@ -236,7 +236,7 @@ with log_path.open("a", encoding="utf-8") as handle:
     handle.write(json.dumps(record, ensure_ascii=False) + "\n")
 ```
 
-再把設定存成 `.claude/settings.json`。平常打 `python3` 的人，把 `"python"` 改成 `"python3"`。已經有設定檔就只加 `PreToolUse`，保留其他內容。
+再把設定存成 `.claude/settings.json`。平常打 `python3` 的人，把 `"python"` 改成 `"python3"`。用 `uv` 裝 Python 的人，把它改成 `"uv"`，再到 `"args"` 最前面加上 `"run", "python",`。已經有設定檔就只加 `PreToolUse`，保留其他內容。
 
 ```json
 {

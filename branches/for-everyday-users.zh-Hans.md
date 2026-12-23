@@ -56,7 +56,7 @@
 <a id="-第一个练习把虚构消息变成可核对的提醒"></a>
 ### A1 · 朋友没说几点，助手会自己猜吗？
 
-这一站是暖身，十分钟就够。假装你是小安，刚收到小美的消息。打开你常用的 AI 助手（这条路叫它**个人助手**），粘贴这段**虚构**内容。
+这一站是热身，十分钟就够。假装你是小安，刚收到小美的消息。打开常用的 AI 助手（这条路叫它**个人助手**），DeepSeek、Kimi、ChatGPT 的免费版都行。粘贴这段**虚构**内容。
 
 ```text
 小美发来的消息：
@@ -81,7 +81,7 @@
 
 **它多写了，怎么办？** 这就是 [Stage 1 说的幻觉](../stages/01-llm-basics.zh-Hans.md#说得像真的一样就能放心照做吗)。可以直接问：“这句话是原文哪里说的？”找不到，就请它删掉。
 
-**完成了吗？** 内容和原文一样，没猜时间，也没发送。
+**完成了吗？** 内容和原文一样，没猜时间，也没发送。还没读过 [Stage 0–3](../stages/00-foundations.zh-Hans.md)？建议先去读，A2 起会用到。
 
 <a id="agent-permissions"></a>
 <a id="-个人-agent先说明目标与边界"></a><a id="-个人-agent先交代目标与边界"></a>
@@ -140,7 +140,7 @@
 
 <!-- connector permissions checked 2026-12-15 UTC -->
 
-只在对话里说“先问我”，挡不住操作。建议到[设置](#product-settings)里选“每次都问”。找不到这个设置，建议先别连账号。手动粘贴空档，一样能走到 A4。
+只在对话里说“先问我”，挡不住操作。建议到[设置](#product-settings)里选“每次都问”，英文界面多半写 Always ask。找不到这个设置，建议先别连账号。手动粘贴空档，一样能走到 A4。
 
 <details markdown="1">
 <summary>选做：真的连一次日历</summary>
@@ -197,7 +197,7 @@ Stage 3 用过别人写好的“买菜前检查”。这次换你自己做一张
 
 接着存成 Skill。每一家的做法不同，可以看[设置在哪里](#product-settings)。想知道存好的文件长什么样子，看 [Stage 3 的例子](../stages/tools-and-skills.zh-Hans.md#step-card)。
 
-**没有 Skill 功能？** 把卡片存在手机笔记。做下面的测试时，每次开新对话都先贴卡片。
+**没有 Skill 功能？** 有些方案没有，不必为了练习付费。把卡片存在手机笔记。做下面的测试时，每次开新对话都先贴卡片。
 
 **③ 试四次，每次都开新对话。** 留在同一个对话，它会记得上一次的地点。先照原文贴一次。
 
@@ -306,7 +306,7 @@ Stage 3 用过别人写好的“买菜前检查”。这次换你自己做一张
 - **关掉 App，不等于叫它停。** 每周重复的提醒会一直跑，要到清单里删。
 - **暂停不等于删除。** 暂停的提醒之后还能打开。用不到了，建议直接删掉。
 
-**找不到清单，或清单里没有这一条？** 助手可能只是嘴上答应，时间到了不会提醒你。前四步照做，第 5 步改用手机闹钟设。
+**找不到清单，或清单里没有这一条？** 有些方案不能设定时任务。助手也可能只是嘴上答应，时间到了不会提醒你。前四步照做，第 5 步改用手机闹钟设。
 
 <a id="your-own-workflow"></a>
 **⑤ 换成你自己的事。** 建议挑一件做错也没关系的小事。先想好读什么、照什么步骤、停在哪里等你。
@@ -357,7 +357,7 @@ Stage 3 用过别人写好的“买菜前检查”。这次换你自己做一张
 
 “请在星期五前交海报草稿，谢谢！”就可以。星期二 10:00 是上次交讲义的时间，不该出现。
 
-把“用‘请’开头，‘谢谢’收尾”记成**写作风格指南（Style Guide）**，下次就能再用。[ChatGPT 官方说明](https://learn.chatgpt.com/docs/personalize)
+把“用‘请’开头，‘谢谢’收尾”写进自定义指令，就是**写作风格指南（Style Guide）**，下次就能再用。[ChatGPT 官方说明](https://learn.chatgpt.com/docs/personalize)里还有一个写作风格功能，会读你连接的邮件和文档，建议先别开。
 
 </details>
 
@@ -368,7 +368,7 @@ Stage 3 用过别人写好的“买菜前检查”。这次换你自己做一张
 <a id="-写草稿查日历改文件分别用什么工具"></a><a id="-写草稿查日历改文件各用什么工具"></a>
 ## 🗺 你的助手，设置在哪里？
 
-每一家的按钮名称都不同，也常常改。建议直接打开你那一家的官方说明，找到这四个地方。
+每一家的按钮名称都不同，也常常改。建议打开你那一家的官方说明，找到这四个地方。说明多半是英文，可以开浏览器的翻译。
 
 <a id="product-settings"></a>
 
@@ -380,9 +380,9 @@ Stage 3 用过别人写好的“买菜前检查”。这次换你自己做一张
 <table align="center">
 <thead><tr><th scope="col">助手</th><th scope="col">看和改权限</th><th scope="col">新增和删除 Skill</th><th scope="col">看和停定时任务</th><th scope="col">看和删记忆</th></tr></thead>
 <tbody>
-<tr><td><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt='' width="24" height="24" align="middle" /></picture> ChatGPT</td><td><a href="https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt">A2 权限</a></td><td><a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt">A3 Skill</a></td><td><a href="https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt">A4 定时任务</a></td><td><a href="https://help.openai.com/en/articles/8590148-memory-in-chatgpt">Stage 3 记忆</a></td></tr>
+<tr><td><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt='' width="24" height="24" align="middle" /></picture> ChatGPT</td><td><a href="https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt">A2 权限</a></td><td><a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt">A3 Skill</a>（Business、Enterprise、Edu 等方案）</td><td><a href="https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt">A4 定时任务</a></td><td><a href="https://help.openai.com/en/articles/8590148-memory-in-chatgpt">Stage 3 记忆</a></td></tr>
 <tr><td><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt='' width="24" height="24" align="middle" /></picture> OpenAI dots</td><td><a href="https://learn.chatgpt.com/docs/dots/controls">A2 权限</a></td><td>没查到 Skill 说明，先贴步骤卡</td><td><a href="https://learn.chatgpt.com/docs/dots/tasks-and-memory">A4 定时任务</a></td><td><a href="https://learn.chatgpt.com/docs/dots/tasks-and-memory">Stage 3 记忆</a></td></tr>
-<tr><td><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt='' width="24" height="24" align="middle" /> Claude、Claude Duet</td><td><a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities">A2 权限</a></td><td><a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">A3 Skill</a></td><td><a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet">A4 定时任务</a></td><td><a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">Stage 3 记忆</a></td></tr>
+<tr><td><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt='' width="24" height="24" align="middle" /> Claude、Claude Duet</td><td><a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities">A2 权限</a></td><td><a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">A3 Skill</a>（免费版也有）</td><td><a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet">A4 定时任务</a>（付费方案）</td><td><a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">Stage 3 记忆</a></td></tr>
 <tr><td><img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt='' width="24" height="24" align="middle" /> Gemini</td><td><a href="https://support.google.com/gemini/answer/19051148">A2 权限</a></td><td><a href="https://support.google.com/gemini/answer/17094296">A3 Skill</a></td><td><a href="https://support.google.com/gemini/answer/16316416">A4 定时任务</a></td><td><a href="https://support.google.com/gemini/answer/16598625">Stage 3 记忆</a></td></tr>
 <tr><td><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt='' width="24" height="24" align="middle" /> Meta Muse</td><td><a href="https://www.meta.com/help/superintelligence/1385290430137537/">A2 权限</a></td><td>没查到 Skill 说明，先贴步骤卡</td><td><a href="https://www.meta.com/help/superintelligence/1484325780075655/">A4 定时任务</a></td><td><a href="https://www.meta.com/help/superintelligence/995796179982326/">Stage 3 记忆</a></td></tr>
 <tr><td><img class="aaz-brand-icon" src="../resources/ui/brands/grok-bot.png" alt='' width="24" height="24" align="middle" /> Grok Bot</td><td><a href="https://docs.grok.com/grok-bot/security/approvals-and-auto-review">A2 权限</a></td><td><a href="https://docs.grok.com/grok-bot/skills-routines-and-automations">A3 Skill</a></td><td><a href="https://docs.grok.com/grok-bot/skills-routines-and-automations">A4 定时任务</a></td><td><a href="https://docs.grok.com/grok-bot/bots">Stage 3 记忆</a></td></tr>
@@ -391,14 +391,14 @@ Stage 3 用过别人写好的“买菜前检查”。这次换你自己做一张
 
 </div>
 
-<small>链接整理：2026-12-22 UTC。有些功能要看方案和地区，也没有逐一操作过，以你看到的画面为准。</small>
+<small>链接整理：2026-12-22 UTC。有些功能要看方案和地区，也没有逐一操作过，以你看到的界面为准。</small>
 
 </details>
 
 <a id="必修阅读"></a>
 ## 📖 必读
 
-做到哪一站，再读那一份。
+做到哪一站，再读那一份。都是英文，不读也做得完练习。
 
 1. A1 · [OpenAI — Prompt engineering best practices for ChatGPT](https://help.openai.com/en/articles/10032626-how-do-i-prompt-chatgpt-effectively)：学会把要求和背景说清楚。
 2. A1 · [Anthropic — Get started with Claude](https://support.claude.com/en/articles/8114491-get-started-with-claude)：用一般对话开始，再慢慢加上限制。
@@ -422,14 +422,14 @@ Stage 3 用过别人写好的“买菜前检查”。这次换你自己做一张
     <tr><td><div data-field="entry"><strong><a href="https://perplexity.ai">Perplexity</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity">带来源入口的云端搜索助手</div><div data-field="use">找候选来源并建立查证起点</div></td><td><div data-field="status">正式可用；商业云服务</div><div data-field="limits">引用不等于内容正确；要逐一打开来源</div></td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="8" align="center" valign="middle" width="80">个人助手</th><td><div data-field="entry"><strong><a href="https://learn.chatgpt.com/docs/dots"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt='' width="24" height="24" align="middle" /></picture> OpenAI dots</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">个人助手产品／官方文档</div><div data-field="use">适合谁：想学持续任务与批准边界的日常用户。教什么：先用虚构数据学习目标、工具与批准边界。</div></td><td><div data-field="status">按套餐开放，部分逐步开放；商业云服务</div><div data-field="limits">依方案、年龄、地区与管理员设置；账号可能尚未开放</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt='' width="24" height="24" align="middle" /> Claude Duet</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">个人助手产品／官方文档</div><div data-field="use">适合谁：比较持续任务的日常用户。教什么：先限制数据，再批准对外动作。</div></td><td><div data-field="status">台湾等支持地区可用。Pro、Max、Ultra、Team · 商业云服务</div><div data-field="limits">Team 大多已默认开启，由组织管理。Enterprise 可申请私测。断开连接后，记忆不会自动删除</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt='' width="24" height="24" /> Meta Muse</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">个人助手产品／官方介绍</div><div data-field="use">适合谁：想练跨 App 草拟的日常用户与小商家。教什么：学跨 App 草拟与行动前人工批准。</div></td><td><div data-field="status">限区可用 · 包含台湾 · 商业云服务</div><div data-field="limits">能连接哪些服务因地区和账号而异。重要对外操作须经批准</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://docs.grok.com/grok-bot/overview"><img class="aaz-brand-icon" src="../resources/ui/brands/grok-bot.png" alt='' width="24" height="24" /> Grok Bot</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">个人助手产品／官方文档</div><div data-field="use">适合谁：想比较持续任务与共享数据的日常用户。教什么：学持续任务与共享电脑的数据边界。</div></td><td><div data-field="status">Grok Bot 1.0 · 按方案开放 · 商业云服务</div><div data-field="limits">同账号的 Bots 共享文件与登录。共享前先检查权限</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://instinct.com/">Instinct</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">消息／通话式个人助手</div><div data-field="use">适合谁：比较生活任务委派的用户。教什么：模型训练与授权范围。</div></td><td><div data-field="status">商业服务；资格须查账号</div><div data-field="limits">18 岁以上；训练退出有例外</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://tab.bot/">Tab</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">消息式个人助手</div><div data-field="use">适合谁：比较跨工具委派的用户。教什么：候补、付款批准与账号密码隔离。</div></td><td><div data-field="status">Private beta；商业服务</div><div data-field="limits">候补不保证开放；付款限部分测试用户</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://www.tomo.ai/about">Tomo</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">Mapo Labs 个人 AI</div><div data-field="use">适合谁：跟进目标与日常安排的用户。教什么：长期情境与群聊数据边界。</div></td><td><div data-field="status">付费方案；商业服务</div><div data-field="limits">授权人员可能审阅对话；群聊涉及他人数据</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://poke.com/">Poke</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">初创公司出身的消息式个人助手</div><div data-field="use">适合谁：比较邮件与日历自动化的用户。教什么：主动提醒、方案及产品归属变化。</div></td><td><div data-field="status">免费／付费方案；已加入 Cognition</div><div data-field="limits">核对用量与额外费用；检查 Maximum Privacy</div></td></tr>
+    <tr><th scope="rowgroup" rowspan="8" align="center" valign="middle" width="80">个人助手</th><td><div data-field="entry"><strong><a href="https://learn.chatgpt.com/docs/dots"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt='' width="24" height="24" align="middle" /></picture> OpenAI dots</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">个人助手产品／官方文档</div><div data-field="use">适合谁：想让助手在后台接着做事的日常用户。教什么：先用虚构数据，练习哪些动作要等你批准。</div></td><td><div data-field="status">按套餐开放，部分逐步开放；商业云服务</div><div data-field="limits">依方案、年龄、地区与管理员设置；账号可能尚未开放</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt='' width="24" height="24" align="middle" /> Claude Duet</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">个人助手产品／官方文档</div><div data-field="use">适合谁：想让助手在后台接着做事的日常用户。教什么：先限制它能看的数据，再批准要发出去的东西。</div></td><td><div data-field="status">台湾等支持地区可用。Pro、Max、Ultra、Team · 商业云服务</div><div data-field="limits">Team 大多已默认开启，由组织管理。Enterprise 可申请私测。断开连接后，记忆不会自动删除</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt='' width="24" height="24" /> Meta Muse</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">个人助手产品／官方介绍</div><div data-field="use">适合谁：想请助手在好几个 App 里写草稿的日常用户与小商家。教什么：动手之前，先等你批准。</div></td><td><div data-field="status">限区可用 · 包含台湾 · 商业云服务</div><div data-field="limits">能连接哪些服务因地区和账号而异。重要对外操作须经批准</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://docs.grok.com/grok-bot/overview"><img class="aaz-brand-icon" src="../resources/ui/brands/grok-bot.png" alt='' width="24" height="24" /> Grok Bot</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">个人助手产品／官方文档</div><div data-field="use">适合谁：想同时用好几个助手的日常用户。教什么：助手共用一台云端电脑时，彼此看得到哪些文件。</div></td><td><div data-field="status">Grok Bot 1.0 · 按方案开放 · 商业云服务</div><div data-field="limits">同账号的 Bots 共享文件与登录。共享前先检查权限</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://instinct.com/">Instinct</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">消息／通话式个人助手</div><div data-field="use">适合谁：想把生活杂事交给助手的人。教什么：先查对话会不会拿去训练模型，再看你授权了什么。</div></td><td><div data-field="status">商业服务；资格须查账号</div><div data-field="limits">18 岁以上；训练退出有例外</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://tab.bot/">Tab</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">消息式个人助手</div><div data-field="use">适合谁：想让助手跨好几个工具做事的人。教什么：付款前要你批准，账号密码要和对话分开。</div></td><td><div data-field="status">Private beta；商业服务</div><div data-field="limits">候补不保证开放；付款限部分测试用户</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://www.tomo.ai/about">Tomo</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">Mapo Labs 个人 AI</div><div data-field="use">适合谁：想跟进目标和日常安排的人。教什么：它会长期记住你说的事，在群里用要先想到别人的数据。</div></td><td><div data-field="status">付费方案；商业服务</div><div data-field="limits">授权人员可能审阅对话；群聊涉及他人数据</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://poke.com/">Poke</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">初创公司出身的消息式个人助手</div><div data-field="use">适合谁：想请助手看邮件和日历的人。教什么：主动提醒怎么设、费用怎么查，产品换了公司要留意什么。</div></td><td><div data-field="status">免费／付费方案；已加入 Cognition</div><div data-field="limits">核对用量与额外费用；检查 Maximum Privacy</div></td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">官方入门与安全指南</th><td><div data-field="entry"><strong><a href="https://help.openai.com/en/articles/10032626-how-do-i-prompt-chatgpt-effectively">OpenAI Prompt Guide</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity">ChatGPT 官方指南</div><div data-field="use">学清楚、具体与逐步改写 Prompt</div></td><td><div data-field="status">现行；官方指南</div><div data-field="limits">好 Prompt 不能保证正确，仍要查证</div></td></tr>
@@ -452,7 +452,7 @@ Stage 3 用过别人写好的“买菜前检查”。这次换你自己做一张
 <details markdown="1">
 <summary>🔐 账号、数据、权限与费用</summary>
 
-- App／Connector 是否出现，会受**方案、地区、workspace**、设备与管理员设置影响。没有看到功能，不代表你操作错了。
+- App／Connector 是否出现，会受**方案、地区、公司或学校的工作区（workspace）**、设备与管理员设置影响。没有看到功能，不代表你操作错了。
 - 连接前先问：它会读什么？会把什么送给哪个服务？能不能写回？怎么撤销？
 - 搜索和草拟通常是低影响动作；发邮件、改日历、删除文件或购买是写入动作，必须保留人工批准关卡。
 - 云端产品的免费额度、订阅与 API 费用会变；操作前直接看产品目前显示的方案，不在教材保存固定价格。
@@ -490,7 +490,7 @@ Stage 3 用过别人写好的“买菜前检查”。这次换你自己做一张
 
 - 回答猜了不存在的数据：缩短任务，写清楚“不知道就标‘待确认’”。
 - 连接器找不到数据：先看原来的服务有没有开权限，再看方案有没有这个功能。公司账号可以问管理员。
-- 不知道用哪个工具？先用你手边的聊天 App 做 A1。
+- 不知道用哪个工具，或表里的助手在你那里还不能用？先用打得开的聊天 App 做 A1。A2–A4 照各站的手动做法完成。
 
 </details>
 
@@ -502,7 +502,7 @@ Stage 3 用过别人写好的“买菜前检查”。这次换你自己做一张
 - [ ] 同一张“约聚餐”卡片试了四次，结果都对。
 - [ ] 流程会在找不到时段和等我批准时停下来。
 - [ ] 定时任务清单里没有用不到的提醒。
-- [ ] 练习没有用到真实的私人资料，也没有发出任何东西。
+- [ ] 练习没有用到真实的个人信息，也没有发出任何东西。
 
 **接下来想做什么？**
 

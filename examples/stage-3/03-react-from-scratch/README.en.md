@@ -5,13 +5,13 @@
 # Exercise 3: Write the loop yourself (ReAct)
 
 Corresponds to [C1 — Tool Use & Your First Agent Loop](../../../stages/03-tool-use-and-hello-agent.en.md) Exercise 3.
-> 🎓 **How to use this**: First run the provided `starter.py` (`python starter.py`), then change exactly one small thing and run the existing test again: `python test.py`. If the test fails, undo or fix that one change and try again. You do not need to rename the file or rewrite the whole solution. See [`docs/HOW_TO_USE.en.md`](../../../docs/HOW_TO_USE.en.md) for the full method.
+> 🎓 Install the packages with the commands below. First run the offline test. Then change exactly one thing and run the existing test again. You do not need to rename the file or rewrite the whole solution. To see how a model answers, start the local model. [How to use this curriculum](../../../docs/HOW_TO_USE.en.md)
 
 > 📚 **On your first read, look for three things.** How does the assistant request a tool? How does the program return the result? When does the loop stop?
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) — a chapter-by-chapter course in Chinese. **This exercise maps to hello-agents' ReAct chapter (paired with the [`learn_version` branch](https://github.com/jjyaoao/HelloAgents/tree/learn_version))**
-> - [The original ReAct paper](https://arxiv.org/abs/2210.03629) (Yao et al. 2022, Section 3) + [pguso/ai-agents-from-scratch](https://github.com/pguso/ai-agents-from-scratch) (from-scratch implementation on a local LLM)
-> - Full references in [C1 curated projects](../../../stages/03-tool-use-and-hello-agent.en.md#-curated-projects)
+> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) — a chapter-by-chapter course in Chinese and English. **This exercise matches Section 4.2 (ReAct); compare your code with the [`learn_version` branch](https://github.com/jjyaoao/HelloAgents/tree/learn_version)**
+> - [The original ReAct paper](https://arxiv.org/abs/2210.03629) (Yao et al. 2022, Section 3) + [pguso/ai-agents-from-scratch](https://github.com/pguso/ai-agents-from-scratch) (built from zero with a local model)
+> - More resources: [C1 curated projects](../../../stages/03-tool-use-and-hello-agent.en.md#-curated-projects)
 
 
 ## Why write it from scratch
@@ -20,17 +20,17 @@ With **ReAct (Reasoning + Acting)**, the assistant looks at the result of each a
 
 ```
 while not done:
-    thought     = LLM reads current context and verbalizes the next step
-    action      = LLM calls a tool
-    observation = tool result, fed back to the LLM
+    thought     = the model reads the conversation so far and says what to do next
+    action      = the model asks to use a tool
+    observation = the tool's result, handed back to the model
 ```
 
-LangGraph / CrewAI hide this loop from you. **Writing it once yourself** is what teaches you:
+The frameworks you’ll meet in C3 (LangGraph, CrewAI) hide this loop. **Write it once yourself** and you’ll see:
 
-- Why the `messages` array keeps growing
-- How `tool_use_id` pairs with `tool_result`
-- Why `stop_reason` is `tool_use` vs `end_turn`
-- Why `max_iter` is a mandatory safety net
+- Why the `messages` list, the chat so far, keeps growing
+- How an ID (`tool_use_id`) matches each tool result to its request
+- How the model says “I need another tool” or “I’m done” (`stop_reason`)
+- Why you always need `max_iter`, a limit on the number of rounds
 
 Find `max_iter` in `react_loop`. What does the program return if the loop hits that limit?
 
@@ -118,11 +118,11 @@ Open `starter.py` and look for these in order:
 1. **Forgetting to append the assistant response to messages** — next round the LLM can't see what it just said, leading to infinite loops
 2. **Not passing `tool_use_id` with tool_result** — the LLM can't pair results to calls
 3. **`while True` without `max_iter`** — if a tool returns garbage the LLM may call it forever; safety net is mandatory
-4. **Unfiltered eval**: never send model text to `eval`, or it can become an RCE; do not rely on a character whitelist or `ast.literal_eval` for arithmetic. Use an explicit AST operator allowlist with input-length, AST-depth, node-count, and number/result bounds.
+4. **Passing the model's expression straight to `eval`**: `eval` runs any code, so someone could use it to take control of your computer (remote code execution, RCE). Blocking a few characters is not enough, and `ast.literal_eval` is not meant for arithmetic. The `calculator` here allows only `+ - * /`, and it also limits the expression length, nesting depth, number of steps and size of the numbers
 
 ## Want smarter answers?
 
-Default model is the pinned ID `claude-haiku-4-5-20251001`. To compare Sonnet:
+The default is the pinned model `claude-haiku-4-5-20251001`. To compare Sonnet:
 
 ```powershell
 $env:MODEL = "claude-sonnet-5"; python starter_anthropic.py
@@ -134,7 +134,7 @@ Or change `MODEL = ...` in `starter_anthropic.py`.
 
 ## Extensions
 
-- **Add more tools** — add one entry each to `TOOLS_SPEC`, `TOOL_IMPL` and `TOOL_FIELDS`
-- **Add streaming** — swap `client.messages.create(...)` for `with client.messages.stream(...) as s:`, print as it goes
-- **Add prompt cache** — pass `cache_control={"type":"ephemeral"}` on `system=` or `tools=` to save 90% on repeat calls
+- **Add more tools**: add one entry each to `TOOLS_SPEC`, `TOOL_IMPL` and `TOOL_FIELDS`
+- **Show text as it is written (streaming)**: replace `client.messages.create(...)` with `with client.messages.stream(...) as s:` and print each piece as it arrives
+- **Reuse repeated input (Prompt Caching)**: add `cache_control={"type":"ephemeral"}` to `system=` or `tools=`. Repeated input gets cheaper, but the token count stays the same. Haiku 4.5 caches only prompts of 4,096 tokens or more, and this one is too short. See the [C4 example](../../stage-7/04-sdk-advanced/README.en.md)
 - **Try [LangGraph](https://langchain-ai.github.io/langgraph/) or [Pydantic AI](https://ai.pydantic.dev/)** and see which steps in the loop the framework handles for you.

@@ -44,7 +44,7 @@
 ## 🧩 九個核心詞
 
 - **Source（來源）**：原始 Email、逐字稿、文件或資料列。AI 的答案要能指回它。
-- **Action Item（行動項目）**：有人要完成的一件事；至少要寫清楚做什麼、誰負責、何時完成。
+- **Action Item（待辦事項）**：有人要完成的一件事；至少要寫清楚做什麼、誰負責、何時完成。
 - **Knowledge Base（知識庫）**：把可重用資料放在固定地方，讓人和工具之後找得到。
 - **Private Data（私人資料）**：公司內部、客戶、員工或個人資料。沒有政策與權限前，不要交給新工具。
 - **Human Review（人工審查）**：人要對照 Source，檢查內容、語氣、收件人和缺漏，再決定能不能使用。
@@ -56,7 +56,8 @@
 **這三個名稱不能互換。** App／Connector 是 AI 服務裡的橋。MCP Server 是另外接上的小程式。Workflow Automation 是條件一出現就自己跑的流程。同一個產品可能三種都有。
 
 <a id="first-exercise"></a>
-## 🛠 第一個練習：把會議紀錄變成可核對的行動表
+<a id="-第一個練習把會議紀錄變成可核對的行動表"></a>
+## 🛠 第一個練習：把會議紀錄整理成待辦清單
 
 下面是**虛構**（fictional）的會議紀錄。直接複製到聊天工具就好，別貼私人資料（Private Data）。
 
@@ -143,7 +144,7 @@
 <a id="精選-projects"></a>
 ## ⭐ 精選工具、專案與官方入口
 
-星星是本專案的教學適配評分，不是 GitHub stars。雲端服務先問管理員；自架工具也要自行處理更新、備份、權限與資料流。
+星星是這份教材的推薦度，不是 GitHub 上的星數。雲端服務先問管理員；自架工具也要自行處理更新、備份、權限與資料流。
 
 <small>資料查核：2026-12-22 UTC</small>
 
@@ -175,7 +176,7 @@
 <tr><td><div data-field="entry"><strong><a href="https://help.zapier.com/hc/en-us/articles/22234847450893-Zap-workflows-quick-start-guide">Zapier</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">快速建立雲端 App 間的重複流程</div></td><td><div data-field="status">商業；商業雲端服務</div><div data-field="limits">發布前逐步測試；寫回 trigger 來源可能造成無限迴圈</div></td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">視覺化 AI builder</th><td><div data-field="entry"><strong><a href="https://github.com/langflow-ai/langflow">Langflow</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">把 AI、資料與工具流程畫成節點</div></td><td><div data-field="status">活躍；MIT</div><div data-field="limits">Demo 能跑不等於 production 安全；仍要做 auth、secret 與監控</div></td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">視覺化 AI builder</th><td><div data-field="entry"><strong><a href="https://github.com/langflow-ai/langflow">Langflow</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">把 AI、資料與工具流程畫成節點</div></td><td><div data-field="status">活躍；MIT</div><div data-field="limits">範例能跑，不代表能正式上線；登入驗證、金鑰保管和監控都要補上</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://github.com/langgenius/dify">Dify</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">用介面建立 AI workflow、知識庫與應用</div></td><td><div data-field="status">活躍；修改版 Apache-2.0</div><div data-field="limits">多租戶與移除品牌等情境有額外商用條件</div></td></tr>
 </tbody>
 <tbody>
@@ -200,10 +201,10 @@
 
 | 工作 | 安全的第一版 | 之後才自動化 |
 |:---|:---|:---|
-| Email 分流 | 匯出幾封已去識別的測試信，只產生分類與回信草稿 | 管理員核准來源後讀取 inbox；寄出前保留人工核准關卡 |
-| 會議 → Action Item | 使用逐字稿產生可回查 Source sentence 的表格 | 寫入 task 系統前讓主持人確認 Owner 與 Due date |
+| Email 分流 | 匯出幾封已去識別的測試信，只產生分類與回信草稿 | 管理員核准來源後才讀收件匣；寄出前保留人工核准關卡 |
+| 會議 → 待辦事項 | 用逐字稿整理成表格，每一列都附上原話 | 寫進待辦系統前，請主持人確認負責人和期限 |
 | Weekly report | 人工提供已核准指標，AI 只整理差異與待辦 | 固定抓資料後仍保留來源連結與發送前審查 |
-| 產品需求 | 把虛構 feedback 分成問題、證據、假設與下一步 | 連接工單系統前限制專案、欄位與可執行 action |
+| 產品需求 | 把虛構的使用者回饋分成問題、證據、假設與下一步 | 連接工單系統前，限制它能動的專案、欄位和動作 |
 | Knowledge Base | 先對少量文件提出分類草稿 | 批次改標籤前先備份，並抽樣核對錯誤分類 |
 
 </div>
@@ -242,7 +243,7 @@
 - [ ] 我查過資料能不能用，也知道怎麼讓助手在改動資料前先等人核准。
 - [ ] 我知道這次要用哪個工具，也知道哪些可以先不裝。
 
-**想用手機接著練嗎？** 挑小林的待辦，[請助手寫成提醒草稿](./for-everyday-users.md#reminder-practice)。期限還沒定，請助手先問你。想一次核對多封信，就試試[報價專題](../CAPSTONE.md#track-a-project)。
+**想用手機接著練嗎？** 挑小林的待辦，[請助手寫成提醒草稿](./for-everyday-users.md#reminder-practice)。期限還沒定，請助手先問你。想一次核對多封信，就試試結業專題[用助手比價](../CAPSTONE.md#track-a-project)。
 
 **下一站，挑一個。**
 

@@ -12,7 +12,7 @@
 
 学生说“影子变长了”。你再问“刚才移动了什么？”他却说不清楚。试着请助手设计一个小活动，让学生动手做两次，再说出两次有什么不同。
 
-先用**学校批准的 AI 工具**试做下面的练习，不用写程序。
+先用**学校批准的 AI 工具**试做下面的练习，不用写程序。学校还没有清单？这题不含学生数据，可以先用自己的聊天助手。
 
 <a id="choose-your-route"></a>
 ### 接下来走哪一条？
@@ -44,7 +44,7 @@
 ## 🧩 八个核心词
 
 - **Learning Objective（学习目标）**：这堂课结束时，学生应该能做出的具体行为，例如“能用自己的话解释水循环”。
-- **Scaffolding（脚手架）**：先给提示、范例或步骤，等学生会做后再慢慢拿掉，像学骑车时的辅助轮。
+- **Scaffolding（脚手架）**：先给提示、示例或步骤，等学生会做后再慢慢拿掉，像学骑车时的辅助轮。
 - **Rubric（评分规则）**：先写出可观察的判准，让教师和学生知道作品会怎样被看。Rubric 可以请 AI 草拟，但要由教师定稿。
 - **Formative Assessment（形成性评估）**：学习途中做的小检查，用来决定下一步怎么教，不是只在最后给一个分数。
 - **AI Literacy（AI 素养）**：知道 AI 能做什么、会错在哪里，并能负责任地使用和说明它。
@@ -133,7 +133,7 @@
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">安全与政策</th><td><div data-field="entry"><strong><a href="https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research?hub=387">UNESCO GenAI 教育指引</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">建立以人为中心的校内原则</div></td><td><div data-field="status">现行；官方指南</div><div data-field="limits">全球原则仍要配合所在地规则与年龄要求</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://education.ec.europa.eu/focus-topics/digital-education/actions/plan/ethical-guidelines-for-educators-on-using-artificial-intelligence">European Commission 教师伦理指引</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">检查数据、透明度与课堂风险</div></td><td><div data-field="status">现行；官方指南</div><div data-field="limits">AI Act／GDPR 说明以欧盟情境为主</div></td></tr>
-<tr><td><div data-field="entry"><strong><a href="https://www.teachai.org/toolkit">TeachAI School Toolkit</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">草拟学校 AI 指引与沟通材料</div></td><td><div data-field="status">现行；教育工具包</div><div data-field="limits">范本不是可直接复制的校方政策，仍需利害关系人审查</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://www.teachai.org/toolkit">TeachAI School Toolkit</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">草拟学校 AI 指引与沟通材料</div></td><td><div data-field="status">现行；教育工具包</div><div data-field="limits">模板不是可直接复制的校方政策，仍需相关各方审查</div></td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">需由学校批准的教师云工具</th><td><div data-field="entry"><strong><a href="https://www.anthropic.com/news/claude-for-teachers">Claude for Teachers</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">备课、标准对照与教师工作流</div></td><td><div data-field="status">限区可用；云服务</div><div data-field="limits">目前面向通过验证的美国 K-12 教师；不能把产品方案当全球通用</div></td></tr>
@@ -143,7 +143,7 @@
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">可改编课程</th><td><div data-field="entry"><strong><a href="https://github.com/huggingface/agents-course">agents-course</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">改编成 Agent 入门课或工作坊</div></td><td><div data-field="status">活跃；Apache-2.0</div><div data-field="limits">它教人建立 Agent，不是教师日常工具</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://github.com/datawhalechina/hello-agents">hello-agents</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">使用中文章节与练习教 Agent</div></td><td><div data-field="status">活跃；CC BY-NC-SA 4.0</div><div data-field="limits">非商业授权；改编与散布前先读完整条款</div></td></tr>
-<tr><td><div data-field="entry"><strong><a href="https://github.com/microsoft/ai-agents-for-beginners">ai-agents-for-beginners</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">挑选短课程、notebook 与练习</div></td><td><div data-field="status">活跃；MIT</div><div data-field="limits">工具与 SDK 版本变动快，授课前先重跑范例</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://github.com/microsoft/ai-agents-for-beginners">ai-agents-for-beginners</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">挑选短课程、notebook 与练习</div></td><td><div data-field="status">活跃；MIT</div><div data-field="limits">工具与 SDK 版本变动快，授课前先重跑示例</div></td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">模板与进阶流程</th><td><div data-field="entry"><strong><a href="https://github.com/anthropics/skills">skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">参考文件、幻灯片与 spreadsheet Skills</div></td><td><div data-field="status">活跃；各文件夹授权不同</div><div data-field="limits">不是整个 repository 一张授权；重用前逐文件夹读授权</div></td></tr>
@@ -226,8 +226,8 @@ AI 可以草拟家长信、会议摘要与常见问题。发出前删除不必�
 
 - 只做一次备课：停留在网页工具即可。
 - 需要用自己的来源：先确认学校账号的文件、分享、保存与训练条款，再使用来源型 notebook。
-- 每周重跑相同流程：先用 [A3 做成 Skill](./for-everyday-users.zh-Hans.md#make-a-skill) 和 [A4 串成流程](./for-everyday-users.zh-Hans.md#build-a-workflow) 练习，再和校方信息人员确认账号、权限和数据范围。
-- 价格与方案会变化；本页不保存固定费用或“几分钟一定完成”的承诺。
+- 每周重跑相同流程：先用 [A3 做成 Skill](./for-everyday-users.zh-Hans.md#make-a-skill) 和 [A4 串成流程](./for-everyday-users.zh-Hans.md#build-a-workflow) 练习，再和校方信息技术人员确认账号、权限和数据范围。
+- 价格与方案会变化，请以官方页面为准。上面的时间也只是估计。
 
 </details>
 
@@ -235,7 +235,7 @@ AI 可以草拟家长信、会议摘要与常见问题。发出前删除不必�
 <details markdown="1">
 <summary>🤝 法规提示、排错与社群贡献</summary>
 
-法规与政策依地区、年龄、机构和工具合约不同。FERPA、GDPR、台湾《个人资料保护法》或其他规则是否适用，应由校方与合格人员判断；本页不是法律意见。
+法规与政策依地区、年龄、机构和工具合同不同。FERPA、GDPR、中国大陆《个人信息保护法》、台湾《个人资料保护法》或其他规则是否适用，应由校方与合格人员判断；本页不是法律意见。
 
 <div align="center" markdown="1">
 
@@ -256,13 +256,13 @@ AI 可以草拟家长信、会议摘要与常见问题。发出前删除不必�
 ## ✅ 完成检查与下一站
 
 - [ ] 我先读过校方政策，知道哪些工具可以用。
-- [ ] 我能说明 Scaffolding、Formative Assessment 与 Rubric 的差别。
+- [ ] 我能说明脚手架（Scaffolding）、形成性评估（Formative Assessment）和评分规则（Rubric）的差别。
 - [ ] 我用虚构情境做了一份活动草稿，也亲自试过步骤。
 - [ ] 我没有上传学生数据，评分和重要决定都由老师负责。
 
 **下一站，挑一个。**
 
 - 下次换单元还要再做一次：把活动草稿的步骤[做成 Skill](./for-everyday-users.zh-Hans.md#make-a-skill)。
-- 想连学校的日历或云端硬盘：先看[连接与权限](./for-everyday-users.zh-Hans.md#agent-permissions)，再问校方能不能开。
+- 想连学校的日历或网盘：先看[连接与权限](./for-everyday-users.zh-Hans.md#agent-permissions)，再问校方能不能开。
 - 想让学生对着教材提问：走路线 C，从 [C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md) 学到 [C2](../stages/06-memory-rag.zh-Hans.md)。
 - 也做研究：看[研究人员路线](./for-researcher.zh-Hans.md)。

@@ -6,7 +6,7 @@
 
 **第一次用助手？** 先到 [A1 写一则提醒](../branches/for-everyday-users.zh-Hans.md#reminder-practice)，用平常的聊天窗口就能试。想继续学，再从下面挑一门课。
 
-<a href="../index.zh-Hans.md#course-map">课程地图</a> · [查名词](glossary.zh-Hans.md)
+<a href="../index.zh-Hans.md#course-map">回学习地图</a> · [查名词](glossary.zh-Hans.md)
 
 <a id="-先选一条不要全部一起读"></a>
 
@@ -75,7 +75,7 @@
   <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="144">免费打基础</th><td><div data-field="entry"><strong><a href="https://huggingface.co/learn/agents-course">Hugging Face — AI Agents Course</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>语言与费用：</strong> 以英文为主；免费</div><div data-field="outcome"><strong>学习或实践：</strong> 认识 Agent Loop，实践 smolagents、LlamaIndex、LangGraph、Agentic RAG 和 Eval。</div></td><td><div data-field="limits"><strong>证书／限制：</strong> Unit 1 测验达到 80% 可取得基础完成证书；完整路线还包括作业和最终挑战。</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://github.com/microsoft/ai-agents-for-beginners">Microsoft — AI Agents for Beginners</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>语言与费用：</strong> 多语言；免费开源</div><div data-field="outcome"><strong>学习或实践：</strong> 用文字、视频和 Python／.NET 示例来做工具、记忆、规划、RAG、Multi-Agent 和部署。</div></td><td><div data-field="limits"><strong>证书／限制：</strong> 没有 Certificate of Completion；现行示例偏向 Microsoft Agent Framework 和 Foundry。</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://github.com/datawhalechina/hello-agents">Datawhale — Hello-Agents</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>语言与费用：</strong> 简体中文；免费阅读，教材采用 CC BY-NC-SA 4.0</div><div data-field="outcome"><strong>学习或实践：</strong> 从 Agent 原理和经典 pattern，一路做到 RAG、记忆、Multi-Agent、MCP 和完整项目。</div></td><td><div data-field="limits"><strong>证书／限制：</strong> 没有 Certificate of Completion；章节很多，请按自己的问题选读，不必一次读完。</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://github.com/datawhalechina/hello-agents">Datawhale — Hello-Agents</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>语言与费用：</strong> 简体中文、英文；免费阅读，教材采用 CC BY-NC-SA 4.0</div><div data-field="outcome"><strong>学习或实践：</strong> 从 Agent 原理和经典 pattern，一路做到 RAG、记忆、Multi-Agent、MCP 和完整项目。</div></td><td><div data-field="limits"><strong>证书／限制：</strong> 没有 Certificate of Completion；章节很多，请按自己的问题选读，不必一次读完。</div></td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle" width="144">构建与上线</th><td><div data-field="entry"><strong><a href="https://www.deeplearning.ai/courses/agentic-ai">DeepLearning.AI — Agentic AI</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>语言与费用：</strong> 英文；视频可免费旁听</div><div data-field="outcome"><strong>学习或实践：</strong> 从零实践 reflection、tool use、planning、Multi-Agent、错误分析和 component Eval。</div></td><td><div data-field="limits"><strong>证书／限制：</strong> 测验、graded assignments 和证书需要 Pro；免费旁听不包含证书。</div></td></tr>
@@ -138,7 +138,7 @@
 - 先查看课程或供应商的官方页面，再看官方 repository；第三方文章只能作为线索。
 - 星等评的是教学价值、实践完整度、更新状态和可迁移性，不评“哪张证书更容易帮你找到工作”。
 - 不列入只有营销页面、无法确认课程大纲，或把一般完成证书包装成执照的项目。
-- repository 的 stars 只用来发现社区关注度，不写进正文；维护状态要看是否封存、最近更新和现行文档。
+- repository 的 stars 只用来发现社区关注度，不写进正文；维护状态要看是否归档、最近更新和现行文档。
 - 费用、证书或 cohort 发生变化时，三种语言和测试要一起更新。
 
 - 2026-10-02：W&B AI Engineering: Agents 暂时移出现行推荐。旧入口返回 404，新入口目前无法打开。这不代表永久停课；确认可用的官方课程入口后再评估。

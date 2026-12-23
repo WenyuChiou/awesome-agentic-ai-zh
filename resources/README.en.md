@@ -58,7 +58,7 @@ You’ll find many of the examples on GitHub. [Get started with GitHub](../resou
 <tr><td align="left"><a href="agent-memory.en.md">Memory</a></td><td align="left">Choose what to keep for next time and what to delete.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Building</th><td align="left"><a href="agent-paradigms.en.md">Where agents run</a></td><td align="left">Compare running a task on your computer and in the cloud.</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Building</th><td align="left"><a href="agent-paradigms.en.md">Kinds of tools</a></td><td align="left">See what a tool does, where you use it and where it runs.</td></tr>
 <tr><td align="left"><a href="schema-design-cheatsheet.en.md">Tool descriptions</a></td><td align="left">Check the name, purpose and inputs when an agent picks the wrong tool.</td></tr>
 <tr><td align="left"><a href="subagent-cookbook.en.md">Sharing work</a></td><td align="left">Hand a small task to a second assistant, called a subagent.</td></tr>
 <tr><td align="left"><a href="subagent-advanced.en.md">Coordination</a></td><td align="left">Change how two assistants split the work if they both do the same job.</td></tr>
@@ -75,7 +75,7 @@ You’ll find many of the examples on GitHub. [Get started with GitHub](../resou
 - Ask an assistant to write a reminder in [A1](../branches/for-everyday-users.en.md#reminder-practice).
 - Ask a coding agent to change one line, then undo it, in [B1](../tracks/cli/A1-cli-intro.en.md).
 - Connect a tool to your own agent in [C1](../stages/03-tool-use-and-hello-agent.en.md).
-- Read a longer course in Chinese: [Hello-Agents](https://github.com/datawhalechina/hello-agents) goes from the fundamentals to hands-on projects.
+- Read a longer course in Chinese or English: [Hello-Agents](https://github.com/datawhalechina/hello-agents) goes from the fundamentals to hands-on projects.
 - <a href="../index.en.md#course-map">Back to the course map</a>
 
 ## ✅ 30-second completion check

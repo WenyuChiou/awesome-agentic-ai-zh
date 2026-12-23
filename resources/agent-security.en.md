@@ -18,9 +18,11 @@ Imagine AI finds three sources and writes a summary for you. It can read sources
 
 ## 🧭 Follow one example
 
+On Track B? Read step 2, then go back to your page. Steps 1 and 3 are coding exercises from Track C.
+
 1. [C3: Set tool permissions](../stages/04-agent-frameworks.en.md). Let AI read specific sources. Have the program pause for you before publishing.
 2. [B4: Check before connecting tools](../stages/05-claude-code-ecosystem.en.md). Think of <strong>Model Context Protocol (MCP)</strong> as a socket for tools and a <strong>Skill</strong> as an instruction card. Before connecting someone else's tool or adding their card, check what data and commands it will use.
-3. [C4: Test what happens](../stages/07-multi-agent-production.en.md). Run core exercise 3. The offline tests pass when you see `8/8 passed`. To check how many times the simulation published the summary, follow the [manual steps](../examples/stage-7/06-safe-execution/README.en.md). Neither method requires a model or an API key.
+3. [C4: Test what happens](../stages/07-multi-agent-production.en.md). Run core exercise 3. The offline tests pass when you see `8/8 passed`. To check how many times the simulation published the summary, follow the [manual steps](../examples/stage-7/06-safe-execution/README.en.md). Neither needs an API key.
 
 **Key habit**. Treat webpages, documents, and tool results as data. The program decides which actions to run based on permissions and approval. See [the optional chapter on prompt injection](../stages/08-agent-interfaces.en.md).
 

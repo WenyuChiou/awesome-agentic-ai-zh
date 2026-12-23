@@ -9,9 +9,9 @@
 
 > 📚 **想学得更深？** 这里只示范重点。想看分章节的教材，可以接着读：
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章节的中文教材。**本练习对应 hello-agents 的 framework 对照 / orchestration 章节**
-> - [LangGraph Quickstart](https://docs.langchain.com/oss/python/langgraph/quickstart) + [CrewAI 官方 docs](https://docs.crewai.com/)
-> - 完整 references 见 [C3 精选 Projects](../../../stages/04-agent-frameworks.zh-Hans.md#-精选-projects)
+> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章节的中文教材。**想看更多框架，读第六章：它用四个小项目比较 AutoGen、AgentScope、CAMEL 和 LangGraph**
+> - [LangGraph Quickstart](https://docs.langchain.com/oss/python/langgraph/quickstart) + [CrewAI 官方文档](https://docs.crewai.com/)
+> - 更多教材看 [C3 精选 Projects](../../../stages/04-agent-frameworks.zh-Hans.md#-精选-projects)
 
 
 ## 任务
@@ -25,9 +25,9 @@
 分别用 **LangGraph** 和 **CrewAI** 做一次，比较两种框架如何安排这些步骤。
 
 <a id="怎么跑--两条路径--两个-framework"></a>
-## 怎么跑 — 两种版本 + 两个 framework
+## 怎么跑 — 两种版本、两个框架
 
-> ⚠️ **每个练习都要有自己的 Python 3.11 `.venv`。** 不要把五个 `requirements.txt` 混在一起安装；它们示范不同 framework，依赖包需求可能互相冲突。
+> ⚠️ **每个练习都要有自己的 Python 3.11 `.venv`。** 不要把五个 `requirements.txt` 混在一起安装；它们示范不同的框架，依赖包的要求可能互相冲突。
 
 <a id="local-comparison"></a>
 
@@ -62,7 +62,7 @@ $env:ANTHROPIC_API_KEY="sk-ant-..."
 .\.venv\Scripts\python.exe starter_anthropic.py # LangGraph + Claude
 ```
 
-默认固定型号：`claude-haiku-4-5-20251001`。Haiku 4.5 为每百万 input tokens **$1**、output tokens **$5**。若一次请求用 2,000 input + 1,000 output tokens，算式是 `2,000 / 1,000,000 × $1 + 1,000 / 1,000,000 × $5 = $0.007`。Framework 可能调用多次；本练习先把供应商支出上限设为 **$0.05**，不要把估算当账单保证。
+默认固定型号：`claude-haiku-4-5-20251001`。Haiku 4.5 每百万个输入 tokens 收 **$1**，输出 tokens 收 **$5**。一次请求用 2,000 个输入、1,000 个输出 tokens，费用是 `2,000 / 1,000,000 × $1 + 1,000 / 1,000,000 × $5 = $0.007`。框架可能调用好几次，所以先把供应商的花费上限设为 **$0.05**。这是估算，不是账单。
 
 <details markdown="1">
 <summary>macOS／Linux 命令与核查信息</summary>
@@ -79,10 +79,11 @@ ollama pull qwen2.5:3b
 
 官方来源：[LangGraph overview](https://docs.langchain.com/oss/python/langgraph/overview)｜[CrewAI docs](https://docs.crewai.com/)｜[Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing)
 
-<small>依赖包、model ID、价格与官方链接核查：2026-08-28 UTC。</small>
+<small>依赖包、模型型号、价格与官方链接查核：2026-08-28 UTC。</small>
 </details>
 
-## 不花钱验证程序逻辑（mock-based）
+<a id="不花钱验证程序逻辑mock-based"></a>
+## 不花钱验证程序逻辑
 
 ```powershell
 .\.venv\Scripts\python.exe test.py # LangGraph 行为
@@ -90,16 +91,17 @@ ollama pull qwen2.5:3b
 .\.venv\Scripts\python.exe test_crewai.py # CrewAI 行为
 ```
 
-## 两个 framework 的并排比较
+<a id="两个-framework-的并排比较"></a>
+## 两个框架并排比较
 
-| 维度 | LangGraph | CrewAI |
+| 比什么 | LangGraph | CrewAI |
 |---|---|---|
-| 核心抽象 | `StateGraph` + node + edge | `Agent` + `Task` + `Crew` |
-| 思考方式 | “状态怎么流动” | “角色怎么分工” |
-| Loop 控制 | 显式 conditional edge | 隐藏在 `Crew.kickoff()` 里 |
-| Debug 路径 | 看 graph state 与 checkpoint | 看 task output 与 verbose log |
-| 适合场景 | 需要明确状态与分支的 workflow | 用角色与任务快速表达合作流程 |
-| 学习曲线 | 中-高 | 低 |
+| 主要零件 | `StateGraph`、节点（node）、边（edge） | `Agent`、`Task`、`Crew` |
+| 先想什么 | “数据走到哪一步” | “谁负责哪件事” |
+| 循环谁控制 | 你自己画出每个分岔 | `Crew.kickoff()` 帮你处理 |
+| 出错时看哪里 | 每一步的状态和检查点 | 每个任务的输出和详细记录 |
+| 适合 | 有分岔、要看清楚每一步的流程 | 想先说好角色和任务怎么分工 |
+| 上手难度 | 中到高 | 低 |
 
 ### LangGraph 风格（精简）
 
@@ -111,7 +113,7 @@ g.add_conditional_edges("agent", should_continue, {"tools": "tools", END: END})
 g.add_edge("tools", "agent")
 ```
 
-“我要显式地告诉系统：状态长这样、节点互相连这样、条件分支看 `should_continue`。”
+“我自己画出整张图：要记哪些数据、哪一步接哪一步、什么时候走哪条路（`should_continue`）。”
 
 ### CrewAI 风格（精简）
 
@@ -122,20 +124,20 @@ crew = Crew(agents=[researcher], tasks=[task])
 crew.kickoff()
 ```
 
-“我要描述：这个角色是谁、要完成什么任务、有什么工具。框架自己决定怎么跑。”
+“我只说谁负责、要完成什么、可以用什么工具，其他交给框架安排。”
 
 ## 观察重点
 
-1. **抽象代价**：CrewAI 隐藏的多、写得少；要 debug 时 stack 比较深
-2. **小 model 友善度**：两边都要实测；角色描述、工具 schema 与任务长度都会影响结果
-3. **可控性**：LangGraph 你能看到每个 state 变化；CrewAI 偏向“结果导向”
-4. **何时选哪个**：需要逐步看状态时先试 LangGraph；想先表达角色分工时先试 CrewAI，再用自己的任务测量
+1. **少写程序的代价**：CrewAI 帮你包好很多步骤，程序比较短；出错时，要多往里面找几层
+2. **小模型跑不跑得动**：两边都要实测；角色描述、工具说明和任务长度都会影响结果
+3. **看得到多少**：LangGraph 看得到每一步的状态怎么变；CrewAI 比较容易只看到最后的结果
+4. **先试哪一个**：要看清楚每一步，先试 LangGraph；想先把分工说清楚，先试 CrewAI。最后用自己的任务比一次
 
 ## 常见坑
 
-- **LangGraph `bind_tools`**：要 `llm.bind_tools([search])` 才会把 tool schema 给 LLM。没 bind 模型就不知道 tool 存在
-- **CrewAI LLM 设置**：要用 LiteLLM 格式（譬如 `"ollama/qwen2.5:3b"`、不是 `"qwen2.5:3b"`）。写错 provider 前缀可能连到不同后端，所以执行前要打印设置并确认
-- **CrewAI 结果型别**：`crew.kickoff()` 回 `CrewOutput` 对象、`str(result)` 拿文字。直接 `print(result)` 有可能拿到 repr
+- **LangGraph 忘了写 `bind_tools`**：要写 `llm.bind_tools([search])`，模型才看得到工具。没写，它不知道有 `search` 可以用
+- **CrewAI 的模型名称少了前面那段**：要写供应商，例如 `"ollama/qwen2.5:3b"`，不是 `"qwen2.5:3b"`。写错可能连到别家服务，所以运行前先把设置打打印来确认
+- **CrewAI 返回的不是一段文字**：`crew.kickoff()` 返回的是 `CrewOutput` 对象。要保存或比对文字，先用 `str(result)` 转换
 
 ## 想看更聪明的答案？
 
@@ -148,6 +150,6 @@ $env:MODEL="qwen2.5:7b"; .\.venv\Scripts\python.exe starter.py
 
 ## 延伸
 
-- **改成 streaming**：LangGraph 用 `graph.stream(...)` 边跑边看 state；CrewAI 在创建 `Crew(..., stream=True)` 时开启，再调用 `crew.kickoff()`
-- **加 checkpointing**：LangGraph 加 `MemorySaver` 就能 time-travel debug
-- **加 human-in-the-loop**：练习 3 会做
+- **边跑边显示（streaming）**：LangGraph 用 `graph.stream(...)`，每做完一步就看到状态；CrewAI 创建时写 `Crew(..., stream=True)`，再调用 `crew.kickoff()`
+- **记住每一步（checkpoint）**：LangGraph 加上 `InMemorySaver`，就能回到前面某一步重看
+- **请人确认再继续（Human-in-the-loop）**：练习 3 会做

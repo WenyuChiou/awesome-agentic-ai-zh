@@ -20,7 +20,7 @@
 cd examples/stage-3/03-react-from-scratch
 ```
 
-照[該題 README](../examples/stage-3/03-react-from-scratch/README.md) 安裝套件，下載並啟動 Ollama 模型。準備好後，先跑離線測試，再跑程式：
+照[該題 README](../examples/stage-3/03-react-from-scratch/README.md) 安裝套件。先跑離線測試，不用模型。想看模型怎麼回答，再啟動 Ollama，跑第二行：
 
 ```powershell
 python test.py

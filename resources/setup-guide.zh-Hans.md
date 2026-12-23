@@ -2,7 +2,7 @@
 
 # 🚀 从零开始 — 给新手的设置指南
 
-> [← 返回主路线 README](../README.zh-Hans.md)
+> [← 回到主路线](../README.zh-Hans.md)
 
 <!-- freshness: canonical=resources/setup-guide.md; verified_on=2026-12-16; scope=install-paths,api-keys,authentication,provider-entrypoints,project-status; max_age_days=90 -->
 
@@ -423,7 +423,7 @@ description: 当用户明确请你打招呼时，用两种语言回复。
 | 用终端里的助手工作 | [B1 — 改一行，再还原](../tracks/cli/A1-cli-intro.zh-Hans.md) |
 | 把工具接给助手，看各家还能做什么 | [B4 — 接工具](../stages/05-claude-code-ecosystem.zh-Hans.md) |
 | 用自己电脑上的模型 | [Cookbook：本地模型教程](cookbook.zh-Hans.md#6-用自己电脑上的模型改代码) |
-| 还分不清 OpenRouter、Ollama、OpenCode 或 Pi | [名词表：先分清五种工具身份](glossary.zh-Hans.md#-先分清五种工具身份) |
+| 还分不清 OpenRouter、Ollama、OpenCode 或 Pi | [术语表：先分清五种工具身份](glossary.zh-Hans.md#-先分清五种工具身份) |
 
 </div>
 

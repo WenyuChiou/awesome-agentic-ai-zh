@@ -2,7 +2,7 @@
 
 > [繁體中文](./RESOURCES.md) | [简体中文](./RESOURCES.zh-Hans.md) | **English**
 
-> [← Back to main README](README.en.md)
+> [← Back to the main route](README.en.md)
 
 ## 📌 Choose what you want to do now
 
@@ -46,7 +46,7 @@ Start with official entry points or complete learning materials, then evaluate c
 | [servers](https://github.com/modelcontextprotocol/servers)<br>⭐⭐⭐⭐⭐ | See educational reference implementations; they are not a production recommendation |
 | [skills](https://github.com/anthropics/skills)<br>⭐⭐⭐⭐⭐ | See how Agent Skill folders, instructions, and resources fit together |
 | [github-mcp-server](https://github.com/github/github-mcp-server)<br>⭐⭐⭐⭐⭐ | Learn OAuth, tool groups, and repository permissions from an official implementation |
-| [hello-agents](https://github.com/datawhalechina/hello-agents)<br>⭐⭐⭐⭐⭐ | Learn Agent principles and implementation through a Chinese-language course |
+| [hello-agents](https://github.com/datawhalechina/hello-agents)<br>⭐⭐⭐⭐⭐ | Learn Agent principles and implementation chapter by chapter, in Chinese or English |
 
 </div>
 
@@ -103,7 +103,7 @@ The table below shows selected projects and official entry points directly. Star
 - [travisvn/awesome-claude-skills](https://github.com/travisvn/awesome-claude-skills): Agent Skills community list.
 - [Canva MCP](https://www.canva.dev/docs/mcp/): official remote MCP; features, plans, and permissions depend on the account, so no fixed tool count is stated.
 - [Course list](resources/courses.en.md): choose courses by learning goal; a certificate is not a degree.
-- [Agent paradigms](resources/agent-paradigms.en.md): compare common Agent shapes with diagrams.
+- [How to classify Agent tools](resources/agent-paradigms.en.md): see what a tool does, where you use it and where it runs.
 
 </details>
 

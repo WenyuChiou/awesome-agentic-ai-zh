@@ -69,7 +69,7 @@ PROJECT_FRAGMENTS = {
 }
 LANDING_AGENT_HEADINGS = {
     "zh-TW": _section_icon("key") + " 先懂一件事：AI Agent 是什麼？",
-    "en": _section_icon("key") + " First: what is an AI Agent?",
+    "en": _section_icon("key") + " First: what is an AI agent?",
     "zh-Hans": _section_icon("key") + " 先懂一件事：AI Agent 是什么？",
 }
 LANDING_AGENT_MARKERS = {
@@ -439,8 +439,8 @@ def test_docs_landing_exposes_the_localized_first_steps(locale: str, page: Path)
     assert 'href="#course-map"' in actions
     for scope, route in (
         ("aaz-map-foundation", FOUNDATION_LINKS),
-        ("aaz-map-lane-a", TRACK_A_LINKS),
-        # Both lanes end at the optional browser chapter.
+        # Every lane ends at the optional browser chapter, as on the roadmap picture.
+        ("aaz-map-lane-a", (*TRACK_A_LINKS, OPTIONAL_LINKS[0])),
         ("aaz-map-lane-b", (*TRACK_B_LINKS, OPTIONAL_LINKS[0])),
         ("aaz-map-lane-c", (*TRACK_C_LINKS, OPTIONAL_LINKS[0])),
     ):
@@ -500,8 +500,8 @@ def test_cover_uses_the_same_course_and_role_icons_in_each_locale(page: Path) ->
     choices = source.split('class="aaz-start-actions"', 1)[1].split("</div>", 1)[0]
     assert re.findall(r'aaz-glyph--([\w-]+)" aria-hidden="true"', choices) == ["everyday-users", "terminal", "tools"]
     assert choices.count('class="aaz-choice-task"') == 3
-    # Three route choices, 21 course nodes (two shared repeats), five roles and 22 chapter cards.
-    assert len(glyphs) == 51
+    # Three route choices, 22 course nodes (three shared repeats), five roles and 22 chapter cards.
+    assert len(glyphs) == 52
     # Track B fits any vendor, so no stop carries a product mark. Goals are lesson-only.
     assert set(glyphs) == icon_ids - {"goal"}
 
@@ -617,7 +617,7 @@ def test_every_stop_uses_the_picture_from_the_roadmap(locale: str) -> None:
         r'<span class="aaz-glyph aaz-glyph--([a-z-]+)" aria-hidden="true"></span>\s*<span class="aaz-route-label">(?:Stage )?([^<]+)</span>',
         landing,
     )
-    assert len(stops) == 21 and len(cards) == 22
+    assert len(stops) == 22 and len(cards) == 22
     for shown in (rows, stops, cards):
         numbered = {name: icon for icon, name in shown if name in expected}
         assert numbered == expected

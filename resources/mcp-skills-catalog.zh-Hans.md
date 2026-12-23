@@ -293,7 +293,7 @@
 </details>
 ## 3. Google Workspace
 
-Google Workspace 会涉及邮件、云端硬盘与日历；先从测试账号或 read-only 开始。
+Google Workspace 会涉及邮件、网盘与日历；先从测试账号或 read-only 开始。
 
 <details markdown="1">
 <summary>展开第 3 类精选项目</summary>

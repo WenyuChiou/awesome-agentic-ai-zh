@@ -123,16 +123,16 @@ RESOURCE_DATE_SCOPES = {
 }
 CORTEX_ROW_CLAIMS = {
     "zh-TW": (
-        "把 API spec 轉成 typed MCP tools",
-        "gRPC 只提供 schema 資源，不產生可呼叫方法",
+        "把 API 說明文件轉成助手能呼叫的 MCP 工具",
+        "gRPC 只能讀規格，不能呼叫",
     ),
     "en": (
-        "Turn API specifications into typed MCP tools",
-        "gRPC exposes schema resources but no callable methods",
+        "Turn an API description into MCP tools an assistant can call",
+        "For gRPC, it can read the spec but not call it",
     ),
     "zh-Hans": (
-        "把 API spec 转成 typed MCP tools",
-        "gRPC 只提供 schema 资源，不生成可调用方法",
+        "把 API 说明文档转成助手能调用的 MCP 工具",
+        "gRPC 只能读规格，不能调用",
     ),
 }
 DETAIL_TAG = re.compile(r"<details\b[^>]*>|</details>")
@@ -517,7 +517,7 @@ def test_current_interface_sandbox_license_and_benchmark_facts(locale: str) -> N
     assert "CC-BY-4.0" in row.group(0)
     assert "MIT" not in row.group(0) and "AGPL" not in row.group(0)
     assert re.search(r"icon_detect_v3.{0,140}MIT", text, flags=re.DOTALL)
-    assert re.search(r"Ultralytics detectors.{0,140}AGPL", text, flags=re.DOTALL)
+    assert re.search(r"Ultralytics (?:detectors|偵測模型|检测模型).{0,140}AGPL", text, flags=re.DOTALL)
     assert re.search(r"caption models.{0,140}MIT", text, flags=re.DOTALL)
 
     cloudflare_row = re.search(

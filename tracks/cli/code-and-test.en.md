@@ -58,7 +58,7 @@ You finished [B1](A1-cli-intro.en.md), and the `shopping-list` folder is on your
 
 Run all the commands in the `shopping-list` folder. If you use an editor, open its “Terminal” tab. If not, open PowerShell on Windows or Terminal on macOS. Type `cd` and a space, drag the folder in, and press Enter.
 
-No Python or Git yet? See [how to install them](../../resources/first-python.en.md#first-local-exercise). If your computer only has `python3`, use it in place of `python`.
+No Python or Git yet? See [how to install them](../../resources/first-python.en.md#first-local-exercise). If your computer only has `python3`, use it in place of `python`. Installed it with `uv`? Type `uv run python` instead.
 
 Run `ls` first. You should see `shopping.py`.
 
@@ -206,14 +206,14 @@ Ask the assistant to **add a fifth question first**, saying that green onions sh
 
 Writing the question before you change the program is called **test-driven development (TDD)**.
 
-When you’re done, run `git restore shopping.py test_shopping.py`. The next stations all start from four questions.
+When you’re done, run `git restore shopping.py test_shopping.py`. The next stops all start from four questions.
 
 </details>
 
 ## 🙋 Stuck? See which kind of problem it is
 
 - **It says `Ran 0 tests`.** You may not be in the `shopping-list` folder.
-- **`python` isn’t found.** Use `python3`, or try `py` on Windows. If neither works, check the installation.
+- **`python` isn’t found.** Try `python3`, `py` or `uv run python`.
 - **`git` isn’t found.** After you install it, close the terminal and open it again.
 - **The light is green from the start.** The files may already have been changed. Unzip a fresh copy.
 

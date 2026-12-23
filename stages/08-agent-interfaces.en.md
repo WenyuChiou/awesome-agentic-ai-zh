@@ -454,7 +454,7 @@ Two “Register now” buttons? [Locate](https://playwright.dev/python/docs/loca
 <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">Executor / framework</th><td><a href="https://github.com/anthropics/claude-quickstarts">claude-quickstarts</a></td><td>Study the official desktop demo.</td><td>Check account access and networking in the container.</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/browser-use/browser-use">browser-use</a></td><td>Complete a web task step by step.</td><td>Manage resources and permissions for multiple browsers.</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/microsoft/playwright-mcp">playwright-mcp</a></td><td>Connect a browser to an assistant.</td><td>Restrict sites, actions and data separately.</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://github.com/cortex-docs/cortex">cortex</a></td><td>Turn API specifications into typed MCP tools.</td><td>gRPC exposes schema resources but no callable methods.</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
+<tr><td><a href="https://github.com/cortex-docs/cortex">cortex</a></td><td>Turn an API description into MCP tools an assistant can call.</td><td>For gRPC, it can read the spec but not call it.</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/trycua/cua">cua</a></td><td>Study desktop controls across platforms.</td><td>Check supported environments in the README and release notes.</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/bytedance/UI-TARS-desktop">UI-TARS-desktop</a></td><td>Study early desktop assistants.</td><td>Archived. Use an isolated test environment.</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 </tbody>
@@ -479,7 +479,7 @@ Two “Register now” buttons? [Locate](https://playwright.dev/python/docs/loca
 
 <small>Official documentation, research and GitHub project metadata checked on 2026-12-16 UTC. Stars reflect this project’s teaching ratings.</small>
 
-Read OmniParser weights by version: <code>icon_detect_v3</code> uses the MIT-licensed YOLOv9 implementation; earlier Ultralytics detectors retain AGPL; caption models use MIT. None of these is synonymous with the repository's CC-BY-4.0 license.
+OmniParser’s model files (weights) carry different licenses by version: <code>icon_detect_v3</code> uses the MIT-licensed YOLOv9; earlier Ultralytics detectors are AGPL; caption models are MIT. None of them matches the repository’s CC-BY-4.0, so check each one before use.
 
 <a id="-the-next-frontier--voice-agents--vla-robots"></a>
 <a id="voice-agents"></a>
@@ -509,7 +509,7 @@ For speech, start with the first two links. For an example of how a model contro
 - [ ] **For builders** I can explain `ALLOW`, `ASK` and `BLOCK` and ran Exercise 2.
 - [ ] **When comparing OSWorld scores**, I check the tasks, scoring rules, step limit and harness.
 
-Pick a task. Write down what the assistant may do, when it should stop and how you’ll check the result. Take those three notes to the [Capstone](../CAPSTONE.en.md) or choose a path below.
+Pick a task. Note what the assistant may do, when to stop and how you’ll check. Still on a track? Go to your next stop. Finished? Try the [Capstone](../CAPSTONE.en.md) or a role page:
 
 [researcher](../branches/for-researcher.en.md), [developer](../branches/for-developer.en.md), [teacher](../branches/for-teacher.en.md), [knowledge worker](../branches/for-knowledge-worker.en.md), or [everyday user](../branches/for-everyday-users.en.md).
 

@@ -318,7 +318,7 @@ A page that shows everything at once looks hard. Show the titles first, and let 
 - **README**: keep the title and one line outside. Put tables and lists in `<details class="readme-fold" markdown="1">`. Never put the title inside `<summary>`, or GitHub’s outline and links can’t find it. The AI Agent explanation, the three-way choice, and the study time stay open.
 - **Lesson pages**: write normal Markdown and add no folding of your own. The site build opens the introduction and the first `##`, then leaves one line for each later title. Sections that start with `🛡`, `⚠`, or `🛑` always stay open, and so does a section with only a sentence or two. A page with fewer than three `##` titles, or one that takes a minute or two to read, stays whole.
 - **A title must make sense on its own**: before opening it, readers know what the section covers and whether they need it. If the title has a technical term, follow it with a plain phrase.
-- **Give each exercise a clear name**: under a closed title, the site lists the `###` names (only the first three if there are more than four) and drops “Exercise 1:”. Write “How long does it take, and what does it cost?”, not just “Latency”. Put reading that isn’t an exercise in another section, or it lands among those names.
+- **Give each exercise a clear name**: under a closed title, the site lists the `###` names (if there are more than four, the first three and how many are left) and drops “Exercise 1:”. Write “How long does it take, and what does it cost?”, not just “Latency”. Put reading that isn’t an exercise in another section, or it lands among those names.
 - **Use at most eight `###` titles in one section**: with more, the site stops folding the exercises one by one.
 - **Put troubleshooting, costs, and safety notes where readers need them**: next to the step where they get stuck, or under a title of their own if there is a lot. Never after the self-check, because the site folds them away with it.
 - **Start the exercises by saying where to work**: the site folds the entry requirements away, so readers may never open them. Before the first exercise, name the folder and say where to get missing files.
@@ -408,7 +408,7 @@ State only the checked scope and date; do not repeat generic permanence disclaim
 
 > **English** | [繁體中文](./for-X.md)
 
-> [← Back to main path README](../README.en.md) · Branching from end of Stage 7
+> [← Back to the main route](../README.en.md) · Branching from end of Stage 7
 
 ## Use cases
 - bullet 1
@@ -508,7 +508,7 @@ The identity table must distinguish Provider API, Router, Model Runtime, Coding 
 
 ### Internal links
 - Between stages: relative path `[Stage 4](04-agent-frameworks.en.md)`
-- Branch ↔ README: `[← Back to main path](../README.en.md)`
+- Branch ↔ README: `[← Back to the main route](../README.en.md)`
 - Cross-stage repo references: full name + link, not just "as cited earlier"
 
 ### External links

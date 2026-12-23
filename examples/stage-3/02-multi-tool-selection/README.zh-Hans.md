@@ -5,13 +5,13 @@
 # 练习 2：三个工具，选对一个
 
 对应 [C1 — 工具使用与第一个 Agent Loop](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md) 练习 2。
-> 🎓 **学习模式**：先运行提供的 `starter.py`（`python starter.py`），然后只改一个小地方，再重新运行现有测试 `python test.py`。如果测试失败，就撤销或修正这一个改动，再试一次。不需要重命名文件，也不需要重写整份解答。完整方法见 [`docs/HOW_TO_USE.zh-Hans.md`](../../../docs/HOW_TO_USE.zh-Hans.md)。
+> 🎓 按下面的命令装好依赖包，先运行离线测试。只改一个地方，再重新运行测试。文件不需要重命名，也不需要重写整份代码。想看模型怎么回答，再启动本地模型。[教材使用说明](../../../docs/HOW_TO_USE.zh-Hans.md)
 
 > 📚 **先看助手怎么选工具。** 找出三个工具的说明。哪一句让你知道该用 `calculator` 算这道题？
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章节的中文教材。**本练习对应 hello-agents 的 tool-calling / multi-tool dispatch 章节**
-> - [Anthropic Tool Use Cookbook](https://github.com/anthropics/claude-cookbooks/tree/main/tool_use)（单工具→多工具→parallel 完整 notebook）
-> - 完整 references 见 [C1 精选 Projects](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md#-精选-projects)
+> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章节的中文教材。**想多练工具调用，读第七章的 7.5 节（工具系统）**
+> - [Anthropic Tool Use Cookbook](https://github.com/anthropics/claude-cookbooks/tree/main/tool_use)（从一个工具、多个工具到同时调用，都有可以运行的 notebook）
+> - 更多教材看 [C1 精选 Projects](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md#-精选-projects)
 
 
 ## 为什么这题重要
@@ -55,7 +55,8 @@ python starter_anthropic.py
 ✅ 练习 2 通过 — 你已用本机 qwen2.5:3b 跑通 multi-tool selection、$0/run
 ```
 
-## 不花钱验证程序逻辑（mock-based）
+<a id="不花钱验证程序逻辑mock-based"></a>
+## 不花钱验证程序逻辑
 
 ```powershell
 python test.py            # 测本地版 starter.py
@@ -67,33 +68,33 @@ python test_anthropic.py  # 测云端版 starter_anthropic.py
 <a id="两条-path-的-sdk-差异"></a>
 ## 两种版本的 SDK 差异
 
-三个关键差异（其他完全一样）：
+只有三个地方不一样：
 
 | 部分 | 云端版（Anthropic） | 本地版（OpenAI-compat / Ollama） |
 |---|---|---|
-| Schema 包法 | `tools=[{name, description, input_schema}, ...]` | `tools=[{"type": "function", "function": {name, description, parameters}}, ...]` |
-| 抓 tool call | `resp.content[i].type == "tool_use"` | `resp.choices[0].message.tool_calls[i]` |
-| input 格式 | `call.input` 是 dict（自动 parse） | `call.function.arguments` 是 JSON string、要 `json.loads(...)` |
+| 工具规格怎么包 | `tools=[{name, description, input_schema}, ...]` | `tools=[{"type": "function", "function": {name, description, parameters}}, ...]` |
+| 从哪里读到工具调用 | `resp.content[i].type == "tool_use"` | `resp.choices[0].message.tool_calls[i]` |
+| 参数的格式 | `call.input` 已经是字典（dict） | `call.function.arguments` 是 JSON 字符串，要先用 `json.loads(...)` 解开 |
 
 **比较模型时**，请使用相同的提示词、工具规格和测试题。记录各模型选对工具的比例，也看看它们容易在哪些题目选错。
 
 ## 容易踩坑
 
-多工具选择最常见的错误是 description 写得太像“一般说明文档”，而不是“给模型做决策的判断规则”：
+工具一多，最常出错的是说明（`description`）。它要告诉模型**什么时候该用这个工具**，不是只介绍工具是什么：
 
-- `calendar_lookup` 描述只说“日历”就会跟 `web_search` 边界模糊；明写“查特定日期事件”才好
-- `web_search` 适合“外部 / 近期 / 不确定信息”、`calculator` 只处理算式；边界写越清楚、模型越少误判
-- 不同模型对 description 质量的反应可能不同；不要认定哪一个一定更稳，用同一组固定 eval 实测
+- `calendar_lookup` 只写“日历”，模型可能改用 `web_search`。写成“查某一天有什么行程”就清楚了
+- `web_search` 查外面的、最近的、不确定的事；`calculator` 只算算式。分工写得越清楚，模型越不容易选错
+- 同一份说明，不同模型的反应可能不一样。先别猜哪个比较准，用同一组题目测一次
 
 ## 想看更聪明的答案？
 
-默认用固定 ID `claude-haiku-4-5-20251001`。想比较 sonnet 时：
+默认用固定的型号 `claude-haiku-4-5-20251001`。想比较 Sonnet 时：
 
 ```powershell
 $env:MODEL = "claude-sonnet-5"; python starter_anthropic.py
 ```
 
-或在本地版换 `qwen2.5:7b`；行为和成本要用固定 eval 实测：
+本机版可以换成 `qwen2.5:7b`。换完用同一组题目再测一次：
 
 ```powershell
 $env:MODEL = "qwen2.5:7b"; python starter.py
@@ -103,6 +104,6 @@ $env:MODEL = "qwen2.5:7b"; python starter.py
 
 ## 延伸
 
-- **加更多 tool**：在 `TOOLS_SPEC`、`TOOL_IMPL` 和 `TOOL_FIELDS` 各补一笔
-- **改成多轮 ReAct**：把单轮 call 包进 while loop，看 [`../03-react-from-scratch/`](../03-react-from-scratch/)
-- **schema 细节**：看 [`../06-schema-design/`](../06-schema-design/) 比较 bad / good schema 对选择正确率的影响
+- **多加几个工具**：在 `TOOLS_SPEC`、`TOOL_IMPL` 和 `TOOL_FIELDS` 各补一条
+- **改成做一步、看一步（ReAct）**：把“只问模型一次”改成循环，看 [`../03-react-from-scratch/`](../03-react-from-scratch/)
+- **工具规格怎么写**：看 [`../06-schema-design/`](../06-schema-design/)，比较写得清楚和不清楚时，模型选对几次

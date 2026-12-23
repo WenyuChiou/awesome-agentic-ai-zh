@@ -148,7 +148,7 @@ git commit -m "Add project rules"
 <a id="动手练习-cli-6用-skill-检查讲义链接"></a><a id="动手练习-cli-6把重复-review-做成-skill"></a>
 ### 练习 2：把“分享前检查”做成 Skill
 
-想把 `shopping-list` 传给家人，要先看三件事。说明文件提到的文件都在吗？有没有私人资料？有没有改了忘记存档？
+想把 `shopping-list` 传给家人，要先看三件事。说明文件提到的文件都在吗？有没有个人信息？有没有改了忘记存档？
 
 这些步骤偶尔才用，**可以做成 Skill**。
 
@@ -166,7 +166,7 @@ name: share-check
 description: >-
   要把项目分享给别人前，
   检查文件齐不齐、
-  有没有私人资料。
+  有没有个人信息。
 ---
 
 只读，不改文件、不上传。
@@ -222,7 +222,7 @@ git commit -m "Add share-check skill"
 <a id="动手练习-cli-8做一张-portable-prompt-对照卡"></a><a id="cli-8"></a>
 ### 练习 3：换一个助手，做法带着走
 
-换工具时，**内容可以沿用，文件名和位置要换**。这种能带着走的写法，叫**可携式提示词（Portable Prompt）**。
+换工具时，**内容可以沿用，文件名和位置要换**。这种能带着走的写法，叫**可移植提示词（Portable Prompt）**。
 
 选做。把同一份规则和 Skill 放到另一个助手读得到的位置，重做练习 2 的第 ③、④ 步。
 
@@ -274,7 +274,7 @@ git commit -m "Add share-check skill"
 <tr><td><div data-field="entry"><strong><img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="middle" /> OpenCode Agent Skills</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 文件位置、字段和权限</div><div data-field="when"><strong>适用：</strong> 创建 OpenCode 的 Skill</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://opencode.ai/docs/skills/">官方文档</a></div></td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">标准和易读范例</th><td><div data-field="entry"><strong>Agent Skills specification</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 一个 Skill 要有哪些字段</div><div data-field="when"><strong>适用：</strong> 想在别的工具沿用步骤</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://agentskills.io/specification">标准</a></div></td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">标准和易读示例</th><td><div data-field="entry"><strong>Agent Skills specification</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 一个 Skill 要有哪些字段</div><div data-field="when"><strong>适用：</strong> 想在别的工具沿用步骤</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://agentskills.io/specification">标准</a></div></td></tr>
 <tr><td><div data-field="entry"><strong><code>claude-plugins-official</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 官方插件怎么收录 Skill</div><div data-field="when"><strong>适用：</strong> 想分享自己的 Skill</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/anthropics/claude-plugins-official">GitHub repo</a></div></td></tr>
 <tr><td><div data-field="entry"><strong><code>skills</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 开发者怎么写短步骤</div><div data-field="when"><strong>适用：</strong> 比较不同写法</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/mattpocock/skills">GitHub repo</a></div></td></tr>
 <tr><td><div data-field="entry"><strong><code>superpowers</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 怎么把工作拆成几个 Skill</div><div data-field="when"><strong>适用：</strong> 已经做过第一个 Skill</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/obra/superpowers">GitHub repo</a></div></td></tr>
@@ -301,7 +301,7 @@ git commit -m "Add share-check skill"
 
 - [ ] 我分得清只讲一次的话、每次要守的规则、需要时才用的 Skill。
 - [ ] 开新对话后，我没重讲规则，助手还是自己跑了测试。
-- [ ] `share-check` 找出了不存在的 `menu.txt`，也没有改到文件。
+- [ ] `share-check` 找出了不存在的 `menu.txt`，也没有改动文件。
 - [ ] 规则文件和 Skill 都用 Git 存好了。
 
 食谱文件放在别的文件夹，助手读得到吗？能不能只让它读那一个？到 [B4](../../stages/05-claude-code-ecosystem.zh-Hans.md) 接上去。

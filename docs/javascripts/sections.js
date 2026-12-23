@@ -10,7 +10,10 @@
   // Open everything around the linked place, then bring it into view.
   function reveal(move = false) {
     let target = null;
-    try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { return; }
+    try {
+      const name = decodeURIComponent(location.hash.slice(1));
+      target = document.getElementById(name) || document.getElementsByName(name)[0]; // Stage 1 names some of its targets.
+    } catch { return; }
     if (!target?.closest(".md-content")) return;
     // A link target on a line of its own names the box right below it.
     const line = target.closest("p");

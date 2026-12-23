@@ -8,7 +8,7 @@
 
 <!-- freshness: canonical=tracks/cli/A1-cli-intro.md; verified_on=2026-12-18; scope=cli-tools,access,permissions,maintenance; max_age_days=90 -->
 
-小安写了一个列买菜清单的程序。照着说明文件打指令，画面却说找不到文件。哪里写错了？
+小安写了一个列买菜清单的程序。照着说明文件打指令，屏幕上却说找不到文件。哪里写错了？
 
 这一站请助手进文件夹找原因，只改那一行，再练习还原。**不用会写程序。** 先[拿到练习文件夹](#practice-copy)，或先看[从哪里打开助手](#choose-cli)。
 
@@ -72,7 +72,7 @@
 - **Google**　<img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> [Antigravity CLI 模式](https://antigravity.google/docs/cli/modes/)、<img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="middle" /> [Gemini CLI 规划模式](https://geminicli.com/docs/cli/plan-mode/)
 
 <details markdown="1">
-<summary>还没选工具？依账号挑一个</summary>
+<summary>还没选工具，或没有这些账号？依手边条件挑一个</summary>
 
 <table align="center">
 <thead>
@@ -84,7 +84,7 @@
 <tr><th scope="row">GitHub 账号</th><td><a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli"><img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="middle" /> GitHub Copilot</a>，先确认你的方案能不能用。</td></tr>
 <tr><th scope="row">个人 Google 账号</th><td><a href="https://antigravity.google/product/antigravity-cli"><img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> Antigravity CLI</a><br>免费版、Plus、Google AI Pro 和 Ultra 都能选 <a href="https://antigravity.google/docs/models/">Gemini Helium</a>。先试默认的 High。</td></tr>
 <tr><th scope="row">已有 Gemini CLI 使用权</th><td><a href="https://geminicli.com/docs/"><img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="middle" /> Gemini CLI</a><br>先确认公司的 Code Assist 授权，或原有的付费 API 密钥、Vertex AI 设置是否仍可用。</td></tr>
-<tr><th scope="row">想自己选模型服务</th><td><a href="https://opencode.ai/docs/">OpenCode</a>、<a href="https://goose-docs.ai/">goose</a>、<a href="https://aider.chat/docs/">Aider</a>、<a href="https://docs.pi.dev/latest">Pi</a></td></tr>
+<tr><th scope="row">想自己选模型服务，或申请不到上面的账号</th><td><a href="https://opencode.ai/docs/">OpenCode</a>、<a href="https://goose-docs.ai/">goose</a>、<a href="https://aider.chat/docs/">Aider</a>、<a href="https://docs.pi.dev/latest">Pi</a></td></tr>
 <tr><th scope="row">想在自己电脑跑模型</th><td><a href="https://ollama.com/">Ollama</a>，还要搭配上面的助手才能改文件。</td></tr>
 </tbody>
 </table>
@@ -101,7 +101,7 @@
 
 **① 拿到练习文件夹。** 下载 [shopping-list.zh-Hans.zip](../../examples/shopping-list/shopping-list.zh-Hans.zip)，解压缩后放到桌面。**压缩包先别删**，还原要用。
 
-打开要看得到说明文件 `README.txt`、程序 `shopping.py` 和测试 `test_shopping.py`。Windows 常多包一层文件夹，用里面那层。这一站只改说明文件。
+打开要看得到说明文件 `README.txt`、程序 `shopping.py` 和测试 `test_shopping.py`。Windows 常多包一层文件夹，用里面那层。
 
 <a id="permission-modes"></a>
 **② 只开这个文件夹，设成只读。** 光说“先别改”挡不住它，要在设置里选。用终端的话，先输入 `cd` 和一个空格，把文件夹拖进窗口，按 Enter。
@@ -111,7 +111,7 @@
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="middle" /> Claude Code | `claude --permission-mode plan` |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> Codex CLI | `codex --sandbox read-only --ask-for-approval never` |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> ChatGPT 桌面版的 Codex | 输入 `/plan`，打开 plan mode |
-| <img class="aaz-brand-icon" src="../../resources/ui/brands/grok.png" alt="" width="24" height="24" align="middle" /> Grok Build（原 Cursor） | 对话框选 **Ask** |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/grok.png" alt="" width="24" height="24" align="middle" /> Grok Build（原 Cursor） | 对话框选 **Ask**（终端按 `Shift+Tab`） |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="middle" /> Copilot（VS Code） | 助手选 **Ask** |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="middle" /> Copilot CLI | 按 `Shift+Tab`，切到 plan mode |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="middle" /> OpenCode | 按 `Shift+Tab`，切到 **Plan**（1.x 版按 `Tab`） |
@@ -144,7 +144,7 @@ README.txt 哪一行
 - **OpenCode** 默认可以读写工作文件夹以外的地方。
 - **ChatGPT 桌面版**和 **Antigravity** 的 `/plan` 是请它先提做法，再动手。[ChatGPT](https://learn.chatgpt.com/docs/reference/slash-commands) 和 [Antigravity](https://antigravity.google/docs/plan) 的说明都没有说会锁住文件。
 
-所以练习文件夹只放范例，别放密码和真实资料。
+所以练习文件夹只放示例，别放密码和真实资料。
 
 </details>
 
@@ -158,7 +158,7 @@ README.txt 哪一行
 | 助手 | 怎么换 | 改文件前会先问你吗 |
 |:---|:---|:---|
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="middle" /> Claude Code | 它在问计划的话，先按 `Esc`。再按 `Shift+Tab`，直到出现 `manual mode on` | 会 |
-| <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> Codex CLI | 输入 `/permissions`，选 **Read Only** | 会，你同意才改。一次可能改好几处 |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> Codex CLI | 输入 `/permissions`，选 **Read Only** | 会，只是名字像只读。一次可能改好几处 |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> ChatGPT 桌面版的 Codex | 再输入一次 `/plan` | 不会 |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/grok.png" alt="" width="24" height="24" align="middle" /> Grok Build（原 Cursor） | 改选 **Agent** | 不会 |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="middle" /> Copilot（VS Code） | 改选 **Agent** | 不会 |
@@ -168,7 +168,7 @@ README.txt 哪一行
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> Antigravity CLI | 按 `Shift+Tab`，直到右下角没有模式的字 | 会 |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="middle" /> Gemini CLI | 按 `Shift+Tab`，切到 Default | 会 |
 
-会先问的，看清楚只有一行，再按同意。不会先问的，改完照第 ③ 步检查，不对就照第 ④ 步还原。
+会先问的，看清楚只有一行再同意。不会先问的，改完照第 ③ 步检查，不对就照第 ④ 步还原。
 
 <details markdown="1">
 <summary>想重新开一个对话？</summary>

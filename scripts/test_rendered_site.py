@@ -749,6 +749,8 @@ def test_a_long_lesson_opens_with_its_first_section_and_one_line_for_the_others(
         (2, "📌 目標", True), (2, "🧪 練習", False), (2, "🛡 安全提醒", True), (2, "🛑 先停下來", True), (2, "✅ 檢查", False),
     ]
     assert html.index("一句開場") < html.index("展開全部段落") < html.index("<details")
+    # Without JavaScript the button cannot work, so it stays out of sight until the script shows it.
+    assert re.search(r'<button type="button"[^>]*\shidden>', html)
     assert html.count("<p>內容</p>") == page.count("<p>內容</p>")
     assert "Open every section" in hooks.fold_sections(page, locale="en")
     # Two sections or a page that takes a minute stay whole. Old link targets do not make it longer.
@@ -812,8 +814,8 @@ def test_the_home_page_says_what_a_section_is_for_before_it_opens():
 @pytest.mark.parametrize("steps,names", [
     (["練習 1：先看，不改", "練習 2：改一行，再還原"], ["先看，不改", "改一行，再還原"]),
     (["A1 · 交代事情", "A2 · 連接", "A3 · 做成 Skill", "A4 · 串起來"], ["交代事情", "連接", "做成 Skill", "串起來"]),
-    # Four names at most. The dots say there is more.
-    ([f"練習 {n}：第 {n} 題" for n in range(1, 6)], ["第 1 題", "第 2 題", "第 3 題…"]),
+    # Four names at most. With more steps, the fourth line counts the rest.
+    ([f"練習 {n}：第 {n} 題" for n in range(1, 6)], ["第 1 題", "第 2 題", "第 3 題", "還有 2 個"]),
     (["Core exercise 1: open one page", "Option B: Show &amp; tell"], ["Open one page", "Show &amp; tell"]),
     (['🪞 反思 ⭐ 選讀<a class="headerlink" href="#x">¶</a>', "<code>pytest</code> 怎麼看"], ["反思", "pytest 怎麼看"]),
     # A number that belongs to the name stays.
@@ -831,10 +833,72 @@ def test_a_closed_section_names_its_first_exercises(steps, names):
     assert "aaz-fold__hint--steps" not in html
 
 
+@pytest.mark.parametrize("locale,rest", [("zh-Hans", "还有 3 个"), ("en", "3 more")])
+def test_a_closed_section_counts_the_other_steps_in_its_own_language(locale, rest):
+    step = "".join(f"<h3>Step {n}</h3>\n<p>…</p>\n" for n in range(1, 7))
+    assert f"<span>{rest}</span>" in hooks.fold_sections(_lesson("a", "b", "c", step=step), locale=locale)
+
+
 @pytest.mark.parametrize("broken", ("<div><p>內容</p>", "<p>內容</p></div>", "<ul><li>內容</ul>"))
 def test_a_page_with_broken_html_stops_the_build(broken):
     with pytest.raises(ValueError, match="unclosed|unexpected"):
         hooks.fold_sections(_lesson("一", "二", "三", step=broken), locale="zh-TW")
+
+
+def test_a_page_the_build_cannot_fold_is_named_in_the_error():
+    page = SimpleNamespace(
+        file=SimpleNamespace(src_path="stages/x.md"), url="stages/x/",
+        content=_lesson("一", "二", "三") + "<table>\n<tr><td>蛋<td>12\n</table>\n",
+    )
+    with pytest.raises(ValueError, match=r"stages/x\.md: unexpected </table>"):
+        hooks.on_page_context({}, page=page, config=None, nav=None)
+
+
+@pytest.mark.parametrize("locale", ["en", "zh-Hans"])
+def test_the_examples_page_links_the_kit_in_its_own_language(locale):
+    # MkDocs has already turned shopping-list.en.zip into this page's own shopping-list.zip.
+    link = '<a href="shopping-list/shopping-list.zip">kit</a>'
+    html = hooks.rewrite_local_html_links(
+        link, src_path=f"examples/README.{locale}.md", page_url=f"{locale}/examples/")
+    assert 'href="shopping-list/shopping-list.zip"' in html
+    assert f'download="shopping-list.{locale}.zip"' in hooks.name_kit_downloads(html, locale=locale)
+
+
+@pytest.mark.parametrize("suffix", ["", ".en", ".zh-Hans"])
+def test_a_back_link_opens_the_home_page_of_the_site(suffix):
+    # On GitHub the way back is the README. The site has its own front page, with the course map.
+    page = SimpleNamespace(file=SimpleNamespace(src_path=f"branches/for-teacher{suffix}.md"))
+    source = f"[← Back](../README{suffix}.md) · [License](../README{suffix}.md#license)"
+    assert hooks.on_page_markdown(source, page=page, config=None, files=None) == (
+        f"[← Back](../index{suffix}.md) · [License](../about{suffix}.md#license)"
+    )
+
+
+@pytest.mark.parametrize("label,parts", [
+    # The browser breaks at <wbr>, at punctuation, or, in a name with neither, before the last four characters.
+    ("要讓助手讀取我的檔案嗎？", "要讓助手讀取我的<wbr>檔案嗎？"),
+    ("練習 6：請本機模型解釋一個新名詞", "練習 6：請本機模型解釋[一個新名詞]"),
+    ("4. 重新證明每個外加步驟是否還值得", "4.~重新證明每個外加步驟[是否還值得]"),
+    ("練習 1：從 100 句話找出意思最接近的 5 句", "練習 1：從 100~句話找出意思最接近的 5~句"),
+    ("練習 2：Few-Shot（給例子）", "練習 2：[Few-Shot]（給例子）"),
+    ("Exercise 2 (Track C): Check first", "Exercise 2 ([Track C]): Check first"),
+    ("B4 — 接工具", "B4~— 接工具"),
+    ("上線：Approval／Recovery", "上線：Approval^／<wbr>Recovery"),
+])
+def test_a_long_menu_entry_breaks_between_words(label, parts):
+    html = hooks.break_menu_labels_between_phrases(f'<span class="md-ellipsis">\n  {label}\n</span>')
+    text = re.search(r'<span class="md-ellipsis">\n(.*)</span>', html, re.S)[1]
+    shown = re.sub(r'<span class="aaz-menu-word">(.*?)\s*</span>', r"[\1]", text, flags=re.S)
+    assert shown.replace("\u00a0", "~").replace("\u2060", "^").strip() == parts
+
+
+def test_a_role_page_keeps_the_english_name_on_its_own_line():
+    page = SimpleNamespace(url="branches/for-teacher/", file=SimpleNamespace(src_path="branches/for-teacher.md"))
+    title = '<h1 id="x">教師延伸路線（For Teachers / Educators）<a class="headerlink" href="#x">¶</a></h1>'
+    html = hooks.on_page_content(title, page=page, config=None, files=None)
+    assert '<span class="aaz-chapter-subtitle">For Teachers / Educators</span>' in html
+    # Search results and copied text still read as before.
+    assert re.sub("<[^>]+>", "", html) == re.sub("<[^>]+>", "", title)
 
 
 @pytest.mark.parametrize("locale,suffix,prefix", [
@@ -868,10 +932,12 @@ def test_model_reference_uses_native_fragment_navigation(suffix: str) -> None:
         url="stages/01-llm-basics/",
         file=SimpleNamespace(src_path=f"stages/01-llm-basics{suffix}.md"),
     )
-    jump = '<a href="#user-content-model-reference">Models</a>'
+    jump = '<a href="#user-content-model-reference">Models</a><a href="#user-content-practice-1-local">Exercise 1</a>'
     next_link = '<a href="../02-prompt-engineering/">Next</a>'
     rendered = hooks.on_page_content(jump + next_link, page=page, config=None, files=None)
     assert '<a href="#user-content-model-reference" target="_self">Models</a>' in rendered
+    # Exercise 1 sits in a closed section, so its link has to open that section too.
+    assert '<a href="#user-content-practice-1-local" target="_self">Exercise 1</a>' in rendered
     assert next_link in rendered
 
 

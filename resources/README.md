@@ -58,7 +58,7 @@
 <tr><td align="left"><a href="agent-memory.md">記憶</a></td><td align="left">決定哪些資訊下次可以沿用、哪些該刪掉。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">開發</th><td align="left"><a href="agent-paradigms.md">執行環境</a></td><td align="left">比較在自己電腦和雲端執行任務的差別。</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">開發</th><td align="left"><a href="agent-paradigms.md">工具怎麼分</a></td><td align="left">看一個工具能做什麼、在哪裡用、在哪裡執行。</td></tr>
 <tr><td align="left"><a href="schema-design-cheatsheet.md">工具說明</a></td><td align="left">助手選錯工具時，檢查名稱、用途和輸入。</td></tr>
 <tr><td align="left"><a href="subagent-cookbook.md">分工範例</a></td><td align="left">試著把一項小任務交給子助手（Subagent）。</td></tr>
 <tr><td align="left"><a href="subagent-advanced.md">進階分工</a></td><td align="left">兩個助手重複做同一件事時，重新劃分工作。</td></tr>

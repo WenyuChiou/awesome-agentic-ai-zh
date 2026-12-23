@@ -20,7 +20,7 @@
 cd examples/stage-3/03-react-from-scratch
 ```
 
-按[该题 README](../examples/stage-3/03-react-from-scratch/README.zh-Hans.md) 安装依赖包，下载并启动 Ollama 模型。准备好后，先跑离线测试，再跑程序：
+按[该题 README](../examples/stage-3/03-react-from-scratch/README.zh-Hans.md) 安装依赖包。先跑离线测试，不用模型。想看模型怎么回答，再启动 Ollama，跑第二行：
 
 ```powershell
 python test.py
@@ -87,7 +87,7 @@ python starter.py
 2. 用 `git diff` 看刚才改了什么。用 ZIP 下载的话，和原本的文件比一比。只还原自己最后改的地方，再跑一次测试。
 3. 读 README 的成功条件、常见问题与该题测试名称。
 4. 如果助手选错工具，请参考 `examples/stage-5/tool-calling-tutor/`。
-5. 还是找不到原因？可以在 GitHub 开 Issue 提问。附上命令、错误信息、环境版本和相关的修改片段。不要贴 API key 或私人资料。
+5. 还是找不到原因？可以在 GitHub 开 Issue 提问。附上命令、错误信息、环境版本和相关的修改片段。不要贴 API key 或个人信息。
 
 一次只改一个地方，下次看到不同的结果，就比较容易知道该从哪里查起。
 

@@ -72,7 +72,7 @@
 - **Google**　<img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> [Antigravity CLI 模式](https://antigravity.google/docs/cli/modes/)、<img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="middle" /> [Gemini CLI 規劃模式](https://geminicli.com/docs/cli/plan-mode/)
 
 <details markdown="1">
-<summary>還沒選工具？依帳號挑一個</summary>
+<summary>還沒選工具，或沒有這些帳號？依手邊條件挑一個</summary>
 
 <table align="center">
 <thead>
@@ -84,7 +84,7 @@
 <tr><th scope="row">GitHub 帳號</th><td><a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli"><img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="middle" /> GitHub Copilot</a>，先確認你的方案能不能用。</td></tr>
 <tr><th scope="row">個人 Google 帳號</th><td><a href="https://antigravity.google/product/antigravity-cli"><img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> Antigravity CLI</a><br>免費版、Plus、Google AI Pro 和 Ultra 都能選 <a href="https://antigravity.google/docs/models/">Gemini Helium</a>。先試預設的 High。</td></tr>
 <tr><th scope="row">已有 Gemini CLI 使用權</th><td><a href="https://geminicli.com/docs/"><img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="middle" /> Gemini CLI</a><br>先確認公司的 Code Assist 授權，或原有的付費 API 金鑰、Vertex AI 設定是否仍可用。</td></tr>
-<tr><th scope="row">想自己選模型服務</th><td><a href="https://opencode.ai/docs/">OpenCode</a>、<a href="https://goose-docs.ai/">goose</a>、<a href="https://aider.chat/docs/">Aider</a>、<a href="https://docs.pi.dev/latest">Pi</a></td></tr>
+<tr><th scope="row">想自己選模型服務，或申請不到上面的帳號</th><td><a href="https://opencode.ai/docs/">OpenCode</a>、<a href="https://goose-docs.ai/">goose</a>、<a href="https://aider.chat/docs/">Aider</a>、<a href="https://docs.pi.dev/latest">Pi</a></td></tr>
 <tr><th scope="row">想在自己電腦跑模型</th><td><a href="https://ollama.com/">Ollama</a>，還要搭配上面的助手才能改檔。</td></tr>
 </tbody>
 </table>
@@ -101,7 +101,7 @@
 
 **① 拿到練習資料夾。** 下載 [shopping-list.zip](../../examples/shopping-list/shopping-list.zip)，解壓縮後放到桌面。**壓縮檔先別刪**，還原要用。
 
-打開要看得到說明檔 `README.txt`、程式 `shopping.py` 和測試 `test_shopping.py`。Windows 常多包一層資料夾，用裡面那層。這一站只改說明檔。
+打開要看得到說明檔 `README.txt`、程式 `shopping.py` 和測試 `test_shopping.py`。Windows 常多包一層資料夾，用裡面那層。
 
 <a id="permission-modes"></a>
 **② 只開這個資料夾，設成唯讀。** 光說「先別改」擋不住它，要在設定裡選。用終端機的話，先輸入 `cd` 和一個空格，把資料夾拖進視窗，按 Enter。
@@ -111,7 +111,7 @@
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="middle" /> Claude Code | `claude --permission-mode plan` |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> Codex CLI | `codex --sandbox read-only --ask-for-approval never` |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> ChatGPT 桌面版的 Codex | 輸入 `/plan`，打開 plan mode |
-| <img class="aaz-brand-icon" src="../../resources/ui/brands/grok.png" alt="" width="24" height="24" align="middle" /> Grok Build（原 Cursor） | 對話框選 **Ask** |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/grok.png" alt="" width="24" height="24" align="middle" /> Grok Build（原 Cursor） | 對話框選 **Ask**（終端機按 `Shift+Tab`） |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="middle" /> Copilot（VS Code） | 助手選 **Ask** |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="middle" /> Copilot CLI | 按 `Shift+Tab`，切到 plan mode |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="middle" /> OpenCode | 按 `Shift+Tab`，切到 **Plan**（1.x 版按 `Tab`） |
@@ -158,7 +158,7 @@ README.txt 哪一行
 | 助手 | 怎麼換 | 改檔前會先問你嗎 |
 |:---|:---|:---|
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="middle" /> Claude Code | 它在問計畫的話，先按 `Esc`。再按 `Shift+Tab`，直到出現 `manual mode on` | 會 |
-| <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> Codex CLI | 輸入 `/permissions`，選 **Read Only** | 會，你同意才改。一次可能改好幾處 |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> Codex CLI | 輸入 `/permissions`，選 **Read Only** | 會，只是名字像唯讀。一次可能改好幾處 |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> ChatGPT 桌面版的 Codex | 再輸入一次 `/plan` | 不會 |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/grok.png" alt="" width="24" height="24" align="middle" /> Grok Build（原 Cursor） | 改選 **Agent** | 不會 |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="middle" /> Copilot（VS Code） | 改選 **Agent** | 不會 |
@@ -168,7 +168,7 @@ README.txt 哪一行
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> Antigravity CLI | 按 `Shift+Tab`，直到右下角沒有模式的字 | 會 |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="middle" /> Gemini CLI | 按 `Shift+Tab`，切到 Default | 會 |
 
-會先問的，看清楚只有一行，再按同意。不會先問的，改完照第 ③ 步檢查，不對就照第 ④ 步還原。
+會先問的，看清楚只有一行再同意。不會先問的，改完照第 ③ 步檢查，不對就照第 ④ 步還原。
 
 <details markdown="1">
 <summary>想重新開一個對話？</summary>
@@ -197,7 +197,7 @@ README.txt 哪一行
 
 很多助手也有撤銷按鈕，但執行過的指令救不回來。
 
-**⑤ 再改一次，這次留著。** 重貼第 ② 步那段，再檢查一次。下一站會接著用。
+**⑤ 再改一次，這次留著。** 重貼第 ② 步那段，再檢查一次。下一站接著用。
 
 <a id="cli-2下次還要提醒它別猜時間嗎"></a><a id="cli-2"></a>
 <a id="動手練習-cli-2讓專案規則被正確讀到"></a>

@@ -54,6 +54,8 @@ _LANGUAGE_SWITCHER_LINE = re.compile(
 # they resolve on the site. A leading `examples/` breaks the `(?:\.\./)*`
 # prefix match, so examples/.../README.md links are left untouched.
 _README_LINK = re.compile(r'(\]\((?:\.\./)*)README((?:\.en|\.zh-Hans)?\.md)')
+# "← Back to the main route" means the front page: the README on GitHub, the home page here.
+_BACK_LINK = re.compile(r"(\[← [^\]]+\]\((?:\.\./)*)README((?:\.en|\.zh-Hans)?\.md\))")
 _HTML_LINK = re.compile(
     r'(?P<prefix><a\b[^>]*?\bhref\s*=\s*)(?P<quote>["\'])'
     r'(?P<href>[^"\']+)(?P=quote)',
@@ -449,6 +451,15 @@ def rewrite_local_html_links(
             if parsed.fragment:
                 rewritten += f"#{parsed.fragment}"
         elif (
+            source_locale != "zh-TW"
+            and repo_target.is_file()
+            and target.startswith("examples/shopping-list/")
+            and repo_target.suffix == ".zip"
+        ):
+            # Each language has its own kit, and MkDocs already points this link at it.
+            # Resolving it again from the source folder would find the zh-TW kit.
+            return match.group(0)
+        elif (
             repo_target.is_file()
             and target.startswith(("examples/capstone/quotation-review/", "examples/shopping-list/"))
             and repo_target.suffix in {".zip", ".txt"}
@@ -729,6 +740,7 @@ def on_nav(nav, *, config, files):
 def on_page_markdown(markdown: str, *, page, config, files) -> str:
     src = (getattr(page.file, "src_path", "") or "").replace("\\", "/")
     basename = src.rsplit("/", 1)[-1]
+    markdown = _BACK_LINK.sub(r"\1index\2", markdown)
     markdown = _README_LINK.sub(r"\1about\2", markdown)
     if src in {"about.md", "about.en.md", "about.zh-Hans.md"}:
         markdown = drop_docs_site_pointer(markdown)
@@ -788,6 +800,14 @@ def _chapter_title(match: re.Match) -> str:
     return heading
 
 
+def _role_title(match: re.Match) -> str:
+    """Put the English name of a role on its own line, instead of breaking inside its brackets."""
+    return (
+        f'{match[1]}<span class="aaz-title-separator">（</span>'
+        f'<span class="aaz-chapter-subtitle">{match[2]}</span><span class="aaz-title-separator">）</span>'
+    )
+
+
 def name_kit_downloads(html: str, *, locale: str) -> str:
     """Save a translated practice kit under the name its lesson tells readers to keep.
 
@@ -796,7 +816,7 @@ def name_kit_downloads(html: str, *, locale: str) -> str:
     if locale == "zh-TW":
         return html
     return re.sub(
-        r'(<a href="[^"]*examples/shopping-list/shopping-list\.zip")',
+        r'(<a href="(?:[^"]*/)?shopping-list/shopping-list\.zip")',
         rf'\1 download="shopping-list.{locale}.zip"',
         html,
     )
@@ -948,6 +968,29 @@ def break_titles_between_phrases(html: str) -> str:
     )
 
 
+_MENU_LABEL = re.compile(r'(<span class="md-ellipsis">)([^<]+)(?=</span>)')
+# The last four characters of a long Chinese name. 是否 and 一個 are not cut in half to get there.
+_MENU_END = re.compile(
+    "(?<=[\u4e00-\u9fff]{4})(?:是(?=否)|一(?=[個个]))?[\u4e00-\u9fff]{3}[\u4e00-\u9fff？！）]\\s*\\Z"
+)
+_SHORT_HYPHEN = re.compile(r"(?<![\w-])[A-Za-z]{2,7}-[A-Za-z]{2,7}(?![\w-])")
+
+
+def break_menu_labels_between_phrases(output: str) -> str:
+    """A long menu entry reads 要讓助手讀取我的 / 檔案嗎？, and never leaves the ？ on a line of its own."""
+
+    def replace(match: re.Match[str]) -> str:
+        # "1." and 100 句 stay together, and no line starts with a dash or a slash.
+        label = re.sub(r"(?<=\d\.) ", "\u00a0", match[2].replace(" — ", "\u00a0— "))
+        label = _NUMBER_AND_UNIT.sub(lambda unit: unit[0].replace(" ", "\u00a0"), label)
+        label = _TITLE_PHRASE.sub("<wbr>", label).replace("／", "\u2060／<wbr>")
+        for word in (_SHORT_HYPHEN, _TRACK, _MENU_END):
+            label = word.sub(r'<span class="aaz-menu-word">\g<0></span>', label)
+        return match[1] + label
+
+    return _MENU_LABEL.sub(replace, output)
+
+
 def on_page_content(html: str, *, page, config, files) -> str:
     from mkdocs.utils import get_relative_url
 
@@ -978,12 +1021,9 @@ def on_page_content(html: str, *, page, config, files) -> str:
             # Keep heading permalinks, explicit targets and cross-page links intact.
             html = re.sub(r'<a href="(#[^"]+)">(?!¶</a>)', r'<a href="\1" target="_self">', html)
         if stem == "stages/01-llm-basics":
-            # Let the browser reveal the nested details and scroll on repeat visits.
-            # Material's instant navigation can restore the preceding heading instead.
-            html = html.replace(
-                '<a href="#user-content-model-reference">',
-                '<a href="#user-content-model-reference" target="_self">',
-            )
+            # These links name an <a name>, and instant navigation looks for an id. Let the
+            # browser follow them; sections.js opens the closed details around the target.
+            html = re.sub(r'<a href="(#user-content-[^"]+)">', r'<a href="\1" target="_self">', html)
         if stem.startswith(("stages/", "tracks/cli/")):
             # The station comes first: "Stage 2", "B4", "Shared by B and C", "Optional".
             # Leave headings with inline markup alone. Material owns their permalink.
@@ -993,6 +1033,8 @@ def on_page_content(html: str, *, page, config, files) -> str:
                 html,
                 count=1,
             )
+        if stem.startswith("branches/"):
+            html = re.sub(r"(<h1\b[^>]*>[^<（]+)（(For [^<）]+)）", _role_title, html, count=1)
         icon = _PAGE_TITLE_ICONS.get(stem)
         if icon:
             badge = f'<span class="aaz-glyph aaz-title-glyph aaz-glyph--{icon}" aria-hidden="true"></span>'
@@ -1046,6 +1088,7 @@ _FOLD_LABELS = {
     "zh-Hans": ("展开全部段落", "收起全部段落"),
     "en": ("Open every section", "Close every section"),
 }
+_MORE_STEPS = {"zh-TW": "還有 {} 個", "zh-Hans": "还有 {} 个", "en": "{} more"}
 _VOID_TAGS = frozenset("area base br col embed hr img input link meta source track wbr".split())
 _LANDING = '<div class="aaz-landing">'
 # An old anchor sits on the line above its heading. It has to open that heading's section.
@@ -1122,7 +1165,7 @@ _STEP_NUMBER = re.compile(
 _PICTOGRAPH = re.compile("[\U0001f300-\U0001faff\u2600-\u27bf\u2b50\ufe0f]")
 
 
-def _preview(body: str) -> str:
+def _preview(body: str, *, locale: str) -> str:
     """Name the first steps inside a section, so a reader can decide before opening it."""
     names = []
     for title, _ in _sections(body, "h3")[1]:
@@ -1135,7 +1178,7 @@ def _preview(body: str) -> str:
     if len(names) < 2:
         return ""
     if len(names) > 4:
-        names[2:] = [names[2] + "…"]
+        names[3:] = [_MORE_STEPS[locale].format(len(names) - 3)]
     # One box for each name, so a long one can use a second line on a phone.
     return "".join(f"<span>{html_lib.escape(name, quote=False)}</span>" for name in names)
 
@@ -1200,7 +1243,7 @@ def fold_sections(content: str, *, locale: str) -> str:
         folds.append(_folded(
             title, _fold_steps(body), level=2, opened=opened, hinted=bool(landing),
             # A list of core terms is not a list of exercises, and its title already says what it holds.
-            steps="" if opened or landing or _TERMS_HEADING.search(title) else _preview(body),
+            steps="" if opened or landing or _TERMS_HEADING.search(title) else _preview(body, locale=locale),
         ))
     return head + opening + button + "".join(folds) + tail
 
@@ -1209,7 +1252,13 @@ def on_page_context(context, *, page, config, nav):
     del config, nav
     src = (getattr(page.file, "src_path", "") or "").replace("\\", "/")
     if src.endswith(".md"):
-        page.content = fold_sections(page.content, locale=_locale_for_page(src, page.url))
+        try:
+            page.content = fold_sections(page.content, locale=_locale_for_page(src, page.url))
+        except ValueError as error:
+            # The line number counts lines of the built page, so name the source file.
+            raise ValueError(
+                f"{src}: {error}. Close every HTML tag in this page by hand (</li>, </td>, </tr>, </p>)."
+            ) from error
     return context
 
 
@@ -1256,6 +1305,7 @@ def shorten_track_tabs(output: str) -> str:
 def on_post_page(output: str, *, page, config) -> str:
     src = (getattr(page.file, "src_path", "") or "").replace("\\", "/")
     output = shorten_track_tabs(illustrate_sections(sanitize_theme_placeholders(output)))
+    output = break_menu_labels_between_phrases(output)
     return add_locale_metadata(
         output, src_path=src, site_url=config.site_url, page_url=page.url
     )

@@ -121,7 +121,7 @@ claude mcp add recipes -- npx -y @modelcontextprotocol/server-filesystem@2.5.0 -
 
 </div>
 
-Gemini CLI 那行没有 `--`，不是漏打。PowerShell 说看不懂 `-y` 的话，把 `--` 改成 `'--'`。
+Gemini CLI 那行没有 `--`，不是漏打。移除后，把它留下的 `.gemini` 文件夹也删掉。PowerShell 说看不懂 `-y` 的话，把 `--` 改成 `'--'`。
 
 <details markdown="1">
 <summary>桌面版、Grok Build 和 VS Code：要填什么？</summary>
@@ -228,7 +228,7 @@ git restore shopping.py
 <a id="before-you-connect"></a>
 ### 练习 2：接任何工具前，先问五件事
 
-网络上有很多现成的 MCP 服务器。可以从[整合目录](../resources/mcp-skills-catalog.zh-Hans.md)挑一个你想接的，例如日历或云端硬盘。**先不要安装**，照着填一次。
+网络上有很多现成的 MCP 服务器。可以从[整合目录](../resources/mcp-skills-catalog.zh-Hans.md)挑一个你想接的，例如日历或网盘。**先不要安装**，照着填一次。
 
 ```text
 名称：
@@ -257,7 +257,7 @@ git restore shopping.py
 | 食谱放在别的文件夹 | MCP | 要读项目外的资料 |
 | 上传到 GitHub | 终端指令 | `git` 就能做，不必另外接 |
 | 今天改成三人份 | 直接说 | 只用这一次 |
-| 有一大叠文件要翻 | 子智能体（Subagent） | 另外找一个助手看，只带重点回来 |
+| 有一大叠文档要翻 | 子智能体（Subagent） | 另外找一个助手看，只带重点回来 |
 
 </div>
 
@@ -278,7 +278,7 @@ git restore shopping.py
 
 <a id="reference"></a>
 <a id="-查阅claude-code-的零件用到再看"></a>
-## 📖 查阅：各家助手的生态系，用到再看
+## 📖 查阅：各家助手的生态，用到再看
 
 规则文件、Skill 和 MCP，各家助手都能用。除了这些，每一家还有自己的一套功能。**第一次学可以跳过，不影响下一站。**
 
@@ -308,7 +308,7 @@ git restore shopping.py
 
 ### 以 Claude Code 为例，看每个零件
 
-用别家助手？名称可能不同，先看[你用的那一家的文件](../tracks/cli/A1-cli-intro.zh-Hans.md)。
+用别家助手？名称可能不同，先看[你用的那一家的文档](../tracks/cli/A1-cli-intro.zh-Hans.md)。
 
 <a id="stage5-terms"></a>
 <div class="reader-core-terms">
@@ -337,6 +337,8 @@ git restore shopping.py
 
 <details markdown="1">
 <summary>Claude Code 官方文档，照需要挑一份</summary>
+
+想看中文，把网址的 `/en/` 换成 `/zh-CN/`。
 
 1. [Claude Code quickstart](https://code.claude.com/docs/en/quickstart) — 安装与第一个会话。
 2. [Extend Claude Code](https://code.claude.com/docs/en/features-overview) — 一张官方表区分 CLAUDE.md、Skill、MCP、Hook、Plugin 和 Subagent。

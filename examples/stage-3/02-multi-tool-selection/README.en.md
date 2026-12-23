@@ -5,13 +5,13 @@
 # Exercise 2: Three tools, pick the right one
 
 Corresponds to [C1 — Tool Use & Your First Agent Loop](../../../stages/03-tool-use-and-hello-agent.en.md) Exercise 2.
-> 🎓 **How to use this**: First run the provided `starter.py` (`python starter.py`), then change exactly one small thing and run the existing test again: `python test.py`. If the test fails, undo or fix that one change and try again. You do not need to rename the file or rewrite the whole solution. See [`docs/HOW_TO_USE.en.md`](../../../docs/HOW_TO_USE.en.md) for the full method.
+> 🎓 Install the packages with the commands below. First run the offline test. Then change exactly one thing and run the existing test again. You do not need to rename the file or rewrite the whole solution. To see how a model answers, start the local model. [How to use this curriculum](../../../docs/HOW_TO_USE.en.md)
 
 > 📚 **Start with tool selection.** Read the three tool descriptions. Which line tells you to use `calculator` for the arithmetic problem?
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) — a chapter-by-chapter course in Chinese. **This exercise maps to hello-agents' tool-calling / multi-tool dispatch chapter**
-> - [Anthropic Tool Use Cookbook](https://github.com/anthropics/claude-cookbooks/tree/main/tool_use) (complete notebooks: single tool → multi-tool → parallel)
-> - Full references in [C1 curated projects](../../../stages/03-tool-use-and-hello-agent.en.md#-curated-projects)
+> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) — a chapter-by-chapter course in Chinese and English. **For more practice with tool calls, read Section 7.5 (the tool system)**
+> - [Anthropic Tool Use Cookbook](https://github.com/anthropics/claude-cookbooks/tree/main/tool_use) (runnable notebooks: one tool, several tools, and calls made at the same time)
+> - More resources: [C1 curated projects](../../../stages/03-tool-use-and-hello-agent.en.md#-curated-projects)
 
 
 ## Why this matters
@@ -55,7 +55,8 @@ Expected output (local version). The program prints in Chinese, so this is a tra
 ✅ Exercise 2 passed — you ran multi-tool selection locally on qwen2.5:3b, $0/run
 ```
 
-## Validate the logic without API credits (mock-based)
+<a id="validate-the-logic-without-api-credits-mock-based"></a>
+## Validate the logic without API credits
 
 ```powershell
 python test.py            # tests the local version, starter.py
@@ -67,33 +68,33 @@ Both tests use `unittest.mock`, so they make no real API calls and cost $0. The 
 <a id="sdk-differences-between-the-two-paths"></a>
 ## SDK differences between the two versions
 
-Three key differences (everything else is identical):
+Only three things differ:
 
 | Part | Cloud version (Anthropic) | Local version (OpenAI-compat / Ollama) |
 |---|---|---|
-| Schema wrap | `tools=[{name, description, input_schema}, ...]` | `tools=[{"type": "function", "function": {name, description, parameters}}, ...]` |
-| Reading tool call | `resp.content[i].type == "tool_use"` | `resp.choices[0].message.tool_calls[i]` |
-| input format | `call.input` is already a dict | `call.function.arguments` is a JSON string — needs `json.loads(...)` |
+| How the tool spec is wrapped | `tools=[{name, description, input_schema}, ...]` | `tools=[{"type": "function", "function": {name, description, parameters}}, ...]` |
+| Where you read the tool call | `resp.content[i].type == "tool_use"` | `resp.choices[0].message.tool_calls[i]` |
+| Format of the arguments | `call.input` is already a dictionary (dict) | `call.function.arguments` is a JSON string, so parse it with `json.loads(...)` first |
 
 **To compare models**, use the same prompt, tool schema and test questions. Record how often each model picks the right tool and where it goes wrong.
 
 ## Common pitfalls
 
-The most common failure in multi-tool design is descriptions that read like documentation, not decision rules:
+With several tools, the usual mistake is in the description (`description`). It should tell the model **when to use this tool**, not only what the tool is:
 
-- `calendar_lookup` described as "calendar" is ambiguous with `web_search`; "look up events for a specific date" is clearer
-- `web_search` is for "external / recent / uncertain info", `calculator` for arithmetic — the clearer the boundary, the fewer wrong picks
-- Models may react differently to description quality; do not assume one is more stable. Measure with the same fixed eval.
+- If `calendar_lookup` only says "calendar", the model may pick `web_search` instead. "Look up what is planned for a given day" makes it clear
+- `web_search` looks up things that are external, recent or uncertain; `calculator` only does arithmetic. The clearer the split, the fewer wrong picks
+- Different models may react differently to the same description. Do not guess which one is better; try the same set of questions on each
 
 ## Want smarter answers?
 
-Default is the pinned ID `claude-haiku-4-5-20251001`. To compare Sonnet:
+The default is the pinned model `claude-haiku-4-5-20251001`. To compare Sonnet:
 
 ```powershell
 $env:MODEL = "claude-sonnet-5"; python starter_anthropic.py
 ```
 
-Or in the local version, try `qwen2.5:7b`; measure behavior and cost with the same fixed eval:
+In the local version you can switch to `qwen2.5:7b`. Then run the same set of questions again:
 
 ```powershell
 $env:MODEL = "qwen2.5:7b"; python starter.py
@@ -103,6 +104,6 @@ $env:MODEL = "qwen2.5:7b"; python starter.py
 
 ## Extensions
 
-- **Add more tools** — add one entry each to `TOOLS_SPEC`, `TOOL_IMPL` and `TOOL_FIELDS`
-- **Make it multi-turn ReAct** — wrap the single call in a `while` loop; see [`../03-react-from-scratch/`](../03-react-from-scratch/)
-- **Dig into schema design** — see [`../06-schema-design/`](../06-schema-design/) for a bad vs good schema A/B
+- **Add more tools**: add one entry each to `TOOLS_SPEC`, `TOOL_IMPL` and `TOOL_FIELDS`
+- **Act one step at a time (ReAct)**: turn the single request to the model into a loop; see [`../03-react-from-scratch/`](../03-react-from-scratch/)
+- **Write a better tool spec**: see [`../06-schema-design/`](../06-schema-design/) and compare how often the model picks the right tool with a clear spec and an unclear one

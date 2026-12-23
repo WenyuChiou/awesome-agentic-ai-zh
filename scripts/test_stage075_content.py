@@ -229,10 +229,16 @@ def test_resource_table_preserves_25_urls_ratings_and_true_rowgroups() -> None:
 def test_three_locales_share_sources_dates_and_current_status() -> None:
     expected_urls: list[str] | None = None
     archive_status = {"zh-TW": "AutoGen 已封存", "zh-Hans": "AutoGen 已归档", "en": "AutoGen is archived"}
+    training_is_not_a_run_time_judge = {
+        "zh-TW": "和這裡執行時才評分的 Judge 不同",
+        "zh-Hans": "和这里运行时才评分的 Judge 不同",
+        "en": "A Judge here only scores answers at run time, so the two are different",
+    }
     for locale, page in PAGES.items():
         text = page.read_text(encoding="utf-8")
         assert text.count(FRESHNESS) == 1
         assert archive_status[locale] in _without_details(text)
+        assert training_is_not_a_run_time_judge[locale] in text
         for literal in (
             "2026-12-16",
             "Microsoft Agent Framework",
@@ -244,7 +250,6 @@ def test_three_locales_share_sources_dates_and_current_status() -> None:
             "1,000",
             "2026-05-28",
             "Constitutional AI",
-            "runtime LLM judge",
         ):
             assert literal in text
         assert "v2.1.154+" not in text

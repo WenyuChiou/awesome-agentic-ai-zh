@@ -384,7 +384,7 @@ STATUS_TOKENS = {
     "active": {"zh-TW": "活躍", "en": "Active", "zh-Hans": "活跃"},
     "usable": {"zh-TW": "可用", "en": "Usable", "zh-Hans": "可用"},
     "research": {"zh-TW": "研究參考", "en": "Research reference", "zh-Hans": "研究参考"},
-    "archived": {"zh-TW": "已封存", "en": "archived", "zh-Hans": "已封存"},
+    "archived": {"zh-TW": "已封存", "en": "archived", "zh-Hans": "已归档"},
     "commercial": {"zh-TW": "商業", "en": "Commercial", "zh-Hans": "商业"},
     "read-only": {"zh-TW": "read-only", "en": "Read-only", "zh-Hans": "read-only"},
     "current": {"zh-TW": "現行", "en": "Current", "zh-Hans": "现行"},
@@ -526,7 +526,7 @@ RESOURCE_LIMIT_TOKENS = {
     "https://academy.make.com/courses/FoundationC01?pc=workflow": {"zh-TW": "費用", "en": "cost", "zh-Hans": "费用"},
     "https://learn.microsoft.com/en-us/training/powerplatform/power-automate": {"zh-TW": "管理員", "en": "administrator", "zh-Hans": "管理员"},
     "https://help.zapier.com/hc/en-us/articles/22234847450893-Zap-workflows-quick-start-guide": {"zh-TW": "無限迴圈", "en": "infinite loop", "zh-Hans": "无限循环"},
-    "https://github.com/langflow-ai/langflow": {"zh-TW": "production 安全", "en": "production security", "zh-Hans": "production 安全"},
+    "https://github.com/langflow-ai/langflow": {"zh-TW": "不代表能正式上線", "en": "isn’t ready to launch", "zh-Hans": "不代表能正式上线"},
     "https://github.com/langgenius/dify": {"zh-TW": "多租戶", "en": "multi-tenant", "zh-Hans": "多租户"},
     "https://github.com/khoj-ai/khoj": {"zh-TW": "資料設定", "en": "data configuration", "zh-Hans": "数据设置"},
     "https://github.com/lobehub/lobehub": {"zh-TW": "衍生作品", "en": "derivative work", "zh-Hans": "衍生作品"},
@@ -897,7 +897,7 @@ def test_research_required_reading_and_complete_resource_table_are_visible(local
     for url, _rating in RESOURCE_PAIRS["researcher"]:
         assert url in visible
     assert "open_deep_research" in visible
-    assert re.search(r"open_deep_research.{0,300}(archived|封存|历史|歷史)", visible, re.DOTALL | re.IGNORECASE)
+    assert re.search(r"open_deep_research.{0,300}(archived|封存|归档|历史|歷史)", visible, re.DOTALL | re.IGNORECASE)
 
 
 @pytest.mark.parametrize("locale", ("zh-TW", "en", "zh-Hans"))
@@ -1514,9 +1514,9 @@ def test_introduced_personal_agent_chinese_sentences_stay_within_sixty_visible_c
 def test_everyday_user_teaches_permission_and_local_cloud_boundaries(locale: str) -> None:
     text = PAGES["everyday-user"][locale].read_text(encoding="utf-8")
     required = {
-        "zh-TW": ("方案、地區、workspace", "寫入動作", "人工確認"),
+        "zh-TW": ("方案、地區、公司或學校的工作區（workspace）", "寫入動作", "人工確認"),
         "en": ("plan, region, and workspace", "write action", "human confirmation"),
-        "zh-Hans": ("方案、地区、workspace", "写入动作", "人工确认"),
+        "zh-Hans": ("方案、地区、公司或学校的工作区（workspace）", "写入动作", "人工确认"),
     }[locale]
     for token in required:
         assert token.casefold() in text.casefold(), (locale, token)
@@ -1712,7 +1712,7 @@ def test_current_research_name_privacy_status_and_curation_rules() -> None:
         assert "Gemini Notebook" in text and "NotebookLM" in text
         assert "https://support.google.com/gemininotebook/answer/17004255" in text
         assert re.search(
-            r"open_deep_research.{0,300}(archived|封存|历史|歷史)",
+            r"open_deep_research.{0,300}(archived|封存|归档|历史|歷史)",
             text,
             re.DOTALL | re.IGNORECASE,
         )

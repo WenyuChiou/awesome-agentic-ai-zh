@@ -224,7 +224,7 @@ Token 就像程序使用的临时钥匙。拿到它的人可能以你的身份�
 - **JSON／YAML：** 用文本保存结构化数据的两种格式。JSON 常见于 API。YAML 常见于配置文件。
 - **Git：** 记录文件版本的工具。commit 是一次带说明的版本快照。
 
-看到其他不懂的词，先查[术语表](glossary.zh-Hans.md)。想知道 agent 为什么可能出现在终端、聊天软件或设备上，再看 [Agent 全景地图](agent-paradigms.zh-Hans.md)。这两份都不是开始主要练习前的必读内容。
+看到其他不懂的词，先查[术语表](glossary.zh-Hans.md)。想知道 agent 为什么可能出现在终端、聊天软件或设备上，再看 [Agent 工具怎么分](agent-paradigms.zh-Hans.md)。这两份都不是开始主要练习前的必读内容。
 
 </details>
 

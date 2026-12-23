@@ -36,7 +36,7 @@
    "sub": "The assistant does four steps. You decide one",
    "helper": "Assistant",
    "you": "You",
-   "steps": [["Read chat", "Copy the date<br>and deadline"], ["Find a time", "When everyone<br>is free"], ["Write invite", "As a draft first"], ["Check draft", "It goes on only<br>after your OK"], ["Set alarm", "It alerts you<br>on time"]],
+   "steps": [["Read chat", "Copy the date<br>and deadline"], ["Find a time", "When everyone<br>is free"], ["Write invite", "As a draft first"], ["Check draft", "It goes on only<br>after your OK"], ["Remind you", "It alerts you<br>on time"]],
    "stops": {"2": "No shared time?<br>It asks you", "4": "\"Not yet\"?<br>It stops here"}
   },
   "zh-Hans": {
@@ -205,7 +205,7 @@
   "en": {
    "title": "One complete eval case has seven parts",
    "sub": "Set the task, say what counts as right, then grade it",
-   "groups": [["The task", [["Input", "", "Summarize these three topics"], ["Initial State", "", "Three sources, not approved yet"]]], ["What is<br>right", [["Success Criteria", "", "Every source opens"], ["Forbidden Actions", "", "No fake sources"], ["Reference", "", "Optional, checked"]]], ["How to<br>grade", [["Grader", "", "Code checks links, a person reads"], ["Metadata", "", "ID, version and origin"]]]],
+   "groups": [["The task", [["Input", "", "Summarize these three topics"], ["Initial State", "", "Three sources, not approved yet"]]], ["What is<br>right", [["Success Criteria", "", "Every source opens"], ["Forbidden Actions", "", "Faking or sending"], ["Reference", "", "Optional, checked"]]], ["How to<br>grade", [["Grader", "", "Code checks links, a person reads"], ["Metadata", "", "ID, version and origin"]]]],
    "case": ["One eval case", ""],
    "suite": ["An eval suite", "Many cases"],
    "set": ["A reviewed set", "Checked by people"]
@@ -274,7 +274,7 @@
    "else": "没有的话，看你要做什么",
    "elseWidth": 286,
    "cards": [["找公开资料", "搜索、读网页", "Search／Fetch"], ["选日期、按按钮", "操作浏览器", "Browser Use"], ["用好几个桌面程序", "操作电脑", "Computer Use"]],
-   "whereQ": "在哪里执行？",
+   "whereQ": "在哪里运行？",
    "where": "沙箱",
    "whereEn": "Sandbox",
    "whereNote": "先放练习文件。上面的工具也能放进来"
@@ -300,7 +300,7 @@
    "sub": "有一关没过，就先停下来",
    "helper": "助手",
    "stops": "这样<br>保护你",
-   "steps": [["隔离", "Isolate", "在空白的<br>练习环境开网页", "碰不到<br>你的日常账号"], ["允许列表", "Allowlist", "网站和按钮<br>在列表里吗？", "不在列表里<br>直接挡下"], ["批准", "Approve", "要登录<br>或提交表单吗？", "要的话<br>先停下来问你"], ["核对并记录", "Verify & Log", "截图和网址<br>对得上吗？", "对不上<br>写“未确认”"]]
+   "steps": [["隔离", "Isolate", "在空白的<br>练习环境开网页", "碰不到<br>你的日常账号"], ["允许清单", "Allowlist", "网站和按钮<br>在清单里吗？", "不在清单里<br>直接拦下"], ["批准", "Approve", "要登录<br>或提交表单吗？", "要的话<br>先停下来问你"], ["核对并记录", "Verify & Log", "截图和网址<br>对得上吗？", "对不上<br>写“未确认”"]]
   }
  },
  "subagent-composition-patterns": {
@@ -473,7 +473,7 @@
    "sub": "開館時間會變，每次查；你的偏好，問過才記",
    "top": [["知識庫：先把公告整理好", [["讀公告", "Load"], ["切小段", "Split"], ["轉成數字", "Embed"], ["存起來", "Store"]]], ["RAG：先查，再回答", [["問題", "Question"], ["找段落", "Retrieve"], ["重新排序", "Rerank"], ["附上出處", "Cite"]]]],
    "head": "Memory（記憶）：下次還用得到的事",
-   "steps": [["你說出偏好", "先說時間，再列出處"], ["同意才記", "先問你一聲"], ["存下來", "之後能改，也能刪"], ["下次用上", "不用再說一次"]]
+   "steps": [["你說出偏好", "「先說時間，再列出處」"], ["同意才記", "先問你一聲"], ["存下來", "之後能改，也能刪"], ["下次用上", "不用再說一次"]]
   },
   "en": {
    "title": "What do you look up, and what do you keep?",
@@ -488,7 +488,7 @@
    "sub": "开馆时间会变，每次查；你的偏好，问过才记",
    "top": [["知识库：先把公告整理好", [["读公告", "Load"], ["切小段", "Split"], ["转成数字", "Embed"], ["存起来", "Store"]]], ["RAG：先查，再回答", [["问题", "Question"], ["找段落", "Retrieve"], ["重新排序", "Rerank"], ["附上出处", "Cite"]]]],
    "head": "Memory（记忆）：下次还用得到的事",
-   "steps": [["你说出偏好", "先说时间，再列出处"], ["同意才记", "先问你一声"], ["存下来", "之后能改，也能删"], ["下次用上", "不用再说一次"]]
+   "steps": [["你说出偏好", "“先说时间，再列出处”"], ["同意才记", "先问你一声"], ["存下来", "之后能改，也能删"], ["下次用上", "不用再说一次"]]
   }
  },
  "rag-pipeline-overview": {
@@ -540,7 +540,7 @@
    "harness": "Agent Harness",
    "harnessNote": "read-only until approved",
    "loop": "Agent Loop",
-   "loopNote": "One missing?<br>Look again",
+   "loopNote": "Missing?<br>Look again",
    "graph": "Workflow Graph",
    "steps": [["Find 3 sources", "Public pages"], ["Write and check", "Draft a summary"], ["Approval", "It waits here"]],
    "yes": "Yes",
@@ -633,21 +633,21 @@
    "title": "遇到新工具，先問三件事",
    "sub": "名字很多，照順序看就不會混在一起",
    "axes": [["它負責什麼？", "身分", "Identity", "寫程式、轉接模型<br>或執行模型"], ["從哪裡用它？", "操作介面", "Surface", "終端機、編輯器<br>或聊天視窗"], ["它在哪裡執行？", "部署位置", "Deployment", "自己的電腦<br>或雲端"]],
-   "examples": "拿熟悉的名字試試看",
+   "examples": "先問第 1 題：這三個名字，身分都不一樣",
    "cards": [["OpenCode、Pi", "幫你讀檔、改檔"], ["OpenRouter", "把問題轉給雲端模型"], ["Ollama", "在自己的電腦跑模型"]]
   },
   "en": {
    "title": "A new tool? Ask three questions",
    "sub": "So many names. Take them in order",
    "axes": [["What does it do?", "Identity", "", "Writes code, routes requests<br>or runs a model"], ["Where do you use it?", "Surface", "", "Terminal, editor<br>or chat window"], ["Where does it run?", "Deployment", "", "Your computer<br>or the cloud"]],
-   "examples": "Try it on names you know",
+   "examples": "Question 1 first: three names, three different jobs",
    "cards": [["OpenCode, Pi", "Edit your files"], ["OpenRouter", "Routes requests"], ["Ollama", "Runs models locally"]]
   },
   "zh-Hans": {
    "title": "遇到新工具，先问三件事",
    "sub": "名字很多，按顺序看就不会混在一起",
    "axes": [["它负责什么？", "身份", "Identity", "写代码、转接模型<br>或运行模型"], ["从哪里用它？", "操作界面", "Surface", "终端、编辑器<br>或聊天窗口"], ["它在哪里运行？", "部署位置", "Deployment", "自己的电脑<br>或云端"]],
-   "examples": "拿熟悉的名字试试看",
+   "examples": "先问第 1 题：这三个名字，身份都不一样",
    "cards": [["OpenCode、Pi", "帮你读文件、改文件"], ["OpenRouter", "把问题转给云端模型"], ["Ollama", "在自己的电脑跑模型"]]
   }
  },

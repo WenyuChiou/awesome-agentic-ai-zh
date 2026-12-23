@@ -2,7 +2,7 @@
 
 # CLI Agents 参考指南
 
-> [← 回主路线 README](../README.zh-Hans.md) · [B1：改一行，再还原](../tracks/cli/A1-cli-intro.zh-Hans.md)
+> [← 回到主路线](../README.zh-Hans.md) · [B1：改一行，再还原](../tracks/cli/A1-cli-intro.zh-Hans.md)
 
 想在终端里用 AI 写程序？这里依官方文档比较 11 款命令行工具（CLI）。先看各自能做什么，再确认支持哪些模型供应商、怎么登录，以及可以限制哪些操作。工具依用途整理，没有按人气排名。
 
@@ -113,7 +113,7 @@ OpenRouter 是 Router，不列入上面的 11 个 coding CLI；它提供统一 A
 - [Claude Code overview](https://code.claude.com/docs/en/overview) · [permissions](https://code.claude.com/docs/en/permissions)
 - [GitHub Copilot CLI](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli) <small>2026-12-22 UTC</small>
 - [OpenAI Codex CLI](https://learn.chatgpt.com/docs/codex/cli)
-- [OpenCode](https://opencode.ai/docs/) · [权限设置](https://opencode.ai/docs/agents/) · [canonical repository](https://github.com/anomalyco/opencode)
+- [OpenCode](https://opencode.ai/docs/) · [权限设置](https://opencode.ai/docs/permissions/) · [canonical repository](https://github.com/anomalyco/opencode)
 - [Antigravity CLI](https://antigravity.google/product/antigravity-cli) · 免费账号、Google AI Pro 和 Ultra 请用这个入口。
 - [Gemini CLI](https://geminicli.com/docs/) <small>Google 账号适用范围核查 · 2026-12-16 UTC</small>
 - [goose](https://goose-docs.ai/) · [canonical repository](https://github.com/aaif-goose/goose)

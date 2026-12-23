@@ -2,7 +2,7 @@
 
 # 🚀 從零開始 — 給新手的設定指南
 
-> [← 回主路線 README](../README.md)
+> [← 回主路線](../README.md)
 
 <!-- freshness: canonical=resources/setup-guide.md; verified_on=2026-12-16; scope=install-paths,api-keys,authentication,provider-entrypoints,project-status; max_age_days=90 -->
 

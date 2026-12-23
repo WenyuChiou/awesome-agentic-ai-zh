@@ -160,7 +160,7 @@ You want to send `shopping-list` to your family. Check three things first. Are a
 
 You need these only now and then. **Make them a Skill.**
 
-**① Add the Skill file.** Make its folder first. Replace `.agents/skills` with your place in the Exercise 1 table.
+**① Add the Skill file.** Make its folder first. Replace `.agents/skills` with your Skill folder from Exercise 1.
 
 ```bash
 mkdir -p .agents/skills/share-check

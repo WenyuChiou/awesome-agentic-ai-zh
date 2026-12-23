@@ -57,7 +57,7 @@ When the user mentions tool calling problems, first infer the route from an expl
 1. **先确认当前支持**：用一个固定的简单 fixture 确认当前 SDK/client 与 model 支持 tool calling；再在相同 fixture、相同设置下比较多次结果。不要从 model 名称或大小推断能力。
 2. **Tool description 没讲“必要前置”**：譬如 `to_percentage` 应该写“Convert a ratio (e.g., 0.31) into percentage. Call this LAST after dividing.”明示顺序。
 
-**对照可跑范例** → [ReAct starter](https://github.com/WenyuChiou/awesome-agentic-ai-zh/tree/main/examples/stage-3/03-react-from-scratch) 跟 [multi-step starter](https://github.com/WenyuChiou/awesome-agentic-ai-zh/tree/main/examples/stage-3/04-multi-step-reasoning)。
+**对照可跑示例** → [ReAct starter](https://github.com/WenyuChiou/awesome-agentic-ai-zh/tree/main/examples/stage-3/03-react-from-scratch) 跟 [multi-step starter](https://github.com/WenyuChiou/awesome-agentic-ai-zh/tree/main/examples/stage-3/04-multi-step-reasoning)。
 
 ### (d) 从零设计 schema → 走 5 步法
 

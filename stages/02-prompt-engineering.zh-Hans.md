@@ -40,26 +40,26 @@
     <tr><td><strong>Input Data（输入数据）</strong></td><td>助手要用的信息。</td><td>两人同行，喜欢逛街、吃美食。</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="2">说明期待</th><td><strong>Example（范例）</strong></td><td>示范你想要的格式。</td><td>第三天｜上午看展｜下午两点到三点休息</td></tr>
+    <tr><th scope="rowgroup" rowspan="2">说明期待</th><td><strong>Example（示例）</strong></td><td>示范你想要的格式。</td><td>第三天｜上午看展｜下午两点到三点休息</td></tr>
     <tr><td><strong>Eval（评测）</strong></td><td>按事先定好的标准检查结果（Evaluation）。</td><td>每天都留出一小时休息了吗？</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="3">决定示范几次</th><td><strong>Zero-Shot（零范例）</strong></td><td>只说要求，不给范例。</td><td>先看助手自己怎么安排行程。</td></tr>
-    <tr><td><strong>One-Shot（一个范例）</strong></td><td>只给一个范例。</td><td>用第三天示范一行该怎么写。</td></tr>
-    <tr><td><strong>Few-Shot（少量范例）</strong></td><td>示范几次。</td><td>多写几天，让助手看出共同格式。</td></tr>
+    <tr><th scope="rowgroup" rowspan="3">决定示范几次</th><td><strong>Zero-Shot（零样本）</strong></td><td>只说要求，不给示例。</td><td>先看助手自己怎么安排行程。</td></tr>
+    <tr><td><strong>One-Shot（单样本）</strong></td><td>只给一个示例。</td><td>用第三天示范一行该怎么写。</td></tr>
+    <tr><td><strong>Few-Shot（少样本）</strong></td><td>示范几次。</td><td>多写几天，让助手看出共同格式。</td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="1">核对依据</th><td><strong>Chain-of-Thought（CoT，思维链）</strong></td><td>解题时一连串的中间推理。</td><td>要核对就看行程和开馆公告，不用请助手交出思考过程。</td></tr>
   </tbody>
 </table>
 
-写好要求，试一次，对照结果再调整，这就是 **提示词设计（Prompt Engineering）**。图上方的四格就是这四个部分，下方是怎么加范例、检查结果，再试一次。
+写好要求，试一次，对照结果再调整，这就是 **提示词设计（Prompt Engineering）**。图上方的四格就是这四个部分，下方是怎么加示例、检查结果，再试一次。
 
 ![上排先写四格：目标是规划东京五天四夜，资料是两人同行、爱逛街，规则是一天最多两个景点，输出是排成表格。下排照结果改：先示范一天，检查每天有没有休息，只改一处，再试一次。最下面写例子给几个，不给是 Zero-Shot，一个是 One-Shot，几个是 Few-Shot。](../resources/diagrams/prompt-engineering-map.zh-Hans.png)
 
 ## 🚪 进入条件
 
-用平常的聊天助手就能开始。客服练习只用虚构留言，别粘贴真实客户的数据。
+用平常的聊天助手就能开始。后面的客服练习只用虚构留言，别贴真实客户的数据。
 
 <details markdown="1">
 <summary>时间、程序设置与费用</summary>
@@ -75,8 +75,8 @@
 
 这三份都是英文。走路线 A 可以先跳过，练习 1 不读也做得完。走路线 B 或 C，建议先读每份的开头。
 
-1. [Anthropic Prompt Engineering Tutorial](https://github.com/anthropics/prompt-eng-interactive-tutorial)　读第一章，找出指令和数据。运行范例前先确认模型可用。
-2. [OpenAI Prompt Engineering](https://developers.openai.com/api/docs/guides/prompt-engineering)　看指令怎么搭配范例。
+1. [Anthropic Prompt Engineering Tutorial](https://github.com/anthropics/prompt-eng-interactive-tutorial)　读第一章，找出指令和数据。运行示例前先确认模型可用。
+2. [OpenAI Prompt Engineering](https://developers.openai.com/api/docs/guides/prompt-engineering)　看指令怎么搭配示例。
 3. [Google Prompt Design Strategies](https://aistudio.google.com/docs/prompting-strategies)　看怎么指定答案格式。
 
 ## 🛠 动手练习
@@ -115,7 +115,7 @@
 
 想让助手自己上网查？[下一章](#next-steps)会讲工具。
 
-**延伸练习｜哪种改法有用？** 旅行有很多种排法，客服留言可以先定好标签，方便对答案。练习 2、3 用同样六题比较加范例和补规则。走路线 B 或 C，建议做完。走路线 A，可以直接去[下一章](#next-steps)。
+**延伸练习｜哪种改法有用？** 旅行有很多种排法，客服留言可以先定好标签，方便对答案。练习 2、3 用同样六题比较加示例和补规则。走路线 B 或 C，建议做完。走路线 A，可以直接去[下一章](#next-steps)。
 
 **程序选读**　用程序里的四个部分写一段分类要求，看看“我被扣款两次”能不能分到账务（`billing`）。
 
@@ -182,9 +182,10 @@ print(reply.content[0].text)
 
 </details>
 
-### 练习 2：Few-Shot（给范例，再测试同一组题目）
+<a id="练习-2few-shot给范例再测试同一组题目"></a>
+### 练习 2：Few-Shot（给示例，再测试同一组题目）
 
-用同一个模型给六条虚构留言分类。第二轮只多加范例。第三轮拿第一轮的内容，只多加一条规则。
+用同一个模型给六条虚构留言分类。第二轮只多加示例。第三轮拿第一轮的内容，只多加一条规则。
 
 **第一轮（Zero-Shot）**　新建对话，粘贴整段。先把六行答案留下来。
 
@@ -207,7 +208,7 @@ print(reply.content[0].text)
 每行只写一个小写标签。
 ```
 
-**第二轮（Few-Shot）**　用同一个模型，再开一个新对话。这次只多了三个范例。
+**第二轮（Few-Shot）**　用同一个模型，再开一个新对话。这次只多了三个示例。
 
 ```text
 目标：给六条留言分类。
@@ -253,7 +254,7 @@ print(reply.content[0].text)
 
 **怎么算分？**　先看是不是刚好六行。少一行或多一行，这轮就记“格式不符”，先别算分。六行都在，就按顺序对答案。每题 1 分，满分 6 分。
 
-比照范例程序，忽略大小写、前后空白和标签两端的反引号或标点（`.,:;。`）。`Billing.` 算对，`billing 因为重复扣款` 多了解释，这道题不给分。
+比照示例程序，忽略大小写、前后空白和标签两端的反引号或标点（`.,:;。`）。`Billing.` 算对，`billing 因为重复扣款` 多了解释，这道题不给分。
 
 **完成条件**　记下两轮的分数和答错的题号。两轮同分，也看看错的是不是同一题。
 
@@ -287,7 +288,7 @@ print(reply.content[0].text)
 
 **完成条件**　比较第一轮和第三轮。第 4 题有变吗？其他五题呢？
 
-> 记录范例（假设的分数）　原本 5/6。补上发票规则后变成 6/6。第 4 题从 `other` 改成 `billing`，其余五题都没变。
+> 记录示例（假设的分数）　原本 5/6。补上发票规则后变成 6/6。第 4 题从 `other` 改成 `billing`，其余五题都没变。
 
 **程序预算**　本地版的 API 费用是 `$0`。云端版按用量计费，这道题建议最多 `$0.05`。整章合计到 `$0.10` 就先停。
 
@@ -327,14 +328,14 @@ python starter.py
 
 按设置指南用 `uv` 装 Python 的话，最后一行换成 `uv run --python 3.12 python starter.py`。
 
-程序只比较第一轮和第二轮，看看加三个示例有什么区别。第三轮的发票规则留在聊天里试。这里用内置答案演示，分数是 3/6 和 6/6。
+程序只比较第一轮和第二轮，看看加三个示例有什么区别。第三轮的发票规则留在聊天里试。这里用内置答案演示，分数是 3/6 和 6/6。程序里的留言是繁体字，内容相同。
 
 [改用模型运行示例](../examples/stage-2/01-prompt-eval-loop/README.zh-Hans.md)时，每次发送一条留言，两轮共 12 次。聊天一次发送六条，分数请分开比。整章预算不变。
 
 <details markdown="1">
 <summary>保存测试结果、比较推理模型与处理特殊格式</summary>
 
-想留着下次再测？用 `prompt.txt` 存提示词和范例，`cases.json` 存测试留言和答案，`results.md` 记分数和答错的题号。
+想留着下次再测？用 `prompt.txt` 存提示词和示例，`cases.json` 存测试留言和答案，`results.md` 记分数和答错的题号。
 
 <a id="选修-1比较推理模型"></a>**选修 1：比较推理模型**
 
@@ -380,7 +381,7 @@ python starter.py
     <tr><td><a href="https://github.com/GoogleCloudPlatform/generative-ai">Google Cloud Generative AI</a></td><td>想在 Google Cloud 上做助手时再看。</td><td>维护中；Apache-2.0</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">跟着范例学</th><td><a href="https://github.com/dair-ai/Prompt-Engineering-Guide">DAIR.AI Prompt Engineering Guide</a></td><td>查一种你想试的写法。</td><td>未归档，MIT</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">跟着示例学</th><td><a href="https://github.com/dair-ai/Prompt-Engineering-Guide">DAIR.AI Prompt Engineering Guide</a></td><td>查一种你想试的写法。</td><td>未归档，MIT</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
     <tr><td><a href="https://www.promptingguide.ai/">PromptingGuide.ai</a></td><td>在网页上找示例。</td><td>维护中；网站</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
     <tr><td><a href="https://github.com/NirDiamant/Prompt_Engineering">NirDiamant Prompt Engineering</a></td><td>选一份交互式笔记，边看边运行。</td><td>自定义非商业授权；商用须另取得书面许可</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
     <tr><td><a href="https://speech.ee.ntu.edu.tw/~hylee/GenAI-ML/2025-fall.php">李宏毅 GenAI-ML（2025 Fall）</a></td><td>想听中文讲解时再看。</td><td>2025 秋季课程</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
