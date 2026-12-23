@@ -5,7 +5,7 @@
 # 练习 3：写好先暂停，你同意才发布（LangGraph）
 
 对应 [C3 — Workflow Graph 与 Agent 框架](../../../stages/04-agent-frameworks.zh-Hans.md) 练习 3。
-> 🎓 在项目的 `examples/stage-4/03-graph-workflow` 文件夹打开终端，按下面的命令装好依赖包，先运行离线测试。只改一个地方，再重新运行测试。文件不需要重命名，也不需要重写整份代码。想看模型怎么回答，再启动本地模型。[教材使用说明](../../../docs/HOW_TO_USE.zh-Hans.md)
+> 🎓 在项目的 `examples/stage-4/03-graph-workflow` 文件夹打开终端，按下面的命令装好依赖包，先运行离线测试。只改一个地方，再重新运行测试。文件不需要重命名，也不需要重写整份代码。想看模型怎么回答，再启动本地模型。[怎么用这份教材](../../../docs/HOW_TO_USE.zh-Hans.md)
 
 > 📚 **想学得更深？** 这里只示范重点。想看分章节的教材，可以接着读：
 >

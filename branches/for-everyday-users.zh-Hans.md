@@ -460,12 +460,12 @@ Stage 3 用过别人写好的“买菜前检查”。这次换你自己做一张
 
 个人助手产品细节（2026-10-16 UTC；文档查核，未实测）：
 
-- [Claude Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet) 在自己的云电脑工作，沿用 Claude 的记忆、Skills 和连接器，计入套餐用量。台湾等支持地区已免候补。检查它准备对外发送的内容，再决定是否批准。([开放公告](https://claude.com/changelog/claude-duet-out-of-research-preview))
+- [Claude Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet) 在自己的云电脑工作，沿用 Claude 的记忆、Skills 和连接器，计入套餐用量。台湾等支持地区已免候补（[开放公告](https://claude.com/changelog/claude-duet-out-of-research-preview)）。检查它准备对外发送的内容，再决定是否批准。
 
 - [OpenAI dots](https://learn.chatgpt.com/docs/dots) 是能在后台继续做事的云端助手。先用虚构数据试一项任务，看看它做了什么，再决定是否让它接触私人数据。Pro 100、Pro 200、Pro 500 适用于支持地区的 18 岁以上用户，包括欧洲经济区、英国和瑞士。Plus 正向同样符合年龄和地区资格的账号逐步开放。工作区另有套餐和管理员设置。可用性核查：2026-12-03 UTC。
 - [OpenAI Skydive](https://learn.chatgpt.com/docs/features/skydive) 看着你的电脑桌面，照你说的或打的字动手操作。它在 ChatGPT 桌面版里。目前开放 Pro（欧洲经济区、英国和瑞士除外）与 Business Premium，Mac 要 macOS 26 以上，Windows 要 10 的 2004 版以上。它看得到整个桌面，建议先关掉私人窗口，拿不重要的文件试。要停就按 **Stop**。动鼠标只会让它暂停，你停手后它可能接着做。发送消息或分享资料时，请在旁边看着。可用性核对：2026-12-22 UTC，没有实测。
-- [Meta Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) 可跨 App 工作。台湾于 **2026-12-10** 上线，香港、韩国、新西兰和欧盟也在支持名单。可先请它整理三家餐厅，再由你确认是否订位。Meta 说明发布、发送与花费前须请你批准。Muse 是个人助手，Muse Spark 是模型，Muse Code 是在终端工作的程序开发助手。([支持市场及商务连接器](https://www.facebook.com/business/news/more-ways-to-grow-your-small-business-with-muse))
-- [Grok Bot](https://docs.grok.com/grok-bot/overview) 能在云电脑用浏览器、文件与终端工作。同账号的 Bots 共享文件、浏览器会话与 App 登录。[Grok Bot 1.0](https://grok.com/news/grok-bot-1-0) 的 Team、Enterprise 可在 Slack 或 Microsoft Teams 共享 Bot。The X Subscription 的 Premium、Super 和 Ultra 包含 Grok Bot，Grok、Grok Bot 和 Grok Build 共享每周用量。要编程可另看 [Grok Build](https://docs.grok.com/build/overview)。([套餐文档](https://docs.grok.com/x-subscription/grok-bot))
+- [Meta Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) 可跨 App 工作。台湾于 **2026-12-10** 上线，香港、韩国、新西兰和欧盟也在支持名单（[支持市场及商务连接器](https://www.facebook.com/business/news/more-ways-to-grow-your-small-business-with-muse)）。可先请它整理三家餐厅，再由你确认是否订位。Meta 说明发布、发送与花费前须请你批准。Muse 是个人助手，Muse Spark 是模型，Muse Code 是在终端工作的程序开发助手。
+- [Grok Bot](https://docs.grok.com/grok-bot/overview) 能在云电脑用浏览器、文件与终端工作。同账号的 Bots 共享文件、浏览器会话与 App 登录。[Grok Bot 1.0](https://grok.com/news/grok-bot-1-0) 的 Team、Enterprise 可在 Slack 或 Microsoft Teams 共享 Bot。The X Subscription 的 Premium、Super 和 Ultra 包含 Grok Bot，Grok、Grok Bot 和 Grok Build 共享每周用量（[套餐文档](https://docs.grok.com/x-subscription/grok-bot)）。要编程可另看 [Grok Build](https://docs.grok.com/build/overview)。
 
 <small>核查日期：Claude Duet、Grok Bot 是 2026-12-22 UTC，Meta Muse 是 2026-12-11 UTC</small>
 

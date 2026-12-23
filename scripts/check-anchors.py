@@ -43,6 +43,8 @@ EXCLUDE_PATTERNS: list[str] = []  # mirror files now validated (see module docst
 # Markdown link with anchor: [text](path.md#anchor) or [text](#anchor)
 # Anchor part: starts with # then any non-) char
 ANCHOR_LINK_RE = re.compile(r'\[([^\]]+)\]\(([^)]*?)#([^)]+)\)')
+# The same link written as HTML, as on a button or a card of the course map.
+HTML_ANCHOR_LINK_RE = re.compile(r'<a\b[^>]*?\bhref\s*=\s*["\']([^"\'#]*)#([^"\']+)["\']', re.IGNORECASE)
 
 # Relative link or image without an anchor, in Markdown or HTML. GitHub answers 404
 # when the file is missing; the site quietly falls back to the canonical page, so a
@@ -208,9 +210,10 @@ def parse_anchor_links(content: str, file_path: Path) -> list[tuple[int, str, st
     clean = strip_code_blocks(content, source=str(file_path))
     results = []
     for lineno, line in enumerate(clean.split('\n'), 1):
-        for m in ANCHOR_LINK_RE.finditer(line):
-            target_raw = m.group(2).strip()
-            anchor = m.group(3).strip()
+        links = [m.group(2, 3) for m in ANCHOR_LINK_RE.finditer(line)]
+        links += HTML_ANCHOR_LINK_RE.findall(INLINE_CODE_RE.sub('', line))
+        for target_raw, anchor in links:
+            target_raw, anchor = target_raw.strip(), anchor.strip()
             # Skip external URLs (http://..., https://...)
             if target_raw.startswith(('http://', 'https://')):
                 continue

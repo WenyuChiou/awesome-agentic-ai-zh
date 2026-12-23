@@ -115,7 +115,7 @@ A **Subagent** is an isolated worker that receives one small part of a task from
 
 For either path, give the Subagent a precise scope, output format, budget, stop condition, and verification method. The main Agent must still read the result. “Used multiple Agents” is not evidence of correctness.
 
-Continue with [B4 Subagents](../stages/05-claude-code-ecosystem.en.md) and the [copy-ready Subagent Cookbook](subagent-cookbook.en.md).
+Continue with [B4 Subagents](../stages/05-claude-code-ecosystem.en.md) and the [Subagent cookbook](subagent-cookbook.en.md).
 
 ## 🎯 Curated projects and learning resources
 

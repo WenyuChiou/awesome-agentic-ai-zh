@@ -419,7 +419,7 @@
 
 **Subagent** 是主 Agent 委派出去的隔離工作者，通常有自己的 context，完成後把結果交回。Claude Code 的現行設定、繼承與權限邊界見<a href="https://code.claude.com/docs/en/sub-agents">官方文件</a>；Subagent 不是自動正確，也要有明確任務與驗證。
 
-📍 教學：[B4 的 5.5](../stages/05-claude-code-ecosystem.md#55--subagentsclaude-code-原生-multi-agent-機制-2025-新功能) · [派工範例集](./subagent-cookbook.md) · [進階組合](./subagent-advanced.md)
+📍 教學：[B4 的 5.5](../stages/05-claude-code-ecosystem.md#55--subagentsclaude-code-原生-multi-agent-機制-2025-新功能) · [派工範例集](./subagent-cookbook.md) · [子助手進階使用](./subagent-advanced.md)
 
 <a id="6-production--eval--cost"></a>
 ## 6. 上線、評測與費用（Production、Eval、Cost）

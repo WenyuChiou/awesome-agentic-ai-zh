@@ -109,4 +109,4 @@ headings = chunk_headings(text)
 
 </details>
 
-下一步：到[練習 4：先找資料，再請模型回答（RAG）](../04-full-rag-pipeline/README.md)，把切分、嵌入向量、搜尋和回答接起來。
+下一步：到[練習 4：先找資料，再請模型回答（RAG）](../04-full-rag-pipeline/README.md)，把切分、embedding、搜尋和回答接起來。

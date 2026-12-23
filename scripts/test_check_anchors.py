@@ -71,10 +71,14 @@ def test_link_to_a_heading_github_names_differently_needs_its_own_anchor() -> No
         root = Path(folder).resolve()
         (root / "README.md").write_text(icon, encoding="utf-8")
         guide = root / "guide.md"
-        guide.write_text("[License](README.md#license)\n", encoding="utf-8")
-        assert [message for *_, message in ca.validate_file(guide, root)] == [
-            'README.md needs <a id="license"></a> to work on GitHub'
-        ]
+        # A link written as HTML, such as a button or a card of the course map, is checked too.
+        for link in ("[License](README.md#license)", '<a class="card" href="README.md#license">License</a>'):
+            guide.write_text(f"{link}\n", encoding="utf-8")
+            assert [message for *_, message in ca.validate_file(guide, root)] == [
+                'README.md needs <a id="license"></a> to work on GitHub'
+            ]
+        guide.write_text('`<a href="#not-a-link">`, <a href="https://example.org/#there">there</a>\n', encoding="utf-8")
+        assert ca.validate_file(guide, root) == []
 
 
 def test_explicit_html_anchor_is_a_real_target() -> None:

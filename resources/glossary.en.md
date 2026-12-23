@@ -411,7 +411,7 @@ A **Slash Command** begins with `/` and is supplied by an application. It may op
 
 A **Subagent** is an isolated worker that receives delegated work from a main Agent and usually has its own context. Current Claude Code configuration, inheritance, and permission boundaries are in the <a href="https://code.claude.com/docs/en/sub-agents">official documentation</a>; a Subagent still needs a clear task and verification.
 
-📍 Learn: [5.5 in B4](../stages/05-claude-code-ecosystem.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature) · [copyable recipes](./subagent-cookbook.en.md) · [advanced composition](./subagent-advanced.en.md)
+📍 Learn: [5.5 in B4](../stages/05-claude-code-ecosystem.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature) · [Subagent cookbook](./subagent-cookbook.en.md) · [Advanced subagents](./subagent-advanced.en.md)
 
 <a id="6-production--eval--cost"></a>
 ## 6. Going live: production, evals, and cost

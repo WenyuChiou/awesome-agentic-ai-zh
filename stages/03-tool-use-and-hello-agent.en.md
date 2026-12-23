@@ -512,7 +512,7 @@ You pass when both show `all pass`. The two descriptions are in `starter_bad.py`
 4. Use `enum`, ranges, and `additionalProperties: false` to constrain inputs explicitly when possible.
 5. The schema owns only the interface; the program still validates permissions, business rules, and data safety.
 
-Both complete versions are in [`06-schema-design`](../examples/stage-3/06-schema-design/README.en.md), with a quick reference in [`resources/schema-design-cheatsheet.en.md`](../resources/schema-design-cheatsheet.en.md).
+Both complete versions are in [`06-schema-design`](../examples/stage-3/06-schema-design/README.en.md). For more rules and common mistakes, see the [schema design cheatsheet](../resources/schema-design-cheatsheet.en.md).
 
 Copy this result card directly; you do not need to draw a blank table first:
 

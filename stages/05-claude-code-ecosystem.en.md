@@ -228,7 +228,7 @@ The step ③ table shows how. In a new chat, ask “Do you still have recipes?�
 <a id="before-you-connect"></a>
 ### Exercise 2: Ask five questions before you connect any tool
 
-Pick a ready-made MCP server from the [catalog](../resources/mcp-skills-catalog.en.md), such as a calendar or cloud drive. **Don’t install it yet.** Fill this in first.
+Pick a server from the [MCP / Skills catalog](../resources/mcp-skills-catalog.en.md), such as a calendar or cloud drive. **Don’t install it yet.** Fill this in first.
 
 ```text
 Name:
@@ -648,7 +648,7 @@ Use the three checks above to set tool and turn limits in the configuration. Add
 
 More assistants mean more usage, more waiting and more results to combine. How much more? Check your own usage records.
 
-Want ready-made examples? Here are 15: [`resources/subagent-cookbook.en.md`](../resources/subagent-cookbook.en.md). Composition and debugging: [`resources/subagent-advanced.en.md`](../resources/subagent-advanced.en.md).
+Want ready-made examples? The [Subagent cookbook](../resources/subagent-cookbook.en.md) has 15. For composition and debugging, see [Advanced subagents](../resources/subagent-advanced.en.md).
 
 </details>
 

@@ -1,4 +1,4 @@
-# Subagent Cookbook — 15 Copy-Paste Dispatch Recipes
+# Subagent cookbook
 
 > [繁體中文](./subagent-cookbook.md) | [简体中文](./subagent-cookbook.zh-Hans.md) | **English**
 

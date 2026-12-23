@@ -510,7 +510,7 @@ python examples/stage-3/06-schema-design/test_anthropic.py
 4. 能用 `enum`、范围和 `additionalProperties: false` 就明确限制。
 5. Schema 只负责接口；权限、业务规则和数据安全仍由程序验证。
 
-两种跑法的完整程序在 [`06-schema-design`](../examples/stage-3/06-schema-design/README.zh-Hans.md)，速查表在 [`resources/schema-design-cheatsheet.zh-Hans.md`](../resources/schema-design-cheatsheet.zh-Hans.md)。
+两种跑法的完整程序在 [`06-schema-design`](../examples/stage-3/06-schema-design/README.zh-Hans.md)。更多写法和常见错误看[工具规格速查表](../resources/schema-design-cheatsheet.zh-Hans.md)。
 
 直接复制这张结果卡，不必先画空表：
 

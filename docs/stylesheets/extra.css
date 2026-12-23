@@ -1114,7 +1114,9 @@ body :is(.md-header, .md-tabs) {
   font-weight: 400;
   line-height: 1.45;
   margin-block-start: .15rem;
-  text-wrap: pretty;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  word-break: keep-all;
 }
 
 @media (min-width: 54rem) {
@@ -1628,7 +1630,7 @@ body :is(.md-header, .md-tabs) {
   text-wrap: balance;
   word-break: keep-all;
 }
-.md-sidebar .aaz-menu-word { white-space: nowrap; }
+:is(.md-sidebar, .md-footer) .aaz-menu-word { white-space: nowrap; }
 @media screen and (max-width: 76.2344em) {
   /* In the phone menu, a long section name uses a second line instead of ending in "…". */
   .md-nav--primary .md-nav__title[for^="__nav_"] {

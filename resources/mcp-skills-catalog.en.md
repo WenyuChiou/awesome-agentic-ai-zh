@@ -1,4 +1,4 @@
-# MCP / Skills Integration Catalog
+# MCP / Skills catalog
 
 > [繁體中文](./mcp-skills-catalog.md) | [简体中文](./mcp-skills-catalog.zh-Hans.md) | **English**
 

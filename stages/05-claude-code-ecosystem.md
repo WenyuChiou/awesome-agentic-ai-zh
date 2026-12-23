@@ -225,7 +225,7 @@ git restore shopping.py
 <a id="before-you-connect"></a>
 ### 練習 2：接任何工具前，先問五件事
 
-網路上有很多現成的 MCP 伺服器。可以從[整合目錄](../resources/mcp-skills-catalog.md)挑一個你想接的，例如行事曆或雲端硬碟。**先不要安裝**，照著填一次。
+網路上有很多現成的 MCP 伺服器。可以從[MCP／Skills 目錄](../resources/mcp-skills-catalog.md)挑一個你想接的，例如行事曆或雲端硬碟。**先不要安裝**，照著填一次。
 
 ```text
 名稱：
@@ -633,7 +633,7 @@ maxTurns: 10
 
 多開幾個助手，用量、等待時間和整理的工作都會增加。會多多少，要看你自己的用量紀錄。
 
-想要現成的範例，這裡有 15 個：[`resources/subagent-cookbook.md`](../resources/subagent-cookbook.md)。組合與排錯：[`resources/subagent-advanced.md`](../resources/subagent-advanced.md)。
+想要現成的範例，[派工範例集](../resources/subagent-cookbook.md)裡有 15 個。組合與排錯看[子助手進階使用](../resources/subagent-advanced.md)。
 
 </details>
 

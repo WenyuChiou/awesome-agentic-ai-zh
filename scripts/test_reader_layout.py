@@ -3,6 +3,7 @@
 from html import unescape
 from pathlib import Path
 import re
+import string
 import unicodedata
 
 import pytest
@@ -503,21 +504,33 @@ def test_no_title_hides_inside_a_box() -> None:
     assert {page: titles for page, titles in hidden.items() if titles} == {}
 
 
+BLOCK = ("address|article|aside|blockquote|center|dd|details|dialog|div|dl|dt|fieldset|figcaption|figure|footer|form|"
+         "h[1-6]|header|hr|li|main|nav|ol|p|section|summary|table|tbody|td|tfoot|th|thead|tr|ul")
+STARTS_HTML = re.compile(rf" {{0,3}}</?(?:{BLOCK})(?:\s|/?>|$)", re.I)
+LONE_TAG = re.compile(r" {0,3}(?:<[a-zA-Z][\w-]*(?:\s[^<>]*)?/?>|</[a-zA-Z][\w-]*\s*>)\s*$")
+
+
 def shown_as_typed(text: str) -> list[str]:
     """Titles and bold words that the site formats but GitHub prints with their # or ** marks."""
-    found, above = [], ""
-    punctuation = lambda mark: unicodedata.category(mark)[0] in "PS"
+    found, in_html, above = [], False, ""
+    # GitHub counts ASCII marks and Unicode punctuation, not other symbols.
+    punctuation = lambda mark: mark in string.punctuation or unicodedata.category(mark)[0] == "P"
+    word = lambda mark: bool(mark) and not mark.isspace() and not punctuation(mark)
     for line, code in zip(text.split("\n"), code_line_flags(text)):
-        # HTML runs on until a blank line, so a title right below a tag is still HTML.
-        if not code and re.match(r"#{1,6}\s", line) and re.match(r"\s*</?(?:details|div|p|summary|table)\b", above):
+        # HTML runs on until a blank line, so a title anywhere below a tag is still HTML.
+        if not line.strip():
+            in_html = False
+        elif not code and (STARTS_HTML.match(line) or (not above.strip() and LONE_TAG.match(line))):
+            in_html = True
+        if in_html and not code and (re.match(r" {0,3}#{1,6}\s", line) or re.search(r"\*\*\S|\]\(", re.sub(r"`[^`]*`", "", line))):
             found.append(line)
-        above = "" if code else line
+        above = line
         plain = "" if code else re.sub(r"`[^`]*`", "`code`", line)
         marks = [mark.start() for mark in re.finditer(r"\*\*", plain)]
         for start, end in zip(marks[::2], marks[1::2]):
             # Punctuation just inside the marks needs a space or punctuation just outside them.
-            opens = punctuation(plain[start + 2]) and plain[max(start - 1, 0):start].isalnum()
-            closes = punctuation(plain[end - 1]) and plain[end + 2:end + 3].isalnum()
+            opens = punctuation(plain[start + 2]) and word(plain[max(start - 1, 0):start])
+            closes = punctuation(plain[end - 1]) and word(plain[end + 2:end + 3])
             if opens or closes:
                 found.append(line)
     return found
@@ -526,12 +539,14 @@ def shown_as_typed(text: str) -> list[str]:
 def test_github_formats_every_title_and_bold_word() -> None:
     assert shown_as_typed("**切分（Chunking）**是") and shown_as_typed("叫**「切分」**。")
     assert shown_as_typed("</details>\n## Next") == ["## Next"]
-    assert shown_as_typed("**切分**（Chunking）是 **`a`** 和**工具**。\n</details>\n\n## Next\n```text\n**（a）**b\n```") == []
+    assert shown_as_typed('</details>\n<a id="12"></a>\n## 12.') == shown_as_typed("</ul>\n## 12.") == ["## 12."]
+    assert shown_as_typed("**切分**（Chunking）是 **`a`** 和**工具**。升到**26℃**時\n```text\n**（a）**b\n```") == []
+    assert shown_as_typed('</details>\n\n<a id="next"></a>\n\n## Next') == []
     pages = [page for page in all_pages() if not page.name.startswith("CHANGELOG")]
     typed = {page.relative_to(ROOT).as_posix(): shown_as_typed(page.read_text(encoding="utf-8")) for page in pages}
     assert {page: lines for page, lines in typed.items() if lines} == {}
     # With "middle", GitHub draws an icon a few pixels below the words next to it.
-    low = re.compile(r'<img [^>]*\balign="middle"')
+    low = re.compile(r"""<img [^>]*\balign=["']?middle""")
     assert [page.relative_to(ROOT).as_posix() for page in pages if low.search(page.read_text(encoding="utf-8"))] == []
 
 

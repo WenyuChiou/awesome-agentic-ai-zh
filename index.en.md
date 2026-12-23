@@ -175,7 +175,7 @@ Try a task from your own work at any point.
 <ul role="list">
 <li><a href="branches/for-researcher.en.md#-what-this-path-helps-you-do">
     <span class="aaz-glyph aaz-glyph--researcher" aria-hidden="true"></span>
-    <span><strong>Researchers</strong> <span class="aaz-role-task">Check a number in a literature review</span></span>
+    <span><strong>Researchers</strong> <span class="aaz-role-task">Check a number in a literature review.</span></span>
   </a></li>
 <li><a href="branches/for-developer.en.md#first-exercise">
     <span class="aaz-glyph aaz-glyph--developer" aria-hidden="true"></span>

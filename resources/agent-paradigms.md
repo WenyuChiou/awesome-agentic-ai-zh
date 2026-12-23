@@ -20,7 +20,7 @@
 
 </div>
 
-例如，程式開發助手從終端機換到編輯器，改變的是**操作介面（Surface）**。從雲端模型換成本機模型，改變的是**部署位置（Deployment）**。它的**身分**（Identity）仍然是幫你寫程式的助手。
+例如，程式開發助手從終端機換到編輯器，改變的是**操作介面**（Surface）。從雲端模型換成本機模型，改變的是**部署位置**（Deployment）。它的**身分**（Identity）仍然是幫你寫程式的助手。
 
 ## 🎯 你會學會什麼
 
@@ -116,7 +116,7 @@ Hermes Agent 這類工具可以接 Messaging Gateway。你仍要處理主機更�
 
 不論哪條路，都要給子助手明確範圍、輸出格式、預算、停止條件與驗證方式。主助手仍要讀結果；「用了多個 Agent」不是正確性的證明。
 
-延伸：[B4 的 Subagents](../stages/05-claude-code-ecosystem.md) 與[可直接複製的 Subagent Cookbook](subagent-cookbook.md)。
+延伸：[B4 的 Subagents](../stages/05-claude-code-ecosystem.md) 與[派工範例集](subagent-cookbook.md)。
 
 ## 🎯 精選 Projects 與學習資源
 

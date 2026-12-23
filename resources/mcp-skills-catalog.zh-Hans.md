@@ -1,4 +1,4 @@
-# MCP / Skills 集成目录
+# MCP／Skills 目录
 
 > [繁體中文](./mcp-skills-catalog.md) | **简体中文** | [English](./mcp-skills-catalog.en.md)
 
@@ -1533,7 +1533,7 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 
 | 字段 | 内容 |
 |:---|:---|
-| License | MIT <small>(核查 2026-11-25 UTC)</small> |
+| License | MIT <small>（核查 2026-11-25 UTC）</small> |
 | 推荐度 | ⭐⭐⭐（多来源搜索 Skill） |
 
 </div>

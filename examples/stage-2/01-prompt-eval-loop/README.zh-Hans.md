@@ -33,7 +33,7 @@ python test_anthropic.py
 
 两个测试都不需要 API key，也不会连接模型。看到 `4/4 passed` 和 `2/2 passed` 就完成了。
 
-> 🎓 **学习模式**：先运行提供的 `starter.py`（`python starter.py`），然后只改一个小地方，再重新运行现有测试：`python test.py` 和 `python test_anthropic.py`。如果测试失败，就撤销或修正这一个改动，再试一次。不需要重命名文件，也不需要重写整份解答。完整方法见 [`docs/HOW_TO_USE.zh-Hans.md`](../../../docs/HOW_TO_USE.zh-Hans.md)。
+> 🎓 **学习模式**：先运行提供的 `starter.py`（`python starter.py`），然后只改一个小地方，再重新运行现有测试：`python test.py` 和 `python test_anthropic.py`。如果测试失败，就撤销或修正这一个改动，再试一次。不需要重命名文件，也不需要重写整份解答。完整方法见[怎么用这份教材](../../../docs/HOW_TO_USE.zh-Hans.md)。
 
 <details markdown="1">
 <summary>可选：本地版，用 Ollama 运行真实模型</summary>

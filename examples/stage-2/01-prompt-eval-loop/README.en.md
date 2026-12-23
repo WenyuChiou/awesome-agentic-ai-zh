@@ -33,7 +33,7 @@ python test_anthropic.py
 
 Neither test needs an API key or connects to a model. Seeing `4/4 passed` and `2/2 passed` means you are done.
 
-> 🎓 **Learning mode**: First run the provided `starter.py` (`python starter.py`), then change exactly one small thing and run the existing tests again: `python test.py` and `python test_anthropic.py`. If a test fails, undo or fix that one change and try again. You do not need to rename the file or rewrite the whole solution. See [`docs/HOW_TO_USE.en.md`](../../../docs/HOW_TO_USE.en.md) for the full method.
+> 🎓 **Learning mode**: First run the provided `starter.py` (`python starter.py`), then change exactly one small thing and run the existing tests again: `python test.py` and `python test_anthropic.py`. If a test fails, undo or fix that one change and try again. You do not need to rename the file or rewrite the whole solution. See [How to use this curriculum](../../../docs/HOW_TO_USE.en.md) for the full method.
 
 <details markdown="1">
 <summary>Optional: the local version, a real model with Ollama</summary>

@@ -1,4 +1,4 @@
-# Subagent Cookbook — 15 个派工示例，复制就能用
+# 派工示例集
 
 > [繁體中文](./subagent-cookbook.md) | **简体中文** | [English](./subagent-cookbook.en.md)
 

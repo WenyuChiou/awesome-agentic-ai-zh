@@ -455,7 +455,7 @@ These four work on the docs site but go wrong on GitHub. The tests name the page
 |:---|:---|:---|
 | `**切分（Chunking）**是` | The `**` marks | `**切分**（Chunking）是` |
 | `## Title` on the line right after `</details>` | The `##` marks | Leave a blank line between them |
-| A link to a title that starts with an icon | A click that goes nowhere | Put `<a id="name"></a>` on its own line above the title, with a blank line before and after |
+| A link to a title that starts with an icon image or a symbol such as ⚠️ | A click that goes nowhere | Put `<a id="name"></a>` on its own line above the title, with a blank line before and after |
 | An icon with `align="middle"` | The icon sits a little below the words | `align="absmiddle"` |
 
 ### Sentence length

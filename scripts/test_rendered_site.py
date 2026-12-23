@@ -473,7 +473,8 @@ def test_chapter_heading_keeps_words_and_permalink(stem, suffix, title, subtitle
 
     page = SimpleNamespace(url=f"{stem}/", file=SimpleNamespace(src_path=f"{stem}{suffix}.md"))
     html = f'<h1 id="lesson">{title}<a class="headerlink" href="#lesson">¶</a></h1>'
-    root = ElementTree.fromstring(hooks.on_page_content(html, page=page, config=None, files=None))
+    html = hooks.on_page_content(html, page=page, config=None, files=None).replace("<wbr>", "")
+    root = ElementTree.fromstring(html)
     assert root.get("id") == "lesson" and root.find("a").get("href") == "#lesson"
     assert "".join(root.itertext()) == title + "¶"
     assert root.findtext('span[@class="aaz-chapter-number"]') == title.split(" — ")[0]
@@ -612,6 +613,8 @@ def test_short_inline_code_never_breaks_inside_a_word(code, expected):
     ("說出第 4 行的錯", "說出第\u00a04\u00a0行的錯"),
     ("從 100 句話找出 5 句", "從 100\u00a0句話找出 5\u00a0句"),
     ("約 1,000 行", "約 1,000\u00a0行"),
+    ("再做一次第 ③ 步", "再做一次第\u00a0③\u00a0步"),
+    ("about 4 GB, in 2 hours", "about 4\u00a0GB, in 2\u00a0hours"),
     ("查核日 2026-12-22 UTC。", '查核日 <span class="aaz-date">2026-12-22 UTC</span>。'),
     ("2026-04 已封存", '<span class="aaz-date">2026-04</span>\u00a0已封存'),
     ("先看 ⭐⭐⭐⭐ 的", '先看 <span class="aaz-whole">⭐⭐⭐⭐</span> 的'),
@@ -619,7 +622,7 @@ def test_short_inline_code_never_breaks_inside_a_word(code, expected):
     ("US$0.105/$0.0125/$0.30", "US$0.105/<wbr>$0.0125/<wbr>$0.30"),
     ("上一站 · 路線 B", '上一站\u00a0· <span class="aaz-name">路線 B</span>'),
     ("Planner/Generator and CI/CD", "Planner/<wbr>Generator and CI/CD"),
-    # A station code, a version and an English unit keep their ordinary space.
+    # A station code, a version and an English word that is not a unit keep their ordinary space.
     ("A1 交代事情", "A1 交代事情"),
     ("v2.5 版", "v2.5 版"),
     ("about 4 lines", "about 4 lines"),
@@ -684,6 +687,11 @@ def test_a_long_chinese_title_breaks_between_phrases():
     assert phrases("深讀時才需要的證據與失敗案例") == ["深讀時才需要的", "證據", "與失敗案例"]
     assert phrases("模型训练与调整选修指南") == ["模型训练", "与调整选修指南"]
     assert phrases("怎麼放心讓助手自己做？") == ["怎麼放心", "讓助手自己做？"]
+    assert phrases("把會議紀錄整理成待辦清單") == ["把會議紀錄", "整理成待辦清單"]
+    assert phrases("接上家人的食譜，只能讀（練習）") == ["接上家人的食譜，", "只能讀", "（練習）"]
+    assert phrases("先讓另一個檢查者照規則挑錯") == ["先讓另一個檢查者", "照規則挑錯"]
+    assert phrases("替角色頁補更多真實例子") == ["替角色頁補更多", "真實例子"]
+    assert phrases("先準備一封信和一列資料") == ["先準備一封信", "和一列資料"]
     assert phrases("哪些步驟能交給助手幫忙？", "summary") == ["哪些步驟能交給", "助手幫忙？"]
     # Short titles, 目的, code and running text stay as they are.
     for title, tag in (
@@ -720,6 +728,7 @@ def test_a_longer_table_label_only_breaks_between_words():
     ("回到 C1 練習 2。", "練習 2"),
     ("回到 C1 练习 2。", "练习 2"),
     ("Go back to Exercise 2.", "Exercise 2"),
+    ("Run core exercise 3 first", "exercise 3"),
     # A version, a longer number and the big chapter number above a title are left alone.
     ("v1.2–3 的說明", None),
     ("Stage 30", None),
@@ -743,10 +752,16 @@ def test_the_last_line_of_a_chinese_paragraph_never_holds_one_character():
         ("<p>回到「練習一」的</p>", "一」的"),
         ("<td>Haiku（便宜）</td>", "便宜）"),
         ('<li><a href="x">一條會換行的長連結名在這裡</a></li>', "這裡"),
+        ('<td>OpenAI<br /><a href="x">規則檔當目錄</a></td>', "目錄"),
+        ('<td style="text-align: left;"><a href="x">B1 — 改一行，再還原</a></td>', "還原"),
     ):
         html = keep(source)
         assert re.findall(r'<span class="aaz-whole">(.*?)</span>', html) == last
         assert re.sub(r"</?span[^>]*>", "", html) == source
+    # One character after a command or an English word goes to the next line together with it.
+    assert keep("<li>你可能不在 <code>shopping-list</code> 裡。</li>") == (
+        "<li>你可能不在 <code>shopping-list</code>\u00a0裡。</li>"
+    )
     # Labels that already stay whole, buttons, code, headings and English are left alone.
     for untouched in (
         "<th>" + whole("推薦度") + "</th>",
@@ -835,6 +850,17 @@ def test_an_old_link_opens_the_section_it_names():
     # An anchor at the end of a sentence stays in that sentence.
     page = _lesson("一", "二", "三").replace('</p>\n<h2 id="s1">', f'{first}</p>\n<h2 id="s1">')
     assert f"<p>內容{first}</p>" in hooks.fold_sections(page, locale="zh-TW")
+
+
+def test_an_anchor_only_github_needs_is_not_repeated_on_the_site():
+    # GitHub names "## <icon> License" -license, so its source has <a id="license"></a> above the title.
+    page = SimpleNamespace(url="about/", file=SimpleNamespace(src_path="about.md"))
+    title = '<h2 id="license">License</h2>'
+    for above, kept in (('<p><a id="license"></a></p>', ""),
+                        ('<p><a id="old"></a>\n<a id="license"></a></p>', '<p><a id="old"></a></p>'),
+                        ('<p><a id="old"></a></p>', '<p><a id="old"></a></p>')):
+        html = hooks.on_page_content(f"{above}\n{title}", page=page, config=None, files=None)
+        assert re.sub(r"\s*\n\s*", "", html) == kept + title
 
 
 def test_a_long_exercise_section_shows_its_first_step_and_the_other_titles():
@@ -940,15 +966,22 @@ def test_the_back_link_on_the_examples_page_stays_on_the_home_page(src, url):
 
 
 @pytest.mark.parametrize("label,parts", [
-    # The browser breaks at <wbr>, at punctuation, or, in a name with neither, before the last four characters.
+    # Safari breaks these at a space or a <wbr> only, so punctuation gets one too.
+    # A name with neither breaks before its last four characters.
+    ("推薦小專案比較兩種模型摘要", "推薦小專案比較兩種[模型摘要]"),
     ("要讓助手讀取我的檔案嗎？", "要讓助手讀取我的<wbr>檔案嗎？"),
-    ("練習 6：請本機模型解釋一個新名詞", "練習 6：請本機模型解釋[一個新名詞]"),
-    ("4. 重新證明每個外加步驟是否還值得", "4.~重新證明每個外加步驟[是否還值得]"),
-    ("練習 1：從 100 句話找出意思最接近的 5 句", "練習 1：從 100~句話找出意思最接近的 5~句"),
-    ("練習 2：Few-Shot（給例子）", "練習 2：[Few-Shot]（給例子）"),
-    ("Exercise 2 (Track C): Check first", "Exercise 2 ([Track C]): Check first"),
+    ("練習 6：請本機模型解釋一個新名詞", "[練習 6]：<wbr>請本機模型解釋<wbr>一個新名詞"),
+    ("4. 重新證明每個外加步驟是否還值得", "4.~重新證明每個外加步驟<wbr>是否還值得"),
+    ("練習 1：從 100 句話找出意思最接近的 5 句", "[練習 1]：<wbr>從 100~句話找出<wbr>意思最接近的 5~句"),
+    ("練習 2：Few-Shot（給例子）", "[練習 2]：<wbr>[Few-Shot]<wbr>（給例子）"),
+    ("Exercise 2 (Track C): Check first", "[Exercise 2] ([Track C]): Check first"),
     ("B4 — 接工具", "B4~— 接工具"),
-    ("上線：Approval／Recovery", "上線：Approval^／<wbr>Recovery"),
+    ("反思（Reflexion / Self-Refine）", "反思<wbr>（Reflexion~/ [Self-Refine]）"),
+    ("上線：Approval／Recovery", "上線：<wbr>Approval^／<wbr>Recovery"),
+    ("Don’t stop: “read” it", "Don’t stop: “read” it"),
+    ("先看 5.1–5.8 怎麼接在一起", "先看 [5.1–5.8]~怎麼接在一起"),
+    ("TauricResearch/TradingAgents ⭐⭐⭐", "TauricResearch/<wbr>TradingAgents ⭐⭐⭐"),
+    ("GongRzhe/Office-PowerPoint-MCP-Server", "GongRzhe/<wbr>Office-<wbr>PowerPoint-<wbr>MCP-<wbr>Server"),
 ])
 def test_a_long_menu_entry_breaks_between_words(label, parts):
     html = hooks.break_menu_labels_between_phrases(f'<span class="md-ellipsis">\n  {label}\n</span>')
@@ -960,17 +993,37 @@ def test_a_long_menu_entry_breaks_between_words(label, parts):
 def test_the_built_page_gets_the_menu_breaks():
     page = SimpleNamespace(url="stages/x/", file=SimpleNamespace(src_path="stages/x.md"))
     config = SimpleNamespace(site_url="https://example.org/site/")
-    html = '<html lang="zh"><head></head><body><span class="md-ellipsis">\n  要讓助手讀取我的檔案嗎？\n</span></body></html>'
-    assert "要讓助手讀取我的<wbr>" in hooks.on_post_page(html, page=page, config=config)
+    # A menu entry, and the title of the next page at the foot of this one.
+    for tag in ("span", "div"):
+        html = f'<html lang="zh"><head></head><body><{tag} class="md-ellipsis">\n  要讓助手讀取我的檔案嗎？\n</{tag}></body></html>'
+        assert "要讓助手讀取我的<wbr>" in hooks.on_post_page(html, page=page, config=config)
+
+
+def test_safari_can_break_the_home_page_and_the_line_under_a_title_after_a_comma():
+    def built(html, src):
+        page = SimpleNamespace(url="x/", file=SimpleNamespace(src_path=src))
+        return hooks.on_page_content(html, page=page, config=None, files=None)
+
+    card = '<span class="aaz-choice-task">把一則訊息變成提醒，免寫程式。</span>'
+    assert built(card, "index.md") == card.replace("，", "，<wbr>")
+    line = "<h1>接工具</h1>\n<blockquote><strong>存規則，做 Skill</strong></blockquote>\n<blockquote>先看，再做 A</blockquote>"
+    assert built(line, "stages/x.md") == line.replace("規則，", "規則，<wbr>")
+    # The name in a table of core words, and a long repository name in a title.
+    cell = "<td><strong>Workflow（流程）／Workflow Graph（圖）</strong></td>"
+    assert built(cell, "stages/x.md") == (
+        "<td><strong>Workflow<wbr>（流程）／<wbr>Workflow Graph<wbr>（圖）</strong></td>"
+    )
+    title = built("<h3>langchain-chinese-getting-started-guide</h3>", "stages/x.md")
+    assert title == "<h3>langchain-<wbr>chinese-<wbr>getting-<wbr>started-<wbr>guide</h3>"
 
 
 def test_a_role_page_keeps_the_english_name_on_its_own_line():
     page = SimpleNamespace(url="branches/for-teacher/", file=SimpleNamespace(src_path="branches/for-teacher.md"))
     title = '<h1 id="x">教師延伸路線（For Teachers / Educators）<a class="headerlink" href="#x">¶</a></h1>'
     html = hooks.on_page_content(title, page=page, config=None, files=None)
-    assert '<span class="aaz-chapter-subtitle">For Teachers / Educators</span>' in html
+    assert '<span class="aaz-chapter-subtitle">For Teachers\u00a0/ Educators</span>' in html
     # Search results and copied text still read as before.
-    assert re.sub("<[^>]+>", "", html) == re.sub("<[^>]+>", "", title)
+    assert re.sub("<[^>]+>", "", html).replace("\u00a0", " ") == re.sub("<[^>]+>", "", title)
 
 
 @pytest.mark.parametrize("locale,suffix,prefix", [

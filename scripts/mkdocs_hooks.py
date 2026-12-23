@@ -857,8 +857,11 @@ _RANGE = re.compile(
     r"(?<![\w.:–])(?:(?:Stages? )?[A-C]?\d+(?:[.:]\d+)?–[A-C]?\d+(?:[.:]\d+)?|Stage \d(?:\.\d)?)(?![\w–]|[.:]\d)"
 )
 _TRACK = re.compile(r"(?:\bTracks?|路[線线]) [ABC](?![\w–])")
-_EXERCISE = re.compile(r"(?:\bExercise|[練练][習习]) \d{1,2}(?![\w–]|\.\d)")
-_NUMBER_AND_UNIT = re.compile(r"(?:(第) )?(?<![A-Za-z0-9_.])(\d[\d,.–-]*) (?=[\u4e00-\u9fff])")
+_EXERCISE = re.compile(r"(?:\b[Ee]xercise|[練练][習习]) \d{1,2}(?![\w–]|\.\d)")
+# 第 4 行, 第 ③ 步, and in English 4 GB, 2 hours, 8–10 weeks.
+_NUMBER_AND_UNIT = re.compile(
+    r"(?:(第) )?(?<![A-Za-z0-9_.])(\d[\d,.–-]*|[①-⑳]) (?=[\u4e00-\u9fff]|(?:[KMG]B|(?:minute|hour|day|week)s?)\b)"
+)
 _STARS = re.compile("⭐{2,}")
 
 
@@ -939,7 +942,8 @@ def keep_heading_marks_on_their_line(html: str) -> str:
         # A chapter title hides its separator, " — ", and puts the subtitle on the next line.
         if match[1] or match[3] == " — ":
             return match[0]
-        text = _HEADING_NAME.sub(r'<span class="aaz-name">\g<0></span>', match[3].replace(" — ", "\u00a0— "))
+        text = match[3].replace(" — ", "\u00a0— ").replace(" / ", "\u00a0/ ")
+        text = _HEADING_NAME.sub(r'<span class="aaz-name">\g<0></span>', text)
         return re.sub(r"[A-Za-z]+／", r'<span class="aaz-whole">\g<0></span>', text)
 
     return re.sub(
@@ -950,10 +954,41 @@ def keep_heading_marks_on_their_line(html: str) -> str:
     )
 
 
-# After 的 (but not 目的) and 交給, before 與, 讓 and 怎麼, with three characters or more on each side.
+# After 的 (but not 目的) and 交給, and before the words listed here, with three characters or more on each side.
+# 一個 starts a new part in 解釋 / 一個新名詞, but not in 第一個 or 另一個.
 _TITLE_PHRASE = re.compile(
-    "(?<=[\u4e00-\u9fff]{3})(?:(?<=[^目]的)|(?<=交[給给])|(?=[與与讓让]|怎[麼么]))(?=[\u4e00-\u9fff]{3})"
+    "(?<=[\u4e00-\u9fff]{3})(?:(?<=[^目]的)|(?<=交[給给])"
+    "|(?=[與与讓让]|怎[麼么]|是否|照[規规]|真[實实]|意思最|和一[列行]|(?:整理|誤認|误认)成"
+    "|(?<![第每同下上另哪任這这那某唯])一[個个]))(?=[\u4e00-\u9fff]{3})"
 )
+
+
+# After ， or ： and before （. An apostrophe, as in don’t, is not a place to break.
+_BETWEEN_PARTS = re.compile(
+    "(?<=[，。、；：？！…」』）》／])(?=[^\\s，。、；：？！…」』”’）》／])|(?<=[”’])(?=[\u4e00-\u9fff])"
+    "|(?<=[^\\s（「『《“‘])(?=[（「『《])|(?<=[\u4e00-\u9fff])(?=[“‘])"
+)
+
+
+# Four words or so joined by hyphens. GPT-5.6 and Few-Shot are short enough to stay whole.
+_LONG_NAME = re.compile(r"(?<![\w-])\w[\w.]*(?:-[\w.]+)+(?![\w-])")
+
+
+def break_between_parts(text: str) -> str:
+    """Mark where a title may end a line: after ，, before （, and after a hyphen in Office-PowerPoint-MCP-Server."""
+    text = _LONG_NAME.sub(
+        lambda name: name[0] if len(name[0]) < 16 else re.sub(r"-(?=[A-Za-z]{2})", "-<wbr>", name[0]), text
+    )
+    return _BETWEEN_PARTS.sub("<wbr>", text)
+
+
+def break_after_a_comma(html: str) -> str:
+    """Let Safari end a line after ， and ： where the stylesheet keeps Chinese words whole.
+
+    Chrome and Firefox already do. With `word-break: keep-all`, Safari breaks only
+    at a space or a <wbr>, so 接上家人的食譜，只能讀 would be cut in the middle of a word.
+    """
+    return _TEXT_RUN.sub(lambda run: run[1] or break_between_parts(run[3]), html)
 
 
 def break_titles_between_phrases(html: str) -> str:
@@ -964,8 +999,14 @@ def break_titles_between_phrases(html: str) -> str:
     """
 
     def mark(match: re.Match[str]) -> str:
-        return match[1] or _TITLE_PHRASE.sub("<wbr>", match[3])
+        return match[1] or break_between_parts(_TITLE_PHRASE.sub("<wbr>", match[3]))
 
+    # The name in a table of core words stays whole too: Workflow（工作流程）／ / Workflow Graph（工作流程圖）.
+    html = re.sub(
+        r"(<td\b[^>]*>\s*<(?:strong|b)>)([^<]+)",
+        lambda cell: cell[1] + break_between_parts(cell[2]),
+        html,
+    )
     return re.sub(
         r"(<(h[1-4]|summary)\b[^>]*>)(.*?)(?=</\2>)",
         lambda title: title[1] + _TEXT_RUN.sub(mark, title[3]),
@@ -975,24 +1016,32 @@ def break_titles_between_phrases(html: str) -> str:
 
 
 _STOPS = "，。、；：？！」』”’）》…"
-# Two Chinese characters at the end of a paragraph, an item or a cell, closing inline tags included.
-# A short link on its own, such as 開啟原圖, is a button: a flex box would push the two characters apart.
-_LAST_WORD = re.compile(
-    r'(<span class="aaz-(?:whole|name|date)">[^<]*</span>|(?<=>)\s*<a\b[^>]*>[^<]{1,12}</a>)'
-    rf"|([\u4e00-\u9fff][」』”’）》]?[\u4e00-\u9fff][{_STOPS}]*)"
+_AT_THE_END = (
     rf"(?=(?:</(?:strong|em|a|b|i|small|span)>|[{_STOPS}])*\s*"
     r"(?:</(?:p|li|t[dh]|d[dt]|figcaption)>|<(?:ul|ol|br|pre|div|details|table)\b))"
 )
+# Two Chinese characters at the end of a paragraph, an item or a cell, closing inline tags included.
+# A short link on its own, such as 開啟原圖, is a button: a flex box would push the two characters apart.
+# In a table cell it is plain text.
+_LAST_WORD = re.compile(
+    r'(<span class="aaz-(?:whole|name|date)">[^<]*</span>|(?<=>)(?<!<br />)(?<!<td>)(?<!;">)\s*<a\b[^>]*>[^<]{1,12}</a>)'
+    rf"|([\u4e00-\u9fff][」』”’）》]?[\u4e00-\u9fff][{_STOPS}]*)"
+    + _AT_THE_END
+)
+# The one character after a command or an English word: `shopping-list` 裡。
+_LAST_CHARACTER = re.compile(rf"(?<=[A-Za-z0-9>]) ([\u4e00-\u9fff][{_STOPS}]*){_AT_THE_END}")
 
 
 def keep_last_two_characters_together(html: str) -> str:
     """Never leave one Chinese character alone on the last line: 怎麼 / 停止。, not 怎麼停 / 止。"""
+    html = _LAST_CHARACTER.sub("\u00a0\\1", html)
     return _LAST_WORD.sub(
         lambda match: match[1] or f'<span class="aaz-whole">{match[2]}</span>', html
     )
 
 
-_MENU_LABEL = re.compile(r'(<span class="md-ellipsis">)([^<]+)(?=</span>)')
+# An entry in a menu, or the title of the next page at the foot of this one.
+_MENU_LABEL = re.compile(r'(<(span|div) class="md-ellipsis">)([^<]+)(?=</\2>)')
 # The last four characters of a long Chinese name. 是否 and 一個 are not cut in half to get there.
 _MENU_END = re.compile(
     "(?<=[\u4e00-\u9fff]{4})(?:是(?=否)|一(?=[個个]))?[\u4e00-\u9fff]{3}[\u4e00-\u9fff？！）]\\s*\\Z"
@@ -1005,10 +1054,13 @@ def break_menu_labels_between_phrases(output: str) -> str:
 
     def replace(match: re.Match[str]) -> str:
         # "1." and 100 句 stay together, and no line starts with a dash or a slash.
-        label = re.sub(r"(?<=\d\.) ", "\u00a0", match[2].replace(" — ", "\u00a0— "))
+        label = match[3].replace(" — ", "\u00a0— ").replace(" / ", "\u00a0/ ")
+        label = re.sub(r"(?<=\d\.) ", "\u00a0", label)
         label = _NUMBER_AND_UNIT.sub(lambda unit: unit[0].replace(" ", "\u00a0"), label)
-        label = _TITLE_PHRASE.sub("<wbr>", label).replace("／", "\u2060／<wbr>")
-        for word in (_SHORT_HYPHEN, _TRACK, _MENU_END):
+        label = break_between_parts(_TITLE_PHRASE.sub("<wbr>", label)).replace("／", "\u2060／")
+        # TauricResearch/TradingAgents continues after its slash. 5.1–5.8 is one word, as in the text.
+        label = re.sub(r"(?<=[\w.-]{5})/(?=[\w.-]{5})", "/<wbr>", label)
+        for word in (_DATE, _RANGE, _SHORT_HYPHEN, _TRACK, _EXERCISE, _MENU_END):
             label = word.sub(r'<span class="aaz-menu-word">\g<0></span>', label)
         return match[1] + label
 
@@ -1021,6 +1073,7 @@ def on_page_content(html: str, *, page, config, files) -> str:
     src = (getattr(page.file, "src_path", "") or "").replace("\\", "/")
     del config, files
     html = rewrite_local_html_links(html, src_path=src, page_url=page.url)
+    html = re.sub(r"<p>\s*</p>\s*(?=<h[1-6]\b)", "", _ANCHOR_OF_THE_TITLE.sub("", html))
     html = _UI_ASSET.sub(
         lambda match: match["attr"] + get_relative_url(match["path"], page.url), html
     )
@@ -1032,6 +1085,16 @@ def on_page_content(html: str, *, page, config, files) -> str:
         stem, _ = _strip_locale_suffix(src)
         if stem == "index":
             html = _theme_roadmap_link(html)
+            html = break_after_a_comma(html)
+        else:
+            # The line of links under a title.
+            html = re.sub(
+                r"(</h1>.*?<blockquote>)(.*?)(?=</blockquote>)",
+                lambda line: line[1] + break_after_a_comma(line[2]),
+                html,
+                count=1,
+                flags=re.S,
+            )
         if stem in {
             "tracks/cli/A1-cli-intro",
             "tracks/cli/code-and-test",
@@ -1118,6 +1181,10 @@ _LANDING = '<div class="aaz-landing">'
 # An old anchor sits on the line above its heading. It has to open that heading's section.
 _ANCHOR = r'<a (?:id|name)="[^"]*"[^>]*></a>'
 _ANCHORS_ABOVE = re.compile(rf"(?:\s*(?:<p>(?:\s*{_ANCHOR})+\s*</p>|{_ANCHOR}))+\s*\Z")
+# GitHub needs <a id="license"></a> above a title with a course icon. Here the title itself has that id.
+_ANCHOR_OF_THE_TITLE = re.compile(
+    rf'<a id="([^"]+)"></a>(?=(?:\s|</?p>|{_ANCHOR})*<h[1-6]\b[^>]*\bid="\1")'
+)
 _SAFETY_HEADING = re.compile(r"<h2\b[^>]*>\s*[🛡⚠🛑]")
 _TERMS_HEADING = re.compile(r"<h2\b[^>]*>\s*🧩")
 # Policies and other one-minute pages stay whole.
