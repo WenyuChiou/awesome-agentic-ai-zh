@@ -42,16 +42,8 @@ an additional translated lesson.
 - Setup details, long code, alternatives, troubleshooting and full reference
   catalogs may be collapsed according to the page contract. Do not hide curated
   or required material just because it is long. Keep the first exercise action
-  directly copyable and visible; retain legitimate short local-version exceptions.
-- “Visible” here describes the Markdown: outside a closed `<details>`, which is
-  also what GitHub shows. The website build then turns each later `##` section of
-  a long page into one titled row (`fold_sections` in `scripts/mkdocs_hooks.py`),
-  and the README keeps every title and one-line summary outside its `readme-fold`
-  rows. The maintainer asked for this titles-first layout in December 2026, so a
-  closed row by itself is not a finding. Do report a title that does not say what
-  is inside, a safety section that starts closed, or a link, search result or
-  contents entry that does not open its section.
-- Examples retain the free local version (Ollama), an optional cloud version (Anthropic),
+  directly copyable and visible; retain legitimate short Path A exceptions.
+- Examples retain the free/local Ollama path, optional Anthropic comparison,
   budget guidance and stage return route where the existing contract requires
   them. Do not replace a practice default with a paid-only task.
 
