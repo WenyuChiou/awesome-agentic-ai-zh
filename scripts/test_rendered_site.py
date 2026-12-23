@@ -735,11 +735,11 @@ def _titles(html):
 
 
 def test_a_long_lesson_opens_with_its_first_section_and_one_line_for_the_others():
-    page = _lesson("📌 目標", "🧪 練習", "🛡 安全提醒", "✅ 檢查")
+    page = _lesson("📌 目標", "🧪 練習", "🛡 安全提醒", "🛑 先停下來", "✅ 檢查")
     html = hooks.fold_sections(page, locale="zh-TW")
     # A safety section never hides behind its title.
     assert _titles(html) == [
-        (2, "📌 目標", True), (2, "🧪 練習", False), (2, "🛡 安全提醒", True), (2, "✅ 檢查", False),
+        (2, "📌 目標", True), (2, "🧪 練習", False), (2, "🛡 安全提醒", True), (2, "🛑 先停下來", True), (2, "✅ 檢查", False),
     ]
     assert html.index("一句開場") < html.index("展開全部段落") < html.index("<details")
     assert html.count("<p>內容</p>") == page.count("<p>內容</p>")
