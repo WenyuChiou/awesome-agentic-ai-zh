@@ -28,8 +28,8 @@ while not done:
 C3 会用到的框架（LangGraph、CrewAI）把这个循环包起来了。**自己写过一次**，才知道：
 
 - 为什么 `messages` 这份对话记录越来越长
-- 工具结果怎么靠编号（`tool_use_id`）对回原本的请求
-- 模型怎么表示“还要用工具”或“答完了”（`stop_reason`）
+- 工具结果怎么靠编号对回原本的请求（本地版叫 `tool_call_id`，云端版叫 `tool_use_id`）
+- 模型怎么表示“还要用工具”或“答完了”（本地版看 `finish_reason`，云端版看 `stop_reason`）
 - 为什么一定要设 `max_iter` 这个次数上限
 
 先在 `react_loop` 里找到 `max_iter`，看看用完最后一次机会时，程序会返回什么。
@@ -58,6 +58,8 @@ pip install -r requirements.txt
 $env:ANTHROPIC_API_KEY = "your-key"
 python starter_anthropic.py
 ```
+
+macOS／Linux 把第二行换成 `export ANTHROPIC_API_KEY="your-key"`。
 
 预算：每次先预留 **$0.05**。实际费用按 `输入 tokens × $1 / 1,000,000 + 输出 tokens × $5 / 1,000,000` 计算，Tool Use 还会加入 prompt tokens；价格核查日：`2026-08-27`。
 
@@ -118,7 +120,7 @@ python test_anthropic.py  # 测云端版 starter_anthropic.py
 ## 常见坑
 
 1. **忘记把模型的回答加进 `messages`**：下一轮模型看不到自己刚才请了什么，就会一直重复同一步
-2. **工具结果没带 `tool_use_id`**：模型不知道这个结果是回答哪一次请求
+2. **工具结果没带编号**（`tool_call_id`，云端版是 `tool_use_id`）：模型不知道这个结果是回答哪一次请求
 3. **`while True` 没设 `max_iter`**：工具结果写得不清楚，模型可能一直调用，所以一定要设上限
 4. **把模型写的算式直接交给 `eval`**：`eval` 什么代码都会运行，别人可能借此控制你的电脑（远程代码执行，RCE）。只拦几个字符不够，`ast.literal_eval` 也不是用来算数的。这里的 `calculator` 只放行加减乘除，还限制算式长度、括号层数、步骤数和数字大小
 
@@ -132,7 +134,7 @@ $env:MODEL = "claude-sonnet-5"; python starter_anthropic.py
 
 或在 `starter_anthropic.py` 改 `MODEL = ...` 那行。
 
-`MODEL` 会一直留在这个终端。想换回默认，执行 `Remove-Item Env:MODEL`（macOS／Linux 用 `unset MODEL`）。
+`MODEL` 会一直留在这个终端。想换回默认，执行 `Remove-Item Env:MODEL`。macOS／Linux 用 `export MODEL="claude-sonnet-5"` 设置，用 `unset MODEL` 换回默认。
 
 ## 延伸
 

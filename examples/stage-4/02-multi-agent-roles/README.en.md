@@ -38,6 +38,7 @@ Open Ollama first. To start it yourself, **open a second terminal**, run `ollama
 ```powershell
 uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe test.py
 ollama pull qwen2.5:3b
 .\.venv\Scripts\python.exe starter.py
 ```
@@ -161,12 +162,12 @@ $env:MODEL="anthropic/claude-sonnet-5"; .\.venv\Scripts\python.exe starter_anthr
 $env:MODEL="ollama/qwen2.5:7b"; .\.venv\Scripts\python.exe starter.py
 ```
 
-`MODEL` stays set in this terminal. To go back to the default, run `Remove-Item Env:MODEL` (`unset MODEL` on macOS or Linux).
+`MODEL` stays set in this terminal. To go back to the default, run `Remove-Item Env:MODEL`. On macOS or Linux, set it with `export MODEL="ollama/qwen2.5:7b"` and clear it with `unset MODEL`.
 
 ## Extensions
 
 - **Add a manager**: use `process=Process.hierarchical` with `manager_llm=...`, and the manager decides who does what
-- **Add memory**: set `memory=True`, and the next run still remembers earlier ones. Searching that memory uses OpenAI by default and needs a key; to keep everything on your own computer, set your own `embedder`
-- **Run many questions at once**: `crew.kickoff_for_each(...)` handles a list of inputs, and `crew.kickoff_async(...)` runs asynchronously. Neither one shows progress as it runs
+- **Add memory**: set `memory=True`, and the next run still remembers earlier ones. Saving and searching that memory use OpenAI's embedding service by default and need a key; to keep everything on your own computer, set your own `embedder`
+- **Run many questions at once**: `crew.kickoff_for_each(...)` handles a list of inputs, and `crew.kickoff_async(...)` runs asynchronously. To see progress as it runs, add `stream=True` here too
 - **Show progress as it runs (streaming)**: create `Crew(..., stream=True)`, then call `crew.kickoff()`
 - **Ask a person before continuing (human-in-the-loop)**: Exercise 3 shows this with LangGraph; in CrewAI you can set `human_input=True` on a task

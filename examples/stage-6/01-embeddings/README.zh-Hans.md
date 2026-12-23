@@ -50,6 +50,8 @@ $env:OPENAI_API_KEY = Read-Host "OpenAI API key"
 python starter_anthropic.py
 ```
 
+一行一行运行。macOS／Linux 把第二行换成 `read -s OPENAI_API_KEY && export OPENAI_API_KEY`，粘贴密钥再按 Enter。屏幕不会显示你粘贴的字，这是正常的。
+
 Anthropic 目前没有自家的 embedding API；[Anthropic 官方 embedding 指南](https://platform.claude.com/docs/en/build-with-claude/embeddings)以 Voyage AI 为主要示例。这份入门程序用 OpenAI，让你能跟本机结果做简单对照。
 
 `text-embedding-3-small` 的费用按输入 token 计算：

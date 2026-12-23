@@ -303,11 +303,11 @@
 <a id="embedding嵌入"></a>
 ### Embedding（嵌入向量）
 
-**Embedding** 把文字、圖片或其他資料轉成向量，讓系統能比較相似度。Dense 與 sparse 表示擅長的訊號不同；要用自己的查詢集測試，而不是只看維度大小。
+**Embedding** 把文字或圖片的意思變成一串數字（向量），讓系統比較哪些內容相近。有的向量看意思（dense），有的看關鍵字（sparse）。建議用自己的問題測，別只看那串數字有多長。
 
 ### Vector DB（向量資料庫）
 
-**Vector DB** 保存向量、metadata 與索引，並找出相近項目。它是檢索層，不是 RAG 的全部；切分、查詢、重新排序與回答仍是其他步驟。
+**Vector DB** 保存向量和每段文字的來源資訊（metadata），再找出意思相近的段落。它只負責找，不是 RAG 的全部；切分、查詢、重新排序與回答是其他步驟。
 
 ### Semantic Search（語意搜尋）
 
@@ -442,7 +442,7 @@
 <a id="suite測試組"></a>
 ### Suite（評測組）
 
-**Suite** 是一起執行和版本化的一組 cases。報告要記 suite 的版本，否則「這次 90 分」不能和換過題目的上次直接比較。
+**Suite** 是一起執行、一起記版本的一組題目（cases）。報告要記 suite 的版本，否則「這次 90 分」不能和換過題目的上次直接比較。
 
 ### Golden Set／Reference Set（黃金集／參考集）
 
@@ -571,12 +571,12 @@
 <a id="computer-use螢幕級-agent"></a>
 ### Computer Use（電腦操作）
 
-**Computer Use** 讓模型讀畫面並提出滑鼠或鍵盤動作。Harness 必須先檢查規則，executor 才執行；能用較小、可驗證的 API 或 typed tool 時，通常先用那個。
+**Computer Use** 讓模型看螢幕截圖，再提出滑鼠或鍵盤動作。模型外面的執行架構（Harness）先檢查規則，負責動手的執行器（executor）才執行。有 API 或現成工具能做同一件事時，建議先用那個。
 
 <a id="browser-useweb-級-agent"></a>
 ### Browser Use（瀏覽器操作）
 
-**Browser Use** 讓 Agent 在網頁裡讀資料、找元素、填表或切換頁面。它可以使用 DOM、Accessibility Tree 與 screenshot；[browser-use](https://github.com/browser-use/browser-use) 是開源實作之一。
+**Browser Use** 讓 Agent 在網頁裡讀資料、找元素、填表或切換頁面。它可以讀網頁結構（DOM）、無障礙樹（Accessibility Tree）或截圖；[browser-use](https://github.com/browser-use/browser-use) 是開源實作之一。
 
 <a id="sandbox程式碼隔離環境"></a>
 ### Sandbox（沙箱）

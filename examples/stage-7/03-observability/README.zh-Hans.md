@@ -107,7 +107,7 @@ request_id
 
 - [ ] 一次请求只有一个 request ID。
 - [ ] 每个步骤都有名称与 latency。
-- [ ] 空模型回复会留下 error，再抛出例外。
+- [ ] 空模型回复会留下 error，再抛出异常。
 - [ ] Log 不包含 API key、完整 Prompt 或原始 exception 信息。
 
 <details markdown="1">

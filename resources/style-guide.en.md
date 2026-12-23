@@ -24,7 +24,7 @@ Read this before opening a PR. Maintainers will use this guide to review.
 
 ## 1. Project entry schema
 
-Every project entry uses this structure:
+Resources on chapter pages and role pages are rows in a table; see “Grouped resource tables” in section 6. Each project entry in the [MCP / Skills catalog](mcp-skills-catalog.en.md) uses this structure:
 
 ```markdown
 ### [Repo Name](https://github.com/owner/repo) ⭐⭐⭐⭐
@@ -78,8 +78,7 @@ Recommendation is a required editorial judgment for every entry.
 - `Notes`, `Run it`
 
 ### Heading conventions
-- Stages 1-4 / 6 use `### [Repo](url)`
-- Stage 5 / 7 / branches use `#### [Repo](url)` (when there's a parent H3 category)
+- Use `### [Repo](url)`, or `#### [Repo](url)` under a parent H3 category
 - Suffix with stars allowed: `### [Repo](url) ⭐⭐⭐⭐⭐` or sub-label: `### [Repo](url) ⭐ Official`
 
 ---
@@ -288,10 +287,7 @@ Every runnable folder must provide copy-ready PowerShell commands first, followe
 
 ## 🎯 Curated projects
 
-### [Project Name](url) ⭐⭐⭐⭐
-[entry schema per 1]
-
-[N entries]
+[Resource table; see “Grouped resource tables” in section 6]
 
 ## ✅ Self-check before Stage N+1
 Can you:

@@ -111,5 +111,5 @@ If unsure, ask the user to run `ollama list` and verify.
 | B4 (`stages/05`) | The chapter contains three exercises on connecting a tool, a comparison of what five mainstream assistants offer, and 5.1–5.8 reference entrances that use Claude Code as the example; the tool-calling tutor remains the installable meta-example. |
 | C2 (`stages/06`) | The reader path, advanced RAG/Memory pages, isolated collections, chunk-overlap guard, persistent memory, and offline behavior tests are present. Live model output quality is not claimed. |
 | C4 (`stages/07`) | The main order is Eval → Observability → Approval/Recovery → Deploy; Multi-Agent remains optional. Six example folders cover the production mechanics. |
-| Automated checks | On 2026-12-23, 88 `scripts/test_*.py` modules collect 2,624 tests. Counts are a dated observation; CI and `pytest --collect-only` are the current source of truth. |
+| Automated checks | On 2026-12-23, 88 `scripts/test_*.py` modules collect 2,632 tests. Counts are a dated observation; CI and `pytest --collect-only` are the current source of truth. |
 | Merge gate | `Required / pr-gate` is the stable required check. A green machine gate does not replace maintainer review. |

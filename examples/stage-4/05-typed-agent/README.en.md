@@ -40,6 +40,7 @@ Open Ollama first. To start it yourself, **open a second terminal**, run `ollama
 ```powershell
 uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe test.py
 ollama pull qwen2.5:3b
 .\.venv\Scripts\python.exe starter.py
 ```
@@ -155,7 +156,7 @@ When the format is wrong, Pydantic AI hands the error message back to the model 
 | Sources are a list | Checked by Pydantic | Checked by Pydantic |
 | Cost | Depends on tokens and retries | Model API $0 |
 
-**The point of this exercise**: when you compare models, look at the pass rate, retries, waiting time and cost together. Do not look only at the price per token, and do not assume a larger model is always cheaper.
+**The point of this exercise**: when you compare models, look at the pass rate, retries, waiting time and cost together. Do not look only at the price per token, and do not assume a larger model saves money just because it retries less.
 
 ## Common pitfalls
 
@@ -171,7 +172,7 @@ $env:MODEL="claude-sonnet-5"; .\.venv\Scripts\python.exe starter_anthropic.py
 $env:MODEL="qwen2.5:7b"; .\.venv\Scripts\python.exe starter.py
 ```
 
-`MODEL` stays set in this terminal. To go back to the default, run `Remove-Item Env:MODEL` (`unset MODEL` on macOS or Linux).
+`MODEL` stays set in this terminal. To go back to the default, run `Remove-Item Env:MODEL`. On macOS or Linux, set it with `export MODEL="qwen2.5:7b"` and clear it with `unset MODEL`.
 
 ## Extensions
 

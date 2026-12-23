@@ -5,7 +5,7 @@
 # Exercise 4: Ask different models the same question (Claude / GPT / Gemini)
 
 Corresponds to [Stage 1 — Language Models](../../../stages/01-llm-basics.en.md) Exercise 4.
-> 🎓 Install the packages with the commands below. First run the offline test. Then change exactly one thing and run the existing test again. You do not need to rename the file or rewrite the whole solution. To see how a model answers, start the local model. [How to use this curriculum](../../../docs/HOW_TO_USE.en.md)
+> 🎓 Install the packages with the commands below. First run the offline test. Then change exactly one thing and run the existing test again. You do not need to rename the file or rewrite the whole solution. To see how a model answers, set one cloud key, or add Ollama as shown in the local version below. [How to use this curriculum](../../../docs/HOW_TO_USE.en.md)
 
 ## Why compare
 

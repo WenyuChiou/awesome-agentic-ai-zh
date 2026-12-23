@@ -53,6 +53,8 @@ python starter_bad_anthropic.py
 python starter_good_anthropic.py
 ```
 
+macOS／Linux 把第二行換成 `export ANTHROPIC_API_KEY="your-key"`。
+
 預算：每次先保留 **$0.05**。實際費用依 `輸入 tokens × $1 / 1,000,000 + 輸出 tokens × $5 / 1,000,000` 計算，Tool Use 還會加入 prompt tokens；價格查核日：`2026-08-27`。
 
 <a id="不花錢驗證程式邏輯mock-based"></a>
@@ -83,8 +85,8 @@ python test_anthropic.py # 測雲端版 starter_*_anthropic
 
 | 看什麼 | 怎麼記 |
 |---|---|
-| bad 版選對幾次 | 同一題問 10 次，數一數選到 `convert_temperature` 幾次 |
-| good 版選對幾次 | 一樣問 10 次 |
+| bad 版選對幾次 | 同一題問 5 次，數一數選到 `convert_temperature` 幾次 |
+| good 版選對幾次 | 一樣問 5 次 |
 | 差多少 | 兩個數字相減 |
 
 想在正式產品裡用比較便宜的小模型（例如 qwen、mistral）？工具規格更要寫清楚，再用同一組題目測過。

@@ -220,7 +220,7 @@ Stage 3 用过别人写好的“买菜前检查”。这次换你自己做一张
 
 **哪些事值得做成 Skill？** 做过三次以上、步骤差不多，也看得出有没有做对。只做一次的事，直接说就好。
 
-**完成了吗？** 四次都对，你也没有重讲步骤。
+**完成了吗？** 四次都对，用的都是同一张卡片。
 
 <a id="build-a-workflow"></a>
 ### A4 · 约一次聚餐，怎么从头接到尾？
@@ -398,7 +398,7 @@ Stage 3 用过别人写好的“买菜前检查”。这次换你自己做一张
 <a id="必修阅读"></a>
 ## 📖 必读
 
-做到哪一站，再读那一份。都是英文，不读也做得完练习。
+做到哪一站，再读那一份。多半是英文，Claude 的两份可以把网址的 `/en/` 换成 `/zh-CN/`。不读也做得完练习。
 
 1. A1 · [OpenAI — Prompt engineering best practices for ChatGPT](https://help.openai.com/en/articles/10032626-how-do-i-prompt-chatgpt-effectively)：学会把要求和背景说清楚。
 2. A1 · [Anthropic — Get started with Claude](https://support.claude.com/en/articles/8114491-get-started-with-claude)：用一般对话开始，再慢慢加上限制。

@@ -38,6 +38,7 @@
 ```powershell
 uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe test.py
 ollama pull qwen2.5:3b
 .\.venv\Scripts\python.exe starter.py
 ```

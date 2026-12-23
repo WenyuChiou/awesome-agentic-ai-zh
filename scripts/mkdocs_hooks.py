@@ -435,6 +435,10 @@ def rewrite_local_html_links(
                     if canonical_file.is_file() and _is_public_markdown(canonical_candidate):
                         target_source = canonical_candidate
                         target_locale = source_locale
+        elif repo_target == root:
+            # MkDocs already points “← Back to the main route” on the Examples page
+            # at the home page. Reading ../ as the repository root would lead to About.
+            return match.group(0)
         elif repo_target.is_dir():
             locale_suffix = {"zh-TW": "", "en": ".en", "zh-Hans": ".zh-Hans"}[source_locale]
             localized_readme = repo_target / f"README{locale_suffix}.md"
@@ -847,12 +851,13 @@ _TEXT_RUN = re.compile(
     r"""|<(?:"[^"]*"|'[^']*'|[^>"'])*>)|([^<]+)""",
     re.S,
 )
-_DATE = re.compile(r"(?<![\w-])\d{4}-\d{2}-\d{2}(?: UTC)?(?![\w-])")
+_DATE = re.compile(r"(?<![\w-])20\d{2}-\d{2}(?:-\d{2}(?: UTC)?)?(?![\w-])")
 # Stage 0–3, B1–B5, 5.1–5.8 and 19:00–20:00 read as one word. So does Stage 3.
 _RANGE = re.compile(
     r"(?<![\w.:–])(?:(?:Stages? )?[A-C]?\d+(?:[.:]\d+)?–[A-C]?\d+(?:[.:]\d+)?|Stage \d(?:\.\d)?)(?![\w–]|[.:]\d)"
 )
 _TRACK = re.compile(r"(?:\bTracks?|路[線线]) [ABC](?![\w–])")
+_EXERCISE = re.compile(r"(?:\bExercise|[練练][習习]) \d{1,2}(?![\w–]|\.\d)")
 _NUMBER_AND_UNIT = re.compile(r"(?:(第) )?(?<![A-Za-z0-9_.])(\d[\d,.–-]*) (?=[\u4e00-\u9fff])")
 _STARS = re.compile("⭐{2,}")
 
@@ -869,6 +874,7 @@ def keep_numbers_with_units(html: str) -> str:
         text = _DATE.sub(r'<span class="aaz-date">\g<0></span>', text)
         text = _RANGE.sub(r'<span class="aaz-name">\g<0></span>', text)
         text = _TRACK.sub(r'<span class="aaz-name">\g<0></span>', text)
+        text = _EXERCISE.sub(r'<span class="aaz-name">\g<0></span>', text)
         # A row of prices continues after a slash, not inside $0.50. No line starts with a dot.
         text = re.sub(r"(?<=\d)/(?=(?:US)?\$)", "/<wbr>", text).replace(" · ", "\u00a0· ")
         # Long words joined by a slash may continue on the next line. CI/CD stays whole.

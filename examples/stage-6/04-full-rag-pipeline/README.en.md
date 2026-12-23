@@ -55,6 +55,8 @@ $env:ANTHROPIC_API_KEY = Read-Host "Anthropic API key"
 python starter_anthropic.py
 ```
 
+Run the lines one at a time. On macOS or Linux, replace the second line with `read -s ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY`, paste the key, and press Enter. Nothing shows on screen; that is normal.
+
 The default model is `claude-haiku-4-5`. Current standard pricing is **$1** per million input tokens and **$5** per million output tokens; actual cost is computed from token usage:
 
 ```text

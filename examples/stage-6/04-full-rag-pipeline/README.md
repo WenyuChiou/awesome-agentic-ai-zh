@@ -55,6 +55,8 @@ $env:ANTHROPIC_API_KEY = Read-Host "Anthropic API key"
 python starter_anthropic.py
 ```
 
+一行一行執行。macOS／Linux 把第二行換成 `read -s ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY`，貼上金鑰再按 Enter。畫面不會顯示你貼的字，這是正常的。
+
 預設模型是 `claude-haiku-4-5`。現行標準價格為每百萬輸入 token **$1**、輸出 token **$5**；實際費用依 token 用量計算：
 
 ```text

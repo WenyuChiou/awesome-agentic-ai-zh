@@ -43,6 +43,8 @@ $env:ANTHROPIC_API_KEY = "your-key"
 python starter_anthropic.py
 ```
 
+On macOS or Linux, replace the second line with `export ANTHROPIC_API_KEY="your-key"`.
+
 Budget: reserve **$0.05** per run. Actual cost is `input tokens × $1 / 1,000,000 + output tokens × $5 / 1,000,000`; Tool Use also adds prompt tokens. Prices checked on `2026-08-27`.
 
 Expected output (local version). The program prints in Chinese, so this is a translation:
@@ -100,7 +102,7 @@ In the local version you can switch to `qwen2.5:7b`. Then run the same set of qu
 $env:MODEL = "qwen2.5:7b"; python starter.py
 ```
 
-`MODEL` stays set in this terminal. To go back to the default, run `Remove-Item Env:MODEL` (`unset MODEL` on macOS or Linux).
+`MODEL` stays set in this terminal. To go back to the default, run `Remove-Item Env:MODEL`. On macOS or Linux, set it with `export MODEL="qwen2.5:7b"` and clear it with `unset MODEL`.
 
 ## Extensions
 

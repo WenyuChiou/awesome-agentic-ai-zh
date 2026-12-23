@@ -83,11 +83,11 @@
 
 ## 📚 必读
 
-前两份讲 Claude，把网址的 `/en/` 换成 `/zh-CN/` 就是中文。不读也做得完练习。
+前两份讲 Claude，网址的 `/en/` 换成 `/zh-CN/` 就是中文。不读也能做练习。
 
-1. [What are skills?](https://support.claude.com/en/articles/12512176)　看 Skill 里面放了什么。
+1. [What are skills?](https://support.claude.com/en/articles/12512176)　看 Skill 里放了什么。
 2. [Chat search and memory](https://support.claude.com/en/articles/11817273)　看记忆怎么查看、修改和删除。
-3. [MCP 官方介绍](https://modelcontextprotocol.io/docs/getting-started/intro)　看懂“共用接头”的比喻就好。
+3. [MCP 官方介绍](https://modelcontextprotocol.io/docs/getting-started/intro)　英文。看懂“共用接头”的比喻就好。
 
 ## 🛠 动手练习
 

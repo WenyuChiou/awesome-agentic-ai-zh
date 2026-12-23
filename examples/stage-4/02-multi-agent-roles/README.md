@@ -38,6 +38,7 @@ Researcher → Writer → Critic
 ```powershell
 uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe test.py
 ollama pull qwen2.5:3b
 .\.venv\Scripts\python.exe starter.py
 ```
@@ -161,12 +162,12 @@ $env:MODEL="anthropic/claude-sonnet-5"; .\.venv\Scripts\python.exe starter_anthr
 $env:MODEL="ollama/qwen2.5:7b"; .\.venv\Scripts\python.exe starter.py
 ```
 
-`MODEL` 會一直留在這個終端機。想換回預設，執行 `Remove-Item Env:MODEL`（macOS／Linux 用 `unset MODEL`）。
+`MODEL` 會一直留在這個終端機。想換回預設，執行 `Remove-Item Env:MODEL`。macOS／Linux 用 `export MODEL="ollama/qwen2.5:7b"` 設定，用 `unset MODEL` 換回預設。
 
 ## 延伸
 
 - **加一個主管**：`process=Process.hierarchical` 加上 `manager_llm=...`，由它決定誰做哪件事
-- **加上記憶**：設定 `memory=True`，下次執行還記得以前的事。找記憶時預設會用 OpenAI 的服務，需要金鑰；想全部留在自己的電腦，要另外設定 `embedder`
-- **一次跑很多題**：`crew.kickoff_for_each(...)` 處理一批輸入，`crew.kickoff_async(...)` 是非同步執行。兩個都不會邊跑邊顯示
+- **加上記憶**：設定 `memory=True`，下次執行還記得以前的事。存記憶和找記憶時，預設會用 OpenAI 的 embedding 服務，需要金鑰；想全部留在自己的電腦，要另外設定 `embedder`
+- **一次跑很多題**：`crew.kickoff_for_each(...)` 處理一批輸入，`crew.kickoff_async(...)` 是非同步執行。想邊跑邊顯示，一樣加 `stream=True`
 - **邊跑邊顯示（streaming）**：建立 `Crew(..., stream=True)`，再呼叫 `crew.kickoff()`
 - **請人確認再繼續（Human-in-the-loop）**：練習 3 用 LangGraph 示範；CrewAI 可以在任務上設定 `human_input=True`

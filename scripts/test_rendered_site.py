@@ -613,6 +613,7 @@ def test_short_inline_code_never_breaks_inside_a_word(code, expected):
     ("從 100 句話找出 5 句", "從 100\u00a0句話找出 5\u00a0句"),
     ("約 1,000 行", "約 1,000\u00a0行"),
     ("查核日 2026-12-22 UTC。", '查核日 <span class="aaz-date">2026-12-22 UTC</span>。'),
+    ("2026-04 已封存", '<span class="aaz-date">2026-04</span>\u00a0已封存'),
     ("先看 ⭐⭐⭐⭐ 的", '先看 <span class="aaz-whole">⭐⭐⭐⭐</span> 的'),
     # Prices wrap after a slash, and a separator dot stays with the words before it.
     ("US$0.105/$0.0125/$0.30", "US$0.105/<wbr>$0.0125/<wbr>$0.30"),
@@ -716,6 +717,8 @@ def test_a_longer_table_label_only_breaks_between_words():
     ("回到 Stage 3，再做一次", "Stage 3"),
     ("想改專案，走路線 B、C", "路線 B"),
     ("Try Track A first", "Track A"),
+    ("回到 C1 練習 2。", "練習 2"),
+    ("Go back to Exercise 2.", "Exercise 2"),
     # A version, a longer number and the big chapter number above a title are left alone.
     ("v1.2–3 的說明", None),
     ("Stage 30", None),
@@ -874,6 +877,17 @@ def test_a_back_link_opens_the_home_page_of_the_site(suffix):
     )
 
 
+@pytest.mark.parametrize("src,url", [
+    ("examples/README.md", "examples/"),
+    ("examples/README.en.md", "en/examples/"),
+    ("examples/README.zh-Hans.md", "zh-Hans/examples/"),
+])
+def test_the_back_link_on_the_examples_page_stays_on_the_home_page(src, url):
+    # From examples/, the link MkDocs writes is ../, which is also the repository root.
+    link = '<a href="../">← Back</a>'
+    assert hooks.rewrite_local_html_links(link, src_path=src, page_url=url) == link
+
+
 @pytest.mark.parametrize("label,parts", [
     # The browser breaks at <wbr>, at punctuation, or, in a name with neither, before the last four characters.
     ("要讓助手讀取我的檔案嗎？", "要讓助手讀取我的<wbr>檔案嗎？"),
@@ -890,6 +904,13 @@ def test_a_long_menu_entry_breaks_between_words(label, parts):
     text = re.search(r'<span class="md-ellipsis">\n(.*)</span>', html, re.S)[1]
     shown = re.sub(r'<span class="aaz-menu-word">(.*?)\s*</span>', r"[\1]", text, flags=re.S)
     assert shown.replace("\u00a0", "~").replace("\u2060", "^").strip() == parts
+
+
+def test_the_built_page_gets_the_menu_breaks():
+    page = SimpleNamespace(url="stages/x/", file=SimpleNamespace(src_path="stages/x.md"))
+    config = SimpleNamespace(site_url="https://example.org/site/")
+    html = '<html lang="zh"><head></head><body><span class="md-ellipsis">\n  要讓助手讀取我的檔案嗎？\n</span></body></html>'
+    assert "要讓助手讀取我的<wbr>" in hooks.on_post_page(html, page=page, config=config)
 
 
 def test_a_role_page_keeps_the_english_name_on_its_own_line():
@@ -935,6 +956,7 @@ def test_model_reference_uses_native_fragment_navigation(suffix: str) -> None:
     jump = '<a href="#user-content-model-reference">Models</a><a href="#user-content-practice-1-local">Exercise 1</a>'
     next_link = '<a href="../02-prompt-engineering/">Next</a>'
     rendered = hooks.on_page_content(jump + next_link, page=page, config=None, files=None)
+    rendered = re.sub("</?span[^>]*>", "", rendered)
     assert '<a href="#user-content-model-reference" target="_self">Models</a>' in rendered
     # Exercise 1 sits in a closed section, so its link has to open that section too.
     assert '<a href="#user-content-practice-1-local" target="_self">Exercise 1</a>' in rendered

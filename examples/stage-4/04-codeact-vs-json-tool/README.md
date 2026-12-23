@@ -37,6 +37,7 @@
 ```powershell
 uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe test.py
 ollama pull qwen2.5:3b
 docker version
 .\.venv\Scripts\python.exe test_docker_smoke.py
@@ -150,7 +151,7 @@ $env:MODEL="anthropic/claude-sonnet-5"; .\.venv\Scripts\python.exe starter_anthr
 $env:MODEL="qwen2.5:7b"; .\.venv\Scripts\python.exe starter.py
 ```
 
-`MODEL` 會一直留在這個終端機。想換回預設，執行 `Remove-Item Env:MODEL`（macOS／Linux 用 `unset MODEL`）。
+`MODEL` 會一直留在這個終端機。想換回預設，執行 `Remove-Item Env:MODEL`。macOS／Linux 用 `export MODEL="qwen2.5:7b"` 設定，用 `unset MODEL` 換回預設。
 
 ## 延伸
 

@@ -53,6 +53,8 @@ python starter_bad_anthropic.py
 python starter_good_anthropic.py
 ```
 
+On macOS or Linux, replace the second line with `export ANTHROPIC_API_KEY="your-key"`.
+
 Budget: reserve **$0.05** per run. Actual cost is `input tokens × $1 / 1,000,000 + output tokens × $5 / 1,000,000`; Tool Use also adds prompt tokens. Prices checked on `2026-08-27`.
 
 <a id="validate-the-logic-without-api-credits-mock-based"></a>
@@ -83,8 +85,8 @@ Try this in Ollama. Do different models pick the same tool? Keep the prompt, sch
 
 | What to check | How to record it |
 |---|---|
-| How often the bad version is right | Ask the same question 10 times and count how often it picks `convert_temperature` |
-| How often the good version is right | Ask it 10 times too |
+| How often the bad version is right | Ask the same question 5 times and count how often it picks `convert_temperature` |
+| How often the good version is right | Ask it 5 times too |
 | The gap | Subtract one number from the other |
 
 Want to use a cheaper, smaller model (such as qwen or mistral) in a real product? Write the tool spec even more clearly, then test it on the same set of questions.

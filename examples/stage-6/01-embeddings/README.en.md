@@ -50,6 +50,8 @@ $env:OPENAI_API_KEY = Read-Host "OpenAI API key"
 python starter_anthropic.py
 ```
 
+Run the lines one at a time. On macOS or Linux, replace the second line with `read -s OPENAI_API_KEY && export OPENAI_API_KEY`, paste the key, and press Enter. Nothing shows on screen; that is normal.
+
 Anthropic doesn't currently offer its own embedding API; the [official Anthropic embeddings guide](https://platform.claude.com/docs/en/build-with-claude/embeddings) uses Voyage AI as its main example. This starter uses OpenAI so you can do a simple side-by-side with the local result.
 
 `text-embedding-3-small` is billed by input tokens:

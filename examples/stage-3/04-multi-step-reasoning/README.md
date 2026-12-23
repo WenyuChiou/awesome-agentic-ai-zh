@@ -45,6 +45,8 @@ $env:ANTHROPIC_API_KEY = "your-key"
 python starter_anthropic.py
 ```
 
+macOS／Linux 把第二行換成 `export ANTHROPIC_API_KEY="your-key"`。
+
 預算：每次先保留 **$0.10**。實際費用依 `輸入 tokens × $1 / 1,000,000 + 輸出 tokens × $5 / 1,000,000` 計算，Tool Use 還會加入 prompt tokens；價格查核日：`2026-08-27`。
 
 預期看到（本機版，剛好 4 步做完時）：
@@ -110,7 +112,7 @@ $env:MODEL = "qwen2.5:7b"; python starter.py
 $env:MODEL = "mistral-nemo:12b"; python starter.py
 ```
 
-`MODEL` 會一直留在這個終端機。想換回預設，執行 `Remove-Item Env:MODEL`（macOS／Linux 用 `unset MODEL`）。
+`MODEL` 會一直留在這個終端機。想換回預設，執行 `Remove-Item Env:MODEL`。macOS／Linux 用 `export MODEL="qwen2.5:7b"` 設定，用 `unset MODEL` 換回預設。
 
 ## 延伸
 

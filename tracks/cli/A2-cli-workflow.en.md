@@ -97,7 +97,7 @@ Read the line for your assistant. Where does the file go?
    it for me to review.
 ```
 
-If you normally type `python3`, change rule 3 to `python3` too. Rules files and Skills are shared with the project, so don’t put passwords or personal information in them.
+If you type something other than `python`, use it in rule 3. Rules files and Skills are shared with the project, so don’t put passwords or personal information in them.
 
 **③ Close the chat and open a new one.** [Switch to a mode that can edit files](A1-cli-intro.en.md#switch-mode). Say only what you want today, and don’t repeat the rules.
 

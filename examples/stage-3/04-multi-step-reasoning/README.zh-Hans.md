@@ -45,9 +45,11 @@ $env:ANTHROPIC_API_KEY = "your-key"
 python starter_anthropic.py
 ```
 
+macOS／Linux 把第二行换成 `export ANTHROPIC_API_KEY="your-key"`。
+
 预算：每次先预留 **$0.10**。实际费用按 `输入 tokens × $1 / 1,000,000 + 输出 tokens × $5 / 1,000,000` 计算，Tool Use 还会加入 prompt tokens；价格核查日：`2026-08-27`。
 
-预期看到（本机版，刚好 4 步做完时）：
+预期看到（本地版，刚好 4 步做完时）。程序显示繁体字：
 
 ```
 ❓ 问题：Find Taipei population divided by New York population, then express it as a percentage.（using Ollama qwen2.5:3b）
@@ -90,8 +92,8 @@ python test_anthropic.py  # 测云端版 starter_anthropic.py
 |---|---|
 | 有没有走完 4 步 | 数一数 `tool:` 那几行，少了就记下少哪一步 |
 | 顺序对不对 | 先查两地人口，再相除，最后换成百分比 |
-| 有没有自己停下来 | 有打印最终答案，不是做到第 8 轮才停 |
-| 花多少钱 | 本机版是 $0 API 费用；云端版每次先保留 $0.10 |
+| 有没有自己停下来 | 打印了最终答案，不是做到第 8 轮才停 |
+| 花多少钱 | 本地版是 $0 API 费用；云端版每次先保留 $0.10 |
 
 **同一个循环，换了模型，会在哪一步开始出错？** 这就是练习 4 想让你看到的。真的要挑模型上线时，也是用同一组题目比结果和花费。
 
@@ -103,14 +105,14 @@ python test_anthropic.py  # 测云端版 starter_anthropic.py
 $env:MODEL = "claude-sonnet-5"; python starter_anthropic.py
 ```
 
-或在本机版换大一点的模型：
+或在本地版换大一点的模型：
 
 ```powershell
 $env:MODEL = "qwen2.5:7b"; python starter.py
 $env:MODEL = "mistral-nemo:12b"; python starter.py
 ```
 
-`MODEL` 会一直留在这个终端。想换回默认，执行 `Remove-Item Env:MODEL`（macOS／Linux 用 `unset MODEL`）。
+`MODEL` 会一直留在这个终端。想换回默认，执行 `Remove-Item Env:MODEL`。macOS／Linux 用 `export MODEL="qwen2.5:7b"` 设置，用 `unset MODEL` 换回默认。
 
 ## 延伸
 

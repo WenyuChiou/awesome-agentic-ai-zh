@@ -43,9 +43,11 @@ $env:ANTHROPIC_API_KEY = "your-key"
 python starter_anthropic.py
 ```
 
+macOS／Linux 把第二行换成 `export ANTHROPIC_API_KEY="your-key"`。
+
 预算：每次先预留 **$0.05**。实际费用按 `输入 tokens × $1 / 1,000,000 + 输出 tokens × $5 / 1,000,000` 计算，Tool Use 还会加入 prompt tokens；价格核查日：`2026-08-27`。
 
-预期看到（本地版）：
+预期看到（本地版）。程序显示繁体字：
 
 ```
 ❓ 问题：What is (19 * 42) - 8? Use the best available tool.（using Ollama qwen2.5:3b）
@@ -94,13 +96,13 @@ python test_anthropic.py  # 测云端版 starter_anthropic.py
 $env:MODEL = "claude-sonnet-5"; python starter_anthropic.py
 ```
 
-本机版可以换成 `qwen2.5:7b`。换完用同一组题目再测一次：
+本地版可以换成 `qwen2.5:7b`。换完用同一组题目再测一次：
 
 ```powershell
 $env:MODEL = "qwen2.5:7b"; python starter.py
 ```
 
-`MODEL` 会一直留在这个终端。想换回默认，执行 `Remove-Item Env:MODEL`（macOS／Linux 用 `unset MODEL`）。
+`MODEL` 会一直留在这个终端。想换回默认，执行 `Remove-Item Env:MODEL`。macOS／Linux 用 `export MODEL="qwen2.5:7b"` 设置，用 `unset MODEL` 换回默认。
 
 ## 延伸
 

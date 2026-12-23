@@ -104,6 +104,6 @@ Docs and SDKs checked on `2026-08-27`.
 
 > 📚 **Want the chapter-length version?** This folder teaches only the smallest first loop. Continue with:
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents): a chapter-based Chinese Agent course; use this exercise as the tool-calling starting point.
+> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents): a chapter-based Agent course in Chinese and English; use this exercise as the tool-calling starting point.
 > - [Anthropic Tool Use Cookbook](https://github.com/anthropics/claude-cookbooks/tree/main/tool_use): official notebooks that grow from one tool to multiple tools.
 > - [C1 curated projects](../../../stages/03-tool-use-and-hello-agent.en.md#-curated-projects): return to the learning map and choose the next resource.

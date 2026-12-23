@@ -18,7 +18,7 @@
 
 查天气时连接超时，助手会怎么做？这题让 `fetch_weather(city)` 第一次返回**错误信息和重试建议**（`{"error": "network timeout", "retry_hint": "try again in 1s"}`），第二次才成功。观察 ReAct 循环把消息交给模型后，模型会重试、改问法，还是停止。
 
-**这题把预期的工具错误放进字典（dict）返回**，让模型看得到原因。直接抛出例外（raise）却没有处理，程序就会中断。
+**这题把预期的工具错误放进字典（dict）返回**，让模型看得到原因。直接抛出异常（raise）却没有处理，程序就会中断。
 
 <a id="怎么跑--两条路径"></a>
 ## 怎么跑 — 两种版本
@@ -45,9 +45,11 @@ $env:ANTHROPIC_API_KEY = "your-key"
 python starter_anthropic.py
 ```
 
+macOS／Linux 把第二行换成 `export ANTHROPIC_API_KEY="your-key"`。
+
 预算：每次先预留 **$0.10**。实际费用按 `输入 tokens × $1 / 1,000,000 + 输出 tokens × $5 / 1,000,000` 计算，Tool Use 还会加入 prompt tokens；价格核查日：`2026-08-27`。
 
-预期看到（本机版，模型按建议重试了时）：
+预期看到（本地版，模型按建议重试了时）。程序显示繁体字：
 
 ```
 ❓ 问题：Will it rain in Taipei today?（using Ollama qwen2.5:3b）
@@ -100,13 +102,13 @@ python test_anthropic.py  # 测云端版 starter_anthropic.py
 $env:MODEL = "claude-sonnet-5"; python starter_anthropic.py
 ```
 
-或在本机版换大一点的模型：
+或在本地版换大一点的模型：
 
 ```powershell
 $env:MODEL = "qwen2.5:7b"; python starter.py
 ```
 
-`MODEL` 会一直留在这个终端。想换回默认，执行 `Remove-Item Env:MODEL`（macOS／Linux 用 `unset MODEL`）。
+`MODEL` 会一直留在这个终端。想换回默认，执行 `Remove-Item Env:MODEL`。macOS／Linux 用 `export MODEL="qwen2.5:7b"` 设置，用 `unset MODEL` 换回默认。
 
 ## 延伸
 

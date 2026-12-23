@@ -40,6 +40,7 @@ Pydantic AI 把**格式檢查（schema validation）**寫進程式。模型沒�
 ```powershell
 uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe test.py
 ollama pull qwen2.5:3b
 .\.venv\Scripts\python.exe starter.py
 ```
@@ -155,7 +156,7 @@ Agent(..., retries=3) # 預設是 1，可以調
 | 來源是一份清單 | Pydantic 會檢查 | Pydantic 會檢查 |
 | 費用 | 看 tokens 和重試次數 | 模型 API $0 |
 
-**這題的重點**：比較模型時，成功率、重試次數、等多久和花多少錢要一起看。不要只看 token 單價，也不要先假設大模型一定比較省。
+**這題的重點**：比較模型時，成功率、重試次數、等多久和花多少錢要一起看。不要只看 token 單價，也不要以為大模型重試少，就一定比較省。
 
 ## 常見坑
 
@@ -171,7 +172,7 @@ $env:MODEL="claude-sonnet-5"; .\.venv\Scripts\python.exe starter_anthropic.py
 $env:MODEL="qwen2.5:7b"; .\.venv\Scripts\python.exe starter.py
 ```
 
-`MODEL` 會一直留在這個終端機。想換回預設，執行 `Remove-Item Env:MODEL`（macOS／Linux 用 `unset MODEL`）。
+`MODEL` 會一直留在這個終端機。想換回預設，執行 `Remove-Item Env:MODEL`。macOS／Linux 用 `export MODEL="qwen2.5:7b"` 設定，用 `unset MODEL` 換回預設。
 
 ## 延伸
 

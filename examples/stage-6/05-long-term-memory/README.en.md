@@ -56,6 +56,8 @@ $env:ANTHROPIC_API_KEY = Read-Host "Anthropic API key"
 python starter_anthropic.py
 ```
 
+Run the lines one at a time. On macOS or Linux, replace the second line with `read -s ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY`, paste the key, and press Enter. Nothing shows on screen; that is normal.
+
 `claude-haiku-4-5` is billed by token, at **$1** per million input tokens and **$5** per million output tokens. Check the [official Anthropic pricing page](https://platform.claude.com/docs/en/about-claude/pricing) before running it and set a small usage cap.
 
 </details>

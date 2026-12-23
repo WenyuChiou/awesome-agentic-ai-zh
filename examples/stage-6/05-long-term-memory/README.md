@@ -56,6 +56,8 @@ $env:ANTHROPIC_API_KEY = Read-Host "Anthropic API key"
 python starter_anthropic.py
 ```
 
+一行一行執行。macOS／Linux 把第二行換成 `read -s ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY`，貼上金鑰再按 Enter。畫面不會顯示你貼的字，這是正常的。
+
 預設 `claude-haiku-4-5` 的費用按 token 計算：每百萬輸入 token **$1**、輸出 token **$5**。執行前請核對 [Anthropic 官方價格頁](https://platform.claude.com/docs/en/about-claude/pricing)並設定小額上限。
 
 </details>

@@ -1622,8 +1622,11 @@ body :is(.md-header, .md-tabs) {
 .md-typeset.md-content__inner h1 ~ blockquote:first-of-type :is(strong, a) { word-break: keep-all; }
 /* A long entry in either menu breaks after its dash or comma, never inside a word such as 規則.
    Two lines split evenly, so 嗎？ is never left alone. */
-.md-sidebar .md-nav__link .md-ellipsis { overflow-wrap: anywhere; word-break: keep-all; }
-.md-sidebar :is(.md-nav__link .md-ellipsis, label.md-nav__title) { text-wrap: balance; }
+.md-sidebar :is(.md-nav__link .md-ellipsis, label.md-nav__title) {
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  word-break: keep-all;
+}
 .md-sidebar .aaz-menu-word { white-space: nowrap; }
 @media screen and (max-width: 76.2344em) {
   /* In the phone menu, a long section name uses a second line instead of ending in "…". */

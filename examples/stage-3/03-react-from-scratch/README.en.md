@@ -28,8 +28,8 @@ while not done:
 The frameworks you’ll meet in C3 (LangGraph, CrewAI) hide this loop. **Write it once yourself** and you’ll see:
 
 - Why the `messages` list, the chat so far, keeps growing
-- How an ID (`tool_use_id`) matches each tool result to its request
-- How the model says “I need another tool” or “I’m done” (`stop_reason`)
+- How an ID matches each tool result to its request (`tool_call_id` in the local version, `tool_use_id` in the cloud version)
+- How the model says “I need another tool” or “I’m done” (`finish_reason` in the local version, `stop_reason` in the cloud version)
 - Why you always need `max_iter`, a limit on the number of rounds
 
 Find `max_iter` in `react_loop`. What does the program return if the loop hits that limit?
@@ -58,6 +58,8 @@ pip install -r requirements.txt
 $env:ANTHROPIC_API_KEY = "your-key"
 python starter_anthropic.py
 ```
+
+On macOS or Linux, replace the second line with `export ANTHROPIC_API_KEY="your-key"`.
 
 Budget: reserve **$0.05** per run. Actual cost is `input tokens × $1 / 1,000,000 + output tokens × $5 / 1,000,000`; Tool Use also adds prompt tokens. Prices checked on `2026-08-27`.
 
@@ -115,9 +117,9 @@ Open `starter.py` and look for these in order:
 
 ## Common pitfalls
 
-1. **Forgetting to append the assistant response to messages** — next round the LLM can't see what it just said, leading to infinite loops
-2. **Not passing `tool_use_id` with tool_result** — the LLM can't pair results to calls
-3. **`while True` without `max_iter`** — if a tool returns garbage the LLM may call it forever; safety net is mandatory
+1. **Forgetting to add the model's reply to `messages`**: next round the model can't see what it just asked for, so it keeps repeating the same step
+2. **Returning a tool result without its ID** (`tool_call_id`, or `tool_use_id` in the cloud version): the model can't tell which request the result answers
+3. **`while True` without `max_iter`**: if a tool result is unclear, the model may keep calling the tool, so always set a limit
 4. **Passing the model's expression straight to `eval`**: `eval` runs any code, so someone could use it to take control of your computer (remote code execution, RCE). Blocking a few characters is not enough, and `ast.literal_eval` is not meant for arithmetic. The `calculator` here allows only `+ - * /`, and it also limits the expression length, nesting depth, number of steps and size of the numbers
 
 ## Want smarter answers?
@@ -130,7 +132,7 @@ $env:MODEL = "claude-sonnet-5"; python starter_anthropic.py
 
 Or change `MODEL = ...` in `starter_anthropic.py`.
 
-`MODEL` stays set in this terminal. To go back to the default, run `Remove-Item Env:MODEL` (`unset MODEL` on macOS or Linux).
+`MODEL` stays set in this terminal. To go back to the default, run `Remove-Item Env:MODEL`. On macOS or Linux, set it with `export MODEL="claude-sonnet-5"` and clear it with `unset MODEL`.
 
 ## Extensions
 

@@ -38,6 +38,7 @@
 ```powershell
 uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe test.py
 ollama pull qwen2.5:3b
 .\.venv\Scripts\python.exe starter.py
 ```
@@ -120,11 +121,11 @@ state_after = graph.invoke(Command(resume=True), config=config)
 
 | 助手要做的事 | 没有先问人 | 先问人（HITL） |
 |---|---|---|
-| 寄一封信 | 直接寄出去 | 先给你看草稿，同意才寄 |
+| 发一封邮件 | 直接发出去 | 先给你看草稿，同意才发 |
 | 改正式环境的设置 | 直接改 | 先列出会改什么，核准才改 |
 | 退款 | 自动退 | 超过一定金额，等人审核 |
 
-**会动到外面的事（side effect）**，先想出错会怎样。寄信、退款、改正式环境的设置，通常要有人核准、检查权限，并留下记录。只是读取资料、风险很低的，不必每次都问。
+**会动到外面的事（side effect）**，先想出错会怎样。发邮件、退款、改正式环境的设置，通常要有人核准、检查权限，并留下记录。只是读取资料、风险很低的，不必每次都问。
 
 <a id="两个-path-观察重点"></a>
 ## 两种版本的观察重点
@@ -154,7 +155,7 @@ result = graph.invoke(Command(resume=human_answer), config=config)
 
 - **没设 `checkpointer`**：流程没地方存进度，停下来以后就接不回去
 - **`thread_id` 不一致**：第一段 `invoke` 和 `Command(resume=...)` 要用同一个设置，不然找不到上次停在哪里
-- **在 `interrupt()` 之前就寄信或扣款**：继续时，这个节点会从头再跑一次，可能寄两次。把这些动作放到核准之后，再加上避免重复运行的编号（idempotency key）
+- **在 `interrupt()` 之前就发邮件或扣款**：继续时，这个节点会从头再跑一次，可能发两次。把这些动作放到核准之后，再加上避免重复运行的编号（idempotency key）
 - **分岔函数回错名称**：`should_search` 返回的字，要和 `add_conditional_edges` 第三个参数里列的一样（`search` 或 `respond`），不然找不到下一步
 
 ## 想看更聪明的答案？

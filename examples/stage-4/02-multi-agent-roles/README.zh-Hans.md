@@ -38,6 +38,7 @@ Researcher → Writer → Critic
 ```powershell
 uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe test.py
 ollama pull qwen2.5:3b
 .\.venv\Scripts\python.exe starter.py
 ```
@@ -81,7 +82,7 @@ export ANTHROPIC_API_KEY="sk-ant-..."
 .\.venv\Scripts\python.exe test_anthropic.py # 云端版的行为
 ```
 
-离线测试不调用真的模型。它会确认有 3 个角色、3 件任务，按顺序做，结果有往下传，做完会停。写得好不好，要接上模型才知道。
+离线测试不调用真的模型。它会确认有 3 个角色、3 件任务，按顺序做，结果往下传了，做完会停。写得好不好，要接上模型才知道。
 
 <a id="crewai-multi-agent-核心观念"></a>
 ## CrewAI 怎么安排三个助手
@@ -161,12 +162,12 @@ $env:MODEL="anthropic/claude-sonnet-5"; .\.venv\Scripts\python.exe starter_anthr
 $env:MODEL="ollama/qwen2.5:7b"; .\.venv\Scripts\python.exe starter.py
 ```
 
-`MODEL` 会一直留在这个终端。想换回默认，执行 `Remove-Item Env:MODEL`（macOS／Linux 用 `unset MODEL`）。
+`MODEL` 会一直留在这个终端。想换回默认，执行 `Remove-Item Env:MODEL`。macOS／Linux 用 `export MODEL="ollama/qwen2.5:7b"` 设置，用 `unset MODEL` 换回默认。
 
 ## 延伸
 
 - **加一个主管**：`process=Process.hierarchical` 加上 `manager_llm=...`，由它决定谁做哪件事
-- **加上记忆**：设置 `memory=True`，下次运行还记得以前的事。找记忆时默认会用 OpenAI 的服务，需要密钥；想全部留在自己的电脑，要另外设置 `embedder`
-- **一次跑很多题**：`crew.kickoff_for_each(...)` 处理一批输入，`crew.kickoff_async(...)` 是异步执行。两个都不会边跑边显示
+- **加上记忆**：设置 `memory=True`，下次运行还记得以前的事。存记忆和找记忆时，默认会用 OpenAI 的 embedding 服务，需要密钥；想全部留在自己的电脑，要另外设置 `embedder`
+- **一次跑很多题**：`crew.kickoff_for_each(...)` 处理一批输入，`crew.kickoff_async(...)` 是异步执行。想边跑边显示，一样加 `stream=True`
 - **边跑边显示（streaming）**：创建 `Crew(..., stream=True)`，再调用 `crew.kickoff()`
 - **请人确认再继续（Human-in-the-loop）**：练习 3 用 LangGraph 示范；CrewAI 可以在任务上设置 `human_input=True`

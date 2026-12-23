@@ -136,7 +136,7 @@ crew.kickoff()
 ## 常见坑
 
 - **LangGraph 忘了写 `bind_tools`**：要写 `llm.bind_tools([search])`，模型才看得到工具。没写，它不知道有 `search` 可以用
-- **CrewAI 的模型名称少了前面那段**：要写供应商，例如 `"ollama/qwen2.5:3b"`，不是 `"qwen2.5:3b"`。写错可能连到别家服务，所以运行前先把设置打打印来确认
+- **CrewAI 的模型名称少了前面那段**：要写供应商，例如 `"ollama/qwen2.5:3b"`，不是 `"qwen2.5:3b"`。写错可能连到别家服务，所以运行前先把设置打印出来确认
 - **CrewAI 返回的不是一段文字**：`crew.kickoff()` 返回的是 `CrewOutput` 对象。要保存或比对文字，先用 `str(result)` 转换
 
 ## 想看更聪明的答案？
@@ -146,7 +146,7 @@ $env:MODEL="claude-sonnet-5"; .\.venv\Scripts\python.exe starter_anthropic.py
 $env:MODEL="qwen2.5:7b"; .\.venv\Scripts\python.exe starter.py
 ```
 
-`MODEL` 会一直留在这个终端。想换回默认，执行 `Remove-Item Env:MODEL`（macOS／Linux 用 `unset MODEL`）。
+`MODEL` 会一直留在这个终端。想换回默认，执行 `Remove-Item Env:MODEL`。macOS／Linux 用 `export MODEL="qwen2.5:7b"` 设置，用 `unset MODEL` 换回默认。
 
 ## 延伸
 

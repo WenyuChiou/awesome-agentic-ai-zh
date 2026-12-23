@@ -24,7 +24,7 @@ PR 之前請先讀完本文。專案維護者也會用這份指南做 review。
 
 ## 1. 專案 entry schema
 
-每個 project entry 統一格式如下：
+章節頁和角色頁的資源寫成表格的一列，規則見第 6 節的「分組資源表」。[MCP／Skills 目錄](mcp-skills-catalog.md) 裡的每個 project entry 用下面的格式：
 
 ```markdown
 ### [Repo Name](https://github.com/owner/repo) ⭐⭐⭐⭐
@@ -78,8 +78,7 @@ PR 之前請先讀完本文。專案維護者也會用這份指南做 review。
 - `備註`、`怎麼跑`
 
 ### 標題格式
-- `stages/01`–`04`、`06` 用 `### [Repo](url)`
-- `stages/05`、`07`、`branches/` 用 `#### [Repo](url)`（已有上層 H3 分類時）
+- 用 `### [Repo](url)`；已有上層 H3 分類時，用 `#### [Repo](url)`
 - 標題後可接星等：`### [Repo](url) ⭐⭐⭐⭐⭐` 或副標：`### [Repo](url) ⭐ 官方`
 
 ---
@@ -286,10 +285,7 @@ PR 之前請先讀完本文。專案維護者也會用這份指南做 review。
 
 ## 🎯 精選 Projects
 
-### [Project Name](url) ⭐⭐⭐⭐
-[entry schema 見 1]
-
-[N 個 entries]
+[資源表，規則見第 6 節的「分組資源表」]
 
 ## ✅ 進 Stage N+1 前的自我檢查
 你能不能：

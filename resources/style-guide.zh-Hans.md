@@ -24,7 +24,7 @@ PR 之前请先读完本文。项目维护者也会用这份指南做 review。
 
 ## 1. 项目 entry schema
 
-每个 project entry 统一格式如下：
+章节页和角色页的资源写成表格的一行，规则见第 6 节的“分组资源表”。[MCP／Skills 目录](mcp-skills-catalog.zh-Hans.md) 里的每个 project entry 用下面的格式：
 
 ```markdown
 ### [Repo Name](https://github.com/owner/repo) ⭐⭐⭐⭐
@@ -78,8 +78,7 @@ PR 之前请先读完本文。项目维护者也会用这份指南做 review。
 - `备注`、`怎么跑`
 
 ### 标题格式
-- `stages/01`–`04`、`06` 用 `### [Repo](url)`
-- `stages/05`、`07`、`branches/` 用 `#### [Repo](url)`（已有上层 H3 分类时）
+- 用 `### [Repo](url)`；已有上层 H3 分类时，用 `#### [Repo](url)`
 - 标题后可接星等：`### [Repo](url) ⭐⭐⭐⭐⭐` 或副标题：`### [Repo](url) ⭐ 官方`
 
 ---
@@ -153,7 +152,7 @@ PR 之前请先读完本文。项目维护者也会用这份指南做 review。
 | production-grade（描述教材时） | 教学导向 / 用来学 production pattern 的教材 |
 | 首选 / 唯一选择 | 不错的选项 / 入门选择之一 |
 | 最紧迫 / 最重要 | （直接不要修饰） |
-| 权威参考（除非真的是官方 spec） | 重要参考实现 / 官方范本 |
+| 权威参考（除非真的是官方 spec） | 重要参考实现 / 官方示例 |
 | 没问题（法律或 license 判断时） | 使用前先读条款 / 条款还是要自己看过 |
 
 </div>
@@ -289,10 +288,7 @@ PR 之前请先读完本文。项目维护者也会用这份指南做 review。
 
 ## 🎯 精选 Projects
 
-### [Project Name](url) ⭐⭐⭐⭐
-[entry schema 见 1]
-
-[N 个 entries]
+[资源表，规则见第 6 节的“分组资源表”]
 
 ## ✅ 进 Stage N+1 前的自我检查
 你能不能：

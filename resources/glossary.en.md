@@ -298,11 +298,11 @@ A museum lookup is an event (episodic), a preference for brief answers is a fact
 
 ### Embedding
 
-An **Embedding** turns text, images, or other data into vectors so a system can compare similarity. Dense and sparse representations capture different signals; evaluate them on your own queries instead of choosing by vector size alone.
+An **Embedding** turns the meaning of text or images into a list of numbers (a vector), so a system can tell which ones are close. Dense vectors look at meaning, sparse ones at keywords. Test with your own questions, not by vector size.
 
 ### Vector DB
 
-A **Vector DB** stores vectors, metadata, and indexes and retrieves nearby items. It is one retrieval layer, not the whole RAG pipeline; chunking, querying, Reranking, and answering are separate steps.
+A **Vector DB** stores vectors with the source of each passage (metadata) and finds passages with a similar meaning. It only finds them; chunking, querying, Reranking, and answering are other steps.
 
 ### Semantic Search
 
@@ -432,7 +432,7 @@ An Eval **Case/Task** is one question on the exam: fixed input, test environment
 
 ### Suite
 
-A **Suite** is a group of cases that run together and have a version. Record that version; otherwise, “90% this time” cannot be fairly compared with an earlier score from a different set of questions.
+A **Suite** is a set of questions (cases) that run together and share a version. Record that version; otherwise, “90% this time” cannot be compared with an earlier score from different questions.
 
 ### Golden Set/Reference Set
 
@@ -556,11 +556,11 @@ Here, graph means an execution flow rather than the GraphRAG knowledge graph in 
 
 ### Computer Use
 
-**Computer Use** lets a model read a screen and propose mouse or keyboard actions. A Harness checks rules before an executor acts; prefer a smaller, verifiable API or typed tool when one can do the job.
+**Computer Use** lets a model look at a screenshot and propose mouse or keyboard actions. The Harness checks the rules first; only then does the executor, the program that clicks and types, act. If an API or a ready-made tool can do the job, try that first.
 
 ### Browser Use
 
-**Browser Use** lets an Agent read data, find elements, fill forms, or move between pages. It may use the DOM, Accessibility Tree, and screenshots; [browser-use](https://github.com/browser-use/browser-use) is one open-source implementation.
+**Browser Use** lets an Agent read data, find elements, fill forms, or move between pages. It may read the page structure (DOM), the Accessibility Tree, or screenshots; [browser-use](https://github.com/browser-use/browser-use) is one open-source implementation.
 
 ### Sandbox
 
