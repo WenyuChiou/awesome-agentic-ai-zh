@@ -115,7 +115,7 @@ $env:ANTHROPIC_API_KEY = "sk-ant-..."
 - `langfuse`：记下助手做了哪些步骤（C4）。
 - `fastapi`、`uvicorn`、`pydantic`：把助手变成别的程序能调用的服务（C4）。
 
-**后面还会用到两样。** 7.1 的评测工具要用 `npx`，装好 [Node.js](https://nodejs.org/) 就有。7.4 要用 Docker。没装也没关系，这两段可以先读过，不用跑。
+**后面还会用到三样。** B3 那一步要用 Coding agent，还没有的话，照 [B1](../tracks/cli/A1-cli-intro.zh-Hans.md#choose-cli) 选一个。用的不是 Claude Code？Skill 文件夹照 [B3 的表](../tracks/cli/A2-cli-workflow.zh-Hans.md#cli-5)换。7.1 的评测工具要用 `npx`，装好 [Node.js](https://nodejs.org/) 就有。7.4 要用 Docker。没装也没关系，这三段可以先读过，不用跑。
 
 **大概花多少？** 按 2026-12-22 的[官方价目](https://platform.claude.com/docs/en/about-claude/pricing)，`claude-sonnet-5` 每百万 tokens 的输入和输出费用是 `$2 / $10`。
 
@@ -453,7 +453,9 @@ your-repo/
 └── .claude/
     └── skills/
         └── paper-summary/
-            └── SKILL.md
+            ├── SKILL.md
+            └── references/
+                └── example-summaries.md
 ```
 
 `SKILL.md` 内容：
@@ -488,6 +490,8 @@ description: 摘要 arXiv 论文。当用户贴 arXiv URL、提到论文 ID（�
 ## References
 - `references/example-summaries.md` — 3 个示例输出，照这个风格写
 ```
+
+`references/example-summaries.md` 里贴上 3 份你满意的摘要，例如 Stage 2 那一步的输出。
 
 放好后，**在这个 repo 里开 Claude Code**——project-level skill 会自动加载（不需要安装指令）。Claude 看到 description 跟用户输入吻合就会用这个 skill。
 
@@ -820,6 +824,8 @@ tests:
 > export LANGFUSE_SECRET_KEY="sk-lf-..."
 > export LANGFUSE_BASE_URL="https://cloud.langfuse.com"  # 或自架的 URL
 > ```
+>
+> Windows PowerShell 可以改写成 `$env:LANGFUSE_PUBLIC_KEY = "pk-lf-..."`，三行都这样改。
 
 ```python
 # step7_observability.py
@@ -1009,6 +1015,8 @@ USER 10001
 EXPOSE 8000
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
 ```
+
+Windows PowerShell 要改两处。行尾的 `\` 换成 `` ` ``。`$名称` 换成 `$env:名称`，例如 `$env:ANTHROPIC_API_KEY`。
 
 ```bash
 docker build -t paper-summary-bot .

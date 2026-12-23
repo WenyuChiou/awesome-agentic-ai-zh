@@ -262,7 +262,7 @@ All optional. Handy when you write a Skill or connect an account.
 
 - [ ] I can say what each task needs: checking the supermarket, reading the shopping list and buying eggs.
 - [ ] I can explain in one sentence how a connector differs from MCP.
-- [ ] The assistant remembered one small habit, then forgot it.
+- [ ] I asked it to remember one small habit, then to forget it.
 - [ ] The assistant followed the step card, listed the eggs to buy and marked the green onions “Needs confirmation.”
 - [ ] I can give one example each of what to put in memory, rules and a Skill.
 

@@ -974,6 +974,23 @@ def break_titles_between_phrases(html: str) -> str:
     )
 
 
+_STOPS = "，。、；：？！」』”’）》…"
+# Two Chinese characters at the end of a paragraph, an item or a cell, closing inline tags included.
+_LAST_WORD = re.compile(
+    r'(<span class="aaz-(?:whole|name|date)">[^<]*</span>)'
+    rf"|([\u4e00-\u9fff][」』”’）》]?[\u4e00-\u9fff][{_STOPS}]*)"
+    rf"(?=(?:</(?:strong|em|a|b|i|small|span)>|[{_STOPS}])*\s*"
+    r"(?:</(?:p|li|t[dh]|d[dt]|figcaption)>|<(?:ul|ol|br|pre|div|details|table)\b))"
+)
+
+
+def keep_last_two_characters_together(html: str) -> str:
+    """Never leave one Chinese character alone on the last line: 怎麼 / 停止。, not 怎麼停 / 止。"""
+    return _LAST_WORD.sub(
+        lambda match: match[1] or f'<span class="aaz-whole">{match[2]}</span>', html
+    )
+
+
 _MENU_LABEL = re.compile(r'(<span class="md-ellipsis">)([^<]+)(?=</span>)')
 # The last four characters of a long Chinese name. 是否 and 一個 are not cut in half to get there.
 _MENU_END = re.compile(
@@ -1047,8 +1064,8 @@ def on_page_content(html: str, *, page, config, files) -> str:
             html = _PAGE_TITLE.sub(lambda match: match[0] + badge, html, count=1)
     html = keep_heading_marks_on_their_line(html)
     html = keep_numbers_with_units(keep_short_labels_whole(keep_code_words_whole(html)))
-    html = break_titles_between_phrases(html)
-    return enhance_diagram_html(html, locale=locale)
+    html = enhance_diagram_html(break_titles_between_phrases(html), locale=locale)
+    return keep_last_two_characters_together(html)
 
 
 _ILLUSTRATIONS = {

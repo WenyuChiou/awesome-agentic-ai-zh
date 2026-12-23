@@ -5,7 +5,7 @@
 # Exercise 5: Handle errors and retry
 
 Corresponds to [Stage 1 — Language Models](../../../stages/01-llm-basics.en.md) Exercise 5.
-> 🎓 Install the packages with the commands below. First run the offline test. Then change exactly one thing and run the existing test again. You do not need to rename the file or rewrite the whole solution. To see how a model answers, start the local model. [How to use this curriculum](../../../docs/HOW_TO_USE.en.md)
+> 🎓 Open a terminal in the project folder `examples/stage-1/05-error-handling`. Install the packages with the commands below. First run the offline test. Then change exactly one thing and run the existing test again. You do not need to rename the file or rewrite the whole solution. To see how a model answers, start the local model. [How to use this curriculum](../../../docs/HOW_TO_USE.en.md)
 
 ## Why this matters
 

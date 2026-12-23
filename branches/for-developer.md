@@ -75,6 +75,8 @@
 <a id="-第一個練習完成一次可回復的小改"></a>
 ## 🛠 第一個練習：完成一次可還原的小改
 
+**手邊沒有專案或助手？** 先裝 [Git](https://git-scm.com/install/)，在新資料夾寫一份 `README.md`，放兩三句安裝說明。再依序執行 `git init`、`git add README.md`、`git commit -m "Start"`。看到 `Author identity unknown`，先[設定作者名稱](../resources/first-python.md#first-commit-author)。助手可以從[下面的表](#推薦工具)挑一個。
+
 找一個練習用的 Git 專案，確認 `README.md` 已經納入版本管理。在專案資料夾執行 `git status --short`。如果列出任何檔案，先換一份乾淨的練習專案。再把這段貼給助手。
 
 ```text

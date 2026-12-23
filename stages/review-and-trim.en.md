@@ -294,7 +294,7 @@ In Claude Code, you can type [`/doctor prompt-audit`](https://code.claude.com/do
 
 After each try, run `git restore shopping.py` to put the recipe back before the next one.
 
-If it’s just as good, save the shorter file. If it’s worse, go back with `git restore RULES_FILE`. Replace `RULES_FILE` with your file name.
+If it’s just as good, run `git commit -am "Trim rules"`. If it’s worse, go back with `git restore RULES_FILE`. Replace `RULES_FILE` with your file name.
 
 Anthropic’s engineers found that every extra step <a href="https://www.anthropic.com/research/harness-design-long-running-apps">makes up for something the model couldn’t do</a> at the time. When the model gets better, remove one step and compare.
 

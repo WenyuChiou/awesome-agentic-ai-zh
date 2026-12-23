@@ -5,7 +5,7 @@
 # Exercise 5: What if a tool times out?
 
 Corresponds to [C1 — Tool Use & Your First Agent Loop](../../../stages/03-tool-use-and-hello-agent.en.md) Exercise 5.
-> 🎓 Install the packages with the commands below. First run the offline test. Then change exactly one thing and run the existing test again. You do not need to rename the file or rewrite the whole solution. To see how a model answers, start the local model. [How to use this curriculum](../../../docs/HOW_TO_USE.en.md)
+> 🎓 Open a terminal in the project folder `examples/stage-3/05-error-handling`. Install the packages with the commands below. First run the offline test. Then change exactly one thing and run the existing test again. You do not need to rename the file or rewrite the whole solution. To see how a model answers, start the local model. [How to use this curriculum](../../../docs/HOW_TO_USE.en.md)
 
 > 📚 **Start with the first weather lookup.** Read `error` and `retry_hint`, then check what the assistant did next.
 >

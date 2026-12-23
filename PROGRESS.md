@@ -69,7 +69,7 @@
 - [ ] **[B、C 共用](stages/harness-and-loop.md)** 我能替自己的流程寫好邊界、檢查和停下來的條件。
 - [ ] **[B、C 共用（第二頁）](stages/review-and-trim.md)** 我請另一個助手挑過錯，也試過少寫一句系統提示。
 - [ ] [**C4 — Agent 上線工程：可測、可看、可停、可恢復**](stages/07-multi-agent-production.md)　我查得到每次執行的紀錄。沒核准就不發布，重跑也不會多發一次。
-- [ ] [**B4 — 分工查資料（選修，和路線 B 共用）**](stages/05-claude-code-ecosystem.md#track-b-start)　從 5.5 開始，分頭查景點資料，核對來源。
+- [ ] [**B4 — 分工查資料（選修，和路線 B 共用）**](stages/05-claude-code-ecosystem.md#track-b-start)　我讀了 5.5，說得出派另一個助手前要先看哪三件事。
 - [ ] [**進階設計（選修，B、C 共用）**](stages/07.5-advanced-agentic-concepts.md)　我能說出多加一道檢查值不值得。
 - [ ] [**操作網頁與電腦（選修）**](stages/08-agent-interfaces.md)　我知道哪些網頁操作要先問我，也看得懂執行紀錄。
 

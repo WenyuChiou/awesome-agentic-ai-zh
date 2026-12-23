@@ -36,6 +36,8 @@
 <a id="-先直接跑-path-a本机与厂商无关免费"></a>
 ## ▶️ 先直接跑本地版（免费，用哪家模型都一样）
 
+在项目的 `examples/stage-6/02-vector-db` 文件夹打开终端，再粘贴命令。
+
 ```powershell
 pip install -r requirements.txt
 python starter.py

@@ -203,7 +203,7 @@ python examples/stage-3/01-function-calling/test.py
 
 看到 `all pass`，表示程式拿到了預設的 26°C，也擋下了清單外的工具。打開 [練習 1](../examples/stage-3/01-function-calling/README.md) 看測試和完整程式。
 
-**換本機模型試試。** 打開 Ollama，執行 `ollama pull qwen2.5:3b`。展開下面的「本機版」，把程式存成 `hello_tool.py`。看它能不能根據工具結果回答 26°C。
+**換本機模型試試。** 打開 Ollama，執行 `ollama pull qwen2.5:3b`。展開下面的「本機版」，把程式存在專案根目錄，檔名用 `hello_tool.py`。看它能不能根據工具結果回答 26°C。
 
 <details markdown="1">
 <summary>本機版：Ollama 完整可複製範例（API 費 <code>$0</code>）</summary>
@@ -367,6 +367,8 @@ final = client.messages.create(
 )
 print("\n".join(block.text for block in final.content if block.type == "text"))
 ```
+
+存成 `hello_claude.py`。照本章開頭「環境設定、時間與費用」那一格裝好套件、設好金鑰，再執行 `python hello_claude.py`。
 
 Anthropic client tool 的失敗結果要使用對應 `tool_use_id`，並加上 `"is_error": true`。不要把工具結果插進 system prompt。
 
@@ -541,7 +543,7 @@ python examples/stage-3/06-schema-design/test_anthropic.py
 python -m pip install "mcp>=2.4,<3"
 ```
 
-**② 把工具寫成伺服器。** 另開一個空資料夾，存成 `weather_server.py`。
+**② 把工具寫成伺服器。** 另開一個空資料夾，在終端機用 `cd` 進去，存成 `weather_server.py`。
 
 ```python
 from mcp.server import MCPServer

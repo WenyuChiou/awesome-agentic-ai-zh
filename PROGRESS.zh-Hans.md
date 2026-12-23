@@ -69,7 +69,7 @@
 - [ ] **[B、C 共用](stages/harness-and-loop.zh-Hans.md)** 我能替自己的流程写好边界、检查和停下来的条件。
 - [ ] **[B、C 共用（第二页）](stages/review-and-trim.zh-Hans.md)** 我请另一个助手挑过错，也试过少写一句系统提示。
 - [ ] [**C4 — Agent 上线工程：可测、可看、可停、可恢复**](stages/07-multi-agent-production.zh-Hans.md)　我查得到每次执行的记录。没批准就不发布，重跑也不会多发一次。
-- [ ] [**B4 — 分工查资料（选修，和路线 B 共用）**](stages/05-claude-code-ecosystem.zh-Hans.md#track-b-start)　从 5.5 开始，分头查景点资料，核对来源。
+- [ ] [**B4 — 分工查资料（选修，和路线 B 共用）**](stages/05-claude-code-ecosystem.zh-Hans.md#track-b-start)　我读了 5.5，说得出派另一个助手前要先看哪三件事。
 - [ ] [**进阶设计（选修，B、C 共用）**](stages/07.5-advanced-agentic-concepts.zh-Hans.md)　我能说出多加一道检查值不值得。
 - [ ] [**操作网页与电脑（选修）**](stages/08-agent-interfaces.zh-Hans.md)　我知道哪些网页操作要先问我，也看得懂执行记录。
 

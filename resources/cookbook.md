@@ -130,7 +130,7 @@ Skill 可以指揮 Agent 使用既有工具，但 Skill 本身不是新的 API�
 
 **成果：** 做出一個兩數相加的 MCP tool，並讓 Claude Code 看見它。
 
-先在乾淨的 Python 環境安裝目前穩定的 MCP SDK：
+這一頁的 `python` 指令，都要先啟用虛擬環境。還沒有的話，照[設定指南](setup-guide.md#stage-3)建一個。再安裝目前穩定的 MCP SDK：
 
 ```bash
 python -m pip install "mcp>=2,<3"
@@ -384,10 +384,10 @@ ollama pull gemma4:e4b
 <details markdown="1">
 <summary>展開主要路徑：OpenCode＋Ollama</summary>
 
-先在終端機進入由 Git 管理的練習資料夾，用 `git status` 確認沒有待處理的變更。啟動 Ollama 後，安裝並開啟 OpenCode。已安裝的人只跑第二行。
+先在終端機進入由 Git 管理的練習資料夾，用 `git status` 確認沒有待處理的變更。啟動 Ollama 後，安裝並開啟 OpenCode。已安裝的人只跑第二行。在 Windows PowerShell 裡，先裝 [Node.js](https://nodejs.org/)，再把第一行換成 `npm install -g @opencode/cli`。
 
 ```bash
-curl -fsSL https://opencode.ai/install | bash
+curl -fsSL https://opencode.ai/v2/install | bash
 opencode
 ```
 
@@ -405,7 +405,7 @@ OpenCode 會到 `http://127.0.0.1:11434` 尋找 Ollama。輸入 `/models`，選�
 <details markdown="1">
 <summary>展開 Aider 替代路徑、Pi／OpenRouter入口與排錯</summary>
 
-Aider 官方建議使用 `aider-install`，Ollama model prefix 使用 `ollama_chat/`：
+先[啟用虛擬環境](setup-guide.md#stage-3)。Aider 官方建議使用 `aider-install`，Ollama model prefix 使用 `ollama_chat/`：
 
 ```bash
 python -m pip install aider-install

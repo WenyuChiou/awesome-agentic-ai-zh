@@ -37,6 +37,8 @@ Ordinary chat history is like writing on a whiteboard: close the program, and th
 <a id="-path-a-ollama-local-and-free"></a>
 ## ▶️ Local version (Ollama, free)
 
+Open a terminal in the project folder `examples/stage-6/05-long-term-memory`, then paste the commands.
+
 Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
 
 ```powershell

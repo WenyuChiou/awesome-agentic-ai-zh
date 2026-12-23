@@ -51,7 +51,7 @@ REQUIRED_LITERALS = (
     "Gemini Notebook",
     "http://localhost:23119/api/",
     "gemma4:e4b",
-    "curl -fsSL https://opencode.ai/install | bash",
+    "curl -fsSL https://opencode.ai/v2/install | bash",
     "opencode",
     "ollama_chat/gemma4:e4b",
     "OpenRouter",

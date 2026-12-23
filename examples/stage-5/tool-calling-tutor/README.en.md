@@ -24,7 +24,9 @@ Describe what happened. The tutor uses these four situations to choose what to c
 
 ## Install
 
-Open a terminal in the project folder that contains `stages` and `examples`. Choose one of the two install options below.
+The tutor runs inside Claude Code. If you have not installed it, see [Open Claude Code for the first time](../../../resources/setup-guide.en.md#-d--open-claude-code-for-the-first-time).
+
+Need the project files? On [GitHub](https://github.com/WenyuChiou/awesome-agentic-ai-zh), choose **Code → Download ZIP** and unzip the file. Then open a terminal in the folder that contains `stages` and `examples`. Choose one of the two install options below.
 
 ### Option A: user-level (shared across all projects)
 

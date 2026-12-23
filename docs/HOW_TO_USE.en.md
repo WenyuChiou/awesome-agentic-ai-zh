@@ -12,7 +12,7 @@ Each exercise folder has a **`starter.py`** that runs as it is. See what it does
 
 No project files yet? Open [GitHub](https://github.com/WenyuChiou/awesome-agentic-ai-zh), choose **Code → Download ZIP** and unzip the file.
 
-Here is an exercise from C1. Open a terminal in the top folder of the project. If you installed Python with `uv`, first [create and activate the virtual environment](../resources/setup-guide.en.md#stage-3).
+Here is an exercise from C1. Open a terminal in the top folder of the project. No Python yet? First [install uv and Python 3.12](../resources/setup-guide.en.md#install-python). If you installed Python with `uv`, then [create and activate the virtual environment](../resources/setup-guide.en.md#stage-3).
 
 Then go into the exercise folder:
 
@@ -20,7 +20,7 @@ Then go into the exercise folder:
 cd examples/stage-3/03-react-from-scratch
 ```
 
-Follow [the exercise README](../examples/stage-3/03-react-from-scratch/README.en.md) to install what it needs. Run the offline tests on the first line. They need no model. To see how a model answers, open Ollama and run the next two lines. The model is about 1.9 GB, so the first download takes a while:
+Follow [the exercise README](../examples/stage-3/03-react-from-scratch/README.en.md) to install what it needs. Run the offline tests on the first line. They need no model. To see how a model answers, open Ollama (get it from [ollama.com](https://ollama.com/) if you do not have it) and run the next two lines. The model is about 1.9 GB, so the first download takes a while:
 
 ```powershell
 python test.py

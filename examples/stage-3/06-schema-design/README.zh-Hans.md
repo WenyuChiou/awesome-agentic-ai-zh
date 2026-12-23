@@ -5,7 +5,7 @@
 # 练习 6：工具说明写清楚，差多少？
 
 对应 [C1 — 工具使用与第一个 Agent Loop](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md) 练习 6。
-> 🎓 按下面的命令装好依赖包，先运行离线测试。只改一个地方，再重新运行测试。文件不需要重命名，也不需要重写整份代码。想看模型怎么回答，再启动本地模型。[教材使用说明](../../../docs/HOW_TO_USE.zh-Hans.md)
+> 🎓 在项目的 `examples/stage-3/06-schema-design` 文件夹打开终端，按下面的命令装好依赖包，先运行离线测试。只改一个地方，再重新运行测试。文件不需要重命名，也不需要重写整份代码。想看模型怎么回答，再启动本地模型。[教材使用说明](../../../docs/HOW_TO_USE.zh-Hans.md)
 
 > 📚 **先比较两份工具说明。** 在 `starter_bad.py` 和 `starter_good.py` 找到 `convert_temperature`。哪一份写清楚了要传入的温度和单位？
 >

@@ -36,6 +36,8 @@
 <a id="-run-path-a-first-local-provider-independent-free"></a>
 ## ▶️ Run the local version first (free, the same with any provider)
 
+Open a terminal in the project folder `examples/stage-6/03-chunking-comparison`, then paste the commands.
+
 ```powershell
 pip install -r requirements.txt
 python starter.py

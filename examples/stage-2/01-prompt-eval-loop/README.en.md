@@ -14,7 +14,7 @@ same six questions → run the original → add three examples → run again →
 
 ## Step 1: Run the no-model version first
 
-Run this in the folder:
+Run this in the project folder `examples/stage-2/01-prompt-eval-loop`:
 
 ```bash
 python starter.py

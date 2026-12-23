@@ -72,7 +72,7 @@ Want an assistant to read and edit files? Start at B1.
 - [ ] **[Shared by B and C](stages/harness-and-loop.en.md)** I can write the boundaries, checks and stop conditions for my own workflow.
 - [ ] **[Shared by B and C, page two](stages/review-and-trim.en.md)** A second assistant looked for mistakes in a change, and I tried my system prompt with one sentence less.
 - [ ] [**C4 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable**](stages/07-multi-agent-production.en.md) I can look up the record of any run. Nothing is published without approval, and a rerun doesn’t publish twice.
-- [ ] [**B4 — Split up the research (optional, shared with Track B)**](stages/05-claude-code-ecosystem.en.md#track-b-start) Start at 5.5. Split up the research on local attractions and check the sources.
+- [ ] [**B4 — Split up the research (optional, shared with Track B)**](stages/05-claude-code-ecosystem.en.md#track-b-start) I read 5.5 and can name the three checks to make before handing work to another assistant.
 - [ ] [**Advanced design (optional, shared by B and C)**](stages/07.5-advanced-agentic-concepts.en.md) I can say whether one more check is worth adding.
 - [ ] [**Operate web pages and computers (optional)**](stages/08-agent-interfaces.en.md) I know which web actions need my permission, and I can read the run log.
 

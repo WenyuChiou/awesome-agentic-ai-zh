@@ -34,6 +34,8 @@ Imagine placing every sentence on a big map. Sentences that mean similar things 
 <a id="-run-path-a-first-local-free"></a>
 ## ▶️ Run the local version first (free)
 
+Open a terminal in the project folder `examples/stage-6/01-embeddings`, then paste the commands.
+
 ```powershell
 pip install -r requirements.txt
 python starter.py

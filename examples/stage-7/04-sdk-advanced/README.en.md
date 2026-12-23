@@ -16,7 +16,7 @@ Pairs with Option B in [C4 — Agent Production Engineering: Testable, Observabl
 
 ## Run the model-free tests first
 
-Open PowerShell in this folder and copy. On macOS or Linux, use the [other set of commands](#macos-linux).
+Open PowerShell in the project folder `examples/stage-7/04-sdk-advanced` and copy. On macOS or Linux, use the [other set of commands](#macos-linux).
 
 ```powershell
 uv venv --python 3.11 --seed .venv

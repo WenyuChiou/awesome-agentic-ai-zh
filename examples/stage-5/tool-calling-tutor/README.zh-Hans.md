@@ -24,7 +24,9 @@
 
 ## 怎么安装
 
-在项目最外层（包含 `stages` 和 `examples` 的文件夹）打开终端。下面两种安装方式选一种就好。
+这个助教在 Claude Code 里用。还没装的话，先看[第一次打开 Claude Code](../../../resources/setup-guide.zh-Hans.md#-d--第一次打开-claude-code)。
+
+还没有项目文件？到 [GitHub](https://github.com/WenyuChiou/awesome-agentic-ai-zh) 选择 **Code → Download ZIP** 并解压。再到最外层（包含 `stages` 和 `examples` 的文件夹）打开终端。下面两种安装方式选一种就好。
 
 <a id="option-auser-级所有-project-共用"></a>
 ### 做法 A：装在个人文件夹（所有项目都能用）

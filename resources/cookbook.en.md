@@ -130,7 +130,7 @@ If you want to do a formal eval, you can test the description with a fixed "shou
 
 **Result:** Create an MCP tool that adds two numbers and make it visible to Claude Code.
 
-First install the currently stable MCP SDK in a clean Python environment:
+The `python` commands on this page need an active virtual environment. If you don’t have one, create it with the [setup guide](setup-guide.en.md#stage-3). Then install the currently stable MCP SDK:
 
 ```bash
 python -m pip install "mcp>=2,<3"
@@ -384,10 +384,10 @@ Let’s first distinguish what they are:
 <details markdown="1">
 <summary>Expand the main path: OpenCode＋Ollama</summary>
 
-In a terminal, open a practice repository and check that `git status` shows a clean working tree. Start Ollama, then install and open OpenCode. If OpenCode is installed, run only the second line.
+In a terminal, open a practice repository and check that `git status` shows a clean working tree. Start Ollama, then install and open OpenCode. If OpenCode is installed, run only the second line. In Windows PowerShell, install [Node.js](https://nodejs.org/) first and replace the first line with `npm install -g @opencode/cli`.
 
 ```bash
-curl -fsSL https://opencode.ai/install | bash
+curl -fsSL https://opencode.ai/v2/install | bash
 opencode
 ```
 
@@ -405,7 +405,7 @@ Success criteria: only README has been modified, diff meets the requirements, an
 <details markdown="1">
 <summary>Expand the Aider alternative, Pi/OpenRouter options, and troubleshooting</summary>
 
-Aider officially recommends using `aider-install`, and Ollama model prefix uses `ollama_chat/`:
+First [activate the virtual environment](setup-guide.en.md#stage-3). Aider officially recommends using `aider-install`, and Ollama model prefix uses `ollama_chat/`:
 
 ```bash
 python -m pip install aider-install

@@ -206,6 +206,16 @@ def test_real_config_blocks_legacy_windsurf_entry_in_paradigm_mirrors():
     assert len(_scan(text, _REAL_CFG, rel="resources/agent-paradigms.zh-Hans.md")) == 1
 
 
+def test_real_config_accepts_only_the_current_opencode_installer():
+    # OpenCode 2 is the stable release. Its README installs from /v2/install; /install belongs to the 1.x README.
+    for page in ("resources/cookbook.md", "resources/cookbook.en.md", "resources/cookbook.zh-Hans.md"):
+        assert not _scan("curl -fsSL https://opencode.ai/v2/install | bash", _REAL_CFG, rel=page)
+        assert not _scan("npm install -g @opencode/cli", _REAL_CFG, rel=page)
+        assert _scan("curl -fsSL https://opencode.ai/install | bash", _REAL_CFG, rel=page)
+        assert _scan("npm install -g opencode-ai", _REAL_CFG, rel=page)
+        assert _scan("https://opencode.ai/v2/docs/skills", _REAL_CFG, rel=page)
+
+
 def test_real_config_allows_supported_gpt_and_gemini_models():
     rel = "stages/01-llm-basics.en.md"
     assert _scan("Gemini 3.7 Flash remains fully supported.\n", _REAL_CFG, rel=rel) == []

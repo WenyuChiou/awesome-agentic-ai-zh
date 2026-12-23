@@ -71,6 +71,8 @@ Read the page, do the exercise, then try answering four questions.
 <a id="first-exercise"></a>
 ## 🛠 First exercise: make one small, reversible change
 
+**No practice project or assistant yet?** Install [Git](https://git-scm.com/install/). In a new folder, write a `README.md` with two or three setup sentences. Then run `git init`, `git add README.md` and `git commit -m "Start"`, in that order. If you see `Author identity unknown`, [set the author name first](../resources/first-python.en.md#first-commit-author). Pick an assistant from [the table below](#recommended-tools).
+
 Use a practice Git repository that already tracks `README.md`. Run `git status --short` in the project folder. If it lists any files, switch to a clean practice copy. Then paste this into your assistant.
 
 ```text

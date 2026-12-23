@@ -34,7 +34,7 @@ Try this in **LangGraph** and **CrewAI**. Compare how each framework organizes t
 <a id="path-a-default-free-local"></a>
 ### Local version (default, free)
 
-Run both offline checks from the exercise folder. Look for `all pass` twice before continuing.
+Open a terminal in the project folder `examples/stage-4/01-same-agent-two-frameworks` and run both offline checks. Look for `all pass` twice before continuing.
 
 ```powershell
 uv venv --python 3.11 --seed .venv

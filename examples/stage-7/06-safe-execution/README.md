@@ -18,7 +18,7 @@
 
 ## 先跑不花模型費的測試
 
-在這個資料夾開終端機，直接複製。Windows、macOS、Linux 都一樣：
+在專案的 `examples/stage-7/06-safe-execution` 資料夾開終端機，直接複製。Windows、macOS、Linux 都一樣：
 
 ```powershell
 uv run --python 3.11 python test.py
@@ -42,7 +42,7 @@ uv run --python 3.11 python starter.py start --action "publish draft" --key demo
 uv run --python 3.11 python starter.py resume --decision approve
 ```
 
-再次執行同一行，ledger 仍只有一筆 `demo-001`。這就是最小的 idempotency 證據。
+再次執行同一行，再打開執行紀錄（ledger）`.cache/safe-execution-ledger.json`，仍只有一筆 `demo-001`。這就是最小的 idempotency 證據。
 
 要練拒絕，先刪掉上一輪的進度檔。ledger 留著，才看得出有沒有多一筆。
 
@@ -56,6 +56,8 @@ macOS／Linux 用 `rm .cache/safe-execution-state.json`。再換一個新的 key
 uv run --python 3.11 python starter.py start --action "publish draft" --key demo-002
 uv run --python 3.11 python starter.py resume --decision reject
 ```
+
+再打開同一份執行紀錄，裡面沒有 `demo-002`，表示拒絕後什麼都沒做。
 
 ## 看懂兩份檔案
 

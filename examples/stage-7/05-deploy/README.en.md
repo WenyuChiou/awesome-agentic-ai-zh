@@ -16,7 +16,7 @@ Pairs with core exercise 4 in [C4 — Agent Production Engineering: Testable, Ob
 
 ## Run the tests without starting a server
 
-Open PowerShell in this folder and copy. On macOS or Linux, use the [other set of commands](#macos-linux).
+Open PowerShell in the project folder `examples/stage-7/05-deploy` and copy. On macOS or Linux, use the [other set of commands](#macos-linux).
 
 ```powershell
 uv venv --python 3.11 --seed .venv

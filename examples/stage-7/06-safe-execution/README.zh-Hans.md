@@ -18,7 +18,7 @@
 
 ## 先跑不花模型费用的测试
 
-在这个文件夹打开终端，直接复制。Windows、macOS、Linux 都一样：
+在项目的 `examples/stage-7/06-safe-execution` 文件夹打开终端，直接复制。Windows、macOS、Linux 都一样：
 
 ```powershell
 uv run --python 3.11 python test.py
@@ -42,7 +42,7 @@ uv run --python 3.11 python starter.py start --action "publish draft" --key demo
 uv run --python 3.11 python starter.py resume --decision approve
 ```
 
-再次执行同一行，ledger 仍只有一笔 `demo-001`。这就是最小的 idempotency 证据。
+再次执行同一行，再打开执行记录（ledger）`.cache/safe-execution-ledger.json`，仍只有一条 `demo-001`。这就是最小的 idempotency 证据。
 
 要练拒绝，先删掉上一轮的进度文件。ledger 留着，才看得出有没有多一笔。
 
@@ -56,6 +56,8 @@ macOS／Linux 用 `rm .cache/safe-execution-state.json`。再换一个新的 key
 uv run --python 3.11 python starter.py start --action "publish draft" --key demo-002
 uv run --python 3.11 python starter.py resume --decision reject
 ```
+
+再打开同一份执行记录，里面没有 `demo-002`，表示拒绝后什么都没做。
 
 ## 看懂两份文件
 

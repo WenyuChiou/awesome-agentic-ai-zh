@@ -16,7 +16,7 @@
 
 ## 先跑不開 Server 的測試
 
-在這個資料夾開 PowerShell，直接複製。macOS／Linux 用[另一組指令](#macos-linux)。
+在專案的 `examples/stage-7/05-deploy` 資料夾開 PowerShell，直接複製。macOS／Linux 用[另一組指令](#macos-linux)。
 
 ```powershell
 uv venv --python 3.11 --seed .venv

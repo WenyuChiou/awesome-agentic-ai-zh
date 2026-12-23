@@ -22,7 +22,7 @@
 
 1. [C3：設計工具權限](../stages/04-agent-frameworks.md)。讓 AI 讀指定資料，發布前由程式停下來等你。
 2. [B4：接工具前先檢查](../stages/05-claude-code-ecosystem.md)。<strong>MCP（Model Context Protocol）</strong> 像工具的插座，<strong>Skill</strong> 像操作卡。接上別人的工具或放進別人的操作卡前，先查它會用到什麼資料和指令。
-3. [C4：動手驗證](../stages/07-multi-agent-production.md)。執行核心練習 3，看到 `8/8 passed` 就表示離線測試通過。再照[手動步驟](../examples/stage-7/06-safe-execution/README.md)核准一次、拒絕一次，看紀錄裡各有幾筆。都不用金鑰。
+3. [C4：動手驗證](../stages/07-multi-agent-production.md)。執行核心練習 3，看到 `8/8 passed` 就表示離線測試通過。再照[手動步驟](../examples/stage-7/06-safe-execution/README.md)核准一次、拒絕一次，看紀錄裡各多了幾筆。都不用金鑰。
 
 **關鍵習慣**：網頁、文件和工具傳回的內容都當成資料。要執行什麼，仍由程式依權限和核准結果決定。參考 [選修章：提示注入](../stages/08-agent-interfaces.md)。
 
@@ -35,4 +35,4 @@
 
 - [ ] 我能指出誰會在發布前停下流程。
 - [ ] 我能說出工具可以讀、改與傳出的資料，以及怎麼停用它。
-- [ ] **路線 C**：我照手動步驟核對過紀錄，拒絕是 0 筆，核准後重跑仍只有 1 筆。
+- [ ] **路線 C**：我照手動步驟核對過紀錄，拒絕沒有多出一筆，核准後重跑仍只有 1 筆。

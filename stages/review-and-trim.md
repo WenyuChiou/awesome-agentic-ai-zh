@@ -279,7 +279,7 @@ git commit -m "Buy food that is not at home"
 
 每試完一次，先執行 `git restore shopping.py`，把食譜還原，再試下一次。
 
-一樣好，就把短的存起來。變差了，就用 `git restore 規則檔` 還原。`規則檔` 換成你的檔名。
+一樣好，就執行 `git commit -am "Trim rules"` 存起來。變差了，就用 `git restore 規則檔` 還原。`規則檔` 換成你的檔名。
 
 Anthropic 的工程師發現，每多加一道步驟，都是在<a href="https://www.anthropic.com/research/harness-design-long-running-apps">補模型當時做不到的事</a>。模型變強了，就一次拿掉一道，再比比看。
 

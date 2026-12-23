@@ -14,7 +14,7 @@
 
 ## 第一步：先运行不用模型的版本
 
-在这个文件夹中运行：
+在项目的 `examples/stage-2/01-prompt-eval-loop` 文件夹中运行：
 
 ```bash
 python starter.py

@@ -205,7 +205,7 @@ python examples/stage-3/01-function-calling/test.py
 
 If you see `all pass`, the program got the expected 26°C and blocked a tool outside the allowlist. Open [Exercise 1](../examples/stage-3/01-function-calling/README.en.md) for the test and full program. Comments and some printed lines in the example programs are in Chinese. The English README explains them.
 
-**Try a local model.** Start Ollama and run `ollama pull qwen2.5:3b`. Expand “Local version” below and save the code as `hello_tool.py`. Does the model use the tool result to answer 26°C?
+**Try a local model.** Start Ollama and run `ollama pull qwen2.5:3b`. Expand “Local version” below and save the code in the project root as `hello_tool.py`. Does the model use the tool result to answer 26°C?
 
 <details markdown="1">
 <summary>Local version: complete copyable Ollama example (API cost <code>$0</code>)</summary>
@@ -369,6 +369,8 @@ final = client.messages.create(
 )
 print("\n".join(block.text for block in final.content if block.type == "text"))
 ```
+
+Save it as `hello_claude.py`. Install the package and set the key as shown under “setup, time, and costs” near the top of this page, then run `python hello_claude.py`.
 
 An Anthropic client-tool failure must use the corresponding `tool_use_id` and add `"is_error": true`. Do not insert a tool result into the system prompt.
 
@@ -543,7 +545,7 @@ This exercise does not call a model. It needs no API key and costs nothing.
 python -m pip install "mcp>=2.4,<3"
 ```
 
-**② Write the tool as a server.** Create a separate empty folder and save this as `weather_server.py`.
+**② Write the tool as a server.** Create a separate empty folder, `cd` into it in the terminal, and save this as `weather_server.py`.
 
 ```python
 from mcp.server import MCPServer

@@ -18,7 +18,7 @@ Pairs with core exercise 3 in [C4 — Agent Production Engineering: Testable, Ob
 
 ## Run the model-free tests first
 
-Open a terminal in this folder and copy this. It works the same on Windows, macOS and Linux:
+Open a terminal in the project folder `examples/stage-7/06-safe-execution` and copy this. It works the same on Windows, macOS and Linux:
 
 ```powershell
 uv run --python 3.11 python test.py
@@ -42,7 +42,7 @@ Now a person decides. Approve it:
 uv run --python 3.11 python starter.py resume --decision approve
 ```
 
-Run the same command again; the ledger still contains only one `demo-001`. That is the smallest idempotency evidence.
+Run the same command again, then open the record (the ledger), `.cache/safe-execution-ledger.json`. It still contains only one `demo-001`. That is the smallest idempotency evidence.
 
 To practice rejection, first delete the progress file from the last round. Keep the ledger, so you can see whether a new entry appears.
 
@@ -56,6 +56,8 @@ On macOS or Linux, use `rm .cache/safe-execution-state.json`. Then start with a 
 uv run --python 3.11 python starter.py start --action "publish draft" --key demo-002
 uv run --python 3.11 python starter.py resume --decision reject
 ```
+
+Open the same record again. It has no `demo-002`, so rejecting did nothing.
 
 ## Understand the two files
 

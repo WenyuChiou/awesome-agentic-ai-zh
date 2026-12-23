@@ -116,7 +116,7 @@ $env:ANTHROPIC_API_KEY = "sk-ant-..."
 - `langfuse`: records which steps the assistant took (C4).
 - `fastapi`, `uvicorn`, `pydantic`: turn the assistant into a service other programs can call (C4).
 
-**Two more tools come up later.** The eval tool in 7.1 runs with `npx`, which comes with [Node.js](https://nodejs.org/). Step 7.4 uses Docker. Without them, you can read those two parts and skip running them.
+**Three more tools come up later.** The B3 step uses a coding agent. If you don’t have one, [B1](../tracks/cli/A1-cli-intro.en.md#choose-cli) helps you pick. Not on Claude Code? Take your Skill folder from the [B3 table](../tracks/cli/A2-cli-workflow.en.md#cli-5). The eval tool in 7.1 runs with `npx`, which comes with [Node.js](https://nodejs.org/). Step 7.4 uses Docker. Without them, you can read those three parts and skip running them.
 
 **How much will it cost?** The [official prices](https://platform.claude.com/docs/en/about-claude/pricing) on 2026-12-22 list `claude-sonnet-5` at `$2 / $10` per million input and output tokens.
 
@@ -458,7 +458,9 @@ your-repo/
 └── .claude/
     └── skills/
         └── paper-summary/
-            └── SKILL.md
+            ├── SKILL.md
+            └── references/
+                └── example-summaries.md
 ```
 
 `SKILL.md` content:
@@ -493,6 +495,8 @@ The user:
 ## References
 - `references/example-summaries.md` — 3 example outputs in the target style
 ```
+
+In `references/example-summaries.md`, paste 3 summaries you like, such as your outputs from the Stage 2 step.
 
 Once placed, **open Claude Code in this repo** — project-level skills auto-load (no install command needed). Claude triggers the skill when the user's input matches the `description`.
 
@@ -826,6 +830,8 @@ Langfuse Python SDK v5 requires `langchain-core` 1.0 or later. Run `pip show lan
 > export LANGFUSE_SECRET_KEY="sk-lf-..."
 > export LANGFUSE_BASE_URL="https://cloud.langfuse.com"  # or your self-hosted URL
 > ```
+>
+> On Windows PowerShell, write `$env:LANGFUSE_PUBLIC_KEY = "pk-lf-..."` instead. Do the same for all three lines.
 
 ```python
 # step7_observability.py
@@ -1015,6 +1021,8 @@ USER 10001
 EXPOSE 8000
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
 ```
+
+On Windows PowerShell, change two things. Replace each `\` at the end of a line with `` ` ``. Write `$env:NAME` in place of `$NAME`, for example `$env:ANTHROPIC_API_KEY`.
 
 ```bash
 docker build -t paper-summary-bot .

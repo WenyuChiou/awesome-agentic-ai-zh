@@ -6544,7 +6544,7 @@
         "tag": "v2026.12.22",
         "published_at": "2026-12-22T06:09:39Z"
       },
-      "reference_count": 149,
+      "reference_count": 152,
       "sources": [
         ".github/outreach/_send-day-packages.md",
         ".github/outreach/awesome-claude-code.md",
@@ -6576,6 +6576,9 @@
         "docs/HOW_TO_USE.md",
         "docs/HOW_TO_USE.zh-Hans.md",
         "docs/TESTING_PLAN.md",
+        "examples/stage-5/tool-calling-tutor/README.en.md",
+        "examples/stage-5/tool-calling-tutor/README.md",
+        "examples/stage-5/tool-calling-tutor/README.zh-Hans.md",
         "examples/stage-5/tool-calling-tutor/SKILL.md",
         "examples/stage-5/tool-calling-tutor/references/debug-flowchart.en.md",
         "examples/stage-5/tool-calling-tutor/references/debug-flowchart.md",

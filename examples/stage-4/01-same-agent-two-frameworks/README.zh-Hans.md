@@ -34,7 +34,7 @@
 <a id="path-a默认本机免费"></a>
 ### 本地版（默认、免费）
 
-在本题的文件夹先跑两个离线测试。两次都看到 `all pass` 再往下做。
+在项目的 `examples/stage-4/01-same-agent-two-frameworks` 文件夹打开终端，先跑两个离线测试。两次都看到 `all pass` 再往下做。
 
 ```powershell
 uv venv --python 3.11 --seed .venv

@@ -37,6 +37,8 @@
 <a id="-path-aollama本機免費"></a>
 ## ▶️ 本機版（Ollama、免費）
 
+在專案的 `examples/stage-6/05-long-term-memory` 資料夾開終端機，再貼上指令。
+
 先打開 Ollama。需要手動啟動時，**另開一個終端機**執行 `ollama serve`，讓那個視窗保持開著，再回到原來的視窗。
 
 ```powershell

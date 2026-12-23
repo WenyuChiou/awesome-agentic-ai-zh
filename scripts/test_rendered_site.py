@@ -731,6 +731,33 @@ def test_a_station_a_track_or_a_range_of_hours_stays_on_one_line(text, kept):
     assert re.sub("<[^>]+>", "", html) == re.sub("<[^>]+>", "", text)
 
 
+def test_the_last_line_of_a_chinese_paragraph_never_holds_one_character():
+    whole = '<span class="aaz-whole">{}</span>'.format
+    keep = hooks.keep_last_two_characters_together
+    for source, *last in (
+        ("<p>看看 Agent Loop 怎麼停止。</p>", "停止。"),
+        ("<li><strong>先看錯題</strong>。</li>", "錯題"),
+        ("<li>先做這三件事\n<ul><li>a</li></ul></li>", "件事"),
+        ('<td>看<a href="x">下一頁</a></td>', "一頁"),
+        ("<p>第一句。<br>第二句</p>", "一句。", "二句"),
+        ("<p>回到「練習一」的</p>", "一」的"),
+        ("<td>Haiku（便宜）</td>", "便宜）"),
+    ):
+        html = keep(source)
+        assert re.findall(r'<span class="aaz-whole">(.*?)</span>', html) == last
+        assert re.sub(r"</?span[^>]*>", "", html) == source
+    # Labels that already stay whole, code, headings and English are left alone.
+    for untouched in (
+        "<th>" + whole("推薦度") + "</th>",
+        "<p>執行 <code>停止</code></p>",
+        "<pre><code># 停止</code></pre>",
+        "<h2>怎麼停止</h2>",
+        "<p>How the loop stops.</p>",
+        "<p>第一句，後面還有 <em>stop</em></p>",
+    ):
+        assert keep(untouched) == untouched
+
+
 def _lesson(*titles, step="", paragraphs=12):
     """A page long enough to fold: an opening, then sections of plain paragraphs."""
     sections = [f'<h2 id="s{n}">{title}</h2>\n' + step + "<p>內容</p>\n" * paragraphs

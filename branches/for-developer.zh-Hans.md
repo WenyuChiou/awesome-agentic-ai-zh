@@ -72,6 +72,8 @@
 <a id="first-exercise"></a>
 ## 🛠 第一个练习：完成一次可回滚的小改
 
+**手边没有项目或助手？** 先装 [Git](https://git-scm.com/install/)，在新文件夹写一份 `README.md`，放两三句安装说明。再依次运行 `git init`、`git add README.md`、`git commit -m "Start"`。看到 `Author identity unknown`，先[设置作者名称](../resources/first-python.zh-Hans.md#first-commit-author)。助手可以从[下面的表](#推荐工具)挑一个。
+
 找一个练习用的 Git 项目，确认 `README.md` 已经纳入版本管理。在项目文件夹里运行 `git status --short`。如果列出任何文件，先换一份干净的练习项目。再把这段贴给助手。
 
 ```text

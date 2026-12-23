@@ -180,7 +180,7 @@
 - [ ] 我不会把 Chat History、Context、RAG 与 Memory 当成同一件事。
 - [ ] 每笔长期 memory 都有 owner、source、时间与删除方法。
 - [ ] 我能解释 semantic memory 和 semantic search 的差别。
-- [ ] 我测过更新、删除、过期与跨用户隔离，不只测写入和搜索。
+- [ ] 我测过更新、删除与跨用户隔离，不只测写入和搜索。
 - [ ] 敏感资料默认不写入，用户能看见并控制被保存的内容。
 
 ← [回到 C2：查资料、记偏好](../stages/06-memory-rag.zh-Hans.md)

@@ -34,7 +34,7 @@
 <a id="path-a默認本機免費"></a>
 ### 本機版（預設、免費）
 
-在本題的資料夾先跑兩個離線測試。兩次都看到 `all pass` 再往下做。
+在專案的 `examples/stage-4/01-same-agent-two-frameworks` 資料夾開終端機，先跑兩個離線測試。兩次都看到 `all pass` 再往下做。
 
 ```powershell
 uv venv --python 3.11 --seed .venv

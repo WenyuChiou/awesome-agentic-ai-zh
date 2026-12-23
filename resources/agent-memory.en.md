@@ -180,7 +180,7 @@ Read OpenViking's <a href="https://github.com/volcengine/OpenViking/blob/main/LI
 - [ ] I do not treat Chat History, Context, RAG, and Memory as the same thing.
 - [ ] Every long-term memory has an owner, source, time, and deletion method.
 - [ ] I can explain the difference between semantic memory and semantic search.
-- [ ] I have tested updates, deletion, expiry, and cross-user isolation, not only writing and search.
+- [ ] I have tested updates, deletion, and cross-user isolation, not only writing and search.
 - [ ] Sensitive data is not written by default, and users can see and control what is saved.
 
 ← [Back to C2: Look things up and remember preferences](../stages/06-memory-rag.en.md)

@@ -1212,15 +1212,15 @@ stale_patterns:
     qualifier_terms: ['Gemini Notebook', 'former', 'formerly', 'old name', '原', '舊名', '旧名', '前身']
     note: 'On enrolled C2a role pages, NotebookLM needs the current Gemini Notebook name; other prose surfaces are tracked for C2b, while package and repository identifiers remain unchanged'
 
-  - pattern: 'from mcp\.server\.mcpserver import MCPServer|npm install -g opencode-ai|opencode auth login|pip install aider-chat|aider --model ollama/'
+  - pattern: 'from mcp\.server\.mcpserver import MCPServer|npm install -g opencode-ai|opencode\.ai/install|opencode auth login|pip install aider-chat|aider --model ollama/'
     include_files: ['resources/cookbook.md']
     qualifier_terms: []
     note: 'Cookbook commands must stay on MCP v2, current OpenCode, and the current Aider Ollama path'
 
-  - pattern: '(?i)(?:OpenCode V2|OpenCode 2 beta|opencode2|opencode\.ai/v2|v2\.opencode\.ai)'
+  - pattern: '(?i)(?:OpenCode V2|OpenCode 2 beta|opencode2|opencode\.ai/v2(?!/install)|v2\.opencode\.ai)'
     include_files: ['branches/for-everyday-users.md', 'branches/for-developer.md', 'tracks/cli/A1-cli-intro.md', 'tracks/cli/A2-cli-workflow.md', 'resources/cli-agents-guide.md', 'resources/cookbook.md', 'stages/DESIGN.md']
     qualifier_terms: []
-    note: 'Current learner pages must use the OpenCode name, opencode binary, and canonical docs'
+    note: 'Current learner pages must use the OpenCode name, opencode binary, and canonical docs; the one official installer now lives at opencode.ai/v2/install'
 
   - pattern: 'anthropic\.skilljar\.com'
     include_files: ['resources/courses.md']

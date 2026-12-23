@@ -12,7 +12,7 @@
 
 还没有项目文件？到 [GitHub](https://github.com/WenyuChiou/awesome-agentic-ai-zh) 选 **Code → Download ZIP** 并解压。
 
-以 C1 的练习为例，在项目最外层打开终端。用 `uv` 装 Python 的话，先[建立并启用虚拟环境](../resources/setup-guide.zh-Hans.md#stage-3)。
+以 C1 的练习为例，在项目最外层打开终端。还没装 Python，先[安装 uv 和 Python 3.12](../resources/setup-guide.zh-Hans.md#install-python)。用 `uv` 装 Python 的话，再[建立并启用虚拟环境](../resources/setup-guide.zh-Hans.md#stage-3)。
 
 再进入练习文件夹：
 
@@ -20,7 +20,7 @@
 cd examples/stage-3/03-react-from-scratch
 ```
 
-按[该题 README](../examples/stage-3/03-react-from-scratch/README.zh-Hans.md) 安装依赖包。先跑第一行的离线测试，不用模型。想看模型怎么回答，再打开 Ollama，跑后面两行。模型约 1.9 GB，第一次要等它下载：
+按[该题 README](../examples/stage-3/03-react-from-scratch/README.zh-Hans.md) 安装依赖包。先跑第一行的离线测试，不用模型。想看模型怎么回答，再打开 Ollama（还没装就到 [ollama.com](https://ollama.com/) 下载），跑后面两行。模型约 1.9 GB，第一次要等它下载：
 
 ```powershell
 python test.py
