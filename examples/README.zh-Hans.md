@@ -55,7 +55,8 @@
 3. [CLI 助手指南](../resources/cli-agents-guide.zh-Hans.md)：分清 Coding Agent、Router 和 Local Runtime。
 
 <a id="first-run"></a>
-## 🛠 第一次运行：先跑不花模型费用的测试
+<a id="-第一次运行先跑不花模型费用的测试"></a>
+## 🛠 第一次运行：先跑不花模型费的测试
 
 从项目最外层打开终端。下面的示例有完整的 `test.py`，先运行这三行。按设置指南用 `uv` 装 Python 的话，要先[建立并激活虚拟环境](../resources/setup-guide.zh-Hans.md#stage-3)。
 

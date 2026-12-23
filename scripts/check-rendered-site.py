@@ -105,9 +105,22 @@ def expected_lang(parts: tuple[str, ...]) -> str:
     return "zh-TW"
 
 
+# The build adds <wbr>, these spans and no-break spaces so that a line never ends inside a word.
+# Left in, they cut "**Stage 3 的重點**" into pieces that none of the rules above can match.
+HELPER_SPAN_RE = re.compile(r'<span class="aaz-(?:whole|name|date|code-word|menu-word)">([^<]*)</span>')
+
+
+def without_line_break_helpers(html: str) -> str:
+    html = html.replace("<wbr>", "").replace("\u2060", "").replace("\u00a0", " ")
+    while True:
+        html, found = HELPER_SPAN_RE.subn(r"\1", html)
+        if not found:
+            return html
+
+
 def parse_page(path: Path) -> PageData:
     parser = PageParser()
-    parser.feed(path.read_text(encoding="utf-8"))
+    parser.feed(without_line_break_helpers(path.read_text(encoding="utf-8")))
     return parser.data
 
 

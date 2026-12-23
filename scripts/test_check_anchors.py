@@ -79,6 +79,9 @@ def test_link_to_a_heading_github_names_differently_needs_its_own_anchor() -> No
             ]
         guide.write_text('`<a href="#not-a-link">`, <a href="https://example.org/#there">there</a>\n', encoding="utf-8")
         assert ca.validate_file(guide, root) == []
+        # data-href is a note for a script, not a link.
+        guide.write_text('<a data-href="#not-a-link" href="README.md">home</a>\n', encoding="utf-8")
+        assert ca.validate_file(guide, root) == []
 
 
 def test_explicit_html_anchor_is_a_real_target() -> None:

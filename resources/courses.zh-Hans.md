@@ -117,7 +117,7 @@
 
 看一下小林那一行。预订会议室的期限应该是 **未定**。如果助手填了周五，请它找出原文哪一句提过这个期限。
 
-**用现成助手**　留下原文、清单和你改过的地方。到 [A3](../branches/for-everyday-users.zh-Hans.md#make-a-skill) 把它做成 Skill，下次换一则消息再试。
+**用现成助手**　留下原文、清单和你改过的地方。到 [A3](../branches/for-everyday-users.zh-Hans.md#make-a-skill) 把它做成 Skill，下次换一条消息再试。
 
 **自己开发**　保留程序或操作示范。先在 [C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md) 接工具，到 [C3](../stages/04-agent-frameworks.zh-Hans.md) 安排步骤，再用 [C4](../stages/07-multi-agent-production.zh-Hans.md) 的评测（Eval）检查助手会不会乱填期限。
 

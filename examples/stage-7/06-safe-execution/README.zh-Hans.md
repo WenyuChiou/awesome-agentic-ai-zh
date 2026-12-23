@@ -16,7 +16,9 @@
 - **Recovery（恢复）**：状态损坏或不相符时 fail closed，不猜下一步。
 - **Idempotency（幂等）**：同一个 key 重跑很多次，假动作仍只执行一次。
 
-## 先跑不花模型费用的测试
+<a id="先跑不花模型费用的测试"></a>
+
+## 先跑不花模型费的测试
 
 在项目的 `examples/stage-7/06-safe-execution` 文件夹打开终端，直接复制。Windows、macOS、Linux 都一样：
 

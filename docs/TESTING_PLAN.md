@@ -8,7 +8,7 @@
 ## Current automated inventory
 
 On 2026-12-23, the repository contained 88 `scripts/test_*.py` modules and
-`python -m pytest scripts --collect-only -q` collected 2,658 tests. This is a dated
+`python -m pytest scripts --collect-only -q` collected 2,662 tests. This is a dated
 inventory, not a permanent badge. The required PR gate and a fresh collection run are
 the source of truth after any later change; historical exercise counts below must not
 be quoted as the current whole-repository total.

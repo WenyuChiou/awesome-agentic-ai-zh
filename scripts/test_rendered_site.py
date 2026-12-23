@@ -132,6 +132,18 @@ def test_visible_literal_markdown_emphasis_fails_but_code_is_allowed(
     assert sum("visible literal Markdown emphasis" in item for item in problems) == 1
 
 
+@pytest.mark.parametrize("broken", [
+    '<p>**<span class="aaz-name">Stage 3</span> 的重點**</p>',
+    "<p>**先讀這裡，<wbr>再往下**</p>",
+    "<p>這是一段文字：\n1.\u00a0先做第一件事</p>",
+    '<details><summary>更多</summary>看 [<span class="aaz-name">Stage 3</span> 的例子](glossary.md)。</details>',
+])
+def test_a_line_break_helper_does_not_hide_a_mistake_from_the_audit(tmp_path: Path, broken: str) -> None:
+    site = _good_site(tmp_path)
+    (site / "index.html").write_text(_page("zh-TW").replace("</body>", broken + "</body>"), encoding="utf-8")
+    assert len(audit.audit_site(site, base_path="/docs/", site_url=SITE_URL)) == 1
+
+
 @pytest.mark.parametrize(
     ("body", "count"),
     (
@@ -691,7 +703,11 @@ def test_a_long_chinese_title_breaks_between_phrases():
     assert phrases("接上家人的食譜，只能讀（練習）") == ["接上家人的食譜，", "只能讀", "（練習）"]
     assert phrases("先讓另一個檢查者照規則挑錯") == ["先讓另一個檢查者", "照規則挑錯"]
     assert phrases("替角色頁補更多真實例子") == ["替角色頁補更多", "真實例子"]
+    # A closing bracket never starts a line. After … in running words, a line may still end.
+    assert phrases("Dev collaboration (GitHub / Slack…)") == ["Dev collaboration (GitHub / Slack…)"]
+    assert phrases("先試一次…再說") == ["先試一次…", "再說"]
     assert phrases("先準備一封信和一列資料") == ["先準備一封信", "和一列資料"]
+    assert phrases("讓助手操作網頁和電腦") == ["讓助手操作網頁", "和電腦"]
     assert phrases("哪些步驟能交給助手幫忙？", "summary") == ["哪些步驟能交給", "助手幫忙？"]
     # Short titles, 目的, code and running text stay as they are.
     for title, tag in (
@@ -911,7 +927,8 @@ def test_every_closed_section_of_the_home_page_says_what_it_holds(tmp_path, suff
 
 
 @pytest.mark.parametrize("steps,names", [
-    (["練習 1：先看，不改", "練習 2：改一行，再還原"], ["先看，不改", "改一行，再還原"]),
+    # Safari may end a line after the comma, as in the title itself.
+    (["練習 1：先看，不改", "練習 2：改一行，再還原"], ["先看，<wbr>不改", "改一行，<wbr>再還原"]),
     (["A1 · 交代事情", "A2 · 連接", "A3 · 做成 Skill", "A4 · 串起來"], ["交代事情", "連接", "做成 Skill", "串起來"]),
     # Four names at most. With more steps, the fourth line counts the rest.
     ([f"練習 {n}：第 {n} 題" for n in range(1, 6)], ["第 1 題", "第 2 題", "第 3 題", "還有 2 個"]),
@@ -1024,7 +1041,10 @@ def test_safari_can_break_the_home_page_and_the_line_under_a_title_after_a_comma
         return hooks.on_page_content(html, page=page, config=None, files=None)
 
     card = '<span class="aaz-choice-task">把一則訊息變成提醒，免寫程式。</span>'
-    assert built(card, "index.md") == card.replace("，", "，<wbr>")
+    assert built(card, "index.md") == card.replace("變成", "<wbr>變成").replace("，", "，<wbr>")
+    # On a tablet this card ended with 待辦清 / 單.
+    card = '<span class="aaz-role-task">把會議紀錄整理成待辦清單</span>'
+    assert built(card, "index.md") == card.replace("整理", "<wbr>整理")
     line = "<h1>接工具</h1>\n<blockquote><strong>存規則，做 Skill</strong></blockquote>\n<blockquote>先看，再做 A</blockquote>"
     assert built(line, "stages/x.md") == line.replace("規則，", "規則，<wbr>")
     # The name in a table of core words, and a long repository name in a title.

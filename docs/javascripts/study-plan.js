@@ -78,7 +78,7 @@
           return [text, ...links].join("\n");
         }),
         "", tutor,
-      ].join("\n");
+      ].join("\n").replace(/\u00a0/g, " ");
       return { heading, prompt };
     }
 

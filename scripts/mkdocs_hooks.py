@@ -958,7 +958,7 @@ def keep_heading_marks_on_their_line(html: str) -> str:
 # 一個 starts a new part in 解釋 / 一個新名詞, but not in 第一個 or 另一個.
 _TITLE_PHRASE = re.compile(
     "(?<=[\u4e00-\u9fff]{3})(?:(?<=[^目]的)|(?<=交[給给])"
-    "|(?=[與与讓让]|怎[麼么]|是否|照[規规]|真[實实]|意思最|和一[列行]|(?:整理|誤認|误认)成"
+    "|(?=[與与讓让]|怎[麼么]|是否|照[規规]|真[實实]|意思最|和[^諧谐平尚]|(?:整理|誤認|误认|[寫写變变])成"
     "|(?<![第每同下上另哪任這这那某唯])一[個个]))(?=[\u4e00-\u9fff]{3})"
 )
 
@@ -982,6 +982,15 @@ def break_between_parts(text: str) -> str:
     return _BETWEEN_PARTS.sub("<wbr>", text)
 
 
+def break_between_phrases(text: str) -> str:
+    """Mark every place where a long Chinese title may end a line."""
+    return break_between_parts(_TITLE_PHRASE.sub("<wbr>", text))
+
+
+# What a card on the home page says under its title. On a tablet a card is as narrow as on a phone.
+_CARD_TASK = re.compile(r'(<span class="aaz-(?:choice|role)-task">)([^<]+)')
+
+
 def break_after_a_comma(html: str) -> str:
     """Let Safari end a line after ， and ： where the stylesheet keeps Chinese words whole.
 
@@ -999,7 +1008,7 @@ def break_titles_between_phrases(html: str) -> str:
     """
 
     def mark(match: re.Match[str]) -> str:
-        return match[1] or break_between_parts(_TITLE_PHRASE.sub("<wbr>", match[3]))
+        return match[1] or break_between_phrases(match[3])
 
     # The name in a table of core words stays whole too: Workflow（工作流程）／ / Workflow Graph（工作流程圖）.
     html = re.sub(
@@ -1057,7 +1066,7 @@ def break_menu_labels_between_phrases(output: str) -> str:
         label = match[3].replace(" — ", "\u00a0— ").replace(" / ", "\u00a0/ ")
         label = re.sub(r"(?<=\d\.) ", "\u00a0", label)
         label = _NUMBER_AND_UNIT.sub(lambda unit: unit[0].replace(" ", "\u00a0"), label)
-        label = break_between_parts(_TITLE_PHRASE.sub("<wbr>", label)).replace("／", "\u2060／")
+        label = break_between_phrases(label).replace("／", "\u2060／")
         # TauricResearch/TradingAgents continues after its slash. 5.1–5.8 is one word, as in the text.
         label = re.sub(r"(?<=[\w.-]{5})/(?=[\w.-]{5})", "/<wbr>", label)
         for word in (_DATE, _RANGE, _SHORT_HYPHEN, _TRACK, _EXERCISE, _MENU_END):
@@ -1085,6 +1094,7 @@ def on_page_content(html: str, *, page, config, files) -> str:
         stem, _ = _strip_locale_suffix(src)
         if stem == "index":
             html = _theme_roadmap_link(html)
+            html = _CARD_TASK.sub(lambda task: task[1] + _TITLE_PHRASE.sub("<wbr>", task[2]), html)
             html = break_after_a_comma(html)
         else:
             # The line of links under a title.
@@ -1270,8 +1280,9 @@ def _preview(body: str, *, locale: str) -> str:
         return ""
     if len(names) > 4:
         names[3:] = [_MORE_STEPS[locale].format(len(names) - 3)]
-    # One box for each name, so a long one can use a second line on a phone.
-    return "".join(f"<span>{html_lib.escape(name, quote=False)}</span>" for name in names)
+    # One box for each name, so a long one can use a second line on a phone. The names lost
+    # the places to break with their tags.
+    return "".join(f"<span>{break_between_phrases(html_lib.escape(name, quote=False))}</span>" for name in names)
 
 
 def _holds_little(body: str) -> bool:
