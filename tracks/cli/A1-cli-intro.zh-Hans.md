@@ -10,7 +10,7 @@
 
 小安写了一个列买菜清单的程序。照着说明文件打指令，屏幕上却说找不到文件。哪里写错了？
 
-这一站请助手进文件夹找原因，只改那一行，再练习还原。**不用会写程序。** 先[拿到练习文件夹](#practice-copy)，或先看[从哪里打开助手](#choose-cli)。
+请助手进文件夹找原因，只改一行，再练习还原。**不用会写程序。** 先[拿到练习文件夹](#practice-copy)，或先看[从哪里打开助手](#choose-cli)。
 
 ## 📌 学习目标
 
@@ -18,6 +18,10 @@
 - 看懂它的建议，再决定要不要让它改。
 - 比对前后差异，确认只改了一行。
 - 把文件还原，再打开检查一次。
+
+## 🚪 进入条件
+
+做完 Stage 0–3，有一台电脑就能开始。只有手机或聊天 App？建议走[路线 A](../../branches/for-everyday-users.zh-Hans.md)。
 
 <details markdown="1">
 <summary>要花多久？会收费吗？</summary>
@@ -33,13 +37,11 @@
 <a id="根据已有条件选择入口"></a><a id="依现有条件选入口"></a><a id="你平常在哪里工作"></a>
 ## 🧭 你想在哪里用？
 
-挑你已经有账号的那一家就好，做法都一样。
+挑你有账号的那一家就好，做法都一样。
 
 <img src="../../resources/ui/course/developer.webp" width="28" height="28" alt="" align="middle" /> **桌面程序或编辑器**　例如 [ChatGPT 桌面版](https://learn.chatgpt.com/docs/app)里的 Codex、[Grok Build](https://docs.grok.com/build)（原 Cursor）、VS Code 里的 [GitHub Copilot](https://code.visualstudio.com/docs/agents/overview)、[Google Antigravity](https://antigravity.google/)。第一次用，建议从这里开始。
 
 <img src="../../resources/ui/course/terminal.webp" width="28" height="28" alt="" align="middle" /> **终端**　在窗口里打指令，叫**命令行界面（Command-Line Interface，CLI）**。例如 Claude Code、Codex CLI、OpenCode、Copilot CLI、Antigravity CLI。
-
-只有手机或聊天 App？建议走[路线 A](../../branches/for-everyday-users.zh-Hans.md)。
 
 ## 🧩 先认识五个核心词
 
@@ -168,7 +170,7 @@ README.txt 哪一行
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> Antigravity CLI | 按 `Shift+Tab`，直到右下角没有模式的字 | 会 |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="middle" /> Gemini CLI | 按 `Shift+Tab`，切到 Default | 会 |
 
-会先问的，看清楚只有一行再同意。不会先问的，改完照第 ③ 步检查，不对就照第 ④ 步还原。
+会先问的，看清楚只有一行再同意。不会先问的，改完照 ③ 检查，不对就照 ④ 还原。
 
 <details markdown="1">
 <summary>想重新开一个对话？</summary>
@@ -191,13 +193,13 @@ README.txt 哪一行
 改完列出前后差异。
 ```
 
-**③ 自己打开文件看。** 前三行要跟原来一样，第 4 行变成 `python shopping.py`。助手说“改好了”不算数，看到才算。
+**③ 自己打开文件看。** 前三行跟原来一样，第 4 行变成 `python shopping.py`。助手说“改好了”不算数，看到才算。
 
-**④ 练习还原。** 从压缩包再拿一份原来的 `README.txt`，盖掉改过的。打开看，第 4 行又变回 `shoping.py`，就还原成功了。
+**④ 练习还原。** 从压缩包再拿一份原来的 `README.txt`，盖掉改过的。打开看，第 4 行变回 `shoping.py`，就成功了。
 
-很多助手也有撤销按钮，但执行过的指令救不回来。
+撤销按钮救不回执行过的指令。
 
-**⑤ 再改一次，这次留着。** 重贴第 ② 步的那段，再检查一次。下一站会接着用。
+**⑤ 再改一次，这次留着。** 重贴 ② 那段，再检查一次。下一站会接着用。
 
 <a id="cli-2下次还要提醒它别猜时间吗"></a><a id="cli-2"></a>
 <a id="动手练习-cli-2让项目规则被正确读取"></a><a id="动手练习-cli-2让项目规则被正确读到"></a>
@@ -217,7 +219,7 @@ README.txt 哪一行
 
 能用哪家的模型、怎么设置权限，看 [CLI 助手指南](../../resources/cli-agents-guide.zh-Hans.md)。
 
-星级表示这份教材的推荐程度。先看跟你有关的 `⭐⭐⭐⭐⭐` 项目就好。**沙箱**（Sandbox）会限制助手能碰哪些文件。
+星级表示这份教材的推荐程度。先看跟你有关的五颗星就好。**沙箱**（Sandbox）会限制助手能碰哪些文件。
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="精选 Coding agent" data-stage-projects="true">
 <table align="center">

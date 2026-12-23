@@ -138,7 +138,7 @@
 4. **怎麼收回？** 找到停止任務、撤銷連接與刪除已存資料的方法。
 <!-- connector-safety:end -->
 
-<!-- connector permissions checked 2026-12-15 UTC -->
+<small>連接器權限查核 · 2026-12-15 UTC</small>
 
 只在對話裡說「先問我」，擋不住操作。建議到[設定](#product-settings)裡選「每次都問」，英文介面多半寫 Always ask。找不到這個設定，建議先別連帳號。手動貼上空檔，一樣能走到 A4。
 
@@ -445,7 +445,7 @@ Stage 3 用過別人寫好的「買菜前檢查」。這次換你自己做一張
 
 選讀 · [QwenPaw](https://github.com/agentscope-ai/QwenPaw) ⭐⭐⭐（Apache-2.0）可把個人助手跑在自己的電腦或主機上。用虛構的三筆待辦比一比：同樣請它每天整理一份摘要，用本機模型時，哪些資料留在電腦裡？改用雲端模型或連接聊天 App 時，資料會送去哪裡？
 
-<!-- QwenPaw license checked 2026-12-11 UTC -->
+<small>授權查核 · 2026-12-11 UTC</small>
 
 ## 🙋 帳號、費用與常見問題
 

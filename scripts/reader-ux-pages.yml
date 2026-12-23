@@ -2470,9 +2470,9 @@ pages:
         - "Constitutional AI"
     required_visible_sections:
       learning-goals:
-        zh-TW: {heading: "🎯 完成這一關後，你能做什麼", anchor: -完成這一關後你能做什麼}
-        en: {heading: "🎯 What you will be able to do", anchor: -what-you-will-be-able-to-do}
-        zh-Hans: {heading: "🎯 完成这一关后，你能做什么", anchor: -完成这一关后你能做什么}
+        zh-TW: {heading: "📌 完成這一關後，你能做什麼", anchor: -完成這一關後你能做什麼}
+        en: {heading: "📌 What you will be able to do", anchor: -what-you-will-be-able-to-do}
+        zh-Hans: {heading: "📌 完成这一关后，你能做什么", anchor: -完成这一关后你能做什么}
       entry:
         zh-TW: {heading: "🚪 最短進入條件", anchor: -最短進入條件}
         en: {heading: "🚪 Minimum entry requirements", anchor: -minimum-entry-requirements}
@@ -2490,9 +2490,9 @@ pages:
         en: {heading: "🧭 Other patterns: choose one only when you see this evidence", anchor: -other-patterns-choose-one-only-when-you-see-this-evidence}
         zh-Hans: {heading: "🧭 其他模式：看到这种证据才选", anchor: -其他模式看到这种证据才选}
       decision-record:
-        zh-TW: {heading: "🧪 最小決策紀錄：加之前先填完", anchor: -最小決策紀錄加之前先填完}
-        en: {heading: "🧪 Minimum decision record: fill this in before adding anything", anchor: -minimum-decision-record-fill-this-in-before-adding-anything}
-        zh-Hans: {heading: "🧪 最小决策记录：加之前先填完", anchor: -最小决策记录加之前先填完}
+        zh-TW: {heading: "🛠 最小決策紀錄：加之前先填完", anchor: -最小決策紀錄加之前先填完}
+        en: {heading: "🛠 Minimum decision record: fill this in before adding anything", anchor: -minimum-decision-record-fill-this-in-before-adding-anything}
+        zh-Hans: {heading: "🛠 最小决策记录：加之前先填完", anchor: -最小决策记录加之前先填完}
       model-harness-fit:
         zh-TW: {heading: "⚖️ Model–Harness Fit：用 Eval 決定保留、簡化或移除", anchor: -modelharness-fit用-eval-決定保留簡化或移除}
         en: {heading: "⚖️ Model–Harness Fit: use Evals to keep, simplify, or remove", anchor: -modelharness-fit-use-evals-to-keep-simplify-or-remove}
@@ -2676,12 +2676,16 @@ pages:
       en: 7170
       zh-Hans: 4534
     max_open_details: 0
-    visible_section_order: [learning-goals, core-terms, required-reading, hands-on, exercise-1, exercise-2, projects, completion]
+    visible_section_order: [learning-goals, entry-requirements, core-terms, required-reading, hands-on, exercise-1, exercise-2, projects, completion]
     required_visible_sections:
       learning-goals:
         zh-TW: {heading: "📌 學習目標", anchor: -學習目標}
         en: {heading: "📌 Learning goals", anchor: -learning-goals}
         zh-Hans: {heading: "📌 学习目标", anchor: -学习目标}
+      entry-requirements:
+        zh-TW: {heading: "🚪 進入條件", anchor: -進入條件}
+        en: {heading: "🚪 Entry requirements", anchor: -entry-requirements}
+        zh-Hans: {heading: "🚪 进入条件", anchor: -进入条件}
       core-terms:
         zh-TW: {heading: "🧩 先認識五個核心詞", anchor: -先認識五個核心詞}
         en: {heading: "🧩 Five core terms first", anchor: -five-core-terms-first}

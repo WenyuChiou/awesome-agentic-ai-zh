@@ -92,7 +92,7 @@ def to_buy(recipe, fridge, today):
     return result
 ```
 
-**② 先看它有多像对的。** 找不到 `python`？改用 `uv run python`。
+**② 先看它有多像对的。** 找不到 `python`？这一页都改用 `uv run python`。
 
 ```bash
 python -m unittest
@@ -121,7 +121,7 @@ python shopping.py
 
 为什么要开新对话？原本的助手刚说服过自己“这样写没问题”。新对话只看到修改，更容易发现漏洞。
 
-**④ 自己试一次，再决定信不信。** 它可能会说“冰箱里没有的食材会被跳过”。把 `RECIPE` 那一行换成下面这行，加上一颗洋葱，保存后执行 `python shopping.py`。
+**④ 自己试一次，再决定信不信。** 它可能会说“冰箱里没有的食材会被跳过”。把 `RECIPE` 那一行换成下面这行，加上一颗洋葱，保存，再跑一次 `shopping.py`。
 
 ```python
 RECIPE = {"番茄": 2, "蛋": 3, "洋葱": 1}

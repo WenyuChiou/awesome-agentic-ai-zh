@@ -264,7 +264,7 @@ stage03_tools_and_skills_fact_pack:
 
 shared_harness_fact_pack:
   canonical: 'stages/harness-and-loop.md'
-  verified_on: '2026-12-22'
+  verified_on: '2026-12-23'
   scope: ['hooks', 'licenses', 'project-status']
   official_sources:
     claude_code_hooks: 'https://code.claude.com/docs/en/hooks'

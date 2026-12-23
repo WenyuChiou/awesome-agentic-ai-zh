@@ -4,7 +4,7 @@
 
 > [← B4 Connect a tool](05-claude-code-ecosystem.en.md) · [← C3 Arrange the workflow](04-agent-frameworks.en.md) · **Shared by Tracks B and C** · [Next: Reviews and shorter rules →](review-and-trim.en.md)
 
-<!-- freshness: canonical=stages/harness-and-loop.md; verified_on=2026-12-22; scope=hooks,licenses,project-status; max_age_days=90 -->
+<!-- freshness: canonical=stages/harness-and-loop.md; verified_on=2026-12-23; scope=hooks,licenses,project-status; max_age_days=90 -->
 
 You ask the assistant to change the shopping list and go to wash the dishes. When you come back, it has deleted the tests and says, “All passed.”
 
@@ -424,7 +424,7 @@ Every extra check costs time and usage. Try the same task three times before you
 </table>
 </div>
 
-<small>Data checked: 2026-12-22 UTC</small>
+<small>Data checked: 2026-12-23 UTC</small>
 
 <a id="shared-check"></a>
 ## ✅ Self-check before you move on

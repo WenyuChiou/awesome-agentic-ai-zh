@@ -68,7 +68,7 @@
 16. [網頁搜尋 / 檢索（Web Search / Retrieval）](#16-網頁搜尋--檢索web-search--retrieval)
 17. [資安 / MCP 安全治理](#17-資安--mcp-安全治理)
 
-<small>授權與封存狀態查核：2026-12-22 UTC</small>
+<small>授權與封存狀態查核：2026-12-22 UTC。Outlook MCP 和 Excalidraw MCP 的授權查核：2026-12-23 UTC</small>
 
 ---
 

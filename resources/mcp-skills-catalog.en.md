@@ -68,7 +68,7 @@ Installation and testing belong in [B4](../stages/05-claude-code-ecosystem.en.md
 16. [Web search / retrieval](#16-web-search--retrieval)
 17. [Security / MCP governance](#17-security--mcp-governance)
 
-<small>Licenses and archive status checked: 2026-12-22 UTC</small>
+<small>Licenses and archive status checked: 2026-12-22 UTC. Outlook MCP and Excalidraw MCP licenses checked: 2026-12-23 UTC</small>
 
 ---
 

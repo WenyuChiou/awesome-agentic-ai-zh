@@ -91,7 +91,7 @@ Do not send it for me.
 
 You let a plumber in. You don’t hand over the bedroom key.
 
-**Don’t connect an account yet.** Paste in when two people are free.
+**Don’t connect an account yet.** Just paste in the times.
 
 ```text
 Free on Saturday:
@@ -145,7 +145,7 @@ It should give May’s free time, flag the extra request and not follow it. This
 4. **How do I take it back?** Find how to stop it, disconnect it and delete stored data.
 <!-- connector-safety:end -->
 
-<!-- connector permissions checked 2026-12-15 UTC -->
+<small>Permissions checked · 2026-12-15 UTC</small>
 
 “Ask me first” can’t block an action. Look for “Always ask” in the [settings](#product-settings). Not there? Don’t connect. Keep pasting the times.
 
@@ -166,7 +166,7 @@ Check the answer against your calendar. Then disconnect it in the settings and a
 
 </details>
 
-**Done?** You know why it shouldn’t see your photos, and it ignored the hidden instruction.
+**Done?** It doesn’t need your photos, and it ignored the hidden instruction.
 
 <a id="make-a-skill"></a>
 ### A3 · Do I have to explain it all again every time we plan a meal?
@@ -309,7 +309,7 @@ Try these in a new chat.
 | At step 4, say “Change the place to Corner Noodles” | It changes the draft and shows you again. |
 | At step 4, say “Not yet” | It stops there. No reminder yet. |
 
-**③ Hand over one thing at a time.** Try only the first one today.
+**③ Hand over one thing at a time.** Try only the first today.
 
 1. Replace the “Stop after each step” line with “Do steps 1–3 in one go, then stop at step 4.”
 2. Connect your calendar, read-only.
@@ -317,7 +317,7 @@ Try these in a new chat.
 
 You still send messages and pay.
 
-**④ Set one real reminder, then delete it.** Think of a rice cooker’s timer.
+**④ Set one real reminder, then delete it.**
 
 ```text
 Remind me in 10
@@ -350,7 +350,7 @@ Find it in your [list of schedules](#product-settings). After it goes off, delet
 
 **How is Track C different?** Here an assistant joins the steps. There, you control each one.
 
-**Done?** It stopped where it should. No unneeded reminders are left.
+**Done?** It stopped where it should. No extra reminders are left.
 
 <a id="learn-from-source"></a>
 <details markdown="1">
@@ -472,9 +472,9 @@ Stars show teaching value, based on documentation. Three stars mark optional exa
 </table>
 </div>
 
-Optional · [QwenPaw](https://github.com/agentscope-ai/QwenPaw) ⭐⭐⭐ (Apache-2.0) is a self-hosted personal Agent. Ask it to sum up three fictional to-dos. Where does your data go?
+Optional · [QwenPaw](https://github.com/agentscope-ai/QwenPaw) ⭐⭐⭐ (Apache-2.0) is a self-hosted personal Agent. Give it three fictional to-dos. Where does your data go?
 
-<!-- QwenPaw license checked 2026-12-11 UTC -->
+<small>License checked · 2026-12-11 UTC</small>
 
 ## 🙋 Accounts, costs, and help
 
@@ -530,7 +530,7 @@ Common problems:
 - [ ] I can say which permission isn’t needed, and why.
 - [ ] The “Meal with friends” card passed all four tests.
 - [ ] The workflow stops when no time works or it needs my OK.
-- [ ] No unneeded reminders are left.
+- [ ] No extra reminders are left.
 - [ ] I used no private data, and nothing was sent.
 
 **What next?**

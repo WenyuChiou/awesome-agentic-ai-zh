@@ -1088,7 +1088,9 @@ def test_app_task_stands_alone_and_b1_starts_with_a_real_file(locale: str) -> No
     for tool in ("ChatGPT", "Antigravity", "GitHub Copilot", "Grok Build", "Codex CLI"):
         assert tool in entry
     assert entry.lower().index("command-line interface") < entry.index("Codex CLI")
-    assert f"](../../branches/{page.name})" in entry
+    # Someone with only a phone is sent to Track A before choosing an assistant.
+    needs = visible.split("## 🚪", 1)[1].split('id="choose-cli"', 1)[0]
+    assert f"](../../branches/{page.name})" in needs
 
     first = _between(cli, "practice-copy", "cli-1")
     consent = _between(cli, "cli-1", "cli-2")

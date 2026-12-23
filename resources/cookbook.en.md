@@ -491,6 +491,8 @@ The rating measures teaching usefulness in this project. It is not a GitHub star
   </tbody>
 </table>
 
+<small>Licenses of the four document skills checked · 2026-12-23 UTC</small>
+
 ## ✅ Completion check and next stop
 
 - [ ] I have completed at least one recipe and can point out the generated file, tool or answer.

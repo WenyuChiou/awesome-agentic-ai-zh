@@ -491,6 +491,8 @@ aider --model ollama_chat/gemma4:e4b
   </tbody>
 </table>
 
+<small>四个文档技能的许可核查 · 2026-12-23 UTC</small>
+
 ## ✅ 完成检查与下一站
 
 - [ ] 我完成至少一份 recipe，而且能指出生成的文件、tool 或回答。

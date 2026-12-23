@@ -517,6 +517,30 @@ def test_a_practice_section_holds_only_exercises() -> None:
     assert found > 30
 
 
+def test_every_stop_keeps_the_seven_signposts() -> None:
+    # Stage 0 shows the same signposts as pictures, so its titles carry no symbols.
+    stops = [page for folder in ("stages", "tracks/cli") for page in (ROOT / folder).glob("*.md")
+             if not page.name.startswith(("00-", "DESIGN"))]
+    assert len(stops) == 48
+    missing = {}
+    for page in stops:
+        titles = set(re.findall(r"^## (.)", page.read_text(encoding="utf-8"), re.M))
+        if lost := set("📌🚪🧩📚🛠🎯✅") - titles:
+            missing[page.relative_to(ROOT).as_posix()] = lost
+    assert missing == {}
+
+
+def test_a_check_date_is_never_hidden_from_the_reader() -> None:
+    # Only the machine marker at the top of a page may keep a date in a comment.
+    hidden = [
+        (page.relative_to(ROOT).as_posix(), comment)
+        for page in all_pages()
+        for comment in re.findall(r"<!--.*?-->", page.read_text(encoding="utf-8"), re.S)
+        if re.search(r"\b20\d\d-\d\d-\d\d\b", comment) and not comment.startswith("<!-- freshness:")
+    ]
+    assert hidden == []
+
+
 # These pages give fewer stars on purpose, and the same row says why.
 FEWER_STARS = {
     "https://github.com/anthropics/skills": "resources/cookbook",

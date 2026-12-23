@@ -68,7 +68,7 @@
 16. [网页搜索 / 检索（Web Search / Retrieval）](#16-网页搜索--检索web-search--retrieval)
 17. [安全 / MCP 安全治理](#17-安全--mcp-安全治理)
 
-<small>授权与归档状态核查：2026-12-22 UTC</small>
+<small>授权与归档状态核查：2026-12-22 UTC。Outlook MCP 和 Excalidraw MCP 的授权核查：2026-12-23 UTC</small>
 
 ---
 

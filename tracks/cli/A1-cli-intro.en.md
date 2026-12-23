@@ -20,6 +20,10 @@ An assistant finds the cause and changes one line. Then you undo it. **You don�
 - Check that only one line changed.
 - Put the file back the way it was.
 
+## 🚪 Entry requirements
+
+You finished Stages 0–3, and you have a computer. Just a phone or chat app? Try [Track A](../../branches/for-everyday-users.en.md).
+
 <details markdown="1">
 <summary>How long does it take? Does it cost anything?</summary>
 
@@ -41,8 +45,6 @@ Pick one you have an account for. The steps are the same.
 
 <img src="../../resources/ui/course/terminal.webp" width="28" height="28" alt="" align="middle" /> **Terminal.** You type commands in a **command-line interface (CLI)**, such as Claude Code, Codex CLI, OpenCode, Copilot CLI and Antigravity CLI.
 
-Only have a phone or a chat app? Try [Track A](../../branches/for-everyday-users.en.md).
-
 ## 🧩 Five core terms first
 
 When someone fixes your tap, you agree on the room, then check the work. An assistant is the same.
@@ -51,9 +53,9 @@ When someone fixes your tap, you agree on the room, then check the work. An assi
 <table align="center">
 <thead><tr><th scope="col">When you use it</th><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">How you use it here</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Before the work</th><td><strong>Coding agent</strong></td><td>A repair person who does the work, not just gives advice.</td><td>It can read files, edit files and run commands.</td></tr>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Before the work</th><td><strong>Coding agent</strong></td><td>A repair person who does the work, not just gives advice.</td><td>It can read and edit files and run commands.</td></tr>
 <tr><td><strong>Workspace</strong></td><td>The room you let it into this time.</td><td>Open only <code>shopping-list</code>, not your whole desktop.</td></tr>
-<tr><td><strong>Read-only</strong></td><td>It can look but not touch.</td><td>First have it find the line with the mistake.</td></tr>
+<tr><td><strong>Read-only</strong></td><td>It can look but not touch.</td><td>First, find the line with the mistake.</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">After the edit</th><td><strong>Diff</strong></td><td>Before and after, side by side.</td><td>Only one line should be different.</td></tr>
@@ -64,7 +66,7 @@ When someone fixes your tap, you agree on the room, then check the work. An assi
 
 ## 📚 Required reading
 
-Read the line for your assistant. Which files can it read? Does it ask before it edits?
+Read your assistant’s line. Which files can it read? Does it ask before it edits?
 
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="middle" /> **Claude Code:** [Quickstart](https://code.claude.com/docs/en/quickstart), [permission modes](https://code.claude.com/docs/en/permission-modes)
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> **Codex:** [CLI quickstart and setup](https://learn.chatgpt.com/docs/codex/cli)
@@ -202,9 +204,9 @@ before and after.
 
 **④ Practice restoring.** Take `README.txt` from the zip file and replace the edited one. If line 4 says `shoping.py` again, it worked.
 
-An undo button can’t take back commands that already ran.
+Undo can’t take back commands that already ran.
 
-**⑤ Change it again, and keep it this time.** Paste ② again and check. B2 uses this version.
+**⑤ Change it again and keep it.** Paste ② again and check. B2 uses this version.
 
 <a id="cli-2"></a>
 <a id="hands-on-cli-2-make-sure-the-project-rules-are-read-correctly"></a>
@@ -227,7 +229,7 @@ An undo button can’t take back commands that already ran.
 
 For models and permissions, see the [CLI agents guide](../../resources/cli-agents-guide.en.md).
 
-Stars show what this course recommends. Start with the five-star ones that fit you. A **sandbox** limits what an assistant can touch.
+Stars show what this course recommends. Start with five-star ones that fit you. A **sandbox** limits what an assistant can touch.
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Featured coding agents" data-stage-projects="true">
 <table align="center">
@@ -262,7 +264,7 @@ Stars show what this course recommends. Start with the five-star ones that fit y
 ## ✅ Self-check before B2
 
 - [ ] The assistant looked only at `shopping-list` and found the mistake on line 4.
-- [ ] I opened the file and checked that only line 4 changed.
+- [ ] I opened the file, and only line 4 changed.
 - [ ] I restored the file once, then kept the correct version.
 
 The README is fixed. Is the shopping list correct? Check it with tests in [B2](code-and-test.en.md).

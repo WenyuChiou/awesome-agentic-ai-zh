@@ -186,7 +186,7 @@ def test_decision_map_appears_only_after_all_terms_are_explained(locale: str) ->
         for term in (*_featured(locale), *SELECTION_PATTERNS)
     )
     assert last_term < visible.index(diagram_ref)
-    assert visible.index(diagram_ref) < visible.index("## 🧪")
+    assert visible.index(diagram_ref) < visible.index("## 🛠")
 
 
 @pytest.mark.parametrize("page", PAGES.values())

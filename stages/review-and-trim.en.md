@@ -92,7 +92,7 @@ def to_buy(recipe, fridge, today):
     return result
 ```
 
-**② See how right it looks.** No `python`? Use `uv run python`.
+**② See how right it looks.** No `python`? Always use `uv run python`.
 
 ```bash
 python -m unittest
@@ -125,7 +125,7 @@ If you use a chat assistant, or it says it can’t run commands, run `git diff` 
 
 Why a new chat? The first assistant has just talked itself into the change. A new chat sees only the change, so it spots gaps more easily.
 
-**④ Try it yourself before you believe it.** It may say, “Food that isn’t in the fridge gets skipped.” Replace the `RECIPE` line with the one below, which adds an onion. Save the file and run `python shopping.py`.
+**④ Try it yourself before you believe it.** It may say, “Food that isn’t in the fridge gets skipped.” Replace the `RECIPE` line with the one below, which adds an onion. Save it and run `shopping.py` again.
 
 ```python
 RECIPE = {"tomato": 2, "egg": 3, "onion": 1}

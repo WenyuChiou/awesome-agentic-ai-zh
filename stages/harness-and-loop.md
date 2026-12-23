@@ -4,7 +4,7 @@
 
 > [← B4 接工具](05-claude-code-ecosystem.md) · [← C3 排流程](04-agent-frameworks.md) · **路線 B、C 共用** · [下一頁：挑錯與精簡規則 →](review-and-trim.md)
 
-<!-- freshness: canonical=stages/harness-and-loop.md; verified_on=2026-12-22; scope=hooks,licenses,project-status; max_age_days=90 -->
+<!-- freshness: canonical=stages/harness-and-loop.md; verified_on=2026-12-23; scope=hooks,licenses,project-status; max_age_days=90 -->
 
 你請助手改買菜清單，自己去洗碗。回來一看，它把測試刪了，還說「全部通過」。
 
@@ -410,7 +410,7 @@ else:
 </table>
 </div>
 
-<small>資料查核：2026-12-22 UTC</small>
+<small>資料查核：2026-12-23 UTC</small>
 
 <a id="shared-check"></a>
 ## ✅ 往下走之前的自我檢查
