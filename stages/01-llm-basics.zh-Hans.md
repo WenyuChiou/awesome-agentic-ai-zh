@@ -4,7 +4,7 @@
 
 <a id="stage-1--llm-基础llm-basics" name="user-content-stage-1--llm-基础llm-basics"></a>
 
-如果你问 <a class="agent-product" href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt="" width="24" height="24" align="middle" /> <strong>Meta Muse</strong></a>“东京今天会下雨，出门要带什么？”它可能会提醒你带伞。
+如果你问 <a class="agent-product" href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt="" width="24" height="24" align="absmiddle" /> <strong>Meta Muse</strong></a>“东京今天会下雨，出门要带什么？”它可能会提醒你带伞。
 
 助手回答问题时，靠的是**大型语言模型（Large Language Model，LLM）**。你可以把它想成助手的“大脑”。可是，它怎么会从“下雨”想到“伞”？
 
@@ -690,7 +690,7 @@ print(msg.usage)
 <a id="查模型规格"></a>
 ## 📖 查模型规格与费用
 
-用 <a class="agent-product" href="https://openai.com/codex/"><img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> <strong>Codex</strong></a> 写代码时，**GPT** 是它能用的模型系列。如果你用的是 <a class="agent-product" href="https://antigravity.google/"><img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> <strong>Google Antigravity</strong></a>，也可以选 **Gemini** 模型。
+用 <a class="agent-product" href="https://openai.com/codex/"><img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> <strong>Codex</strong></a> 写代码时，**GPT** 是它能用的模型系列。如果你用的是 <a class="agent-product" href="https://antigravity.google/"><img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> <strong>Google Antigravity</strong></a>，也可以选 **Gemini** 模型。
 
 <details markdown="1">
 <summary>查 18 个模型家族的规格、费用和许可</summary>

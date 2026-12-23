@@ -620,6 +620,8 @@ def test_assistant_names_keep_the_same_brand_icons_in_every_locale(stem: str, co
         icons = [re.search(r'src="([^"]+)"', tag)[1] for tag in tags]
         # The name is right next to the icon, so a screen reader should not hear it twice.
         assert all(re.search(r"alt=(?:\"\"|'')", tag) for tag in tags)
+        # With "middle", GitHub draws the icon a few pixels below its name.
+        assert all('align="absmiddle"' in tag for tag in tags)
         assert all((path.parent / icon).resolve().is_file() for icon in icons)
         seen.append(icons)
     assert len(seen[0]) == count and seen[0] == seen[1] == seen[2]
