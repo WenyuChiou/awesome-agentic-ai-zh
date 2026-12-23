@@ -323,7 +323,7 @@ https://example.com/
 
 程序用 `ALLOWED_DOMAINS` 列出允许的域名，用 `HIGH_IMPACT_ACTIONS` 列出要先问人的动作。这题只用示例网址练习判断。就算没做练习 1 也能离线试，不会开网页或跳出询问窗口。费用 <code>$0</code>。
 
-**自己验一次。** 展开下方程序，保存为 `check.py`。打开终端，先[启用 C1 建好的 `.venv`](../resources/setup-guide.zh-Hans.md#stage-3)，再切到保存文件的文件夹，输入 `python check.py`。看到 `policy checks passed` 代表示例里的判断都符合预期。如果没看到这行字，先检查报错信息，别连接浏览器。
+**自己验一次。** 展开下方程序，保存为 `check.py`。打开终端，先[激活 C1 建好的 `.venv`](../resources/setup-guide.zh-Hans.md#stage-3)，再切到保存文件的文件夹，输入 `python check.py`。看到 `policy checks passed` 代表示例里的判断都符合预期。如果没看到这行字，先检查报错信息，别连接浏览器。
 
 <details markdown="1">
 <summary>拷贝练习 2 的 Python 程序（下方另附工具示例）</summary>

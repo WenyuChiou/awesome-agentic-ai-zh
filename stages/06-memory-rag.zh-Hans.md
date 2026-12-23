@@ -107,7 +107,7 @@
 
 ## 🛠 动手练习
 
-在项目文件夹打开终端，也就是看得到 `README.md` 和 `examples` 的那一层。先[启用 C1 建好的 `.venv`](../resources/setup-guide.zh-Hans.md#stage-3)。
+在项目文件夹打开终端，也就是看得到 `README.md` 和 `examples` 的那一层。先[激活 C1 建好的 `.venv`](../resources/setup-guide.zh-Hans.md#stage-3)。
 
 一次做一题，整段复制就能运行本地版。每种系统都一样，最后一行会回到项目文件夹。第一次安装要下载很大的 PyTorch，建议连 Wi-Fi。
 

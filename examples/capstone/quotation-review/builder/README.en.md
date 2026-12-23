@@ -27,6 +27,8 @@ python3 starter.py score --save
 
 </details>
 
+If you installed Python with `uv`, replace `python` or `python3` with `uv run --python 3.12 python`. Do the same in the next section.
+
 Check [E08](../materials/en/batch-1/E08.txt). A cut the unit price from TWD 90 to 85. With shipping, 120 drives cost **TWD 10,500**. The first task is to fill in `B_total`, which is still `null`. Carrying last week's table forward passes **2/5** cases. The starter passes **4/5**.
 
 `--save` stores each answer in `.cache/dev-before.json`. Run it once before you edit the rules. If the file already exists, the program leaves it intact.
@@ -43,7 +45,7 @@ Check [E08](../materials/en/batch-1/E08.txt). A cut the unit price from TWD 90 t
 
 ## Reject once, then approve
 
-Close Excel first. Create a separate Python environment in this folder. Keep using the same terminal for the remaining steps.
+Close Excel first. Create a separate Python environment in this folder. Keep using the same terminal for the remaining steps. With `uv`, replace the first line with `uv venv --python 3.12 --seed .venv` and type the other lines as written.
 
 ```powershell
 python -m venv .venv

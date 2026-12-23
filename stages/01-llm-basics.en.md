@@ -353,7 +353,7 @@ for label, prompt in PROMPTS.items():
     input_count = 0
     output_tokens = []
     for _ in range(20):
-        # The Anthropic 1.x package has no temperature setting, so this uses the default
+        # The current Anthropic package has no temperature setting, so this uses the default
         msg = client.messages.create(model="claude-haiku-4-5", max_tokens=80,
                                      messages=[{"role": "user", "content": prompt}])
         input_count += msg.usage.input_tokens

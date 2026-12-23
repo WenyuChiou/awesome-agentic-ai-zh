@@ -27,6 +27,8 @@ python3 starter.py score --save
 
 </details>
 
+用 `uv` 裝 Python 的話，把 `python` 或 `python3` 換成 `uv run --python 3.12 python`。下一節的指令也一樣。
+
 對照 [E08](../materials/zh-TW/batch-1/E08.txt)。甲家每支從 90 降到 85 元，120 支含運共 **10,500 元**。乙家的 `B_total` 還是 `null`，這正是第一題要補的地方。直接沿用上週表格答對 **2/5**，起始程式答對 **4/5**。
 
 `--save` 會把每題的答案存到 `.cache/dev-before.json`。只要在改程式前存一次。檔案已經在的話，程式會保留原檔。
@@ -43,7 +45,7 @@ python3 starter.py score --save
 
 ## 先拒絕一次，再試著核准
 
-第一次裝套件？先關閉 Excel。在這個資料夾建立獨立的 Python 環境。後面都用同一個終端機。
+第一次裝套件？先關閉 Excel。在這個資料夾建立獨立的 Python 環境。後面都用同一個終端機。用 `uv` 的話，第一行換成 `uv venv --python 3.12 --seed .venv`，其他幾行照打。
 
 ```powershell
 python -m venv .venv
