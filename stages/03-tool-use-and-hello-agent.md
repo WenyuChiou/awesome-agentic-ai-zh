@@ -368,7 +368,7 @@ final = client.messages.create(
 print("\n".join(block.text for block in final.content if block.type == "text"))
 ```
 
-存成 `hello_claude.py`。照本章開頭「環境設定、時間與費用」那一格裝好套件、設好金鑰，再執行 `python hello_claude.py`。
+把程式存在專案根目錄，檔名用 `hello_claude.py`。照本章開頭「環境設定、時間與費用」那一格裝好套件、設好金鑰，再執行 `python hello_claude.py`。
 
 Anthropic client tool 的失敗結果要使用對應 `tool_use_id`，並加上 `"is_error": true`。不要把工具結果插進 system prompt。
 

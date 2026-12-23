@@ -976,8 +976,9 @@ def break_titles_between_phrases(html: str) -> str:
 
 _STOPS = "，。、；：？！」』”’）》…"
 # Two Chinese characters at the end of a paragraph, an item or a cell, closing inline tags included.
+# A short link on its own, such as 開啟原圖, is a button: a flex box would push the two characters apart.
 _LAST_WORD = re.compile(
-    r'(<span class="aaz-(?:whole|name|date)">[^<]*</span>)'
+    r'(<span class="aaz-(?:whole|name|date)">[^<]*</span>|(?<=>)\s*<a\b[^>]*>[^<]{1,12}</a>)'
     rf"|([\u4e00-\u9fff][」』”’）》]?[\u4e00-\u9fff][{_STOPS}]*)"
     rf"(?=(?:</(?:strong|em|a|b|i|small|span)>|[{_STOPS}])*\s*"
     r"(?:</(?:p|li|t[dh]|d[dt]|figcaption)>|<(?:ul|ol|br|pre|div|details|table)\b))"

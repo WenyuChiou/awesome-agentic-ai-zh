@@ -52,6 +52,7 @@ REQUIRED_LITERALS = (
     "http://localhost:23119/api/",
     "gemma4:e4b",
     "curl -fsSL https://opencode.ai/v2/install | bash",
+    "npm install -g @opencode/cli",
     "opencode",
     "ollama_chat/gemma4:e4b",
     "OpenRouter",

@@ -370,7 +370,7 @@ final = client.messages.create(
 print("\n".join(block.text for block in final.content if block.type == "text"))
 ```
 
-Save it as `hello_claude.py`. Install the package and set the key as shown under “setup, time, and costs” near the top of this page, then run `python hello_claude.py`.
+Save it in the project root as `hello_claude.py`. Install the package and set the key as shown under “setup, time, and costs” near the top of this page, then run `python hello_claude.py`.
 
 An Anthropic client-tool failure must use the corresponding `tool_use_id` and add `"is_error": true`. Do not insert a tool result into the system prompt.
 

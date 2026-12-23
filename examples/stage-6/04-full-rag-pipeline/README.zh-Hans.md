@@ -36,7 +36,7 @@
 <a id="-path-aollama本机免费"></a>
 ## ▶️ 本地版（Ollama、免费）
 
-在项目的 `examples/stage-6/04-full-rag-pipeline` 文件夹打开终端，再粘贴命令。
+在项目的 `examples/stage-6/04-full-rag-pipeline` 文件夹打开终端。新开的窗口要先[激活 `.venv`](../../../resources/setup-guide.zh-Hans.md#stage-3)，再粘贴命令。
 
 先打开 Ollama。需要手动启动时，**另开一个终端**运行 `ollama serve`，让那个窗口保持打开，再回到原来的窗口。
 

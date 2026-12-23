@@ -34,7 +34,7 @@
 <a id="-先直接跑-path-a本機免費"></a>
 ## ▶️ 先直接跑本機版（免費）
 
-在專案的 `examples/stage-6/01-embeddings` 資料夾開終端機，再貼上指令。
+在專案的 `examples/stage-6/01-embeddings` 資料夾開終端機。新開的視窗要先[啟用 `.venv`](../../../resources/setup-guide.md#stage-3)，再貼上指令。
 
 ```powershell
 pip install -r requirements.txt

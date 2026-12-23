@@ -14,7 +14,7 @@ This exercise does one thing: the model says “call `get_weather`,” your Pyth
 
 ## First action
 
-Open a terminal in the project folder that contains `stages` and `examples`. Paste these three lines to run a test with sample weather data.
+Open a terminal in the project folder that contains `stages` and `examples`. In a new window, first [activate `.venv`](../../../resources/setup-guide.en.md#stage-3). Paste these three lines to run a test with sample weather data.
 
 ```powershell
 cd examples/stage-3/01-function-calling

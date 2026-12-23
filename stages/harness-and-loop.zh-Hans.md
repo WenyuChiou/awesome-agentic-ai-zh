@@ -83,7 +83,7 @@ git commit -m "Start"
 
 **卡住了？**
 
-- 找不到 `python`：先回课程文件夹[启用 C1 的 `.venv`](../resources/setup-guide.zh-Hans.md#stage-3)，再用 `cd` 回到这里。
+- 找不到 `python`：先回课程文件夹[激活 C1 的 `.venv`](../resources/setup-guide.zh-Hans.md#stage-3)，再用 `cd` 回到这里。
 - 看到 `Ran 0 tests`：先执行 `cd shopping-list`，进到里面那一层再跑。
 - 看到 `Author identity unknown`：先[设置作者名称](../resources/first-python.zh-Hans.md#first-commit-author)，再存一次。
 

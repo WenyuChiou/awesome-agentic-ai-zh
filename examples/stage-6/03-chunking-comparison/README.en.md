@@ -36,7 +36,7 @@
 <a id="-run-path-a-first-local-provider-independent-free"></a>
 ## ▶️ Run the local version first (free, the same with any provider)
 
-Open a terminal in the project folder `examples/stage-6/03-chunking-comparison`, then paste the commands.
+Open a terminal in the project folder `examples/stage-6/03-chunking-comparison`. In a new window, first [activate `.venv`](../../../resources/setup-guide.en.md#stage-3). Then paste the commands.
 
 ```powershell
 pip install -r requirements.txt

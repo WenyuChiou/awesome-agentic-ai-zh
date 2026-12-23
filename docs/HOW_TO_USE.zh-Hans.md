@@ -12,7 +12,7 @@
 
 还没有项目文件？到 [GitHub](https://github.com/WenyuChiou/awesome-agentic-ai-zh) 选 **Code → Download ZIP** 并解压。
 
-以 C1 的练习为例，在项目最外层打开终端。还没装 Python，先[安装 uv 和 Python 3.12](../resources/setup-guide.zh-Hans.md#install-python)。用 `uv` 装 Python 的话，再[建立并启用虚拟环境](../resources/setup-guide.zh-Hans.md#stage-3)。
+以 C1 的练习为例，在项目最外层打开终端。还没装 Python，先[安装 uv 和 Python 3.12](../resources/setup-guide.zh-Hans.md#install-python)。用 `uv` 装 Python 的话，再[建立并激活虚拟环境](../resources/setup-guide.zh-Hans.md#stage-3)。
 
 再进入练习文件夹：
 

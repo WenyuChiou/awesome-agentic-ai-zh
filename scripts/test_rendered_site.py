@@ -742,13 +742,17 @@ def test_the_last_line_of_a_chinese_paragraph_never_holds_one_character():
         ("<p>第一句。<br>第二句</p>", "一句。", "二句"),
         ("<p>回到「練習一」的</p>", "一」的"),
         ("<td>Haiku（便宜）</td>", "便宜）"),
+        ('<li><a href="x">一條會換行的長連結名在這裡</a></li>', "這裡"),
     ):
         html = keep(source)
         assert re.findall(r'<span class="aaz-whole">(.*?)</span>', html) == last
         assert re.sub(r"</?span[^>]*>", "", html) == source
-    # Labels that already stay whole, code, headings and English are left alone.
+    # Labels that already stay whole, buttons, code, headings and English are left alone.
     for untouched in (
         "<th>" + whole("推薦度") + "</th>",
+        '<li><a href="#six">六步練習</a></li>',
+        '<p><a href="map/">看地圖</a>\n<a href="plan/">請 AI 陪你練</a></p>',
+        '<figcaption><span>左右滑動</span><a href="x.png">開啟原圖（新分頁）</a></figcaption>',
         "<p>執行 <code>停止</code></p>",
         "<pre><code># 停止</code></pre>",
         "<h2>怎麼停止</h2>",
@@ -756,6 +760,12 @@ def test_the_last_line_of_a_chinese_paragraph_never_holds_one_character():
         "<p>第一句，後面還有 <em>stop</em></p>",
     ):
         assert keep(untouched) == untouched
+
+
+def test_every_page_goes_through_the_last_line_rule():
+    page = SimpleNamespace(url="resources/glossary/", file=SimpleNamespace(src_path="resources/glossary.md"))
+    html = hooks.on_page_content("<p>看看 Agent Loop 怎麼停止。</p>", page=page, config=None, files=None)
+    assert html == '<p>看看 Agent Loop 怎麼<span class="aaz-whole">停止。</span></p>'
 
 
 def _lesson(*titles, step="", paragraphs=12):

@@ -14,7 +14,7 @@
 
 ## 第一个动作
 
-在项目最外层（包含 `stages` 和 `examples` 的文件夹）打开终端。粘贴这三行，先用模拟的天气数据跑一次测试。
+在项目最外层（包含 `stages` 和 `examples` 的文件夹）打开终端。新开的窗口要先[激活 `.venv`](../../../resources/setup-guide.zh-Hans.md#stage-3)。粘贴这三行，先用模拟的天气数据跑一次测试。
 
 ```powershell
 cd examples/stage-3/01-function-calling

@@ -1022,7 +1022,7 @@ EXPOSE 8000
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
 ```
 
-On Windows PowerShell, change two things. Replace each `\` at the end of a line with `` ` ``. Write `$env:NAME` in place of `$NAME`, for example `$env:ANTHROPIC_API_KEY`.
+On Windows PowerShell, change two things in the commands below. Leave the Dockerfile above as it is. Replace each `\` at the end of a line with `` ` ``. Write `$env:NAME` in place of `$NAME`, for example `$env:ANTHROPIC_API_KEY`.
 
 ```bash
 docker build -t paper-summary-bot .

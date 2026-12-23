@@ -1016,7 +1016,7 @@ EXPOSE 8000
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
 ```
 
-Windows PowerShell 要改两处。行尾的 `\` 换成 `` ` ``。`$名称` 换成 `$env:名称`，例如 `$env:ANTHROPIC_API_KEY`。
+下面这段在 Windows PowerShell 要改两处，上面的 Dockerfile 不用改。行尾的 `\` 换成 `` ` ``。`$名称` 换成 `$env:名称`，例如 `$env:ANTHROPIC_API_KEY`。
 
 ```bash
 docker build -t paper-summary-bot .

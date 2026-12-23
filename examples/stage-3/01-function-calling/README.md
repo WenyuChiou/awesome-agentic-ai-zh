@@ -14,7 +14,7 @@
 
 ## 第一個動作
 
-在專案最外層（放著 `stages` 和 `examples` 的資料夾）開啟終端機。貼上這三行，先用模擬的天氣資料跑一次測試。
+在專案最外層（放著 `stages` 和 `examples` 的資料夾）開啟終端機。新開的視窗要先[啟用 `.venv`](../../../resources/setup-guide.md#stage-3)。貼上這三行，先用模擬的天氣資料跑一次測試。
 
 ```powershell
 cd examples/stage-3/01-function-calling

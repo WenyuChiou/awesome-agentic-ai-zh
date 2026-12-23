@@ -42,7 +42,7 @@ uv run --python 3.11 python starter.py start --action "publish draft" --key demo
 uv run --python 3.11 python starter.py resume --decision approve
 ```
 
-再次执行同一行，再打开执行记录（ledger）`.cache/safe-execution-ledger.json`，仍只有一条 `demo-001`。这就是最小的 idempotency 证据。
+再次执行同一行，再打开执行记录（ledger）`.cache/safe-execution-ledger.json`，仍只有一笔 `demo-001`。这就是最小的 idempotency 证据。
 
 要练拒绝，先删掉上一轮的进度文件。ledger 留着，才看得出有没有多一笔。
 

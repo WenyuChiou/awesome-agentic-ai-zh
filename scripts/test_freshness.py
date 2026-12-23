@@ -214,6 +214,8 @@ def test_real_config_accepts_only_the_current_opencode_installer():
         assert _scan("curl -fsSL https://opencode.ai/install | bash", _REAL_CFG, rel=page)
         assert _scan("npm install -g opencode-ai", _REAL_CFG, rel=page)
         assert _scan("https://opencode.ai/v2/docs/skills", _REAL_CFG, rel=page)
+        assert _scan("https://opencode.ai/v2/install/docs/skills", _REAL_CFG, rel=page)
+    assert _scan("curl -fsSL https://opencode.ai/install | bash", _REAL_CFG, rel="tracks/cli/A1-cli-intro.md")
 
 
 def test_real_config_allows_supported_gpt_and_gemini_models():

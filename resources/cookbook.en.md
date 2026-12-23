@@ -130,7 +130,7 @@ If you want to do a formal eval, you can test the description with a fixed "shou
 
 **Result:** Create an MCP tool that adds two numbers and make it visible to Claude Code.
 
-The `python` commands on this page need an active virtual environment. If you don’t have one, create it with the [setup guide](setup-guide.en.md#stage-3). Then install the currently stable MCP SDK:
+The `python` commands on this page need an active virtual environment. If you don’t have one, first [install uv and Python 3.12](setup-guide.en.md#install-python), then [create the environment](setup-guide.en.md#stage-3). Next, install the currently stable MCP SDK:
 
 ```bash
 python -m pip install "mcp>=2,<3"
@@ -405,7 +405,7 @@ Success criteria: only README has been modified, diff meets the requirements, an
 <details markdown="1">
 <summary>Expand the Aider alternative, Pi/OpenRouter options, and troubleshooting</summary>
 
-First [activate the virtual environment](setup-guide.en.md#stage-3). Aider officially recommends using `aider-install`, and Ollama model prefix uses `ollama_chat/`:
+First [activate the virtual environment](setup-guide.en.md#stage-3). Aider recommends installing it with `aider-install`. Put `ollama_chat/` in front of an Ollama model name:
 
 ```bash
 python -m pip install aider-install

@@ -130,7 +130,7 @@ Skill 可以指挥 Agent 使用已有工具，但 Skill 本身不是新的 API�
 
 **成果：** 做出一个两数相加的 MCP tool，并让 Claude Code 看见它。
 
-这一页的 `python` 命令，都要先启用虚拟环境。还没有的话，照[设置指南](setup-guide.zh-Hans.md#stage-3)建一个。再安装目前稳定的 MCP SDK：
+这一页的 `python` 命令，都要先激活虚拟环境。还没有的话，先[安装 uv 和 Python 3.12](setup-guide.zh-Hans.md#install-python)，再[建立虚拟环境](setup-guide.zh-Hans.md#stage-3)。接着安装目前稳定的 MCP SDK：
 
 ```bash
 python -m pip install "mcp>=2,<3"
@@ -403,9 +403,9 @@ OpenCode 会到 `http://127.0.0.1:11434` 查找 Ollama。输入 `/models`，选�
 </details>
 
 <details markdown="1">
-<summary>展开 Aider 替代路径、Pi／OpenRouter入口与排错</summary>
+<summary>展开 Aider 替代路径、Pi／OpenRouter 入口与排错</summary>
 
-先[启用虚拟环境](setup-guide.zh-Hans.md#stage-3)。Aider 官方建议使用 `aider-install`，Ollama model prefix 使用 `ollama_chat/`：
+先[激活虚拟环境](setup-guide.zh-Hans.md#stage-3)。Aider 官方建议用 `aider-install` 安装。Ollama 的模型名称前面要加 `ollama_chat/`：
 
 ```bash
 python -m pip install aider-install

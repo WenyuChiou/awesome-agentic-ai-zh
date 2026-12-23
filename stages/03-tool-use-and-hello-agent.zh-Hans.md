@@ -368,7 +368,7 @@ final = client.messages.create(
 print("\n".join(block.text for block in final.content if block.type == "text"))
 ```
 
-保存为 `hello_claude.py`。照本章开头“环境设置、时间与费用”那一格装好依赖包、设好密钥，再运行 `python hello_claude.py`。
+把程序存在项目根目录，文件名用 `hello_claude.py`。照本章开头“环境设置、时间与费用”那一格装好依赖包、设好密钥，再运行 `python hello_claude.py`。
 
 Anthropic client tool 的失败结果要使用对应的 `tool_use_id`，并加上 `"is_error": true`。不要把工具结果插入 system prompt。
 
@@ -537,7 +537,7 @@ python examples/stage-3/06-schema-design/test_anthropic.py
 <details markdown="1">
 <summary>展开两个文件和执行步骤</summary>
 
-**① 安装软件包。** 在已启用 `.venv` 的终端执行。
+**① 安装软件包。** 在已激活 `.venv` 的终端执行。
 
 ```powershell
 python -m pip install "mcp>=2.4,<3"
