@@ -1,14 +1,14 @@
 # 進階 RAG：先找出哪一步壞了，再加新技巧
 
-**RAG**（Retrieval-Augmented Generation）：先找相關資料，再依資料回答。
+> **繁體中文** | [简体中文](./advanced-rag.zh-Hans.md) | [English](./advanced-rag.en.md)
 
-[繁體中文](advanced-rag.md) | [English](advanced-rag.en.md) | [简体中文](advanced-rag.zh-Hans.md)
+**RAG**（Retrieval-Augmented Generation）：先找相關資料，再依資料回答。
 
 <!-- freshness: canonical=resources/advanced-rag.md; verified_on=2026-12-16; scope=rag,retrieval,reranking,graph-rag,evaluation,project-status; max_age_days=90 -->
 
-← [回到 Stage 6：RAG 與 Memory](../stages/06-memory-rag.md)
+← [回到 C2：查資料、記偏好](../stages/06-memory-rag.md)
 
-用**檢索增強生成（RAG）**回答問題，就像先翻書找到相關段落，再根據內容作答。答案不對時，先看找來的段落有沒有答案，再決定要改哪一步。
+用**檢索增強生成**（RAG）回答問題，就像先翻書找到相關段落，再根據內容作答。答案不對時，先看找來的段落有沒有答案，再決定要改哪一步。
 
 ## 📌 學習目標
 
@@ -66,7 +66,7 @@
 
 ## 📚 必修閱讀
 
-請照順序讀；它們是學習主線，不藏在選單裡。
+建議照順序讀。
 
 1. [LangChain：Retrieval 概念](https://docs.langchain.com/oss/python/deepagents/retrieval) — 分清楚保存資料、找資料與決定下一步的零件。
 2. [Anthropic：Contextual Retrieval（情境化檢索）](https://www.anthropic.com/engineering/contextual-retrieval) — 先替片段補來源背景，再建立搜尋用的目錄（索引）。
@@ -190,7 +190,7 @@
   <tbody>
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">評測與最佳化</th><td><div data-field="entry"><strong><a href="https://github.com/vibrantlabsai/ragas">Ragas</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>適合誰：</strong> 要重跑評測的團隊</div><div data-field="learn"><strong>能學什麼：</strong> 測試資料、評分與實驗比較</div></td><td><div data-field="status"><strong>狀態／限制：</strong> Apache-2.0；模型評分仍需人工校準</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://github.com/truera/trulens">TruLens</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>適合誰：</strong> 想追查執行過程並評測</div><div data-field="learn"><strong>能學什麼：</strong> 自訂評分、紀錄與比較</div></td><td><div data-field="status"><strong>狀態／限制：</strong> 先確認整合與資料保存方式</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://github.com/stanfordnlp/dspy">DSPy</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>適合誰：</strong> 已有測試資料與評分規則的開發者</div><div data-field="learn"><strong>能學什麼：</strong> 改善模型的工作流程</div></td><td><div data-field="status"><strong>狀態／限制：</strong> MIT；不是初學 RAG 的第一步</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://github.com/stanfordnlp/dspy">DSPy</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>適合誰：</strong> 已有測試資料與評分規則的開發者</div><div data-field="learn"><strong>能學什麼：</strong> 改善模型的工作流程</div></td><td><div data-field="status"><strong>狀態／限制：</strong> MIT；不是初學 RAG 的第一步</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://platform.claude.com/cookbook/capabilities-contextual-embeddings-guide">Anthropic Contextual Retrieval cookbook</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>適合誰：</strong> 已完成 baseline 的讀者</div><div data-field="learn"><strong>能學什麼：</strong> 片段補背景與評測</div></td><td><div data-field="status"><strong>狀態／限制：</strong> 供應商範例；數字只適用其設定</div></td></tr>
   </tbody>
 </table>
@@ -204,4 +204,4 @@
 - [ ] 我能說出 GraphRAG 適合的問題，也能說出不該用它的情況。
 - [ ] 我的評測同時記錄品質、延遲、成本與失敗案例。
 
-← [回到 Stage 6：RAG 與 Memory](../stages/06-memory-rag.md)
+← [回到 C2：查資料、記偏好](../stages/06-memory-rag.md)

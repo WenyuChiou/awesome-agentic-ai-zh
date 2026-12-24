@@ -22,6 +22,9 @@ PUBLISHED_TERMS = (
     "LLM Router / API Router",
     "Token",
     "Context Window",
+    "Temperature",
+    "Top-K",
+    "Top-P",
     "Prompt",
     "Zero-shot / One-shot / Few-shot",
     "Chain-of-Thought",
@@ -48,6 +51,11 @@ PUBLISHED_TERMS = (
     "Multi-Agent",
     "Handoff",
     "A2A",
+    "Connector",
+    "Permission",
+    "Approval",
+    "Rules",
+    "Schedule",
     "MCP",
     "Project Instructions",
     "Skills / SKILL.md",
@@ -86,7 +94,15 @@ PUBLISHED_TERMS = (
     "Firecracker",
     "gVisor",
 )
-NEW_TERMS = ("Model Runtime", "Workflow Graph", "Agent Harness")
+NEW_TERMS = ("Model Runtime", "Workflow Graph")
+# The three tracks are named after these, so a reader must be able to look them up.
+TRACK_TERMS = ("Personal Agent", "Coding Agent", "Agentic Workflow")
+# One Chinese name for Harness across the whole curriculum.
+HARNESS = {
+    "zh-TW": "Harness（執行架構）",
+    "en": "Agent Harness",
+    "zh-Hans": "Harness（执行架构）",
+}
 MODEL_LIFECYCLE_TERMS = (
     "Pre-training",
     "Post-training",
@@ -120,7 +136,6 @@ CORE_TERMS = (
     "Memory",
     "MCP",
     "Eval",
-    "Agent Harness",
     "Workflow Graph",
 )
 IDENTITY_URLS = (
@@ -218,7 +233,7 @@ def test_glossary_has_a_visible_beginner_lookup_path(locale: str) -> None:
 
     quick_map = _section(visible, headings[0], headings[1])
     assert len(re.findall(r"\]\(#[^)]+\)", quick_map)) == 12
-    for term in CORE_TERMS:
+    for term in (*CORE_TERMS, HARNESS[locale]):
         assert f"**{term}" in quick_map
 
     identity_table = _section(visible, headings[1], headings[2])
@@ -227,13 +242,16 @@ def test_glossary_has_a_visible_beginner_lookup_path(locale: str) -> None:
         assert url in identity_table
 
 
-@pytest.mark.parametrize("page", PAGES.values())
-def test_every_published_term_and_new_boundary_term_stays_visible(page: Path) -> None:
+@pytest.mark.parametrize("locale,page", PAGES.items())
+def test_every_published_term_and_new_boundary_term_stays_visible(
+    locale: str, page: Path
+) -> None:
     text = page.read_text(encoding="utf-8")
     visible = _without_details(text)
     headings = re.findall(r"^### (.+)$", visible, flags=re.MULTILINE)
-    assert len(headings) == 89
-    for term in (*PUBLISHED_TERMS, *NEW_TERMS, *MODEL_LIFECYCLE_TERMS, *EVAL_FOUNDATION_TERMS):
+    assert len(headings) == 100
+    assert HARNESS[locale] in headings
+    for term in (*PUBLISHED_TERMS, *NEW_TERMS, *TRACK_TERMS, *MODEL_LIFECYCLE_TERMS, *EVAL_FOUNDATION_TERMS):
         assert any(heading.startswith(term) for heading in headings), term
 
 
@@ -311,9 +329,9 @@ def test_runtime_and_prompt_cache_definitions_keep_current_boundaries(
 
 def test_subagent_deep_links_keep_their_published_fragments() -> None:
     expected = {
-        "zh-TW": "### Subagent（子 agent）",
+        "zh-TW": "### Subagent（子助手）",
         "en": "### Subagent",
-        "zh-Hans": "### Subagent（子 agent）",
+        "zh-Hans": "### Subagent（子助手）",
     }
     for locale, heading in expected.items():
         assert heading in PAGES[locale].read_text(encoding="utf-8")

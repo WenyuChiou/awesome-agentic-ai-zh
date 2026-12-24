@@ -7,6 +7,7 @@ import io
 from pathlib import Path
 import re
 import sys
+import textwrap
 from types import SimpleNamespace
 
 import pytest
@@ -37,7 +38,28 @@ def test_current_haiku_facts_and_historical_boundary(locale):
     assert 'https://www.anthropic.com/claude-haiku-5-5' in text
     assert 'https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide' in text
     assert 'Haiku 4.5' in text and 'temperature' in text
-    assert any('model="claude-haiku-4-5", max_tokens=80, temperature=1.0' in c for c in code)
+    assert any('model="claude-haiku-4-5", max_tokens=80,' in c for c in code)
+
+
+def test_no_anthropic_call_uses_a_setting_the_sdk_dropped():
+    """The offline fakes accept any keyword, so only a reader with a key would see the TypeError."""
+    pages = [p for p in ROOT.glob('*/**/*') if p.suffix in ('.py', '.md') and '.venv' not in p.parts]
+    calls = 0
+    for path in pages:
+        if path.relative_to(ROOT).parts[0] not in ('examples', 'resources', 'stages', 'tracks', 'walkthroughs'):
+            continue
+        text = path.read_text(encoding='utf-8')
+        blocks = [text] if path.suffix == '.py' else [
+            textwrap.dedent(body) for _, body in re.findall(r'^( *)```python\n(.*?)^\1```', text, re.S | re.M)]
+        for block in blocks:
+            if not re.search(r'\bmessages\.(?:create|stream)\(', block):
+                continue
+            for call in ast.walk(ast.parse(block)):
+                if isinstance(call, ast.Call) and re.search(r'\bmessages\.(create|stream)$', ast.unparse(call.func)):
+                    calls += 1
+                    names = {keyword.arg for keyword in call.keywords}
+                    assert not {'temperature', 'top_p', 'top_k'} & names, path
+    assert calls > 50
 
 
 @pytest.mark.parametrize('locale', LOCALES)
@@ -82,7 +104,8 @@ def test_haiku_price_boundary_and_other_model_rates(locale):
     rates_for = namespace['rates_for']
     assert rates_for('claude-haiku-5-5', 100_000) == {'input': .10, 'output': .50}
     assert rates_for('claude-haiku-5-5', 100_001) == {'input': .50, 'output': 2.50}
-    assert rates_for('claude-sonnet-5-5', 100_001) == {'input': 2., 'output': 10.}
+    assert rates_for('claude-sonnet-5-6', 100_001) == {'input': 2., 'output': 10.}
+    assert rates_for('claude-opus-5-6', 100_001) == {'input': 4., 'output': 20.}
     assert 'rates = rates_for(MODEL, in_tok)' in cost
     assert 'r = rates_for(name, in_tok)' in cost
     assert 'not measured cross-model costs' in cost

@@ -2,15 +2,16 @@
   <strong>繁體中文</strong> | <a href="./README.zh-Hans.md">简体中文</a> | <a href="./README.en.md">English</a>
 </div>
 
-# 練習 6：Function Schema 設計（bad vs good）
+# 練習 6：工具說明寫清楚，差多少？
 
-對應 [Stage 3 — 工具使用與第一個 Agent Loop](../../../stages/03-tool-use-and-hello-agent.md) 練習 6。
-> 🎓 **學習模式**：先執行提供的 `starter_bad.py` 和 `starter_good.py`（`python starter_bad.py`、`python starter_good.py`），再只改一個小地方，然後重新執行既有測試：`python test.py` 和 `python test_anthropic.py`。如果測試失敗，就撤銷或修正這一個改動，再試一次。不需要改名檔案，也不需要整份解答重寫。完整方法看 [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md)。
+對應 [C1 — 工具使用與第一個 Agent Loop](../../../stages/03-tool-use-and-hello-agent.md) 練習 6。
+> 🎓 在專案最外層開終端機，先[啟用 `.venv`](../../../resources/setup-guide.md#stage-3)，再輸入 `cd examples/stage-3/06-schema-design`。照下面的指令裝好套件，先執行離線測試。只改一個地方，再重新執行測試。檔案不需要改名，也不需要整份重寫。想看模型怎麼回答，再啟動本機模型。[怎麼用這份教材](../../../docs/HOW_TO_USE.md)
 
 > 📚 **先比較兩份工具說明。** 在 `starter_bad.py` 和 `starter_good.py` 找到 `convert_temperature`。哪一份寫清楚了要傳入的溫度和單位？
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ 中文圈最完整、章節式 + 16 種 production 能力。**本練習對應 hello-agents 的 [Extra08 — 如何寫出好的 Skill](https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra08-如何写出好的Skill.md)**
-> - [OpenAI Function Calling guide](https://developers.openai.com/api/docs/guides/function-calling) + [schema 設計 cheatsheet](../../../resources/schema-design-cheatsheet.md)
-> - 完整 references 見 [Stage 3 精選 Projects](../../../stages/03-tool-use-and-hello-agent.md#-精選-projects)
+>
+> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章節的中文教材。**寫 Skill 也一樣要把說明寫清楚，讀 [Extra08 — 如何寫出好的 Skill](https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra08-如何写出好的Skill.md)**
+> - [OpenAI 的 Function Calling 說明](https://developers.openai.com/api/docs/guides/function-calling) + [工具規格速查表](../../../resources/schema-design-cheatsheet.md)
+> - 更多教材看 [C1 精選 Projects](../../../stages/03-tool-use-and-hello-agent.md#-精選-projects)
 
 
 ## 為什麼這題重要
@@ -23,22 +24,27 @@
 
 用同一組題目測試兩個版本，比較助手選到 `convert_temperature` 的次數。
 
-## 怎麼跑 — 兩條路徑
+<a id="怎麼跑--兩條路徑"></a>
+## 怎麼跑 — 兩種版本
 
-### Path A（默認、本機免費、4 個 starter）
+<a id="path-a默認本機免費4-個-starter"></a>
+### 本機版（預設、免費）
+
+先打開 Ollama。需要手動啟動時，**另開一個終端機**執行 `ollama serve`，讓那個視窗保持開著，再回到原來的視窗。
 
 ```powershell
 pip install -r requirements.txt
+python test.py
 ollama pull qwen2.5:3b
-ollama serve
 
-python starter_bad.py # 觀察壞 schema 怎麼讓 qwen 挑錯
-python starter_good.py # 觀察好 schema 怎麼讓 qwen 挑對
+python starter_bad.py # 規格寫得不清楚，看 qwen 會不會選錯
+python starter_good.py # 規格寫清楚，看 qwen 選得對不對
 ```
 
 預算：**$0 API 費用**；不包含硬體、記憶體與電力成本。
 
-### Path B（Anthropic、雲端比較）
+<a id="path-banthropic雲端比較"></a>
+### 雲端版（Anthropic、拿來比較）
 
 ```powershell
 pip install -r requirements.txt
@@ -48,45 +54,50 @@ python starter_bad_anthropic.py
 python starter_good_anthropic.py
 ```
 
+macOS／Linux 把第二行換成 `export ANTHROPIC_API_KEY="your-key"`。
+
 預算：每次先保留 **$0.05**。實際費用依 `輸入 tokens × $1 / 1,000,000 + 輸出 tokens × $5 / 1,000,000` 計算，Tool Use 還會加入 prompt tokens；價格查核日：`2026-08-27`。
 
-## 不花錢驗證程式邏輯（mock-based）
+<a id="不花錢驗證程式邏輯mock-based"></a>
+## 不花錢驗證程式邏輯
 
 ```powershell
-python test.py # 驗 Path A (Ollama) starter_bad + starter_good
-python test_anthropic.py # 驗 Path B (Anthropic) starter_*_anthropic
+python test.py # 測本機版 starter_bad + starter_good
+python test_anthropic.py # 測雲端版 starter_*_anthropic
 ```
 
-兩條 test 都用 `unittest.mock`、不打真 API、$0/run。每組 test 都直接檢查 schema 結構（good 有 `required` + `enum`、bad 沒有），不只是看 LLM 怎麼選。
+兩支測試都用 `unittest.mock`，不會呼叫真的 API，費用是 $0。測試會直接檢查規格本身：good 版有 `required` 和 `enum`，bad 版沒有。
 
-## Bad vs Good schema 對照
+<a id="bad-vs-good-schema-對照"></a>
+## 兩份工具規格差在哪裡
 
-| 設計面向 | Bad | Good |
+| 比什麼 | bad 版 | good 版 |
 |---|---|---|
-| Description | "Process data." | "Use only to summarize structured JSON table rows. Do not use for temperature conversion." |
-| 參數型別 | 全部 `string` | `number` / `array` / 對應實際型別 |
-| Required | 無 | `["value", "unit"]` |
-| Enum 收斂 | 無 | `["celsius", "fahrenheit"]` |
-| 失敗回傳 | 簡單字串 | 結構化 dict + retry_hint |
+| 說明（`description`） | "Process data." | "Use only to summarize structured JSON table rows. Do not use for temperature conversion." |
+| 參數的型別 | 全部是文字（`string`） | 照實際內容用 `number`、`array` |
+| 必填欄位（`required`） | 沒寫 | `["value", "unit"]` |
+| 可以填的值（`enum`） | 沒限制 | `["celsius", "fahrenheit"]` |
+| 失敗時回什麼 | 只有一句錯誤 | 錯誤加上怎麼改（`retry_hint`） |
 
-## 兩個 path 的觀察重點（教學重點）
+<a id="兩個-path-的觀察重點教學重點"></a>
+## 兩種版本的觀察重點
 
 用 Ollama 試試看。同一份工具規格（Schema），不同模型會選到同一個工具嗎？比較時，保持提示詞、工具規格和題目不變，記下每次的選擇。
 
-| 觀察項 | Anthropic Claude haiku | Ollama qwen2.5:3b |
-|---|---|---|
-| Bad schema 是否猜對 | 用固定 eval 測量 | 用固定 eval 測量 |
-| Good schema 是否選對 | 用固定 eval 測量 | 用固定 eval 測量 |
-| Bad／Good 差距 | 用固定 eval 測量 | 用固定 eval 測量 |
+| 看什麼 | 怎麼記 |
+|---|---|
+| bad 版選對幾次 | 同一題問 5 次，數一數選到 `convert_temperature` 幾次 |
+| good 版選對幾次 | 一樣問 5 次 |
+| 差多少 | 兩個數字相減 |
 
-換句話說：schema 品質與模型行為要用固定 eval 一起測量。Production 想用便宜 model（qwen / mistral）？schema 必須寫到能上線跑的程度。
+想在正式產品裡用比較便宜的小模型（例如 qwen、mistral）？工具規格更要寫清楚，再用同一組題目測過。
 
 ## 延伸閱讀
 
-更多 schema 設計規則對照 [`resources/schema-design-cheatsheet.md`](../../../resources/schema-design-cheatsheet.md)：清楚用途、正確型別、必填欄位、enum 收斂、結構化錯誤回傳。
+更多寫法看[工具規格速查表](../../../resources/schema-design-cheatsheet.md)：用途寫清楚、型別正確、標出必填欄位、限制可以填的值、錯誤也寫清楚。
 
 ## 延伸
 
-- **故意改壞 good schema**：把一個 enum 拿掉、看 qwen 是否就開始挑錯
-- **加第三個工具**：寫一個跟 `convert_temperature` 用途相近但邊界模糊的 tool、看 LLM 怎麼挑
-- **接 [`../05-error-handling/`](../05-error-handling/) 的 structured error pattern**：結合 schema 設計 + 錯誤處理、production 級
+- **故意改壞 good 版**：拿掉 `enum`，看 qwen 會不會開始填錯單位
+- **加第三個工具**：寫一個和 `convert_temperature` 很像的工具，看模型怎麼選
+- **接上練習 5 的錯誤訊息**：看 [`../05-error-handling/`](../05-error-handling/)。規格寫清楚，錯誤也寫清楚，才適合正式上線

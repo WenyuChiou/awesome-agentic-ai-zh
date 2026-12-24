@@ -1,4 +1,4 @@
-"""Stage 7 練習 1 — Anthropic mock test。"""
+"""C4 選修 A — Anthropic mock test。"""
 
 from __future__ import annotations
 
@@ -49,4 +49,4 @@ def test_anthropic_rejects_empty_text_and_loose_judge_output():
 if __name__ == "__main__":
     test_debate_anthropic_3_calls()
     test_anthropic_rejects_empty_text_and_loose_judge_output()
-    print("\n🎉 通過")
+    print("\n🎉 all pass")

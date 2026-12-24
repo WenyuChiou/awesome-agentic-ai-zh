@@ -27,6 +27,8 @@ banner = load("build_banner", "build-banner.py")
 delivery = load("banner_image_delivery", "check-image-delivery.py")
 locale_gate = load("banner_image_locale", "check-image-locale.py")
 SVG = "{http://www.w3.org/2000/svg}"
+# One dot walks the three routes in turn. The last two seconds belong to the roles.
+ROUTE_TIMES = {"a": (2, 6.4), "b": (6.4, 10.8), "c": (10.8, 16)}
 
 
 @pytest.mark.parametrize("locale", banner.LOCALES)
@@ -36,7 +38,7 @@ def test_banner_is_exactly_reproducible_and_self_contained(locale):
     source = path.read_text(encoding="utf-8")
     assert source == banner.build_svg(locale)
     tree = ET.fromstring(source)
-    assert tree.attrib["viewBox"] == "0 0 1672 941"
+    assert tree.attrib["viewBox"] == f"0 0 {banner.WIDTH} {banner.HEIGHT}"
     assert tree.attrib["lang"] == locale
     assert tree.find(SVG + "title").text
     assert tree.find(SVG + "desc").text
@@ -54,7 +56,7 @@ def test_banner_is_exactly_reproducible_and_self_contained(locale):
     assert tree.find(SVG + "image").attrib["id"] == "original-art"
     with Image.open(io.BytesIO(banner.read_art(locale))) as art:
         with Image.open(path.with_suffix(".png")) as static:
-            assert art.size == static.size == (1672, 941)
+            assert art.size == static.size == (banner.WIDTH, banner.HEIGHT)
             assert art.convert("RGB").tobytes() == static.convert("RGB").tobytes()
     css = tree.find(SVG + "style").text
     assert "18s linear infinite" in css
@@ -73,20 +75,26 @@ def test_representative_icons_reuse_original_pixels_and_do_not_add_another_art_s
     tree = ET.fromstring(banner.build_svg(locale))
     icons = [node for node in tree.findall(SVG + "g") if node.attrib.get("id", "").startswith("icon-")]
     assert [node.attrib["id"] for node in icons] == [f"icon-{name}" for name in banner.ICON_MOTION]
-    assert len(icons) == 13
-    assert len(banner.ICONS[locale]) == len(icons)
+    # Nine rows in the three circles, 13 stops, three route cards and five roles.
+    assert len(icons) == 9 + 13 + 3 + 5
+    boxes = banner.icon_boxes(locale)
+    assert len(boxes) == len(icons)
     with Image.open(io.BytesIO(banner.read_art(locale))) as art:
-        for node, (name, (motion, windows)), (x,y,w,h) in zip(icons, banner.ICON_MOTION.items(), banner.ICONS[locale], strict=True):
+        for node, (name, (motion, windows)), (x,y,w,h) in zip(icons, banner.ICON_MOTION.items(), boxes, strict=True):
             assert node.attrib["data-motion"] == motion
             assert list(node.iter(SVG + "use"))[0].attrib["href"] == "#original-art"
             clip = node.find(f'{SVG}defs/{SVG}clipPath')
             assert clip.attrib["id"] == f"clip-icon-{name}"
             assert clip.find(SVG + "rect").attrib == dict(x=str(x), y=str(y), width=str(w), height=str(h))
-            assert 0 <= x < x+w <= 1672 and 0 <= y < y+h <= 941
-            assert all(0 <= start < end < 16 for start, end in windows)
-            if not name.startswith("cli"):
-                corners = [art.getpixel(p) for p in [(x,y),(x+w-1,y),(x,y+h-1),(x+w-1,y+h-1)]]
-                assert all(min(rgb[:3]) > 210 for rgb in corners), (locale, name, corners)
+            assert 0 <= x < x+w <= banner.WIDTH and 0 <= y < y+h <= banner.HEIGHT
+            assert all(0 <= start < end <= 16 for start, end in windows)
+            corners = [art.getpixel(p)[:3] for p in [(x,y),(x+w-1,y),(x,y+h-1),(x+w-1,y+h-1)]]
+            if name in ("card-a", "card-b"):
+                # These two sit on a solid badge, so every corner shows its colour.
+                assert all(max(channel) - min(channel) <= 4 for channel in zip(*corners)), (locale, name, corners)
+            else:
+                # Paper only. Compression tints it beside a border, so compare lightness.
+                assert all(.299*r + .587*g + .114*b > 210 for r, g, b in corners), (locale, name, corners)
     css = tree.find(SVG + "style").text
     assert ".icon-layer{opacity:0;pointer-events:none}" in css
     assert ".dot,.halo,.icon-layer,.icon-motion{animation:none!important}" in css
@@ -94,17 +102,23 @@ def test_representative_icons_reuse_original_pixels_and_do_not_add_another_art_s
 
 
 def test_icon_movement_has_a_specific_learning_meaning_and_shared_timing():
-    assert banner.ICON_MOTION["cli-large"][0] == "type"
-    assert banner.ICON_MOTION["tools-large"][0] == "turn"
-    assert banner.ICON_MOTION["hub5"][0] == banner.ICON_MOTION["hub8"][0] == "cycle"
+    assert banner.ICON_MOTION["card-b"][0] == "type"
+    assert banner.ICON_MOTION["card-c"][0] == banner.ICON_MOTION["base-tools"][0] == "turn"
+    # Only the loop goes all the way round.
+    assert [name for name, (motion, _) in banner.ICON_MOTION.items() if motion == "cycle"] == ["bc-workflow"]
     assert banner.ICON_MOTION["knowledge"][0] == "grow"
     assert banner.ICON_MOTION["research"][0] == "experiment"
-    assert banner.ICON_MOTION["checklist"][0] == "check"
+    assert banner.STATIONS["b5"] == "check" and banner.ICON_MOTION["stop-b5"][0] == "check"
     for name, (_, windows) in banner.ICON_MOTION.items():
-        if name.startswith("cli"):
-            assert all(2 <= start < end <= 8 for start, end in windows)
-        if name.startswith("tools"):
-            assert all(8 <= start < end <= 16 for start, end in windows)
+        kind, _, target = name.partition("-")
+        if kind == "base":
+            assert all(0 <= start < end <= 2 for start, end in windows)
+        if kind in ("card", "stop"):
+            first, last = ROUTE_TIMES[target[0]]
+            assert all(first <= start < end <= last for start, end in windows)
+        if kind == "bc":  # Once for B, once for C.
+            assert [next(route for route, (first, last) in ROUTE_TIMES.items() if first <= start < end <= last)
+                    for start, end in windows] == ["b", "c"]
     assert len({banner.icon_css() for _ in banner.LOCALES}) == 1
 
 
@@ -112,30 +126,42 @@ def test_icon_movement_has_a_specific_learning_meaning_and_shared_timing():
 def test_dark_roadmap_uses_the_same_station_labels_and_app_entry(locale):
     dark = load("build_dark_roadmap", "build-dark-roadmap.py")
     labels = dark.LABELS[locale]
-    numbers = set(banner.WINDOWS) - {"base", "s5", "s8"}
-    assert set(labels["stops"]) == numbers
+    numbers = set(banner.WINDOWS) - {"base", "bc", "s8"}
+    assert set(labels["stops"]) == set(banner.STATIONS) == numbers
+    assert dark.STOPS == {
+        route: tuple(banner.STATIONS[stop] for stop in stops if stop in numbers) for route, stops in banner.ROUTES.items()
+    }
     rendered = ET.fromstring(dark.render(locale))
     lines = [node.text for node in rendered.iter(SVG + "text")]
-    for label in (*labels["stops"].values(), *labels["s5"], *labels["s8"], labels["roles"]):
+    circles = [labels[name] for name in ("base", "bc", "hub")]
+    for label in (*labels["stops"].values(), *(row for circle in circles for row in circle["rows"]),
+                  labels["base"]["note"], labels["roles"], labels["subtitle"]):
         assert label in lines
-    # Each route is named once at the fork. The three tips apply to both.
-    tips = labels["steps"]
-    assert len(tips) == len(set(tips)) == 3
-    assert " · ".join(tips) in lines
-    assert "app" in labels["terminal"][1].lower()
-    for route in ("terminal", "build"):
-        heading = labels[route][0].split(" — ")[0]
-        assert sum(line.startswith(heading + " — ") for line in lines) == 1
-        assert not any(tip.startswith(heading + " ") for tip in tips)
-    assert lines.count(labels["shared"]) == 2
+    # Every stop shows its number, and each route and shared circle is named once.
+    assert all(lines.count(number.upper()) == 1 for number in numbers)
+    assert all(lines.count(circle["title"]) == 1 for circle in circles)
+    assert list(labels["cards"]) == list(banner.ROUTES)
+    for route, (heading, purpose) in labels["cards"].items():
+        name = heading.split(" — ")[0]
+        assert name.endswith(route.upper()) and purpose
+        assert [line for line in lines if line.startswith(name + " — ")] == [heading]
+    # Route A starts on a phone. It must not look like it needs a terminal.
+    phone = {"zh-TW": "手機", "zh-Hans": "手机", "en": "phone"}[locale]
+    assert phone in labels["cards"]["a"][1]
 
 
-def test_small_traditional_chinese_cursor_crop_covers_its_left_edge():
-    # Independent visual review found this white edge left stationary at 2.46s.
-    index = list(banner.ICON_MOTION).index("cli-small")
-    x, y, w, h = banner.ICONS["zh-TW"][index]
-    assert x < 60 < x+w and y <= 562 < y+h  # Include a one-pixel left margin.
-    assert x+w == 77  # Do not grow toward the terminal circle's right edge.
+@pytest.mark.parametrize("locale", banner.LOCALES)
+def test_terminal_cursor_crop_covers_its_edges(locale):
+    # Independent visual review once found a white cursor edge left stationary.
+    x, y, w, h = dict(zip(banner.ICON_MOTION, banner.icon_boxes(locale), strict=True))["card-b"]
+    with Image.open(io.BytesIO(banner.read_art(locale))) as source:
+        art = source.convert("L")
+    badge = art.getpixel((x, y))
+    cursor = [(i, j) for i in range(x, x+w) for j in range(y, y+h) if art.getpixel((i, j)) > badge + 25]
+    assert cursor
+    # A one-pixel margin on every side, so the prompt sign and the cursor's edges stay whole.
+    assert x < min(i for i, _ in cursor) and max(i for i, _ in cursor) < x+w-1
+    assert y < min(j for _, j in cursor) and max(j for _, j in cursor) < y+h-1
 
 
 def test_three_locales_share_graph_topology_and_timing_on_original_art():
@@ -144,16 +170,17 @@ def test_three_locales_share_graph_topology_and_timing_on_original_art():
     # Preserve them, rather than redrawing their layout to force pixel parity.
     for tree, locale in zip(variants, banner.LOCALES, strict=True):
         assert [p.attrib["id"] for p in tree.iter(SVG + "path")] == [f"edge-{row[0]}" for row in banner.EDGES]
-        assert len(banner.NODES[locale]) == len(banner.WINDOWS)
+        assert set(banner.geometry(locale)[0]) == set(banner.WINDOWS)
     styles = [re.sub(r'offset-path:path\("[^"]+"\);', '', tree.find(SVG + "style").text) for tree in variants]
     assert styles[0] == styles[1] == styles[2]
     assert [name for name, route, *_ in banner.EDGES if route == "a"] == [
-        "a-entry", "a1-a2", "a2-s5", "s5-a3", "a3-s8"]
+        "a-entry", "a1-a2", "a2-a3", "a3-a4", "a4-s8"]
     assert [name for name, route, *_ in banner.EDGES if route == "b"] == [
-        "b-entry", "s3-s4", "s4-s5", "s5-s6", "s6-s7", "s7-s75", "s75-s8"]
-    windows = {"common": (0, 2), "a": (2, 8), "b": (8, 16)}
+        "b-entry", "b1-b2", "b2-b3", "b3-b4", "b4-bc", "bc-b5", "b5-s8"]
+    assert [name for name, route, *_ in banner.EDGES if route == "c"] == [
+        "c-entry", "c1-c2", "c2-c3", "c3-bc", "bc-c4", "c4-s8"]
     for _, route, start, end in banner.EDGES:
-        assert windows[route][0] <= start < end <= windows[route][1]
+        assert ROUTE_TIMES[route][0] <= start < end <= ROUTE_TIMES[route][1]
     for current, following in zip(banner.EDGES, banner.EDGES[1:]):
         assert current[3] <= following[2]  # One dot at a time; No dot at the end.
 

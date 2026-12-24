@@ -1,4 +1,4 @@
-"""Stage 6 練習 2：Vector DB（ChromaDB）— Path A（本機、$0）。
+"""C2 練習 2：存進向量資料庫，按意思找 — 本機版（ChromaDB、$0）。
 
 把 embedding 存進 Chroma、做 semantic query、對照 keyword search。
 
@@ -93,9 +93,10 @@ def semantic_query(collection: Any, query: str, top_k: int = 3) -> list[dict]:
 
 
 def keyword_query(docs: list[dict], query: str, top_k: int = 3) -> list[dict]:
-    """簡化 keyword search（substring match、無 BM25）。"""
-    q = query.lower()
-    matches = [d for d in docs if any(w in d["text"].lower() for w in q.split() if len(w) > 2)]
+    """簡化 keyword search（substring match、無 BM25）。中文的詞用空格隔開。"""
+    # 略過 to、in 這種短英文字；「票價」這種兩個字的中文詞要留著。
+    words = [w for w in query.lower().split() if len(w) > 2 or not w.isascii()]
+    matches = [d for d in docs if any(w in d["text"].lower() for w in words)]
     return matches[:top_k]
 
 

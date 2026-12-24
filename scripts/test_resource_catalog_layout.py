@@ -32,8 +32,15 @@ def resource_catalog(text: str, stem: str) -> str:
     bodies = re.findall(r"<tbody>(.*?)</tbody>", table, re.S)
     assert len(bodies) == len(groups)
     for body, expected in zip(bodies, groups):
-        categories = re.findall(r'<th scope="rowgroup" rowspan="(\d+)" align="center" valign="middle" width="80">[^<]+</th>', body)
-        assert categories == [str(expected)], "Keep exactly one real merged category"
+        categories = re.findall(
+            r'<th scope="rowgroup" rowspan="(\d+)" align="center" valign="middle" '
+            r'width="(\d+)">[^<]+</th>', body,
+        )
+        assert len(categories) == 1, "Keep exactly one real merged category"
+        span, width = categories[0]
+        assert span == str(expected)
+        # The longer course labels need extra room on GitHub desktop.
+        assert width == ("144" if stem == "resources/courses" else "80")
         rows = re.findall(r"<tr>(.*?)</tr>", body, re.S)
         assert len(rows) == expected
         for row in rows:
@@ -73,7 +80,7 @@ def test_catalog_mirrors_keep_url_order_ratings_names_and_group_order(stem):
 
 
 @pytest.mark.parametrize("stem", CATALOGS)
-@pytest.mark.parametrize("mutation", ("field", "rating", "category", "closed", "owner", "break"))
+@pytest.mark.parametrize("mutation", ("field", "rating", "category", "width", "closed", "owner", "break"))
 def test_catalog_validation_rejects_lost_or_hidden_information(stem, mutation):
     text = (ROOT / f"{stem}.md").read_text(encoding="utf-8")
     # Other tables may precede this catalog and use row groups of their own.
@@ -85,6 +92,9 @@ def test_catalog_validation_rejects_lost_or_hidden_information(stem, mutation):
         changed = re.sub(r'<span data-field="rating">.*?</span>', "", text, count=1, flags=re.S)
     elif mutation == "category":
         broken = re.sub(r'rowspan="\d+"', 'rowspan="999"', catalog, count=1)
+        changed = text.replace(catalog, broken, 1)
+    elif mutation == "width":
+        broken = re.sub(r'width="\d+"', 'width="1"', catalog, count=1)
         changed = text.replace(catalog, broken, 1)
     elif mutation == "closed":
         start = text.index('<div class="reader-resource-catalog"')

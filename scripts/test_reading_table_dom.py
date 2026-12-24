@@ -24,6 +24,10 @@ def test_reading_table_dom(tmp_path):
     shutil.copyfile(script, tmp_path / script.name)
     page = tmp_path / "tables.html"
     page.write_text("""<!doctype html><meta charset="utf-8">
+<style>
+html { overflow-anchor: none; }
+#later:not([data-reading-table]) { height: 480px; }
+</style>
 <article class="md-typeset">
 <table id="plain"><thead><tr><th></th><th>用途</th><th>限制</th></tr></thead>
 <tbody><tr><td>A</td><td><a href="#example">Read</a></td><td>Ask</td></tr></tbody></table>
@@ -34,6 +38,8 @@ def test_reading_table_dom(tmp_path):
 <tbody><tr><td>1</td><td>2</td></tr></tbody></table>
 <table id="complex"><thead><tr><th>A</th><th>B</th><th>C</th></tr></thead>
 <tbody><tr><td colspan="2">AB</td><td>C</td></tr></tbody></table>
+<h2 id="track-b-project">Build your own</h2>
+<div style="height: 200vh"></div>
 </article>
 <script>const document$ = {subscribe(fn) { this.onPage = fn; }};</script>
 <script src="reading-tables.js"></script>
@@ -46,7 +52,17 @@ document$.onPage();
 const first = get('plain').outerHTML;
 next.id = 'later';
 get('pair').after(next);
+// Instant navigation scrolls to the fragment before narrow tables change height.
+const destination = get('track-b-project');
+location.hash = destination.id;
+destination.scrollIntoView();
+window.scrollBy(0, -64);
+const before = destination.getBoundingClientRect().top;
 document$.onPage();
+const after = destination.getBoundingClientRect().top;
+if (Math.abs(before - 64) > 1 || Math.abs(after - before) > 1) {
+    throw new Error("Fragment moved from " + before + " to " + after);
+}
 if (get('plain').outerHTML === first && labels(get('plain')) === '用途,限制' &&
     get('plain').querySelector('a').textContent === 'Read' &&
     labels(get('group')) === 'Tool,Use,Tool,Use' &&

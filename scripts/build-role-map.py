@@ -1,35 +1,31 @@
 #!/usr/bin/env python3
-"""Add restrained icon motion to the existing role illustrations, not new art."""
+"""Animate the role picture: one icon moves at a time, everything else stays still.
+
+``node scripts/build-lesson-diagrams.cjs branch-decision-tree`` draws the three PNG files.
+This script wraps each one in an SVG and adds the motion.
+"""
 from __future__ import annotations
 
 import argparse
 import base64
-import hashlib
 from html import escape
 import io
 from pathlib import Path
 from statistics import median
-import subprocess
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE_COMMIT = "20dc3fb50e3cc605c28d1847701b467f7300e477"
 NS = "{http://www.w3.org/2000/svg}"
-# The same five illustrations and card positions are used for all translations.
+SIZE = (1672, 941)
+# The same five cards and icon positions are used for all translations.
 LOCALES = {
-    "zh-TW": ("", (1600, 900), "你想先試哪件事？", "依需求選讀。核對論文、比對文件修改、設計影子實驗、整理會議待辦或寫提醒草稿。"),
-    "en": (".en", (1600, 900), "What would you like to try first?", "Check answers against a paper, review an edit, plan a shadow experiment, list meeting tasks or draft a reminder."),
-    "zh-Hans": (".zh-Hans", (1600, 900), "你想先试哪件事？", "按需选读。核对论文、对比文档修改、设计影子实验、整理会议待办或写提醒草稿。"),
-}
-SOURCE_HASH = "3a20cc84ee4b3cb0d415e3f8cf8a2778a97ac7c92c72db7c8b44248338fec50c"
-ART_HASHES = {
-    "zh-TW": "7acdae1eef5d200070c7d7917a789247d0d8617360957e099329d653aa5db168",
-    "en": "c83bf63e585587f1d7bbe614db7766cbb1ee9321e8215eabc931cd6841cbb1cc",
-    "zh-Hans": "349d166b181cbdaba2b752ae9fbab30eecb1a525cca49c1c3c71e567942651f6",
+    "zh-TW": ("", "你想先試哪件事？", "依需求選讀。核對文獻回顧裡的數字、改一句專案說明、設計影子實驗、整理會議待辦或寫提醒草稿。"),
+    "en": (".en", "What would you like to try first?", "Check a number in a literature review, edit one line, plan a shadow experiment, list meeting tasks or draft a reminder."),
+    "zh-Hans": (".zh-Hans", "你想先试哪件事？", "按需选读。核对文献回顾里的数字、改一句项目说明、设计影子实验、整理会议待办或写提醒草稿。"),
 }
 ROLES = ("research", "developer", "teacher", "knowledge", "everyday")
-# Crops include a small paper margin, but never the adjacent labels or borders.
-ICONS = [(146,446,81,90), (445,451,111,84), (748,453,102,81), (1059,450,84,84), (1363,464,96,66)]
+# Crops include a small white margin, but never the name below or the card border.
+ICONS = [(96 + 322 * i, 451, 192, 192) for i in range(5)]
 # One meaningful gesture per role, one role at a time. 16–18 seconds is still.
 POSES = (
     ((0, "rotate(0deg)"), (.35, "rotate(-5deg)"), (.7, "rotate(4deg)"), (1, "rotate(0deg)")),
@@ -65,21 +61,15 @@ def asset_path(locale, extension):
     return ROOT / f"resources/diagrams/branch-decision-tree{LOCALES[locale][0]}.{extension}"
 
 
-def import_original(locale):
+def encode(locale):
+    """The PNG as lossless WebP, so the moving picture and the still one are the same."""
     from PIL import Image
 
-    relative = asset_path("zh-TW", "png").relative_to(ROOT).as_posix()
-    data = subprocess.check_output(["git", "show", f"{SOURCE_COMMIT}:{relative}"], cwd=ROOT)
-    if hashlib.sha256(data).hexdigest() != SOURCE_HASH:
-        raise ValueError(f"Unexpected source artwork: {locale}")
-    labelled = subprocess.check_output(
-        ["node", ROOT / "scripts/roadmap-labels.cjs", "roles", locale], input=data
-    )
-    with Image.open(io.BytesIO(labelled)) as source:
-        if source.size != LOCALES[locale][1]:
-            raise ValueError("Unexpected source canvas")
+    with Image.open(asset_path(locale, "png")) as source:
+        if source.size != SIZE:
+            raise ValueError(f"Unexpected picture size: {locale}")
         output = io.BytesIO()
-        source.save(output, format="WEBP", quality=95, method=6)
+        source.convert("RGB").save(output, format="WEBP", lossless=True, quality=100, method=6)
     return output.getvalue()
 
 
@@ -87,25 +77,22 @@ def read_art(locale):
     root = ET.fromstring(asset_path(locale, "svg").read_text(encoding="utf-8"))
     art = root.find(NS + "image")
     if art is None:
-        raise ValueError("Missing original art")
+        raise ValueError("Missing picture")
     prefix, payload = art.attrib["href"].split(",", 1)
     if prefix != "data:image/webp;base64":
         raise ValueError("Expected embedded WebP")
-    data = base64.b64decode(payload, validate=True)
-    if hashlib.sha256(data).hexdigest() != ART_HASHES[locale]:
-        raise ValueError(f"Changed original artwork: {locale}")
-    return data
+    return base64.b64decode(payload, validate=True)
 
 
 def build_svg(locale, art):
     from PIL import Image
 
-    _, (width, height), title, description = LOCALES[locale]
+    _, title, description = LOCALES[locale]
+    width, height = SIZE
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" lang="{locale}" role="img" aria-labelledby="title desc">',
              f'<title id="title">{escape(title)}</title><desc id="desc">{escape(description)}</desc>',
-             f'<metadata>Original artwork: {SOURCE_COMMIT}; WebP quality 95; icon motion only. Localized exercises from roadmap-labels.cjs.</metadata>',
              f'<style>{animation_css()}</style>',
-             f'<image id="original-art" width="{width}" height="{height}" href="data:image/webp;base64,{base64.b64encode(art).decode("ascii")}"/>']
+             f'<image id="picture" width="{width}" height="{height}" href="data:image/webp;base64,{base64.b64encode(art).decode("ascii")}"/>']
     with Image.open(io.BytesIO(art)) as source:
         source = source.convert("RGB")
         for role, (x, y, w, h) in zip(ROLES, ICONS, strict=True):
@@ -116,7 +103,7 @@ def build_svg(locale, art):
                 f'<defs><clipPath id="clip-{role}"><rect x="{x}" y="{y}" width="{w}" height="{h}"/></clipPath></defs>'
                 f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{paper}"/>'
                 f'<g transform="translate({cx} {cy})"><g class="role-motion move-{role}">'
-                f'<g transform="translate({-cx} {-cy})" clip-path="url(#clip-{role})"><use href="#original-art"/></g>'
+                f'<g transform="translate({-cx} {-cy})" clip-path="url(#clip-{role})"><use href="#picture"/></g>'
                 '</g></g></g>')
     return "\n".join(parts + ["</svg>"]) + "\n"
 
@@ -124,26 +111,16 @@ def build_svg(locale, art):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--locale", choices=LOCALES)
-    parser.add_argument("--import-original", action="store_true")
-    parser.add_argument("--png", action="store_true")
-    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--check", action="store_true", help="change nothing; fail when an SVG is out of date")
     args = parser.parse_args()
-    if args.check and (args.import_original or args.png):
-        parser.error("--check is read-only")
     for locale in [args.locale] if args.locale else LOCALES:
-        art = import_original(locale) if args.import_original else read_art(locale)
-        expected = build_svg(locale, art)
         path = asset_path(locale, "svg")
-        if args.check:
-            if path.read_text(encoding="utf-8") != expected:
-                raise SystemExit(f"Regenerate {path.name}")
-        else:
-            path.write_text(expected, encoding="utf-8", newline="\n")
-        if args.png:
-            from PIL import Image
-            with Image.open(io.BytesIO(art)) as source:
-                source.save(asset_path(locale, "png"), format="PNG", optimize=True)
-        print(locale, hashlib.sha256(art).hexdigest(), "checked" if args.check else "generated")
+        svg = build_svg(locale, read_art(locale) if args.check else encode(locale))
+        if not args.check:
+            path.write_text(svg, encoding="utf-8", newline="\n")
+        elif path.read_text(encoding="utf-8") != svg:
+            raise SystemExit(f"Regenerate {path.name}")
+        print(locale, "checked" if args.check else "generated")
 
 
 if __name__ == "__main__":

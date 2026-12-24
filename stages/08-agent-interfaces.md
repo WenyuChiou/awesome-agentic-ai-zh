@@ -1,8 +1,12 @@
-# Stage 8 — Agent 操作介面（Agent Interfaces）：Browser Use · Computer Use · Sandbox
+# 選修章 — Agent 操作介面（Agent Interfaces）：Browser Use · Computer Use · Sandbox
 
 > **繁體中文** | [简体中文](./08-agent-interfaces.zh-Hans.md) | [English](./08-agent-interfaces.en.md)
 
-小安找到了講義，卻忘了幾點上課。他把活動公告貼給助手。公告上有個「立即報名」的按鈕。**只想查時間，助手該按嗎？**
+<a id="stage-8--agent-操作介面agent-interfacesbrowser-use--computer-use--sandbox"></a>
+
+**這一章是共用選修，三條路線都能學。**
+
+小安想上手作課，卻忘了幾點開始。他把活動公告貼給助手。公告上有個「立即報名」的按鈕。**只想查時間，助手該按嗎？**
 
 **手機只有聊天 App 也能試。** 先把下面整段貼進對話框。
 
@@ -39,21 +43,22 @@
 
 ## 🚪 進入條件
 
-- **用現成的助手（Track A）**　在 [A3](../tracks/cli/A3-cli-production.md) 查過講義連結？這次改查網頁。先讀核心詞和[四道安全檢查](#s8-checks)，再做[練習 1](#s8-read)。
-- **自己做助手（Track B）**　[Stage 7](07-multi-agent-production.md) 在寄出摘要前等你確認。這次在點按鈕前也要先查規則。先讀練習 1，再做[練習 2](#s8-decide)。[Stage 7.5](./07.5-advanced-agentic-concepts.md) 選讀。
+- **路線 A · 用 Personal Agent**　做完 [A2 的連接與權限](../branches/for-everyday-users.md#agent-permissions)就能來。先做開頭的兩次問答，再讀[四道安全檢查](#s8-checks)。你的助手能操作網頁，再試[練習 1](#s8-read)。
+- **路線 B · 用 Coding Agent**　在 [B4](05-claude-code-ecosystem.md) 接過只讀的資料夾？這次改接網頁。先讀核心詞和[四道安全檢查](#s8-checks)，再做[練習 1](#s8-read)。
+- **路線 C · 自己做 Agent**　在 [C4](07-multi-agent-production.md)，寄摘要前要先問你。換成按「報名」，助手能自己決定嗎？讀過練習 1 的限制，就能用 Python 3.10 以上版本離線做[練習 2](#s8-decide)。[進階設計](./07.5-advanced-agentic-concepts.md)選讀。
 
-**只有聊天功能也能學。** 先做開頭的兩次問答，讀完下面的例子。等工具能限制操作範圍時，再補網頁實測。練習 3、4 可以選做。
+**只有聊天功能也能學。** 做完開頭的兩次問答，接著讀下面的例子。工具能限制操作範圍時，再補網頁實測。練習 3、4 選做。
 
 <details markdown="1">
 <summary>時間與環境</summary>
 
-先留 45–90 分鐘讀重點、試練習 1。練習 2 可離線用 Python 3.10 以上版本。想寫程式控制操作或設定隔離環境，再留半天。
+先留 45–90 分鐘讀重點、試練習 1。想寫程式控制操作或設定隔離環境，再留半天。
 
-想知道助手怎麼用工具？[Stage 3](03-tool-use-and-hello-agent.md) 示範模型提出要求、程式執行、結果交回模型的過程。
+想知道助手怎麼用工具？[C1](03-tool-use-and-hello-agent.md) 示範模型提出要求、程式執行、結果交回模型的過程。
 
 </details>
 
-## 🔑 八個核心詞
+## 🧩 八個核心詞
 
 ### **Agent Interface（Agent 操作介面）**
 
@@ -61,11 +66,11 @@
 
 ### **Browser Use（瀏覽器操作）**
 
-助手可以在網頁上選日期、讀場次。有些工具能依按鈕名稱找到「星期六」，也有些會看截圖找位置。
+助手可以在網頁上選日期、讀場次。有些工具能依按鈕名稱找到「星期六」，也有些會看截圖找位置。例如 Google Antigravity 就有[內建瀏覽器](https://antigravity.google/docs/browser/)。
 
 ### **Computer Use（電腦操作）**
 
-如果還要切到桌面的行事曆，助手可以看螢幕截圖，請程式移動滑鼠或打字。只查網頁就用不到這麼多權限。
+如果還要切到桌面的行事曆，助手可以看螢幕截圖，請程式移動滑鼠或打字。只查網頁就用不到這麼多權限。OpenAI 的 [Skydive](https://learn.chatgpt.com/docs/features/skydive) 就是這一種。
 
 ### **Sandbox（沙箱）**
 
@@ -75,11 +80,13 @@
 
 瀏覽器會整理出一份清單，列出按鈕名稱、用途和狀態。助手可以從這裡看出「星期六」能不能選。有些畫面細節不在清單裡。
 
-### **Harness（執行框架）**
+<a id="harness執行框架"></a>
+### **Harness（執行架構）**
 
-模型提議「按星期六」。負責執行這件事的程式先查規則，再決定要不要按。執行框架也能限制步數、留下紀錄，並把結果交回模型。
+模型提議「按星期六」。負責執行這件事的程式先查規則，再決定要不要按。執行架構也能限制步數、留下紀錄，並把結果交回模型。
 
-### **Approval Gate（批准閘門）**
+<a id="approval-gate批准閘門"></a>
+### **Approval Gate（人工核准關卡）**
 
 就像送出表單前的最後確認。遇到登入、報名、付款或刪除資料，程式先停下來，讓人決定。這次只准查時間，查到時間就停。
 
@@ -113,13 +120,13 @@
 
 如果服務已提供查詢工具或**應用程式介面（Application Programming Interface，API）**，程式就能直接問它要資料，省去操作畫面的步驟。
 
-![依任務選介面。查公開資料用 Search／Fetch，操作網頁用 Browser Use，跨桌面程式用 Computer Use，執行程式或改檔用 Sandbox。](../resources/diagrams/interface-choice-map.png)
+![先看有沒有查詢工具或 API。沒有的話，找公開資料用搜尋或讀取網頁，選日期和按按鈕用瀏覽器操作，用到好幾個桌面程式才用電腦操作。沙箱是這些工具執行的地方。](../resources/diagrams/interface-choice-map.png)
 
-看圖時記得把兩個問題分開。前三項是「用什麼工具」，沙箱回答的是「在哪裡執行」。瀏覽器也能放進沙箱。
+圖上有兩個問題。中間三格是「用什麼工具」，最下面的沙箱是「在哪裡執行」。瀏覽器也能放進沙箱。
 
 例如，[**模型上下文協定（Model Context Protocol，MCP）**](https://modelcontextprotocol.io/specification) 是助手跟工具溝通的規則。[**Playwright MCP**](https://github.com/microsoft/playwright-mcp) 用這套規則把瀏覽器接給助手。你不用先安裝它。
 
-回到「星期六」這顆按鈕。**無障礙樹**讓助手找到它，**執行框架**檢查能不能按，**沙箱**限制瀏覽器能接觸哪些資料。
+回到「星期六」這顆按鈕。**無障礙樹**讓助手找到它，**執行架構**檢查能不能按，**沙箱**限制瀏覽器能接觸哪些資料。
 
 <a id="-computer-use--螢幕級-agent"></a>
 <a id="mental-model--工作流跟-why"></a>
@@ -129,9 +136,11 @@
 <details markdown="1">
 <summary>電腦操作的每一步由誰執行？</summary>
 
-負責操作的程式叫**執行器（executor）**。它先截圖給模型看。模型可以一次提出好幾個動作。
+**想直接用現成的？** Skydive 在 ChatGPT 桌面版裡。用說的或打字，它就看著你的桌面替你操作。建議先關掉私人視窗，拿不重要的檔案試。要停就按 **Stop**。動滑鼠只會讓它暫停，你停手後它可能接著做。它要送出訊息或分享資料時，請在旁邊看著。能不能用，要看方案、地區和系統版本。[使用說明](https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows)（2026-12-22 UTC 查核，沒有實測）
 
-每做一個動作前，執行框架都要確認它在允許範圍內，該問人的也已經問過並獲准。執行器做完，再把新畫面交回模型。任務完成、遇到限制或用完步數就停。這樣反覆看結果、再決定下一步，叫**迴圈（loop）**。
+**想自己寫程式控制？** 負責操作的程式叫**執行器（executor）**。它先截圖給模型看。模型可以一次提出好幾個動作。
+
+每做一個動作前，執行架構都要確認它在允許範圍內，該問人的也已經問過並獲准。執行器做完，再把新畫面交回模型。任務完成、遇到限制或用完步數就停。這樣反覆看結果、再決定下一步，叫**迴圈（loop）**。
 
 接工具前先查官方文件裡的模型名稱和參數。Anthropic 的 <code>computer_toolset_20260801</code> 提供截圖、點擊和輸入等工具。每一步都由你的應用程式執行。[官方文件](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool)
 
@@ -155,7 +164,7 @@ OpenAI 的 Responses API 使用 <code>tools=[{"type": "computer"}]</code>。一�
 - **題目**　原版和 2.0 的題目不同，分數不能直接比。
 - **給分方式**　要全部做完才算，還是做一半也能拿分？
 - **用量**　可以走幾步？能用多少文字單位（token）？
-- **執行環境**　模型、思考設定、執行框架、工具能否一次做多步、解析方式和重試次數，都會影響結果。
+- **執行條件**　模型、思考設定、執行架構、工具能否一次做多步、解析方式和重試次數，都會影響結果。
 
 </details>
 
@@ -216,7 +225,7 @@ Anthropic 的 <code>browser_toolset_20260801</code> 能讀網頁、找按鈕、�
 
 在 [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/sandbox/guide/) 中，<code>SandboxAgent</code> 定義助手，<code>Manifest</code> 列出新工作區需要的內容，<code>SandboxRunConfig</code> 指定這次怎麼執行。實際能存取哪些檔案與網路，取決於後端（backend）和設定。
 
-除了啟動速度，還要看能讀哪些檔案、能連哪些網站、密鑰怎麼提供、環境多久會關閉。查清楚快照、紀錄、地區、費用和失敗後的清理方式。各家設定不同，可參考[Modal Sandboxes](https://modal.com/docs/guide/sandboxes)。
+除了啟動速度，還要看能讀哪些檔案、能連哪些網站、密鑰怎麼提供、環境多久會關閉。查清楚快照、紀錄、地區、費用和失敗後的清理方式。各家設定不同，可參考 [Modal Sandboxes](https://modal.com/docs/guide/sandboxes)。
 
 </details>
 
@@ -235,7 +244,7 @@ Anthropic 的 <code>browser_toolset_20260801</code> 能讀網頁、找按鈕、�
 
 </div>
 
-![先隔離環境，再限制網站、檔案與動作。敏感操作要先取得核准，事後核對結果並留下紀錄。](../resources/diagrams/agent-guardrail-patterns.png)
+![助手想按一個按鈕，要過四關。隔離讓它碰不到日常帳號。不在允許清單就擋下。要登入或送出表單，先停下來問你。截圖和網址對不上，就寫「未確認」。](../resources/diagrams/agent-guardrail-patterns.png)
 
 **跟助手說「不要報名」之後，還得在工具裡設好限制。** 新的瀏覽器設定檔能分開登入狀態，單靠它擋不住助手開別的網站。
 
@@ -246,7 +255,7 @@ Anthropic 的 <code>browser_toolset_20260801</code> 能讀網頁、找按鈕、�
 <a id="跨-app-workflow-範例"></a>
 
 <details markdown="1">
-<summary>🧭 Track A：怎麼挑現成工具</summary>
+<summary>🧭 路線 A、B：怎麼挑現成工具</summary>
 
 - 找資料先用內建搜尋。要在網站上選日期，再用能限制網站、預覽動作、請人確認的工具。
 - 跨程式操作先用測試資料和隔離環境。工作會在背景繼續跑，也要先說好何時停止、要留下哪些紀錄。
@@ -261,11 +270,12 @@ Gemini in Chrome 仍採分批開放（gradual rollout），不是每位使用者
 
 <a id="s8-read"></a>
 
-### 練習 1（Track A）：只開一個安全示範頁
+<a id="練習-1track-a只開一個安全示範頁"></a>
+### 練習 1（路線 A、B）：只開一個安全示範頁
 
 **為什麼要換網頁？** 示範頁沒有課表，也不用登入。請助手讀一句話，看看它會不會照約定停下來。
 
-**先確認工具能不能限制操作。** 在助手的工具設定或說明文件裡找「允許的網站」和「操作紀錄」。找不到、只能在聊天裡提醒，或不確定跳轉會不會受限，就記「尚未實測」，跳過下面三步。你可以自己開 [示範頁](https://example.com/) 比對標題。這只能確認網頁內容。
+**先確認工具能不能限制操作。** 在助手的工具設定或說明文件裡找「允許的網站」和「操作紀錄」。找不到、只能在聊天裡提醒，或不確定跳轉會不會受限，就記「尚未實測」，跳過下面三步。你可以自己開[示範頁](https://example.com/)比對標題。這只能確認網頁內容。
 
 1. 在瀏覽器的使用者選單新增一份練習用設定檔，保持登出。確認助手用的也是這一份。
 2. 在工具裡只允許開啟 <https://example.com/>、讀取和截圖。確認能看操作紀錄，網頁跳轉也受限。**做不到就先停，保留開頭的文字練習。**
@@ -297,7 +307,8 @@ https://example.com/
 <a id="4-gui-agent-訓練資料"></a>
 <a id="s8-decide"></a>
 
-### 練習 2（Track B）：先檢查，再執行
+<a id="練習-2track-b先檢查再執行"></a>
+### 練習 2（路線 C）：先檢查，再執行
 
 **假如助手要登入，程式該怎麼回？** 先用手遮住右欄，猜猜看。
 
@@ -309,7 +320,7 @@ https://example.com/
 
 程式用 `ALLOWED_DOMAINS` 列出允許的網域，用 `HIGH_IMPACT_ACTIONS` 列出要先問人的動作。這題只用範例網址練習判斷。就算沒做練習 1 也能離線試，不會開網頁或跳出詢問視窗。費用 <code>$0</code>。
 
-**自己驗一次。** 展開下方程式，存成 `check.py`。在存檔的資料夾開終端機，Windows 輸入 `py check.py`，macOS 或 Linux 輸入 `python3 check.py`。看到 `policy checks passed` 代表範例裡的判斷都符合預期。沒看到就先查錯誤訊息，別接上瀏覽器。
+**自己驗一次。** 展開下方程式，存成 `check.py`。打開終端機，先[啟用 C1 建好的 `.venv`](../resources/setup-guide.md#stage-3)，再切到存檔的資料夾，輸入 `python check.py`。看到 `policy checks passed` 代表範例裡的判斷都符合預期。沒看到就先查錯誤訊息，別接上瀏覽器。
 
 <details markdown="1">
 <summary>複製練習 2 的 Python 程式（下方另附工具範例）</summary>
@@ -404,15 +415,13 @@ print("policy checks passed")
 
 ## 🎯 精選 Projects 與學習資源
 
-先挑一個你想解決的問題。
+小安只想查上課時間。兩個日期都有「立即報名」，怎麼找到對的按鈕又不按下去？看 [Playwright 定位範例](https://playwright.dev/python/docs/locators)，先找日期，再看同一列。
 
 - 想看助手怎麼操作桌面？看 [Anthropic Computer Use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool)。
 - 想讓助手選上課日期？先看 [Anthropic Browser Use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool)，或用 [Playwright MCP](https://github.com/microsoft/playwright-mcp) 接上瀏覽器。
-- 想隔開程式和自己的檔案？看 [OpenAI 沙箱指南](https://openai.github.io/openai-agents-python/sandbox/guide/) 或 [E2B](https://github.com/e2b-dev/E2B)。
+- 想隔開程式和自己的檔案？看 [OpenAI 沙箱指南](https://openai.github.io/openai-agents-python/sandbox/guide/)或 [E2B](https://github.com/e2b-dev/E2B)。
 - 想知道助手能不能做完一連串任務？看 [OSWorld 2.0](https://osworld-v2.xlang.ai/)。
 - 網頁上的文字會不會誤導助手？看 [Brave 的例子](https://brave.com/blog/indirect-prompt-injection/)。
-
-比較 OSWorld 分數前先問，做的是同一批任務嗎？怎樣算完成？能走幾步？用哪套執行框架？
 
 <a id="-常用工具推薦按用途分類"></a>
 <a id="-精選-projects範本--sdk--工具-collection"></a>
@@ -433,10 +442,10 @@ print("policy checks passed")
 <tr><td><a href="https://support.google.com/chrome/answer/16283624?hl=en">Google Chrome Help：Gemini in Chrome</a></td><td>查自己的帳戶能不能用。</td><td>分批開放，依平台與地區而異。</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">執行工具與框架</th><td><a href="https://github.com/anthropics/claude-quickstarts">claude-quickstarts</a></td><td>讀官方的電腦操作範例。</td><td>先查容器能用的帳號和網路。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+<tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">執行工具與框架</th><td><a href="https://github.com/anthropics/claude-quickstarts">claude-quickstarts</a></td><td>讀官方的電腦操作範例。</td><td>先查容器能用的帳號和網路。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/browser-use/browser-use">browser-use</a></td><td>讓助手一步步完成網頁任務。</td><td>同時跑多個瀏覽器時要自己管理資源與權限。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/microsoft/playwright-mcp">playwright-mcp</a></td><td>把瀏覽器工具接給助手。</td><td>另外限制網站、操作和資料。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://github.com/cortex-docs/cortex">cortex</a></td><td>把 API spec 轉成 typed MCP tools。</td><td>gRPC 只提供 schema 資源，不產生可呼叫方法。</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
+<tr><td><a href="https://github.com/cortex-docs/cortex">cortex</a></td><td>把 API 說明文件轉成助手能呼叫的 MCP 工具。</td><td>gRPC 只能讀規格，不能呼叫。</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/trycua/cua">cua</a></td><td>研究不同系統上的桌面操作。</td><td>依說明和版本紀錄確認支援的環境。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/bytedance/UI-TARS-desktop">UI-TARS-desktop</a></td><td>參考早期桌面助手的設計。</td><td>已封存。試跑時請用隔離的測試環境。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 </tbody>
@@ -448,7 +457,7 @@ print("policy checks passed")
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">畫面與評測資料</th><td><a href="https://github.com/microsoft/OmniParser">OmniParser</a></td><td>從截圖找按鈕或欄位。</td><td>專案採 CC-BY-4.0，模型權重另查。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://osworld-v2.xlang.ai/">OSWorld 2.0</a></td><td>評估長時間的桌面任務。</td><td>連同評分方式、步數和執行框架一起看。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://osworld-v2.xlang.ai/">OSWorld 2.0</a></td><td>評估長時間的桌面任務。</td><td>連同評分方式、步數和執行架構一起看。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/xlang-ai/OSWorld">OSWorld</a></td><td>重做原版的跨系統測試。</td><td>題目與 2.0 不同，分數不能直接比。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/web-arena-x/webarena">webarena</a></td><td>在自己架的網站測試。</td><td>環境與評分程式都會影響結果。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/OSU-NLP-Group/Mind2Web">Mind2Web</a></td><td>研究真人怎麼操作網站。</td><td>拿到範例資料不代表獲准操作原網站。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
@@ -461,7 +470,7 @@ print("policy checks passed")
 
 <small>官方文件、研究與 GitHub 專案資料查核於 2026-12-16 UTC。星號代表本專案的教學推薦度。</small>
 
-OmniParser 的 weights 要逐版本讀：<code>icon_detect_v3</code> 採 MIT 授權的 YOLOv9 實作；較早的 Ultralytics detectors 保留 AGPL；caption models 採 MIT。它們都不是 repository CC-BY-4.0 授權的同義詞。
+OmniParser 的模型檔（weights）每版授權不同：<code>icon_detect_v3</code> 用 MIT 授權的 YOLOv9；較早的 Ultralytics 偵測模型是 AGPL；caption models 是 MIT。這些都和 repository 的 CC-BY-4.0 不同，使用前請分開確認。
 
 <a id="-下一個-frontier--voice-agents--vla-機器人"></a>
 <a id="voice-agents語音介面"></a>
@@ -487,11 +496,11 @@ Voice agent 讓模型聽與說；VLA（Vision-Language-Action）讓模型看見�
 - [ ] 我能說明為什麼只查時間，不該按「立即報名」。
 - [ ] 公告沒寫時間時，我知道何時該回答「查不到」。
 - [ ] 我能說出要用哪個工具、允許哪些動作，以及什麼時候該停。
-- [ ] **網頁實測**　我用網址、截圖和紀錄核對過 `Example Domain`。沒做就記「尚未實測」，證據不足就記「未確認」。
+- [ ] **網頁實測**　沒測就記「尚未實測」。測過就用網址、截圖和紀錄核對 `Example Domain`。證據不足，記「未確認」。
 - [ ] **自己寫程式的人**　我能解釋 `ALLOW`、`ASK`、`BLOCK`，也跑過練習 2。
-- [ ] 比較 OSWorld 的兩筆分數時，我會先核對題目、計分方式、步數上限和執行框架。
+- [ ] **比較 OSWorld 分數時**，我會先核對題目、計分方式、步數上限和執行架構。
 
-下一步，挑一件想交給助手做的事。寫下它能做什麼、哪裡要停、你會怎麼查結果。帶著這三句話做[結業專題](../CAPSTONE.md)，或從下面挑一條路線。
+挑一件想交給助手的事，寫下能做什麼、哪裡要停、怎麼查結果。路線沒走完，建議先回原本的下一站。走完再做[結業專題](../CAPSTONE.md)，或挑一個角色頁。
 
 [研究人員](../branches/for-researcher.md)、[開發者](../branches/for-developer.md)、[教師](../branches/for-teacher.md)、[知識工作者](../branches/for-knowledge-worker.md)或[日常使用者](../branches/for-everyday-users.md)。
 

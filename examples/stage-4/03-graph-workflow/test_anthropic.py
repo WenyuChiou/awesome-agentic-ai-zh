@@ -1,4 +1,4 @@
-"""Path B 離線行為測試：檢查 Anthropic 設定，並用假模型跑共用圖。"""
+"""雲端版離線行為測試：檢查 Anthropic 設定，並用假模型跑共用圖。"""
 
 from __future__ import annotations
 

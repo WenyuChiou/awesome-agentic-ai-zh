@@ -6,15 +6,15 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOGS = {
-    "resources/cli-agents-guide": ((4, 5), ("entry", "audience", "models", "auth", "safety", "status", "sources")),
+    "resources/cli-agents-guide": ((6, 5), ("entry", "audience", "models", "auth", "safety", "status", "sources")),
     "tracks/cli/A2-cli-workflow": ((4, 4, 4, 2, 2), ("entry", "read", "when", "sources")),
     "tracks/cli/A3-cli-production": ((4, 6, 4, 3, 2), ("entry", "read", "when", "sources")),
 }
 LABELS = {
     "guide": {
-        "": ("現在適合誰：", "模型／provider 選擇：", "登入方式：", "安全起手式：", "狀態：", "官方來源："),
-        ".en": ("Who it currently suits:", "Model / provider choices:", "Sign-in method:", "Safe starting point:", "Status:", "Official sources:"),
-        ".zh-Hans": ("现在适合谁：", "模型 / provider 选择：", "登录方式：", "安全起手式：", "状态：", "官方来源："),
+        "": ("適合：", "可用模型：", "登入方式：", "先這樣用：", "狀態：", "來源："),
+        ".en": ("Best for:", "Models:", "Sign-in:", "Start safely:", "Status:", "Sources:"),
+        ".zh-Hans": ("适合：", "可用模型：", "登录方式：", "先这样用：", "状态：", "来源："),
     },
     "A2": {
         "": ("先看：", "適用：", "來源："),
@@ -22,9 +22,9 @@ LABELS = {
         ".zh-Hans": ("先看：", "适用：", "来源："),
     },
     "A3": {
-        "": ("先看什麼：", "何時使用：", "來源："),
-        ".en": ("Read first:", "When to use:", "Source:"),
-        ".zh-Hans": ("先看什么：", "何时使用：", "来源："),
+        "": ("先看：", "適用：", "來源："),
+        ".en": ("Read:", "Use for:", "Source:"),
+        ".zh-Hans": ("先看：", "适用：", "来源："),
     },
 }
 SUFFIXES = ("", ".en", ".zh-Hans")
@@ -37,7 +37,9 @@ def cli_catalog(text, stem, suffix):
     assert match, "Missing focusable, named catalog"
     table = match[1]
     assert table in re.sub(r"<details\b[^>]*>.*?</details>", "", text, flags=re.S), "Important catalog is hidden"
-    assert table.count('<th scope="col">') == 5
+    # The guide lists facts only. An empty rating column would be five columns for show.
+    columns = 4 if guide else 5
+    assert table.count('<th scope="col">') == columns
     bodies = re.findall(r"<tbody>(.*?)</tbody>", table, re.S)
     assert len(bodies) == len(groups)
     expected_labels = LABELS["guide" if guide else "A2" if "A2" in stem else "A3"][suffix]
@@ -46,7 +48,7 @@ def cli_catalog(text, stem, suffix):
         rows = re.findall(r"<tr>(.*?)</tr>", body, re.S)
         assert len(rows) == count
         for row in rows:
-            assert len(re.findall(r"<td\b[^>]*>", row)) == row.count("</td>") == 4
+            assert len(re.findall(r"<td\b[^>]*>", row)) == row.count("</td>") == columns - 1
             fields = re.findall(r'<div data-field="([^"]+)">(.*?)</div>', row, re.S)
             assert tuple(key for key, value in fields) == names
             entry = re.fullmatch(r'<strong>(.*?)</strong>', fields[0][1], re.S)
@@ -73,7 +75,8 @@ def test_cli_catalog_locales_share_urls_ratings_and_groups(stem):
     results = []
     for suffix in SUFFIXES:
         table = cli_catalog((ROOT / f"{stem}{suffix}.md").read_text(encoding="utf-8"), stem, suffix)
-        results.append((re.findall(r'href="([^"]+)"', table), re.findall(r'<span data-field="rating">(⭐+)</span>', table), re.findall(r'rowspan="(\d+)"', table)))
+        links = [re.sub(r"\.(?:en|zh-Hans)(?=\.md)", "", link) for link in re.findall(r'href="([^"]+)"', table)]
+        results.append((links, re.findall(r'<span data-field="rating">(⭐+)</span>', table), re.findall(r'rowspan="(\d+)"', table)))
     assert results[0] == results[1] == results[2]
 
 

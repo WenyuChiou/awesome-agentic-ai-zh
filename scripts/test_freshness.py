@@ -29,6 +29,15 @@ _SPEC.loader.exec_module(fr)
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 _REAL_CFG = fr.load_config(_REPO_ROOT)
 
+
+def test_stage1_retired_flash_is_distinct_from_stable_flash_lite():
+    for suffix in ("", ".zh-Hans", ".en"):
+        rel = f"stages/01-llm-basics{suffix}.md"
+        assert _scan("Gemini 3.5 Flash-Lite", _REAL_CFG, rel) == []
+        assert _scan("Gemini 3.5 Flash", _REAL_CFG, rel)
+        assert _scan("Gemini 3.5 Pro", _REAL_CFG, rel)
+
+
 # A minimal, self-contained R1 config so pattern tests don't drift with the real yml.
 _R1_CFG = {
     'stale_patterns': [{
@@ -197,6 +206,18 @@ def test_real_config_blocks_legacy_windsurf_entry_in_paradigm_mirrors():
     assert len(_scan(text, _REAL_CFG, rel="resources/agent-paradigms.zh-Hans.md")) == 1
 
 
+def test_real_config_accepts_only_the_current_opencode_installer():
+    # OpenCode 2 is the stable release. Its README installs from /v2/install; /install belongs to the 1.x README.
+    for page in ("resources/cookbook.md", "resources/cookbook.en.md", "resources/cookbook.zh-Hans.md"):
+        assert not _scan("curl -fsSL https://opencode.ai/v2/install | bash", _REAL_CFG, rel=page)
+        assert not _scan("npm install -g @opencode/cli", _REAL_CFG, rel=page)
+        assert _scan("curl -fsSL https://opencode.ai/install | bash", _REAL_CFG, rel=page)
+        assert _scan("npm install -g opencode-ai", _REAL_CFG, rel=page)
+        assert _scan("https://opencode.ai/v2/docs/skills", _REAL_CFG, rel=page)
+        assert _scan("https://opencode.ai/v2/install/docs/skills", _REAL_CFG, rel=page)
+    assert _scan("curl -fsSL https://opencode.ai/install | bash", _REAL_CFG, rel="tracks/cli/A1-cli-intro.md")
+
+
 def test_real_config_allows_supported_gpt_and_gemini_models():
     rel = "stages/01-llm-basics.en.md"
     assert _scan("Gemini 3.7 Flash remains fully supported.\n", _REAL_CFG, rel=rel) == []
@@ -363,7 +384,9 @@ def test_centering_only_wrappers_preserve_nearby_role_qualification():
 def test_unqualified_wrong_roles_still_fail_in_each_locale_with_original_lines():
     for suffix, claim in [(".en", "OpenRouter is a model and coding agent."),
                           ("", "OpenRouter 是模型，也是程式代理。"),
-                          (".zh-Hans", "Ollama 是程序代理。")]:
+                          ("", "Ollama 是程式開發助手。"),
+                          (".zh-Hans", "Ollama 是程序代理。"),
+                          (".zh-Hans", "Ollama 是程序开发助手。")]:
         text = '<div align="center" markdown="1">\n\n' + claim + "\n\n</div>\n"
         findings = _scan(text, _REAL_CFG, "branches/for-developer" + suffix + ".md")
         assert len(findings) == 1

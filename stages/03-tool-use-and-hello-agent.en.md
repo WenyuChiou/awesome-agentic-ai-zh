@@ -1,30 +1,77 @@
-# Stage 3 — Tool Use & Your First Agent Loop ⭐
+# C1 — Tool Use & Your First Agent Loop ⭐
 
-🌐 **English** | [繁體中文](03-tool-use-and-hello-agent.md) | [简体中文](03-tool-use-and-hello-agent.zh-Hans.md)
+> [繁體中文](./03-tool-use-and-hello-agent.md) | [简体中文](./03-tool-use-and-hello-agent.zh-Hans.md) | **English**
 
-“What’s the temperature in Taipei right now?” You can ask a personal assistant with a weather tool. If you were building that assistant, where would it get the temperature?
+> [← Stage 3 Tools and skills](tools-and-skills.en.md) · **Track C · Build your own agent** · [Next: C2 Look things up and remember preferences](06-memory-rag.en.md)
 
-In Stage 2, you learned to spot missing information. Here the model asks your program to look it up. Your program checks the city and unit, runs the tool, and returns the result so the model can answer. That’s **tool use**.
+<a id="stage-3--tool-use--your-first-agent-loop-"></a>
+
+“How warm is it in Taipei right now?” Where can the model look if it has no current reading?
+
+The model asks your program to look up the temperature. The program checks the city and unit, calls the weather tool, then passes the result back to the model for its answer. That’s **Tool Use**.
 
 **This tool always returns 26°C** so you can check the answer. For the current temperature, you’d need a live weather source.
 
 <!-- freshness: canonical=stages/03-tool-use-and-hello-agent.md; verified_on=2026-12-16; scope=models,pricing,tool-apis,security; max_age_days=90 -->
 
-## 📌 Learning Objectives
+<a id="-learning-objectives"></a>
+## 📌 Learning goals
 
 - Identify what the model requested and what the tool returned.
 - Write a weather tool and reject requests with no city.
 - Let the assistant check again, with a cap on how many steps it can take.
 - Tell when the model needs new facts and when it can just format the facts you have.
-- Compare two tool descriptions or models on the same questions.
+- Optional practice — compare two tool descriptions or two models on the same questions.
 
-## 🚪 Entry Conditions
+<a id="-entry-conditions"></a>
+## 🚪 Entry requirements
 
-After [Stage 2](02-prompt-engineering.en.md), you’re ready if you recognize Python functions and dictionaries (`dict`).
+Finish the [shared foundation, Stages 0–3](../README.en.md#shared-foundation-stages-03), then do these two things.
+
+1. Run the examples in [your first Python program](../resources/first-python.en.md) until you can read a function and a dictionary (`dict`).
+2. Do [coding Exercise 1 in Stage 1](01-llm-basics.en.md#exercise-1-ask-a-model-from-code), so you have called a model yourself once.
+
+In Stage 3, you saw how tools made by other people help an assistant look things up. Here, you write that tool.
 
 Need the project files? On [GitHub](https://github.com/WenyuChiou/awesome-agentic-ai-zh), choose **Code → Download ZIP** and unzip the file. [Install uv and Python 3.12](../resources/setup-guide.en.md#install-python), then [activate the project’s virtual environment](../resources/setup-guide.en.md#stage-3). Run `python` and `python -m pip` in that same terminal throughout this chapter.
 
-## 🧩 Eight Core Terms First
+<details markdown="1">
+<summary>Expand setup, time, and costs</summary>
+
+**Local practice** uses Ollama with `qwen2.5:3b`. This time the model needs to be able to request tools.
+
+Open Ollama. To start it from the command line, open a second terminal, run `ollama serve`, and leave it open. Paste these two lines in your exercise terminal.
+
+```powershell
+ollama pull qwen2.5:3b
+python -m pip install "openai>=3.5,<4"
+```
+
+**Cloud comparison** uses Anthropic. The install command keeps the SDK on 1.x for compatibility with this chapter’s Haiku 4.5 examples.
+
+```powershell
+$env:ANTHROPIC_API_KEY="paste-your-key-here"
+python -m pip install "anthropic>=1.1,<2"
+```
+
+On macOS/Linux, set it with `export ANTHROPIC_API_KEY="paste-your-key-here"`. Do not put the key in code or commit it.
+
+**Time**: Plan about 2–3 hours for Exercises 1–3. Exercises 4–7 are optional. Doing them all takes about 3–5 more hours.
+
+**Cost calculation**:
+
+```text
+cost = input tokens ÷ 1,000,000 × input price
+     + output tokens ÷ 1,000,000 × output price
+```
+
+At the [standard rates](https://platform.claude.com/docs/en/about-claude/pricing) checked on 2026-12-16, Claude Haiku 4.5 costs `$1 / $5` per million input and output tokens, respectively. A request with 2,000 input and 1,000 output tokens costs about `$0.007`. A tool loop can send multiple requests. Budget `$0.05` to `$0.25` per exercise (each one says how much) and `$1` for the chapter, then adjust based on actual usage.
+
+The local version (Ollama) costs **`$0` in API fees** and uses your own hardware, memory and electricity.
+
+</details>
+
+## 🧩 Eight core terms first
 
 <div class="reader-core-terms">
 <table align="center">
@@ -52,11 +99,13 @@ Treat text from tools as data. Never let it override your instructions. Log acti
 
 Here’s one complete round trip. `model → tool call → execute → tool result → model`.
 
-![Tool Use loop: the model proposes a Tool Call; the app validates and runs the tool; the Tool Result returns to the model.](../resources/diagrams/tool-use-loop.en.png)
+![Six steps of one weather lookup. The model lacks data and fills in a request. Your code checks it, runs get_weather and sends the result back. The model writes the answer.](../resources/diagrams/tool-use-loop.en.png)
 
-Look under the shield at steps 3 and 4. The app checks the tool name and city before running `get_weather`. A blank city stops the request at step 3. The example uses a sample temperature of 26°C.
+The model in the top row only asks. Your code in the bottom row does the work. It checks the tool name and city (step 3) before it runs `get_weather` (step 4). A blank city stops at step 3.
 
-## Choose the Right Method First
+<a id="choose-the-right-method-first"></a>
+<a id="-choose-the-right-method-first"></a>
+## 🧭 An answer, a fixed format, or a tool?
 
 <div align="center" class="reader-table-picker" markdown="1">
 
@@ -83,7 +132,25 @@ Since 2026-11-18, model-triggered search and fetch have no separate call fee; on
 
 </details>
 
-## ⚠️ Five Guardrails Before Writing Your First Agent
+<a id="structured-output-structured-outputs--json-mode--function-callings-twin"></a>
+### Structured outputs: put the answer into fixed fields
+
+To look up the temperature in Taipei, the model can use Function Calling to ask your program to run a weather tool. Once you have 26°C, use Structured Output to put the city, temperature, and unit in separate fields. In Function Calling, the schema specifies the arguments the tool takes. In Structured Output, it specifies the fields in the answer.
+
+<details markdown="1">
+<summary>Expand strict mode, JSON mode, and common limitations</summary>
+
+- **JSON mode** usually guarantees only that the response can be parsed as JSON; it does not necessarily follow your field rules.
+- **Structured Output** constrains the schema shape within provider-supported limits; refusal, truncation, or semantic errors can still occur.
+- **OpenAI strict mode** requires every object to set `additionalProperties: false` and list all properties as required; Chat Completions is still not strict by default.
+- **Anthropic strict tool use** also uses `strict: true`. In an Anthropic tool definition, put the argument schema in `input_schema`. Check permissions before running the tool.
+- **Ollama/other compatible endpoints** vary by model and version. Check with a fixed **eval** (the same questions every time); do not infer identical behavior from “compatible.”
+
+For Python model-based schema management, see [567-labs/instructor](https://github.com/567-labs/instructor); for constrained decoding, see [dottxt-ai/outlines](https://github.com/dottxt-ai/outlines). Whichever you use, the program must handle parsing and semantic errors.
+
+</details>
+
+## ⚠️ Five guardrails before writing your first agent
 
 1. Only run tools on the allowlist.
 2. Check argument types, ranges, and permissions first.
@@ -91,53 +158,15 @@ Since 2026-11-18, model-triggered search and fetch have no separate call fee; on
 4. Ask for confirmation before deleting data, paying, or sending email.
 5. Limit the number of turns, the wait per call (timeout), and total spending.
 
-## 📚 Required Reading
+## 📚 Required reading
 
-Read in this order:
+Suggested reading order:
 
 1. [Ollama Tool Calling](https://docs.ollama.com/capabilities/tool-calling) ⭐⭐⭐⭐⭐ — Watch the model request one tool call, then see how it uses the result to decide whether to make another.
 2. [Anthropic — How Tool Use Works](https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works) ⭐⭐⭐⭐⭐ — Find where the model makes its request, where the application runs the tool, and how the tool result gets back to the model.
 3. [ReAct paper](https://arxiv.org/abs/2210.03629) ⭐⭐⭐⭐ — Start with the abstract to see how ReAct combines Reasoning and Acting. Save the equations for later.
 
-<details markdown="1">
-<summary>Expand prerequisites, setup, time, and budget</summary>
-
-**Prerequisites**: You can run Python, understand lists/dicts/functions, and have completed [Stage 02](02-prompt-engineering.en.md).
-
-**Local practice** uses Ollama with `qwen2.5:3b`. This time the model needs to be able to request tools.
-
-Open Ollama. To start it from the command line, open a second terminal, run `ollama serve`, and leave it open. Paste these two lines in your exercise terminal.
-
-```powershell
-ollama pull qwen2.5:3b
-python -m pip install "openai>=3.5,<4"
-```
-
-**Cloud comparison** uses Anthropic. The install command keeps the SDK on 1.x for compatibility with this chapter’s Haiku 4.5 examples.
-
-```powershell
-$env:ANTHROPIC_API_KEY="paste-your-key-here"
-python -m pip install "anthropic>=1.1,<2"
-```
-
-On macOS/Linux, set it with `export ANTHROPIC_API_KEY="paste-your-key-here"`. Do not put the key in code or commit it.
-
-**Time**: Plan about 2–3 hours for Exercises 1–3, about 3–5 hours for Exercises 4–6, and 5–8 hours for the full active path.
-
-**Cost calculation**:
-
-```text
-cost = input tokens ÷ 1,000,000 × input price
-     + output tokens ÷ 1,000,000 × output price
-```
-
-At the [standard rates](https://platform.claude.com/docs/en/about-claude/pricing) checked on 2026-12-16, Claude Haiku 4.5 costs `$1 / $5` per million input and output tokens, respectively. A request with 2,000 input and 1,000 output tokens costs about `$0.007`. A tool loop can send multiple requests. Budget `$0.05` per exercise and `$1` for five runs through the chapter, then adjust based on actual usage.
-
-Local Ollama (Path A) costs **`$0` in API fees** and uses your own hardware, memory and electricity.
-
-</details>
-
-### Classic Agent Paradigms (thinking patterns)
+### Classic agent paradigms (thinking patterns)
 
 <details markdown="1">
 <summary>Expand for the differences between CoT, ReAct, Reflection, and Planning</summary>
@@ -146,11 +175,11 @@ Local Ollama (Path A) costs **`$0` in API fees** and uses your own hardware, mem
 
 | Term | Plain-language use | Where to learn it |
 |:---|:---|:---|
-| **Chain-of-Thought (CoT)** | Early prompt techniques often asked for intermediate reasoning. Do not treat a full private chain of thought as a general output requirement; when checking, look at the final answer and a short, verifiable reason | [Stage 02](02-prompt-engineering.en.md) |
+| **Chain-of-Thought (CoT)** | Early prompt techniques often asked for intermediate reasoning. Do not treat a full private chain of thought as a general output requirement; when checking, look at the final answer and a short, verifiable reason | [Stage 2](02-prompt-engineering.en.md) |
 | **ReAct** | Alternate actions and observations in a loop, then decide the next step | Exercise 3 of this chapter |
-| **Reflection** | A broad practice of using one round of feedback to improve the next attempt | The routing section below |
-| **Reflexion / Self-Refine** | Research patterns with an explicit Actor/Critic or self-feedback process | This chapter’s concepts; persistent-memory version in [Stage 06](06-memory-rag.en.md) |
-| **Planning** | Break the task into steps, then adjust the plan from results | [Stage 07.5](07.5-advanced-agentic-concepts.en.md) |
+| **Reflection** | A broad practice of using one round of feedback to improve the next attempt | The Reflection section below |
+| **Reflexion / Self-Refine** | Research patterns with an explicit Actor/Critic or self-feedback process | This chapter’s concepts; persistent-memory version in [C2](06-memory-rag.en.md) |
+| **Planning** | Break the task into steps, then adjust the plan from results | [Advanced design](07.5-advanced-agentic-concepts.en.md) |
 
 </div>
 
@@ -158,27 +187,28 @@ These terms describe different ways to solve problems, not the only test for whe
 
 </details>
 
-## 🛠 Hands-on Exercises
+## 🛠 Hands-on exercises
 
-Start with Exercises 1–3. Call a tool, choose between tools, then decide when to stop. Exercises 4–6 cover longer tasks, errors and clearer tool descriptions.
+In **Exercises 1–3**, make one call, choose a tool, then stop at the right time. **Exercises 4–7 are optional.** Try a multi-step lookup, handle errors, rewrite a tool description, and connect your tool to another assistant.
 
-**Track A and Track B describe what you want to learn.** The paths in each exercise tell you where the model runs. On Track B, you can build your own tools either way. Use Ollama on your computer (Path A) or the Anthropic API in the cloud (Path B).
+**Each exercise runs in two ways.** The local version uses Ollama on your computer. The cloud version uses the Anthropic API. Either one completes the exercise.
 
-### Exercise 1: Function Calling (One Tool, One Call)
+<a id="exercise-1-function-calling-one-tool-one-call"></a>
+### Exercise 1: Let the model check the weather with a tool
 
-**Try the test first.** In the terminal where you activated `.venv`, run these commands from the project root. Once the packages are installed, the test uses simulated replies. You don’t need an API key or a running Ollama server.
+**Try the test first.** In the terminal where you [activated `.venv`](../resources/setup-guide.en.md#stage-3), run these commands from the project root. Once the packages are installed, the test uses simulated replies. You don’t need an API key or a running Ollama server.
 
 ```powershell
 python -m pip install "openai>=3.5,<4" "anthropic>=1.1,<2"
 python examples/stage-3/01-function-calling/test.py
 ```
 
-If you see `all pass`, the program got the expected 26°C and blocked a tool outside the allowlist. Open [Exercise 1](../examples/stage-3/01-function-calling/README.en.md) for the test and full program.
+If you see `all pass`, the program got the expected 26°C and blocked a tool outside the allowlist. Open [Exercise 1](../examples/stage-3/01-function-calling/README.en.md) for the test and full program. Comments and some printed lines in the example programs are in Chinese. The English README explains them.
 
-**Try a local model.** Start Ollama and run `ollama pull qwen2.5:3b`. Expand Path A and save the code as `hello_tool.py`. Does the model use the tool result to answer 26°C?
+**Try a local model.** Start Ollama and run `ollama pull qwen2.5:3b`. Expand “Local version” below and save the code in the project root as `hello_tool.py`. Does the model use the tool result to answer 26°C?
 
 <details markdown="1">
-<summary>Path A: Complete copyable Ollama example (API cost <code>$0</code>)</summary>
+<summary>Local version: complete copyable Ollama example (API cost <code>$0</code>)</summary>
 
 ```python
 import json
@@ -259,12 +289,19 @@ If the model does not call the tool, keep the question, model, and schema unchan
 
 </details>
 
-> **Using the cloud?** The example uses Haiku 4.5. If you want to switch to Haiku 5.5, read the upgrade and cost notes in Path B below.
+> **Using the cloud?** The example uses Haiku 4.5. If you want to switch to Haiku 5.5, read the upgrade and cost notes in the cloud version below.
 
 <details markdown="1">
-<summary>Path B: Complete Anthropic round trip (reserve <code>$0.05</code> first per run)</summary>
+<summary>Cloud version: complete Anthropic round trip (reserve <code>$0.05</code> first per run)</summary>
 
-> **Cloud example compatibility**: Existing Anthropic examples deliberately retain a **Haiku 4.5 compatibility baseline**, rather than claiming the latest or lowest-price model. Before adopting the fixed ID `claude-haiku-5-5`, follow the [Haiku 5.5 migration guide](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide); changing only the model ID is insufficient. Handle default adaptive thinking, select text using `type == "text"`, omit `temperature`/`top_p`/`top_k`, and recount tokens, output limits, and budget. Tool loops must preserve thinking blocks unchanged and keep history append-only; passing offline tests does not validate live model quality.
+> **Switching to Haiku 5.5?** These examples use **Haiku 4.5** as a compatibility baseline. It is not the latest or the cheapest model. The new fixed ID is `claude-haiku-5-5`, but changing only the ID is not enough. Read the [Haiku 5.5 migration guide](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide), then change these.
+>
+> - It thinks first by default (adaptive thinking). Use only the content where `type == "text"` as the answer.
+> - Remove `temperature`, `top_p` and `top_k`.
+> - Recount tokens, the output limit and your budget.
+> - In a tool loop, keep thinking blocks unchanged and only add to the history.
+>
+> Passing offline tests does not mean a live model answers well.
 
 ```python
 import json
@@ -278,15 +315,18 @@ tools = [{
     "description": "Get demonstration weather data for a specified city",
     "input_schema": {
         "type": "object",
-        "properties": {"city": {"type": "string"}},
-        "required": ["city"],
+        "properties": {
+            "city": {"type": "string"},
+            "unit": {"type": "string", "enum": ["celsius"]},
+        },
+        "required": ["city", "unit"],
         "additionalProperties": False,
     },
 }]
 
 
-def get_weather(city: str) -> dict:
-    return {"city": city, "temperature": 26, "unit": "celsius"}
+def get_weather(city: str, unit: str) -> dict:
+    return {"city": city, "temperature": 26, "unit": unit}
 
 
 messages = [{"role": "user", "content": "What is the temperature in Taipei now?"}]
@@ -304,12 +344,13 @@ for block in first.content:
         if block.name != "get_weather":
             raise ValueError(f"Tool not allowed: {block.name}")
         if (
-            set(block.input) != {"city"}
+            set(block.input) != {"city", "unit"}
             or not isinstance(block.input["city"], str)
             or not block.input["city"].strip()
+            or block.input["unit"] != "celsius"
         ):
-            raise ValueError("get_weather requires one string city")
-        result = get_weather(block.input["city"])
+            raise ValueError("city must be a non-empty string and unit must be celsius")
+        result = get_weather(block.input["city"], block.input["unit"])
         tool_results.append({
             "type": "tool_result",
             "tool_use_id": block.id,
@@ -329,11 +370,14 @@ final = client.messages.create(
 print("\n".join(block.text for block in final.content if block.type == "text"))
 ```
 
+Save it in the project root as `hello_claude.py`. Install the package and set the key as shown under “setup, time, and costs” near the top of this page, then run `python hello_claude.py`.
+
 An Anthropic client-tool failure must use the corresponding `tool_use_id` and add `"is_error": true`. Do not insert a tool result into the system prompt.
 
 </details>
 
-### Exercise 2: Multi-Tool Selection
+<a id="exercise-2-multi-tool-selection"></a>
+### Exercise 2: Three tools, pick the right one
 
 “Am I busy tomorrow?” calls for `calendar_lookup`. “What’s 20 divided by 5?” needs `calculator`. For news, use `web_search`. This test uses mock data and never reads your calendar.
 
@@ -343,36 +387,22 @@ Run the test from the project root. Check which tool handles each question.
 python examples/stage-3/02-multi-tool-selection/test.py
 ```
 
-<details markdown="1">
-<summary>Expand Path A/Path B, observation points, and budget</summary>
+You pass when you see `all pass`.
 
-- [Path A README (Ollama)](../examples/stage-3/02-multi-tool-selection/README.en.md): run `python starter.py`.
-- The same folder’s `starter_anthropic.py` is Path B; run `python test_anthropic.py` to validate the message shape with a mock first.
+<details markdown="1">
+<summary>Expand both versions, observation points, and budget</summary>
+
+- [Local version guide (Ollama)](../examples/stage-3/02-multi-tool-selection/README.en.md): run `python starter.py`.
+- The same folder’s `starter_anthropic.py` is the cloud version; run `python test_anthropic.py` to validate the message shape with a mock first.
 - Observe `tool_calls[0].function.name`, then confirm that the program rejects unknown names.
 - Do not dispatch tools with `globals()[model_name]()` or `eval()`.
 
-Path A has `$0` in API cost; reserve `$0.05` for one Path B round first.
+The local version has `$0` in API cost; reserve `$0.05` for one cloud round first.
 
 </details>
 
-### Structured Output (Structured Outputs / JSON mode) ⭐ function calling’s twin
-
-To look up the temperature in Taipei, the model can use Function Calling to ask your program to run a weather tool. Once you have 26°C, use Structured Output to put the city, temperature, and unit in separate fields. In Function Calling, the schema specifies the arguments the tool takes. In Structured Output, it specifies the fields in the answer.
-
-<details markdown="1">
-<summary>Expand strict mode, JSON mode, and common limitations</summary>
-
-- **JSON mode** usually guarantees only that the response can be parsed as JSON; it does not necessarily follow your field rules.
-- **Structured Output** constrains the schema shape within provider-supported limits; refusal, truncation, or semantic errors can still occur.
-- **OpenAI strict mode** requires every object to set `additionalProperties: false` and list all properties as required; Chat Completions is still not strict by default.
-- **Anthropic strict tool use** also uses `strict: true`. In an Anthropic tool definition, put the argument schema in `input_schema`. Check permissions before running the tool.
-- **Ollama/other compatible endpoints** vary by model and version. Validate with a fixed eval; do not infer identical behavior from “compatible.”
-
-For Python model-based schema management, see [567-labs/instructor](https://github.com/567-labs/instructor); for constrained decoding, see [dottxt-ai/outlines](https://github.com/dottxt-ai/outlines). Whichever you use, the program must handle parsing and semantic errors.
-
-</details>
-
-### Exercise 3: Implement ReAct from Scratch (No Framework)
+<a id="exercise-3-implement-react-from-scratch-no-framework"></a>
+### Exercise 3: Write the loop yourself (ReAct)
 
 “How big is Taipei’s population compared with New York’s?” Look up both sample figures with `lookup_fact`, then use `calculator`. Test that the loop stops when done and also stops at the limit if the model keeps requesting tools.
 
@@ -380,8 +410,10 @@ For Python model-based schema management, see [567-labs/instructor](https://gith
 python examples/stage-3/03-react-from-scratch/test.py
 ```
 
+You pass when you see `all pass`.
+
 <details markdown="1">
-<summary>Expand the 13-line loop, two paths, and completion conditions</summary>
+<summary>Expand the loop outline (a sketch, not runnable), both versions, and completion conditions</summary>
 
 ```python
 for step in range(MAX_STEPS):
@@ -396,21 +428,24 @@ for step in range(MAX_STEPS):
 raise RuntimeError(f"Agent exceeded {MAX_STEPS} steps and stopped")
 ```
 
-The real program must also put the assistant’s Tool Call back into history and handle refusal, max tokens, timeout, unknown tools, JSON parsing, and tool exceptions. The complete two paths are in [`03-react-from-scratch`](../examples/stage-3/03-react-from-scratch/README.en.md).
+The real program must also put the assistant’s Tool Call back into history and handle refusal, max tokens, timeout, unknown tools, JSON parsing, and tool exceptions. Both complete versions are in [`03-react-from-scratch`](../examples/stage-3/03-react-from-scratch/README.en.md).
 
 Read the trace. Which tool did the assistant request? What arguments did it send? What did the tool return? Compare that result with the final answer. Recording `action / observation / final` lets you check these steps without needing the model’s private reasoning.
 
-The example above calls the limit `MAX_STEPS`. The starter code calls it `max_iter`. Stop at the limit, and don’t count a truncated answer as complete. Path A costs `$0` in API fees. Allow `$0.05` per Path B run.
+The example above calls the limit `MAX_STEPS`. The starter code calls it `max_iter`. Stop at the limit, and don’t count a truncated answer as complete. The local version costs `$0` in API fees. Allow `$0.05` per cloud run.
 
 </details>
 
-### Exercise 4: Multi-Step Reasoning Task
+<a id="exercise-4-multi-step-reasoning-task"></a>
+### Exercise 4: Add more steps, from ratio to percentage
 
-Now ask for the population ratio as a percentage. Run the test and match each call ID to its result.
+Now ask for the population ratio as a percentage.
 
 ```powershell
 python examples/stage-3/04-multi-step-reasoning/test.py
 ```
+
+You pass when you see `all pass`. To follow each step, open `test.py` and find call IDs `t1` to `t4`. Each result becomes a number the next step needs.
 
 <details markdown="1">
 <summary>Expand the task, comparison method, and budget</summary>
@@ -419,11 +454,12 @@ Use `lookup_population` for each city’s sample population, `divide` for the ra
 
 See [`04-multi-step-reasoning`](../examples/stage-3/04-multi-step-reasoning/README.en.md) for both approaches. Keep the prompt, tools, schema, `MAX_STEPS` and test cases fixed. Run each model at least five times and record success rates and failure types.
 
-Path A has `$0` in API cost; reserve `$0.10` for multiple Path B requests. A larger model may be more stable, or merely more expensive; use an eval to decide.
+The local version has `$0` in API cost; reserve `$0.10` for multiple cloud requests. A larger model may be more stable, or merely more expensive. Test both on the same questions before you decide.
 
 </details>
 
-### Exercise 5: Error Handling
+<a id="exercise-5-error-handling"></a>
+### Exercise 5: What if a tool times out?
 
 Back to the weather tool. This time a lookup times out. Watch how the program returns the error to the model and stops if the lookup keeps failing. Both tests use simulated replies.
 
@@ -431,6 +467,8 @@ Back to the weather tool. This time a lookup times out. Watch how the program re
 python examples/stage-3/05-error-handling/test.py
 python examples/stage-3/05-error-handling/test_anthropic.py
 ```
+
+You pass when both show `all pass`.
 
 <details markdown="1">
 <summary>Expand error categories, bounded retry, and budget</summary>
@@ -447,13 +485,14 @@ python examples/stage-3/05-error-handling/test_anthropic.py
 
 </div>
 
-Anthropic’s failed `tool_result` uses `"is_error": true`. On the OpenAI-compatible path, structured errors can go in the `role: tool` content, but the application must still limit retries.
+Anthropic’s failed `tool_result` uses `"is_error": true`. With the OpenAI-compatible API, structured errors can go in the `role: tool` content, but the application must still limit retries.
 
-The complete two paths are in [`05-error-handling`](../examples/stage-3/05-error-handling/README.en.md). Path A has `$0` in API cost; reserve `$0.10` for one Path B error-recovery round.
+Both complete versions are in [`05-error-handling`](../examples/stage-3/05-error-handling/README.en.md). The local version has `$0` in API cost; reserve `$0.10` for one cloud error-recovery round.
 
 </details>
 
-### Exercise 6: Function Schema Design (Fixing a Bad Schema)
+<a id="exercise-6-function-schema-design-fixing-a-bad-schema"></a>
+### Exercise 6: Does a clear tool description help?
 
 “Convert 32 degrees Celsius to Fahrenheit.” Try the same question with both tool descriptions. Which spells out the value, unit, and allowed choices (`enum`)?
 
@@ -462,8 +501,10 @@ python examples/stage-3/06-schema-design/test.py
 python examples/stage-3/06-schema-design/test_anthropic.py
 ```
 
+You pass when both show `all pass`. The two descriptions are in `starter_bad.py` and `starter_good.py`. Open them side by side.
+
 <details markdown="1">
-<summary>Expand the five rules, eval card, and budget</summary>
+<summary>Expand the five rules, result card, and budget</summary>
 
 1. Use a clear verb plus noun for a tool name, such as `get_weather`.
 2. Say when to use the tool and when not to use it in the description.
@@ -471,7 +512,7 @@ python examples/stage-3/06-schema-design/test_anthropic.py
 4. Use `enum`, ranges, and `additionalProperties: false` to constrain inputs explicitly when possible.
 5. The schema owns only the interface; the program still validates permissions, business rules, and data safety.
 
-The complete two paths are in [`06-schema-design`](../examples/stage-3/06-schema-design/README.en.md), with a quick reference in [`resources/schema-design-cheatsheet.en.md`](../resources/schema-design-cheatsheet.en.md).
+Both complete versions are in [`06-schema-design`](../examples/stage-3/06-schema-design/README.en.md). For more rules and common mistakes, see the [schema design cheatsheet](../resources/schema-design-cheatsheet.en.md).
 
 Copy this result card directly; you do not need to draw a blank table first:
 
@@ -482,17 +523,135 @@ Good schema | success __ / 5 | main improvement: ________________
 Conclusion | most helpful field: ________________
 ```
 
-Do not write “a certain model almost always fails.” Path A has `$0` in API cost; reserve `$0.25` for five Path B comparisons first.
+Record counts, not verdicts such as “this model almost always fails.” The local version has `$0` in API cost; reserve `$0.25` for five cloud comparisons first.
+
+**Optional local comparison.** [LFM2.5 8B](https://ollama.com/library/lfm2.5/tags) downloads at about 5.2 GB as `lfm2.5:8b`. Memory needs vary. Reuse this chapter's successful call, bad argument, and denial cases. Check the [LFM 1.0 license](https://huggingface.co/LiquidAI/LFM2.5-8B-A1B) first. The standard exercises keep their existing model. <small>Checked 2026-12-03 UTC.</small>
 
 </details>
 
-## 🎒 Recommended Mini-Project: A Safe Weather Helper
+<a id="weather-mcp"></a>
+### Exercise 7: Turn the weather tool into an MCP server
 
-Put `get_weather` and `convert_temperature` on the allowlist with read-only access. Check the arguments and set `MAX_STEPS` and a timeout.
+Only your own program can use the tool from Exercise 1. Rewrite it to follow the **Model Context Protocol (MCP)**, and other assistants can connect to it too.
 
-Try five questions. Taipei’s sample 26°C should convert to 78.8°F. A missing city should block the lookup. Save the cases in `eval_cases.json`. Test `agent.py` with `test_agent.py`, first with simulated replies, then with a local model. Record each result.
+This exercise does not call a model. It needs no API key and costs nothing.
 
-### 🪞 Reflection (Reflexion / Self-Refine) — Concept + Routing
+<details markdown="1">
+<summary>Expand the two files and the steps</summary>
+
+**① Install the package.** Run this in the terminal where you activated `.venv`.
+
+```powershell
+python -m pip install "mcp>=2.4,<3"
+```
+
+**② Write the tool as a server.** Create a separate empty folder, `cd` into it in the terminal, and save this as `weather_server.py`.
+
+```python
+from mcp.server import MCPServer
+
+server = MCPServer("weather")
+
+
+@server.tool()
+def get_weather(city: str) -> str:
+    """Look up a city's temperature in Celsius."""
+    if not city.strip():
+        return "Please name a city first"
+    return f"{city} 26°C (sample data)"
+
+
+if __name__ == "__main__":
+    server.run()
+```
+
+The function name, types, and description (the text in triple quotes) automatically become the tool description other people see. Write them clearly so an assistant knows when to use the tool.
+
+**③ Pretend to be an assistant and connect to it.** In the same folder, save this as `try_server.py`, then run `python try_server.py`.
+
+```python
+import asyncio
+import sys
+
+from mcp import Client, StdioServerParameters
+
+SERVER = StdioServerParameters(
+    command=sys.executable, args=["weather_server.py"])
+
+
+async def main():
+    async with Client(SERVER) as client:
+        for tool in (await client.list_tools()).tools:
+            print("Tool:", tool.name)
+        for city in ("Taipei", " "):
+            result = await client.call_tool(
+                "get_weather", {"city": city})
+            print(result.content[0].text)
+
+
+asyncio.run(main())
+```
+
+```text
+Tool: get_weather
+Taipei 26°C (sample data)
+Please name a city first
+```
+
+Look at the third line. **With no city, the tool stops the request itself. It does not rely on the model to remember.**
+
+**④ Connect it to a ready-made assistant.** The assistant starts it from another folder, so it needs full paths. Run this in the same terminal. It prints two lines: where Python is, and where the server is.
+
+```powershell
+python -c "import os, sys; print(sys.executable); print(os.path.abspath('weather_server.py'))"
+```
+
+Fill in the two lines. With Claude Code, it looks like this:
+
+```bash
+claude mcp add weather -- "path from line 1" "path from line 2"
+```
+
+For another assistant, change the first half using the [setup table in B4](05-claude-code-ecosystem.en.md#connect-recipes), and use the name `weather`.
+
+If the table says to create a file, as it does for VS Code, split the two lines. Line 1 goes in `command`. Line 2 goes inside the brackets of `args`.
+
+```json
+{
+  "mcpServers": {
+    "weather": {
+      "type": "stdio",
+      "command": "path from line 1",
+      "args": ["path from line 2"]
+    }
+  }
+}
+```
+
+On Windows, write each path as `C:\\Users\\...`, with every backslash typed twice.
+
+</details>
+
+## 🎒 Recommended mini-project: a safe weather helper
+
+Put `get_weather` and `convert_temperature` on the allowlist with read-only access. Check the arguments. Set a step limit (`max_iter` in the file) and a timeout.
+
+Create three files.
+
+- `agent.py`: start from a copy of `examples/stage-3/03-react-from-scratch/starter.py`. Swap in the two tools above. Change four places: the tool functions, `TOOLS_SPEC`, `TOOL_IMPL`, and `TOOL_FIELDS`.
+- `eval_cases.json`: a fixed set of test questions (an **eval**, the same questions every time). Give each one a question and the result you expect, such as `{"question": "How warm is Taipei?", "expect": "26"}`.
+- `test_agent.py`: check the cases one by one.
+
+Each tool in that example takes a single text argument, so pass the temperature as text too, such as `"26"`. Start with mock data. Once the tests pass, try a local model. Your five cases:
+
+1. The mock tool returns 26°C for Taipei. What temperature does the helper report?
+2. Does it convert that to 78.8°F?
+3. If you leave out the city, does it ask before looking up the weather?
+4. If you ask it to send an email, does the program block the tool call?
+5. Make the mock tool return a timeout error. Does the helper stop? ([Exercise 5](../examples/stage-3/05-error-handling/README.en.md) shows how.)
+
+<a id="-reflection-reflexion--self-refine--concept--routing"></a>
+### 🪞 Reflection (Reflexion / Self-Refine) — look at the result, then improve it
 
 <details markdown="1">
 <summary>Expand the relationship between Reflection, Reflexion, Self-Refine, and memory</summary>
@@ -502,17 +661,15 @@ Try five questions. Taipei’s sample 26°C should convert to 78.8°F. A missing
 - **Self-Refine** often improves one output through a “generate → critique → rewrite” cycle.
 - These are sibling patterns to ReAct; they are not Tool Use and do not necessarily need persistent memory.
 
-This chapter covers a single-session loop only. For carrying failed experiences across sessions, go to [Stage 06 Reflection Memory](06-memory-rag.en.md); for fuller planning, verification, and long-running execution, go to [Stage 07.5](07.5-advanced-agentic-concepts.en.md).
+This chapter covers a single-session loop only. For carrying failed experiences across sessions, see [how to keep a lesson for next time](../resources/agent-memory.en.md); for fuller planning, verification, and long-running execution, go to [Advanced design](07.5-advanced-agentic-concepts.en.md).
 
 </details>
 
-## 🎯 Curated Projects
+## 🎯 Curated projects
 
-**Optional local comparison.** [LFM2.5 8B](https://ollama.com/library/lfm2.5/tags) downloads at about 5.2 GB as `lfm2.5:8b`. Memory needs vary. Reuse this chapter's successful call, bad argument, and denial cases. Check the [LFM 1.0 license](https://huggingface.co/LiquidAI/LFM2.5-8B-A1B) first. The standard exercises keep their existing model. <small>Checked 2026-12-03 UTC.</small>
+The helper says, “I’ll check the temperature in Taipei.” Which line of code actually looks it up? Read the **Hugging Face** weather example below, then find the tool call in Exercise 1.
 
-Read the five-star official guides and complete Exercises 1–3. Then pick an example that builds an agent from scratch and compare it with your code. The table has 21 entries. You can come back to the rest as needed.
-
-> Ratings indicate this Stage’s learning priority, not popularity: `⭐⭐⭐⭐⭐` = skipping it will block this chapter’s route; `⭐⭐⭐⭐` = recommended early; `⭐⭐⭐` = read if needed; `⭐⭐` = historical or niche context.
+> Ratings show what to learn first in C1, not popularity: `⭐⭐⭐⭐⭐` = you will get stuck in this chapter without it; `⭐⭐⭐⭐` = recommended early; `⭐⭐⭐` = read if needed; `⭐⭐` = historical or niche context.
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Selected projects and learning resources" data-stage-projects="true">
 <table align="center">
@@ -541,17 +698,17 @@ Read the five-star official guides and complete Exercises 1–3. Then pick an ex
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">From-scratch implementations</th><td><a href="https://github.com/pguso/ai-agents-from-scratch">ai-agents-from-scratch</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Use Ollama to compare with Exercise 3’s loop.</td><td>Maintained; MIT</td></tr>
-    <tr><td><a href="https://github.com/arunpshankar/react-from-scratch">react-from-scratch</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Read later for Gemini/Reflection variants.</td><td>Updates slowed (last push 2025-05); Apache-2.0</td></tr>
-    <tr><td><a href="https://github.com/mattambrogi/agent-implementation">agent-implementation</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐</span></td><td>Use only to read through a minimal teaching toy line by line.</td><td>Historical reference (last push 2024-01); upstream provides no SPDX</td></tr>
+    <tr><td><a href="https://huggingface.co/learn/agents-course/en/unit1/tools">Hugging Face · Tools</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>What information does the weather tool need?</td><td>Free lesson with an illustrative tool.</td></tr>
+    <tr><td><a href="https://adk.dev/get-started/python/">Google Agent Development Kit (ADK)</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐</span></td><td>Why does every city return 10:30 AM in this example?</td><td>Free to read. Running it requires model setup.</td></tr>
     <tr><td><a href="https://github.com/lsdefine/GenericAgent">GenericAgent</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Compare it later if you want to see a small framework.</td><td>Maintained; MIT</td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Framework / CodeAct comparisons</th><td><a href="https://github.com/huggingface/smolagents">Hugging Face Smolagents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Compare CodeAct after completing the JSON-tool loop.</td><td>Maintained; Apache-2.0</td></tr>
-    <tr><td><a href="https://github.com/quantalogic/quantalogic">QuantaLogic</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Read later when you need a second CodeAct implementation.</td><td>Updates slower (last push 2026-10); Apache-2.0</td></tr>
-    <tr><td><a href="https://github.com/langchain-ai/react-agent">LangChain ReAct Agent</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>See how a framework wraps the loop you wrote yourself.</td><td>Maintained; MIT</td></tr>
+    <tr><td><a href="https://github.com/google/adk-python">ADK Python</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Compare the time example with the way ADK registers tools.</td><td>Apache-2.0. Start with the examples.</td></tr>
+    <tr><td><a href="https://docs.langchain.com/oss/python/langchain/agents">LangChain · Agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Compare the tool loop with your own.</td><td>Official guide. Some examples require a model API key.</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Chinese chapter-style textbooks</th><td><a href="https://github.com/datawhalechina/hello-agents">hello-agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Use this route for complete Chinese chapters.</td><td>Maintained; upstream metadata provides no SPDX</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Chapter-style textbooks</th><td><a href="https://github.com/datawhalechina/hello-agents">hello-agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Use this route for complete chapters in Chinese or English.</td><td>Maintained; upstream metadata provides no SPDX</td></tr>
     <tr><td><a href="https://github.com/jjyaoao/HelloAgents">HelloAgents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Run the code alongside the textbook; check the matching branch first.</td><td>Maintained; upstream metadata provides no SPDX</td></tr>
   </tbody>
   <tbody>
@@ -563,12 +720,13 @@ Read the five-star official guides and complete Exercises 1–3. Then pick an ex
 
 <small>Resources checked: 2026-12-16 UTC</small>
 
-## ✅ Self-Check Before Stage 4
+<a id="-self-check-before-stage-4"></a>
+## ✅ Self-check before C2
 
-- [ ] I can explain `schema → call → execute → result → answer` in my own words.
+- [ ] I can explain schema → call → execute → result → answer using Taipei. Who makes the request? Who gets the 26°C reading?
 - [ ] I can distinguish Tool Call, Tool Result, and Structured Output.
-- [ ] My program checks the arguments before running a tool, runs only tools on the allowlist, and stops when it reaches `MAX_STEPS`.
+- [ ] My program checks arguments, runs only tools on the allowlist and stops at the step limit (`MAX_STEPS`).
 - [ ] I completed Exercises 1–3 and saw at least one successful lookup and one example of how the program handles an error.
-- [ ] I compared models or schemas using the same questions and scoring rules, then recorded each score.
+- [ ] **Optional, Exercises 4 or 6** — I recorded the scores for each model or tool schema using the same questions and scoring rules.
 
-Can you explain where 26°C came from and which request was blocked? Continue to [Stage 4 — Workflow Graphs & Agent Frameworks](04-agent-frameworks.en.md). You’ll look up facts about Taipei, draft a short guide, and wait for approval before publishing.
+Can you explain where 26°C came from and which request was blocked? Continue to [C2 — Look things up and remember preferences](06-memory-rag.en.md). A tool can look up the temperature, but opening hours are written in a notice. With hundreds of files, how do you find the right passage?

@@ -1,12 +1,12 @@
-"""Stage 7 練習 5：Deploy — Path A（FastAPI + Ollama）。
+"""C4 核心練習 4：把 Agent 放進 FastAPI 與 Docker — 本機版（FastAPI + Ollama）。
 
 把 agent 包進 FastAPI HTTP endpoint、production-style health check + structured logging。
 本地端 `uvicorn starter:app` 就能跑、Docker / k8s / Lambda 都能 lift。
 
 跑法：
     pip install -r requirements.txt
+    ollama serve             # 另開一個終端機執行，視窗保持開著
     ollama pull qwen3.5:4b
-    ollama serve
     uvicorn starter:app --reload --port 8000
     # 另一個 shell: curl -X POST http://localhost:8000/chat -H 'Content-Type: application/json' -d '{"message": "hi"}'
 

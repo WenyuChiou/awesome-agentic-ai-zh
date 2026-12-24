@@ -289,6 +289,25 @@ def test_ordered_external_url_parity_is_blocking() -> None:
     assert rc == 1 and "ordered external URLs differ" in out, out
 
 
+def test_each_locale_may_link_to_the_python_docs_in_its_language() -> None:
+    pages = {
+        "page.md": "https://docs.python.org/zh-tw/3/tutorial/",
+        "page.en.md": "https://docs.python.org/3/tutorial/",
+        "page.zh-Hans.md": "https://docs.python.org/zh-cn/3/tutorial/",
+    }
+    rc, out = _run_locales(pages, config=_config(parity_urls=True))
+    assert rc == 0, out
+    # Only the language may differ. A different page is still an error.
+    for wrong in (
+        {"page.en.md": "https://docs.python.org/3/library/"},
+        # A page in one language must not send readers to another one.
+        {"page.en.md": "https://docs.python.org/zh-tw/3/tutorial/"},
+        {"page.zh-Hans.md": "https://docs.python.org/zh-tw/3/tutorial/"},
+    ):
+        rc, out = _run_locales(pages | wrong, config=_config(parity_urls=True))
+        assert rc == 1 and "ordered external URLs differ" in out, out
+
+
 def test_exact_literal_parity_is_blocking() -> None:
     rc, out = _run_locales(
         {

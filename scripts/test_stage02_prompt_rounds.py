@@ -9,9 +9,58 @@ import pytest
 STAGES = Path(__file__).resolve().parents[1] / "stages"
 
 
+def exercise_sections(suffix):
+    page = (STAGES / f"02-prompt-engineering{suffix}.md").read_text(encoding="utf-8")
+    exercises = page.split("## 🛠", 1)[1].split("## 🎒", 1)[0]
+    _, trip, examples, refinement = exercises.split("\n### ")
+    return trip, examples + refinement
+
+
+@pytest.mark.parametrize(
+    "suffix, requirements, original, revised, unchanged",
+    [
+        (
+            "",
+            ("東京", "兩個人", "五天四夜", "每人", "新台幣三萬元", "不含機票",
+             "下午", "一小時", "第三天", "下雨", "只排室內", "表格", "行程",
+             "休息時間", "每人預估費用", "日期", "要查"),
+            "每天最多兩個景點", "每天最多一個景點", "其他條件照舊",
+        ),
+        (
+            ".zh-Hans",
+            ("东京", "两个人", "五天四夜", "每人", "新台币三万元", "不含机票",
+             "下午", "一小时", "第三天", "下雨", "只安排室内", "表格", "行程",
+             "休息时间", "每人预计费用", "日期", "要查"),
+            "每天最多两个景点", "每天最多一个景点", "其他条件不变",
+        ),
+        (
+            ".en",
+            ("Tokyo", "two people", "five days", "four nights", "TWD 30,000 per person",
+             "excluding flights", "afternoon", "one hour", "day 3", "rain", "indoors",
+             "table", "itinerary", "break", "estimated cost per person", "dates", "verify"),
+            "at most two sights a day", "at most one sight a day", "everything else the same",
+        ),
+    ],
+)
+def test_tokyo_prompt_stands_alone_and_changes_one_limit(suffix, requirements, original, revised, unchanged):
+    trip, _ = exercise_sections(suffix)
+    visible = trip.split("<details", 1)[0]
+    # Only the contents of this single block go into the first, empty chat.
+    prompt, = re.findall(r"^```text\n(.*?)\n```$", visible, re.M | re.S)
+    check = visible.split(prompt, 1)[1]
+    prompt = " ".join(prompt.splitlines()) if suffix == ".en" else prompt.replace("\n", "")
+    for requirement in (*requirements, original):
+        assert requirement in prompt
+    assert revised not in prompt
+    assert check.index(original) < check.index(revised) < check.index(unchanged)
+    assert "](#next-steps)" in check
+    page = (STAGES / f"02-prompt-engineering{suffix}.md").read_text(encoding="utf-8")
+    assert f"](tools-and-skills{suffix}.md)" in page.split('<a id="next-steps"></a>')[1]
+
+
 @pytest.mark.parametrize("suffix", ("", ".zh-Hans", ".en"))
 def test_same_six_messages_and_one_change_per_round(suffix):
-    page = (STAGES / f"02-prompt-engineering{suffix}.md").read_text(encoding="utf-8")
+    _, page = exercise_sections(suffix)
     blocks = re.findall(r"^```text\n(.*?)\n```$", page, re.M | re.S)
     pattern = r"^([1-6])\. (.+)$"
     baseline, demo, rule = [p for p in blocks if re.search(pattern, p, re.M)]

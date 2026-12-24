@@ -2,6 +2,10 @@
 
 from pathlib import Path
 import re
+import runpy
+import shutil
+import subprocess
+import sys
 import xml.etree.ElementTree as ET
 import zipfile
 
@@ -50,6 +54,9 @@ def test_kit_contains_both_rounds_and_matches_links(locale, suffix):
     # The downloaded directions must preserve the first report before round two.
     assert start.index("work.xlsx") < start.index("0900.xlsx") < start.index("batch-2")
     assert start.index("batch-2") < start.rindex("work.xlsx") < start.index("1100.xlsx")
+    # The reader writes both reports, so each has its own file and neither is in the kit.
+    assert start.index("0900.xlsx") < start.index("0900.txt") < start.index("batch-2") < start.index("1100.txt")
+    assert not {"0900.txt", "1100.txt"} & expected
     text = (ROOT / f"CAPSTONE{suffix}.md").read_text(encoding="utf8")
     visible = re.sub(r"<details.*?</details>", "", text, flags=re.S)
     assert f"materials/{locale}.zip)" in visible
@@ -59,6 +66,14 @@ def test_kit_contains_both_rounds_and_matches_links(locale, suffix):
         assert visible.index(f"](#{target})") < visible.index(f'id="{target}"')
     assert f"quote-to-report{suffix}.png)" in visible
     assert visible.index("0900.xlsx") < visible.index("1100.xlsx")
+    steps, _, done = visible.partition(f"materials/{locale}/reference/round-2.xlsx)")
+    done = done.split("quotation-review/README", 1)[0]
+    for name in ("0900.xlsx", "1100.xlsx", "0900.txt", "1100.txt"):
+        assert f"`{name}`" in steps and f"`{name}`" in done
+    # Every value the first answer sheet adds for B is on the page too.
+    answer = sheet(folder / "reference/round-1.xlsx", 1)
+    assert (answer["E8"][0], answer["D9"][0], answer["E9"][0]) == ("2", "Q28", "1")
+    assert answer["L9"][0] in visible and answer["D9"][0] in visible
     assert visible.count("~~~text") >= 3
     assert all(term in visible for term in ("E08", "E10", "E18", "10,500", "9,600", "900", "work.xlsx"))
 
@@ -86,6 +101,18 @@ def test_quotes_survive_the_delivery_update(locale):
     for key in ("D8", "D9", "D10"):
         assert sheet(first, 2)[key] == sheet(later, 2)[key]
     assert any("E18" in value for value, _ in sheet(later, 4).values())
+
+
+def test_repacking_gives_every_reader_the_same_bytes(tmp_path):
+    """The pack script is the only way to change a kit, and it always writes the same file."""
+    copy = tmp_path / "materials"
+    shutil.copytree(KIT, copy, ignore=shutil.ignore_patterns("*.zip", "__pycache__"))
+    subprocess.run([sys.executable, "-B", str(copy / "generate.py"), "--zip-only"],
+                   check=True, capture_output=True, timeout=60)
+    start = runpy.run_path(str(KIT / "generate.py"))["START"]
+    for (locale, _), text in zip(LOCALES, start, strict=True):
+        assert (copy / f"{locale}.zip").read_bytes() == (KIT / f"{locale}.zip").read_bytes()
+        assert (KIT / locale / "start.txt").read_text(encoding="utf8") == text + "\n"
 
 
 def test_approval_lesson_ships_the_reviewed_skill_and_a_manual_exit():

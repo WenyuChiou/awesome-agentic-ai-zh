@@ -1,6 +1,6 @@
-"""Stage 7 練習 3：Observability — Path B（Anthropic usage 欄位）。
+"""C4 核心練習 2：看見 Agent 裡面發生什麼 — 雲端版（Anthropic usage 欄位）。
 
-這條路記錄供應商回傳的 input_tokens 與 output_tokens，不自行猜 token 數。
+雲端版記錄供應商回傳的 input_tokens 與 output_tokens，不自行猜 token 數。
 
 跑法：
     pip install -r requirements.txt
@@ -43,4 +43,4 @@ if __name__ == "__main__":
     answer = observable_agent_anthropic("What's 2+2?", ctx)
     print(f"answer: {answer}")
     print(f"trace: {ctx.summary()}")
-    print(f"\n✅ 練習 3 (Anthropic) 通過 — {MODEL} 回傳的 usage 已寫入 trace")
+    print(f"\n✅ 核心練習 2（雲端版）通過 — {MODEL} 回傳的 usage 已寫入 trace")

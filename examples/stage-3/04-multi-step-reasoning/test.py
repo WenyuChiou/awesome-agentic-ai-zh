@@ -1,4 +1,4 @@
-"""練習 4 自我驗證 — Path A（Ollama starter.py）。
+"""練習 4 自我驗證 — 本機版（Ollama starter.py）。
 
 跑法：
     python test.py
@@ -39,7 +39,7 @@ def make_resp(finish_reason: str, content: str = "", tool_calls=None):
 
 def test_tools_handle_math_edges():
     assert divide(10, 2) == "5.0"
-    assert to_percentage(0.3122) == "31.22"
+    assert to_percentage(0.3121) == "31.21"
     _, zero_error, is_error = execute_tool("divide", json.dumps({"a": 10, "b": 0}))
     assert is_error is True
     assert json.loads(zero_error)["error"]["code"] == "division_by_zero"
@@ -52,7 +52,7 @@ def test_population_ratio_uses_four_tool_steps():
         make_resp("tool_calls", "Need Taipei.", [make_tool_call("t1", "lookup_population", {"city": "Taipei"})]),
         make_resp("tool_calls", "Need NY.", [make_tool_call("t2", "lookup_population", {"city": "New York"})]),
         make_resp("tool_calls", "Divide.", [make_tool_call("t3", "divide", {"a": 2602000, "b": 8336000})]),
-        make_resp("tool_calls", "Percentage.", [make_tool_call("t4", "to_percentage", {"ratio": 0.3122})]),
+        make_resp("tool_calls", "Percentage.", [make_tool_call("t4", "to_percentage", {"ratio": 0.3121})]),
         make_resp("stop", "Taipei is about 31% of New York by population."),
     ]
     result = react_loop("Compare Taipei and New York population.", client=client)
@@ -137,4 +137,4 @@ if __name__ == "__main__":
     test_react_loop_respects_max_iter()
     test_invalid_tool_calls_are_returned_as_data()
     test_length_is_not_a_final_answer()
-    print("\n🎉 全部通過 — Ollama path 多步 ReAct loop 邏輯正確")
+    print("\n🎉 all pass — 本機版多步 ReAct loop 邏輯正確")

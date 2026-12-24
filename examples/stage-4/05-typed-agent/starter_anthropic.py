@@ -1,4 +1,4 @@
-"""Stage 4 練習 5 Path B：用固定 Anthropic model ID 跑同一個輸出契約。"""
+"""C3 練習 5 雲端版：用固定 Anthropic model ID 跑同一個輸出契約。"""
 
 from __future__ import annotations
 

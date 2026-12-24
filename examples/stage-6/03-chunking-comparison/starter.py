@@ -1,4 +1,4 @@
-"""Stage 6 練習 3：Chunking 對照 — 3 種切法 A/B（純 Python、$0）。
+"""C2 練習 3：同一份文件，三種切法 — 純 Python、$0。
 
 同一份文件 → 3 種切法：
   1. fixed-length（每 N 字一段、可加 overlap）

@@ -1,4 +1,4 @@
-"""Stage 6 練習 1 — Path B 載入檢查 + OpenAI mock 對照。
+"""C2 練習 1 — 雲端版載入檢查 + OpenAI mock 對照。
 
 跑法：
     python test_anthropic.py
@@ -43,4 +43,4 @@ def test_starter_anthropic_loadable():
 if __name__ == "__main__":
     test_embed_openai_with_mock()
     test_starter_anthropic_loadable()
-    print("\n🎉 通過 — Path B 可載入 + normalize 正確")
+    print("\n🎉 all pass — 雲端版可載入 + normalize 正確")

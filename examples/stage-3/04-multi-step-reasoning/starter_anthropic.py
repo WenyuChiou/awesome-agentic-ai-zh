@@ -1,4 +1,4 @@
-"""練習 4：多步驟推理任務 — Path B（Anthropic Claude）。
+"""練習 4：再多幾步，把倍數換成百分比 — 雲端版（Anthropic Claude）。
 
 把練習 3 的 ReAct loop 延伸成 3-5 步任務：查台北人口 → 查紐約人口 → 相除 → 轉百分比。
 工具負責執行小動作、LLM 負責規劃下一步。
@@ -8,7 +8,7 @@
     $env:ANTHROPIC_API_KEY = "your-key"
     python starter_anthropic.py
 
-預算：每次先保留 $0.05；實際費用依 token 數與累積 messages 計算。
+預算：每次先保留 $0.10；實際費用依 token 數與累積 messages 計算。
 Ollama 版本見 starter.py（API 費 $0）。
 """
 
@@ -171,4 +171,4 @@ if __name__ == "__main__":
     # === 自我檢查 ===
     assert result["final"] is not None, "expected the loop to reach end_turn"
     assert any(str(n) in result["final"] for n in range(28, 35)), "expected a final answer near 31%"
-    print("Stage 3 exercise 4 starter check passed")
+    print("C1 exercise 4 starter check passed")

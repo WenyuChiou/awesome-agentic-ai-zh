@@ -1,4 +1,4 @@
-"""Original-art role animation and its bounded delivery contract."""
+"""The role picture: one moving icon at a time over the same picture as the PNG."""
 from __future__ import annotations
 
 import importlib.util
@@ -24,7 +24,7 @@ role_map = load('build-role-map.py')
 
 
 @pytest.mark.parametrize('locale', role_map.LOCALES)
-def test_role_art_and_generated_overlay_are_pinned(locale):
+def test_moving_and_still_pictures_are_the_same(locale):
     art = role_map.read_art(locale)
     svg = role_map.asset_path(locale, 'svg').read_text(encoding='utf-8')
     assert svg == role_map.build_svg(locale, art)
@@ -37,13 +37,13 @@ def test_role_art_and_generated_overlay_are_pinned(locale):
     assert {g.attrib['id'] for g in root.findall(role_map.NS + 'g')} == {
         'role-' + name for name in role_map.ROLES
     }
-    assert all(item.attrib['href'] == '#original-art' for item in root.findall('.//' + role_map.NS + 'use'))
+    assert all(item.attrib['href'] == '#picture' for item in root.findall('.//' + role_map.NS + 'use'))
     assert 'prefers-reduced-motion:reduce' in svg
     assert '<script' not in svg and '<foreignObject' not in svg and '@import' not in svg
     with Image.open(io.BytesIO(art)) as original, Image.open(role_map.asset_path(locale, 'png')) as still:
-        assert original.size == still.size == role_map.LOCALES[locale][1]
+        assert original.size == still.size == role_map.SIZE
         assert ImageChops.difference(original.convert('RGB'), still.convert('RGB')).getbbox() is None
-    width, height = role_map.LOCALES[locale][1]
+    width, height = role_map.SIZE
     for x, y, w, h in role_map.ICONS:
         assert 0 <= x < x+w <= width and 0 <= y < y+h <= height
 

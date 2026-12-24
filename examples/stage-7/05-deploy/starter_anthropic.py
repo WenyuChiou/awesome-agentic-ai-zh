@@ -1,4 +1,4 @@
-"""Stage 7 練習 5：Deploy — Path B（FastAPI + Anthropic）。
+"""C4 核心練習 4：把 Agent 放進 FastAPI 與 Docker — 雲端版（FastAPI + Anthropic）。
 
 跟 starter.py 同 HTTP API、agent_call 改成 anthropic SDK。
 

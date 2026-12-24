@@ -30,7 +30,7 @@ GLOSSARIES = {
 GLOSSARY_MARKERS = {
     "zh-TW": (
         "### Agent Production Engineering",
-        "學習順序是 [Stage 3 的 Agent Loop](../stages/03-tool-use-and-hello-agent.md) → [Stage 4 的 Workflow Graph／Agent Framework](../stages/04-agent-frameworks.md) → [Stage 7 的 Agent Production Engineering](../stages/07-multi-agent-production.md)",
+        "學習順序是 [C1 的 Agent Loop](../stages/03-tool-use-and-hello-agent.md) → [C3 的 Workflow Graph／Agent Framework](../stages/04-agent-frameworks.md) → [B、C 共用的 Harness 與 Loop](../stages/harness-and-loop.md) → [C4 的 Agent Production Engineering](../stages/07-multi-agent-production.md)",
         "Prompt、Context、Harness、Loop、Graph 會一起工作；它們不是五層",
         "同一個 Harness 可以包含 Agent Loop",
         "而不是取代它們",
@@ -38,15 +38,15 @@ GLOSSARY_MARKERS = {
     ),
     "en": (
         "### Agent Production Engineering",
-        "The learning order is [Stage 3 Agent Loop](../stages/03-tool-use-and-hello-agent.en.md) → [Stage 4 Workflow Graph / Agent Framework](../stages/04-agent-frameworks.en.md) → [Stage 7 Agent Production Engineering](../stages/07-multi-agent-production.en.md)",
-        "Prompt, Context, Harness, Loop, and Graph work together; they are not five layers",
+        "The learning order is [C1 Agent Loop](../stages/03-tool-use-and-hello-agent.en.md) → [C3 Workflow Graph / Agent Framework](../stages/04-agent-frameworks.en.md) → [Harness and Loop, shared by B and C](../stages/harness-and-loop.en.md) → [C4 Agent Production Engineering](../stages/07-multi-agent-production.en.md)",
+        "Prompt, Context, Harness, Loop and Graph work together. They are not five layers",
         "the same Harness may contain an Agent Loop",
         "instead of replacing them",
         "not a cross-vendor standard",
     ),
     "zh-Hans": (
         "### Agent Production Engineering",
-        "学习顺序是 [Stage 3 的 Agent Loop](../stages/03-tool-use-and-hello-agent.zh-Hans.md) → [Stage 4 的 Workflow Graph／Agent Framework](../stages/04-agent-frameworks.zh-Hans.md) → [Stage 7 的 Agent Production Engineering](../stages/07-multi-agent-production.zh-Hans.md)",
+        "学习顺序是 [C1 的 Agent Loop](../stages/03-tool-use-and-hello-agent.zh-Hans.md) → [C3 的 Workflow Graph／Agent Framework](../stages/04-agent-frameworks.zh-Hans.md) → [B、C 共用的 Harness 与 Loop](../stages/harness-and-loop.zh-Hans.md) → [C4 的 Agent Production Engineering](../stages/07-multi-agent-production.zh-Hans.md)",
         "Prompt、Context、Harness、Loop、Graph 会一起工作；它们不是五层",
         "同一个 Harness 可以包含 Agent Loop",
         "而不是替代它们",
@@ -54,9 +54,9 @@ GLOSSARY_MARKERS = {
     ),
 }
 GLOSSARY_FORBIDDEN = {
-    "zh-TW": ("這是正在形成的名稱", "Stage 7 Harness Engineering"),
-    "en": ("This name is still emerging", "Stage 7 Harness Engineering"),
-    "zh-Hans": ("这是正在形成的名称", "Stage 7 Harness Engineering"),
+    "zh-TW": ("這是正在形成的名稱", "Stage 7 Harness Engineering", "C4 Harness Engineering"),
+    "en": ("This name is still emerging", "Stage 7 Harness Engineering", "C4 Harness Engineering"),
+    "zh-Hans": ("这是正在形成的名称", "Stage 7 Harness Engineering", "C4 Harness Engineering"),
 }
 GLOSSARY_SOURCE_URLS = (
     "https://openai.com/index/harness-engineering/",

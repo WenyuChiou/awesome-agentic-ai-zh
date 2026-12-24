@@ -1,7 +1,7 @@
-"""Stage 7 練習 1：Multi-Agent 辯論 — Path B（Anthropic Claude）。
+"""C4 選修 A：兩個 Agent 辯論，第三個裁決 — 雲端版（Anthropic Claude）。
 
-這條路只更換模型供應商，不證明 Claude 一定比 Qwen 穩定或正確。
-請用同一組固定案例比較兩條路，再由人檢查重要結論。
+雲端版只更換模型供應商，不證明 Claude 一定比 Qwen 穩定或正確。
+請用同一組固定案例比較兩種版本，再由人檢查重要結論。
 
 跑法：
     pip install -r requirements.txt
@@ -83,4 +83,4 @@ if __name__ == "__main__":
         print(f"{k.upper()}: {r[k]}\n")
     assert r["winner"] in {"PRO", "CON"}
     assert r["reason"]
-    print(f"✅ 練習 1 (Anthropic) 通過 — Claude {MODEL}，三次呼叫都完成")
+    print(f"✅ 選修 A（雲端版）通過 — Claude {MODEL}，三次呼叫都完成")

@@ -2,14 +2,14 @@
   <a href="./README.md">繁體中文</a> | <a href="./README.zh-Hans.md">简体中文</a> | <strong>English</strong>
 </div>
 
-# Exercise 5: Error Handling + Retry Wrapper
+# Exercise 5: Handle errors and retry
 
-Corresponds to [Stage 1 — LLM Basics](../../../stages/01-llm-basics.en.md) Exercise 5.
-> 🎓 **How to use this**: First run the provided `starter.py` (`python starter.py`), then change exactly one small thing and run the existing tests again: `python test.py` and `python test_anthropic.py`. If a test fails, undo or fix that one change and try again. You do not need to rename the file or rewrite the whole solution. See [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md) for the full method.
+Corresponds to [Stage 1 — Language Models](../../../stages/01-llm-basics.en.md) Exercise 5.
+> 🎓 Open a terminal in the project folder `examples/stage-1/05-error-handling`. Install the packages with the commands below. First run the offline test. Then change exactly one thing and run the existing test again. You do not need to rename the file or rewrite the whole solution. To see how a model answers, start the local model. [How to use this curriculum](../../../docs/HOW_TO_USE.en.md)
 
 ## Why this matters
 
-In Stages 3–8, an assistant may call an API several times. If a call fails, find out why before deciding whether to retry.
+In the chapters from C1 onward, an assistant may call an API several times. If a call fails, find out why before deciding whether to retry.
 
 - Rate limit (429). Check the service’s usage limits.
 - Connection reset. Check that the network is back up.
@@ -18,20 +18,27 @@ In Stages 3–8, an assistant may call an API several times. If a call fails, fi
 
 **When should you retry?** Wait before retrying a temporary rate limit or network failure. If the key is wrong or the input is too long, fix the request first.
 
-## How to run — two paths
+<a id="how-to-run--two-paths"></a>
+## How to run — two versions
 
-### Path A (default, free, local)
+<a id="path-a-default-free-local"></a>
+### Local version (default, free)
+
+Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
 
 ```bash
 pip install -r requirements.txt
+python test.py
 ollama pull gemma4:e4b
-ollama serve
 python starter.py
 ```
 
-Budget: **$0**. The local demo shows connection / context-window behavior.
+**Budget** Local runs cost $0, each time and for the whole chapter. This version shows what happens when Ollama can’t be reached and when the input is too long.
 
-### Path B (Anthropic, real cloud errors)
+If you installed Python with `uv`, skip the `pip` line and replace each `python` with `uv run --python 3.12 --with-requirements requirements.txt python`.
+
+<a id="path-b-anthropic-real-cloud-errors"></a>
+### Cloud version (Anthropic, real errors)
 
 ```bash
 pip install -r requirements.txt
@@ -39,32 +46,35 @@ export ANTHROPIC_API_KEY=sk-ant-...
 python starter_anthropic.py
 ```
 
-Budget: ~**$0.0005** per run (only "scenario 2 normal call" actually hits the API).
+In PowerShell, set the key like this instead: `$env:ANTHROPIC_API_KEY = "sk-ant-..."`.
 
-Expected output (Path A, local):
+**Budget** Only scenario 2 produces an answer, so a run with `claude-haiku-4-5` costs less than $0.0005. One or two runs are enough, which keeps the chapter under $0.001.
+
+The local version prints something like this (translated from Chinese):
 
 ```
-[Scenario 1] Pointing at a dead Ollama port
+[Scenario 1] Connect to a port where nothing answers
   ✅ Caught APIConnectionError
-  💡 Production handling: retry (network errors are typically transient)
+  💡 In a live product: wait, then try again. Network failures are usually temporary
 
-[Scenario 2] Normal call wrapped in with_retry (needs Ollama running)
-  ✅ Succeeded on first try: 👋
+[Scenario 2] Ask one normal question and retry on failure (open Ollama first)
+  ✅ Success. The answer: 👋
 
-[Scenario 3] Prompt over context window (Ollama usually truncates or raises)
-  ⚠ Ollama didn't raise (it likely truncated). Cloud APIs would 400.
+[Scenario 3] More text than the model can read at once
+  ⚠ Ollama reported no error. It may have cut off part of the text. A cloud API usually returns 400
 
-✅ Exercise 5 passed — you understand which errors raise, when to retry, when to stop. $0/run
+✅ Exercise 5 done: retry a dropped connection, but fix a wrong key first. Cost: $0
 ```
 
-## Validate the logic without network failures (mock-based)
+<a id="validate-the-logic-without-network-failures-mock-based"></a>
+## Test it for free, without disconnecting
 
 ```bash
-python test.py            # validates Path A (Ollama) retry wrapper
-python test_anthropic.py  # validates Path B (Anthropic) retry wrapper
+python test.py            # the local version
+python test_anthropic.py  # the cloud version
 ```
 
-6 tests use `unittest.mock` to fabricate errors + fake sleep (0 real seconds), validating the retry logic:
+All 6 tests use `unittest.mock` to create fake errors and fake waits, so they finish right away. The `⚠ attempt … fail` lines in between are those fake errors. You can ignore them.
 
 ```
 ✅ test_no_retry_when_success_first_time
@@ -74,44 +84,46 @@ python test_anthropic.py  # validates Path B (Anthropic) retry wrapper
 ✅ test_no_retry_on_auth_error
 ✅ test_exponential_backoff_delays
 
-🎉 All passed — retry wrapper logic correct
+🎉 all pass — ...
 ```
 
-> **Local advantage**: Ollama can't hit a real `RateLimitError` (no quota), so the "rate limit demo" is invisible. But the mock-based tests cover the retry logic completely and reproduce in 0 seconds — which is precisely what makes the Ollama path ideal for **learning retry patterns: fast, free, deterministic**.
+> **Why practice locally first?** Ollama on your computer has no usage limit, so you never see a real 429 error. The tests use fake errors instead. They show up right away and cost nothing.
 
-## Program structure walkthrough
+<a id="program-structure-walkthrough"></a>
+## What the program does
 
-| Section | What it does |
+| Part | What it does |
 |---|---|
-| `RETRIABLE = (APIConnectionError, RateLimitError)` | Whitelist: only these two retry; everything else raises |
-| `with_retry(fn, ...)` | Exponential backoff wrapper: 1s, 2s, 4s, 8s + jitter |
-| `demo_bad_key()` | Triggers a network / 401 error to inspect the raised exception |
-| `demo_with_retry()` | Normal call wrapped in `with_retry`, expected to succeed on first try |
-| `demo_too_long_prompt()` | Oversize prompt — see how the context-window limit surfaces |
+| `RETRIABLE = (APIConnectionError, RateLimitError)` | Only these two errors are worth retrying. Everything else stops right away |
+| `with_retry(fn, ...)` | After a failure, waits 1, 2 and 4 seconds (plus a little random time) and retries at most 3 times |
+| `demo_bad_key()` | Fails on purpose. The local version uses a port where nothing answers, the cloud version a wrong key |
+| `demo_with_retry()` | Asks one normal question, which should work the first time |
+| `demo_too_long_prompt()` | Sends a very long text to see what happens |
 
-## Exception-class mapping between SDKs
+<a id="exception-class-mapping-between-sdks"></a>
+## Error names in the two SDKs
 
-| Anthropic SDK | OpenAI SDK (Ollama) | Meaning | RETRIABLE? |
+| Anthropic SDK | OpenAI SDK (Ollama uses it too) | Meaning | Retry? |
 |---|---|---|---|
-| `anthropic.APIConnectionError` | `openai.APIConnectionError` | Network down | ✅ |
-| `anthropic.RateLimitError` | `openai.RateLimitError` | 429 throttle | ✅ |
-| `anthropic.AuthenticationError` | `openai.AuthenticationError` | 401 bad key | ❌ |
-| `anthropic.APIStatusError` | `openai.APIStatusError` | Generic HTTP error | Depends on status |
+| `anthropic.APIConnectionError` | `openai.APIConnectionError` | Can’t reach the network | ✅ |
+| `anthropic.RateLimitError` | `openai.RateLimitError` | Too many requests (429) | ✅ |
+| `anthropic.AuthenticationError` | `openai.AuthenticationError` | Wrong key (401) | ❌ |
+| `anthropic.APIStatusError` | `openai.APIStatusError` | Other HTTP errors | Depends on the status code |
 
-The two SDKs use nearly identical class names; the retry logic is **fully backend-agnostic**. Swap SDKs = change the import line.
+Both SDKs use the same names, so the retry code stays the same. To switch, change the `import` lines.
 
 ## Common pitfalls
 
-1. **Blindly retry every exception** — you'll retry `AuthenticationError` 4 times for nothing. The RETRIABLE whitelist is the heart of this pattern
-2. **No jitter** — 1000 workers rate-limited together, all retry after 1s, hit the limit again → deadlock. Add `random.uniform(0, 0.3)` to spread them
+1. **Retrying every error**: if the key is wrong (401), every retry ends in 401 and you only wait longer. That’s why the program lists the errors worth retrying in `RETRIABLE`.
+2. **Everyone retrying at once**: 1,000 programs are blocked together, all retry one second later, and get blocked again. `random.uniform(0, 0.3)` makes each one wait a little longer, so the retries spread out (jitter).
 3. **Add up the wait time.** Here `max_attempts=4` includes the first attempt, so you get at most 3 retries. If you allowed 8 retries and doubled the delay each time starting at 1 second, you’d wait `1+2+4+8+16+32+64+128 = 255` seconds before adding any random delay (jitter).
-4. **No attempt-count metric** — production must emit retry-count metrics; alert above threshold
-5. **Ignoring `Retry-After`** — rate-limit responses include this header; SDKs handle it automatically, but a custom wrapper shouldn't ignore the hint
+4. **Not counting the attempts**: in a live product, record how often you retry and send an alert when the number jumps. That’s how you learn that something is wrong.
+5. **Ignoring `Retry-After`**: when you hit a rate limit, the service uses this field to say how long to wait. The SDK handles it for you. Don’t forget it if you write your own retry.
 
 ## Extensions
 
-- **Better jitter** — try [decorrelated jitter](https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/) for stability
-- **Circuit breaker** — after N consecutive failures, stop calling for a while
-- **Use [tenacity](https://github.com/jd/tenacity)** — production code shouldn't roll its own retry; this starter is just to show what's inside
-- **Finer error classification** — different backoffs for 429 / 503 / 502 / 500
-- **Stage 3 tool-level errors** — see [`../../stage-3/05-error-handling/`](../../stage-3/05-error-handling/) for structured tool errors that let the LLM decide within a ReAct loop
+- **Try another kind of random wait**: with [decorrelated jitter](https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/), the waiting times spread out more.
+- **Pause after repeated failures**: this is called a circuit breaker. After several failures in a row, stop calling for a while.
+- **Use [tenacity](https://github.com/jd/tenacity)**: in a live product, a proven package is safer than your own retry code.
+- **Wait differently for different errors**: set 429, 500, 502 and 503 separately.
+- **What if a tool fails?** See [the C1 error-handling example](../../stage-3/05-error-handling/). It hands a tidy error to the model, which decides what to do next.

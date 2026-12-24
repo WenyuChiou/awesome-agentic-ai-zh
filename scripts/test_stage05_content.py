@@ -1,4 +1,4 @@
-"""Regression checks for runnable Stage 05 documentation snippets."""
+"""Regression checks for runnable B4 snippets and the hook moved to the shared page."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ import hashlib
 import json
 import re
 import runpy
+import shlex
 import sys
 import types
 from datetime import datetime
@@ -23,22 +24,28 @@ PAGES = (
     ROOT / "stages/05-claude-code-ecosystem.zh-Hans.md",
 )
 
+# The hook exercise lives on the page shared by Tracks B and C.
+HOOK_PAGES = tuple(
+    page.with_name(page.name.replace("05-claude-code-ecosystem", "harness-and-loop"))
+    for page in PAGES
+)
+
 SYSTEM_FLOW_IMAGES = {
-    PAGES[0]: ROOT / "resources/diagrams/claude-code-system-flow.png",
-    PAGES[1]: ROOT / "resources/diagrams/claude-code-system-flow.en.png",
-    PAGES[2]: ROOT / "resources/diagrams/claude-code-system-flow.zh-Hans.png",
+    PAGES[0]: ROOT / "resources/diagrams/coding-agent-parts.png",
+    PAGES[1]: ROOT / "resources/diagrams/coding-agent-parts.en.png",
+    PAGES[2]: ROOT / "resources/diagrams/coding-agent-parts.zh-Hans.png",
 }
 
 SYSTEM_FLOW_HEADINGS = {
-    PAGES[0]: "## 先看 5.1–5.7 怎麼接在一起",
-    PAGES[1]: "## See how 5.1–5.7 fit together",
-    PAGES[2]: "## 先看 5.1–5.7 怎样连在一起",
+    PAGES[0]: "### 先看 5.1–5.8 怎麼接在一起",
+    PAGES[1]: "### See how 5.1–5.8 fit together",
+    PAGES[2]: "### 先看 5.1–5.8 怎么接在一起",
 }
 
 REQUIRED_READING_HEADINGS = {
     PAGES[0]: "## 📚 必修閱讀",
     PAGES[1]: "## 📚 Required reading",
-    PAGES[2]: "## 📚 必修阅读",
+    PAGES[2]: "## 📚 必读",
 }
 
 PROJECT_HEADINGS = {
@@ -146,7 +153,7 @@ def test_agent_sdk_snippet_prints_text_from_current_message_shape(
 def test_hook_code_and_settings_are_identical_in_all_locales() -> None:
     hook_sources = []
     settings = []
-    for page in PAGES:
+    for page in HOOK_PAGES:
         text = page.read_text(encoding="utf-8")
         hook_sources.append(_hook_source(page))
         settings.append(json.loads(_fence_containing(text, '"PreToolUse"', "json")))
@@ -168,7 +175,7 @@ def test_hook_logger_runs_and_records_only_safe_metadata(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     script = tmp_path / "log-tool.py"
-    script.write_text(_hook_source(PAGES[0]), encoding="utf-8")
+    script.write_text(_hook_source(HOOK_PAGES[0]), encoding="utf-8")
     monkeypatch.setattr(
         sys,
         "stdin",
@@ -206,7 +213,7 @@ def test_stage05_system_flow_images_are_large_localized_and_visible() -> None:
         text = page.read_text(encoding="utf-8")
         relative = f"../resources/diagrams/{image_path.name}"
         heading_start = text.index(SYSTEM_FLOW_HEADINGS[page])
-        section_end = text.index("## 5.1", heading_start)
+        section_end = text.index("### 5.1", heading_start)
         system_flow_section = text[heading_start:section_end]
         assert relative in system_flow_section
         reminder = {
@@ -220,14 +227,9 @@ def test_stage05_system_flow_images_are_large_localized_and_visible() -> None:
         for sibling_image in set(SYSTEM_FLOW_IMAGES.values()) - {image_path}:
             sibling_reference = f"../resources/diagrams/{sibling_image.name}"
             assert sibling_reference not in text
-        exercise_5 = (
-            "練習 5"
-            if page == PAGES[0]
-            else "Exercise 5"
-            if page == PAGES[1]
-            else "练习 5"
-        )
-        assert text.index(exercise_5) < heading_start
+        # Readers finish the exercises and the self-check before this reference diagram.
+        order = [text.index(f'<a id="{anchor}"></a>') for anchor in ("choose-extension", "track-a-check", "reference")]
+        assert order == sorted(order) and order[-1] < heading_start
         with Image.open(image_path) as image:
             assert image.size == (1672, 941)
         hashes.add(hashlib.sha256(image_path.read_bytes()).hexdigest())
@@ -240,7 +242,10 @@ def test_system_flow_contract_keeps_plugin_separate_from_worktree() -> None:
     testing_plan = TESTING_CONTRACT.read_text(encoding="utf-8")
 
     assert "**Plugin 不連到 Worktree**" in prompt_record
-    assert "Plugin 點線不接觸 Worktree" in prompt_record
+    pictures = json.loads((ROOT / "scripts/lesson-diagrams.json").read_text(encoding="utf-8"))
+    for words in pictures["coding-agent-parts"].values():
+        plugin = next(note for row in words["rows"] for name, note in row[1:] if name == "Plugin")
+        assert "Skill" in plugin and "Hook" in plugin and "Worktree" not in plugin
     assert "**Plugin 不連到 Worktree**" in design
     assert "Plugin packaging into a connection with Worktree" in testing_plan
 
@@ -253,27 +258,67 @@ def test_modelcontextprotocol_servers_first_mention_is_linked(page: Path) -> Non
         "(https://github.com/modelcontextprotocol/servers)"
     )
     assert linked in text
-    assert text.index(linked) <= text.index("modelcontextprotocol/servers")
+    # A link target is not a mention. The first time the name is read, it is a link.
+    read = re.sub(r"\]\([^)]*\)", "]", text)
+    read = re.sub(r"<[^>]+>|```.*?```", "", read, flags=re.S)
+    name = "modelcontextprotocol/servers"
+    assert read.index(f"[`{name}`]") + 2 == read.index(name)
 
 
-@pytest.mark.parametrize("page", PAGES)
-def test_two_routes_share_the_same_readme_exercise_and_terms(page: Path) -> None:
+@pytest.mark.parametrize("page,shared", zip(PAGES, HOOK_PAGES))
+def test_any_agent_exercise_comes_before_the_claude_code_reference(page: Path, shared: Path) -> None:
     text = page.read_text(encoding="utf-8")
     visible = re.sub(r"<details\b.*?</details>", "", text, flags=re.S)
     entry, practice = visible.split('<a id="track-a-practice"></a>')
-    assert entry.count('class="reader-core-terms"') == 1
-    assert '<a id="stage5-terms"></a>' in entry
-    assert "(#track-b-start)" in entry
-    labs, advanced = practice.split('<a id="track-b-start"></a>')
-    assert "(#stage5-terms)" in advanced.split("## 5.6")[0]
-    assert labs.index("README.md") < labs.index("`/readme-check`") < labs.index("hook-demo.txt")
-    assert "PreToolUse" in labs
-    assert '"command": "python3"' in text
-    assert "| python3 .claude/hooks/log-tool.py" in text
-    assert "docs-finder" in labs
+    terms = re.findall(r"^- \*\*([^*]+)\*\*", entry.split('<a id="mcpmodel-context-protocol"></a>')[1], re.M)
+    assert len(terms) == 3
+    for label, term in zip(terms, ("model context protocol", "mcp server", "connector")):
+        assert term in label.lower()
+    labs, reference = practice.split('<a id="reference"></a>')
+    steps = [labs.index(f'<a id="{anchor}"></a>') for anchor in ("connect-recipes", "before-you-connect", "choose-extension", "track-a-check")]
+    assert steps == sorted(steps)
+    assert f"]({shared.name})" in labs.split('<a id="track-a-check"></a>')[1]
+    basics, advanced = reference.split('<a id="track-b-start"></a>')
+    assert basics.count('class="reader-core-terms"') == 1
+    assert '<a id="stage5-terms"></a>' in basics
+    assert f"]({shared.name}#harness)" in basics
+    assert "(#connect-recipes)" in basics and "(#before-you-connect)" in basics
+    assert "(#stage5-terms)" in advanced.split("### 5.6")[0]
+    assert "docs-finder" in advanced.split("### 5.6")[0]
     assert advanced.count('data-field="rating"') == 35
-    assert "(#track-a-check)" in labs
-    assert "A3-cli-production" in advanced and "06-memory-rag" in advanced
+
+
+@pytest.mark.parametrize("page", PAGES)
+def test_reference_compares_mainstream_assistants_before_the_claude_code_detail(page: Path) -> None:
+    reference = page.read_text(encoding="utf-8").split('<a id="reference"></a>', 1)[1]
+    section = reference.split('<a id="ecosystems"></a>', 1)[1].split('<a id="stage5-terms"></a>', 1)[0]
+    assert "<details" not in section
+    rows = re.findall(
+        r'<tr><td><strong><img class="aaz-brand-icon" [^>]*> (.*?)</strong></td>(.*?)</tr>', section
+    )
+    hosts = {
+        "Claude Code": {"code.claude.com"},
+        "Codex": {"developers.openai.com", "learn.chatgpt.com"},
+        "Antigravity": {"antigravity.google"},
+        "Grok Build": {"docs.grok.com"},
+        "GitHub Copilot": {"docs.github.com"},
+    }
+    assert len(rows) == len(hosts)
+    for (name, cells), (label, official) in zip(rows, hosts.items()):
+        assert name.startswith(label)
+        links = re.findall(r'href="https://([^/"]+)/', cells)
+        # Helpers, the standout feature, plugins and hooks each go to the vendor's own docs.
+        assert len(links) == 4 and set(links) <= official
+    for feature in ("Skydive", "/swarm", "/multitask", "/fleet", "Dynamic workflows"):
+        assert feature in section
+    # Say what is still a preview, what sees the whole desktop, and how this was checked.
+    preview, desktop, untested = {
+        "": ("`/swarm` 是預覽版", "看得到整個桌面", "沒有實測"),
+        ".en": ("`/swarm` is a preview", "sees your whole desktop", "not tested"),
+        ".zh-Hans": ("`/swarm` 是预览版", "看得到整个桌面", "没有实测"),
+    }[page.name.removeprefix("05-claude-code-ecosystem").removesuffix(".md")]
+    assert preview in section and desktop in section
+    assert "2026-12-22 UTC" in section and untested in section
 
 
 @pytest.mark.parametrize("page", PAGES)
@@ -281,33 +326,92 @@ def test_first_reading_and_recommended_project_stay_visible(page: Path) -> None:
     text = page.read_text(encoding="utf-8")
 
     reading = text[text.index(REQUIRED_READING_HEADINGS[page]) : text.index("## 🛠")]
-    assert "Claude Code quickstart" in reading
-    assert "How Claude remembers your project" in reading
+    assert "https://modelcontextprotocol.io/docs/develop/connect-local-servers" in reading
+    suffix = page.name.removeprefix("05-claude-code-ecosystem")
+    assert f"](../resources/agent-security{suffix})" in reading
+    # B4 sends Track B readers there. They skip the C4 exercise, so what it checks is marked.
+    parts = (ROOT / f"resources/agent-security{suffix}").read_text(encoding="utf-8").strip().split("\n## ")
+    track = {".md": "路線 C", ".en.md": "Track C", ".zh-Hans.md": "路线 C"}[suffix]
+    for goals_or_checklist in (parts[1], parts[-1]):
+        assert f"**{track}**" in goals_or_checklist.strip().splitlines()[-1]
+    reference = text.split('<a id="reference"></a>', 1)[1]
+    assert "[Claude Code quickstart](https://code.claude.com/docs/en/quickstart)" in reference
+    assert "[How Claude remembers your project](https://code.claude.com/docs/en/memory)" in reference
 
-    projects = text[text.index(PROJECT_HEADINGS[page]) : text.index("## ✅")]
+    projects = reference[reference.index(PROJECT_HEADINGS[page]) :]
     assert "tool-calling-tutor" in projects
     assert "anthropics/claude-code" in projects
 
 
 @pytest.mark.parametrize("page", PAGES)
-def test_handout_check_transfers_without_chat_history(page: Path) -> None:
-    text = page.read_text(encoding="utf-8")
-    opening, labs = text.split('<a id="track-a-practice">', 1)
-    prompt = _fence_after(opening, "handout.md", "text")
-    sample = _fence_after(labs, "README.md", "text")
-    assert len(sample.splitlines()) == 3
-    assert prompt.endswith(sample)
-    visible = re.sub(r"<details\b.*?</details>", "", labs, flags=re.DOTALL)
-    card = _fence_after(visible, "readme-check/SKILL.md", "markdown")
-    assert "name: readme-check" in card
-    assert "disable-model-invocation: true" in card
-    assert "README.md" in card
-    assert "```text\n/readme-check\n```" in visible
+def test_recipe_connection_is_pinned_read_only_and_proven_by_a_refusal(page: Path) -> None:
+    labs = page.read_text(encoding="utf-8").split('<a id="connect-recipes"></a>', 1)[1]
+    labs, questions = labs.split('<a id="before-you-connect"></a>', 1)
+    server, claude, restore = re.findall(r"```bash\n(.*?)\n```", labs, re.S)
+    command = shlex.split(server)
+    assert command[:2] == ["npx", "-y"] and command[3:5] == ["--read-only", "--confine-roots"]
+    assert re.fullmatch(r"@modelcontextprotocol/server-filesystem@\d+\.\d+\.\d+", command[2])
+    assert len(command) == 6
+    # Every way to add the server must carry the same limits.
+    assert claude == f"claude mcp add recipes -- {server}"
+    config = json.loads(_fence_containing(labs, '"mcpServers"', "json"))["mcpServers"]["recipes"]
+    assert [config["command"], *config["args"]] == command
+    for cli in ("claude", "codex", "copilot", "agy"):
+        assert f"`{cli} mcp add recipes -- …` | `{cli} mcp remove recipes`" in labs
+    assert "`gemini mcp add recipes …` | `gemini mcp remove recipes`" in labs
+
+    visible = re.sub(r"<details\b.*?</details>", "", labs, flags=re.S)
+    recipe, tree, tools, read, shopping, refused = re.findall(r"```text\n(.*?)\n```", visible, re.S)
+    assert "│   └── tomato-egg.txt" in tree and "\n└── diary.txt" in tree
+    # The fridge has two good tomatoes. All the eggs have expired.
+    assert re.findall(r"\d+", recipe) == ["3", "4"] and re.findall(r"\d+", shopping) == ["1", "4"]
+    assert "tomato-egg.txt" in read and "diary.txt" in refused
+    assert restore == "git restore shopping.py"
+    steps = [visible.index(step) for step in (claude, tools, read, refused, "`Access denied`", restore)]
+    assert steps == sorted(steps)
+
+    card, warning = questions.split("```text\n", 1)[1].split("\n```", 1)
+    assert re.findall(r"^(\d)\. ", card, re.M) == list("12345")
+    data_only = {PAGES[0]: "只是資料。**", PAGES[1]: "is only data.**", PAGES[2]: "只是资料。**"}[page]
+    assert data_only in warning.split('<a id="choose-extension"></a>', 1)[0]
 
 
 @pytest.mark.parametrize("page", PAGES)
-def test_hook_smoke_test_is_distinct_from_a_real_write(page: Path) -> None:
+def test_b4_builds_on_the_skill_saved_in_b3(page: Path) -> None:
     text = page.read_text(encoding="utf-8")
-    demo = [line for line in text.splitlines() if ".claude/hooks/log-tool.py" in line and "|" in line]
-    assert len(demo) == 2
-    assert all('"tool_name":"DemoWrite"' in line for line in demo)
+    suffix = page.name.removeprefix("05-claude-code-ecosystem")
+    entry = text.split("## 🚪", 1)[1].split("<details", 1)[0]
+    assert f"](../tracks/cli/A2-cli-workflow{suffix})" in entry and "`share-check`" in entry
+    lesson = (ROOT / f"tracks/cli/A2-cli-workflow{suffix}").read_text(encoding="utf-8")
+    skill = lesson.split('<a id="cli-6"></a>', 1)[1].split('<a id="cli-8"></a>', 1)[0]
+    card = _fence_containing(skill, "name: share-check", "markdown")
+    assert "README.txt" in card and "git status --short" in card
+    # A new chat has to find the Skill from its description, not from its name.
+    question = _fence_after(skill, "**③", "text")
+    assert "share-check" not in question and "menu.txt" not in question
+
+
+@pytest.mark.parametrize("page", HOOK_PAGES)
+def test_hook_log_is_distinct_from_a_real_write(page: Path) -> None:
+    text = page.read_text(encoding="utf-8")
+    lab = text.split("`.claude/hooks/log-tool.py`", 1)[1].split("</details>", 1)[0]
+    assert '`"python3"`' in lab.split("```json", 1)[0]
+    assert lab.index('"PreToolUse"') < lab.index("`/hooks`") < lab.index("`hook-demo.txt`")
+    # A logged request does not prove that the file was written.
+    result = next(line for line in lab.splitlines() if line.startswith("- ") and "`events.jsonl`" in line)
+    assert "`Write`" in result
+    assert result.index("`events.jsonl`") < result.index("`hook-demo.txt`") < result.index("`OK`")
+    assert "`2`" in lab and "https://code.claude.com/docs/en/hooks" in lab
+
+
+@pytest.mark.parametrize("page", HOOK_PAGES)
+def test_commit_check_is_proven_by_breaking_the_program(page: Path) -> None:
+    text = page.read_text(encoding="utf-8")
+    lab = text.split('<a id="harness"></a>', 1)[1].split("<details", 1)[0]
+    assert _fence_after(lab, "`pre-commit`", "sh") == "#!/bin/sh\npython -m unittest"
+    steps = (
+        "git config core.hooksPath hooks", "chmod +x hooks/pre-commit", "`oops`",
+        'git commit -am "Break it"', "`FAILED (errors=1)`", "git restore shopping.py", "git add hooks",
+    )
+    positions = [lab.index(step) for step in steps]
+    assert positions == sorted(positions)

@@ -1,12 +1,12 @@
 # Agent Memory：只记值得记、允许记、能删掉的事
 
-[繁體中文](agent-memory.md) | [English](agent-memory.en.md) | [简体中文](agent-memory.zh-Hans.md)
+> [繁體中文](./agent-memory.md) | **简体中文** | [English](./agent-memory.en.md)
 
 <!-- freshness: canonical=resources/agent-memory.md; verified_on=2026-12-16; scope=memory,privacy,retention,isolation,project-status; max_age_days=90 -->
 
-← [回到 Stage 6：RAG 与 Memory](../stages/06-memory-rag.zh-Hans.md)
+← [回到 C2：查资料、记偏好](../stages/06-memory-rag.zh-Hans.md)
 
-假设你习惯用摄氏看气温。下次问天气时，助手怎么记得这件事？这就是**代理记忆（Agent Memory）**的用途。设计时，只保存用户同意、之后还用得上的数据，并让用户能查看、修改和删除。
+假设你习惯用摄氏看气温。下次问天气时，助手怎么记得这件事？这就是**代理记忆**（Agent Memory）的用途。设计时，只保存用户同意、之后还用得上的数据，并让用户能查看、修改和删除。
 
 ## 📌 学习目标
 
@@ -27,24 +27,24 @@
 | **Chat History（聊天记录）** | 这次对话的逐字稿 | 消息记录；不代表每一则都应永久保存或放进模型 context。 |
 | **Context（上下文）** | 这一刻放在桌上的资料 | 本次模型调用实际看到的 instructions、messages、工具结果与取回内容。 |
 | **RAG** | 有问题时去书架找资料 | 从外部知识来源取回证据，再交给模型回答。 |
-| **Memory（记忆）** | 助理留给下次的短笔记 | 跨步骤、thread 或 session 仍需读回的状态，必须有写入与治理规则。 |
+| **Memory（记忆）** | 助理留给下次的短笔记 | 下次对话还要读回来的数据，必须有写入与管理规则。 |
 
 </div>
 
-**最重要的判断：** 产品手册放知识库；当前任务做到哪里放短期 state；经用户同意保存的偏好才可能进入长期 memory。
+**怎么判断：** 产品手册放知识库；当前任务做到哪里放短期 state；经用户同意保存的偏好才可能进入长期 memory。
 
 ## 📚 必读材料
 
-1. [LangChain：Memory overview](https://docs.langchain.com/oss/python/concepts/memory) — 先理解 thread-scoped short-term memory、跨 session long-term memory，以及 semantic／episodic／procedural 三种类型。
-2. [LangGraph：Add and manage memory](https://docs.langchain.com/oss/python/langgraph/add-memory) — 看 checkpointer、store、namespace 与 semantic search 的实现边界。
+1. [LangChain：Memory overview](https://docs.langchain.com/oss/python/concepts/memory) — 先分清短期和长期记忆，再看 semantic／episodic／procedural 三种类型。
+2. [LangGraph：Add and manage memory](https://docs.langchain.com/oss/python/langgraph/add-memory) — 看 LangGraph 怎么存进度、怎么分开每个人的数据。学完 C3 再细读也可以。
 3. [CoALA paper](https://arxiv.org/abs/2309.02427) — 用共同框架理解 language agent 的 memory 结构与操作。
 4. [Generative Agents paper](https://arxiv.org/abs/2304.03442) — 看 recency、importance、relevance 与 reflection 的经典研究设计。
 5. [Mem0](https://github.com/mem0ai/mem0) 或 [Letta Code](https://github.com/letta-ai/letta-code) — 选一个现行实现，观察状态如何保存与取回。[Letta 项目入口](https://github.com/letta-ai/letta)目前是 landing page；现行 source 与 App Server 都在 Letta Code。
 
 ## ⏱ 两种时间范围
 
-- **Short-term Memory（短期记忆）**：只服务一个 thread 或当前任务，例如消息、上传文件、工具结果与做到哪一步。LangGraph 通常把它放在 thread-scoped state，通过 checkpointer 保存。
-- **Long-term Memory（长期记忆）**：跨 thread 或 session 仍需要，例如用户允许保存的偏好、项目事实或可重用经验。它必须用 namespace 隔离不同用户与应用。
+- **Short-term Memory（短期记忆）**：只服务一段对话（**thread**）或当前的任务，例如消息、上传文件、工具结果与做到哪一步。LangGraph 用 **checkpointer**（存进度的组件，C3 练习 3 会用到）保存它。
+- **Long-term Memory（长期记忆）**：换一段对话仍需要，例如用户允许保存的偏好、项目事实或可重用经验。要用 **namespace**（分开每个人数据的标签）隔离不同用户与应用。
 
 短期不等于“只放 RAM”；长期也不等于“永远不删”。差别在取回范围与生命周期，不是硬盘或内存的名称。
 
@@ -64,11 +64,11 @@
 
 ## 🔄 一笔 Memory 的生命周期
 
-1. **提议写入**：先判断是否真的需要跨 session 使用。
+1. **提议写入**：先问一句，下次对话还用得到吗？
 2. **取得同意**：敏感资料或个人偏好要让用户知道保存目的。
 3. **规范化**：保存简短事实，不直接把整段聊天当记忆。
 4. **加上 metadata**：至少有 owner、source、created_at、updated_at、expires_at 与 sensitivity。
-5. **隔离保存**：用 user／workspace／agent namespace 分开，查询前先套权限。
+5. **隔离保存**：每位用户、每个工作区用自己的 namespace，查询前先检查权限。
 6. **搜索与使用**：只取回与当前任务相关的少量记忆，并保留来源。
 7. **更新或解决冲突**：新信息不能悄悄和旧信息并存；要标记版本或取代关系。
 8. **删除与遗忘**：用户可查看、修改、删除；过期资料自动清除，备份也要有处理规则。
@@ -82,7 +82,7 @@
 | 字段固定，例如语言、时区、通知偏好 | **直接状态表** | 字段种类变多或需要模糊搜索时 |
 | 内容较自由，例如短摘要或可重用经验 | **可搜索文字 memory** | 关系、时间与冲突成为主要问题时 |
 | 人、事件与关系会随时间改变 | **Temporal Knowledge Graph** | 只有测试证明一般资料表／搜索不够时 |
-| 只需恢复同一个工作流程 | **Checkpoint／thread state** | 真正需要跨 thread 分享时 |
+| 只要接着做同一件工作 | **Checkpoint（存下的进度）** | 换一段对话也要用到时 |
 
 </div>
 
@@ -101,8 +101,10 @@
 
 只保存一项无敏感性的偏好，例如“回答先给短版”。
 
-1. 写入偏好与 `user_id`、来源、时间、保存期限。
-2. 用同一位用户的另一个 thread 搜索，确认能读到这条偏好。
+可以从 [C2 练习 5](../examples/stage-6/05-long-term-memory/README.zh-Hans.md) 的 `MemoryStore` 开始。它已经会存和查。修改、删除和 `user_id` 由你加上，每位用户用不同的 `path`。
+
+1. 写入偏好与 `user_id`、来源、时间、保存期限。这些字段可以放进 ChromaDB 的 `metadatas`。
+2. 关掉程序再开一次，用同一个 `user_id` 搜索，确认还能读到这条偏好。
 3. **趁数据还在，先测隔离。** 换成另一位用户的 `user_id`，用同样的条件搜索，确认看不到这条偏好。再切回原用户，确认仍能读到。
 4. 把偏好改成“先给表格”，确认旧值不再被使用。
 5. 删除偏好后，用原来的 `user_id` 再搜索一次，确认找不到这条数据。
@@ -126,7 +128,7 @@
 2. 找到旧资料：看 update 是否留下互相冲突的版本，以及 cache 是否刷新。
 3. 记太多：提高写入门槛、缩短保存期限，不要只扩大 context window。
 4. 记错：保留来源与信心，让用户能修改，不把模型推测直接当事实。
-5. 删不干净：追踪主库、索引、cache、事件串流与备份的删除路径。
+5. 删不干净：追踪主库、索引、cache、事件流与备份的删除路径。
 
 **TencentDB 阅读提示（仅此项核查：2026-10-16 UTC）：** Chat Memory 保存对话中提取的事实与经验；Skill 保存可复用步骤；LLM-Wiki 整理文档；CodeGraph 建立代码符号与调用关系。后两者主要是知识检索资产，不宜全部等同个人长期记忆。先完成上面的最小练习，再观察团队如何管理这四种资产。<a href="https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/e9a82935b52741e0c798c75326e90b7144eb4d5f/README.md">核查版本 README</a>／<a href="https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/e9a82935b52741e0c798c75326e90b7144eb4d5f/LICENSE">MIT 许可</a>。
 
@@ -178,7 +180,7 @@
 - [ ] 我不会把 Chat History、Context、RAG 与 Memory 当成同一件事。
 - [ ] 每笔长期 memory 都有 owner、source、时间与删除方法。
 - [ ] 我能解释 semantic memory 和 semantic search 的差别。
-- [ ] 我测过更新、删除、过期与跨用户隔离，不只测写入和搜索。
+- [ ] 我测过更新、删除与跨用户隔离，不只测写入和搜索。
 - [ ] 敏感资料默认不写入，用户能看见并控制被保存的内容。
 
-← [回到 Stage 6：RAG 与 Memory](../stages/06-memory-rag.zh-Hans.md)
+← [回到 C2：查资料、记偏好](../stages/06-memory-rag.zh-Hans.md)

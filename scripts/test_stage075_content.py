@@ -1,4 +1,4 @@
-"""Stage 7.5 reader-path, fact, diagram, and locale-mirror contracts."""
+"""Advanced design reader-path, fact, diagram, and locale-mirror contracts."""
 
 from __future__ import annotations
 
@@ -38,10 +38,17 @@ FEATURED_CONCEPTS = (
     "Autonomy Gradients／Trust Layers",
     "Model–Harness Fit",
 )
+
+
+def _featured(locale: str) -> tuple[str, ...]:
+    """English pages use a plain slash, Chinese pages the full-width one."""
+    return tuple(name.replace("／", "/") if locale == "en" else name for name in FEATURED_CONCEPTS)
+
+
 CORE_SECTION_HEADINGS = {
-    "zh-TW": "## 🔑 先認識四個進階核心詞",
-    "en": "## 🔑 Meet Four Advanced Core Terms First",
-    "zh-Hans": "## 🔑 先认识四个进阶核心词",
+    "zh-TW": "## 🧩 先認識四個進階核心詞",
+    "en": "## 🧩 Meet four advanced core terms first",
+    "zh-Hans": "## 🧩 先认识四个进阶核心词",
 }
 LEGACY_CORE_ANCHORS = {
     "zh-TW": '<a id="-四個進階概念先懂白話再看正式名稱"></a>',
@@ -49,14 +56,14 @@ LEGACY_CORE_ANCHORS = {
     "zh-Hans": '<a id="-四个进阶概念先懂白话再看正式名称"></a>',
 }
 CORE_TABLE_HEADERS = {
-    "zh-TW": ("先處理什麼", "核心詞", "白話解釋", "何時使用／技術界線"),
+    "zh-TW": ("先處理什麼", "核心詞", "白話解釋", "什麼時候用"),
     "en": (
         "Problem to handle first",
         "Core term",
         "Plain-language meaning",
-        "When to use it / technical boundary",
+        "When to use it",
     ),
-    "zh-Hans": ("先处理什么", "核心词", "通俗解释", "何时使用／技术边界"),
+    "zh-Hans": ("先处理什么", "核心词", "通俗解释", "什么时候用"),
 }
 SELECTION_PATTERNS = (
     "Parallel Exploration",
@@ -81,10 +88,11 @@ RESOURCE_PAIRS = (
     ("https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents", "⭐⭐⭐⭐⭐"),
     ("https://openai.com/index/harness-engineering/", "⭐⭐⭐⭐⭐"),
     ("https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents", "⭐⭐⭐⭐"),
-    ("https://www.anthropic.com/engineering/harness-design-long-running-apps", "⭐⭐⭐⭐"),
+    ("https://www.anthropic.com/research/harness-design-long-running-apps", "⭐⭐⭐⭐"),
+    ("https://claude.dev/blog/unhobbling-agent-harnesses/", "⭐⭐⭐⭐"),
     ("https://www.anthropic.com/engineering/multi-agent-research-system", "⭐⭐⭐⭐⭐"),
-    ("https://github.com/langchain-ai/langgraph", "⭐⭐⭐⭐"),
-    ("https://learn.microsoft.com/en-us/agent-framework/overview/", "⭐⭐⭐⭐⭐"),
+    ("https://github.com/langchain-ai/langgraph", "⭐⭐⭐⭐⭐"),
+    ("https://learn.microsoft.com/en-us/agent-framework/overview/", "⭐⭐⭐⭐"),
     ("https://openai.github.io/openai-agents-python/sandbox/guide/", "⭐⭐⭐⭐"),
     ("https://code.claude.com/docs/en/workflows", "⭐⭐⭐⭐"),
     ("https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents", "⭐⭐⭐⭐⭐"),
@@ -92,7 +100,7 @@ RESOURCE_PAIRS = (
     ("https://arxiv.org/abs/2507.02825", "⭐⭐⭐⭐"),
     ("https://github.com/sierra-research/tau2-bench", "⭐⭐⭐⭐"),
     ("https://github.com/SWE-bench/SWE-bench", "⭐⭐⭐⭐⭐"),
-    ("https://arxiv.org/abs/2210.03629", "⭐⭐⭐⭐⭐"),
+    ("https://arxiv.org/abs/2210.03629", "⭐⭐⭐⭐"),
     ("https://arxiv.org/abs/2303.11366", "⭐⭐⭐⭐"),
     ("https://arxiv.org/abs/2212.08073", "⭐⭐⭐⭐"),
     ("https://arxiv.org/abs/2303.17760", "⭐⭐⭐"),
@@ -123,12 +131,16 @@ def _detail_depth_at(text: str, offset: int) -> int:
 
 
 @pytest.mark.parametrize("locale", PAGES)
-def test_visible_path_starts_with_stage7_and_keeps_the_advanced_choices(locale: str) -> None:
+def test_visible_path_starts_with_the_prerequisites_and_keeps_the_advanced_choices(locale: str) -> None:
     text = PAGES[locale].read_text(encoding="utf-8")
     visible = _without_details(text)
-    first_heading = visible.index("## ")
-    assert "Stage 7" in visible[:first_heading]
-    for concept in FEATURED_CONCEPTS:
+    label = "Optional for B and C" if locale == "en" else "B、C "
+    assert text.startswith(f"# {label}")
+    entry = visible.split("## 🚪", 1)[1].split("## 📚", 1)[0]
+    suffix = PAGES[locale].name.removeprefix("07.5-advanced-agentic-concepts")
+    assert f"](harness-and-loop{suffix})" in entry
+    assert "B5" in entry and f"[C4](07-multi-agent-production{suffix})" in entry
+    for concept in _featured(locale):
         assert f"**{concept}" in visible
     for pattern in SELECTION_PATTERNS:
         assert f"**{pattern}" in visible
@@ -160,7 +172,7 @@ def test_four_core_terms_use_one_visible_two_by_two_grouped_table(
     assert f"<thead><tr>{header}</tr></thead>" in table
     assert re.findall(r'scope="rowgroup" rowspan="(\d+)"', table) == ["2", "2"]
     assert len(re.findall(r"<tr>", table)) == 5
-    for concept in FEATURED_CONCEPTS:
+    for concept in _featured(locale):
         assert f"<strong>{concept}" in table
 
 
@@ -171,10 +183,10 @@ def test_decision_map_appears_only_after_all_terms_are_explained(locale: str) ->
     diagram_ref = f"../resources/diagrams/{DIAGRAMS[locale][0].name}"
     last_term = max(
         visible.index(f"**{term}")
-        for term in (*FEATURED_CONCEPTS, *SELECTION_PATTERNS)
+        for term in (*_featured(locale), *SELECTION_PATTERNS)
     )
     assert last_term < visible.index(diagram_ref)
-    assert visible.index(diagram_ref) < visible.index("## 🧪")
+    assert visible.index(diagram_ref) < visible.index("## 🛠")
 
 
 @pytest.mark.parametrize("page", PAGES.values())
@@ -189,7 +201,7 @@ def test_four_disclosures_are_closed_and_resources_stay_visible(page: Path) -> N
     assert _detail_depth_at(text, len(text)) == 0
 
 
-def test_resource_table_preserves_24_urls_ratings_and_true_rowgroups() -> None:
+def test_resource_table_preserves_25_urls_ratings_and_true_rowgroups() -> None:
     for locale, page in PAGES.items():
         text = page.read_text(encoding="utf-8")
         table = re.findall(r"<table align=\"center\">.*?</table>", text, flags=re.DOTALL)[-1]
@@ -200,7 +212,7 @@ def test_resource_table_preserves_24_urls_ratings_and_true_rowgroups() -> None:
         assert _detail_depth_at(text, table_offset) == 0
         groups = re.findall(r"<tbody>(.*?)</tbody>", table, flags=re.DOTALL)
         assert len(groups) == 5
-        for group, rows in zip(groups, (5, 5, 5, 5, 4)):
+        for group, rows in zip(groups, (6, 5, 5, 5, 4)):
             assert len(re.findall(r"<tr>", group)) == rows
             assert f'scope="rowgroup" rowspan="{rows}"' in group
         pairs = re.findall(
@@ -217,10 +229,16 @@ def test_resource_table_preserves_24_urls_ratings_and_true_rowgroups() -> None:
 def test_three_locales_share_sources_dates_and_current_status() -> None:
     expected_urls: list[str] | None = None
     archive_status = {"zh-TW": "AutoGen 已封存", "zh-Hans": "AutoGen 已归档", "en": "AutoGen is archived"}
+    training_is_not_a_run_time_judge = {
+        "zh-TW": "和這裡執行時才評分的 Judge 不同",
+        "zh-Hans": "和这里运行时才评分的 Judge 不同",
+        "en": "A Judge here only scores answers at run time, so the two are different",
+    }
     for locale, page in PAGES.items():
         text = page.read_text(encoding="utf-8")
         assert text.count(FRESHNESS) == 1
         assert archive_status[locale] in _without_details(text)
+        assert training_is_not_a_run_time_judge[locale] in text
         for literal in (
             "2026-12-16",
             "Microsoft Agent Framework",
@@ -232,7 +250,6 @@ def test_three_locales_share_sources_dates_and_current_status() -> None:
             "1,000",
             "2026-05-28",
             "Constitutional AI",
-            "runtime LLM judge",
         ):
             assert literal in text
         assert "v2.1.154+" not in text

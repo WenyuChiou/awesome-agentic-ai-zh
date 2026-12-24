@@ -1,4 +1,4 @@
-"""Shared, provider-neutral Eval runner for the Stage 7 teaching example."""
+"""Shared, provider-neutral Eval runner for C4 core exercise 1."""
 
 from __future__ import annotations
 
@@ -362,7 +362,7 @@ def _positive_int(value: str) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Run the Stage 7 Eval teaching suite.")
+    parser = argparse.ArgumentParser(description="Run the C4 Eval teaching suite.")
     parser.add_argument("--dataset", type=Path, default=DEFAULT_DATASET_PATH)
     parser.add_argument("--split", choices=("dev", "holdout", "all"), default="dev")
     parser.add_argument("--trials", type=_positive_int, default=1)

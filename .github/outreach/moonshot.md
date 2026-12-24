@@ -2,10 +2,10 @@
 
 > **Status**: not contacted · **Channel**: 開發者社群（Discord / 知乎 / GitHub）
 > **Primary lang**: zh-Hans
-> **Last updated**: 2026-05-09
+> **Last updated**: 2026-12-22
 > **Their main surface**: https://kimi.moonshot.cn · https://github.com/MoonshotAI
 
-**Why this target**: 月之暗面 (Moonshot) 是大陸 frontier AI lab 之一（Kimi K2 / Kimi-Chat）。我們 §11 中文圈專用 沒有 Moonshot entry——他們的開源主要是 model paper / weights，沒有 agent SDK 形態的 canonical repo。
+**Why this target**: 月之暗面 (Moonshot) 是大陸 frontier AI lab 之一（Kimi K2 / Kimi-Chat）。我們 §11 中文圈專用 只收了模型 repo（Kimi-K2）——還沒有 agent SDK / Skills / cookbook 形態的 canonical repo。
 
 **Pitch angle (邀請式)**: 跟 Zhipu 同邏輯——§11 缺 Moonshot 的 agent / Skills 入口；邀請他們社群推薦合適的 PR。
 
@@ -16,8 +16,8 @@
 ## Variant 1 — Social post (Weibo / X，~280 字)
 
 ```
-中文 agentic AI 學習地圖 awesome-agentic-ai-zh，§11 中文圈專用 收了 Qwen-Agent +
-Coze——缺 Moonshot 的 entry。
+中文 agentic AI 學習地圖 awesome-agentic-ai-zh，§11 中文圈專用 收了 Qwen-Agent、
+Coze 和 Kimi-K2 模型——還缺 Kimi 的 agent / Skills / cookbook。
 
 如果月之暗面的同學 / 熱心開發者覺得有 Kimi 系列的 agent skill / SDK / cookbook
 該收進來，歡迎 PR：github.com/WenyuChiou/awesome-agentic-ai-zh
@@ -35,13 +35,12 @@ Coze——缺 Moonshot 的 entry。
 你好 Moonshot 社群，
 
 我维护 [awesome-agentic-ai-zh](https://github.com/WenyuChiou/awesome-agentic-ai-zh)
-——一份中文 agentic AI 的 10 站三语学习地图（8 个主题 Stage + Stage 0 准备关 + Stage 7.5 阅读站；zh-TW canonical / zh-Hans / en，分组整理的
+——一份中文 agentic AI 的三语学习地图（共用基础加三条路线；zh-TW canonical / zh-Hans / en，分组整理的
 projects，MIT）。
 
-**§11 中文圈专用** 已经收了 Qwen-Agent / Coze / Langchain-Chatchat 等，但缺
-Moonshot Kimi 的 entry。我评估过的几个候选：
+**§11 中文圈专用** 已经收了 Qwen-Agent / Coze / Langchain-Chatchat 等，也收了
+`MoonshotAI/Kimi-K2`。它是模型 paper / weights repo，我还想补 agent 形态的 entry：
 
-- `MoonshotAI/Kimi-K2`：模型 paper / weights repo，不是 agent SDK 形态
 - 没看到官方的 `kimi-agent-sdk` / `kimi-skills` / `kimi-cookbook` canonical 仓库
 
 想问问 Moonshot 社群：
@@ -64,10 +63,10 @@ Moonshot Kimi 的 entry。我评估过的几个候选：
 ```
 你好 Moonshot 社群，
 
-我是 awesome-agentic-ai-zh 的维护者 Wenyu。这份是中文 agentic AI 的 10 站三语
+我是 awesome-agentic-ai-zh 的维护者 Wenyu。这份是中文 agentic AI 的三语
 学习地图（分组整理的 projects，三语齐全，MIT）。
 
-§11 中文圈专用 收了 Qwen-Agent + Coze，缺 Kimi 的 entry。如果有官方推荐的 Kimi
+§11 中文圈专用 收了 Qwen-Agent、Coze 和 Kimi-K2 模型，还缺 Kimi 的 agent entry。如果有官方推荐的 Kimi
 agent / Skills / cookbook 仓库我应该收进来，请告诉我；或者直接 PR 到 §11。收录
 原则：agent-shaped + license 清楚 + 90 天内活跃。
 

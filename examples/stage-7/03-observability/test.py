@@ -1,4 +1,4 @@
-"""Stage 7 練習 3 自我驗證 — TraceContext + trace_span 邏輯。"""
+"""C4 核心練習 2 自我驗證 — TraceContext + trace_span 邏輯。"""
 
 from __future__ import annotations
 
@@ -110,4 +110,4 @@ if __name__ == "__main__":
     test_observable_agent_records_tokens()
     test_observable_agent_records_empty_output_as_error()
     test_multi_step_agent_has_multiple_spans()
-    print("\n🎉 全部通過 — observability primitive 邏輯正確")
+    print("\n🎉 all pass — observability primitive 邏輯正確")

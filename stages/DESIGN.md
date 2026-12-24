@@ -2,180 +2,103 @@
 
 > 給 maintainer 的內部文件，不是讀者面向的內容。
 >
-> 為什麼是 8 個 stage、每個 stage 結構為什麼這樣切、動手練習 為什麼必跑、self-check 怎麼設計——這些設計決定的記錄。
+> 記錄設計決定：三條路線怎麼分、每一章固定長什麼樣、為什麼一定要動手、自我檢查怎麼設計。
 
 ---
 
 ## 全站唯一學習順序
 
-- 共用基礎：`Stage 0 → Stage 1 → Stage 2`。
-- Track A 可以直接用 App 做提醒練習。終端機路線是 `A1 → A2 → Stage 5 → A3`。Stage 5 只需讀 5.1–5.4。A3 之後可選修 Stage 8。
-- Track B 主線是 `Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 8`。想比較進階設計，可在 Stage 7 後選修 Stage 7.5。
-- Track A 只用 App 的讀者，先做提醒練習，核對原句、缺漏、權限和未送出狀態。用終端機則先通過共用基礎、A1、A2、Stage 5 核心和 A3 自評。兩種方式都能做同一份 Capstone，Stage 8 建議選修。
+- 共用基礎：`Stage 0 → 1 → 2 → 3`。Stage 3 是 `tools-and-skills.md`，教工具、連接器、MCP、記憶、規則、Skill、核准、排程和工作流程。
+- 路線 A（用 Personal Agent）：`A1 → A2 → A3 → A4`，四站都在 `branches/for-everyday-users.md`，不用終端機。
+- 路線 B（用 Coding Agent）：`B1 → B2 → B3 → B4 → B、C 共用 → B5`。
+- 路線 C（自己做 Agent）：`C1 → C2 → C3 → B、C 共用 → C4`。
+- 路線名稱只用上面這三個，英文是 Use a personal agent、Use a coding agent、Build your own agent。README、首頁、選單、各張圖和每章開頭的導覽都一樣。首頁和各路線第一次提到時，補一句它是什麼樣的助手。
+- B、C 共用有兩頁，先後固定。`harness-and-loop.md` 教設邊界、調 Harness、跑 Loop；`review-and-trim.md` 教請另一個助手挑錯，換模型後怎麼精簡規則檔。首頁地圖把兩頁畫成同一站。
+- 選修：操作網頁（`08`）三條都能讀，進階設計（`07.5`）給 B、C。兩者都不是結業條件。
+- 結業專題：A、B 做 `#track-a-project`，C 做 `#track-b-project`。
 
-README、PROGRESS、CAPSTONE、章節頁首、章末下一站與路線圖必須使用同一順序。先改可存取的文字與測試，再重畫圖片；圖片不能成為唯一導航。
+檔名沿用舊的，只改讀者看到的站名。對照如下：
+
+<div align="center" markdown="1">
+
+| 站名 | 檔案 |
+|:---|:---|
+| B1、B2、B3、B5 | `tracks/cli/A1-cli-intro.md`、`code-and-test.md`、`A2-cli-workflow.md`、`A3-cli-production.md` |
+| B4 | `stages/05-claude-code-ecosystem.md` |
+| C1、C2、C3、C4 | `stages/03-…`、`06-…`、`04-…`、`07-…` |
+| B、C 共用 | `stages/harness-and-loop.md`、`stages/review-and-trim.md` |
+
+</div>
+
+README、PROGRESS、CAPSTONE、章節頁首、章末下一站與路線圖必須使用同一順序。先改可存取的文字與測試，再重畫圖片；圖片不能成為唯一導航。舊標題的錨點要留著，舊連結才不會斷。
+
+### 三條路線怎麼分
+
+- **先找共同點，再由淺到深。** 不管用哪家助手，都會碰到工具、連接、記憶、規則、Skill 和核准，所以放在 Stage 3，用煮晚餐當例子。
+- **A 不寫程式。** 每站只多加一樣東西：交代一件事、開一項權限、存一張步驟卡、把步驟串起來。
+- **B 不綁廠商。** 練習用任何 Coding Agent 都能做。Claude Code 專屬的零件留在 B4 後半，當查閱資料。
+- **C 才需要 RAG。** 要自己寫迴圈、自己接資料的人，才會用到 C1 的 Agent Loop 和 C2 的檢索。A、B 不教 RAG。
+- **邊界、Harness、Loop 由 B、C 一起學。** B 調整助手現成的設定，C 自己寫程式，觀念和練習資料夾相同。
+- **B1–B5 用同一個 `shopping-list` 小專案。** 三語練習包由 `scripts/build-shopping-list.py` 產生，專案裡故意留一個錯，修好後四題測試都會過。
 
 ### 主 README 的固定閱讀形狀
 
-- README 幫讀者選擇起點。可見主線固定為「AI Agent 定義與學習目標 → 選擇使用或打造 Agent → 課程地圖 → 五個角色練習 → 三步學法（先看目標、跑一次、只改一處再試）→ 常用學習資源 → 貢獻、重要啟發、支持與聯絡、Star 歷史、License」。圖片只整理關係，不能取代文字導航。
-- 首頁要直接列出只用 App 的起點、共用基礎 `Stage 0 → 1 → 2` 和上述兩條路線。Track A 的 Stage 8 與 Track B 的 Stage 7.5 要標為選修。Stage 4 與 Stage 7 使用本文件固定的完整章名。
-- README 不重複章節內的五層工程解釋、完整工具清單或易變的 project／練習數量。Stage 0 介紹 AI 代理人，熟悉概念的讀者可直接自評。Stage 1–8 是八個主題。Stage 7.5 選修。結業專題二選一。Track A 完成 App 提醒核對練習或終端機課程 A3 後，用助手查價、更新同一份 Excel 和兩版週報。Track B 在 Stage 8 後，用程式比價並驗證核准和復原。信箱串接、排程、資料庫與進階分工都不列為結業條件。首頁和進度表分別連至 `#track-a-project` 與 `#track-b-project`。
-- Track、Stage、角色路線、Capstone、學習方法、10 個精選學習入口、五星優先順序、重要啟發與聯絡保持可見。10 個入口使用三個真正的 HTML rowgroup，`rowspan` 為 `3／3／4`；星等表示學習優先順序，不是 GitHub 排名。
-- 只有下載到本機、查天氣的跨章例子、時間估算、完整貢獻方式與自動檢查、貢獻者與引用格式使用五個預設關閉的 `<details markdown="1">`。重複內容要合併或移到專門頁面。
+- README 幫讀者選擇起點。可見主線固定為「AI Agent 定義與學習目標 → 三選一（A、B、C）→ 課程地圖 → 五個角色練習 → 三步學法（先看目標、跑一次、只改一處再試）→ 常用學習資源 → 貢獻、重要啟發、支持與聯絡、Star 歷史、License」。圖片只整理關係，不能取代文字導航。
+- 課程地圖開頭直接寫三條路線的總時間，都包含共用基礎。接著是共用基礎、路線 A、B、C 各一張表，再來是「B、C 共用」和「選修」兩份短清單。
+- 首頁要直接列出只用 App 的起點。章名使用本文件固定的站名。
+- README 不重複章節內的五層工程解釋、完整工具清單或易變的 project／練習數量。結業專題依路線二選一。信箱串接、排程、資料庫與進階分工都不列為結業條件。首頁和進度表分別連至 `#track-a-project` 與 `#track-b-project`。
+- AI Agent 的說明、三選一、總時程、共用基礎的章節表、學習方法、重要啟發與聯絡一直看得到。每條路線、共用、選修、角色和學習資源都留標題加一句話，外面不超過 150 行，只有表格外框標籤的行不算。
+- 路線 A、B、C 各章的表、B、C 共用與選修清單、結業條件、角色練習、10 個入口和 7 個工具，放進標題下面的 `<details class="readme-fold" markdown="1">`，點一下就展開。標題不放進 `<summary>`，深連結才有效。
+- 10 個入口使用三個真正的 HTML rowgroup，`rowspan` 為 `3／3／4`；星等寫在名稱下面，表示學習優先順序，不是 GitHub 排名。
+- GitHub 不套用文件站的樣式，表格在手機上會擠。所以每張表最多三欄，章節表兩欄。中文短章名所在的格子加 `nowrap`，最後一個字才不會單獨掉到下一行。
+- 查天氣的名詞例子、貢獻者與引用格式是另外兩個預設關閉的 `<details markdown="1">`。下載方式在 C1 說明。重複內容要合併或移到專門頁面。
+- 每條路線和每一站的小圖示，和主圖、首頁地圖用同一張。
 - 繁中先定稿，再同步英文與簡中。三語的順序、連結、星等、時程、安全邊界與服務承諾一致；主 README 不先放尚未驗證的付費服務入口。
 
----
+### B1 到 B5 與共用頁的固定閱讀形狀
 
-## Track A 跟 Track B 的 2-track 結構
-
-從 Phase 7 開始 catalog 拆成兩條軌道。原本的線性 Stage 結構**還在**（現為 Stage 1-8，後來補了 Stage 7.5 進階概念 reading-map 跟 Stage 8 Agent Interfaces），但定位變成「**Track B — Agent Builder**」（從零打造 agent 的路線）。新增的 `tracks/cli/A1-A3` 是「**Track A — CLI Power User**」（在終端機練習使用現成的 Agent）。結業時可用聊天或終端機助手整理報價，核對原信後再改表。Track B 要交出同事也能操作的比價工具，依需求選用多助手或文件檢索。
-
-### 為什麼分軌
-
-原本 7-stage 假設讀者都想「**從零打造 agent**」（寫 Python、選 framework、自己 deploy），但實際上：
-
-- 多數 AI agent 使用者**沒在自己寫 agent**——他們是 Claude Code / Cursor / ChatGPT 重度使用者
-- 「framework-heavy」內容（LangGraph / AutoGen / Smolagents 等 Stage 4 那塊）受眾比 CLI 工具小很多
-- 但「打造 agent」這條路還是有受眾（研究者、ML 工程師、想懂內部的人）
-
-所以 Phase 7 的決策：**不刪內容、加軌道**——保留 Track B 給 builder，新增 Track A 給 CLI user。
-
-### Track A 的 sub-stage 為什麼是 3 個（不是 5 個）
-
-**初版草稿（A1-A5）→ 合併後（A1-A3）**：
-
-<div align="center" markdown="1">
-
-| 草稿 | 草稿主題 | 最終歸屬 |
-|:---|:---|:---|
-| A1 | CLI 入門 + 選擇 | → 最終 A1 |
-| A2 | Workflow（project instructions / Skill / 任務拆解 / portable prompt） | → 最終 A2 |
-| A3 | MCP 接 CLI | → 最終 A3 |
-| A4 | 多 CLI 並用 | → 移到最終 A1／A2 的工具比較與 portable prompt |
-| A5 | Production CLI workflow（CI / cost / observability / team sharing） | → 最終 A3 |
-
-</div>
-
-合併邏輯：
-
-- 草稿 A3 + A5 都是「**把 CLI 安全接到外部系統 / 團隊流程**」這同一件事，合併後仍是一條完整主線
-- 草稿 A4 的工具比較放到 A1，跨工具可攜做法放到 A2；A3 不先教同時放出多個 agent，避免初學者在學會安全界線前把流程變複雜
-- 草稿 A1 邊界清楚（入門 + 選擇），保留為最終 A1
-- 草稿 A2 邊界清楚（一個人在 CLI 內部如何工作），保留為最終 A2
-
-最終 3 個 stage：
-
-- **A1**：入門 + 選擇（CLI 安裝、認證、第一個任務）
-- **A2**：Workflow Patterns（project instructions / Skill / 多步拆解 / portable prompt）
-- **A3**：Integration & Production（單一受限 MCP、唯讀 PR CI、usage / cost receipt、版本化 team Skill）
-
-判準：**3 個 stage 邊界清楚、不互相浸蝕**，每個 stage 對應一個明確的「我能跑出什麼」outcome。
-
-### A1 的固定閱讀形狀
-
-- 第一遍先用五個可見核心詞分清 **LLM**、**Provider API**、**Router**、**Coding agent** 與 **Local runtime**。OpenRouter 放在 Router；OpenCode 與 Pi 放在 coding agent／harness；Ollama 放在 local runtime。
-- `📌`、`📚`、`🛠`、`🎯`、`✅` 路標、必修閱讀與 11 筆五星工具表保持可見。時間、帳號、費用與完整步驟預設收合。
-- CLI-1 的第一個請求使用可直接複製的完整 `text` block。CLI-1 至 CLI-4 的標題、anchor 與一句話成果保持可見。
-- 11 筆工具表固定為 `4／5／2` 三組，保留既有五星編輯評分並移除會變動的 GitHub stars 數字。評分是路徑建議，不是總排名。
-
-### A2 的固定閱讀形狀
-
-- 第一遍只教三個可見核心詞：「Project instructions 像共同守則、Skill 像按需操作卡、One-off prompt 像臨時交代」，並保留 CLI-5 至 CLI-8 的標題、anchor、成果與 A3 入口。
-- CLI-5 用「用途／禁止事項／驗證指令／交付格式」四欄做最小規則卡；不把 persona 或行數門檻當成跨 CLI 通則。
-- CLI-6 教目前的 `SKILL.md`，只在相容說明提 `.claude/commands/`。核心內容可以共用，工具專屬的資料夾、frontmatter、permission 與 tool 名稱分開說。
-- 必修閱讀與 16 筆五星資源表保持可見；時間、先備條件、完整工具位置、CLI-7／CLI-8 步驟、multi-agent 與疑難排解預設收合。
-- `📌`、`📚`、`🛠`、`🎯`、`✅` 路標保持可見。完整資源表按語意分組；每組一個 `<tbody>`，分類欄用真正 `rowspan` 合併。三語的 rowgroup、URL、評分、命令、日期與安全限制必須一致。
-
-### A3 的固定閱讀形狀
-
-- 第一遍先用三個可見核心詞 **MCP**、**CI**、**Observability** 與一條安全階梯說清楚主線：唯讀 → 最小權限 → 示範 repo → 人工檢查 → 最後才考慮寫入。
-- CLI-9 至 CLI-12 的標題、anchor、一句話成果、最短路徑、必修閱讀與 18 筆五星資源留在可見區；時間、完整步驟、疑難排解與 playbook 放進預設關閉的 `<details>`。
-- Playbook 4 的標題與成果留在可見區，保護既有跨頁深連結；多 agent、fallback 與 failure injection 的理論導回 Stage 7.5，不在 A3 重寫一次。
-- `📌`、`📚`、`🛠`、`🎯`、`✅` 路標保持可見。完整資源表固定為 18 筆、五個語意群組，`rowspan` 為 `4／5／4／3／2`。同類型只顯示一次分類名稱；保留五星編輯評分，不放 GitHub stars、排行榜或會自然變舊的數量。
-- A3 的自動化預設只讀、最小權限、可留下 receipt，且必須有人檢查。不能把自動 merge、push、deploy 或未受限的 MCP 寫成初學者第一步。
-
-### Cookbook 的固定閱讀形狀
-
-- Cookbook 是從 Stage 5 連到可執行成果的實作入口，不是另一個 Stage。可見主線固定為「用途 → 六選一 → 六個核心詞 → 六份 recipe 的標題／成果／第一個動作 → 必修閱讀 → 精選 Projects 與學習資源 → 完成檢查」。
-- 六份 recipe 固定涵蓋 Skill、MCP Server、Office 文件、Gemini Notebook、Zotero 與本機 LLM＋CLI Agent。每份完整步驟、替代路徑、費用、安全細節與排錯放進預設關閉的 `<details markdown="1">`；共九個 details，不使用 `open`。
-- 必修閱讀、精選 Projects、編輯評分與成功條件保持可見。14 筆資源固定分成 `2／2／2／2／3／3` 六組，每組使用獨立 `<tbody>` 和 `<th scope="rowgroup" rowspan="N">`；不顯示 GitHub stars。
-- 易變命令、產品名稱、授權、API 行為與安全限制使用官方來源和 90 天 freshness marker。社群整合必須明標非官方、可能失效與可用的官方 fallback；三語保留相同 URL、命令、日期、評分與風險。
-
-### 為什麼 Stage 5 特別放在「兩軌共用」
-
-Stage 5（Claude Code 生態）兩條軌都會碰到：
-
-- Track A：A2 以多家官方 project-instructions／Skill 文件為主，Stage 5.1／5.3 只作 Claude Code 延伸；A3 用 5.2（MCP）+ 選擇性用到 5.3（Skills）跟 5.4（Plugins）。A3 的 CLI-12 教可版本化的 team Skill；plugin 是 Claude Code 的延伸選項，不假裝成每個 CLI 都通用的打包格式。讀的角度是「**怎麼用 CLI agent 把工作做好**」
-- Track B：把整個 Stage 5 當「**Claude Code 內部運作**」的深度學，從 5.1 完整走到 5.7
-
-但兩條軌**不需要重新讀整份 Stage 5**——Track A 看「用法」、Track B 看「內部結構」。同一份內容，兩種讀法。
-
-**Stage 8（Agent Interfaces）是第二個兩軌共用 hub**，同樣的邏輯：Track A 學「怎麼用 Computer / Browser Use 委派任務」、Track B 學「怎麼把這些介面 embed 進自己的 agent」。Stage 5 + Stage 8 是整份 curriculum 的兩個 hub。
-
-### Track A 跟 Track B 的 entry curation 差別
-
-<div align="center" markdown="1">
-
-| | Track A（A1-A3） | Track B（Stage 3-8） |
-|:---|:---|:---|
-| **entry 結構** | 大量 cross-link 到 Stage 5 / Stage 8 / cli-agents-guide | 完整獨立 entry（每個都有 schema 表格）|
-| **entry 數** | ~24 個（多為 cross-link） | ~80 個（多為獨立 entry） |
-| **新增 entry 標準** | 必須是 CLI agent 直接相關的工具 | framework / library / agent component |
-| **更新頻率** | 高（CLI 工具迭代快） | 中（framework 更新慢一些） |
-
-</div>
-
-**判準**：Track A entry 出現的條件是「對 CLI workflow 有直接幫助」；Track B entry 出現的條件是「教讀者一個 agent design pattern」。
-
-### 5 條 specialized branch 為什麼兩軌共用
-
-走完 Track A 的 A3 或 Track B 的 Stage 7 後，都接到 5 條 branch（researcher / developer / teacher / knowledge-worker / everyday-users）。Branch entry 的 curation **不依軌道區分**——同一個工具不論是 Track A 用法還是 Track B 用法，都放在對應的 branch。
-
-Branch 的可見主線沿用 Stage 的漸進式揭露規則：先定位角色、說清目標與核心詞，再給一個可直接複製的最小任務、三個起點、必修閱讀、精選 Projects／學習資源、完成條件與回到主路線的下一站。被稱為「必修」或「精選」的內容要直接可見；setup、帳號／費用、進階流程、替代方案與排錯才預設收合。研究人員與開發者頁另外以 `scripts/test_role_paths.py` 鎖住 citation 核對、私人資料、read-only plan、diff／test／rollback、工具身分與多 surface、三語資源表及 archived 狀態。
-
-研究人員路線固定保留八個可見核心詞與「一篇 paper、三個問題、逐條回原文」的第一個練習。六份必修閱讀與 15 筆五星編輯評分資源表直接可見；資源分成 `3／4／5／2／1` 五組，使用真正 HTML `rowspan`，並由「可重現與證據」組補上文獻篩選、資料版本、實驗紀錄、可引用保存與環境重建。Gemini Notebook 名稱、隱私、citation、工具授權、封存狀態及研究服務轉型使用 90 天 freshness marker；GitHub stars 不進教材。OSF Projects 已宣布 2026-11-16 停止新建、2027-02-19 轉唯讀，因此不能再當成新研究專案的一般儲存預設；需要現行可引用保存入口時優先導向 Zenodo 或領域／機構核准 repository。
+- 每站開頭先講一個會遇到的狀況，再列學習目標、進入條件、核心詞、必修閱讀、練習、精選專案和自我檢查。時間與費用收合。
+- 練習標題、成果與可複製的提示詞保持可見。提示詞每行不超過 11 個全形字，手機上才不會換行。
+- B1 先唯讀、再改一行、最後還原。B2 看紅燈、修到綠燈，再用 Git 存檔。B3 存規則和 Skill。B4 用唯讀 MCP 連線讀食譜資料夾。B5 從需求走到合併。
+- 工具依來源查核唯讀設定、規則檔位置與 `mcp add` 指令。做法不同的助手列成一張表，不替任何一家排名。
+- B5 的工作流程只給 `contents: read`，固定 commit 編號，`persist-credentials: false`，並設定時間上限。自動合併、推送、部署都不是初學者的第一步。
+- 共用第一頁的三個練習順序固定：設邊界、調 Harness、跑 Loop。Loop 一定有次數上限，助手不能改測試檔。
+- 共用第二頁先挑錯、再精簡規則。挑錯練習故意放一個四題測試都抓不到的錯，`scripts/test_shopping_list.py` 會照頁面實跑一遍。規則檔只縮文字，權限、沙箱、紀錄、人工核准和還原方法都要留著。大公司的報告只引用讀過原文的數字，並附日期。
 
 ---
 
-## 為什麼是 8 個 stage（不是 5 個或 10 個）
+## 每一站的「核心問題」
 
-### 太少（5 stage）的問題
-要把 9 個概念塞 5 個 stage：API 基礎 / prompt / tool use / framework / Claude Code 生態 / memory / RAG / multi-agent / agent 操作介面（Computer · Browser Use）。塞下去結果是有的 stage 太擠（譬如 framework + Claude Code 擠一起，3-4 週的內容硬塞 1 stage），讀者跳不過去。
+讀者學完一站，要能回答這一站的問題。一站只放一個核心問題；放了兩個就拆，兩站問同一題就合。
 
-### 太多（10+ stage）的問題
-- 時程拉到 6+ 個月，多數人放棄
-- stage 間的 dependency 複雜化——讀者看不懂為什麼要先學 X 再學 Y
-- maintainer review cost 暴漲
-
-### 8 是「每階段獨立可學完、互相銜接、不重複」的折衷
-8 個真正的 stage（Stage 1-8），外加 1 個 Stage 0（prerequisite gateway、可跳）跟 1 個 Stage 7.5（進階概念 reading-map、不寫 code 的中繼）= 10 個 stage 檔案。其中 Stage 5 跟 Stage 8 是 Track A / Track B 共用的兩個 hub。
-
-**判準**：每個 stage 應該對應 1 個**核心問題**（下一節）。若一個 stage 裡塞 2 個核心問題，就該拆；若 2 個 stage 在問同一個問題，就該合。
-
----
-
-## 每個 stage 的「核心問題」
-
-stage 的價值 = 讀者學完後**能回答這個問題**。
-
-| Stage | 核心問題 | 回答方式 |
+| 站 | 核心問題 | 回答方式 |
 |---|---|---|
-| **0** 認識 AI 代理人 | 「個人 AI 代理人也是 AI Agent 嗎？」 | 用會議和報帳講解用途、模型、Harness 和權限。 |
-| **1** LLM 入門 | 「LLM 是什麼、token 怎麼算、不同 LLM 的差別？」 | 從 API call 到本地 LLM，含 from-scratch 訓練 |
-| **2** Prompt 設計 | 「怎麼讓 LLM 照我的意思做事，而且知道修改有沒有用？」 | 四格 prompt / few-shot / 固定 eval / 一次只改一件事 |
-| **3** ⭐ 工具使用與第一個 Agent Loop | 「怎麼讓 LLM 呼叫外部工具，並重複做完一個有界 loop？」 | 完整 tool round trip + 有界 ReAct loop + 6 個動手練習 |
-| **4** Workflow Graph 與 Agent 框架 | 「怎麼選 framework，把多個步驟接成看得見的 graph？」 | LangGraph / AutoGen / CrewAI / Smolagents 對比 |
-| **5** ⭐⭐ Claude Code 生態 | 「Claude Code 生態系怎麼用？」 | 九個核心詞、五題累加練習、5.1–5.8 延伸入口 |
-| **6** Memory · RAG | 「怎麼讓 agent 記得事情？怎麼讓它能查自家文件？」 | embedding / vector DB / RAG / contextual retrieval |
-| **7** Agent 上線工程 | 「怎麼讓 Agent 可測、可看、可停、可恢復？」 | Harness / Loop / Graph / Eval / observability / approval / recovery |
-| **7.5** 進階概念地圖 | 「multi-agent 之後還有哪些進階 pattern 要認得？」 | 12 個進階概念 + reading path（不寫 code）|
-| **8** ⭐⭐ Agent 操作介面 | 「agent 怎麼操作 API 以外的真實環境（螢幕 / 瀏覽器 / sandbox）？」 | Computer Use / Browser Use / Code Sandbox |
+| **Stage 0** 認識 AI 代理人 | 「它怎麼決定下一步？什麼時候該問我？」 | 用東京雨天改行程介紹代理人、工具和權限，再用三筆餐費核對結果。 |
+| **Stage 1** 認識語言模型 | 「為什麼提到下雨，模型就容易想到雨傘？」 | 從接話認識詞元、上下文和選詞方式，學會查證。模型訓練與程式練習選讀。 |
+| **Stage 2** 提示詞設計 | 「怎麼說，助手才知道行程怎樣算太趕？」 | 把東京行程的要求寫清楚，再用六筆客服留言比較提示詞的效果。 |
+| **Stage 3** 工具、連接、技能與記憶 | 「助手怎麼知道家裡有蛋？」 | 用煮晚餐分清工具、MCP、記憶、規則、Skill 和核准，不用寫程式。 |
+| **A1–A4** 用 Personal Agent | 「怎麼把一件小事放心交給助手？」 | 核對提醒草稿 → 只開需要的權限 → 存成 Skill → 串成流程。 |
+| **B1** 改一行，再還原 | 「助手改錯了，怎麼回去？」 | 先唯讀、再改一行、最後還原。 |
+| **B2** 改程式，跑測試 | 「改完怎麼知道沒弄壞別的地方？」 | 看紅燈、修到綠燈，用 Git 存檔。 |
+| **B3** 存規則，做 Skill | 「每次都要重講一遍嗎？」 | 規則檔放每次都要遵守的事，Skill 放偶爾才用的步驟。 |
+| **B4** 接工具 | 「它怎麼讀另一個資料夾的食譜？」 | 用唯讀 MCP 連線，再確認讀不到旁邊的日記。 |
+| **B、C 共用** 第一頁 | 「哪些事它能自己做？什麼時候要停？」 | 設邊界、調 Harness、跑有次數上限的 Loop。 |
+| **B、C 共用** 第二頁 | 「測試都過了，還會哪裡錯？換模型後哪些規則能刪？」 | 請另一個助手挑錯，再逐條檢查規則檔。 |
+| **B5** 從需求跑到合併 | 「一句需求怎麼變成新版本？」 | 核准計畫、讓 GitHub 跑測試，再決定要不要合併。 |
+| **C1** 工具與迴圈 | 「模型怎麼呼叫工具，又怎麼停下來？」 | 模擬氣溫工具、有次數上限的 Agent Loop。 |
+| **C2** 查資料、記偏好 | 「哪些資料要再查一次，哪些可以記住？」 | RAG 和要先問過才存的記憶。 |
+| **C3** 排流程 | 「不同情況要走哪條路？」 | 先畫流程圖，再用框架實作，兩條路都等人確認。 |
+| **C4** 上線 | 「新版本真的比較好嗎？中斷了怎麼接回去？」 | Eval → Observability → Approval／Recovery → Deploy。 |
+| **選修** 進階設計（`07.5`） | 「要不要多加一道檢查？」 | 先留下會重現的錯，再挑一種做法試。 |
+| **選修** 操作網頁（`08`） | 「它怎麼操作沒有 API 的網頁？」 | 先選最簡單的介面，再設沙箱和核准。 |
 
-每個 stage 結尾的 self-check 就是 **「能不能回答這個核心問題」** 的 measurable 版本。
+每站結尾的自我檢查，就是把核心問題改成可以打勾的動作。
 
 ---
 
 ## Stage 結構（dominant pattern，非絕對 invariant）
+
+從這裡到「歷史」以前，Stage 3–8 都是檔名裡的編號：`03` 是 C1，`04` 是 C3，`05` 是 B4，`06` 是 C2，`07` 是 C4，`08` 是選修。讀者看到的站名以本文件開頭的對照表為準。
 
 多數 stage 保留以下 section；**呈現順序採漸進式揭露**。Stage 1 是第一個完成遷移的 pilot，其他 stage 在各自內容更新時逐章遷移，不要求在同一個 PR 一次重寫：
 
@@ -183,31 +106,31 @@ Stage 1 的完整模型規格是查詢資料，不是初學者的必讀清單。
 
 局部模型更新只改該項查核日期，不重標整頁 marker。API 已開放、權重預告與權重已可下載是不同狀態；未來的公布日期必須明寫「預告」，不能寫成已完成。型號、價格、限制、來源與相同的 rowgroup 結構須三語同步。
 
-Stage 1 接續 Stage 0 的「代理人的大腦」，用約開會的例子說明語言模型怎麼回答。先讓讀者貼留言、找根據，再教三個核心詞。訓練段保持可見，依序說明 **Pre-training**、**Base Model**、**Post-training** 和 **Instruct Model**，用 **Fine-tuning** 與 **Inference** 分清調整與使用。接著用 **Model + Harness** 說明查行事曆時的分工與權限。讀圖提示和原版三語圖排在一起，放在模擬行事曆練習之前。只用助手也能讀到小安的回覆，判斷他有沒有答應，再到 Stage 2 練習寫提示詞問他。四種常見用途連回 Stage 0。程式選讀保留本機與雲端兩條路。模型索引提供本機／自架和雲端 API 兩個入口；同家族的不同版本可分別進入同一份詳表，能力等級只標在型號旁。Prompt、RAG、Memory、Tools 與 Harness 在使用時通常不改模型權重。
+Stage 1 從「代理人的大腦」和雨傘的例子開始。先講模型怎麼預測下一個詞元，再分兩組看六個核心詞。Token、Context、Context Window 說明能參考多少內容。Temperature、Top-K、Top-P 說明怎麼選下一個詞元。用休館日說明幻覺與查證。雲端和本機各給一個選用時機。必修閱讀後直接連到 Stage 2，不要求讀者執行程式。
 
-第一次練習提供本機 Ollama 和雲端 Anthropic 兩個直接入口。完整 18 家族索引與任務比較放在同一個規格查詢區，保留原有詳表錨點。SFT、DPO、RLHF／RL 留在主線。GRPO、PEFT／LoRA、Distillation 與 Quantization 提供同語言的訓練選讀入口。選修頁的名詞、必修閱讀、五星資源與完成檢查保持可見。Stage 6 提到 Fine-tuning 時連回同語言指南。
+訓練與推論先用一句話說明。選讀區依序介紹 Pre-training、Base Model、Post-training、Instruct Model、Fine-tuning 和 Inference，搭配三段讀圖提示、Model + Harness 的分工和原版三語圖。SFT、DPO、RLHF／RL 與進一步的 GRPO、PEFT／LoRA、Distillation、Quantization 留在選讀區，連到同語言指南。程式練習保留本機版（Ollama）和雲端版（Anthropic），18 家族詳表沿用原錨點。
 
-Stage 2 的固定主線是「目標／資料／規則／輸出 → Zero-Shot／One-Shot／Few-Shot → Chain-of-Thought 的正確邊界 → 六筆固定案例 → 一次只改一件事 → 比較分數」。三語概念圖固定放在可見核心詞之後：先由正文定義，再用同構圖整理關係；圖片不能取代定義，也不能畫入正文已撤掉的固定數字。必修閱讀與 18 筆五星資源表保持可見；程式碼、模型比較與安全補充預設收合。CoT 必須先用白話解釋，但不當成要求模型公開完整內部推理的通用步驟。
+Stage 2 延續同一趟旅行，將「不要太趕」改成每天最多兩個景點，再試著只改一個條件。先講目標、資料、規則與輸出，搭配可複製的要求與核對方式。Zero-Shot、One-Shot、Few-Shot 與 Chain-of-Thought 用白話解釋後再讀圖。接著用六筆固定客服案例練習給例子、一次只改一件事、比較分數。必修閱讀與 18 筆評分資源保持可見，程式碼、模型比較與安全補充預設收合。
 
 Stage 3 的章名與固定主線都把 **Agent Loop** 當成入口：「八個可見核心詞 → Tool Use 六步亮色圖 → 一般回答／Structured Output／Function Calling 的選擇 → 五條安全底線 → schema → Tool Call → 程式執行 → Tool Result → final answer → 有界 Agent Loop」。正文必須直接寫出 `model → tool call → execute → tool result → model`，避免只看章名還不知道 loop 是什麼。三語同構圖要清楚畫出模型只提出請求、程式先驗證再執行，以及 allowlist、HITL、最大輪數三個安全邊界；圖片不取代正文定義。三份必修閱讀、六題的標題／成果／第一個可複製動作，以及完整 21 筆五星編輯評分資源表保持可見；先備條件、環境、時間、預算、完整程式、供應商差異、費用、排錯與 Reflection 路由預設收合。ReAct 使用可觀察的 action／observation loop 教學，不要求公開私人 Chain-of-Thought。
 
-Stage 3 的六題也各有一個 `examples/stage-3/NN-*` 可執行資料夾。每題同時提供 Ollama Path A、Anthropic Path B，以及兩個不連網的 mock tests。模型產生的工具名稱、JSON 與欄位一律視為不可信輸入：程式先做 allowlist 與參數驗證，再執行工具；錯誤要帶回原本的 call ID，Anthropic client tool 使用 `is_error: true`。多輪迴圈必須有最大步數，並把正常完成、token 截斷、拒絕／其他停止原因分開。README 以 PowerShell 為第一條可複製路徑，再收合 macOS／Linux 指令；SDK 使用已查核的 major 範圍、雲端模型使用固定 ID，費用寫公式與查核日，不用沒有 token 假設的固定小數，也不用單次結果宣稱某模型一定更快或更穩。
+Stage 3 的六題也各有一個 `examples/stage-3/NN-*` 可執行資料夾。每題同時提供 Ollama 本機版、Anthropic 雲端版，以及兩個不連網的 mock tests。模型產生的工具名稱、JSON 與欄位一律視為不可信輸入：程式先做 allowlist 與參數驗證，再執行工具；錯誤要帶回原本的 call ID，Anthropic client tool 使用 `is_error: true`。多輪迴圈必須有最大步數，並把正常完成、token 截斷、拒絕／其他停止原因分開。README 以 PowerShell 為第一條可複製路徑，再收合 macOS／Linux 指令；SDK 使用已查核的 major 範圍、雲端模型使用固定 ID，費用寫公式與查核日，不用沒有 token 假設的固定小數，也不用單次結果宣稱某模型一定更快或更穩。
 
 Stage 4 的章名固定把 **Workflow Graph** 放在 **Agent Framework** 前面；它先教工作地圖，再教可用來實作的工具箱，不直接把整章叫成 Graph Engineering。固定主線是「八個可見核心詞 → Agent Loop／Workflow Graph／Agent Framework／Loop Engineering／Production orchestration 五項橋接 → workflow／agent × single／multi 選擇圖 → 先用最簡單能完成任務的形狀 → 五種協作 pattern → 依需求選工具 → 五題練習」。八個主核心詞是 **Workflow／Workflow Graph**、**Framework**、**Agent**、**Orchestration**、**State**、**Checkpoint**、**Handoff** 與 **Human-in-the-loop（HITL）**；Supervisor、Worker、CodeAct 與 Type-safe 也必須在第一次可見使用時粗體解釋，不能為了縮短頁面刪掉。橋接表必須說清楚：Agent Loop 是 Stage 3 的執行迴圈，Workflow Graph 是 node／edge／branch／state 組成的工作地圖，framework 是工具箱，Production orchestration 是 Stage 7 加入預算、驗證、復原、觀測與人工核准後的上線工作；**Graph Engineering** 只作新興替代稱呼，不宣稱是業界統一標準。Multi-Agent 是可選的系統形狀，不是 framework 的定義，也不是每張 graph 的必要條件。三語亮色圖只整理正文已先定義的關係，不放版本、價格、stars 或沒有通則的數字。
 
-章節學習順序與工程控制問題必須分開說。章節依「先做出來，再看見結構，最後做穩」排列：Stage 2 Prompt → Stage 3 Agent Loop → Stage 4 Workflow Graph／Agent Framework → Stage 5 MCP／Skills／Plugins／Subagents 工具與規則 → Stage 6 Context 深化 → Stage 7 Agent 上線工程。Prompt、Context、Harness、Loop、Graph 與 Eval 是可以重疊的檢查角度，不是互相取代的產品世代，也不是嚴格軟體層。Harness 可以包含 Agent Loop；Workflow Graph 可以連接 Harness、固定程式、Loop 與人工核准；Eval 會跨越整套系統，用 Grader 檢查 Outcome 與 Trajectory。Stage 7 的三語完整章名固定為 `Agent 上線工程：可測、可看、可停、可恢復`／`Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable`／`Agent 上线工程：可测、可看、可停、可恢复`。檔名與既有 anchor 不因章名修正而更動。
+章節學習順序與工程控制問題必須分開說。路線 C 依「先做出來，再看見結構，最後做穩」排列：Stage 2 Prompt → C1 Agent Loop（`03`）→ C2 查資料與記憶（`06`）→ C3 Workflow Graph／Agent Framework（`04`）→ B、C 共用的 Harness 與 Loop → C4 Agent 上線工程（`07`）。MCP、Skills、Plugins、Subagents（`05`）現在是路線 B 的 B4。Prompt、Context、Harness、Loop、Graph 與 Eval 是可以重疊的檢查角度，不是互相取代的產品世代，也不是嚴格軟體層。Harness 可以包含 Agent Loop；Workflow Graph 可以連接 Harness、固定程式、Loop 與人工核准；Eval 會跨越整套系統，用 Grader 檢查 Outcome 與 Trajectory。Stage 7 的三語完整章名固定為 `Agent 上線工程：可測、可看、可停、可恢復`／`Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable`／`Agent 上线工程：可测、可看、可停、可恢复`。檔名與既有 anchor 不因章名修正而更動。
 
-Stage 4 的 4 個必修閱讀步驟（共 5 個官方連結）與 18 筆五星編輯評分資源表保持可見；時間、環境、研究證據、進階 tool patterns、五題完整步驟與疑難排解預設收合。`📌`、`🚪`、`📚`、`🛠`、`🎯`、`✅`，簡短進入條件、五題 heading／anchor、每題成果、第一個可複製 PowerShell 動作與預算提醒保持可見。資源表固定為五組 `4／6／4／3／1`，使用真正 HTML `rowspan`，保留編輯推薦星級、移除會變動的 GitHub stars；Preview、維護、凍結／歷史與遷移狀態依官方來源明寫。OpenAI Swarm 只作教育參考，不能再有 production 評分；框架版本、維護、授權與安全資訊使用 90 天 freshness marker。
+Stage 4 的 4 個必修閱讀步驟（共 5 個官方連結）與 19 筆五星編輯評分資源表保持可見；時間、環境、研究證據、進階 tool patterns、五題完整步驟與疑難排解預設收合。`📌`、`🚪`、`📚`、`🛠`、`🎯`、`✅`，簡短進入條件、五題 heading／anchor、每題成果、第一個可複製 PowerShell 動作與預算提醒保持可見。資源表固定為五組 `4／6／4／3／2`，使用真正 HTML `rowspan`，保留編輯推薦星級、移除會變動的 GitHub stars；Preview、維護、凍結／歷史與遷移狀態依官方來源明寫。OpenAI Swarm 只作教育參考，不能再有 production 評分；框架版本、維護、授權與安全資訊使用 90 天 freshness marker。
 
-Stage 4 使用兩層 stacked PR：第一層只定稿三語教材、官方事實包、圖、資源表與 reader-UX gate；第二層才更新五個 `examples/stage-4/` 資料夾的 current-major SDK、Ollama／Anthropic 雙路徑、安全邊界與離線測試。這讓閱讀設計和 executable API migration 可以各自回溯、review 與驗證。
+Stage 4 使用兩層 stacked PR：第一層只定稿三語教材、官方事實包、圖、資源表與 reader-UX gate；第二層才更新五個 `examples/stage-4/` 資料夾的 current-major SDK、本機版與雲端版、安全邊界與離線測試。這讓閱讀設計和 executable API migration 可以各自回溯、review 與驗證。
 
-Stage 4 的五個可執行資料夾必須各自建立 Python 3.11 `.venv`，不能把不同 framework 的 `requirements.txt` 合併安裝。每題的 Path A 與 Path B 測試都要實際走過核心行為；只確認 import 成功不算驗收。LangGraph 要測分支、checkpoint、`interrupt()` 與 `Command(resume=...)`；CrewAI 要測角色、handoff 與有界停止；CodeAct 只在受限 Docker executor 示範模型程式碼，Jupyter 控制埠只綁 loopback，並明說一般 bridge 仍可對外連線、不是 production sandbox；typed output 要明說格式正確不等於內容真實。
+Stage 4 的五個可執行資料夾必須各自建立 Python 3.11 `.venv`，不能把不同 framework 的 `requirements.txt` 合併安裝。每題的本機版與雲端版測試都要實際走過核心行為；只確認 import 成功不算驗收。LangGraph 要測分支、checkpoint、`interrupt()` 與 `Command(resume=...)`；CrewAI 要測角色、handoff 與有界停止；CodeAct 只在受限 Docker executor 示範模型程式碼，Jupyter 控制埠只綁 loopback，並明說一般 bridge 仍可對外連線、不是 production sandbox；typed output 要明說格式正確不等於內容真實。
 
-Stage 5 的固定主線是「九個可見核心詞 → 依問題選最小零件 → Track A／B 閱讀路線 → 五題累加式練習 → 5.1–5.8 延伸入口」。九個核心詞是 **Claude Code**、**CLAUDE.md**、**Skill**、**MCP**、**Hook**、**Plugin／Marketplace**、**Subagent**、**Worktree** 與 **Claude Agent SDK**。5.1–5.8 heading、練習標題、成果、第一個可複製動作、完整必修閱讀、推薦專案與 35 筆五星資源保持可見；時間、認證、費用、語法、prompt、排錯與補充原理預設收合。不得用「精簡」刪掉 MCP 的 Tools／Resources／Prompts、Skill／Subagent 差異、Hook 阻擋邊界、Worktree 檔案隔離或 Agent SDK hosting 安全。
+B4 的前半是三個練習：接上食譜資料夾、接工具前先問五件事、判斷該用哪一種。後半是「查閱：各家助手的生態系」。先用一張看得見的表比較 Claude Code、Codex、Antigravity、Grok Build（原 Cursor）和 GitHub Copilot，再以 Claude Code 為例保留 5.1–5.8。後半介紹的零件有 **Claude Code**、**CLAUDE.md**、**Skill**、**MCP**、**Hook**、**Plugin／Marketplace**、**Subagent**、**Worktree** 與 **Claude Agent SDK**。5.1–5.8 heading、練習標題、成果、第一個可複製動作、必修閱讀、推薦專案與 35 筆五星資源保持可見；時間、認證、費用、語法、prompt、排錯與補充原理預設收合。不得用「精簡」刪掉 MCP 的 Tools／Resources／Prompts、Skill／Subagent 差異、Hook 阻擋邊界、Worktree 檔案隔離或 Agent SDK hosting 安全。
 
 Stage 5 的 35 筆學習資源固定分成 `4／8／8／7／4／4` 六組，使用真正 HTML `rowspan`；三語保留相同 URL、順序與五星編輯評分，移除會變動的 GitHub stars。Claude Code、MCP、Skills、Plugins、Subagents、Dynamic workflows、Agent SDK 與 security 使用 90 天 freshness marker；查核日期以小字放在對應可見資源區附近。
 
-Stage 5 的第一張概念圖只回答「遇到哪種問題先用哪個零件」，不把 maintainer 的任意分層畫成產品架構真理。第二張關係圖固定放在 5.1 前，回答 CLAUDE.md／Skill 如何提供 context、Agent loop 如何經 MCP 交換 request／result、Hook 如何依 event 檢查、Subagent／Worktree 如何分開隔離 context 與檔案，以及 Plugin 如何只負責打包。三語圖同構、亮色、低文字密度；選擇圖不加 1–8 編號，關係圖明寫不是安裝順序。Worktree 不能畫成完整 sandbox，Plugin 不能畫成 runtime 必經步驟，**Plugin 不連到 Worktree**；Worktree 是另外選用的檔案樹隔離方式。Hook 不能畫成每次都阻擋。Subagent、agent view、agent teams、Dynamic workflows、Worktree 與 `/batch` 的成熟度與責任邊界以官方現行文件為準。Dynamic workflows 要教成可讀、可重跑的 JavaScript 編排，不得綁成某個 Claude 型號專屬功能；現行觸發方式是明說要 use／run a workflow 或使用 `ultracode`，literal `workflow` 只可放在 v2.1.160 前的歷史說明。找不到官方正式來源的功能名稱或模型綁定不得當成一般可用功能教學。Repo 或規格第一次在正文被點名時就要有官方超連結；完整資源表再補狀態、授權、限制與五星編輯評分。
+B4 只放一張圖 `coding-agent-parts`，固定在 5.1 前，回答「什麼時候用到哪一個」：開工前、動手時、要分工、想分享。圖上寫「規則檔」，不綁某一家的檔名，也不加編號，正文明寫不是安裝順序。Worktree 不能畫成完整 sandbox，Plugin 不能畫成 runtime 必經步驟，**Plugin 不連到 Worktree**；Worktree 是另外選用的檔案樹隔離方式。Hook 不能畫成每次都阻擋。Subagent、agent view、agent teams、Dynamic workflows、Worktree 與 `/batch` 的成熟度與責任邊界以官方現行文件為準。Dynamic workflows 要教成可讀、可重跑的 JavaScript 編排，不得綁成某個 Claude 型號專屬功能；現行觸發方式是明說要 use／run a workflow 或使用 `ultracode`，literal `workflow` 只可放在 v2.1.160 前的歷史說明。找不到官方正式來源的功能名稱或模型綁定不得當成一般可用功能教學。Repo 或規格第一次在正文被點名時就要有官方超連結；完整資源表再補狀態、授權、限制與五星編輯評分。
 
 Stage 5 使用兩層 stacked PR：第一層定稿三語教材、官方事實包、圖、資源表與 reader-UX gate，也必須同步修正正文直接連到的 cookbook／glossary／Stage 7.5 術語矛盾，不能讓讀者點出去立刻看見舊說法；第二層才更新 `examples/stage-5/tool-calling-tutor/` 的可執行實作。兩層都保留 branch 與 upstream，未經使用者明確同意不合併、不清理。
 
@@ -219,7 +142,7 @@ Stage 6 的可見亮色三語圖固定畫成三條同構路徑：文件進入知
 
 Stage 6 overview 的 9 筆基線資源固定分成 `3／4／2` 三組；三頁的每組都使用獨立 `<tbody>` 與真正 HTML `rowspan`。保留五星編輯評分，移除 GitHub stars 數字；官方文件、paper 與 canonical repo 負責證明事實，知名或活躍專案只負責提供動手入口。GraphRAG 維護狀態、Ragas canonical owner、Letta／Letta Code 的不同用途、Zep Community Edition 歷史狀態，以及 RAG／retrieval／embedding／vector store／memory／evaluation／project status 使用 90 天 freshness marker。
 
-Stage 6 同樣使用兩層 stacked PR：第一層定稿三語教材、官方事實包、圖、glossary 直接矛盾、資源表與 reader-UX gate；第二層才修正五個 `examples/stage-6/` 的 chunk 邊界、collection 隔離、真正 persistent memory、雙路徑與離線測試。兩層都保留 branch 與 upstream，未經使用者明確同意不合併、不清理。
+Stage 6 同樣使用兩層 stacked PR：第一層定稿三語教材、官方事實包、圖、glossary 直接矛盾、資源表與 reader-UX gate；第二層才修正五個 `examples/stage-6/` 的 chunk 邊界、collection 隔離、真正 persistent memory、本機版與雲端版，以及離線測試。兩層都保留 branch 與 upstream，未經使用者明確同意不合併、不清理。
 
 Stage 7 的固定主線是「單一 Agent 先做穩、Multi-Agent 後選 → 學習目標 → 核心詞 → Agent Harness → Agent Loop → Workflow Graph → Eval → Observability → Approval／Checkpoint／Resume／Recovery → 上線路線 → 工具角色辨識 → 四題核心練習與兩個可見選修入口 → execution receipt 小專案 → benchmark 閱讀紀律 → 精選資源 → 自我檢查」。19 個核心詞固定放在一張可見的 `6／7／6` 合併表，不在表格前再複製一份粗體速記：先讓任務跑得動的 Agent Harness、Agent Loop、Workflow Graph、Orchestration、Multi-Agent、Handoff；再證明有做對的 Evaluation／Eval、Outcome、Trajectory、Grader、Evaluation Harness、Trace、Observability；最後讓它能停與續跑的 Guardrail、Human Approval、Checkpoint、Resume、Recovery、Idempotency。每列依序給正式名稱、五歲也懂的說法與本章用途／技術界線。正文使用同一個研究助理案例：AI 查三個來源、整理摘要，送出前必須請人確認；後續段落可以深入概念，但不得刪除或收合這張核心詞表。
 
@@ -229,7 +152,7 @@ Stage 7 的時間、環境、費用、安全提醒、延伸閱讀、Loop／Graph
 
 Stage 7 的 21 筆資源固定分成 `4／6／6／5` 四組，每組使用獨立 `<tbody>`、`scope="rowgroup"` 與真正 HTML `rowspan`。保留五星編輯評分，移除 GitHub stars；已封存、Preview、Alpha、best-effort 或維護紀錄不足的專案必須在限制欄明寫。Eval、Outcome／Trajectory、Tracing、Human Approval、Persistence、Interrupt／Resume、Recovery、Orchestration 與資源狀態納入 90 天 freshness fact pack。未經使用者明確同意不合併、不清理 branch。
 
-前五個 Stage 7 模型範例 README 的第一個可見動作固定是 PowerShell 建立該題自己的 Python 3.11 `.venv`，再直接跑 Ollama／Anthropic 兩份離線測試；不再要求讀者先改名完整解答或抄一份空白文字檔。實際模型路徑、macOS／Linux、程式走查、排錯與額外替代方案預設收合，但學習目標、核心詞、「只改一件事」、成功檢查，以及依 `3／6／7／4／5` 分布的 25 筆必讀／評分學習資源保持可見。共用模型選擇器必須按能力需求分段：目前 Stage 3–6 function-calling 題使用 `qwen2.5:3b`，Stage 7 的辯論、評測、觀測、串流與部署機制使用 `qwen3.5:4b`；不得用「Stage 3+」把兩者寫成同一個預設，也不得暗示換模型就一定更穩。Ollama 只能寫「沒有供應商模型 API 帳單」，仍要提醒硬體、電力、下載、時間以及裝置／log／權限安全；Anthropic 使用當期 input／output token 公式與保守 spend limit，不保存固定每次費用。
+前五個 Stage 7 模型範例 README 的第一個可見動作固定是 PowerShell 建立該題自己的 Python 3.11 `.venv`，再直接跑 Ollama／Anthropic 兩份離線測試；不再要求讀者先改名完整解答或抄一份空白文字檔。實際模型路徑、macOS／Linux、程式走查、排錯與額外替代方案預設收合，但學習目標、核心詞、「只改一件事」、成功檢查，以及依 `3／6／7／4／5` 分布的 25 筆必讀／評分學習資源保持可見。共用模型選擇器必須按能力需求分段：目前 C1–C3（`stages/03`、`06`、`04`）的 function-calling 題使用 `qwen2.5:3b`，C4（`stages/07`）的辯論、評測、觀測、串流與部署機制使用 `qwen3.5:4b`；不得用「Stage 3+」把兩者寫成同一個預設，也不得暗示換模型就一定更穩。Ollama 只能寫「沒有供應商模型 API 帳單」，仍要提醒硬體、電力、下載、時間以及裝置／log／權限安全；Anthropic 使用當期 input／output token 公式與保守 spend limit，不保存固定每次費用。
 
 第六個 `06-safe-execution` 是不連網、不需要模型或套件的核心練習。它用本機假 ledger 教 **Human Approval、Checkpoint、Resume、Recovery、Idempotency**：核准前不得產生副作用；損壞、版本不符、狀態矛盾或重複 key 時 fail closed；先寫 ledger、再標完成，模擬中斷後仍不重複執行。JSON 只作責任邊界教學，不得宣稱是 production 儲存方案。三語 README 的五個核心詞、直接測試命令、成功檢查與四筆五星官方資源保持可見；只有 write-ahead 原理和常見錯誤使用兩個預設關閉的 `<details>`。
 
@@ -241,7 +164,7 @@ Stage 5 的 installable Skill 範例使用 `${CLAUDE_SKILL_DIR}` 指向 bundled 
 
 Stage 7 負責基礎，Stage 7.5 只保留進階選擇。Stage 7.5 是 reading-map，不是第六個實作章，也不再重教 Harness、Loop、Graph、Eval 的定義。固定可見主線是「返回 Stage 7 → 四個學習目標 → 進入條件 → 三份必讀 → `2／2` 合併表中的四個粗體進階核心詞 → 四段限制與來源 → 五個候選模式短表 → 可直接複製的最小決策紀錄 → Model–Harness Fit 保留／簡化／移除判斷 → 深讀入口 → 五筆精選閱讀 → 24 筆完整學習資源 → 完成檢查」。四個進階概念是 **Evaluator–Optimizer／Agent-as-Judge**、**Failure Injection／Chaos Eval**、**Autonomy Gradients／Trust Layers** 與 **Model–Harness Fit**；前兩項分成「先找出真正的問題」，後兩項分成「再控制新增的複雜度」，後三組社群／編輯名稱必須明說不是跨供應商正式分層。其餘 Parallel Exploration、Hierarchical Delegation、Multi-Agent Handoff、Plan–Act–Reflect、Dynamic Workflows 只在有對應失敗證據時選一個，不得讀成全部都要安裝的清單。
 
-四個收合區只放 Bitter Lesson／人機分工與刪除測試限制、Dynamic Workflows 細節、失敗案例及 benchmark 紀律。四個進階概念、五個候選模式、必修閱讀、精選閱讀、24 筆完整資源表與完成條件保持可見。完整資源表固定分成 `5／5／5／5／4` 五組，使用獨立 `<tbody>` 與真正 HTML `rowspan`；三語 URL、順序與五星編輯評分一致。AutoGen 的封存狀態、Microsoft Agent Framework 的後繼定位、Sandbox Agents 依後端與設定而異的隔離範圍，以及 Dynamic Workflows 的觸發方式、並行上限與適用環境，每 90 天查核一次。版本號只標在需要它的功能旁，例如調整並行上限和保留原有 effort 設定的起始版本不同。來源衝突時以現行官方產品文件優先。
+四個收合區只放 Bitter Lesson／人機分工與刪除測試限制、Dynamic Workflows 細節、失敗案例及 benchmark 紀律。四個進階概念、五個候選模式、必修閱讀、精選閱讀、25 筆完整資源表與完成條件保持可見。完整資源表固定分成 `6／5／5／5／4` 五組，使用獨立 `<tbody>` 與真正 HTML `rowspan`；三語 URL、順序與五星編輯評分一致。AutoGen 的封存狀態、Microsoft Agent Framework 的後繼定位、Sandbox Agents 依後端與設定而異的隔離範圍，以及 Dynamic Workflows 的觸發方式、並行上限與適用環境，每 90 天查核一次。版本號只標在需要它的功能旁，例如調整並行上限和保留原有 effort 設定的起始版本不同。來源衝突時以現行官方產品文件優先。
 
 Stage 7.5 保留兩組低文字密度三語圖：第一組從「已重現的失敗」整理四個平行進階選擇，底部再列五個只在有證據時才挑選的模式；它必須放在四個概念與五個模式都用正文解釋之後。第二組用同一組 Eval 判斷一個 Harness 元件要保留、簡化或移除。三個判斷是平行結果，不是成熟度階梯。圖不放文章名稱、閱讀時間、產品版本或任意固定門檻，避免正文更新後圖片仍殘留舊事實；正文必須先定義圖中名詞。舊 `concept-cluster` 與 `reading-decision-tree` 圖組完成引用掃描後移除，歷史由 Git 保留。Stage 7.5 沒有 example-hardening 第二層，本層完成三語內容、圖、freshness、reader-UX 與 content tests 後即形成一個可回溯 commit；未經使用者明確同意仍不合併或清理 branch。
 
@@ -258,12 +181,19 @@ Stage 7.5 保留兩組低文字密度三語圖：第一組從「已重現的失�
 
 ### 漸進式揭露
 
+- 文件站建站時，`scripts/mkdocs_hooks.py` 的 `fold_sections` 會把長頁收成一行一個標題：開場和第一個 `##` 打開，`🛡`、`⚠`、`🛑` 開頭的段落也一直打開。整段只有一兩句話，或只有一個收合塊的，同樣打開，免得讀者點了才發現沒什麼內容。Stage 0–3 是三條路線的共用基礎，核心詞和動手練習也打開，靠標題裡的「核心詞」（Stage 0 是「核心名詞」）、「動手練習」認出來，改標題時要留著這幾個字。一段裡有兩個以上的 `###`，內容又夠長時，第一個打開，其他只留標題。夠長是指段落、清單項目、表格列和程式碼區塊合計至少 12 個，平均每個 `###` 至少 4 個。每個 `###` 只有一兩行的段落，例如名詞表，全部列出來。段落還關著時，標題下面列出裡面 `###` 的名字，超過四個就列前三個，第四行寫「還有幾個」，所以練習要取看得懂的名字，不是練習的說明放到別段。`🧩` 核心詞段不列名字，那裡的小標不是練習。段落最後的 `---` 在文件站不畫線，因為每一段已經有自己的線或框。不到三個 `##` 或很短的頁面不收。
+- 排錯、費用和安全提醒放在用得到的那一步旁邊，或給自己的標題。接在自我檢查後面，會跟著自我檢查一起收起來，讀者找不到。
+- 「進入條件」也會收起來。所以練習一開頭就要說在哪個資料夾做，缺檔案時去哪裡拿。B、C 共用第一頁把「路線 C 準備練習資料夾」放在練習最前面，就是這個原因。
+- `docs/javascripts/sections.js` 負責四件事：點連結、搜尋或目錄時打開對的段落，回到看過的頁面或重新整理時還原打開的段落，「展開全部段落」按鈕，還有讓目錄（桌機在右側，手機在選單裡）不標示收起來的小標題。列印時全部展開，關掉 JavaScript 也能點開。`mkdocs.yml` 不用 `navigation.tracking`，它會邊捲動邊改網址，和連結搶位置。
+- 文件站和 GitHub 有兩處不一樣，都在建站時處理。各頁的「← 回主路線」在 GitHub 上回到 README，在文件站回到網站首頁（`_BACK_LINK`）。左側選單和右側目錄的長標題只在詞和詞中間換行（`break_menu_labels_between_phrases`）。
+- 這份文件說的「可見」，是指 Markdown 裡不放進預設關閉的 `<details>`。GitHub 上看各章原始檔仍是整頁展開。
 - 不展開任何 `<details>` 時，讀者仍要看得懂「這章要學什麼、先做哪一題、成功長什麼樣」。
-- 核心路標的 icon 必須保留並保持一致：`📌` 學習目標、`📚` 必修閱讀、`🛠` 動手練習、`🎯` 精選 Projects、`✅` 自我檢查。可調整白話標題，但不能在精簡時拿掉路標。
+- 核心路標的 icon 必須保留並保持一致：`📌` 學習目標、`🚪` 進入條件、`🧩` 核心詞、`📚` 必修閱讀、`🛠` 動手練習、`🎯` 精選 Projects、`✅` 自我檢查。可調整白話標題，但不能在精簡時拿掉路標。
+- 文件站會把這些記號換成插圖，對照表是 `scripts/mkdocs_hooks.py` 的 `_ILLUSTRATIONS`。段落收起來後，標題會一行接一行，所以上下兩段不能是同一張圖。`test_two_sections_in_a_row_never_show_the_same_picture` 會檢查。
 - 動手練習的第一個動作優先給可直接複製、貼上或執行的最小成品。不要先叫初學者抄空白模板；空白模板只適合放在讀者看過成品之後的自行改寫步驟。
 - 折疊與否看讀者現在需不需要。所有被稱為「必修閱讀」的項目、精選 Projects、精選學習資源與安全警告保持可見；時間、先備工具、費用、完整 catalog、補充原理、疑難排解與延伸清單預設收合，且 `<details>` 不加 `open`。若一張長表本身就是本章的精選清單，它仍保持可見，不能只因為列數多就藏起來。
 - 可被其他頁面深連結的 heading 必須留在 `<details>` 外。標題後先給一句成果，再收合詳細步驟，否則瀏覽器會跳到一個仍然看不見的位置。
-- 雙路徑練習仍以 Ollama Path A 為主要可執行路徑，但不再一律展開。練習標題、成果與第一個動作保持可見；只有在 Path A 是讀者眼前唯一要做的事，而且展開後內容很短時，才可使用 `open`。長程式碼與疑難排解預設收合。Anthropic Path B 仍預設收合；外層若已是延伸練習的收合區，內層不得預設展開。
+- 每題仍以 Ollama 本機版為主要做法，但不再一律展開。練習標題、成果與第一個動作保持可見；只有在本機版是讀者眼前唯一要做的事，而且展開後內容很短時，才可使用 `open`。長程式碼與疑難排解預設收合。Anthropic 雲端版仍預設收合；外層若已是延伸練習的收合區，內層不得預設展開。
 
 ### Reader UX ratchet
 
@@ -275,50 +205,61 @@ Stage 7.5 保留兩組低文字密度三語圖：第一組從「已重現的失�
 
 ### 公開入口固定結構
 
-三語 `README*` 與 `index*` 必須把真實路線說成「8 個主題 Stage，加上 Stage 0 入門介紹與
-Stage 7.5 進階閱讀站」，合計 10 個學習站；不能只寫 8 stages 後又突然出現 0 或 7.5。
-首頁卡片依序顯示 Stage 0、1、2、3、4、5、6、7、7.5、8。README 的路線表把最後一欄
-用來回答「做完會得到什麼」，不在首屏排滿週數；Track A／B 的完整估算保留在一個預設
-關閉的 `<details markdown="1">`，方便需要規劃的人查看。
+**GitHub 首頁和文件站首頁是給不同的人看的。** `README*` 的讀者多半看得懂程式碼，想知道專案有什麼、能不能直接用。所以徽章下面放兩行：想讀教材的去文件站，想看程式的去 `examples/`。投稿、引用、授權、贊助和 Star 歷史都只放這裡。`index*` 的讀者是來學的，很多人用手機，不一定寫程式。所以第一個畫面是一句話和三個按鈕，點下去就是第一個練習，不放徽章和專案事務。
 
-README 的必讀入口、精選專案、相關資源與兩條 track 保持可見。練習說明先讓讀者直接
+兩邊共用同一份路線、站名、時程、第一個練習和 AI Agent 的說明，由測試比對。文件站的「關於」頁是 README 的副本，建站時會拿掉「去文件站」那一行。
+
+三語 `README*` 與 `index*` 都從共用基礎 Stage 0–3 開始，再分成路線 A、B、C，並標出 B、C 共用與選修。
+README 的路線表用最後一欄回答「做完會得到什麼」。每條路線的總週數和每週時數寫在課程地圖開頭，
+`stages/tools-and-skills*` 的結尾再提一次。單章要花多久寫在該章，不另外做總表。
+
+README 的三條路線、總時程和每一段的一句話直接看得到，表格點開再看。練習說明先讓讀者直接
 複製／執行 `starter.py`，一次只改一件事並重跑測試；不要求先抄空白檔案或整份重寫。
-三語 banner 是本次明確核准的動畫 SVG 試版例外；同一 `1672×941` 版面顯示 Stage 0–1–2 後分流。圖上包含選修站，完成條件以兩條主線為準。Track A
-完整路線是 `A1 → A2 → Stage 5 → A3 → Stage 8`，Track B 完整路線是
-`3 → 4 → Stage 5 → 6 → 7 → 7.5 → Stage 8`，最後才接五條角色路線。圖上不放週數、
-月份、每週時數、價格、版本、年份或 stars；箭頭、文字、icon 與框線不得重疊。
 
-Banner 沿用原有的插圖、配色與 13 個代表性圖示。A 是用現成的 Agent，B 是打造自己的 Agent。兩條路線保留原本的學習順序。18 秒循環中，光點依序標示共同基礎、A 和 B，收尾時五個角色同時淡亮，提醒讀者可按需求選讀。標題、卡片和接線固定。
+三語 banner 是本次明確核准的動畫 SVG 例外，畫布是 `1672×1012`。共用基礎畫成一個大圓，拉出三條路線。
+B 和 C 中間匯進「B、C 共用」圓圈，再各自接到 B5 和 C4。每一站有圖示和編號，最後匯到選修與結業專題。
+圖上不放週數、月份、每週時數、價格、版本、年份或 stars；箭頭、文字、icon 與框線不得重疊。
 
-三份 PNG 從同版 SVG 內嵌的原圖解碼輸出，沿用原檔名；減少動態模式只顯示這張原圖。README 的 banner 下方不再放靜態圖或文件站捷徑，避免首屏重複入口；文件站仍可從下方徽章與手機閱讀提示進入。PNG 繼續供文件站的停止／播放控制、無 JavaScript 或系統偏好減少動態時的 fallback，以及 PDF 組稿。GitHub 是否播放必須以 README 嵌入實測，不能把檔案預覽等同 README；不支援時 SVG 本身仍須呈現完整靜態內容，不轉 GIF，也不提高圖片容量上限。
+Banner 沿用原有的紙張質感、插圖風格與配色，由 `scripts/build-banner.py` 和 `scripts/roadmap-labels.json` 產生。
+18 秒循環中，光點依序走過共用基礎、A、B 和 C，收尾時五個角色同時淡亮，提醒讀者可按需求選讀。標題、卡片和接線固定。
 
-下方角色圖用同一套五張卡片和各語言的第一個練習說明能試做什麼。保留原畫圖示，一次只動一個，最後兩秒靜止。README 以圖下的表格連到練習，文件站則提供可直接點擊的角色卡片。研究、開發、教學、知識工作和日常使用是平行選項。
+**社群分享圖另外畫。** `resources/ui/social/social-preview*.png` 由 `scripts/build-social-card.cjs` 產生，字在 `scripts/social-card.json`。
+只留三條路線、站號、時程和五種讀者。畫面以留白為主，顏色只用在線條和重點字，縮成手機貼文的大小也讀得到路線和週數。
+五種讀者的圖示用同一種灰藍色，因為每種讀者都能選任何一條路線。分享圖可以放週數，README 主圖不放。
+
+文件站的每一頁都用這張圖當連結預覽（`docs/overrides/main.html`）。GitHub 的 Social preview 要由維護者手動上傳。
+
+三份 PNG 從同版 SVG 內嵌的原圖解碼輸出，沿用原檔名；減少動態模式只顯示這張原圖。README 的 banner 下方不再放靜態圖或文件站捷徑，避免首屏重複入口；文件站仍可從下方徽章與徽章下面的第一行進入。PNG 繼續供文件站的停止／播放控制、無 JavaScript 或系統偏好減少動態時的 fallback，以及 PDF 組稿。GitHub 是否播放必須以 README 嵌入實測，不能把檔案預覽等同 README；不支援時 SVG 本身仍須呈現完整靜態內容，不轉 GIF，也不提高圖片容量上限。
+
+下方角色圖用同一套五張卡片和各語言的第一個練習說明能試做什麼。畫風和圖示跟主圖一致，一次只動一個圖示，最後兩秒靜止。README 以圖下的表格連到練習，文件站則提供可直接點擊的角色卡片。研究、開發、教學、知識工作和日常使用是平行選項。
+
+角色圖有五張卡。「日常使用」那張連到路線 A，獨立的角色頁只有四頁。
 
 角色圖仍是 lazy／async 的下方圖片，保留圖片與 caption 的原圖入口，加上與頂部共用的停止／播放控制。系統減少動態或無 JavaScript 時用同版 PNG，PDF 也用 PNG。動畫 SVG 例外目前只限 `banner` 與 `branch-decision-tree`，不推廣成全站重畫 SVG。README 課程地圖沿用封面動畫和章節表。舊圖把 A3 排在 Stage 5 前面，也漏了 Stage 7.5，已移除。
 
 ### Setup guide 固定結構
 
-`resources/setup-guide*` 是零背景讀者的入口，不是工具安裝百科。固定可見順序為「這頁能幫什麼 → Web／Desktop／IDE／CLI Agent／API 五選一 → 七個核心詞 → 五個必讀官方起點 → A–E 的成果與第一個動作 → 完成檢查 → 下一站」。讀者選一條路即可，不把五種入口寫成由簡到難、也不要求全部安裝。
+`resources/setup-guide*` 是零背景讀者的入口，不是工具安裝百科。固定可見順序為「這頁能幫什麼 → Web／Desktop／IDE／CLI Agent／API 五選一 → 七個核心詞 → 五個必讀官方起點 → 步驟 1–3 與兩個選做的成果與第一個動作 → 完成檢查 → 下一站」。讀者選一條路即可，不把五種入口寫成由簡到難、也不要求全部安裝。
 
-必讀官方起點、五星編輯推薦、API Key 三不規則、`.gitignore` 先於 `.env`、可直接複製的 hello world 與 A–E 深連結保持可見。完整 Web／Desktop／IDE／CLI catalog、其他 Provider、替代安裝、系統條件、排錯、`CLAUDE.md` 與 Skill 完整範例可以收合；7 個 `<details markdown="1">` 全部預設關閉。完整入口表用 `4／4／5／7`、必讀表用 `2／1／1／1`、Provider 表用 `7／1` 的真正 rowgroup 合併分類。
+必讀官方起點、五星編輯推薦、API Key 三不規則、`.gitignore` 先於 `.env`、可直接複製的 hello world、步驟 1–3 與選做的深連結保持可見。完整 Web／Desktop／IDE／CLI catalog、其他 Provider、替代安裝、系統條件、排錯、`CLAUDE.md` 與 Skill 完整範例可以收合；7 個 `<details markdown="1">` 全部預設關閉。完整入口表用 `4／4／5／7`、必讀表用 `2／1／1／1`、Provider 表用 `7／1` 的真正 rowgroup 合併分類。
 
 安裝命令、驗證方式、API Key／authentication、Provider 入口與專案狀態使用 90 天 freshness marker。固定價格、免費週期、促銷 credits、沒有來源的「最便宜／最強」與 Node-first 舊安裝路徑不得寫回。這頁的五門選擇表比裝飾性概念圖更直接，所以不為了版面齊全而新增圖片。
 
 ### Examples index 與 Agent 工具分類固定結構
 
-`examples/README*` 是可執行範例的入口，不再複製 Stage 1 的完整模型與價格 catalog。固定可見順序為「五個核心詞 → 四個學習目標 → 三份必讀 → 第一個 Mock 命令 → Path A／B／C → 實際資料夾索引 → 三個本機預設 tag → 資料夾契約 → 六筆評分資源 → 完成檢查」。實際資料夾數、Ollama tag 與下載大小由 fact pack 和測試鎖定；環境、費用、Windows 編碼、貢獻與排錯預設收合。必讀、Stage 索引與完整 `2／2／2` 資源表保持可見。
+`examples/README*` 是可執行範例的入口，不再複製 Stage 1 的完整模型與價格 catalog。固定可見順序為「五個核心詞 → 四個學習目標 → 三份必讀 → 第一個 Mock 命令 → 本機版／雲端版與離線測試 → 實際資料夾索引 → 三個本機預設 tag → 資料夾契約 → 六筆評分資源 → 完成檢查」。實際資料夾數、Ollama tag 與下載大小由 fact pack 和測試鎖定；環境、費用、Windows 編碼、貢獻與排錯預設收合。必讀、Stage 索引與完整 `2／2／2` 資源表保持可見。
 
 `resources/agent-paradigms*` 用三條獨立軸教工具分類：**Identity** 說工作、**Surface** 說入口、**Deployment** 說位置；不再把 IDE、Terminal、Provider 選擇、Cloud 與 Edge 寫成五個互斥產品型態。OpenCode／Pi 是 Coding Agent／Harness，OpenRouter 是 Router，Ollama 是 Local Runtime；Subagent 是工作分派方式。必讀、Subagent 定義與完整 `5／2／2／3` 評分資源表保持可見；生活情境與部署安全細節可收合。不得凍結 stars、provider 數、VPS／硬體價格、推理上限或「零資料外洩」等絕對承諾。
 
 ### Resource hub 固定結構
 
-`resources/README*` 是工具櫃入口，不是第十三份教材。固定可見順序為「我現在卡在哪裡 → 五個資源類型核心詞 → 12 份完整參考資料 → 回主線的位置 → 30 秒完成檢查」。全部 12 份入口保持可見；只有「為什麼分檔」與 maintainer 規則放進兩個預設關閉的 `<details markdown="1">`。
+`resources/README*` 先讓讀者選一件事做。第一列從 A1 試用現成助手開始，想寫程式的人再選 Python。GitHub 放在表格後補充。接著用五個詞說明資料類型，列出教材用途、限制、返回路線與完成檢查。延伸閱讀與維護規則各放在一個預設關閉的 `<details markdown="1">`。
 
-完整表固定使用 `4／2／3／2／1` 五個 `<tbody>`，以真正的 `scope="rowgroup"` 與 `rowspan` 合併同類型欄位。三語檔名、順序、用途與限制一致。不要放容易漂移的行數、GitHub stars 或舊產品名稱；新 reference 必須有獨立工作、被至少三個 stage／track／branch 使用，否則留在原章節。
+教材表用 `4／4／3／4／1` 五個 `<tbody>`，以 `scope="rowgroup"` 與 `rowspan` 合併分類。連結用讀者看得懂的名稱。三語順序、用途和限制一致。標題不寫固定總數。新增獨立教材前，確認至少三個章節、路線或角色會用到，否則留在原章節。
 
 ### 課程地圖固定結構
 
-`resources/courses*` 先幫讀者選一門課，不做證書排行榜。可見順序固定為「五個證書／課程核心詞 → 按需求選一條 → 13 筆精選課程與學習路線 → 可直接複製的五行作品證據卡 → Stage 3／4／7 返回路線」。證書限制與清單維護方法可以收合；精選課程、編輯評分與作品卡保持可見。
+`resources/courses*` 不做證書排行榜。先讓讀者依用途選課，說清楚哪些課要懂 Python 和語言模型，再說明課程、證書和徽章。精選課程、星等、可複製的會議紀錄和核對方法都保持展開。使用現成助手的人到 A3，自己開發的人接 C1／C3／C4。五個名詞用 3／2 合併表，說明能證明什麼、有哪些限制。證書細節和維護方法才收合。查核日期分別放在 Hugging Face 單元和課程表下方。
 
 13 筆主資源依 `3／6／2／2` 分成免費打底、建構與上線、較長系列課、中文供應商路線。每組使用獨立 `<tbody>`、`scope="rowgroup"` 與真正 `rowspan`；一列只放一個主課程 URL，中文伴讀等補充入口放在表格外。星等只表示教學價值、實作完整度、更新狀態與可轉移性，不表示證書排名，也不保存 GitHub stars。
 
@@ -346,8 +287,8 @@ Banner 沿用原有的插圖、配色與 13 個代表性圖示。A 是用現成�
 ### 概念圖契約
 
 - 圖只整理已經用白話定義過的關係，不能讓新名詞先在圖裡突然出現，也不能用圖片取代可搜尋、可翻譯、可被螢幕閱讀器讀到的正文。
-- 全站預設沿用主頁 README 的舒服、清楚、簡單、直白風格：奶油白底、深藍主字、少量亮色、圓角卡、簡單線條 icon、充足留白與一個主要閱讀方向。每張圖只回答一個核心問題；放不下就拆圖，不能縮字硬塞。
-- 新畫或重畫的概念圖優先以現行 **GPT-Image-2.5 Sunburst** 產出 PNG，不用臨時 SVG 代替；若執行工具沒有暴露可選 model ID，只記錄「使用目前內建 image generation」，不能假稱指定了 Sunburst。舊圖不因這條規則一次全部重做；輪到該章重畫時才套用這個 ratchet。
+- 教材圖和主頁 README 的主圖用同一套設計：白底、粗體深藍標題、彩色路線接實心箭頭、白色圓角站點、上緣深色編號、彩色卡通圖示、充足留白，只有一個主要閱讀方向。每張圖只回答一個核心問題；放不下就拆圖，不能縮字硬塞。
+- 教材圖由 `scripts/build-lesson-diagrams.cjs` 產生，文字放在 `scripts/lesson-diagrams.json`。小機器人代表助手，人物代表讀者。中文和英文分行寫，或中間空一格。做法和每張圖的用途寫在 `resources/diagrams/locale-variant-prompts.md`。
 - 三語頁使用同一畫布比例、構圖、格線與語意，各自引用 `.png`、`.en.png`、`.zh-Hans.png`；每張都要有在地化 alt text。三語卡片位置、外距、內距與同層高度保持一致。
 - 箭頭只走留白通道，不穿過文字、icon 或其他卡片；arrowhead、icon、標籤與框線不得互相重疊。所有同層卡片依共同格線、等高與一致內距對齊。
 - 型號、價格、數量與狀態等易變事實，必須和正文採用同一官方證據。沒有通則就不用看似精確的固定數字。
@@ -371,11 +312,11 @@ Banner 沿用原有的插圖、配色與 13 個代表性圖示。A 是用現成�
 **已知例外**：
 
 - **Stage 0**：認識 AI 代理人，以三筆餐費練習。開源專案和程式練習放在補充教材。
-- **Stage 5**：分 7 個核心 sub-stage（5.1-5.7）+ 5.8 SDK（選修、包成產品或服務才需要），每個 sub-stage 各有自己的 學習目標 / 必修閱讀 / 動手練習 / 精選 Projects
+- **Stage 5（B4）**：先做三個接工具的練習，再比較五家主流助手能做什麼。後半的 5.1–5.8 以 Claude Code 為例，當查閱資料，不要求每一節都做練習。
 - **Stage 6**：直接跳過進入條件 section（前面 stage 已隱含 prerequisite）；Stage 7 仍保留可見進入條件，讓讀者先確認 Stage 4／5／6 的必要基礎。
 - **Stage 7 Eval**：先教 **Outcome**，再教完整 **Eval Case**、**Eval Suite** 與 **Reviewed Eval Set**；最後才補充 Golden／Reference Set 等外部常見名稱。Eval Case 至少交代 input、initial state、success criteria、forbidden actions、optional reference answer、grader 與 case metadata。Golden Set 不只是 input，也不等於訓練資料或 Few-shot；Development cases 用來調整，frozen holdout 只在 release candidate／最後驗證使用。報告保留 dataset version、split、trials、grader、Outcome、Trajectory 與 baseline；不能把 20–50 cases 說成所有專案的硬性最低數，也不能因單次隨機失敗直接判定 regression。
 - **Stage 7.5**：reading-map（進階概念 + reading path），沒有 動手練習、只有輕量 self-check——是 production 之後的 frontier 概念地圖，不寫 code
-- **Stage 8**：兩軌共用的 interface 選擇 hub。可見主線先定義 8 個粗體核心詞，再用平行選擇圖分清 Search／Fetch、Browser Use、Computer Use、Sandbox，接著保留四道安全檢查、兩題第一步、五筆精選入口、22 筆完整五星資源與短版 self-check。Computer Use／benchmark、Browser Use、Sandbox、兩軌進階做法、安全案例與未來介面放進 9 個預設關閉選單；完整資源表固定用 `5／6／4／5／2` 五個真正合併的 rowgroup 並保持可見。四張介面卡不是固定升級順序，舊 heading 以空 anchor 保留深連結。
+- **Stage 8**：三條路線都能讀的選修，教怎麼選操作介面。可見主線先定義 8 個粗體核心詞，再用平行選擇圖分清 Search／Fetch、Browser Use、Computer Use、Sandbox，接著保留四道安全檢查、兩題第一步、五筆精選入口、22 筆完整五星資源與短版 self-check。Computer Use／benchmark、Browser Use、Sandbox、兩軌進階做法、安全案例與未來介面放進 9 個預設關閉選單；完整資源表固定用 `5／6／4／5／2` 五個真正合併的 rowgroup 並保持可見。四張介面卡不是固定升級順序，舊 heading 以空 anchor 保留深連結。
 
 每個 section 的功能：
 
@@ -442,7 +383,7 @@ agent 寫過 vs 沒寫過 ≠ 多讀一篇 paper vs 少讀一篇。寫過的人�
 - 多會 dilute（讀者覺得負擔大、跳過）
 - 少會 under-cover（譬如 Stage 1 只有 3 個 動手練習，但要涵蓋 API call / token / pricing / cross-provider / error handling / local LLM——所以該 stage 後來補到 6 個）
 - Stage 3 也是明確的 6 題例外：完整來回、多工具、ReAct loop、多步任務、錯誤處理與 schema eval 各自有不同成功條件；主線先要求 1–3，4–6 作為穩定性加固，避免一次造成負擔。
-- Stage 5 先用五題累加練習帶讀者動手，再以 5.1–5.8 作為分主題延伸入口；不要把每個延伸入口誤寫成各自都有 2–3 題
+- Stage 5（B4）只有三題，都在練接工具；5.1–5.8 是查閱入口，不要寫成各自都有 2–3 題
 
 ---
 
@@ -478,6 +419,13 @@ entry 的「教什麼」應該是該 stage 核心問題的一個答案的具體�
 
 catalog 不使用 popularity 排名、固定 GitHub stars、固定安裝時間、會自然改變的整合數、免費額度保證、單一 last-commit 日期或永久模型分工。高影響工具先教測試資料、read-only、最小權限與人工核准；金融 entry 必須明說不是投資建議。`modelcontextprotocol/servers` 只作 reference implementation，不當成 production 推薦清單；產品顯示名稱使用 Gemini Notebook，舊的 NotebookLM 只留在 package、URL 或歷史識別說明。
 
+### Cookbook 的固定閱讀形狀
+
+- Cookbook 是從 B4 連到可執行成果的實作入口，不是另一站。可見主線固定為「用途 → 六選一 → 六個核心詞 → 六份 recipe 的標題／成果／第一個動作 → 必修閱讀 → 精選 Projects 與學習資源 → 完成檢查」。
+- 六份 recipe 固定涵蓋 Skill、MCP Server、Office 文件、Gemini Notebook、Zotero 與本機 LLM＋CLI Agent。每份完整步驟、替代路徑、費用、安全細節與排錯放進預設關閉的 `<details markdown="1">`；共九個 details，不使用 `open`。
+- 必修閱讀、精選 Projects、編輯評分與成功條件保持可見。14 筆資源固定分成 `2／2／2／2／3／3` 六組，每組使用獨立 `<tbody>` 和 `<th scope="rowgroup" rowspan="N">`；不顯示 GitHub stars。
+- 易變命令、產品名稱、授權、API 行為與安全限制使用官方來源和 90 天 freshness marker。社群整合必須明標非官方、可能失效與可用的官方 fallback；三語保留相同 URL、命令、日期、評分與風險。
+
 ---
 
 ## Self-check 怎麼設計
@@ -499,14 +447,6 @@ catalog 不使用 popularity 排名、固定 GitHub stars、固定安裝時間�
 
 ## Stages 之間的銜接
 
-### 為什麼 4 → 5 → 6 → 7 → 8 是這順序
-- 4 framework 後 → 5 Claude Code 生態（為什麼 Claude Code 是核心？因為它把 5.1-5.4 的概念集成在一個工具裡）
-- 5 → 6 memory（agent 有 framework 之後才會問「怎麼記住」）
-- 6 → 7 multi-agent（單 agent + memory 都會了，才考慮多 agent）
-- 7 → 8 agent 操作介面（agent 本身蓋好了，才學怎麼讓它操作 API 以外的真實環境：螢幕 / 瀏覽器 / sandbox）
-
-不是純線性——Stage 4 有「memory peek」指 Stage 6（「LangGraph 有 checkpoint，那是 memory 的東西，到 Stage 6 會講」），讓讀者知道延伸但不卡關。
-
 ### 跨 stage walkthrough 怎麼用
 [`walkthroughs/build-first-agent-in-7-steps.md`](../walkthroughs/build-first-agent-in-7-steps.md) 用同一個 Paper Summary Bot 串完 Stage 1 到 7，再以 Stage 8 的最小介面與安全出口收尾。這份是 stage 之間銜接的 ground truth：每個 stage 結束時 Agent 應該長什麼樣，下一 stage 怎麼增加新層。
 
@@ -516,28 +456,12 @@ Walkthrough 的固定 production 收尾是 `Eval → Observability → Human App
 
 ---
 
-## ⭐⭐ 標記為什麼放 Stage 5
-
-兩個原因：
-
-### 1. 這 stage 是 Claude Code 使用者的核心
-Repo 名字是 `awesome-agentic-ai-zh`，受眾偏 Claude Code 使用者。Stage 5 是這個生態的完整教學——不會這 stage 就不算懂 Claude Code。
-
-### 2. 內容量比其他 stage 偏大
-- 多數 stage：1-2 週、7-15 個 entry
-- Stage 5：3-4 週、4 個 sub-section、20 個 entry
-- Stage 7 也大（22 個 entry），但結構是 flat 的——Stage 5 的 sub-section 結構是它特別需要 ⭐⭐ 提醒的原因
-
-所以額外加 ⭐⭐ 提醒讀者「這個 stage 比較大、結構比較複雜，別跳」。Stage 3 加 ⭐ 是因為「Hello Agent 是整個 catalog 最重要的轉折點」（不寫 ReAct 寫不出 agent）。
-
----
-
 <a id="stage-0-為什麼可以-skip"></a>
 
 ## Stage 0 和補充教材怎麼分工
 
-- 每個人都可以從了解 AI 代理人開始。先用會議舉例，再介紹個人、開發、研究、企業流程四種可重疊的用途。
-- 用報帳說明模型、工具、Harness 和權限，連到 Stage 1、3、6、7。兩段要求都能直接複製。先保留原始明細，再區分實際花費和可報帳金額。完成後即可前往 Stage 1。
+- 用東京雨天改行程說明代理人看了結果會繼續、換個做法或停下來問人。先講個人助手，再介紹四種可能重疊的用途。
+- 用查開館時間和買票說明模型、工具、Harness 和權限，連到 Stage 1、3、6、7。餐費練習保留兩段能直接複製的要求，先保留原始明細，再區分實際花費和可報帳金額。完成後即可前往 Stage 1。
 - [開源專案入門](../resources/github-guide.md) 先帶讀者找使用說明和授權。要一起改文件，再看協作名詞和實際截圖。保留 4 筆 Git 資源。
 - [第一次跑 Python 範例](../resources/first-python.md) 先帶讀者看懂開發工具，查一次 GitHub 公開資料，用 Git 保存版本。安裝交給設定指南，另外保留 14 筆評分資源。只用 App 可以跳過這兩份指南。
 
@@ -565,5 +489,148 @@ Repo 名字是 `awesome-agentic-ai-zh`，受眾偏 Claude Code 使用者。Stage
 - 用讀者自己的練習儲存庫串起 Branch → 編輯／存檔／檢查 → Staging Area → Commit → Push → PR／Review → Merge → Pull。本機與 GitHub 分開說明；先定義 Clone、origin、暫存區、Fork 等新詞，不假設新手已懂。
 - 重要操作順序、三張截圖的逐號文字說明都直接可見；名詞表與 18 筆評分資源分放兩份補充教材。新增內容需經新手冷讀後才重新設定 Stage 0 的可見字數上限，其他頁面不放寬。
 - Commit、PR／Merge、Issue 使用本專案的真實公開頁面。以紅色框與編號直接指認欄位，再對照同號說明。三語共用取景與編號，各自使用對應語言的標註；原始 GitHub 介面不翻造。
-- 作者與提交者、Commit 時間與 Push 時間分清楚。Merged 表示已合併；Closed 只表示結束追蹤。自己的儲存庫可自行檢查，合作專案的批准要求依實際規則；不能把 Checks 數量當成通過證明。
+- 作者與提交者、Commit 時間與 Push 時間分清楚。Merged 表示已合併；Closed 只表示結束追蹤。自己的儲存庫可自行檢查，合作專案的核准要求依實際規則；不能把 Checks 數量當成通過證明。
 - 手機提供完整可見的逐號說明與原圖放大入口。教學紅框不是 Diff 的刪除標記；截圖若只圈新增行，必須明說其他差異到原頁查看。
+
+---
+
+## 歷史：兩條軌道時期的設計（2026-12-22 前）
+
+以下保留當時的決定和理由。這一節的 A1–A3 是現在的 B1、B3、B5，Track B 是現在的路線 C。新的順序以本文件最前面為準。
+
+從 Phase 7 開始 catalog 拆成兩條軌道。原本的線性 Stage 結構**還在**（現為 Stage 1-8，後來補了 Stage 7.5 進階概念 reading-map 跟 Stage 8 Agent Interfaces），但定位變成「**Track B — Agent Builder**」（從零打造 agent 的路線）。新增的 `tracks/cli/A1-A3` 是「**Track A — CLI Power User**」（在終端機練習使用現成的 Agent）。結業時可用聊天或終端機助手整理報價，核對原信後再改表。Track B 要交出同事也能操作的比價工具，依需求選用多助手或文件檢索。
+
+### 為什麼分軌
+
+原本 7-stage 假設讀者都想「**從零打造 agent**」（寫 Python、選 framework、自己 deploy），但實際上：
+
+- 多數 AI agent 使用者**沒在自己寫 agent**——他們是 Claude Code / Cursor / ChatGPT 重度使用者
+- 「framework-heavy」內容（LangGraph / AutoGen / Smolagents 等 Stage 4 那塊）受眾比 CLI 工具小很多
+- 但「打造 agent」這條路還是有受眾（研究者、ML 工程師、想懂內部的人）
+
+所以 Phase 7 的決策：**不刪內容、加軌道**——保留 Track B 給 builder，新增 Track A 給 CLI user。
+
+### Track A 的 sub-stage 為什麼是 3 個（不是 5 個）
+
+**初版草稿（A1-A5）→ 合併後（A1-A3）**：
+
+<div align="center" markdown="1">
+
+| 草稿 | 草稿主題 | 最終歸屬 |
+|:---|:---|:---|
+| A1 | CLI 入門 + 選擇 | → 最終 A1 |
+| A2 | Workflow（project instructions / Skill / 任務拆解 / portable prompt） | → 最終 A2 |
+| A3 | MCP 接 CLI | → 最終 A3 |
+| A4 | 多 CLI 並用 | → 移到最終 A1／A2 的工具比較與 portable prompt |
+| A5 | Production CLI workflow（CI / cost / observability / team sharing） | → 最終 A3 |
+
+</div>
+
+合併邏輯：
+
+- 草稿 A3 + A5 都是「**把 CLI 安全接到外部系統 / 團隊流程**」這同一件事，合併後仍是一條完整主線
+- 草稿 A4 的工具比較放到 A1，跨工具可攜做法放到 A2；A3 不先教同時放出多個 agent，避免初學者在學會安全界線前把流程變複雜
+- 草稿 A1 邊界清楚（入門 + 選擇），保留為最終 A1
+- 草稿 A2 邊界清楚（一個人在 CLI 內部如何工作），保留為最終 A2
+
+最終 3 個 stage：
+
+- **A1**：入門 + 選擇（CLI 安裝、認證、第一個任務）
+- **A2**：Workflow Patterns（project instructions / Skill / 多步拆解 / portable prompt）
+- **A3**：Integration & Production（單一受限 MCP、唯讀 PR CI、usage / cost receipt、版本化 team Skill）
+
+判準：**3 個 stage 邊界清楚、不互相浸蝕**，每個 stage 對應一個明確的「我能跑出什麼」outcome。
+
+### A1 的固定閱讀形狀
+
+- 第一遍先用五個可見核心詞分清 **LLM**、**Provider API**、**Router**、**Coding Agent** 與 **Local runtime**。OpenRouter 放在 Router；OpenCode 與 Pi 放在 coding agent／harness；Ollama 放在 local runtime。
+- `📌`、`📚`、`🛠`、`🎯`、`✅` 路標、必修閱讀與 11 筆五星工具表保持可見。時間、帳號、費用與完整步驟預設收合。
+- CLI-1 的第一個請求使用可直接複製的完整 `text` block。CLI-1 至 CLI-4 的標題、anchor 與一句話成果保持可見。
+- 11 筆工具表固定為 `4／5／2` 三組，保留既有五星編輯評分並移除會變動的 GitHub stars 數字。評分是路徑建議，不是總排名。
+
+### A2 的固定閱讀形狀
+
+- 第一遍只教三個可見核心詞：「Project instructions 像共同守則、Skill 像按需操作卡、One-off prompt 像臨時交代」，並保留 CLI-5 至 CLI-8 的標題、anchor、成果與 A3 入口。
+- CLI-5 用「用途／禁止事項／驗證指令／交付格式」四欄做最小規則卡；不把 persona 或行數門檻當成跨 CLI 通則。
+- CLI-6 教目前的 `SKILL.md`，只在相容說明提 `.claude/commands/`。核心內容可以共用，工具專屬的資料夾、frontmatter、permission 與 tool 名稱分開說。
+- 必修閱讀與 16 筆五星資源表保持可見；時間、先備條件、完整工具位置、CLI-7／CLI-8 步驟、multi-agent 與疑難排解預設收合。
+- `📌`、`📚`、`🛠`、`🎯`、`✅` 路標保持可見。完整資源表按語意分組；每組一個 `<tbody>`，分類欄用真正 `rowspan` 合併。三語的 rowgroup、URL、評分、命令、日期與安全限制必須一致。
+
+### A3 的固定閱讀形狀
+
+- 第一遍先用三個可見核心詞 **MCP**、**CI**、**Observability** 與一條安全階梯說清楚主線：唯讀 → 最小權限 → 示範 repo → 人工檢查 → 最後才考慮寫入。
+- CLI-9 至 CLI-12 的標題、anchor、一句話成果、最短路徑、必修閱讀與 18 筆五星資源留在可見區；時間、完整步驟、疑難排解與 playbook 放進預設關閉的 `<details>`。
+- Playbook 4 的標題與成果留在可見區，保護既有跨頁深連結；多 agent、fallback 與 failure injection 的理論導回 Stage 7.5，不在 A3 重寫一次。
+- `📌`、`📚`、`🛠`、`🎯`、`✅` 路標保持可見。完整資源表固定為 18 筆、五個語意群組，`rowspan` 為 `4／5／4／3／2`。同類型只顯示一次分類名稱；保留五星編輯評分，不放 GitHub stars、排行榜或會自然變舊的數量。
+- A3 的自動化預設只讀、最小權限、可留下 receipt，且必須有人檢查。不能把自動 merge、push、deploy 或未受限的 MCP 寫成初學者第一步。
+
+### 為什麼 Stage 5 特別放在「兩軌共用」
+
+Stage 5（Claude Code 生態）兩條軌都會碰到：
+
+- Track A：A2 以多家官方 project-instructions／Skill 文件為主，Stage 5.1／5.3 只作 Claude Code 延伸；A3 用 5.2（MCP）+ 選擇性用到 5.3（Skills）跟 5.4（Plugins）。A3 的 CLI-12 教可版本化的 team Skill；plugin 是 Claude Code 的延伸選項，不假裝成每個 CLI 都通用的打包格式。讀的角度是「**怎麼用 CLI agent 把工作做好**」
+- Track B：把整個 Stage 5 當「**Claude Code 內部運作**」的深度學，從 5.1 完整走到 5.7
+
+但兩條軌**不需要重新讀整份 Stage 5**——Track A 看「用法」、Track B 看「內部結構」。同一份內容，兩種讀法。
+
+**Stage 8（Agent Interfaces）是第二個兩軌共用 hub**，同樣的邏輯：Track A 學「怎麼用 Computer / Browser Use 委派任務」、Track B 學「怎麼把這些介面 embed 進自己的 agent」。Stage 5 + Stage 8 是整份 curriculum 的兩個 hub。
+
+### Track A 跟 Track B 的 entry curation 差別
+
+<div align="center" markdown="1">
+
+| | Track A（A1-A3） | Track B（Stage 3-8） |
+|:---|:---|:---|
+| **entry 結構** | 大量 cross-link 到 Stage 5 / Stage 8 / cli-agents-guide | 完整獨立 entry（每個都有 schema 表格）|
+| **entry 數** | ~24 個（多為 cross-link） | ~80 個（多為獨立 entry） |
+| **新增 entry 標準** | 必須是 CLI agent 直接相關的工具 | framework / library / agent component |
+| **更新頻率** | 高（CLI 工具迭代快） | 中（framework 更新慢一些） |
+
+</div>
+
+**判準**：Track A entry 出現的條件是「對 CLI workflow 有直接幫助」；Track B entry 出現的條件是「教讀者一個 agent design pattern」。
+
+### 5 條 specialized branch 為什麼兩軌共用
+
+走完 Track A 的 A3 或 Track B 的 Stage 7 後，都接到 5 條 branch（researcher / developer / teacher / knowledge-worker / everyday-users）。Branch entry 的 curation **不依軌道區分**——同一個工具不論是 Track A 用法還是 Track B 用法，都放在對應的 branch。
+
+Branch 的可見主線沿用 Stage 的漸進式揭露規則：先定位角色、說清目標與核心詞，再給一個可直接複製的最小任務、三個起點、必修閱讀、精選 Projects／學習資源、完成條件與回到主路線的下一站。被稱為「必修」或「精選」的內容要直接可見；setup、帳號／費用、進階流程、替代方案與排錯才預設收合。研究人員與開發者頁另外以 `scripts/test_role_paths.py` 鎖住 citation 核對、私人資料、read-only plan、diff／test／rollback、工具身分與多 surface、三語資源表及 archived 狀態。
+
+研究人員路線固定保留八個可見核心詞與「51.5% 在算什麼」的第一個練習，再用「一篇 paper、三個問題、逐條回原文」練一次。六份必修閱讀與 15 筆五星編輯評分資源表直接可見；資源分成 `3／4／5／2／1` 五組，使用真正 HTML `rowspan`，並由「可重現與證據」組補上文獻篩選、資料版本、實驗紀錄、可引用保存與環境重建。Gemini Notebook 名稱、隱私、citation、工具授權、封存狀態及研究服務轉型使用 90 天 freshness marker；GitHub stars 不進教材。OSF Projects 已宣布 2026-11-16 停止新建、2027-02-19 轉唯讀，因此不能再當成新研究專案的一般儲存預設；需要現行可引用保存入口時優先導向 Zenodo 或領域／機構核准 repository。
+
+### 為什麼是 8 個 stage（不是 5 個或 10 個）
+
+#### 太少（5 stage）的問題
+要把 9 個概念塞 5 個 stage：API 基礎 / prompt / tool use / framework / Claude Code 生態 / memory / RAG / multi-agent / agent 操作介面（Computer · Browser Use）。塞下去結果是有的 stage 太擠（譬如 framework + Claude Code 擠一起，3-4 週的內容硬塞 1 stage），讀者跳不過去。
+
+#### 太多（10+ stage）的問題
+- 時程拉到 6+ 個月，多數人放棄
+- stage 間的 dependency 複雜化——讀者看不懂為什麼要先學 X 再學 Y
+- maintainer review cost 暴漲
+
+#### 8 是「每階段獨立可學完、互相銜接、不重複」的折衷
+8 個真正的 stage（Stage 1-8），外加 1 個 Stage 0（prerequisite gateway、可跳）跟 1 個 Stage 7.5（進階概念 reading-map、不寫 code 的中繼）= 10 個 stage 檔案。其中 Stage 5 跟 Stage 8 是 Track A / Track B 共用的兩個 hub。
+
+**判準**：每個 stage 應該對應 1 個**核心問題**（下一節）。若一個 stage 裡塞 2 個核心問題，就該拆；若 2 個 stage 在問同一個問題，就該合。
+
+### 為什麼 4 → 5 → 6 → 7 → 8 是這順序
+- 4 framework 後 → 5 Claude Code 生態（為什麼 Claude Code 是核心？因為它把 5.1-5.4 的概念集成在一個工具裡）
+- 5 → 6 memory（agent 有 framework 之後才會問「怎麼記住」）
+- 6 → 7 multi-agent（單 agent + memory 都會了，才考慮多 agent）
+- 7 → 8 agent 操作介面（agent 本身蓋好了，才學怎麼讓它操作 API 以外的真實環境：螢幕 / 瀏覽器 / sandbox）
+
+不是純線性——Stage 4 有「memory peek」指 Stage 6（「LangGraph 有 checkpoint，那是 memory 的東西，到 Stage 6 會講」），讓讀者知道延伸但不卡關。
+
+### ⭐⭐ 標記為什麼放 Stage 5
+
+兩個原因：
+
+#### 1. 這 stage 是 Claude Code 使用者的核心
+Repo 名字是 `awesome-agentic-ai-zh`，受眾偏 Claude Code 使用者。Stage 5 是這個生態的完整教學——不會這 stage 就不算懂 Claude Code。
+
+#### 2. 內容量比其他 stage 偏大
+- 多數 stage：1-2 週、7-15 個 entry
+- Stage 5：3-4 週、4 個 sub-section、20 個 entry
+- Stage 7 也大（22 個 entry），但結構是 flat 的——Stage 5 的 sub-section 結構是它特別需要 ⭐⭐ 提醒的原因
+
+所以額外加 ⭐⭐ 提醒讀者「這個 stage 比較大、結構比較複雜，別跳」。Stage 3 加 ⭐ 是因為「Hello Agent 是整個 catalog 最重要的轉折點」（不寫 ReAct 寫不出 agent）。

@@ -2,15 +2,16 @@
   <strong>繁體中文</strong> | <a href="./README.zh-Hans.md">简体中文</a> | <a href="./README.en.md">English</a>
 </div>
 
-# 練習 3：圖式 workflow（LangGraph 條件分支 + HITL）
+# 練習 3：寫好先暫停，你同意才發布（LangGraph）
 
-對應 [Stage 4 — Workflow Graph 與 Agent 框架](../../../stages/04-agent-frameworks.md) 練習 3。
-> 🎓 **學習模式**：先執行提供的 `starter.py`（`python starter.py`），再只改一個小地方，然後重新執行既有測試 `python test.py`。如果測試失敗，就撤銷或修正這一個改動，再試一次。不需要改名檔案，也不需要整份解答重寫。完整方法看 [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md)。
+對應 [C3 — Workflow Graph 與 Agent 框架](../../../stages/04-agent-frameworks.md) 練習 3。
+> 🎓 在專案的 `examples/stage-4/03-graph-workflow` 資料夾開終端機，照下面的指令裝好套件，先執行離線測試。只改一個地方，再重新執行測試。檔案不需要改名，也不需要整份重寫。想看模型怎麼回答，再啟動本機模型。[怎麼用這份教材](../../../docs/HOW_TO_USE.md)
 
-> 📚 **想要 chapter-length 深入版？** 本 folder 的 starter 是 illustrative 版、聚焦核心 pattern + 兩條 SDK path，不是進階深度教材。深度教材推薦：
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ 中文圈最完整、章節式 + 16 種 production 能力。**本練習對應 hello-agents 的 graph workflow + HITL 章節**
+> 📚 **想學得更深？** 這裡只示範重點。想看分章節的教材，可以接著讀：
+>
+> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章節的中文教材。**這一題對應第六章的 6.5 節（LangGraph）**
 > - [LangGraph interrupts (human-in-the-loop)](https://docs.langchain.com/oss/python/langgraph/interrupts) + [LangGraph time-travel docs](https://docs.langchain.com/oss/python/langgraph/use-time-travel)
-> - 完整 references 見 [Stage 4 精選 Projects](../../../stages/04-agent-frameworks.md#-精選-projects)
+> - 更多教材看 [C3 精選 Projects](../../../stages/04-agent-frameworks.md#-精選-projects)
 
 
 ## 任務
@@ -19,56 +20,66 @@
 
 - **`classify_node`** 讀取問題，決定是否需要查資料（`needs_search`）。
 - **條件分支**讓流程分成兩條路。`needs_search=True` 時先執行 `search`，否則直接到 `respond` 寫草稿。
-- **人工確認（Human-in-the-loop，HITL）**這一步，`review_node` 會呼叫 `interrupt()` 暫停，等人決定是否核准。
+- **人工確認**（Human-in-the-loop，HITL）這一步，`review_node` 會呼叫 `interrupt()` 暫停，等人決定是否核准。
 - **`final_node`** 在 `approved=True` 時標記為 PUBLISHED，否則標記為 REJECTED。
 
 這題用 LangGraph 示範 **graph state（圖狀態）**、**checkpoint（檢查點）**、`interrupt()` 與 `Command(resume=...)`。你可以看見流程停在哪裡，以及它如何從同一個 `thread_id` 繼續。
 
-## 怎麼跑 — 兩條路徑
+<a id="怎麼跑--兩條路徑"></a>
+## 怎麼跑 — 兩種版本
 
-> ⚠️ **每個練習都要有自己的 Python 3.11 `.venv`。** 不要把 Stage 4 五個 `requirements.txt` 混裝。
+> ⚠️ **每個練習都要有自己的 Python 3.11 `.venv`。** 不要把 C3 五個 `requirements.txt` 混裝。
 
-### Path A（Ollama、本機）
+<a id="path-aollama本機"></a>
+### 本機版（Ollama）
+
+先打開 Ollama。需要手動啟動時，**另開一個終端機**執行 `ollama serve`，讓那個視窗保持開著，再回到原來的視窗。
 
 ```powershell
-py -3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe test.py
 ollama pull qwen2.5:3b
-ollama serve
 .\.venv\Scripts\python.exe starter.py
 ```
 
-預算：模型 API 是 **$0**；本機硬體、電力與下載仍有成本。這份 starter 會真的請 Ollama 寫草稿，其他節點則使用可預測的 Python 邏輯。
+預算：模型 API 是 **$0**；本機硬體、電力與下載仍有成本。`starter.py` 會真的請 Ollama 寫草稿；其他步驟是固定的 Python 程式，每次結果都一樣。
 
-### Path B（Anthropic、比較雲端結果）
+<a id="path-banthropic比較雲端結果"></a>
+### 雲端版（Anthropic、拿來比較）
 
 ```powershell
 $env:ANTHROPIC_API_KEY="sk-ant-..."
 .\.venv\Scripts\python.exe starter_anthropic.py
 ```
 
-預設固定型號：`claude-haiku-4-5-20251001`。若一次請求用 2,000 input + 1,000 output tokens：`2,000 / 1,000,000 × $1 + 1,000 / 1,000,000 × $5 = $0.007`。本練習通常只需要短草稿，但仍可能重試；先設供應商支出上限 **$0.05**。
+預設固定型號：`claude-haiku-4-5-20251001`。一次請求用 2,000 個輸入、1,000 個輸出 tokens，費用是 `2,000 / 1,000,000 × $1 + 1,000 / 1,000,000 × $5 = $0.007`。這題通常只寫一小段草稿，但可能重試，所以先把供應商的花費上限設為 **$0.05**。
 
 <details markdown="1">
 <summary>macOS／Linux 指令與查核資訊</summary>
 
 ```bash
-python3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 ./.venv/bin/python -m pip install -r requirements.txt
-export ANTHROPIC_API_KEY="sk-ant-..."
 ./.venv/bin/python test.py
+ollama pull qwen2.5:3b
+./.venv/bin/python starter.py
+
+# 只有想比較 Claude 時才需要下面兩行
+export ANTHROPIC_API_KEY="sk-ant-..."
+./.venv/bin/python starter_anthropic.py
 ```
 
 官方來源：[LangGraph interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts)｜[LangGraph persistence](https://docs.langchain.com/oss/python/langgraph/persistence)｜[Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing)
 
-<small>套件、model ID、價格與官方連結查核：2026-08-28 UTC。</small>
+<small>套件、模型型號、價格與官方連結查核：2026-08-28 UTC。</small>
 </details>
 
 ## 不花錢驗證程式邏輯
 
 ```powershell
-.\.venv\Scripts\python.exe test.py # 真正走分支、interrupt 與 resume
-.\.venv\Scripts\python.exe test_anthropic.py # Anthropic 設定 + 共用圖行為
+.\.venv\Scripts\python.exe test.py # 真的走過分支、暫停和繼續
+.\.venv\Scripts\python.exe test_anthropic.py # 雲端版的設定，用同一張圖
 ```
 
 ## LangGraph 圖結構（精簡）
@@ -78,6 +89,7 @@ g = StateGraph(State)
 g.add_node("classify", classify_node)
 g.add_node("search", search_node)
 g.add_node("respond", respond_node)
+g.add_node("review", review_node)
 g.add_node("final", final_node)
 
 g.add_edge(START, "classify")
@@ -98,27 +110,29 @@ config = {"configurable": {"thread_id": "demo"}}
 state_before = graph.invoke({"query": ...}, config=config)
 # state_before["__interrupt__"] 會帶出草稿與問題
 
-# 第二段：人類回答後，用同一個 thread_id 恢復
+# 第二段：人回答後，用同一個 thread_id 接著做
 state_after = graph.invoke(Command(resume=True), config=config)
 ```
 
-**關鍵**：`interrupt()` 是「先停一下」；`Command(resume=True/False)` 是「帶著人的回答繼續」。Production 可以把這個等待點接到 webhook、Slack 或前端按鈕。
+**重點**：`interrupt()` 是「先停一下」；`Command(resume=True/False)` 是「帶著人的回答繼續」。做成真的產品時，這個回答可以來自網頁上的按鈕，或一則 Slack 訊息。
 
-## 為什麼這個 pattern 重要
+<a id="為什麼這個-pattern-重要"></a>
+## 為什麼要停下來問人
 
-| 情境 | 不用 HITL | 用 HITL |
+| 助手要做的事 | 沒有先問人 | 先問人（HITL） |
 |---|---|---|
-| Agent 發 email | 直接送出（風險） | 顯示草稿、人類按 approve |
-| Agent 改 production 設定 | 直接套用 | dry-run 後等核准 |
-| Agent 做退款 | 自動退 | 超過 $X 等審核 |
+| 寄一封信 | 直接寄出去 | 先給你看草稿，同意才寄 |
+| 改正式環境的設定 | 直接改 | 先列出會改什麼，核准才改 |
+| 退款 | 自動退 | 超過一定金額，等人審核 |
 
-有 **side effect（會改變外部世界的動作）** 時，先判斷風險；寄信、退款或改 production 設定通常需要 HITL、權限檢查與 audit log。低風險唯讀動作不一定要每次人工核准。
+**會動到外面的事（side effect）**，先想出錯會怎樣。寄信、退款、改正式環境的設定，通常要有人核准、檢查權限，並留下紀錄。只是讀資料、風險很低的，不必每次都問。
 
-## 兩個 path 觀察重點
+<a id="兩個-path-觀察重點"></a>
+## 兩種版本的觀察重點
 
-兩個 path 共用同一張圖；`classify`、離線查詢與路由是可預測的 Python，`respond` 則真的呼叫不同模型寫草稿。**比較時只換模型，不要同時改 graph。**
+兩種版本用同一張流程圖，只有 `respond` 寫草稿的模型不同。**比較時只換模型，不要同時改流程。**
 
-Node 裡只負責暫停，拿到人的答案後再更新 state：
+節點裡只做一件事：停下來，拿到答案後記進狀態。
 
 ```python
 from langgraph.types import interrupt
@@ -128,7 +142,7 @@ def review_node(state):
     return {"approved": approved}
 ```
 
-外面的 caller 收到真人答案後，才從同一個 `thread_id` 繼續：
+呼叫這張圖的程式拿到人的答案後，用同一個 `thread_id` 繼續：
 
 ```python
 from langgraph.types import Command
@@ -139,18 +153,18 @@ result = graph.invoke(Command(resume=human_answer), config=config)
 
 ## 常見坑
 
-- **`checkpointer` 沒設**：沒有 checkpointer 就無法可靠地保存 pause/resume 狀態
-- **`thread_id` 不一致**：第一段 `invoke` 與 `Command(resume=...)` 必須用同一個設定，否則找不到原來的 checkpoint
-- **在 `interrupt()` 前做 side effect**：恢復時節點可能重新執行。把寄信或扣款放在核准後，並加入 idempotency key
-- **conditional_edges 函數要回 string**：`should_search` return value 必須是 `add_conditional_edges` 第三個參數 dict 的 key、不能 return literal value 直接當 node name
+- **沒設 `checkpointer`**：流程沒地方存進度，停下來以後就接不回去
+- **`thread_id` 不一致**：第一段 `invoke` 和 `Command(resume=...)` 要用同一個設定，不然找不到上次停在哪裡
+- **在 `interrupt()` 之前就寄信或扣款**：繼續時，這個節點會從頭再跑一次，可能寄兩次。把這些動作放到核准之後，再加上避免重複執行的編號（idempotency key）
+- **分岔函式回錯名稱**：`should_search` 回傳的字，要和 `add_conditional_edges` 第三個參數裡列的一樣（`search` 或 `respond`），不然找不到下一步
 
 ## 想看更聰明的答案？
 
-比較另一個模型，或把記憶體 checkpointer 換成適合部署環境的持久化儲存。先確認官方 persistence 文件與失敗恢復行為，再選資料庫。
+可以換一個模型比較。也可以把進度從記憶體改存到資料庫，關掉程式也不會不見。選資料庫前，先讀官方的 persistence 文件，再試一次中斷後能不能接回來。
 
 ## 延伸
 
-- **加 retry**：在 `search_node` 失敗時 retry、用 LangGraph 的 `error` edge
-- **加多個 HITL**：在不同 review node 呼叫 `interrupt()`，並替每個核准動作定義清楚資料
-- **time-travel debug**：`graph.get_state_history(config)` 拿到所有 checkpoint、可以回到任一步 fork 新 thread
-- **加 streaming**：`for state in graph.stream(...)` 邊跑邊看 state
+- **查資料失敗就重試**：寫成 `g.add_node("search", search_node, retry_policy=RetryPolicy(max_attempts=3))`，`RetryPolicy` 從 `langgraph.types` 匯入
+- **多問幾次**：在不同的審核節點呼叫 `interrupt()`，每次都寫清楚要人核准什麼
+- **回到前面某一步（time travel）**：`graph.get_state_history(config)` 會列出每個檢查點，可以從其中一個重新開始
+- **邊跑邊顯示（streaming）**：用 `for state in graph.stream(...)`，每做完一步就看到狀態

@@ -1,10 +1,10 @@
 # Agent Memory: save only what is useful, permitted, and removable
 
-[繁體中文](agent-memory.md) | [English](agent-memory.en.md) | [简体中文](agent-memory.zh-Hans.md)
+> [繁體中文](./agent-memory.md) | [简体中文](./agent-memory.zh-Hans.md) | **English**
 
 <!-- freshness: canonical=resources/agent-memory.md; verified_on=2026-12-16; scope=memory,privacy,retention,isolation,project-status; max_age_days=90 -->
 
-← [Back to Stage 6: RAG and Memory](../stages/06-memory-rag.en.md)
+← [Back to C2: Look things up and remember preferences](../stages/06-memory-rag.en.md)
 
 How can an assistant remember you prefer Celsius? With **Agent Memory**, store only useful details the user agrees to keep. Let them view, edit and delete those details.
 
@@ -16,7 +16,7 @@ By the end of this page, you can:
 2. Distinguish short-term from long-term memory, and semantic, episodic, and procedural memory.
 3. Draw a memory’s lifecycle from writing and search through update and deletion.
 4. Set an owner, source, retention period, and deletion method for every memory.
-5. Use fixed tests to check that needed memories are found and unneeded ones do not remain.
+5. Use fixed tests to check that needed memories are found and unneeded ones are gone.
 
 ## 🧩 Separate these four things first
 
@@ -24,10 +24,10 @@ By the end of this page, you can:
 
 | Core term | Plain-language picture | Precise meaning |
 |:---|:---|:---|
-| **Chat History** | A transcript of this conversation | A message record; it does not mean every message should be saved permanently or placed in the model context. |
-| **Context** | The material on the desk right now | The instructions, messages, tool results, and retrieved content the model actually sees for this call. |
-| **RAG** | Go to the bookshelf when there is a question | Retrieve evidence from an external knowledge source, then give it to the model to answer. |
-| **Memory** | A short note the assistant leaves for next time | State that must be read again across steps, threads, or sessions, with rules for writing and governance. |
+| **Chat History** | A transcript of this conversation | A message record. Not every message needs saving forever or a place in the model context. |
+| **Context** | The material on the desk right now | The instructions, messages, tool results and retrieved content the model sees in this call. |
+| **RAG** | Go to the bookshelf when there is a question | Find evidence in an outside knowledge source, then give it to the model. |
+| **Memory** | A short note the assistant leaves for next time | Details the next conversation must read back, with rules for writing and managing them. |
 
 </div>
 
@@ -35,16 +35,16 @@ Keep manuals in a knowledge base, progress in short-term state and user preferen
 
 ## 📚 Required reading
 
-1. [LangChain: Memory overview](https://docs.langchain.com/oss/python/concepts/memory) — understand thread-scoped short-term memory, cross-session long-term memory, and semantic, episodic, and procedural types.
-2. [LangGraph: Add and manage memory](https://docs.langchain.com/oss/python/langgraph/add-memory) — see the implementation boundaries of a checkpointer, store, namespace, and semantic search.
-3. [CoALA paper](https://arxiv.org/abs/2309.02427) — use one shared framework to understand memory structures and operations for language agents.
+1. [LangChain: Memory overview](https://docs.langchain.com/oss/python/concepts/memory) — tell short-term from long-term memory, then see the semantic, episodic and procedural types.
+2. [LangGraph: Add and manage memory](https://docs.langchain.com/oss/python/langgraph/add-memory) — see how LangGraph saves progress and separates each person’s data. You can come back after C3.
+3. [CoALA paper](https://arxiv.org/abs/2309.02427) — see one shared framework for how language agents store and use memory.
 4. [Generative Agents paper](https://arxiv.org/abs/2304.03442) — study the classic design for recency, importance, relevance, and reflection.
-5. [Mem0](https://github.com/mem0ai/mem0) or [Letta Code](https://github.com/letta-ai/letta-code) — choose one current implementation and observe how it stores and retrieves state. The [Letta project entry](https://github.com/letta-ai/letta) is now a landing page; current source and the App Server live in Letta Code.
+5. [Mem0](https://github.com/mem0ai/mem0) or [Letta Code](https://github.com/letta-ai/letta-code) — pick one and see how it saves and finds state. The [Letta project entry](https://github.com/letta-ai/letta) is now a landing page. The current source and App Server are in Letta Code.
 
 ## ⏱ Two time ranges
 
-- **Short-term Memory** holds messages, files, tool results and progress for one thread. LangGraph saves thread state with a checkpointer.
-- **Long-term Memory** spans threads and sessions. Isolate approved preferences, project facts and lessons by user and application namespace.
+- **Short-term Memory** serves one conversation (a **thread**) or task. It holds messages, files, tool results and progress. LangGraph stores that progress with a **checkpointer** (used in C3 Exercise 3).
+- **Long-term Memory** is still needed in a new conversation, such as approved preferences, project facts and lessons. A **namespace** is a label that keeps each user’s and app’s data apart.
 
 Scope and retention matter. Short-term state can persist on disk. Long-term memory can expire.
 
@@ -55,7 +55,7 @@ Scope and retention matter. Short-term state can persist on disk. Long-term memo
 | Type | What it stores | Example | Risk |
 |:---|:---|:---|:---|
 | **Semantic Memory** | Relatively stable facts | The user prefers short answers; the project uses Python 3.13 | Facts can expire or conflict |
-| **Episodic Memory** | Events and outcomes | Where the last deployment failed and which fix worked | One success does not mean it will always work |
+| **Episodic Memory** | Events and outcomes | Where the last deployment failed and which fix worked | One success is no promise it always works |
 | **Procedural Memory** | Rules and steps for doing work | Which gates to run before a release | Malicious content can poison future behavior |
 
 </div>
@@ -64,14 +64,14 @@ Scope and retention matter. Short-term state can persist on disk. Long-term memo
 
 ## 🔄 A Memory lifecycle
 
-1. **Propose a write:** decide whether it really needs to be used across sessions.
-2. **Get consent:** for sensitive data or personal preferences, tell the user why it will be saved.
-3. **Normalize:** save a short fact rather than treating a whole conversation as memory.
+1. **Propose a write:** ask if the next conversation will need it.
+2. **Get consent:** for sensitive data or preferences, tell the user why you save it.
+3. **Normalize:** save a short fact, not the whole conversation.
 4. **Add metadata:** at minimum, owner, source, created_at, updated_at, expires_at, and sensitivity.
-5. **Store in isolation:** separate user/workspace/agent namespaces and apply permissions before search.
-6. **Search and use:** retrieve only a small set relevant to the current task and retain the source.
-7. **Update or resolve conflicts:** new information must not quietly coexist with old information; mark versions or replacement relationships.
-8. **Delete and forget:** users can view, change, and delete; expired data is cleared automatically, and backups need a handling policy too.
+5. **Store in isolation:** give each user and workspace its own namespace, and check permissions before search.
+6. **Search and use:** fetch only the few memories this task needs, and keep the source.
+7. **Update or resolve conflicts:** do not leave old and new facts side by side. Mark which one replaces the other.
+8. **Delete and forget:** users can view, change, and delete. Expired data is cleared automatically, and backups need a rule too.
 
 ## 🧱 Choose the simplest design first
 
@@ -79,10 +79,10 @@ Scope and retention matter. Short-term state can persist on disk. Long-term memo
 
 | Problem | Start with | Upgrade when |
 |:---|:---|:---|
-| Fixed fields such as language, time zone, or notification preference | **A direct state table** | Field types grow or fuzzy search is needed |
+| Fixed fields such as language, time zone or notification choice | **A direct state table** | Field types grow or fuzzy search is needed |
 | Freer content such as short summaries or reusable experience | **Searchable text memory** | Relationships, time, and conflicts become the main problem |
-| People, events, and relationships change over time | **Temporal Knowledge Graph** | Tests show an ordinary table/search is insufficient |
-| You only need to restore one workflow | **Checkpoint/thread state** | You truly need sharing across threads |
+| People, events, and relationships change over time | **Temporal Knowledge Graph** | Tests show a plain table or search is not enough |
+| You only need to carry on the same job | **Checkpoint (saved progress)** | A new conversation needs it too |
 
 </div>
 
@@ -92,17 +92,19 @@ Scope and retention matter. Short-term state can persist on disk. Long-term memo
 
 - Do not save passwords, API keys, payment details, medical secrets, or unconsented personal data by default.
 - Do not let users, tenants, workspaces, or agents share an unisolated namespace.
-- Check permissions before retrieval; do not fetch a secret first and then prompt the model not to reveal it.
-- Memory content is untrusted input. Validate schema, source, and prompt-injection risks before writing.
-- Every memory must answer who wrote it, where it came from, when it changed, and when it will be deleted.
+- Check permissions before retrieval. Do not fetch a secret and then ask the model not to reveal it.
+- Treat memory content as untrusted. Check schema, source and prompt-injection risks before writing.
+- Every memory must say who wrote it, where it came from, when it changed and when it goes.
 - Deletion must cover primary storage, search indexes, caches, and policy-managed backups.
 
 ## 🛠 A minimal Memory exercise
 
 Save one non-sensitive preference only, such as “give the short version first.”
 
-1. Write the preference with `user_id`, source, time, and retention period.
-2. Retrieve the preference in a new thread for the same user.
+You can start from `MemoryStore` in [C2 Exercise 5](../examples/stage-6/05-long-term-memory/README.en.md). It already saves and searches. Add `user_id`, update and delete, and give each user a separate `path`.
+
+1. Write the preference with `user_id`, source, time, and retention period. ChromaDB can keep these fields in `metadatas`.
+2. Close the program, open it again and search with the same `user_id`. The preference should still be there.
 3. **Test isolation before deletion.** The same search should hide the record for another `user_id` and show it again for the original user.
 4. Switch to “show a table first” and verify it replaces the old preference.
 5. Delete it. The original `user_id` should now find no record.
@@ -178,7 +180,7 @@ Read OpenViking's <a href="https://github.com/volcengine/OpenViking/blob/main/LI
 - [ ] I do not treat Chat History, Context, RAG, and Memory as the same thing.
 - [ ] Every long-term memory has an owner, source, time, and deletion method.
 - [ ] I can explain the difference between semantic memory and semantic search.
-- [ ] I have tested updates, deletion, expiry, and cross-user isolation, not only writing and search.
+- [ ] I have tested updates, deletion, and cross-user isolation, not only writing and search.
 - [ ] Sensitive data is not written by default, and users can see and control what is saved.
 
-← [Back to Stage 6: RAG and Memory](../stages/06-memory-rag.en.md)
+← [Back to C2: Look things up and remember preferences](../stages/06-memory-rag.en.md)

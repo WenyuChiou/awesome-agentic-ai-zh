@@ -20,7 +20,7 @@ STAGE_FILES = (
 PYTHON_FENCE_RE = re.compile(r"```python\n(.*?)```", re.DOTALL)
 
 
-EXERCISE_READMES = sorted((ROOT / "examples/stage-3/01-function-calling").glob("README*.md"))
+EXERCISE_READMES = sorted((ROOT / "examples").glob("stage-*/*/README*.md"))
 
 
 @pytest.mark.parametrize("path", [*STAGE_FILES, *EXERCISE_READMES])
@@ -107,23 +107,26 @@ def test_ollama_weather_guard_rejects_malformed_arguments(path: Path) -> None:
 
 
 @pytest.mark.parametrize("path", STAGE_FILES)
-def test_anthropic_weather_guard_rejects_blank_city(path: Path) -> None:
+def test_anthropic_weather_guard_rejects_malformed_arguments(path: Path) -> None:
     source = _block_with(path, "import anthropic")
     guard = _anthropic_argument_guard(source)
 
     malformed = (
         {},
-        {"city": "Taipei", "extra": True},
-        {"city": 123},
-        {"city": ""},
-        {"city": "   "},
+        {"city": "Taipei"},
+        {"city": "Taipei", "unit": "celsius", "extra": True},
+        {"city": 123, "unit": "celsius"},
+        {"city": "", "unit": "celsius"},
+        {"city": "   ", "unit": "celsius"},
+        {"city": "Taipei", "unit": "fahrenheit"},
     )
     for args in malformed:
         assert _anthropic_guard_rejects(guard, args), (
             f"{path}: accepted malformed Anthropic args {args!r}"
         )
 
-    assert not _anthropic_guard_rejects(guard, {"city": "Taipei"})
+    assert not _anthropic_guard_rejects(guard, {"city": "Taipei", "unit": "celsius"})
+    assert 'result = get_weather(block.input["city"], block.input["unit"])' in source
 
 
 if __name__ == "__main__":

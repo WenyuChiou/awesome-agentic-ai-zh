@@ -2,9 +2,9 @@
   <a href="./README.md">繁體中文</a> | <strong>简体中文</strong> | <a href="./README.en.md">English</a>
 </div>
 
-# 练习 5：让 Agent 下次还记得
+# 练习 5：记住一项偏好
 
-← 回到 [Stage 6 — Memory & RAG](../../../stages/06-memory-rag.zh-Hans.md#练习-5long-term-memory)
+← 回到 [C2 — 查资料、记偏好](../../../stages/06-memory-rag.zh-Hans.md#练习-5long-term-memory)
 
 普通聊天记录像写在白板上：程序关掉，白板可能就擦掉了。**Long-term memory（长期记忆）** 会把值得保留的事写进磁盘，下次开程序还能找回来。
 
@@ -32,21 +32,25 @@
 - ★★★★☆ [Letta Code](https://github.com/letta-ai/letta-code)：现行 stateful agent 与 working／archival memory 的完整实现。
 - ★★★★☆ [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)：较完整的 Agent memory 教材。
 
-<sub>资料查核：2026-08-30 UTC。</sub>
+<sub>资料核查：2026-08-30 UTC。</sub>
 
-## ▶️ Path A（Ollama、本机免费）
+<a id="-path-aollama本机免费"></a>
+## ▶️ 本地版（Ollama、免费）
+
+在项目最外层打开终端，先[激活 `.venv`](../../../resources/setup-guide.zh-Hans.md#stage-3)，再输入 `cd examples/stage-6/05-long-term-memory`。接着粘贴命令。
+
+先打开 Ollama。需要手动启动时，**另开一个终端**运行 `ollama serve`，让那个窗口保持打开，再回到原来的窗口。
 
 ```powershell
 pip install -r requirements.txt
 ollama pull qwen2.5:3b
-ollama serve
 python starter.py
 ```
 
 程序会把 Chroma 数据放在 `.stage06-memory`。再次执行时，之前写入的记忆仍在。API 费用是 **$0**。
 
 <details markdown="1">
-<summary>Path B（Anthropic）</summary>
+<summary>云端版（Anthropic）</summary>
 
 ```powershell
 pip install -r requirements.txt
@@ -54,11 +58,15 @@ $env:ANTHROPIC_API_KEY = Read-Host "Anthropic API key"
 python starter_anthropic.py
 ```
 
-默认 `claude-haiku-4-5` 的费用按 token 计算：每百万输入 token **$1**、输出 token **$5**。执行前请核对 [Anthropic 官方价格页](https://platform.claude.com/docs/en/about-claude/pricing)并设定小额上限。
+一行一行运行。macOS／Linux 把第二行换成 `read -s ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY`，粘贴密钥再按 Enter。屏幕不会显示你粘贴的字，这是正常的。
+
+默认 `claude-haiku-4-5` 的费用按 token 计算：每百万输入 token **$1**、输出 token **$5**。执行前请核对 [Anthropic 官方价格页](https://platform.claude.com/docs/en/about-claude/pricing)并设置小额上限。
+
+<small>价格核查 · 2026-12-23 UTC</small>
 
 </details>
 
-**Stage 06 总预算**：五个 Path A 全部跑完，API 费用仍是 **$0**（不含下载、磁盘与电费）。选跑云端 Path 时，费用依 embedding／输入／输出 token 实际用量计算；先设小额账户上限，成功跑一次就停。
+**C2 总预算**：五题的本地版全部跑完，API 费用仍是 **$0**（不含下载、磁盘空间与电费）。选跑云端版时，费用依 embedding／输入／输出 token 实际用量计算；先设小额账户上限，成功跑一次就停。
 
 ## ✅ 不写入项目文件夹、不连 API 的检查
 
@@ -108,4 +116,4 @@ recalled = memory.recall("Which language should I learn?")
 
 </details>
 
-完成后，回到 [Stage 6](../../../stages/06-memory-rag.zh-Hans.md)做成功检查，再前往 Stage 7。
+完成后，回到 [C2](../../../stages/06-memory-rag.zh-Hans.md) 做成功检查，再前往 [C3](../../../stages/04-agent-frameworks.zh-Hans.md)。

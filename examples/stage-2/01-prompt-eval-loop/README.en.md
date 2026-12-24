@@ -14,11 +14,13 @@ same six questions → run the original → add three examples → run again →
 
 ## Step 1: Run the no-model version first
 
-Run this in the folder:
+Run this in the project folder `examples/stage-2/01-prompt-eval-loop`:
 
 ```bash
 python starter.py
 ```
+
+If you installed Python with `uv`, replace `python` with `uv run --python 3.12 python`. Do the same in Step 2.
 
 You will see `3/6` for the original and `6/6` after adding examples. These are fixed answers built into the program to teach the workflow; **this is not a model leaderboard and does not prove that examples will improve the score every time.**
 
@@ -31,24 +33,27 @@ python test_anthropic.py
 
 Neither test needs an API key or connects to a model. Seeing `4/4 passed` and `2/2 passed` means you are done.
 
-> 🎓 **Learning mode**: First run the provided `starter.py` (`python starter.py`), then change exactly one small thing and run the existing tests again: `python test.py` and `python test_anthropic.py`. If a test fails, undo or fix that one change and try again. You do not need to rename the file or rewrite the whole solution. See [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md) for the full method.
+> 🎓 **Learning mode**: First run the provided `starter.py` (`python starter.py`), then change exactly one small thing and run the existing tests again: `python test.py` and `python test_anthropic.py`. If a test fails, undo or fix that one change and try again. You do not need to rename the file or rewrite the whole solution. See [How to use this curriculum](../../../docs/HOW_TO_USE.en.md) for the full method.
 
 <details markdown="1">
-<summary>Optional: run a real model with local Ollama (Path A)</summary>
+<summary>Optional: the local version, a real model with Ollama</summary>
+
+Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
 
 ```bash
 pip install -r requirements.txt
 ollama pull gemma4:e4b
-ollama serve
 python starter.py --live
 ```
+
+If you installed Python with `uv`, skip the `pip` line and replace each `python` with `uv run --python 3.12 --with-requirements requirements.txt python`.
 
 The program calls the local model 12 times: six questions with the original prompt, then the same six with the improved prompt. API cost is `$0`, but it uses your computer's time and electricity. A small model's score may differ from run to run, which is exactly why fixed questions and repeated tests matter.
 
 </details>
 
 <details markdown="1">
-<summary>Optional: run a real model with Anthropic (Path B)</summary>
+<summary>Optional: the cloud version, a real model with Anthropic</summary>
 
 ```bash
 pip install -r requirements.txt
@@ -62,6 +67,8 @@ On Windows PowerShell, use:
 $env:ANTHROPIC_API_KEY = "sk-ant-..."
 python starter_anthropic.py --live
 ```
+
+If you installed Python with `uv`, skip the `pip` line and replace each `python` with `uv run --python 3.12 --with-requirements requirements.txt python`.
 
 The default model is `claude-haiku-4-5`. One short prompt call is estimated below `$0.001`; 12 calls are estimated below `$0.01`. Actual cost depends on token count and current official pricing. Set a `$0.05` total cap for your first run; see [Anthropic's official pricing](https://platform.claude.com/docs/en/about-claude/pricing).
 

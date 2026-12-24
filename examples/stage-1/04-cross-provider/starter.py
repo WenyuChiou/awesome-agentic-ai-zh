@@ -1,8 +1,8 @@
 """
-Stage 1 練習 4：Cross-Provider 比較 — starter.py
+Stage 1 練習 4：同一題，問不同的模型 — starter.py
 
-同一個 prompt 同時送給 Claude / GPT / Gemini、印對照表。
-缺哪家 key 就 skip 哪家、不 crash。
+同一題各問 Claude、GPT 和 Gemini，再印成對照表。
+哪一家沒設金鑰就跳過，程式照樣跑完。
 
 跑法：
     pip install -r requirements.txt
@@ -12,7 +12,7 @@ Stage 1 練習 4：Cross-Provider 比較 — starter.py
     python starter.py
 
 驗證：
-    python test.py  （用 mock、不打 API）
+    python test.py  （用假的回應，不會連到雲端）
 """
 
 from __future__ import annotations
@@ -70,7 +70,9 @@ def call_openai(prompt: str) -> Reply | None:
     t0 = time.time()
     r = client.chat.completions.create(
         model="gpt-5-mini",
-        max_tokens=200,
+        # 推理模型不收 max_tokens。這個上限也包含看不到的推理 token，所以留寬一點。
+        max_completion_tokens=1000,
+        reasoning_effort="low",
         messages=[{"role": "user", "content": prompt}],
     )
     return Reply(
@@ -110,7 +112,7 @@ def compare(prompt: str) -> list[Reply]:
     for fn in (call_claude, call_openai, call_gemini):
         r = fn(prompt)
         if r is None:
-            print(f"⚠ skip {fn.__name__}（沒有對應 API key）")
+            print(f"⚠ skip {fn.__name__}（沒有設定這一家的金鑰）")
         else:
             replies.append(r)
     return replies
@@ -125,8 +127,8 @@ if __name__ == "__main__":
         print(r.text)
 
     # === 自我驗證 ===
-    assert len(replies) >= 1, "至少要有一家 provider 回應（請設一個 API key）"
+    assert len(replies) >= 1, "至少要有一家回答（請先設定一把 API 金鑰）"
     for r in replies:
-        assert len(r.text) > 5, f"{r.provider} 回應太短"
-        assert r.in_tokens > 0, f"{r.provider} 沒 input token"
-    print(f"\n✅ 練習 4 通過 — 收到 {len(replies)} 家 provider 回應、可比較風格 / 長度 / 成本")
+        assert len(r.text) > 5, f"{r.provider} 的回答太短"
+        assert r.in_tokens > 0, f"{r.provider} 沒有回報輸入詞元數"
+    print(f"\n✅ 練習 4 完成：收到 {len(replies)} 家的回答，可以比較說法、長度和費用")

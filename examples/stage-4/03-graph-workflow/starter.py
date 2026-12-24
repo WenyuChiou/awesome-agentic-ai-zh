@@ -1,8 +1,8 @@
-"""Stage 4 練習 3：用 LangGraph 做條件分支與真正可暫停的 HITL。
+"""C3 練習 3：用 LangGraph 做條件分支與真正可暫停的 HITL。
 
 流程像一條有岔路的軌道：先判斷要不要查資料，再請模型寫草稿，
 接著用 ``interrupt()`` 停下來等人決定。只有收到 ``Command(resume=...)``
-之後，圖才會繼續走到發布或拒絕。Path A 使用 Ollama；Path B 共用同一張圖。
+之後，圖才會繼續走到發布或拒絕。本機版使用 Ollama；雲端版共用同一張圖。
 """
 
 from __future__ import annotations

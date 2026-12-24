@@ -1,4 +1,4 @@
-"""Stage 7 練習 4 自我驗證 — streaming + stream_to_string。"""
+"""C4 選修 B 自我驗證 — streaming + stream_to_string。"""
 
 from __future__ import annotations
 
@@ -77,4 +77,4 @@ if __name__ == "__main__":
     test_stream_to_string_skips_empty_deltas()
     test_stream_rejects_an_all_empty_response()
     test_stream_rejects_whitespace_only_chunks()
-    print("\n🎉 全部通過 — streaming 邏輯正確")
+    print("\n🎉 all pass — streaming 邏輯正確")

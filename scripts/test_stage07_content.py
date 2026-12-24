@@ -1,4 +1,4 @@
-"""Stage 07 reader path, current-fact, diagram, and locale regression checks."""
+"""C4 reader path, current-fact, diagram, and locale regression checks."""
 
 from __future__ import annotations
 
@@ -31,31 +31,34 @@ DIAGRAMS = {
     ),
 }
 EVAL_DIAGRAM_ALT_MARKERS = {
-    "zh-TW": ("完整 Eval Case", "Input 只是其中一格"),
-    "en": ("complete Eval Case", "Input is only one part"),
-    "zh-Hans": ("完整 Eval Case", "Input 只是其中一格"),
+    "zh-TW": ("一題完整的 Eval Case 有七格，分成三排", "成功條件、禁止行為和選用的參考答案"),
+    "en": (
+        "A complete Eval Case has seven parts in three rows",
+        "success criteria, forbidden actions and an optional reference",
+    ),
+    "zh-Hans": ("一题完整的 Eval Case 有七格，分成三排", "成功条件、禁止行为和选用的参考答案"),
 }
 CONTROL_DIAGRAM_ALT_MARKERS = {
     "zh-TW": (
-        "Agent Harness 是工作環境",
-        "Workflow Graph 是帶分支的路線",
-        "Eval 用 Grader 檢查 Outcome 與 Trajectory",
+        "虛線框是 Agent Harness",
+        "請人核准後，Workflow Graph 分成兩路",
+        "Grader 檢查結果（Outcome）與過程（Trajectory）",
     ),
     "en": (
-        "Agent Harness is the work environment",
-        "Workflow Graph is the branching route",
-        "Eval uses a Grader to check Outcome and Trajectory",
+        "The dashed box is the Agent Harness",
+        "After approval the Workflow Graph splits",
+        "the Grader checks Outcome and Trajectory",
     ),
     "zh-Hans": (
-        "Agent Harness 是工作环境",
-        "Workflow Graph 是带分支的路线",
-        "Eval 用 Grader 检查 Outcome 与 Trajectory",
+        "虚线框是 Agent Harness",
+        "请人批准后，Workflow Graph 分成两路",
+        "Grader 检查结果（Outcome）与过程（Trajectory）",
     ),
 }
 CORE_LABELS = {
     "zh-TW": (
-        "Agent Harness（Agent 執行架構）",
-        "Agent Loop（Agent 迴圈）",
+        "Agent Harness（執行架構）",
+        "Agent Loop（代理人迴圈）",
         "Workflow Graph（工作流程圖）",
         "Orchestration（編排）",
         "Multi-Agent（多 Agent）",
@@ -96,8 +99,8 @@ CORE_LABELS = {
         "Idempotency",
     ),
     "zh-Hans": (
-        "Agent Harness（Agent 执行架构）",
-        "Agent Loop（Agent 循环）",
+        "Agent Harness（执行架构）",
+        "Agent Loop（智能体循环）",
         "Workflow Graph（工作流程图）",
         "Orchestration（编排）",
         "Multi-Agent（多 Agent）",
@@ -107,7 +110,7 @@ CORE_LABELS = {
         "Trajectory（轨迹）",
         "Grader（评分器）",
         "Evaluation Harness（评测执行架构）",
-        "Trace（追踪纪录）",
+        "Trace（追踪记录）",
         "Observability（可观测性）",
         "Guardrail（护栏）",
         "Human Approval（人工批准）",
@@ -119,7 +122,7 @@ CORE_LABELS = {
 }
 CORE_SECTION_HEADINGS = {
     "zh-TW": ("## 🧩 先認識十九個核心詞", "## 🚪 進入條件"),
-    "en": ("## 🧩 Meet Nineteen Core Terms First", "## 🚪 Entry Conditions"),
+    "en": ("## 🧩 Meet nineteen core terms first", "## 🚪 Entry requirements"),
     "zh-Hans": ("## 🧩 先认识十九个核心词", "## 🚪 进入条件"),
 }
 LEGACY_CORE_ANCHORS = {
@@ -132,32 +135,32 @@ CORE_TABLE_HEADERS = {
         "先解決什麼",
         "核心詞",
         "白話解釋",
-        "本章用途／技術界線",
+        "這一章怎麼用",
     ),
     "en": (
         "What to solve first",
         "Core term",
         "Plain-language meaning",
-        "How this chapter uses it / technical boundary",
+        "In this chapter",
     ),
     "zh-Hans": (
         "先解决什么",
         "核心词",
         "通俗解释",
-        "本章用途／技术边界",
+        "这一章怎么用",
     ),
 }
 EVAL_SECTION_HEADINGS = {
     "zh-TW": (
-        "## 🧪 Eval：先說要什麼，再決定怎麼評",
+        "## 📏 Eval：先說要什麼，再決定怎麼評",
         "## 🔎 Observability：出錯時看得見是哪一步",
     ),
     "en": (
-        "## 🧪 Eval: State What Good Means, Then Decide How to Grade",
-        "## 🔎 Observability: See Which Step Failed",
+        "## 📏 Eval: state what good means, then decide how to grade",
+        "## 🔎 Observability: see which step failed",
     ),
     "zh-Hans": (
-        "## 🧪 Eval：先说要什么，再决定怎么评",
+        "## 📏 Eval：先说要什么，再决定怎么评",
         "## 🔎 Observability：出错时看得见是哪一步",
     ),
 }
@@ -174,9 +177,9 @@ EVAL_TEACHING_TERMS = (
     "Holdout Set",
 )
 PAGE_TITLES = {
-    "zh-TW": "# Stage 7 — Agent 上線工程：可測、可看、可停、可恢復",
-    "en": "# Stage 7 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable",
-    "zh-Hans": "# Stage 7 — Agent 上线工程：可测、可看、可停、可恢复",
+    "zh-TW": "# C4 — Agent 上線工程：可測、可看、可停、可恢復",
+    "en": "# C4 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable",
+    "zh-Hans": "# C4 — Agent 上线工程：可测、可看、可停、可恢复",
 }
 OLD_PAGE_TITLES = {
     "zh-TW": "# Stage 7 — Loop／Graph Engineering：多 Agent 與穩定運作",
@@ -212,9 +215,9 @@ CURRENT_FACT_URLS = {
     "https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/builder-and-execution",
     "https://openai.com/index/harness-engineering/",
     "https://www.anthropic.com/engineering/managed-agents",
-    "https://www.anthropic.com/engineering/harness-design-long-running-apps",
+    "https://www.anthropic.com/research/harness-design-long-running-apps",
     "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
-    "https://github.com/open-telemetry/semantic-conventions-genai",
+    "https://opentelemetry.io/docs/concepts/signals/traces/",
     "https://github.com/earendil-works/pi",
     "https://github.com/anomalyco/opencode",
     "https://github.com/stablyai/orca",
@@ -238,18 +241,18 @@ FORBIDDEN_TERMINOLOGY = (
 )
 ROUTE_MARKERS = {
     "zh-TW": (
-        "Stage 3 的 Agent Loop",
-        "Stage 4 的 Workflow Graph",
+        "C1 的 Agent Loop",
+        "C3 的 Workflow Graph",
         "本章的安全上線整合",
     ),
     "en": (
-        "Stage 3 Agent Loop",
-        "Stage 4 Workflow Graph / Agent Framework",
+        "Agent Loop in C1",
+        "Workflow Graph / Agent Framework in C3",
         "safe production integration in this chapter",
     ),
     "zh-Hans": (
-        "Stage 3 的 Agent Loop",
-        "Stage 4 的 Workflow Graph",
+        "C1 的 Agent Loop",
+        "C3 的 Workflow Graph",
         "本章的安全上线集成",
     ),
 }
@@ -262,16 +265,16 @@ RESOURCE_URL_RATINGS = (
     ("https://platform.claude.com/docs/en/test-and-evaluate/develop-tests", "⭐⭐⭐⭐⭐"),
     ("https://github.com/promptfoo/promptfoo", "⭐⭐⭐⭐⭐"),
     ("https://pypi.org/project/autoevals/", "⭐⭐⭐"),
-    ("https://github.com/open-telemetry/semantic-conventions-genai", "⭐⭐⭐⭐"),
+    ("https://opentelemetry.io/docs/concepts/signals/traces/", "⭐⭐⭐⭐"),
     ("https://github.com/langfuse/langfuse", "⭐⭐⭐⭐⭐"),
     ("https://github.com/Arize-ai/phoenix", "⭐⭐⭐⭐"),
     ("https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents", "⭐⭐⭐⭐⭐"),
     ("https://github.com/anthropics/claude-agent-sdk-python", "⭐⭐⭐⭐⭐"),
-    ("https://ai.google.dev/gemini-api/docs/antigravity-agent", "⭐⭐⭐"),
+    ("https://aistudio.google.com/docs/antigravity-agent", "⭐⭐⭐"),
     ("https://github.com/deepseek-ai/deepseek-harness", "⭐⭐⭐"),
     ("https://openai.github.io/openai-agents-python/human_in_the_loop/", "⭐⭐⭐⭐⭐"),
     ("https://docs.langchain.com/oss/python/langgraph/interrupts", "⭐⭐⭐⭐⭐"),
-    ("https://github.com/sandbaseai/sandbase-harness", "⭐⭐⭐⭐"),
+    ("https://github.com/temporalio/sdk-python", "⭐⭐⭐⭐"),
     ("https://github.com/bentoml/BentoML", "⭐⭐⭐⭐"),
     ("https://github.com/crewAIInc/crewAI", "⭐⭐⭐⭐"),
     ("https://github.com/stablyai/orca", "⭐⭐⭐⭐"),
@@ -302,8 +305,12 @@ def test_reader_path_has_seven_closed_disclosures(locale: str, page: Path) -> No
     assert len(re.findall(r'<details markdown="1">', text)) == 7
     assert not re.search(r"<details[^>]*\bopen\b", text)
     visible = _without_closed_details(text)
-    assert "Stage 7" in visible
+    assert "Stage 7" not in visible
     assert "python test.py" in visible
+    completion = visible.split("## ✅", 1)[1]
+    assert "C4" in completion.split("\n", 1)[0]
+    suffix = page.name.removeprefix("07-multi-agent-production")
+    assert f"](../CAPSTONE{suffix}#track-b-project)" in completion
 
 
 @pytest.mark.parametrize("locale,page", PAGES.items())
@@ -393,25 +400,25 @@ BOUNDARY_HEADINGS = {
         "## 🏗 Agent Harness：先把安全工作間準備好",
         "## 🔁 Agent Loop：做一步、看結果，再決定",
         "## 🗺 Workflow Graph：遇到岔路時知道往哪走",
-        "## 🧪 Eval：先說要什麼，再決定怎麼評",
+        "## 📏 Eval：先說要什麼，再決定怎麼評",
         "## 🔎 Observability：出錯時看得見是哪一步",
         "## 🛑 Approval、Checkpoint、Resume 與 Recovery：先停，再安全繼續",
     ),
     "en": (
-        "## 🧭 Harness, Loop, Graph, and Eval: How They Work Together",
-        "## 🏗 Agent Harness: Prepare the Safe Workspace",
-        "## 🔁 Agent Loop: Act, Observe, Then Decide",
-        "## 🗺 Workflow Graph: Know Where to Go at a Branch",
-        "## 🧪 Eval: State What Good Means, Then Decide How to Grade",
-        "## 🔎 Observability: See Which Step Failed",
-        "## 🛑 Approval, Checkpoint, Resume, and Recovery: Stop, Then Continue Safely",
+        "## 🧭 Harness, loop, graph, and eval: how they work together",
+        "## 🏗 Agent harness: prepare the safe workspace",
+        "## 🔁 Agent loop: act, observe, then decide",
+        "## 🗺 Workflow graph: know where to go at a branch",
+        "## 📏 Eval: state what good means, then decide how to grade",
+        "## 🔎 Observability: see which step failed",
+        "## 🛑 Approval, checkpoint, resume, and recovery: stop, then continue safely",
     ),
     "zh-Hans": (
         "## 🧭 Harness、Loop、Graph 与 Eval 怎么合作？",
         "## 🏗 Agent Harness：先把安全工作间准备好",
         "## 🔁 Agent Loop：做一步、看结果，再决定",
         "## 🗺 Workflow Graph：遇到岔路时知道往哪走",
-        "## 🧪 Eval：先说要什么，再决定怎么评",
+        "## 📏 Eval：先说要什么，再决定怎么评",
         "## 🔎 Observability：出错时看得见是哪一步",
         "## 🛑 Approval、Checkpoint、Resume 与 Recovery：先停，再安全继续",
     ),
@@ -443,9 +450,14 @@ def test_required_reading_and_featured_resources_are_visible(page: Path) -> None
 
 
 ENTRY_SENTENCES = {
-    "zh-TW": "先做四個核心練習，再為核心練習 4 補 Docker",
-    "en": "Do the four core exercises first and learn Docker for Core Exercise 4",
-    "zh-Hans": "先做四个核心练习，再为核心练习 4 补 Docker",
+    "zh-TW": "先做四個核心練習。",
+    "en": "Start with the four core exercises.",
+    "zh-Hans": "先做四个核心练习。",
+}
+DOCKER_NOTES = {
+    "zh-TW": "練習 4 想試容器部署，再安裝 Docker。",
+    "en": "Install Docker only to try deploying in a container in Exercise 4.",
+    "zh-Hans": "练习 4 想试容器部署，再安装 Docker。",
 }
 
 
@@ -460,28 +472,38 @@ def test_six_real_exercises_exist_and_the_four_step_core_path_is_visible(
     positions = []
     for folder in CORE_EXERCISE_DIRS:
         command = f"cd examples/stage-7/{folder}"
-        block_prefix = f'cd "$(git rev-parse --show-toplevel)"\n{command}\n'
-        commands = visible.split(block_prefix, 1)[1].split("```", 1)[0]
-        if folder in ("03-observability", "05-deploy"):
-            assert commands.startswith("python -m venv .venv\n")
-            assert "py=.venv/Scripts/python.exe" in commands
-            assert "py=.venv/bin/python" in commands
-            assert '"$py" -m pip install -r requirements.txt && "$py" test.py' in commands
-        else:
-            assert commands.strip() == "python test.py"
+        block = visible.split(f"```bash\n{command}\n", 1)[1].split("```", 1)[0]
+        packages = "--with-requirements requirements.txt " if folder in ("03-observability", "05-deploy") else ""
+        # The same lines work in PowerShell, bash and zsh, and return to the project folder.
+        assert block.splitlines() == [f"uv run --python 3.11 {packages}python test.py", "cd ../../.."]
         positions.append(visible.index(command))
     assert positions == sorted(positions)
     assert "../examples/stage-7/01-multi-agent-debate/README" in visible
     assert "../examples/stage-7/04-sdk-advanced/README" in visible
     assert "cd examples/stage-7/01-multi-agent-debate" not in visible
     assert "cd examples/stage-7/04-sdk-advanced" not in visible
-    assert ENTRY_SENTENCES[locale] in visible
+    entry = visible.split("## 🚪", 1)[1].split("## 📚", 1)[0]
+    assert ENTRY_SENTENCES[locale] in entry
+    suffix = page.name.removeprefix("07-multi-agent-production")
+    for lesson in ("03-tool-use-and-hello-agent", "06-memory-rag", "04-agent-frameworks", "harness-and-loop"):
+        assert f"]({lesson}{suffix})" in entry
+    # Say that Docker is optional before the reader starts installing things.
+    assert DOCKER_NOTES[locale] in text.split("## 🧩", 1)[0]
+    # The CLI reports passing tests. The per-case scores are in the fixture.
+    first_lab = visible[positions[0] : positions[1]]
+    locator = "def test_baseline_reports"
+    for field in (locator, "case_pass_rates", "baseline", "report"):
+        assert f"`{field}`" in first_lab
+    example = (ROOT / "examples/stage-7/02-eval/test.py").read_text(encoding="utf-8")
+    assert example.count(locator) == 1
+    comparison = example.split(locator, 1)[1].split("\ndef ", 1)[0]
+    assert comparison.count('"case_pass_rates":') == 2
 
 
 PRODUCTION_PATH_HEADINGS = {
-    "zh-TW": "## 🛡 完整上線路線：Eval → Observability → Approval／Recovery → Deploy",
-    "en": "## 🛡 Complete Production Route: Eval → Observability → Approval / Recovery → Deploy",
-    "zh-Hans": "## 🛡 完整上线路线：Eval → Observability → Approval／Recovery → Deploy",
+    "zh-TW": "## 🚀 完整上線路線：Eval → Observability → Approval／Recovery → Deploy",
+    "en": "## 🚀 Complete production route: Eval → Observability → Approval / Recovery → Deploy",
+    "zh-Hans": "## 🚀 完整上线路线：Eval → Observability → Approval／Recovery → Deploy",
 }
 
 
@@ -530,7 +552,9 @@ def test_resource_table_has_accessible_merged_groups_and_24_ratings(page: Path) 
         )
     )
     assert pairs == RESOURCE_URL_RATINGS
-    assert "v0.x" in table
+    temporal = next(line for line in table.splitlines() if "temporalio/sdk-python" in line)
+    assert "MIT" in temporal and "Temporal" in temporal
+    assert "sandbase-harness" not in table
 
 
 @pytest.mark.parametrize("page", PAGES.values())
@@ -620,7 +644,7 @@ OPTIONAL_READING_CLAUSES = {
         "google": (
             "Antigravity 是 Public Preview。",
             "`antigravity-preview-09-2026` 預設用 Gemini 4 Hydrogen。",
-            "跨 interaction 保留的檔案。也有程式執行、自訂 function 與 remote MCP。",
+            "下一輪還能讀到先前的檔案。它能執行程式、呼叫自訂函式，也能連接遠端 MCP 伺服器。",
             "網路預設不限對外連線；先設 allowlist 與最小工具權限。",
             "搜尋與 URL 擷取不代表 GUI 瀏覽器控制；目前 `computer_use` 不支援。",
             "Google 文件說明：以 managed credential ID 引用秘密。Egress proxy 注入秘密，不暴露在 sandbox。",
@@ -640,7 +664,7 @@ OPTIONAL_READING_CLAUSES = {
         "google": (
             "offers Antigravity in Public Preview.",
             "`antigravity-preview-09-2026` defaults to Gemini 4 Hydrogen.",
-            "files preserved across interactions, code execution, custom functions, and remote MCP.",
+            "can read files from earlier turns. It can run code, call custom functions and connect to remote MCP servers.",
             "Outbound network access is unrestricted by default; set an allowlist and minimal tool permissions.",
             "Search and URL fetching do not imply GUI browser control; `computer_use` is unsupported.",
             "Google's docs describe referencing secrets by managed credential ID: the egress proxy injects them without exposing them in the sandbox.",
@@ -660,7 +684,7 @@ OPTIONAL_READING_CLAUSES = {
         "google": (
             "Antigravity 是 Public Preview。",
             "`antigravity-preview-09-2026` 默认用 Gemini 4 Hydrogen。",
-            "跨 interaction 保留的文件。也有程序运行、自定义 function 与 remote MCP。",
+            "下一轮还能读到之前的文件。它能运行程序、调用自定义函数，也能连接远程 MCP 服务器。",
             "网络默认不限对外连接；先设 allowlist 与最小工具权限。",
             "搜索与 URL 获取不代表 GUI 浏览器控制；目前 `computer_use` 不支持。",
             "Google 文档说明：以 managed credential ID 引用秘密。Egress proxy 注入秘密，不暴露在 sandbox。",
@@ -700,8 +724,9 @@ def test_optional_managed_readings_are_dated_and_keep_security_boundaries(
     assert "2026-12-16 UTC" in visible
     assert "verified_on=2026-12-16" in text
     assert "https://developers.openai.com/api/docs/guides/responses-multi-agent" in visible
-    assert "https://ai.google.dev/gemini-api/docs/antigravity-agent" in visible
+    assert "https://aistudio.google.com/docs/antigravity-agent" in visible
     assert "https://aistudio.google.com/docs/antigravity-agent#model-selection" in text
+    assert "https://adk.dev/evaluate/" in visible
     _assert_optional_reading_boundaries(text, locale)
     # The provider's orchestration is a reading option, not a new runnable path.
     assert "client.beta.responses" not in text
@@ -760,7 +785,7 @@ def test_new_official_reading_rows_state_audience_and_form(locale: str, page: Pa
         "zh-Hans": ("已完成单 Agent 者", "官方文档"),
         "en": ("Readers with a single-Agent baseline", "official docs"),
     }[locale]
-    for url in ("https://developers.openai.com/api/docs/guides/responses-multi-agent", "https://ai.google.dev/gemini-api/docs/antigravity-agent"):
+    for url in ("https://developers.openai.com/api/docs/guides/responses-multi-agent", "https://aistudio.google.com/docs/antigravity-agent"):
         row = next(line for line in text.splitlines() if "<tr>" in line and f'href="{url}"' in line)
         assert audience in row
         assert form in row
@@ -772,8 +797,7 @@ def _modified_chinese_prose(text: str, locale: str, scope: str) -> str:
         return text[start:text.index("\n</details>", start)]
     if scope == "intro":
         start = text.index("-->", text.index("<!-- freshness:")) + 3
-        ending = "先記住上線順序" if locale == "zh-TW" else "先记住上线顺序"
-        return text[start:text.index(ending, start)]
+        return text[start:text.index("\n> **", start)]
     assert scope == "receipt"
     return next(paragraph for paragraph in text.split("\n\n") if "**execution receipt" in paragraph)
 

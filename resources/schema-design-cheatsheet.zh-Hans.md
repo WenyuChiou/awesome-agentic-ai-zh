@@ -1,8 +1,8 @@
-# Function Schema 设计 Cheatsheet
+# 工具规格速查表（Function Schema）
 
 > [繁體中文](./schema-design-cheatsheet.md) | **简体中文** | [English](./schema-design-cheatsheet.en.md)
 
-> 做 [Stage 3 — 工具使用与第一个 Agent Loop](../stages/03-tool-use-and-hello-agent.zh-Hans.md) 的练习时，怎么告诉模型一个工具需要哪些数据？这里用 5 条原则和 5 个常见错误，带你写工具或函数的规格（Schema）。
+> 做 [C1 — 工具使用与第一个 Agent Loop](../stages/03-tool-use-and-hello-agent.zh-Hans.md) 的练习时，怎么告诉模型一个工具需要哪些资料？这里用 5 条原则和 5 个常见错误，带你写工具或函数的规格（Schema）。
 
 > 模型和程序都会参考这份规格。即使规格写得清楚，程序仍要检查输入，也要用固定案例评测。规格查核于 2026-08-27 UTC。
 
@@ -15,7 +15,7 @@
 模型会一起看 tool name、`description`、schema 与对话内容，决定要不要提出 Tool Call。所以要：
 
 - ✅ 写**情境**（when）跟**做什么**（what）：`"当用户问特定城市的天气时调用"`
-- ❌ 不要写实作细节：`"使用 OpenWeather API v2.5 取得 JSON"`
+- ❌ 不要写实现细节：`"使用 OpenWeather API v2.5 取得 JSON"`
 
 对照：
 
@@ -45,9 +45,9 @@ LLM 对 `type: string` 自由度高、容易乱传。能用窄型别就用：
 
 ### 规则 3：required vs optional 分清楚
 
-- 一般 JSON Schema 中，`required` 列出少了就不能执行的栏位。
+- 一般 JSON Schema 中，`required` 列出少了就不能执行的字段。
 - 有默认值不代表供应商一定会替你填值；程序要明确套用 default。
-- **OpenAI strict mode 是例外**：properties 全部要列入 `required`，真正可选的栏位用包含 `null` 的 type 表示，并设置 `additionalProperties: false`。
+- **OpenAI strict mode 是例外**：properties 全部要列入 `required`，真正可选的字段用包含 `null` 的 type 表示，并设置 `additionalProperties: false`。
 - Anthropic、Ollama 与其他 compatible endpoint 的 strict 支持不同；不要把一家的规则当成通用规范。
 
 ```python
@@ -68,9 +68,10 @@ LLM 看到 `do_thing(x, y, z)` 跟看到 `get_weather(city, unit)` 用法完全�
 - ✅ `get_user_profile(user_id)`
 - ❌ `fetch(id)` 或 `process_data(input)`
 
-工具名称用动词开头。例如查库存（query）、更新数量（mutation）、送出订单（action）。只看名字，就能分辨哪一步会改动数据或真的下单。
+工具名称用动词开头。例如查库存（query）、更新数量（mutation）、提交订单（action）。只看名字，就能分辨哪一步会改动数据或真的下单。
 
-### 规则 5：error 回传要让 LLM 可以恢复
+<a id="规则-5error-回传要让-llm-可以恢复"></a>
+### 规则 5：返回的 error 要让 LLM 能恢复
 
 程序先捕捉错误，再决定是否把最小、可处理的错误结果交回模型。错误可以结构化：
 
@@ -151,7 +152,7 @@ Tool 失败只回 `null` 或 `{}`，模型可能把空数据当成功。返回�
 
 ## Schema 演进的小建议
 
-- 加参数先确认供应商规则：一般 schema 可加 optional + default；OpenAI strict mode 则要把栏位列为 required，并用 `null` 表示可省略
+- 加参数先确认供应商规则：一般 schema 可加 optional + default；OpenAI strict mode 则要把字段列为 required，并用 `null` 表示可省略
 - 改参数含义 → 开新 tool（`get_weather_v2`），旧的标 deprecated 一段时间再下
 - description 改了要重新跑同一组 eval；不要假设文字小改一定没有行为差异
 - 上 production 前用 [promptfoo](https://github.com/promptfoo/promptfoo) eval 一下“LLM 在 5-10 个典型 query 是否选对 tool”
@@ -163,5 +164,5 @@ Tool 失败只回 `null` 或 `{}`，模型可能把空数据当成功。返回�
 - [Anthropic — Define Tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools) — 官方 schema 与 description 指南
 - [Anthropic — Handle Tool Calls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls) — Tool Result 与 `is_error`
 - [OpenAI — Function Calling](https://developers.openai.com/api/docs/guides/function-calling) — strict mode 与 function schema 规格
-- [Stage 3 — 工具使用与第一个 Agent Loop](../stages/03-tool-use-and-hello-agent.zh-Hans.md) — 主要动手练习
-- [Stage 5.2 — MCP 基础](../stages/05-claude-code-ecosystem.zh-Hans.md#52--mcpmodel-context-protocol-基础) — MCP server 也使用 tool schema，但 host、权限与协议层不同
+- [C1 — 工具使用与第一个 Agent Loop](../stages/03-tool-use-and-hello-agent.zh-Hans.md) — 主要动手练习
+- [B4 5.2 — MCP 基础](../stages/05-claude-code-ecosystem.zh-Hans.md#52--mcpmodel-context-protocol-基础) — MCP server 也使用 tool schema，但 host、权限与协议层不同

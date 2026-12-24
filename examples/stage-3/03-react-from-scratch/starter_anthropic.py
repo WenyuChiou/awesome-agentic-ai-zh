@@ -1,5 +1,5 @@
 """
-練習 3：從零實作 ReAct（不用 framework）— starter.py
+練習 3：自己寫迴圈，查完再算（ReAct）— 雲端版（Anthropic Claude）
 
 目的：用一小段 Python 把「assistant 文字 → Tool Call → Tool Result」迴圈寫出來。
 不要 LangChain、不要 LangGraph，就是純 while loop。
@@ -245,5 +245,5 @@ if __name__ == "__main__":
 
     # === 自我驗證 ===
     assert result.get("final") is not None, "預期 react_loop 在 max_iter 內收尾"
-    assert "0.3" in (result["final"] or ""), f"預期答案含 0.3xxx（2602000/8336000≈0.3122）"
+    assert "0.3" in (result["final"] or ""), f"預期答案含 0.3xxx（2602000/8336000≈0.3121）"
     print("✅ 練習 3 通過 — ReAct loop 自己連用了 lookup_fact 跟 calculator")

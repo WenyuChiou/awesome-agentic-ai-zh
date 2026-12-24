@@ -88,16 +88,16 @@ Full mock pattern → [test.py](https://github.com/WenyuChiou/awesome-agentic-ai
 
 This skill does **NOT** handle:
 
-- **LangChain / LangGraph / CrewAI / Pydantic AI** framework questions → Stage 4
+- **LangChain / LangGraph / CrewAI / Pydantic AI** framework questions → C3
 - **MCP server / client** design → [cookbook 2](https://github.com/WenyuChiou/awesome-agentic-ai-zh/blob/main/resources/cookbook.en.md)
-- **Production monitoring / observability / cost tracking** → Stage 7
+- **Production monitoring / observability / cost tracking** → C4
 - **General prompt engineering** → Stage 2
 
 If the user asks about any of these, tell them "this skill handles tool-use mechanics; your question needs Stage X — see ..." and route — don't try to absorb it.
 
 ## Don't
 
-- **Don't just write a complete `starter.py` for them** — they need the mental model, not a copy-paste answer. Point them to [Stage 3 starters](https://github.com/WenyuChiou/awesome-agentic-ai-zh/tree/main/examples/stage-3) and their `TOOLS_SPEC`.
+- **Don't just write a complete `starter.py` for them** — they need the mental model, not a copy-paste answer. Point them to [C1 starters](https://github.com/WenyuChiou/awesome-agentic-ai-zh/tree/main/examples/stage-3) and their `TOOLS_SPEC`.
 - **Don't re-ask Step 1 when the symptom is explicit** — confirm the route, then continue; ask only when it is unclear.
 - **Don't assume an SDK or model** — verify current tool-calling support first.
 - **Don't recite all schema-design rules** — [the schema cheatsheet](https://github.com/WenyuChiou/awesome-agentic-ai-zh/blob/main/resources/schema-design-cheatsheet.en.md) already has them.

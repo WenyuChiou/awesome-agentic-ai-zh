@@ -1,4 +1,4 @@
-# MCP / Skills 集成目录
+# MCP／Skills 目录
 
 > [繁體中文](./mcp-skills-catalog.md) | **简体中文** | [English](./mcp-skills-catalog.en.md)
 
@@ -10,7 +10,7 @@
 2. 先看官方代管的服务或参考示例，再查谁在维护、授权怎么规定，以及工具需要哪些权限。
 3. 先用测试数据，只开放必要的读取权限（read-only）。要写入、发送或删除数据时，必须先让人批准。
 
-完整安装与测试放在 [Stage 5](../stages/05-claude-code-ecosystem.zh-Hans.md)；这一页只帮你找到候选项目。
+完整安装与测试放在 [B4](../stages/05-claude-code-ecosystem.zh-Hans.md)；这一页只帮你找到候选项目。
 
 ## 🧩 先分清五个词
 
@@ -60,13 +60,15 @@
 8. [设计（Figma / Excalidraw）](#8-设计figma--excalidraw)
 9. [监控 / Observability](#9-监控--observability)
 10. [媒体 / 流媒体（YouTube / Spotify）](#10-媒体--流媒体youtube--spotify)
-11. [中文生态专用](#11-中文生态专用)
+11. [中文圈专属](#11-中文圈专属)
 12. [其他常用（Cloudflare / Stripe…）](#12-其他常用cloudflare--stripe)
 13. [研究工作流 Skills（学术 / paper / 文献）](#13-研究工作流-skills学术--paper--文献)
-14. [Multi-LLM Delegation Skills](#14-multi-llm-delegation-skills)
+14. [把工作交给其他模型的 Skills](#14-把工作交给其他模型的-skills)
 15. [金融 / 交易 Agents](#15-金融--交易-agents)
 16. [网页搜索 / 检索（Web Search / Retrieval）](#16-网页搜索--检索web-search--retrieval)
 17. [安全 / MCP 安全治理](#17-安全--mcp-安全治理)
+
+<small>授权与归档状态核查：2026-12-22 UTC。Outlook MCP 和 Excalidraw MCP 的授权核查：2026-12-23 UTC</small>
 
 ---
 
@@ -81,7 +83,7 @@
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | 提供方式 | Notion hosted remote MCP；OAuth |
 | 推荐度 | ⭐⭐⭐⭐⭐（**官方**） |
@@ -96,27 +98,27 @@
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
 | 推荐度 | ⭐⭐⭐⭐（社群维护） |
 
 </div>
 
-**教什么**：透过 Obsidian REST API community plugin 让 LLM 读写你的 Obsidian vault。
+**教什么**：通过 Obsidian REST API community plugin 让 LLM 读写你的 Obsidian vault。
 **适合谁**：Obsidian 重度用户，想用 Claude Code 整理 daily note、自动 link、跨文件搜索。
 **备注**：要先在 Obsidian 装 [Local REST API](https://github.com/coddingtonbear/obsidian-local-rest-api) plugin。
 
-### [PleasePrompto/notebooklm-skill](https://github.com/PleasePrompto/notebooklm-skill) ⭐⭐⭐⭐
+### [PleasePrompto/notebooklm-skill](https://github.com/PleasePrompto/notebooklm-skill) ⭐⭐⭐
 
 **状态（2026-09-10 UTC）**：已归档，作者不再提供更新或支持。保留作历史学习范例；新流程不要从它开始。
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
-| 推荐度 | ⭐⭐⭐⭐ |
+| 推荐度 | ⭐⭐⭐ |
 
 </div>
 
@@ -128,7 +130,7 @@
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
 | 推荐度 | ⭐⭐⭐⭐ |
@@ -143,14 +145,14 @@
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
 | 推荐度 | ⭐⭐⭐ |
 
 </div>
 
-**教什么**：透过 Logseq Local HTTP API 让 LLM 读写 Logseq graph。
+**教什么**：通过 Logseq Local HTTP API 让 LLM 读写 Logseq graph。
 **适合谁**：Logseq 用户要自动化 daily journal、跨页 link、查询 backlinks。
 **备注**：需要 Logseq 开启 HTTP API（Settings → Features → HTTP API）。
 
@@ -158,7 +160,7 @@
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | 先前记录为 MIT；目前无法重新核对 |
 | 推荐度 | ⭐⭐⭐（历史评分；目前无法公开获取） |
@@ -173,20 +175,21 @@
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
 | 推荐度 | ⭐⭐⭐ |
 
 </div>
 
-**教什么**：透过 AnkiConnect 让 LLM 建卡、查卡、批改 deck。
+**教什么**：通过 AnkiConnect 让 LLM 建卡、查卡、批改 deck。
 **适合谁**：用 Anki 学语言 / 医学 / 法律的人——叫 LLM 从教材自动产卡。
 **备注**：需要 Anki 桌面版装 [AnkiConnect](https://ankiweb.net/shared/info/2055492159) addon。
 
+</details>
+
 ---
 
-</details>
 ## 2. 办公文件（Word / Excel / PowerPoint / PDF）
 
 要创建或修改文件，先备份原文件并核对输出；格式正确不代表内容正确。
@@ -198,7 +201,7 @@
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | docx、pdf、pptx、xlsx 各自的 `LICENSE.txt` 都列出 Apache-2.0。使用其他 Skill 前，请看该文件夹的授权。 |
 | 推荐度 | ⭐⭐⭐⭐⭐（**官方示例**） |
@@ -215,7 +218,7 @@
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
 | 推荐度 | ⭐⭐⭐⭐⭐（社群维护的 Excel MCP） |
@@ -230,14 +233,14 @@
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
 | 推荐度 | ⭐⭐⭐（⚠️ 已封存） |
 
 </div>
 
-**教什么**：用 python-pptx 操作 PPT——建简报、改 slide、插图、改 layout。
+**教什么**：用 python-pptx 操作 PPT——建演示文稿、改 slide、插图、改 layout。
 **适合谁**：要 LLM 从大纲 / Markdown 自动生 PPT 的人（顾问、讲师、学生）。
 **备注**：跟 anthropics/skills 的 pptx skill 重叠；那边不够用再来这边。
 
@@ -245,39 +248,39 @@
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
-| 推荐度 | ⭐⭐⭐⭐（agent-native 简报框架） |
+| 推荐度 | ⭐⭐⭐⭐（agent-native 演示框架） |
 
 </div>
 
-**教什么**：为 coding agent 打造的 React 简报框架——用自然语言描述简报、让 Claude Code / Codex / Cursor 写出 React slides；内附 `/create-slide`、`/slide-authoring` 两个 Claude Code Skill。
-**适合谁**：想让 agent 直接产出“代码即简报、可进 git 版控”的人，跟 PowerPoint-MCP 走 .pptx 不同路。
-**备注**：TypeScript / React / Vite，`npx @open-slide/cli init` 起手。它是 agent-native 工具（agent 来写），不是 Stage 4 那种构建 agent 的编排框架。
+**教什么**：为 coding agent 打造的 React 演示框架——用自然语言描述演示内容、让 Claude Code / Codex / Grok Build（原名 Cursor）写出 React slides；内附 `/create-slide`、`/slide-authoring` 两个 Claude Code Skill。
+**适合谁**：想让 agent 直接产出“代码就是演示文稿、可以用 git 管版本”的人，跟 PowerPoint-MCP 走 .pptx 不同路。
+**备注**：TypeScript / React / Vite，`npx @open-slide/cli init` 开始。它是 agent-native 工具（agent 来写），不是 C3 那种建构 agent 的编排框架。
 
 ### [tfriedel/claude-office-skills](https://github.com/tfriedel/claude-office-skills) ⭐⭐⭐
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
-| License | NOASSERTION |
-| 推荐度 | ⭐⭐⭐（补强版 Office skill） |
+| License | NOASSERTION（没有授权文件，建议改用官方版） |
+| 推荐度 | ⭐⭐⭐（官方公开前的整理版） |
 
 </div>
 
-**教什么**：补强 anthropics/skills 没覆盖到的 Office workflow（automation、进阶格式）。
-**适合谁**：觉得官方 docx/xlsx/pptx skill 不够细的人。
-**备注**：跟 anthropics/skills 是补充关系，不是替代。
+**教什么**：看 Claude 处理 Word、Excel、PowerPoint 和 PDF 时用的脚本与流程。
+**适合谁**：想拿早期版本和官方版比较的人。
+**备注**：作者 2026-04-01 在 README 建议改看官方的 anthropics/skills，那边比较可能持续更新。
 
 ### [xberg-io/xberg](https://github.com/xberg-io/xberg) ⭐⭐⭐⭐
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
-| License | NOASSERTION |
+| License | MIT |
 | 推荐度 | ⭐⭐⭐⭐ |
 
 </div>
@@ -286,12 +289,13 @@
 **适合谁**：跨格式批量处理文件、要 throughput 的工程师。
 **备注**：不只是 PDF / Office——还支持冷门格式如 HWP、ODT 等。
 
+</details>
+
 ---
 
-</details>
 ## 3. Google Workspace
 
-Google Workspace 会涉及邮件、云端硬盘与日历；先从测试账号或 read-only 开始。
+Google Workspace 会涉及邮件、网盘与日历；先从测试账号或 read-only 开始。
 
 <details markdown="1">
 <summary>展开第 3 类精选项目</summary>
@@ -300,7 +304,7 @@ Google Workspace 会涉及邮件、云端硬盘与日历；先从测试账号或
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | 提供方式 | Google hosted remote MCP；OAuth 2.0 |
 | 推荐度 | ⭐⭐⭐⭐（**官方**，**Developer Preview**） |
@@ -315,7 +319,7 @@ Google Workspace 会涉及邮件、云端硬盘与日历；先从测试账号或
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
 | 推荐度 | ⭐⭐⭐⭐⭐（社群维护的广泛 Workspace MCP） |
@@ -330,7 +334,7 @@ Google Workspace 会涉及邮件、云端硬盘与日历；先从测试账号或
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
 | 推荐度 | ⭐⭐⭐⭐（单纯 Sheets 用） |
@@ -341,9 +345,10 @@ Google Workspace 会涉及邮件、云端硬盘与日历；先从测试账号或
 **适合谁**：只用 Google Sheets、不想装整套 Workspace MCP 的人。
 **备注**：scope 比 google_workspace_mcp 窄，但设置简单。
 
+</details>
+
 ---
 
-</details>
 ## 4. Microsoft 365
 
 Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策。
@@ -355,29 +360,29 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
 | 推荐度 | ⭐⭐⭐⭐（M365 全套） |
 
 </div>
 
-**教什么**：透过 Microsoft Graph API 操作 M365——Outlook、Teams、OneDrive、SharePoint。
-**适合谁**：用 M365 的企业用户——要 LLM 回信、查行事历、捞 OneDrive 档。
+**教什么**：通过 Microsoft Graph API 操作 M365——Outlook、Teams、OneDrive、SharePoint。
+**适合谁**：用 M365 的企业用户——要 LLM 回信、查日历、找 OneDrive 文件。
 **备注**：需要 Azure AD app registration；公司 IT 政策可能挡。
 
 ### [ryaker/outlook-mcp](https://github.com/ryaker/outlook-mcp) ⭐⭐⭐
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
-| License | NOASSERTION |
+| License | MIT（写在 `package.json`，没有 LICENSE 文件） |
 | 推荐度 | ⭐⭐⭐（只 Outlook） |
 
 </div>
 
-**教什么**：透过 Graph API 读写 Outlook mail / calendar。
+**教什么**：通过 Graph API 读写 Outlook mail / calendar。
 **适合谁**：只要操作 Outlook 不需要其他 M365 服务的人。
 **备注**：scope 比上面的 ms-365 server 窄。
 
@@ -385,7 +390,7 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
 | 推荐度 | ⭐⭐⭐ |
@@ -396,12 +401,13 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 **适合谁**：M365 系统管理员、要操作 Tenant / 用户 / 策略的人。
 **备注**：对 IT admin 比 end user 更有用。
 
+</details>
+
 ---
 
-</details>
 ## 5. 开发协作（GitHub / Atlassian / Slack…）
 
-开发协作工具可能创建 issue、更新 PR 或发送消息；高影响操作保留人工核准。
+开发协作工具可能创建 issue、更新 PR 或发送消息；高影响操作保留人工批准。
 
 <details markdown="1">
 <summary>展开第 5 类精选项目</summary>
@@ -410,7 +416,7 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
 | 推荐度 | ⭐⭐⭐⭐⭐（**官方**） |
@@ -419,13 +425,13 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 
 **教什么**：GitHub 官方 MCP——issue / PR / repo / Actions / Codespaces 操作。
 **适合谁**：需要查 repository、整理 issue 或协助 PR review 的 GitHub 用户。
-**备注**：优先使用 OAuth 或最小权限 token；创建 issue、修改 PR 和触发 workflow 前保留人工批准。Track A 的 A3 动手练习 CLI-9 会使用这个入口。
+**备注**：优先使用 OAuth 或最小权限 token；建立 issue、修改 PR 与触发 workflow 前保留人工批准。想先练习接 MCP，可以从[路线 B 的 B4](../stages/05-claude-code-ecosystem.zh-Hans.md) 开始。
 
 ### [sooperset/mcp-atlassian](https://github.com/sooperset/mcp-atlassian) ⭐⭐⭐⭐⭐
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
 | 推荐度 | ⭐⭐⭐⭐⭐（社群维护的 Atlassian MCP） |
@@ -440,7 +446,7 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | 提供方式 | Atlassian hosted remote MCP；OAuth 2.1 |
 | 推荐度 | ⭐⭐⭐⭐⭐（**Atlassian 官方**） |
@@ -455,7 +461,7 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | 提供方式 | Slack 官方 MCP Server |
 | 推荐度 | ⭐⭐⭐⭐⭐（**Slack 官方**） |
@@ -470,7 +476,7 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | 提供方式 | Linear hosted remote MCP；Streamable HTTP |
 | 推荐度 | ⭐⭐⭐⭐⭐（**Linear 官方**） |
@@ -479,13 +485,13 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 
 **教什么**：用 Streamable HTTP 连接 Linear，查询或更新 issue、project 与 comment。
 **适合谁**：用 Linear 管 sprint 或 backlog，想从 Agent 查找与整理工作的人。
-**备注**：需要只读时使用官方 read-only 入口；写入模式会沿用登录者权限，修改状态或留言前要核准。
+**备注**：需要只读时使用官方 read-only 入口；写入模式会沿用登录者权限，修改状态或留言前要批准。
 
 ### [SaseQ/discord-mcp](https://github.com/SaseQ/discord-mcp) ⭐⭐⭐
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
 | 推荐度 | ⭐⭐⭐ |
@@ -500,14 +506,14 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | Apache-2.0 |
 | 推荐度 | ⭐⭐⭐⭐⭐ |
 
 </div>
 
-**教什么**：把 codebase / SQL schemas / R scripts / shell scripts / docs / papers / images / videos 变成 queryable knowledge graph 的 AI coding skill。Claude Code、Codex、OpenCode、Cursor、Gemini CLI 都能接。
+**教什么**：把 codebase / SQL schemas / R scripts / shell scripts / docs / papers / images / videos 变成 queryable knowledge graph 的 AI coding skill。Claude Code、Codex、OpenCode、Grok Build、Gemini CLI 都能接。
 **适合谁**：要对大型 codebase 做架构分析、跨档追 reference、把"app code + DB schema + infra"放一起问的工程师 / 研究者。
 **备注**：跨界——既是 dev collab tool（理解既有 codebase）也算 research workflow（把任意素材转成 graph）。撞墙时用 graphify 抽结构、再丢回 Claude 推论。
 
@@ -515,7 +521,7 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
 | 推荐度 | ⭐⭐⭐⭐⭐（coding context） |
@@ -530,7 +536,7 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
 | 推荐度 | ⭐⭐⭐⭐⭐（code intelligence） |
@@ -541,9 +547,10 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 **适合谁**：在大型或不熟的 repo 上跑 coding agent、想快速定位又想省 token 的人。
 **备注**：大改后要重新索引（graph 会 stale）；把它的回答当“快速第一手”、load-bearing 的结论（谁调用 X / 这段是不是死码）再用实际代码验证。
 
+</details>
+
 ---
 
-</details>
 ## 6. 数据库
 
 数据库工具先用只读账号、限制 schema，并把查询与写入分开授权。
@@ -555,7 +562,7 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | Apache-2.0 |
 | 推荐度 | ⭐⭐⭐⭐⭐（**Google 官方**，多 DB） |
@@ -570,7 +577,7 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
 | 推荐度 | ⭐⭐⭐⭐⭐（社群多 DB MCP） |
@@ -585,7 +592,7 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | Apache-2.0 |
 | 推荐度 | ⭐⭐⭐⭐⭐（**Supabase 官方社群**） |
@@ -600,7 +607,7 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | Apache-2.0 |
 | 推荐度 | ⭐⭐⭐⭐（Postgres 写代码辅助） |
@@ -615,7 +622,7 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
 | 推荐度 | ⭐⭐⭐⭐（read-only MySQL） |
@@ -630,7 +637,7 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | Apache-2.0 |
 | 推荐度 | ⭐⭐⭐⭐（**MongoDB 官方**） |
@@ -645,7 +652,7 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
 | 推荐度 | ⭐⭐⭐⭐（**Redis 官方**） |
@@ -660,7 +667,7 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | Apache-2.0 |
 | 推荐度 | ⭐⭐⭐⭐（**AWS 官方**） |
@@ -671,9 +678,10 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 **适合谁**：在 AWS 上、想让 agent 查询 / 操作云端资源的团队。
 **备注**：AWS 官方维护；沿用你现有的 AWS 登录（CLI profile / IAM role），不用另外管 token。
 
+</details>
+
 ---
 
-</details>
 ## 7. 浏览器自动化 / 网页抓取
 
 浏览器工具能操作真实网站；登录、付款、发布与下载文件要额外设限。
@@ -685,7 +693,7 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | Apache-2.0 |
 | 推荐度 | ⭐⭐⭐⭐⭐（**Microsoft 官方**） |
@@ -700,16 +708,16 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | BSD-3-Clause |
 | 推荐度 | ⭐⭐⭐⭐⭐（**Chrome 官方**） |
 
 </div>
 
-**教什么**：让编程助手查看网页的加载速度、网络请求和控制台消息。
+**教什么**：让程序开发助手查看网页的加载速度、网络请求和控制台消息。
 **适合谁**：想找出网页为什么加载慢，或按下按钮却没有反应的开发者。
-**例子**：在测试页面请助手用 Chrome DevTools MCP 点击“保存”，再查看有没有发出请求，或在控制台看到错误消息。
+**例子**：在测试页面请助手用 Chrome DevTools MCP 点击“保存”，再查看有没有发出请求，或在控制台看到错误信息。
 
 <small>许可核查 · 2026-12-15 UTC</small>
 
@@ -717,7 +725,7 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
 | 推荐度 | ⭐⭐⭐⭐⭐（**Firecrawl 官方**） |
@@ -732,7 +740,7 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | Apache-2.0 |
 | 推荐度 | ⭐⭐⭐⭐（**Browserbase 官方**、⚠️ 已封存） |
@@ -743,9 +751,10 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 **适合谁**：本地跑浏览器太重 / 要在 cloud 并行跑多个 session 的人。
 **备注**：商业服务（有免费额度），跟 Playwright MCP 互补（local vs cloud）。
 
+</details>
+
 ---
 
-</details>
 ## 8. 设计（Figma / Excalidraw）
 
 设计工具可能改动真实资产；先复制测试稿，再让 Agent 编辑。
@@ -757,7 +766,7 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | 提供方式 | Canva hosted remote MCP；`https://mcp.canva.com/mcp` |
 | 推荐度 | ⭐⭐⭐⭐⭐（**Canva 官方**） |
@@ -772,14 +781,14 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
 | 推荐度 | ⭐⭐⭐⭐⭐（社群维护的 design-to-code MCP） |
 
 </div>
 
-**教什么**：把 Figma layout 信息送给 coding agent——读设计稿、提组件结构，给 Cursor / Claude Code 写对应的 React component。
+**教什么**：把 Figma layout 信息送给 coding agent——读设计稿、提组件结构，给 Grok Build（原名 Cursor）/ Claude Code 写对应的 React component。
 **适合谁**：前端开发者，要 LLM 从 Figma 设计稿生成 component code。
 **备注**：要 Figma access token；先用测试文件与最小权限评估它是否符合你的 design-to-code workflow。
 
@@ -787,9 +796,9 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
-| License | NOASSERTION |
+| License | MIT（写在 README，没有 LICENSE 文件） |
 | 推荐度 | ⭐⭐⭐⭐⭐（**Excalidraw 官方**） |
 
 </div>
@@ -802,7 +811,7 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
 | 推荐度 | ⭐⭐⭐⭐（替代版 Excalidraw） |
@@ -817,7 +826,7 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | Apache-2.0 |
 | 推荐度 | ⭐⭐⭐⭐⭐ |
@@ -828,9 +837,10 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 **适合谁**：用 AI 生 UI / mockup / visual design 但结果都很 generic 的开发者；前端 + AI workflow。
 **备注**：不是 MCP server 也不是 Skill 包——是一份"**design language**"reference。让 AI 看到比较高质量的设计词汇才生得出比较好的东西。
 
+</details>
+
 ---
 
-</details>
 ## 9. 监控 / Observability
 
 Observability 工具能看到 trace 与 log；不要把 secret、个人信息或完整客户内容直接发送出去。
@@ -842,7 +852,7 @@ Observability 工具能看到 trace 与 log；不要把 secret、个人信息或
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | Apache-2.0 |
 | 推荐度 | ⭐⭐⭐⭐⭐（**Grafana 官方**） |
@@ -857,7 +867,7 @@ Observability 工具能看到 trace 与 log；不要把 secret、个人信息或
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | FSL-1.1-Apache-2.0 |
 | 推荐度 | ⭐⭐⭐⭐（**Sentry 官方**） |
@@ -874,7 +884,7 @@ Observability 工具能看到 trace 与 log；不要把 secret、个人信息或
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | Apache-2.0 |
 | 推荐度 | ⭐⭐⭐（社群版 Datadog） |
@@ -885,11 +895,13 @@ Observability 工具能看到 trace 与 log；不要把 secret、个人信息或
 **适合谁**：用 Datadog 但 Datadog 还没出官方 MCP 的人。
 **备注**：等 Datadog 官方 MCP 出来可能换掉这个。
 
----
-
 </details>
+
+---
 <a id="10-媒体--流媒体youtube--spotify"></a>
-## 10. 媒体 / 串流（YouTube / Spotify）
+<a id="10-媒体--串流youtube--spotify"></a>
+
+## 10. 媒体 / 流媒体（YouTube / Spotify）
 
 媒体工具常受账号、地区、版权与 API 配额限制；先核对服务条款。
 
@@ -900,7 +912,7 @@ Observability 工具能看到 trace 与 log；不要把 secret、个人信息或
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
 | 推荐度 | ⭐⭐⭐⭐ |
@@ -915,7 +927,7 @@ Observability 工具能看到 trace 与 log；不要把 secret、个人信息或
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
 | 推荐度 | ⭐⭐⭐⭐（YouTube 字幕） |
@@ -930,7 +942,7 @@ Observability 工具能看到 trace 与 log；不要把 secret、个人信息或
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
 | 推荐度 | ⭐⭐⭐⭐（YouTube 完整 API） |
@@ -941,10 +953,11 @@ Observability 工具能看到 trace 与 log；不要把 secret、个人信息或
 **适合谁**：YouTube 创作者要自动化频道管理。
 **备注**：需要 YouTube Data API key + OAuth。
 
----
-
 </details>
+
+---
 <a id="11-中文生态专用"></a>
+
 ## 11. 中文圈专属
 
 中文社区项目解决本地平台与语言需求；小型项目也要检查最近维护和授权。
@@ -956,7 +969,7 @@ Observability 工具能看到 trace 与 log；不要把 secret、个人信息或
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
 | 推荐度 | ⭐⭐⭐ |
@@ -971,7 +984,7 @@ Observability 工具能看到 trace 与 log；不要把 secret、个人信息或
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
 | 推荐度 | ⭐⭐⭐⭐ |
@@ -986,7 +999,7 @@ Observability 工具能看到 trace 与 log；不要把 secret、个人信息或
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | Apache-2.0 |
 | 推荐度 | ⭐⭐⭐⭐⭐ |
@@ -1001,7 +1014,7 @@ Observability 工具能看到 trace 与 log；不要把 secret、个人信息或
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | Apache-2.0 |
 | 推荐度 | ⭐⭐⭐⭐⭐ |
@@ -1016,7 +1029,7 @@ Observability 工具能看到 trace 与 log；不要把 secret、个人信息或
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | Apache-2.0 |
 | 推荐度 | ⭐⭐⭐⭐ |
@@ -1031,14 +1044,14 @@ Observability 工具能看到 trace 与 log；不要把 secret、个人信息或
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | 未标注 |
 | 推荐度 | ⭐⭐⭐⭐ |
 
 </div>
 
-**教什么**：LangChain 中文入门指南——从 LangChain 基础、Prompt、Memory、Agent、Chains 到实作应用，是一份结构清晰的中文学习资源。
+**教什么**：LangChain 中文入门指南——从 LangChain 基础、Prompt、Memory、Agent、Chains 到实战应用，是一份结构清晰的中文学习资源。
 **适合谁**：想用 LangChain 但英文文档吃不下去的中文用户；想理解 LangChain 设计脉络再决定要不要走这条路的人。
 **备注**：没有正式 license（内容开放阅读）；LangChain 框架本身演进很快，书中部分 API 可能跟最新版有出入。
 
@@ -1046,7 +1059,7 @@ Observability 工具能看到 trace 与 log；不要把 secret、个人信息或
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | Apache-2.0 |
 | 推荐度 | ⭐⭐⭐⭐ |
@@ -1061,7 +1074,7 @@ Observability 工具能看到 trace 与 log；不要把 secret、个人信息或
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
 | 推荐度 | ⭐⭐⭐ |
@@ -1076,7 +1089,7 @@ Observability 工具能看到 trace 与 log；不要把 secret、个人信息或
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | Apache-2.0 |
 | 推荐度 | ⭐⭐⭐⭐ |
@@ -1093,7 +1106,7 @@ Observability 工具能看到 trace 与 log；不要把 secret、个人信息或
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | Modified MIT |
 | 推荐度 | ⭐⭐⭐ |
@@ -1108,7 +1121,7 @@ Observability 工具能看到 trace 与 log；不要把 secret、个人信息或
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | Apache-2.0 |
 | 推荐度 | ⭐⭐⭐ |
@@ -1119,9 +1132,10 @@ Observability 工具能看到 trace 与 log；不要把 secret、个人信息或
 **适合谁**：想评估国产开源 agentic 模型、或需要 Apache-2.0 宽松许可权重的中文开发者。
 **备注**：zai-org 是智谱开源 org；同系列与 weights 的现行入口以官方 repo 和 Hugging Face 组织页为准。
 
+</details>
+
 ---
 
-</details>
 ## 12. 其他常用（Cloudflare / Stripe…）
 
 这组跨多种服务；先按工作选，不要因为“常用”就一次全部安装。
@@ -1133,7 +1147,7 @@ Observability 工具能看到 trace 与 log；不要把 secret、个人信息或
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | Apache-2.0 |
 | 推荐度 | ⭐⭐⭐⭐⭐（**Cloudflare 官方**） |
@@ -1148,7 +1162,7 @@ Observability 工具能看到 trace 与 log；不要把 secret、个人信息或
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
 | 推荐度 | ⭐⭐⭐⭐（**Stripe 官方**） |
@@ -1163,7 +1177,7 @@ Observability 工具能看到 trace 与 log；不要把 secret、个人信息或
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
 | 推荐度 | ⭐⭐⭐⭐⭐（多服务整合枢纽） |
@@ -1175,11 +1189,12 @@ Observability 工具能看到 trace 与 log；不要把 secret、个人信息或
 **备注**：提供 MCP server + Python / TypeScript SDK；可通过 MCP 接到 Claude Code。属"工具聚合器"（跟 n8n / Zapier 自动化平台同类）。
 
 <a id="vercel-skills"></a>
+
 ### [Vercel Skills](https://github.com/vercel-labs/skills) ⭐⭐⭐⭐
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
 | 推荐度 | ⭐⭐⭐⭐ |
@@ -1204,7 +1219,7 @@ CLI 根据官方 README 会收集匿名使用记录（usage telemetry）。
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
 | 推荐度 | ⭐⭐⭐ |
@@ -1285,6 +1300,9 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 <small>投稿者实测 v0.0.165 · 2026-11-25 UTC。许可与文档核查 · 2026-12-07 UTC。</small>
 
 </details>
+
+---
+
 ## 13. 研究工作流 Skills（学术 / paper / 文献）
 
 研究 Skill 能整理文献与写作流程；引用、数据来源和学术诚信仍由研究者负责。
@@ -1298,7 +1316,7 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
 | 推荐度 | ⭐⭐⭐⭐⭐（研究流程一整套） |
@@ -1307,13 +1325,13 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 
 **教什么**：用一组研究 Skills 涵盖文献分流、研究设计、project context、论文写作与 multi-AI delegation，并以 marketplace 方式提供。
 **适合谁**：研究生 / 博后想一次获取“研究全流程”skill set。
-**备注**：marketplace 形式，跟 Stage 5.4 教的 plugin/marketplace 概念对齐。
+**备注**：marketplace 形式，跟 B4 的 5.4 教的 plugin/marketplace 概念对位。
 
 ### [WenyuChiou/academic-writing-skills](https://github.com/WenyuChiou/academic-writing-skills) ⭐⭐⭐
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
 | 推荐度 | ⭐⭐⭐（窄但深） |
@@ -1328,7 +1346,7 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
 | 推荐度 | ⭐⭐⭐⭐ |
@@ -1343,7 +1361,7 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
 | 推荐度 | ⭐⭐⭐⭐ |
@@ -1354,35 +1372,36 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 **适合谁**：同时用 Zotero / Obsidian / Gemini Notebook（旧名 NotebookLM）的研究者，想把它们绑成一个 workspace 给 LLM 操作。
 **备注**：跟单一工具的 MCP（mcp-obsidian、notion-mcp 等）互补——这份是 hub，可集成多个工具。
 
----
-
 </details>
-## 14. Multi-LLM Delegation Skills
+
+---
+<a id="14-multi-llm-delegation-skills"></a>
+
+## 14. 把工作交给其他模型的 Skills
 
 委派工具要锁定文件、预算、验收与停止条件；另一个模型不会自动变成正确答案。
 
 <details markdown="1">
 <summary>展开第 14 类精选项目</summary>
 
-> ⚠️ **maintainer 自家项目区**：以下是维护者把 daily workflow 抽出来公开的 delegation skills。选收标准是能否锁定责任、输入、输出与验收，不看 popularity。Multi-LLM 工具变化快，请和 Stage 7 的 production framework 一起评估。
+> ⚠️ **maintainer 自家项目区**：以下是维护者把 daily workflow 抽出来公开的 delegation skills。选收标准是能否锁定责任、输入、输出与验收，不看 popularity。Multi-LLM 工具变化快，请和 C4 的 production framework 一起评估。
 
 <!-- not-an-entry -->
+
 ### Delegation skills 的组合（composition）
 
-下面的 skill 可以组合，但每一个都要有清楚的任务边界与验收：
-
-![Claude + 3 个 delegate skill 分工](../resources/diagrams/multi-llm-delegation-composition.zh-Hans.png)
+下面的 skill 可以组合，但每一个都要有清楚的任务边界与验收。先请一个写好任务单，另一个照单做，第三个对照验收表检查。有一项不符，就退回去改。检查那一步怎么做，可以先练[请另一个助手挑错](../stages/review-and-trim.zh-Hans.md#review)。
 
 不要把模型名称当固定职位。先看当前模型、工具与成本，再把 **design / review、implementation、long-form synthesis** 分给适合的执行者；最后仍由同一份 acceptance criteria 验收。
 
-### [WenyuChiou/codex-delegate](https://github.com/WenyuChiou/codex-delegate) ⭐⭐⭐⭐⭐
+### [WenyuChiou/codex-delegate](https://github.com/WenyuChiou/codex-delegate) ⭐⭐⭐⭐
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
-| 推荐度 | ⭐⭐⭐⭐⭐ |
+| 推荐度 | ⭐⭐⭐⭐ |
 
 </div>
 
@@ -1396,7 +1415,7 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
 | 推荐度 | ⭐⭐⭐（⚠️ 已封存） |
@@ -1413,7 +1432,7 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
 | 推荐度 | ⭐⭐（experimental，当作 reference 看就好） |
@@ -1422,11 +1441,12 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 
 **教什么**：Claude Code marketplace for multi-agent collaboration——task splitter、output reconciler、adversarial debate、shared memory、acceptance gate。
 **适合谁**：要协调多个 delegate、想看 multi-agent coordination 怎么打包成 marketplace 的人。
-**备注**：experimental——别把它当作生产级 framework，当作维护者把自己 setup 公开的 reference 看就好。要可上线部署的请看 Stage 7 的 LangGraph / Microsoft Agent Framework / CrewAI。
+**备注**：experimental——别把它当生产级 framework，当作维护者把自己 setup 公开的 reference 看就好。要可上线部署的请看 C4 的 LangGraph / Microsoft Agent Framework / CrewAI。
+
+</details>
 
 ---
 
-</details>
 ## 15. 金融 / 交易 Agents
 
 金融工具可能涉及真实资产与高风险决策；本目录只提供研究入口，不构成投资建议。
@@ -1440,7 +1460,7 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | Apache-2.0 |
 | 推荐度 | ⭐⭐⭐ |
@@ -1455,7 +1475,7 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
 | 推荐度 | ⭐⭐⭐ |
@@ -1463,12 +1483,13 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 </div>
 
 **教什么**：多角色 AI hedge fund 模拟，bull / bear / 基本面 / 技术面 / 风控 agent 协作产生 trade recommendation。
-**适合谁**：看过 Stage 7 multi-agent 想要一个完整应用案例的学习者；对 agent + 金融交叉领域有兴趣的人。
+**适合谁**：看过 C4 multi-agent 想要一个完整应用案例的学习者；对 agent + 金融交叉领域有兴趣的人。
 **备注**：MIT 授权；**模拟性质、非投资建议**。
+
+</details>
 
 ---
 
-</details>
 ## 16. 网页搜索 / 检索（Web Search / Retrieval）
 
 搜索工具会把查询发送到外部服务；机密词语、配额与来源质量都要先考虑。
@@ -1480,14 +1501,14 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
 | 推荐度 | ⭐⭐⭐⭐（**Exa 官方**） |
 
 </div>
 
-**教什么**：Exa 官方 MCP——为 LLM / agent 设计的网页搜索（neural + keyword 两种），回传干净结果直接喂进 prompt。
+**教什么**：Exa 官方 MCP——为 LLM / agent 设计的网页搜索（neural + keyword 两种），返回干净结果直接喂进 prompt。
 **适合谁**：要做研究 / fact-check / 在线 RAG 检索的人——语义搜索在“概念相关”场景特别强，纯 keyword 反而没那么吃香。
 **备注**：需要 Exa API key。
 
@@ -1495,7 +1516,7 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | MIT |
 | 推荐度 | ⭐⭐⭐⭐（LLM 搜索 MCP） |
@@ -1506,24 +1527,25 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 **适合谁**：想练习让 Agent 搜索网页，并另外核对来源内容的新手。
 **备注**：需要 Tavily API key；方案与额度可能改变，使用前看当前官方文档。
 
----
-
 ### [last30days](https://github.com/mvanhorn/last30days-skill) ⭐⭐⭐
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
-| License | MIT <small>(核查 2026-11-25 UTC)</small> |
+| License | MIT <small>（核查 2026-11-25 UTC）</small> |
 | 推荐度 | ⭐⭐⭐（多来源搜索 Skill） |
 
 </div>
 
 **教什么**：把近期多来源搜索、去重和排序接成一个 Skill。对照摘要和原始链接，看看排序如何影响你先读到的内容。
 **适合谁**：想从单一搜索 API 进阶到多来源调查的人。
-**备注**：用公开主题练习。从 [v4.6.0 的设置说明](https://github.com/mvanhorn/last30days-skill/blob/64b1f006f800640022ce07f51de5ce56aad34b76/CONFIGURATION.md) 开始，在干净环境只选 Hacker News、GitHub，并停用浏览器 Cookie。查询会发送到这两个来源。互动热度不能代替核查。<br><small>2026-11-25 实测：Python 3.12 容器未设置密钥或登录。公开查询“Python 3.15”取得 6 条 Hacker News 和 2 条 GitHub 结果。</small>
+**备注**：用公开主题练习。从 [v4.6.0 的设置说明](https://github.com/mvanhorn/last30days-skill/blob/64b1f006f800640022ce07f51de5ce56aad34b76/CONFIGURATION.md)开始，在干净环境只选 Hacker News、GitHub，并停用浏览器 Cookie。查询会发送到这两个来源。互动热度不能代替核查。<br><small>2026-11-25 实测：Python 3.12 容器未设置密钥或登录。公开查询“Python 3.15”取得 6 条 Hacker News 和 2 条 GitHub 结果。</small>
 
 </details>
+
+---
+
 ## 17. 安全 / MCP 安全治理
 
 安全治理工具用来缩小 Agent 权限和执行范围；正式依赖前仍要做自己的威胁模型。
@@ -1535,7 +1557,7 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | CC-BY-SA-4.0 |
 | 推荐度 | ⭐⭐⭐⭐⭐（**Trail of Bits 官方**） |
@@ -1544,13 +1566,13 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 
 **教什么**：安全公司 Trail of Bits 官方的 Claude Code plugin marketplace，收的是他们自己在用的安全分析、测试与漏洞研究 skills。
 **适合谁**：想让 agent 帮忙做 code audit、漏洞分析、安全测试的人；也适合想看“专业安全团队怎么把方法论写成 skill”的人。
-**备注**：用 `/plugin marketplace add trailofbits/skills` 安装，Codex 也直接支持同一套 marketplace。授权是 **CC-BY-SA-4.0**（share-alike），改作后要用相同授权发布，商用集成前先确认。注意它跟 Stage 5 那张表里的 [`trailofbits/skills-curated`](https://github.com/trailofbits/skills-curated) 是**两个不同的 repo**：后者是由 Trail of Bits 审核、内容来自社区贡献的策展 marketplace，这一个是 Trail of Bits 自家的安全 skills。
+**备注**：用 `/plugin marketplace add trailofbits/skills` 安装，Codex 也直接支持同一套 marketplace。授权是 **CC-BY-SA-4.0**（share-alike），改作后要用相同授权发布，商用集成前先确认。
 
 ### [stacklok/toolhive](https://github.com/stacklok/toolhive) ⭐⭐⭐⭐
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | Apache-2.0 |
 | 推荐度 | ⭐⭐⭐⭐ |
@@ -1565,7 +1587,7 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | Apache-2.0 |
 | 推荐度 | ⭐⭐⭐⭐ |
@@ -1580,7 +1602,7 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 
 <div align="center" markdown="1">
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |:---|:---|
 | License | Apache-2.0 |
 | 推荐度 | ⭐⭐⭐⭐ |
@@ -1590,6 +1612,10 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 **教什么**：用操作系统自己的隔离机制（Linux Landlock、macOS Seatbelt）挡住 agent，不需要 daemon 也不需要容器。
 **适合谁**：想要沙箱但不想为此装一整套 container runtime 的人。
 **备注**：Rust 项目，由做 Sigstore 的团队维护。零容器是它跟 OpenShell 最大的取舍差异：启动快、但隔离强度受限于操作系统提供的机制。
+
+</details>
+
+---
 
 ## 还有什么没收录？
 
@@ -1607,7 +1633,7 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 2. 或直接送 PR：在对应分类下加一个 entry，按上面的格式写（来源、授权或服务状态、编辑评分、教什么、适合谁、权限与限制）
 3. 说明它填补了什么学习缺口；受欢迎程度本身不能证明质量或安全性
 
-PR 送出前看一下 [`resources/style-guide.zh-Hans.md`](style-guide.zh-Hans.md) 跟 [`CONTRIBUTING.zh-Hans.md`](../CONTRIBUTING.zh-Hans.md)。
+提交 PR 前看一下 [`resources/style-guide.zh-Hans.md`](style-guide.zh-Hans.md) 跟 [`CONTRIBUTING.zh-Hans.md`](../CONTRIBUTING.zh-Hans.md)。
 
 ---
 
@@ -1620,4 +1646,3 @@ PR 送出前看一下 [`resources/style-guide.zh-Hans.md`](style-guide.zh-Hans.m
 - 新分类先说清楚读者任务与安全边界，再收录可核对的官方或优质社群入口
 - 中文社群工具也使用同一套规则：新收录的第三方 GitHub repo 至少要有 1,000 stars，并继续检查教学价值、维护、授权和权限；官方文档、标准规范与不可替代的 canonical source 不受这个门槛限制
 - 让初学者看懂每个步骤，并保留准确的术语、使用限制和资料来源。
-</details>

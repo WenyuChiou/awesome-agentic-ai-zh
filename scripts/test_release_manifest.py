@@ -29,13 +29,16 @@ def test_calendar_version_contract() -> None:
 
 def test_page_manifest_has_one_ordered_trilingual_source() -> None:
     manifest = rm.validate_pages_manifest(strict_urls=True)
-    assert len(manifest["pages"]) == 28
-    assert [row["id"] for row in manifest["pages"][:3]] == ["readme", "stage-00", "stage-01"]
+    assert len(manifest["pages"]) == 32
+    ids = [row["id"] for row in manifest["pages"]]
+    # Every track builds on the shared foundation, so the PDF opens with all of it.
+    assert ids[:5] == ["readme", "stage-00", "stage-01", "stage-02", "stage-tools-and-skills"]
+    assert {"cli-code-and-test", "harness-and-loop", "review-and-trim"} <= set(ids)
     assert set(manifest["pages"][-1]["localized"]) == set(rm.LOCALES)
-    assert rm.REQUIRED_PAGE_IDS <= {row["id"] for row in manifest["pages"]}
+    assert rm.REQUIRED_PAGE_IDS <= set(ids)
     for locale in rm.LOCALES:
         markers = [page["body_markers"][locale] for page in manifest["pages"]]
-        assert len(markers) == len(set(markers)) == 28
+        assert len(markers) == len(set(markers)) == 32
         for page in manifest["pages"]:
             marker = page["body_markers"][locale]
             other_sources = [
@@ -75,28 +78,24 @@ def test_current_model_reference_keeps_public_api_ids(locale: str) -> None:
 @pytest.mark.parametrize("locale", rm.LOCALES)
 def test_current_notes_cover_the_release_window(locale: str) -> None:
     notes = rm.validate_notes_manifest()
-    assert notes["release_version"] == "v2026.12.11"
+    assert notes["release_version"] == "v2026.12.24"
     expected_changes = [
-        ("gpt-63-astra-reference", (), ("GPT-6.3 Astra", "gpt-6.3-astra", "US$8", "US$0.40", "US$40", "Multi-agent")),
-        ("agent-availability-and-models", (431,), ("Meta Muse", "Claude Duet", "Grok Bot 1.0", "GLM-5.4")),
-        ("optional-agent-projects", (431,), ("Elephant–Goldfish", "QwenPaw")),
-        ("reading-order-and-practice", (420, 421, 422), ("Stage 1", "A1–A3")),
-        ("current-source-links", (418, 423), ("BrowseSafe", "Mistral Vibe")),
-        ("tool-scope-and-subagent-checks", (372, 393), ("Heym", "Stage 5.5")),
+        ("three-tracks", (507, 510), ("Personal Agent", "Coding Agent", "2", "8–10", "16–22")),
+        ("shared-foundation", (507, 512), ("0–3", "Stage 3", "MCP", "Skill")),
+        ("use-a-personal-agent", (507, 510), ("A1–A4", "Skill")),
+        ("use-a-coding-agent", (507,), ("B1–B5", "Git", "GitHub")),
+        ("build-your-own-agent", (507, 510), ("C1", "C2", "C3", "C4", "Agent Loop")),
+        ("clearer-pictures", (507, 510), ("83 MB", "14 MB")),
+        ("open-what-you-need", (507, 512), ()),
+        ("fixed-commands", (506, 507), (".gitignore", ".env")),
     ]
     assert [change["id"] for change in notes["changes"]] == [row[0] for row in expected_changes]
     for change, (_, prs, terms) in zip(notes["changes"], expected_changes, strict=True):
         for term in terms:
-            assert term in change[locale], (locale, change["id"], term)
-        if prs:
-            assert change["links"] == [
-                f"https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/{pr}" for pr in prs
-            ]
-    assert notes["changes"][0]["links"] == [
-        "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
-        "https://developers.openai.com/api/docs/pricing",
-        "https://developers.openai.com/api/docs/guides/responses-multi-agent",
-    ]
+            assert term.lower() in change[locale].lower(), (locale, change["id"], term)
+        assert change["links"] == [
+            f"https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/{pr}" for pr in prs
+        ]
 
 
 def test_validate_version_uses_utc_date(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -120,7 +119,7 @@ def test_release_notes_reject_a_different_dispatch_version() -> None:
 
 def test_assembled_pdf_source_expands_secondary_details() -> None:
     assembled = rm.assemble_markdown("zh-TW", "v2026.08.31")
-    assert assembled.count("<!-- release-page:") == 28
+    assert assembled.count("<!-- release-page:") == 32
     assert "<details" not in assembled.lower()
     assert "<summary" not in assembled.lower()
     assert '<div class="release-cover">' in assembled
@@ -217,8 +216,8 @@ def test_pdf_validator_checks_every_heading_and_all_three_assets(
     monkeypatch.setattr(rm.subprocess, "run", fake_run)
     payload = rm.validate_pdfs("v2026.08.31", tmp_path)
     assert set(payload["assets"]) == set(rm.LOCALES)
-    assert all(row["headings_verified"] == 28 for row in payload["assets"].values())
-    assert all(row["body_markers_verified"] == 28 for row in payload["assets"].values())
+    assert all(row["headings_verified"] == 32 for row in payload["assets"].values())
+    assert all(row["body_markers_verified"] == 32 for row in payload["assets"].values())
     assert all(row["geometry_pages_verified"] == 1 for row in payload["assets"].values())
 
 

@@ -1,6 +1,6 @@
-"""Stage 6 練習 3：Chunking — Path B concept demo（同 starter）。
+"""C2 練習 3：同一份文件，三種切法 — 選用版（和 starter.py 相同）。
 
-Chunking 是純資料前處理、不依賴 LLM。Path A == Path B。
+Chunking 是純資料前處理、不依賴 LLM，選用版跟本機版的結果相同。
 要把 retrieval 結果丟給 Claude 生答案、見 練習 4 完整 RAG。
 """
 
@@ -14,7 +14,7 @@ if hasattr(sys.stdout, "reconfigure"):
 from starter import SAMPLE_DOC, compare_strategies
 
 if __name__ == "__main__":
-    print("ℹ️ Chunking 跨 LLM provider 一致、Path A == Path B。")
+    print("ℹ️ Chunking 跨 LLM provider 一致，選用版跟本機版的結果相同。")
     out = compare_strategies(SAMPLE_DOC, ["food at night markets"], k=1)
     for name, data in out.items():
         print(f"   {name}: {data['chunk_count']} chunks")

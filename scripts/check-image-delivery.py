@@ -18,11 +18,12 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 DIAGRAM_DIR = Path("resources/diagrams")
-# Three localized capstone diagrams reuse the existing byte budget.
-MAX_PNG_COUNT = 82
-MAX_TOTAL_BYTES = 81_689_491
-MAX_SINGLE_BYTES = 1_551_629
-MAX_PAGE_BYTES = 3_242_406
+# Measured after the lesson pictures were redrawn as flat PNGs in December 2026, plus a
+# few percent. Lower these when a picture gets smaller; do not raise them to fit a new one.
+MAX_PNG_COUNT = 81
+MAX_TOTAL_BYTES = 12_600_000
+MAX_SINGLE_BYTES = 740_000
+MAX_PAGE_BYTES = 1_660_000
 EXPECTED_RENDERED_DIAGRAMS = 87
 EXPECTED_RENDERED_EAGER = 3
 EXPECTED_RENDERED_LAZY = EXPECTED_RENDERED_DIAGRAMS - EXPECTED_RENDERED_EAGER

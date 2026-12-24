@@ -1,4 +1,4 @@
-"""Stage 7 練習 4：SDK 進階 — Path B（Anthropic streaming + prompt caching）。
+"""C4 選修 B：一邊顯示答案，一邊確認 Cache — 雲端版（Anthropic streaming + prompt caching）。
 
 這份小程式示範兩個 SDK 功能：
 1. **Streaming**：答案還在生成時，先顯示已到達的文字。
@@ -110,4 +110,4 @@ if __name__ == "__main__":
         print("\nℹ️ Provider usage shows cache creation, but not a second-call cache read.")
     else:
         print("\nℹ️ Provider usage did not report cache creation or a cache read.")
-    print(f"\n✅ 練習 4 (Anthropic) 通過 — streaming + usage inspection、Claude {MODEL}")
+    print(f"\n✅ 選修 B（雲端版）通過 — streaming + usage inspection、Claude {MODEL}")

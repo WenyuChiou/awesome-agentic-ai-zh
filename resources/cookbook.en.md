@@ -6,7 +6,7 @@
 
 Pick an example you want to try and follow the first step. Expand the instructions when you need more detail.
 
-If these terms are new to you, first return to [Stage 5: Claude Code Ecosystem](../stages/05-claude-code-ecosystem.en.md). To compare OpenRouter, Pi, OpenCode, and Ollama, open the [Complete CLI Agent Guide](cli-agents-guide.en.md).
+If these terms are new to you, first return to [B4: Connect a tool](../stages/05-claude-code-ecosystem.en.md). To compare OpenRouter, Pi, OpenCode, and Ollama, open the [CLI agents guide](cli-agents-guide.en.md).
 
 ## 📌 What this Cookbook helps you do
 
@@ -19,7 +19,7 @@ A **Recipe** is a short route from "What do I want to do?" to "How do I know it 
 
 You will also see **Skill**, **MCP Server**, and **Coding Agent**. They mean a reusable instruction card, a tool connector for an Agent, and an assistant that reads files, edits them, and checks the result.
 
-## 🎯 Choose one recipe first
+## 🧭 Choose one recipe first
 
 <div align="center" markdown="1">
 
@@ -27,10 +27,10 @@ You will also see **Skill**, **MCP Server**, and **Coding Agent**. They mean a r
 |:---|:---|:---|
 | Let Claude remember a repeatable method | [1. First Skill](#1-write-your-first-skill) | Rules that are too vague |
 | Let an Agent call your Python tool | [2. First MCP server](#2-write-your-first-mcp-server) | Giving the tool too much access |
-| Generate Word, Excel, PowerPoint, or PDF files | [3. Office Docs Workflow](#3-office-docs-workflow) | Failing to open and inspect the result |
-| Get cited answers from your own sources | [4. Gemini Notebook Workflow](#4-gemini-notebook-workflow) | A **Community Integration**—a bridge maintained by users—may stop working |
-| Search or organize Zotero items | [5. Zotero Workflow](#5-zotero-workflow) | Writing changes without a preview |
-| Use a local model to help edit code | [6. Local LLM + CLI Agent](#6-local-llm--cli-agent-quick-walkthrough) | A model or computer that is too small for the task |
+| Generate Word, Excel, PowerPoint, or PDF files | [3. Office files](#3-make-word-excel-powerpoint-and-pdf-files) | Failing to open and inspect the result |
+| Get cited answers from your own sources | [4. Gemini Notebook](#4-ask-your-own-sources-and-get-citations-gemini-notebook) | A **Community Integration**—a bridge maintained by users—may stop working |
+| Search or organize Zotero items | [5. Zotero](#5-find-and-organize-papers-in-zotero) | Writing changes without a preview |
+| Use a local model to help edit code | [6. Local model](#6-edit-code-with-a-model-on-your-own-computer) | A model or computer that is too small for the task |
 
 </div>
 
@@ -130,7 +130,7 @@ If you want to do a formal eval, you can test the description with a fixed "shou
 
 **Result:** Create an MCP tool that adds two numbers and make it visible to Claude Code.
 
-First install the currently stable MCP SDK in a clean Python environment:
+The `python` commands on this page need an active virtual environment. If you don’t have one, first [install uv and Python 3.12](setup-guide.en.md#install-python), then [create the environment](setup-guide.en.md#stage-3). Next, install the currently stable MCP SDK:
 
 ```bash
 python -m pip install "mcp>=2,<3"
@@ -194,7 +194,8 @@ If `claude mcp get` shows failure, first run `python server.py` directly to see 
 
 ---
 
-## 3. Office Docs Workflow
+<a id="3-office-docs-workflow"></a>
+## 3. Make Word, Excel, PowerPoint, and PDF files
 
 **Result:** Generate a file from test data, then inspect it in a real Office app or PDF reader.
 
@@ -252,7 +253,8 @@ If the skill does not appear, make sure the path is `.claude/skills/docx/SKILL.m
 
 ---
 
-## 4. Gemini Notebook Workflow
+<a id="4-gemini-notebook-workflow"></a>
+## 4. Ask your own sources and get citations (Gemini Notebook)
 
 **Result:** Add your own sources and get cited answers you can check against the originals.
 
@@ -312,7 +314,8 @@ If your login fails, first go back to the official website to confirm that your 
 
 ---
 
-## 5. Zotero Workflow
+<a id="5-zotero-workflow"></a>
+## 5. Find and organize papers in Zotero
 
 **Result:** Find an item through Zotero's local API. Before writing anything, preview and approve the change.
 
@@ -354,7 +357,8 @@ For `403`, check that the local API is enabled. For `401`, check the write key. 
 
 ---
 
-## 6. Local LLM + CLI Agent quick walkthrough
+<a id="6-local-llm--cli-agent-quick-walkthrough"></a>
+## 6. Edit code with a model on your own computer
 
 **Result:** Let a Coding Agent use a model on your computer to make one small change that Git can undo.
 
@@ -372,7 +376,7 @@ Let’s first distinguish what they are:
 |:---|:---|:---|
 | **Ollama** | Loads and runs a model on your computer | It does not read a repo, edit files, or run tests by itself |
 | **OpenRouter** | Routes one API account to many cloud models and providers | It is not a local model or a terminal Coding Agent |
-| **OpenCode／Pi／Aider** | Coding Agents that read files, edit them, and run commands | They are not models; each still needs a local or cloud model |
+| **OpenCode/Pi/Aider** | Coding Agents that read files, edit them, and run commands | They are not models; each still needs a local or cloud model |
 | **Claude Code** | A Coding Agent built for Claude | [Ollama can also connect to Claude Code](https://docs.ollama.com/integrations/claude-code). Check that you selected a local model and that it supports the tools you need. |
 
 </div>
@@ -380,10 +384,10 @@ Let’s first distinguish what they are:
 <details markdown="1">
 <summary>Expand the main path: OpenCode＋Ollama</summary>
 
-In a terminal, open a practice repository and check that `git status` shows a clean working tree. Start Ollama, then install and open OpenCode. If OpenCode is installed, run only the second line.
+In a terminal, open a practice repository and check that `git status` shows a clean working tree. Start Ollama, then install and open OpenCode. If OpenCode is installed, run only the second line. In Windows PowerShell, install [Node.js](https://nodejs.org/) first and replace the first line with `npm install -g @opencode/cli`.
 
 ```bash
-curl -fsSL https://opencode.ai/install | bash
+curl -fsSL https://opencode.ai/v2/install | bash
 opencode
 ```
 
@@ -399,9 +403,9 @@ Success criteria: only README has been modified, diff meets the requirements, an
 </details>
 
 <details markdown="1">
-<summary>Expand the Aider alternative, Pi／OpenRouter options, and troubleshooting</summary>
+<summary>Expand the Aider alternative, Pi/OpenRouter options, and troubleshooting</summary>
 
-Aider officially recommends using `aider-install`, and Ollama model prefix uses `ollama_chat/`:
+First [activate the virtual environment](setup-guide.en.md#stage-3). Aider recommends installing it with `aider-install`. Put `ollama_chat/` in front of an Ollama model name:
 
 ```bash
 python -m pip install aider-install
@@ -413,7 +417,7 @@ Other options:
 
 - [Pi](https://github.com/earendil-works/pi) is an extensible Agent harness and Coding Agent. It inherits the user's permissions by default, so use a separate sandbox or container for sensitive projects.
 - [OpenRouter](https://openrouter.ai/docs/quickstart) provides one API for many cloud models and providers. It may cost money, and data handling depends on the provider you select.
-- The [Complete CLI Agent Guide](cli-agents-guide.en.md) explains when to choose Claude Code, OpenCode, Pi, Aider, OpenRouter, or a local runtime.
+- The [CLI agents guide](cli-agents-guide.en.md) explains when to choose Claude Code, OpenCode, Pi, Aider, OpenRouter, or a local runtime.
 
 FAQ:
 
@@ -424,7 +428,7 @@ FAQ:
 | Ollama model not found | Run `ollama list` and make sure the tag is exactly `gemma4:e4b` |
 | Slow answer or out of memory | Use `gemma4:e2b` instead and narrow the task and context |
 | Agent changed too many files | Stop immediately and inspect `git diff`; shrink the task to one change in one file |
-| Tool calling is unstable | Use a Stage 3 model that officially supports tool calling |
+| Tool calling is unstable | Use a model that C1 suggests and that officially supports tool calling |
 
 </div>
 
@@ -442,7 +446,7 @@ These are the fact sources for the instructions above. You do not need to read t
 
 | Source | What to see first | Editor's Rating |
 |:---|:---|:---|
-| [Claude Code — Skills](https://code.claude.com/docs/en/slash-commands) | Path, triggering method and live change detection | ⭐⭐⭐⭐⭐ |
+| [Claude Code — Skills](https://code.claude.com/docs/en/skills) | Path, triggering method and live change detection | ⭐⭐⭐⭐⭐ |
 | [MCP Python SDK v2 — What’s new](https://github.com/modelcontextprotocol/python-sdk/blob/main/docs/whats-new.md) | Differences between `MCPServer` import and v1→v2 | ⭐⭐⭐⭐⭐ |
 | [Anthropic Skills](https://github.com/anthropics/skills) | Skill structure and file skill authorization | ⭐⭐⭐⭐⭐ |
 | [Google — NotebookLM is now Gemini Notebook](https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/) | The new product name and what remains available | ⭐⭐⭐⭐⭐ |
@@ -458,9 +462,9 @@ These are the fact sources for the instructions above. You do not need to read t
 The rating measures teaching usefulness in this project. It is not a GitHub star count or a permanent score.
 
 <table align="center">
-  <thead><tr><th scope="col">Category</th><th scope="col">Project／resource</th><th scope="col">Use it to</th><th scope="col">Limitation</th><th scope="col">Rating</th></tr></thead>
+  <thead><tr><th scope="col">Category</th><th scope="col">Project/resource</th><th scope="col">Use it to</th><th scope="col">Limitation</th><th scope="col">Rating</th></tr></thead>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Skills</th><td><a href="https://agentskills.io">Agent Skills standard</a></td><td>Understand the skill format shared across tools</td><td>Each product still has its own expansion field</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Skills</th><td><a href="https://agentskills.io">Agent Skills standard</a></td><td>Understand the skill format shared across tools</td><td>Each product still has its own expansion field</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
     <tr><td><a href="https://github.com/anthropics/skills">skills</a></td><td>Read mature skill examples</td><td>Each of the four document skills includes an Apache-2.0 license</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
   </tbody>
   <tbody>
@@ -468,8 +472,8 @@ The rating measures teaching usefulness in this project. It is not a GitHub star
     <tr><td><a href="https://github.com/modelcontextprotocol/python-sdk">MCP Python SDK</a></td><td>Use Python to write server/client</td><td>Note that v1 and v2 teaching cannot be mixed</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Documents</th><td><a href="https://github.com/anthropics/skills/tree/main/skills/docx">Anthropic DOCX skill</a></td><td>Study a complex document Skill</td><td>Check its license and runtime requirements first</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/anthropics/skills/tree/main/skills/xlsx">Anthropic XLSX skill</a></td><td>Learn spreadsheet analysis and output process</td><td>Finished products still need to be checked with spreadsheet software</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Documents</th><td><a href="https://github.com/anthropics/skills/tree/main/skills/docx">Anthropic DOCX skill</a></td><td>Study a complex document Skill</td><td>Covers one file type, so one star fewer than the whole skills repository above. First check its license and what it needs to run</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="https://github.com/anthropics/skills/tree/main/skills/xlsx">Anthropic XLSX skill</a></td><td>Learn spreadsheet analysis and output process</td><td>One star fewer for the same reason. Finished products still need to be checked with spreadsheet software</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Gemini Notebook</th><td><a href="https://github.com/teng-lin/notebooklm-py">notebooklm-py</a></td><td>Add sources, ask questions, and export artifacts in batches</td><td>Unofficial; its unpublished API may change</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
@@ -478,14 +482,16 @@ The rating measures teaching usefulness in this project. It is not a GitHub star
   <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Zotero</th><td><a href="https://github.com/WenyuChiou/zotero-skills">zotero-skills</a></td><td>Search and organize Zotero from an Agent</td><td>Always preview before writing</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
     <tr><td><a href="https://github.com/WenyuChiou/research-hub">research-hub</a></td><td>Connect Zotero, Obsidian, and a research workflow</td><td>More advanced than a single recipe</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/MuiseDestiny/zotero-gpt">zotero-gpt</a></td><td>Chat while reading inside Zotero</td><td>A Zotero plugin follows a different path from an external Agent</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
+    <tr><td><a href="https://github.com/MuiseDestiny/zotero-gpt">zotero-gpt</a></td><td>Chat while reading inside Zotero</td><td>A Zotero plugin follows a different path from an external Agent</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Local/CLI</th><td><a href="https://github.com/anomalyco/opencode">OpenCode</a></td><td>Change programs with local or cloud models</td><td>Check provider and permission settings first</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Local/CLI</th><td><a href="https://github.com/anomalyco/opencode">OpenCode</a></td><td>Change programs with local or cloud models</td><td>Check provider and permission settings first</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
     <tr><td><a href="https://github.com/earendil-works/pi">Pi</a></td><td>Extensible coding harness/CLI</td><td>No built-in permission isolation by default</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/Aider-AI/aider">Aider</a></td><td>Pair-program with a Git-centered workflow</td><td>Small local models may not code well enough</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="https://github.com/Aider-AI/aider">Aider</a></td><td>Pair-program with a Git-centered workflow</td><td>Small local models may not code well enough</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
   </tbody>
 </table>
+
+<small>Licenses of the four document skills checked · 2026-12-23 UTC</small>
 
 ## ✅ Completion check and next stop
 
@@ -495,4 +501,4 @@ The rating measures teaching usefulness in this project. It is not a GitHub star
 - [ ] I know whether I'm using the official feature or Community Integration.
 - [ ] Any write or bulk changes have preview, diff or manual approval.
 
-Then return to [Stage 5](../stages/05-claude-code-ecosystem.en.md) to choose the next skill. To find more tools, open the [MCP／Skills Catalog](mcp-skills-catalog.en.md).
+Then return to [B4](../stages/05-claude-code-ecosystem.en.md) to choose the next skill. To find more tools, open the [MCP / Skills catalog](mcp-skills-catalog.en.md).

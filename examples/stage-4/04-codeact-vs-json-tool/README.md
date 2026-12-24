@@ -2,37 +2,43 @@
   <strong>繁體中文</strong> | <a href="./README.zh-Hans.md">简体中文</a> | <a href="./README.en.md">English</a>
 </div>
 
-# 練習 4：CodeAct vs JSON tool（Smolagents）
+# 練習 4：讓它寫程式，還是只准用工具？（Smolagents）
 
-對應 [Stage 4 — Workflow Graph 與 Agent 框架](../../../stages/04-agent-frameworks.md) 練習 4。
-> 🎓 **學習模式**：先執行提供的 `starter.py`（`python starter.py`），再只改一個小地方，然後重新執行既有測試 `python test.py`。如果測試失敗，就撤銷或修正這一個改動，再試一次。不需要改名檔案，也不需要整份解答重寫。完整方法看 [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md)。
+對應 [C3 — Workflow Graph 與 Agent 框架](../../../stages/04-agent-frameworks.md) 練習 4。
+> 🎓 在專案的 `examples/stage-4/04-codeact-vs-json-tool` 資料夾開終端機，照下面的指令裝好套件，先執行離線測試。只改一個地方，再重新執行測試。檔案不需要改名，也不需要整份重寫。想看模型怎麼回答，再啟動本機模型。[怎麼用這份教材](../../../docs/HOW_TO_USE.md)
 
-> 📚 **想要 chapter-length 深入版？** 本 folder 的 starter 是 illustrative 版、聚焦核心 pattern + 兩條 SDK path，不是進階深度教材。深度教材推薦：
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ 中文圈最完整、章節式 + 16 種 production 能力。**本練習對應 hello-agents 的 CodeAct vs JSON tool 章節**
-> - [Smolagents 官方 cookbook](https://github.com/huggingface/smolagents/tree/main/examples) + [QuantaLogic/quantalogic](https://github.com/quantalogic/quantalogic)（另一個 CodeAct framework）
-> - 完整 references 見 [Stage 4 精選 Projects](../../../stages/04-agent-frameworks.md#-精選-projects)
+> 📚 **想學得更深？** 這裡只示範重點。想看分章節的教材，可以接著讀：
+>
+> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章節的中文教材。**用 JSON 呼叫工具，讀第七章的 7.4.5 節（FunctionCallAgent）；CodeAct 看下一個連結**
+> - [Smolagents 官方範例](https://github.com/huggingface/smolagents/tree/main/examples)
+> - 更多教材看 [C3 精選 Projects](../../../stages/04-agent-frameworks.md#-精選-projects)
 
 
-## 兩種 agent action 路線對照
+<a id="兩種-agent-action-路線對照"></a>
+## 兩種做法差在哪裡
 
-| 路線 | 怎麼 act | 範例 framework |
+| 做法 | 模型怎麼請求做事 | 哪些框架這樣做 |
 |---|---|---|
-| **JSON tool** | LLM 回 `{"name": "tool_x", "arguments": {...}}` | OpenAI function calling、LangGraph、CrewAI |
-| **CodeAct** | LLM 寫 Python code、直接執行 | HuggingFace Smolagents |
+| **JSON tool** | 回一段 JSON：`{"name": "tool_x", "arguments": {...}}` | OpenAI function calling、LangGraph、CrewAI |
+| **CodeAct** | 直接寫一段 Python，由框架執行 | Hugging Face Smolagents |
 
 **這次改用 CodeAct 計算人口比例。** 對照練習 1 和 3，看看讓模型寫程式和讓它用 JSON 呼叫工具有什麼不同。
 
-## 怎麼跑 — 兩條路徑
+<a id="怎麼跑--兩條路徑"></a>
+## 怎麼跑 — 兩種版本
 
 > ⚠️ **每個練習都要有自己的 Python 3.11 `.venv`。** 這題還需要 Docker；不要把模型產生的程式碼直接放到主機執行。這個示範容器仍可能連網，所以裡面不要放密碼或私密資料。
 
-### Path A（默認、本機免費）
+<a id="path-a默認本機免費"></a>
+### 本機版（預設、免費）
+
+先打開 Ollama。需要手動啟動時，**另開一個終端機**執行 `ollama serve`，讓那個視窗保持開著，再回到原來的視窗。
 
 ```powershell
-py -3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe test.py
 ollama pull qwen2.5:3b
-ollama serve
 docker version
 .\.venv\Scripts\python.exe test_docker_smoke.py
 .\.venv\Scripts\python.exe starter.py
@@ -40,96 +46,103 @@ docker version
 
 預算：模型 API 是 **$0**；本機硬體、電力與 Docker 資源仍有成本。小模型可能需要更多修正步驟，所以程式把 `max_steps` 限制為 4。
 
-### Path B（Anthropic、比較雲端結果）
+<a id="path-banthropic比較雲端結果"></a>
+### 雲端版（Anthropic、拿來比較）
 
 ```powershell
 $env:ANTHROPIC_API_KEY="sk-ant-..."
 .\.venv\Scripts\python.exe starter_anthropic.py
 ```
 
-預設固定型號：`anthropic/claude-haiku-4-5-20251001`。單次 2,000 input + 1,000 output tokens 的例子為 `$0.007`；CodeAct 可能多輪呼叫，因此先設供應商支出上限 **$0.10**。實際費用看 tokens 與步數。
+預設固定型號：`anthropic/claude-haiku-4-5-20251001`。一次請求用 2,000 個輸入、1,000 個輸出 tokens，費用是 `$0.007`。CodeAct 可能呼叫好幾次，所以先把供應商的花費上限設為 **$0.10**。實際費用看 tokens 和步數。
 
 <details markdown="1">
 <summary>macOS／Linux 指令與查核資訊</summary>
 
 ```bash
-python3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 ./.venv/bin/python -m pip install -r requirements.txt
-export ANTHROPIC_API_KEY="sk-ant-..."
 docker version
 ./.venv/bin/python test.py
 ./.venv/bin/python test_docker_smoke.py
+ollama pull qwen2.5:3b
+./.venv/bin/python starter.py
+
+# 只有想比較 Claude 時才需要下面兩行
+export ANTHROPIC_API_KEY="sk-ant-..."
+./.venv/bin/python starter_anthropic.py
 ```
 
 價格公式：`input_tokens / 1,000,000 × $1 + output_tokens / 1,000,000 × $5`。
 
 官方來源：[Secure code execution](https://huggingface.co/docs/smolagents/tutorials/secure_code_execution)｜[Python executors](https://huggingface.co/docs/smolagents/reference/python_executors)｜[Docker port publishing](https://docs.docker.com/engine/network/port-publishing/)｜[Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing)
 
-<small>套件、model ID、價格與官方連結查核：2026-08-28 UTC。</small>
+<small>套件、模型型號、價格與官方連結查核：2026-08-28 UTC。</small>
 </details>
 
 ## 不花錢驗證程式邏輯
 
 ```powershell
-.\.venv\Scripts\python.exe test.py # AST、JSON allowlist、loopback 控制埠與資源限制
-.\.venv\Scripts\python.exe test_anthropic.py # Anthropic 設定 + 相同安全邊界
+.\.venv\Scripts\python.exe test.py # 只放行四則運算和指定的工具，並檢查容器的限制
+.\.venv\Scripts\python.exe test_anthropic.py # 雲端版的設定，安全限制相同
 ```
 
-這兩個離線測試**不會**執行模型產生的程式碼，也不需要 Docker daemon。`test_docker_smoke.py` 是另外一個手動 smoke test：它真的啟動 Jupyter executor，確認主機控制通道可用，而且控制埠只綁在 `127.0.0.1`；先讓 `docker version` 成功再跑。它不會假裝容器不能連網。
+這兩個離線測試**不會**執行模型寫的程式碼，也不需要開 Docker。`test_docker_smoke.py` 要自己動手跑：它會真的啟動容器，確認主機連得上，而且控制用的連接埠只開給自己的電腦（`127.0.0.1`）。先確定 `docker version` 成功再跑。這個容器還是可以上網，測試通過不代表它已經斷網。
 
 ## CodeAct 是怎麼運作的
 
-LLM 不回 JSON、而是**回 Python code block**：
+模型不回 JSON，而是**回一段 Python 程式碼**：
 
 ````
-（user）Find Taipei population, divide by NYC, give ratio.
+（你）Find Taipei population, divide by NYC, give ratio.
 
-（LLM 回應）
+（模型回答）
 ```python
 pop_taipei = lookup_fact(query="Taipei population") # 2602000
 pop_nyc = lookup_fact(query="New York population") # 8336000
-ratio = calculator(expression=f"{pop_taipei}/{pop_nyc}") # 0.3122
+ratio = calculator(expression=f"{pop_taipei}/{pop_nyc}") # 0.3121
 print(ratio)
 ```
 
-（Smolagents 執行這段 code、把 print 結果接回去給 LLM 繼續）
+（Smolagents 執行這段程式碼，把 print 的結果交回給模型）
 ````
 
-這份範例明確使用 Docker executor。Jupyter 控制埠只綁到主機的 `127.0.0.1`，並移除 Linux capabilities、禁止提權與 pickle，再限制記憶體、process 數與 agent 步數。一般 Docker bridge **仍可能讓容器連到外部網路或主機服務**，所以這只是受控教學示範，不是 production sandbox。需要執行不可信程式碼時，還要加真正的 egress／host 防火牆，或改用有正式隔離邊界的遠端 sandbox。
+這份範例把程式碼放進 Docker 容器執行，並加上幾道限制。控制用的連接埠只開給自己的電腦（`127.0.0.1`）；多餘的系統權限都拿掉，也不能提升權限；記憶體、程序數和步數都有上限。但是容器**仍可能連到外部網路，或主機上的其他服務**，所以它只適合練習，不能直接拿去上線。真的要執行來路不明的程式碼，還要用防火牆擋住對外連線，或改用專門隔離的遠端沙箱。
 
 ## CodeAct vs JSON tool 對照
 
-| 維度 | JSON tool | CodeAct |
+| 比什麼 | JSON tool | CodeAct |
 |---|---|---|
-| LLM 輸出形式 | 結構化 JSON | Python 程式碼 |
-| 變數綁定 | LLM 要自己記得 / 重複呼叫 | 自然有 variable（`pop_taipei = ...`） |
-| 多步運算 | 每步一次 LLM call | 一次寫好幾行 code |
-| 一輪 token 數 | 較少 | 較多（code 較長） |
-| 對小 model | 較友善（穩定的 JSON） | 較吃力（要產正確 Python） |
-| Debug 友善 | tool call 看得清楚 | 看 code execution log |
-| 安全考量 | allowlist + 參數驗證 | 不可信程式碼，必須隔離、限權、限資源 |
-| 哪些題目擅長 | 單步、邊界明確 | 多步運算、需要中間 variable |
+| 模型回什麼 | 一段 JSON | 一段 Python |
+| 怎麼記住中間結果 | 靠模型自己記，不然就再查一次 | 存進變數（`pop_taipei = ...`） |
+| 要算好幾步時 | 每一步問一次模型 | 一次寫好幾行 |
+| 每一輪的 tokens | 較少 | 較多，因為程式碼比較長 |
+| 小模型做得來嗎 | 比較容易，格式固定 | 比較難，要寫出能跑的 Python |
+| 出錯時看哪裡 | 每次工具呼叫的內容 | 程式碼的執行紀錄 |
+| 安全 | 只准用列出的工具，並檢查參數 | 當成不可信的程式碼：要隔離、限制權限和資源 |
+| 適合 | 一步就好、範圍清楚的事 | 要算好幾步、要用到中間結果的事 |
 
-**HuggingFace 的觀點**：CodeAct 更貼近「人類怎麼解問題」——你也是用變數記中間結果、不是每步都重新查。
+**Hugging Face 的理由**：程式碼可以把幾個動作組在一起重複使用，也能把前一步的結果存起來，交給下一步。
 
-## 兩個 path 觀察重點
+<a id="兩個-path-觀察重點"></a>
+## 兩種版本的觀察重點
 
-| 觀察項 | Anthropic Claude haiku | Ollama qwen2.5:3b |
+| 看什麼 | Anthropic Claude haiku | Ollama qwen2.5:3b |
 |---|---|---|
-| 產出可執行 Python | 用相同測試題量測 | 用相同測試題量測 |
-| 變數命名 / 重用 | 看 execution log | 看 execution log |
-| 比例是否算對 | 驗證最終值 | 驗證最終值 |
-| 步數 | 由 `max_steps=4` 限制 | 由 `max_steps=4` 限制 |
-| 模型 API 成本 | 依 tokens 與步數 | $0 |
+| 寫的 Python 能不能跑 | 用同一組測試題 | 用同一組測試題 |
+| 有沒有重複使用變數 | 看執行紀錄 | 看執行紀錄 |
+| 比例算對了嗎 | 核對最後的數字 | 核對最後的數字 |
+| 做了幾步 | 最多 4 步（`max_steps=4`） | 最多 4 步（`max_steps=4`） |
+| 模型 API 費用 | 看 tokens 和步數 | $0 |
 
-**punchline**：CodeAct 比 JSON tool 多了一個「執行程式碼」的風險面。不要先假設哪個模型或路線較好；用相同任務比較成功率、步數、成本與安全邊界。
+**這題的重點**：CodeAct 會執行模型寫的程式碼，所以比 JSON 工具多一種風險。先別猜哪個模型或做法比較好，用相同的任務比較成功率、步數、成本和安全限制。
 
 ## 常見坑
 
-- **`@tool` 函式 docstring 是 prompt 的一部分**：Smolagents 把 docstring 當 tool description 給 LLM 看。**docstring 沒寫好、LLM 不知道何時用這 tool**
-- **把 Docker 當完整 sandbox**：錯。這份範例只縮小權限並把控制埠綁在 loopback；上線前還要做映像、權限、egress、host access、資源與記錄審查
-- **`max_steps` 不夠**：先看錯在哪一步，不要只把數字調大；較大上限會增加費用與 loop 風險
-- **模型程式碼有 syntax error**：Smolagents 可以把錯誤接回模型修正，但會增加步數；是否換模型要看評測結果
+- **函式的說明文字（docstring）也是提示**：Smolagents 會把 `@tool` 函式的 docstring 交給模型看。寫得不清楚，模型就不知道什麼時候該用它
+- **以為放進 Docker 就安全了**：這份範例只是縮小權限。上線前還要檢查容器裡裝了什麼、有哪些權限、連得到哪裡、資源上限和執行紀錄
+- **`max_steps` 不夠用**：先看卡在哪一步，不要只把數字調大。上限越高越花錢，也越可能一直繞圈
+- **模型寫的程式有語法錯誤**：Smolagents 會把錯誤交回給模型改，但會多用幾步。要不要換模型，看測試結果再決定
 
 ## 想看更聰明的答案？
 
@@ -138,9 +151,11 @@ $env:MODEL="anthropic/claude-sonnet-5"; .\.venv\Scripts\python.exe starter_anthr
 $env:MODEL="qwen2.5:7b"; .\.venv\Scripts\python.exe starter.py
 ```
 
+`MODEL` 會一直留在這個終端機。想換回預設，執行 `Remove-Item Env:MODEL`。macOS／Linux 用 `export MODEL="qwen2.5:7b"` 設定，用 `unset MODEL` 換回預設。
+
 ## 延伸
 
-- **加更多 tools**：`@tool` 裝飾函式即自動 wrap、Smolagents 自動拿 docstring 當 description
-- **改 ToolCallingAgent**：Smolagents 也有非 CodeAct 的 `ToolCallingAgent`、用 JSON tool 路線。對照看
-- **接 Hugging Face Hub**：用現行 `InferenceClientModel` 呼叫 HF inference（不必本機 Ollama）
-- **看 [Anthropic Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents)**：Anthropic 的觀點是兩條路線都合理、看任務
+- **多加幾個工具**：在函式上面加 `@tool` 就好，Smolagents 會自己讀 docstring 當說明
+- **換成 `ToolCallingAgent`**：Smolagents 也能用 JSON 呼叫工具，拿同一題比一次
+- **改用 Hugging Face 的線上模型**：用 `InferenceClientModel`，就不必在自己的電腦跑 Ollama
+- **看 [Anthropic Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents)**：Anthropic 建議先用最簡單的做法，真的需要才加複雜度

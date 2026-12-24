@@ -113,7 +113,7 @@ def test_readme_mirrors_and_reader_contract() -> None:
         canonical_urls = urls_in(texts[0])
         parity_values = ("Python 3.11", "$0", "$0.007", spec["budget_cap"], "2026-08-28 UTC", spec["model_id"])
         for readme, text in zip(README_NAMES, texts):
-            require("py -3.11 -m venv .venv" in text, f"{name}/{readme}: Python 3.11 venv creation missing")
+            require("uv venv --python 3.11 --seed .venv" in text, f"{name}/{readme}: Python 3.11 venv creation missing")
             require(r".\.venv\Scripts\python.exe -m pip install -r requirements.txt" in text, f"{name}/{readme}: PowerShell-first isolated install missing")
             require(text.index(r".\.venv\Scripts\python.exe -m pip install -r requirements.txt") < text.index(r".\.venv\Scripts\python.exe test.py"), f"{name}/{readme}: install must precede offline test")
             require(text.count(".venv") >= 5 and "requirements.txt" in text, f"{name}/{readme}: per-folder environment guidance missing")

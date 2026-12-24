@@ -32,7 +32,11 @@ REQUIRED_PAGE_IDS = {
     "readme",
     *(f"stage-{number:02d}" for number in range(9)),
     "stage-07-5",
+    "stage-tools-and-skills",
+    "harness-and-loop",
+    "review-and-trim",
     "cli-a1",
+    "cli-code-and-test",
     "cli-a2",
     "cli-a3",
     "role-everyday-user",
@@ -63,6 +67,12 @@ REMOTE_MARKDOWN_IMAGE_RE = re.compile(
 REMOTE_HTML_IMAGE_RE = re.compile(
     r"<img\b[^>]*\bsrc\s*=\s*([\"'])https?://.*?\1[^>]*>",
     re.IGNORECASE | re.DOTALL,
+)
+# The badge that opens the site carries translated words in its address. Only these three count
+# as one. Every other badge, such as the license, must be the same in each language.
+SITE_BADGE_RE = re.compile(
+    r"(?<=^https://img\.shields\.io/badge/)(?:線上閱讀-立即開始|在线阅读-立即开始|docs-start_reading)-"
+    r"(?=2ea44f\?style=flat$)"
 )
 LOCAL_BANNER_IMAGE_RE = re.compile(
     r'(?P<embed>!\[[^\]\n]*\]\()'
@@ -124,11 +134,11 @@ def localized_path(canonical: PurePosixPath, locale: str) -> PurePosixPath:
 def _external_urls(text: str, source: str) -> set[str]:
     visible = strip_code_blocks(text, source=source)
     urls = {match.group(0).rstrip(".,;:!?") for match in URL_RE.finditer(visible)}
-    # The README animation controls live on the matching localized about page.
-    # Treat only those exact site destinations as equivalent for mirror parity.
+    # Each README opens the site and its about page in its own language, and the badge
+    # that leads there is translated. Treat only those exact addresses as equivalent.
     site = "https://wenyuchiou.github.io/awesome-agentic-ai-zh/"
-    localized_about = {f"{site}{locale}/about/" for locale in ("en", "zh-Hans")}
-    return {f"{site}about/" if url in localized_about else url for url in urls}
+    same = {f"{site}{locale}/{page}": site + page for locale in ("en", "zh-Hans") for page in ("", "about/")}
+    return {same.get(url, SITE_BADGE_RE.sub("", url)) for url in urls}
 
 
 def _heading(text: str, source: str) -> str:

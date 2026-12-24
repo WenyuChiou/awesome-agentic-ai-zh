@@ -2,9 +2,9 @@
   <strong>繁體中文</strong> | <a href="./README.zh-Hans.md">简体中文</a> | <a href="./README.en.md">English</a>
 </div>
 
-# 練習 1：Embeddings 與相似內容搜尋
+# 練習 1：從 100 句話找出意思最接近的 5 句
 
-← 回到 [Stage 6 — Memory & RAG](../../../stages/06-memory-rag.md#練習-1embeddings)
+← 回到 [C2 — 查資料、記偏好](../../../stages/06-memory-rag.md#練習-1embeddings)
 
 想像你把每句話放到一張大地圖上。意思接近的句子會站得比較近。**Embedding（嵌入向量）**，就是每句話在這張地圖上的數字座標。
 
@@ -31,7 +31,10 @@
 
 <sub>資料查核：2026-08-30 UTC。</sub>
 
-## ▶️ 先直接跑 Path A（本機、免費）
+<a id="-先直接跑-path-a本機免費"></a>
+## ▶️ 先直接跑本機版（免費）
+
+在專案最外層開終端機，先[啟用 `.venv`](../../../resources/setup-guide.md#stage-3)，再輸入 `cd examples/stage-6/01-embeddings`。接著貼上指令。
 
 ```powershell
 pip install -r requirements.txt
@@ -41,13 +44,15 @@ python starter.py
 第一次執行會下載 `sentence-transformers/all-MiniLM-L6-v2`。模型在你的電腦執行，API 費用是 **$0**。
 
 <details markdown="1">
-<summary>Path B（雲端 embedding，OpenAI）</summary>
+<summary>雲端版（OpenAI embedding）</summary>
 
 ```powershell
 pip install -r requirements.txt
 $env:OPENAI_API_KEY = Read-Host "OpenAI API key"
 python starter_anthropic.py
 ```
+
+一行一行執行。macOS／Linux 把第二行換成 `read -s OPENAI_API_KEY && export OPENAI_API_KEY`，貼上金鑰再按 Enter。畫面不會顯示你貼的字，這是正常的。
 
 Anthropic 目前沒有自家的 embedding API；[Anthropic 官方 embedding 指南](https://platform.claude.com/docs/en/build-with-claude/embeddings)以 Voyage AI 為主要示例。這份入門程式用 OpenAI，讓你能跟本機結果做簡單對照。
 
@@ -61,7 +66,7 @@ Anthropic 目前沒有自家的 embedding API；[Anthropic 官方 embedding 指�
 
 </details>
 
-**Stage 06 總預算**：五個 Path A 全部跑完，API 費用仍是 **$0**（不含下載、磁碟與電費）。選跑雲端 Path 時，費用依 embedding／輸入／輸出 token 實際用量計算；先設小額帳戶上限，成功跑一次就停。
+**C2 總預算**：五題的本機版全部跑完，API 費用仍是 **$0**（不含下載、磁碟與電費）。選跑雲端版時，費用依 embedding／輸入／輸出 token 實際用量計算；先設小額帳戶上限，成功跑一次就停。
 
 ## ✅ 不下載模型也能驗證
 
@@ -97,4 +102,4 @@ top_idx = np.argsort(-sims)[:top_k]
 
 </details>
 
-下一步：把向量放進 [練習 2：Vector DB](../02-vector-db/README.md)，不必每次從頭比較全部句子。
+下一步：做[練習 2：存進向量資料庫，按意思找](../02-vector-db/README.md)，不必每次從頭比較全部句子。

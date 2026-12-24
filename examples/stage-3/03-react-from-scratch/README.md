@@ -2,51 +2,57 @@
   <strong>繁體中文</strong> | <a href="./README.zh-Hans.md">简体中文</a> | <a href="./README.en.md">English</a>
 </div>
 
-# 練習 3：從零實作 ReAct（不用 framework）
+# 練習 3：自己寫迴圈，查完再算（ReAct）
 
-對應 [Stage 3 — 工具使用與第一個 Agent Loop](../../../stages/03-tool-use-and-hello-agent.md) 練習 3。
-> 🎓 **學習模式**：先執行提供的 `starter.py`（`python starter.py`），再只改一個小地方，然後重新執行既有測試 `python test.py`。如果測試失敗，就撤銷或修正這一個改動，再試一次。不需要改名檔案，也不需要整份解答重寫。完整方法看 [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md)。
+對應 [C1 — 工具使用與第一個 Agent Loop](../../../stages/03-tool-use-and-hello-agent.md) 練習 3。
+> 🎓 在專案最外層開終端機，先[啟用 `.venv`](../../../resources/setup-guide.md#stage-3)，再輸入 `cd examples/stage-3/03-react-from-scratch`。照下面的指令裝好套件，先執行離線測試。只改一個地方，再重新執行測試。檔案不需要改名，也不需要整份重寫。想看模型怎麼回答，再啟動本機模型。[怎麼用這份教材](../../../docs/HOW_TO_USE.md)
 
 > 📚 **第一次讀程式，先找三個地方。** 助手怎麼請求使用工具？程式怎麼把結果交回去？迴圈什麼時候會停？
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ 中文圈最完整、章節式 + 16 種 production 能力。**本練習對應 hello-agents 的 ReAct 章節（搭配 [`learn_version` 分支](https://github.com/jjyaoao/HelloAgents/tree/learn_version)）**
-> - [ReAct 原論文](https://arxiv.org/abs/2210.03629)（Yao et al. 2022 第 3 節） + [pguso/ai-agents-from-scratch](https://github.com/pguso/ai-agents-from-scratch)（本機 LLM 從零實作）
-> - 完整 references 見 [Stage 3 精選 Projects](../../../stages/03-tool-use-and-hello-agent.md#-精選-projects)
+>
+> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章節的中文教材。**這一題對應第四章的 4.2 節（ReAct），程式可以對照 [`learn_version` 分支](https://github.com/jjyaoao/HelloAgents/tree/learn_version)**
+> - [ReAct 原論文](https://arxiv.org/abs/2210.03629)（Yao et al. 2022 第 3 節） + [pguso/ai-agents-from-scratch](https://github.com/pguso/ai-agents-from-scratch)（用本機模型從零做起）
+> - 更多教材看 [C1 精選 Projects](../../../stages/03-tool-use-and-hello-agent.md#-精選-projects)
 
 
 ## 為什麼從零寫
 
-**ReAct（Reasoning + Acting）**讓助手一邊判斷、一邊行動。每做完一步，先看結果，再決定下一步。
+**ReAct**（Reasoning + Acting）讓助手一邊判斷、一邊行動。每做完一步，先看結果，再決定下一步。
 
 ```
 while not done:
-    thought = LLM 看完目前 context、講出下一步要做什麼
-    action = LLM 呼叫一個 tool
-    observation = tool 執行結果、餵回去給 LLM
+    thought = 模型看完到目前為止的對話，說出下一步要做什麼
+    action = 模型請求用一個工具
+    observation = 工具的結果，交回給模型
 ```
 
-LangGraph / CrewAI 把這個 loop 藏起來了。你**自己寫過一次**才知道：
+C3 會用到的框架（LangGraph、CrewAI）把這個迴圈包起來了。**自己寫過一次**，才知道：
 
-- 為什麼 messages array 一直長
-- tool_use_id 跟 tool_result 怎麼配對
-- stop_reason 為什麼是 `tool_use` 或 `end_turn`
-- max_iter 為什麼是 safety net
+- 為什麼 `messages` 這份對話紀錄越來越長
+- 工具結果怎麼靠編號對回原本的請求（本機版叫 `tool_call_id`，雲端版叫 `tool_use_id`）
+- 模型怎麼表示「還要用工具」或「答完了」（本機版看 `finish_reason`，雲端版看 `stop_reason`）
+- 為什麼一定要設 `max_iter` 這個次數上限
 
 先在 `react_loop` 裡找到 `max_iter`，看看用完最後一次機會時，程式會回傳什麼。
 
-## 怎麼跑 — 兩條路徑
+<a id="怎麼跑--兩條路徑"></a>
+## 怎麼跑 — 兩種版本
 
-### Path A（默認、本機免費）
+<a id="path-a默認本機免費"></a>
+### 本機版（預設、免費）
+
+先打開 Ollama。需要手動啟動時，**另開一個終端機**執行 `ollama serve`，讓那個視窗保持開著，再回到原來的視窗。
 
 ```powershell
 pip install -r requirements.txt
+python test.py
 ollama pull qwen2.5:3b
-ollama serve
 python starter.py
 ```
 
 預算：**$0 API 費用**；不包含硬體、記憶體與電力成本。
 
-### Path B（Anthropic、雲端比較）
+<a id="path-banthropic雲端比較"></a>
+### 雲端版（Anthropic、拿來比較）
 
 ```powershell
 pip install -r requirements.txt
@@ -54,68 +60,75 @@ $env:ANTHROPIC_API_KEY = "your-key"
 python starter_anthropic.py
 ```
 
+macOS／Linux 把第二行換成 `export ANTHROPIC_API_KEY="your-key"`。
+
 預算：每次先保留 **$0.05**。實際費用依 `輸入 tokens × $1 / 1,000,000 + 輸出 tokens × $5 / 1,000,000` 計算，Tool Use 還會加入 prompt tokens；價格查核日：`2026-08-27`。
 
-預期看到（Path A、本機）：
+預期看到（本機版）。模型每次用的句子可能不同：
 
 ```
-❓ 問題：'台北人口' 除以 '紐約人口'、答案保留 4 位小數。
+❓ 問題：'台北人口' 除以 '紐約人口'、答案保留 4 位小數。（using Ollama qwen2.5:3b）
 ------------------------------------------------------------
-[step 0] thought: 我先查台北人口...
+[step 0] assistant: 我先查台北人口...
            tool: lookup_fact({'query': '台北人口'}) → 2602000
-[step 1] thought: 接著查紐約人口...
+[step 1] assistant: 接著查紐約人口...
            tool: lookup_fact({'query': '紐約人口'}) → 8336000
-[step 2] thought: 計算比例...
+[step 2] assistant: 計算比例...
            tool: calculator({'expression': '2602000 / 8336000'}) → 0.3121...
-[step 3] thought: 答案是 0.3122
+[step 3] assistant: 答案是 0.3121...
 ------------------------------------------------------------
-✅ 最終答案：台北人口除以紐約人口約 0.3122
+✅ 最終答案：台北人口除以紐約人口約 0.3121
    共 4 輪
-✅ 練習 3 通過 — ReAct loop 自己連用了 lookup_fact 跟 calculator
+✅ 練習 3 通過 — 你已用本機 qwen2.5:3b 跑通 ReAct + tool use、$0/run
 ```
 
-## 不花錢驗證程式邏輯（mock-based）
+<a id="不花錢驗證程式邏輯mock-based"></a>
+## 不花錢驗證程式邏輯
 
 ```powershell
-python test.py # 驗 Path A (Ollama) starter.py 邏輯
-python test_anthropic.py # 驗 Path B (Anthropic) starter_anthropic.py 邏輯
+python test.py # 測本機版 starter.py
+python test_anthropic.py # 測雲端版 starter_anthropic.py
 ```
 
-兩條 test 都用 `unittest.mock`、不打真 API、$0/run。Path A 用 OpenAI-compat response shape、Path B 用 Anthropic content blocks。
+兩支測試都用 `unittest.mock`，不會呼叫真的 API，費用是 $0。本機版的回應是 OpenAI 相容格式，雲端版是 Anthropic 的 content blocks。
 
-`test.py` 用 `unittest.mock.MagicMock` 取代 Anthropic client、塞固定 response、驗證你的 loop 邏輯。預期：
+`test.py` 不會連上 Ollama。它用 `unittest.mock.MagicMock` 換掉連線的那一段，拿寫好的回覆檢查你的迴圈。跑 `test.py` 會看到：
 
 ```
 ✅ test_calculator_basic
-✅ test_calculator_rejects_eval_injection
+✅ test_calculator_rejects_unsafe_expressions
 ✅ test_lookup_fact
 ✅ test_react_loop_single_tool_call
 ✅ test_react_loop_multi_step
 ✅ test_react_loop_respects_max_iter
 
-🎉 全部通過 — 你的 ReAct loop 邏輯正確
+🎉 all pass — 本機版 ReAct loop 邏輯正確
 ```
 
 ## 程式結構走查
 
-| 段 | 行 | 在做什麼 |
-|---|---|---|
-| `tool_calculator` | ~30-40 | 安全的計算器（whitelist 過濾、避免 `eval` 漏洞） |
-| `tool_lookup_fact` | ~42-50 | 假事實庫（教學用、避免依賴外部 API） |
-| `TOOLS_SPEC` | ~52-75 | tool schema 給 LLM 看 |
-| `TOOL_IMPL` | ~77-80 | name → callable 對應表（dispatch） |
-| `react_loop` | ~85-130 | 主迴圈、含 max_iter safety、`messages` 累積、tool result 接回去 |
+打開 `starter.py`，照這個順序找：
+
+| 段 | 在做什麼 |
+|---|---|
+| `tool_calculator` | 計算器。只收數字和 `+ - * /`，不用 `eval` |
+| `tool_lookup_fact` | 假的資料庫，不用連網 |
+| `TOOLS_SPEC` | 給模型看的工具說明 |
+| `TOOL_IMPL` | 工具名稱對應到哪個函式 |
+| `TOOL_FIELDS` | 每個工具只收哪個欄位 |
+| `execute_tool` | 先檢查名稱和參數，通過才執行 |
+| `react_loop` | 主迴圈。把工具結果放回 `messages`，到 `max_iter` 就停 |
 
 ## 常見坑
 
-1. **忘記把 assistant response 加進 messages**：下一輪 LLM 就看不到自己上一輪講過什麼、會 loop forever
-2. **tool_result 沒帶 `tool_use_id`**：LLM 無法配對哪個 result 對應哪個 call
-3. **`while True` 沒 max_iter**：tool 結果寫得不好、LLM 會無限呼叫；safety net 一定要設
-4. **未過濾的 eval**：不要把 model text 送進 `eval`，否則可能造成 RCE；不要靠字元 whitelist 或 `ast.literal_eval` 做算術。改用明確的 AST operator allowlist，並限制輸入長度、AST 深度、節點數與數字／結果大小。
+1. **忘記把模型的回答加進 `messages`**：下一輪模型看不到自己剛才請了什麼，就會一直重複同一步
+2. **工具結果沒帶編號**（`tool_call_id`，雲端版是 `tool_use_id`）：模型不知道這個結果是回答哪一次請求
+3. **`while True` 沒設 `max_iter`**：工具結果寫得不清楚，模型可能一直呼叫，所以一定要設上限
+4. **把模型寫的算式直接交給 `eval`**：`eval` 什麼程式碼都會執行，別人可能藉此控制你的電腦（遠端程式碼執行，RCE）。只擋幾個字元不夠，`ast.literal_eval` 也不是用來算數的。這裡的 `calculator` 只放行加減乘除，還限制算式長度、括號層數、步驟數和數字大小
 
 ## 想看更聰明的答案？
 
-預設用固定 ID `claude-haiku-4-5-20251001`。想比較 sonnet 時：
+預設用固定的型號 `claude-haiku-4-5-20251001`。想比較 Sonnet 時：
 
 ```powershell
 $env:MODEL = "claude-sonnet-5"; python starter_anthropic.py
@@ -123,9 +136,11 @@ $env:MODEL = "claude-sonnet-5"; python starter_anthropic.py
 
 或在 `starter_anthropic.py` 改 `MODEL = ...` 那行。
 
+`MODEL` 會一直留在這個終端機。想換回預設，執行 `Remove-Item Env:MODEL`。macOS／Linux 用 `export MODEL="claude-sonnet-5"` 設定，用 `unset MODEL` 換回預設。
+
 ## 延伸
 
-- **加更多 tool**：在 `TOOLS_SPEC` + `TOOL_IMPL` 補一個 entry 即可
-- **加 streaming**：把 `client.messages.create(...)` 換成 `with client.messages.stream(...) as s:`、邊跑邊印
-- **加 prompt cache**：在 `system=` 或 `tools=` 帶 `cache_control={"type":"ephemeral"}` 重複 call 省 90% token
+- **多加幾個工具**：在 `TOOLS_SPEC`、`TOOL_IMPL` 和 `TOOL_FIELDS` 各補一筆
+- **邊跑邊顯示（streaming）**：把 `client.messages.create(...)` 換成 `with client.messages.stream(...) as s:`，模型寫到哪，畫面就顯示到哪
+- **重複的內容先存起來（Prompt Caching）**：在 `system=` 或 `tools=` 加上 `cache_control={"type":"ephemeral"}`。重複送出的內容會比較便宜，token 數不會變少。Haiku 4.5 要 4,096 tokens 以上才會生效，這題的提示太短。做法看 [C4 的範例](../../stage-7/04-sdk-advanced/README.md)
 - **試用 [LangGraph](https://langchain-ai.github.io/langgraph/) 或 [Pydantic AI](https://ai.pydantic.dev/)**，看看框架會幫你處理迴圈裡的哪些步驟。

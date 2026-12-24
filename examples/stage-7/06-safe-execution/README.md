@@ -6,7 +6,7 @@
 
 你按下拒絕後，助手還會送出訊息嗎？這題不用模型，也不會真的寄信或修改外部資料。程式會把模擬動作記在本機的 JSON 檔，讓你核對哪些動作真的執行了。
 
-對應 [Stage 7 — Agent 上線工程：可測、可看、可停、可恢復](../../../stages/07-multi-agent-production.md) 核心練習 3。
+對應 [C4 — Agent 上線工程：可測、可看、可停、可恢復](../../../stages/07-multi-agent-production.md) 核心練習 3。
 
 ## 🎯 學習目標
 
@@ -18,10 +18,10 @@
 
 ## 先跑不花模型費的測試
 
-在這個資料夾開 PowerShell，直接複製：
+在專案的 `examples/stage-7/06-safe-execution` 資料夾開終端機，直接複製。Windows、macOS、Linux 都一樣：
 
 ```powershell
-py -3.11 test.py
+uv run --python 3.11 python test.py
 ```
 
 看到 `8/8 passed`，代表暫停、拒絕、核准、重開續跑、ledger 對帳、損壞狀態與「最多執行一次」都有離線測試。
@@ -31,7 +31,7 @@ py -3.11 test.py
 第一步只建立 checkpoint，**不執行假動作**：
 
 ```powershell
-py -3.11 starter.py start --action "publish draft" --key demo-001
+uv run --python 3.11 python starter.py start --action "publish draft" --key demo-001
 ```
 
 你會看到 `status` 是 `waiting_for_approval`。現在關掉終端機也沒關係；狀態在 `.cache/safe-execution-state.json`。
@@ -39,16 +39,25 @@ py -3.11 starter.py start --action "publish draft" --key demo-001
 第二步由人決定。核准：
 
 ```powershell
-py -3.11 starter.py resume --decision approve
+uv run --python 3.11 python starter.py resume --decision approve
 ```
 
-再次執行同一行，ledger 仍只有一筆 `demo-001`。這就是最小的 idempotency 證據。
+再次執行同一行，再打開執行紀錄（ledger）`.cache/safe-execution-ledger.json`，仍只有一筆 `demo-001`。這就是最小的 idempotency 證據。
 
-要練拒絕，先刪除這個練習自己建立的兩個 `.cache/safe-execution-*.json`，再用新 key start，最後執行：
+要練拒絕，先刪掉上一輪的進度檔。ledger 留著，才看得出有沒有多一筆。
 
 ```powershell
-py -3.11 starter.py resume --decision reject
+Remove-Item .cache\safe-execution-state.json
 ```
+
+macOS／Linux 用 `rm .cache/safe-execution-state.json`。再換一個新的 key，最後拒絕：
+
+```powershell
+uv run --python 3.11 python starter.py start --action "publish draft" --key demo-002
+uv run --python 3.11 python starter.py resume --decision reject
+```
+
+再打開同一份執行紀錄，裡面沒有 `demo-002`，表示拒絕後什麼都沒做。
 
 ## 看懂兩份檔案
 
@@ -61,7 +70,10 @@ py -3.11 starter.py resume --decision reject
 
 ## 只改一件事
 
-把 `publish draft` 改成 `send reviewed summary`，並換一個新的 key。先 reject，再確認 ledger 沒增加；重新 start 後 approve，再確認只增加一筆。
+把 `publish draft` 改成 `send reviewed summary`，做兩輪。每一輪都先刪掉進度檔，再換新的 key。
+
+1. 用 `demo-003` start，再 reject。打開 `.cache/safe-execution-ledger.json`，應該沒有 `demo-003`。
+2. 用 `demo-004` start，再 approve。這次只多一筆 `demo-004`。
 
 ## 成功檢查
 
@@ -99,4 +111,4 @@ py -3.11 starter.py resume --decision reject
 
 </details>
 
-下一步：回到 [Stage 7 上線四步](../../../stages/07-multi-agent-production.md#-上線四步eval--observability--approvalrecovery--deploy)，再做 Deploy 練習。
+下一步：回到 [C4 上線四步](../../../stages/07-multi-agent-production.md#-上線四步eval--observability--approvalrecovery--deploy)，再做 Deploy 練習。

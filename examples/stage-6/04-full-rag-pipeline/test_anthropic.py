@@ -1,4 +1,4 @@
-"""Stage 6 練習 4 — Path B 自我驗證（mock Anthropic client）。
+"""C2 練習 4 — 雲端版自我驗證（mock Anthropic client）。
 """
 
 from __future__ import annotations
@@ -32,4 +32,4 @@ def test_generate_anthropic_uses_context():
 
 if __name__ == "__main__":
     test_generate_anthropic_uses_context()
-    print("\n🎉 Path B mock test 通過")
+    print("\n🎉 雲端版 mock test 通過")

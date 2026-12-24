@@ -20,17 +20,10 @@ PUBLIC_PAGES = {
     "zh-Hans": ROOT / "RESOURCES.zh-Hans.md",
 }
 REFERENCE_STEMS = (
-    "setup-guide",
-    "glossary",
-    "cli-agents-guide",
-    "courses",
-    "cookbook",
-    "schema-design-cheatsheet",
-    "model-training-guide",
-    "mcp-skills-catalog",
-    "agent-paradigms",
-    "subagent-cookbook",
-    "subagent-advanced",
+    "study-plan", "glossary", "courses", "setup-guide",
+    "cli-agents-guide", "cookbook", "mcp-skills-catalog", "agent-security",
+    "model-training-guide", "advanced-rag", "agent-memory",
+    "agent-paradigms", "schema-design-cheatsheet", "subagent-cookbook", "subagent-advanced",
     "style-guide",
 )
 SUFFIXES = {"zh-TW": "", "en": ".en", "zh-Hans": ".zh-Hans"}
@@ -51,23 +44,14 @@ CORE_LABELS = {
         "Glossary（词典）",
     ),
 }
-TOOL_ROUTER_ROWS = {
-    "zh-TW": (
-        "我分不清這四個名字：OpenRouter＝統一模型 API／router；"
-        "Ollama＝本機模型 runtime；OpenCode／Pi＝coding agent／toolkit",
-        "[`cli-agents-guide.md`](cli-agents-guide.md)",
-    ),
-    "en": (
-        "I cannot tell these names apart: OpenRouter = unified model API/router; "
-        "Ollama = local model runtime; OpenCode/Pi = coding agents/toolkits",
-        "[`cli-agents-guide.en.md`](cli-agents-guide.en.md)",
-    ),
-    "zh-Hans": (
-        "我分不清这四个名字：OpenRouter＝统一模型 API／router；"
-        "Ollama＝本地模型 runtime；OpenCode／Pi＝coding agent／toolkit",
-        "[`cli-agents-guide.zh-Hans.md`](cli-agents-guide.zh-Hans.md)",
-    ),
-}
+QUICK_START = (
+    "../branches/for-everyday-users.md#reminder-practice",
+    "../stages/00-foundations.md",
+    "study-plan.md",
+    "courses.md",
+    "../resources/first-python.md",
+    "../resources/github-guide.md",
+)
 
 
 def _without_details(text: str) -> str:
@@ -79,14 +63,17 @@ def _locale_neutral_href(href: str) -> str:
 
 
 @pytest.mark.parametrize("locale", PAGES)
-def test_task_router_and_all_twelve_reference_entrances_stay_visible(locale: str) -> None:
+def test_task_router_and_all_grouped_reference_entrances_stay_visible(locale: str) -> None:
     text = PAGES[locale].read_text(encoding="utf-8")
     visible = _without_details(text)
     suffix = SUFFIXES[locale]
 
-    for stem in REFERENCE_STEMS:
-        href = f'{stem}{suffix}.md'
-        assert visible.count(f'({href})') + visible.count(f'href="{href}"') == 2
+    assert visible.count('data-guide-index="true"') == 2
+    directory = visible.split("## 📚", 1)[1].split("## 🔁", 1)[0]
+    assert re.findall(r'href="([^"]+)"', directory) == [
+        f"{stem}{suffix}.md" for stem in REFERENCE_STEMS
+    ]
+    assert f'href="../index{suffix}.md#course-map"' in visible
 
     for label in CORE_LABELS[locale]:
         assert f"**{label}**" in visible
@@ -96,24 +83,25 @@ def test_task_router_and_all_twelve_reference_entrances_stay_visible(locale: str
 
 
 @pytest.mark.parametrize("locale", PAGES)
-def test_tool_router_preserves_explicit_product_identity_mappings(locale: str) -> None:
+def test_tool_guide_names_the_tools_in_the_correct_row(locale: str) -> None:
     visible = _without_details(PAGES[locale].read_text(encoding="utf-8"))
-    question, destination = TOOL_ROUTER_ROWS[locale]
-    import markdown
-    from html import unescape
-
-    rendered = markdown.markdown(visible, extensions=["extra"])
-    matching = [row for row in re.findall(r"<tr>(.*?)</tr>", rendered, re.DOTALL)
-                if question in unescape(re.sub(r"<[^>]+>", "", row))]
-    assert len(matching) == 1
-    target = re.search(r"\]\(([^)]+)\)", destination)[1]
-    assert f'href="{target}"' in matching[0]
-
-    assert question.index("OpenRouter") < question.index("Ollama")
-    assert question.index("Ollama") < question.index("OpenCode") < question.index("Pi")
-    assert re.search(r"API[／/]router", question)
-    assert "model runtime" in question or "模型 runtime" in question
-    assert "coding agent" in question and "toolkit" in question
+    target = f'cli-agents-guide{SUFFIXES[locale]}.md'
+    rows = [row for row in re.findall(r"<tr>(.*?)</tr>", visible, re.DOTALL)
+            if f'href="{target}"' in row]
+    assert len(rows) == 1
+    assert all(name in rows[0] for name in ("OpenRouter", "Ollama", "OpenCode", "Pi"))
+    choice, risk = {
+        "zh-TW": ("開哪些權限、要不要付費", "先查風險和可用狀態"),
+        "zh-Hans": ("开哪些权限、要不要付费", "先查风险和可用状态"),
+        "en": ("choose permissions and whether to pay", "Check risks and availability"),
+    }[locale]
+    assert choice in rows[0]
+    catalog = f'mcp-skills-catalog{SUFFIXES[locale]}.md'
+    matches = [
+        row for row in re.findall(r"<tr>(.*?)</tr>", visible, re.DOTALL)
+        if f'href="{catalog}"' in row
+    ]
+    assert len(matches) == 1 and risk in matches[0]
 
 
 @pytest.mark.parametrize("locale", PAGES)
@@ -129,8 +117,11 @@ def test_reference_table_uses_five_real_rowgroups_without_empty_category_cells(
     table = tables[0]
     groups = re.findall(r"<tbody>(.*?)</tbody>", table, flags=re.DOTALL)
     assert len(groups) == 5
+    style = ROOT / f"resources/style-guide{SUFFIXES[locale]}.md"
+    slash = "/" if locale == "en" else "／"
+    assert slash.join("44341") in style.read_text(encoding="utf-8")
 
-    for group, rows in zip(groups, (4, 2, 3, 2, 1), strict=True):
+    for group, rows in zip(groups, (4, 4, 3, 4, 1), strict=True):
         assert len(re.findall(r"<tr>", group)) == rows
         assert group.count(f'scope="rowgroup" rowspan="{rows}"') == 1
         assert "<td></td>" not in group and "<th></th>" not in group
@@ -142,16 +133,17 @@ def test_only_maintenance_depth_is_collapsed_and_stale_inventory_copy_is_gone(
 ) -> None:
     text = page.read_text(encoding="utf-8")
     openings = re.findall(r"^<details\b[^>]*>", text, flags=re.MULTILINE)
-    assert openings == ['<details markdown="1">'] * 2
+    assert openings == ['<details markdown="1">']
     assert "<details open" not in text
     assert "NotebookLM" not in text
     assert re.search(r"~\s*\d+", text) is None
     assert "7 份 reference" not in text
     assert "7 references" not in text
+    assert not re.search(r"12 (?:份|references)", text)
     assert "7 份参考" not in text
 
 
-def test_all_twelve_references_really_have_three_locale_files() -> None:
+def test_all_grouped_references_really_have_three_locale_files() -> None:
     for stem in REFERENCE_STEMS:
         for suffix in SUFFIXES.values():
             assert (ROOT / f"resources/{stem}{suffix}.md").is_file()
@@ -179,11 +171,10 @@ def test_resource_hub_keeps_router_and_table_order_in_locale_parity() -> None:
         table = visible.split("## 📚", 1)[1].split("## 🔁", 1)[0]
         router_signatures[locale] = [
             _locale_neutral_href(markdown_href or html_href)
-            for markdown_href, html_href in re.findall(r'\]\(([^)]+\.md)\)|href="([^"]+\.md)"', router)
+            for markdown_href, html_href in re.findall(r'\]\(([^)]+\.md(?:#[^)]*)?)\)|href="([^"]+\.md(?:#[^"]*)?)"', router)
         ]
         guides = ["../resources/github-guide.md", "../resources/first-python.md"]
-        assert router_signatures[locale][:2] == guides
-        assert len(router_signatures[locale][2:]) == 14
+        assert tuple(router_signatures[locale]) == QUICK_START
         public = _without_details(PUBLIC_PAGES[locale].read_text(encoding="utf-8"))
         for guide in guides:
             localized = guide.removeprefix("../").replace(".md", f"{SUFFIXES[locale]}.md")

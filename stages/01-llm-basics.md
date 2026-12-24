@@ -1,308 +1,221 @@
 # Stage 1 — 認識語言模型
 
-<a id="stage-1--llm-基礎llm-basics" name="user-content-stage-1--llm-基礎llm-basics"></a>
-
 > **繁體中文** | [简体中文](./01-llm-basics.zh-Hans.md) | [English](./01-llm-basics.en.md)
 
-Stage 0 把 **語言模型（Language Model）** 比作 AI 代理人的大腦。你貼上一段對話，模型會讀懂你的問題，一小段一小段寫出回答。
+<a id="stage-1--llm-基礎llm-basics" name="user-content-stage-1--llm-基礎llm-basics"></a>
 
-小安、小美和小文想約時間開會，群組裡只有兩個人回覆。光看這些留言，助手能看出誰有空、還要問誰嗎？
+如果你問 <a class="agent-product" href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt="" width="24" height="24" align="absmiddle" /> <strong>Meta Muse</strong></a>「東京今天會下雨，出門要帶什麼？」它可能會提醒你帶傘。
+
+助手回答問題時，靠的是**大型語言模型（Large Language Model，LLM）**。你可以把它想成助手的「大腦」。可是，它怎麼會從「下雨」想到「傘」？
 
 <!-- freshness: canonical=stages/01-llm-basics.md; verified_on=2026-12-20; scope=models,pricing,availability,deprecations,model-lifecycle; max_age_days=90 -->
 
 ## 📌 學習目標
 
-- 用自己的話說出語言模型怎麼產生回答。
-- 回頭對照原文，檢查 AI 的回答有沒有根據。
-- 說明模型一次能讀多少文字，以及同一題為什麼可能有不同的答案。
-- 說出光看留言能知道什麼，查了行事曆又能多知道什麼。
-- 依需求選擇合適的模型。
+- 用自己的話說明，模型怎麼接著寫出一句話。
+- 分清楚模型能參考哪些資料，一次能處理多少內容。
+- 看出哪些資訊還要另外查證。
+- 知道什麼時候用雲端模型，什麼時候考慮在自己的電腦上跑。
 
 <a id="語言模型怎麼回答" name="user-content-語言模型怎麼回答"></a>
+<a id="動手試試看" name="user-content-動手試試看"></a>
+<a id="同樣是週二下午差在哪裡" name="user-content-同樣是週二下午差在哪裡"></a>
+<a id="模型回答時能參考哪些資料" name="user-content-模型回答時能參考哪些資料"></a>
 
-## 動手試試看
+### 「今天出門記得帶……」
 
-打開你常用的助手，例如 ChatGPT、Claude 或 Gemini。這些助手用的是 **大型語言模型**，英文是 **Large Language Model（LLM）**。貼上這段留言，看看它怎麼回答。
+光看這半句話，你可能想到鑰匙、手機或錢包。前面多了一句「東京今天會下雨」，你是不是更容易想到雨傘？
 
-```text
-小安、小美和小文想開會。
+模型產生文字也有點像接話。文字會先分成一小段一小段，每一段叫作**詞元（Token）**。模型根據前面的內容，估計下一個詞元有哪些可能、各有多大機率。系統選出一個，接到原來的文字後面，再繼續選下一個。
 
-小安：我週二下午有空。
-小美：週二下午可以，
-週三上午也行。
+**走路線 A，讀到「必修閱讀」前面就好。走路線 B，多看必修閱讀的前兩份。** 接著回答[自我檢查](#自我檢查)的前四題，再去 Stage 2。後面的程式練習給路線 C，建議先做完[第一個](#第一次練習怎麼開始)。
 
-三個人什麼時候都有空？
-```
+<a id="三個核心詞" name="user-content-三個核心詞"></a>
+<a id="1-token詞元" name="user-content-1-token詞元"></a>
+<a id="2-context-window上下文視窗" name="user-content-2-context-window上下文視窗"></a>
+<a id="3-temperature溫度" name="user-content-3-temperature溫度"></a>
 
-- **如果它說還要問小文**，就跳到下面小文的回覆。
-- **如果它說三個人週二下午都有空**，先追問一句。
+<a id="先認識六個核心詞"></a>
+## 🧩 先認識六個核心詞
 
-```text
-請對照我剛貼的留言。
-哪一句提到小文有空？
-```
+整理餐費時，光看「改成 130 元」，很難知道要改哪一筆。如果前面還有「午餐記錯了」，意思就清楚多了。
 
-接著，在**同一個對話**裡貼上小文的留言。
+建議先看懂前三個詞。第四個知道意思就好，最後兩個等寫程式時再回來看。
 
-```text
-小文：我週二下午也有空。
+<div class="reader-core-terms" role="region" tabindex="0" aria-label="語言模型的六個核心詞">
+<table align="center">
+  <thead><tr><th scope="col">先看什麼？</th><th scope="col">正式核心詞</th><th scope="col">白話說法</th><th scope="col">這次有什麼用？</th></tr></thead>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">能參考哪些內容？</th><td><strong>Token（詞元）</strong></td><td>模型處理文字的小單位。</td><td>一個字可能拆成幾個詞元，幾個字也可能合成一個詞元。</td></tr>
+    <tr><td><strong>Context（上下文）</strong></td><td>這次回答時，模型能參考的內容。</td><td>從「午餐記錯了」看出要改哪一筆。</td></tr>
+    <tr><td><strong>Context Window（上下文視窗）</strong></td><td>一次容得下多少詞元，就像桌面能攤開多少資料。</td><td>提問、資料和回答都要占空間。</td></tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">下一段文字怎麼選？</th><td><strong>Temperature（溫度）</strong></td><td>調低時，機率高的詞元更容易被選中。</td><td>調高時，其他說法也比較容易出現。</td></tr>
+    <tr><td><strong>Top-K</strong></td><td>只留下機率最高的 K 個候選詞元。</td><td>如果 K 是 3，這一步就從前三個裡選一個。</td></tr>
+    <tr><td><strong>Top-P</strong></td><td>從機率最高的詞元開始，累加到指定的比例。</td><td>假設只有三個選項，機率是 60%、30%、10%。P 設為 0.9，前兩個加起來正好是 90%，就留下這兩個。</td></tr>
+  </tbody>
+</table>
+</div>
 
-現在能確定開會時間了嗎？
-```
+用一般的聊天助手，通常不用自己調這些設定。就算把溫度調得很低，模型也不會因此知道美術館今天有沒有開。
 
-### 同樣是「週二下午」，差在哪裡？
+### 說得很像真的，就能放心照做嗎？
 
-| 對照留言 | 小文回覆前 | 小文回覆後 |
-|---|---|---|
-| 誰說週二下午有空？ | 小安、小美 | 小安、小美、小文 |
-| 能確定三個人都有空嗎？ | 還不能，小文沒回覆 | 可以 |
+「這間美術館每天早上九點開門」聽起來很合理。要是官網明明寫著今天休館，照著這個答案走，就會白跑一趟。
 
-小文回覆前，週二下午只是個提議。等他也說有空，才確定三個人都能來。
+模型有時會編出聽來很像真的內容。這種現象叫**幻覺（Hallucination）**。碰到票價、營業時間，先看資料從哪裡來，再對照你要去的日期。
 
-### 模型回答時，能參考哪些資料？
+**執行前先確認權限**。模型可以建議你改去博物館。要替你買票，助手還得有購票權限，也要先問過你。
 
-模型回答時能參考的資訊叫作**上下文（Context）**，例如這三則留言。
+### 雲端和本機怎麼選？
 
-## 三個核心詞
+- **雲端模型**在服務商的電腦上執行。只想試排一趟旅行，用平常開的助手就能開始。
+- **本機模型**在自己的裝置上執行。想離線使用，可以先確認電腦跑不跑得動。查最新的開館公告仍然要連網。
 
-### 1. **Token（詞元）**
+想比較型號、用量或費率時，再[查模型規格](#user-content-model-reference)。
 
-「週二下午」四個字，算四個詞元嗎？
+## 📚 必修閱讀
 
-不一定。**分詞工具（Tokenizer）** 把文字切成小段，每段就是一個詞元。切法因模型而異。模型逐個詞元寫出回答。練習 2 會教你查提問和回答的詞元數。
+先看前兩份，了解模型怎麼學、文字怎麼切成詞元。這些頁面多半是英文，第 2 份還有程式碼，先看文字說明就好。走路線 A 可以先跳過，不影響後面的練習。其餘資料留到選模型或做練習時再查。
 
-### 2. **Context Window（上下文視窗）**
+1. [OpenAI：模型怎麼學](https://openai.com/policies/how-chatgpt-and-our-foundation-models-are-developed/) — 訓練資料怎麼影響模型？
+2. [Hugging Face 分詞範例](https://huggingface.co/learn/llm-course/chapter2/4) — 同一句話，按字、按詞和按詞的一部分來切，結果差在哪裡？
+3. [Google：調整語言模型](https://developers.google.com/machine-learning/crash-course/llm/tuning) — 改提示詞、微調和蒸餾有什麼差別？
+4. [Anthropic：Claude 模型總覽](https://platform.claude.com/docs/en/models/overview) — 一次能讀多少？怎麼算錢？
+5. [OpenAI 模型文件](https://developers.openai.com/api/docs/models) — 查型號和費率。
+6. [Google Gemini 模型文件](https://ai.google.dev/gemini-api/docs/models) — 看哪些版本還在預覽，以及一次能讀多少。
+7. [Ollama 官網](https://ollama.com) — 安裝並啟動本機服務。
 
-一個月的留言，模型一次看得完嗎？
-
-上下文視窗的大小決定模型一次能處理多少詞元。指令、留言和回答共用這個空間。只貼相關留言，留點空間給回答。回答另有長度上限。
-
-### 3. **Temperature（溫度）**
-
-同一題，為什麼說法會變？
-
-溫度影響模型怎麼選下一個詞元。調低時，模型更常選它認為最可能的寫法。調高時，其他說法更容易出現。
-
-複製這段話，開兩個新對話各貼一次。
-
-```text
-小安：週二下午有空。
-小美：週二下午可以，
-週三上午也行。
-小文：週二下午也可以。
-
-三個人什麼時候都有空？
-請用一句話回答。
-如果還不能確定，
-請說還要問誰。
-```
-
-兩次都應該答「週二下午」。即使溫度相同，說法也可能不同。
-
-試著拿掉小文那句。就算把溫度調到最低，模型也無從知道他哪天有空。
+助手查對了開館時間，卻一天排了四個景點。明明說好「不要太趕」，怎麼還是這麼趕？到 [Stage 2 練習寫提示詞](02-prompt-engineering.md)，把想法說得更具體。
 
 <a id="模型怎麼從資料走到-agent" name="user-content-模型怎麼從資料走到-agent"></a>
+<a id="我週二下午有怎麼接" name="user-content-我週二下午有怎麼接"></a>
+<a id="會接話就會回答你的問題嗎" name="user-content-會接話就會回答你的問題嗎"></a>
+<a id="那週二下午這個答案從哪裡來" name="user-content-那週二下午這個答案從哪裡來"></a>
+<a id="如果小文改口了呢" name="user-content-如果小文改口了呢"></a>
+<a id="怎麼教模型先問清楚" name="user-content-怎麼教模型先問清楚"></a>
+<a id="agent-怎麼幫我做事" name="user-content-agent-怎麼幫我做事"></a>
 
-## 模型怎麼學會？
+<a id="模型怎麼學會"></a>
+## 🎓 模型怎麼學會？
 
-剛才模型回答「週二下午」。它早就知道大家的行程，還是看了留言才知道？
+**訓練**時，模型從例子中學習。用學到的東西回答你這次的問題，叫作**推論（Inference）**。
 
-### 「我週二下午有……」怎麼接？
+<details markdown="1" class="model-training-options">
+<summary>選讀｜從模型訓練到 AI 代理人</summary>
 
-接「空」很自然，接「課」也說得通。
-
-假設原文是「我週二下午有空」。訓練時，模型先看前面的文字，試著預測下一個詞元。
-
-訓練程式把預測跟原文比一比，再調整影響預測的數值。這些數值叫 **權重**。
-
-用大量文字反覆練習，叫做 **Pre-training（預訓練）**。練出來的 **Base Model（基礎模型）** 已經能接著往下寫。
+**先學會接話。** 模型用大量資料練習預測下一個詞元，再根據預測和原文的差距，調整影響預測的數值，也就是**權重**。這叫**預訓練（Pre-training）**。練出來的**基礎模型（Base Model）** 已經能接著往下寫。
 
 <!-- model-view:1-3 -->
 
-### 會接話，就會回答你的問題嗎？
+**再學怎麼照要求回答。** 你問「下雨去哪裡玩？」希望得到的是室內景點建議。開發者可以用示範和回饋做**後訓練（Post-training）**。學過怎麼遵循指令的模型，叫作**指令模型（Instruct Model）**。用特定資料繼續調整權重，叫作**微調（Fine-tuning）**。
 
-你貼了三個人的留言，問「三個人什麼時候都有空？請用一句話回答。」下面哪一種回答幫得上忙？
-
-| 模型怎麼回 | 例子 |
-| :--- | :--- |
-| 接著寫對話 | 小美說「那要約幾點？」 |
-| 回答你的問題 | 三個人週二下午都有空。 |
-
-開發者可以示範怎麼回答，也可以讓模型從回饋中學習。這是 **Post-training（後訓練）** 的一個例子。專門練過怎麼照指令回答的模型，叫做 **Instruct Model（指令模型）**。
-
-拿特定的例子繼續調整模型的權重，叫做 **Fine-tuning（微調）**。後訓練時就可以這樣做。
+- **監督式微調**　給模型看好答案，讓它照著學。這叫 Supervised Fine-Tuning（SFT）。
+- **直接偏好最佳化**　用一對回答教模型選出人們比較喜歡的那種寫法。這叫 Direct Preference Optimization（DPO）。
+- **強化學習**　讓模型從獎勵中學習，稱為 Reinforcement Learning（RL）。用人的評價來引導它，就是**人類回饋強化學習** Reinforcement Learning from Human Feedback（RLHF）。
 
 <!-- model-view:4-5 -->
 
-### 那「週二下午」這個答案從哪裡來？
-
-模型在訓練時學會了怎麼讀留言、照要求回答。 **這三個人哪天有空，得看你這次貼的留言。**
-
-用訓練好的模型讀取這次的內容、產生回答，叫做 **Inference（推論）**。這時模型的權重通常不會變。
+**這次你提供了什麼？** 模型在訓練時學到下雨和帶傘的關係。「東京今天會下雨」是你這次告訴它的。**推論（Inference）** 時通常不會改動權重。
 
 <!-- model-view:6 -->
 
-### 如果小文改口了呢？
+**代理人怎麼查休館日？** 你交代任務的話叫**提示詞（Prompt）**。模型可以建議去查官網。**執行架構（Harness）** 負責檢查權限。沒權限就停止，有權限才能用瀏覽器這類**工具（Tools）** 執行查詢動作。這就是 **Model + Harness** 的分工。
 
-小文說他週二有課。開個新對話，貼上這段。
+有些代理人能用**記憶（Memory）** 保留你偏好室內景點這類資訊。先找出場館公告，再用查到的資料回答，叫作**檢索增強生成** Retrieval-Augmented Generation（RAG）。
 
-```text
-小安：週二下午有空。
-小美：週二下午可以，
-週三上午也行。
-小文：週二下午有課，
-週三上午有空。
+看圖時，先看上排第 1–5 格，了解模型怎麼學。再看右下角第 6 格，看它怎麼回答。左下角的「Agent 系統」，是配在模型外面的功能。
 
-三個人什麼時候都有空？
-請用一句話回答。
-如果還不能確定，
-請說還要問誰。
-```
+![上排第 1 到 3 格是資料、預訓練和基礎模型。第 4 格是後訓練，用 SFT、DPO、RLHF 三種方法教。第 5 格是指令模型。右下第 6 格是推論，讀這次的問題，寫出回答。左下是 Agent 系統，有提示詞、先查再答（RAG）、記憶、工具和執行架構，箭頭指向推論。](../resources/diagrams/model-lifecycle-to-agent.png)
 
-**這次能約週三嗎？** 小美和小文都說週三上午可以。再看小安的留言，你就知道為什麼還不能決定。
+還有其他做法。**群組相對策略最佳化** Group Relative Policy Optimization（GRPO）會比較同一題的多個回答。**參數高效微調** Parameter-Efficient Fine-Tuning（PEFT）只調整少量參數，例如**低秩調適** Low-Rank Adaptation（LoRA）只訓練額外加上的小矩陣。
 
-> 小安只說週二下午有空，還得問他週三上午方不方便。
-
-你只換了一則留言，模型就能根據新資料回答，不用重新訓練。
-
-### 怎麼教模型先問清楚？
-
-如果模型老是把「還沒回覆」當成「可以」，開發者可以在後訓練時這樣教它。
-
-- **示範怎麼答。** 用「先問小安週三上午有沒有空」當範例，讓模型照著學。這叫 **監督式微調**，英文是 Supervised Fine-Tuning（SFT）。
-- **比較兩個答案。** 標出「先問小安」比「直接約週三」更好。直接用這種偏好調整模型，叫 **直接偏好最佳化**，英文是 Direct Preference Optimization（DPO）。
-- **讓模型試答，再給分。** 模型根據獎勵學習，叫 **強化學習**，英文是 Reinforcement Learning（RL）。如果獎勵來自人的評價，就用到了 **人類回饋強化學習**，英文是 Reinforcement Learning from Human Feedback（RLHF）。
-
-資料 → Pre-training → Base Model → Post-training → Instruct Model
-
-想深入了解，請看[模型訓練與調整選修指南](../resources/model-training-guide.md)。
-
-<details markdown="1" class="model-training-options">
-<summary>選讀｜還有哪些調整模型的方法？</summary>
-
-- 讓模型試答同一題好幾次，再比較這些答案，是 **群組相對策略最佳化** 的做法之一，英文是 Group Relative Policy Optimization（GRPO）。
-- 只調整少量參數就能微調模型。這類方法叫 **參數高效微調**，英文是 Parameter-Efficient Fine-Tuning（PEFT）。例如 **低秩調適**，英文是 Low-Rank Adaptation（LoRA），可以只訓練額外加上的小矩陣。
-- 讓小模型跟著另一個模型學，可以用 **蒸餾（Distillation）**。想用較少的位元表示數值，可以用 **量化（Quantization）**。
+讓小模型跟著另一個模型學叫**蒸餾（Distillation）**。用較少位元表示數值叫**量化（Quantization）**。詳見[模型訓練與調整選修指南](../resources/model-training-guide.md)。
 
 </details>
 
-## Agent 怎麼幫我做事？
-
-小安只說週二下午有空。假設他跟你分享了行事曆，你可以問代理人「小安週三上午有空檔嗎？」
-
-- **模型（Model）** 讀了你的問題，建議查小安週三上午的行程。
-- **執行架構（Harness）** 是配合模型工作的程式。它先檢查連線和權限。連不上或沒權限，就停止查詢。能查的話，就把查到的空檔交回模型。
-
-這就是 **Model + Harness** 的分工。你交代任務時說的話叫 **提示詞（Prompt）**。查行事曆這類動作，代理人會用 **工具（Tools）** 來做。
-
-有些代理人還能用 **記憶（Memory）** 保存「你喜歡早上開會」這類資訊。如果你問「公司規定要提前幾天通知大家？」，它可以先找出規定，再根據內容回答。這叫 **檢索增強生成**，英文是 Retrieval-Augmented Generation（RAG）。
-
-**從左往右看圖。** 第 1–5 格是模型怎麼學，第 4 格下方是剛才的三種教法。第 6 格是模型讀留言、寫回答。最右邊是代理人能搭配的工具和功能。
-
-![從資料、預訓練、後訓練到推論。右側列出 Agent 系統可搭配的提示詞、RAG、記憶、工具與執行架構。](../resources/diagrams/model-lifecycle-to-agent.png)
-
-查一次行事曆，通常不會改變模型的權重。
-
-**執行前先確認權限。** 能查空檔，不代表可以寄邀請。
-
-**小安回覆了。這次能定下時間了嗎？** 把這段貼給助手，看看它怎麼整理。
-
-```text
-請只看這份模擬資料，
-不要使用工具或連接行事曆。
-
-小美和小文週三上午都有空。
-小安的行事曆顯示，
-週三上午 10–11 點
-沒有安排行程。
-小安：我先看看，
-晚一點再告訴你。
-
-請整理誰能來開會。
-小安答應了嗎？
-你從哪裡看出來？
-```
-
-> 小美和小文都能來。小安說晚點再回覆，還沒答應。
-
-行事曆只能告訴你那一小時沒排行程。小安方不方便，還得問他本人。
-
-**只想用現成的助手？** 直接到 [Stage 2 練習寫提示詞](02-prompt-engineering.md)，請助手幫你寫一句話問小安。也可以[請助手排一份學習計畫](../resources/study-plan.md)。
-
 <a id="常見的-ai-agent-有哪些" name="user-content-常見的-ai-agent-有哪些"></a>
+<a id="agent-可以幫你做哪些事" name="user-content-agent-可以幫你做哪些事"></a>
 
-### Agent 可以幫你做哪些事？
-
-約開會只是其中一種用法。回到 <a href="00-foundations.md#agent-types" target="_self">Stage 0 的四種常見用途</a>，看看其他例子。
-
-想看程式怎麼接上工具？[到 Stage 3 試試看查天氣](./03-tool-use-and-hello-agent.md)。
+想看看還有哪些助手？回到 <a href="00-foundations.md#agent-types" target="_self">Stage 0 的使用例子</a>。也可以[請 AI 陪你練](../resources/study-plan.md)，或[看看程式怎麼查天氣](./03-tool-use-and-hello-agent.md)。
 
 <a id="第一次練習怎麼開始" name="user-content-第一次練習怎麼開始"></a>
 
-## 想用程式問模型嗎？（選讀）
+<a id="想用程式問模型嗎選讀" name="user-content-想用程式問模型嗎選讀"></a>
 
-程式用 **應用程式介面** 送出問題，接收模型的回答。英文全名是 Application Programming Interface（API）。選一條路試試看。
+## 💻 想用程式問模型嗎？（路線 C 建議先做）
 
-- 想在自己的電腦上跑，從[練習 1 · 本機 Ollama](#user-content-practice-1-local) 開始。免付模型 API 費用。
-- 已經有 Anthropic 的 API 金鑰，可以試[練習 1 · 雲端 Anthropic](#user-content-practice-1-cloud)。先看費率再執行。
+程式透過**應用程式介面（Application Programming Interface，API）** 向模型提問、接收回答。想試寫程式時，選一條路就好。
 
-第一次先看有沒有收到回答。想換模型時，再來[查模型規格](#user-content-model-reference)。
+- 想在自己的電腦上跑，選**本機 Ollama**。免付模型 API 費用。
+- 已經有 Anthropic 的 API 金鑰，可以選**雲端 Anthropic**。先看費率再執行。
+
+選好了，先裝好下面的工具，再做[練習 1](#練習-1用程式問模型一句話)。
 
 ## 🚪 進入條件
 
-用本機 Ollama 不需要雲端金鑰。第一次跑 Python，可以先試 [用 Python 查資料的範例](../resources/first-python.md#first-local-exercise)。
+兩種跑法都要先裝 [`uv`](../resources/setup-guide.md#install-python)，它會幫你準備 Python。選本機版的話，再裝 [Ollama](https://ollama.com)，並在終端機執行 `ollama pull gemma4:e4b` 下載模型，不需要雲端金鑰。
+
+第一次開終端機？Windows 在開始功能表搜尋「PowerShell」，macOS 用 Spotlight 搜尋「終端機」。
+
+第一次跑 Python，可以先試[用 Python 查資料的範例](../resources/first-python.md#first-local-exercise)。
 
 <details markdown="1">
 <summary>想知道要裝什麼、要花多少時間和錢？</summary>
 
-程式練習約需 5–8 小時，可以分一週做完。只要準備你選的那一條路。
+程式練習約需 5–8 小時，可以分一週做完。只要準備你選的那一種。
 
-- **Path A（本機）** 安裝 [Ollama](https://ollama.com)，執行 `pip install openai` 和 `ollama pull gemma4:e4b`。如果電腦記憶體不夠，可以試 `gemma4:e2b`，程式裡的型號也要一起換。
-- **Path B（雲端）** 執行 `pip install anthropic`，把金鑰放進環境變數 `ANTHROPIC_API_KEY`。別把金鑰貼進對話或寫進程式碼。
+- **本機版** 裝好 Ollama 並打開它，再到終端機執行 `ollama pull gemma4:e4b` 下載模型。檔案有好幾 GB，先看看硬碟空間夠不夠。如果電腦記憶體不夠，可以試 `gemma4:e2b`，程式裡的型號也要一起換。
+- **雲端版** 在要跑程式的終端機視窗，先設定金鑰。PowerShell 用 `$env:ANTHROPIC_API_KEY = "你的金鑰"`，macOS／Linux 用 `export ANTHROPIC_API_KEY="你的金鑰"`。關掉視窗後要重設。
+- **照設定指南建過 `.env`？** 把練習的程式存在同一個資料夾，指令開頭改成 `uv run --env-file .env` 就好。
+
+別把金鑰貼進對話或寫進程式碼。Python 和套件不用另外裝，`uv` 執行時會準備好。
 
 本機每次的模型 API 費用是 $0，仍會用到電和時間。雲端按用量計費。要估整章的費用，先看每題會送幾次請求，再加總各題費用。
 
 </details>
 
-## 📚 必修閱讀
-
-先讀 1–3。第 4–7 項留著，遇到問題再查。
-
-1. [OpenAI：模型怎麼學](https://openai.com/policies/how-chatgpt-and-our-foundation-models-are-developed/) — 訓練資料怎麼影響模型？
-2. [Google：調整語言模型](https://developers.google.com/machine-learning/crash-course/llm/tuning) — 改提示詞、微調和蒸餾有什麼差別？
-3. [Anthropic：Claude 模型總覽](https://platform.claude.com/docs/en/models/overview) — 一次能讀多少？怎麼算錢？
-4. [OpenAI 模型文件](https://developers.openai.com/api/docs/models) — 查型號和費率。
-5. [Google Gemini 模型文件](https://ai.google.dev/gemini-api/docs/models) — 看哪些版本還在預覽，以及一次能讀多少。
-6. [Hugging Face 分詞教學](https://huggingface.co/learn/llm-course/chapter6/1) — 看文字怎麼切成詞元。
-7. [Ollama 官網](https://ollama.com) — 安裝並啟動本機服務。
-
 ## 🛠 動手練習
 
-練習 1 先看回答，練習 2 數詞元，練習 3 估時間和費用。
+**這三題要在電腦上跑程式，主要給路線 C。** 走路線 A，可以直接做[自我檢查](#自我檢查)的前四題。走路線 B，先看[必修閱讀](#-必修閱讀)的前兩份，再做那四題。
 
-### 練習 1：LLM API（hello world）
+還沒裝工具，建議先看[進入條件](#-進入條件)。練習 1 先看回答，練習 2 數詞元，練習 3 估時間和費用。
+
+<a id="練習-1llm-apihello-world"></a>
+### 練習 1：用程式問模型一句話
 
 **成果**　看模型的一句自我介紹，再找用量紀錄 `usage`。
 
-各學習路線（Track）都能選本機（Path A）或雲端（Path B）。
+不管走哪條學習路線，都可以選**本機版**或**雲端版**。本機版用自己電腦上的模型，雲端版呼叫 Anthropic 這類雲端服務。
 
-**SDK（Software Development Kit，軟體開發工具包）** 負責送出問題。本機版存成 `practice_1.py`，在同一個資料夾執行 `python practice_1.py`。
+**SDK（Software Development Kit，軟體開發工具包）** 負責送出問題。把下面的範例程式存成 `practice_1.py`，在同一個資料夾開終端機，執行這一行。[`uv`](../resources/setup-guide.md#install-python) 會幫你準備好這個 SDK。
 
-- **本機**　輸入和輸出詞元數是 `prompt_tokens`、`completion_tokens`。
-- **雲端**　對應欄位是 `input_tokens`、`output_tokens`。
+```bash
+uv run --python 3.12 --with openai python practice_1.py
+```
+
+- 已經有自己的 Python 環境？先執行一次 `python -m pip install openai`，之後執行 `python practice_1.py` 就好。
+- 選雲端版的話，把 `openai` 換成 `anthropic`，檔名換成 `practice_1_anthropic.py`。
+- 練習 2、3、6 的執行方式一樣，換掉檔名就好。
+- 出現錯誤的話，看練習 3 後面的[「卡住了？先看是哪一種」](#-卡住了先看是哪一種)。
+
+**看用量。** 本機的輸入和輸出詞元數寫在 `prompt_tokens`、`completion_tokens`。雲端寫在 `input_tokens`、`output_tokens`。
 
 **單次預算。** 本機 Ollama 的 API 費用是 $0。雲端 Anthropic Haiku 5.5 按用量計費。每百萬輸入／輸出 token 的美元費率，提示不超過 100K token 時為 `$0.10/$0.50`，超過時為 `$0.50/$2.50`。
+
+<small>費率查核 · 2026-12-22 UTC</small>
 
 **階段預算。** 本機反覆跑仍為 $0。雲端以 3–5 次的實際費用加總。
 
 <details markdown="1" open>
-<summary>📋 <b>起手碼 — Path A（本機 Ollama <code>gemma4:e4b</code>、預設）</b>（複製到 <code>practice_1.py</code>、執行 <code>python practice_1.py</code>）</summary>
+<summary>📋 <b>範例程式 — 本機版（Ollama <code>gemma4:e4b</code>、預設）</b>（複製到 <code>practice_1.py</code>）</summary>
 
 <a id="practice-1-local" name="user-content-practice-1-local"></a>
 
 ```python
-# 需要：pip install openai      (用 OpenAI-compatible SDK 跟 Ollama 溝通)
-# 前置：ollama pull gemma4:e4b && ollama serve
+# 套件：openai（Ollama 也能用它連線）
+# 先打開 Ollama，再執行一次 ollama pull gemma4:e4b
 import sys
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -335,13 +248,13 @@ print("✅ 練習 1 通過 — Ollama gemma4:e4b 已能本機回應、$0/次")
 </details>
 
 <details markdown="1">
-<summary>📋 <b>起手碼 — Path B（Anthropic API、選擇性）</b>（複製到 <code>practice_1_anthropic.py</code>）</summary>
+<summary>📋 <b>範例程式 — 雲端版（Anthropic API、選擇性）</b>（複製到 <code>practice_1_anthropic.py</code>）</summary>
 
 <a id="practice-1-cloud" name="user-content-practice-1-cloud"></a>
 
 ```python
-# 需要：pip install anthropic
-# 環境變數：export ANTHROPIC_API_KEY=sk-ant-...
+# 套件：anthropic
+# 金鑰放在環境變數 ANTHROPIC_API_KEY，別寫進這個檔案
 import sys
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -369,18 +282,19 @@ print("✅ 練習 1 通過 — 你已成功打通 Anthropic API")
 
 </details>
 
-### 練習 2：Tokens
+<a id="練習-2tokens"></a>
+### 練習 2：換成英文問，詞元數會一樣嗎？
 
 **成果**　同樣請模型用一句話描述一隻貓，改用英文問，詞元數會一樣嗎？先看輸入，再比較每次回答最短和最長用了多少詞元。
 
 **單次與整章預算**　本機每種語言跑 10 次，API 費用 $0。雲端各跑 20 次，**共 40 次請求**。想先試 4 次？把 `range(20)` 改成 `range(2)`。程式會算出這一題的費用。
 
 <details markdown="1">
-<summary>📋 <b>起手碼 — Path A（本機 Ollama <code>gemma4:e4b</code>、預設）</b>（複製到 <code>practice_2.py</code>）</summary>
+<summary>📋 <b>範例程式 — 本機版（Ollama <code>gemma4:e4b</code>、預設）</b>（複製到 <code>practice_2.py</code>）</summary>
 
 ```python
-# 需要：pip install openai     (OpenAI-compatible SDK 跟 Ollama 溝通)
-# 前置：ollama pull gemma4:e4b && ollama serve
+# 套件：openai（Ollama 也能用它連線）
+# 先打開 Ollama，再執行一次 ollama pull gemma4:e4b
 import sys, statistics
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -422,10 +336,10 @@ print("💡 token 數會受 tokenizer 與實際內容影響；不要只用字數
 </details>
 
 <details markdown="1">
-<summary>📋 <b>起手碼 — Path B（Anthropic API、選擇性）</b>（複製到 <code>practice_2_anthropic.py</code>）</summary>
+<summary>📋 <b>範例程式 — 雲端版（Anthropic API、選擇性）</b>（複製到 <code>practice_2_anthropic.py</code>）</summary>
 
 ```python
-# 需要：pip install anthropic
+# 套件：anthropic
 import sys
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -440,7 +354,8 @@ for label, prompt in PROMPTS.items():
     input_count = 0
     output_tokens = []
     for _ in range(20):
-        msg = client.messages.create(model="claude-haiku-4-5", max_tokens=80, temperature=1.0,
+        # 新版 Anthropic 套件不收 temperature，這裡用預設值
+        msg = client.messages.create(model="claude-haiku-4-5", max_tokens=80,
                                      messages=[{"role": "user", "content": prompt}])
         input_count += msg.usage.input_tokens
         total_out += msg.usage.output_tokens
@@ -461,18 +376,19 @@ print(f"Estimated USD: {(total_in + 5 * total_out) / 1_000_000:.6f}")
 
 </details>
 
-### 練習 3：Pricing / Latency
+<a id="練習-3pricing--latency"></a>
+### 練習 3：要等多久、花多少錢？
 
 **成果**　請模型自我介紹。本機範例跑 5 次，看平均等了幾秒。這段等待時間叫 **延遲（Latency）**。雲端範例跑 1 次，看這次花了多少錢。
 
 **單次與整章預算**　本機 API 費用 $0。雲端用 Haiku 5.5。把輸入和輸出詞元數各乘上每百萬詞元的單價，加總後除以 1,000,000。用量和費率相近，才能照這次的費用推算 1,000 次。整章要按各題的模型和用量分開算，再加起來。
 
 <details markdown="1">
-<summary>📋 <b>起手碼 — Path A（本機 Ollama <code>gemma4:e4b</code>、量 latency）</b>（複製到 <code>practice_3.py</code>）</summary>
+<summary>📋 <b>範例程式 — 本機版（Ollama <code>gemma4:e4b</code>、量 latency）</b>（複製到 <code>practice_3.py</code>）</summary>
 
 ```python
-# 需要：pip install openai
-# 前置：ollama pull gemma4:e4b && ollama serve
+# 套件：openai
+# 先打開 Ollama，再執行一次 ollama pull gemma4:e4b
 import sys, time
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -508,16 +424,16 @@ print(f"\n1000 次成本: $0 (本機)、預計時長: {avg_latency * 1000 / 60:.
 assert avg_latency > 0, "latency 應 > 0"
 assert out_tok_avg > 0, "output token 應 > 0"
 print(f"\n✅ 練習 3 通過 — 本機 model $0 但要花 {avg_latency * 1000 / 60:.0f} 分鐘跑 1000 次")
-print("💡 對照 Path B Anthropic：請以實際 input/output usage 與官方費率估算 1000 次成本，再和本機等待時間比較。")
+print("💡 對照雲端版：請以實際 input/output usage 與官方費率估算 1000 次成本，再和本機等待時間比較。")
 ```
 
 </details>
 
 <details markdown="1">
-<summary>📋 <b>起手碼 — Path B（Anthropic API、算 $ 成本）</b>（複製到 <code>practice_3_anthropic.py</code>）</summary>
+<summary>📋 <b>範例程式 — 雲端版（Anthropic API、算 $ 成本）</b>（複製到 <code>practice_3_anthropic.py</code>）</summary>
 
 ```python
-# 需要：pip install anthropic
+# 套件：anthropic
 import sys
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -527,8 +443,8 @@ import anthropic
 # Anthropic 公開計價（每 1M token、USD）— 跑前對照 https://www.anthropic.com/pricing
 PRICING = {
     "claude-haiku-5-5":   {"input": 0.10, "output":  0.50},
-    "claude-sonnet-5-5":  {"input": 2.00, "output": 10.00},
-    "claude-opus-5-5":    {"input": 4.00, "output": 20.00},
+    "claude-sonnet-5-6":  {"input": 2.00, "output": 10.00},
+    "claude-opus-5-6":    {"input": 4.00, "output": 20.00},
     "claude-fable-5-2":   {"input": 8.00, "output": 40.00},
 }
 
@@ -562,23 +478,41 @@ print(f"\n✅ 練習 3 通過（Anthropic）— 已計算本次成本；跨模�
 
 </details>
 
+## 🙋 卡住了？先看是哪一種
+
+- **連不上（`Connection error`、`Connection refused`）**　先確認 Ollama 已啟動，再看 `base_url` 的連接埠是不是 `11434`。還沒啟動可以執行 `ollama serve`。
+- **找不到模型**　執行 `ollama list`，看看電腦裡有哪些型號。少了這章的預設模型，就執行 `ollama pull gemma4:e4b`。
+- **回答只寫了一半**　先看停下來的原因，本機版寫在 `finish_reason`，雲端版寫在 `stop_reason`。看到 `length` 或 `max_tokens`，就是碰到一次回答的詞元上限。可以要求簡短一點，或調高 `max_tokens`。如果是對話太長，先刪掉用不到的內容。
+- **雲端請求失敗**　記下型號、狀態碼和請求編號。先檢查金鑰和輸入長度。只有暫時性的連線或服務問題才值得重試。
+- **帳單和試算有差距**　先核對輸入和輸出的單價，再查快取、批次和方案費率。
+- **同一題，每次答得不太一樣**　這很正常。溫度低，比較容易選到機率高的詞元。溫度高，其他詞元被選到的機會也會增加。
+
+<details markdown="1">
+<summary>Ollama 的回答是空的？</summary>
+
+模型可能把詞元花在思考上，還沒回答就碰到 `max_tokens`，這時會看到 `finish_reason="length"`。這是單次輸出上限，不是付費 API 額度。
+
+所以練習 1、2、6 的本機範例用 `reasoning_effort="none"` 關掉思考，也只接受 `finish_reason="stop"` 的完整回答。有人在 `gemma4:e4b` 搭配 Ollama 0.34.2 時遇過這個問題。換模型或用舊版時，再確認一次相容性。
+
+</details>
+
 ## 🎯 精選 Projects
 
-### 推薦 Capstone：個人文件摘要成本／品質比較器
+<a id="推薦-capstone個人文件摘要成本品質比較器"></a>
+### 推薦小專案：比較兩個模型的摘要
 
-這次只給助手三則留言。先試試看，它寫的摘要有沒有漏掉「小安還沒答應」。
+挑三則旅行筆記，看看助手能不能分清楚哪些事已經確定。
 
 ```text
-請用兩句話整理下面的留言。
-分清楚誰已經確認、誰還沒確定。
-不要自行補上開會時間。
+請用兩句話整理行程。
+還沒查到的事標成「待確認」。
 
-小美：週三上午可以。
-小文：週三上午可以。
-小安：我先看看，晚一點再告訴你。
+第三天要去室內景點。
+美術館那天休館。
+歷史博物館的開館時間還沒查。
 ```
 
-**看結果**　小美和小文都能來，小安還沒確定。如果摘要寫成「三個人都能來」，就漏掉了最重要的事。
+**看結果**　美術館休館，歷史博物館的開館時間仍是「待確認」。如果摘要直接說歷史博物館有開，就多加了原文沒有的資訊。
 
 想把它做成自己的摘要工具？挑 3–5 段你有權使用的文字，先列出每段不能漏的事。
 
@@ -605,10 +539,10 @@ print(f"\n✅ 練習 3 通過（Anthropic）— 已計算本次成本；跨模�
 <table align="center">
   <thead><tr><th scope="col">分類</th><th scope="col">資源</th><th scope="col">推薦度</th><th scope="col">用途／狀態</th></tr></thead>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">官方 API 入門</th><td><a href="https://github.com/anthropics/claude-cookbooks">Anthropic Cookbook</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>看 Claude 如何用工具、分批處理請求，或重用提示詞。</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">官方 API 入門</th><td><a href="https://github.com/anthropics/claude-cookbooks">Anthropic Cookbook</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>看 Claude 如何用工具、分批處理請求，或重用提示詞。</td></tr>
     <tr><td><a href="https://github.com/anthropics/courses">Anthropic Courses</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>已封存。可以看舊例子，動手時請用下方的 API Quickstart。</td></tr>
     <tr><td><a href="https://github.com/openai/openai-cookbook">OpenAI Cookbook</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>讓模型按指定格式回答，或請程式執行函式。</td></tr>
-    <tr><td><a href="https://platform.claude.com/docs/en/get-started">Anthropic Claude API Quickstart</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>試著用程式問 Claude 一個問題。</td></tr>
+    <tr><td><a href="https://platform.claude.com/docs/en/get-started">Anthropic Claude API Quickstart</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>試著用程式問 Claude 一個問題。做雲端版才需要。</td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">中文教材</th><td><a href="https://github.com/datawhalechina/happy-llm">happy-llm</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>用中文認識語言模型和訓練方法。</td></tr>
@@ -621,7 +555,7 @@ print(f"\n✅ 練習 3 通過（Anthropic）— 已計算本次成本；跨模�
     <tr><td><a href="https://academy.langchain.com/">LangChain Academy</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>免費官方課程，從查資料回答問題（RAG）學到使用 Agent。</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">本機執行</th><td><a href="https://github.com/ollama/ollama">ollama</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>跟著本章 Path A 在自己的電腦上跑模型。</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">本機執行</th><td><a href="https://github.com/ollama/ollama">ollama</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>跟著本章的本機版，在自己的電腦上跑模型。</td></tr>
     <tr><td><a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>看模型如何減少佔用的空間，再在本機產生回答。</td></tr>
     <tr><td><a href="https://github.com/mudler/LocalAI">LocalAI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>自己架設相容於 OpenAI API 的服務。</td></tr>
     <tr><td><a href="https://github.com/ml-explore/mlx">mlx</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>用 Apple Silicon 電腦做機器學習。</td></tr>
@@ -634,9 +568,16 @@ print(f"\n✅ 練習 3 通過（Anthropic）— 已計算本次成本；跨模�
 </table>
 </div>
 
-**還想多練一點嗎？** 下面三題選你用得到的就好。
+<small>資料查核 · 2026-12-22 UTC</small>
 
-### 練習 4：Cross-Provider 比較
+## 🧪 選做練習 4–6
+
+還想多練一點嗎？下面三題選你用得到的就好。出現錯誤的話，一樣看[「卡住了？先看是哪一種」](#-卡住了先看是哪一種)。
+
+練習 4、5 會用到專案裡的檔案。還沒有的話，到 [GitHub](https://github.com/WenyuChiou/awesome-agentic-ai-zh) 選 **Code → Download ZIP** 並解壓縮。
+
+<a id="練習-4cross-provider-比較"></a>
+### 練習 4：同一題，問不同的模型
 
 **成果**　把同一個問題交給不同模型，看誰漏了重點、誰照你要的格式回答。一次的結果只能說明這一題。
 
@@ -648,17 +589,18 @@ print(f"\n✅ 練習 3 通過（Anthropic）— 已計算本次成本；跨模�
 複製這一句，兩邊都問同一題。
 
 ```text
-小安說再看看，算答應嗎？為什麼？
+還沒查開館時間，就能說歷史博物館有開嗎？為什麼？
 ```
 
-- **Path A（本機 Ollama）** 回到[練習 1](#user-content-practice-1-local)，把請模型自我介紹的那句話換成上面這一題，保留程式裡的雙引號。
-- **Path B（雲端）** 打開[跨供應商範例](../examples/stage-1/04-cross-provider/)裡的 `starter.py`，把 `PROMPT` 雙引號裡的文字換成同一題。程式會依序呼叫有設定金鑰的 Anthropic、OpenAI、Google 服務，沒設金鑰的會跳過。至少要有一家能回覆。
+- **本機版** 回到[練習 1](#user-content-practice-1-local)，把請模型自我介紹的那句話換成上面這一題，保留程式裡的雙引號。這一題要說理由，再把 `max_tokens=100` 改成 `300`。
+- **雲端版** 打開[跨供應商範例](../examples/stage-1/04-cross-provider/)裡的 `starter.py`，把 `PROMPT` 雙引號裡的文字換成同一題。程式會依序呼叫有設定金鑰的 Anthropic、OpenAI、Google 服務，沒設金鑰的會跳過。至少要有一家能回覆。
 
 把題目、型號、設定、回答和詞元數放在一起看。哪一次沒拿到回答，也記下原因。
 
 </details>
 
-### 練習 5：Error Handling
+<a id="練習-5error-handling"></a>
+### 練習 5：錯誤處理與自動重試
 
 **成果**　網路斷了一下，可以等一下再試。金鑰打錯了，一直重試也沒用。試著讓程式分清楚這兩種情況。
 
@@ -667,39 +609,40 @@ print(f"\n✅ 練習 3 通過（Anthropic）— 已計算本次成本；跨模�
 <details markdown="1">
 <summary>選做 5　怎麼試出程式會不會停？</summary>
 
-- **Path A（本機）** 打開[錯誤處理範例](../examples/stage-1/05-error-handling/)，安裝所需套件後執行 `python test.py`。測試會模擬連線失敗，不用真的切斷網路。
-- **Path B（Anthropic）** 執行 `python test_anthropic.py` 看模擬結果。只有實際呼叫雲端時才需要金鑰。
+- **本機版** 打開[錯誤處理範例](../examples/stage-1/05-error-handling/)，在這個資料夾開終端機，執行 `uv run --python 3.12 --with-requirements requirements.txt python test.py`。測試會模擬連線失敗，不用真的切斷網路。
+- **雲端版** 把最後的 `test.py` 換成 `test_anthropic.py`，看模擬結果。只有實際呼叫雲端時才需要金鑰。
 
 暫時連不上時，每次把等待時間加倍再試，這是 **指數退避（Exponential Backoff）**，例如先等 1 秒，再等 2 秒、4 秒。記得限制重試次數。金鑰有誤或輸入太長，就先停下來修正。
 
 </details>
 
-### 練習 6：Local LLM
+<a id="練習-6local-llm"></a>
+### 練習 6：請本機模型解釋一個新名詞
 
 **成果**　請本機模型用三句話解釋一個新名詞，再數數看它寫了幾句。
 
 **單次與整章預算**　本機 API 費用 $0，電費另計。想比較雲端回答，再用 Haiku 4.5 跑 1 次，按練習 2 的費率計算。
 
-**進階選讀（未實測）：** [Inkling 2 Mini](https://thinkingmachines.ai/model-card/inkling-2-mini/) 以 Apache 2.0 釋出權重（授權查核：2026-12-01 UTC），支援文字與圖片輸入、文字輸出。可比較多模態部署成本，不取代 Ollama 入門模型。
+**想再試一個可以下載的模型？** [Inkling 2 Mini](https://thinkingmachines.ai/model-card/inkling-2-mini/) 能讀文字和圖片，用文字回答。它採 Apache 2.0 授權（查核：2026-12-01 UTC）。這份教材還沒實測，第一次練習建議先用 `gemma4:e4b`。
 
 <details markdown="1">
 <summary>選做 6　用三句話解釋新名詞 · <code>practice_6.py</code></summary>
 
 這次要問的是 **ReAct（Reasoning and Acting，推理與行動）**。舉例來說，先想好要查什麼、動手查，再看結果決定下一步。
 
-**Path A（本機 Ollama）**
+**本機版（Ollama）**
 
-沿用練習 1 的 `gemma4:e4b`。到 Stage 3 練習呼叫工具時，再換 `qwen2.5:3b`。
+沿用練習 1 的 `gemma4:e4b`。到 C1 練習呼叫工具時，再換 `qwen2.5:3b`。
 
-已經裝好 Gemma，也啟動了 [Ollama](https://ollama.com)？直接看 Python 程式就好。
+已經裝好 Gemma，也打開了 [Ollama](https://ollama.com)？直接看 Python 程式就好。還沒有的話，先打開 Ollama，再執行這一行下載模型。
 
 ```bash
-# 只在 Ollama 還沒啟動時執行第一行，另開一個終端機下載模型。
-ollama serve
 ollama pull gemma4:e4b
 ```
 
-把下面這段存成 `practice_6.py`。
+連不上 Ollama？另開一個終端機執行 `ollama serve`，讓那個視窗開著。
+
+把下面這段存成 `practice_6.py`，用[練習 1](#練習-1用程式問模型一句話) 的方式執行。
 
 ```python
 import sys
@@ -720,7 +663,7 @@ print(text)
 print(r.usage)
 ```
 
-**Path B（雲端 Anthropic）** 把同一句話交給雲端模型。兩邊都只寫了三句嗎？
+**雲端版（Anthropic）** 把同一句話交給雲端模型。兩邊都只寫了三句嗎？
 
 ```python
 import sys
@@ -746,57 +689,37 @@ print(msg.usage)
 
 <a id="場景式模型選擇器" name="user-content-場景式模型選擇器"></a>
 <a id="模型在哪裡跑" name="user-content-模型在哪裡跑"></a>
+<a id="查模型規格"></a>
+## 📖 查模型規格與費用
 
-### 查模型規格
-
-想知道自己的電腦跑不跑得動，或換一個雲端模型要花多少錢？展開下表，點型號就能看詳細資料。
+用 <a class="agent-product" href="https://openai.com/codex/"><img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> <strong>Codex</strong></a> 寫程式時，**GPT** 是它能用的模型系列。如果你用的是 <a class="agent-product" href="https://antigravity.google/"><img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> <strong>Google Antigravity</strong></a>，也可以選 **Gemini** 模型。
 
 <details markdown="1">
-<summary>🌐 完整 18 家族資料表（官方規格入口）</summary>
+<summary>查 18 個模型家族的規格、費用和授權</summary>
 
 <a id="model-reference" name="user-content-model-reference"></a>
 
-先看你想在哪裡跑模型，再點型號查價格、限制或授權。同一家族有兩種版本時，兩邊都能找到，完整規格放在同一份詳表。
-
-**開放權重** 是可以下載的模型檔案。自行執行前先確認授權與硬體需求。**Frontier Model（前沿模型）** 指供應商能力較高的型號，適合拿較難的任務來比較。
-
-**Typed Decision Model（型別化決策模型）** 從預設答案中選擇、評分或回傳機率。TypeSafe AI 的 **Jev** 屬於這類。聊天、摘要和寫程式請選文字生成模型。程式仍須檢查權限，寄信、付款或刪檔前先請人確認。
-
-**本機／自架（下載後在自己的電腦或伺服器跑）**
+點家族名稱就能看型號。想在自己的電腦上跑，先查記憶體需求和授權。用雲端服務，先查輸入和輸出各要多少錢。
 
 <div class="reader-model-picker" markdown="1">
 
-| 型號 | 先知道什麼 |
+| 用法 | 模型家族 |
 | :--- | :--- |
-| <a href="#user-content-model-family-gemma"><strong>Gemma 4 E4B</strong></a> | 本章本機練習用這個版本。 |
-| <a href="#user-content-model-family-llama"><strong>Llama 4</strong></a> | 自行部署前先查硬體和授權。 |
-| <a href="#user-content-model-family-phi"><strong>Phi-4</strong></a> | 自行部署前先查硬體和授權。 |
-| <a href="#user-content-model-family-qwen"><strong>Qwen3-4B</strong></a> | Qwen 家族的可下載版本。 |
-| <a href="#user-content-model-family-deepseek"><strong>DeepSeek V4.1 Flash 1214</strong></a> | DeepSeek 家族的可下載版本。 |
+| 本機或自架 | <a href="#user-content-model-family-gemma"><strong>Gemma</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-llama"><strong>Llama</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-phi"><strong>Phi</strong></a> |
+| 雲端 API | <a href="#user-content-model-family-claude"><strong>Claude</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-gpt"><strong>GPT</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-gemini"><strong>Gemini</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-grok"><strong>Grok</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-jev"><strong>Jev</strong></a> |
+| 兩種都有 | <a href="#user-content-model-family-qwen"><strong>Qwen</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-deepseek"><strong>DeepSeek</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-kimi"><strong>Kimi</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-minimax"><strong>MiniMax</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-muse"><strong>Muse</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-mistral"><strong>Mistral</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-hunyuan"><strong>Hunyuan</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-glm"><strong>GLM</strong></a> <span aria-hidden="true">·</span> <a href="#user-content-model-family-mimo"><strong>MiMo</strong></a> |
+| 歷史資料 | <a href="#user-content-model-family-yi"><strong>Yi</strong></a> |
 
 </div>
 
-**雲端 API（透過網路使用供應商的模型）**
+這裡按收錄的型號分組。能下載模型檔案，稱為**開放權重**。有些模型很大，得用伺服器才跑得動。標為「兩種都有」的家族，雲端和下載版可能是不同型號。
 
-<div class="reader-model-picker" markdown="1">
+**怎麼讀規格？**
 
-| 型號 | 先知道什麼 |
-| :--- | :--- |
-| <a href="#user-content-model-family-claude"><strong>Claude Haiku 5.5</strong></a> · <a href="#user-content-model-family-claude"><strong>Claude Opus 5.5</strong></a> | Haiku 可拿來做本章練習。較難的任務再比較 Opus（高階）。 |
-| <a href="#user-content-model-family-gpt"><strong>GPT-6.2 Sol</strong></a> · <a href="#user-content-model-family-gpt"><strong>GPT-6.3 Astra</strong></a> | 一般任務可先試 Sol。較難的任務再比較 Astra（高階）。 |
-| <a href="#user-content-model-family-gemini"><strong>Gemini Helium</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Neon</strong></a> · <a href="#user-content-model-family-gemini"><strong>Gemini 4 Carbon</strong></a> | 整理文件或跑小任務，先試 Helium。寫複雜的程式再比較 Neon 和 Carbon。 |
-| <a href="#user-content-model-family-kimi"><strong>Kimi K3.1 Pro</strong></a> | 要讀長文件，先查輸入上限。 |
-| <a href="#user-content-model-family-qwen"><strong>Qwen4-Max</strong></a> | Qwen 家族的雲端版本。 |
-| <a href="#user-content-model-family-deepseek"><strong>DeepSeek V4.1 Flash</strong></a> | DeepSeek 家族的雲端版本。 |
-
-</div>
-
-**Gemini 4 Carbon** 和 **Gemini 4 Neon** 可透過付費 API 使用。複雜程式先試 Neon，長時間難題再試 Carbon。要讀長文件，也可試 **Kimi K3.1 Pro**。
+- **前沿模型（Frontier Model）** 通常指當時能力領先的模型。拿一個自己常做的任務試試，看它能否用你需要的工具、讀完資料並答對問題。
+- **快取（Cache）** 讓服務重用讀過的內容。讀取和寫入可能分開計費。
 
 沒有可靠公開數字就寫「官方未公布」。價格通常是 USD／每 1M token；供應商若用別的單位，就照官方單位記錄。
-**快取（cache）** 像重用已讀過的便條：讀取舊內容與寫入新內容可能有不同價格。
-
-這裡按本章介紹的版本分組。大模型可能要用專門的伺服器。
 
 <h3 id="model-access-local">本機或自架</h3>
 
@@ -814,7 +737,7 @@ print(msg.usage)
     <tr><th scope="row">狀態</th><td>開放權重</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>小型型號 128K；中型型號 256K</td></tr>
+    <tr><th scope="row">Context</th><td>E2B / E4B · 128K<br />12B / 26B A4B / 31B · 256K</td></tr>
   </tbody>
   <tbody data-field="pricing">
     <tr><th scope="row">價格或授權</th><td>Gemma 4 採 Apache 2.0。其他版本請查各自的授權。</td></tr>
@@ -830,6 +753,8 @@ print(msg.usage)
     <tr><td><a href="https://gemma.ai/models/gemma-4/model-card/">Gemma 4 官方模型卡</a></td></tr>
   </tbody>
 </table>
+
+<small>查核日期 · 2026-12-21 UTC</small>
 
 </details>
 
@@ -848,7 +773,7 @@ print(msg.usage)
     <tr><th scope="row">狀態</th><td>開放權重</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>Scout 10M</td></tr>
+    <tr><th scope="row">Context</th><td>Llama 4 Scout Instruct · 10M<br />Llama 4 Maverick Instruct · 1M<br />Llama 3.3 70B Instruct · 128K</td></tr>
   </tbody>
   <tbody data-field="pricing">
     <tr><th scope="row">價格或授權</th><td>Llama Community License</td></tr>
@@ -860,9 +785,11 @@ print(msg.usage)
     <tr><th scope="row">限制</th><td>Scout 有 109B 個參數。先確認記憶體和量化方式，再決定在哪裡跑。</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">官方來源</th><td><a href="https://dev.meta.ai/llama">Meta Llama 文件</a></td></tr>
+    <tr><th scope="row">官方來源</th><td><a href="https://dev.meta.ai/llama">Meta Llama</a> · <a href="https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct">Llama 4</a> · <a href="https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct">Llama 3.3</a></td></tr>
   </tbody>
 </table>
+
+<small>查核日期 · 2026-12-21 UTC</small>
 
 </details>
 
@@ -881,7 +808,7 @@ print(msg.usage)
     <tr><th scope="row">狀態</th><td>開放權重</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="row">Context</th><td>Phi-4 multimodal 128K</td></tr>
+    <tr><th scope="row">Context</th><td>Phi-4 14B · 16K<br />Phi-4 mini / multimodal · 128K</td></tr>
   </tbody>
   <tbody data-field="pricing">
     <tr><th scope="row">價格或授權</th><td>Phi-4 multimodal MIT；依型號查授權</td></tr>
@@ -893,9 +820,11 @@ print(msg.usage)
     <tr><th scope="row">限制</th><td>不宣稱固定 RAM；量化方法會改變硬體需求</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">官方來源</th><td><a href="https://azure.microsoft.com/en-us/products/phi">Microsoft Phi</a> · <a href="https://huggingface.co/microsoft/Phi-4-multimodal-instruct">Phi-4 multimodal</a></td></tr>
+    <tr><th scope="row">官方來源</th><td><a href="https://azure.microsoft.com/en-us/products/phi">Microsoft Phi</a> · <a href="https://huggingface.co/microsoft/phi-4">Phi-4 14B</a> · <a href="https://huggingface.co/microsoft/Phi-4-mini-instruct">Phi-4 mini</a> · <a href="https://huggingface.co/microsoft/Phi-4-multimodal-instruct">Phi-4 multimodal</a></td></tr>
   </tbody>
 </table>
+
+<small>查核日期 · 2026-12-21 UTC</small>
 
 </details>
 
@@ -911,8 +840,8 @@ print(msg.usage)
   <tbody data-field="models">
     <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">目前推薦型號</th><td>Fable 5.2（<code>claude-fable-5-2</code>）</td></tr>
     <tr><td>Mythos 5.2（<code>claude-mythos-5-2</code>）</td></tr>
-    <tr><td>Opus 5.5（<code>claude-opus-5-5</code>）</td></tr>
-    <tr><td>Sonnet 5.5（<code>claude-sonnet-5-5</code>）</td></tr>
+    <tr><td>Opus 5.6（<code>claude-opus-5-6</code>）</td></tr>
+    <tr><td>Sonnet 5.6（<code>claude-sonnet-5-6</code>）</td></tr>
     <tr><td>Haiku 5.5 (<code>claude-haiku-5-5</code>)</td></tr>
   </tbody>
   <tbody data-field="status">
@@ -928,18 +857,18 @@ print(msg.usage)
     <tr><th scope="row">適合做什麼</th><td>長文、程式、長時間 Agent 工作流</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="row">限制</th><td>Fable 5.2 要求 30 天資料保留；零資料保留（ZDR）須經 Anthropic 明確授權。不要為了練習自行更改工作區隱私設定。Mythos 5.2 限資安與生命科學核准使用者；Sonnet 5.5 的工具指定與 temperature 設定不同於舊版，升級既有程式前先看遷移指南；雲端夥伴平台價格另查</td></tr>
+    <tr><th scope="row">限制</th><td>Opus 5.6 和 Fable 5.2 要求保留資料 30 天。只有符合 Anthropic 資格的組織才能使用零資料保留（ZDR）。請勿為了練習更改工作區的隱私設定。<br />Mythos 5.2 僅開放給通過審核的資安與生命科學使用者。<br />升級到 Opus 或 Sonnet 5.6 時，請移除 <code>temperature</code>、<code>top_p</code> 和 <code>top_k</code>。<code>tool_choice</code> 只支援 <code>auto</code> 和 <code>none</code>。其他雲端平台可能另有定價。</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">官方來源</th><td><a href="https://www.anthropic.com/claude-fable-and-mythos-5-2">Fable / Mythos 5.2 release</a> · <a href="https://platform.claude.com/docs/en/models/fable-5-2/overview">Fable 5.2</a> · <a href="https://platform.claude.com/docs/en/models/mythos-5-2/overview">Mythos 5.2</a> · <a href="https://platform.claude.com/docs/en/models/fable-5-2/migration-guide">5.2 migration</a> · <a href="https://platform.claude.com/docs/en/models/overview">Claude 模型總覽</a> · <a href="https://platform.claude.com/docs/en/models/opus-5-5/overview">Opus 5.5</a> · <a href="https://platform.claude.com/docs/en/models/sonnet-5-5/overview">Sonnet 5.5</a> · <a href="https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide">遷移指南</a> · <a href="https://platform.claude.com/docs/en/models/haiku-5-5/overview">Haiku 5.5</a> · <a href="https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide">Haiku 5.5 migration</a> · <a href="https://platform.claude.com/docs/en/about-claude/pricing">Claude API 價格</a></td></tr>
+    <tr><th scope="row">官方來源</th><td><a href="https://www.anthropic.com/claude-fable-and-mythos-5-2">Fable / Mythos 5.2 release</a> · <a href="https://platform.claude.com/docs/en/models/fable-5-2/overview">Fable 5.2</a> · <a href="https://platform.claude.com/docs/en/models/mythos-5-2/overview">Mythos 5.2</a> · <a href="https://platform.claude.com/docs/en/models/fable-5-2/migration-guide">5.2 migration</a> · <a href="https://platform.claude.com/docs/en/models/overview">Claude 模型總覽</a> · <a href="https://platform.claude.com/docs/en/models/opus-5-6/overview">Opus 5.6</a> · <a href="https://platform.claude.com/docs/en/models/sonnet-5-6/overview">Sonnet 5.6</a> · <a href="https://platform.claude.com/docs/en/models/opus-5-6/migration-guide">Opus 5.6 遷移指南</a> · <a href="https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide">Sonnet 5.6 遷移指南</a> · <a href="https://platform.claude.com/docs/en/models/haiku-5-5/overview">Haiku 5.5</a> · <a href="https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide">Haiku 5.5 migration</a> · <a href="https://platform.claude.com/docs/en/about-claude/pricing">Claude API 價格</a></td></tr>
   </tbody>
 </table>
 
 Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真實 API 評測；既有練習預設模型不變。遷移前檢查 thinking block 相容性、prefix 驗證、computer-use 工具與 advisor 模型配對。
 
-**Haiku 5.5（2026-10-07 發布）** 適合分類、摘要與範圍明確的子代理；複雜程式 Agent 仍先評估 Sonnet／Opus。API ID 是固定的 `claude-haiku-5-5`，沒有日期尾碼或另一個 alias。練習 1、3 改用 5.5；temperature 練習與跨章範例保留 Haiku 4.5 相容基線。5.5 預設 adaptive thinking，須依區塊 `type` 取文字、保留 thinking 區塊並重新計算 token；不能只換 ID。參考 [發布公告](https://www.anthropic.com/claude-haiku-5-5) 與 [Haiku 5.5 遷移指南](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide)。
+**Haiku 5.5（2026-10-07 發布）** 適合分類、摘要與範圍明確的子助手；複雜的程式開發仍先評估 Sonnet／Opus。API ID 是固定的 `claude-haiku-5-5`，沒有日期尾碼或另一個 alias。練習 1、3 改用 5.5；練習 2 與跨章範例保留 Haiku 4.5 相容基線。5.5 預設 adaptive thinking，須依區塊 `type` 取文字、保留 thinking 區塊並重新計算 token；不能只換 ID。參考[發布公告](https://www.anthropic.com/claude-haiku-5-5)與 [Haiku 5.5 遷移指南](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide)。
 
-<small>查核日期 · 2026-10-08 UTC · 2026-11-09 UTC</small>
+<small>查核日期 · Haiku · 2026-10-08 UTC · Fable / Mythos · 2026-11-09 UTC · Opus / Sonnet 5.6 · 2026-12-22 UTC</small>
 
 </details>
 
@@ -989,6 +918,13 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
   </tbody>
 </table>
 
+**需要更快，還是需要更多時間？**
+
+- [Ultrafast](https://developers.openai.com/api/docs/guides/ultrafast-mode) 是加價提速的方案。GPT-6.2 Astra 和 GPT-6.2 Sol 支援，GPT-6.3 Astra 不支援。
+- [持續推理（Persistent Reasoning）](https://developers.openai.com/api/docs/guides/persistent-reasoning) 是 Responses API 的測試功能，讓 GPT-6.3 Astra 用更長時間處理同一件事，最長 24 小時。先設定工具權限和預算，約好何時停下來問你。
+
+<small>Ultrafast / Persistent Reasoning · 2026-12-21 UTC</small>
+
 <small>查核日期 · 2026-12-19 UTC · Astra 6.3 API 與價格 · 其他 GPT 型號 2026-10-26／2026-11-19 UTC</small>
 
 </details>
@@ -1001,28 +937,31 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
 <table data-model-family="Gemini" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">目前推薦型號</th><td>Gemini Helium<br /><code>gemini-helium</code></td></tr>
+    <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">目前推薦型號</th><td>Gemini Helium<br /><code>gemini-helium</code></td></tr>
     <tr><td>Gemini 4 Hydrogen<br /><code>gemini-4-hydrogen</code></td></tr>
     <tr><td>Gemini 4 Neon<br /><code>gemini-4-neon</code></td></tr>
     <tr><td>Gemini 4 Carbon<br /><code>gemini-4-carbon</code></td></tr>
-    <tr><td>Gemini 3.8 Flash</td></tr>
+    <tr><td>Gemini 3.8 Flash · <code>gemini-3.8-flash</code></td></tr>
+    <tr><td>Gemini 3.5 Flash-Lite · <code>gemini-3.5-flash-lite</code></td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">狀態</th><td>Helium 自 2026-12-18 正式開放。Google AI Studio 和 Gemini API 都有免費與付費方案。</td></tr>
+    <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">狀態</th><td>Helium 自 2026-12-18 正式開放。Google AI Studio 和 Gemini API 都有免費與付費方案。</td></tr>
     <tr><td>Hydrogen 已穩定發布（stable）。免費與付費方案都有，用量上限依專案和方案而定。</td></tr>
     <tr><td>Neon／Carbon：正式可用，無免費層。Carbon 自 2026-11-10 開放付費 API。</td></tr>
     <tr><td>Flash：正式可用。</td></tr>
     <tr><td>Gemini 4 Argon 已棄用。自 2026-12-15 起，舊專案呼叫 <code>gemini-4-argon</code> 會轉到 Gemini 4 Carbon。費用依 Carbon 計算。新專案無法使用舊代號。 <a href="https://aistudio.google.com/docs/changelog#12-15-2026">官方遷移公告</a></td></tr>
+    <tr><td>3.5 Flash-Lite 是穩定版，有免費和付費方案。</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Context</th><td>用 Gemini API 呼叫 Helium 時，輸入和輸出共用 1M token。每次回覆預設最多輸出 64K。Antigravity 裡的 Helium 上下文上限為 512K token。</td></tr>
+    <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">Context</th><td>用 Gemini API 呼叫 Helium 時，輸入和輸出共用 1M token。每次回覆預設最多輸出 64K。Antigravity 裡的 Helium 上下文上限為 512K token。</td></tr>
     <tr><td>Flash：1,048,576 context／65,536 最大輸出。</td></tr>
     <tr><td>Carbon：輸入與輸出共用 1,048,576 token。預設同步輸出上限 65,536。</td></tr>
     <tr><td>Neon：輸入與輸出共用 1,048,576 token。預設同步輸出上限 65,536。</td></tr>
     <tr><td>Hydrogen：1,048,576 tokens 為輸入、thinking 與輸出共用的統一視窗。預設同步上限 65,536 含 thinking＋輸出。Long decode 須提高 max_output_tokens。搭配 background execution 或 client-side continuation。仍受共用視窗限制。</td></tr>
+    <tr><td>3.5 Flash-Lite 最多輸入 1,048,576 個詞元，最多輸出 65,536 個。</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="rowgroup" rowspan="8" align="center" valign="middle">價格或授權</th><td>Helium Standard（美元／百萬 token）輸入 $1.50。輸出 $7.50（含思考用量，thinking）。讀取自動快取 $0.075。</td></tr>
+    <tr><th scope="rowgroup" rowspan="9" align="center" valign="middle">價格或授權</th><td>Helium Standard（美元／百萬 token）輸入 $1.50。輸出 $7.50（含思考用量，thinking）。讀取自動快取 $0.075。</td></tr>
     <tr><td>Standard API，每百萬 token（US$）。依各列標示讀取價格。</td></tr>
     <tr><td>Hydrogen Standard：每百萬 tokens 輸入／輸出（含 thinking）$1.50/$7.50。隱式快取輸入 $0.075。工具費另計。</td></tr>
     <tr><td>Neon：輸入／快取／輸出 $3/$0.15/$15。</td></tr>
@@ -1030,6 +969,7 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
     <tr><td>Carbon 自 2026-12-01：輸入／快取／輸出 $4/$0.20/$20。</td></tr>
     <tr><td>Gemini 3.8 Flash 每百萬 token 的輸入／輸出價。至 2026-12-31 為 $0.75/$3.75。自 2027-01-01 起為 $1.50/$7.50。</td></tr>
     <tr><td>Google 已公告，2027-01-12 起，Gemini 4 寫入快取的詞元按基本輸入價的 1.25 倍計費。每次請求都能選擇關閉寫入。</td></tr>
+    <tr><td>3.5 Flash-Lite 每百萬詞元輸入 US$0.30，快取讀取 US$0.03，輸出 US$2.50。</td></tr>
   </tbody>
   <tbody data-field="use">
     <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">適合做什麼</th><td>Helium 適合整理多份文件，或讓幾個助手同時處理不同小任務。</td></tr>
@@ -1046,17 +986,24 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
     <tr><td>Hydrogen 僅支援 implicit caching。不支援 explicit caching、Live API 或圖片／音訊生成。免費層內容可用於產品改善。Standard 付費層不使用，詳見條款。</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">官方來源</th><td><a href="https://aistudio.google.com/docs/changelog#12-18-2026">Helium</a> · <a href="https://aistudio.google.com/docs/latest-model">容量</a> · <a href="https://aistudio.google.com/docs/pricing#gemini-helium">API 價格</a> · <a href="https://antigravity.google/docs/models/">Antigravity</a></td></tr>
+    <tr><th scope="rowgroup" rowspan="8" align="center" valign="middle">官方來源</th><td><a href="https://aistudio.google.com/docs/changelog#12-18-2026">Helium</a> · <a href="https://aistudio.google.com/docs/latest-model">容量</a> · <a href="https://aistudio.google.com/docs/pricing#gemini-helium">API 價格</a> · <a href="https://antigravity.google/docs/models/">Antigravity</a></td></tr>
     <tr><td><a href="https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash">Gemini 3.8 Flash</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing">Gemini API 定價</a></td></tr>
     <tr><td><a href="https://aistudio.google.com/docs/models/gemini-4-carbon">Carbon 規格</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/">正式開放</a></td></tr>
     <tr><td><a href="https://aistudio.google.com/docs/models/gemini-4-neon">Neon 規格</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/">發布公告</a></td></tr>
     <tr><td><a href="https://aistudio.google.com/docs/models/gemini-4-hydrogen">Hydrogen specs</a> · <a href="https://aistudio.google.com/docs/pricing#gemini-4-hydrogen">Hydrogen pricing</a> · <a href="https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen">Hydrogen migration</a> · <a href="https://aistudio.google.com/docs/terms">Terms</a> · <a href="https://aistudio.google.com/docs/rate-limits">Rate limits</a> · <a href="https://aistudio.google.com/docs/long-decode">Long decode</a></td></tr>
     <tr><td><a href="https://aistudio.google.com/docs/models/gemini-helium">Helium 規格</a></td></tr>
     <tr><td><a href="https://aistudio.google.com/docs/caching#gemini-4-caching-pricing-changes">Gemini 4 快取計費</a></td></tr>
+    <tr><td><a href="https://aistudio.google.com/docs/models/gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite</a> · <a href="https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite">價格</a></td></tr>
   </tbody>
 </table>
 
+想讓助手聽你說話、直接用語音回答？先看 [Gemini Live 1](https://aistudio.google.com/docs/changelog#12-16-2026) (`gemini-live-1`) · [Live 1 價格](https://aistudio.google.com/docs/pricing#gemini-live-1)。既有程式仍可用 [Gemini 4 Live](https://aistudio.google.com/docs/models/gemini-4-live)。即時翻譯另看 [Gemini 4 Live Translate](https://aistudio.google.com/docs/models/gemini-4-live-translate)。
+
+想在助手還沒說完時接話？[Gemini Live Duplex 1](https://aistudio.google.com/docs/models/gemini-live-duplex-1) (`gemini-live-duplex-1`, `v1beta`) 能邊聽邊回答。連線時會持續收音，別讓它一直開著。付費版[按秒計費](https://aistudio.google.com/docs/pricing#gemini-live-duplex-1)，純語音每分鐘 US$0.09，含影像 US$0.105。背景推理與工具可能另計費。
+
 <small>查核日期 · Gemini 家族 2026-10-29 UTC · Hydrogen 2026-11-15 UTC · Neon／Carbon 2026-11-19 UTC · Gemini 4 Live 2026-12-03 UTC · Helium / Antigravity / Argon / Live 1 2026-12-19 UTC · 3.8 Flash 與 Gemini 4 快取費率 2026-12-20 UTC</small>
+
+<small>3.5 Flash-Lite / Live Duplex 1 · 2026-12-21 UTC</small>
 
 </details>
 
@@ -1077,18 +1024,20 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
     <tr><th scope="row">Context</th><td>500K</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="row">價格或授權</th><td>xAI API：每百萬 token 輸入／cache hit／輸出 US$2/$0.50/$6；提示達 200K 時，整次請求改用 US$4/$1/$12</td></tr>
+    <tr><th scope="row">價格或授權</th><td>Grok API：每百萬 token 輸入／cache hit／輸出 US$2/$0.50/$6；提示達 200K 時，整次請求改用 US$4/$1/$12</td></tr>
   </tbody>
   <tbody data-field="use">
     <tr><th scope="row">適合做什麼</th><td>程式、工具呼叫與多步 Agent 任務</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="row">限制</th><td>美國區域端點另加 10%；伺服器工具呼叫可能另計費</td></tr>
+    <tr><th scope="row">限制</th><td>Grok Bot 是助手，Grok 4.7 是模型。美國區域端點另加 10%。伺服器工具可能另計費。</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">官方來源</th><td><a href="https://docs.x.ai/developers/models/grok-4.7">Grok 4.7 規格</a> · <a href="https://docs.x.ai/developers/pricing">xAI 價格</a></td></tr>
+    <tr><th scope="row">官方來源</th><td><a href="https://docs.grok.com/developers/models/grok-4.7">Grok 4.7 規格</a> · <a href="https://docs.grok.com/developers/pricing">Grok API 價格</a></td></tr>
   </tbody>
 </table>
+
+<small>查核日期 · 2026-12-21 UTC</small>
 
 </details>
 
@@ -1124,6 +1073,8 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
     <tr><th scope="row">官方來源</th><td><a href="https://docs.typesafe.ai/models">TypeSafe 模型規格</a> · <a href="https://docs.typesafe.ai/introduction">Jev 入門</a> · <a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev">Early access 公告</a> · <a href="https://developers.cloudflare.com/ai/models/typesafe/jev/">Cloudflare route</a> · <a href="https://docs.typesafe.ai/images">圖片限制</a></td></tr>
   </tbody>
 </table>
+
+**型別化決策模型（Typed Decision Model）** 適合有固定選項的問題。例如，這封信該交給哪一組？Jev 可以選一個答案（Choice）、打分數（Score），或估計一句話成立的機率（Noul）。沒把握時交給人確認。
 
 <small>查核日期 · 2026-12-20 UTC</small>
 
@@ -1234,7 +1185,7 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
   </tbody>
   <tbody data-field="limits">
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">限制</th><td>固定開啟思考。<code>reasoning_effort</code> 可選 <code>low</code>／<code>high</code>／<code>max</code>，預設 <code>max</code>。工具對話須保留完整 assistant 訊息。</td></tr>
-    <tr><td>K3 是前一代。K2 系列自 2026-10-31 不再開放新帳號，官方計畫於 2026 年底退役；不是已全部停用。</td></tr>
+    <tr><td>K2.5 已棄用。K2.6 和 K2.7 Code（含高速版）不再開放新帳號，預計於 2026 年 12 月底退役。</td></tr>
   </tbody>
   <tbody data-field="sources">
     <tr><th scope="row">官方來源</th><td><a href="https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart">K3.1 Pro 指南</a> · <a href="https://platform.kimi.ai/docs/models">型號與遷移</a> · <a href="https://platform.kimi.ai/">國際 API 價格</a> · <a href="https://platform.kimi.ai/docs/pricing/chat">計費說明</a> · <a href="https://platform.kimi.ai/docs/guide/context-caching">快取計費</a></td></tr>
@@ -1243,7 +1194,7 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
 
 <p class="model-release-note">阿里雲 Model Studio 另提供低延遲託管選項 <code>kimi-k3.1-pro-prime</code>，不是 Moonshot 直連的 API 型號，也不是另一套權重。 <a href="https://help.aliyun.com/en/model-studio/newly-released-models">Alibaba Cloud Model Studio</a></p>
 
-<small>查核日期 · 2026-10-26 UTC · 2026-11-30 UTC</small>
+<small>查核日期 · 2026-12-21 UTC</small>
 
 </details>
 
@@ -1304,7 +1255,7 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
   </tbody>
   <tbody data-field="status">
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">狀態</th><td>Meta Model API 提供 Wonder（Preview）、Spark 和 Ember。</td></tr>
-    <tr><td>Glimmer 和 Spark Open 要另外下載權重，自己部署。</td></tr>
+    <tr><td>Glimmer 和 Spark Open 都能下載後自行部署。Spark Open 也能透過第三方提供的 API 使用。</td></tr>
   </tbody>
   <tbody data-field="context">
     <tr><th scope="row">Context</th><td>Wonder / Spark 1.3 / Ember / Glimmer 1.5 / Spark Open · 1,048,576 tokens</td></tr>
@@ -1322,7 +1273,7 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
   </tbody>
   <tbody data-field="limits">
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">限制</th><td>舊版 <code>muse-spark-1.3-contributor</code> 已於 2026-12-16 停用。請改用 <code>muse-spark-1.3</code>，按 Standard 費率計算。</td></tr>
-    <tr><td>Muse 是個人助手。Wonder Full 只在特定 Muse Code 訂閱提供，調高 API 的推理強度也無法啟用。</td></tr>
+    <tr><td>Meta Muse 是個人助手。表中的 Wonder、Spark 和 Ember 是模型。Wonder Full 只限部分 Muse Code 訂閱使用，調高 API 推理強度也無法啟用。</td></tr>
   </tbody>
   <tbody data-field="sources">
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">官方來源</th><td><a href="https://dev.meta.ai/docs/models">Meta Model API 模型</a> · <a href="https://dev.meta.ai/docs/pricing-rate-limits">價格與資料方案</a> · <a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B">Glimmer 1.5 權重</a></td></tr>
@@ -1331,7 +1282,7 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
   </tbody>
 </table>
 
-<small>查核日期 · 2026-12-20 UTC</small>
+<small>查核日期 · 2026-12-21 UTC</small>
 
 </details>
 
@@ -1343,17 +1294,16 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
 <table data-model-family="Mistral" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">目前推薦型號</th><td>Mistral 5 Nano · <code>mistral-5-nano</code></td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">目前推薦型號</th><td>Mistral 5 Nano · <code>mistral-5-nano</code></td></tr>
     <tr><td>Mistral 5 Flash · <code>mistral-5-flash</code></td></tr>
     <tr><td>Mistral Large 4（<code>mistral-large-4-0</code>）</td></tr>
-    <tr><td>Medium 3.5（<code>mistral-medium-3-5-26-04</code>）</td></tr>
     <tr><td>Small 4（<code>mistral-small-4-0-26-03</code>）</td></tr>
-    <tr><td>Large 3</td></tr>
     <tr><td>Ministral 3</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">狀態</th><td>5 Nano 和 5 Flash 的 API 是公開預覽版（Preview），權重可下載。</td></tr>
-    <tr><td>Large 4 可透過 Mistral API 使用。權重已於 2026-10-29 釋出。Small 4 正式可用。Medium 3.5 已棄用，新專案請選 Large 4。</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">狀態</th><td>5 Nano 和 5 Flash 的 API 是公開預覽版（Preview），權重可下載。</td></tr>
+    <tr><td>Large 4 可透過 Mistral API 使用。權重已於 2026-10-29 釋出。Small 4 正式可用。</td></tr>
+    <tr><td>Large 3 和 Medium 3.5（<code>mistral-medium-3-5-26-04</code>）已棄用（2026-10-31）。新專案建議用 Large 4。</td></tr>
   </tbody>
   <tbody data-field="context">
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Context</th><td>5 Nano 和 5 Flash 共用同一規格。上下文 1M，最多輸出 256K。</td></tr>
@@ -1374,12 +1324,12 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
   </tbody>
   <tbody data-field="sources">
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">官方來源</th><td><a href="https://docs.mistral.ai/models/mistral-large-4">Large 4 規格與價格</a> · <a href="https://mistral.ai/news/mistral-large-4-oss/">權重發布與授權說明</a> · <a href="https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B">官方模型卡</a></td></tr>
-    <tr><td><a href="https://docs.mistral.ai/resources/release-notes">發布狀態</a> · <a href="https://docs.mistral.ai/models/mistral-medium-3-5-26-04">Medium 3.5</a> · <a href="https://docs.mistral.ai/models/mistral-small-4-0-26-03">Small 4</a></td></tr>
+    <tr><td><a href="https://docs.mistral.ai/resources/release-notes">發布狀態</a> · <a href="https://docs.mistral.ai/models/mistral-large-3-25-12">Large 3</a> · <a href="https://docs.mistral.ai/models/mistral-medium-3-5-26-04">Medium 3.5</a> · <a href="https://docs.mistral.ai/models/mistral-small-4-0-26-03">Small 4</a></td></tr>
     <tr><td><a href="https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview">Mistral 5 Nano / Flash</a></td></tr>
   </tbody>
 </table>
 
-<small>查核日期 · 2026-12-20 UTC</small>
+<small>查核日期 · 2026-12-21 UTC</small>
 
 </details>
 
@@ -1416,7 +1366,7 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
     <tr><th scope="row">限制</th><td>舊版 <code>hy4-preview</code> 已於 2026-12-07 下線，<code>hy3-preview</code> 已於 2026-08-31 下線。</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">官方來源</th><td><a href="https://cloud.tencent.com/document/product/1823/130051">TokenHub 模型列表</a> · <a href="https://cloud.tencent.com/document/product/1823/130055">TokenHub 定價</a> · <a href="https://cloud.tencent.com/announce/detail/2391">Hy3 遷移公告</a> · <a href="https://huggingface.co/tencent/Hunyuan-A13B-Instruct">Hunyuan-A13B-Instruct (可下載權重)</a></td></tr>
+    <tr><th scope="row">官方來源</th><td><a href="https://cloud.tencent.com/document/product/1823/130051">TokenHub 模型列表</a> · <a href="https://cloud.tencent.com/document/product/1823/130055">TokenHub 定價</a> · <a href="https://cloud.tencent.com/announce/detail/2391">Hy3 遷移公告</a> · <a href="https://huggingface.co/tencent/Hunyuan-A13B-Instruct">Hunyuan-A13B-Instruct（可下載權重）</a></td></tr>
   </tbody>
 </table>
 
@@ -1444,7 +1394,7 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
     <tr><th scope="row">價格或授權</th><td>API：輸入／cache hit／輸出各 US$1.40／$0.26／$4.40，每百萬 tokens</td></tr>
   </tbody>
   <tbody data-field="use">
-    <tr><th scope="row">適合做什麼</th><td>可讀文字、圖片或檔案，回傳文字。適合多步工具任務或看著畫面寫程式</td></tr>
+    <tr><th scope="row">適合做什麼</th><td>可以讀文字、圖片、影片和檔案，以文字回答。適合看著畫面寫程式，或分幾步使用工具。</td></tr>
   </tbody>
   <tbody data-field="limits">
     <tr><th scope="row">限制</th><td>推理一律啟用。可下載的 GLM-5.3 權重另見官方模型卡</td></tr>
@@ -1456,7 +1406,7 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
 
 <p class="model-release-note">也可用 <a href="https://mistral.ai/news/glm-5-4/">Mistral Cloud</a> 的託管 API。Claude Code 的 Coding Plan 可用 <code>glm-5.4[1m]</code>，用量和 Model API 分開。 <a href="https://zcode.z.ai/en/docs/qa">ZCode FAQ</a></p>
 
-<small>查核日期 · 2026-12-11 UTC · 官方文件，未實測 API</small>
+<small>查核日期 · 2026-12-21 UTC</small>
 
 </details>
 
@@ -1486,7 +1436,7 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
     <tr><th scope="row">限制</th><td>要確認帳號可用地區、配額與實際帳單；不要把供應商自述 benchmark 當跨模型排名</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">官方來源</th><td><a href="https://mimo.mi.com/models/en-US/mimo-v2.6-pro">MiMo V2.6 Pro 規格與價格</a> · <a href="https://mimo.mi.com/docs/en-US/api/model/list-models">MiMo API 模型列表</a> · <a href="https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL">MiMo-V2.6-Pro-RL (可下載權重)</a></td></tr>
+    <tr><th scope="row">官方來源</th><td><a href="https://mimo.mi.com/models/en-US/mimo-v2.6-pro">MiMo V2.6 Pro 規格與價格</a> · <a href="https://mimo.mi.com/docs/en-US/api/model/list-models">MiMo API 模型列表</a> · <a href="https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL">MiMo-V2.6-Pro-RL（可下載權重）</a></td></tr>
   </tbody>
 </table>
 
@@ -1511,7 +1461,7 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
     <tr><th scope="row">Context</th><td>200K（部分舊型號）</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="row">價格或授權</th><td>官方 repo 授權；現行 API 價格官方未公布</td></tr>
+    <tr><th scope="row">價格或授權</th><td>Yi 的程式碼和權重採 Apache 2.0 授權。現行 API 價格未能核實。</td></tr>
   </tbody>
   <tbody data-field="use">
     <tr><th scope="row">適合做什麼</th><td>重現既有 Yi 實驗、自架歷史基線</td></tr>
@@ -1524,74 +1474,44 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
   </tbody>
 </table>
 
-</details>
-
-<details markdown="1">
-<summary>按任務找模型時要查什麼？</summary>
-
-- **寫程式或用工具**：先用自己的小題目比較 GPT-6.2 Sol、GPT-6.3 Astra 或 Gemini 4 Neon，確認模型支援需要的工具。
-- **長文件、圖片或影音**：先查 Gemini Helium 或 Kimi K3.1 Pro 支援哪些輸入，再用自己的資料試一次。
-- **中文文字任務**：可用同一題比較 DeepSeek V4.1 Flash 和 GLM-5.4 的答案，再看價格、輸出上限和可用性。
-- **在固定選項中分類或評分**：Jev 1.14回傳 Choice、Score 或 Noul 的機率結果。低信心時請人或另一個模型複查。要執行高風險動作，先請人批准。
-- **離線或自己部署**：先確認 Llama 4、Qwen3-4B 或 Gemma 4 的授權與硬體需求，再測實際速度。
+<small>查核日期 · 2026-12-21 UTC</small>
 
 </details>
 
-想讓助手聽你說話、直接用語音回答？先看[Gemini Live 1](https://aistudio.google.com/docs/changelog#12-16-2026) (`gemini-live-1`) · [Live 1 價格](https://aistudio.google.com/docs/pricing#gemini-live-1)。既有程式仍可用[Gemini 4 Live](https://aistudio.google.com/docs/models/gemini-4-live)。即時翻譯另看[Gemini 4 Live Translate](https://aistudio.google.com/docs/models/gemini-4-live-translate)。
+**選讀 · 讓程式在幾個答案中做選擇**
 
-**API 與決策模型選讀**：完成一般請求後，再依任務需求比較。
-
-- **Ultrafast（加價低延遲服務層）**：讓 Astra／Sol 6.2 等支援的模型更快回應。先查 [官方指南](https://developers.openai.com/api/docs/guides/ultrafast-mode)與當期費率。
-- **持續推理（Persistent Reasoning）** · 先把一個任務交給 Astra 分步做，做完一步就看結果，再決定下一步。這是 API 的實驗功能，單次推理時限最長 24 小時。先讀 [官方指南](https://developers.openai.com/api/docs/guides/persistent-reasoning)，再決定工具權限、費用與何時停下來請人確認。
 <!-- decision-electives:start -->
-- **Decisions API（判斷介面，正式可用）**：讓 `gpt-6-luna` 從固定答案中分類、評分或估計機率。每次請求最多 400 個問題，不會自己執行工具。一般未命中快取輸入為 US$0.10／百萬 token，不收輸出 token 費。快取、長上下文與區域加價另查 [官方指南](https://developers.openai.com/api/docs/guides/decisions)；這不是一般文字生成的價格。
-- **Clef（可自架的決策模型）**：把文字、圖片與固定選項交給它，取回各答案的機率，不用它寫文章。Cloudflare 的 27B 權重採 Apache-2.0；它不是 Jev 的型號，也不是聊天模型。[官方模型卡](https://huggingface.co/Cloudflare/clef) 的實測環境使用 H200，不能據此保證一般筆電可跑。這裡只提供選讀，未實測本機執行。
+- **Decisions API（判斷介面，正式可用）**：讓 `gpt-6-luna` 從固定答案中分類、評分或估計機率。每次請求最多 400 個問題，不會自己執行工具。一般未命中快取輸入為 US$0.10／百萬 token，不收輸出 token 費。快取、長上下文與區域加價另查[官方指南](https://developers.openai.com/api/docs/guides/decisions)；這不是一般文字生成的價格。
+- **Clef（可自架的決策模型）**：把文字、圖片與固定選項交給它，取回各答案的機率，不用它寫文章。Cloudflare 的 27B 權重採 Apache-2.0；它不是 Jev 的型號，也不是聊天模型。[官方模型卡](https://huggingface.co/Cloudflare/clef)的實測環境使用 H200，不能據此保證一般筆電可跑。這裡只提供選讀，未實測本機執行。
 
 兩者的分數都不是行動許可。先用自己的案例檢查錯誤，再由程式檢查權限；不確定或高風險時交給人。
 <!-- decision-electives:end -->
 
-<small>Persistent Reasoning（持續推理）查核 · 2026-12-11 UTC</small>
-
-<small>GPT 選讀查核 · 2026-10-15 UTC</small>
-
 <small>Decisions 與 Clef 選讀查核 · 2026-10-23 UTC</small>
 
-<small>全表查核 · 2026-12-20 UTC</small>
+<small>模型表查核 · 2026-12-20 UTC</small>
 
 </details>
 
 <details markdown="1">
-<summary>🧪 補充解釋、排錯與個人評測工具</summary>
-
-**同一題，怎麼每次答得不太一樣？**
-
-模型每次都要選下一個詞元。溫度低，比較容易選到機率高的詞元。溫度高，其他詞元被選到的機會也會增加。`max_tokens` 只設定上限，回答可以更短。
-
-**遇到問題，先看哪裡？**
-
-- 看到 `Connection refused`，先確認 Ollama 已啟動，再看 `base_url` 的連接埠是不是 `11434`。還沒啟動可以執行 `ollama serve`。
-- 找不到模型，先用 `ollama list` 看看電腦裡有哪些型號。缺少這章的預設模型就執行 `ollama pull gemma4:e4b`。
-- 回答只寫了一半，先看 `finish_reason`。如果是 `length`，可以要求簡短一點，或調高 `max_tokens`。如果是對話太長，先刪掉用不到的內容。
-- Ollama 回傳空白內容或 `finish_reason="length"`：`max_tokens` 限制單次生成；回報者使用 `gemma4:e4b` 搭配 Ollama 0.34.2 時，thinking 可能會耗用這個上限。練習 1、2、6 的 Path A 範例設為 `reasoning_effort="none"`，並只接受 `finish_reason="stop"` 且非空白的 `content`；此設定僅有該模型／版本的證據，換版或換模型前請先確認相容性。這是單次輸出上限，不是付費 API 額度。
-- 雲端請求失敗，記下型號、狀態碼和請求編號。先檢查金鑰和輸入長度。只有暫時性的連線或服務問題才值得重試。
-- 帳單和試算有差距，先核對輸入和輸出的單價，再查快取、批次和方案費率。
-
-**第三方 benchmark**
+<summary>想自己比較模型？看這幾個評測網站</summary>
 
 [Artificial Analysis](https://artificialanalysis.ai/)、[Arena AI](https://arena.ai/leaderboard/chat/text)、[LLM Leaderboard](https://llmleaderboard.com/)、[Hugging Face Open LLM Leaderboard](https://huggingface.co/spaces/open-llm-leaderboard) 與 [SuperCLUE](https://www.superclueai.com/) 可作為個人任務的評測工具。它們不是供應商的官方規格，也不能取代你的資料、提示與延遲測試。
 
 </details>
 
-## 自我檢查
+<a id="自我檢查"></a>
 
-- [ ] 小文改口後，為什麼還要問小安週三上午方不方便？
-- [ ] 看到行事曆上有空檔，我可以直接寄邀請嗎？為什麼？
-- [ ] 我能用自己的話說明詞元、上下文視窗和溫度各影響什麼。
-- [ ] 我能說出模型從訓練中學到什麼、這次又從留言裡讀到什麼。
+## ✅ 自我檢查
+
+- [ ] 為什麼加上「今天會下雨」，下一句就更容易提到傘？
+- [ ] 我能用一個例子說明詞元、上下文和上下文視窗的差別。
+- [ ] 我知道為什麼溫度調低了，還是得查休館日。
+- [ ] 我能說出自己適合用本機還是雲端模型的理由。
 
 **如果也試了程式，再看看這兩項。**
 
 - [ ] 我能從 `usage` 找出輸入和輸出各用了多少詞元。
 - [ ] 我能估算一次雲端費用，說出什麼情況下我會選本機。
 
-> ✅ 到 [Stage 2 練習寫提示詞](02-prompt-engineering.md)，請助手幫你寫一句話，問小安週三上午 10 點到 11 點能不能開會。
+> ✅ 到 [Stage 2 練習寫提示詞](02-prompt-engineering.md)，試著把「不要太趕」改成可以直接核對的行程要求。

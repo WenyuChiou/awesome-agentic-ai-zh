@@ -1,4 +1,4 @@
-"""Stage 4 練習 1 自我驗證 — Path A（Ollama starter.py，LangGraph 版）。
+"""C3 練習 1 自我驗證 — 本機版（Ollama starter.py，LangGraph 版）。
 
 跑法：
     python test.py

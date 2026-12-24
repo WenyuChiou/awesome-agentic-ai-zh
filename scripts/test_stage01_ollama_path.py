@@ -30,7 +30,7 @@ def ollama_example(page: str, exercise: int) -> str:
         code = re.search(re.escape(fence) + r"python\s*\r?\n([\s\S]*?)" + re.escape(fence), body)
         if code:
             return code.group(1)
-    raise AssertionError(f"Path A code block for {filename} was not found")
+    raise AssertionError(f"Local version code block for {filename} was not found")
 
 
 def response(finish_reason: str = "stop", content: str = "A cat is resting.") -> SimpleNamespace:
@@ -73,7 +73,7 @@ def execute_example(source: str, responses=()):
     with patch.dict(sys.modules, {"openai": openai}):
         with contextlib.redirect_stdout(io.StringIO()):
             try:
-                exec(compile(source, "<documented Path A example>", "exec"), namespace)
+                exec(compile(source, "<documented local example>", "exec"), namespace)
             except Exception as exc:  # Return the exact failure for assertions below.
                 error = exc
     return error, api, namespace, init_calls

@@ -1,10 +1,10 @@
-# 路线图 / Roadmap
+# 接下来的规划（Roadmap）
 
 > [繁體中文](./ROADMAP.md) | **简体中文** | [English](./ROADMAP.en.md)
 
-**现在有哪些教材可以用？接下来还会补什么？** 这里列出目前的进度和计划，尚未确定的项目没有预定上线日期。
+**现在有哪些教材可以用？接下来还会补什么？** 这里列出目前的进度和计划。还没确定的项目，没有上线日期。
 
-**状态：** 🟢 正在做／随时可贡献 · 🟡 已知缺口 · 🔵 想法 · ✅ 最近完成
+**图例**：🟢 正在做，欢迎帮忙 · ✅ 最近完成 · 🔵 还在想
 
 ---
 
@@ -14,33 +14,37 @@
 <a id="-audience-branch-深化"></a>
 <a id="-stage-2--stage-3-2026-freshness-小修"></a>
 
-## 🟢 现在正在做
+<a id="-现在正在做"></a>
+## 🟢 正在做
 
-### 1. 把整站接成同一条路
+<a id="1-把整站接成同一条路"></a>
+### 1. 让三条路线走得顺
 
-**Track A · 只用 App**　先[核对提醒草稿](branches/for-everyday-users.zh-Hans.md#reminder-practice)，确认助手没猜时间、没发送，就能[用助手比价](CAPSTONE.zh-Hans.md#track-a-project)。不用先学终端。
+三条路线都先走共用基础 `Stage 0 → 1 → 2 → 3`，再各走各的。
 
-**想用终端或自己做工具？** 先学共用基础 `Stage 0 → Stage 1 → Stage 2`。
+- **路线 A · 用 Personal Agent**　`A1 → A2 → A3 → A4`。[核对过提醒草稿](branches/for-everyday-users.zh-Hans.md#reminder-practice)，就能[用助手比价](CAPSTONE.zh-Hans.md#track-a-project)，不用学终端。
+- **路线 B · 用 Coding Agent**　`B1 → B2 → B3 → B4 → B、C 共用 → B5`。通过 B5，也能做“用助手比价”。
+- **路线 C · 自己做 Agent**　`C1 → C2 → C3 → B、C 共用 → C4`。进阶设计选修。通过 C4，就能[做一个比价工具](CAPSTONE.zh-Hans.md#track-b-project)。
 
-- **Track A · 用终端**　`A1 → A2 → Stage 5 → A3`。通过 A3 就能做同一个比价项目。想让助手操作网页，再选修 Stage 8。
-- **Track B · 自己做工具**　`Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 8`。Stage 7.5 选修。通过主线自评后，[做一个比价工具](CAPSTONE.zh-Hans.md#track-b-project)。
+在哪一站卡住了？欢迎[告诉作者](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues)，最好附上你卡在哪一步。
 
-调整课程顺序时，请一起更新首页地图、文字和测试。
+<a id="2-整理五条角色路径"></a>
+### 2. 给角色页补更多真实例子
 
-### 2. 整理五条角色路径
+研究人员、开发者、教师、知识工作者和日常用户，各有一个今天就能试的练习。想加一个你工作上的例子？看下面的小任务。
 
-研究人员、开发者、教师、知识工作者和日常用户都会补上“今天先做什么”。第一个动作留在页面上；完整项目表、替代方案和疑难排解默认收合。核心词和五星编辑推荐度不会消失。
+<a id="3-整理-setupcoursescookbookglossary-和-catalog"></a>
+### 3. 让查资料的页面更好找
 
-### 3. 整理 setup、courses、cookbook、glossary 和 catalog
+- 设置指南先帮你选网页、桌面 App、编辑器、命令行或 API，再教安装。
+- Cookbook 先给你看成果，再给第一个能复制的动作。
+- 术语表每个词先用一句话解释，长例子收起来。
+- MCP／Skills 清单按用途分类，标出还有没有人维护。
 
-- Setup 先帮读者选 Web、Desktop、IDE、CLI 或 API。
-- Cookbook 先显示成果、第一个可复制动作和成功条件。
-- Glossary 的术语和短定义保持可搜索。
-- MCP／Skills catalog 保持可搜索，并增加分类导航与维护状态。
+<a id="4-持续检查-repository-和易变信息"></a>
+### 4. 每周检查收录的项目
 
-### 4. 持续检查 repository 和易变信息
-
-每周 workflow 检查 canonical GitHub repo、redirect、archive、license metadata、release 和最近活动。较久没 push 只会产生 warning，不会自动删除稳定且仍有教学价值的项目。模型、价格、API 和产品能力仍要回官方文件逐章查证。
+每周会自动检查收录的 GitHub 项目：有没有搬家、归档或换授权，最近有没有更新。很久没更新只会提醒，不会自动删掉还好用的项目。模型、价格和产品功能，改的时候都要回官方文档核对。
 
 ---
 
@@ -48,32 +52,34 @@
 
 ## ✅ 最近完成
 
-- Stage 0–8 和 A1–A3 已完成第一轮渐进式揭露、核心词、资源表和三语整理。
-- Stage 2 保留 zero-shot、one-shot、few-shot、Chain of Thought，并加入三语 Prompt Engineering 概念图。
-- Stage 3 用三语图教第一个 Agent Loop；Stage 4 用 framework 教 Workflow Graph；Stage 7 以 Agent Production Engineering 整合 Harness、Loop、Graph 与跨系统的 Eval。Stage 6 重画两条路的 RAG pipeline；Stage 8 补上界面选择与安全检查图。
-- Stage 0 有整合练习；Stage 7.5 本来就是 reading map；Stage 8 已有可复制安全练习，独立 end-to-end 范例仍可贡献。
-- MkDocs build、mirror／anchor／locale、reader-UX、freshness 和 repository snapshot gate 都已纳入维护流程。
+- 学习地图从两条路线变成三条，共用基础多了 [Stage 3](stages/tools-and-skills.zh-Hans.md)。
+- 路线 B 多了 [B2 改程序，跑测试](tracks/cli/code-and-test.zh-Hans.md)。
+- B、C 共用多了两页：[边界、Harness 与 Loop](stages/harness-and-loop.zh-Hans.md)，和[挑错与精简规则](stages/review-and-trim.zh-Hans.md)。
+- 教材的 22 张图全部重画，图里的例子和旁边的练习一致。
+
+更早的记录看[更新记录](CHANGELOG.md)。
 
 ---
 
-## 🟢 很适合贡献的小任务
+<a id="-很适合贡献的小任务"></a>
+## 🟢 适合第一次帮忙的小任务
 
-- 回报过时事实或失效链接，并附官方新来源。
-- 给一个练习补上更清楚的“怎么跑”和成功条件。
-- 修顺一段英文或简中，但不要改变原意、数字、URL 或安全规则。
-- 给 role path 补一个真实情境，写清输入、输出、人工检查和隐私边界。
-- 给稳定项目补 status／license／限制；不要只用 stars 或最近 push 日期下结论。
+- 反馈过时的内容或坏掉的链接，附上官方的新网址。
+- 给一个练习补上更清楚的步骤，或写明怎样才算完成。
+- 把一段英文或简中改顺。意思、数字、网址和安全提醒都要保留。
+- 给角色页补一个真实例子。说清楚给了什么、得到什么、要检查什么，以及哪些资料不能放。
+- 给收录的项目补上授权、维护状态和限制。不要只看星数或最近的更新日期。
 
-先看 [`CONTRIBUTING.zh-Hans.md`](CONTRIBUTING.zh-Hans.md)；想长期维护一章，再看 [`CONTRIBUTORS.zh-Hans.md`](CONTRIBUTORS.zh-Hans.md)。
+动手前先看[贡献指南](CONTRIBUTING.zh-Hans.md)。想长期照顾一章，再看[贡献者](CONTRIBUTORS.md)。
 
 ---
 
 <a id="想法箱待讨论还没承诺"></a>
 
-## 🔵 还在讨论
+<a id="-还在讨论"></a>
+## 🔵 还在想
 
-- 是否需要第三条 no-code／web-only 正式轨道；日常用户目前可直接走角色路径。
-- 是否加入最小视频 walkthrough；需要先衡量字幕、三语同步和维护成本。
-- Voice Agent 与 VLA 应放在 Stage 8／研究或开发者延伸，还是需要独立专题页。
+- 要不要加短视频？得先想好字幕、三种语言和长期更新。
+- 语音助手（Voice Agent）和能控制机器人的模型（VLA），要放进选修章、角色页，还是另开一页？
 
-想法请开 [Discussion](https://github.com/WenyuChiou/awesome-agentic-ai-zh/discussions)；issue 留给缺陷、过时信息或明确的新资源。
+有想法，到 [Discussion](https://github.com/WenyuChiou/awesome-agentic-ai-zh/discussions) 聊。发现错误、过时的内容，或想推荐资源，请开 [Issue](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues)。

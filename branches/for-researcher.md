@@ -20,9 +20,26 @@
 
 [找文獻](#research-question) · [做閱讀筆記](#research-notes) · [核對一句話](#research-check)
 
-![找論文、查書目、做摘要、對原文，最後寫段落並標註出處。](../resources/diagrams/research-citation.png)
+![五步：找論文、查書目、做筆記、對原文、寫段落。找不到論文就先標「待查」。原文不支持這句話，就改寫或刪掉。](../resources/diagrams/research-citation.png)
 
-**第 4 步「對原文」**，先圈出 51.5%，再看作者數的是「題目」還是「句子」。找不到論文就標成「待查」。原文不支持的句子，改寫或刪掉。
+**第 4 步「對原文」**，先圈出 51.5%，再看作者數的是「題目」還是「句子」。
+
+<a id="choose-your-route"></a>
+### 接下來走哪一條？
+
+先做[第一個練習](#first-exercise)，查出 51.5% 在算什麼。想再往下學，照你要做的事挑一條。
+
+<div class="reader-table-picker" align="center" markdown="1">
+
+| 你想做的事 | 走哪一條 | 從這裡開始 |
+|:---|:---|:---|
+| 找論文、做筆記 | **路線 A** | [A1 交代事情](./for-everyday-users.md#reminder-practice) |
+| 整理資料檔、改分析程式 | **路線 B** | [B1 改一行，再還原](../tracks/cli/A1-cli-intro.md) |
+| 對幾百篇論文提問 | **路線 C** | [C1 工具與迴圈](../stages/03-tool-use-and-hello-agent.md)，再到 [C2](../stages/06-memory-rag.md) |
+
+</div>
+
+第一次用 AI 助手？先讀[共用基礎 Stage 0–3](../README.md#共用基礎stage-03)，約一週。
 
 ## 🎯 學習目標
 
@@ -38,9 +55,9 @@
 - **Citation（引用）**：帶你回到來源位置的路標。它只說「去這裡看」，不保證那裡真的支持主張。
 - **Source Verification（來源核對）**：打開原文，檢查作者寫的內容、範圍與限制是否和答案一致。
 - **Literature RAG（文獻 RAG）**：先從你允許使用的文獻找片段，再把片段交給模型回答。像先翻書再作答。
-- **Reproducibility（可重現性）**：別人拿到你的資料、步驟、版本與設定後，可以重新跑出可比較的結果。
+- **Reproducibility（可重現性）**：別人拿到同樣的資料、步驟和設定，能重新跑出差不多的結果。
 - **Private Data（私人資料）**：不能任意公開或上傳的內容，例如受試者資料、病歷、未公開手稿與公司機密。
-- **Human Review（人工審查）**：由人對 claim、citation、程式、表格與最後決定負責。AI 不能替你簽名或承擔責任。
+- **Human Review（人工審查）**：由人檢查文字、引用、程式和表格，也由人負責。AI 不能替你簽名。
 
 <a id="research-question"></a>
 
@@ -67,7 +84,7 @@
 
 書目對了，還要看作者怎麼做。先讀摘要，再到原文找方法和結果。只有摘要時，把還不能確認的細節標為「待查」。
 
-**Skill（技能）** 是助手能重複使用的一套步驟。試試維護者的 [AI Research Skills 與 Zotero Skills](../resources/mcp-skills-catalog.md#13-研究工作流-skills學術--paper--文獻)。文獻已存進 Zotero，就用 `zotero-skills` 找出來。
+**Skill（技能）** 是助手能重複使用的一套步驟。試試維護者的 [AI Research Skills 與 Zotero Skills](../resources/mcp-skills-catalog.md#13-研究工作流-skills學術--paper--文獻)。裝好後，助手才認得下面 `paper-summarize` 這類名稱。沒裝也能做，照著貼提示詞就好。文獻已存進 Zotero，就用 `zotero-skills` 找出來。
 
 先確認授權和工具條款允許分享。未公開的資料只留在獲准的環境。把允許分享的段落交給 `paper-summarize` 做單篇筆記，或在一般聊天工具貼上這段。
 
@@ -85,6 +102,7 @@ Liu 和 Gao 的論文
 
 把筆記並排，或用 `literature-triage-matrix` 做比較表。每個結果都要能回到原文。
 
+<a id="first-exercise"></a>
 <a id="research-check"></a>
 
 ### 4. 對原文，找出草稿錯在哪裡
@@ -111,7 +129,7 @@ AI 的說法有沒有
 缺哪一種也請註明。
 ```
 
-在 [Science 專區](https://antigravity.google/use-cases/science/) 安裝 **Scientific Literature** 外掛。有篇名或 DOI 後，請 **Paper Finder** 找公開全文。
+在 [Science 專區](https://antigravity.google/use-cases/science/)安裝 **Scientific Literature** 外掛。有篇名或 DOI 後，請 **Paper Finder** 找公開全文。
 
 查引用時，附上可分享的原文與書目，再貼這段。
 
@@ -136,7 +154,7 @@ AI 的說法有沒有
 
 > Liu 等人（2023）請人逐句檢查四個生成式搜尋引擎的回答。平均有 51.5% 的陳述得到引用資料的完整支持。Gao 等人（2023）則用模型比對句子與引用段落。
 
-這個百分比只描述第一篇研究測試的四個系統。它無法告訴我們今天的 AI 能答對幾題。
+這個百分比只描述第一篇研究測試的四個系統。它無法說明今天的 AI 能答對幾題。
 
 <a id="想讓-ai-幫你整理"></a>
 
@@ -148,12 +166,10 @@ AI 的說法有沒有
 
 先查是否有人做過。需要協助時，用 `gap-to-topic` 整理還沒解答的問題，再用 `research-design-helper` 設計比較方式。
 
-想把這些步驟串起來，再看 [Track A 的 A3](../tracks/cli/A3-cli-production.md) 或 [Track B 的 Stage 7](../stages/07-multi-agent-production.md)。
+<a id="文獻-rag--qa"></a><a id="-第一個練習核對一篇-paper-的三個答案"></a>
+## 🛠 再練一次：核對一篇 paper 的三個答案
 
-<a id="文獻-rag--qa"></a>
-## 🛠 第一個練習：核對一篇 paper 的三個答案
-
-現在換一篇論文，試著自己查證。想先看示範，可以[回到兩篇研究](#research-question)。
+想複習「51.5% 在算什麼」，可以[回看兩篇研究](#research-question)。這次換一篇論文。助手答了三題，你能替每個回答找到原文嗎？
 
 上傳前先確認**授權或著作權**與**工具條款**都允許。論文公開可讀，不等於可以交給另一個服務。
 
@@ -171,7 +187,7 @@ AI 的說法有沒有
    作者提到哪些限制？
 ```
 
-點開每個引用，對照原文的數字、資料集和適用範圍。原文無法支持的說法，標為**未支持**。
+點開引用，對照數字、資料集和適用範圍。第三題要分開查。實驗結果在哪裡？作者真的提過助手列出的限制嗎？原文沒說的部分，標為**未支持**。
 
 <a id="層級建議"></a>
 ## 📚 先選一個入口
@@ -209,12 +225,12 @@ AI 的說法有沒有
 </table>
 </div>
 
-Gemini Notebook 是 Google 在 2026-07-16 對 NotebookLM 使用的現行名稱；舊名稱只保留來幫你辨識。citation 是查證入口，不是「答案一定正確」的保證。
+引用只是查證的入口。點回原文，確認它真的支持答案。
 
 <a id="必修閱讀"></a>
 ## 📖 必修閱讀
 
-第一份教你回到原文核對引用。上傳檔案前，先看第二份，了解平台會怎麼使用你的資料。後四份介紹如何整理文獻、保存程式碼和資料，並分享研究成果。
+上傳檔案前，建議先讀前兩份。
 
 1. [Gemini Notebook citation 說明](https://support.google.com/gemininotebook/answer/16179559)：點 citation 回到原文，讀完整上下文。
 2. [Gemini Notebook 隱私與使用條款](https://support.google.com/gemininotebook/answer/17004255)：上傳前先知道資料會怎麼被處理。
@@ -228,7 +244,7 @@ Gemini Notebook 是 Google 在 2026-07-16 對 NotebookLM 使用的現行名稱�
 <a id="文獻管理整合"></a>
 ## ⭐ 精選研究工具與專案
 
-<small>工具名稱、授權與 repository 狀態於 2026-12-16 UTC 依官方頁面與 GitHub API 查核。推薦度是本學習地圖的編輯評分，不是 GitHub stars 或排行榜。</small>
+<small>工具名稱、授權與 repository 狀態於 2026-12-16 UTC 依官方頁面與 GitHub API 查核。推薦度是編輯評分，不是 GitHub stars。</small>
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="資源表（分類、用途與限制）">
 <table align="center">
@@ -239,9 +255,9 @@ Gemini Notebook 是 Google 在 2026-07-16 對 NotebookLM 使用的現行名稱�
 <tr><td><div data-field="entry"><strong><a href="https://github.com/Future-House/paper-qa">paper-qa</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">用 Python 建立 citation-grounded literature RAG</div></td><td><div data-field="status">活躍；Apache-2.0</div><div data-field="limits">需要設定模型與文獻來源，品質仍要自己評測</div></td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">探索與寫作</th><td><div data-field="entry"><strong><a href="https://github.com/assafelovic/gpt-researcher">gpt-researcher</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">多來源搜尋與 research brief</div></td><td><div data-field="status">活躍；Apache-2.0</div><div data-field="limits">適合找候選來源，不是引用正確性的最後裁判</div></td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">探索與寫作</th><td><div data-field="entry"><strong><a href="https://github.com/assafelovic/gpt-researcher">gpt-researcher</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">多來源搜尋與 research brief</div></td><td><div data-field="status">活躍；Apache-2.0</div><div data-field="limits">適合找候選來源；引用仍要自己核對</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://github.com/stanford-oval/storm">storm</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">先整理多個觀點，再寫大綱與長文</div></td><td><div data-field="status">可用；MIT；更新較慢</div><div data-field="limits">使用前先確認依賴與資料來源仍相容</div></td></tr>
-<tr><td><div data-field="entry"><strong><a href="https://github.com/kaixindelele/ChatPaper">ChatPaper</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">中文 paper 摘要、翻譯與寫作輔助</div></td><td><div data-field="status">可用；CC BY-NC-ND 4.0</div><div data-field="limits">授權禁止商業使用，也禁止散布改作版本</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://github.com/kaixindelele/ChatPaper">ChatPaper</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">中文 paper 摘要、翻譯與寫作輔助</div></td><td><div data-field="status">可用；自訂授權 MITNC-1.0</div><div data-field="limits">不授權給 Anthropic；使用前先讀條款（2026-12-23 查核）</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://github.com/MuiseDestiny/zotero-gpt">zotero-gpt</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">在 Zotero 閱讀時和文獻互動</div></td><td><div data-field="status">可用；AGPL-3.0</div><div data-field="limits">外掛與模型設定要另外維護</div></td></tr>
 </tbody>
 <tbody>
@@ -261,21 +277,41 @@ Gemini Notebook 是 Google 在 2026-07-16 對 NotebookLM 使用的現行名稱�
 </table>
 </div>
 
-## ✅ 完成檢查與下一站
-
-- [ ] 我能說明 51.5% 在算什麼，並指出原文位置。
-- [ ] 我用一張表比較兩篇論文，寫出一句能驗證的研究問題。
-- [ ] 我逐一核對了三個答案和引用的原文。
-- [ ] 我至少找到一個「原文支持」或「未支持」的例子。
-- [ ] 我沒有上傳未獲允許的私人資料。
-- [ ] 我保存了來源、問題、工具名稱、日期與自己的判斷。
-
-下一站：想做文獻 RAG，走 [Stage 6](../stages/06-memory-rag.md)；想學怎麼評測結果、讓人確認後再送出，走 [Stage 7](../stages/07-multi-agent-production.md)；想把流程接到外部工具，再看 [MCP／Skills catalog](../resources/mcp-skills-catalog.md)。
+<a id="研究流程-marketplace"></a>
+<a id="multi-llm-研究組合本-repo-維護者的研究-setup"></a>
+<a id="multi-agent-for-research"></a>
+<a id="必練流程按使用頻率"></a>
+## 🧪 更多研究用法
 
 <details markdown="1">
-<summary>⏱ 展開：時間、帳號、費用與資料安全</summary>
+<summary>把單篇練習變成可重跑研究流程</summary>
 
-第一個練習約需 20–40 分鐘。使用私人資料前，請先確認機構審查委員會（Institutional Review Board，IRB）的要求、機構政策、合約和工具條款，並確認資料擁有者已同意。
+<a id="文獻-inbox"></a>**文獻 inbox**
+
+1. 先保存 DOI、URL、作者、年份與取得日期。
+2. 讓工具產生摘要，但把每個 claim 連回原文。
+3. 人工決定「閱讀、排除、待確認」，並記下理由。
+
+<a id="跨-paper-synthesis"></a>**跨 paper synthesis**
+
+先問每篇 paper 各自說什麼，再比較它們在哪裡同意、衝突或使用不同條件。不要先要求模型寫一個看起來完整的故事，才回頭找引用。
+
+<a id="程式與實驗"></a>**程式與實驗**
+
+明天換同學重跑，他需要哪版資料、執行環境、工具、模型和提示詞？如果程式會隨機抽樣，也記下隨機種子（seed）。保留原始輸出，另記你手動改過的地方。重跑後，仍要核對結論。
+
+<a id="投稿前"></a>**投稿前**
+
+逐一核對 claim、citation、表格、圖、程式與期刊規範。AI 可以提供第二雙眼睛；作者仍要做最後判斷並依期刊政策揭露使用方式。
+
+</details>
+
+## 🙋 時間、費用與常見問題
+
+<details markdown="1">
+<summary>⏱ 時間、帳號、費用與資料安全</summary>
+
+查 51.5% 只要幾分鐘，再練一次約需 20–40 分鐘。使用私人資料前，請先確認機構審查委員會（Institutional Review Board，IRB）的要求、機構政策、合約和工具條款，並確認資料擁有者已同意。
 
 [Gemini Notebook 隱私說明](https://support.google.com/gemininotebook/answer/17004255)指出，個人帳號的內容預設不直接用於訓練基礎模型。送出意見回饋時，相關提問、檔案與回答可能交由人員檢視並用於訓練。Google Workspace 和教育版帳號的上傳內容、提問與回答另受保護。這不等於你的研究資料自動獲准上傳。病歷、受試者資料、未公開稿件與公司機密仍要遵守自己的治理規則。
 
@@ -283,35 +319,8 @@ Gemini Notebook 是 Google 在 2026-07-16 對 NotebookLM 使用的現行名稱�
 
 </details>
 
-<a id="研究流程-marketplace"></a>
-<a id="multi-llm-研究組合本-repo-維護者的研究-setup"></a>
-<a id="multi-agent-for-research"></a>
-<a id="必練流程按使用頻率"></a>
 <details markdown="1">
-<summary>🧪 展開：把單篇練習變成可重跑研究流程</summary>
-
-### 文獻 inbox
-
-1. 先保存 DOI、URL、作者、年份與取得日期。
-2. 讓工具產生摘要，但把每個 claim 連回原文。
-3. 人工決定「閱讀、排除、待確認」，並記下理由。
-
-### 跨 paper synthesis
-
-先問每篇 paper 各自說什麼，再比較它們在哪裡同意、衝突或使用不同條件。不要先要求模型寫一個看起來完整的故事，才回頭找引用。
-
-### 程式與實驗
-
-明天換同學重跑，他需要哪版資料、執行環境、工具、模型和提示詞？如果程式會隨機抽樣，也記下隨機種子（seed）。保留原始輸出，另記你手動改過的地方。重跑後，仍要核對結論。
-
-### 投稿前
-
-逐一核對 claim、citation、表格、圖、程式與期刊規範。AI 可以提供第二雙眼睛；作者仍要做最後判斷並依期刊政策揭露使用方式。
-
-</details>
-
-<details markdown="1">
-<summary>🧯 展開：常見錯誤、替代方案與排錯</summary>
+<summary>🧯 常見錯誤、替代方案與排錯</summary>
 
 <div align="center" markdown="1">
 
@@ -320,7 +329,7 @@ Gemini Notebook 是 Google 在 2026-07-16 對 NotebookLM 使用的現行名稱�
 | citation 點開後沒有支持答案 | 把句子標成未支持；縮小問題；不要換一個看似相關的引用硬補 |
 | 工具讀不到掃描 PDF | 先做 OCR，再抽查頁碼與公式有沒有壞掉 |
 | 多篇 paper 的結論被混在一起 | 要求每個 claim 都列 paper 名稱、頁碼或段落，再做 synthesis |
-| 資料不能上傳雲端 | 使用機構核准環境；必要時看 [Stage 6](../stages/06-memory-rag.md) 的本機 RAG 路線 |
+| 資料不能上傳雲端 | 使用機構核准的環境；必要時看 [C2](../stages/06-memory-rag.md) 的本機 RAG 路線 |
 | 自動化太複雜 | 回到「一篇 paper、三個問題、逐條核對」，確認小流程可靠後再加工具 |
 
 </div>
@@ -328,3 +337,19 @@ Gemini Notebook 是 Google 在 2026-07-16 對 NotebookLM 使用的現行名稱�
 工具可以協助整理資料。你仍要遵守 IRB 和資料管理規定，用專業知識判斷研究結論，並為自己署名的內容負責。
 
 </details>
+
+## ✅ 完成檢查與下一站
+
+- [ ] 我能說明 51.5% 在算什麼，並指出原文位置。
+- [ ] 我用一張表比較兩篇論文，寫出一句能驗證的研究問題。
+- [ ] 我逐一核對了三個答案和引用的原文。
+- [ ] 我能分出哪些是作者說的，哪些只是助手的推測。
+- [ ] 我沒有上傳未獲允許的私人資料。
+- [ ] 我保存了來源、問題、工具、日期與自己的判斷。
+
+**下一站，挑一個。**
+
+- 每週都有新論文：把核對步驟[做成 Skill](./for-everyday-users.md#make-a-skill)。
+- 文獻太多：走路線 C，從 [C1](../stages/03-tool-use-and-hello-agent.md) 學到 [C2](../stages/06-memory-rag.md)。
+- 想知道答對幾題：看 [C4 的評測](../stages/07-multi-agent-production.md)。
+- 想接書目軟體：先問[五個問題](../stages/05-claude-code-ecosystem.md#before-you-connect)，再查 [MCP／Skills 目錄](../resources/mcp-skills-catalog.md)。

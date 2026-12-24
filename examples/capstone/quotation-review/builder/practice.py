@@ -71,7 +71,9 @@ def prepare():
         "version": VERSION, "from": source.name, "to": COPY.name, "sheet": SHEET,
         "workbook_sha256": hashlib.sha256(original).hexdigest(),
         "inputs_sha256": hashlib.sha256(json.dumps(mail).encode()).hexdigest(),
-        "evidence": "E02 / Q17.pdf + E08", "changes": changes,
+        "evidence": "E02 / Q17.pdf + E08",
+        # E8 is a cell and E08 is an email. The column title tells them apart.
+        "changes": {f"{c} {ws[c[0] + '7'].value}": pair for c, pair in changes.items()},
     }
     return json.dumps(plan, ensure_ascii=False, indent=2, default=str).encode(), book, original, changes
 

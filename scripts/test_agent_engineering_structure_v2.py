@@ -15,36 +15,48 @@ LOCALES = {
         "stage4": ROOT / "stages/04-agent-frameworks.md",
         "stage7": ROOT / "stages/07-multi-agent-production.md",
         "readme": ROOT / "README.md",
-        "stage4_title": "# Stage 4 — Workflow Graph 與 Agent 框架",
-        "stage7_title": "# Stage 7 — Agent 上線工程：可測、可看、可停、可恢復",
+        "stage4_title": "# C3 — 排流程：Workflow Graph 與 Agent 框架",
+        "stage7_title": "# C4 — Agent 上線工程：可測、可看、可停、可恢復",
+        "old_anchors": (
+            "stage-4--workflow-graph-與-agent-框架",
+            "stage-7--agent-上線工程可測可看可停可恢復",
+        ),
         "umbrella": "**Agent Production Engineering（Agent 上線工程）**",
         "relationship_heading": "Harness、Loop、Graph 與 Eval 怎麼合作？",
         "cross_system_eval": "Eval 可以讓 Loop 重試、讓 Graph 換路，或要求 Harness 停止",
-        "readme_route": "- Stage 4 · 先畫工作流程圖（**Workflow Graph**），再用框架實作",
+        "readme_route": "- C3 · 先畫工作流程圖（**Workflow Graph**），再用框架實作",
         "term_status": "**Loop Engineering** 是 IBM 使用的新興說法",
     },
     "en": {
         "stage4": ROOT / "stages/04-agent-frameworks.en.md",
         "stage7": ROOT / "stages/07-multi-agent-production.en.md",
         "readme": ROOT / "README.en.md",
-        "stage4_title": "# Stage 4 — Workflow Graphs & Agent Frameworks",
-        "stage7_title": "# Stage 7 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable",
+        "stage4_title": "# C3 — Arrange the workflow: Workflow Graphs & Agent Frameworks",
+        "stage7_title": "# C4 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable",
+        "old_anchors": (
+            "stage-4--workflow-graphs--agent-frameworks",
+            "stage-7--agent-production-engineering-testable-observable-stoppable-and-recoverable",
+        ),
         "umbrella": "**Agent Production Engineering**",
-        "relationship_heading": "Harness, Loop, Graph, and Eval: How They Work Together",
+        "relationship_heading": "Harness, loop, graph, and eval: how they work together",
         "cross_system_eval": "Eval can make the Loop retry, make the Graph choose another route, or make the Harness stop",
-        "readme_route": "- Stage 4 · Draw the **Workflow Graph** first, then build it with a framework",
+        "readme_route": "- C3 · Draw the **Workflow Graph**, then use a framework",
         "term_status": "**Loop Engineering** is an emerging label used by IBM",
     },
     "zh-Hans": {
         "stage4": ROOT / "stages/04-agent-frameworks.zh-Hans.md",
         "stage7": ROOT / "stages/07-multi-agent-production.zh-Hans.md",
         "readme": ROOT / "README.zh-Hans.md",
-        "stage4_title": "# Stage 4 — Workflow Graph 与 Agent 框架",
-        "stage7_title": "# Stage 7 — Agent 上线工程：可测、可看、可停、可恢复",
+        "stage4_title": "# C3 — 排流程：Workflow Graph 与 Agent 框架",
+        "stage7_title": "# C4 — Agent 上线工程：可测、可看、可停、可恢复",
+        "old_anchors": (
+            "stage-4--workflow-graph-与-agent-框架",
+            "stage-7--agent-上线工程可测可看可停可恢复",
+        ),
         "umbrella": "**Agent Production Engineering（Agent 上线工程）**",
         "relationship_heading": "Harness、Loop、Graph 与 Eval 怎么合作？",
         "cross_system_eval": "Eval 可以让 Loop 重试、让 Graph 换路，或要求 Harness 停止",
-        "readme_route": "- Stage 4 · 先画工作流程图（**Workflow Graph**），再用框架实现",
+        "readme_route": "- C3 · 先画工作流程图（**Workflow Graph**），再用框架实现",
         "term_status": "**Loop Engineering** 是 IBM 使用的新兴说法",
     },
 }
@@ -66,6 +78,9 @@ def test_chapter_titles_put_the_concept_before_the_tool_and_production_details(
     stage7 = Path(config["stage7"]).read_text(encoding="utf-8")
     assert stage4.startswith(str(config["stage4_title"]))
     assert stage7.startswith(str(config["stage7_title"]))
+    # Links to the old "Stage 4" and "Stage 7" titles must still land here.
+    for page, anchor in zip((stage4, stage7), config["old_anchors"], strict=True):
+        assert f'<a id="{anchor}"></a>' in page, anchor
     assert str(config["umbrella"]) in without_closed_details(stage7)
     assert str(config["term_status"]) in without_closed_details(stage7)
     assert "taking shape in 2026" not in stage7

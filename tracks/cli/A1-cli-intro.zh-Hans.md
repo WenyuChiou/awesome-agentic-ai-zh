@@ -1,242 +1,260 @@
-# A1 — 选一个 CLI agent，安全地完成第一个小任务
-
-**CLI**（Command-Line Interface，命令行接口）让你打字下指令。输入指令的窗口叫**终端**。第一个练习只要打开聊天窗口就能做。
+# B1 — 请助手改一行，改错了怎么还原？
 
 > [繁體中文](./A1-cli-intro.md) | **简体中文** | [English](./A1-cli-intro.en.md)
 
-> [← 回主线路 README](../../README.zh-Hans.md) · **路线 A · 使用现成的助手** 第 1 站 · [下一站：A2](A2-cli-workflow.zh-Hans.md)
+<a id="a1--请助手改一行改错了怎么还原"></a><a id="a1--选一个-cli-agent安全地完成第一个小任务"></a>
+
+> <a href="../../stages/tools-and-skills.zh-Hans.md">← Stage 3 工具与技能</a> · **路线 B · 用 Coding Agent** · [下一站：B2](code-and-test.zh-Hans.md)
 
 <!-- freshness: canonical=tracks/cli/A1-cli-intro.md; verified_on=2026-12-18; scope=cli-tools,access,permissions,maintenance; max_age_days=90 -->
 
-上一章，小安还没答应开会，你请助手先问问他。这次，小安说了交稿期限。看看这则提醒，哪儿不太对？
+小安写了一个列买菜清单的程序。照着说明文件打指令，屏幕上却说找不到文件。哪里写错了？
 
-## 你现在只要做这件事
-
-把这段话发给你常用的 AI 助手。如果按用量付费，先查价格和剩余额度。
-
-```text
-小安：星期五前交海报草稿。
-提醒：星期五 15:00 交稿。
-
-对照小安的话，只改提醒。
-没说几点就写“时间待确认”。
-只回草稿，不要发送，
-也不要打开日历。
-```
-
-**先看期限，再看时间。** 小安说的是“星期五前”，没说星期五下午三点。改好的提醒可以这样写：“星期五前交稿，时间待确认。”
-
-**手机或电脑都可以。** 删掉多出来的下午三点，确认提醒还没发送，就完成第一个练习了。 想再试一次？换个场景[写一则提醒](../../branches/for-everyday-users.zh-Hans.md#reminder-practice)，或看看[连接日历前要确认什么](../../branches/for-everyday-users.zh-Hans.md#agent-permissions)。想让助手模仿你的语气，可以直接到 [A2 试写](A2-cli-workflow.zh-Hans.md#style-practice)。
-
-**想改文件里的提醒？** 先让助手读一份副本，说说它打算怎么改。[选工具](#choose-cli)或[准备副本](#practice-copy)。
+请助手进文件夹找原因，只改一行，再练习还原。**不用会写程序。** 先[拿到练习文件夹](#practice-copy)，或先看[从哪里打开助手](#choose-cli)。
 
 ## 📌 学习目标
 
-- 看出提醒里哪些事是小安说的，哪些是助手猜的。
-- 分清楚谁想出改法、谁能动手改文件。
-- 确认只改了一行，再把副本还原。
+- 让助手只看一个文件夹，先不改文件。
+- 看懂它的建议，再决定要不要让它改。
+- 比对前后差异，确认只改了一行。
+- 把文件还原，再打开检查一次。
+
+## 🚪 进入条件
+
+做完 Stage 0–3，有一台电脑就能开始。只有手机或聊天 App？建议走[路线 A](../../branches/for-everyday-users.zh-Hans.md)。
 
 <details markdown="1">
-<summary>要花多久？要什么账号？怎么收费？</summary>
+<summary>要花多久？会收费吗？</summary>
 
-- 只有几分钟就先改聊天里的提醒。改文件的部分可以下次再做。
-- 想试试终端？如果当前文件夹里有个名为 `practice` 的练习文件夹，输入 `cd practice` 就能进入。修改副本用不到 Git。
-- 登录方式和可用额度依工具与账号而定。一次请求的费用可能随模型和文本长度改变。整章要花多少，还得看你试了几次。
-- 如果助手和模型都在本地运行，也没用到其他付费云服务，这次练习就不会产生云端费用。
+- 第一次大约 30 分钟，不含安装助手。
+- 登录方式和额度看你用的助手。这一站只有几次短对话，按用量付费的话，先看剩余额度。
+- 助手和模型都在自己电脑上跑，就不会有云端费用。
 
 </details>
 
+<a id="你现在只要做这件事"></a>
+<a id="choose-cli"></a>
+<a id="根据已有条件选择入口"></a><a id="依现有条件选入口"></a><a id="你平常在哪里工作"></a>
+## 🧭 你想在哪里用？
+
+挑你有账号的那一家就好，做法都一样。
+
+<img src="../../resources/ui/course/developer.webp" width="28" height="28" alt="" align="absmiddle" /> **桌面程序或编辑器**　例如 [ChatGPT 桌面版](https://learn.chatgpt.com/docs/app)里的 Codex、[Grok Build](https://docs.grok.com/build)（原 Cursor）、VS Code 里的 [GitHub Copilot](https://code.visualstudio.com/docs/agents/overview)、[Google Antigravity](https://antigravity.google/)。第一次用，建议从这里开始。
+
+<img src="../../resources/ui/course/terminal.webp" width="28" height="28" alt="" align="absmiddle" /> **终端**　在窗口里打指令，叫**命令行界面（Command-Line Interface，CLI）**。例如 Claude Code、Codex CLI、OpenCode、Copilot CLI、Antigravity CLI。
+
 ## 🧩 先认识五个核心词
 
-刚才你把两行字贴给助手。接下来，你想让它直接读文件。读句子靠**LLM**（Large Language Model，大型语言模型）。助手要连到云端服务，可以通过**API**（Application Programming Interface，应用程序接口）。那谁能动手改文件？
+请人来家里修水龙头，会先说好能进哪个房间，修完再检查。请助手改文件也一样。
 
-- **LLM（大型语言模型）** 模型读完两行字，能看出小安没提到 `15:00`，再写出建议。
-- **Provider API（模型服务入口）** 助手通过这个入口把两行字送给云端模型，再取回建议。
-- **Router（路由器）** [OpenRouter](https://openrouter.ai/docs/faq) 能把请求转给不同服务。只用一家就能跳过。
-- **Coding agent（程序代理）** 像 Claude Code、Codex 这类助手能用工具读取和修改文件。它能操作哪些文件，要看工具有哪些权限。
-- **Local runtime（本地模型引擎）** 想在自己的电脑上跑模型，可以用 [Ollama](https://github.com/ollama/ollama)。文件内容还是要由你粘贴，或让助手读给模型看。
+<div class="reader-core-terms">
+<table align="center">
+<thead><tr><th scope="col">什么时候用</th><th scope="col">核心词</th><th scope="col">白话说法</th><th scope="col">这次怎么用</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">动手前</th><td><strong>Coding Agent（程序开发助手）</strong></td><td>会进门动手的师傅，不只在电话里给建议。</td><td>它能读文件、改文件、执行指令。</td></tr>
+<tr><td><strong>工作文件夹（Workspace）</strong></td><td>这次让它进哪个房间。</td><td>只开 <code>shopping-list</code>，别开整个桌面。</td></tr>
+<tr><td><strong>只读（Read-only）</strong></td><td>可以看，不能动。</td><td>先让它找出错在哪一行。</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">改完后</th><td><strong>差异（Diff）</strong></td><td>改前、改后摆在一起，看哪里不一样。</td><td>应该只有一行不同。</td></tr>
+<tr><td><strong>还原（Restore）</strong></td><td>把文件放回原来的样子。</td><td>用留着的原文件盖回去。</td></tr>
+</tbody>
+</table>
+</div>
 
-<a id="choose-cli"></a>
-## 根据已有条件选择入口
+## 📚 必读
 
-能读哪些文件？能关闭写入吗？**沙箱（sandbox）** 像练习室，限制助手能访问的文件。
+只看你用的那一项。先找两件事：它能读哪些文件，改文件前会不会问你。
+
+- <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> **Claude Code**　[入门](https://code.claude.com/docs/en/quickstart)、[权限模式](https://code.claude.com/docs/en/permission-modes)
+- <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> **Codex**　[CLI 入门与设置](https://learn.chatgpt.com/docs/codex/cli)
+- <img class="aaz-brand-icon" src="../../resources/ui/brands/grok.png" alt="" width="24" height="24" align="absmiddle" /> **Grok Build（原 Cursor）**　[助手模式](https://docs.grok.com/build/agents-window/help/ai-features/agent)
+- <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> **GitHub Copilot**　[在 VS Code 看改动](https://code.visualstudio.com/docs/agents/run/review-code-edits)、[Copilot CLI](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli)
+- <img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="absmiddle" /> **OpenCode**　[内置助手](https://opencode.ai/docs/agents/)
+- **Google**　<img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> [Antigravity CLI 模式](https://antigravity.google/docs/cli/modes/)、<img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> [Gemini CLI 规划模式](https://geminicli.com/docs/cli/plan-mode/)
+
+<details markdown="1">
+<summary>还没选工具，或没有这些账号？依手边条件挑一个</summary>
 
 <table align="center">
 <thead>
 <tr><th scope="col">你手边有什么</th><th scope="col">先试哪个工具</th></tr>
 </thead>
 <tbody>
-<tr><th scope="row">Anthropic 账号或 API</th><td><a href="https://code.claude.com/docs/en/quickstart">Claude Code</a><br>先看哪些操作会请你确认。</td></tr>
-<tr><th scope="row">ChatGPT 或 OpenAI API</th><td><a href="https://learn.chatgpt.com/docs/codex/cli">Codex CLI</a><br>先确认工作文件夹和沙箱范围。</td></tr>
-<tr><th scope="row">个人 Google 账号</th><td><a href="https://antigravity.google/product/antigravity-cli">Antigravity CLI</a><br>免费版、Plus、Google AI Pro 和 Ultra 都能选 <a href="https://antigravity.google/docs/models/">Gemini Helium</a>。先试默认的 High。</td></tr>
-<tr><th scope="row">已有 Gemini CLI 使用权</th><td><a href="https://geminicli.com/docs/">Gemini CLI</a><br>先确认公司的 Code Assist 授权，或原有的付费 API 密钥、Vertex AI 设置是否仍可用。</td></tr>
-<tr><th scope="row">想自己选模型服务</th><td><a href="https://opencode.ai/docs/">OpenCode</a>、<a href="https://goose-docs.ai/">goose</a>、<a href="https://aider.chat/docs/">Aider</a>、<a href="https://docs.pi.dev/latest">Pi</a><br>先查能用哪些模型，再看文件权限。</td></tr>
-<tr><th scope="row">想转发请求或在自己电脑跑模型</th><td><a href="https://openrouter.ai/docs/faq">OpenRouter</a> 或 <a href="https://ollama.com/">Ollama</a><br>前者帮你转发，后者能在本地跑模型。改文件还要搭配助手。</td></tr>
+<tr><th scope="row">Anthropic 账号或应用程序接口（Application Programming Interface，API）</th><td><a href="https://code.claude.com/docs/en/quickstart"><img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> Claude Code</a></td></tr>
+<tr><th scope="row">ChatGPT 或 OpenAI API</th><td><a href="https://learn.chatgpt.com/docs/codex/cli"><img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> Codex</a></td></tr>
+<tr><th scope="row">GitHub 账号</th><td><a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli"><img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> GitHub Copilot</a>，先确认你的方案能不能用。</td></tr>
+<tr><th scope="row">个人 Google 账号</th><td><a href="https://antigravity.google/product/antigravity-cli"><img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> Antigravity CLI</a><br>免费版、Plus、Google AI Pro 和 Ultra 都能选 <a href="https://antigravity.google/docs/models/">Gemini Helium</a>。先试默认的 High。</td></tr>
+<tr><th scope="row">已有 Gemini CLI 使用权</th><td><a href="https://geminicli.com/docs/"><img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> Gemini CLI</a><br>先确认公司的 Code Assist 授权，或原有的付费 API 密钥、Vertex AI 设置是否仍可用。</td></tr>
+<tr><th scope="row">想自己选模型服务，或申请不到上面的账号</th><td><a href="https://opencode.ai/docs/">OpenCode</a>、<a href="https://goose-docs.ai/">goose</a>、<a href="https://aider.chat/docs/">Aider</a>、<a href="https://docs.pi.dev/latest">Pi</a></td></tr>
+<tr><th scope="row">想在自己电脑跑模型</th><td><a href="https://ollama.com/">Ollama</a>，还要搭配上面的助手才能改文件。</td></tr>
 </tbody>
 </table>
 
 <small>[Google 账号适用范围](https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals) · 2026-12-18 UTC · Helium 2026-12-20 UTC</small>
-
-## 📚 必读
-
-只读你选的那一项。先找到怎么登录，再看它改文件前会不会问你。
-
-- [Claude Code 入门](https://code.claude.com/docs/en/quickstart) 和[权限设置](https://code.claude.com/docs/en/permissions)
-- [Codex CLI 入门与设置](https://learn.chatgpt.com/docs/codex/cli)
-- [Antigravity CLI](https://antigravity.google/product/antigravity-cli) 或 [Gemini CLI 登录方式](https://geminicli.com/docs/get-started/authentication/)与[沙箱设置](https://geminicli.com/docs/cli/sandbox/)
-- [OpenCode](https://opencode.ai/docs/) 和 [goose](https://goose-docs.ai/)
-- [Aider](https://aider.chat/docs/)、[Hermes Agent](https://hermesagent.com/docs)、[Grok Build](https://github.com/xai-org/grok-build) 和 [Pi](https://docs.pi.dev/latest)
-- [OpenRouter 常见问题](https://openrouter.ai/docs/faq) 和 [Ollama](https://ollama.com/)
+</details>
 
 ## 🛠 动手练习
 
+> **安全提醒**　密码、密钥和登录资料别贴进对话，也别存进项目。
+
 <a id="practice-copy"></a>
+### 练习 1：先看，不改
 
-**先准备一份练习用的副本。** 开一个空文件夹，添加纯文本文件 `meeting-copy.txt`。把这两行粘贴进去，保存。
+**① 拿到练习文件夹。** 下载 [shopping-list.zh-Hans.zip](../../examples/shopping-list/shopping-list.zh-Hans.zip)，解压缩后放到桌面。**压缩包先别删**，还原要用。
+
+打开要看得到说明文件 `README.txt`、程序 `shopping.py` 和测试 `test_shopping.py`。Windows 常多包一层文件夹，用里面那层。
+
+<a id="permission-modes"></a>
+**② 只开这个文件夹，设成只读。** 光说“先别改”挡不住它，要在设置里选。用终端的话，先输入 `cd` 和一个空格，把文件夹拖进窗口，按 Enter。
+
+| 助手 | 怎么选“只看，不改” |
+|:---|:---|
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> Claude Code | `claude --permission-mode plan` |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> Codex CLI | `codex --sandbox read-only --ask-for-approval never` |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> ChatGPT 桌面版的 Codex | 输入 `/plan`，打开 plan mode |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/grok.png" alt="" width="24" height="24" align="absmiddle" /> Grok Build（原 Cursor） | 对话框选 **Ask**（终端按 `Shift+Tab`） |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> Copilot（VS Code） | 助手选 **Ask** |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> Copilot CLI | 按 `Shift+Tab`，切到 plan mode |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="absmiddle" /> OpenCode | 按 `Shift+Tab`，切到 **Plan**（1.x 版按 `Tab`） |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> Antigravity 桌面版 | 在第 ③ 步的问题前面加 `/plan` |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> Antigravity CLI | `agy --mode=plan` |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> Gemini CLI | `gemini --approval-mode=plan` |
+
+<small>设置方式核对 · 2026-12-22 UTC</small>
+
+**③ 请它找原因。**
 
 ```text
-小安：星期五前交海报草稿。
-提醒：星期五 15:00 交稿。
+读这个文件夹的文件。
+README.txt 哪一行
+照着打会找不到文件？
+说出行号和原句，
+再说你建议怎么改。
+先不要改文件。
 ```
 
-**先把助手设成只读。** 说“先别改”只是交代任务，工具的权限要单独设置。[Pi](https://docs.pi.dev/latest/security) 没有内置沙箱。如果没把握能把助手限制在这个文件夹、只让它读，就用刚才的聊天方式，自己把答案粘回副本。
+它应该说**第 4 行**。说明文件写 `shoping.py`，文件夹里的文件名是 `shopping.py`，少了一个 p。
 
-确认权限后，在练习文件夹打开助手，粘贴这段。
+只看文字找不出这个错，要打开文件夹对照文件名。这就是 Coding Agent 比聊天 App 多做的事。
 
-```text
-只读 meeting-copy.txt
-第二行多了什么？
-列出原句和建议改法。
-停下来，不要修改或删除文件。
-```
+<details markdown="1">
+<summary>只读也有漏洞吗？</summary>
 
-看到它指出 `15:00` 了吗？打开文件，两行都应该还在原位。确认后再做 [CLI-1](#cli-1)。
+- **Claude Code** 的 `plan` 会挡下改文件工具，但它查资料时执行的指令仍可能动到文件。它拿出计划问你要不要开始时，一同意就会离开只读。
+- **Codex** 的只读挡得住写入，但它仍读得到其他文件夹。
+- **OpenCode** 默认可以读写工作文件夹以外的地方。
+- **ChatGPT 桌面版**和 **Antigravity** 的 `/plan` 是请它先提做法，再动手。[ChatGPT](https://learn.chatgpt.com/docs/reference/slash-commands) 和 [Antigravity](https://antigravity.google/docs/plan) 的说明都没有说会锁住文件。
+
+所以练习文件夹只放示例，别放密码和真实资料。
+
+</details>
 
 <a id="cli-1"></a>
-<a id="动手练习-cli-1在-demo-repo-里先读取再做一个可撤销的小改动"></a>
-### 动手练习 CLI-1：改一行，再还原副本
+<a id="动手练习-cli-1在-demo-repo-里先读取再做一个可撤销的小改动"></a><a id="动手练习-cli-1在-demo-repo-内先读取再做一个可复原的小改动"></a><a id="动手练习-cli-1改一行再还原副本"></a>
+### 练习 2：改一行，再还原
 
-**成果**　第二行改对了，第一行一字没动。你还能把副本还原。
+<a id="switch-mode"></a>
+**① 切回可以改文件的模式。**
 
-刚才的改法合适吗？如果工具支持“每次修改前先问我”，切换到这个模式，再粘贴下面这段。预览里只有第二行变了，才点同意。如果只能开放整个文件夹，就保持只读，自己改第二行。
+| 助手 | 怎么换 | 改文件前会先问你吗 |
+|:---|:---|:---|
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> Claude Code | 它在问计划的话，先按 `Esc`。再按 `Shift+Tab`，直到出现 `manual mode on` | 会 |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> Codex CLI | 输入 `/permissions`，选 **Read Only** | 会，只是名字像只读。一次可能改好几处 |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> ChatGPT 桌面版的 Codex | 再输入一次 `/plan` | 不会 |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/grok.png" alt="" width="24" height="24" align="absmiddle" /> Grok Build（原 Cursor） | 改选 **Agent** | 不会 |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> Copilot（VS Code） | 改选 **Agent** | 不会 |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> Copilot CLI | 按 `Shift+Tab` 回到一般模式，别停在 Autopilot | 会 |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="absmiddle" /> OpenCode | 按 `Shift+Tab`，切到 **Build** | 不会 |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> Antigravity 桌面版 | 不加 `/plan`。看到计划就按 **Proceed** | 不会 |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> Antigravity CLI | 按 `Shift+Tab`，直到右下角没有模式的字 | 会 |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> Gemini CLI | 按 `Shift+Tab`，切到 Default | 会 |
+
+会先问的，看清楚只有一行再同意。不会先问的，改完照 ③ 检查，不对就照 ④ 还原。
+
+<details markdown="1">
+<summary>想重新开一个对话？</summary>
+
+- Claude Code 用 `claude --permission-mode manual` 打开。
+- Codex CLI 用 `codex --sandbox read-only --ask-for-approval on-request` 打开。指令核对自 0.179.0 的 `codex --help`。
+- Antigravity CLI 想每次打开都先问你，就输入 `/config`，把 **Agent Mode** 设成 `default`。
+- Grok Build 换模式时，会从新的对话开始。要接着谈的话，先复制它刚才的回答，换好再贴回去。
+
+</details>
+
+**② 粘贴这段。**
 
 ```text
-只改 meeting-copy.txt
-把第二行整行换成下面这句：
-星期五前交稿，时间待确认。
-列出改动就停，不要发送。
+只改 README.txt
+第 4 行的文件名。
+改成文件夹里
+真正有的那个文件。
+其他地方都不要动。
+改完列出前后差异。
 ```
 
-1. **比对差异（diff）**　打开 `meeting-copy.txt`。第一行要跟小安的原话一样。第二行要保留“星期五前”，把 `15:00` 换成“时间待确认”。
-2. **还原副本**　把[原来的两行](#practice-copy)粘回去并保存。再打开一次，确认两行都跟原本一样。
+**③ 自己打开文件看。** 前三行跟原来一样，第 4 行变成 `python shopping.py`。助手说“改好了”不算数，看到才算。
 
-<details markdown="1">
-<summary>已经会用 Git？试着改一行项目说明，再还原</summary>
+**④ 练习还原。** 从压缩包再拿一份原来的 `README.txt`，盖掉改过的。打开看，第 4 行变回 `shoping.py`，就成功了。
 
-1. 只用一次性的练习项目（demo repo）。确认 Git 已追踪 `README.md`，而且 `git status --short` 没有输出。如果用 [Aider](https://aider.chat/docs/git.html)，启动时加 `--no-auto-commits`，避免自动提交。
-2. 先让助手只读项目，找到测试指令，建议在 `README.md` 补一行说明。找不到指令就停。
-3. 核对指令后，只改那一行。不要暂存或提交，也别让其他工具同时修改文件。
-4. 运行 `git diff -- README.md`。只有这一行改过，而且没有暂存，才用 `git restore -- README.md` 还原。看到别的改动就停。
-5. 再用 `git status --short` 确认没有输出。
+文件能还原，执行过的指令不行。
 
-</details>
+**⑤ 再改一次，这次留着。** 重贴 ② 那段，再检查一次。下一站会接着用。
 
-**想把这次的写法留到下次？** 可以直接到 [A2](A2-cli-workflow.zh-Hans.md)。下面三题选做。
+<a id="cli-2下次还要提醒它别猜时间吗"></a><a id="cli-2"></a>
+<a id="动手练习-cli-2让项目规则被正确读取"></a><a id="动手练习-cli-2让项目规则被正确读到"></a>
+<a id="cli-3换个助手它也会先问我吗"></a><a id="cli-3"></a>
+<a id="动手练习-cli-3用第二个-harness-重跑同一个请求"></a>
+<a id="cli-4登录了怎么还是不能修改文件"></a><a id="cli-4登录了怎么还是不能改文件"></a><a id="cli-4"></a>
+<a id="动手练习-cli-4用假凭证观察认证失败"></a>
+## 🙋 卡住了？先看是哪一种
 
-<a id="cli-2"></a>
-### 动手练习 CLI-2：让项目规则被正确读取
-
-**成果**　新建对话，不用再交代一次，助手就会标出没说清楚的时间。
-
-<details markdown="1">
-<summary>把这次的做法存成项目规则</summary>
-
-在练习文件夹里，依工具选一个规则文件。Claude Code 用 `CLAUDE.md`，Codex 用 `AGENTS.md`，Gemini CLI 用 `GEMINI.md`。[OpenCode](https://opencode.ai/docs/instructions/) 默认先读同一目录下的 `AGENTS.md`，没有才读 `CLAUDE.md`。其他工具请查各自的文档。
-
-把用途、禁止事项、检查方法和回复格式写进去。
-
-```text
-帮忙核对交稿提醒。
-不要改文件，也不要发送。
-对照原话，检查日期和时间。
-只回一行修正版。
-没写几点就写“时间待确认”。
-```
-
-新建对话，粘贴[原来的两行](#practice-copy)，请它核对提醒。看它有没有照规则回一行，并确认文件没变。如果没按要求做，先查规则文件的位置和工具加载的内容。
-
-</details>
-
-换个助手，批准方式会一样吗？把模型能用的工具、规则和权限合在一起，就是它的**运行环境（harness）**。
-
-<a id="cli-3"></a>
-### 动手练习 CLI-3：用第二个 harness 重跑同一个请求
-
-**成果**　拿同一份副本试两个助手，说出它们在哪一步会先问你。
-
-<details markdown="1">
-<summary>怎么比较才看得出差别？</summary>
-
-1. 各准备一份相同的副本，文件夹里只放副本。先查两边的费用和权限。
-2. 一次只开一个助手，粘贴同一段[只读要求](#practice-copy)。记下日期、版本、模型、服务商和登录方式。别记密码或密钥。
-3. 比一比沙箱范围、何时要批准、回复格式和文件有没有变。模型不同也会影响答案，别把所有差别都算在工具上。
-
-</details>
-
-<a id="cli-4"></a>
-### 动手练习 CLI-4：用假凭证观察认证失败
-
-**成果**　读懂“登录失败”和“不准改文件”的差别。这题只看示例，不用登录或测试密钥。
-
-<details markdown="1">
-<summary>看四则模拟提示，找出该检查哪里</summary>
-
-- 显示“尚未登录”就先看账号。
-- 假密钥 `not-a-real-key` 被拒绝，表示服务商不接受这把密钥。
-- 显示“找不到模型”就查模型名称和账号能用的清单。
-- 显示“不允许写入”就查文件夹权限和沙箱设置。保留限制，自己改副本。
-
-</details>
+- **说“尚未登录”**　先检查账号，不用动权限。
+- **说“不允许写入”**　你可能还在只读。切回练习 2 的模式，别急着全部开放。
+- **多改了别的地方**　先还原，把“只改哪个文件、哪一行”说清楚，再试一次。
+- **想读别的文件夹**　按拒绝，确认你只开了 `shopping-list`。
+- **每次都要重讲规则**　到 [B3](A2-cli-workflow.zh-Hans.md#cli-5) 把规则存下来。
 
 ## 🎯 精选 Projects
 
-想知道工具能用哪家的模型，或怎么设置权限？从 [CLI 助手指南](../../resources/cli-agents-guide.zh-Hans.md)找你选的工具。
+能用哪家的模型、怎么设置权限，看 [CLI 助手指南](../../resources/cli-agents-guide.zh-Hans.md)。
 
-星级表示这份教材的推荐程度。先看跟你有关的 `⭐⭐⭐⭐⭐` 项目就好。
+星级表示这份教材的推荐程度。先看跟你有关的五颗星就好。**沙箱**（Sandbox）会限制助手能碰哪些文件。
 
-<div class="reader-resource-catalog" role="region" tabindex="0" aria-label="精选助手与模型工具" data-stage-projects="true">
+<div class="reader-resource-catalog" role="region" tabindex="0" aria-label="精选 Coding Agent" data-stage-projects="true">
 <table align="center">
 <thead>
 <tr><th scope="col">分类</th><th scope="col">Project</th><th scope="col">推荐度</th><th scope="col">适合谁</th><th scope="col">先注意什么</th></tr>
 </thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">官方工具</th><td><a href="https://github.com/anthropics/claude-code">claude-code</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>使用 Anthropic 服务</td><td>启用操作前确认</td></tr>
-<tr><td><a href="https://github.com/openai/codex">codex</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>已有 ChatGPT 或 OpenAI API</td><td>检查审批方式和沙箱</td></tr>
-<tr><td><a href="https://github.com/google-gemini/gemini-cli">gemini-cli</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>已有 Gemini CLI 使用权</td><td>先查登录方式与沙箱</td></tr>
-<tr><td><a href="https://github.com/xai-org/grok-build">grok-build</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想试试 xAI 的开发工具</td><td>先在练习文件夹试用</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">官方工具</th><td><a href="https://github.com/anthropics/claude-code"><img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> claude-code</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>使用 Anthropic 服务</td><td>启用操作前确认</td></tr>
+<tr><td><a href="https://github.com/openai/codex"><img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> codex</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>已有 ChatGPT 或 OpenAI 账号</td><td>查批准方式与沙箱</td></tr>
+<tr><td><a href="https://github.com/google-gemini/gemini-cli"><img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> gemini-cli</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>已有 Gemini CLI 使用权</td><td>先查登录方式与沙箱</td></tr>
+<tr><td><a href="https://github.com/xai-org/grok-build"><img class="aaz-brand-icon" src="../../resources/ui/brands/grok.png" alt="" width="24" height="24" align="absmiddle" /> grok-build</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想在终端里用 Grok Build</td><td>先在练习文件夹试用</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">可换模型服务的助手</th><td><a href="https://github.com/anomalyco/opencode">opencode</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想切换模型服务</td><td>单独设置文件权限</td></tr>
-<tr><td><a href="https://github.com/aaif-goose/goose">goose</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想在终端和桌面操作</td><td>只开需要的扩展</td></tr>
+<tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">可换模型服务的助手</th><td><a href="https://github.com/anomalyco/opencode"><img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="absmiddle" /> opencode</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想切换模型服务</td><td>规则文件和权限分开设置</td></tr>
+<tr><td><a href="https://github.com/aaif-goose/goose"><img class="aaz-brand-icon" src="../../resources/ui/brands/goose.svg" alt="" width="24" height="24" align="absmiddle" /> goose</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想在终端和桌面操作</td><td>只开需要的扩展</td></tr>
 <tr><td><a href="https://github.com/Aider-AI/aider">aider</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>用 Git 比对修改</td><td>默认会自动提交</td></tr>
-<tr><td><a href="https://github.com/earendil-works/pi">pi</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想自己安装扩展</td><td>没有内置沙箱</td></tr>
-<tr><td><a href="https://github.com/NousResearch/hermes-agent">hermes-agent</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想在聊天平台使用助手</td><td>逐项检查工具权限</td></tr>
+<tr><td><a href="https://github.com/earendil-works/pi"><img class="aaz-brand-icon" src="../../resources/ui/brands/pi.svg" alt="" width="24" height="24" align="absmiddle" /> pi</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想自己安装扩展</td><td>没有内置沙箱</td></tr>
+<tr><td><a href="https://github.com/NousResearch/hermes-agent"><img class="aaz-brand-icon" src="../../resources/ui/brands/hermes-agent.svg" alt="" width="24" height="24" align="absmiddle" /> hermes-agent</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想在聊天平台使用助手</td><td>逐项检查工具权限</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">转发与运行模型</th><td><a href="https://openrouter.ai/docs/faq">OpenRouter</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想从同一入口换模型服务</td><td>文件权限要单独设置</td></tr>
-<tr><td><a href="https://github.com/ollama/ollama">ollama</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想在电脑上跑模型</td><td>确认选的是本地模型</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">编辑器里的助手</th><td><a href="https://docs.grok.com/build"><img class="aaz-brand-icon" src="../../resources/ui/brands/grok.png" alt="" width="24" height="24" align="absmiddle" /> Grok Build（原 Cursor）</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想在编辑器里看着它改</td><td>先用 Ask 只看不改</td></tr>
+<tr><td><a href="https://docs.github.com/en/copilot"><img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> GitHub Copilot</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>已有 GitHub 账号</td><td>Agent 会直接改文件</td></tr>
 </tbody>
 </table>
 </div>
 
 <small>工具与权限核对 · 2026-12-18 UTC</small>
 
-## ✅ 进 A2 前的自我检查
+<a id="a1-check"></a>
 
-- [ ] 我能说明为什么要留下“星期五前”、拿掉 `15:00`。
-- [ ] 我知道模型能提出改法，助手拿到权限后才能改文件。
-- [ ] 如果有练习改文件，我确认只有第二行变了，也把它还原了。
+<a id="-进-a2-前的自我检查"></a>
+## ✅ 进 B2 前的自我检查
 
-下次改提醒，还要再说一次“别猜时间”吗？到 [A2 把写法存起来](A2-cli-workflow.zh-Hans.md)。也可以回看 [CLI 助手指南](../../resources/cli-agents-guide.zh-Hans.md)。
+- [ ] 我让助手只看 `shopping-list`，它说出了第 4 行的错。
+- [ ] 我打开文件，确认只有第 4 行变了。
+- [ ] 我还原过一次，再把正确的版本留下来。
 
-> **安全提醒**　练习文件夹只放示例。密码、密钥和登录信息别贴进对话、问题反馈或日志，也别提交到 Git。
+说明文件修好了，程序算出来的清单对吗？到 [B2](code-and-test.zh-Hans.md) 用测试检查。

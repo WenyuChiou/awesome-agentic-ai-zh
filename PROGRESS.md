@@ -2,7 +2,7 @@
 
 > **繁體中文** | [简体中文](./PROGRESS.zh-Hans.md) | [English](./PROGRESS.en.md)
 
-想用現成的助手？選 **Track A**，用 App 或終端機都可以。想自己做工具？選 **Track B**。
+先學共用基礎，再選一條路線。想用手機交代小事選 **路線 A**，想請助手改檔案或寫程式選 **路線 B**，想自己做 Agent 選 **路線 C**。
 
 **怎麼用這份清單**
 
@@ -10,60 +10,71 @@
 2. 看這一章的**學習目標**和進入條件，做第一個練習。
 3. 通過章末的**自我檢查**，再回來打勾。可以複製這份清單，或在 GitHub 複製專案（Fork）。**進度留給自己看，不用交作業。**
 
-> 還沒決定？先看 [`README.md`](README.md) 的兩條學習路線。[`branches/DESIGN.md`](branches/DESIGN.md) 介紹各種角色的學法。有問題可以到 [Discussion](https://github.com/WenyuChiou/awesome-agentic-ai-zh/discussions) 提問。
+> 還沒決定？比較[三條學習路線](README.md#-課程地圖)，或挑一個[跟工作有關的練習](#依角色挑練習)。有問題可以到 [Discussion](https://github.com/WenyuChiou/awesome-agentic-ai-zh/discussions) 提問。
 
 ---
 
-## Track A · 只用 App
-
-- [ ] 我能[核對提醒草稿](branches/for-everyday-users.md#reminder-practice)，確認助手沒猜時間、沒送出。
-- [ ] **選做**　我用[虛構行程](branches/for-everyday-users.md#agent-permissions)試過。時間對不上時，助手會問我，不會自己改行程。
-
-會核對草稿就可以[做比價專題](CAPSTONE.md#track-a-project)，不用學終端機。
-
 <a id="共用基礎兩條軌道都要"></a>
-
 <a id="共用基礎終端機和開發課程"></a>
 
 ## 共用基礎
 
-用手機就能做完這三章的對話練習。想寫程式，再看當中的程式範例。
+這四章用手機就能學。想寫程式，再看當中的程式範例。
 
-- [ ] **Stage 0 — 認識 AI 代理人** · [`stages/00-foundations.md`](stages/00-foundations.md)
-  舉例說明什麼是個人 AI 代理人。用三筆餐費算出花了多少、能報多少。
-
-- [ ] **Stage 1 — LLM 基礎** · [`stages/01-llm-basics.md`](stages/01-llm-basics.md)
-  對照群組留言，找出哪些人已回覆，哪些時間還不能確定。
-
-- [ ] **Stage 2 — Prompt 設計** · [`stages/02-prompt-engineering.md`](stages/02-prompt-engineering.md)
-  比較有無範例時的回答，再做章末的自我檢查。
+- [ ] [**Stage 0 — 認識 AI 代理人**](stages/00-foundations.md)　我能舉例說明什麼是個人助手，也用三筆餐費算出花了多少、能報多少。
+- [ ] [**Stage 1 — 認識語言模型**](stages/01-llm-basics.md)　我能說明為什麼提到下雨，模型更容易想到雨傘，也知道休館日要去哪裡查。
+- [ ] [**Stage 2 — 提示詞設計**](stages/02-prompt-engineering.md)　我用提示詞排過東京行程，改了一個條件，再核對結果。
+- [ ] [**Stage 3 — 工具、連接、技能與記憶**](stages/tools-and-skills.md)　我能分清哪些事要用工具、連帳號或先問我，也用過一次步驟卡。
 
 ---
 
-## Track A — CLI Power User
+<a id="track-a--只用-app"></a>
+<a id="路線-a--直接用-ai-agent"></a>
+## 路線 A · 用 Personal Agent
 
-> 這是 Track A 的終端機課程。學完 Stage 0–2，再從 A1 開始練習改檔、核對結果。只用 App 可以跳過這一段。
+- [ ] 我能[核對提醒草稿](branches/for-everyday-users.md#reminder-practice)，確認助手沒猜時間、沒送出。（A1）
+- [ ] 我能說出[哪些權限這次用不到](branches/for-everyday-users.md#agent-permissions)。時間對不上時，助手會問我。（A2）
+- [ ] 我把一件常做的事[做成 Skill](branches/for-everyday-users.md#make-a-skill)，換人換時間也做得對。（A3）
+- [ ] 我把幾個步驟[串成一套流程](branches/for-everyday-users.md#build-a-workflow)，該問我時會停下來。（A4）
 
-- [ ] **A1 — CLI Agent 入門 + 選擇** · [`tracks/cli/A1-cli-intro.md`](tracks/cli/A1-cli-intro.md)
-- [ ] **A2 — CLI Workflow Patterns** · [`tracks/cli/A2-cli-workflow.md`](tracks/cli/A2-cli-workflow.md)
-- [ ] **Stage 5 — Claude Code 生態（核心 5.1–5.4）** · [`stages/05-claude-code-ecosystem.md`](stages/05-claude-code-ecosystem.md)
-- [ ] **A3 — Integration & Production** · [`tracks/cli/A3-cli-production.md`](tracks/cli/A3-cli-production.md)
-- [ ] **Stage 8 — Agent 操作介面（Track A 選修，建議在 A3 後學）** · [`stages/08-agent-interfaces.md`](stages/08-agent-interfaces.md)
+做完 A1 就可以做專題，[用助手比價](CAPSTONE.md#track-a-project)，不用學終端機。
 
 ---
 
-## Track B — Agent Builder
+<a id="track-a--cli-power-user"></a>
+
+<a id="track-a--讓助手讀檔和檢查修改"></a>
+<a id="路線-b--用-coding-agent-開發"></a>
+## 路線 B · 用 Coding Agent
+
+想讓助手讀檔、改檔，從 B1 開始。
+
+- [ ] **[B1](tracks/cli/A1-cli-intro.md)** 我能讓助手只改一行，再把檔案還原。
+- [ ] **[B2](tracks/cli/code-and-test.md)** 我能用測試確認程式修好了，也能回到存檔點。
+- [ ] **[B3](tracks/cli/A2-cli-workflow.md)** 我開新對話沒重講規則，助手還是會自己跑測試。我也做了一個分享前檢查的 Skill。
+- [ ] **[B4](stages/05-claude-code-ecosystem.md)** 我能讓助手只讀食譜資料夾，也試過它讀不到旁邊的日記。
+- [ ] **[B、C 共用](stages/harness-and-loop.md)** 我說得出哪些動作要先問我，看過檢查擋下錯誤，也設好試幾次該停。
+- [ ] **[B、C 共用（第二頁）](stages/review-and-trim.md)** 我請另一個助手挑過錯，也刪掉了一種用不到的規則。
+- [ ] **[B5](tracks/cli/A3-cli-production.md)** 我能先看計畫、再驗收，最後看過差異和綠燈才合併。
+- [ ] **[操作網頁](stages/08-agent-interfaces.md)**（選修，建議在 B5 後學）我能說出助手操作瀏覽器時，哪些步驟要先問我。
+
+---
+
+<a id="track-b--agent-builder"></a>
+<a id="路線-c--自己建一套-agentic-workflow"></a>
+## 路線 C · 自己做 Agent
 
 > 想自己打造助手？先讓它用一個工具，再試著把幾個步驟接成工作流程。
 
-- [ ] **Stage 3 — 工具使用與第一個 Agent Loop** ⭐ · [`stages/03-tool-use-and-hello-agent.md`](stages/03-tool-use-and-hello-agent.md)
-- [ ] **Stage 4 — Workflow Graph 與 Agent 框架** · [`stages/04-agent-frameworks.md`](stages/04-agent-frameworks.md)
-- [ ] **Stage 5 — Claude Code 生態** ⭐⭐(兩軌共用)· [`stages/05-claude-code-ecosystem.md`](stages/05-claude-code-ecosystem.md#track-b-start)
-  從 5.5 開始，分頭查景點資料，核對來源。
-- [ ] **Stage 6 — 上下文管理:RAG 與 Memory** · [`stages/06-memory-rag.md`](stages/06-memory-rag.md)
-- [ ] **Stage 7 — Agent 上線工程：可測、可看、可停、可恢復** · [`stages/07-multi-agent-production.md`](stages/07-multi-agent-production.md)
-- [ ] **Stage 7.5 — 進階 Agentic 概念（選修）** · [`stages/07.5-advanced-agentic-concepts.md`](stages/07.5-advanced-agentic-concepts.md)
-- [ ] **Stage 8 — Agent 操作介面（Track B 主線）** · [`stages/08-agent-interfaces.md`](stages/08-agent-interfaces.md)
+- [ ] [**C1 — 工具使用與第一個 Agent Loop**](stages/03-tool-use-and-hello-agent.md)　我說得出 26°C 從哪裡來，也看過一次請求被擋下。
+- [ ] [**C2 — 查資料、記偏好**](stages/06-memory-rag.md)　我的助手先找公告再回答，也只存我同意的偏好。
+- [ ] [**C3 — 排流程：Workflow Graph 與 Agent 框架**](stages/04-agent-frameworks.md)　我畫得出每一步由誰決定，也跑過五題離線測試。
+- [ ] **[B、C 共用](stages/harness-and-loop.md)** 我能替自己的流程寫好邊界、檢查和停下來的條件。
+- [ ] **[B、C 共用（第二頁）](stages/review-and-trim.md)** 我請另一個助手挑過錯，也試過少寫一句系統提示。
+- [ ] [**C4 — Agent 上線工程：可測、可看、可停、可恢復**](stages/07-multi-agent-production.md)　我查得到每次執行的紀錄。沒核准就不發布，重跑也不會多發一次。
+- [ ] [**B4 — 分工查資料（選修，和路線 B 共用）**](stages/05-claude-code-ecosystem.md#track-b-start)　我讀了 5.5，說得出派另一個助手前要先看哪三件事。
+- [ ] [**進階設計（選修，B、C 共用）**](stages/07.5-advanced-agentic-concepts.md)　我能說出多加一道檢查值不值得。
+- [ ] [**操作網頁與電腦（選修）**](stages/08-agent-interfaces.md)　我知道哪些網頁操作要先問我，也看得懂執行紀錄。
 
 ---
 
@@ -73,20 +84,20 @@
 
 > 挑一個跟你工作或生活有關的角色，試著把剛學到的方法用在自己的事情上。
 
-- [ ] <img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" alt=""> **研究人員** · [`branches/for-researcher.md`](branches/for-researcher.md)
-- [ ] <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" alt=""> **開發者** · [`branches/for-developer.md`](branches/for-developer.md)
-- [ ] <img class="course-symbol" src="resources/ui/course/teacher.webp" width="28" height="28" alt=""> **教師** · [`branches/for-teacher.md`](branches/for-teacher.md)
-- [ ] <img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" alt=""> **知識工作者** · [`branches/for-knowledge-worker.md`](branches/for-knowledge-worker.md)
-- [ ] <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" alt=""> **日常使用者** · [`branches/for-everyday-users.md`](branches/for-everyday-users.md)
+- [ ] <img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" align="absmiddle" alt=""> [**研究人員**](branches/for-researcher.md)
+- [ ] <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" align="absmiddle" alt=""> [**開發者**](branches/for-developer.md)
+- [ ] <img class="course-symbol" src="resources/ui/course/teacher.webp" width="28" height="28" align="absmiddle" alt=""> [**教師**](branches/for-teacher.md)
+- [ ] <img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" align="absmiddle" alt=""> [**知識工作者**](branches/for-knowledge-worker.md)
+- [ ] <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> [**日常使用者**](branches/for-everyday-users.md)
 
 ---
 
 ## 結業專題 / Capstone
 
-結業專題選一條路線就好。 [看題目和評分表](CAPSTONE.md)
+結業專題選一條路線就好。[看題目和評分表](CAPSTONE.md)
 
-- [ ] **Track A Capstone** — 我核對了兩批信和商品頁，更新同一份 Excel，能說明兩版週報為什麼不同。 [Track A](CAPSTONE.md#track-a-project)
-- [ ] **Track B Capstone** — 我做了一個比價工具。它會等我確認才改表。更新失敗能回到上一版。別人照著做也能得到一樣的結果。 [Track B](CAPSTONE.md#track-b-project)
+- [ ] **路線 A、B 專題** — 我核對了兩批信和商品頁，更新同一份 Excel，能說明兩版週報為什麼不同。[看題目](CAPSTONE.md#track-a-project)
+- [ ] **路線 C 專題** — 我做了一個比價工具。它會等我確認才改表。更新失敗能回到上一版。別人照著做也能得到一樣的結果。[看題目](CAPSTONE.md#track-b-project)
 
 ---
 
@@ -94,12 +105,13 @@
 
 ## 建議的學習順序
 
-只用 App？在 Track A 核對一則提醒草稿後，就能做比價專題。
+先學共用基礎 `Stage 0 → 1 → 2 → 3`，再選一條路線。
 
-想用終端機或自己做工具？先學 `Stage 0 → Stage 1 → Stage 2`，再選一條路線。
+- **路線 A**（用 Personal Agent）　`A1 → A2 → A3 → A4`。做完 A1 就能做專題「用助手比價」，A1–A4 都做過會更順。
+- **路線 B**（用 Coding Agent）　`B1 → B2 → B3 → B4 → B、C 共用 → B5`。通過 B5 就能做專題「用助手比價」。
+- **路線 C**（自己做 Agent）　`C1 → C2 → C3 → B、C 共用 → C4`。進階設計選修。
 
-- **Track A**（終端機）　`A1 → A2 → Stage 5 → A3`。通過 A3 就能做比價專題。想讓助手操作網頁，再選修 Stage 8。
-- **Track B**（自己做工具）　`Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 8`。Stage 7.5 選修。
+想讓助手操作網頁，三條路線都可以選修[最後一章](stages/08-agent-interfaces.md)。
 
 可以挑一個角色練習，也可以直接看[結業專題（Capstone）](CAPSTONE.md)。
 

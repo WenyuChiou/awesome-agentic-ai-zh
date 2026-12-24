@@ -2,15 +2,16 @@
   <a href="./README.md">繁體中文</a> | <strong>简体中文</strong> | <a href="./README.en.md">English</a>
 </div>
 
-# 练习 2：多 agent 角色分配（CrewAI）
+# 练习 2：一个查、一个写、一个审稿（CrewAI）
 
-对应 [Stage 4 — Workflow Graph 与 Agent 框架](../../../stages/04-agent-frameworks.zh-Hans.md) 练习 2。
-> 🎓 **学习模式**：先运行提供的 `starter.py`（`python starter.py`），然后只改一个小地方，再重新运行现有测试 `python test.py`。如果测试失败，就撤销或修正这一个改动，再试一次。不需要重命名文件，也不需要重写整份解答。完整方法见 [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md)。
+对应 [C3 — Workflow Graph 与 Agent 框架](../../../stages/04-agent-frameworks.zh-Hans.md) 练习 2。
+> 🎓 在项目的 `examples/stage-4/02-multi-agent-roles` 文件夹打开终端，按下面的命令装好依赖包，先运行离线测试。只改一个地方，再重新运行测试。文件不需要重命名，也不需要重写整份代码。想看模型怎么回答，再启动本地模型。[怎么用这份教材](../../../docs/HOW_TO_USE.zh-Hans.md)
 
-> 📚 **想要 chapter-length 深入版？** 本 folder 的 starter 是 illustrative 版、聚焦核心 pattern + 两条 SDK path，不是进阶深度教材。深度教材推荐：
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ 中文圈最完整、章节式 + 16 种 production 能力。**本练习对应 hello-agents 的 multi-agent roles / Crew 章节**
-> - [CrewAI Examples repo](https://github.com/crewAIInc/crewAI-examples)（官方 sequential / hierarchical 范本；⚠️ 已封存 2026-04、仍可当参考）
-> - 完整 references 见 [Stage 4 精选 Projects](../../../stages/04-agent-frameworks.zh-Hans.md#-精选-projects)
+> 📚 **想学得更深？** 这里只示范重点。想看分章节的教材，可以接着读：
+>
+> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章节的中文教材。**想看更多分工的例子，读第六章的 6.2 节（AutoGen 的软件开发团队）和 6.4 节（CAMEL 的两人合写）**
+> - [CrewAI Examples repo](https://github.com/crewAIInc/crewAI-examples)（官方示例，有按顺序做和由主管分派两种；⚠️ 2026-04 已归档，仍可参考）
+> - 更多教材看 [C3 精选 Projects](../../../stages/04-agent-frameworks.zh-Hans.md#-精选-projects)
 
 
 ## 任务
@@ -22,74 +23,87 @@ Researcher → Writer → Critic
   (找资料) (写稿) (审稿、PASS/ISSUES)
 ```
 
-这是 **role-based pipeline（角色式流水线）**：你描述每个角色、目标与任务，CrewAI 依顺序传递结果。
+这叫 **role-based pipeline（角色分工的流水线）**：你写下每个角色、目标和任务，CrewAI 按顺序把结果往下传。
 
-## 怎么跑 — 两条路径
+<a id="怎么跑--两条路径"></a>
+## 怎么跑 — 两种版本
 
-> ⚠️ **每个练习都要有自己的 Python 3.11 `.venv`。** 不要把 Stage 4 五个 `requirements.txt` 混装。
+> ⚠️ **每个练习都要有自己的 Python 3.11 `.venv`。** 不要把 C3 五个 `requirements.txt` 混装。
 
-### Path A（默认、本机免费）
+<a id="path-a默认本机免费"></a>
+### 本地版（默认、免费）
+
+先打开 Ollama。需要手动启动时，**另开一个终端**运行 `ollama serve`，让那个窗口保持打开，再回到原来的窗口。
 
 ```powershell
-py -3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe test.py
 ollama pull qwen2.5:3b
-ollama serve
 .\.venv\Scripts\python.exe starter.py
 ```
 
-预算：模型 API 是 **$0**；执行时间依 CPU、记忆体、模型与 prompt 而变，请在自己的电脑量测。
+预算：模型 API 是 **$0**。要跑多久，看你的电脑、模型和提示词，请自己量一次。
 
-### Path B（Anthropic、比较云端结果）
+<a id="path-banthropic比较云端结果"></a>
+### 云端版（Anthropic、拿来比较）
 
 ```powershell
 $env:ANTHROPIC_API_KEY="sk-ant-..."
 .\.venv\Scripts\python.exe starter_anthropic.py
 ```
 
-预设固定型号：`anthropic/claude-haiku-4-5-20251001`。以 2,000 input + 1,000 output tokens 的单次模型请求为例：`2,000 / 1,000,000 × $1 + 1,000 / 1,000,000 × $5 = $0.007`。三个角色可能各调用一次或重试；本练习先设供应商支出上限 **$0.10**。
+默认固定型号：`anthropic/claude-haiku-4-5-20251001`。一次请求用 2,000 个输入、1,000 个输出 tokens，费用是 `2,000 / 1,000,000 × $1 + 1,000 / 1,000,000 × $5 = $0.007`。三个角色可能各调用一次，也可能重试，所以先把供应商的花费上限设为 **$0.10**。
 
 <details markdown="1">
-<summary>macOS／Linux 指令与查核资讯</summary>
+<summary>macOS／Linux 命令与核查信息</summary>
 
 ```bash
-python3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 ./.venv/bin/python -m pip install -r requirements.txt
-export ANTHROPIC_API_KEY="sk-ant-..."
 ./.venv/bin/python test.py
+ollama pull qwen2.5:3b
+./.venv/bin/python starter.py
+
+# 只有想比较 Claude 时才需要下面两行
+export ANTHROPIC_API_KEY="sk-ant-..."
+./.venv/bin/python starter_anthropic.py
 ```
 
 官方来源：[CrewAI docs](https://docs.crewai.com/)｜[LiteLLM docs](https://docs.litellm.ai/)｜[Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing)
 
-<small>套件、model ID、价格与官方连结查核：2026-08-28 UTC。</small>
+<small>依赖包、模型型号、价格与官方链接查核：2026-08-28 UTC。</small>
 </details>
 
 ## 不花钱验证程序逻辑
 
 ```powershell
-.\.venv\Scripts\python.exe test.py # 角色、任务、handoff 与停止条件
-.\.venv\Scripts\python.exe test_anthropic.py # Anthropic 路径行为
+.\.venv\Scripts\python.exe test.py # 角色、任务、交接与停止条件
+.\.venv\Scripts\python.exe test_anthropic.py # 云端版的行为
 ```
 
-离线测试不调用真模型，但会检查 3 个 agent、3 个 task、sequential process、context dependency、handoff 与可观察的停止条件。模型质量仍要另外实测。
+离线测试不调用真的模型。它会确认有 3 个角色、3 件任务，按顺序做，结果往下传了，做完会停。写得好不好，要接上模型才知道。
 
-## CrewAI multi-agent 核心观念
+<a id="crewai-multi-agent-核心观念"></a>
+## CrewAI 怎么安排三个助手
 
-### Agent
+<a id="agent"></a>
+### 角色（`Agent`）
 
 ```python
 researcher = Agent(
     role="Researcher",
-    goal="...", # 一句话讲「成功」长什么样
-    backstory="...", # 提供 persona context、影响 prompt
+    goal="...", # 一句话说怎样算做好
+    backstory="...", # 背景设定，也会写进提示词
     tools=[search],
     llm=MODEL,
 )
 ```
 
-**重点**：`role` 跟 `goal` 影响 prompt 质量很大。不要写“Agent”、要写“Researcher who finds factual data”。
+**重点**：`role` 和 `goal` 都会写进提示词。别只写“Agent”，写清楚它负责什么，例如“Researcher who finds factual data”（负责查证事实的研究员）。
 
-### Task
+<a id="task"></a>
+### 任务（`Task`）
 
 ```python
 research_task = Task(
@@ -99,44 +113,47 @@ research_task = Task(
 )
 ```
 
-**重点**：`expected_output` 是给 LLM 看的“合格范本”。写成“两句、主动语态的开场”比“一些文字”更清楚；改善幅度要用自己的任务评测。
+**重点**：`expected_output` 告诉模型怎样算合格。“两句话、用主动语气的开场”比“一些文字”清楚。有没有变好，拿自己的任务比一次。
 
-### Context dependency
-
-```python
-write_task = Task(..., context=[research_task]) # writer 看 researcher 结果
-critic_task = Task(..., context=[research_task, write_task]) # critic 同时看两个
-```
-
-**重点**：`context` 是 CrewAI 的 dataflow 机制。`critic_task.context=[a, b]` 表示 critic 看到 a, b 两个 task 的 output。
-
-### Sequential vs Hierarchical Process
+<a id="context-dependency"></a>
+### 谁看得到谁的结果（`context`）
 
 ```python
-Crew(..., process=Process.sequential) # 线性走完
-Crew(..., process=Process.hierarchical) # 多个 manager+worker、需设 manager_llm
+write_task = Task(..., context=[research_task]) # 写稿的看得到查到的资料
+critic_task = Task(..., context=[research_task, write_task]) # 审稿的两份都看得到
 ```
 
-这题用 sequential，因为顺序最容易看懂。Hierarchical 会由 manager 分派任务，适合需要动态分工、而且已有评测与停止条件的场景。
+**重点**：`context` 决定这件任务看得到哪些前面的结果。`critic_task` 列了两件，所以审稿的助手看得到资料，也看得到草稿。
 
-## 两个 path 观察重点
+<a id="sequential-vs-hierarchical-process"></a>
+### 按顺序做，或由主管分派（`process`）
 
-| 观察项 | Anthropic Claude haiku | Ollama qwen2.5:3b |
+```python
+Crew(..., process=Process.sequential) # 一个做完，换下一个
+Crew(..., process=Process.hierarchical) # 一个主管分派工作，要设 manager_llm
+```
+
+这题用 `sequential`，顺序最容易看懂。`hierarchical` 多一个主管，边做边决定下一件交给谁。等你有评测和停止条件，再试这一种。
+
+<a id="两个-path-观察重点"></a>
+## 两种版本的观察重点
+
+| 看什么 | Anthropic Claude haiku | Ollama qwen2.5:3b |
 |---|---|---|
-| Researcher 是否调用 tool | 看 log 与输出验证 | 看 log 与输出验证 |
-| Writer 是否使用研究结果 | 用测试案例检查 | 用相同测试案例检查 |
-| Critic 是否抓到错误 | 不预设一定成功 | 不预设一定成功 |
-| 速度 | 在自己的网络与任务量测 | 在自己的硬体与模型量测 |
-| 模型 API 成本 | 依 tokens 与调用次数计算 | $0 |
+| 查资料的有没有用 `search` | 看运行记录和输出 | 看运行记录和输出 |
+| 写稿的有没有用查到的资料 | 用测试题检查 | 用同一组测试题检查 |
+| 审稿的有没有抓到错 | 不一定抓得到 | 不一定抓得到 |
+| 要等多久 | 在自己的网络上量 | 在自己的电脑上量 |
+| 模型 API 费用 | 看 tokens 和调用次数 | $0 |
 
-**教学 punchline**：multi-agent 多了交接点；任何角色漏掉资讯，错误都可能往后传。模型大小不是唯一答案，还要测角色 prompt、工具结果、handoff 与停止条件。
+**这题的重点**：多个 Agent 就多了交接点。任何角色漏掉信息，错误都可能往后传。换大一点的模型不是唯一答案，还要测角色的提示词、工具结果、交接内容和停止条件。
 
 ## 常见坑
 
-- **`expected_output` 太笼统**：写“Some output”没有清楚成功条件。改成“A 2-sentence blog intro paragraph in active voice”，再用测试案例比较
-- **`context` 漏设**：Writer 没设 `context=[research_task]`、就拿不到 researcher 结果、会凭空写
-- **小 model + 3 agent**：可能比较慢或漏步。先看 log；需要时再比较 `qwen2.5:7b` 或 Claude
-- **`allow_delegation=True` 慎用**：开启后 agent 可以叫其他 agent 帮忙、容易 loop。雏形阶段建议 `False`
+- **`expected_output` 太笼统**：只写“Some output”，模型不知道怎样算做好。改成“A 2-sentence blog intro paragraph in active voice”，再用同一组题目比一次
+- **`context` 列少了**：没写 `context` 时，按顺序做的 CrewAI 会把前面所有结果都传下去；一旦写了，就只传你列的那些。`critic_task` 只列 `write_task`，审稿的就看不到原始资料
+- **小模型带三个角色**：可能比较慢，也可能漏掉一步。先看运行记录；需要时再比较 `qwen2.5:7b` 或 Claude
+- **小心 `allow_delegation=True`**：打开后，角色可以互相请对方帮忙，也可能一直推来推去停不下来。一开始建议用 `False`
 
 ## 想看更聪明的答案？
 
@@ -145,10 +162,12 @@ $env:MODEL="anthropic/claude-sonnet-5"; .\.venv\Scripts\python.exe starter_anthr
 $env:MODEL="ollama/qwen2.5:7b"; .\.venv\Scripts\python.exe starter.py
 ```
 
+`MODEL` 会一直留在这个终端。想换回默认，执行 `Remove-Item Env:MODEL`。macOS／Linux 用 `export MODEL="ollama/qwen2.5:7b"` 设置，用 `unset MODEL` 换回默认。
+
 ## 延伸
 
-- **加 manager**：`process=Process.hierarchical` + `manager_llm=...`、让 manager agent 动态分配
-- **加 memory**：CrewAI 有 `memory=True`、让 agent 跨 task 记住 context
-- **批次或异步执行**：`crew.kickoff_for_each(...)` 处理一批输入，`crew.kickoff_async(...)` 异步执行；两者都不是 streaming
-- **加 streaming**：创建 `Crew(..., stream=True)`，再调用 `crew.kickoff()`
-- **加 human-in-the-loop**：本题用练习 3 的 LangGraph 示范；CrewAI 也有自己的 human-feedback triggers
+- **加一个主管**：`process=Process.hierarchical` 加上 `manager_llm=...`，由它决定谁做哪件事
+- **加上记忆**：设置 `memory=True`，下次运行还记得以前的事。存记忆和找记忆时，默认会用 OpenAI 的 embedding 服务，需要密钥；想全部留在自己的电脑，要另外设置 `embedder`
+- **一次跑很多题**：`crew.kickoff_for_each(...)` 处理一批输入，`crew.kickoff_async(...)` 是异步执行。想边跑边显示，一样加 `stream=True`
+- **边跑边显示（streaming）**：创建 `Crew(..., stream=True)`，再调用 `crew.kickoff()`
+- **请人确认再继续（Human-in-the-loop）**：练习 3 用 LangGraph 示范；CrewAI 可以在任务上设置 `human_input=True`

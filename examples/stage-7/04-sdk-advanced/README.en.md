@@ -2,11 +2,11 @@
   <a href="./README.md">繁體中文</a> | <a href="./README.zh-Hans.md">简体中文</a> | <strong>English</strong>
 </div>
 
-# Advanced Option: Show the Answer While Checking the Cache
+# Advanced option: Show the answer while checking the cache
 
 **Streaming** lets you read the first words before the full answer is ready. **Prompt caching** lets a service reuse work on an identical opening passage, such as a long set of instructions.
 
-Pairs with Option B in [Stage 7 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable](../../../stages/07-multi-agent-production.en.md). Streaming and caching are experience and cost techniques; they do not replace Approval, Checkpoint, or Recovery.
+Pairs with Option B in [C4 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable](../../../stages/07-multi-agent-production.en.md). Streaming and caching are experience and cost techniques; they do not replace Approval, Checkpoint, or Recovery.
 
 ## 🎯 Learning goals
 
@@ -16,10 +16,10 @@ Pairs with Option B in [Stage 7 — Agent Production Engineering: Testable, Obse
 
 ## Run the model-free tests first
 
-Open PowerShell in this folder and copy:
+Open PowerShell in the project folder `examples/stage-7/04-sdk-advanced` and copy. On macOS or Linux, use the [other set of commands](#macos-linux).
 
 ```powershell
-py -3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe test.py
 .\.venv\Scripts\python.exe test_anthropic.py
@@ -28,16 +28,12 @@ py -3.11 -m venv .venv
 Two `🎉` messages mean the streaming, empty-output, and cache_control offline contracts passed.
 
 <details markdown="1">
-<summary>Path A: Watch streaming with Ollama</summary>
+<summary>Local version: watch streaming with Ollama</summary>
+
+Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
 
 ```powershell
 ollama pull qwen3.5:4b
-ollama serve
-```
-
-Open another PowerShell window:
-
-```powershell
 .\.venv\Scripts\python.exe starter.py
 ```
 
@@ -46,15 +42,14 @@ Ollama does not charge a provider model API fee. Hardware, electricity, and time
 </details>
 
 <details markdown="1">
-<summary>Path B: Inspect Anthropic streaming and Prompt caching</summary>
+<summary>Cloud version: inspect Anthropic streaming and Prompt caching</summary>
 
 ```powershell
 $env:ANTHROPIC_API_KEY = "paste-your-key"
-$env:MODEL = "claude-haiku-4-5-20251001"
 .\.venv\Scripts\python.exe starter_anthropic.py
 ```
 
-Haiku 4.5 base input/output prices are `$1 / 1M` and `$5 / 1M` tokens. A five-minute cache write is 1.25 times base input, while a cache read is 0.1 times base input:
+The program uses `claude-haiku-4-5-20251001` by default. Haiku 4.5 base input/output prices are `$1 / 1M` and `$5 / 1M` tokens. A five-minute cache write is 1.25 times base input, while a cache read is 0.1 times base input:
 
 ```text
 estimated cost =
@@ -65,6 +60,30 @@ estimated cost =
 ```
 
 Set a `$1` provider spend limit first. Decide whether the cache was created or read only from usage fields, not from the fact that this was the second call.
+
+</details>
+
+<a id="macos-linux"></a>
+<details markdown="1">
+<summary>Commands for macOS and Linux</summary>
+
+Run the tests, then try it with Ollama. The local version has no model fees.
+
+```bash
+uv venv --python 3.11 --seed .venv
+./.venv/bin/python -m pip install -r requirements.txt
+./.venv/bin/python test.py
+./.venv/bin/python test_anthropic.py
+ollama pull qwen3.5:4b
+./.venv/bin/python starter.py
+```
+
+To compare Claude, run these two lines. It charges by usage.
+
+```bash
+export ANTHROPIC_API_KEY="paste-your-key-here"
+./.venv/bin/python starter_anthropic.py
+```
 
 </details>
 
@@ -115,6 +134,6 @@ Common problems:
 - ⭐⭐⭐⭐ [Anthropic Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing): explore batch jobs for non-interactive bulk work.
 - ⭐⭐⭐⭐⭐ [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents): chapter-style background when you need more depth.
 
-See the full list in [Stage 7 Featured Projects](../../../stages/07-multi-agent-production.en.md#-featured-projects-templates--sdks--tool-collections).
+See the full list in [C4 curated projects](../../../stages/07-multi-agent-production.en.md#-curated-projects).
 
 <small>Models, prices, packages, cache conditions, and links checked: 2026-08-28 UTC.</small>

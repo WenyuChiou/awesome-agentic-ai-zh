@@ -1,4 +1,4 @@
-"""Stage 4 練習 1：同一個 agent、兩個 framework — LangGraph + Anthropic（Path B）。
+"""C3 練習 1：同一段簡介，用兩個框架各做一次 — LangGraph + Anthropic（雲端版）。
 
 跟 starter.py 同樣的 LangGraph 圖、只把 LLM backend 換成 Claude。
 
@@ -36,4 +36,4 @@ if __name__ == "__main__":
     print(f"   Steps: {result['steps']}")
     assert result["final"], "expected non-empty summary"
     assert result["steps"] >= 2, "expected a visible graph trace"
-    print("✅ 練習 1 (Anthropic path) 通過 — LangGraph + 固定 Anthropic model ID；費用依 tokens 計算")
+    print("✅ 練習 1（雲端版）通過 — LangGraph + 固定 Anthropic model ID；費用依 tokens 計算")

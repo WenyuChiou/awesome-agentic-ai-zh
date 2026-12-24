@@ -1,5 +1,5 @@
 """
-Stage 1 練習 5 自我驗證 — Path A（Ollama starter.py）。
+Stage 1 練習 5 自我驗證 — 本機版（Ollama starter.py）。
 
 跑法：
     python test.py
@@ -123,4 +123,4 @@ if __name__ == "__main__":
     test_raise_after_max_attempts()
     test_no_retry_on_auth_error()
     test_exponential_backoff_delays()
-    print("\n🎉 全部通過 — Ollama path retry wrapper 邏輯正確（RETRIABLE 才 retry、exponential backoff 有效）")
+    print("\n🎉 all pass — 該重試的有重試，不該重試的馬上停")

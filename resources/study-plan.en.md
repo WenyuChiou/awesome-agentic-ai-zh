@@ -1,4 +1,6 @@
-# Practice with an AI tutor
+# Practice with AI
+
+> [繁體中文](./study-plan.md) | [简体中文](./study-plan.zh-Hans.md) | **English**
 
 Pick one example. Try answering on your own before asking for a hint.
 
@@ -11,7 +13,7 @@ Allow about 10 minutes per step. Start at step 1 the first time. Finished step 2
 You need eggs and tomatoes to make tomato scrambled eggs. Check what you have, then list what’s missing. When you write down those steps so an assistant can reuse them, you’ve made a simple **Skill**.
 
 1. You only have eggs. Ask the assistant to quiz you on what to buy. Answer before checking the recipe.
-2. Now you only have tomatoes. The shopping list changes. Which two steps stay the same? See [Stage 5](../stages/05-claude-code-ecosystem.en.md).
+2. Now you only have tomatoes. The shopping list changes. Which two steps stay the same? See [Stage 3](../stages/tools-and-skills.en.md#step-card).
 3. Pick another dish. List the ingredients and what you have at home. Can the assistant follow the same steps to find what’s missing?
 
 ## Read my own passage
@@ -24,10 +26,10 @@ Paste the passage into the chat. Starting at step 2 or 3? Include your own expla
 
 ## Find a time to meet
 
-On Thursday, An is free from 14:00–15:00 and May from 14:30–16:00.
+An and May want to have dinner together on Saturday. An is free from 17:00–20:00 and May from 18:00–21:00.
 
-1. Guess how long they can meet. Ask the assistant to [compare their schedules](../branches/for-everyday-users.en.md#agent-permissions). Keep the invitation as a draft.
-2. Change May’s slot to 15:30–16:00. Can they still meet? What should the assistant ask first?
+1. Guess how long they can have dinner together. Ask the assistant to [compare their schedules](../branches/for-everyday-users.en.md#agent-permissions). Keep the invitation as a draft.
+2. Change May’s slot to 20:30–22:00. Can they still meet? What should the assistant ask first?
 3. Make up two pairs of time slots. Make only one pair overlap. Ask the assistant to try both and check its answers. Don’t send either invitation.
 
 ## How a weather tool works
@@ -35,7 +37,7 @@ On Thursday, An is free from 14:00–15:00 and May from 14:30–16:00.
 You ask about the temperature in Taipei. The model asks a program to look it up. The program checks the city before calling a tool. In this example, the tool always returns 26°C.
 
 1. Explain where 26°C came from. Can you use it as the current temperature in Taipei?
-2. Leave out the city. What should the program do first? Compare your answer with the example in [Stage 3](../stages/03-tool-use-and-hello-agent.en.md).
+2. Leave out the city. What should the program do first? Compare your answer with the example in [C1](../stages/03-tool-use-and-hello-agent.en.md).
 3. Draw four steps. Ask, check, look up, answer. Add a path for a missing city and mark where the program should stop and ask.
 
 </div>
@@ -86,6 +88,6 @@ After step 3, suggest
 a new topic.
 ```
 
-**Can you explain the answer?** “May can only start at 15:30. An has to leave at 15:00, so they need another time.” Giving the reason shows you checked the answer.
+**Can you explain the answer?** “May can only start at 20:30. An has to leave at 20:00, so they need another time.” Giving the reason shows you checked the answer.
 
 **Picking up later?** Save the topic, the last step you finished, your answer and any open questions in your notes. Include the passage you read. Paste your notes and the next step into a new chat. You can also mark completed chapters on the [progress checklist](../PROGRESS.en.md).

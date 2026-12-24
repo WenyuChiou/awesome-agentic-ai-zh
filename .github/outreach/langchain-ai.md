@@ -1,15 +1,15 @@
 # Outreach: LangChain ecosystem (langchain-ai / kyrolabs/awesome-langchain)
 
-> ⚠️ **Send content is now canonical in [`_send-day-packages.md`](_send-day-packages.md)** (package C — 10 learning stops / curated resources). This file is kept for positioning rationale; do not paste its older entry/stats blocks directly.
+> ⚠️ **Send content is now canonical in [`_send-day-packages.md`](_send-day-packages.md)** (package C — shared basics, three tracks, curated resources). This file is kept for positioning rationale; do not paste its older entry/stats blocks directly.
 
 > **Status**: not contacted · **Channel**: GitHub PR
 > **Primary lang**: en (with zh as bonus)
-> **Last updated**: 2026-08-30 (refreshed — 10-stop structure, correct section target)
+> **Last updated**: 2026-12-22 (refreshed — three-track structure, correct section target)
 > **Repos**:
 > - https://github.com/langchain-ai/langchain (main repo)
 > - https://github.com/kyrolabs/awesome-langchain (community awesome list)
 
-**Why this target**: Our Stage 4 teaches LangChain and LangGraph, and the Chinese-ecosystem catalog includes Langchain-Chatchat plus a Chinese LangChain getting-started guide. The target list already has a learning section, so the cross-link is relevant.
+**Why this target**: Our station C3 teaches LangChain and LangGraph, and the Chinese-ecosystem catalog includes Langchain-Chatchat plus a Chinese LangChain getting-started guide. The target list already has a learning section, so the cross-link is relevant.
 
 **Pitch angle**:
 
@@ -26,7 +26,7 @@
 ```
 LangChain learners often ask: "I have the docs, but where do I actually start?"
 
-Built a 10-stop trilingual learning roadmap (8 topic stages + Stage 0 readiness + Stage 7.5 reading; zh-TW · zh-Hans · en). Stage 4
+Built a trilingual learning roadmap (zh-TW · zh-Hans · en): shared basics, then three tracks. Station C3
 walks through LangChain / LangGraph / AutoGen / CrewAI / Smolagents with
 prerequisites and time estimates. Curated projects · MIT.
 
@@ -41,7 +41,7 @@ prerequisites and time estimates. Curated projects · MIT.
 
 ```diff
   - [LangChain Chinese Getting Started Guide](https://github.com/liaokongVFX/LangChain-Chinese-Getting-Started-Guide): Chinese LangChain Tutorial for Beginners ![GitHub Repo stars](https://img.shields.io/github/stars/liaokongVFX/LangChain-Chinese-Getting-Started-Guide?style=social)
-+ - [WenyuChiou/awesome-agentic-ai-zh](https://github.com/WenyuChiou/awesome-agentic-ai-zh): Trilingual (zh-TW / zh-Hans / en) 10-stop learning roadmap for agentic AI — Stage 4 covers Workflow Graphs, LangGraph, AutoGen, CrewAI, and Smolagents with hands-on exercises ![GitHub Repo stars](https://img.shields.io/github/stars/WenyuChiou/awesome-agentic-ai-zh?style=social)
++ - [WenyuChiou/awesome-agentic-ai-zh](https://github.com/WenyuChiou/awesome-agentic-ai-zh): Trilingual (zh-TW / zh-Hans / en) learning roadmap for agentic AI: shared basics, then three tracks. Station C3 covers Workflow Graphs, LangGraph, AutoGen, CrewAI, and Smolagents with hands-on exercises ![GitHub Repo stars](https://img.shields.io/github/stars/WenyuChiou/awesome-agentic-ai-zh?style=social)
 ```
 
 **PR description**:
@@ -53,9 +53,9 @@ Proposing addition of [WenyuChiou/awesome-agentic-ai-zh](https://github.com/Weny
 
 **Why this is a good fit**:
 - Trilingual (zh-TW canonical · zh-Hans · en — all three fully maintained, not MT) — fills a gap for non-English learners
-- **Stage 4 (Workflow Graphs & Agent Frameworks)** walks new developers through **LangChain / LangGraph / AutoGen / CrewAI / Smolagents** with prerequisites, time estimates, and hands-on exercises
+- **C3 (Workflow Graphs & Agent Frameworks)** walks new developers through **LangChain / LangGraph / AutoGen / CrewAI / Smolagents** with prerequisites, time estimates, and hands-on exercises
 - The Chinese-ecosystem catalog includes `chatchat-space/Langchain-Chatchat` and the LangChain Chinese Getting Started Guide that's already in your list
-- Stage 5 covers the Claude Code / MCP / Skills layer; Stage 8 covers Agent Interfaces (Computer Use / Browser / Sandbox). Together with the catalog this is the complement-to-LangChain-docs that doesn't currently exist in zh
+- Track B covers coding agents, MCP and Skills; an elective covers Agent Interfaces (Computer Use / Browser / Sandbox). Together with the catalog this is the complement-to-LangChain-docs that doesn't currently exist in zh
 
 **Stable facts**: MIT licensed. Rendered docs at https://wenyuchiou.github.io/awesome-agentic-ai-zh/. CI runs banned-word + link-rot + anchor-integrity lints on every PR. Cached stars, forks, and traffic totals are intentionally omitted.
 
@@ -69,17 +69,17 @@ If a different section or shape works better, happy to redirect. Thanks for main
 ```
 Hi LangChain team,
 
-I built awesome-agentic-ai-zh — a trilingual (zh-TW / zh-Hans / en) Stage 0 → Stage 8
+I built awesome-agentic-ai-zh — a trilingual (zh-TW / zh-Hans / en)
 learning roadmap for agentic AI, with a Chinese-ecosystem resource section.
 
-Stage 4 walks new developers through LangChain → LangGraph → AutoGen →
+Station C3 walks new developers through LangChain → LangGraph → AutoGen →
 CrewAI → Smolagents with prerequisites and time estimates per step.
 Designed to bridge "I know Python" to "I can build a working agent."
 
 Two questions:
 1. Is there a LangChain-side surface where this would fit (Learn, blog,
    docs sidebar)?
-2. Any specific LangChain features I should cover better in Stage 4? Open
+2. Any specific LangChain features I should cover better in C3? Open
    to feedback.
 
 No expectation, just opening dialogue.

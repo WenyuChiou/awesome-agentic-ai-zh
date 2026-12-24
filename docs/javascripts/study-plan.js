@@ -78,7 +78,7 @@
           return [text, ...links].join("\n");
         }),
         "", tutor,
-      ].join("\n");
+      ].join("\n").replace(/\u00a0/g, " ");
       return { heading, prompt };
     }
 
@@ -109,7 +109,7 @@
         resume.textContent = labels.resume.replace("#", after + 1);
         tomorrow.prompt = labels.after.replace("#", after) + "\n" + tomorrow.prompt;
         const later = node("p");
-        later.append(node("strong", labels.next + " · " + stepName(after) + " "), next.textContent.trim());
+        later.append(node("strong", labels.next + " · " + stepName(after) + " "), ...next.cloneNode(true).childNodes);
         output.append(later);
       } else {
         output.append(node("p", labels.finished));

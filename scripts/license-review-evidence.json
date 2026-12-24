@@ -15,9 +15,9 @@
   },
   {
     "repository": "langfuse/langfuse",
-    "reviewed_on": "2026-10-05",
+    "reviewed_on": "2026-12-23",
     "source_url": "https://github.com/langfuse/langfuse/blob/main/LICENSE",
-    "source_blob_sha": "cf2d4abed1de0891f5dd4a20490ee5033f011605",
+    "source_blob_sha": "eaa2e5e444c8634f35b2a1137f7ea06e8353f475",
     "scope": "License wording review; GitHub SPDX metadata remains unchanged."
   },
   {
@@ -36,9 +36,9 @@
   },
   {
     "repository": "anthropics/skills",
-    "reviewed_on": "2026-10-05",
+    "reviewed_on": "2026-12-23",
     "source_url": "https://github.com/anthropics/skills/blob/main/README.md",
-    "source_blob_sha": "eb54ee8b92f2d40b4b26569be0772be3c1e23156",
+    "source_blob_sha": "4171c2c9eba15bf2bdefb496d941ba559368438b",
     "scope": "License wording review; GitHub SPDX metadata remains unchanged."
   },
   {
@@ -46,6 +46,104 @@
     "reviewed_on": "2026-10-05",
     "source_url": "https://github.com/getsentry/toolkit/blob/main/LICENSE.md",
     "source_blob_sha": "f97b1d1f628142b825c11675c5c33dd7a747f946",
+    "scope": "License wording review; GitHub SPDX metadata remains unchanged."
+  },
+  {
+    "repository": "ai-boost/awesome-harness-engineering",
+    "reviewed_on": "2026-12-23",
+    "source_url": "https://github.com/ai-boost/awesome-harness-engineering/blob/main/LICENSE",
+    "source_blob_sha": "c5a854ca50f638aa86bd0b2bc0c811af20a0b7fe",
+    "scope": "License wording review; GitHub SPDX metadata remains unchanged."
+  },
+  {
+    "repository": "anthropics/courses",
+    "reviewed_on": "2026-12-23",
+    "source_url": "https://github.com/anthropics/courses/blob/master/LICENSE",
+    "source_blob_sha": "98618884613fc645f6d879c1824753060500908f",
+    "scope": "License wording review; GitHub SPDX metadata remains unchanged."
+  },
+  {
+    "repository": "berriai/litellm",
+    "reviewed_on": "2026-12-23",
+    "source_url": "https://github.com/BerriAI/litellm/blob/main/LICENSE",
+    "source_blob_sha": "2ffbfec19ad5a1fd2a489d1f4f7ce81a899eb77b",
+    "scope": "License wording review; GitHub SPDX metadata remains unchanged."
+  },
+  {
+    "repository": "cloudflare/sandbox-sdk",
+    "reviewed_on": "2026-12-23",
+    "source_url": "https://github.com/cloudflare/sandbox-sdk/blob/main/packages/sandbox/LICENSE",
+    "source_blob_sha": "1b5ec8b78e237b5c3b3d812a7c0a6589d0f7161d",
+    "scope": "License wording review; GitHub SPDX metadata remains unchanged."
+  },
+  {
+    "repository": "datawhalechina/hello-agents",
+    "reviewed_on": "2026-12-23",
+    "source_url": "https://github.com/datawhalechina/hello-agents/blob/main/LICENSE.txt",
+    "source_blob_sha": "cbe5ad1670406e4402217edfb82d2c56af7e8631",
+    "scope": "License wording review; GitHub SPDX metadata remains unchanged."
+  },
+  {
+    "repository": "excalidraw/excalidraw-mcp",
+    "reviewed_on": "2026-12-23",
+    "source_url": "https://github.com/excalidraw/excalidraw-mcp/blob/main/README.md",
+    "source_blob_sha": "ad0080fdcaa63d06caa7d58cae71c4bac46756de",
+    "scope": "License wording review; GitHub SPDX metadata remains unchanged."
+  },
+  {
+    "repository": "f/prompts.chat",
+    "reviewed_on": "2026-12-23",
+    "source_url": "https://github.com/f/prompts.chat/blob/main/LICENSE",
+    "source_blob_sha": "0530e3c4f3f41ffa61250dd612510e9affa3d1c7",
+    "scope": "License wording review; GitHub SPDX metadata remains unchanged."
+  },
+  {
+    "repository": "heymrun/heym",
+    "reviewed_on": "2026-12-23",
+    "source_url": "https://github.com/heymrun/heym/blob/main/LICENSE",
+    "source_blob_sha": "3277535fd8d6471c4753dca85cfeb8b124e29c29",
+    "scope": "License wording review; GitHub SPDX metadata remains unchanged."
+  },
+  {
+    "repository": "kaixindelele/chatpaper",
+    "reviewed_on": "2026-12-23",
+    "source_url": "https://github.com/kaixindelele/ChatPaper/blob/main/LICENSE.md",
+    "source_blob_sha": "493b5affac5441c38540f2f67b7d5f60f9808822",
+    "scope": "License wording review; GitHub SPDX metadata remains unchanged."
+  },
+  {
+    "repository": "langgenius/dify",
+    "reviewed_on": "2026-12-23",
+    "source_url": "https://github.com/langgenius/dify/blob/main/LICENSE",
+    "source_blob_sha": "329ee302875f292fdd11e12e830562d0be9ade1c",
+    "scope": "License wording review; GitHub SPDX metadata remains unchanged."
+  },
+  {
+    "repository": "moonshotai/kimi-k2",
+    "reviewed_on": "2026-12-23",
+    "source_url": "https://github.com/MoonshotAI/Kimi-K2/blob/main/LICENSE",
+    "source_blob_sha": "fe5473406f56a61085e7786f67bca07dbd4854c9",
+    "scope": "License wording review; GitHub SPDX metadata remains unchanged."
+  },
+  {
+    "repository": "n8n-io/n8n",
+    "reviewed_on": "2026-12-23",
+    "source_url": "https://github.com/n8n-io/n8n/blob/master/LICENSE.md",
+    "source_blob_sha": "f85f59baa906530c26cee26e0c9ddd6bd5f86dbd",
+    "scope": "License wording review; GitHub SPDX metadata remains unchanged."
+  },
+  {
+    "repository": "ryaker/outlook-mcp",
+    "reviewed_on": "2026-12-23",
+    "source_url": "https://github.com/ryaker/outlook-mcp/blob/main/package.json",
+    "source_blob_sha": "4cc39c6d1a719f088a99b87d46b2271e41d90082",
+    "scope": "License wording review; GitHub SPDX metadata remains unchanged."
+  },
+  {
+    "repository": "tencentcloud/tencentdb-agent-memory",
+    "reviewed_on": "2026-12-23",
+    "source_url": "https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/feat/server_team/LICENSE",
+    "source_blob_sha": "86fd8a122221fc402da9fd64724172d08c6bbbd3",
     "scope": "License wording review; GitHub SPDX metadata remains unchanged."
   }
 ]

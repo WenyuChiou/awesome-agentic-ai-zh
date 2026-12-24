@@ -1,4 +1,4 @@
-"""Stage 6 練習 4 自我驗證 — 用 mock LLM 跑完整 RAG pipeline。
+"""C2 練習 4 自我驗證 — 用 mock LLM 跑完整 RAG pipeline。
 """
 
 from __future__ import annotations
@@ -11,7 +11,7 @@ from unittest.mock import MagicMock
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-from starter import KB_DOC, build_kb, chunk_doc, generate, rag, retrieve
+from starter import KB_DOC, build_kb, chunk_doc, generate, keyword_retrieve, rag, retrieve
 
 
 class FakeCollection:
@@ -75,6 +75,13 @@ def test_retrieve_finds_relevant_section():
     print("✅ test_retrieve_finds_relevant_section")
 
 
+def test_keyword_retrieve_handles_short_chinese_words():
+    doc = "## 開館公告\n\n星光館週二上午 9 點開館。\n\n## 失物招領\n\n請到服務台領取。"
+    assert keyword_retrieve(doc, "星光館 開館") == ["## 開館公告\n\n星光館週二上午 9 點開館。"]
+    assert keyword_retrieve(doc, "票價") == [], "公告沒寫票價，就不該找到東西"
+    print("✅ test_keyword_retrieve_handles_short_chinese_words")
+
+
 def test_generate_uses_context():
     llm = make_mock_llm("You get 15 days of vacation per year.")
     contexts = ["Full-time employees get 15 days of paid vacation."]
@@ -109,7 +116,8 @@ if __name__ == "__main__":
     test_chunk_doc_produces_sections()
     test_build_kb_uses_fresh_collection_by_default()
     test_retrieve_finds_relevant_section()
+    test_keyword_retrieve_handles_short_chinese_words()
     test_generate_uses_context()
     test_rag_full_pipeline_with_mock_llm()
     test_rag_top_k_retrieval()
-    print("\n🎉 全部通過 — RAG pipeline 完整邏輯正確")
+    print("\n🎉 all pass — RAG pipeline 完整邏輯正確")

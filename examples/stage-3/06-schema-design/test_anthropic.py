@@ -1,4 +1,4 @@
-"""Stage 3 練習 6 自我驗證 — Path B（Anthropic starter_*_anthropic.py）。
+"""C1 練習 6 自我驗證 — 雲端版（Anthropic starter_*_anthropic.py）。
 
 跑法：
     python test_anthropic.py

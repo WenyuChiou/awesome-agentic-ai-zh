@@ -1,4 +1,4 @@
-"""練習 5：Tool 錯誤處理 — Path B（Anthropic Claude）。
+"""練習 5：工具逾時了，怎麼辦？ — 雲端版（Anthropic Claude）。
 
 故意讓 fetch_weather 第一次回 error、第二次才成功。觀察 ReAct loop 怎麼把錯誤
 observation 交回 LLM、讓模型決定要 retry / 改 query / 放棄。錯誤回傳是
@@ -9,7 +9,7 @@ observation 交回 LLM、讓模型決定要 retry / 改 query / 放棄。錯誤�
     $env:ANTHROPIC_API_KEY = "your-key"
     python starter_anthropic.py
 
-預算：每次先保留 $0.05；實際費用依 token 數與累積 messages 計算。
+預算：每次先保留 $0.10；實際費用依 token 數與累積 messages 計算。
 Ollama 版本見 starter.py（API 費 $0）。
 """
 
@@ -113,4 +113,4 @@ if __name__ == "__main__":
     assert result["trace"][0]["obs"]["error"] == "network timeout"
     assert result["trace"][1]["obs"]["forecast"] == "rain"
     assert result["final"] is not None
-    print("Stage 3 exercise 5 starter check passed")
+    print("C1 exercise 5 starter check passed")

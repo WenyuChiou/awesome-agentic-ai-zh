@@ -1,16 +1,17 @@
 <div align="right">
-  <a href="./README.md">Traditional Chinese</a> | <a href="./README.zh-Hans.md">Simplified Chinese</a> | <strong>English</strong>
+  <a href="./README.md">繁體中文</a> | <a href="./README.zh-Hans.md">简体中文</a> | <strong>English</strong>
 </div>
 
-# Exercise 5: Type-Safe Agent (Pydantic AI structured output)
+# Exercise 5: Reject an answer in the wrong format (Pydantic AI)
 
-Pairs with [Stage 4 — Workflow Graphs & Agent Frameworks](../../../stages/04-agent-frameworks.en.md) Exercise 5.
-> 🎓 **How to use this**: First run the provided `starter.py` (`python starter.py`), then change exactly one small thing and run the existing test again: `python test.py`. If the test fails, undo or fix that one change and try again. You do not need to rename the file or rewrite the whole solution. See [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md) for the full method.
+Pairs with [C3 — Workflow Graphs & Agent Frameworks](../../../stages/04-agent-frameworks.en.md) Exercise 5.
+> 🎓 Open a terminal in the project folder `examples/stage-4/05-typed-agent`. Install the packages with the commands below. First run the offline test. Then change exactly one thing and run the existing test again. You do not need to rename the file or rewrite the whole solution. To see how a model answers, start the local model. [How to use this curriculum](../../../docs/HOW_TO_USE.en.md)
 
-> 📚 **Want the chapter-length version?** The starter in this folder is an illustrative build focused on the core pattern plus two SDK paths — it is not in-depth teaching material. Recommended for depth:
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ the most complete Chinese-language course out there — chapter by chapter, plus 16 production capabilities. **This exercise maps to hello-agents' structured output / type-safe chapter**
-> - [Pydantic AI official docs](https://ai.pydantic.dev/) + [Instructor library](https://github.com/567-labs/instructor) (another route to typed output)
-> - Full references in [Stage 4 Curated Projects](../../../stages/04-agent-frameworks.en.md#-curated-projects)
+> 📚 **Want to go deeper?** This folder shows only the main idea. For full chapters, continue with:
+>
+> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) — a chapter-by-chapter course in Chinese and English. **For another example, read Section 6.3: the werewolf game built with AgentScope makes every role answer in a fixed format**
+> - [Pydantic AI official docs](https://ai.pydantic.dev/) + [Instructor library](https://github.com/567-labs/instructor) (another library that makes a model answer in a set format)
+> - More resources: [C3 curated projects](../../../stages/04-agent-frameworks.en.md#-curated-projects)
 
 
 ## Task
@@ -20,45 +21,55 @@ How sure is the assistant about its answer? In this exercise it must return both
 ```python
 class AnswerWithConfidence(BaseModel):
     answer: str
-    confidence: float = Field(ge=0.0, le=1.0)  # runtime check
+    confidence: float = Field(ge=0.0, le=1.0)  # checked at run time: must be between 0 and 1
     sources: list[str]
 ```
 
-Pydantic AI puts **schema validation**—rules about data shape—into the program. If the LLM violates the schema, the framework can reject or retry it. This checks the shape; it **does not prove the answer is true**.
+Pydantic AI puts the **format check (schema validation)** into the program. If the model does not follow the format, the answer is rejected or the model is asked again. This checks only the format; it **does not prove the answer is true**.
 
-## How to run — two paths
+<a id="how-to-run--two-paths"></a>
+## How to run — two versions
 
 > ⚠️ **Give each exercise its own Python 3.11 `.venv`.** Do not mix this Pydantic requirement set with the CrewAI exercises.
 
-### Path A (default, free, local)
+<a id="path-a-default-free-local"></a>
+### Local version (default, free)
+
+Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
 
 ```powershell
-py -3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe test.py
 ollama pull qwen2.5:3b
-ollama serve
 .\.venv\Scripts\python.exe starter.py
 ```
 
 Budget: the model API costs **$0**. Local hardware, electricity, and retry time still have a cost.
 
-### Path B (Anthropic, compare a cloud result)
+<a id="path-b-anthropic-compare-a-cloud-result"></a>
+### Cloud version (Anthropic, for comparison)
 
 ```powershell
 $env:ANTHROPIC_API_KEY="sk-ant-..."
 .\.venv\Scripts\python.exe starter_anthropic.py
 ```
 
-Pinned default: `claude-haiku-4-5-20251001`. A request with 2,000 input + 1,000 output tokens costs `2,000 / 1,000,000 × $1 + 1,000 / 1,000,000 × $5 = $0.007`. Validation failure can cause a retry, so set a provider spend limit of **$0.05**.
+Pinned default: `claude-haiku-4-5-20251001`. A request with 2,000 input + 1,000 output tokens costs `2,000 / 1,000,000 × $1 + 1,000 / 1,000,000 × $5 = $0.007`. A wrong format may cause a retry, so first set your provider's spending limit to **$0.05**.
 
 <details markdown="1">
 <summary>macOS/Linux commands and verification information</summary>
 
 ```bash
-python3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 ./.venv/bin/python -m pip install -r requirements.txt
-export ANTHROPIC_API_KEY="sk-ant-..."
 ./.venv/bin/python test.py
+ollama pull qwen2.5:3b
+./.venv/bin/python starter.py
+
+# Only if you want to compare Claude
+export ANTHROPIC_API_KEY="sk-ant-..."
+./.venv/bin/python starter_anthropic.py
 ```
 
 Official sources: [Pydantic AI output](https://ai.pydantic.dev/output/) | [Pydantic AI testing](https://ai.pydantic.dev/testing/) | [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing)
@@ -69,52 +80,55 @@ Official sources: [Pydantic AI output](https://ai.pydantic.dev/output/) | [Pydan
 ## Validate the logic
 
 ```powershell
-.\.venv\Scripts\python.exe test.py # official TestModel + schema boundaries
-.\.venv\Scripts\python.exe test_anthropic.py # Anthropic setup + the same output contract
+.\.venv\Scripts\python.exe test.py # checks the format rules with the official TestModel
+.\.venv\Scripts\python.exe test_anthropic.py # cloud setup, same format rules
 ```
 
-`test.py` uses Pydantic AI's official `TestModel` and verifies that `AnswerWithConfidence` rejects out-of-range confidence, wrong types, blank answers, and empty sources. It makes no LLM call.
+`test.py` uses Pydantic AI's official `TestModel` in place of a real model, so it makes no API call. It checks that a wrong format is rejected, such as a confidence above 1, a wrong type, a blank answer or no sources.
 
-## Why type-safe agents matter
+<a id="why-type-safe-agents-matter"></a>
+## Why set a format for the answer
 
 ```
-Stage 3 Exercise 6: schema = JSON Schema in the prompt
-    LLM sees it, but what it returns is up to the LLM (may violate)
+C1 Exercise 6: the format is in the tool spec, for the model to read
+    The model can see it, but may not follow it
 
-Stage 4 Exercise 5: schema = Pydantic model in code
-    LLM violates → framework auto-raises → retry / fix
-    A successful output has passed runtime shape checks
-    Factual truth still needs a separate check
+C3 Exercise 5: the format is in the code, and the program checks it
+    Wrong format → rejected → the model is asked again
+    The answer you get in the end has the right format
+    Whether it is true still needs a separate check
 ```
 
-For production:
+In a real product, this is the difference:
 
-| Need | Prompt-only schema | Pydantic AI |
+| The model's answer | Format only in the prompt | With Pydantic AI |
 |---|---|---|
-| LLM drops a field | Your downstream code needs try/except | Auto-retry until conformant |
-| Wrong type (confidence="high") | Downstream crash | Pydantic ValidationError, retry |
-| Out of bound (confidence=1.5) | Downstream gets bad data | Reject, retry |
-| Extra fields | Depends on your parser | Handled by the Pydantic model's configuration |
+| A field is missing | Your code has to handle it | Retries automatically, up to the number you set |
+| Wrong type (`confidence="high"`) | Later code may crash | Rejected (`ValidationError`), then tried again |
+| Out of range (`confidence=1.5`) | Later code gets a wrong number | Rejected, then tried again |
+| Extra fields | Depends on how your code reads it | Depends on how the Pydantic format is set up |
 
-**Bottom line**: typed output is useful when downstream code needs fixed fields. Stage 3 Exercise 6 teaches schema design; this exercise turns a schema into a runtime contract and reminds you to add fact checking.
+**When to use it**: set a format when later code has to read fixed fields. C1 Exercise 6 shows how to write the spec; in this one, the program checks against it. Whether the content is true still needs checking.
 
 ## Core Pydantic AI concepts
 
-### Agent + output_type
+<a id="agent--output_type"></a>
+### Set the output format (`output_type`)
 
 ```python
 agent = Agent(
     model=...,
-    output_type=AnswerWithConfidence,   # ← force LLM into this shape
+    output_type=AnswerWithConfidence,   # ← the model must answer in this format
     system_prompt="..."
 )
 result = agent.run_sync(question)
-answer: AnswerWithConfidence = result.output   # validated object
+answer: AnswerWithConfidence = result.output   # already checked
 ```
 
-**Key**: the framework converts the Pydantic schema into structured-output instructions, validates the response, and retries according to your settings. A successful retry means the format passed—not that the content is true.
+**Key point**: the framework tells the model the format, checks the answer when it arrives, and retries as you set if it does not pass. A successful retry only means the format is right.
 
-### Field constraints
+<a id="field-constraints"></a>
+### Limit the range of a number (`Field`)
 
 ```python
 confidence: float = Field(ge=0.0, le=1.0, description="...")
@@ -122,32 +136,34 @@ confidence: float = Field(ge=0.0, le=1.0, description="...")
 
 `ge` means greater than or equal to, and `le` means less than or equal to. The `confidence` field accepts numbers from 0 to 1, including both 0 and 1. At `1.5`, Pydantic raises a `ValidationError`. This example allows up to 2 retries.
 
-### Auto-retry
+<a id="auto-retry"></a>
+### Retry when the format is wrong (`retries`)
 
 ```python
-Agent(..., retries=3)  # default 1, configurable
+Agent(..., retries=3)  # the default is 1; you can change it
 ```
 
-When Pydantic AI sees a ValidationError, it appends the error message back into the prompt and asks the LLM to retry.
+When the format is wrong, Pydantic AI hands the error message back to the model and asks it to answer again.
 
-## What to watch on each path
+<a id="what-to-watch-on-each-path"></a>
+## What to watch in each version
 
-| Observation | Anthropic Claude haiku | Ollama qwen2.5:3b |
+| What to check | Anthropic Claude haiku | Ollama qwen2.5:3b |
 |---|---|---|
-| First-attempt schema pass | Measure with the same cases | Measure with the same cases |
-| Retry count | Record the actual result | Record the actual result |
-| Confidence bounds | Enforced by Pydantic | Enforced by Pydantic |
-| Sources is a list | Enforced by Pydantic | Enforced by Pydantic |
+| Right format on the first try | Test with the same questions | Test with the same questions |
+| Number of retries | Write down the real number | Write down the real number |
+| Confidence is between 0 and 1 | Checked by Pydantic | Checked by Pydantic |
+| Sources are a list | Checked by Pydantic | Checked by Pydantic |
 | Cost | Depends on tokens and retries | Model API $0 |
 
-**Teaching point**: when comparing models, record pass rate, retries, latency, and cost together. Do not look only at per-token price, and do not assume a larger model is always cheaper.
+**The point of this exercise**: when you compare models, look at the pass rate, retries, waiting time and cost together. Do not look only at the price per token, and do not assume a larger model saves money just because it retries less.
 
 ## Common pitfalls
 
-- **`output_type` too complex**: deep nesting is harder to generate and maintain. Start with the minimum fields, then use evaluations to decide whether to split it
-- **Missing `description`**: `Field(...)` without `description=` leaves the LLM guessing what the field is for
-- **`retries=0`**: failure raises immediately. Choose a bounded retry count from your cost, latency, and failure patterns
-- **Small model + deep nesting**: qwen2.5:3b may retry many times and still fail. Upgrade or flatten
+- **The format is too complex**: the more layers it has, the harder it is for the model to fill in and for you to maintain. Start with the fewest fields, test, then decide whether to split it
+- **No `description`**: without `description=` in `Field(...)`, the model does not know what the field is for and is more likely to fill it in wrong
+- **`retries=0`**: the first wrong format raises an error right away. Choose the number of retries by how much money and time you can spend, but always set a limit
+- **A small model with a complex format**: qwen2.5:3b may retry several times and still fail. Use a larger model or simplify the format
 
 ## Want smarter answers?
 
@@ -156,9 +172,11 @@ $env:MODEL="claude-sonnet-5"; .\.venv\Scripts\python.exe starter_anthropic.py
 $env:MODEL="qwen2.5:7b"; .\.venv\Scripts\python.exe starter.py
 ```
 
+`MODEL` stays set in this terminal. To go back to the default, run `Remove-Item Env:MODEL`. On macOS or Linux, set it with `export MODEL="qwen2.5:7b"` and clear it with `unset MODEL`.
+
 ## Extensions
 
-- **Add tools**: Pydantic AI agents can have tools + structured output simultaneously via `@agent.tool`
-- **Stream typed output**: `agent.run_stream(...)` validates as it streams
-- **Cross-model comparison**: run the same schema across Claude / GPT / Gemini / local models; compare pass rate, retries, and cost
-- **Production wiring**: Pydantic AI integrates with FastAPI; a validated output can become an API response model
+- **Add tools**: put `@agent.tool` above a function, and the agent can use it first and then answer in the set format
+- **Check while it runs**: use `agent.run_stream(...)`
+- **Compare models**: run the same format on Claude, GPT, Gemini and a local model, then compare the pass rate, retries and cost
+- **Build a web service**: with FastAPI, an answer that passed the check can be used directly as the API response

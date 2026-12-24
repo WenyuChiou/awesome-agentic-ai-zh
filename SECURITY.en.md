@@ -4,11 +4,11 @@
 
 This repo is a **curated learning roadmap** (mainly Markdown learning materials plus a small amount of example code), not a software product that gets deployed. Even so, several categories of security issues are still worth reporting, especially because this material teaches readers to **actually run agents / MCP / tool-use**.
 
-## Supported Scope
+## Supported scope
 
 This project uses **rolling maintenance**: the supported scope is the latest state of the `main` branch. Versioned tags (`vYYYY.MM.DD[-N]`, used for citation via [`CITATION.cff`](CITATION.cff)) are **content snapshots** and are not patched retroactively - reported issues are fixed on `main`, and no fix release is cut for an older tag.
 
-## What Counts as a Security Issue
+## What counts as a security issue
 
 Please report the following:
 
@@ -19,7 +19,7 @@ Please report the following:
 
 **Not in scope** for this repo's security policy: vulnerabilities in third-party projects **themselves**. Please report those directly to the upstream project maintainers, and you may also open an issue to remind us to label or remove that entry.
 
-## How to Report
+## How to report
 
 **Please do not post exploitable details in a public issue.**
 
@@ -28,7 +28,7 @@ Please report the following:
 
 When reporting, please include as much as possible: affected files / links, a description of the issue, the possible impact, and (if any) suggested fixes.
 
-## Response Timeline
+## Response timeline
 
 This is a community-maintained educational project with no SLA, but we will handle reports as quickly as possible. In general:
 

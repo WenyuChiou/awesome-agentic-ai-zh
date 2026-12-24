@@ -4,30 +4,37 @@
 
 # `examples/` — 可以直接运行的小练习
 
-> [← 回主路线 README](../README.zh-Hans.md)
+> [← 回到主路线](../README.zh-Hans.md)
 
 <!-- freshness: canonical=examples/README.md; verified_on=2026-12-16; scope=example-inventory,local-model-tags,download-sizes,sdk-entry-points; max_age_days=90 -->
 
 在章节里读过一个观念，来这里动手试一次。先挑一题，从它的 README 开始。只装这题需要的工具就好。
 
-> **云端范例兼容性**：范例保留 Haiku 4.5 兼容性基准。使用云端前先看该题预算；换新模型不能只改型号。离线测试不代表真实模型质量。
+> **云端示例兼容性**：示例保留 Haiku 4.5 兼容性基准。使用云端前先看该题预算；换新模型不能只改型号。离线测试不代表真实模型质量。
 
 <details markdown="1">
 <summary>改用 Haiku 5.5 前要检查什么</summary>
 
-**云端范例兼容性**：现有 Anthropic 范例刻意保留 **Haiku 4.5 兼容性基准**，不代表最新或最低价模型。改用固定 ID `claude-haiku-5-5` 前，先按 [Haiku 5.5 迁移指南](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide) 调整程序，不能只换 model ID：处理默认 adaptive thinking（自适应思考）、按 `type == "text"` 提取文字、移除 `temperature`／`top_p`／`top_k`，并重新计算 tokens、输出上限与预算。工具循环须原样保留 thinking 区块并只追加历史；离线测试通过不代表已验证真实模型质量。
+**想换成 Haiku 5.5？** 示例先用 **Haiku 4.5**，它是兼容性基准，不代表最新或最低价的型号。新型号的固定 ID 是 `claude-haiku-5-5`。不能只换 ID，先看 [Haiku 5.5 迁移指南](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide)，再改这几处。
+
+- 它默认会先思考（adaptive thinking，自适应思考）。只取 `type == "text"` 的内容当回答。
+- 去掉 `temperature`、`top_p`、`top_k`。
+- 重新计算词元（tokens）、输出上限和预算。
+- 有工具的循环，要原样保留 thinking 区块，历史只往后加。
+
+离线测试通过，不代表真的模型也答得好。
 
 </details>
 
-## 📌 先分清五个词
+## 🧩 先分清五个词
 
 <div align="center" markdown="1">
 
 | 核心词 | 通俗解释 | 正确意思 |
 |:---|:---|:---|
-| **Example（范例）** | 已经拼好的小积木 | 可以直接运行、观察结果的示范程序 |
-| **Starter（起始程序）** | 留几块给你自己拼 | 练习用的最小程序入口，通常是 `starter.py` |
-| **Path（路径）** | 到同一个终点的不同道路 | 本项目用 Path A／B／C 表示不同运行方式 |
+| **Example（示例）** | 一盒配好的积木 | 一个文件夹，里面有说明、程序和测试 |
+| **Starter（起始程序）** | 盒子里先拼好的那一座 | 可以直接运行的一小段程序，通常是 `starter.py`。先跑一次，再改一个地方 |
+| **本地版／云端版** | 同一题的两种跑法 | 本地版用你电脑上的模型，云端版用云端模型 |
 | **Mock（模拟答案）** | 先用玩具电话练习 | 不连接真实模型，先检查程序逻辑 |
 | **Live call（真实调用）** | 真的把电话打出去 | 连接本地或云端模型，结果、时间和费用都可能变化 |
 
@@ -40,15 +47,18 @@
 - 从 Stage 索引找到正确文件夹，不用猜文件名。
 - 看懂测试结果、diff 和限制，不把“有输出”误认为“已经正确”。
 
-## 📚 必读阅读
+<a id="-必读阅读"></a>
+## 📚 必修阅读
 
-1. [安装与环境设置](../resources/setup-guide.zh-Hans.md)：先让 Python、Git 和所选模型路径能工作。
-2. [Stage 1：LLM 基础](../stages/01-llm-basics.zh-Hans.md)：选择模型、看费用并理解 Context。
-3. [CLI Agents 指南](../resources/cli-agents-guide.zh-Hans.md)：分清 Coding Agent、Router 和 Local Runtime。
+1. [安装与环境设置](../resources/setup-guide.zh-Hans.md)：先让 Python、Git 和你选的模型能用。
+2. [Stage 1：认识语言模型](../stages/01-llm-basics.zh-Hans.md)：选择模型、看费用并理解 Context。
+3. [CLI 助手指南](../resources/cli-agents-guide.zh-Hans.md)：分清 Coding Agent、Router 和 Local Runtime。
 
-## 🛠 第一次运行：先跑不花模型费用的测试
+<a id="first-run"></a>
+<a id="-第一次运行先跑不花模型费用的测试"></a>
+## 🛠 第一次运行：先跑不花模型费的测试
 
-从项目根目录打开终端。下面的示例有完整的 `test.py`，先运行这三行。
+从项目最外层打开终端。下面的示例有完整的 `test.py`，先运行这三行。按设置指南用 `uv` 装 Python 的话，要先[建立并激活虚拟环境](../resources/setup-guide.zh-Hans.md#stage-3)。
 
 ```powershell
 cd examples/stage-3/01-function-calling
@@ -58,22 +68,22 @@ python test.py
 
 测试通过，说明程序能处理这些固定案例。模型会怎么回答，还要实际试一次。
 
-**Track A／B** 是你想学什么。**Path A／B** 是模型在哪里运行。选 Track B 自己做工具，也可以用本地 Ollama（Path A）。想比较云端模型的回答，再用云端 API（Path B）。
+大多数题目有两种跑法。**本地版**用你电脑上的 Ollama，**云端版**用云端 API。建议先跑本地版，想比较云端模型的回答，再跑云端版。
 
 <div align="center" markdown="1">
 
-| 路径 | 谁真的生成答案 | 先做什么 | 适合什么时候 |
+| 怎么运行 | 谁真的生成答案 | 先做什么 | 适合什么时候 |
 |:---|:---|:---|:---|
-| **Path C：Mock** | 固定的假答案 | `python test.py` | 第一步；先找程序错误 |
-| **Path A：Ollama** | 你电脑上的模型 | 安装 Ollama、pull 题目指定的模型 | 练习真实模型行为，不产生供应商模型 API 账单 |
-| **Path B：Anthropic** | Anthropic 云端模型 | 设置 `ANTHROPIC_API_KEY` | 想用同一道题比较云端质量时 |
+| **离线测试（Mock）** | 固定的假答案 | `python test.py` | 第一步；先找程序错误 |
+| **本地版：Ollama** | 你电脑上的模型 | 安装 Ollama、pull 题目指定的模型 | 练习真实模型行为，不产生供应商模型 API 账单 |
+| **云端版：Anthropic** | Anthropic 云端模型 | 设置 `ANTHROPIC_API_KEY` | 想用同一道题比较云端质量时 |
 
 </div>
 
 <details markdown="1">
-<summary>展开 Path A／B 的完整命令、环境和费用提醒</summary>
+<summary>展开本地版和云端版的完整命令、环境和费用提醒</summary>
 
-### Path A：Ollama
+<a id="path-aollama"></a><a id="本地版ollama"></a>**本地版：Ollama**
 
 先打开 Ollama。如果用命令启动服务，在另一个终端运行 `ollama serve` 并保持开启。回到刚才运行测试的终端，执行下面两行。
 
@@ -84,7 +94,7 @@ python starter.py
 
 本地运行不会产生供应商模型 API 账单，但仍会使用下载空间、内存、电力和时间。文件、log 和工具权限仍要保护。
 
-### Path B：Anthropic API
+<a id="path-banthropic-api"></a><a id="云端版anthropic-api"></a>**云端版：Anthropic API**
 
 先确认预算。等 PowerShell 提示输入时再粘贴练习用的密钥，避免写入命令历史。
 
@@ -93,11 +103,14 @@ $env:ANTHROPIC_API_KEY = [System.Net.NetworkCredential]::new("", (Read-Host "ANT
 python starter_anthropic.py
 ```
 
+macOS／Linux 把第一行换成 `read -s ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY`，粘贴密钥再按 Enter。屏幕不会显示你粘贴的字。
+
 云端调用可能使用额度或产生费用。运行前查看当天官方 pricing／usage 页面，设置自己能接受的上限；不要把 key 写进程序或 commit。
 
 </details>
 
-## 🧭 根据 Stage 找范例
+<a id="-根据-stage-找范例"></a>
+## 🧭 根据 Stage 找示例
 
 这里只列实际存在的文件夹；短练习仍会直接放在 Stage 章节中。
 
@@ -105,14 +118,14 @@ python starter_anthropic.py
 
 | Stage | 这一关在学什么 | 可运行文件夹 |
 |:---|:---|:---|
-| [Stage 1](../stages/01-llm-basics.zh-Hans.md) | LLM 基础和错误处理 | `stage-1/`：2 个 |
-| [Stage 2](../stages/02-prompt-engineering.zh-Hans.md) | Prompt 设计和小型评测循环 | `stage-2/`：1 个 |
-| [Stage 3](../stages/03-tool-use-and-hello-agent.zh-Hans.md) | **工具使用与第一个 Agent Loop** | `stage-3/`：6 个 |
-| [Stage 4](../stages/04-agent-frameworks.zh-Hans.md) | **Workflow Graph 与 Agent 框架** | `stage-4/`：5 个；各自使用独立的 Python 3.11 环境 |
-| [Stage 5](../stages/05-claude-code-ecosystem.zh-Hans.md) | Claude Code 生态和 Skill | `stage-5/`：1 个；其余是章节内练习 |
-| [Stage 6](../stages/06-memory-rag.zh-Hans.md) | Embedding、RAG 和 Memory | `stage-6/`：5 个 |
-| [Stage 7](../stages/07-multi-agent-production.zh-Hans.md) | **Agent Production Engineering** | `stage-7/`：6 个；核心顺序是 Eval → Observability → Safe Execution → Deploy |
-| [Track A1–A3](../tracks/cli/A1-cli-intro.zh-Hans.md) | CLI 工作流 | 章节内练习；没有 `examples/track-a/` |
+| [Stage 1](../stages/01-llm-basics.zh-Hans.md) | 认识语言模型、处理错误 | `stage-1/`：2 个 |
+| [Stage 2](../stages/02-prompt-engineering.zh-Hans.md) | 提示词设计和小型评测循环 | `stage-2/`：1 个 |
+| [C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md) | **工具使用与第一个 Agent Loop** | `stage-3/`：6 个 |
+| [C3](../stages/04-agent-frameworks.zh-Hans.md) | **Workflow Graph 与 Agent 框架** | `stage-4/`：5 个；各用自己的 Python 3.11 环境 |
+| [B4](../stages/05-claude-code-ecosystem.zh-Hans.md) | 接工具、Claude Code 零件与 Skill | `stage-5/`：1 个；其余是章内练习 |
+| [C2](../stages/06-memory-rag.zh-Hans.md) | Embedding、RAG 与 Memory | `stage-6/`：5 个 |
+| [C4](../stages/07-multi-agent-production.zh-Hans.md) | **Agent Production Engineering** | `stage-7/`：6 个；核心顺序是 Eval → Observability → Safe Execution → Deploy |
+| [B1–B5](../tracks/cli/A1-cli-intro.zh-Hans.md) | CLI 工作流 | 章内练习，用同一份[买菜清单](shopping-list/shopping-list.zh-Hans.zip) |
 
 </div>
 
@@ -125,12 +138,12 @@ python starter_anthropic.py
 | 范围 | 默认 tag | 官方显示下载大小 | 为什么 |
 |:---|:---|---:|:---|
 | Stage 1–2 | [`gemma4:e4b`](https://ollama.com/library/gemma4:e4b) | 9.5 GB | 纯对话和 Prompt 练习 |
-| Stage 3–6 | [`qwen2.5:3b`](https://ollama.com/library/qwen2.5:3b) | 1.9 GB | 当前范例的工具调用练习默认值 |
-| Stage 7 | [`qwen3.5:4b`](https://ollama.com/library/qwen3.5:4b) | 4.0 GB | 评测、观测和部署的模型路径；`06-safe-execution` 不需要模型 |
+| C1–C3 | [`qwen2.5:3b`](https://ollama.com/library/qwen2.5:3b) | 1.9 GB | 目前示例的工具调用练习默认 |
+| C4 | [`qwen3.5:4b`](https://ollama.com/library/qwen3.5:4b) | 4.0 GB | 评测、观测与部署；`06-safe-execution` 不需要模型 |
 
 </div>
 
-**Stage 6 前三题**练习文本向量、检索和切分，第 4 题才用语言模型生成答案。第 1 题的 Path B 用 OpenAI 向量 API，请先看该题的密钥和费用说明。
+**C2 前三题**练习文字向量、检索与切分，第 4 题才用语言模型生成答案。第 1 题的云端版用 OpenAI 向量 API，请先看该题的密钥和费用说明。
 
 完整的现行模型、价格、Context 和替代方案只在 [Stage 1](../stages/01-llm-basics.zh-Hans.md) 维护，避免两个页面讲成不同版本。
 
@@ -142,23 +155,23 @@ python starter_anthropic.py
 
 | 形状 | 实际文件夹 | 你会看到什么 |
 |:---|:---|:---|
-| 标准双路径 | 大多数 Python 练习 | `starter.py`、`starter_anthropic.py`、两个离线测试、三语 README、`requirements.txt` |
-| Provider 切换 | `stage-1/04-cross-provider/` | 只用 OpenAI-compatible client 比较 endpoint，所以只有 `starter.py` 和 `test.py` |
+| 本地版＋云端版 | 大多数 Python 练习 | `starter.py`、`starter_anthropic.py`、两个离线测试、三语 README、`requirements.txt` |
+| Provider 切换 | `stage-1/04-cross-provider/` | 三家各用自己的 SDK，一个文件比完，所以只有 `starter.py` 和 `test.py` |
 | Schema 好坏比较 | `stage-3/06-schema-design/` | `starter_bad*` 和 `starter_good*`，不是普通 starter 文件名 |
-| Framework／部署加项 | `stage-4/01-same-agent-two-frameworks/`<br>`stage-4/04-codeact-vs-json-tool/`<br>`stage-7/05-deploy/` | 在标准双路径外，再加入 CrewAI、Docker smoke test 或 `Dockerfile` |
+| Framework／部署加项 | `stage-4/01-same-agent-two-frameworks/`<br>`stage-4/04-codeact-vs-json-tool/`<br>`stage-7/05-deploy/` | 在本地版和云端版之外，再加入 CrewAI、Docker smoke test 或 `Dockerfile` |
 | Safe Execution | `stage-7/06-safe-execution/` | 只有 `starter.py`、`test.py` 与三语 README；用本机 JSON 假动作教 approval、checkpoint、resume 与 idempotency，不调用模型 |
 | Skill 包 | `stage-5/tool-calling-tutor/` | `SKILL.md`、references、translations 和三语 README；它不是 Python starter 项目 |
 
 </div>
 
-设计底线：每个 Python 练习都要能用离线测试检查固定逻辑；Skill 包由 repository 结构测试检查。starter 保持小；环境变量只放假 key 范例；真实模型行为用固定 eval 核对；不要关闭必要 hook 或 approval。
+设计底线：每个 Python 练习都要能用离线测试检查固定逻辑；Skill 包由 repository 结构测试检查。starter 保持小；环境变量只放假 key 示例；真实模型行为用固定 eval 核对；不要关闭必要 hook 或 approval。
 
 <details markdown="1">
 <summary>展开 Windows 编码、贡献规则和故障排查</summary>
 
 - Windows 的 `starter.py`／`test.py` 需要把 stdout 设置为 UTF-8，避免 cp950 无法输出中文或 emoji。
 - 一个 starter 原则上不超过 80 LOC；更深入的完整教学改为链接官方文档或 canonical tutorial。
-- 无法运行时，先记录文件夹、Python 版本、完整错误、运行命令和使用的 Path，再开 issue。
+- 无法运行时，先记录文件夹、Python 版本、完整错误、运行命令，还有你跑的是本地版还是云端版，再开 issue。
 - 不要上传真实 API key、`.env`、私人数据或模型回复 log。
 
 </details>
@@ -169,7 +182,7 @@ python starter_anthropic.py
 
 <div class="reader-reference-table" role="region" tabindex="0" aria-label="精选学习资源">
 <table align="center">
-<thead><tr><th>分类</th><th>资源</th><th>先学什么</th><th>评分</th></tr></thead>
+<thead><tr><th scope="col">分类</th><th scope="col">资源</th><th scope="col">先学什么</th><th scope="col">评分</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">模型运行</th><td><a href="https://github.com/ollama/ollama">ollama</a></td><td>先在本地运行一个模型，再让 starter 调用它</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/vllm-project/vllm">vllm</a></td><td>需要服务器级吞吐量时再学</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
@@ -189,8 +202,8 @@ python starter_anthropic.py
 
 - [ ] 我能从 Stage 索引找到一个实际存在的文件夹。
 - [ ] 我先跑 Mock，再决定要不要做 Live call。
-- [ ] 我知道 OpenRouter 是 Router、Ollama 是 Local Runtime、OpenCode／Pi 是 Coding Agent。
+- [ ] 我知道 Ollama 在我的电脑上运行模型，云端 API 在服务商那边运行。
 - [ ] 我没有把 key 或私人数据写进 repo。
 - [ ] 我用测试和 diff 判断结果，不只看“程序有输出”。
 
-<small>范例目录、模型 tag 与官方入口核查：2026-12-16 UTC。</small>
+<small>示例目录、模型 tag 与官方入口核查：2026-12-16 UTC。</small>

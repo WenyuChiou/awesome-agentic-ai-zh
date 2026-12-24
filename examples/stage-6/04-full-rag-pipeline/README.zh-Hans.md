@@ -2,9 +2,9 @@
   <a href="./README.md">繁體中文</a> | <strong>简体中文</strong> | <a href="./README.en.md">English</a>
 </div>
 
-# 练习 4：把完整 RAG 接起来
+# 练习 4：先找资料，再请模型回答（RAG）
 
-← 回到 [Stage 6 — Memory & RAG](../../../stages/06-memory-rag.zh-Hans.md#练习-4完整-rag-流水线)
+← 回到 [C2 — 查资料、记偏好](../../../stages/06-memory-rag.zh-Hans.md#练习-4完整-rag-流水线)
 
 **RAG（Retrieval-Augmented Generation，检索增强生成）** 会先找数据，再让模型看着数据回答。它像开卷考试：先翻到对的页，再作答。
 
@@ -31,27 +31,33 @@
 - ★★★★★ [LangChain RAG 官方教程](https://docs.langchain.com/oss/python/langchain/rag)：比较 two-step 与 agentic RAG。
 - ★★★★☆ [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)：较完整的 RAG 流水线教材。
 
-<sub>资料查核：2026-08-30 UTC。</sub>
+<sub>资料核查：2026-08-30 UTC。</sub>
 
-## ▶️ Path A（Ollama、本机免费）
+<a id="-path-aollama本机免费"></a>
+## ▶️ 本地版（Ollama、免费）
+
+在项目最外层打开终端，先[激活 `.venv`](../../../resources/setup-guide.zh-Hans.md#stage-3)，再输入 `cd examples/stage-6/04-full-rag-pipeline`。接着粘贴命令。
+
+先打开 Ollama。需要手动启动时，**另开一个终端**运行 `ollama serve`，让那个窗口保持打开，再回到原来的窗口。
 
 ```powershell
 pip install -r requirements.txt
 ollama pull qwen2.5:3b
-ollama serve
 python starter.py
 ```
 
 模型在本机执行，API 费用是 **$0**。
 
 <details markdown="1">
-<summary>Path B（Anthropic）</summary>
+<summary>云端版（Anthropic）</summary>
 
 ```powershell
 pip install -r requirements.txt
 $env:ANTHROPIC_API_KEY = Read-Host "Anthropic API key"
 python starter_anthropic.py
 ```
+
+一行一行运行。macOS／Linux 把第二行换成 `read -s ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY`，粘贴密钥再按 Enter。屏幕不会显示你粘贴的字，这是正常的。
 
 默认模型是 `claude-haiku-4-5`。现行标准价格为每百万输入 token **$1**、输出 token **$5**；实际费用依 token 用量计算：
 
@@ -60,11 +66,13 @@ python starter_anthropic.py
      + 输出 token ÷ 1,000,000 × 5
 ```
 
-执行前请再看 [Anthropic 官方价格页](https://platform.claude.com/docs/en/about-claude/pricing)，并设定小额使用上限。
+执行前请再看 [Anthropic 官方价格页](https://platform.claude.com/docs/en/about-claude/pricing)，并设置小额使用上限。
+
+<small>价格核查 · 2026-12-23 UTC</small>
 
 </details>
 
-**Stage 06 总预算**：五个 Path A 全部跑完，API 费用仍是 **$0**（不含下载、磁盘与电费）。选跑云端 Path 时，费用依 embedding／输入／输出 token 实际用量计算；先设小额账户上限，成功跑一次就停。
+**C2 总预算**：五题的本地版全部跑完，API 费用仍是 **$0**（不含下载、磁盘空间与电费）。选跑云端版时，费用依 embedding／输入／输出 token 实际用量计算；先设小额账户上限，成功跑一次就停。
 
 ## ✅ 不连 API 的完整检查
 
@@ -87,7 +95,7 @@ contexts = retrieve(collection, query, top_k=2)
 answer = generate(query, contexts)
 ```
 
-| 步骤 | 主要设定 | 出错时会看到什么 |
+| 步骤 | 主要设置 | 出错时会看到什么 |
 |---|---|---|
 | **Chunk** | size、overlap、文档结构 | 正确句子被切断 |
 | **Embed / index** | embedding model、数据更新 | 新数据找不到 |
@@ -113,4 +121,4 @@ answer = generate(query, contexts)
 
 </details>
 
-下一步：把外部文档换成用户过去说过的事，完成 [练习 5：Long-term Memory](../05-long-term-memory/README.zh-Hans.md)。
+下一步：到[练习 5：记住一项偏好](../05-long-term-memory/README.zh-Hans.md)，把外部文档换成用户说过的事。

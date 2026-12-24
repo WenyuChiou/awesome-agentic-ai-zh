@@ -1,6 +1,6 @@
-"""Stage 6 練習 2：Vector DB — Path B 概念展示。
+"""C2 練習 2：存進向量資料庫，按意思找 — 選用版概念展示。
 
-Chroma 本身是本機 vector DB、不依賴 LLM provider。Path B 跟 Path A 跑出來一樣。
+Chroma 本身是本機 vector DB、不依賴 LLM provider。選用版跟本機版跑出來一樣。
 RAG 流水線裡的 LLM 步驟（generation）會在練習 4 才出現——這題只測 retrieval。
 
 要切 cloud-grade embedding（OpenAI / Voyage）見 starter.py 註解：
@@ -17,7 +17,7 @@ if hasattr(sys.stdout, "reconfigure"):
 from starter import DOCS, build_collection, index_docs, semantic_query
 
 if __name__ == "__main__":
-    print("ℹ️ Vector DB（Chroma）跨 LLM provider 一致。Path A == Path B。")
+    print("ℹ️ Vector DB（Chroma）跨 LLM provider 一致，選用版跟本機版的結果相同。")
     print("   Cloud embedding 替換在 build_collection() 註解、不必跑 LLM。\n")
     collection = build_collection()
     index_docs(collection, DOCS)

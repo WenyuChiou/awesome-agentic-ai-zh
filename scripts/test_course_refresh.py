@@ -26,7 +26,7 @@ NVIDIA_URL = "https://docs.api.nvidia.com/nim/reference/llm-apis"
 STALE_NVIDIA_URL = "https://docs.api.nvidia.com/nim/re/reference/llm-apis"
 COURSE_PAIRS = (
     ("https://huggingface.co/learn/agents-course", "⭐⭐⭐⭐⭐"),
-    ("https://github.com/microsoft/ai-agents-for-beginners", "⭐⭐⭐⭐⭐"),
+    ("https://github.com/microsoft/ai-agents-for-beginners", "⭐⭐⭐⭐"),
     ("https://github.com/datawhalechina/hello-agents", "⭐⭐⭐⭐⭐"),
     ("https://www.deeplearning.ai/courses/agentic-ai", "⭐⭐⭐⭐⭐"),
     ("https://academy.claude.com/", "⭐⭐⭐⭐"),
@@ -52,6 +52,7 @@ def _text(path: Path) -> str:
 
 
 def _course_table(text: str) -> str:
+    text = text.split("## 🎯", 1)[1]
     tables = re.findall(r"<table align=\"center\">.*?</table>", text, flags=re.DOTALL)
     assert len(tables) == 1
     return tables[0]

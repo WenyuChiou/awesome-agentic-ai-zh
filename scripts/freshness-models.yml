@@ -14,34 +14,43 @@ stage01_fact_pack:
   verified_on: '2026-12-20'
   provider_updates:
     claude_fable_mythos: '2026-11-09'
+    claude_opus_sonnet_56: '2026-12-22'
     gpt: '2026-11-19'
     gpt_astra63: '2026-12-19'
-    kimi: '2026-10-26'
+    kimi: '2026-12-21'
+    llama: '2026-12-21'
+    phi: '2026-12-21'
+    grok: '2026-12-21'
+    yi: '2026-12-21'
     gemini: '2026-10-29'
     gemini_hydrogen: '2026-11-15'
     gemini_helium: '2026-12-19'
     gemini_live_1: '2026-12-19'
+    gemini_live_duplex_1: '2026-12-21'
+    gemini_flash_lite_35: '2026-12-21'
     gemini_argon_routing: '2026-12-19'
     gemini_carbon: '2026-11-19'
     gemini_neon: '2026-11-19'
     gemini_deprecation_and_voice: '2026-12-03'
     anthropic: '2026-10-08'
-    gemma4: '2026-12-20'
+    gemma4: '2026-12-21'
     hunyuan: '2026-12-20'
     gemini_flash38: '2026-12-20'
     typesafe_jev: '2026-12-20'
-    muse: '2026-12-20'
+    muse: '2026-12-21'
     minimax: '2026-12-20'
     qwen4_open_weights: '2026-12-11'
-    glm54_public_api: '2026-12-11'
-    mistral: '2026-12-20'
+    glm54_public_api: '2026-12-21'
+    mistral: '2026-12-21'
     mistral_large4: '2026-11-25'
-    gpt_features: '2026-10-15'
+    gpt_features: '2026-12-21'
     deepseek: '2026-12-20'
     gpt_decisions: '2026-10-23'
     cloudflare_clef: '2026-10-23'
   scope: ['models', 'pricing', 'availability', 'deprecations', 'model-lifecycle']
   official_sources:
+    gemini_live_duplex_1: 'https://aistudio.google.com/docs/models/gemini-live-duplex-1'
+    gemini_flash_lite_35: 'https://aistudio.google.com/docs/models/gemini-3.5-flash-lite'
     gemini_helium_model: 'https://aistudio.google.com/docs/models/gemini-helium'
     muse_retirement: 'https://dev.meta.ai/help/policies-and-privacy/contributor-tier'
     glimmer15: 'https://dev.meta.ai/docs/muse-glimmer'
@@ -57,6 +66,8 @@ stage01_fact_pack:
     gemini_argon_routing: 'https://aistudio.google.com/docs/changelog#12-15-2026'
     gemini_helium_app: 'https://antigravity.google/blog/gemini-helium-in-google-antigravity/'
     gemini_live_1: 'https://aistudio.google.com/docs/changelog#12-16-2026'
+    gemini_live_duplex_1_pricing: 'https://aistudio.google.com/docs/pricing#gemini-live-duplex-1'
+    gemini_flash_lite_35_pricing: 'https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite'
     gemini_live_1_pricing: 'https://aistudio.google.com/docs/pricing#gemini-live-1'
     gemini_hydrogen: 'https://aistudio.google.com/docs/models/gemini-4-hydrogen'
     gemini_hydrogen_pricing: 'https://aistudio.google.com/docs/pricing#gemini-4-hydrogen'
@@ -65,12 +76,13 @@ stage01_fact_pack:
     openai_model_development: 'https://openai.com/policies/how-chatgpt-and-our-foundation-models-are-developed/'
     google_llm_tuning: 'https://developers.google.com/machine-learning/crash-course/llm/tuning'
     claude: 'https://platform.claude.com/docs/en/models/fable-5-2/overview'
-    claude_opus: 'https://platform.claude.com/docs/en/models/opus-5-5/overview'
-    claude_sonnet: 'https://platform.claude.com/docs/en/models/sonnet-5-5/overview'
+    claude_opus: 'https://platform.claude.com/docs/en/models/opus-5-6/overview'
+    claude_sonnet: 'https://platform.claude.com/docs/en/models/sonnet-5-6/overview'
     claude_haiku: 'https://platform.claude.com/docs/en/models/haiku-5-5/overview'
     claude_haiku_migration: 'https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide'
     claude_haiku_release: 'https://www.anthropic.com/claude-haiku-5-5'
-    claude_sonnet_migration: 'https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide'
+    claude_opus_migration: 'https://platform.claude.com/docs/en/models/opus-5-6/migration-guide'
+    claude_sonnet_migration: 'https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide'
     gpt: 'https://developers.openai.com/api/docs/models/gpt-6.2-astra'
     gpt_astra63: 'https://developers.openai.com/api/docs/models/gpt-6.3-astra'
     gpt_astra63_launch: 'https://openai.com/index/introducing-gpt-6-3-astra/'
@@ -119,16 +131,21 @@ stage01_fact_pack:
     glm: 'https://docs.z.ai/guides/llm/glm-5.3'
     yi: 'https://github.com/01-ai/Yi'
     llama: 'https://dev.meta.ai/llama'
+    llama4_instruct: 'https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct'
+    llama33_instruct: 'https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct'
+    phi4_14b: 'https://huggingface.co/microsoft/phi-4'
+    phi4_mini: 'https://huggingface.co/microsoft/Phi-4-mini-instruct'
     muse: 'https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B'
     muse_spark: 'https://dev.meta.ai/docs/models'
     muse_wonder: 'https://dev.meta.ai/docs/models'
-    grok: 'https://docs.x.ai/developers/models/grok-4.7'
+    grok: 'https://docs.grok.com/developers/models/grok-4.7'
     mimo: 'https://mimo.mi.com/models/en-US/mimo-v2.6-pro'
     gemma: 'https://ai.google.dev/gemma/docs/core'
     mistral: 'https://docs.mistral.ai/models'
     mistral_large4: 'https://docs.mistral.ai/models/mistral-large-4'
     mistral_large4_weights_release: 'https://mistral.ai/news/mistral-large-4-oss/'
     mistral_large4_weights: 'https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B'
+    mistral_large3: 'https://docs.mistral.ai/models/mistral-large-3-25-12'
     mistral_medium35: 'https://docs.mistral.ai/models/mistral-medium-3-5-26-04'
     mistral_small4: 'https://docs.mistral.ai/models/mistral-small-4-0-26-03'
     mistral_releases: 'https://docs.mistral.ai/resources/release-notes'
@@ -147,7 +164,7 @@ stage01_fact_pack:
     deepseek: 'https://api-docs.deepseek.com/quick_start/pricing/'
     muse_spark: 'https://dev.meta.ai/docs/pricing-rate-limits'
     mistral_large4: 'https://docs.mistral.ai/models/mistral-large-4'
-    grok: 'https://docs.x.ai/developers/pricing'
+    grok: 'https://docs.grok.com/developers/pricing'
     mimo: 'https://mimo.mi.com/models/en-US/mimo-v2.6-pro'
   model_updates:
     gemini_helium:
@@ -234,6 +251,67 @@ knowledge_worker_product_updates:
     official_source: 'https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent'
     status: 'Phased global rollout since 2026-12-09; personal and team minis remain in preview'
 
+stage03_tools_and_skills_fact_pack:
+  canonical: 'stages/tools-and-skills.md'
+  verified_on: '2026-12-22'
+  scope: ['skills', 'connectors', 'mcp', 'memory', 'availability']
+  official_sources:
+    claude_skills: 'https://support.claude.com/en/articles/12512176'
+    claude_connectors: 'https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities'
+    claude_memory: 'https://support.claude.com/en/articles/11817273'
+    agent_skills_specification: 'https://agentskills.io/'
+    mcp_intro: 'https://modelcontextprotocol.io/docs/getting-started/intro'
+
+shared_harness_fact_pack:
+  canonical: 'stages/harness-and-loop.md'
+  verified_on: '2026-12-23'
+  scope: ['hooks', 'licenses', 'project-status']
+  official_sources:
+    claude_code_hooks: 'https://code.claude.com/docs/en/hooks'
+    agent_loop: 'https://code.claude.com/docs/en/agent-sdk/agent-loop'
+    long_running_harness: 'https://www.anthropic.com/research/harness-design-long-running-apps'
+    pre_commit: 'https://github.com/pre-commit/pre-commit'
+    awesome_harness_license: 'https://github.com/ai-boost/awesome-harness-engineering/blob/main/LICENSE'
+  notes:
+    licenses: 'GitHub reports NOASSERTION for awesome-harness-engineering, but its LICENSE file is CC0 1.0.'
+
+shared_review_fact_pack:
+  canonical: 'stages/review-and-trim.md'
+  verified_on: '2026-12-22'
+  scope: ['agent-review', 'instruction-files', 'model-upgrades', 'licenses', 'pricing']
+  official_sources:
+    anthropic_fewer_rules: 'https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/'
+    anthropic_code_review: 'https://claude.dev/blog/solving-code-review-at-anthropic/'
+    anthropic_step_checks: 'https://claude.dev/blog/unhobbling-agent-harnesses/'
+    anthropic_review_numbers: 'https://claude.com/resources/articles/code-review'
+    anthropic_best_practices: 'https://claude.dev/blog/rethinking-claude-code-best-practices/'
+    openai_harness_engineering: 'https://openai.com/index/harness-engineering/'
+    openai_review_rules: 'https://developers.openai.com/blog/custom-code-review-rules-for-codex'
+    openai_lean_agents_md: 'https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra'
+    langchain_benchmark: 'https://www.langchain.com/blog/how-we-benchmark-deep-agents'
+    context_files_paper: 'https://arxiv.org/abs/2602.11988'
+    claude_code_review: 'https://code.claude.com/docs/en/code-review'
+    claude_code_memory: 'https://code.claude.com/docs/en/memory'
+    codex_review: 'https://learn.chatgpt.com/docs/code-review'
+    codex_github_review: 'https://learn.chatgpt.com/docs/third-party/github'
+    copilot_code_review: 'https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/copilot-code-review'
+    grok_build_bugbot: 'https://docs.grok.com/build/agents-window/bugbot'
+    agents_md: 'https://github.com/agentsmd/agents.md'
+    review_crew: 'https://github.com/anthropics/claude-quickstarts/tree/main/pr-review-crew'
+    review_crew_tutorial: 'https://platform.claude.com/cookbook/claude-agent-sdk-pr-review-crew-pr-review-crew'
+  notes:
+    scope_limit: 'Review commands come from official docs and were not run. Run costs are the figures the authors published.'
+
+track_b2_fact_pack:
+  canonical: 'tracks/cli/code-and-test.md'
+  verified_on: '2026-12-22'
+  scope: ['licenses', 'project-status']
+  official_sources:
+    learn_git_branching: 'https://github.com/pcottle/learnGitBranching'
+    pytest: 'https://github.com/pytest-dev/pytest'
+    python_unittest: 'https://docs.python.org/3/library/unittest.html'
+    claude_code_best_practices: 'https://code.claude.com/docs/en/best-practices'
+
 track_a2_fact_pack:
   canonical: 'tracks/cli/A2-cli-workflow.md'
   verified_on: '2026-12-18'
@@ -248,7 +326,6 @@ track_a2_fact_pack:
     gemini_cli_skills: 'https://geminicli.com/docs/cli/using-agent-skills/'
     opencode_skills: 'https://opencode.ai/docs/skills/'
     specification: 'https://agentskills.io/specification'
-    writing_style: 'https://learn.chatgpt.com/docs/personalize'
     design_review: 'https://github.com/google/elephant-goldfish-model'
 
 track_a1_fact_pack:
@@ -359,8 +436,8 @@ stage05_fact_pack:
     mcp_specification: 'https://modelcontextprotocol.io/specification'
     mcp_2026_07_28: 'https://blog.modelcontextprotocol.io/posts/2026-07-28/'
     claude_code_hooks: 'https://code.claude.com/docs/en/hooks'
-    claude_code_plugins: 'https://code.claude.com/docs/en/plugins'
-    claude_code_plugin_reference: 'https://code.claude.com/docs/en/plugins-reference'
+    claude_code_plugins: 'https://code.claude.com/docs/en/plugins/overview'
+    claude_code_plugin_reference: 'https://code.claude.com/docs/en/plugins/manifest-reference'
     claude_code_subagents: 'https://code.claude.com/docs/en/sub-agents'
     claude_code_parallel_agents: 'https://code.claude.com/docs/en/agents'
     claude_code_dynamic_workflows: 'https://code.claude.com/docs/en/workflows'
@@ -369,6 +446,11 @@ stage05_fact_pack:
     agent_sdk_overview: 'https://code.claude.com/docs/en/agent-sdk/overview'
     agent_sdk_migration: 'https://code.claude.com/docs/en/agent-sdk/migration-guide'
     agent_sdk_hosting: 'https://code.claude.com/docs/en/agent-sdk/hosting'
+    codex_subagents: 'https://learn.chatgpt.com/docs/agent-configuration/subagents'
+    codex_skydive: 'https://learn.chatgpt.com/docs/features/skydive'
+    antigravity_swarm: 'https://antigravity.google/docs/swarm/'
+    grok_build_multitask: 'https://docs.grok.com/build/agents-window/help/ai-features/multi-agent'
+    copilot_fleet: 'https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/speed-up-task-completion'
 
 stage06_fact_pack:
   canonical: 'stages/06-memory-rag.md'
@@ -494,7 +576,7 @@ stage075_fact_pack:
     anthropic_agent_patterns: 'https://www.anthropic.com/engineering/building-effective-agents'
     anthropic_context_engineering: 'https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents'
     anthropic_long_running_harnesses: 'https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents'
-    anthropic_long_running_apps: 'https://www.anthropic.com/engineering/harness-design-long-running-apps'
+    anthropic_long_running_apps: 'https://www.anthropic.com/research/harness-design-long-running-apps'
     anthropic_multi_agent_research: 'https://www.anthropic.com/engineering/multi-agent-research-system'
     anthropic_evals: 'https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents'
     anthropic_eval_noise: 'https://www.anthropic.com/engineering/infrastructure-noise'
@@ -561,7 +643,7 @@ developer_path_fact_pack:
     aider_git: 'https://aider.chat/docs/git.html'
     opencode: 'https://opencode.ai/docs/'
     pi: 'https://pi.dev/docs/latest'
-    cursor: 'https://cursor.com/docs'
+    grok_build: 'https://docs.grok.com/build'
     cline: 'https://github.com/cline/cline'
     continue: 'https://github.com/continuedev/continue'
     openrouter: 'https://openrouter.ai/docs/guides/routing/provider-selection'
@@ -573,7 +655,7 @@ cookbook_fact_pack:
   verified_on: '2026-12-16'
   scope: ['skills', 'mcp', 'documents', 'gemini-notebook', 'zotero', 'local-runtime', 'cli-tools']
   official_sources:
-    claude_code_skills: 'https://code.claude.com/docs/en/slash-commands'
+    claude_code_skills: 'https://code.claude.com/docs/en/skills'
     claude_code_mcp: 'https://code.claude.com/docs/en/mcp'
     mcp_python_v2: 'https://github.com/modelcontextprotocol/python-sdk/blob/main/docs/whats-new.md'
     anthropic_skills: 'https://github.com/anthropics/skills'
@@ -736,6 +818,18 @@ verified_pages:
   - canonical: 'tracks/cli/A1-cli-intro.md'
     required_scopes: ['cli-tools', 'access', 'permissions', 'maintenance']
     max_age_days: 90
+  - canonical: 'tracks/cli/code-and-test.md'
+    required_scopes: ['licenses', 'project-status']
+    max_age_days: 90
+  - canonical: 'stages/tools-and-skills.md'
+    required_scopes: ['skills', 'connectors', 'mcp', 'memory', 'availability']
+    max_age_days: 90
+  - canonical: 'stages/harness-and-loop.md'
+    required_scopes: ['hooks', 'licenses', 'project-status']
+    max_age_days: 90
+  - canonical: 'stages/review-and-trim.md'
+    required_scopes: ['agent-review', 'instruction-files', 'model-upgrades', 'licenses', 'pricing']
+    max_age_days: 90
   - canonical: 'stages/02-prompt-engineering.md'
     required_scopes: ['models', 'pricing', 'availability', 'licenses', 'maintenance']
     max_age_days: 90
@@ -800,8 +894,8 @@ current_frontier_models:
   anthropic:
     - "Fable 5.2"
     - "Mythos 5.2"   # same model; limited to vetted cyber and life-science users
-    - "Opus 5.5"
-    - "Sonnet 5.5"
+    - "Opus 5.6"
+    - "Sonnet 5.6"
     - "Haiku 5.5"
     - "Haiku 4.5 (exercise compatibility baseline)"
   openai:
@@ -822,6 +916,8 @@ current_frontier_models:
     - "Gemini 4 Neon"
     - "Gemini 4 Carbon"
     - "Gemini 3.8 Flash"
+    - "Gemini 3.5 Flash-Lite"
+    - "Gemini Live Duplex 1 (v1beta)"
     - "Gemini 3.1 Pro Preview"
   deepseek:
     - "DeepSeek-V4-Pro"
@@ -867,7 +963,7 @@ current_frontier_models:
     - "Mistral Large 4 (hosted API; weights released 2026-10-29)"
     - "Mistral Medium 3.5 (deprecated API; Modified MIT weights)"
     - "Mistral Small 4"
-    - "Mistral Large 3"
+    - "Mistral Large 3 (deprecated API)"
     - "Ministral 3"
   microsoft:
     - "Phi-4 family"
@@ -950,7 +1046,7 @@ stale_patterns:
     qualifier_terms: []
     note: 'Stage 01 recommends GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra, and GPT-6 Luna'
 
-  - pattern: 'Gemini 3\.5 (Flash|Pro)'
+  - pattern: 'Gemini 3\.5 (Flash(?!-Lite\b)|Pro)'
     include_files: ['stages/01-llm-basics.md']
     qualifier_terms: ['前身', '歷史', '历史', '舊版', '旧版', 'legacy', 'historical', 'replaced', 'superseded']
     note: 'Stage 01 starts its Gemini model picker with Gemini Helium'
@@ -980,10 +1076,10 @@ stale_patterns:
     qualifier_terms: ['舊名', '旧名', '舊', '旧', '退役', 'retired', 'legacy', 'historical']
     note: 'The old V4 Flash model retired; its legacy alias now routes to V4.1 Flash'
 
-  - pattern: 'claude-opus-5(?!-5)|Opus 5(?!\.5)'
+  - pattern: 'claude-(?:opus|sonnet)-5(?:-5)?(?![-\d])|(?:Opus|Sonnet) 5(?:\.5)?(?!\.\d|\d)'
     include_files: ['stages/01-llm-basics.md', 'CLAUDE.md']
     qualifier_terms: ['前身', '舊版', '旧版', 'historical', 'legacy', 'previous']
-    note: 'Opus 5.5 is the current Opus-class default; Opus 5 remains available but is not the recommended default'
+    note: 'Use Opus 5.6 or Sonnet 5.6 for new examples. Mark older examples as compatibility references.'
 
   - pattern: 'Claude 3\.5 Sonnet'
     qualifier_terms: ['前身', '歷史', 'lineage', '舊版', '原始', 'baseline', '基線', '基线', 'predecessor', 'history']
@@ -1019,7 +1115,7 @@ stale_patterns:
 
   - pattern: 'Opus 4\.7'
     qualifier_terms: ['前身', '歷史', 'lineage', '舊版', '原始', 'baseline', '基線', '基线', 'predecessor', 'history']
-    note: 'Opus 5.5 (2026-09-22) is now the recommended Opus-class default; Opus 4.8 stays ACTIVE (not deprecated) and is deliberately NOT listed as a stale pattern'
+    note: 'Opus 5.6 (2026-12-21) is now the recommended Opus-class default; Opus 4.8 stays ACTIVE (not deprecated) and is deliberately NOT listed as a stale pattern'
 
   # Stage 05 direct dependencies: Claude Code renamed the dispatch tool in
   # v2.1.63. `Task` survives only as a compatibility alias, so learner-facing
@@ -1116,15 +1212,15 @@ stale_patterns:
     qualifier_terms: ['Gemini Notebook', 'former', 'formerly', 'old name', '原', '舊名', '旧名', '前身']
     note: 'On enrolled C2a role pages, NotebookLM needs the current Gemini Notebook name; other prose surfaces are tracked for C2b, while package and repository identifiers remain unchanged'
 
-  - pattern: 'from mcp\.server\.mcpserver import MCPServer|npm install -g opencode-ai|opencode auth login|pip install aider-chat|aider --model ollama/'
+  - pattern: 'from mcp\.server\.mcpserver import MCPServer|opencode auth login|pip install aider-chat|aider --model ollama/'
     include_files: ['resources/cookbook.md']
     qualifier_terms: []
     note: 'Cookbook commands must stay on MCP v2, current OpenCode, and the current Aider Ollama path'
 
-  - pattern: '(?i)(?:OpenCode V2|OpenCode 2 beta|opencode2|opencode\.ai/v2|v2\.opencode\.ai)'
+  - pattern: '(?i)(?:OpenCode V2|OpenCode 2 beta|opencode2|opencode\.ai/v2(?!/install(?![\w/-]|\.\w))|v2\.opencode\.ai|opencode\.ai/install|opencode-ai\b)'
     include_files: ['branches/for-everyday-users.md', 'branches/for-developer.md', 'tracks/cli/A1-cli-intro.md', 'tracks/cli/A2-cli-workflow.md', 'resources/cli-agents-guide.md', 'resources/cookbook.md', 'stages/DESIGN.md']
     qualifier_terms: []
-    note: 'Current learner pages must use the OpenCode name, opencode binary, and canonical docs'
+    note: 'Current learner pages must use the OpenCode name, opencode binary, and canonical docs; the one official installer now lives at opencode.ai/v2/install'
 
   - pattern: 'anthropic\.skilljar\.com'
     include_files: ['resources/courses.md']
@@ -1176,7 +1272,7 @@ stale_patterns:
     qualifier_terms: ['not', 'no longer', '不再', '停止']
     note: 'The Continue repository declares itself read-only and no longer actively maintained; 2.0.0 is its final release'
 
-  - pattern: 'OpenRouter.{0,100}(?:model|coding agent|模型|程式代理|程序代理)|Ollama.{0,100}(?:coding agent|程式代理|程序代理)'
+  - pattern: 'OpenRouter.{0,100}(?:model|coding agent|模型|程式代理|程序代理|程式開發助手|程序开发助手)|Ollama.{0,100}(?:coding agent|程式代理|程序代理|程式開發助手|程序开发助手)'
     include_files: ['branches/for-developer.md']
     qualifier_terms: ['not', '不是', '不等於', '不等于']
     note: 'OpenRouter is an API router and Ollama is a local model runtime; neither is a coding agent'

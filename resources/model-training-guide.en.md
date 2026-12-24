@@ -24,9 +24,9 @@ Look under step 4 in the diagram for three ways to teach the model.
 
 **RAG** (Retrieval-Augmented Generation): retrieve relevant material, then answer using it.
 
-For the leave question, the assistant can look up the current policy and cite the relevant rule. Read the **Agent system** on the right as **Model + Harness**. The model proposes the next step. The **harness** provides tools, checks permissions and enforces stopping rules. Prompts, retrieved documents and memory usually leave the weights unchanged.
+For the leave question, the assistant can look up the current policy and cite the relevant rule. Read the model plus the **Agent system** at the bottom left as **Model + Harness**. The model proposes the next step. The **harness** provides tools, checks permissions and enforces stopping rules. Prompts, retrieved documents and memory usually leave the weights unchanged.
 
-![From data through pre-training and post-training to inference. The right panel lists the prompt, RAG, memory, tools, and harness used in an agent system.](./diagrams/model-lifecycle-to-agent.en.png)
+![Steps 1 to 3 along the top are data, pre-training and the base model. Step 4 is post-training, taught in three ways, SFT, DPO and RLHF. Step 5 is the instruct model. Step 6 at the bottom right is inference, which reads this question and writes an answer. At the bottom left, the agent system has a prompt, RAG, memory, tools and a harness, with an arrow to inference.](./diagrams/model-lifecycle-to-agent.en.png)
 
 ## 🧩 Learn the methods without implementing them first
 
@@ -48,7 +48,8 @@ For the leave question, the assistant can look up the current policy and cite th
 </tbody>
 </table>
 
-## Do not mistake external systems for training
+<a id="do-not-mistake-external-systems-for-training"></a>
+## 🔌 Do not mistake external systems for training
 
 <div align="center" markdown="1">
 
@@ -72,7 +73,7 @@ Read the first two to understand the main path. Use the others when you truly ne
 <thead><tr><th scope="col">Group</th><th scope="col">Resource</th><th scope="col">Rating</th><th scope="col">What you learn</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Understand the main path</th><td><a href="https://openai.com/policies/how-chatgpt-and-our-foundation-models-are-developed/">OpenAI: how models are developed</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>How data, training, and models relate.</td></tr>
-<tr><td><a href="https://developers.google.com/machine-learning/crash-course/llm/tuning">Google: LLM (Large Language Model, a model that reads and writes language) tuning</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>The boundary between Prompt Engineering, Fine-tuning, and Distillation.</td></tr>
+<tr><td><a href="https://developers.google.com/machine-learning/crash-course/llm/tuning">Google: How language models are tuned</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>The boundary between Prompt Engineering, Fine-tuning, and Distillation.</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Learn Post-training</th><td><a href="https://openai.com/index/introducing-gpt-oss/">OpenAI: gpt-oss</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>How one model family describes Pre-training, SFT, and RL.</td></tr>
@@ -118,6 +119,6 @@ These are not permanent answers. Test with your own data, Eval, hardware, and co
 - [ ] I know LoRA/PEFT, Distillation, and Quantization solve different problems.
 - [ ] I will not start an expensive training job just because I saw a new term.
 
-> [← Back to Stage 1 and make your first model call](../stages/01-llm-basics.en.md)
+> [← Back to Stage 1](../stages/01-llm-basics.en.md) · Next, try [Stage 2 · Prompts](../stages/02-prompt-engineering.en.md).
 
 <small>Training, adaptation and serving methods checked on 2026-12-16 UTC.</small>
