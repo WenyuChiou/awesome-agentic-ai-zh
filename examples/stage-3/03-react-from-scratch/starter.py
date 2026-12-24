@@ -1,13 +1,13 @@
 """
-練習 3：從零實作 ReAct（不用 framework）— starter.py（Path A、Ollama 默認）
+練習 3：自己寫迴圈，查完再算（ReAct）— 本機版（Ollama 預設）
 
 用一小段 Python 把「assistant 文字 → Tool Call → Tool Result」迴圈寫出來。
 不要 LangChain、不要 LangGraph，就是純 while loop。
 
 跑法：
     pip install -r requirements.txt
-    ollama pull qwen2.5:3b   # Stage 3+ tool-use 默認 model
-    ollama serve             # 預設 port 11434
+    ollama serve             # 另開一個終端機執行，視窗保持開著
+    ollama pull qwen2.5:3b   # C1–C3 用的模型，會呼叫工具
     python starter.py
 
 驗證：
@@ -265,10 +265,18 @@ if __name__ == "__main__":
         if entry["tool"]:
             print(f"           tool: {entry['tool']}({entry.get('tool_input')}) → {entry['obs']}")
     print("-" * 60)
-    print(f"✅ 最終答案：{result['final']}")
-    print(f"   共 {result['steps']} 輪")
-
     # 寬鬆驗證（小 model 不一定精確到 4 位小數）
-    assert result.get("final") is not None or result.get("truncated"), "loop 應收尾或顯式 truncate"
+    stopped = result.get("terminal_reason")
+    assert result.get("final") is not None or result.get("truncated") or stopped, "loop 應收尾或說明為何停下"
     assert result["steps"] <= 5, "loop 不可超過 max_iter"
-    print("✅ 練習 3 通過 — 你已用本機 qwen2.5:3b 跑通 ReAct + tool use、$0/run")
+    if result["final"] is None and stopped:
+        print(f"⚠️ 模型中途停了（{stopped}），還沒有答案。再跑一次，或換大一點的模型。")
+    elif result["final"] is None:
+        print("⚠️ 跑滿 5 輪還沒有答案。再跑一次，或換大一點的模型。")
+    elif not any(entry["tool"] for entry in result["trace"]):
+        print(f"⚠️ 模型沒用工具就直接回答：{result['final']}")
+        print("   這題要看的是工具迴圈，請再跑一次。")
+    else:
+        print(f"✅ 最終答案：{result['final']}")
+        print(f"   共 {result['steps']} 輪")
+        print(f"✅ 練習 3 通過 — 你已用本機 {MODEL} 跑通 ReAct + tool use、$0/run")

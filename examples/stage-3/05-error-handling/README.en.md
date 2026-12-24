@@ -2,15 +2,16 @@
   <a href="./README.md">繁體中文</a> | <a href="./README.zh-Hans.md">简体中文</a> | <strong>English</strong>
 </div>
 
-# Exercise 5: Tool Error Handling
+# Exercise 5: What if a tool times out?
 
-Corresponds to [Stage 3 — Tool Use & Your First Agent Loop](../../../stages/03-tool-use-and-hello-agent.en.md) Exercise 5.
-> 🎓 **How to use this**: First run the provided `starter.py` (`python starter.py`), then change exactly one small thing and run the existing test again: `python test.py`. If the test fails, undo or fix that one change and try again. You do not need to rename the file or rewrite the whole solution. See [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md) for the full method.
+Corresponds to [C1 — Tool Use & Your First Agent Loop](../../../stages/03-tool-use-and-hello-agent.en.md) Exercise 5.
+> 🎓 Open a terminal in the project folder that contains `stages` and `examples`. [Activate `.venv`](../../../resources/setup-guide.en.md#stage-3), then run `cd examples/stage-3/05-error-handling`. Install the packages with the commands below. First run the offline test. Then change exactly one thing and run the existing test again. You do not need to rename the file or rewrite the whole solution. To see how a model answers, start the local model. [How to use this curriculum](../../../docs/HOW_TO_USE.en.md)
 
 > 📚 **Start with the first weather lookup.** Read `error` and `retry_hint`, then check what the assistant did next.
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ the most complete Chinese-language course out there — chapter-based, covering 16 production capabilities. **this exercise maps to hello-agents' Extra Chapter on error handling / circuit breakers**
-> - [Rule 5 — structured error returns](../../../resources/schema-design-cheatsheet.en.md) (the cheatsheet already in this repo)
-> - Full references in [Stage 3 Curated Projects](../../../stages/03-tool-use-and-hello-agent.en.md#-curated-projects)
+>
+> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) — a chapter-by-chapter course in Chinese and English. **For real failures, read the extra chapter Extra09 (the author's lessons learned, in Chinese only; one part covers pausing a tool that keeps failing)**
+> - [Rule 5 — structured error returns](../../../resources/schema-design-cheatsheet.en.md) (a cheatsheet in this repo)
+> - More resources: [C1 curated projects](../../../stages/03-tool-use-and-hello-agent.en.md#-curated-projects)
 
 
 ## Why this matters
@@ -19,20 +20,25 @@ What happens when a weather request times out? In this exercise, `fetch_weather(
 
 **This exercise returns the expected tool error in a dictionary (`dict`)** so the model can see what happened. Raising an exception without handling it would stop the program.
 
-## How to run — two paths
+<a id="how-to-run--two-paths"></a>
+## How to run — two versions
 
-### Path A (default, free, local)
+<a id="path-a-default-free-local"></a>
+### Local version (default, free)
+
+Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
 
 ```powershell
 pip install -r requirements.txt
+python test.py
 ollama pull qwen2.5:3b
-ollama serve
 python starter.py
 ```
 
 Budget: **$0 API cost**; hardware, memory, and electricity are excluded.
 
-### Path B (Anthropic, cloud comparison)
+<a id="path-b-anthropic-cloud-comparison"></a>
+### Cloud version (Anthropic, for comparison)
 
 ```powershell
 pip install -r requirements.txt
@@ -40,9 +46,11 @@ $env:ANTHROPIC_API_KEY = "your-key"
 python starter_anthropic.py
 ```
 
-Budget: reserve **$0.05** per run. Actual cost is `input tokens × $1 / 1,000,000 + output tokens × $5 / 1,000,000`; Tool Use also adds prompt tokens. Prices checked on `2026-08-27`.
+On macOS or Linux, replace the second line with `export ANTHROPIC_API_KEY="your-key"`.
 
-Expected output (Path A, local, ideal retry-then-succeed path):
+Budget: reserve **$0.10** per run. Actual cost is `input tokens × $1 / 1,000,000 + output tokens × $5 / 1,000,000`; Tool Use also adds prompt tokens. Prices checked on `2026-08-27`.
+
+Expected output (local version, when the model follows the hint and retries). The program prints in Chinese, so this is a translation:
 
 ```
 ❓ Question: Will it rain in Taipei today? (using Ollama qwen2.5:3b)
@@ -51,57 +59,61 @@ Expected output (Path A, local, ideal retry-then-succeed path):
 [step 1] tool: fetch_weather({'city': 'Taipei'}) → {'city': 'Taipei', 'forecast': 'rain', 'temperature_c': 24}
 ------------------------------------------------------------
 ✅ Final answer: It will rain in Taipei today (24°C).
-✅ Exercise 5 passed — tool errors are data, not exceptions, $0/run
+✅ Exercise 5 passed — on local qwen2.5:3b, you saw a tool error arrive in the ReAct loop as data, not as an exception, $0/run
 ```
 
-## Validate the logic without API credits (mock-based)
+<a id="validate-the-logic-without-api-credits-mock-based"></a>
+## Validate the logic without API credits
 
 ```powershell
-python test.py            # validates Path A (Ollama) starter.py logic
-python test_anthropic.py  # validates Path B (Anthropic) starter_anthropic.py logic
+python test.py            # tests the local version, starter.py
+python test_anthropic.py  # tests the cloud version, starter_anthropic.py
 ```
 
-Both test suites use `unittest.mock`, no real API call, $0/run.
+Both tests use `unittest.mock`. They never call a real API, so they cost $0.
 
 ## Design reminders
 
-Errors should be structured data, so the LLM has context to make decisions:
+Write clear errors too, so the model knows what to do next:
 
-| Bad | Good |
+| Unclear | Clear |
 |---|---|
 | `raise Exception("failed")` | `return {"error": "network timeout", "retry_hint": "try again in 1s"}` |
 | `return "failed"` | `return {"error": "...", "category": "transient", "retry_hint": "..."}` |
-| Unbounded retry | `max_iter` safety + business-layer retry quota |
+| Retrying forever | `max_iter` caps the total rounds; also cap how often the same tool may be retried |
 
-Returning just `"failed"` leaves the model with nothing to act on. Adding `retry_hint`, error category, and recovery suggestions gives the model enough context to choose. And cap your retries — otherwise the agent loops forever on a broken tool.
+With only `"failed"`, the model cannot tell whether to retry or give up. Add an error type and a `retry_hint` so it can decide. Limit the retries too, or the agent gets stuck on a broken tool.
 
-## What to watch on each path
+<a id="what-to-watch-on-each-path"></a>
+## What to watch in each version
 
-**How does each model respond to `retry_hint`?** Use the same prompt, error message and test cases. Record whether it follows the hint, ignores it or stops. Stage 7 covers using evaluation results to choose a model for deployment.
+**How does each model respond to `retry_hint`?** Use the same prompt, error message and test cases. Record whether it follows the hint, ignores it or stops. C4 covers using evaluation results to choose a model for deployment.
 
-| Observation | Anthropic Claude haiku | Ollama qwen2.5:3b |
-|---|---|---|
-| Retries on `retry_hint` | Measure with a fixed eval | Measure with a fixed eval |
-| Graceful end after repeated failure | Measure with a fixed eval | Measure with a fixed eval |
-| Distinguishing transient vs permanent | Measure with a fixed eval | Measure with a fixed eval |
+| What to check | How to try it |
+|---|---|
+| Does it follow `retry_hint`? | Run it once and see whether it looks up the weather again after the first failure |
+| Does it stop when every try fails? | Change `[True, False]` near the bottom of `starter.py` to five `True` values. Does it admit that it could not find out, or make up the weather? |
+| Can it tell two kinds of errors apart? | Change `network timeout` to `permission denied` and remove `retry_hint`. Does it still keep retrying? |
 
 ## Want smarter answers?
 
-Default is the pinned ID `claude-haiku-4-5-20251001`. To compare Sonnet:
+The default is the pinned model `claude-haiku-4-5-20251001`. To compare Sonnet:
 
 ```powershell
 $env:MODEL = "claude-sonnet-5"; python starter_anthropic.py
 ```
 
-Or on the Ollama path, swap to a larger model:
+Or, in the local version, switch to a larger model:
 
 ```powershell
 $env:MODEL = "qwen2.5:7b"; python starter.py
 ```
 
+`MODEL` stays set in this terminal. To go back to the default, run `Remove-Item Env:MODEL`. On macOS or Linux, set it with `export MODEL="qwen2.5:7b"` and clear it with `unset MODEL`.
+
 ## Extensions
 
-- **Add a retry quota** — track `error_count` and give up after N
+- **Limit retries**: count failures in the loop with `error_count` and give up after a set number
 - **Add a circuit breaker.** Pause after several failed weather lookups. If everyone retries immediately, the extra requests make it harder for the weather service to recover.
-- **Classify errors** — transient (429 / connection) vs permanent (401 / 400) get different handling
-- **Production tier** — see [`../../stage-1/05-error-handling/`](../../stage-1/05-error-handling/) for an API-level retry wrapper with exponential backoff + jitter
+- **Sort errors into two kinds**: temporary ones (429 too many requests, connection failures) are worth another try later; ones that will not fix themselves (401 no permission, 400 bad request) are not
+- **For production, do more**: see [`../../stage-1/05-error-handling/`](../../stage-1/05-error-handling/). Wait a little longer before each retry and add some random time, so that everyone does not retry at once

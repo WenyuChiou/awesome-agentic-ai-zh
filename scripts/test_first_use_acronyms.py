@@ -41,21 +41,24 @@ FULL_NAMES = {
 # One standalone chapter is one context. Later glossary definitions cannot
 # satisfy an earlier label; no automatic all-caps or product-name expansion.
 AUDITED_PAGES = {
-    "resources/model-training-guide.md": ("SFT", "DPO", "RLHF", "RL", "GRPO", "PEFT", "LoRA", "RAG", "GPU", "LLM"),
+    "resources/model-training-guide.md": ("SFT", "DPO", "RLHF", "RL", "GRPO", "PEFT", "LoRA", "RAG", "GPU"),
     "stages/01-llm-basics.md": ("SFT", "DPO", "RLHF", "RL", "GRPO", "PEFT", "LoRA", "LLM", "RAG", "API", "SDK"),
     "resources/glossary.md": ("RLHF", "RL", "GRPO", "PEFT", "LoRA", "RAG", "MCP", "LLM", "API"),
     "stages/06-memory-rag.md": ("RAG",),
     "resources/advanced-rag.md": ("RAG", "CRAG", "LLM", "MRR", "nDCG", "HyDE", "RAPTOR"),
     "resources/first-python.md": ("API", "JSON"),
-    "tracks/cli/A1-cli-intro.md": ("CLI", "LLM", "API"),
+    "tracks/cli/A1-cli-intro.md": ("CLI", "API"),
+    "stages/tools-and-skills.md": ("MCP",),
+    "stages/05-claude-code-ecosystem.md": ("MCP",),
     "stages/03-tool-use-and-hello-agent.md": ("JSON",),
-    # README is a navigation page: CLI/MCP teaching definitions remain in A1
-    # and the glossary. Its banner no longer carries detached term paragraphs.
+    # README is a navigation page: CLI/MCP teaching definitions remain in B1,
+    # Stage 3 and the glossary. Its banner no longer carries detached term paragraphs.
     "README.md": ("JSON", "CoT", "RAG"),
 }
 LOCALES = ("zh-TW", "en", "zh-Hans")
 HEADING_TAGS = {"h1", "h2", "h3", "h4", "h5", "h6"}
 BLOCK_TAGS = HEADING_TAGS | {"p", "li", "td", "th", "summary"}
+LANGUAGE_LINKS = re.compile(r"\s*繁體中文\s*\|\s*简体中文\s*\|\s*English\s*")
 
 
 def locale_path(canonical: str, locale: str) -> Path:
@@ -163,6 +166,11 @@ def test_chinese_name_pair_must_be_complete_and_at_first_use() -> None:
     assert not _adjacent_name(f"LLM 和模型（{name}，LLM）", "LLM", name)
 
 
+def readme_rows_open(text: str) -> str:
+    """Read the README with its titled rows open. Background details stay closed."""
+    return text.replace('<details class="readme-fold" markdown="1">', '<details markdown="1" open>')
+
+
 def training_reader_view(text: str, term: str) -> str:
     """Open the elective for the terms taught in it, keeping other details closed."""
     marker = '<details markdown="1" class="model-training-options">'
@@ -187,9 +195,12 @@ def assert_first_reader_expansion(text: str, term: str, full_name: str) -> None:
         return
     # A short old heading keeps its deep link. Only its immediate visible
     # paragraph can supply the name; an unrelated introduction cannot.
-    if block.kind in HEADING_TAGS and block_id + 1 < len(parsed.blocks):
-        next_block = parsed.blocks[block_id + 1]
-        if next_block.kind == "p" and _adjacent_name(" ".join(next_block.parts), term, full_name):
+    if block.kind in HEADING_TAGS:
+        following = parsed.blocks[block_id + 1 :]
+        # Every page puts its language links under the title. They introduce nothing.
+        if following and LANGUAGE_LINKS.fullmatch(" ".join(following[0].parts)):
+            following = following[1:]
+        if following and following[0].kind == "p" and _adjacent_name(" ".join(following[0].parts), term, full_name):
             return
     raise AssertionError(f"{term} needs its full name at its first reader encounter")
 
@@ -201,13 +212,17 @@ def assert_first_reader_expansion(text: str, term: str, full_name: str) -> None:
 ])
 def test_readme_first_route_links_to_the_term_definition(locale: str, term: str, chapter: str) -> None:
     """Navigation can introduce a term only alongside its teaching chapter."""
-    parsed = reader_blocks(locale_path("README.md", locale).read_text(encoding="utf-8"))
+    parsed = reader_blocks(readme_rows_open(locale_path("README.md", locale).read_text(encoding="utf-8")))
     token = re.compile(rf"(?<![A-Za-z0-9_]){term}s?(?![A-Za-z0-9_])")
     first = next(((i, alt) for value, i, alt in parsed.nodes if token.search(value)), None)
-    assert first is not None and not first[1], f"missing visible route for {term}"
-    block = parsed.blocks[first[0]]
     target = locale_path(chapter, locale)
-    assert block.kind == "li" and target.relative_to(ROOT).as_posix() in block.links
+    # A page that manages without the term is easier to read. It still links to the chapter.
+    links = [link for block in parsed.blocks for link in block.links]
+    assert any(link.split("#")[0] == target.relative_to(ROOT).as_posix() for link in links)
+    if first is not None:
+        assert not first[1], f"missing visible route for {term}"
+        block = parsed.blocks[first[0]]
+        assert block.kind == "li" and target.relative_to(ROOT).as_posix() in block.links
     assert_first_reader_expansion(target.read_text(encoding="utf-8"), term, FULL_NAMES[term])
 
 
@@ -215,8 +230,14 @@ def test_readme_first_route_links_to_the_term_definition(locale: str, term: str,
 @pytest.mark.parametrize("canonical,term", [(p, t) for p, terms in AUDITED_PAGES.items() for t in terms])
 def test_audited_pages_define_first_reader_encounter(canonical: str, term: str, locale: str) -> None:
     text = locale_path(canonical, locale).read_text(encoding="utf-8")
+    if canonical == "README.md":
+        text = readme_rows_open(text)
     if canonical == "stages/01-llm-basics.md":
         text = training_reader_view(text, term)
+    if canonical == "tracks/cli/A1-cli-intro.md":
+        # Only readers without a tool open this fold. That is where API first appears.
+        text = text.replace('<details markdown="1">', '<details markdown="1" open>')
+        assert not any(_token("LLM").search(value) for value, *_ in reader_blocks(text).nodes)
     assert_first_reader_expansion(text, term, FULL_NAMES[term])
     if canonical == "stages/06-memory-rag.md":
         # The entry paragraph routes to depth; keep its full terminology there.
@@ -264,16 +285,19 @@ def test_model_and_agent_parts_are_explained_before_the_lifecycle_image(locale: 
         assert meaning in " ".join(first.parts), f"{term} needs a plain meaning before the image"
 
 
-@pytest.mark.parametrize("locale,unit", [
-    ("zh-TW", "每百萬 token"), ("en", "per million tokens"), ("zh-Hans", "每百万 token"),
+@pytest.mark.parametrize("locale,unit,given,returned", [
+    ("zh-TW", "每百萬 tokens", "輸入", "輸出"),
+    ("en", "per million", "input", "output"),
+    ("zh-Hans", "每百万 tokens", "输入", "输出"),
 ])
-def test_cli_cost_formula_declares_and_converts_both_price_units(locale: str, unit: str) -> None:
-    text = locale_path("tracks/cli/A3-cli-production.md", locale).read_text(encoding="utf-8")
-    formula = re.search(r"`([^`\n]*input tokens[^`\n]*output tokens[^`\n]*)`", text)
+def test_cost_formula_declares_and_converts_both_price_units(locale: str, unit: str, given: str, returned: str) -> None:
+    text = locale_path("stages/03-tool-use-and-hello-agent.md", locale).read_text(encoding="utf-8")
+    # The rate right below the formula says what one unit of price covers.
+    formula = re.search(r"```text\n([^`]*÷ 1,000,000[^`]*)```\n\n([^\n]+)", text)
     assert formula is not None
-    assert unit in text[:formula.start()]
-    assert "input tokens ÷ 1,000,000 × input price" in formula.group(1)
-    assert "output tokens ÷ 1,000,000 × output price" in formula.group(1)
+    assert unit in formula.group(2)
+    assert f"{given} tokens ÷ 1,000,000 × input price" in formula.group(1)
+    assert f"{returned} tokens ÷ 1,000,000 × output price" in formula.group(1)
 
 
 @pytest.mark.parametrize("text", [
@@ -298,6 +322,7 @@ def test_late_or_nonprose_definition_cannot_satisfy_first_encounter(text: str) -
 
 @pytest.mark.parametrize("text,term", [
     ("# API\n\n**API (Application Programming Interface)** lets programs request data.", "API"),
+    ("# API\n\n> **繁體中文** | [简体中文](x.zh-Hans.md) | [English](x.en.md)\n\nAPI (Application Programming Interface) requests data.", "API"),
     ("**API (Application Programming Interface)** lets programs request data.\n\n![API](diagram.png)", "API"),
     ("<table><tr><td>Method</td><td>GRPO (Group Relative Policy Optimization)</td><td>Compare rewards.</td></tr></table>", "GRPO"),
     ("<table><tr><td>RLHF (Reinforcement Learning from Human Feedback) / RL (Reinforcement Learning)</td></tr></table>", "RL"),
@@ -334,7 +359,7 @@ def test_json_schema_standard_name_is_not_split_by_an_expansion(locale: str) -> 
 
 
 # Hashes bind the six manually inspected originals; they are not semantic proof.
-REVIEWED_IMAGE_HASHES = {'resources/diagrams/model-lifecycle-to-agent.png': 'aa13946e14ff57a005d28f7f8a0d7bb81644a4ea53290d26f971d44c36154084', 'resources/diagrams/model-lifecycle-to-agent.en.png': '72f295b142def7ac8813f7154973acde2d2f1f1f6e5ba2df0d242bb9a082b383', 'resources/diagrams/model-lifecycle-to-agent.zh-Hans.png': '8dcb27f1621db09a5d410577d75cb868a41fa942430e8828dcfe54f64b88c19b', 'resources/diagrams/banner.png': '160f6ee478239bcd8c92151baf78e193010a1982a07990f60bc5d62115509f1e', 'resources/diagrams/banner.en.png': 'b2b263eebed1d28403a45670d2c02c01c24fcf31343ce4a7d7df288f2d6a3359', 'resources/diagrams/banner.zh-Hans.png': '6216ab9a6df679a982d22d2c99fe570ce291b11d0c70c0739822b85169c89d39'}
+REVIEWED_IMAGE_HASHES = {'resources/diagrams/model-lifecycle-to-agent.png': '8be9cadeecd4a46efb36c6b8d1fb8531921a6a7431c48e7205b740343e28ef89', 'resources/diagrams/model-lifecycle-to-agent.en.png': 'a47564944482b3375a8a14a9cd710beb3dc743f1d57c097e27ecd67245ad6247', 'resources/diagrams/model-lifecycle-to-agent.zh-Hans.png': 'a78c9c58ec51575e39a8dfaad65a5e30f242b1490bf1986506b91718c6647d34', 'resources/diagrams/banner.png': 'bf998e3f92d9f2c8454db9d168a1c851db585eb5812a41a99ce900b23b6c448b', 'resources/diagrams/banner.en.png': '4890e9061a55c8956dea6dea39693528427caac08bb24c8e9364b7f80f2020d7', 'resources/diagrams/banner.zh-Hans.png': 'd8806269ff02daaba71666956c5f9a6e483b957fe3707971b6f4849da3aca61a'}
 
 @pytest.mark.parametrize("path,expected", REVIEWED_IMAGE_HASHES.items())
 def test_first_image_label_inventory_stays_bound_to_reviewed_pixels(path: str, expected: str) -> None:

@@ -1,4 +1,4 @@
-"""Stage 7 練習 1：Multi-Agent 辯論 — Path A（Ollama）。
+"""C4 選修 A：兩個 Agent 辯論，第三個裁決 — 本機版（Ollama）。
 
 2 個 agent 對同一個問題持相反立場辯論、第 3 個 judge agent 評分。
 這個小例子只示範角色分工。多看一個觀點不代表答案更正確、bias 更低；
@@ -6,8 +6,8 @@
 
 跑法：
     pip install -r requirements.txt
+    ollama serve             # 另開一個終端機執行，視窗保持開著
     ollama pull qwen3.5:4b
-    ollama serve
     python starter.py
 """
 
@@ -88,4 +88,4 @@ if __name__ == "__main__":
     print(f"Judge:  {result['judge']}")
     assert result["winner"] in {"PRO", "CON"}
     assert result["reason"]
-    print("\n✅ 練習 1 通過 — 三個角色都回覆，Judge 格式也正確")
+    print("\n✅ 選修 A 通過 — 三個角色都回覆，Judge 格式也正確")

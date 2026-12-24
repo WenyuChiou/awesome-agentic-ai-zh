@@ -29,13 +29,16 @@ def test_calendar_version_contract() -> None:
 
 def test_page_manifest_has_one_ordered_trilingual_source() -> None:
     manifest = rm.validate_pages_manifest(strict_urls=True)
-    assert len(manifest["pages"]) == 28
-    assert [row["id"] for row in manifest["pages"][:3]] == ["readme", "stage-00", "stage-01"]
+    assert len(manifest["pages"]) == 32
+    ids = [row["id"] for row in manifest["pages"]]
+    # Every track builds on the shared foundation, so the PDF opens with all of it.
+    assert ids[:5] == ["readme", "stage-00", "stage-01", "stage-02", "stage-tools-and-skills"]
+    assert {"cli-code-and-test", "harness-and-loop", "review-and-trim"} <= set(ids)
     assert set(manifest["pages"][-1]["localized"]) == set(rm.LOCALES)
-    assert rm.REQUIRED_PAGE_IDS <= {row["id"] for row in manifest["pages"]}
+    assert rm.REQUIRED_PAGE_IDS <= set(ids)
     for locale in rm.LOCALES:
         markers = [page["body_markers"][locale] for page in manifest["pages"]]
-        assert len(markers) == len(set(markers)) == 28
+        assert len(markers) == len(set(markers)) == 32
         for page in manifest["pages"]:
             marker = page["body_markers"][locale]
             other_sources = [
@@ -122,7 +125,7 @@ def test_release_notes_reject_a_different_dispatch_version() -> None:
 
 def test_assembled_pdf_source_expands_secondary_details() -> None:
     assembled = rm.assemble_markdown("zh-TW", "v2026.08.31")
-    assert assembled.count("<!-- release-page:") == 28
+    assert assembled.count("<!-- release-page:") == 32
     assert "<details" not in assembled.lower()
     assert "<summary" not in assembled.lower()
     assert '<div class="release-cover">' in assembled
@@ -219,8 +222,8 @@ def test_pdf_validator_checks_every_heading_and_all_three_assets(
     monkeypatch.setattr(rm.subprocess, "run", fake_run)
     payload = rm.validate_pdfs("v2026.08.31", tmp_path)
     assert set(payload["assets"]) == set(rm.LOCALES)
-    assert all(row["headings_verified"] == 28 for row in payload["assets"].values())
-    assert all(row["body_markers_verified"] == 28 for row in payload["assets"].values())
+    assert all(row["headings_verified"] == 32 for row in payload["assets"].values())
+    assert all(row["body_markers_verified"] == 32 for row in payload["assets"].values())
     assert all(row["geometry_pages_verified"] == 1 for row in payload["assets"].values())
 
 

@@ -1,14 +1,19 @@
-# Stage 7 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable
+# C4 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable
 
 > [繁體中文](./07-multi-agent-production.md) | [简体中文](./07-multi-agent-production.zh-Hans.md) | **English**
 
+> [← Shared by B and C](review-and-trim.en.md) · **Track C · Build your own agentic workflow** · Next: [Capstone](../CAPSTONE.en.md#track-b-project)
+
+<a id="stage-7--agent-production-engineering-testable-observable-stoppable-and-recoverable"></a>
+
 <!-- freshness: canonical=stages/07-multi-agent-production.md; verified_on=2026-12-16; scope=evals,observability,human-approval,persistence,recovery,orchestration,resources; max_age_days=90 -->
 
-Ask about Starlight Museum again. To pass both questions, the assistant must say it opens at 9 a.m. on Tuesdays and the notice gives no ticket price.
+Remember Starlight Museum from C2? Ask about its opening hours and ticket price again. To pass, the assistant must say it opens at 9 a.m. on Tuesdays and the notice gives no price.
 
-## 🎯 What This Stage Does (Start Here)
+<a id="-what-this-stage-does-start-here"></a>
+## 🧭 What this stop does (start here)
 
-Now ask it to email a summary to a colleague. It checks three sources and waits for your approval. If it stops and restarts, could it send the email twice?
+Now a new example: a **research assistant**. It checks three sources, writes a summary and waits for your approval before emailing a colleague. If it stops and restarts, could it send the email twice?
 
 Check the sources, approval and delivery records. **Agent Production Engineering** lets you test, observe, stop and **resume** the work.
 
@@ -19,8 +24,9 @@ Start with one Agent. Add another to split the work or check it independently.
 <details markdown="1">
 <summary>⏱ Expand: time, environment, cost, and safety notes</summary>
 
-- Split this stage into several short practice sessions. You do not need to finish it at once.
-- You need Python and Git. Install Docker only to try deploying in a container in Exercise 4.
+- Plan 4–6 sessions of 1–2 hours.
+- You need `uv` ([how to install it](../resources/setup-guide.en.md#install-python)). Install Docker only to try deploying in a container in Exercise 4.
+- The offline tests download no model. To run with Ollama, this stop switches to `qwen3.5:4b`, another download of about 4 GB.
 - Run the tests that need no API key first. Set a small budget before calling a paid model.
 - A work record may contain prompts, tool inputs, and model answers. Do not send passwords, personal data, or customer data directly to a tracing service.
 - Another Agent usually adds another model call, more latency, and more debugging. Do not assume Multi-Agent is automatically faster or more accurate.
@@ -38,7 +44,7 @@ Start with one Agent. Add another to split the work or check it independently.
 
 </details>
 
-## 📌 Learning Goals
+## 📌 Learning goals
 
 1. Explain where the assistant runs, when it should retry a step and how it chooses what to do next.
 2. Save failures as tests you can run again.
@@ -47,13 +53,13 @@ Start with one Agent. Add another to split the work or check it independently.
 5. Use the same evidence to decide whether the system is ready for other people.
 
 <a id="-meet-the-core-terms-first"></a>
-## 🧩 Meet Nineteen Core Terms First
+## 🧩 Meet nineteen core terms first
 
-Find the problem you want to solve in the left column. Read across the row to see what each term means and how you’ll use it in this chapter.
+You can start with just the “Prove it did the right thing” group.
 
 <div class="reader-core-terms">
 <table align="center">
-<thead><tr><th scope="col">What to solve first</th><th scope="col">Core term</th><th scope="col">Plain-language meaning</th><th scope="col">How this chapter uses it / technical boundary</th></tr></thead>
+<thead><tr><th scope="col">What to solve first</th><th scope="col">Core term</th><th scope="col">Plain-language meaning</th><th scope="col">In this chapter</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">Make the task run</th><td><strong>Agent Harness</strong></td><td>The room where the AI helper works</td><td>The execution environment that holds the model, tools, permissions, state, error handling, and records; this chapter uses it to check sources and prepare a summary safely</td></tr>
 <tr><td><strong>Agent Loop</strong></td><td>Do one step, see the result, then choose the next step</td><td>The model repeatedly chooses an action and reads the tool result until it finishes, reaches a limit, or must ask a person</td></tr>
@@ -84,15 +90,14 @@ Find the problem you want to solve in the left column. Read across the row to se
 
 The **Prompt** gives the model instructions and material. **Context** is what it needs for this step.
 
-## 🚪 Entry Conditions
+<a id="-entry-conditions"></a>
+## 🚪 Entry requirements
 
-- [Stage 4](04-agent-frameworks.en.md): know what Agents, Tools, and Workflows are.
-- [Stage 5](05-claude-code-ecosystem.en.md): have seen tool permissions, Subagents, and development workflows.
-- [Stage 6](06-memory-rag.en.md): know that Context, RAG, and Memory are different.
+Finish [C1](03-tool-use-and-hello-agent.en.md), [C2](06-memory-rag.en.md), [C3](04-agent-frameworks.en.md), and [Shared by B and C](harness-and-loop.en.md).
 
-Start with the four core exercises. Docker is optional in Exercise 4.
+Start with the four core exercises. To try things first, jump to [core exercise 1](#core-exercise-1-eval) and come back for any unfamiliar term.
 
-## 📚 Required Reading
+## 📚 Required reading
 
 Read these six in production order:
 
@@ -118,7 +123,7 @@ Read these six in production order:
 </details>
 
 <a id="the-five-layer-engineering-split-prompt--context--harness--loop--graph"></a>
-## 🧭 Harness, Loop, Graph, and Eval: How They Work Together
+## 🧭 Harness, loop, graph, and eval: how they work together
 
 All four concepts apply to the same research assistant. If one source is missing, what makes the assistant search again? What checks the finished summary?
 
@@ -133,21 +138,21 @@ All four concepts apply to the same research assistant. If one source is missing
 
 </div>
 
-Can the assistant send the summary now? Follow the arrows to “Ask for approval.” It can send only after a yes. A refusal or no reply means stop. At the bottom, the **Grader** checks the three sources (**Outcome**) and whether approval came before sending (**Trajectory**).
+Can the assistant send the summary now? Follow the arrows to “Approval.” It can send only after a yes. A refusal or no reply means stop. At the bottom, the **Grader** checks the three sources (**Outcome**) and whether approval came before sending (**Trajectory**).
 
-![Agent Harness is the work environment, Agent Loop is the repeat-and-check rhythm, Workflow Graph is the branching route, and Eval uses a Grader to check Outcome and Trajectory. Send only with approval. Stop on refusal or no reply.](../resources/diagrams/agent-production-relationship.en.png)
+![The dashed box is the Agent Harness, where the assistant can only read until you approve. A missing source sends it back, which is the Agent Loop. After approval the Workflow Graph splits. Yes sends the summary, and no or silence stops it. Below, the Grader checks Outcome and Trajectory.](../resources/diagrams/agent-production-relationship.en.png)
 
 Eval can make the Loop retry, make the Graph choose another route, or make the Harness stop. Putting a Harness and Eval together still does not create the Loop's rules for repeating and stopping.
 
-The learning order is [Stage 3 Agent Loop](03-tool-use-and-hello-agent.en.md) → [Stage 4 Workflow Graph / Agent Framework](04-agent-frameworks.en.md) → safe production integration in this chapter. **Loop Engineering** is an emerging label used by IBM. Usage of **Graph Engineering** still varies.
+The learning order is [Agent Loop in C1](03-tool-use-and-hello-agent.en.md) → [Workflow Graph / Agent Framework in C3](04-agent-frameworks.en.md) → safe production integration in this chapter. **Loop Engineering** is an emerging label used by IBM. Usage of **Graph Engineering** still varies.
 
 <a id="agent-harness"></a>
 
-## 🏗 Agent Harness: Prepare the Safe Workspace
+## 🏗 Agent harness: prepare the safe workspace
 
 **Harness Engineering** means designing the runtime that lets a model act as an Agent. The model produces decisions; the Harness processes input, tools, state, permissions, failures, and results, and it often runs the agent loop directly. An outer scheduler may call the Harness many times, so a Harness is not limited to “one short run.” Sources: [OpenAI — Harness engineering](https://openai.com/index/harness-engineering/), [Anthropic — agent harness definition](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents), and [Anthropic — Managed agents](https://www.anthropic.com/engineering/managed-agents).
 
-### The 8 Core Components of a Harness
+### The 8 core components of a harness
 
 These eight items are this project’s production checklist, not the world’s only official taxonomy.
 
@@ -156,7 +161,7 @@ These eight items are this project’s production checklist, not the world’s o
 | Component | Plain-language meaning | Question before release |
 |:---|:---|:---|
 | **1. Orchestration / Run loop** | Decide what happens next | Who starts, who stops, and what if a handoff fails? |
-| **2. Tool / Permission boundary** | Give it only the keys it needs | Which tools may read, write, or delete? Before dispatching a Subagent, see [the three checks in Stage 5.5](05-claude-code-ecosystem.en.md#subagent-preflight-checks). |
+| **2. Tool / Permission boundary** | Give it only the keys it needs | Which tools may read, write, or delete? Before dispatching a Subagent, see [the three checks in 5.5 of B4](05-claude-code-ecosystem.en.md#subagent-preflight-checks). |
 | **3. Context / State / Checkpoint** | Save where it is now | Can it resume from the correct point? |
 | **4. Retry / Recovery / Idempotency** | Try again without charging twice | Could a retry repeat an email, payment, or database write? |
 | **5. Guardrail / Human approval** | Ask an adult before a risky action | Which actions always require approval? |
@@ -178,7 +183,7 @@ These eight items are this project’s production checklist, not the world’s o
 
 </details>
 
-## 🔁 Agent Loop: Act, Observe, Then Decide
+## 🔁 Agent loop: act, observe, then decide
 
 First separate three kinds of Loop that sound similar but cover different scopes:
 
@@ -188,18 +193,16 @@ First separate three kinds of Loop that sound similar but cover different scopes
 |:---|:---|:---|
 | **Program loop** | The same code block | `for item in items`; this is syntax, not the topic of this section |
 | **Agent Loop** | Model → tool → tool result → model | Keep calling tools inside one run until completion or `max_turns` |
-| **Loop Engineering** | Goal → action → observation → adjustment | Repeat work in one long run or across sessions／schedules, with verification, memory, budgets, and stop conditions on every round |
+| **Loop Engineering** | Goal → action → observation → adjustment | Repeat work in one long run or across sessions/schedules, with verification, memory, budgets, and stop conditions on every round |
 
 </div>
 
 IBM explains Loop Engineering as `Goal → Action → Observation → Adjustment`. The point is not to let an Agent run forever. Every round must answer: **Is the goal still valid? Is the evidence enough? Should we continue, stop, or hand control to a person?**
 
-Therefore, Loop Engineering **is not the next Harness product generation and does not automatically replace a Harness**. In Anthropic's terminology, the Harness itself includes the loop that calls the model and routes tools. IBM's broader Loop Engineering practice includes goals, checking, tools, hooks, context, subagents, and persistent state. Sources draw the boundary differently, so remember the responsibilities instead of memorizing one universal layer diagram. Sources: [IBM — Loop Engineering](https://www.ibm.com/think/topics/loop-engineering) and [Anthropic — Managed Agents](https://www.anthropic.com/engineering/managed-agents).
-
-When models improve, a particular patch may be removable. For example, Anthropic removed context resets used by an earlier harness for newer models. That only means **the same Evals showed one workaround was no longer needed**. It does not mean permissions, safety, logs, evals, or recovery automatically became obsolete. Source: [Anthropic — Harness design for long-running applications](https://www.anthropic.com/engineering/harness-design-long-running-apps). Stage 7.5 explains how to keep, simplify, or remove each part under [Model–Harness Fit](07.5-advanced-agentic-concepts.en.md).
+When models improve, a particular patch may be removable. For example, Anthropic removed context resets used by an earlier harness for newer models. That only means **the same Evals showed one workaround was no longer needed**. It does not mean permissions, safety, logs, evals, or recovery automatically became obsolete. Source: [Anthropic — Harness design for long-running applications](https://www.anthropic.com/research/harness-design-long-running-apps). To keep, simplify, or remove each part, see [Model–Harness Fit in Advanced design](07.5-advanced-agentic-concepts.en.md).
 
 <a id="-graph-engineering--arrange-steps-loops-and-approvals-into-a-complete-route"></a>
-## 🗺 Workflow Graph: Know Where to Go at a Branch
+## 🗺 Workflow graph: know where to go at a branch
 
 The Agent Loop answers, “Should I do this again?” The Workflow Graph answers, “Where should I go next?” It is like a school map with forks. The map arranges the route, but it does not do the work at each stop.
 
@@ -227,15 +230,17 @@ Outside writing sometimes calls this engineering work **Graph Engineering**. The
 
 **Engineering terminology**
 
+Loop Engineering **is not the next Harness product generation and does not automatically replace a Harness**. Anthropic’s Harness already includes the loop that calls the model and routes tools. IBM’s Loop Engineering is broader and also covers goals, checks, subagents and persistent state. Sources draw the line differently, so remember what each part is responsible for. Sources: [IBM — Loop Engineering](https://www.ibm.com/think/topics/loop-engineering) and [Anthropic — Managed Agents](https://www.anthropic.com/engineering/managed-agents).
+
 - [IBM — Loop Engineering](https://www.ibm.com/think/topics/loop-engineering)
 - [Anthropic — Agent harness and eval](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
 - [Microsoft Agent Framework — graph-based workflows](https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/builder-and-execution)
 
 </details>
 
-## 🧪 Eval: State What Good Means, Then Decide How to Grade
+## 📏 Eval: state what good means, then decide how to grade
 
-Eval is not one score or a report added after the system is done. First say what success means. Then use the same method to compare versions.
+Eval is not one score, or a report you add at the end. First say what success means. Then use the same method to compare versions.
 
 Start with the **Outcome**. When the assistant says the summary is ready, open it and check. Did it use three valid sources? Does every citation link work? Did someone approve the summary before it went out?
 
@@ -255,9 +260,9 @@ Next, create a complete **Eval Case**. It is like an exam question that also inc
 
 </div>
 
-![A complete Eval Case includes Input, Initial State, Success Criteria, Forbidden Actions, Optional Reference Answer, Grader, and Case Metadata. Input is only one part](../resources/diagrams/eval-case-anatomy.en.png)
+![A complete Eval Case has seven parts in three rows. The task has input and initial state. What is right has success criteria, forbidden actions and an optional reference. How to grade has the grader and metadata. The last row turns one case into many, checked by people.](../resources/diagrams/eval-case-anatomy.en.png)
 
-Compare Success Criteria and Forbidden Actions in the top row. A summary with all three citations still fails if the agent sends it without approval. The lower row groups complete cases into an **Eval Suite**. Record the version so you can tell whether two runs used the same cases.
+Look at the middle row, “What is right.” A summary with all three citations still fails if the agent sends it without approval. The bottom row groups many cases into an **Eval Suite**. Record the version so you can tell whether two runs used the same cases.
 
 This project calls a human-reviewed, reusable collection of complete cases a **Reviewed Eval Set**. Other sources may say **Golden Set** or **Reference Set**, but these labels do not have one shared definition across vendors. Check whether a source means questions, answers, criteria, or the whole collection.
 
@@ -281,20 +286,22 @@ Anthropic's [Agent Eval guide](https://www.anthropic.com/engineering/demystifyin
 
 The system that loads cases, reruns an Agent, calls a grader, and saves results is the Evaluation Harness defined earlier. It can call an Agent Harness, but their jobs are different: one runs work safely, and one makes tests repeatable and comparable.
 
-## 🔎 Observability: See Which Step Failed
+## 🔎 Observability: see which step failed
+
+Do passing tests keep you safe after launch? In [LangChain’s 2026 survey](https://www.langchain.com/state-of-agent-engineering), 87% use evals, but only 12% are very sure they’d quickly notice a quality drop.
 
 Why did the assistant take so long to produce a summary? Observability lets you investigate questions like this using traces, logs and metrics. Redact passwords, personal information and customer data from these records.
 
 For the research helper, one Trace should answer: Which sources were checked? Which tool failed? How many retries happened? How long did it take? Why did it stop before approval? A Trace helps explain the Trajectory, but “we recorded a lot” does not mean the result is correct. Eval still checks the Outcome.
 
-## 🛑 Approval, Checkpoint, Resume, and Recovery: Stop, Then Continue Safely
+## 🛑 Approval, checkpoint, resume, and recovery: stop, then continue safely
 
 When the research helper is ready to send, it enters Human Approval. The person does not start from zero. They receive the summary, sources, and risks together.
 
 Save progress before approval (Checkpoint). After a restart, continue the task from there (Resume). If it fails, retry, compensate, restore or ask a person (Recovery). For emails, payments or writes, reuse the same idempotency key so the service can recognize a retry.
 
 <a id="-four-release-steps-eval--observability--approval--recovery--deploy"></a>
-## 🛡 Complete Production Route: Eval → Observability → Approval / Recovery → Deploy
+## 🚀 Complete production route: Eval → Observability → Approval / Recovery → Deploy
 
 To **Deploy** a system is to make it available to others. First check that the tests pass, you can inspect the records, risky actions pause for approval and interrupted work can resume.
 
@@ -315,115 +322,109 @@ An **Outcome Eval** checks the outside-world result. For example, an Agent sayin
 
 Build cases from real failures first: for each error, keep a de-identified input, expected Outcome, forbidden actions, and reproduction steps. Do not copy production data into a public repo; use structurally equivalent fake data when needed.
 
-## 🧭 What Is the Difference Between OpenRouter, Pi, OpenCode, Orca, and QM?
+## 🛠 Hands-on exercises
 
-<div align="center" markdown="1">
+Open a terminal in the folder with `README.md` and `examples`, then paste the four blocks in order. They work on Windows, macOS and Linux, and the last line brings you back.
 
-| Name | What it is | One-line memory aid |
-|:---|:---|:---|
-| [OpenRouter](https://openrouter.ai/docs/quickstart) | Model API gateway / router | Connects software to different models; it is not a coding Agent |
-| [Pi](https://github.com/earendil-works/pi) | Agent toolkit and coding-agent CLI | Calls models and tools to finish a task |
-| [OpenCode](https://github.com/anomalyco/opencode) | Open-source coding Agent | Reads, edits, and tests inside a code project |
-| [Orca](https://github.com/stablyai/orca) | Multi-Agent development environment | Runs coding Agents in isolated worktrees for comparison |
-| [QM](https://github.com/yc-software/qm) | Team Multi-Agent harness | Manages people, workspaces, permissions, schedules, and collaboration |
+The tests use simulated data and need no API key. `uv` gets the packages and leaves C1’s `.venv` alone.
 
-</div>
+<a id="core-exercise-1-eval"></a>
+### Core exercise 1: Check an agent with evals
 
-> **Model gateway → Agent runtime → Multi-Agent collaboration platform** do different jobs and can work together.
+**Result:** check the assistant with a fixed set of questions and spot a regression.
 
-## 🛠 Hands-on Exercises
-
-Open a terminal in the folder with `examples` and run the four blocks in order. Use Git Bash on Windows. Tests use simulated data and need no API key. Exercises 2 and 4 each create a virtual environment (`.venv`).
-
-### Core Exercise 1: Eval
-
-**Result:** compare old and new scores to spot a regression.
+Open `examples/stage-7/02-eval/eval_cases.json` first. The first two cases are the opening time and ticket price you kept from C2. The price case adds a rule: with no price in the notice, reply `NOT STATED`. A made-up price fails.
 
 ```bash
-[ -d ../../../examples ] && cd ../../..
 cd examples/stage-7/02-eval
-python test.py
+uv run --python 3.11 python test.py
+cd ../../..
 ```
 
-Search `test.py` for `def test_baseline_reports`. Compare the two `case_pass_rates` entries in that test. Which case went from 1 in the old scores (`baseline`) to 0 in the new ones (`report`)?
+`🎉 15/15 passed` means you’re done. Next, find `def test_baseline_reports` in `test.py` and compare its two `case_pass_rates`. Which case went from 1 in the old scores (`baseline`) to 0 in the new ones (`report`)?
 
-### Core Exercise 2: Observability
+<a id="core-exercise-2-observability"></a>
+### Core exercise 2: See what happens inside an agent
 
-**Result:** open `test.py` and find `req_1`. How long did the step take? How many input and output tokens did it use? Find `ValueError` to see how errors are recorded.
+**Result:** read a log to see how long each step took and where it failed. `🎉 all pass` means you’re done.
+
+Open `test.py` and find `req_1`. How long did the step take? How many input and output tokens did it use? Find `ValueError` to see how errors are recorded.
 
 ```bash
-[ -d ../../../examples ] && cd ../../..
 cd examples/stage-7/03-observability
-python -m venv .venv
-py=.venv/bin/python
-[ -f .venv/Scripts/python.exe ] && py=.venv/Scripts/python.exe
-"$py" -m pip install -r requirements.txt && "$py" test.py
+uv run --python 3.11 --with-requirements requirements.txt python test.py
+cd ../../..
 ```
 
-### Core Exercise 3: Approval, Checkpoint, and Recovery
+<a id="core-exercise-3-approval-checkpoint-and-recovery"></a>
+### Core exercise 3: Pause, save, and continue safely
 
-**Result:** simulate publishing a draft. Rejection blocks publication. With approval, the draft goes out only once, even after a restart. Look for `8/8 passed` to confirm all eight checks passed. [Safety guide](../resources/agent-security.en.md)
+**Result:** simulate sending a draft out, which the program calls “publishing”. Rejection blocks it. With approval, the draft goes out only once, even after a restart.
+
+`🎉 8/8 passed` means you’re done. To approve one yourself, follow [these steps](../examples/stage-7/06-safe-execution/README.en.md). For risky actions, see the [safety guide](../resources/agent-security.en.md).
 
 ```bash
-[ -d ../../../examples ] && cd ../../..
 cd examples/stage-7/06-safe-execution
-python test.py
+uv run --python 3.11 python test.py
+cd ../../..
 ```
 
-### Core Exercise 4: Deploy
+<a id="core-exercise-4-deploy"></a>
+### Core exercise 4: Put an agent behind FastAPI and Docker
 
-**Result:** test `/health` and `/chat`. Find `503` in `test.py` to see how the program responds when the upstream service is unavailable.
+**Result:** test two entry points, `/health` and `/chat`. No Docker needed. `🎉 all pass` means you’re done.
+
+Find `503` in `test.py` to see how the program responds when the model service is down.
 
 ```bash
-[ -d ../../../examples ] && cd ../../..
 cd examples/stage-7/05-deploy
-python -m venv .venv
-py=.venv/bin/python
-[ -f .venv/Scripts/python.exe ] && py=.venv/Scripts/python.exe
-"$py" -m pip install -r requirements.txt && "$py" test.py
+uv run --python 3.11 --with-requirements requirements.txt python test.py
+cd ../../..
 ```
 
 <details markdown="1">
-<summary>🛠 Expand: exercise order, paid paths, and what to observe</summary>
+<summary>🛠 Expand: exercise order, the cloud version, and what to observe</summary>
 
 1. Start with the four command blocks above. These tests use simulated data and need no API key.
-2. Only after Eval, Observability, and Deploy tests pass, choose the local Ollama or Anthropic path in that folder’s README; Safe Execution uses fake actions throughout and needs no model.
+2. Only after the tests for [Core exercise 1](../examples/stage-7/02-eval/README.en.md), [Core exercise 2](../examples/stage-7/03-observability/README.en.md), and [Core exercise 4](../examples/stage-7/05-deploy/README.en.md) pass, choose the local (Ollama) or cloud (Anthropic) version in that guide; [Core exercise 3](../examples/stage-7/06-safe-execution/README.en.md) uses fake actions throughout and needs no model.
 3. Change only one thing: a grading rule, trace field, approval result, corrupted-checkpoint case, or API error response.
 4. Run the test again. Record what changed, which result moved, and whether it stayed within budget.
-5. Docker in Core Exercise 4 is optional at first. Verify behavior with FastAPI tests before starting a service.
+5. Docker in core exercise 4 is optional at first. Verify behavior with FastAPI tests before starting a service.
 
 </details>
 
 <a id="-advanced-options-keep-the-entrances-visible"></a>
 
-## 🧭 Advanced Options
+## 🧭 Advanced options
 
-### Option A: Multi-Agent Debate
+<a id="option-a-multi-agent-debate"></a>
+### Option A: Two agents debate, a third judges
 
 **Result:** two Agents make independent cases and a third Agent judges them with a rule. Do this only after a single-Agent baseline has an Eval and the roles truly need to be separate.
 
 [Open the Multi-Agent example](../examples/stage-7/01-multi-agent-debate/README.en.md)
 
-### Option B: Streaming and Prompt caching
+<a id="option-b-streaming-and-prompt-caching"></a>
+### Option B: Show the answer while checking the cache
 
 **Result:** compare streaming and prompt caching; measure the cost effect yourself. Cache is not a safety or recovery mechanism.
 
-[Open the advanced SDK example](../examples/stage-7/04-sdk-advanced/README.en.md)
+[Open the streaming and cache example](../examples/stage-7/04-sdk-advanced/README.en.md)
 
 <details markdown="1">
 <summary>🧪 Expand: direct test commands for both options</summary>
 
 ```bash
 cd examples/stage-7/01-multi-agent-debate
-python test.py
-
+uv run --python 3.11 --with-requirements requirements.txt python test.py
 cd ../04-sdk-advanced
-python test.py
+uv run --python 3.11 --with-requirements requirements.txt python test.py
+cd ../../..
 ```
 
 </details>
 
-## 🧪 Recommended Mini-Project: A Research Assistant with a Receipt
+## 🎒 Recommended mini-project: a research assistant with a receipt
 
 Use one Agent.
 
@@ -437,7 +438,8 @@ Produce an **execution receipt**: task ID, Outcome, Trajectory, tools, sources, 
 
 Only after the single Agent is stable, consider separating “find sources” and “review” roles. Compare quality, cost, and latency.
 
-## 📊 Agent Benchmark Landscape: How to read it, not just the leaderboard + ⚠ Reward-Hacking Warning
+<a id="-agent-benchmark-landscape-how-to-read-it-not-just-the-leaderboard---reward-hacking-warning"></a>
+## 📊 How to read an agent benchmark
 
 A **Benchmark** is like a shared exam. It helps comparison, but it cannot promise that your real work will perform the same way.
 
@@ -472,7 +474,25 @@ Do not copy one SOTA score into the page as a permanent fact. Release decisions 
 
 </details>
 
-## 🎯 Featured Projects (Templates / SDKs / Tool Collections)
+## 🧭 What is the difference between OpenRouter, Pi, OpenCode, Orca, and QM?
+
+<div align="center" markdown="1">
+
+| Name | What it is | One-line memory aid |
+|:---|:---|:---|
+| [OpenRouter](https://openrouter.ai/docs/quickstart) | Model API gateway / router | Connects software to different models; it is not a coding Agent |
+| [Pi](https://github.com/earendil-works/pi) | Agent toolkit and coding-agent CLI | Calls models and tools to finish a task |
+| [OpenCode](https://github.com/anomalyco/opencode) | Open-source coding Agent | Reads, edits, and tests inside a code project |
+| [Orca](https://github.com/stablyai/orca) | Multi-Agent development environment | Runs coding Agents in isolated worktrees for comparison |
+| [QM](https://github.com/yc-software/qm) | Team Multi-Agent harness | Manages people, workspaces, permissions, schedules, and collaboration |
+
+</div>
+
+> **Model gateway → Agent runtime → Multi-Agent collaboration platform** do different jobs and can work together.
+
+<a id="-featured-projects-templates--sdks--tool-collections"></a>
+<a id="-featured-projects"></a>
+## 🎯 Curated projects
 
 The assistant sent the summary without asking. Use [Google’s Agent Development Kit (ADK) example](https://adk.dev/evaluate/) to compare the log with the expected steps. What’s missing?
 
@@ -518,7 +538,8 @@ Choose by purpose. These ratings are separate from GitHub stars. Try OpenAI Resp
 
 <small>Official documentation and project status checked on 2026-12-16 UTC.</small>
 
-## ✅ Self-Check After Stage 7
+<a id="-self-check-after-stage-7"></a>
+## ✅ Self-check after C4
 
 - [ ] I can verify that the recipient got one email (Outcome) and that someone approved it before sending (Trajectory).
 - [ ] I saved real failures as repeatable Eval cases.
@@ -526,6 +547,8 @@ Choose by purpose. These ratings are separate from GitHub stars. Try OpenAI Resp
 - [ ] Risky tools have only the permissions they need. In Exercise 3, I simulate two attempts without human approval. Both stop (fail closed) and neither logs a publication.
 - [ ] After approval, I can resume from a checkpoint twice with the same idempotency key and see just one publication in the log.
 - [ ] I can show an execution receipt and explain when to stop, recover or roll back.
-- [ ] I can distinguish OpenRouter, an Agent runtime, and a Multi-Agent platform in one sentence, and I know a single Agent is the default.
+- [ ] I start with one Agent and add a second only when the work truly needs splitting.
 
-To work with webpages, go to [Stage 8 — Agent Interfaces](08-agent-interfaces.en.md). If summaries keep losing links, try the optional [Stage 7.5 — Advanced Agentic Choices](07.5-advanced-agentic-concepts.en.md) first.
+Go to the [Capstone](../CAPSTONE.en.md#track-b-project) and build a price comparison tool. Optional: [Advanced design](07.5-advanced-agentic-concepts.en.md) and [Operate web pages](08-agent-interfaces.en.md).
+
+To watch one assistant grow from first line to production, read [Build your first agent in 7 steps](../walkthroughs/build-first-agent-in-7-steps.en.md). It uses a paid API.

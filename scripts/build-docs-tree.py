@@ -43,10 +43,13 @@ CONTENT_DIRS = [
 # copying the whole directory made 35 internal planning pages searchable online.
 CONTENT_FILES = [
     "docs/HOW_TO_USE.md",
+    "docs/HOW_TO_USE.en.md",
+    "docs/HOW_TO_USE.zh-Hans.md",
     "docs/stylesheets/extra.css",
     "docs/javascripts/banner-motion.js",
     "docs/javascripts/header-controls.js",
     "docs/javascripts/reading-tables.js",
+    "docs/javascripts/sections.js",
     "docs/javascripts/study-plan.js",
 ]
 

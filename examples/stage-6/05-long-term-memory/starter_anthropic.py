@@ -1,4 +1,4 @@
-"""Stage 6 練習 5：Long-term memory — Path B（Anthropic）。
+"""C2 練習 5：記住一項偏好 — 雲端版（Anthropic）。
 
 把 generate 改成 Claude；memory store（vector DB）跨 backend 一致。
 
@@ -55,4 +55,4 @@ if __name__ == "__main__":
     # === 自我驗證 ===
     assert any("Python" in fact for fact in r["recalled"]), "應找回 Python 偏好"
     assert r["answer"], "Claude 應回傳文字答案"
-    print(f"\n✅ 練習 5 (Anthropic path) 通過 — Claude {MODEL}")
+    print(f"\n✅ 練習 5（雲端版）通過 — Claude {MODEL}")

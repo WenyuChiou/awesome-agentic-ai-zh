@@ -4,7 +4,7 @@ muse.webp
 Official Muse icon from Meta's download page.
 Page: https://ai.meta.com/muse/download/
 Asset: https://lookaside.fbsbx.com/elementpath/media/?media_id=1251723253746824&transcode_extension=webp&version=1793911304
-Format: 512 × 512 WebP
+Format: 512 × 512 WebP. Only the empty margin is trimmed, to 336 × 336, so it looks as large as the icons next to it.
 
 grok-bot.png
 Grok Bot app icon from the official App Store listing linked by the product page.
@@ -38,11 +38,21 @@ phi.svg: microsoft-color.svg
 qwen.svg: qwen-color.svg
 yi.svg: yi-color.svg
 codex.svg: codex-color.svg
+openhands.svg: openhands-color.svg
+
+These single-color marks sit in white on a dark tile, so one file reads on light and dark pages.
+github-copilot.svg: githubcopilot.svg
+opencode.svg: opencode.svg
+goose.svg: goose.svg
+cline.svg: cline.svg
+pi.svg: pi.svg (Pi Agent, https://pi.dev)
 
 salesforce.svg
 Salesforce company mark shown next to Salesforce Agentforce.
 Page: https://www.salesforce.com/agentforce/
 Asset: https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2024/11/logo-salesforce.svg
 
+openai.svg, openai-dark.svg
 The Stage 0 chat example uses the existing OpenAI Blossom for ChatGPT.
 Source: https://openai.com/brand/
+Only the empty margin around the mark is smaller. The mark itself is unchanged.

@@ -92,27 +92,29 @@ def test_bm25_has_a_plain_meaning_at_the_stage6_encounter() -> None:
 def test_stage6_copyable_commands_only_run_the_local_path() -> None:
     folders = ("01-embeddings", "02-vector-db", "03-chunking-comparison",
                "04-full-rag-pipeline", "05-long-term-memory")
-    for page in PAGES.values():
+    versions = {"zh-TW": ("本機版", "選用版", "雲端版"), "zh-Hans": ("本地版", "选用版", "云端版"),
+                "en": ("local version", "optional version", "cloud version")}
+    for locale, page in PAGES.items():
+        local, optional, cloud = versions[locale]
         text = page.read_text(encoding="utf-8")
-        commands = re.findall(r"```powershell\n(.*?)```", text, flags=re.DOTALL)
+        commands = re.findall(r"```bash\n(cd examples/stage-6/.*?)```", text, flags=re.DOTALL)
         assert len(commands) == len(folders)
         for folder, command in zip(folders, commands):
-            assert command.startswith(
-                "if (Test-Path ../../../examples) { cd ../../.. }\n"
-                f"cd examples/stage-6/{folder}\n"
-            )
+            assert command.startswith(f"cd examples/stage-6/{folder}\n")
+            assert command.endswith("\ncd ../../..\n")
             assert "python starter.py" in command
             assert "starter_anthropic.py" not in command
             install = "python -m pip install -r requirements.txt"
             assert command.index(f"cd examples/stage-6/{folder}") < command.index(install)
             assert command.index(install) < command.index("python starter.py")
             assert (ROOT / "examples/stage-6" / folder / "requirements.txt").is_file()
-            # Both paths remain available in each linked exercise guide.
+            # Both versions remain available in each linked exercise guide.
             suffix = page.name.removeprefix("06-memory-rag")
             guide = ROOT / "examples/stage-6" / folder / f"README{suffix}"
             assert f"../examples/stage-6/{folder}/{guide.name}" in text
-            assert "Path B" in guide.read_text(encoding="utf-8")
-        assert "Path A" in text and "Path B" in text
+            details = guide.read_text(encoding="utf-8").lower()
+            assert local in details and (optional in details or cloud in details)
+        assert local in text.lower() and optional in text.lower()
 
 
 def test_advanced_experiment_compares_three_cumulative_runs() -> None:

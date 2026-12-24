@@ -2,12 +2,12 @@
 
 > **Status**: not contacted · **Channel**: 開發者社群（Discord / 知乎 / GitHub Discussions）
 > **Primary lang**: zh-Hans
-> **Last updated**: 2026-05-09
+> **Last updated**: 2026-12-22
 > **Their main surface**: https://bigmodel.cn / https://github.com/MetaGLM
 
-**Why this target**: 智譜 (Zhipu) 是大陸頭部 AI lab 之一（GLM 系列模型）。我們的 §11 中文圈專用目前**沒有 Zhipu 的條目**——主要是因為他們官方的 agent SDK 沒有一個 active + Apache-licensed 的 canonical repo。
+**Why this target**: 智譜 (Zhipu) 是大陸頭部 AI lab 之一（GLM 系列模型）。我們的 §11 中文圈專用目前**只收了模型 repo（GLM-4.5）**——他們官方的 agent SDK 還沒有一個 active + license 清楚的 canonical repo。
 
-**Pitch angle (邀請式，不是推銷式)**: 我們是中文 agentic AI 的 10 站學習地圖（8 個主題 Stage + Stage 0 準備關 + Stage 7.5 閱讀站）；§11 已經收了 Qwen-Agent + Coze，缺 Zhipu。**邀請他們 PR 一個官方推薦的 Zhipu agent 教材 / SDK / cookbook**——他們在我們 catalog 站 §11 的位置，他們的開發者透過我們學 Zhipu 之外的整個 agentic 生態。
+**Pitch angle (邀請式，不是推銷式)**: 我們是中文 agentic AI 的學習地圖（共用基礎加三條路線）；§11 已經收了 Qwen-Agent、Coze 和 GLM-4.5 模型，還缺 Zhipu 的 agent 教材。**邀請他們 PR 一個官方推薦的 Zhipu agent 教材 / SDK / cookbook**——他們在我們 catalog 站 §11 的位置，他們的開發者透過我們學 Zhipu 之外的整個 agentic 生態。
 
 **Their counter-value**: 中文圈的 entrant developers 有結構化路線可學；GLM/AutoGLM 的曝光。
 
@@ -17,7 +17,7 @@
 
 ```
 中文 agentic AI 學習地圖 awesome-agentic-ai-zh，§11 中文圈專用 已經收 @QwenLM 跟
-@coze-dev——缺 @zhipuai 的 entry。
+@coze-dev——還缺 @zhipuai 的 agent 教材。
 
 如果智譜的同學 / 熱心開發者覺得有官方推薦的 GLM agent cookbook / SDK 該收進來，
 歡迎 PR：github.com/WenyuChiou/awesome-agentic-ai-zh
@@ -35,7 +35,7 @@
 你好智譜社群，
 
 我维护 [awesome-agentic-ai-zh](https://github.com/WenyuChiou/awesome-agentic-ai-zh)
-——一份中文 agentic AI 的 10 站三语学习地图（8 个主题 Stage + Stage 0 准备关 + Stage 7.5 阅读站；zh-TW canonical / zh-Hans / en，分组整理的
+——一份中文 agentic AI 的三语学习地图（共用基础加三条路线；zh-TW canonical / zh-Hans / en，分组整理的
 projects，MIT）。
 
 **§11 中文圈专用** 已经收了：
@@ -43,8 +43,9 @@ projects，MIT）。
 - coze-dev/coze-studio + coze-loop（字节跳动）
 - chatchat-space/Langchain-Chatchat
 - liaokongVFX/LangChain-Chinese-Getting-Started-Guide
+- zai-org/GLM-4.5（模型）
 
-**目前缺智谱 GLM 生态的 entry**——之前评估过 MetaGLM/glm-cookbook 但 246 天没更新，
+**目前缺智谱 GLM 的 agent 教材**——之前评估过 MetaGLM/glm-cookbook 但 246 天没更新，
 不太符合 catalog 的「活跃维护」收录原则。
 
 想问问智谱社群：
@@ -64,10 +65,10 @@ projects，MIT）。
 ```
 你好智谱社群，
 
-我是 awesome-agentic-ai-zh 的维护者 Wenyu。这份是中文 agentic AI 的 10 站三语
+我是 awesome-agentic-ai-zh 的维护者 Wenyu。这份是中文 agentic AI 的三语
 学习地图（分组整理的 projects，三语齐全，MIT）。
 
-§11 中文圈专用 已经收阿里 Qwen-Agent + 字节 Coze，缺智谱的 entry。如果有官方推荐
+§11 中文圈专用 已经收阿里 Qwen-Agent、字节 Coze 和 GLM-4.5 模型，还缺智谱的 agent 教材。如果有官方推荐
 的 GLM agent SDK / cookbook 我应该收进来，请告诉我；或者直接 PR 到 §11。收录原则
 在 resources/style-guide.md（agent-shaped + license 清楚 + 最近活跃）。
 

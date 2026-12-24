@@ -1,4 +1,4 @@
 sentence-transformers>=2.7,<4.0
 numpy>=1.24
-openai>=3.5,<4    # Path B 用 OpenAI embeddings；不裝也能跑 Path A
-anthropic>=1.1,<2    # 儲存庫雙路徑練習約定所需；不裝也能跑 Path A
+openai>=3.5,<4    # 雲端版用 OpenAI embeddings；不裝也能跑本機版
+anthropic>=1.1,<2    # 每題都附雲端版，所以一起列出；不裝也能跑本機版

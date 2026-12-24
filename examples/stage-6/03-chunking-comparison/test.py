@@ -1,4 +1,4 @@
-"""Stage 6 練習 3 自我驗證 — 3 種 chunking strategy 的純邏輯測試（不打 embed）。
+"""C2 練習 3 自我驗證 — 3 種 chunking strategy 的純邏輯測試（不打 embed）。
 """
 
 from __future__ import annotations
@@ -65,4 +65,4 @@ if __name__ == "__main__":
     test_paragraphs_split_on_double_newline()
     test_headings_keep_section_together()
     test_chunk_count_difference()
-    print("\n🎉 全部通過 — 3 種 chunking strategy 邏輯正確")
+    print("\n🎉 all pass — 3 種 chunking strategy 邏輯正確")

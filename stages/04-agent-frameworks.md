@@ -1,8 +1,12 @@
-# Stage 4 — Workflow Graph 與 Agent 框架
+# C3 — 排流程：Workflow Graph 與 Agent 框架
 
 > **繁體中文** | [简体中文](./04-agent-frameworks.zh-Hans.md) | [English](./04-agent-frameworks.en.md)
 
-在 Stage 3，你讓助手查了台北的天氣。現在，換你請它寫一篇台北旅遊簡介。
+<a id="stage-4--workflow-graph-與-agent-框架"></a>
+
+> [← C2 查資料、記偏好](06-memory-rag.md) · **路線 C · 自己建一套 Agentic Workflow** · [下一站：B、C 共用](harness-and-loop.md)
+
+在 C1，助手會查台北的氣溫。在 C2，它會查景點的開館時間。現在把兩件事接起來，請它寫一篇台北旅遊簡介。
 
 假設景點的地址查到了，開放時間卻還沒查到。助手該繼續找，還是可以動筆了？寫完後，誰能決定要不要發布？
 
@@ -13,7 +17,7 @@
 ## 📌 學習目標
 
 - 畫出查資料、寫草稿和等人確認的順序。
-- 判斷哪些步驟用幾行程式就夠，何時值得用 **框架**。
+- 判斷哪些步驟用幾行程式就夠，何時值得用**框架**。
 - 用五個練習比較 LangGraph、CrewAI、Smolagents 和 Pydantic AI 的做法。
 - 說明何時需要分工、怎麼交接，以及中斷後如何繼續。
 
@@ -42,7 +46,7 @@
 </div>
 
 <a id="-先分清loopframework-與-graph"></a>
-## 🧭 先分清：Loop、Graph 與 Framework
+## 🔁 先分清：Loop、Graph 與 Framework
 
 <div align="center" class="reader-table-picker" markdown="1">
 
@@ -52,31 +56,35 @@
 | **Workflow Graph** | 接下來往哪走？ | 看目前的狀態（state）選分支（branch）。資料夠就寫稿，缺資料就先查 |
 | **Agent Framework** | 有哪些現成工具能用？ | 用框架保存草稿和進度 |
 | **Loop Engineering** | 試幾次就該停？ | 查不到就停，說明缺了什麼 |
-| **Production orchestration（上線編排）** | 交給別人用前，還要做什麼？ | Stage 7 會教你設預算、檢查結果、監看每一步，發布前要有人同意。斷線後要能復原，確認同一篇不會發兩次。 |
+| **Production orchestration（上線編排）** | 交給別人用前，還要做什麼？ | C4 會教你設預算、檢查結果、監看每一步，發布前要有人同意。斷線後要能復原，確認同一篇不會發兩次。 |
 
 </div>
 
-Stage 3 的一次來回是 `model → tool call → execute → tool result → model`。流程圖裡的「查資料」就可以包含這段迴圈。
+C1 的一次來回是 `model → tool call → execute → tool result → model`。流程圖裡的「查資料」就可以包含這段迴圈。
 
 先從一個 Agent 開始。需要多個助手分工（**Multi-Agent**）時，再設計交接。你也可能看到 **Graph Engineering** 這個說法，各家用法不同。
 
-## 🗺️ 先看一張選擇地圖
+<a id="-先看一張選擇地圖"></a>
+## 🗺️ 一個做，還是分工做？先看選擇地圖
 
-![四格選擇圖。左右兩欄分別由程式或 Agent 決定下一步。上排是一個流程或助手，下排分成多個角色或助手。](../resources/diagrams/agent-framework-choice-map.png)
+![四格選擇圖。左欄由程式決定下一步，右欄由 Agent 決定。上排一個做，下排分工做。從左上角的單一 Workflow 開始，不夠用再往右或往下。](../resources/diagrams/agent-framework-choice-map.png)
 
 寫台北簡介時，固定先查資料、再寫稿，就選左上角的單一流程。讓助手讀完資料後自己決定要不要再查，就選右上角的單一 Agent。需要分工時，再看下排。
 
 ## 🚪 進入條件
 
-做完 Stage 3 練習 1–3，能說明為什麼一次查得到、另一次被擋下，就可以開始。練習 4–6 選做。第一題用不到 `async` 和 `await`，等程式需要一邊等資料、一邊做別的事再學。
+- 做完 [C1](03-tool-use-and-hello-agent.md) 練習 1–3，能說明為什麼一次查得到、另一次被擋下。
+- 做完 [C2](06-memory-rag.md)，知道公告要重新查，偏好可以記住。
+
+第一題用不到 `async` 和 `await`，等程式需要一邊等資料、一邊做別的事再學。
 
 <details markdown="1">
 <summary>⏱ 展開時間、環境與預算</summary>
 
 - 建議時間：`2–3 週`，約 `10–15 小時`。不用一次看完 19 個專案。
 - 用 Python `3.11` 執行範例。不同練習需要的套件版本可能衝突，每題都在自己的資料夾建立獨立環境。練習 1 用的 CrewAI 版本範圍是 `>=1.15,<2.0`。
-- Path A：Ollama 練習不收 API 費；你的硬體、電力與下載時間仍有成本。
-- Path B 用 Claude Haiku 4.5 比較。每次請求的標準費用是 `輸入 tokens ÷ 1,000,000 × $1 + 輸出 tokens ÷ 1,000,000 × $5`。一題可能送出多次請求。把五題的所有請求加總，就能估算全章費用。
+- 本機版：Ollama 練習不收 API 費；你的硬體、電力與下載時間仍有成本。
+- 雲端版：用 Claude Haiku 4.5 比較。依 2026-12-22 的[標準費率](https://platform.claude.com/docs/en/about-claude/pricing)，每次請求的費用是 `輸入 tokens ÷ 1,000,000 × $1 + 輸出 tokens ÷ 1,000,000 × $5`。一題可能送出多次請求。把五題的所有請求加總，就能估算全章費用。
 
 </details>
 
@@ -93,9 +101,9 @@ Stage 3 的一次來回是 `model → tool call → execute → tool result → 
 
 <a id="-什麼是-multi-agent-framework"></a>
 <a id="-什麼是-agent-framework"></a>
-## <img class="course-symbol" src="../resources/ui/course/branches.webp" width="28" height="28" alt=""> 什麼是 Agent framework？
+## <img class="course-symbol" src="../resources/ui/course/integrate.webp" width="28" height="28" align="absmiddle" alt=""> 什麼是 Agent framework？
 
-只查一次氣溫，沿用 Stage 3 的程式就好。如果每天都要寫簡介，還要等人確認、保留進度，框架就能省下反覆寫這些步驟的時間。**一個 Agent 也能用框架。**
+只查一次氣溫，沿用 C1 的程式就好。如果每天都要寫簡介，還要等人確認、保留進度，框架就能省下反覆寫這些步驟的時間。**一個 Agent 也能用框架。**
 
 <a id="兩個維度先分清楚workflow-vs-agent--single-vs-multi"></a>
 ### 兩個維度先分清楚（workflow vs agent / single vs multi）
@@ -104,7 +112,7 @@ Stage 3 的一次來回是 `model → tool call → execute → tool result → 
 
 | | **Workflow**：程式先寫好路線 | **Agent**：模型動態選下一步 |
 |:---|:---|:---|
-| **一個 Agent** | 線性流程或固定分支 | Stage 3 寫過的工具迴圈 |
+| **一個 Agent** | 線性流程或固定分支 | C1 寫過的工具迴圈 |
 | **多個 Agent** | 固定角色與順序 | 動態 handoff、supervisor 或辯論 |
 
 </div>
@@ -126,10 +134,10 @@ Stage 3 的一次來回是 `model → tool call → execute → tool result → 
 <details markdown="1">
 <summary>展開 Anthropic／Cognition 證據與成本限制</summary>
 
-- [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) 建議先從最簡單可行方案開始；framework 可能遮住 prompt 與 response，使用者仍要懂底層。
-- [Anthropic — Multi-agent Research System](https://www.anthropic.com/engineering/multi-agent-research-system) 說明 multi-agent 適合 breadth-first、可平行的研究。文中的 `90.2%` 是特定 research eval 的相對提升，不是「90% 用例」通則；該系統約使用一般 chat 的 `15×` tokens，也不能套到所有任務。
-- [Cognition — Don't Build Multi-Agents](https://cognition.ai/blog/dont-build-multi-agents) 強調 context fragmentation：細節散在不同 Agent 後，整體判斷可能變差。文章沒有提出「90% 用例不該使用」的統計。
-- 平行分支的完成時間取決於最慢分支、rate limit、重試與最後整合，不是固定 `1/N`。
+- [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) 建議先從最簡單、做得到的方案開始。框架可能遮住你送出的提示詞和收到的回答，所以底下怎麼跑還是要懂。
+- [Anthropic — Multi-agent Research System](https://www.anthropic.com/engineering/multi-agent-research-system) 說明多個 Agent 適合同時查很多方向的研究。文中的 `90.2%` 是某一組研究測試的相對提升，不是「九成情況都適用」。這套系統用掉的 tokens 約是一般聊天的 `15×`，也不能套到所有任務。
+- [Cognition — Don't Build Multi-Agents](https://cognition.ai/blog/dont-build-multi-agents) 提醒：細節散在不同 Agent 後，整體判斷可能變差。文章沒有說「九成情況不該用」。
+- 分給 `N` 個 Agent 同時做，時間不會變成 `1/N`。還要等最慢的那個、用量限制、重試和最後整合。
 
 </details>
 
@@ -156,7 +164,7 @@ Stage 3 的一次來回是 `model → tool call → execute → tool result → 
 - Sequential／Supervisor–Worker：[LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) 可以把 node、edge、state 與 checkpoint 明確畫出。
 - Parallel：適合彼此獨立的研究方向；若工作共享大量 context 或緊密相依，分開反而會遺失資訊。
 - Debate／Society：可延伸閱讀 [AutoGen paper](https://arxiv.org/abs/2308.08155)、[CAMEL](https://arxiv.org/abs/2303.17760)、[ChatDev](https://arxiv.org/abs/2307.07924) 與 [Generative Agents](https://arxiv.org/abs/2304.03442)。論文證明一種設計能被研究，不代表它是你的 production 預設。
-- 如果只想請另一個助手查開放時間，可以用 Claude Code 的子代理人（Subagent）。用設定檔指定它能用的工具，讓它在自己的對話裡查資料，省下自己寫 Python 分派工作的步驟。見 [Stage 5.5](05-claude-code-ecosystem.md#track-b-start)。
+- 如果只想請另一個助手查開放時間，可以用 Claude Code 的子助手（Subagent）。用設定檔指定它能用的工具，讓它在自己的對話裡查資料，省下自己寫 Python 分派工作的步驟。見 [B4 的 5.5](05-claude-code-ecosystem.md#track-b-start)。
 
 </details>
 
@@ -166,9 +174,9 @@ Stage 3 的一次來回是 `model → tool call → execute → tool result → 
 
 | 你現在的情況 | 先看什麼 | 為什麼 |
 |:---|:---|:---|
-| 一個簡單工具迴圈已經夠用 | Raw SDK／Stage 3 寫法 | 最透明、最容易除錯 |
-| 要圖式 state、checkpoint、HITL | **LangGraph** | 低階 orchestration runtime，控制清楚 |
-| 要快速做角色式雛形 | **CrewAI** | Agent、Task、Crew 容易上手；Flows 也支援 persistence 與 human feedback |
+| 一個簡單工具迴圈已經夠用 | Raw SDK／C1 寫法 | 最透明、最容易除錯 |
+| 要畫出分支、存進度、等人確認 | **LangGraph** | 每一步都由你安排，控制清楚 |
+| 要快速做角色式雛形 | **CrewAI** | Agent、Task、Crew 容易上手；Flows 也能存進度、等人回覆 |
 | 已使用 OpenAI 生態、需要 handoff 與 tracing | **OpenAI Agents SDK** | 需要在工作目錄中操作檔案時，再看 Sandbox Agents |
 | Python／.NET 的 Microsoft 團隊 | **Microsoft Agent Framework** | 已 stable，並有 AutoGen／Semantic Kernel 遷移指南 |
 
@@ -181,7 +189,7 @@ Stage 3 的一次來回是 `model → tool call → execute → tool result → 
 
 - **Dynamic tool selection**：先搜尋或路由出少量相關工具，再交給模型。可看 [LlamaIndex tools](https://docs.llamaindex.ai/en/stable/module_guides/deploying/agents/tools/)。
 - **Tool composition**：把 A 的輸出直接接到 B 的輸入，減少不必要的中間文字。
-- **Tool-augmented retrieval**：把 retriever 當工具，再讓 Agent 根據結果決定下一步；完整 RAG 留到 Stage 6。
+- **Tool-augmented retrieval**：把 retriever 當工具，再讓 Agent 根據結果決定下一步；完整做法回看 C2。
 
 這三種做法不一定要用 framework。Framework 的價值是少寫重複程式、留下 state 與 trace；raw SDK 也能實作。
 
@@ -189,40 +197,43 @@ Stage 3 的一次來回是 `model → tool call → execute → tool result → 
 
 ## 🛠 動手練習
 
-在專案資料夾打開 PowerShell，也就是看得到 `README.md` 和 `examples` 的那一層。每題的指令會建立獨立環境（`.venv`），再跑離線測試。通過後，照該題 README 試本機 Ollama（Path A）。想比較雲端 Anthropic（Path B），先看該題的預算上限。
+在專案資料夾打開終端機，也就是看得到 `README.md` 和 `examples` 的那一層。Windows、macOS、Linux 都用同樣的指令，整段貼上就會跑離線測試。
 
-### 練習 1：同一個 agent、兩個 framework
+`uv` 會自動下載 Python 3.11，也替每題準備獨立環境，不會動到 C1 的 `.venv`。最後一行會回到專案資料夾，下一題可以直接貼。
+
+測試通過後，照該題 README 試本機版（Ollama）。想比較雲端版（Anthropic），先看該題的預算上限。
+
+<a id="練習-1同一個-agent兩個-framework"></a>
+### 練習 1：同一段簡介，用兩個框架各做一次
 
 **先做一段草稿。** 用 LangGraph 和 CrewAI 查同一份台北範例資料，寫一段簡介。先跑兩個離線測試。第一個模擬模型請工具查資料，第二個檢查 CrewAI 把什麼任務交給研究員。等人確認的步驟留到練習 3。
 
-```powershell
-if (Test-Path ../../../examples) { Set-Location ../../.. }
-Set-Location examples/stage-4/01-same-agent-two-frameworks
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe test.py
-.\.venv\Scripts\python.exe test_crewai.py
+```bash
+cd examples/stage-4/01-same-agent-two-frameworks
+uv run --python 3.11 --with-requirements requirements.txt python test.py
+uv run --python 3.11 --with-requirements requirements.txt python test_crewai.py
+cd ../../..
 ```
 
 兩次都看到 `all pass`，就可以用本機 Ollama [跑兩個範例，比較它們寫的摘要](../examples/stage-4/01-same-agent-two-frameworks/README.md#local-comparison)。
 
-預算：Path A 單次 API 費 `$0`；Path B 依 `$1／$5` 每百萬輸入／輸出 tokens 計算。若五題各跑一次，本章總額就是五次實際 token 成本相加。
+預算：本機版單次 API 費 `$0`；雲端版依 `$1／$5` 每百萬輸入／輸出 tokens 計算。若五題各跑一次，本章總額就是五次實際 token 成本相加。
 
-### 練習 2：多 agent 角色分配
+<a id="練習-2多-agent-角色分配"></a>
+### 練習 2：一個查、一個寫、一個審稿
 
-**成果**　研究員（Researcher）查資料，寫手（Writer）根據資料寫稿，審稿人（Critic）核對事實和語氣。你能指出每一步交給下一個角色的是什麼。
+**成果**　研究員（Researcher）查資料，寫手（Writer）根據資料寫稿，審稿人（Critic）核對事實和語氣。你能指出每一步交給下一個角色的是什麼。看到 `all pass` 就過關。
 
-```powershell
-if (Test-Path ../../../examples) { Set-Location ../../.. }
-Set-Location examples/stage-4/02-multi-agent-roles
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe test.py
+```bash
+cd examples/stage-4/02-multi-agent-roles
+uv run --python 3.11 --with-requirements requirements.txt python test.py
+cd ../../..
 ```
 
-預算：Path A 單次 API 費 `$0`；Path B 使用同一公式。角色越多，通常會多出 prompt 與呼叫，但沒有固定倍數，請記錄實際 tokens。
+預算：本機版單次 API 費 `$0`；雲端版使用同一公式。角色越多，通常會多出 prompt 與呼叫，但沒有固定倍數，請記錄實際 tokens。
 
-### 練習 3：圖式 workflow
+<a id="練習-3圖式-workflow"></a>
+### 練習 3：寫好先暫停，你同意才發布
 
 **加上確認步驟。** 用 LangGraph 讓程式先判斷要不要查資料，寫好草稿後暫停。
 
@@ -230,50 +241,48 @@ py -3.11 -m venv .venv
 
 另外用 Ollama 跑 `starter.py`，就能看到 `PUBLISHED`（同意）和 `REJECTED`（拒絕）。範例會自動帶入這兩個決定，不用你輸入，也不會真的發布。
 
-```powershell
-if (Test-Path ../../../examples) { Set-Location ../../.. }
-Set-Location examples/stage-4/03-graph-workflow
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe test.py
+```bash
+cd examples/stage-4/03-graph-workflow
+uv run --python 3.11 --with-requirements requirements.txt python test.py
+cd ../../..
 ```
 
-預算：Path A 單次 API 費 `$0`；Path B 依實際 tokens 計算。Checkpoint 保存的是進度，不會自動降低模型費用。
+預算：本機版單次 API 費 `$0`；雲端版依實際 tokens 計算。Checkpoint 保存的是進度，不會自動降低模型費用。
 
-### 練習 4：CodeAct vs JSON tool
+<a id="練習-4codeact-vs-json-tool"></a>
+### 練習 4：讓它寫程式，還是只准用工具？
 
 **CodeAct** 讓模型寫一段程式碼來完成眼前的任務。你可以用這種方式處理現有工具做不到的事。模型產生的程式碼一律視為不可信，只能在沙箱（sandbox）或其他受限環境中執行，不能直接放到主機上任意執行。
 
-**成果**：用同一題比較受限 CodeAct 與 JSON tool call，說出哪一條更容易驗證。
+**成果**：用同一題比較受限 CodeAct 與 JSON tool call，說出哪一條更容易驗證。看到 `all pass` 就過關。
 
-```powershell
-if (Test-Path ../../../examples) { Set-Location ../../.. }
-Set-Location examples/stage-4/04-codeact-vs-json-tool
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe test.py
+離線測試不用 Docker。想實跑這一題的本機版，要先裝好 Docker。不想裝，自我檢查可以改選別題。
+
+```bash
+cd examples/stage-4/04-codeact-vs-json-tool
+uv run --python 3.11 --with-requirements requirements.txt python test.py
+cd ../../..
 ```
 
-預算：Path A 單次 API 費 `$0`；Path B 依實際 tokens 計算。Sandbox、容器或受管執行環境可能另收費。
+預算：本機版單次 API 費 `$0`；雲端版依實際 tokens 計算。Sandbox、容器或受管執行環境可能另收費。
 
-### 練習 5：型別安全 agent
+<a id="練習-5型別安全-agent"></a>
+### 練習 5：答案格式不對，就擋下來
 
 **Type-safe（型別安全）** 要求每個欄位的資料都符合指定的型別。例如，這一題的 `confidence` 要填數字。Pydantic 還會檢查這個數字是否介於 0 和 1 之間。即使 Structured Output 通過檢查，你還是得核對答案是否正確。
 
-**成果**：讓 Pydantic AI 回傳 `answer`、`confidence` 與 `sources`，並親眼看到不合規資料被拒絕。
+**成果**：讓 Pydantic AI 回傳 `answer`、`confidence` 與 `sources`，並親眼看到不合規資料被拒絕。看到 `all pass` 就過關。
 
-```powershell
-if (Test-Path ../../../examples) { Set-Location ../../.. }
-Set-Location examples/stage-4/05-typed-agent
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe test.py
+```bash
+cd examples/stage-4/05-typed-agent
+uv run --python 3.11 --with-requirements requirements.txt python test.py
+cd ../../..
 ```
 
-預算：Path A 單次 API 費 `$0`；Path B 依實際 tokens 計算。Schema 驗證失敗後的重試也會產生 token 成本。
+預算：本機版單次 API 費 `$0`；雲端版依實際 tokens 計算。Schema 驗證失敗後的重試也會產生 token 成本。
 
 <details markdown="1">
-<summary>展開五題的 Path A／Path B 與排錯入口</summary>
+<summary>展開五題的兩種跑法與排錯入口</summary>
 
 每個資料夾都有三語 README、`starter.py`、`starter_anthropic.py`、`test.py` 與 `test_anthropic.py`。先安裝 requirements、再跑 mock test；成功後才照 README 啟動真實模型：
 
@@ -283,7 +292,7 @@ py -3.11 -m venv .venv
 4. [練習 4 README](../examples/stage-4/04-codeact-vs-json-tool/README.md)
 5. [練習 5 README](../examples/stage-4/05-typed-agent/README.md)
 
-如果 `py -3.11` 找不到 Python，先用 `py -0p` 看已安裝的版本。安裝 Python 3.11 後，從這題的第一行指令重新開始。
+終端機說找不到 `uv`？照[設定指南](../resources/setup-guide.md#install-python)裝好，關掉視窗再重開一次。
 
 </details>
 
@@ -295,11 +304,11 @@ py -3.11 -m venv .venv
 
 **完成條件**是拒絕時不發布，同意後才繼續。練習 3 的檢查點只存在記憶體裡。想關掉程式再接著做，還要把進度存到檔案或資料庫。
 
-**先畫出權限**：讓研究助理只讀指定資料。發布工具要等人確認內容和目的地後，才由程式放行。先看 [Agent 安全入門](../resources/agent-security.md)，再到 Stage 7 測試模擬流程會不會等人核准。
+**先畫出權限**：讓研究助理只讀指定資料。發布工具要等人確認內容和目的地後，才由程式放行。先看 [Agent 安全入門](../resources/agent-security.md)，再到 C4 測試模擬流程會不會等人核准。
 
 ## 🎯 精選 Projects
 
-練習 3 裡，什麼情況會出現 `REJECTED`？換個例子試試看。在 [Hugging Face 的郵件範例](https://huggingface.co/learn/agents-course/en/unit2/langgraph/first_graph) 找到 `route_email`，看它怎麼分出垃圾郵件。
+練習 3 裡，什麼情況會出現 `REJECTED`？換個例子試試看。在 [Hugging Face 的郵件範例](https://huggingface.co/learn/agents-course/en/unit2/langgraph/first_graph)找到 `route_email`，看它怎麼分出垃圾郵件。
 
 想自己改一條規則，再看 [LangGraph](https://github.com/langchain-ai/langgraph) ⭐⭐⭐⭐⭐。星等代表本章建議的閱讀順序。
 
@@ -331,11 +340,11 @@ py -3.11 -m venv .venv
   <tbody>
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">特殊路線</th><td><a href="https://github.com/huggingface/smolagents">Hugging Face Smolagents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想比較 CodeAct 與 tool calling，或使用 Hugging Face 生態。</td><td>維護中；Apache-2.0。模型生成 code 必須隔離執行。</td></tr>
     <tr><td><a href="https://github.com/pydantic/pydantic-ai">Pydantic AI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>需要為相依項目指定型別，並自動驗證結構化輸出。</td><td>維護中，MIT。假設城市欄只要求文字，你問台北，助手填了高雄，仍能通過格式檢查（Schema 驗證）。還要核對內容。</td></tr>
-    <tr><td><a href="https://github.com/letta-ai/letta-code">Letta</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>長 session、跨日記憶與 persona-stable 助手。</td><td>現行程式碼在 <code>letta-code</code>，採 Apache-2.0。舊版 V1 API 伺服器已退役。記憶設計見 Stage 6。</td></tr>
+    <tr><td><a href="https://github.com/letta-ai/letta-code">Letta</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>長 session、跨日記憶與 persona-stable 助手。</td><td>現行程式碼在 <code>letta-code</code>，採 Apache-2.0。舊版 V1 API 伺服器已退役。記憶設計見 C2。</td></tr>
     <tr><td><a href="https://github.com/vercel/eve">Vercel Eve</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>TypeScript／Vercel 團隊，需要 durable workflow、sandbox 與 approvals。</td><td>Apache-2.0。2026-06 開放 Public Preview，2026-11-17 正式推出 1.0。舊專案先看升級指南。</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">特化</th><td><a href="https://github.com/run-llama/llama_index">LlamaIndex Agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>文件密集、retrieval 與知識工作流程。</td><td>維護中；MIT。強項是資料與 retrieval，不是所有 orchestration 場景。</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">特化</th><td><a href="https://github.com/run-llama/llama_index">LlamaIndex Agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>文件密集、retrieval 與知識工作流程。</td><td>維護中；MIT。強項是查資料，不是排流程，所以比 C2 少兩星。</td></tr>
     <tr><td><a href="https://github.com/agentscope-ai/agentscope">AgentScope</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>研究多 Agent、需要視覺化與 studio 工具。</td><td>維護中；Apache-2.0。先確認社群、部署與語言需求。</td></tr>
     <tr><td><a href="https://github.com/langchain-ai/langchain">LangChain</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>要模型、retrieval、tool 與 middleware 的高階積木。</td><td>維護中；MIT。複雜 orchestration 可下沉到 LangGraph。</td></tr>
   </tbody>
@@ -348,25 +357,26 @@ py -3.11 -m venv .venv
 
 <small>框架、版本與授權查核（含 Bifrost 和 AutoGen）於 2026-12-16 UTC 完成。</small>
 
-## ✅ 進 Stage 5 前的自我檢查
+<a id="-進-stage-5-前的自我檢查"></a>
+## ✅ 往下走之前的自我檢查
 
 - [ ] 我能分清 Agent Loop、Agent framework、Workflow Graph 與 multi-agent，不把它們當同一件事。
 - [ ] 我能用同一份簡介比較一個助手和兩個助手的成果，說明分工有沒有幫上忙。
 - [ ] 我知道要記下哪些資料（State）、在哪裡存進度（Checkpoint）、交給誰（Handoff），以及何時請人決定（HITL）。
-- [ ] 我跑過五題的離線測試，並完成至少一條 Ollama Path A。
+- [ ] 我跑過五題的離線測試，並完成至少一題的本機版。
 - [ ] 我知道 CodeAct 產生的程式要隔離執行。就算輸出型別正確，景點的開放時間也可能寫錯。
 
 如果還分不清哪一步該由誰決定，回看選擇圖就好，不用重讀 19 列比較表。
 
-想一邊寫簡介，一邊請另一個助手查景點的開放時間？走開發路線（Track B），到 [Stage 5](05-claude-code-ecosystem.md) 的 [5.5](05-claude-code-ecosystem.md#track-b-start) 試試，接著讀到 5.7。想把助手接進程式再讀 5.8。
+流程排好了，助手自己跑的時候，誰來檢查？試幾次該停？到 [B、C 共用](harness-and-loop.md)設好邊界、檢查和停止條件，再進 C4。
 
 <details markdown="1">
-<summary>💡 展開疑難排解與後續路由</summary>
+<summary>💡 想往別的方向走？</summary>
 
-- 想了解 Claude Code subagent：到 Stage 5.5。
-- 想了解 checkpoint 與長期記憶：到 Stage 6。
-- 想把 multi-agent 上線、做 eval 與 observability：到 Stage 7。
-- 想看更前沿的 harness、dynamic workflow 與失敗研究：到 Stage 7.5。
-- 想讓 Agent 操作瀏覽器、電腦或 sandbox：到 Stage 8。
+- 想用現成的助手分工查資料（選讀）：看 [B4 的 5.5](05-claude-code-ecosystem.md#track-b-start)。
+- 想了解長期記憶：回看 [C2](06-memory-rag.md)。
+- 想把 multi-agent 上線、做 eval 與 observability：到 [C4](07-multi-agent-production.md)。
+- 想看更前沿的 harness、dynamic workflow 與失敗研究：看選修的[進階設計](07.5-advanced-agentic-concepts.md)。
+- 想讓 Agent 操作瀏覽器、電腦或 sandbox：到[選修章](08-agent-interfaces.md)。
 
 </details>

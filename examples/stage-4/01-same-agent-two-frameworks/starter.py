@@ -1,12 +1,12 @@
-"""Stage 4 練習 1：同一個 agent、兩個 framework — LangGraph + Ollama（Path A、默認）。
+"""C3 練習 1：同一段簡介，用兩個框架各做一次 — LangGraph + Ollama（本機版、預設）。
 
 任務：搜尋 + 摘要的小 agent。給一個 query、agent 用 search tool 拿資料、回一段摘要。
 這份用 LangGraph。對照的 CrewAI 版本見 starter_crewai.py。
 
 跑法：
     pip install -r requirements.txt
+    ollama serve             # 另開一個終端機執行，視窗保持開著
     ollama pull qwen2.5:3b
-    ollama serve
     python starter.py
 
 驗證：

@@ -1,12 +1,12 @@
-"""練習 2：多工具選擇 — Path A（Ollama 默認、本機免費）。
+"""練習 2：三個工具，選對一個 — 本機版（Ollama 預設、免費）。
 
 讓本機 qwen2.5:3b 在 3 個 tool（web_search / calculator / calendar_lookup）裡選一個。
 重點不是工具強不強，是觀察 schema 的 description / 參數 / required 如何引導模型選對。
 
 跑法：
     pip install -r requirements.txt
-    ollama pull qwen2.5:3b   # Stage 3+ tool-use 默認 model
-    ollama serve             # 預設 port 11434
+    ollama serve             # 另開一個終端機執行，視窗保持開著
+    ollama pull qwen2.5:3b   # C1–C3 用的模型，會呼叫工具
     python starter.py
 
 驗證：

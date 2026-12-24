@@ -8,7 +8,7 @@ the existing sources with Python 3.10+ alone. Only the listed files are bundled.
 import os
 import sys
 from pathlib import Path
-from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+from zipfile import ZipFile, ZipInfo
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -89,8 +89,8 @@ START = (
 
 1. 複製上週的 quotes.xlsx，副本取名 work.xlsx。12 月 17 日 09:00，讀 batch-1、attachments 和 pages。網頁可離線開啟。
 2. 列出修改前後的內容和來源。核對後才動副本，保留公式和同事備註。每支計價時，每包數量填 1。
-3. 在第 4 張工作表寫三行週報。儲存 work.xlsx，再複製一份叫 0900.xlsx。
-4. 11:00 讀 batch-2。繼續更新 work.xlsx 和週報，儲存後再複製一份叫 1100.xlsx。
+3. 在第 4 張工作表更新三家的進度和信件編號。儲存 work.xlsx，再複製一份叫 0900.xlsx。另外寫三行週報給主管，存成 0900.txt。
+4. 11:00 讀 batch-2。繼續更新 work.xlsx，儲存後再複製一份叫 1100.xlsx。三行週報也更新一次，存成 1100.txt。
 5. 留好兩份副本，對照 reference 裡的兩份活頁簿。再用第二批信試一次，報價不應多出一筆。
 6. 選做。用 history.csv 查上次成交價。下週再讀 next-week/C.html，另記官網價。
 
@@ -100,8 +100,8 @@ START = (
 
 1. 复制上周的 quotes.xlsx，把副本命名为 work.xlsx。12 月 17 日 09:00，读 batch-1、attachments 和 pages。网页可离线打开。
 2. 列出修改前后的内容和来源。核对后才改副本，保留公式和同事备注。按个计价时，每包数量填 1。
-3. 在第 4 张工作表写三行周报。保存 work.xlsx，再复制一份，命名为 0900.xlsx。
-4. 11:00 读 batch-2。继续更新 work.xlsx 和周报，保存后再复制一份，命名为 1100.xlsx。
+3. 在第 4 张工作表更新三家的进度和邮件编号。保存 work.xlsx，再复制一份，命名为 0900.xlsx。另外写三行周报给主管，保存成 0900.txt。
+4. 11:00 读 batch-2。继续更新 work.xlsx，保存后再复制一份，命名为 1100.xlsx。三行周报也更新一次，保存成 1100.txt。
 5. 保留两份副本，对照 reference 里的两份工作簿。再用第二批邮件试一次，报价不应多出一条。
 6. 选做。用 history.csv 查上次成交价。下周再读 next-week/C.html，单独记录官网价格。
 
@@ -111,8 +111,8 @@ This is a fictional exercise. All times are Taipei time and all prices are in TW
 
 1. Copy last week’s quotes.xlsx to work.xlsx. At 09:00 on December 17, read batch-1, attachments and pages. The HTML files work offline.
 2. List the old and new values with sources. Check them before updating your copy. Keep the formulas and the mailroom note. Use one unit per pack for individual drives.
-3. Write a three-line report on the fourth sheet. Save work.xlsx and make a copy named 0900.xlsx.
-4. At 11:00, read batch-2. Update work.xlsx and its report. Save it and make a copy named 1100.xlsx.
+3. On the fourth sheet, update the status and email IDs for all three suppliers. Save work.xlsx and make a copy named 0900.xlsx. Then write a three-line report for your manager and save it as 0900.txt.
+4. At 11:00, read batch-2. Update work.xlsx, save it and make a copy named 1100.xlsx. Update the three-line report too and save it as 1100.txt.
 5. Keep both snapshots and compare them with the two workbooks in reference. Run the second batch again. No extra quotes should appear.
 6. Optional practice. Look up the last purchase in history.csv. Next week, read next-week/C.html and record its public price separately.
 
@@ -267,7 +267,10 @@ def build(locale, zip_only):
     archive = ROOT / f"{locale}.zip"
     with ZipFile(archive, "w") as bundle:
         for name, data in sorted(payload.items()):
-            bundle.writestr(ZipInfo(name, (2026, 12, 24, 9, 0, 0)), data, ZIP_DEFLATED)
+            # No compression, one date and one system, so every computer packs the same bytes.
+            entry = ZipInfo(name, (2026, 12, 24, 9, 0, 0))
+            entry.create_system = 3
+            bundle.writestr(entry, data)
     with ZipFile(archive) as bundle:
         assert bundle.testzip() is None and sorted(bundle.namelist()) == sorted(names)
         assert all(bundle.read(name) == data for name, data in payload.items())

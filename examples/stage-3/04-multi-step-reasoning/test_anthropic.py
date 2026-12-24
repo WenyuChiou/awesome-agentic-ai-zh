@@ -1,4 +1,4 @@
-"""Stage 3 練習 4 自我驗證 — Path B（Anthropic starter_anthropic.py）。
+"""C1 練習 4 自我驗證 — 雲端版（Anthropic starter_anthropic.py）。
 
 跑法：
     python test_anthropic.py
@@ -34,7 +34,7 @@ def make_resp(stop_reason: str, *blocks):
 
 def test_tools_handle_math_edges():
     assert divide(10, 2) == "5.0"
-    assert to_percentage(0.3122) == "31.22"
+    assert to_percentage(0.3121) == "31.21"
     _, zero_error, is_error = execute_tool("divide", {"a": 10, "b": 0})
     assert is_error is True
     assert json.loads(zero_error)["error"]["code"] == "division_by_zero"
@@ -46,7 +46,7 @@ def test_population_ratio_uses_four_tool_steps():
         make_resp("tool_use", block_text("Need Taipei population."), block_tool_use("t1", "lookup_population", {"city": "Taipei"})),
         make_resp("tool_use", block_text("Need New York population."), block_tool_use("t2", "lookup_population", {"city": "New York"})),
         make_resp("tool_use", block_text("Divide the two populations."), block_tool_use("t3", "divide", {"a": 2602000, "b": 8336000})),
-        make_resp("tool_use", block_text("Convert ratio to percent."), block_tool_use("t4", "to_percentage", {"ratio": 0.3122})),
+        make_resp("tool_use", block_text("Convert ratio to percent."), block_tool_use("t4", "to_percentage", {"ratio": 0.3121})),
         make_resp("end_turn", block_text("Taipei is about 31% of New York by population.")),
     ]
     result = react_loop("Compare Taipei and New York population.", client=client)

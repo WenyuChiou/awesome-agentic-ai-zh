@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import os
 import subprocess
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -111,6 +112,16 @@ def verdict(probe: Probe) -> str:
     return "failed" if _links.bad_redirect(probe.url, final) else "passed"
 
 
+def failure_line(row: dict, *, annotate: bool) -> str:
+    """Name one broken link in the job log, and on the pull request in GitHub Actions."""
+    moved = row["final_url"] and row["final_url"] != row["url"]
+    message = f"{row['url']}{' -> ' + row['final_url'] if moved else ''} ({row['status']})"
+    if not annotate:
+        return f"Broken link: {message}"
+    message = message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+    return f"::error title=Broken link::{message}"
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", default="origin/main")
@@ -151,6 +162,11 @@ def main() -> int:
     if args.markdown:
         args.markdown.parent.mkdir(parents=True, exist_ok=True)
         args.markdown.write_text(report, encoding="utf-8")
+        # The report file is only an artifact. Say which link broke where people look first.
+        annotate = os.environ.get("GITHUB_ACTIONS") == "true"
+        for row in rows:
+            if row["state"] == "failed":
+                print(failure_line(row, annotate=annotate))
     else:
         print(report, end="")
     if args.json:

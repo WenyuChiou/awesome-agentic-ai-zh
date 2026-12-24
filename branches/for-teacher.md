@@ -4,14 +4,32 @@
 
 [← 回主路線](../README.md)
 
-<!-- freshness: canonical=branches/for-teacher.md; verified_on=2026-08-29; scope=education-guidance,student-data,assessment,tool-availability,project-status; max_age_days=90 -->
+<!-- freshness: canonical=branches/for-teacher.md; verified_on=2026-12-22; scope=education-guidance,student-data,assessment,tool-availability,project-status; max_age_days=90 -->
 
 <a id="使用情境"></a>
 ## 📌 這條路幫你做什麼
 
 學生說「影子變長了」。你再問「剛才移動了什麼？」他卻說不清楚。試著請助手設計一個小活動，讓學生動手做兩次，再說出兩次有什麼不同。
 
-先用**學校核准的 AI 工具**試做下面的練習，不用寫程式。之後想把重複的工作自動化，再看 [Track A](../tracks/cli/A1-cli-intro.md)。
+先用**學校核准的 AI 工具**試做下面的練習，不用寫程式。學校還沒有清單？這題不含學生資料，可以先用自己的聊天助手。
+
+<a id="choose-your-route"></a>
+### 接下來走哪一條？
+
+先做這一頁的第一個練習。想再往下學，照你要做的事挑一條。
+
+<div class="reader-table-picker" align="center" markdown="1">
+
+| 你想做的事 | 走哪一條 | 從這裡開始 |
+|:---|:---|:---|
+| 備課、出題、改寫說明 | **路線 A** | [A1 交代事情](./for-everyday-users.md#reminder-practice) |
+| 每週都要出的作業單，做成固定步驟 | **路線 A** | [A3 做成 Skill](./for-everyday-users.md#make-a-skill) |
+| 一次整理很多份檔案 | **路線 B** | [B1 改一行，再還原](../tracks/cli/A1-cli-intro.md) |
+| 讓學生對著教材提問 | **路線 C** | [C1 工具與迴圈](../stages/03-tool-use-and-hello-agent.md)，再到 [C2](../stages/06-memory-rag.md) |
+
+</div>
+
+第一次用 AI 助手？三條路都建議先讀[共用基礎 Stage 0–3](../README.md#共用基礎stage-03)，約一週。
 
 ## 🎯 學習目標
 
@@ -37,14 +55,15 @@
 <a id="隱私--倫理重要"></a>
 ## 🛡 先守住五條安全線
 
-1. **先看校方政策**：學校規則、核准工具與家長／學生通知要求，比這份學習地圖優先。
+1. **先看校方政策**：學校規則、已核准的工具與家長／學生通知要求，比這份學習地圖優先。
 2. **不要放學生資料**：練習先用虛構內容。未經校方核准，不把姓名、作品、成績或可辨識紀錄貼進工具。
 3. **教師保留決定權**：AI 可以草擬回饋與 Rubric；成績、紀律、升學或特殊教育等重大決定由合格的人員負責。
 4. **每次都要 Human Review**：核對事實、引用、偏見、年齡適切性、無障礙需求與課程目標。
 5. **把使用規則說清楚**：讓學生知道什麼可以用、如何揭露，以及哪些學習證據必須自己完成。
 
-![教師把關 AI 教材的五步循環](../resources/diagrams/teacher-ai-review-loop.png)
+![五步循環。老師寫清楚學習目標，AI 只做草稿，老師檢查隱私、事實和偏見。學生在課堂上試用後，老師看反應，再修改教材。](../resources/diagrams/teacher-ai-review-loop.png)
 
+<a id="first-exercise"></a>
 ## 🛠 第一個練習：做一份可檢查的課堂活動草稿
 
 下課前的兩個短問題叫**離堂單（Exit Ticket）**。看學生怎麼答，就知道下次上課要從哪裡接著教。
@@ -102,7 +121,7 @@
 <a id="prompt-素材庫"></a>
 ## ⭐ 精選 Projects 與學習資源
 
-<small>指引、服務可用性、repository 狀態與授權於 2026-08-29 UTC 依官方頁面與 GitHub API 查核。推薦度是本學習地圖的編輯評分，不是 GitHub stars 或效能排名。</small>
+<small>指引、服務可用性、專案狀態與授權，2026-12-22 UTC 依官方資料和專案在 GitHub 上的檔案查核。推薦度是本學習地圖的編輯評分，不是 GitHub stars 或效能排名。</small>
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="資源表（分類、用途與限制）">
 <table align="center">
@@ -124,63 +143,40 @@
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">模板與進階流程</th><td><div data-field="entry"><strong><a href="https://github.com/anthropics/skills">skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">參考文件、投影片與 spreadsheet Skills</div></td><td><div data-field="status">活躍；各資料夾授權</div><div data-field="limits">不是整個 repository 一張授權；重用前逐資料夾讀授權</div></td></tr>
-<tr><td><div data-field="entry"><strong><a href="https://github.com/obra/superpowers">superpowers</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">參考 planning、寫作與 review 工作流</div></td><td><div data-field="status">活躍；MIT</div><div data-field="limits">通用 workflow 仍要加校方政策與人工 gate</div></td></tr>
-<tr><td><div data-field="entry"><strong><a href="https://github.com/f/prompts.chat">prompts.chat</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="use">比較不同 prompt 寫法</div></td><td><div data-field="status">活躍；MIT／CC0 雙軌</div><div data-field="limits">社群內容品質不一；先挑選、核對，再拿進課堂</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://github.com/obra/superpowers">superpowers</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">參考 planning、寫作與 review 工作流</div></td><td><div data-field="status">活躍；MIT</div><div data-field="limits">流程是通用的，要再加上校方政策和人工核准關卡</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://github.com/f/prompts.chat">prompts.chat</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="use">比較不同 prompt 寫法</div></td><td><div data-field="status">活躍；MIT／CC0 雙軌</div><div data-field="limits">社群內容品質不一；先挑選、核對，再拿進課堂。備課多一道工，所以少一星</div></td></tr>
 </tbody>
 </table>
 </div>
 
-<a id="也適用其他分支"></a>
-## ✅ 完成檢查與下一站
-
-- [ ] 我先讀過校方政策，知道哪些工具可以用。
-- [ ] 我能說明 Scaffolding、Formative Assessment 與 Rubric 的差別。
-- [ ] 我用虛構情境做了一份活動草稿，也親自試過步驟。
-- [ ] 我沒有上傳學生資料，評分和重要決定都由老師負責。
-
-下一站：做日常自動化可走 [Track A](../tracks/cli/A1-cli-intro.md)；自己建立教學 Agent 可走 [Stage 3](../stages/03-tool-use-and-hello-agent.md)；要做教材知識庫可走 [Stage 6](../stages/06-memory-rag.md)；也做研究則看 [研究人員路線](./for-researcher.md)。
-
-<a id="給教師的層級建議"></a>
-<details markdown="1">
-<summary>⏱ 展開：時間、工具、費用與怎麼開始</summary>
-
-第一個練習約需 20–30 分鐘。想先試一小題？打開學校核准的聊天工具，貼上「請出兩題，讓學生用自己的話說明水循環。每題給一個提示，先別公布答案。」用虛構資料就好。上課前，自己核對題目和提示。
-
-- 只做一次備課：停在網頁工具即可。
-- 需要用自己的來源：先確認學校帳號的檔案、分享、保存與訓練條款，再使用來源型 notebook。
-- 每週重跑相同流程：讀 [Track A](../tracks/cli/A1-cli-intro.md)，但先和校方 IT 確認帳號、權限與資料邊界。
-- 價格與方案會變；本頁不保存固定費用或「幾分鐘一定完成」的承諾。
-
-</details>
-
 <a id="備課與上課素材製作"></a>
 <a id="教學現場與學習輔助"></a>
 <a id="其他應用場景"></a>
+## 🧪 更多教學用法
+
 <details markdown="1">
-<summary>🧪 展開：三類教學使用情境</summary>
+<summary>三類教學使用情境</summary>
 
-![教師與 AI agent 使用情境總覽](../resources/diagrams/teacher-ai-use-cases-overview.png)
-
-### 備課與教材
+<a id="備課與教材"></a>**備課與教材**
 
 AI 可以草擬教案、題目、Rubric、投影片大綱與多語版本。教師要核對課綱、事實、難度、授權與無障礙需求。
 
-### 課堂與學習支援
+<a id="課堂與學習支援"></a>**課堂與學習支援**
 
 AI 可以扮演練習對象、提出蘇格拉底式問題、提供分層提示或整理常見錯誤。不要讓它假裝診斷學生，也不要因一次回答就決定能力、需求或成績。
 
-### 行政與溝通
+<a id="行政與溝通"></a>**行政與溝通**
 
-AI 可以草擬家長信、會議摘要與常見問題。寄出前刪除不必要的個資、核對語氣與事實，並由負責的人批准。
+AI 可以草擬家長信、會議摘要與常見問題。寄出前刪除不必要的個資、核對語氣與事實，並由負責的人核准。
 
 </details>
 
 <a id="可以建的流程按教學階段"></a>
 <a id="3-個可直接複製的-prompt-範本"></a>
 <details markdown="1">
-<summary>🧪 展開：兩個額外的可複製模板</summary>
+<summary>兩個額外的可複製模板</summary>
 
-### Rubric 草稿
+<a id="rubric-草稿"></a>**Rubric 草稿**
 
 ```text
 這是虛構作業，不含學生資料。
@@ -189,7 +185,7 @@ AI 可以草擬家長信、會議摘要與常見問題。寄出前刪除不必�
 最後列出教師需要自己決定的地方，不要替學生評分。
 ```
 
-### 常見錯誤整理
+<a id="常見錯誤整理"></a>**常見錯誤整理**
 
 ```text
 以下是我自己寫的三個虛構錯誤例子：[貼上例子]
@@ -200,20 +196,35 @@ AI 可以草擬家長信、會議摘要與常見問題。寄出前刪除不必�
 </details>
 
 <details markdown="1">
-<summary>⚙️ 展開：進階自動化與替代方案</summary>
+<summary>進階自動化與替代方案</summary>
 
-大量處理教材、Email 或表單時，先把流程切成：`選取資料 → 移除不必要資訊 → AI 草擬 → 人工檢查 → 批准 → 發布`。每一步都要能停下來。
+大量處理教材、Email 或表單時，先把流程切成：`選取資料 → 移除不必要資訊 → AI 草擬 → 人工檢查 → 核准 → 發布`。每一步都要能停下來。
 
 - 文件與投影片：先看 [anthropics/skills](https://github.com/anthropics/skills) 的資料夾邊界和個別授權。
-- 課程 Agent：先完成 [Stage 3](../stages/03-tool-use-and-hello-agent.md)，再加工具；不要一開始就接 LMS 寫入權限。
-- 私有教材知識庫：看 [Stage 6](../stages/06-memory-rag.md)，並先確認教材授權、保存位置與刪除方式。
+- 課程 Agent：先完成 [C1](../stages/03-tool-use-and-hello-agent.md)，再加工具；不要一開始就接 LMS 寫入權限。
+- 私有教材知識庫：看 [C2](../stages/06-memory-rag.md)，並先確認教材授權、保存位置與刪除方式。
 - 找不到核准的雲端工具：改用不含學生資料的離線草稿流程，或請校方 IT 提供合規環境。
+
+</details>
+
+## 🙋 時間、費用與常見問題
+
+<a id="給教師的層級建議"></a>
+<details markdown="1">
+<summary>⏱ 時間、工具、費用與怎麼開始</summary>
+
+第一個練習約需 20–30 分鐘。想先試一小題？打開學校核准的聊天工具，貼上「請出兩題，讓學生用自己的話說明水循環。每題給一個提示，先別公布答案。」用虛構資料就好。上課前，自己核對題目和提示。
+
+- 只做一次備課：停在網頁工具即可。
+- 需要用自己的來源：先確認學校帳號的檔案、分享、保存與訓練條款，再使用來源型 notebook。
+- 每週重跑相同流程：先用 [A3 做成 Skill](./for-everyday-users.md#make-a-skill) 和 [A4 串成流程](./for-everyday-users.md#build-a-workflow) 練習，再和校方資訊人員確認帳號、權限和資料範圍。
+- 價格與方案會變，請以官方頁面為準。上面的時間也只是估計。
 
 </details>
 
 <a id="社群備註"></a>
 <details markdown="1">
-<summary>🤝 展開：法規提示、排錯與社群貢獻</summary>
+<summary>🤝 法規提示、排錯與社群貢獻</summary>
 
 法規與政策依地區、年齡、機構和工具合約不同。FERPA、GDPR、台灣《個人資料保護法》或其他規則是否適用，應由校方與合格人員判斷；本頁不是法律意見。
 
@@ -224,10 +235,25 @@ AI 可以草擬家長信、會議摘要與常見問題。寄出前刪除不必�
 | AI 草稿看起來很完整 | 要求列出待核對事實，再逐條回到課本或可靠來源 |
 | 不確定能不能貼學生作品 | 先不要貼；查校方政策、家長／學生通知和工具條款 |
 | 活動只會讓學生抄答案 | 改成分層提示、要求說理由，並保留不用 AI 也能完成的路徑 |
-| 工具不支援你的地區或帳號 | 不繞過限制；換校方核准工具或只使用公開、虛構內容 |
+| 工具不支援你的地區或帳號 | 不繞過限制；換校方核准的工具或只使用公開、虛構內容 |
 
 </div>
 
 歡迎貢獻學科專用模板、年齡適切案例、LMS 安全整合與經過教師實測的工作流。請見 [CONTRIBUTING.md](../CONTRIBUTING.md)。
 
 </details>
+
+<a id="也適用其他分支"></a>
+## ✅ 完成檢查與下一站
+
+- [ ] 我先讀過校方政策，知道哪些工具可以用。
+- [ ] 我能說明鷹架（Scaffolding）、形成性評量（Formative Assessment）和評分規準（Rubric）的差別。
+- [ ] 我用虛構情境做了一份活動草稿，也親自試過步驟。
+- [ ] 我沒有上傳學生資料，評分和重要決定都由老師負責。
+
+**下一站，挑一個。**
+
+- 下次換單元還要再做一次：把活動草稿的步驟[做成 Skill](./for-everyday-users.md#make-a-skill)。
+- 想連學校的行事曆或雲端硬碟：先看[連接與權限](./for-everyday-users.md#agent-permissions)，再問校方能不能開。
+- 想讓學生對著教材提問：走路線 C，從 [C1](../stages/03-tool-use-and-hello-agent.md) 學到 [C2](../stages/06-memory-rag.md)。
+- 也做研究：看[研究人員路線](./for-researcher.md)。

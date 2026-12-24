@@ -224,8 +224,8 @@
             28
           ],
           "badge": [
-            455,
-            280
+            954,
+            257
           ],
           "labels": [
             "目標分支（into）",
@@ -236,8 +236,7 @@
             "修改要合進 main。",
             "Changes go into main.",
             "修改要合进 main。"
-          ],
-          "badge_size": 24
+          ]
         },
         {
           "rect": [

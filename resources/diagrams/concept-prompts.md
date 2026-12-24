@@ -1,5 +1,9 @@
 # Stage 7.5 概念圖重產規格（2 圖 × 3 語言）
 
+> 2026-12-22 起，這幾張圖改由 `scripts/build-lesson-diagrams.cjs` 產生，做法寫在
+> [`locale-variant-prompts.md`](locale-variant-prompts.md)。下面是改版前用圖片生成工具的規格，只供查閱。
+> 圖上要講的事沒有變：四張概念卡沒有先後，三個判斷結果是平行的。
+
 > 2026-09-13 使用 Codex 內建圖片生成工具製作。工具未提供可驗證的引擎版本，
 > 所以本紀錄不宣稱使用特定 Image 型號。`NAME.png` 是繁中，`NAME.en.png`
 > 是英文，`NAME.zh-Hans.png` 是簡中。

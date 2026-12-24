@@ -5,6 +5,7 @@ Internal anchor validator.
 掃所有 .md 內的 cross-file + same-file anchor link，驗 anchor 真實存在於
 target file 的 H1-H6 或明示 `<a id>`／`<a name>`。Markdown heading 使用
 GitHub slug 規則；HTML ID 保持瀏覽器實際使用的精確值。
+沒有 anchor 的相對連結和圖片，則驗目標檔案真的存在。
 
 Usage:
     python scripts/check-anchors.py [--strict]
@@ -28,6 +29,7 @@ import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import unquote
 
 # --- Config ---
 # '.claude' holds git worktrees (.claude/worktrees/<name>/), each a full second copy
@@ -41,6 +43,20 @@ EXCLUDE_PATTERNS: list[str] = []  # mirror files now validated (see module docst
 # Markdown link with anchor: [text](path.md#anchor) or [text](#anchor)
 # Anchor part: starts with # then any non-) char
 ANCHOR_LINK_RE = re.compile(r'\[([^\]]+)\]\(([^)]*?)#([^)]+)\)')
+# The same link written as HTML, as on a button or a card of the course map.
+HTML_ANCHOR_LINK_RE = re.compile(r'<a\b[^>]*?\shref\s*=\s*["\']([^"\'#]*)#([^"\']+)["\']', re.IGNORECASE)
+
+# Relative link or image without an anchor, in Markdown or HTML. GitHub answers 404
+# when the file is missing; the site quietly falls back to the canonical page, so a
+# link to a translation that was never written looks fine there.
+FILE_LINK_RE = re.compile(
+    r'\]\(\s*<?([^()\s<>#]+)>?(?:\s+"[^"]*")?\s*\)'
+    r'|\b(?:href|src)\s*=\s*["\']([^"\'#]+)["\']',
+    re.IGNORECASE,
+)
+INLINE_CODE_RE = re.compile(r'`[^`\n]*`')
+# URL schemes, protocol-relative and site-root paths, and ${...} placeholders.
+NOT_A_REPO_PATH_RE = re.compile(r'[a-z][a-z0-9+.-]*:|/|\$\{', re.IGNORECASE)
 
 # Markdown header: ## or ### etc., capture H2-H6
 # Decorative course icons have empty alt text and add no words to the heading.
@@ -169,6 +185,23 @@ def anchor_exists(content: str, fragment: str) -> bool:
     )
 
 
+def named_differently_on_github(content: str, fragment: str) -> bool:
+    """True when only the site has this anchor, so the link does nothing on GitHub.
+
+    GitHub keeps the space after a course icon and the invisible U+FE0F inside
+    some emoji: ``## <img ...> License`` is ``#-license`` there, not ``#license``.
+    An explicit ``<a id>`` above the heading works in both places.
+    """
+    if fragment in collect_explicit_anchors(content):
+        return False
+    visible = strip_code_blocks(content)
+    same_in_both = {
+        slugify(m.group(2)) for m in HEADER_RE.finditer(visible)
+        if '<img' not in m.group(0) and '\ufe0f' not in m.group(0)
+    }
+    return slugify(fragment) not in same_in_both
+
+
 def parse_anchor_links(content: str, file_path: Path) -> list[tuple[int, str, str]]:
     """
     Extract (line_no, target_file, anchor) tuples from anchor-style links.
@@ -177,14 +210,29 @@ def parse_anchor_links(content: str, file_path: Path) -> list[tuple[int, str, st
     clean = strip_code_blocks(content, source=str(file_path))
     results = []
     for lineno, line in enumerate(clean.split('\n'), 1):
-        for m in ANCHOR_LINK_RE.finditer(line):
-            target_raw = m.group(2).strip()
-            anchor = m.group(3).strip()
+        links = [m.group(2, 3) for m in ANCHOR_LINK_RE.finditer(line)]
+        links += HTML_ANCHOR_LINK_RE.findall(INLINE_CODE_RE.sub('', line))
+        for target_raw, anchor in links:
+            target_raw, anchor = target_raw.strip(), anchor.strip()
             # Skip external URLs (http://..., https://...)
             if target_raw.startswith(('http://', 'https://')):
                 continue
             results.append((lineno, target_raw, anchor))
     return results
+
+
+def missing_link_targets(content: str, path: Path) -> list[tuple[int, str]]:
+    """Return (line_no, target) for anchor-free relative links to a missing file."""
+    clean = strip_code_blocks(content, source=str(path))
+    missing = []
+    for lineno, line in enumerate(clean.split('\n'), 1):
+        for m in FILE_LINK_RE.finditer(INLINE_CODE_RE.sub('', line)):
+            target = (m.group(1) or m.group(2)).strip()
+            if NOT_A_REPO_PATH_RE.match(target):
+                continue
+            if not (path.parent / unquote(target.split('?')[0])).exists():
+                missing.append((lineno, target))
+    return missing
 
 
 def should_skip(path: Path, repo_root: Path) -> bool:
@@ -222,6 +270,8 @@ def validate_file(path: Path, repo_root: Path) -> list[tuple[Path, int, str]]:
                 own_content = content
             if not anchor_exists(own_content, anchor):
                 broken.append((path, lineno, f'same-file anchor not found: #{anchor}'))
+            elif named_differently_on_github(own_content, anchor):
+                broken.append((path, lineno, f'needs <a id="{anchor}"></a> to work on GitHub'))
         else:
             # Cross-file: resolve target path relative to current file
             tgt_path = (path.parent / target_raw).resolve()
@@ -238,6 +288,12 @@ def validate_file(path: Path, repo_root: Path) -> list[tuple[Path, int, str]]:
                 broken.append(
                     (path, lineno, f'anchor not found in {target_raw}: #{anchor}')
                 )
+            elif named_differently_on_github(target_content, anchor):
+                broken.append(
+                    (path, lineno, f'{target_raw} needs <a id="{anchor}"></a> to work on GitHub')
+                )
+    for lineno, target in missing_link_targets(content, path):
+        broken.append((path, lineno, f'target file not found: {target}'))
     return broken
 
 
@@ -265,14 +321,14 @@ def main() -> int:
             print(f'⚠ {md.relative_to(repo_root)}: scan error: {e}', file=sys.stderr)
 
     if not all_broken:
-        print('✓ All internal anchors valid.')
+        print('✓ All internal links and anchors valid.')
         return 0
 
     for path, lineno, msg in all_broken:
         rel = path.relative_to(repo_root)
         prefix = '❌ ' if args.strict else '::warning::'
         print(f'{prefix}{rel}:{lineno}: {msg}')
-    print(f'\nFound {len(all_broken)} broken anchor reference(s).')
+    print(f'\nFound {len(all_broken)} broken internal link(s).')
     return 1 if args.strict else 0
 
 

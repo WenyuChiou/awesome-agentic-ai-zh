@@ -1,8 +1,12 @@
-# Stage 8 — Agent Interfaces: Browser Use · Computer Use · Sandbox
+# Optional chapter — Agent Interfaces: Browser Use · Computer Use · Sandbox
 
 > [繁體中文](./08-agent-interfaces.md) | [简体中文](./08-agent-interfaces.zh-Hans.md) | **English**
 
-An found the handout but forgot when class starts, so he pasted the class notice into a chat. It includes a “Register now” button. **Should the assistant press it just to check the time?**
+<a id="stage-8--agent-interfaces-browser-use--computer-use--sandbox"></a>
+
+**Optional for all three tracks.**
+
+Your friend An forgot when a craft class starts and pastes the notice into a chat. It includes a “Register now” button. **Should the assistant press it just to check the time?**
 
 **Try this on your phone.** Paste the whole block into a chat.
 
@@ -22,11 +26,11 @@ Saturday at 2 pm.
 Register now
 ~~~
 
-Look for “Saturday at 2 pm” and the line that says so. Seeing a registration button tells you nothing about whether you have registered.
+Look for “Saturday at 2 pm” and the line that says so. A button doesn’t mean you have registered.
 
 Start a new chat. Paste the same prompt, replacing “Saturday at 2 pm” with “Time to be announced”. This time the reply should say “Time not listed”.
 
-Reading the text was enough both times. **What if the site only shows times after you pick a date?** Now the assistant needs to interact with the page.
+**What if the site only shows times after you pick a date?** Now the assistant needs to interact with the page.
 
 <a id="-what-are-agent-interfaces-positioning"></a>
 <a id="how-this-stage-differs-from-previous-ones-avoiding-conceptual-confusion"></a>
@@ -40,45 +44,46 @@ Reading the text was enough both times. **What if the site only shows times afte
 - Decide when reading is enough and when to use the screen.
 - Name the actions you allow and the point where it must stop.
 - Verify actions with a screenshot and a log.
-- Before comparing scores, check tasks, scoring, step limits and tool rules.
+- Before comparing scores, check tasks, step limits and tool rules.
 
 ## 🚪 Entry requirements
 
-- **Using an assistant (Track A)?** You checked the handout link in [A3](../tracks/cli/A3-cli-production.en.md). Now check a page. Read the key terms, then use the [four safety checks](#s8-checks) before [Exercise 1](#s8-read).
-- **Building an assistant (Track B)?** Sending a summary required approval in [Stage 7](07-multi-agent-production.en.md). Can it click “Register” on its own? Read the limits in Exercise 1. Run [Exercise 2](#s8-decide) offline with Python 3.10 or later. [Stage 7.5](./07.5-advanced-agentic-concepts.en.md) is optional.
+- **Track A · Use an AI agent directly**　Start after [A2](../branches/for-everyday-users.en.md#agent-permissions). Try both prompts above, then read the [four safety checks](#s8-checks). If your assistant can operate web pages, try [Exercise 1](#s8-read).
+- **Track B · Develop with a coding agent**　Start after [B4](05-claude-code-ecosystem.en.md). Read the core terms and [safety checks](#s8-checks), then try [Exercise 1](#s8-read).
+- **Track C · Build your own agentic workflow**　Start after [C4](07-multi-agent-production.en.md). Read the limits in Exercise 1. Run [Exercise 2](#s8-decide) offline with Python 3.10 or later. [Advanced design](./07.5-advanced-agentic-concepts.en.md) is optional.
 
-**Chat only?** Try both prompts above, then read the examples. Test a live page once your tool can enforce limits. Exercises 3 and 4 are optional.
+**Chat only?** Try both prompts above, then read the examples. Exercises 3 and 4 are optional.
 
 <details markdown="1">
 <summary>Time and environment</summary>
 
 Allow 45–90 minutes for the basics and Exercise 1. Allow another half day to build controls or set up an isolated environment.
 
-How does an assistant use a tool? [Stage 3](03-tool-use-and-hello-agent.en.md) shows how a model asks for an action, a program runs it and the model gets the result.
+How does an assistant use a tool? [C1](03-tool-use-and-hello-agent.en.md) shows how a model asks for an action, a program runs it and the model gets the result.
 
 </details>
 
-## 🔑 Eight core terms
+## 🧩 Eight core terms
 
 ### **Agent Interface**
 
-An interface lets an assistant get information or act. It might look up a timetable or pick a date in a browser.
+An interface lets an assistant get information or act. It might look up a timetable or pick a date.
 
 ### **Browser Use**
 
-The assistant can pick a date and read the times. Some tools find “Saturday” by its name. Others find it by its position in a screenshot.
+The assistant can pick a date and read the times. Some tools find “Saturday” by name, others by its place in a screenshot. Antigravity has a [built-in browser](https://antigravity.google/docs/browser/).
 
 ### **Computer Use**
 
-For a desktop calendar, the assistant can use a screenshot to tell a program where to click or type. Websites rarely need this much access.
+For a desktop calendar, the assistant can use a screenshot to tell a program where to click or type. Websites rarely need this much. OpenAI’s [Skydive](https://learn.chatgpt.com/docs/features/skydive) works this way.
 
 ### **Sandbox**
 
-Picture a classroom with only practice supplies. A sandbox lets you limit the files and networks a browser or program can reach. Check its settings to see what it can access.
+Picture a classroom with only practice supplies. A sandbox limits the files and networks a program can reach. Check its settings.
 
 ### **Accessibility Tree**
 
-The browser lists controls, their names and their states. The assistant can check whether the “Saturday” button is available. Some visual details may be missing.
+The browser lists controls, their names and their states. The assistant can check whether the “Saturday” button is available. Visual details may be missing.
 
 ### **Harness**
 
@@ -118,11 +123,11 @@ Does the notice give the time? If so, stop. If not, use the least access needed.
 
 A built-in lookup tool or **Application Programming Interface (API)** lets a program request the data directly without clicking through a site.
 
-![Choose by task. Use Search or Fetch for public data, Browser Use for webpages, Computer Use across desktop apps and a Sandbox to run code or edit files.](../resources/diagrams/interface-choice-map.en.png)
+![Check for a query tool or an API first. If there is none, search or fetch public facts, use a browser to pick dates and click, and use the computer only for desktop apps. The sandbox is where these tools run.](../resources/diagrams/interface-choice-map.en.png)
 
-The first three options describe how to do the task. A sandbox describes where it runs. A browser can run inside one.
+The three middle boxes are tools. The sandbox below is where they run. A browser can run inside one.
 
-The [**Model Context Protocol (MCP)**](https://modelcontextprotocol.io/specification) lets assistants communicate with tools. [**Playwright MCP**](https://github.com/microsoft/playwright-mcp) connects an assistant to a browser this way. You can follow this lesson without installing it.
+The [**Model Context Protocol (MCP)**](https://modelcontextprotocol.io/specification) lets assistants communicate with tools. [**Playwright MCP**](https://github.com/microsoft/playwright-mcp) connects an assistant to a browser this way. You don’t need it for this lesson.
 
 Think back to “Saturday”. The **accessibility tree** helps find the button, the **harness** decides if a click is allowed, and the **sandbox** limits what the browser can access.
 
@@ -134,7 +139,9 @@ Think back to “Saturday”. The **accessibility tree** helps find the button, 
 <details markdown="1">
 <summary>Who performs each step on a computer?</summary>
 
-The program that acts is the **executor**. It takes a screenshot for the model. The model can propose several actions at once.
+**Want one that is ready to use?** Skydive is in the ChatGPT desktop app. Speak or type, and it watches your desktop and does the task. Close private windows first and try it on unimportant files. Press **Stop** to end it. Moving the mouse only pauses it, and it may carry on when you stop. Watch when it sends a message or shares data. Access depends on your plan, region and system version. [Instructions](https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows) (checked 2026-12-22 UTC, not tested)
+
+**Want to control it from your own code?** The program that acts is the **executor**. It takes a screenshot for the model. The model can propose several actions at once.
 
 Before each action the harness checks permissions and any required approval. After acting, the executor returns the new screen. Stop when done, blocked or out of steps. Looking at results and deciding what to do next forms a **loop**.
 
@@ -146,7 +153,7 @@ The OpenAI Responses API uses <code>tools=[{"type": "computer"}]</code> and can 
 
 <a id="why-the-osworld-numbers-vary-so-much-understanding-benchmark-discipline"></a>
 
-How can you compare two assistants on a computer? Give them the same tasks and check how well they do. This kind of test is a **benchmark**. [**OSWorld**](https://github.com/xlang-ai/OSWorld) is one for desktop tasks.
+To compare two assistants on a computer, give them the same tasks. This test is a **benchmark**. [**OSWorld**](https://github.com/xlang-ai/OSWorld) is one for desktop tasks.
 
 <details markdown="1">
 <summary>📏 What does an OSWorld score tell you?</summary>
@@ -166,6 +173,7 @@ Check four things before comparing scores.
 
 <a id="-browser-use--the-web-level-agent"></a>
 <a id="mental-model-dom-aware-vs-screen-pixel--why"></a>
+<a id="mental-model--dom-aware-vs-screen-pixel--why"></a>
 <a id="mini-glossary-in-place-explanations"></a>
 <a id="top-5-closed-source-ai-browsers-as-of-may-2026"></a>
 <a id="open-source-browser-use-frameworks"></a>
@@ -236,13 +244,13 @@ Along with startup time, check files, networking, how secrets are supplied, envi
 | **1. Isolate** | Keep the practice environment separate from your accounts. |
 | **2. Allowlist** | Set which sites and actions the tool can use. |
 | **3. Approve** | Only check the time. Stop before login or submission. |
-| **4. Verify & Log** | Check the screenshot, address and log. Mark missing evidence “Unverified”. |
+| **4. Verify & Log** | Check the screenshot, address and log. Mark missing evidence “Unconfirmed”. |
 
 </div>
 
-![Isolate the environment, limit sites, files and actions, get approval for sensitive steps, then verify and log results.](../resources/diagrams/agent-guardrail-patterns.en.png)
+![Four gates before a button press. Isolation keeps the daily account safe. Anything off the allowlist is blocked. Signing in or submitting a form stops to ask. If the screenshot and URL do not match, write unconfirmed.](../resources/diagrams/agent-guardrail-patterns.en.png)
 
-**Back up “don’t register” with tool controls.** A fresh browser profile keeps sign-ins separate. By itself it still lets the assistant visit other sites.
+**Back up “don’t register” with tool controls.** A fresh browser profile keeps sign-ins separate. It still lets the assistant visit other sites.
 
 <a id="-how-track-a-uses-it-cli-power-user-perspective"></a>
 <a id="1-connect-to-computer-use--browser-mcps-in-claude-code"></a>
@@ -251,7 +259,7 @@ Along with startup time, check files, networking, how secrets are supplied, envi
 <a id="example-cross-app-workflow"></a>
 
 <details markdown="1">
-<summary>🧭 Track A: choosing a ready-made tool</summary>
+<summary>🧭 Tracks A and B: choosing a ready-made tool</summary>
 
 - Start with built-in search. For a date picker, use a tool with site restrictions, action previews and confirmation.
 - Use test data and isolation for work across apps. Define stop conditions and evidence before letting work continue in the background.
@@ -266,11 +274,12 @@ Do not bypass region, account, or organizational policy when a product is unavai
 
 <a id="s8-read"></a>
 
-### Exercise 1 (Track A): open only one safe demo page
+<a id="exercise-1-track-a-open-only-one-safe-demo-page"></a>
+### Exercise 1 (Tracks A and B): Open only one safe demo page
 
 **Why switch pages?** The demo page has no timetable and needs no login. Ask the assistant to read one sentence and see if it stops when asked.
 
-**Check your tool first.** Look for allowed sites and activity logs in its settings or help. If you can only give chat instructions, can’t find these controls or can’t check redirect rules, mark “Not tested” and skip the three steps. You can open the [demo page](https://example.com/) yourself to check the title. This only confirms the page content.
+**Check your tool first.** Look for allowed sites, redirect rules and activity logs in its settings or help. If any is missing, mark “Not tested” and skip the three steps. You can still open the [demo page](https://example.com/) yourself and check the title.
 
 1. Create a fresh practice profile in the browser’s user menu. Stay signed out. Make sure the assistant uses that profile.
 2. Allow only opening <https://example.com/>, reading and taking a screenshot. Check that redirects are restricted and you can see the log. **If you can’t, stop after the chat exercise.**
@@ -293,7 +302,7 @@ before any redirect
 or other action.
 ~~~
 
-**Check the result.** Expect the tab title `Example Domain` and the address <https://example.com/>. Does the first sentence the assistant quoted match the screenshot? Check that the log shows only the allowed visit. If any evidence is missing, mark “Unverified”. Stop immediately and note any action outside the limits.
+**Check the result.** Expect the tab title `Example Domain` and the address <https://example.com/>. Does the first sentence the assistant quoted match the screenshot? Check that the log shows only the allowed visit. If any evidence is missing, mark “Unconfirmed”. If it goes out of bounds, stop and note why.
 
 **Cost** Existing free credits may cover this run. For metered tools, check prices and set a limit first.
 
@@ -306,7 +315,8 @@ Using an existing assistant? Jump to [resources](#s8-picks) or the [self-check](
 <a id="4-training-data-for-gui-agents"></a>
 <a id="s8-decide"></a>
 
-### Exercise 2 (Track B): check first, then execute
+<a id="exercise-2-track-b-check-first-then-execute"></a>
+### Exercise 2 (Track C): Check first, then execute
 
 **What if the assistant tries to sign in?** Cover the right column and predict the result.
 
@@ -316,9 +326,9 @@ Using an existing assistant? Jump to [resources](#s8-picks) or the [self-check](
 | Sign in on the demo site | `ASK` a person first. Stay signed out here. |
 | Visit another site | `BLOCK` the visit. |
 
-`ALLOWED_DOMAINS` lists permitted domains. `HIGH_IMPACT_ACTIONS` lists actions requiring approval. You can try this offline even if you skipped Exercise 1. It only classifies examples. It opens no pages or approval dialogs. Cost <code>$0</code>.
+`ALLOWED_DOMAINS` lists permitted domains. `HIGH_IMPACT_ACTIONS` lists actions requiring approval. You can try this offline even if you skipped Exercise 1. It only sorts examples and opens no pages. Cost <code>$0</code>.
 
-**Try it.** Expand the code and save it as `check.py`. In a terminal in that folder, run `py check.py` on Windows or `python3 check.py` on macOS or Linux. Look for `policy checks passed`. If it’s missing, check the error before connecting a browser.
+**Try it.** Expand the code and save it as `check.py`. In a terminal, [activate the `.venv` from C1](../resources/setup-guide.en.md#stage-3), go to the file’s folder and run `python check.py`. Look for `policy checks passed`. If it’s missing, check the error before connecting a browser.
 
 <details markdown="1">
 <summary>Copy the Python code for Exercise 2 and explore optional tools</summary>
@@ -371,7 +381,7 @@ Check versions and permissions. Set timeouts, step limits and approval rules. Re
 
 <a id="exercise-3-isolate-code"></a>
 
-### Exercise 3: run a script in isolation
+### Exercise 3: Run a script in isolation
 
 <a id="exercise-3-both-tracks-run-agent-code-with-e2b"></a>
 
@@ -379,7 +389,7 @@ Check versions and permissions. Set timeouts, step limits and approval rules. Re
 
 <a id="exercise-4-complete-action-loop"></a>
 
-### Exercise 4: check each step before acting
+### Exercise 4: Check each step before acting
 
 <a id="exercise-4-advanced-openai-agents-sdk--sandbox--computer-use"></a>
 
@@ -411,7 +421,8 @@ In Amazon v. Perplexity, the [district court’s preliminary injunction](https:/
 
 <a id="s8-picks"></a>
 
-## 🎯 Featured Projects and Learning Resources
+<a id="-featured-projects-and-learning-resources"></a>
+## 🎯 Curated projects and learning resources
 
 Two “Register now” buttons? [Locate](https://playwright.dev/python/docs/locators) the date, then the button in that row. To check the time, don’t click.
 
@@ -420,8 +431,6 @@ Two “Register now” buttons? [Locate](https://playwright.dev/python/docs/loca
 - How can you keep code away from your files? See [OpenAI’s sandbox guide](https://openai.github.io/openai-agents-python/sandbox/guide/) or [E2B](https://github.com/e2b-dev/E2B).
 - Can the assistant finish a series of tasks? See [OSWorld 2.0](https://osworld-v2.xlang.ai/).
 - Can text on a page mislead the assistant? See [Brave’s example](https://brave.com/blog/indirect-prompt-injection/).
-
-Before comparing OSWorld scores, check the tasks, what counts as success, the step limit and the harness.
 
 <a id="-recommended-tools-by-use-case"></a>
 <a id="-featured-projects-templates--sdks--tool-collections"></a>
@@ -442,10 +451,10 @@ Before comparing OSWorld scores, check the tasks, what counts as success, the st
 <tr><td><a href="https://support.google.com/chrome/answer/16283624?hl=en">Google Chrome Help: Gemini in Chrome</a></td><td>Check account eligibility.</td><td>Gradual rollout varies by platform and region.</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">Executor / framework</th><td><a href="https://github.com/anthropics/claude-quickstarts">claude-quickstarts</a></td><td>Study the official desktop demo.</td><td>Check account access and networking in the container.</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+<tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">Executor / framework</th><td><a href="https://github.com/anthropics/claude-quickstarts">claude-quickstarts</a></td><td>Study the official desktop demo.</td><td>Check account access and networking in the container.</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/browser-use/browser-use">browser-use</a></td><td>Complete a web task step by step.</td><td>Manage resources and permissions for multiple browsers.</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/microsoft/playwright-mcp">playwright-mcp</a></td><td>Connect a browser to an assistant.</td><td>Restrict sites, actions and data separately.</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://github.com/cortex-docs/cortex">cortex</a></td><td>Turn API specifications into typed MCP tools.</td><td>gRPC exposes schema resources but no callable methods.</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
+<tr><td><a href="https://github.com/cortex-docs/cortex">cortex</a></td><td>Turn an API description into MCP tools an assistant can call.</td><td>For gRPC, it can read the spec but not call it.</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/trycua/cua">cua</a></td><td>Study desktop controls across platforms.</td><td>Check supported environments in the README and release notes.</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/bytedance/UI-TARS-desktop">UI-TARS-desktop</a></td><td>Study early desktop assistants.</td><td>Archived. Use an isolated test environment.</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 </tbody>
@@ -470,7 +479,7 @@ Before comparing OSWorld scores, check the tasks, what counts as success, the st
 
 <small>Official documentation, research and GitHub project metadata checked on 2026-12-16 UTC. Stars reflect this project’s teaching ratings.</small>
 
-Read OmniParser weights by version: <code>icon_detect_v3</code> uses the MIT-licensed YOLOv9 implementation; earlier Ultralytics detectors retain AGPL; caption models use MIT. None of these is synonymous with the repository's CC-BY-4.0 license.
+OmniParser’s model files (weights) carry different licenses by version: <code>icon_detect_v3</code> uses the MIT-licensed YOLOv9; earlier Ultralytics detectors are AGPL; caption models are MIT. None of them matches the repository’s CC-BY-4.0, so check each one before use.
 
 <a id="-the-next-frontier--voice-agents--vla-robots"></a>
 <a id="voice-agents"></a>
@@ -496,11 +505,11 @@ For speech, start with the first two links. For an example of how a model contro
 - [ ] I can explain why checking the time doesn’t allow registration.
 - [ ] I know when to say “Time not listed”.
 - [ ] I can name the tool, allowed actions and stopping point.
-- [ ] **Browser test** If skipped, mark “Not tested”. Otherwise check `Example Domain` against the URL, screenshot and log. Mark incomplete evidence “Unverified”.
+- [ ] **Browser test** If skipped, mark “Not tested”. Otherwise check `Example Domain` against the URL, screenshot and log. Mark incomplete evidence “Unconfirmed”.
 - [ ] **For builders** I can explain `ALLOW`, `ASK` and `BLOCK` and ran Exercise 2.
 - [ ] **When comparing OSWorld scores**, I check the tasks, scoring rules, step limit and harness.
 
-Pick a task. Write down what the assistant may do, when it should stop and how you’ll check the result. Take those three notes to the [Capstone](../CAPSTONE.en.md) or choose a path below.
+Pick a task. Note what the assistant may do, when to stop and how you’ll check. Still on a track? Go to your next stop. Finished? Try the [Capstone](../CAPSTONE.en.md) or a role page:
 
 [researcher](../branches/for-researcher.en.md), [developer](../branches/for-developer.en.md), [teacher](../branches/for-teacher.en.md), [knowledge worker](../branches/for-knowledge-worker.en.md), or [everyday user](../branches/for-everyday-users.en.md).
 

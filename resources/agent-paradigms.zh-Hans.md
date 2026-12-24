@@ -2,13 +2,13 @@
 
 # Agent 工具怎么分：身份、操作界面、部署位置
 
-> [← 回主路线 README](../README.zh-Hans.md)
+> [← 回到主路线](../README.zh-Hans.md) · 选读：B1 挑工具或 C3 挑框架前再看
 
 <!-- freshness: canonical=resources/agent-paradigms.md; verified_on=2026-12-16; scope=tool-identity,surfaces,deployment,security,project-status; max_age_days=90 -->
 
 在自己的电脑上打开助手，文件内容一定留在电脑里吗？先看助手能读什么，再看它把问题发到哪里。
 
-## 📌 先分清三条轴
+## 🧭 先分清三条轴
 
 <div align="center" markdown="1">
 
@@ -20,12 +20,12 @@
 
 </div>
 
-例如，编程助手从终端换到编辑器，改变的是**操作界面（Surface）**。从云端模型换成本机模型，改变的是**部署方式（Deployment）**。它的**主要用途（Identity）**仍然是帮你写程序。
+例如，程序开发助手从终端换到编辑器，改变的是**操作界面**（Surface）。从云端模型换成本机模型，改变的是**部署位置**（Deployment）。它的**身份**（Identity）仍然是帮你写程序的助手。
 
 ## 🎯 你会学会什么
 
 - 分清 OpenCode、Pi、OpenRouter 和 Ollama，不再把它们当作同一类。
-- 先选择工作身份，再选择界面和部署位置。
+- 先决定要做什么，再选界面与执行位置。
 - 知道“本地”“开源”“有 permission prompt”都不等于安全保证。
 - 把 **Subagent** 当作执行方式，不当作第六种产品。
 
@@ -35,7 +35,7 @@
 
 | 核心词 | 白话定义 | 例子 | 它不自动负责什么 |
 |:---|:---|:---|:---|
-| **Coding Agent／Harness（程序代理／工作台）** | 能在允许范围内读文件、改文件、跑命令，再回来报告 | Claude Code、Codex、OpenCode、Pi、Aider、goose | 不一定包含模型、Router 或 Sandbox |
+| **Coding Agent／Harness（程序开发助手／执行架构）** | 能在允许范围内读文件、改文件、跑命令，再回来报告 | Claude Code、Codex、OpenCode、Pi、Aider、goose | 不一定包含模型、Router 或 Sandbox |
 | **Router（路由器）** | 把模型请求转发给不同 Provider | OpenRouter | 不会自己修改 repo，也不管理文件权限 |
 | **Local Runtime（本地模型引擎）** | 在自己的电脑加载并运行模型 | Ollama、vLLM | 不会自己理解任务或操作工作目录 |
 | **Agent Framework（代理框架）** | 给开发者编写状态、步骤、Handoff 和 Workflow 的工具箱 | LangGraph、CrewAI、Microsoft Agent Framework | 不是安装后就能替你完成工作的成品 Agent |
@@ -43,9 +43,9 @@
 
 </div>
 
-看图下方的例子。你可以用 OpenCode 或 Pi 改档，通过 OpenRouter 选云服务，也可以搭配 Ollama 在本机运行模型。选好助手后，还要确认它实际连到哪个模型。
+看图下方的例子。你可以用 OpenCode 或 Pi 改文件，通过 OpenRouter 选云服务，也可以搭配 Ollama 在本机运行模型。选好助手后，还要确认它实际连到哪个模型。
 
-![从左到右，先看工具能做什么，再看操作界面，最后确认程序和模型各在哪里运行。](diagrams/agent-tool-axes.zh-Hans.png)
+![遇到新工具，先问三件事。它负责什么，从哪里使用，在哪里运行。下方是例子，OpenCode 和 Pi 会改文件，OpenRouter 转发请求，Ollama 在本机跑模型。](diagrams/agent-tool-axes.zh-Hans.png)
 
 ## 🧭 常见工具放在哪里
 
@@ -58,18 +58,19 @@
 | [OpenRouter](https://openrouter.ai/docs/faq) | Router | API | 托管云端服务 | 它不会自己读文件或执行命令 |
 | [Ollama](https://ollama.com/) | Local Runtime | CLI、API | 本机、自己的服务器或[云服务](https://docs.ollama.com/cloud) | 选云端模型时，请求会送到云端。若数据不能外传，先确认模型和连接设置 |
 | [Aider](https://aider.chat/docs/) | Coding Agent／pair programmer | 终端 | 本地 | 先看清 Git auto-commit／`--no-verify` 行为 |
-| [goose](https://block.github.io/goose/) | Coding／general Agent | CLI、桌面、API | 本地 | Extension 权限要单独审查 |
+| [goose](https://goose-docs.ai/) | Coding／general Agent | CLI、桌面、API | 本地 | Extension 权限要单独审查 |
 | [Hermes Agent](https://github.com/NousResearch/hermes-agent) | Agent runtime＋Chat Gateway | CLI、消息平台 | 本地或自己的主机 | Chat 入口不等于 24/7、安全或零维护 |
 | [OpenClaw](https://github.com/openclaw/openclaw) | 可自建的 Agent／assistant 平台 | Web、Chat、CLI，取决于部署 | 本地、云端或 edge | 在 edge 运行不代表没有网络、工具或数据外泄风险 |
 
 </div>
 
-## 📚 必读阅读
+<a id="-必读阅读"></a>
+## 📚 必修阅读
 
-1. [CLI Agents 指南](cli-agents-guide.zh-Hans.md)：比较登录、Provider、Sandbox、项目规则和权限。
-2. [Stage 4：Workflow Graph 与 Agent 框架](../stages/04-agent-frameworks.zh-Hans.md)：学习 Framework 和 Workflow Graph。
-3. [Stage 5：Claude Code 生态](../stages/05-claude-code-ecosystem.zh-Hans.md)：学习 Skills、MCP、Hooks 和 Subagents。
-4. [Stage 7：Agent Production Engineering](../stages/07-multi-agent-production.zh-Hans.md)：学习 Harness、Loop、Graph、跨系统 Eval 和上线边界。
+1. [CLI 助手指南](cli-agents-guide.zh-Hans.md)：比较登录、Provider、Sandbox、项目规则和权限。
+2. [C3：Workflow Graph 与 Agent 框架](../stages/04-agent-frameworks.zh-Hans.md)：学 Framework 与 Workflow Graph。
+3. [B4：接工具](../stages/05-claude-code-ecosystem.zh-Hans.md)：学 Skills、MCP、Hooks 与 Subagents。
+4. [C4：Agent 上线工程](../stages/07-multi-agent-production.zh-Hans.md)：学 Harness、Loop、Graph、跨系统 Eval 与上线边界。
 
 ## 🪜 三步选择法
 
@@ -80,48 +81,49 @@
 <details markdown="1">
 <summary>展开四个生活场景和安全边界</summary>
 
-### 编写一个小功能
+<a id="编写一个小功能"></a>**编写一个小功能**
 
 选择一个 Coding Agent／Harness，在 demo branch 中要求它先说明计划、再修改一个文件、运行测试并显示 diff。模型可以来自 Provider API，也可以由 Ollama 在本地运行。
 
-### 用一个 API key 尝试不同 Provider
+<a id="用一个-api-key-尝试不同-provider"></a>**用一个 API key 尝试不同 Provider**
 
 Coding Agent 仍负责文件和命令；OpenRouter 只负责转发模型请求。两者的账单、数据政策和权限要分开看。
 
-### 手机接收例行整理
+<a id="手机接收例行整理"></a>**手机接收例行整理**
 
 Hermes Agent 这类工具可以连接 Messaging Gateway。你仍要处理主机更新、密钥、允许的工具、失败重试和消息平台权限。
 
-### 在 edge 设备处理敏感数据
+<a id="在-edge-设备处理敏感数据"></a>**在 edge 设备处理敏感数据**
 
 本地模型可以减少把 Prompt 发送给外部 Provider 的需要，但 Agent 如果能联网、调用工具或读取其他文件夹，仍可能把数据带出去。要使用防火墙、容器／VM、最小权限、假数据测试和人工审核。
 
 </details>
 
 <a id="subagent--在-agent-runtime-里再-spawn-agent"></a>
-## Subagent：助手怎么把一部分工作交给另一个助手？
+<a id="subagent助手怎么把一部分工作交给另一个助手"></a>
+## 🤝 Subagent：怎么把一部分工作交给别的助手？
 
-**Subagent（子代理）** 是主 Agent 把一小块任务交给另一个隔离工作者。它回答的是“工作怎么分”，不是“产品运行在哪里”。
+**Subagent（子助手）** 是主 Agent 把一小块任务交给另一个隔离工作者。它回答的是“工作怎么分”，不是“产品运行在哪里”。
 
 <div align="center" markdown="1">
 
-| 路径 | 谁负责建立子代理 | 适合什么 |
+| 路径 | 谁负责建立子助手 | 适合什么 |
 |:---|:---|:---|
 | **Framework-based** | 你的 Python／TypeScript orchestration 程序 | 要自己控制状态、Provider、Handoff 和 Workflow |
 | **Coding-Agent native** | Claude Code、Codex 等 Agent runtime | 在同一个 repo 中拆分研究、实现或审查任务 |
 
 </div>
 
-不论哪条路径，都要给子代理明确范围、输出格式、预算、停止条件和验证方式。主代理仍要读取结果；“使用了多个 Agent”不是正确性的证明。
+不论哪条路径，都要给子助手明确范围、输出格式、预算、停止条件和验证方式。主助手仍要读取结果；“使用了多个 Agent”不是正确性的证明。
 
-继续阅读 [Stage 5 的 Subagents](../stages/05-claude-code-ecosystem.zh-Hans.md) 和[可直接复制的 Subagent Cookbook](subagent-cookbook.zh-Hans.md)。
+延伸：[B4 的 Subagents](../stages/05-claude-code-ecosystem.zh-Hans.md) 与[派工示例集](subagent-cookbook.zh-Hans.md)。
 
 ## 🎯 精选 Projects 与学习资源
 
 星星是本学习地图的阅读优先级，不是 GitHub stars，也不是工具总排名。
 
 <table align="center">
-<thead><tr><th>分类</th><th>Project／资源</th><th>用它学什么</th><th>限制</th><th>评分</th></tr></thead>
+<thead><tr><th scope="col">分类</th><th scope="col">Project／资源</th><th scope="col">用它学什么</th><th scope="col">限制</th><th scope="col">评分</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Coding Agent／Harness</th><td><a href="https://github.com/anomalyco/opencode">opencode</a></td><td>Provider 切换、rules、Skills 和 permission</td><td>模型和 Sandbox 仍要另外选择</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/earendil-works/pi">pi</a></td><td>小核心、extensions、SDK 和 RPC</td><td>没有内置 Sandbox</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>

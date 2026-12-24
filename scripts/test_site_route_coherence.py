@@ -14,7 +14,8 @@ def _rendered_link_titles(text: str) -> list[str]:
     import markdown
 
     rendered = markdown.markdown(text, extensions=["extra"])
-    return [unescape(re.sub(r"<[^>]+>", "", title))
+    # A station shows its number above its name, so "C1<br>Tools" reads as "C1 Tools".
+    return [" ".join(unescape(re.sub(r"<[^>]+>", "", title.replace("<br>", " "))).split())
             for title in re.findall(r"<a\b[^>]*>(.*?)</a>", rendered, flags=re.DOTALL)]
 
 
@@ -23,11 +24,14 @@ ROOT = Path(__file__).resolve().parents[1]
 LOCALES = {
     "zh-TW": {
         "suffix": "",
-        "track_a": "### Track A",
-        "track_b": "### Track B",
+        "track_a": "### 路線 A",
+        "track_b": "### 路線 B",
+        "track_c": "### 路線 C",
+        "shared_bc": "### B、C 共用",
+        "optional_heading": "### 選修：",
+        "web_pages": "操作網頁",
         "optional": ("建議", "選修"),
-        "stage5_core": "5.1–5.4",
-        "stage5_optional": "5.5–5.8",
+        "stage5_skip": "第一次學可以跳過，不影響下一站",
         "readme_example_label": "可執行範例入口",
         "readme_forbidden": ("illustrative", "1-5", "想 USE", "想 BUILD", "5.5-5.7", "5.5–5.7"),
         "live_model_options": "本機或雲端模型",
@@ -48,30 +52,37 @@ LOCALES = {
             "基礎建設maintainer-進行中",
             "想法箱待討論還沒承諾",
         ),
-        "foundation_route": "`Stage 0 → Stage 1 → Stage 2`",
-        "track_a_route": "`A1 → A2 → Stage 5 → A3`",
-        "track_b_route": "`Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 8`",
+        "foundation_route": "`Stage 0 → 1 → 2 → 3`",
+        "track_a_route": "`A1 → A2 → A3 → A4`",
+        "track_b_route": "`B1 → B2 → B3 → B4 → B、C 共用 → B5`",
+        "track_c_route": "`C1 → C2 → C3 → B、C 共用 → C4`",
+        "advanced_optional": "進階設計選修",
         "roadmap_stale": (
             "2026-05 snapshot",
             "Stage 2 / Stage 3 2026 freshness 小修",
             "GitHub Pages,評估中",
             "首頁學習地圖之後再重畫",
         ),
-        "stage3_title": "Stage 3 — 工具使用與第一個 Agent Loop",
+        "foundation3_title": "Stage 3 — 工具、連接、技能與記憶",
+        "stage3_title": "C1 — 工具使用與第一個 Agent Loop",
         "stage3_topic": "工具使用與第一個 Agent Loop",
-        "stage4_title": "Stage 4 — Workflow Graph 與 Agent 框架",
+        "stage3_short": "工具與迴圈",
+        "stage4_title": "C3 — 排流程：Workflow Graph 與 Agent 框架",
         "stage4_topic": "Workflow Graph 與 Agent 框架",
-        "stage7_title": "Stage 7 — Agent 上線工程：可測、可看、可停、可恢復",
-        "stage7_topic": "Agent 上線工程：可測、可看、可停、可恢復",
-        "stage7_compact": "Stage 7 — Agent Production Engineering",
+        "stage4_short": "排流程",
+        "stage7_title": "C4 — Agent 上線工程：可測、可看、可停、可恢復",
+        "stage7_short": "上線",
     },
     "en": {
         "suffix": ".en",
         "track_a": "### Track A",
         "track_b": "### Track B",
+        "track_c": "### Track C",
+        "shared_bc": "### Shared by B and C",
+        "optional_heading": "### Optional:",
+        "web_pages": "operating web pages",
         "optional": ("recommended", "optional"),
-        "stage5_core": "5.1–5.4",
-        "stage5_optional": "5.5–5.8",
+        "stage5_skip": "First time here? Skip it. The next stop doesn’t need it.",
         "readme_example_label": "Runnable examples",
         "readme_forbidden": ("illustrative", "1-5", "5.5-5.7", "5.5–5.7"),
         "live_model_options": "local or cloud model",
@@ -92,31 +103,38 @@ LOCALES = {
             "infrastructure-maintainer-in-progress",
             "idea-box-pending-discussion-not-committed-yet",
         ),
-        "foundation_route": "`Stage 0 → Stage 1 → Stage 2`",
-        "track_a_route": "`A1 → A2 → Stage 5 → A3`",
-        "track_b_route": "`Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 8`",
+        "foundation_route": "`Stage 0 → 1 → 2 → 3`",
+        "track_a_route": "`A1 → A2 → A3 → A4`",
+        "track_b_route": "`B1 → B2 → B3 → B4 → Shared by B and C → B5`",
+        "track_c_route": "`C1 → C2 → C3 → Shared by B and C → C4`",
+        "advanced_optional": "Advanced design is optional",
         "roadmap_stale": (
             "2026-05 snapshot",
             "Stage 2 / Stage 3 2026 freshness",
             "GitHub Pages, under evaluation",
             "homepage learning map is redrawn",
         ),
-        "stage3_title": "Stage 3 — Tool Use & Your First Agent Loop",
+        "foundation3_title": "Stage 3 — Tools, connections, skills, and memory",
+        "stage3_title": "C1 — Tool Use & Your First Agent Loop",
         "stage3_topic": "Tool Use & Your First Agent Loop",
-        "stage4_title": "Stage 4 — Workflow Graphs & Agent Frameworks",
+        "stage3_short": "Tools and the loop",
+        "stage4_title": "C3 — Arrange the workflow: Workflow Graphs & Agent Frameworks",
         "stage4_topic": "Workflow Graphs & Agent Frameworks",
-        "stage7_title": "Stage 7 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable",
-        "stage7_topic": "Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable",
-        "stage7_compact": "Stage 7 — Agent Production Engineering",
+        "stage4_short": "Arrange the workflow",
+        "stage7_title": "C4 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable",
+        "stage7_short": "Go live",
     },
     "zh-Hans": {
         "suffix": ".zh-Hans",
-        "track_a": "### Track A",
-        "track_b": "### Track B",
+        "track_a": "### 路线 A",
+        "track_b": "### 路线 B",
+        "track_c": "### 路线 C",
+        "shared_bc": "### B、C 共用",
+        "optional_heading": "### 选修：",
+        "web_pages": "操作网页",
         "optional": ("建议", "选修"),
-        "stage5_core": "5.1–5.4",
-        "stage5_optional": "5.5–5.8",
-        "readme_example_label": "可执行范例入口",
+        "stage5_skip": "第一次学可以跳过，不影响下一站",
+        "readme_example_label": "可运行示例入口",
         "readme_forbidden": ("illustrative", "1-5", "想 USE", "想 BUILD", "5.5-5.7", "5.5–5.7"),
         "live_model_options": "本地或云端模型",
         "walkthrough_next": (
@@ -136,24 +154,47 @@ LOCALES = {
             "基础建设maintainer-进行中",
             "想法箱待讨论还没承诺",
         ),
-        "foundation_route": "`Stage 0 → Stage 1 → Stage 2`",
-        "track_a_route": "`A1 → A2 → Stage 5 → A3`",
-        "track_b_route": "`Stage 3 → Stage 4 → Stage 5 → Stage 6 → Stage 7 → Stage 8`",
+        "foundation_route": "`Stage 0 → 1 → 2 → 3`",
+        "track_a_route": "`A1 → A2 → A3 → A4`",
+        "track_b_route": "`B1 → B2 → B3 → B4 → B、C 共用 → B5`",
+        "track_c_route": "`C1 → C2 → C3 → B、C 共用 → C4`",
+        "advanced_optional": "进阶设计选修",
         "roadmap_stale": (
             "2026-05 snapshot",
             "Stage 2 / Stage 3 2026 freshness 小修",
             "GitHub Pages,评估中",
             "首页学习地图之后再重画",
         ),
-        "stage3_title": "Stage 3 — 工具使用与第一个 Agent Loop",
+        "foundation3_title": "Stage 3 — 工具、连接、技能与记忆",
+        "stage3_title": "C1 — 工具使用与第一个 Agent Loop",
         "stage3_topic": "工具使用与第一个 Agent Loop",
-        "stage4_title": "Stage 4 — Workflow Graph 与 Agent 框架",
+        "stage3_short": "工具与循环",
+        "stage4_title": "C3 — 排流程：Workflow Graph 与 Agent 框架",
         "stage4_topic": "Workflow Graph 与 Agent 框架",
-        "stage7_title": "Stage 7 — Agent 上线工程：可测、可看、可停、可恢复",
-        "stage7_topic": "Agent 上线工程：可测、可看、可停、可恢复",
-        "stage7_compact": "Stage 7 — Agent Production Engineering",
+        "stage4_short": "排流程",
+        "stage7_title": "C4 — Agent 上线工程：可测、可看、可停、可恢复",
+        "stage7_short": "上线",
     },
 }
+
+
+TRACK_A_ANCHORS = ("reminder-practice", "agent-permissions", "make-a-skill", "build-a-workflow")
+TRACK_B_PAGES = (
+    "tracks/cli/A1-cli-intro",
+    "tracks/cli/code-and-test",
+    "tracks/cli/A2-cli-workflow",
+    "stages/05-claude-code-ecosystem",
+    "stages/harness-and-loop",
+    "tracks/cli/A3-cli-production",
+)
+TRACK_C_PAGES = (
+    "stages/03-tool-use-and-hello-agent",
+    "stages/06-memory-rag",
+    "stages/04-agent-frameworks",
+    "stages/harness-and-loop",
+    "stages/07-multi-agent-production",
+)
+OPTIONAL_PAGES = ("stages/08-agent-interfaces", "stages/07.5-advanced-agentic-concepts")
 
 
 def locale_path(stem: str, suffix: str) -> Path:
@@ -162,6 +203,11 @@ def locale_path(stem: str, suffix: str) -> Path:
 
 def read(path: Path) -> str:
     return path.read_text(encoding="utf-8")
+
+
+def plain_titles(text: str) -> str:
+    """Drop the small picture in front of a title, so a check can look for its words."""
+    return re.sub(r'^(#{2,3} )<img class="course-symbol"[^>]*> ', r"\1", text, flags=re.MULTILINE)
 
 
 def between(text: str, start: str, end: str) -> str:
@@ -177,31 +223,27 @@ def assert_in_order(text: str, needles: tuple[str, ...]) -> None:
 
 @pytest.mark.parametrize("locale,config", LOCALES.items())
 def test_readme_uses_one_track_a_order(locale: str, config: dict[str, object]) -> None:
-    text = read(locale_path("README", str(config["suffix"])))
-    # Check the terminal curriculum separately from the phone-friendly A2 exercise.
-    track_a = between(text, str(config["track_a"]), str(config["track_b"])).split("<table", 1)[1]
+    suffix = str(config["suffix"])
+    text = plain_titles(read(locale_path("README", suffix)))
+    track_a = between(text, str(config["track_a"]), str(config["track_b"]))
     assert_in_order(
         track_a,
-        (
-            "tracks/cli/A1-cli-intro",
-            "tracks/cli/A2-cli-workflow",
-            "stages/05-claude-code-ecosystem",
-            "tracks/cli/A3-cli-production",
-            "stages/08-agent-interfaces",
-        ),
+        tuple(f"branches/for-everyday-users{suffix}.md#{anchor}" for anchor in TRACK_A_ANCHORS),
     )
+    # Phone and browser readers must not be sent to the terminal lessons.
+    assert "tracks/cli/" not in track_a
 
 
 @pytest.mark.parametrize("locale,config", LOCALES.items())
-def test_readme_keeps_shared_foundation_and_track_b_order(
+def test_readme_keeps_shared_foundation_and_track_order(
     locale: str, config: dict[str, object]
 ) -> None:
-    text = read(locale_path("README", str(config["suffix"])))
+    text = plain_titles(read(locale_path("README", str(config["suffix"]))))
     # Quick links can lead straight to a task. The formal map still starts at 0.
     # The retired map put A3 before Stage 5 and omitted Stage 7.5.
     assert "resources/diagrams/learning-map" not in text
     assert f'resources/diagrams/banner{config["suffix"]}.svg' in text
-    heading = re.search(r"^### [^\n]*0–2$", text, re.MULTILINE)
+    heading = re.search(r"^### [^\n]*0–3$", text, re.MULTILINE)
     assert heading
     foundation = between(text, heading.group(), str(config["track_a"]))
     assert_in_order(
@@ -210,109 +252,136 @@ def test_readme_keeps_shared_foundation_and_track_b_order(
             "stages/00-foundations",
             "stages/01-llm-basics",
             "stages/02-prompt-engineering",
+            "stages/tools-and-skills",
         ),
     )
-    track_b = text[text.index(str(config["track_b"])) :]
-    assert_in_order(
-        track_b,
-        (
-            "stages/03-tool-use-and-hello-agent",
-            "stages/04-agent-frameworks",
-            "stages/05-claude-code-ecosystem",
-            "stages/06-memory-rag",
-            "stages/07-multi-agent-production",
-            "stages/07.5-advanced-agentic-concepts",
-            "stages/08-agent-interfaces",
-        ),
-    )
+    # The text above each table can link ahead, so read the order from the table.
+    track_b = between(text, str(config["track_b"]), str(config["track_c"])).split("<table", 1)[1]
+    track_c = between(text, str(config["track_c"]), str(config["shared_bc"])).split("<table", 1)[1]
+    assert_in_order(track_b, TRACK_B_PAGES)
+    assert_in_order(track_c, TRACK_C_PAGES)
+    optional = between(text, str(config["optional_heading"]), "CAPSTONE")
+    for page in OPTIONAL_PAGES:
+        assert page in optional, (locale, page)
+        assert page not in track_b and page not in track_c, (locale, page)
 
 
 @pytest.mark.parametrize("locale,config", LOCALES.items())
 def test_progress_matches_route_and_marks_stage8_recommended(
     locale: str, config: dict[str, object]
 ) -> None:
-    text = read(locale_path("PROGRESS", str(config["suffix"])))
-    track_a = between(text, "## Track A", "## Track B")
+    suffix = str(config["suffix"])
+    text = read(locale_path("PROGRESS", suffix))
+    section = {key: str(config[key]).removeprefix("#") for key in ("track_a", "track_b", "track_c")}
+    track_a = between(text, section["track_a"], "\n## ")
+    track_b = between(text, section["track_b"], section["track_c"])
+    track_c = between(text, section["track_c"], "\n## ")
     assert_in_order(
         track_a,
-        (
-            "tracks/cli/A1-cli-intro",
-            "tracks/cli/A2-cli-workflow",
-            "stages/05-claude-code-ecosystem",
-            "tracks/cli/A3-cli-production",
-            "stages/08-agent-interfaces",
-        ),
+        tuple(f"branches/for-everyday-users{suffix}.md#{anchor}" for anchor in TRACK_A_ANCHORS),
     )
-    stage8_line = next(line for line in track_a.splitlines() if "08-agent-interfaces" in line)
+    assert_in_order(track_b, (*TRACK_B_PAGES, "stages/08-agent-interfaces"))
+    assert_in_order(track_c, (*TRACK_C_PAGES, *reversed(OPTIONAL_PAGES)))
+    stage8_line = next(line for line in track_b.splitlines() if "08-agent-interfaces" in line)
     for marker in config["optional"]:
         assert marker in stage8_line, (locale, marker, stage8_line)
+    for page in OPTIONAL_PAGES:
+        line = next(line for line in track_c.splitlines() if page in line)
+        assert config["optional"][1] in line, (locale, page)
 
 
 @pytest.mark.parametrize("locale,config", LOCALES.items())
 def test_a2_sends_reader_to_stage5_not_directly_to_a3(
     locale: str, config: dict[str, object]
 ) -> None:
-    text = read(locale_path("tracks/cli/A2-cli-workflow", str(config["suffix"])))
-    header = "\n".join(text.splitlines()[:8])
+    suffix = str(config["suffix"])
+    text = read(locale_path("tracks/cli/A2-cli-workflow", suffix))
+    header = text.split("\n## ", 1)[0]
     self_check = text[text.index("## ✅") :]
     target = "../../stages/05-claude-code-ecosystem"
+    assert f"](code-and-test{suffix}.md)" in header
     assert target in header
     assert target in self_check
     assert "A3-cli-production" not in header
 
 
 @pytest.mark.parametrize("locale,config", LOCALES.items())
-def test_stage5_routes_track_a_to_a3_and_track_b_to_stage6(
-    locale: str, config: dict[str, object]
-) -> None:
-    text = read(locale_path("stages/05-claude-code-ecosystem", str(config["suffix"])))
-    entry = text[text.index("## 🚪") : text.index("<details", text.index("## 🚪"))]
-    self_check = text[text.index("## ✅") :]
-    assert "../tracks/cli/A2-cli-workflow" in entry
-    assert "../tracks/cli/A3-cli-production" in entry
-    assert "../tracks/cli/A3-cli-production" in self_check
-    assert "06-memory-rag" in self_check
-
-
-@pytest.mark.parametrize("locale,config", LOCALES.items())
-def test_a3_requires_stage5_and_recommends_stage8_next(
-    locale: str, config: dict[str, object]
-) -> None:
-    text = read(locale_path("tracks/cli/A3-cli-production", str(config["suffix"])))
-    before_exercises = text[: text.index("## 🛠")]
-    self_check = text[text.index("## ✅") :]
-    assert "../../stages/05-claude-code-ecosystem" in before_exercises
-    assert "../../stages/08-agent-interfaces" in self_check
-
-
-@pytest.mark.parametrize("locale,config", LOCALES.items())
-def test_track_a_capstone_keeps_stage8_optional(
-    locale: str, config: dict[str, object]
-) -> None:
-    text = read(locale_path("CAPSTONE", str(config["suffix"])))
-    track_a = between(text, "## Track A", "## Track B")
-    assert "Stage 0" in track_a
-    assert "A1" in track_a and "A2" in track_a and "A3" in track_a
-    assert "Stage 5" in track_a and "Stage 8" in track_a
-    assert str(config["stage5_core"]) in track_a
-    stage8_sentences = [
-        sentence for sentence in re.split(r"[。.]\s*", track_a) if "Stage 8" in sentence
-    ]
-    for marker in config["optional"]:
-        assert any(marker in sentence for sentence in stage8_sentences), (locale, marker)
-
-
-@pytest.mark.parametrize("locale,config", LOCALES.items())
-def test_readme_keeps_stage5_core_and_every_optional_section(
+def test_tracks_b_and_c_meet_on_the_shared_page_then_split(
     locale: str, config: dict[str, object]
 ) -> None:
     suffix = str(config["suffix"])
-    readme = read(locale_path("README", suffix))
-    stage5 = read(locale_path("stages/05-claude-code-ecosystem", suffix))
 
-    assert str(config["stage5_core"]) in readme
-    assert str(config["stage5_optional"]) in readme
-    assert "## 5.8" in stage5
+    def header(stem: str) -> str:
+        return read(locale_path(f"stages/{stem}", suffix)).split("\n## ", 1)[0]
+
+    def self_check(stem: str) -> str:
+        text = read(locale_path(f"stages/{stem}", suffix))
+        section = text[text.index("## ✅") :].split('<a id="reference"></a>', 1)[0]
+        return re.sub(r"<details\b[^>]*>.*?</details>", "", section, flags=re.S)
+
+    b4 = read(locale_path("stages/05-claude-code-ecosystem", suffix))
+    entry = b4[b4.index("## 🚪") : b4.index("<details", b4.index("## 🚪"))]
+    assert f"](../tracks/cli/A2-cli-workflow{suffix}.md)" in entry
+
+    next_stops = {
+        "05-claude-code-ecosystem": ("harness-and-loop",),
+        "03-tool-use-and-hello-agent": ("06-memory-rag",),
+        "06-memory-rag": ("04-agent-frameworks",),
+        "04-agent-frameworks": ("harness-and-loop",),
+        "harness-and-loop": ("review-and-trim",),
+        "review-and-trim": ("../tracks/cli/A3-cli-production", "07-multi-agent-production"),
+    }
+    for stem, targets in next_stops.items():
+        for target in targets:
+            assert f"]({target}{suffix}.md)" in header(stem), (locale, stem, target)
+            assert f"]({target}{suffix}.md)" in self_check(stem), (locale, stem, target)
+
+
+@pytest.mark.parametrize("locale,config", LOCALES.items())
+def test_a3_requires_the_shared_page_and_offers_stage8_next(
+    locale: str, config: dict[str, object]
+) -> None:
+    text = read(locale_path("tracks/cli/A3-cli-production", str(config["suffix"])))
+    entry = between(text, "## 🚪", "\n## ")
+    self_check = text[text.index("## ✅") :]
+    assert "../../stages/harness-and-loop" in entry
+    stage8_line = next(
+        line for line in self_check.splitlines() if "../../stages/08-agent-interfaces" in line
+    )
+    assert config["optional"][1] in stage8_line, (locale, stage8_line)
+
+
+@pytest.mark.parametrize("locale,config", LOCALES.items())
+def test_capstone_entry_lists_each_track_and_keeps_stage8_optional(
+    locale: str, config: dict[str, object]
+) -> None:
+    suffix = str(config["suffix"])
+    text = read(locale_path("CAPSTONE", suffix))
+    assistant = between(text, '<a id="track-a-project"></a>', '<a id="track-b-project"></a>')
+    entry = assistant.split("\n### ", 1)[0]
+    assert f"branches/for-everyday-users{suffix}.md#reminder-practice" in entry
+    assert "A1–A4" in entry
+    assert "Stage 0–3" in entry or "Stages 0–3" in entry
+    assert "B1–B5" in entry and f"(stages/harness-and-loop{suffix}.md)" in entry
+    web_pages = [
+        sentence for sentence in re.split(r"[。.]\s*", entry) if str(config["web_pages"]) in sentence
+    ]
+    assert any(config["optional"][1] in sentence for sentence in web_pages), locale
+    # Track C needs the shared page too, not only C1–C4.
+    start = next(line for line in text.splitlines() if "C1–C4" in line)
+    assert str(config["shared_bc"]).removeprefix("### ") in start, (locale, start)
+
+
+@pytest.mark.parametrize("locale,config", LOCALES.items())
+def test_stage5_marks_its_reference_half_as_skippable(
+    locale: str, config: dict[str, object]
+) -> None:
+    text = read(locale_path("stages/05-claude-code-ecosystem", str(config["suffix"])))
+    core, reference = text.split('<a id="reference"></a>', 1)
+    assert "## 🛠" in core and "## ✅" in core
+    assert "### 5." not in core
+    assert str(config["stage5_skip"]) in reference.split("### 5.", 1)[0]
+    assert_in_order(reference, tuple(f"\n### 5.{number} — " for number in range(1, 9)))
 
 
 @pytest.mark.parametrize("locale,config", LOCALES.items())
@@ -333,52 +402,57 @@ def test_readme_uses_plain_runnable_example_copy(
 def test_roadmap_states_the_exact_canonical_routes(
     locale: str, config: dict[str, object]
 ) -> None:
-    text = read(locale_path("ROADMAP", str(config["suffix"])))
-    assert str(config["foundation_route"]) in text
-    assert str(config["track_a_route"]) in text
-    assert str(config["track_b_route"]) in text
-    design = read(ROOT / "stages/DESIGN.md")
-    for route in ("track_a_route", "track_b_route"):
-        assert str(config[route]) in design
-    optional_a, optional_b = {
-        "": ("選修 Stage 8", "Stage 7.5 選修"),
-        ".zh-Hans": ("选修 Stage 8", "Stage 7.5 选修"),
-        ".en": ("Stage 8 is optional", "Stage 7.5 is optional"),
-    }[str(config["suffix"])]
-    for route, label in (("track_a_route", optional_a), ("track_b_route", optional_b)):
-        route_line = next(line for line in text.splitlines() if str(config[route]) in line)
-        assert label in route_line
     suffix = str(config["suffix"])
+    text = read(locale_path("ROADMAP", suffix))
+    progress = read(locale_path("PROGRESS", suffix))
+    for route in ("foundation_route", "track_b_route", "track_c_route"):
+        assert str(config[route]) in text, (locale, route)
+        assert str(config[route]) in progress, (locale, route)
+    assert str(config["track_a_route"]) in progress
+    for page in (text, progress):
+        route_line = next(line for line in page.splitlines() if str(config["track_c_route"]) in line)
+        assert str(config["advanced_optional"]) in route_line
+    if locale == "zh-TW":
+        design = read(ROOT / "stages/DESIGN.md")
+        for route in ("foundation_route", "track_a_route", "track_b_route", "track_c_route"):
+            assert str(config[route]) in design, route
     reminder = f"(branches/for-everyday-users{suffix}.md#reminder-practice)"
     app_check = f"(CAPSTONE{suffix}.md#track-a-project)"
     tool_check = f"(CAPSTONE{suffix}.md#track-b-project)"
-    assert text.index(reminder) < text.index(app_check) < text.index(str(config["foundation_route"]))
-    assert tool_check in text
+    # Everyone starts with the shared stages, then each track leads to its own project.
+    assert text.index(str(config["foundation_route"])) < text.index(reminder) < text.index(app_check)
+    assert text.index(app_check) < text.index(tool_check)
+    assert str(config["track_a_route"]) in text
 
 
 @pytest.mark.parametrize("locale,config", LOCALES.items())
-def test_developer_branch_uses_the_canonical_track_a_route(
+def test_developer_branch_points_to_the_canonical_tracks(
     locale: str, config: dict[str, object]
 ) -> None:
-    text = read(locale_path("branches/for-developer", str(config["suffix"])))
-    route_line = next(
-        line
-        for line in text.splitlines()
-        if "A1-cli-intro" in line and "05-claude-code-ecosystem" in line
+    suffix = str(config["suffix"])
+    text = read(locale_path("branches/for-developer", suffix))
+    routes = between(text, '<a id="choose-your-route"></a>', "\n## ")
+    rows = [line for line in routes.splitlines() if line.startswith("| ") and "](" in line]
+    expected = (
+        ("track_b", ("../tracks/cli/A1-cli-intro",)),
+        ("track_b", ("../tracks/cli/A2-cli-workflow", "../stages/harness-and-loop")),
+        ("track_c", ("../stages/03-tool-use-and-hello-agent",)),
+        ("track_a", ("./for-everyday-users",)),
     )
-    assert str(config["stage5_core"]) in route_line
+    assert len(rows) == len(expected)
+    for row, (track, pages) in zip(rows, expected, strict=True):
+        assert f'**{str(config[track]).removeprefix("### ")}**' in row, (locale, row)
+        assert_in_order(row, tuple(f"]({page}{suffix}.md" for page in pages))
+    # New readers get the shared stages. Daily users can go straight to the check.
+    after = routes.split(rows[-1], 1)[1]
     assert_in_order(
-        route_line,
+        after,
         (
-            "tracks/cli/A1-cli-intro",
-            "tracks/cli/A2-cli-workflow",
-            "stages/05-claude-code-ecosystem",
-            "tracks/cli/A3-cli-production",
-            "stages/08-agent-interfaces",
+            f"](../README{suffix}.md#",
+            f"](../stages/harness-and-loop{suffix}.md#harness)",
+            f"](../tracks/cli/A3-cli-production{suffix}.md)",
         ),
     )
-    for marker in config["optional"]:
-        assert marker in route_line, (locale, marker, route_line)
 
 
 @pytest.mark.parametrize("locale,config", LOCALES.items())
@@ -416,7 +490,10 @@ def test_stage_design_matches_current_stage0_and_stage5_shapes() -> None:
 
     assert "認識 AI 代理人" in text
     assert "resources/first-python.md" in text and "resources/github-guide.md" in text
-    assert "九個核心詞、五題累加練習、5.1–5.8 延伸入口" in text
+    for page in ("tools-and-skills", "code-and-test", "harness-and-loop", "review-and-trim"):
+        assert page in text, page
+    # The five notice exercises became three on connecting a tool.
+    assert "五題累加練習、5.1–5.8" not in text and "5.1–5.8" in text
     assert "4 個 動手練習 self-test" not in text
     assert "4 個 sub-stage" not in text
 
@@ -441,6 +518,7 @@ def test_stage3_stage4_titles_match_across_reader_entry_points(
     locale: str, config: dict[str, object]
 ) -> None:
     suffix = str(config["suffix"])
+    foundation3_title = str(config["foundation3_title"])
     stage3_title = str(config["stage3_title"])
     stage3_topic = str(config["stage3_topic"])
     stage4_title = str(config["stage4_title"])
@@ -452,13 +530,23 @@ def test_stage3_stage4_titles_match_across_reader_entry_points(
     stage2 = read(locale_path("stages/02-prompt-engineering", suffix))
     examples_index = read(locale_path("examples/README", suffix))
 
-    assert stage3_topic in _rendered_link_titles(readme)
-    assert stage4_topic in _rendered_link_titles(readme)
-    assert any(stage3_topic in title for title in _rendered_link_titles(index))
-    assert any(stage4_topic in title for title in _rendered_link_titles(index))
-    assert f"**{stage3_title}**" in progress
-    assert f"**{stage4_title}**" in progress
-    assert f"[{stage3_title}]" in stage2
+    for stem, title in (
+        ("tools-and-skills", foundation3_title),
+        ("03-tool-use-and-hello-agent", stage3_title),
+        ("04-agent-frameworks", stage4_title),
+    ):
+        assert read(locale_path(f"stages/{stem}", suffix)).startswith(f"# {title}"), stem
+        assert f"**{title}**" in progress
+    foundation3_topic = foundation3_title.removeprefix("Stage 3 — ")
+    stations = _rendered_link_titles(readme)
+    assert f"3 {foundation3_topic}" in stations
+    assert any(foundation3_topic in title for title in _rendered_link_titles(index))
+    assert f"C1 {config['stage3_short']}" in stations
+    assert f"C3 {config['stage4_short']}" in stations
+    # The home page uses the same short station names as the README.
+    assert any(str(config["stage3_short"]) in title for title in _rendered_link_titles(index))
+    assert any(str(config["stage4_short"]) in title for title in _rendered_link_titles(index))
+    assert f"[{foundation3_title}](tools-and-skills{suffix}.md)" in stage2
     assert stage3_topic in examples_index
     assert stage4_topic in examples_index
 
@@ -488,25 +576,22 @@ def test_stage7_umbrella_title_matches_all_direct_reader_routes(
 ) -> None:
     suffix = str(config["suffix"])
     stage7_title = str(config["stage7_title"])
-    stage7_topic = str(config["stage7_topic"])
-    stage7_compact = str(config["stage7_compact"])
+    stage7_short = str(config["stage7_short"])
+    umbrella = "Agent Production Engineering"
 
     stage7 = read(locale_path("stages/07-multi-agent-production", suffix))
     readme = read(locale_path("README", suffix))
     index = read(locale_path("index", suffix))
     progress = read(locale_path("PROGRESS", suffix))
-    stage6 = read(locale_path("stages/06-memory-rag", suffix))
+    shared = read(locale_path("stages/review-and-trim", suffix))
     examples_index = read(locale_path("examples/README", suffix))
 
     assert stage7.startswith(f"# {stage7_title}\n")
-    assert stage7_topic in _rendered_link_titles(readme)
-    assert any(
-        stage7_compact.removeprefix("Stage 7 — ") in title
-        for title in _rendered_link_titles(index)
-    )
+    assert f"C4 {stage7_short}" in _rendered_link_titles(readme)
+    assert any(stage7_short in title for title in _rendered_link_titles(index))
     assert f"**{stage7_title}**" in progress
-    assert f"[{stage7_title}]" in stage6
-    assert stage7_compact.removeprefix("Stage 7 — ") in examples_index
+    assert f"[C4 {stage7_short}](07-multi-agent-production{suffix}.md)" in shared
+    assert umbrella in examples_index
 
     examples = sorted((ROOT / "examples/stage-7").glob(f"*/README{suffix}.md"))
     assert len(examples) == 6, (locale, examples)
@@ -524,21 +609,22 @@ def test_stage7_umbrella_title_matches_all_direct_reader_routes(
         plugins = yaml.load(mkdocs, Loader=yaml.BaseLoader)["plugins"]
         languages = next(p["i18n"]["languages"] for p in plugins if "i18n" in p)
         labels = next(lang["nav_translations"] for lang in languages if lang["locale"] == locale)
-        assert labels[LOCALES["zh-TW"]["stage7_title"]] == stage7_title
+        for key in ("foundation3_title", "stage3_title", "stage7_title"):
+            assert labels[LOCALES["zh-TW"][key]] == str(config[key]), (locale, key)
 
 
 def test_secondary_stage4_route_surfaces_put_the_graph_before_the_framework() -> None:
-    expected_en = "Stage 4 (Workflow Graphs & Agent Frameworks)"
+    expected_en = "C3 (Workflow Graphs & Agent Frameworks)"
     for path in (
         ROOT / ".github/outreach/_send-day-packages.md",
         ROOT / ".github/outreach/langchain-ai.md",
     ):
         assert expected_en in read(path), path
 
-    assert "Stage 4（Workflow Graph／Agent Framework）" in read(
+    assert "C3（Workflow Graph／Agent Framework）" in read(
         ROOT / "docs/HOW_TO_USE.md"
     )
-    assert "Stage 4 — Workflow Graphs & Agent Frameworks" in read(
+    assert "C3 — Workflow Graphs & Agent Frameworks" in read(
         ROOT / ".github/ISSUE_TEMPLATE/project-suggestion.md"
     )
 
@@ -554,12 +640,15 @@ def test_readme_explains_learning_order_separately_from_control_scope(
         if "**Context Engineering**" in part
     )
     route = block.split("</summary>", 1)[1]
-    assert_in_order(route, tuple(f"Stage {number}" for number in range(2, 8)))
+    shared = str(config["shared_bc"]).removeprefix("### ")
+    assert_in_order(
+        route, ("- Stage 2 · ", "- C1 · ", "- C2 · ", "- C3 · ", f"- {shared} · ", "- C4 · ")
+    )
     assert "**Agent Loop**" in route
     assert "**Workflow Graph**" in route
     assert "**Context Engineering**" in route
     assert all(term in route for term in ("Prompt", "Context", "Harness", "Loop", "Graph"))
-    assert any(marker in route for marker in ("不是五層", "not five layers", "不是五层"))
+    assert any(marker in route for marker in ("不是五層", "not as layers", "不是五层"))
 
 
 def test_legacy_stage_titles_are_absent_repo_wide() -> None:
@@ -588,6 +677,16 @@ def test_legacy_stage_titles_are_absent_repo_wide() -> None:
         "Stage 7 — Multi-Agent 與 Production",
         "Stage 7 — Multi-Agent & Production",
         "Stage 7 — Multi-Agent 与 Production",
+        # Tracks renamed these chapters C1, C3 and C4. Stage 3 is now a shared page.
+        "Stage 3 — 工具使用與第一個 Agent Loop",
+        "Stage 3 — Tool Use & Your First Agent Loop",
+        "Stage 3 — 工具使用与第一个 Agent Loop",
+        "Stage 4 — Workflow Graph 與 Agent 框架",
+        "Stage 4 — Workflow Graphs & Agent Frameworks",
+        "Stage 4 — Workflow Graph 与 Agent 框架",
+        "Stage 7 — Agent 上線工程",
+        "Stage 7 — Agent Production Engineering",
+        "Stage 7 — Agent 上线工程",
     )
     excluded = {ROOT / "CHANGELOG.md"}
     excluded_root = ROOT / "docs/plans"
@@ -612,54 +711,59 @@ def test_legacy_stage_titles_are_absent_repo_wide() -> None:
 ENTRY_ROUTE = {
     "zh-TW": {
         "suffix": "",
-        "route_shape": "Stage 0、八個主題（Stage 1–8）和進階選讀的 Stage 7.5",
-        "count": "10 個學習站",
-        "summary": "查看時間估算（安排參考，不是截止日期）",
-        "heading": "## 從 Stage 0 到 Stage 8，各章會做什麼？",
+        "time": "**要花多久？**",
+        "estimate": "**路線 A 約 2 週、B 約 8–10 週、C 約 16–22 週**",
+        "heading": "## 各章會做什麼？",
+        "shared": "B、C 共用",
+        "optional": "選修",
         "banner": "banner.png",
     },
     "en": {
         "suffix": ".en",
-        "route_shape": (
-            "Stage 0, eight topics (Stages 1–8) and advanced reading in Stage 7.5"
-        ),
-        "count": "10 learning stops",
-        "summary": "View time estimates (planning aid, not a deadline)",
-        "heading": "## What will you do in Stages 0–8?",
+        "time": "**How long?**",
+        "estimate": "**Track A takes about 2 weeks, B 8–10 and C 16–22**",
+        "heading": "## What will you do in each chapter?",
+        "shared": "Shared by B and C",
+        "optional": "Optional",
         "banner": "banner.en.png",
     },
     "zh-Hans": {
         "suffix": ".zh-Hans",
-        "route_shape": "Stage 0、八个主题（Stage 1–8）和进阶选读的 Stage 7.5",
-        "count": "10 个学习站",
-        "summary": "查看时间估算（安排参考，不是截止日期）",
-        "heading": "## 从 Stage 0 到 Stage 8，各章会做什么？",
+        "time": "**要花多久？**",
+        "estimate": "**路线 A 约 2 周、B 约 8–10 周、C 约 16–22 周**",
+        "heading": "## 各章会做什么？",
+        "shared": "B、C 共用",
+        "optional": "选修",
         "banner": "banner.zh-Hans.png",
     },
 }
 
 
 @pytest.mark.parametrize("locale,config", ENTRY_ROUTE.items())
-def test_readme_names_all_learning_stops_and_hides_only_time_detail(
+def test_readme_names_all_learning_stops_and_gives_one_time_estimate(
     locale: str, config: dict[str, str]
 ) -> None:
     text = read(locale_path("README", config["suffix"]))
-    summary = (
-        '<summary><img class="course-symbol" src="resources/ui/course/workflow.webp" '
-        f'width="28" height="28" alt=""> {config["summary"]}</summary>'
-    )
-    start = text.index('<details markdown="1">', text.index(summary) - 40)
-    end = text.index("</details>", start) + len("</details>")
-    time_block = text[start:end]
-    visible = text[:start] + text[end:]
+    course_map = text[: text.index("CAPSTONE")]
+    for page in (
+        "stages/00-foundations",
+        "stages/01-llm-basics",
+        "stages/02-prompt-engineering",
+        "stages/tools-and-skills",
+        *TRACK_B_PAGES,
+        *TRACK_C_PAGES,
+        *OPTIONAL_PAGES,
+    ):
+        assert f'{page}{config["suffix"]}.md' in course_map, (locale, page)
 
-    assert config["route_shape"] in text
-    assert config["count"] in text
-    assert summary in time_block
-    assert "<details" not in time_block.replace('<details markdown="1">', "", 1)
-    assert not re.search(r"<details[^>]*\sopen(?:\s|>)", time_block)
-    assert "8–10" in time_block and "16–22" in time_block and "5–7" in time_block
-    assert "8-10" not in visible and "16-22" not in visible and "5-7" not in visible
+    # One visible line covers all three tracks. Tables and details stay free of weeks.
+    lines = [line for line in text.splitlines() if config["time"] in line]
+    assert len(lines) == 1, (locale, lines)
+    assert config["estimate"] in lines[0] and "5–8" in lines[0]
+    assert config["time"] not in "".join(re.findall(r"<details.*?</details>", text, re.S))
+    others = text.replace(lines[0], "")
+    for weeks in ("8–10", "16–22", "8-10", "16-22", "5-7", "5–7"):
+        assert weeks not in others, (locale, weeks)
     assert "2024-2026" not in text and "2024–2026" not in text
     assert "~300" not in text
     assert "mv starter.py" not in text and "starter_" + "reference.py" not in text
@@ -744,7 +848,7 @@ def test_exercise_callouts_teach_run_change_one_thing_and_retest(
     for page in pages:
         text = read(page)
         callout = next(line for line in text.splitlines() if line.startswith("> 🎓"))
-        assert "docs/HOW_TO_USE.md" in callout, page
+        assert f"docs/HOW_TO_USE{suffix}.md" in callout, page
         for marker in required:
             assert marker in callout, (page, marker)
         for marker in forbidden:
@@ -757,32 +861,70 @@ def test_exercise_callouts_teach_run_change_one_thing_and_retest(
         assert marker not in testing_plan, marker
 
 
+def test_exercises_activate_the_shared_environment_before_entering_their_folder() -> None:
+    examples = ROOT / "examples"
+    folders = [*examples.glob("stage-3/0[2-6]-*"), *examples.glob("stage-6/0[1-5]-*")]
+    assert len(folders) == 10
+    for folder in folders:
+        enter = f"`cd {folder.relative_to(ROOT).as_posix()}`"
+        for suffix in ("", ".zh-Hans", ".en"):
+            text = read(folder / f"README{suffix}.md")
+            activate = text.index(f"setup-guide{suffix}.md#stage-3")
+            assert activate < text.index(enter), (folder.name, suffix)
+
+
 @pytest.mark.parametrize("locale,config", ENTRY_ROUTE.items())
-def test_landing_page_shows_all_ten_stops(
+def test_landing_page_shows_every_stop_in_track_order(
     locale: str, config: dict[str, str]
 ) -> None:
-    text = read(locale_path("index", config["suffix"]))
+    suffix = config["suffix"]
+    text = plain_titles(read(locale_path("index", suffix)))
     assert config["heading"] in text
     route_cards = text[text.index(config["heading"]) :]
-    assert len(re.findall(r'<span class="aaz-route-label">Stage (?:0|1|2|3|4|5|6|7|7\.5|8)</span>', route_cards)) == 10
-    assert_in_order(
+    cards = re.findall(
+        r'<li><a href="([^"]+)"[^>]*class="aaz-route-link">\s*'
+        r'<span class="aaz-glyph aaz-glyph--[a-z-]+" aria-hidden="true"></span>\s*'
+        r'<span class="aaz-route-label">([^<]+)</span>',
         route_cards,
-        tuple(
-            f"stages/{path}"
-            for path in (
-                "00-foundations",
-                "01-llm-basics",
-                "02-prompt-engineering",
-                "03-tool-use-and-hello-agent",
-                "04-agent-frameworks",
-                "05-claude-code-ecosystem",
-                "06-memory-rag",
-                "07-multi-agent-production",
-                "07.5-advanced-agentic-concepts",
-                "08-agent-interfaces",
-            )
-        ),
     )
+    everyday = f"branches/for-everyday-users{suffix}.md#"
+    track_a = [(everyday + anchor, f"A{number}") for number, anchor in enumerate(TRACK_A_ANCHORS, 1)]
+    assert cards == [
+        (f"{page}{suffix}.md", label)
+        for page, label in (
+            ("stages/00-foundations", "Stage 0"),
+            ("stages/01-llm-basics", "Stage 1"),
+            ("stages/02-prompt-engineering", "Stage 2"),
+            ("stages/tools-and-skills", "Stage 3"),
+        )
+    ] + track_a + [
+        (f"{page}{suffix}.md", label)
+        for page, label in (
+            ("tracks/cli/A1-cli-intro", "B1"),
+            ("tracks/cli/code-and-test", "B2"),
+            ("tracks/cli/A2-cli-workflow", "B3"),
+            ("stages/05-claude-code-ecosystem", "B4"),
+            ("stages/harness-and-loop", config["shared"]),
+            ("stages/review-and-trim", config["shared"]),
+            ("tracks/cli/A3-cli-production", "B5"),
+            ("stages/03-tool-use-and-hello-agent", "C1"),
+            ("stages/06-memory-rag", "C2"),
+            ("stages/04-agent-frameworks", "C3"),
+            ("stages/harness-and-loop", config["shared"]),
+            ("stages/07-multi-agent-production", "C4"),
+            ("stages/07.5-advanced-agentic-concepts", config["optional"]),
+            ("stages/08-agent-interfaces", config["optional"]),
+        )
+    ]
+    # The map above the cards carries the full order of each track.
+    lanes = {
+        "a": (*(everyday + anchor for anchor in TRACK_A_ANCHORS), f"{OPTIONAL_PAGES[0]}{suffix}.md"),
+        "b": tuple(f"{page}{suffix}.md" for page in (*TRACK_B_PAGES, OPTIONAL_PAGES[0])),
+        "c": tuple(f"{page}{suffix}.md" for page in (*TRACK_C_PAGES, OPTIONAL_PAGES[0])),
+    }
+    for lane, expected in lanes.items():
+        stops = between(text, f'aaz-map-lane-{lane}"', "</ol>")
+        assert tuple(re.findall(r'<li><a href="([^"]+)"', stops)) == expected, (locale, lane)
 
 
 def test_banner_trio_uses_one_wide_canvas_and_distinct_locale_assets() -> None:
@@ -792,7 +934,7 @@ def test_banner_trio_uses_one_wide_canvas_and_distinct_locale_assets() -> None:
         data = path.read_bytes()
         assert data.startswith(b"\x89PNG\r\n\x1a\n"), path
         width, height = struct.unpack(">II", data[16:24])
-        assert (width, height) == (1672, 941), (path, width, height)
+        assert (width, height) == (1672, 1012), (path, width, height)
         assert len(data) < 2_000_000, (path, len(data))
         hashes.add(hashlib.sha256(data).hexdigest())
 
@@ -803,13 +945,31 @@ def test_banner_regeneration_contract_avoids_mutable_metrics() -> None:
     prompt = read(ROOT / "resources" / "diagrams" / "locale-variant-prompts.md")
     section = prompt[prompt.index("## 2026-08-30：首頁學習路徑 Banner") :]
     for marker in (
-        "Stage 0–1–2",
-        "A1 → A2 → Stage 5 → A3 → Stage 8",
-        "3 → 4 → Stage 5 → 6 → 7 → 7.5 → Stage 8",
+        "1672×1012",
+        "Stage 0–3",
+        "A1 → A2 → A3 → A4",
+        "B1 → B2 → B3 → B4 → B、C 共用 → B5",
+        "C1 → C2 → C3 → B、C 共用 → C4",
     ):
         assert marker in section
     for forbidden in ("週數", "月份", "每週時數", "價格", "版本", "年份", "stars"):
         assert forbidden in section
+
+
+@pytest.mark.parametrize("suffix", ["", ".en", ".zh-Hans"])
+def test_every_how_to_use_jump_link_has_a_heading(suffix: str) -> None:
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("hooks", ROOT / "scripts/mkdocs_hooks.py")
+    hooks = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(hooks)
+    text = read(ROOT / f"docs/HOW_TO_USE{suffix}.md")
+    slugs = [
+        re.sub(r"[^\w -]", "", heading.lower()).strip().replace(" ", "-")
+        for heading in re.findall(r"^## (.+)$", text, re.M)
+    ]
+    assert len(slugs) == 6
+    assert set(hooks._GUIDE_FRAGMENTS[suffix.lstrip(".") or "zh-TW"]) <= set(slugs)
 
 
 def test_how_to_use_teaches_run_change_one_thing_and_retest() -> None:
@@ -827,6 +987,10 @@ def test_how_to_use_teaches_run_change_one_thing_and_retest() -> None:
     )
     for required in ("直接執行", "只改一個", "再跑測試", "git diff", "不要貼 API key"):
         assert required in text
+    # A new computer has no model yet, so the download comes before the live run.
+    for suffix in ("", ".en", ".zh-Hans"):
+        guide = read(ROOT / f"docs/HOW_TO_USE{suffix}.md")
+        assert "\npython test.py\nollama pull qwen2.5:3b\npython starter.py\n" in guide
     for stale in (
         "mv starter.py",
         "starter_" + "reference.py",
@@ -895,14 +1059,17 @@ def test_trip_continues_across_the_shared_foundation(suffix: str, city: str) -> 
     for stem in ("README", "index", "PROGRESS", "stages/00-foundations",
                  "stages/01-llm-basics", "stages/02-prompt-engineering"):
         text = read(locale_path(stem, suffix))
-        assert city in re.sub(r"<details\\b[^>]*>.*?</details>", "", text, flags=re.S), stem
+        # On the README each chapter's line opens from the track title.
+        lesson = re.sub(r'<details(?! class="readme-fold")[^>]*>.*?</details>', "", text, flags=re.S)
+        assert city in lesson, stem
     entry = read(locale_path("tracks/cli/A1-cli-intro", suffix)).split("## ", 1)[0]
-    poster, old_meeting = {
-        "": ("海報草稿", "答應開會"),
-        ".en": ("poster draft", "about a meeting"),
-        ".zh-Hans": ("海报草稿", "答应开会"),
+    # Track B keeps one shopping list from B1 on, not a new story per page.
+    shopping, old_meeting = {
+        "": ("買菜清單", "答應開會"),
+        ".en": ("shopping list", "about a meeting"),
+        ".zh-Hans": ("买菜清单", "答应开会"),
     }[suffix]
-    assert poster in entry and old_meeting not in entry
+    assert shopping in entry and old_meeting not in entry
 
 
 @pytest.mark.parametrize("suffix", ["", ".en", ".zh-Hans"])
@@ -923,12 +1090,16 @@ def test_beginner_routes_are_visible_without_opening_code_samples(suffix: str) -
     assert 'href="#tokyo-practice" target="_self"' in prompts
     assert prompts.count('id="tokyo-practice"') == 1
     finish = prompts.rsplit("## ✅", 1)[1]
+    assert f"](tools-and-skills{suffix}.md)" in finish
+
+    # The last shared stage is where readers choose a track.
+    choose = visible("tools-and-skills").rsplit("## ✅", 1)[1]
     for destination in (
-        f"../branches/for-everyday-users{suffix}.md#agent-permissions",
+        f"../branches/for-everyday-users{suffix}.md",
         f"../tracks/cli/A1-cli-intro{suffix}.md",
         f"03-tool-use-and-hello-agent{suffix}.md",
     ):
-        assert f"]({destination})" in finish
+        assert f"]({destination})" in choose
 
     exercises = prompts.split("## 🛠", 1)[1].split("## 🎒", 1)[0].split("\n### ")[1:]
     assert len(exercises) == 3

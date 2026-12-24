@@ -25,8 +25,10 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_current_repository_stays_inside_the_delivery_ratchet() -> None:
     metrics, errors = delivery.check_delivery(ROOT)
     assert not errors
-    assert metrics.png_count == delivery.MAX_PNG_COUNT == 82
-    assert delivery.MAX_TOTAL_BYTES <= 81_759_177
+    assert metrics.png_count == delivery.MAX_PNG_COUNT == 81
+    assert delivery.MAX_TOTAL_BYTES <= 12_600_000
+    assert delivery.MAX_SINGLE_BYTES <= 740_000
+    assert delivery.MAX_PAGE_BYTES <= 1_660_000
     assert delivery.EXPECTED_RENDERED_DIAGRAMS == 87
     assert delivery.EXPECTED_RENDERED_LAZY == 84
     assert delivery.EXPECTED_RENDERED_EAGER == 3
@@ -37,8 +39,8 @@ def test_current_repository_stays_inside_the_delivery_ratchet() -> None:
 def test_stage1_has_localized_figure_views_without_extra_images() -> None:
     markers = "".join(f"<!-- model-view:{key} -->" for key in ("1-3", "4-5", "6"))
     for locale, suffix, title, panel in [
-        ("zh-TW", "", "看整張圖", "右欄　Agent 系統"),
-        ("zh-Hans", ".zh-Hans", "看全图", "右栏　Agent 系统"),
+        ("zh-TW", "", "看整張圖", "左下　Agent 系統"),
+        ("zh-Hans", ".zh-Hans", "看全图", "左下　Agent 系统"),
         ("en", ".en", "Full diagram", "Agent system"),
     ]:
         src = f"../../resources/diagrams/model-lifecycle-to-agent{suffix}.png"
@@ -63,21 +65,23 @@ def test_stage1_has_localized_figure_views_without_extra_images() -> None:
         assert "model-views" not in hooks.enhance_diagram_html(diagram, locale=locale)
 
 
-def test_research_step_labels_follow_the_diagram_locale() -> None:
-    for locale, first, last in [
-        ("zh-TW", "找論文", "寫段落"),
-        ("zh-Hans", "找论文", "写段落"),
-        ("en", "Find papers", "Write &amp; cite"),
+def test_every_picture_slides_sideways_on_a_phone_with_a_hint_in_its_language() -> None:
+    for locale, hint in [
+        ("zh-TW", "左右滑動，看完整張圖"),
+        ("zh-Hans", "左右滑动，看完整张图"),
+        ("en", "Swipe sideways to see it all"),
     ]:
         # MkDocs i18n removes the locale suffix under each language directory.
         src = "../../resources/diagrams/research-citation.png"
         result = hooks.enhance_diagram_html(f'<p><img alt="steps" src="{src}"></p>', locale=locale)
-        assert result.count("<span>") == 5
-        assert first in result and last in result
-        if locale == "en":
-            assert "<span>Take notes</span>" in result
+        assert result.count(f'<span class="aaz-diagram__swipe">{hint}</span>') == 1
         assert result.count(f'href="{src}"') == 2
         assert 'loading="lazy"' in result
+    # The hint is hidden on wide screens, where the whole picture fits.
+    css = (ROOT / "docs/stylesheets/extra.css").read_text(encoding="utf-8")
+    assert ".aaz-diagram__swipe { display: none; }" in css
+    phone = css.split("Phones: keep the words readable", 1)[1].split("\n}\n", 1)[0]
+    assert "overflow-x: auto" in phone and "width: 34rem" in phone
 
 
 def test_budget_checker_reports_image_and_page_regressions() -> None:
@@ -240,7 +244,7 @@ def test_full_size_labels_match_all_three_locales() -> None:
 def _run_all() -> None:
     test_current_repository_stays_inside_the_delivery_ratchet()
     test_stage1_has_localized_figure_views_without_extra_images()
-    test_research_step_labels_follow_the_diagram_locale()
+    test_every_picture_slides_sideways_on_a_phone_with_a_hint_in_its_language()
     test_budget_checker_reports_image_and_page_regressions()
     test_built_site_checker_requires_delivery_attributes_and_full_size_links()
     test_built_site_checker_fails_closed_for_missing_empty_and_broken_links()

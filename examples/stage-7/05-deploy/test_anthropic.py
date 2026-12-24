@@ -1,4 +1,4 @@
-"""Stage 7 練習 5 — Anthropic FastAPI endpoint test。"""
+"""C4 核心練習 4 — Anthropic FastAPI endpoint test。"""
 
 from __future__ import annotations
 
@@ -115,4 +115,4 @@ if __name__ == "__main__":
     test_chat_rejects_excessive_max_tokens()
     test_chat_anthropic_502_on_empty_model_output()
     test_chat_500_does_not_log_secret()
-    print("\n🎉 通過 — Anthropic FastAPI endpoint 正確")
+    print("\n🎉 all pass — Anthropic FastAPI endpoint 正確")

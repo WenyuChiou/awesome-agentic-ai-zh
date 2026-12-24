@@ -1,107 +1,182 @@
 {
   "zh-TW": {
-    "terminal": [
-      "路線 A — 用現成助手",
-      "用 App 或終端機"
-    ],
-    "build": [
-      "路線 B — 自己做助手",
-      "用程式控制流程"
-    ],
-    "steps": [
-      "說明目標",
-      "先試一小步",
-      "核對結果"
-    ],
+    "subtitle": "三條路線，找到你的路",
+    "cards": {
+      "a": [
+        "路線 A — 直接用助手",
+        "手機或網頁就能做"
+      ],
+      "b": [
+        "路線 B — 開發寫程式",
+        "用 Coding agent 改檔案"
+      ],
+      "c": [
+        "路線 C — 自己建流程",
+        "做一套 Agentic Workflow"
+      ]
+    },
     "roles": "也可從角色開始",
     "stops": {
-      "a1": "改檔案",
-      "a2": "訂規則",
-      "a3": "設權限",
-      "s3": "用工具",
-      "s4": "排流程",
-      "s6": "找資料",
-      "s7": "做測試",
-      "s75": "選讀"
+      "a1": "交代事情",
+      "a2": "連接與權限",
+      "a3": "做成 Skill",
+      "a4": "串成流程",
+      "b1": "改檔案",
+      "b2": "改程式",
+      "b3": "存規則",
+      "b4": "接工具",
+      "b5": "跑流程",
+      "c1": "工具與迴圈",
+      "c2": "記憶與 RAG",
+      "c3": "排流程",
+      "c4": "上線"
     },
-    "shared": "共用課程",
-    "s5": [
-      "工具與技能",
-      "讓助手照步驟做事"
-    ],
-    "s8": [
-      "操作介面",
-      "先確認再執行"
-    ]
+    "base": {
+      "title": "共用基礎",
+      "note": "Stage 0–3",
+      "rows": [
+        "0 認識 Agent",
+        "1 語言模型",
+        "2 提示詞",
+        "3 工具與技能"
+      ]
+    },
+    "hub": {
+      "title": "共用選修",
+      "note": "",
+      "rows": [
+        "操作網頁",
+        "結業專題"
+      ]
+    },
+    "bc": {
+      "title": "B、C 共用",
+      "note": "",
+      "rows": [
+        "設邊界",
+        "調 Harness",
+        "跑 Loop"
+      ]
+    }
   },
   "zh-Hans": {
-    "terminal": [
-      "路线 A — 用现成助手",
-      "用 App 或终端"
-    ],
-    "build": [
-      "路线 B — 自己做助手",
-      "用代码控制流程"
-    ],
-    "steps": [
-      "说明目标",
-      "先试一小步",
-      "核对结果"
-    ],
+    "subtitle": "三条路线，找到你的路",
+    "cards": {
+      "a": [
+        "路线 A — 直接用助手",
+        "手机或网页就能做"
+      ],
+      "b": [
+        "路线 B — 开发写程序",
+        "用 Coding agent 改文件"
+      ],
+      "c": [
+        "路线 C — 自己建流程",
+        "做一套 Agentic Workflow"
+      ]
+    },
     "roles": "也可从角色开始",
     "stops": {
-      "a1": "改文件",
-      "a2": "定规则",
-      "a3": "设权限",
-      "s3": "用工具",
-      "s4": "排流程",
-      "s6": "找资料",
-      "s7": "做测试",
-      "s75": "选读"
+      "a1": "交代事情",
+      "a2": "连接与权限",
+      "a3": "做成 Skill",
+      "a4": "串成流程",
+      "b1": "改文件",
+      "b2": "改程序",
+      "b3": "存规则",
+      "b4": "接工具",
+      "b5": "跑流程",
+      "c1": "工具与循环",
+      "c2": "记忆与 RAG",
+      "c3": "排流程",
+      "c4": "上线"
     },
-    "shared": "共用课程",
-    "s5": [
-      "工具与技能",
-      "让助手按步骤做事"
-    ],
-    "s8": [
-      "操作界面",
-      "先确认再执行"
-    ]
+    "base": {
+      "title": "共用基础",
+      "note": "Stage 0–3",
+      "rows": [
+        "0 认识 Agent",
+        "1 语言模型",
+        "2 提示词",
+        "3 工具与技能"
+      ]
+    },
+    "hub": {
+      "title": "共用选修",
+      "note": "",
+      "rows": [
+        "操作网页",
+        "结业专题"
+      ]
+    },
+    "bc": {
+      "title": "B、C 共用",
+      "note": "",
+      "rows": [
+        "设边界",
+        "调 Harness",
+        "跑 Loop"
+      ]
+    }
   },
   "en": {
-    "terminal": [
-      "A — Use an agent",
-      "App or terminal"
-    ],
-    "build": [
-      "B — Build an agent",
-      "Set the steps in code"
-    ],
-    "steps": [
-      "Set a goal",
-      "Try one step",
-      "Check the result"
-    ],
+    "subtitle": "Three tracks, find your path",
+    "cards": {
+      "a": [
+        "A — Use an agent",
+        "On your phone or the web"
+      ],
+      "b": [
+        "B — Code with an agent",
+        "Let it edit your files"
+      ],
+      "c": [
+        "C — Build a workflow",
+        "Plan each step yourself"
+      ]
+    },
     "roles": "Or start by role",
     "stops": {
-      "a1": "Edit files",
-      "a2": "Set rules",
-      "a3": "Set permissions",
-      "s3": "Use tools",
-      "s4": "Plan steps",
-      "s6": "Search",
-      "s7": "Test",
-      "s75": "Optional"
+      "a1": "Hand over",
+      "a2": "Connect",
+      "a3": "Make a Skill",
+      "a4": "Workflow",
+      "b1": "Edit a file",
+      "b2": "Edit code",
+      "b3": "Rules",
+      "b4": "Add a tool",
+      "b5": "Full flow",
+      "c1": "Tools & loop",
+      "c2": "Memory & RAG",
+      "c3": "Plan flow",
+      "c4": "Go live"
     },
-    "shared": "Both tracks",
-    "s5": [
-      "Tools & skills",
-      "Follow set steps"
-    ],
-    "s8": [
-      "Interfaces",
-      "Confirm actions"
-    ]
+    "base": {
+      "title": "Start here",
+      "note": "Stages 0–3",
+      "rows": [
+        "0 Agents",
+        "1 Models",
+        "2 Prompts",
+        "3 Tools"
+      ]
+    },
+    "hub": {
+      "title": "Optional",
+      "note": "",
+      "rows": [
+        "Web pages",
+        "Capstone"
+      ]
+    },
+    "bc": {
+      "title": "B + C",
+      "note": "",
+      "rows": [
+        "Boundaries",
+        "Harness",
+        "Loop"
+      ]
+    }
   }
 }

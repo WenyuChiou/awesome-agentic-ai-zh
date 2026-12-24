@@ -1,4 +1,4 @@
-"""練習 6：Schema 設計 — Bad schema（Path B、Anthropic Claude）。
+"""練習 6：工具說明寫清楚，差多少？ — 沒寫清楚的那一份（雲端版、Anthropic Claude）。
 
 故意保留 anti-pattern：description 太模糊、參數都用 string、沒有 required、沒有 enum。
 模型很容易把溫度轉換誤判給 `process_data`。對照 `starter_good_anthropic.py`。
@@ -106,4 +106,4 @@ if __name__ == "__main__":
     # === 自我檢查 ===
     assert result["tool"] is not None, "even bad schema should produce an observable selection"
     assert result["observation"] is not None, "selected tool should produce an observable result"
-    print("Stage 3 exercise 6 bad-schema starter check passed")
+    print("C1 exercise 6 bad-schema starter check passed")

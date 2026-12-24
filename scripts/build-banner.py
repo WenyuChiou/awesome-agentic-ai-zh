@@ -19,105 +19,252 @@ import subprocess
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE_COMMIT = "ca75de9814a321fb3a3e8db606f082b2c2422124"
+# The last two-route artwork. Everything outside the route area is kept from it.
+SOURCE_COMMIT = "46f80af72075f8eb9d2344879385a0792fe63800"
 SVG_NS = "{http://www.w3.org/2000/svg}"
 LOCALES = {
-    "zh-TW": dict(suffix="", title="AI Agent 學習路徑", desc="路線 A 可直接用個人助手 App 交代任務、核對結果。終端機和開發課程從 Stage 0–2 開始。A 的終端機課程依序為 A1、A2、5、A3、8。B 自己打造助手，依序為 3、4、5、6、7、7.5、8。7.5 為進階選讀。也可直接選角色。"),
-    "en": dict(suffix=".en", title="AI Agent Learning Paths", desc="On Track A, give a personal agent a task in an app and check the result. For terminal use or development, start with Stages 0–2. Follow A1, A2, 5, A3, 8 for the terminal or 3, 4, 5, 6, 7, 7.5, 8 to build an agent on Track B. Stage 7.5 is optional advanced reading. You can also start by role."),
-    "zh-Hans": dict(suffix=".zh-Hans", title="AI Agent 学习路径", desc="路线 A 可直接用个人助手 App 交代任务、核对结果。终端和开发课程从 Stage 0–2 开始。A 的终端课程依次为 A1、A2、5、A3、8。B 自己打造助手，依次为 3、4、5、6、7、7.5、8。7.5 为进阶选读。也可直接选角色。"),
+    "zh-TW": dict(suffix="", title="AI Agent 學習路徑", desc="先讀共用基礎 Stage 0–3：認識 Agent、語言模型、提示詞、工具與技能。再選一條路線。路線 A 用手機或網頁直接用助手，A1 到 A4 是交代事情、連接與權限、做成 Skill、串成流程。路線 B 用 Coding agent 開發，B1 到 B4 是改檔案、改程式、存規則、接工具。路線 C 自己建一套 Agentic Workflow，C1 到 C3 是工具與迴圈、記憶與 RAG、排流程。B 和 C 接著走同一段路：設邊界、調 Harness、跑 Loop。之後 B5 跑流程，C4 上線。三條路線最後匯集到共用選修：操作網頁、結業專題。也可直接選角色。"),
+    "en": dict(suffix=".en", title="AI Agent Learning Paths", desc="Start with the shared Stages 0–3: agents, language models, prompts, tools and skills. Then pick a track. Track A uses an agent on your phone or the web, from A1 to A4: hand over a task, connections and permissions, make a Skill, build a workflow. Track B develops with a coding agent, from B1 to B4: edit a file, edit code, save rules, connect a tool. Track C builds your own agentic workflow, from C1 to C3: tools and the loop, memory and RAG, arrange the workflow. B and C then share one stretch: set boundaries, tune the harness, run the loop. After that, B5 runs the full flow and C4 goes live. All three tracks end at the shared optional stops: operate web pages and the capstone. You can also start by role."),
+    "zh-Hans": dict(suffix=".zh-Hans", title="AI Agent 学习路径", desc="先读共用基础 Stage 0–3：认识 Agent、语言模型、提示词、工具与技能。再选一条路线。路线 A 用手机或网页直接用助手，A1 到 A4 是交代事情、连接与权限、做成 Skill、串成流程。路线 B 用 Coding agent 开发，B1 到 B4 是改文件、改程序、存规则、接工具。路线 C 自己建一套 Agentic Workflow，C1 到 C3 是工具与循环、记忆与 RAG、排流程。B 和 C 接着走同一段路：设边界、调 Harness、跑 Loop。之后 B5 跑流程，C4 上线。三条路线最后汇集到共用选修：操作网页、结业专题。也可直接选角色。"),
 }
-COLORS = {"common": "#626b79", "a": "#0668ff", "b": "#ff8500", "hub": "#5820bd"}
-# One topology and timeline; coordinates follow each existing localized image.
-EDGES = [
-    ("foundation", "common", 1.1, 2),
-    ("a-entry", "a", 2, 2.9), ("a1-a2", "a", 3.1, 3.7),
-    ("a2-s5", "a", 3.9, 4.5), ("s5-a3", "a", 4.9, 5.9), ("a3-s8", "a", 6.3, 7.4),
-    ("b-entry", "b", 8, 9), ("s3-s4", "b", 9.2, 9.8),
-    ("s4-s5", "b", 10, 10.6), ("s5-s6", "b", 11, 11.6),
-    ("s6-s7", "b", 11.9, 12.5), ("s7-s75", "b", 12.9, 13.5), ("s75-s8", "b", 14.1, 15.1),
-]
-PATHS = {
-    "zh-TW": [
-        "M210 398H280", "M285 398C306 398 313 386 313 367V360Q313 339 337 339H350", "M423 338H463",
-        "M537 338H557Q578 338 584 367", "M819 399H919", "M993 399H1099",
-        "M286 398C323 398 319 429 319 453V621Q319 651 352 651", "M422 651H462",
-        "M529 651H557Q577 651 583 618", "M819 536H842", "M901 536H923",
-        "M983 536H1006", "M1067 536H1099",
-    ],
-    "en": [
-        "M209 411H285", "M288 411C301 411 309 400 309 381V365Q309 339 336 339H348", "M413 339H460",
-        "M528 339H544Q565 339 573 359L587 381", "M783 377Q786 362 805 362H946", "M1012 362H1149",
-        "M287 411C315 417 312 441 312 477V601Q312 644 362 644", "M423 645H471",
-        "M531 645H543Q562 645 571 618L586 599", "M783 576H823", "M885 576H919",
-        "M982 576H1019", "M1082 576H1149",
-    ],
-    "zh-Hans": [
-        "M208 412H285", "M289 412Q317 412 317 384V361Q317 335 340 335H367", "M437 335H476",
-        "M546 335H599Q620 335 620 365", "M785 413H920", "M989 413H1163",
-        "M289 412Q316 412 316 443V606Q316 640 344 640H364", "M426 640H467",
-        "M531 640H586Q607 640 611 618", "M785 570H832", "M895 570H932",
-        "M996 570H1033", "M1097 570H1163",
-    ],
+COLORS = {"common": "#626b79", "a": "#0668ff", "b": "#00965a", "c": "#ff8500", "hub": "#5820bd"}
+# B and C walk the same stretch in the middle: limits, the harness and the loop.
+ROUTES = {
+    "a": ["a1", "a2", "a3", "a4", "s8"],
+    "b": ["b1", "b2", "b3", "b4", "bc", "b5", "s8"],
+    "c": ["c1", "c2", "c3", "bc", "c4", "s8"],
 }
-WINDOWS = {
-    "base": [(0, 2)], "a1": [(2.9, 3.5)], "a2": [(3.7, 4.3)],
-    "s5": [(4.5, 5.1), (10.6, 11.2)], "a3": [(5.9, 6.5)],
-    "s8": [(7.4, 8), (15.1, 16)], "s3": [(9, 9.6)], "s4": [(9.8, 10.4)],
-    "s6": [(11.6, 12.2)], "s7": [(12.5, 13.1)], "s75": [(13.5, 14.3)],
-}
-# x, y, width, height, corner radius. Circles use half-width as radius.
-NODES = {
-    "zh-TW": [(39,343,159,144,15),(351,306,71,65,15),(465,306,72,65,15),
-        (587,362,230,252,22),(921,366,71,66,15),(1102,362,228,253,22),
-        (356,621,65,61,15),(464,621,64,61,15),(844,508,56,56,15),(925,508,56,56,15),(1008,508,57,56,15)],
-    "en": [(25,352,171,147,15),(350,309,62,61,14),(462,309,65,61,14),
-        (592,361,190,252,22),(948,330,64,62,14),(1151,361,193,252,22),
-        (365,614,56,63,13),(473,614,56,63,13),(824,546,60,60,30),(921,546,60,60,30),(1021,546,60,60,30)],
-    "zh-Hans": [(32,353,159,153,16),(370,303,66,65,14),(478,303,67,65,14),
-        (576,369,208,244,22),(922,383,66,62,14),(1165,371,192,241,22),
-        (366,609,59,61,13),(469,609,60,61,13),(834,541,60,60,30),(934,541,60,60,30),(1035,541,60,60,30)],
-}
-# Pin the compressed original-art payloads independently of overlay generation.
-ART_QUALITY = 92
-ART_HASHES = {
-    "zh-TW": "5b77ffa06287cdd77ba6b3c049e65d17ea9e28cb6279d7f19a3eb2ceaa728c15",
-    "en": "76864863dd95263dd4fa6b3ed9ff4a56c9ca4e78c61f87149a82c88ab078c909",
-    "zh-Hans": "d7eb23ba9a1c52c7e4528abace790f4e361228dc4bd61f81a67533d4f55b4c83",
+# One dot walks A, then B, then C. 16-18 seconds belongs to the role cards.
+ROUTE_TIMES = {"a": (2, 6.4), "b": (6.4, 10.8), "c": (10.8, 16)}
+GLOW = .6
+
+
+def timeline():
+    edges = []
+    windows = {"base": [(0, 2)]}
+    for route, stops in ROUTES.items():
+        start, end = ROUTE_TIMES[route]
+        step = (end - start - GLOW) / (len(stops) - 1 + .68)
+        for index, stop in enumerate(stops):
+            leave = round(start + index * step, 2)
+            arrive = round(leave + step * .68, 2)
+            name = f"{route}-entry" if index == 0 else f"{stops[index-1]}-{stop}"
+            edges.append((name, route, leave, arrive))
+            windows.setdefault(stop, []).append((arrive, round(arrive + GLOW, 2)))
+    return edges, windows
+
+
+EDGES, WINDOWS = timeline()
+
+# The original illustration is 941 high. Its role cards and bottom strip move
+# down on a taller canvas, so the three lanes and their labels can breathe.
+WIDTH, HEIGHT = 1672, 1012
+ROLE_DROP, STRIP_DROP = 43, 70
+
+
+# Both big nodes are circles (x, y, width, height, radius). The shared stages are
+# the start of every route, and the hub meets the original role lines on its right.
+# strip: the part that is redrawn. wrench: centre-aligned square crop.
+def place(*, paper, right, wrench, subtitle, strip, top=738):
+    x, y, size = wrench
+    return dict(paper=paper, base=(22, 368, 264, 264, 132), hub=(right - 216, 392, 216, 216, 108),
+        wrench=(x, y + STRIP_DROP, size), subtitle=subtitle, strip=(36, top + STRIP_DROP, strip - 38, 896 - top))
+
+
+PLACES = {
+    "zh-TW": place(paper="#fefefe", right=1334, wrench=(454, 766, 98), strip=1155,
+        subtitle=dict(x=135.5, y=236, size=33, replace=1, clear=(133, 204, 36, 38))),
+    "zh-Hans": place(paper="#fefefe", right=1361, wrench=(475, 773, 92), strip=1155, top=746,
+        subtitle=dict(x=131.5, y=242, size=33, replace=1, clear=(129, 210, 36, 38))),
+    "en": place(paper="#fdfdfc", right=1348, wrench=(488, 761, 101), strip=1155,
+        subtitle=dict(x=118, y=243, size=28, replace=0, clear=(116, 214, 392, 40))),
 }
 
-# Animate the original pixels, not replacement emoji or a different icon set.
+
+def spread(original, locale):
+    """Move the original title, role cards and strip apart on the taller canvas."""
+    from PIL import Image, ImageDraw
+
+    place = PLACES[locale]
+    hub = place["hub"][0] + place["hub"][2]
+    with Image.open(io.BytesIO(original)) as image:
+        source = image.convert("RGB")
+    if source.size != (WIDTH, 941):
+        raise ValueError("Original canvas changed")
+    canvas = Image.new("RGB", (WIDTH, HEIGHT), place["paper"])
+    for box, drop in (((2, 2, hub, 262), 0), ((hub, 100, WIDTH - 2, 716), ROLE_DROP), ((20, 720, WIDTH - 20, 916), STRIP_DROP)):
+        canvas.paste(source.crop(box), (box[0], box[1] + drop))
+    # Remove the soft edge of the old hub, but keep the line that leaves it.
+    draw, middle = ImageDraw.Draw(canvas), place["hub"][1] + place["hub"][3] // 2
+    for top, bottom in ((250, middle - 7), (middle + 7, 716 + ROLE_DROP)):
+        draw.rectangle((hub, top, hub + 9, bottom), fill=place["paper"])
+    draw.rectangle((0, 0, WIDTH - 1, HEIGHT - 1), outline="#bdc0c4")
+    buffer = io.BytesIO()
+    canvas.save(buffer, format="PNG")
+    return buffer.getvalue()
+
+
+LANES = {"a": 330, "b": 500, "c": 670}
+BOX = 62
+
+
+def geometry(locale):
+    """Return every node and path once, for both the printed art and the motion."""
+    place = PLACES[locale]
+    bx, by, bw, bh, _ = place["base"]
+    fx, fy = bx + bw, by + bh // 2
+    hx, hy, hw, hh, hr = place["hub"]
+    half, first, last = BOX // 2, 392, hx - 86
+    nodes = {"base": place["base"]}
+
+    def station(name, x, lane):
+        nodes[name] = (round(x) - half, LANES[lane] - half, BOX, BOX, 15)
+
+    # The shared stretch sits between lanes B and C, before each route's last stop.
+    middle, radius = last - 164, 106
+    nodes["bc"] = (middle - radius, (LANES["b"] + LANES["c"]) // 2 - radius, 2 * radius, 2 * radius, radius)
+    for lane, stops in ROUTES.items():
+        own = stops[:-1]
+        before = own[:own.index("bc")] if "bc" in own else own
+        end = last if before == own else middle - 174
+        for index, name in enumerate(before):
+            station(name, first + (end - first) * index / (len(before) - 1), lane)
+        if before != own:
+            station(own[-1], last, lane)
+    nodes["s8"] = place["hub"]
+
+    enter = first - half - 9  # Leave room for the arrowhead.
+    turn = fx + 30
+    paths = {
+        "a-entry": f"M{fx} {fy}H{turn-18}Q{turn} {fy} {turn} {fy-18}V{LANES['a']+20}Q{turn} {LANES['a']} {turn+20} {LANES['a']}H{enter}",
+        "b-entry": f"M{fx} {fy}H{enter}",
+        "c-entry": f"M{fx} {fy}H{turn-18}Q{turn} {fy} {turn} {fy+18}V{LANES['c']-20}Q{turn} {LANES['c']} {turn+20} {LANES['c']}H{enter}",
+    }
+    # All three routes meet at the hub: A from above, B straight, C from below.
+    cx, cy = hx + hr, hy + hr
+    bend = hx + 32
+    rim = round((hr ** 2 - (cx - bend) ** 2) ** .5)
+    for route, stops in ROUTES.items():
+        y = LANES[route]
+        for before, after in zip(stops, stops[1:]):
+            x = nodes[before][0] + nodes[before][2]
+            # Lanes B and C cross the shared circle above and below its centre.
+            chord = round((radius ** 2 - (y - nodes["bc"][1] - radius) ** 2) ** .5) if "bc" in (before, after) else 0
+            if before == "bc":
+                x = middle + chord
+            if after == "bc":
+                paths[f"{before}-bc"] = f"M{x} {y}H{middle-chord-14}"
+                continue
+            if after == "s8" and route != "b":
+                down = 1 if route == "a" else -1
+                paths[f"{before}-s8"] = f"M{x} {y}H{bend-26}Q{bend} {y} {bend} {y+26*down}V{cy-down*(rim+9)}"
+            elif after == "s8":
+                edge = cx - round((hr ** 2 - (cy - y) ** 2) ** .5)
+                paths[f"{before}-s8"] = f"M{x} {y}H{edge-9}"
+            else:
+                paths[f"{before}-{after}"] = f"M{x} {y}H{nodes[after][0]-9}"
+    return nodes, {name: paths[name] for name, *_ in EDGES}
+
+
+# Course icons beside each line inside the two big circles: size, first row and step.
+CIRCLES = {
+    "base": dict(icons=["setup", "model", "prompt", "tools"], left=-82, top=-28, step=37, size=33, text=20.5, title=26),
+    "bc": dict(icons=["key", "developer", "workflow"], left=-72, top=-18, step=38, size=32, text=19.5, title=23),
+    "hub": dict(icons=["interface", "goal"], left=-74, top=-8, step=50, size=40, text=21, title=27),
+}
+STATIONS = {
+    "a1": "prompt", "a2": "key", "a3": "reading", "a4": "workflow",
+    "b1": "knowledge-worker", "b2": "terminal", "b3": "reading", "b4": "integrate", "b5": "check",
+    "c1": "tools", "c2": "memory", "c3": "branches", "c4": "launch",
+}
+
+
+def circle_icons(locale):
+    """Return each icon with its centre, for the art and for its small movement."""
+    found = {}
+    for node, spec in CIRCLES.items():
+        x, y, _, _, r = geometry(locale)[0]["s8" if node == "hub" else node]
+        for index, icon in enumerate(spec["icons"]):
+            found[f"{node}-{icon}"] = (x + r + spec["left"] + spec["size"] // 2, y + r + spec["top"] + index * spec["step"])
+    return found
+
+
+def card_boxes(locale):
+    """Three equal sections in the bottom strip, one for each route."""
+    x, y, width, height = PLACES[locale]["strip"]
+    return {route: (round(x + width * index / 3), y, round(width / 3), height) for index, route in enumerate(ROUTES)}
+
+
+BADGE = 45  # Radius of the round route icons in the strip.
+
+
+# Pin the compressed artwork payloads independently of overlay generation.
+ART_QUALITY = 92
+ART_HASHES = {
+    "zh-TW": "c21dfbb05079d3f23a8136c6220f636b69f15be7c7b66f80f50c3f95f9ac8d6a",
+    "en": "869eb4e95996b27f84e2f86ac03634bfc68b552d332d24bd37aabe8a3524e62b",
+    "zh-Hans": "67dd7c0cee488fd806a2916364e887aa8d499f05a774d8893bdaeca7b8d19b18",
+}
+
+
+def during(name, *, before=.05, length=.9):
+    """Play an icon as the dot reaches its stop."""
+    return [(round(start - before, 2), round(start - before + length, 2)) for start, _ in WINDOWS[name]]
+
+
+# Animate the printed pixels, not replacement emoji or a different icon set.
 # Windows are shared across languages; 16–18 seconds stays completely still.
 ICON_MOTION = {
-    "foundation": ("lift", [(0.15, 1.1)]),
-    "cli-small": ("type", [(2.1, 3), (3.3, 4.2), (5.8, 6.7)]),
-    "cli-large": ("type", [(2.1, 3), (3.3, 4.2), (5.8, 6.7)]),
-    "tools-small": ("turn", [(8.1, 9.2), (9.7, 10.6), (12.1, 13)]),
-    "tools-large": ("turn", [(8.1, 9.2), (9.7, 10.6), (12.1, 13)]),
-    "hub5": ("cycle", [(4.5, 5.4), (10.6, 11.5)]),
-    "hub8": ("cycle", [(7.15, 7.95), (15.1, 15.9)]),
-    "checklist": ("check", [(7.25, 7.95), (15.15, 15.9)]),
-    "research": ("experiment", [(7.3, 7.95), (15.25, 15.95)]),
-    "developer": ("check", [(7.3, 7.95), (15.25, 15.95)]),
-    "teacher": ("turn", [(7.3, 7.95), (15.25, 15.95)]),
-    "knowledge": ("grow", [(7.3, 7.95), (15.25, 15.95)]),
-    "everyday": ("lift", [(7.3, 7.95), (15.25, 15.95)]),
+    "base-setup": ("lift", [(0.1, .7)]),
+    "base-model": ("turn", [(0.5, 1.1)]),
+    "base-prompt": ("check", [(0.9, 1.5)]),
+    "base-tools": ("turn", [(1.3, 1.9)]),
+    "card-a": ("lift", [(2.1, 3), (4.2, 5.1)]),
+    "card-b": ("type", [(6.5, 7.4), (8.6, 9.5)]),
+    "card-c": ("turn", [(10.9, 11.8), (13.2, 14.1)]),
+    **{f"stop-{name}": ("check", during(name)) for name in STATIONS},
+    "bc-key": ("turn", during("bc")),
+    "bc-developer": ("check", during("bc")),
+    "bc-workflow": ("cycle", during("bc")),
+    "hub-interface": ("check", [(start, round(start + .6, 2)) for start, _ in WINDOWS["s8"]]),
+    "hub-goal": ("check", [(start, round(start + .6, 2)) for start, _ in WINDOWS["s8"]]),
+    "research": ("experiment", [(15.25, 15.95)]),
+    "developer": ("check", [(15.25, 15.95)]),
+    "teacher": ("turn", [(15.25, 15.95)]),
+    "knowledge": ("grow", [(15.25, 15.95)]),
+    "everyday": ("lift", [(15.25, 15.95)]),
 }
 # x, y, width, height, with a small paper margin. Typing crops contain only
 # the terminal cursor or the three dots inside the chat bubble.
-ICONS = {
-    "zh-TW": [(93,361,44,41),(59,559,18,7),(89,805,36,14),
-        (36,630,49,51),(454,766,98,96),(631,461,36,35),(1146,462,37,35),
-        (851,766,79,99),(1435,217,46,54),(1432,320,51,51),(1432,424,53,45),
-        (1432,524,46,45),(1432,623,52,44)],
-    "en": [(89,369,42,44),(59,570,14,7),(91,805,36,14),
-        (33,636,52,58),(488,761,101,107),(616,465,34,34),(1171,465,35,34),
-        (854,762,99,107),(1443,207,38,48),(1440,304,44,47),(1440,400,45,42),
-        (1441,501,42,50),(1438,607,49,51)],
-    "zh-Hans": [(87,371,49,43),(61,575,17,8),(94,811,36,14),
-        (35,642,53,56),(475,773,91,94),(619,469,34,33),(1201,470,34,32),
-        (869,773,76,95),(1457,214,41,49),(1457,317,44,45),(1456,421,46,43),
-        (1456,523,44,45),(1455,623,48,44)],
+FIXED_ICONS = {
+    "zh-TW": {"research": (1435,217,46,54),
+        "developer": (1432,320,51,51), "teacher": (1432,424,53,45), "knowledge": (1432,524,46,45),
+        "everyday": (1432,623,52,44)},
+    "en": {"research": (1443,207,38,48),
+        "developer": (1440,304,44,47), "teacher": (1440,400,45,42), "knowledge": (1441,501,42,50),
+        "everyday": (1438,607,49,51)},
+    "zh-Hans": {"research": (1457,214,41,49),
+        "developer": (1457,317,44,45), "teacher": (1456,421,46,43), "knowledge": (1456,523,44,45),
+        "everyday": (1455,623,48,44)},
 }
+
+
+def icon_boxes(locale):
+    boxes = {name: (x, y + ROLE_DROP, w, h) for name, (x, y, w, h) in FIXED_ICONS[locale].items()}
+    for route, (x, y, _, h) in card_boxes(locale).items():
+        cx, cy = x + 74, y + h // 2
+        boxes[f"card-{route}"] = {"a": (cx-17, cy-25, 34, 50), "b": (cx-3, cy+4, 26, 14), "c": (cx-47, cy-47, 94, 94)}[route]
+    for name, (cx, cy) in circle_icons(locale).items():
+        # Crop only the icon, so its movement never cuts the circle outline.
+        half = CIRCLES[name.partition("-")[0]]["size"] // 2 + 1
+        boxes[name] = (cx-half, cy-half, 2*half, 2*half)
+    nodes, _ = geometry(locale)
+    for name in STATIONS:
+        x, y, w, h, _ = nodes[name]
+        boxes[f"stop-{name}"] = (x + w//2 - 23, y + h//2 - 18, 46, 46)
+    return [boxes[name] for name in ICON_MOTION]
+
+
 POSES = {
     "lift": [(0, "translateY(0px)"), (.4, "translateY(-4px)"), (1, "translateY(0px)")],
     "type": [(0, "translateX(0px)"), (.3, "translateX(4px)"), (.7, "translateX(4px)"), (1, "translateX(0px)")],
@@ -160,7 +307,7 @@ def icon_layers(locale, art):
     with Image.open(io.BytesIO(art)) as source:
         source = source.convert("RGB")
         parts = []
-        for (name, (motion, _)), (x, y, w, h) in zip(ICON_MOTION.items(), ICONS[locale], strict=True):
+        for (name, (motion, _)), (x, y, w, h) in zip(ICON_MOTION.items(), icon_boxes(locale), strict=True):
             corners = [source.getpixel(point) for point in [(x,y),(x+w-1,y),(x,y+h-1),(x+w-1,y+h-1)]]
             backing = '#'+''.join(f'{int(median(channel)):02x}' for channel in zip(*corners))
             cx, cy = x+w/2, y+h if motion == "grow" else y+h/2
@@ -189,15 +336,17 @@ def role_highlights(locale):
     centre, x, width, boxes = ROLE_CARDS[locale]
     colours = ("#0462f1", "#00a965", "#ef3662", "#782ccc", "#f98a17")
     for (y, height), colour in zip(boxes, colours, strict=True):
-        yield (f'<rect class="role-tint" opacity="0" x="{x}" y="{y}" width="{width}" '
+        yield (f'<rect class="role-tint" opacity="0" x="{x}" y="{y + ROLE_DROP}" width="{width}" '
                f'height="{height}" rx="14" fill="{colour}"/>')
-    yield (f'<rect class="role-line" x="{centre-34}" y="171" width="68" height="4" rx="2" '
+    yield (f'<rect class="role-line" x="{centre-34}" y="{171 + ROLE_DROP}" width="68" height="4" rx="2" '
            'fill="#0f66b3" opacity=".46"/>')
 
 
 def animation_css(locale):
     css = [".dot,.halo{opacity:0}.dot{offset-rotate:0deg}"]
-    for (name, route, start, end), path in zip(EDGES, PATHS[locale], strict=True):
+    _, paths = geometry(locale)
+    for name, route, start, end in EDGES:
+        path = paths[name]
         css.append(f'.dot-{name}{{offset-path:path("{path}");animation:travel-{name} 18s linear infinite}}')
         css.append(f'@keyframes travel-{name}{{0%,{percent(start-.001)}{{opacity:0;offset-distance:0%}}'
                    f'{percent(start)}{{opacity:1;offset-distance:0%}}'
@@ -242,22 +391,36 @@ def read_art(locale):
     return data
 
 
+def course_icon(name):
+    data = (ROOT / f"resources/ui/course/{name}.webp").read_bytes()
+    return "data:image/webp;base64," + base64.b64encode(data).decode("ascii")
+
+
 def import_original(locale):
     from PIL import Image
 
     relative = f'resources/diagrams/banner{LOCALES[locale]["suffix"]}.png'
     original = subprocess.check_output(["git", "show", f"{SOURCE_COMMIT}:{relative}"], cwd=ROOT)
-    geometry = {
-        "nodes": dict(zip(WINDOWS, NODES[locale], strict=True)),
-        "icons": dict(zip(ICON_MOTION, ICONS[locale], strict=True)),
+    place = PLACES[locale]
+    nodes, paths = geometry(locale)
+    drawing = {
+        "nodes": nodes,
+        "paths": [(name, route, paths[name]) for name, route, *_ in EDGES],
+        "cards": {"boxes": card_boxes(locale), "wrench": place["wrench"], "badge": BADGE},
+        # The three general tips and the first words of the subtitle are being replaced.
+        "clear": [(*box, place["paper"]) for box in (place["strip"], place["subtitle"]["clear"])],
+        "size": (WIDTH, HEIGHT),
+        "subtitle": place["subtitle"],
+        "circles": {name: {**spec, "icons": [course_icon(icon) for icon in spec["icons"]]} for name, spec in CIRCLES.items()},
+        "stations": {name: course_icon(icon) for name, icon in STATIONS.items()},
     }
     labelled = subprocess.check_output(
-        ["node", ROOT / "scripts/roadmap-labels.cjs", "banner", locale, json.dumps(geometry)],
-        input=original,
+        ["node", ROOT / "scripts/roadmap-labels.cjs", locale],
+        input=json.dumps({"art": base64.b64encode(spread(original, locale)).decode("ascii"), "geometry": drawing}).encode(),
     )
     with Image.open(io.BytesIO(labelled)) as image:
-        if image.size != (1672, 941):
-            raise ValueError("Original canvas changed")
+        if image.size != (WIDTH, HEIGHT):
+            raise ValueError("Unexpected canvas")
         buffer = io.BytesIO()
         # High-quality compression preserves the artwork, not pixel identity.
         image.save(buffer, format="WEBP", quality=ART_QUALITY, method=6)
@@ -268,16 +431,19 @@ def build_svg(locale, art=None):
     art = read_art(locale) if art is None else art
     t = LOCALES[locale]
     encoded = base64.b64encode(art).decode("ascii")
-    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" lang="{locale}" role="img" aria-labelledby="title desc">',
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}" lang="{locale}" role="img" aria-labelledby="title desc">',
         f'<title id="title">{escape(t["title"])}</title><desc id="desc">{escape(t["desc"])}</desc>',
         f'<metadata>Original artwork: {SOURCE_COMMIT}; WebP quality {ART_QUALITY}; labels from roadmap-labels.cjs.</metadata>',
         f'<style>{animation_css(locale)}</style>',
-        f'<image id="original-art" width="1672" height="941" href="data:image/webp;base64,{encoded}"/>',
+        f'<image id="original-art" width="{WIDTH}" height="{HEIGHT}" href="data:image/webp;base64,{encoded}"/>',
         icon_layers(locale, art)]
-    for name, (x,y,w,h,radius) in zip(WINDOWS,NODES[locale],strict=True):
-        route = "common" if name=="base" else "hub" if name in {"s5","s8"} else "a" if name.startswith("a") else "b"
+    nodes, paths = geometry(locale)
+    for name in WINDOWS:
+        x, y, w, h, radius = nodes[name]
+        route = "common" if name in ("base", "bc") else "hub" if name=="s8" else next(key for key, stops in ROUTES.items() if name in stops)
         parts.append(f'<rect id="node-{name}" pathLength="1" stroke-dasharray="1" class="halo halo-{name}" x="{x-3}" y="{y-3}" width="{w+6}" height="{h+6}" rx="{radius+3}" fill="none" stroke="{COLORS[route]}" stroke-width="3"/>')
-    for (name,route,start,end),path in zip(EDGES,PATHS[locale],strict=True):
+    for name, route, *_ in EDGES:
+        path = paths[name]
         parts.append(f'<path id="edge-{name}" d="{path}" fill="none" stroke="none"/>')
         parts.append(f'<circle class="dot dot-{name}" r="6" fill="{COLORS[route]}" stroke="#ffffff" stroke-width="2"/>')
     parts.extend(role_highlights(locale))

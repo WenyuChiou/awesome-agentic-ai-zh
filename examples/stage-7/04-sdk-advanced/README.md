@@ -4,9 +4,9 @@
 
 # 進階選修：一邊顯示答案，一邊確認 Cache
 
-**串流輸出（Streaming）**讓你在回答寫完前就能讀到前幾個字。**提示詞快取（Prompt caching）**則讓模型服務有機會重用先前處理過的相同開頭，例如一大段重複的指令。
+**串流輸出**（Streaming）讓你在回答寫完前就能讀到前幾個字。**提示詞快取**（Prompt caching）則讓模型服務有機會重用先前處理過的相同開頭，例如一大段重複的指令。
 
-對應 [Stage 7 — Agent 上線工程：可測、可看、可停、可恢復](../../../stages/07-multi-agent-production.md) 選修 B。Streaming 與 Cache 是體驗／成本技巧，不取代 Approval、Checkpoint 或 Recovery。
+對應 [C4 — Agent 上線工程：可測、可看、可停、可恢復](../../../stages/07-multi-agent-production.md) 選修 B。Streaming 與 Cache 是體驗／成本技巧，不取代 Approval、Checkpoint 或 Recovery。
 
 ## 🎯 學習目標
 
@@ -16,10 +16,10 @@
 
 ## 先跑不花模型費的測試
 
-在這個資料夾開 PowerShell，直接複製：
+在專案的 `examples/stage-7/04-sdk-advanced` 資料夾開 PowerShell，直接複製。macOS／Linux 用[另一組指令](#macos-linux)。
 
 ```powershell
-py -3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe test.py
 .\.venv\Scripts\python.exe test_anthropic.py
@@ -28,16 +28,12 @@ py -3.11 -m venv .venv
 看到兩份 `🎉`，代表 streaming、空回覆和 cache_control 的離線合約都通過。
 
 <details markdown="1">
-<summary>Path A：用 Ollama 看 Streaming</summary>
+<summary>本機版：用 Ollama 看 Streaming</summary>
+
+先打開 Ollama。需要手動啟動時，**另開一個終端機**執行 `ollama serve`，讓那個視窗保持開著，再回到原來的視窗。
 
 ```powershell
 ollama pull qwen3.5:4b
-ollama serve
-```
-
-另開 PowerShell：
-
-```powershell
 .\.venv\Scripts\python.exe starter.py
 ```
 
@@ -46,15 +42,14 @@ Ollama 不收模型 API 費，但硬體、電力與時間仍有成本。記下�
 </details>
 
 <details markdown="1">
-<summary>Path B：用 Anthropic 看 Streaming 與 Prompt caching</summary>
+<summary>雲端版：用 Anthropic 看 Streaming 與 Prompt caching</summary>
 
 ```powershell
 $env:ANTHROPIC_API_KEY = "貼上你的金鑰"
-$env:MODEL = "claude-haiku-4-5-20251001"
 .\.venv\Scripts\python.exe starter_anthropic.py
 ```
 
-Haiku 4.5 的一般 input/output 單價是 `$1 / 1M` 與 `$5 / 1M` tokens。5 分鐘 cache write 為一般 input 的 1.25 倍，cache read 為 0.1 倍：
+程式預設用 `claude-haiku-4-5-20251001`。Haiku 4.5 的一般 input/output 單價是 `$1 / 1M` 與 `$5 / 1M` tokens。5 分鐘 cache write 為一般 input 的 1.25 倍，cache read 為 0.1 倍：
 
 ```text
 估算費用 =
@@ -65,6 +60,30 @@ Haiku 4.5 的一般 input/output 單價是 `$1 / 1M` 與 `$5 / 1M` tokens。5 �
 ```
 
 先在供應商 Console 設 `$1` spend limit。實際是否建立或讀到 cache，以 usage 欄位為準，不以「第二次呼叫」猜測。
+
+</details>
+
+<a id="macos-linux"></a>
+<details markdown="1">
+<summary>macOS／Linux 指令</summary>
+
+先跑測試，再用 Ollama 試一次。本機版不花模型費。
+
+```bash
+uv venv --python 3.11 --seed .venv
+./.venv/bin/python -m pip install -r requirements.txt
+./.venv/bin/python test.py
+./.venv/bin/python test_anthropic.py
+ollama pull qwen3.5:4b
+./.venv/bin/python starter.py
+```
+
+想比較 Claude，再執行這兩行，會依用量計費。
+
+```bash
+export ANTHROPIC_API_KEY="貼上你的金鑰"
+./.venv/bin/python starter_anthropic.py
+```
 
 </details>
 
@@ -115,6 +134,6 @@ Haiku 4.5 的一般 input/output 單價是 `$1 / 1M` 與 `$5 / 1M` tokens。5 �
 - ⭐⭐⭐⭐ [Anthropic Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing)：非即時大量工作可再研究 batch。
 - ⭐⭐⭐⭐⭐ [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)：需要章節式背景時使用。
 
-完整清單見 [Stage 7 精選 Projects](../../../stages/07-multi-agent-production.md#-精選-projects範本--sdk--工具-collection)。
+完整清單見 [C4 精選 Projects](../../../stages/07-multi-agent-production.md#-精選-projects)。
 
 <small>模型、價格、套件、cache 條件與連結查核：2026-08-28 UTC。</small>

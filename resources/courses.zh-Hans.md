@@ -4,9 +4,9 @@
 
 <!-- freshness: canonical=resources/courses.md; verified_on=2026-12-16; scope=course-availability,cost,certificate,assessment,repository-status; max_age_days=90 -->
 
-**第一次用助手？** 先到 [A1 改一行海报提醒](../tracks/cli/A1-cli-intro.zh-Hans.md)，用平常的聊天窗口就能试。想继续学，再从下面挑一门课。
+**第一次用助手？** 先到 [A1 写一则提醒](../branches/for-everyday-users.zh-Hans.md#reminder-practice)，用平常的聊天窗口就能试。想继续学，再从下面挑一门课。
 
-<a href="../index.zh-Hans.md#course-map">课程地图</a> · [查名词](glossary.zh-Hans.md)
+<a href="../index.zh-Hans.md#course-map">回学习地图</a> · [查名词](glossary.zh-Hans.md)
 
 <a id="-先选一条不要全部一起读"></a>
 
@@ -16,21 +16,23 @@
 
 <div align="center" markdown="1">
 
-| 你的起点 | 推荐课程与第一步 |
+| 你的起点 | 课程、适合的路线与第一步 |
 |:---|:---|
-| 用好现成的助手 | [AI Fluency](https://academy.claude.com/courses/ai-fluency-framework-foundations)<br />不用写代码。说清楚需求，再检查回答。 |
-| 会一点 Python，也懂语言模型 | [Hugging Face Agents](https://huggingface.co/learn/agents-course)<br />练习让助手选工具、看结果。 |
-| 跟着代码示例练习 | [Microsoft AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners)<br />选 Python 或 .NET 示例，对照视频读代码。 |
-| 读完整中文教材 | [Datawhale Hello-Agents](https://github.com/datawhalechina/hello-agents)<br />会一点 Python 就能跟着写自己的智能体。 |
-| 自己设计步骤 | [DeepLearning.AI Agentic AI](https://www.deeplearning.ai/courses/agentic-ai)<br />用 Python 拆解任务，逐步检查结果。 |
-| 已选好工具 | [Claude Academy](https://academy.claude.com/) · [LangChain Academy](https://academy.langchain.com/courses/intro-to-langgraph)<br />学 Claude 可先看操作。学 LangGraph 要能读 Python。 |
-| 让助手找到规则 | [Hugging Face Context](https://huggingface.co/learn/context-course/unit0/introduction)<br />先备好 Python、终端和编程助手，再试着让助手找规则。 |
-| 分工处理大任务 | [LangChain Deep Agents](https://academy.langchain.com/courses/deep-agents-with-langgraph)<br />建议先会用 Python 调用模型，再练习分工。 |
-| 想学系列课程 | [IBM](https://www.coursera.org/professional-certificates/ibm-rag-and-agentic-ai) · [Vanderbilt](https://www.coursera.org/specializations/ai-agents)<br />两套都用 Python。IBM 还需要网页开发和 AI 基础。 |
+| 用好现成的助手 | [AI Fluency](https://academy.claude.com/courses/ai-fluency-framework-foundations)<br />路线 A · 不用写代码。说清楚需求，再检查回答。 |
+| 会一点 Python，也懂语言模型 | [Hugging Face Agents](https://huggingface.co/learn/agents-course)<br />路线 C · 练习让助手选工具、看结果。 |
+| 跟着代码示例练习 | [Microsoft AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners)<br />路线 C · 选 Python 或 .NET 示例，对照视频读代码。 |
+| 读完整中文教材 | [Datawhale Hello-Agents](https://github.com/datawhalechina/hello-agents)<br />路线 C · 会一点 Python 就能跟着写自己的智能体。 |
+| 自己设计步骤 | [DeepLearning.AI Agentic AI](https://www.deeplearning.ai/courses/agentic-ai)<br />路线 C · 用 Python 拆解任务，逐步检查结果。 |
+| 已选好工具 | [Claude Academy](https://academy.claude.com/) · [LangChain Academy](https://academy.langchain.com/courses/intro-to-langgraph)<br />Claude 适合路线 A、B、C，可先看操作。LangGraph 适合路线 C，要能读 Python。 |
+| 让助手找到规则 | [Hugging Face Context](https://huggingface.co/learn/context-course/unit0/introduction)<br />路线 B · 先备好 Python、终端和程序开发助手，再试着让助手找规则。 |
+| 分工处理大任务 | [LangChain Deep Agents](https://academy.langchain.com/courses/deep-agents-with-langgraph)<br />路线 C · 建议先会用 Python 调用模型，再练习分工。 |
+| 想学系列课程 | [IBM](https://www.coursera.org/professional-certificates/ibm-rag-and-agentic-ai) · [Vanderbilt](https://www.coursera.org/specializations/ai-agents)<br />路线 C · 两套都用 Python。IBM 还需要网页开发和 AI 基础。 |
 
 </div>
 
 </div>
+
+想看大公司自己怎么做？[Agent 审查和规则文件的公开报告](../stages/review-and-trim.zh-Hans.md#reports)整理了 Anthropic、OpenAI、LangChain 的做法和数字。
 
 ### Hugging Face 免费单元
 
@@ -72,13 +74,13 @@
   <thead><tr><th scope="col">分类</th><th scope="col">课程</th><th scope="col">评分</th><th scope="col">用途</th><th scope="col">限制</th></tr></thead>
   <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="144">免费打基础</th><td><div data-field="entry"><strong><a href="https://huggingface.co/learn/agents-course">Hugging Face — AI Agents Course</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>语言与费用：</strong> 以英文为主；免费</div><div data-field="outcome"><strong>学习或实践：</strong> 认识 Agent Loop，实践 smolagents、LlamaIndex、LangGraph、Agentic RAG 和 Eval。</div></td><td><div data-field="limits"><strong>证书／限制：</strong> Unit 1 测验达到 80% 可取得基础完成证书；完整路线还包括作业和最终挑战。</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://github.com/microsoft/ai-agents-for-beginners">Microsoft — AI Agents for Beginners</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>语言与费用：</strong> 多语言；免费开源</div><div data-field="outcome"><strong>学习或实践：</strong> 用文字、视频和 Python／.NET 示例来做工具、记忆、规划、RAG、Multi-Agent 和部署。</div></td><td><div data-field="limits"><strong>证书／限制：</strong> 没有 Certificate of Completion；现行示例偏向 Microsoft Agent Framework 和 Foundry。</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://github.com/datawhalechina/hello-agents">Datawhale — Hello-Agents</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>语言与费用：</strong> 简体中文；免费阅读，教材采用 CC BY-NC-SA 4.0</div><div data-field="outcome"><strong>学习或实践：</strong> 从 Agent 原理和经典 pattern，一路做到 RAG、记忆、Multi-Agent、MCP 和完整项目。</div></td><td><div data-field="limits"><strong>证书／限制：</strong> 没有 Certificate of Completion；章节很多，请按自己的问题选读，不必一次读完。</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://github.com/microsoft/ai-agents-for-beginners">Microsoft — AI Agents for Beginners</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>语言与费用：</strong> 多语言；免费开源</div><div data-field="outcome"><strong>学习或实践：</strong> 用文字、视频和 Python／.NET 示例来做工具、记忆、规划、RAG、Multi-Agent 和部署。</div></td><td><div data-field="limits"><strong>证书／限制：</strong> 没有 Certificate of Completion；现行示例偏向 Microsoft Agent Framework 和 Foundry。</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://github.com/datawhalechina/hello-agents">Datawhale — Hello-Agents</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>语言与费用：</strong> 简体中文、英文；免费阅读，教材采用 CC BY-NC-SA 4.0</div><div data-field="outcome"><strong>学习或实践：</strong> 从 Agent 原理和经典 pattern，一路做到 RAG、记忆、Multi-Agent、MCP 和完整项目。</div></td><td><div data-field="limits"><strong>证书／限制：</strong> 没有 Certificate of Completion；章节很多，请按自己的问题选读，不必一次读完。</div></td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle" width="144">构建与上线</th><td><div data-field="entry"><strong><a href="https://www.deeplearning.ai/courses/agentic-ai">DeepLearning.AI — Agentic AI</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>语言与费用：</strong> 英文；视频可免费旁听</div><div data-field="outcome"><strong>学习或实践：</strong> 从零实践 reflection、tool use、planning、Multi-Agent、错误分析和 component Eval。</div></td><td><div data-field="limits"><strong>证书／限制：</strong> 测验、graded assignments 和证书需要 Pro；免费旁听不包含证书。</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://academy.claude.com/">Claude Academy</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>语言与费用：</strong> 英文；免费</div><div data-field="outcome"><strong>学习或实践：</strong> 按需要学习 Claude API、Claude Code、MCP、Agent Skills 和 Subagents。</div></td><td><div data-field="limits"><strong>证书／限制：</strong> 通过课程 quiz 可以取得免费完成徽章。须通过所有必修测验，包括期末考核。没有测验的课程不发徽章。</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://huggingface.co/learn/context-course/unit0/introduction">Hugging Face — Context Course</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>语言与费用：</strong> 英文；课程材料免费，外部 API 或 Agent 订阅可能收费</div><div data-field="outcome"><strong>学习或实践：</strong> 复用 <strong>Skill（操作指引）</strong>，用 <strong>MCP（工具连接协议）</strong>接工具。另有 <strong>Plugin（把多项工具装在一起的套件）</strong>、<strong>Subagent</strong>、<strong>Hook（事件触发动作）</strong>和 <strong>Nano Harness（迷你执行架构）</strong>。</div></td><td><div data-field="limits"><strong>证书／限制：</strong> 基础证书要求第 1、2 单元测验各达到 70%。高级证书要求第 1–5 单元各达到 70%，还要完成尚待直播公布的 capstone；不要视为现在已经可以完成。</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://huggingface.co/learn/context-course/unit0/introduction">Hugging Face — Context Course</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>语言与费用：</strong> 英文；课程材料免费，外部 API 或 Agent 订阅可能收费</div><div data-field="outcome"><strong>学习或实践：</strong> 复用 <strong>Skill（操作指引）</strong>，用 <strong>MCP（工具连接协议）</strong>接工具。另有 <strong>Plugin（把多项工具装在一起的工具包）</strong>、<strong>Subagent</strong>、<strong>Hook（事件触发动作）</strong>和 <strong>Nano Harness（迷你执行架构）</strong>。</div></td><td><div data-field="limits"><strong>证书／限制：</strong> 基础证书要求第 1、2 单元测验各达到 70%。高级证书要求第 1–5 单元各达到 70%，还要完成尚待直播公布的 capstone；不要视为现在已经可以完成。</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://academy.langchain.com/courses/intro-to-langgraph">LangChain Academy — Introduction to LangGraph</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>语言与费用：</strong> 英文；免费</div><div data-field="outcome"><strong>学习或实践：</strong> 把步骤连成图（graph），保存任务数据（state），使用记忆（memory）；加入<strong>让人检查或决定（Human-in-the-Loop，HITL）</strong>与<strong>可复用的小流程（subgraph）</strong>，再练习部署（deployment）与长期记忆（long-term memory）。</div></td><td><div data-field="limits"><strong>证书／限制：</strong> 偏向 LangGraph／LangSmith；当前公开课程页面没有清楚列出证书门槛。</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://academy.langchain.com/courses/deep-agents-with-langgraph">LangChain Project: Deep Agents</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>语言与费用：</strong> 英文；课程免费，模型／API 用量可能收费；30 课，约 2 小时视频</div><div data-field="outcome"><strong>学习或实践：</strong> 用 <strong>Todo list（工作清单）</strong>拆解规划，再加入文件和 Subagents，组成完整 Agent。</div></td><td><div data-field="limits"><strong>证书／限制：</strong> 适合已经掌握 Agent 基础的人；偏向 LangGraph／Deep Agents，公开页面未列出证书门槛。</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://www.kaggle.com/learn-guide/5-day-agents">Google × Kaggle — 5-Day AI Agents Intensive</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>语言与费用：</strong> 英文；免费自学</div><div data-field="outcome"><strong>学习或实践：</strong> 从模型和工具开始练习，再学怎么安排步骤、保留记忆、检查结果，最后完成专题。</div></td><td><div data-field="limits"><strong>证书／限制：</strong> 这是五天密集课的自学教材。现在可以免费跟着做，原活动的证书资格不会自动延续。</div></td></tr>
@@ -113,11 +115,11 @@
 小林负责预订会议室。
 ```
 
-看一下小林那一行。预订会议室的期限应该是 **未定**。 如果助手填了周五，请它找出原文哪一句提过这个期限。
+看一下小林那一行。预订会议室的期限应该是 **未定**。如果助手填了周五，请它找出原文哪一句提过这个期限。
 
-**用现成助手**　留下原文、清单和你改过的地方。到 [A2](../tracks/cli/A2-cli-workflow.zh-Hans.md) 换一则通知，试试同一个做法。
+**用现成助手**　留下原文、清单和你改过的地方。到 [A3](../branches/for-everyday-users.zh-Hans.md#make-a-skill) 把它做成 Skill，下次换一条消息再试。
 
-**自己开发**　保留代码或操作演示。先在 [Stage 3](../stages/03-tool-use-and-hello-agent.zh-Hans.md) 接工具，到 [Stage 4](../stages/04-agent-frameworks.zh-Hans.md) 安排步骤，再用 [Stage 7](../stages/07-multi-agent-production.zh-Hans.md) 的评测（Eval）检查助手会不会乱填期限。
+**自己开发**　保留程序或操作示范。先在 [C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md) 接工具，到 [C3](../stages/04-agent-frameworks.zh-Hans.md) 安排步骤，再用 [C4](../stages/07-multi-agent-production.zh-Hans.md) 的评测（Eval）检查助手会不会乱填期限。
 
 <details markdown="1">
 <summary>📜 展开：证书到底能证明什么？</summary>
@@ -125,7 +127,7 @@
 1. **完成证书只证明完成了指定步骤。** 它不是学位，也不保证你能独立上线 Agent。
 2. **Certification Exam 和完成证书不同。** 前者可能需要监考、身份验证和另外付费；不要把免费课程徽章写成专业执照。
 3. **免费不等于差，付费也不保证适合。** 先看课程有没有练习、Eval、项目和现行文档。
-4. **履历上也要放作品。** 诚实写清楚“完成了什么、做出了什么、怎么测试”，不要只贴一排徽章。
+4. **简历上也要放作品。** 诚实写清楚“完成了什么、做出了什么、怎么测试”，不要只贴一排徽章。
 5. **课程会变化。** 报名前重新确认费用、证书门槛、语言，以及需要的 API／云账号。
 
 </details>
@@ -136,7 +138,7 @@
 - 先查看课程或供应商的官方页面，再看官方 repository；第三方文章只能作为线索。
 - 星等评的是教学价值、实践完整度、更新状态和可迁移性，不评“哪张证书更容易帮你找到工作”。
 - 不列入只有营销页面、无法确认课程大纲，或把一般完成证书包装成执照的项目。
-- repository 的 stars 只用来发现社区关注度，不写进正文；维护状态要看是否封存、最近更新和现行文档。
+- repository 的 stars 只用来发现社区关注度，不写进正文；维护状态要看是否归档、最近更新和现行文档。
 - 费用、证书或 cohort 发生变化时，三种语言和测试要一起更新。
 
 - 2026-10-02：W&B AI Engineering: Agents 暂时移出现行推荐。旧入口返回 404，新入口目前无法打开。这不代表永久停课；确认可用的官方课程入口后再评估。

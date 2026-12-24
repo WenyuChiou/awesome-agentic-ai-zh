@@ -2,9 +2,9 @@
 
 > **繁體中文** | [简体中文](./for-knowledge-worker.zh-Hans.md) | [English](./for-knowledge-worker.en.md)
 
-<!-- freshness: canonical=branches/for-knowledge-worker.md; verified_on=2026-08-29; scope=apps,connectors,mcp,workflow-automation,permissions,project-status; max_age_days=90 -->
+<!-- freshness: canonical=branches/for-knowledge-worker.md; verified_on=2026-12-22; scope=apps,connectors,mcp,workflow-automation,permissions,project-status; max_age_days=90 -->
 
-> [← 回主路線](../README.md) · 第一次用助手？可以直接試試下面的會議紀錄練習。學過 **Track A 的 A3** 或 **Track B 的 Stage 7**，也可以從這裡接著練。先試做一次，經常要做的事再考慮接工具。
+> [← 回主路線](../README.md) · 第一次用助手，也可以直接試下面的會議紀錄練習。先試做一次，經常要做的事再考慮接工具。
 
 <a id="使用情境辦公場景--ai-怎麼幫"></a>
 ## 📌 這條路幫你做什麼
@@ -12,6 +12,25 @@
 會議上說，星期五要發布說明頁。那小林整理的常見問題，也要在星期五前交嗎？請助手列出待辦事項，再回頭看看原話。換成真正的會議紀錄前，先確認你有權把內容交給這個工具。
 
 你也可以用同樣的方法整理電子郵件、週報、產品需求、研究摘要和**知識庫**。
+
+<a id="choose-your-route"></a>
+### 接下來走哪一條？
+
+先做這一頁的第一個練習。想再往下學，照你要做的事挑一條。
+
+<div class="reader-table-picker" align="center" markdown="1">
+
+| 你想做的事 | 走哪一條 | 從這裡開始 |
+|:---|:---|:---|
+| 整理會議紀錄、信件和週報 | **路線 A** | [A1 交代事情](./for-everyday-users.md#reminder-practice) |
+| 連上行事曆或雲端硬碟 | **路線 A** | [A2 連接與權限](./for-everyday-users.md#agent-permissions) |
+| 每週都做的事，串成一套流程 | **路線 A** | [A3 做成 Skill](./for-everyday-users.md#make-a-skill)，再到 [A4 串成流程](./for-everyday-users.md#build-a-workflow) |
+| 一次改很多份檔案，或改小工具 | **路線 B** | [B1 改一行，再還原](../tracks/cli/A1-cli-intro.md) |
+| 做一個同事也能用的工具 | **路線 C** | [C1 工具與迴圈](../stages/03-tool-use-and-hello-agent.md) |
+
+</div>
+
+第一次用 AI 助手？三條路都建議先讀[共用基礎 Stage 0–3](../README.md#共用基礎stage-03)，約一週。
 
 ## 🎯 學習目標
 
@@ -25,18 +44,20 @@
 ## 🧩 九個核心詞
 
 - **Source（來源）**：原始 Email、逐字稿、文件或資料列。AI 的答案要能指回它。
-- **Action Item（行動項目）**：有人要完成的一件事；至少要寫清楚做什麼、誰負責、何時完成。
+- **Action Item（待辦事項）**：有人要完成的一件事；至少要寫清楚做什麼、誰負責、何時完成。
 - **Knowledge Base（知識庫）**：把可重用資料放在固定地方，讓人和工具之後找得到。
 - **Private Data（私人資料）**：公司內部、客戶、員工或個人資料。沒有政策與權限前，不要交給新工具。
 - **Human Review（人工審查）**：人要對照 Source，檢查內容、語氣、收件人和缺漏，再決定能不能使用。
 - **App／Connector（服務內連接器）**：AI 服務裡連到 Gmail、Drive、Slack 等來源的橋。ChatGPT 已把 Connector 改稱 App；別家仍可能使用 Connector。
-- **MCP Server（MCP 伺服器）**：依 MCP 規格把資料或工具交給相容 client 使用的服務。它不是 ChatGPT App，也不代表公司已核准。
-- **Workflow Automation（工作流自動化）**　有人送出表單，系統就新增一筆待辦。「有人送出表單」是觸發條件（trigger），「新增待辦」是要做的事（action）。
+- **MCP Server（MCP 伺服器）**：照 MCP 這套共用規格做好的小程式。支援 MCP 的助手接上它，就能拿資料或用工具。它不是 ChatGPT App，也不代表公司已核准。
+- **Workflow Automation（工作流自動化）**：條件一出現，系統就自動做事。例如有人送出表單，系統就新增一筆待辦。「有人送出表單」是觸發條件（trigger），「新增待辦」是要做的事（action）。
 - **Approval Gate（人工核准關卡）**：流程先停下來，等人確認後才寄信、貼文、改資料或刪除內容。
 
-**三者不要混在一起：App／Connector 是服務裡的橋；MCP Server 是協定端點；Workflow Automation 是會反覆執行 trigger、條件與 action 的流程。** 同一產品可以同時包含它們，但名稱不能互換。
+**這三個名稱不能互換。** App／Connector 是 AI 服務裡的橋。MCP Server 是另外接上的小程式。Workflow Automation 是條件一出現就自己跑的流程。同一個產品可能三種都有。
 
-## 🛠 第一個練習：把會議紀錄變成可核對的行動表
+<a id="first-exercise"></a>
+<a id="-第一個練習把會議紀錄變成可核對的行動表"></a>
+## 🛠 第一個練習：把會議紀錄整理成待辦清單
 
 下面是**虛構**（fictional）的會議紀錄。直接複製到聊天工具就好，別貼私人資料（Private Data）。
 
@@ -72,7 +93,7 @@
 會後再決定。
 ```
 
-**你來核對（Human Review）。** 週五要發布的是說明頁。小林的期限應該是「未知」。9 月 3 日前要確認範本的是客服主管。寄不寄信還沒決定。分享前，再查一次有沒有敏感資料、收件人對不對。
+**你來核對（Human Review）。** 週五要發布的是說明頁。小林的期限應該是「未知」。誰負責發布也沒寫，負責人填「未知」。9 月 3 日前要確認範本的是客服主管。寄不寄信還沒決定。分享前，再查一次有沒有敏感資料、收件人對不對。
 
 <a id="層級建議"></a>
 ## 📚 先選一個入口
@@ -100,35 +121,35 @@
 <tr>
 <td align="left">每次有新 Email／表單就要跑相同步驟</td>
 <td align="left"><strong>Workflow Automation</strong></td>
-<td align="left">先用測試資料跑通，再加入 Approval Gate</td>
+<td align="left">先用測試資料跑通，再加入人工核准關卡</td>
 </tr>
 </tbody>
 </table>
 </div>
 
-不要因為看見 MCP 就先裝 MCP。先問：「現有服務內的 App／Connector 能不能安全完成？」只有需要自訂工具或跨 client 重用時，才往 [Stage 5.2 — MCP 基礎](../stages/05-claude-code-ecosystem.md#52--mcpmodel-context-protocol-基礎)前進。
+不要因為看見 MCP 就先裝 MCP。先問：「現有服務內的 App／Connector 能不能安全完成？」只有需要自訂工具，或要換助手也能用時，才走路線 B，在 [B4](../stages/05-claude-code-ecosystem.md) 練習接 MCP。
 
 <a id="閱讀"></a>
 ## 📖 必修閱讀
 
-1. [OpenAI — Apps in ChatGPT](https://help.openai.com/en/articles/11487775-connectors-in)：認識 App 能搜尋、同步與執行哪些動作，以及方案、地區與管理員限制。
+1. [OpenAI — Connected apps in ChatGPT](https://help.openai.com/en/articles/11487775-connectors-in)：認識 App 能搜尋、同步與執行哪些動作，以及方案、地區與管理員限制。
 2. [Anthropic — Skills、Connectors 與 Plugins 統一目錄](https://support.claude.com/en/articles/14328846-browse-skills-connectors-and-plugins-in-one-directory)：先分清三種東西，不把安裝視為安全核准。
 3. [Google — 工作／學校帳號的 Gemini Connected Apps](https://support.google.com/gemini/answer/14959807?co=GENIE.Platform%3DDesktop&hl=en)：確認管理員、帳號與 Source 限制，並核對可能過時的回答。
 4. [Microsoft — Understand Copilot connectors](https://support.microsoft.com/en-us/microsoft-365-copilot/understand-copilot-connectors)：確認 connector 只會看到使用者原本有權限的內容。
-5. [Model Context Protocol — 官方 MCP Registry](https://modelcontextprotocol.io/registry/about)：Registry 目前是 Preview；metadata 與 namespace 驗證不是程式碼安全審查。
-6. [Zapier — Zap workflow quick start](https://help.zapier.com/hc/en-us/articles/22234847450893-Zap-workflows-quick-start-guide)：用 trigger、action、測試與發布理解自動化的基本形狀。
+5. [Model Context Protocol — 官方 MCP Registry](https://modelcontextprotocol.io/registry/about)：官方的 MCP Server 目錄，還在預覽（Preview）。上架只核對名稱和基本資料，不代表程式碼通過安全審查。
+6. [Zapier — Classic Zaps quick start guide](https://help.zapier.com/hc/en-us/articles/22234847450893-Zap-workflows-quick-start-guide)：用 trigger、action、測試與發布理解自動化的基本形狀。
 
-**選讀 · Gemini agent for business** 可從 Google Workspace 啟動多步任務。例如，先把 Gmail 裡的待辦整理進 Sheets，再由你核對。2026-12-09 起分批擴大到全球，開放時間依帳號與組織而異。可設定來處理重複任務的 **minis** 仍是預覽。([Google Cloud 說明](https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent)) <small>可用性查核 · 2026-12-11 UTC</small>
+**選讀 · Gemini agent for business** 可從 Google Workspace 啟動多步任務。例如，先把 Gmail 裡的待辦整理進 Sheets，再由你核對。2026-12-09 起分批擴大到全球，開放時間依帳號與組織而異。可設定來處理重複任務的 **minis** 仍是預覽（[Google Cloud 說明](https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent)）。<small>可用性查核 · 2026-12-11 UTC</small>
 
 <a id="精選-projects"></a>
 ## ⭐ 精選工具、專案與官方入口
 
-星星是本專案的教學適配評分，不是 GitHub stars。雲端服務先問管理員；自架工具也要自行處理更新、備份、權限與資料流。
+星星是這份教材的推薦度，不是 GitHub 上的星數。雲端服務先問管理員；自架工具也要自行處理更新、備份、權限與資料流。
 
-<small>資料查核：2026-08-29 UTC</small>
+<small>資料查核：2026-12-22 UTC</small>
 
 <a id="工作流工具"></a>
-<strong>工作流工具：</strong>只有重複工作才需要；第一版先停在草稿或 Approval Gate。
+<strong>工作流工具：</strong>只有重複工作才需要；第一版先停在草稿或人工核准關卡。
 
 <a id="知識工作者-skills"></a>
 <strong>知識工作者 Skills：</strong>Skill 是可重用做法，不是自動取得公司系統權限。
@@ -155,7 +176,7 @@
 <tr><td><div data-field="entry"><strong><a href="https://help.zapier.com/hc/en-us/articles/22234847450893-Zap-workflows-quick-start-guide">Zapier</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">快速建立雲端 App 間的重複流程</div></td><td><div data-field="status">商業；商業雲端服務</div><div data-field="limits">發布前逐步測試；寫回 trigger 來源可能造成無限迴圈</div></td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">視覺化 AI builder</th><td><div data-field="entry"><strong><a href="https://github.com/langflow-ai/langflow">Langflow</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">把 AI、資料與工具流程畫成節點</div></td><td><div data-field="status">活躍；MIT</div><div data-field="limits">Demo 能跑不等於 production 安全；仍要做 auth、secret 與監控</div></td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">視覺化 AI builder</th><td><div data-field="entry"><strong><a href="https://github.com/langflow-ai/langflow">Langflow</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">把 AI、資料與工具流程畫成節點</div></td><td><div data-field="status">活躍；MIT</div><div data-field="limits">範例能跑，不代表能正式上線；登入驗證、金鑰保管和監控都要補上</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://github.com/langgenius/dify">Dify</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">用介面建立 AI workflow、知識庫與應用</div></td><td><div data-field="status">活躍；修改版 Apache-2.0</div><div data-field="limits">多租戶與移除品牌等情境有額外商用條件</div></td></tr>
 </tbody>
 <tbody>
@@ -164,44 +185,48 @@
 <tr><td><div data-field="entry"><strong><a href="https://github.com/Mintplex-Labs/anything-llm">AnythingLLM</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">自架文件問答、workspace 與 agent</div></td><td><div data-field="status">活躍；MIT</div><div data-field="limits">資料是否外送仍取決於模型供應商、embedder 與 connector 設定</div></td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">Skill 與協定入口</th><td><div data-field="entry"><strong><a href="https://github.com/obra/superpowers">superpowers</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">把腦力激盪、規劃與檢查做成可重用 Skill</div></td><td><div data-field="status">活躍；MIT</div><div data-field="limits">範例偏開發流程；它不是公司的 Approval Gate，使用前要改成你的規則</div></td></tr>
-<tr><td><div data-field="entry"><strong><a href="https://modelcontextprotocol.io/registry/about">官方 MCP Registry</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">查公開 MCP Server 的標準化 metadata</div></td><td><div data-field="status">Preview；官方 metadata 服務</div><div data-field="limits">驗證 namespace 不等於安全；它不是安全審查或推薦榜</div></td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">Skill 與協定入口</th><td><div data-field="entry"><strong><a href="https://github.com/obra/superpowers">superpowers</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">把腦力激盪、規劃與檢查做成可重用 Skill</div></td><td><div data-field="status">活躍；MIT</div><div data-field="limits">範例偏開發流程；它不是公司的人工核准關卡，使用前要改成你的規則</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://modelcontextprotocol.io/registry/about">官方 MCP Registry</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">查公開 MCP Server 登記的名稱、版本和來源</div></td><td><div data-field="status">Preview；官方目錄</div><div data-field="limits">核對過名稱不等於安全；它不是安全審查或推薦榜</div></td></tr>
 </tbody>
 </table>
 </div>
 
 <a id="可以建的流程按使用頻率"></a>
+## 🧪 更多辦公用法
+
 <details markdown="1">
-<summary>🧪 展開：進階辦公流程與產品經理用法</summary>
+<summary>進階辦公流程與產品經理用法</summary>
 
 <div align="center" markdown="1">
 
 | 工作 | 安全的第一版 | 之後才自動化 |
 |:---|:---|:---|
-| Email 分流 | 匯出幾封已去識別的測試信，只產生分類與回信草稿 | 管理員核准來源後讀取 inbox；寄出前保留 Approval Gate |
-| 會議 → Action Item | 使用逐字稿產生可回查 Source sentence 的表格 | 寫入 task 系統前讓主持人確認 Owner 與 Due date |
+| Email 分流 | 匯出幾封已去識別的測試信，只產生分類與回信草稿 | 管理員核准來源後才讀收件匣；寄出前保留人工核准關卡 |
+| 會議 → 待辦事項 | 用逐字稿整理成表格，每一列都附上原話 | 寫進待辦系統前，請主持人確認負責人和期限 |
 | Weekly report | 人工提供已核准指標，AI 只整理差異與待辦 | 固定抓資料後仍保留來源連結與發送前審查 |
-| 產品需求 | 把虛構 feedback 分成問題、證據、假設與下一步 | 連接工單系統前限制專案、欄位與可執行 action |
+| 產品需求 | 把虛構的使用者回饋分成問題、證據、假設與下一步 | 連接工單系統前，限制它能動的專案、欄位和動作 |
 | Knowledge Base | 先對少量文件提出分類草稿 | 批次改標籤前先備份，並抽樣核對錯誤分類 |
 
 </div>
 
 </details>
 
+## 🙋 帳號、費用與常見問題
+
 <details markdown="1">
-<summary>🔐 展開：帳號、資料、權限與費用檢查</summary>
+<summary>🔐 帳號、資料、權限與費用檢查</summary>
 
 - 先問組織是否核准工具、帳號、地區與資料用途。
 - 只開工作需要的最小權限；讀取和寫入分開核准。
-- Secret 放在工具的 credential store 或環境變數，不貼進 prompt、文件或截圖。
-- 用虛構或去識別資料測試；高風險 action 保留 Approval Gate。
+- 金鑰和密碼放在工具保管密碼的地方，不貼進對話、文件或截圖。
+- 用虛構或去識別資料測試；高風險的動作保留人工核准關卡。
 - 查看方案、執行次數、模型與儲存費用；設定預算提醒。
 - 不再使用時中止 workflow、撤銷連線並刪除不需要的測試資料。
 
 </details>
 
 <details markdown="1">
-<summary>🧯 展開：替代方案與排錯</summary>
+<summary>🧯 替代方案與排錯</summary>
 
 - 找不到資料：先確認自己能否直接打開 Source，再查帳號、日期範圍、同步與管理員設定。
 - 重複建立任務：檢查 trigger 是否會被自己的 action 再次觸發，加入唯一 ID 或去重條件。
@@ -218,6 +243,11 @@
 - [ ] 我查過資料能不能用，也知道怎麼讓助手在改動資料前先等人核准。
 - [ ] 我知道這次要用哪個工具，也知道哪些可以先不裝。
 
-**想用手機接著練嗎？** 挑小林的待辦，[請助手寫成提醒草稿](./for-everyday-users.md#reminder-practice)。期限還沒定，請助手先問你。想一次核對多封信，就試試[報價專題](../CAPSTONE.md#track-a-project)。
+**想用手機接著練嗎？** 挑小林的待辦，[請助手寫成提醒草稿](./for-everyday-users.md#reminder-practice)。期限還沒定，請助手先問你。想一次核對多封信，就試試結業專題[用助手比價](../CAPSTONE.md#track-a-project)。
 
-想接自己的工具？看 [Stage 5.2 — MCP](../stages/05-claude-code-ecosystem.md#52--mcpmodel-context-protocol-基礎)。想讓工作中斷後能接著做？看 [Stage 7](../stages/07-multi-agent-production.md)。想自己寫程式或檢查程式碼？看[開發者路線](./for-developer.md)。
+**下一站，挑一個。**
+
+- 每週會議都要整理一次：把步驟[做成 Skill](./for-everyday-users.md#make-a-skill)。
+- 想從信件一路做到行事曆：先做 A3，再看 [A4 串成流程](./for-everyday-users.md#build-a-workflow)。寄出前會先停下來問你。
+- 想接公司的資料：先問[五個問題](../stages/05-claude-code-ecosystem.md#before-you-connect)。要自己動手接，得先做完路線 B 的 B1–B3，再到 [B4](../stages/05-claude-code-ecosystem.md) 練只讀的連接。
+- 想做成同事也能用的工具：走路線 C，從 [C1](../stages/03-tool-use-and-hello-agent.md) 開始。

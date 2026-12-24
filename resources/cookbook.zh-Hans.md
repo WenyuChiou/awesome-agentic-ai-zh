@@ -6,7 +6,7 @@
 
 先挑一个你想做的示例，照着第一步试一次。需要更完整的做法时，再展开后面的步骤。
 
-如果名词还不熟，先回 [Stage 5：Claude Code 生态系统](../stages/05-claude-code-ecosystem.zh-Hans.md)。想比较 OpenRouter、Pi、OpenCode 与 Ollama，直接看[完整 CLI Agent 指南](cli-agents-guide.zh-Hans.md)。
+如果名词还不熟，先回 [B4：接工具](../stages/05-claude-code-ecosystem.zh-Hans.md)。想比较 OpenRouter、Pi、OpenCode 与 Ollama，直接看 [CLI 助手指南](cli-agents-guide.zh-Hans.md)。
 
 ## 📌 这份 Cookbook 帮你做什么
 
@@ -17,9 +17,9 @@
 - 一份文件、研究笔记或文献流程。
 - 一个在自己电脑上运行的 CLI Agent。
 
-你还会看到 **Skill（操作卡）**、**MCP Server（工具转接站）** 和 **Coding Agent（程序代理）**。它们分别告诉 Agent 怎么做、替 Agent 接上工具，以及代替你读档、改档和检查结果。
+你还会看到 **Skill（操作卡）**、**MCP Server（工具转接站）** 和 **Coding Agent（程序开发助手）**。它们分别告诉 Agent 怎么做、替 Agent 接上工具，以及代替你读文件、改文件和检查结果。
 
-## 🎯 先选一份 recipe
+## 🧭 先选一份 recipe
 
 <div align="center" markdown="1">
 
@@ -27,10 +27,10 @@
 |:---|:---|:---|
 | 让 Claude 记住固定做法 | [1. 第一个 Skill](#1-写你的第一个-skill) | 规则写得太模糊 |
 | 让 Agent 调用自己的 Python 工具 | [2. 第一个 MCP server](#2-写你的第一个-mcp-server) | 把不该开放的权限交出去 |
-| 生成 Word／Excel／PowerPoint／PDF | [3. Office Docs Workflow](#3-office-docs-workflow) | 没有打开成品进行人工检查 |
-| 从自己的资料得到有引用的答案 | [4. Gemini Notebook Workflow](#4-gemini-notebook-workflow) | 社区集成可能突然失效 |
-| 从 Zotero 搜索或整理文献 | [5. Zotero Workflow](#5-zotero-workflow) | 写入前没有预览变更 |
-| 用本地模型协助修改程序 | [6. 本地 LLM＋CLI Agent](#6-本地-llm--cli-agent-快速-walkthrough) | 模型能力或电脑内存不足 |
+| 生成 Word／Excel／PowerPoint／PDF | [3. 生成文件](#3-生成-wordexcelpowerpoint-和-pdf) | 没有打开成品进行人工检查 |
+| 从自己的资料得到有引用的答案 | [4. Gemini Notebook](#4-问自己的资料答案附出处gemini-notebook) | 社区集成可能突然失效 |
+| 从 Zotero 搜索或整理文献 | [5. Zotero](#5-从-zotero-找文献整理文献) | 写入前没有预览变更 |
+| 用本地模型协助修改程序 | [6. 本地模型](#6-用自己电脑上的模型改代码) | 模型能力或电脑内存不足 |
 
 </div>
 
@@ -41,7 +41,7 @@
 - **MCP Server（工具转接站）**：把程序、资料或服务包装成 Agent 能看懂的 tool、resource 或 prompt。
 - **Community Integration（社区集成）**：不是产品官方提供的桥接工具。可以很好用，但上游一改就可能坏。
 - **Model Runtime（模型运行环境）**：真正加载并运行模型的程序，例如 Ollama；它不是 Coding Agent。
-- **Coding Agent（程序代理）**：读档、改档、跑指令并反复检查结果的助手，例如 Claude Code、OpenCode、Pi 或 Aider。
+- **Coding Agent（程序开发助手）**：读文件、改文件、运行命令，再反复检查结果的助手，例如 Claude Code、OpenCode、Pi 或 Aider。
 
 <details markdown="1">
 <summary>⏱️ 展开：时间、环境与安全底线</summary>
@@ -49,7 +49,7 @@
 - 每份 recipe 约 20–50 分钟；先完成最短路径，再做进阶选项。
 - 用到 Git、Python 3.11+ 或 Node.js 时再安装。Node.js 请选择仍受支持的 LTS（长期支持）版本。
 - 练习只用测试资料。不要把密码、API key、未公开论文或私人文件贴进不信任的工具。
-- 任何会删除、寄送、发布或大量改档的动作，都要先看 diff 或 preview。
+- 任何会删除、发送、发布或大量改文件的动作，都要先看 diff 或 preview。
 
 </details>
 
@@ -130,7 +130,7 @@ Skill 可以指挥 Agent 使用已有工具，但 Skill 本身不是新的 API�
 
 **成果：** 做出一个两数相加的 MCP tool，并让 Claude Code 看见它。
 
-先在干净的 Python 环境安装目前稳定的 MCP SDK：
+这一页的 `python` 命令，都要先激活虚拟环境。还没有的话，先[安装 uv 和 Python 3.12](setup-guide.zh-Hans.md#install-python)，再[建立虚拟环境](setup-guide.zh-Hans.md#stage-3)。接着安装目前稳定的 MCP SDK：
 
 ```bash
 python -m pip install "mcp>=2,<3"
@@ -174,7 +174,7 @@ MCP v2 的高层 class 是 `MCPServer`，正确 import 是 `from mcp.server impo
 
 - tool 只收完成任务需要的参数。
 - 文件工具要限制可读写目录。
-- 写入、付款、寄信或删除动作先要求人工核准。
+- 写入、付款、发邮件或删除动作先要求人工批准。
 - 第三方 MCP server 会接触你的资料；安装前先看来源与权限。
 
 <div align="center" markdown="1">
@@ -194,7 +194,8 @@ MCP v2 的高层 class 是 `MCPServer`，正确 import 是 `from mcp.server impo
 
 ---
 
-## 3. Office Docs Workflow
+<a id="3-office-docs-workflow"></a>
+## 3. 生成 Word、Excel、PowerPoint 和 PDF
 
 **成果：** 用一份测试数据生成文件，再用真正的 Office／PDF 阅读器打开检查。
 
@@ -252,11 +253,12 @@ Copy-Item -Recurse anthropic-skills-reference/skills/docx .claude/skills/docx
 
 ---
 
-## 4. Gemini Notebook Workflow
+<a id="4-gemini-notebook-workflow"></a>
+## 4. 问自己的资料，答案附出处（Gemini Notebook）
 
 **成果：** 放入自己的来源，取得有引用、可以回头核对的答案。
 
-Google 已把 NotebookLM 更名为 **Gemini Notebook**；部分套件与网址仍保留旧名。先从官方网页完成一次：
+Google 已把 NotebookLM 更名为 **Gemini Notebook**；部分依赖包和网址仍保留旧名。先从官方网页完成一次：
 
 ```bash
 python -m webbrowser https://notebooklm.google.com
@@ -312,7 +314,8 @@ notebooklm skill install
 
 ---
 
-## 5. Zotero Workflow
+<a id="5-zotero-workflow"></a>
+## 5. 从 Zotero 找文献、整理文献
 
 **成果：** 从本地 Zotero 找到文献；需要写入时，先预览并批准变更。
 
@@ -354,7 +357,8 @@ curl http://localhost:23119/api/
 
 ---
 
-## 6. 本地 LLM + CLI Agent 快速 walkthrough
+<a id="6-本地-llm--cli-agent-快速-walkthrough"></a>
+## 6. 用自己电脑上的模型改代码
 
 **成果：** 让 Coding Agent 使用你电脑上的模型，完成一个可用 Git 撤销的小改动。
 
@@ -372,7 +376,7 @@ ollama pull gemma4:e4b
 |:---|:---|:---|
 | **Ollama** | 在本地加载并运行模型的 runtime | 不会自己读 repo、改文件或跑测试 |
 | **OpenRouter** | 用一个 API 账号路由多家云端模型与 provider | 不是本地模型，也不是终端 Coding Agent |
-| **OpenCode／Pi／Aider** | 读文件、改文件、跑指令的 Coding Agent | 本身不是模型；仍要接本地或云端模型 |
+| **OpenCode／Pi／Aider** | 读文件、改文件、运行命令的 Coding Agent | 本身不是模型；仍要接本地或云端模型 |
 | **Claude Code** | 使用 Claude 的 Coding Agent | [Ollama 也能连接 Claude Code](https://docs.ollama.com/integrations/claude-code)。先确认选的是本地模型，并检查工具支持 |
 
 </div>
@@ -380,10 +384,10 @@ ollama pull gemma4:e4b
 <details markdown="1">
 <summary>展开主要路径：OpenCode＋Ollama</summary>
 
-先在终端中进入由 Git 管理的练习文件夹，用 `git status` 确认没有待处理的更改。启动 Ollama 后，安装并打开 OpenCode。已安装的人只运行第二行。
+先在终端中进入由 Git 管理的练习文件夹，用 `git status` 确认没有待处理的更改。启动 Ollama 后，安装并打开 OpenCode。已安装的人只运行第二行。在 Windows PowerShell 里，先装 [Node.js](https://nodejs.org/)，再把第一行换成 `npm install -g @opencode/cli`。
 
 ```bash
-curl -fsSL https://opencode.ai/install | bash
+curl -fsSL https://opencode.ai/v2/install | bash
 opencode
 ```
 
@@ -399,9 +403,9 @@ OpenCode 会到 `http://127.0.0.1:11434` 查找 Ollama。输入 `/models`，选�
 </details>
 
 <details markdown="1">
-<summary>展开 Aider 替代路径、Pi／OpenRouter入口与排错</summary>
+<summary>展开 Aider 替代路径、Pi／OpenRouter 入口与排错</summary>
 
-Aider 官方建议使用 `aider-install`，Ollama model prefix 使用 `ollama_chat/`：
+先[激活虚拟环境](setup-guide.zh-Hans.md#stage-3)。Aider 官方建议用 `aider-install` 安装。Ollama 的模型名称前面要加 `ollama_chat/`：
 
 ```bash
 python -m pip install aider-install
@@ -413,7 +417,7 @@ aider --model ollama_chat/gemma4:e4b
 
 - [Pi](https://github.com/earendil-works/pi) 是可扩展的 Agent harness 与 Coding Agent；它默认继承启动者权限，敏感项目要另外使用 sandbox 或 container。
 - [OpenRouter](https://openrouter.ai/docs/quickstart) 提供多模型统一 API 与 provider routing；它会产生云端费用，资料政策也取决于所选 provider。
-- [完整 CLI Agent 指南](cli-agents-guide.zh-Hans.md) 说明何时选 Claude Code、OpenCode、Pi、Aider、OpenRouter 或本地 runtime。
+- [CLI 助手指南](cli-agents-guide.zh-Hans.md)说明何时选 Claude Code、OpenCode、Pi、Aider、OpenRouter 或本地 runtime。
 
 常见问题：
 
@@ -424,7 +428,7 @@ aider --model ollama_chat/gemma4:e4b
 | 找不到 Ollama model | 跑 `ollama list`，确认 tag 正好是 `gemma4:e4b` |
 | 回答很慢或内存不足 | 改用 `gemma4:e2b`，并缩小任务与 context |
 | Agent 改太多文件 | 立即停止，查看 `git diff`；把任务缩成一个文件的一处改动 |
-| tool calling 不稳 | 改用 Stage 3 建议、且确认支持 tool calling 的模型 |
+| tool calling 不稳 | 改用 C1 建议、且确认支持 tool calling 的模型 |
 
 </div>
 
@@ -434,7 +438,7 @@ aider --model ollama_chat/gemma4:e4b
 
 ## 📚 必读
 
-这些是上面指令的事实来源，不需要一次读完；做哪份 recipe，就先读那一列。
+这些是上面指令的事实来源，不需要一次读完；做哪份 recipe，就先读那一行。
 
 <small>资料核查：2026-12-16 UTC</small>
 
@@ -442,14 +446,14 @@ aider --model ollama_chat/gemma4:e4b
 
 | 来源 | 先看什么 | 编辑评分 |
 |:---|:---|:---|
-| [Claude Code — Skills](https://code.claude.com/docs/en/slash-commands) | 路径、触发方式与 live change detection | ⭐⭐⭐⭐⭐ |
+| [Claude Code — Skills](https://code.claude.com/docs/en/skills) | 路径、触发方式与 live change detection | ⭐⭐⭐⭐⭐ |
 | [MCP Python SDK v2 — What’s new](https://github.com/modelcontextprotocol/python-sdk/blob/main/docs/whats-new.md) | `MCPServer` import 与 v1→v2 差异 | ⭐⭐⭐⭐⭐ |
 | [Anthropic Skills](https://github.com/anthropics/skills) | Skill 结构与文件 skill 的授权 | ⭐⭐⭐⭐⭐ |
 | [Google — NotebookLM is now Gemini Notebook](https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/) | 产品新名称与延续关系 | ⭐⭐⭐⭐⭐ |
 | [Zotero Local API](https://www.zotero.org/support/dev/web_api/v3/local_api) | 本地 API、写入授权与撤销 | ⭐⭐⭐⭐⭐ |
 | [OpenCode](https://opencode.ai/docs/) | 安装、`opencode` 指令与本地模型连接 | ⭐⭐⭐⭐⭐ |
 | [Aider＋Ollama](https://aider.chat/docs/llms/ollama.html) | 正确安装与 `ollama_chat/` prefix | ⭐⭐⭐⭐⭐ |
-| [Ollama — Gemma 4](https://ollama.com/library/gemma4) | `e2b`／`e4b` tag 与硬体选择 | ⭐⭐⭐⭐⭐ |
+| [Ollama — Gemma 4](https://ollama.com/library/gemma4) | `e2b`／`e4b` tag 与硬件选择 | ⭐⭐⭐⭐⭐ |
 
 </div>
 
@@ -460,7 +464,7 @@ aider --model ollama_chat/gemma4:e4b
 <table align="center">
   <thead><tr><th scope="col">分类</th><th scope="col">Project／资源</th><th scope="col">适合做什么</th><th scope="col">限制</th><th scope="col">评分</th></tr></thead>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Skills</th><td><a href="https://agentskills.io">Agent Skills standard</a></td><td>理解跨工具共用的 skill 格式</td><td>各产品仍有自己的扩展字段</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Skills</th><td><a href="https://agentskills.io">Agent Skills standard</a></td><td>理解跨工具共用的 skill 格式</td><td>各产品仍有自己的扩展字段</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
     <tr><td><a href="https://github.com/anthropics/skills">skills</a></td><td>阅读成熟 skill 示例</td><td>四个文档技能各附 Apache-2.0 许可</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
   </tbody>
   <tbody>
@@ -468,8 +472,8 @@ aider --model ollama_chat/gemma4:e4b
     <tr><td><a href="https://github.com/modelcontextprotocol/python-sdk">MCP Python SDK</a></td><td>用 Python 写 server／client</td><td>注意 v1 与 v2 教程不可混用</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">文件</th><td><a href="https://github.com/anthropics/skills/tree/main/skills/docx">Anthropic DOCX skill</a></td><td>学复杂文件 skill 的结构</td><td>使用前确认授权与 runtime</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/anthropics/skills/tree/main/skills/xlsx">Anthropic XLSX skill</a></td><td>学习电子表格分析与输出流程</td><td>成品仍要用电子表格软件检查</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">文件</th><td><a href="https://github.com/anthropics/skills/tree/main/skills/docx">Anthropic DOCX skill</a></td><td>学复杂文件 skill 的结构</td><td>只示范一种文件，所以比上面整个 skills 项目少一星。先看授权和需要哪些程序</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="https://github.com/anthropics/skills/tree/main/skills/xlsx">Anthropic XLSX skill</a></td><td>学习电子表格分析与输出流程</td><td>同样少一星。成品仍要用电子表格软件检查</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Gemini Notebook</th><td><a href="https://github.com/teng-lin/notebooklm-py">notebooklm-py</a></td><td>批量来源、问答与 artifact 导出</td><td>非官方、未公开 API 可能改变</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
@@ -477,22 +481,24 @@ aider --model ollama_chat/gemma4:e4b
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Zotero</th><td><a href="https://github.com/WenyuChiou/zotero-skills">zotero-skills</a></td><td>从 Agent 搜索与整理 Zotero</td><td>写入前一定先 preview</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/WenyuChiou/research-hub">research-hub</a></td><td>串接 Zotero、Obsidian 与研究流程</td><td>比单一 recipe 更进阶</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/MuiseDestiny/zotero-gpt">zotero-gpt</a></td><td>在 Zotero 内阅读时对话</td><td>plugin 路径和外部 Agent 不同</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
+    <tr><td><a href="https://github.com/WenyuChiou/research-hub">research-hub</a></td><td>连接 Zotero、Obsidian 与研究流程</td><td>比单一 recipe 更进阶</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="https://github.com/MuiseDestiny/zotero-gpt">zotero-gpt</a></td><td>在 Zotero 内阅读时对话</td><td>plugin 路径和外部 Agent 不同</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">本地／CLI</th><td><a href="https://github.com/anomalyco/opencode">OpenCode</a></td><td>连接本地或云端模型修改程序</td><td>先检查 provider 和 permission 设置</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">本地／CLI</th><td><a href="https://github.com/anomalyco/opencode">OpenCode</a></td><td>连接本地或云端模型修改程序</td><td>先检查 provider 和 permission 设置</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
     <tr><td><a href="https://github.com/earendil-works/pi">Pi</a></td><td>可扩展的 coding harness／CLI</td><td>默认没有内置权限隔离</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/Aider-AI/aider">Aider</a></td><td>以 Git 为中心结对编程</td><td>小模型的编码质量可能不足</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="https://github.com/Aider-AI/aider">Aider</a></td><td>以 Git 为中心结对编程</td><td>小模型的编码质量可能不足</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
   </tbody>
 </table>
+
+<small>四个文档技能的许可核查 · 2026-12-23 UTC</small>
 
 ## ✅ 完成检查与下一站
 
 - [ ] 我完成至少一份 recipe，而且能指出生成的文件、tool 或回答。
-- [ ] 我看过成功路径，也看过一次失败讯息或错误输出。
+- [ ] 我看过成功路径，也看过一次失败消息或错误输出。
 - [ ] 我没有提交 token、cookie、个人文件或未公开资料。
 - [ ] 我知道使用的是官方功能还是 Community Integration。
 - [ ] 任何写入或大量改动都有 preview、diff 或人工批准。
 
-接着回 [Stage 5](../stages/05-claude-code-ecosystem.zh-Hans.md) 选下一个能力；要找更多工具，进入 [MCP／Skills Catalog](mcp-skills-catalog.zh-Hans.md)。
+接着回 [B4](../stages/05-claude-code-ecosystem.zh-Hans.md) 选下一个能力；要找更多工具，进入 [MCP／Skills 目录](mcp-skills-catalog.zh-Hans.md)。

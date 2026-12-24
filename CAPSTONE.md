@@ -6,33 +6,37 @@
 
 下週三要辦研習。這週五下午五點前，你得收到 **120 支 32 GB 隨身碟**。問了三家廠商，信箱裡卻有十幾封回信。主管想知道，哪家趕得上？能省多少錢？
 
-**選一條路就能結業。** 兩條路用同一批資料，交的作品不同。
+**兩個專題選一個就能結業。** 它們用同一批資料，交的作品不同。
 
-- [Track A · 用現成的助手](#track-a-project)　請助手對信、查價。你核對後更新同一份 Excel，寫三行週報。
-- [Track B · 自己做工具](#track-b-project)　把這套做法寫成程式。換同事操作，也能檢查每筆改動。
+- [路線 A、B · 用現成的助手](#track-a-project)　請助手對信、查價。你核對後更新同一份 Excel，寫三行週報。
+- [路線 C · 自己做工具](#track-b-project)　把這套做法寫成程式。換同事操作，也能檢查每筆改動。
 
 **用現成助手**　[下載練習包（ZIP）](examples/capstone/quotation-review/materials/zh-TW.zip) · [先看檔案說明](examples/capstone/quotation-review/materials/zh-TW/start.txt) · [上週的 Excel](examples/capstone/quotation-review/materials/zh-TW/quotes.xlsx)
 
 **自己做工具**　[下載說明與本機起始範例](examples/capstone/quotation-review/builder/README.md)。請下載完整專案，保留並排的 `builder` 和 `materials` 兩個資料夾。上面的練習包只有資料。
 
-在 GitHub 的檔案頁按 **Download raw file** 就能下載單一檔案。這裡的信件、報價單和商品頁都是虛構的，兩條路都不用連公司帳號。
+在 GitHub 的檔案頁按 **Download raw file** 就能下載單一檔案。這裡的信件、報價單和商品頁都是虛構的，兩個專題都不用連公司帳號。
 
 先看信，再查商品頁。把兩邊的數字放在一起比，自己確認過才改表，最後寫週報。
 
-![收信、查價、比對後，先由人確認，再更新 Excel 和寫週報](resources/diagrams/quote-to-report.png)
+![助手先讀信、查商品頁，再比一比含運的價錢。你核對數字後，助手才改 Excel、寫三行週報。數字對不上，就先不改表。](resources/diagrams/quote-to-report.png)
+
+助手不能改檔？圖裡「改表格」那一步就由你自己填。
 
 <a id="track-a-project"></a>
 <a id="track-a-capstone--cli-power-user"></a>
 
-<a id="track-a--用助手整理兩批報價信"></a>
+<a id="track-a--用助手比價"></a><a id="track-a--用助手整理兩批報價信"></a>
 
-## Track A · 用助手比價
+## 路線 A、B · 用助手比價
 
-[下載練習包](examples/capstone/quotation-review/materials/zh-TW.zip)，解壓縮後把 `quotes.xlsx` 複製成 `work.xlsx`。兩輪都改這份副本。用能開啟 Excel 檔的試算表軟體就行。先看 `batch-1`。
+[下載練習包](examples/capstone/quotation-review/materials/zh-TW.zip)，解壓縮後把 `quotes.xlsx` 複製成 `work.xlsx`。兩輪都改這份副本。用能開啟 Excel 檔的試算表軟體就行，建議在電腦上做。先看 `batch-1`。
 
-**只用 App？** 先試著[寫一則提醒](branches/for-everyday-users.md#reminder-practice)。能指出原句、把沒寫的時間留空，也確認提醒還沒送出，就能來比價。這次不用連信箱。
+**只用 App？** 先試著[寫一則提醒](branches/for-everyday-users.md#reminder-practice)。能指出原句、把沒寫的時間標成「待確認」，也確認提醒還沒送出，就能來比價。這次不用連信箱。
 
-**想用終端機？** 通過 Stage 0–2、A1、A2、Stage 5 核心（5.1–5.4）和 A3 的自我檢查，就能開始。在 A3 [檢查講義連結](tracks/cli/A3-cli-production.md#cli-10)時，你先找出問題，改完再查一次。今天換成報價表。Stage 8 建議選修。
+**走路線 A？** 做完 A1 就能開始。A1–A4 都做過再來，可以把約聚餐的流程換成比價。
+
+**走路線 B？** 通過 Stage 0–3、B1–B5 和 B、C 共用（[第一頁](stages/harness-and-loop.md)、[第二頁](stages/review-and-trim.md)）的自我檢查，就能開始。在 [B5](tracks/cli/A3-cli-production.md)，你先看計畫、再驗收、最後才決定合併。今天把買菜清單換成報價表，順序一樣。操作網頁那章是選修。
 
 ### 1. 早上九點，先讀第一批信
 
@@ -40,7 +44,7 @@
 
 打開你常用的助手，例如 [Meta Muse](https://about.fb.com/news/2026/11/muse-is-rolling-out-to-more-people-around-the-world-muse-does-the-work-you-stay-in-control/)。先給它「本週比價」和第一批資料。
 
-- **只能貼文字？** 先把「本週比價」裡 B7 到 R10 的內容（`B7:R10`）貼給助手，再貼 E08、E10。其餘信件每次貼 3 到 4 封，保留編號。最後補上兩張報價單的文字。請助手列出收到的編號。對照資料夾，確認 E01 到 E12 共 12 封信、Q17 和 Q28 都齊了，再說「第一批貼完了」。
+- **只能貼文字？** 先把「本週比價」裡 B7 到 R10 的內容（`B7:R10`）貼給助手，再貼 E08、E10 這兩封信。其餘信件每次貼 3 到 4 封，保留編號。最後補上兩張報價單的文字。請助手列出收到的編號。對照資料夾，確認 E01 到 E12 共 12 封信、Q17 和 Q28 都齊了，再說「第一批貼完了」。
 - **能上傳檔案？** 選 `batch-1` 的 12 封信和 `attachments` 的兩張報價單。先別上傳整包，裡面還有第二批信和參考答案。
 - **助手已連到信箱？** 這次只用練習資料。請選沒有信箱權限的對話或測試帳號。
 
@@ -97,14 +101,14 @@
 
 用聊天助手時，**不用找核准按鈕**。你核對過哪幾格，自己把那幾格貼進去就好。打開同一份 `work.xlsx`，照下面的順序填。
 
-- **本週比價**　甲家填每包 1 支、85 元，運費 300 元。乙家填每包 10 支、800 元，運費 0 元。填上來源和時間。官網價另填甲 95 元、乙 88 元，丙先留空。
+- **本週比價**　甲家填每包 1 支、85 元，運費 300 元，版本改成 2。乙家填每包 10 支、800 元，運費 0 元，單號 Q28，版本 1。乙家的到貨條件寫「12/17 出貨，到貨待確認」。兩家都填上來源和時間。官網價另填甲 95 元、乙 88 元，丙先留空。
 - **歷次報價**　保留甲家原價，另加甲家第 2 版和乙家第 1 版。轉寄信不另加一筆。
 - **待確認**　記下要問乙家的到貨時間，以及丙家還缺的資料。
 - **週報**　第 8 列是甲家，第 9 列是乙家，第 10 列是丙家。在 D 欄寫能不能準時到、還要問什麼，E 欄填信件編號。保留 C8:C11 的公式。
 
-別蓋掉 I 到 K 欄的公式和 O 欄的收貨備註。存檔後重開，核對總額。把九點的副本命名為 `0900.xlsx`，接著仍改 `work.xlsx`。[對照第一輪範例](examples/capstone/quotation-review/materials/zh-TW/reference/round-1.xlsx)
+別蓋掉 I 到 K 欄的公式和 O 欄的收貨備註。存檔後重開，核對總額。再複製一份叫 `0900.xlsx`，接著仍改 `work.xlsx`。[對照第一輪範例](examples/capstone/quotation-review/materials/zh-TW/reference/round-1.xlsx)。範例還更新了每張表最上面的時間，也補了丙家的信件編號。你的表不必每格都一樣，金額、版本和信件編號對得上就好。
 
-**把九點的建議跟存檔放在一起。** 主管在 E12 要你寫三行，11:30 前再更新一次。先試著自己寫，再跟下面比一比。
+**再寫三行週報給主管。** 主管在 E12 這封信裡說，先看三行摘要，11:30 前再更新一次。先試著自己寫，再跟下面比一比。寫好用記事本存成 `0900.txt`，跟 `0900.xlsx` 放在一起。
 
 > 如果現在就要決定，建議選甲家。含運 10,500 元，週五下午三點前能到，今天中午前得下單。
 >
@@ -131,11 +135,11 @@ E18 確認乙家週五 16:00 前能送到。更新乙家的到貨條件、來源
 
 **填 Excel 時，照甲、乙、丙的順序。** 更新「週報」D 欄的進度，再核對 E 欄的信件編號。
 
-- 甲 · E8　`E02 + E08`
-- 乙 · E9　`E10 + E18`
-- 丙 · E10　`E07 + E16`
+- 甲（週報第 8 列的 E 欄）　`E02 + E08`
+- 乙（第 9 列）　`E10 + E18`
+- 丙（第 10 列）　`E07 + E16`
 
-**跟主管報告時，先講你推薦哪一家。** 這次先說乙家。下面三句是給主管看的，別照這個順序貼回表格。
+**跟主管報告時，先講你推薦哪一家。** 這次先說乙家。下面三行是給主管看的，寫好存成 `1100.txt`。別照這個順序貼回表格。
 
 > 乙家保證週五下午四點前送到，整批 9,600 元。建議選乙家，請主管確認。
 >
@@ -145,9 +149,11 @@ E18 確認乙家週五 16:00 前能送到。更新乙家的到貨條件、來源
 
 ### 6. 再給它同一批信，結果應該一樣
 
-十一點更新完週報後，儲存 `work.xlsx`，再複製一份叫 `1100.xlsx`。九點和十一點各留一份，兩版週報就都在了。再把十一點的表和第二批信一起交給助手。這次應該不用改任何一格，歷次報價仍是三筆。重開檔案，核對原本的公式和收貨備註，再[對照第二輪範例](examples/capstone/quotation-review/materials/zh-TW/reference/round-2.xlsx)。
+十一點更新完，儲存 `work.xlsx`，再複製一份叫 `1100.xlsx`。這樣九點和十一點就各有一份表格、一份三行週報。
 
-**Track A 完成了嗎？** 留下原表、九點和十一點的存檔，以及兩份三行週報。同事問「怎麼從甲家換成乙家？」你能找出 E18、算出省了多少，並示範重跑不會多算一筆，就完成了。練習不用真的寄信、下單或設定排程。
+接著把十一點的表和第二批信一起交給助手。再貼一次第 5 步那段話，把「九點」改成「十一點」。這次應該不用改任何一格，歷次報價仍是三筆。重開檔案，核對原本的公式和收貨備註，再[對照第二輪範例](examples/capstone/quotation-review/materials/zh-TW/reference/round-2.xlsx)。
+
+**路線 A、B 完成了嗎？** 留下原表、`0900.xlsx`、`1100.xlsx`，還有 `0900.txt`、`1100.txt` 兩份三行週報。同事問「怎麼從甲家換成乙家？」你能找出 E18、算出省了多少，並示範重跑不會多算一筆，就完成了。練習不用真的寄信、下單或設定排程。
 
 [選做 · 把比價規則存成 Skill，再用 Outlook 和 Excel 練習核准](examples/capstone/quotation-review/README.md)
 
@@ -158,9 +164,9 @@ E18 確認乙家週五 16:00 前能送到。更新乙家的到貨條件、來源
 
 </details>
 
-<a id="track-a-評分-rubric自評四級"></a>
+<a id="track-a-自評"></a><a id="track-a-評分-rubric自評四級"></a>
 
-### Track A 自評
+### 路線 A、B 自評
 
 1 未達、2 基本、3 良好、4 優秀。每一項分開看，找出下次想改進的地方。
 
@@ -179,32 +185,32 @@ E18 確認乙家週五 16:00 前能送到。更新乙家的到貨條件、來源
 <a id="track-b-project"></a>
 <a id="track-b-capstone--agent-builder"></a>
 
-<a id="track-b--做一個同事也能用的比價工具"></a>
+<a id="track-b--做比價工具"></a><a id="track-b--做一個同事也能用的比價工具"></a>
 
-## Track B · 做比價工具
+## 路線 C · 做比價工具
+
+通過 Stage 0–3、C1–C4 和 B、C 共用（[第一頁](stages/harness-and-loop.md)、[第二頁](stages/review-and-trim.md)）的自我檢查就能開始。進階設計和操作網頁是選修。想試著讓多個助手分工，或先找文件再回答問題，都可以之後再加。
 
 跟著[起始範例](examples/capstone/quotation-review/builder/README.md)下載完整專案，在 `builder` 資料夾跑第一批。甲家有總價，為什麼乙家還是空的？
 
 **改程式前，只存一次五題的答案。** 跑過起始範例的 `python starter.py score --save` 就跳過這一步，還沒存才執行。
 
-寫入示範只會改練習副本 `.cache/practice.xlsx` 裡甲家的四格。 以下以 Windows 為例。macOS 和 Linux 的指令也在範例裡。
-
-通過 Stage 0–8 主線的自我檢查就能開始。Stage 7.5 選修。想試著讓多個助手分工，或先找文件再回答問題，都可以之後再加。
+寫入示範只會改練習副本 `.cache/practice.xlsx` 裡甲家的四格。Windows、macOS 和 Linux 的指令都在範例裡。
 
 **同事把同一封信匯入兩次，會不會多算一筆？** 你可以先把信裡的數字整理成欄位，再讓程式比對商品頁和上週的表。
 
 1. **先做一個能試的版本。** 讓同事用一條指令或一個畫面選擇資料。程式讀取檔案，列出哪一格要改、原值、新值和來源。先試一次拒絕，確認原檔沒變。
 2. **試著核准一次。** 只把看過的改動寫進練習副本。有人先改過表，就重新比對。中途失敗要能回到上次存好的版本。重跑同一批，確認不重複。
-3. **用 5 題練習。** 改價、整盒計價、只寫出貨日、規格不符、重複轉寄。這些是**開發案例**（development cases）。先寫下每題怎樣才算對。改好程式後，用 `python starter.py score --compare` 跟剛才存的答案逐題比。這份對照就是**基準**（baseline）。
+3. **用 5 題練習。** 改價、整盒計價、只寫出貨日、規格不符、重複轉寄。這些是**開發案例**（development cases）。先寫下每題怎樣才算對。改好程式後，用 `python starter.py score --compare` 跟剛才存的答案逐題比。存下的那份就是**基線**（baseline）。
 4. **最後才打開另外 3 題。** 這組事先留好的新題叫**保留測試集**（frozen holdout）。看過的題目請同事換掉。跑 `python starter.py score --split final` 時，對照的是沿用上週表格的結果。這三題不能用 `--compare`。記下資料版本、每題跑幾次、答對幾次和錯在哪裡。修好後重跑舊題，再用新題驗證。
 
 **八題只檢查比價規則。** 還要自己補上乙家的寫入、歷次報價和週報更新。請同事試一次拒絕、一次核准、一次中途失敗，再看能不能復原。最後重跑同一批，確認沒有重複記帳。
 
-**Track B 完成了嗎？** 交出程式、練習資料、操作說明、測試報告和一次失敗後的復原紀錄。畫一張小圖或寫幾句話，說明資料從哪裡進來、誰能改表、哪一步會停下來等人。換一位同事照著做，能重現結果才算完成。
+**路線 C 完成了嗎？** 交出程式、練習資料、操作說明、測試報告和一次失敗後的復原紀錄。畫一張小圖或寫幾句話，說明資料從哪裡進來、誰能改表、哪一步會停下來等人。換一位同事照著做，能重現結果才算完成。
 
-<a id="track-b-評分-rubric自評四級"></a>
+<a id="track-b-自評"></a><a id="track-b-評分-rubric自評四級"></a>
 
-### Track B 自評
+### 路線 C 自評
 
 1 未達、2 基本、3 良好、4 優秀。每一項分開看，找出下次想改進的地方。
 
@@ -228,11 +234,11 @@ E18 確認乙家週五 16:00 前能送到。更新乙家的到貨條件、來源
 
 **以下是選做的延伸練習。** 選一個跟你工作或生活有關的問題就好，不用再交一份專題。
 
-- <img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" alt=""> **[研究人員](branches/for-researcher.md)**　同一篇論文收到兩個版本，哪個數字改了？
-- <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" alt=""> **[開發者](branches/for-developer.md)**　兩次測試報告裡，哪些錯誤是新出現的？
-- <img class="course-symbol" src="resources/ui/course/teacher.webp" width="28" height="28" alt=""> **[教師](branches/for-teacher.md)**　教材有了新版，哪些題目的答案要跟著改？
-- <img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" alt=""> **[知識工作者](branches/for-knowledge-worker.md)**　兩次會議後，還有哪些事沒人接手？
-- <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" alt=""> **[日常使用者](branches/for-everyday-users.md)**　兩家店的商品加上運費，哪家能準時送到又便宜？
+- <img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" align="absmiddle" alt=""> **[研究人員](branches/for-researcher.md)**　同一篇論文收到兩個版本，哪個數字改了？
+- <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" align="absmiddle" alt=""> **[開發者](branches/for-developer.md)**　兩次測試報告裡，哪些錯誤是新出現的？
+- <img class="course-symbol" src="resources/ui/course/teacher.webp" width="28" height="28" align="absmiddle" alt=""> **[教師](branches/for-teacher.md)**　教材有了新版，哪些題目的答案要跟著改？
+- <img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" align="absmiddle" alt=""> **[知識工作者](branches/for-knowledge-worker.md)**　兩次會議後，還有哪些事沒人接手？
+- <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> **[日常使用者](branches/for-everyday-users.md)**　兩家店的商品加上運費，哪家能準時送到又便宜？
 
 ## 怎麼展示
 

@@ -10,6 +10,8 @@ Thumbs.db
 # Local
 .env
 .cache/
+.stage06-memory/
+examples/stage-7/02-eval/reports/
 
 # Generated
 _build/
@@ -28,6 +30,7 @@ mermaid-init.js
 # Content Health and local catalog diagnostic logs must not be committed.
 star-refresh.log
 link-report.txt
+.mirror-sync-comment.md
 
 # Agent-created git worktrees. Each is a FULL second copy of the tree, so any gate
 # that walks the filesystem with Path.rglob (which descends into dot-directories,

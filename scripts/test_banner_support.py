@@ -169,16 +169,28 @@ def test_site_script_is_registered_and_staged():
     assert ROOT / asset in tree._selected_public_sources()
 
 
+@pytest.mark.parametrize("page", ["", "about/"])
 @pytest.mark.parametrize("prefix", ["", "en/", "zh-Hans/"])
-def test_release_url_parity_accepts_the_exact_localized_banner_controls_link(prefix):
+def test_release_url_parity_accepts_the_same_site_page_in_each_language(prefix, page):
     site = "https://wenyuchiou.github.io/awesome-agentic-ai-zh/"
-    assert release._external_urls(f"[Controls]({site}{prefix}about/)", "README.md") == {f"{site}about/"}
+    assert release._external_urls(f"[Site]({site}{prefix}{page})", "README.md") == {site + page}
+
+
+def test_release_url_parity_accepts_only_the_site_badge_in_each_language():
+    badge = "https://img.shields.io/badge/"
+    green, license_badge = f"{badge}2ea44f?style=flat", f"{badge}license-MIT-blue?style=flat"
+    assert release._external_urls(f"![線上]({badge}線上閱讀-立即開始-2ea44f?style=flat)", "README.md") == {green}
+    assert release._external_urls(f"![Docs]({badge}docs-start_reading-2ea44f?style=flat)", "README.md") == {green}
+    assert release._external_urls(f"![在线]({badge}在线阅读-立即开始-2ea44f?style=flat)", "README.md") == {green}
+    # A different license in one language must not pass as the same badge.
+    assert release._external_urls(f"![License]({license_badge})", "README.md") == {license_badge}
 
 
 @pytest.mark.parametrize("url", [
     "https://example.com/en/about/",
     "https://wenyuchiou.github.io/another-repository/en/about/",
     "https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/resources/",
+    "https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/?mode=other",
     "https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/about/?mode=other",
     "https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/about/#other",
     "https://wenyuchiou.github.io/awesome-agentic-ai-zh/fr/about/",

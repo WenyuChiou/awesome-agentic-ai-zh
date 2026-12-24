@@ -2,11 +2,11 @@
   <a href="./README.md">繁體中文</a> | <a href="./README.zh-Hans.md">简体中文</a> | <strong>English</strong>
 </div>
 
-# Core Exercise: Pause, Save, and Continue Safely
+# Core exercise: Pause, save, and continue safely
 
 If you say no, does the assistant still send the message? This exercise uses no model, sends no email and changes no external data. Check the local JSON log to see which simulated actions ran.
 
-Pairs with Core Exercise 3 in [Stage 7 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable](../../../stages/07-multi-agent-production.en.md).
+Pairs with core exercise 3 in [C4 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable](../../../stages/07-multi-agent-production.en.md).
 
 ## 🎯 Learning goals
 
@@ -18,10 +18,10 @@ Pairs with Core Exercise 3 in [Stage 7 — Agent Production Engineering: Testabl
 
 ## Run the model-free tests first
 
-Open PowerShell in this folder and copy:
+Open a terminal in the project folder `examples/stage-7/06-safe-execution` and copy this. It works the same on Windows, macOS and Linux:
 
 ```powershell
-py -3.11 test.py
+uv run --python 3.11 python test.py
 ```
 
 `8/8 passed` means the offline tests cover pause, reject, approve, restart and resume, ledger reconciliation, corrupted state, and “at most once” execution.
@@ -31,7 +31,7 @@ py -3.11 test.py
 First create only a checkpoint; **do not run the fake action**:
 
 ```powershell
-py -3.11 starter.py start --action "publish draft" --key demo-001
+uv run --python 3.11 python starter.py start --action "publish draft" --key demo-001
 ```
 
 You will see `status` set to `waiting_for_approval`. Closing the terminal is fine; the state is in `.cache/safe-execution-state.json`.
@@ -39,16 +39,25 @@ You will see `status` set to `waiting_for_approval`. Closing the terminal is fin
 Now a person decides. Approve it:
 
 ```powershell
-py -3.11 starter.py resume --decision approve
+uv run --python 3.11 python starter.py resume --decision approve
 ```
 
-Run the same command again; the ledger still contains only one `demo-001`. That is the smallest idempotency evidence.
+Run the same command again, then open the record (the ledger), `.cache/safe-execution-ledger.json`. It still contains only one `demo-001`. That is the smallest idempotency evidence.
 
-To practice rejection, first delete the two `.cache/safe-execution-*.json` files created by this exercise, then start with a new key and run:
+To practice rejection, first delete the progress file from the last round. Keep the ledger, so you can see whether a new entry appears.
 
 ```powershell
-py -3.11 starter.py resume --decision reject
+Remove-Item .cache\safe-execution-state.json
 ```
+
+On macOS or Linux, use `rm .cache/safe-execution-state.json`. Then start with a new key and reject it:
+
+```powershell
+uv run --python 3.11 python starter.py start --action "publish draft" --key demo-002
+uv run --python 3.11 python starter.py resume --decision reject
+```
+
+Open the same record again. It has no `demo-002`, so rejecting did nothing.
 
 ## Understand the two files
 
@@ -61,7 +70,10 @@ Real systems usually put state in an access-controlled, backed-up, retention-man
 
 ## Change one thing
 
-Change `publish draft` to `send reviewed summary` and use a new key. Reject it first and confirm the ledger does not grow; start again, approve it, and confirm it grows by only one entry.
+Change `publish draft` to `send reviewed summary` and do two rounds. Before each round, delete the progress file and pick a new key.
+
+1. Start with `demo-003`, then reject it. Open `.cache/safe-execution-ledger.json`. `demo-003` should not be there.
+2. Start with `demo-004`, then approve it. This time the ledger gains one entry, `demo-004`.
 
 ## Success check
 
@@ -99,4 +111,4 @@ If the program stops between the two writes, the next resume first checks the le
 
 </details>
 
-Next: return to [Stage 7’s four-step release route](../../../stages/07-multi-agent-production.en.md#-four-release-steps-eval--observability--approval--recovery--deploy), then do the Deploy exercise.
+Next: return to [C4’s four-step release route](../../../stages/07-multi-agent-production.en.md#-four-release-steps-eval--observability--approval--recovery--deploy), then do the Deploy exercise.

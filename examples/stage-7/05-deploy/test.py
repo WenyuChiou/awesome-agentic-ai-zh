@@ -1,4 +1,4 @@
-"""Stage 7 練習 5 自我驗證 — FastAPI endpoint + error handling。
+"""C4 核心練習 4 自我驗證 — FastAPI endpoint + error handling。
 """
 
 from __future__ import annotations
@@ -142,4 +142,4 @@ if __name__ == "__main__":
     test_chat_returns_502_on_empty_model_output()
     test_chat_500_does_not_log_secret()
     test_agent_call_unit()
-    print("\n🎉 全部通過 — FastAPI agent endpoint 邏輯正確")
+    print("\n🎉 all pass — FastAPI agent endpoint 邏輯正確")

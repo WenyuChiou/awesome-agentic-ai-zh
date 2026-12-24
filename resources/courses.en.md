@@ -4,9 +4,9 @@
 
 <!-- freshness: canonical=resources/courses.md; verified_on=2026-12-16; scope=course-availability,cost,certificate,assessment,repository-status; max_age_days=90 -->
 
-**New to AI assistants?** Try [editing a poster reminder in A1](../tracks/cli/A1-cli-intro.en.md) in your usual chat window. Then choose a **course** below.
+**New to AI assistants?** Try [writing a reminder in A1](../branches/for-everyday-users.en.md#reminder-practice) in your usual chat window. Then choose a **course** below.
 
-<a href="../index.en.md#course-map">Course map</a> · [Look up a term](glossary.en.md)
+<a href="../index.en.md#course-map">Back to the learning map</a> · [Look up a term](glossary.en.md)
 
 <a id="-pick-one-path-firstdo-not-read-everything-at-once"></a>
 
@@ -16,21 +16,23 @@
 
 <div align="center" markdown="1">
 
-| Starting point | Course and first step |
+| Starting point | Course, track and first step |
 |:---|:---|
-| Use an assistant | [AI Fluency](https://academy.claude.com/courses/ai-fluency-framework-foundations)<br />No coding needed. Explain a task and check the answer. |
-| Know basic Python and language models | [Hugging Face Agents](https://huggingface.co/learn/agents-course)<br />Let an agent choose a tool and check the result. |
-| Learn from code | [Microsoft AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners)<br />Follow the video with a Python or .NET example. |
-| Study in Chinese | [Datawhale Hello-Agents](https://github.com/datawhalechina/hello-agents)<br />Use basic Python to build your own agent. |
-| Design a workflow | [DeepLearning.AI Agentic AI](https://www.deeplearning.ai/courses/agentic-ai)<br />Use Python to split a task into steps and check each result. |
-| Use a specific tool | [Claude Academy](https://academy.claude.com/) · [LangChain Academy](https://academy.langchain.com/courses/intro-to-langgraph)<br />Start with a Claude demo or read Python for LangGraph. |
-| Help an agent find rules | [Hugging Face Context](https://huggingface.co/learn/context-course/unit0/introduction)<br />Set up Python, a terminal and a coding agent. Help it find a rule. |
-| Split up a big job | [LangChain Deep Agents](https://academy.langchain.com/courses/deep-agents-with-langgraph)<br />Try calling a model from Python first. Then divide up a task. |
-| Take a series | [IBM](https://www.coursera.org/professional-certificates/ibm-rag-and-agentic-ai) · [Vanderbilt](https://www.coursera.org/specializations/ai-agents)<br />Both use Python. IBM also expects web development and AI basics. |
+| Use an assistant | [AI Fluency](https://academy.claude.com/courses/ai-fluency-framework-foundations)<br />Track A · No coding needed. Explain a task and check the answer. |
+| Know basic Python and language models | [Hugging Face Agents](https://huggingface.co/learn/agents-course)<br />Track C · Let an agent choose a tool and check the result. |
+| Learn from code | [Microsoft AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners)<br />Track C · Follow the video with a Python or .NET example. |
+| Read a full textbook | [Datawhale Hello-Agents](https://github.com/datawhalechina/hello-agents)<br />Track C · In Chinese or English. Use basic Python to build your own agent. |
+| Design a workflow | [DeepLearning.AI Agentic AI](https://www.deeplearning.ai/courses/agentic-ai)<br />Track C · Use Python to split a task into steps and check each result. |
+| Use a specific tool | [Claude Academy](https://academy.claude.com/) · [LangChain Academy](https://academy.langchain.com/courses/intro-to-langgraph)<br />Claude fits Tracks A, B and C. LangGraph fits Track C and needs Python. |
+| Help an agent find rules | [Hugging Face Context](https://huggingface.co/learn/context-course/unit0/introduction)<br />Track B · Set up Python, a terminal and a coding agent. Help it find a rule. |
+| Split up a big job | [LangChain Deep Agents](https://academy.langchain.com/courses/deep-agents-with-langgraph)<br />Track C · Try calling a model from Python first. Then divide up a task. |
+| Take a series | [IBM](https://www.coursera.org/professional-certificates/ibm-rag-and-agentic-ai) · [Vanderbilt](https://www.coursera.org/specializations/ai-agents)<br />Track C · Both use Python. IBM also expects web development and AI basics. |
 
 </div>
 
 </div>
+
+How do large companies do it? See [what Anthropic, OpenAI and LangChain have published](../stages/review-and-trim.en.md#reports) about agent review and shorter rules files.
 
 ### Free Hugging Face lessons
 
@@ -72,8 +74,8 @@ The lessons are free to read. Check whether each exercise needs an account, a ke
   <thead><tr><th scope="col">Group</th><th scope="col">Course</th><th scope="col">Rating</th><th scope="col">Use</th><th scope="col">Limits</th></tr></thead>
   <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="144">Free foundations</th><td><div data-field="entry"><strong><a href="https://huggingface.co/learn/agents-course">Hugging Face — AI Agents Course</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>Language and cost:</strong> Primarily English; free</div><div data-field="outcome"><strong>Learn or build:</strong> Learn the Agent Loop and build with smolagents, LlamaIndex, LangGraph, Agentic RAG, and Eval.</div></td><td><div data-field="limits"><strong>Certificate / limitations:</strong> A score of 80% on the Unit 1 quiz earns a basic Certificate of Completion; the full path also includes assignments and a final challenge.</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://github.com/microsoft/ai-agents-for-beginners">Microsoft — AI Agents for Beginners</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>Language and cost:</strong> Multiple languages; free and open source</div><div data-field="outcome"><strong>Learn or build:</strong> Use text, video, and Python / .NET examples to build tools, memory, planning, RAG, Multi-Agent systems, and deployment.</div></td><td><div data-field="limits"><strong>Certificate / limitations:</strong> No Certificate of Completion; the current examples lean toward Microsoft Agent Framework and Foundry.</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://github.com/datawhalechina/hello-agents">Datawhale — Hello-Agents</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>Language and cost:</strong> Simplified Chinese; free to read under CC BY-NC-SA 4.0</div><div data-field="outcome"><strong>Learn or build:</strong> Go from Agent principles and classic patterns to RAG, memory, Multi-Agent, MCP, and complete projects.</div></td><td><div data-field="limits"><strong>Certificate / limitations:</strong> No Certificate of Completion; there are many chapters, so choose based on your own question—you do not need to read them all at once.</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://github.com/microsoft/ai-agents-for-beginners">Microsoft — AI Agents for Beginners</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>Language and cost:</strong> Multiple languages; free and open source</div><div data-field="outcome"><strong>Learn or build:</strong> Use text, video, and Python / .NET examples to build tools, memory, planning, RAG, Multi-Agent systems, and deployment.</div></td><td><div data-field="limits"><strong>Certificate / limitations:</strong> No Certificate of Completion; the current examples lean toward Microsoft Agent Framework and Foundry.</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://github.com/datawhalechina/hello-agents">Datawhale — Hello-Agents</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>Language and cost:</strong> Simplified Chinese and English; free to read under CC BY-NC-SA 4.0</div><div data-field="outcome"><strong>Learn or build:</strong> Go from Agent principles and classic patterns to RAG, memory, Multi-Agent, MCP, and complete projects.</div></td><td><div data-field="limits"><strong>Certificate / limitations:</strong> No Certificate of Completion; there are many chapters, so choose based on your own question—you do not need to read them all at once.</div></td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle" width="144">Build and ship</th><td><div data-field="entry"><strong><a href="https://www.deeplearning.ai/courses/agentic-ai">DeepLearning.AI — Agentic AI</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>Language and cost:</strong> English; videos are free to audit</div><div data-field="outcome"><strong>Learn or build:</strong> Build reflection, tool use, planning, Multi-Agent systems, error analysis, and component Eval from scratch.</div></td><td><div data-field="limits"><strong>Certificate / limitations:</strong> Quizzes, graded assignments, and the certificate require Pro; free auditing does not include a certificate.</div></td></tr>
@@ -116,9 +118,9 @@ Lin will book a room.
 
 Check Lin’s row. **The room booking should say “TBD”.** If the assistant wrote Friday, ask which sentence gave that deadline.
 
-**Using an assistant**　Keep the notes, the list and your corrections. In [A2](../tracks/cli/A2-cli-workflow.en.md), try the same steps with another notice.
+**Using an assistant**　Keep the notes, the list and your corrections. In [A3](../branches/for-everyday-users.en.md#make-a-skill), turn the steps into a Skill and try it on another message.
 
-**Building an agent**　Save your code or a demo. Connect a tool in [Stage 3](../stages/03-tool-use-and-hello-agent.en.md), plan the steps in [Stage 4](../stages/04-agent-frameworks.en.md) and use an evaluation (Eval) in [Stage 7](../stages/07-multi-agent-production.en.md) to check for invented deadlines.
+**Building an agent**　Save your code or a demo. Connect a tool in [C1](../stages/03-tool-use-and-hello-agent.en.md), plan the steps in [C3](../stages/04-agent-frameworks.en.md) and use an evaluation (Eval) in [C4](../stages/07-multi-agent-production.en.md) to check for invented deadlines.
 
 <details markdown="1">
 <summary>📜 Expand: What does a certificate actually prove?</summary>

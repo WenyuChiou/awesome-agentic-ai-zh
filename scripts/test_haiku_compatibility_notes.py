@@ -11,6 +11,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 BASES = ("examples/README", "stages/02-prompt-engineering", "stages/03-tool-use-and-hello-agent")
 LOCALES = ("", ".en", ".zh-Hans")
+CLOUD = {"": "雲端版", ".en": "cloud version", ".zh-Hans": "云端版"}
 GUIDE = "https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide"
 EXPECTED_MODELS = {'examples/stage-1/04-cross-provider/starter.py': ['claude-haiku-4-5'],
  'examples/stage-1/05-error-handling/starter_anthropic.py': ['claude-haiku-4-5'],
@@ -53,18 +54,18 @@ def test_compatibility_notice_is_visible_and_actionable(base: str, locale: str) 
         blocks = re.findall(r"<details\b[^>]*>.*?</details>", text, flags=re.S)
         migration = next(block for block in blocks if GUIDE in block)
         assert not re.search(r"<details[^>]*\sopen(?:\s|>)", migration)
-        notice = next(line for line in migration.splitlines() if GUIDE in line)
+        notice = migration
     elif base == "stages/03-tool-use-and-hello-agent":
         cloud_start = re.search(
-            r'<details markdown="1">\s*<summary>Path B[^<]*Anthropic', text
+            rf'<details markdown="1">\s*<summary>{CLOUD[locale]}[^<]*Anthropic', text, flags=re.I
         )
         assert cloud_start, "the first cloud exercise must be available"
         before_cloud = text[:cloud_start.start()].rstrip().splitlines()[-1]
         assert before_cloud.startswith("> **")
-        assert all(term in before_cloud for term in ("Haiku 4.5", "Haiku 5.5", "Path B"))
+        assert all(term in before_cloud for term in ("Haiku 4.5", "Haiku 5.5", CLOUD[locale]))
         cloud = text[cloud_start.start():].split("</details>", 1)[0]
-        notice = next(line for line in cloud.splitlines() if GUIDE in line)
-        assert cloud.index(GUIDE) < cloud.index("```python")
+        notice = cloud[:cloud.index("```python")]
+        assert GUIDE in notice
     else:
         # Stage 2 opens with a single copyable itinerary before the support cases.
         # The visible cost reminder leads directly to the optional Python examples.
@@ -73,22 +74,23 @@ def test_compatibility_notice_is_visible_and_actionable(base: str, locale: str) 
         before = practice[:start]
         assert before.count("```text") == 1 and "tokyo-practice" in text[:text.index("### ")]
         reminder = before.rstrip().splitlines()[-1]
-        assert all(term in reminder for term in ("`$0`", "`$0.05`", "Haiku 4.5", "Haiku 5.5", "Path B"))
+        assert all(term in reminder for term in ("`$0`", "`$0.05`", "Haiku 4.5", "Haiku 5.5"))
+        assert CLOUD[locale] in reminder.lower()
         code = practice[start:].split("</details>", 1)[0]
-        cloud = code.split("**Path B — Anthropic**", 1)[1]
+        cloud = re.split(rf"\*\*{CLOUD[locale]} — Anthropic\*\*", code, maxsplit=1, flags=re.I)[1]
         assert "```python" in cloud and GUIDE not in cloud
         after_code = practice[start:].split("</details>", 1)[1].lstrip()
         assert after_code.startswith('<details markdown="1">')
         migration = after_code.split("</details>", 1)[0]
-        notice = next(line for line in migration.splitlines() if GUIDE in line)
-        assert GUIDE not in visible
+        notice = migration
+        assert GUIDE in notice and GUIDE not in visible
     for term in ("Haiku 4.5", "claude-haiku-5-5", "adaptive thinking", 'type == "text"',
                  "temperature", "top_p", "top_k", "tokens"):
         assert term in notice
     semantic_terms = {
-        "": ("相容性基準", "不代表最新或最低價", "不能只換 model ID", "重新計算", "原樣保留", "只追加歷史", "離線測試"),
-        ".en": ("compatibility baseline", "rather than claiming the latest or lowest-price", "changing only the model ID is insufficient", "recount", "unchanged", "append-only", "offline tests"),
-        ".zh-Hans": ("兼容性基准", "不代表最新或最低价", "不能只换 model ID", "重新计算", "原样保留", "只追加历史", "离线测试"),
+        "": ("相容性基準", "不代表最新或最低價", "不能只換 ID", "重新計算", "原樣保留", "歷史只往後加", "離線測試"),
+        ".en": ("compatibility baseline", "not the latest or the cheapest", "changing only the ID is not enough", "Recount", "unchanged", "only add to the history", "offline tests"),
+        ".zh-Hans": ("兼容性基准", "不代表最新或最低价", "不能只换 ID", "重新计算", "原样保留", "历史只往后加", "离线测试"),
     }
     assert all(term in notice for term in semantic_terms[locale])
     assert text.count(GUIDE) == 1

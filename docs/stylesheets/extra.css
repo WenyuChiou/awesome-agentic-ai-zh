@@ -3,7 +3,7 @@
    this refines brand color, the home hero, grid cards, and tables. */
 
 /* ---- One palette for the cover, the lessons and the navigation ----
-   Warm paper, green for Track A and links, clay for Track B.
+   Warm paper, blue for Track A, green for Track B and links, clay for Track C.
    The scheme and primary attributes together outrank Material's indigo. */
 body[data-md-color-scheme][data-md-color-primary] {
   --aaz-paper: #faf6ec;
@@ -15,11 +15,14 @@ body[data-md-color-scheme][data-md-color-primary] {
   --aaz-link-strong: #1f4a3e;
   --aaz-line: #dadccd;
   --aaz-rail: #84897a;
-  --aaz-track-a: #ebf3ec;
-  --aaz-track-a-edge: #c6dbcd;
-  --aaz-track-b: #faeee5;
-  --aaz-track-b-edge: #ebd0c3;
-  --aaz-track-b-ink: #8a4b3c;
+  --aaz-track-a: #e9f1fa;
+  --aaz-track-a-edge: #c3d6ea;
+  --aaz-track-a-ink: #24588c;
+  --aaz-track-b: #ebf3ec;
+  --aaz-track-b-edge: #c6dbcd;
+  --aaz-track-c: #faeee5;
+  --aaz-track-c-edge: #ebd0c3;
+  --aaz-track-c-ink: #8a4b3c;
   --aaz-code: #f1ecdf;
 
   --aaz-button: var(--aaz-link);
@@ -27,7 +30,7 @@ body[data-md-color-scheme][data-md-color-primary] {
   --aaz-nav-paper: var(--aaz-card);
   --aaz-nav-border: var(--aaz-line);
   --aaz-nav-ink: var(--aaz-ink);
-  --aaz-nav-active: var(--aaz-track-a);
+  --aaz-nav-active: var(--aaz-track-b);
   --aaz-nav-accent: var(--aaz-link);
 
   --md-default-bg-color: var(--aaz-paper);
@@ -45,10 +48,17 @@ body[data-md-color-scheme][data-md-color-primary] {
   --md-code-bg-color: var(--aaz-code);
   --md-code-bg-color--light: color-mix(in srgb, var(--aaz-code) 70%, transparent);
   --md-code-bg-color--lighter: color-mix(in srgb, var(--aaz-code) 30%, transparent);
+  /* Material picks these for a white or black page. Here each one stays readable (4.5:1). */
+  --md-code-hl-number-color: #c22020;
+  --md-code-hl-special-color: #c00f4a;
+  --md-code-hl-function-color: #963aa7;
+  --md-code-hl-constant-color: #5d48c9;
+  --md-code-hl-keyword-color: #3461b5;
+  --md-code-hl-string-color: #1a6f45;
   --md-typeset-color: var(--aaz-ink);
   --md-typeset-a-color: var(--aaz-link);
   --md-typeset-table-color: var(--aaz-line);
-  --md-typeset-table-color--light: color-mix(in srgb, var(--aaz-track-a) 45%, transparent);
+  --md-typeset-table-color--light: color-mix(in srgb, var(--aaz-track-b) 45%, transparent);
   --md-admonition-bg-color: var(--aaz-card);
   --md-admonition-fg-color: var(--aaz-ink);
   --md-footer-bg-color: var(--aaz-code);
@@ -70,13 +80,22 @@ body[data-md-color-scheme][data-md-color-primary] {
     --aaz-link-strong: #bfe0d0;
     --aaz-line: #3d4a43;
     --aaz-rail: #87958b;
-    --aaz-track-a: #263d36;
-    --aaz-track-a-edge: #3f6156;
-    --aaz-track-b: #3b2e2a;
-    --aaz-track-b-edge: #664b42;
-    --aaz-track-b-ink: #e0a898;
+    --aaz-track-a: #24344a;
+    --aaz-track-a-edge: #41597a;
+    --aaz-track-a-ink: #a6c8ee;
+    --aaz-track-b: #263d36;
+    --aaz-track-b-edge: #3f6156;
+    --aaz-track-c: #3b2e2a;
+    --aaz-track-c-edge: #664b42;
+    --aaz-track-c-ink: #e0a898;
     --aaz-button-ink: #1e2421;
     --aaz-code: #2b342f;
+    --md-code-hl-number-color: #ec8073;
+    --md-code-hl-special-color: #f47ba3;
+    --md-code-hl-function-color: #d68fe3;
+    --md-code-hl-constant-color: #a79aeb;
+    --md-code-hl-keyword-color: #7ba0e6;
+    --md-code-hl-string-color: #3dbd7e;
     --md-primary-bg-color: #1e2421;
     --md-accent-bg-color: #1e2421;
   }
@@ -93,22 +112,58 @@ body[data-md-color-scheme][data-md-color-primary] {
     line-height: 1.8;
   }
 }
-/* Full-width tables and figures stay wide. Only running text is measured. */
-.md-typeset.md-content__inner > :is(p:not([align], :has(> img:not(.course-symbol))), ul, ol, blockquote) {
+/* Full-width tables, figures and cards stay wide. Only running text is measured. */
+:is(.md-typeset.md-content__inner, .md-typeset .aaz-fold__body) > :is(
+  p:not([align], .aaz-fold-tools, :has(> img:not(.course-symbol))), ul:not(.aaz-route-list), ol, blockquote
+) {
   max-inline-size: 44em;
 }
 
+/* A last line that holds a single Chinese character reads like a mistake. */
+.md-typeset :is(p, li, td, dd, dt) { text-wrap: pretty; }
+.md-typeset :is(h1, h2, h3, h4, th, summary, figcaption) { text-wrap: balance; }
+
+/* Chinese headings break after a comma or a space, not in the middle of a word. */
 .md-content__inner :is(h1, h2, h3, h4) {
   color: var(--aaz-heading);
   letter-spacing: 0;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+.md-content__inner :is(h1, h2, h3, h4) a { word-break: inherit; }
+.md-content__inner summary { overflow-wrap: anywhere; word-break: keep-all; }
+/* A name such as Claude Code stays on one line in a heading. */
+.md-typeset .aaz-name { white-space: nowrap; }
+@media (max-width: 340px) {
+  /* The smallest screens hold about eight characters. Break a title evenly there,
+     rather than leave one character, or half an English word, on the last line. */
+  .md-content__inner :is(h1, h2, h3, h4, summary) { overflow-wrap: break-word; word-break: normal; }
+  .md-typeset .aaz-name { white-space: normal; }
+}
+
+/* The picture sits beside the title, so a second line starts under the first word. */
+.md-content__inner :is(h2, h3):has(> :is(.aaz-section-glyph, .aaz-section-mark, img.course-symbol):first-child) {
+  padding-inline-start: 1.65em;
+  position: relative;
+}
+.md-content__inner :is(h2, h3) > .aaz-section-mark:first-child { inset-inline-start: 0; position: absolute; }
+.md-content__inner :is(h2, h3) > :is(.aaz-section-glyph, img.course-symbol):first-child {
+  inset-block-start: .06em;
+  inset-inline-start: 0;
+  position: absolute;
 }
 .md-content__inner h1 {
+  /* Browsers only balance a title that is not wrapping around the edit button. */
+  display: flow-root;
   font-size: clamp(1.4rem, 1.15rem + 1.2vw, 1.8rem);
   font-weight: 750;
   line-height: 1.3;
   margin-block-end: 1.1rem;
-  text-wrap: balance;
 }
+/* The project page opens with the animated map, so its title needs air above and the centering below.
+   Its ¶ link would only repeat the page address, and it pushes a 375 px screen sideways. */
+.md-typeset .aaz-banner + h1 { margin-block-start: 1.6rem; text-align: center; }
+.md-typeset .aaz-banner + h1 > .headerlink { display: none; }
 .md-content__inner h2 {
   font-size: clamp(1.1rem, 1rem + .5vw, 1.3rem);
   font-weight: 700;
@@ -123,8 +178,9 @@ body[data-md-color-scheme][data-md-color-primary] {
 }
 
 /* Links in running text are recognizable without relying on color.
-   Navigation cards and image links keep their own treatment. */
-.md-content__inner :where(p, li) :where(a:not([class], :has(> img, > picture, > span))) {
+   Navigation cards and image links keep their own treatment. A span that only
+   keeps a few words on one line does not make a card. */
+.md-content__inner :where(p, li) :where(a:not([class], :has(> img, > picture, > span:not(.aaz-whole, .aaz-name, .aaz-code-word, .aaz-date)))) {
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
   text-decoration-thickness: 1px;
@@ -135,7 +191,7 @@ body[data-md-color-scheme][data-md-color-primary] {
 
 .md-typeset.md-content__inner blockquote {
   background: var(--aaz-nav-active);
-  border-inline-start: 3px solid var(--aaz-track-a-edge);
+  border-inline-start: 3px solid var(--aaz-track-b-edge);
   border-radius: 0 .4rem .4rem 0;
   color: var(--aaz-ink);
   padding: .7rem .9rem;
@@ -160,7 +216,7 @@ body :is(.md-header, .md-tabs) {
   opacity: 1;
   padding-inline: .32rem;
 }
-.md-tabs .md-tabs__link:hover { border-block-end-color: var(--aaz-track-a-edge); }
+.md-tabs .md-tabs__link:hover { border-block-end-color: var(--aaz-track-b-edge); }
 .md-tabs .md-tabs__item--active .md-tabs__link {
   border-block-end-color: var(--aaz-nav-accent);
   color: var(--aaz-link);
@@ -246,7 +302,7 @@ body :is(.md-header, .md-tabs) {
   padding-inline-start: .3rem;
 }
 /* A subsection keeps its parent heading in view of the reader. */
-.md-sidebar--secondary .md-nav__item:has(> .md-nav .md-nav__link--active) > .md-nav__link {
+.md-sidebar--secondary .md-nav__item:has(> .md-nav .md-nav__link--active:not([data-closed])) > .md-nav__link {
   color: var(--aaz-ink);
   font-weight: 600;
 }
@@ -254,6 +310,19 @@ body :is(.md-header, .md-tabs) {
   border-inline-start-color: var(--aaz-nav-accent);
   color: var(--aaz-link);
   font-weight: 650;
+}
+/* Never point at a title that sits inside a closed section. */
+.md-sidebar--secondary .md-nav__item .md-nav__link--active[data-closed] {
+  border-inline-start-color: transparent;
+  color: var(--aaz-muted);
+  font-weight: inherit;
+}
+/* Phones and tablets show the same list inside the menu. */
+.md-sidebar--primary .md-nav--primary .md-nav--secondary .md-nav__link--active[data-closed] {
+  background: none;
+  border-inline-start-color: transparent;
+  color: inherit;
+  font-weight: inherit;
 }
 
 /* The previous and next lesson read as two places to continue. */
@@ -274,7 +343,7 @@ body :is(.md-header, .md-tabs) {
   color: var(--aaz-link);
   opacity: 1;
 }
-.md-footer__title { margin-block-end: 0; white-space: normal; }
+.md-footer__title { margin-block-end: 0; overflow-wrap: anywhere; text-wrap: balance; white-space: normal; word-break: keep-all; }
 .md-footer__direction { color: var(--aaz-muted); opacity: 1; }
 
 .md-typeset .aaz-quick-guide {
@@ -292,7 +361,7 @@ body :is(.md-header, .md-tabs) {
   list-style: none;
   margin: .35rem 0 0;
 }
-.md-typeset .aaz-quick-guide li { margin: 0; }
+.md-typeset .aaz-quick-guide ul > li { margin: 0; }
 .md-typeset .aaz-quick-guide a {
   align-items: center;
   display: inline-flex;
@@ -331,10 +400,6 @@ body :is(.md-header, .md-tabs) {
 .aaz-glyph--everyday-users { background-image: url("../../resources/ui/course/everyday-users.webp"); }
 .aaz-glyph--check { background-image: url("../../resources/ui/course/check.webp"); }
 .aaz-glyph--key { background-image: url("../../resources/ui/course/key.webp"); }
-.md-typeset .aaz-glyph--ecosystem {
-  background-image: url("../../resources/ui/brands/claude.svg");
-}
-
 .md-typeset .aaz-section-glyph,
 .md-typeset img.course-symbol {
   --aaz-glyph-size: 1.28em;
@@ -342,14 +407,6 @@ body :is(.md-header, .md-tabs) {
   inline-size: var(--aaz-glyph-size);
   margin-inline-end: .08em;
   vertical-align: -.26em;
-}
-
-.md-typeset summary:has(> .aaz-section-glyph, > .course-symbol) {
-  padding-inline-start: .65rem;
-}
-
-.md-typeset summary:has(> .aaz-section-glyph, > .course-symbol)::before {
-  display: none;
 }
 
 /* The drawings have dark outlines. A scrap of light paper keeps them legible. */
@@ -417,70 +474,7 @@ body :is(.md-header, .md-tabs) {
   .md-typeset h1 > .aaz-chapter-subtitle { font-size: .8rem; }
 }
 
-/* Give the Skills chapter a recognizable cover within the reader layout. */
-.md-content__inner:has(> .aaz-stage-cover) {
-  position: relative;
-}
-
-.md-content__inner:has(> .aaz-stage-cover) > .md-content__button {
-  inset-block-start: 0;
-  transform: translateY(-25%);
-  inset-inline-end: .35rem;
-  margin: 0;
-  position: absolute;
-  z-index: 1;
-}
-
-.md-typeset .aaz-stage-cover {
-  align-items: center;
-  background: var(--aaz-nav-paper);
-  border: 1px solid var(--aaz-nav-border);
-  border-block-start: 3px solid var(--aaz-nav-accent);
-  border-radius: .5rem;
-  color: var(--aaz-nav-ink);
-  column-gap: clamp(.4rem, 2vw, 1rem);
-  display: grid;
-  grid-template: "title art" "lead art" "links art" / minmax(0, 1fr) minmax(5rem, 24%);
-  margin-block: 0 1.45rem;
-  padding: clamp(.8rem, 2.7vw, 1.55rem);
-  padding-inline-end: max(1.55rem, 2.7vw);
-  row-gap: .65rem;
-}
-
-.md-typeset .aaz-stage-cover > h1 {
-  color: inherit;
-  font-size: clamp(1.35rem, 3.6vw, 1.95rem);
-  font-weight: 720;
-  grid-area: title;
-  letter-spacing: normal;
-  line-height: 1.2;
-  margin: 0;
-  min-block-size: auto;
-  padding: 0;
-  word-break: keep-all;
-}
-
-.aaz-stage-cover > h1 > .aaz-title-glyph { display: none; }
-
-.aaz-stage-cover__number {
-  display: block;
-  font-size: .65rem;
-  font-weight: 750;
-  letter-spacing: .085em;
-  margin-block-end: .25rem;
-  text-transform: uppercase;
-}
-
-.aaz-stage-cover__rating {
-  display: inline-block;
-  font-size: .62rem;
-  margin-inline-start: .15rem;
-  vertical-align: baseline;
-  white-space: nowrap;
-}
-
-.aaz-title-separator,
-.aaz-stage-cover__sr-only {
+.aaz-title-separator {
   block-size: 1px;
   clip-path: inset(50%);
   inline-size: 1px;
@@ -489,91 +483,28 @@ body :is(.md-header, .md-tabs) {
   white-space: nowrap;
 }
 
-.md-typeset .aaz-stage-cover > p {
-  grid-area: lead;
-  margin: 0;
-}
-
-.md-typeset .aaz-stage-cover__art {
-  grid-area: art;
-  inline-size: 100%;
-  max-inline-size: 8rem;
-  justify-self: center;
-}
-
-.aaz-stage-cover__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .4rem;
-  grid-area: links;
-}
-
-.md-typeset .aaz-stage-cover__links > a {
-  align-items: center;
-  background: var(--aaz-nav-active);
-  border: 1px solid var(--aaz-nav-accent);
-  border-radius: .28rem;
-  color: var(--aaz-nav-ink);
-  display: inline-flex;
-  font-size: .72rem;
-  font-weight: 680;
-  min-block-size: 44px;
-  padding: .24rem .65rem;
-}
-
-.md-typeset .aaz-stage-cover__links > a + a {
-  background: transparent;
-  border-color: var(--aaz-nav-border);
-}
-
-.md-typeset .aaz-stage-cover__links > a:is(:hover, :focus-visible) {
-  border-color: var(--aaz-nav-ink);
-  text-decoration: underline;
-}
-
-.md-typeset .aaz-stage-cover__links > a:focus-visible {
-  outline: 2px solid var(--aaz-nav-ink);
-  outline-offset: 2px;
-}
-
-.md-typeset:has(> .aaz-stage-cover) > h3:target {
-  border-inline-start: 3px solid var(--aaz-nav-accent);
-  padding-inline-start: .45rem;
-  scroll-margin-block-start: 5.5rem;
-}
-
-@media (max-width: 36rem) {
-  .md-typeset .aaz-stage-cover {
-    grid-template: "title art" "lead lead" "links links" / minmax(0, 1fr) clamp(3.2rem, 18vw, 4.5rem);
-    padding-inline-end: .8rem;
-    padding-block-start: 1rem;
-  }
-}
-
-/* Unaltered assets from antigravity.google/press and openai.com/brand/. */
-.md-typeset .aaz-brand-links {
+/* Marks from antigravity.google/press and openai.com/brand/. The OpenAI file has a smaller empty margin. */
+.md-typeset ul.aaz-brand-links[role="list"] {
   display: grid;
-  gap: .55rem;
+  gap: .45rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   list-style: none;
   margin: .8rem 0 1.2rem;
+  max-inline-size: none;
   padding: 0;
 }
 
-.md-typeset .aaz-brand-links > li {
+.md-typeset ul.aaz-brand-links[role="list"] > li {
   background: var(--aaz-nav-paper);
   border: 1px solid var(--aaz-nav-border);
   border-radius: .32rem;
+  line-height: 1.55;
   margin: 0;
-  padding: .3rem .65rem;
+  padding: .5rem .65rem;
 }
 
-.md-typeset .aaz-brand-links a {
-  align-items: center;
-  display: inline-flex;
-  gap: .35rem;
-  min-block-size: 44px;
-  vertical-align: middle;
-}
+.md-typeset .aaz-brand-links :is(.aaz-brand-icon, .aaz-brand-openai) { vertical-align: -.35em; }
+.md-typeset .aaz-brand-links .aaz-brand-openai { block-size: 24px; inline-size: 24px; overflow: hidden; }
 
 .md-typeset .aaz-brand-icon {
   block-size: 24px;
@@ -621,7 +552,6 @@ body :is(.md-header, .md-tabs) {
 
 /* The cover reads in one line: what this is, which route, the map, then the terms. */
 .md-typeset .aaz-start {
-  border-block-end: 1px solid var(--aaz-line);
   padding-block: clamp(.7rem, 2.6vw, 2rem) clamp(.8rem, 2vw, 1.2rem);
 }
 
@@ -708,6 +638,11 @@ body :is(.md-header, .md-tabs) {
   border-color: var(--aaz-track-b-edge);
 }
 
+.md-typeset :is(.aaz-map-lane-c, .aaz-next-c) {
+  background: var(--aaz-track-c);
+  border-color: var(--aaz-track-c-edge);
+}
+
 .md-typeset .aaz-map-track {
   align-items: center;
   color: var(--aaz-ink);
@@ -720,7 +655,8 @@ body :is(.md-header, .md-tabs) {
 }
 
 .md-typeset .aaz-map-track strong { color: var(--aaz-link); font-size: .9rem; }
-.md-typeset .aaz-map-lane-b .aaz-map-track strong { color: var(--aaz-track-b-ink); }
+.md-typeset .aaz-map-lane-a .aaz-map-track strong { color: var(--aaz-track-a-ink); }
+.md-typeset .aaz-map-lane-c .aaz-map-track strong { color: var(--aaz-track-c-ink); }
 .md-typeset .aaz-map-track:hover strong { text-decoration: underline; }
 
 .aaz-map-letter {
@@ -730,7 +666,8 @@ body :is(.md-header, .md-tabs) {
   white-space: nowrap;
 }
 
-.aaz-map-lane-b .aaz-map-letter { color: var(--aaz-track-b-ink); }
+.aaz-map-lane-a .aaz-map-letter { color: var(--aaz-track-a-ink); }
+.aaz-map-lane-c .aaz-map-letter { color: var(--aaz-track-c-ink); }
 .aaz-map-arrow { color: var(--aaz-muted); }
 
 .md-typeset .aaz-start .aaz-map-stops {
@@ -749,13 +686,24 @@ body :is(.md-header, .md-tabs) {
   min-inline-size: 0;
 }
 
-/* Wrap the longest route evenly when seven touch targets cannot fit. */
-@media (width < 420px) {
-  .md-typeset .aaz-start .aaz-map-lane-b .aaz-map-stops {
-    grid-auto-flow: row;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
+/* A stop needs room for its code and name, so a long route wraps to a second row. */
+.md-typeset .aaz-start .aaz-map-lane .aaz-map-stops {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(auto-fit, minmax(3.55rem, 1fr));
 }
+.md-typeset .aaz-map-lane .aaz-map-stops a {
+  justify-content: start;
+  overflow-wrap: anywhere;
+  padding-block: .4rem;
+  text-wrap: balance;
+  word-break: keep-all;
+}
+.md-typeset .aaz-map-lane .aaz-map-number {
+  display: block;
+  font-size: .65rem;
+}
+.md-typeset .aaz-map-lane-a .aaz-map-number { color: var(--aaz-track-a-ink); }
+.md-typeset .aaz-map-lane-c .aaz-map-number { color: var(--aaz-track-c-ink); }
 
 .md-typeset .aaz-map-stops a {
   align-items: center;
@@ -809,7 +757,7 @@ body :is(.md-header, .md-tabs) {
 /* A dashed edge marks the optional stops on each track. */
 .md-typeset .aaz-map-stops .aaz-map-reading { border: 1px dashed var(--aaz-rail); }
 
-/* Trace the common steps once, then both alternatives in parallel.
+/* Trace the common steps once, then all three routes in parallel.
    Only the illustrations move. Text and touch targets stay in place. */
 @media (prefers-reduced-motion: no-preference) {
   @keyframes aaz-map-step {
@@ -848,42 +796,43 @@ body :is(.md-header, .md-tabs) {
   margin: .45rem 0 0;
 }
 
-/* Title and purpose on the left, both routes on the right. */
+/* Title and purpose on the left, the three routes on the right. */
 @media (min-width: 48rem) {
   .md-typeset .aaz-intro {
     column-gap: clamp(1.4rem, 5vw, 3.5rem);
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(16rem, 42%);
-    grid-template-rows: auto auto auto 1fr;
+    grid-template-rows: auto auto auto auto 1fr;
   }
 
   .md-typeset .aaz-intro > :is(h1, p, .aaz-project-id) { grid-column: 1; }
 
-  /* Let the two routes and the two smaller links take separate places. */
+  /* Routes on the right; the weekly hours, then the two smaller links, on the left. */
   .md-typeset .aaz-intro .aaz-start-actions { display: contents; }
   .md-typeset .aaz-intro .aaz-start-actions > p:first-child {
     align-self: center;
-    grid-area: 1 / 2 / 5 / 3;
+    grid-area: 1 / 2 / 6 / 3;
     margin-block: 1.4rem 0;
   }
-  .md-typeset .aaz-intro .aaz-start-actions > p + p {
+  .md-typeset .aaz-intro .aaz-start-actions > p:nth-child(2) { grid-area: 4 / 1; }
+  .md-typeset .aaz-intro .aaz-start-actions > p:nth-child(3) {
     align-self: start;
-    grid-area: 4 / 1;
-    margin: 0;
+    grid-area: 5 / 1;
   }
 }
 
-@media (min-width: 52rem) {
+@media (min-width: 68rem) {
   .md-typeset .aaz-map-tracks {
     --aaz-branch-gap: .7rem;
     gap: var(--aaz-branch-gap) .75rem;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     padding-block-start: var(--aaz-branch-gap);
   }
 
   .md-typeset .aaz-map-tracks h2 { grid-area: 1 / 1 / 2 / -1; }
   .md-typeset .aaz-map-tracks .aaz-map-lane-a { grid-area: 2 / 1; }
   .md-typeset .aaz-map-tracks .aaz-map-lane-b { grid-area: 2 / 2; }
+  .md-typeset .aaz-map-tracks .aaz-map-lane-c { grid-area: 2 / 3; }
 
   .md-typeset .aaz-map-tracks::before {
     background: var(--aaz-rail);
@@ -891,7 +840,7 @@ body :is(.md-header, .md-tabs) {
     grid-area: 1 / 1 / 2 / -1;
     inline-size: 1px;
     justify-self: center;
-    margin-block-start: calc(-1 * var(--aaz-branch-gap));
+    margin-block: calc(-1 * var(--aaz-branch-gap));
     pointer-events: none;
   }
 
@@ -902,14 +851,14 @@ body :is(.md-header, .md-tabs) {
     block-size: var(--aaz-branch-gap);
     content: "";
     grid-area: 2 / 1 / 3 / -1;
-    inline-size: 50%;
+    inline-size: calc((200% + 1.5rem) / 3);
     justify-self: center;
     margin-block-start: calc(-1 * var(--aaz-branch-gap));
     pointer-events: none;
   }
 }
 
-/* Seven stops need the wider card before the sheet can take a full margin. */
+/* Six stops need the wider card before the sheet can take a full margin. */
 @media (min-width: 62rem) {
   .md-typeset :is(.aaz-map-foundation, .aaz-map-lane) { padding: .7rem .9rem .8rem; }
 }
@@ -941,16 +890,16 @@ body :is(.md-header, .md-tabs) {
   text-decoration: none;
 }
 
-/* The two home page choices use the colors of their routes on the map. */
+/* The three home page choices use the colors of their routes on the map. */
 .md-typeset .aaz-intro .aaz-start-actions > p:first-child {
   align-items: stretch;
   display: grid;
   gap: .6rem;
 }
 
-.md-typeset .aaz-intro .aaz-start-actions :is(.aaz-primary, .aaz-build) {
-  background: var(--aaz-track-a);
-  border: 1px solid var(--aaz-track-a-edge);
+.md-typeset .aaz-intro .aaz-start-actions :is(.aaz-primary, .aaz-coding, .aaz-build) {
+  background: var(--aaz-track-b);
+  border: 1px solid var(--aaz-track-b-edge);
   border-radius: .5rem;
   color: var(--aaz-link);
   column-gap: clamp(.6rem, 2vw, 1rem);
@@ -962,12 +911,17 @@ body :is(.md-header, .md-tabs) {
   text-decoration: none;
 }
 
-.md-typeset .aaz-intro .aaz-start-actions .aaz-build {
-  background: var(--aaz-track-b);
-  border-color: var(--aaz-track-b-edge);
-  color: var(--aaz-track-b-ink);
+.md-typeset .aaz-intro .aaz-start-actions .aaz-primary {
+  background: var(--aaz-track-a);
+  border-color: var(--aaz-track-a-edge);
+  color: var(--aaz-track-a-ink);
 }
-.md-typeset .aaz-intro .aaz-start-actions :is(.aaz-primary, .aaz-build):hover {
+.md-typeset .aaz-intro .aaz-start-actions .aaz-build {
+  background: var(--aaz-track-c);
+  border-color: var(--aaz-track-c-edge);
+  color: var(--aaz-track-c-ink);
+}
+.md-typeset .aaz-intro .aaz-start-actions :is(.aaz-primary, .aaz-coding, .aaz-build):hover {
   border-color: currentColor;
   text-decoration: none;
 }
@@ -985,7 +939,10 @@ body :is(.md-header, .md-tabs) {
   font-size: .75rem;
   line-height: 1.55;
   margin-block-start: .15rem;
-  text-wrap: pretty;
+  /* Chinese breaks after a comma here, never inside a word. */
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  word-break: keep-all;
 }
 .md-typeset .aaz-start-actions .aaz-map-arrow {
   color: inherit;
@@ -996,9 +953,17 @@ body :is(.md-header, .md-tabs) {
   .md-typeset .aaz-start-actions a:hover .aaz-map-arrow { transform: translateX(3px); }
 }
 
-.md-typeset .aaz-intro .aaz-start-actions > p + p {
+.md-typeset .aaz-intro .aaz-start-actions > p:nth-child(2) {
+  color: var(--aaz-muted);
+  display: block;
+  font-size: .8rem;
+  line-height: 1.65;
+  margin-block-start: .6rem;
+  text-wrap: balance;
+}
+.md-typeset .aaz-intro .aaz-start-actions > p:nth-child(3) {
   gap: 0 1.4rem;
-  margin-block-start: .3rem;
+  margin-block-start: .1rem;
 }
 .md-typeset .aaz-intro .aaz-start-actions > p + p a {
   font-size: .75rem;
@@ -1016,23 +981,23 @@ body :is(.md-header, .md-tabs) {
   gap: .75rem;
   margin-block: 1rem;
 }
-.md-typeset :is(.aaz-next-a, .aaz-next-b) {
+.md-typeset :is(.aaz-next-a, .aaz-next-b, .aaz-next-c) {
   border-radius: .6rem;
   border-style: solid;
   border-width: 1px;
   min-inline-size: 0;
   padding: .9rem 1rem;
 }
-.md-typeset :is(.aaz-next-a, .aaz-next-b) > p {
+.md-typeset :is(.aaz-next-a, .aaz-next-b, .aaz-next-c) > p {
   font-size: .8rem;
   line-height: 1.7;
   margin: 0;
 }
-.md-typeset :is(.aaz-next-a, .aaz-next-b) > p + p { margin-block-start: .65rem; }
+.md-typeset :is(.aaz-next-a, .aaz-next-b, .aaz-next-c) > p + p { margin-block-start: .65rem; }
 @media (min-width: 52rem) {
   .md-typeset .aaz-next-steps {
     align-items: start;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -1052,7 +1017,9 @@ body :is(.md-header, .md-tabs) {
 .md-typeset .aaz-landing > p {
   margin: 0 0 .8rem;
   max-inline-size: 44em;
+  text-wrap: pretty;
 }
+.md-typeset .aaz-landing p > a[href$="#role-exercises"] { white-space: nowrap; }
 
 .md-typeset .aaz-landing .aaz-route-list {
   display: grid;
@@ -1100,6 +1067,16 @@ body :is(.md-header, .md-tabs) {
 
 .md-typeset .aaz-landing .aaz-catalog { gap: .6rem; }
 
+/* Every chapter card starts with the icon its stop has on the roadmap. */
+.md-typeset .aaz-catalog .aaz-route-link { grid-template-columns: auto minmax(0, 1fr) auto; }
+.md-typeset .aaz-catalog .aaz-glyph {
+  --aaz-glyph-size: clamp(1.8rem, 5vw, 2.2rem);
+  align-self: center;
+  grid-area: 1 / 1 / 4 / 2;
+}
+.aaz-catalog :is(.aaz-route-label, .aaz-route-title, .aaz-route-result) { grid-column: 2; }
+.aaz-catalog .aaz-route-arrow { grid-area: 1 / 3 / 4 / 4; }
+
 .md-typeset .aaz-role-links ul {
   display: grid;
   gap: .45rem;
@@ -1137,7 +1114,9 @@ body :is(.md-header, .md-tabs) {
   font-weight: 400;
   line-height: 1.45;
   margin-block-start: .15rem;
-  text-wrap: pretty;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  word-break: keep-all;
 }
 
 @media (min-width: 54rem) {
@@ -1303,44 +1282,18 @@ body :is(.md-header, .md-tabs) {
     .model-views .model-card { display: none; order: 2; }
     .model-views label:has(:checked) + .model-card { display: block; }
     .model-views:has(input:checked:not([value="0"])) + .aaz-diagram__image-link { display: none; }
+    .aaz-diagram:has(.model-views input:checked:not([value="0"])) .aaz-diagram__swipe { display: none; }
   }
 }
 
-.aaz-research-steps { display: none; }
-.md-typeset .aaz-diagram:has(.aaz-research-steps) {
-  max-width: 29rem;
-  margin: 1rem auto 0;
-}
-.md-typeset .aaz-diagram:has(.aaz-research-steps) img {
-  aspect-ratio: 2.54;
-  object-fit: cover;
-  object-position: 50% 61%;
-}
-@media (max-width: 600px) {
-  .md-typeset .aaz-diagram__image-link:has(.aaz-research-steps) {
-    background: #fcf9f3;
-    color: #20364b;
-    overflow: hidden;
-    padding-block: .55rem;
-    text-decoration: none;
-  }
-  /* Keep the icon row and replace its pixel labels with flowing text. */
-  .md-typeset .aaz-diagram:has(.aaz-research-steps) img {
-    aspect-ratio: 6.3;
-    object-position: 50% 56%;
-    /* Hide the four separators between the equally spaced icon centers. */
-    mask: linear-gradient(to right, transparent 10%, #000 10% 90%, transparent 90%)
-          center / 18.8% 100% repeat-x;
-    border-radius: 0;
-  }
-  .aaz-research-steps {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    padding-inline: 3%;
-    margin-top: .3rem;
-    font-size: clamp(13px, 3.5vw, 15px);
-    line-height: 1.35;
-    text-align: center;
+/* Phones: keep the words readable and let the picture slide sideways. */
+.aaz-diagram__swipe { display: none; }
+@media screen and (max-width: 600px) {
+  .md-typeset .aaz-diagram__image-link { overflow-x: auto; }
+  .md-typeset .aaz-diagram__image-link img { max-width: none; width: 34rem; }
+  .md-typeset .aaz-diagram__swipe {
+    display: block;
+    color: var(--md-default-fg-color--light);
   }
 }
 .md-typeset .aaz-diagram__caption {
@@ -1355,7 +1308,7 @@ body :is(.md-header, .md-tabs) {
 }
 /* Optional detail stays on a paper card, at the same size as the lesson. */
 .md-typeset details {
-  border: 1px solid var(--aaz-track-a-edge);
+  border: 1px solid var(--aaz-track-b-edge);
   border-radius: .45rem;
   box-shadow: none;
   font-size: .8rem;
@@ -1372,7 +1325,18 @@ body :is(.md-header, .md-tabs) {
   min-height: 44px;
   padding-block: .55rem;
 }
-.md-typeset details > summary::before,
+/* The arrow already says that a row opens. The theme's pencil would say "note". */
+.md-typeset details > summary::before { display: none; }
+/* Without the pencil, a title starts where the text below it starts. [dir] outranks the theme's own padding.
+   The padding for .aaz-fold and .model-family weighs the same, so it has to stay further down. */
+[dir] .md-typeset details > summary { padding-inline-start: .6rem; }
+/* A second line starts under the first word, not under the picture. */
+[dir] .md-typeset details > summary:has(> :is(.aaz-section-glyph, img.course-symbol):first-child) { padding-inline-start: calc(.6rem + 1.65em); }
+.md-typeset details > summary > :is(.aaz-section-glyph, img.course-symbol):first-child {
+  inset-block-start: calc(.55rem + .11em);
+  inset-inline-start: .6rem;
+  position: absolute;
+}
 .md-typeset details > summary::after {
   background-color: var(--aaz-link);
   inset-block-start: calc(50% - .5rem);
@@ -1386,6 +1350,104 @@ body :is(.md-header, .md-tabs) {
 .md-typeset details > summary:focus-visible {
   outline: 2px solid var(--aaz-link);
   outline-offset: 2px;
+}
+
+/* ---- Sections that open on demand: a page starts as a short list of titles ---- */
+.md-typeset details.aaz-fold {
+  background: none;
+  border: 0;
+  border-block-start: 1px solid var(--aaz-line);
+  border-radius: 0;
+  font-size: inherit;
+  margin: 0;
+  overflow: visible;
+  padding: 0;
+}
+.md-typeset details.aaz-fold--2:last-of-type { border-block-end: 1px solid var(--aaz-line); }
+.md-typeset details.aaz-fold > summary {
+  background: none;
+  border-radius: .4rem;
+  display: block;
+  margin: 0;
+  min-block-size: 0;
+  padding: .85rem 2.4rem .85rem 0;
+  position: relative;
+}
+.md-typeset details.aaz-fold > summary::after {
+  inset-block-start: calc(50% - .5rem);
+  inset-inline-end: .5rem;
+}
+.md-typeset details.aaz-fold > summary > :is(h2, h3) {
+  border: 0;
+  display: block;
+  margin: 0;
+  padding-block: 0;
+}
+.md-typeset .aaz-fold__hint {
+  color: var(--aaz-muted);
+  display: block;
+  font-size: .8rem;
+  font-weight: 400;
+  margin-block-start: .3rem;
+  /* Lines up with the title, which starts after its picture. */
+  padding-inline-start: calc(1.65 * clamp(1.1rem, 1rem + .5vw, 1.3rem));
+}
+.md-typeset summary:not(:has(.aaz-section-glyph, .aaz-section-mark, .course-symbol)) > .aaz-fold__hint { padding-inline-start: 0; }
+/* In a list with pictures, a title without one still starts in line with the others. */
+.md-typeset .aaz-fold--2:has(> summary :is(.aaz-section-glyph, .aaz-section-mark, .course-symbol))
+  ~ .aaz-fold--2 > summary:not(:has(.aaz-section-glyph, .aaz-section-mark, .course-symbol)) {
+  > h2 { padding-inline-start: 1.65em; }
+  > .aaz-fold__hint { padding-inline-start: calc(1.65 * clamp(1.1rem, 1rem + .5vw, 1.3rem)); }
+}
+/* A closed section names its first exercises, one on each line. A long name may use a second line on a phone. */
+.md-typeset .aaz-fold__hint--steps > span { -webkit-box-orient: vertical; display: -webkit-box; -webkit-line-clamp: 2; overflow: hidden; }
+.md-typeset .aaz-fold__hint--steps > span + span { margin-block-start: .15rem; }
+.md-typeset details.aaz-fold[open] > summary > .aaz-fold__hint--steps { display: none; }
+.md-typeset details.aaz-fold[open] > summary { background: none; margin: 0; }
+/* A link opens the section first, so the title has to clear the top bar on its own. */
+.md-typeset .aaz-fold [id] { scroll-margin-block-start: 3.6rem; }
+.md-typeset details.aaz-fold > summary:hover { background: var(--aaz-nav-active); }
+.md-typeset .aaz-fold__body { padding-block: .1rem 1.6rem; }
+.md-typeset .aaz-fold__body > :first-child { margin-block-start: 0; }
+.md-typeset .aaz-fold__body > :last-child { margin-block-end: 0; }
+/* The exercises inside a section sit on their own cards. */
+.md-typeset details.aaz-fold--3 {
+  background: var(--aaz-card);
+  border: 1px solid var(--aaz-line);
+  border-radius: .5rem;
+  margin-block: .6rem;
+}
+.md-typeset details.aaz-fold--3 > summary { padding: .7rem 2.4rem .7rem .8rem; }
+.md-typeset details.aaz-fold--3 > .aaz-fold__body { padding: .1rem .8rem 1rem; }
+/* Narrow phones, 360 px included, need the card's side padding for tables with long model names. */
+@media (max-width: 374px) {
+  .md-typeset details.aaz-fold--3 > .aaz-fold__body { padding-inline: .35rem; }
+}
+.md-typeset .aaz-fold-tools.aaz-fold-tools {
+  display: flex;
+  justify-content: flex-end;
+  margin-block: 1.2rem .5rem;
+  max-inline-size: none;
+}
+.md-typeset .aaz-fold-tools > button {
+  border: 1px solid var(--aaz-line);
+  border-radius: 2rem;
+  color: var(--aaz-link);
+  cursor: pointer;
+  font-size: .7rem;
+  font-weight: 650;
+  min-block-size: 40px;
+  padding: .3rem .9rem;
+}
+.md-typeset .aaz-fold-tools > button:hover { background: var(--aaz-nav-active); }
+/* Paper cannot be opened, so a printout has every section. */
+@media print {
+  .md-typeset :is(.aaz-fold-tools.aaz-fold-tools, .aaz-fold__hint--steps) { display: none; }
+  .md-typeset details.aaz-fold::details-content { block-size: auto; content-visibility: visible; }
+  .md-typeset details.aaz-fold > summary::after { display: none; }
+  /* A long section runs on to the next sheet instead of leaving half a sheet blank before it. */
+  .md-typeset details.aaz-fold,
+  .md-typeset details.aaz-fold details { break-inside: auto; }
 }
 
 /* A checklist reads as rows. Only a box the learner marked is filled in. */
@@ -1547,6 +1609,37 @@ body :is(.md-header, .md-tabs) {
 .md-typeset code {
   overflow-wrap: anywhere;
 }
+/* A short flag or file name stays on one line: `--read-only`, `shopping-list`. */
+.md-typeset .aaz-code-word { white-space: nowrap; }
+.md-typeset :is(.aaz-date, .aaz-whole) { white-space: nowrap; }
+@media (max-width: 700px) {
+  /* The model tables put long IDs in narrow columns, so they need every break they can get. */
+  .md-typeset table[data-model-family] .aaz-code-word { white-space: normal; }
+}
+@media (max-width: 340px) {
+  /* On the smallest screens a word breaks only when it is wider than its cell. */
+  .md-typeset table[data-reading-table="2"] .aaz-code-word { display: inline-block; max-width: 100%; white-space: normal; }
+  .md-typeset table[data-model-family] .aaz-date { white-space: normal; }
+}
+/* The line under a title breaks between words: 用 Coding / agent 開發, not 開 / 發. */
+.md-typeset.md-content__inner h1 ~ blockquote:first-of-type :is(strong, a) { word-break: keep-all; }
+/* A long entry in either menu breaks after its dash or comma, never inside a word such as 規則.
+   Two lines split evenly, so 嗎？ is never left alone. */
+.md-sidebar :is(.md-nav__link .md-ellipsis, label.md-nav__title) {
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  word-break: keep-all;
+}
+:is(.md-sidebar, .md-footer) .aaz-menu-word { white-space: nowrap; }
+@media screen and (max-width: 76.2344em) {
+  /* In the phone menu, a long section name uses a second line instead of ending in "…". */
+  .md-nav--primary .md-nav__title[for^="__nav_"] {
+    display: grid;
+    align-content: center;
+    line-height: 1.35;
+    white-space: normal;
+  }
+}
 
 .md-typeset .aaz-banner__route-hint {
   display: none;
@@ -1611,7 +1704,7 @@ body :is(.md-header, .md-tabs) {
   line-height: 1.65;
 }
 .md-typeset table:not([class]) th {
-  background: var(--aaz-track-a);
+  background: var(--aaz-track-b);
   color: var(--aaz-heading);
   font-weight: 650;
 }
@@ -1653,10 +1746,6 @@ body :is(.md-header, .md-tabs) {
   padding: .45rem 2rem .45rem .65rem;
 }
 
-.md-typeset details.model-family > summary::before {
-  display: none;
-}
-
 .md-typeset details.model-family > summary::after {
   inset-block-start: calc(50% - .5rem);
 }
@@ -1684,6 +1773,11 @@ body :is(.md-header, .md-tabs) {
 .md-typeset details.model-family table[data-model-family] thead th:first-child {
   width: 25%;
 }
+@media (min-width: 375px) and (max-width: 700px) {
+  /* Wide enough for 目前推薦型號 on one line. Narrower phones and English pages
+     keep 25%, or the content column gets too narrow for a whole English word. */
+  :lang(zh) .md-typeset details.model-family table[data-model-family] thead th:first-child { width: 7.6em; }
+}
 .md-typeset details.model-family table[data-model-family] th {
   min-width: 4rem;
 }
@@ -1707,6 +1801,8 @@ body :is(.md-header, .md-tabs) {
   block-size: 24px;
   inline-size: 24px;
 }
+/* Inside a sentence, the mark must not push the lines apart. */
+.md-content__inner > p > .agent-product { min-block-size: 0; }
 /* GitHub gets one readable column. The docs site pairs the role with its task. */
 .md-typeset .agent-examples td > br { display: none; }
 .md-typeset .agent-examples .agent-product { gap: 0; }
@@ -1807,18 +1903,41 @@ body :is(.md-header, .md-tabs) {
 /* A short comparison still fits side by side. Longer tables read one record
    at a time on phones, including when a category spans multiple records. */
 .md-typeset [data-reading-label] { display: none; }
-.md-typeset table[data-reading-table]:not([class]) :is(th, td) {
-  min-inline-size: 0;
-  overflow-wrap: anywhere;
+/* The role names each column for a screen reader. Nothing here sorts, so take away the theme's
+   sort arrow: it looked clickable and pushed short headings onto a second line. */
+.md-typeset table th[role=columnheader] { cursor: auto; }
+.md-typeset table th[role=columnheader]::after { content: none; }
+/* A column is never narrower than its longest word, so Desktop is not cut into Deskt-op. */
+.md-typeset table[data-reading-table]:not([class]) :is(th, td, td a, th a) { overflow-wrap: break-word; }
+.md-typeset table[data-reading-table]:not([class]) :is(th, td) { min-inline-size: 0; }
+.md-typeset table[data-reading-table]:not([class]) th[scope="rowgroup"] { min-inline-size: 7em; }
+/* Trim the gaps on a tablet, so a five-column table does not scroll sideways for a few pixels. */
+@media screen and (min-width: 701px) and (max-width: 900px) {
+  .md-typeset table[data-reading-table]:not([class]) :is(th, td) { padding-inline: .6em; }
 }
 @media screen and (max-width: 700px) {
+  .md-typeset table[data-reading-table]:not([class]) :is(th, td, td a, th a) { overflow-wrap: anywhere; }
+  .md-typeset table[data-reading-table]:not([class]) th[scope="rowgroup"] { min-inline-size: 0; }
+  /* Every table is as wide as the text around it, even when its cells are short. */
+  .md-typeset .md-typeset__table:has(> table[data-reading-table]) {
+    box-sizing: border-box;
+    display: block;
+  }
   .md-typeset table[data-reading-table]:not([class]) {
+    display: table;
     width: 100%;
     min-inline-size: 0;
   }
   .md-typeset table[data-reading-table="2"]:not([class]) :is(th, td) {
     min-inline-size: 6em;
     padding: .6em;
+  }
+  /* A tool and its command take a line each, so neither "Claude Code" nor the command is cut into pieces. */
+  .md-typeset table[data-reading-table="2"]:not([class]):has(td:first-child > .aaz-brand-icon) {
+    :is(thead, tbody, tr, th, td) { display: block; inline-size: auto; }
+    th:first-child { display: none; }
+    td:first-child { border-block-end: 0; font-weight: 700; padding-block-end: 0; }
+    td + td { border-block-start: 0; padding-block-start: .2em; }
   }
   .md-typeset table[data-reading-table]:not([data-reading-table="2"]),
   .md-typeset table[data-reading-table]:not([data-reading-table="2"]) :is(tbody, tr, th, td) {
@@ -1842,8 +1961,12 @@ body :is(.md-header, .md-tabs) {
   .md-typeset table[data-reading-table]:not([data-reading-table="2"]) tbody :is(th, td) {
     padding: .22em .85em;
     border: 0;
+    /* Number columns carry an inline right alignment meant for the wide table. */
+    text-align: start !important;
   }
-  .md-typeset table[data-reading-table]:not([data-reading-table="2"]) tbody :first-child:is(th, td) {
+  /* The name is the second cell on a row that opens with its category. */
+  .md-typeset table[data-reading-table]:not([data-reading-table="2"]) tbody :first-child:is(th, td),
+  .md-typeset table[data-reading-table]:not([data-reading-table="2"]) tbody tr > [rowspan] + td {
     font-weight: 700;
   }
   .md-typeset table[data-reading-table]:not([data-reading-table="2"]) [data-reading-label] {
@@ -1879,18 +2002,22 @@ body :is(.md-header, .md-tabs) {
   width: 100%;
   min-width: 0;
 }
+/* A category such as 研究自動化 fits on one line. */
 .md-typeset .reader-resource-catalog thead th:first-child {
-  width: 10%;
+  width: 15%;
 }
 .md-typeset .reader-resource-catalog thead th:nth-child(2) { width: 20%; }
 .md-typeset .reader-resource-catalog thead th:nth-child(3) { width: 14%; }
 .md-typeset .reader-resource-catalog thead th:nth-child(4),
-.md-typeset .reader-resource-catalog thead th:nth-child(5) { width: 28%; }
+.md-typeset .reader-resource-catalog thead th:nth-child(5) { width: 25.5%; }
 .md-typeset .reader-resource-catalog table:not([class]) th { min-width: 0; padding: .6em .65em; }
 .md-typeset .reader-resource-catalog table:not([class]) td { padding: .6em .65em; }
 .md-typeset .reader-resource-catalog td:nth-of-type(2) {
   text-align: center; white-space: nowrap;
 }
+/* The CLI guide gives facts without a rating, so its table has four columns. */
+.md-typeset .reader-resource-catalog table:has(thead th:nth-child(4):last-child) thead th:nth-child(n+3) { width: 32.5%; }
+.md-typeset .reader-resource-catalog table:has(thead th:nth-child(4):last-child) td:nth-of-type(2) { text-align: left; white-space: normal; }
 .md-typeset .reader-resource-catalog th,
 .md-typeset .reader-resource-catalog td {
   vertical-align: top;
@@ -2004,12 +2131,24 @@ body :is(.md-header, .md-tabs) {
   .md-typeset .reader-resource-catalog table:not([class]) td:has(> [data-field="rating"]) {
     text-align: end;
   }
+  /* Without ratings, one line still separates the tools and none splits a tool's own facts. */
+  .md-typeset .reader-resource-catalog table:not([class]):has(thead th:nth-child(4):last-child) td { border: 0; padding-block: .2em; }
+  .md-typeset .reader-resource-catalog table:not([class]):has(thead th:nth-child(4):last-child) td:first-of-type { padding-block-start: .7em; }
+  .md-typeset .reader-resource-catalog table:not([class]):has(thead th:nth-child(4):last-child) td:last-of-type { padding-block-end: .7em; }
+  .md-typeset .reader-resource-catalog table:has(thead th:nth-child(4):last-child) tr + tr { border-block-start: 1px solid var(--md-typeset-table-color); }
 }
 
 /* Stage 0: grouped definitions on desktop, full-width short entries on phones. */
+/* Short cells would shrink the wrapper and leave a gap on the right. */
+.md-typeset .reader-core-terms .md-typeset__table { box-sizing: border-box; min-width: 100%; }
 .md-typeset .reader-core-terms table:not([class]) { margin-inline: auto; width: 100%; }
 .md-typeset .reader-core-terms th[scope="rowgroup"] { text-align: center; vertical-align: middle; }
 .md-typeset .reader-core-terms table:not([class]) td { overflow-wrap: break-word; vertical-align: top; }
+.md-typeset .reader-core-terms :is(th, td > :is(b, strong):first-of-type) { word-break: keep-all; }
+/* Four columns fit a small tablet, headings included, once the gaps are smaller. */
+@media screen and (min-width: 601px) and (max-width: 900px) {
+  .md-typeset .reader-core-terms table:not([class]) :is(th, td) { padding-inline: .6em; }
+}
 @media (max-width: 600px) {
   .md-typeset .reader-core-terms table:not([class]),
   .md-typeset .reader-core-terms tbody,
@@ -2024,12 +2163,16 @@ body :is(.md-header, .md-tabs) {
   .md-typeset .reader-core-terms th[scope="rowgroup"] { background: var(--md-code-bg-color); padding: .5em .65em; }
   .md-typeset .reader-core-terms table:not([class]) td { border: 0; padding: .15em .65em; }
   .md-typeset .reader-core-terms tr { border-bottom: 1px solid var(--md-typeset-table-color); padding: .35em 0 .45em; }
+  /* The category band sits flush with the line above it. */
+  .md-typeset .reader-core-terms tr:has(> th[scope="rowgroup"]) { padding-top: 0; }
+  .md-typeset .reader-core-terms th[scope="rowgroup"] + td { padding-top: .5em; }
 }
 
 /* Resource selectors: keep destinations and ratings visible on phones. */
 .md-typeset .reader-table-picker .md-typeset__scrollwrap { margin: 0; }
 .md-typeset .reader-table-picker .md-typeset__table { display: block; padding: 0; }
-.md-typeset .reader-table-picker table:not([class]) { width: 100%; min-width: 0; }
+/* A real table box: the rows reach its right edge even when the text is short. */
+.md-typeset .reader-table-picker table:not([class]) { display: table; width: 100%; min-width: 0; }
 .md-typeset .reader-table-picker table:not([class]) td,
 .md-typeset .reader-table-picker table:not([class]) a {
   overflow-wrap: normal; word-break: normal; hyphens: none;
@@ -2047,6 +2190,8 @@ body :is(.md-header, .md-tabs) {
   .md-typeset .reader-table-picker tr {
     border-bottom: 1px solid var(--md-typeset-table-color); padding: .35em 0;
   }
+  /* Labelled rows already have a line above them. */
+  .md-typeset .reader-table-picker [data-reading-table]:not([data-reading-table="2"]) tr { border-bottom: 0; }
   .md-typeset .reader-table-picker table:not([class]) td {
     display: block; min-inline-size: 0; border: 0; padding: .35em .5em;
   }
@@ -2073,7 +2218,7 @@ body :is(.md-header, .md-tabs) {
     position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%);
   }
   .md-typeset .reader-reference-table tr { border-bottom: 1px solid var(--md-typeset-table-color); padding: .4em 0; }
-  .md-typeset .reader-reference-table td { border: 0; padding: .2em .65em; }
+  .md-typeset .reader-reference-table table:not([class]) td { border: 0; padding: .2em .65em; }
   .md-typeset .reader-reference-table td:first-of-type { font-weight: 600; }
   .md-typeset .reader-reference-table th[scope="rowgroup"] { background: var(--md-code-bg-color); text-align: left; }
 }
@@ -2104,9 +2249,8 @@ body :is(.md-header, .md-tabs) {
 /* These tables reflow on the site. The scroll tip is for GitHub Markdown. */
 .md-typeset .github-table-hint { display: none; }
 @media (min-width: 76.25em) {
-  /* With no current nav section the theme leaves an empty desktop frame. */
-  .md-main:has(.reader-course-picker, [data-guide-index])
-    .md-sidebar--primary .md-nav--primary > .md-nav__list:not(:has(.md-nav__item--active)) {
+  /* On a page outside the menu the theme leaves an empty desktop frame. */
+  .md-sidebar--primary .md-nav--primary > .md-nav__list:not(:has(.md-nav__item--active)) {
     background: none;
     border: 0;
     padding: 0;
@@ -2133,16 +2277,17 @@ body :is(.md-header, .md-tabs) {
   }
 }
 
-/* Give desktop resource comparisons room without widening unrelated pages. */
+/* Desktop resource comparisons need this room. Every page uses it, header and footer included,
+   so the logo and the menu stay in one place from lesson to lesson. Text keeps its own measure. */
 @media (min-width: 1200px) {
-  .md-main__inner.md-grid:has(.reader-resource-catalog, .reader-route-table) { max-width: 76rem; }
+  .md-grid { max-width: 76rem; }
 }
 
 /* Route names need room; stack the same questions and outcomes on smaller screens. */
 .md-typeset .reader-route-table { max-inline-size: 100%; overflow-x: auto; }
 .md-typeset .reader-route-table .md-typeset__scrollwrap { margin: 0; }
 .md-typeset .reader-route-table .md-typeset__table { display: block; padding: 0; }
-.md-typeset .reader-route-table table:not([class]) { width: 100%; min-width: 0; }
+.md-typeset .reader-route-table table:not([class]) { display: table; width: 100%; min-width: 0; }
 .md-typeset .reader-route-table table:not([class]) th,
 .md-typeset .reader-route-table table:not([class]) td {
   text-align: left; word-break: normal; overflow-wrap: break-word;
@@ -2164,8 +2309,8 @@ body :is(.md-header, .md-tabs) {
 
 /* Institutional document titles can need more room than short repository names. */
 @media (min-width: 901px) {
-  .md-typeset .reader-resource-catalog table:has(thead th:nth-child(2)[width="300"]) thead th:nth-child(2) { width: 30%; }
-  .md-typeset .reader-resource-catalog table:has(thead th:nth-child(2)[width="300"]) thead th:nth-child(4),
+  .md-typeset .reader-resource-catalog table:has(thead th:nth-child(2)[width="300"]) thead th:nth-child(2) { width: 27%; }
+  .md-typeset .reader-resource-catalog table:has(thead th:nth-child(2)[width="300"]) thead th:nth-child(4) { width: 21%; }
   .md-typeset .reader-resource-catalog table:has(thead th:nth-child(2)[width="300"]) thead th:nth-child(5) { width: 23%; }
 }
 
@@ -2216,7 +2361,7 @@ body :is(.md-header, .md-tabs) {
 .study-handoff label textarea { display: block; font-size: max(16px, .76rem); height: 4.2rem; }
 .study-handoff button { background: var(--aaz-card); border-color: var(--aaz-rail); color: var(--aaz-link); }
 .md-typeset .study-result {
-  background: var(--aaz-track-a);
+  background: var(--aaz-track-b);
   border-inline-start: 3px solid var(--aaz-link);
   border-radius: 0 .4rem .4rem 0;
   margin-block: .8rem;

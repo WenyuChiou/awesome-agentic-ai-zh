@@ -1,4 +1,4 @@
-"""練習 2：多工具選擇 — Path B（Anthropic Claude）。
+"""練習 2：三個工具，選對一個 — 雲端版（Anthropic Claude）。
 
 讓 Claude 在 3 個 tool（web_search / calculator / calendar_lookup）裡選一個執行。
 重點：tool schema 的 description 越精準、模型選對的機率越高。
@@ -173,4 +173,4 @@ if __name__ == "__main__":
     # === 自我檢查 ===
     assert result["tool"] == "calculator", f"expected calculator, got {result['tool']}"
     assert result["observation"] and not result["observation"].startswith("error:")
-    print("Stage 3 exercise 2 starter check passed")
+    print("C1 exercise 2 starter check passed")

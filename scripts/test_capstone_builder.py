@@ -165,6 +165,14 @@ def phrase(p):
     return "APPLY " + hashlib.sha256(p.PLAN.read_bytes()).hexdigest()[:12]
 
 
+def test_review_list_names_the_column_beside_each_cell(practice):
+    """E8 is a cell and E08 is an email. The column title keeps a reviewer from mixing them up."""
+    practice.stage()
+    plan = json.loads(practice.PLAN.read_bytes())
+    assert list(plan["changes"]) == ["E8 版本", "G8 每包報價", "M8 報價來源", "N8 查核時間"]
+    assert plan["changes"]["E8 版本"] == [1, 2] and "E08" in plan["evidence"]
+
+
 def test_approval_rejects_unstaged_piped_changed_and_declined_plans(practice, monkeypatch):
     p = practice
     with pytest.raises(ValueError, match="No current"):

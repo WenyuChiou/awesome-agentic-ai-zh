@@ -2,9 +2,9 @@
 
 > **What this file is**: the copy-paste operational source for outreach submissions. Open it on a send-day, pick ONE target, recheck the target section and links, then paste and submit. The per-target `.md` files in this folder hold the *positioning rationale* (why each target, pitch angle); **this** file holds the *exact content to send*.
 >
-> **Stable facts checked 2026-08-29 UTC**:
+> **Stable facts checked 2026-12-22 UTC**:
 > - Trilingual: **繁中 (canonical) / English / 简中** — all three hand-maintained, not machine-translated
-> - Route: Stage 0 → Stage 8, with a CLI track and role-based paths
+> - Route: shared basics (Stages 0–3), then one of three tracks: use an AI agent directly, develop with a coding agent, or build your own agentic workflow. Role-based exercises sit alongside.
 > - **Curated resources and runnable examples** · MIT · CI lints links + anchors + banned-words on every PR
 > - Repo: https://github.com/WenyuChiou/awesome-agentic-ai-zh · Docs: https://wenyuchiou.github.io/awesome-agentic-ai-zh/
 > - Popularity numbers are intentionally omitted because they drift. Do not paste a cached star or traffic total.
@@ -47,7 +47,7 @@ Hi Hannibal046,
 
 Adding awesome-agentic-ai-zh to LLM Tutorials and Courses (move it if another spot fits better).
 
-It's a trilingual learning roadmap for agentic AI — Traditional Chinese (canonical), English, and Simplified Chinese, all three hand-maintained. The path runs from Stage 0 (what an LLM is, how tokens work), through Stage 7 (multi-agent systems and production engineering), to Stage 8 (Agent Interfaces: Computer Use, Browser Use, and sandboxes), with curated resources and small runnable examples. MIT licensed; CI checks links and anchors on every PR.
+It's a trilingual learning roadmap for agentic AI — Traditional Chinese (canonical), English, and Simplified Chinese, all three hand-maintained. Everyone starts with the same basics: what an agent is, how a model picks the next word, prompts, tools and Skills. Then you pick one of three tracks: use an assistant directly, develop with a coding agent, or build your own agentic workflow with retrieval, evals, and deployment. It has curated resources and small runnable examples. MIT licensed; CI checks links and anchors on every PR.
 
 Thanks for maintaining Awesome-LLM.
 
@@ -64,7 +64,7 @@ Thanks for maintaining Awesome-LLM.
 ```markdown
 * awesome-agentic-ai-zh:
     * 地址:[https://github.com/WenyuChiou/awesome-agentic-ai-zh](https://github.com/WenyuChiou/awesome-agentic-ai-zh)
-    * 简介:三语(繁中 / English / 简中)agentic AI 学习地图,共 10 个学习站（8 个主题 Stage + Stage 0 准备关 + Stage 7.5 阅读站）+ 2 条学习路线 + 分组整理的 curated 资源,附可跑的范例。MIT。
+    * 简介:三语(繁中 / English / 简中)agentic AI 学习地图。先读共用基础（Stage 0–3）,再从 3 条路线选一条：直接用 AI Agent、用 Coding agent 开发、自己建一套 Agentic Workflow。附分组整理的 curated 资源和可跑的范例。MIT。
 ```
 
 **PR title**: `添加 awesome-agentic-ai-zh(三语 agentic AI 学习地图)到 7. LLM教程`
@@ -74,7 +74,7 @@ Thanks for maintaining Awesome-LLM.
 ```markdown
 你好,
 
-想把 awesome-agentic-ai-zh 加到「7. LLM教程」。这是一份 agentic AI 的三语学习地图(繁中 canonical / 简中 / English,三语手工维护),共 10 个学习站（8 个主题 Stage + Stage 0 准备关 + Stage 7.5 阅读站）,并提供分组整理的 curated 资源与可运行练习,MIT 协议。
+想把 awesome-agentic-ai-zh 加到「7. LLM教程」。这是一份 agentic AI 的三语学习地图(繁中 canonical / 简中 / English,三语手工维护)。先读共用基础（Stage 0–3）,再从 3 条路线选一条,并提供分组整理的 curated 资源与可运行练习,MIT 协议。
 
 已按本项目格式提供链接与简介。觉得不合适直接关掉就好,谢谢维护这份清单。
 
@@ -91,7 +91,7 @@ Thanks for maintaining Awesome-LLM.
 
 ```diff
   - [LangChain Chinese Getting Started Guide](https://github.com/liaokongVFX/LangChain-Chinese-Getting-Started-Guide): Chinese LangChain Tutorial for Beginners ![GitHub Repo stars](https://img.shields.io/github/stars/liaokongVFX/LangChain-Chinese-Getting-Started-Guide?style=social)
-+ - [WenyuChiou/awesome-agentic-ai-zh](https://github.com/WenyuChiou/awesome-agentic-ai-zh): Trilingual (zh-TW / zh-Hans / en) 10-stop learning roadmap for agentic AI: 8 topic stages plus Stage 0 readiness and the Stage 7.5 reading stop. Stage 4 covers Workflow Graphs, LangGraph, AutoGen, CrewAI, and Smolagents with hands-on exercises ![GitHub Repo stars](https://img.shields.io/github/stars/WenyuChiou/awesome-agentic-ai-zh?style=social)
++ - [WenyuChiou/awesome-agentic-ai-zh](https://github.com/WenyuChiou/awesome-agentic-ai-zh): Trilingual (zh-TW / zh-Hans / en) learning roadmap for agentic AI: shared basics, then three tracks. Station C3 covers Workflow Graphs, LangGraph, AutoGen, CrewAI, and Smolagents with hands-on exercises ![GitHub Repo stars](https://img.shields.io/github/stars/WenyuChiou/awesome-agentic-ai-zh?style=social)
 ```
 
 **PR title**: `Add awesome-agentic-ai-zh (trilingual learning roadmap) to Learn → Notebooks`
@@ -105,8 +105,8 @@ Proposing [WenyuChiou/awesome-agentic-ai-zh](https://github.com/WenyuChiou/aweso
 
 Why it fits:
 - Trilingual (zh-TW canonical · zh-Hans · en — all three hand-maintained, not MT), which fills a gap for non-English learners.
-- Stage 4 (Workflow Graphs & Agent Frameworks) walks new developers through LangChain / LangGraph / AutoGen / CrewAI / Smolagents with prerequisites, time estimates, and hands-on exercises.
-- The §11 catalog has 7 Chinese-ecosystem entries including `chatchat-space/Langchain-Chatchat` and the LangChain Chinese Getting Started Guide already in your list.
+- C3 (Workflow Graphs & Agent Frameworks) walks new developers through LangChain / LangGraph / AutoGen / CrewAI / Smolagents with prerequisites, time estimates, and hands-on exercises.
+- The §11 catalog groups Chinese-ecosystem entries, including `chatchat-space/Langchain-Chatchat` and the LangChain Chinese Getting Started Guide already in your list.
 
 MIT licensed, with rendered docs at https://wenyuchiou.github.io/awesome-agentic-ai-zh/. CI runs banned-word, link-rot, and anchor-integrity lints on every PR. Popularity metrics are intentionally omitted because they drift.
 
@@ -126,7 +126,7 @@ If a different section works better, happy to redirect. Thanks for maintaining a
 **Entry line**:
 
 ```markdown
-- [WenyuChiou/awesome-agentic-ai-zh](https://github.com/WenyuChiou/awesome-agentic-ai-zh) — agentic AI 的三语学习地图（繁中 / English / 简中），从 Stage 0 的 LLM 基础，走到 Stage 7 的多 Agent 系统与稳定运作，再到 Stage 8 的 Agent Interfaces；包含 curated 资源与可运行范例，采用 MIT。和 ai-guide 互补：ai-guide 找 project，这份找学习顺序。
+- [WenyuChiou/awesome-agentic-ai-zh](https://github.com/WenyuChiou/awesome-agentic-ai-zh) — agentic AI 的三语学习地图（繁中 / English / 简中）。先读共用基础，再从三条路线选一条：直接用 AI Agent、用 Coding agent 开发、自己建一套 Agentic Workflow。包含 curated 资源与可运行范例，采用 MIT。和 ai-guide 互补：ai-guide 找 project，这份找学习顺序。
 ```
 
 **PR title**: `添加 awesome-agentic-ai-zh(三语 agentic AI 学习地图)到「AI 学习路线」`
@@ -138,7 +138,7 @@ If a different section works better, happy to redirect. Thanks for maintaining a
 
 想把 [awesome-agentic-ai-zh](https://github.com/WenyuChiou/awesome-agentic-ai-zh) 加到「AI 学习路线」或「相关资源」section(放哪边你决定)。
 
-这份是 agentic AI 的三语学习地图（繁中 canonical / 简中 / English，三语手工维护，不是机翻）：从 Stage 0 的 LLM 基础，走到 Stage 7 的多 Agent 系统与稳定运作，再到 Stage 8 的 Agent Interfaces。每阶段标了预估时程、入门条件与该读什么，并提供分组整理的 curated 资源，采用 MIT 协议。
+这份是 agentic AI 的三语学习地图（繁中 canonical / 简中 / English，三语手工维护，不是机翻）。先读共用基础，再从三条路线选一条：直接用 AI Agent、用 Coding agent 开发、自己建一套 Agentic Workflow。每条路线标了预估时程，每站写明入门条件与该读什么，并提供分组整理的 curated 资源，采用 MIT 协议。
 
 定位上和 ai-guide 互补,不是取代:ai-guide 是资源大全,这份补的是「该按什么顺序学」。常见读者是想学但不知道先学哪个的工程师,走完阶段后回 ai-guide 找具体 project 用。
 
@@ -161,9 +161,9 @@ If a different section works better, happy to redirect. Thanks for maintaining a
 ```markdown
 你好 Datawhale 团队,
 
-我在维护 [awesome-agentic-ai-zh](https://github.com/WenyuChiou/awesome-agentic-ai-zh) —— 一份 agentic AI 的三语(繁中 canonical / 简中 / English)10 站学习地图（8 个主题 Stage + Stage 0 准备关 + Stage 7.5 阅读站）,分组整理的 curated 资源,MIT。
+我在维护 [awesome-agentic-ai-zh](https://github.com/WenyuChiou/awesome-agentic-ai-zh) —— 一份 agentic AI 的三语(繁中 canonical / 简中 / English)学习地图：先读共用基础,再从三条路线选一条。附分组整理的 curated 资源,MIT。
 
-我们这边已经把 Hello-Agents 放进了「走完前面阶段后的延伸阅读」(无条件,已经 ship)。读者主要是走完 Stage 4 之后想进 framework 跟 multi-agent 的人,Hello-Agents 正好是下一阶段最强的中文教材。
+我们这边已经把 Hello-Agents 放进了「走完前面阶段后的延伸阅读」(无条件,已经 ship)。读者主要是走完 C3（排流程）之后想深入 framework 跟 multi-agent 的人,Hello-Agents 正好是下一阶段最强的中文教材。
 
 想问有没有可能做个双向 cross-link:
 1. 我们已经 link 你们了。
@@ -187,7 +187,7 @@ If a different section works better, happy to redirect. Thanks for maintaining a
 **Entry line** (matches their `*   [Name](URL) - desc ![stars]` format):
 
 ```markdown
-*   [awesome-agentic-ai-zh](https://github.com/WenyuChiou/awesome-agentic-ai-zh) - Trilingual (Traditional Chinese / English / Simplified Chinese) 10-stop learning roadmap for agentic AI: 8 topic stages plus Stage 0 readiness and the Stage 7.5 reading stop, with curated resources and runnable examples. [![GitHub Repo stars](https://img.shields.io/github/stars/WenyuChiou/awesome-agentic-ai-zh?style=social)](https://github.com/WenyuChiou/awesome-agentic-ai-zh)
+*   [awesome-agentic-ai-zh](https://github.com/WenyuChiou/awesome-agentic-ai-zh) - Trilingual (Traditional Chinese / English / Simplified Chinese) learning roadmap for agentic AI: shared basics, then three tracks (use an agent, develop with a coding agent, build your own workflow), with curated resources and runnable examples. [![GitHub Repo stars](https://img.shields.io/github/stars/WenyuChiou/awesome-agentic-ai-zh?style=social)](https://github.com/WenyuChiou/awesome-agentic-ai-zh)
 ```
 
 **PR title**: `Add awesome-agentic-ai-zh (trilingual agentic-AI learning roadmap) to Related`
@@ -199,7 +199,7 @@ Hi Jenqyang,
 
 Proposing awesome-agentic-ai-zh for the Related section — happy to move it wherever fits best, I wasn't sure which subsection is right.
 
-It's a trilingual learning roadmap for agentic AI: Traditional Chinese (canonical), English, and Simplified Chinese, all three hand-maintained rather than machine-translated. The structure runs from Stage 0 (what an LLM is, how tokens work), through Stage 7 (multi-agent systems and production engineering), to Stage 8 (Agent Interfaces: Computer Use, Browser Use, and sandboxes), with curated resources and small runnable examples.
+It's a trilingual learning roadmap for agentic AI: Traditional Chinese (canonical), English, and Simplified Chinese, all three hand-maintained rather than machine-translated. Everyone starts with the same basics, then picks one of three tracks: use an assistant directly, develop with a coding agent, or build your own agentic workflow with retrieval, evals, and deployment. It has curated resources and small runnable examples.
 
 The gap it fills: most agent lists, including yours, are catalogs you reach for once you know what you want. This is the "where do I start, and in what order" layer for people who don't yet. MIT licensed; CI checks links and anchors on every PR.
 

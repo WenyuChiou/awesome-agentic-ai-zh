@@ -2,9 +2,11 @@
   <strong>繁體中文</strong> | <a href="./README.zh-Hans.md">简体中文</a> | <a href="./README.en.md">English</a>
 </div>
 
-# 路線 B｜同事敢用你做的比價工具嗎？
+# 路線 C｜同事敢用你做的比價工具嗎？
 
-在 GitHub 打開這份教材的專案首頁，選你正在讀的分支，再按 **Code → Download ZIP**。解壓縮後找到 `examples/capstone/quotation-review`。保留並排的 `materials` 和 `builder` 兩個資料夾。路線 A 的練習包只有資料。
+<a id="路線-b同事敢用你做的比價工具嗎"></a>
+
+在 GitHub 打開這份教材的專案首頁，選你正在讀的分支，再按 **Code → Download ZIP**。解壓縮後找到 `examples/capstone/quotation-review`。保留並排的 `materials` 和 `builder` 兩個資料夾。路線 A、B 的練習包只有資料。
 
 三種語言的程式都讀 `materials/zh-TW` 裡的模擬信和丙家商品頁。Q17 原始條件由人抄錄。讀不到商品頁就標記 `unavailable`。寫入示範只改甲家四格，歷史、週報、乙家的寫入與異常復原紀錄留給你完成。程式沒有信箱、排程、寄信或下單功能。
 
@@ -25,7 +27,9 @@ python3 starter.py score --save
 
 </details>
 
-對照 [E08](../materials/zh-TW/batch-1/E08.txt)。甲家每支從 90 降到 85 元，120 支含運共 **10,500 元**。乙家的 `B_total` 還是 `null`，這正是第一題要補的地方。沿用上週表格的基準做法答對 **2/5**，起始程式答對 **4/5**。
+用 `uv` 裝 Python 的話，把 `python` 或 `python3` 換成 `uv run --python 3.12 python`。下一節的指令也一樣。
+
+對照 [E08](../materials/zh-TW/batch-1/E08.txt)。甲家每支從 90 降到 85 元，120 支含運共 **10,500 元**。乙家的 `B_total` 還是 `null`，這正是第一題要補的地方。直接沿用上週表格答對 **2/5**，起始程式答對 **4/5**。
 
 `--save` 會把每題的答案存到 `.cache/dev-before.json`。只要在改程式前存一次。檔案已經在的話，程式會保留原檔。
 
@@ -35,13 +39,13 @@ python3 starter.py score --save
 2. 再跑 `python starter.py preview --batch 2`（macOS / Linux 用 `python3 starter.py preview --batch 2`）。這條指令會一起讀兩批信。打開 [E18](../materials/zh-TW/batch-2/E18.txt)。乙家後來保證幾點能送到？讓新版保留原價，更新到貨時間。日期用台北時間 `YYYY-MM-DD HH:MM`。
 3. 改好 `VERSION`，跑 `python starter.py score --compare --trials 2`（macOS / Linux 用 `python3 starter.py score --compare --trials 2`）。程式會跑兩次，每題都跟你剛存的答案比。記下哪題答錯、為什麼、怎麼改。
 
-    原本答對，改完卻答錯，叫做**回歸（regression）**。例如你補了乙家的報價，卻忘了算甲家的折扣。這時第 `D1` 題就會顯示 `regression` 為 `true`。省略 `--compare` 時，對照的是上週的表格。
+    原本答對，改完卻答錯，叫做**退步（regression，也叫回歸）**。例如你補了乙家的報價，卻忘了算甲家的折扣。這時第 `D1` 題就會顯示 `regression` 為 `true`。省略 `--compare` 時，對照的是上週的表格。
 
 4. 改好程式，先存下這一版，再跑 `python starter.py score --split final`（macOS / Linux 用 `python3 starter.py score --split final`）。最後 3 題各用一組新信件。題目是公開的，如果看過題目才改程式，就換新題再測。這 8 題只評程式規則。
 
 ## 先拒絕一次，再試著核准
 
-第一次裝套件？先關閉 Excel。在這個資料夾建立獨立的 Python 環境。後面都用同一個終端機。
+第一次裝套件？先關閉 Excel。在這個資料夾建立獨立的 Python 環境。後面都用同一個終端機。用 `uv` 的話，第一行換成 `uv venv --python 3.12 --seed .venv`，其他幾行照打。
 
 ```powershell
 python -m venv .venv
@@ -64,7 +68,7 @@ python3 starter.py approve
 
 </details>
 
-這個練習同時只讓一個人操作。`stage` 會把甲家的版本、單價、來源和查核時間列在 `.cache/review.json`。
+這個練習同時只讓一個人操作。`stage` 會把甲家的版本、單價、來源和查核時間列在 `.cache/review.json`。清單裡的 `E8 版本` 是表格的一格，`E08` 才是信件編號。
 
 1. 先按 Enter 拒絕。檢查原表有沒有變。
 2. **試一次中斷。** 把 `.cache/review.json` 改名為 `paused.json`，再跑 `python starter.py approve`。找不到原清單時，程式應該停下來，不能寫表。記下錯誤訊息。
@@ -87,7 +91,7 @@ python3 starter.py approve
 程式用固定的 E10 片段要求 JSON，只顯示建議，與評分和寫入分開。
 
 <details markdown="1">
-<summary>Path A｜本機 Ollama（預設）</summary>
+<summary>本機版｜Ollama（預設）</summary>
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -111,7 +115,7 @@ python3 starter.py suggest
 </details>
 
 <details markdown="1">
-<summary>Path B｜選用 Anthropic 雲端比較</summary>
+<summary>雲端版｜選用 Anthropic 比較</summary>
 
 先安裝 `requirements.txt`，在環境變數設定 `ANTHROPIC_API_KEY`。只在同意將這段虛構文字傳到雲端後，才執行 `python starter_anthropic.py`。每次呼叫 `claude-haiku-5-5` 一次，最多 512 個輸出 token，無自動重試。完整比較跑一次雲端，依帳戶的實際輸入與輸出計費，重跑另計。
 
@@ -153,4 +157,4 @@ python3 test_anthropic.py
 
 </details>
 
-`python test.py` 和 `python test_anthropic.py` 用模擬回覆檢查格式，無法判斷真實模型品質。回到[專題要求](../../../../CAPSTONE.md#track-b-project)或參考 [Stage 7 核准與復原](../../../stage-7/06-safe-execution/README.md)。
+`python test.py` 和 `python test_anthropic.py` 用模擬回覆檢查格式，無法判斷真實模型品質。回到[專題要求](../../../../CAPSTONE.md#track-b-project)或參考 [C4 核准與復原](../../../stage-7/06-safe-execution/README.md)。

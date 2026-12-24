@@ -4,9 +4,9 @@
 
 # 核心练习：先停下、存好，再安全地继续
 
-你按下拒绝后，助手还会送出消息吗？这题不用模型，也不会真的寄信或修改外部数据。程序会把模拟动作记在本机的 JSON 文件，让你核对执行了哪些操作。
+你按下拒绝后，助手还会发送消息吗？这题不用模型，也不会真的发邮件或修改外部数据。程序会把模拟动作记在本机的 JSON 文件，让你核对执行了哪些操作。
 
-对应 [Stage 7 — Agent 上线工程：可测、可看、可停、可恢复](../../../stages/07-multi-agent-production.zh-Hans.md) 核心练习 3。
+对应 [C4 — Agent 上线工程：可测、可看、可停、可恢复](../../../stages/07-multi-agent-production.zh-Hans.md) 核心练习 3。
 
 ## 🎯 学习目标
 
@@ -16,12 +16,14 @@
 - **Recovery（恢复）**：状态损坏或不相符时 fail closed，不猜下一步。
 - **Idempotency（幂等）**：同一个 key 重跑很多次，假动作仍只执行一次。
 
-## 先跑不花模型费用的测试
+<a id="先跑不花模型费用的测试"></a>
 
-在这个文件夹打开 PowerShell，直接复制：
+## 先跑不花模型费的测试
+
+在项目的 `examples/stage-7/06-safe-execution` 文件夹打开终端，直接复制。Windows、macOS、Linux 都一样：
 
 ```powershell
-py -3.11 test.py
+uv run --python 3.11 python test.py
 ```
 
 看到 `8/8 passed`，代表暂停、拒绝、批准、重开续跑、ledger 对账、损坏状态与“最多执行一次”都有离线测试。
@@ -31,24 +33,33 @@ py -3.11 test.py
 第一步只建立 checkpoint，**不执行假动作**：
 
 ```powershell
-py -3.11 starter.py start --action "publish draft" --key demo-001
+uv run --python 3.11 python starter.py start --action "publish draft" --key demo-001
 ```
 
-你会看到 `status` 是 `waiting_for_approval`。现在关掉终端机也没关系；状态在 `.cache/safe-execution-state.json`。
+你会看到 `status` 是 `waiting_for_approval`。现在关掉终端也没关系；状态在 `.cache/safe-execution-state.json`。
 
 第二步由人决定。批准：
 
 ```powershell
-py -3.11 starter.py resume --decision approve
+uv run --python 3.11 python starter.py resume --decision approve
 ```
 
-再次执行同一行，ledger 仍只有一笔 `demo-001`。这就是最小的 idempotency 证据。
+再次执行同一行，再打开执行记录（ledger）`.cache/safe-execution-ledger.json`，仍只有一笔 `demo-001`。这就是最小的 idempotency 证据。
 
-要练拒绝，先删除这个练习自己建立的两个 `.cache/safe-execution-*.json`，再用新 key start，最后执行：
+要练拒绝，先删掉上一轮的进度文件。ledger 留着，才看得出有没有多一笔。
 
 ```powershell
-py -3.11 starter.py resume --decision reject
+Remove-Item .cache\safe-execution-state.json
 ```
+
+macOS／Linux 用 `rm .cache/safe-execution-state.json`。再换一个新的 key，最后拒绝：
+
+```powershell
+uv run --python 3.11 python starter.py start --action "publish draft" --key demo-002
+uv run --python 3.11 python starter.py resume --decision reject
+```
+
+再打开同一份执行记录，里面没有 `demo-002`，表示拒绝后什么都没做。
 
 ## 看懂两份文件
 
@@ -61,7 +72,10 @@ py -3.11 starter.py resume --decision reject
 
 ## 只改一件事
 
-把 `publish draft` 改成 `send reviewed summary`，并换一个新的 key。先 reject，再确认 ledger 没增加；重新 start 后 approve，再确认只增加一笔。
+把 `publish draft` 改成 `send reviewed summary`，做两轮。每一轮都先删掉进度文件，再换新的 key。
+
+1. 用 `demo-003` start，再 reject。打开 `.cache/safe-execution-ledger.json`，应该没有 `demo-003`。
+2. 用 `demo-004` start，再 approve。这次只多一笔 `demo-004`。
 
 ## 成功检查
 
@@ -79,7 +93,7 @@ py -3.11 starter.py resume --decision reject
 - ⭐⭐⭐⭐⭐ [LangGraph — Persistence](https://docs.langchain.com/oss/python/langgraph/persistence)：checkpointer、store、thread state 与 fault tolerance 的边界。
 - ⭐⭐⭐⭐⭐ [Anthropic — Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)：不要只看 Agent 说了什么，也要检查外部 Outcome 与完整 Trajectory。
 
-<small>官方文件与链接查核：2026-08-31 UTC。</small>
+<small>官方文档与链接核查：2026-08-31 UTC。</small>
 
 <details markdown="1">
 <summary>展开：为什么 ledger 要先写，checkpoint 才标成完成？</summary>
@@ -91,7 +105,7 @@ py -3.11 starter.py resume --decision reject
 <details markdown="1">
 <summary>展开：常见错误与安全边界</summary>
 
-- 把 approval 写在工具执行后：已经寄出或付款，再问人就太晚了。
+- 把 approval 写在工具执行后：已经发出或付款，再问人就太晚了。
 - 只有 retry，没有 idempotency key：网络 timeout 后重试可能重复副作用。
 - checkpoint 没有 schema／程序版本：隔天部署新程序，旧 state 可能无法安全读取。
 - 把完整 Prompt、token 或客户资料塞进 state：state 也要做最小化、加密、权限与删除设计。
@@ -99,4 +113,4 @@ py -3.11 starter.py resume --decision reject
 
 </details>
 
-下一步：回到 [Stage 7 上线四步](../../../stages/07-multi-agent-production.zh-Hans.md#-上线四步eval--observability--approvalrecovery--deploy)，再做 Deploy 练习。
+下一步：回到 [C4 上线四步](../../../stages/07-multi-agent-production.zh-Hans.md#-上线四步eval--observability--approvalrecovery--deploy)，再做 Deploy 练习。

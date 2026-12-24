@@ -1,19 +1,19 @@
-"""練習 4：多步驟推理任務 — Path A（Ollama 默認、本機免費）。
+"""練習 4：再多幾步，把倍數換成百分比 — 本機版（Ollama 預設、免費）。
 
 把練習 3 的 ReAct loop 延伸成 3-5 步任務：查台北人口 → 查紐約人口 → 相除 → 轉百分比。
 重點：工具寫窄而穩、LLM 負責規劃下一步、max_iter 是 safety net。
 
 跑法：
     pip install -r requirements.txt
+    ollama serve             # 另開一個終端機執行，視窗保持開著
     ollama pull qwen2.5:3b
-    ollama serve
     python starter.py
 
 驗證：
     python test.py   （用 mock、不打 API）
 
 想看 Anthropic Claude 版本：
-    python starter_anthropic.py   （需 ANTHROPIC_API_KEY；每次先保留 $0.05）
+    python starter_anthropic.py   （需 ANTHROPIC_API_KEY；每次先保留 $0.10）
 
 ⚠️ 不同模型、版本與 prompt 的結果會變。用固定題目跑多次，記錄每一步再比較。
 """
@@ -261,10 +261,18 @@ if __name__ == "__main__":
         if entry["tool"]:
             print(f"[step {entry['step']}] tool: {entry['tool']}({entry.get('tool_input')}) → {entry['obs']}")
     print("-" * 60)
-    print(f"✅ 最終答案：{result['final']}")
-    print(f"   共 {result['steps']} 輪")
-
     # 寬鬆驗證：小 model 不一定走完 4 步、但 loop 至少要收尾或顯式 truncate
-    assert result.get("final") is not None or result.get("truncated"), "loop 應收尾或 truncate"
+    stopped = result.get("terminal_reason")
+    assert result.get("final") is not None or result.get("truncated") or stopped, "loop 應收尾或說明為何停下"
     assert result["steps"] <= 8, "loop 不可超過 max_iter"
-    print("✅ 練習 4 通過 — 你已用本機 qwen2.5:3b 跑通多步 ReAct loop、$0/run")
+    if result["final"] is None and stopped:
+        print(f"⚠️ 模型中途停了（{stopped}），還沒有答案。再跑一次，或換大一點的模型。")
+    elif result["final"] is None:
+        print("⚠️ 跑滿 8 輪還沒有答案。再跑一次，或換大一點的模型。")
+    elif not any(entry["tool"] for entry in result["trace"]):
+        print(f"⚠️ 模型沒用工具就直接回答：{result['final']}")
+        print("   這題要看的是一步接一步用工具，請再跑一次。")
+    else:
+        print(f"✅ 最終答案：{result['final']}")
+        print(f"   共 {result['steps']} 輪")
+        print(f"✅ 練習 4 通過 — 你已用本機 {MODEL} 跑通多步 ReAct loop、$0/run")

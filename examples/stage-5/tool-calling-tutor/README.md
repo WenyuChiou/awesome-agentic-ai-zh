@@ -6,7 +6,7 @@
 
 > 你問台北幾度，模型卻沒查天氣就回答了？先照下方步驟安裝助教，再到 Claude Code 輸入 `/tool-calling-tutor`，告訴它你看到了什麼。
 
-對應 [Stage 3 — 工具使用與第一個 Agent Loop](../../../stages/03-tool-use-and-hello-agent.md)，也可以在 [Stage 5](../../../stages/05-claude-code-ecosystem.md) 的 5.3 節學怎麼寫自己的 Skill。
+對應 [C1 — 工具使用與第一個 Agent Loop](../../../stages/03-tool-use-and-hello-agent.md)，也可以在 [B4](../../../stages/05-claude-code-ecosystem.md) 的 5.3 節學怎麼寫自己的 Skill。
 
 ## 為什麼這個 skill 存在
 
@@ -24,9 +24,12 @@
 
 ## 怎麼安裝
 
-在專案最外層（放著 `stages` 和 `examples` 的資料夾）開啟終端機。下面兩種安裝方式選一種就好。
+這個助教在 Claude Code 裡用。還沒裝的話，先看[第一次開 Claude Code](../../../resources/setup-guide.md#-d--第一次開-claude-code)。
 
-### Option A：user 級（所有 project 共用）
+還沒有專案檔案？到 [GitHub](https://github.com/WenyuChiou/awesome-agentic-ai-zh) 選 **Code → Download ZIP** 並解壓縮。再到最外層（放著 `stages` 和 `examples` 的資料夾）開啟終端機。下面兩種安裝方式選一種就好。
+
+<a id="option-auser-級所有-project-共用"></a>
+### 做法 A：裝在個人資料夾（所有專案都能用）
 
 ```powershell
 $repoRoot = Get-Location
@@ -40,7 +43,8 @@ Copy-Item -Recurse -Force -LiteralPath (Join-Path $skillSource "evals") -Destina
 
 English 請改複製 `translations/SKILL.en.md`；簡體中文請改複製 `translations/SKILL.zh-Hans.md`。
 
-### Option B：project 級（只在這個 repo 觸發）
+<a id="option-bproject-級只在這個-repo-觸發"></a>
+### 做法 B：裝在專案裡（只有這個專案能用）
 
 ```powershell
 $repoRoot = Get-Location
@@ -113,30 +117,32 @@ tool-calling-tutor/
 python examples/stage-5/tool-calling-tutor/evals/check_evals.py
 ```
 
+用 `uv` 裝 Python 的話，把 `python` 換成 `uv run --python 3.12 python`。
+
 看到 `PASS: 5/5`，表示五個案例都寫了預期行為，連到的參考檔案也都找得到。這一步不會呼叫模型。想評估模型的實際回答，可以再看 [promptfoo](https://github.com/promptfoo/promptfoo)。這份 `evals.json` 是給本範例用的。
 
 ## 跟其他資源的關係
 
-1. 在 [Stage 3 的天氣範例](../../stage-3/01-function-calling/README.md)選本機路線，執行 `python starter.py`。
+1. 在 [C1 的天氣範例](../../stage-3/01-function-calling/README.md)選本機版，執行 `python starter.py`。
 2. 如果看到 `Expected exactly one tool call; received 0.`，表示模型沒有請程式查天氣。安裝助教後，在 Claude Code 輸入 `/tool-calling-tutor`，貼上這行訊息，問：「我該先檢查哪裡？」
-3. 按建議改一處，再執行 `python starter.py`。看到 `Stage 3 Exercise 1 Ollama check passed`，就表示這次成功了。
+3. 按建議改一處，再執行 `python starter.py`。看到 `C1 Exercise 1 Ollama check passed`，就表示這次成功了。
 
 想查工具可以收哪些資料，請看[工具規格速查表](../../../resources/schema-design-cheatsheet.md)。遇到不熟的詞，可以查[名詞表](../../../resources/glossary.md)。
 
 ## 不處理什麼
 
-| 情境 | 路 |
+| 情境 | 去哪裡 |
 |---|---|
-| LangChain / LangGraph / CrewAI / Pydantic AI | Stage 4 |
+| LangChain / LangGraph / CrewAI / Pydantic AI | C3 |
 | 寫 MCP server / client | `resources/cookbook.md` 2 |
-| Production observability / cost tracking | Stage 7 |
+| Production observability / cost tracking | C4 |
 | 一般 prompt engineering | Stage 2 |
 
 ## 延伸
 
-- **改 trigger phrases**：在 SKILL.md frontmatter `description` 加你自己常用的觸發句
-- **加你的 case 到 references/**：debug-flowchart 裡開新 Section、把你碰到的 weird case 記下來
-- **fork 成你的版本**：這個 skill 設計就是 Stage 5 5.3 的 meta-example、歡迎 fork
+- **換成你習慣的說法**：在 SKILL.md 最上面的 `description` 加上你常用的句子，它會比較容易被叫出來。
+- **記下你碰到的怪狀況**：在 `references/` 的 debug-flowchart 裡新增一節。
+- **改成你的版本**：這個 Skill 就是 B4 5.3 的示範，歡迎複製一份來改。
 
 <details markdown="1">
 <summary>目前來源</summary>
@@ -146,4 +152,4 @@ python examples/stage-5/tool-calling-tutor/evals/check_evals.py
 
 ## License
 
-跟 repo 一致（MIT）。Skill body 改寫、fork、商用都 OK。
+授權和這個 repo 一樣是 MIT，使用前先讀 [LICENSE](../../../LICENSE)。

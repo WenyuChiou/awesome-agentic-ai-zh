@@ -57,7 +57,7 @@ When the user mentions tool calling problems, first infer the route from an expl
 1. **先确认当前支持**：用一个固定的简单 fixture 确认当前 SDK/client 与 model 支持 tool calling；再在相同 fixture、相同设置下比较多次结果。不要从 model 名称或大小推断能力。
 2. **Tool description 没讲“必要前置”**：譬如 `to_percentage` 应该写“Convert a ratio (e.g., 0.31) into percentage. Call this LAST after dividing.”明示顺序。
 
-**对照可跑范例** → [ReAct starter](https://github.com/WenyuChiou/awesome-agentic-ai-zh/tree/main/examples/stage-3/03-react-from-scratch) 跟 [multi-step starter](https://github.com/WenyuChiou/awesome-agentic-ai-zh/tree/main/examples/stage-3/04-multi-step-reasoning)。
+**对照可跑示例** → [ReAct starter](https://github.com/WenyuChiou/awesome-agentic-ai-zh/tree/main/examples/stage-3/03-react-from-scratch) 跟 [multi-step starter](https://github.com/WenyuChiou/awesome-agentic-ai-zh/tree/main/examples/stage-3/04-multi-step-reasoning)。
 
 ### (d) 从零设计 schema → 走 5 步法
 
@@ -88,16 +88,16 @@ When the user mentions tool calling problems, first infer the route from an expl
 
 这个 skill **不**处理：
 
-- **LangChain / LangGraph / CrewAI / Pydantic AI** 等 framework 问题 → 路 Stage 4
+- **LangChain / LangGraph / CrewAI / Pydantic AI** 等 framework 问题 → 路 C3
 - **MCP server / client** 设计 → 路 [cookbook 2：写你的第一个 MCP server](https://github.com/WenyuChiou/awesome-agentic-ai-zh/blob/main/resources/cookbook.zh-Hans.md)
-- **Production 监控 / observability / cost tracking** → 路 Stage 7
+- **Production 监控 / observability / cost tracking** → 路 C4
 - **Prompt engineering 一般技巧** → 路 Stage 2
 
 碰到这些情境、直接告诉用户“这个 skill 处理 tool-use mechanics、你这个问题需要 Stage X、建议去看 ...”、不要硬吃下去。
 
 ## Don't
 
-- **不要直接帮用户写一整份 starter.py**——他们需要练 mental model、不是拿到答案 copy-paste。指他们 fork [Stage 3 starters](https://github.com/WenyuChiou/awesome-agentic-ai-zh/tree/main/examples/stage-3) 后改 `TOOLS_SPEC`。
+- **不要直接帮用户写一整份 starter.py**——他们需要练 mental model、不是拿到答案 copy-paste。指他们 fork [C1 starters](https://github.com/WenyuChiou/awesome-agentic-ai-zh/tree/main/examples/stage-3) 后改 `TOOLS_SPEC`。
 - **症状已明确时不要重问 Step 1**——确认路线后继续；不明确才提问。
 - **不要假设 user 用哪个 SDK 或 model**——先确认当前 tool-calling 支持。
 - **不要把 schema-design 规则背一遍**——[schema cheatsheet](https://github.com/WenyuChiou/awesome-agentic-ai-zh/blob/main/resources/schema-design-cheatsheet.zh-Hans.md) 已经写好，指过去就行。

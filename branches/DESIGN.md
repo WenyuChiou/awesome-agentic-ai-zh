@@ -10,15 +10,14 @@
 
 ### Branch 跟 Track 的關係
 
-5 條 branch 設計成 **兩條軌道走完都接得上**：
+五頁裡有四頁是角色頁，一頁是路線 A：
 
-- Track A 完成 A3 → 從 branches 選一條繼續
-- Track B 完成 Stage 7 → 從 branches 選一條繼續
-- Branch entry 的 curation 標準**不依軌道區分**——同一個工具不論是 Track A 用法（用現成 CLI）還是 Track B 用法（自己接 SDK），都放在對應 audience 的 branch 內
+- `for-everyday-users` 就是路線 A 的本文，A1–A4 四站都在這一頁。讀者可以從首頁直接進來，不用先走完別的路線。
+- `for-researcher`、`for-developer`、`for-teacher`、`for-knowledge-worker` 用自己的工作情境帶一個練習，再用一張小表告訴讀者接下來走 A、B 還是 C。
+- Branch entry 的 curation 標準**不依路線區分**。同一個工具不論是現成拿來用，還是自己接 SDK，都放在對應讀者的頁面。
+- 四個角色頁的第一個練習都有 `#first-exercise` 錨點，日常使用者用 `#reminder-practice`。首頁和文件站可以連到這裡，換標題也不會斷。研究人員頁的第一個練習是「51.5% 在算什麼」，錨點放在「對原文」那一步。
 
-**例外：for-everyday-users branch 可以直接進入**——不一定要走完軌道。這條 branch 的目標讀者是「Claude.ai / ChatGPT 重度使用者，想用 AI 但不一定想 build」，他們可能根本不需要碰 Track A 或 B；branch 內也明確標示「不一定要走完整條主幹」。其他 4 條 branch（researcher / developer / teacher / knowledge-worker）預設讀者已走完一條軌道。
-
-Branch maintainer 應該意識到：**進來看 branch 的讀者背景可能差很多**——剛走完 Track A 的人對 framework 內部不熟、剛走完 Track B 的人對 CLI 操作可能不熟、直接進 everyday-users 的人對 Stage 0-2 都可能跳過。Branch entry 的 prose 要盡量讓這幾種讀者都看得懂。
+Branch maintainer 應該意識到：**進來的讀者背景可能差很多**。有人第一次用助手，有人剛做完 B5，有人已經會寫程式。頁面要讓這幾種讀者都看得懂，第一次用助手的人先導回共用基礎 Stage 0–3。
 
 ### 太少（≤3）的問題
 3 個會強行把多個 audience 塞同一條，譬如「professional」涵蓋 dev + researcher + knowledge worker——但他們的 pain point 完全不同。研究者要 grounded citation，開發者要 git-native，知識工作者要 email triage——硬擠成一條 branch 會讓 entry 互相 dilute。
@@ -43,39 +42,45 @@ audience 切太細會：
 
 | Branch | 核心 pain | branch 主要回應 |
 |---|---|---|
-| <img class="course-symbol" src="../resources/ui/course/researcher.webp" width="28" height="28" alt=""> 研究人員 | 「我要 review 100 篇 paper、寫 lit review，但時間不夠」 | 文獻 RAG、Outline-driven 寫作、Zotero 整合 |
-| <img class="course-symbol" src="../resources/ui/course/developer.webp" width="28" height="28" alt=""> 開發者 | 「我有 10 個 PR 要 review、每個 codebase 都不同 convention」 | git-native CLI、IDE coding agent、code review skill |
-| <img class="course-symbol" src="../resources/ui/course/teacher.webp" width="28" height="28" alt=""> 教師 | 「備課要花 4 小時、我手上的 prompt 都太通用」 | 學科特化 prompt、課程素材、評量自動化 |
-| <img class="course-symbol" src="../resources/ui/course/knowledge-worker.webp" width="28" height="28" alt=""> 知識工作者 | 「每天信箱 100 封、會議紀錄要轉成 action items、隔天還要寫 weekly report」 | Email triage、會議紀錄、自動化 workflow |
-| <img class="course-symbol" src="../resources/ui/course/everyday-users.webp" width="28" height="28" alt=""> 日常使用者 | 「我不寫 code，但想用 AI 改善生活，不知道從哪開始」 | 按工作選 Chat surface、App／Connector、CLI Agent 或 Local LLM Runtime |
+| <img class="course-symbol" src="../resources/ui/course/researcher.webp" width="28" height="28" align="absmiddle" alt=""> 研究人員 | 「我要 review 100 篇 paper、寫 lit review，但時間不夠」 | 文獻 RAG、Outline-driven 寫作、Zotero 整合 |
+| <img class="course-symbol" src="../resources/ui/course/developer.webp" width="28" height="28" align="absmiddle" alt=""> 開發者 | 「我有 10 個 PR 要 review、每個 codebase 都不同 convention」 | git-native CLI、IDE coding agent、code review skill |
+| <img class="course-symbol" src="../resources/ui/course/teacher.webp" width="28" height="28" align="absmiddle" alt=""> 教師 | 「備課要花 4 小時、我手上的 prompt 都太通用」 | 學科特化 prompt、課程素材、評量自動化 |
+| <img class="course-symbol" src="../resources/ui/course/knowledge-worker.webp" width="28" height="28" align="absmiddle" alt=""> 知識工作者 | 「每天信箱 100 封、會議紀錄要轉成 action items、隔天還要寫 weekly report」 | Email triage、會議紀錄、自動化 workflow |
+| <img class="course-symbol" src="../resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> 日常使用者 | 「我不寫 code，但想用 AI 改善生活，不知道從哪開始」 | 走路線 A 的四站：交代事情、連接與權限、做成 Skill、串成流程 |
 
 每個 branch 的 entry 選入都應該回到「能不能解決核心 pain」這個問題。如果不能，就是 entry 該放別的地方。
 
 ## Branch 頁的閱讀順序
 
+這裡說的「可見」，是指 Markdown 裡不放進預設關閉的 `<details>`。文件站會另外把長頁收成一行一個標題，規則寫在 `stages/DESIGN.md` 的「漸進式揭露」。時間、費用、帳號和常見問題放在 `🙋` 開頭的段落，排在完成檢查前面。四個角色頁的進階用法放在 `🧪` 開頭的段落，排在 `🙋` 前面，讀者看標題就知道裡面有什麼。
+
 加入 `scripts/reader-ux-pages.yml` 的 Branch 不是工具倉庫。讀者第一次打開頁面時，必須依序看到 `📌` 這條路解決什麼、`🎯` 四個目標、`🧩` 粗體核心詞、`🛠` 一個可直接複製的安全任務、可選入口、必修閱讀與 `✅` 完成條件。收合與否看讀者是否立刻需要：第一題會用到的來源、推薦入口與安全警告必須可見；時間、帳號、費用、替代方案、進階流程與排錯才放進預設關閉的 `<details markdown="1">`。必修閱讀與精選 Projects／學習資源保持可見，因為安全政策、工具身分與下一個入口很容易被忽略。舊深連結的空 anchor 要放在語意相符的新 heading 或收合摘要旁，不能全部堆在頁首。
 
-白話只能降低理解門檻，不能刪掉專業詞。研究人員頁要保留 Source、Claim、Citation、Source Verification、Literature RAG、Reproducibility、Private Data 與 Human Review；第一個任務固定教「公開 paper → 三個問題 → 逐 citation 對原文 → 未支持就標出」。開發者頁要保留 IDE／Surface、Coding Agent／Harness、Provider／Router、Model／Runtime、Sandbox、Approval、Diff／Rollback 與 Eval／Observability，而且成對列出不代表它們是同義詞；第一個任務固定教 `read-only plan → 人工批准 → 小改 → diff → test → 人工 review → rollback`，且不授權 push、merge 或 deploy。教師頁要保留 Learning Objective、Scaffolding、Rubric、Formative Assessment、AI Literacy、Student Data、Human Review 與 Academic Integrity；第一個任務固定使用虛構課堂資料，教「目標 → AI 草稿 → 教師檢查隱私／事實／偏見 → 學生使用 → 教師觀察並修改」。
+白話只能降低理解門檻，不能刪掉專業詞。研究人員頁要保留 Source、Claim、Citation、Source Verification、Literature RAG、Reproducibility、Private Data 與 Human Review；第一個練習固定查「51.5% 在算什麼」，再換一篇公開 paper 練「三個問題 → 逐 citation 對原文 → 未支持就標出」。開發者頁要保留 IDE／Surface、Coding Agent／Harness、Provider／Router、Model／Runtime、Sandbox、Approval、Diff／Rollback 與 Eval／Observability，而且成對列出不代表它們是同義詞；第一個任務固定教 `read-only plan → 人工核准 → 小改 → diff → test → 人工 review → rollback`，且不授權 push、merge 或 deploy。教師頁要保留 Learning Objective、Scaffolding、Rubric、Formative Assessment、AI Literacy、Student Data、Human Review 與 Academic Integrity；第一個任務固定使用虛構課堂資料，教「目標 → AI 草稿 → 教師檢查隱私／事實／偏見 → 學生使用 → 教師觀察並修改」。
 
-開發工具的「核心身分」和「Surface」必須分開說明。兩欄資源表以有標籤的獨立段落呈現這兩個欄位，不能把它們合成一種工具分類。Coding agent 可以同時有 CLI、IDE、desktop、cloud、CI 或 SDK surface；IDE／CLI 不是互斥產品分類。OpenRouter 是 API Router，Ollama 是 local model runtime，OpenCode／Pi 等才是 coding agent／harness，不能因名字相近而混在一起。
+開發工具的「核心身分」和「Surface」必須分開說明。資源表的用途欄以有標籤的獨立段落呈現這兩個欄位，不能把它們合成一種工具分類。Coding agent 可以同時有 CLI、IDE、desktop、cloud、CI 或 SDK surface；IDE／CLI 不是互斥產品分類。OpenRouter 是 API Router，Ollama 是 local model runtime，OpenCode／Pi 等才是 coding agent／harness，不能因名字相近而混在一起。
 
-完整資源表保留五星編輯評分，但不保存 GitHub stars。研究人員頁固定 15 筆、`3／4／5／2／1` 五組；開發者頁固定 14 筆、`4／6／2／2` 四組，補齊現行 Codex 與 GitHub Copilot，並把 Continue、Roo Code 放在維護／歷史組；教師頁固定 12 筆、`3／3／3／3` 四組；知識工作者頁固定 15 筆、`4／4／2／3／2` 五組；日常使用者頁現為 23 筆、`4／8／4／4／2／1` 六組，其中 8 筆是個人 Agent 產品。五頁的必修閱讀、精選工具及學習資源預設可見，因為安全入口與工具身分直接影響第一個練習。每組使用獨立 `<tbody>` 與真正 `rowspan`；三語的 URL、順序、評分、狀態、授權與安全限制要結構化比對。已封存的 `open_deep_research` 與 Roo Code 只能放歷史組；已封存的 Flowise 不放進知識工作者現行推薦組。Gemini Notebook 第一次出現時可附舊名 NotebookLM 幫助辨識。教師頁不能把一般消費者帳號寫成學校已核准方案；地區、資格與資料條款不確定時要明說。
+完整資源表保留五星編輯評分，但不保存 GitHub stars。研究人員頁固定 15 筆、`3／4／5／2／1` 五組；開發者頁固定 14 筆、`5／6／2／1` 四組，收錄現行的 Codex、GitHub Copilot 與 Google Antigravity，並把 Continue 放在維護／歷史組；教師頁固定 12 筆、`3／3／3／3` 四組；知識工作者頁固定 15 筆、`4／4／2／3／2` 五組；日常使用者頁現為 17 筆、`4／8／4／1` 四組，其中 8 筆是個人助手 產品。五頁的必修閱讀、精選工具及學習資源預設可見，因為安全入口與工具身分直接影響第一個練習。每組使用獨立 `<tbody>` 與真正 `rowspan`；三語的 URL、順序、評分、狀態、授權與安全限制要結構化比對。已封存的 `open_deep_research` 只能放歷史組；Roo Code 也已封存，它的位置改給路線 B 有教的 Google Antigravity，不再列出；已封存的 Flowise 不放進知識工作者現行推薦組。Gemini Notebook 第一次出現時可附舊名 NotebookLM 幫助辨識。教師頁不能把一般消費者帳號寫成學校已核准方案；地區、資格與資料條款不確定時要明說。
 
 知識工作者頁的九個核心詞固定為 **Source**、**Action Item**、**Knowledge Base**、**Private Data**、**Human Review**、**App／Connector**、**MCP Server**、**Workflow Automation** 與 **Approval Gate**。第一題只用虛構會議紀錄，固定輸出 `Decision | Action Item | Owner | Due date | Source sentence | Needs confirmation`，缺少人名或日期時要標記確認，不得猜測或直接寫回外部系統。ChatGPT 現行把 Connector 稱為 App，但不同供應商仍可能保留 Connector；App／Connector 是服務內的橋，MCP Server 是協定端點，Workflow Automation 是 trigger／condition／action 的重複流程，三者不能互換。官方 MCP Registry 仍是 Preview，namespace／metadata 驗證不能寫成安全背書。n8n 的 Sustainable Use License、Dify／LobeHub 的額外商用條件，以及自架工具實際資料流都要明寫；固定安裝時間、整合數量與 GitHub stars 不進教材。
 
 教師頁的安全線與新圖都不能暗示 AI 可以自行評分、診斷學生、推測特殊教育需求或用單次輸出判定能力。圖只表達教師把關循環，不取代 Human Review、校方政策或所在地規則；三語版本必須保持相同五步、同一箭頭方向與各自語系文字。
 
-日常使用者頁的九個核心詞固定為 **Prompt**、**Source**、**Private Data**、**Hallucination**、**Human Review**、**App／Connector**、**CLI Agent**、**Local LLM／Runtime** 與 **Approval Gate**。第一題只用虛構訊息，固定輸出 `Draft | Facts copied | Needs confirmation`，不能猜測或自行傳送。Chat surface、App／Connector、CLI Agent、Local LLM Runtime 是按工作選的四扇門，不是由低到高的 Tier；desktop 只是 surface，不代表功能等級。App／Connector 的能力取決於方案、地區、workspace 與原服務權限；CLI Agent 在寫檔／執行命令前要有 preview／diff／approval；Local Runtime 啟用 cloud model、web search 或雲端功能時，不能再宣稱所有資料都留在裝置。
+日常使用者頁就是**路線 A**，A1–A4 放在同一頁，用同一場聚餐串起來。每一站比上一站多一樣東西：A1 只有一則訊息，A2 多了行事曆和權限，A3 多了一張做成 Skill 的步驟卡，A4 把前三站串成流程，並設提醒。核心詞固定四個：**個人助手**、**人工核准關卡**、**提示注入**、**觸發條件**，按站分組。工具、連接器、MCP、記憶、規則、Skill、核准、排程和工作流程在共用的 Stage 3 教觀念，三條路線都要先讀。幻覺在 Stage 1 教。Stage 3 只試用一次別人寫好的步驟卡，A3 才從頭做一個，還要測該用、缺資料、該停和不該用四種情況。
 
-連接前的「讀什麼、送去哪、能改什麼、怎麼收回」四問放在核心詞後，保持展開。個人 Agent 的資格、候補狀態與重要資料限制也不能只藏在補充選單。Claude Duet 是產品，不是新的模型家族；只更新它自己的查核日期，不重標未複查的其他產品。來源與星等說明必須明示文件查核不等於實測。
+第一題只用虛構訊息，固定輸出 `Draft`、`Facts copied`、`Needs confirmation`，不能猜測或自行傳送。每一站都要能在沒連帳號、沒有該功能時做完。用手機和網頁就能走完，不要求命令列。CLI Agent 留在路線 B，本機模型與「資料是否留在裝置」的說明放在設定指南。
 
-日常使用者的完整資源表採兩欄：「分類」與「資源、用途與限制」。每筆依序顯示名稱與星等、工具身分、用途、狀態／授權、限制；只搬排，不刪除原有欄位資訊。分類仍以六個 `<tbody>` 和真正 `rowspan` 合併。外層 `reader-resource-catalog` 使用有名稱、可鍵盤聚焦的 region；手機直接向下讀，不把重要資訊藏進收合區，也不把七欄硬縮成窄字柱。
+例子要挑日常小事，比喻一次只講一件事，例如給權限像給鑰匙、排程像定時電鍋。語氣用「建議先…」「可以…」，安全底線仍要說清楚不能做什麼。各家設定只列官方說明連結，沒讀過原文就不寫按鈕位置。
 
-其餘四條角色路線沿用相同兩欄容器。研究人員、教師與知識工作者每筆依序保留名稱與星等、用途、狀態／授權、限制；開發者另外保留有標籤的「核心身分」與「主要 Surface」兩段，最後一段保留原有狀態、授權與限制，不拆出未查證的新結論。四頁各自的分類名稱、資源順序與分組數量維持上列契約；不能用刪列、藏欄、縮小字體或重複星等來假裝變短。搬排時逐格比較原始內容，三語核對 URL、星等、欄位順序與安全限制，再以手機與桌面實際建置頁確認。
+連接前的「讀什麼、送去哪、能改什麼、怎麼收回」四問放在 A2，保持展開。個人助手 的資格、候補狀態與重要資料限制也不能只藏在補充選單。Claude Duet 是產品，不是新的模型家族；只更新它自己的查核日期，不重標未複查的其他產品。來源與星等說明必須明示文件查核不等於實測。
+
+日常使用者的完整資源表採五欄：「分類」「專案／文件」「評分」「用途」「限制」。工具身分寫在用途欄，狀態／授權寫在限制欄；只搬排，不刪除原有欄位資訊。分類以四個 `<tbody>`（4／8／4／1）和真正 `rowspan` 合併。外層 `reader-resource-catalog` 使用有名稱、可鍵盤聚焦的 region；手機直接向下讀，不把重要資訊藏進收合區，也不把七欄硬縮成窄字柱。
+
+其餘四頁沿用相同的五欄表。研究人員、教師與知識工作者每筆依序保留名稱、星等、用途、狀態／授權、限制；開發者的用途欄另外保留有標籤的「核心身分」與「主要 Surface」兩段，限制欄保留原有狀態、授權與限制，不拆出未查證的新結論。四頁各自的分類名稱、資源順序與分組數量維持上列契約；不能用刪列、藏欄、縮小字體或重複星等來假裝變短。搬排時逐格比較原始內容，三語核對 URL、星等、欄位順序與安全限制，再以手機與桌面實際建置頁確認。
 
 這四頁的 repo 連結優先顯示專案短名稱，省略作者／組織前綴；完整 `owner/repo` 保留在 URL，不在名稱裡插入 `<br>` 強制換行。已有清楚的產品名稱就沿用，三語保持同一專案與連結。英文研究者的分類以 `Repeatable research and evidence` 對應「可重現與證據」，避免長單字撐寬分類欄；正式名詞仍由正文解釋。GitHub 原生 Markdown 不載入本站 CSS；驗收時檢查 table 的 `scrollWidth`，不能只看外框寬度便宣稱沒有裁切，也不靠不可見字元或被過濾的 `<wbr>` 補救。
 
-文件站在 600 px 以下改為「分類橫向標題 → 全寬資源」，不再替左側分類保留整欄。桌面仍用原有兩欄與真正 `rowspan`；兩種畫面共用同一份內容。必讀、名稱、星等、用途、工具身分、授權與限制不隱藏、不截斷，也不縮字。驗收須量測手機資源欄至少占表格寬度 90%，分類在內容上方；只驗沒有 overflow 不代表好讀。GitHub 原生預覽另行檢查，但不宣稱它能套用文件站 CSS。
+文件站在 600 px 以下改為「分類橫向標題 → 全寬資源」，不再替左側分類保留整欄。桌面仍用原有五欄與真正 `rowspan`；兩種畫面共用同一份內容。必讀、名稱、星等、用途、工具身分、授權與限制不隱藏、不截斷，也不縮字。驗收須量測手機資源欄至少占表格寬度 90%，分類在內容上方；只驗沒有 overflow 不代表好讀。GitHub 原生預覽另行檢查，但不宣稱它能套用文件站 CSS。
 
 ---
 
@@ -92,7 +97,7 @@ audience 切太細會：
 ### 3. 應用場景
 同一個工具在不同場景下歸類不同。例如：
 
-- **Ollama**：給 everyday-users 是「Local LLM Runtime 入口」，給 developer 是「開發 agent 的本地測試 backend」——兩處都要說清 cloud model／web search 不是本機推論；基礎模型說明仍由 **Stage 1** 提供。
+- **Ollama**：路線 A 不放，日常使用者用現成的 App 就好。for-developer 說明它是 Local Model Runtime，B1 的選擇表列出它。兩處都要說清 cloud model／web search 不是本機推論；基礎模型說明仍由 **Stage 1** 提供。
 - **f/prompts.chat**：放 for-teacher（給教師當教材參考）、也放 for-everyday-users（不寫 code 也能用的 prompt 庫）。
 
 ### 灰色地帶處理（同一 repo 出現在多 branch）
@@ -116,8 +121,9 @@ audience 切太細會：
 
 ## 兩種 entry 結構：job-based doors vs flat
 
-### Job-based doors（用在 for-everyday-users）
-**使用條件**：入口的能力、風險與使用目的不同，但不是由低到高的升級關係。Everyday users 固定按工作選 Chat surface、App／Connector、CLI Agent 或 Local LLM Runtime；每扇門都在表中先說用途與動手前的安全檢查。四列短表比流程圖更容易讀，也避免讀者把箭頭誤認成必走順序，因此不再使用 `branch-tier-progression.png`。
+<a id="job-based-doors用在-for-everyday-users"></a>
+### Job-based doors（目前沒有頁面使用）
+**使用條件**：入口的能力、風險與使用目的不同，但不是由低到高的升級關係。日常使用者頁原本用四扇門，改成路線 A 後換成依序走的 A1–A4，因為每一站都接著上一站交出更多權限。
 
 ### Flat 結構（其他 4 個 branch 都用這個）
 單一個 list，照子主題分類（Coding Agents / Code Review / Workflow Tools 等）。
@@ -144,14 +150,11 @@ audience 切太細會：
 
 ## 加新 branch 的決策樹
 
-先問現有路線是否已能處理這個需求。若能，補一節就好。若仍有一群讀者需要不同的學習順序或完成條件，再考慮開新路線。
+照順序問，第一個「是」就停。
 
-<details markdown="1">
-<summary>展開新增路線的判斷圖</summary>
-
-![加新 branch 決策樹](../resources/diagrams/add-branch-decision-flow.png)
-
-</details>
+1. 現有的路線或角色頁已經能處理？補一節就好。
+2. 只有例子不同，學習順序和完成條件都一樣？在現有頁面換例子。
+3. 有一群讀者需要不同的學習順序，而且找得到練習、也有人能三語一起維護？再考慮開新的一頁。
 
 ### 範例：要不要加 `for-data-scientists`？
 - pain 已被 for-researcher 涵蓋（文獻 RAG、實驗設計）

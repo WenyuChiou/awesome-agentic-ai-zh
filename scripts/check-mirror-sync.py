@@ -6,7 +6,7 @@ Mirror sync reminder.
 walkthroughs/ examples/ 或 README.md / CONTRIBUTING.md）、但沒同時改對應的 .en.md / .zh-Hans.md
 mirror、產生一個 PR comment body 寫到 .mirror-sync-comment.md、提示 contributor。
 
-Soft reminder — 不擋 PR。zh-TW canonical、mirror sync 是 Path B（slower cadence）。
+這個腳本只留言提醒。規則寫在 CONTRIBUTING.md：公開教材的三語要在同一個 PR 一起更新。
 
 Usage:
     python scripts/check-mirror-sync.py --pr-base origin/main
@@ -117,13 +117,14 @@ def write_comment_body(gaps: list[tuple[str, list[str]]], out_path: Path) -> Non
     lines.extend(
         [
             '',
-            '> 💡 **This is a soft reminder, not a blocker.** zh-TW is the canonical',
-            '> version of this repo. Mirror files (`.en.md` / `.zh-Hans.md`) sync',
-            '> is on a slower cadence (Path B). Update when convenient — or open a',
-            '> separate sync PR later.',
+            '> **三語要在同一個 PR 一起更新。** 只會一種語言的話，請開 issue，',
+            '> 附上建議的文字，維護者會安排同步。',
             '',
-            '> If the canonical change is purely cosmetic (typo, whitespace, etc.),',
-            '> mirror sync can be safely skipped.',
+            '> **Please update all three languages in the same PR.** If you only know',
+            '> one of them, open an issue with your suggested wording and a',
+            '> maintainer will arrange the rest.',
+            '',
+            '> A typo that exists only in the Traditional Chinese page needs no sync.',
             '',
         ]
     )

@@ -21,6 +21,16 @@ python scripts/check-links.py --quiet
 
 依賴：`pip install requests`
 
+## `check-changed-links.py` — 只查這次新增的連結
+
+PR 的必要檢查會跑它。404、410 和「深層頁面被轉到首頁」算壞掉；403、429 和逾時只記為無法確認。
+
+```bash
+python scripts/check-changed-links.py --base origin/main --head HEAD
+```
+
+壞掉的連結會印在檢查記錄裡。在 GitHub 上跑時，也會標在 PR 的檢查結果上，不用先下載報告。
+
 ## `refresh-stars.py` — 比對 markdown 內標註的 stars 跟實際
 
 ```bash
@@ -68,9 +78,9 @@ python scripts/check-reader-ux.py
 
 完成一章的三語內容與人工複查後，才把它加入設定檔。若要調高既有上限或刪除可見 heading，先解釋讀者體驗為什麼沒有倒退；不可只為了讓 gate 變綠而放寬。
 
-## `test_stage07_examples.py` — 鎖住五組可執行範例
+## `test_stage07_examples.py` — 鎖住六組可執行範例
 
-這個 gate 同時檢查五個資料夾的三語 README、current-major requirements、固定模型 ID、PowerShell-first 離線入口、預設關閉的補充內容、預算公式、嚴格 Judge parser、Prompt caching 最低長度、FastAPI 輸入上限與非 root Docker。它是結構與安全回歸，不取代十個直接執行的 behavior tests，也不會呼叫 live model。
+這個 gate 同時檢查六個資料夾的三語 README、current-major requirements、固定模型 ID、PowerShell-first 離線入口、預設關閉的補充內容、預算公式、嚴格 Judge parser、Prompt caching 最低長度、FastAPI 輸入上限與非 root Docker。它是結構與安全回歸，不取代各資料夾自己的行為測試，也不會呼叫 live model。
 
 ```powershell
 python -m pytest scripts/test_stage07_examples.py -q
@@ -79,7 +89,7 @@ python -m pytest scripts/test_stage07_examples.py -q
 ## `test_stage075_content.py` — 鎖住進階概念 reading-map
 
 這個 gate 檢查 Stage 7.5 三語是否保留四個可見粗體進階概念、五個選修模式、
-4 個預設關閉選單、24 筆資源與 `5／5／5／5／4` rowgroups。它也鎖住「正文先解釋
+4 個預設關閉選單、25 筆資源與 `6／5／5／5／4` rowgroups。它也鎖住「正文先解釋
 九個名詞，第一張圖才出現」的順序、freshness marker、AutoGen／Agent Framework／
 Sandbox Agents／Dynamic Workflows 現行狀態、legacy 深連結，以及兩組共六張不同的
 `1672×941` locale 圖。
@@ -117,7 +127,7 @@ LANG_VARIANT=en bash scripts/build-pdf.sh
 - `dist/awesome-agentic-ai-zh-${RELEASE_VERSION}-zh-Hans.pdf`
 - `dist/awesome-agentic-ai-zh-${RELEASE_VERSION}-en.pdf`
 
-頁面順序只寫在 [`release/pages.yml`](../release/pages.yml) 一次；工具會從同一列推導繁中、簡中、英文檔名，並阻擋缺頁、順序漂移和外部 URL 漂移。Stage 0–8、Stage 7.5、A1–A3、五條角色路線、walkthrough、Capstone、Setup、Glossary、Resources、Advanced RAG、Agent Memory、CLI 與模型訓練選修都在這份清單裡。正文裡預設收合的補充內容會在 PDF 中展開。
+頁面順序只寫在 [`release/pages.yml`](../release/pages.yml) 一次；工具會從同一列推導繁中、簡中、英文檔名，並阻擋缺頁、順序漂移和外部 URL 漂移。共用基礎 Stage 0–3、路線 A、B1–B5、C1–C4、B、C 共用的兩頁、選修、結業專題和四個角色頁都在這份清單裡；後面還有 walkthrough、Setup、Glossary、Resources、進階 RAG、Agent Memory、CLI 指南和模型訓練選修。正文裡預設收合的補充內容會在 PDF 中展開。
 
 依賴：Python + PyYAML、Pandoc、WeasyPrint、Poppler、Noto CJK 與 DejaVu 字型。Ubuntu 的安裝方式與正式 workflow 相同：
 
@@ -135,6 +145,21 @@ python scripts/release_manifest.py validate-pdfs \
 
 [`release/notes.yml`](../release/notes.yml) 也只寫一次。`release_manifest.py render-notes` 會用相同 change ID、順序和共用連結產生三個語言段落。
 
+## 產圖和練習包
+
+圖上的字和練習包都由腳本產生，不要直接改輸出檔。改完文字，再重跑對應的那一支。
+
+| 腳本 | 會產生什麼 | 需要什麼 | 怎麼確認 |
+|---|---|---|---|
+| `build-lesson-diagrams.cjs [圖名…]` | 22 張教材圖和首頁角色圖 × 三語（`resources/diagrams/`）。字在 `lesson-diagrams.json`，圖示在 `lesson-art.cjs` | Node、Playwright、Noto Sans CJK、Pillow | 字太小、重疊或超出框線時會直接停下。再逐張看圖，並更新 `test_first_use_acronyms.py` 的圖片指紋 |
+| `build-banner.py` | 首頁主圖（SVG 動畫和 PNG）。字在 `roadmap-labels.json` | 平常重跑只要 Python；`--png` 要 Pillow；`--import-original` 要 Chromium、Noto Sans CJK 和完整的 git 歷史 | `python scripts/build-banner.py --check` |
+| `build-role-map.py` | 把首頁角色圖的 PNG 做成會動的 SVG。先用上面的 `build-lesson-diagrams.cjs branch-decision-tree` 畫圖 | Python、Pillow | `python scripts/build-role-map.py --check` |
+| `build-dark-roadmap.py` | 網站深色模式的主圖 | Playwright、Chrome | 沒有自動比對，重跑後看圖 |
+| `build-social-card.cjs` | GitHub 社群分享圖（`resources/ui/social/`） | Node、Playwright、Noto Sans CJK | 沒有自動比對，重跑後看圖，再手動上傳到 GitHub 的 Social preview |
+| `build-shopping-list.py` | B1–B5 用的買菜清單練習包（三個 ZIP） | Python | `python -m pytest scripts/test_shopping_list.py -q` |
+
+設計規則和每張教材圖的用途，寫在 [`locale-variant-prompts.md`](../resources/diagrams/locale-variant-prompts.md)。
+
 ## 正式 Release
 
 [`Trilingual Release`](../.github/workflows/release.yml) 只接受手動啟動：
@@ -142,7 +167,7 @@ python scripts/release_manifest.py validate-pdfs \
 1. 用 GitHub API UTC 日期驗證 calendar tag，鎖定當下 `main` SHA。
 2. 跑完整內容、連結、repository、freshness、圖片、三語網站與 tests。
 3. 產生同一份變更清單的三語說明，並上傳說明與檢查報告作為 Actions artifact。
-4. 在 `release` Environment 等待人工批准。
+4. 在 `release` Environment 等待人工核准。
 5. 再確認 `main` 沒有前進，先建 Draft Release；驗證 tag、三語說明與空附件清單，最後才發布。
 
 正式 Release 不產生或附上 PDF，也沒有 PDF 開關。上面的 PDF 工具只供另外手動匯出。

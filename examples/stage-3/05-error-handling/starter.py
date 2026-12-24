@@ -1,4 +1,4 @@
-"""練習 5：Tool 錯誤處理 — Path A（Ollama 默認、本機免費）。
+"""練習 5：工具逾時了，怎麼辦？ — 本機版（Ollama 預設、免費）。
 
 故意讓 fetch_weather 第一次回結構化 error、第二次才成功。觀察 ReAct loop 怎麼
 把 error observation 交回 LLM、讓模型自己決定 retry / 改 query / 放棄。
@@ -6,15 +6,15 @@
 
 跑法：
     pip install -r requirements.txt
+    ollama serve             # 另開一個終端機執行，視窗保持開著
     ollama pull qwen2.5:3b
-    ollama serve
     python starter.py
 
 驗證：
     python test.py   （用 mock、不打 API）
 
 想看 Anthropic Claude 版本：
-    python starter_anthropic.py   （需 ANTHROPIC_API_KEY；每次先保留 $0.05）
+    python starter_anthropic.py   （需 ANTHROPIC_API_KEY；每次先保留 $0.10）
 
 ⚠️ 不同模型、版本與 prompt 對 retry hint 的反應會變；請用固定失敗情境做 eval。
 """

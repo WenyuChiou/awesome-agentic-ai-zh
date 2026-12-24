@@ -43,7 +43,6 @@ from md_fences import code_line_flags  # noqa: E402
 # Curated blanket-safe Taiwan→Mainland vocabulary (grep-verified, this repo)
 VOCAB = {
     "呼叫": "调用",      # programming call/invoke (mainland: 调用)
-    "印出": "打印",      # print output
     "出包": "搞砸",      # Taiwan slang "screw up"
     "软体": "软件",      # software
     "网路": "网络",      # network
@@ -164,6 +163,8 @@ GUARDED_VOCAB = [
         lambda m: m.group(0) if m.group(1) else "视频",
         "影片→视频",
     ),
+    # 打印出来 is already mainland wording. A bare 印出 becomes 打印, and 印出来 keeps its 出来.
+    (re.compile("(?<!打)印出(来)?"), lambda m: "打印出来" if m[1] else "打印", "印出→打印"),
 ]
 # Mainland quote convention: 「」 (Japanese/Taiwan corner brackets)
 # → “ ” (GB/T fullwidth curly double quotes).

@@ -2,15 +2,16 @@
   <a href="./README.md">繁體中文</a> | <a href="./README.zh-Hans.md">简体中文</a> | <strong>English</strong>
 </div>
 
-# Exercise 6: Function Schema Design (bad vs good)
+# Exercise 6: Does a clear tool description help?
 
-Corresponds to [Stage 3 — Tool Use & Your First Agent Loop](../../../stages/03-tool-use-and-hello-agent.en.md) Exercise 6.
-> 🎓 **How to use this**: First run the provided `starter_bad.py` and `starter_good.py` (`python starter_bad.py`, `python starter_good.py`), then change exactly one small thing and run the existing tests again: `python test.py` and `python test_anthropic.py`. If a test fails, undo or fix that one change and try again. You do not need to rename the files or rewrite the whole solution. See [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md) for the full method.
+Corresponds to [C1 — Tool Use & Your First Agent Loop](../../../stages/03-tool-use-and-hello-agent.en.md) Exercise 6.
+> 🎓 Open a terminal in the project folder that contains `stages` and `examples`. [Activate `.venv`](../../../resources/setup-guide.en.md#stage-3), then run `cd examples/stage-3/06-schema-design`. Install the packages with the commands below. First run the offline test. Then change exactly one thing and run the existing test again. You do not need to rename the file or rewrite the whole solution. To see how a model answers, start the local model. [How to use this curriculum](../../../docs/HOW_TO_USE.en.md)
 
 > 📚 **Compare the tool descriptions.** Find `convert_temperature` in `starter_bad.py` and `starter_good.py`. Which version tells you how to supply the temperature and unit?
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ the most complete Chinese-language course out there — chapter-based, covering 16 production capabilities. **this exercise maps to hello-agents' [Extra08 — How to Write a Good Skill](https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra08-如何写出好的Skill.md)**
+>
+> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) — a chapter-by-chapter course in Chinese and English. **A Skill needs a clear description too; read [Extra08 — How to Write a Good Skill](https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra08-如何写出好的Skill.md) (in Chinese only)**
 > - [OpenAI Function Calling guide](https://developers.openai.com/api/docs/guides/function-calling) + [the schema design cheatsheet](../../../resources/schema-design-cheatsheet.en.md)
-> - Full references in [Stage 3 Curated Projects](../../../stages/03-tool-use-and-hello-agent.en.md#-curated-projects)
+> - More resources: [C1 curated projects](../../../stages/03-tool-use-and-hello-agent.en.md#-curated-projects)
 
 
 ## Why this matters
@@ -23,22 +24,27 @@ Ask “What’s 32 degrees Celsius in Fahrenheit?” Which tool does the model c
 
 Test both versions on the same questions. Count how often the assistant chooses `convert_temperature` in each one.
 
-## How to run — two paths
+<a id="how-to-run--two-paths"></a>
+## How to run — two versions
 
-### Path A (default, free, local, 4 starters)
+<a id="path-a-default-free-local-4-starters"></a>
+### Local version (default, free)
+
+Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
 
 ```powershell
 pip install -r requirements.txt
+python test.py
 ollama pull qwen2.5:3b
-ollama serve
 
-python starter_bad.py    # watch a bad schema mislead qwen
-python starter_good.py   # watch a good schema lead qwen to the right tool
+python starter_bad.py    # unclear spec: see whether qwen picks the wrong tool
+python starter_good.py   # clear spec: see whether qwen picks the right one
 ```
 
 Budget: **$0 API cost**; hardware, memory, and electricity are excluded.
 
-### Path B (Anthropic, cloud comparison)
+<a id="path-b-anthropic-cloud-comparison"></a>
+### Cloud version (Anthropic, for comparison)
 
 ```powershell
 pip install -r requirements.txt
@@ -48,45 +54,50 @@ python starter_bad_anthropic.py
 python starter_good_anthropic.py
 ```
 
+On macOS or Linux, replace the second line with `export ANTHROPIC_API_KEY="your-key"`.
+
 Budget: reserve **$0.05** per run. Actual cost is `input tokens × $1 / 1,000,000 + output tokens × $5 / 1,000,000`; Tool Use also adds prompt tokens. Prices checked on `2026-08-27`.
 
-## Validate the logic without API credits (mock-based)
+<a id="validate-the-logic-without-api-credits-mock-based"></a>
+## Validate the logic without API credits
 
 ```powershell
-python test.py            # validates Path A (Ollama) starter_bad + starter_good
-python test_anthropic.py  # validates Path B (Anthropic) starter_*_anthropic
+python test.py            # tests the local version, starter_bad + starter_good
+python test_anthropic.py  # tests the cloud version, starter_*_anthropic
 ```
 
-Each test suite also asserts on the schema structure directly (`good` has `required` + `enum`; `bad` doesn't) — not just on the LLM's choice.
+Both tests use `unittest.mock`. They never call a real API, so they cost $0. They also check the specs themselves: the good version has `required` and `enum`; the bad one does not.
 
-## Bad vs good schema A/B
+<a id="bad-vs-good-schema-ab"></a>
+## How the two tool specs differ
 
-| Design dimension | Bad | Good |
+| What to compare | Bad version | Good version |
 |---|---|---|
-| Description | "Process data." | "Use only to summarize structured JSON table rows. Do not use for temperature conversion." |
-| Param types | All `string` | `number` / `array` / actual types |
-| Required | None | `["value", "unit"]` |
-| Enum constraint | None | `["celsius", "fahrenheit"]` |
-| Error return | Plain string | Structured dict + retry_hint |
+| Description (`description`) | "Process data." | "Use only to summarize structured JSON table rows. Do not use for temperature conversion." |
+| Argument types | Everything is text (`string`) | `number` or `array`, to match the real data |
+| Required fields (`required`) | Not listed | `["value", "unit"]` |
+| Allowed values (`enum`) | No limit | `["celsius", "fahrenheit"]` |
+| What comes back on failure | Only an error | An error plus how to fix it (`retry_hint`) |
 
-## What to watch on each path (the teaching point)
+<a id="what-to-watch-on-each-path-the-teaching-point"></a>
+## What to watch in each version
 
 Try this in Ollama. Do different models pick the same tool? Keep the prompt, schema and test cases fixed and record each choice.
 
-| Observation | Anthropic Claude haiku | Ollama qwen2.5:3b |
-|---|---|---|
-| Whether bad schema guesses right | Measure with a fixed eval | Measure with a fixed eval |
-| Whether good schema picks correctly | Measure with a fixed eval | Measure with a fixed eval |
-| Gap between bad and good | Measure with a fixed eval | Measure with a fixed eval |
+| What to check | How to record it |
+|---|---|
+| How often the bad version is right | Ask the same question 5 times and count how often it picks `convert_temperature` |
+| How often the good version is right | Ask it 5 times too |
+| The gap | Subtract one number from the other |
 
-In other words: measure schema quality and model behavior together with a fixed eval. Want to run a cheap model (qwen / mistral) in production? Your schemas need to be solid enough to run in production.
+Want to use a cheaper, smaller model (such as qwen or mistral) in a real product? Write the tool spec even more clearly, then test it on the same set of questions.
 
 ## Further reading
 
-More schema design rules in [`resources/schema-design-cheatsheet.en.md`](../../../resources/schema-design-cheatsheet.en.md): clear usage, correct types, required fields, enum constraints, structured error returns.
+More tips are in the [schema design cheatsheet](../../../resources/schema-design-cheatsheet.en.md): say when to use the tool, use the right types, mark required fields, limit the allowed values, and write clear errors.
 
 ## Extensions
 
-- **Deliberately break the good schema** — remove one `enum` constraint and watch qwen start to miss
-- **Add a third tool** — one with usage similar to but boundary-blurry with `convert_temperature`, and observe the LLM's choice
-- **Combine with the structured-error pattern** from [`../05-error-handling/`](../05-error-handling/) — schema design + error handling is the combo for shipping to production
+- **Break the good version on purpose**: remove `enum` and see whether qwen starts filling in the wrong unit
+- **Add a third tool**: write one that looks a lot like `convert_temperature` and see which one the model picks
+- **Combine it with the errors from Exercise 5**: see [`../05-error-handling/`](../05-error-handling/). A tool needs both a clear spec and clear errors before you ship it

@@ -1,4 +1,4 @@
-# 术语小词典（Glossary）
+# 术语表（Glossary）
 
 > [繁體中文](./glossary.md) | **简体中文** | [English](./glossary.en.md)
 
@@ -7,16 +7,16 @@
 ## ⚡ 先从 12 个词开始
 
 - [**Prompt（提示词）**](#prompt提示词) — 你给模型的任务说明。可以写下要做什么，附上数据、例子和限制。
-- [**Token**](#token) — 模型切分文字时使用的小单位；计费和可读长度常用它计算。
-- [**Context Window（上下文视窗）**](#context-window上下文视窗) — 模型这一次最多能一起参考的信息空间。
-- [**Agent**](#agent代理人) — 能根据你的目标决定下一步，并在规则和权限范围内采取行动的 AI 系统。
+- [**Token（词元）**](#token词元) — 模型切分文字时使用的小单位；计费和可读长度常用它计算。
+- [**Context Window（上下文窗口）**](#context-window上下文窗口) — 模型这一次最多能一起参考的信息空间。
+- [**Agent**](#agent智能体) — 能根据你的目标决定下一步，并在规则和权限范围内采取行动的 AI 系统。
 - [**Tool Use（工具使用）**](#tool-use--function-calling) — 模型提出工具请求，程序检查后才真正执行。
 - [**Agent Loop**](#agent-loop) — Agent 重复“决定、行动、观察”，直到完成或停止的执行循环。
 - [**RAG**（Retrieval-Augmented Generation）](#ragretrieval-augmented-generation) — 先找数据，再把证据交给模型回答。
 - [**Memory（记忆）**](#memory记忆-两种正交分类轴) — 把以后还要用的信息保存起来，再在需要时读回。
 - [**MCP**（Model Context Protocol）](#mcpmodel-context-protocol) — 让 AI 应用用共同方式连接工具和数据的开放协议。
-- [**Eval（评估）**](#eval评估) — 用固定题目和成功条件检查改动是否真的变好。
-- [**Agent Harness（执行工作台）**](#agent-harness执行工作台) — 包住模型并管理工具、权限、状态、记录和停止规则的系统。
+- [**Eval（评测）**](#eval评测) — 用固定题目和成功条件检查改动是否真的变好。
+- [**Harness（执行架构）**](#harness执行架构) — 包住模型并管理工具、权限、状态、记录和停止规则的系统。
 - [**Workflow Graph（工作流程图）**](#workflow-graph工作流程图) — 用节点和连接把工作步骤、分支和状态画清楚。
 
 ## 🧭 先分清五种工具身份
@@ -25,7 +25,7 @@
 
 <table align="center">
 <thead>
-<tr><th>身份</th><th>白话工作</th><th>示例和边界</th></tr>
+<tr><th scope="col">身份</th><th scope="col">白话工作</th><th scope="col">示例和边界</th></tr>
 </thead>
 <tbody>
 <tr><td><strong>Model Provider／API（Application Programming Interface）</strong></td><td>模型公司的服务入口。</td><td><a href="https://platform.claude.com/docs/en/api/overview">Anthropic API</a>；它返回模型结果，不是会修改文件的 Agent。</td></tr>
@@ -43,54 +43,54 @@
 
 <table align="center">
 <thead>
-<tr><th>类型</th><th>英文术语</th><th>中文理解名</th><th>主要 Stage</th></tr>
+<tr><th scope="col">类型</th><th scope="col">英文术语</th><th scope="col">中文理解名</th><th scope="col">主要 Stage</th></tr>
 </thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">输入和信息</th><td>Prompt Engineering</td><td>Prompt 设计</td><td>Stage 2</td></tr>
-<tr><td>Context Engineering</td><td>上下文管理</td><td>Stage 6／7</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">输入和信息</th><td>Prompt Engineering</td><td>提示词设计</td><td>Stage 2</td></tr>
+<tr><td>Context Engineering</td><td>上下文管理</td><td>C2／C4</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="17" align="center" valign="middle">Agent 执行</th><td>Agent Production Engineering</td><td>Agent 可用化工程</td><td>Stage 7</td></tr>
-<tr><td>Harness Engineering</td><td>Agent 执行系统设计</td><td>Stage 7</td></tr>
-<tr><td>Loop Engineering</td><td>Agent 循环设计</td><td>Stage 7</td></tr>
-<tr><td>Graph Engineering</td><td>Workflow Graph 工程</td><td>Stage 4／7</td></tr>
-<tr><td>Tool Use</td><td>工具使用</td><td>Stage 3</td></tr>
-<tr><td>Function Calling</td><td>函数／工具调用</td><td>Stage 3</td></tr>
-<tr><td>Tool Schema</td><td>工具纲要／工具说明卡</td><td>Stage 3</td></tr>
-<tr><td>Tool Call</td><td>工具请求</td><td>Stage 3</td></tr>
-<tr><td>Tool Result</td><td>工具结果</td><td>Stage 3</td></tr>
-<tr><td>Structured Output</td><td>结构化输出</td><td>Stage 3</td></tr>
-<tr><td>Agent Loop</td><td>Agent 执行循环</td><td>Stage 3</td></tr>
-<tr><td>Framework</td><td>框架／工具箱</td><td>Stage 4</td></tr>
-<tr><td>Orchestration</td><td>协调和编排</td><td>Stage 4／7</td></tr>
-<tr><td>Handoff</td><td>任务交接</td><td>Stage 7</td></tr>
-<tr><td>Supervisor／Worker</td><td>协调者／执行者</td><td>Stage 7</td></tr>
-<tr><td>Runtime</td><td>执行层</td><td>Stage 7</td></tr>
-<tr><td>Scaffolding</td><td>支撑架构</td><td>Stage 7</td></tr>
+<tr><th scope="rowgroup" rowspan="17" align="center" valign="middle">Agent 执行</th><td>Agent Production Engineering</td><td>Agent 上线工程</td><td>C4</td></tr>
+<tr><td>Harness Engineering</td><td>设计执行架构</td><td>B、C 共用／C4</td></tr>
+<tr><td>Loop Engineering</td><td>Agent 循环设计</td><td>B、C 共用／C4</td></tr>
+<tr><td>Graph Engineering</td><td>Workflow Graph 工程</td><td>C3／C4</td></tr>
+<tr><td>Tool Use</td><td>工具使用</td><td>C1</td></tr>
+<tr><td>Function Calling</td><td>函数／工具调用</td><td>C1</td></tr>
+<tr><td>Tool Schema</td><td>工具纲要／工具说明卡</td><td>C1</td></tr>
+<tr><td>Tool Call</td><td>工具请求</td><td>C1</td></tr>
+<tr><td>Tool Result</td><td>工具结果</td><td>C1</td></tr>
+<tr><td>Structured Output</td><td>结构化输出</td><td>C1</td></tr>
+<tr><td>Agent Loop</td><td>智能体循环</td><td>C1</td></tr>
+<tr><td>Framework</td><td>框架／工具箱</td><td>C3</td></tr>
+<tr><td>Orchestration</td><td>协调与编排</td><td>C3／C4</td></tr>
+<tr><td>Handoff</td><td>任务交接</td><td>C4</td></tr>
+<tr><td>Supervisor／Worker</td><td>协调者／执行者</td><td>C4</td></tr>
+<tr><td>Runtime</td><td>执行层</td><td>C4</td></tr>
+<tr><td>Scaffolding</td><td>支撑架构</td><td>C4</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="9" align="center" valign="middle">质量和上线</th><td>Observability</td><td>观测和记录</td><td>Stage 7</td></tr>
-<tr><td>Telemetry</td><td>运行记录</td><td>Stage 7</td></tr>
-<tr><td>Eval</td><td>效果评估</td><td>Stage 7</td></tr>
-<tr><td>Evaluation Harness</td><td>评估框架</td><td>Stage 7</td></tr>
-<tr><td>Production</td><td>可稳定使用／上线化</td><td>Stage 7</td></tr>
-<tr><td>Production-grade</td><td>可长期稳定使用的</td><td>Stage 7</td></tr>
-<tr><td>Deployment</td><td>部署</td><td>Stage 7</td></tr>
-<tr><td>Cost Tracking</td><td>成本跟踪</td><td>Stage 7</td></tr>
-<tr><td>Latency</td><td>延迟／等待时间</td><td>Stage 7</td></tr>
+<tr><th scope="rowgroup" rowspan="9" align="center" valign="middle">质量与上线</th><td>Observability</td><td>可观测性</td><td>C4</td></tr>
+<tr><td>Telemetry</td><td>运行记录</td><td>C4</td></tr>
+<tr><td>Eval</td><td>评测</td><td>C4</td></tr>
+<tr><td>Evaluation Harness</td><td>评测执行架构</td><td>C4</td></tr>
+<tr><td>Production</td><td>可稳定使用／上线化</td><td>C4</td></tr>
+<tr><td>Production-grade</td><td>可长期稳定使用的</td><td>C4</td></tr>
+<tr><td>Deployment</td><td>部署</td><td>C4</td></tr>
+<tr><td>Cost Tracking</td><td>成本追踪</td><td>C4</td></tr>
+<tr><td>Latency</td><td>延迟／等待时间</td><td>C4</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">检索和模型</th><td>Vector DB</td><td>向量数据库</td><td>Stage 6</td></tr>
-<tr><td>Retrieval</td><td>检索</td><td>Stage 6</td></tr>
-<tr><td>Reranking</td><td>重排序</td><td>Stage 6</td></tr>
-<tr><td>Long Context</td><td>长上下文</td><td>Stage 6</td></tr>
-<tr><td>Fine-tuning</td><td>模型微调</td><td>Stage 6</td></tr>
+<tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">检索与模型</th><td>Vector DB</td><td>向量数据库</td><td>C2</td></tr>
+<tr><td>Retrieval</td><td>检索</td><td>C2</td></tr>
+<tr><td>Reranking</td><td>重新排序</td><td>C2</td></tr>
+<tr><td>Long Context</td><td>长上下文</td><td>C2</td></tr>
+<tr><td>Fine-tuning</td><td>模型微调</td><td>C2</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">操作界面</th><td>Agent Interfaces</td><td>Agent 操作界面</td><td>Stage 8</td></tr>
-<tr><td>Code Sandbox</td><td>隔离代码执行环境</td><td>Stage 8</td></tr>
-<tr><td>Cold Start</td><td>启动延迟</td><td>Stage 8</td></tr>
-<tr><td>Reward Hacking</td><td>钻评分漏洞</td><td>Stage 7／8</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">操作界面</th><td>Agent Interfaces</td><td>Agent 操作界面</td><td>选修章</td></tr>
+<tr><td>Code Sandbox</td><td>隔离程序执行环境</td><td>选修章</td></tr>
+<tr><td>Cold Start</td><td>启动延迟</td><td>选修章</td></tr>
+<tr><td>Reward Hacking</td><td>钻评分漏洞</td><td>C4／选修</td></tr>
 </tbody>
 </table>
 
@@ -120,19 +120,37 @@
 
 **Model Runtime** 是把模型加载起来并提供推理 API 的执行环境。Ollama、llama.cpp 和 [MLX LM](https://github.com/ml-explore/mlx-lm) 属于这一类；要让它读取文件或运行命令，还要接上 Agent 或应用程序。MLX 本身是 array framework；这里指的是用 MLX 运行 LLM 的 MLX LM。
 
-### Token
+<a id="token" name="user-content-token"></a>
 
-**Token** 是模型切分文字或其他输入时使用的小单位。每个 tokenizer 的切法不同，所以不要用固定的“一个字等于几个 token”公式；需要估算时使用所选模型的计数工具。
+### Token（词元）
+
+**Token** 是模型切分文字或其他输入时使用的小单位。每个模型的切法不同。要估算数量，用那个模型的计数工具。
 
 📍 详情：[Stage 1](../stages/01-llm-basics.zh-Hans.md)
 
-### Context Window（上下文视窗）
+<a id="context-window上下文视窗" name="user-content-context-window上下文视窗"></a>
 
-**Context Window** 是模型这一次能一起参考的 token 空间。空间大不代表每段数据都会受到同样注意；先放任务真正需要的内容，再到 [Stage 1](../stages/01-llm-basics.zh-Hans.md)查看当前型号的正式上限。
+### Context Window（上下文窗口）
+
+**Context Window** 是模型这一次能一起参考的 token 空间。空间大不代表每段数据都会受到同样注意；先放任务真正需要的内容，再到 [Stage 1](../stages/01-llm-basics.zh-Hans.md) 查看当前型号的正式上限。
+
+### Temperature（温度）
+
+**Temperature** 调整模型选词时有多大胆。调低时多半选概率高的词元，调高时其他说法也容易出现。调低也不保证答对。
+
+### Top-K
+
+**Top-K** 只留下概率最高的 K 个词元。K 是 3，就从前三个里选。
+
+### Top-P
+
+**Top-P** 从概率最高的词元开始往下加，加到指定的比例就停，再从留下的词元里选。
+
+📍 这三个设置都在 [Stage 1](../stages/01-llm-basics.zh-Hans.md)
 
 ### Prompt（提示词）
 
-**Prompt** 是你给模型的任务说明。除了指令，还可以附上输入数据、背景、示例、成功条件和输出格式。设计这份说明，再用评测（Eval）检查效果，就是**提示工程（Prompt Engineering）**。
+**Prompt** 是你给模型的任务说明。除了指令，还可以附上输入数据、背景、示例、成功条件和输出格式。设计这份说明，再用评测（Eval）检查效果，就是**提示词设计（Prompt Engineering）**。
 
 📍 详情：[Stage 2](../stages/02-prompt-engineering.zh-Hans.md)
 
@@ -148,7 +166,7 @@
 
 ### Chain-of-Thought（CoT，思维链）
 
-**Chain-of-Thought（CoT）** 是让模型经过中间推理步骤再回答的 prompting 研究方法。早期研究包含 [Few-shot CoT](https://arxiv.org/abs/2201.11903) 和 [Zero-shot CoT](https://arxiv.org/abs/2205.11916)。实际使用时通常要求简短、可核对的理由和证据，不要求公开模型的私有推理全文。
+**Chain-of-Thought（CoT）** 是请模型先想中间步骤再回答的做法。原始研究见 [Few-shot CoT](https://arxiv.org/abs/2201.11903) 和 [Zero-shot CoT](https://arxiv.org/abs/2205.11916)。平常请它附上简短、能核对的理由就好。
 
 ## 模型训练与调整
 
@@ -178,15 +196,15 @@
 
 ### RLHF / RL
 
-**RLHF**（Reinforcement Learning from Human Feedback）/RL（Reinforcement Learning） 用人类或规则的反馈来训练模型。反馈设计错误时，模型也可能学会钻评分漏洞，所以仍要做独立 Eval。
+**RLHF**（Reinforcement Learning from Human Feedback）/RL（Reinforcement Learning）用人类或规则的反馈来训练模型。反馈设计错误时，模型也可能学会钻评分漏洞，所以仍要做独立 Eval。
 
 ### GRPO
 
-**GRPO**（Group Relative Policy Optimization） 让同一问题的多个答案互相比较，再根据相对表现更新模型。它是 Post-training 方法之一，不是每个项目都必须使用。
+**GRPO**（Group Relative Policy Optimization）让同一问题的多个答案互相比较，再根据相对表现更新模型。它是 Post-training 方法之一。
 
 ### PEFT / LoRA
 
-**PEFT**（Parameter-Efficient Fine-Tuning） 是只训练较少参数的一组方法；**LoRA**（Low-Rank Adaptation） 会冻结原来的权重，再训练新增的低秩矩阵。它们能减少需要更新的参数，但仍需要数据与 Eval。
+**PEFT**（Parameter-Efficient Fine-Tuning）是只训练较少参数的一组方法；**LoRA**（Low-Rank Adaptation）会冻结原来的权重，再训练新增的低秩矩阵。它们能减少需要更新的参数，但仍需要数据与 Eval。
 
 ### Distillation（蒸馏）
 
@@ -194,19 +212,39 @@
 
 📍 选修导览：[模型训练与调整指南](model-training-guide.zh-Hans.md)
 
-## 2. Agent / 工具使用
+<a id="2-agent--工具使用"></a>
+## 2. Agent 与工具使用
 
-### Agent（代理人）
+<a id="agent代理人"></a>
+### Agent（智能体）
 
 **Agent** 是能为了人的目标，自己判断下一步并采取行动的 AI 系统。人给它目标后，它会读取当前状态、决定下一步，需要时使用工具，再根据结果继续、修正、停止，或把控制权交还给人。它可以自动替人完成工作，但只能在明确规则和权限内行动。
 
-只回答一次的聊天机器人，或每一步都由程序预先写死的固定脚本，不一定是 Agent。关键在于 AI 是否会在执行过程中，根据状态决定如何达成目标。这个边界参考 [OpenAI 的 Agent 指南](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/) 和 [Anthropic 的 Agents 说明](https://www.anthropic.com/engineering/building-effective-agents)。
+只回答一次的聊天机器人，或每一步都由程序预先写死的固定脚本，不一定是 Agent。关键在于 AI 是否会在执行过程中，根据状态决定如何达成目标。这个边界参考 <a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/">OpenAI 的 Agent 指南</a> 和 <a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic 的 Agents 说明</a>。
+
+### Personal Agent（个人助手）
+
+**Personal Agent** 是现成的生活和工作助手，例如 Meta Muse、Grok Bot。你在手机或网页交代事情，它用你同意连接的账号查资料、写草稿。发送或付款前，应该先问你。
+
+📍 详细：<a href="../branches/for-everyday-users.zh-Hans.md">路线 A</a>
+
+### Coding Agent（程序开发助手）
+
+**Coding Agent** 是会动文件的助手，例如 Claude Code、Codex。它在你指定的文件夹读文件、改文件、运行命令。你看过差异（Diff），再决定要不要留下。
+
+📍 详细：<a href="../tracks/cli/A1-cli-intro.zh-Hans.md">路线 B</a>
+
+### Agentic Workflow（智能体工作流程）
+
+**Agentic Workflow** 是你自己设计的流程，其中几步会请 AI 判断。哪几步固定、哪一步交给模型、哪里停下来问人，都由你安排。
+
+📍 详细：<a href="../stages/03-tool-use-and-hello-agent.zh-Hans.md">路线 C</a>
 
 ### Tool Use / Function Calling
 
 **Tool Use／Function Calling** 是模型提出结构化工具请求的机制。模型只是在说“想调用什么”；你的程序仍要检查工具名称、参数和权限后才执行。
 
-📍 详情：[Stage 3](../stages/03-tool-use-and-hello-agent.zh-Hans.md)
+📍 详细：[C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md)
 
 ### Tool Schema（工具纲要）
 
@@ -236,19 +274,20 @@
 
 **Workflow Graph** 用 node、edge、branch 和 state 明确排出工作路线。一个 node 可以放 Agent Loop、普通程序、工具或人工批准；它不是每个 Agent 都必须使用的形状。
 
-📍 详情：[Stage 4](../stages/04-agent-frameworks.zh-Hans.md)
+📍 详细：[C3](../stages/04-agent-frameworks.zh-Hans.md)
 
 ### Self-Refine（基础反思 / 无记忆）
 
 **Self-Refine** 让模型先生成答案，再根据反馈修改一次或多次。原始方法见 [Self-Refine paper](https://arxiv.org/abs/2303.17651)；如果没有外部检查和停止条件，重写很多次仍可能一直出错。
 
-## 3. Memory / Retrieval / RAG
+<a id="3-memory--retrieval--rag"></a>
+## 3. 记忆与查资料（Memory、RAG）
 
 <a id="memory记忆-两种正交分类轴" name="user-content-memory记忆-两种正交分类轴"></a>
 
 ### Memory（记忆）— 要记多久？要记什么？
 
-**记忆（Memory）**让助手存下信息，之后再取用。短期记忆用在这次对话，长期记忆下次还能用。
+**记忆（Memory）** 让助手存下信息，之后再取用。短期记忆用在这次对话，长期记忆下次还能用。
 
 查过星光馆是经验（episodic），喜欢短答是偏好（semantic），先查公告再核对时间是做法（procedural）。三种都能选择保留多久。
 
@@ -256,25 +295,27 @@
 
 **RAG** 是“先检索证据，再让模型根据证据回答”。原始方法见 [RAG paper](https://arxiv.org/abs/2005.11401)。它不会自动保证正确；还要测试数据质量、检索命中、引用和回答忠实度。
 
-📍 详情：[Stage 6](../stages/06-memory-rag.zh-Hans.md)
+📍 详细：[C2](../stages/06-memory-rag.zh-Hans.md)
 
 ### Reflexion（完整反思 / 带 episodic memory）
 
 **Reflexion** 会把以前的尝试、反馈和反思保存为 episodic memory，让以后的尝试参考。它比单次 Self-Refine 多了跨尝试的记忆；原始方法见 [Reflexion paper](https://arxiv.org/abs/2303.11366)。
 
-### Embedding（嵌入）
+<a id="embedding嵌入"></a>
+### Embedding（嵌入向量）
 
-**Embedding** 把文字、图片或其他数据转成向量，让系统能比较相似度。Dense 和 sparse 表示擅长的信号不同；要用自己的查询集测试，而不是只看维度大小。
+**Embedding** 把文字或图片的意思变成一串数字（向量），让系统比较哪些内容相近。有的向量看意思（dense），有的看关键词（sparse）。建议用自己的问题测，别只看那串数字有多长。
 
 ### Vector DB（向量数据库）
 
-**Vector DB** 保存向量、metadata 和索引，并找出相近项目。它是检索层，不是 RAG 的全部；切块、查询、Reranking 和回答仍是其他步骤。
+**Vector DB** 保存向量和每段文字的来源信息（metadata），再找出意思相近的段落。它只负责找，不是 RAG 的全部；切分、查询、重新排序和回答是其他步骤。
 
 ### Semantic Search（语义搜索）
 
 **Semantic Search** 按照意思相近程度查找数据，不只比较相同文字。它适合同义问法，但专有名词、编号和精确字符串常要搭配关键词搜索。
 
-### Chunking（切块）
+<a id="chunking切块"></a>
+### Chunking（切分）
 
 **Chunking** 把长文档切成可检索的小段。切法要和文档结构、实际问题一起测试；不存在适合所有数据的固定大小。
 
@@ -288,9 +329,10 @@
 
 ### Contextual Retrieval
 
-**Contextual Retrieval** 先给每个 chunk 补上它在原文档中的简短背景，再建立搜索索引。Anthropic 的[方法说明](https://www.anthropic.com/engineering/contextual-retrieval)把 contextual embeddings 和 contextual BM25 一起评估；效果仍要用自己的数据测试。
+**Contextual Retrieval** 先给每个 chunk 补上它在原文档中的简短背景，再建立搜索索引。Anthropic 的<a href="https://www.anthropic.com/engineering/contextual-retrieval">方法说明</a>把 contextual embeddings 和 contextual BM25 一起评估；效果仍要用自己的数据测试。
 
-## 4. Multi-Agent
+<a id="4-multi-agent"></a>
+## 4. 多个助手分工（Multi-Agent）
 
 ### Multi-Agent（多 agent）
 
@@ -302,25 +344,51 @@
 
 ### A2A（Agent-to-Agent）Protocol
 
-**A2A** 是让彼此独立、内部可能不透明的 Agent 发现能力、交换消息和管理协作任务的开放协议。它处理 Agent 对 Agent 的互通；当前规范和版本看[官方 latest specification](https://a2a-protocol.org/latest/specification/)，不要把版本号写死在教程里。
+**A2A** 是让彼此独立、内部可能不透明的 Agent 发现能力、交换消息和管理协作任务的开放协议。当前的版本看<a href="https://a2a-protocol.org/latest/specification/">官方规范</a>。
 
-## 5. Claude Code 生态
+<a id="5-claude-code-生态" name="user-content-5-claude-code-生态"></a>
+
+## 5. 工具、连接与技能
+
+### Connector（连接器）
+
+**Connector** 让助手连上你的其他服务，例如云端笔记。你点了同意，它才看得到。有些产品叫它 App。
+
+### Permission（权限）
+
+**Permission** 决定助手能看什么、能改什么。建议只开这次要用的，做完再关掉。
+
+### Approval（批准）
+
+**Approval** 是动手前停下来，等你同意。下单、发出和删除都适合这样做。
+
+### Rules（规则）
+
+**Rules** 是每次都要遵守的事，例如份量一律用克。写进设置一次，不用每次提醒。
+
+### Schedule（定时任务）
+
+**Schedule** 让助手在固定时间自己做事，例如每周四提醒你买菜。设好时，也先看看怎么关掉。
+
+📍 这五个词都在 [Stage 3](../stages/tools-and-skills.zh-Hans.md)
 
 ### MCP（Model Context Protocol）
 
-**MCP** 是 AI 应用连接外部数据和能力的开放协议。Server 可以提供 **Prompts**、**Resources** 和 **Tools**；Host／Client 决定怎样呈现、授权和传递。完整字段、transport 和安全规则以[现行规范](https://modelcontextprotocol.io/specification)为准。
+**MCP** 是很多连接器背后共用的接头规格，让 AI 应用接上外部数据和工具。Server 可以提供 **Prompts**、**Resources** 和 **Tools**；Host／Client 决定怎样呈现、授权和传递。完整字段、transport 和安全规则以<a href="https://modelcontextprotocol.io/specification">现行规范</a>为准。
 
-📍 详情：[Stage 5.2](../stages/05-claude-code-ecosystem.zh-Hans.md#52--mcpmodel-context-protocol-基础)
+📍 先看 [Stage 3](../stages/tools-and-skills.zh-Hans.md)，要自己设置再看 [B4 的 5.2](../stages/05-claude-code-ecosystem.zh-Hans.md#52--mcpmodel-context-protocol-基础)
 
 ### Project Instructions（项目规则）
 
-**Project Instructions** 是工具在项目中读取的共同规则，适合放用途、禁止事项、验证命令和交付格式。不同工具的文件名和加载顺序不同，不能假设一份设置在所有 CLI 中完全相同。
+**Project Instructions** 是工具在项目中读取的共同规则，适合放用途、禁止事项、验证命令和交付格式。不同工具的文件名和加载顺序不同。
 
-📍 入门：[Track A A2](../tracks/cli/A2-cli-workflow.zh-Hans.md)
+📍 入门：[B3](../tracks/cli/A2-cli-workflow.zh-Hans.md)
 
 ### Skills / SKILL.md
 
 **Skill** 是需要时才读取的操作指南。按 [Agent Skills 规范](https://agentskills.io/specification)，技能文件夹的 `SKILL.md` 开头须有 `name` 和 `description`。安装前先查权限、脚本和附件。
+
+📍 先看 [Stage 3 的例子](../stages/tools-and-skills.zh-Hans.md#step-card)，再到 [B3](../tracks/cli/A2-cli-workflow.zh-Hans.md) 自己做一个
 
 ### One-off Prompt（单次提示）
 
@@ -328,7 +396,7 @@
 
 ### Plugin / Marketplace
 
-**Plugin** 是把 Skills、commands、hooks 或 MCP 设置等组件打包在一起的发布单位；**Marketplace** 是查找和安装这些软件包的目录。这是产品层功能，不是所有 Agent 的通用必备组件。
+**Plugin** 是把 Skills、commands、hooks 或 MCP 设置等组件打包在一起的发布单位；**Marketplace** 是查找和安装这些软件包的目录。
 
 ### Slash Command
 
@@ -340,41 +408,46 @@
 
 ### Hooks
 
-**Hooks** 会在指定事件发生时执行固定检查或动作。它适合 lint、记录、通知或拦截高风险操作；事件和设置格式会更新，所以直接看 [Claude Code Hooks reference](https://code.claude.com/docs/en/hooks)，不要背固定数量。
+**Hooks** 会在指定事件发生时执行固定检查或动作。它适合 lint、记录、通知或拦截高风险操作。有哪些事件可用，看 [Claude Code Hooks 说明](https://code.claude.com/docs/en/hooks)。
 
 ### Deep Agent（深度 agent）
 
-**Deep Agent** 不是跨供应商的单一正式标准。LangChain 的 [deepagents](https://github.com/langchain-ai/deepagents)用这个名称描述一套包含规划、文件、子 Agent 和 context 管理的 agent harness；看到这个词时要先确认作者采用哪种定义。
+**Deep Agent** 不是跨供应商的单一正式标准。LangChain 的 <a href="https://github.com/langchain-ai/deepagents">deepagents</a> 用它称呼一套包含规划、文件、子 Agent 和 context 管理的 agent harness；看到这个词，先确认作者指的是哪一种。
 
-### Subagent（子 agent）
+<a id="subagent子-agent"></a>
 
-**Subagent** 是主 Agent 委派出去的隔离工作者，通常有自己的 context，完成后把结果交回。Claude Code 的当前设置、继承和权限边界见[官方文档](https://code.claude.com/docs/en/sub-agents)；Subagent 不会自动正确，也要有明确任务和验证。
+### Subagent（子助手）
 
-📍 教程：[Stage 5.5](../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能) · [可复制 recipes](./subagent-cookbook.zh-Hans.md) · [进阶组合](./subagent-advanced.zh-Hans.md)
+**Subagent** 是主 Agent 委派出去的隔离工作者，通常有自己的 context，完成后把结果交回。Claude Code 的当前设置、继承和权限边界见<a href="https://code.claude.com/docs/en/sub-agents">官方文档</a>；Subagent 不会自动正确，也要有明确任务和验证。
 
-## 6. Production / Eval / Cost
+📍 教学：[B4 的 5.5](../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能) · [派工示例集](./subagent-cookbook.zh-Hans.md) · [子助手进阶使用](./subagent-advanced.zh-Hans.md)
+
+<a id="6-production--eval--cost"></a>
+## 6. 上线、评测与费用（Production、Eval、Cost）
 
 ### CI（Continuous Integration，持续集成）
 
 **CI** 在 push 或 PR 时自动运行固定检查，例如测试、lint 和安全扫描。CI 通过只代表已经设置的检查通过，不代表可以跳过 review 或直接部署。
 
-### Eval（评估）
+<a id="eval评估"></a>
+### Eval（评测）
 
 **Eval** 用固定输入、成功条件和记录方式比较 Prompt、模型或 Agent。先从少量代表题开始；在改动前后运行同一组，才能知道质量、成本和延迟怎样变化。
 
-📍 入门：[Stage 2](../stages/02-prompt-engineering.zh-Hans.md)；Agent 系统：[Stage 7](../stages/07-multi-agent-production.zh-Hans.md)
+📍 入门：[Stage 2](../stages/02-prompt-engineering.zh-Hans.md)；Agent 系统：[C4](../stages/07-multi-agent-production.zh-Hans.md)
 
 ### Case/Task（案例/任务）
 
 **Case/Task** 是 Eval 考卷上的一道题：固定输入、测试环境和成功条件。没有清楚的 case，就不知道两次执行是不是在考同一件事。
 
-### Suite（测试组）
+<a id="suite测试组"></a>
+### Suite（评测组）
 
-**Suite** 是一起执行和版本化的一组 cases。报告要记录 suite 的版本，否则“这次 90 分”不能和换过题目的上次直接比较。
+**Suite** 是一起执行、一起记版本的一组题目（cases）。报告要记录 suite 的版本，否则“这次 90 分”不能和换过题目的上次直接比较。
 
 ### Golden Set/Reference Set（黄金集/参考集）
 
-**Golden Set/Reference Set** 是人先审查过、能代表真实工作的案例与预期标准。Golden Set 是常见实践叫法，不是跨供应商的正式规范；它用来检查系统，不等于训练数据或 Few-shot 示例。
+**Golden Set/Reference Set** 是人先审查过、能代表真实工作的案例与预期标准。它用来检查系统，不等于训练数据或 Few-shot 示例。
 
 ### Reference Solution/Criteria（参考答案/标准）
 
@@ -392,21 +465,24 @@
 
 **Baseline** 是修改前的比较起点。它必须使用同一版 cases、环境、trial 次数和阈值，否则前后分数不能公平比较。
 
-### Regression（回归）
+<a id="regression回归"></a>
+### Regression（退步，也叫回归）
 
 **Regression** 是新版本相对 baseline 出现超过阈值的退步，可能发生在质量、成本、安全或可靠性。先看多次 trials 和失败案例，再决定是否阻挡发布。
 
-### Holdout Set（保留测试集）
+<a id="holdout-set保留测试集"></a>
+### Holdout Set（保留集，也叫保留测试集）
 
 **Holdout Set** 是平常不拿来反复调整的冻结案例。开发时使用 development/reference cases；准备发布或做最后验证时才打开 holdout，避免把系统调成只会回答已经看过的考题。
 
-### Observability
+<a id="observability"></a>
+### Observability（可观测性）
 
 **Observability** 把 Agent 的步骤、工具、状态、时间、usage 和结果留下可查询记录。它像行车记录仪；记录时仍要遮住 secret、私人数据和不必要的 Prompt 内容。
 
 ### Prompt Caching
 
-**Prompt Caching** 重用已经写入缓存、内容完全相同的 Prompt 前缀，减少重复处理；相似但不同的内容不会命中。最低长度、保存时间和价格因供应商而变化，实现前查看[当前缓存说明](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)并记录实际 usage。
+**Prompt Caching** 重用已经写入缓存、内容完全相同的 Prompt 前缀，减少重复处理；相似但不同的内容不会命中。最低长度、保存时间和价格因供应商而变化，实现前查看<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">当前缓存说明</a>并记录实际 usage。
 
 ### Streaming（流式输出）
 
@@ -430,9 +506,10 @@
 
 ### Lethal Trifecta（致命三角）
 
-**Lethal Trifecta** 指 Agent 同时能读取私密数据、接触不可信内容、又能对外通信时，Prompt Injection 可能把数据带出去。这个概念由 [Simon Willison](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)整理；防护重点是切断至少一条危险路径。
+**Lethal Trifecta** 指 Agent 同时能读取私密数据、接触不可信内容、又能对外通信时，Prompt Injection 可能把数据带出去。这个概念由 <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">Simon Willison</a> 整理；防护重点是切断至少一条危险路径。
 
-## 7. 术语 / Buzzword
+<a id="7-术语--buzzword"></a>
+## 7. 其他常听到的词（含 Buzzword）
 
 ### CLI Agent
 
@@ -456,31 +533,30 @@
 
 ### Frontier Model
 
-**Frontier Model** 指当时能力领先的模型。先到 [Stage 1 的官方来源表](../stages/01-llm-basics.zh-Hans.md) 查型号、价格、Context 和可用性。停用前，用同一组题目测试替代模型。
+**Frontier Model** 指当时能力领先的模型。先到 [Stage 1 的官方来源表](../stages/01-llm-basics.zh-Hans.md)查型号、价格、Context 和可用性。停用前，用同一组题目测试替代模型。
 
 ### Context Engineering
 
-**Context Engineering** 是决定每次模型调用前“要放入哪些信息、按照什么顺序放、什么时候删除或压缩”的系统工作。它和 Prompt Engineering 互相配合，不是新术语淘汰旧术语；可读 [Anthropic 的实践说明](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)。
+**Context Engineering** 是决定每次模型调用前“要放入哪些信息、按照什么顺序放、什么时候删除或压缩”的系统工作。它和 Prompt Engineering 互相配合，不是新术语淘汰旧术语；可读 <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic 的实践说明</a>。
 
 ### Agent Production Engineering
 
 **Agent Production Engineering** 是本学习地图对“让 Agent 可以长期、安全、可观察地运行”的上位名称。它把 Harness、Loop、Workflow Graph、Eval、Guardrails、成本、恢复和人工批准放在同一章讨论。
 
-学习顺序是 [Stage 3 的 Agent Loop](../stages/03-tool-use-and-hello-agent.zh-Hans.md) → [Stage 4 的 Workflow Graph／Agent Framework](../stages/04-agent-frameworks.zh-Hans.md) → [Stage 7 的 Agent Production Engineering](../stages/07-multi-agent-production.zh-Hans.md)。Prompt、Context、Harness、Loop、Graph 会一起工作；它们不是五层，也不是互相取代的产品世代。
+学习顺序是 [C1 的 Agent Loop](../stages/03-tool-use-and-hello-agent.zh-Hans.md) → [C3 的 Workflow Graph／Agent Framework](../stages/04-agent-frameworks.zh-Hans.md) → [B、C 共用的 Harness 与 Loop](../stages/harness-and-loop.zh-Hans.md) → [C4 的 Agent Production Engineering](../stages/07-multi-agent-production.zh-Hans.md)。Prompt、Context、Harness、Loop、Graph 会一起工作；它们不是五层，也不会互相取代。
 
-📍 完整章节：[Stage 7](../stages/07-multi-agent-production.zh-Hans.md)
-
-### Agent Harness（执行工作台）
+<a id="agent-harness执行工作台"></a>
+### Harness（执行架构）
 
 **Agent Harness** 是包在模型外面的执行系统。它连接工具和 context，管理权限、状态、记录、错误和停止规则；同一个 Harness 可以包含 Agent Loop，也能成为 Workflow Graph 的一个 node。
 
 ### Harness Engineering
 
-**Harness Engineering** 是设计和改进 Agent Harness 的工程工作。OpenAI 的[案例](https://openai.com/index/harness-engineering/)强调环境、知识、测试和反馈循环；它不是只把某个 framework 包在外面，也不会被 Loop Engineering 替代。
+**Harness Engineering** 是设计和改进执行架构的工作。OpenAI 的<a href="https://openai.com/index/harness-engineering/">案例</a>强调环境、知识、测试和反馈。
 
 ### Loop Engineering（循环工程）
 
-**Loop Engineering** 是设计 Agent 怎样开始、反复行动、检查、保存进度、停止或找人的工程工作。IBM 把它描述为新兴实践，包含 goal、action、observation 和 adjustment；看[当前说明](https://www.ibm.com/think/topics/loop-engineering)。
+**Loop Engineering** 是设计 Agent 怎样开始、反复行动、检查、保存进度、停止或找人的工作。可以看 <a href="https://www.ibm.com/think/topics/loop-engineering">IBM 的说明</a>。
 
 **Agent Loop** 是真正运行的循环；**Loop Engineering** 是把这个循环和外围规则设计好。它可能使用 Harness、Hooks、Skills、Subagents 和 Workflow Graph，而不是替代它们。
 
@@ -488,23 +564,27 @@
 
 **Graph Engineering** 是有人用来描述 Workflow Graph 设计的新兴名称，但不是所有供应商共同采用的标准。稳定的学习对象仍是 node、edge、branch、state 和 checkpoint；研究用法可看[当前的 survey preprint](https://arxiv.org/abs/2608.21156)。
 
-这里的 graph 是执行流程，不是 Stage 6 的 GraphRAG 知识图谱。先在 [Stage 4](../stages/04-agent-frameworks.zh-Hans.md)学习基本 Workflow Graph，再到 [Stage 7](../stages/07-multi-agent-production.zh-Hans.md)加入上线边界。
+这里的 graph 是执行流程，不是 C2 的 GraphRAG 知识图谱。
 
-## 8. Agent Interfaces
+<a id="8-agent-interfaces"></a>
+## 8. 让助手操作网页和电脑（Agent Interfaces）
 
-### Computer Use（屏幕级 agent）
+<a id="computer-use屏幕级-agent"></a>
+### Computer Use（电脑操作）
 
-**Computer Use** 让模型读取画面并提出鼠标或键盘动作。Harness 必须先检查规则，executor 才执行；能用更小、可验证的 API 或 typed tool 时，通常先用那个。
+**Computer Use** 让模型看屏幕截图，再提出鼠标或键盘动作。模型外面的执行架构（Harness）先检查规则，负责动手的执行器（executor）才执行。有 API 或现成工具能做同一件事时，建议先用那个。
 
-### Browser Use（web 级 agent）
+<a id="browser-useweb-级-agent"></a>
+### Browser Use（浏览器操作）
 
-**Browser Use** 让 Agent 在网页中读取数据、查找元素、填写表单或切换页面。它可以使用 DOM、Accessibility Tree 和 screenshot；[browser-use](https://github.com/browser-use/browser-use)是开源实现之一。
+**Browser Use** 让 Agent 在网页中读取数据、查找元素、填写表单或切换页面。它可以读网页结构（DOM）、无障碍树（Accessibility Tree）或截图；[browser-use](https://github.com/browser-use/browser-use) 是开源实现之一。
 
-### Sandbox（代码隔离环境）
+<a id="sandbox代码隔离环境"></a>
+### Sandbox（沙箱）
 
 **Sandbox** 是限制程序能看到和能做什么的隔离环境。真正的边界要看文件、网络、进程、secret、CPU／内存和生命周期设置，不能只因为使用了容器就宣称安全。
 
-要比较 Search／Fetch、Browser Use、Computer Use 与 Sandbox，回到 [Stage 8](../stages/08-agent-interfaces.zh-Hans.md)。
+要比较 Search／Fetch、Browser Use、Computer Use 与 Sandbox，回到[操作网页那章](../stages/08-agent-interfaces.zh-Hans.md)。
 
 ### microVM（micro Virtual Machine）
 
@@ -512,7 +592,7 @@
 
 ### Firecracker
 
-**Firecracker** 是使用 KVM 创建 microVM 的开源 Virtual Machine Monitor。它提供隔离技术，不会自动替你完成镜像更新、网络策略或租户安全；见[官方 repository](https://github.com/firecracker-microvm/firecracker)。
+**Firecracker** 是使用 KVM 创建 microVM 的开源 Virtual Machine Monitor。它提供隔离技术，不会自动替你完成镜像更新、网络策略或租户安全；见<a href="https://github.com/firecracker-microvm/firecracker">官方 repository</a>。
 
 ### gVisor
 
@@ -520,8 +600,7 @@
 
 ## 找不到的词？
 
-- 先回到你正在阅读的 Stage；重要词第一次出现时也应该有一句白话定义。
-- 看 [Stage 5.2 的 MCP](../stages/05-claude-code-ecosystem.zh-Hans.md#52--mcpmodel-context-protocol-基础)、[Stage 5.3 的 Skills](../stages/05-claude-code-ecosystem.zh-Hans.md#53--skillsclaude-code-的行为层-claude-code-生态最关键的一层)或 [Stage 7 的 production 边界](../stages/07-multi-agent-production.zh-Hans.md)。
+- 先回到你正在读的那一章；重要词第一次出现时，也应该有一句白话解释。
 - 仍然找不到时打开 issue；请附上“在哪一页看到”和“哪一句不懂”。
 
 <details markdown="1">

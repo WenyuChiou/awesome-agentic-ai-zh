@@ -1,4 +1,4 @@
-"""Path A tests: no Ollama server and no network calls are required."""
+"""Local version tests: no Ollama server and no network calls are required."""
 
 import sys
 from types import SimpleNamespace
@@ -54,6 +54,8 @@ def test_ollama_response_shape() -> None:
     sent = client.chat.completions.create.call_args.kwargs
     assert sent["model"]
     assert "例子" in sent["messages"][0]["content"]
+    # Thinking would spend the ten tokens before the label is written.
+    assert sent["max_tokens"] == 10 and sent["reasoning_effort"] == "none"
     print("PASS  Ollama/OpenAI-compatible response is read correctly")
 
 
@@ -62,4 +64,4 @@ if __name__ == "__main__":
     test_normalize_rejects_extra_words()
     test_fixture_runs_all_six_cases()
     test_ollama_response_shape()
-    print("\n4/4 passed — Path A prompt-eval loop is ready")
+    print("\n4/4 passed — the local prompt-eval loop is ready")

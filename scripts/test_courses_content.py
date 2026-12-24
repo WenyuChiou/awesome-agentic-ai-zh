@@ -29,7 +29,7 @@ FRESHNESS = (
 )
 COURSE_PAIRS = (
     ("https://huggingface.co/learn/agents-course", "⭐⭐⭐⭐⭐"),
-    ("https://github.com/microsoft/ai-agents-for-beginners", "⭐⭐⭐⭐⭐"),
+    ("https://github.com/microsoft/ai-agents-for-beginners", "⭐⭐⭐⭐"),
     ("https://github.com/datawhalechina/hello-agents", "⭐⭐⭐⭐⭐"),
     ("https://www.deeplearning.ai/courses/agentic-ai", "⭐⭐⭐⭐⭐"),
     ("https://academy.claude.com/", "⭐⭐⭐⭐"),
@@ -175,9 +175,9 @@ def test_visible_path_keeps_terms_chooser_courses_portfolio_and_return_route(
     verified_on = re.search(r"verified_on=(\d{4}-\d{2}-\d{2});", text).group(1)
     assert re.search(rf"<small>[^<]*{verified_on} UTC", after_table)
     assert re.search(r"<br>\s*[^<]*\d{4}-\d{2}-\d{2} UTC[^<]*</small>", after_table)
-    assert visible.index(f"../tracks/cli/A1-cli-intro{suffix}.md") < chooser
+    assert visible.index(f"](../branches/for-everyday-users{suffix}.md#reminder-practice)") < chooser
     for stage in (
-        f"../tracks/cli/A2-cli-workflow{suffix}.md",
+        f"../branches/for-everyday-users{suffix}.md#make-a-skill",
         f"../stages/03-tool-use-and-hello-agent{suffix}.md",
         f"../stages/04-agent-frameworks{suffix}.md",
         f"../stages/07-multi-agent-production{suffix}.md",
@@ -319,14 +319,15 @@ def test_freshness_config_enrolls_the_course_fact_pack_and_page() -> None:
 def test_readme_router_and_maintainer_docs_describe_the_new_course_shape() -> None:
     expected = {
         "zh-TW": "分清完成證書、技能徽章與認證考試",
-        "en": "separates completion certificates, skill badges, and certification exams",
+        "en": "Tell certificates, badges and exams apart",
         "zh-Hans": "分清完成证书、技能徽章和认证考试",
     }
     for locale, page in READMES.items():
         text = page.read_text(encoding="utf-8")
-        visible = _without_details(text)
-        assert "resources/courses" in visible
-        assert expected[locale].casefold() in visible.casefold()
+        assert "resources/courses" in _without_details(text)
+        # The list of ten entries opens from its title, and this row says what the page is for.
+        row = next(line for line in text.splitlines() if "<tr>" in line and "resources/courses" in line)
+        assert expected[locale].casefold() in row.casefold()
         assert "10 門 credible" not in text
         assert "10 credible cert-granting" not in text
         assert "10 门 credible" not in text

@@ -1,4 +1,4 @@
-# MCP / Skills 整合目錄
+# MCP／Skills 目錄
 
 > **繁體中文** | [简体中文](./mcp-skills-catalog.zh-Hans.md) | [English](./mcp-skills-catalog.en.md)
 
@@ -10,7 +10,7 @@
 2. 先看官方代管的服務或參考範例，再查誰在維護、授權怎麼規定，以及工具需要哪些權限。
 3. 先用測試資料，只開放必要的讀取權限（read-only）。要寫入、傳送或刪除資料時，必須先讓人核准。
 
-完整安裝與測試放在 [Stage 5](../stages/05-claude-code-ecosystem.md)；這一頁只幫你找到候選項目。
+完整安裝與測試放在 [B4](../stages/05-claude-code-ecosystem.md)；這一頁只幫你找到候選項目。
 
 ## 🧩 先分清五個詞
 
@@ -63,10 +63,12 @@
 11. [中文圈專用](#11-中文圈專用)
 12. [其他常用（Cloudflare / Stripe…）](#12-其他常用cloudflare--stripe)
 13. [研究工作流 Skills（學術 / paper / 文獻）](#13-研究工作流-skills學術--paper--文獻)
-14. [Multi-LLM Delegation Skills](#14-multi-llm-delegation-skills)
+14. [把工作交給其他模型的 Skills](#14-把工作交給其他模型的-skills)
 15. [金融 / 交易 Agents](#15-金融--交易-agents)
 16. [網頁搜尋 / 檢索（Web Search / Retrieval）](#16-網頁搜尋--檢索web-search--retrieval)
 17. [資安 / MCP 安全治理](#17-資安--mcp-安全治理)
+
+<small>授權與封存狀態查核：2026-12-22 UTC。Outlook MCP 和 Excalidraw MCP 的授權查核：2026-12-23 UTC</small>
 
 ---
 
@@ -107,7 +109,7 @@
 **適合誰**：Obsidian 重度使用者，想用 Claude Code 整理 daily note、自動 link、跨檔搜尋。
 **備註**：要先在 Obsidian 裝 [Local REST API](https://github.com/coddingtonbear/obsidian-local-rest-api) plugin。
 
-### [PleasePrompto/notebooklm-skill](https://github.com/PleasePrompto/notebooklm-skill) ⭐⭐⭐⭐
+### [PleasePrompto/notebooklm-skill](https://github.com/PleasePrompto/notebooklm-skill) ⭐⭐⭐
 
 **狀態（2026-09-10 UTC）**：已封存，作者不再提供更新或支援。保留作歷史學習範例；新流程不要從它開始。
 
@@ -116,7 +118,7 @@
 | 欄位 | 內容 |
 |:---|:---|
 | License | MIT |
-| 推薦度 | ⭐⭐⭐⭐ |
+| 推薦度 | ⭐⭐⭐ |
 
 </div>
 
@@ -253,9 +255,9 @@
 
 </div>
 
-**教什麼**：為 coding agent 打造的 React 簡報框架——用自然語言描述簡報、讓 Claude Code / Codex / Cursor 寫出 React slides；內附 `/create-slide`、`/slide-authoring` 兩個 Claude Code Skill。
+**教什麼**：為 coding agent 打造的 React 簡報框架——用自然語言描述簡報、讓 Claude Code / Codex / Grok Build（原名 Cursor）寫出 React slides；內附 `/create-slide`、`/slide-authoring` 兩個 Claude Code Skill。
 **適合誰**：想讓 agent 直接產出「程式碼即簡報、可進 git 版控」的人，跟 PowerPoint-MCP 走 .pptx 不同路。
-**備註**：TypeScript / React / Vite，`npx @open-slide/cli init` 起手。它是 agent-native 工具（agent 來寫），不是 Stage 4 那種建構 agent 的編排框架。
+**備註**：TypeScript / React / Vite，`npx @open-slide/cli init` 起手。它是 agent-native 工具（agent 來寫），不是 C3 那種建構 agent 的編排框架。
 
 ### [tfriedel/claude-office-skills](https://github.com/tfriedel/claude-office-skills) ⭐⭐⭐
 
@@ -263,14 +265,14 @@
 
 | 欄位 | 內容 |
 |:---|:---|
-| License | NOASSERTION |
-| 推薦度 | ⭐⭐⭐（補強版 Office skill） |
+| License | NOASSERTION（沒有授權檔，建議改用官方版） |
+| 推薦度 | ⭐⭐⭐（官方公開前的整理版） |
 
 </div>
 
-**教什麼**：補強 anthropics/skills 沒覆蓋到的 Office workflow（automation、進階格式）。
-**適合誰**：覺得官方 docx/xlsx/pptx skill 不夠細的人。
-**備註**：跟 anthropics/skills 是補充關係，不是替代。
+**教什麼**：看 Claude 處理 Word、Excel、PowerPoint 和 PDF 時用的腳本與流程。
+**適合誰**：想拿早期版本和官方版比較的人。
+**備註**：作者 2026-04-01 在 README 建議改看官方的 anthropics/skills，那邊比較可能持續更新。
 
 ### [xberg-io/xberg](https://github.com/xberg-io/xberg) ⭐⭐⭐⭐
 
@@ -278,7 +280,7 @@
 
 | 欄位 | 內容 |
 |:---|:---|
-| License | NOASSERTION |
+| License | MIT |
 | 推薦度 | ⭐⭐⭐⭐ |
 
 </div>
@@ -375,7 +377,7 @@ Microsoft 365 整合會沿用組織權限；公司帳號先問管理員的政策
 
 | 欄位 | 內容 |
 |:---|:---|
-| License | NOASSERTION |
+| License | MIT（寫在 `package.json`，沒有 LICENSE 檔） |
 | 推薦度 | ⭐⭐⭐（只 Outlook） |
 
 </div>
@@ -423,7 +425,7 @@ Microsoft 365 整合會沿用組織權限；公司帳號先問管理員的政策
 
 **教什麼**：GitHub 官方 MCP——issue / PR / repo / Actions / Codespaces 操作。
 **適合誰**：需要查 repository、整理 issue 或協助 PR review 的 GitHub 使用者。
-**備註**：優先使用 OAuth 或最小權限 token；建立 issue、修改 PR 與觸發 workflow 前保留人工核准。Track A 的 A3 動手練習 CLI-9 會使用這個入口。
+**備註**：優先使用 OAuth 或最小權限 token；建立 issue、修改 PR 與觸發 workflow 前保留人工核准。想先練習接 MCP，可以從[路線 B 的 B4](../stages/05-claude-code-ecosystem.md) 開始。
 
 ### [sooperset/mcp-atlassian](https://github.com/sooperset/mcp-atlassian) ⭐⭐⭐⭐⭐
 
@@ -511,7 +513,7 @@ Microsoft 365 整合會沿用組織權限；公司帳號先問管理員的政策
 
 </div>
 
-**教什麼**：把 codebase / SQL schemas / R scripts / shell scripts / docs / papers / images / videos 變成 queryable knowledge graph 的 AI coding skill。Claude Code、Codex、OpenCode、Cursor、Gemini CLI 都能接。
+**教什麼**：把 codebase / SQL schemas / R scripts / shell scripts / docs / papers / images / videos 變成 queryable knowledge graph 的 AI coding skill。Claude Code、Codex、OpenCode、Grok Build、Gemini CLI 都能接。
 **適合誰**：要對大型 codebase 做架構分析、跨檔追 reference、把「app code + DB schema + infra」放一起問的工程師 / 研究者。
 **備註**：跨界——既是 dev collab tool（理解既有 codebase）也算 research workflow（把任意素材轉成 graph）。撞牆時用 graphify 抽結構、再丟回 Claude 推論。
 
@@ -713,7 +715,7 @@ Microsoft 365 整合會沿用組織權限；公司帳號先問管理員的政策
 
 </div>
 
-**教什麼**：讓程式助手查看網頁的載入速度、網路請求和主控台訊息。
+**教什麼**：讓程式開發助手查看網頁的載入速度、網路請求和主控台訊息。
 **適合誰**：想找出網頁為什麼跑得慢，或按下按鈕卻沒有反應的開發者。
 **例子**：在測試頁面請助手用 Chrome DevTools MCP 點「儲存」，再查看有沒有送出請求，或在主控台看到錯誤訊息。
 
@@ -786,7 +788,7 @@ Microsoft 365 整合會沿用組織權限；公司帳號先問管理員的政策
 
 </div>
 
-**教什麼**：把 Figma layout 資訊送給 coding agent——讀設計稿、提元件結構，給 Cursor / Claude Code 寫對應的 React component。
+**教什麼**：把 Figma layout 資訊送給 coding agent——讀設計稿、提元件結構，給 Grok Build（原名 Cursor）/ Claude Code 寫對應的 React component。
 **適合誰**：前端開發者，要 LLM 從 Figma 設計稿生成 component code。
 **備註**：要 Figma access token；先用測試檔案與最小權限評估是否符合你的 design-to-code workflow。
 
@@ -796,7 +798,7 @@ Microsoft 365 整合會沿用組織權限；公司帳號先問管理員的政策
 
 | 欄位 | 內容 |
 |:---|:---|
-| License | NOASSERTION |
+| License | MIT（寫在 README，沒有 LICENSE 檔） |
 | 推薦度 | ⭐⭐⭐⭐⭐（**Excalidraw 官方**） |
 
 </div>
@@ -1320,7 +1322,7 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 
 **教什麼**：用一組研究 Skills 涵蓋文獻分流、研究設計、project context、論文撰寫與 multi-AI delegation，並以 marketplace 方式提供。
 **適合誰**：研究生 / 博後想一次取得「研究全流程」skill set。
-**備註**：marketplace 形式，跟 Stage 5.4 教的 plugin/marketplace 概念對位。
+**備註**：marketplace 形式，跟 B4 的 5.4 教的 plugin/marketplace 概念對位。
 
 ### [WenyuChiou/academic-writing-skills](https://github.com/WenyuChiou/academic-writing-skills) ⭐⭐⭐
 
@@ -1371,32 +1373,31 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 
 ---
 
-## 14. Multi-LLM Delegation Skills
+<a id="14-multi-llm-delegation-skills"></a>
+## 14. 把工作交給其他模型的 Skills
 
 委派工具要鎖定檔案、預算、驗收與停止條件；另一個模型不會自動變成正確答案。
 
 <details markdown="1">
 <summary>展開第 14 類精選項目</summary>
 
-> ⚠️ **maintainer 自家專案區**：以下是維護者把 daily workflow 抽出來公開的 delegation skills。選收標準是能否鎖定責任、輸入、輸出與驗收，不看 popularity。Multi-LLM 工具變化快，請和 Stage 7 的 production framework 一起評估。
+> ⚠️ **maintainer 自家專案區**：以下是維護者把 daily workflow 抽出來公開的 delegation skills。選收標準是能否鎖定責任、輸入、輸出與驗收，不看 popularity。Multi-LLM 工具變化快，請和 C4 的 production framework 一起評估。
 
 <!-- not-an-entry -->
 ### Delegation skills 的組合（composition）
 
-底下的 skill 可以組合，但每一個都要有清楚的任務邊界與驗收：
-
-![Claude + 3 delegate skill 分工](../resources/diagrams/multi-llm-delegation-composition.png)
+底下的 skill 可以組合，但每一個都要有清楚的任務邊界與驗收。先請一個寫好交代單，另一個照單做，第三個對照驗收表檢查。有一項不符，就退回去改。檢查那一步怎麼做，可以先練[請另一個助手挑錯](../stages/review-and-trim.md#review)。
 
 不要把模型名稱當固定職位。先看當下模型、工具與成本，再把 **design／review、implementation、long-form synthesis** 分給適合的執行者；最後仍由同一份 acceptance criteria 驗收。
 
-### [WenyuChiou/codex-delegate](https://github.com/WenyuChiou/codex-delegate) ⭐⭐⭐⭐⭐
+### [WenyuChiou/codex-delegate](https://github.com/WenyuChiou/codex-delegate) ⭐⭐⭐⭐
 
 <div align="center" markdown="1">
 
 | 欄位 | 內容 |
 |:---|:---|
 | License | MIT |
-| 推薦度 | ⭐⭐⭐⭐⭐ |
+| 推薦度 | ⭐⭐⭐⭐ |
 
 </div>
 
@@ -1436,7 +1437,7 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 
 **教什麼**：Claude Code marketplace for multi-agent collaboration——task splitter、output reconciler、adversarial debate、shared memory、acceptance gate。
 **適合誰**：要協調多個 delegate、想看 multi-agent coordination 怎麼包成 marketplace 的人。
-**備註**：experimental——別把它當生產級 framework，當作維護者把自己 setup 公開的 reference 看就好。要可上線部署的請看 Stage 7 的 LangGraph / Microsoft Agent Framework / CrewAI。
+**備註**：experimental——別把它當生產級 framework，當作維護者把自己 setup 公開的 reference 看就好。要可上線部署的請看 C4 的 LangGraph / Microsoft Agent Framework / CrewAI。
 
 </details>
 
@@ -1446,10 +1447,10 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 
 金融工具可能碰到真實資產與高風險決策；本目錄只提供研究入口，不構成投資建議。
 
+> ⚠️ **應用領域區**：agent 在量化交易 / hedge fund 模擬 / 自動下單的應用。本節兩個 entry 分別是 Apache-2.0 與 MIT，但這類 repo 授權狀態普遍混雜，使用前仍請自行查清楚。**警示**：trading agent 跑真實資金有顯著風險，本目錄列入是為了學習 agent 設計模式、不是投資建議。
+
 <details markdown="1">
 <summary>展開第 15 類精選項目</summary>
-
-> ⚠️ **應用領域區**：agent 在量化交易 / hedge fund 模擬 / 自動下單的應用。本節兩個 entry 分別是 Apache-2.0 與 MIT，但這類 repo 授權狀態普遍混雜，使用前仍請自行查清楚。**警示**：trading agent 跑真實資金有顯著風險，本目錄列入是為了學習 agent 設計模式、不是投資建議。
 
 ### [TauricResearch/TradingAgents](https://github.com/TauricResearch/TradingAgents) ⭐⭐⭐
 
@@ -1478,7 +1479,7 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 </div>
 
 **教什麼**：多角色 AI hedge fund 模擬，bull / bear / 基本面 / 技術面 / 風控 agent 協作產生 trade recommendation。
-**適合誰**：看過 Stage 7 multi-agent 想要一個完整應用案例的學習者；對 agent + 金融交叉領域有興趣的人。
+**適合誰**：看過 C4 multi-agent 想要一個完整應用案例的學習者；對 agent + 金融交叉領域有興趣的人。
 **備註**：MIT 授權；**模擬性質、非投資建議**。
 
 </details>
@@ -1528,14 +1529,14 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 
 | 欄位 | 內容 |
 |:---|:---|
-| License | MIT <small>(查核 2026-11-25 UTC)</small> |
+| License | MIT <small>（查核 2026-11-25 UTC）</small> |
 | 推薦度 | ⭐⭐⭐（多來源搜尋 Skill） |
 
 </div>
 
 **教什麼**：把近期多來源搜尋、去重和排序接成一個 Skill。比對摘要與原始連結，看看排序如何影響你先讀到的內容。
 **適合誰**：想從單一搜尋 API 進階到多來源調查的人。
-**備註**：用公開主題練習。從 [v4.6.0 的設定說明](https://github.com/mvanhorn/last30days-skill/blob/64b1f006f800640022ce07f51de5ce56aad34b76/CONFIGURATION.md) 開始，在乾淨環境只選 Hacker News、GitHub，並停用瀏覽器 Cookie。查詢會送到這兩個來源。互動熱度不能代替查核。<br><small>2026-11-25 實測：Python 3.12 容器未設定金鑰或登入。公開查詢「Python 3.15」取得 6 筆 Hacker News 和 2 筆 GitHub 結果。</small>
+**備註**：用公開主題練習。從 [v4.6.0 的設定說明](https://github.com/mvanhorn/last30days-skill/blob/64b1f006f800640022ce07f51de5ce56aad34b76/CONFIGURATION.md)開始，在乾淨環境只選 Hacker News、GitHub，並停用瀏覽器 Cookie。查詢會送到這兩個來源。互動熱度不能代替查核。<br><small>2026-11-25 實測：Python 3.12 容器未設定金鑰或登入。公開查詢「Python 3.15」取得 6 筆 Hacker News 和 2 筆 GitHub 結果。</small>
 
 </details>
 

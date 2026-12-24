@@ -1,12 +1,12 @@
-"""Stage 4 練習 1：同一個 agent、CrewAI 版本對照（Ollama 預設）。
+"""C3 練習 1：同一段簡介，用兩個框架各做一次 — CrewAI + Ollama（本機版）。
 
 跟 starter.py (LangGraph) 同一個任務：search + summarize。
 看程式碼風格差異——CrewAI 用 Agent + Task 抽象、LangGraph 用 StateGraph + node。
 
 跑法：
     pip install -r requirements.txt   # 含 crewai
+    ollama serve             # 另開一個終端機執行，視窗保持開著
     ollama pull qwen2.5:3b
-    ollama serve
     python starter_crewai.py
 
 模型 API 預算：$0（Ollama）；本機硬體與電力仍有成本。

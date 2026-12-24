@@ -4,9 +4,9 @@
 
 <!-- freshness: canonical=resources/courses.md; verified_on=2026-12-16; scope=course-availability,cost,certificate,assessment,repository-status; max_age_days=90 -->
 
-**第一次用助手？** 先到 [A1 改一行海報提醒](../tracks/cli/A1-cli-intro.md)，用平常的聊天視窗就能試。想繼續學，再從下面挑一門課。
+**第一次用助手？** 先到 [A1 寫一則提醒](../branches/for-everyday-users.md#reminder-practice)，用平常的聊天視窗就能試。想繼續學，再從下面挑一門課。
 
-<a href="../index.md#course-map">課程地圖</a> · [查名詞](glossary.md)
+<a href="../index.md#course-map">回學習地圖</a> · [查名詞](glossary.md)
 
 <a id="-先選一條不要全部一起讀"></a>
 
@@ -16,21 +16,23 @@
 
 <div align="center" markdown="1">
 
-| 你的起點 | 推薦課程與第一步 |
+| 你的起點 | 課程、適合的路線與第一步 |
 |:---|:---|
-| 用好現成的助手 | [AI Fluency](https://academy.claude.com/courses/ai-fluency-framework-foundations)<br />不用寫程式。說清楚需求，再檢查回答。 |
-| 會一點 Python，也懂語言模型 | [Hugging Face Agents](https://huggingface.co/learn/agents-course)<br />練習讓助手選工具、看結果。 |
-| 跟著程式範例練習 | [Microsoft AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners)<br />選 Python 或 .NET 範例，對照影片讀程式。 |
-| 讀完整中文教材 | [Datawhale Hello-Agents](https://github.com/datawhalechina/hello-agents)<br />會一點 Python 就能跟著寫自己的代理人。 |
-| 自己設計步驟 | [DeepLearning.AI Agentic AI](https://www.deeplearning.ai/courses/agentic-ai)<br />用 Python 拆解任務，逐步檢查結果。 |
-| 已選好工具 | [Claude Academy](https://academy.claude.com/) · [LangChain Academy](https://academy.langchain.com/courses/intro-to-langgraph)<br />學 Claude 可先看操作。學 LangGraph 要能讀 Python。 |
-| 讓助手找到規則 | [Hugging Face Context](https://huggingface.co/learn/context-course/unit0/introduction)<br />先備好 Python、終端機和程式助手，再試著讓助手找規則。 |
-| 分工處理大任務 | [LangChain Deep Agents](https://academy.langchain.com/courses/deep-agents-with-langgraph)<br />建議先會用 Python 呼叫模型，再練習分工。 |
-| 想修系列課程 | [IBM](https://www.coursera.org/professional-certificates/ibm-rag-and-agentic-ai) · [Vanderbilt](https://www.coursera.org/specializations/ai-agents)<br />兩套都用 Python。IBM 還需要網頁開發和 AI 基礎。 |
+| 用好現成的助手 | [AI Fluency](https://academy.claude.com/courses/ai-fluency-framework-foundations)<br />路線 A · 不用寫程式。說清楚需求，再檢查回答。 |
+| 會一點 Python，也懂語言模型 | [Hugging Face Agents](https://huggingface.co/learn/agents-course)<br />路線 C · 練習讓助手選工具、看結果。 |
+| 跟著程式範例練習 | [Microsoft AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners)<br />路線 C · 選 Python 或 .NET 範例，對照影片讀程式。 |
+| 讀完整中文教材 | [Datawhale Hello-Agents](https://github.com/datawhalechina/hello-agents)<br />路線 C · 會一點 Python 就能跟著寫自己的代理人。 |
+| 自己設計步驟 | [DeepLearning.AI Agentic AI](https://www.deeplearning.ai/courses/agentic-ai)<br />路線 C · 用 Python 拆解任務，逐步檢查結果。 |
+| 已選好工具 | [Claude Academy](https://academy.claude.com/) · [LangChain Academy](https://academy.langchain.com/courses/intro-to-langgraph)<br />Claude 適合路線 A、B、C，可先看操作。LangGraph 適合路線 C，要能讀 Python。 |
+| 讓助手找到規則 | [Hugging Face Context](https://huggingface.co/learn/context-course/unit0/introduction)<br />路線 B · 先備好 Python、終端機和程式開發助手，再試著讓助手找規則。 |
+| 分工處理大任務 | [LangChain Deep Agents](https://academy.langchain.com/courses/deep-agents-with-langgraph)<br />路線 C · 建議先會用 Python 呼叫模型，再練習分工。 |
+| 想修系列課程 | [IBM](https://www.coursera.org/professional-certificates/ibm-rag-and-agentic-ai) · [Vanderbilt](https://www.coursera.org/specializations/ai-agents)<br />路線 C · 兩套都用 Python。IBM 還需要網頁開發和 AI 基礎。 |
 
 </div>
 
 </div>
+
+想看大公司自己怎麼做？[Agent 審查和規則檔的公開報告](../stages/review-and-trim.md#reports)整理了 Anthropic、OpenAI、LangChain 的做法和數字。
 
 ### Hugging Face 免費單元
 
@@ -72,8 +74,8 @@
   <thead><tr><th scope="col">分類</th><th scope="col">課程</th><th scope="col">評分</th><th scope="col">用途</th><th scope="col">限制</th></tr></thead>
   <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="144">免費打底</th><td><div data-field="entry"><strong><a href="https://huggingface.co/learn/agents-course">Hugging Face — AI Agents Course</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>語言與費用：</strong> 英文為主；免費</div><div data-field="outcome"><strong>學習或實作：</strong> 認識 Agent Loop，實作 smolagents、LlamaIndex、LangGraph、Agentic RAG 與 Eval。</div></td><td><div data-field="limits"><strong>證書／限制：</strong> Unit 1 測驗達 80% 可取得基礎完成證書；完整路徑另含作業與最終挑戰。</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://github.com/microsoft/ai-agents-for-beginners">Microsoft — AI Agents for Beginners</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>語言與費用：</strong> 多語；免費開源</div><div data-field="outcome"><strong>學習或實作：</strong> 用文字、影片與 Python／.NET 範例做工具、記憶、規劃、RAG、Multi-Agent 與部署。</div></td><td><div data-field="limits"><strong>證書／限制：</strong> 沒有完成證書；現行範例偏 Microsoft Agent Framework 與 Foundry。</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://github.com/datawhalechina/hello-agents">Datawhale — Hello-Agents</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>語言與費用：</strong> 簡體中文；免費閱讀，教材採 CC BY-NC-SA 4.0</div><div data-field="outcome"><strong>學習或實作：</strong> 從 Agent 原理與經典 pattern，一路做到 RAG、記憶、Multi-Agent、MCP 與完整專案。</div></td><td><div data-field="limits"><strong>證書／限制：</strong> 沒有完成證書；章節很多，請按自己的問題選讀，不必一次讀完。</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://github.com/microsoft/ai-agents-for-beginners">Microsoft — AI Agents for Beginners</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>語言與費用：</strong> 多語；免費開源</div><div data-field="outcome"><strong>學習或實作：</strong> 用文字、影片與 Python／.NET 範例做工具、記憶、規劃、RAG、Multi-Agent 與部署。</div></td><td><div data-field="limits"><strong>證書／限制：</strong> 沒有完成證書；現行範例偏 Microsoft Agent Framework 與 Foundry。</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://github.com/datawhalechina/hello-agents">Datawhale — Hello-Agents</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>語言與費用：</strong> 簡體中文、英文；免費閱讀，教材採 CC BY-NC-SA 4.0</div><div data-field="outcome"><strong>學習或實作：</strong> 從 Agent 原理與經典 pattern，一路做到 RAG、記憶、Multi-Agent、MCP 與完整專案。</div></td><td><div data-field="limits"><strong>證書／限制：</strong> 沒有完成證書；章節很多，請按自己的問題選讀，不必一次讀完。</div></td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle" width="144">建構與上線</th><td><div data-field="entry"><strong><a href="https://www.deeplearning.ai/courses/agentic-ai">DeepLearning.AI — Agentic AI</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>語言與費用：</strong> 英文；影片可免費旁聽</div><div data-field="outcome"><strong>學習或實作：</strong> 從零實作 reflection、tool use、planning、Multi-Agent、錯誤分析與 component Eval。</div></td><td><div data-field="limits"><strong>證書／限制：</strong> 測驗、graded assignments 與證書需要 Pro；免費旁聽不含證書。</div></td></tr>
@@ -113,11 +115,11 @@
 小林負責訂會議室。
 ```
 
-看一下小林那一行。訂會議室的期限應該是 **未定**。 如果助手填了週五，請它找出原文哪一句提過這個期限。
+看一下小林那一行。訂會議室的期限應該是 **未定**。如果助手填了週五，請它找出原文哪一句提過這個期限。
 
-**用現成助手**　留下原文、清單和你改過的地方。到 [A2](../tracks/cli/A2-cli-workflow.md) 換一則通知，試試同一個做法。
+**用現成助手**　留下原文、清單和你改過的地方。到 [A3](../branches/for-everyday-users.md#make-a-skill) 把它做成 Skill，下次換一則訊息再試。
 
-**自己開發**　保留程式或操作示範。先在 [Stage 3](../stages/03-tool-use-and-hello-agent.md) 接工具，到 [Stage 4](../stages/04-agent-frameworks.md) 安排步驟，再用 [Stage 7](../stages/07-multi-agent-production.md) 的評測（Eval）檢查助手會不會亂填期限。
+**自己開發**　保留程式或操作示範。先在 [C1](../stages/03-tool-use-and-hello-agent.md) 接工具，到 [C3](../stages/04-agent-frameworks.md) 安排步驟，再用 [C4](../stages/07-multi-agent-production.md) 的評測（Eval）檢查助手會不會亂填期限。
 
 <details markdown="1">
 <summary>📜 展開：證書到底能證明什麼？</summary>

@@ -1,17 +1,17 @@
-"""Stage 6 練習 4：完整 RAG 流水線 — Path A（Ollama 默認、$0）。
+"""C2 練習 4：先找資料，再請模型回答（RAG）— 本機版（Ollama 預設、$0）。
 
 document → chunk → embed → top-k retrieve → LLM 生答案
 
 跑法：
     pip install -r requirements.txt
+    ollama serve             # 另開一個終端機執行，視窗保持開著
     ollama pull qwen2.5:3b
-    ollama serve
     python starter.py
 
 驗證：
     python test.py
 
-預算：$0/run。Path B 用 Claude 生答案、見 starter_anthropic.py。
+預算：$0/run。雲端版用 Claude 生答案、見 starter_anthropic.py。
 """
 
 from __future__ import annotations
@@ -92,6 +92,12 @@ def retrieve(collection: Any, query: str, top_k: int = 2) -> list[str]:
     return result["documents"][0]
 
 
+def keyword_retrieve(doc: str, query: str, top_k: int = 2) -> list[str]:
+    """改用關鍵字找。中文的詞用空格隔開，例如「星光館 開館」。"""
+    words = [w for w in query.lower().split() if len(w) > 2 or not w.isascii()]
+    return [c for c in chunk_doc(doc) if any(w in c.lower() for w in words)][:top_k]
+
+
 def generate(query: str, contexts: list[str], llm: Any = None) -> str:
     """Use LLM to answer query given retrieved contexts."""
     llm = llm or OpenAI(base_url=OLLAMA_BASE, api_key="ollama")
@@ -142,4 +148,4 @@ if __name__ == "__main__":
     assert any("15 days" in c for c in result["contexts"]), \
         f"預期 retrieve 到含 15 days 的 chunk、得到 {result['contexts']}"
     assert result["answer"], "模型應回傳文字答案"
-    print("\n✅ 練習 4 通過 — 完整 RAG pipeline 跑通、$0/run（using Ollama {MODEL})")
+    print(f"\n✅ 練習 4 通過 — 完整 RAG pipeline 跑通、$0/run（using Ollama {MODEL}）")

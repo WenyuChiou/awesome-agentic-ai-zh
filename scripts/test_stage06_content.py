@@ -1,4 +1,4 @@
-"""Stage 06 reader-path, fact, and locale-mirror regression checks."""
+"""C2 reader-path, fact, and locale-mirror regression checks."""
 
 from __future__ import annotations
 
@@ -22,9 +22,9 @@ DIAGRAMS = {
     "zh-Hans": ROOT / "resources/diagrams/rag-memory-map.zh-Hans.png",
 }
 DIAGRAM_ALT_TEXT = {
-    "zh-TW": "先把文件切段、建立索引。RAG 找出證據並附上來源，Memory 只保留下次會用到的資訊。",
-    "en": "Index the document chunks. RAG retrieves evidence and cites the source. Memory saves only what the next conversation needs.",
-    "zh-Hans": "先把文档切分成段、建立索引。RAG 找出证据并附上来源，Memory 只保留下次会用到的信息。",
+    "zh-TW": "分成三塊。知識庫先把公告讀進來、切小段再存好。RAG 遇到問題就找段落、排順序、附上出處。Memory 經你同意才記下偏好，下次用得上。",
+    "en": "The knowledge base loads, splits, embeds and stores the notice. RAG retrieves and reranks parts, then cites the source. Memory saves a habit only after you agree.",
+    "zh-Hans": "分成三块。知识库先把公告读进来、切小段再存好。RAG 遇到问题就找段落、排顺序、附上出处。Memory 经你同意才记下偏好，下次用得上。",
 }
 
 # Old heading slugs are public deep links. The beginner rewrite gives those
@@ -62,6 +62,8 @@ path-1prompt-based-reflection--reasoning傳統做法
 path-2trained-in-reasoning--reflection2024-2026-大轉折
 兩條路怎麼選
 -精選-projects範本--spec--範例-collection
+stage-6--查資料記偏好
+-進入-stage-7-前的自我檢查
 """.split(),
     "en": """
 the-two-context-capabilities-an-agent-needs
@@ -107,6 +109,8 @@ how-to-choose-between-the-two-paths
 advanced-coala-framework--a-4-layer-taxonomy-for-agent-memory
 -advanced-full-reflexion-with-persistent-memory--track-b-elective
 -self-check-before-entering-stage-7
+stage-6--looking-things-up-and-remembering-preferences
+-self-check-before-stage-7
 """.split(),
     "zh-Hans": """
 agent-需要的两种-context-能力
@@ -144,6 +148,8 @@ path-2-trained-in-reasoning--reflection2024-2026-年重大转变
 两条路径如何选择
 -精选-projects模板--规范--示例合集
 进阶coala-framework--agent-memory-的-4-层分类法
+stage-6--查资料记偏好
+-进入-stage-7-前的自我检查
 """.split(),
 }
 
@@ -155,7 +161,7 @@ SECTION_HEADINGS = {
         "## 📚 必修閱讀",
         "## 🛠 動手練習",
         "## 🎯 精選 Projects 與學習資源",
-        "## ✅ 進入 Stage 7 前的自我檢查",
+        "## ✅ 進 C3 前的自我檢查",
     ],
     "en": [
         "## 📌 Learning goals",
@@ -164,7 +170,7 @@ SECTION_HEADINGS = {
         "## 📚 Required reading",
         "## 🛠 Hands-on exercises",
         "## 🎯 Curated projects and learning resources",
-        "## ✅ Self-check before Stage 7",
+        "## ✅ Self-check before C3",
     ],
     "zh-Hans": [
         "## 📌 学习目标",
@@ -173,30 +179,30 @@ SECTION_HEADINGS = {
         "## 📚 必修阅读",
         "## 🛠 动手练习",
         "## 🎯 精选项目与学习资源",
-        "## ✅ 进入 Stage 7 前的自我检查",
+        "## ✅ 进 C3 前的自我检查",
     ],
 }
 
 EXERCISE_HEADINGS = {
     "zh-TW": [
         "### 練習 1：從 100 句話找出意思最接近的 5 句",
-        "### 練習 2：把 Embedding 放進 Vector Database",
-        "### 練習 3：比較三種 Chunking 方法",
-        "### 練習 4：串起完整 RAG",
+        "### 練習 2：存進向量資料庫，按意思找",
+        "### 練習 3：同一份文件，三種切法",
+        "### 練習 4：先找資料，再請模型回答（RAG）",
         "### 練習 5：記住一項偏好",
     ],
     "en": [
         "### Exercise 1: Find the 5 closest matches in 100 sentences",
-        "### Exercise 2: Put embeddings in a vector database",
-        "### Exercise 3: Compare three chunking methods",
-        "### Exercise 4: Connect a complete RAG pipeline",
+        "### Exercise 2: Search by meaning in a vector database",
+        "### Exercise 3: Cut one document three ways",
+        "### Exercise 4: Find facts first, then answer (RAG)",
         "### Exercise 5: Remember a preference",
     ],
     "zh-Hans": [
         "### 练习 1：从 100 句话找出意思最接近的 5 句",
-        "### 练习 2：把 Embedding 放进 Vector Database",
-        "### 练习 3：比较三种 Chunking 方法",
-        "### 练习 4：串起完整 RAG",
+        "### 练习 2：存进向量数据库，按意思找",
+        "### 练习 3：同一份文档，三种切法",
+        "### 练习 4：先找资料，再请模型回答（RAG）",
         "### 练习 5：记住一项偏好",
     ],
 }
@@ -232,9 +238,9 @@ CORE_LABELS = {
 }
 
 EXERCISE_5_PROOF_BOUNDARIES = {
-    "zh-TW": ("同一次執行中搜尋、讀回", "要檢查關掉程式再開時能否讀回"),
+    "zh-TW": ("在同一次執行中讀回來", "想試試重開程式後還在不在"),
     "en": ("read it back in the same run", "read it back after restarting"),
-    "zh-Hans": ("同一次运行中搜索、读回", "要检查关闭程序再打开时能否读回"),
+    "zh-Hans": ("在同一次运行中读回来", "想试试重开程序后还在不在"),
 }
 
 

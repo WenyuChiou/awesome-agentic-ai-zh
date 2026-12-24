@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import os
 import sys
+from types import SimpleNamespace
 from unittest.mock import patch
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -65,9 +66,33 @@ def test_compare_one_provider_set():
     print("✅ test_compare_one_provider_set")
 
 
+def test_openai_request_uses_reasoning_model_limit():
+    """推理模型會拒絕 max_tokens，要改送 max_completion_tokens。"""
+    sent = {}
+
+    def create(**kwargs):
+        sent.update(kwargs)
+        return SimpleNamespace(
+            choices=[SimpleNamespace(message=SimpleNamespace(content="AGI 能做很多種事。"))],
+            usage=SimpleNamespace(prompt_tokens=20, completion_tokens=50),
+        )
+
+    client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
+    module = SimpleNamespace(OpenAI=lambda: client)
+    with patch.dict(os.environ, {"OPENAI_API_KEY": "sk-fake"}, clear=True), \
+         patch.dict(sys.modules, {"openai": module}):
+        reply = call_openai("test prompt")
+
+    assert "max_tokens" not in sent
+    assert sent["max_completion_tokens"] >= 1000
+    assert reply.text and reply.out_tokens == 50
+    print("✅ test_openai_request_uses_reasoning_model_limit")
+
+
 if __name__ == "__main__":
     test_skip_when_no_key()
     test_compare_returns_only_valid_replies()
     test_reply_dataclass_shape()
     test_compare_one_provider_set()
-    print("\n🎉 全部通過 — Cross-provider 邏輯正確（skip-on-missing-key 已驗）")
+    test_openai_request_uses_reasoning_model_limit()
+    print("\n🎉 all pass — 沒設金鑰的那家會跳過，其他家照樣比較")

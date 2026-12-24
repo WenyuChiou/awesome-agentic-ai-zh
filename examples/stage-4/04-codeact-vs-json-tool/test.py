@@ -1,4 +1,4 @@
-"""Path A 離線行為測試：不呼叫 CodeAgent.run，也不執行模型程式碼。"""
+"""本機版離線行為測試：不呼叫 CodeAgent.run，也不執行模型程式碼。"""
 
 from __future__ import annotations
 

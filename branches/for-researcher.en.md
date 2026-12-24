@@ -20,9 +20,26 @@ The number is real. What did the authors count?
 
 [Search](#research-question) · [Take notes](#research-notes) · [Check a fact](#research-check)
 
-![Find papers, check details, summarize, verify claims, write and cite.](../resources/diagrams/research-citation.en.png)
+![Find papers, check details, take notes, verify claims, then write and cite. Mark missing papers. Rewrite or delete unsupported claims.](../resources/diagrams/research-citation.en.png)
 
-**Step 4, “Verify claims.”** Does 51.5% count questions or sentences? Flag missing papers. Revise or remove unsupported claims.
+**Step 4, “Verify claims.”** Does 51.5% count questions or sentences?
+
+<a id="choose-your-route"></a>
+### Which track next?
+
+Try the [first exercise](#first-exercise): find out what 51.5% counts. To learn more, pick a track.
+
+<div class="reader-table-picker" align="center" markdown="1">
+
+| What you want to do | Track | Start here |
+|:---|:---|:---|
+| Find papers, take notes | **Track A** | [A1 Hand over a task](./for-everyday-users.en.md#reminder-practice) |
+| Organize data files or change analysis code | **Track B** | [B1 Change one line, then undo it](../tracks/cli/A1-cli-intro.en.md) |
+| Question hundreds of papers | **Track C** | [C1 Tools and the loop](../stages/03-tool-use-and-hello-agent.en.md), then [C2](../stages/06-memory-rag.en.md) |
+
+</div>
+
+New to AI assistants? Start with the [shared foundation, Stages 0–3](../README.en.md#shared-foundation-stages-03). It takes about a week.
 
 ## 🎯 Learning goals
 
@@ -48,7 +65,7 @@ The number is real. What did the authors count?
 
 ### 1. Find two papers
 
-Start with the two free papers in the table below. Who checks the evidence in each?
+Both are free.
 
 | Paper | Who checks the evidence? |
 |---|---|
@@ -65,9 +82,9 @@ A **bibliographic record** lists a title, authors and year. A **Digital Object I
 
 Read beyond the abstract. Mark details you can't check as unverified.
 
-A **Skill** gives an assistant repeatable steps. Try the maintainer’s [AI Research Skills and Zotero Skills](../resources/mcp-skills-catalog.en.md#13-research-workflow-skills-academic--paper--lit). Use `zotero-skills` to find saved papers.
+A **Skill** gives an assistant repeatable steps. Try the maintainer’s [AI Research Skills and Zotero Skills](../resources/mcp-skills-catalog.en.md#13-research-workflow-skills-academic--paper--lit). Once installed, your assistant knows names like `paper-summarize`. Or paste the prompts. Use `zotero-skills` to find saved papers.
 
-Check licenses and tool terms before sharing. Keep private data in approved systems. Use `paper-summarize` per paper or paste this into a regular chat tool with permitted excerpts.
+Check licenses and tool terms first. Keep private data in approved systems. Use `paper-summarize` per paper, or paste this into a chat with text you may share.
 
 ```text
 Use only my passages.
@@ -84,6 +101,7 @@ Mark gaps unverified.
 
 Compare notes side by side or with `literature-triage-matrix`. Trace each result to the paper.
 
+<a id="first-exercise"></a>
 <a id="research-check"></a>
 
 ### 4. Check the number
@@ -138,7 +156,7 @@ mark it unverified.
 
 > Liu et al. (2023) asked people to check four generative search engines. On average, citations fully supported 51.5% of statements. Gao et al. (2023) used a model to compare sentences with cited passages.
 
-The percentage applies to those four systems. It tells us nothing about overall AI accuracy today.
+This covers only those four systems, not AI accuracy today.
 
 <a id="want-help-organizing-your-notes"></a>
 
@@ -148,16 +166,14 @@ The percentage applies to those four systems. It tells us nothing about overall 
 
 > Give a person and a model the same 10 statements and passages. Ask each to judge support independently. Where do they agree or differ?
 
-Check for prior work. Use `gap-to-topic` to find open questions and `research-design-helper` to plan a test.
+Check for prior work. `gap-to-topic` finds open questions. `research-design-helper` plans a test.
 
-Connect the steps in [A3](../tracks/cli/A3-cli-production.en.md) or [Stage 7](../stages/07-multi-agent-production.en.md).
+<a id="literature-rag--qa"></a><a id="-first-exercise-verify-three-answers-about-one-paper"></a>
+## 🛠 Practice again: verify three answers about one paper
 
-<a id="literature-rag--qa"></a>
-## 🛠 First exercise: verify three answers about one paper
+[Revisit both studies](#research-question) or try a new paper.
 
-You checked Liu’s 51.5% figure. [Revisit both studies](#research-question) or check three answers against a new paper.
-
-Before uploading, confirm that the **license or copyright** and the **tool's terms** allow it. Public access is not permission to upload a paper to another service.
+Before uploading, confirm that the **license or copyright** and the **tool's terms** allow it. Public access is not permission to upload it.
 
 Try [Attention Is All You Need](https://arxiv.org/abs/1706.03762). Add the paper to the tool and paste this prompt.
 
@@ -182,7 +198,7 @@ inferences.
    authors mention?
 ```
 
-Check numbers, datasets and scope. For question 3, find the results. Did the authors also state those limits? Mark unsubstantiated claims **unsupported**.
+Check numbers, datasets and scope. For question 3, find the results. Did the authors also state those limits? Mark anything you can’t find **unsupported**.
 
 <a id="tier-recommendations"></a>
 ## 📚 Choose an entry point
@@ -200,7 +216,7 @@ Check numbers, datasets and scope. For question 3, find the results. Did the aut
 <tr>
 <td align="left">Ask about one paper in a browser</td>
 <td align="left"><a href="https://notebooklm.google.com/">Gemini Notebook</a> (formerly NotebookLM)</td>
-<td align="left">Return from source uploads to citations</td>
+<td align="left">Citations take you back to your uploads</td>
 <td align="left">⭐⭐⭐⭐⭐</td>
 </tr>
 <tr>
@@ -219,64 +235,91 @@ Check numbers, datasets and scope. For question 3, find the results. Did the aut
 </table>
 </div>
 
-Google renamed NotebookLM to Gemini Notebook on 2026-07-16. Follow each citation to check the claim.
+A citation is only a start. Open it and check.
 
 <a id="required-reading"></a>
 ## 📖 Required reading
-Use the first guide to verify citations. Before uploading files, check the second guide to see how the service uses your data. The last four cover organizing papers, saving code and data, and sharing results.
+Read the first two before you upload files.
 
 1. [Gemini Notebook citation help](https://support.google.com/gemininotebook/answer/16179559): open citations and read context.
-2. [Gemini Notebook privacy and terms](https://support.google.com/gemininotebook/answer/17004255): understand data handling before upload.
+2. [Gemini Notebook privacy and terms](https://support.google.com/gemininotebook/answer/17004255): see how your data is used.
 3. [Zotero quick start](https://www.zotero.org/support/quick_start_guide): organize authors, years, PDFs, and notes.
 4. [PaperQA2 README](https://github.com/Future-House/paper-qa): connect literature RAG answers to documents.
 5. [DVC command reference](https://doc.dvc.org/command-reference): version data and rerunnable pipelines with Git.
-6. [Zenodo quickstart](https://help.zenodo.org/docs/get-started/quickstart/): preserve publishable data, code, or materials in a citable version.
+6. [Zenodo quickstart](https://help.zenodo.org/docs/get-started/quickstart/): save data and code in a citable version.
 
 <a id="curated-projects"></a><a id="outline--writing"></a><a id="citation-manager-integrations"></a>
 ## ⭐ Curated research tools and projects
-<small>Names, licenses and status checked against official pages and GitHub API on 2026-12-16 UTC. Stars reflect our reading recommendations.</small>
+<small>Names, licenses and status checked on 2026-12-16 UTC. Stars are our rating, not GitHub stars.</small>
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Resources by category, use and limits">
 <table align="center"><thead><tr><th scope="col">Group</th><th scope="col">Project / document</th><th scope="col">Rating</th><th scope="col">Use</th><th scope="col">Limits</th></tr></thead>
 <tbody><tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">Start and organize</th><td><div data-field="entry"><strong><a href="https://notebooklm.google.com/">Gemini Notebook (formerly NotebookLM)</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">Source-grounded Q&A and citations</div></td><td><div data-field="status">Available; cloud service</div><div data-field="limits">Check every citation; review policy before private data</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://www.zotero.org/">Zotero</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">Manage PDFs, metadata, notes, and citations</div></td><td><div data-field="status">Available; desktop / web</div><div data-field="limits">Manages sources; does not judge research quality</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/Future-House/paper-qa">paper-qa</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">Build citation-grounded literature RAG in Python</div></td><td><div data-field="status">Active; Apache-2.0</div><div data-field="limits">Configure model and sources; evaluate quality yourself</div></td></tr></tbody>
-<tbody><tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">Explore and write</th><td><div data-field="entry"><strong><a href="https://github.com/assafelovic/gpt-researcher">gpt-researcher</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Multi-source search and research briefs</div></td><td><div data-field="status">Active; Apache-2.0</div><div data-field="limits">Find candidate sources; not the final citation judge</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/stanford-oval/storm">storm</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Organize viewpoints, outlines, and long-form writing</div></td><td><div data-field="status">Usable; MIT; slower updates</div><div data-field="limits">Check dependencies and sources before use</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/kaixindelele/ChatPaper">ChatPaper</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">Chinese paper summaries, translation, and writing support</div></td><td><div data-field="status">Usable; CC BY-NC-ND 4.0</div><div data-field="limits">Noncommercial use only. The license prohibits sharing modified versions.</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/MuiseDestiny/zotero-gpt">zotero-gpt</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Interact with literature in Zotero</div></td><td><div data-field="status">Usable; AGPL-3.0</div><div data-field="limits">Maintain plugin and model settings separately</div></td></tr></tbody>
-<tbody><tr><th scope="rowgroup" rowspan="5" align="center" valign="middle" width="80">Repeatable research and evidence</th><td><div data-field="entry"><strong><a href="https://github.com/asreview/asreview">asreview</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Active-learning support for systematic-review screening</div></td><td><div data-field="status">Active; Apache-2.0</div><div data-field="limits">Ranking saves time; human screening still decides inclusion and keeps the record</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/treeverse/dvc">dvc</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">Keep data versions, models, and pipelines rerunnable</div></td><td><div data-field="status">Active; Apache-2.0</div><div data-field="limits">Needs Git and storage; versions do not prove conclusions</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/mlflow/mlflow">mlflow</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">Track parameters, metrics, data, and artifacts across runs</div></td><td><div data-field="status">Active; Apache-2.0</div><div data-field="limits">Tracking does not make an experiment valid; keep secrets and participant data out</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://zenodo.org/">Zenodo</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">Publish data, code, and materials with a DOI</div></td><td><div data-field="status">Available; cloud service</div><div data-field="limits">Metadata is public; de-identify private data under institutional rules</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/jupyterhub/repo2docker">repo2docker</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Rebuild a runnable environment from repository settings</div></td><td><div data-field="status">Active; BSD-3-Clause</div><div data-field="limits">A container preserves the environment; also preserve data, hardware needs, and external services</div></td></tr></tbody>
-<tbody><tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">Research automation</th><td><div data-field="entry"><strong><a href="https://github.com/flonat/flonat-research">flonat-research</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="use">Research skills, agents, hooks, and LaTeX workflows</div></td><td><div data-field="status">Active; MIT</div><div data-field="limits">Infrastructure example, not universal for every field</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/SakanaAI/AI-Scientist-v2">AI-Scientist-v2</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">End-to-end multi-agent research experiments</div></td><td><div data-field="status">Research reference; custom source-code license</div><div data-field="limits">License requires disclosure of machine-generated manuscripts; authors remain responsible</div></td></tr></tbody>
-<tbody><tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" width="80">History</th><td><div data-field="entry"><strong><a href="https://github.com/langchain-ai/open_deep_research">open_deep_research</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="use">Study early deep-research agent architecture</div></td><td><div data-field="status">Archived; MIT; historical reference</div><div data-field="limits">Not a current default</div></td></tr></tbody></table>
+<tbody><tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">Explore and write</th><td><div data-field="entry"><strong><a href="https://github.com/assafelovic/gpt-researcher">gpt-researcher</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Multi-source search and research briefs</div></td><td><div data-field="status">Active; Apache-2.0</div><div data-field="limits">Check its citations yourself</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/stanford-oval/storm">storm</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Outlines and long-form writing</div></td><td><div data-field="status">Usable; MIT; slower updates</div><div data-field="limits">Check dependencies and sources first</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/kaixindelele/ChatPaper">ChatPaper</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">Chinese summaries and translation</div></td><td><div data-field="status">Usable; custom license MITNC-1.0</div><div data-field="limits">Excludes Anthropic; read the terms first (checked 2026-12-23)</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/MuiseDestiny/zotero-gpt">zotero-gpt</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Interact with literature in Zotero</div></td><td><div data-field="status">Usable; AGPL-3.0</div><div data-field="limits">Plugin and model settings need upkeep</div></td></tr></tbody>
+<tbody><tr><th scope="rowgroup" rowspan="5" align="center" valign="middle" width="80">Repeatable research and evidence</th><td><div data-field="entry"><strong><a href="https://github.com/asreview/asreview">asreview</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Speeds up systematic-review screening</div></td><td><div data-field="status">Active; Apache-2.0</div><div data-field="limits">human screening still decides what to include</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/treeverse/dvc">dvc</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">Keep data, models and pipelines rerunnable</div></td><td><div data-field="status">Active; Apache-2.0</div><div data-field="limits">Needs Git and storage; data versions prove nothing alone</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/mlflow/mlflow">mlflow</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">Track settings and results across runs</div></td><td><div data-field="status">Active; Apache-2.0</div><div data-field="limits">Keep secrets and participant data out of runs</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://zenodo.org/">Zenodo</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">Publish data, code, and materials with a DOI</div></td><td><div data-field="status">Available; cloud service</div><div data-field="limits">Metadata is public; de-identify private data</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/jupyterhub/repo2docker">repo2docker</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Rebuild a runnable environment</div></td><td><div data-field="status">Active; BSD-3-Clause</div><div data-field="limits">A container keeps the environment, not the data</div></td></tr></tbody>
+<tbody><tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">Research automation</th><td><div data-field="entry"><strong><a href="https://github.com/flonat/flonat-research">flonat-research</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="use">Research skills and LaTeX workflows</div></td><td><div data-field="status">Active; MIT</div><div data-field="limits">Doesn’t fit every field</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/SakanaAI/AI-Scientist-v2">AI-Scientist-v2</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">End-to-end multi-agent research experiments</div></td><td><div data-field="status">Research reference; custom source-code license</div><div data-field="limits">Disclose machine-written papers; authors stay responsible</div></td></tr></tbody>
+<tbody><tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" width="80">History</th><td><div data-field="entry"><strong><a href="https://github.com/langchain-ai/open_deep_research">open_deep_research</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="use">Study an early research agent</div></td><td><div data-field="status">Archived; MIT; historical reference</div><div data-field="limits">Not a current default</div></td></tr></tbody></table>
 </div>
 
-## ✅ Completion check and next stop
-- [ ] I can explain what 51.5% measures and point to the passage.
-- [ ] I compared two papers in a table and wrote one testable research question.
-- [ ] I checked each of the three answers against the cited original text.
-- [ ] I can tell what the authors said from what the assistant inferred.
-- [ ] I did not upload unapproved Private Data.
-- [ ] I saved sources, questions, tool name, date, and my judgment.
-
-Next: use [Stage 6](../stages/06-memory-rag.en.md) for literature RAG; [Stage 7](../stages/07-multi-agent-production.en.md) to learn evaluation and human approval before sending; and the [MCP / Skills catalog](../resources/mcp-skills-catalog.en.md) for external tools.
-
-<details markdown="1"><summary>⏱ Expand: time, accounts, cost, and data safety</summary>
-The first exercise takes about 20–40 minutes. Before using private data, check the requirements of your Institutional Review Board (IRB), institutional policies, contracts and the tool’s terms. Confirm that the data owner has agreed to this use. [Gemini Notebook privacy guidance](https://support.google.com/gemininotebook/answer/17004255) says Google does not directly train foundation models on personal account content by default. Sending feedback can make related prompts, uploads and answers available for human review and training. Google Workspace and Education accounts have separate protections for uploads, prompts and answers. You still need approval to upload research data. Plans, quotas, and account rules change, so check official pages rather than preserving fixed prices.
-</details>
 <a id="research-workflow-marketplaces"></a><a id="multi-llm-research-stack-maintainer-setup"></a><a id="multi-agent-for-research"></a><a id="workflows-to-master"></a>
-<details markdown="1"><summary>🧪 Expand: turn one-paper practice into a rerunnable workflow</summary>
-### Literature inbox
-Save DOI, URL, authors, year, and acquisition date; let tools summarize while linking each claim to the original; humans decide read, exclude, or verify and record why.
-### Cross-paper synthesis
-Ask what each paper says before comparing agreement, conflict, and conditions. Do not ask for a complete story before finding citations.
-### Code and experiments
+## 🧪 More uses in research
+
+<details markdown="1"><summary>Turn one-paper practice into a rerunnable workflow</summary>
+
+<a id="literature-inbox"></a>**Literature inbox**
+
+1. Save the DOI, URL, authors, year and the date you got the paper.
+2. Let a tool write the summary, but link each claim back to the original.
+3. A person decides “read, exclude or verify” and writes down why.
+
+<a id="cross-paper-synthesis"></a>**Cross-paper synthesis**
+
+First ask what each paper says on its own. Then compare where they agree, conflict or use different conditions. Don’t ask the model for a complete-looking story first and hunt for citations afterward.
+
+<a id="code-and-experiments"></a>**Code and experiments**
+
 If a colleague reruns your experiment tomorrow, which data, environment, tool, model and prompt versions will they need? Record the random seed if the code samples at random. Keep the raw output and log manual edits separately. Check the conclusion even if the rerun succeeds.
-### Before submission
-Check every claim, citation, table, figure, program, and journal rule. Authors make the final judgment and disclose use under journal policy.
+
+<a id="before-submission"></a>**Before submission**
+
+Check every claim, citation, table, figure, program and journal rule one by one. AI can be a second pair of eyes. Authors still make the final judgment and disclose how they used it, as the journal’s policy asks.
 </details>
-<details markdown="1"><summary>🧯 Expand: common errors, alternatives, and troubleshooting</summary>
+
+## 🙋 Time, costs, and help
+
+<details markdown="1"><summary>⏱ Time, accounts, cost, and data safety</summary>
+
+Checking 51.5% takes a few minutes. Practicing again takes about 20–40 minutes. Before using private data, check the requirements of your Institutional Review Board (IRB), institutional policies, contracts and the tool’s terms. Confirm that the data owner has agreed to this use.
+
+[Gemini Notebook privacy guidance](https://support.google.com/gemininotebook/answer/17004255) says Google does not directly train foundation models on personal account content by default. Sending feedback can make related prompts, uploads and answers available for human review and training. Google Workspace and Education accounts have separate protections for uploads, prompts and answers. You still need approval to upload research data. Medical records, participant data, unpublished drafts and company secrets stay under their own rules.
+
+Plans, quotas and account rules change. Check the official pages before you start. This page lists no fixed prices because they go out of date.
+</details>
+
+<details markdown="1"><summary>🧯 Common errors, alternatives, and troubleshooting</summary>
+
 | Problem | What to do first |
 |---|---|
-| Citation does not support the answer | Mark unsupported, narrow the question, and do not force a related citation |
-| Tool cannot read a scanned PDF | OCR first, then spot-check pages and formulas |
+| Citation does not support the answer | Mark the sentence as unsupported and narrow the question. Don’t swap in a citation that only looks related |
+| Tool cannot read a scanned PDF | Run OCR first, then spot-check that page numbers and formulas came through |
 | Conclusions from papers are mixed | Require paper name and page/paragraph for each claim before synthesis |
-| Data cannot go to the cloud | Use an institutional environment; consider the local RAG route in [Stage 6](../stages/06-memory-rag.en.md) |
-| Automation is too complex | Return to one paper, three questions, and one-by-one checking |
+| Data cannot go to the cloud | Use an institutional environment; consider the local RAG route in [C2](../stages/06-memory-rag.en.md) |
+| Automation is too complex | Return to one paper, three questions and one-by-one checking. Add tools once that works reliably |
 
 Tools can help organize the evidence. You still need to follow IRB and data governance rules, use subject expertise to judge the conclusions and take responsibility for what you publish.
 </details>
+
+## ✅ Completion check and next stop
+- [ ] I can explain what 51.5% measures.
+- [ ] I compared two papers and wrote one testable question.
+- [ ] I checked all three answers against the text.
+- [ ] I can tell the authors’ claims from guesses.
+- [ ] I uploaded no unapproved Private Data.
+- [ ] I saved sources, questions, tool, date and my judgment.
+
+**Next stop: pick one.**
+
+- New papers every week? [Turn the checking steps into a Skill](./for-everyday-users.en.md#make-a-skill).
+- Too many papers? Take Track C, from [C1](../stages/03-tool-use-and-hello-agent.en.md) to [C2](../stages/06-memory-rag.en.md).
+- How many answers were right? See [evaluation in C4](../stages/07-multi-agent-production.en.md).
+- Connecting a reference manager? Ask [five questions](../stages/05-claude-code-ecosystem.en.md#before-you-connect) first, then see the [MCP / Skills catalog](../resources/mcp-skills-catalog.en.md).

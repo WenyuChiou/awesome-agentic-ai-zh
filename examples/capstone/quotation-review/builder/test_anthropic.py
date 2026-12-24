@@ -1,4 +1,4 @@
-"""The optional cloud path also runs offline with a fake client."""
+"""The optional cloud version also runs offline with a fake client."""
 import sys
 import unittest
 from types import SimpleNamespace

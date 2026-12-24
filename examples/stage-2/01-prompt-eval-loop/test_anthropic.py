@@ -1,4 +1,4 @@
-"""Path B tests: no API key and no network calls are required."""
+"""Cloud version tests: no API key and no network calls are required."""
 
 import sys
 from types import SimpleNamespace
@@ -39,4 +39,4 @@ def test_anthropic_joins_text_blocks() -> None:
 if __name__ == "__main__":
     test_anthropic_response_shape()
     test_anthropic_joins_text_blocks()
-    print("\n2/2 passed — Path B prompt-eval loop is ready")
+    print("\n2/2 passed — the cloud prompt-eval loop is ready")

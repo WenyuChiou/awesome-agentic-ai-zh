@@ -1,11 +1,13 @@
-# 看懂 GitHub 项目页，和别人一起改文档
+# 开源项目入门
 
-> [繁體中文](./github-guide.md) | [English](./github-guide.en.md) | **简体中文**
+> [繁體中文](./github-guide.md) | **简体中文** | [English](./github-guide.en.md)
+
+看懂项目页，再和别人一起改文档。
 
 <a id="find-a-project"></a>
 <a id="-怎么找现成的开源工具"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" alt=""> 选修：点开推荐的工具，怎么看它适不适合我？
+## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> 选修：点开推荐的工具，怎么看它适不适合我？
 
 **GitHub** 是大家分享代码和教材的网站。查看公开项目不用注册。
 
@@ -15,13 +17,13 @@
 
 <a id="share-changes"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/branches.webp" width="28" height="28" alt=""> 选修：和别人一起改文档
+## <img class="course-symbol" src="../resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> 选修：和别人一起改文档
 
 发现错字？看看在哪里可以告诉作者，或自己动手修改。
 
 <div class="reader-core-terms" role="region" tabindex="0" aria-label="GitHub 协作术语">
 <table align="center">
-  <thead><tr><th scope="col">先处理什么</th><th scope="col">正式核心词</th><th scope="col">通俗解释</th><th scope="col">本章用途与技术界限</th></tr></thead>
+  <thead><tr><th scope="col">先处理什么</th><th scope="col">正式核心词</th><th scope="col">通俗解释</th><th scope="col">这里怎么用</th></tr></thead>
   <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">看懂项目</th><td><strong>README</strong></td><td>介绍项目的用途和开始使用的方法。</td><td>找不用写代码的路线。</td></tr>
     <tr><td><strong>License</strong></td><td>列出使用、修改和分享作品的条件。</td><td>公开不一定等于开源。</td></tr>
@@ -39,11 +41,13 @@
 
 在 **History（版本历史）** 找到一条 Commit，点开看 **Diff（差异）**，就知道改了哪几行。作者名称无法证明身份。
 
-![本地提交 → 上传分支 → 提出 PR → 合并](diagrams/github-change-flow.zh-Hans.png)
+![先在电脑开分支（Branch），记下修改（Commit），再上传（Push）到 GitHub。请人看过修改（PR）才合并（Merge），最后把更新拿回电脑（Pull）。](diagrams/github-change-flow.zh-Hans.png)
 
 想继续查阅，可看 [GitHub 官方入门](https://docs.github.com/en/get-started/using-github/hello-world)、[授权说明](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)与 [Git 版本历史](https://git-scm.com/book/en/v2/Git-Basics-Viewing-the-Commit-History)。
 
 ### 把改好的文件放上 GitHub
+
+图上是五个重点，这里拆成七步。
 
 1. <strong>Branch（分支）</strong>　先创建自己的分支，这样改错字时就不会动到 `main`。
 2. <strong>修改与保存</strong>：改好文件，保存并检查。
@@ -56,7 +60,7 @@
 <details markdown="1">
 <summary>想自己试一次？看命令</summary>
 
-先在自己的[练习项目](https://docs.github.com/en/get-started/using-github/hello-world)操作，按[设置指南](https://docs.github.com/en/get-started/git-basics/set-up-git)装好 Git 并连上 GitHub。
+先在自己的[练习项目](https://docs.github.com/en/get-started/using-github/hello-world)操作，照 [GitHub 官方的说明](https://docs.github.com/en/get-started/git-basics/set-up-git)装好 Git 并连上 GitHub。
 
 <strong>Clone（克隆项目）</strong>：把文件与版本历史下载到电脑，见[官方步骤](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository)。
 
@@ -143,7 +147,7 @@ git pull --ff-only
 
 <a id="-精选学习资源"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" alt=""> 精选学习资源
+## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> 精选学习资源
 
 星星表示建议阅读顺序。⭐⭐⭐⭐⭐ 必读、⭐⭐⭐⭐ 推荐、⭐⭐⭐ 备查。
 
@@ -159,6 +163,7 @@ git pull --ff-only
 
 <small>学习资源核查：2026-08-27 UTC</small>
 
-## 下一步
+<a id="下一步"></a>
+## 🚀 下一步
 
-想自己查数据？试试[用 Python 查询 GitHub 账号的关注者人数](first-python.zh-Hans.md#first-local-exercise)。也可以[回到 Stage 0](../stages/00-foundations.zh-Hans.md)，或到 [Stage 3](../stages/03-tool-use-and-hello-agent.zh-Hans.md) 看助手怎么使用天气工具。
+想自己查资料？试试[用 Python 查 GitHub 账号的追踪者人数](first-python.zh-Hans.md#first-local-exercise)。也可以[回到 Stage 0](../stages/00-foundations.zh-Hans.md)，或到 [C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md) 看助手怎么使用天气工具。

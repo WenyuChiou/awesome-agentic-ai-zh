@@ -1,4 +1,4 @@
-"""Offline behavioral test for Path B; no Anthropic request is made."""
+"""Offline behavioral test for the cloud version; no Anthropic request is made."""
 
 from __future__ import annotations
 

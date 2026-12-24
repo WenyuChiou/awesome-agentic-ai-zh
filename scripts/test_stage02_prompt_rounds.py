@@ -53,7 +53,9 @@ def test_tokyo_prompt_stands_alone_and_changes_one_limit(suffix, requirements, o
         assert requirement in prompt
     assert revised not in prompt
     assert check.index(original) < check.index(revised) < check.index(unchanged)
-    assert f"](03-tool-use-and-hello-agent{suffix}.md)" in check
+    assert "](#next-steps)" in check
+    page = (STAGES / f"02-prompt-engineering{suffix}.md").read_text(encoding="utf-8")
+    assert f"](tools-and-skills{suffix}.md)" in page.split('<a id="next-steps"></a>')[1]
 
 
 @pytest.mark.parametrize("suffix", ("", ".zh-Hans", ".en"))

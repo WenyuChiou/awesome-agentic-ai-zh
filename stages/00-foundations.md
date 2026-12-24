@@ -16,38 +16,39 @@
 </div>
 
 <a id="何時可以跳過這個階段"></a>
+<a id="我該從哪裡開始"></a>
 
-## 我該從哪裡開始？
+## <img class="course-symbol" src="../resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> 我該從哪裡開始？
 
-新手請往下讀。也可以先<a href="../branches/for-everyday-users.md#reminder-practice">試著整理提醒</a>，或<a href="01-llm-basics.md"><strong>認識語言模型</strong></a>。
+新手請往下讀。用過 AI 助手，可以先<a href="../branches/for-everyday-users.md#reminder-practice">試著整理提醒</a>，或<a href="01-llm-basics.md"><strong>認識語言模型</strong></a>。
 
 <a id="-學習目標"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/goal.webp" width="28" height="28" alt=""> 學習目標
+## <img class="course-symbol" src="../resources/ui/course/goal.webp" width="28" height="28" align="absmiddle" alt=""> 學習目標
 
-- 舉例說明個人 AI 代理人怎麼根據結果改變做法。
+- 舉例說明個人助手怎麼根據結果改變做法。
 - 說出助手用什麼 **工具** 查開館時間，誰來檢查 **權限**。
 - 說明為什麼查完票價，買票前還得先問你。
 - 用三筆餐費，核對實際花費和能報帳的金額。
 
-<a id="agent-types"></a>
+<a id="agent-types"></a><a id="個人-ai-代理人也是-ai-agent-嗎"></a>
 
-## 個人 AI 代理人也是 AI Agent 嗎？
+## <img class="course-symbol" src="../resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> 個人助手也算 AI Agent 嗎？
 
-是。**Meta Muse** 和 **Grok Bot** 都能當你的個人助手。同一個助手可以有好幾種用法。
+是。**Meta Muse** 和 **Grok Bot** 都能當你的個人助手。一個助手可以有好幾種用法。
 
 <div class="reader-table-picker agent-examples" markdown="1">
 
 | 常見用途、代表產品和問法 |
 | :--- |
-| <span class="agent-role"><strong>個人 AI 代理人</strong> <span lang="en">Personal Agent</span></span><br /><span class="agent-task"><a class="agent-product" href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt="" width="24" height="24" align="middle" /> <strong>Meta Muse</strong></a><br class="product-break" /><a class="agent-product" href="https://docs.grok.com/grok-bot/overview"><img class="aaz-brand-icon" src="../resources/ui/brands/grok-bot.png" alt="" width="24" height="24" align="middle" /> <strong>Grok Bot</strong></a><br />「如果下雨，就不去公園了。幫我找兩間博物館吧。」</span> |
-| <span class="agent-role"><strong>聊天代理人</strong> <span lang="en">Conversational Agent</span></span><br /><span class="agent-task"><a class="agent-product" href="https://openai.com/index/introducing-chatgpt-agent/"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt="" width="24" height="24" align="middle" /></picture> <strong>ChatGPT</strong></a><br />用代理人模式找到兩間博物館後，你還可以問「但我不想走太遠，哪間離車站近？」</span> |
-| <span class="agent-role"><strong>程式開發代理人</strong> <span lang="en">Coding Agent</span></span><br /><span class="agent-task"><a class="agent-product" href="https://antigravity.google/"><img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> <strong>Google Antigravity</strong></a><br class="product-break" /><a class="agent-product" href="https://openai.com/codex/"><img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> <strong>Codex</strong></a><br />「這筆餐費怎麼算了兩次？幫我找出原因，修好後再測一次。」</span> |
-| <span class="agent-role"><strong>企業流程代理人</strong> <span lang="en">Business Workflow Agent</span></span><br /><span class="agent-task"><a class="agent-product" href="https://trailhead.salesforce.com/content/learn/modules/agentforce-deployment-quick-look/set-up-the-messaging-connection"><img class="aaz-brand-icon" src="../resources/ui/brands/salesforce.svg" alt="" width="24" height="24" align="middle" /> <strong>Salesforce Agentforce</strong></a><br />「如果客人的退款問題處理不了，就轉給真人客服。」</span> |
+| <span class="agent-role"><strong>個人助手</strong> <span lang="en">Personal Agent</span></span><br /><span class="agent-task"><a class="agent-product" href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt="" width="24" height="24" align="absmiddle" /> <strong>Meta Muse</strong></a><br class="product-break" /><a class="agent-product" href="https://docs.grok.com/grok-bot/overview"><img class="aaz-brand-icon" src="../resources/ui/brands/grok-bot.png" alt="" width="24" height="24" align="absmiddle" /> <strong>Grok Bot</strong></a><br />「如果下雨，就不去公園了。幫我找兩間博物館吧。」</span> |
+| <span class="agent-role"><strong>聊天助手</strong> <span lang="en">Conversational Agent</span></span><br /><span class="agent-task"><a class="agent-product" href="https://help.openai.com/en/articles/20001275-agentic-tools-in-chatgpt"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt="" width="24" height="24" align="absmiddle" /></picture> <strong>ChatGPT</strong></a><br />找到兩間博物館後，還可以接著問「但我不想走太遠，哪間離車站近？」</span> |
+| <span class="agent-role"><strong>程式開發助手</strong> <span lang="en">Coding Agent</span></span><br /><span class="agent-task"><a class="agent-product" href="https://antigravity.google/"><img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> <strong>Google Antigravity</strong></a><br class="product-break" /><a class="agent-product" href="https://openai.com/codex/"><img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> <strong>Codex</strong></a><br />「這筆餐費怎麼算了兩次？幫我找出原因，修好後再測一次。」</span> |
+| <span class="agent-role"><strong>企業流程助手</strong> <span lang="en">Business Workflow Agent</span></span><br /><span class="agent-task"><a class="agent-product" href="https://trailhead.salesforce.com/content/learn/modules/agentforce-deployment-quick-look/set-up-the-messaging-connection"><img class="aaz-brand-icon" src="../resources/ui/brands/salesforce.svg" alt="" width="24" height="24" align="absmiddle" /> <strong>Salesforce Agentforce</strong></a><br />「如果客人的退款問題處理不了，就轉給真人客服。」</span> |
 
 </div>
 
-如果想知道週一哪些館有開，可以請 ChatGPT 用「<a href="https://openai.com/index/introducing-deep-research/">深度研究</a>」比對各館公告，附上來源。這時它扮演的就是**研究代理人（Research Agent）**。
+如果想知道週一哪些館有開，可以請 ChatGPT 用「<a href="https://openai.com/index/introducing-deep-research/">深度研究</a>」比對各館公告，附上來源。這時它扮演的就是**研究助手（Research Agent）**。
 
 那麼，Meta Muse 會怎麼改行程？
 
@@ -55,17 +56,19 @@
 2. 再查另一間博物館。當天有開，但要買票。
 3. 列出票價，問你願不願意花這筆錢。
 
-**查票價不等於買票。** 即使有購票權限，助手也要先問你同不同意。
+做一步、看結果，再決定下一步。這樣一圈一圈做下去，叫 **代理人迴圈（Agent Loop）**。
+
+**查票價不等於買票。** 就算有購票權限，也要你同意才買。
 
 <a id="-核心名詞"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/key.webp" width="28" height="28" alt=""> 核心名詞
+## <img class="course-symbol" src="../resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> 核心名詞
 
-從你開口請它幫忙，到它查完票價，會用到這五個詞。
+這段行程會用到五個詞。
 
 <div class="reader-core-terms" role="region" tabindex="0" aria-label="安排行程的五個名詞">
 <table align="center">
-  <thead><tr><th scope="col">先處理什麼</th><th scope="col">正式核心詞</th><th scope="col">白話說法</th><th scope="col">本章用途與技術界線</th></tr></thead>
+  <thead><tr><th scope="col">先處理什麼</th><th scope="col">正式核心詞</th><th scope="col">白話說法</th><th scope="col">在這一章怎麼用</th></tr></thead>
   <tbody>
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">你想做什麼？</th><td><strong>提示詞（Prompt）</strong></td><td>你交代助手的話。</td><td>「下雨的話，幫我找室內景點。」</td></tr>
     <tr><td><strong>語言模型（Language Model）</strong></td><td>像代理人的大腦，讀懂你的話，想出下一步。</td><td>它能建議去美術館，開館時間還得另外查。</td></tr>
@@ -80,11 +83,11 @@
 
 <a id="agent-harness"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/workflow.webp" width="28" height="28" alt=""> 模型和工具怎麼分工？
+## <img class="course-symbol" src="../resources/ui/course/workflow.webp" width="28" height="28" align="absmiddle" alt=""> 模型和工具怎麼分工？
 
 模型建議查開館時間。系統先檢查權限，用瀏覽器查公告，再把結果交回模型。看到「休館」，模型就能提議再查別家。
 
-安排這些步驟的程式和規則，合起來叫 **代理人執行架構（Agent Harness）**。
+安排這些步驟的程式和規則，合起來叫 **執行架構（Harness）**。只在對話裡說「先問我」不夠，權限要在設定裡關。
 
 **AI Agent ≈ 模型 + Harness**
 
@@ -92,27 +95,27 @@
 <table align="center">
 <thead><tr><th scope="col">誰負責？</th><th scope="col">這一步做什麼？</th></tr></thead>
 <tbody>
-<tr><td><img class="course-symbol" src="../resources/ui/course/model.webp" width="32" height="32" alt=""> <strong>模型</strong></td><td>提議查開館時間 <a href="01-llm-basics.md" target="_self">Stage 1</a></td></tr>
-<tr><td><img class="course-symbol" src="../resources/ui/course/tools.webp" width="32" height="32" alt=""> <strong>Harness · 工具</strong></td><td>用瀏覽器查公告 <a href="03-tool-use-and-hello-agent.md" target="_self">Stage 3</a></td></tr>
-<tr><td><img class="course-symbol" src="../resources/ui/course/check.webp" width="32" height="32" alt=""> <strong>Harness · 確認</strong></td><td>買票前等你同意 <a href="07-multi-agent-production.md#agent-harness" target="_self">Stage 7</a></td></tr>
+<tr><td><img class="course-symbol" src="../resources/ui/course/model.webp" width="32" height="32" align="absmiddle" alt=""> <strong>模型</strong></td><td>提議查開館時間 <a href="01-llm-basics.md" target="_self">Stage 1</a></td></tr>
+<tr><td><img class="course-symbol" src="../resources/ui/course/tools.webp" width="32" height="32" align="absmiddle" alt=""> <strong>Harness · 工具</strong></td><td>用瀏覽器查公告 <a href="tools-and-skills.md" target="_self">Stage 3</a></td></tr>
+<tr><td><img class="course-symbol" src="../resources/ui/course/check.webp" width="32" height="32" align="absmiddle" alt=""> <strong>Harness · 確認</strong></td><td>買票前等你同意 <a href="tools-and-skills.md#tool-or-ask" target="_self">Stage 3</a></td></tr>
 </tbody>
 </table>
 </div>
 
-想讓它記住偏好？看 <a href="06-memory-rag.md" target="_self">Stage 6 的記憶</a>。
+想讓它記住偏好？看 <a href="tools-and-skills.md#remember-and-forget" target="_self">Stage 3 的記憶練習</a>。
 
 ### 要讓助手讀取我的檔案嗎？
 
-查開館時間只需要日期和場館名稱。若要分享行程，先確認助手能讀哪些檔案。
+查開館時間只需要日期和場館名稱。若要把行程檔交給助手，先確認它能讀哪些檔案。
 
 <a id="expense-practice"></a>
 <a id="動手練習試一次餐費報帳"></a>
 <a id="-動手練習試一次餐費報帳"></a>
 <a id="-動手練習做一個記帳本"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" alt=""> 動手練習：餐費報帳
+## <img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> 動手練習：餐費報帳
 
-假設你出差回來，要分清楚花了多少、能報多少。打開平常用的 AI 助手，把下面這段貼進新對話。不必上傳收據或連銀行帳戶。
+假設你出差回來，要分清楚花了多少、能報多少。打開平常用的 AI 助手，把下面這段貼進新對話。沒用過？ChatGPT、Gemini、Claude 選一個，免費版就行。不必上傳收據或連銀行帳戶。
 
 ```text
 這是我出差一天的餐費。
@@ -123,7 +126,7 @@
 請列成表格，算出總額。
 ```
 
-80 + 120 + 150 = **350 元**。留一份原始明細，再把下面這段貼到同一個對話。
+80 + 120 + 150 = **350 元**。先記下答案，再把下面這段貼到同一個對話。
 
 ```text
 午餐我記錯了，是 130 元。
@@ -143,20 +146,22 @@
 | 實際花費 | 80 + 130 + 150 = **360 元** |
 | 可以報帳 | 80 + 130 = **210 元** |
 
-晚餐是私人聚餐。這 150 元要算進實際花費，明細裡也要留著。
+晚餐的 150 元要算進實際花費，明細裡也要留著。
 
 如果沒說晚餐能不能報帳，助手應該先問你，或標成「待確認」。
 
 <a id="-完成檢查"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/check.webp" width="28" height="28" alt=""> 完成檢查
+## <img class="course-symbol" src="../resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> 完成檢查
 
-- [ ] 我能說出個人 AI 代理人查到休館後，下一步可以怎麼做。
+- [ ] 我能說出個人助手查到休館後，下一步可以怎麼做。
 - [ ] 我知道查開館時間能用什麼工具，執行架構（Harness）會檢查什麼。
 - [ ] 我能說明為什麼有查票價的權限，買票還得先問我。
 - [ ] 我能說明為什麼花了 360 元，卻只能報 210 元。
 
-## 下一步
+<a id="下一步"></a>
+
+## <img class="course-symbol" src="../resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> 下一步
 
 計算機能加總。可是你說「午餐我記錯了」，助手怎麼知道該改哪一筆？到 <a href="01-llm-basics.md" target="_self">Stage 1</a>，看看語言模型怎麼回答。
 
@@ -172,7 +177,9 @@
 <a id="learning-resources"></a>
 <a id="-精選學習資源"></a>
 
-## 需要時再看
+<a id="需要時再看"></a>
+
+## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> 選讀：GitHub 與 Python 入門
 
 只用 App 可以跳過。
 

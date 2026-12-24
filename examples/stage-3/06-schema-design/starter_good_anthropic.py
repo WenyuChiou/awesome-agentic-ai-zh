@@ -1,4 +1,4 @@
-"""練習 6：Schema 設計 — Good schema（Path B、Anthropic Claude）。
+"""練習 6：工具說明寫清楚，差多少？ — 寫清楚的那一份（雲端版、Anthropic Claude）。
 
 清楚的工具用途、正確型別、必填欄位與 enum 讓選擇條件更明確。
 對照 `starter_bad_anthropic.py`，再用固定題目重跑多次比較。
@@ -127,4 +127,4 @@ if __name__ == "__main__":
     # === 自我檢查 ===
     assert result["tool"] == "convert_temperature", f"expected convert_temperature, got {result['tool']}"
     assert result["observation"] == {"value": 89.6, "unit": "fahrenheit"}
-    print("Stage 3 exercise 6 good-schema starter check passed")
+    print("C1 exercise 6 good-schema starter check passed")

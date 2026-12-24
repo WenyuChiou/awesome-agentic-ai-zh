@@ -1,4 +1,4 @@
-"""Stage 6 練習 2 自我驗證 — Chroma collection + query 邏輯。
+"""C2 練習 2 自我驗證 — Chroma collection + query 邏輯。
 
 跑法：
     python test.py
@@ -129,4 +129,4 @@ if __name__ == "__main__":
     test_semantic_query_ranks_relevant_first()
     test_keyword_vs_semantic_difference()
     test_top_k_respected()
-    print("\n🎉 全部通過 — Chroma vector DB 邏輯正確")
+    print("\n🎉 all pass — Chroma vector DB 邏輯正確")

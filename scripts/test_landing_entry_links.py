@@ -15,14 +15,14 @@ ROLES = ("researcher", "developer", "teacher", "knowledge-worker", "everyday-use
 
 
 @pytest.mark.parametrize(
-    "suffix, personal, exercise",
+    "suffix, exercise, reminder, permissions",
     [
-        ("", "個人 Agent", "第一個練習"),
-        (".zh-Hans", "个人 Agent", "第一个练习"),
-        (".en", "Personal Agents", "First exercise"),
+        ("", "第一個練習", "朋友沒說幾點", "行事曆"),
+        (".zh-Hans", "第一个练习", "朋友没说几点", "日历"),
+        (".en", "First exercise", "didn’t say what time", "calendar"),
     ],
 )
-def test_landing_entry_destinations(tmp_path, suffix, personal, exercise):
+def test_landing_entry_destinations(tmp_path, suffix, exercise, reminder, permissions):
     config = load_config(str(ROOT / "mkdocs.yml"), docs_dir=str(tmp_path))
 
     def render(stem):
@@ -32,18 +32,19 @@ def test_landing_entry_destinations(tmp_path, suffix, personal, exercise):
             extension_configs=config["mdx_configs"],
         )
 
-    def destination(role, heading):
+    def destination(role, heading, anchor=None):
         branch = f"branches/for-{role}"
-        targets = re.findall(rf'<h2 id="([^"]+)">(?:<img class="course-symbol" [^>]+>)?[^<]*{heading}', render(branch))
+        targets = re.findall(
+            rf'<h[23] id="([^"]+)">(?:<img class="course-symbol" [^>]+>)?[^<]*{heading}', render(branch)
+        )
         assert len(targets) == 1, (branch, heading)
-        if heading == personal:
-            # The permission link is shared with GitHub, independent of image slug differences.
+        if anchor:
+            # Short links are shared with GitHub, independent of image slug differences.
             assert re.search(
-                rf'<a id="agent-permissions"></a>(?:</?p>|\s|<a id="-[^"]+"></a>)*<h2 id="{targets[0]}">',
+                rf'<a id="{anchor}"></a>(?:</?p>|\s|<a id="[^"]+"></a>)*<h[23] id="{targets[0]}">',
                 render(branch),
-            )
-            return f"{branch}/#agent-permissions"
-        return f"{branch}/#{targets[0]}"
+            ), (branch, anchor)
+        return f"{branch}/#{anchor or targets[0]}"
 
     html = rewrite_local_html_links(
         render("index"),
@@ -52,6 +53,7 @@ def test_landing_entry_destinations(tmp_path, suffix, personal, exercise):
     )
     assert re.findall(r'<a href="([^"]+)" class="aaz-map-track">', html) == [
         "branches/for-everyday-users/#reminder-practice",
+        "tracks/cli/A1-cli-intro/",
         "stages/03-tool-use-and-hello-agent/",
     ]
     assert html.count('id="course-map"') == 1
@@ -63,7 +65,9 @@ def test_landing_entry_destinations(tmp_path, suffix, personal, exercise):
     assert route.split('id="role-exercises"', 1)[1].count("<h2 ") == 1
     intro = html.split('class="aaz-map-foundation"', 1)[0]
     primary = re.findall(r'<a class="aaz-primary" href="([^"]+)">', intro)
-    assert primary == [destination("everyday-users", exercise)]
+    first_reminder = destination("everyday-users", reminder, "reminder-practice")
+    assert primary == [first_reminder]
+    assert 'class="aaz-coding" href="tracks/cli/A1-cli-intro/"' in intro
     assert 'class="aaz-build" href="stages/03-tool-use-and-hello-agent/"' in intro
     # The route choice leads. Its explanation and Stage 0 link follow the map.
     explanation = route.split('class="aaz-map-tracks"', 1)[1]
@@ -76,19 +80,32 @@ def test_landing_entry_destinations(tmp_path, suffix, personal, exercise):
     assert all('target="_self"' in link for link in lesson_links)
     assert "Python" not in intro
     assert 'href="resources/first-python/#first-local-exercise"' in html
-    assert f'href="{destination("everyday-users", personal)}"' in html.split('class="aaz-role-links"', 1)[0]
+    calendar = destination("everyday-users", permissions, "agent-permissions")
+    assert f'href="{calendar}"' in html.split('class="aaz-role-links"', 1)[0]
     choices = html.split('<div class="aaz-role-links">', 1)[1].split("</div>", 1)[0]
     links = ElementTree.fromstring(choices.strip()).findall("li/a")
-    # The researcher's opening is itself a worked example. Keep the old
-    # single-paper exercise address available to existing readers, too.
-    previous = {
-        "": "-第一個練習核對一篇-paper-的三個答案",
-        ".zh-Hans": "-第一个练习核对一篇-paper-的三个答案",
-        ".en": "-first-exercise-verify-three-answers-about-one-paper",
-    }
-    assert destination("researcher", exercise) == f"branches/for-researcher/#{previous[suffix]}"
+    # The researcher's first exercise is the number check in the opening
+    # example. Keep the old single-paper and reminder addresses available to
+    # existing readers, too.
+    paper, message = {
+        "": ("-第一個練習核對一篇-paper-的三個答案", "-第一個練習把虛構訊息變成可核對的提醒"),
+        ".zh-Hans": ("-第一个练习核对一篇-paper-的三个答案", "-第一个练习把虚构消息变成可核对的提醒"),
+        ".en": (
+            "-first-exercise-verify-three-answers-about-one-paper",
+            "-first-exercise-turn-a-fictional-message-into-a-checkable-reminder",
+        ),
+    }[suffix]
+    researcher = render("branches/for-researcher")
+    assert re.search(rf'<a id="{paper}"></a></p>\s*<h2 id="[^"]+">🛠 ', researcher)
+    opening, number_check = researcher.split('<a id="first-exercise"></a>')
+    assert 'href="#first-exercise"' in opening
+    assert re.match(r'\s*<a id="research-check"></a></p>\s*<h3 id="[^"]+">4\. ', number_check)
+    assert "51.5%" in number_check.split("<h3 ", 2)[1]
+    assert f'<a id="{message}"></a>' in render("branches/for-everyday-users")
     assert [link.get("href") for link in links] == [
-        destination(role, "📌" if role == "researcher" else exercise) for role in ROLES
+        destination("researcher", "📌"),
+        *(destination(role, exercise, "first-exercise") for role in ROLES[1:-1]),
+        first_reminder,
     ]
     for link in links:
         assert link.findtext(".//strong")

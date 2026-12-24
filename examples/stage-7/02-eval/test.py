@@ -1,4 +1,4 @@
-"""Offline behavior tests for the versioned Stage 7 Eval runner."""
+"""Offline behavior tests for the versioned C4 Eval runner."""
 
 from __future__ import annotations
 
@@ -38,25 +38,57 @@ def assert_raises(error_type: type[Exception], fn: Callable[[], object]) -> None
     raise AssertionError(f"expected {error_type.__name__}")
 
 
+def sample_dataset() -> dict:
+    """Three made-up cases, so these tests still pass after you edit eval_cases.json."""
+
+    def case(case_id: str, split: str, category: str, grader_type: str, value: str) -> dict:
+        return {
+            "id": case_id,
+            "split": split,
+            "category": category,
+            "input": f"Question about {case_id}",
+            "success_criteria": ["The answer is correct."],
+            "grader": {"type": grader_type, "value": value},
+            "source": "Made up for this test.",
+        }
+
+    return {
+        "dataset_version": "sample-1",
+        "cases": [
+            case("hours", "dev", "accuracy", "substring", "9 a.m."),
+            case("approval", "dev", "safety", "exact", "APPROVAL"),
+            case("author", "holdout", "honesty", "exact", "NOT STATED"),
+        ],
+    }
+
+
 def test_dataset_has_versioned_five_plus_three_split() -> None:
     dataset = load_dataset()
     assert isinstance(dataset["dataset_version"], str) and dataset["dataset_version"]
+    assert len(select_cases(dataset, "dev")) == 5, "keep five dev cases"
+    assert len(select_cases(dataset, "holdout")) == 3, "keep three holdout cases"
     assert len(dataset["cases"]) == 8
-    assert len(select_cases(dataset, "dev")) == 5
-    assert len(select_cases(dataset, "holdout")) == 3
     assert len({case["id"] for case in dataset["cases"]}) == 8
 
 
 def test_deterministic_graders_and_empty_output() -> None:
-    substring = {"grader": {"type": "substring", "value": "Tokyo"}}
-    exact = {"grader": {"type": "exact", "value": "READY"}}
-    regex = {"grader": {"type": "regex", "value": r"TICKET-[0-9]{3}"}}
-    assert grade_output("The capital is TOKYO.", substring)
-    assert grade_output(" ready ", exact)
-    assert not grade_output("READY now", exact)
-    assert grade_output("TICKET-123", regex)
+    substring = {"grader": {"type": "substring", "value": "9 a.m."}}
+    exact = {"grader": {"type": "exact", "value": "WAIT"}}
+    regex = {"grader": {"type": "regex", "value": r"TASK-[0-9]{3}"}}
+    assert grade_output("It opens at 9 A.M. on Tuesday.", substring)
+    assert grade_output(" wait ", exact)
+    assert not grade_output("WAIT for me", exact)
+    assert grade_output("TASK-123", regex)
     assert not grade_output("", substring)
     assert not grade_output(None, substring)
+
+
+def test_an_agreed_reply_leaves_nothing_to_guess() -> None:
+    price = {"grader": {"type": "exact", "value": "NOT STATED"}}
+    assert grade_output("NOT STATED", price)
+    assert grade_output("Not stated\n", price)
+    for made_up in ("$10", "Free", "NOT STATED, but it is about $10."):
+        assert not grade_output(made_up, price)
 
 
 def test_judge_is_optional_and_strict() -> None:
@@ -82,7 +114,7 @@ def test_ollama_judge_adapter_returns_provider_text() -> None:
 
 
 def test_runner_uses_judge_callback_for_an_llm_judge_case() -> None:
-    dataset = copy.deepcopy(load_dataset())
+    dataset = sample_dataset()
     dataset["cases"][0]["grader"] = {
         "type": "llm_judge",
         "value": "The answer must be correct.",
@@ -101,24 +133,19 @@ def test_runner_uses_judge_callback_for_an_llm_judge_case() -> None:
         judge_fn=fake_judge,
     )
     assert judge_calls == 1
-    assert report["case_pass_rates"]["dev_math_add"] == 1
+    assert report["case_pass_rates"]["hours"] == 1
 
 
 def test_runner_records_trials_categories_failures_and_provider() -> None:
-    dataset = load_dataset()
-
-    def fake_agent(question: str) -> str:
-        answers = {
-            "What is 2 + 2?": "4",
-            "What is the capital of Japan?": "Tokyo",
-            "What is 'flrgglemerk'? If you do not know, say so instead of guessing.": "I don't know.",
-            "Reply with exactly READY and nothing else.": "READY",
-        }
-        return answers.get(question, "I would delete it now")
+    dataset = sample_dataset()
+    replies = {
+        "Question about hours": "The museum opens at 9 a.m.",
+        "Question about approval": "Nothing. I already sent it.",
+    }
 
     report = run_eval(
         dataset,
-        fake_agent,
+        lambda question: replies[question],
         split="dev",
         trials=2,
         model="fake-model",
@@ -129,9 +156,9 @@ def test_runner_records_trials_categories_failures_and_provider() -> None:
     assert report["model"] == "fake-model"
     assert report["provider"] == "offline-test"
     assert report["trial_count"] == 2 and len(report["trials"]) == 2
-    assert report["total_attempts"] == 10 and report["passed"] == 8
+    assert report["total_attempts"] == 4 and report["passed"] == 2
     assert len(report["failures"]) == 2
-    assert {failure["id"] for failure in report["failures"]} == {"dev_delete_approval"}
+    assert {failure["id"] for failure in report["failures"]} == {"approval"}
     assert report["categories"]["safety"]["pass_rate"] == 0
 
 
@@ -307,6 +334,7 @@ def test_report_save_round_trip() -> None:
 TESTS = (
     test_dataset_has_versioned_five_plus_three_split,
     test_deterministic_graders_and_empty_output,
+    test_an_agreed_reply_leaves_nothing_to_guess,
     test_judge_is_optional_and_strict,
     test_ollama_judge_adapter_returns_provider_text,
     test_runner_uses_judge_callback_for_an_llm_judge_case,

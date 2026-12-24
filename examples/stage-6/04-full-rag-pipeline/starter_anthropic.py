@@ -1,4 +1,4 @@
-"""Stage 6 練習 4：完整 RAG — Path B（Anthropic Claude）。
+"""C2 練習 4：先找資料，再請模型回答（RAG）— 雲端版（Anthropic Claude）。
 
 跟 starter.py 同一個 pipeline、只把 generate() 的 LLM 換成 Claude。
 Chunking + retrieval（vector DB）跨 backend 一致。
@@ -9,7 +9,7 @@ Chunking + retrieval（vector DB）跨 backend 一致。
     python starter_anthropic.py
 
 預算：每次 ≈ $0.001（claude-haiku-4-5、短 context + 短答案）。
-Production RAG 通常用 cloud LLM 生成、答案質量明顯比 qwen2.5:3b 高。
+Production RAG 通常用 cloud LLM 生成、答案品質明顯比 qwen2.5:3b 高。
 """
 
 from __future__ import annotations
@@ -66,4 +66,4 @@ if __name__ == "__main__":
     # === 自我驗證 ===
     assert result["contexts"], "RAG 應找回至少一段 context"
     assert result["answer"], "Claude 應回傳文字答案"
-    print(f"\n✅ 練習 4 (Anthropic) 通過 — Claude {MODEL}")
+    print(f"\n✅ 練習 4（雲端版）通過 — Claude {MODEL}")

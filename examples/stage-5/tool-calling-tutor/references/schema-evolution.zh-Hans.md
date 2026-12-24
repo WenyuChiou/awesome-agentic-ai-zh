@@ -101,4 +101,4 @@
 
 **结论**：更清楚的 schema 会少一点猜测，但 model 输出仍是不可信输入。先验证，再调用真正的工具。
 
-完整可运行版本：[Stage 3 schema design](https://github.com/WenyuChiou/awesome-agentic-ai-zh/tree/main/examples/stage-3/06-schema-design)，包含 bad/good starter 与三语 README。
+完整可跑版本：[C1 schema design](https://github.com/WenyuChiou/awesome-agentic-ai-zh/tree/main/examples/stage-3/06-schema-design)，包含 bad/good starter 与三语 README。

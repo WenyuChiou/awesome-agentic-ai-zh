@@ -12,7 +12,7 @@ from model_reference_test_helpers import FIELDS, ModelReferenceParser, family_ce
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = (
     (ROOT / "stages" / "01-llm-basics.md", "Fable／Opus／Sonnet／Haiku：正式可用", "Mythos：限核准使用者"),
-    (ROOT / "stages" / "01-llm-basics.zh-Hans.md", "Fable／Opus／Sonnet／Haiku：正式可用", "Mythos：限核准用户"),
+    (ROOT / "stages" / "01-llm-basics.zh-Hans.md", "Fable／Opus／Sonnet／Haiku：正式可用", "Mythos：限批准用户"),
     (ROOT / "stages" / "01-llm-basics.en.md", "Fable/Opus/Sonnet/Haiku: generally available", "Mythos: vetted access only"),
 )
 
@@ -83,7 +83,7 @@ def test_stage01_qwen4_max_does_not_replace_local_models(page: Path) -> None:
     assert "qwen4-max" not in outside_reference[0]
     assert "qwen4-max" not in outside_reference[1].split("</details>", 1)[1]
     assert 'model="qwen2.5:3b"' not in text
-    assert any('Stage 3' in line and 'qwen2.5:3b' in line for line in text.splitlines())
+    assert any('C1' in line and 'qwen2.5:3b' in line for line in text.splitlines())
     assert "ollama pull gemma4:e4b" in text
 
 
@@ -588,7 +588,7 @@ def test_stage01_open_weights_and_hosted_kimi_are_not_starter_defaults(page: Pat
     assert "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/tree/main" in kimi
     assert "2026-11-04" not in cells[2]
     local = re.search(
-        r"^### (?:Exercise|練習|练习) 6[:：][ \t]*Local LLM[^\n]*\n"
+        r"^### (?:Exercise 6: Ask a local model|練習 6：請本機模型|练习 6：请本地模型)[^\n]*\n"
         r"(?P<body>.*?)(?=^#{2,3} |\Z)",
         text,
         flags=re.M | re.S,
@@ -602,7 +602,8 @@ def test_stage01_open_weights_and_hosted_kimi_are_not_starter_defaults(page: Pat
     )
     assert "Apache 2.0" in note and "2026-12-01 UTC" in note
     path_a = re.search(
-        r"^\*\*Path A[^\n]*\n(?P<body>.*?)(?=^\*\*Path B|</details>|\Z)",
+        r"^\*\*(?:本機版|本地版|Local version)[^\n]*\n(?P<body>.*?)"
+        r"(?=^\*\*(?:雲端版|云端版|Cloud version)|</details>|\Z)",
         body,
         flags=re.M | re.S,
     )
@@ -666,17 +667,24 @@ def test_model_index_links_point_inside_family_disclosures(page: Path) -> None:
 
 
 @pytest.mark.parametrize("page", [item[0] for item in PAGES])
-def test_beginner_entry_links_to_only_the_two_practice_paths(page: Path) -> None:
+def test_beginner_entry_sends_both_choices_to_the_first_exercise(page: Path) -> None:
     text = page.read_text(encoding="utf-8")
-    # The training elective precedes the two routes. Its body cannot supply a link.
+    # The training elective precedes the two choices. Its body cannot supply a link.
     intro = re.sub(
         r'<details markdown="1" class="model-training-options">.*?</details>',
         "", text, count=1, flags=re.S,
     )
     visible_intro = intro.split("<details", 1)[0]
-    assert re.findall(r"\]\(#user-content-(practice-1-[a-z]+)\)", visible_intro) == [
-        "practice-1-local", "practice-1-cloud",
-    ]
+    # The tools and the command to run come before the code, so no link skips past them.
+    exercise = {
+        "01-llm-basics.md": "#練習-1用程式問模型一句話",
+        "01-llm-basics.en.md": "#exercise-1-ask-a-model-from-code",
+        "01-llm-basics.zh-Hans.md": "#练习-1用程序问模型一句话",
+    }[page.name]
+    assert visible_intro.count(f"]({exercise})") == 1
+    assert "practice-1-local" not in visible_intro and "practice-1-cloud" not in visible_intro
+    tools = visible_intro[visible_intro.index(exercise):]
+    assert tools.index("#install-python") < tools.index("https://ollama.com")
     assert visible_intro.count("](#user-content-model-reference)") == 1
     assert "reader-model-picker" not in visible_intro
     for route, disclosure in (
@@ -698,7 +706,13 @@ def test_previous_stage1_heading_links_still_have_targets(page: Path) -> None:
     start = text.index('<a id="model-reference"')
     disclosure = text.rindex('<details markdown="1">', 0, start)
     gateway = text[text.rindex("</details>", 0, disclosure):disclosure]
-    assert re.search(r"^### ", gateway, re.M)
+    # Its own title lets a reader find the model table without opening the optional exercises.
+    old_title = {
+        "01-llm-basics.md": "查模型規格",
+        "01-llm-basics.en.md": "look-up-model-specifications",
+        "01-llm-basics.zh-Hans.md": "查模型规格",
+    }[page.name]
+    assert f'<a id="{old_title}"></a>\n## 📖 ' in gateway
     expected = {
         "01-llm-basics.md": ("模型怎麼從資料走到-agent", "場景式模型選擇器", "模型在哪裡跑"),
         "01-llm-basics.en.md": ("how-a-model-moves-from-data-to-an-agent", "scene-based-model-picker", "where-does-the-model-run"),

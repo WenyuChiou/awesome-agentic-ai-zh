@@ -1,4 +1,4 @@
-"""Stage 6 練習 1：Embeddings — Path A（本機 sentence-transformers、$0）。
+"""C2 練習 1：從 100 句話找出意思最接近的 5 句 — 本機版（sentence-transformers、$0）。
 
 把 100 個句子轉成 vector、查 nearest neighbors。理解 cosine similarity / distance。
 
@@ -9,7 +9,7 @@
 驗證：
     python test.py
 
-預算：$0（model 跑在 CPU）。選用的 Path B 以 OpenAI API 計費，見 starter_anthropic.py。
+預算：$0（model 跑在 CPU）。選用的雲端版以 OpenAI API 計費，見 starter_anthropic.py。
 """
 
 from __future__ import annotations

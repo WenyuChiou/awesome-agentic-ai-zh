@@ -1,4 +1,4 @@
-"""Stage 6 練習 1 自我驗證 — 不下載 model、用 mock。
+"""C2 練習 1 自我驗證 — 不下載 model、用 mock。
 
 跑法：
     python test.py
@@ -101,4 +101,4 @@ if __name__ == "__main__":
     test_top_k_must_be_positive()
     test_similarity_in_minus_one_to_one()
     test_corpus_size()
-    print("\n🎉 全部通過 — embedding 邏輯正確（無需下載 model）")
+    print("\n🎉 all pass — embedding 邏輯正確（無需下載 model）")

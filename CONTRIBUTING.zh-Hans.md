@@ -4,52 +4,54 @@
 
 谢谢你考虑贡献。**这是一份精选的学习路线图，不是百科目录。质量 > 数量。**
 
-这个 repo **本来就是设计给社群一起改良的**——一个人 curate 永远跟不上 AI agent 生态的变化速度。Maintainer 一个季度跑 1 次 review 不够，需要更多眼睛看。
+这个 repo **本来就是设计给社区一起改进的**。一个人整理，永远跟不上 AI Agent 生态的变化。维护者一季度检查一次不够，需要更多人一起看。
 
-这份 catalog 分**两条轨道**：**Track A**（CLI Power User，`tracks/cli/A1-A3`）跟 **Track B**（Agent Builder，`stages/03-08`，包含 Stage 7.5）。贡献时请注明你动的是哪条轨道——两条的 audience 不一样。
+这份教材分**三条路线**：**路线 A** 直接用 AI Agent（`branches/for-everyday-users.md`）、**路线 B** 用 Coding agent 开发（`tracks/cli/` 和 `stages/05`）、**路线 C** 自己建一套 Agentic Workflow（`stages/03`、`04`、`06`、`07`）。贡献时请注明你动的是哪条路线，三条的读者不一样。
 
 ## 🚪 第一次贡献：好上手的 5 个切入点
 
 不确定从哪开始？挑一个你 30 分钟内能做完的：
 
 1. **🐛 回报过时 entry**：跑 `python scripts/check-repository-freshness.py full`，把归档、停用、搬家或 License 不一致的证据放进 issue
-2. **🔗 修一个失效连结**：你看 stage X 时连结 404 了，直接 PR 改
-3. **✍️ 补一个 entry 的 `怎么跑` section**：很多 entry 没写安装指令，你跑过就补上
+2. **🔗 修一个失效链接**：你读某一章时链接 404 了，直接 PR 改
+3. **✍️ 补一句安装提醒**：资源表里的 project 你跑过，就把会卡住的地方写进“限制”那一栏
 4. **🌏 修正三语镜像**：对照繁中、简中和英文，把意思不同、链接不同或翻译不顺的地方改好
 5. **💬 对某个 entry 加个人笔记**：你跑过 `练习 3` 卡某个地方，补一句“注意：xxx”
 
 这 5 种都不用先读完整份 style guide，范围小、容易检查，适合第一次贡献。
 
-> 🧪 **想跑 walkthrough / build script / CI workflow 第一次？** 看 [`.github/TESTING-STATUS.md`](.github/TESTING-STATUS.md)——这份**诚实揭露**哪些 code maintainer 真的跑过、哪些只 syntax check、哪些完全没测。第一个踩到坑的人开 issue + PR 是 highest-value contribution。
+> 🧪 **想跑 walkthrough / build script / CI workflow 第一次？** 看 [`.github/TESTING-STATUS.md`](.github/TESTING-STATUS.md)。这份**如实写出**哪些程序维护者真的跑过、哪些只检查过语法、哪些完全没测。第一个踩到坑的人开 issue 或 PR，就是最有价值的贡献。
 
 ## 我们接受什么
 
 ### 高价值 PR
-- **新增 project** 到某个 stage，并说明为什么这个 project 对应该阶段的学习
+- **新增 project** 到某一章，并说明它为什么适合那一章
 - **补齐或修正三语内容**；繁中先定稿，再让英文和简中表达同一件事
 - **标记停滞 / 失维护的 project**（请先开 issue）
 - **改善现有 project 的策展备注**（让“教什么”说明更清楚）
-- **重新整理** 某个 stage 内部顺序，如果现在的顺序不符合学习进程
+- **重新整理** 某一章的内部顺序，如果现在的顺序不符合学习进程
 
 ### 较低优先（仍然欢迎）
 - 错字修正
-- 连结修正（请先用 `curl -I` 验证）
-- Stage 介绍文字优化
+- 链接修正（请先用 `curl -I` 验证）
+- 章节介绍文字优化
 
 ### 不接受
 - 没有策展理由的批量加 repo
 - 没有教学价值的自我推销
-- 没文件的 project
+- 没有文档的 project
 - 没明确 license 的 project
 
 ## 怎么新增一个 project
 
-每一个 project 在 stage 页面内应该照这个格式：
+章节页的资源放在表格里。在那张表补一行，各栏照现有的表头填：分类、项目／文档、评分、用途、限制。
+
+收进 [MCP／Skills 目录](resources/mcp-skills-catalog.zh-Hans.md)的工具，照这个格式：
 
 ```markdown
 ### [Project Name](url)
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |---|---|
 | 语言 | Python / TS / etc. |
 | License | MIT / Apache 2 / ... |
@@ -95,28 +97,28 @@
 ## 流程
 
 1. 新 project 或大幅重组请先开 issue
-2. 一次一个 stage，PR 范围要聚焦
+2. 一次一章，PR 范围要聚焦
 3. 等审查（通常 7 天）
-4. Reviewer 可能会问你“为什么这个 project 教这个 stage”
+4. 审查的人可能会问你：“这个 project 为什么适合这一章？”
 
 ## 要避免的反模式
 
 - ❌ “leverage”、“delve”、“comprehensive”、“robust”（LLM tell）
-- ❌ 过度行销（“revolutionary”、“game-changing”）
+- ❌ 过度营销（“revolutionary”、“game-changing”）
 - ❌ 只因为热门就列上来
-- ❌ 大段引用 project 自己的行销文案
+- ❌ 大段引用 project 自己的营销文案
 
 ## 担任 Stage / Branch 维护者
 
-除了交一次性 PR，也欢迎担任**特定 stage 或 branch 的长期维护者**——负责定期 review、处理该领域的 issue、把关该领域的 PR。
+除了交一次性 PR，也欢迎担任**某一章或某个角色页的长期维护者**：定期检查内容、处理那一页的 issue、把关 PR。
 
 自荐流程：
 
-1. 开一个 issue，标题 `[maintainer] Stage N — your-handle` 或 `[maintainer] for-X branch — your-handle`
-2. 讲清楚你愿意 commit 多久（建议至少一季 = 3 个月）
+1. 开一个 issue，标题写章节代号，例如 `[maintainer] C4 — your-handle`。角色页写 `[maintainer] for-X branch — your-handle`
+2. 讲清楚你愿意维护多久（建议至少一季度 = 3 个月）
 3. 简述你在这个领域的背景
 
-详见 [`CONTRIBUTORS.md`](CONTRIBUTORS.md)。每个 stage / branch 的 maintainer 名单都在那边。
+章节代号和目前的维护者都在 [`CONTRIBUTORS.md`](CONTRIBUTORS.md)。
 
 ## License
 

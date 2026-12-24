@@ -3,14 +3,18 @@
 from html import unescape
 from pathlib import Path
 import re
+import string
+import unicodedata
 
 import pytest
+
+from md_fences import code_line_flags
 
 
 ROOT = Path(__file__).resolve().parents[1]
 FIELDS = ("entry", "identity", "use", "status", "limits")
 ROLE_LAYOUTS = {
-    "developer": ((4, 6, 2, 2), ("entry", "identity", "surface", "use", "status")),
+    "developer": ((5, 6, 2, 1), ("entry", "identity", "surface", "use", "status")),
     "researcher": ((3, 4, 5, 2, 1), ("entry", "use", "status", "limits")),
     "teacher": ((3, 3, 3, 3), ("entry", "use", "status", "limits")),
     "knowledge-worker": ((4, 4, 2, 3, 2), ("entry", "use", "status", "limits")),
@@ -19,7 +23,7 @@ ROLE_LAYOUTS = {
 
 def compact_catalog(
     text: str,
-    group_sizes: tuple[int, ...] = (4, 8, 4, 4, 2, 1),
+    group_sizes: tuple[int, ...] = (4, 8, 4, 1),
     field_names: tuple[str, ...] = FIELDS,
 ) -> str:
     match = re.search(
@@ -146,9 +150,17 @@ def test_developer_identity_and_surface_are_visibly_distinct(
 def test_everyday_catalog_is_compact_complete_and_visible(suffix: str) -> None:
     text = (ROOT / f"branches/for-everyday-users{suffix}.md").read_text(encoding="utf-8")
     table = compact_catalog(text)
-    assert len(re.findall(r'<div data-field="entry">', table)) == 23
-    assert len(re.findall(r'<a href="', table)) == 23
+    assert len(re.findall(r'<div data-field="entry">', table)) == 17
+    assert len(re.findall(r'<a href="', table)) == 17
     assert text.index("## ⭐") < text.index(table) < text.index("<details", text.index(table))
+    # Track A stays in apps. Terminal assistants and Ollama are in B1, LM Studio in the setup guide.
+    b1 = (ROOT / f"tracks/cli/A1-cli-intro{suffix}.md").read_text(encoding="utf-8")
+    projects = b1.split('data-stage-projects="true"', 1)[1].split("</table>", 1)[0]
+    for repo in ("anthropics/claude-code", "openai/codex", "anomalyco/opencode", "google-gemini/gemini-cli"):
+        assert f'<a href="https://github.com/{repo}">' in projects
+    setup = (ROOT / f"resources/setup-guide{suffix}.md").read_text(encoding="utf-8")
+    assert '<a href="https://ollama.com/">Ollama</a>' in b1
+    assert '<a href="https://lmstudio.ai/download">LM Studio</a>' in setup
 
 
 @pytest.mark.parametrize("field", ("identity", "use", "status", "limits"))
@@ -272,7 +284,7 @@ def test_stage07_explanations_are_left_aligned_and_deploy_is_bold(suffix: str) -
 
 
 @pytest.mark.parametrize("suffix", ("", ".zh-Hans", ".en"))
-def test_a2_terms_read_as_one_list_on_github(suffix):
+def test_b3_terms_read_as_one_list_on_github(suffix):
     text = (ROOT / f"tracks/cli/A2-cli-workflow{suffix}.md").read_text(encoding="utf8")
     terms = text.split("## 🧩", 1)[1].split("\n## ", 1)[0]
     assert "<details" not in terms and not re.search(r"^\|", terms, re.M)
@@ -280,14 +292,14 @@ def test_a2_terms_read_as_one_list_on_github(suffix):
 
 
 @pytest.mark.parametrize("suffix", ("", ".en", ".zh-Hans"))
-def test_a1_groups_the_five_visible_terms(suffix: str) -> None:
+def test_b1_groups_the_five_visible_terms(suffix: str) -> None:
     text = (ROOT / f"tracks/cli/A1-cli-intro{suffix}.md").read_text(encoding="utf-8")
     terms = text.split("## 🧩", 1)[1].split("\n## ", 1)[0]
     assert "<details" not in terms and not re.search(r"^\|", terms, re.M)
     assert terms.count('class="reader-core-terms"') == 1
     groups = re.findall(r"<tbody>(.*?)</tbody>", terms, re.S)
     assert len(groups) == 2
-    for group, labels in zip(groups, (("Coding agent", "LLM"), ("Provider API", "Router", "Local runtime")), strict=True):
+    for group, labels in zip(groups, (("Coding agent", "Workspace", "Read-only"), ("Diff", "Restore")), strict=True):
         assert f'scope="rowgroup" rowspan="{len(labels)}"' in group
         rows = re.findall(r"<tr>(.*?)</tr>", group, re.S)
         for row, label in zip(rows, labels, strict=True):
@@ -295,10 +307,17 @@ def test_a1_groups_the_five_visible_terms(suffix: str) -> None:
             assert len(cells) == 3
             assert label in cells[0] and "<strong>" in cells[0]
             assert all(cell.strip() for cell in cells)
+    # The guide linked from B1 now separates the assistant from the model behind it.
+    assert f"resources/cli-agents-guide{suffix}.md" in text
+    guide = (ROOT / f"resources/cli-agents-guide{suffix}.md").read_text(encoding="utf-8")
+    for label in ("LLM", "Provider API", "Router", "Local runtime"):
+        row = re.search(rf'<tr><th scope="row">{label}</th>(.*?)</tr>', guide)
+        assert row and all(cell.strip() for cell in re.findall(r"<td>(.*?)</td>", row[1]))
+        assert len(re.findall(r"<td>", row[1])) == 3
 
 
 @pytest.mark.parametrize("suffix", ("", ".zh-Hans", ".en"))
-def test_a1_uses_the_responsive_project_table_for_each_rating(suffix):
+def test_b1_uses_the_responsive_project_table_for_each_rating(suffix):
     text = (ROOT / f"tracks/cli/A1-cli-intro{suffix}.md").read_text(encoding="utf8")
     projects = text.split("## 🎯", 1)[1].split("## ✅", 1)[0]
     assert 'class="reader-resource-catalog"' in projects and 'data-stage-projects="true"' in projects
@@ -316,6 +335,23 @@ def test_mobile_table_enhancement_ships_with_the_site():
     assert (ROOT / asset).is_file()
     css = (ROOT / "docs/stylesheets/extra.css").read_text(encoding="utf8")
     assert "[data-reading-table]" in css and "[data-reading-label]" in css
+    # Without tablesort, the theme's sort arrow only looks clickable.
+    assert "th[role=columnheader]::after { content: none; }" in css
+    # Only a phone drops the column names of the core terms; a small tablet keeps them.
+    before = css[:css.index(".md-typeset .reader-core-terms thead {")]
+    assert before[before.rindex("@media"):].startswith("@media (max-width: 600px) {")
+
+
+def test_sections_that_open_on_demand_ship_with_their_script_and_print_in_full():
+    asset = "docs/javascripts/sections.js"
+    config = (ROOT / "mkdocs.yml").read_text(encoding="utf8")
+    for manifest in (config, (ROOT / "scripts/build-docs-tree.py").read_text(encoding="utf8")):
+        assert asset in manifest
+    # That feature rewrites the address while scrolling and fights with links into closed sections.
+    assert "navigation.tracking" not in config
+    css = (ROOT / "docs/stylesheets/extra.css").read_text(encoding="utf8")
+    printed = css[css.index("@media print", css.index("details.aaz-fold")):]
+    assert "details.aaz-fold::details-content { block-size: auto; content-visibility: visible; }" in printed
 
 
 @pytest.mark.parametrize("suffix", ("", ".zh-Hans", ".en"))
@@ -335,10 +371,52 @@ def test_google_cli_guide_and_first_lesson_distinguish_accounts(suffix):
         assert "https://geminicli.com/docs/" in text
 
 
+def test_resource_table_columns_add_up_to_the_table_width():
+    """Above 100%, the browser takes the extra from the last column, which holds the most text."""
+    css = (ROOT / "docs/stylesheets/extra.css").read_text(encoding="utf-8")
+    table = ".md-typeset .reader-resource-catalog"
+
+    def width(selector: str) -> float:
+        rule = re.search(re.escape(selector) + r"(?:,[^{}]*)?\s*\{\s*width: ([\d.]+)%", css)
+        assert rule, selector
+        return float(rule[1])
+
+    first, second, third, fourth, fifth = (
+        width(f"{table} thead th:{place}")
+        for place in ("first-child", "nth-child(2)", "nth-child(3)", "nth-child(4)", "nth-child(5)")
+    )
+    assert first + second + third + fourth + fifth == 100
+    # Four columns, without a rating.
+    assert first + second + 2 * width(f"{table} table:has(thead th:nth-child(4):last-child) thead th:nth-child(n+3)") == 100
+    # Long document names.
+    named = f'{table} table:has(thead th:nth-child(2)[width="300"]) thead th:nth-child'
+    assert first + width(f"{named}(2)") + third + width(f"{named}(4)") + width(f"{named}(5)") == 100
+    # Stage 3 and 4 projects.
+    staged = f"{table}[data-stage-projects] thead th"
+    assert width(f"{staged}:first-child") + sum(width(f"{staged}:nth-child({n})") for n in (2, 3, 4, 5)) == 100
+
+
 def test_phone_comparisons_leave_room_for_both_column_headings():
     css = (ROOT / "docs/stylesheets/extra.css").read_text(encoding="utf8")
     rule = re.search(r'table\[data-reading-table="2"\]:not\(\[class\]\) :is\(th, td\) \{([^}]+)\}', css)
     assert rule and "min-inline-size: 6em" in rule[1]
+
+
+def test_code_colours_stay_readable_in_both_schemes():
+    def luminance(colour):
+        parts = [int(colour[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        red, green, blue = (c / 12.92 if c <= .03928 else ((c + .055) / 1.055) ** 2.4 for c in parts)
+        return .2126 * red + .7152 * green + .0722 * blue
+
+    css = (ROOT / "docs/stylesheets/extra.css").read_text(encoding="utf8")
+    light, dark = css.split('body[data-md-color-scheme="slate"][data-md-color-primary] {', 1)
+    for scheme in (light, dark.split("}", 1)[0]):
+        paper = luminance(re.search(r"--aaz-code: (#\w{6});", scheme)[1])
+        colours = re.findall(r"--md-code-hl-\w+-color: (#\w{6});", scheme)
+        assert len(colours) == 6
+        for colour in colours:
+            low, high = sorted((luminance(colour), paper))
+            assert (high + .05) / (low + .05) >= 4.5, colour
 
 
 def test_stage_zero_prompts_wrap_clear_of_the_copy_button():
@@ -350,24 +428,235 @@ def test_stage_zero_prompts_wrap_clear_of_the_copy_button():
 
 
 @pytest.mark.parametrize("suffix", ("", ".en", ".zh-Hans"))
-def test_track_a_outcomes_and_copyable_rule(suffix: str) -> None:
+def test_track_b_outcomes_and_copyable_rules(suffix: str) -> None:
     def lesson(stem):
-        return (ROOT / f"tracks/cli/{stem}{suffix}.md").read_text(encoding="utf-8")
+        return (ROOT / f"{stem}{suffix}.md").read_text(encoding="utf-8")
 
-    for stem in ("A1-cli-intro", "A2-cli-workflow"):
-        goals = lesson(stem).split("## 📌", 1)[1].split("<details", 1)[0].split("\n## ", 1)[0]
+    for stem in ("A1-cli-intro", "code-and-test", "A2-cli-workflow", "A3-cli-production"):
+        goals = lesson(f"tracks/cli/{stem}").split("## 📌", 1)[1].split("<details", 1)[0].split("\n## ", 1)[0]
         assert 4 <= len(re.findall(r"^- ", goals, re.M)) <= 6
 
-    a1 = re.sub(r"<details\b.*?</details>", "", lesson("A1-cli-intro"), flags=re.S)
-    label = "**Goal**" if suffix == ".en" else "**成果**"
-    for number in range(1, 5):
-        exercise = a1.split(f'id="cli-{number}"', 1)[1].split("### ", 1)[1]
-        assert exercise.split("\n\n", 1)[1].startswith(label)
-    a2 = lesson("A2-cli-workflow").split('id="cli-5"', 1)[1]
-    card = a2.split("```text\n", 1)[1].split("\n```", 1)[0]
-    fields = {
-        "": ("草稿", "交件", "活動", "核對", "不要寄出"),
-        ".zh-Hans": ("草稿", "交件", "活动", "核对", "不要发送"),
-        ".en": ("Draft", "Deadline", "Event", "Check", "Don’t send"),
+    # Each B1 exercise shows, outside every fold, what the reader should end up seeing.
+    b1 = re.sub(r"<details\b.*?</details>", "", lesson("tracks/cli/A1-cli-intro"), flags=re.S)
+    found = {"": "**第 4 行**", ".zh-Hans": "**第 4 行**", ".en": "**line 4**"}[suffix]
+    outcomes = {"practice-copy": (found, "`shoping.py`", "`shopping.py`"),
+                "cli-1": ("`python shopping.py`", "`shoping.py`")}
+    for anchor, results in outcomes.items():
+        exercise = b1.split(f'id="{anchor}"', 1)[1].split("### ", 1)[1].split("\n### ", 1)[0]
+        prose = re.sub(r"```.*?```", "", exercise, flags=re.S)
+        assert all(result in prose for result in results)
+
+    # The notice rule became the A3 step card. The B3 rules file keeps the project safe.
+    cards = {
+        ("branches/for-everyday-users", "make-a-skill", "text"): {
+            "": ("空檔", "日期、時間、地點", "待確認", "停下來問我", "只寫草稿，不要傳送"),
+            ".zh-Hans": ("空档", "日期、时间、地点", "待确认", "停下来问我", "只写草稿，不要发送"),
+            ".en": ("free", "date, time\n   and place", "Needs confirmation", "stop and ask me", "Draft only. Don’t send."),
+        },
+        ("tracks/cli/A2-cli-workflow", "cli-5", "markdown"): {
+            "": ("只改我說到的地方", "不要動測試檔", "python -m unittest", "沒有全部通過就停", "不要自己提交"),
+            ".zh-Hans": ("只改我说到的地方", "不要动测试文件", "python -m unittest", "没有全部通过就停", "不要自己提交"),
+            ".en": ("Change only what I", "Leave the test file", "python -m unittest", "If any test fails,\n   stop", "Don't commit"),
+        },
     }
-    assert all(value in card for value in fields[suffix])
+    for (stem, anchor, language), fields in cards.items():
+        section = lesson(stem).split(f'id="{anchor}"', 1)[1]
+        card = section.split(f"```{language}\n", 1)[1].split("\n```", 1)[0]
+        assert all(value in card for value in fields[suffix])
+
+
+def all_pages() -> list[Path]:
+    folders = ("branches", "examples", "resources", "stages", "tracks", "walkthroughs")
+    return [*ROOT.glob("*.md"), *(page for folder in folders for page in (ROOT / folder).rglob("*.md"))]
+
+
+def test_every_table_tells_a_screen_reader_which_cells_head_a_column() -> None:
+    heads = [
+        (page.relative_to(ROOT).as_posix(), re.findall(r"<th\b[^>]*>", head))
+        for page in all_pages()
+        for head in re.findall(r"<thead\b.*?</thead>", page.read_text(encoding="utf-8"), re.S)
+    ]
+    assert len(heads) > 100
+    assert [page for page, cells in heads if not all('scope="col' in cell for cell in cells)] == []
+
+
+def headings_inside_a_box(text: str) -> list[str]:
+    found, depth = [], 0
+    for line, code in zip(text.split("\n"), code_line_flags(text)):
+        if code:
+            continue
+        depth += bool(re.match(r"\s*<details\b", line)) - bool(re.match(r"\s*</details\s*>", line))
+        if depth and re.match(r"#{1,6}\s", line):
+            found.append(line)
+    return found
+
+
+def test_no_title_hides_inside_a_box() -> None:
+    """A link to such a title may lead nowhere. Bold labels do the same job inside a box."""
+    box = "<details markdown=\"1\">\n<summary>More</summary>\n\n{}\n\n</details>\n\n## Next\n"
+    assert headings_inside_a_box(box.format("### Hidden")) == ["### Hidden"]
+    assert headings_inside_a_box(box.format("```bash\n# A comment\n```\n\n**Label**")) == []
+    # Maintainer notes keep old designs in boxes, and the large catalog opens one category at a time.
+    exempt = ("CLAUDE", "CHANGELOG", "DESIGN", "mcp-skills-catalog")
+    pages = [page for page in all_pages() if not page.name.startswith(exempt)]
+    assert len(pages) > 200
+    hidden = {page.relative_to(ROOT).as_posix(): headings_inside_a_box(page.read_text(encoding="utf-8")) for page in pages}
+    assert {page: titles for page, titles in hidden.items() if titles} == {}
+
+
+BLOCK = ("address|article|aside|blockquote|center|dd|details|dialog|div|dl|dt|fieldset|figcaption|figure|footer|form|"
+         "h[1-6]|header|hr|li|main|nav|ol|p|section|summary|table|tbody|td|tfoot|th|thead|tr|ul")
+STARTS_HTML = re.compile(rf" {{0,3}}</?(?:{BLOCK})(?:\s|/?>|$)", re.I)
+LONE_TAG = re.compile(r" {0,3}(?:<[a-zA-Z][\w-]*(?:\s[^<>]*)?/?>|</[a-zA-Z][\w-]*\s*>)\s*$")
+
+
+def shown_as_typed(text: str) -> list[str]:
+    """Titles and bold words that the site formats but GitHub prints with their # or ** marks."""
+    found, in_html, above = [], False, ""
+    # GitHub counts ASCII marks and Unicode punctuation, not other symbols.
+    punctuation = lambda mark: mark in string.punctuation or unicodedata.category(mark)[0] == "P"
+    word = lambda mark: bool(mark) and not mark.isspace() and not punctuation(mark)
+    for line, code in zip(text.split("\n"), code_line_flags(text)):
+        # HTML runs on until a blank line, so a title anywhere below a tag is still HTML.
+        if not line.strip():
+            in_html = False
+        elif not code and (STARTS_HTML.match(line) or (not above.strip() and LONE_TAG.match(line))):
+            in_html = True
+        if in_html and not code and (re.match(r" {0,3}#{1,6}\s", line) or re.search(r"\*\*\S|\]\(", re.sub(r"`[^`]*`", "", line))):
+            found.append(line)
+        above = line
+        plain = "" if code else re.sub(r"`[^`]*`", "`code`", line)
+        marks = [mark.start() for mark in re.finditer(r"\*\*", plain)]
+        for start, end in zip(marks[::2], marks[1::2]):
+            # Punctuation just inside the marks needs a space or punctuation just outside them.
+            opens = punctuation(plain[start + 2]) and word(plain[max(start - 1, 0):start])
+            closes = punctuation(plain[end - 1]) and word(plain[end + 2:end + 3])
+            if opens or closes:
+                found.append(line)
+    return found
+
+
+def test_github_formats_every_title_and_bold_word() -> None:
+    assert shown_as_typed("**切分（Chunking）**是") and shown_as_typed("叫**「切分」**。")
+    assert shown_as_typed("</details>\n## Next") == ["## Next"]
+    assert shown_as_typed('</details>\n<a id="12"></a>\n## 12.') == shown_as_typed("</ul>\n## 12.") == ["## 12."]
+    assert shown_as_typed("**切分**（Chunking）是 **`a`** 和**工具**。升到**26℃**時\n```text\n**（a）**b\n```") == []
+    assert shown_as_typed('</details>\n\n<a id="next"></a>\n\n## Next') == []
+    pages = [page for page in all_pages() if not page.name.startswith("CHANGELOG")]
+    typed = {page.relative_to(ROOT).as_posix(): shown_as_typed(page.read_text(encoding="utf-8")) for page in pages}
+    assert {page: lines for page, lines in typed.items() if lines} == {}
+    # With "middle", GitHub draws an icon a few pixels below the words next to it.
+    low = re.compile(r"""<img [^>]*\balign=["']?middle""")
+    assert [page.relative_to(ROOT).as_posix() for page in pages if low.search(page.read_text(encoding="utf-8"))] == []
+
+
+def test_a_practice_section_holds_only_exercises() -> None:
+    """The site names the ### titles under a closed section, so a note there would look like one more exercise."""
+    exercise = re.compile(r"(?:(?:核心)?(?:練習|练习) |(?:Core )?[Ee]xercise )\d+|A\d · ")
+    found = 0
+    for page in all_pages():
+        text = page.read_text(encoding="utf-8")
+        prose = "\n".join(line for line, code in zip(text.split("\n"), code_line_flags(text)) if not code)
+        for section in re.split(r"^## ", prose, flags=re.M)[1:]:
+            titles = re.findall(r"^### (.+)", section, re.M)
+            exercises = [title for title in titles if exercise.match(title)]
+            assert exercises in ([], titles), page.relative_to(ROOT).as_posix()
+            found += bool(exercises)
+    assert found > 30
+
+
+def test_every_stop_keeps_the_seven_signposts() -> None:
+    # Stage 0 shows the same signposts as pictures, so its titles carry no symbols.
+    stops = [page for folder in ("stages", "tracks/cli") for page in (ROOT / folder).glob("*.md")
+             if not page.name.startswith(("00-", "DESIGN"))]
+    assert len(stops) == 48
+    missing = {}
+    for page in stops:
+        titles = set(re.findall(r"^## (.)", page.read_text(encoding="utf-8"), re.M))
+        if lost := set("📌🚪🧩📚🛠🎯✅") - titles:
+            missing[page.relative_to(ROOT).as_posix()] = lost
+    assert missing == {}
+
+
+def test_a_check_date_is_never_hidden_from_the_reader() -> None:
+    # Only the machine marker at the top of a page may keep a date in a comment.
+    hidden = [
+        (page.relative_to(ROOT).as_posix(), comment)
+        for page in all_pages()
+        for comment in re.findall(r"<!--.*?-->", page.read_text(encoding="utf-8"), re.S)
+        if re.search(r"\b20\d\d-\d\d-\d\d\b", comment) and not comment.startswith("<!-- freshness:")
+    ]
+    assert hidden == []
+
+
+# These pages give fewer stars on purpose, and the same row says why.
+FEWER_STARS = {
+    "https://github.com/anthropics/skills": "resources/cookbook",
+    "https://github.com/f/prompts.chat": "branches/for-teacher",
+    "https://github.com/run-llama/llama_index": "stages/04-agent-frameworks",
+    "https://platform.claude.com/docs/en/get-started": "stages/01-llm-basics",
+}
+
+
+def test_a_resource_has_the_same_stars_on_every_page() -> None:
+    found: dict[str, dict[int, set[str]]] = {}
+    for page in all_pages():
+        if page.name.startswith(("CHANGELOG", "DESIGN", "style-guide")):
+            continue
+        text, rows = page.read_text(encoding="utf-8"), re.compile(r"<tr\b.*?</tr>", re.S)
+        for row in rows.findall(text) + rows.sub("", text).splitlines():
+            ratings, link = set(re.findall("⭐+", row)), re.search(r'https?://[^\s"<>)|]+', row)
+            guide = re.search(r'(?:\]\(|href=")(?!\w+:)([^)"#\s]+?)(?:\.en|\.zh-Hans)?\.md\b', row)
+            if (link or guide) and len(ratings) == 1:
+                if link:
+                    # A folder inside a repository belongs to that repository.
+                    repository = re.match(r"https://github\.com/[\w.-]+/[\w.-]+", link[0])
+                    url = (repository[0] if repository else re.sub(r"[#?].*", "", link[0])).rstrip("/").lower()
+                else:  # one of our own guides, the same one in every language
+                    url = (page.parent / guide[1]).resolve().relative_to(ROOT).as_posix()
+                found.setdefault(url, {}).setdefault(len(ratings.pop()), set()).add(page.relative_to(ROOT).as_posix())
+    assert len(found) > 200
+    fewer = {url: [pages for _, pages in sorted(stars.items())[:-1]] for url, stars in found.items() if len(stars) > 1}
+    locales = ("", ".en", ".zh-Hans")
+    assert fewer == {url: [{f"{page}{locale}.md" for locale in locales}] for url, page in FEWER_STARS.items()}
+
+
+BRAND_ICON_PAGES = {
+    "tracks/cli/A1-cli-intro": 42,
+    "tracks/cli/A2-cli-workflow": 23,
+    "stages/05-claude-code-ecosystem": 16,
+    "resources/cli-agents-guide": 17,
+    "resources/setup-guide": 16,
+    "branches/for-developer": 16,
+    "branches/for-everyday-users": 13,
+}
+
+
+@pytest.mark.parametrize(("stem", "count"), BRAND_ICON_PAGES.items())
+def test_assistant_names_keep_the_same_brand_icons_in_every_locale(stem: str, count: int) -> None:
+    sources = (ROOT / "resources/ui/brands/product-icon-sources.txt").read_text(encoding="utf-8")
+    seen = []
+    for suffix in ("", ".en", ".zh-Hans"):
+        path = ROOT / f"{stem}{suffix}.md"
+        tags = re.findall(r'<img class="aaz-brand-icon"[^>]*>', path.read_text(encoding="utf-8"))
+        icons = [re.search(r'src="([^"]+)"', tag)[1] for tag in tags]
+        # The name is right next to the icon, so a screen reader should not hear it twice.
+        assert all(re.search(r"alt=(?:\"\"|'')", tag) for tag in tags)
+        assert all('align="absmiddle"' in tag for tag in tags)
+        assert all((path.parent / icon).resolve().is_file() for icon in icons)
+        seen.append(icons)
+    assert len(seen[0]) == count and seen[0] == seen[1] == seen[2]
+    for icon in ("github-copilot", "opencode", "goose", "cline", "pi", "openhands"):
+        assert f"{icon}.svg: " in sources
+
+
+def test_menus_cards_and_the_footer_break_between_words() -> None:
+    # Without it the phone menu read 路線 C — 自己建一 / 套 Agentic Workflow.
+    css = (ROOT / "docs/stylesheets/extra.css").read_text(encoding="utf-8")
+    rule = re.search(r"\.md-sidebar :is\(\.md-nav__link \.md-ellipsis, label\.md-nav__title\) \{([^}]*)\}", css)
+    assert rule, "the menu entries and the phone menu title share one rule"
+    assert "word-break: keep-all" in rule[1] and "text-wrap: balance" in rule[1]
+    # Under keep-all, Safari breaks only at a space or a <wbr>. A card needs both rules to stay inside its box.
+    task = re.search(r"\.md-typeset \.aaz-role-task \{([^}]*)\}", css)
+    assert task and "word-break: keep-all" in task[1] and "overflow-wrap: anywhere" in task[1]
+    assert ":is(.md-sidebar, .md-footer) .aaz-menu-word { white-space: nowrap; }" in css

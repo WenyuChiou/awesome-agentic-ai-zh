@@ -1,12 +1,12 @@
-"""練習 6：Schema 設計 — Good schema（Path A、Ollama 默認）。
+"""練習 6：工具說明寫清楚，差多少？ — 寫清楚的那一份（本機版、Ollama 預設）。
 
 清楚的工具用途、正確型別、必填欄位與 enum 讓選擇條件更明確。對照 `starter_bad.py`，
 再用固定題目重跑多次比較。
 
 跑法：
     pip install -r requirements.txt
+    ollama serve             # 另開一個終端機執行，視窗保持開著
     ollama pull qwen2.5:3b
-    ollama serve
     python starter_good.py
 """
 

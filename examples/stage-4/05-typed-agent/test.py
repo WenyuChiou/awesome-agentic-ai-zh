@@ -1,4 +1,4 @@
-"""Path A 離線行為測試：使用 Pydantic AI 官方 TestModel，不連網。"""
+"""本機版離線行為測試：使用 Pydantic AI 官方 TestModel，不連網。"""
 
 from __future__ import annotations
 

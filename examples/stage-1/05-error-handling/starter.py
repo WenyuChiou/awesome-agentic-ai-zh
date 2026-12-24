@@ -1,10 +1,10 @@
 """
-Stage 1 練習 5：Error Handling + Retry wrapper — Path A（Ollama 默認、本機免費）。
+Stage 1 練習 5：錯誤處理與自動重試 — 本機版（Ollama，免費）。
 
-3 種錯誤情境 + 1 個 retry wrapper：
-    1. API key 錯（401 AuthenticationError）→ 不要 retry、直接 raise
-    2. Rate limit（429 RateLimitError）→ exponential backoff retry
-    3. 網路錯（APIConnectionError）→ exponential backoff retry
+先分清楚哪些錯誤值得重試：
+    1. 金鑰錯誤（401 AuthenticationError）→ 不重試，直接停
+    2. 請求太頻繁（429 RateLimitError）→ 等一下再試，每次等久一點
+    3. 網路中斷（APIConnectionError）→ 等一下再試，每次等久一點
 
 跑法：
     pip install -r requirements.txt
@@ -13,14 +13,13 @@ Stage 1 練習 5：Error Handling + Retry wrapper — Path A（Ollama 默認、�
     python starter.py
 
 驗證：
-    python test.py   （mock 三種錯誤、不需真的斷網）
+    python test.py   （用假錯誤，不用真的斷網）
 
 想看 Anthropic 版本：
     python starter_anthropic.py   （需 ANTHROPIC_API_KEY）
 
-⚠️ 注意：本機 Ollama 不會真的撞 RateLimitError（沒 quota），所以「情境 2 rate limit」
-demo 看不到。但 `python test.py` 全部用 mock、retry 邏輯一樣可以完整驗證。
-這恰好是 Ollama path 反而更適合理解 retry pattern——快、免費、可重現。
+本機的 Ollama 沒有用量限制，所以看不到真的 429 錯誤。
+`python test.py` 改用假錯誤，照樣能把重試的每一步跑過一遍。
 """
 
 from __future__ import annotations
@@ -54,9 +53,9 @@ BASE_DELAY = 1.0  # 秒
 
 def with_retry(fn: Callable[[], Any], *, max_attempts: int = MAX_ATTEMPTS, base_delay: float = BASE_DELAY, sleep_fn=time.sleep) -> Any:
     """
-    Exponential backoff retry。
-    - RETRIABLE 例外 → 等 base * 2^attempt 秒再試（含 jitter）
-    - 不 retriable 例外（譬如 AuthenticationError）→ 直接 raise、不浪費時間
+    失敗就等一下再試，每次等的時間加倍（exponential backoff）。
+    - 列在 RETRIABLE 的錯誤 → 等 base * 2^attempt 秒，再加一點隨機時間（jitter）
+    - 其他錯誤（例如 AuthenticationError）→ 直接停，不浪費時間
     """
     last_exc = None
     for attempt in range(max_attempts):
@@ -72,11 +71,11 @@ def with_retry(fn: Callable[[], Any], *, max_attempts: int = MAX_ATTEMPTS, base_
     raise last_exc  # type: ignore[misc]
 
 
-# === 3 個錯誤情境 demo ===
+# === 三種情境 ===
 
 def demo_bad_key() -> None:
-    """情境 1: 故意用壞 base_url、看 APIConnectionError（Ollama 沒在跑時）。"""
-    print("\n[情境 1] 故意連到不存在的 Ollama port")
+    """情境 1：故意連到一個沒人回應的連接埠，看 APIConnectionError。"""
+    print("\n[情境 1] 故意連到一個沒人回應的連接埠")
     client = OpenAI(base_url="http://localhost:65535/v1", api_key="ollama")
     try:
         client.chat.completions.create(
@@ -84,35 +83,38 @@ def demo_bad_key() -> None:
             max_tokens=10,
             messages=[{"role": "user", "content": "hi"}],
         )
-    except APIConnectionError as e:
-        print(f"  ✅ 抓到 APIConnectionError: {type(e).__name__}")
-        print(f"  💡 production 處理: retry（網路錯通常是 transient）")
+    except APIConnectionError:
+        print("  ✅ 抓到 APIConnectionError")
+        print("  💡 上線時：等一下再試。網路中斷通常是暫時的")
 
 
-def demo_with_retry() -> None:
-    """情境 2: 包 with_retry 跑一次正常 call、應該第 1 次就成功。"""
-    print("\n[情境 2] 正常 call、with_retry 包裝（需要 Ollama 在跑）")
+def demo_with_retry() -> bool:
+    """情境 2：外面包著 with_retry，正常問一次。連得上就回傳 True。"""
+    print("\n[情境 2] 正常問一次，失敗會自動重試（要先打開 Ollama）")
     client = OpenAI(base_url="http://localhost:11434/v1", api_key="ollama")
 
     def call():
         return client.chat.completions.create(
             model=MODEL,
             max_tokens=30,
+            reasoning_effort="none",  # 先關掉思考，不然 30 個 token 可能在回答前就用完
             messages=[{"role": "user", "content": "用一個 emoji 回答。"}],
         )
 
     try:
         msg = with_retry(call)
-        print(f"  ✅ 成功、第一次就過: {msg.choices[0].message.content}")
+        print(f"  ✅ 成功，收到回答：{msg.choices[0].message.content}")
+        return True
     except APIConnectionError:
-        print("  ⚠ Ollama 沒在跑（port 11434 不通）。請先 `ollama serve`")
+        print("  ⚠ 連不上 Ollama。先打開它，或在另一個終端機執行 `ollama serve`")
+        return False
 
 
 def demo_too_long_prompt() -> None:
-    """情境 3: 故意丟超大 prompt、看 context window 滿了怎樣。"""
-    print("\n[情境 3] Prompt 超過 context window（Ollama 通常會截斷或 raise）")
+    """情境 3：故意丟一段超長的內容，看超過模型讀得下的量會怎樣。"""
+    print("\n[情境 3] 內容太長，超過模型一次讀得下的量")
     client = OpenAI(base_url="http://localhost:11434/v1", api_key="ollama")
-    huge_prompt = "重複很多次的 token。" * 200_000  # ~1M tokens
+    huge_prompt = "重複很多次的 token。" * 200_000  # 約 100 萬個詞元
 
     try:
         client.chat.completions.create(
@@ -120,18 +122,23 @@ def demo_too_long_prompt() -> None:
             max_tokens=10,
             messages=[{"role": "user", "content": huge_prompt}],
         )
-        print("  ⚠ Ollama 沒 raise（可能直接截斷 prompt）。Cloud API 通常會 400")
+        print("  ⚠ Ollama 沒有報錯，可能直接切掉了一部分。雲端通常會回 400")
     except APIStatusError as e:
-        print(f"  ✅ 抓到 APIStatusError: {e.status_code}")
-        print(f"  💡 production 處理: 在 client 端先 count token、超過就拒、別浪費 API call")
+        print(f"  ✅ 抓到 APIStatusError：{e.status_code}")
+        print("  💡 上線時：先算有多少詞元，太長就別送出")
     except APIConnectionError:
-        print("  ⚠ Ollama 沒在跑")
+        print("  ⚠ 連不上 Ollama，這一題先跳過")
 
 
 if __name__ == "__main__":
     demo_bad_key()
-    demo_with_retry()
+    connected = demo_with_retry()
     demo_too_long_prompt()
 
     # === 自我驗證 ===
-    print("\n✅ 練習 5 通過 — 你已了解 3 種錯誤如何 raise、知道何時該 retry 何時該 stop、$0/run")
+    assert APIConnectionError in RETRIABLE, "網路中斷應該再試一次"
+    assert AuthenticationError not in RETRIABLE, "金鑰錯了，重試也沒用"
+    if connected:
+        print("\n✅ 練習 5 完成：連線中斷可以重試，金鑰錯誤要先修正。費用 $0")
+    else:
+        print("\n⚠ 情境 2、3 還沒跑到。打開 Ollama 後，再執行一次。")

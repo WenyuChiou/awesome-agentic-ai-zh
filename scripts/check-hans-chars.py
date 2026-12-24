@@ -29,8 +29,8 @@ Exclusions (all deliberate, each one a real construct in this repo):
   - markdown link TARGETS `](...)` — an anchor pointing at a zh-TW heading must keep that
     heading's Traditional spelling or the link breaks
   - the literal 繁體中文 — the proper name of the other locale, in switcher rows (68x)
-  - shields.io badge lines — the badge block is byte-identical across all three READMEs by
-    design; localizing it in only one would create the very drift this gate exists to stop
+  - shields.io badge lines — the language badges are the same in all three READMEs, so the
+    Simplified page also shows 語言-繁體中文 for the Traditional one
   - resources/style-guide.zh-Hans.md — its conversion table's left column is Traditional
     on purpose ("write 项目, not 專案")
 

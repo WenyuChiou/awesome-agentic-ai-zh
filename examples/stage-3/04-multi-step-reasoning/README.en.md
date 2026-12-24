@@ -2,15 +2,16 @@
   <a href="./README.md">繁體中文</a> | <a href="./README.zh-Hans.md">简体中文</a> | <strong>English</strong>
 </div>
 
-# Exercise 4: Multi-Step Reasoning
+# Exercise 4: Add more steps, from ratio to percentage
 
-Corresponds to [Stage 3 — Tool Use & Your First Agent Loop](../../../stages/03-tool-use-and-hello-agent.en.md) Exercise 4.
-> 🎓 **How to use this**: First run the provided `starter.py` (`python starter.py`), then change exactly one small thing and run the existing test again: `python test.py`. If the test fails, undo or fix that one change and try again. You do not need to rename the file or rewrite the whole solution. See [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md) for the full method.
+Corresponds to [C1 — Tool Use & Your First Agent Loop](../../../stages/03-tool-use-and-hello-agent.en.md) Exercise 4.
+> 🎓 Open a terminal in the project folder that contains `stages` and `examples`. [Activate `.venv`](../../../resources/setup-guide.en.md#stage-3), then run `cd examples/stage-3/04-multi-step-reasoning`. Install the packages with the commands below. First run the offline test. Then change exactly one thing and run the existing test again. You do not need to rename the file or rewrite the whole solution. To see how a model answers, start the local model. [How to use this curriculum](../../../docs/HOW_TO_USE.en.md)
 
 > 📚 **Follow the two population figures.** Find the two results from `lookup_population` and compare them with the inputs to `divide`. Which number is the denominator?
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ the most complete Chinese-language course out there — chapter-based, covering 16 production capabilities. **this exercise maps to hello-agents' planning / multi-step workflow chapter**
+>
+> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) — a chapter-by-chapter course in Chinese and English. **This exercise matches Section 4.3 (Plan-and-Solve: plan first, then do one step at a time)**
 > - [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) (when to break a task into steps, and when not to)
-> - Full references in [Stage 3 Curated Projects](../../../stages/03-tool-use-and-hello-agent.en.md#-curated-projects)
+> - More resources: [C1 curated projects](../../../stages/03-tool-use-and-hello-agent.en.md#-curated-projects)
 
 
 ## Why this matters
@@ -19,20 +20,25 @@ What percentage of New York’s population does Taipei have? Reuse the ReAct loo
 
 Use the same question, prompt and tools for each model. For this evaluation (Eval), record where each model succeeds, fails, skips a step or stops early.
 
-## How to run — two paths
+<a id="how-to-run--two-paths"></a>
+## How to run — two versions
 
-### Path A (default, free, local)
+<a id="path-a-default-free-local"></a>
+### Local version (default, free)
+
+Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
 
 ```powershell
 pip install -r requirements.txt
+python test.py
 ollama pull qwen2.5:3b
-ollama serve
 python starter.py
 ```
 
 Budget: **$0 API cost**; hardware, memory, and electricity are excluded.
 
-### Path B (Anthropic, cloud comparison)
+<a id="path-b-anthropic-cloud-comparison"></a>
+### Cloud version (Anthropic, for comparison)
 
 ```powershell
 pip install -r requirements.txt
@@ -40,69 +46,77 @@ $env:ANTHROPIC_API_KEY = "your-key"
 python starter_anthropic.py
 ```
 
-Budget: reserve **$0.05** per run. Actual cost is `input tokens × $1 / 1,000,000 + output tokens × $5 / 1,000,000`; Tool Use also adds prompt tokens. Prices checked on `2026-08-27`.
+On macOS or Linux, replace the second line with `export ANTHROPIC_API_KEY="your-key"`.
 
-Expected output (Path A, local, ideal 4-step path):
+Budget: reserve **$0.10** per run. Actual cost is `input tokens × $1 / 1,000,000 + output tokens × $5 / 1,000,000`; Tool Use also adds prompt tokens. Prices checked on `2026-08-27`.
+
+Expected output (local version, when it finishes in exactly four tool steps). The program prints in Chinese, so this is a translation:
 
 ```
-❓ Question: Find Taipei population divided by New York population, then express it as a percentage.
+❓ Question: Find Taipei population divided by New York population, then express it as a percentage. (using Ollama qwen2.5:3b)
 ------------------------------------------------------------
 [step 0] tool: lookup_population({'city': 'Taipei'}) → 2602000
 [step 1] tool: lookup_population({'city': 'New York'}) → 8336000
-[step 2] tool: divide({'a': 2602000, 'b': 8336000}) → 0.3122...
-[step 3] tool: to_percentage({'ratio': 0.3122}) → 31.22
+[step 2] tool: divide({'a': 2602000, 'b': 8336000}) → 0.3121...
+[step 3] tool: to_percentage({'ratio': 0.3121}) → 31.21
 ------------------------------------------------------------
-✅ Final answer: Taipei is about 31.22% of New York's population.
+✅ Final answer: Taipei is about 31.21% of New York's population.
    Took 5 rounds.
 ✅ Exercise 4 passed — multi-step ReAct loop ran locally on qwen2.5:3b, $0/run
 ```
 
-## Validate the logic without API credits (mock-based)
+<a id="validate-the-logic-without-api-credits-mock-based"></a>
+## Validate the logic without API credits
 
 ```powershell
-python test.py            # validates Path A (Ollama) starter.py logic
-python test_anthropic.py  # validates Path B (Anthropic) starter_anthropic.py logic
+python test.py            # tests the local version, starter.py
+python test_anthropic.py  # tests the cloud version, starter_anthropic.py
 ```
 
-Both test suites use `unittest.mock`, no real API call, $0/run.
+Both tests use `unittest.mock`, so they make no real API calls and cost $0. The local version returns the OpenAI-compatible shape. The cloud version returns Anthropic content blocks.
 
 ## Conceptual reminders
 
-The core of multi-step tasks isn't "the model is good at math" — it's breaking a complex task into reliable small steps:
+The hard part here is not arithmetic. It is splitting one big task into small steps:
 
-- **Give each tool one job.** `divide(a, b)` handles division. If `b=0`, it raises a `division_by_zero` error.
-- **The LLM plans**: decides which tool to call next and when to stop
-- **`max_iter=8` is a mandatory safety net**: prevents the model from looping forever without finishing
-- **`messages` grows each round**: assistant response + tool_result are appended so the LLM can see history
+- **Give each tool one job.** `divide(a, b)` handles division. If `b=0`, it reports a `division_by_zero` error.
+- **The model decides the order.** It picks the next tool and decides when to stop.
+- **`max_iter=8` is required.** If the model keeps asking for tools and never answers, the loop stops after round 8.
+- **`messages` grows every round.** The reply from the model and the tool result are both added, so the next round can see what happened.
 
-## What to watch on each path
+<a id="what-to-watch-on-each-path"></a>
+## What to watch in each version
 
-| Observation | Anthropic Claude haiku | Ollama qwen2.5:3b |
-|---|---|---|
-| Completing 4 steps | Measure with a fixed eval | Measure with a fixed eval |
-| Step ordering | Measure with a fixed eval | Measure with a fixed eval |
-| End-turn detection | Measure with a fixed eval | Measure with a fixed eval |
-| Budget reserve | $0.05 | $0 API cost |
+Run each version once and note the results in this table:
 
-This is precisely the teaching point of Exercise 4 — **same ReAct loop, different model, which step breaks first**. For production, measure behavior and cost with a fixed eval.
+| What to check | How to tell |
+|---|---|
+| Did it complete all 4 steps? | Count the `tool:` lines. If there are fewer, note which step is missing |
+| Was the order right? | Look up both populations, divide, then turn the result into a percentage |
+| Did it stop by itself? | It printed a final answer instead of being cut off at round 8 |
+| What did it cost? | The local version costs $0 in API fees; set aside $0.10 per run for the cloud version |
+
+**Same loop, different model: at which step does it start to go wrong?** That is what Exercise 4 wants you to see. When you choose a model for real use, compare results and cost on the same set of questions too.
 
 ## Want smarter answers?
 
-Default is the pinned ID `claude-haiku-4-5-20251001`. To compare Sonnet:
+The default is the pinned model `claude-haiku-4-5-20251001`. To compare Sonnet:
 
 ```powershell
 $env:MODEL = "claude-sonnet-5"; python starter_anthropic.py
 ```
 
-Or on the Ollama path, swap to a larger model:
+Or, in the local version, switch to a larger model:
 
 ```powershell
 $env:MODEL = "qwen2.5:7b"; python starter.py
 $env:MODEL = "mistral-nemo:12b"; python starter.py
 ```
 
+`MODEL` stays set in this terminal. To go back to the default, run `Remove-Item Env:MODEL`. On macOS or Linux, set it with `export MODEL="qwen2.5:7b"` and clear it with `unset MODEL`.
+
 ## Extensions
 
-- **Add more tools** — append one entry each to `TOOLS_SPEC` + `TOOL_IMPL`
-- **Add retry / error handling** — see [`../05-error-handling/`](../05-error-handling/) for tool failure patterns
-- **Schema design** — see [`../06-schema-design/`](../06-schema-design/) for a bad vs good schema A/B
+- **Add more tools**: add one entry each to `TOOLS_SPEC`, `TOOL_IMPL` and `TOOL_ARGUMENTS`
+- **When a tool fails**: see [`../05-error-handling/`](../05-error-handling/)
+- **Write a better tool spec**: see [`../06-schema-design/`](../06-schema-design/) and compare a clear spec with an unclear one

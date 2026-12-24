@@ -6,7 +6,7 @@
 
 先挑一個你想做的範例，照著第一步試一次。需要更完整的做法時，再展開後面的步驟。
 
-如果名詞還不熟，先回 [Stage 5：Claude Code 生態系](../stages/05-claude-code-ecosystem.md)。想比較 OpenRouter、Pi、OpenCode 與 Ollama，直接看[完整 CLI Agent 指南](cli-agents-guide.md)。
+如果名詞還不熟，先回 [B4：接工具](../stages/05-claude-code-ecosystem.md)。想比較 OpenRouter、Pi、OpenCode 與 Ollama，直接看 [CLI 助手指南](cli-agents-guide.md)。
 
 ## 📌 這份 Cookbook 幫你做什麼
 
@@ -17,9 +17,9 @@
 - 一份文件、研究筆記或文獻流程。
 - 一個在自己電腦上運作的 CLI Agent。
 
-你還會看到 **Skill（操作卡）**、**MCP Server（工具轉接站）** 和 **Coding Agent（程式代理）**。它們分別告訴 Agent 怎麼做、替 Agent 接上工具，以及代替你讀檔、改檔和檢查結果。
+你還會看到 **Skill（操作卡）**、**MCP Server（工具轉接站）** 和 **Coding Agent（程式開發助手）**。它們分別告訴 Agent 怎麼做、替 Agent 接上工具，以及代替你讀檔、改檔和檢查結果。
 
-## 🎯 先選一份 recipe
+## 🧭 先選一份 recipe
 
 <div align="center" markdown="1">
 
@@ -27,10 +27,10 @@
 |:---|:---|:---|
 | 讓 Claude 記住固定做法 | [1. 第一個 Skill](#1-寫你的第一個-skill) | 規則寫得太模糊 |
 | 讓 Agent 呼叫自己的 Python 工具 | [2. 第一個 MCP server](#2-寫你的第一個-mcp-server) | 把不該開的權限交出去 |
-| 產生 Word／Excel／PowerPoint／PDF | [3. Office Docs Workflow](#3-office-docs-workflow) | 沒有打開成品人工檢查 |
-| 從自己的資料得到有引用的答案 | [4. Gemini Notebook Workflow](#4-gemini-notebook-workflow) | 社群整合可能突然失效 |
-| 從 Zotero 搜尋或整理文獻 | [5. Zotero Workflow](#5-zotero-workflow) | 寫入前沒有預覽變更 |
-| 用本機模型協助修改程式 | [6. 本機 LLM＋CLI Agent](#6-本機-llm--cli-agent-快速-walkthrough) | 模型能力或電腦記憶體不足 |
+| 產生 Word／Excel／PowerPoint／PDF | [3. 產生文件](#3-產生-wordexcelpowerpoint-和-pdf) | 沒有打開成品人工檢查 |
+| 從自己的資料得到有引用的答案 | [4. Gemini Notebook](#4-問自己的資料答案附出處gemini-notebook) | 社群整合可能突然失效 |
+| 從 Zotero 搜尋或整理文獻 | [5. Zotero](#5-從-zotero-找文獻整理文獻) | 寫入前沒有預覽變更 |
+| 用本機模型協助修改程式 | [6. 本機模型](#6-用自己電腦上的模型改程式) | 模型能力或電腦記憶體不足 |
 
 </div>
 
@@ -41,7 +41,7 @@
 - **MCP Server（工具轉接站）**：把程式、資料或服務包成 Agent 能看懂的 tool、resource 或 prompt。
 - **Community Integration（社群整合）**：不是產品官方提供的橋接工具。可以很好用，但上游一改就可能壞。
 - **Model Runtime（模型執行環境）**：真正載入並執行模型的程式，例如 Ollama；它不是 Coding Agent。
-- **Coding Agent（程式代理）**：讀檔、改檔、跑指令並反覆檢查結果的助手，例如 Claude Code、OpenCode、Pi 或 Aider。
+- **Coding Agent（程式開發助手）**：讀檔、改檔、跑指令並反覆檢查結果的助手，例如 Claude Code、OpenCode、Pi 或 Aider。
 
 <details markdown="1">
 <summary>⏱️ 展開：時間、環境與安全底線</summary>
@@ -130,7 +130,7 @@ Skill 可以指揮 Agent 使用既有工具，但 Skill 本身不是新的 API�
 
 **成果：** 做出一個兩數相加的 MCP tool，並讓 Claude Code 看見它。
 
-先在乾淨的 Python 環境安裝目前穩定的 MCP SDK：
+這一頁的 `python` 指令，都要先啟用虛擬環境。還沒有的話，先[安裝 uv 和 Python 3.12](setup-guide.md#install-python)，再[建立虛擬環境](setup-guide.md#stage-3)。接著安裝目前穩定的 MCP SDK：
 
 ```bash
 python -m pip install "mcp>=2,<3"
@@ -194,7 +194,8 @@ MCP v2 的高階 class 是 `MCPServer`，正確 import 是 `from mcp.server impo
 
 ---
 
-## 3. Office Docs Workflow
+<a id="3-office-docs-workflow"></a>
+## 3. 產生 Word、Excel、PowerPoint 和 PDF
 
 **成果：** 用一份測試資料產生文件，再用真正的 Office／PDF 閱讀器打開檢查。
 
@@ -252,7 +253,8 @@ Copy-Item -Recurse anthropic-skills-reference/skills/docx .claude/skills/docx
 
 ---
 
-## 4. Gemini Notebook Workflow
+<a id="4-gemini-notebook-workflow"></a>
+## 4. 問自己的資料，答案附出處（Gemini Notebook）
 
 **成果：** 放入自己的來源，取得有引用、可以回頭核對的答案。
 
@@ -312,9 +314,10 @@ notebooklm skill install
 
 ---
 
-## 5. Zotero Workflow
+<a id="5-zotero-workflow"></a>
+## 5. 從 Zotero 找文獻、整理文獻
 
-**成果：** 從本機 Zotero 找到文獻；需要寫入時，先看到並批准變更。
+**成果：** 從本機 Zotero 找到文獻；需要寫入時，先看到並核准變更。
 
 在 Zotero 開啟「Settings → Advanced → Allow other applications on this computer to communicate with Zotero」，再測試：
 
@@ -327,11 +330,11 @@ curl http://localhost:23119/api/
 
 本機 API（`http://localhost:23119/api/`）離線可用，不受 Web API 速率限制。啟用後，本機程式可以直接讀取你的文獻庫。請勿把連接埠開放給其他電腦。Zotero 10+ 支援 `POST`、`PUT`、`PATCH` 和 `DELETE`。
 
-寫入前，應用程式要從讀取回應取得 `Zotero-Server-ID`，用這個標頭向 `/api/local/authorize` 要求授權，並在每次寫入時帶上它。你在 Zotero 視窗批准後，程式會取得一把獨立於 Web API 的 **local API key**。這把金鑰能改動你有權編輯的文獻庫。
+寫入前，應用程式要從讀取回應取得 `Zotero-Server-ID`，用這個標頭向 `/api/local/authorize` 要求授權，並在每次寫入時帶上它。你在 Zotero 視窗核准後，程式會取得一把獨立於 Web API 的 **local API key**。這把金鑰能改動你有權編輯的文獻庫。
 
 1. 第一次只做讀取與搜尋。
 2. 寫入前列出預計新增、移動或刪除的項目。
-3. 讓使用者在 Zotero 視窗批准。
+3. 讓使用者在 Zotero 視窗核准。
 4. 練習後到 Settings → Advanced 按 **Clear Write Authorizations** 撤銷 remembered key。
 
 配合 [`WenyuChiou/zotero-skills`](https://github.com/WenyuChiou/zotero-skills) 時，可先複製這句：
@@ -345,7 +348,7 @@ curl http://localhost:23119/api/
 
 ```text
 準備把剛才的結果加入「agent-evals」collection。
-先列出要加入的 item key，保留原有分類。等我批准後再寫入。
+先列出要加入的 item key，保留原有分類。等我核准後再寫入。
 ```
 
 遇到 `403`，檢查本機 API 是否開啟。遇到 `401`，檢查寫入金鑰。`428` 表示缺少 `Zotero-Server-ID`。若因識別碼不符收到 `412`，先停止寫入，確認連到正確的文獻庫，再重新讀取資料。
@@ -354,7 +357,8 @@ curl http://localhost:23119/api/
 
 ---
 
-## 6. 本機 LLM + CLI Agent 快速 walkthrough
+<a id="6-本機-llm--cli-agent-快速-walkthrough"></a>
+## 6. 用自己電腦上的模型改程式
 
 **成果：** 讓 Coding Agent 使用你電腦上的模型，完成一個可用 Git 回復的小改動。
 
@@ -380,10 +384,10 @@ ollama pull gemma4:e4b
 <details markdown="1">
 <summary>展開主要路徑：OpenCode＋Ollama</summary>
 
-先在終端機進入由 Git 管理的練習資料夾，用 `git status` 確認沒有待處理的變更。啟動 Ollama 後，安裝並開啟 OpenCode。已安裝的人只跑第二行。
+先在終端機進入由 Git 管理的練習資料夾，用 `git status` 確認沒有待處理的變更。啟動 Ollama 後，安裝並開啟 OpenCode。已安裝的人只跑第二行。在 Windows PowerShell 裡，先裝 [Node.js](https://nodejs.org/)，再把第一行換成 `npm install -g @opencode/cli`。
 
 ```bash
-curl -fsSL https://opencode.ai/install | bash
+curl -fsSL https://opencode.ai/v2/install | bash
 opencode
 ```
 
@@ -399,9 +403,9 @@ OpenCode 會到 `http://127.0.0.1:11434` 尋找 Ollama。輸入 `/models`，選�
 </details>
 
 <details markdown="1">
-<summary>展開 Aider 替代路徑、Pi／OpenRouter入口與排錯</summary>
+<summary>展開 Aider 替代路徑、Pi／OpenRouter 入口與排錯</summary>
 
-Aider 官方建議使用 `aider-install`，Ollama model prefix 使用 `ollama_chat/`：
+先[啟用虛擬環境](setup-guide.md#stage-3)。Aider 官方建議用 `aider-install` 安裝。Ollama 的模型名稱前面要加 `ollama_chat/`：
 
 ```bash
 python -m pip install aider-install
@@ -413,7 +417,7 @@ aider --model ollama_chat/gemma4:e4b
 
 - [Pi](https://github.com/earendil-works/pi) 是可擴充的 Agent harness 與 Coding Agent；它預設繼承啟動者權限，敏感專案要另外使用 sandbox 或 container。
 - [OpenRouter](https://openrouter.ai/docs/quickstart) 提供多模型統一 API 與 provider routing；它會產生雲端費用，資料政策也取決於所選 provider。
-- [完整 CLI Agent 指南](cli-agents-guide.md) 說明何時選 Claude Code、OpenCode、Pi、Aider、OpenRouter 或本機 runtime。
+- [CLI 助手指南](cli-agents-guide.md)說明何時選 Claude Code、OpenCode、Pi、Aider、OpenRouter 或本機 runtime。
 
 常見問題：
 
@@ -424,7 +428,7 @@ aider --model ollama_chat/gemma4:e4b
 | 找不到 Ollama model | 跑 `ollama list`，確認 tag 正好是 `gemma4:e4b` |
 | 回答很慢或記憶體不足 | 改用 `gemma4:e2b`，並縮小任務與 context |
 | Agent 改太多檔案 | 立即停止，查看 `git diff`；把任務縮成一檔一改 |
-| tool calling 不穩 | 改用 Stage 3 建議、且確認支援 tool calling 的模型 |
+| tool calling 不穩 | 改用 C1 建議、且確認支援 tool calling 的模型 |
 
 </div>
 
@@ -442,7 +446,7 @@ aider --model ollama_chat/gemma4:e4b
 
 | 來源 | 先看什麼 | 編輯評分 |
 |:---|:---|:---|
-| [Claude Code — Skills](https://code.claude.com/docs/en/slash-commands) | 路徑、觸發方式與 live change detection | ⭐⭐⭐⭐⭐ |
+| [Claude Code — Skills](https://code.claude.com/docs/en/skills) | 路徑、觸發方式與 live change detection | ⭐⭐⭐⭐⭐ |
 | [MCP Python SDK v2 — What’s new](https://github.com/modelcontextprotocol/python-sdk/blob/main/docs/whats-new.md) | `MCPServer` import 與 v1→v2 差異 | ⭐⭐⭐⭐⭐ |
 | [Anthropic Skills](https://github.com/anthropics/skills) | Skill 結構與文件 skill 的授權 | ⭐⭐⭐⭐⭐ |
 | [Google — NotebookLM is now Gemini Notebook](https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/) | 產品新名稱與延續關係 | ⭐⭐⭐⭐⭐ |
@@ -460,7 +464,7 @@ aider --model ollama_chat/gemma4:e4b
 <table align="center">
   <thead><tr><th scope="col">分類</th><th scope="col">Project／資源</th><th scope="col">適合做什麼</th><th scope="col">限制</th><th scope="col">評分</th></tr></thead>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Skills</th><td><a href="https://agentskills.io">Agent Skills standard</a></td><td>理解跨工具共用的 skill 格式</td><td>各產品仍有自己的擴充欄位</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Skills</th><td><a href="https://agentskills.io">Agent Skills standard</a></td><td>理解跨工具共用的 skill 格式</td><td>各產品仍有自己的擴充欄位</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
     <tr><td><a href="https://github.com/anthropics/skills">skills</a></td><td>閱讀成熟 skill 範例</td><td>四個文件技能各附 Apache-2.0 授權</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
   </tbody>
   <tbody>
@@ -468,8 +472,8 @@ aider --model ollama_chat/gemma4:e4b
     <tr><td><a href="https://github.com/modelcontextprotocol/python-sdk">MCP Python SDK</a></td><td>用 Python 寫 server／client</td><td>注意 v1 與 v2 教學不可混用</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">文件</th><td><a href="https://github.com/anthropics/skills/tree/main/skills/docx">Anthropic DOCX skill</a></td><td>學複雜文件 skill 的結構</td><td>使用前確認授權與 runtime</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/anthropics/skills/tree/main/skills/xlsx">Anthropic XLSX skill</a></td><td>學試算表分析與輸出流程</td><td>成品仍要用試算表軟體檢查</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">文件</th><td><a href="https://github.com/anthropics/skills/tree/main/skills/docx">Anthropic DOCX skill</a></td><td>學複雜文件 skill 的結構</td><td>只示範一種檔案，所以比上面整個 skills 專案少一星。先看授權和需要哪些程式</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="https://github.com/anthropics/skills/tree/main/skills/xlsx">Anthropic XLSX skill</a></td><td>學試算表分析與輸出流程</td><td>同樣少一星。成品仍要用試算表軟體檢查</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Gemini Notebook</th><td><a href="https://github.com/teng-lin/notebooklm-py">notebooklm-py</a></td><td>批次來源、問答與 artifact 匯出</td><td>非官方、未公開 API 可能改變</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
@@ -478,14 +482,16 @@ aider --model ollama_chat/gemma4:e4b
   <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Zotero</th><td><a href="https://github.com/WenyuChiou/zotero-skills">zotero-skills</a></td><td>從 Agent 搜尋與整理 Zotero</td><td>寫入前一定先 preview</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
     <tr><td><a href="https://github.com/WenyuChiou/research-hub">research-hub</a></td><td>串接 Zotero、Obsidian 與研究流程</td><td>比單一 recipe 更進階</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/MuiseDestiny/zotero-gpt">zotero-gpt</a></td><td>在 Zotero 內閱讀時對話</td><td>plugin 路徑和外部 Agent 不同</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
+    <tr><td><a href="https://github.com/MuiseDestiny/zotero-gpt">zotero-gpt</a></td><td>在 Zotero 內閱讀時對話</td><td>plugin 路徑和外部 Agent 不同</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">本機／CLI</th><td><a href="https://github.com/anomalyco/opencode">OpenCode</a></td><td>連本機或雲端模型改程式</td><td>先檢查 provider 與 permission 設定</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">本機／CLI</th><td><a href="https://github.com/anomalyco/opencode">OpenCode</a></td><td>連本機或雲端模型改程式</td><td>先檢查 provider 與 permission 設定</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
     <tr><td><a href="https://github.com/earendil-works/pi">Pi</a></td><td>可擴充的 coding harness／CLI</td><td>預設沒有內建權限隔離</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="https://github.com/Aider-AI/aider">Aider</a></td><td>以 Git 為中心的結對改程式</td><td>小模型的編碼品質可能不足</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="https://github.com/Aider-AI/aider">Aider</a></td><td>以 Git 為中心的結對改程式</td><td>小模型的編碼品質可能不足</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
   </tbody>
 </table>
+
+<small>四個文件技能的授權查核 · 2026-12-23 UTC</small>
 
 ## ✅ 完成檢查與下一站
 
@@ -493,6 +499,6 @@ aider --model ollama_chat/gemma4:e4b
 - [ ] 我看過成功路徑，也看過一次失敗訊息或錯誤輸出。
 - [ ] 我沒有提交 token、cookie、個人文件或未公開資料。
 - [ ] 我知道使用的是官方功能還是 Community Integration。
-- [ ] 任何寫入或大量改動都有 preview、diff 或人工批准。
+- [ ] 任何寫入或大量改動都有 preview、diff 或人工核准。
 
-接著回 [Stage 5](../stages/05-claude-code-ecosystem.md) 選下一個能力；要找更多工具，進入 [MCP／Skills Catalog](mcp-skills-catalog.md)。
+接著回 [B4](../stages/05-claude-code-ecosystem.md) 選下一個能力；要找更多工具，進入 [MCP／Skills 目錄](mcp-skills-catalog.md)。

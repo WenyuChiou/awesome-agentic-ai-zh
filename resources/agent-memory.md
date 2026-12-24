@@ -1,12 +1,12 @@
 # Agent Memory：只記值得記、允許記、能刪掉的事
 
-[繁體中文](agent-memory.md) | [English](agent-memory.en.md) | [简体中文](agent-memory.zh-Hans.md)
+> **繁體中文** | [简体中文](./agent-memory.zh-Hans.md) | [English](./agent-memory.en.md)
 
 <!-- freshness: canonical=resources/agent-memory.md; verified_on=2026-12-16; scope=memory,privacy,retention,isolation,project-status; max_age_days=90 -->
 
-← [回到 Stage 6：RAG 與 Memory](../stages/06-memory-rag.md)
+← [回到 C2：查資料、記偏好](../stages/06-memory-rag.md)
 
-假設你習慣用攝氏看氣溫。下次問天氣時，助手怎麼記得這件事？這就是**代理記憶（Agent Memory）**的用途。設計時，只保存使用者同意、之後還用得上的資料，並讓使用者能查看、修改和刪除。
+假設你習慣用攝氏看氣溫。下次問天氣時，助手怎麼記得這件事？這就是**代理記憶**（Agent Memory）的用途。設計時，只保存使用者同意、之後還用得上的資料，並讓使用者能查看、修改和刪除。
 
 ## 📌 學習目標
 
@@ -27,24 +27,24 @@
 | **Chat History（聊天紀錄）** | 這次對話的逐字稿 | 訊息紀錄；不代表每一則都應永久保存或放進模型 context。 |
 | **Context（上下文）** | 這一刻放在桌上的資料 | 本次模型呼叫實際看到的 instructions、messages、工具結果與取回內容。 |
 | **RAG** | 有問題時去書架找資料 | 從外部知識來源取回證據，再交給模型回答。 |
-| **Memory（記憶）** | 助理留給下次的短筆記 | 跨步驟、thread 或 session 仍需讀回的狀態，必須有寫入與治理規則。 |
+| **Memory（記憶）** | 助理留給下次的短筆記 | 下次對話還要讀回來的資料，必須有寫入與管理規則。 |
 
 </div>
 
-**最重要的判斷：** 產品手冊放知識庫；目前任務做到哪裡放短期 state；經使用者同意保存的偏好才可能進長期 memory。
+**怎麼判斷：** 產品手冊放知識庫；目前任務做到哪裡放短期 state；經使用者同意保存的偏好才可能進長期 memory。
 
 ## 📚 必修閱讀
 
-1. [LangChain：Memory overview](https://docs.langchain.com/oss/python/concepts/memory) — 先理解 thread-scoped short-term memory、跨 session long-term memory，以及 semantic／episodic／procedural 三種類型。
-2. [LangGraph：Add and manage memory](https://docs.langchain.com/oss/python/langgraph/add-memory) — 看 checkpointer、store、namespace 與 semantic search 的實作邊界。
+1. [LangChain：Memory overview](https://docs.langchain.com/oss/python/concepts/memory) — 先分清短期和長期記憶，再看 semantic／episodic／procedural 三種類型。
+2. [LangGraph：Add and manage memory](https://docs.langchain.com/oss/python/langgraph/add-memory) — 看 LangGraph 怎麼存進度、怎麼分開每個人的資料。學完 C3 再細讀也可以。
 3. [CoALA paper](https://arxiv.org/abs/2309.02427) — 用一個共同框架理解 language agent 的 memory 結構與操作。
 4. [Generative Agents paper](https://arxiv.org/abs/2304.03442) — 看 recency、importance、relevance 與 reflection 的經典研究設計。
 5. [Mem0](https://github.com/mem0ai/mem0) 或 [Letta Code](https://github.com/letta-ai/letta-code) — 選一個現行實作，觀察狀態怎麼保存與取回。[Letta 專案入口](https://github.com/letta-ai/letta)目前是 landing page；現行 source 與 App Server 都在 Letta Code。
 
 ## ⏱ 兩種時間範圍
 
-- **Short-term Memory（短期記憶）**：只服務一個 thread 或目前任務，例如訊息、上傳檔案、工具結果與做到哪一步。LangGraph 通常把它放在 thread-scoped state，透過 checkpointer 保存。
-- **Long-term Memory（長期記憶）**：跨 thread 或 session 仍需要，例如使用者允許保存的偏好、專案事實或可重用經驗。它必須用 namespace 隔離不同使用者與應用。
+- **Short-term Memory（短期記憶）**：只服務一段對話（**thread**）或目前的任務，例如訊息、上傳檔案、工具結果與做到哪一步。LangGraph 用 **checkpointer**（存進度的元件，C3 練習 3 會用到）保存它。
+- **Long-term Memory（長期記憶）**：換一段對話仍需要，例如使用者允許保存的偏好、專案事實或可重用經驗。要用 **namespace**（分開每個人資料的標籤）隔離不同使用者與應用。
 
 短期不等於「只放 RAM」；長期也不等於「永遠不刪」。差別在取回範圍與生命週期，不是硬碟或記憶體的名稱。
 
@@ -64,11 +64,11 @@
 
 ## 🔄 一筆 Memory 的生命週期
 
-1. **提議寫入**：先判斷是否真的需要跨 session 使用。
+1. **提議寫入**：先問一句，下次對話還用得到嗎？
 2. **取得同意**：敏感資料或個人偏好要讓使用者知道保存目的。
 3. **正規化**：保存簡短事實，不直接把整段聊天當記憶。
 4. **加上 metadata**：至少有 owner、source、created_at、updated_at、expires_at 與 sensitivity。
-5. **隔離保存**：用 user／workspace／agent namespace 分開，查詢前先套權限。
+5. **隔離保存**：每位使用者、每個工作區用自己的 namespace，查詢前先檢查權限。
 6. **搜尋與使用**：只取回與目前任務相關的少量記憶，並保留來源。
 7. **更新或解決衝突**：新資訊不能悄悄和舊資訊並存；要標記版本或取代關係。
 8. **刪除與忘記**：使用者可查看、修改、刪除；過期資料自動清除，備份也要有處理規則。
@@ -82,7 +82,7 @@
 | 欄位固定，例如語言、時區、通知偏好 | **直接狀態表** | 欄位種類變多或需要模糊搜尋時 |
 | 內容較自由，例如短摘要或可重用經驗 | **可搜尋文字 memory** | 關係、時間與衝突成為主要問題時 |
 | 人、事件與關係會隨時間改變 | **Temporal Knowledge Graph** | 只有測試證明一般資料表／搜尋不夠時 |
-| 只需恢復同一個工作流程 | **Checkpoint／thread state** | 真正需要跨 thread 分享時 |
+| 只要接著做同一件工作 | **Checkpoint（存下的進度）** | 換一段對話也要用到時 |
 
 </div>
 
@@ -101,8 +101,10 @@
 
 只保存一項無敏感性的偏好，例如「回答先給短版」。
 
-1. 寫入偏好與 `user_id`、來源、時間、保存期限。
-2. 用同一位使用者的另一個 thread 搜尋，確認能讀到這筆偏好。
+可以從 [C2 練習 5](../examples/stage-6/05-long-term-memory/README.md) 的 `MemoryStore` 開始。它已經會存和查。修改、刪除和 `user_id` 由你加上，每位使用者用不同的 `path`。
+
+1. 寫入偏好與 `user_id`、來源、時間、保存期限。這些欄位可以放進 ChromaDB 的 `metadatas`。
+2. 關掉程式再開一次，用同一個 `user_id` 搜尋，確認還讀得到這筆偏好。
 3. **趁資料還在，先測隔離。** 換成另一位使用者的 `user_id`，用同樣的條件搜尋，確認看不到這筆偏好。再切回原使用者，確認仍讀得到。
 4. 把偏好改成「先給表格」，確認舊值不再被使用。
 5. 刪除偏好後，用原本的 `user_id` 再搜尋一次，確認找不到這筆資料。
@@ -178,7 +180,7 @@ OpenViking 整合前先讀 [LICENSE](https://github.com/volcengine/OpenViking/bl
 - [ ] 我不會把 Chat History、Context、RAG 與 Memory 當成同一件事。
 - [ ] 每筆長期 memory 都有 owner、source、時間與刪除方法。
 - [ ] 我能解釋 semantic memory 和 semantic search 的差別。
-- [ ] 我測過更新、刪除、過期與跨使用者隔離，不只測寫入和搜尋。
+- [ ] 我測過更新、刪除與跨使用者隔離，不只測寫入和搜尋。
 - [ ] 敏感資料預設不寫入，使用者能看見並控制被保存的內容。
 
-← [回到 Stage 6：RAG 與 Memory](../stages/06-memory-rag.md)
+← [回到 C2：查資料、記偏好](../stages/06-memory-rag.md)

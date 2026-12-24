@@ -8,7 +8,7 @@ labels: bug
 <!-- 中文 / 英文皆可 -->
 
 ## 問題描述 / Issue
-<!-- 例如：Stage 5 中 anthropics/claude-code 的連結失效 -->
+<!-- 例如：B4 中 anthropics/claude-code 的連結失效 -->
 
 ## 受影響的檔案 / Affected file
 <!-- 例如：stages/05-claude-code-ecosystem.md:65 -->

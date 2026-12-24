@@ -2,7 +2,7 @@
 
 > **繁體中文** | [简体中文](./RESOURCES.zh-Hans.md) | [English](./RESOURCES.en.md)
 
-> [← 回主路線 README](README.md)
+> [← 回主路線](README.md)
 
 ## 📌 先選你現在要做的事
 
@@ -16,23 +16,23 @@
 |:---|:---|
 | 從頭學 AI Agent | [Stage 0](stages/00-foundations.md)<br>⭐⭐⭐⭐⭐ |
 | 分清模型怎麼學會與怎麼被使用 | [模型訓練與調整指南](resources/model-training-guide.md)<br>⭐⭐⭐⭐⭐ |
-| 查一個不懂的詞 | [Glossary](resources/glossary.md)<br>⭐⭐⭐⭐ |
-| 選一個 CLI Agent | [CLI Agents Guide](resources/cli-agents-guide.md)<br>⭐⭐⭐⭐⭐ |
-| 把 Agent 接到外部工具 | [MCP／Skills Catalog](resources/mcp-skills-catalog.md)<br>⭐⭐⭐⭐⭐ |
-| 跟著步驟做一個小作品 | [Cookbook](resources/cookbook.md)<br>⭐⭐⭐⭐⭐ |
+| 查一個不懂的詞 | [名詞表](resources/glossary.md)<br>⭐⭐⭐⭐⭐ |
+| 選一個 CLI Agent | [CLI 助手指南](resources/cli-agents-guide.md)<br>⭐⭐⭐⭐ |
+| 把 Agent 接到外部工具 | [MCP／Skills 目錄](resources/mcp-skills-catalog.md)<br>⭐⭐⭐⭐⭐ |
+| 跟著步驟做一個小作品 | [Cookbook](resources/cookbook.md)<br>⭐⭐⭐⭐ |
 
 </div>
 
 <a id="三個核心用語mcp--skills--plugins"></a>
 ## 🧩 三個核心詞：MCP、Skill、Plugin
 
-**MCP（Model Context Protocol，模型上下文協定）**就像共用插座，讓不同的 AI 應用程式用同一套規則連接資料和工具。這套協定是開放的。連上後能做什麼，還要看伺服器設定、帳號權限，以及你同意了哪些操作。
+**MCP**（Model Context Protocol，模型上下文協定）就像共用插座，讓不同的 AI 應用程式用同一套規則連接資料和工具。這套協定是開放的。連上後能做什麼，還要看伺服器設定、帳號權限，以及你同意了哪些操作。
 
 **Skill** 就像一份食譜，寫下助手可以照著做的步驟。除了指令，還能附上腳本、範本和參考資料。每個產品存放和載入 Skill 的方式可能不同。
 
 **Plugin**：某個 host 提供的安裝包。它可以一起帶入 Skill、指令、hook 或 MCP 設定；Plugin 不是 MCP 規格的一部分，各產品的格式也不一定相同。
 
-想親手做一次，前往 [Stage 5](stages/05-claude-code-ecosystem.md)。想先分清 App／Connector、CLI Agent 與 MCP Server，查看 [CLI Agents Guide](resources/cli-agents-guide.md)。
+想親手做一次，前往 [B4](stages/05-claude-code-ecosystem.md)。想先分清 App／Connector、CLI Agent 與 MCP Server，查看 [CLI 助手指南](resources/cli-agents-guide.md)。
 
 ## 📚 五個安全起點
 
@@ -69,7 +69,7 @@
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">辦公文件</th><td><div data-field="entry"><strong><a href="https://github.com/anthropics/skills">skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use"><strong>用途：</strong> 閱讀 Agent Skills 範例與文件工作流程</div></td><td><div data-field="limits"><strong>狀態／限制：</strong> 官方範例；各 Claude surface 可用的內建 Skill 不完全相同</div></td></tr>
-<tr><td><div data-field="entry"><strong><a href="https://github.com/tfriedel/claude-office-skills">claude-office-skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use"><strong>用途：</strong> 補充 Office 文件自動化流程</div></td><td><div data-field="limits"><strong>狀態／限制：</strong> 社群 Skills；檔案寫入前先備份與核對輸出</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://github.com/tfriedel/claude-office-skills">claude-office-skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="use"><strong>用途：</strong> 參考 Office 文件自動化流程</div></td><td><div data-field="limits"><strong>狀態／限制：</strong> 早期社群整理；作者建議改看官方 Skills</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://developers.google.com/workspace/guides/configure-mcp-servers">Google Workspace MCP</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use"><strong>用途：</strong> 連接 Gmail、Drive、Docs、Sheets、Slides、Calendar 與 Chat</div></td><td><div data-field="limits"><strong>狀態／限制：</strong> 官方 <strong>Developer Preview</strong>；每個產品有獨立 server，使用 OAuth 2.0，並受使用者／組織治理</div></td></tr>
 </tbody>
 <tbody>
@@ -80,12 +80,12 @@
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">研究工作流</th><td><div data-field="entry"><strong><a href="https://github.com/WenyuChiou/ai-research-skills">ai-research-skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use"><strong>用途：</strong> 把研究步驟整理成可重用 Skills</div></td><td><div data-field="limits"><strong>狀態／限制：</strong> 社群專案；只安裝與目前任務有關的 Skill</div></td></tr>
-<tr><td><div data-field="entry"><strong><a href="https://github.com/WenyuChiou/research-hub">research-hub</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use"><strong>用途：</strong> 串接 Zotero、Obsidian 與研究流程</div></td><td><div data-field="limits"><strong>狀態／限制：</strong> 社群 workspace；先看資料位置、備份與權限</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://github.com/WenyuChiou/research-hub">research-hub</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use"><strong>用途：</strong> 串接 Zotero、Obsidian 與研究流程</div></td><td><div data-field="limits"><strong>狀態／限制：</strong> 社群 workspace；先看資料位置、備份與權限</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://github.com/WenyuChiou/zotero-skills">zotero-skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use"><strong>用途：</strong> 用 Skill 整理 Zotero 資料</div></td><td><div data-field="limits"><strong>狀態／限制：</strong> 社群 Skill；批次修改前先備份 library</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://github.com/WenyuChiou/codex-delegate">codex-delegate</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use"><strong>用途：</strong> 把範圍清楚的重複工作交給另一個 Agent</div></td><td><div data-field="limits"><strong>狀態／限制：</strong> 社群工具；委派前鎖定檔案、驗收與停止條件</div></td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" width="80">中文生態</th><td><div data-field="entry"><strong><a href="https://github.com/leemysw/feishu-docx">feishu-docx</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use"><strong>用途：</strong> 在飛書（Lark）文件與 Markdown 間轉換</div></td><td><div data-field="limits"><strong>狀態／限制：</strong> 社群工具；先確認文件分享與寫入權限</div></td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" width="80">中文生態</th><td><div data-field="entry"><strong><a href="https://github.com/leemysw/feishu-docx">feishu-docx</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="use"><strong>用途：</strong> 在飛書（Lark）文件與 Markdown 間轉換</div></td><td><div data-field="limits"><strong>狀態／限制：</strong> 社群工具；先確認文件分享與寫入權限</div></td></tr>
 </tbody>
 </table>
 </div>
@@ -103,14 +103,14 @@
 - [travisvn/awesome-claude-skills](https://github.com/travisvn/awesome-claude-skills)：Agent Skills 社群清單。
 - [Canva MCP](https://www.canva.dev/docs/mcp/)：官方 remote MCP；功能、方案與權限依帳號而異，不先記固定工具數。
 - [課程清單](resources/courses.md)：按學習目標挑課程，不把證書當成學位。
-- [Agent paradigms](resources/agent-paradigms.md)：用圖比較常見 Agent 形狀。
+- [Agent 工具怎麼分](resources/agent-paradigms.md)：看一個工具能做什麼、在哪裡用、在哪裡執行。
 
 </details>
 
 <a id="還有什麼"></a>
 ## ✅ 下一站
 
-- 不懂名詞：打開 [`resources/glossary.md`](resources/glossary.md)。
-- 想直接做：打開 [`resources/cookbook.md`](resources/cookbook.md)。
-- 想分清 Pre-training、Post-training 與 Fine-tuning：打開 [`resources/model-training-guide.md`](resources/model-training-guide.md)。
-- 想貢獻或翻譯：先看 [`resources/style-guide.md`](resources/style-guide.md) 與 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
+- 有詞看不懂：查[名詞表](resources/glossary.md)。
+- 想直接動手：從 [Cookbook](resources/cookbook.md) 挑一個小作品來做。
+- 想知道模型怎麼訓練出來：看[模型訓練與調整指南](resources/model-training-guide.md)。
+- 想幫忙修改或翻譯：先看[貢獻指南](CONTRIBUTING.md)和[寫作規範](resources/style-guide.md)。

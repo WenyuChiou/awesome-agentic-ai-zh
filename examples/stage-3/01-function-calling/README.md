@@ -2,9 +2,9 @@
   <strong>繁體中文</strong> | <a href="./README.zh-Hans.md">简体中文</a> | <a href="./README.en.md">English</a>
 </div>
 
-# 練習 1：一個工具、一次完整來回
+# 練習 1：讓模型用工具查天氣
 
-對應 [Stage 3 — 工具使用與第一個 Agent Loop](../../../stages/03-tool-use-and-hello-agent.md) 練習 1。
+對應 [C1 — 工具使用與第一個 Agent Loop](../../../stages/03-tool-use-and-hello-agent.md) 練習 1。
 
 這題只做一件事：模型說「請呼叫 `get_weather`」，你的 Python 程式檢查參數、執行工具，再把結果交回模型。跑完後，你會親眼看到：
 
@@ -14,7 +14,7 @@
 
 ## 第一個動作
 
-在專案最外層（放著 `stages` 和 `examples` 的資料夾）開啟終端機。貼上這三行，先用模擬的天氣資料跑一次測試。
+在專案最外層（放著 `stages` 和 `examples` 的資料夾）開啟終端機。新開的視窗要先[啟用 `.venv`](../../../resources/setup-guide.md#stage-3)。貼上這三行，先用模擬的天氣資料跑一次測試。
 
 ```powershell
 cd examples/stage-3/01-function-calling
@@ -24,7 +24,8 @@ python test.py
 
 看到 `all pass` 就表示測試通過。接下來選本機或雲端，在同一個視窗繼續。
 
-## Path A：Ollama（本機，API 費 `$0`）
+<a id="path-aollama本機api-費-0"></a>
+## 本機版：Ollama（API 費 `$0`）
 
 先打開 Ollama。如果它已經在執行，直接跳到下一段指令。
 
@@ -35,11 +36,12 @@ ollama pull qwen2.5:3b
 python starter.py
 ```
 
-天氣工具固定回傳 26°C，方便你核對結果。最後看到 `Stage 3 Exercise 1 Ollama check passed`，就表示模型這次有請程式呼叫天氣工具。
+天氣工具固定回傳 26°C，方便你核對結果。最後看到 `C1 Exercise 1 Ollama check passed`，就表示模型這次有請程式呼叫天氣工具。
 
-這條路使用 OpenAI Python SDK 連到 `http://localhost:11434/v1`，資料不會送到 OpenAI 雲端。
+本機版使用 OpenAI Python SDK 連到 `http://localhost:11434/v1`，資料不會送到 OpenAI 雲端。
 
-## Path B：Anthropic（需要 API key）
+<a id="path-banthropic需要-api-key"></a>
+## 雲端版：Anthropic（需要 API key）
 
 在剛才跑測試的視窗貼上指令。如果你直接跳到這裡，先完成上面的「第一個動作」。
 
@@ -82,11 +84,11 @@ python test_anthropic.py
 - **Allowlist**：只有 `get_weather` 可以執行；模型亂說別的工具名稱也不行。
 - **參數驗證**：`city` 不能是空字串，`unit` 只能是 `celsius`，多餘欄位也會被拒絕。
 - **結果配對**：每個結果都帶回原本的 `tool_call_id` 或 `tool_use_id`。
-- **錯誤標記**：Anthropic 路徑失敗時會加上 `is_error: true`，讓模型知道這不是正常結果。
+- **錯誤標記**：雲端版失敗時會加上 `is_error: true`，讓模型知道這不是正常結果。
 
 ## 完成條件
 
-- [ ] Path A 或 Path B 至少成功跑一次。
+- [ ] 本機版或雲端版至少成功跑一次。
 - [ ] 兩個離線測試都顯示 `all pass`。
 - [ ] 你能用自己的話說出「模型只提出請求，程式才真正執行」。
 - [ ] 你能指出程式在哪裡檢查工具名稱與參數。
@@ -101,6 +103,7 @@ python test_anthropic.py
 文件與 SDK 查核日：`2026-08-27`。
 
 > 📚 **想看完整章節？** 這裡只教第一個最小迴圈。接著讀：
+>
 > - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)：章節式中文 Agent 課程；把這題當成 tool calling 的起點。
 > - [Anthropic Tool Use Cookbook](https://github.com/anthropics/claude-cookbooks/tree/main/tool_use)：從單一工具走到多工具的官方 notebook。
-> - [Stage 3 精選 Projects](../../../stages/03-tool-use-and-hello-agent.md#-精選-projects)：回到學習地圖挑下一個資源。
+> - [C1 精選 Projects](../../../stages/03-tool-use-and-hello-agent.md#-精選-projects)：回到學習地圖挑下一個資源。

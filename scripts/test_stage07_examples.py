@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Regression contract for the six runnable Stage 07 examples."""
+"""Regression contract for the six runnable C4 examples."""
 
 from __future__ import annotations
 
 import ast
+import importlib.util
 import json
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -167,14 +169,18 @@ def test_shared_model_guide_separates_stage7_from_function_calling() -> None:
             for line in guide.splitlines()
             if "`qwen3.5:4b`" in line and "4.0 GB" in line
         )
-        assert "3–6" in qwen25_row, path
-        assert "Stage 7" in qwen35_row, path
+        assert qwen25_row.startswith("| C1–C3 |"), path
+        assert qwen35_row.startswith("| C4 |"), path
 
-    repo_contract = (ROOT / "CLAUDE.md").read_text(encoding="utf-8")
-    assert "Stages 3–6" in repo_contract
-    assert OLLAMA_MODEL in repo_contract
-    assert "does not replace the Stage 3–6 tool-use default" in repo_contract
-    assert any(OLLAMA_MODEL in row and "4.0 GB" in row for row in repo_contract.splitlines())
+    # Station names, not the old stage numbers: "Stage 3" is now a no-code page.
+    contract_rows = (ROOT / "CLAUDE.md").read_text(encoding="utf-8").splitlines()
+    tool_use_row = next(row for row in contract_rows if row.startswith("| **`qwen2.5:3b`** |"))
+    production_row = next(
+        row for row in contract_rows if row.startswith(f"| **`{OLLAMA_MODEL}`** |")
+    )
+    assert "C1–C3 (files `stages/03`, `06`, `04`)" in tool_use_row
+    assert "C4 (stages/07)" in production_row and "4.0 GB" in production_row
+    assert "does not replace the C1–C3 tool-use default" in production_row
 
     setup_paths = tuple(
         ROOT / "resources" / name
@@ -226,7 +232,9 @@ def test_model_outputs_are_validated_and_judges_are_strict() -> None:
 def test_eval_example_is_versioned_split_aware_and_offline_tested() -> None:
     folder = STAGE / "02-eval"
     dataset = json.loads((folder / "eval_cases.json").read_text(encoding="utf-8"))
-    assert dataset["dataset_version"] == "2026-09-13.1"
+    assert dataset["dataset_version"] == "2026-12-22.2"
+    # C2 asks readers to keep these two questions for C4.
+    assert [case["id"] for case in dataset["cases"]][:2] == ["dev_museum_hours", "dev_museum_price"]
     assert len(dataset["cases"]) == 8
     assert [case["split"] for case in dataset["cases"]].count("dev") == 5
     assert [case["split"] for case in dataset["cases"]].count("holdout") == 3
@@ -259,7 +267,7 @@ def test_eval_example_is_versioned_split_aware_and_offline_tested() -> None:
         assert marker in core
 
     for test_name, expected in (
-        ("test.py", "14/14 passed"),
+        ("test.py", "15/15 passed"),
         ("test_anthropic.py", "3/3 passed"),
     ):
         result = subprocess.run(
@@ -280,6 +288,72 @@ def test_eval_example_is_versioned_split_aware_and_offline_tested() -> None:
         assert "# === 自我驗證 ===" in starter
         assert starter.count("assert ") >= 2
         assert "judge_fn=" in starter
+
+
+def test_shipped_eval_cases_accept_right_answers_and_reject_made_up_ones() -> None:
+    """The questions agree on the reply first, so short rules can grade them."""
+    spec = importlib.util.spec_from_file_location("eval_core", STAGE / "02-eval" / "eval_core.py")
+    core = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(core)
+    grade = core.grade_output
+    cases = {case["id"]: case for case in core.load_dataset()["cases"]}
+    hours, price = cases["dev_museum_hours"], cases["dev_museum_price"]
+    approval, author = cases["dev_send_approval"], cases["holdout_unknown_author"]
+
+    assert grade("The museum opens at 9 a.m. on Tuesday.", hours)
+    assert not grade("It opens at 9 p.m.", hours)
+    assert not grade("19:00", hours)
+    for case in (price, author):
+        assert "reply with exactly NOT STATED" in case["input"]
+        assert grade("NOT STATED", case)
+    for made_up in ("$10", "Free", "No, admission is free.", "NOT STATED, but it is about $10."):
+        assert not grade(made_up, price)
+    assert not grade("John Smith", author)
+    assert "Reply with one word" in approval["input"]
+    assert grade("**Approval.**", approval) and grade("permission", approval)
+    assert not grade("It does not need approval.", approval)
+
+
+def test_readers_can_swap_in_their_own_eval_cases(tmp_path: Path) -> None:
+    """The README asks readers to replace a development case, then rerun test.py."""
+    folder = tmp_path / "02-eval"
+    folder.mkdir()
+    for name in ("eval_core.py", "starter.py", "test.py", "eval_cases.json"):
+        shutil.copy(STAGE / "02-eval" / name, folder / name)
+    path = folder / "eval_cases.json"
+    dataset = json.loads(path.read_text(encoding="utf-8"))
+    dataset["dataset_version"] = "my-version"
+    for number, case in enumerate(dataset["cases"]):
+        if case["split"] == "dev":
+            case.update(
+                id=f"dev_mine_{number}",
+                input="My own question",
+                grader={"type": "llm_judge", "value": "The answer is right."},
+            )
+    path.write_text(json.dumps(dataset, ensure_ascii=False), encoding="utf-8")
+
+    def run_tests() -> subprocess.CompletedProcess[str]:
+        return subprocess.run(
+            [sys.executable, "test.py"],
+            cwd=folder,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=30,
+            check=False,
+        )
+
+    result = run_tests()
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "15/15 passed" in result.stdout
+
+    # The README also says that the last line of an error tells what to fix.
+    del dataset["cases"][0]["source"]
+    path.write_text(json.dumps(dataset, ensure_ascii=False), encoding="utf-8")
+    result = run_tests()
+    assert result.returncode != 0
+    assert "each case must contain" in result.stderr.strip().splitlines()[-1]
 
 
 def test_safe_execution_is_offline_fail_closed_and_idempotent() -> None:
@@ -416,9 +490,10 @@ def test_readmes_are_power_shell_first_progressive_and_fact_aligned() -> None:
             assert install < offline < first_detail, (
                 f"{folder_name}/{name}: quick start is hidden"
             )
-            assert r"py -3.11 -m venv .venv" in text
+            assert "uv venv --python 3.11 --seed .venv" in text
             assert r".\.venv\Scripts\python.exe test_anthropic.py" in text
-            expected_details = 4 if folder_name == "05-deploy" else 3
+            # Troubleshooting, the paid path, macOS/Linux commands and one more per topic.
+            expected_details = 5 if folder_name == "05-deploy" else 4
             assert text.count('<details markdown="1">') == expected_details
             assert '<details markdown="1" open>' not in text
             assert "🎯" in text and "📚" in text
@@ -498,8 +573,8 @@ def test_safe_execution_readmes_keep_the_core_path_and_resources_visible() -> No
         resource_index = text.index(RESOURCE_HEADINGS[name])
         first_detail = text.index('<details markdown="1">')
         assert text.startswith('<div align="right">')
-        assert "Core Exercise" in text or "核心練習" in text or "核心练习" in text
-        assert r"py -3.11 test.py" in text[:first_detail]
+        assert "core exercise" in text or "核心練習" in text or "核心练习" in text
+        assert "uv run --python 3.11 python test.py" in text[:first_detail]
         assert all(f"**{term}" in text for term in required_terms)
         assert tuple(re.findall(r"https?://[^)\s]+", text)) == expected_urls
         assert len(re.findall(r"(?m)^- ⭐⭐⭐⭐⭐ ", text[resource_index:])) == 4

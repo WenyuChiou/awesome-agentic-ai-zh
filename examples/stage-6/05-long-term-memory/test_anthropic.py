@@ -1,4 +1,4 @@
-"""Stage 6 練習 5 — Path B mock test。
+"""C2 練習 5 — 雲端版 mock test。
 """
 
 from __future__ import annotations
@@ -32,4 +32,4 @@ def test_chat_anthropic_uses_memory_in_system_prompt():
 
 if __name__ == "__main__":
     test_chat_anthropic_uses_memory_in_system_prompt()
-    print("\n🎉 Path B mock test 通過")
+    print("\n🎉 雲端版 mock test 通過")

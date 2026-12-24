@@ -1,4 +1,4 @@
-# MCP / Skills Integration Catalog
+# MCP / Skills catalog
 
 > [繁體中文](./mcp-skills-catalog.md) | [简体中文](./mcp-skills-catalog.zh-Hans.md) | **English**
 
@@ -10,7 +10,7 @@
 2. Start with an officially hosted service or reference implementation. Check who maintains it, what the license allows and which permissions it needs.
 3. Use test data and grant only the read-only access you need. Require human approval before writing, sending or deleting data.
 
-Installation and testing belong in [Stage 5](../stages/05-claude-code-ecosystem.en.md); this page only helps you find candidates.
+Installation and testing belong in [B4](../stages/05-claude-code-ecosystem.en.md); this page only helps you find candidates.
 
 ## 🧩 Five terms to separate first
 
@@ -50,28 +50,31 @@ Installation and testing belong in [Stage 5](../stages/05-claude-code-ecosystem.
 
 ### Index
 
-1. [Notes / Knowledge Bases](#1-notes--knowledge-bases)
-2. [Office Documents (Word / Excel / PowerPoint / PDF)](#2-office-documents-word--excel--powerpoint--pdf)
+1. [Notes / knowledge bases](#1-notes--knowledge-bases)
+2. [Office documents (Word / Excel / PowerPoint / PDF)](#2-office-documents-word--excel--powerpoint--pdf)
 3. [Google Workspace](#3-google-workspace)
 4. [Microsoft 365](#4-microsoft-365)
-5. [Dev Collaboration (GitHub / Atlassian / Slack…)](#5-dev-collaboration-github--atlassian--slack)
+5. [Dev collaboration (GitHub / Atlassian / Slack…)](#5-dev-collaboration-github--atlassian--slack)
 6. [Databases](#6-databases)
-7. [Browser Automation / Web Scraping](#7-browser-automation--web-scraping)
+7. [Browser automation / web scraping](#7-browser-automation--web-scraping)
 8. [Design (Figma / Excalidraw)](#8-design-figma--excalidraw)
-9. [Monitoring / Observability](#9-monitoring--observability)
-10. [Media / Streaming (YouTube / Spotify)](#10-media--streaming-youtube--spotify)
-11. [Chinese-language Ecosystem](#11-chinese-language-ecosystem)
-12. [Other Common (Cloudflare / Stripe…)](#12-other-common-cloudflare--stripe)
-13. [Research Workflow Skills (Academic / Paper / Literature)](#13-research-workflow-skills-academic--paper--literature)
-14. [Multi-LLM Delegation Skills](#14-multi-llm-delegation-skills)
-15. [Finance / Trading Agents](#15-finance--trading-agents)
-16. [Web Search / Retrieval](#16-web-search--retrieval)
-17. [Security / MCP Governance](#17-security--mcp-governance)
+9. [Monitoring / observability](#9-monitoring--observability)
+10. [Media / streaming (YouTube / Spotify)](#10-media--streaming-youtube--spotify)
+11. [Chinese-language ecosystem](#11-chinese-language-ecosystem)
+12. [Other common tools (Cloudflare / Stripe…)](#12-other-common-tools-cloudflare--stripe)
+13. [Research workflow Skills (academic / paper / lit)](#13-research-workflow-skills-academic--paper--lit)
+14. [Skills that hand work to other models](#14-skills-that-hand-work-to-other-models)
+15. [Finance / trading agents](#15-finance--trading-agents)
+16. [Web search / retrieval](#16-web-search--retrieval)
+17. [Security / MCP governance](#17-security--mcp-governance)
+
+<small>Licenses and archive status checked: 2026-12-22 UTC. Outlook MCP and Excalidraw MCP licenses checked: 2026-12-23 UTC</small>
 
 ---
 
 <a id="1-notes--knowledge-base"></a>
-## 1. Notes / Knowledge Bases
+
+## 1. Notes / knowledge bases
 
 Before an Agent searches your notes or knowledge base, check which pages it can see and whether it really needs write access.
 
@@ -108,7 +111,7 @@ Before an Agent searches your notes or knowledge base, check which pages it can 
 **Audience**: heavy Obsidian users wanting Claude Code to organize daily notes, auto-link, search across files.
 **Notes**: requires the [Local REST API](https://github.com/coddingtonbear/obsidian-local-rest-api) plugin in Obsidian.
 
-### [PleasePrompto/notebooklm-skill](https://github.com/PleasePrompto/notebooklm-skill) ⭐⭐⭐⭐
+### [PleasePrompto/notebooklm-skill](https://github.com/PleasePrompto/notebooklm-skill) ⭐⭐⭐
 
 **Status (2026-09-10 UTC)**: archived; the author no longer provides updates or support. Kept as a historical learning example, not a starting point for new workflows.
 
@@ -117,7 +120,7 @@ Before an Agent searches your notes or knowledge base, check which pages it can 
 | Field | Value |
 |:---|:---|
 | License | MIT |
-| Rating | ⭐⭐⭐⭐ |
+| Rating | ⭐⭐⭐ |
 
 </div>
 
@@ -185,10 +188,11 @@ Before an Agent searches your notes or knowledge base, check which pages it can 
 **Audience**: people using Anki for languages / medicine / law — let the LLM auto-generate cards from study material.
 **Notes**: requires Anki Desktop + the [AnkiConnect](https://ankiweb.net/shared/info/2055492159) addon.
 
+</details>
+
 ---
 
-</details>
-## 2. Office Documents (Word / Excel / PowerPoint / PDF)
+## 2. Office documents (Word / Excel / PowerPoint / PDF)
 
 Before an Agent creates or edits documents, back up the originals and check the output; correct formatting does not mean correct content.
 
@@ -253,9 +257,9 @@ Before an Agent creates or edits documents, back up the originals and check the 
 
 </div>
 
-**What it does**: a React slide framework built for coding agents — describe a deck in natural language and let Claude Code / Codex / Cursor write the React; ships two Claude Code Skills (`/create-slide`, `/slide-authoring`).
+**What it does**: a React slide framework built for coding agents — describe a deck in natural language and let Claude Code / Codex / Grok Build (formerly Cursor) write the React; ships two Claude Code Skills (`/create-slide`, `/slide-authoring`).
 **Audience**: people who want agents to produce decks as code (git-versionable) — a different route from PowerPoint-MCP's .pptx output.
-**Notes**: TypeScript / React / Vite; scaffold with `npx @open-slide/cli init`. It's an agent-native tool (agents author with it), not a Stage 4 agent-building / orchestration framework.
+**Notes**: TypeScript / React / Vite; scaffold with `npx @open-slide/cli init`. It's an agent-native tool (agents author with it), not an agent-building / orchestration framework like the ones in C3.
 
 ### [tfriedel/claude-office-skills](https://github.com/tfriedel/claude-office-skills) ⭐⭐⭐
 
@@ -263,14 +267,14 @@ Before an Agent creates or edits documents, back up the originals and check the 
 
 | Field | Value |
 |:---|:---|
-| License | NOASSERTION |
-| Rating | ⭐⭐⭐ (Office skill add-on) |
+| License | NOASSERTION (no license file; use the official repo instead) |
+| Rating | ⭐⭐⭐ (collected before the official release) |
 
 </div>
 
-**What it does**: extends `anthropics/skills` with Office workflows it doesn't cover (automation, advanced formatting).
-**Audience**: people who find the official docx/xlsx/pptx skills too coarse-grained.
-**Notes**: complements `anthropics/skills`, not a replacement.
+**What it does**: shows the scripts and workflows Claude used for Word, Excel, PowerPoint, and PDF files.
+**Audience**: people who want to compare this early version with the official one.
+**Notes**: on 2026-04-01 the author's README began recommending the official `anthropics/skills`, which is more likely to get updates.
 
 ### [xberg-io/xberg](https://github.com/xberg-io/xberg) ⭐⭐⭐⭐
 
@@ -278,7 +282,7 @@ Before an Agent creates or edits documents, back up the originals and check the 
 
 | Field | Value |
 |:---|:---|
-| License | NOASSERTION |
+| License | MIT |
 | Rating | ⭐⭐⭐⭐ |
 
 </div>
@@ -287,9 +291,10 @@ Before an Agent creates or edits documents, back up the originals and check the 
 **Audience**: cross-format batch parsing engineers who care about throughput.
 **Notes**: covers obscure formats like HWP, ODT, etc., not just PDF / Office.
 
+</details>
+
 ---
 
-</details>
 ## 3. Google Workspace
 
 Google Workspace reaches mail, Drive, and Calendar; start with a test account or read-only access.
@@ -342,9 +347,10 @@ Google Workspace reaches mail, Drive, and Calendar; start with a test account or
 **Audience**: people using only Google Sheets who don't want the full Workspace MCP.
 **Notes**: narrower scope than `google_workspace_mcp`, but simpler setup.
 
+</details>
+
 ---
 
-</details>
 ## 4. Microsoft 365
 
 Microsoft 365 integrations inherit your organization's permissions; for a work account, ask your administrator about the policy first.
@@ -373,7 +379,7 @@ Microsoft 365 integrations inherit your organization's permissions; for a work a
 
 | Field | Value |
 |:---|:---|
-| License | NOASSERTION |
+| License | MIT (stated in `package.json`; no LICENSE file) |
 | Rating | ⭐⭐⭐ (Outlook only) |
 
 </div>
@@ -397,10 +403,11 @@ Microsoft 365 integrations inherit your organization's permissions; for a work a
 **Audience**: M365 system admins managing tenants / users / policies.
 **Notes**: more useful for IT admins than end users.
 
+</details>
+
 ---
 
-</details>
-## 5. Dev Collaboration (GitHub / Atlassian / Slack…)
+## 5. Dev collaboration (GitHub / Atlassian / Slack…)
 
 Collaboration tools may create issues, update PRs, or send messages; keep human approval for high-impact actions.
 
@@ -420,7 +427,7 @@ Collaboration tools may create issues, update PRs, or send messages; keep human 
 
 **What it does**: GitHub's official MCP — issues / PRs / repos / Actions / Codespaces.
 **Audience**: GitHub users who need to look up repositories, organize issues, or assist with PR review.
-**Notes**: prefer OAuth or a least-privilege token. Keep human approval before creating an issue, changing a PR, or triggering a workflow. Track A exercise CLI-9 in A3 uses this entry point.
+**Notes**: prefer OAuth or a least-privilege token. Keep human approval before creating an issue, changing a PR, or triggering a workflow. To practice connecting an MCP server first, start with [B4 on Track B](../stages/05-claude-code-ecosystem.en.md).
 
 ### [sooperset/mcp-atlassian](https://github.com/sooperset/mcp-atlassian) ⭐⭐⭐⭐⭐
 
@@ -508,7 +515,7 @@ Collaboration tools may create issues, update PRs, or send messages; keep human 
 
 </div>
 
-**What it does**: AI coding skill that turns codebases / SQL schemas / R scripts / shell scripts / docs / papers / images / videos into a queryable knowledge graph. Works across Claude Code, Codex, OpenCode, Cursor, Gemini CLI.
+**What it does**: AI coding skill that turns codebases / SQL schemas / R scripts / shell scripts / docs / papers / images / videos into a queryable knowledge graph. Works across Claude Code, Codex, OpenCode, Grok Build, Gemini CLI.
 **Audience**: engineers / researchers analyzing large codebases, tracking cross-file references, or asking questions across "app code + DB schema + infra" together.
 **Notes**: cross-cutting tool — fits both dev collaboration (understanding existing codebases) and research workflow (turning any artifact into a graph). When stuck on a big codebase, use graphify to extract structure, then feed it back to Claude for reasoning.
 
@@ -542,9 +549,10 @@ Collaboration tools may create issues, update PRs, or send messages; keep human 
 **Audience**: people running coding agents on large or unfamiliar repos who want fast orientation and lower token use.
 **Notes**: re-index after big edits, since the graph can go stale; treat its answers as a fast first pass and verify load-bearing claims (who-calls-X / is-this-dead) against the actual code.
 
+</details>
+
 ---
 
-</details>
 ## 6. Databases
 
 Give database tools a read-only account first, limit the schema, and grant query and write access separately.
@@ -672,10 +680,11 @@ Give database tools a read-only account first, limit the schema, and grant query
 **Audience**: teams on AWS who want agents to query / operate their cloud.
 **Notes**: officially maintained by AWS; uses your existing AWS login (CLI profiles / IAM roles), no separate token to manage.
 
+</details>
+
 ---
 
-</details>
-## 7. Browser Automation / Web Scraping
+## 7. Browser automation / web scraping
 
 Browser tools act on real websites; set extra limits for logins, payments, publishing, and file downloads.
 
@@ -744,9 +753,10 @@ Browser tools act on real websites; set extra limits for logins, payments, publi
 **Audience**: people whose local browser automation is too heavy / who need parallel cloud sessions.
 **Notes**: commercial service (free tier exists); complementary to Playwright MCP (local vs cloud).
 
+</details>
+
 ---
 
-</details>
 ## 8. Design (Figma / Excalidraw)
 
 Design tools may change real assets; copy a test file first, then let the Agent edit it.
@@ -780,7 +790,7 @@ Design tools may change real assets; copy a test file first, then let the Agent 
 
 </div>
 
-**What it does**: feed Figma layout info to coding agents — read design files, expose component structure, let Cursor / Claude Code generate matching React components.
+**What it does**: feed Figma layout info to coding agents — read design files, expose component structure, let Grok Build (formerly Cursor) / Claude Code generate matching React components.
 **Audience**: front-end devs going from Figma designs to component code.
 **Notes**: requires a Figma access token. Start with a test file and least privilege while checking whether it fits your design-to-code workflow.
 
@@ -790,7 +800,7 @@ Design tools may change real assets; copy a test file first, then let the Agent 
 
 | Field | Value |
 |:---|:---|
-| License | NOASSERTION |
+| License | MIT (stated in the README; no LICENSE file) |
 | Rating | ⭐⭐⭐⭐⭐ (**Excalidraw official**) |
 
 </div>
@@ -829,10 +839,11 @@ Design tools may change real assets; copy a test file first, then let the Agent 
 **Audience**: developers using AI to generate UI / mockups / visual designs but getting generic results; front-end + AI workflows.
 **Notes**: not an MCP server or Skill bundle — it's a **design language** reference. Feed AI the higher-quality design vocabulary and it produces better output.
 
+</details>
+
 ---
 
-</details>
-## 9. Monitoring / Observability
+## 9. Monitoring / observability
 
 Observability tools can see traces and logs; do not send secrets, personal data, or full customer content to them directly.
 
@@ -886,10 +897,11 @@ The license restricts Competing Use; it is not a blanket current Apache-2.0 lice
 **Audience**: Datadog users while there's no official Datadog MCP yet.
 **Notes**: likely to be replaced once Datadog ships an official MCP.
 
+</details>
+
 ---
 
-</details>
-## 10. Media / Streaming (YouTube / Spotify)
+## 10. Media / streaming (YouTube / Spotify)
 
 Media tools are often limited by account, region, copyright, and API quotas; check the terms of service first.
 
@@ -941,10 +953,11 @@ Media tools are often limited by account, region, copyright, and API quotas; che
 **Audience**: YouTube creators automating channel management.
 **Notes**: requires YouTube Data API key + OAuth.
 
+</details>
+
 ---
 
-</details>
-## 11. Chinese-language Ecosystem
+## 11. Chinese-language ecosystem
 
 Chinese-community projects meet local platform and language needs; check recent maintenance and the license, even for small projects.
 
@@ -1118,10 +1131,12 @@ Chinese-community projects meet local platform and language needs; check recent 
 **Audience**: Chinese developers evaluating domestic open agentic models, or who need weights under a permissive license (Apache-2.0).
 **Notes**: zai-org is Zhipu's open-source org; use the official repo and its Hugging Face organization page as the current entry points for the series and its weights.
 
----
-
 </details>
-## 12. Other Common (Cloudflare / Stripe…)
+
+---
+<a id="12-other-common-cloudflare--stripe"></a>
+
+## 12. Other common tools (Cloudflare / Stripe…)
 
 This group spans many services; choose by task, and do not install them all at once just because they are 'common'.
 
@@ -1174,6 +1189,7 @@ This group spans many services; choose by task, and do not install them all at o
 **Notes**: provides MCP servers + Python / TypeScript SDKs; connect to Claude Code via MCP. A "tool aggregator" (compare with n8n / Zapier for automation).
 
 <a id="vercel-skills"></a>
+
 ### [Vercel Skills](https://github.com/vercel-labs/skills) ⭐⭐⭐⭐
 
 <div align="center" markdown="1">
@@ -1284,8 +1300,12 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 <small>Contributor tested v0.0.165 · 2026-11-25 UTC. License and documentation checked · 2026-12-07 UTC.</small>
 
 </details>
+
+---
+
 <a id="13-research-workflow-skills-academic--paper--literature"></a>
-## 13. Research Workflow Skills (academic / paper / lit)
+
+## 13. Research workflow Skills (academic / paper / lit)
 
 Research Skills can organize literature and writing workflows; the researcher remains responsible for citations, source data, and academic integrity.
 
@@ -1307,7 +1327,7 @@ Research Skills can organize literature and writing workflows; the researcher re
 
 **What it does**: Uses a set of research Skills to cover literature triage, research design, project context, manuscript writing, and multi-AI delegation, distributed through a marketplace.
 **Audience**: grad students / postdocs wanting a complete "research workflow" skill set in one drop.
-**Notes**: marketplace format, aligns with the plugin/marketplace concept taught in Stage 5.4.
+**Notes**: marketplace format, aligns with the plugin/marketplace concept taught in 5.4 of B4.
 
 ### [WenyuChiou/academic-writing-skills](https://github.com/WenyuChiou/academic-writing-skills) ⭐⭐⭐
 
@@ -1354,35 +1374,36 @@ Research Skills can organize literature and writing workflows; the researcher re
 **Audience**: researchers using Zotero, Obsidian, and Gemini Notebook (formerly NotebookLM) together.
 **Notes**: complementary to single-tool MCPs (mcp-obsidian, notion-mcp, etc.) — this is a hub that integrates multiple tools.
 
----
-
 </details>
-## 14. Multi-LLM Delegation Skills
+
+---
+<a id="14-multi-llm-delegation-skills"></a>
+
+## 14. Skills that hand work to other models
 
 Delegation tools need clear files, budgets, acceptance checks, and stop conditions. A second model does not automatically make an answer correct.
 
 <details markdown="1">
 <summary>Expand selected entries for category 14</summary>
 
-> ⚠️ **Maintainer's own projects**: these delegation skills come from the maintainer's daily workflow. Inclusion depends on whether each entry can bound responsibility, inputs, outputs, and acceptance—not popularity. Multi-LLM tools change quickly; evaluate them with the production framework in Stage 7.
+> ⚠️ **Maintainer's own projects**: these delegation skills come from the maintainer's daily workflow. Inclusion depends on whether each entry can bound responsibility, inputs, outputs, and acceptance—not popularity. Multi-LLM tools change quickly; evaluate them with the production framework in C4.
 
 <!-- not-an-entry -->
+
 ### How delegation skills compose
 
-The skills below can work together, but each one needs a clear task boundary and acceptance check:
-
-![Claude + 3 delegate skills — division of labor](../resources/diagrams/multi-llm-delegation-composition.en.png)
+The skills below can work together, but each one needs a clear task boundary and acceptance check. One plans and writes the brief, one follows it, and one checks the result against the checklist. If an item fails, it goes back. To practice the checking step, [ask a second agent to find the mistake](../stages/review-and-trim.en.md#review).
 
 Do not turn model names into permanent job titles. First check the current models, tools, and costs; then assign **design / review, implementation, and long-form synthesis** to the suitable executors. Use the same acceptance criteria for the final result.
 
-### [WenyuChiou/codex-delegate](https://github.com/WenyuChiou/codex-delegate) ⭐⭐⭐⭐⭐
+### [WenyuChiou/codex-delegate](https://github.com/WenyuChiou/codex-delegate) ⭐⭐⭐⭐
 
 <div align="center" markdown="1">
 
 | Field | Value |
 |:---|:---|
 | License | MIT |
-| Rating | ⭐⭐⭐⭐⭐ |
+| Rating | ⭐⭐⭐⭐ |
 
 </div>
 
@@ -1422,12 +1443,13 @@ Do not turn model names into permanent job titles. First check the current model
 
 **What it does**: Claude Code marketplace for multi-agent collaboration — task splitter, output reconciler, adversarial debate, shared memory, acceptance gate.
 **Audience**: people coordinating multiple delegates who want to see one way of packaging multi-agent coordination into a marketplace.
-**Notes**: **experimental** — don't treat this as a framework ready for production use. It's the maintainer's own setup made public as a reference. For multi-agent frameworks built for production, see LangGraph / Microsoft Agent Framework / CrewAI in Stage 7.
+**Notes**: **experimental** — don't treat this as a framework ready for production use. It's the maintainer's own setup made public as a reference. For multi-agent frameworks built for production, see LangGraph / Microsoft Agent Framework / CrewAI in C4.
+
+</details>
 
 ---
 
-</details>
-## 15. Finance / Trading Agents
+## 15. Finance / trading agents
 
 Finance tools may touch real assets and high-risk decisions; this catalog only offers research entry points and is not investment advice.
 
@@ -1463,13 +1485,14 @@ Finance tools may touch real assets and high-risk decisions; this catalog only o
 </div>
 
 **What it does**: a multi-role AI hedge-fund simulation where bull / bear / fundamentals / technicals / risk agents collaborate to produce trade recommendations.
-**Audience**: Stage 7 multi-agent learners wanting a complete application example; people interested in the agent × finance crossover.
+**Audience**: C4 multi-agent learners wanting a complete application example; people interested in the agent × finance crossover.
 **Notes**: MIT-licensed; same caveat as above. **Simulation only — not investment advice.**
+
+</details>
 
 ---
 
-</details>
-## 16. Web Search / Retrieval
+## 16. Web search / retrieval
 
 Search tools send your queries to outside services; think about sensitive terms, quotas, and source quality first.
 
@@ -1506,8 +1529,6 @@ Search tools send your queries to outside services; think about sensitive terms,
 **Audience**: beginners who want an Agent to search the web and then verify the source content separately.
 **Notes**: requires a Tavily API key. Plans and quotas can change; check the current official documentation.
 
----
-
 ### [last30days](https://github.com/mvanhorn/last30days-skill) ⭐⭐⭐
 
 <div align="center" markdown="1">
@@ -1524,7 +1545,10 @@ Search tools send your queries to outside services; think about sensitive terms,
 **Notes**: Practise with a public topic. Start with the [v4.6.0 configuration guide](https://github.com/mvanhorn/last30days-skill/blob/64b1f006f800640022ce07f51de5ce56aad34b76/CONFIGURATION.md). In a clean environment, select only Hacker News and GitHub and disable browser cookies. Both sources receive your query. Check what the original links say before trusting popular results.<br><small>Tested 2026-11-25 in a Python 3.12 container with no keys or logins. A public search for “Python 3.15” returned 6 Hacker News and 2 GitHub results.</small>
 
 </details>
-## 17. Security / MCP Governance
+
+---
+
+## 17. Security / MCP governance
 
 Security governance tools narrow an Agent's permissions and execution scope; build your own threat model before relying on them in production.
 
@@ -1591,7 +1615,11 @@ Security governance tools narrow an Agent's permissions and execution scope; bui
 **Audience**: people who want a sandbox without installing a whole container runtime for it.
 **Notes**: Rust project, maintained by the team behind Sigstore. Going container-free is the main trade against OpenShell: faster to start, but the isolation is only as strong as what the OS provides.
 
-## What's not here?
+</details>
+
+---
+
+## What’s not here?
 
 If your integration isn't above, check these catalogs first:
 
@@ -1620,4 +1648,3 @@ Not an SLA — just "do what you can" guidance:
 - Define the reader's task and safety boundary before opening a new category, then add verifiable official or high-quality community entries.
 - Apply the same rule to Chinese-community tools: a newly added third-party GitHub repo needs at least 1,000 stars, plus checks for learning value, maintenance, licensing, and permissions. Official documentation, standards, and irreplaceable canonical sources are exempt.
 - Make each step clear to beginners. Keep the technical terms, limits and sources accurate.
-</details>

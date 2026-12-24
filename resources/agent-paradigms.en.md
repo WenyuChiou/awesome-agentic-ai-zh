@@ -2,13 +2,13 @@
 
 # How to classify Agent tools: identity, surface, and deployment
 
-> [← Back to the main README](../README.en.md)
+> [← Back to the main route](../README.en.md) · Optional: read it before you pick a tool in B1 or a framework in C3
 
 <!-- freshness: canonical=resources/agent-paradigms.md; verified_on=2026-12-16; scope=tool-identity,surfaces,deployment,security,project-status; max_age_days=90 -->
 
 If you open an assistant on your computer, do your files stay there? Check what the assistant can read and where it sends the question.
 
-## 📌 First, separate three axes
+## 🧭 First, separate three axes
 
 <div align="center" markdown="1">
 
@@ -20,7 +20,7 @@ If you open an assistant on your computer, do your files stay there? Check what 
 
 </div>
 
-Moving from a terminal to an editor changes the **interface (Surface)**. Switching from a cloud model to a local one changes the **Deployment**. The assistant’s main job, its **Identity**, is still to help you write code.
+Moving from a terminal to an editor changes the **Surface**. Switching from a cloud model to a local one changes the **Deployment**. The **Identity** stays the same: it still helps you write code.
 
 ## 🎯 What you will learn
 
@@ -45,7 +45,7 @@ Moving from a terminal to an editor changes the **interface (Surface)**. Switchi
 
 Read the examples along the bottom. OpenCode or Pi can edit files. You can route requests through OpenRouter or run a model locally with Ollama. Check which model your assistant actually calls.
 
-![Read left to right to identify the job, the interface and where the program and model run.](diagrams/agent-tool-axes.en.png)
+![Ask three things about a new tool. What does it do, where do you use it, and where does it run? Below, OpenCode and Pi edit files, OpenRouter routes requests and Ollama runs models locally.](diagrams/agent-tool-axes.en.png)
 
 ## 🧭 Where common tools fit
 
@@ -58,7 +58,7 @@ Read the examples along the bottom. OpenCode or Pi can edit files. You can route
 | [OpenRouter](https://openrouter.ai/docs/faq) | Router | API | Managed cloud service | It does not read files or run commands |
 | [Ollama](https://ollama.com/) | Local Runtime | CLI, API | Your computer, your server or [Ollama Cloud](https://docs.ollama.com/cloud) | Cloud models process requests remotely. Check the model and connection settings before using private data. |
 | [Aider](https://aider.chat/docs/) | Coding Agent/pair programmer | Terminal | Local | Read its Git auto-commit and `--no-verify` behavior first |
-| [goose](https://block.github.io/goose/) | Coding/general Agent | CLI, desktop, API | Local | Review extension permissions separately |
+| [goose](https://goose-docs.ai/) | Coding/general Agent | CLI, desktop, API | Local | Review extension permissions separately |
 | [Hermes Agent](https://github.com/NousResearch/hermes-agent) | Agent runtime + Chat Gateway | CLI, messaging | Local or your own host | A chat entry point does not guarantee 24/7 service, safety, or zero maintenance |
 | [OpenClaw](https://github.com/openclaw/openclaw) | Self-hostable Agent/assistant platform | Web, chat, or CLI, depending on deployment | Local, cloud, or edge | Edge deployment does not remove network, tool, or data-exfiltration risks |
 
@@ -66,10 +66,10 @@ Read the examples along the bottom. OpenCode or Pi can edit files. You can route
 
 ## 📚 Required reading
 
-1. [CLI Agents guide](cli-agents-guide.en.md): compare sign-in, Providers, Sandboxes, project rules, and permissions.
-2. [Stage 4: Workflow Graphs & Agent Frameworks](../stages/04-agent-frameworks.en.md): learn Frameworks and Workflow Graphs.
-3. [Stage 5: Claude Code Ecosystem](../stages/05-claude-code-ecosystem.en.md): learn Skills, MCP, Hooks, and Subagents.
-4. [Stage 7: Agent Production Engineering](../stages/07-multi-agent-production.en.md): learn Harnesses, Loops, Graphs, system-wide Eval, and production boundaries.
+1. [CLI agents guide](cli-agents-guide.en.md): compare sign-in, Providers, Sandboxes, project rules, and permissions.
+2. [C3: Workflow Graphs & Agent Frameworks](../stages/04-agent-frameworks.en.md): learn Frameworks and Workflow Graphs.
+3. [B4: Connect a tool](../stages/05-claude-code-ecosystem.en.md): learn Skills, MCP, Hooks, and Subagents.
+4. [C4: Agent Production Engineering](../stages/07-multi-agent-production.en.md): learn Harnesses, Loops, Graphs, system-wide Eval, and production boundaries.
 
 ## 🪜 A three-step choice
 
@@ -80,26 +80,27 @@ Read the examples along the bottom. OpenCode or Pi can edit files. You can route
 <details markdown="1">
 <summary>Expand four everyday scenarios and their safety boundaries</summary>
 
-### Build one small feature
+<a id="build-one-small-feature"></a>**Build one small feature**
 
 Use a Coding Agent/Harness in a demo branch. Ask it to state a plan, edit one file, run tests, and show the diff. The model may come from a Provider API or run locally through Ollama.
 
-### Try several Providers through one API account
+<a id="try-several-providers-through-one-api-account"></a>**Try several Providers through one API account**
 
 The Coding Agent still controls files and commands. OpenRouter only forwards model requests. Review their billing, data policies, and permissions separately.
 
-### Receive a routine summary on your phone
+<a id="receive-a-routine-summary-on-your-phone"></a>**Receive a routine summary on your phone**
 
 Tools such as Hermes Agent can attach a Messaging Gateway. You still manage host updates, secrets, allowed tools, retry behavior, and messaging-platform permissions.
 
-### Process sensitive data on an edge device
+<a id="process-sensitive-data-on-an-edge-device"></a>**Process sensitive data on an edge device**
 
 A local model can reduce the need to send Prompts to an external Provider. But an Agent with network, tool, or broad folder access can still move data elsewhere. Use firewall rules, a container or VM, least privilege, fake-data tests, and human review.
 
 </details>
 
 <a id="subagent--spawning-an-agent-inside-an-agent-runtime"></a>
-## Subagent — how does one assistant delegate to another?
+<a id="subagent--how-does-one-assistant-delegate-to-another"></a>
+## 🤝 Subagent — how does one assistant delegate to another?
 
 A **Subagent** is an isolated worker that receives one small part of a task from the main Agent. It describes how work is divided, not where a product runs.
 
@@ -114,14 +115,14 @@ A **Subagent** is an isolated worker that receives one small part of a task from
 
 For either path, give the Subagent a precise scope, output format, budget, stop condition, and verification method. The main Agent must still read the result. “Used multiple Agents” is not evidence of correctness.
 
-Continue with [Stage 5 Subagents](../stages/05-claude-code-ecosystem.en.md) and the [copy-ready Subagent Cookbook](subagent-cookbook.en.md).
+Continue with [B4 Subagents](../stages/05-claude-code-ecosystem.en.md) and the [Subagent cookbook](subagent-cookbook.en.md).
 
-## 🎯 Curated Projects and learning resources
+## 🎯 Curated projects and learning resources
 
 Stars are this learning map's reading priority. They are not GitHub stars or an overall tool ranking.
 
 <table align="center">
-<thead><tr><th>Group</th><th>Project/resource</th><th>Learn this</th><th>Limit</th><th>Rating</th></tr></thead>
+<thead><tr><th scope="col">Group</th><th scope="col">Project/resource</th><th scope="col">Learn this</th><th scope="col">Limit</th><th scope="col">Rating</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Coding Agent/Harness</th><td><a href="https://github.com/anomalyco/opencode">opencode</a></td><td>Provider switching, rules, Skills, and permissions</td><td>Model and Sandbox still need separate choices</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/earendil-works/pi">pi</a></td><td>Small core, extensions, SDK, and RPC</td><td>No built-in Sandbox</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>

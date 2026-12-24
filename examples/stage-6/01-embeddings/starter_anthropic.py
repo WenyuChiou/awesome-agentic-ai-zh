@@ -1,6 +1,6 @@
-"""Stage 6 練習 1：用 OpenAI 的文字向量和本機結果比較。
+"""C2 練習 1：用 OpenAI 的文字向量和本機結果比較。
 
-這是選用的 Path B。先安裝 requirements.txt 的套件，將 OpenAI 金鑰設為
+這是選用的雲端版。先安裝 requirements.txt 的套件，將 OpenAI 金鑰設為
 環境變數 OPENAI_API_KEY，再執行 python starter_anthropic.py。
 text-embedding-3-small 按輸入 token 數計費。
 """
@@ -54,5 +54,5 @@ if __name__ == "__main__":
     # === 自我驗證 ===
     assert len(results) == 5, f"預期 5 筆結果、得到 {len(results)}"
     assert results[0]["similarity"] >= results[-1]["similarity"], "結果應由相似到不相似排序"
-    print("\n✅ 練習 1 (Path B cloud) 通過 — OpenAI embeddings 回傳正常")
+    print("\n✅ 練習 1（雲端版）通過 — OpenAI embeddings 回傳正常")
     print("   對照本機版本（starter.py）、看 ranking 差異")

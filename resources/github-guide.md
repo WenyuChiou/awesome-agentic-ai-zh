@@ -1,11 +1,13 @@
-# 看懂 GitHub 專案頁，和別人一起改文件
+# 開源專案入門
 
 > **繁體中文** | [简体中文](./github-guide.zh-Hans.md) | [English](./github-guide.en.md)
+
+看懂專案頁，再和別人一起改文件。
 
 <a id="find-a-project"></a>
 <a id="-怎麼找現成的開源工具"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" alt=""> 選修：點開推薦的工具，怎麼看它適不適合我？
+## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> 選修：點開推薦的工具，怎麼看它適不適合我？
 
 **GitHub** 是大家分享程式和教材的網站。看公開專案不用註冊。
 
@@ -15,13 +17,13 @@
 
 <a id="share-changes"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/branches.webp" width="28" height="28" alt=""> 選修：和別人一起改文件
+## <img class="course-symbol" src="../resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> 選修：和別人一起改文件
 
 發現錯字？看看在哪裡可以告訴作者，或自己動手修改。
 
 <div class="reader-core-terms" role="region" tabindex="0" aria-label="GitHub 協作名詞">
 <table align="center">
-  <thead><tr><th scope="col">先處理什麼</th><th scope="col">正式核心詞</th><th scope="col">白話說法</th><th scope="col">本章用途與技術界線</th></tr></thead>
+  <thead><tr><th scope="col">先處理什麼</th><th scope="col">正式核心詞</th><th scope="col">白話說法</th><th scope="col">這裡怎麼用</th></tr></thead>
   <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">看懂專案</th><td><strong>README</strong></td><td>介紹專案的用途和開始使用的方法。</td><td>找免寫程式的路線。</td></tr>
     <tr><td><strong>License</strong></td><td>列出使用、修改和分享作品的條件。</td><td>公開不一定等於開源。</td></tr>
@@ -29,7 +31,7 @@
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">一起修改</th><td><strong>Branch</strong></td><td>分支讓你另外修改，不會直接改到主線。</td><td>在自己的分支上改錯字。</td></tr>
-    <tr><td><strong>Commit</strong></td><td>記下選定的修改、作者、時間、說明和編號。</td><td>存檔後還要提交。</td></tr>
+    <tr><td><strong>Commit</strong></td><td>記下選定的修改、作者、時間、說明和編號。</td><td>按儲存後還要提交。</td></tr>
     <tr><td><strong>Push</strong></td><td>把電腦上的版本紀錄上傳到遠端分支。</td><td>上傳不會自動合併。</td></tr>
     <tr><td><strong>Pull Request（PR）</strong></td><td>請別人看過你的修改，再決定是否接受。</td><td>可以先討論。</td></tr>
     <tr><td><strong>Merge</strong></td><td>把一條分支的修改合進另一條分支。</td><td>例如合進主分支 main。</td></tr>
@@ -39,14 +41,16 @@
 
 在 **History（版本歷史）** 找到一筆 Commit，點開看 **Diff（差異）**，就知道哪幾行改了。作者名稱無法證明身分。
 
-![本機提交 → 上傳分支 → 提出 PR → 合併](diagrams/github-change-flow.png)
+![先在電腦開分支（Branch），記下修改（Commit），再上傳（Push）到 GitHub。請人看過修改（PR）才合併（Merge），最後把更新拿回電腦（Pull）。](diagrams/github-change-flow.png)
 
 想繼續查閱，可看 [GitHub 官方入門](https://docs.github.com/en/get-started/using-github/hello-world)、[授權說明](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)與 [Git 版本歷史](https://git-scm.com/book/en/v2/Git-Basics-Viewing-the-Commit-History)。
 
 ### 把改好的文件放上 GitHub
 
+圖上是五個重點，這裡拆成七步。
+
 1. <strong>Branch（分支）</strong>　先建立自己的分支，這樣改錯字時就不會動到 `main`。
-2. <strong>修改與存檔</strong>：改好文件，存檔並檢查。
+2. <strong>修改與儲存</strong>：改好文件，按儲存並檢查。
 3. <strong>git add／Staging Area（暫存區）</strong>：選出這次要記錄的修改。
 4. <strong>Commit（版本紀錄）</strong>：在電腦留下一筆修改紀錄。
 5. <strong>Push（上傳）</strong>：把版本送到 GitHub 的分支。
@@ -56,7 +60,7 @@
 <details markdown="1">
 <summary>想自己試一次？看指令</summary>
 
-先在自己的[練習專案](https://docs.github.com/en/get-started/using-github/hello-world)操作，照[設定指南](https://docs.github.com/en/get-started/git-basics/set-up-git)裝好 Git 並連上 GitHub。
+先在自己的[練習專案](https://docs.github.com/en/get-started/using-github/hello-world)操作，照 [GitHub 官方的說明](https://docs.github.com/en/get-started/git-basics/set-up-git)裝好 Git 並連上 GitHub。
 
 <strong>Clone（複製專案）</strong>：把檔案與版本歷史下載到電腦，見[官方步驟](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository)。
 
@@ -66,7 +70,7 @@
 git switch -c docs/my-first-update
 ```
 
-開好分支後，修改 `README.md` 並存檔，再依序執行：
+開好分支後，修改 `README.md` 並儲存，再依序執行：
 
 ```bash
 git status
@@ -81,7 +85,7 @@ git commit -m "docs: clarify the introduction"
 git push -u origin docs/my-first-update
 ```
 
-到 GitHub 開 PR：來源選 `docs/my-first-update`，目標選 `main`。<strong>Review（審查）</strong>就是檢查修改。自己的練習專案可自行檢查；合作專案依它的批准規則。
+到 GitHub 開 PR：來源選 `docs/my-first-update`，目標選 `main`。<strong>Review（審查）</strong>就是檢查修改。自己的練習專案可自行檢查；合作專案依它的核准規則。
 
 PR 合併後，用 `git status` 確認沒有未提交的修改，再執行：
 
@@ -143,7 +147,7 @@ git pull --ff-only
 
 <a id="-精選學習資源"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" alt=""> 精選學習資源
+## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> 精選學習資源
 
 星星表示建議閱讀順序。⭐⭐⭐⭐⭐ 必讀、⭐⭐⭐⭐ 推薦、⭐⭐⭐ 備查。
 
@@ -159,6 +163,7 @@ git pull --ff-only
 
 <small>學習資源查核：2026-08-27 UTC</small>
 
-## 下一步
+<a id="下一步"></a>
+## 🚀 下一步
 
-想自己查資料？試試[用 Python 查 GitHub 帳號的追蹤者人數](first-python.md#first-local-exercise)。也可以[回到 Stage 0](../stages/00-foundations.md)，或到 [Stage 3](../stages/03-tool-use-and-hello-agent.md) 看助手怎麼使用天氣工具。
+想自己查資料？試試[用 Python 查 GitHub 帳號的追蹤者人數](first-python.md#first-local-exercise)。也可以[回到 Stage 0](../stages/00-foundations.md)，或到 [C1](../stages/03-tool-use-and-hello-agent.md) 看助手怎麼使用天氣工具。

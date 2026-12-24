@@ -1,12 +1,12 @@
-"""Stage 6 練習 5：Long-term memory — Path A（Ollama + ChromaDB、$0）。
+"""C2 練習 5：記住一項偏好 — 本機版（Ollama + ChromaDB、$0）。
 
 Agent 跨多輪對話記得事情。實作：每輪結束、把使用者說過的「事實」存進 vector store；
 下一輪先 retrieve 相關 memory、塞進 prompt。
 
 跑法：
     pip install -r requirements.txt
+    ollama serve             # 另開一個終端機執行，視窗保持開著
     ollama pull qwen2.5:3b
-    ollama serve
     python starter.py
 
 驗證：

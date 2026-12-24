@@ -23,7 +23,7 @@ def visible_text(text: str) -> str:
 def test_duet_access_and_memory_limits_are_visible(locale: str) -> None:
     text = (ROOT / f"branches/for-everyday-users{locale}.md").read_text(encoding="utf-8")
     visible = visible_text(text)
-    row = next(row for row in re.findall(r"<tr>.*?</tr>", visible, re.S) if DUET in row)
+    row = next(row for row in re.findall(r"<tr>.*?</tr>", visible, re.S) if DUET in row and "⭐" in row)
     assert "Claude Duet" in row and row.count("⭐") == 3
     assert all(token in row for token in ("Pro", "Max", "Ultra", "Team", "Enterprise"))
     assert 'rowspan="8"' in visible
@@ -31,7 +31,7 @@ def test_duet_access_and_memory_limits_are_visible(locale: str) -> None:
     assert "2026-10-16 UTC" in visible  # Do not redate unchecked products.
     phrases = {
         "": ("台灣", "記憶不會自動刪除"),
-        ".en": ("Taiwan", "does not automatically delete memory"),
+        ".en": ("Taiwan", "Disconnecting an app doesn’t delete memory"),
         ".zh-Hans": ("台湾", "记忆不会自动删除"),
     }[locale]
     assert all(phrase in visible for phrase in phrases)
@@ -44,8 +44,18 @@ def test_connector_questions_precede_first_connector_action(locale: str) -> None
     block = re.search(r'<!-- connector-safety:start -->(.*?)<!-- connector-safety:end -->', visible, re.S)
     assert block is not None
     assert len(re.findall(r"^\d\. ", block[1], re.M)) == 4
-    assert block.start() < visible.index('<table align="center">')
-    assert "Approval Gate" in block[1]
+    # The term table above the questions pairs this name with "Approval Gate".
+    gate = {"": "人工核准關卡", ".en": "Approval Gate", ".zh-Hans": "人工批准关卡"}[locale]
+    assert f"**{gate}**" in block[1]
+    assert visible.index("Approval Gate") < block.start()
+    # The four questions come before any link that opens a connector, and before the optional try-out.
+    assert "https://" not in visible[: block.start()]
+    try_out = {"": "選做：真的連一次行事曆", ".en": "Optional: try a real connection", ".zh-Hans": "选做：真的连一次日历"}[locale]
+    assert text.index("<!-- connector-safety:end -->") < text.index(f"<summary>{try_out}</summary>")
+    # The practice prompt above them runs without any connected account.
+    practice = visible[visible.index('<a id="agent-permissions"></a>') : block.start()]
+    stay_offline = {"": "**先不要連帳號。**", ".en": "**Don’t connect an account yet.**", ".zh-Hans": "**先不要连账号。**"}[locale]
+    assert practice.index(stay_offline) < practice.index("```text")
 
 
 @pytest.mark.parametrize("locale", LOCALES)

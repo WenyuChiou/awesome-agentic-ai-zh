@@ -1,0 +1,6 @@
+# Practice kits must have the same bytes on Windows, macOS and Linux.
+examples/shopping-list/** text eol=lf
+*.zip binary
+examples/capstone/quotation-review/materials/**/*.txt text eol=lf
+examples/capstone/quotation-review/materials/**/*.html text eol=lf
+examples/capstone/quotation-review/materials/**/*.csv text eol=lf

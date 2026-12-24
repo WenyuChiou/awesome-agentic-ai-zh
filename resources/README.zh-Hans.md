@@ -4,7 +4,7 @@
   <a href="./README.md">繁體中文</a> | <strong>简体中文</strong> | <a href="./README.en.md">English</a>
 </div>
 
-想用平常的聊天窗口试试看？从海报提醒开始就好。想自己写代码，再看 Python 示例。
+想用平常的聊天窗口试试看？从 A1 写一则提醒开始就好。想自己写代码，再看 Python 示例。
 
 ## 🧭 你现在卡在哪里？
 
@@ -12,7 +12,7 @@
 <table align="center">
 <thead><tr><th scope="col">你想做什么</th><th scope="col">从这里开始</th></tr></thead>
 <tbody>
-<tr><td align="left">试用助手</td><td align="left"><a href="../tracks/cli/A1-cli-intro.zh-Hans.md">A1 改海报提醒</a></td></tr>
+<tr><td align="left">试用助手</td><td align="left"><a href="../branches/for-everyday-users.zh-Hans.md#reminder-practice">A1 写一则提醒</a></td></tr>
 <tr><td align="left">认识智能体</td><td align="left"><a href="../stages/00-foundations.zh-Hans.md">Stage 0 入门</a></td></tr>
 <tr><td align="left">让助手教我</td><td align="left"><a href="study-plan.zh-Hans.md">用食谱练习</a></td></tr>
 <tr><td align="left">挑一门课</td><td align="left"><a href="courses.zh-Hans.md">比较课程</a></td></tr>
@@ -41,8 +41,8 @@
 <table align="center">
 <thead><tr><th scope="col">分类</th><th scope="col">教材</th><th scope="col">你可以学到什么</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">入门</th><td align="left"><a href="study-plan.zh-Hans.md">学习计划</a></td><td align="left">用番茄炒蛋的例子，请助手一步步教你。</td></tr>
-<tr><td align="left"><a href="glossary.zh-Hans.md">名词表</a></td><td align="left">查一个看不懂的词，回原章看例子。</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">入门</th><td align="left"><a href="study-plan.zh-Hans.md">请 AI 陪你练</a></td><td align="left">用番茄炒蛋的例子，请助手一步步教你。</td></tr>
+<tr><td align="left"><a href="glossary.zh-Hans.md">术语表</a></td><td align="left">查一个看不懂的词，回原章看例子。</td></tr>
 <tr><td align="left"><a href="courses.zh-Hans.md">课程地图</a></td><td align="left">比较上课条件、费用和证书。</td></tr>
 <tr><td align="left"><a href="setup-guide.zh-Hans.md">环境设置</a></td><td align="left">选择网页版、桌面应用或配置开发工具。</td></tr>
 </tbody>
@@ -58,9 +58,9 @@
 <tr><td align="left"><a href="agent-memory.zh-Hans.md">记忆</a></td><td align="left">决定哪些信息下次可以沿用、哪些该删掉。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">开发</th><td align="left"><a href="agent-paradigms.zh-Hans.md">运行环境</a></td><td align="left">比较在自己电脑和云端运行任务的差别。</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">开发</th><td align="left"><a href="agent-paradigms.zh-Hans.md">工具怎么分</a></td><td align="left">看一个工具能做什么、在哪里用、在哪里执行。</td></tr>
 <tr><td align="left"><a href="schema-design-cheatsheet.zh-Hans.md">工具说明</a></td><td align="left">助手选错工具时，检查名称、用途和输入。</td></tr>
-<tr><td align="left"><a href="subagent-cookbook.zh-Hans.md">分工示例</a></td><td align="left">试着把一项小任务交给子代理（Subagent）。</td></tr>
+<tr><td align="left"><a href="subagent-cookbook.zh-Hans.md">分工示例</a></td><td align="left">试着把一项小任务交给子助手（Subagent）。</td></tr>
 <tr><td align="left"><a href="subagent-advanced.zh-Hans.md">进阶分工</a></td><td align="left">两个助手重复做同一件事时，重新划分工作。</td></tr>
 </tbody>
 <tbody>
@@ -72,21 +72,16 @@
 ## 🔁 看完要回哪里？
 
 - 想先弄懂原理，从 [Stage 0](../stages/00-foundations.zh-Hans.md) 开始。
-- 用现成助手，从 [A1 改一行提醒](../tracks/cli/A1-cli-intro.zh-Hans.md) 开始。
-- 想自己做 Agent，到 [Stage 3 接上第一个工具](../stages/03-tool-use-and-hello-agent.zh-Hans.md)。
+- 用现成助手，从 [A1 写一则提醒](../branches/for-everyday-users.zh-Hans.md#reminder-practice)开始。
+- 请 Coding agent 改文件，到 [B1 改一行，再还原](../tracks/cli/A1-cli-intro.zh-Hans.md)。
+- 想自己做 Agent，到 [C1 接上第一个工具](../stages/03-tool-use-and-hello-agent.zh-Hans.md)。
+- 想读更完整的中文教材，挑 [Hello-Agents](https://github.com/datawhalechina/hello-agents) 的对应章节。它从基本原理讲到实战。
 - <a href="../index.zh-Hans.md#course-map">回到课程地图</a>
 
 ## ✅ 30 秒完成检查
 
 - [ ] 我选好一份教材，知道第一步要试什么。
 - [ ] 我知道怎么检查结果，也找得到下一步。
-
-<details markdown="1">
-<summary>想读更完整的中文教材？</summary>
-
-[Hello-Agents](https://github.com/datawhalechina/hello-agents) 从基本原理讲到实作。想深入某个主题时，可以挑对应的章节读。
-
-</details>
 
 <details markdown="1">
 <summary>给维护者的收录原则</summary>
@@ -100,6 +95,6 @@
 
 繁中是主版本：zh-TW 是 canonical。先用官方来源核实；找不到时明确写未知，不要猜。不要保存会不断变化的 GitHub stars、固定总数和行数。
 
-提交修改前，再核对 [MCP／Skills catalog](mcp-skills-catalog.zh-Hans.md)、[Cookbook](cookbook.zh-Hans.md)、[style guide](style-guide.zh-Hans.md) 与 [CONTRIBUTING](../CONTRIBUTING.zh-Hans.md)。
+提交修改前，再核对 [MCP／Skills 目录](mcp-skills-catalog.zh-Hans.md)、[Cookbook](cookbook.zh-Hans.md)、[写作规范](style-guide.zh-Hans.md)与 [CONTRIBUTING](../CONTRIBUTING.zh-Hans.md)。
 
 </details>

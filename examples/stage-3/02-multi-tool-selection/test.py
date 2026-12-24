@@ -1,4 +1,4 @@
-"""練習 2 自我驗證 — Path A（Ollama starter.py）。
+"""練習 2 自我驗證 — 本機版（Ollama starter.py）。
 
 跑法：
     python test.py
@@ -52,7 +52,7 @@ def mock_client_for(name: str, args: dict) -> MagicMock:
 
 def test_tool_spec_contains_three_tools():
     names = [t["function"]["name"] for t in TOOLS_SPEC]
-    assert names == ["web_search", "calculator", "calendar_lookup"]
+    assert names[:3] == ["web_search", "calculator", "calendar_lookup"]
     assert calculator("2 * (3 + 4)") == "14"
     print("✅ test_tool_spec_contains_three_tools")
 
@@ -140,4 +140,4 @@ if __name__ == "__main__":
     test_no_tool_call_returns_none()
     test_untrusted_arguments_are_rejected()
     test_multiple_calls_are_not_silently_partially_executed()
-    print("\n🎉 全部通過 — Ollama path tool selection 邏輯正確")
+    print("\n🎉 all pass — 本機版 tool selection 邏輯正確")

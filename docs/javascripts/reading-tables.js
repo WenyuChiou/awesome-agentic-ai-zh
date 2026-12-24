@@ -54,7 +54,9 @@
     const target = document.querySelector("article.md-typeset :target");
     const top = target?.getBoundingClientRect().top;
     for (const table of document.querySelectorAll("article.md-typeset table:not([class]):not([data-reading-table])")) {
-      if (!table.hasAttribute("data-model-family") && !table.closest('[class^="reader-"], [class*=" reader-"]')) {
+      // Other reader tables carry their own labels. Picker tables only have headings.
+      const reader = table.closest('[class^="reader-"], [class*=" reader-"]');
+      if (!table.hasAttribute("data-model-family") && (!reader || reader.matches(".reader-table-picker"))) {
         labelRows(table);
       }
     }

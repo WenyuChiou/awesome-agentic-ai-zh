@@ -4,30 +4,37 @@
 
 # `examples/` — small runnable exercises
 
-> [← Back to the main README](../README.en.md)
+> [← Back to the main route](../README.en.md)
 
 <!-- freshness: canonical=examples/README.md; verified_on=2026-12-16; scope=example-inventory,local-model-tags,download-sizes,sdk-entry-points; max_age_days=90 -->
 
-Once you’ve read about a concept, try it here. Pick one exercise, open its README and install only what it needs.
+Once you’ve read about a concept, try it here. Pick one exercise, open its README and install only what it needs. Comments and some printed lines in the programs are in Chinese. The English README in each folder explains them.
 
 > **Cloud example compatibility**: Examples keep the Haiku 4.5 compatibility baseline. Check the exercise budget before using the cloud; a model upgrade needs more than a new ID. Offline tests do not validate live model quality.
 
 <details markdown="1">
 <summary>What to check before switching to Haiku 5.5</summary>
 
-**Cloud example compatibility**: Existing Anthropic examples deliberately retain a **Haiku 4.5 compatibility baseline**, rather than claiming the latest or lowest-price model. Before adopting the fixed ID `claude-haiku-5-5`, follow the [Haiku 5.5 migration guide](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide); changing only the model ID is insufficient. Handle default adaptive thinking, select text using `type == "text"`, omit `temperature`/`top_p`/`top_k`, and recount tokens, output limits, and budget. Tool loops must preserve thinking blocks unchanged and keep history append-only; passing offline tests does not validate live model quality.
+**Switching to Haiku 5.5?** These examples use **Haiku 4.5** as a compatibility baseline. It is not the latest or the cheapest model. The new fixed ID is `claude-haiku-5-5`, but changing only the ID is not enough. Read the [Haiku 5.5 migration guide](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide), then change these.
+
+- It thinks first by default (adaptive thinking). Use only the content where `type == "text"` as the answer.
+- Remove `temperature`, `top_p` and `top_k`.
+- Recount tokens, the output limit and your budget.
+- In a tool loop, keep thinking blocks unchanged and only add to the history.
+
+Passing offline tests does not mean a live model answers well.
 
 </details>
 
-## 📌 First, separate five terms
+## 🧩 First, separate five terms
 
 <div align="center" markdown="1">
 
 | Core term | Plain explanation | Exact meaning |
 |:---|:---|:---|
-| **Example** | A small model already assembled | A demonstration program you can run and observe |
-| **Starter** | A model with a few pieces left for you | The smallest exercise entry point, usually `starter.py` |
-| **Path** | Different roads to the same destination | This project uses Path A, B, and C for different ways to run an exercise |
+| **Example** | A box with every piece you need | A folder with instructions, a program and tests |
+| **Starter** | The model already built inside the box | A short program you can run right away, usually `starter.py`. Run it once, then change one thing |
+| **Local / cloud version** | Two ways to run the same exercise | The local version uses a model on your computer. The cloud version uses a cloud model |
 | **Mock** | Practicing with a toy phone | A fixed fake answer used to check program logic without a real model |
 | **Live call** | Making the real phone call | A request to a local or cloud model; output, time, and cost can vary |
 
@@ -42,13 +49,14 @@ Once you’ve read about a concept, try it here. Pick one exercise, open its REA
 
 ## 📚 Required reading
 
-1. [Setup guide](../resources/setup-guide.en.md): make Python, Git, and your chosen model path work first.
-2. [Stage 1: LLM Basics](../stages/01-llm-basics.en.md): choose a model and understand cost and Context.
-3. [CLI Agents guide](../resources/cli-agents-guide.en.md): separate a Coding Agent, Router, and Local Runtime.
+1. [Setup guide](../resources/setup-guide.en.md): make Python, Git, and the model you chose work first.
+2. [Stage 1: Language Models](../stages/01-llm-basics.en.md): choose a model and understand cost and Context.
+3. [CLI agents guide](../resources/cli-agents-guide.en.md): separate a Coding Agent, Router, and Local Runtime.
 
+<a id="first-run"></a>
 ## 🛠 First run: start with a test that uses no model API
 
-Open a terminal in the repository root. Start with these three commands to run the example’s `test.py`.
+Open a terminal in the top folder of the project. Start with these three commands to run the example’s `test.py`. If you installed Python with `uv`, [create and activate the virtual environment](../resources/setup-guide.en.md#stage-3) first.
 
 ```powershell
 cd examples/stage-3/01-function-calling
@@ -58,22 +66,22 @@ python test.py
 
 A passing test shows that your code handles these fixed cases. To see how a model answers, try a live call.
 
-**Track A or B** tells you what you’re learning. **Path A or B** tells you where the model runs. On Track B you can build a tool using Ollama on your computer (Path A). To compare answers, try a cloud API (Path B).
+Most exercises run in two ways. The **local version** uses Ollama on your computer. The **cloud version** uses a cloud API. Start with the local one, then run the cloud version if you want to compare answers.
 
 <div align="center" markdown="1">
 
-| Path | Who produces the answer | First action | Best time to use it |
+| How to run it | Who produces the answer | First action | Best time to use it |
 |:---|:---|:---|:---|
-| **Path C: Mock** | A fixed fake answer | `python test.py` | First; find program errors |
-| **Path A: Ollama** | A model on your computer | Install Ollama and pull the model named by the exercise | Practice real model behavior without a provider model API bill |
-| **Path B: Anthropic** | An Anthropic cloud model | Set `ANTHROPIC_API_KEY` | Compare the same exercise with a cloud model |
+| **Offline test (Mock)** | A fixed fake answer | `python test.py` | First; find program errors |
+| **Local version: Ollama** | A model on your computer | Install Ollama and pull the model named by the exercise | Practice real model behavior without a provider model API bill |
+| **Cloud version: Anthropic** | An Anthropic cloud model | Set `ANTHROPIC_API_KEY` | Compare the same exercise with a cloud model |
 
 </div>
 
 <details markdown="1">
-<summary>Expand the full Path A/B commands, environment, and cost notes</summary>
+<summary>Expand the full local and cloud commands, environment, and cost notes</summary>
 
-### Path A: Ollama
+<a id="path-a-ollama"></a><a id="local-version-ollama"></a>**Local version: Ollama**
 
 Start Ollama. If you start the server manually, run `ollama serve` in a separate terminal and leave it open. Run these two commands in the terminal you used for the test.
 
@@ -84,7 +92,7 @@ python starter.py
 
 Local execution does not create a provider model API bill, but it still uses storage, memory, electricity, and time. Protect files, logs, and tool permissions.
 
-### Path B: Anthropic API
+<a id="path-b-anthropic-api"></a><a id="cloud-version-anthropic-api"></a>**Cloud version: Anthropic API**
 
 Check the budget first. Paste your practice key at the PowerShell prompt to keep it out of command history.
 
@@ -92,6 +100,8 @@ Check the budget first. Paste your practice key at the PowerShell prompt to keep
 $env:ANTHROPIC_API_KEY = [System.Net.NetworkCredential]::new("", (Read-Host "ANTHROPIC_API_KEY" -AsSecureString)).Password
 python starter_anthropic.py
 ```
+
+On macOS or Linux, replace the first line with `read -s ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY`, paste the key, and press Enter. Nothing shows on screen.
 
 A cloud call may use quota or create charges. Before running it, check the current official pricing/usage page and set a limit you accept. Never put a key in source code or a commit.
 
@@ -105,14 +115,14 @@ This table lists folders that actually exist. Short exercises still live directl
 
 | Stage | What this Stage teaches | Runnable folders |
 |:---|:---|:---|
-| [Stage 1](../stages/01-llm-basics.en.md) | LLM basics and error handling | `stage-1/`: 2 |
+| [Stage 1](../stages/01-llm-basics.en.md) | Language models and error handling | `stage-1/`: 2 |
 | [Stage 2](../stages/02-prompt-engineering.en.md) | Prompt design and a small evaluation loop | `stage-2/`: 1 |
-| [Stage 3](../stages/03-tool-use-and-hello-agent.en.md) | **Tool Use & Your First Agent Loop** | `stage-3/`: 6 |
-| [Stage 4](../stages/04-agent-frameworks.en.md) | **Workflow Graphs & Agent Frameworks** | `stage-4/`: 5; use a separate Python 3.11 environment for each |
-| [Stage 5](../stages/05-claude-code-ecosystem.en.md) | Claude Code ecosystem and Skills | `stage-5/`: 1; the others stay in the Stage page |
-| [Stage 6](../stages/06-memory-rag.en.md) | Embeddings, RAG, and Memory | `stage-6/`: 5 |
-| [Stage 7](../stages/07-multi-agent-production.en.md) | **Agent Production Engineering** | `stage-7/`: 6; core order is Eval → Observability → Safe Execution → Deploy |
-| [Track A1–A3](../tracks/cli/A1-cli-intro.en.md) | CLI workflows | Inline exercises; there is no `examples/track-a/` |
+| [C1](../stages/03-tool-use-and-hello-agent.en.md) | **Tool Use & Your First Agent Loop** | `stage-3/`: 6 |
+| [C3](../stages/04-agent-frameworks.en.md) | **Workflow Graphs & Agent Frameworks** | `stage-4/`: 5; use a separate Python 3.11 environment for each |
+| [B4](../stages/05-claude-code-ecosystem.en.md) | Connecting tools, Claude Code parts and Skills | `stage-5/`: 1; the others stay in the Stage page |
+| [C2](../stages/06-memory-rag.en.md) | Embeddings, RAG, and Memory | `stage-6/`: 5 |
+| [C4](../stages/07-multi-agent-production.en.md) | **Agent Production Engineering** | `stage-7/`: 6; core order is Eval → Observability → Safe Execution → Deploy |
+| [B1–B5](../tracks/cli/A1-cli-intro.en.md) | CLI workflows | Inline exercises that share one [shopping list](shopping-list/shopping-list.en.zip) |
 
 </div>
 
@@ -125,12 +135,12 @@ Start with the tag in the exercise. The table shows download sizes from Ollama�
 | Range | Default tag | Official download size | Why |
 |:---|:---|---:|:---|
 | Stages 1–2 | [`gemma4:e4b`](https://ollama.com/library/gemma4:e4b) | 9.5 GB | Chat and Prompt exercises |
-| Stages 3–6 | [`qwen2.5:3b`](https://ollama.com/library/qwen2.5:3b) | 1.9 GB | Current default for tool-use examples |
-| Stage 7 | [`qwen3.5:4b`](https://ollama.com/library/qwen3.5:4b) | 4.0 GB | Evaluation, observability, and deployment model path; `06-safe-execution` needs no model |
+| C1–C3 | [`qwen2.5:3b`](https://ollama.com/library/qwen2.5:3b) | 1.9 GB | Current default for tool-use examples |
+| C4 | [`qwen3.5:4b`](https://ollama.com/library/qwen3.5:4b) | 4.0 GB | Evaluation, observability, and deployment; `06-safe-execution` needs no model |
 
 </div>
 
-**Stage 6 starts with embeddings, retrieval and chunking.** Exercise 4 introduces answer generation. Path B in exercise 1 uses the OpenAI embeddings API. Check its key and cost instructions first.
+**C2 starts with embeddings, retrieval and chunking.** Exercise 4 introduces answer generation. The cloud version of exercise 1 uses the OpenAI embeddings API. Check its key and cost instructions first.
 
 Current models, prices, Context, and alternatives are maintained only in [Stage 1](../stages/01-llm-basics.en.md), so two pages do not tell two different stories.
 
@@ -142,10 +152,10 @@ Open that exercise's `README` first. File names change with the lesson, so a fol
 
 | Shape | Actual folder | What you will see |
 |:---|:---|:---|
-| Standard two-path | Most Python exercises | `starter.py`, `starter_anthropic.py`, two offline tests, three locale READMEs, and `requirements.txt` |
-| Provider switch | `stage-1/04-cross-provider/` | It compares endpoints with one OpenAI-compatible client, so it has only `starter.py` and `test.py` |
+| Local + cloud version | Most Python exercises | `starter.py`, `starter_anthropic.py`, two offline tests, three locale READMEs, and `requirements.txt` |
+| Provider switch | `stage-1/04-cross-provider/` | Each provider uses its own SDK, and one file compares all three, so there is only `starter.py` and `test.py` |
 | Good/bad schema comparison | `stage-3/06-schema-design/` | `starter_bad*` and `starter_good*` instead of the usual starter names |
-| Framework/deployment extra | `stage-4/01-same-agent-two-frameworks/`<br>`stage-4/04-codeact-vs-json-tool/`<br>`stage-7/05-deploy/` | A standard two-path folder plus CrewAI, a Docker smoke test, or a `Dockerfile` |
+| Framework/deployment extra | `stage-4/01-same-agent-two-frameworks/`<br>`stage-4/04-codeact-vs-json-tool/`<br>`stage-7/05-deploy/` | A folder with both versions, plus CrewAI, a Docker smoke test, or a `Dockerfile` |
 | Safe Execution | `stage-7/06-safe-execution/` | Only `starter.py`, `test.py`, and three locale READMEs; fake actions in a local JSON ledger teach approval, checkpoints, resume, and idempotency without calling a model |
 | Skill package | `stage-5/tool-calling-tutor/` | `SKILL.md`, references, translations, and three locale READMEs; it is not a Python starter project |
 
@@ -158,18 +168,18 @@ Design baseline: every Python exercise must check its fixed logic with an offlin
 
 - On Windows, `starter.py` and `test.py` need UTF-8 stdout configuration so cp950 does not fail on Chinese text or emoji.
 - A starter should normally stay under 80 LOC. Route chapter-length depth to official docs or a canonical tutorial.
-- When something fails, record the folder, Python version, full error, command, and Path before opening an issue.
+- When something fails, record the folder, Python version, full error, command, and which version you ran (local or cloud) before opening an issue.
 - Never upload a real API key, `.env`, private data, or model-response logs.
 
 </details>
 
-## 🎯 Curated Projects and learning resources
+## 🎯 Curated projects and learning resources
 
 Stars are this learning map's reading priority. They are not GitHub stars or an overall tool ranking.
 
 <div class="reader-reference-table" role="region" tabindex="0" aria-label="Selected learning resources">
 <table align="center">
-<thead><tr><th>Group</th><th>Resource</th><th>Learn this first</th><th>Rating</th></tr></thead>
+<thead><tr><th scope="col">Group</th><th scope="col">Resource</th><th scope="col">Learn this first</th><th scope="col">Rating</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Model execution</th><td><a href="https://github.com/ollama/ollama">ollama</a></td><td>Run one model locally, then call it from a starter</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/vllm-project/vllm">vllm</a></td><td>Learn it later when you need server-grade throughput</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
@@ -189,7 +199,7 @@ Stars are this learning map's reading priority. They are not GitHub stars or an 
 
 - [ ] I can use the Stage index to find a folder that really exists.
 - [ ] I run a Mock before deciding whether to make a Live call.
-- [ ] I know OpenRouter is a Router, Ollama is a Local Runtime, and OpenCode/Pi are Coding Agents.
+- [ ] I know Ollama runs the model on my computer, and a cloud API runs it on the provider’s computers.
 - [ ] I did not put a key or private data in the repo.
 - [ ] I judge results with tests and diffs, not only by whether the program printed something.
 

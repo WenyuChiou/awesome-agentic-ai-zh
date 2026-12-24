@@ -1,4 +1,4 @@
-"""練習 6 自我驗證 — Path A（Ollama starter_bad.py + starter_good.py）。
+"""練習 6 自我驗證 — 本機版（Ollama starter_bad.py + starter_good.py）。
 
 跑法：
     python test.py
@@ -121,4 +121,4 @@ if __name__ == "__main__":
     test_good_schema_has_required_fields_and_enum()
     test_application_rejects_untrusted_calls_for_both_schemas()
     test_multiple_calls_are_not_partially_executed()
-    print("\n🎉 全部通過 — Ollama path bad / good schema 對照邏輯正確")
+    print("\n🎉 all pass — 本機版 bad / good schema 對照邏輯正確")

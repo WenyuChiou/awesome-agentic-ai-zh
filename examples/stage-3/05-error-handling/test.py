@@ -1,4 +1,4 @@
-"""練習 5 自我驗證 — Path A（Ollama starter.py）。
+"""練習 5 自我驗證 — 本機版（Ollama starter.py）。
 
 跑法：
     python test.py
@@ -114,4 +114,4 @@ if __name__ == "__main__":
     test_unknown_tool_returns_structured_error()
     test_malformed_arguments_return_structured_error()
     test_length_is_not_a_final_answer()
-    print("\n🎉 全部通過 — Ollama path tool error handling 邏輯正確")
+    print("\n🎉 all pass — 本機版 tool error handling 邏輯正確")

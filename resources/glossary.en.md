@@ -25,7 +25,7 @@ One screen may contain a model, a Router, and an Agent at the same time. Ask wha
 
 <table align="center">
 <thead>
-<tr><th>Identity</th><th>Plain-language job</th><th>Example and boundary</th></tr>
+<tr><th scope="col">Identity</th><th scope="col">Plain-language job</th><th scope="col">Example and boundary</th></tr>
 </thead>
 <tbody>
 <tr><td><strong>Model Provider / API (Application Programming Interface)</strong></td><td>The model company's service entrance.</td><td><a href="https://platform.claude.com/docs/en/api/overview">Anthropic API</a>; it returns model output but is not an Agent that edits files.</td></tr>
@@ -43,54 +43,54 @@ This table keeps names consistent across Stages. General readers do not need to 
 
 <table align="center">
 <thead>
-<tr><th>Group</th><th>English term</th><th>Project meaning</th><th>Main Stage</th></tr>
+<tr><th scope="col">Group</th><th scope="col">English term</th><th scope="col">Project meaning</th><th scope="col">Main Stage</th></tr>
 </thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Input and information</th><td>Prompt Engineering</td><td>Prompt design</td><td>Stage 2</td></tr>
-<tr><td>Context Engineering</td><td>Context management</td><td>Stage 6 / 7</td></tr>
+<tr><td>Context Engineering</td><td>Context management</td><td>C2 / C4</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="17" align="center" valign="middle">Agent execution</th><td>Agent Production Engineering</td><td>Making Agents dependable</td><td>Stage 7</td></tr>
-<tr><td>Harness Engineering</td><td>Agent execution-system design</td><td>Stage 7</td></tr>
-<tr><td>Loop Engineering</td><td>Agent loop design</td><td>Stage 7</td></tr>
-<tr><td>Graph Engineering</td><td>Workflow Graph engineering</td><td>Stage 4 / 7</td></tr>
-<tr><td>Tool Use</td><td>Using tools</td><td>Stage 3</td></tr>
-<tr><td>Function Calling</td><td>Function / tool calling</td><td>Stage 3</td></tr>
-<tr><td>Tool Schema</td><td>Tool description card</td><td>Stage 3</td></tr>
-<tr><td>Tool Call</td><td>Tool request</td><td>Stage 3</td></tr>
-<tr><td>Tool Result</td><td>Tool result</td><td>Stage 3</td></tr>
-<tr><td>Structured Output</td><td>Machine-readable output</td><td>Stage 3</td></tr>
-<tr><td>Agent Loop</td><td>Agent execution loop</td><td>Stage 3</td></tr>
-<tr><td>Framework</td><td>Toolkit</td><td>Stage 4</td></tr>
-<tr><td>Orchestration</td><td>Coordination and scheduling</td><td>Stage 4 / 7</td></tr>
-<tr><td>Handoff</td><td>Task handoff</td><td>Stage 7</td></tr>
-<tr><td>Supervisor / Worker</td><td>Coordinator / executor</td><td>Stage 7</td></tr>
-<tr><td>Runtime</td><td>Execution layer</td><td>Stage 7</td></tr>
-<tr><td>Scaffolding</td><td>Supporting structure</td><td>Stage 7</td></tr>
+<tr><th scope="rowgroup" rowspan="17" align="center" valign="middle">Agent execution</th><td>Agent Production Engineering</td><td>Making Agents dependable</td><td>C4</td></tr>
+<tr><td>Harness Engineering</td><td>Agent execution-system design</td><td>B and C / C4</td></tr>
+<tr><td>Loop Engineering</td><td>Agent loop design</td><td>B and C / C4</td></tr>
+<tr><td>Graph Engineering</td><td>Workflow Graph engineering</td><td>C3 / C4</td></tr>
+<tr><td>Tool Use</td><td>Using tools</td><td>C1</td></tr>
+<tr><td>Function Calling</td><td>Function / tool calling</td><td>C1</td></tr>
+<tr><td>Tool Schema</td><td>Tool description card</td><td>C1</td></tr>
+<tr><td>Tool Call</td><td>Tool request</td><td>C1</td></tr>
+<tr><td>Tool Result</td><td>Tool result</td><td>C1</td></tr>
+<tr><td>Structured Output</td><td>Machine-readable output</td><td>C1</td></tr>
+<tr><td>Agent Loop</td><td>Agent execution loop</td><td>C1</td></tr>
+<tr><td>Framework</td><td>Toolkit</td><td>C3</td></tr>
+<tr><td>Orchestration</td><td>Coordination and scheduling</td><td>C3 / C4</td></tr>
+<tr><td>Handoff</td><td>Task handoff</td><td>C4</td></tr>
+<tr><td>Supervisor / Worker</td><td>Coordinator / executor</td><td>C4</td></tr>
+<tr><td>Runtime</td><td>Execution layer</td><td>C4</td></tr>
+<tr><td>Scaffolding</td><td>Supporting structure</td><td>C4</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="9" align="center" valign="middle">Quality and production</th><td>Observability</td><td>Inspectable operation records</td><td>Stage 7</td></tr>
-<tr><td>Telemetry</td><td>Runtime records</td><td>Stage 7</td></tr>
-<tr><td>Eval</td><td>Outcome evaluation</td><td>Stage 7</td></tr>
-<tr><td>Evaluation Harness</td><td>Evaluation system</td><td>Stage 7</td></tr>
-<tr><td>Production</td><td>Dependable use / going live</td><td>Stage 7</td></tr>
-<tr><td>Production-grade</td><td>Dependable over time</td><td>Stage 7</td></tr>
-<tr><td>Deployment</td><td>Deployment</td><td>Stage 7</td></tr>
-<tr><td>Cost Tracking</td><td>Cost tracking</td><td>Stage 7</td></tr>
-<tr><td>Latency</td><td>Waiting time</td><td>Stage 7</td></tr>
+<tr><th scope="rowgroup" rowspan="9" align="center" valign="middle">Quality and production</th><td>Observability</td><td>Inspectable operation records</td><td>C4</td></tr>
+<tr><td>Telemetry</td><td>Runtime records</td><td>C4</td></tr>
+<tr><td>Eval</td><td>Outcome evaluation</td><td>C4</td></tr>
+<tr><td>Evaluation Harness</td><td>Evaluation system</td><td>C4</td></tr>
+<tr><td>Production</td><td>Dependable use / going live</td><td>C4</td></tr>
+<tr><td>Production-grade</td><td>Dependable over time</td><td>C4</td></tr>
+<tr><td>Deployment</td><td>Deployment</td><td>C4</td></tr>
+<tr><td>Cost Tracking</td><td>Cost tracking</td><td>C4</td></tr>
+<tr><td>Latency</td><td>Waiting time</td><td>C4</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Retrieval and models</th><td>Vector DB</td><td>Vector database</td><td>Stage 6</td></tr>
-<tr><td>Retrieval</td><td>Retrieval</td><td>Stage 6</td></tr>
-<tr><td>Reranking</td><td>Reordering candidates</td><td>Stage 6</td></tr>
-<tr><td>Long Context</td><td>Long context</td><td>Stage 6</td></tr>
-<tr><td>Fine-tuning</td><td>Adjusting model weights</td><td>Stage 6</td></tr>
+<tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Retrieval and models</th><td>Vector DB</td><td>Vector database</td><td>C2</td></tr>
+<tr><td>Retrieval</td><td>Retrieval</td><td>C2</td></tr>
+<tr><td>Reranking</td><td>Reordering candidates</td><td>C2</td></tr>
+<tr><td>Long Context</td><td>Long context</td><td>C2</td></tr>
+<tr><td>Fine-tuning</td><td>Adjusting model weights</td><td>C2</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Interfaces</th><td>Agent Interfaces</td><td>Ways an Agent acts</td><td>Stage 8</td></tr>
-<tr><td>Code Sandbox</td><td>Isolated code environment</td><td>Stage 8</td></tr>
-<tr><td>Cold Start</td><td>Startup delay</td><td>Stage 8</td></tr>
-<tr><td>Reward Hacking</td><td>Gaming the score</td><td>Stage 7 / 8</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Interfaces</th><td>Agent Interfaces</td><td>Ways an Agent acts</td><td>Optional chapter</td></tr>
+<tr><td>Code Sandbox</td><td>Isolated code environment</td><td>Optional chapter</td></tr>
+<tr><td>Cold Start</td><td>Startup delay</td><td>Optional chapter</td></tr>
+<tr><td>Reward Hacking</td><td>Gaming the score</td><td>C4 / Optional chapter</td></tr>
 </tbody>
 </table>
 
@@ -98,13 +98,13 @@ This table keeps names consistent across Stages. General readers do not need to 
 
 ## 📚 Look up terms by topic
 
-The sections below are not a new reading order. Jump directly to the term you just encountered.
+The sections below are not a new reading order. Jump to the term you just met.
 
 ## 1. Basic concepts
 
 ### LLM (Large Language Model)
 
-An **LLM** is a model that generates content from input and learned patterns. It can request a tool, but an outside program is what actually reads a file, uses the network, or sends a message.
+An **LLM** is a model that generates content from input and learned patterns. It can request a tool, but an outside program reads the file, uses the network, or sends the message.
 
 📍 Details: [Stage 1](../stages/01-llm-basics.en.md)
 
@@ -122,13 +122,27 @@ A **Model Runtime** loads a model and exposes an inference API. Ollama, llama.cp
 
 ### Token
 
-A **Token** is a small unit used when a model splits text or other input. Tokenizers differ, so there is no universal characters-per-token formula; use the counter for the model you selected.
+A **Token** is a small unit used when a model splits text or other input. Each model splits differently, so count with the tool for the model you use.
 
 📍 Details: [Stage 1](../stages/01-llm-basics.en.md)
 
 ### Context Window
 
 A **Context Window** is the token space a model can consider in one call. A larger space does not make every part equally important; include what the task needs, then check [Stage 1](../stages/01-llm-basics.en.md) for current official limits.
+
+### Temperature
+
+**Temperature** sets how adventurous the word choice is. Low values favor the likeliest tokens, and high values let other wording through. A low value doesn’t guarantee a right answer.
+
+### Top-K
+
+**Top-K** keeps only the K likeliest tokens. With K set to 3, the model picks from the top three.
+
+### Top-P
+
+**Top-P** adds up tokens from the likeliest down, stops at a set share, and picks from the ones it kept.
+
+📍 All three settings: [Stage 1](../stages/01-llm-basics.en.md)
 
 ### Prompt
 
@@ -148,7 +162,7 @@ More examples are not automatically better. Compare them with the same Eval.
 
 ### Chain-of-Thought (CoT)
 
-**Chain-of-Thought (CoT)** is a prompting research method in which a model goes through intermediate reasoning before answering. Early work includes [Few-shot CoT](https://arxiv.org/abs/2201.11903) and [Zero-shot CoT](https://arxiv.org/abs/2205.11916). In practice, ask for short, verifiable reasons and evidence rather than a model's private reasoning transcript.
+**Chain-of-Thought (CoT)** asks a model to work through intermediate steps before answering. The original research is [Few-shot CoT](https://arxiv.org/abs/2201.11903) and [Zero-shot CoT](https://arxiv.org/abs/2205.11916). In everyday use, ask for short reasons you can check.
 
 ## Model training and adaptation
 
@@ -182,7 +196,7 @@ More examples are not automatically better. Compare them with the same Eval.
 
 ### GRPO
 
-**GRPO** (Group Relative Policy Optimization) compares several answers to the same question, then updates the model from their relative results. It is one Post-training method, not a requirement for every project.
+**GRPO** (Group Relative Policy Optimization) compares several answers to the same question, then updates the model from their relative results. It is one Post-training method.
 
 ### PEFT / LoRA
 
@@ -194,19 +208,38 @@ More examples are not automatically better. Compare them with the same Eval.
 
 📍 Optional guide: [Model training and adaptation guide](model-training-guide.en.md)
 
-## 2. Agent / tool use
+<a id="2-agent--tool-use"></a>
+## 2. Agents and tool use
 
 ### Agent
 
 An **Agent** is an AI system that can decide what to do next and take action toward a person's goal. Once a person gives it a goal, it reads the current state, decides the next step, uses tools when needed, then, based on the result, continues, corrects course, stops, or hands control back to the person. It can do work automatically on a person's behalf, but only within clear rules and permissions.
 
-A one-shot chatbot or a fixed script with every step hard-coded in advance is not necessarily an Agent. The key is whether the AI decides how to achieve the goal based on the current state while it runs. This boundary follows [OpenAI's practical guide to building agents](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/) and [Anthropic's explanation of effective agents](https://www.anthropic.com/engineering/building-effective-agents).
+A one-shot chatbot or a fixed script with every step hard-coded in advance is not necessarily an Agent. The key is whether the AI decides how to achieve the goal based on the current state while it runs. This boundary follows <a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/">OpenAI's practical guide to building agents</a> and <a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic's explanation of effective agents</a>.
+
+### Personal Agent
+
+A **Personal Agent** is a ready-made assistant for daily life and work, such as Meta Muse or Grok Bot. You give it a job from your phone or a web page. It looks things up and writes drafts with the accounts you connect. It should ask before it sends or pays for anything.
+
+📍 Details: <a href="../branches/for-everyday-users.en.md">Track A</a>
+
+### Coding Agent
+
+A **Coding Agent** is an assistant that works on files, such as Claude Code or Codex. It reads files, edits them and runs commands in the folder you choose. You look at the diff, then decide whether to keep the change.
+
+📍 Details: <a href="../tracks/cli/A1-cli-intro.en.md">Track B</a>
+
+### Agentic Workflow
+
+An **Agentic Workflow** is a process you design yourself, where AI decides some of the steps. You choose which steps are fixed, which ones the model handles, and where it stops to ask a person.
+
+📍 Details: <a href="../stages/03-tool-use-and-hello-agent.en.md">Track C</a>
 
 ### Tool Use / Function Calling
 
 **Tool Use / Function Calling** lets a model produce a structured tool request. The model only says what it wants to call; your program must still validate the tool name, arguments, and permissions before execution.
 
-📍 Details: [Stage 3](../stages/03-tool-use-and-hello-agent.en.md)
+📍 Details: [C1](../stages/03-tool-use-and-hello-agent.en.md)
 
 ### Tool Schema
 
@@ -236,13 +269,14 @@ An **Agent Loop** is the cycle that actually runs: the model chooses an action, 
 
 A **Workflow Graph** uses nodes, edges, branches, and state to make a route explicit. A node may contain an Agent Loop, ordinary code, a tool, or human approval; not every Agent needs this shape.
 
-📍 Details: [Stage 4](../stages/04-agent-frameworks.en.md)
+📍 Details: [C3](../stages/04-agent-frameworks.en.md)
 
 ### Self-Refine (basic reflection / no memory)
 
 **Self-Refine** asks a model to produce an answer, use feedback, and revise one or more times. The original method is in the [Self-Refine paper](https://arxiv.org/abs/2303.17651); without an outside check and stop rule, repeated rewriting can remain wrong.
 
-## 3. Memory / retrieval / RAG
+<a id="3-memory--retrieval--rag"></a>
+## 3. Memory, retrieval, and RAG
 
 <a id="memory--two-orthogonal-classification-axes" name="user-content-memory--two-orthogonal-classification-axes"></a>
 
@@ -256,7 +290,7 @@ A museum lookup is an event (episodic), a preference for brief answers is a fact
 
 **RAG** means retrieving evidence before asking a model to answer from it. The original method appears in the [RAG paper](https://arxiv.org/abs/2005.11401). It does not guarantee correctness; data quality, retrieval, citations, and answer faithfulness still need tests.
 
-📍 Details: [Stage 6](../stages/06-memory-rag.en.md)
+📍 Details: [C2](../stages/06-memory-rag.en.md)
 
 ### Reflexion (full reflection / episodic memory)
 
@@ -264,11 +298,11 @@ A museum lookup is an event (episodic), a preference for brief answers is a fact
 
 ### Embedding
 
-An **Embedding** turns text, images, or other data into vectors so a system can compare similarity. Dense and sparse representations capture different signals; evaluate them on your own queries instead of choosing by vector size alone.
+An **Embedding** turns the meaning of text or images into a list of numbers (a vector), so a system can tell which ones are close. Dense vectors look at meaning, sparse ones at keywords. Test with your own questions, not by vector size.
 
 ### Vector DB
 
-A **Vector DB** stores vectors, metadata, and indexes and retrieves nearby items. It is one retrieval layer, not the whole RAG pipeline; chunking, querying, Reranking, and answering are separate steps.
+A **Vector DB** stores vectors with the source of each passage (metadata) and finds passages with a similar meaning. It only finds them; chunking, querying, Reranking, and answering are other RAG steps.
 
 ### Semantic Search
 
@@ -288,9 +322,10 @@ A **Vector DB** stores vectors, metadata, and indexes and retrieves nearby items
 
 ### Contextual Retrieval
 
-**Contextual Retrieval** adds a short piece of document context to each chunk before indexing it. Anthropic's [method description](https://www.anthropic.com/engineering/contextual-retrieval) evaluates contextual embeddings together with contextual BM25; measure the effect on your own data.
+**Contextual Retrieval** adds a short piece of document context to each chunk before indexing it. Anthropic's <a href="https://www.anthropic.com/engineering/contextual-retrieval">method description</a> evaluates contextual embeddings together with contextual BM25; measure the effect on your own data.
 
-## 4. Multi-Agent
+<a id="4-multi-agent"></a>
+## 4. Several agents working together (Multi-Agent)
 
 ### Multi-Agent
 
@@ -302,25 +337,51 @@ A **Handoff** moves a task and the required context from one Agent to another. A
 
 ### A2A (Agent-to-Agent) Protocol
 
-**A2A** is an open protocol that helps independent, potentially opaque Agents discover capabilities, exchange messages, and manage collaborative tasks. It handles Agent-to-Agent interoperability; use the [official latest specification](https://a2a-protocol.org/latest/specification/) instead of freezing a version number in a tutorial.
+**A2A** is an open protocol that helps independent, potentially opaque Agents discover capabilities, exchange messages, and manage collaborative tasks. See the <a href="https://a2a-protocol.org/latest/specification/">official specification</a> for the current version.
 
-## 5. Claude Code ecosystem
+<a id="5-claude-code-ecosystem" name="user-content-5-claude-code-ecosystem"></a>
+
+## 5. Tools, connections, and skills
+
+### Connector
+
+A **Connector** links your assistant to another service, such as cloud notes. It sees nothing until you agree. Some products call it an App.
+
+### Permission
+
+A **Permission** decides what the assistant can see and change. Turn on only what this task needs, then turn it off.
+
+### Approval
+
+**Approval** means the assistant stops and waits for your OK. Use it before buying, sending or deleting.
+
+### Rules
+
+**Rules** are things to follow every time, such as giving amounts in grams. Write them in the settings once.
+
+### Schedule
+
+A **Schedule** runs a task at a set time, such as a grocery reminder every Thursday. Find out how to turn it off, too.
+
+📍 All five terms: [Stage 3](../stages/tools-and-skills.en.md)
 
 ### MCP (Model Context Protocol)
 
-**MCP** is an open protocol that connects AI applications to external data and capabilities. A Server may expose **Prompts**, **Resources**, and **Tools**, while the Host / Client decides presentation, consent, and transport. Use the [current specification](https://modelcontextprotocol.io/specification) for fields, transports, and security rules.
+**MCP** is a plug standard many connectors share. It links AI applications to outside data and tools. A Server may expose **Prompts**, **Resources**, and **Tools**, while the Host / Client decides presentation, consent, and transport. Use the <a href="https://modelcontextprotocol.io/specification">current specification</a> for fields, transports, and security rules.
 
-📍 Details: [Stage 5.2](../stages/05-claude-code-ecosystem.en.md#52--mcp-model-context-protocol--foundation)
+📍 Start with [Stage 3](../stages/tools-and-skills.en.md). To set it up yourself: [5.2 in B4](../stages/05-claude-code-ecosystem.en.md#52--mcp-model-context-protocol--foundation)
 
 ### Project Instructions
 
-**Project Instructions** are shared rules a tool reads for a project, such as purpose, prohibited actions, verification commands, and delivery format. File names and loading order vary by tool, so one configuration is not automatically portable to every CLI.
+**Project Instructions** are shared rules a tool reads for a project, such as purpose, prohibited actions, verification commands, and delivery format. File names and loading order vary by tool.
 
-📍 Start: [Track A A2](../tracks/cli/A2-cli-workflow.en.md)
+📍 Start: [B3](../tracks/cli/A2-cli-workflow.en.md)
 
 ### Skills / SKILL.md
 
 A **Skill** supplies instructions on demand. The [Agent Skills specification](https://agentskills.io/specification) requires a folder with `name` and `description` in the `SKILL.md` frontmatter. Check permissions, scripts and supporting files before installing.
+
+📍 See [the example in Stage 3](../stages/tools-and-skills.en.md#step-card), then make one in [B3](../tracks/cli/A2-cli-workflow.en.md)
 
 ### One-off Prompt
 
@@ -328,7 +389,7 @@ A **One-off Prompt** is an instruction used only for the current task. Put rules
 
 ### Plugin / Marketplace
 
-A **Plugin** packages components such as Skills, commands, hooks, or MCP configuration for distribution; a **Marketplace** is a catalog for finding and installing those packages. This is a product feature, not a universal component every Agent needs.
+A **Plugin** packages components such as Skills, commands, hooks, or MCP configuration for distribution; a **Marketplace** is a catalog for finding and installing those packages.
 
 ### Slash Command
 
@@ -340,19 +401,20 @@ A **Slash Command** begins with `/` and is supplied by an application. It may op
 
 ### Hooks
 
-**Hooks** run a fixed check or action when a selected event occurs. They work well for linting, logging, notifications, or blocking high-risk actions; events and configuration evolve, so use the [Claude Code Hooks reference](https://code.claude.com/docs/en/hooks) instead of memorizing a count.
+**Hooks** run a fixed check or action when a selected event occurs. They work well for linting, logging, notifications, or blocking high-risk actions. For the available events, see the [Claude Code Hooks reference](https://code.claude.com/docs/en/hooks).
 
 ### Deep Agent
 
-**Deep Agent** is not one formal cross-vendor standard. LangChain's [deepagents](https://github.com/langchain-ai/deepagents) uses the label for an agent harness with planning, files, subagents, and context management; check which definition an author means.
+**Deep Agent** is not one formal cross-vendor standard. LangChain's <a href="https://github.com/langchain-ai/deepagents">deepagents</a> uses the label for an agent harness with planning, files, subagents, and context management; check which definition an author means.
 
 ### Subagent
 
-A **Subagent** is an isolated worker that receives delegated work from a main Agent and usually has its own context. Current Claude Code configuration, inheritance, and permission boundaries are in the [official documentation](https://code.claude.com/docs/en/sub-agents); a Subagent still needs a clear task and verification.
+A **Subagent** is an isolated worker that receives delegated work from a main Agent and usually has its own context. Current Claude Code configuration, inheritance, and permission boundaries are in the <a href="https://code.claude.com/docs/en/sub-agents">official documentation</a>; a Subagent still needs a clear task and verification.
 
-📍 Learn: [Stage 5.5](../stages/05-claude-code-ecosystem.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature) · [copyable recipes](./subagent-cookbook.en.md) · [advanced composition](./subagent-advanced.en.md)
+📍 Learn: [5.5 in B4](../stages/05-claude-code-ecosystem.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature) · [Subagent cookbook](./subagent-cookbook.en.md) · [Advanced subagents](./subagent-advanced.en.md)
 
-## 6. Production / eval / cost
+<a id="6-production--eval--cost"></a>
+## 6. Going live: production, evals, and cost
 
 ### CI (Continuous Integration)
 
@@ -362,7 +424,7 @@ A **Subagent** is an isolated worker that receives delegated work from a main Ag
 
 An **Eval** compares a Prompt, model, or Agent with fixed inputs, success criteria, and records. Start with a small representative set and rerun the same cases before and after a change to compare quality, cost, and latency.
 
-📍 Start: [Stage 2](../stages/02-prompt-engineering.en.md); Agent systems: [Stage 7](../stages/07-multi-agent-production.en.md)
+📍 Start: [Stage 2](../stages/02-prompt-engineering.en.md); Agent systems: [C4](../stages/07-multi-agent-production.en.md)
 
 ### Case/Task
 
@@ -370,11 +432,11 @@ An Eval **Case/Task** is one question on the exam: fixed input, test environment
 
 ### Suite
 
-A **Suite** is a group of cases that run together and have a version. Record that version; otherwise, “90% this time” cannot be fairly compared with an earlier score from a different set of questions.
+A **Suite** is a set of questions (cases) that run together and share a version. Record that version; otherwise, “90% this time” cannot be compared with an earlier score from different questions.
 
 ### Golden Set/Reference Set
 
-A **Golden Set/Reference Set** contains human-reviewed cases that represent real work and their expected criteria. Golden Set is a common practical label, not a universal vendor standard; it checks the system and is not training data or Few-shot examples.
+A **Golden Set/Reference Set** contains human-reviewed cases that represent real work and their expected criteria. It checks the system and is not training data or Few-shot examples.
 
 ### Reference Solution/Criteria
 
@@ -406,7 +468,7 @@ A **Holdout Set** contains frozen cases that are not repeatedly used for tuning.
 
 ### Prompt Caching
 
-**Prompt Caching** reuses a previously cached, byte-identical Prompt prefix to reduce repeated processing; similar but different content is a cache miss. Minimum length, retention, and price vary by provider, so check the [current caching documentation](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) and record actual usage.
+**Prompt Caching** reuses a previously cached, byte-identical Prompt prefix to reduce repeated processing; similar but different content is a cache miss. Minimum length, retention, and price vary by provider, so check the <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">current caching documentation</a> and record actual usage.
 
 ### Streaming
 
@@ -430,9 +492,10 @@ A **Batch API** groups requests that do not need an immediate response. It suits
 
 ### Lethal Trifecta
 
-The **Lethal Trifecta** describes an Agent that can read private data, encounter untrusted content, and communicate outward at the same time; Prompt Injection may then exfiltrate data. [Simon Willison](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) framed the concept. Break at least one dangerous path.
+The **Lethal Trifecta** describes an Agent that can read private data, encounter untrusted content, and communicate outward at the same time; Prompt Injection may then exfiltrate data. <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">Simon Willison</a> framed the concept. Break at least one dangerous path.
 
-## 7. Terms / buzzwords
+<a id="7-terms--buzzwords"></a>
+## 7. Other terms and buzzwords you’ll hear
 
 ### CLI Agent
 
@@ -460,15 +523,13 @@ A **Frontier Model** is among the most capable models of its time. Check the ID,
 
 ### Context Engineering
 
-**Context Engineering** decides what information enters each model call, in what order, and when it should be removed or compressed. It works with Prompt Engineering rather than replacing it; see [Anthropic's practical guide](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents).
+**Context Engineering** decides what information enters each model call, in what order, and when it should be removed or compressed. It works with Prompt Engineering rather than replacing it; see <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic's practical guide</a>.
 
 ### Agent Production Engineering
 
 **Agent Production Engineering** is this roadmap's umbrella name for making an Agent dependable, safe, and observable over time. It brings Harnesses, Loops, Workflow Graphs, Evals, Guardrails, cost, recovery, and human approval into one chapter.
 
-The learning order is [Stage 3 Agent Loop](../stages/03-tool-use-and-hello-agent.en.md) → [Stage 4 Workflow Graph / Agent Framework](../stages/04-agent-frameworks.en.md) → [Stage 7 Agent Production Engineering](../stages/07-multi-agent-production.en.md). Prompt, Context, Harness, Loop, and Graph work together; they are not five layers or product generations that replace one another.
-
-📍 Full chapter: [Stage 7](../stages/07-multi-agent-production.en.md)
+The learning order is [C1 Agent Loop](../stages/03-tool-use-and-hello-agent.en.md) → [C3 Workflow Graph / Agent Framework](../stages/04-agent-frameworks.en.md) → [Harness and Loop, shared by B and C](../stages/harness-and-loop.en.md) → [C4 Agent Production Engineering](../stages/07-multi-agent-production.en.md). Prompt, Context, Harness, Loop and Graph work together. They are not five layers.
 
 ### Agent Harness
 
@@ -476,11 +537,11 @@ An **Agent Harness** is the execution system around a model. It connects tools a
 
 ### Harness Engineering
 
-**Harness Engineering** designs and improves an Agent Harness. OpenAI's [case study](https://openai.com/index/harness-engineering/) emphasizes environments, knowledge, tests, and feedback loops; Harness Engineering is not merely a wrapper around one framework and is not replaced by Loop Engineering.
+**Harness Engineering** designs and improves an Agent Harness. OpenAI's <a href="https://openai.com/index/harness-engineering/">case study</a> emphasizes environments, knowledge, tests, and feedback.
 
 ### Loop Engineering
 
-**Loop Engineering** designs how an Agent starts, acts repeatedly, checks work, saves progress, stops, or escalates to a person. IBM describes it as an emerging practice around goals, actions, observations, and adjustments; see the [current explanation](https://www.ibm.com/think/topics/loop-engineering).
+**Loop Engineering** designs how an Agent starts, acts repeatedly, checks work, saves progress, stops, or escalates to a person. See <a href="https://www.ibm.com/think/topics/loop-engineering">IBM’s explanation</a>.
 
 An **Agent Loop** is the cycle that runs. **Loop Engineering** is the work of designing that cycle and its surrounding rules. It can use Harnesses, Hooks, Skills, Subagents, and Workflow Graphs instead of replacing them.
 
@@ -488,23 +549,24 @@ An **Agent Loop** is the cycle that runs. **Loop Engineering** is the work of de
 
 **Graph Engineering** is an emerging label some authors use for Workflow Graph design, not a cross-vendor standard. The stable learning objects are nodes, edges, branches, state, and checkpoints; see the current [survey preprint](https://arxiv.org/abs/2608.21156) for one research use of the label.
 
-Here, graph means an execution flow rather than the GraphRAG knowledge graph in Stage 6. Learn a basic Workflow Graph in [Stage 4](../stages/04-agent-frameworks.en.md), then add production boundaries in [Stage 7](../stages/07-multi-agent-production.en.md).
+Here, graph means an execution flow rather than the GraphRAG knowledge graph in C2.
 
-## 8. Agent Interfaces
+<a id="8-agent-interfaces"></a>
+## 8. Letting an agent use web pages and computers
 
 ### Computer Use
 
-**Computer Use** lets a model read a screen and propose mouse or keyboard actions. A Harness checks rules before an executor acts; prefer a smaller, verifiable API or typed tool when one can do the job.
+**Computer Use** lets a model look at a screenshot and propose mouse or keyboard actions. The Harness checks the rules first; only then does the executor, the program that clicks and types, act. If an API or a ready-made tool can do the job, try that first.
 
 ### Browser Use
 
-**Browser Use** lets an Agent read data, find elements, fill forms, or move between pages. It may use the DOM, Accessibility Tree, and screenshots; [browser-use](https://github.com/browser-use/browser-use) is one open-source implementation.
+**Browser Use** lets an Agent read data, find elements, fill forms, or move between pages. It may read the page structure (DOM), the Accessibility Tree, or screenshots; [browser-use](https://github.com/browser-use/browser-use) is one open-source implementation.
 
 ### Sandbox
 
 A **Sandbox** limits what running code can see and do. Its real boundary depends on file, network, process, secret, CPU / memory, and lifecycle controls; using a container alone does not prove safety.
 
-To compare Search / Fetch, Browser Use, Computer Use, and Sandboxes, return to [Stage 8](../stages/08-agent-interfaces.en.md).
+To compare Search / Fetch, Browser Use, Computer Use, and Sandboxes, return to [Operate web pages](../stages/08-agent-interfaces.en.md).
 
 ### microVM (micro Virtual Machine)
 
@@ -512,7 +574,7 @@ A **microVM** is a streamlined execution environment that still uses a virtual-m
 
 ### Firecracker
 
-**Firecracker** is an open-source Virtual Machine Monitor that creates microVMs with KVM. It supplies isolation technology but does not automatically manage image updates, network policy, or tenant safety; see the [official repository](https://github.com/firecracker-microvm/firecracker).
+**Firecracker** is an open-source Virtual Machine Monitor that creates microVMs with KVM. It supplies isolation technology but does not automatically manage image updates, network policy, or tenant safety; see the <a href="https://github.com/firecracker-microvm/firecracker">official repository</a>.
 
 ### gVisor
 
@@ -520,8 +582,7 @@ A **microVM** is a streamlined execution environment that still uses a virtual-m
 
 ## Cannot find a term?
 
-- Return to the Stage you were reading; an important term should also have a plain-language definition at first use.
-- See [Stage 5.2 on MCP](../stages/05-claude-code-ecosystem.en.md#52--mcp-model-context-protocol--foundation), [Stage 5.3 on Skills](../stages/05-claude-code-ecosystem.en.md#53--skills-claude-codes-behavior-layer--the-most-critical-layer-of-the-claude-code-ecosystem), or [Stage 7 production boundaries](../stages/07-multi-agent-production.en.md).
+- Go back to the chapter you were reading. Each important term should have a plain explanation where it first appears.
 - If it is still missing, open an issue and include where the term appeared and which sentence was unclear.
 
 <details markdown="1">

@@ -1,4 +1,4 @@
-r"""Stage 4 練習 2 Path B：用 Anthropic 跑同一個三角色 CrewAI 流程。
+r"""C3 練習 2 雲端版：用 Anthropic 跑同一個三角色 CrewAI 流程。
 
 CrewAI 用 provider-prefixed model string 選擇後端；
 ``crewai[anthropic]`` 會安裝 Anthropic provider，這份範例再固定 model ID。
@@ -32,4 +32,4 @@ if __name__ == "__main__":
     print(f"✅ Final (critic's verdict):\n{result['final']}")
     assert result["final"], "expected critic to produce a verdict"
     assert "max_iter=4" in result["stop_condition"]
-    print("\n✅ 練習 2 (Anthropic path) 通過 — 3-agent crew 已走到有界停止條件")
+    print("\n✅ 練習 2（雲端版）通過 — 3-agent crew 已走到有界停止條件")
