@@ -81,12 +81,12 @@ def test_current_notes_cover_the_release_window(locale: str) -> None:
     assert notes["release_version"] == "v2026.12.24"
     expected_changes = [
         ("three-tracks", (507, 510), ("Personal Agent", "Coding Agent", "2", "8–10", "16–22")),
-        ("shared-foundation", (507, 511), ("0–3", "Stage 3", "MCP", "Skill")),
+        ("shared-foundation", (507, 512), ("0–3", "Stage 3", "MCP", "Skill")),
         ("use-a-personal-agent", (507, 510), ("A1–A4", "Skill")),
         ("use-a-coding-agent", (507,), ("B1–B5", "Git", "GitHub")),
         ("build-your-own-agent", (507, 510), ("C1", "C2", "C3", "C4", "Agent Loop")),
         ("clearer-pictures", (507, 510), ("83 MB", "14 MB")),
-        ("open-what-you-need", (507, 511), ()),
+        ("open-what-you-need", (507, 512), ()),
         ("fixed-commands", (506, 507), (".gitignore", ".env")),
     ]
     assert [change["id"] for change in notes["changes"]] == [row[0] for row in expected_changes]

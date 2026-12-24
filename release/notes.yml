@@ -22,7 +22,7 @@ changes:
     Every track starts with Stages 0–3, and you can skip what you already know. The new Stage 3 uses cooking dinner to explain tools, connectors, MCP, memory and Skills. The README lists all four chapters up front, and on the docs site their core terms and exercises are open from the start.
   links:
   - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/507
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/511
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/512
 - id: use-a-personal-agent
   category: track-a
   zh-TW: >-
@@ -76,7 +76,7 @@ changes:
     Long pages on the docs site show their titles first, so you open only what you need. Safety notes always stay in view. A link or a search result opens the right section for you.
   links:
   - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/507
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/511
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/512
 - id: fixed-commands
   category: fixes
   zh-TW: >-
