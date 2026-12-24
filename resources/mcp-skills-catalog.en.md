@@ -549,6 +549,32 @@ Collaboration tools may create issues, update PRs, or send messages; keep human 
 **Audience**: people running coding agents on large or unfamiliar repos who want fast orientation and lower token use.
 **Notes**: re-index after big edits, since the graph can go stale; treat its answers as a fast first pass and verify load-bearing claims (who-calls-X / is-this-dead) against the actual code.
 
+### [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) ⭐⭐⭐⭐
+
+<div align="center" markdown="1">
+
+| Field | Value |
+|:---|:---|
+| License | Apache-2.0 |
+| Delivery | Local `stdio` (`npx -y claude-mem@17.18.1 mcp`); remote Streamable HTTP `https://cmem.ai/api/mcp` |
+| Rating | ⭐⭐⭐⭐ (cross-session agent memory) |
+
+</div>
+
+**What it does**: Gives coding agents persistent cross-session memory via MCP. Uses 3-step progressive recall (`search` -> `timeline` -> `get_observations`) with per-project isolation.
+**Audience**: Developers using Claude Code or other MCP clients across long-running projects. Useful when you want prior decisions recalled without bloating context.
+**Notes**: Local `stdio` uses SQLite/FTS5 with zero API key required. Requires Node `20.19+` or `22.12+` and Bun `>=1.2.16`. Optional remote Streamable HTTP uses OAuth 2.1 PKCE and Dynamic Client Registration (DCR), with no static API key. Memory writes store session context locally or in your signed-in workspace, so review storage scope on sensitive repos.
+**How to run**:
+```bash
+# Local stdio (zero API key)
+npx -y claude-mem@17.18.1 mcp
+# Hosted Streamable HTTP (OAuth 2.1 PKCE + DCR)
+# https://cmem.ai/api/mcp
+# DCR registration endpoint: https://cmem.ai/oauth/register
+```
+
+<small>License and transport specs checked · 2026-12-24 UTC.</small>
+
 </details>
 
 ---

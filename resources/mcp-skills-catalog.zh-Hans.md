@@ -547,6 +547,32 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 **适合谁**：在大型或不熟的 repo 上跑 coding agent、想快速定位又想省 token 的人。
 **备注**：大改后要重新索引（graph 会 stale）；把它的回答当“快速第一手”、load-bearing 的结论（谁调用 X / 这段是不是死码）再用实际代码验证。
 
+### [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) ⭐⭐⭐⭐
+
+<div align="center" markdown="1">
+
+| 字段 | 内容 |
+|:---|:---|
+| License | Apache-2.0 |
+| 提供方式 | 本地 `stdio`（`npx -y claude-mem@17.18.1 mcp`）；远程 Streamable HTTP `https://cmem.ai/api/mcp` |
+| 推荐度 | ⭐⭐⭐⭐（agent 跨会话记忆） |
+
+</div>
+
+**教什么**：为 coding agent 提供跨 session 持续记忆的 MCP server。采用三步渐进召回（`search`、`timeline`、`get_observations`）。并按项目隔离记忆，避免占满 context。
+**适合谁**：在长周期项目使用 Claude Code 或其他 MCP host 的开发者。适合想保留此前决策、又不想每次重贴背景的人。
+**备注**：本地 `stdio` 基于 SQLite/FTS5 运行，读取无需 API key。本地运行需 Node `20.19+` 或 `22.12+` 与 Bun `>=1.2.16`。远程连接采用 OAuth 2.1 PKCE 与动态客户端注册（DCR）。两种方式都无需配置静态 API key。写入的记忆会保存在本地或已登录的云端空间，在敏感 repo 使用前请先确认保存范围。
+**怎么跑**：
+```bash
+# 本地 stdio（无需 API key）
+npx -y claude-mem@17.18.1 mcp
+# 远程 Streamable HTTP（OAuth 2.1 PKCE + DCR）
+# https://cmem.ai/api/mcp
+# DCR 注册端点：https://cmem.ai/oauth/register
+```
+
+<small>许可与传输规格核查 · 2026-12-24 UTC。</small>
+
 </details>
 
 ---
