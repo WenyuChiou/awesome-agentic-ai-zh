@@ -11,7 +11,7 @@
 <a id="use-cases-life-scenarios--how-ai-helps"></a>
 ## 📌 What this path helps you do
 
-May invites you to dinner and wants a reply by Friday. Your **personal agent**, a ready-made app, notes “by 3 p.m. on Friday.” Where did 3 p.m. come from?
+May invites you to dinner and wants a reply by Friday. Your **personal agent**, a ready-made app like Meta Muse, Grok Bot or ChatGPT, notes “by 3 p.m. on Friday.” Where did 3 p.m. come from?
 
 Each stop adds one thing.
 
@@ -38,14 +38,14 @@ It’s all fictional. Leave out real names, passwords, medical records, contract
 <table align="center">
 <thead><tr><th scope="col">Stop</th><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">How you’ll use it</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">A1</th><td><strong>Personal Agent</strong></td><td>An assistant that can do several small tasks in a row.</td><td>Ask only for a draft at first.</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">A1</th><td><strong>Personal Agent</strong></td><td>It does several small tasks in a row.</td><td>First, ask only for a draft.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">A2</th><td><strong>Approval Gate</strong></td><td>It waits for you to agree before it acts.</td><td>Use one before sending, changing or paying.</td></tr>
-<tr><td><strong>Prompt Injection</strong></td><td>An instruction hidden in the material to trick the assistant.</td><td>A reply asks it to send out your calendar. It shouldn’t.</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">A2</th><td><strong>Approval Gate</strong></td><td>It waits for your OK, then acts.</td><td>Before sending, changing or paying.</td></tr>
+<tr><td><strong>Prompt Injection</strong></td><td>A hidden instruction that tricks the assistant.</td><td>A reply asks it to send out your calendar. It shouldn’t.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">A3</th><td><strong>Trigger</strong></td><td>When to use this step card.</td><td>Use it to plan a meal, not to ask if a restaurant is good.</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">A3</th><td><strong>Trigger</strong></td><td>When to use this step card.</td><td>For planning a meal, not asking if a restaurant is good.</td></tr>
 </tbody>
 </table>
 </div>
@@ -56,7 +56,7 @@ It’s all fictional. Leave out real names, passwords, medical records, contract
 <a id="-first-exercise-turn-a-fictional-message-into-a-checkable-reminder"></a>
 ### A1 · Your friend didn’t say what time. Will the assistant guess?
 
-A ten-minute warm-up. You’re An. Your usual AI assistant is your **personal agent**. A free ChatGPT, Gemini or Claude is fine. Paste in this **fictional** message.
+A ten-minute warm-up. You’re An. Your usual AI assistant is your **personal agent**. A free ChatGPT, Gemini or Claude works. Paste in this **fictional** message.
 
 ```text
 Message from May:

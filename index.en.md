@@ -115,7 +115,7 @@ An **AI Agent** works toward your goal in steps. It picks the next step and uses
 
 Rain ruins your park plans. The agent can check museum hours and prices. Even with permission to buy tickets, it should ask you first.
 
-**New here?** [Meet AI agents in Stage 0](stages/00-foundations.en.md){ target="_self" }. Choose A to use a personal agent, such as the [Meta Muse](https://muse.ai/) app. Choose B to have a coding agent edit files or write code. Choose C to build your own agent and join its steps into an **agentic workflow**.
+**New here?** [Meet AI agents in Stage 0](stages/00-foundations.en.md){ target="_self" }. Choose A to use a **personal agent**, such as the [Meta Muse](https://muse.ai/) app. Choose B to have a **coding agent** edit files or write code. Choose C to build your own agent and join its steps into an **agentic workflow**.
 
 [Try a meal expense report](stages/00-foundations.en.md#expense-practice){ target="_self" }　Give the agent three meal costs. Check what you spent and what you can claim.
 
