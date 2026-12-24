@@ -8,18 +8,18 @@ changes:
   zh-Hans: >-
     Meta Muse、Grok Bot 这类个人助手越来越常见，学 Agent 不一定要从写代码开始。学习地图因此从两条路线改成三条：A 用 Personal Agent，约 2 周。B 用 Coding Agent，约 8–10 周。C 自己做 Agent，约 16–22 周。以每周 5–8 小时估算，都包含共用基础。
   en: >-
-    Personal assistants such as Meta Muse and Grok Bot are becoming common, so learning about agents no longer has to start with code. The map now has three tracks instead of two: A, use a personal agent (about 2 weeks); B, use a coding agent (about 8–10 weeks); and C, build your own agent (about 16–22 weeks). The estimates assume 5–8 hours a week and include the shared foundation.
+    Personal assistants such as Meta Muse and Grok Bot are becoming common, so learning about agents does not have to start with code. The map now has three tracks instead of two: A, use a personal agent (about 2 weeks); B, use a coding agent (about 8–10 weeks); and C, build your own agent (about 16–22 weeks). The estimates assume 5–8 hours a week and include the shared foundation.
   links:
   - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/507
   - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/510
 - id: shared-foundation
   category: basics
   zh-TW: >-
-    三條路線都從 Stage 0–3 開始，熟悉的可以跳過。新的 Stage 3 用煮晚餐認識工具、連接器、MCP、記憶和 Skill。README 直接列出這四章，文件站上的核心詞和動手練習也一打開就看得到。
+    三條路線都從 Stage 0–3 開始，熟悉的可以跳過。新的 Stage 3 用煮晚餐認識工具、連接器、MCP、記憶和 Skill。README 直接列出這四章，文件站上這四章的核心詞和第一個練習也一打開就看得到。
   zh-Hans: >-
-    三条路线都从 Stage 0–3 开始，熟悉的可以跳过。新的 Stage 3 用做晚饭认识工具、连接器、MCP、记忆和 Skill。README 直接列出这四章，文档站上的核心词和动手练习也一打开就看得到。
+    三条路线都从 Stage 0–3 开始，熟悉的可以跳过。新的 Stage 3 用做晚饭认识工具、连接器、MCP、记忆和 Skill。README 直接列出这四章，文档站上这四章的核心词和第一个练习也一打开就看得到。
   en: >-
-    Every track starts with Stages 0–3, and you can skip what you already know. The new Stage 3 uses cooking dinner to explain tools, connectors, MCP, memory and Skills. The README lists all four chapters up front, and on the docs site their core terms and exercises are open from the start.
+    Every track starts with Stages 0–3, and you can skip what you already know. The new Stage 3 uses cooking dinner to explain tools, connectors, MCP, memory and Skills. The README lists all four chapters up front, and on the docs site their core terms and first exercise are open from the start.
   links:
   - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/507
   - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/512
@@ -41,7 +41,7 @@ changes:
   zh-Hans: >-
     路线 B 用一个买菜清单小项目走完 B1–B5：改一行再还原，用测试和 Git 修好程序，存规则和 Skill，接上只能读的食谱文件夹，最后放上 GitHub，由你决定要不要合并。用哪一家的助手都能做。
   en: >-
-    Track B follows one small grocery list project through B1–B5. Change a line and undo it, fix a bug with tests and Git, save rules and a Skill, connect a read-only recipe folder, then put the change on GitHub and decide whether to merge it. It works with any vendor’s agent.
+    Track B follows one small shopping list project through B1–B5. Change a line and undo it, fix a bug with tests and Git, save rules and a Skill, connect a read-only recipe folder, then put the change on GitHub and decide whether to merge it. It works with any vendor’s agent.
   links:
   - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/507
 - id: build-your-own-agent

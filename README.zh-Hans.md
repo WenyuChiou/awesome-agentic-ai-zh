@@ -65,10 +65,10 @@
 <table align="center">
 <thead><tr><th scope="col" width="31%">章节</th><th scope="col">这章学什么</th></tr></thead>
 <tbody>
-<tr><td nowrap><a href="stages/00-foundations.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/setup.webp" width="28" height="28" align="absmiddle" alt=""> <strong>0</strong><br>认识 AI 智能体</a></td><td><strong>个人助手也算 AI Agent 吗？</strong><br>看看它怎么调整行程，什么事该先问你。</td></tr>
-<tr><td><a href="stages/01-llm-basics.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/model.webp" width="28" height="28" align="absmiddle" alt=""> <strong>1</strong><br>认识语言模型</a></td><td><strong>AI 智能体的“大脑”是什么？</strong><br>看看语言模型如何回答，哪些信息需要另外查。</td></tr>
-<tr><td><a href="stages/02-prompt-engineering.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/prompt.webp" width="28" height="28" align="absmiddle" alt=""> <strong>2</strong><br>提示词设计</a></td><td><strong>怎么说，助手才知道我要什么？</strong><br>用东京行程练习写提示词，检查每天的安排会不会太赶。</td></tr>
-<tr><td><a href="stages/tools-and-skills.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>3</strong><br>工具、连接、技能与记忆</a></td><td><strong>助手怎么知道家里还有没有蛋？</strong><br>用煮晚餐认识工具、连接、<strong>Skill</strong> 和<strong>记忆</strong>，再用步骤卡检查买菜清单。</td></tr>
+<tr><td nowrap><a href="stages/00-foundations.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/setup.webp" width="28" height="28" align="absmiddle" alt=""> <strong>0</strong><br>认识 AI 智能体</a></td><td><strong>个人助手也算 AI&nbsp;Agent&nbsp;吗？</strong><br>看看它怎么调整行程，什么事该先问你。</td></tr>
+<tr><td><a href="stages/01-llm-basics.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/model.webp" width="28" height="28" align="absmiddle" alt=""> <strong>1</strong><br>认识语言模型</a></td><td><strong>AI 智能体的“大脑”是&#8288;什&#8288;么？</strong><br>看看语言模型如何回答，哪些信息需要另外查。</td></tr>
+<tr><td><a href="stages/02-prompt-engineering.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/prompt.webp" width="28" height="28" align="absmiddle" alt=""> <strong>2</strong><br>提示词设计</a></td><td><strong>怎么说，助手才知道我&#8288;要&#8288;什&#8288;么？</strong><br>用东京行程练习写提示词，检查每天的安排会&#8288;不&#8288;会&#8288;太&#8288;赶。</td></tr>
+<tr><td><a href="stages/tools-and-skills.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>3</strong><br>工具、连接、技能与记忆</a></td><td><strong>助手怎么知道家里还&#8288;有&#8288;没&#8288;有&#8288;蛋？</strong><br>用煮晚餐认识工具、连接、<strong>Skill</strong> 和<strong>记忆</strong>，再用步骤卡检查买菜清单。</td></tr>
 </tbody>
 </table>
 </div>
