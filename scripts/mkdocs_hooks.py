@@ -748,7 +748,10 @@ def on_page_markdown(markdown: str, *, page, config, files) -> str:
     markdown = _README_LINK.sub(r"\1about\2", markdown)
     if src in {"about.md", "about.en.md", "about.zh-Hans.md"}:
         markdown = drop_docs_site_pointer(markdown)
-    del basename, config, files
+    if basename == "CHANGELOG.md":
+        # It names every tool, so without this a search lists it before the lessons.
+        page.meta["search"] = {"boost": 0.01}
+    del config, files
     return strip_github_language_switcher(markdown)
 
 

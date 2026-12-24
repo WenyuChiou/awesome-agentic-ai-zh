@@ -63,6 +63,14 @@ report(async () => {
       expect(language + " " + word, found, right);
     }
   }
+  // The box completes a word only from a title the reader can see in the results.
+  for (const [language, right] of [["en", "skill"], ["zh-TW", "skill"], ["zh-Hans", ""]]) {
+    const ask = start(language, "THEME");
+    const docs = [page("en/one/", "Skill card", "One"), page("zh-Hans/one/", "技能", "Skill")];
+    if (language === "zh-TW") docs.pop();
+    await ask({ type: 0, data: { config, docs, options: { suggest: true } } });
+    expect(language + " completes", (await ask({ type: 2, data: "Skill*" })).data.suggest.join(" "), right);
+  }
   expect("another file", await start("en", "other.js")({ type: 2, data: "" }), "refused");
 });
 </script></html>"""
@@ -81,6 +89,7 @@ MENU = """<!doctype html><html lang="zh-TW"><head><meta charset="utf-8">
 </header><div class="md-sidebar--primary"></div>
 <a class="lesson" href="/docs/stages/one/">一</a><a class="lesson" href="/docs/en/stages/one/"><b>One</b></a>
 <a class="lesson" href="/docs/zh-Hans/stages/one/">一</a><a class="lesson" href="#part">段</a>
+<a class="lesson" href="https://example.org/docs/en/">Example</a>
 <script>""" + REPORT + """
 const document$ = { subscribe(fn) { this.mount = fn; fn(); } };
 </script><script src="header-controls.js"></script><script>
@@ -101,7 +110,7 @@ report(async () => {
     loaded.push(event.target.closest("a").target || "theme");
   });
   document.querySelectorAll(".lesson").forEach((link) => (link.firstElementChild || link).click());
-  expect("links to another language", loaded.join(" "), "theme _self _self theme");
+  expect("links to another language", loaded.join(" "), "theme _self _self theme theme");
 });
 </script></body></html>"""
 

@@ -226,7 +226,8 @@
   const folder = (url) => url.pathname.match(/\/(en|zh-Hans)\//)?.[1];
   document.addEventListener("click", (event) => {
     const link = event.target.closest?.("a[href]");
-    if (link && !link.target && folder(link) !== folder(location)) link.target = "_self";
+    if (!link || link.target || link.origin !== location.origin) return;
+    if (folder(link) !== folder(location)) link.target = "_self";
   }, true);
 
   if (typeof document$ !== "undefined") document$.subscribe(enhanceHeader);

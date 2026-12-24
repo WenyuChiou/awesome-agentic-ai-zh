@@ -21,9 +21,17 @@
   self.postMessage = (message) => {
     if (message.type === ANSWER) {
       // One item is one page: a list of the places in it that match.
-      const pages = message.data.items.filter((places) => isOwn(places[0].location));
+      const { items, suggest = [] } = message.data;
+      const pages = items.filter((places) => isOwn(places[0].location));
       // Someone who types in the other Chinese script still finds the lesson.
-      if (pages.length) message.data.items = pages;
+      if (pages.length) {
+        message.data.items = pages;
+        // The search box completes a word from one title, which can be in another language.
+        const titles = pages.flat().map((place) => place.title.replace(/<[^>]*>/g, "").toLowerCase());
+        if (!titles.some((title) => suggest.every((word) => title.includes(word)))) {
+          message.data.suggest = [];
+        }
+      }
     }
     send(message);
   };
