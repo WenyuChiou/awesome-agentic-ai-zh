@@ -19,7 +19,7 @@
 ## 🚪 進入條件
 
 - 做完[上一頁](harness-and-loop.md)，看得懂紅燈和綠燈，會用 Git 存檔和還原。
-- 沒有 Coding agent？把內容貼到任何聊天助手，請它挑錯。
+- 沒有 Coding Agent？把內容貼到任何聊天助手，請它挑錯。
 
 <details markdown="1">
 <summary>要花多久？會收費嗎？</summary>
@@ -151,7 +151,7 @@ git commit -m "Buy food that is not at home"
 ```
 
 <details markdown="1">
-<summary>它沒找到錯，或是沒有 Coding agent 可以修？</summary>
+<summary>它沒找到錯，或是沒有 Coding Agent 可以修？</summary>
 
 **沒找到**　這就是漏抓。把提示詞的「再找會算錯的地方」換成「用冰箱是空的、過期、剛好到期三種情況各算一次」，再試一次。換一個模型也可以。
 

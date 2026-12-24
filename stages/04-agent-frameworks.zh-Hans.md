@@ -4,7 +4,7 @@
 
 <a id="stage-4--workflow-graph-与-agent-框架"></a>
 
-> [← C2 查资料、记偏好](06-memory-rag.zh-Hans.md) · **路线 C · 自己建一套 Agentic Workflow** · [下一站：B、C 共用](harness-and-loop.zh-Hans.md)
+> [← C2 查资料、记偏好](06-memory-rag.zh-Hans.md) · **路线 C · 自己做 Agent** · [下一站：B、C 共用](harness-and-loop.zh-Hans.md)
 
 在 C1，助手会查台北的气温。在 C2，它会查景点的开馆时间。现在把两件事接起来，请它写一篇台北旅游简介。
 

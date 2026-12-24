@@ -2,7 +2,7 @@
 
 > **繁體中文** | [简体中文](./PROGRESS.zh-Hans.md) | [English](./PROGRESS.en.md)
 
-先學共用基礎，再選一條路線。想直接用助手選 **路線 A**，想請助手改檔案或寫程式選 **路線 B**，想自己寫程式建流程選 **路線 C**。
+先學共用基礎，再選一條路線。想用手機交代小事選 **路線 A**，想請助手改檔案或寫程式選 **路線 B**，想自己做 Agent 選 **路線 C**。
 
 **怎麼用這份清單**
 
@@ -29,7 +29,7 @@
 ---
 
 <a id="track-a--只用-app"></a>
-## 路線 A · 直接用 AI Agent
+## 路線 A · 用 Personal Agent
 
 - [ ] 我能[核對提醒草稿](branches/for-everyday-users.md#reminder-practice)，確認助手沒猜時間、沒送出。（A1）
 - [ ] 我能說出[哪些權限這次用不到](branches/for-everyday-users.md#agent-permissions)。時間對不上時，助手會問我。（A2）
@@ -43,7 +43,7 @@
 <a id="track-a--cli-power-user"></a>
 
 <a id="track-a--讓助手讀檔和檢查修改"></a>
-## 路線 B · 用 Coding agent 開發
+## 路線 B · 用 Coding Agent
 
 想讓助手讀檔、改檔，從 B1 開始。
 
@@ -59,7 +59,7 @@
 ---
 
 <a id="track-b--agent-builder"></a>
-## 路線 C · 自己建一套 Agentic Workflow
+## 路線 C · 自己做 Agent
 
 > 想自己打造助手？先讓它用一個工具，再試著把幾個步驟接成工作流程。
 
@@ -104,9 +104,9 @@
 
 先學共用基礎 `Stage 0 → 1 → 2 → 3`，再選一條路線。
 
-- **路線 A**（直接用 AI Agent）　`A1 → A2 → A3 → A4`。做完 A1 就能做專題「用助手比價」，A1–A4 都做過會更順。
-- **路線 B**（用 Coding agent 開發）　`B1 → B2 → B3 → B4 → B、C 共用 → B5`。通過 B5 就能做專題「用助手比價」。
-- **路線 C**（自己建一套 Agentic Workflow）　`C1 → C2 → C3 → B、C 共用 → C4`。進階設計選修。
+- **路線 A**（用 Personal Agent）　`A1 → A2 → A3 → A4`。做完 A1 就能做專題「用助手比價」，A1–A4 都做過會更順。
+- **路線 B**（用 Coding Agent）　`B1 → B2 → B3 → B4 → B、C 共用 → B5`。通過 B5 就能做專題「用助手比價」。
+- **路線 C**（自己做 Agent）　`C1 → C2 → C3 → B、C 共用 → C4`。進階設計選修。
 
 想讓助手操作網頁，三條路線都可以選修[最後一章](stages/08-agent-interfaces.md)。
 

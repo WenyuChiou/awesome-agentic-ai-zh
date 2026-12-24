@@ -43,9 +43,9 @@
 
 ## 🚪 進入條件
 
-- **路線 A · 直接用 AI Agent**　做完 [A2 的連接與權限](../branches/for-everyday-users.md#agent-permissions)就能來。先做開頭的兩次問答，再讀[四道安全檢查](#s8-checks)。你的助手能操作網頁，再試[練習 1](#s8-read)。
-- **路線 B · 用 Coding agent 開發**　在 [B4](05-claude-code-ecosystem.md) 接過只讀的資料夾？這次改接網頁。先讀核心詞和[四道安全檢查](#s8-checks)，再做[練習 1](#s8-read)。
-- **路線 C · 自己建一套 Agentic Workflow**　在 [C4](07-multi-agent-production.md)，寄摘要前要先問你。換成按「報名」，助手能自己決定嗎？讀過練習 1 的限制，就能用 Python 3.10 以上版本離線做[練習 2](#s8-decide)。[進階設計](./07.5-advanced-agentic-concepts.md)選讀。
+- **路線 A · 用 Personal Agent**　做完 [A2 的連接與權限](../branches/for-everyday-users.md#agent-permissions)就能來。先做開頭的兩次問答，再讀[四道安全檢查](#s8-checks)。你的助手能操作網頁，再試[練習 1](#s8-read)。
+- **路線 B · 用 Coding Agent**　在 [B4](05-claude-code-ecosystem.md) 接過只讀的資料夾？這次改接網頁。先讀核心詞和[四道安全檢查](#s8-checks)，再做[練習 1](#s8-read)。
+- **路線 C · 自己做 Agent**　在 [C4](07-multi-agent-production.md)，寄摘要前要先問你。換成按「報名」，助手能自己決定嗎？讀過練習 1 的限制，就能用 Python 3.10 以上版本離線做[練習 2](#s8-decide)。[進階設計](./07.5-advanced-agentic-concepts.md)選讀。
 
 **只有聊天功能也能學。** 做完開頭的兩次問答，接著讀下面的例子。工具能限制操作範圍時，再補網頁實測。練習 3、4 選做。
 

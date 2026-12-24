@@ -2,7 +2,7 @@
 
 > [繁體中文](./PROGRESS.md) | [简体中文](./PROGRESS.zh-Hans.md) | **English**
 
-Start with the shared foundation, then choose one track. Choose **Track A** to use an assistant directly, **Track B** to have an assistant edit files or write code, or **Track C** to build your own workflow.
+Start with the shared foundation, then choose one track. Choose **Track A** to hand over small tasks on your phone, **Track B** to have an assistant edit files or write code, or **Track C** to build your own agent.
 
 **How to use this checklist**
 
@@ -30,7 +30,7 @@ You can work through all four chapters on a phone. Try the code examples if you 
 ---
 
 <a id="track-a--app-only"></a>
-## Track A · Use an AI agent directly
+## Track A · Use a personal agent
 
 - [ ] I can [check a draft reminder](branches/for-everyday-users.en.md#reminder-practice) against its source. The assistant didn’t guess a time and nothing was sent. (A1)
 - [ ] I can name [the permissions this task doesn’t need](branches/for-everyday-users.en.md#agent-permissions). If the times don’t match, the assistant asks me. (A2)
@@ -45,7 +45,7 @@ Once you finish A1, you can [try the quote project](CAPSTONE.en.md#track-a-proje
 
 <a id="track-a--work-with-files-and-check-changes"></a>
 
-## Track B · Develop with a coding agent
+## Track B · Use a coding agent
 
 Want an assistant to read and edit files? Start at B1.
 
@@ -62,7 +62,7 @@ Want an assistant to read and edit files? Start at B1.
 
 <a id="track-b--agent-builder"></a>
 
-## Track C · Build your own agentic workflow
+## Track C · Build your own agent
 
 > Want to build your own assistant? Give it one tool first, then connect several steps into a workflow.
 
@@ -107,9 +107,9 @@ Choose one track for your capstone. [See the project brief and scoring rubrics](
 
 Start with the shared foundation, `Stage 0 → 1 → 2 → 3`, then choose a track.
 
-- **Track A** (use an AI agent directly) · `A1 → A2 → A3 → A4`. You can start the quote comparison project once you finish A1. It goes more smoothly after all four.
-- **Track B** (develop with a coding agent) · `B1 → B2 → B3 → B4 → Shared by B and C → B5`. You can start the quote comparison project once you pass B5.
-- **Track C** (build your own agentic workflow) · `C1 → C2 → C3 → Shared by B and C → C4`. Advanced design is optional.
+- **Track A** (use a personal agent) · `A1 → A2 → A3 → A4`. You can start the quote comparison project once you finish A1. It goes more smoothly after all four.
+- **Track B** (use a coding agent) · `B1 → B2 → B3 → B4 → Shared by B and C → B5`. You can start the quote comparison project once you pass B5.
+- **Track C** (build your own agent) · `C1 → C2 → C3 → Shared by B and C → C4`. Advanced design is optional.
 
 Want the assistant to use web pages? On any track, you can take the [last chapter](stages/08-agent-interfaces.en.md) as an extra.
 

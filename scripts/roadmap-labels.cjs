@@ -78,8 +78,8 @@ function bannerText(lang, { art, size: [width, height], nodes, paths, cards, cle
 
   Object.entries(cards.boxes).forEach(([id, [x, y, w, h]], i) => {
     const { line, title } = colors[id];
-    const cx = x + 74, cy = y + h / 2, left = cx + cards.badge + 22;
-    if (i) out.push(`<path d="M${x} ${y + 20}V${y + h - 22}" stroke="#d6dce1" stroke-width="1.6"/>`);
+    const cx = x + cards.center, cy = y + h / 2, left = cx + cards.badge + 17;
+    if (i) out.push(`<path data-edge="card ${id}" d="M${x} ${y + 20}V${y + h - 22}" stroke="#d6dce1" stroke-width="1.6"/>`);
     if (id === "c") {
       const [sx, sy, side] = cards.wrench;
       out.push(`<clipPath id="badge"><circle cx="${cx}" cy="${cy}" r="${cards.badge + 1}"/></clipPath>` +
@@ -90,7 +90,7 @@ function bannerText(lang, { art, size: [width, height], nodes, paths, cards, cle
     }
     const [route, purpose] = b.cards[id][0].split(" — ");
     text(left, cy - 23, route, en ? 20 : 21, title, 700, "start");
-    text(left, cy + 9, purpose, en ? 23 : 26, NAVY, 700, "start");
+    text(left, cy + 9, purpose, en ? 22 : 25, NAVY, 700, "start");
     text(left, cy + 37, b.cards[id][1], en ? 16.5 : 18, "#33435c", 500, "start");
   });
 

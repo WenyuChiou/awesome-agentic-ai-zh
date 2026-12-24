@@ -4,7 +4,7 @@
 
 <a id="a1--请助手改一行改错了怎么还原"></a><a id="a1--选一个-cli-agent安全地完成第一个小任务"></a>
 
-> <a href="../../stages/tools-and-skills.zh-Hans.md">← Stage 3 工具与技能</a> · **路线 B · 用 Coding agent 开发** · [下一站：B2](code-and-test.zh-Hans.md)
+> <a href="../../stages/tools-and-skills.zh-Hans.md">← Stage 3 工具与技能</a> · **路线 B · 用 Coding Agent** · [下一站：B2](code-and-test.zh-Hans.md)
 
 <!-- freshness: canonical=tracks/cli/A1-cli-intro.md; verified_on=2026-12-18; scope=cli-tools,access,permissions,maintenance; max_age_days=90 -->
 
@@ -51,7 +51,7 @@
 <table align="center">
 <thead><tr><th scope="col">什么时候用</th><th scope="col">核心词</th><th scope="col">白话说法</th><th scope="col">这次怎么用</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">动手前</th><td><strong>Coding agent（程序开发助手）</strong></td><td>会进门动手的师傅，不只在电话里给建议。</td><td>它能读文件、改文件、执行指令。</td></tr>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">动手前</th><td><strong>Coding Agent（程序开发助手）</strong></td><td>会进门动手的师傅，不只在电话里给建议。</td><td>它能读文件、改文件、执行指令。</td></tr>
 <tr><td><strong>工作文件夹（Workspace）</strong></td><td>这次让它进哪个房间。</td><td>只开 <code>shopping-list</code>，别开整个桌面。</td></tr>
 <tr><td><strong>只读（Read-only）</strong></td><td>可以看，不能动。</td><td>先让它找出错在哪一行。</td></tr>
 </tbody>
@@ -136,7 +136,7 @@ README.txt 哪一行
 
 它应该说**第 4 行**。说明文件写 `shoping.py`，文件夹里的文件名是 `shopping.py`，少了一个 p。
 
-只看文字找不出这个错，要打开文件夹对照文件名。这就是 Coding agent 比聊天 App 多做的事。
+只看文字找不出这个错，要打开文件夹对照文件名。这就是 Coding Agent 比聊天 App 多做的事。
 
 <details markdown="1">
 <summary>只读也有漏洞吗？</summary>
@@ -221,7 +221,7 @@ README.txt 哪一行
 
 星级表示这份教材的推荐程度。先看跟你有关的五颗星就好。**沙箱**（Sandbox）会限制助手能碰哪些文件。
 
-<div class="reader-resource-catalog" role="region" tabindex="0" aria-label="精选 Coding agent" data-stage-projects="true">
+<div class="reader-resource-catalog" role="region" tabindex="0" aria-label="精选 Coding Agent" data-stage-projects="true">
 <table align="center">
 <thead>
 <tr><th scope="col">分类</th><th scope="col">Project</th><th scope="col">推荐度</th><th scope="col">适合谁</th><th scope="col">先注意什么</th></tr>

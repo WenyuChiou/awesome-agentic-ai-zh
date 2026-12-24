@@ -9,9 +9,10 @@
 ## 全站唯一學習順序
 
 - 共用基礎：`Stage 0 → 1 → 2 → 3`。Stage 3 是 `tools-and-skills.md`，教工具、連接器、MCP、記憶、規則、Skill、核准、排程和工作流程。
-- 路線 A（直接用 AI Agent）：`A1 → A2 → A3 → A4`，四站都在 `branches/for-everyday-users.md`，不用終端機。
-- 路線 B（用 Coding agent 開發）：`B1 → B2 → B3 → B4 → B、C 共用 → B5`。
-- 路線 C（自己建一套 Agentic Workflow）：`C1 → C2 → C3 → B、C 共用 → C4`。
+- 路線 A（用 Personal Agent）：`A1 → A2 → A3 → A4`，四站都在 `branches/for-everyday-users.md`，不用終端機。
+- 路線 B（用 Coding Agent）：`B1 → B2 → B3 → B4 → B、C 共用 → B5`。
+- 路線 C（自己做 Agent）：`C1 → C2 → C3 → B、C 共用 → C4`。
+- 路線名稱只用上面這三個，英文是 Use a personal agent、Use a coding agent、Build your own agent。README、首頁、選單、各張圖和每章開頭的導覽都一樣。首頁和各路線第一次提到時，補一句它是什麼樣的助手。
 - B、C 共用有兩頁，先後固定。`harness-and-loop.md` 教設邊界、調 Harness、跑 Loop；`review-and-trim.md` 教請另一個助手挑錯，換模型後怎麼精簡規則檔。首頁地圖把兩頁畫成同一站。
 - 選修：操作網頁（`08`）三條都能讀，進階設計（`07.5`）給 B、C。兩者都不是結業條件。
 - 結業專題：A、B 做 `#track-a-project`，C 做 `#track-b-project`。
@@ -35,7 +36,7 @@ README、PROGRESS、CAPSTONE、章節頁首、章末下一站與路線圖必須�
 
 - **先找共同點，再由淺到深。** 不管用哪家助手，都會碰到工具、連接、記憶、規則、Skill 和核准，所以放在 Stage 3，用煮晚餐當例子。
 - **A 不寫程式。** 每站只多加一樣東西：交代一件事、開一項權限、存一張步驟卡、把步驟串起來。
-- **B 不綁廠商。** 練習用任何 Coding agent 都能做。Claude Code 專屬的零件留在 B4 後半，當查閱資料。
+- **B 不綁廠商。** 練習用任何 Coding Agent 都能做。Claude Code 專屬的零件留在 B4 後半，當查閱資料。
 - **C 才需要 RAG。** 要自己寫迴圈、自己接資料的人，才會用到 C1 的 Agent Loop 和 C2 的檢索。A、B 不教 RAG。
 - **邊界、Harness、Loop 由 B、C 一起學。** B 調整助手現成的設定，C 自己寫程式，觀念和練習資料夾相同。
 - **B1–B5 用同一個 `shopping-list` 小專案。** 三語練習包由 `scripts/build-shopping-list.py` 產生，專案裡故意留一個錯，修好後四題測試都會過。
@@ -76,7 +77,7 @@ README、PROGRESS、CAPSTONE、章節頁首、章末下一站與路線圖必須�
 | **Stage 1** 認識語言模型 | 「為什麼提到下雨，模型就容易想到雨傘？」 | 從接話認識詞元、上下文和選詞方式，學會查證。模型訓練與程式練習選讀。 |
 | **Stage 2** 提示詞設計 | 「怎麼說，助手才知道行程怎樣算太趕？」 | 把東京行程的要求寫清楚，再用六筆客服留言比較提示詞的效果。 |
 | **Stage 3** 工具、連接、技能與記憶 | 「助手怎麼知道家裡有蛋？」 | 用煮晚餐分清工具、MCP、記憶、規則、Skill 和核准，不用寫程式。 |
-| **A1–A4** 直接用 AI Agent | 「怎麼把一件小事放心交給助手？」 | 核對提醒草稿 → 只開需要的權限 → 存成 Skill → 串成流程。 |
+| **A1–A4** 用 Personal Agent | 「怎麼把一件小事放心交給助手？」 | 核對提醒草稿 → 只開需要的權限 → 存成 Skill → 串成流程。 |
 | **B1** 改一行，再還原 | 「助手改錯了，怎麼回去？」 | 先唯讀、再改一行、最後還原。 |
 | **B2** 改程式，跑測試 | 「改完怎麼知道沒弄壞別的地方？」 | 看紅燈、修到綠燈，用 Git 存檔。 |
 | **B3** 存規則，做 Skill | 「每次都要重講一遍嗎？」 | 規則檔放每次都要遵守的事，Skill 放偶爾才用的步驟。 |
@@ -542,7 +543,7 @@ Walkthrough 的固定 production 收尾是 `Eval → Observability → Human App
 
 ### A1 的固定閱讀形狀
 
-- 第一遍先用五個可見核心詞分清 **LLM**、**Provider API**、**Router**、**Coding agent** 與 **Local runtime**。OpenRouter 放在 Router；OpenCode 與 Pi 放在 coding agent／harness；Ollama 放在 local runtime。
+- 第一遍先用五個可見核心詞分清 **LLM**、**Provider API**、**Router**、**Coding Agent** 與 **Local runtime**。OpenRouter 放在 Router；OpenCode 與 Pi 放在 coding agent／harness；Ollama 放在 local runtime。
 - `📌`、`📚`、`🛠`、`🎯`、`✅` 路標、必修閱讀與 11 筆五星工具表保持可見。時間、帳號、費用與完整步驟預設收合。
 - CLI-1 的第一個請求使用可直接複製的完整 `text` block。CLI-1 至 CLI-4 的標題、anchor 與一句話成果保持可見。
 - 11 筆工具表固定為 `4／5／2` 三組，保留既有五星編輯評分並移除會變動的 GitHub stars 數字。評分是路徑建議，不是總排名。

@@ -562,15 +562,15 @@ def test_every_title_icon_is_on_disk_and_matches_the_home_page_map():
 def test_track_tabs_are_short_and_keep_the_full_name_as_a_tooltip():
     tab = '<a href="../x/" class="md-tabs__link">\n  {}\n</a>'
     for full, short, rest in (
-        ("路線 B — 用 Coding agent 開發", "路線 B", "用 Coding agent 開發"),
-        ("路线 C — 自己建一套 Agentic Workflow", "路线 C", "自己建一套 Agentic Workflow"),
-        ("Track A — Use an AI agent directly", "Track A", "Use an AI agent directly"),
+        ("路線 B — 用 Coding Agent", "路線 B", "用 Coding Agent"),
+        ("路线 C — 自己做 Agent", "路线 C", "自己做 Agent"),
+        ("Track A — Use a personal agent", "Track A", "Use a personal agent"),
     ):
         assert hooks.shorten_track_tabs(tab.format(full)) == tab.format(short).replace(
             'class="md-tabs__link"', f'class="md-tabs__link" title="{rest}"'
         )
     # Other tabs and the sidebar are left alone.
-    for other in (tab.format("B、C 共用"), '<span class="md-ellipsis">路線 B — 用 Coding agent 開發</span>'):
+    for other in (tab.format("B、C 共用"), '<span class="md-ellipsis">路線 B — 用 Coding Agent</span>'):
         assert hooks.shorten_track_tabs(other) == other
 
 
@@ -713,9 +713,11 @@ def test_no_heading_line_starts_with_a_dash_or_a_slash():
     # A product name stays whole too, until the screen is too small for it.
     assert tidy("<h3>問 Claude Code 的功能</h3>") == '<h3>問 <span class="aaz-name">Claude Code</span> 的功能</h3>'
     # An icon or a command in front does not switch this off. Code stays as written.
-    assert tidy("<h1><span></span>直接用 AI Agent，把小事交給它</h1>") == (
-        '<h1><span></span>直接用 <span class="aaz-name">AI Agent</span>，把小事交給它</h1>'
+    assert tidy("<h1><span></span>路線 A：用 Personal Agent，把小事交給它</h1>") == (
+        '<h1><span></span>路線 A：<span class="aaz-name">用 Personal Agent</span>，把小事交給它</h1>'
     )
+    # 使用 is one word, so only the name after it is kept whole.
+    assert '使用 <span class="aaz-name">Claude Code</span>' in tidy("<h3>使用 Claude Code</h3>")
     assert tidy("<h3><code>a — b</code> — 說明</h3>") == "<h3><code>a — b</code>\u00a0— 說明</h3>"
 
 
@@ -1054,6 +1056,7 @@ def test_the_back_link_on_the_examples_page_stays_on_the_home_page(src, url):
     ("練習 2：Few-Shot（給例子）", "[練習 2]：<wbr>[Few-Shot]<wbr>（給例子）"),
     ("Exercise 2 (Track C): Check first", "[Exercise 2] ([Track C]): Check first"),
     ("B4 — 接工具", "B4~— 接工具"),
+    ("路線 A — 用 Personal Agent", "[路線 A]~— [用 Personal Agent]"),
     ("反思（Reflexion / Self-Refine）", "反思<wbr>（Reflexion~/ [Self-Refine]）"),
     ("上線：Approval／Recovery", "上線：<wbr>Approval^／<wbr>Recovery"),
     ("Don’t stop: “read” it", "Don’t stop: “read” it"),
@@ -1075,6 +1078,10 @@ def test_the_built_page_gets_the_menu_breaks():
     for tag in ("span", "div"):
         html = f'<html lang="zh"><head></head><body><{tag} class="md-ellipsis">\n  要讓助手讀取我的檔案嗎？\n</{tag}></body></html>'
         assert "要讓助手讀取我的<wbr>" in hooks.on_post_page(html, page=page, config=config)
+    # The title of the open phone menu stays one piece, because that box is a flex box.
+    title = '<label class="md-nav__title" for="__nav_4">\n<span class="md-nav__icon md-icon"></span>\n路線 A — 用 Personal Agent\n</label>'
+    html = hooks.break_menu_labels_between_phrases(title)
+    assert re.search(r'</span><span>\s*<span class="aaz-menu-word">路線 A</span>.*用 Personal Agent</span>\s*</span></label>', html)
 
 
 def test_safari_can_break_the_home_page_and_the_line_under_a_title_after_a_comma():

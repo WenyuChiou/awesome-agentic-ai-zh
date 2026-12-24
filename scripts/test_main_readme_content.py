@@ -294,7 +294,7 @@ def test_visible_mainline_keeps_reader_decisions_and_resources(locale: str, page
     assert re.findall(r"^<img[^>]+> <strong>([ABC])<br>", "\n".join(rows), re.M) == ["A", "B", "C"]
     assert "app" in rows[0].lower() and '<a href="https://muse.ai/">Meta Muse</a>' in rows[0]
     assert "coding agent" in rows[1].lower()
-    workflow = {"zh-TW": "工作流程", "zh-Hans": "工作流程", "en": "Design a workflow"}[locale]
+    workflow = {"zh-TW": "工作流程", "zh-Hans": "工作流程", "en": "in code"}[locale]
     assert workflow in rows[2] and "agentic workflow" in rows[2].lower() and "C1" in rows[2]
     # Each old heading now leads to the track that took over its lessons.
     legacy_app, legacy_cli, legacy_builder = {

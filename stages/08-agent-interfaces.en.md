@@ -48,9 +48,9 @@ Start a new chat. Paste the same prompt, replacing “Saturday at 2 pm” with �
 
 ## 🚪 Entry requirements
 
-- **Track A · Use an AI agent directly**　Start after [A2](../branches/for-everyday-users.en.md#agent-permissions). Try both prompts above, then read the [four safety checks](#s8-checks). If your assistant can operate web pages, try [Exercise 1](#s8-read).
-- **Track B · Develop with a coding agent**　Start after [B4](05-claude-code-ecosystem.en.md). Read the core terms and [safety checks](#s8-checks), then try [Exercise 1](#s8-read).
-- **Track C · Build your own agentic workflow**　Start after [C4](07-multi-agent-production.en.md). Read the limits in Exercise 1. Run [Exercise 2](#s8-decide) offline with Python 3.10 or later. [Advanced design](./07.5-advanced-agentic-concepts.en.md) is optional.
+- **Track A · Use a personal agent**　Start after [A2](../branches/for-everyday-users.en.md#agent-permissions). Try both prompts above, then read the [four safety checks](#s8-checks). If your assistant can operate web pages, try [Exercise 1](#s8-read).
+- **Track B · Use a coding agent**　Start after [B4](05-claude-code-ecosystem.en.md). Read the core terms and [safety checks](#s8-checks), then try [Exercise 1](#s8-read).
+- **Track C · Build your own agent**　Start after [C4](07-multi-agent-production.en.md). Read the limits in Exercise 1. Run [Exercise 2](#s8-decide) offline with Python 3.10 or later. [Advanced design](./07.5-advanced-agentic-concepts.en.md) is optional.
 
 **Chat only?** Try both prompts above, then read the examples. Exercises 3 and 4 are optional.
 

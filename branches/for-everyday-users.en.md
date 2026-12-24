@@ -1,19 +1,19 @@
-# Track A: Use an AI agent directly
+# Track A: Use a personal agent
 
 > [繁體中文](./for-everyday-users.md) | [简体中文](./for-everyday-users.zh-Hans.md) | **English**
 
 <a id="extension-path-for-everyday-users"></a>
 
-> <a href="../stages/tools-and-skills.en.md">← Stage 3 Tools and skills</a> · Works on a phone or in a browser. No coding needed.
+> <a href="../stages/tools-and-skills.en.md">← Stage 3 Tools and skills</a> · Works on a phone or in a browser. No coding.
 
 <!-- freshness: canonical=branches/for-everyday-users.md; verified_on=2026-12-22; scope=chat-apps,connectors,privacy,project-status; max_age_days=90 -->
 
 <a id="use-cases-life-scenarios--how-ai-helps"></a>
 ## 📌 What this path helps you do
 
-May invites you to dinner and wants an answer by Friday. Your assistant’s reminder says “by 3 p.m. on Friday.” Where did 3 p.m. come from?
+May invites you to dinner and wants a reply by Friday. Your **personal agent**, a ready-made app, notes “by 3 p.m. on Friday.” Where did 3 p.m. come from?
 
-Each stop adds one more thing.
+Each stop adds one thing.
 
 - [A1 Hand over a task](#reminder-practice) Will it guess the time?
 - [A2 Connections and permissions](#agent-permissions) It wants your calendar. Allow it?

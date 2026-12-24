@@ -146,10 +146,10 @@ _BANNER_MOTION_LABELS = {
     "zh-Hans": ("播放动画", "停止动画", "动画已停用：系统偏好减少动态效果"),
 }
 _BANNER_ROUTE_HINTS = {
-    "zh-TW": "先學共用基礎，再選一條：A 直接用 AI Agent，B 用 Coding agent 開發，C 自己建一套 Agentic Workflow。",
-    "en": "Start with the shared foundation. Then choose A: use an AI agent directly, "
-    "B: develop with a coding agent, or C: build your own agentic workflow.",
-    "zh-Hans": "先学共用基础，再选一条：A 直接用 AI Agent，B 用 Coding agent 开发，C 自己建一套 Agentic Workflow。",
+    "zh-TW": "先學共用基礎，再選一條：A 用 Personal Agent，B 用 Coding Agent，C 自己做 Agent。",
+    "en": "Start with the shared foundation. Then choose A: use a personal agent, "
+    "B: use a coding agent, or C: build your own agent.",
+    "zh-Hans": "先学共用基础，再选一条：A 用 Personal Agent，B 用 Coding Agent，C 自己做 Agent。",
 }
 _ROLE_ROUTE_HINTS = {
     "zh-TW": "依需求選一條延伸路線，不必全部走完。",
@@ -932,7 +932,9 @@ def keep_short_labels_whole(html: str) -> str:
     return _SHORT_CELL.sub(keep, _TABLE_LABEL.sub(replace, html))
 
 
-_HEADING_NAME = re.compile(r"(Claude|AI|Coding|Agentic|Prompt) (Code|Agent|Workflow|Engineering)", re.I)
+# 用 goes with the name after it: 路線 A：用 Personal Agent never leaves 用 at the end of a line.
+_USE = r"(?:(?<=[\s：])用 )"
+_HEADING_NAME = re.compile(_USE + r"?(Claude|AI|Personal|Coding|Agentic|Prompt) (Code|Agent|Workflow|Engineering)", re.I)
 
 
 def keep_heading_marks_on_their_line(html: str) -> str:
@@ -1050,13 +1052,17 @@ def keep_last_two_characters_together(html: str) -> str:
     )
 
 
-# An entry in a menu, or the title of the next page at the foot of this one.
-_MENU_LABEL = re.compile(r'(<(span|div) class="md-ellipsis">)([^<]+)(?=</\2>)')
+# An entry in a menu, the title of the open phone menu, or the title of the next page at the foot of this one.
+_MENU_LABEL = re.compile(
+    r'(<(span|div) class="md-ellipsis">|<(label) class="md-nav__title"[^>]*>\s*<span class="md-nav__icon md-icon"></span>)'
+    r"(?P<name>[^<]+)(?=</(?:\2|\3)>)"
+)
 # The last four characters of a long Chinese name. 是否 and 一個 are not cut in half to get there.
 _MENU_END = re.compile(
     "(?<=[\u4e00-\u9fff]{4})(?:是(?=否)|一(?=[個个]))?[\u4e00-\u9fff]{3}[\u4e00-\u9fff？！）]\\s*\\Z"
 )
 _SHORT_HYPHEN = re.compile(r"(?<![\w-])[A-Za-z]{2,7}-[A-Za-z]{2,7}(?![\w-])")
+_MENU_TRACK_NAME = re.compile(_USE + r"(?:Personal|Coding) Agent")
 
 
 def break_menu_labels_between_phrases(output: str) -> str:
@@ -1064,15 +1070,16 @@ def break_menu_labels_between_phrases(output: str) -> str:
 
     def replace(match: re.Match[str]) -> str:
         # "1." and 100 句 stay together, and no line starts with a dash or a slash.
-        label = match[3].replace(" — ", "\u00a0— ").replace(" / ", "\u00a0/ ")
+        label = match["name"].replace(" — ", "\u00a0— ").replace(" / ", "\u00a0/ ")
         label = re.sub(r"(?<=\d\.) ", "\u00a0", label)
         label = _NUMBER_AND_UNIT.sub(lambda unit: unit[0].replace(" ", "\u00a0"), label)
         label = break_between_phrases(label).replace("／", "\u2060／")
         # TauricResearch/TradingAgents continues after its slash. 5.1–5.8 is one word, as in the text.
         label = re.sub(r"(?<=[\w.-]{5})/(?=[\w.-]{5})", "/<wbr>", label)
-        for word in (_DATE, _RANGE, _SHORT_HYPHEN, _TRACK, _EXERCISE, _MENU_END):
+        for word in (_DATE, _RANGE, _SHORT_HYPHEN, _TRACK, _EXERCISE, _MENU_END, _MENU_TRACK_NAME):
             label = word.sub(r'<span class="aaz-menu-word">\g<0></span>', label)
-        return match[1] + label
+        # The title of the phone menu is a flex box, where every loose piece would get a line of its own.
+        return match[1] + (f"<span>{label}</span>" if match[3] else label)
 
     return _MENU_LABEL.sub(replace, output)
 

@@ -2,7 +2,7 @@
 
 > [繁體中文](./06-memory-rag.md) | [简体中文](./06-memory-rag.zh-Hans.md) | **English**
 
-> [← C1 Tools and the loop](03-tool-use-and-hello-agent.en.md) · **Track C · Build your own agentic workflow** · [Next: C3 Arrange the workflow](04-agent-frameworks.en.md)
+> [← C1 Tools and the loop](03-tool-use-and-hello-agent.en.md) · **Track C · Build your own agent** · [Next: C3 Arrange the workflow](04-agent-frameworks.en.md)
 
 <!-- freshness: canonical=stages/06-memory-rag.md; verified_on=2026-12-16; scope=rag,retrieval,embeddings,vector-stores,memory,evaluation,project-status; max_age_days=90 -->
 

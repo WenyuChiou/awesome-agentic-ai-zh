@@ -4,7 +4,7 @@
 
 <div align="center" markdown="1">
 
-![Read the shared foundation, Stages 0–3, first. Then choose A to use an assistant directly, B to develop and write code, or C to build your own workflow. B and C share a section in the middle, and all three tracks end at the shared optional chapters. You can also pick a role exercise at any time.](resources/diagrams/banner.en.svg)
+![Read the shared foundation, Stages 0–3, first. Then choose A to use a personal agent, B to use a coding agent, or C to build your own agent. B and C share a section in the middle, and all three tracks end at the shared optional chapters. You can also pick a role exercise at any time.](resources/diagrams/banner.en.svg)
 
 # awesome-agentic-ai-zh
 
@@ -42,9 +42,9 @@ Rain ruins your park plans. The agent can check museum hours and prices. Even wi
 <table align="center">
 <thead><tr><th scope="col" width="31%">I want to…</th><th scope="col">Start here</th></tr></thead>
 <tbody>
-<tr><td><img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A<br>Use an AI agent directly</strong></td><td>Try an app like <a href="https://muse.ai/">Meta Muse</a> to <a href="branches/for-everyday-users.en.md#reminder-practice">draft a reminder from a message</a> (no code).</td></tr>
-<tr><td><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B<br>Develop or write code</strong></td><td>Ask a <strong>coding agent</strong> to edit files in your folder. First, <a href="tracks/cli/A1-cli-intro.en.md">change one line, then undo it</a>.</td></tr>
-<tr><td><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C<br>Build your own agentic workflow</strong></td><td>Design a workflow in code. In C1, <a href="stages/03-tool-use-and-hello-agent.en.md">build a small weather tool</a>. New to coding? See <a href="resources/first-python.en.md#developer-tools">coding basics</a>.</td></tr>
+<tr><td><img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A<br>Use a personal agent</strong></td><td>A ready-made app like <a href="https://muse.ai/">Meta Muse</a>. First, <a href="branches/for-everyday-users.en.md#reminder-practice">draft a reminder from a message</a> (no code).</td></tr>
+<tr><td><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B<br>Use a coding agent</strong></td><td>Claude Code or Codex can edit your files. First, <a href="tracks/cli/A1-cli-intro.en.md">change one line, then undo it</a>.</td></tr>
+<tr><td><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C<br>Build your own agent</strong></td><td>Design an agentic workflow in code. In C1, <a href="stages/03-tool-use-and-hello-agent.en.md">build a weather tool</a>. New to code? See <a href="resources/first-python.en.md#developer-tools">coding basics</a>.</td></tr>
 </tbody>
 </table>
 </div>
@@ -77,8 +77,8 @@ All three tracks use the first four chapters. Skip what you know, [pick a task b
 </details>
 
 <a id="track-a-use-an-existing-agent"></a>
-### <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> Track A: Use an AI agent directly
-A phone or browser is enough.
+### <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> Track A: Use a personal agent
+A **personal agent** is a ready-made assistant. A phone is enough.
 
 <details class="readme-fold" markdown="1">
 <summary>See stops A1–A4</summary>
@@ -97,8 +97,8 @@ A phone or browser is enough.
 </details>
 
 <a id="track-a-get-work-done-with-a-cli-agent"></a>
-### <img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> Track B: Develop with a coding agent
-A **coding agent** can read files, edit them and run commands. On your computer, try [B1](tracks/cli/A1-cli-intro.en.md) in a desktop app, an editor or a terminal (command-line interface, CLI).
+### <img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> Track B: Use a coding agent
+A **coding agent** can read and edit files and run commands. On your computer, try [B1](tracks/cli/A1-cli-intro.en.md) in a desktop app, an editor or a terminal (command-line interface, CLI).
 
 <details class="readme-fold" markdown="1">
 <summary>See chapters B1–B5</summary>
@@ -119,8 +119,8 @@ A **coding agent** can read files, edit them and run commands. On your computer,
 </details>
 
 <a id="track-b-build-an-agent-from-scratch"></a>
-### <img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> Track C: Build your own agentic workflow
-Check the temperature, write an alert, send it once you approve. Those steps are a **workflow**. Track C connects them with code.
+### <img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> Track C: Build your own agent
+Check the temperature, write an alert, send it once you approve. Those steps are a **workflow**. Track C codes them into your own agent.
 
 <details class="readme-fold" markdown="1">
 <summary>See chapters C1–C4</summary>

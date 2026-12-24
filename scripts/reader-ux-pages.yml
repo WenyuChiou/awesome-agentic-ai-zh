@@ -2726,9 +2726,9 @@ pages:
       min_definition_chars: 20
       terms:
         - id: coding-agent
-          zh-TW: {term: "Coding agent", label: "Coding agent（程式開發助手）"}
+          zh-TW: {term: "Coding Agent", label: "Coding Agent（程式開發助手）"}
           en: {term: "Coding agent", label: "Coding agent"}
-          zh-Hans: {term: "Coding agent", label: "Coding agent（程序开发助手）"}
+          zh-Hans: {term: "Coding Agent", label: "Coding Agent（程序开发助手）"}
         - id: workspace
           zh-TW: {term: "Workspace", label: "工作資料夾（Workspace）"}
           en: {term: "Workspace", label: "Workspace"}

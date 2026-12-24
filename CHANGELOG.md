@@ -8,7 +8,7 @@ Format: `YYYY-MM-DD · category · 1-line summary (commit-sha)`.
 
 ## 2026-12-22（`v2026.12.22` 之後，尚未發版）
 
-- **三條學習路線（三語）** · 首頁從兩條路線改成三條：A 直接用助手、B 用 Coding agent 開發或寫程式、C 自己建一套 Agentic Workflow。三條都先走 Stage 0–3，熟悉的可以跳過。每條路線都標出大約要幾週。章節改用 A1–A4、B1–B5、C1–C4 編號，檔名和舊連結不變。
+- **三條學習路線（三語）** · 首頁從兩條路線改成三條：A 用 Personal Agent、B 用 Coding Agent、C 自己做 Agent。三條都先走 Stage 0–3，熟悉的可以跳過。每條路線都標出大約要幾週。章節改用 A1–A4、B1–B5、C1–C4 編號，檔名和舊連結不變。
 
 - **共用基礎新增 Stage 3（三語）** · 新章「工具、連接、技能與記憶」用煮晚餐認識工具、連接器、MCP、記憶和 Skill。Stage 0–2 標出三條路線共用到哪裡。
 

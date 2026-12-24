@@ -29,7 +29,7 @@
 
 </div>
 
-### 路線 A · 直接用 AI Agent
+### 路線 A · 用 Personal Agent
 
 <div align="center" markdown="1">
 
@@ -40,7 +40,7 @@
 </div>
 
 <a id="track-a--cli-power-user"></a>
-### 路線 B · 用 Coding agent 開發
+### 路線 B · 用 Coding Agent
 
 <div align="center" markdown="1">
 
@@ -66,7 +66,7 @@
 </div>
 
 <a id="track-b--agent-builder"></a>
-### 路線 C · 自己建一套 Agentic Workflow
+### 路線 C · 自己做 Agent
 
 <div align="center" markdown="1">
 

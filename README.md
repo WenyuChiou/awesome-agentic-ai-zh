@@ -4,7 +4,7 @@
 
 <div align="center" markdown="1">
 
-![先讀共用基礎 Stage 0–3，再選 A 直接用助手、B 開發寫程式，或 C 自己建流程。B 和 C 中間共用一段，三條路線最後匯集到共用選修。也能直接挑選角色練習。](resources/diagrams/banner.svg)
+![先讀共用基礎 Stage 0–3，再選 A 用 Personal Agent、B 用 Coding Agent，或 C 自己做 Agent。B 和 C 中間共用一段，三條路線最後匯集到共用選修。也能直接挑選角色練習。](resources/diagrams/banner.svg)
 
 # awesome-agentic-ai-zh
 
@@ -26,7 +26,7 @@
 <a id="-這份地圖怎麼用"></a>
 ## <img class="course-symbol" src="resources/ui/course/goal.webp" width="28" height="28" align="absmiddle" alt=""> 這份地圖能幫你什麼？
 
-不管想用現成的 **AI Agent**、用 Coding agent 改專案，還是自己寫一套流程，都能找到白話解說、第一個練習和下一步。
+不管想用現成的 **AI Agent**、用 Coding Agent 改專案，還是自己寫一套流程，都能找到白話解說、第一個練習和下一步。
 
 這裡也整理了[**開源專案**](stages/04-agent-frameworks.md#-精選-projects)和[**免費課程**](resources/courses.md)，讓你參考別人的做法，解決工作或生活中遇到的問題。
 
@@ -44,9 +44,9 @@
 <table align="center">
 <thead><tr><th scope="col" width="31%">我想…</th><th scope="col">從這裡開始</th></tr></thead>
 <tbody>
-<tr><td><img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A<br>直接用 AI Agent</strong></td><td>用 <a href="https://muse.ai/">Meta Muse</a> 這類 App <a href="branches/for-everyday-users.md#reminder-practice">把一則訊息整理成提醒草稿</a>，免寫程式。</td></tr>
-<tr><td nowrap><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B<br>開發或寫程式</strong></td><td>請 <strong>Coding agent</strong> 在你的資料夾裡改檔案。先<a href="tracks/cli/A1-cli-intro.md">改一行，再還原</a>。</td></tr>
-<tr><td><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C<br>自己建一套 Agentic Workflow</strong></td><td>自己寫程式，把步驟接成工作流程。先到 C1 做一個<a href="stages/03-tool-use-and-hello-agent.md">會回答「台北幾度」的小工具</a>。第一次寫程式，先看<a href="resources/first-python.md#developer-tools">開發前準備</a>。</td></tr>
+<tr><td nowrap><img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A<br>用 Personal Agent</strong></td><td>現成的個人助手，例如 <a href="https://muse.ai/">Meta Muse</a> 這類 App。先<a href="branches/for-everyday-users.md#reminder-practice">把一則訊息整理成提醒草稿</a>，免寫程式。</td></tr>
+<tr><td><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B<br>用 Coding Agent</strong></td><td>會在你的資料夾裡改檔案的助手，例如 Claude Code、Codex。先<a href="tracks/cli/A1-cli-intro.md">改一行，再還原</a>，不用先會寫程式。</td></tr>
+<tr><td><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C<br>自己做 Agent</strong></td><td>自己寫程式，把步驟接成 Agentic Workflow（工作流程）。先到 C1 做一個<a href="stages/03-tool-use-and-hello-agent.md">會回答「台北幾度」的小工具</a>。第一次寫程式，先看<a href="resources/first-python.md#developer-tools">開發前準備</a>。</td></tr>
 </tbody>
 </table>
 </div>
@@ -78,8 +78,8 @@
 </details>
 
 <a id="track-a使用現成的-agent"></a><a id="track-a直接使用-ai-agent"></a>
-### <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> 路線 A：直接用 AI Agent
-用手機或網頁就能做，不用學終端機。
+### <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> 路線 A：用 Personal Agent
+**Personal Agent** 是現成的個人助手，例如 Meta Muse、Grok Bot。第一站用 ChatGPT 這類聊天 App 也行。用手機或網頁就能做，不用學終端機。
 
 <details class="readme-fold" markdown="1">
 <summary>看 A1–A4 各站學什麼</summary>
@@ -98,8 +98,8 @@
 </details>
 
 <a id="track-a使用-cli-agent-把工作做完"></a><a id="track-b用-coding-agent-開發"></a>
-### <img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> 路線 B：用 Coding agent 開發
-**Coding agent** 是能讀檔、改檔、執行指令的助手。需要一台電腦。到 [B1](tracks/cli/A1-cli-intro.md) 試改一行，桌面程式或編輯器都能練。
+### <img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> 路線 B：用 Coding Agent
+**Coding Agent** 是能讀檔、改檔、執行指令的助手。需要一台電腦。到 [B1](tracks/cli/A1-cli-intro.md) 試改一行，桌面程式或編輯器都能練。
 
 <details class="readme-fold" markdown="1">
 <summary>看 B1–B5 各章學什麼</summary>
@@ -122,8 +122,8 @@
 </details>
 
 <a id="track-b從零打造-agent"></a><a id="track-c自己建一套-agentic-workflow"></a>
-### <img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> 路線 C：自己建一套 Agentic Workflow
-先查氣溫，再寫通知，等你確認後才寄出。這一連串步驟就是**工作流程（Workflow）**。路線 C 會帶你用程式把它們接起來。
+### <img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> 路線 C：自己做 Agent
+先查氣溫，再寫通知，等你確認後才寄出。這一連串步驟就是**工作流程（Workflow）**。路線 C 會帶你用程式把它們接起來，做出自己的 Agent。
 
 <details class="readme-fold" markdown="1">
 <summary>看 C1–C4 各章學什麼</summary>

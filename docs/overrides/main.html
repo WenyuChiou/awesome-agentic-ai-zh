@@ -6,9 +6,9 @@
     {# The site build moves each translated picture into the folder of its language.
        The theme calls Simplified Chinese “zh”. #}
     {% set cards = {
-      "zh-TW": ["", "AI Agent 學習路徑，三條路線各要幾週：直接用助手、開發寫程式、自己建流程"],
-      "zh": ["zh-Hans/", "AI Agent 学习路径，三条路线各要几周：直接用助手、开发写程序、自己建流程"],
-      "en": ["en/", "AI Agent Learning Path, with the weeks each track takes: Use an agent, Code with AI, Build a workflow"]
+      "zh-TW": ["", "AI Agent 學習路徑。A 用 Personal Agent，約 2 週；B 用 Coding Agent，8–10 週；C 自己做 Agent，16–22 週。"],
+      "zh": ["zh-Hans/", "AI Agent 学习路径。A 用 Personal Agent，约 2 周；B 用 Coding Agent，8–10 周；C 自己做 Agent，16–22 周。"],
+      "en": ["en/", "AI Agent Learning Path. A: Use a personal agent, ~2 weeks. B: Use a coding agent, 8–10 weeks. C: Build your own agent, 16–22 weeks."]
     } %}
     {% set folder, alt = cards[config.theme.language] %}
     {# The menu calls the home page “Home”, so a shared link uses its heading instead. #}

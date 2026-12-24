@@ -2,7 +2,7 @@
 
 > [繁體中文](./05-claude-code-ecosystem.md) | [简体中文](./05-claude-code-ecosystem.zh-Hans.md) | **English**
 
-> [← B3 Save rules, make a Skill](../tracks/cli/A2-cli-workflow.en.md) · **Track B · Develop with a coding agent** · [Next: shared by B and C](harness-and-loop.en.md)
+> [← B3 Save rules, make a Skill](../tracks/cli/A2-cli-workflow.en.md) · **Track B · Use a coding agent** · [Next: shared by B and C](harness-and-loop.en.md)
 
 <!-- freshness: canonical=stages/05-claude-code-ecosystem.md; verified_on=2026-12-16; scope=claude-code,mcp,skills,plugins,subagents,workflows,agent-sdk,security; max_age_days=90 -->
 

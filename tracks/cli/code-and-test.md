@@ -2,7 +2,7 @@
 
 > **繁體中文** | [简体中文](./code-and-test.zh-Hans.md) | [English](./code-and-test.en.md)
 
-> [← B1 改一行，再還原](A1-cli-intro.md) · **路線 B · 用 Coding agent 開發** · [下一站：B3](A2-cli-workflow.md)
+> [← B1 改一行，再還原](A1-cli-intro.md) · **路線 B · 用 Coding Agent** · [下一站：B3](A2-cli-workflow.md)
 
 <!-- freshness: canonical=tracks/cli/code-and-test.md; verified_on=2026-12-22; scope=licenses,project-status; max_age_days=90 -->
 

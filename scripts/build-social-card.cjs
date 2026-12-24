@@ -57,37 +57,39 @@ async function draw(card, width) {
   add(`<path transform="translate(${RIGHT - 36 - await width(REPO, 21)} 60) scale(1.625)" d="${MARK}" fill="${NAVY}"/>`);
 
   // Columns, from both sides inwards: the route cards on the left, the weeks on the right, the stops between.
-  const middle = LANES[1], start = 244, nameSize = card.nameSize;
-  const wide = 140 + await widest(card.routes.map(([name]) => name), nameSize);
-  const weeks = RIGHT - await widest(card.routes.map(([, value]) => value), 42, 800), tip = weeks - 37;
-  const first = start + wide + 50, last = tip - 58, share = Math.max(74, await widest(card.shared, 22) + 24);
-  const before = last - 78 - share;
+  // The numbers are what people compare, so the words around them are smaller.
+  const small = value => value.replace(/[^\d\s~–]+/g, '<tspan font-size="29">$&</tspan>');
+  const middle = LANES[1], start = 228, nameSize = card.nameSize;
+  const wide = 132 + await widest(card.routes.map(([name]) => name), nameSize);
+  const weeks = RIGHT - await widest(card.routes.map(([, value]) => small(value)), 42, 800), tip = weeks - 32;
+  const first = start + wide + 42, last = tip - 54, share = Math.max(74, await widest(card.shared, 22) + 24);
+  const before = last - 74 - share;
   tracks.forEach(({ name, stops, line: colour, ink, paper, edge }, i) => {
     const y = LANES[i], down = Math.sign(y - middle), from = LEFT + 112, [purpose, time] = card.routes[i];
-    line(`M${from} ${middle}${down ? `H${from + 20}Q${from + 36} ${middle} ${from + 36} ${middle + down * 16}V${y - down * 16}Q${from + 36} ${y} ${from + 52} ${y}` : ""}H${start}`, colour);
+    line(`M${from} ${middle}${down ? `H${from + 14}Q${from + 30} ${middle} ${from + 30} ${middle + down * 16}V${y - down * 16}Q${from + 30} ${y} ${from + 46} ${y}` : ""}H${start}`, colour);
     line(`M${start + wide} ${y}H${tip - 11}`, colour);
     add(`<path d="M${tip - 11} ${y - 7.5}L${tip} ${y}L${tip - 11} ${y + 7.5}z" fill="${colour}"/>`);
     box(start, y - 33, wide, 66, paper, edge);
     add(`<circle cx="${start + 41}" cy="${y}" r="23" fill="${colour}"/><g transform="translate(${start + 41} ${y})">${signs[name](colour)}</g>`);
-    text(start + 81, y + 12, name, 33, ink, "start", 800);
-    text(start + 118, y + nameSize * .355, purpose, nameSize);
+    text(start + 77, y + 12, name, 33, ink, "start", 800);
+    text(start + 111, y + nameSize * .355, purpose, nameSize);
     // B and C share one part before their last stop, so their other stops end earlier.
     const spread = (count, to) => Array.from({ length: count }, (_, n) => first + (to - first) * n / (count - 1));
     (i ? [...spread(stops - 1, before), last] : spread(stops, last)).forEach((at, n) => {
       ring(at, y, 21, "#fff", colour);
       text(at, y + 7, `${name}${n + 1}`, 19, NAVY, "middle");
     });
-    text(weeks, y + (card.unit ? 9 : 14.5), time, 42, ink, "start", 800);
+    text(weeks, y + (card.unit ? 9 : 14.5), small(time), 42, ink, "start", 800);
     if (card.unit) text(weeks + 1, y + 33, card.unit, 21, ink);
   });
   // The shared stages lead to all three routes, so the first bit of line has no route colour.
-  line(`M${LEFT + 112} ${middle}H${LEFT + 133}`, NODE);
+  line(`M${LEFT + 112} ${middle}H${LEFT + 127}`, NODE);
   ring(LEFT + 56, middle, 56, PALE, NODE, 2.2);
   const lift = card.base.length > 1 ? 11 : 0;
   add(`<g transform="translate(${LEFT + 56} ${middle - 17 - lift})" fill="none" stroke="${SLATE}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M0 -10L15 -2.6L0 4.8L-15 -2.6z" fill="${SLATE}"/><path d="M-15 4L0 11.4L15 4"/></g>`);
   card.base.forEach((value, n) => text(LEFT + 56, middle + 23 - lift + n * 23, value, 22 - lift / 11, NAVY, "middle"));
-  box(before + 39, middle - 33, share, LANES[2] - middle + 66, PALE, NODE);
-  card.shared.forEach((value, n) => text(before + 39 + share / 2, middle + 43 + n * 28, value, 22, NAVY, "middle"));
+  box(before + 37, middle - 33, share, LANES[2] - middle + 66, PALE, NODE);
+  card.shared.forEach((value, n) => text(before + 37 + share / 2, middle + 43 + n * 28, value, 22, NAVY, "middle"));
 
   // Who it is for: one quiet row, with the same gap between everything in it.
   const y = 561, size = card.roleSize, widths = await Promise.all(card.readers.map(reader => width(reader, size)));
@@ -141,7 +143,7 @@ const problems = () => {
         const ruler = document.querySelector("#ruler");
         ruler.setAttribute("font-size", s);
         ruler.setAttribute("font-weight", w);
-        ruler.textContent = v;
+        ruler.innerHTML = v;
         return ruler.getComputedTextLength();
       }, [value, size, weight]);
       await page.evaluate(svg => { document.querySelector("#card").innerHTML = svg; }, await draw(card, width));

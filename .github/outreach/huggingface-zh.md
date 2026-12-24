@@ -17,7 +17,7 @@
 ```
 For folks asking "where do I start with agentic AI?" — built a trilingual
 learning roadmap (zh-TW · zh-Hans · en). Shared basics first, then pick a
-track: use an agent, develop with a coding agent, or build your own workflow.
+track: use a personal agent, use a coding agent, or build your own agent.
 Curated projects, runnable exercises, time estimates per track.
 
 MIT
@@ -38,11 +38,11 @@ I've been building [awesome-agentic-ai-zh](https://github.com/WenyuChiou/awesome
 
 - **Shared basics (Stages 0–3)**: what an agent is, how a model picks the next
   word, prompts, tools and Skills. No code needed
-- **Track A**: use an AI agent directly (hand over a task, connect one tool,
+- **Track A**: use a personal agent (hand over a task, connect one tool,
   save a Skill, chain a workflow)
-- **Track B**: develop with a coding agent (undo a change, run tests, rules and
+- **Track B**: use a coding agent (undo a change, run tests, rules and
   Skills, MCP, from request to merge)
-- **Track C**: build your own agentic workflow (Agent Loop, RAG and memory,
+- **Track C**: build your own agent (Agent Loop, RAG and memory,
   Workflow Graphs and frameworks, evals and deployment)
 - **Electives**: Computer Use, Browser Use, sandboxes, and advanced design
 
@@ -72,8 +72,8 @@ Hi <name>,
 
 I built awesome-agentic-ai-zh, a trilingual (zh-TW / zh-Hans / en)
 learning roadmap for agentic AI. Everyone reads the shared basics, then picks
-one of three tracks, from using an agent directly to building and deploying a
-workflow. Popularity metrics are intentionally omitted.
+one of three tracks, from using a personal agent to building and deploying
+your own. Popularity metrics are intentionally omitted.
 
 Stage 1 (LLM basics) and station C3 (frameworks) reference HF transformers
 and HF Hub fairly heavily. Wondering if there's a HF-side touchpoint that
